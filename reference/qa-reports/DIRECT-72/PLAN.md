@@ -39,13 +39,16 @@ The heart is SCOUT-W7's first idea, "the same stones, over and over"; the turn i
 - **For a grown-up it is too easy as it stands:** 0 falls, where SCOUT-W7 hopes for 3. My hands never mistake one stone for another, people will; so the stones that cross in 12 and 15 cost my hands nothing and may well cost a person something. I would let Matt climb it before anybody makes it harder.
 - **The page found four faults that sums had not:** with 0.5 s in the wall a quick hand waited 0.65 s at every other stone (now 0.45, an ordinary one 0.3: a half-beat); a stone he hopped past stayed behind and shut the way for good; after a missed sneeze the three were out of reach; ledges lay on top of stones in three storeys (`water/clash.mjs` checks that now).
 
-**In all:** foot 16*, wall 71, outside 16* (9.5 of it counted on the engine for the old plan), bird 18*: **2:01 for the quickest hand, 2:10 for an ordinary one.** * = a sum, 40 s of them. **Thin.** I call it 2:00 only when it is counted on the engine; if it falls short, storey 15 can grow.
+**In all:** foot 16*, wall 71, outside 16* (9.5 of it counted on the engine for the old plan), bird 18*: **2:01 for the quickest hand, 2:10 for an ordinary one.** * = a sum, 40 s of them. **Thin.** I call it 2:00 only when it is counted on the engine; if it falls short, one more storey after the ninth is ready (`?all&spare`: six stones, 6 s more for a quick hand, 20 of 20 up with every hand, and nobody's turn above it changes).
 
 ## Kept from the old plan, and not
 Kept: the small birds; the row of six sills; the great bird; her note, at the foot, in plain sight on the path. Not kept: ceilings, corks, beetles, the lifting stone, the rolled vine (parked by you).
 **The name:** "Brown Vines" has no vine in it now. SCOUT-W7: hang dead brown ones on the plain side, thin and broken off, clearly nothing to hold; they say it was green once, and the water says it still is, inside. If they could be taken for a way up, leave them out. The words are yours.
 
-## Please rule
+## Ruled by the lead, 12-23, 3:56 PM
+1: a heart from storey 7 on, never on Easy, never after a sneeze. 2: yes, and nobody in the game says a word about it; if Matt doesn't laugh, it goes. 3: Matt's, asked once for the whole world. Harder by looking, not by finer thumbs, for the whole second half. Over 2:00 on the engine.
+
+## What I had asked
 1. **What does a fall cost?** I propose: nothing in storeys 1 to 6, one heart from 7 on (your ruling for the old second wall), never on Easy, and never after a sneeze: the water sets him down.
 2. **Water out of a nose, green.** Every child will say it aloud. I think it is the best joke in the level, and we need not say a word. Is it all right for Matt? (SCOUT-W7: ask him with the picture, not in words. In words it is a joke about snot; in the picture it is a very big face that is sorry.)
 3. Sideways the shaft is a narrow strip with dark on both sides. More wall, or a look out into the garden? For the art, not for the page.

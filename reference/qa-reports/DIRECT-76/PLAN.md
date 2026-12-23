@@ -87,7 +87,7 @@ Played by touch since: `HAND.md`.
 
 **First grey blocks:** beats 3 and 4 with A, then 6 and 7 with B, side by side. If a child can't say the sentence after 3 and 4, or says "again?" at 7, stop there.
 
-## Looking up, once, plainly (asked by the lead, 3:44 PM; for round 2 of the boss). PROPOSED, 3:56 PM
+## Looking up, once, plainly (asked by the lead, 3:44 PM; for round 2 of the boss). RULED yes by the lead, 3:56 PM; ENG-W6LIGHTS builds the cracked kind
 The boss's hard thought is "the floor I stood on is my roof, and my hop broke it". He should have had it once, in peace. **THE ROOF HE KNOCKS ON** takes the place of the clawed roof in beat 8, right where hall 2 lets everybody out. It is laid, not dug, so everybody gets the same.
 1. A low tunnel, 135 high. Over him a roof of cracked slabs, and **on the first one lies a petal;** he sees it through the crack. He does what everybody does: he hops at it.
 2. His head meets the slab: a thud, dust on his head, the crack runs. **1.1 s later it comes down,** the petal riding on it, and sets down beside him. It never hurts (the law of the hole); if he stands under it, it pushes him aside.

@@ -1,0 +1,59 @@
+# 7-4 "THE WAY UP", Super Mario Land: what all three ideas share (DIRECT-52, Wed 12-23)
+
+**What no other level has: he stands on somebody who does what he asked for, late.** And a level called The Way Up that falls for three minutes and then keeps its promise.
+Matt has picked the game, not yet the idea (`w7-ideas.md`, t-w7-scout: Lean for the corner after this one / It goes where it looks / Two heads, one sloth). This page is the house they all live in. MEASURED and COUNTED say so; the rest is a GUESS.
+**A child says:** "I rode his HEAD home!"
+
+## What I found first, worst first
+1. **His slide is not a way in, it is most of a level. MEASURED in the code: 110.0 s, 47 things in the way.** Today's 7-4 is that slide with a hall before and a chamber after, 141 s. We have been planning "a ride of about 1:20" behind it as if it were short. Whole, the level is **3:26 for a quick hand,** and the game Matt picked begins after two minutes. That is question 1 below.
+2. **Nobody can steer something that answers a breath late, if it takes the lean the moment the breath is out.** COUNTED on my gray page, 40 rides down 16 floors: none of the 40 first-time children got down in five minutes, and only 28 of 40 ordinary hands. It turns round on the floor he is on, he leans back, and it goes round for ever.
+   **What works: it keeps the lean for the next floor.** 160 of 160 down, a first-time child in 56 s against 44 for a sure hand, 1.4 wrong ends out of 16. The breath stays true: if he leans at the last moment, it lands and waits until the breath is out. **This belongs in all three ideas.**
+3. **"Three drops in a row, all in view" does not fit any phone.** A floor needs about 310 px: head 128, Pokey 89, a hop. Upright he sees this floor and nearly two more, sideways this one and the next (sums, from the game's usual view). So the hard place must be readable one floor ahead; or the view draws back once, and Pokey gets small.
+4. **Upright he can't see the ends of the floor below** (the open one is 290 away, he sees 220 to a side). So the way must be lit from where he lands: **lamps, brighter toward the open end.** The page has them, and they read.
+
+## From the top to the bottom
+| | s, quick | What stands, whichever idea wins |
+|---|---|---|
+| **The hall** | 6* | The sign: THE WAY UP. Under it a carving, worn: a round cheerful doorkeeper, arms up, somebody very small on his hat, reaching for the sky. **It is the whole level, told before it starts,** and nobody says so. The floor gives way |
+| **His slide** | 113 | Whole, as he made it, with its own lines. One thing added at the very end: the light he slides toward blinks. **It is an eye** |
+| **He lands on it** | 8* | On top of something round. It opens the other eye. He trots because it rolls. He leans; its eyes go there at once; nothing happens; a breath; it goes. FLAG, a heart |
+| **Ride 1** | 22 | 8 floors. Lamps. One bar that hangs so that the head goes under it and he doesn't: he hops |
+| **Ride 2** | 22 | what the idea brings. FLAG |
+| **Ride 3, HARD** | 17* | what the idea brings, two things at once: the lean for down there, the hop for here |
+| **The doorkeeper** | 18* | below |
+**3:26** quick (* = a sum). Child: the slide is as long for everybody, so about 4:15 before lost tries.
+**Tries lost, aim 8 / 3.** COUNTED from the slide's own test hands: a grown-up's thumb misses 0.2 of its jumps and ducks in a whole ride, the kid's on Easy 1.0. That leaves out the statues and a child on Normal; I found no count of those.
+**One hole in the slide as it is:** its last flag stands at 66 s. Who loses his life at the end slides 38 to 44 s again. With a ride behind it I would add one flag at 82, before the climax. Nothing else in it changes.
+
+## A wrong lean
+It rolls to the closed end, bumps, looks sorry for one breath, and turns by itself. About 5 s, and a laugh. No heart in rides 1 and 2. What costs one in ride 3 is the idea's.
+
+## The last 18 seconds
+The last floor has no lamps, only daylight from very high up, and in it a stone figure sits, four Pokeys tall, its hands on its knees. No head. **Nobody has to discover anything: the head knows.** It rolls up the arm by itself, on to the shoulders, click. He is still on top.
+1. A breath. It stands up, slowly, with him on its hat. (1.5 s without a thumb.)
+2. **He treads on its brow, and a breath later the arms go up.** He uses the breath: brow, ear, on to the hand as it passes. *His* hop, not a lift.
+3. From the hand the last bit is his own: the broken edge of the floor he fell through, two hops, a dead root, the sky. Noon. THE
+4. He looks back down the hole. It is waving. Late.
+So it is not the bird (it flies him) and not the hand in 7-6 (it lifts him): **this one only holds up its arms, and he climbs.** And not the Golem: another stone, another colour, round, cheerful, and it sits down again.
+
+## What fills it, and what my page says about each
+| | Rides 2 and 3 | What the page says |
+|---|---|---|
+| **Lean for the corner after this one** | lanterns hang a bar on this floor and light two ways on the next: petals one way, quick the other | it holds. Lean early, hop now: the hands do both. **I would pick this** |
+| **It goes where it looks** | he hops to its ear or its crown: another order each | on a head of 128 the ear is 60 px from the crown. He can stand on both, but is it clear on a phone which one he is on? Draw that first |
+| **Two heads, one sloth** | the head he leaves goes on by itself | **upright they don't fit side by side:** a floor is about 530 wide, he sees 440. Only if they follow each other down the same floors. The riskiest for a phone |
+
+## What must be proved in gray first, and by whom
+| # | What | How we know | Who |
+|---|---|---|---|
+| 1 | That leaning a floor ahead is **fun,** not a chore | `late/index.html`, both ways up, on a real thumb. It is there now; `?rule=breath` is the one that fails, to feel why | the lead, then Matt with his pick |
+| 2 | That he can stand on a head that rolls, falls a floor, and lands, and **hop on it all the while** | one floor, one drop, one bar on the engine. If his feet leave it at a drop, the level is dead. `ride.ts` knows riding on a set path only | one engine builder, FIRST, before any art. M |
+| 3 | From behind his back to the side view, on to the head, without a cut that loses him | the slide hands over to a chamber today, `w7SlideRun.ts` 'out' | the same builder. S-M |
+| 4 | That the arms and his hops feel like *his* climb | gray figure, two poses, the hop from brow to hand | after the pick. M, then art |
+| 5 | A test player that leans a floor ahead | `late/hands.mjs` is the pattern | with 2. S-M |
+Head, lamps, bars, doorkeeper: ART after 2 is green, not before.
+
+## Please rule, or ask Matt
+1. **Matt's, one question:** "Your slide is 1 minute 50. With the stone head after it, 7-4 is about three and a half minutes. Which do you want?" **(a) All of it, slide and ride** (what I'd do: it is his, and 7-6 is 3:08 too). (b) The slide's first 50 seconds, statues, planks and gaps, then the head: 2:26. (c) All of the slide and a short ride: 3:05.
+2. The flag at 82 s in the slide: yes or no?
+3. Finding 2 as the rule for the head in all three ideas?

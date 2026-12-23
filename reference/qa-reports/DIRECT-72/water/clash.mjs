@@ -1,7 +1,7 @@
 // no plain ledge within 40 px of height of a stone's place that it overlaps from the side; every hop of the long way in reach: node clash.mjs [search k rise]
 import { createRequire } from 'node:module'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 const { chromium } = createRequire('/home/user/Sloths-Adventure-/x.js')('playwright'); const here = path.dirname(fileURLToPath(import.meta.url));
-const b = await chromium.launch(), p = await b.newPage(); await p.goto(`file://${here}/index.html?all`); const ST = await p.evaluate(() => __wall.ST); await b.close(); let bad = 0;
+const b = await chromium.launch(), p = await b.newPage(); await p.goto(`file://${here}/index.html?all${process.env.SPARE ? '&spare' : ''}`); const ST = await p.evaluate(() => __wall.ST); await b.close(); let bad = 0;
 const hit = (R, x, h) => R.some(([a, y]) => Math.abs(a - x) < 90 && Math.abs(y - h) < 40);
 ST.forEach((s, k) => { const L = s.L.map((q) => [q[0], q[1]]); for (const [x, h] of L) { const n = s.nose && Math.abs((s.nx ?? 210) - x) < 112 && Math.abs(h - s.nose) < 40; if (hit(s.R, x, h) || n) { bad++; console.log(`storey ${k + 1}: ledge ${x},${h} on a ${n ? 'nose' : 'stone'}`); } } L.forEach((q, i) => { if (i && Math.abs(q[0] - L[i - 1][0]) > 165) { bad++; console.log(`storey ${k + 1}: hop ${L[i - 1]} to ${q}`); } }); });
 console.log(bad ? `${bad} clashes` : 'no clash');

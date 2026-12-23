@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>It answers late</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#1b1f29;color:#f1eee4;font:18px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1{line-height:1.1;margin:0;font-weight:700;text-wrap:balance;font-size:clamp(32px,7vw,50px)}
+p{margin:14px 0 0;max-width:58ch}
+canvas{display:block;width:100%;height:clamp(300px,74svh,680px);touch-action:none;-webkit-user-select:none;user-select:none;cursor:pointer;outline-offset:-4px}canvas:focus:not(:focus-visible){outline:none}
+.how{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:12px max(16px,4vw);background:#12151d;font-size:16px}
+.how .go{flex:1 0 100%;margin:0;max-width:none;font-size:20px;color:#ffd98a;font-weight:700}
+button{margin-left:auto;font:700 16px/1 system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid #ffd98a;background:none;color:#ffd98a}
+.in{max-width:980px;margin:0 auto;padding:clamp(26px,5vw,52px) max(16px,4vw)}
+</style></head><body>
+<canvas id="c" tabindex="0" role="img" aria-label="A small playable picture. Pokey trots on top of a great round stone head that rolls down through a dark temple, floor by floor. He leans left or right, and the head goes that way a breath later. Lamps show which end of each floor is open."></canvas>
+<div class="how"><p class="go">Follow the lamps down.</p><span><b>Drag</b> to lean</span><span><b>Flick up</b> to hop</span><button id="b" type="button">Start again</button></div>
+<div class="in"><h1>It answers late</h1>
+<p>He trots on top. Lean, and the great head goes that way, only a breath later. Its eyes tell you at once that it has heard.</p>
+<p>So lean for the next floor while you are still on this one, and hop what comes at you now.</p>
+<p>This is a sketch in gray shapes, not the game&rsquo;s art. On the keys, the arrows lean and hop.</p></div>
+<script>{
+// 7-4, the one thing all three ideas share, as a small gray picture (DIRECT-52, 12-23): he stands on something that does what he leaned a breath ago. No engine; his hop is the engine's (physics.ts).
+// ?rule=next : it keeps the lean for the floor below, and never goes before its breath is out: he leaned at the last moment, so it lands, and waits.  ?rule=breath : it turns exactly a breath after he leaned, wherever it is.
+const c=document.getElementById('c'),x=c.getContext('2d'),Q=new URLSearchParams(location.search),EASY=Q.has('easy'),RULE=Q.get('rule')||'next';
+const R=64,H=+(Q.get('h')||310),D=+(Q.get('d')||290),V=+(Q.get('v')||150),ACC=260,G=2500,BREATH=EASY?2.5:2,TALL=89;
+const PH={hop:640,hop2:540,up:1900,down:2500,max:950,buffer:.133};
+// way: the open end. bar: how far along the way (px from where it lands) a bar hangs that the head rolls under and he does not
+const F=[{w:1},{w:1},{w:-1},{w:-1},{w:1,bar:170},{w:-1},{w:1},{w:1,bar:150},{w:-1,bar:180},{w:-1},{w:1,bar:160},{w:-1,bar:170},{w:1,bar:150},{w:1},{w:-1,bar:170},{w:1,bar:170}];
+const X=F.reduce((a,f)=>[...a,a[a.length-1]+f.w*(D+R*.9)],[0]),N=F.length;
+let CW,CH,S=1,DPR=1,t=0,last=0,P,O,bits,cam,won,log;
+const note=(e,k)=>log.push([+t.toFixed(2),e,k]);
+function reset(){t=0;log=[];bits=[];won=0;O={x:0,y:0,vx:0,vy:0,k:0,air:0,dir:1,turn:0,sq:0,look:1,heard:-9};P={h:0,vh:0,air:0,two:0,buf:0,f:1,sq:0,walk:0,x:0,roll:0,ow:0};O.q=[];O.next=0;O.lean=0;cam={x:0,y:0};O.t0=0}
+reset();
+function puff(a,b,n){for(let i=0;i<n;i++)bits.push({x:a+(Math.random()-.5)*90,y:b,vx:(Math.random()-.5)*120,vy:-20-Math.random()*60,t:.5+Math.random()*.5,r:1.5+Math.random()*3})}
+function flick(){if(won)return;if(!P.air){P.vh=PH.hop;P.air=1;P.two=0;P.sq=-.12;note('hop',O.k)}else if(!P.two){P.two=1;P.vh=Math.max(PH.hop2,P.vh>0?Math.hypot(P.vh,PH.hop2):0);P.roll=1}else P.buf=PH.buffer}
+function step(dt){t+=dt;for(const b of bits){b.t-=dt;b.vy+=260*dt;b.x+=b.vx*dt;b.y+=b.vy*dt}bits=bits.filter(b=>b.t>0);if(won){won-=dt;if(won<=0)reset();return}
+  // his lean: a new way is a new word to it. Its eyes go there at once
+  const d=I.dx;if(d&&d!==O.lean){O.lean=d;P.f=d;if(d!==O.look){O.look=d;O.heard=t;note('lean',O.k);if(RULE==='breath')O.q.push([t+BREATH,d]);else O.next=[t,d]}}if(!d)O.lean=0;
+  while(O.q.length&&O.q[0][0]<=t){const w=O.q.shift()[1];if(w!==O.dir){O.dir=w;if(!O.air)note('turns',O.k)}}
+  if(!O.air){const f=F[O.k];if(O.stun>0){O.stun-=dt;O.vx=0;if(O.stun<=0&&O.bump){O.dir=-O.dir;O.look=O.dir;O.bump=0;note('turned by itself',O.k)}}
+    else{O.vx+=Math.sign(O.dir*V-O.vx)*Math.min(ACC*dt,Math.abs(O.dir*V-O.vx));O.x+=O.vx*dt}
+    const a=(O.x-X[O.k])*f.w;
+    if(a<-D*.62&&O.vx*f.w<0){O.x=X[O.k]-f.w*D*.62;O.bump=1;O.stun=BREATH;O.sq=.18;P.ow=.4;puff(O.x-f.w*R,O.y-R,12);note('wrong end',O.k);O.q=[]}
+    if(a>D){O.air=1;O.vy=0;note('drop',O.k)}
+    // the bar: the head is under it, he is not
+    if(f.bar&&!f.hit){}
+    const b=f.bar&&X[O.k]+f.w*f.bar;if(b&&!O.met&&Math.abs(O.x-b)<22){if(P.h<26){O.met=1;P.ow=.5;P.sq=.2;note('bar',O.k);puff(O.x,O.y-2*R-40,8)}else O.over=1}if(b&&O.over&&!O.met&&Math.abs(O.x-b)>34){O.met=1;note('over',O.k)}}
+  else{O.vy=Math.min(PH.max,O.vy+G*dt);O.y+=O.vy*dt;const to=X[O.k+1]??0;O.x+=(to-O.x)*Math.min(1,dt*9);
+    if(O.y>=(O.k+1)*H){O.k++;O.y=O.k*H;O.air=0;O.vy=0;O.sq=.16;O.met=0;O.over=0;O.vx=0;puff(O.x,O.y,10);note('land',O.k);if(!P.air)P.sq=.16;
+      if(O.k>=N){won=2.6;note('bottom',O.k);return}
+      if(RULE==='next'&&O.next){O.dir=O.next[1];O.stun=Math.max(0,BREATH-(t-O.next[0]));if(O.stun)note('waits out its breath',O.k);O.next=0}O.t0=t}}
+  O.sq*=Math.pow(.0005,dt);P.sq*=Math.pow(.0005,dt);P.ow=Math.max(0,P.ow-dt);P.buf=Math.max(0,P.buf-dt);P.walk+=Math.abs(O.vx)*dt*.08;
+  if(P.air){P.vh-=(P.vh>0?PH.up:PH.down)*dt;P.h+=P.vh*dt;if(P.h<=0&&P.vh<0){P.h=0;P.air=0;P.two=0;P.roll=0;P.sq=.1;if(P.buf>0)flick()}}}
+// ---- drawing
+const el=(a,b,r,s,f,o)=>{x.fillStyle=f;x.beginPath();x.ellipse(a,b,Math.max(0,r),Math.max(0,s),0,0,7);x.fill();if(o){x.strokeStyle=o;x.lineWidth=1.6;x.stroke()}};
+const rr=(a,b,w,h,r,f,o)=>{x.fillStyle=f;x.beginPath();x.roundRect(a,b,w,h,r);x.fill();if(o){x.strokeStyle=o;x.lineWidth=2;x.stroke()}};
+const ln=(p,w,f)=>{x.strokeStyle=f;x.lineWidth=w;x.lineCap=x.lineJoin='round';x.beginPath();p.forEach((v,i)=>i?x.lineTo(v[0],v[1]):x.moveTo(v[0],v[1]));x.stroke()};
+const face=(a,b,w,k=1)=>{for(const s of[-17,17])if(w){el(a+s*k,b,8*k,8*k*w,'#23262d');el(a+s*k,b+1,3.4*k,3.4*k*w,'#ffd98a')}else ln([[a+(s-8)*k,b-1],[a+s*k,b+4*k],[a+(s+8)*k,b-1]],3*k,'#23262d')};
+function pokey(a,b){const f=P.f,br='#b3763f',dk='#8a5a34',w=P.air?6:Math.sin(P.walk)*7,q=P.sq;x.save();x.translate(a,b);x.scale(1+q,1-q);if(P.roll&&P.vh>0){x.translate(0,-44);x.rotate(P.f*Math.min(1,(PH.hop2-P.vh)/PH.hop2)*6.28);x.translate(0,44)}if(I.dx)x.rotate(I.dx*.2);
+  ln([[-7,-18],[-8+w,-3]],10,dk);ln([[7,-18],[8-w,-3]],10,dk);el(0,-33,18,23,br);el(f*3,-31,11,15,'#ecd2a4');ln([[-f*2,-44],[f*15,-26-w*.5]],10,dk);
+  el(0,-66,20,19,br);el(f*3,-64,14,12,'#f3e2bf');for(const s of[-6,6]){el(f*3+s,-65,5.5,4,'#6d4526');if(P.ow)ln([[f*4+s-3,-65],[f*4+s+3,-65]],2,'#120b06');else el(f*4+s,-65,2.2,2.6,'#120b06')}el(f*4,-59,3,2.2,'#120b06');
+  x.restore()}
+
+
+function lamp(a,b,on){el(a,b,on?26:0,on?26:0,'rgba(255,214,120,.16)');el(a,b,on?13:0,on?13:0,'rgba(255,214,120,.28)');rr(a-4,b+4,8,16,2,'#4a5160');el(a,b,6,8,on?'#ffd98a':'#3d424c',on?'#b98a3a':0)}
+function head(){const y=O.y-R,u=O.x/R;x.save();x.translate(O.x,O.y);x.scale(1+O.sq,1-O.sq);x.translate(0,-R);x.save();x.rotate(u);el(0,0,R,R,'#8b93a1','#2a2e37');for(let i=0;i<5;i++){const a=i*1.257;ln([[Math.cos(a)*R*.72,Math.sin(a)*R*.72],[Math.cos(a+.3)*R*.86,Math.sin(a+.3)*R*.86]],4,'#6b7382')}x.restore();
+  // (its face stays upright, so that he can read it)
+  const l=O.look*13,wide=t-O.heard<.35?1.35:1;for(const s of[-1,1]){el(s*22+l*.5,-8,13*wide,13*wide,'#23262d');el(s*22+l,-7,5.5,5.5,'#ffd98a')}ln([[-16+l*.6,24],[l*.6,31+(O.stun>0?-10:0)],[16+l*.6,24]],5,'#23262d');x.restore();
+  // the breath: a light creeps round the side it will go to
+  const w=RULE==='breath'?(O.q[0]?1-(O.q[0][0]-t)/BREATH:0):O.next?Math.min(1,(t-O.next[0])/BREATH):O.stun>0&&!O.bump?1-O.stun/BREATH:0;if(w>0){x.strokeStyle='#ffd98a';x.lineWidth=5;x.lineCap='round';x.beginPath();x.arc(O.x,y,R+7,-Math.PI/2,-Math.PI/2+O.look*w*1.5,O.look<0);x.stroke()}}
+function draw(){x.setTransform(DPR,0,0,DPR,0,0);x.fillStyle='#1e2129';x.fillRect(0,0,CW,CH);const vw=CW/S,vh=CH/S;cam.x+=(O.x-cam.x)*.1;cam.y+=(O.y-cam.y)*.12;
+  x.save();x.translate(CW/2-cam.x*S,CH*.46-(cam.y-R)*S);x.scale(S,S);const k0=Math.max(0,O.k-2),k1=Math.min(N,O.k+4);
+  for(let k=k0;k<=k1;k++){const f=F[k],y=k*H,x0=X[k];if(!f){rr(x0-700,y,1400,400,0,'#565d6a');x.fillStyle='#747c8b';x.fillRect(x0-700,y,1400,5);continue}
+    const a=x0-f.w*(D*.62+R),b=x0+f.w*(D-6),l=Math.min(a,b),w=Math.abs(a-b);rr(l,y,w,26,3,k===O.k?'#6f7787':'#5a6170','#2a2e37');x.fillStyle=k===O.k?'#99a1b0':'#7a8291';x.fillRect(l+3,y+2,w-6,4);
+    rr(f.w>0?a-26:a,y-H+60,26,H-34,3,'#4b515e','#2a2e37');
+    // lamps along the open way, on the wall behind; a little brighter from one to the next
+    for(let i=0;i<4;i++){x.globalAlpha=.45+.18*i;lamp(x0+f.w*(24+i*78),y-R*2-34-(i%2)*4,1)}x.globalAlpha=1;
+    if(f.bar){const bx=x0+f.w*f.bar;rr(bx-9,y-2*R-38,18,16,4,'#b98a5a','#3b2f22');ln([[bx,y-2*R-38],[bx,y-H+30]],4,'#6b5a45')}}
+  head();pokey(O.x+O.vx*.02,O.y-2*R-P.h);for(const b of bits){x.globalAlpha=Math.min(1,b.t*3)*.8;el(b.x,b.y,b.r,b.r,'#c9ced8')}x.globalAlpha=1;x.restore()}
+function size(){DPR=Math.min(2,devicePixelRatio||1);CW=c.clientWidth;CH=c.clientHeight;c.width=CW*DPR;c.height=CH*DPR;S=CH>CW?CW/440:CH/540}
+new ResizeObserver(size).observe(c);size();
+// ---- hands: any thumb drags to walk and flicks up to hop; a thumb already down hops again when it sinks a little and flicks
+const K={};const I={T:new Map(),dx:0,read(){let a=(K.ArrowRight?1:0)-(K.ArrowLeft?1:0);for(const v of I.T.values()){const p=v.x-v.ox;if(v.steer||Math.abs(p)>14){v.steer=1;if(Math.abs(p)>14)v.dir=Math.sign(p);if(Math.abs(p)>30)v.ox=v.x-30*Math.sign(p);a=v.dir||0}}I.dx=Math.sign(a)}};
+c.addEventListener('pointerdown',e=>{I.T.set(e.pointerId,{x:e.offsetX,y:e.offsetY,ox:e.offsetX,low:e.offsetY,lx:e.offsetX,arm:1});try{c.setPointerCapture(e.pointerId)}catch{}});
+c.addEventListener('pointermove',e=>{const v=I.T.get(e.pointerId);if(!v)return;const r=c.getBoundingClientRect(),nx=e.clientX-r.left,ny=e.clientY-r.top,dy=ny-v.y,dx=nx-v.x;v.y=ny;
+  if(ny>v.low||v.top!==undefined&&ny>v.top+8){v.low=ny;v.lx=nx;v.top=undefined;v.arm=1}if(!v.arm)v.top=Math.min(v.top??ny,ny);
+  // (a thumb on its way up is flicking, not steering: it drifts sideways as it goes)
+  if(dy<0&&-dy>Math.abs(dx)*.8)v.ox+=dx;v.x=nx;
+  if(v.arm&&v.low-ny>24&&v.low-ny>Math.abs(nx-v.lx)*.5){v.arm=0;v.top=ny;flick()}});
+const lift=e=>I.T.delete(e.pointerId);c.addEventListener('pointerup',lift);c.addEventListener('pointercancel',lift);c.addEventListener('contextmenu',e=>e.preventDefault());
+c.addEventListener('keydown',e=>{if(!/^(Arrow\w+| )$/.test(e.key))return;e.preventDefault();if(!e.repeat){K[e.key]=1;if(e.key==='ArrowUp'||e.key===' ')flick()}});c.addEventListener('keyup',e=>{K[e.key]=0});c.addEventListener('blur',()=>{for(const k in K)K[k]=0});
+function tick(dt){I.read();step(dt)}
+function loop(m){if(window.__late?.stop)return;let dt=Math.min(.1,(m-last)/1000||0);last=m;while(dt>0){tick(Math.min(1/60,dt));dt-=1/60}draw();requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+const b=document.getElementById('b');b.onclick=()=>{reset();c.focus({preventScroll:true})};
+window.__late={I,step,flick,reset,draw,F,X,N,H,D,V,R,BREATH,RULE,get P(){return P},get O(){return O},get log(){return log},get t(){return t},get won(){return won}};
+}</script></body></html>
