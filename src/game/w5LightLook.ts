@@ -112,6 +112,37 @@ function washOver(under: Under, mix: Mix, vw: number, vh: number): HTMLCanvasEle
   return cv;
 }
 
+/**
+ * The two laid at the screen's own size, once: stretched from its small canvas over the whole screen it was the dearest picture of a World 5 frame
+ * (a fifth of 5-4's), and it hardly ever changes. Made only when the same light has been asked for WASH_STILL frames running, so a light that
+ * is passing over, or a view easing wider, stretches as before. Null: stretch it
+ */
+const WASH_STILL = 4;
+/** (a whole number of the screen's own pixels) */
+const whole = (v: number) => Math.abs(v - Math.round(v)) < 0.01;
+/** the view's scale when it lies square on the screen from its very corner (never while it shakes), else null */
+function square(ctx: CanvasRenderingContext2D): { x: number; y: number } | null {
+  const T = typeof ctx.getTransform === 'function' ? ctx.getTransform() : null;
+  return T && !T.b && !T.c && !T.e && !T.f ? { x: T.a, y: T.d } : null;
+}
+let full: { cv: HTMLCanvasElement; key: string } | null = null;
+let asked = { key: '', n: 0 };
+function washFull(both: HTMLCanvasElement, key: string, w: number, h: number): HTMLCanvasElement | null {
+  const k = `${key}|${w}x${h}`;
+  if (full && full.key === k && !canvasLost(full.cv, 'wash at full size')) return full.cv;
+  asked = asked.key === k ? { key: k, n: asked.n + 1 } : { key: k, n: 1 };
+  if (asked.n < WASH_STILL) return null;
+  const cv = full && !canvasLost(full.cv, 'wash at full size') ? full.cv : document.createElement('canvas');
+  cv.width = w;
+  cv.height = h;
+  const g = cv.getContext('2d');
+  if (!g) return null;
+  g.imageSmoothingQuality = 'low';
+  g.drawImage(both, 0, 0, both.width, both.height, 0, 0, w, h);
+  full = { cv, key: k };
+  return cv;
+}
+
 /** a small picture made once and stretched where it is wanted: a lamp's round warm light, the low sun's glow, a sunbeam or a moon shaft
  *  (soft across, fading down its length to nothing) */
 type Pic = 'warm' | 'sun' | 'beam' | 'shaft';
@@ -240,8 +271,21 @@ function paintSky(g: CanvasRenderingContext2D, which: 'sun' | 'moon', vw: number
  */
 export function drawLightRow(ctx: CanvasRenderingContext2D, vw: number, vh: number, mix: Mix, t: number, sources: readonly LightSource[] = [], cam = { x: 0, y: 0 }, under: Under | null = null): void {
   const both = under && washOver(under, mix, vw, vh);
-  if (both) stampSoft(ctx, 'wash', over!.key, both, 0, 0, vw, vh);
-  else layWash(ctx, mix, vw, vh);
+  if (both) {
+    const sq = square(ctx), W = sq ? vw * sq.x : 0, H = sq ? vh * sq.y : 0;
+    const own = sq && whole(W) && whole(H) ? washFull(both, over!.key, Math.round(W), Math.round(H)) : null;
+    if (own) {
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.drawImage(own, 0, 0);
+      ctx.restore();
+    } else {
+      const q = ctx.imageSmoothingQuality;
+      ctx.imageSmoothingQuality = 'low';
+      ctx.drawImage(both, 0, 0, both.width, both.height, 0, 0, vw, vh);
+      ctx.imageSmoothingQuality = q;
+    }
+  } else layWash(ctx, mix, vw, vh);
   const lit = mixed(mix, 'lights');
   if (!sources.length || lit <= 0.01) return;
   ctx.save();
