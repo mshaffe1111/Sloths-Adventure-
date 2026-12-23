@@ -35,6 +35,8 @@ const SCENES = [
   { toy: '6-3', name: 'd-low', at: { x: 'door', dx: -190, up: 70 }, s: 2, shots: [0.8] },
   { toy: '6-3', name: 'd-door', at: { x: 'door' }, s: 2, shots: [0.8] },
   { toy: '6-3', name: 'a-heron', at: { heron: 3 }, s: 5, shots: [0.3, 1.6, 2.6] },
+  // (each heron with him at the bill's end and at the back of her head, low and lifted: his feet on the painted head, ENG-W5D's find)
+  ...[0, 1, 2, 3].flatMap((k) => [['bill', -40], ['back', 26]].map(([n, dx]) => ({ toy: '6-3', name: `h${k + 1}-${n}`, at: { heron: k, dx }, s: 4, shots: [0.5, 2.6] }))),
   { toy: '6-3', name: 'b-look', at: { x: 'look' }, s: 3, shots: [1.6] },
   { toy: '6-3', name: '5e-pier', at: { row: 19, dx: 0 }, s: 2, shots: [0.8] },
   { toy: '6-3', name: '5f-piers', at: { row: 24, dx: 0 }, s: 2, shots: [0.8] },
@@ -76,7 +78,7 @@ await Promise.all([{ id: 'upright', viewport: { width: 390, height: 844 } }, { i
     window.__set = (at) => {
       const w = e.pieces.find((q) => q.kind === 'neighbours'), p = e.player, h = at.herd !== undefined ? w.herds[at.herd] : null;
       w.respawn(e.pieceHost);
-      if (at.heron !== undefined) at = { row: w.rows.indexOf(w.rows.filter((q) => q.row.who === 'heron')[at.heron]), dx: 0 };
+      if (at.heron !== undefined) at = { row: w.rows.indexOf(w.rows.filter((q) => q.row.who === 'heron')[at.heron]), dx: at.dx ?? 0 };
       if (at.x === 'door') { const st = e.currentStage; w.respawn(e.pieceHost); p.x = st.exitTotemX - 170 + (at.dx ?? 0); p.y = h0(e) - (at.up ?? 72) - 4; p.vx = p.vy = 0; p.grounded = false; p.swim = undefined; p.hanging = false; e.camera.x = p.x - 260; window.__t = 0; window.__w = 0; window.__seen = {}; return; }
       if (at.x) { const hr = w.rows.filter((q) => q.row.who === 'heron').pop(); at = { row: w.rows.indexOf(hr), dx: 420, high: 240 }; }
       p.x = h ? h.h.row.x - 60 : w.rows[at.row].row.x + at.dx; p.y = h ? h.h.y - 72 : w.rows[at.row].plat.y - 4;
