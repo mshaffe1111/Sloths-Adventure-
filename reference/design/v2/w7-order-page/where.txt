@@ -1,12 +1,18 @@
 {
-  CBA: 'C+B+A+ HOME wrong 0 29 s',
-  ACBA: 'A-C+B+A+ HOME wrong 1 33 s',
-  BCBA: 'B-C+B+A+ HOME wrong 1 33 s',
-  CABA: 'C+A-B+A+ HOME wrong 1 35 s',
-  ABCBA: 'A-B-C+B+A+ HOME wrong 2 37 s',
-  ABC: 'A-B-C+ no wrong 2 33 s',
-  BAC: 'B-A-C+ no wrong 2 36 s',
+  CBA: 'C+B+A+ HOME wrong 0 25 s',
+  ACBA: 'A-C+B+A+ HOME wrong 1 30 s',
+  BCBA: 'B-C+B+A+ HOME wrong 1 30 s',
+  CABA: 'C+A-B+A+ HOME wrong 1 32 s',
+  ABCBA: 'A-B-C+B+A+ HOME wrong 2 34 s',
+  ABC: 'A-B-C+ no wrong 2 34 s',
+  BAC: 'B-A-C+ no wrong 2 37 s',
+  'room 2 ACB': 'A+C+B+ HOME wrong 0 21 s',
+  'room 2 CAB': 'C+A+B+ HOME wrong 0 23 s',
+  'room 2 BACB': 'B-A+C+B+ HOME wrong 1 28 s',
+  'room 2 ABCB': 'A+B-C+B+ HOME wrong 1 26 s',
+  'room 2 CBAB': 'C+B-A+B+ HOME wrong 1 27 s',
   wrongRide: 'gone, empty hand seen after 1.3 s, back up after 3.3 s',
+  walkOver2: 'wrong 0',
   walkOver: 'pieces gone by themselves: 0, wrong 0',
-  random: '23 of 100 home, median 621 s, slowest 839, bad 0'
+  random: '31 of 60 home, median 532 s, slowest 889, bad 0'
 }

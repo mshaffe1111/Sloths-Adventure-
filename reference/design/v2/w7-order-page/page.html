@@ -13,11 +13,11 @@ button{margin-left:auto;font:700 16px/1 system-ui,sans-serif;min-height:44px;pad
 .in{max-width:980px;margin:0 auto;padding:clamp(26px,5vw,52px) max(16px,4vw)}
 </style></head><body>
 <canvas id="c" tabindex="0" role="img" aria-label="A small playable picture. Three stone pieces lie in a row over a pit. When Pokey and three stone sentries all stand on one it goes down and reaches to the right for a hand to hold. If there is none it carries them back up."></canvas>
-<div class="how"><p class="go">Get everybody to the lit door.</p><span><b>Drag</b> to walk</span><span><b>Flick up</b> to hop</span><button id="b" type="button">Start again</button></div>
+<div class="how"><p class="go">Get everybody across. There are two rooms.</p><span><b>Drag</b> to walk</span><span><b>Flick up</b> to hop</span><button id="b" type="button">Start again</button></div>
 <div class="in"><h1>Hold hands</h1>
 <p>Three pieces of the Golem lie in a row over a pit. Down there he could put himself together, if he only had something to hold on to.</p>
 <p>This is a sketch in gray shapes, not the game&rsquo;s art. Nothing is built. On the keys, the arrows walk and hop.</p></div>
 <script>{
 @game
-const b=document.getElementById('b');b.onclick=()=>{reset();c.focus({preventScroll:true})};
+const b=document.getElementById('b');b.onclick=()=>{reset(0);c.focus({preventScroll:true})};
 }</script></body></html>

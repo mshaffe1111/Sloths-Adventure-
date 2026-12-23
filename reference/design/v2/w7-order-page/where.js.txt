@@ -6,12 +6,13 @@ console.log(await p.evaluate(()=>{const o={};const key=d=>{K.ArrowRight=d>0;K.Ar
  // walk along the way to s (never stopping), then wait
  const to=(s,max=14)=>{let k=0;while(Math.abs(P.s-s)>5&&k++<max*60){const d=Math.sign(s-P.s)*(low(P.s)?-1:1);key(d);tick(1/60);T+=1/60}key(0)};
  // climb from below: he goes up the ramp, then left on the top floor
- const ride=i=>{if(low(P.s)){to(END-2)}const goal=P.s<Q[i].x0?Q[i].x1-18:Q[i].x0+18;to(goal);let k=0;const w=stat.wrong;while(k++<60*9&&Q[i].st!=='down'&&stat.wrong===w){tick(1/60);T+=1/60}if(stat.wrong>w){let j=0;while(Q[i].st!=='up'&&j++<300){tick(1/60);T+=1/60}return '-'}return Q[i].st==='down'?'+':'?'};
- const seq=l=>{reset();T=0;let r='';for(const ch of l){r+=ch+ride('ABC'.indexOf(ch))}to(2*END-LEFT-30);rest(4);return r+' '+(won>0?'HOME':'no')+' wrong '+stat.wrong+' '+T.toFixed(0)+' s'};
+ const ride=i=>{if(low(P.s)){to(P.s>END?END-2:LEFT+2)}const goal=P.s<Q[i].x0?Q[i].x1-18:Q[i].x0+18;to(goal);let k=0;const w=stat.wrong;while(k++<60*9&&Q[i].st!=='down'&&stat.wrong===w){tick(1/60);T+=1/60}if(stat.wrong>w){let j=0;while(Q[i].st!=='up'&&j++<300){tick(1/60);T+=1/60}return '-'}return Q[i].st==='down'?'+':'?'};
+ const seq=l=>{reset();T=0;let r='';for(const ch of l){r+=ch+ride('ABC'.indexOf(ch))}to(2*END-LEFT-30);const wr=stat.wrong;let k=0;while(!won&&k++<300){tick(1/60);T+=1/60}return r+' '+(won>0?'HOME':'no')+' wrong '+stat.wrong+' '+T.toFixed(0)+' s'};
  for(const l of ['CBA','ACBA','BCBA','CABA','ABCBA','ABC','BAC'])o[l]=seq(l);
+ const seq2=l=>{reset(1);T=0;let r='';for(const ch of l)r+=ch+ride('ABC'.indexOf(ch));rest(.5);return r+' '+(won>0?'HOME':'no')+' wrong '+stat.wrong+' '+T.toFixed(0)+' s'};for(const l of ['ACB','CAB','BACB','ABCB','CBAB'])o['room 2 '+l]=seq2(l);
  // how long from the start of a wrong ride to seeing it, and to being back
  reset();to(252);let a=0,seen=0,back=0;while(Q[0].st==='up'&&a<900){tick(1/60);a++}let k=0;while(k++<900){tick(1/60);if(!seen&&Q[0].st==='reach'&&Q[0].c>.25)seen=k/60;if(Q[0].st==='up'){back=k/60;break}}o.wrongRide='gone, empty hand seen after '+seen.toFixed(1)+' s, back up after '+back.toFixed(1)+' s';
  // walking over them without stopping: does one go?
- reset();to(700);rest(3);o.walkOver='pieces gone by themselves: '+Q.filter(q=>q.st!=='up').length+', wrong '+stat.wrong;
- let w=0,ts=[],bad=0;for(let r=0;r<100;r++){reset();let a=r*7919+3,h=0,d=0;T=0;const R0=()=>(a=(a*16807)%2147483647)/2147483647;while(!won&&T<900){if(h<=0){h=.3+R0()*3;d=[-1,0,1,0][R0()*4|0]}if(R0()<1/90)flick();h-=1/60;key(d);tick(1/60);T+=1/60;if(!isFinite(P.s+PY())||G.some(s=>way(s.s)===null)){bad++;break}}if(won){w++;ts.push(T)}}key(0);ts.sort((x,y)=>x-y);o.random=w+' of 100 home, median '+(ts[ts.length>>1]|0)+' s, slowest '+(ts.at(-1)|0)+', bad '+bad;return o}));
+ reset(1);to(700);rest(3);o.walkOver2='wrong '+stat.wrong;reset();to(700);rest(3);o.walkOver='pieces gone by themselves: '+Q.filter(q=>q.st!=='up').length+', wrong '+stat.wrong;
+ let w=0,ts=[],bad=0;for(let r=0;r<60;r++){reset(r%2);let a=r*7919+3,h=0,d=0;T=0;const R0=()=>(a=(a*16807)%2147483647)/2147483647;while(!won&&T<900){if(h<=0){h=.3+R0()*3;d=[-1,0,1,0][R0()*4|0]}if(R0()<1/90)flick();h-=1/60;key(d);tick(1/60);T+=1/60;if(!isFinite(P.s+PY())||G.some(s=>way(s.s)===null)){bad++;break}}if(won){w++;ts.push(T)}}key(0);ts.sort((x,y)=>x-y);o.random=w+' of 60 home, median '+(ts[ts.length>>1]|0)+' s, slowest '+(ts.at(-1)|0)+', bad '+bad;return o}));
 await p.evaluate(()=>{reset();size();for(let i=0;i<80;i++)draw()});await b.close()})()
