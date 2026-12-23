@@ -130,3 +130,6 @@ Dry, the sill is 300 px over the only floor below it. His highest double jump is
 **The filled cellar is still not 10 s in the middle.** The swim itself is short now; the rest is him looking for the way in.
 Two traps found on the way that a player would have met too: slots of 46 px between the stairs and the wall, and a pit beside the wheel's ledge.
 Still owed: 12 seeds, both hands, for the broken order, on the newer base.
+
+## The third row (1:15 PM): laid on ENG-W6TIDE's d36ab3b58c67541071a8c7b4a0f752bc5aad07cd, both settings. NOT PLAYED yet
+`plan67-gray-toy-3.ts.txt`. It answers the lead's look at the stills: no floor 50 to 89 px thick any more (those were the black boxes); six uneven ledges up to the high wheel, not eight even ones; five steps in the well, not seven. The mill goes along: the raft in its tank, a channel in the air (under one, over one, under one), three boards over gray, one bucket, the door. Owed: played in all orders, stills, a light at each wheel, what the steps are fastened to.
