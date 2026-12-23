@@ -46,8 +46,11 @@ export const SILL = 0;
 export const FALLS = {
   /** the temple's breath: from his step on the sill to the fall, and from his tread on a thin bay to its going (s) */
   breath: { normal: 2, easy: 2.5 },
-  /** the fall: the view goes along the hall, `go` s, each column falling as it comes by, stands `hold` s and comes home, `back` s; any press ends it (lookAlong.ts) */
-  go: 2, hold: 0.35, back: 0.5,
+  /** the fall: what is next to him goes first, `near` s with him in the picture; the view goes along the hall, `go` s, each column falling `ahead` s before it is there, stands `hold` s and comes home, `back` s,
+   *  to see the last square go at his feet; any press ends it (lookAlong.ts). With the breath, under 5 s on Easy too */
+  near: 0.15, go: 1.5, hold: 0.25, back: 0.45, ahead: 0.25,
+  /** the picture grows onto the hall: from this share of the breath, over this much of it */
+  grow: { from: 0.36, over: 0.6 },
   /** a square's fall, till it is gone (s) */
   drop: 0.95,
   /** he falls further than this in the hall: a heart, on Normal (px: three rows, and half a row of room, for the step or the hop he went off with) */

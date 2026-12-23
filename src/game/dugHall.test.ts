@@ -134,11 +134,11 @@ function stepOut(r: RealPlay, w: DugHallPiece): number {
   for (; f < 400 && mode(w) !== 'open'; f++) { r.frame({ right: f % 20 > 3, press: f === 9, jump: f === 9 }); assert.ok(Math.abs(r.p.x - x) < 3 && r.p.grounded, `he stands still while it falls (${r.p.x - x})`); }
   return f / 30;
 }
-test('he steps out on the sill: whole till then; a breath, and it falls out where he dug, and nowhere else; he is held under 6 s and no thumb shortens the breath; both settings', () => {
+test('he steps out on the sill: whole till then; a breath, and it falls out where he dug, and nowhere else; he is held under 5 s and no thumb shortens the breath; both settings', () => {
   for (const set of ['normal', 'easy'] as const) falling(FIRST_FALLS, (r, w) => {
     assert.deepEqual([...w.hall.rows], wholeHall(9, 8));
     const s = stepOut(r, w);
-    assert.ok(s >= FALLS.breath[set] - 0.1 && s < 6, `${set}: ${s.toFixed(1)} s`);
+    assert.ok(s >= FALLS.breath[set] - 0.1 && s < 5, `${set}: ${s.toFixed(1)} s`);
     const want = hallOf([...FIRST_FALLS.squares!, { x: 8, y: 6 }], 9, 9); // (and the way out, through the last bay)
     assert.deepEqual([...w.hall.rows], want);
     assert.equal(w.opened, false);
@@ -178,7 +178,7 @@ test('a thin bay: whole till he treads on it; a breath after, it goes, blocks an
     assert.deepEqual([...w.thin.values()].map((q) => q.t), [-1, -1, -1]);
   });
   // (what stands on a bay he hollowed is lost as it falls; one he left alone is not)
-  falling({ ...thinFalls, squares: [...thinFalls.squares!, { x: 2, y: 1 }] }, (r, w) => { stepOut(r, w); const t = things0(r).filter((q) => q.type === 'flower' || q.type === 'heart').map((q) => [Math.floor((q.x - w.hall.x0) / 320), q.collected]); assert.deepEqual(t, [[2, true], [3, false], [5, false]]); });
+  falling({ ...thinFalls, squares: [...thinFalls.squares!, { x: 2, y: 1 }] }, (r, w) => { stepOut(r, w); for (let i = 0; i < 45; i++) r.frame({}); const t = things0(r).filter((q) => q.type === 'flower' || q.type === 'heart').map((q) => [Math.floor((q.x - w.hall.x0) / 320), q.collected]); assert.deepEqual(t, [[2, true], [3, false], [5, false]]); });
 });
 test('a fall of more than three rows costs a heart on Normal and nothing on Easy; three rows cost nothing; the rock that goes from under his hand lets him go', () => {
   const deep: DugFalls = { squares: xy([[1, 1], [1, 2], [1, 3], [1, 4], [1, 5], [1, 6], [2, 6], [3, 1], [3, 2], [3, 3], [2, 3]]), door: { c: 2, r: 6 } };
