@@ -2,7 +2,7 @@
 
 **What no other level has: two ways up the same tower, side by side in one picture. All the way up you see the one you did not take, and a friend is on it.**
 Matt has picked the game, not yet the idea (`w7-ideas.md`, t-w7-scout: You go one way, he goes the other / Two games in one tower / The tower breathes). So this page holds only the house they all live in; what fills the storeys comes when he has chosen. Picture: `two-ways.png`. Everything is a GUESS or a sum; nothing is built or played.
-**Not 4-9:** the tower never turns and he never goes round it. It is cut open and seen from the side. And 5-4 has a fork too, but there the other road is gone once you have chosen. Here it never leaves the screen.
+**Not 4-9:** the tower never turns and he never goes round it. It is cut open and seen from the side. 5-4 has a fork too, but a small one, a picture long: a low road under a bough. Here the choice IS the level, and the other way never leaves the screen.
 
 ## What a child says
 **"I could see him in the window! He was in the dark and I was in the wind!"**
@@ -32,7 +32,7 @@ Matt has picked the game, not yet the idea (`w7-ideas.md`, t-w7-scout: You go on
 With one door and two crossings there are eight ways up. A child sees three legs of six in one go.
 
 ## A miss
-He lands on the ledges below or on the floor of the leg. The crossings go right through, so he never loses more than one leg, and never a storey he can't get back in under 12 s: that is the bar for every storey, and what the toy has to show first.
+He lands on the ledges below or on the floor of the leg. The crossings go right through, so he can never fall below the leg he is on. The bar: from any miss he is back where he was in under 12 s. The toy has to show that first.
 
 ## The last 20 seconds
 Both ways come out at the two ends of one long bench. The two halves of the wall are one picture now: ten friends round one table, all talking, and a gap. He stands in it. He turns to tell somebody. And somebody is there: the sentry, out of the other door, a breath late. He says nothing. The hat goes up. VERY. Then the door in the floor goes IN (as ruled, fault D in the journey).

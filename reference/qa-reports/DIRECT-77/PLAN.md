@@ -32,7 +32,7 @@ Then once more. The gold goes red, the floor falls away a little, it rolls by it
 
 ## Nothing idle over 4 s
 He is the one who pushes, so his thumb is always on something. The longest hold is 3.4 s, breath and row together (SUM); no 5 s of "right" on flat floor any more. The little one knows him after room 1, so from then on it is the short breath with the yawn.
-**The honest number:** of 24 rows 34 s are leaning against a sleeper. If a held thumb counts as "nothing to do", that is about a fifth of the level, just at the limit. Then I'd shorten the second breath (1.2) before I'd take out a room.
+**The honest number:** of 24 rows 34 s are leaning against a sleeper. If a held thumb counts as "nothing to do", that is about a fifth of the level, just at the limit. **Ruled 3:46 PM: a held thumb is not "nothing", but the second breath goes from 1.2 to 0.9 s all the same**, because waiting is what grows old, not pushing. That takes about 5 s off the sums here.
 
 ## For the engine
 | What | First room | State |
@@ -49,6 +49,6 @@ He is the one who pushes, so his thumb is always on something. The longest hold 
 | A test player who leans, and reads `rooms.json` | before any count | M |
 
 ## Where it is weak
-- **Room 6 is the longest thing, right before the end.** If a hand loses heart there: take out the far hole and the big one on the middle ledge. Then it is five rows, one way, 24 and 36 s (CHECKED), and the thought stays.
+- **Room 6 is the longest thing, right before the end.** If a hand loses heart there: take out the far hole and the big one on the middle ledge. Then it is five rows, one way, 24 and 36 s (CHECKED), and the thought stays. (The lead, 3:46 PM: take it without asking if 6 is too long when it is played.)
 - **Rooms 5 and 6 have the same trick** (one rolls over the other's back). If one goes, it is 5.
 - **What would prove it wrong:** a child who laughs with the stone and then does the same again. Then the laugh is the prize and not the lesson; so it must be a better joke to see him sink into the hollow. Try rooms 1 and 2 for that.

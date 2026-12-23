@@ -5,7 +5,7 @@ One cell is 80 x 80 px. '#' stone floor or wall, '.' air, 'L' the little one, 'S
  - a stone in a hole its own size lies flush and is a floor. A stone with one on its back can't be pushed. Stones don't push each other.
  - the hollow holds the little one. Pokey himself gets everywhere (a vine on every ledge): only a stone can be in a wrong place."""
 from collections import deque
-BREATH, AGAIN, ROLL, RUN, FALL = 2.0, 1.2, 175, 285, .35
+BREATH, AGAIN, ROLL, RUN, FALL = 2.0, 0.9, 175, 285, .35
 class Room:
     def __init__(s, name, pic, say=''):
         s.name, s.say = name, say; s.rows = [r for r in pic.split('\n') if r.strip()]; s.h, s.w = len(s.rows), len(s.rows[0].strip())
@@ -59,7 +59,7 @@ class Room:
         return dict(rows=best, ways=sum(ways[w] for w in wins if dist[w] == best), path=path[::-1], places=len(dist), dead=len(dist) - len(alive), alive=alive, E=E,
                     good=[m for m, b in first if b in alive], bad=[m for m, b in first if b not in alive])
 def clock(r, think):
-    """seconds for the shortest way: a look, the run to the stone, its breath (2.0 the first time, 1.2 after), the row"""
+    """seconds for the shortest way: a look, the run to the stone, its breath (2.0 the first time, 0.9 after), the row"""
     t, met, at = 0, {}, None
     for k, x, y, d, cx, cy, fell, n in r['path']:
         b = (x - d) * 80; t += think + (abs(b - at) / RUN + .5 if at is not None else .5); key = (k, x, y); t += AGAIN if met.pop(key, 0) else BREATH; met[(k, cx, cy)] = 1
