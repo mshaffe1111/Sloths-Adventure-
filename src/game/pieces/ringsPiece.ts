@@ -8,7 +8,7 @@ import { sound } from '../audio.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { OpenWaterRow } from '../openWater.ts';
 import { drawAfter, drawRiser, drawWarning, warmRings } from '../ringsArt.ts';
-import { GONE, grayAt, highOf, HIM, placesOf, RINGS, RINGS_SEEN, RISERS, ringsAt, ringsHit, ringsTimes, rootOf, SEE, type RingsPhase, type RingsRow, type RingsTimes } from '../ringsUp.ts';
+import { GONE, grayAt, highOf, placesOf, RINGS, RINGS_SEEN, RISERS, ringsAt, ringsHit, ringsTimes, rootOf, SEE, type RingsPhase, type RingsRow, type RingsTimes } from '../ringsUp.ts';
 
 /** one place now: where, the water's top there, how long since its rings began (s; under 0: it has not), what it does */
 export interface RingsNow { row: RingsRow; x: number; y: number; since: number; phase: RingsPhase; u: number; top: number; /** its rings' room, a side (px) */ room: number; /** the rings before these (s ago), for the last ring after it */ t: RingsTimes }
@@ -41,6 +41,7 @@ export class RingsPiece implements StagePiece {
 
   step(dt: number, host: PieceHost) {
     const p = host.player;
+    this.px = p.x; this.py = p.y;
     this.rows.forEach((row, i) => {
       const all = this.mine[i];
       if (row.at === 'him') { this.follow(row, i, all[0], dt, host); return; }
@@ -95,10 +96,15 @@ export class RingsPiece implements StagePiece {
     this.clock.fill(NaN);
     for (const q of this.now) { q.since = -1; q.phase = 'quiet'; q.u = 0; q.top = 0; }
   }
-  /** Dot's card keeps off the rings and where it will come up */
+  /** Dot's card keeps off the rings near him and all the way up to where a thing will hang, before it comes: a card is slower to move than a spear */
   guideWants(out: Array<{ x0: number; y0: number; x1: number; y1: number }>) {
-    for (const q of this.now) if (q.since >= 0 && q.phase !== 'quiet') out.push({ x0: q.x - Math.max(HIM.half, q.room), y0: q.y - highOf(q.row), x1: q.x + Math.max(HIM.half, q.room), y1: q.y + 20 });
+    for (const q of this.now) {
+      const x = q.since >= 0 ? q.x : q.row.at === 'him' && this.px > q.row.x0! && this.px < q.row.x1! ? this.px : NaN;
+      if (Math.abs(x - this.px) < SEE) out.push({ x0: x - 44, y0: (q.y || this.py) - highOf(q.row) - 10, x1: x + 44, y1: (q.y || this.py) + 20 });
+    }
   }
+  private px = NaN;
+  private py = 0;
 
   draw(ctx: CanvasRenderingContext2D, _layer: PieceLayer, host: PieceHost) {
     const v = host.view, x0 = v.x - 80, x1 = v.x + v.w / v.zoom + 80, y0 = v.y - 40, y1 = v.y + v.h / v.zoom + 260;
