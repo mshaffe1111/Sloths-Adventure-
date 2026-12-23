@@ -8,25 +8,25 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 const K = 1.44; // (a phone on its side: device px a view px)
-interface Cv { width: number; height: number; drew: Array<{ of: Cv; to: number[]; from: number[] }>; fills: number[][]; getContext(): unknown }
+interface Cv { width: number; height: number; drew: Array<{ of: Cv; to: number[]; from: number[]; plain: boolean }>; fills: number[][]; getContext(): unknown }
 const made: Cv[] = [];
 let camX = 0;
 function canvas(): Cv {
   const cv: Cv = { width: 300, height: 150, drew: [], fills: [], getContext: () => ctx };
   let raw = false;
-  const saved: boolean[] = [], state: Record<string, unknown> = { globalAlpha: 1, imageSmoothingQuality: 'high' };
+  const saved: Array<[boolean, unknown]> = [], state: Record<string, unknown> = { globalAlpha: 1, imageSmoothingQuality: 'high', imageSmoothingEnabled: true };
   const ctx = new Proxy(state, {
     get: (o, k: string) => {
       if (k in o) return o[k];
       if (k === 'isContextLost') return () => false;
       if (k.startsWith('create')) return () => ({ addColorStop() {} });
       if (k === 'getTransform') return () => ({ a: K, b: 0, c: 0, d: K, e: -Math.round(camX * K), f: 0 });
-      if (k === 'save') return () => void saved.push(raw);
-      if (k === 'restore') return () => void (raw = saved.pop()!);
+      if (k === 'save') return () => void saved.push([raw, state.imageSmoothingEnabled]);
+      if (k === 'restore') return () => { [raw, state.imageSmoothingEnabled] = saved.pop()!; };
       if (k === 'setTransform') return () => void (raw = true);
       // (every place in device px)
       const dev = (a: number[]) => (raw ? a : [a[0] * K - Math.round(camX * K), a[1] * K, a[2] * K, a[3] * K]);
-      if (k === 'drawImage') return (of: Cv, ...a: number[]) => void cv.drew.push({ of, from: a.length === 8 ? a.slice(0, 4) : [0, 0, of.width, of.height], to: dev(a.slice(-4)) });
+      if (k === 'drawImage') return (of: Cv, ...a: number[]) => void cv.drew.push({ of, from: a.length === 8 ? a.slice(0, 4) : [0, 0, of.width, of.height], to: dev(a.slice(-4)), plain: state.imageSmoothingEnabled === false });
       if (k === 'fillRect') return (...a: number[]) => void cv.fills.push(dev(a));
       return () => undefined;
     },
@@ -47,7 +47,8 @@ const flower = (x: number, far = 600, more: Partial<Moon> = {}): Moon => ({ x, y
 const LIT = MOON5.normal.shade + MOON5.normal.over + 0.4;
 const start = (moons: Moon[]) => { dropSoft(); made.length = 0; camX = 0; const run = new W5Moon(moons, []), screen = canvas(); run.t = LIT; return { run, screen, ctx: screen.getContext() as CanvasRenderingContext2D }; };
 const view = () => ({ x0: camX, x1: camX + VW, y0: 0, y1: VH });
-const stretched = (cv: Cv) => cv.drew.filter((d) => Math.abs(d.from[2] - d.to[2]) > 0.01 || Math.abs(d.from[3] - d.to[3]) > 0.01);
+/** drawn at another size with the browser's smoothing, a filter over every pixel (not one stamped plainly from its kept picture: softStamp.ts) */
+const stretched = (cv: Cv) => cv.drew.filter((d) => !d.plain && (Math.abs(d.from[2] - d.to[2]) > 0.01 || Math.abs(d.from[3] - d.to[3]) > 0.01));
 /** the canvases a light was stretched into (the art itself is painted with a gradient, never drawn into) */
 const kept = (screen: Cv) => made.filter((c) => c !== screen && c.drew.length > 0);
 
