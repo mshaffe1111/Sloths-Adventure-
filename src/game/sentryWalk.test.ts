@@ -41,6 +41,7 @@ test('WHEN TO KNOCK: two stripes off or more, up to four and a half (Easy the sa
   for (const s of BOTH) onToy(s, () => {
     const got = Object.fromEntries([90, 130, 220, 250, 330, 440, 480, 600].map((d) => [d, ask(s, d)]));
     for (const d of [220, 250, 330, 440, ...(s === 'easy' ? [] : [480])]) assert.equal(got[d], 'in', `${s}: ${d} px, ${JSON.stringify(got)}`);
+    const w = play(); w.put(T.face - 160); w.knock(); assert.equal(w.f().phase, 'shut', 'from 160 px off he hears nothing'); const v = play(); v.put(T.face - 130); v.knock(); assert.equal(v.f().phase, 'breath');
     assert.equal(got[600], 'shut', JSON.stringify(got)); assert.notEqual(got[90], 'in', `${s}: ${JSON.stringify(got)}`);
     console.log(`    ${s}: ${JSON.stringify(got)}`);
   });
@@ -80,7 +81,7 @@ test('SIX SECONDS (Easy eight), then the floor heals and lifts him out, he gets 
 test('IN IT HIMSELF: the face opens under him, he is in to his waist, hops out, or it lifts him out; it never holds him', () => {
   onToy('normal', () => {
     for (const hop of [true, false]) {
-      const q = play(); Object.assign(q.s(), { phase: 'rests', t: -99 }); q.put(T.face); q.knock(); q.till(() => q.f().phase === 'rest'); q.go(0.2); assert.ok(Math.abs(q.r.p.y - T.floor - 46) < 2 && q.r.p.grounded, `at ${q.r.p.y}`);
+      const q = play(); Object.assign(q.s(), { phase: 'rests', t: -99 }); q.put(T.face); q.knock(); q.till(() => q.f().up > 0); let air = 0; while (q.f().phase !== 'rest') { q.r.frame({}); if (!q.r.p.grounded) air++; } assert.equal(air, 0, `${air} frames in the air on the way down`); q.go(0.2); assert.ok(Math.abs(q.r.p.y - T.floor - 46) < 2 && q.r.p.grounded, `at ${q.r.p.y}`);
       if (hop) { q.r.frame({ press: true, jump: true, right: true }); q.go(0.8, { right: true, jump: true }); assert.ok(q.r.p.x > T.face + 60 && q.r.p.y <= T.floor + 1, `hop: ${Math.round(q.r.p.x)}, ${Math.round(q.r.p.y)}`); }
       else { q.till(() => q.f().phase === 'shut', {}, 6); assert.ok(q.r.p.grounded && Math.abs(q.r.p.y - T.floor) < 2); }
     }
