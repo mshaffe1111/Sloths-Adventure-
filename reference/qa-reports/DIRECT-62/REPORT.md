@@ -1,18 +1,31 @@
 # DIRECT-62: 6-2 "Flat Water", the report
 
-**State (4:27 PM ET, Wed 12-23):** accepted by the lead (c866a7f2f, played whole). On World 6's 769c4a856 plus ENG-W6A's 916b9c396 (the V's put-back). Every find of READ-2's two reads that is the level's is in; code head
-9db5a19ae719af03ec0c35ed8b51721dd65e766c.
-**Exact next step:** World 6's 6 PM base (take its side of theV.ts, engine.ts, fallPrice.ts; `reference/qa-reports/ENG-W6A/PUSH-6.md`): merge, look at the gray mud heap sideways, then lock, bots, drawcheck, frame time and the level's test once. The lead plays it
-whole. No full suite: once for all of World 6, on ENG-W6A's joined head (the lead).
+**State (5:06 PM ET, Wed 12-23):** accepted by the lead "as a road and as a picture" (7099e722c, played whole); his last points of 4:39, 4:52 and 5:00 PM are in. Code head
+fb3dcacf5488652dfe4afad11134b7f39592322d, on World 6's 769c4a856 plus ENG-W6A's 916b9c396.
+**Exact next step:** World 6's 6 PM base, by the hash ENG-W6A sends (take its side of theV.ts, engine.ts, fallPrice.ts; `reference/qa-reports/ENG-W6A/PUSH-6.md`): merge, look at the gray mud heap upright and sideways,
+then lock, bots, drawcheck, frame time and the level's test once. Last hash to ENG-W6A by 6:30 PM. No full suite: once for all of World 6, on ENG-W6A's joined head (the lead).
 
-## Frame time against 4-3 (bar 1.2x): NOT GREEN, a little over in two of four
-Three runs each on 9db5a19ae, no graphics card (logs/frametime-9db5a19ae.txt).
-| | median | worst spot |
-|---|---|---|
-| upright | 1.04 | **1.25**, at the door |
-| sideways | **1.21** | 0.95 |
+## The lead's last points
+| He asked | Now |
+|---|---|
+| never "black water"; not through a whole hang | "The gray doesn't scare me." (his cut, 5:00 PM). Up as he gets up from the inch, gone before he hangs (traced: adult Normal, kid Easy). On Easy it is never up in 2 of 4 plays: the grown bots are past it before its turn |
+| the red smear | the old look of the mud; ENG-W6MUD's gray heap comes with the 6 PM base |
+| harder by what he must READ | beat 8 ends in three wet roots, each dry in one place only: ahead of him, where he lands, in the middle. The lantern flower stands on it. stills/which-side-is-dry-fb3dcacf5.jpg |
+| the letter to 6-7 | out of 6-2. finds.test.ts is RED here until 6-7 (t-direct-56) is merged: its finds.ts moves World 6's note |
 
-The great trunks' one draw (`pieces/clawRootPiece.ts:296`) takes 16 to 21 ms of a 40 to 44 ms frame wherever they stand, for about a third of a million pixels: with ENG-STEPFOOT. At the door `readable.ts:70`, 7 of 41 ms. Sideways World 6's painted background draws a quarter more than 4-3's.
+**What a child loses, and what is not measured.** Hand-eye bots, Normal, tries lost a run: before, sure 0.25, ordinary 0.50, child 0.83; with two dry-side roots 0.30, 0.50, 1.17, then child 1.39 on a second set (18 plays); with
+three, child 1.17 (18 plays). Those differences are noise: `tools/inspect/vSkill.ts` does not know the mud, it only steps aside from the rings, so a root that asks him to read costs a bot nothing. A child who takes no notice of
+the V at all loses 56 a run and is helped on (105 times in 18 plays). A real child lies between; only a child can say where. Leaps and hangs (ENG-BOTS2's readings, about 0.2 each) come on top.
+
+## Frame time against 4-3 (bar 1.2x): GREEN with the lighter trunks
+| | median | worst spot | runs |
+|---|---|---|---|
+| 9db5a19ae upright | 1.04 | 1.25, at the door | 3 |
+| 9db5a19ae sideways | 1.21 | 0.95 | 3 |
+| 31d38ee06 with 58dc3bb1f (ENG-STEPFOOT's trunks) upright | **0.96** | 0.80 | 1 |
+| the same, sideways | **0.99** | 0.75 | 1 |
+
+No graphics card. The trunks' one draw took 16 to 21 ms of a 40 to 44 ms frame. Three runs again on the 6 PM base.
 
 ## The full suite, stopped by the lead's word (bd8516277: 391 of 1,117 files, three red)
 | Red | Now |
@@ -63,9 +76,8 @@ told the lead the harder place was the first such catch. That was wrong.)
 And he gave it only to one who landed within 60 px of the lip: 30 plays of 36, now all (`gives.near`, ENG-W6A's).
 
 ## What it is
-`src/game/direct/level62.ts`, ten beats, 20,068 px, heights written as px over the water. Test: `src/game/directLevel62.test.ts`. Stills: `tools/engine/d62shoot.mjs` (stands him
-anywhere, waits for the V to ring, reach or give). Words: `dotLinesData.ts`, `say.6-2.*`, one row each. Its goal is a sprint now, no longer stealth. The letter (`w6_note`) lies on the last
-bank until 6-7 ships.
+`src/game/direct/level62.ts`, ten beats, 20,732 px, heights written as px over the water. Test: `src/game/directLevel62.test.ts`. Stills: `tools/engine/d62shoot.mjs` (stands him
+anywhere, waits for the V to ring, reach or give). Words: `dotLinesData.ts`, `say.6-2.*`, one row each. Its goal is a sprint now, no longer stealth.
 
 | Beat | He does | Seen nowhere else |
 |---|---|---|
@@ -76,7 +88,7 @@ bank until 6-7 ships.
 | 5 | feeds him, in the arc of a hop; the low road is his | a fruit he flies into |
 | 6 | the first root cannot cost (192); the second asks him to be still (172) | nothing but two green eyes |
 | 7 | over, round, under | three knobs; a heart on the mud |
-| 8 | two pokes in a row | the old landing's posts and fallen boards |
+| 8 | two pokes in a row; then which side is dry, three times | the old landing's posts and fallen boards |
 | 9 | two long roots; when to spend the fruit; then foot, hang, foot | a tree at the very tip of a root |
 | 10 | gets the fruit back | great steps out of the swamp |
 
@@ -111,7 +123,7 @@ run. The lead: change nothing.
 ## Rough, plainly
 - The mud is a cut-out brown shape: the V's drawing, with ENG-W6MUD.
 - The last high bank: about half an upright screen is earth, as before the view moved.
-- Who never stops walking may miss "Not afraid of black water" or the jackfruit's line (2 of 8 plays each).
+- Who never stops walking may miss "The gray doesn't scare me." (Easy) or the jackfruit's line.
 
 ## Owed
 Bots with the fake input; seedlist --check; frame time against 4-3 (bar 1.2x); generality, registry and held-up again on the final head; the hand on the claw; the unit suite, lock, drawing and lines on the final head.
