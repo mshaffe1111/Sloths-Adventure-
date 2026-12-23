@@ -35,7 +35,7 @@ Head for each run is named; the drawing of the light was cut to half its area af
 | tsc; generalitycheck | clean; 24 literals, 24 known | ace0e9d5e |
 | My own tests | softMud 14, dotPlace 9, footprints 4, deepDive 3, lunchBell 4: 34 of 34 | ace0e9d5e |
 | Planted faults | 45 of 47 turn a test red; 2 did not, because a second guard already stops the same fault (see below) | - |
-| Test files that import a file I touched | first round, 549 files on 8f02d868: 10 files red, 9 of them on the brief's list of known reds; the tenth, w5ReachPieces, was red on my first base too and is green on the base now. Second round, 883 files on 5f98d82c7: still running at 12:50 PM: 185 done, none red | - |
+| Test files that import a file I touched | first round, 549 files on 8f02d868: 10 files red, 9 of them on the brief's list of known reds; the tenth, w5ReachPieces, was red on my first base too and is green on the base now. Second round, 883 files on 5f98d82c7: still running at 12:49 PM: 185 done, none red | - |
 
 Stills, both shapes, all looked at: `wall-and-mound`, `plug-and-what-it-held`, `dot`, `dot-over-water-and-seat`, `jackfruit`, `light-in-a-dug-hole`, `footprints`, `digging-under-water`, `spoon-to-the-table`, `deep-dive-in-6-4`, `the-V-mud-bank`.
 
@@ -75,7 +75,7 @@ All in one lookup, `mudPic` in `mudArt.ts` (MUD_FRAMES), but the jackfruit (JACK
 - Look at a piece in the level it is for. The deep-water camera, the strip under the rock and the missed spoon showed only there.
 
 ## Hours
-Start 10:04 AM, this page 12:50 PM. Work for this lane alone; no Hugging Face job, no money spent.
+Start 10:04 AM, this page 12:49 PM. Work for this lane alone; no Hugging Face job, no money spent.
 
 ## The planted faults that stayed green
 - *Prints in the air*: taking out the "is he on the ground" test changes nothing, because in the air he stands on no floor and no floor means no print.
