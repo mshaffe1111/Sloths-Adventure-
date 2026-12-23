@@ -1,4 +1,4 @@
-# 7-1 The Open Door: the plan (DIRECT-62, Wed 12-23). Paper only: Matt has not picked World 7
+# 7-1 The Open Door: the plan (DIRECT-62, Wed 12-23). ACCEPTED on paper by the lead, 3:16 PM. No level yet: Matt has not picked World 7
 
 **A child says:** "It heard me! It's just slow!" And at the hard place: "Don't go over it. Step on it and come BACK!"
 **The idea:** ask, then go. And a cracked tile does one of two things, and his feet decide which: he goes ON over it, and it was a road; he steps on it and BACK, and it is a weight.
@@ -73,8 +73,9 @@ S under an hour, M two to three hours: guesses.
 
 **Order:** beat 9 in gray first, with beat 8 before it as its lesson. If stepping BACK is not fun there, nothing else matters. Then beat 1. Then the row.
 
-## Changed from the brief, for the lead to rule
-1. **A crack holds 1.1 s, not a breath of 2.0.** Recommended: it is how long a crumbling floor holds today unless its level says otherwise, and with 2.0 a tile, its fall and the gate make 4.9 s; with 1.1 it is 4.0, and he is moving for most of it. The price: "late" has two lengths. The voice's kind is slow; a crack is only tired.
+## Changed from the brief: RULED yes, all four (the lead, 3:16 PM)
+**Two laws with it:** a cracked floor is whole again on every put-back; and from every state he can win (`w7-1-model/room.mjs`), which the level keeps as a test. ENG-STEPFOOT builds beats 8 and 9 in gray.
+1. **A crack holds 1.1 s, not a breath of 2.0.** It is how long a crumbling floor holds today unless its level says otherwise, and with 2.0 a tile, its fall and the gate make 4.9 s; with 1.1 it is 4.0, and he is moving for most of it. The price: "late" has two lengths. The voice's kind is slow; a crack is only tired.
 2. **The first door does not open its eyes at once,** as every other face does. It is asleep. One eye, after the breath.
 3. **In beat 6 he chooses the order;** the brief had only the greed. The petal is still behind the near gate.
 4. **"A road or a weight, never both" becomes ON or BACK.** The same law, but in his feet.
