@@ -77,6 +77,8 @@ One hall, one floor, left to right, 2,100 px. Upright the ordinary picture. Dust
 
 **Aim:** a sure hand 35 to 40 s, a child under 90.
 
+**AS BUILT, 65fa3e357, my go at 6:14 PM.** Changed since this page, by the lead: **one at a time.** A tile bears one of them, not two; Pokey stops beyond it and they come one by one; if he runs, they run after him and go down. Six tiles, the third sleeper at x 1650, the door at 2720. My sum for two on one tile is gone, and no word is said about it. "It wants two of them." after 3 s at the door, also for him who woke nobody. Played by script: 38 s Normal, 39 s Easy.
+
 **Added by the lead, about 5:15 PM:** a clean sleeper is also woken by the friend's foot as he walks past, so nothing can be stuck. It costs the same breath, he comes later and further back, and waits at a tile that is down. The dusty one is never woken by it.
 
 ## Words
