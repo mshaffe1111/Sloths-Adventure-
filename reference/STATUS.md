@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Wed 12-23, 9:14 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Wed 12-23, 9:26 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead's branch is `claude/practical-hopper-ddpvwh` (this session can push only there). Helpers read RULES.md, the cards and the methods from
@@ -95,6 +95,11 @@ has gone through it at phone size, start to finish, both shapes, AND Matt has se
   5-9: the replay cured (cause traced; nine plays red then green), the crux is room 12's answer in the DARK (13 / 34 / 52), whole level child 5 to 6, grown-up about 2: ACCEPTED by numbers. Newest that builds: 67dbf8582. The lead plays it now; stills of the dark step and the replay owed.
   5-7: sky's edge cured; short bough cured; ENG-BOTS2 read the camp's first bough 49 / 41 / 23 against DIRECT-57's 0 / 22 / 32: being settled; bots' totals asked. ENG-BOTS2: Easy is not harder than Normal for a child anywhere it can read in 5-6 to 5-8.
   ENG-STEPFOOT: only the RAIL trolley (5-6) gets the leading view, 33% across, no swing; floor trolleys of 5-1 and 5-7 and World 2's logs stay as live (36 plays, 186,546 frames, 0 differ, on an earlier build of the cut). ENG-W6A fb381b8af: light-shaped water ACCEPTED; proof running, then it rests till Matt's mains.
+- **9:26 AM.** The lead PLAYED 5-9 (67dbf8582), 5-5 and 5-6 (14546592a with ENG-LIGHT 394ca3503), both shapes: all to the door. (looks/mist-0930.jpg)
+  Sent back: ENG-LIGHT, 5-5's dark mist block near x 5,960, and 5-6's brown curtain (its three moods had no lilac): hash 10:15 to 10:35. DIRECT-55, a 19 s and a 10 s wait at x 4,494 and 7,069 (pot's clock, or the bot). ENG-W5T, 5-8's card lies on the next lily and the moonflower; the rest of its cure ACCEPTED; hash 10:45.
+  5-9: five rooms back was the golden orchid's price (11, 8, 12, 13 share one door), not a fault. RULED: 13 leaves that chain, the crux starts at its own door. Easy's lit petals in 7, 8, 12 are to hold him (child now 24 to 35 in 100, bar 15).
+  5-6: rose cloth and name card ACCEPTED. REL-51's work is on t-eng-longframes; THE TIMING TOOL IS NOW d2e19ce63.
+  J9's FULL SET OVER FOUR MACHINES (ENG-W5JOIN, REL-52, ENG-W6A, REL-51; frame checks on DIRECT-58's), all on one hash; script and lists from ENG-W5JOIN by 11:00. Alone it would take till about 3:15 PM; shared, about 1:15 to 1:30 (the lead's sum). a99f7d30b's suite was cut off at 1,074 of 1,095; the last 21 run on 848a662a7. darkBots 42 of 42.
 
 ## Lanes (all on Opus 5.6; all running from 6:26 AM 12-23 but the resting ones)
 DIRECT-55 session_01FhBbYMTA8EL4Qp4ya7AH7K | DIRECT-56 session_01FhBbYKFw9T7FoCtTwYtyMt | DIRECT-57 session_01FhBbYNQ57hHgAAczi5PGfS | DIRECT-58 session_01FhBbYM5cpzCauXkxtV3aSX |
