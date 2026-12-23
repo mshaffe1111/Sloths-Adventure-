@@ -1,0 +1,20 @@
+THE DAY, Wed 12-23 (from the lead, 6:30 AM ET). Every lane reads this once, after RULES.md and its card.
+
+MATT, 6:18 AM, typed to the lead: "Let's do 0.10.20. And let's start up working at the same rate we were working yesterday."
+0.10.20 is PR #97 (he merges it). TODAY'S AIM: release B, 5-5 to 5-9, good enough that he does not say of it what he said of 4-9:
+"4-9 is just thrown together... Dont know where to climb... dont ever half ass a level like this again."
+
+BASE: J7.1, 1e98c9f6942d09bb6448e080625ad0e476ec8283 (t-eng-w5join). Merge it into your branch first. ENG-W5JOIN makes J8 from it (0.10.20's candidate
+4f2bc1710, b89e3d260, 5-7's eb2dc1b1f), hash to follow; a level need not wait for J8.
+
+THE LEAD PLAYED ALL FIVE ON J7.1 (start to door, both shapes, every sheet opened). Nothing floats, every way on reads. What is not good enough:
+1. HARD ENOUGH: median tries lost on Normal, kid / grown-up, against the page (briefs-1222/HARDER.txt): 5-5 0/0 (wants 3-4 / 1-2); 5-7 1/0 (5 / 2); 5-8 0/0 by bots, 16% of
+   an ordinary hand's wave crossings; 5-6 4/1.5 and 5-9 3/3: fine. The bots hardly ever miss a leap and always count right, so from today a place
+   is ALSO judged by the human hand (DIRECT-58 puts its hand into tools/difficulty as one shared tool). Never a trap, never a tighter thumb than the piece's own window:
+   hard comes from something he can read, seen once safely first.
+2. EACH EVENING ITS OWN: 5-6 and 5-9 are the same grey-violet picture with washed-out flowers.
+3. THINGS HE STANDS ON stand forward from what is behind them (5-8's posts; 5-7's near-black far trees).
+
+HOW: levels are data only; an engine fault goes to the engine line. One level, one builder. Look at your own stills at phone size, both shapes, before you
+say done. Push often. Report: hash, worst first, CHECKED or REPORTED. Times from `date`. Slow runs: split them and run the parts side by side, never fewer checks.
+No Hugging Face run without the lead.
