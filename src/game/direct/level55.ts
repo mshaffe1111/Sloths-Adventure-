@@ -95,7 +95,12 @@ export function build55(s: Setting): DirectLayout {
   const beat = (name: string, x0: number, x1: number, r: Partial<Beat>) => {
     const petals = r.petals ?? [];
     // (Easy: a heart just past every resting place, plain flag or orchid, so no stretch from one to the next goes without one. The lead, 12-22)
-    const hearts = easy ? [...(r.flags ?? []), ...(r.posts ?? [])].map((q) => at(q.x + (petals.some((p) => Math.abs(p.x - q.x - 60) < 50) ? 120 : 60), q.floor)) : [];
+    const past = (q: { x: number; floor: number }, by: number) => {
+      const floor = (r.floors ?? []).find((f) => f.y === q.floor && q.x >= f.x0 && q.x <= f.x1), near = petals.some((p) => Math.abs(p.x - q.x - by) < 50);
+      return at(Math.min(q.x + (near ? 120 : by), (floor?.x1 ?? Infinity) - 8), q.floor);
+    };
+    // (90 past an orchid: clear of its stump's roots)
+    const hearts = easy ? [...(r.flags ?? []).map((q) => past(q, 60)), ...(r.posts ?? []).map((q) => past(q, 90))] : [];
     beats.push({ name, x0, x1, ...r, ...(hearts.length ? { hearts } : {}) });
   };
   const F = X.flags;

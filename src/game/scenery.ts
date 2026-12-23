@@ -2270,12 +2270,15 @@ function drawFitted(ctx: CanvasRenderingContext2D, img: HTMLImageElement, part: 
   for (let x = x0; x < vw; x += pitch) {
     const px = snapDev(x, k);
     const dx = Math.round(px * k);
+    // (DIRECT-55, 5-5's dusk: a copy runs a pixel or two over the next so that no gap shows; but while one mood's strip comes in over the other's, half
+    //  there, those pixels were laid twice and stood as a dark upright line in the sky. Then each copy ends where the next begins)
+    const own = stripLit && ctx.globalAlpha < 1 ? (Math.round(snapDev(x + pitch, k) * k) - dx) / r : bw;
     // just the part of the copy that is on screen (whole rows and columns of the canvas: at r 1 each lands on a whole device pixel)
     const sy = Math.max(ink, Math.floor(-y0 / r));
     const sh2 = Math.min(cv.height, Math.ceil((Hd - y0) / r)) - sy;
     for (const [b0, b1, b2, b3] of boxes) {
       const sx = Math.max(0, Math.floor((Math.max(c0, b0) - dx) / r));
-      const sw = Math.min(bw, Math.ceil((Math.min(c1, b1) - dx) / r)) - sx;
+      const sw = Math.min(bw, own, Math.ceil((Math.min(c1, b1) - dx) / r)) - sx;
       const ry = Math.max(sy, Math.floor((b2 - y0) / r));
       const rh = Math.min(sy + sh2, Math.ceil((b3 - y0) / r)) - ry;
       if (sw > 0 && rh > 0) ctx.drawImage(cv, sx, ry, sw, rh, (dx + sx * r) / k, (y0 + ry * r) / k, (sw * r) / k, (rh * r) / k);
@@ -2288,11 +2291,11 @@ function drawFitted(ctx: CanvasRenderingContext2D, img: HTMLImageElement, part: 
       }
     }
     // (a screen taller than any phone: the sky's top row carries on up to the edge)
-    if (sky && skyTop > 0) ctx.drawImage(cv, 0, f.sky0, bw, 1, px, 0, (bw * r) / k, skyTop + 1 / k);
+    if (sky && skyTop > 0) ctx.drawImage(cv, 0, f.sky0, Math.min(bw, own), 1, px, 0, (Math.min(bw, own) * r) / k, skyTop + 1 / k);
     // the strip's last rows carry on down to the bottom of the view (up a climb the camera is in the air: drawStrip)
     if (gap > 0 && f.foot && stripLit) {
       // (ENG-LIGHT: the foot under its own columns only, stamped at the screen's own pixels: softStamp.ts)
-      const l = Math.max(c0 - soft, dx), n = Math.min(c1, dx + bw * r) - l;
+      const l = Math.max(c0 - soft, dx), n = Math.min(c1, dx + Math.min(bw, own) * r) - l;
       if (n > 0) stampSoft(ctx, `foot ${part} ${fitGrade}`, String(footId(f.foot)), f.foot, dx / k, top + dh - 1 / k, (bw * r) / k, gap + 2, ((gap + 2) * rowsToStop(top + dh - 1 / k, gap + 2, FOOT_H)) / FOOT_H, (l - dx) / (bw * r), (l - dx + n) / (bw * r));
     } else if (gap > 0 && f.foot) {
       const fy = top + dh - 1 / k, rows = rowsToStop(fy, gap + 2, FOOT_H);
