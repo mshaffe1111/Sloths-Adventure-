@@ -20,7 +20,7 @@ export const TIDE_WORDS = {
   dig: 'Wet mud! Push on against it!',
   push: 'Push on against the wheel!',
   sea: 'The sea is coming in! It carries you!',
-  home: 'The mud is waking up. Swim home!',
+  home: 'The gray is waking up. Swim home!',
   raft: 'The water lifts the raft. Hop!',
   sinks: 'It sinks. There is a way under!',
   gray: 'It only climbs when you climb.',

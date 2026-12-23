@@ -493,8 +493,10 @@ const PAINT: Record<WaterFrame, (g: CanvasRenderingContext2D, w: number, h: numb
     if (m) {
       const f = MIRROR, th = (w * (f.line - f.top)) / m.naturalWidth;
       g.save();
-      // (in an hour of its own they are only a shade in it: the strip they come from is daylight's)
-      g.globalAlpha = skyHour() ? 0.3 : 0.62;
+      // (in an hour of its own they lend it their light and shade and none of their colour: the strip they come from is daylight's, and its browns
+      //  over the night's gray made it nearly black earth)
+      g.globalAlpha = skyHour() ? 0.42 : 0.62;
+      if (skyHour()) g.globalCompositeOperation = 'luminosity';
       g.translate(0, th);
       g.scale(1, -1);
       g.drawImage(m, 0, f.top, m.naturalWidth, f.line - f.top, 0, 0, w, th);
@@ -718,10 +720,12 @@ export function drawClearFront(ctx: CanvasRenderingContext2D, r: OpenWaterRow, b
   if (b <= a) return;
   // (down to each bed's sand: the earth under a shelf is not under water)
   ctx.fillStyle = veilNow();
-  const out = shore(r.y, stands);
+  const out = shore(r.y, stands), m = ctx.getTransform?.(), k = m?.a || 0;
+  // (each side on a whole px of the canvas: two floors' veils side by side met in a light hair)
+  const px = (x: number) => (k ? (Math.round(x * k + m.e) - m.e) / k : x);
   for (const q of beds) {
     const l = Math.max(a, q.w0), e = Math.min(b, q.w1), foot = Math.min(v.y1, q.y + 8);
-    const fill = (x0: number, x1: number, top: number) => { if (x1 > x0 && foot > top) ctx.fillRect(x0, top, x1 - x0, foot - top); };
+    const fill = (c: number, d: number, top: number) => { const x0 = px(c), x1 = px(d); if (x1 > x0 && foot > top) ctx.fillRect(x0, top, x1 - x0, foot - top); };
     const s = out.length ? out.filter((k) => k.x1 > l && k.x0 < e).sort((x, y) => x.x0 - y.x0) : NONE;
     let x = l;
     for (const k of s) { fill(x, k.x0, Math.max(q.top ?? 0, r.y + 4)); fill(Math.max(x, k.x0), Math.min(e, k.x1), k.foot); x = Math.max(x, Math.min(e, k.x1)); }

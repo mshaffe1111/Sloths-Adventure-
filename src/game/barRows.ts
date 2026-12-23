@@ -25,7 +25,12 @@ import type { ClockDef } from './stageKit.types.ts';
 import type { Platform, Vine } from './types.ts';
 
 /** a liana: where it hangs from (x, the y of its top) and the y of its foot */
-export interface LianaRow { x: number; top: number; bottom: number; /** a soldiers' hanging line (Vine.line): drawn as a rope from a pulley */ line?: true }
+export interface LianaRow { x: number; top: number; bottom: number; /** a soldiers' hanging line (Vine.line): drawn as a rope from a pulley */ line?: true; /** [ENG-W6TIDE] it swings by itself, as a wild one does (vines.ts swingSetup): a level with no tempo may hang it */ free?: true }
+/** what is wrong with a level's free lianas, in words */
+export const freeFaults = (rows: readonly LianaRow[], tempo: boolean): string[] => rows.filter((l) => l.free).flatMap((l) => [
+  ...(tempo ? [`the free liana at x ${Math.round(l.x)}: this level has a tempo, and every liana in it swings the bar`] : []),
+  ...(l.bottom - l.top < LIANA_MIN ? [`the liana at x ${Math.round(l.x)}: ${Math.round(l.bottom - l.top)} px long, under the ${LIANA_MIN} px of a swing`] : []),
+]);
 /** a drip: its column (x), where it hangs (`top`) and the floor it bursts on (`land`, a floor's top), its beat and what it costs */
 export interface DripRow { x: number; top: number; land: number; clock: string; shift?: number; cost: PodCost }
 /** a lit cap: its left end, the y of its top and its width (CAP_ROW.w when unsaid), on a stage beat (its clock, its stagger) */
