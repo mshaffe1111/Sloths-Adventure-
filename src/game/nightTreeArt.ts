@@ -6,8 +6,8 @@
 import { BEASTS, boughY, HIS, topOf, TREE, type Beast, type Hollow, type NightTree } from './nightTree.ts';
 
 const G = { night: '#23252f', star: '#6d7080', moon: '#8d90a0', leaf: '#2d303c', leaf2: '#343846', inside: '#31333f', grain: '#3a3c49', bark: '#555866', bark2: '#626574', barkDark: '#434552', hole: '#14151b', rim: '#7d8090',
-  bough: '#a9acb9', boughTop: '#c9ccd6', boughUnder: '#6b6e7d', ground: '#3f424e', groundTop: '#7d8090', edge: '#17181f', eye: '#fff3c4', cream: '#eceef4', blanket: '#7f8a86', blanket2: '#96a19d', log: '#8a8d9b', logEnd: '#b9bcc8' } as const;
-const FUR: Readonly<Record<Beast['kind'], { body: string; pale: string; dark: string }>> = { tayra: { body: '#6f7280', pale: '#dcdee6', dark: '#3b3d49' }, ocelot: { body: '#c3c6d1', pale: '#f0f1f6', dark: '#4a4c5a' }, harpy: { body: '#8b8e9d', pale: '#f0f1f6', dark: '#4a4c5a' } };
+  bough: '#a9acb9', boughTop: '#c9ccd6', boughUnder: '#6b6e7d', ground: '#3f424e', groundTop: '#7d8090', edge: '#17181f', eye: '#fff3c4', cream: '#eceef4', blanket: '#7f8a86', blanket2: '#96a19d', log: '#9b9eac', logEnd: '#d5d8e1', root: '#4b4e5b' } as const;
+const FUR: Readonly<Record<Beast['kind'], { body: string; pale: string; dark: string }>> = { tayra: { body: '#9a9dac', pale: '#eceef4', dark: '#5d6070' }, ocelot: { body: '#c3c6d1', pale: '#f0f1f6', dark: '#4a4c5a' }, harpy: { body: '#a6a9b7', pale: '#f0f1f6', dark: '#5d6070' } };
 const TAU = Math.PI * 2;
 type C = CanvasRenderingContext2D;
 const oval = (c: C, x: number, y: number, a: number, b: number, f: string, turn = 0) => { c.fillStyle = f; c.beginPath(); c.ellipse(x, y, Math.max(0.1, a), Math.max(0.1, b), turn, 0, TAU); c.fill(); };
@@ -37,7 +37,7 @@ function eyes(c: C, x: number, y: number, gap: number, r: number, open: number, 
 
 /** one of them, its feet at (0, 0), going right. `leg` its step, `k` how it feels */
 function beast(c: C, b: Beast, t: number, set: 'normal' | 'easy') {
-  const f = FUR[b.kind], over = b.mode === 'over', walk = Math.sin(t * (6 + b.quick * 3 + b.times * 3)) * (b.up >= 0 && b.mode === 'stroll' && b.yawn < 0 ? 1 : 0), cross = b.hits > 0 || b.times > 0 || (b.start >= 0 && !over), yawn = b.yawn >= 0 ? Math.sin(Math.PI * Math.min(1, b.yawn / 0.8)) : 0;
+  const f = FUR[b.kind], over = b.mode === 'over', walk = Math.sin(t * (b.climb ? 26 : 6 + b.quick * 3 + b.times * 3)) * (b.climb ? 1.4 : b.up >= 0 && b.mode === 'stroll' && b.yawn < 0 && b.sits <= 0 ? 1 : 0), cross = b.hits > 0 || b.times > 0 || (b.start >= 0 && !over), yawn = b.yawn >= 0 ? Math.sin(Math.PI * Math.min(1, b.yawn / 0.8)) : 0;
   c.save(); c.translate(b.x, b.y);
   if (over) {
     // (on its back: rolling as it goes, else rocking; near the end its legs are going)
@@ -53,8 +53,11 @@ function beast(c: C, b: Beast, t: number, set: 'normal' | 'easy') {
     if (b.kind === 'harpy') line(c, [[46, -1], [55, 3], [46, 6]], 4, f.dark);
     c.restore(); return;
   }
-  c.scale(b.d, 1);
-  if (b.again >= 0) c.translate(Math.sin(b.again * 60) * 3, 0);
+  // (up the bark she goes, belly to it, all legs)
+  if (b.climb) { const e = -b.d; c.translate(e * 14, 0); c.scale(e, 1); c.rotate(-Math.PI / 2); c.translate(36, 0); }
+  else { c.scale(b.d, 1); if (b.again >= 0) c.translate(Math.sin(b.again * 60) * 3, 0); }
+  // (and sits there, getting her breath)
+  if (b.sits > 0 && b.up >= 0) c.scale(1 + Math.sin(t * 11) * 0.03, 0.86 + Math.sin(t * 11) * 0.05);
   if (b.kind === 'harpy') {
     const air = b.hop >= 0 || b.up < 0, w = air ? Math.sin(t * 24) * 20 : 0;
     for (const x of [-6, 7]) line(c, [[x, -14], [x + 1, -2], [x + 7, 0]], 4.5, f.dark);
@@ -124,15 +127,23 @@ export function drawNightTree(c: C, t: NightTree, v: { x: number; y: number; w: 
   // its leaves, over the top bough
   c.fillStyle = G.leaf2; c.beginPath(); for (let i = 0; i < 13; i++) { const x = l - 150 + i * (r.w + 300) / 12, y = top - 236 - (i * 37 % 50); c.moveTo(x + 92, y); c.arc(x, y, 92, 0, TAU); } c.fill();
   c.fillRect(l - 240, y0, r.w + 480, Math.max(0, top - 240 - y0));
+  c.fillStyle = G.leaf; c.beginPath(); for (let i = 0; i < 34; i++) { const x = l - 130 + (i * 149) % (r.w + 260), y = top - 262 - (i * 97) % 420; c.moveTo(x, y); c.quadraticCurveTo(x + 24, y - 22, x + 52, y); c.quadraticCurveTo(x + 24, y + 22, x, y); } c.fill();
   // the ground
   c.fillStyle = G.ground; c.fillRect(v.x - 40, F, vw + 80, v.y + vh + 80 - F); c.fillStyle = G.groundTop; c.fillRect(v.x - 40, F, vw + 80, 6);
+  // (its roots go down in it)
+  c.strokeStyle = G.root; c.lineCap = 'round'; c.beginPath(); c.lineWidth = 16;
+  for (const [a, dx, dy] of [[-30, -150, 120], [40, -60, 210], [150, -30, 170], [280, 20, 260], [410, 40, 160], [520, 70, 220], [r.w + 30, 150, 130]]) { c.moveTo(l + a, F + 14); c.quadraticCurveTo(l + a + dx * 0.2, F + dy * 0.6, l + a + dx, F + dy); }
+  c.stroke(); c.beginPath(); c.lineWidth = 8;
+  for (const [a, dx, dy] of [[10, -90, 330], [215, 60, 400], [345, -50, 350], [500, 120, 380]]) { c.moveTo(l + a, F + 30); c.bezierCurveTo(l + a + 20, F + dy * 0.4, l + a - 30 + dx, F + dy * 0.6, l + a + dx, F + dy); }
+  c.stroke();
   t.hollows.forEach((h, i) => hollow(c, t, h, i, time));
   // the log, on two lianas from the lowest bough; split, its halves hang
   if (r.log) {
     const L = r.log, x = l + L.x, y = F - L.over, h = 34, hit = t.log.t >= 0 && t.log.t < 0.5 ? Math.sin(t.log.t * 40) * 6 * (1 - t.log.t * 2) : 0;
     if (t.log.left > 0) {
       c.fillStyle = G.log; c.beginPath(); c.roundRect(x - L.w / 2, y - h - Math.abs(hit), L.w, h, 15); c.fill(); oval(c, x - L.w / 2 + 9, y - h / 2 - Math.abs(hit), 9, h / 2, G.logEnd); oval(c, x - L.w / 2 + 9, y - h / 2 - Math.abs(hit), 5.5, 11, G.hole);
-      line(c, [[x - 14, y - h + 9 - Math.abs(hit)], [x + 28, y - h + 9 - Math.abs(hit)]], 2.6, G.boughUnder);
+      line(c, [[x - 14, y - h + 9 - Math.abs(hit)], [x + 28, y - h + 9 - Math.abs(hit)]], 2.6, G.boughUnder); line(c, [[x - 6, y - 9 - Math.abs(hit)], [x + 32, y - 9 - Math.abs(hit)]], 2.6, G.boughUnder);
+      for (const k of [-20, 26]) line(c, [[x + k, y - h - 2 - Math.abs(hit)], [x + k, y + 2 - Math.abs(hit)]], 5, G.leaf);
       for (let k = 0; k < L.bumps - t.log.left; k++) line(c, [[x - 4 + k * 18, y - Math.abs(hit)], [x + 2 + k * 18, y - 12], [x - 3 + k * 18, y - 20], [x + 3 + k * 18, y - h + 4]], 3, G.edge);
     } else for (const s of [-1, 1]) { const a = s * (0.9 + 0.12 * Math.sin(time * 2 + s)) * Math.min(1, t.log.t * 4); c.save(); c.translate(x + s * L.w / 2, F - TREE.storey + TREE.thick - 4); c.rotate(-a); c.fillStyle = G.log; c.beginPath(); c.roundRect(s < 0 ? 0 : -L.w / 2 + 2, 0, L.w / 2 - 2, 20, 9); c.fill(); c.restore(); }
   }

@@ -14,7 +14,7 @@ let red = 0;
 for (const way of arg('ways', 'two,three,all').split(',') as TreeToy[]) for (const set of ['normal', 'easy'] as const) for (const react of [...arg('react', '3,9,15').split(',').map(Number), -1]) {
   const nights: number[] = [], beds: number[] = [], n: Record<string, number> = {}; let idle = 0, idleSum = 0, up = 0, all = 0;
   for (let seed = 0; seed < Number(arg('seeds', '3')); seed++) {
-    const r = chairToy(NIGHT_TREE_TOY, () => nightTreeLayout(way), set), P = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'nightTree') as unknown as NightTreePiece, T = P.tree, h = new TreeHand(P, Math.max(0, react), react < 0), over = new Map<number, number>();
+    const r = chairToy(NIGHT_TREE_TOY, () => nightTreeLayout(way), set), P = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'nightTree') as unknown as NightTreePiece, T = P.tree, h = new TreeHand(P, Math.max(0, react), react < 0, seed * 7 + 3), over = new Map<number, number>();
     for (let i = 0; i < seed * 17; i++) r.frame(i < seed * 6 ? { right: true } : {});
     let since = 0, began = 0, k = 0;
     for (let f = 0; f < secs / DT; f++) {
@@ -26,6 +26,6 @@ for (const way of arg('ways', 'two,three,all').split(',') as TreeToy[]) for (con
   }
   const s = (q: number[]) => (q.length ? `${Math.min(...q).toFixed(1)} to ${Math.max(...q).toFixed(1)}, middle ${q.sort((a, b) => a - b)[q.length >> 1].toFixed(1)} s` : 'none');
   if (react >= 0 && !nights.length) { red++; console.log('RED: no night ended'); }
-  console.log(`${way.padEnd(5)} ${set.padEnd(6)} ${react < 0 ? 'never looks' : `looks ${(react * DT).toFixed(1)} s`}: ${nights.length} nights (${s(nights)}); in bed ${n.tucked ?? 0} (after ${s(beds)}); up again ${n.up ?? 0}, at a full one ${n.full ?? 0}, yawns ${n.yawn ?? 0}, bumps ${n.bump ?? 0}, log ${(n.log ?? 0) + (n.split ?? 0)}, leaps ${n.leap ?? 0}; nobody to bump: longest ${idle.toFixed(1)} s, ${(100 * idleSum / all).toFixed(0)}% of the time`);
+  console.log(`${way.padEnd(5)} ${set.padEnd(6)} ${react < 0 ? 'never looks' : `looks ${(react * DT).toFixed(1)} s`}: ${nights.length} nights (${s(nights)}); in bed ${n.tucked ?? 0} (after ${s(beds)}); up again ${n.up ?? 0}, at a full one ${n.full ?? 0}, yawns ${n.yawn ?? 0}, bumps ${n.bump ?? 0}, log ${(n.log ?? 0) + (n.split ?? 0)}, up the bark ${n.climbs ?? 0}; nobody to bump: longest ${idle.toFixed(1)} s, ${(100 * idleSum / all).toFixed(0)}% of the time`);
 }
 console.log(red ? `${red} RED` : '0 RED'); process.exit(red ? 1 : 0);

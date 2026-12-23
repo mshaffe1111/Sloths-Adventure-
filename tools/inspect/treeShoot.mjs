@@ -23,7 +23,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390], ['lowest', 782
     await page.waitForTimeout(400);
     const view = await page.evaluate(async () => {
       const m = await import('/tools/inspect/treeHand.ts'), e = window.__toy.engine(), i = e.input, P = e.pieces.find((q) => q.kind === 'nightTree'); e.isPaused = true;
-      const hand = new m.TreeHand(P, 1), s = (window.__s = { e, P, held: false, step(q = {}) { i.triggerTouchMove(q.left ? 'left' : q.right ? 'right' : 'none'); if (q.press) { i.triggerTouchUp(0); s.held = true; } else if (s.held && !q.jump) { i.releaseTouchUp(); s.held = false; } e.update(1 / 30); },
+      const hand = new m.TreeHand(P, 6), s = (window.__s = { e, P, held: false, step(q = {}) { i.triggerTouchMove(q.left ? 'left' : q.right ? 'right' : 'none'); if (q.press) { i.triggerTouchUp(0); s.held = true; } else if (s.held && !q.jump) { i.releaseTouchUp(); s.held = false; } e.update(1 / 30); },
         go(k, seen) { for (let f = 0; f < k; f++) { const l = P.log.length; s.step(hand.pad(e.player)); for (const x of P.log.slice(l)) if (!seen.includes(x.what)) return { what: x.what, f: f + 1 }; } return { what: null, f: k }; } });
       const b = P.oneScreen, c = e.camera; return { zoom: e.zoom, whole: c.x <= b.x0 + 1 && c.x + c.viewportWidth >= b.x1 - 1 && c.y <= b.y0 + 1 && c.y + c.viewportHeight >= b.y1 - 1 };
     });

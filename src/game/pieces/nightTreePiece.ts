@@ -68,7 +68,8 @@ export class NightTreePiece implements StagePiece {
       case 'yawn': askYawn(host.t); sound.playWhoosh(); break;
       case 'through': case 'out': sound.playLeafPickup(); break;
       case 'his': sound.playExitChime(); host.moment?.(m.his); break;
-      case 'bounce': case 'leap': sound.playBounce(); break;
+      case 'bounce': sound.playBounce(); break;
+      case 'climbs': sound.playTreeClimb(); break;
     }
   }
 
@@ -92,7 +93,7 @@ export class NightTreePiece implements StagePiece {
     }
     for (const { y, thick, up, slabs } of treeSlabs(r, T.log.left > 0)) {
       // (up past a bough's end from the storey under it: his rise is spent, so he does not bump the next one unasked; his paws have the end if his thumb goes its way)
-      if (up && this.stood > y + thick && this.stood < y + CEIL.reach) {
+      if (up && this.stood > y + thick && this.stood < y + TREE.storey + 10) {
         if (up < topOf(r) && was.y > y + 0.5 && p.y <= y && p.vy < -CEIL.spent && steer) p.vy = -CEIL.spent;
         if (steer && p.y > y && p.y <= y + CEIL.lip && p.vy >= -CEIL.lipV) {
           const end = slabs.map((q) => (steer > 0 ? q.x0 : q.x1)).find((x) => (x - p.x) * steer > -12 && (x - p.x) * steer < TREE.half + 24);
