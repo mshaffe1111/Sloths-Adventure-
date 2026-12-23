@@ -8,6 +8,8 @@ import { layHour, skyHour } from '../skyHours.ts'; // (ENG-W6A)
 import { CLAW, roundsAt, TREE_TALL, TREE_TOP, type ClawRoot, type StiltRoot } from '../clawRoot.ts';
 import { drawRopeTuck } from '../heroRope.ts';
 import { drawHeroSprite } from '../heroSprite.ts';
+import { inkContext } from '../inkBox.ts';
+import { inkParts, stampParts, type InkPart } from '../inkCells.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 
 const INK = '#1f1a17';
@@ -20,6 +22,7 @@ const at = (r: ClawRoot, n: number): number => { const s = Math.sin((r.x0 * 0.37
 /** how far the wood's middle line leans off straight at t (0..1 along it), px: a long slow bend. The top he stands on stays within 3 px of flat */
 const bend = (r: ClawRoot, t: number): number => Math.sin(t * Math.PI * (1.3 + at(r, 1)) + at(r, 2) * 6) * 3;
 
+const partsOf = new WeakMap<HTMLCanvasElement, readonly InkPart[] | null>();
 type Pic = { cv: HTMLCanvasElement; x: number; y: number; w: number; h: number };
 type P = readonly [number, number];
 /** a picture over world box x0..x1, y0..y1, drawn in world px */
@@ -28,7 +31,10 @@ function sheet(x0: number, y0: number, x1: number, y1: number, draw: (c: CanvasR
   cv.width = Math.ceil((x1 - x0) * K); cv.height = Math.ceil((y1 - y0) * K);
   const c = cv.getContext('2d')!;
   c.scale(K, K); c.translate(-x0, -y0); c.lineCap = c.lineJoin = 'round';
-  draw(c);
+  // (where its paint goes is kept: only that is stamped. A long root was a quarter of the screen of air, twice over; ENG-W6LEAF)
+  const ink = inkContext(c);
+  draw(ink.ctx);
+  partsOf.set(cv, inkParts(ink.cells));
   const hour = inHour ? skyHour() : null;
   if (hour) layHour(c, hour.wood, x0, y0, x1 - x0, y1 - y0);
   // (a marked root is the way on: in a dark hour it keeps some light of its own, or it goes under in the wood behind it (6-9, SCOUT-W6))
@@ -299,7 +305,7 @@ const TUCK = { after: 0.12, over: 0.16 } as const;
 function stamp(ctx: CanvasRenderingContext2D, host: PieceHost | null, cv: HTMLCanvasElement, x: number, y: number, w: number, h: number, a = -Infinity, b = Infinity) {
   const from = Math.max(a, y), to = Math.min(b, y + h);
   if (to - from <= 0.5) return;
-  if (from === y && to === y + h) { if (!host?.inked?.(ctx, cv, x, y, w, h)) ctx.drawImage(cv, x, y, w, h); return; }
+  if (from === y && to === y + h) { if (!host?.inked?.(ctx, cv, x, y, w, h)) paintOnly(ctx, cv, x, y, w, h); return; }
   if (host?.inked) {
     ctx.save(); ctx.beginPath(); ctx.rect(x, from, w, to - from); ctx.clip();
     const done = host.inked(ctx, cv, x, y, w, h);
@@ -307,8 +313,14 @@ function stamp(ctx: CanvasRenderingContext2D, host: PieceHost | null, cv: HTMLCa
     if (done) return;
   }
   const k = cv.height / h;
-  ctx.drawImage(cv, 0, (from - y) * k, cv.width, (to - from) * k, x, from, w, to - from);
+  paintOnly(ctx, cv, x, from, w, to - from, (from - y) * k, (to - from) * k);
 }
+/** the picture's part from its own `sy` on, `sh` high, where it has paint */
+function paintOnly(ctx: CanvasRenderingContext2D, cv: HTMLCanvasElement, x: number, y: number, w: number, h: number, sy = 0, sh = cv.height) {
+  const parts = typeof ctx.getTransform === 'function' ? partsOf.get(cv) : null;
+  stampParts(ctx, cv, parts, parts ? ctx.getTransform() : ONE, 0, sy, cv.width, sh, x, y, w, h);
+}
+const ONE = { a: 1, d: 1, e: 0, f: 0 };
 
 /** WHAT GROWS ON A GREAT TRUNK (READ-2 on 6-2: "bare pipes"): a hollow, a broken bough, a cushion of moss, a knot, one every 200 to 300 px up it, never low enough to look like a way
  *  up (his best jump is 194; nothing under DRESS.from). The same tree always wears the same ones; drawn once each, over the bark that follows on itself */
