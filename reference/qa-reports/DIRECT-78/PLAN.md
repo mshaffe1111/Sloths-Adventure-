@@ -1,7 +1,11 @@
 # 7-8 "THE UPPER TEMPLE": the plan (DIRECT-54, Wed 12-23). ANSWERED by the lead, 2:30 PM; paper until Matt picks World 7
 
 **Ruled at 2:30 PM:** the storey below swings its floor under him, on both settings, and he SEES it swing: the temple catches him. A miss is one storey, never two. Sideways a quarter wider: yes for the toy, decided on the picture. The lit door must read on the lowest phone too, so **the floor's patch lights up first, and brighter than the door**: it is what is always in view. The cost of storeys at different angles is measured before any art (ENG-W7DIG). Whether there is a second tower at all is Matt's pick.
-**Learned from SCOUT-W7's gray ring, which the lead played ("not mud"):** (1) No hole may come to rest within 150 px of the light, or he hops from a standstill and lands where he was. Five of my storeys broke that; all are laid again, and by the numbers every hole now stops 150 px or more away, both when he starts and when the door stands in the light. On storey 7 the hands move the light, so there the ring must not stick with a hole too near. (2) At least two storeys need another answer than "stand in the light, roll till the door comes": here 5 (the light comes to the door), 7 (hands first, then feet) and 9 (the table comes to him).
+**The ring is ACCEPTED by the lead as this level's piece, "not mud", instead of the quarter turns.** SCOUT-W7's gray page plays storeys 1 to 3 of this plan (t-w7-scout c1ce6eca1). What it taught (REPORTED by SCOUT-W7):
+1. **No hole within 220 px of the light when he starts:** a hop on a rolling ring carries about 180. All five storeys with holes are laid to it (CHECKED by the numbers). Next to the door 80 px is enough: there the ring has stuck and he stumbles half a second.
+2. The ring takes his direction in the air as well, or a hop from standing comes down on the same spot.
+3. A hop over 160 forgives a jump begun up to 45 px too early.
+**At least two storeys must have another answer than "stand in the light, roll till the door comes".** Here four: 5 (the light is brought to the door), 7 (hands, then feet), 8 (two storeys in gear), 9 (the table comes to him).
 
 Picture: `tower.png`. What 4-9 shows today: `4-9-today.jpg`. Read: plan-78, w7-journey, the cold read, 7-8 in w7-old, `spire/spire.ts`, `direct/level49.ts`.
 **CHECKED** = I ran or saw it today. **GUESS** = nobody has. I stood on eight places of 4-9 on the page, both ways up, and walked on from each; I did not play it from foot to top.
@@ -25,13 +29,13 @@ He treads a face, and a breath later his storey is loose. From then on he holds 
 |---|---|---|---|---|
 | **0 The foot** | 8 | 0 | A lit door in front of him. In, and he comes out of the door above | stays |
 | **1 The temple walks** | 14 | 0 | A light, and no door in sight. Tread, run, walk: it comes round to him. A closed ring, nothing can hurt. **The laugh**, inside 25 s | falls: a quarter turn brings the door |
-| **2 The gap comes too** | 14 | 1/0 | The same, with one gap either way, 150 and 160. He hops it when it gets to him | falls: the turn takes his ledge away (the brief's first price) |
+| **2 The gap comes too** | 14 | 1/0 | The same, with one gap either way, 150 and 160 wide. He hops it when it gets to him | falls: the turn takes his ledge away (the brief's first price) |
 | **3 Which way?** | 14 | 1.5/0.5 | Left: 420 px and a gap of 100. Right: 585 px, one wide gap, 270, and all the petals | changes: turn it, or go round |
 | **4 Rest** | 8 | - | A lit door, a bench, three carved friends. FLAG | stays |
 | **5 With his hands** (THE TURN) | 16 | 0 | No face on his floor. His door is in plain sight and it is the LIGHT that is missing. A stone thumb sticks out from under the ring above. He hangs on it and goes hand over hand: the ring over him rolls, and the light comes to the door. Closed floor under him | falls, and the turn is the brief's: a thumb that turns the ring above |
 | **6 The head** | 16 | 1.5/0.5 | One gap and one old head. **The gap comes when he walks. The head comes anyway.** Its shadow shows on the edge first | the head stays, the gap falls |
 | **7 The eyelid** | 20 | 1.5/0.5 | His door is behind a slab that hangs from the ring above. Hands first, over a gap; that moves the light too. Then feet. FLAG | changes: two faces |
-| **8 THE HARD ONE** | 18 | 2.5/1 | The door half a turn off. Left one gap of 175, right two of 80 with a stone between, and the head. The flag is one door away | changes: two faces, one head |
+| **8 THE HARD ONE: two storeys in gear** (SCOUT-W7's idea, the lead likes it here) | 18 | 2.5/1 | He rolls his ring left, and the one above rolls right. Door and light come towards each other and meet **where he isn't**. Both stick, and he has to walk there: left over one gap of 175, right over two of 80 with a stone between, and the old head comes round. The flag is one door away | changes: two faces, one head |
 | **9 The table** | 10 | 0 | see below | falls: he walks round it himself |
 
 **In all** 2:18 for a quick hand, five minutes or so for a child. Tries 8 / 2.5; asked 8 / 3. That is close to the two-minute floor: if a quick bot comes under, a storey is added between 6 and 7, never a longer walk.
@@ -39,7 +43,7 @@ He treads a face, and a breath later his storey is loose. From then on he holds 
 
 ## A miss
 He falls through his own gap to the storey below, never further. It is still awake, and its light has moved: roll his door to it, one turn at most, and up again. About 6 to 10 s (GUESS; the bar is 12).
-**The hole in this:** on a tower that rolls, the gap below may lie right under the gap above, and he would fall two. So **the storey below swings its floor under him** as he falls, with a grunt. At most about 160 px, and it fits them: they would be horrified to drop anyone. (Ruled: yes.)
+**The catch in this:** on a tower that rolls, the gap below may lie right under the gap above, and he would fall two. So **the storey below swings its floor under him** as he falls, with a grunt. At most about 160 px, and it fits them: they would be horrified to drop anyone. (Ruled: yes.)
 
 ## The last 20 seconds
 Storey 8, then the door, and he is on the top. The wall is the band, whole, and it is loose already. He walks, and the friends go by, arguing. Half a turn is enough to have seen all ten: five in front of him at the start, five at the end. Then the gap in the bench rolls round to him, the last door is in it, and it sticks. He stands in the gap. He turns to tell somebody. VERY.
