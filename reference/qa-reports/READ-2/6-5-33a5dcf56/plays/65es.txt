@@ -1,0 +1,10 @@
+{"stage":"6-5","bot":"child","setting":"easy","orient":"sideways","wall":255,"end":"shrine","g":209.5,"x":18607,"exitX":18640,"lost":[],"hits":0,"rescues":0,"taps":4,"cardTaps":4,"pageErrors":0,"consoleErrors":0,"err":"","plats":[60,60],"endText":"WORLD 6 · THE LAST NOTE SKIP SCENE WORLD 6 The Last Note TAP TO CONTINUE"}
+  SAID 2.9s x212: DotOne of these plants isn't like the others. Hmm.Tap here when you've read it. I'll wait!
+  SAID 3.4s x276: Dot+1One of these plants isn't like the others. Hmm.Tap here when you've read it. I'll wait!
+  SAID 4s x370: DotI'm saving a joke for halfway. A real one. Remind me.Tap here when you've read it. I'll wait!
+  SAID 4.5s x370: Dot+1I'm saving a joke for halfway. A real one. Remind me.Tap here when you've read it. I'll wait!
+  SAID 11.8s x1365: DotOne of these plants isn't like the others. Hmm.Skip tips
+  SAID 17.7s x2281: DotWhen my cheeks puff, be STILL!
+  SAID 23.2s x2588: PokeyHe thinks we are lunch.
+  SAID 63s x5994: DotNobody looking? Hop over!
+  SAID 129.7s x9702: DotSlide down beside the fern to search it.

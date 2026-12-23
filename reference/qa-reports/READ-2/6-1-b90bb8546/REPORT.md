@@ -8,7 +8,7 @@ Three plays on the real page, all to the door: child Normal upright (255 s), kid
 
 **1. An otter comes up THROUGH the boards at x 24,426. Unfair heart.** Both shapes.
 - Standing still there he loses two hearts (upright in 5.1 s, sideways in 6.4 s). On the same gray boards at x 2,350, 4,189, 4,482 and 4,722 he stands 9 to 11 s and nothing touches him, with otters jumping under him.
-- The level teaches "up on the boards I am safe", then breaks it with nothing to tell the two apart. It took a heart in the filmed play (216 s) and in one of the plays without pictures (x 24,389).
+- The level teaches "up on the boards I am safe", then breaks it with nothing to tell the two apart. It took a heart in the filmed play (216 s) and in one of the plays without pictures (x 24,389; run again with real touch input, x 24,445).
 - A child: "But I was ON the bridge!" `1-otter-through-boards.jpg`
 
 **2. Blue water turns to mud while he is over it, about x 21,300 to 21,500. Unfair heart.** Upright, Normal, 178 to 180 s.
@@ -52,8 +52,10 @@ Three plays on the real page, all to the door: child Normal upright (255 s), kid
 | | play 1 | play 2 | filmed |
 |---|---|---|---|
 | child, Normal | 3 | 2 | 3 |
-| kid, Normal | 0 | 0 | 1 |
+| kid, Normal | 2 | 0 | 1 |
 | child, Easy | 0 | not run | 0 |
+
+(Put right later the same day: the plays without pictures had left out the game's real touch input. Run again with it, only the kid's first play changed, 0 to 2. The boards of find 1 cost a heart again, at x 24,445. `plays/hearts-real-input.txt`)
 
 No life lost, no lift by Dot.
 

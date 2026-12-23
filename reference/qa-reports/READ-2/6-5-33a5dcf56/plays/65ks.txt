@@ -1,0 +1,6 @@
+{"stage":"6-5","bot":"kid","setting":"normal","orient":"sideways","wall":219,"end":"shrine","g":175.7,"x":18607,"exitX":18640,"lost":[],"hits":0,"rescues":0,"taps":4,"cardTaps":4,"pageErrors":0,"consoleErrors":0,"err":"","plats":[60,60],"endText":"WORLD 6 · THE LAST NOTE SKIP SCENE Dot Pokey. I have to tell you something. I tried to make it funny the whole way over. I got as far as a pelican, and then I c"}
+  SAID 2.8s x492: DotI'm saving a joke for halfway. A real one. Remind me.Tap here when you've read it. I'll wait!
+  SAID 12s x2273: DotWhen my cheeks puff, be STILL!
+  SAID 16.9s x2552: PokeyHe thinks we are lunch.
+  SAID 50.7s x5993: DotNobody looking? Hop over!
+  SAID 99.9s x9589: DotSlide down beside the fern to search it.Skip tips

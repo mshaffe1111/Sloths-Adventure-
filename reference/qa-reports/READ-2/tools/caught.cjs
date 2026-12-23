@@ -1,0 +1,9 @@
+// READ-2: in a basket he walks on whatever they do: what a catch looks like. node caught.cjs <port> <u|s> <out> <x> <floor>
+const { chromium } = require('playwright'); const fs=require('fs'); const [port,shape,out,x,f]=process.argv.slice(2);
+(async()=>{ const b=await chromium.launch(); const c=await b.newContext({viewport:shape==='u'?{width:390,height:844}:{width:844,height:390},deviceScaleFactor:1,isMobile:true,hasTouch:true}); await c.route(/script\.google/,r=>r.abort());
+await c.addInitScript(()=>{localStorage.setItem('sloth_difficulty','normal');for(const w of [1,2,3,4,5,6])localStorage.setItem('sloth_story_w'+w,'1');});
+const p=await c.newPage(); fs.mkdirSync(out,{recursive:true}); await p.goto(`http://127.0.0.1:${port}/index.html?autostart=1&level=6-5&layout=1`,{timeout:120000});
+const st=()=>p.evaluate(()=>{const e=window.__engine?.();return e?.player?{x:Math.round(e.player.x),f:Math.round(e.player.y+e.player.height),g:+e.gameTime.toFixed(2),hp:e.player.hp,card:(document.querySelector('[class*=dot-bubble],[class*=dg-]')?.innerText||'').slice(0,60)}:null}).catch(()=>null);
+for(let i=0;i<200;i++){const s=await st(); if(s&&s.g>2.5)break; await p.waitForTimeout(200);}
+await p.evaluate(([x,f])=>{const e=window.__engine();Object.assign(e.player,{x,y:f-e.player.height-4,vx:0,vy:0});},[+x,+f]); await p.waitForTimeout(700); await p.keyboard.down('ArrowRight');
+let hp=(await st()).hp,n=0,after=0; const g0=(await st()).g; for(;;){const s=await st(); if(s.hp<hp){console.log('heart lost',JSON.stringify(s)); after=14;} hp=s.hp; if(n%3===0||after>0){await p.screenshot({type:'jpeg',quality:80,path:`${out}/${String(n).padStart(3,'0')}-x${s.x}-hp${s.hp}.jpg`}); console.log(JSON.stringify(s));} n++; if(after>0&&--after===0)break; if(s.g-g0>14||n>70)break; await p.waitForTimeout(110);} await b.close();})();
