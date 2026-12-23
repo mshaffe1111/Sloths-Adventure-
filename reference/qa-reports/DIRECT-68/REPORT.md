@@ -18,11 +18,11 @@ No rescues, no lives lost. The bots' tide planner is switched off for these runs
 |---|---|
 | 28, 750, 1140 (beats 1 to 3) | seconds: there is wood under every hop |
 | 1140 to 1568: the first liana | seconds: a floor 42 px under, and a plain hop back up |
-| 1900: the long curve | one heart, and back on an earlier root. The gray catches him. By the price's rule: no bot fell here |
+| 1900: the long curve | one heart, and back on the last root he stood on. The gray catches him. By the price's rule: no bot fell here |
 | 2030: behind the roots | one heart, the same; the creaking branch has a root under it this once |
 
-Seen in the engine: all six losses were at the last hop of beat 5 (x 1610 to 1750). Four were traced: each took one heart, and put him back at x 1140, 1140, 788 and 510, so 470 to 1,100 px BEHIND the
-ledge he left, not on it. That is more road to do again than the price promises; why is not known yet. The gray stands 440 under his best height, and never nearer than 90 under his last flag, so nobody falls storeys here.
+Seen in the engine, six losses of six traced: one heart, and back on the last root he had STOOD on. That can be 470 to 1,100 px behind the hop he missed, when he swung past the roots between; the price
+works as written (fallPrice.ts). All six were at the last hop of beat 5 (x 1610 to 1750). The gray stands 440 under his best height, and never nearer than 90 under his last flag, so nobody falls storeys here.
 
 ## The tree
 READ-1, shown the picture cold: "TREE", about 80% sure upright, 60% sideways. Worst: the trunk left the crown at one corner. So the crown is turned round: `look/a2.jpg`, `look/b2.jpg`. Nobody fresh has seen those.

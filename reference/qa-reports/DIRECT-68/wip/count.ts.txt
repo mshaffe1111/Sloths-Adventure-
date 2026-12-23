@@ -1,0 +1,12 @@
+// every heart lost, from the engine itself, with where and what he stood on last: npx tsx count.ts <bot> <setting> <a> <b>
+import './src/game/headlessDom.ts';
+import { castRun } from './tools/inspect/castBots.ts';
+import { RealPlay } from './src/game/realPlay.ts';
+import { TIDE_SKILL } from './tools/inspect/tideSkill.ts'; TIDE_SKILL.on = false;
+let games = 0; const [bot, setting, a, b] = process.argv.slice(2) as any, P: any = RealPlay.prototype, f = P.frame; let cur: any = null, hp = 5, lives = 3, lost: string[] = [], px = 0, py = 0, t = 0;
+P.frame = function (...q: any[]) { const r = f.apply(this, q), e = this.e, p = e.player; if (cur !== this) { cur = this; games++; lost = []; t = 0; hp = p.hp; lives = e.lives; px = p.x; py = p.y; } const back = Math.hypot(p.x - px, p.y - py) > 250 && t > 5; t++;
+  if (p.hp < hp || e.lives < lives) lost.push(`heart ${Math.round(px)},${4730 - Math.round(py)}>${Math.round(p.x)},${4730 - Math.round(p.y)}`); else if (back) lost.push(`back ${Math.round(px)},${4730 - Math.round(py)}>${Math.round(p.x)},${4730 - Math.round(p.y)}`);
+  hp = p.hp; lives = e.lives; px = p.x; py = p.y; return r; };
+const all: number[] = [], secs: number[] = []; let ok = 0;
+for (let s = +a; s <= +b; s++) { lost = []; hp = 5; lives = 3; t = 0; const r: any = castRun(bot, setting, '6-8', s, 'touch' as any); all.push(lost.length); secs.push(Math.round(r.time)); if (r.pass) ok++; if (lost.length || !r.pass) console.log(`  ${bot} ${setting} ${s} ${r.pass ? '' : 'MISS ' + r.end + ' rescues ' + r.rescues}: ${lost.join(' | ')}`); }
+const m = [...all].sort((x, y) => x - y), z = [...secs].sort((x, y) => x - y); console.log(`${bot} ${setting}: (${games} stages opened for ${all.length} runs) ${ok}/${all.length} to the door, lost tries median ${m[m.length >> 1]} (${all.join(',')}), seconds ${z[0]} to ${z[z.length - 1]}, median ${z[z.length >> 1]}`);

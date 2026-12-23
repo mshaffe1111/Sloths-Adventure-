@@ -58,7 +58,7 @@ export function build68(s: Setting, to = 5): { layout: DirectLayout; marks: Mark
 
   beat('1 ink');
   // (a low hump: each step is one he walks up, so nobody hops here and nobody walks in under a root)
-  root(0, 380, -14, 'shelf'); root(380, 700, 0, 'shelf'); root(700, 960, 14, 'arch'); root(960, 1240, 28, 'shelf'); root(1240, 1460, 14, 'arch'); root(1460, 1650, 0, 'shelf');
+  root(0, 380, -14, 'shelf'); root(380, 700, 0, 'shelf'); root(700, 960, 14, 'arch'); root(960, 1240, 28, 'shelf'); root(1240, 1460, 14, 'arch'); root(1460, 2300, 0, 'shelf');
   flag(1130, 28);
   say(1060, 28, LINES_68.line);
   petal(760, 14); petal(930, 14); petal(1300, 14);
