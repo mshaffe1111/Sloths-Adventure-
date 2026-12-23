@@ -1,0 +1,22 @@
+// The stone bird's sheet: node reference/art/w7-bird/sheet.mjs <out.png>
+import { createRequire } from 'node:module'; import { readFileSync } from 'node:fs'; import { dirname, join } from 'node:path'; import { fileURLToPath } from 'node:url';
+const here = dirname(fileURLToPath(import.meta.url)), root = join(here, '../../..'), req = createRequire(join(root, 'package.json')); const { transformSync } = req('esbuild'); const { chromium } = createRequire(import.meta.url)('playwright');
+const js = transformSync(readFileSync(join(here, 'stoneBirdArt.ts'), 'utf8'), { loader: 'ts', format: 'iife', globalName: 'B' }).code;
+const uri = (f) => 'data:image/webp;base64,' + readFileSync(join(root, f)).toString('base64');
+const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1500, height: 1240 }, deviceScaleFactor: 2 });
+p.on('pageerror', (e) => console.log(String(e)));
+await p.setContent('<body style="margin:0"><canvas id=c width=3000 height=2480 style="width:1500px;height:1240px"></canvas>'); await p.addScriptTag({ content: js });
+await p.evaluate(async ([src, scene]) => { const im = new Image(); im.src = src; await im.decode(); const g = document.getElementById('c').getContext('2d'); g.scale(2, 2); g.fillStyle = '#75807a'; g.fillRect(0, 0, 1500, 1240);
+  const petal = (c) => { c.save(); c.rotate(-1.35); c.drawImage(im, -19, -21, 38, 42); c.restore(); }, say = (t, x, y, s = 20) => { g.fillStyle = '#fff'; g.font = `600 ${s}px DejaVu Sans, sans-serif`; g.fillText(t, x, y); };
+  const one = (x, y, k, ...a) => { g.save(); g.translate(x, y); g.scale(k, k); g.strokeStyle = '#3c4340'; g.lineWidth = 2; if (a[0] !== 'flies') { g.beginPath(); g.moveTo(-42, 1); g.lineTo(46, 1); g.stroke(); } B.drawStoneBird(g, 0, 0, ...a); g.restore(); };
+  say('ASLEEP on the petal', 70, 36); one(250, 330, 5, 'asleep', 0.4, 1, petal);
+  say('WAKES: one eye, its head up, grit falls', 520, 36); one(740, 330, 5, 'wakes', 0.36, 1, petal);
+  say('FLIES, the petal in its feet', 1050, 36); one(1250, 262, 3.7, 'flies', 0.09, 1, petal);
+  say('it wakes: 0.55 s', 40, 385, 16); [0, 0.1, 0.18, 0.26, 0.36, 0.52].forEach((t, i) => one(110 + i * 235, 545, 2.5, 'wakes', t, 1, petal));
+  say('one beat of its wings: 0.36 s', 40, 590, 16); [0, 0.05, 0.1, 0.16, 0.24, 0.3].forEach((t, i) => one(120 + i * 235, 745, 2.5, 'flies', t, 1, petal));
+  say('it SITS on the wall and looks down', 40, 860, 16); one(130, 1030, 2.5, 'sits', 0, 1); one(330, 1030, 2.5, 'sits', 0, -1);
+  say('in the game, 7-2 (put in by hand; the bird is not built in yet)', 490, 860, 16); const sc = new Image(); sc.src = scene; await sc.decode(); g.drawImage(sc, 490, 875); const z = 1.37;
+  g.save(); g.beginPath(); g.rect(490, 875, 1000, 340); g.clip(); const inn = (x, y, ...a) => { g.save(); g.translate(490 + x, 875 + y); g.scale(z, z); B.drawStoneBird(g, 0, 0, ...a); g.restore(); };
+  inn(335, 297, 'asleep', 0.4, -1, petal); inn(505, 190, 'wakes', 0.36, -1, petal); inn(845, 105, 'flies', 0.05, 1, petal); inn(715, 190, 'sits', 0, -1); g.restore();
+}, [uri('src/assets/pickups/petal.webp'), 'data:image/jpeg;base64,' + readFileSync(join(here, 'scene.jpg')).toString('base64')]);
+await p.screenshot({ path: process.argv[2] }); await b.close();
