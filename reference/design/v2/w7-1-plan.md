@@ -61,6 +61,8 @@ back to the flag. By his own foot he is 4 s late at best. **Nobody has played it
 7.2. It goes by the gate and never by him, so it is always true. In beat 8 the line goes up beside the ledges: he climbs, the light comes down, and they meet at about the third ledge of seven, sure hand or child (my sums: 43 to 49 in 100 of his way). It goes past him the wrong way. *A child says:* "Oh no.
 It's going out." Then the shut gate is the joke and not the surprise. With a tile on the face the light stays.
 **The progress bar covers gate B.** Upright the room sits 110 px lower: half the picture under it is empty. Sideways it stands to the right of the bar, not under it. The bar stays where it is in every level.
+**Both built in gray by ENG-STEPFOOT, 5:13 PM (53b14502d, still on t-eng-stepfoot 5123fe01a; their numbers, not run by me).** The light: he meets it between the third and fifth ledge (Normal, sure hand 4.0 to 4.3, child 3.0 to 3.7; Easy up to 4.6). The first ledge moved 6 px, the fourth and sixth 86.
+The room: its roof is 144 px down an upright screen; sideways it stands from 60 to 92 in 100 of the width, so it stays 620 wide. **When the level is laid: 190 px of level over the room and 160 to its right, or the lay refuses it.** Not yet listened to: a stone clunk as a face hears him, stone for rope as a stone moves.
 
 ## The last 20 seconds
 **2:14** gate B. A short stair, and quiet. **2:18** far inside, something enormous says one word. Dust comes down. It is cut over the door, and it lights: **MIND.** **2:24** a window. Far below, small, a ring of stone chairs, and one lies on its back. He looks as long as he likes; no card, no
