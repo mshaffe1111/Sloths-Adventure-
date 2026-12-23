@@ -13,7 +13,7 @@ import { DRESS_FRAMES } from './dressAtlasData.ts';
 import { DRESS_URL } from './dressArt.ts';
 import { W4_FALLS_URL } from './w4FallsArt.ts';
 import { FONT_READ } from './fonts.ts';
-import { CLOTH, THIRST, TUG, type ClothTint } from './w5Rude.ts';
+import { CLOTH, THIRST, TUG } from './w5Rude.ts';
 import { drawLeafPiece } from './leafSprites.ts';
 import { drawSilkThreads } from './hungSilk.ts';
 import { protoArtReady } from './protoArt.ts';
@@ -364,23 +364,14 @@ function sheetFor(w: number, h: number): { cv: HTMLCanvasElement; c: CanvasRende
   c.scale(RES, RES);
   return { cv, c };
 }
-/** a coloured cloth's wash (pale: the cloths stay the brightest big thing in the picture) */
-export const CLOTH_TINT: Record<ClothTint, string> = { rose: 'rgba(244, 150, 190, 0.3)', honey: 'rgba(250, 206, 120, 0.3)' };
 /** the picture of a table `w` long, made once (w5RudeWood.ts; STAND-INS still: clothMid, clothEndL, clothEndR, bareMid, bareEndL, bareEndR): its cloth, or the
  *  bare table */
-export function tablePic(w: number, cloth: boolean, tint?: ClothTint): HTMLCanvasElement | null {
+export function tablePic(w: number, cloth: boolean): HTMLCanvasElement | null {
   const q = sheetFor(w, CLOTH.up + TOP);
   if (!q) return null;
   q.c.translate(0, TOP);
   if (cloth) paintCloth(q.c, w);
   else paintTable(q.c, w);
-  if (cloth && tint) {
-    // (its own colour over the painted folds and lace, which show through; never past its edge)
-    q.c.globalCompositeOperation = 'source-atop';
-    q.c.fillStyle = CLOTH_TINT[tint];
-    q.c.fillRect(0, -TOP, w, CLOTH.up + TOP);
-    q.c.globalCompositeOperation = 'source-over';
-  }
   return q.cv;
 }
 /** UNDER THE TABLE, `w` long, made once: the shade there and the legs, down to the grass; behind Pokey and behind the cloth, so the dark under it is a place
