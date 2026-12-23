@@ -61,7 +61,7 @@ const dark: MakeRoom = (a) => ({
   name: '4 when the light goes', rise: 226, way: [[190, 60]], top: 331, low: 60, door: 420, left: true,
   beat: {
     floors: [shelf(a, 338, 440, 0), shelf(a, 0, 70, 226)],
-    moons: [{ x: a.x(30), floor: a.y(226), pool: { x0: a.x(0), x1: a.x(300) }, steps: [{ x: a.x(194), y: a.y(60), w: 72, only: 'shade' as const }] }],
+    moons: [{ x: a.x(362), floor: a.y(0), pool: { x0: a.x(0), x1: a.x(300) }, steps: [{ x: a.x(194), y: a.y(60), w: 72, only: 'shade' as const }] }],
   },
 });
 /** 5 UNDER THE CLOTH, two butlers over it: on the table it is soft and they pour true, so who stops there, or runs over without looking, sits down in
@@ -129,7 +129,7 @@ const twoFlowers: MakeRoom = (a, s, near) => {
 /** the card's words, in the empty room, the same room and on the last table */
 export const NAME_CARD = 'Mr. Pokey';
 /** the card with his name, past the chair, in the same place in both: by the door it stood in front of him */
-const CARD = 285;
+const CARD = 338;
 /** how far room 9's floor runs on into room 10 */
 const ON = 260;
 /** 9 THE EMPTY ROOM: a chair. It never moves */
@@ -173,7 +173,7 @@ const last: MakeRoom = (a, s) => ({
     floors: [ground(a, -60, 95, 0), ground(a, 95, ROOM.w, -60), shelf(a, 364, 446, 36), shelf(a, 0, 90, 232), shelf(a, 364, 440, 352), ...(easy(s) ? [shelf(a, 196, 262, 286)] : [])],
     cookies: [{ x0: a.x(150), y: a.y(0), n: 1 }],
     pads: [{ id: 'last', at: leaves(a, LEAF.right.slice().reverse(), 36, [2, 4, 5]) }],
-    moons: [{ x: a.x(418), floor: a.y(352), pool: { x0: a.x(120), x1: a.x(ROOM.w) }, steps: [{ x: a.x(easy(s) ? 300 : 236), y: a.y(292), w: 72, only: 'light' as const }] }],
+    moons: [{ x: a.x(22), floor: a.y(232), pool: { x0: a.x(120), x1: a.x(ROOM.w) }, steps: [{ x: a.x(easy(s) ? 300 : 236), y: a.y(292), w: 72, only: 'light' as const }] }],
   },
 });
 /** Easy's ledge in the crux: its height over the room's door (px) */
@@ -185,7 +185,7 @@ const MID = 232;
  *  would not do: it stands 30 over its place, so the climb is lower than it is checked for; higher up, the leaves' own hop was gone. Easy: a firm ledge half
  *  way, so the leap is two hops, and he watches the light from right beside the step or goes on to the door without it) */
 const answered: MakeRoom = (a, s) => {
-  const e = easy(s), px = e ? 112 : 124, up = e ? 258 : 195, w = e ? 92 : 80, door = e ? 280 : 361;
+  const e = easy(s), px = e ? 112 : 128, up = e ? 258 : 195, w = e ? 92 : 72, door = e ? 280 : 361;
   return {
     name: '13 and the leap', rise: door, way: [[138, 50], [226, 100], [314, 150], [405, 200], ...(e ? [[224, MID] as const] : [[240, up + 60] as const]), [px, up]], top: door + 97, low: 2, door: 45, left: true,
     beat: {
@@ -194,7 +194,7 @@ const answered: MakeRoom = (a, s) => {
       //  flight itself: the pickup check reads the drop from the door back to the bark as a jump he must make, and every place on the leap hangs under that)
       shows: [{ x: a.x(400), floor: a.y(200), to: { x: a.x(40), floor: a.y(door) } }], petals: [{ x: a.x(52), floor: a.y(door), n: 1 }],
       pads: [{ id: 'mirror', echo: 'last', at: LEAF.right.map((x, i) => ({ x: a.x(x), y: a.y(LEAF.up * (i + 1)) })) }],
-      moons: [{ x: a.x(20), floor: a.y(door), pool: { x0: a.x(0), x1: a.x(px + 60) }, steps: [{ x: a.x(px), y: a.y(up), w, only: 'shade' as const }] }],
+      moons: [{ x: a.x(432), floor: a.y(200), pool: { x0: a.x(0), x1: a.x(px + 60) }, steps: [{ x: a.x(px), y: a.y(up), w, only: 'shade' as const }] }],
     },
   };
 };

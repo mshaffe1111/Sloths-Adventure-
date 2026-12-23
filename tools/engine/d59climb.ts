@@ -9,7 +9,7 @@ setDifficulty(s);
 const b = build59(s), R = Object.fromEntries(b.rooms.map((r) => [r.name.split(' ')[0], r])), D = (n: string) => b.layout.beats.find((q) => q.rooms?.[0].x0 === R[n].x0 && q.name === R[n].name)!.rooms![0];
 /** [room, the hold: its middle and height, its width, the door's height, which way] */
 const holds: Array<[string, number, number, number, number, 1 | -1]> = s === 'normal'
-  ? [['4', 194, 60, 72, 226, -1], ['7', 246, 60, 72, 226, 1], ['8', 290, 70, 72, 226, 1], ['10', 326, 70, 72, 236, 1], ['13', 124, 195, 72, 361, -1]]
+  ? [['4', 194, 60, 72, 226, -1], ['7', 246, 90, 72, 226, 1], ['8', 290, 66, 72, 226, 1], ['10', 326, 70, 72, 236, 1], ['13', 124, 204, 80, 361, -1]]
   : [['4', 194, 60, 72, 226, -1], ['7', 248, 120, 72, 226, 1], ['8', 328, 168, 76, 226, 1], ['10', 324, 96, 76, 236, 1], ['13', 140, 240, 96, 300, -1]];
 const sim = new RealPlay('5-9', 1);
 for (const [n, dx, up, w, door, dir] of holds) {
