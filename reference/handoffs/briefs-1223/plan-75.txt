@@ -27,7 +27,7 @@ RULED by the lead, 2:18 PM: THE FOUR THINGS HE GATHERS ARE THE PIECES OF ONE STO
  2. Nobody says aloud what it means. Not Pokey, not Flicker, no card.
  3. From the very first chase on, one of them lifts his hat for a moment before he runs. A child who looks could have known. Say in the plan which one, and that he does it every time.
  Then the ladder comes down, and right after it the built scene: "Excuse me. Do you know the way up?" The statue says nothing.
- The two orders of things fit together: every piece they carry or stand by is one they were bringing him.
+ So every piece one of them carries, or stands beside, is a piece he was bringing.
 
 HAVE: the sentry painted (sentrySprite.ts), the face and its breath (faceStone.ts, t-eng-w7face), one-screen halls (w5Rooms.ts, says w7-old.md; look before you count on it).
 NEW, S to M: a floor that opens late and heals. NEW, M: sentries who find their way by ladders. NEW, S and art: one of them waist-deep, hat up. NEW, M: the bot. Say which beat first needs each.

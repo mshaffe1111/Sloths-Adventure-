@@ -1,0 +1,38 @@
+7-8 "THE UPPER TEMPLE": THE BRIEF FOR ITS PLAN. Written by SCOUT-W7, 12-23. For one planner. PAPER ONLY: nothing is laid before Matt has picked World 7. Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8.
+
+READ, on t-w7-scout: the 7-8 part of reference/design/v2/w7-old.md; w7-cold-read.md; the 7-8 row and fault 9 of w7-journey.md. On main: src/game/spire/spire.ts, the top of it, and 4-9 (direct/level49.ts). PLAY 4-9 FIRST.
+You deliver: the tower storey by storey, one page and one gray sketch: the tower flat, unrolled, and what one phone sees of it. Every number is a plan until somebody has run it.
+
+FIRST, A WARNING. 4-9 is a turning tower, live. MATT MAY SAY ONE IS ENOUGH. Then this brief falls, and 7-8 is its other card in w7-old.md: two roads up, the outside in the wind or the inside in the dark. The ten friends, the gap and the word stay whatever is played.
+And the cold read found NOTHING NEW FOR HIS THUMB here. The plan has to answer that before anything else.
+
+WHAT 7-8 IS FOR. IN 4-9 HE WENT ROUND THE TOWER. HERE THE TOWER GOES ROUND FOR HIM. Sunset, open sky, the last light World 7 has. Pokey and Flicker, no Dot.
+Tries lost on Normal, child 8, grown-up 3. Easy 0 to 1. Two minutes at the very least.
+
+THE ONE RULE, as it is ruled: each storey is a ring of stone with a face. Tread on it, and a breath later that ring, AND ONLY THAT RING, grinds a quarter round, with its doors, its ledges, and him if he is on it. The storeys over and under it stand still.
+ That standing still is what 4-9 never had, and the whole picture hangs on it: a door slides along between two rows of stone that don't move, and stops under another door.
+THE CHOICE, every time: DO I GO TO THE DOOR, OR DOES THE DOOR COME TO ME? And what else moves with it that I liked where it was?
+ASK THIS OF EVERY FACE: WHAT DOES HE DO WITH THESE TWO SECONDS? LATE IS FUNNY, SLOW ISN'T. He treads (2.0 s, Easy 2.5), and runs to where the door is going to be. If he can stand on the face and just wait for his door, move the door.
+
+ THE FIRST STOREY teaches: round, and through.   One ledge, one door, in at the front and out at the back. No face. For whoever has forgotten 4-9.
+ THE FIRST FACE teaches: only this one turns.   He sees the door he wants, high and to the left, over a gap. He treads; a breath; the whole storey comes round and brings it. Nothing under him but wide stone.
+ THE FIRST PRICE teaches: it takes something away too.   The same turn that brings the door carries off the ledge he came by, and a petal goes by with it.
+ TWO FACES: a door that goes through only if the storey behind it lines up as well.
+ THE HEAD: one old round head from 7-4 rolls round a ring with its eyes shut. Never more than one, and always heard and seen coming from the far side: a small shadow on the edge first.
+ THE TURN: a storey with no door on it anywhere. Low down a stone thumb sticks out from under the ring above (a thumb has a face near it; a handle would break the law). THAT ring hangs over the door like an eyelid.
+ THE HARD PLACE: three rings, two faces, one head. Turn, run against the turn, through as it lines up. A miss is one storey, never two.
+ THE END: the top. For the first time he sees the carved band whole, all the way round: ten friends round one table, arguing, and a gap in the bench. He turns to tell somebody. Nobody is there. (built: "Turned to tell Dot the view was good. Told the view instead.")
+  The great voice, one word: VERY. Then the last door goes IN, for the hall of 7-9 is the inside of this tower.
+
+THE BAND IS WHY HE GOES ROUND. Every storey shows two or three of the ten, one picture further on, so that going round is never going round again. Nowhere should he have to pass the same friend three times.
+
+A PROPOSAL, not ruled (draft, SCOUT-W7), for the thumb: THE LOOSE RING. Once a ring is awake it is loose, like a wheel. HE WALKS LEFT, AND THE RING ROLLS RIGHT, UNDER HIM. He stays where he is, and everything on that storey comes past: the door, a ledge, a friend. He stops when what he wants stands over him, and the ring yawns and sticks fast.
+ A child says: "I'm walking and walking and I'm still here! The TEMPLE'S walking!" The same thumb as ever, and it does something it has never done. 4-9 can't do it, 7-1 can't.
+ It would take the place of the quarter turns, never stand beside them. It needs a gray toy first: one tower, three rings, one loose. If it only feels like walking in mud, the quarter turns stay.
+
+THE UPRIGHT PICTURE: 4-9's tower is 320 px across (radius 160), its storeys 270 high. Three storeys must show at once, the one he is on and one each way, or he can't see what lines up. Say what that makes of Pokey's size.
+HAVE: the tower, the doors through it, the fall that ends on the ring below (spire/, live in 4-9), rolling things (rolling.ts; look whether one can go round for ever, I did not), the face and its breath (faceStone.ts, t-eng-w7face).
+NEW, M to L: a ring that turns by itself while the others stand still. In 4-9 the game stays flat and only the drawing is round, so a ring that turns is a row of floors that slides: ask the engine line before you count on it. NEW, art: the band. What it costs on a phone has to be measured first.
+DON'T: wind and falling stones, those are 4-9's. No second kind of face. No finds, petals or clue but the lead's (the album is here).
+SOUND: real wind at last, and a whole storey grinding round under his feet. The level is just as clear with the sound off.
+WHAT WOULD PROVE THE PLAN WRONG: somebody who has played 4-9 and says "oh, this one again" before the first face.
