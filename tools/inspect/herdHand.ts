@@ -37,6 +37,9 @@ const CASES: Array<[string, string, (s: Setting) => DirectLayout, boolean]> = [
   ['the gray of the toy: turtle, caiman, manatee, heron', NEIGHBOURS_TOY, neighboursToyLayout, false],
   ['the herd: manatee, manatee, turtle, manatee, bank', HERD_TOY, herd(['manatee', 'manatee', 'turtle', 'manatee']), true],
   ['the herd: manatee, calf, manatee, bank', HERD_TOY, herd(['manatee', 'calf', 'manatee'], { calf: 3 }), true],
+  // (the hand does not choose: it always goes quickly on her and off; the leap over her is the tests')
+  ['a tired calf, 2.4 s, taken quickly', HERD_TOY, herd(['manatee', { who: 'calf', tired: 2.4, gap: 66 }, { who: 'manatee', gap: 66 }, 'manatee']), true],
+  ['one that dives early, one that comes late, a long leap', HERD_TOY, herd(['manatee', { who: 'turtle', hold: 2.8 }, { who: 'manatee', late: 1 }, { who: 'calf', gap: 130 }, 'manatee']), true],
   // (the widest and shortest a row may be)
   ['wide: 104 px apart, 3 s each, the calf 2.4', HERD_TOY, herd(['manatee', 'turtle', 'calf', 'manatee'], { gap: 104, hold: 3, calf: 2.4 }), true],
 ];

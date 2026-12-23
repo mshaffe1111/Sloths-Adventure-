@@ -10,7 +10,7 @@ import type { VeilLight } from '../lightField.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import { calm, isStill, newStill, stepStill, type StillSetting } from '../stillness.ts';
 import { LIGHT, lightNow, type WaterLight } from '../waterLight.ts';
-import { BACK_MOST, ballOf, brushes, BUG, bumped, comesTo, type Bunch, FLOAT, FIREFLIES_MOMENTS, homeAt, LANTERN, lightNamed, nightNow, NIGHT, SETTLE, standOf, type FirefliesLaid, type Guide, type Lantern } from '../fireflies.ts';
+import { BACK_MOST, ballOf, brushes, BUG, bumped, comesTo, type Bunch, FLOAT, FIREFLIES_MOMENTS, homeAt, LANTERN, lightNamed, nightNow, NIGHT, SETTLE, standOf, type FirefliesLaid, type Guide, type Lantern, RUSH } from '../fireflies.ts';
 import { drawFlicker, stampBug, warmFireflies } from '../firefliesArt.ts';
 
 export interface BunchNow {
@@ -94,6 +94,13 @@ export class FirefliesPiece implements StagePiece {
   /** how far he leans out to an empty lantern now (0..1), and which: its ember answers him */
   lean = 0;
   private leanTo = -1;
+  /** he hurries on ahead of a floating lantern (RUSH): how often in a row he was put back for it, is he out ahead now, how long he has kept in the circle, how dim Flicker is (0..1) */
+  rushed = 0;
+  private outAhead = false;
+  private kept = 0;
+  dim = 0;
+  /** and how he shines for one who waits (0..1), while he is being shown */
+  private shine = 0;
   private readonly trail = Array.from({ length: 7 }, () => ({ x: 0, y: 0 }));
   private trailT = 0;
   private t = 0;
@@ -149,6 +156,7 @@ export class FirefliesPiece implements StagePiece {
     this.stepBunches(dt, host);
     this.stepFlicker(dt, host, dry);
     this.stepLanterns(dt, host);
+    this.stepRush(dt, host);
     this.lookDown(host);
     this.guideThings[0].x = this.fx;
     this.guideThings[0].y = this.fy;
@@ -335,6 +343,24 @@ export class FirefliesPiece implements StagePiece {
     });
     this.driveLights(host);
   }
+  /** WAIT FOR ME (RUSH) */
+  private stepRush(dt: number, host: PieceHost) {
+    const p = host.player, l = this.lanterns[this.ember];
+    const w = l?.to !== undefined ? lightNamed(this.stage.openWater ?? [], l.row.light!)?.w : undefined;
+    if (!w || p.x < w.x0 - 40 || p.x > w.x1 + 40 || p.grounded) { this.outAhead = false; this.kept = 0; }
+    else if (l.to !== undefined) {
+      const off = (p.x - l.x) * Math.sign(l.to - l.x0), r = l.r * Math.max(0.35, l.k);
+      this.outAhead = off > r;
+      this.kept = p.swim && Math.abs(off) <= r ? this.kept + dt : 0;
+      if (this.kept >= RUSH.keeps) this.rushed = 0;
+    }
+    // (seated in the boat, and only there)
+    const shown = this.rushed >= RUSH.times && this.mode === 'sit' && l?.to !== undefined, on = l?.to !== undefined ? Math.sign(l.to - l.x0) : 1, d = dt / RUSH.over;
+    // (to keep with a boat he has to swim: hurrying is being ahead of its middle and still going)
+    const fast = shown && p.vx * on > RUSH.fast && (p.x - l.x) * on > l.r * RUSH.ahead;
+    this.dim += Math.max(-d, Math.min(d, (shown && fast ? 1 : 0) - this.dim));
+    this.shine += Math.max(-d, Math.min(d, (shown && !fast ? 1 : 0) - this.shine));
+  }
   /** where a floating lantern is wanted by one who stands dry on a bank or a root of its water, null: he does not */
   private callPlace(host: PieceHost, l: { row: Lantern; r: number; x0: number; to?: number }, dry = host.player.grounded): number | null { return this.waitsFor(host.player, host.platforms, l, dry); }
   /** the same, for the bots: where that boat waits for him, null: it does not */
@@ -390,6 +416,9 @@ export class FirefliesPiece implements StagePiece {
   /** put back: every firefly home, his floating lantern where it was, the lights as they are for him there */
   respawn(host: PieceHost) {
     this.wayT = 0;
+    if (this.outAhead) this.rushed++;
+    this.outAhead = false;
+    this.kept = 0;
     for (const b of this.bunches) { b.x = b.row.x; b.home = b.armed = true; b.since = -1; b.k = 1; b.u.fill(1); }
     // (a floating one that Flicker sits in is at whatever he was put back on; any other at its start)
     for (const l of this.lanterns) l.x = (l.to !== undefined && this.lanterns[this.ember] === l ? this.callPlace(host, l, true) : null) ?? l.x0;
@@ -409,7 +438,7 @@ export class FirefliesPiece implements StagePiece {
   veil(host: PieceHost, out: VeilLight[]): number | void {
     const v = host.view, x0 = v.x - 260, x1 = v.x + v.w + 260;
     for (const b of this.bunches) if (b.x > x0 && b.x < x1 && b.k > 0.02) out.push({ x: b.x, y: b.y, r: 90 + 80 * b.k, a: 0.9 * b.k, still: true });
-    out.push({ x: this.fx, y: this.fy, r: this.mode === 'sit' ? 190 : 120, still: this.mode === 'sit' });
+    out.push({ x: this.fx, y: this.fy, r: (this.mode === 'sit' ? 190 : 120) + 60 * this.shine, still: this.mode === 'sit', ...(this.dim > 0 ? { a: 0.97 * (1 - this.dim) } : {}) });
     for (const l of this.lanterns) if (!l.lit && l.x > x0 && l.x < x1) out.push({ x: l.x, y: l.y, r: 74, a: 0.5 + 0.3 * this.lean, still: true });
     this.guides.forEach((g, i) => g.stops.forEach((q, k) => { if (k < this.litStops[i] && q.x > x0 && q.x < x1) out.push({ x: q.x, y: q.y, r: 130, a: 0.8, still: true }); }));
     if (this.settled > 0) out.push({ x: host.player.x, y: host.player.y - 45, r: 60 + 130 * this.settled, a: 0.95 * this.settled, still: true });
@@ -424,7 +453,9 @@ export class FirefliesPiece implements StagePiece {
         if (l.x < x0 || l.x > x1) continue;
         const i = this.lanterns.indexOf(l), sway = Math.sin(t * 1.3 + l.x) * 1.5, bob = l.to !== undefined ? Math.sin(t * 2) * 2 : 0;
         if (l.to !== undefined) stampBug(ctx, 'boat', l.x, l.y + 52 + bob);
-        stampBug(ctx, l.lit ? 'podLit' : 'pod', l.x + sway, l.y + bob);
+        const low = l.lit && l.to !== undefined ? this.dim * RUSH.dim : 0;
+        if (low > 0) stampBug(ctx, 'pod', l.x + sway, l.y + bob);
+        stampBug(ctx, l.lit ? 'podLit' : 'pod', l.x + sway, l.y + bob, 1, 1 - low);
         // (its ember answers him as he leans to it)
         if (!l.lit && i === this.leanTo) stampBug(ctx, 'podLit', l.x + sway, l.y + bob, 1, this.lean * (0.45 + 0.25 * Math.sin(t * 4.2)));
       }
@@ -433,7 +464,7 @@ export class FirefliesPiece implements StagePiece {
     // (over the dark: what glows. View px)
     ctx.save();
     ctx.translate(-v.x, -v.y);
-    for (const l of this.lanterns) if (l.x > x0 && l.x < x1) stampBug(ctx, 'halo', l.x, l.y, 1.1, l.lit ? 1 : this.lanterns[this.leanTo] === l ? 0.6 * this.lean : 0);
+    for (const l of this.lanterns) if (l.x > x0 && l.x < x1) stampBug(ctx, 'halo', l.x, l.y, 1.1 + (l.lit && l.to !== undefined ? 0.9 * this.shine : 0), l.lit ? 1 - (l.to !== undefined ? this.dim : 0) : this.lanterns[this.leanTo] === l ? 0.6 * this.lean : 0);
     // (leaning, he strains toward it: sparks run from him to the pod, one after another, brighter than anything else that floats)
     const to = this.lanterns[this.leanTo];
     if (to && this.lean > 0.05) for (let i = 0; i < 6; i++) { const u = ((i + t * 1.6) % 6) / 6, x = this.fx + (to.x - this.fx) * u, y = this.fy + (to.y - this.fy) * u - Math.sin(u * Math.PI) * 16; stampBug(ctx, 'fly', x, y, 0.95, this.lean * Math.min(1, u * 5, (1 - u) * 5)); }
@@ -442,7 +473,9 @@ export class FirefliesPiece implements StagePiece {
     for (const b of this.bunches) if (b.x > x0 - 240 && b.x < x1 + 240) this.drawBunch(ctx, b, t);
     this.guides.forEach((g, i) => g.stops.forEach((q, k) => { if (k < this.litStops[i] && q.x > x0 && q.x < x1) { stampBug(ctx, 'halo', q.x, q.y, 0.6); for (let n = 0; n < 3; n++) stampBug(ctx, 'fly', q.x + Math.cos(t * 0.9 + n * 2.1) * 16, q.y + Math.sin(t * 1.3 + n * 2.1) * 10, 0.7); } }));
     this.drawSettle(ctx, host, t);
-    if (this.fx > x0 && this.fx < x1) drawFlicker(ctx, this.fx, this.fy + (this.mode === 'sit' ? 0 : Math.sin(t * 5) * 2), this.face, this.mode === 'gap' ? 'happy' : this.mode === 'fly' || this.mode === 'lead' || this.lean > 0.3 ? 'lead' : 'glow', t);
+    // (he waits: Flicker shines for it, sparks going round him)
+    if (this.shine > 0) for (let k = 0; k < 6; k++) { const w = t * 1.6 + k * 1.05; stampBug(ctx, 'fly', this.fx + Math.cos(w) * 58, this.fy + Math.sin(w) * 46, 0.9, this.shine); }
+    if (this.fx > x0 && this.fx < x1) drawFlicker(ctx, this.fx, this.fy + (this.mode === 'sit' ? 0 : Math.sin(t * 5) * 2), this.face, this.mode === 'gap' ? 'happy' : this.mode === 'fly' || this.mode === 'lead' || this.lean > 0.3 ? 'lead' : 'glow', this.dim > 0.5 ? 0 : t, 1, 1 - this.dim * RUSH.dim);
     ctx.restore();
   }
   private drawBunch(ctx: CanvasRenderingContext2D, b: BunchRun, t: number) {

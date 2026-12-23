@@ -17,19 +17,25 @@ export const RINGS_FRAMES = {
   spear: { w: 30, h: 200, n: 1, what: 'a cook\'s spear, point up: a leaf blade, its binding, a long shaft going down into the water' },
   fish: { w: 104, h: 112, n: 3, what: 'a big cross-eyed fish leaping straight up; hanging, looking at him; going down head first' },
   otter: { w: 128, h: 128, n: 3, what: 'a runner (an otter) leaping straight up out of the water; hanging, startled, with a basket of fish; diving back in. Matt\'s own sheet' },
+  piranha: { w: 128, h: 128, n: 3, what: 'a dark, long, warm-bellied piranha leaping straight up, mouth open; hanging, one eye on him; going down head first. Cut from the sheet the game ships (tools/art/w6/rings_piranha.py)' },
 } as const;
 export type RingsFrame = keyof typeof RINGS_FRAMES;
 const DENSITY = 2;
 const baked = new Map<string, HTMLCanvasElement>();
-/** the otter's sheet: three cells across, each picture's top at the cell's top */
-const OTTER = { url: new URL('../assets/w6/rings-otter.webp', import.meta.url).href, cell: 256 } as const;
-let otterImg: HTMLImageElement | null = null, otterOk = false;
-function otter(): HTMLImageElement | null {
-  if (!otterImg && typeof Image !== 'undefined') {
-    const im = (otterImg = new Image()), gone = () => { otterImg = null; otterOk = false; };
-    trackAtlas(im, OTTER.url, () => { otterOk = true; }, gone, gone);
-  }
-  return otterOk ? otterImg : null;
+/** the sheets, three cells across, each picture's top at the cell's top */
+const CELL = 256;
+const SHEETS = { otter: new URL('../assets/w6/rings-otter.webp', import.meta.url).href, piranha: new URL('../assets/w6/rings-piranha.webp', import.meta.url).href } as const;
+type Sheeted = keyof typeof SHEETS;
+const sheets = new Map<Sheeted, { im: HTMLImageElement; ok: boolean }>();
+function sheetOf(up: Riser): HTMLImageElement | null {
+  if (!(up in SHEETS)) return null;
+  const n = up as Sheeted, had = sheets.get(n);
+  if (had) return had.ok ? had.im : null;
+  if (typeof Image === 'undefined') return null;
+  const q = { im: new Image(), ok: false }, gone = () => { sheets.delete(n); };
+  sheets.set(n, q);
+  trackAtlas(q.im, SHEETS[n], () => { q.ok = true; }, gone, gone);
+  return q.ok ? q.im : null;
 }
 
 function pic(name: RingsFrame, i = 0): HTMLCanvasElement | null {
@@ -49,7 +55,7 @@ function pic(name: RingsFrame, i = 0): HTMLCanvasElement | null {
 /** bake what a stage's rows need as it starts, never in play */
 export function warmRings(ups: Iterable<Riser>): void {
   for (const n of ['warnRing', 'hump', 'crown', 'hop'] as const) for (let i = 0; i < RINGS_FRAMES[n].n; i++) pic(n, i);
-  for (const u of new Set(ups)) { if (u === 'otter') otter(); for (let i = 0; i < RINGS_FRAMES[u].n; i++) pic(u, i); }
+  for (const u of new Set(ups)) { sheetOf(u); for (let i = 0; i < RINGS_FRAMES[u].n; i++) pic(u, i); }
 }
 export function paintRings(name: RingsFrame, i: number, g: CanvasRenderingContext2D): void {
   PAINT[name](g, RINGS_FRAMES[name].w, RINGS_FRAMES[name].h, i);
@@ -132,6 +138,8 @@ const PAINT: Record<RingsFrame, (g: G, w: number, h: number, i: number) => void>
     }
     g.restore();
   },
+  // (only until its sheet is here: the fish's own outline)
+  piranha(g, w, h, i) { g.translate((w - 104) / 2, 0); PAINT.fish(g, 104, 112, i); },
   // (only until his sheet is here: a plain dark otter's outline, so what can hurt him is never unseen)
   otter(g, w, h, i) {
     g.save();
@@ -192,8 +200,8 @@ const FRAME: Record<RingsPhase, number> = { quiet: 0, rings: 0, rise: 0, hang: 1
 export function drawRiser(ctx: G, up: Riser, x: number, y: number, top: number, phase: RingsPhase, u: number): void {
   if (top <= 0) return;
   const f = RINGS_FRAMES[up], i = Math.min(f.n - 1, FRAME[phase]), h = Math.min(f.h, top);
-  const sheet = up === 'otter' ? otter() : null;
-  if (sheet) ctx.drawImage(sheet, i * OTTER.cell, 0, OTTER.cell, h * (OTTER.cell / f.h), x - f.w / 2, y - top, f.w, h);
+  const sheet = sheetOf(up);
+  if (sheet) ctx.drawImage(sheet, i * CELL, 0, CELL, h * (CELL / f.h), x - f.w / 2, y - top, f.w, h);
   else { const c = pic(up, i); if (c) ctx.drawImage(c, 0, 0, f.w * DENSITY, h * DENSITY, x - f.w / 2, y - top, f.w, h); }
   // the splash: up round it as it comes, and again as its top goes under
   const s = RISERS[up].half < 14 ? 0.6 : 0.95;
