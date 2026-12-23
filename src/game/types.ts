@@ -162,6 +162,8 @@ export interface PlayerState {
   swim?: { surfaceY: number; under: number; first?: number; open?: { stroke?: number; back: number; kick: boolean } };
   /** leapt out of open water: seconds since, until he is down, holds on, jumps again or is back in it (openWaterPiece.ts draws him over it) */
   leapt?: number;
+  /** he holds a side of the hall he dug (dugHall.ts, ENG-W6LIGHTS): how */
+  dugHold?: import('./dugHall.ts').DugHold;
   /** going round a marked root (clawRoot.ts): how far through that turn he is, 0..1 (for the drawing only: pieces/clawRootPiece.ts); unset: he is not */
   clawTurn?: number;
   /** hanging under a marked root (clawRoot.ts): how long he has hung STILL (s), 0 while he creeps; unset: he hangs under none, or is still going round it */
