@@ -160,8 +160,10 @@ test('one that comes up under a swimmer takes him up on her back; a swimmer clim
     const t = run(r, 6, {}, () => { jump = Math.max(jump, Math.abs(r.p.y - y)); y = r.p.y; return q.b.on; });
     assert.ok(t < WAIT_MOST && r.p.grounded && !r.p.swim, `on her back after ${t.toFixed(1)} s`);
     assert.ok(jump < 12, `lifted, never snapped (${jump.toFixed(1)} px in a frame)`);
-    put(r, q.b.x - 200, q.b.y + 40); run(r, 0.3);
-    assert.ok(run(r, 3, { right: true }, () => r.p.grounded && r.p.y < q.b.y) < 3, 'he climbs out onto her');
+    // (from her far side, in the water: on this side 200 px off her is the bank's earth)
+    put(r, q.b.x + 200, q.b.y + 40); run(r, 0.3);
+    assert.ok(r.p.swim, 'he swims, off her');
+    assert.ok(run(r, 3, { left: true }, () => r.p.grounded && r.p.y < q.b.y) < 3, 'he climbs out onto her');
   });
 });
 
