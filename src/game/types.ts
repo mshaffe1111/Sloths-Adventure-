@@ -549,6 +549,9 @@ export interface Vine {
   /** (ENG-W5E) a silk line that LETS GO (w5Pads.ts SILK): it holds him a moment, stretches and drops him, and never throws him; never one of
    *  the stage's own vines, so no reach check credits it. `thin`: how near it is to letting go (0..1), drawn */
   slip?: { thin: number };
+  /** (ENG-W6LEAF) a ROOF LEAF's vine (roofLeaf.ts): it hangs still, sinks under him, and its piece draws it. `holds`: the pull together is on, and a flick is a
+   *  tug, never a let-go; `tugs`: those since the piece last looked */
+  roof?: { holds: boolean; tugs: number };
   /**
    * a puzzle piece's climb (puzzleKit.ts: a sapling, a silk line, a vine ladder): the kit draws it and says what climbing it does, and
    * the level check leaves it out (a room's own check puts it in when it is there: puzzleCheck.ts)

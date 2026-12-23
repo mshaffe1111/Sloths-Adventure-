@@ -993,6 +993,8 @@ export class GameEngine {
     lightAt: (x, y) => e.lightAt(x, y),
     waterHushed: (x) => !!e.openW?.hushed(x), // (ENG-W6A)
     waterShiver: (x, k) => e.openW?.shiver(x, k),
+    driveLight: (id, to) => e.openW?.drive(id, to), // (ENG-W6LEAF)
+    waterLit: (x) => !!e.openW?.litAt(x), // (ENG-W6LEAF)
     kitLights: () => e.kit?.lights() ?? [],
     wantOut: (id) => !!e.wants?.output(id),
     addRope: (r) => {
@@ -1585,7 +1587,7 @@ export class GameEngine {
     // (a false liana is a snake, drawn by its piece (vineSnakePiece.ts): never drawn as a liana)
     this.plainVines = this.vines.filter((v) => !v.kit && !isFalseLiana(v));
     // (a soldiers' hanging line is drawn by its piece, pieces/linePiece.ts: never as a liana)
-    this.drawnVines = this.vines.filter((v) => !isFalseLiana(v) && !v.line);
+    this.drawnVines = this.vines.filter((v) => !isFalseLiana(v) && !v.line && !v.roof);
     this.feel = this.currentStage.feelRoom ? new FeelRoom(this.currentStage.feelRoom, this.vines, !!this.currentStage.pods?.length) : null;
     this.clusters = (this.currentStage.clusters ?? []).map((c) => ({ ...c }));
     this.clustersFreed = 0;
@@ -1661,7 +1663,7 @@ export class GameEngine {
     if (this.paintKit) {
       const painted = paintedPlatforms(this.platforms);
       this.paintedPlats = this.platforms.filter((pl) => !painted.has(pl.id) && !pl.chase && !pl.crown && !pl.art);
-      this.swingVines = this.vines.filter((v) => v.vineType !== 'tree_climb' && !isFalseLiana(v) && !v.line);
+      this.swingVines = this.vines.filter((v) => v.vineType !== 'tree_climb' && !isFalseLiana(v) && !v.line && !v.roof);
       this.protoScene = { brokeAt: new Map(), movedAt: new Map(), pillars: !!this.proto?.w4?.pillarTrunks, ...(this.currentStage.gorge?.faces.length ? { faces: this.currentStage.gorge.faces } : {}) };
       protoArtReady(); // start loading the props
     }
@@ -3178,7 +3180,7 @@ export class GameEngine {
           }
           // the glow and its glints say "let go now": the sweet spot, or over a log river only when a let-go now comes down on a log or
           // the bank ahead (letGoCue.ts, R-165.289: 2-4's "Let go when it's under you"); display only, the press is played as above
-          const cue = this.letGoNow(nearSwingVine, sw, p.facing, sweet, sw.len !== hold0);
+          const cue = !nearSwingVine.roof && this.letGoNow(nearSwingVine, sw, p.facing, sweet, sw.len !== hold0); // (ENG-W6LEAF: a vine that hangs still has no moment to show)
           // (it eases in; over a river it goes out the frame the moment passes, never fading over the water: World 1's still fades)
           this.sweetGlow = !cue && this.cueOverRiver ? 0 : this.sweetGlow + ((cue ? 1 : 0) - this.sweetGlow) * Math.min(1, dt * 14);
           this.sweetGlint -= dt;
@@ -3196,8 +3198,10 @@ export class GameEngine {
           nearSwingVine.swingAngle = sw.angle;
         }
 
+        // (ENG-W6LEAF: the pull together, roofLeaf.ts: he hangs all the while, and a flick is a tug)
+        if (nearSwingVine.roof?.holds) { if (this.input.state.jumpPressed) nearSwingVine.roof.tugs++; this.input.state.jumpPressed = false; }
         // (ENG-W5E: a silk line lets go by itself, straight down, and a flick on it only lets go: w5Pads.ts SILK)
-        if (nearSwingVine.slip && this.w5?.web?.letsGo(nearSwingVine, this.input.state.jumpPressed)) {
+        else if (nearSwingVine.slip && this.w5?.web?.letsGo(nearSwingVine, this.input.state.jumpPressed)) {
           Object.assign(p, { isVineSwinging: false, vx: 0, vy: 60, jumpsLeft: 0 });
           this.input.state.jumpPressed = false;
           this.vineCooldownTimer = 0.5;
