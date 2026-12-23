@@ -1,0 +1,56 @@
+WORLD 8, THE FIRST TOY: BOTH THUMBS OFF, AND HE FALLS ASLEEP. Engine line, one sitting (2 hours), tag engine. Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Branch t-eng-w8sleep, yours alone, on t-eng-w7face (it has the gray
+toy, the toy page and `build.py --toy`; ask the lead for the hash to start from). Messages reach you only through ReadNotifications.
+READ FIRST: `git fetch origin ccr-30301e37-pzupmq`: reference/RULES.md, reference/cards/engine.md. The start hook's "THE LAWS", lead.md, PM.md and roles are retired. Times from `TZ=America/New_York date`; hashes pasted from git; push within 30 minutes.
+Drafted by SCOUT-W6, 12-23. Gray and code-drawn: no paint, no level, in no world's list.
+READ: reference/design/v2/w8-deeper.md on t-w6-scout, "What falling asleep looks like" only, and its sketch last-half-sketches/8-falling-asleep.png. ENG-W7FACE's REPORT.md, for how a toy page and a play log are made.
+
+THE QUESTION: does a person lift both thumbs by himself, with no words? Everything else in World 8 stands on it.
+
+THE RULE. By a night bloom, take both thumbs off the glass. He falls asleep. Anywhere else, nothing.
+  READY means: on the ground, standing (under 25 px a second, stillness.ts), within 110 px of a bloom's stem. OFF means: no finger on the glass (inputEngine.ts `touchesDown` is the browser's own count) and nothing held.
+  THE TIME is one number in one place: NORMAL 2.0 s, EASY 2.5 (the lead's ruling). The page's switch also has 1.5 and 3.0, to feel the difference.
+
+WHAT HE SEES
+  Near a bloom        it leans toward him, shut.
+  0.0 s, both off     it OPENS on the next drawn frame, with one soft note. No fade in. This is the answer to his thumbs; late, it looks like nothing happened.
+  0.6 s               his eyes go half shut; the picture darkens from the far edges in toward him.
+  1.0 s               the yawn. It is painted: heroClips.ts 'idle-yawn'. Hold the other idle clips off near a bloom, or he waves in the middle of it.
+  2.0 s               his chin drops, and it is black but for the lights.
+  A finger down before 2.0: he blinks, and all of it is back in 0.2 s. The count starts again from nothing. Nothing is lost, nothing scolds.
+THE DREAM HERE IS A STAND-IN. Black, five lights across the dark. NOTHING MOVES until a finger comes down; then the lights join up one after another in about 2 s, and he wakes where he was, with the lights
+  as a bridge he can walk on. That is all. No picture frame, no Snake: that is another piece.
+
+THREE BLOOMS, left to right, plain floor, a miss is a soft drop and a step back up. No leaf in this toy. px are my sums: fly them.
+  1. THE GAP. Bloom 60 px from the edge, gap 380. His farthest double jump by the numbers is about 300 (285 a second for about 1.05 s), so it must be needed: sweep it on both settings, off every step he can stand on.
+     The far side is out of view upright, so put one pale light on it that is not.
+  2. THE SAME AGAIN, another gap, 200 px after the bridge. This one measures whether he KNOWS now.
+  3. UP. A wall of 400 px and a bloom at its foot; the lights become a stair. Something is walking to and fro on the floor beside it, harmless: does he still dare to let go?
+
+THE CHILD WHO NEVER LETS GO. Clock from when he is READY with a finger resting. "Resting" is a finger that has not moved him for a second; a finger that moves him starts it again.
+  at once   a soft ring under each finger, lifting away and fading, over and over. It never covers him or the bloom.
+  5 s       his eyes go half shut and open again, once.
+  9 s       the stand-in for Dot's line, first bloom only, once: "Shh. Hands off. Let him sleep."
+  14 s      he falls asleep all the same. A resting finger counts.
+  A SETTING, "Rest a thumb to sleep": a resting finger counts at 2.0 s. On the page's switch.
+  He runs past the bloom and into the gap: soft drop, step back up, by the bloom again. Nothing says anything the first two times; the third time the bloom calls (it opens and shuts once).
+
+MUST NOT PUT HIM TO SLEEP: the app hidden, a call, the pause menu, a blurred page (handleBlur keeps touches on purpose, read why), a rotated phone. Each comes back with him awake and the count at nothing. A finger
+  lifted for under a second to re-plant it: nothing but the bloom opening and shutting. A finger that began on a button counts as a finger. Keyboard and pad controls: nothing held is off.
+
+HAVE, read first: inputEngine.ts, stillness.ts, heroClips.ts isCalm and the yawn, pieces/darkLights.ts and the dark veil, pieces/grayPiece.ts, faceWatch.ts, src/toy/FaceToyApp.tsx (all but the first four on t-eng-w7face).
+NEW: `sleepBloom` (the state: ready, off, count, asleep, waking; plain and pure, no canvas), its piece, one row in direct/lay.ts (a bloom, and what it wakes to: these boughs). Nothing in it knows World 8. Snake will later
+  hand it its boughs through that same row, so the row takes a list of places and does not care who made it.
+
+WHAT WOULD PROVE IT WRONG (agreed before anyone plays; the numbers are my judgment)
+  Who plays: the lead, then Matt, then a child if there is one to hand. Told nothing. Sound off once. No bot counts for a to d: a bot has no thumbs.
+  a. THEY DON'T LET GO: at bloom 1, more than 1 player in 3 needs the words at 9 s. Cure the bloom and the ring ONCE. If it still happens, the verb is wrong and World 8 goes back to its other two ideas.
+  b. THEY LET GO BY ACCIDENT and don't know what they did: he falls asleep at bloom 1, and at bloom 2 it takes him as long again, or he needs the ring. This is the one that matters. Bloom 2 should take under half of bloom 1.
+  c. TWO SECONDS IS A HOLE: they put a thumb back down before it ends, twice or more, at bloom 2 or 3. Try 1.5. If 1.5 puts people to sleep who were only re-planting a thumb, no length is right: say so.
+  d. IT FEELS LIKE THE GAME HAS STOPPED: anyone says "is it frozen?" during the two seconds or in the black. Then the bloom or the lights are not alive enough.
+  RIGHT looks like this: at bloom 3 he lifts both thumbs before he has stopped looking at the wall, and he smiles.
+
+PROOF: played to its end at 1.5, 2.0, 2.5 and 3.0, both shapes, real touch events (two fingers down, one up, both up; a third finger; a finger that never lifts, which must reach the end by the 14 s rule); each MUST NOT above has a test on the real
+engine; planted faults go red (the bloom opens a tenth of a second late; the count is kept through a touch; asleep away from a bloom; asleep behind the pause menu; the gap can be jumped); a log per play of when he was ready, when each finger
+lifted, how long the count ran, which step of the ladder he reached; stills of near, 0.0, 1.0, asleep and awake on the bridge, both shapes, looked at by you; the lock (no live stage moves: with no bloom row the piece does nothing); tsc; generality.
+A PAGE FOR MATT: `python3 tools/testlink/build.py --toy sleep`, with the times and the setting on a small switch, tried by you, NOT put anywhere: the lead plays it and hands it to him.
+REPORT: reference/qa-reports/ENG-W8SLEEP/REPORT.md, worst first, CHECKED or REPORTED. CLOCK: bloom 1 playable in 45 minutes, sent to the lead before 2 and 3; all three in two hours. If it runs over, cut bloom 3, never a check. Every commit [skip ci].
