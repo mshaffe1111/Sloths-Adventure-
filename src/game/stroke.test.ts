@@ -13,6 +13,7 @@ import { layDirect } from './direct/lay.ts';
 import { threadFixtureConfig, threadFixtureLevel } from './threadFixtureStage.ts';
 import { BIRD, BIRD_UP, birdNow, flight, PaperBirds } from './strokeBirds.ts';
 import { regrowDelay } from './regrow.ts';
+import type { OpenWaterRow } from './openWater.ts';
 import type { Platform } from './types.ts';
 import type { PieceHost } from './stagePiece.types.ts';
 
@@ -44,6 +45,14 @@ test('the bed of the water it stands in is never drawn as ground: a floor at or 
   const st = layDirect(threadFixtureLevel(STROKE_TOY), strokeToyLayout('normal'), 'normal'), foot = st.stroke!.foot, bed = st.platforms.filter((p) => p.y >= foot);
   assert.ok(bed.length >= 1);
   for (const p of st.platforms) assert.equal(p.art === 'hidden', p.y >= foot, `${p.x},${p.y}`);
+});
+
+test('clear water never has the gray\'s ink over it: gone within half a second of turning clear, and back when it turns gray', () => {
+  const row = { kind: 'gray', x0: 0, x1: 2300, y: 3990, bed: 4200 } as unknown as OpenWaterRow, p = hero(200, 3980), h = host(p), q = new StrokePiece(ROW, WORLD, [], [row]), on = () => (q as unknown as { inkOn: Map<OpenWaterRow, number> }).inkOn.get(row);
+  q.step(DT, h); assert.equal(on(), 1);
+  (row as { kind: string }).kind = 'clear'; for (let i = 0; i < 6; i++) q.step(DT, h); assert.ok(on()! > 0.3 && on()! < 0.8, 'softly');
+  for (let i = 0; i < 12; i++) q.step(DT, h); assert.equal(on(), 0);
+  (row as { kind: string }).kind = 'gray'; for (let i = 0; i < 18; i++) q.step(DT, h); assert.equal(on(), 1);
 });
 
 test('a paper bird: refused without its breath or too wide; it holds always the same long, flies up and away, and is never in colour', () => {

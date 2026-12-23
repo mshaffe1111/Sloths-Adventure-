@@ -441,17 +441,19 @@ export class PaperSheet {
     g.drawImage(paper, x0, y0, rw, rh, x0, y0, rw, rh);
   }
   /** THE WATER in ink: paper over it but for the holes (world px), a thin gray wash, and a brushed line along its top where there is no colour yet.
+   *  `a`: how much of all that there is. CLEAR water has none of it: it is never to be taken for gray.
    *  Straight and still, as gray water is everywhere (openWaterArt.ts): only the brush is heavier here and lighter there */
-  water(ctx: Ctx, r: { x0: number; x1: number; y: number }, v: View, k: Colour) {
+  water(ctx: Ctx, r: { x0: number; x1: number; y: number }, v: View, k: Colour, a = 1) {
     const cv = this.paper, x0 = Math.max(r.x0, v.x0, 0), x1 = Math.min(r.x1, v.x1), y0 = Math.max(r.y, v.y0, 0), y1 = Math.min(v.y1, (cv?.height ?? 0) * SHEET);
     if (!cv || x1 <= x0 || y1 <= y0) return;
     const q = ctx.imageSmoothingQuality;
     ctx.imageSmoothingQuality = 'low';
+    ctx.globalAlpha = a;
     ctx.drawImage(cv, x0 / SHEET, y0 / SHEET, (x1 - x0) / SHEET, (y1 - y0) / SHEET, x0, y0, x1 - x0, y1 - y0);
     ctx.fillStyle = INK.water;
     ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
     ctx.imageSmoothingQuality = q;
-    if (r.y < v.y0 - 30) return;
+    if (r.y < v.y0 - 30) { ctx.globalAlpha = 1; return; }
     ctx.strokeStyle = INK.ink;
     ctx.lineCap = 'round';
     for (const [dy, w, gap] of [[0, 3.6, 0], [17, 2.4, 0.4], [36, 1.8, 0.58]] as const) {
@@ -465,6 +467,7 @@ export class PaperSheet {
       ctx.stroke();
     }
     ctx.lineCap = 'butt';
+    ctx.globalAlpha = 1;
   }
   /** the paper over the view (view px): its texels spread smooth */
   draw(ctx: Ctx, x: number, y: number, vw: number, vh: number) {
