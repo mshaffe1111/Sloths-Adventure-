@@ -37,7 +37,7 @@ const line = (id: string): string => {
 export const LINES_64 = Object.fromEntries(Object.entries(LINE_IDS_64).map(([k, id]) => [k, line(id)])) as Record<keyof typeof LINE_IDS_64, string>;
 
 /** the world, its deepest mud, the sea's mark over it; the sea's two ends */
-export const Y64 = { width: 15726, height: 1700, bed: 1560, mark: 740, x0: 600, x1: 15406 } as const;
+export const Y64 = { width: 15600, height: 1700, bed: 1560, mark: 740, x0: 600, x1: 15406 } as const;
 /** the door, the nest and the start's floor (up): the door out of reach of any leap from the water, over the nest by a hop and a second one */
 // (he starts at 680, in a hollow that begins at 600: from the door, upright, all under the ledge is earth, never a corner of water (the lead, 12-23))
 export const DOOR_64 = { x: 290, up: 1030, start: 550, spawn: 680 } as const;
@@ -81,7 +81,7 @@ export function build64(s: Setting): DirectLayout {
   const RUN: Run[] = [
     [360, DOOR_64.up], [600, 765], [860, 550], [965, 'puddle'], [1700, 430], [2090, 340], [2710, 250], [KEEL_64.x0, 'puddle'], [3690, 250], [4255, 220], [4405, 'puddle'], [4600, 297], [4745, 222], [4960, 175], [5040, 299],
     [5180, 400], [5640, 510], [5850, 320], [6000, 'puddle'], [6135, 200], [6300, 150], [6360, 277], [6430, 200], [7064, 'puddle'], [7185, 288], [7260, 200], [7776, 305], [8026, 370], [8256, 400], [8406, 260], [8726, 250], [9076, 160], [9246, 240], [9626, 170], [9726, 250], [10146, 170], [10256, 260], [10366, 350], [10476, 440], [10616, 530], [10726, 440], [10836, 350], [10946, 260], [11366, 170], [11476, 200], [12110, 'puddle'], [12150, 305], [12205, 215], [13226, 170], [13326, 260], [13516, 190], [13666, 'puddle'],
-    [13886, 267], [14156, 170], [14306, 'puddle'], [14506, 247], [15406, 170], [Y64.width, 780],
+    [13886, 267], [14156, 170], [14306, 'puddle'], [14506, 247], [15406, 170], [15530, 780], [Y64.width, TOP],
   ];
   const floors: Floor[] = [], water: NonNullable<Beat['water']> = [];
   let from = 0;
@@ -99,7 +99,7 @@ export function build64(s: Setting): DirectLayout {
   const step = board(KEEL_64.x1 + (easy ? 100 : 130), KEEL_64.x1 + 230);
   // ── the way home, as petals lie along it: [x, up]. At most six on a screen, his way out counted in, and none under a leap (petals.test.ts)
   const HOME: Array<[number, number]> = [
-    [15285, 705], [15130, 680], [14976, 690], [14426, 650], [14176, 700], [14026, 840], [13876, 700], [13176, 640], [12926, 700], [12676, 850], [12426, 700], [12126, 680], [11626, 790], [11426, 640], [11326, 330], [11156, 250], [10991, 330], [10776, 640], [10546, 840], [10326, 640], [10106, 330], [9936, 270], [9771, 350], [9626, 700], [9056, 700], [8906, 840], [8756, 700], [8226, 720],
+    [15090, 690], [14930, 690], [14426, 650], [14176, 700], [14026, 840], [13876, 700], [13176, 640], [12926, 700], [12676, 850], [12426, 700], [12126, 680], [11626, 790], [11426, 640], [11326, 330], [11156, 250], [10991, 330], [10776, 640], [10546, 840], [10326, 640], [10106, 330], [9936, 270], [9771, 350], [9626, 700], [9056, 700], [8906, 840], [8756, 700], [8226, 720],
     [7826, 480], [7640, 360], [7260, 640], [7285, 840], [7060, 700], [6660, 690], [6530, 540], [6420, 370], [6250, 385], [5930, 840], [5855, 480], [5655, 590], [5540, 625], [5320, 600], [5130, 650], [4660, 700], [4210, 740], [3960, 840],
     [3810, 600], [3750, 320], [3340, 420], [3200, 690], [3095, 950], [2300, 700], [1900, 640], [1700, 600], [1565, 480], [1370, 560], [1205, 830], [1030, 850], [625, 1010], [450, 1090],
     // (down from the keel to the floor; under the door: the way is right, up by the nest)
@@ -144,7 +144,7 @@ export function build64(s: Setting): DirectLayout {
       tides: [{
         id: 'sea', x0: Y64.x0, x1: Y64.x1, bed, from: 'dry', fish: 12,
         moves: [{
-          when: { open: 'sea', at: { x: 15331, floor: y(170) } }, to: y(Y64.mark), gush: { x: 15400, y: y(310), dir: -1 }, back: f(15576, 780),
+          when: { open: 'sea', at: { x: 15331, floor: y(170) } }, to: y(Y64.mark), gush: { x: 15400, y: y(310), dir: -1, carries: 260 }, back: f(15450, 780),
           mud: { from: 'right', at: CRUX_64.at - (easy ? 300 : 0), start: CRUX_64.at + (easy ? 400 : 570), speed: easy ? 70 : 115 },
         }],
         floats: [{ kind: 'barrel', x: 985, w: 90, on: y(430) }, { kind: 'barrel', x: 1160, w: 90, on: y(430) }, { kind: 'raft', x: 1945, w: 110, on: y(340) }, { kind: 'raft', x: 4618, w: 110, on: y(222) }, { kind: 'canoe', x: 14676, w: 170, on: y(170) }],
