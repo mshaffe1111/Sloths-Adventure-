@@ -27,6 +27,17 @@ const has = (o: TreeEvent[], what: string) => o.some((e) => e.what === what);
 /** he rolls the i-th to `side` for so long at a run, his feet on its bough */
 const roll = (t: NightTree, i: number, side: -1 | 1, s: number): TreeEvent[] => { const b = t.beasts[i]; let x = b.x - side * 60; return run(t, s, () => { x += (side * 285) / 30; if (b.up >= 0) x = side > 0 ? Math.min(x, b.x - 20) : Math.max(x, b.x + 20); return { x, y: b.y, vx: side * 285, vy: 0, grounded: true, steer: side }; }); };
 
+test('so near is near enough and no nearer: 45 px from his head it goes over, 46 it does not; and her first bump is not forgotten when she runs up the bark', () => {
+  for (const s of [-1, 1]) { const t = tree([{ kind: 'tayra', up: 2, x: 300 }]); assert.deepEqual(bump(t, 2, 300 + s * 46), ['bump', 'startled0']); const u = tree([{ kind: 'tayra', up: 2, x: 300 }]); assert.deepEqual(bump(u, 2, 300 + s * 45), ['bump', 'over0']); }
+  // (every hollow from her storey down is full: up the bark she goes, and one more is enough)
+  const o = tree([{ kind: 'ocelot', up: 1, x: 200 }], [H(0, -1), H(0, 1), H(1, -1), H(1, 1)]); assert.deepEqual(bump(o, 1, 200), ['bump', 'cross0']);
+  for (let f = 0; f < 600 && o.beasts[0].up !== 2; f++) o.step(DT, FAR); assert.equal(o.beasts[0].up, 2); assert.deepEqual(bump(o, 2, o.beasts[0].x - L), ['bump', 'over0']);
+});
+test('she goes up the bark at the end that has the open hollow over it, though the other is nearer; and when nobody can be bumped the next one comes before her time', () => {
+  for (const end of [-1, 1] as const) { const full = R.hollows.map((_, i) => i).filter((i) => i !== H(2, end)), t = tree([{ kind: 'tayra', up: 1, x: end < 0 ? 540 : 40 }], full); let f = 0; for (; f < 900 && !t.beasts[0].climb; f++) t.step(DT, FAR); assert.equal(Math.sign(t.beasts[0].x - L - R.w / 2), end, `the open one is at ${end}`); }
+  const t = new NightTree({ ...R, every: 60 }, false); let f = 0; for (; f < 3000 && t.beasts[0].mode !== 'stroll'; f++) t.step(DT, FAR);
+  Object.assign(t.beasts[0], { mode: 'home', t: 1e9 }); const from = f; for (; f < 3000 && t.beasts[1].mode === 'wait'; f++) t.step(DT, FAR); assert.ok((f - from) / 30 < 5, `the next after ${((f - from) / 30).toFixed(1)} s, not 60`);
+});
 test('bumped from under it one goes over; a little further off it starts and turns away; on another bough, nothing; an ocelot takes two, however far she walks between; a harpy only while she is down', () => {
   const t = tree([{ kind: 'tayra', up: 2, x: 300 }, { kind: 'tayra', up: 2, x: 390, d: -1 }, { kind: 'tayra', up: 2, x: 540 }, { kind: 'tayra', up: 1, x: 300 }]);
   assert.deepEqual(bump(t, 2, 300 + TREE.on), ['bump', 'over0', 'over1']);
@@ -88,6 +99,13 @@ test('on the engine: under any bough his head stops at it, and bumps it where he
     r.stand(L + 60, boughY(R, 1)); for (let f = 0; f < 40; f++) r.frame({ left: true }); assert.ok(Math.abs(r.p.x - L - TREE.half) < 1, `no hollow there: the bark holds him (${r.p.x - L})`); void T;
   }
 });
+test('his paws have a bough\'s end when his second hop comes too soon or too late: up at every one of them, where his feet alone get him up half the time', () => {
+  for (const set of ['normal', 'easy'] as const) {
+    const { r } = alone('two', set); let up1 = 0, n = 0;
+    for (const [up, g] of [[1, 420], [2, 140], [3, 280]] as const) for (const side of [-1, 1]) for (const off of [-25, 0, 25]) for (const k of [4, 8, 12, 15]) { r.stand(L + g + off, boughY(R, up - 1)); wait(r, 6); n++; for (let f = 0; f < 60; f++) { r.frame({ press: f === 0 || f === k, jump: true, right: side > 0 && f > k + 5, left: side < 0 && f > k + 5 }); if (r.p.grounded && f > 8) { if (r.p.y === boughY(R, up)) up1++; break; } } }
+    assert.equal(up1, n, `${set}: up ${up1} of ${n}`);
+  }
+});
 test('he goes in at an open hollow, and out at the one it leads to; a full one is a wall to him; nobody left up, the last hollow is his: no thumb, and he sleeps; then it is another night', () => {
   const { r, P, T } = alone('two');
   r.stand(L + 60, boughY(R, 3)); let f = 0; for (; f < 60 && !P.log.some((e) => e.what === 'through'); f++) r.frame({ left: true }); for (f = 0; f < 30 && r.p.x < L + 400; f++) r.frame({}); assert.ok(r.p.x > L + 500 && r.p.y === boughY(R, 3), `out at the right: ${r.p.x - L}`);
@@ -108,7 +126,7 @@ test('nobody is hurt: he and one who is up both yawn, he can do nothing for a mo
 });
 test('one screen: the whole tree, on every phone, both ways up, and he is 40 px or more; and the view never moves', () => {
   const { r, P } = toy('two'), b = P.oneScreen, e = r.e as unknown as { camera: { x: number; y: number } };
-  for (const [w, h] of [[390, 844], [360, 640], [844, 390], [782, 288]]) { const v = oneScreenView(b, w, h); assert.ok(89 * v.zoom >= 40, `${w} x ${h}: ${(89 * v.zoom).toFixed(1)}`); assert.ok(v.x <= b.x0 + 0.01 && v.x + w / v.zoom >= b.x1 - 0.01 && v.y <= b.y0 + 0.01 && v.y + h / v.zoom >= b.y1 - 0.01, `${w} x ${h}: whole`); }
+  for (const [w, h] of [[390, 844], [360, 640], [844, 390], [782, 288]]) { const v = oneScreenView(b, w, h); assert.ok(89 * v.zoom >= 40, `${w} x ${h}: ${(89 * v.zoom).toFixed(1)}`); assert.ok(v.x <= b.x0 + 0.01 && v.x + w / v.zoom >= b.x1 - 0.01 && v.y <= b.y0 + 0.01 && v.y + h / v.zoom >= b.y1 - 0.01, `${w} x ${h}: whole`); assert.ok(Math.abs((b.x0 - v.x) - (v.x + w / v.zoom - b.x1)) < 0.01, 'and in the middle'); }
   wait(r, 5); const at = [e.camera.x, e.camera.y]; for (let f = 0; f < 60; f++) r.frame({ left: true, press: f % 20 === 0, jump: true }); assert.deepEqual([e.camera.x, e.camera.y], at);
 });
 test('played: a hand that looks puts two and three to bed, night after night, both settings; one that only hops never does; and there is somebody to bump all but a few seconds', () => {
