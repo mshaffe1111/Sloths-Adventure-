@@ -14,6 +14,7 @@ export function millToyLayout(setting: Setting): DirectLayout {
         name: 'R the reeds, along to the left', x0: 0, x1: 1590,
         floors: [step(420, r0, H), step(r1, 1590, H), step(r0 + 200, r1 - 200, H + 270), ...[0, 1].flatMap((k) => [step(r0 + k * 100, r0 + (k + 1) * 100, H + 90 * (k + 1)), step(r1 - (k + 1) * 100, r1 - k * 100, H + 90 * (k + 1))]),
           ...posts.map((x) => shelf(x, x + pw, H)), step(330, 420, H - 88), step(240, 330, H - 176), step(0, 240, H - 264)],
+        fireflies: { bunches: [{ x: 120, y: H - 264 - 110 }] },
         wheels: [{ id: 'reed', x: 120, floor: H - 264, pipe: [[120, H - 170], [120, H + 420], [1642, H + 420], [1642, H + 140]], shows: { x: 1642, y: H - 260 } }],
         tides: [{ id: 'reeds', x0: r0, x1: r1, bed: H + 270, from: 'dry', fish: 3, moves: [{ when: { wheel: 'cellar' }, to: H + 16, gush: { x: r1, y: H + 130, dir: -1 } }],
           floats: [{ kind: 'raft', x: 1110, w: 120, on: H + 270 }, { kind: 'raft', x: 825, w: 120, on: H + 270 }] }],
@@ -39,6 +40,7 @@ export function millToyLayout(setting: Setting): DirectLayout {
           { x0: 2820, x1: 3154, y: C, roll: true, grows: 'right', stumps: [{ ...thorny(2900, 60), up: 170 }] },
           { x0: 2420, x1: 2716, y: C, roll: true, catch: true, grows: 'right', stumps: [{ ...thorny(2520, 80), up: 170 }] },
         ],
+        fireflies: { bunches: [{ x: 1890, y: F - 106 }, { x: 1850, y: high - 110 }] },
         wheels: [{ id: 'cellar', x: 1890, floor: F, pipe: [[1890, F + 60], [1890, W + 100], [1400, W + 100], [1400, H + 300]], shows: { x: 1080, y: H + 60 } }],
         tides: [{ id: 'cellar', x0: c0, x1: c1, bed: cb, from: 'dry', fish: 3, moves: [{ when: { wheel: 'high' }, to: cm }] }],
       },
@@ -46,6 +48,7 @@ export function millToyLayout(setting: Setting): DirectLayout {
         name: 'F the first wheel, its ditch, and the pool', x0: q0, x1: w1,
         floors: [step(q0 + 180, q1 - 85, H + 260), step(q0, q0 + 90, H + 90), step(q0 + 90, q0 + 180, H + 180), step(q1 - 85, q1, H + 130), step(q1, w0, H), step(w0, w1, H + 480), wall(4460 + dx, 4560 + dx, H - 900, H + 350)],
         flags: [{ x: 3980 + dx, floor: H }],
+        fireflies: { bunches: [{ x: 3870 + dx, y: H - 110 }] },
         wheels: [{ id: 'first', x: 3870 + dx, floor: H, pipe: [[3870 + dx, H + 60], [3870 + dx, H + 330], [3600 + dx, H + 330], [3600 + dx, H + 200]], shows: { x: 3590 + dx, y: H + 40 } }],
         tides: [
           { id: 'ditch', x0: q0, x1: q1, bed: H + 260, from: 'dry', fish: 2, moves: [{ when: { wheel: 'first' }, to: H + 16 }], floats: [{ kind: 'raft', x: 3572 + dx, w: 130, on: H + 260 }] },
