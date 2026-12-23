@@ -1,5 +1,7 @@
 # 7-8 "THE UPPER TEMPLE", Castlevania III: what all three ideas share (DIRECT-54, Wed 12-23)
 
+**ACCEPTED by the lead, 3:55 PM.** Ruled since: leg 2 has three storeys from the start; one gray leg first, both ways, ledges only, 300 and 300, by touch. The ten friends are the ten of 7-3, in the same faces: crocodile, rabbit, owl, bear, cat, frog, elephant, toucan, monkey, pig. The sentry has no hat: a flat cap of MOSS, he lifts it and is bald under it; 75 px tall, his spear always up; the one who goes along has a white flower in his moss.
+
 **What no other level has: two ways up the same tower, side by side in one picture. All the way up you see the one you did not take, and a friend is on it.**
 Matt has picked the game, not yet the idea (`w7-ideas.md`, t-w7-scout: You go one way, he goes the other / Two games in one tower / The tower breathes). So this page holds only the house they all live in; what fills the storeys comes when he has chosen. Picture: `two-ways.png`. Everything is a GUESS or a sum; nothing is built or played.
 **Not 4-9:** the tower never turns and he never goes round it. It is cut open and seen from the side. 5-4 has a fork too, but a small one, a picture long: a low road under a bough. Here the choice IS the level, and the other way never leaves the screen.
@@ -7,22 +9,22 @@ Matt has picked the game, not yet the idea (`w7-ideas.md`, t-w7-scout: You go on
 ## What a child says
 **"I could see him in the window! He was in the dark and I was in the wind!"**
 
-## From the foot to the top (640 wide: 300 outside, a wall of 40, 300 inside; 2,440 px high)
+## From the foot to the top (640 wide: 300 outside, a wall of 40, 300 inside; 2,760 px high)
 | | Height | s, quick (GUESS) | tries lost, child / grown-up (aim) | What stands, whichever idea wins |
 |---|---|---|---|---|
 | **Foot** | 200 | 10 | 0 | Two doors. A leaf blows out of one, the other is dark. The sentry he thanked stands between them. Pokey takes one; a breath later the sentry takes the other. Nobody thanked in 7-5? Then he is asleep there, and a knock wakes him |
 | **Leg 1** | 2 storeys of 320 | 28 | 1.5 / 0.5 | Each way teaches its one thing. First window, first laugh, inside 25 s |
-| **Crossing 1** | 160 | 8 | 0 | One floor through both. Stay, or change. The sentry comes through too, and tips his hat. **From here both next legs are in view, whole** |
-| **Leg 2** | 640 | 32 | 3 / 1 | Each way now needs something from the other |
+| **Crossing 1** | 160 | 8 | 0 | One floor through both. Stay, or change. The sentry comes through too, and lifts his moss. **From here both next legs are in view, whole** |
+| **Leg 2** | 3 storeys, 960 | 48 | 3 / 1 | Each way now needs something from the other |
 | **Crossing 2** | 160 | 8 | 0 | The same question, but now he knows both |
 | **Leg 3** HARD | 640 | 36 | 4.5 / 2 | All in view from the crossing. The last storey has no window: there he is alone |
 | **The top** | 320 | 14 | 0 | below |
-**In all about 2:15 for a quick hand, 9 / 3.5 tries.** Too near two minutes: if a quick bot comes under, leg 2 gets a third storey, never a longer walk.
+**In all about 2:30 for a quick hand, 9 / 3.5 tries.**
 
 ## The windows: five of them, and what is in each
 1. **The sentry at work on the other way.** Late, and in no hurry. He walks at 190 px/s like everywhere, a breath behind.
 2. **What lies over there:** the petals, and the hard spot of the next storey, so that changing is a decision and not a guess.
-3. **The other half of the picture.** The ten friends are on their way up to the table: five carved on the outside wall, five on the inside, a pair at every window. They argue *through* the window. Out here one points; what he points at is in there. **So whoever goes one way gets half of every joke, and at the top all ten sit round one table.** That is the reason to play it again the other way, and it costs only carvings.
+3. **The other half of the picture.** The ten friends are on their way up to the table: five carved on the outside wall, five on the inside, a pair at every window (the middle storey of leg 2 and the last one have none). They argue *through* the window. Out here one points; what he points at is in there. **So whoever goes one way gets half of every joke, and at the top all ten sit round one table.** That is the reason to play it again the other way, and it costs only carvings.
 
 ## Why change sides at all? Four rules that make it a real choice
 1. **Neither way is the easy one.** The same tries, the same number of petals. What is hard outside is not what is hard inside.
@@ -35,13 +37,13 @@ With one door and two crossings there are eight ways up. A child sees three legs
 He lands on the ledges below or on the floor of the leg. The crossings go right through, so he can never fall below the leg he is on. The bar: from any miss he is back where he was in under 12 s. The toy has to show that first.
 
 ## The last 20 seconds
-Both ways come out at the two ends of one long bench. The two halves of the wall are one picture now: ten friends round one table, all talking, and a gap. He stands in it. He turns to tell somebody. And somebody is there: the sentry, out of the other door, a breath late. He says nothing. The hat goes up. VERY. Then the door in the floor goes IN (as ruled, fault D in the journey).
+Both ways come out at the two ends of one long bench. The two halves of the wall are one picture now: ten friends round one table, all talking, and a gap. He stands in it. He turns to tell somebody. And somebody is there: the sentry, out of the other door, a breath late. He says nothing. The moss goes up. VERY. Then the door in the floor goes IN (as ruled, fault D in the journey).
 
 ## What each phone sees (sums)
 | | Climbing | At a crossing |
 |---|---|---|
 | **Upright** | the whole width, both ways, always; Pokey about 54 px (79 as a rule) | the next leg whole over him, under the hearts, without moving the view back |
-| **Sideways** | the whole width at the usual size, a storey and a half | drawn back once: Pokey about 41 px, 30 on the lowest phone, the hearts beside the tower. As in 7-9 |
+| **Sideways** | the whole width at the usual size, a storey and a half | two storeys at once, drawn back: Pokey about 41 px, 30 on the lowest phone, the hearts beside the tower, as in 7-9. Leg 2 has three: the whole of it would make him 30, so **there the view glides up once and comes back,** and his first step ends it |
 **The price of "both in one picture" is 300 px for each way.** One hop with the leaf carries him 360 (measured by SCOUT-W7). So a gap to the side can't stop him here: **everything hard must be upward and in time,** ledges 80 to 160 over each other. If the first gray leg feels like a chimney, the outside gets 380 and the inside 220, not the other way round.
 
 ## What fills it, one line for each idea (so that the lead sees that the house holds)

@@ -1,5 +1,7 @@
 # 7-9 "THE GOLEM'S HALL": the plan (DIRECT-54, Wed 12-23). ACCEPTED by the lead, 12-23; paper until Matt picks World 7
 
+**Ruled 3:56 and 4:02 PM, 12-23: the sentries have no hats.** Each wears a flat cap of moss, lifts it, and is bald under it. Read "moss" wherever this page says "hat": three mosses go up. They are 75 px tall, spears always up; the first in line has a white flower in his moss and is the one who came along in 7-8. Hall 7 is folded into 8.
+
 **Ruled at 2:57 PM.** (1) **The push: YES,** with an easy hall of its own before it meets the hands: hall 3. (2) A lost ride is not a heart. 7-9 is the thinking level, 7-8's hard storey is the spike. **A lost ride is short and funny: under 6 s until his thumb works again, and he sees why.** (3) Sideways the view draws back once before each choice, so that everything he needs is in the picture, and goes in again; a hall that can't be shown that way loses a floor. **The hard hall lost one:** five floors would have made Pokey 34 px, 25 on the lowest phone. The new one has four, and the push is in it.
 
 **The lead's wish with the yes:** hall 7 (both walls) looks thin beside its neighbours. If the gray page shows it over in under 15 s, it is folded into hall 8. The level then runs about 2:45 for a quick hand.

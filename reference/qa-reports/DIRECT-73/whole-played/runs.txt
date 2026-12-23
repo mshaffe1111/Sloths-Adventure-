@@ -1,0 +1,52 @@
+== c-upright
+upright climb carvings at 560
+1.8 s: stands at the carving
+2.9 s: he can play in it
+38.4 s: out of the carving; inside 35.5 s, chips 2, put out 0 times
+40.6 s: the first chair is out (stood 1.8 s before it); his order [3,0,2,4,1]
+47.0 s: up; missed 0
+50.0 s: the end, done false
+== c-sideways
+sideways climb carvings at 560
+2.1 s: stands at the carving
+3.2 s: he can play in it
+50.9 s: out of the carving; inside 47.7 s, chips 5, put out 2 times
+53.1 s: the first chair is out (stood 1.8 s before it); his order [3,0,2,4,1]
+59.5 s: up; missed 0
+62.5 s: the end, done false
+== l-upright
+upright last carvings at 560 900
+1.3 s: stands at the carving
+2.5 s: he can play in it
+34.6 s: out of the carving; inside 32.1 s, chips 1, put out 0 times
+35.9 s: stands at the carving
+37.0 s: he can play in it
+171.2 s: out of the carving; inside 134.3 s, chips 3, put out 2 times
+173.8 s: the first chair is out (stood 2.2 s before it); his order [2,1,3,0,4,2,1,3,0,4]
+190.4 s: missed chair 10, now 960 up
+196.9 s: missed chair 1, now 480 up
+204.8 s: missed chair 10, now 960 up
+211.4 s: missed chair 1, now 480 up
+219.3 s: missed chair 10, now 960 up
+225.9 s: missed chair 1, now 480 up
+233.8 s: missed chair 10, now 960 up
+233.8 s: up; missed 7
+236.7 s: the end, done false
+== l-sideways
+sideways last carvings at 560 900
+1.3 s: stands at the carving
+2.5 s: he can play in it
+38.3 s: out of the carving; inside 35.8 s, chips 2, put out 0 times
+39.5 s: stands at the carving
+40.6 s: he can play in it
+123.9 s: out of the carving; inside 83.3 s, chips 3, put out 2 times
+126.5 s: the first chair is out (stood 2.2 s before it); his order [2,1,3,0,4,2,1,3,0,4]
+134.1 s: missed chair 5, now 480 up
+140.5 s: missed chair 9, now 0 up
+157.6 s: missed chair 10, now 960 up
+164.2 s: missed chair 1, now 480 up
+172.1 s: missed chair 10, now 960 up
+178.7 s: missed chair 1, now 480 up
+186.6 s: missed chair 10, now 960 up
+186.6 s: up; missed 7
+189.5 s: the end, done false
