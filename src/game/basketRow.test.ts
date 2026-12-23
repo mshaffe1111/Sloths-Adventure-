@@ -397,6 +397,18 @@ test('caughtSay: the otter who catches him says it, the first time on the level,
       }
       assert.deepEqual(his().map((l) => l.o?.who), ['Otter']);
     });
+    // (not read, as when Dot's card is up over his: it goes with the put-back, and is his to say at the next catch, twice in all, and the catch is long no more)
+    onToy(LUNCH_TOY, () => {
+      const r = new RealPlay(LUNCH_TOY, 1), k = piece(r), w = k.rows[1].row, long: number[] = [];
+      r.safe = false; k.heard = () => {};
+      for (let n = 1; n <= 3; n++) {
+        put(r, w.x0 + 60, w.floor - 4); till(r, () => !!k.caught, {}, 20);
+        let t = 0; till(r, () => { t += 1 / 30; return !k.caught; }, {}, 5); long.push(t);
+        assert.equal(r.passed.filter((q) => q.text === text).length, Math.min(n, 2), 'his card goes as he is put back');
+      }
+      assert.equal(r.said.filter((l) => l.text === text).length, 2);
+      assert.ok(Math.abs(long[0] - 2.6) < 0.15 && Math.abs(long[1] - 2.6) < 0.15 && Math.abs(long[2] - 1) < 0.15, long.join(' '));
+    });
     onToy(LUNCH_TOY, () => { const r = new RealPlay(LUNCH_TOY, 1); run(r, 6, { right: true }); assert.ok(!piece(r).caught); assert.equal(r.said.filter((l) => l.text === text).length, 0, 'not caught: never said'); });
   } finally { LAYS[LUNCH_TOY] = was; }
 });

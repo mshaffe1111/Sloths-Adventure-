@@ -12,7 +12,7 @@ import { PHYS } from '../physics.ts';
 import { drawAfter, drawRiser, drawWarning, warmRings } from '../ringsArt.ts';
 import { grayAt, ringsAt, RISERS } from '../ringsUp.ts';
 import {
-  BASKET, BASKET_BROKE, BASKET_CAUGHT, BASKET_IN, BASKET_LOOKED, COMES, feetOf, floorUnder, LEAVES, LOOK, lookAt, lookTimes, NEAR, placeOf, pullAt, QUEUE, SIT, sitAt, sitArc,
+  BASKET, BASKET_BROKE, BASKET_CAUGHT, BASKET_IN, BASKET_LOOKED, COMES, SAID, feetOf, floorUnder, LEAVES, LOOK, lookAt, lookTimes, NEAR, placeOf, pullAt, QUEUE, SIT, sitAt, sitArc,
   SITTER_SEEN, spearTimes, STILL, type LunchRow, type LookPhase, type LookTimes, type OtterAt, type SitPhase, type SitRow,
 } from '../basketRow.ts';
 import { BASKET_FRAMES, LAMP, put, putLantern, putLeaper, putOtter, putPost, warmBaskets } from '../basketArt.ts';
@@ -60,7 +60,7 @@ export class BasketPiece implements StagePiece {
   /** the one he was last in */
   private last: BasketNow | null = null;
   /** caught: how long ago (s), by whom, at which of the row's otters */
-  caught: { t: number; row: RowNow; who: number; x: number; y: number; was: BasketNow | null } | null = null;
+  caught: { t: number; row: RowNow; who: number; x: number; y: number; was: BasketNow | null; /** what the otter says, and when it had been read (NaN: not yet) */ say?: string; read?: number } | null = null;
   /** where he is put back, on this stretch: where he came onto it, or last got into a basket, sat through a look or got out, and in which one */
   back: { x: number; y: number; basket: BasketNow; row: RowNow } | null = null;
   /** what the guide may point at (stagePiece.types.ts guideThings): the otter who speaks, or nobody */
@@ -71,6 +71,7 @@ export class BasketPiece implements StagePiece {
   private putBack = false;
   /** what an otter has said to him as he caught him (LunchRow.caughtSay): kept through every put-back of this play */
   private readonly told = new Set<string>();
+  private tries = 0;
   /** after a put-back: how long the view still holds the otter who caught him (s) */
   private showT = 0;
   private showAt: OtterAt | null = null;
@@ -278,14 +279,19 @@ export class BasketPiece implements StagePiece {
     host.moment?.(BASKET_CAUGHT);
     this.speaks();
     const say = r.row.caughtSay;
-    if (say && !this.told.has(say)) { this.told.add(say); host.says?.(say, 'Otter'); }
+    if (say && host.says && !this.told.has(say) && this.tries < SAID.tries) { this.tries++; this.caught.say = say; this.caught.read = NaN; host.says(say, 'Otter'); }
     sound.playBounce();
   }
+  /** the guide has shown this line long enough to read (engine.ts takeShown) */
+  heard(text: string) { if (this.rows.some((r) => r.row.caughtSay === text)) this.told.add(text); }
   private stepCaught(dt: number, host: PieceHost) {
     const c = this.caught!, o = c.row.row.otters[c.who], p = host.player;
     c.t += dt;
     this.hold(host, o);
-    if (c.t < LOOK.tip) return;
+    // (his word is said while he stands there, and goes with the put-back: it is no line for an empty basket)
+    if (c.say && Number.isNaN(c.read) && this.told.has(c.say)) c.read = c.t;
+    if (c.t < (c.say ? Math.max(LOOK.tip, Math.min(SAID.most, Number.isNaN(c.read!) ? SAID.most : c.read! + SAID.more)) : LOOK.tip)) return;
+    if (c.say) host.passTip?.(c.say);
     const at = this.back?.row === c.row ? this.back : (this.back = null);
     this.putBack = !!at;
     this.showAt = o;
@@ -412,7 +418,7 @@ export class BasketPiece implements StagePiece {
     }
     if (this.popped) this.drawPopped(ctx, this.popped);
     if (this.broke) this.drawBroke(ctx, this.broke);
-    if (this.caught) put(ctx, 'start', 0, this.caught.x, this.caught.y - 92, 1.2, 1.2, 1 - this.caught.t / LOOK.tip);
+    if (this.caught) put(ctx, 'start', 0, this.caught.x, this.caught.y - 92, 1.2, 1.2, Math.max(0, 1 - this.caught.t / LOOK.tip));
     if (!this.worn && !this.caught && this.dotOut()) this.drawDotBy(ctx, host);
   }
 
@@ -434,7 +440,7 @@ export class BasketPiece implements StagePiece {
       if (lit) put(ctx, 'glow', 0, lx + out * LAMP.out, y - LAMP.up + 90, 1, 1, r.phase === 'ears' ? Math.min(1, r.s * 6) : 1);
       putLantern(ctx, lit, lx, y, out);
       if (o.post) putPost(ctx, o.x, y, o.post + BASKET_FRAMES.raft.h - 4);
-      if (this.caught?.row === r && this.caught.who === i) { const u = this.caught.t; putOtter(ctx, 'caught', o.x, y - Math.max(0, 26 * (1 - Math.abs(u * 5 - 1))), away === 1 ? -1 : 1); put(ctx, 'start', 0, o.x, y - 100, 1.1, 1.1, 1 - u); return; }
+      if (this.caught?.row === r && this.caught.who === i) { const u = this.caught.t; putOtter(ctx, 'caught', o.x, y - Math.max(0, 26 * (1 - Math.abs(u * 5 - 1))), away === 1 ? -1 : 1); put(ctx, 'start', 0, o.x, y - 100, 1.1, 1.1, Math.max(0, 1 - u)); return; }
       if (mine && r.phase === 'ears') {
         // (ears first: he starts up a little, and they spring over his head; the sleepy one gets to his feet for it)
         const k = Math.min(1, r.s / 0.14), hop = 9 * Math.sin(Math.min(1, r.s / 0.28) * Math.PI);
