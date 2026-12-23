@@ -133,6 +133,7 @@ import { missionOf, skillHeldAt } from '../../src/game/skills.ts';
 import { rudeBotStep, treeOf } from './rudeBot.ts'; // ENG-W5G
 import { floorAt, treeRoutePts } from './treePlan.ts'; // ENG-W5G
 import { netBotStep } from './netBot.ts';
+import { sleepBotStep } from './sleepBot.ts'; // ENG-W8SLEEP
 import { padBotStep } from './padBot.ts'; // (ENG-W5E)
 import { wayOn } from './wayOn.ts'; // ENG-BOTS2
 import { laidWay } from './laidWays.ts'; // ENG-BOTS2
@@ -2621,6 +2622,8 @@ export class FirstTimerRun {
   private visited = new Set<number>();
   private puzzleWait: { until: number; room: number } | null = null;
   private stillSpot: { until: number } | null = null;
+  /** a night bloom's skill leads him (sleepBot.ts): off his route on purpose, and that is no fall */
+  private sleepOn = false;
   /** ENG-W5G: a rude piece's skill has him until then (rudeBot.ts) */
   private rudeUntil = -1;
   /** he waits on purpose at one of 5-5's pieces: on a pot's own bark, far under the way, or at a post (dareBot.ts) [ENG-W5F] */
@@ -9254,6 +9257,7 @@ export class FirstTimerRun {
     if (step) return this.thumbOn(step); // ENG-W5H
     const leap = this.leapPad(); // ENG-W5H
     if (leap) return this.thumbOn(leap); // ENG-W5H
+    const sleep = sleepBotStep(this); this.sleepOn = !!sleep; if (sleep) { if (sleep.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(sleep.pad); } // a night bloom (sleepBot.ts, ENG-W8SLEEP)
     const bloom = this.bloomPad();
     if (bloom) return this.thumbOn(bloom);
     const wait = this.trolleyPad();
@@ -10401,7 +10405,7 @@ export class FirstTimerRun {
         // (a rewind by `under` alone is never counted as a fall-back: a hop's top pulls his place back up onto the leg over him
         //  (Progress.step), and counted, three hops were 'fell back down from here 3 times' and a rescue (2-6 adult N 33 -> 23); counted
         //  after a takeoff over 175 px up, falls the old rewind never saw (off under 260) became rescues (kid E 15 rows moved). BUILD-26f)
-        const fell = far && !this.mossRiding;
+        const fell = far && !this.mossRiding && !this.sleepOn; // (a night bloom's skill leads him back to it: no fall. ENG-W8SLEEP)
         // (the same fall three times, never getting higher: noted as a loop and he is put past it, as the same death three times is.
         // bot-fix 2026-11-01: each fall moved his place back down the way, so the climb back up counted as progress and the 20 s clock
         // never ran out: on 1-4 he climbed and fell from the same branch every 24 s until the cap, and the run read "time")
