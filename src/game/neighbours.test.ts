@@ -408,6 +408,23 @@ test('a back of a line with a way of its own: one dives early, the next comes up
   });
 });
 
+test('he falls in halfway over: put back on the bank, he finds the herd as he first met it, and may go again at once', () => {
+  each(HERD_TOY, (s) => {
+    const T = herdRow(s), r = fresh(HERD_TOY), h = herdOf(r);
+    put(r, T.h0 - 100, 766);
+    run(r, 40, pilot(r, h, 0.5), () => h.cur === 2);
+    assert.ok(h.started && h.s > 60, 'well on his way');
+    // (off her side, into the gray: its price is the way back)
+    put(r, h.lines[0].b[2].x + h.lines[0].b[2].w / 2 + 34, h.h.y - 10);
+    const back = run(r, 4, {}, () => r.p.grounded && r.p.x < T.h0);
+    assert.ok(back >= 0, `${s}: set back on the bank`);
+    const ready = run(r, WAIT_MOST, {}, () => !h.started && h.s === 0 && h.cur === -1 && h.lines[0].b.every((b, i) => b.phase === (i < 2 ? 'up' : 'under') && Math.abs(b.x - T.plan.lines[0].at[i]) < 0.5));
+    assert.ok(ready >= 0 && ready < 3, `${s}: there again after ${ready.toFixed(1)} s`);
+    run(r, 60, pilot(r, h, 0.5), () => h.over);
+    assert.ok(h.over, `${s}: and over, the second time`);
+  });
+});
+
 test('a hop is as wide as it looks: while he is in the air the line all but stops, and it strolls on with him', () => {
   each(HERD_TOY, (s) => {
     const T = herdRow(s), r = fresh(HERD_TOY), h = herdOf(r);
