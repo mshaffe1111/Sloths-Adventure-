@@ -26,7 +26,7 @@ export const STROKE = {
   /** a drop this deep (px) that ends on his feet leaves a blot too */
   drop: 260,
   /** THE BRUSH by how he moves: this wide standing, at a run and flying (shares of `wide`), and where he comes down; dry after this long in the air on the way down (s) */
-  slow: 1.55, run: 0.78, fly: 0.5, land: 1.9, dry: 0.3,
+  slow: 1.55, run: 0.8, fly: 0.55, land: 1.6, dry: 0.3,
   /** the most blots kept */
   blots: 60,
   /** colour comes in this far round the line (px), a dab every so many px, over this long (s) */

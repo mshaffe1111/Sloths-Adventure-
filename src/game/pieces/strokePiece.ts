@@ -145,12 +145,12 @@ export class StrokePiece implements StagePiece {
   }
   private drawBack(ctx: CanvasRenderingContext2D, host: PieceHost) {
     const v = host.view, vw = v.w, vh = v.h, r = this.row, L = LOOK_BACK;
-    this.again?.build(8);
     const pic = this.picture?.cv;
     if (!pic) return;
     // (in view px. `fit`: all of it in the view, under the hearts)
     const w = r.x1 - r.x0, h = r.foot - r.top, wide = vw > vh, fit = Math.min((vw * 0.94) / w, (vh * (wide ? 0.84 : 0.8)) / h), X1 = (vw - w * fit) / 2, Y1 = vh * (wide ? 0.13 : 0.15) + (vh * (wide ? 0.84 : 0.8) - h * fit) / 2;
     const t0 = L.in + (wide ? 0 : L.back), go = Math.min(1, Math.max(0, (this.back - t0) / L.line)), n = Math.round(this.line.n * go);
+    if (this.picture) this.again?.lay(n, this.picture.onto);
     let s = fit, x = X1, y = Y1;
     if (wide) {
       // the scroll rolls up with the tip of the line, never past its own ends, and draws back at the last
@@ -177,7 +177,7 @@ export class StrokePiece implements StagePiece {
     ctx.save();
     ctx.translate(ox, oy);
     ctx.scale(k, k);
-    this.again?.draw(ctx, { x0: r.x0, x1: r.x1, y0: -oy / k, y1: (vh - oy) / k }, null, n, 14);
+    this.again?.drawTo(ctx, n);
     this.line.blots.forEach((b, i) => { if (b.at <= n) drawBlot(ctx, i, b.x, b.y, hueAt((r.foot - b.y) / h), 1.7 * (1 + 0.9 * Math.max(0, 1 - (n - b.at) / 6))); });
     ctx.restore();
     this.drawHim(ctx, host, n - 1, k, ox, oy);

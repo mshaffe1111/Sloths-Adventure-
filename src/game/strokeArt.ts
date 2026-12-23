@@ -11,15 +11,18 @@ import { STROKE, type InkClimb, type InkRoot, type StrokeLine } from './stroke.t
 
 type Ctx = CanvasRenderingContext2D;
 export const INK = { paper: '#e4e1da', blotch: ['#d9d5cc', '#eeece6'], ink: '#24222b' } as const;
-/** his line's colour from the foot of the climb to its top */
-export const HUES: ReadonlyArray<readonly [number, number, number]> = [[104, 62, 196], [186, 58, 170], [236, 74, 106], [250, 126, 58], [255, 190, 48]];
+type Hues = ReadonlyArray<readonly [number, number, number]>;
+/** THE HOUR's colours from the foot of the climb to its top, and HIS LINE's: always the light that comes next, so it stands out from its own wash */
+const DAWN: Hues = [[104, 62, 196], [186, 58, 170], [236, 74, 106], [250, 126, 58], [255, 190, 48]];
+const LINE: Hues = [[255, 122, 196], [255, 134, 138], [255, 172, 92], [255, 214, 96], [255, 243, 186]];
 export const HUE_STEPS = 60;
-const hueNames = Array.from({ length: HUE_STEPS + 1 }, (_, i) => {
-  const u = (i / HUE_STEPS) * (HUES.length - 1), k = Math.min(HUES.length - 2, Math.floor(u)), f = u - k, a = HUES[k], b = HUES[k + 1];
+const ramp = (hues: Hues): string[] => Array.from({ length: HUE_STEPS + 1 }, (_, i) => {
+  const u = (i / HUE_STEPS) * (hues.length - 1), k = Math.min(hues.length - 2, Math.floor(u)), f = u - k, a = hues[k], b = hues[k + 1];
   return `rgb(${a.map((v, j) => Math.round(v + (b[j] - v) * f)).join(', ')})`;
 });
-/** the hue `u` (0 the foot, 1 the top) of the climb */
-export const hueAt = (u: number): string => hueNames[Math.max(0, Math.min(HUE_STEPS, Math.round(u * HUE_STEPS)))];
+const dawn = ramp(DAWN), lines = ramp(LINE), step = (u: number) => Math.max(0, Math.min(HUE_STEPS, Math.round(u * HUE_STEPS)));
+/** his line's colour at `u` (0 the foot, 1 the top) of the climb */
+export const hueAt = (u: number): string => lines[step(u)];
 
 /** world px to one texel of the paper */
 export const SHEET = 8;
@@ -172,9 +175,9 @@ function print(r: number, seed: number, col?: string): HTMLCanvasElement | null 
 const PRINTS = 4;
 export interface Dab { x: number; y: number; age: number }
 
-/** THE HOUR, washed over the forest where the paper is gone: how strong at the foot, half way and the top of the climb (his own line's hues: it gets
- *  morning because of him; at the top the painted sky is gold by itself) */
-const HOUR = [0.66, 0.5, 0.1] as const;
+/** THE HOUR, washed over the forest where the paper is gone: how strong at the foot, half way and the top of the climb (it gets morning because
+ *  of him; at the top the painted sky is gold by itself) */
+const HOUR = [0.52, 0.4, 0.04] as const;
 /** the climb's hues from its top down to its foot, one texel wide; `a`: how strong at a height (0 the foot) */
 function hours(h: number, row: { top: number; foot: number }, all: number, a: (u: number) => number, pale = 0): HTMLCanvasElement | null {
   const c = canvas(1, h), g = c?.getContext('2d');
@@ -182,7 +185,7 @@ function hours(h: number, row: { top: number; foot: number }, all: number, a: (u
   for (let y = 0; y < c.height; y++) {
     const u = Math.max(0, Math.min(1, (row.foot - (y / h) * all) / (row.foot - row.top)));
     g.globalAlpha = 1;
-    g.fillStyle = hueAt(u);
+    g.fillStyle = dawn[step(u)];
     g.globalAlpha = a(u);
     g.fillRect(0, y, 1, 1);
     if (pale) { g.globalAlpha = pale; g.fillStyle = INK.paper; g.fillRect(0, y, 1, 1); }
@@ -215,7 +218,7 @@ export class PaperSheet {
     // (the paper's own unevenness: broad and faint)
     for (let i = 0; i < 90; i++) {
       const s = (120 + rnd(i) * 310) / SHEET, x = rnd(i + 300) * cv.width, y = rnd(i + 600) * cv.height, b = g.createRadialGradient(x, y, 0, x, y, s), col = INK.blotch[i % 2];
-      b.addColorStop(0, `${col}8c`); b.addColorStop(1, `${col}00`);
+      b.addColorStop(0, `${col}55`); b.addColorStop(1, `${col}00`);
       g.fillStyle = b;
       g.fillRect(x - s, y - s, s * 2, s * 2);
     }
@@ -285,12 +288,12 @@ export class Brush {
     let n = 0;
     box.x0 = box.y0 = Infinity; box.x1 = box.y1 = -Infinity;
     for (let i = a; i < last; i++) {
-      const o = i > 0 && (i > stop || !start[i]) ? i - 1 : i, ax = X(o), ay = Y(o), bx = X(i), by = Y(i), cx = X(i + 1), cy = Y(i + 1), dx = X(i + 2), dy = Y(i + 2), w0 = W(i), w1 = W(i + 1), parted = dry[Math.min(i, b)] && i < b ? 1 : 0;
+      const o = i > 0 && (i > stop || !start[i]) ? i - 1 : i, ax = X(o), ay = Y(o), bx = X(i), by = Y(i), cx = X(i + 1), cy = Y(i + 1), dx = X(i + 2), dy = Y(i + 2), parted = i < b && dry[i] ? 1 : 0, w0 = W(i), w1 = parted ? Math.min(w0, W(i + 1)) : W(i + 1), fresh = i <= b && (start[i] || (i > 0 && dry[i - 1] && !parted));
       for (let s = n ? 1 : 0; s <= PER && n < SAMPLES; s++) {
         const f = s / PER, g = 1 - f, f2 = f * f, k0 = (g * g * g) / 6, k1 = (3 * f2 * f - 6 * f2 + 4) / 6, k2 = (-3 * f2 * f + 3 * f2 + 3 * f + 1) / 6, k3 = (f2 * f) / 6;
         const x = ax * k0 + bx * k1 + cx * k2 + dx * k3, y = ay * k0 + by * k1 + cy * k2 + dy * k3;
         let tx = -g * g * ax + (3 * f2 - 4 * f) * bx + (-3 * f2 + 2 * f + 1) * cx + f2 * dx, ty = -g * g * ay + (3 * f2 - 4 * f) * by + (-3 * f2 + 2 * f + 1) * cy + f2 * dy;
-        const d = Math.hypot(tx, ty), u = f2 * (3 - 2 * f), first = start[i] && i <= b ? Math.min(1, 0.3 + f * 1.4) : 1, half = (STROKE.wide / 2) * this.fat * (w0 + (w1 - w0) * u) * first, at = (i + f) * 2.6;
+        const d = Math.hypot(tx, ty), u = f2 * (3 - 2 * f), first = fresh ? Math.sqrt(Math.min(1, 0.04 + f * 1.7)) : 1, half = (STROKE.wide / 2) * this.fat * (w0 + (w1 - w0) * u) * first, at = (i + f) * 2.6;
         if (d < 1e-3) { if (!n) { tx = 1; ty = 0; } else continue; } else { tx /= d; ty /= d; }
         const l = half * (1 + 0.3 * wander(at)), r = half * (1 + 0.3 * wander(at * 1.3 + 500));
         lx[n] = x - ty * l; ly[n] = y + tx * l; rx[n] = x + ty * r; ry[n] = y - tx * r; dr[n] = parted;
@@ -343,28 +346,46 @@ export class Brush {
       this.done = run ? to + 1 : to;
     }
   }
-  /** the line in view, on to `him`, its tip. `n`: only its first n places (the look back); `rim`: a paper edge round it, this wide */
-  draw(ctx: Ctx, v: View, him: { x: number; y: number; wide: number } | null, n = Infinity, rim = 0) {
+  /** the line in view, on to `him`, its tip */
+  draw(ctx: Ctx, v: View, him: { x: number; y: number; wide: number } | null) {
     this.build();
-    if (rim) { ctx.strokeStyle = INK.paper; ctx.lineWidth = rim; ctx.lineJoin = 'round'; }
-    for (let pass = rim ? 0 : 1; pass < 2; pass++) {
-      let next = 0;
-      for (const c of this.chunks) {
-        if (c.to >= n) break;
-        next = c.to;
-        if (c.x0 > v.x1 || c.x1 < v.x0 || c.y0 > v.y1 || c.y1 < v.y0) continue;
-        if (pass) { ctx.fillStyle = c.hue; ctx.fill(c.body); } else ctx.stroke(c.body);
-      }
-      // (the last length, on to its tip)
-      const all = n >= this.line.n, from = all ? this.done : this.line.start[next + 1] ? next + 1 : next, b = all ? this.line.n - 1 : Math.min(n - 1, from + CHUNK);
-      if (b < from) continue;
-      ctx.beginPath();
-      if (!this.trace(ctx, from, b, him, false)) continue;
-      if (pass) { ctx.fillStyle = this.hue(this.line.xy[from * 2 + 1]); ctx.fill(); } else ctx.stroke();
+    for (const c of this.chunks) if (c.x0 <= v.x1 && c.x1 >= v.x0 && c.y0 <= v.y1 && c.y1 >= v.y0) { ctx.fillStyle = c.hue; ctx.fill(c.body); }
+    const b = this.line.n - 1;
+    if (b < this.done) return;
+    ctx.beginPath();
+    if (!this.trace(ctx, this.done, b, him, false)) return;
+    ctx.fillStyle = this.hue(this.line.xy[this.done * 2 + 1]);
+    ctx.fill();
+  }
+  // ── the look back: his first n places. The lengths that are whole are painted onto the picture itself (`onto`), once each; only the last is drawn live
+  private laid = 0;
+  lay(n: number, onto: (paint: (c: Ctx) => void) => void) {
+    this.build(8);
+    const rim = (c: Ctx, p: Path2D) => { c.strokeStyle = INK.paper; c.lineWidth = RIM; c.lineJoin = 'round'; c.stroke(p); };
+    const body = (c: Ctx, q: Chunk | undefined) => { if (q) { c.fillStyle = q.hue; c.fill(q.body); } };
+    while (this.laid < this.chunks.length && this.chunks[this.laid].to < n) {
+      const q = this.chunks[this.laid], before = this.chunks[this.laid - 1];
+      // (its rim runs over the end of the length before it, which is filled again)
+      onto((c) => { rim(c, q.body); body(c, before); body(c, q); });
+      this.laid++;
     }
-    if (rim) ctx.lineJoin = 'miter';
+  }
+  /** (after `lay`, over the picture) */
+  drawTo(ctx: Ctx, n: number) {
+    const before = this.chunks[this.laid - 1], next = this.chunks[this.laid], from = next ? next.from : this.done, b = Math.min(n - 1, this.line.n - 1, from + CHUNK);
+    if (b <= from) return;
+    const tail = () => { ctx.beginPath(); return this.trace(ctx, from, b, null, n >= this.line.n); };
+    if (!tail()) return;
+    ctx.strokeStyle = INK.paper; ctx.lineWidth = RIM; ctx.lineJoin = 'round';
+    ctx.stroke();
+    if (before) { ctx.fillStyle = before.hue; ctx.fill(before.body); }
+    tail();
+    ctx.fillStyle = this.hue(this.line.xy[from * 2 + 1]);
+    ctx.fill();
   }
 }
+/** the edge of bare paper round his line in the look back (world px) */
+const RIM = 15;
 
 /** a blot, of the colour on his brush there: where he came down hard, or was put back from. Three shapes, each made once */
 const blotShapes: Path2D[] = [];
@@ -403,7 +424,7 @@ export class Picture {
   readonly cv: HTMLCanvasElement | null;
   /** picture px to a world px */
   readonly k: number;
-  constructor(row: { x0: number; x1: number; top: number; foot: number }, paper: HTMLCanvasElement | null, pieces: readonly InkPiece[]) {
+  constructor(private readonly row: { x0: number; x1: number; top: number; foot: number }, paper: HTMLCanvasElement | null, pieces: readonly InkPiece[]) {
     const w = row.x1 - row.x0, h = row.foot - row.top, k = (this.k = Math.min(780 / w, 1700 / h));
     this.cv = canvas(w * k, h * k);
     const g = this.cv?.getContext('2d'), cv = this.cv, wash = hours(256, { top: 0, foot: h }, h, () => 1, 0.42);
@@ -423,6 +444,16 @@ export class Picture {
       if (p) g.drawImage(q.on ? p.paint : p.ink, (q.x - row.x0) * k, (q.y - row.top) * k, q.w * k, q.h * k);
     }
   }
+  /** paints on it in world px */
+  readonly onto = (paint: (c: Ctx) => void) => {
+    const g = this.cv?.getContext('2d');
+    if (!g) return;
+    g.save();
+    g.scale(this.k, this.k);
+    g.translate(-this.row.x0, -this.row.top);
+    paint(g);
+    g.restore();
+  };
   get bytes(): number { return this.cv ? this.cv.width * this.cv.height * 4 : 0; }
   free() { if (this.cv) this.cv.width = this.cv.height = 0; }
 }
