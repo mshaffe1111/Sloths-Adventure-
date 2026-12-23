@@ -7,7 +7,7 @@
  * them IS a put-back (the lead, 12-23), or he would stand under steps that are gone with no way up: he comes back to the firm ground he left for them.
  */
 import type { PlayerState, Platform } from './types.ts';
-import type { InkRoot } from './stroke.ts';
+import type { InkClimb, InkRoot } from './stroke.ts';
 import { regrowDelay } from './regrow.ts';
 
 export const BIRD = {
@@ -47,12 +47,12 @@ export class PaperBirds {
   /** the last firm ground he stood on that is no bird */
   private firm: { x: number; y: number } | null = null;
   private up = false;
-  constructor(roots: readonly InkRoot[], floors: readonly Platform[]) {
+  constructor(roots: readonly InkRoot[], floors: readonly Platform[], climbs: readonly InkClimb[] = []) {
     this.birds = roots.filter((q) => q.look === 'heron').flatMap((q) => {
       const floor = floors.find((p) => p.type === 'fragile' && p.x === q.x0 && p.y === q.y);
-      // (it looks the way he goes on from it: to the next root of its height or a little over, else to the right)
-      const next = roots.filter((r) => r !== q && Math.abs(r.y - q.y) < 160).sort((a, b) => Math.abs(a.x0 - q.x0) - Math.abs(b.x0 - q.x0))[0];
-      return floor ? [{ x0: q.x0, x1: q.x1, y: q.y, dir: next && next.x0 < q.x0 ? -1 : 1, floor } as PaperBird] : [];
+      // (all of a storey look the way he goes over them, away from the climb he came up by: their heads are never in his way, nor in each other's)
+      const by = climbs.filter((c) => Math.abs(c.top - q.y) < 160).sort((a, b) => Math.abs(a.x - q.x0) - Math.abs(b.x - q.x0))[0];
+      return floor ? [{ x0: q.x0, x1: q.x1, y: q.y, dir: by && by.x > q.x0 ? -1 : 1, floor } as PaperBird] : [];
     });
   }
   /** a step of him: true when he fell from them, with where he is put back */

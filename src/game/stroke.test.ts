@@ -60,8 +60,9 @@ test('a paper bird: refused without its breath or too wide; it holds always the 
 
 test('a fall from the paper birds puts him back on the ground he left for them; no other fall does, and nobody on the way over is touched', () => {
   const R = strokeRoad('normal'), st = layDirect(threadFixtureLevel(STROKE_TOY), strokeToyLayout('normal'), 'normal'), birds = R.roots.filter((q) => q.look === 'heron'), said: string[] = [];
-  const at = (x: number, y: number) => ({ x, y, grounded: true }), Y = birds[0].y, low = R.roots.find((q) => q.y === Y + 200)!, k = new PaperBirds(R.roots, st.platforms), step = (x: number, y: number) => k.step(at(x, y), st.platforms, (n) => said.push(n));
+  const at = (x: number, y: number) => ({ x, y, grounded: true }), Y = birds[0].y, low = R.roots.find((q) => q.y === Y + 200)!, k = new PaperBirds(R.roots, st.platforms, R.climbs), step = (x: number, y: number) => k.step(at(x, y), st.platforms, (n) => said.push(n));
   assert.equal(k.birds.length, 3);
+  assert.deepEqual(k.birds.map((b) => b.dir), [-1, -1, -1], 'all look the way he goes');
   assert.equal(step(birds[2].x1 + 120, Y), null);
   for (const b of [...birds].reverse()) assert.equal(step((b.x0 + b.x1) / 2, b.y), null, 'on a bird');
   const back = step(birds[1].x0, low.y);

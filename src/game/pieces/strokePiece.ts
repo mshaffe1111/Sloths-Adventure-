@@ -66,7 +66,7 @@ export class StrokePiece implements StagePiece {
     for (const q of this.pieces) if (q.name === 'creak') q.floor = floors.find((p) => p.type === 'fragile' && p.y === q.my && p.x <= q.mx0 && p.x + p.width >= q.mx1);
     this.brush = new Brush(this.line, row);
     this.sheet = new PaperSheet(world.width, world.height, row);
-    this.flock = new PaperBirds(row.roots ?? [], floors);
+    this.flock = new PaperBirds(row.roots ?? [], floors, row.climbs ?? []);
     this.others = new Inked(this.sheet.paper, this.grid);
     warmBlots();
     this.baked = warmInk(this.pieces);
