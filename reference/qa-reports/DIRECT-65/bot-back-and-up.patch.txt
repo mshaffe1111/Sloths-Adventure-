@@ -1,0 +1,41 @@
+diff --git a/tools/inspect/basketSkill.ts b/tools/inspect/basketSkill.ts
+index 00903a204..2fd6874a9 100644
+--- a/tools/inspect/basketSkill.ts
++++ b/tools/inspect/basketSkill.ts
+@@ -38,6 +38,20 @@ export function basketBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
+   const free = e.saw === 'free' && row.phase === 'free', w = row.row;
+   // out of a basket
+   if (!piece.worn) {
++    // (DIRECT-65 throwaway: the next basket stands over him: back onto the crate behind him, then up and on)
++    const over = mine.filter((q) => q.x > p.x - 40 && q.x < p.x + 460 && !q.left && q.x === q.home.x).sort((q, k) => q.x - k.x)[0], wall = b.sim.platforms.find((q) => q.type === 'solid' && q.x > p.x - 20 && q.x < p.x + 330 && q.y < p.y - 4 && over && Math.abs(q.y - over.y) < 4);
++    if (process.env.DBG && b.t > 16 && b.t < 17.2) console.log('DBG', b.t.toFixed(2), Math.round(p.x), Math.round(900 - p.y), Math.round(p.vy), !!over, wall?.x, JSON.stringify(b.sim.platforms.filter((q) => q.x > 8300 && q.x < 8800).map((q) => [Math.round(q.x), 900 - q.y, q.width, q.height, q.type])));
++    if (over && wall) {
++      const crate = b.sim.platforms.filter((q) => q.x + q.width < wall.x - 40 && q.x + q.width > wall.x - 300 && q.y < wall.y + 170 && q.y > wall.y + 60 && q.height < 60)[0];
++      if (crate) {
++        const edge = crate.x + crate.width, st = p as unknown as { crateHop?: boolean };
++        if (p.grounded && Math.abs(p.y - crate.y) < 6) { st.crateHop = true; return p.x > edge - 30 ? { pad: { right: true, jump: true, press: true } } : { pad: right }; }
++        if (p.grounded) { st.crateHop = false; return p.x < edge + 24 ? { pad: right } : row.phase === 'free' && row.since < 1 ? { pad: { jump: true, press: true } } : { pad: {} }; }
++        if (st.crateHop) return { pad: { right: true, jump: true, press: p.vy > 0 && p.y > wall.y - 10 } };
++        if (p.y > crate.y - 14) return { pad: { jump: true, press: p.vy > -60 && p.vy < 200, right: p.x < edge + 20 } };
++        return { pad: { left: p.x > edge - 40, jump: true } };
++      }
++    }
+     if (!p.grounded) return p.x > w.x0 - 60 ? { pad: right } : null;
+     const near = mine.filter((q) => Math.abs(q.y - p.y) < 90).sort((q, k) => Math.abs(q.x - p.x) - Math.abs(k.x - p.x))[0];
+     if (p.x < w.x0) { // (before the stretch: into the first one)
+@@ -47,6 +61,7 @@ export function basketBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
+     if (near && !near.left && near.x > p.x - 200 && Math.abs(near.x - p.x) < 420) return { pad: near.x > p.x ? right : left };
+     return { pad: right };
+   }
++  (p as unknown as { crateHop?: boolean }).crateHop = false;
+   // in one
+   if (!free) return { pad: {}, wait: true };
+   const end = shuffleEnd(b.sim.platforms, p.x, p.y, 1, w.x1);
+@@ -54,6 +69,6 @@ export function basketBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
+   if (end.x - p.x > LIP) return { pad: right };
+   // (the lip: out, over and in again takes this long; he goes only in the first of a free time, so he has all of it)
+   const next = mine.filter((q) => q !== piece.worn && q.x > end.x + 6).sort((q, k) => q.x - k.x)[0], takes = ((next?.x ?? w.x1) - p.x) / RUN + 0.35;
+-  if (row.since >= 0 && row.t.free - row.since > takes) return { pad: { right: true, jump: true, press: true } };
++  if (row.since >= 0 && row.t.free - row.since > takes) return { pad: b.sim.platforms.some((q) => q.type === 'solid' && q.x > end.x - 2 && q.x < end.x + 40 && q.y < end.y - 100) ? { left: true, jump: true, press: true } : { right: true, jump: true, press: true } };
+   return { pad: {}, wait: true };
+ }
