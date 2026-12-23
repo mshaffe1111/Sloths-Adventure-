@@ -10,7 +10,7 @@
 **Second cut and third cut, what changed:** plank troughs for both channels; the crux (two leaps of 160 across and 76 up, one letting go onto a root 214 lower); a plain way out of the dry cellar; petals; the second bank one block; planks under both shafts; the cellar's bank down into its water and its upper stumps broken off at 200 px (as trees they threw a swimmer back 200 px); "Oh. It was me." moved to the reeds or the buckets; the narrator's line to the first raft.
 
 **NOT CLEAN**
-- 20 of the 108 plays were lifted by the tool, all in orders with the cellar before the high wheel or reed first and high last: 17 at one place, on the way down from the high wheel, where he lands on the bank and the bot calls it a fall (one play traced). Three single lifts are not traced.
+- 17 of the 108 plays were lifted by the tool (20 lifts), 16 of them in the two orders with the high wheel last: 17 of the lifts at one place, on the way down from the high wheel, where he lands on the bank and the bot calls it a fall (one play traced). Three single lifts are not traced.
 - The petals in the reeds' ditch can be had dry, by dropping into it. The two under the cellar's bank and the two on the bucket ropes cannot.
 - Not played start to door on the built page by me. Draw check and whole suite not run on this commit. Frame time: see the end.
 
