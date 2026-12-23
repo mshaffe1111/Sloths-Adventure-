@@ -162,10 +162,12 @@ export function build66(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
     // FOUR CROSSINGS, a bunch drifting to and fro over each, its water with it; the V paces outside and never comes in. He gets in as it comes by and keeps step. Easy: shorter ways
     const f = bank(270); flag(f[0] + 110);
     const W = easy ? 710 : 780, R = 130, r = easy ? 146 : 176, l: Array<readonly [string, number, number]> = [], roots: Array<readonly [string, number, number]> = [];
-    const a0 = x, w = 4 * W + 3 * R, way = W - 2 * r + 20, secs = way / 98;
+    const a0 = x, w = 4 * W + 3 * R, way = W - 2 * r + 20;
+    // (in the last two the first bunch is low and rides ahead of him: its way is shorter, so it rests a dive and a breath short of the root, and he comes up before it)
+    const goes = (i: number): number => (i < 4 ? way : way - 150);
     for (let i = 0; i < 4; i++) { const u = i * (W + R); l.push([`v${i}a`, u + r - 10, r], [`v${i}b`, u + W - r + 10, r]); if (i < 3) roots.push([`v${i}`, u + W, R]); }
     gray('edge', w, l, roots);
-    const q = b.water!.at(-1)!; b.water![b.water!.length - 1] = { ...q, lights: q.lights!.map((k, i) => ({ ...k, to: i % 2 ? k.x - way : k.x + way, secs, wait: 0.8 })) };
+    const q = b.water!.at(-1)!; b.water![b.water!.length - 1] = { ...q, lights: q.lights!.map((k, i) => ({ ...k, to: i % 2 ? k.x - goes(i) : k.x + goes(i), secs: goes(i) / 98, wait: 0.8 })) };
     for (let i = 0; i < 4; i++) { const u = a0 + i * (W + R); bunch(u + r - 10 + (i >= 2 ? 84 : 0), i >= 2 ? LOW : OVER, { light: `v${i}a` }); bunch(u + W - r + 10, OVER, { light: `v${i}b` }); }
     b.flags!.push({ x: a0 + 2 * W + 1.5 * R, floor: WATER - ROOT });
     b.theV = [{ x0: a0 + 20, x1: a0 + w - 20, reach: 40, mud: roots.map(([, at]) => ({ x0: a0 + at + 20, x1: a0 + at + R - 20 })) }];

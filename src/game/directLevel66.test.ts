@@ -84,6 +84,17 @@ test('nothing that teaches is flown over: a pool or a half with one pod is wider
   }
 });
 
+test('a low bunch that rides with its light comes to rest with room to dive under it and come up again before the next root', () => {
+  for (const s of SETTINGS) {
+    const w = all(s, 'water').find((q) => q.x0 === MARKS_66[s].pools.edge[0])!, easy = s === 'easy', low = L(s).beats.flatMap((b) => b.fireflies?.bunches ?? []).filter((b) => b.light?.startsWith('v') && b.y > WATER - 52);
+    assert.equal(low.length, 2);
+    for (const b of low) {
+      const l = w.lights!.find((q) => q.id === b.light)!, end = b.x + (l.to! - l.x), next = Math.min(...[...w.roots!.map((r) => r.x0), w.x1].filter((x) => x > end));
+      assert.ok(next - end - (easy ? 42 : 52) >= 140, `${s}: '${b.light}' rests ${Math.round(next - end)} px short of the root at ${next}`);
+    }
+  }
+});
+
 test('no light is a step, and every light on the water has somebody who holds it', () => {
   for (const s of SETTINGS) {
     const held = new Set([...L(s).beats.flatMap((b) => b.fireflies?.bunches ?? []).map((b) => b.light), ...lanterns(s).map((l) => l.light), ...L(s).beats.flatMap((b) => b.fireflies?.guides ?? []).flatMap((g) => g.stops.map((q) => q.light))]);
