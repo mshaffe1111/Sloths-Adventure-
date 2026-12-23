@@ -8,6 +8,7 @@ Everything before 11 AM today, with every hash and ruling: `reference/archive/st
 - **LIVE: 0.10.20** (PR #97, merged by Matt 6:26 AM, main ba83039a1; website and APK CHECKED).
 - **Matt today:** 6:18 "Let's do 0.10.20. And let's start up working at the same rate we were working yesterday." 9:56 World 6 mains. 10:01 "We can even add more workers because I have double the limit
   and I have a reset that I have to use before the 25th. So we can go full throttle."
+- **Matt 11:54 AM:** "I like it. Keep the creativity coming. And let's make the last half of this game something special." SCOUT-W6 (session_01FhBbYLV5TDctnwhTNfUCXW, t-w6-scout) writes the shape of Worlds 6 to 10, `design/v2/last-half.md`, 1:00; Matt sees a short page from it before anything is built.
 - **His bar** (12-22, on 4-9): "just thrown together... Dont know where to climb... dont ever half ass a level like this again". No level goes out before the lead has gone through it at phone size, both shapes,
   and Matt has seen pictures. A release PR only on his word "push". Harder as the game goes; finished worlds are not gone back over.
 - **Lane looks** every 30 minutes (send_later); next 12:17 (trig_01Ms4mwYYNc6WX1xGqiUP1LZ).
