@@ -591,7 +591,7 @@ export class BasketPiece implements StagePiece {
   // ── drawing ──
 
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
-    const v = host.view, x0 = v.x - 160, x1 = v.x + v.w / v.zoom + 160, on = (x: number, room = 0) => x > x0 - room && x < x1 + room;
+    const v = host.view, x0 = v.x - 160, x1 = v.x + v.w + 160, on = (x: number, room = 0) => x > x0 - room && x < x1 + room;
     if (layer === 'world') {
       for (const r of this.rows) if (r.row.x1 > x0 && r.row.x0 < x1) this.drawRow(ctx, r, host, on);
       for (const b of this.baskets) if (b !== this.worn && !b.gone && on(b.x) && !(this.caught?.was === b)) this.drawOpen(ctx, b);

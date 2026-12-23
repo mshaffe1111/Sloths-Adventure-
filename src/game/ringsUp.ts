@@ -32,6 +32,9 @@ export const APART = { normal: 1.2, easy: 2 } as const;
 export const RINGS_LEAST = 0.8, RINGS_MOST = 3;
 /** the rings, what comes up and a dry place to read them from fit an upright phone: this wide and this high (px) */
 export const READ_BOX = { w: 440, h: 450 } as const;
+/** hit where he stands, or put back: what comes out of the gray leaves him alone there till he has gone this far (px), or jumped. Standing still at any put-back
+ *  place costs nothing, however long (the lead, 12-23) */
+export const MOVED = 24;
 /** him, for a riser: half his width and his height, a little kind (his picture is 89 tall) */
 export const HIM = { half: 13, tall: 76 } as const;
 /** a warning on one spot: this much wider than what comes up, each side (his own width) */

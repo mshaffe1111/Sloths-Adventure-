@@ -26,6 +26,31 @@ import { ctestEnabled } from './playRecorder.ts';
 
 /** where a stage's line is due: at the start, halfway, near the exit, or `on` a moment of play its data names (StageWay.on) */
 export type WayAt = 'start' | 'half' | 'near' | 'on';
+/**
+ * A PLACE of the level a line belongs to (world px; `y0` to `y1` the floors he stands on there), instead of a share of the road: said once he stands in it, and gone,
+ * up or waiting, when his feet have been out of its height PLACE.leftMs (WayPlace). Not read whole by then, it is said again if he comes back. On a road that
+ * climbs a share is no place: 6-8's last aside came on the climb to its shelf and stood on into the hardest part (DIRECT-68). The fern's hint of such a stage
+ * is said there too, after the stage's own line, never at the start
+ */
+export interface WayBox { x0: number; x1: number; y0: number; y1: number }
+export const PLACE = { leftMs: 1000, slack: 12 } as const;
+const highIn = (b: WayBox, py: number): boolean => py >= b.y0 - PLACE.slack && py <= b.y1 + PLACE.slack;
+/** he stands in it */
+export const standsIn = (b: WayBox, px: number, py: number, onFeet: boolean): boolean => onFeet && px >= b.x0 && px <= b.x1 && highIn(b, py);
+/** the clock of one place: step() is true the once he has been out of its height PLACE.leftMs, after he has been in it */
+export class WayPlace {
+  private was = false;
+  private out = 0;
+  constructor(readonly box: WayBox) {}
+  step(py: number, dtMs: number): boolean {
+    if (highIn(this.box, py)) { this.was = true; this.out = 0; return false; }
+    if (!this.was) return false;
+    this.out += dtMs;
+    if (this.out < PLACE.leftMs) return false;
+    this.was = false;
+    return true;
+  }
+}
 /** which line of a stage: L its scripted line, H the aside after a fall (the letters after it the next ones, where a world has them: WorldWay.each), F the
  *  hint that a Hush Fern is hiding something here */
 export type WayFlag = 'L' | 'H' | 'I' | 'J' | 'K' | 'M' | 'N' | 'P' | 'F';
@@ -48,7 +73,7 @@ export interface WayLine {
   text: string;
 }
 interface StageWay extends WayLine {
-  at: WayAt;
+  at: WayAt | WayBox;
   /** an exchange: said after this line, one bubble each, in turn */
   more?: WayLine[];
   /** `at: 'on'`: the moment of play the line waits for, as the engine names it (GuideView.moments, e.g. 'cast:punch': the first animal
@@ -75,7 +100,7 @@ interface WorldWay {
 
 const dot = (at: WayAt, text: string): StageWay => ({ at, who: 'Dot', text });
 const pokey = (at: WayAt, text: string): StageWay => ({ at, who: 'Pokey', text });
-const petal = (at: WayAt, text: string): StageWay => ({ at, who: 'Petal', text });
+const petal = (at: WayAt | WayBox, text: string): StageWay => ({ at, who: 'Petal', text });
 const flicker = (at: WayAt, text: string): StageWay => ({ at, who: 'Flicker', text });
 /** Dot's line on a moment of play (StageWay.on) */
 const dotOn = (on: string, text: string): StageWay => ({ at: 'on', on, who: 'Dot', text });
@@ -213,13 +238,14 @@ export const WAYSIDE: Record<number, WorldWay> = {
   // 1 The Root Maze · 2 Flat Water · 3 Root to Root · 4 Low Tide · 5 The Spear · 6 Before Noon · 7 Through the Roots · 8 Stilt Climb · 9 Blackwater
   6: {
     stages: {
-      2: dot('start', 'I\'m not afraid of black water. I\'m afraid of what lives in it and has opinions.'),
+      2: dot('start', 'The gray doesn\'t scare me. What lives in it has opinions.'),
       3: dot('half', 'From up here the water looks like a mirror. It looks back, mostly.'),
       // (6-5 "The Spear", direct/level65.ts, says the joke line itself, as he sets off after her: one place)
       // (Flicker lights the roots from here on: STORY-REVIEW-2026-10-27.md item 6, word for word)
       6: flicker('start', 'Don\'t look at me. Look where I\'m lighting.'),
       7: petal('half', 'The sealed note sits in the satchel. He doesn\'t touch it. He knows exactly where it is.'),
-      8: petal('near', 'He saves Dot\'s spot. Flicker takes it. Roomy, for a firefly.'),
+      // (on the shelf of beat 8, both settings: DIRECT-68's test holds the shelf there)
+      8: petal({ x0: 1815, x1: 2136, y0: 1170, y1: 1170 }, 'He saves Dot\'s spot. Flicker takes it. Roomy, for a firefly.'),
       9: pokey('start', 'Blackwater. Dot would have a name for it. Something rude. I\'m trying to think of one for her.'),
     },
     hurt: [
@@ -332,8 +358,14 @@ export function waysideApplies(level: { worldIndex: number; miniIndex: number; s
   return !!WAYSIDE[level.worldIndex];
 }
 
-export function stageLine(world: number, mini: number): (WayLine & { at: WayAt; more?: WayLine[]; on?: string }) | undefined {
+export function stageLine(world: number, mini: number): (WayLine & { at: WayAt | WayBox; more?: WayLine[]; on?: string }) | undefined {
   return WAYSIDE[world]?.stages[mini];
+}
+
+/** the place its line belongs to, if it has one */
+export function wayBox(world: number, mini: number): WayBox | undefined {
+  const at = stageLine(world, mini)?.at;
+  return typeof at === 'object' ? at : undefined;
 }
 
 /** the aside after the first fall in a stage: a stable pick from this world's pool, so the same stage always says the same thing */
@@ -404,7 +436,7 @@ export const HURT_WINDOW_MS = 9000;
 export const HURT_APART_MS = 60000;
 export const HURT_SHOW_MS = 3700;
 /** how long a story card may wait its turn, and stand (Dot's guide: GuideLine.waitMs, capMs, brief) */
-export const wayCard = (f: WayFlag): { waitMs: number; capMs?: number; brief?: true } => (isHurtFlag(f) ? { waitMs: 9000, capMs: HURT_SHOW_MS, brief: true } : { waitMs: 60000 });
+export const wayCard = (f: WayFlag): { waitMs: number; capMs?: number; brief?: true; stands?: true } => (isHurtFlag(f) ? { waitMs: 9000, capMs: HURT_SHOW_MS, brief: true, stands: true } : { waitMs: 60000 });
 
 export interface WayProbe {
   /** Dot is away here by the level's own word (dotAway.ts): a line of hers waits, it is not said */
@@ -417,6 +449,13 @@ export interface WayProbe {
   playedMs: number;
   /** a fall happened this many ms ago (undefined = none waiting) */
   hurtAgoMs?: number;
+  /** he is not on his feet: the line about it waits till he stands, as long as it is still news (HURT_WINDOW_MS) (ENG-W6LEAF) */
+  offFeet?: boolean;
+  /** where he is (px his middle, py his feet), for a line that belongs to a place (WayBox) */
+  px?: number;
+  py?: number;
+  /** the stage's own line waits, or is up and not read yet: the fern's hint, said at the same place, comes after it */
+  lineUnread?: boolean;
   /** the hearts it took (unset: not told, one) */
   lost?: number;
   /** what took them, where a line names it */
@@ -445,11 +484,12 @@ export interface WayProbe {
 const hers = (p: WayProbe, l: WayLine & { more?: readonly WayLine[] }): boolean => !!p.dotAway && (l.who === 'Dot' || !!l.more?.some((m) => m.who === 'Dot'));
 export function dueLine(p: WayProbe): { flag: WayFlag; line: WayLine & { more?: WayLine[] } } | null {
   // the fern's hint comes first, at the very start, and only while the fern is still waiting to be found
-  if (p.fernOpen && !p.shownF && p.playedMs >= START_AFTER_MS) {
+  const box = wayBox(p.world, p.mini), here = !!box && standsIn(box, p.px ?? NaN, p.py ?? NaN, !p.offFeet);
+  if (p.fernOpen && !p.shownF && (box ? here && p.shownL && !p.lineUnread : p.playedMs >= START_AFTER_MS)) {
     const line = fernLine(p.world, p.mini);
     if (line && !hers(p, line)) return { flag: 'F', line };
   }
-  if (p.hurtAgoMs !== undefined && p.hurtAgoMs >= HURT_DELAY_MS && p.hurtAgoMs <= HURT_WINDOW_MS && (p.lastHurtMs ?? Infinity) >= HURT_APART_MS) {
+  if (!p.offFeet && p.hurtAgoMs !== undefined && p.hurtAgoMs >= HURT_DELAY_MS && p.hurtAgoMs <= HURT_WINDOW_MS && (p.lastHurtMs ?? Infinity) >= HURT_APART_MS) {
     const said: Partial<Record<WayFlag, boolean>> = { H: p.shownH, I: p.shownI, J: p.shownJ, K: p.shownK, M: p.shownM, N: p.shownN, P: p.shownP };
     const may = hurtLines(p.world, p.mini, p.things).filter((h) => !hers(p, h) && !said[h.flag] && (!h.oneHeart || (p.lost ?? 1) === 1) && (!h.by || h.by === p.by));
     const h = may.find((q) => q.by) ?? may[0];
@@ -457,7 +497,7 @@ export function dueLine(p: WayProbe): { flag: WayFlag; line: WayLine & { more?: 
   }
   const s = stageLine(p.world, p.mini);
   if (s && !p.shownL && !hers(p, s)) {
-    const ready = s.at === 'on' ? !!s.on && !!p.moments?.includes(s.on)
+    const ready = typeof s.at === 'object' ? here : s.at === 'on' ? !!s.on && !!p.moments?.includes(s.on)
       : s.at === 'start' ? p.playedMs >= START_AFTER_MS : s.at === 'half' ? p.ratio >= HALF_AT : p.ratio >= NEAR_AT;
     if (ready) return { flag: 'L', line: { who: s.who, text: s.text, ...(s.more ? { more: s.more } : {}) } };
   }
