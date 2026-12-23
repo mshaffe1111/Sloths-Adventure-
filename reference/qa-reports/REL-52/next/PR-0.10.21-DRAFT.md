@@ -23,8 +23,9 @@ Five new hand-made stages. They take the place of the old 5-5 to 5-9, which are 
   waits for its trees. It never opens on an empty sky." / "5-4: the evening woods don't flash up in the afternoon any more."
 
 ## What else changes
-- **Other levels' layouts** against live 0.10.20: [FILL the lock on the head that ships, 3,264 builds]. By the joins' own locks so far (REPORTED, ENG-W5JOIN): 2-8 (its flags, Easy's hearts), 4-9 (its
-  petals), 5-1 to 5-4 (where Dot's help comes; 5-2's collectibles). Nothing else moved.
+- **Other levels' layouts.** The layout lock against live 0.10.20 (`ba83039a1`): 3,264 builds each side, 102 stages, 16 layouts, both settings, no errors. 11 stages differ: 5-5 to 5-9 (new); 5-1, 5-3 and 5-4
+  only in where Dot's help is offered; 5-2 in that and in its collectibles; 2-8 in its flags (and Easy's collectibles); 4-9 in its petals. The other 91 are the same in every row. (ENG-W5JOIN, on
+  `b3ffceed2`. [FILL: again on the head that ships])
 - **World 5's medals count what is laid now**: treats left alone, and flowers from the shy orchids on a new counter. Medals already won are kept; a test opens a 0.10.19 save. [FILL: checked on the head]
 - World 5's climbs are drawn without the borrowed perch behind them; his paws hold every net (4-5's too); an unlit flag in World 5 has the soft light again, the gold rim stays elsewhere.
 - **The ten boss lairs are cheaper to draw**: their soft lights are made once and kept, not made anew each frame, and a new stage gives back the last one's pictures. In the before and after stills, one or two
@@ -53,7 +54,7 @@ Five new hand-made stages. They take the place of the old 5-5 to 5-9, which are 
 - **5-9, helped past once in a while:** 2 of 360 test plays needed a lift (one on Normal in room 4, one on Easy at x 1,629). The other 358 finished alone. (REPORTED, DIRECT-59, `93a2cdec8`)
 - **5-5 upright on Normal: two mist banks lie nearly level** at x 6,660 and x 8,582, just at our own check's bar. (REPORTED, ENG-LIGHT)
 - **5-9: no test notices a room that makes him stand and wait.** The time test asks only that the model never says longer than a real play. A second row comes after this release. (CHECKED, REL-52)
-- [FILL: every red of the full run, by name; w5ReachPieces 8 if it is still open]
+- [FILL: every red of the full run, by name. On the candidate so far: w5ReachPieces' note (cured), a light that stuck in 5-6 and 5-7 (seen on the page, being cured), artUse case 1 (waits for Matt)]
 
 **Frame times** against 4-3, middle and p95; our bar is 1.2. A software renderer, not a phone: read the ratios, not the ms. [FILL: REL-51 reads all five, and 5-4, on the head that ships]
 
@@ -73,16 +74,15 @@ These are not of the head that ships. 5-6 is DIRECT-56's (`ae8cb86ff`), the othe
 200 to 267, now 100 to 117.
 
 ## Merged into this branch
-[FILL from ENG-W5JOIN's table: the last hash of each lane.] Last hashes so far: 5-5 `b6da92d047f61b5117d856ead8bac82b72ebd252`, 5-6 `8191fab4f8c743aabd36db88079da65c8d0d0c8c`, 5-7
-`6c4083996c392ea55dd25b2ecb15a7535d5feda5`, 5-8 `75b5c4ec7f776019842975060a47e5de828ae64f`, 5-9 `c8078d32ade24ba1dbcaa2bba9af8634f8f45183` (code `93a2cdec8`), the light
-`eafc49b6a559af479f72bc2b28a8b9b3f1c7e542`.
+The last hash of each lane, from ENG-W5JOIN (the whole hashes: [FILL when the head stands]): 5-5 `b6da92d04`, 5-6 `8191fab4f`, 5-7 `6c4083996`, 5-8 `75b5c4ec7`, 5-9 `e6cc73106`, the light (ENG-LIGHT)
+`eafc49b6a`, ENG-W5T `7f9b49726`, ENG-W5D `67bbc3753`, REL-51 `6f791d1d9` [FILL: and its cure of the light in 5-6 and 5-7]; ENG-BOTS2 and ENG-STEPFOOT as ENG-W5JOIN's report names them.
 
 ## The checks
 | Check | On | By | Result |
 |---|---|---|---|
 | the whole test suite and every gate, CI | the head that ships | CI | [FILL] |
 | the dry run of the suite in four shares | `b3ffceed2` | four sessions | [FILL; proves nothing for the head that ships] |
-| the layout lock against live 0.10.20, 3,264 builds | [FILL] | | [FILL] |
+| the layout lock against live 0.10.20, 3,264 builds | `b3ffceed2` | ENG-W5JOIN | 91 of 102 stages the same, the other 11 named above; [FILL: on the head that ships] |
 | test players, 40 seeds, both settings: 5-6 | `c3bd6846c` | DIRECT-56 | 360 of 360 alone (REPORTED) |
 | the same: 5-7 | `6c4083996` | DIRECT-57 | all home, nobody put past; tries lost on average, Normal: kid 0.1, child 0.2, adult 0 (REPORTED). Two of its bars are red: a stand of over 15 s at a trolley the test players wait for on purpose, and one run of 6.4 s with nothing to do on Easy |
 | the same: 5-8 | `8b650b26` | DIRECT-58 | 360 of 360 alone (REPORTED) |
@@ -90,7 +90,8 @@ These are not of the head that ships. 5-6 is DIRECT-56's (`ae8cb86ff`), the othe
 | test players, 12 seeds: 5-5 | its last | DIRECT-55 | 108 of 108, two lives lost, quickest 2:11 (REPORTED) |
 | start to door on the page, both ways up, a kid on Normal | 5-5 and 5-6 `8d5a191f1`; 5-7 `6c4083996`; 5-8 `75b5c4ec7`; 5-9 `209f1759e` | the lead | door reached each time, no drift: 5-5 182 s, 5-6 196 s, 5-7 180 s, 5-9 197 s, 5-8 270 s and no heart lost |
 | the time model on 5-9's rooms | `93a2cdec8` | REL-52 | 1.6 s a room; twelve plays, quickest 140.9 s, the model 139.6 (CHECKED) |
-| the store build, the test page (how many files), clipcheck, drawcheck | [FILL] | | [FILL] |
+| the test page | [FILL] | ENG-W5JOIN | 427 files of 480 at the last build; [FILL: on the head that ships] |
+| the store build, clipcheck, drawcheck | [FILL] | | [FILL] |
 
 ## Play Store §6
 | # | Item | Proof |
