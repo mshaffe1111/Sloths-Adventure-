@@ -116,10 +116,10 @@ Polish check, all in `pics-table/`: `pieces-up.jpg`, `pieces-side.jpg` (the cook
 3. Take from this branch onto main 88d80496d: `git checkout 49bf048dd -- src/game/farSky.test.ts src/game/hungSilk.ts src/game/w5Draw.test.ts src/game/w5Feast.test.ts src/game/w5Feast.ts src/game/w5FeastArt.ts src/game/w5FeastIcing.ts src/game/w5FeastLook.ts src/game/w5FeastSweets.ts src/game/w5FeastTable.ts src/game/engine.ts src/game/types.ts` (engine.ts one line, types.ts one field: merge those two if others touched them).
 
 ### Checks
-On 382bafe3b: tsc clean; feast, sky, draw, feastPlay and directLevel53 tests 55/55; generality, build and chunkcheck PASS; clipcheck PASS; frame against 4-3 over 40 places, one round: upright 0.94, sideways 0.92.
+On 382bafe3b: tsc clean; feast, sky, draw, feastPlay and directLevel53 tests 55/55; generality, build and chunkcheck PASS; clipcheck PASS; frame: struck, see 5-2's section.
 On e002553b7, before the crumbs: drawcheck PASS on 5-3, 5-65 to 5-69 and 5-96; floorsee (t-eng-w5f's) PASS on all of 5-3, both settings and shapes.
 paintcheck PASS on 382bafe3b.
-The whole suite did NOT run through: it began on e002553b7, before the crumbs change (3 lines of play code), and a container restart stopped it at about 9 PM with 3,553 passed; its one "not ok" is a TODO on main too (R-165.312), not a failure. The files it had not finished (568 of 1,062) are being run on 382bafe3b.
+Whole suite not finished: 3,553 passed in the part that ran (begun on e002553b7, before the crumbs' 3 lines of play code), killed by a restart; left to the join. Its one "not ok" is a TODO on main too (R-165.312), not a failure. On 382bafe3b the 77 files this work can touch (crumbling floors, engine, all w5, sky, draw, art, direct levels): 836 passed, 0 failed.
 
 Still stand-ins, worth a painting: the jelly, the cookie, the cloths' folds, the cake's inside, the icing, the satin ribbon.
 
@@ -127,7 +127,13 @@ Learned: judge Easy's own ground too, its stairs meet a slope where Normal has n
 
 ## 5-2's dining room (12-22 evening; accepted by the lead on d762f6bf8; not part of 5-3's take)
 Carved chairs, seats on rails with front legs, turned table legs, a round bounce cushion, the polite armchairs' back in carved wood: `w5ChairsWood.ts`, baked over World 5's own painted trunk; the frame names in `w5ChairsLook.ts` are as they were. No size, top or box changed. Sheets, before above after: `pics-dining/dining-side.jpg`, `pics-dining/dining-up.jpg`; the whole of 5-2, a still about every 3 s: `walk52-side.jpg`, `walk52-up.jpg`. The two cushions over drops hang on silk (`hungSilk.ts`) and dip with him.
-Frame: over 40 places against 4-3, upright 1.79, sideways 1.35, OVER the 1.2 bar, and so it was before: old furniture against new on 20 places, upright 30.1 and 29.6 ms, sideways 25.4 and 25.6. Slow round x 6900, 12900, 14300, 19000, 23100; cause not looked for.
+Frame: NOT PROVEN here. My timing scripts did not hold the picture quality or the polish, and kept no canvas sizes; every frame figure in this report from 12-22, 5-3's too, is struck. REL-52 measures.
+
+### The armchair's wood under his feet (12-22, late; b43dfa2ae, one commit on 81731f7e2)
+floorsee went red, now and then, on 5-2's armchair above the ladder (Normal, upright, x 20910): on live 88d80496d too, the same numbers. Cause: the DRAWING of the chair as it moves. It bobbed and crouched to hop even with him on it, and the wood went with it: up to 16 px below his feet, in as many as 52 frames of 112. Cure: the wood is stiff, only the cushions give; and a chair he stands on stands straight and still. Two new tests (every pose, every moment of the beat), the first red without the cure. floorsee after it: no armchair red or LOOK in two whole runs. Stills: `pics-dining/armchair-stood-on.jpg`, `armchair-poses.jpg`.
+My earlier test of the wood's top looked past tilt and squash, so it could not have seen this.
+NOT cured, not this work's: the release 81731f7e2 is red by itself on x 14137 to 14389, y 1190 (block 99, the ladder's floor), upright Normal, "with" 0.02; on live the same place reads 0.10 to 0.12, a LOOK.
+Checks on d8e23cf67: clipcheck, drawcheck (5-2), build, chunkcheck, generality, paintcheck PASS; 188/188 tests. On b43dfa2ae: tsc, the chairs, 5-2 and draw tests 137/137.
 
 ## OWED
 1. **Paint**, dropped in by name in `w5FeastArt.ts` (FEAST_ATLAS): cubeA/B, cream, jellyA/B/C, jellyBig 240x96, cookie + cookieCrack1/2, crumbA/B/C, icingTop, beetleA/B, ribbonBow/Mid/Tail,
