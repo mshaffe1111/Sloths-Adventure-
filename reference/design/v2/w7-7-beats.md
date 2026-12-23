@@ -1,4 +1,4 @@
-# 7-7 "Heavy Sleeper": the beat list (DIRECT-62, Wed 12-23, for the lead). Nothing is laid
+# 7-7 "Heavy Sleeper": the beat list (DIRECT-62, Wed 12-23). GO from the lead. Nothing is laid yet
 
 Stands on DIRECT-54's six rooms (`DIRECT-77/`, t-direct-54), ENG-W6HERD's stones (794061cda) and SCOUT-W7's arms (`w7-7-arms/`, t-w7-scout). The rulings there are kept.
 **PLAYED** = scripted hands in the real engine that know the way. **SUM** = a model. All else is a GUESS. No child has played it.
@@ -37,7 +37,9 @@ These two think about nothing, so they are the ceiling. DIRECT-54's guess for a 
   mend that with quick thumbs: this is the level where nobody is after him.
 - **The danger is the other side.** Fifteen laughs are 1:27 of waiting. The stir has to work, and only a child can show it.
 
-## Three changes, please rule
+## Three changes: RULED yes, all three (the lead, 12-23, after 6:11 PM)
+The bar holds for this level only: a puzzle is judged by thinking. And: 3:46 is long; if a room has to go, it is the one that teaches nothing new. That is beat 5, He goes alone: about 21 to 23 s.
+
 1. **Beat 2's vine goes to the LEFT end of the ledge** (x 136). As built he comes up right of the stone, and the push that offers itself is the right one: the laugh that should teach the level is heard by nobody. From the left he pushes on the
    way he walks, off the wrong edge. PLAYED in a scratch copy: 48 of 48 out, 3 s quicker, 12 pushes at random as the rules say in 24 of 24 (`w7-7-model/room-1-vine.txt`). **I recommend it.**
 2. **The rest goes between the two hard rooms,** not before both. They stand back to back now: 75 s, and seven lost pushes for one who tries anything. Beat 5 is a rest for the head already. The bear then comes after he has stood on a big one twice.
@@ -53,9 +55,9 @@ These two think about nothing, so they are the ceiling. DIRECT-54's guess for a 
 | Piece | For beat | Who, as far as I know |
 |---|---|---|
 | World 7's base | all | REL-52, about 6:20 |
-| the hollow opens and drops him into the next room, the room under this one | 2 to 8 | nobody named. Until then the wall opens sideways |
-| the right stone stirs (`next.json` has which) | 2 to 8 | ruled 5:14 PM; I have not found it in the code |
-| the hand, and the arms | 1, 10 | nobody named; the arms are the heart of the level |
+| the hollow opens and drops him into the next room, the room under this one | 2 to 8 | ENG-W6HERD. Until then the wall opens sideways |
+| the right stone stirs (`next.json` has which) | 2 to 8 | ENG-W6HERD (ruled 5:14 PM) |
+| the hand, and the arms | 1, 10 | the hand: ENG-W7DIG's palm from 7-6, used again. The arms: ENG-W6HERD |
 | falls on his nose | 9 | ENG-W6HERD's list |
 | sideways the progress board covers the top of the upper big stone in one hard room | 6 or 8 | REPORTED by ENG-W6HERD, before the two rooms changed places |
 
