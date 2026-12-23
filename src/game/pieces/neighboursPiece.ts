@@ -10,7 +10,7 @@ import { askYawn } from '../heroClips.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { OpenWaterRow } from '../openWater.ts';
 import type { Platform, Rope } from '../types.ts';
-import { drawArch, drawBirds, drawBreath, drawFar, drawNeighbour, drawTremble, neighbourWaterline, warmNeighbours, type NeighbourLook } from '../neighboursArt.ts';
+import { drawArch, drawBeside, drawBirds, drawBreath, drawFar, drawFlight, drawNeighbour, drawTremble, neighbourWaterline, warmNeighbours, type NeighbourLook } from '../neighboursArt.ts';
 import {
   ARCH_UP, BYE, COMING, onto, HERD_NEAR, BREATH, BREATHES, LIFTED, goodbyeOf, breathAt, inBreath, faceOf, GAPE, GONE, HERD, HERD_OVER, HERD_RUNS, HERD_YAWNED, HERON, highOf, HOLD, holdOf, NEAR, newBack, riseNow, RIDE_ON, DRIFT, shiverOf, sinkNow, solidNow, stepHold, upOf, WHO, YAWN, YAWNED,
   type Back, type LaidHerd, type LaidNeighbour, type Neighbours, type Who,
@@ -454,6 +454,7 @@ export class NeighboursPiece implements StagePiece {
   /** the view holds the one he is on and the next one: all he may ever need to see at once */
   private look(host: PieceHost): void {
     const p = host.player;
+    this.him.x = p.x; this.him.y = p.y;
     this.here = this.next = null;
     for (const h of this.herds) {
       // (over, and up on the bank: they are below him, come to look)
@@ -484,7 +485,10 @@ export class NeighboursPiece implements StagePiece {
   /** the back he is on and the next (Dot's card keeps off both) */
   here: Back | null = null;
   next: Back | null = null;
+  private him = { x: 0, y: 0 };
   guideWants(out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void {
+    // (and off him, on a back: the view moves under a card that is up)
+    if (this.here) out.push({ x0: this.him.x - 44, x1: this.him.x + 44, y0: this.him.y - 110, y1: this.him.y + 10 });
     for (const b of [this.here, this.next]) if (b) out.push({ x0: b.x - b.w / 2 - 30, x1: b.x + b.w / 2 + 40, y0: b.y - Math.max(b.up, 20) - 30, y1: b.y + 24 });
   }
   /** everybody as he first met them */
@@ -500,7 +504,11 @@ export class NeighboursPiece implements StagePiece {
     const v = host.view, x0 = v.x - 200, x1 = v.x + v.w / v.zoom + 200, L = this.lookOf;
     if (layer === 'back') {
       for (const h of this.herds) for (const a of h.h.plan.arches) if (a.x1 > x0 && a.x0 < x1) drawArch(ctx, a.mid, h.h.y - ARCH_UP, h.h.y);
-      for (const h of this.herds) if (h.coming >= 0 && h.h.row.x < x1 && h.h.plan.x1 > x0) drawFar(ctx, h.h.row.x, h.h.plan.x1, h.h.y, x0, x1, h.roam, Math.min(1, h.coming / 1.2), host.t);
+      for (const h of this.herds) if (h.coming >= 0 && h.h.row.x < x1 && h.h.plan.x1 > x0) {
+        const there = Math.min(1, h.coming / 1.2);
+        drawFar(ctx, h.h.row.x, h.h.plan.x1, h.h.y, x0, x1, h.roam, there, host.t);
+        drawBeside(ctx, h.h.row.x, h.h.plan.x1, h.h.y, x0, x1, h.roam, there, host.t);
+      }
       return;
     }
     const air = (t: number) => { const a = breathAt(t, this.easy); L.air = a.phase; L.airU = a.u; };
@@ -519,6 +527,7 @@ export class NeighboursPiece implements StagePiece {
     for (const h of this.herds) {
       if (layer === 'front' && h.coming >= 0 && !h.over) drawTremble(ctx, Math.max(x0, h.h.row.x), Math.min(x1, h.h.plan.x1), h.h.y, h.coming, h.started);
       if (layer === 'world' && h.birds >= 0 && h.birds < COMING.fly) drawBirds(ctx, h.h.row.x, h.h.y, h.birds);
+      if (layer === 'world' && h.coming >= COMING.fly && h.started && !h.over) drawFlight(ctx, h.h.y, v.x, v.x + v.w / v.zoom, h.coming);
     }
     L.gape = L.lift = L.high = 0; L.spat = 9; L.pose = null; L.air = 'still';
     for (const h of this.herds) {
