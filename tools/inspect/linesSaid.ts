@@ -21,7 +21,7 @@ import { findTarget } from '../../src/game/dotGuidePerch.ts';
 import { laidAhead, laidSoon } from '../../src/game/dotTips.ts';
 import { thingBehind } from '../../src/game/dotBehind.ts';
 import { SPEAKER_KIND, speakerOn } from '../../src/game/speaker.ts';
-import { dotPresent, dueLine, wayCard, type WayFlag } from '../../src/game/wayside.ts';
+import { dotPresent, dueLine, hidesFern, wayBox, wayCard, WayPlace, type WayFlag } from '../../src/game/wayside.ts';
 import { CAST_BOTS } from './castBots.ts';
 import { firstTimer } from './firsttimer.ts';
 
@@ -50,6 +50,8 @@ export function linesSaid(id: string, bot: keyof typeof CAST_BOTS, setting: 'nor
   const rows = new Map<string, SaidRow>(), ways = new Map<string, SaidRow>(), byKey = new Map<string, SaidRow>();
   let q!: GuideQueue, dot!: DotSay, eng: Eng = null, clock = 0, ratio = 0, t = 0;
   const v = emptyGuideView(), moves = new MoveWatch(), shownWay = new Set<WayFlag>();
+  const box = wayBox(world, mini);
+  let place = box ? new WayPlace(box) : null, placeAt = 0;
   let wasReveal = false, airMs = 0, nextWay = 0;
   const watch = new Map<GuideLine['key'], { line: GuideLine; at: number; row: SaidRow }>();
   const say = (l: GuideLine, row?: SaidRow) => {
@@ -61,7 +63,7 @@ export function linesSaid(id: string, bot: keyof typeof CAST_BOTS, setting: 'nor
   const G = GameEngine.prototype as unknown as { update(dt: number): void }, U = G.update;
   const hook = (e: Eng) => {
     // (an engine the bot only looks at comes before the one it plays: the last one counts)
-    eng = e; cards = []; rows.clear(); ways.clear(); byKey.clear(); watch.clear(); shownWay.clear(); clock = 0; t = 0; ratio = 0;
+    eng = e; cards = []; place = box ? new WayPlace(box) : null; placeAt = 0; rows.clear(); ways.clear(); byKey.clear(); watch.clear(); shownWay.clear(); clock = 0; t = 0; ratio = 0;
     q = new GuideQueue(true);
     q.fadeK = FADE_K; q.readDone = true; q.seesScreen = true; q.tapHint = !tapLearned();
     dot = new DotSay(q, dotHelp(), seenSkills(), movesDone(), true);
@@ -126,14 +128,17 @@ export function linesSaid(id: string, bot: keyof typeof CAST_BOTS, setting: 'nor
       moves.step(v);
       airMs = v.grounded || v.climbing || v.swinging || v.hanging || v.gliding ? 0 : airMs + 1000 / 30;
       if (clock >= nextWay) {
+        // (an aside that belongs to a place, and the fern's there: DotGuide.tsx does the same)
+        if (place?.step(v.py, clock - placeAt)) for (const f of ['L', 'F'] as const) if (q.leave(`story:${f}`, clock)) shownWay.delete(f);
+        placeAt = clock;
         nextWay = clock + 200;
         const has = (f: WayFlag) => shownWay.has(f);
-        const due = dueLine({ world, mini, ratio, playedMs: clock, things: v.things, shownL: has('L'), shownH: has('H'), shownI: has('I'), shownJ: has('J'), shownK: has('K'), shownM: has('M'), shownN: has('N'), shownP: has('P'), fernOpen: false, shownF: true, moments: v.moments } as never);
+        const due = dueLine({ world, mini, ratio, playedMs: clock, things: v.things, shownL: has('L'), shownH: has('H'), shownI: has('I'), shownJ: has('J'), shownK: has('K'), shownM: has('M'), shownN: has('N'), shownP: has('P'), fernOpen: !!place && hidesFern(world, mini), shownF: has('F'), px: v.px, py: v.py, offFeet: !v.onFeet, lineUnread: q.unread('story:L', clock), moments: v.moments } as never);
         if (due && !q.has(`story:${due.flag}`)) {
           shownWay.add(due.flag);
           const row: SaidRow = { text: due.line.text, at: `aside ${due.flag}`, sent: t, up: null, off: null, seen: 0, takes: 0, why: 'waiting at the end', x: Math.round(v.px) };
           ways.set(due.line.text, row);
-          say({ key: `story:${due.flag}`, text: due.line.text, kind: 'story', who: due.line.who, source: 'story', ...wayCard(due.flag) } as GuideLine, row);
+          say({ key: `story:${due.flag}`, text: due.line.text, kind: due.flag === 'F' ? 'info' : 'story', who: due.line.who, source: 'story', ...wayCard(due.flag) } as GuideLine, row);
         }
       }
       if (v.reveal && !wasReveal && q.cur?.line.kind === 'story') { const { line: l, away } = q.cur; q.clear((k) => k.key === l.key, clock, true); if (!away) q.push(l, clock); }

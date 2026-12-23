@@ -847,6 +847,18 @@ export class GuideQueue {
     }
   }
 
+  /** (WayPlace) he has left the place this line belongs to: it goes, up or waiting. True when it had not been read whole (it may be said again) */
+  leave(key: string, now: number): boolean {
+    const unread = this.unread(key, now);
+    this.clear((l) => l.key === key, now, true);
+    return unread;
+  }
+  /** it waits its turn, or is up and has not had its reading time */
+  unread(key: string, now: number): boolean {
+    const c = this.cur?.line.key === key ? this.cur : null;
+    return c ? now - c.startedAt < readMs(c.line.text) || (this.seesScreen && !c.onScreen) : this.waiting.some((w) => w.line.key === key);
+  }
+
   /**
    * A want is calmed (engine.ts GuideOpts `closes`): every line about it (GuideLine.about), up or waiting, a card that waits to be
    * tapped too, is done at once, and its calmed line (`line`, when it has one) is said AT ONCE, while the animal is in view. A line up
