@@ -145,6 +145,33 @@ test('from lip to lip it is one sheet: no step in its line and no seam in its bi
   }
 });
 
+test('its copies meet on whole device pixels, whatever the zoom and the camera: no hair between them', () => {
+  for (const a of [2, 2.3, 1.7727, 2.625]) for (const e of [0, -1234.37, -51.9]) for (const t of [0, 3.3, 17.21]) {
+    const edges: number[][] = [];
+    const ctx = { imageSmoothingQuality: 'high', save() {}, restore() {}, transform() {}, getTransform: () => ({ a, e }), drawImage: (pic: { width: number }, ...n: number[]) => { if (pic.width === 192 && n[3] > 1) edges.push([n[4] * a + e, (n[4] + n[6]) * a + e]); } } as unknown as CanvasRenderingContext2D;
+    drawGapMist(ctx, [bank(0, 1000, 800), bank(1800, 900, 930)], 1400, { x0: 700, x1: 2100, y0: 400, y1: 1900 }, { a: 'gold', b: 'gold', k: 0 }, 1300, t);
+    edges.sort((p, q) => p[0] - q[0]);
+    assert.ok(edges.length > 2);
+    edges.forEach(([l, r], i) => {
+      assert.ok(Math.abs(l - Math.round(l)) < 1e-6 && Math.abs(r - Math.round(r)) < 1e-6, `at ${a}x, ${t} s: an edge at ${l.toFixed(2)}..${r.toFixed(2)}`);
+      if (i) assert.ok(Math.abs(l - edges[i - 1][1]) < 1e-6, `at ${a}x, ${t} s: a gap of ${(l - edges[i - 1][1]).toFixed(2)}`);
+    });
+  }
+});
+
+test('a new step of the light only mixes its colours anew: no picture\'s shape is worked out twice', () => {
+  const plats = [bank(0, 1000, 800), bank(1800, 900, 800)], sin = Math.sin;
+  const ctx = { save() {}, restore() {}, transform() {}, drawImage() {} } as unknown as CanvasRenderingContext2D;
+  const at = (k: number) => {
+    let n = 0;
+    Math.sin = (x) => { n++; return sin(x); };
+    try { drawGapMist(ctx, plats, 1400, { x0: 700, x1: 2100, y0: 400, y1: 1900 }, { a: 'gold', b: 'evening', k }, 1300, 1, [{ x0: 1100, x1: 1200 }]); } finally { Math.sin = sin; }
+    return n;
+  };
+  at(0);
+  for (let k = 1; k <= 12; k++) assert.ok(at(k / 12) < 50, `step ${k}: ${at(k / 12)}`);
+});
+
 test('under a web it lies lower, over that gap alone', () => {
   const plats = [bank(0, 1000, 800), bank(1300, 200, 800), bank(1800, 900, 800)];
   const tops = (under?: Array<{ x0: number; x1: number }>) => laid(plats, 0, under).map((q) => [q[0] < 1300 ? 'first' : 'second', q[1]]).filter((v, i, a) => !i || a[i - 1].join() !== v.join());

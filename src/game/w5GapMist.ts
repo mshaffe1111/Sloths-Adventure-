@@ -147,23 +147,40 @@ export function deepTone(light: { a: LightMood; b: LightMood; k: number }): stri
   if (!t) tones.set(key, (t = mixed('deep', light.a, light.b, n).map(Math.round).join(', ')));
   return t;
 }
-const pics = new Map<string, HTMLCanvasElement>();
-/** its picture for the light between two moods: billows along its top that meet themselves, its colour going down into the dark */
-function pic(a: LightMood, b: LightMood, k: number, low = false): HTMLCanvasElement | null {
-  const n = Math.round(k * STEPS), key = `${n === 0 ? a : n === STEPS ? b : `${a}>${b}:${n}`}${low ? ' low' : ''}`, slow = low ? GAP_MIST.dark / LOW.dark : 1;
-  const hit = pics.get(key);
-  if (hit?.width) return hit;
+/** a picture's shape, worked out once: of each pixel how much of the mood's mist (`m`) and of its dark (`d`) it is, and how solid (`a`). A light between two
+ *  moods only mixes the two colours anew (tint): painted afresh at each step of the passage it stopped the game a sixth of a second, nine times over
+ *  (5-1 x 23400 to 24600, ENG-LIGHT's frame times) */
+interface Shape { w: number; h: number; m: Float32Array; d: Float32Array; a: Uint8ClampedArray }
+const shapeOf = (w: number, h: number): Shape => ({ w, h, m: new Float32Array(w * h), d: new Float32Array(w * h), a: new Uint8ClampedArray(w * h) });
+function tint(q: Shape, mist: readonly number[], deep: readonly number[]): HTMLCanvasElement | null {
   if (typeof document === 'undefined') return null;
   const cv = document.createElement('canvas');
-  cv.width = PW;
-  cv.height = PH;
+  cv.width = q.w;
+  cv.height = q.h;
   const c = cv.getContext('2d');
   if (!c) return null;
-  const mist = mixed('mist', a, b, n), deep = mixed('deep', a, b, n), px = c.createImageData(PW, PH);
+  const px = c.createImageData(q.w, q.h), to = px.data;
+  for (let i = 0, o = 0; i < q.a.length; i++, o += 4) {
+    const m = q.m[i], d = q.d[i];
+    to[o] = mist[0] * m + deep[0] * d;
+    to[o + 1] = mist[1] * m + deep[1] * d;
+    to[o + 2] = mist[2] * m + deep[2] * d;
+    to[o + 3] = q.a[i];
+  }
+  c.putImageData(px, 0, 0);
+  return cv;
+}
+
+/** the mist's own shape: billows along its top that meet themselves, its colour going down into the dark */
+const mistShapes: Array<Shape | undefined> = [];
+function mistShape(low: boolean): Shape {
+  const hit = mistShapes[+low];
+  if (hit) return hit;
+  const q = (mistShapes[+low] = shapeOf(PW, PH)), slow = low ? GAP_MIST.dark / LOW.dark : 1;
   for (let x = 0; x < PW; x++) {
     const w = (x / PW) * Math.PI * 2;
     for (let y = 0; y < PH; y++) {
-      const d = (y / (PH - 1)) * GAP_MIST.h, i = (y * PW + x) * 4;
+      const d = (y / (PH - 1)) * GAP_MIST.h, i = y * PW + x;
       // (its wisps lean, as smoke does)
       const at = mistAt((d - mistEdge(x / PW + d / 700)) * (low ? GAP_MIST.full / LOW.full : 1)) + (1 - GAP_MIST.a) * mistDark(d * slow);
       // (the dark comes up into it in slow leaning billows, never a level line nor a column; none at the lip, and all of it by the picture's foot)
@@ -172,51 +189,51 @@ function pic(a: LightMood, b: LightMood, k: number, low = false): HTMLCanvasElem
       // (and on down it darkens, slow pale breaths of it hanging there, fewer the deeper; none at its foot)
       const v = Math.min(1, Math.max(0, (d - 150) / (GAP_MIST.h - 170))), down = 1 - (1 - ABYSS) * v * v * (3 - 2 * v);
       const breath = Math.max(0, 0.45 * Math.sin(w + d / 61 + 0.8) + 0.35 * Math.sin(w * 2 - d / 47 + 2.6) + 0.2 * Math.sin(w * 3 + d / 29)) * Math.sin(Math.PI * v) * 0.24;
-      for (let j = 0; j < 3; j++) px.data[i + j] = Math.round((mist[j] + (deep[j] - mist[j]) * s) * down + (mist[j] - deep[j]) * breath * s);
-      px.data[i + 3] = Math.round(255 * at);
+      q.m[i] = (1 - s) * down + breath * s;
+      q.d[i] = s * down - breath * s;
+      q.a[i] = 255 * at;
     }
   }
-  c.putImageData(px, 0, 0);
-  pics.set(key, cv);
-  return cv;
+  return q;
 }
 
-/** the roots' picture for the light: soft trunks that lean and fork as they go down, dark against the mist, a little paler than the last dark */
-const rootPics = new Map<string, HTMLCanvasElement>();
-function rootPic(a: LightMood, b: LightMood, k: number): HTMLCanvasElement | null {
-  const n = Math.round(k * STEPS), key = n === 0 ? a : n === STEPS ? b : `${a}>${b}:${n}`, hit = rootPics.get(key);
-  if (hit?.width) return hit;
-  if (typeof document === 'undefined') return null;
-  const w = 512, h = 240, cv = document.createElement('canvas');
-  cv.width = w;
-  cv.height = h;
-  const c = cv.getContext('2d');
-  if (!c) return null;
-  const deep = mixed('deep', a, b, n), mist = mixed('mist', a, b, n), px = c.createImageData(w, h);
+/** the roots': soft trunks that lean and fork as they go down, dark against the mist, a little paler than the last dark */
+let rootsShape: Shape | null = null;
+function rootShape(): Shape {
+  if (rootsShape) return rootsShape;
+  const w = 512, h = 240, q = (rootsShape = shapeOf(w, h));
   for (let y = 0; y < h; y++) {
     const d = (y / (h - 1)) * ROOTS.h, u = d / ROOTS.h, low = Math.min(1, Math.max(0, (d - 170) / 200));
     // (in at the mist, whole by a third of the way, gone by its foot)
     const env = Math.min(1, Math.max(0, (d - 40) / 150)) * (1 - u) * (1 - u) * (1 + 1.6 * u);
+    // (each root in this row, [its middle, its half width]: it leans, wavers and narrows; from half way down a thinner one parts from it)
+    const row: Array<[number, number]> = [];
+    ROOTS.at.forEach(([mid, wide], i) => {
+      const thin0 = wide < 30, lean = Math.sin(i * 2.3 + 0.6) * (thin0 ? 130 : 70) * u * u + (thin0 ? 15 : 6) * Math.sin(d / 52 + i * 1.7) + 3 * Math.sin(d / 19 + i), half = (wide / 2) * (1 - 0.66 * u) + (thin0 ? 0.8 : 3) * Math.sin(d / 23 + i * 2.1);
+      const side = i % 2 ? 1 : -1, fork = Math.max(0, u - 0.12 - 0.07 * (i % 3));
+      row.push([mid + lean, half]);
+      if (fork > 0) row.push([mid + lean + side * fork * (thin0 ? 120 : 260), half * 0.42]);
+      if (fork > 0.16) row.push([mid + lean - side * (fork - 0.16) * 200, half * 0.26]);
+    });
     for (let x = 0; x < w; x++) {
-      const at = (x / w) * ROOTS.w;
-      let q = 0;
-      ROOTS.at.forEach(([mid, wide], i) => {
-        // (it leans, wavers and narrows; from half way down a thinner one parts from it)
-        const thin0 = wide < 30, lean = Math.sin(i * 2.3 + 0.6) * (thin0 ? 130 : 70) * u * u + (thin0 ? 15 : 6) * Math.sin(d / 52 + i * 1.7) + 3 * Math.sin(d / 19 + i), half = (wide / 2) * (1 - 0.66 * u) + (thin0 ? 0.8 : 3) * Math.sin(d / 23 + i * 2.1);
-        const side = i % 2 ? 1 : -1, fork = Math.max(0, u - 0.12 - 0.07 * (i % 3));
-        for (const [off, thin] of [[0, 1], [side * fork * (thin0 ? 120 : 260), fork > 0 ? 0.42 : 0], [-side * Math.max(0, fork - 0.16) * 200, fork > 0.16 ? 0.26 : 0]] as const) {
-          if (!thin) continue;
-          const far = Math.abs(((at - mid - lean - off + ROOTS.w * 1.5) % ROOTS.w) - ROOTS.w / 2);
-          q = Math.max(q, Math.min(1, Math.max(0, (half * thin - far) / 5 + 0.5)));
-        }
-      });
-      const i = (y * w + x) * 4;
-      for (let j = 0; j < 3; j++) px.data[i + j] = Math.round(deep[j] * (0.86 + 0.1 * low) + (mist[j] - deep[j]) * 0.1 * low);
-      px.data[i + 3] = Math.round(255 * ROOTS.a * q * env);
+      const at = (x / w) * ROOTS.w, i = y * w + x;
+      let k = 0;
+      for (const [mid, half] of row) k = Math.max(k, Math.min(1, Math.max(0, (half - Math.abs(((at - mid + ROOTS.w * 1.5) % ROOTS.w) - ROOTS.w / 2)) / 5 + 0.5)));
+      q.m[i] = 0.1 * low;
+      q.d[i] = 0.86;
+      q.a[i] = 255 * ROOTS.a * k * env;
     }
   }
-  c.putImageData(px, 0, 0);
-  rootPics.set(key, cv);
+  return q;
+}
+
+/** the mist's picture (and, `roots`, the roots') for the light between two moods */
+const pics = new Map<string, HTMLCanvasElement>();
+function pic(a: LightMood, b: LightMood, k: number, of: 'mist' | 'low' | 'roots'): HTMLCanvasElement | null {
+  const n = Math.round(k * STEPS), key = `${n === 0 ? a : n === STEPS ? b : `${a}>${b}:${n}`} ${of}`, hit = pics.get(key);
+  if (hit?.width) return hit;
+  const cv = tint(of === 'roots' ? rootShape() : mistShape(of === 'low'), mixed('mist', a, b, n), mixed('deep', a, b, n));
+  if (cv) pics.set(key, cv);
   return cv;
 }
 
@@ -225,6 +242,12 @@ let known: { of: readonly Platform[]; n: number; foot: number; gaps: Drop[] } | 
 /** every open drop in the view, misted, with him at `hisX`; `under` names the spans of his way that hang over drops as webs do (LOW) (world space: after the backdrop, before the water, the banks and all he can touch) */
 export function drawGapMist(ctx: CanvasRenderingContext2D, platforms: readonly Platform[], foot: number, view: { x0: number; x1: number; y0: number; y1: number }, light: { a: LightMood; b: LightMood; k: number }, hisX: number, t: number, under?: ReadonlyArray<{ x0: number; x1: number }>): void {
   if (known?.of !== platforms || known.n !== platforms.length || known.foot !== foot) known = { of: platforms, n: platforms.length, foot, gaps: openDrops(platforms, foot) };
+  // (their shapes at the first frame, drawn under the title card, not when the first drop comes into view)
+  if (known.gaps.length) {
+    mistShape(false);
+    rootShape();
+    if (under?.length) mistShape(true);
+  }
   const quality = ctx.imageSmoothingQuality;
   ctx.imageSmoothingQuality = 'low';
   for (const g of known.gaps) {
@@ -232,7 +255,7 @@ export function drawGapMist(ctx: CanvasRenderingContext2D, platforms: readonly P
     const low = !!under?.some((q) => q.x0 < g.x1 && q.x1 > g.x0), line = low ? [[g.x0, Math.max(g.yl, g.yr)], [g.x1, Math.max(g.yl, g.yr)]] as Array<[number, number]> : mistLine(g, hisX), top = low ? LOW.down : 0;
     const x0 = g.x0 - g.ul, x1 = g.x1 + g.ur;
     if (x1 <= view.x0 || x0 >= view.x1 || Math.min(...line.map((q) => q[1])) + top + GAP_MIST.from >= view.y1) continue;
-    const p = pic(light.a, light.b, light.k, low);
+    const p = pic(light.a, light.b, light.k, low ? 'low' : 'mist');
     if (!p) continue;
     const slip = lessMotion() ? 0 : t * GAP_MIST.drift, on: Array<[number, number]> = [[x0, line[0][1]], ...line, [x1, line[line.length - 1][1]]];
     // (level stretches that meet are one)
@@ -251,7 +274,7 @@ export function drawGapMist(ctx: CanvasRenderingContext2D, platforms: readonly P
       a = b;
     }
     // (the roots hang behind the whole gap, from under its lower lip: last, so the soft end between two heights of mist never cuts them)
-    const r = rootPic(light.a, light.b, light.k);
+    const r = pic(light.a, light.b, light.k, 'roots');
     if (r) sheet(ctx, r, x0, x1, Math.max(line[0][1], line[line.length - 1][1]) + top, view, -view.x0 * (1 - ROOTS.par), ROOTS);
   }
   ctx.imageSmoothingQuality = quality;
@@ -259,16 +282,16 @@ export function drawGapMist(ctx: CanvasRenderingContext2D, platforms: readonly P
 
 /** the mist over a..b, lying at y, down to the bottom of the view, its picture slid on by `slip` px */
 function sheet(ctx: CanvasRenderingContext2D, p: HTMLCanvasElement, a: number, b: number, y: number, view: { x0: number; x1: number; y1: number }, slip: number, of: { w: number; h: number } = GAP_MIST): void {
-  const x0 = Math.max(a, view.x0), x1 = Math.min(b, view.x1);
+  // (every edge on a whole device pixel: two copies met inside one, and the garden behind showed there as a hair down the mist)
+  const m = ctx.getTransform?.(), on = (x: number) => (m && m.a > 0 ? (Math.round(x * m.a + m.e) - m.e) / m.a : x);
+  const x0 = on(Math.max(a, view.x0)), x1 = on(Math.min(b, view.x1));
   if (x1 - x0 < 0.5 || y >= view.y1) return;
   const k = p.width / of.w;
   // (only the rows in the view)
   const h = Math.min(of.h, view.y1 - y), rows = (h / of.h) * p.height;
-  for (let x = x0; x < x1 - 0.001; ) {
-    const s = (((x + slip) % of.w) + of.w) % of.w, w = Math.min(x1 - x, of.w - s);
-    if (w <= 0.001) break;
-    ctx.drawImage(p, s * k, 0, w * k, rows, x, y, w, h);
-    x += w;
+  for (let n = Math.floor((x0 + slip) / of.w); n * of.w - slip < x1; n++) {
+    const l = Math.max(x0, on(n * of.w - slip)), r = Math.min(x1, on((n + 1) * of.w - slip)), s = Math.max(0, l + slip - n * of.w);
+    if (r - l > 0.001) ctx.drawImage(p, s * k, 0, Math.min(r - l, of.w - s) * k, rows, l, y, r - l, h);
   }
   // (and its last row's dark on down)
   if (of === GAP_MIST && view.y1 > y + GAP_MIST.h) ctx.drawImage(p, 0, PH - 1, PW, 1, x0, y + GAP_MIST.h - 0.5, x1 - x0, view.y1 - y - GAP_MIST.h + 0.5);
