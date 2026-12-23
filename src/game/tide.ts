@@ -246,6 +246,7 @@ export function tideFaults(rows: readonly TideLaid[], platforms: readonly Platfo
     if (!r.moves.length && !r.follows) bad.push(`${name} never moves: lay it as plain water`);
     if (typeof r.from === 'number' && r.from >= r.bed) bad.push(`${name} starts at ${r.from}, under its bed ${r.bed}: say 'dry'`);
     if (r.x0 < 0 || r.x1 > world.width || r.bed > world.height) bad.push(`${name} runs out of the world`);
+    if ((r as { lights?: unknown }).lights) bad.push(`${name} has \`lights\`: a gray that moves would be baked anew every frame. Light on still water only`);
     if (!(r.x1 - r.x0 >= 240)) bad.push(`${name} is ${r.x1 - r.x0} px wide: 240 or more`);
     waters.forEach((q, j) => {
       if (j === r.water || q.x0 > r.x1 || q.x1 < r.x0) return;
@@ -261,6 +262,8 @@ export function tideFaults(rows: readonly TideLaid[], platforms: readonly Platfo
     // ── what he does
     for (const [k, m] of r.moves.entries()) {
       const at = `${name}, move ${k + 1}`, w = m.when, was = markAfter(r, k), now = markAfter(r, k + 1);
+      // (one that followed him up stands at the end of that by now, not where it began)
+      if (r.follows && was.gray && was.y !== DRY) was.y = Math.min(was.y, r.follows.top);
       if ('wheel' in w && !wheels.includes(w.wheel)) bad.push(`${at} waits on wheel '${w.wheel}', which this level does not lay`);
       if ('wheels' in w) {
         for (const q of w.wheels) if (!wheels.includes(q)) bad.push(`${at} waits on wheel '${q}', which this level does not lay`);

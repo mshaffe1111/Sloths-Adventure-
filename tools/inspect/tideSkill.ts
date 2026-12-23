@@ -59,7 +59,7 @@ function swimPad(b: Bot): Pad | null {
 }
 /** on his feet in a tide's own ground (its bed as it comes in, a float, a root), his way going on in the water: he lets it lift him, or gets in */
 function wadePad(b: Bot, tide: TidePiece | undefined): Pad | null {
-  const p = b.sim.p, P = b.prog.pts, q = tide?.tides.find((t) => p.x >= t.row.x0 - 30 && p.x <= t.row.x1 + 30);
+  const p = b.sim.p, P = b.prog.pts, q = tide?.tides.find((t) => p.x >= t.row.x0 - 140 && p.x <= t.row.x1 + 140);
   if (!q || q.gray || q.y >= DRY) return null;
   let k = -1, bd = Infinity;
   for (let i = Math.max(0, b.prog.cur - 2); i < Math.min(P.length, b.prog.cur + 40); i++) { const d = Math.hypot(P[i].x - p.x, P[i].y - p.y); if (d < bd) { bd = d; k = i; } }
@@ -71,37 +71,33 @@ function wadePad(b: Bot, tide: TidePiece | undefined): Pad | null {
   return on(d);
 }
 
-/** his way goes down off the end he stands at: he walks off it, and on, never a hop over it */
-function dropPad(b: Bot): Pad | null {
-  const p = b.sim.p, P = b.prog.pts;
-  // (hopped clean over the hole he was to go down: his way lies a storey under him now, so he looks back for where it went down)
-  const over = (P[b.prog.cur]?.y ?? 0) > p.y + 100;
-  let k = -1, bd = over ? 130 : 70;
-  for (let i = Math.max(0, b.prog.cur - (over ? 24 : 6)); i < Math.min(P.length, b.prog.cur + 14); i++) { const d = Math.hypot(P[i].x - p.x, P[i].y - p.y); if (d < bd) { bd = d; k = i; } }
-  if (k < 0) return null;
-  const on2 = P.slice(k, k + 5), low = on2.find((q) => q.y > p.y + 30 && !q.ride && !q.swim);
-  if (!low || Math.abs(low.x - p.x) > (over ? 140 : 60) || on2.some((q) => q.y < p.y - 6)) return null;
-  const here = b.sim.platforms.find((q) => q.id === b.e.standingOnId);
-  if (!here || (low.x > here.x - 4 && low.x < here.x + here.width + 4)) return null;
-  return on(low.x < here.x ? -1 : 1);
-}
 /** where his way hops (tideWalk.ts): to the place, a hop toward where he comes down, the second jump near the top of the first if it takes one. He holds on till he is down */
-interface Hop { x: number; y: number; two?: true; at: number; y0: number; second?: true }
+interface Hop { x: number; y: number; two?: true; off?: true; at: number; y0: number; way?: number; second?: true }
 const HOPS = new WeakMap<object, Hop>();
 function hopPad(b: Bot): Pad | null {
   const p = b.sim.p, P = b.prog.pts, was = HOPS.get(b);
   if (was && !p.grounded) {
-    if (b.t - was.at > 1.8 || p.y > was.y0 + 90) { HOPS.delete(b); return null; }
+    if (b.t - was.at > 1.8 || (p.y > was.y0 + 90 && !was.off)) { HOPS.delete(b); return null; }
     const dx = was.x - p.x, side: Pad = Math.abs(dx) > 14 ? on(dx) : {};
+    // (down off an end: clear of it and of what sticks out under it, never drifting back in)
+    if (was.off) { const out = -dx * was.way!; return out < -2 ? on(was.way!) : out > 60 ? on(-was.way!) : {}; }
     if (was.two && !was.second && p.vy > -90) { was.second = true; return { ...side, press: true, jump: true }; }
     return { ...side, jump: true };
   }
   if (was && b.t - was.at > 0.12) HOPS.delete(b);
   if (!p.grounded) return null;
   let at: TidePt | null = null, bd = 90;
-  for (let i = Math.max(0, b.prog.cur - 4); i < Math.min(P.length, b.prog.cur + 6); i++) { const q = P[i]; if (q.swim) continue; const d = Math.abs(q.x - p.x); if (q.hop && Math.abs(q.y - p.y) < 8 && d < bd) { bd = d; at = q; } }
-  if (!at) return null;
+  // (never one from before the last thing he did: that way is behind him)
+  // (nor one past the next: that is the way back from it)
+  const g = b.prog as unknown as { pin: number; pinFloor?: number }, from = Math.max(0, b.prog.cur - 4, g.pinFloor ?? 0), to = Math.min(P.length, b.prog.cur + 6, (b.prog.pins[g.pin] ?? P.length) + 1);
+  for (let i = from; i < to; i++) { const q = P[i]; if (q.swim) continue; const d = Math.abs(q.x - p.x); if (q.hop && Math.abs(q.y - p.y) < 8 && d < bd) { bd = d; at = q; } }
+  if (!at) {
+    // (come down short, on something between: his way goes on lower, just past its end: off it)
+    const here = b.sim.platforms.find((q) => q.id === b.e.standingOnId), low = here && P.slice(Math.max(from, b.prog.cur - 1), to).find((q) => !q.swim && !q.ride && q.y > p.y + 30 && Math.abs(q.x - p.x) < 90);
+    return low && (low.x < here!.x || low.x > here!.x + here!.width) ? on(low.x - p.x) : null;
+  }
   const h = at.hop!, way = Math.sign(h.x - at.x), off = at.x - p.x;
+  if (h.off) { HOPS.set(b, { ...h, at: b.t, y0: p.y, way }); return on(h.x - p.x); }
   // (straight up through a thin one from under it; else he may be a little past the place, never short of it by more than a foot)
   if (way ? off * way < 16 && off * way > -40 : Math.abs(off) < 14) { HOPS.set(b, { ...h, at: b.t, y0: p.y }); return { ...(way ? on(way) : {}), press: true, jump: true }; }
   return on(off);
@@ -144,8 +140,6 @@ export function tideBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
   // (out of the water, on what he climbed onto: the swim is behind him, and his way goes on from here)
   const c = b.prog.cur, P = b.prog.pts, out = P[c]?.swim ? P.findIndex((q, i) => i > c && i < c + 8 && !q.swim && Math.abs(q.y - p.y) < 6 && Math.abs(q.x - p.x) < 60) : -1;
   if (out > 0) b.prog.cur = out;
-  const drop = dropPad(b);
-  if (drop) return { pad: drop };
   // (a bucket: on as one comes level, still while it takes him up, off beside the ledge)
   const ride = ridePad(b, turn);
   if (ride) return { pad: ride, wait: Object.keys(ride).length ? undefined : true };
