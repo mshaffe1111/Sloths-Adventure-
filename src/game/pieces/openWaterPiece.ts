@@ -31,6 +31,8 @@ export const SCHOOL = { see: 420, from: 110, after: 0.45, first: 8, each: 5, top
 export const SHAKE = { still: 0.25, lasts: 0.85, within: 8 } as const;
 /** from a deck's top to the underside of its planks (px) */
 const PLANKS = Math.floor((DECK.h - DECK.top) / DECK.k) - 1;
+/** how far down a post goes in a water: to its bed, or till the gray has it */
+const bedOf = (r: OpenWaterRow): number => Math.max(r.y + FOOT.gray, r.bed + 4);
 /** a bank's end rounds off over this much of it (px) */
 const EDGE = 34;
 const TRAIL = 72, RINGS = 28, DROPS = 64, /** a crown's life (s) */ CROWN = 0.55;
@@ -109,12 +111,12 @@ export class OpenWaterPiece implements StagePiece {
       if (!ground) {
         // (laid into the water: down to its bed)
         const w = this.waterAt(d.x, foot);
-        if (w) post.foot = Math.max(foot, w.y + FOOT.gray, w.bed + 4);
+        if (w) post.foot = Math.max(foot, bedOf(w));
         return { post, earth: false };
       }
       // (the earth in front hides its foot: a little way into it. Where the bank rounds off there is none in front: there it goes on down behind it, into the water beside)
       const by = this.rows.find((q) => q.y > ground.y && d.x + half > q.x0 && d.x - half < q.x1), end = !!by && (d.x - half < ground.x + EDGE || d.x + half > ground.x + ground.width - EDGE);
-      return { post, earth: true, behind: { ...post, foot: end ? by!.y + 26 : foot + Math.min(54, ground.height - 14) }, by: end ? by : undefined };
+      return { post, earth: true, behind: { ...post, foot: end ? bedOf(by!) : foot + Math.min(54, ground.height - 14) }, by: end ? by : undefined };
       // (a taller stand is behind a lower one: its posts first)
     }).sort((a, b) => a.post.top - b.post.top);
     this.mudAt = this.rows.map(() => NaN);
@@ -486,7 +488,7 @@ export class OpenWaterPiece implements StagePiece {
       const r = this.waterAt(post.x, post.foot - 7), hid = earth && !r;
       if (hid !== (layer === 'under')) continue;
       const w = hid ? by : r;
-      drawLashed(ctx, hid ? behind! : post, v, w ? { y: w.y, deep: w.kind === 'gray' ? FOOT.gray : Math.max(1, post.foot - w.y), gray: w.kind === 'gray', moves: w.y !== this.laidAt[this.rows.indexOf(w)] } : undefined);
+      drawLashed(ctx, hid ? behind! : post, v, w ? { y: w.y, deep: w.kind === 'gray' ? FOOT.gray : Math.max(1, (hid ? behind! : post).foot - w.y), gray: w.kind === 'gray', moves: w.y !== this.laidAt[this.rows.indexOf(w)] } : undefined);
     }
   }
   /** the water over a foot at (x, y) as it stands now: the highest, where two lie over each other */

@@ -12,6 +12,7 @@ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { OpenWaterRow } from '../openWater.ts';
 import type { Platform } from '../types.ts';
+import { drawRope, stiltArtReady } from '../w6StiltArt.ts';
 import { drawAfter } from '../ringsArt.ts';
 import { putPost, warmBaskets } from '../basketArt.ts';
 import { BOARD, dipAt, fallenAt, holdOf, letGo, loadAt, odd, plankAt, plankCount, planksOf, PLANKS, sagAt, type PlankPose } from '../plankWalk.ts';
@@ -79,6 +80,8 @@ export interface WalkNow {
 interface HungNow { p: Platform; /** s since he landed, under 0: nobody on it; how far down, how far it leans */ s: number; down: number; lean: number; ups: readonly [number, number] }
 /** the underside of the lowest floor over (x, y): where a liana ends; none: it runs on */
 const overIt = (all: readonly Platform[], x: number, y: number): number => all.reduce((a, q) => (q.type === 'solid' && x > q.x && x < q.x + q.width && q.y + q.height < y ? Math.max(a, q.y + q.height - 4) : a), -Infinity);
+/** where what it hangs on is tied: where its level says, or to the floor over it, or out of sight */
+const upTo = (all: readonly Platform[], p: Platform, x: number): number => (typeof p.ropes === 'number' ? p.ropes : overIt(all, x, p.y));
 
 export class PlankPiece implements StagePiece {
   readonly kind = 'planks';
@@ -89,12 +92,13 @@ export class PlankPiece implements StagePiece {
 
   constructor(stage: GeneratedStage, walks: readonly Platform[], hung: readonly Platform[]) {
     const all = stage.platforms, tied = (p: Platform, x: number, out: number) => all.some((q) => q !== p && q.type === 'solid' && !q.hung && x + out > q.x && x + out < q.x + q.width && q.y <= p.y + 8 && q.y + q.height > p.y + 4);
-    this.boards = hung.map((p) => ({ p, s: -1, down: 0, lean: 0, ups: [overIt(all, p.x + 20, p.y), overIt(all, p.x + p.width - 20, p.y)] as const }));
+    this.boards = hung.map((p) => ({ p, s: -1, down: 0, lean: 0, ups: [upTo(all, p, p.x + 20), upTo(all, p, p.x + p.width - 20)] as const }));
     this.water = stage.openWater ?? [];
     this.walks = walks.map((p) => {
       const mid = p.x + p.width / 2, w = this.water.find((q) => mid > q.x0 && mid < q.x1 && q.y > p.y), floor = floorUnder(stage.platforms.filter((q) => q !== p), mid, p.y + 20, 3000)?.y ?? p.y + 900, wet = !!w && w.y <= floor, below = (wet ? w!.y : floor) - p.y;
-      return { p, s: -1, broke: -1, at: mid, load: 0, below, wet, splashed: new Set<number>(), ends: ([[p.x, -1], [p.x + p.width, 1]] as const).map(([x, out]) => (tied(p, x, out * 50) ? { x: x + out * 62, by: 'earth' as const, up: 0 } : below <= PLANKS.post ? { x: x + out * 9, by: 'post' as const, up: 0 } : { x: x - out * 20, by: 'liana' as const, up: overIt(all, x - out * 20, p.y) })) };
+      return { p, s: -1, broke: -1, at: mid, load: 0, below, wet, splashed: new Set<number>(), ends: ([[p.x, -1], [p.x + p.width, 1]] as const).map(([x, out]) => (tied(p, x, out * 50) ? { x: x + out * 62, by: 'earth' as const, up: 0 } : below <= PLANKS.post ? { x: x + out * 9, by: 'post' as const, up: 0 } : { x: x - out * 20, by: 'liana' as const, up: upTo(all, p, x - out * 20) })) };
     });
+    if ([...walks, ...hung].some((p) => p.ropes !== undefined)) stiltArtReady();
     boards(); looks(); warmBaskets(); for (const k of Object.keys(SIZE) as Pic[]) pic(k);
   }
 
@@ -187,7 +191,7 @@ export class PlankPiece implements StagePiece {
         if (gone) poses.push({ ...fallenAt(p, i, w.broke, w.at, hold, w.below, w.wet), loose: w.broke > letGo(p, i, w.at) });
         else poses.push({ ...plankAt(p, i, w.s, w.at, w.load), down: -1, loose: false });
       }
-      for (const e of w.ends) if (e.by === 'liana') this.liana(ctx, e.x, p.y + 4, Math.max(e.up, v.y - 20));
+      for (const e of w.ends) if (e.by === 'liana') this.liana(ctx, e.x, p.y + 4, Math.max(e.up, v.y - 20), p);
       if (gone) this.ends(ctx, w); else this.rope(ctx, w, poses, 1);
       poses.forEach((q, i) => { if (q.a > 0.01 && q.x > x0 && q.x < x1) this.plank(ctx, p, i, q, p.width / n); });
       if (!gone) this.rope(ctx, w, poses, 21);
@@ -222,7 +226,14 @@ export class PlankPiece implements StagePiece {
     ctx.save(); ctx.translate(x, y - 14); ctx.scale(k, k); putPost(ctx, 0, 0, (below + 14 + 2) / k); ctx.restore();
   }
   /** a liana from (x, y) up to `up`: its picture laid end to end, never a loop in it */
-  private liana(ctx: CanvasRenderingContext2D, x: number, y: number, up: number) {
+  private liana(ctx: CanvasRenderingContext2D, x: number, y: number, up: number, p: Platform) {
+    if (p.ropes !== undefined) {
+      // (made fast round a peg where it is tied, when a level says where)
+      const peg = p.ropes === up ? pic('peg') : null;
+      drawRope(ctx, x, up, y, 8, false);
+      if (peg) ctx.drawImage(peg, x - 13, up - 13, 26, 26);
+      return;
+    }
     const c = pic('liana');
     if (!c) return;
     for (let at = y; at > up; at -= STRAND) {
@@ -233,7 +244,7 @@ export class PlankPiece implements StagePiece {
   /** old boards end to end on two lianas, bound straight round */
   private hung(ctx: CanvasRenderingContext2D, b: HungNow, top: number) {
     const p = b.p, n = plankCount(p.width), each = p.width / n, mid = p.x + p.width / 2, s = boards(), lash = pic('lash');
-    for (const [i, x] of [p.x + 20, p.x + p.width - 20].entries()) this.liana(ctx, x, p.y + b.down + Math.tan(b.lean) * (x - mid) + 6, Math.max(b.ups[i], top));
+    for (const [i, x] of [p.x + 20, p.x + p.width - 20].entries()) this.liana(ctx, x, p.y + b.down + Math.tan(b.lean) * (x - mid) + 6, Math.max(b.ups[i], top), p);
     ctx.save();
     ctx.translate(mid, p.y + b.down);
     ctx.rotate(b.lean);
