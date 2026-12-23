@@ -185,8 +185,8 @@ export class PaperGrid {
     }
   }
   /** how much colour there is at (x, y), 0..1 */
-  colour(x: number, y: number): number {
-    const i = Math.max(0, Math.min(this.fc - 1.001, x / FIELD)), j = Math.max(0, Math.min(this.fr - 1.001, y / FIELD)), a = Math.floor(i), b = Math.floor(j), u = i - a, v = j - b, f = this.field, k = b * this.fc + a;
+  colour(x: number, y: number, f = this.field): number {
+    const i = Math.max(0, Math.min(this.fc - 1.001, x / FIELD)), j = Math.max(0, Math.min(this.fr - 1.001, y / FIELD)), a = Math.floor(i), b = Math.floor(j), u = i - a, v = j - b, k = b * this.fc + a;
     return ((f[k] * (1 - u) + f[k + 1] * u) * (1 - v) + (f[k + this.fc] * (1 - u) + f[k + this.fc + 1] * u) * v) / 255;
   }
   /** the largest box of whole squares in the view with no dab in it (world px), or none. Worked out again only when the squares in view, or they, change */
