@@ -243,8 +243,8 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     // (each wet root begins under the end he drops from; from the first to the next root is a small gap: a hold missed is a step back, not the water)
     const z = root(-80, 210, WET, 'wet', true);
     const both = claw(20, 430, kind, { trunk: [0, 170], stumps: [[200, 430]], name: 'both', bare: true });
-    // (the first hold taken from below: said as he creeps up to the drop, and never to one who has caught a root out of the air already)
-    b.says!.push({ x: two[1] - 150, text: LINES_62.catch, teach: true, does: 'claw-catch', passX: both[1] });
+    // (the first hold taken from below: said as he creeps up to the drop, and never to one who has done it already)
+    b.says!.push({ x: two[1] - 150, text: LINES_62.catch, teach: true, does: 'claw-below', passX: both[1] });
     const out = root(-80, 210, WET, 'out', true); petal(out[0] + 150, WET);
     const lip = x + gap(80);
     // (hungry, he is cross from the second root on: two in a row. Fed, he is gone for its tree and back, cross, for the end: when to spend it is the whole question.
