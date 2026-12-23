@@ -8,7 +8,13 @@
   const e = () => window.__engine();
   const P = CanvasRenderingContext2D.prototype;
   const orig = {};
-  for (const k of ['drawImage', 'fill', 'stroke', 'fillRect']) orig[k] = P[k];
+  // (HE is not the floor: not drawn while `hidden`, and left standing where he stands. Lifted out of the picture instead, as he was till 12-23, the drop's mist
+  //  lay by where he had gone, and hid a painted meadow that he sees in play: 5-5's baskets)
+  let hidden = false;
+  for (const k of ['drawImage', 'fill', 'stroke', 'fillRect']) {
+    const real = P[k];
+    P[k] = orig[k] = function (...a) { return hidden && this.canvas === e().canvas && /\/src\/game\/heroSprite\.ts/.test(new Error().stack || '') ? undefined : real.apply(this, a); };
+  }
   let rec = null;
 
   const gone = (p) => p.broken;
@@ -39,7 +45,10 @@
   /** stand him in the middle of the stretch and frame the view as play does (updateCamera alone: the stage's clock does not move) */
   function frame(s) {
     const g = e(), p = g.player, x = (s.x0 + s.x1) / 2;
+    hidden = false;
     Object.assign(p, { x, y: s.y, vx: 0, vy: 0, grounded: true, climbing: false, hanging: false });
+    // (and what he stands on: the view opens to the landing across from THAT floor)
+    g.standingOnId = (s.id !== undefined && g.platforms.find((q) => q.id === s.id && !gone(q)) || g.platforms.find((q) => !gone(q) && Math.abs(q.y - s.y) < 4 && x >= q.x - 14 && x <= q.x + q.width + 14))?.id ?? -1;
     g.camera.x = g.camera.targetX = Math.max(0, x - g.camera.viewportWidth * 0.36);
     g.camera.y = s.y - g.camera.viewportHeight * 0.62;
     g.camera.trauma = 0;
@@ -47,11 +56,20 @@
     if (g.w5) g.w5.lightSt = null;
     // (nothing kept of the last spot: the landing it was showing stayed in the camera, for only play's own time lets it go, and he was judged at the
     //  picture's edge: 5-2's first 3,400 px in a whole run, and any place looked at alone)
-    Object.assign(g, { camLand: null, camLandX: 0, camLandY: 0, camStill: 0, camLandRest: false });
-    // (till it has come to rest: 60 steps were too few where it had far to go, and the reading was of a view on its way there)
-    for (let k = 0, still = 0; k < 900 && still < 10; k++) {
+    Object.assign(g, { camLand: null, camLandX: 0, camLandY: 0, camStill: 0, camLandRest: false, camFocus: null, camFrame: null });
+    // (till it has come to rest: 60 steps were too few where it had far to go, and the reading was of a view on its way there; and at rest for two seconds and a half: upright the
+    //  view opens to the landing across only when he has stood a moment)
+    for (let k = 0, still = 0; k < 1200 && still < 75; k++) {
       const cx = g.camera.x, cy = g.camera.y;
-      p.x = x; p.y = s.y; g.updateCamera(1 / 30);
+      p.x = x; p.y = s.y;
+      // (what the view is asked to hold is asked anew every step of play, engine.ts update, and that does not run here: what the level's first card asked for
+      //  held all the way, and 5-4 upright was read from a view half as near as play's, 12-23. So: asked as play asks where he stands. A piece's own frame is not)
+      g.camFrame = g.w5?.web?.frame(p) ?? null;
+      if (g.camLandRest && g.camLand && !g.camFrame?.foot && g.viewCssH > g.viewCssW) {
+        const r = window.__restFrame(x, s.y, p.facing, g.camLand), c = g.camFrame;
+        g.camFrame = c ? { ...c, x0: Math.min(c.x0, r.x0), x1: Math.max(c.x1, r.x1), y0: Math.min(c.y0, r.y0), y1: Math.max(c.y1, r.y1) } : r;
+      }
+      g.updateCamera(1 / 30);
       still = Math.abs(g.camera.x - cx) + Math.abs(g.camera.y - cy) < 0.01 ? still + 1 : 0;
     }
     // (the top must be in the picture: a room's or a lane's own frame may look elsewhere from a spot he is put on by hand)
@@ -59,8 +77,11 @@
     const moved = s.y < lo || s.y > hi || x < v.x + 20 || x > v.x + v.viewportWidth - 20;
     if (s.y < lo) v.y -= lo - s.y; else if (s.y > hi) v.y += s.y - hi;
     if (x < v.x + 20 || x > v.x + v.viewportWidth - 20) v.x = Math.max(0, x - v.viewportWidth / 2);
+    lies();
     return moved;
   }
+  /** what eases by the game's clock where he stands (the mist over a drop, to its level) has come to it: seen once a long while ago */
+  function lies() { const g = e(), t = g.gameTime; g.gameTime = -50; g.render(); g.gameTime = t; }
 
   /** the stretch's box on the canvas, device px */
   function boxOf(s) {
@@ -183,7 +204,7 @@
     const g = e(), p = g.player, at = g.gameTime;
     frame(s);
     const y = p.y;
-    p.y = s.y - 4000; g.gameTime = 100;
+    hidden = true; g.gameTime = 100;
     settle(4);
     const now = orig.get.call(g.ctx, 0, 0, g.canvas.width, g.canvas.height).data, was = last;
     p.y = y; g.gameTime = at; last = now;
@@ -236,7 +257,7 @@
     if (!opened) g.gameTime = 100;
     // (he is lifted out of the picture: his own body is not the floor)
     const y = p.y;
-    p.y = s.y - 4000;
+    hidden = true;
     settle(4);
     const b = boxOf(s);
     if (b.w < 8 || b.h < 20) { p.y = y; return { ...s, bad: 'off the picture' }; }
@@ -294,16 +315,26 @@
     for (const a of all) {
       const xr = a.x + a.width;
       if (!open(all, a, xr - 6)) continue;
-      const b = all.filter((q) => q !== a && q.x - xr >= 60 && q.x - xr <= 720 && q.y - a.y >= -180 && q.y - a.y <= 260 && open(all, q, q.x + 6)).sort((p, q) => p.x - q.x)[0];
+      const b = all.filter((q) => q !== a && q.x - xr >= 12 && q.x - xr <= 720 && q.y - a.y >= -180 && q.y - a.y <= 260 && open(all, q, q.x + 6)).sort((p, q) => p.x - q.x)[0];
       if (!b) continue;
       let kills = true;
-      for (let x = xr + 20; x < b.x - 10 && kills; x += 20) if (all.some((q) => x >= q.x && x <= q.x + q.width && q.y > Math.min(a.y, b.y) - 60 && q.y < Math.max(a.y, b.y) + 700)) kills = false;
+      for (let x = xr + 20; x < b.x - 10 && kills; x += 20) if (all.some((q) => x >= q.x && x <= q.x + q.width && (q.y > Math.min(a.y, b.y) - 60 || q.y + q.height > Math.max(a.y, b.y) + 40) && q.y < Math.max(a.y, b.y) + 700)) kills = false;
       const key = `${Math.round(xr / 10)} ${Math.round(b.x / 10)}`;
       if (!kills || seen.has(key)) continue;
       seen.add(key);
       out.push({ a: a.id, b: b.id, x0: xr, x1: b.x, ya: a.y, yb: b.y, aw: a.width, bw: b.width });
     }
-    return out.sort((p, q) => p.x0 - q.x0);
+    // the whole CROSSING a hop is in: over the same pit from bank to bank, by however many narrow things he goes (NARROW px and under); what he sees is one bank
+    // running behind them all (5-6's planks, 12-23: no hop of 100 px says so by itself, and a stranger fell for it twice)
+    const NARROW = 300, FAR = 420, on = all.map((p) => ({ x0: p.x - 6, x1: p.x + p.width + 6, y0: p.y - 14, y1: p.y + p.height + 20 }));
+    for (const q of out) {
+      q.X0 = q.x0; q.X1 = q.x1;
+      for (let z = q; z && z.aw <= NARROW && q.x0 - q.X0 < FAR;) { z = out.find((w) => w.b === z.a); if (z) q.X0 = z.x0; }
+      for (let z = q; z && z.bw <= NARROW && q.X1 - q.x1 < FAR;) { z = out.find((w) => w.a === z.b); if (z) q.X1 = z.x1; }
+      q.X0 = Math.max(q.X0, q.x0 - FAR); q.X1 = Math.min(q.X1, q.x1 + FAR);
+      q.on = on.filter((p) => p.x1 > q.X0 && p.x0 < q.X1 && p.y1 > Math.min(q.ya, q.yb) - 170 && p.y0 < Math.max(q.ya, q.yb) + 90);
+    }
+    return out.filter((q) => q.x1 - q.x0 >= 60).sort((p, q) => p.x0 - q.x0);
   }
 
   /**
@@ -312,8 +343,8 @@
    * everywhere, and never the same thing under them; mist has the same thing under it, and no edge. `part`: how much of the way it is there; `force`: how much
    * changes across it (0..765, the middle of where it is there). `like`: only what is near one of these colours counts (what he stands on there). null where too little is in the picture
    */
-  function edge(x0, x1, y0, y1, misted = false, like = null) {
-    const OVER = 7, UNDER = 16, SAME = 60, LEAST = 45, STEP = 4, MISTED = 36;
+  function edge(x0, x1, y0, y1, misted = false, like = null, on = []) {
+    const OVER = 7, UNDER = 16, SAME = 60, LEAST = 45, STEP = 4, MISTED = 36, BLUER = 12, BREAK = 40;
     const g = e(), v = g.camera, k = g.canvas.width / v.viewportWidth, n = Math.round(OVER * k), m = Math.round(UNDER * k);
     const cx0 = Math.max(0, Math.round((x0 - v.x) * k)), cx1 = Math.min(g.canvas.width, Math.round((x1 - v.x) * k));
     const cy0 = Math.max(0, Math.round((y0 - v.y) * k) - n), cy1 = Math.min(g.canvas.height, Math.round((y1 - v.y) * k) + m), w = cx1 - cx0, h = cy1 - cy0;
@@ -322,16 +353,23 @@
     // (where a drop's mist lies, what is behind it is veiled already, and the mist's own edge is no ground)
     const f = misted ? clear(() => { settle(3); return orig.get.call(g.ctx, cx0, cy0, w, h).data; }) : null;
     if (f) settle(3);
-    const cols = Math.floor(w / STEP), rows = h - n - m, D = new Float32Array(cols * rows), U = new Float32Array(cols * rows * 3), bins = new Map();
+    const cols = Math.floor(w / STEP), rows = h - n - m, held = Array.from({ length: cols }, (_, c) => { const x = (cx0 + (c + 0.5) * STEP) / k + v.x; return on.some((p) => x >= p.x0 && x <= p.x1); }), free = held.filter((q) => !q).length;
+    if (free * STEP < 60 * k) return null;
+    const D = new Float32Array(cols * rows), U = new Float32Array(cols * rows * 3), bins = new Map();
     for (let c = 0; c < cols; c++) {
       // (each column's own sums down the picture, over STEP px of width)
-      const S = [new Float64Array(h + 1), new Float64Array(h + 1), new Float64Array(h + 1)];
-      for (let r = 0; r < h; r++) for (let q = 0; q < 3; q++) { let s = 0; for (let i = 0; i < STEP; i++) s += d[((r * w) + c * STEP + i) * 4 + q]; S[q][r + 1] = S[q][r] + s / STEP; }
+      if (held[c]) continue;
+      const sums = (px) => { const S = [new Float64Array(h + 1), new Float64Array(h + 1), new Float64Array(h + 1)]; for (let r = 0; r < h; r++) for (let q = 0; q < 3; q++) { let s = 0; for (let i = 0; i < STEP; i++) s += px[((r * w) + c * STEP + i) * 4 + q]; S[q][r + 1] = S[q][r] + s / STEP; } return S; };
+      const change = (S, r) => { let t = 0; for (let q = 0; q < 3; q++) t += Math.abs((S[q][r + n] - S[q][r]) / n - (S[q][r + 2 * n] - S[q][r + n]) / n); return t; };
+      const S = sums(d), F = f ? sums(f) : null;
       for (let r = 0; r < rows; r++) {
         const o = c * rows + r;
-        let t = 0;
-        for (let q = 0; q < 3; q++) { t += Math.abs((S[q][r + n] - S[q][r]) / n - (S[q][r + 2 * n] - S[q][r + n]) / n); U[o * 3 + q] = (S[q][r + n + m] - S[q][r + n]) / m; }
+        // (an edge that is not there once the mist is lifted is the mist's own)
+        let t = F ? Math.min(change(S, r), change(F, r)) : change(S, r);
+        for (let q = 0; q < 3; q++) U[o * 3 + q] = (S[q][r + n + m] - S[q][r + n]) / m;
         if (f) { const z = ((r + n + (m >> 1)) * w + c * STEP + 1) * 4; if (Math.abs(f[z] - d[z]) + Math.abs(f[z + 1] - d[z + 1]) + Math.abs(f[z + 2] - d[z + 2]) > MISTED) t = 0; }
+        // (moss, earth and wood are never bluer than they are green, in any light a level has; what is far off is, and so is mist: 5-5's hills upright, 5-8's night)
+        if (like && U[o * 3 + 2] - U[o * 3 + 1] > BLUER) t = 0;
         D[o] = t;
         if (t >= LEAST) { const b = `${Math.round(U[o * 3] / 40)} ${Math.round(U[o * 3 + 1] / 40)} ${Math.round(U[o * 3 + 2] / 40)}`; bins.set(b, (bins.get(b) ?? 0) + 1); }
       }
@@ -351,12 +389,12 @@
       for (let q = 1; q < rows; q++) if (best[(cols - 1) * rows + q] > best[(cols - 1) * rows + r]) r = q;
       const total = best[(cols - 1) * rows + r];
       if (top && total <= top.total) continue;
-      // (`run`: the longest stretch of it with no break over 24 px: a bank runs on, a row of flowers does not)
-      const there = [], ys = [];
+      // (`run`: the longest stretch of it with no break over BREAK px: a bank runs on, a row of flowers does not)
+      const there = [], ys = [], mean = [0, 0, 0];
       let run = 0, a = 0, off = 0;
-      for (let c = cols - 1; c >= 0; c--) { const o = c * rows + r; if (worth(o)) { there.push(D[o]); ys.push((r + n + cy0) / k + v.y); a += off + 1; off = 0; run = Math.max(run, a); } else if (++off * STEP > 24 * k) { a = 0; off = 0; } else if (!a) off = 0; r += from[o]; }
+      for (let c = cols - 1; c >= 0; c--) { const o = c * rows + r; if (held[c]); else if (worth(o)) { there.push(D[o]); ys.push((r + n + cy0) / k + v.y); for (let q = 0; q < 3; q++) mean[q] += U[o * 3 + q]; a += off + 1; off = 0; run = Math.max(run, a); } else if (++off * STEP > BREAK * k) { a = 0; off = 0; } else if (!a) off = 0; r += from[o]; }
       there.sort((p, q) => p - q);
-      top = { total, part: there.length / cols, force: there.length ? there[there.length >> 1] : 0, y: ys.length ? Math.round(ys.reduce((p, q) => p + q, 0) / ys.length) : 0, run: Math.round((run * STEP) / k), under: M };
+      top = { total, part: there.length / free, force: there.length ? there[there.length >> 1] : 0, y: ys.length ? Math.round(ys.reduce((p, q) => p + q, 0) / ys.length) : 0, run: Math.round((run * STEP) / k), under: M, mean: mean.map((q) => Math.round(q / Math.max(1, there.length))) };
     }
     return top ?? { part: 0, force: 0, y: 0, run: 0, under: null };
   }
@@ -368,7 +406,9 @@
     const g = e(), p = g.player, s = at === 0 ? { x0: q.x0 - 20, x1: q.x0 - 8, y: q.ya } : at === 2 ? { x0: q.x1 + 8, x1: q.x1 + 20, y: q.yb } : { x0: (q.x0 + q.x1) / 2 - 6, x1: (q.x0 + q.x1) / 2 + 6, y: Math.min(q.ya, q.yb) };
     p.facing = at === 2 ? -1 : 1;
     frame(s);
-    p.y = s.y - 4000; g.gameTime = 100;
+    // (over the middle he is in the air, off the floor he left)
+    if (at === 1) { p.grounded = false; if (g.stoodAt !== undefined) g.stoodAt = q.ya; lies(); }
+    hidden = true; g.gameTime = 100;
   }
   function lookFalse(q) {
     const g = e(), out = [];
@@ -377,8 +417,10 @@
       out.push(bare(() => {
         // (what a real floor's top is here, and what is under it: the two he goes between)
         const A = edge(q.x0 - Math.min(q.aw, 260) + 8, q.x0 - 8, q.ya - 12, q.ya + 12), B = edge(q.x1 + 8, q.x1 + Math.min(q.bw, 260) - 8, q.yb - 12, q.yb + 12);
-        const f = edge(q.x0 + 16, q.x1 - 16, Math.min(q.ya, q.yb) - 45, Math.max(q.ya, q.yb) + 55, true, [A?.under, B?.under].filter(Boolean));
-        return { at, false: f, real: Math.max(A?.force ?? 0, B?.force ?? 0) };
+        const f = edge(q.X0 + 16, q.X1 - 16, Math.min(q.ya, q.yb) - 45, Math.max(q.ya, q.yb) + 90, true, [A?.under, B?.under].filter(Boolean), q.on);
+        // (and higher, as far as he leaps: a ledge he might try for, 5-6 upright, or only a far tree's flat crown, 5-1: a person's eye says which)
+        const hi = edge(q.X0 + 16, q.X1 - 16, Math.min(q.ya, q.yb) - 170, Math.min(q.ya, q.yb) - 45, true, [A?.under, B?.under].filter(Boolean), q.on);
+        return { at, false: f, high: hi, a: A?.under, b: B?.under, real: Math.max(A?.force ?? 0, B?.force ?? 0) };
       }));
     }
     g.gameTime = 100;
