@@ -85,7 +85,7 @@ export interface FaceRow {
   /** how fast it rises and sinks (px/s), where he has to step from one moving stone to another (FACE.speed) */
   speed?: number;
   /** the stone that answers, when it is not the one he trod on */
-  answer?: { x: number; floor: number; w?: number; /** a gate this tall (px), hanging down to the floor from what is over it */ gate?: number };
+  answer?: { x: number; floor: number; w?: number; /** a gate this tall (px), hanging down to the floor from what is over it */ gate?: number; /** this gate stands open so long (s) before it sags, where a level wants it shorter or longer than GATE.rest: his light and its sag follow it */ rest?: { normal: number; easy: number } };
   /** a face with a name, and a face that SLEEPS till the one named here (laid before it) hears him: asleep it asks nothing; it wakes on the
    *  frame that one hears, and sleeps again once that one's stone is up */
   id?: string;
@@ -227,8 +227,10 @@ export function faceFaults(f: FaceRow, floors: ReadonlyArray<{ x0: number; x1: n
     const aw = a.w ?? FACE.w;
     if (!ground(a.x, a.floor, aw / 2)) out.push(`${at}: no floor laid at y ${a.floor} under the whole of its answer at x ${a.x}`);
     const near = Math.abs(a.x - f.x) - aw / 2;
+    if (a.rest && a.gate === undefined) out.push(`${at}: only a gate has a rest of its own`);
     if (near < w / 2 && a.gate === undefined) out.push(`${at}: its answer at x ${a.x} stands in it`);
     if (a.gate !== undefined) { if (!(f.rise >= GATE.fits + 6 && f.rise <= a.gate)) out.push(`${at}: its gate, ${a.gate} px tall, rises ${f.rise}: he fits under ${GATE.fits}, and it goes no higher than itself`);
+      if (a.rest && !(a.rest.normal >= 0.3 && a.rest.easy >= a.rest.normal)) out.push(`${at}: its gate rests ${a.rest.normal} s, Easy ${a.rest.easy}: at least 0.3, and Easy never the shorter`);
       // (a plain block is no roof: tucked in against the gate under its edge he goes up through it, over the gate: 7-1's gate 2, flown)
       const top = a.floor - a.gate, g0 = a.x - (a.w ?? GATE.w) / 2, g1 = g0 + (a.w ?? GATE.w);
       const over = floors.find((q) => !q.roof && q.y < top - 1 && q.y + (q.thin ?? Infinity) > top - 24 && q.x0 < g1 && q.x1 > g0 && (q.x0 < g0 - 1 || q.x1 > g1 + 1));
@@ -249,7 +251,7 @@ export function layFace<P>(f: FaceRow, put: (p: { x: number; y: number; width: n
     const gw = a.w ?? GATE.w, foot = f.floor + FACE.groove;
     const gate = put({ x: a.x - gw / 2, y: a.floor - a.gate, width: gw, height: a.gate, type: 'solid', art: 'kit' }).id;
     return {
-      ask, stone: gate, baseY: a.floor - a.gate, rise: f.rise, gate: { h: a.gate, rest: GATE.rest[easy ? 'easy' : 'normal'] }, ...(after !== undefined ? { after } : {}),
+      ask, stone: gate, baseY: a.floor - a.gate, rise: f.rise, gate: { h: a.gate, rest: (a.rest ?? GATE.rest)[easy ? 'easy' : 'normal'] }, ...(after !== undefined ? { after } : {}),
       groove: (f.groove ?? (Math.abs(a.floor - f.floor) < 1 ? [{ x: f.x + ((a.x > f.x ? 1 : -1) * w) / 2, y: foot }, { x: a.x, y: foot }, { x: a.x, y: a.floor }] : [])).map((q) => ({ ...q })),
     };
   }

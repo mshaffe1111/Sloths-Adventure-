@@ -3,7 +3,7 @@ import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DOOR, greatDoorFaults, greatDoorLook, newGreatDoorRun, stepGreatDoor } from './greatDoor.ts';
-import { breathNow, faceFaults, GATE } from './faceStone.ts';
+import { breathNow, faceFaults, faceLook, GATE, layFace, newFaceRun, stepFace } from './faceStone.ts';
 import { CRACK } from './crackTile.ts';
 import { SEVEN as T } from './direct/openDoorHarness.ts';
 import { EIGHT } from './direct/crackHarness.ts';
@@ -141,4 +141,28 @@ test('beat 7: hopped over, the tile has pressed nothing and the gate stays shut;
     assert.ok(run.up >= GATE.fits, `${set}: it shut again`);
     assert.ok(h.run(T.seven.crack[1] + 60, 6) && h.run(T.exit - 60, 6));
   }
+});
+
+test('a gate with a rest of its own: it opens as every gate does, stands so long and no longer, and the light goes out with it; Easy never the shorter', () => {
+  const row = (rest?: { normal: number; easy: number }) => ({ x: 400, floor: 900, rise: 174, answer: { x: 800, floor: 900, gate: 200, ...(rest ? { rest } : {}) } }), floors = [{ x0: 0, x1: 2000, y: 900 }];
+  const shut = (rest: { normal: number; easy: number } | undefined, easy: boolean) => {
+    let id = 1;
+    const l = layFace(row(rest), (p) => ({ ...p, id: id++ }), undefined, easy), r = newFaceRun();
+    let t = 0, opened = NaN, lit = NaN;
+    for (stepFace(l, r, DT, true, false, breathNow(easy)); t < 20; t += DT) {
+      stepFace(l, r, DT, false, false, breathNow(easy));
+      if (r.phase === 'rest' && Number.isNaN(opened)) opened = t;
+      if (!Number.isNaN(opened)) { if (Number.isNaN(lit) && faceLook(r, l.gate).light <= 0.01) lit = t; if (r.up < GATE.fits) return { open: opened, stood: t - opened, lit: lit - opened }; }
+    }
+    throw new Error('it never shut');
+  };
+  for (const easy of [false, true]) {
+    const rest = { normal: 1.2, easy: 1.9 }, was = shut(undefined, easy), now = shut(rest, easy), want = GATE.rest[easy ? 'easy' : 'normal'] - rest[easy ? 'easy' : 'normal'];
+    assert.ok(Math.abs(was.open - now.open) < 0.01, 'it opens as late as any');
+    assert.ok(Math.abs(was.stood - now.stood - want) < 0.07, `${easy ? 'Easy' : 'Normal'}: shorter by ${(was.stood - now.stood).toFixed(2)} s, not ${want.toFixed(2)}`);
+    assert.ok(Math.abs(now.lit - now.stood) < 0.1, 'its light is out as he no longer fits');
+  }
+  assert.deepEqual(faceFaults(row({ normal: 1.2, easy: 1.2 }), floors, 1400), []);
+  for (const bad of [{ normal: 1.2, easy: 1.1 }, { normal: 0.1, easy: 2 }]) assert.match(faceFaults(row(bad), floors, 1400).join('; '), /Easy never the shorter/);
+  assert.match(faceFaults({ x: 400, floor: 900, rise: 100, answer: { x: 700, floor: 900, rest: { normal: 1, easy: 2 } } }, floors, 1400).join('; '), /only a gate/);
 });
