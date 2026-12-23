@@ -65,6 +65,7 @@ import { ROOF_LEAF_PIECE } from './roofLeafPiece.ts'; // (ENG-W6LEAF: before the
 import { HANDS_PIECE } from './handsPiece.ts'; // (ENG-W6LEAF)
 import { FIST_VINE_PIECE } from './fistVinePiece.ts'; // (ENG-W6LEAF)
 import { CLIMB_STONES_PIECE } from './climbStonesPiece.ts'; // (ENG-W6LEAF)
+import { GREAT_BIRD_PIECE } from './greatBirdPiece.ts'; // (ENG-W6LEAF)
 import { STONE_BIRD_PIECE } from './stoneBirdPiece.ts'; // (ENG-W6LEAF)
 import { MISS_FALL_PIECE } from './missFallPiece.ts'; // (ENG-W6LEAF)
 import { SNEEZE_PIECE } from './sneezePiece.ts'; // (ENG-W6LEAF)
@@ -112,7 +113,7 @@ PIECE_KINDS.push(FOOTPRINTS_PIECE, MUD_PIECE, DOT_PLACE_PIECE, JACKFRUIT_PIECE, 
 PIECE_KINDS.unshift(GRAY_PIECE); // (a gray toy's backdrop lies under every other piece: ENG-W7FACE)
 PIECE_KINDS.push(HALL_PIECE); // (DIRECT-59: 7-9's halls, over the gray)
 PIECE_KINDS.push(FACE_PIECE, CRACK_PIECE, WHOLE_PIECE, PICTURE_PIECE, CHAIR_WALL_PIECE, COPY_HAND_PIECE, CEILING_PIECE, BEAM_PIECE, NIGHT_TREE_PIECE, SLAB_PIECE, SENTRY_PIECE, HEAD_PIECE); // (World 7: ENG-W7FACE, ENG-W7SENTRY, ENG-W7HEAD)
-PIECE_KINDS.push(FIST_VINE_PIECE, SNEEZE_PIECE, CLIMB_STONES_PIECE, MISS_FALL_PIECE, STONE_BIRD_PIECE); // (ENG-W6LEAF: World 7's)
+PIECE_KINDS.push(FIST_VINE_PIECE, SNEEZE_PIECE, CLIMB_STONES_PIECE, MISS_FALL_PIECE, STONE_BIRD_PIECE, GREAT_BIRD_PIECE); // (ENG-W6LEAF: World 7's)
 PIECE_KINDS.unshift(WALL_WATER_PIECE); // (ENG-W6LEAF: an old wall lies under every other piece)
 PIECE_KINDS.push(ROLLER_PIECE); // (ENG-W6HERD)
 
