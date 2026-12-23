@@ -1,21 +1,3 @@
-5-6 child normal seed 1: shrine 310.5s x27746 rescues 0 [] 
-   last scene: no; 
-   again 0.3s softFalls 0 stops 14/0 lives 0 hits 3 tries 54
-   harms: hit silk x19790 208.4s | hit silk x20907 215.4s | hit silk x23024 254.3s
-   still>5s: x12995 y1120 132s for 6.0s | x18940 y1110 196s for 7.2s | x21086 y1000 217s for 9.9s | x22839 y1080 246s for 5.9s
-   stuck: 
-   s per 1000px: 0:7 1:11 2:7 3:12 4:9 5:9 6:12 7:9 8:13 9:12 10:10 11:10 12:11 13:23 14:5 15:15 16:9 17:5 18:14 19:6 20:7 21:21 22:16 23:11 24:15 25:12 26:12 27:7
-5-6 child normal seed 2: shrine 329.1s x27743 rescues 0 [] 
-   last scene: no; 
-   again 0.0s softFalls 0 stops 1/0 lives 0 hits 2 tries 37
-   harms: hit silk x13056 141.6s | hit silk x22885 267s
-   still>5s: x12995 y1150 134s for 7.4s | x21084 y1000 236s for 7.1s | x22825 y1080 260s for 6.9s
-   stuck: 
-   s per 1000px: 0:6 1:10 2:10 3:12 4:12 5:7 6:14 7:9 8:13 9:13 10:9 11:8 12:9 13:19 14:10 15:16 16:9 17:8 18:18 19:8 20:13 21:15 22:17 23:13 24:10 25:11 26:18 27:9
-5-6 child normal seed 3: shrine 303.3s x27744 rescues 0 [] 
-   last scene: no; 
-   again 0.3s softFalls 0 stops 13/0 lives 0 hits 3 tries 53
-   harms: hit silk x18627 192.1s | hit silk x18914 194.4s | hit silk x20855 223.8s
-   still>5s: x7679 y940 63s for 5.1s | x12993 y1120 119s for 6.9s | x13368 y1050 129s for 11.1s | x15122 y1150 155s for 6.6s | x21082 y1000 225s for 6.7s
-   stuck: 
-   s per 1000px: 0:6 1:11 2:7 3:7 4:12 5:5 6:10 7:11 8:12 9:10 10:9 11:7 12:12 13:26 14:9 15:13 16:9 17:5 18:21 19:6 20:15 21:15 22:13 23:8 24:9 25:13 26:11 27:9
+5-6 child normal 1: shrine 310.5s lost [1@x19789,208s 1@x20907,215s 1@x23022,254s] harms 3 softFalls 0 [] rescues 0
+5-6 child normal 2: shrine 329.1s lost [1@x13055,142s 1@x22885,267s] harms 2 softFalls 0 [] rescues 0
+5-6 child normal 3: shrine 303.3s lost [1@x18626,192s 1@x18915,194s 1@x20854,224s] harms 3 softFalls 0 [] rescues 0

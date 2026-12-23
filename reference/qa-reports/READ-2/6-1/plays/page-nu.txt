@@ -1,0 +1,8 @@
+{"stage":"6-1","bot":"kid","setting":"normal","orient":"upright","wall":180,"end":"shrine","g":135.6,"x":25376,"exitX":25408,"lost":[],"hits":0,"rescues":0,"taps":4,"cardTaps":4,"pageErrors":0,"consoleErrors":0,"err":"","plats":[107,107],"endText":"×3 Dot Still nine feet. They're just closer feet now."}
+  SAID 3s x386: DotThat's a lunch bell. Why is that a lunch bell.Tap here when you've read it. I'll wait!
+  SAID 12.8s x2809: DotCan't see the bottom? Somebody's in it.
+  SAID 17.5s x3602: DotRings first. Then otter. Rings first. I'm learning.
+  SAID 43s x7175: DotSlide down to dive. Let go and you float up.Skip tips
+  SAID 46.9s x8341: PokeyOh. I'm good at this.
+  SAID 99.9s x18731: DotI could see the bottom. I can't see the bottom. Out! Out!
+  SAID 134.2s x25044: DotStill nine feet. They're just closer feet now.

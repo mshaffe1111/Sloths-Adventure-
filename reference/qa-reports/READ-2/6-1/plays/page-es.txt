@@ -1,0 +1,8 @@
+{"stage":"6-1","bot":"kid","setting":"easy","orient":"sideways","wall":165,"end":"shrine","g":115.8,"x":25112,"exitX":25144,"lost":[],"hits":0,"rescues":0,"taps":3,"cardTaps":3,"pageErrors":0,"consoleErrors":0,"err":"","plats":[107,107],"endText":"STAGE CLEARED! Stage 6-1 · The Root Maze Easy NEW MEDALS Not a scratch! TIME 1:55 SCORE 18,500 BEST New! PETALS 59/134 FOES 0 HITS 0 Meeca's trail: Flat Water T"}
+  SAID 3.3s x405: DotThat's a lunch bell. Why is that a lunch bell.Tap here when you've read it. I'll wait!
+  SAID 13.2s x2815: DotCan't see the bottom? Somebody's in it.
+  SAID 19.9s x4028: DotRings first. Then otter. Rings first. I'm learning.
+  SAID 37.3s x7086: DotSlide down to dive. Let go and you float up.Skip tips
+  SAID 41.7s x8403: PokeyOh. I'm good at this.
+  SAID 84.4s x18561: DotI could see the bottom. I can't see the bottom. Out! Out!
+  SAID 113.8s x24780: DotStill nine feet. They're just closer feet now.

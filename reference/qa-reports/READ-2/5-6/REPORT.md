@@ -27,13 +27,15 @@ reached the door. No life lost. ENG-STEPFOOT's earlier read of 5-6 was the model
 
 | | hearts lost, Normal | falls, Normal | seconds going over ground again, child Normal | lives |
 |---|---|---|---|---|
-| 5-5 | none | kid 0 to 1, child 3 to 4 | 15 to 36 | 1 (child, x 21814) |
+| 5-5 | kid 0 to 1, child 3 | kid 0 to 1, child 3 to 4 | 15 to 36 | 1 (child, x 21814) |
 | 5-6 | kid 1 to 2, child 2 to 3 | none | under 1 | 0 |
 | 5-7 | none | none | 9 to 14 | 0 |
 
-- 5-6 against 5-5: a different kind of hard. 5-6 burns him (3 and 5 hearts of 5 in the two Normal page plays; the child came home on one). 5-5 drops
-  him, and is the only one that took a life. For a quick child 5-6 is harder; for a slow one 5-5 is.
-- On Easy 5-6 cost nothing at all, 5-7 nothing, 5-5 still dropped the child 0 to 3 times.
+- (Corrected 10:59 AM: this table first said 5-5 cost no hearts. The bot's own list leaves out the heart a fall costs; these are counted from his hearts
+  frame by frame, tools/hp.ts.)
+- 5-6 against 5-5: a different kind of hard. 5-6 burns him (3 and 5 hearts in the two Normal page plays; the child came home on one). 5-5 drops
+  him, and is the only one that took a life. For a quick child 5-6 is a little harder; for a slow one 5-5 is the hardest of the three.
+- On Easy 5-6 cost nothing at all, 5-7 nothing, 5-5 still dropped the child 0 to 3 times (hearts not recounted on Easy).
 - To make the order 5-5, 5-6, 5-7 it is 5-7 that has to move. I filmed 5-6 and 5-7; 5-5 is numbers only.
 
 ## Weighed, not finds

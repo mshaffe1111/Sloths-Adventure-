@@ -1,0 +1,3 @@
+5-9 child normal 1: shrine 262.7s lost [] harms 0 softFalls 0 [] rescues 0
+5-9 child normal 2: shrine 258.8s lost [] harms 0 softFalls 0 [] rescues 0
+5-9 child normal 3: shrine 266.5s lost [] harms 0 softFalls 0 [] rescues 0

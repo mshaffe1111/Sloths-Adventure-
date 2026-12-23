@@ -1,0 +1,14 @@
+6-1 child normal seed 1: shrine 222s x25370 rescues 0 [] 
+   last scene: no; 
+   again 0.0s softFalls 1 stops 0/0 lives 0 hits 0 tries 63
+   harms: 
+   still>5s: 
+   stuck: 
+   s per 1000px: 0:8 1:18 2:9 3:7 4:11 5:18 6:3 7:4 8:5 9:3 10:6 11:5 12:10 13:10 14:7 15:8 16:9 17:13 18:5 19:6 20:11 21:9 22:8 23:12 24:13 25:4
+6-1 child normal seed 2: shrine 233.8s x25374 rescues 0 [] 
+   last scene: no; 
+   again 0.8s softFalls 3 stops 0/0 lives 0 hits 0 tries 68
+   harms: 
+   still>5s: 
+   stuck: 
+   s per 1000px: 0:6 1:9 2:12 3:17 4:18 5:17 6:3 7:4 8:6 9:5 10:3 11:3 12:11 13:6 14:9 15:8 16:12 17:14 18:11 19:7 20:9 21:9 22:7 23:8 24:13 25:3
