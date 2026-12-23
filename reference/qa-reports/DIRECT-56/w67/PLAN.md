@@ -24,7 +24,7 @@ State: **GO from the lead, 11:58 AM ET, 12-23**, with rulings (below). The first
 | High (bucket) | 22.5 s | **17.0 s** | 17.8 / 20.2, slower! | 32.1 / 21.5 |
 | Cellar (swim) | 16.8 s | **16.3 s**, no gain | 13.3 / 15.2, slower! | 28.2 / 25.8 |
 
-Why: he runs 285 px/s and swims 255, and a bucket climbs at 90 at the most. Water beats only what stands in his way. So a hard way must be SLOW, not only sharp. The climb is cured in the second row (ledges that need a double jump, the
+Why: he runs 285 px/s and swims 150 (**I wrote 255 here at first. Wrong:** `src/game/swim.ts`), and a bucket climbs at 90 at the most. Water beats only what stands in his way. So a hard way must be SLOW, not only sharp. The climb is cured in the second row (ledges that need a double jump, the
 bucket at its fastest). **The cellar is not.** My proposal is Matt's own words, a thorn CRAWL: a low roof of thorns, ducked all the way, about 25 s; filled, he swims over it in 10. I have not laid it.
 
 ## Something new to read (your word of 11:28)
@@ -83,3 +83,31 @@ Eleven test files name 6-7 (w6WheelArt, puzzleGateWall, and nine in gen2). To be
 
 ## After GO
 The three arms first, with the crawl, until each hard way costs about twice its easy way. Stills and the arms' times to you. Then the pool. The crux last, when 1, 3 and 4 above exist.
+
+---
+## The second row as it stands (Wed 12-23, 12:58 PM), and your word of 12:46
+On base 5a02e1901, with three small patches of mine to the bots' tools (`scratch-tools.patch`, not for merging). Row: `plan67-gray-toy-2.ts.txt`. Stills: `row2-sideways.jpg`, `row2-upright.jpg`.
+
+**The cellar, three rooms, all under and up again, never round an end:** 1 on top of a root, a stump in the way, under it and up, twice. 2 let go onto the lower root and back under it the other way. 3 the gap, with a stump on its far side. Then a well with seven steps up to the wheel, over the water's mark, and a hatch home.
+
+**Time from the hub to the wheel, seconds, with the travel and the lifts (CHECKED: 9 readings a cell, touch, two seeds): middle one (quickest)**
+| | grown-up, hard | grown-up, easy | child, hard | child, easy |
+|---|---|---|---|---|
+| cellar | 54 (33) | **46 (31)** | 102 (62) | 47 (39) |
+| high | 20 (15) | 16 (12) | 29 (21) | 18 (11) |
+| reeds | 18 (11) | 10 (9) | 39 (15) | 13 (10) |
+
+**What holds:** reeds and, for the child, the cellar cost about twice the easy way or more. **What does not:** the filled cellar is 46 s for the grown-up, not 10. He swims about 2,300 px, down to the bed and up the well again. The high arm's two ways are nearly the same.
+**The cure I shall lay (not laid, not measured):** a window in the well's wall just under the water's mark, too far from any stair to leap to. Full, he swims straight through it, about 500 px. Dry, it is a hole in the wall far over his head, and he sees it on his way down.
+
+**Who gets home (CHECKED, 48 plays, six orders, grown-up and child, seeds 1 and 2):** 47 reach the door. Cellar first is clean, 8 of 8. The other orders mostly have 1 to 3 lifts. **Bad: high, then cellar, then reeds, on Normal.** The grown-up of seed 1 never got home (20 minutes, 23 lifts), the child of seed 2 took 12 minutes and 42 lifts. That order swims into the cellar, so the window should cure it; until it is played, it is a fault. The way-finder finds a way in all six orders, both settings.
+
+**Rough in the stills:** the cellar is black, and the gray under the roots cannot be seen (04 to 07), so the danger is not there to read. Some stumps have half a pale cap (04, 07). The dark behind the well and the stairs is a square block. "Three wheels. Which one first?" is a stand-in and comes up late. The mill is still the old stand-in.
+
+**Your five, taken over (they overrule what is written above):**
+1. It ends in the first gray light. No sun, no gold, not "morning".
+2. The crux goes ALONG: one bucket, more of the channel. In the cellar never "round the end".
+3. `dotAway: true`. I saw it myself: on a fall Dot's "Run first, then flick up and forward!" came up in the toy.
+4. Journal: "There was a letter at the bottom. Half of it was for me. I read that half."
+5. The name: "The Old Mill".
+From SCOUT-W6's list also: the green feather's find must open without Dot's words while she is away (its row 10; engine or reader, not level data), and 6-2 must not go out without 6-7 (its row 7).
