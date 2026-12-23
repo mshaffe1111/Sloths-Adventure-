@@ -1,7 +1,7 @@
 /**
  * Stills of 6-8 (DIRECT-68) on the real page at phone size, 2x:
  *   node tools/engine/d68shoot.mjs <out dir> <upright|sideways|both> <scenes.json> [port] [easy]
- * A scene: { name, x, up, climb?, keys?, ms?, wait? }: him at x, `up` px over the foot, his road up to there already painted (level68.ts marks.way), then
+ * A scene: { name, x, up, climb?, keys?, ms?, wait? }: him at x, `up` px over the foot, his road up to there already painted (level68.ts marks.way), the gray at `gray`, then after `first` ms
  * `keys` held `ms`; the still after `wait` ms. The clock is held, so a still is of that moment.
  */
 import { spawn } from 'node:child_process';
@@ -49,7 +49,10 @@ async function shoot(shape) {
       const e = window.__engine(), p = e.player;
       Object.assign(p, { x, y: 4770 - up, vx: 0, vy: 0, grounded: !climb, climbing: !!climb, hanging: false, facing: 1, invincibleTimer: 0 }); e.lives = 9; e.hearts = 5;
     }, q);
+    // (`gray`: his last flag is the shelf's, and the gray stands this high, px over the foot)
+    if (q.gray !== undefined) await page.evaluate((up) => { const e = window.__engine(), t = e.pieces.find((k) => k.kind === 'tide').tides[0]; e.checkpoint = { x: 1900, y: 4770 - 3720 }; t.y = 4770 - up; t.best = 4770 - up - 440; }, q.gray);
     await step(300);
+    if (q.first) await step(q.first);
     for (const k of q.keys ?? []) await page.keyboard.down(k);
     if (q.keys) await step(q.ms ?? 500);
     for (const k of q.keys ?? []) await page.keyboard.up(k);

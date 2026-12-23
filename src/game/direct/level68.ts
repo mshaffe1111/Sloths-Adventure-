@@ -190,9 +190,10 @@ export function build68(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
   if (to >= 9) {
     beat('10 it carries him');
     // (he holds the last root: the sun, the gray goes clear from the top down and rises, all in one, up to the top bough; he lets go and it carries him while he steers.
-    //  Too early it is still gray under him: that costs a heart. Late costs nothing)
+    //  Too early it is still gray under him: that costs a heart. Late costs nothing.
+    //  His petals hang where the clear water comes to, over the branch: none of them asks him to let go early)
     say(60, CRUX.last[2] - 124, LINES_68.sun, { on: tideMoves('gray', 0), band: undefined });
-    for (const [x, up] of [[420, 3740], [540, 3790], [680, 3840], [850, 3900], [1020, 3950], [1180, 3975], [1330, 3985], [1470, 3985]] as const) petal(x, up, 0);
+    for (const [x, up] of [[470, 3880], [610, 3910], [750, 3935], [890, 3955], [1030, 3970], [1180, 3980], [1330, 3985], [1470, 3985]] as const) petal(x, up, 0);
     beat('11 the ruins');
     root(1540, 1860, CARRY.high + 8, 'shelf'); flag(1620, CARRY.high + 8);
     climb(1776, CARRY.high + 8, 4190);
