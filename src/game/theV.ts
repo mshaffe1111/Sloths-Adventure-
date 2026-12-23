@@ -109,7 +109,7 @@ export function vFaults(rows: readonly VRow[], water: readonly OpenWaterRow[], p
     if (!w) { bad.push(`${name}: it is not all in one gray water`); return; }
     if (!(r.reach >= REACH_LEAST && r.reach <= REACH_MOST)) bad.push(`${name}: his spear reaches ${r.reach} px over the water: ${REACH_LEAST} to ${REACH_MOST}`);
     for (const q of rows.slice(i + 1)) if (q.x0 < r.x1 && q.x1 > r.x0) bad.push(`${name} is on the V at x ${q.x0}-${q.x1}: there is one of him`);
-    for (const q of rings) { const at = q.at === 'him' ? [q.x0!, q.x1!] : typeof q.at === 'number' ? [q.at, q.at] : [Math.min(...q.at), Math.max(...q.at)]; if (at[0] < r.x1 + 60 && at[1] > r.x0 - 60) bad.push(`${name}: rings at x ${at[0]} too: two warnings on beats of their own on one water`); }
+    for (const q of rings) { const at = typeof q.at === 'string' ? [q.x0!, q.x1!] : typeof q.at === 'number' ? [q.at, q.at] : [Math.min(...q.at), Math.max(...q.at)]; if (at[0] < r.x1 + 60 && at[1] > r.x0 - 60) bad.push(`${name}: rings at x ${at[0]} too: two warnings on beats of their own on one water`); }
     if (r.eat !== undefined && !(r.eat >= 3 && r.eat <= 14)) bad.push(`${name}: he eats for ${r.eat} s: 3 to 14`);
     if (r.cross && !(r.cross[0] >= r.x0 && r.cross[1] <= r.x1 && r.cross[1] - r.cross[0] >= 60)) bad.push(`${name}: cross from x ${r.cross[0]} to ${r.cross[1]}, not 60 px or more of his stretch`);
     const mud = r.mud ?? [];

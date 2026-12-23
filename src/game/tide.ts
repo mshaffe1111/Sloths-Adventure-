@@ -108,6 +108,8 @@ export function topMark(r: TideRow): number {
   if (!ys.length) throw new Error(`tide '${r.id}' never has any water in it`);
   return Math.min(...ys);
 }
+/** and at its lowest: its bed's own depth when it goes dry */
+export const lowMark = (r: TideRow): number => Math.max(...[r.from, ...r.moves.map((m) => m.to)].flatMap((y) => (y === undefined ? [] : [y === 'dry' ? r.bed : y])));
 /** the open water it is laid as */
 export const rowOf = (r: TideRow): OpenWaterRow => ({
   kind: r.gray && !r.moves.some((m) => m.clear !== undefined) ? 'gray' : 'clear', x0: r.x0, x1: r.x1, y: topMark(r), bed: r.bed, fish: r.fish ?? 0,

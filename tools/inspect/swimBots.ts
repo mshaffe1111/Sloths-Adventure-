@@ -18,7 +18,7 @@ import { LIGHT_SKILL } from './lightSkill.ts';
 import { HERD_SKILL } from './herdSkill.ts'; // (ENG-W6HERD)
 import { LIGHT_TOYS } from '../../src/game/direct/waterLightHarness.ts';
 import { RINGS_TOYS } from '../../src/game/direct/ringsHarness.ts'; // (ENG-W6A)
-import { CLAW_CLIMB_TOY, clawClimbLayout, CLAW_ROOT_TOY, clawRootToyLayout } from '../../src/game/direct/clawRootHarness.ts'; // (ENG-W6CLAW)
+import { CLAW_CLIMB_TOY, clawClimbLayout, CLAW_LIANA_TOYS, clawLianaLayout, CLAW_ROOT_TOY, clawRootToyLayout } from '../../src/game/direct/clawRootHarness.ts'; // (ENG-W6CLAW)
 import { CLAW_SKILL } from './clawSkill.ts';
 import { TIDE_TOYS } from '../../src/game/direct/tideHarness.ts'; // [ENG-W6TIDE]
 import { MILL_TOYS } from '../../src/game/direct/millHarness.ts'; // [ENG-W6TIDE]
@@ -41,7 +41,7 @@ if (arg('--order')) TIDE_SKILL.order = arg('--order')!.split(','); // [ENG-W6TID
 if (process.argv.includes('--noroof')) ROOF_SKILL.on = false; // (ENG-W6LEAF)
 if (process.argv.includes('--noherd')) HERD_SKILL.on = false; // (ENG-W6HERD)
 let lines = 0, passes = 0, clean = 0, backs = 0;
-for (const [id, lay] of [...SWIM_TOYS, ...RINGS_TOYS, ...LIGHT_TOYS, ...HERD_TOYS, ...ROOF_TOYS, ...V_TOYS, ...TIDE_TOYS, ...MILL_TOYS, [CLAW_ROOT_TOY, clawRootToyLayout] as const, [CLAW_CLIMB_TOY, clawClimbLayout] as const]) {
+for (const [id, lay] of [...SWIM_TOYS, ...RINGS_TOYS, ...LIGHT_TOYS, ...HERD_TOYS, ...ROOF_TOYS, ...V_TOYS, ...TIDE_TOYS, ...MILL_TOYS, [CLAW_ROOT_TOY, clawRootToyLayout] as const, [CLAW_CLIMB_TOY, clawClimbLayout] as const, ...CLAW_LIANA_TOYS.map((id, i) => [id, (s: 'normal' | 'easy') => clawLianaLayout(s, i ? -1 : 1)] as const)]) {
   if (only && !only.includes(id)) continue;
   DIRECT_LEVELS[id] = { id, layouts: [{ normal: lay('normal'), easy: lay('easy') }] };
   const sum: Record<string, { runs: number; pass: number; clean: number; times: number[] }> = {};
