@@ -23,7 +23,7 @@ In one place, 9-10, I propose something else, as the lead asked. Lines marked *(
 | **9-9** The Drake's Hoard ◇ | the glow | dropping his notes behind a door | a bat who swaps things | **Adventure,** *whole, a picture* | funny. Something large and knitted, under a cloth |
 | **9-10** The Drake | red night | the speech | him | the coal from 9-4 again | see below |
 
-**Who comes back:** Pell, halfway, and in every stitch of 9-8. The puff of the leaf (8-5). The lamp and the oar of nobody in particular. And after 9-10, in the night before the mountain, what Flicker did, which 7-6 hinted at.
+**Who comes back:** Pell, halfway, and in every stitch of 9-8. The puff of the leaf (8-5). And after 9-10, in the night before the mountain, what Flicker did, which 7-6 hinted at.
 
 ## The thread: who is it for?
 World 7 asks "who sat there?", World 8 "who stays awake?" **World 9 asks "who is it for?"** Everybody in it is making something for somebody who doesn't know:
@@ -105,7 +105,7 @@ In the two worlds before nobody ever asked aloud. Here he does, and he asks the 
 
 ## Where it is light, and where it burns
 - **Nothing in this world is out to get him.** The danger is always the place, and he can always see it: it glows.
-- **The laughs:** "Intruder." The sneeze. The floating ocelot. Seven steps for a child who runs out at five. A sock.
+- **The laughs:** "Intruder." The sneeze. The floating ocelot. The jaguar who looks embarrassed. A sock.
 - **The tender places:** the coal that comes back by itself; the gourd passed on; the beak on wrong; "No. Of course not."
 - **A child may be sad twice:** in 9-4, for three seconds, and at the end, when the fire goes out. Both times something kind comes straight after.
 
