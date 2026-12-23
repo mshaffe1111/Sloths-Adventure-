@@ -1,7 +1,7 @@
 # REL-52: the 0.10.20 candidate (4-9 rebuilt, 5-1 to 5-4 repaired)
 
 **STATE (12-23, night):** candidate `4f2bc17107e68a3a81bffe6f2932220d0468a828` on `release-0.10.20`; its full run 51244576384 "completed success", 31 of 31 jobs, 7,549 tests, 0 fail.
-Later commits hold reference/ only. This lane's own list is green, clipcheck (green in CI) being repeated here; floorsee is red on 4-9 at 18 places, ruled the tool's.
+Later commits hold reference/ only. This lane's own list is green to the end; floorsee is red on 4-9 at 18 places, ruled the tool's.
 **Next step:** Matt's "push", then the PR with PR-BODY.md, by the lead, not a draft; "Create a merge commit".
 
 ## On the way to the candidate

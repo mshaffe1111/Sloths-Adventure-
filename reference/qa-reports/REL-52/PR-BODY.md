@@ -72,6 +72,7 @@ read with all the games in one shared browser, which made long frames of its own
 | 55 test files of 4-9, World 5, the flag and the light, on the candidate | 55 green | EXIT 0 |
 | an unlit flag's glow, every world | 11 of 11; red on World 5 without the cure | EXIT 0 |
 | drawcheck 5-1, 5-2, 5-3, 5-4, 4-9, 4-3, 1-1, upright and sideways | PASS each | EXIT 0 |
+| clipcheck again here, with the lock file's packages | "PASS (83 known)" | EXIT 0 |
 | buildcheck | 1-1: p95 126 ms Normal, 93 Easy, budget 150. **Not run on 4-9 and 5-1 to 5-4**: it builds from a proven seed list and hand-made levels have none. A small timer asked the same of them (30 builds a setting, CPU x4): p95 4 to 22 ms, the slowest build 56 ms | PASS |
 | store build, with the lock file's packages | "Store build check passed: dist has no tracking, ads, collector, service worker or outside addresses." | EXIT 0 |
 | test page, with the lock file's packages (built, not published) | 440 files, the most its tool allows | EXIT 0 |
