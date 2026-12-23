@@ -110,7 +110,7 @@ import { STROKE_TOY, STROKE_WORDS, strokeToyLayout } from './direct/strokeHarnes
 import { HERD_TOY, HERD_WORDS, herdToyLayout, NEIGHBOURS_TOY, neighboursToyLayout } from './direct/herdHarness.ts'; // (ENG-W6HERD)
 import { LIGHT_TOY, lightToyLayout, LIGHT_WORDS } from './direct/waterLightHarness.ts'; // (ENG-W6A)
 import { PLANK_TOY, PLANK_WORDS, plankToyLayout } from './direct/plankHarness.ts'; // (ENG-W6BASKET)
-import { CRUX_TOY, cruxToyLayout, LUNCH_TOY, BASKET_WORDS, lunchToyLayout, QUEUE_TOY, queueToyLayout } from './direct/basketHarness.ts'; // (ENG-W6BASKET)
+import { CRUX_TOY, cruxToyLayout, LUNCH_TOY, BASKET_WORDS, lunchToyLayout, QUEUE_TOY, queueToyLayout, TRICKS_TOY, tricksToyLayout } from './direct/basketHarness.ts'; // (ENG-W6BASKET)
 import { SOFT_MUD_TOY, softMudToyLayout, SOFT_MUD_WORDS } from './direct/softMudHarness.ts'; // (ENG-W6MUD)
 import { DOT_PLACE_TOY, dotPlaceToyLayout, DOT_PLACE_WORDS } from './direct/dotPlaceHarness.ts'; // (ENG-W6MUD)
 import { LEAF_WORDS, PULL_TOY, pullToyLayout, ROOF_TOY, roofToyLayout } from './direct/roofLeafHarness.ts'; // (ENG-W6LEAF)
@@ -431,6 +431,7 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   lunch: { id: LUNCH_TOY, layout: lunchToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...BASKET_WORDS.basket }, qa: true },
   queue: { id: QUEUE_TOY, layout: queueToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...BASKET_WORDS.queue }, qa: true },
   crux: { id: CRUX_TOY, layout: cruxToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...BASKET_WORDS.crux }, qa: true },
+  tricks: { id: TRICKS_TOY, layout: tricksToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...BASKET_WORDS.tricks }, qa: true },
   planks: { id: PLANK_TOY, layout: plankToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...PLANK_WORDS }, qa: true },
   // [/ENG-W6BASKET]
   softmud: { id: SOFT_MUD_TOY, layout: softMudToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...SOFT_MUD_WORDS.mud }, qa: true }, // (ENG-W6MUD)

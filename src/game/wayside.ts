@@ -213,7 +213,7 @@ export const WAYSIDE: Record<number, WorldWay> = {
   // 1 The Root Maze · 2 Flat Water · 3 Root to Root · 4 Low Tide · 5 The Spear · 6 Before Noon · 7 Through the Roots · 8 Stilt Climb · 9 Blackwater
   6: {
     stages: {
-      2: dot('start', 'I\'m not afraid of black water. I\'m afraid of what lives in it and has opinions.'),
+      2: dot('start', 'The gray doesn\'t scare me. What lives in it has opinions.'),
       3: dot('half', 'From up here the water looks like a mirror. It looks back, mostly.'),
       5: dot('start', 'I\'m saving a joke for the halfway. A real one. Don\'t let me forget it.'),
       // (Flicker lights the roots from here on: STORY-REVIEW-2026-10-27.md item 6, word for word)

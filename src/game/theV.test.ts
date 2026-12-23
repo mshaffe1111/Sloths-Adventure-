@@ -271,7 +271,7 @@ test('feed him: he goes and eats as long as the row says, burps, and only then p
       let gap = 0;
       while (q.since < 0 && gap < 400) { r.frame({}); gap++; }
       assert.ok(gap / 30 > V.burp + V.first - 0.1, `${s}: ${gap / 30} s from the burp to his next rings`);
-      piece(r).respawn();
+      piece(r).respawn({ player: r.p } as PieceHost);
       assert.equal(q.fruit[0].state, 'hang');
     });
   }
@@ -412,7 +412,7 @@ test("had by the spear a few times, Dot's help is about him: hang still, or watc
         cb.onGuide = (t, ms, down) => { if (!down) said.push(t); was?.(t, ms, down); };
         const q = piece(first).now[how === 'hung' ? 2 : 1];
         for (let n = 0; n < 4; n++) {
-          if (how === 'hung') { put(first, T.hang[0] + 70, 740); until(first, 20, { up: true, jump: true, press: true }, () => !!first.p.hanging); } else put(first, T.road2[0] + 100, LOW);
+          if (how === 'hung') { put(first, T.hang[0] + 70, 740); until(first, 20, { up: true, jump: true, press: true }, () => !!first.p.hanging); } else { put(first, T.road2[0] + 100, LOW); run(first, 12, {}); run(first, 8, { right: true }); } // (a step each time: one who stands still where he was put back is left alone)
           until(first, 400, {}, () => q.phase === 'rings');
           until(first, 120, how === 'hung' ? { right: true } : {}, () => first.p.invincibleTimer > 0);
           run(first, 40, {});
@@ -420,6 +420,44 @@ test("had by the spear a few times, Dot's help is about him: hang still, or watc
         assert.ok(said.includes(want), `${s}, ${how}: she says '${want}', not ${JSON.stringify(said)}`);
         assert.ok(!said.some((t) => /[Jj]ump|flick/.test(t)), `${s}, ${how}: nothing about a jump`);
       }
+    });
+  }
+});
+
+test('had by the spear, Pokey is put back on the last ground it does not reach; and wherever Pokey is put back, standing still costs nothing, half a minute and more; one step, and he is hunted again', () => {
+  for (const s of BOTH) {
+    setDifficulty(s);
+    onToy(() => {
+      const T = vRow(s), wet: Array<readonly [string, number, number]> = [['the wet half', T.half[0] + 60, 0], ['the long road', T.road[0] + 280, 1], ['the short road', T.road2[0] + 130, 1], ['by the marked root', T.on0[0] + 60, 2], ...T.crossRoots.map((q, i) => [`cross ${i}`, (q[0] + q[1]) / 2, 3] as const), ['by the light', T.eOn[0] + 80, 4]];
+      const safe = (r: RealPlay) => (piece(r) as unknown as { safe(x: number, y: number): boolean }).safe(r.p.x, r.p.y), life = (r: RealPlay) => r.p.hp + 100 * lives(r);
+      for (const [name, x, k] of wet) {
+        // (he has stood on the bank before the stretch, then on this root)
+        const bank = [T.a, T.b, T.c, T.d, T.e][k][0] - 60, r = at(bank, 770);
+        run(r, 12, {});
+        assert.ok(r.p.grounded && safe(r), `${s}, ${name}: the bank is out of his reach`);
+        put(r, x, LOW);
+        run(r, 10, {});
+        assert.ok(r.p.grounded && !safe(r), `${s}, ${name}: the root is in it`);
+        const was = life(r);
+        assert.ok(until(r, 400, {}, () => r.p.invincibleTimer > 1) >= 0, `${s}, ${name}: he has him`);
+        run(r, 20, {});
+        const now = life(r), at0 = r.p.x;
+        assert.ok(s === 'easy' ? now === was : now === was - 1, `${s}, ${name}: one heart (Easy: none)`);
+        assert.ok(safe(r), `${s}, ${name}: put back at x ${Math.round(at0)}, in his reach`);
+        run(r, 1000, {});
+        assert.ok(life(r) === now && Math.abs(r.p.x - at0) < 3, `${s}, ${name}: nothing more, standing there`);
+      }
+      // (a fall into the gray off a wet root: back on that root, and left alone there till he steps)
+      const r = at(T.road2[0] + 130, LOW), q = piece(r).now[1];
+      run(r, 10, {});
+      put(r, T.road2[0] - 40, 790);
+      assert.ok(until(r, 60, {}, () => r.p.grounded && r.p.x > T.road2[0]) >= 0, `${s}: back on the root he fell from`);
+      const had = life(r);
+      let pokes = 0;
+      run(r, 1000, {}, () => { if (q.since >= 0) pokes++; });
+      assert.ok(!safe(r) && life(r) === had && pokes === 0, `${s}: 33 s still on a wet root after a fall: ${pokes} frames of a poke`);
+      run(r, 8, { right: true });
+      assert.ok(until(r, 400, {}, () => q.since >= 0) >= 0, `${s}: one step, and he is there again`);
     });
   }
 });

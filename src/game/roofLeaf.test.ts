@@ -438,6 +438,14 @@ test('on his feet is on his feet: standing, and not on a vine, in the air or at 
     assert.ok(see().grounded && !v.onFeet, 'in the water');
   });
 });
+test('only the lights in the picture, or by it, are told to the dark, however many leaves stand open: it draws six fireflies in each', () => {
+  toy(PULL_TOY, 'normal', (t) => {
+    const { e, q } = t, told = (x: number) => { const out: Array<{ x: number; r: number }> = []; q.veil({ ...e.pieceHost, view: { x, y: 200, w: 438, h: 948, zoom: 0.89 } } as unknown as PieceHost, out as never); return out; };
+    q.now.forEach((s) => { s.k = 1; s.touched = true; });
+    for (const L of q.leaves) { const at = L.light.x - 219, on = told(at); assert.ok(on.some((l) => Math.abs(l.x - L.light.x) < 2), 'its own light'); assert.ok(on.every((l) => l.x + l.r > at - 700 && l.x - l.r < at + 438 + 700)); assert.ok(on.length <= 13, `${on.length} at the most`); }
+    assert.equal(told(9e5).length, 0);
+  });
+});
 test('noon lies on the ground too, warm, and only on the ground: under his feet, never on open water, and not before noon', () => {
   withCanvas(() => toy(PULL_TOY, 'normal', (t) => {
     const { r, e, q } = t, L = q.leaves[4], look = () => { const into: Drawn[] = [], view = { x: L.vine.x - 700, y: L.vine.top - 100, w: 1500, h: 900, zoom: 1 }; q.draw(pencil(into), 'back', { ...e.pieceHost, player: r.p, view, platforms: r.platforms } as unknown as PieceHost); return into.filter((c) => c.of === pic('earth')); };
