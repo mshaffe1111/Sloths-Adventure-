@@ -57,17 +57,17 @@ Five new hand-made stages. They take the place of the old 5-5 to 5-9, which are 
 - **One red, artUse case 1:** eight pictures in World 5's sheet that no level draws (cakeTier, cocoonHanging, cocoonHangingTorn, cupcake, wrappedArmchair2, wrappedChair, wrappedChair2, wrappedCup). They are left
   from the old stages; a player never sees them. [FILL: Matt's word, and what was done]
 
-**Speed.** 5-6 [FILL: and 5-7, held until REL-51 has seen its evening light on during the timed walk] draws faster than the level it replaces; 5-5 upright is heavier than the old one, about the same as 4-3.
+**Speed.** 5-6 and 5-7 draw faster than the levels they replace; 5-5 upright is heavier than the old one, about the same as 4-3.
 (The lead's line.) REL-51 walked each level whole on `d9f4d8650`, in turns with 4-3 and with the old level. The machine has no graphics chip, so only the ratios count. Middle frame / slowest twentieth; our
-bar is 1.2 of 4-3.
+bar is 1.2 of 4-3, and all five levels are inside it both ways up.
 
 | | upright, of 4-3 | upright, of the old level | sideways, of 4-3 | sideways, of the old level |
 |---|---|---|---|---|
 | 5-5 | 1.04 / 1.08 | 1.17 / 1.53 | 1.00 / 1.02 | 1.05 / 1.18 |
 | 5-6 | 0.91 / 0.90 | 0.81 / 0.92 | 1.03 / 0.99 | 0.90 / 0.95 |
-| 5-7 | [FILL: held] | [FILL: held] | [FILL: held] | [FILL: held] |
-| 5-8 | [FILL] | [FILL] | [FILL] | [FILL] |
-| 5-9 | [FILL] | [FILL] | 1.02 / 1.09 | [FILL] |
+| 5-7 | 0.70 / 0.83 | 0.73 / 0.96 | 0.59 / 0.61 | 0.58 / 0.65 |
+| 5-8 | 1.10 / 1.01 | not read | 1.19 / 1.09 | not read |
+| 5-9 | 1.06 / 1.06 | not read | 1.02 / 1.09 | not read |
 
 5-4, read before on `f4dd3a127`: upright 1.05 / 1.01 of 4-3 (it was 1.36 / 1.24), sideways 0.99 / 0.98.
 
