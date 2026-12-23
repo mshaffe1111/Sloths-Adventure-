@@ -20,7 +20,7 @@ import { MUD_TOY, SWIM_ROW, SWIM_TOY, SWIM_TOYS, twoRow, TWO_WATERS_TOY } from '
 import { aboveGray, GRAY_ANKLE, GRAY_HOLD, GRAY_UNDER, graySwum, MUD, mudStart, mudStep, OPEN_FEEL, poolOf, swimView, type OpenWaterRow } from './openWater.ts';
 import { SWIM, swimStep, type CalmPool, type SwimState } from './swim.ts';
 import { validateStage } from './levelCheck.ts';
-import { paintWater, shore, topRuns, WATER_FRAMES, type WaterFrame } from './openWaterArt.ts';
+import { drawClearSteps, paintWater, shore, topRuns, WATER_FRAMES, type WaterFrame } from './openWaterArt.ts';
 import { setDifficulty } from './difficulty.ts';
 import { FORGIVE, PHYS } from './physics.ts';
 import { LedgeMemory } from './fallPrice.ts';
@@ -486,4 +486,11 @@ test('a tree that stands in the water is no bed, however tall: the floor under i
   const stump = (more: Partial<Platform>) => bedsOf(pool, [floor, P(2, 890, 4900, 80, 210, more)]).map((b) => [b.w0, b.w1, b.y]);
   assert.deepEqual(stump({ art: 'claw' }), [[0, 2300, 5110]]);
   assert.ok(stump({}).length > 1, 'a rock of the same size has its own sand');
+});
+
+test('the veil goes on in under a bank\'s lip inside a water, from the higher floor down to the lower, and nowhere else (6-4, READ-2: dark boxes with ruled sides)', () => {
+  const at: number[][] = [], ctx = { fillStyle: '', fillRect: (...q: number[]) => { at.push(q); } } as unknown as CanvasRenderingContext2D;
+  const bed = (w0: number, w1: number, y: number) => ({ x0: w0, x1: w1, w0, w1, y }), v = { x0: 0, x1: 2000, y0: 600, y1: 1200 };
+  drawClearSteps(ctx, { kind: 'clear', x0: 0, x1: 2000, y: 700, bed: 1100 }, [bed(0, 500, 800), bed(500, 900, 1100), bed(900, 1400, 850), bed(1400, 2000, 840)], v);
+  assert.deepEqual(at, [[430, 808, 70, 300], [900, 858, 70, 250]]);
 });

@@ -880,6 +880,19 @@ export function drawClearEnds(ctx: CanvasRenderingContext2D, r: OpenWaterRow, be
   }
 }
 
+/** behind the ground: where one floor of a water stands over the next, its bank's face leans back under its lip, and the veil over him, laid floor by floor, ends at the lip: the water
+ *  under it stood there darker, a box with ruled sides (6-4 with the sea in, over the dry puddles; READ-2). The same veil on in under the lip */
+export function drawClearSteps(ctx: CanvasRenderingContext2D, r: OpenWaterRow, beds: readonly Bed[], v: WaterView) {
+  ctx.fillStyle = veilNow();
+  const m = ctx.getTransform?.(), k = m?.a || 0, px = (x: number) => (k ? (Math.round(x * k + m.e) - m.e) / k : x);
+  for (let i = 0; i + 1 < beds.length; i++) {
+    const p = beds[i], q = beds[i + 1];
+    if (Math.abs(p.w1 - q.w0) > 1 || Math.abs(p.y - q.y) < 40 || p.top !== undefined || q.top !== undefined) continue;
+    const at = p.w1, high = Math.max(Math.min(p.y, q.y) + 8, r.y + 4, v.y0), low = Math.min(Math.max(p.y, q.y) + 8, v.y1), a = Math.max(v.x0, p.y < q.y ? Math.max(at - UNDER_BANK, p.w0) : at), b = Math.min(v.x1, p.y < q.y ? at : Math.min(at + UNDER_BANK, q.w1));
+    if (px(b) > px(a) && low > high) ctx.fillRect(px(a), high, px(b) - px(a), low - high);
+  }
+}
+
 /** over everything in it: gray water, or the gray part of a muddied one, from a to b */
 export function drawGray(ctx: CanvasRenderingContext2D, r: OpenWaterRow, v: WaterView, x0 = r.x0, x1 = r.x1, h = r.bed + 20 - r.y) {
   tile(ctx, 'grayBody', Math.max(v.x0, r.x0, x0), Math.min(v.x1, r.x1, x1), r.y, h);
