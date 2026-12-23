@@ -1,0 +1,42 @@
+WORLD 7, PIECE 1, THE TOY: THREE FACE STONES AND ONE BREATH. Engine line, Opus 5.6 high, tag engine. Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Branch and base: the lead fills in.
+Drafted by SCOUT-W7, 12-23. A toy, gray and code-drawn: no paint, no level, in no world's list. The question it answers: does a child start using the wait, with no words?
+READ: reference/design/v2/w7-scout.md on t-w7-scout, the top of the page and 7-1 only.
+
+THE RULE. Plain stone never moves. A stone with a face hears him. It just answers late.
+THE BREATH is one length for the whole world. Every distance below hangs on it, so it is one number in one place, and the toy can change it without a rebuild.
+  Try on NORMAL 1.0, 1.5, 2.0 s (start at 1.5). Try on EASY 1.5, 2.0, 2.5 s (start at 2.0). Easy is never shorter than Normal.
+  Why 1.5: at a run (285 px a second) he covers about 430 px in it. Upright he sees about 300 px ahead standing still. So he can reach anything he can see, with a little to spare.
+
+WHAT THE EYES DO (he asks by treading on it)
+  1. HEARD: open fully on the next drawn frame, with a low stone note. No fade in. Late eyes look like a missed tap, and then the game looks broken.
+     The stone that will move has a face too, and its eyes open on the same frame. That is how he knows WHERE.
+  2. THE BREATH: eyes wide, brow and cheeks swell a little, and a light runs along a carved groove from the stone he trod on to the stone that will move. It arrives as the breath ends.
+  3. IT MOVES: the eyes narrow with the effort; dust. 4. DONE: it rests at the top 2 s, comes back, eyes shut. He may ask again, for ever. Nothing is used up.
+  Trodden on again while it thinks: one blink. The breath does NOT start over.
+  A shut eye is a line; an open eye is a round hole with light in it: told apart by shape, in gray, with the sound off.
+
+THE THREE STONES, left to right, plain floor under all of it, no fall, no words, no card. Lifts 120 wide, 120 px a second. px from the face he treads on; my sums, not flown: fly them.
+  1. UNDER HIS FEET. The slab he stands on has the face. A breath, and it lifts him 230 px to a ledge (his double jump is 184, so it is needed). The only empty breath in the toy: he is learning that there is one.
+  2. HERE, AND THERE. Face on the floor; the lift's middle 300 px on, three small stones between to hop. He gets there in about 1.2 s. If he stays to watch, it goes without him, and comes back.
+  3. TWO FACES, ONE TRIP. Face A at 0; face B at 150, up on a 60 px block, so treading on it is a choice; lift 1 at 300 (A's), up 230; lift 2 just past it (B's), up 460, behind a wall he cannot jump, so he steps on to it from lift 1.
+     Asked in one run, lift 2 comes up past lift 1's top about 0.6 s after he gets there: he steps across. Both lifts take the same breath, so this holds at every length we try. Forgot B? He can always get down and ask.
+
+HOW HE SEES IT UPRIGHT (440 px of world across the screen, cameraFollow.ts PORTRAIT_VIEW_W; on a 390 phone 1 px of world is 0.89 of a screen px)
+  The face is on the FRONT of the stone, below his feet, never on top where he stands on it. At least 60 px tall, each open eye at least 16 wide.
+  Asking stone and near edge of the answering lift in one view while he stands on the ask: that is why the lift is at 300 and no further. Nothing important where the thumb rests. The groove never runs behind him.
+  Sideways shows 540 px of height: in step 3 lift 2 must be seen coming before he has to step. If it is not, say so; do not move the camera for it.
+
+HAVE, read first: puzzleKit.ts plate, lift, Wire; puzzlePlay.ts (a wired lift climbs at KIT.windSpeed, 70, not 120: line 1458; liftOver: a lift never comes down on him: keep it).
+NEW: the face (a plate whose output comes a breath late, holds, then lets go), its eyes, the groove. A level will write one row: this face, that answer. Nothing in it knows World 7.
+
+WHAT WOULD PROVE THE RULE WRONG (agreed before anyone plays; the numbers are my judgment)
+  Who plays: the lead first, then Matt; a child if Matt has one to hand. Three plays each at least, told nothing, sound off once. Bots can prove it fair. They cannot prove it is understood, so no bot counts here.
+  a. HE THINKS IT IS BROKEN: he treads again, taps, or walks off during the breath on stone 2, in more than 1 play in 3. Cure the eyes once. If it still happens, the rule is wrong.
+  b. HE JUST STANDS THERE: at stone 3 he spends more than half the breath standing still, in most plays, second play onward. Then the wait is a dull wait, and the rule is wrong. This is the one that matters.
+  c. HE LOOKS IN THE WRONG PLACE: asked "which stone will move?" during the breath, he cannot point to it, upright.
+  d. NO LENGTH IS RIGHT: the breath long enough to use is already long enough to bore. Say it plainly; rule 2 or 3 on the scout page is next.
+  RIGHT looks like this: by stone 3 he is moving before the light arrives, and he says some form of "it's just slow".
+
+PROOF: the toy plays to its end at all six lengths, both shapes, with the shared hand (sure, ordinary, child); planted faults go red (eyes one breath late; a second tread restarts the breath; a lift comes down on him; an ask with its answer
+out of view upright); a log per play of when he asked, when he moved, how much of each breath he stood still; stills of heard, breath and moving in both shapes, looked at by you; the lock (no live stage moves); tsc; generality.
+REPORT: reference/qa-reports/ENG-W7FACE/REPORT.md, worst first, CHECKED or REPORTED. CLOCK: stone 1 playable in 45 minutes, sent to the lead before 2 and 3 are built; all three in two hours. Every commit [skip ci].
