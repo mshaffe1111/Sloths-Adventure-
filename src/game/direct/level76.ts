@@ -67,6 +67,7 @@ export function level76Layout(s: Setting): DirectLayout {
       floors: [rock(x, a, y), rock(c, end, y), rock(k1, k1 + O.b, y - O.up, O.up)],
       beams: [{ x0: a - 26, x1: a, y: y - 760, thick: 760 - O.room }, { x0: a, x1: k0, y: y - O.room - 24, thick: 24 }],
       cracks: Array.from({ length: O.n }, (_, k) => ({ x0: a + O.gap + k * (O.tile + O.gap), x1: a + (k + 1) * (O.gap + O.tile), y, lands: NaN })),
+      petals: Array.from({ length: O.n }, (_, k) => ({ x: a + O.gap + k * (O.tile + O.gap) + O.tile / 2, floor: y, n: 1 })),
       ceilings: [{ x: k0, y: y - O.up, stones: O.stones, petals: [0] }],
     });
     marks.once = { a, c, k0, k1 }; }
@@ -75,6 +76,7 @@ export function level76Layout(s: Setting): DirectLayout {
     beat('5 the rest, in the light', end, {
       floors: [rock(x, end, y), rock(a, t, y - R.up / 2, R.up / 2)],
       cracks: Array.from({ length: R.n }, (_, k) => ({ x0: t + k * R.tile + 2, x1: t + (k + 1) * R.tile - 2, y: up, lands: y })),
+      petals: Array.from({ length: R.n }, (_, k) => ({ x: t + (k + 0.5) * R.tile, floor: up, n: 1 })),
     }); }
 
   dig('6 the deep dig, hall 3, save, then up', 'dig-deep', 2);
