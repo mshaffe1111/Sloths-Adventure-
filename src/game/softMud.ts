@@ -65,6 +65,26 @@ export function mudDug<S extends { platforms: Platform[]; softMud?: readonly Dig
   return stage.softMud?.length ? { ...stage, platforms: stage.platforms.filter((p) => !p.mud), softMud: undefined } : stage;
 }
 
+/** the stage with these heaps dug and the others whole, for a way laid in legs (tools/inspect/tideWay.ts): on foot he may dig any he comes to, but once the
+ *  water is in he swims only through what he has dug */
+export function mudLeft<S extends { platforms: Platform[]; softMud?: readonly Dig[] }>(stage: S, dug: ReadonlySet<string>): S {
+  if (!stage.softMud?.length) return stage;
+  const gone = new Set(stage.softMud.filter((d) => dug.has(d.id)).map((d) => d.plat));
+  return { ...stage, platforms: stage.platforms.filter((p) => !gone.has(p.id)) };
+}
+/** the heaps a way (his feet, in order) goes through: these he digs as he goes */
+export function mudOnWay(rows: readonly DigRow[], pts: ReadonlyArray<{ x: number; y: number }>): string[] {
+  return rows.filter((r) => pts.some((b, i) => {
+    const a = pts[Math.max(0, i - 1)], lo = Math.min(a.x, b.x), hi = Math.max(a.x, b.x), y0 = Math.min(a.y, b.y), y1 = Math.max(a.y, b.y);
+    if (r.kind === 'plug') return hi > r.x0 && lo < r.x1 && y0 <= r.top + 6 && y1 >= r.floor - 6;
+    // (his height as he passes its middle: over it he hopped)
+    const m = (r.x0 + r.x1) / 2;
+    if (!(lo <= m && hi >= m)) return false;
+    const y = hi === lo ? b.y : a.y + ((b.y - a.y) * (m - a.x)) / (b.x - a.x);
+    return y > r.top + 8 && y <= r.floor + 6;
+  })).map((r) => r.id);
+}
+
 export interface MudWorld {
   platforms: readonly Platform[];
   /** where he can come back to: the start, the flags; and the way out */

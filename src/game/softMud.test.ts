@@ -17,7 +17,7 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 import { layDirect, type DirectLayout } from './direct/lay.ts';
 import { threadFixtureConfig, threadFixtureFor, threadFixtureLevel } from './threadFixtureStage.ts';
 import { SOFT_MUD_ROW, SOFT_MUD_TOY, softMudToyLayout } from './direct/softMudHarness.ts';
-import { DIG, mudFound, mudOpen, MOUND_UNDER, WALL_OVER, type DigRow } from './softMud.ts';
+import { DIG, mudDug, mudLeft, mudOnWay, mudFound, mudOpen, MOUND_UNDER, WALL_OVER, type DigRow } from './softMud.ts';
 import { validateStage } from './levelCheck.ts';
 import { setDifficulty } from './difficulty.ts';
 import { CRAB, type MudNow, type MudPiece } from './pieces/mudPiece.ts';
@@ -218,6 +218,18 @@ test('a bad row is refused as the level is laid, in words', () => {
 
 test('the level check has nothing against the toy, on either setting', () => {
   for (const s of BOTH) { setDifficulty(s); assert.deepEqual(validateStage(layDirect(threadFixtureLevel(SOFT_MUD_TOY), softMudToyLayout(s), s)).errors, [], s); }
+});
+
+test('a way laid in legs: on foot he digs what he comes to; in the water he goes only through what he has dug', () => {
+  const rows: DigRow[] = [{ id: 'wall', kind: 'wall', x0: 100, x1: 200, top: 600, floor: 770 }, { id: 'heap', kind: 'mound', x0: 400, x1: 500, top: 690, floor: 770 }, { id: 'plug', kind: 'plug', x0: 700, x1: 800, top: 770, floor: 840 }];
+  assert.deepEqual(mudOnWay(rows, [{ x: 0, y: 770 }, { x: 300, y: 770 }]), ['wall']);
+  assert.deepEqual(mudOnWay(rows, [{ x: 300, y: 770 }, { x: 390, y: 680 }, { x: 510, y: 680 }, { x: 900, y: 770 }]), [], 'over the heap, and over the plug: neither dug');
+  assert.deepEqual(mudOnWay(rows, [{ x: 750, y: 770 }, { x: 750, y: 1100 }]), ['plug']);
+  onToy(() => {
+    const st = layDirect(threadFixtureLevel(SOFT_MUD_TOY), softMudToyLayout('normal'), 'normal'), n = st.platforms.filter((p) => p.mud).length;
+    assert.equal(mudLeft(st, new Set(['first', 'floor'])).platforms.filter((p) => p.mud).length, n - 2);
+    assert.equal(mudDug(st).platforms.filter((p) => p.mud).length, 0);
+  });
 });
 
 test('the bots reach the door by touch; with the skill for mud off, none does', () => {
