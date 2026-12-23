@@ -1,7 +1,7 @@
 """7-7 with EDGES (DIRECT-54, 12-23): rooms as pictures, and a solver. He LEANS: the stone rolls while he pushes and stops where he lets go. Sums, not the game.
 One cell is 80 x 80 px. '#' stone floor or wall, '.' air, 'L' the little one, 'S' a big one, '*' the hollow (the cell the little one must lie in). Outside the picture: walls.
  - he pushes from the cell behind a stone, if he can stand there (floor or a stone under it, head room over it). He can't pull.
- - over an edge it falls, rolls one cell on if there is room, and that row ends. It never comes up again.
+ - over an edge it drops square, close by the ledge it left, and that row ends (ENG-W6HERD's stone). It never comes up again.
  - a stone in a hole its own size lies flush and is a floor. A stone with one on its back can't be pushed. Stones don't push each other.
  - the hollow holds the little one. Pokey himself gets everywhere (a vine on every ledge): only a stone can be in a wrong place."""
 from collections import deque
@@ -30,9 +30,6 @@ class Room:
                 while not F(cx + d, cy):
                     cx += d; n += 1; fell = 0
                     while not F(cx, cy - 1): cy -= 1; fell += 1
-                    if fell and not (k == 'L' and (cx, cy) == s.go) and not F(cx + d, cy):
-                        cx += d; n += 1
-                        while not F(cx, cy - 1): cy -= 1; fell += 1
                     t = tuple(sorted(st[:i] + ((k, cx, cy),) + st[i + 1:])); home = k == 'L' and (cx, cy) == s.go
                     out.append(((k, x, y, d, cx, cy, fell, n), t))
                     if fell or home: break

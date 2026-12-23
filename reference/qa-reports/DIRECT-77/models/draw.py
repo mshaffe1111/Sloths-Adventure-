@@ -5,14 +5,14 @@ from lev import LEVEL, traps
 F=lambda s,b=0:ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans%s.ttf'%('-Bold' if b else ''),s)
 C=52;GX=60;BG='#ece5d8';ST='#8b8375';TOP='#d3ccbb';INK='#3a2f28';RED='#b03322'
 WORDS={'1 TWO EDGES':('One stone, two edges. Down there he can be pushed, but he never comes','up again. Right: he lies against the wall, and nobody gets behind him.'),
-'2 A FLOOR':('The hole swallows him. So the big one first: he is a floor.','What a child tries: the little one first, he is so near the edge.'),
-'3 ON HIS BACK':('THE TURN. 1 and 2: the big one into the corner. Now Pokey can stand on his','back, and push the little one back under the ledge he came from.'),
+'2 A FLOOR':('The hole swallows him. So the big one first: he is a floor.','What a child tries: the little one first, he goes straight into the hole.'),
+'3 ON HIS BACK':('THE TURN. 1 and 2: the big one into the corner hole. Now POKEY has something','to stand on, and pushes the little one back under the ledge he came from.'),
 '4 HE GOES ALONE':('Three floors, no help. Two edges on each floor, and one of them is right.','What a child tries: the short way, right, straight to the bottom.'),
 '5 THE OTHER WAY':('Two holes. The near one first; the second big one goes off the OTHER edge','and all the way back, over the first one\'s back. The little one last.'),
 '6 THE WHOLE ROAD':('THE HARD ONE. Each big one goes the road before him. The far hole is','filled by the one from the top. He comes last, floor by floor.')}
 rows=[LEVEL[:3],LEVEL[3:6]];Y=110;hs=[max(r.h for r in R)*C for R in rows]
 W=GX+3*(8*C+GX);H=Y+sum(hs)+2*130+20
-im=Image.new('RGB',(W,H),BG);d=ImageDraw.Draw(im);d.text((GX,24),'7-7 HEAVY SLEEPER, with edges: he leans, and nothing comes up again',font=F(27,1),fill=INK)
+im=Image.new('RGB',(W,H),BG);d=ImageDraw.Draw(im);d.text((GX,24),'7-7 HEAVY SLEEPER, with edges: he leans, and nothing ever comes up again',font=F(27,1),fill=INK)
 d.text((GX,62),'Drawn from the rooms the solver plays. Orange: the little one. Brown: the big ones. Gold: the hollow. Red: the right rows, in order. One cell is 80 px, a room 640.',font=F(14),fill='#6d6156')
 def stone(x,y,k,ghost=0):
     a,b=x+4,y+4
