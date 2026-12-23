@@ -73,11 +73,14 @@ function herdStep(b: Bot, w: NeighboursPiece, h: HerdRun, d: number): Step {
   if (last) return h.h.row.breath !== undefined ? still(p, here.x, 24) : h.s < h.by - 24 ? atLip(p, here, d) : null;
   return nextStep(p, here, l[cur + 1], d, b);
 }
+interface Floor { x: number; w: number }
+/** all of it that is a floor: a caiman that never yawns, its shut nose too */
+const floorOf = (q: Neighbour): Floor => { const h = q.row.who === 'caiman' && !q.row.yawns ? WHO.caiman.head! : 0; return { x: q.b.x + (q.b.face * h) / 2, w: q.b.w + h }; };
 /** on `here`, the next to hop to is `next`: is it there */
-function nextStep(p: PlayerState, here: Back, next: Back, d: number, b: Bot): Step {
-  const gap = (next.x - here.x) * d - (next.w + here.w) / 2, there = next.phase === 'up' && gap < FAR + 30 && leftOf(next) > 1.2;
+function nextStep(p: PlayerState, here: Back, next: Back, d: number, b: Bot, floors: { here: Floor; next: Floor } = { here, next }): Step {
+  const gap = (floors.next.x - floors.here.x) * d - (floors.next.w + floors.here.w) / 2, there = next.phase === 'up' && gap < FAR + 30 && leftOf(next) > 1.2;
   if (there || shiverOf(here, b.e.easy) > Math.min(0.5, b.who.stopReact)) return null;
-  return atLip(p, here, d);
+  return atLip(p, floors.here, d);
 }
 
 /**
@@ -131,15 +134,17 @@ export function herdBotStep(bot: unknown): Step {
     // under him it is about to yawn, on the way he goes: he lets it
     if (here.row.yawns && faceOf(here.row) === d && here.gapeT > seen && here.gape < 0.97) return atLip(p, here.b, d);
     const next = ahead(w, p.x, d, here);
-    const gap = next ? (next.b.x - here.b.x) * d - (next.b.w + here.b.w) / 2 : Infinity;
+    const hf = floorOf(here), nf = next && floorOf(next), gap = nf ? (nf.x - hf.x) * d - (nf.w + hf.w) / 2 : Infinity;
     if (next?.row.who === 'heron' && gap < 200) return next.lift > 0.15 || Math.abs(p.vx) > 330 ? atLip(p, here.b, d) : hopTo(b, p, here.b.x + (d * here.b.w) / 2, d, { x: next.b.x, near: 12 });
-    if (next && gap < 330) return mouthStep(p, here.b, next, d, seen) ?? nextStep(p, here.b, next.b, d, b);
+    if (next && gap < 330) return mouthStep(p, here.b, next, d, seen) ?? nextStep(p, here.b, next.b, d, b, { here: floorOf(here), next: floorOf(next) });
     return null;
   }
   // on a bank: who is next, and is it there
   const floor = b.sim.platforms.find((q) => q.id === b.e.standingOnId), next = ahead(w, p.x, d);
   if (!floor || !next) return null;
-  const lip = d > 0 ? floor.x + floor.width : floor.x, gap = (next.b.x - lip) * d - next.b.w / 2, me = { x: lip - (d * Math.min(300, floor.width)) / 2, w: Math.min(300, floor.width) };
+  const lip = d > 0 ? floor.x + floor.width : floor.x, nf = floorOf(next), gap = (nf.x - lip) * d - nf.w / 2, me = { x: lip - (d * Math.min(300, floor.width)) / 2, w: Math.min(300, floor.width) };
+  // (a bank made of steps: the next step begins where this one ends, and that is no lip to wait at; DIRECT-63's find)
+  if (b.sim.platforms.some((q) => q !== floor && q.type === 'solid' && !q.broken && !q.bed && q.art !== 'kit' && q.x < lip + d * 24 && q.x + q.width > lip + d * 24 && q.y < floor.y + 200)) return null;
   if (gap < 0 || gap > 300 || (lip - p.x) * d > 120) return null;
   return mouthStep(p, me, next, d, seen) ?? (next.b.phase !== 'up' || gap > FAR + 30 ? atLip(p, me, d) : null);
 }

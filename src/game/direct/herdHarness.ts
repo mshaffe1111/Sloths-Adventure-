@@ -90,7 +90,7 @@ export const herdRow = (setting: Setting) => {
   // the arch, learned over clear water: one carries him to it, another comes for him
   const learn: HerdRow = { x: l0, lines: [{ backs: ['manatee'], by: 330 }, { backs: ['manatee', 'turtle'], by: 240 }] }, lp = herdPlan(learn, easy);
   const h0 = lp.x1 + 520;
-  const herd: HerdRow = { x: h0, lines: [{ backs: ['manatee', 'manatee', 'turtle', 'manatee'], by: 260 }, { backs: ['manatee', 'calf', 'manatee'], by: 300 }], breath: 312, goodbye: ['manatee', 'turtle', 'manatee', 'turtle', 'manatee', 'calf'] };
+  const herd: HerdRow = { x: h0, lines: [{ backs: ['manatee', 'manatee', 'turtle', 'manatee'], by: 260 }, { backs: ['manatee', 'calf', 'manatee'], by: 300 }], breath: 312, calf: 3, goodbye: ['manatee', 'turtle', 'manatee', 'turtle', 'manatee', 'calf'] };
   const plan = herdPlan(herd, easy);
   return { a0, a1, ride, l0, learn, lp, h0, herd, plan, width: plan.x1 + 1700 };
 };

@@ -112,8 +112,8 @@ export class HerdRun {
   private readonly ropes: Rope[];
   constructor(readonly h: LaidHerd, platforms: readonly Platform[], ropes: readonly Rope[], private readonly easy: boolean) {
     this.ropes = h.arches.map((id) => { const r = ropes.find((q) => q.id === id); if (!r) throw new Error(`herd: no arch ${id}`); return r; });
-    const hold = holdOf(h.row.hold ?? HERD.hold, easy), end = h.plan.lines.length - 1, of = (id: number) => { const q = platforms.find((p) => p.id === id); if (!q) throw new Error(`herd: no floor ${id}`); return q; };
-    const make = (who: Who, x: number, id: number) => ({ b: newBack(who, x, h.y, { hold, under: true }), plat: of(id) });
+    const hold = holdOf(h.row.hold ?? HERD.hold, easy), small = holdOf(h.row.calf ?? h.row.hold ?? HERD.hold, easy), end = h.plan.lines.length - 1, of = (id: number) => { const q = platforms.find((p) => p.id === id); if (!q) throw new Error(`herd: no floor ${id}`); return q; };
+    const make = (who: Who, x: number, id: number) => ({ b: newBack(who, x, h.y, { hold: who === 'calf' ? small : hold, under: true }), plat: of(id) });
     const row = (whos: readonly Who[], xs: readonly number[], ids: readonly number[]) => { const all = whos.map((w, i) => make(w, xs[i], ids[i])); return { b: all.map((q) => q.b), plat: all.map((q) => q.plat) }; };
     this.lines = h.plan.lines.map((l, k) => row(l.who, l.at, h.backs[k]));
     if (h.row.breath !== undefined) this.breather.hold = Infinity;
@@ -305,6 +305,11 @@ export class NeighboursPiece implements StagePiece {
   call(id: string, to: { x: number; pose: Pose } | null): void { const q = this.named(id); if (q) q.called = to ? { ...to, there: false } : undefined; }
   /** is it there yet */
   there(id: string): boolean { return !!this.named(id)?.called?.there; }
+
+  /** where the one called `id` is now, and whether he stands on her: for a piece that has business with her (nobody pokes her while she carries him) */
+  where(id: string): { x: number; carries: boolean } | null { const q = this.named(id); return q ? { x: q.b.x, carries: q.b.on } : null; }
+  /** the middle of the water between the last two backs of herd `k` as they stroll, while both are up; else null: for a piece that comes up there */
+  gapAt(k = 0): number | null { const l = this.herds[k]?.lines, b = l?.[l.length - 1].b, a = b?.[b.length - 2], z = b?.[b.length - 1]; return a && z && a.phase === 'up' && z.phase === 'up' && this.herds[k].line === l.length - 1 ? (a.x + a.w / 2 + z.x - z.w / 2) / 2 : null; }
 
   // ───────────── running
   step(dt: number, host: PieceHost): void {

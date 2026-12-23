@@ -15,7 +15,7 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 import { layDirect, type DirectLayout } from './direct/lay.ts';
 import { threadFixtureConfig, threadFixtureFor, threadFixtureLevel } from './threadFixtureStage.ts';
 import { HERD_TOY, herdRow, herdToyLayout, NEIGHBOURS_TOY, neighboursRow, neighboursToyLayout } from './direct/herdHarness.ts';
-import { ARCH_UP, archSpare, BREATH, breathAt, BREATHES, COMING, onto as onto_, HERD, HERD_NEAR, HERD_OVER, HERD_RUNS, HERON, herdPlan, HOLD, newBack, shiverOf, TWO_BACKS, WAIT_MOST, warnOf, WHO, YAWN, YAWNED, type HerdRow, type NeighbourRow, type Who } from './neighbours.ts';
+import { ARCH_UP, archSpare, BREATH, breathAt, BREATHES, COMING, onto as onto_, HERD, HERD_NEAR, HERD_OVER, HERD_RUNS, HERON, herdPlan, HOLD, newBack, NO_JUMP, shiverOf, TWO_BACKS, WAIT_MOST, warnOf, WHO, YAWN, YAWNED, type HerdRow, type NeighbourRow, type Who } from './neighbours.ts';
 import { drawArch, drawBreath, drawNeighbour, neighbourWaterline, type NeighbourLook } from './neighboursArt.ts';
 import { NEIGHBOUR_FRAMES } from './neighboursAtlasData.ts';
 import type { HerdRun, Neighbour, NeighboursPiece } from './pieces/neighboursPiece.ts';
@@ -318,6 +318,30 @@ test('the great breath: slowly in before it comes, then it lifts his open leaf o
   }); }
 });
 
+test('no two jumps from her back reach a bank she should lift him to, whenever the second is pressed: flown, at the lowest bank a row may have', () => {
+  for (const s of BOTH) {
+    setDifficulty(s);
+    const g = s === 'easy' ? 58 : 70, W = WHO.manatee.w, x0 = 760 + g + W / 2, x = x0 + W + g, edge = x + W / 2 + g, bank = 784 - WHO.manatee.up - NO_JUMP;
+    const L = (y: number): DirectLayout => ({ width: 3400, height: 1400, spawn: { x: 170, floor: 770 }, exit: { x: 3100, floor: 770 }, beats: [{ name: 'a', x0: 0, x1: 3400, floors: [{ x0: 0, x1: 760, y: 770 }, { x0: 760, x1: edge, y: 1044 }, { x0: edge, x1: 1900, y }, { x0: 1900, x1: 3400, y: 770 }], water: [{ kind: 'gray', x0: 760, x1: edge, y: 784, bed: 1044 }], neighbours: [{ who: 'manatee', x: x0 }, { who: 'manatee', x, breath: 312 }] }] });
+    assert.throws(() => onToy(HERD_TOY, () => fresh(HERD_TOY), () => L(bank + 1)), /two jumps reach that bank/);
+    onToy(HERD_TOY, () => {
+      const r = fresh(HERD_TOY), b = piece(r).rows[1].b;
+      let best = Infinity;
+      for (let k = 6; k < 26; k += 1) for (const off of [30, 10]) {
+        put(r, b.x - 60, b.y - b.up - 2);
+        let j = -1;
+        run(r, 2.5, () => {
+          const pad: Pad = { right: true };
+          if (j < 0 && r.p.grounded && r.p.x > b.x + b.w / 2 - 12 - off) { j = 0; pad.press = pad.jump = true; } else if (j >= 0) { j++; pad.jump = j !== k - 1; if (j === k) pad.press = true; }
+          return pad;
+        }, () => { best = Math.min(best, r.p.y); return r.p.grounded && r.p.x > edge - 20; });
+        assert.ok(!(r.p.grounded && r.p.y < bank + 8), `${s}: up on the bank with the second press ${k} frames in`);
+      }
+      assert.ok(best < bank + 60, `${s}: they were real jumps, ${Math.round(best - bank)} px short`);
+    }, () => L(bank));
+  }
+});
+
 test('the yawn: he stands still, he yawns, and it goes along them left to right, the calf last; never while one is counting under him', () => {
   each(NEIGHBOURS_TOY, () => {
     const r = fresh(NEIGHBOURS_TOY), w = piece(r), q = of(r, 'manatee');
@@ -359,6 +383,18 @@ test('they are heard before he steps on: the water trembles and the birds go up 
     assert.ok(strolled > 100 && hung > 20 && moments(r).includes(onto_('manatee')) && moments(r).includes(onto_('arch')) && moments(r).includes(onto_('calf')), 'what he has done is told, for the teaching lines');
   });
   each(NEIGHBOURS_TOY, () => { const r = fresh(NEIGHBOURS_TOY); assert.ok(!moments(r).includes(onto_('turtle'))); onto(r, of(r, 'turtle')); assert.ok(moments(r).includes(onto_('turtle')) && !moments(r).includes(onto_('heron'))); });
+});
+
+test('the calf of a herd holds him a little shorter than the rest, and warns as long; other pieces may ask where she is', () => {
+  each(HERD_TOY, (s) => {
+    const easy = s === 'easy', r = fresh(HERD_TOY), h = herdOf(r), all = h.lines.flatMap((l) => l.b);
+    for (const b of all) if (b !== h.breather) assert.ok(Math.abs(b.hold - (b.who === 'calf' ? 3 : 4) * (easy ? HOLD.easy : 1)) < 1e-9, `${s} ${b.who} ${b.hold}`);
+    const T = herdRow(s), w = piece(r); put(r, T.h0 - 100, 766);
+    let seen = 0;
+    run(r, 60, pilot(r, h, 0.3), () => { const x = w.gapAt(1), l = h.lines[1].b; if (x !== null) { seen++; assert.ok(x > l[1].x + l[1].w / 2 && x < l[2].x - l[2].w / 2, 'between the last two'); } return h.over; });
+    assert.ok(seen > 30);
+  });
+  each(NEIGHBOURS_TOY, () => { const r = fresh(NEIGHBOURS_TOY), w = piece(r), m = w.rows.find((q) => q.row.id === 'mum')!; assert.deepEqual(w.where('mum'), { x: m.b.x, carries: false }); assert.equal(w.where('nobody'), null); onto(r, m); assert.equal(w.where('mum')!.carries, true); });
 });
 
 test('another piece may call one: it swims there, does what it is told, and goes back to its own row', () => {
@@ -426,6 +462,8 @@ test('the rows: every bad row throws, in words; the toys are right on both setti
     [/it has no line/, (h) => (h.lines = [])],
     [/120 px between two backs: 50 to 104/, (h) => (h.gap = 120)],
     [/each holds him 2 s: 3 to 7/, (h) => (h.hold = 2)],
+    [/its calf holds him 5 s: 2\.4 or more, and no longer than the rest \(4 s\)/, (h) => (h.calf = 5)],
+    [/says how long its calf holds him, and has no calf/, (h) => { h.lines = [{ backs: ['manatee', 'turtle'], by: 200 }]; h.calf = 3; }],
     [/strolls 100 px after its arch: 240 or more/, (h) => (h.lines = [h.lines[0], { backs: ['manatee', 'calf'], by: 100 }])],
     [/on Normal its last back stops 84 px short of x \d+, and no low bank begins there/, (_h, L) => { const w = L.beats[0].water![0], x = w.x1 + 60; w.x1 = x; L.beats[0].floors![1].x0 = x; }],
     [/no bank ends at x 640, where he leaves it/, (h, L) => { h.x = 640; L.beats[0].water![0].x1 += 40; L.beats[0].floors![1].x0 += 40; }],
