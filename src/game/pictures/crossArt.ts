@@ -9,15 +9,22 @@ import { TAU, dot, drawHim } from './himArt.ts';
 /** a shin fades out over this many squares above its foot, in this many flat steps (no gradient made per frame) */
 const SHIN = { up: 1.5, steps: 6, wide: 0.27 } as const;
 
+/** how fast the water runs (squares a second): about as fast as what floats on it */
+const STREAM = 0.65;
+
 function floor(ctx: CanvasRenderingContext2D, g: CrossGame, C: Material) {
   ctx.fillStyle = C.open;
   ctx.fillRect(-0.5, -0.5, g.cols, g.rows);
   for (const l of g.lanes) {
     if (l.water) {
       ctx.fillStyle = C.water; ctx.fillRect(-0.5, l.y - 0.5, g.cols, 1);
-      ctx.strokeStyle = C.ripple; ctx.lineWidth = 0.04;
+      // (it runs the way its row goes, each wave a little crest that leans there: he sees which way before he hops)
+      ctx.strokeStyle = C.ripple; ctx.lineWidth = 0.05; ctx.lineCap = 'round';
       ctx.beginPath();
-      for (let i = 0; i < 10; i++) { const x = ((i * 0.97 + g.t * 0.12 * l.way + 20) % 9.6) - 0.6, y = l.y - 0.3 + ((i * 3) % 5) * 0.15; ctx.moveTo(x, y); ctx.lineTo(x + 0.26, y); }
+      for (let i = 0; i < 9; i++) {
+        const n = g.cols + 1, x = ((((i * 1.13 + g.t * STREAM * l.way) % n) + n) % n) - 1 + 0.5, y = l.y - 0.33 + ((i * 3) % 5) * 0.165;
+        ctx.moveTo(x - 0.34 * l.way, y + 0.05); ctx.quadraticCurveTo(x - 0.12 * l.way, y + 0.06, x, y - 0.04); ctx.quadraticCurveTo(x + 0.03 * l.way, y + 0.06, x + 0.12 * l.way, y + 0.05);
+      }
       ctx.stroke();
       continue;
     }

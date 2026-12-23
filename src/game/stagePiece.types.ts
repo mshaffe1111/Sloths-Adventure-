@@ -148,6 +148,11 @@ export interface PieceHost {
    *  he claims it where he stands, as any flag), or still does ('same'): the app's kept flag is written again each time with what he holds */
   savePlace?(x: number, y: number, how: 'shut' | 'open' | 'same'): void;
   // [/ENG-W5F]
+  /** open a carved picture (pictures/pictureRun.ts): the stage holds still while it plays. `wall`: its place in the world now, which it
+   *  grows out of and goes back into. Unset on a host with no engine (a test's) */
+  openPicture?(run: import('./pictures/pictureRun.ts').PictureRun, wall: () => { x: number; y: number; w: number; h: number }): void;
+  /** a carved picture is done, and hands out what he did in it (pictures/picture.ts `squares`): every piece that takes it is given it (StagePiece.takeSquares) */
+  handOut?(squares: ReadonlyArray<{ x: number; y: number }>, look: import('./pictures/picture.ts').PictureLook): void;
   // [ENG-W6MUD]
   /** what may cost him now, and its warning (StagePiece.guideDangers, all of them, and the cast's of World 5): pushed onto `out`. Dot keeps off them (dotPlace.ts) */
   dangers?(out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void;
@@ -176,11 +181,6 @@ export interface PieceHost {
   /** he is thrown up at `up` px/s, and across at `vx` (unset: as he goes): a launch, never cut short as a tapped jump is */
   toss?(up: number, vx?: number): void;
   // [/ENG-W6HERD]
-  /** open a carved picture (pictures/pictureRun.ts): the stage holds still while it plays. `wall`: its place in the world now, which it
-   *  grows out of and goes back into. Unset on a host with no engine (a test's) */
-  /** [ENG-W6LIGHTS] this picture is done, and what he dug in it falls out in the hall it hangs in (pieces/dugHallPiece.ts take) */
-  dugOut?(run: import('./pictures/pictureRun.ts').PictureRun): void;
-  openPicture?(run: import('./pictures/pictureRun.ts').PictureRun, wall: () => { x: number; y: number; w: number; h: number }): void;
   /** the view: its left and top in world px and its size in screen px, and the zoom (a 'screen' piece maps world to screen by it) */
   readonly view: { readonly x: number; readonly y: number; readonly w: number; readonly h: number; readonly zoom: number };
 }
@@ -225,6 +225,8 @@ export interface StagePiece {
   draw?(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost): void;
   /** he has respawned at a flag: put back what his run changed (a required piece is whole again, STAGE-RULES) */
   respawn?(host: PieceHost): void;
+  /** what he did in a carved picture, the squares in his order, once, as it is done (PieceHost.handOut): the hall that falls where he dug (dugHallPiece.ts) */
+  takeSquares?(squares: ReadonlyArray<{ x: number; y: number }>, look: import('./pictures/picture.ts').PictureLook): void;
   /** does it hurt him now; null when not. Asked once a step, after every piece has stepped */
   hurts?(host: PieceHost): PieceHurt | null;
   /** is (x, y) in rising air this piece blows now (4-6's wake, pieces/divePiece.ts): an open leaf there is lifted (engine.ts glideLift) */

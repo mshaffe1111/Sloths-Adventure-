@@ -30,6 +30,14 @@ export interface PictureGame<E extends string = string> {
   /** draw it whole, a cell `cell` px a side, its top left at 0, 0, in its material */
   draw(ctx: CanvasRenderingContext2D, cell: number, m: Material): void;
 }
+/** a finished picture as whatever takes its squares may go on drawing it (the hall that falls, pieces/dugHallPiece.ts): where it stood on a screen this
+ *  big (css px), itself drawn into any place and shape, and how the stage was dimmed round it */
+export interface PictureLook {
+  rect(w: number, h: number): { x: number; y: number; w: number; h: number };
+  draw(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number): void;
+  round: string;
+  dim: number;
+}
 /** a kind of picture: a rule with its layout */
 export interface PictureKind {
   readonly id: string;

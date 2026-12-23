@@ -113,7 +113,7 @@ import { CRUX_TOY, cruxToyLayout, LUNCH_TOY, BASKET_WORDS, lunchToyLayout, QUEUE
 import { SOFT_MUD_TOY, softMudToyLayout, SOFT_MUD_WORDS } from './direct/softMudHarness.ts'; // (ENG-W6MUD)
 import { DOT_PLACE_TOY, dotPlaceToyLayout, DOT_PLACE_WORDS } from './direct/dotPlaceHarness.ts'; // (ENG-W6MUD)
 import { LEAF_WORDS, PULL_TOY, pullToyLayout, ROOF_TOY, roofToyLayout } from './direct/roofLeafHarness.ts'; // (ENG-W6LEAF)
-import { DEEP_TOY, DEEP_WORDS, deepToyLayout, DUG_TOY, DUG_WORDS, dugToyLayout, FALLEN_TOY, FALLEN_WORDS, fallenToyLayout, JOIN_TOY, JOIN_WORDS, joinToyLayout } from './direct/dugHarness.ts'; // (ENG-W6LIGHTS)
+import { DEEP_TOY, DEEP_WORDS, deepToyLayout, DUG_TOY, DUG_WORDS, dugToyLayout, FALLEN_TOY, FALLEN_WORDS, fallenToyLayout } from './direct/dugHarness.ts'; // (ENG-W6LIGHTS)
 import { GLOW_TOY, GLOW_WORDS, glowToyLayout, REST_TOY, restToyLayout } from './direct/firefliesHarness.ts'; // (ENG-W6LIGHTS)
 import { qaBuild } from './playRecorder.ts'; // (ENG-SWIM)
 import { MILL_TOY, MILL_WORDS, millToyLayout } from './direct/millHarness.ts'; // [ENG-W6TIDE]
@@ -441,7 +441,6 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   pulltogether: { id: PULL_TOY, layout: pullToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...LEAF_WORDS.pull }, qa: true }, // (ENG-W6LEAF)
   'dug-falls': { id: FALLEN_TOY, layout: fallenToyLayout, from: '7-6', cfg: { asides: false, miniIndex: 6, objectiveType: 'sprint', ...FALLEN_WORDS }, qa: true }, // (ENG-W6LIGHTS)
   'dug-deep': { id: DEEP_TOY, layout: deepToyLayout, from: '7-6', cfg: { asides: false, miniIndex: 6, objectiveType: 'sprint', ...DEEP_WORDS }, qa: true }, // (ENG-W6LIGHTS)
-  'dug-join': { id: JOIN_TOY, layout: joinToyLayout, from: '7-6', cfg: { asides: false, miniIndex: 6, objectiveType: 'sprint', ...JOIN_WORDS }, qa: true }, // (ENG-W6LIGHTS)
   dug: { id: DUG_TOY, layout: dugToyLayout, from: '7-6', cfg: { asides: false, miniIndex: 6, objectiveType: 'sprint', ...DUG_WORDS }, qa: true }, // (ENG-W6LIGHTS)
   fireflies: { id: GLOW_TOY, layout: glowToyLayout, from: '6-6', cfg: { asides: false, miniIndex: 6, objectiveType: 'sprint', ...GLOW_WORDS.gray }, qa: true }, // (ENG-W6LIGHTS)
   'fireflies-rest': { id: REST_TOY, layout: restToyLayout, from: '6-6', cfg: { asides: false, miniIndex: 6, objectiveType: 'sprint', ...GLOW_WORDS.rest }, qa: true }, // (ENG-W6LIGHTS)

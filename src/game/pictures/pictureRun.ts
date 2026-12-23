@@ -5,11 +5,15 @@
  * game: nothing here knows which one is playing. It is the same square picture both ways up: turned, only its place moves.
  */
 import type { Material } from './materials.ts';
-import type { PictureGame, Way } from './picture.ts';
+import type { PictureGame, PictureLook, Way } from './picture.ts';
 
 export const FRAME = {
   /** the picture grows out of its wall and goes back into it over this long, and stays up this long once done (s) */
   grow: 0.45, hold: 1.1,
+  /** how dark the stage lies under it, round the picture (0 to 1) */
+  dim: 0.72,
+  /** upright he stands whole in the hall under it: the floor he is on comes this far below the picture (world px, over his head and ears) */
+  under: 122,
   /** clear of the screen's edges (css px). Upright it sits right under the hearts (`hud`: where they are shown) and the foot of the screen, at
    *  least this much of it and no more than a share of a short phone, is his thumb's; sideways the hearts and the thumb are beside it */
   tall: { top: 66, hud: 132, side: 4, foot: 240, share: 0.3 }, wide: { top: 8, foot: 8, side: 120 },
@@ -31,7 +35,18 @@ export class PictureRun {
   /** seconds he has played it */
   played = 0;
 
-  constructor(readonly game: PictureGame, readonly material: Material, private readonly over: () => void, /** [ENG-W6LIGHTS] done, it does not go back into its wall: what comes next takes it from the screen as it is (picturePiece.ts PictureRow.hall) */ private readonly stays = false) {}
+  /** the hearts were shown over it as it was last drawn */
+  private hud = false;
+  /** `stays`: finished, it does not go back into its wall: something out there goes on with it (`look`) */
+  constructor(readonly game: PictureGame, readonly material: Material, private readonly over: () => void, private readonly stays = false) {}
+  /** itself as it stands, for whoever goes on with it */
+  look(): PictureLook {
+    const g = this.game, m = this.material, hud = this.hud;
+    return {
+      round: m.round, dim: FRAME.dim, rect: (w, h) => pictureRect(g.cols, g.rows, w, h, hud),
+      draw: (ctx, x, y, w, h) => { ctx.save(); ctx.translate(x, y); ctx.scale(w / g.cols, h / g.rows); g.draw(ctx, 1, m); ctx.restore(); },
+    };
+  }
 
   /** the whole screen is the picture's: the stage behind it need not be drawn */
   get full(): boolean { return this.phase === 'play' || this.phase === 'hold'; }
@@ -51,12 +66,20 @@ export class PictureRun {
   }
 
   /** draw it on a screen `w` x `h` css px, grown out of its wall's place `wall` (css px) */
-  draw(ctx: CanvasRenderingContext2D, w: number, h: number, wall: Rect, hud: boolean) {
+  draw(ctx: CanvasRenderingContext2D, w: number, h: number, wall: Rect, hud: boolean, back: { cv: CanvasImageSource; /** where he stands on the screen (css px), and the stage's scale */ feet: number; z: number } | null = null) {
+    this.hud = hud;
     const g = this.game, R = pictureRect(g.cols, g.rows, w, h, hud);
     const e = (v: number) => { const c = Math.max(0, Math.min(1, v)); return c * c * (3 - 2 * c); };
     const u = this.phase === 'in' ? e(this.t / FRAME.grow) : this.phase === 'out' ? 1 - e(this.t / FRAME.grow) : this.phase === 'over' ? 0 : 1;
     ctx.save();
-    ctx.globalAlpha = u;
+    // (the hall he stands in goes on round it, dimmed: `back`, the stage as it stood. It slides down as the picture grows, so that he stands
+    //  whole under it and is not cut off at the neck; what that leaves bare at the top is the hall's own wall. One that `stays` has the hall back in its place as it ends)
+    if (back) {
+      const down = h > w ? Math.max(0, R.y + R.h + FRAME.under * back.z - back.feet) * (this.stays && this.phase === 'hold' ? 1 - e(this.t / FRAME.hold) : u) : 0;
+      ctx.drawImage(back.cv, 0, 0, w, h);
+      if (down > 0) ctx.drawImage(back.cv, 0, down, w, h);
+    }
+    ctx.globalAlpha = u * FRAME.dim;
     ctx.fillStyle = this.material.round;
     ctx.fillRect(0, 0, w, h);
     ctx.globalAlpha = 1;

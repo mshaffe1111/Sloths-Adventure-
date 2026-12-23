@@ -19,12 +19,12 @@ export const WALL = {
   /** the real stone: its size (px), its wobble (s) and its fall (px/s²) */
   stone: 120, wobble: 1.2, g: 1800,
 } as const;
-export interface PictureRow { x: number; floor: number; /** its rule and layout (pictures/kinds.ts) */ kind: string; /** what it is made of (pictures/materials.ts); stone when unset */ material?: MaterialId; seed?: number; /** the real stone: its middle, the floor it lands on, how high over it its foot hangs */ /** (unset where `hall` is) */ stone?: { x: number; floor: number; up: number }; /** [ENG-W6LIGHTS] no stone of its own falls: he stands on the sill of the hall it is a picture of, and what he dug there falls out here (dugHall.ts) */ hall?: true }
-export interface PictureLaid extends PictureRow { plat: number }
+export interface PictureRow { x: number; floor: number; /** its rule and layout (pictures/kinds.ts) */ kind: string; /** what it is made of (pictures/materials.ts); stone when unset */ material?: MaterialId; seed?: number; /** what answers him outside. The real stone: its middle, the floor it lands on, how high over it its foot hangs; unset, whatever takes his squares does (PieceHost.handOut) */ stone?: { x: number; floor: number; up: number } }
+export interface PictureLaid extends PictureRow { /** the stone's block, -1: none */ plat: number }
 
 export function layPicture(r: PictureRow, put: (p: { x: number; y: number; width: number; height: number; type: 'solid'; art: 'kit' }) => { id: number }): PictureLaid {
   if (!PICTURE_KINDS[r.kind]) throw new Error(`no picture '${r.kind}' (${Object.keys(PICTURE_KINDS).join(', ')})`);
-  if (!r.stone || r.hall) { if (r.stone || !r.hall) throw new Error(`the picture at x ${r.x}: a stone that falls when it is done, or the hall it stands before: one of the two`); return { ...r, plat: -1 }; } // [ENG-W6LIGHTS]
+  if (!r.stone) return { ...r, plat: -1 };
   const s = WALL.stone;
   return { ...r, plat: put({ x: r.stone.x - s / 2, y: r.stone.floor - r.stone.up - s, width: s, height: s, type: 'solid', art: 'kit' }).id };
 }
@@ -59,10 +59,11 @@ export class PicturePiece implements StagePiece {
         w.paw = 0;
         w.stood = p.x;
         const run = new PictureRun(w.game, MATERIALS[w.row.material ?? 'stone'], () => {
-          if ((w.done = w.game.done) && w.row.hall) { w.stone = 'down'; host.dugOut?.(run); } // [ENG-W6LIGHTS]
-          else if (w.done) { w.stone = 'wobble'; w.t = 0; sound.playRockWarn(); }
           this.run = null;
-        }, w.row.hall);
+          if (!(w.done = w.game.done)) return;
+          host.handOut?.(w.game.squares, run.look());
+          if (w.row.stone) { w.stone = 'wobble'; w.t = 0; sound.playRockWarn(); }
+        }, !w.row.stone);
         this.run = run;
         this.runs.push({ wall: i, run });
         sound.playStoneHears();

@@ -4,7 +4,6 @@
  * it (SCOUT-W7, deep_check.py): shafts, two dead ends, a long roof, and the lock's shaft up to the little room by the face. The way out is over the far bank.
  */
 import type { DirectLayout, Setting } from './lay.ts';
-import { fallsOf } from '../dugFrom.ts';
 import { BAY, topOf, wholeHall, type Dug, type DugFalls } from '../dugHall.ts';
 
 export const DUG_TOY = '7-82';
@@ -60,13 +59,3 @@ export const fallenToyLayout = (_s: Setting): DirectLayout => fallLayout(FIRST_F
 export const DEEP_TOY = '7-84';
 export const DEEP_WORDS = { name: 'What Stood On It', description: 'Dig under a petal, lose the petal.' } as const;
 export const deepToyLayout = (_s: Setting): DirectLayout => fallLayout(DEEP_FALLS);
-
-// ───────────── dig, then walk what you dug: the real carving (pictures/dig.ts) on the sill of its own hall, and nothing in it but what he digs (dugFrom.ts)
-export const JOIN_TOY = '7-85';
-export const JOIN_WORDS = { name: 'What You Dug', description: 'Dig. Then walk what you dug.' } as const;
-export const JOIN_STANDS: Readonly<Record<string, DugFalls['stands']>> = { 'dig-deep': DEEP_FALLS.stands };
-export function joinLayout(kind = 'dig', seed = 1): DirectLayout {
-  const L = fallLayout(fallsOf(kind, JOIN_STANDS[kind]));
-  return { ...L, gray: true, beats: L.beats.map((b) => ({ ...b, flags: [{ x: DUG_ROW.x0 - 300, floor: DUG_ROW.y }], pictures: [{ x: DUG_ROW.x0 + BAY.w / 2, floor: DUG_ROW.y, kind, seed, hall: true as const }] })) };
-}
-export const joinToyLayout = (_s: Setting): DirectLayout => joinLayout();

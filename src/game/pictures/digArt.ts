@@ -66,7 +66,7 @@ function stones(ctx: CanvasRenderingContext2D, g: DigGame, C: Material) {
     ctx.translate(s.x, s.y);
     if (s === g.holding) { ctx.translate(Math.sin(g.t * 41) * tremble(s.hold), 0); ctx.rotate(Math.sin(g.t * 37) * tremble(s.hold)); }
     if (s.state === 'wobble') { ctx.translate(Math.sin(s.t * 34) * 0.06, 0); ctx.rotate(Math.sin(s.t * 34) * 0.12); }
-    if (s.state === 'lie') ctx.globalAlpha *= Math.min(1, (DIG.lie - s.t) / 0.35);
+    if (s.state === 'lie') ctx.globalAlpha = Math.min(1, (DIG.lie - s.t) / 0.35);
     dot(ctx, 0, 0, 0.45, C.looseEdge); dot(ctx, 0, 0, 0.4, C.loose);
     ctx.strokeStyle = C.edge; ctx.lineWidth = 0.07;
     ctx.beginPath(); ctx.arc(0, 0, 0.23, 0.4, 5.2); ctx.stroke();

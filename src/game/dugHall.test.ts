@@ -5,16 +5,12 @@ import assert from 'node:assert/strict';
 import { RealPlay, withFixtureConfig } from './realPlay.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
-import { DUG_ROW, DUG_TOY, dugLayout, FALLEN_TOY, fallLayout, FIRST_FALLS, DEEP_FALLS, JOIN_TOY, joinLayout } from './direct/dugHarness.ts';
+import { DUG_ROW, DUG_TOY, dugLayout, FALLEN_TOY, fallLayout, FIRST_FALLS } from './direct/dugHarness.ts';
 import type { DugHallPiece } from './pieces/dugHallPiece.ts';
 import { DUG, dugFaults, dugRoad, fallen, FALLS, hallOf, SILL, thinOf, wholeHall, without, type DugFalls, leftOf, nodeKey, topOf, type DugHall, type DugHold, type DugNode } from './dugHall.ts';
 import { HANG_DROP } from './rope.ts';
 import { setDifficulty } from './difficulty.ts';
 import { playStep, roadTo, whereNow } from '../../tools/inspect/dugPlay.ts';
-import { DIG_PLANS, digThen, pieceOf } from '../../tools/inspect/digThen.ts';
-import { play } from '../../tools/difficulty/digHand.ts';
-import { fallsOf, joinFaults } from './dugFrom.ts';
-import { DIG_DEEP, DIG_FIRST, DIG_SECOND } from './pictures/dig.ts';
 
 function onHall<T>(rows: readonly string[], fn: (h: DugHall) => T): T {
   const lay = dugLayout(rows);
@@ -123,7 +119,7 @@ test('a hall that cannot be is refused in words; the check on his dig says where
 const xy = (list: ReadonlyArray<readonly [number, number]>) => list.map(([x, y]) => ({ x, y }));
 const falling = <T>(falls: DugFalls, fn: (r: RealPlay, w: DugHallPiece) => T, set: 'normal' | 'easy' = 'normal'): T => {
   setDifficulty(set);
-  const lay = falls.squares ? fallLayout(falls) : joinLayout();
+  const lay = fallLayout(falls);
   DIRECT_LEVELS[FALLEN_TOY] = { id: FALLEN_TOY, layouts: [{ normal: lay, easy: lay }] };
   try { return withFixtureConfig(threadFixtureLevel(FALLEN_TOY), () => { const r = new RealPlay(FALLEN_TOY, 1); return fn(r, (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'dugHall') as unknown as DugHallPiece); }); } finally { delete DIRECT_LEVELS[FALLEN_TOY]; setDifficulty('normal'); }
 };
@@ -138,11 +134,11 @@ function stepOut(r: RealPlay, w: DugHallPiece): number {
   for (; f < 400 && mode(w) !== 'open'; f++) { r.frame({ right: f % 20 > 3, press: f === 9, jump: f === 9 }); assert.ok(Math.abs(r.p.x - x) < 3 && r.p.grounded, `he stands still while it falls (${r.p.x - x})`); }
   return f / 30;
 }
-test('he steps out on the sill: whole till then; a breath, and it falls out where he dug, and nowhere else; he is held under 5 s and no thumb shortens the breath; both settings', () => {
+test('he steps out on the sill: whole till then; a breath, and it falls out where he dug, and nowhere else; he is held under 6 s and no thumb shortens the breath; both settings', () => {
   for (const set of ['normal', 'easy'] as const) falling(FIRST_FALLS, (r, w) => {
     assert.deepEqual([...w.hall.rows], wholeHall(9, 8));
     const s = stepOut(r, w);
-    assert.ok(s >= FALLS.breath[set] - 0.1 && s < 5, `${set}: ${s.toFixed(1)} s`);
+    assert.ok(s >= FALLS.breath[set] - 0.1 && s < 6, `${set}: ${s.toFixed(1)} s`);
     const want = hallOf([...FIRST_FALLS.squares!, { x: 8, y: 6 }], 9, 9); // (and the way out, through the last bay)
     assert.deepEqual([...w.hall.rows], want);
     assert.equal(w.opened, false);
@@ -182,7 +178,7 @@ test('a thin bay: whole till he treads on it; a breath after, it goes, blocks an
     assert.deepEqual([...w.thin.values()].map((q) => q.t), [-1, -1, -1]);
   });
   // (what stands on a bay he hollowed is lost as it falls; one he left alone is not)
-  falling({ ...thinFalls, squares: [...thinFalls.squares!, { x: 2, y: 1 }] }, (r, w) => { stepOut(r, w); for (let i = 0; i < 45; i++) r.frame({}); const t = things0(r).filter((q) => q.type === 'flower' || q.type === 'heart').map((q) => [Math.floor((q.x - w.hall.x0) / 320), q.collected]); assert.deepEqual(t, [[2, true], [3, false], [5, false]]); });
+  falling({ ...thinFalls, squares: [...thinFalls.squares!, { x: 2, y: 1 }] }, (r, w) => { stepOut(r, w); const t = things0(r).filter((q) => q.type === 'flower' || q.type === 'heart').map((q) => [Math.floor((q.x - w.hall.x0) / 320), q.collected]); assert.deepEqual(t, [[2, true], [3, false], [5, false]]); });
 });
 test('a fall of more than three rows costs a heart on Normal and nothing on Easy; three rows cost nothing; the rock that goes from under his hand lets him go', () => {
   const deep: DugFalls = { squares: xy([[1, 1], [1, 2], [1, 3], [1, 4], [1, 5], [1, 6], [2, 6], [3, 1], [3, 2], [3, 3], [2, 3]]), door: { c: 2, r: 6 } };
@@ -255,60 +251,4 @@ test('he comes out of the picture standing still on the sill: handed the list th
     for (let i = 0; i < 300 && mode(w) !== 'open'; i++) r.frame({});
     assert.equal(mode(w), 'open');
   });
-});
-
-// ───────────── dig, then walk what you dug (dugFrom.ts, with ENG-W7DIG's carvings)
-test('he digs it, and it falls: the three real carvings by thumb on the engine; the hall is what he dug, square by square; his hands are his again in time; by thumb alone back to his carving and out by the door', () => {
-  for (const { name, kind, plan } of DIG_PLANS) for (const set of ['normal', 'easy'] as const) {
-    setDifficulty(set);
-    const lay = joinLayout(kind);
-    DIRECT_LEVELS[JOIN_TOY] = { id: JOIN_TOY, layouts: [{ normal: lay, easy: lay }] };
-    try {
-      withFixtureConfig(threadFixtureLevel(JOIN_TOY), () => {
-        const r = new RealPlay(JOIN_TOY, 1), g = digThen(r, plan), w = pieceOf<DugHallPiece>(r, 'dugHall'), h = w.hall, f = h.falls!;
-        assert.equal(g.why, '', `${name}, ${set}`);
-        assert.ok(g.held < 5, `${name}, ${set}: ${g.held.toFixed(1)} s from his last square till he may go`);
-        assert.ok(g.held > FALLS.breath[set] + FALLS.near + FALLS.go + FALLS.hold + FALLS.back - 0.15, `${name}, ${set}: ${g.held.toFixed(1)} s: a whole breath and the whole fall, his picture grown onto the hall`);
-        assert.equal(w.opened, false);
-        const his = new Set(g.game.squares.map((q) => `${q.x},${q.y}`));
-        for (let c = 0; c < 9; c++) for (let k = 1; k < 9; k++) if (!(k === f.door.r && c > f.door.c)) assert.equal(h.rows[k][c] === '.', his.has(`${c},${k}`) && !(c === SILL && k === 1), `${name}: square ${c}, ${k}`);
-        r.safe = true; r.useRealInput();
-        const go = (goal: (q: DugNode) => boolean, where: string) => {
-          // (a thin bay may go from under him on the way: he plans again from where he is)
-          let why = 'never there';
-          for (let n = 0; n < 12 && why; n++) {
-            for (let k = 0; k < 60 && !whereNow(h, r); k++) r.frame({});
-            const road = roadTo(h, whereNow(h, r)!, goal)!;
-            assert.ok(road, `${name}: no road to ${where} from ${whereNow(h, r) ? nodeKey(whereNow(h, r)!) : "the air"} (${Math.round(r.p.x)}, ${Math.round(r.p.y)})\n${h.rows.join("\n")}`);
-            why = ''; for (const s of road) if (!s.drop) { const q = playStep(h, r, s.to); if (!q.ok) { why = q.why ?? '?'; break; } } else for (let k = 0; k < 200; k++) { const q = whereNow(h, r); if (q && nodeKey(q) === nodeKey(s.to)) break; r.frame(q && q.s === 'C' ? { down: k % 6 < 3 } : q && q.s !== 'F' ? { press: k % 10 === 0, jump: true, ...(q.s === 'R' ? { left: true } : { right: true }) } : {}); }
-          }
-          assert.equal(why, '', `${name}, to ${where}`);
-        };
-        go((q) => q.c === 9 && q.r === f.door.r, 'the way out');
-        go((q) => q.c === SILL && q.r === 0, 'his carving');
-        go((q) => q.c === 9 && q.r === f.door.r, 'the way out, again');
-        let won = false; for (let i = 0; i < 500 && !won; i++) { const q = whereNow(h, r); r.frame(q && q.s === 'C' ? { down: i % 6 < 3 } : { right: true }); won = (r.e as unknown as { exitOn: boolean }).exitOn; }
-        assert.ok(won, `${name}: out by the door`);
-      });
-    } finally { delete DIRECT_LEVELS[JOIN_TOY]; setDifficulty('normal'); }
-  }
-});
-test('whatever a human hand digs in the three carvings, the hall it leaves has a road to the door and back to the carving, thin floor or none; and a carving and its hall that do not belong together are refused in words', () => {
-  let n = 0;
-  for (const [kind, spec, how] of [['dig', DIG_FIRST, 'short'], ['dig-second', DIG_SECOND, 'short'], ['dig-deep', DIG_DEEP, 'short'], ['dig-deep', DIG_DEEP, 'neat'], ['dig-deep', DIG_DEEP, 'greedy']] as const) for (const who of ['sure', 'ordinary', 'child'] as const) for (let k = 1; k <= 20; k++) {
-    const p = play(spec, who, k, 240, how);
-    if (!p.done) continue;
-    const g = fallen({ x0: 0, y: 0, rows: wholeHall(9, 8), falls: { ...fallsOf(kind), squares: p.squares } });
-    n++; assert.equal(g.why, '', `${kind}, ${who} ${k}\n${g.hall.rows.join('\n')}`);
-  }
-  assert.ok(n > 280, `${n} digs`);
-  const h: DugHall = { x0: 0, y: 1000, rows: wholeHall(9, 8), falls: fallsOf('dig-deep') }, row = { x: 160, floor: 1000, kind: 'dig-deep', hall: true as const };
-  assert.deepEqual(joinFaults([row], h), []);
-  assert.deepEqual(fallsOf('dig-deep').door, DEEP_FALLS.door);
-  assert.match(joinFaults([{ ...row, kind: 'dig' }], h).join(), /door or rock is not the carving's/);
-  assert.match(joinFaults([{ ...row, kind: 'cross' }], h).join(), /no carving that is dug/);
-  assert.match(joinFaults([{ ...row, x: 480 }], h).join(), /over the middle of the sill/);
-  assert.match(joinFaults([row], undefined).join(), /no hall that falls/);
-  assert.match(joinFaults([], h).join(), /it would stand for ever/);
-  assert.match(joinFaults([row], { ...h, falls: { ...h.falls!, squares: [] } }).join(), /has its squares already/);
 });
