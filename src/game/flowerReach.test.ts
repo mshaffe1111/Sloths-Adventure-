@@ -164,11 +164,12 @@ test('a petal planted in the earth of every level with mud or a tide goes red, a
     const deep = st.platforms.filter((p) => p.type === 'solid' && !p.mud && p.height > 260 && p.width > 200).sort((a, b) => b.width - a.width)[0];
     if (deep) assert.deepEqual(outOfReach({ ...st, collectibles: [...st.collectibles, flower(99001, deep.x + deep.width / 2, deep.y + 170)] }, true).map((c) => c.id), [99001], l.id);
     // (and in a rock grown round one of its own petals, one he can get as the level is laid: the only way where a level has no earth so thick, 6-8's boughs; asked of every level.
-    //  What else the rock has buried goes red with it, nothing outside it does)
-    const own = st.collectibles.filter((c) => c.type === 'flower'), at = own[own.length >> 1];
+    //  What else the rock has buried goes red with it, nothing outside it does.
+    //  A level that lays no petal, 6-7, is given one over the floor he starts on)
+    const own = st.collectibles.filter((c) => c.type === 'flower'), at = own[own.length >> 1] ?? flower(99003, st.spawnX, st.spawnY - 40), all = own.length ? st.collectibles : [...st.collectibles, at];
     const rock = { ...plat(99002, at.x - 200, at.y - 170, 400, 400) }, inRock = (c: Collectible) => c.x > rock.x && c.x < rock.x + rock.width && c.y > rock.y && c.y < rock.y + rock.height;
-    assert.deepEqual(outOfReach(st, true), [], `${l.id}: as it is laid`);
-    const red = outOfReach({ ...st, platforms: [...st.platforms, rock] }, true);
+    assert.deepEqual(outOfReach({ ...st, collectibles: all }, true), [], `${l.id}: as it is laid`);
+    const red = outOfReach({ ...st, collectibles: all, platforms: [...st.platforms, rock] }, true);
     assert.ok(red.some((c) => c.id === at.id), `${l.id}: the petal at ${Math.round(at.x)},${Math.round(at.y)} in the middle of a rock counts as his`);
     assert.deepEqual(red.filter((c) => !inRock(c)).map((c) => c.id), [], `${l.id}: nothing outside the rock`);
   }
