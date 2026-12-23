@@ -9,22 +9,26 @@ export const HEAD = {
   r: 64,
   /** its breath (s) */
   breath: { normal: 2, easy: 2.5 },
-  /** it rolls so fast (px/s), gathers so (px/s²); falls so (px/s², at the most px/s), as he does; in the fall it comes over the middle of where it lands, so quickly (1/s) */
-  roll: 150, gain: 260, g: 2500, fall: 950, over: 9,
+  /** it rolls so fast (px/s; a row may say otherwise, within `rolls`), gathers so (px/s²); falls so (px/s², at the most px/s), as he does; in the fall it comes over the middle of where it lands, so quickly (1/s) */
+  roll: 150, rolls: [120, 190], gain: 260, g: 2500, fall: 950, over: 9,
   /** from where it lands to the open end, where it drops, and to the closed one, where it bumps (px); a floor's lamps hang along the open way; the next floor's landing is this far past the drop */
   open: 290, shut: 180, past: 58,
   /** a bar: it touches him who is under this high over its top (px) while it is this near its middle (px) */
   bar: { feet: 26, near: 22 },
   /** a bar has him off: up and back (px/s); it waits for him, and has him up again after so long, in so long (s) */
   off: { x: 150, y: 330 }, sits: 0.9, up: 0.4,
+  /** the first floor's stopper (px): higher than he hops from anywhere near it; the head pushes it out as it rolls */
+  plug: { wide: 30, high: 420 },
+  /** asleep it is easy to land on: whoever comes down near it (px across, from over its top) is brought over its middle, no faster than this (px/s) */
+  draw: { near: 210, most: 460 },
   /** a floor and the next one (px): it, him, and a whole hop */
   floors: 340, slab: 26, blink: 3.1,
 } as const;
 
 export interface HeadFloor { /** where it lands */ x: number; y: number; /** which end is open */ way: 1 | -1; /** a bar over the open way, this far along it (px): it goes under, he hops it */ bar?: number }
 /** `path`: the floors in their order; `end`: the last one, where it stops. On the first it lies asleep */
-export interface HeadRow { path: HeadFloor[]; end: { x: number; y: number } }
-export interface HeadLaid extends HeadRow { /** the top he stands on, by its platform's id */ id: number }
+export interface HeadRow { path: HeadFloor[]; end: { x: number; y: number }; /** a stopper in the first floor's open end, till the head pushes it out: whoever hops past the head asleep has not lost his ride */ shut?: true; /** how fast it rolls (px/s; unset HEAD.roll) */ roll?: number }
+export interface HeadLaid extends HeadRow { /** the top he stands on, by its platform's id */ id: number; /** the stopper's */ plug?: number }
 export type HeadEvent = 'lean' | 'wakes' | 'waits' | 'goes' | 'drop' | 'land' | 'bump' | 'turns' | 'end';
 
 export class Ball {
@@ -42,6 +46,7 @@ export class Ball {
   private leant = 0;
   constructor(readonly row: HeadRow, readonly easy: boolean) { this.x = row.path[0].x; this.y = row.path[0].y - HEAD.r; this.dir = row.path[0].way; }
   get breath(): number { return HEAD.breath[this.easy ? 'easy' : 'normal']; }
+  get roll(): number { return this.row.roll ?? HEAD.roll; }
   get top(): number { return this.y - HEAD.r; }
   floor(k = this.k): { x: number; y: number; way?: 1 | -1; bar?: number } { return this.row.path[k] ?? this.row.end; }
   /** how much of its breath is out, for the light that creeps round it (0 to 1), or -1 */
@@ -63,7 +68,7 @@ export class Ball {
       this.vx = 0; if (!held) this.stun -= dt;
       if (this.stun <= 0) { this.stun = 0; if (this.bumped) { this.bumped = false; this.dir = -this.dir as 1 | -1; if (!this.kept) this.look = this.dir; out.push('turns'); } else out.push('goes'); }
     } else {
-      const f = this.row.path[this.k], want = held ? 0 : this.dir * HEAD.roll;
+      const f = this.row.path[this.k], want = held ? 0 : this.dir * this.roll;
       this.vx += Math.sign(want - this.vx) * Math.min(Math.abs(want - this.vx), (held ? 4 : 1) * HEAD.gain * dt); this.x += this.vx * dt;
       const a = (this.x - f.x) * f.way;
       if (a < -HEAD.shut && this.vx * f.way < 0) { this.x = f.x - f.way * HEAD.shut; this.vx = 0; this.bumped = true; this.stun = this.breath; out.push('bump'); }
@@ -93,6 +98,7 @@ export function headFaults(h: HeadRow, floors: ReadonlyArray<{ x0: number; x1: n
     if (n.y - f.y < HEAD.floors) bad.push(`${name}: the next floor is ${n.y - f.y} px down: ${HEAD.floors} or more, for it, him, and a hop`);
     if (f.bar !== undefined && !(f.bar >= 120 && f.bar <= HEAD.open - 60)) bad.push(`${name}: its bar hangs ${f.bar} px along: 120 to ${HEAD.open - 60}, time to see it and to land`);
   });
+  if (h.roll !== undefined && !(h.roll >= HEAD.rolls[0] && h.roll <= HEAD.rolls[1])) bad.push(`the head rolls ${h.roll} px/s: ${HEAD.rolls[0]} to ${HEAD.rolls[1]}`);
   if (!on(h.end.x, h.end.y)) bad.push(`the head's end at x ${h.end.x}: no floor at y ${h.end.y}`);
   return bad;
 }

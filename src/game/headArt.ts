@@ -38,6 +38,8 @@ export function drawLamps(g: G, x: number, y: number, way: 1 | -1, off: number, 
 }
 /** the closed end: a post from floor to floor */
 export function drawPost(g: G, x: number, y: number, up: number) { g.fillStyle = EDGE; g.fillRect(x - 14, y - up, 28, up); g.fillStyle = '#74747c'; g.fillRect(x - 10, y - up, 20, up); }
+/** the stopper in the first floor's open end: loose stones, one on another */
+export function drawPlug(g: G, x: number, y: number, w: number, h: number) { for (let k = 0; k * 60 < h; k++) { const o = k % 2 ? 2 : -2; g.fillStyle = INK; g.fillRect(x + o, y + k * 60, w, 60); g.fillStyle = k % 2 ? '#a4a4ac' : '#96969e'; g.fillRect(x + o + 3, y + k * 60 + 3, w - 6, 54); } }
 /** a bar: it hangs from the floor over it, just higher than the head goes */
 export function drawBar(g: G, x: number, y: number, from: number) {
   g.fillStyle = '#7a5c3c'; g.fillRect(x - 3, from, 6, y - from); g.fillStyle = INK; g.beginPath(); g.roundRect(x - 13, y - 3, 26, 22, 6); g.fill(); g.fillStyle = '#d08a3c'; g.beginPath(); g.roundRect(x - 10, y, 20, 16, 4); g.fill();

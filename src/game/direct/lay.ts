@@ -1260,8 +1260,9 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     for (const h of b.heads ?? []) { // (ENG-W7HEAD)
       const bad = [...headFaults(h, L.beats.flatMap((q) => q.floors ?? [])), ...(heads.length ? ['a second head: one a level'] : [])];
       if (bad.length) throw new Error(`direct level ${config.id}: beat '${b.name}': ${bad.join('; ')}`);
-      heads.push({ ...h, id: pid });
+      heads.push({ ...h, id: pid, ...(h.shut ? { plug: pid + 1 } : {}) });
       platforms.push({ id: pid++, x: h.path[0].x - 42, y: h.path[0].y - 2 * HEAD.r, width: 84, height: 18, type: 'solid', art: 'kit', rises: true, moves: true } as Platform);
+      if (h.shut) { const f = h.path[0], x = f.x + f.way * (HEAD.open - 6 + HEAD.plug.wide / 2); platforms.push({ id: pid++, x: x - HEAD.plug.wide / 2, y: f.y - HEAD.plug.high, width: HEAD.plug.wide, height: HEAD.plug.high + HEAD.slab, type: 'solid', art: 'kit', rises: true } as Platform); }
     }
     sentries.push(...(b.sentries ?? [])); // (ENG-W7SENTRY)
     for (const q of b.pictures ?? []) pictures.push(layPicture(q, (p) => { const pl = { id: pid++, ...p } as Platform; platforms.push(pl); return pl; }));

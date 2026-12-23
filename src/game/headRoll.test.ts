@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { RealPlay, withFixtureConfig, type Pad } from './realPlay.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
-import { HEAD_TOY, headToyLayout } from './direct/headHarness.ts';
+import { HEAD_ROW, HEAD_TOY, headToyLayout } from './direct/headHarness.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { setDifficulty } from './difficulty.ts';
 import { layDirect } from './direct/lay.ts';
@@ -13,13 +13,13 @@ import type { HeadPiece } from './pieces/headPiece.ts';
 import { ride } from '../../tools/inspect/headPlay.ts';
 
 const BOTH = ['normal', 'easy'] as const;
-function onToy<R>(s: (typeof BOTH)[number], fn: () => R): R { setDifficulty(s); DIRECT_LEVELS[HEAD_TOY] = { id: HEAD_TOY, layouts: [{ normal: headToyLayout('normal'), easy: headToyLayout('easy') }] }; try { return withFixtureConfig(threadFixtureLevel(HEAD_TOY), fn); } finally { delete DIRECT_LEVELS[HEAD_TOY]; setDifficulty('normal'); } }
+function onToy<R>(s: (typeof BOTH)[number], fn: () => R, roll?: number): R { setDifficulty(s); DIRECT_LEVELS[HEAD_TOY] = { id: HEAD_TOY, layouts: [{ normal: headToyLayout('normal', roll), easy: headToyLayout('easy', roll) }] }; try { return withFixtureConfig(threadFixtureLevel(HEAD_TOY), fn); } finally { delete DIRECT_LEVELS[HEAD_TOY]; setDifficulty('normal'); } }
 function play(lets = true) {
   const r = new RealPlay(HEAD_TOY, 1), k = (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'head') as unknown as HeadPiece; r.safe = false;
   let n = 0; while (k.on !== 'on' && n++ < 60) r.frame({ right: true }); assert.equal(k.on, 'on', 'he walks off his ledge and comes down on it'); if (lets) r.frame({});
   const go = (secs: number, pad: Pad = {}, each?: () => void) => { for (let i = 0; i < Math.round(secs * 30); i++) { r.frame(pad); each?.(); } };
   /** the head on floor n, `d` px along its open way, rolling `way` (1: the open way) */
-  const put = (f: number, d: number, way: 1 | -1 = 1) => { const q = k.row.path[f], b = k.ball; Object.assign(b, { k: f, x: q.x + q.way * d, y: q.y - HEAD.r, vx: q.way * way * HEAD.roll, vy: 0, air: false, asleep: false, dir: q.way * way, look: q.way * way, stun: 0, bumped: false, kept: null }); k.on = 'on'; Object.assign(r.p, { x: b.x, y: b.top, vx: b.vx, vy: 0, grounded: true }); r.frame({}); };
+  const put = (f: number, d: number, way: 1 | -1 = 1) => { const q = k.row.path[f], b = k.ball; Object.assign(b, { k: f, x: q.x + q.way * d, y: q.y - HEAD.r, vx: q.way * way * b.roll, vy: 0, air: false, asleep: false, dir: q.way * way, look: q.way * way, stun: 0, bumped: false, kept: null }); k.on = 'on'; Object.assign(r.p, { x: b.x, y: b.top, vx: b.vx, vy: 0, grounded: true }); r.frame({}); };
   return { r, k, b: () => k.ball, go, put, did: (w: string) => k.log.filter((q) => q.what === w).length };
 }
 /** whatever the head does this long, he is on its top's middle, or in a hop of his own that ends there; and nothing is lost */
@@ -88,10 +88,46 @@ test('AT THE END it lets him go: he walks off it and out by the door', () => {
   onToy('normal', () => { const q = play(), last = q.k.row.path.length - 1; q.put(last, 200); let t = 0; while (!(q.r.e as unknown as { isGameOver: boolean }).isGameOver && t < 12) { q.r.frame({ right: true }); t += 1 / 30; } assert.ok(q.k.on === 'done' && q.r.p.x > q.k.row.end.x + 300, `${q.k.on} at ${Math.round(q.r.p.x)} after ${t.toFixed(1)} s`); });
 });
 
+/** him on his ledge, the head asleep under it */
+function ledge() { const r = new RealPlay(HEAD_TOY, 1), k = (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'head') as unknown as HeadPiece; r.safe = false; return { r, k }; }
+test('ASLEEP IT IS EASY TO LAND ON: any hop off the ledge, one or two, his thumb held or let go, comes down on it, and gently', () => {
+  for (const s of BOTH) onToy(s, () => {
+    for (let at = 0; at < 9; at++) for (const two of [false, true]) for (const held of [true, false]) {
+      const { r, k } = ledge(), name = `${s}, a hop at frame ${at}${two ? ', and again' : ''}${held ? '' : ', his thumb let go'}`; let fast = 0, on = false;
+      for (let i = 0; i < 90 && k.on === 'waits'; i++) { const x = r.p.x; r.frame({ right: held || i <= at + 1, press: i === at || (two && i === at + 12), jump: i >= at && i < at + (two ? 24 : 12) }); if (k.on !== 'waits') { on = true; break; } fast = Math.max(fast, Math.abs(r.p.x - x) * 30); assert.ok(r.p.y < k.ball.top + 40, `${name}: he is past it, at ${r.p.x.toFixed(0)}, ${r.p.y.toFixed(0)}`); }
+      assert.ok(on, name); assert.ok(fast < 480, `${name}: ${fast.toFixed(0)} px/s across`);
+    }
+  });
+});
+
+test('WHOEVER IS ON THE FLOOR BESIDE IT has not lost his ride: it is shut till the head rolls, a hop has him up, the head pushes the stopper out, and a put-back sets it again', () => {
+  for (const s of BOTH) onToy(s, () => {
+    const f = HEAD_ROW.path[0], open = f.x + HEAD.open;
+    for (const from of [-200, 130, 220]) {
+      const { r, k } = ledge(), hp = r.p.hp; Object.assign(r.p, { x: f.x + from, y: f.y, vx: 0, vy: 0, grounded: true });
+      if (from > 0) for (let i = 0; i < 90; i++) { r.frame({ right: true, press: i % 40 === 0 || i % 40 === 12, jump: i % 40 < 24 }); assert.ok(r.p.x < open - 4 && r.p.y < f.y + 5, `${s}: he is out, at ${r.p.x.toFixed(0)}, ${r.p.y.toFixed(0)}`); if (k.on !== 'waits') break; }
+      for (let i = 0; i < 240 && k.on === 'waits'; i++) { const d = k.ball.x - r.p.x; r.frame({ left: d < -30, right: d > 30, press: i % 30 === 0 || i % 30 === 12, jump: i % 30 < 22 }); }
+      assert.equal(k.on, 'on', `${s}, from ${from}: he never gets on it`); assert.equal(r.p.hp, hp);
+    }
+    const q = play(), pl = q.r.platforms.find((p) => p.id === q.k.row.plug)!; assert.ok(!pl.broken); let t = 0; while (q.did('land') === 0 && t < 12) { q.r.frame({ right: true }); t += 1 / 30; } assert.ok(pl.broken && q.did('plug') === 1 && q.did('land') === 1, `${s}: it goes on down`); q.k.respawn(); assert.ok(!pl.broken);
+  });
+});
+
+test('FASTER RIDES (170 and 190 px/s): his feet never leave it there either, a hop comes down on it, the bars can be hopped, and everybody gets down', () => {
+  for (const v of [170, 190]) for (const s of BOTH) {
+    onToy(s, () => {
+      const a = play(); stays(a, 12, () => ({ right: true }), `${s} at ${v}`); assert.ok(a.did('land') >= 2); assert.equal(a.b().roll, v); const w = play(); w.put(1, 0); w.go(1); assert.ok(Math.abs(Math.abs(w.b().vx) - v) < 2, `${w.b().vx}`);
+      for (let at = 0; at < 54; at += 6) { const q = play(); q.put(1, 158); stays(q, 3, (i) => ({ press: i === at, jump: i >= at && i < at + 9 }), `${s} at ${v}, hop at frame ${at}`); }
+      let ok = 0; for (let at = 0; at < 24; at++) { const z = play(); z.put(4, 60); for (let i = 0; i < 42; i++) z.r.frame({ press: i === at, jump: i >= at && i < at + 9 }); if (z.did('over') === 1 && z.did('bar') === 0) ok++; } assert.ok(ok / 30 >= 0.25, `${s} at ${v}: a window of ${(ok / 30).toFixed(2)} s`); console.log(`    ${s} at ${v}: the hop over a bar may begin in ${(ok / 30).toFixed(2)} s`);
+    }, v);
+    const R = (['sure', 'late', 'child', 'never'] as const).map((w) => ride(w, s, { roll: v, bars: 1 })); for (const q of R) assert.ok(q.down && q.t < 90 && q.feet < 3 && q.aside < 10); console.log(`    ${s} at ${v}: ${R.map((q) => `${q.t.toFixed(0)} s`).join(' / ')}`);
+  }
+});
+
 test('a bad one throws, in words', () => {
   const bad = (f: (L: ReturnType<typeof headToyLayout>) => void, say: RegExp) => { const L = structuredClone(headToyLayout('normal')); f(L); assert.throws(() => layDirect(threadFixtureLevel(HEAD_TOY), L, 'normal'), say); }, h = (L: ReturnType<typeof headToyLayout>) => L.beats[0].heads![0];
   for (const s of BOTH) assert.doesNotThrow(() => layDirect(threadFixtureLevel(HEAD_TOY), headToyLayout(s), s));
   bad((L) => { L.beats[0].floors![2].x0 += 60; }, /no floor under it at x/); bad((L) => { L.beats[0].floors![2].x1 += 120; }, /its open end is not open/); bad((L) => { h(L).path[3].x += 40; }, /the next landing is at/); bad((L) => { h(L).path[4].bar = 60; }, /its bar hangs 60 px along/);
-  bad((L) => { h(L).end.y += 20; }, /the head's end/); bad((L) => { h(L).path.splice(3, 1); }, /the next landing is at/); bad((L) => { L.beats[0].heads!.push(h(L)); }, /one a level/);
+  bad((L) => { h(L).roll = 260; }, /the head rolls 260 px\/s: 120 to 190/); bad((L) => { h(L).end.y += 20; }, /the head's end/); bad((L) => { h(L).path.splice(3, 1); }, /the next landing is at/); bad((L) => { L.beats[0].heads!.push(h(L)); }, /one a level/);
   bad((L) => { for (const f of L.beats[0].floors!) if (f.y > h(L).path[3].y) f.y -= 20; h(L).path = h(L).path.map((q, k) => (k > 3 ? { ...q, y: q.y - 20 } : q)); h(L).end.y -= 20; }, /the next floor is 325 px down: 340 or more/);
 });

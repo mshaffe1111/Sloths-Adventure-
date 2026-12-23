@@ -17,12 +17,12 @@ import { sound } from '../game/audio.ts';
 import type { HeadPiece } from '../game/pieces/headPiece.ts';
 import type { PlayerState } from '../game/types.ts';
 
-interface Pick { setting: 'normal' | 'easy' }
+interface Pick { setting: 'normal' | 'easy'; /** px/s: the three rides */ roll: number }
 interface Kept { when: string; pick: Pick; sound: boolean; lines: string[] }
 interface Inside { player: PlayerState; pieces: Array<{ kind: string }>; gameTime: number }
 const KEY = 'head-toy-plays';
 const load = (): Kept[] => { try { return JSON.parse(localStorage.getItem(KEY) ?? '[]') as Kept[]; } catch { return []; } };
-const text = (k: Kept, i: number) => `PLAY ${i + 1}, ${k.when}, ${k.pick.setting === 'easy' ? 'Easy' : 'Normal'}, sound ${k.sound ? 'on' : 'off'}\n${k.lines.join('\n')}`;
+const text = (k: Kept, i: number) => `PLAY ${i + 1}, ${k.when}, ${k.pick.setting === 'easy' ? 'Easy' : 'Normal'}, ${k.pick.roll ?? 150} px/s, sound ${k.sound ? 'on' : 'off'}\n${k.lines.join('\n')}`;
 
 /** a play in words */
 function lines(f: HeadPiece): string[] {
@@ -37,7 +37,7 @@ export default function App() {
   const engine = React.useRef<GameEngine | null>(null);
   const piece = React.useRef<HeadPiece | null>(null);
   const written = React.useRef<HeadPiece | null>(null);
-  const [pick, setPick] = React.useState<Pick>({ setting: 'normal' });
+  const [pick, setPick] = React.useState<Pick>({ setting: 'normal', roll: 150 });
   const now = React.useRef(pick);
   const [open, setOpen] = React.useState(false);
   const [done, setDone] = React.useState(false);
@@ -66,7 +66,7 @@ export default function App() {
     now.current = p;
     setPick(p); setOpen(false); setDone(false); setLog(false); setTold(true);
     setDifficulty(p.setting);
-    DIRECT_LEVELS[HEAD_TOY] = { id: HEAD_TOY, layouts: [{ normal: headToyLayout('normal'), easy: headToyLayout('easy') }] };
+    DIRECT_LEVELS[HEAD_TOY] = { id: HEAD_TOY, layouts: [{ normal: headToyLayout('normal', p.roll), easy: headToyLayout('easy', p.roll) }] };
     input.clearAll();
     const none = () => {};
     const e = new GameEngine(canvas.current, { ...threadFixtureLevel(HEAD_TOY), unlocked: true }, input, {
@@ -101,12 +101,15 @@ export default function App() {
     <div className="ft">
       <canvas ref={canvas} className="ft-canvas" />
       {!done && <ControlSwitch inputEngine={input} world={7} />}
-      <button type="button" className="ft-chip" aria-expanded={open} onClick={() => setOpen(!open)}>{pick.setting === 'easy' ? 'Easy' : 'Normal'}</button>
+      <button type="button" className="ft-chip" aria-expanded={open} onClick={() => setOpen(!open)}>{pick.setting === 'easy' ? 'Easy' : 'Normal'} {pick.roll}</button>
       {told && !done && !log && <p className="ft-line">Lean for the NEXT floor. Follow the lamps.</p>}
       {open && (
         <div className="ft-card ft-pick" role="dialog" aria-label="Normal or Easy">
           <div className="ft-row">
-            {(['normal', 'easy'] as const).map((s) => <button type="button" key={s} className={pick.setting === s ? 'on wide' : 'wide'} onClick={() => start({ setting: s })}>{s === 'easy' ? 'Easy' : 'Normal'}</button>)}
+            {(['normal', 'easy'] as const).map((s) => <button type="button" key={s} className={pick.setting === s ? 'on wide' : 'wide'} onClick={() => start({ ...pick, setting: s })}>{s === 'easy' ? 'Easy' : 'Normal'}</button>)}
+          </div>
+          <div className="ft-row">
+            {[150, 170, 190].map((v) => <button type="button" key={v} className={pick.roll === v ? 'on wide' : 'wide'} onClick={() => start({ ...pick, roll: v })}>{v}</button>)}
           </div>
           <div className="ft-row">
             <button type="button" className="wide" onClick={() => { sound.toggleMute(); setMuted(sound.isMuted); }}>{muted ? 'Sound is off' : 'Sound is on'}</button>
