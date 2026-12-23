@@ -398,6 +398,7 @@ export const STAGE_SECONDS: Record<string, number> = {
   '5-7': 150, // just for a minute: the direct level direct/level57.ts (the adult bot's Normal median over 40 seeds, DIRECT-57)
   '5-8': 155, // where she stopped: the direct level direct/level58.ts (castBots' quick median)
   '5-9': 145, // table for one: the direct level direct/level59.ts, thirteen rooms (castBots' quick median)
+  '6-4': 160, // Low Tide: the direct level direct/level64.ts (castBots' quick median, forty seeds, a real thumb)
 };
 export const stageSeconds = (id: string): number => STAGE_SECONDS[id] ?? EXPERT_SECONDS;
 /** 4-8's length (STAGE_SECONDS: about three minutes for a quick player) */
