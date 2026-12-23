@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Wed 12-23, 11:34 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Wed 12-23, 11:50 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time comes from `date`.
 The lead's branch: `claude/practical-hopper-ddpvwh` (the only one this session may push). Helpers read RULES.md, cards and methods from `ccr-30301e37-pzupmq`.
@@ -10,7 +10,7 @@ Everything before 11 AM today, with every hash and ruling: `reference/archive/st
   and I have a reset that I have to use before the 25th. So we can go full throttle."
 - **His bar** (12-22, on 4-9): "just thrown together... Dont know where to climb... dont ever half ass a level like this again". No level goes out before the lead has gone through it at phone size, both shapes,
   and Matt has seen pictures. A release PR only on his word "push". Harder as the game goes; finished worlds are not gone back over.
-- **Lane looks** every 30 minutes (send_later); next 11:47 (trig_01Y6k7T7PgyBPir34Af2LCEz).
+- **Lane looks** every 30 minutes (send_later); next 12:17 (trig_01Ms4mwYYNc6WX1xGqiUP1LZ).
 
 ## WAITING FOR MATT
 1. **"yes, take the eight unused props out"**, typed in the chat "ENG-W5JOIN: one base for World 5's levels" (asked 10:49; needed ~12:45; artUse is red without it).
@@ -20,8 +20,8 @@ Everything before 11 AM today, with every hash and ruling: `reference/archive/st
 
 ## RELEASE B = 0.10.21: 5-5 to 5-9, and 4-9's two blind glides
 - **One base with all five levels: t-eng-w5join 0b0f84985a21929472643e2af97f562a0aecb320** (before J9). CHECKED: the lead played all five on it, kid, Normal, both shapes, every door reached: 5-5 182 s, 5-6 196 s (3 hearts), 5-7 160 s, 5-8 247 s, 5-9 189 s (`scratchpad/pj12`). Newer tip 648eeb3999 has ENG-W5T 7f9b49726 and 5-6 ae8cb86ff.
-- **CLOCK:** ENG-LIGHT 11:45, REL-51 11:30; 5-5 and 5-7 12:00; 5-9 12:20 (decide 12:30); J9 ~12:45; full set home ~1:40; the lead plays J9 (and 2-8); pictures to Matt; then ask about a release.
-- **The full set on J9:** ENG-W5JOIN, REL-52 (share 1), ENG-W6A (share 3), REL-51; READ-1 and READ-2 spare; drawcheck, clipcheck, kbdcheck DIRECT-58; bots 1 to 12 both settings; ENG-W5D floors and heldcheck by hand.
+- **CLOCK:** ENG-LIGHT 9f67f7f8e63d5e92b274ef754ff0bed9650a3be5 taken (one more small hash 12:15: 5-5 dusk end sideways x 21,090 to 22,200 needs mist); 5-7 12:00 to 12:15; 5-9 at 93a2cdec, final 12:20; J9 ~12:45; full set home ~1:40; the lead plays J9 (and 2-8); pictures to Matt; then ask about a release. ENG-W5JOIN has 5-5, 5-6, REL-51 and ENG-LIGHT joined, pushing.
+- **The full set on J9:** ENG-W5JOIN, REL-52 (share 1), ENG-W5T (share 3), REL-51 (share 4); READ-1 castBots on 5-7; DIRECT-56 w3Tower alone; drawcheck, clipcheck, kbdcheck DIRECT-58; bots 1 to 12 both settings; ENG-W5D floors and heldcheck by hand. REL-51 drawcheck 5-1 to 5-9 and 4-3 PASS on 6f791d1d9.
 | Level | In the base | Still to come |
 |---|---|---|
 | 5-5 | c9cf80369 | LAST HASH b6da92d047f61b5117d856ead8bac82b72ebd252, twelve stills opened by the lead, taken for J9; a light sheet at the dusk end (x 20,713, sideways) to be looked at by DIRECT-55 |
@@ -38,20 +38,20 @@ Everything before 11 AM today, with every hash and ruling: `reference/archive/st
 ## WORLD 6 (plan `design/v2/w6-plan.md`; base t-eng-w6a: 9f2441b66bf PROVEN by its builder; head c820d7ff4c73c1318aaf536b41879977bdeebec2 joins claw, mud, tide, its lock running). Next for ENG-W6A: square tree tops upright in the skies (the lead's find), light on earth/sand/water (DIRECT-64's copper), smudge behind him, the brushstroke, herd and lights, help ladder
 | Level | Who | Where it is |
 |---|---|---|
-| 6-1 | DIRECT-61 | 48c3321e0 played whole by the lead (140.5 s, 0 hearts): sent back 11:28 (costs nothing, second half one picture, no maze, start box); ENG-W6BASKET makes the breaking walk of planks, stills 12:25; again 12:45 |
-| 6-2 | DIRECT-62 | 8d82213d7b3ec3ad92fcc2472553c469e22c136a: real level, all beats opened by the lead 11:32; look right; beat 7 sticks first-timers, 5 to 9 too alike until reeds, landing and mud bank are seen; trunks on claw roots redrawn by ENG-STEPFOOT 12:40 |
-| 6-3 | DIRECT-63 | f2533b60a: all nine beats ACCEPTED from stills; RULED: the high road hangs on two lianas (ENG-W6BASKET, 12:50); child 0 to 1, aim 4: two harder places; x 15,460 to 15,790 a trap to cure |
-| 6-4 | DIRECT-64 | look ACCEPTED (copper evening, light leaning out of his own hole: road-evening.jpg); f55192e12: third root wall, trap at walls cured 3/3, 23/23 runs out; 45 minutes for the real level started on c820d7ff4 |
-| 6-6 | DIRECT-58 | plan GO 11:26 (one pool in two halves), laid as a gray toy, bots 2:16; on its own branch t-direct-58; beats 1 to 4 and a stranger's test 1:00; ENG-W6LIGHTS: the boat comes to him, bots in beat 6, Dot away, by 12:25 |
-| 6-8 | DIRECT-68 | plan GO 11:24: he draws THE HOME TREE, 4,850 tall, gray stays 440 behind; stills of beats 1, 4, 5 12:50; needs a claw root in mid-climb (ENG-STEPFOOT 12:15) and ink for lianas, a sun (ENG-W6STROKE 12:20) |
-| 6-5 | DIRECT-65 | started 11:33 on c820d7ff4; plan (a) first, waits for the lead's GO |
+| 6-1 | DIRECT-61 | sent back 11:28 (costs nothing, no maze, start box); the breaking floor of planks 6b849c3a35ecc727003c9c77e3de7297052c070f ACCEPTED (its lock running); the lead plays again 12:45 |
+| 6-2 | DIRECT-62 | f7c55e65f: all beats and six new pictures ACCEPTED; first-timer 3 to 6 with a lapse; one tree moves from beat 7 to the crux; the lead plays it on the join with "He said excuse me" |
+| 6-3 | DIRECT-63 | all nine beats ACCEPTED; takes the hung boards (`hung: 'board'`, 6b849c3a3); child 0 to 1, aim 4: stampede by decisions on the herd's new backs |
+| 6-4 | DIRECT-64 | real level plays out and home 10 of 10 (2:10 to 3:22), 26 places opened by the lead; far too easy (0.1 tries): long puddles, nearer gray, a fish in the last two; black slab under the door, floating stumps, cut sand edges sent back; needs the join |
+| 6-6 | DIRECT-58 | beats 1 to 4 and a stranger's test 1:00; boat, climb round, Dot away done (ENG-W6LIGHTS 2f6f841fb); Flicker and Otter as speakers 12:20, the V at night 12:50 (ENG-W6LIGHTS) |
+| 6-8 | DIRECT-68 | b109bfc90: beats 1, 4, 5 ACCEPTED from stills (the prettiest of World 6); too easy, too short (1:40); 5b to 8 now on the mid-climb claw root 71059be16; traces why a miss puts him back too far |
+| 6-5 | DIRECT-65 | plan GO 11:52 (0566c5b78): crux and beat 9 first, stills 1:15; World 7 must teach the harpy; goal "Keep up with Dot." |
 | 6-9 | DIRECT-69 (session_01FhBbYKoVhBZEm1dN6K35jS) | made 11:09, not started (limit on running sessions): ONE message when a place is free, never a second session |
 | 6-7 | DIRECT-56 | walked gray plan 1:15, on its own branch t-direct-56; then J9 checks first |
 Pieces ACCEPTED by eye (each still owes lock, bots, faults): the V; claw FROZEN 86f9e3bbf0e5f2358e6f47012dc3052e316134b8; tide and long look c6c66f598; herd 735f77ed6 (birds, trembling water, far herd, yawns); basket 1f796e3ed (all); fireflies 5aedf475f;
-leaf 8a6381ee015ee5edaee8f9f73585ae6fa1684986 (393 of 420 test files NOT run); basket proven b4668aab2; brushstroke with ink and sun 8326ed51112c3d24c782fc48607b791e8cf245cb (never c31655fd1); tide 12e25dd5e; mud 5ea10d014. Mud: move yes, look by ART-W6; teaching cards by the deed (ENG-W6MUD, `unless`/`does`). ENG-W6A's list: V jobs (a) to (d), skies, the help ladder's line for a spear, joins.
+leaf 8a6381ee015ee5edaee8f9f73585ae6fa1684986 (393 of 420 test files NOT run); basket proven b4668aab2; brushstroke with ink and sun 8326ed51112c3d24c782fc48607b791e8cf245cb (never c31655fd1); tide 12e25dd5e; mud 5ea10d014. Mud: move yes, look by ART-W6; teaching cards by the deed (ENG-W6MUD, `unless`/`does`). **ENG-W6A's ONE JOIN, first of all:** tide 62730b9ee and mud ac59ce5cc, claw 71059be16, lights 2f6f841fb, leaf 8a6381ee0, then herd, basket, stroke as their locks go green; first push 12:20. Then "He said excuse me", blue-gray puddles in 6-4, smudge, smear in 6-3. The hand must learn to count a fall into gray (ENG-BOTS2, after 5-9).
 
 ## WORLD 7
-Face stones toy 4a470ac03 played four times by the lead to the way out; Normal breath 2.0 s, Easy 2.5, new page 11:50, one more play, then a private link for Matt.
+**Talking stones, Matt's private page: https://claude.ai/artifact/EVe2qdFcRSPheVegQnZAvg** (slug 6d467321-b91e-471d-af87-47075b201add, 59139d166; played by the lead to the way out, both shapes). After he has played, ask one at a time: 1. The first time a face opened its eyes and nothing moved yet, what did you think was happening? 2. By the last stones, what were you doing while they made up their minds? 3. Was the wait too short, too long, or about right, and would you want to do another one? His plays (number at the top left, Plays, Copy) go to ENG-W7FACE.
 
 ## NUMBERS WORTH KEEPING
 The hand 1.1: tools/difficulty/hand.ts at 3816c9b69 (t-direct-58). Timing tool d2e19ce63 (t-eng-longframes), bar 1.2x of 4-3. A play build must contain ba83039a1. `scratchpad/pj8/run.sh <worktree> <out> 5-8:kid:3:normal ...` plays a build.
