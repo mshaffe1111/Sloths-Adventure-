@@ -65,7 +65,7 @@ function step(dt){t+=dt;saidT-=dt;finger-=dt;wide=Math.max(0,wide-dt*.8);safe-=d
 function copy(n){const at=hand.x;
   if(n.k==='punch'){const rune=n.x>318&&n.f>0;const soft=boom(rune?376:at,rune?72:50,rune?7:3);
     if(rune&&!soft){   // if there is something soft in the way he stops short, and it doesn't count
-     if(play){play=0;say('It cracked! But... I only tapped it.',2.6)}crack++;waves.push({x:350,d:-1,v:230,r:345,h:22});if(crack>=3){won=6;say('',0)}}}
+     if(play){play=0;say('It cracked! But... I only tapped it.',2.6)}crack++;waves.push({x:350,d:-1,v:230,r:345,h:22});if(crack>=3){won=6;say('',0);waves=[];todo=[];marks=[];safe=9}}}
   else{boom(at,46,play?1:4);if(!play)for(const d of[-1,1])waves.push({x:at+d*34,d,v:200,r:50,h:14})}}
 // ---- drawing
 const sx=a=>X0+a*S,sy=a=>FY-a*S,el=(a,b,r,s,f,o)=>{x.fillStyle=f;x.beginPath();x.ellipse(sx(a),sy(b),r*S,s*S,0,0,7);x.fill();if(o){x.strokeStyle=o;x.lineWidth=1.6*S;x.stroke()}};
@@ -75,7 +75,7 @@ function golem(look,w,smile){rr(62,150,316,330,46,'#5d6470','#3a3f49');rr(20,40,
   for(const s of[-1,1]){const ex=220+s*70;el(ex,330,40,17+w*13,'#23262d');el(ex+look*13,330-(1-w)*3,13+w*3,13+w*3,'#ffd98a');el(ex+look*13,330-(1-w)*3,5,5,'#fff6dc')}
   x.fillStyle='#6d7582';x.beginPath();x.moveTo(sx(203),sy(318));x.lineTo(sx(237),sy(318));x.lineTo(sx(250),sy(252));x.lineTo(sx(190),sy(252));x.fill();
   line([[160,222+smile*8],[190,218-smile*4],[220,216-smile*8],[250,218-smile*4],[280,222+smile*8]],8,'#23262d');el(130,414,40,8,'#6f8069');el(290,476,60,9,'#6f8069')}
-function rune(n){rr(384,0,90,520,0,'#454b57');for(let i=0;i<3;i++){const r=46-i*13;x.strokeStyle=i===0&&n>=3?'#4f5663':'#e8dfc4';x.lineWidth=(i===0?6:5)*S;x.globalAlpha=i===0?1:.45;x.beginPath();x.ellipse(sx(406),sy(62),r*.42*S,r*S,0,0,7);x.stroke()}x.globalAlpha=1;
+function rune(n){rr(384,0,90,520,0,'#454b57');for(let i=0;i<3;i++){const r=46-i*13;if(i===0&&n>=3&&won>0){const f=6-won,y0=Math.max(18,62-420*f*f);x.strokeStyle='#e8dfc4';x.lineWidth=6*S;x.beginPath();x.ellipse(sx(406-Math.min(1,f*2)*26),sy(y0),r*(.42+.5*Math.min(1,f*2))*S,r*(1-.68*Math.min(1,f*2))*S,0,0,7);x.stroke()}x.strokeStyle=i===0&&n>=3?'#4f5663':'#e8dfc4';x.lineWidth=(i===0?6:5)*S;x.globalAlpha=i===0?1:.45;x.beginPath();x.ellipse(sx(406),sy(62),r*.42*S,r*S,0,0,7);x.stroke()}x.globalAlpha=1;
   const cr=[[[392,96],[404,82],[398,72]],[[393,42],[406,34],[401,20]],[[388,68],[402,60],[394,50]]];for(let i=0;i<n;i++)line(cr[i],4,'#191b21')}
 function drawHand(h,k){const up=h.act==='hop'?Math.sin(Math.PI*Math.min(1,h.k||0))*120:0,a=h.x,b=h.y+up,f=h.f,st='#8b93a0',ed='#3a3f49';
   const l=a<220?-1:1,j=[a+l*34,b*.4+146],sh=[220+l*190,b*.2+158];line([[a,b+92],j,sh],42,'#3a3f49');line([j,sh],38,'#5c6470');line([[a,b+92],j],38,'#737c89');
@@ -86,7 +86,8 @@ function pokey(p){const a=p.x,b=p.y,f=p.f,w=p.air?6:Math.sin(p.walk)*7;x.save();
   line([[a-7,b+18],[a-8+w,b+3]],10,'#8a5a34');line([[a+7,b+18],[a+8-w,b+3]],10,'#8a5a34');el(a,b+33,18,23,'#b3763f');el(a+f*3,b+31,11,15,'#ecd2a4');
   if(p.punch>0)line([[a+f*10,b+42],[a+f*42,b+42]],11,'#8a5a34');else line([[a-f*2,b+44],[a+f*15,b+26+w*.5]],10,'#8a5a34');
   el(a,b+66,20,18,'#b3763f');el(a+f*3,b+64,14,12,'#f3e2bf');for(const s of[-6,6]){el(a+f*3+s,b+65,5.5,4,'#6d4526');el(a+f*4+s,b+65,2.2,2.6,'#120b06')}el(a+f*4,b+59,3,2.2,'#120b06');x.restore()}
-const bubble=(s,a,b)=>{x.textAlign='center';x.font=`700 ${Math.max(15,15*S)}px system-ui,sans-serif`;const w=x.measureText(s).width+26,q=Math.max(w/2+6,Math.min(W-w/2-6,sx(a)));x.fillStyle='#fffdf2';x.beginPath();x.roundRect(q-w/2,sy(b)-30,w,32,13);x.fill();x.fillStyle='#22252c';x.fillText(s,q,sy(b)-9)};
+// one voice at a time, and the tail says whose: down to Pokey, up to the giant's mouth
+const bubble=(s,a,b,up)=>{x.textAlign='center';x.font=`700 ${Math.max(15,15*S)}px system-ui,sans-serif`;const w=x.measureText(s).width+26,q=Math.max(w/2+6,Math.min(W-w/2-6,sx(a)));x.fillStyle='#fffdf2';x.beginPath();x.roundRect(q-w/2,sy(b)-30,w,32,13);x.fill();const m=Math.max(q-w/2+22,Math.min(q+w/2-22,sx(a))),e=up?sy(b)-29:sy(b)+1;x.beginPath();x.moveTo(m-9,e);x.lineTo(m+9,e);x.lineTo(sx(a),e+(up?-20:13));x.fill();x.fillStyle='#22252c';x.fillText(s,q,sy(b)-9)};
 function draw(){x.fillStyle='#2b2f38';x.fillRect(0,0,W,H);x.save();if(shake>0)x.translate(Math.sin(t*90)*shake*.7,Math.cos(t*70)*shake*.5);
   for(let i=-6;i<12;i++)rr(i*110-30,0,34,560,4,'#323742');
   const look=Math.max(-1,Math.min(1,(hand.x-220)/170));golem(look,Math.max(wide,play?.35:.45),Math.min(1,.25+count.copied*.12));rune(crack);
@@ -97,8 +98,8 @@ function draw(){x.fillStyle='#2b2f38';x.fillRect(0,0,W,H);x.save();if(shake>0)x.
   drawHand(hand,finger);pokey(P);for(const w of waves){x.fillStyle='#e8ecf2';x.beginPath();x.moveTo(sx(w.x-15),sy(0));x.quadraticCurveTo(sx(w.x+w.d*2),sy(w.h*2.1),sx(w.x+15),sy(0));x.fill()}
   for(const d of dust)el(d.x,d.y,5,5,'#c3c9d2');x.restore();
   if(!play)for(let i=0;i<5;i++){x.globalAlpha=i<hearts?1:.25;x.fillStyle='#d9534f';x.beginPath();x.arc(18+i*22,20,7.5,0,7);x.fill()}x.globalAlpha=1;
-  if(saidT>0&&said)bubble(said,P.x,P.y+112);
-  if(won>0&&won<4.6)bubble('One ring down. You... hop. I... hop.',220,196)}
+  if(saidT>0&&said&&!won)bubble(said,P.x,P.y+112);
+  if(won>0&&won<4.6)bubble('One ring down. You... hop. I... hop.',220,150,1)}
 function size(){const d=Math.min(2,devicePixelRatio||1);W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);S=Math.min(W/WW,H/560);X0=(W-WW*S)/2;FY=H-46*S}
 new ResizeObserver(size).observe(c);size();
 // ---- his hands: drag along to walk, flick up to hop, tap to punch
