@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World 9: pick your old games</title>
+<style>
+:root{color-scheme:light}*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fbd0c4;color:#35100c;font:17px/1.42 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1180px;margin:0 auto;padding:20px max(14px,3vw) 24px}
+h1{margin:0;font-size:29px;line-height:1.12;text-wrap:balance}h2{margin:0;font-size:25px;font-weight:400;line-height:1.15}h3{margin:0;font-size:20px;line-height:1.2;text-wrap:balance}
+p{margin:8px 0 0;max-width:64ch}
+section{background:var(--b);color:var(--i)}.hr{margin-top:2px;font-weight:700}
+.gs{display:grid;gap:14px;margin-top:16px}
+article{background:#fffaf0;color:#2a1810;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;outline:4px solid transparent;cursor:pointer}
+article.on{outline-color:#ff5d3a}
+canvas{display:block;width:100%;aspect-ratio:640/400;background:#2c313b}
+.tx{padding:12px 14px 12px}.tx p{margin-top:5px}
+.yr{margin-top:0!important;font-size:15px;color:#6b4a35}.tag{display:inline-block;margin-bottom:6px;padding:2px 10px;border-radius:12px;background:#ffd08a;font-weight:700;font-size:15px}
+button{font:inherit;font-weight:700;min-height:48px;border-radius:24px;border:2px solid #2a1810;background:none;color:#2a1810;padding:0 20px;cursor:pointer}
+article button{margin:auto 14px 14px}.on button{background:#ff5d3a;border-color:#ff5d3a;color:#2a0b02}
+summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer;color:#6b4a35}summary::after{content:"+";margin-left:8px;font-size:20px}details[open]>summary::after{content:"\2013"}summary:focus-visible,button:focus-visible{outline:3px solid #1f6fb5;outline-offset:2px}
+#end{background:#2b0f18;color:#ffeee8}#end button{border-color:#ffd98a;color:#ffd98a}ul{list-style:none;margin:12px 0 16px;padding:0}li{padding:7px 0;border-bottom:1px solid #e8f0ff33}
+@media(min-width:760px){.gs{grid-template-columns:repeat(2,minmax(0,1fr))}.gs article:nth-child(2):last-child{grid-column:1/-1}.star{grid-column:1/-1;display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:1fr auto}.star canvas{grid-row:1/3;align-self:center}}
+</style></head><body>
+<div class="in"><h1>World 9: pick your old games</h1><p>The Volcanic Jungle, one hot day. Somebody up there has wanted a visitor for a hundred years, and has no idea how you do it. Pokey doesn’t see him till the end, but they have been playing together all the time.</p><p>Every level is built around an old game, 1978 to 1990 (one is even older). The card with the moving picture is my first choice. Tap one in each level, then copy your picks at the bottom.</p></div>
+<main id="lv"></main>
+<div id="end"><div class="in"><h2>Your picks</h2><ul id="pl"></ul><button id="copy" type="button">Copy my picks</button> <span id="ok" role="status"></span><p>9-10, the Drake, has nothing to pick: it is the game from 9-4 again, with his whole breath behind it. That is why 9-4 is the one I would fight for.</p><p>Quick sketches, not the game’s art. Nothing here is built or has been played. What I say about the old games comes from web searches and from memory.</p></div></div>
+<script>{
+@films
+@game
+}</script></body></html>

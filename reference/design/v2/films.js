@@ -30,4 +30,17 @@ const wall=(c='#2c313b',d='#303641')=>{x.fillStyle=c;x.fillRect(0,0,640,400);x.f
 const fall=(a,w,y0,y1,s=1)=>{if(y1<=y0)return;x.fillStyle=WATER;x.fillRect(a,y0,w,y1-y0);x.save();x.beginPath();x.rect(a,y0,w,y1-y0);x.clip();for(let i=0;i<5;i++)for(let k=-1;k<5;k++)ln([[a+10+i*(w-20)/4,k*110+(T0*260*s+i*37)%110],[a+10+i*(w-20)/4,k*110+(T0*260*s+i*37)%110+46]],4,'#8fd6b8');x.restore()};
 const splash=(t,t0,a,b)=>{const v=t-t0;if(v<0||v>.7)return;for(let i=0;i<8;i++){const g=(i-3.5)*34;el(a+g*v,b-150*v*(1-Math.abs(i-3.5)/6)+320*v*v,5,5,'#8fd6b8')}};
 const wind=(t,a,w,v)=>al(v,()=>{for(let i=0;i<7;i++){const y=30+i*54,s=(t*300+i*83)%(w+80)-40;x.save();x.beginPath();x.rect(a,0,w,400);x.clip();ln([[a+s,y],[a+s+34,y-5],[a+s+56,y]],4,'#dfe8f2');x.restore()}});
-
+// night, sleep, leaf, Dot, moth, the two thumbs
+const Y='#ffd34d',B='#6b4a30',LEAF='#6fa14a';
+const night=(a='#232a4d',b='#2a3259')=>{x.fillStyle=a;x.fillRect(0,0,640,400);x.fillStyle=b;for(const[c,d,r]of[[90,60,90],[300,30,120],[560,90,130],[430,330,110],[140,300,100]])el(c,d,r,r*.7,b);for(let i=0;i<14;i++)el((i*137)%640,(i*71)%220,1.8,1.8,'#cfd8ff')};
+const bough=(a,b,w,h=22)=>{rr(a,b,w,h,11,B,'#3a2a1c');x.fillStyle='#8a6645';x.fillRect(a+9,b+2,w-18,5)};
+const fly=(a,b,r=5)=>{al(.3,()=>el(a,b,r*2.6,r*2.6,Y));el(a,b,r,r,'#fff3b0')};
+const zz=(t,a,b)=>{for(let i=0;i<3;i++){const v=(t*.45+i/3)%1;al(1-v,()=>{x.fillStyle='#dfe6ff';x.font=`700 ${14+v*14}px system-ui,sans-serif`;x.fillText('z',a+v*24,b-v*44)})}};
+// asleep: the eyes shut
+const sleeper=(p,o={})=>{pokey(p,o);const f=o.f||p.f;for(const s of[-6,6]){el(p.x+f*3+s,p.y-63,6,4.6,'#8a5f3c');ln([[p.x+f*4+s-4,p.y-62],[p.x+f*4+s,p.y-60],[p.x+f*4+s+4,p.y-62]],2.2,'#120b06')}};
+const leaf=(a,b,w=46)=>{x.fillStyle=LEAF;x.strokeStyle='#3d5f26';x.lineWidth=2.4;x.beginPath();x.moveTo(a-w,b);x.quadraticCurveTo(a,b-44,a+w,b);x.quadraticCurveTo(a,b-14,a-w,b);x.fill();x.stroke()};
+const dot=(a,b,o={})=>{x.save();x.translate(a,b);el(0,0,15,12,'#4fb06a','#2c6b3d');ln([[-13,2],[-26,8]],4,'#2c6b3d');ln([[-13,-1],[-27,0]],4,'#3a8a51');el(10,-9,9,8,'#4fb06a','#2c6b3d');ln([[18,-9],[34,-6]],3,'#33302a');if(o.shut)ln([[8,-10],[14,-10]],2,'#120b06');else el(12,-11,2,2.2,'#120b06');x.restore()};
+const bloom=(a,b)=>{al(.35,()=>el(a,b,34,34,'#c9a8ff'));for(let i=0;i<6;i++)el(a+Math.cos(i*1.047)*12,b+Math.sin(i*1.047)*12,9,9,'#e7dbff');el(a,b,7,7,Y)};
+// the two thumbs, low in the corners: down (1) or off the glass (0)
+const thumbs=(l,r)=>{for(const[a,v]of[[44,l],[596,r]]){x.lineWidth=4;x.strokeStyle='#ffffffaa';x.beginPath();x.arc(a,362,20,0,7);x.stroke();if(v)al(.85,()=>el(a,362,16,16,'#ffd98a'))}};
+const moth=(a,b,open)=>{for(const d of[-1,1]){x.fillStyle='#b9a7d8';x.strokeStyle='#54476e';x.lineWidth=3;x.beginPath();x.moveTo(a,b);x.lineTo(a+d*70*open,b-34*open-6);x.lineTo(a+d*62*open+d*8,b+26);x.closePath();x.fill();x.stroke();if(open>.5)el(a+d*42*open,b-4,8,7,'#54476e')}el(a,b+4,13,24,'#8d78b5','#54476e');for(const d of[-1,1])if(open>.5)el(a+d*5,b-8,3,3,'#120b06');else ln([[a+d*3,b-10],[a+d*9,b-7]],3,'#120b06')};

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World 9: pick your old games</title>
+<style>
+:root{color-scheme:light}*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fbd0c4;color:#35100c;font:17px/1.42 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1180px;margin:0 auto;padding:20px max(14px,3vw) 24px}
+h1{margin:0;font-size:29px;line-height:1.12;text-wrap:balance}h2{margin:0;font-size:25px;font-weight:400;line-height:1.15}h3{margin:0;font-size:20px;line-height:1.2;text-wrap:balance}
+p{margin:8px 0 0;max-width:64ch}
+section{background:var(--b);color:var(--i)}.hr{margin-top:2px;font-weight:700}
+.gs{display:grid;gap:14px;margin-top:16px}
+article{background:#fffaf0;color:#2a1810;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;outline:4px solid transparent;cursor:pointer}
+article.on{outline-color:#ff5d3a}
+canvas{display:block;width:100%;aspect-ratio:640/400;background:#2c313b}
+.tx{padding:12px 14px 12px}.tx p{margin-top:5px}
+.yr{margin-top:0!important;font-size:15px;color:#6b4a35}.tag{display:inline-block;margin-bottom:6px;padding:2px 10px;border-radius:12px;background:#ffd08a;font-weight:700;font-size:15px}
+button{font:inherit;font-weight:700;min-height:48px;border-radius:24px;border:2px solid #2a1810;background:none;color:#2a1810;padding:0 20px;cursor:pointer}
+article button{margin:auto 14px 14px}.on button{background:#ff5d3a;border-color:#ff5d3a;color:#2a0b02}
+summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer;color:#6b4a35}summary::after{content:"+";margin-left:8px;font-size:20px}details[open]>summary::after{content:"\2013"}summary:focus-visible,button:focus-visible{outline:3px solid #1f6fb5;outline-offset:2px}
+#end{background:#2b0f18;color:#ffeee8}#end button{border-color:#ffd98a;color:#ffd98a}ul{list-style:none;margin:12px 0 16px;padding:0}li{padding:7px 0;border-bottom:1px solid #e8f0ff33}
+@media(min-width:760px){.gs{grid-template-columns:repeat(2,minmax(0,1fr))}.gs article:nth-child(2):last-child{grid-column:1/-1}.star{grid-column:1/-1;display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:1fr auto}.star canvas{grid-row:1/3;align-self:center}}
+</style></head><body>
+<div class="in"><h1>World 9: pick your old games</h1><p>The Volcanic Jungle, one hot day. Somebody up there has wanted a visitor for a hundred years, and has no idea how you do it. Pokey doesn’t see him till the end, but they have been playing together all the time.</p><p>Every level is built around an old game, 1978 to 1990 (one is even older). The card with the moving picture is my first choice. Tap one in each level, then copy your picks at the bottom.</p></div>
+<main id="lv"></main>
+<div id="end"><div class="in"><h2>Your picks</h2><ul id="pl"></ul><button id="copy" type="button">Copy my picks</button> <span id="ok" role="status"></span><p>9-10, the Drake, has nothing to pick: it is the game from 9-4 again, with his whole breath behind it. That is why 9-4 is the one I would fight for.</p><p>Quick sketches, not the game’s art. Nothing here is built or has been played. What I say about the old games comes from web searches and from memory.</p></div></div>
+<script>{
+// the little films: what w7-ideas-page and w8-picks-page draw with (SCOUT-W7, 12-23). World 640 by 400, y DOWN, Pokey 84 tall. way() is a walk with hops in it.
+const E='#343943',ST='#8f99a9',WATER='#4fae8c';let x,T0=0;
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),u=(t,a,b)=>cl((t-a)/(b-a)),ez=v=>v*v*(3-2*v),mix=(a,b,v)=>a+(b-a)*v;
+const el=(a,b,r,s,f,o)=>{x.fillStyle=f;x.beginPath();x.ellipse(a,b,Math.abs(r),Math.abs(s),0,0,7);x.fill();if(o){x.strokeStyle=o;x.lineWidth=2;x.stroke()}};
+const rr=(a,b,w,h,r,f,o)=>{x.fillStyle=f;x.beginPath();x.roundRect(a,b,w,h,r);x.fill();if(o){x.strokeStyle=o;x.lineWidth=2.4;x.stroke()}};
+const ln=(p,w,f)=>{x.strokeStyle=f;x.lineWidth=w;x.lineCap=x.lineJoin='round';x.beginPath();p.forEach((v,i)=>i?x.lineTo(v[0],v[1]):x.moveTo(v[0],v[1]));x.stroke()};
+const al=(a,f)=>{x.save();x.globalAlpha*=cl(a);f();x.restore()};
+// a way: [t0,t1,x0,y0,x1,y1,height of the hop or 0]. Between two of them he stands
+function way(t,W){let r={x:W[0][2],y:W[0][3],f:1,go:0,air:0};for(const[a,b,p,q,c,d,h]of W){if(t<a)break;const v=u(t,a,b);r={x:mix(p,c,v),y:mix(q,d,v)-(h?4*h*v*(1-v):0),f:c<p?-1:c>p?1:r.f,go:v<1&&!h,air:v<1&&!!h}}return r}
+function pokey(p,o={}){const f=o.f||p.f,br='#b3763f',dk='#8a5a34',w=p.air?6:p.go||o.trot?Math.sin(T0*13)*7:0;x.save();x.translate(p.x,p.y);
+  ln([[-7,-18],[-8+w,-3]],10,dk);ln([[7,-18],[8-w,-3]],10,dk);el(0,-33,18,23,br);el(f*3,-31,11,15,'#ecd2a4');ln(o.knock?[[f*4,-42],[f*26,-44]]:[[-f*2,-44],[f*15,-26-w*.5]],10,dk);
+  el(0,-64,20,18,br);el(f*3,-62,14,12,'#f3e2bf');for(const s of[-6,6]){el(f*3+s,-63,5.5,4,'#6d4526');el(f*4+s,-63,2.2,2.6,'#120b06')}el(f*4,-57,3,2.2,'#120b06');al(.3,()=>el(-f*20,-72,11,11,'#ffe08a'));el(-f*20,-72,4,4,'#fff1b8');x.restore()}
+// a sentry: hat 0..1 lifted, shut: asleep, dust: how deep it lies on his feet
+function sentry(a,b,o={}){const st=o.shut?'#838b97':'#a0a8b5',ed='#3a3f49',w=o.go?Math.sin(T0*9)*7:0,h=(o.hat||0)*20,f=o.f||1;x.save();x.translate(a,b);
+  ln([[-7,-16],[-7+w,-4]],10,ed);ln([[7,-16],[7-w,-4]],10,ed);ln([[-7,-16],[-7+w,-4]],7,st);ln([[7,-16],[7-w,-4]],7,st);rr(-16,-58,32,44,7,st,ed);rr(-14,-84,28,27,7,st,ed);
+  if(o.shut)for(const q of[-6,6])ln([[q-3,-70],[q+3,-70]],2.6,'#23262d');else for(const q of[-5,6])el(f*3+q,-71,2.8,3.4,'#23262d');if(o.arms)for(const s of[0,8])ln([[f*12,-48+s],[f*36,-54+s]],7,ed);
+  if(h>2)ln([[f*14,-50],[f*22,-70],[f*13,-88-h*.6]],6,ed);rr(-17,-90-h,34,7,3,'#6d7582',ed);rr(-11,-106-h,22,17,4,'#6d7582',ed);
+  if(o.dust){x.fillStyle='#d8cdb4';x.beginPath();x.moveTo(-26,2);x.quadraticCurveTo(-12,-14*o.dust,0,-12*o.dust);x.quadraticCurveTo(14,-15*o.dust,26,2);x.fill()}x.restore()}
+// a stone with a face: open 0..1
+function face(a,b,w,h,open,o={}){rr(a-w/2,b,w,h,8,o.col||ST,E);x.fillStyle='#b4bcc8';x.fillRect(a-w/2+8,b,w-16,4);const s=w*.17,y=b+h*.52;for(const d of[-1,1]){if(open<.15)ln([[a+d*s-6,y],[a+d*s,y+3],[a+d*s+6,y]],2.6,E);else{el(a+d*s,y,6.5,6.5*open,'#fff6dc',E);el(a+d*s,y,2.4,2.8*open,E)}}}
+const plain=(a,b,w,h=22)=>{rr(a,b,w,h,3,'#5b6373');x.fillStyle='#a3abba';x.fillRect(a,b,w,5)};
+// a great round head seen from the side or the front. look -1..1, bite 0..1
+function head(a,b,r,rot,o={}){x.save();x.translate(a,b);x.rotate(rot);el(0,0,r,r,ST,E);const l=(o.look||0)*r*.22;if(o.ears)for(const d of[-1,1])rr(d*r*.98-r*.13,-r*.3,r*.26,r*.5,8,'#7d8696',E);
+  for(const d of[-1,1]){el(l+d*r*.34,-r*.2,r*.16,r*.16*(o.shut?.25:1),'#fff6dc',E);el(l*1.4+d*r*.34,-r*.2,r*.06,r*.07*(o.shut?.3:1),E);ln([[l+d*r*.18,-r*.46],[l+d*r*.52,-r*.43]],r*.09,E)}rr(l-r*.1,-r*.16,r*.2,r*.34,6,'#7d8696',E);
+  const m=o.bite||0;rr(l-r*.34,r*.36-m*4,r*.68,r*(.1+m*.36),5,'#2b2f38',E);if(m>.2)for(let i=0;i<4;i++)rr(l-r*.3+i*r*.155,r*.37-m*4,r*.12,r*.1,2,'#e9e4d6');x.restore()}
+const breath=(t,t0,a,b,r=20)=>{const v=u(t,t0,t0+2);if(t<t0||v>=1)return;x.lineWidth=5;x.strokeStyle='rgba(255,217,138,.3)';x.beginPath();x.arc(a,b,r,0,7);x.stroke();x.strokeStyle='#ffd98a';x.beginPath();x.arc(a,b,r,-1.57,-1.57+6.283*(1-v));x.stroke()};
+const arrow=(a,b,c,d,f='#ff8a5c')=>{const g=Math.atan2(d-b,c-a);ln([[a,b],[c,d]],6,f);ln([[c-13*Math.cos(g-.6),d-13*Math.sin(g-.6)],[c,d],[c-13*Math.cos(g+.6),d-13*Math.sin(g+.6)]],6,f)};
+const petal=(a,b)=>{for(let i=0;i<5;i++)el(a+Math.cos(i*1.257)*7,b+Math.sin(i*1.257)*7,5.4,5.4,'#ff9ec4');el(a,b,4,4,'#ffe9a0')};
+const wall=(c='#2c313b',d='#303641')=>{x.fillStyle=c;x.fillRect(0,0,640,400);x.fillStyle=d;for(let i=0;i<5;i++)for(let k=0;k<8;k++)if((i+k)%2)x.fillRect(k*84-(i%2?42:0),i*82,82,80)};
+const fall=(a,w,y0,y1,s=1)=>{if(y1<=y0)return;x.fillStyle=WATER;x.fillRect(a,y0,w,y1-y0);x.save();x.beginPath();x.rect(a,y0,w,y1-y0);x.clip();for(let i=0;i<5;i++)for(let k=-1;k<5;k++)ln([[a+10+i*(w-20)/4,k*110+(T0*260*s+i*37)%110],[a+10+i*(w-20)/4,k*110+(T0*260*s+i*37)%110+46]],4,'#8fd6b8');x.restore()};
+const splash=(t,t0,a,b)=>{const v=t-t0;if(v<0||v>.7)return;for(let i=0;i<8;i++){const g=(i-3.5)*34;el(a+g*v,b-150*v*(1-Math.abs(i-3.5)/6)+320*v*v,5,5,'#8fd6b8')}};
+const wind=(t,a,w,v)=>al(v,()=>{for(let i=0;i<7;i++){const y=30+i*54,s=(t*300+i*83)%(w+80)-40;x.save();x.beginPath();x.rect(a,0,w,400);x.clip();ln([[a+s,y],[a+s+34,y-5],[a+s+56,y]],4,'#dfe8f2');x.restore()}});
+// night, sleep, leaf, Dot, moth, the two thumbs
+const Y='#ffd34d',B='#6b4a30',LEAF='#6fa14a';
+const night=(a='#232a4d',b='#2a3259')=>{x.fillStyle=a;x.fillRect(0,0,640,400);x.fillStyle=b;for(const[c,d,r]of[[90,60,90],[300,30,120],[560,90,130],[430,330,110],[140,300,100]])el(c,d,r,r*.7,b);for(let i=0;i<14;i++)el((i*137)%640,(i*71)%220,1.8,1.8,'#cfd8ff')};
+const bough=(a,b,w,h=22)=>{rr(a,b,w,h,11,B,'#3a2a1c');x.fillStyle='#8a6645';x.fillRect(a+9,b+2,w-18,5)};
+const fly=(a,b,r=5)=>{al(.3,()=>el(a,b,r*2.6,r*2.6,Y));el(a,b,r,r,'#fff3b0')};
+const zz=(t,a,b)=>{for(let i=0;i<3;i++){const v=(t*.45+i/3)%1;al(1-v,()=>{x.fillStyle='#dfe6ff';x.font=`700 ${14+v*14}px system-ui,sans-serif`;x.fillText('z',a+v*24,b-v*44)})}};
+// asleep: the eyes shut
+const sleeper=(p,o={})=>{pokey(p,o);const f=o.f||p.f;for(const s of[-6,6]){el(p.x+f*3+s,p.y-63,6,4.6,'#8a5f3c');ln([[p.x+f*4+s-4,p.y-62],[p.x+f*4+s,p.y-60],[p.x+f*4+s+4,p.y-62]],2.2,'#120b06')}};
+const leaf=(a,b,w=46)=>{x.fillStyle=LEAF;x.strokeStyle='#3d5f26';x.lineWidth=2.4;x.beginPath();x.moveTo(a-w,b);x.quadraticCurveTo(a,b-44,a+w,b);x.quadraticCurveTo(a,b-14,a-w,b);x.fill();x.stroke()};
+const dot=(a,b,o={})=>{x.save();x.translate(a,b);el(0,0,15,12,'#4fb06a','#2c6b3d');ln([[-13,2],[-26,8]],4,'#2c6b3d');ln([[-13,-1],[-27,0]],4,'#3a8a51');el(10,-9,9,8,'#4fb06a','#2c6b3d');ln([[18,-9],[34,-6]],3,'#33302a');if(o.shut)ln([[8,-10],[14,-10]],2,'#120b06');else el(12,-11,2,2.2,'#120b06');x.restore()};
+const bloom=(a,b)=>{al(.35,()=>el(a,b,34,34,'#c9a8ff'));for(let i=0;i<6;i++)el(a+Math.cos(i*1.047)*12,b+Math.sin(i*1.047)*12,9,9,'#e7dbff');el(a,b,7,7,Y)};
+// the two thumbs, low in the corners: down (1) or off the glass (0)
+const thumbs=(l,r)=>{for(const[a,v]of[[44,l],[596,r]]){x.lineWidth=4;x.strokeStyle='#ffffffaa';x.beginPath();x.arc(a,362,20,0,7);x.stroke();if(v)al(.85,()=>el(a,362,16,16,'#ffd98a'))}};
+const moth=(a,b,open)=>{for(const d of[-1,1]){x.fillStyle='#b9a7d8';x.strokeStyle='#54476e';x.lineWidth=3;x.beginPath();x.moveTo(a,b);x.lineTo(a+d*70*open,b-34*open-6);x.lineTo(a+d*62*open+d*8,b+26);x.closePath();x.fill();x.stroke();if(open>.5)el(a+d*42*open,b-4,8,7,'#54476e')}el(a,b+4,13,24,'#8d78b5','#54476e');for(const d of[-1,1])if(open>.5)el(a+d*5,b-8,3,3,'#120b06');else ln([[a+d*3,b-10],[a+d*9,b-7]],3,'#120b06')};
+
+// World 9, pick your old games (SCOUT-W7, 12-23, asked for by the lead). GAMES is the text, SCENE the nine films of the first choices. Second choices: Matt's own lists first.
+const WORLD=9,RED='#e2532f',HOT='#ffb35c',ROCK='#4a4550';
+const ember=(a='#4d2a2c',b='#5a3233')=>{x.fillStyle=a;x.fillRect(0,0,640,400);for(const[c,d,r]of[[90,60,90],[300,30,120],[560,90,130],[430,330,110],[140,300,100]])el(c,d,r,r*.7,b);for(let i=0;i<10;i++){const v=(T0*.12+i*.1)%1;al(.7*(1-v),()=>el((i*137)%640+Math.sin(T0+i)*8,400-v*400,2.4,2.4,HOT))}};
+const lava=(y,h=400)=>{x.fillStyle=RED;x.fillRect(0,y,640,h);ln([...Array(17)].map((_,i)=>[i*40,y+Math.sin(T0*2+i)*3]),6,HOT)};
+const rock=(a,b,w,h=24,c=ROCK)=>{rr(a,b,w,h,5,c,'#2a262f');x.fillStyle='#77707f';x.fillRect(a+5,b+2,w-10,4)};
+const coal=(a,b,r=13)=>{al(.35,()=>el(a,b,r*2.2,r*2.2,HOT));el(a,b,r,r,'#ffdf9a','#a8351a')};
+const puff=(a,b,r,k=1)=>al(k,()=>{x.strokeStyle='#d8d2cf';x.lineWidth=r*.34;x.beginPath();x.ellipse(a,b,r,r*.42,0,0,7);x.stroke()});
+const hunter=(a,b,o={})=>{const c=o.c||'#c98a3f';x.save();x.translate(a,b);x.scale(o.f||1,1);rr(-40,-44,72,30,14,c,'#3a2a1c');for(const q of[-28,-12,12,24])ln([[q,-18],[q+(o.go?Math.sin(T0*10+q)*5:0),-2]],8,c);ln([[-38,-34],[-58,-50]],7,c);el(36,-46,17,15,c,'#3a2a1c');for(const q of[28,44])el(q,-60,5,5,c,'#3a2a1c');if(o.calm)for(const q of[32,43])ln([[q-3,-47],[q,-45],[q+3,-47]],2.4,'#120b06');else for(const q of[32,43])el(q,-47,2.4,2.8,'#120b06');if(o.hot)for(const q of[0,1])ln([[56+q*6,-66-q*8],[60+q*6,-58-q*8]],4,'#8fd0ff');x.restore()};
+const gourd=(a,b,full)=>{el(a,b-9,9,9,'#d9b36a','#5a4020');rr(a-4,b-26,8,10,3,'#d9b36a','#5a4020');if(full)el(a,b-10,5,5,'#6fc0e8')};
+const small=(p,k,o)=>{x.save();x.translate(p.x,p.y);x.scale(k,k);pokey({...p,x:0,y:0},o);x.restore()};
+const SCENE={
+ e1:{T:6.4,still:3.35,draw(t){ember('#8a5a58','#986662');lava(352);rock(-20,300,300,120);rock(500,300,160,120);
+   for(const[a,b]of[[226,268]]){ln([[a,300],[a,b]],5,'#3f6b34');for(let i=0;i<5;i++)el(a+Math.cos(i*1.257)*10,b+Math.sin(i*1.257)*10,8,8,'#f6e08a');el(a,b,6,6,'#7a4a2a')}
+   if(t<2.6)for(let i=0;i<5;i++)el(236+i*7+Math.sin(T0*4+i)*4,246-i*9,2.6,2.6,'#5a4020');
+   const wait=t>1.7&&t<2.9;const p=way(t,[[.2,1.7,40,300,214,300,0],[2.9,4.1,214,300,560,300,175]]);if(wait){x.save();x.translate(Math.sin(t*60)*u(t,1.8,2.9)*3,0);pokey({...p,f:1});x.restore();el(p.x+8,240,9,9,'#ff9a8a')}else pokey(p);
+   if(t>2.85&&t<3.4){al(1-u(t,3,3.4),()=>{for(let i=-3;i<=3;i++)ln([[196,250+i*5],[150-Math.abs(i)*-4,250+i*17]],5,'#fff6dc')});x.fillStyle='#fff6dc';x.font='700 34px system-ui,sans-serif';x.fillText('ACHOO!',40,170)}}},
+ e2:{T:6.6,still:2.6,draw(t){ember('#6a5450','#76605b');rock(20,350,250);rock(420,150,230);el(300,392,46,20,'#1e191c','#2a262f');const y=t<1.2?mix(400,350,u(t,0,1.2)):mix(350,128,ez(u(t,1.2,4.0))),k=1-u(t,4.3,5);
+   const bad=t*60;for(let i=0;i<9;i++)if(i!==3)al(.8,()=>{x.strokeStyle='#d8d2cf';x.lineWidth=6;x.beginPath();x.ellipse(150,20+bad%430,30+i%3*3,12,0,i*.7,i*.7+.45);x.stroke()});if(t>4.2)puff(300,-20+(t-4.2)*90,54);
+   puff(300,y,58,k);const p=t<.9?way(t,[[.2,.9,120,350,250,350,0]]):t<1.3?{x:mix(250,300,u(t,.9,1.3)),y:mix(350,352,u(t,.9,1.3))-60*u(t,.9,1.3)*(1-u(t,.9,1.3)),f:1,air:1}:t<4.05?{x:300,y:y+8,f:1}:way(t,[[4.05,4.6,300,136,450,150,56],[4.6,5.2,450,150,540,150,0]]);pokey(p);al(k,()=>{x.strokeStyle='#efeae7';x.lineWidth=15;x.beginPath();x.ellipse(300,y,58,24,0,.2,2.94);x.stroke()})}},
+ e3:{T:7.6,still:4.6,draw(t){ember();x.fillStyle='#2f2a33';x.fillRect(0,0,640,196);lava(318);rock(-20,312,130,100);rock(560,312,120,100);const n=Math.min(8,Math.floor((t-.5)/.72)+1),X=i=>112+i*56;
+   for(let i=0;i<8;i++){const born=.5+i*.72,gone=i<n-5?.5+(i+5)*.72:99;if(t<born)continue;const m=u(t,gone,gone+.5);if(m<1)al(1-m,()=>rr(X(i),310+m*14,54,24,5,m>0?'#a8442c':'#3a3d45','#1e1c22'));if(t<born+.35)for(let k=0;k<4;k++)al(1-u(t,born,born+.35),()=>el(X(i)+10+k*12,300-u(t,born,born+.35)*34,6,6,'#dfe6ee'))}
+   const px=mix(60,600,u(t,.7,6.8));const p={x:px,y:312,f:1,go:t>.7&&t<6.8};pokey(p);if(n<=8&&t<6.2)ln([[px+14,272],[px+40,268],[px+58,306]],6,'#7cc7ee');for(let i=0;i<5;i++)el(30+i*24,34,8,8,'#3a3d45','#d8d2cf')}},
+ e4:{T:10,still:1.4,draw(t){ember('#6e4a34','#7a553c');rock(-20,350,700,60);const sulk=t>5.1&&t<8,gx=sulk?mix(560,600,u(t,5.1,5.6)):500+Math.sin(T0*1.1)*40;al(sulk?.18:.4+.12*Math.sin(T0*2.4),()=>el(gx,sulk?380:250,130,130,HOT));rr(300,150,56,210,5,'#5d5562','#2a262f');for(let i=0;i<5;i++)ln([[306,186+i*36],[350,186+i*36]],3,'#4a4450');rock(-20,350,700,60);
+   const arc=(a,b,x0,x1,h)=>{const v=u(t,a,b);if(t>=a&&t<b)coal(mix(x0,x1,v),mix(300,300,v)-4*h*v*(1-v))};arc(.0,1.3,560,150,190);arc(1.3,2.5,150,560,190);arc(2.6,3.9,560,110,190);if(t>3.9&&t<5.1)coal(mix(110,-60,u(t,3.9,5.1)),330);arc(8,10,540,150,190);
+   if(sulk)for(const q of[6.0,6.5])if(t>q&&t<q+.9)puff(560,150-(t-q)*50,16+(t-q)*18,1-(t-q));for(let i=0;i<4;i++)rr(20+i*26,24,18,18,4,i<(t<1.3?1:t<3.9?2:2)?HOT:'#3a2f2c','#2a262f');
+   const p=way(t,[[0,.6,60,350,130,350,0],[2.7,3.4,130,350,60,350,0],[8.4,9.2,60,350,130,350,0]]);pokey(p,{f:1,knock:t>1.25&&t<1.6||t>9.85})}},
+ e5:{T:7.6,still:3.4,draw(t){x.fillStyle='#24181c';x.fillRect(0,0,640,400);const C=76,ox=170,oy=28,G=[[0,3],[0,2],[1,2],[1,1],[2,1],[2,0],[3,0],[3,1]],hop=(q,s)=>{const i=Math.max(0,Math.min(G.length-1,Math.floor(q))),j=Math.min(G.length-1,i+1),v=cl((q-i)*2.4);return[ox+(mix(G[i][0],G[j][0],v)+.5)*C,oy+(mix(G[i][1],G[j][1],v)+.62)*C-Math.sin(v*3.14)*26*s,i,v]};const q=t/.8,cool={};G.forEach((g,i)=>{if(q>i-.5+.9)cool[g]=1});
+   const b=q-3.2;const hit={};if(b>0)G.forEach((g,i)=>{if(b>i&&i===2)hit[g]=1});for(let a=0;a<4;a++)for(let r=0;r<4;r++){const c=cool[[a,r]]&&!hit[[a,r]];if(a===2&&r===3)continue;rr(ox+a*C+4,oy+r*C+4,C-8,C+4,8,c?'#26242b':'#8a2f1d','#120c0f');rr(ox+a*C+4,oy+r*C+4,C-8,C-10,8,c?'#4a4654':RED,'#120c0f');if(!c)al(.5,()=>rr(ox+a*C+16,oy+r*C+14,C-32,C-32,8,HOT))}
+   if(b>0){const[a,r]=hop(b,1);coal(a,r-14,17)}const[a,r]=hop(q,1);small({x:a,y:r+8,f:1,air:0},.62)}},
+ e6:{T:7.2,still:2.5,draw(t){ember('#5d5350','#69605c');for(const y of[190,360]){rock(-20,y,680,22)}rr(18,300,44,60,8,'#5d5562','#2a262f');el(40,300,22,8,'#6fc0e8','#2a262f');
+   const back=ez(u(t,3.0,4.0))*70,hx=t<2.2?mix(640,380,u(t,0,2.2)):380+back;hunter(hx,360,{f:-1,go:t<2.2||t>3&&t<4,hot:t<2.4,calm:t>2.5});const g=u(t,1.2,2.2);if(t<1.2)gourd(112,346,1);else if(t<2.25)gourd(mix(112,340,g),360,1);else if(t<3)gourd(344,322,1-u(t,2.4,2.9)>.4);else if(t<4.2)gourd(mix(344,112,u(t,3.2,4.2)),360,0);
+   hunter(t<4.6?mix(660,430,u(t,1.6,4.6)):430,190,{f:-1,go:t<4.6,hot:t<6,c:'#7a5a44'});hunter(t<5.2?mix(780,560,u(t,1.6,5.2)):560,190,{f:-1,go:t<5.2,hot:1,c:'#a07850'});if(t>4.4&&t<5.4)gourd(mix(112,396,u(t,4.4,5.4)),190,1);else if(t>=5.4&&t<6)gourd(396,176,1);else if(t>=6)gourd(mix(470,520,u(t,6,6.4)),178,1);
+   const p=way(t,[[4.0,4.35,86,360,86,190,60]]);pokey(p,{f:1,knock:t>1.1&&t<1.4||t>4.35&&t<4.7})}},
+ e7:{T:8,still:1.4,draw(t){ember('#4a3040','#553848');const c=t%4,out=c<2.2,v=out?Math.sin(u(c,0,2.2)*3.14):Math.sin(u(c,2.2,4)*3.14);rock(-20,300,130,120);rock(530,220,130,200);rock(280,250,60,200);for(let i=0;i<6;i++){const a=150+i*66+(i>1?40:0),s=(T0*(out?150:-150)+i*60)%260;const y=400-((s+260)%260);al(.25+.6*v,()=>ln([[a,y],[a-7,y-24],[a+5,y-48]],6,out?'#ffd9b0':'#8fb0d8'))}
+   x.fillStyle='#dfd2dc';x.font='700 26px system-ui,sans-serif';al(v,()=>x.fillText(out?'hhhhh...':'...kkkh',470,60));let p;if(t<.5)p={x:80,y:300,f:1};else if(t<2.3){const q=u(t,.5,2.3);p={x:mix(80,310,q),y:mix(300,250,q)-250*q*(1-q)*1.2,f:1,air:1}}else if(t<4.3)p={x:310,y:250,f:1};else if(t<6.2){const q=u(t,4.3,6.2);p={x:mix(310,580,q),y:mix(250,220,q)-240*q*(1-q)*1.1,f:1,air:1}}else p={x:580,y:220,f:1};if(p.air)leaf(p.x,p.y-88,46);pokey(p,{knock:t>2.4&&t<4.2})}},
+ e8:{T:9,still:4.2,draw(t){x.fillStyle='#3a2436';x.fillRect(0,0,640,400);rr(110,24,420,352,8,'#f0e2c8','#5a4020');const st=(a,b,w,h,c)=>{x.save();x.beginPath();x.rect(a,b,w,h);x.clip();x.fillStyle=c;x.fillRect(a,b,w,h);for(let i=-20;i<30;i++)ln([[a+i*18,b],[a+i*18+h*.6,b+h]],2,'#ffffff55');x.restore()};
+   const A=[[110,24,210,170],[320,24,210,170],[110,194,420,182]],K=[[[320,24],[320,194],[110,194]],[[320,194],[530,194]],[]],done=[t>2.3,t>3.9,t>5.4];if(t<5.4){if(done[0])st(...A[0],'#4fb06a');if(done[1])st(...A[1],'#7cc7ee');const L=[[.3,1.2,320,24,320,194],[1.2,2.3,320,194,110,194],[2.3,2.9,110,194,320,194],[2.9,3.9,320,194,530,194]],p=way(t,L);ln(t<2.3?[[320,24],[320,t<1.2?p.y:194],...(t>1.2?[[p.x,194]]:[])]:[[320,194],[Math.max(320,p.x),194]],5,'#c23b1e');small({...p,y:p.y+16},.5);const n=T0*1.7;ln([[400+Math.cos(n)*70,300+Math.sin(n*1.3)*40],[430+Math.cos(n)*70,280+Math.sin(n*1.3)*40]],5,'#8f97a3')}
+   else{al(ez(u(t,5.4,6.2)),()=>{st(110,24,420,352,'#7cc7ee');el(310,220,96,80,'#4fb06a','#2c6b3d');for(const d of[-1,0,1])ln([[222,244+d*14],[150,262+d*30]],13,'#3a8a51');el(380,140,56,50,'#4fb06a','#2c6b3d');el(396,130,8,9,'#120b06');ln([[372,92],[352,34]],12,'#33302a')});if(t>7)small({x:80,y:392,f:1},.6)}}},
+ e9:{T:8,still:3.6,draw(t){x.fillStyle='#3a1d1a';x.fillRect(0,0,640,400);rr(60,30,520,340,12,'#5a3428','#2a1612');for(let i=0;i<9;i++)el(110+i*56,70+(i*71)%250,20,8,'#6b4032');const shape=(a,b)=>{x.save();x.translate(a,b);x.setLineDash([7,6]);x.strokeStyle='#d8a878';x.lineWidth=3;x.strokeRect(-12,-46,24,92);x.setLineDash([]);x.restore()};shape(170,120);
+   const oar=(a,b,r=0)=>{x.save();x.translate(a,b);x.rotate(r);ln([[0,-40],[0,24]],7,'#b98a52');el(0,34,11,18,'#b98a52','#5a4020');x.restore()},sock=(a,b)=>{rr(a-8,b-22,15,30,5,'#c9553f','#4a1a12');rr(a-8,b,30,14,6,'#c9553f','#4a1a12')};
+   rr(560,150,24,100,4,t>7?'#ffd577':'#2a1612','#1a0c0a');const p=way(t,[[.2,1.2,320,330,190,170,0],[1.4,3.0,190,170,420,230,0],[4.2,5.4,420,230,250,300,0],[6.0,7.4,250,300,190,170,0]]);const bat=(a,b)=>{const w=Math.sin(T0*16)*14;x.fillStyle='#6b5a94';x.strokeStyle='#2c2440';x.lineWidth=3;x.beginPath();x.moveTo(a,b);x.lineTo(a-56,b-18+w);x.lineTo(a-40,b+16);x.lineTo(a,b+14);x.lineTo(a+40,b+16);x.lineTo(a+56,b-18+w);x.closePath();x.fill();x.stroke();el(a,b,13,13,'#6b5a94','#2c2440');for(const q of[-5,5])el(a+q,b-2,2.6,2.8,Y)};
+   const sw=t>3.1,ret=t>5.6;if(t<1.3)oar(170,120);else if(!sw)oar(p.x+26,p.y-30,.5);const bx=t<3.1?mix(660,440,ez(u(t,2.0,3.1))):t<5.4?mix(440,250,ez(u(t,3.6,5.2))):mix(250,-90,ez(u(t,5.8,7))),by=t<3.1?mix(40,180,ez(u(t,2,3.1))):t<5.4?mix(180,120,u(t,3.3,5)):120;if(sw&&!ret)oar(bx+4,by+40,.9);if(!sw&&t>2)sock(bx,by+26);if(ret&&t<7.4)oar(p.x+26,p.y-30,.5);if(t>=7.4)oar(170,120);if(ret)sock(bx,by+26);
+   small(p,.8);if(sw&&!ret)sock(p.x+26,p.y-34);if(t>1.9&&t<7)bat(bx,by)}}
+};
+const GAMES=[
+ {id:'9-1',name:'Pepper Air',hour:'Pink dawn',bg:'#f2aaa0',ink:'#35100c',film:'e1',m:'It is hot, the ground smokes, and the flowers here are pepper.',g:[
+  ['Excitebike','1984','Full speed makes the engine too hot, and then you stand there.','Walking costs nothing. Running makes him pink, then red, and he has to sit and fan himself. A pepper flower makes him sneeze, further than he can jump.','Walk, wait for it, fly.','Where to be standing when the sneeze comes.'],
+  ['Wonder Boy','1986, on your list','On the skateboard you never stand still. You can only steer and hop.','A flat stone slides down the warm slope like a board. He hops on, and from then on it only goes forward.','Lean and hop.','You see the next gap late, and you can’t stop.'],
+  ['Track & Field','1983','Run up, and jump at just the right moment, at the right slant.','The pepper tickles. The longer he holds it in, the higher the sneeze throws him.','Hold it in, let go.','High or far, and you only find out in the air.']]},
+ {id:'9-2',name:'Rising Heat',hour:'The day gets hot',bg:'#dccdb8',ink:'#2b2014',film:'e2',m:'Smoke rings come up out of the holes. And from high above come others, badly made. Somebody is practicing.',g:[
+  ['Bubble Bobble','1986, on your idea list','Catch them in a bubble, ride it, or pop it.','Stand in a ring, and it carries him till it thins out. The Drake’s own get better from floor to floor.','Step in, hop out in time.','A ring that has already caught a very cross ocelot.'],
+  ['Castle of Illusion','1990, on your list','You bounce off everybody’s head, and up you go.','The hunters hang in the rings, feet in the air. He bounces from one belly to the next, up the chimney.','Hop, and hold to go higher.','They turn slowly. The belly isn’t always on top.'],
+  ['Bomb Jack','1984','Collect everything on the screen, but best the one that is lit.','One ring glows, then another. In the right order they join up into a stair.','Hop, and tap to hover.','The near one, or the lit one.']]},
+ {id:'9-3',name:'Ember Canopy',hour:'Noon',bg:'#cba677',ink:'#2a1905',film:'e3',m:'Lava everywhere, a pot of water, and a sign at the basin: FOR VISITORS.',g:[
+  ['Solomon’s Key','1986','You make your own blocks to stand on, and take them away again.','Water on lava is a step. He can have five. Pour a sixth, and the first one melts.','Walk, and hold the other thumb to pour.','Five steps, and a gap that wants eight.'],
+  ['Mega Man','1987, on your list','One of your tools hangs a little bridge in the air, for a moment.','A splash of water turns to stone where it flies. He can stand on it till it cracks.','Tap to splash, then hop on it.','Splash while you are falling.'],
+  ['Pipe Mania','1989','Lay the pipes before the water comes.','Water runs down the mountain. He turns the stone gutters, so that it reaches the lava where he needs the way.','Tap to turn one.','The water is already on its way.']]},
+ {id:'9-4',name:'The Drake’s Doorstep',hour:'Ember light',bg:'#d98f3f',ink:'#2a1402',film:'e4',m:'A wall too high to climb. A coal comes flying over. Nobody says who threw it.',g:[
+  ['Pong','1972, older than all the others','Hit it back, and don’t miss.','Hit the coal back, and it comes again. Win, and it stays away, and somebody sulks. Then it comes back, very gently. Keep it going, and the door opens.','Get under it, tap.','Don’t win.'],
+  ['Arkanoid','1986','The ball knocks out the wall, brick by brick.','Every coal that comes back knocks a stone out of the wall, till there is a hole. He still doesn’t see who it is, only that somebody ducks.','Get under it, tap.','Aim for the stone you want.','Then we would nearly see him, too early.'],
+  ['Super Dodge Ball','1987','Catch the ball instead of dodging it, and throw it back.','He catches the coal in the pot, and it hisses. Then he throws. The one behind the wall learns to catch as well.','Press as it lands, let go to throw.','Too early, and he drops it.']]},
+ {id:'9-5',name:'Lava Steps',hour:'Red afternoon',bg:'#b8452b',ink:'#fff3ec',film:'e5',m:'Tall stone columns, red hot. The hardest level of this world.',g:[
+  ['Q*bert','1982, on your idea list','Hop on every step till they have all changed color.','Seen from above. Each stone he treads on goes black, and red again if he treads twice. A hot boulder hops after him. The black ones are the way up the real mountain.','Flick, four ways.','One way that touches each stone only once.'],
+  ['Amidar','1981, on your idea list','Go around all four sides, and the square is yours.','Walk around a glowing block on all four sides, and it cools down and sinks to a step.','One thumb, four ways.','Which block to close while the boulder is on the other side.'],
+  ['Congo Bongo','1983','Up a mountain, seen from the side and above, while somebody throws things down.','Up the steps, with boulders coming down. Little embers jump on his back and make him slow, and he has to hop them off.','Walk, hop, and hop three times to shake.','Shake them off now, or run.','On a phone, slanted paths are hard for a thumb.']]},
+ {id:'9-6',name:'Ash Fields',hour:'Ash is falling',bg:'#8d8078',ink:'#130e0a',film:'e6',m:'The hunters are hot and thirsty and very cross. Nobody has to be fought.',g:[
+  ['Tapper','1983','Slide everybody a drink before they reach you, and catch the empty glasses.','A gourd of water for every hunter, on four ledges. He drinks, sighs and backs off. Later one of them passes his on to the small tired one behind him.','Hold to fill, let go to slide.','Four ledges, five gourds.'],
+  ['Pressure Cooker','1983','Everybody wants his burger different. Catch the right things.','One wants water, one a leaf for shade, one a fan. Each holds up a paw for what he wants.','Pick up, carry, give.','Whose turn it is, and who can wait.'],
+  ['Oil Panic','1982','It drips from the ceiling. Catch the drops, and empty the bucket in time.','Water drips from the rock. He catches it in the pot and pours it down to the hunters, just as one walks underneath.','Left, right, tip.','The pot is full, and nobody is below.']]},
+ {id:'9-7',name:'Vent Riding',hour:'Dusk',bg:'#6d3a4b',ink:'#fff0f2',film:'e7',m:'Warm air comes up out of the mountain, and goes back in. Out, and in. The mountain is snoring.',g:[
+  ['Balloon Fight','1984, on your idea list','Tap, tap, tap to stay up.','The leaf, on somebody’s breath. Go up on the out, hold on to a rock on the in. Land too loudly, and the breath stops.','Tap to stay up, hold on in between.','Two vents that don’t breathe together.'],
+  ['Super Mario Bros. 3','1988, on your list','Take a run, and the tail makes you fly, for a while.','He needs a run-up along the ledge, and the breath has to come just as he jumps.','Run, then tap.','Start running before you feel it.'],
+  ['Pilotwings','1990','The glider looks for warm air, climbs in it, and lands on a mark.','You see where the warm air is by the ash that dances in it. Climb, glide on, find the next.','Lean, that’s all.','Leave the good air in time.','8-6 is a soft landing already.']]},
+ {id:'9-8',name:'Pell’s Thread',hour:'Lantern light',bg:'#4b2740',ink:'#fdeef8',film:'e8',m:'Lieutenant Pell embroiders. Pokey is the needle. The quiet level.',g:[
+  ['Qix','1981, on your idea list','Draw a line all the way back, and that bit is yours.','Every shape he closes fills with stitches. At the end it is a picture of Dot, with her beak on the wrong way.','One thumb, four ways.','One big loop, or three small ones.','On your idea list it was put aside till after launch, because it needs a new way to steer.'],
+  ['Make Trax','1981','Paint every path, while others walk through your paint.','He pulls the thread along every line of the pattern. A moth walks over it and undoes a bit.','One thumb, four ways.','Mend now, or finish first.'],
+  ['Clu Clu Land','1984','You move by grabbing a post and swinging around it, to find the hidden gold.','Pins are stuck in the cloth. He grabs one, swings around it, lets go, and the thread winds into a picture.','Hold to grab, let go to fly off.','A moment late, and he goes the other way.']]},
+ {id:'9-9',name:'The Drake’s Hoard',hour:'The glow',bg:'#5e2420',ink:'#fff0e6',film:'e9',m:'A hundred years of things nobody came to look at. He mustn’t leave a trace.',g:[
+  ['Adventure, on the Atari','1980','You can carry one thing. And that bat keeps swapping it.','Every thing has left its shape in the dust. He may use one at a time, and has to put each one back. The bat takes what he holds, and leaves him a sock.','Walk into it to pick up.','What you need, and what the bat has.'],
+  ['Pitfall II','1984; Pitfall! is on your list','Down through a huge cave, and nothing is ever the end.','Down through the whole hoard, by ropes, ladders and a slow warm updraft. If he knocks something over, somebody turns in his sleep, and he hides.','Run, hop, climb.','The short way is the one with the pots.'],
+  ['Jet Set Willy','1984','After the party he can’t go to bed till the whole house is tidied up.','The door only opens when every single thing is back in its shape in the dust. Which shape is whose?','Hop, carry, put down.','The last shape. It’s under something large and knitted.']]}];
+// a picks page: GAMES is the text, SCENE the films of the first choices, WORLD the number. One pick a level; copy at the bottom (SCOUT-W7, 12-23)
+const $=i=>document.getElementById(i),KEY='w'+WORLD+'picks',esc=s=>s.replace(/&/g,'&amp;');let on={};try{on=JSON.parse(localStorage.getItem(KEY)||'{}')}catch{}
+const LV=GAMES.filter(l=>!l.done),k=(l,i)=>l.id+'_'+i;
+const more=g=>`<p><b>Your thumbs:</b> ${g[4]}</p><p><b>Hard:</b> ${g[5]}</p>${g[6]?`<p><b>My worry:</b> ${g[6]}</p>`:''}`;
+$('lv').innerHTML=GAMES.map(l=>`<section style="--b:${l.bg};--i:${l.ink}"><div class="in"><h2><b>${l.id}</b> ${l.name}</h2><p class="hr">${l.hour}</p>${l.done?`<p>${l.done}</p>`:`<p>${l.m}</p><div class="gs">${l.g.map((g,i)=>`<article data-k="${k(l,i)}" class="${i?'':'star'}">${i?'':`<canvas id="${l.film}" role="img" aria-label="Moving sketch: ${esc(g[3])}"></canvas>`}<div class="tx">${i?'':'<span class="tag">My first choice</span>'}<h3>${esc(g[0])}</h3><p class="yr">${g[1]}</p><p><b>Back then:</b> ${esc(g[2])}</p><p><b>In ours:</b> ${esc(g[3])}</p>${i?`<details><summary>Your thumbs, and what is hard</summary>${more(g)}</details>`:more(g)}</div><button type="button" aria-pressed="false">Pick this one</button></article>`).join('')}</div>`}</div></section>`).join('');
+const picked=l=>l.g.filter((g,i)=>on[k(l,i)]).map(g=>g[0]).join(', ');
+function show(){for(const a of document.querySelectorAll('article')){const y=!!on[a.dataset.k];a.classList.toggle('on',y);const b=a.querySelector('button');b.textContent=y?'Picked':'Pick this one';b.setAttribute('aria-pressed',y)}$('pl').innerHTML=LV.map(l=>`<li><b>${l.id}</b> ${picked(l)||'not picked yet'}</li>`).join('')}
+$('lv').addEventListener('click',e=>{const a=e.target.closest('article');if(!a||e.target.closest('details'))return;const q=a.dataset.k,l=q.split('_')[0],was=on[q];for(const z in on)if(z.startsWith(l+'_'))delete on[z];if(!was)on[q]=1;try{localStorage.setItem(KEY,JSON.stringify(on))}catch{}show()});
+$('copy').onclick=async()=>{const s=`World ${WORLD} picks:\n`+LV.map(l=>`${l.id}: ${picked(l)||'not picked'}`).join('\n');let ok=1;try{await navigator.clipboard.writeText(s)}catch{const a=document.createElement('textarea');a.value=s;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}$('ok').textContent=ok?'Copied. Paste it in our chat.':'Could not copy. Tell me the names instead.'};
+show();
+const calm=matchMedia('(prefers-reduced-motion:reduce)'),seen=new Set(),io=new IntersectionObserver(l=>{for(const e of l)e.isIntersecting?seen.add(e.target.id):seen.delete(e.target.id)},{rootMargin:'40px'});
+function paint(id,t){const c=$(id),w=c.clientWidth,h=c.clientHeight,d=Math.min(2,devicePixelRatio||1);if(c.width!==Math.round(w*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}x=c.getContext('2d');x.setTransform(c.width/640,0,0,c.height/400,0,0);x.save();x.beginPath();x.rect(0,0,640,400);x.clip();T0=t;SCENE[id].draw(t);x.restore()}
+for(const id in SCENE)io.observe($(id));
+function loop(m){for(const id of seen)paint(id,calm.matches?SCENE[id].still:(m/1000)%SCENE[id].T);requestAnimationFrame(loop)}requestAnimationFrame(loop);
+
+}</script></body></html>

@@ -56,9 +56,7 @@ const wall=(c='#2c313b',d='#303641')=>{x.fillStyle=c;x.fillRect(0,0,640,400);x.f
 const fall=(a,w,y0,y1,s=1)=>{if(y1<=y0)return;x.fillStyle=WATER;x.fillRect(a,y0,w,y1-y0);x.save();x.beginPath();x.rect(a,y0,w,y1-y0);x.clip();for(let i=0;i<5;i++)for(let k=-1;k<5;k++)ln([[a+10+i*(w-20)/4,k*110+(T0*260*s+i*37)%110],[a+10+i*(w-20)/4,k*110+(T0*260*s+i*37)%110+46]],4,'#8fd6b8');x.restore()};
 const splash=(t,t0,a,b)=>{const v=t-t0;if(v<0||v>.7)return;for(let i=0;i<8;i++){const g=(i-3.5)*34;el(a+g*v,b-150*v*(1-Math.abs(i-3.5)/6)+320*v*v,5,5,'#8fd6b8')}};
 const wind=(t,a,w,v)=>al(v,()=>{for(let i=0;i<7;i++){const y=30+i*54,s=(t*300+i*83)%(w+80)-40;x.save();x.beginPath();x.rect(a,0,w,400);x.clip();ln([[a+s,y],[a+s+34,y-5],[a+s+56,y]],4,'#dfe8f2');x.restore()}});
-
-
-// World 8, pick your old games (SCOUT-W7, 12-23, asked for by the lead). GAMES is the text, SCENE the eight films of the first choices. Second choices: Matt's own lists first.
+// night, sleep, leaf, Dot, moth, the two thumbs
 const Y='#ffd34d',B='#6b4a30',LEAF='#6fa14a';
 const night=(a='#232a4d',b='#2a3259')=>{x.fillStyle=a;x.fillRect(0,0,640,400);x.fillStyle=b;for(const[c,d,r]of[[90,60,90],[300,30,120],[560,90,130],[430,330,110],[140,300,100]])el(c,d,r,r*.7,b);for(let i=0;i<14;i++)el((i*137)%640,(i*71)%220,1.8,1.8,'#cfd8ff')};
 const bough=(a,b,w,h=22)=>{rr(a,b,w,h,11,B,'#3a2a1c');x.fillStyle='#8a6645';x.fillRect(a+9,b+2,w-18,5)};
@@ -72,6 +70,9 @@ const bloom=(a,b)=>{al(.35,()=>el(a,b,34,34,'#c9a8ff'));for(let i=0;i<6;i++)el(a
 // the two thumbs, low in the corners: down (1) or off the glass (0)
 const thumbs=(l,r)=>{for(const[a,v]of[[44,l],[596,r]]){x.lineWidth=4;x.strokeStyle='#ffffffaa';x.beginPath();x.arc(a,362,20,0,7);x.stroke();if(v)al(.85,()=>el(a,362,16,16,'#ffd98a'))}};
 const moth=(a,b,open)=>{for(const d of[-1,1]){x.fillStyle='#b9a7d8';x.strokeStyle='#54476e';x.lineWidth=3;x.beginPath();x.moveTo(a,b);x.lineTo(a+d*70*open,b-34*open-6);x.lineTo(a+d*62*open+d*8,b+26);x.closePath();x.fill();x.stroke();if(open>.5)el(a+d*42*open,b-4,8,7,'#54476e')}el(a,b+4,13,24,'#8d78b5','#54476e');for(const d of[-1,1])if(open>.5)el(a+d*5,b-8,3,3,'#120b06');else ln([[a+d*3,b-10],[a+d*9,b-7]],3,'#120b06')};
+
+// World 8, pick your old games (SCOUT-W7, 12-23, asked for by the lead). GAMES is the text, SCENE the eight films of the first choices. Second choices: Matt's own lists first.
+const WORLD=8;
 const SCENE={
  s1:{T:7,still:3.15,draw(t){night('#7a4a5c','#8a566a');bough(-20,290,240);bough(300,290,125);bough(505,290,160);bloom(66,262);
    const p=way(t,[[-1,0,92,290,92,290,0],[1.7,3.0,92,290,206,290,0],[3.0,3.5,206,290,318,290,62],[3.5,4.6,318,290,412,290,0],[4.6,5.1,412,290,524,290,62],[5.1,6.2,524,290,610,290,0]]);
@@ -134,14 +135,15 @@ const GAMES=[
  {id:'8-9',name:'Monarch’s Wood',hour:'Gray',bg:'#a3a8ae',ink:'#16191f',film:'s9',m:'Dot has not slept for three days. Now she does, on his head.',g:[
   ['Ghosts ’n Goblins','1985, on your list','One hit and your armor is gone. Two and you start again.','Dot is the armor. One bump and she’s awake, and talking. Stand still, and she sleeps again. Beside a night bloom, keep one thumb down, or he nods off too.','Everything he knows, gently.','All that you could do fast before.'],
   ['Haunted House, on the Atari','1982','A dark house. All you see of yourself is your eyes, and a match lights a little circle.','A black wood, and two eyes. One firefly at a time lights a small circle, then flies off.','Walk, and tap to light one.','Look now, or save the light.']]}];
-const $=i=>document.getElementById(i),KEY='w8picks',esc=s=>s.replace(/&/g,'&amp;');let on={};try{on=JSON.parse(localStorage.getItem(KEY)||'{}')}catch{}
+// a picks page: GAMES is the text, SCENE the films of the first choices, WORLD the number. One pick a level; copy at the bottom (SCOUT-W7, 12-23)
+const $=i=>document.getElementById(i),KEY='w'+WORLD+'picks',esc=s=>s.replace(/&/g,'&amp;');let on={};try{on=JSON.parse(localStorage.getItem(KEY)||'{}')}catch{}
 const LV=GAMES.filter(l=>!l.done),k=(l,i)=>l.id+'_'+i;
 const more=g=>`<p><b>Your thumbs:</b> ${g[4]}</p><p><b>Hard:</b> ${g[5]}</p>${g[6]?`<p><b>My worry:</b> ${g[6]}</p>`:''}`;
 $('lv').innerHTML=GAMES.map(l=>`<section style="--b:${l.bg};--i:${l.ink}"><div class="in"><h2><b>${l.id}</b> ${l.name}</h2><p class="hr">${l.hour}</p>${l.done?`<p>${l.done}</p>`:`<p>${l.m}</p><div class="gs">${l.g.map((g,i)=>`<article data-k="${k(l,i)}" class="${i?'':'star'}">${i?'':`<canvas id="${l.film}" role="img" aria-label="Moving sketch: ${esc(g[3])}"></canvas>`}<div class="tx">${i?'':'<span class="tag">My first choice</span>'}<h3>${esc(g[0])}</h3><p class="yr">${g[1]}</p><p><b>Back then:</b> ${esc(g[2])}</p><p><b>In ours:</b> ${esc(g[3])}</p>${i?`<details><summary>Your thumbs, and what is hard</summary>${more(g)}</details>`:more(g)}</div><button type="button" aria-pressed="false">Pick this one</button></article>`).join('')}</div>`}</div></section>`).join('');
 const picked=l=>l.g.filter((g,i)=>on[k(l,i)]).map(g=>g[0]).join(', ');
 function show(){for(const a of document.querySelectorAll('article')){const y=!!on[a.dataset.k];a.classList.toggle('on',y);const b=a.querySelector('button');b.textContent=y?'Picked':'Pick this one';b.setAttribute('aria-pressed',y)}$('pl').innerHTML=LV.map(l=>`<li><b>${l.id}</b> ${picked(l)||'not picked yet'}</li>`).join('')}
 $('lv').addEventListener('click',e=>{const a=e.target.closest('article');if(!a||e.target.closest('details'))return;const q=a.dataset.k,l=q.split('_')[0],was=on[q];for(const z in on)if(z.startsWith(l+'_'))delete on[z];if(!was)on[q]=1;try{localStorage.setItem(KEY,JSON.stringify(on))}catch{}show()});
-$('copy').onclick=async()=>{const s='World 8 picks:\n'+LV.map(l=>`${l.id}: ${picked(l)||'not picked'}`).join('\n');let ok=1;try{await navigator.clipboard.writeText(s)}catch{const a=document.createElement('textarea');a.value=s;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}$('ok').textContent=ok?'Copied. Paste it in our chat.':'Could not copy. Tell me the names instead.'};
+$('copy').onclick=async()=>{const s=`World ${WORLD} picks:\n`+LV.map(l=>`${l.id}: ${picked(l)||'not picked'}`).join('\n');let ok=1;try{await navigator.clipboard.writeText(s)}catch{const a=document.createElement('textarea');a.value=s;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}$('ok').textContent=ok?'Copied. Paste it in our chat.':'Could not copy. Tell me the names instead.'};
 show();
 const calm=matchMedia('(prefers-reduced-motion:reduce)'),seen=new Set(),io=new IntersectionObserver(l=>{for(const e of l)e.isIntersecting?seen.add(e.target.id):seen.delete(e.target.id)},{rootMargin:'40px'});
 function paint(id,t){const c=$(id),w=c.clientWidth,h=c.clientHeight,d=Math.min(2,devicePixelRatio||1);if(c.width!==Math.round(w*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}x=c.getContext('2d');x.setTransform(c.width/640,0,0,c.height/400,0,0);x.save();x.beginPath();x.rect(0,0,640,400);x.clip();T0=t;SCENE[id].draw(t);x.restore()}

@@ -22,3 +22,9 @@ The page for his phone: `w7-ideas-page/index.html` (tap, copy; not published). M
 **Not 4-9:** no idea for 7-8 turns the tower or goes round it. It is a house cut open, seen from the side, both ways in one picture. If "The two ways" is 640 wide upright, each way is 300: that is the first thing to draw.
 **His slide** (10-29) stays whole as 7-4's way in, in all three. So the ride itself may be about 1:20 and the level still passes two minutes; that is a guess until somebody times the slide.
 **The stone bird** ends 7-2 in all three.
+
+## 7-4 after DIRECT-52's page (12-23, 4:01 PM; `qa-reports/DIRECT-74/PLAN-SHARED.md` on t-direct-52)
+- **His slide is 110 s long** (measured by DIRECT-52), so it is not a short way in. With a ride the level is about 3:26. "The ride may be about 1:20" above was my guess and is out. How much of the slide stays is a question for Matt, through the lead.
+- **The head keeps the lean for the NEXT floor**, in all three ideas. If it turns a breath after the lean on the same floor, practice hands go round for ever (none of 40 first-time children down; with the next floor 160 of 160).
+- **"Three drops in a row, all in view" is out.** A floor is about 310 px high: upright he sees this one and nearly two more, sideways one more. The hard place has to be readable one floor ahead.
+- **Two heads** can't roll side by side upright (a floor about 530 wide, 440 seen). They follow each other down the same floors.

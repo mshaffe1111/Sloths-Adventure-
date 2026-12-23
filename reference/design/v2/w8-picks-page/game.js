@@ -1,17 +1,5 @@
 // World 8, pick your old games (SCOUT-W7, 12-23, asked for by the lead). GAMES is the text, SCENE the eight films of the first choices. Second choices: Matt's own lists first.
-const Y='#ffd34d',B='#6b4a30',LEAF='#6fa14a';
-const night=(a='#232a4d',b='#2a3259')=>{x.fillStyle=a;x.fillRect(0,0,640,400);x.fillStyle=b;for(const[c,d,r]of[[90,60,90],[300,30,120],[560,90,130],[430,330,110],[140,300,100]])el(c,d,r,r*.7,b);for(let i=0;i<14;i++)el((i*137)%640,(i*71)%220,1.8,1.8,'#cfd8ff')};
-const bough=(a,b,w,h=22)=>{rr(a,b,w,h,11,B,'#3a2a1c');x.fillStyle='#8a6645';x.fillRect(a+9,b+2,w-18,5)};
-const fly=(a,b,r=5)=>{al(.3,()=>el(a,b,r*2.6,r*2.6,Y));el(a,b,r,r,'#fff3b0')};
-const zz=(t,a,b)=>{for(let i=0;i<3;i++){const v=(t*.45+i/3)%1;al(1-v,()=>{x.fillStyle='#dfe6ff';x.font=`700 ${14+v*14}px system-ui,sans-serif`;x.fillText('z',a+v*24,b-v*44)})}};
-// asleep: the eyes shut
-const sleeper=(p,o={})=>{pokey(p,o);const f=o.f||p.f;for(const s of[-6,6]){el(p.x+f*3+s,p.y-63,6,4.6,'#8a5f3c');ln([[p.x+f*4+s-4,p.y-62],[p.x+f*4+s,p.y-60],[p.x+f*4+s+4,p.y-62]],2.2,'#120b06')}};
-const leaf=(a,b,w=46)=>{x.fillStyle=LEAF;x.strokeStyle='#3d5f26';x.lineWidth=2.4;x.beginPath();x.moveTo(a-w,b);x.quadraticCurveTo(a,b-44,a+w,b);x.quadraticCurveTo(a,b-14,a-w,b);x.fill();x.stroke()};
-const dot=(a,b,o={})=>{x.save();x.translate(a,b);el(0,0,15,12,'#4fb06a','#2c6b3d');ln([[-13,2],[-26,8]],4,'#2c6b3d');ln([[-13,-1],[-27,0]],4,'#3a8a51');el(10,-9,9,8,'#4fb06a','#2c6b3d');ln([[18,-9],[34,-6]],3,'#33302a');if(o.shut)ln([[8,-10],[14,-10]],2,'#120b06');else el(12,-11,2,2.2,'#120b06');x.restore()};
-const bloom=(a,b)=>{al(.35,()=>el(a,b,34,34,'#c9a8ff'));for(let i=0;i<6;i++)el(a+Math.cos(i*1.047)*12,b+Math.sin(i*1.047)*12,9,9,'#e7dbff');el(a,b,7,7,Y)};
-// the two thumbs, low in the corners: down (1) or off the glass (0)
-const thumbs=(l,r)=>{for(const[a,v]of[[44,l],[596,r]]){x.lineWidth=4;x.strokeStyle='#ffffffaa';x.beginPath();x.arc(a,362,20,0,7);x.stroke();if(v)al(.85,()=>el(a,362,16,16,'#ffd98a'))}};
-const moth=(a,b,open)=>{for(const d of[-1,1]){x.fillStyle='#b9a7d8';x.strokeStyle='#54476e';x.lineWidth=3;x.beginPath();x.moveTo(a,b);x.lineTo(a+d*70*open,b-34*open-6);x.lineTo(a+d*62*open+d*8,b+26);x.closePath();x.fill();x.stroke();if(open>.5)el(a+d*42*open,b-4,8,7,'#54476e')}el(a,b+4,13,24,'#8d78b5','#54476e');for(const d of[-1,1])if(open>.5)el(a+d*5,b-8,3,3,'#120b06');else ln([[a+d*3,b-10],[a+d*9,b-7]],3,'#120b06')};
+const WORLD=8;
 const SCENE={
  s1:{T:7,still:3.15,draw(t){night('#7a4a5c','#8a566a');bough(-20,290,240);bough(300,290,125);bough(505,290,160);bloom(66,262);
    const p=way(t,[[-1,0,92,290,92,290,0],[1.7,3.0,92,290,206,290,0],[3.0,3.5,206,290,318,290,62],[3.5,4.6,318,290,412,290,0],[4.6,5.1,412,290,524,290,62],[5.1,6.2,524,290,610,290,0]]);
@@ -74,16 +62,3 @@ const GAMES=[
  {id:'8-9',name:'Monarch’s Wood',hour:'Gray',bg:'#a3a8ae',ink:'#16191f',film:'s9',m:'Dot has not slept for three days. Now she does, on his head.',g:[
   ['Ghosts ’n Goblins','1985, on your list','One hit and your armor is gone. Two and you start again.','Dot is the armor. One bump and she’s awake, and talking. Stand still, and she sleeps again. Beside a night bloom, keep one thumb down, or he nods off too.','Everything he knows, gently.','All that you could do fast before.'],
   ['Haunted House, on the Atari','1982','A dark house. All you see of yourself is your eyes, and a match lights a little circle.','A black wood, and two eyes. One firefly at a time lights a small circle, then flies off.','Walk, and tap to light one.','Look now, or save the light.']]}];
-const $=i=>document.getElementById(i),KEY='w8picks',esc=s=>s.replace(/&/g,'&amp;');let on={};try{on=JSON.parse(localStorage.getItem(KEY)||'{}')}catch{}
-const LV=GAMES.filter(l=>!l.done),k=(l,i)=>l.id+'_'+i;
-const more=g=>`<p><b>Your thumbs:</b> ${g[4]}</p><p><b>Hard:</b> ${g[5]}</p>${g[6]?`<p><b>My worry:</b> ${g[6]}</p>`:''}`;
-$('lv').innerHTML=GAMES.map(l=>`<section style="--b:${l.bg};--i:${l.ink}"><div class="in"><h2><b>${l.id}</b> ${l.name}</h2><p class="hr">${l.hour}</p>${l.done?`<p>${l.done}</p>`:`<p>${l.m}</p><div class="gs">${l.g.map((g,i)=>`<article data-k="${k(l,i)}" class="${i?'':'star'}">${i?'':`<canvas id="${l.film}" role="img" aria-label="Moving sketch: ${esc(g[3])}"></canvas>`}<div class="tx">${i?'':'<span class="tag">My first choice</span>'}<h3>${esc(g[0])}</h3><p class="yr">${g[1]}</p><p><b>Back then:</b> ${esc(g[2])}</p><p><b>In ours:</b> ${esc(g[3])}</p>${i?`<details><summary>Your thumbs, and what is hard</summary>${more(g)}</details>`:more(g)}</div><button type="button" aria-pressed="false">Pick this one</button></article>`).join('')}</div>`}</div></section>`).join('');
-const picked=l=>l.g.filter((g,i)=>on[k(l,i)]).map(g=>g[0]).join(', ');
-function show(){for(const a of document.querySelectorAll('article')){const y=!!on[a.dataset.k];a.classList.toggle('on',y);const b=a.querySelector('button');b.textContent=y?'Picked':'Pick this one';b.setAttribute('aria-pressed',y)}$('pl').innerHTML=LV.map(l=>`<li><b>${l.id}</b> ${picked(l)||'not picked yet'}</li>`).join('')}
-$('lv').addEventListener('click',e=>{const a=e.target.closest('article');if(!a||e.target.closest('details'))return;const q=a.dataset.k,l=q.split('_')[0],was=on[q];for(const z in on)if(z.startsWith(l+'_'))delete on[z];if(!was)on[q]=1;try{localStorage.setItem(KEY,JSON.stringify(on))}catch{}show()});
-$('copy').onclick=async()=>{const s='World 8 picks:\n'+LV.map(l=>`${l.id}: ${picked(l)||'not picked'}`).join('\n');let ok=1;try{await navigator.clipboard.writeText(s)}catch{const a=document.createElement('textarea');a.value=s;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}$('ok').textContent=ok?'Copied. Paste it in our chat.':'Could not copy. Tell me the names instead.'};
-show();
-const calm=matchMedia('(prefers-reduced-motion:reduce)'),seen=new Set(),io=new IntersectionObserver(l=>{for(const e of l)e.isIntersecting?seen.add(e.target.id):seen.delete(e.target.id)},{rootMargin:'40px'});
-function paint(id,t){const c=$(id),w=c.clientWidth,h=c.clientHeight,d=Math.min(2,devicePixelRatio||1);if(c.width!==Math.round(w*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}x=c.getContext('2d');x.setTransform(c.width/640,0,0,c.height/400,0,0);x.save();x.beginPath();x.rect(0,0,640,400);x.clip();T0=t;SCENE[id].draw(t);x.restore()}
-for(const id in SCENE)io.observe($(id));
-function loop(m){for(const id of seen)paint(id,calm.matches?SCENE[id].still:(m/1000)%SCENE[id].T);requestAnimationFrame(loop)}requestAnimationFrame(loop);
