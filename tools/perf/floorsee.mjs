@@ -168,6 +168,15 @@ async function one(stage, shape, setting) {
   if (Math.abs(at - START) > 0.02) console.log('LATE', stage, shape, setting, `judged at ${at.toFixed(2)} s of the stage, not ${START}`);
   await page.evaluate(async () => { window.__restFrame = (await import('/src/game/cameraFollow.ts')).restFrame; window.__StillTiles = (await import('/src/game/stillTiles.ts')).StillTiles; });
   await page.addScriptTag({ path: path.join(here, 'floorsee.page.js') });
+  // (a hall that falls out where he dug, pieces/dugHallPiece.ts, 7-6: read as he finds it, fallen. He steps out on its sill and waits)
+  const whole = () => page.evaluate(() => {
+    const g = window.__engine(), h = g.pieces?.find((q) => q.kind === 'dugHall' && q.mode !== 'open');
+    if (h?.mode === 'whole') Object.assign(g.player, { x: h.hall.x0 + 120, y: h.hall.y, vx: 0, vy: 0, grounded: true, hp: g.player.maxHp });
+    return h ? h.hall.falls?.squares ? 'falls' : 'waits for his picture' : '';
+  });
+  let state = await whole();
+  for (let i = 0; i < 300 && state === 'falls'; i++) { await page.clock.runFor(100); state = await whole(); }
+  if (state) console.log(state === 'falls' ? 'NOT FALLEN' : 'NOT DUG', stage, shape, setting, 'the hall is read whole: the floors he digs himself are not read');
   if (process.argv.includes('--ledges')) { await ledges(page, stage, shape, setting); await ctx.close(); return; }
   if (process.argv.includes('--false')) { await falseOnes(page, stage, shape, setting); await ctx.close(); return; }
   const every = await page.evaluate(() => window.__floorsee.list()), not = (k) => every.filter((s) => s.no === k).length;
