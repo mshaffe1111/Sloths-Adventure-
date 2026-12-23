@@ -108,6 +108,9 @@ function mirror(): HTMLImageElement | null {
   return mirrorOk ? mirrorImg : null;
 }
 
+/** the bed's sand: how far down its picture its top lies at x (it repeats every picture); its ends' own top lies level at SAND_LEVEL */
+const dune = (x: number) => { const u = x / WATER_FRAMES.sand.w; return 14 + 5 * Math.sin(u * Math.PI * 4) + 3 * Math.sin(u * Math.PI * 10 + 2); };
+const SAND_LEVEL = 17;
 const PAINT: Record<WaterFrame, (g: CanvasRenderingContext2D, w: number, h: number, i: number, c: HTMLCanvasElement) => void> = {
   clearBody(g, w, h) {
     const sky = g.createLinearGradient(0, 0, 0, h);
@@ -167,7 +170,7 @@ const PAINT: Record<WaterFrame, (g: CanvasRenderingContext2D, w: number, h: numb
     band(0, 2.4, 'rgba(255, 255, 255, 0.95)');
   },
   sand(g, w, h) {
-    const top = (x: number) => 14 + 5 * Math.sin((x / w) * Math.PI * 4) + 3 * Math.sin((x / w) * Math.PI * 10 + 2);
+    const top = dune;
     const s = g.createLinearGradient(0, 6, 0, h);
     s.addColorStop(0, '#fbeec2');
     s.addColorStop(0.35, '#eed79c');
@@ -601,14 +604,18 @@ export function drawSand(ctx: CanvasRenderingContext2D, r: OpenWaterRow, beds: r
       // (whole dunes between its ends, pulled a little to fit, so each side meets its end level)
       const m0 = b.x0 + eL, m1 = b.x1 - eR, n = Math.max(1, Math.round((m1 - m0) / WATER_FRAMES.sandBar.w)), one = (m1 - m0) / n, c = pic('sandBar');
       if (c && one > 1) for (let k = 0; k < n; k++) if (m0 + k * one < q && m0 + (k + 1) * one > a) ctx.drawImage(c, m0 + k * one, y, one + 0.5, S);
-    } else tile(ctx, 'sand', Math.max(a, b.x0 + eL), Math.min(q, b.x1 - eR), y, S);
+    } else tile(ctx, 'sand', Math.max(a, snap(b.x0 + eL)), Math.min(q, snap(b.x1 - eR)), y, S);
     for (const [k, x, w, dir] of [[b.endL, b.x0 + eL, eL, -1], [b.endR, b.x1 - eR, eR, 1]] as const) {
       const c = k && pic(kind(k));
       if (!c) continue;
       ctx.save();
-      ctx.translate(x - dir * 0.5, y);
+      // (on a whole pixel beside the middle, not over it: its foot is see-through, and twice over it showed as a light hair)
+      const lap = slab || !snapS ? 0.5 : 0;
+      // (and its top as high as the dune it carries on from, its foot where that one's is)
+      const top = slab ? SAND_LEVEL : dune(x), tall = (S - top) / (S - SAND_LEVEL);
+      ctx.translate((lap ? x : snap(x)) - dir * lap, y + top - SAND_LEVEL * tall);
       ctx.scale(dir, 1);
-      ctx.drawImage(c, 0, 0, w + 0.5, S);
+      ctx.drawImage(c, 0, 0, w + lap, S * tall);
       ctx.restore();
     }
     if (half) continue;

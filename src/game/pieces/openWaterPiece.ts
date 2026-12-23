@@ -407,7 +407,7 @@ export class OpenWaterPiece implements StagePiece {
   }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = this.view(host), t = host.t;
-    if (this.swims.some(Boolean)) snapWater(ctx);
+    snapWater(ctx);
     if (!this.fitted && protoArtReady()) {
       this.fitted = true;
       this.rows.forEach((r, i) => fitBeds(r, this.beds[i], this.platforms));
