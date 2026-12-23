@@ -9,7 +9,7 @@ moved. NEXT: the ending when the check is cured; the middle's spread of tries; t
 - **Beat 6, curl or no curl:** the first root ends blunt: let go, and catch the next, 30 px on and 140 lower. The second has a curl: creep round it.
 - **A truly dead root does not work here** (arithmetic from the claw's own reach): a second jump and the claws take him up to the next hold from anything less than about 340 px under it, more than a storey.
 - Lost tries, median: child 4, middle 2, grown-up 1. They fall on beats 5, 6 and the crux. **Nobody climbs all of it alone in this lay:** 14 of 15 are lifted on, once at the crux's first liana (the let-go
-  ENG-STEPFOOT is teaching them), and in 5 runs also on beat 6, where they come to stand between the second root's tree and its end, or on top of the tree. 1 of 15 never ended.
+  ENG-STEPFOOT is teaching them), and in 4 runs also on beat 6, where they come to stand between the second root's tree and its end, or on top of the tree. 1 of 15 never ended.
 - Skip test, 320 flights from beats 5 and 6: no storey is skipped (it had found one: fixed with 50 px more height and a tree on the whole root).
 
 ## Before that: Foot to crux, bots by touch, Normal, seeds 1 to 8 (a door stands at the crux's top for now)
