@@ -1,0 +1,189 @@
+/**
+ * wallWaterArt — the green water in the old wall, drawn (wallWater.ts, ENG-W6LEAF). STAND-INS made from pictures the game has, each baked once as the stage
+ * starts, through the ONE lookup `waterPic` (a painted frame of the same name drops in there):
+ *   the water    World 4's own falling water (falls.webp), its middle only, its whites turned to green light, soft at both sides, thinner, slower
+ *   the stone    World 7's old temple wall (temple-walls.webp), a shade darker than what he stands on; never the strip with the sloth's face: in this world a
+ *                stone with a face hears him
+ *   the channel  that stone, course by course worn back round the water, wet and lit green near it
+ * In a frame it is stamps alone: no path, gradient, clip or filter. Both sheets are let go as soon as they are baked from (11 MB and 4 MB decoded).
+ */
+import { FALL_FRAMES } from './w4FallsData.ts';
+import { WALL_WATER, broken, type WallWaterRow } from './wallWater.ts';
+import type { Platform } from './types.ts';
+
+const URLS = { falls: new URL('../assets/w4/falls.webp', import.meta.url).href, walls: new URL('../assets/w7/temple-walls.webp', import.meta.url).href } as const;
+export const WALL_WATER_URLS: readonly string[] = [URLS.falls, URLS.walls];
+/** the old wall's strips (temple-walls.json), without the one with a face; each repeats top to bottom and sits beside any other */
+const STRIPS = [0, 224, 672, 900] as const, SW = 220, SH = 900;
+/** the water's tile is this tall (falls.webp's bodies repeat at it) */
+const TH = FALL_FRAMES.fallNarrow.h;
+/** how much darker the wall is than what he stands on */
+const BACK = 0.34;
+type G = CanvasRenderingContext2D;
+const sheets: { falls?: HTMLImageElement; walls?: HTMLImageElement } = {};
+let asked: Promise<void> | null = null;
+/** both sheets in, or on their way; `then` once they are */
+export function wallWaterLoad(): Promise<void> {
+  return (asked ??= typeof Image === 'undefined' ? Promise.resolve() : Promise.all((['falls', 'walls'] as const).map(async (k) => {
+    const im = new Image();
+    im.src = URLS[k];
+    await im.decode();
+    sheets[k] = im;
+  })).then(() => undefined, () => { asked = null; }));
+}
+
+const baked = new Map<string, HTMLCanvasElement>();
+const make = (key: string, w: number, h: number, paint: (g: G) => void): HTMLCanvasElement | null => {
+  const had = baked.get(key);
+  if (had) return had;
+  if (typeof document === 'undefined') return null;
+  const c = document.createElement('canvas');
+  c.width = Math.round(w); c.height = Math.round(h);
+  const g = c.getContext('2d', { willReadFrequently: true });
+  if (!g) return null;
+  paint(g);
+  baked.set(key, c);
+  return c;
+};
+const hash = (n: number) => { const v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
+
+/** its whites to pale moss light, its greys to deep green, its ink kept as ink; `solid` of it left; `fade`: soft at both sides */
+const RAMP: ReadonlyArray<readonly [number, number, number, number]> = [[0, 12, 30, 25], [0.3, 24, 62, 50], [0.62, 62, 120, 88], [0.82, 122, 174, 124], [1, 214, 236, 190]];
+function greened(g: G, w: number, h: number, solid: number, fade: boolean) {
+  const d = g.getImageData(0, 0, w, h), p = d.data;
+  for (let i = 0; i < p.length; i += 4) {
+    if (!p[i + 3]) continue;
+    const l = Math.min(1, ((p[i] * 0.3 + p[i + 1] * 0.59 + p[i + 2] * 0.11) / 255) ** 1.35), n = Math.max(1, RAMP.findIndex((q) => q[0] >= l)), lo = RAMP[n - 1], hi = RAMP[n], u = (l - lo[0]) / (hi[0] - lo[0]);
+    for (let c = 0; c < 3; c++) p[i + c] = lo[c + 1] + (hi[c + 1] - lo[c + 1]) * u;
+    const x = (i / 4) % w, side = Math.min(1, Math.min(x, w - 1 - x) / (w * 0.2));
+    p[i + 3] *= solid * (fade ? side * side * (3 - 2 * side) : 1);
+  }
+  g.putImageData(d, 0, 0);
+}
+/** the picture of this name (null: its sheets are not in yet) */
+export function waterPic(name: 'water' | 'film' | 'splash0' | 'splash1' | 'mist' | 'shade' | 'drop' | 'thread' | 'run' | 'strip', i = 0): HTMLCanvasElement | null {
+  const had = baked.get(name + i);
+  if (had) return had;
+  const F = sheets.falls, W = sheets.walls;
+  if (name === 'strip') return W ? make(name + i, SW, SH, (g) => { g.drawImage(W, STRIPS[i], 0, SW, SH, 0, 0, SW, SH); g.globalCompositeOperation = 'source-atop'; g.fillStyle = `rgba(14, 24, 22, ${BACK})`; g.fillRect(0, 0, SW, SH); }) : null;
+  if (name === 'shade') return make(name + i, 32, 110, (g) => { const s = g.createLinearGradient(0, 0, 0, 110); s.addColorStop(0, 'rgba(8, 22, 18, 0.95)'); s.addColorStop(0.35, 'rgba(8, 22, 18, 0.72)'); s.addColorStop(1, 'rgba(8, 22, 18, 0)'); g.fillStyle = s; g.fillRect(0, 0, 32, 110); });
+  if (name === 'drop') return make(name + i, 12, 16, (g) => { g.beginPath(); g.moveTo(6, 1); g.quadraticCurveTo(12, 9, 6, 15); g.quadraticCurveTo(0, 9, 6, 1); g.fillStyle = '#bfeeb0'; g.fill(); g.strokeStyle = '#1d4a38'; g.lineWidth = 1.4; g.stroke(); });
+  if (!F) return null;
+  const cut = (f: { x: number; y: number; w: number; h: number }, w: number, h: number, solid: number, fade: boolean, inset = 0) => make(name + i, w, h, (g) => { g.drawImage(F, f.x + f.w * inset, f.y, f.w * (1 - 2 * inset), f.h, 0, 0, w, h); greened(g, w, h, solid, fade); });
+  if (name === 'water') { const f = FALL_FRAMES[i ? 'fallMedium' : 'fallNarrow']; return cut(f, f.w, TH, 0.94, false); }
+  if (name === 'film') return cut(FALL_FRAMES.fallWide, 240, TH, 0.3, true, 0.2);
+  if (name === 'thread') return cut({ ...FALL_FRAMES.fallNarrow, x: FALL_FRAMES.fallNarrow.x + 70, w: 26 }, 20, TH, 0.9, true);
+  if (name === 'run') return cut({ ...FALL_FRAMES.fallNarrow, x: FALL_FRAMES.fallNarrow.x + 106, w: 62 }, 62, TH, 0.8, false);
+  if (name === 'mist') return cut(FALL_FRAMES.mist1, 242, 95, 0.5, false);
+  return cut(FALL_FRAMES[name === 'splash0' ? 'splash1' : 'splash2'], 254, 92, 0.92, true);
+}
+/** which strip stands with its left side at x: by its place in the world, so no two beside each other are the same, whichever water's stone they are */
+const stripAt = (x: number): number => ((Math.round(x / SW) % 4) + 4) % 4;
+
+/** THE CHANNEL: the old stone either side worn back round the water course by course, wet and green near it; repeats top to bottom with the wall */
+function channel(w: WallWaterRow): HTMLCanvasElement | null {
+  const wide = w.x1 - w.x0, E = WALL_WATER.edge, A = stripAt(w.x0 - E), B = stripAt(w.x1), a = waterPic('strip', A), b = waterPic('strip', B), key = `channel${A}${B}:${wide}`, had = baked.get(key);
+  if (had) return had;
+  if (!a || !b) return null;
+  return make(key, wide + 2 * E, SH, (g) => {
+    g.drawImage(a, 0, 0); g.drawImage(b, E + wide, 0);
+    // (wet: darker close to it, and its green light on the stone, both gone before the stone's far side)
+    for (const d of [-1, 1]) {
+      const at = d < 0 ? E : E + wide, x = d < 0 ? 0 : at, wet = g.createLinearGradient(at, 0, at + d * 130, 0), lit = g.createLinearGradient(at, 0, at + d * 170, 0);
+      wet.addColorStop(0, 'rgba(5, 20, 18, 0.62)'); wet.addColorStop(0.35, 'rgba(5, 20, 18, 0.36)'); wet.addColorStop(1, 'rgba(5, 20, 18, 0)');
+      lit.addColorStop(0, 'rgba(126, 196, 124, 0.3)'); lit.addColorStop(0.4, 'rgba(116, 186, 120, 0.12)'); lit.addColorStop(1, 'rgba(116, 186, 120, 0)');
+      g.fillStyle = wet; g.fillRect(x, 0, E, SH); g.fillStyle = lit; g.fillRect(x, 0, E, SH);
+      // (where it seeps over the stone's lip: short wet runs close beside it, fading out below)
+      for (let k = 0; k < 7; k++) {
+        const rx = at + d * (18 + 26 * hash(k * 2.3 + d)), rh = 26 + 44 * hash(k * 9.7), ry = (SH - rh) * hash(k * 6.1 + d * 3), r = g.createLinearGradient(0, ry, 0, ry + rh);
+        r.addColorStop(0, 'rgba(190, 224, 172, 0.26)'); r.addColorStop(1, 'rgba(190, 224, 172, 0)');
+        g.fillStyle = r; g.fillRect(rx, ry, 2, rh);
+      }
+    }
+    // (how far each course has worn back into the stone, or still stands out over the water; the last meets the first)
+    const cuts: Array<{ y: number; h: number; l: number; r: number }> = [];
+    for (let y = 0, k = 0; y < SH; k++) { const h = Math.min(SH - y, 54 + 62 * hash(k * 3.7 + wide)), left = SH - y - h < 40 ? SH - y : h; cuts.push({ y, h: left, l: -4 + 15 * hash(k * 5.1 + 2), r: -4 + 15 * hash(k * 7.9 + 4) }); y += left; }
+    const film = waterPic('film');
+    for (const c of cuts) {
+      const x0 = E - c.l, x1 = E + wide + c.r;
+      g.fillStyle = '#0d1614'; g.beginPath(); g.roundRect(x0 - 3, c.y - 1.5, x1 - x0 + 6, c.h + 3, 7); g.fill();
+      const b2 = g.createLinearGradient(x0, 0, x1, 0);
+      b2.addColorStop(0, '#0a1a17'); b2.addColorStop(0.5, '#1a3b30'); b2.addColorStop(1, '#0a1a17');
+      g.fillStyle = b2; g.fillRect(x0, c.y, x1 - x0, c.h);
+      // (the worn corner takes a little light)
+      g.fillStyle = 'rgba(168, 206, 150, 0.34)'; g.fillRect(x0 - 5, c.y + 8, 2, c.h - 16); g.fillRect(x1 + 3, c.y + 8, 2, c.h - 16);
+    }
+    // (and the thin wet film down the back of it, which does not run)
+    if (film) for (let y = 0; y < SH; y += TH) g.drawImage(film, E, y, wide, TH);
+  });
+}
+/** bake all a stage's water needs (its sheets are in), then let both sheets go */
+export function warmWallWater(rows: readonly WallWaterRow[]): void {
+  if (!wallWaterReady() && (!sheets.falls || !sheets.walls)) return;
+  for (const n of ['water', 'film', 'splash0', 'splash1', 'mist', 'shade', 'drop', 'thread', 'run'] as const) waterPic(n);
+  waterPic('water', 1);
+  for (let i = 0; i < 4; i++) waterPic('strip', i);
+  for (const w of rows) channel(w);
+  delete sheets.falls; delete sheets.walls;
+}
+export const wallWaterReady = (): boolean => baked.has('water0') && baked.has('strip0');
+
+/** a picture repeated down x..x+w from `y0` to `y1`, its rows counted from `from` (so it runs): only what is in the view */
+function down(ctx: G, p: HTMLCanvasElement, x: number, w: number, tall: number, from: number, y0: number, y1: number) {
+  const k = p.height / tall;
+  for (let y = y0 - ((((y0 - from) % tall) + tall) % tall); y < y1; y += tall) {
+    const a = Math.max(y, y0), b = Math.min(y + tall, y1);
+    if (b > a) ctx.drawImage(p, 0, (a - y) * k, p.width, (b - a) * k, x, a, w, b - a);
+  }
+}
+export interface Seen { x0: number; x1: number; y0: number; y1: number }
+/** the old stone and the channel in it */
+export function drawOldWall(ctx: G, w: WallWaterRow, v: Seen): void {
+  const c = channel(w), E = WALL_WATER.edge, y0 = Math.max(w.top, v.y0), y1 = Math.min(w.bottom, v.y1), [L, R] = w.stone ?? [0, 0];
+  if (!c || y1 <= y0) return;
+  // (the channel's own worn stone, no further than the row's stone reaches: unset, its lit edge alone)
+  const l = Math.min(E, L || 40), r = Math.min(E, R || 40), wide = w.x1 - w.x0;
+  for (let y = y0 - (((y0 % SH) + SH) % SH); y < y1; y += SH) { const a = Math.max(y, y0), b = Math.min(y + SH, y1); ctx.drawImage(c, E - l, a - y, wide + l + r, b - a, w.x0 - l, a, wide + l + r, b - a); }
+  for (let x = w.x1 + E; x < w.x1 + R; x += SW) strip(ctx, stripAt(x), x, Math.min(SW, w.x1 + R - x), 0, y0, y1, v);
+  for (let x = w.x0 - E - SW; x + SW > w.x0 - L; x -= SW) { const off = Math.max(0, w.x0 - L - x); strip(ctx, stripAt(x), x + off, SW - off, off, y0, y1, v); }
+}
+function strip(ctx: G, i: number, x: number, wide: number, sx: number, y0: number, y1: number, v: Seen) {
+  const p = waterPic('strip', i);
+  if (!p || x > v.x1 || x + wide < v.x0) return;
+  for (let y = y0 - (((y0 % SH) + SH) % SH); y < y1; y += SH) { const a = Math.max(y, y0), b = Math.min(y + SH, y1); ctx.drawImage(p, sx, a - y, wide, b - a, x, a, wide, b - a); }
+}
+/** the water, and where the ledges break it */
+export function drawWallWater(ctx: G, w: WallWaterRow, ledges: readonly Platform[], t: number, v: Seen): void {
+  const wide = w.x1 - w.x0, p = waterPic('water', wide > 120 ? 1 : 0), s2 = waterPic('run'), y0 = Math.max(w.top, v.y0), y1 = Math.min(w.bottom, v.y1);
+  if (!p || !s2 || y1 <= y0) return;
+  // (one body, narrower than its channel, and one thin run of its own beside it)
+  const body = wide * 0.86, x = w.x0 + (wide - body) * 0.35, k = body / p.width, own = wide * 0.24;
+  down(ctx, s2, w.x1 - own, own, TH * 0.62, t * WALL_WATER.run, y0, y1);
+  down(ctx, p, x, body, TH * k * 1.5, t * WALL_WATER.speed + w.x0, y0, y1);
+  for (const q of ledges) {
+    if (q.broken || q.y > v.y1 + 40 || q.y + q.height + 180 < v.y0) continue;
+    const { a, b } = broken(w, q), foot = q.y + q.height, sh = waterPic('shade'), th = waterPic('thread');
+    if (b - a < WALL_WATER.into) continue;
+    if (sh) ctx.drawImage(sh, a, foot, b - a, Math.min(110, w.bottom - foot));
+    // (what runs off the ledge's own ends, where they stand in the water)
+    if (th) for (const [x, on] of [[a - 1, q.x > w.x0 + 4], [b - 9, q.x + q.width < w.x1 - 4]] as const) if (on) down(ctx, th, x, 10, TH * 0.6, t * 240 + x, q.y + 6, Math.min(foot + 130, w.bottom));
+  }
+}
+/** the splash on every ledge that breaks it, and at its foot: over the ledge's top, behind him */
+export function drawWallSplash(ctx: G, w: WallWaterRow, ledges: readonly Platform[], t: number, v: Seen): void {
+  for (const q of ledges) if (!q.broken && q.y > v.y0 - 20 && q.y < v.y1 + 60) { const { a, b } = broken(w, q); if (b - a >= WALL_WATER.into) splash(ctx, (a + b) / 2, q.y + 5, b - a + 26, 0.8, t, q.id); }
+  if (w.foot === 'pool' && w.bottom < v.y1 + 60 && w.bottom > v.y0 - 20) {
+    const m = waterPic('mist'), A = ctx.globalAlpha, wide = w.x1 - w.x0;
+    splash(ctx, (w.x0 + w.x1) / 2, w.bottom + 8, wide + 50, 1.1, t, 7);
+    if (m) { ctx.globalAlpha = A * (0.55 + 0.12 * Math.sin(t * 0.9)); ctx.drawImage(m, w.x0 - 60 + 8 * Math.sin(t * 0.6), w.bottom - 40, wide + 120, 58); ctx.globalAlpha = A; }
+  }
+}
+function splash(ctx: G, x: number, y: number, wide: number, size: number, t: number, id: number) {
+  const p = waterPic(Math.floor(t * 5 + id * 0.7) % 2 ? 'splash1' : 'splash0'), d = waterPic('drop'), h = 30 * size * (1 + 0.07 * Math.sin(t * 9 + id));
+  if (p) ctx.drawImage(p, x - wide / 2, y - h, wide, h);
+  // (four drops thrown up off it, each on its own beat)
+  if (d) for (let k = 0; k < 4; k++) {
+    const u = (t * (1.3 + 0.2 * k) + hash(k * 3.3 + id)) % 1, side = k % 2 ? 1 : -1, s = (7 - k * 0.7) * size;
+    ctx.drawImage(d, x + side * (wide * 0.14 + (10 + 9 * k) * u) - s / 2, y - h * 0.5 - (90 * u - 100 * u * u) * size, s, s * 1.33);
+  }
+}
