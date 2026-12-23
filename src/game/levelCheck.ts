@@ -795,7 +795,7 @@ export function validateAsJudged(stage: GeneratedStage, opts: CheckOptions = {})
  */
 export function validateStage(stage: GeneratedStage, opts: CheckOptions = {}): CheckResult {
   // (a level with a tide is walked as the water lies, and again after each thing that moves it: ENG-W6MUD, tideCheck.ts)
-  if (stage.tides?.length || stage.tanks?.length) return tideCheck(stage, opts, validateStage);
+  if (stage.tides?.length || stage.tanks?.length || (stage.buckets?.length && !opts.from /* (one of its own walks: it keeps its buckets, for the shelves he walks in under) */)) return tideCheck(stage, opts, validateStage);
   // (steps and pads that come and go are a way on, and only those: comesAndGoes.ts, ENG-W5H)
   stage = asIfThere(stage);
   stage = swimView(neighbourView(stage)); // (ENG-SWIM: clear water is a floor to him, openWater.ts; ENG-W6HERD: and the backs that carry him, neighbours.ts)
