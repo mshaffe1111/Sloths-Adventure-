@@ -72,10 +72,13 @@ test('a fall from the paper birds puts him back on the ground he left for them; 
   const at = (x: number, y: number) => ({ x, y, grounded: true }), Y = birds[0].y, low = R.roots.find((q) => q.y === Y + 200)!, k = new PaperBirds(R.roots, st.platforms, R.climbs), step = (x: number, y: number) => k.step(at(x, y), st.platforms, (n) => said.push(n));
   assert.equal(k.birds.length, 3);
   assert.deepEqual(k.birds.map((b) => b.dir), [-1, -1, -1], 'all look the way he goes');
+  // (he leaves it from its very rim)
   assert.equal(step(birds[2].x1 + 120, Y), null);
+  const ledge = R.roots.find((q) => q.y === Y && q.x0 > birds[2].x1)!;
+  assert.equal(step(ledge.x0 + 4, Y), null);
   for (const b of [...birds].reverse()) assert.equal(step((b.x0 + b.x1) / 2, b.y), null, 'on a bird');
   const back = step(birds[1].x0, low.y);
-  assert.ok(back && back.y === Y && back.x > birds[2].x1 + 30, 'back on the ledge he came from, clear of its rim');
+  assert.ok(back && back.y === Y && back.x >= ledge.x0 + 30, 'back on the ledge he came from, clear of its rim');
   assert.equal(step(birds[0].x0 - 120, Y), null, 'over them');
   k.birds[1].floor.broken = true; step(birds[0].x0 - 120, Y); step(birds[0].x0 - 120, Y);
   assert.deepEqual(said, [BIRD_UP], 'said once');
@@ -272,9 +275,9 @@ test('any piece asks one question and is drawn in ink or in colour, and stands i
   assert.ok(turns >= 3 && both >= turns / 2, `${both} of ${turns} looks changed both`);
   const last = [a.sum, b.sum];
   for (let i = 0; i < 60; i++) two();
-  const still = [a.sum, b.sum];
+  const still = [a.sum, b.sum], looks = (others as unknown as { turn: number }).turn;
   for (let i = 0; i < 30; i++) two();
-  assert.deepEqual([a.sum, b.sum], still, `he stands: nothing is made (${last})`);
+  assert.deepEqual([a.sum, b.sum, (others as unknown as { turn: number }).turn], [...still, looks], `he stands: nothing is made, the paper is not looked at (${last})`);
   for (let i = 0; i < 40; i++) q.step(DT, h);
   others.step(DT, true);
   assert.ok(!a.mix && !b.mix, 'long out of the view: let go');
