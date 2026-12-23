@@ -43,6 +43,8 @@ test('its row, journal and clue as the lead gave them; the words verbatim, each 
   }
   for (const s of SETTINGS) {
     assert.deepEqual(all(s, 'says').map((q) => q.text), [WORDS.still, WORDS.lunch, WORDS.joke, WORDS.hop, WORDS.look]);
+    // (his joke is up as long as the bank is: gone before his first leap, never over it)
+    { const over = L(s).beats.find((b) => b.name === '2b over')!, lip = Math.min(...over.water!.map((w) => w.x0)), end = all(s, 'says')[1].passX!; assert.ok(end > lip - 40 && end <= lip, `${s}: his joke stays till x ${end}, the lip is at x ${lip}`); }
     assert.ok(all(s, 'lunch').every((w) => w.caughtSay === WORDS.off), 'whichever stretch catches him first');
     // (whoever runs past the dock's sleepy one is still told in the next stretch)
     assert.ok(all(s, 'says')[0].passX! > MARKS_65[s].lunch[1][0], 'BE STILL waits for him past the dock');

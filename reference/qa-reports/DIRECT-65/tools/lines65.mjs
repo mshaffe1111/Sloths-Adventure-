@@ -14,6 +14,6 @@ const r = await page.evaluate(async () => { const e = window.__engine(), p = e.p
     inp.triggerTouchMove(!w.caught && (!w.worn || free || rash) ? 'right' : 'none'); if (up && !--up) inp.releaseTouchUp();
     if (!w.worn && p.grounded && !up) { const F = e.platforms.filter((q) => q.type === 'solid' && !q.broken && !q.bed), on = F.some((q) => p.x + 26 > q.x && p.x + 26 < q.x + q.width && Math.abs(q.y - p.y) < 12), step = F.some((q) => q.x > p.x && q.x < p.x + 40 && q.y < p.y - 14 && q.y > p.y - 180); if (!on || step) { inp.triggerTouchUp(0); up = 9; } }
     still = w.worn && row && free && Math.abs(p.vx) < 3 ? still + 1 : 0; if (still > 5 && (row.since < 1.1 || !row) && !up) { inp.triggerTouchUp(0); up = 9; still = 0; }
-    if (w.worn && !row && Math.abs(p.vx) < 3 && !up && p.grounded) { inp.triggerTouchUp(0); up = 9; }
-    if (t > 80 || p.x > 7700) { clearInterval(id); log.push(`end x ${Math.round(p.x)} at ${t.toFixed(0)} s, game ${e.gameTime.toFixed(0)} s`); done(); } }, 33); }); return log; });
+    if (w.worn && (!row || p.x > row.row.x1) && Math.abs(p.vx) < 3 && !up && p.grounded) { inp.triggerTouchUp(0); up = 9; }
+    if (t > 40 || p.x > 4300) { clearInterval(id); log.push(`end x ${Math.round(p.x)} at ${t.toFixed(0)} s, game ${e.gameTime.toFixed(0)} s`); done(); } }, 33); }); return log; });
 console.log(how, set); console.log(r.join('\n')); await browser.close();
