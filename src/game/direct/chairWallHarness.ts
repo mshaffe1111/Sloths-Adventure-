@@ -31,7 +31,7 @@ export function chairWallLayout(s: Setting, what: ChairToy = 'climb', mode?: Cha
       }],
     };
   }
-  const g0 = T1 + 240, g1 = g0 + T.gap, far = g1 + (what === 'down' ? 420 : 560), foot = far - 10, width = what === 'down' ? foot + W + 760 : far + 200;
+  const g0 = T1 + 240, g1 = g0 + T.gap, far = g1 + (what === 'down' ? 420 : 560), foot = far + 20, width = what === 'down' ? foot + W + 760 : far + 200;
   return {
     width, height: 1800, spawn: { x: T.spawn, floor: F }, exit: what === 'down' ? { x: foot + W + 460, floor: F } : { x: far - 160, floor: T.terrace }, gray: true,
     beats: [{

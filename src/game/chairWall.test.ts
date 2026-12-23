@@ -60,7 +60,7 @@ function carve(r: RealPlay, order: readonly number[]) {
   assert.ok(g.done, 'the carving is filled');
   return { W, g };
 }
-test('from the carving to the wall, on the engine: his own order; their eyes open one by one in it, a petal falls under each and he can have it; a stair within five seconds; and his hands are his all the while', () => {
+test('from the carving to the wall, on the engine: his own order; their eyes open one by one in it, a petal falls under each and he can have it; the first chair one breath later; and his hands are his all the while', () => {
   for (const [order, set] of [[[4, 2, 6, 0, 8], 'normal'], [[8, 0, 4, 6, 2], 'easy']] as const) {
     const r = chairToy(CHAIR_WALL_TOY, (s) => chairWallLayout(s), set), C = piece<ChairWallPiece>(r, 'chairWall'), w = C.walls[0];
     assert.equal(w.run.phase, 'shut');
@@ -69,8 +69,13 @@ test('from the carving to the wall, on the engine: his own order; their eyes ope
     assert.deepEqual(g.squares.map((q) => q.x), [...order]);
     let f = 0; for (; f < 400 && w.seats.some((q) => q.broken); f++) r.frame(W.run ? {} : f % 40 < 20 ? { right: true } : { left: true });
     assert.deepEqual(w.run.order, orderOf(g.squares));
-    assert.ok(f / 30 < 5 + CHAIR.step * 5, `${(f / 30).toFixed(1)} s from the last one sat down to a whole stair`);
-    assert.deepEqual(C.log.filter((e) => e.what === 'eyes').map((e) => e.seat), [0, 1, 2, 3, 4]);
+    const at = (what: string) => C.log.find((q) => q.what === what)!.t;
+    assert.ok(Math.abs(at('out') - at('eyes') - breathNow(set === 'easy')) < 0.1, 'the first chair a breath after the first eyes');
+    assert.ok(f / 30 - CHAIR.step * 4 < 4.5, `${(f / 30).toFixed(1)} s from the last one sat down to a whole stair, and the first chair a second before that`);
+    assert.deepEqual(w.run.order, order.map((x) => x / 2));
+    const eyes = C.log.filter((e) => e.what === 'eyes');
+    assert.deepEqual(eyes.map((e) => e.seat), [0, 1, 2, 3, 4]);
+    for (let i = 1; i < 5; i++) assert.ok(eyes[i].t - eyes[i - 1].t > 0.35, 'one by one, each to be seen');
     assert.deepEqual(C.log.filter((e) => e.what === 'out').map((e) => e.seat), [0, 1, 2, 3, 4]);
     // (what he has not caught lies at the wall's foot, and he walks through it)
     wait(r, 90);
@@ -146,6 +151,12 @@ test('down: last one in, first one down; each goes a breath after, he is let dow
     for (let f = 0; f < 120 && !(r.p.grounded && r.p.y > COURT.floor - 5); f++) r.frame({});
     assert.ok(Math.abs(r.p.y - COURT.floor) < 3, `${o}: on the bank`);
   }
+  // (one that calls, from the top: the last two he sat down are the first out)
+  const { r, C } = given('down', 'calls', [[2, 1, 3, 0, 4]]), w = C.walls[1], out = () => w.seats.flatMap((q, i) => (q.broken ? [] : [i]));
+  r.stand(w.laid.row.x - 60, COURT.terrace); wait(r, 60);
+  assert.deepEqual(out(), [3, 4]);
+  assert.ok(hop(r, C, 1, 4)); for (let f = 0; f < 45 && !out().includes(2); f++) r.frame({});
+  assert.ok(out().includes(2) && !out().includes(1), `${out()}`);
 });
 test('a chair alone: it goes in a breath after he treads, or down with him, and is whole again; it never comes up under him nor shuts on him', () => {
   const { r, C } = given('climb', 'stays', [[0, 1, 2, 3, 4]]), l = C.lone[0];
@@ -170,6 +181,8 @@ test('ten animals; a wall that cannot be is refused in words', () => {
   assert.match(chairWallFaults({ ...row, from: ['first', 'first'] }, floors, ids).join(), /no sill between flight 1 and the next, at y 920|no ledge at its top/);
   assert.match(chairWallFaults(row, [floors[0]], ids).join(), /no ledge at its top, one row over the last chair \(y 920\)/);
   assert.match(chairWallFaults({ ...row, way: 'down', shows: true }, floors, ids).join(), /he comes from its top/);
+  assert.match(chairWallFaults({ ...row, way: 'down' }, floors, ids).join(), /hangs over a chair: it ends beside the wall, at 683 or before/);
+  assert.deepEqual(chairWallFaults({ ...row, way: 'down' }, [floors[0], { x0: 300, x1: 680, y: 920 }], ids), []);
   assert.match(loneChairFaults({ x: 3000, y: 900, animal: 10 }, floors).join(), /animal 10.*nothing under it/);
   assert.throws(() => { const L = chairWallLayout('normal'); L.beats[0].chairWalls![0].from = ['nobody']; layDirect(threadFixtureLevel(CHAIR_WALL_TOY), L, 'normal'); }, /no carving 'nobody'/);
   assert.deepEqual([rowsUp(4), rowsUp(5), ledgeUp(1), ledgeUp(2)], [5, 7, 480, 960]);

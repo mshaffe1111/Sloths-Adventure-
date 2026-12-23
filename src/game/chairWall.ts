@@ -19,8 +19,10 @@ export const CHAIR = {
   col: 50, row: 80, cols: 5, between: 2,
   /** it slides out or in (s); it can be stood on from this much of the way */
   slide: 0.22, solid: 0.5,
-  /** the first time: each one's eyes open this long after the last one's (a wall of many, all of them within `all`), and the first chair comes this long after the last eyes; then one each `step` (s) */
-  eyes: 0.45, all: 2.7, then: 0.35, step: 0.17,
+  /** the first time, in one breath (faceStone.ts): their eyes open one by one, the last this long before it ends; as it ends the first chair comes, then one each `step` (s) */
+  then: 0.35, step: 0.25,
+  /** while he is on it the view holds the wall's whole width, and this much over his feet going up, under them going down (px; DIRECT-54, measured on every phone) */
+  over: 240, under: 180,
   /** on plain ground this long, a wall that goes is whole again (s) */
   whole: 0.35,
   /** a chair alone, gone, is back after this long; one that goes down goes this fast (px/s) */
@@ -108,7 +110,7 @@ export class ChairWall {
   get ahead(): number { return this.easy ? 3 : 2; }
 
   /** from one one's eyes to the next (s) */
-  get gap(): number { return Math.min(CHAIR.eyes, CHAIR.all / this.n); }
+  gap(breath: number): number { return (breath - CHAIR.then) / Math.max(1, this.n - 1); }
 
   step(dt: number, him: HimOnWall, breath: number): WallEvent[] {
     const out: WallEvent[] = [], n = this.n;
@@ -116,8 +118,8 @@ export class ChairWall {
     const was = this.t;
     this.t += dt;
     if (this.phase === 'eyes') {
-      for (let i = 0; i < n; i++) { const at = i * this.gap + 0.01; if (was < at && this.t >= at) out.push({ what: 'eyes', seat: i }); stepSeat(this.seats[i], dt, false, this.t >= at); }
-      if (this.t >= (n - 1) * this.gap + CHAIR.then) { this.phase = 'open'; this.t = 0; out.push({ what: 'open', seat: -1 }); }
+      for (let i = 0; i < n; i++) { const at = i * this.gap(breath) + 0.01; if (was < at && this.t >= at) out.push({ what: 'eyes', seat: i }); stepSeat(this.seats[i], dt, false, this.t >= at); }
+      if (this.t >= breath) { this.phase = 'open'; this.t = 0; out.push({ what: 'open', seat: -1 }); }
       return out;
     }
     // he treads on one
@@ -188,6 +190,7 @@ export function chairWallFaults(r: ChairWallRow, floors: ReadonlyArray<{ x0: num
   for (let f = 1; f < r.from.length; f++) if (!floors.some((q) => Math.abs(q.y - (r.floor - ledgeUp(f))) < 1 && q.x1 > r.x && q.x0 < r.x + w)) bad.push(`${at}: no sill between flight ${f} and the next, at y ${r.floor - ledgeUp(f)}: a rest, and a place a fall ends`);
   const top = r.floor - ledgeUp(r.from.length);
   if (!floors.some((q) => Math.abs(q.y - top) < 1 && q.x0 <= r.x + w + 60 && q.x1 >= r.x - 60)) bad.push(`${at}: no ledge at its top, one row over the last chair (y ${top}), within a hop of every column`);
+  if (r.way === 'down') for (const q of floors) if (Math.abs(q.y - top) < 1 && q.x1 > r.x - 17 && q.x0 < r.x + w + 17) bad.push(`${at}: the ledge he starts down from (x ${q.x0} to ${q.x1}) hangs over a chair: it ends beside the wall, at ${r.x - 17} or before; straight down under him he lands 25 times in 100`);
   if (r.shows && r.way === 'down') bad.push(`${at}: it shows itself from its foot (shows), and he comes from its top (way 'down')`);
   return bad;
 }

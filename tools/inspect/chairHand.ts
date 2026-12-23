@@ -30,10 +30,12 @@ export class Hop {
     if (this.t < this.react) return {};
     const u = this.t - this.react, up = p.y - this.to.y;
     if (p.grounded && u > 0 && Math.abs(p.y - this.to.y) < 6) return near ? {} : go;
+    // (far across: a hop, even going down)
+    if (this.to.y > p.y + 10 && p.grounded && Math.abs(dx) > 125) return { ...go, press: u % 20 === 0, jump: true };
     // (right over it on a ledge's end: off the end, and back to it as he falls)
     if (this.to.y > p.y + 10 && p.grounded) return near ? (this.off > 0 ? { right: true } : { left: true }) : go;
     if (u === 0) return { ...go, press: true, jump: true };
-    if (!p.grounded && !this.second && p.vy > -40 && (up > 4 || Math.abs(dx) > 90)) { this.second = true; return { ...go, press: true, jump: true }; }
+    if (!p.grounded && !this.second && p.vy > -40 && (up > 4 || Math.abs(dx) > (up < -10 ? 150 : 90))) { this.second = true; return { ...go, press: true, jump: true }; }
     if (p.grounded && u % 20 === 19) { this.second = false; return { ...go, press: true, jump: true }; }
     return { ...go, jump: p.vy < 0 };
   }

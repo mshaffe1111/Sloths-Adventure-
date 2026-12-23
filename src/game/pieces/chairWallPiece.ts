@@ -80,6 +80,12 @@ export class ChairWallPiece implements StagePiece {
         const top = r.floor - ledgeUp(r.from.length) + 20, x0 = Math.min(p.x - 60, r.x - 20), x1 = Math.max(p.x + 60, r.x + wide + 20);
         host.frame({ x0, x1, y0: Math.min(top, p.y - 110), y1: Math.max(r.floor, p.y) + 20 });
       }
+      // (on it, or in the air before it: the wall whole across, and the chair after next, over him or under him)
+      const top = r.floor - ledgeUp(r.from.length);
+      if (w.run.phase === 'open' && p.x > r.x - 40 && p.x < r.x + wide + 40 && p.y < r.floor - 8 && p.y > top + 8) {
+        const box = { x0: r.x - 17, x1: r.x + wide + 17, y0: p.y - (r.way === 'down' ? 100 : CHAIR.over), y1: p.y + (r.way === 'down' ? CHAIR.under : 24) };
+        host.frame(box); host.focus(box);
+      }
       this.place(w);
       this.drop(w, host.t);
     });
