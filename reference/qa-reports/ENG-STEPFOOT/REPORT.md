@@ -1,6 +1,9 @@
 # ENG-STEPFOOT: the square hole at the foot of a step, then the black slabs at a bank's end
 
-STATE, 12-22, 9:45 PM ET: for live main take **5109c5df7a6bb2037b5a0097d86d08414afe9501** (main 88d80496 + the 11 pace commits + 4 for World 5's rock and
+STATE, 12-23, 9:28 AM ET: the cart's camera, for release B and the World 5 join: take **ad5a78e43127aeaf2d72d1f5d927caf25bfcd8cc**
+(one commit on t-eng-w5join 2395673f; section 12). The 569 test files are still running.
+
+Before it, live since 0.10.20: **5109c5df7a6bb2037b5a0097d86d08414afe9501** (main 88d80496 + the 11 pace commits + 4 for World 5's rock and
 band; sections 8, 9, 11). For the World 5 join the pace alone is 11395e2b5; the rock is not cut for the join yet.
 
 Earlier: two hashes on `t-eng-stepfoot`, base main db5991b365c2410e8af774c5fe2ec930d96f5807. Drawing only.
@@ -254,6 +257,35 @@ band's sheet is sent with this. Sheets, before above after, the real page: still
 
 Still rough: a boulder can lie partly behind the rock's soft side (5-2 x 11170; the lead: it reads as buried).
 
+## 12. When a trolley takes him over (the lead's orders of 8:29, 9:09 and 9:14 AM, 12-23)
+CAUSE: at rest the view looks across the gap in front of him, so he can judge a jump. On a trolley's rail it took him for someone standing
+on a ledge. Looking back, it held the bank he had left in the picture and he was carried to the right edge. Looking on, it held the far bank
+and pressed him to the left edge. Walking leads because he is not at rest; on the trolley he is, and the ride's own speed was never read.
+CURE: `cameraFollow.ts` rideStep, rideView and rideLanding, called from `engine.ts` rideNow. While a rail takes him over, he sits a third
+from the side he comes from, whichever way he looks, and the gap look is off until he is clear of the cart. Only a trolley on a rail over a gap
+counts, marked on the piece (`Platform.over`, set in `w5Play.ts`). No level's name is in it.
+LEFT AS LIVE: the floor trolleys that go to and fro (5-1, 5-7) and World 2's logs. Framing the floor trolleys too made the hop off jerkier
+(17 to 20 px a frame, against 7 live). The lead agreed at 9:14 AM.
+
+| bar | result | log |
+|---|---|---|
+| a third across, 5-6's rail | upright, looking on 13% -> 33%, looking back 89% -> 33%; sideways 38% -> 33% and 53% -> 33% | logs/ride-numbers-ad5a78e43.txt |
+| settles in about a second | at rest 1.0 s after setting off upright, 0.3 and 0.9 s sideways | the same |
+| no jerk stepping off, looking back | fastest 35.8 -> 8.8 px a frame upright, 51.6 -> 7.2 sideways | the same |
+| stepping off, looking on: a little quicker than before | 4.4 -> 5.6 upright, 3.2 -> 4.6 sideways | the same |
+| the turn, 5-1 and 5-7 whole rides | every frame as live: fastest 1.5 px a frame, change 1.4. No rail turns with him on it | logs/ride-frames-*.csv |
+| World 2 the same, frame for frame | 2-1 to 2-9 with 5-1, 5-2 and 5-7, two bots, both shapes: 243,794 frames, 0 differ | logs/world2-same-frames-ad5a78e43.txt |
+| src/game/rideCamera.test.ts | 10/10; red on the base; red when every trolley counts as a rail, and when none does | |
+| lock, 16 layouts, against 2395673f | 102 of 102 stages unchanged, 3264 builds, 0 differ | logs/lock16-ad5a78e43-vs-2395673f7.txt |
+| tsc, generalitycheck | EXIT 0, PASS | |
+| 569 test files | still running: 65 finished, all EXIT 0 | |
+
+STILLS, stills/ride-camera/, on DIRECT-56's 16e55cdd3: 5-6-tea-upright-strip.jpg is the one to open. Before, the butler is off the picture until the
+cart is almost under the tea. After, he and his pot are in full view a second and more ahead. The other three are both rails, both shapes.
+ROUGH, said plainly: upright, the far bank is not in the picture while he rides; it comes in as the cart nears it. Sideways with him looking
+back, the view still moves at up to 16.6 px a frame while he gets on, as before.
+Not run by me: drawcheck and the page gates (no drawing changed).
+
 ## Open jobs, in the lead's order
 1. Done: sections 8 and 9. Left over: 5-1 upright on main, its ordinary frame.
 2. Done: section 11.
@@ -274,6 +306,8 @@ Dropped: the arch's mossy top (5-7 has a log laid across it now).
 - 8-1's bank end has a lighter blue panel with a straight right side, the same before and after.
 
 ## Learned
+- When the camera is wrong on one piece, ask which rule thinks he is somewhere else: here the ledge look, not the leading, was at fault.
+- Prove "the others are unchanged" with frames, not a still: the first cure looked right on the cart and swung the view on World 2's logs.
 - A thing kept to save time needs a test that it is never shown for another: plant the mix-up and see it go red.
 - A 25 s walk sees a tenth of a long level: move him along all of it once and list every frame that makes a picture.
 - A picture kept to save drawing saves nothing if it is made at the wrong scale or too late: count the strokes on a walk, not on a still page.
