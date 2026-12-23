@@ -1,6 +1,6 @@
 # ENG-W6STROKE: his climb paints the picture (World 6, piece 15; toy 6-83)
 
-STATE: code cdd5d911bec7dea0dba374cf31103c47ca822706, on World 6's base 5a02e1901. The first screen and the soft trees are accepted by the lead. NEXT STEP: World 5's share, then the paper bird (DIRECT-68's wish), then the draw check and the long test list on the last hash.
+STATE: code 8816cd6b7ee28de578ab2e06aa47d266c424e4d0, given to ENG-W6A for the fourth push. Accepted by the lead: the first screen, the soft trees, the paper birds. NEXT STEP: the count of the long test list (running since 1:11 PM), then World 5's share at about 1:40 PM: 5-8, seeds 1 to 12, both settings, for ENG-W5JOIN.
 
 ## What it is
 The level starts as ink on bare paper. Paper lies over the forest, and his line takes it away: the forest shows in soft holes round the way he took, in the
@@ -29,8 +29,8 @@ creaking branch and the water are ink too until his colour reaches them. The row
 | toy 6-83 | 19.4 / 28.0, 0.95x | 19.4 / 30.1, 0.79x |
 | 6-8 (DIRECT-68's level file at 12:18 PM on this code) | 17.2 / 28.6, 0.84x | 23.1 / 37.5, 0.94x |
 
-Two things that table hides. On 6-8 sideways three single frames took 93 to 102 ms, where 4-3 has none over 85: they look like the claw roots' pictures being made as he first sees them
-(not proven). And the stretch among the big trees (beats 6 to 9) is dearer than the whole: about 30 ms in the middle, walked by another tool with two pages open, so not to be set beside the table.
+Two things that table hid. On 6-8 sideways three single frames took 93 to 102 ms, where 4-3 has none over 85. CURED in ff3fd9511: the claw roots' pictures are made under the title card (43 MB on 6-8,
+held from the start; before, the same amount built up as he climbed). Measured again with all of 6-8's beats: worst 63.8 ms, none over 85, 25.9 / 39.1 against 4-3's 24.8 / 39.8, 1.04x (`logs/pairwalk-6-sideways.txt`). And the stretch among the big trees (beats 6 to 9) is dearer than the whole: about 30 ms in the middle, walked by another tool with two pages open, so not to be set beside the table.
 MEMORY added for the soft trees: 5 to 14 MB of half inked pictures while he runs among them, half of it let go when he stands.
 
 The first measurements, before the finished look:
@@ -69,6 +69,12 @@ MEMORY: paper 1.2 MB, ink and paint of the roots 8.5, his line 21 KB (an hour of
 | Draw check 6-83, bare and coloured | fe8f0cc0c, 174a5d623 | PASS, PASS |
 | Lock against 5a02e1901, 16 layouts, both settings | 321923158 | 102 of 102 stages unchanged; after it only drawing changed |
 | Stroke and claw root tests | cdd5d911b | 43 of 43 |
+| **Bots, all five, touch, seeds 1 to 12, both settings (the expert plays Normal alone)** | ff3fd9511 | 108 of 108, no rescue, three paper birds over a floor with no way up among it |
+| **Planted faults** | ff3fd9511, d5d6d643d | 45 of 45 red (two were missed at first, their tests made stricter) |
+| **Lock against 769a23259, 16 layouts, both settings** | d5d6d643d | 102 of 102 stages unchanged; after it only the bird's drawing and a line's name changed |
+| **Draw check, both shapes** | b96b5dcd3 | 6-83 bare PASS, 6-83 coloured PASS, 6-3 PASS |
+| **Tests that import a file I touched** | d5d6d643d | 65 files, 65 green |
+| Own tests, tsc, generality | 8816cd6b7 | 19 of 19, clean, PASS |
 
 ## Faults found today, and what now stops them
 | Fault | Root cause | What stops it |
@@ -77,6 +83,15 @@ MEMORY: paper 1.2 MB, ink and paint of the roots 8.5, his line 21 KB (an hour of
 | The forest floor showed through the water at the foot (DIRECT-68, the lead) | the bed is a floor, and floors were drawn on a paper stage | `direct/lay.ts` leaves a floor under the picture undrawn; a test; planted, red |
 | The child needed help on the toy | lianas hung in gaps too narrow to swing over, a miss cost a storey, a creaking branch 1,000 px long | ledge under each, branch 260 px; in LEVEL-BUILDER.md |
 | Steps where one length of a climbing root met the next | the same picture laid again, its two ends unlike | every second length is turned over, so each end meets itself |
+
+| Hard squares where ink turned to paint on a big tree | each 40 px square was one flat mix | the paper itself is the mask; pictures that meet are made from one look at it and shown together; tests, planted |
+| Clear water read as gray | the ink lay over every water | none on clear; a test; planted |
+| My own rule put him back under the lianas for a fall from birds 800 px higher | it asked only whether a bird was above him | the birds must be the ones he left firm ground for; a test; planted |
+
+## The paper birds (DIRECT-68's wish, the lead's yes)
+A step of folded paper that holds one breath, gets up and flies. Matt's rule on crumbled steps (2026-10-28) stands: it does not come back in view. The lead's ruling A: a fall from
+them is a put-back, and all are whole again. Pictures: `paper-birds.webp`, `paper-birds-line.webp`. How to lay them: `LEVEL-BUILDER.md`.
+NOT PROVEN here: DIRECT-68's own three birds on 6-8 with the child, the grown-up and Easy's child. They run it.
 
 ## Hanging pictures that end in a loop, world by world (the lead's question; only World 6's is changed)
 | World | Its hanging picture | Shown |
@@ -101,8 +116,11 @@ shelf 280 to 370 wide; arch the same, about 220 tall; plank the same, about 110 
 - A level opened again at a flag starts his line there: what lies under it is ink, in the look back too. His line is kept for one play only, as asked.
 - The leaves a liana hangs from stay green in every hour; only its strand takes the hour.
 - In the toy the two narrow banks at the world's sides are the forest's own earth on the paper. 6-8 has none.
+- A tree cut off at a storey is still clipped each frame on an ink stage (ENG-STEPFOOT's `stamp`); not seen in the draw check.
+- The wood takes its colour up to a third of a second after the paper beside it opens.
 - Measured on no phone.
 
 ## Learned
 A small sheet of paper laid over a big painting is cheaper than two paintings, and it can carry the hour's colour for nothing.
+Look a rule up before saying yes to a wish: I had promised a bird that comes back in 3 seconds, against Matt's own rule.
 Look at a stage on its first load too: every still I took was of a page already warm, and the fault only lived on a cold one.
