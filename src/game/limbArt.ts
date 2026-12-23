@@ -22,7 +22,7 @@ export const LIMB_LOOK = {
   /** the root goes into the trunk's bark over this much of its line (px) */
   sink: 90,
   /** how much of the dusk lies on a root where it starts */
-  dusk: 0.72,
+  dusk: 0.72, /** and on a dead bough's twig */ twig: 0.12,
   /** pictures are made this far (px) before they come into view, and let go this far after */
   near: 260, far: 700,
   /** a limb's picture is cut in pieces about this wide (px) */
@@ -143,15 +143,15 @@ function bake(l: Limb, cut: Box, light: WoodLight | null, foot: { y: number; h: 
     g.addColorStop(0.7, `rgba(${DUSK}, ${LIMB_LOOK.dusk * 0.8})`);
     g.addColorStop(1, `rgba(${DUSK}, 0)`);
     c.fillStyle = g;
-  } else c.fillStyle = `rgba(${DUSK}, ${LIMB_LOOK.dusk})`;
+  } else c.fillStyle = `rgba(${DUSK}, ${l.twig ? LIMB_LOOK.twig : LIMB_LOOK.dusk})`;
   c.fillRect(b.x0 - 4, b.y0 - 4, b.x1 - b.x0 + 8, b.y1 - b.y0 + 8);
   home();
   const mood = light?.length ? light.reduce((m, q) => (Math.abs(q.at - (from[1] - foot.y) / foot.h) < Math.abs(m.at - (from[1] - foot.y) / foot.h) ? q : m)).mood : null;
-  if (mood && MOOD_LOOK[mood].wood) { c.globalAlpha = l.walk ? 0.5 : 0.9; c.fillStyle = MOOD_LOOK[mood].wood!; c.fillRect(b.x0 - 4, b.y0 - 4, b.x1 - b.x0 + 8, b.y1 - b.y0 + 8); c.globalAlpha = 1; }
+  if (mood && MOOD_LOOK[mood].wood) { c.globalAlpha = l.walk || l.twig ? 0.5 : 0.9; c.fillStyle = MOOD_LOOK[mood].wood!; c.fillRect(b.x0 - 4, b.y0 - 4, b.x1 - b.x0 + 8, b.y1 - b.y0 + 8); c.globalAlpha = 1; }
   c.restore();
   home();
   c.lineJoin = 'round';
-  c.strokeStyle = `rgba(${INK}, ${l.walk ? 0.95 : 0.35})`;
+  c.strokeStyle = `rgba(${INK}, ${l.walk ? 0.95 : l.twig ? 0.8 : 0.35})`;
   c.lineWidth = LIMB_LOOK.ink;
   c.stroke(shape);
 
@@ -214,6 +214,9 @@ export class LimbSet {
   draw(ctx: CanvasRenderingContext2D, v: Box) {
     if (!ready) return;
     let made = false;
+    // (drawn near its own size: smoothed 'low', as the great tree is)
+    const was = ctx.imageSmoothingQuality;
+    ctx.imageSmoothingQuality = 'low';
     for (const r of this.rows) {
       const { b } = r, off = Math.max(b.x0 - v.x1, v.x0 - b.x1, b.y0 - v.y1, v.y0 - b.y1);
       if (off > LIMB_LOOK.near) { if (r.p && off > LIMB_LOOK.far) { r.p.cv.width = 0; r.p = null; } continue; }
@@ -222,5 +225,6 @@ export class LimbSet {
       if (!r.p && (off <= 0 || !made)) { made = true; r.p = bake(r.l, b, this.light, this.foot); }
       if (r.p && off <= 0) ctx.drawImage(r.p.cv, r.p.x, r.p.y, r.p.w, r.p.h);
     }
+    ctx.imageSmoothingQuality = was;
   }
 }
