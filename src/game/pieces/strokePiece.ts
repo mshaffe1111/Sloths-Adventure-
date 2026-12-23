@@ -145,6 +145,8 @@ export class StrokePiece implements StagePiece {
   exitHolds(): boolean { return this.back >= 0 && this.back < lookBackSecs; }
 
   // ───────────── drawing
+  /** (behind the look back nobody sees him: he is left undrawn, or the small one in it would turn round and round with him) */
+  drawHero(): boolean { return this.back > LOOK_BACK.in; }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = host.view, vw = v.w, vh = v.h;
     if (layer === 'glow') { if (this.back > 0) this.drawBack(ctx, host); return; }
@@ -190,7 +192,9 @@ export class StrokePiece implements StagePiece {
     }
     ctx.globalAlpha = Math.min(1, this.back / L.in);
     ctx.fillStyle = INK.paper;
-    ctx.fillRect(0, 0, vw, vh);
+    // (paper all round it, never under it: laid twice, its edges showed as it came in)
+    const l = Math.max(0, Math.min(vw, x)), e = Math.max(0, Math.min(vw, x + w * s)), t = Math.max(0, Math.min(vh, y)), b = Math.max(0, Math.min(vh, y + h * s));
+    ctx.fillRect(0, 0, vw, t); ctx.fillRect(0, b, vw, vh - b); ctx.fillRect(0, t, l, b - t); ctx.fillRect(e, t, vw - e, b - t);
     // (only the part of it in view)
     const py0 = Math.max(0, -y / s), py1 = Math.min(h, (vh - y) / s), k0 = pic.height / h;
     if (py1 > py0) ctx.drawImage(pic, 0, py0 * k0, pic.width, (py1 - py0) * k0, x, y + py0 * s, w * s, (py1 - py0) * s);

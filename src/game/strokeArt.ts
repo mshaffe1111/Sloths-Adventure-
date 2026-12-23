@@ -205,7 +205,7 @@ export function inkTwin(pic: HTMLCanvasElement): HTMLCanvasElement {
   twins.set(pic, c);
   return c;
 }
-const TILE = 56, MIX = 6;
+const TILE = 40, MIX = 10;
 /** a picture over the world box (x, y, w, h), ink where there is no colour yet, painted where there is: in one piece where it is all the one, else in
  *  squares, each run of alike ones together */
 export function stampInked(ctx: Ctx, pic: HTMLCanvasElement, x: number, y: number, w: number, h: number, k: Colour): void {
@@ -224,14 +224,21 @@ export function stampInked(ctx: Ctx, pic: HTMLCanvasElement, x: number, y: numbe
 
 // ───────────── lianas
 /** one hanging liana of the world's own, baked once in ink and in colour: its leafy head, a middle that is laid again and again, its end */
-const LIANA = { w: 210, up: 56, len: 380, head: 150, mid: 90, foot: 100 } as const;
+const LIANA = { w: 210, up: 56, len: 520, head: 150, mid: 90, foot: 100, /** the loop at the end of the painted one (px from its end) */ loop: 130 } as const;
 let liana: { ink: HTMLCanvasElement; paint: HTMLCanvasElement } | null = null;
 export function warmLiana(): boolean {
   if (liana) return true;
   const paint = canvas(LIANA.w * DENSE, (LIANA.up + LIANA.len + 40) * DENSE), ink = canvas(LIANA.w * DENSE, (LIANA.up + LIANA.len + 40) * DENSE), a = paint?.getContext('2d'), b = ink?.getContext('2d');
   if (!paint || !ink || !a || !b) return false;
   a.scale(DENSE, DENSE);
-  if (!drawSwingLianaArt(a, { x: LIANA.w / 2, topY: LIANA.up, bottomY: LIANA.up + LIANA.len, id: 2 }, 0) || !inkOf(paint, b)) return false;
+  if (!drawSwingLianaArt(a, { x: LIANA.w / 2, topY: LIANA.up, bottomY: LIANA.up + LIANA.len, id: 2 }, 0)) return false;
+  // (the painted one ends in a loop, and in black on white paper that is a noose: it tapers away over it, as every end does here)
+  const end = LIANA.up + LIANA.len - LIANA.loop, f = a.createLinearGradient(0, end - 74, 0, end);
+  f.addColorStop(0, 'rgba(0, 0, 0, 0)'); f.addColorStop(1, 'rgba(0, 0, 0, 1)');
+  a.globalCompositeOperation = 'destination-out';
+  a.fillStyle = f;
+  a.fillRect(0, end - 74, LIANA.w, 400);
+  if (!inkOf(paint, b)) return false;
   liana = { ink, paint };
   return true;
 }
@@ -252,7 +259,7 @@ export function drawInkLiana(ctx: Ctx, x: number, top: number, len: number, ang:
   lay(-L.up, 0, -L.up, L.up);
   lay(0, head, 0, head);
   for (let i = 0; i < n; i++) lay(L.head, L.head + L.mid, head + i * h, h);
-  lay(L.len - L.foot, L.len + 38, len - foot, foot + 38);
+  lay(L.len - L.loop - L.foot, L.len - L.loop, len - foot, foot + 10);
   ctx.restore();
 }
 
@@ -342,8 +349,8 @@ export class PaperSheet {
     g.drawImage(paper, x0, y0, rw, rh, x0, y0, rw, rh);
   }
   /** THE WATER in ink: thin paper over it but for the holes (world px), and a brushed line along its top where there is no colour yet */
-  water(ctx: Ctx, r: { x0: number; x1: number; y: number; bed: number }, v: View, time: number, k: Colour) {
-    const x0 = Math.max(r.x0, v.x0, 0), x1 = Math.min(r.x1, v.x1), y0 = Math.max(r.y, v.y0, 0), y1 = Math.min(r.bed, v.y1), cv = this.paper;
+  water(ctx: Ctx, r: { x0: number; x1: number; y: number }, v: View, time: number, k: Colour) {
+    const cv = this.paper, x0 = Math.max(r.x0, v.x0, 0), x1 = Math.min(r.x1, v.x1), y0 = Math.max(r.y, v.y0, 0), y1 = Math.min(v.y1, (cv?.height ?? 0) * SHEET);
     if (!cv || x1 <= x0 || y1 <= y0) return;
     const q = ctx.imageSmoothingQuality;
     ctx.imageSmoothingQuality = 'low';
@@ -354,11 +361,11 @@ export class PaperSheet {
     if (r.y < v.y0 - 30) return;
     ctx.strokeStyle = INK.ink;
     ctx.lineCap = 'round';
-    for (const [dy, w, gap] of [[0, 3.2, 0], [15, 1.8, 0.45], [31, 1.4, 0.62]] as const) {
+    for (const [dy, w, gap] of [[0, 3.6, 0], [17, 2.4, 0.4], [36, 1.8, 0.58]] as const) {
       ctx.lineWidth = w;
       ctx.beginPath();
       for (let x = Math.floor(x0 / 24) * 24, on = false; x < x1; x += 24) {
-        const want = k(x, r.y) < 0.5 && rnd((Math.floor(x / 72) + dy * 7)) >= gap, y = r.y + dy + Math.sin(x * 0.021 + time * 1.1 + dy) * 2.4;
+        const want = k(x, r.y) < 0.5 && rnd((Math.floor(x / 72) + dy * 7)) >= gap, y = r.y + dy + Math.sin(x * 0.021 + time * 1.1 + dy) * 3.2 + Math.sin(x * 0.055 - time * 0.8) * 1.6;
         if (want && on) ctx.lineTo(x, y); else if (want) ctx.moveTo(x, y);
         on = want;
       }
