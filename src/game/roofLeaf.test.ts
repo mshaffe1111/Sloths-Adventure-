@@ -322,7 +322,7 @@ const pencil = (into: Drawn[]): CanvasRenderingContext2D => {
 /** with canvases that can be told apart, for as long as `run` */
 const withCanvas = (run: () => void) => {
   const real = document.createElement;
-  (document as { createElement: unknown }).createElement = () => { const c = { width: 0, height: 0 } as Record<string, unknown>, g: object = new Proxy({}, { get: () => () => ({ addColorStop: () => {} }), set: () => true }); c.getContext = () => g; return c; };
+  (document as { createElement: unknown }).createElement = () => { const c = { width: 0, height: 0 } as Record<string, unknown>, g: object = new Proxy({}, { get: (_t, k) => (k === 'createImageData' ? (w: number, h: number) => ({ data: new Uint8ClampedArray(w * h * 4) }) : () => ({ addColorStop: () => {} })), set: () => true }); c.getContext = () => g; return c; };
   try { run(); } finally { (document as { createElement: unknown }).createElement = real; }
 };
 test('A VINE IS ATTACHED: no roof vine\'s top is ever seen, on either way of holding the phone, however wide the view, shut, open, sinking or at noon; and its leaf\'s stalk is wound round it', () => {
