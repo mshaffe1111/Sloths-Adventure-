@@ -127,3 +127,12 @@ test('is he hanging still: seconds of it, 0 while he creeps, unset on top, going
   r.frame({ right: true }); r.frame({ right: true }); assert.equal(r.p.clawStill, 0);
   r.frame({}); r.frame({ down: true }); assert.equal(r.p.clawStill, undefined);
 }));
+test('nobody gets inside a tree that stands on a root: at it from either side, on top and in the air, the kinder landings of Easy too', () => each((s, k, T, r) => {
+  const walls = [T.treeA, T.treeB, [T.trunkC.x0, T.trunkC.x1] as const, T.treeD], ys = [T.a.y, T.b.y, T.c.y, T.d.y];
+  walls.forEach(([x0, x1], i) => {
+    for (const [from, dir] of [[x0 - 40, 1], [x1 + 40, -1]] as const) for (const up of [-60, -10, 0, 14, 40]) for (const vx of [0, 280]) {
+      Object.assign(r.p, { x: from, y: ys[i] + up, vx: dir * vx, vy: 100, grounded: false, hanging: false, swim: undefined });
+      for (let f = 0; f < 20; f++) { r.frame(dir > 0 ? { right: true } : { left: true }); assert.ok(r.p.y > ys[i] + 38 || r.p.x <= x0 - 15 || r.p.x >= x1 + 15, `${s} ${k}: inside tree ${i} at x ${Math.round(r.p.x)}, from ${from}, ${up} px up, ${vx} px/s`); }
+    }
+  });
+}));

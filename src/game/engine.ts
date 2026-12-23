@@ -128,7 +128,7 @@ import { deepEnough, kitPools, poolAt, startsSwim, SWIM, SWIM_CAM, SWIM_FIRST_LI
 import { drawCalmRing, drawCalmWaterBack, drawCalmWaterFront, drawCalmWaterOver, drawCalmWaterPlain } from './calmWaterArt.ts';
 import { swimHeadY } from './heroSwim.ts';
 import { WADE, WATER_SHAKE } from './openWater.ts'; // (ENG-SWIM)
-import { CLAW, clawCatch, clawStep, clawUnder, type ClawRoot, type ClawState } from './clawRoot.ts'; // (ENG-W6CLAW)
+import { CLAW, clawCatch, clawStep, clawUnder, isTop, type ClawRoot, type ClawState } from './clawRoot.ts'; // (ENG-W6CLAW)
 import type { OpenWaterPiece } from './pieces/openWaterPiece.ts'; // (ENG-SWIM)
 import { carry as carrySettle } from './vineFeel.ts'; // (ENG-SWIM)
 import { depthAt } from './swim.ts'; // (ENG-SWIM)
@@ -6815,7 +6815,7 @@ export class GameEngine {
     if (!this.claw) p.clawStill = p.clawTurn = undefined;
     if (!this.claw) {
       if (p.hanging || p.climbing || p.isVineSwinging || p.swim || this.kit?.holding || this.knocked > 0 || this.isGameOver) { this.clawHeld = 0; return false; }
-      const on = p.grounded ? this.clawRoots.find((r) => r.id === this.standingOnId) : undefined;
+      const on = p.grounded ? this.clawRoots.find((r) => isTop(r, this.standingOnId)) : undefined;
       this.clawHeld = on && inp.down && !this.inputGrace ? this.clawHeld + dt : 0;
       if (on) this.claw = clawUnder(on, p.x, this.clawHeld);
       else if (!p.grounded && from && Math.abs(p.x - from.x) < 60 && Math.abs(p.y - from.y) < 60) {
@@ -6839,7 +6839,7 @@ export class GameEngine {
     this.ropeGrace = Math.max(0, this.ropeGrace - dt);
     if (this.ropeGrace > 0) inp.jumpPressed = false;
     const dir = ((inp.right ? 1 : 0) - (inp.left ? 1 : 0)) as -1 | 0 | 1;
-    const q = clawStep(root, this.claw, { dir, down: inp.down, jump: inp.jumpPressed, lean: inp.jumpPressed ? ((inp.jumpLean || dir) as -1 | 0 | 1) : 0 }, dt, (x) => !this.platforms.some((b) => b.id !== root.id && !b.broken && b.type === 'solid' && x + 19 > b.x && x - 19 < b.x + b.width && b.y < root.y && b.y + b.height > root.y - 60));
+    const q = clawStep(root, this.claw, { dir, down: inp.down, jump: inp.jumpPressed, lean: inp.jumpPressed ? (((this.input.source === 'keys' ? dir : inp.jumpSlant) || 0) as -1 | 0 | 1) : 0 }, dt, (x) => !this.platforms.some((b) => !isTop(root, b.id) && !b.broken && b.type === 'solid' && x + 19 > b.x && x - 19 < b.x + b.width && b.y < root.y && b.y + b.height > root.y - 60));
     inp.jumpPressed = false;
     if (dir !== 0) p.facing = dir as -1 | 1;
     p.walkCycle += Math.abs(q.vx) * dt * 0.08;
@@ -6853,7 +6853,7 @@ export class GameEngine {
     p.hanging = false;
     if (q.event === 'top') {
       Object.assign(p, { grounded: true, jumpsLeft: 2, vx: 0 });
-      this.standingOnId = root.id;
+      this.standingOnId = root.tops?.find((t) => p.x >= t.x0 - 1 && p.x <= t.x1 + 1)?.id ?? root.id;
       return true;
     }
     this.clawOff = { root: root.id, t: q.event === 'drop' ? Infinity : CLAW.again };

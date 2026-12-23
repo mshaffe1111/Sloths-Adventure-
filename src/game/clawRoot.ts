@@ -41,6 +41,8 @@ export interface ClawRoot {
   thick: number;
   /** he may roll under it and back */
   roll?: true;
+  /** the floors its top is laid as: where nothing stands on it (clawTops). Unset: one floor, `id`, from end to end */
+  tops?: ReadonlyArray<{ id: number; x0: number; x1: number }>;
   /** he may take hold of it from the air */
   catch?: true;
   /** the ends he can go round */
@@ -54,11 +56,25 @@ export interface ClawRoot {
   trunk?: { x0: number; x1: number };
   /** where its arching ends come down (worked out as it is laid, clawFeet): the end, the foot, and whether it goes into water there */
   feet?: ReadonlyArray<{ end: -1 | 1; x: number; y: number; wet: boolean }>;
+  /** its trunk's stilt roots (worked out too, clawStilts): how far along the trunk's foot each leaves it (0..1), where it stands, and the top of the water
+   *  it goes down through (`clear`: seen on to the bottom). Drawn behind him; nothing to touch */
+  stilts?: ReadonlyArray<{ u: number; x: number; y: number; water?: { y: number; clear: boolean } }>;
 }
 
 /** what a level writes: a root and what he may do on it */
-export type ClawRootRow = Omit<ClawRoot, 'id' | 'thick' | 'feet'> & { /** how thick it is (px), CLAW_THICK unless said */ thick?: number };
+export type ClawRootRow = Omit<ClawRoot, 'id' | 'thick' | 'feet' | 'stilts' | 'tops'> & { /** how thick it is (px), CLAW_THICK unless said */ thick?: number };
 export const CLAW_THICK = 38;
+
+/** where he can stand on it: its top but for what stands on it. (A floor run on under a tree let Easy's kinder landing put him inside the wood, 12-23) */
+export function clawTops(r: Pick<ClawRoot, 'x0' | 'x1' | 'stumps' | 'trunk'>): Array<[number, number]> {
+  const out: Array<[number, number]> = [];
+  let x = r.x0;
+  for (const q of [...(r.stumps ?? []), ...(r.trunk ? [r.trunk] : [])].sort((a, b) => a.x0 - b.x0)) { if (q.x0 - x >= 24) out.push([x, q.x0]); x = Math.max(x, q.x1); }
+  if (r.x1 - x >= 24) out.push([x, r.x1]);
+  return out;
+}
+/** is this floor one of its tops? */
+export const isTop = (r: Pick<ClawRoot, 'id' | 'tops'>, id: number): boolean => (r.tops ? r.tops.some((t) => t.id === id) : r.id === id);
 
 /** the deepest an arching end reaches down for its foot (px), and how far out it goes for it, for a drop of this much */
 const ARCH = { most: 420, out: (drop: number) => Math.round(34 + Math.min(60, drop * 0.25)) } as const;
@@ -70,7 +86,7 @@ export function clawFeet(r: ClawRoot, platforms: readonly Box[], water: Readonly
     if (r.from !== 'both' && r.from !== (end < 0 ? 'left' : 'right')) continue;
     for (const near of [ARCH.out(60), ARCH.out(400)]) {
       const x = (end < 0 ? r.x0 : r.x1) + end * near;
-      const floor = Math.min(...platforms.filter((q) => q.id !== r.id && x >= q.x && x <= q.x + q.width && q.y > r.y + 20).map((q) => q.y));
+      const floor = Math.min(...platforms.filter((q) => !isTop(r, q.id) && x >= q.x && x <= q.x + q.width && q.y > r.y + 20).map((q) => q.y));
       const wet = Math.min(...water.filter((w) => x > w.x0 && x < w.x1 && w.y > r.y).map((w) => w.y)), y = Math.min(floor, wet);
       if (y - r.y > ARCH.most) continue;
       out.push({ end, x, y, wet: wet < floor });
@@ -78,6 +94,18 @@ export function clawFeet(r: ClawRoot, platforms: readonly Box[], water: Readonly
     }
   }
   return out;
+}
+
+/** the trunk's stilt roots: one out at each side, the rest between, each down to the first ground under it, through any water; no ground: on down out of sight */
+export function clawStilts(r: ClawRoot, platforms: readonly Box[], water: ReadonlyArray<{ kind?: string; x0: number; x1: number; y: number; bed?: number }>): NonNullable<ClawRoot['stilts']> {
+  if (!r.trunk) return [];
+  const { x0, x1 } = r.trunk, w = x1 - x0, n = w > 150 ? 5 : 4, low = r.y + r.thick;
+  return Array.from({ length: n }, (_, i) => {
+    const u = i / (n - 1), x = Math.round(x0 - 62 + u * (w + 124) + (i % 2 ? 9 : -7));
+    const pool = water.find((q) => x > q.x0 && x < q.x1 && q.y > r.y);
+    const y = Math.min(low + 900, pool?.bed ?? Infinity, ...platforms.filter((q) => !isTop(r, q.id) && x >= q.x && x <= q.x + q.width && q.y > low).map((q) => q.y));
+    return { u, x, y, ...(pool && y > pool.y ? { water: { y: pool.y, clear: pool.kind === 'clear' } } : {}) };
+  });
 }
 
 /** a row he could not use as it says, in words: too short to hang on, nothing marked, no room to hang under it, or a thing on it that down is already for */
@@ -95,7 +123,7 @@ export function clawRootFaults(rows: readonly ClawRoot[], platforms: ReadonlyArr
     for (const q of r.stumps ?? []) if (q.x0 < r.x0 || q.x1 > r.x1 || q.x1 - q.x0 < 40 || q.up < 40) out.push(`${at}: its stump at x ${Math.round(q.x0)} to ${Math.round(q.x1)}, ${q.up} high: on the root, 40 px wide and high or more`);
     if (r.round && !r.roll) out.push(`${at}: round at an end, but he may not roll under it`);
     const top = r.y + r.thick, low = top + HANG_DROP + 6;
-    const hit = platforms.find((q) => q.id !== r.id && q.x < r.x1 && q.x + q.width > r.x0 && q.y < low && q.y + q.height > top);
+    const hit = platforms.find((q) => !isTop(r, q.id) && q.x < r.x1 && q.x + q.width > r.x0 && q.y < low && q.y + q.height > top);
     // (down there already means something else, or he comes back to life there: the thumb must mean one thing on it)
     for (const q of things) if (Math.abs(q.y - r.y) < 4 && q.x0 < r.x1 && q.x1 > r.x0) out.push(`${at}: ${q.what} at x ${Math.round(q.x0)} stands on it: down there must only roll him under`);
     if (hit) out.push(`${at}: no room to hang: a floor at y ${Math.round(hit.y)} is ${Math.round(hit.y - top)} px under it, ${HANG_DROP + 6} wanted`);
