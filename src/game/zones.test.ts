@@ -403,6 +403,6 @@ test('a hand-made World 6 level holds the tide or the open gray water, built and
   assert.deepEqual([handLaid(built).filter((q) => kinds.includes(q.kind)), clear.beats.flatMap(waterKinds)], [[], []], 'neither: red');
   const far = layDirect(cfg, L, 'normal');
   assert.deepEqual(handLaid({ ...far, openWater: far.openWater!.map((w) => ({ ...w, y: w.y + 4000, bed: w.bed + 4000 })) }).filter((q) => kinds.includes(q.kind)), [], 'gray far under everything he reaches does not count');
-  const low = handLaid(layDirect(threadFixtureLevel(LOW_TOY), lowToyLayout('normal'), 'normal'));
-  assert.ok(low.some((q) => q.kind === 'tide'), 'a tide counts');
+  // (a tide's water is the tide, never plain clear water)
+  assert.deepEqual(waterLaid(layDirect(threadFixtureLevel(LOW_TOY), lowToyLayout('normal'), 'normal')).map((q) => q.kind), ['tide']);
 });
