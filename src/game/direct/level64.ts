@@ -45,7 +45,7 @@ export const WALLS_64 = { first: { x0: 1390, x1: 1640, floor: 430 }, stern: { x0
 /** the ribs of the great wreck, hanging over two valleys with a hill between: going home he dives under the far one, over the hill, under the near one */
 export const RIBS_64 = { near: [9885, 10135], far: [11105, 11355] } as const;
 /** where the gray wakes, and where its front begins: out of his picture behind the crux's flag */
-export const CRUX_64 = { flag: 3400, at: 3230 } as const;
+export const CRUX_64 = { flag: 3400, at: 4500 } as const;
 /** the narrow roots standing in the two long puddles: from, to, over the water */
 export const ROOTS_64: ReadonlyArray<readonly [number, number, number]> = [[6025, 6117, 20], [6278, 6370, 66], [6852, 6943, 30], [7075, 7165, 66]];
 /** Easy: a puddle is this much narrower (px) */
@@ -67,7 +67,7 @@ export function build64(s: Setting): DirectLayout {
   // ── the ground, end to end: [to, up], and a puddle is [to, 'puddle']
   type Run = readonly [number, number | 'puddle'];
   const RUN: Run[] = [
-    [360, DOOR_64.up], [860, 550], [965, 'puddle'], [1700, 430], [2090, 340], [2440, 250], [2620, 'puddle'], [3130, 250], [3700, 290], [3850, 'puddle'], [4180, 230], [4345, 'puddle'], [4480, 230],
+    [360, DOOR_64.up], [860, 550], [965, 'puddle'], [1700, 430], [2090, 340], [2440, 250], [2840, 'puddle'], [3130, 250], [3700, 290], [3850, 'puddle'], [4180, 230], [4345, 'puddle'], [4480, 230],
     [4620, 330], [5080, 430], [5290, 320], [5440, 'puddle'], [5580, 200], [5725, 'puddle'], [5870, 170], [6535, 'puddle'], [6700, 200], [7330, 'puddle'], [7850, 290], [8100, 340], [8330, 400], [8480, 260], [8800, 250], [9150, 160], [9320, 240], [9700, 170], [9800, 250], [10220, 170], [10330, 260], [10440, 350], [10550, 440], [10690, 530], [10800, 440], [10910, 350], [11020, 260], [11440, 170], [11550, 260], [11700, 220], [11980, 250], [12100, 170], [12200, 260], [13300, 170], [13580, 260], [13740, 'puddle'],
     [13960, 200], [14230, 170], [14380, 'puddle'], [14580, 210], [15500, 170], [Y64.width, 780],
   ];
@@ -87,7 +87,7 @@ export function build64(s: Setting): DirectLayout {
   const HOME: Array<[number, number]> = [
     [15050, 690], [14500, 650], [14250, 700], [14100, 840], [13950, 700], [13250, 640], [13000, 700], [12750, 850], [12500, 700], [12200, 680], [11700, 790], [11500, 640], [11400, 330], [11230, 250], [11065, 330], [10850, 640], [10620, 840], [10400, 640], [10180, 330], [10010, 270], [9845, 350], [9700, 700], [9130, 700], [8980, 840], [8830, 700], [8300, 720],
     [7900, 480], [7820, 360], [7635, 355], [7450, 380], [7330, 640], [6900, 740], [6725, 840], [6500, 700], [5520, 700], [5370, 840], [5220, 690], [5040, 620], [4840, 590], [4620, 620], [4100, 700], [3650, 740], [3400, 840],
-    [3250, 600], [3190, 320], [3010, 310], [2840, 420], [2700, 690], [2480, 870], [2300, 700], [1900, 640], [1700, 500], [1515, 480], [1370, 560], [1205, 830], [1030, 850], [830, 920], [625, 1010], [450, 1090],
+    [3250, 600], [3190, 320], [3010, 310], [2840, 420], [2700, 690], [2480, 930], [2300, 700], [1900, 640], [1700, 500], [1515, 480], [1370, 560], [1205, 830], [1030, 850], [830, 920], [625, 1010], [450, 1090],
   ];
   const outFlags = [f(1740, 340), f(3560, 290), f(4990, 430), f(6620, 200), f(7450, 290), f(9240, 240), f(10495, 440), f(11900, 250), f(13400, 260)];
   const homeFlags = [f(14100, 770), f(12750, 780), f(10620, 770), f(8980, 770), f(6725, 770), f(5370, 770), f(CRUX_64.flag, 770)];
@@ -96,7 +96,7 @@ export function build64(s: Setting): DirectLayout {
       name: '1 the whole level, out and home', x0: 0, x1: Y64.width, floors: [
         ...floors, over(360, 480, 940, DOOR_64.up), over(480, 670, 860, 950), over(easy ? 755 : 770, easy ? 895 : 880, 834, 860), over(360, 720, 675, 765),
         wall(WALLS_64.first),
-        over(2150, 2260, 380, 470), over(2150, 2780, 440, 580), over(2150, 2200, 580, 700), over(2420, 2540, 580, 800), wall(WALLS_64.stern), plank(2440, 2530), plank(2530, easy ? 2595 : 2620),
+        over(2150, 2260, 380, 470), over(2150, 2780, 440, 580), over(2150, 2200, 580, 700), over(2420, 2540, 580, 870), wall(WALLS_64.stern), ...(easy ? [plank(2520, 2620), plank(2700, 2800)] : [plank(2540, 2620), plank(2725, 2805)]),
         over(3330, 3470, 560, 770), over(5300, 5440, 520, 770), over(6650, 6800, 480, 770), wall(WALLS_64.root), over(8800, 9600, 440, 590), over(8900, 9060, 590, 770), over(RIBS_64.near[0], RIBS_64.near[1], 340, TOP), over(RIBS_64.far[0], RIBS_64.far[1], 300, TOP), over(10550, 10690, 670, 770),
         over(14030, 14170, 520, 770), over(12280, 12400, 262, 352), over(12400, 13000, 300, 430), over(12640, 12860, 560, 780), over(15320, 15500, 330, 780),
       ],
@@ -107,13 +107,13 @@ export function build64(s: Setting): DirectLayout {
       // (OWED: a fish in each of the last two puddles, the lead's yes of 12-23: rings: [{ at: 13660, up: 'fish' }, { at: 14305, up: 'fish', every: 3 }].
       //  ringsUp.ts refuses it inside a tide, every floor there being a bed, dry or not; told to ENG-W6TIDE and ENG-W6A. And he wants a darker fish)
       digs: [
-        { id: 'first', kind: 'wall', x0: 1460, x1: 1560, top: y(560), floor: y(430), holds: 'petal' },
+        { id: 'first', kind: 'wall', x0: 1460, x1: 1560, top: y(560), floor: y(430), holds: 'petal', light: 'right' },
         { id: 'spoon', kind: 'mound', x0: 1790, x1: 1890, top: y(430), floor: y(340), holds: 'spoon' },
         { id: 'crab', kind: 'wall', x0: 2160, x1: 2250, top: y(380), floor: y(250), holds: 'crab' },
-        { id: 'stern', kind: 'wall', x0: 2950, x1: 3050, top: y(380), floor: y(250) },
-        { id: 'root', kind: 'wall', x0: 7580, x1: 7690, top: y(420), floor: y(290), holds: 'petal' },
-        { id: 'low', kind: 'wall', x0: 12460, x1: 12560, top: y(300), floor: y(170) },
-        { id: 'high', kind: 'wall', x0: 12700, x1: 12800, top: y(560), floor: y(430), holds: 'petal' },
+        { id: 'stern', kind: 'wall', x0: 2950, x1: 3050, top: y(380), floor: y(250), light: 'right' },
+        { id: 'root', kind: 'wall', x0: 7580, x1: 7690, top: y(420), floor: y(290), holds: 'petal', light: 'right' },
+        { id: 'low', kind: 'wall', x0: 12460, x1: 12560, top: y(300), floor: y(170), light: 'right' },
+        { id: 'high', kind: 'wall', x0: 12700, x1: 12800, top: y(560), floor: y(430), holds: 'petal', light: 'right' },
         { id: 'sea', kind: 'wall', x0: 15330, x1: 15430, top: y(330), floor: y(170) },
       ],
       tides: [{
@@ -122,7 +122,7 @@ export function build64(s: Setting): DirectLayout {
           when: { open: 'sea', at: { x: 15405, floor: y(170) } }, to: y(Y64.mark), gush: { x: 15400, y: y(260), dir: -1 }, back: f(15650, 780),
           mud: { from: 'right', at: CRUX_64.at - (easy ? 300 : 0), start: CRUX_64.at + (easy ? 400 : 570), speed: easy ? 70 : 115 },
         }],
-        floats: [{ kind: 'barrel', x: 985, w: 90, on: y(430) }, { kind: 'barrel', x: 1160, w: 90, on: y(430) }, { kind: 'raft', x: 1945, w: 110, on: y(340) }, { kind: 'canoe', x: 14750, w: 170, on: y(170) }],
+        floats: [{ kind: 'barrel', x: 985, w: 90, on: y(430) }, { kind: 'barrel', x: 1160, w: 90, on: y(430) }, { kind: 'raft', x: 1945, w: 110, on: y(340) }, { kind: 'raft', x: 3930, w: 110, on: y(230) }, { kind: 'canoe', x: 14750, w: 170, on: y(170) }],
         petals: HOME.map(([x, up]) => [x, y(up)] as const),
       }],
       says: [
