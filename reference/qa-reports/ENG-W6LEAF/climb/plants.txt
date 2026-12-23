@@ -1,0 +1,8 @@
+PLANT [the guard is gone] -> not ok 9 - THE GUARD: under his feet a stone whose next place he canno|
+PLANT [it sits its time out when he has hopped off] -> not ok 3 - the moment he hops off it goes, it does not sit its time ou|not ok 4 - ONE RULE: fallen, the ones too far up come back at once, ea|not ok 8 - the sleepy one takes its own time in the wall, and yawns th|
+PLANT [own place by the list, not by height] -> not ok 6 - it goes by height, not by the list: a place lower than the |
+PLANT [fallen: they stay up there] -> not ok 4 - ONE RULE: fallen, the ones too far up come back at once, ea|not ok 7 - wherever he stands, on any ground of the shaft, within thre|
+PLANT [past them: they stay down there] -> not ok 5 - past them by the plain ledges on the other side, each untro|not ok 7 - wherever he stands, on any ground of the shaft, within thre|
+PLANT [the sleepy one is not] -> not ok 8 - the sleepy one takes its own time in the wall, and yawns th|
+PLANT [in the wall it is still a floor] -> not ok 1 - normal: he lands, its eyes and the eyes where it goes open;|not ok 2 - easy: he lands, its eyes and the eyes where it goes open; 2|
+PLANT [eyes behind the bar count as seen] -> not ok 9 - THE GUARD: under his feet a stone whose next place he canno|

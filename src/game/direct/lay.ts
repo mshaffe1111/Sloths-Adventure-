@@ -125,6 +125,7 @@ import { BUCKET, bucketCount, bucketFaults, bucketY, WHEEL, wheelFaults, type Bu
 import { deckAt, FLOATS, lowMark, mastFloors, rowOf, tideFaults, tideMomentNames, topMark, wheelTurned, type TideLaid, type TideRow } from '../tide.ts'; // [ENG-W6TIDE]
 import { wallWays, type StageHands } from '../hands.ts'; // (ENG-W6LEAF)
 import { wallWaterFaults, type WallWaterRow } from '../wallWater.ts'; // (ENG-W6LEAF)
+import { STONE, climbFaults, ledgeAt, type ClimbLaid, type ClimbRow } from '../climbStones.ts'; // (ENG-W6LEAF)
 import { fistFaults, type FistVineLaid, type FistVineRow } from '../fistVine.ts'; // (ENG-W6LEAF)
 import { lastOf, lightOf, roofFaults, roofMomentNames, vineOf, type InDark, type RoofLeaf, type RoofLeafRow } from '../roofLeaf.ts'; // (ENG-W6LEAF)
 import { layNeighbours, neighbourMoments, type HerdRow, type NeighbourRow } from '../neighbours.ts'; // (ENG-W6HERD)
@@ -768,6 +769,8 @@ export interface Beat extends Omit<FeastBeat, 'cloths'>, Omit<RudeBeat, 'cloths'
   fists?: FistVineRow[];
   /** (ENG-W6LEAF) GREEN WATER INSIDE AN OLD WALL (wallWater.ts): look only, behind every floor. Checked: wallWaterFaults */
   wallWater?: WallWaterRow[];
+  /** (ENG-W6LEAF) THE STONES THAT CLIMB WITH HIM (climbStones.ts): one row a shaft: its walls, and its stones, each a list of places. Checked: climbFaults */
+  climbStones?: ClimbRow[];
   /** (ENG-W6LIGHTS) WALLS OF CHAIRS, and CHAIRS ALONE (chairWall.ts): a wall comes out in the order he filled its carving in (`from`: the PictureRow.id, laid before it).
    *  The floor at its foot, a sill between flights and the ledge at its top are the beat's own rows. Checked: chairWallFaults, loneChairFaults */
   chairWalls?: ChairWallRow[];
@@ -1144,7 +1147,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const patienceRows: Array<PatienceRow & { beat: string }> = [];
   const claw: ClawRow = { stretches: [], tugs: [] };
   const horns: number[] = [];
-  const fists: FistVineLaid[] = [], wallWater: WallWaterRow[] = []; // (ENG-W6LEAF)
+  const fists: FistVineLaid[] = [], wallWater: WallWaterRow[] = [], climbStones: ClimbLaid[] = []; // (ENG-W6LEAF)
   const gorge: GorgeRow = { faces: [], lips: [], mists: [] };
   const cascades: FallsBox[] = [], sprays: FallsBox[] = [], shows: ShowSpot[] = [], feathers: FeatherRow[] = [], dives: DiveRow[] = [];
   const moss: MossRun[] = [];
@@ -1281,6 +1284,12 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
       fists.push({ ...f, vineId });
     }
     for (const w of b.wallWater ?? []) { const bad = wallWaterFaults(w, L); if (bad.length) throw new Error(`direct level ${config.id}: beat '${b.name}': ${bad.join('; ')}`); wallWater.push({ ...w }); } // (ENG-W6LEAF)
+    // (ENG-W6LEAF: a stone that climbs is one thin platform, at its first place)
+    for (const c of b.climbStones ?? []) {
+      const bad = climbFaults(c, L.beats.flatMap((q) => q.floors ?? []), L);
+      if (bad.length) throw new Error(`direct level ${config.id}: beat '${b.name}': ${bad.join('; ')}`);
+      climbStones.push({ ...c, ids: c.stones.map((s) => { const at = ledgeAt(s, s.places[0]); platforms.push({ id: pid++, x: at.x, y: s.places[0].y, width: at.w, height: STONE.thin, type: 'solid', art: 'kit', rises: true } as Platform); return pid - 1; }) });
+    }
     for (const q of b.pictures ?? []) pictures.push(layPicture(q, (p) => { const pl = { id: pid++, ...p } as Platform; platforms.push(pl); return pl; }));
     // [ENG-W6LIGHTS] walls of chairs, and chairs alone
     if (b.chairWalls || b.loneChairs) {
@@ -2103,7 +2112,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     ...(clawRoots.length ? { clawRoots } : {}), ...(stiltRoots.length ? { stiltRoots } : {}), // (ENG-W6CLAW)
     ...(digs.length ? { softMud: digs } : {}), ...(dotRows.length ? { dotPlaces: dotRows } : {}), ...(jacks.length ? { jackfruit: jacks } : {}), ...(bells.length ? { bells } : {}), ...(prints.length ? { footprints: prints } : {}), // (ENG-W6MUD)
     ...(tides.length ? { tides } : {}), ...(wheels.length ? { wheels } : {}), ...(buckets.length ? { buckets } : {}), ...(tanks.length ? { tanks } : {}), ...(lookAlong.length ? { lookAlong } : {}), ...(thorns.length ? { thorns } : {}), // [ENG-W6TIDE]
-    ...(fists.length ? { fists } : {}), ...(wallWater.length ? { wallWater } : {}), // (ENG-W6LEAF)
+    ...(fists.length ? { fists } : {}), ...(wallWater.length ? { wallWater } : {}), ...(climbStones.length ? { climbStones } : {}), // (ENG-W6LEAF)
     ...(L.beats.some((b) => b.hands) ? { hands: L.beats.find((b) => b.hands)!.hands } : {}), ...(roofs.length ? { roofLeaves: roofs } : {}), ...(inDark.length ? { inDark } : {}), // (ENG-W6LEAF)
     ...(L.stroke ? { stroke: L.stroke } : {}), // (ENG-W6STROKE)
     ...(neighbours ? { neighbours } : {}), // (ENG-W6HERD)

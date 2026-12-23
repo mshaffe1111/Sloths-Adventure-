@@ -80,7 +80,7 @@ function wander(g: G, w: number, h: number) {
 /** where the light is broken (a share of the tile) and how tall each break is (px) */
 const BREAKS = [[0.14, 46], [0.45, 74], [0.8, 58]] as const;
 /** the picture of this name (null: its sheets are not in yet) */
-export function waterPic(name: 'water' | 'film' | 'splash0' | 'splash1' | 'mist' | 'shade' | 'drop' | 'thread' | 'run' | 'strip', i = 0): HTMLCanvasElement | null {
+export function waterPic(name: 'water' | 'film' | 'splash0' | 'splash1' | 'mist' | 'shade' | 'drop' | 'thread' | 'strip', i = 0): HTMLCanvasElement | null {
   const had = baked.get(name + i);
   if (had) return had;
   const F = sheets.falls, W = sheets.walls;
@@ -101,7 +101,6 @@ export function waterPic(name: 'water' | 'film' | 'splash0' | 'splash1' | 'mist'
     s.addColorStop(0, '#000'); s.addColorStop(0.35, '#000'); s.addColorStop(1, 'rgba(0, 0, 0, 0)');
     g.globalCompositeOperation = 'destination-in'; g.fillStyle = s; g.fillRect(0, 0, 40, 150);
   });
-  if (name === 'run') return cut({ ...FALL_FRAMES.fallNarrow, x: FALL_FRAMES.fallNarrow.x + 106, w: 62 }, 62, TH, 0.8, false);
   if (name === 'mist') return cut(FALL_FRAMES.mist1, 242, 95, 0.5, false);
   return cut(FALL_FRAMES[name === 'splash0' ? 'splash1' : 'splash2'], 254, 92, 0.92, true);
 }
@@ -145,7 +144,7 @@ function channel(w: WallWaterRow): HTMLCanvasElement | null {
     if (film) for (let y = 0; y < SH; y += TH) g.drawImage(film, E, y, wide, TH);
   });
 }
-const ALL = ['water0', 'water1', 'water2', 'film0', 'splash00', 'splash10', 'mist0', 'shade0', 'drop0', 'thread0', 'run0', 'strip0', 'strip1', 'strip2', 'strip3'] as const;
+const ALL = ['water0', 'water1', 'water2', 'film0', 'splash00', 'splash10', 'mist0', 'shade0', 'drop0', 'thread0', 'strip0', 'strip1', 'strip2', 'strip3'] as const;
 /** bake all a stage's water needs (its sheets are in), then let both sheets go */
 export function warmWallWater(rows: readonly WallWaterRow[]): void {
   if (!ALL.every((k) => baked.has(k)) && (!sheets.falls || !sheets.walls)) return;
@@ -193,12 +192,11 @@ function strip(ctx: G, i: number, x: number, wide: number, sx: number, y0: numbe
 }
 /** the water, and where the ledges break it */
 export function drawWallWater(ctx: G, w: WallWaterRow, ledges: readonly Platform[], t: number, v: Seen): void {
-  const wide = w.x1 - w.x0, p = waterPic('water', wide > 200 ? 2 : wide > 120 ? 1 : 0), s2 = waterPic('run'), y0 = Math.max(w.top, v.y0), y1 = Math.min(w.bottom, v.y1);
-  if (!p || !s2 || y1 <= y0) return;
-  // (one body, narrower than its channel, and one thin run of its own beside it)
-  const body = wide * 0.86, x = w.x0 + (wide - body) * 0.35, k = body / p.width, own = Math.min(44, wide * 0.24);
-  down(ctx, s2, w.x1 - own, own, TH * 0.62, t * WALL_WATER.run, y0, y1);
-  down(ctx, p, x, body, TH * k * 1.5, t * WALL_WATER.speed + w.x0, y0, y1);
+  const wide = w.x1 - w.x0, p = waterPic('water', wide > 200 ? 2 : wide > 120 ? 1 : 0), y0 = Math.max(w.top, v.y0), y1 = Math.min(w.bottom, v.y1);
+  if (!p || y1 <= y0) return;
+  // (one body with a torn edge at either side, running into the dark of its channel)
+  const body = wide * 0.94, k = body / p.width;
+  down(ctx, p, w.x0 + (wide - body) / 2, body, TH * k * 1.5, t * WALL_WATER.speed + w.x0, y0, y1);
   for (const q of ledges) {
     if (q.broken || q.y > v.y1 + 40 || q.y + q.height + 180 < v.y0) continue;
     const { a, b } = broken(w, q), foot = q.y + q.height, sh = waterPic('shade'), th = waterPic('thread');

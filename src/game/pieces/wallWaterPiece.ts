@@ -25,7 +25,7 @@ class WallWaterPiece implements StagePiece {
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const h = host.view, v = this.seen;
     if (layer === 'under') tendWallWater(this.rows);
-    v.x0 = h.x; v.x1 = h.x + h.w / h.zoom; v.y0 = h.y; v.y1 = h.y + h.h / h.zoom;
+    v.x0 = h.x; v.x1 = h.x + h.w; v.y0 = h.y; v.y1 = h.y + h.h;
     this.rows.forEach((w, i) => {
       const [l, r] = w.stone ?? [40, 40];
       if (w.x1 + r < v.x0 || w.x0 - l > v.x1 || w.top > v.y1 + 40 || w.bottom < v.y0 - 40) return;

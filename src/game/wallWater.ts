@@ -12,8 +12,8 @@ export interface WallWaterRow { x0: number; x1: number; top: number; bottom: num
 export const WALL_WATER = {
   /** a channel is this narrow and this wide at most (px; about 100 is the usual, 300 the one great fall), and at least this tall for its width */
   min: 50, max: 330, tall: 3,
-  /** how fast its water runs (px/s): World 4's falls run 300. And the thin run of its own beside it, a little faster */
-  speed: 130, run: 170,
+  /** how fast its water runs (px/s): World 4's falls run 300 */
+  speed: 130,
   /** a floor counts as a ledge across it with this much of it in the water (px), and when it is no deeper than this (px) */
   into: 14, deep: 90,
   /** the worn edge of old stone drawn with the channel itself, either side (px) */

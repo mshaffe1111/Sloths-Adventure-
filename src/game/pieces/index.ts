@@ -63,6 +63,7 @@ import { CLAW_ROOT_PIECE } from './clawRootPiece.ts'; // (ENG-W6CLAW)
 import { ROOF_LEAF_PIECE } from './roofLeafPiece.ts'; // (ENG-W6LEAF: before the open water, whose lights it drives)
 import { HANDS_PIECE } from './handsPiece.ts'; // (ENG-W6LEAF)
 import { FIST_VINE_PIECE } from './fistVinePiece.ts'; // (ENG-W6LEAF)
+import { CLIMB_STONES_PIECE } from './climbStonesPiece.ts'; // (ENG-W6LEAF)
 import { WALL_WATER_PIECE } from './wallWaterPiece.ts'; // (ENG-W6LEAF)
 import { STROKE_PIECE } from './strokePiece.ts'; // (ENG-W6STROKE)
 import { NEIGHBOURS_PIECE } from './neighboursPiece.ts'; // (ENG-W6HERD)
@@ -92,7 +93,7 @@ PIECE_KINDS.push(LOOK_ALONG_PIECE, TURN_PIECE, TANK_PIECE, TIDE_PIECE); // [ENG-
 PIECE_KINDS.push(FOOTPRINTS_PIECE, MUD_PIECE, DOT_PLACE_PIECE, JACKFRUIT_PIECE, BELL_PIECE); // (ENG-W6MUD: Dot after what he digs and what is a danger this step)
 PIECE_KINDS.unshift(GRAY_PIECE); // (a gray toy's backdrop lies under every other piece: ENG-W7FACE)
 PIECE_KINDS.push(FACE_PIECE, PICTURE_PIECE, CHAIR_WALL_PIECE); // (World 7: ENG-W7FACE)
-PIECE_KINDS.push(FIST_VINE_PIECE); // (ENG-W6LEAF: World 7's)
+PIECE_KINDS.push(FIST_VINE_PIECE, CLIMB_STONES_PIECE); // (ENG-W6LEAF: World 7's)
 PIECE_KINDS.unshift(WALL_WATER_PIECE); // (ENG-W6LEAF: an old wall lies under every other piece)
 
 /** the stage's pieces: each kind its data lays, in the registry's order */

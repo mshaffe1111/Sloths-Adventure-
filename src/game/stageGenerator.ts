@@ -209,6 +209,8 @@ export interface GeneratedStage {
   fists?: import('./fistVine.ts').FistVineLaid[];
   /** green water inside an old wall, look only (wallWater.ts, ENG-W6LEAF; pieces/wallWaterPiece.ts) */
   wallWater?: import('./wallWater.ts').WallWaterRow[];
+  /** the stones that climb with him, a row a shaft (climbStones.ts, ENG-W6LEAF; pieces/climbStonesPiece.ts) */
+  climbStones?: import('./climbStones.ts').ClimbLaid[];
   inDark?: import('./roofLeaf.ts').InDark[];
   /** HIS CLIMB PAINTS THE PICTURE (stroke.ts; pieces/strokePiece.ts runs and draws it; direct/lay.ts DirectLayout.stroke, ENG-W6STROKE) */
   stroke?: import('./stroke.ts').StrokeRow;

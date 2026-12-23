@@ -18,7 +18,7 @@ test('a ledge breaks the water where it stands in it, and only there; a deep flo
   assert.deepEqual(broken(W, whole), { a: 400, b: 500 });
 });
 
-test('it is quieter than World 4\'s falls', () => { assert.ok(WALL_WATER.speed < 150 && WALL_WATER.run < 200 ); });
+test('it is quieter than World 4\'s falls', () => { assert.ok(WALL_WATER.speed < 150 ); });
 
 test('what is wrong with a row is said in words, and the lay refuses it', () => {
   const world = { width: 1000, height: 1200 }, bad = (c: Partial<WallWaterRow>) => wallWaterFaults({ ...W, ...c }, world).join('; ');
