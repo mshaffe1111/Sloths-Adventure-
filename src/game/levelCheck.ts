@@ -7,8 +7,10 @@
  * Then it walks the graph from the spawn point and checks the exit, the checkpoints,
  * and the quota items are all reachable.
  */
+import { mudDug } from './softMud.ts'; // (ENG-W6MUD)
 import { swimView } from './openWater.ts'; // (ENG-SWIM)
 import { clawLinks } from './clawReach.ts'; // (ENG-W6CLAW)
+import { neighbourView } from './neighbours.ts'; // (ENG-W6HERD)
 import { spireKindFaults } from './spire/spireKinds.ts';
 import { spireDoorFaults } from './spire/spireDoor.ts';
 import { netJoins, netsHeld, netTouches } from './net.ts';
@@ -787,7 +789,8 @@ export function validateAsJudged(stage: GeneratedStage, opts: CheckOptions = {})
 export function validateStage(stage: GeneratedStage, opts: CheckOptions = {}): CheckResult {
   // (steps and pads that come and go are a way on, and only those: comesAndGoes.ts, ENG-W5H)
   stage = asIfThere(stage);
-  stage = swimView(stage); // (ENG-SWIM: clear water is a floor to him, openWater.ts)
+  stage = swimView(neighbourView(stage)); // (ENG-SWIM: clear water is a floor to him, openWater.ts; ENG-W6HERD: and the backs that carry him, neighbours.ts)
+  stage = mudDug(stage); // (ENG-W6MUD: soft mud is a way through, softMud.ts)
   // (a friends' chimney is walked with every friend come: its steps whole, its roots hung; friends.ts friendsFaults makes that so first)
   stage = friendsSolved(stage);
   // (World 4's patience spots: walked with every bud able to lift, its pad a lift; and, once, on the top call, no order of growing them
@@ -1745,7 +1748,7 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
       const wall = plats.filter((p) => p.type === 'solid' && Math.abs(p.x + p.width - z.x0) < 4 || Math.abs(p.x - z.x1) < 4).length;
       if (wall < 2) errors.push(`${at}: no bank at one end of the mudflat`);
     }
-    if (z.kind === 'dark') {
+    if (z.kind === 'dark' && !z.night) { // (`night`: ENG-W6LIGHTS)
       // every gap in the dark must have fireflies close enough to light it; or, inside a bead room (3-8), the room's bead, lying where
       // it can lie (landed on a ledge where beadCheck lands it, or set down on the room's ground), lights the gap's middle (ENG-38C)
       const solids = plats.filter((p) => p.type === 'solid' && p.x < z.x1 && p.x + p.width > z.x0).sort((a, b) => a.x - b.x);

@@ -38,6 +38,7 @@ import { DEPTH_DARK, DEPTH_STRIP, END_TURF, lipShadeRows, endPieceIn, drawEnd, d
 import { drawLipShelf } from './lipShelf.ts';
 import { GROUND_FRAMES } from './groundAtlasData.ts';
 import { canvasLost } from './canvasLost.ts';
+import { css, layHour, skyHour, skyHourKey, type SkyHour } from './skyHours.ts'; // (ENG-W6A)
 import { drawW8Fungus } from './w8FungusArt.ts';
 import { drawRoostBough } from './batArt.ts';
 import { ceilingsFor, ceilingsOver, ceilingsOverSpan, clipAbove, clipAboveLines, drawUnderside, underCeiling, underReach, viewFloor, type Ceiling, type StackZone, type UpperWater } from './groundStack.ts';
@@ -677,6 +678,8 @@ const LIANA_FIT: Record<number, { ax: number; strand: number; capT: number; capB
   2: { ax: 0.54, strand: 0.25, capT: 0.33, capB: 0.24, lift: 0 },
   3: { ax: 0.5, strand: 0.25, capT: 0.28, capB: 0.12, lift: 0.04 },
   4: { ax: 0.55, strand: 0.15, capT: 0.12, capB: 0.28, lift: 0.04 },
+  // (its loose end: LOOSE_END, the caps are shares of the picture without its loop)
+  6: { ax: 0.5, strand: 0.22, capT: 0.24, capB: 0.32, lift: 0.04 },
 };
 const LIANA_DEFAULT = { ax: 0.5, strand: 0.22, capT: 0.16, capB: 0.16, lift: 0.04 };
 let lianaTops = true;
@@ -686,6 +689,27 @@ export function setLianaTops(on: boolean) {
 }
 /** worlds whose own painted liana is not a single hanging vine to swing on (see drawSwingLianaArt) */
 const SWING_LIANA_FROM_W1 = new Set([2, 9]);
+/**
+ * A painted liana that ends in a LOOP hangs with a LOOSE END instead (the lead, 12-23: no rope or liana in a children's game ends in a loop; ENG-W6STROKE):
+ * its picture down to where the loop begins (`cut`, a share of its height), its last stretch drawn in to a point. By world; the others are the lead's to say
+ */
+const LOOSE_END: Record<number, { cut: number; taper: number }> = { 6: { cut: 0.6, taper: 0.34 } };
+const loose = new Map<number, { img: HTMLCanvasElement; f: { x: number; y: number; w: number; h: number } }>();
+/** the liana `f` of `img` with its loose end, made once a world; null where there is no canvas to make it on */
+function looseEnd(w: number, img: CanvasImageSource, f: { x: number; y: number; w: number; h: number }, ax: number) {
+  const had = loose.get(w);
+  if (had && had.img.width) return had;
+  const { cut, taper } = LOOSE_END[w], c = document.createElement('canvas'), h = Math.round(f.h * cut), from = Math.round(h * (1 - taper));
+  c.width = Math.ceil(f.w); c.height = h;
+  const g = c.getContext('2d');
+  if (!g) return null;
+  g.drawImage(img, f.x, f.y, f.w, from, 0, 0, f.w, from);
+  // (row by row toward the strand's own middle, thin and thinner)
+  for (let y = from; y < h; y += 2) { const u = (y - from) / (h - from), k = Math.max(0.05, 1 - u * u * 0.3 - u * 0.68), m = ax * f.w; g.drawImage(img, f.x, f.y + y, f.w, 2, m - m * k, y, f.w * k, 2.2); }
+  const made = { img: c, f: { x: 0, y: 0, w: f.w, h } };
+  loose.set(w, made);
+  return made;
+}
 /** how thick a swing liana's strand is drawn, in world units */
 const LIANA_THICK = 15;
 
@@ -701,9 +725,10 @@ export function drawSwingLianaArt(ctx: CanvasRenderingContext2D, v: { x: number;
   // World 2's painted rope (a coil at the top and a loop at the bottom) read as a noose, and World 9's is a swing seat on two ropes:
   // those worlds swing on World 1's jungle liana instead
   const borrow = SWING_LIANA_FROM_W1.has(kitWorld);
-  const { img, f } = borrow ? { img: imgs.get(1)!, f: PROTO_FRAMES.liana } : frameOf('liana');
-  const own = !borrow && kitWorld !== 1 && !!KIT_FRAMES[kitWorld]?.liana && img === imgs.get(kitWorld);
+  const at = borrow ? { img: imgs.get(1)!, f: PROTO_FRAMES.liana } : frameOf('liana');
+  const own = !borrow && kitWorld !== 1 && !!KIT_FRAMES[kitWorld]?.liana && at.img === imgs.get(kitWorld);
   const fit = (own ? LIANA_FIT[kitWorld] : LIANA_FIT[1]) ?? LIANA_DEFAULT;
+  const { img, f } = (own && LOOSE_END[kitWorld] && looseEnd(kitWorld, at.img, at.f, fit.ax)) || at;
   const k = LIANA_THICK / (fit.strand * f.w);
   const w = f.w * k;
   const len = v.bottomY - v.topY;
@@ -1570,7 +1595,7 @@ function drawWallChunks(
   if (!deep) return false;
   // (a sheet that arrived since is not in the key: the squares are painted again a few a frame, sheetsSince; nor is the scale, R-165.650:
   // each square keeps the scale it was painted at and is drawn scaled until the zoom holds, as the ground's, drawGroundChunks)
-  const key = `${kitWorld}|${wall.x0},${wall.x1},${wall.top},${wall.bottom}`;
+  const key = `${kitWorld}|${wall.x0},${wall.x1},${wall.top},${wall.bottom}|${skyHourKey()}`;
   if (!wallChunks || wallChunks.key !== key) {
     releaseWallChunks();
     wallChunks = { key, tiles: new Map(), order: [], epoch: new Map(), at: new Map(), last: scale };
@@ -1691,6 +1716,8 @@ function paintWallTile(wall: { x0: number; x1: number; top: number; bottom: numb
   const [sr, sg, sb, sa] = WALL_SET_BACK;
   g.fillStyle = `rgba(${sr}, ${sg}, ${sb}, ${sa})`;
   g.fillRect(a, top, b - a, bottom - top);
+  const hour = skyHour();
+  if (hour) layHour(g, hour.earth, a, top, b - a, bottom - top, hour.pale);
   return cv;
 }
 
@@ -2124,6 +2151,7 @@ function drawGround(ctx: CanvasRenderingContext2D, platforms: Platform[], banks:
     // (a hollow's hurt floor, gen2 pit 'hurt': its hole is painted whole by World 1's pit painter, w1Pits.ts. This shade's straight sides
     // stood under its thorns as a blue-grey box, the lead 11-12)
     if (p.pit === 'hurt') continue;
+    if (p.bed) continue; // [ENG-W6TIDE] (the bed of an open water is no pit's floor: the shade lay across the clear water as a dark band)
     // (a piece of a stacked lower leg is no pit's floor between two banks of the leg over it)
     const near = cs.length && underCeiling(p, cs) ? tall.filter((q) => !ceilingsOver(q, cs).length) : tall;
     // (nor a floor a wall of earth hangs in the air over: 5-9's rooms stand over one another, and a floor 600 px up shaded a straight-sided box of the
@@ -2643,7 +2671,7 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
   // ground drawn live, 3-1's sky pull at 23.8 gradients a frame; each square keeps what it was painted at and is drawn scaled until the
   // zoom holds, then painted again within the budget)
   const dvNow = Math.round(depthView);
-  const key = `${kitWorld}|${groundLook ?? ''}|${bankSig(banks)}`;
+  const key = `${kitWorld}|${groundLook ?? ''}|${bankSig(banks)}|${skyHourKey()}`;
   if (!chunks || chunks.key !== key || chunks.plats !== platforms) {
     releaseGroundChunks();
     chunks = { key, plats: platforms, tiles: new Map(), order: [], epoch: new Map(), at: new Map(), dv: new Map(), last: scale, lastDv: dvNow, ring: { cx0: NaN, cx1: NaN, cy0: NaN, cy1: NaN, epoch: -1, scale: 0, dv: NaN, whole: false, pace: { x0: view.x0, y0: view.y0, x1: view.x1, y1: view.y1, fast: 0, settled: false } } };
@@ -2654,7 +2682,8 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
   c.lastDv = dvNow;
   const cx0 = Math.floor(view.x0 / CHUNK), cx1 = Math.floor(view.x1 / CHUNK);
   const cy0 = Math.floor(view.y0 / CHUNK), cy1 = Math.floor(view.y1 / CHUNK);
-  let budget = CHUNK_BUDGET;
+  // (in an hour of its own no square is drawn live, or the ground would flash daylight: after a jump of the view all it needs are painted at once)
+  let budget = skyHour() ? Infinity : CHUNK_BUDGET;
   let missing = 0;
   const stale: string[] = [];
   for (let cy = cy0; cy <= cy1; cy++)
@@ -2676,7 +2705,7 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
       c.at.set(k, scale);
       c.dv.set(k, dvNow);
     }
-  let left = sheetsSince(c, stale, Math.max(0, budget), (cx, cy) => (c.dv.set(cx + ',' + cy, dvNow), paintTile(platforms, banks, cx, cy, scale)), scale);
+  let left = sheetsSince(c, stale, Math.max(0, Math.min(CHUNK_BUDGET, budget)), (cx, cy) => (c.dv.set(cx + ',' + cy, dvNow), paintTile(platforms, banks, cx, cy, scale)), scale);
   // (the oldest squares out of view go once too many are kept)
   const side = Math.ceil((CHUNK + 2 * CHUNK_PAD) * scale);
   const keep = Math.max(8, Math.floor(CHUNK_BYTES / (side * side * 4)));
@@ -2790,6 +2819,36 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
   return true;
 }
 
+/** how far over a bank's top its light begins (its turf stands up there), and how far under it it is gone (world px) */
+const HOUR_EDGE = { up: 34, down: 46, /** and how far from a bank standing on it it dies away */ die: 90 } as const;
+/** the hour on a square of ground: its colour on the earth, then its light along every top he walks on */
+function layGroundHour(g: CanvasRenderingContext2D, hour: SkyHour, banks: readonly Platform[], b: { x0: number; y0: number; x1: number; y1: number }) {
+  layHour(g, hour.earth, b.x0, b.y0, b.x1 - b.x0, b.y1 - b.y0, hour.pale);
+  g.globalCompositeOperation = 'source-atop';
+  for (const p of banks) {
+    if (p.y - HOUR_EDGE.up > b.y1 || p.y + HOUR_EDGE.down < b.y0) continue;
+    // (an open end's turf hangs over past it, and over a lower bank beside it; where another goes on as high or higher, that one has its own top)
+    const on = (x: number, y = p.y + 12) => banks.some((q) => q !== p && q.x <= x && q.x + q.width >= x && q.y < y && q.y + q.height > p.y - HOUR_EDGE.up);
+    const wall = { l: on(p.x - 4, p.y - 4), r: on(p.x + p.width + 4, p.y - 4) };
+    // (only the parts of it that show: none under a bank that stands on it)
+    let open: Array<[number, number]> = [[on(p.x - 4) ? p.x : p.x - 30, on(p.x + p.width + 4) ? p.x + p.width : p.x + p.width + 30]];
+    for (const q of banks) if (q !== p && q.y < p.y - 1 && q.y + q.height > p.y - 4) open = open.flatMap(([l, r]) => (q.x >= r || q.x + q.width <= l ? [[l, r]] : [[l, q.x], [q.x + q.width, r]]) as Array<[number, number]>).filter(([l, r]) => r - l > 1);
+    const s = g.createLinearGradient(0, p.y - HOUR_EDGE.up, 0, p.y + HOUR_EDGE.down);
+    for (const [u, k] of [[0, 0.5], [0.36, 0.8], [0.44, 1], [0.56, 0.5], [1, 0]] as const) s.addColorStop(u, css(hour.edge, k));
+    g.fillStyle = s;
+    for (const [l, r] of open) {
+      // (toward a bank standing on it, or higher beside it, the light dies away, in steps no eye finds: ended at that bank's side it drew the side as a ruled box)
+      const dl = l > p.x + 1 || wall.l ? HOUR_EDGE.die : 0, dr = r < p.x + p.width - 1 || wall.r ? HOUR_EDGE.die : 0, w = Math.min(r - l, HOUR_EDGE.die) / HOUR_EDGE.die;
+      const put = (x0: number, x1: number, k: number) => { const q0 = Math.max(x0, b.x0), q1 = Math.min(x1, b.x1); if (q1 > q0 && k > 0) { g.globalAlpha = k; g.fillRect(q0, p.y - HOUR_EDGE.up, q1 - q0, HOUR_EDGE.up + HOUR_EDGE.down); } };
+      const L = l + dl * w * (dr ? 0.5 : 1), R = r - dr * w * (dl ? 0.5 : 1), n = 16;
+      put(L, R, 1);
+      for (let i = 0; i < n; i++) { const k = (i + 0.5) / n, e = k * k * (3 - 2 * k); if (dl) put(l + ((L - l) * i) / n, l + ((L - l) * (i + 1)) / n, e); if (dr) put(r - ((r - R) * (i + 1)) / n, r - ((r - R) * i) / n, e); }
+      g.globalAlpha = 1;
+    }
+  }
+  g.globalCompositeOperation = 'source-over';
+}
+
 /** one square of ground painted at the screen's pixel size, or null where no ground reaches it */
 function paintTile(platforms: Platform[], banks: Platform[], cx: number, cy: number, scale: number): HTMLCanvasElement | null {
   const x = cx * CHUNK, y = cy * CHUNK;
@@ -2820,6 +2879,9 @@ function paintTile(platforms: Platform[], banks: Platform[], cx: number, cy: num
     groundDepth = null;
     setPaintBox(null);
   }
+  // (the stage's hour, on the paint alone: skyHours.ts. The box above is the paint's own, so the hour goes on past the ink reader)
+  const hour = skyHour();
+  if (hour) layGroundHour(g0, hour, banks, { x0: x - CHUNK_PAD - 1, y0: y - CHUNK_PAD - 1, x1: x + CHUNK + CHUNK_PAD + 1, y1: y + CHUNK + CHUNK_PAD + 1 });
   squareInk.set(cv, ink.box(INK_MARGIN));
   return cv;
 }
@@ -3033,7 +3095,7 @@ export function drawProtoScene(
   // (a draped pair hangs over a plain bough: no kapok perch at its top, pairArt.ts)
   const tops = vines.filter((v) => v.vineType === 'tree_climb' && !v.rope && !v.pair && !v.field);
   for (const p of platforms) {
-    if (!vis(p) || !perchable(p)) continue;
+    if (!vis(p) || !perchable(p) || p.planks || p.hung === 'board') continue; // (a plank walk and a hung board are their piece's to draw: pieces/plankPiece.ts)
     // (World 8's fungus steps and knot perches: the painted brackets, w8FungusArt.ts)
     // (World 3's glowing grotto caps on the shelf hops, their stalks grown down to whatever is under them: w3CapsArt.ts)
     if (p.style === 'fungus_shelf' && kitWorld === 3) {
