@@ -96,7 +96,7 @@ test('the puddles: never wider than one the route tool calls fair, and Easy narr
   });
   assert.ok(n.filter((q) => q.gap >= 145 && q.rise >= 70 && q.rise <= 82).length >= 7, 'the seven that ask one jump or two');
   for (const s of SETTINGS) {
-    const flags = all(s, 'flags').map((f) => f.x), turn = flags.findIndex((x, i) => i > 0 && up(all(s, 'flags')[i].floor) > Y64.mark);
+    const flags = all(s, 'flags').map((f) => f.x), turn = flags.findIndex((x, i) => i > 0 && x > 13500 && up(all(s, 'flags')[i].floor) > Y64.mark); // (the keel's own flag stands high too, on the way out)
     assert.equal(L(s).flagsMet, true);
     assert.deepEqual(flags.slice(0, turn), [...flags.slice(0, turn)].sort((a, b) => a - b), `${s}: out, to the right`);
     assert.deepEqual(flags.slice(turn), [...flags.slice(turn)].sort((a, b) => b - a), `${s}: home, to the left`);
