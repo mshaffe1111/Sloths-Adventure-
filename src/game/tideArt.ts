@@ -4,19 +4,20 @@
  * makes a gradient, a filter or a clip (PERFORMANCE-RULES §2).
  */
 import { trackAtlas } from './atlasLoader.ts';
-import type { FloatKind } from './tide.ts';
-import { DRY } from './tide.ts';
+import type { FloatKind, MastRow } from './tide.ts';
+import { DRY, MAST, mastTurn } from './tide.ts';
 import type { OpenWaterRow } from './openWater.ts';
 import { skyHour, skyHourKey, thin } from './skyHours.ts';
 import { clearFoot, drawClearFront, drawMud, drawSand, grayFoot, WATER_FRAMES, type Bed, type WaterView } from './openWaterArt.ts';
 
 /** the floats' pictures: where on the sheet, how far down the picture its deck lies (a share of its height), how much wider than its floor it is drawn */
 export const FLOAT_URL = new URL('../assets/w6/tide-floats.webp', import.meta.url).href;
-export const FLOAT_FRAMES: Record<FloatKind, { x: number; y: number; w: number; h: number; deck: number; over: number; what: string }> = {
+export const FLOAT_FRAMES: Record<FloatKind | 'mast', { x: number; y: number; w: number; h: number; deck: number; over: number; what: string }> = {
   raft: { x: 0, y: 0, w: 286, h: 101, deck: 0.34, over: 1.08, what: 'a raft of lashed logs, side on: afloat, and lying in the mud' },
   canoe: { x: 0, y: 105, w: 400, h: 167, deck: 0.44, over: 1.12, what: 'an old canoe, side on, a board across it to stand on' },
   barrel: { x: 0, y: 276, w: 129, h: 132, deck: 0.03, over: 1.04, what: 'a barrel standing on its end, afloat to its middle' },
   boat: { x: 0, y: 412, w: 369, h: 158, deck: 0.1, over: 1.04, what: 'a flat fishing boat, side on, decked over' },
+  mast: { x: 0, y: 574, w: 760, h: 84, deck: 0.28, over: 1, what: 'a ship\'s mast, lying: its foot at the left, 34 px thick to walk on, any length to 520 px; it stands up on that foot. Its nest is the barrel for now' },
 };
 let sheet: HTMLImageElement | null = null, sheetOk = false;
 function floatsReady(): boolean {
@@ -83,7 +84,7 @@ function pic(n: TideFrame): HTMLCanvasElement | null {
   return c;
 }
 /** all of it baked as the stage starts, never in play */
-export function warmTide(floats: readonly FloatKind[]): void {
+export function warmTide(floats: readonly string[]): void {
   for (const n of Object.keys(TIDE_FRAMES) as TideFrame[]) pic(n);
   if (floats.length) floatsReady();
 }
@@ -149,5 +150,21 @@ export function drawFloat(ctx: G, kind: FloatKind, x: number, y: number, w: numb
   if (bob) ctx.rotate(bob * 0.012);
   if (k % 2) ctx.scale(-1, 1);
   ctx.drawImage(sheet!, f.x, f.y, f.w, f.h, -dw / 2, -h * f.deck, dw, h);
+  ctx.restore();
+}
+/** a mast on its foot, `up` 0 (it lies) to 1 (it stands), swinging heavily; its nest at its head */
+export function drawMast(ctx: G, m: MastRow, up: number, time: number, v: WaterView): void {
+  if (m.x + m.long + 80 < v.x0 || m.x - m.long - 80 > v.x1 || !floatsReady()) return;
+  const f = FLOAT_FRAMES.mast, b = FLOAT_FRAMES.barrel, h = MAST.thick / (1 - f.deck), mid = MAST.thick / 2, turn = mastTurn(up), u = turn / (Math.PI / 2), w = m.w * b.over, bh = w * 0.74;
+  ctx.save();
+  // (standing, the middle of its wood is over its foot; afloat round its foot it never stands quite still)
+  ctx.translate(m.x, m.floor);
+  ctx.scale(m.lies, 1);
+  ctx.translate(mid * u, 0);
+  ctx.rotate(-turn + (up > 0 && up < 1 ? Math.sin(time * 5) * 0.012 : 0));
+  ctx.drawImage(sheet!, f.x, f.y, f.w, f.h, 0, -h, m.long - 6, h);
+  ctx.translate(m.long, -mid);
+  ctx.rotate(Math.PI / 2);
+  ctx.drawImage(sheet!, b.x, b.y, b.w, b.h, -w / 2, -bh * b.deck, w, bh);
   ctx.restore();
 }
