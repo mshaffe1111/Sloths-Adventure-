@@ -12,9 +12,9 @@ import { MOSS_PICK, mossPath, mossY } from './mossSlide.ts';
 import { MOSS_ROW, mossToyRun } from './direct/mossHarness.ts';
 import type { GeneratedStage } from './stageGenerator.ts';
 import { mudDug } from './softMud.ts';
-import { stageAt, swimRooms } from './tide.ts';
-import { swimView, type OpenWaterRow } from './openWater.ts';
-import { lightReach } from './waterLight.ts';
+import { stageAt } from './tide.ts';
+import { lit, swimsTo } from './swimsTo.ts';
+import { swimView } from './openWater.ts';
 import { neighbourView } from './neighbours.ts';
 import { driftView } from './basketRow.ts';
 
@@ -90,21 +90,11 @@ function outOfReach(st: GeneratedStage, glide: boolean): Collectible[] {
   const world = (q: GeneratedStage) => ({ platforms: seen(q).platforms, vines: q.vines, ropes: seen(q).ropes, claws: q.clawRoots, waterY: q.waterY, glide, moss: q.moss });
   const met = mudDug(st), out = stageAt(met, () => false);
   // (under gray nothing is his, however near its bed: it puts him back before he is down)
-  const lit = (w: OpenWaterRow, x: number) => !!w.lights?.some((l) => { const [a, b] = lightReach(l, false); return x >= a && x <= b; });
   const gray = (q: GeneratedStage, c: Collectible) => !!q.openWater?.some((w) => w.kind === 'gray' && !lit(w, c.x) && c.x > w.x0 && c.x < w.x1 && c.y > w.y + 14 && c.y < w.bed);
   const off = (q: GeneratedStage, list: Collectible[]) => { const b = new Set(badPickups(world(q), list)); return list.filter((c) => b.has(c) || gray(q, c)); };
   let bad = off(out, met.collectibles.filter((c) => c.type === 'flower' || c.type === 'fruit' || c.type === 'leaf'));
   if (!bad.length || !met.openWater?.some((w) => w.kind === 'clear' || w.lights?.length || met.tides?.length)) return bad;
-  const inn = stageAt(met, () => true), waters = (inn.openWater ?? []).filter((w) => w.kind === 'clear' || w.lights?.length).map((w) => {
-    const g = swimRooms(w, w.y, w.bed, inn.platforms), open = new Set<number>();
-    for (let c = 0; c < g.cols; c++) for (const k of [0, 1, 2]) if (k < g.rows && g.room[c * g.rows + k] > 0) open.add(g.room[c * g.rows + k]);
-    return { w, g, open };
-  });
-  const swum = (x: number, y: number) => waters.some(({ w, g, open }) => {
-    if (x < w.x0 || x > w.x1 || y < w.y - 40 || y > w.bed || (w.kind === 'gray' && !lit(w, x))) return false;
-    for (let c = 0; c < g.cols; c++) for (let k = 0; k < g.rows; k++) { const [a, b] = g.at(c, k); if (Math.abs(a - x) < 34 && Math.hypot(a - x, b - y) < 34 && open.has(g.room[c * g.rows + k])) return true; }
-    return false;
-  });
+  const inn = stageAt(met, () => true), swum = swimsTo(inn);
   bad = bad.filter((c) => !swum(c.x, c.y));
   // (and what stands on the way home, over the sea or out of it, with the tide in)
   return met.tides?.length ? off(inn, bad) : bad;
