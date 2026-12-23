@@ -140,7 +140,9 @@ export function build59(s: Setting, only?: readonly string[], joined = true): Bu
   const out = { x0: 2640, x1: 3560, floors: [g(2640, 2750, 840), g(2750, 3090, 776), g(3090, 3320, 840), g(3320, 3400, 900), g(3400, 3480, 960), g(3480, 3560, 1020)], cookies: [{ x0: 2790, y: y(840), n: 2 }] };
   by([2700, 840], [2920, 840], [3200, 840], [3360, 900], [3440, 960], [3520, 1020]);
   less -= TURN;
-  beats.push({ name: 'the turn', ...out, floors: [...out.floors, g(3560, 3730, 960), g(3730, 4120, 1290), t(3560 - gap - 110, 3560 - gap, 960), t(2640, 3450 - 2 * gap, 960)], x1: 3730, flags: [flag(3620, 960)], petals: petal([3240, 840], [2960, 960]) });
+  beats.push({ name: 'the turn', ...out, floors: [...out.floors, g(3560, 3730, 960), g(3730, 4120, 1290), t(3560 - gap - 110, 3560 - gap, 960), t(2640, 3450 - 2 * gap, 960)], x1: 3730, flags: [flag(3620, 960)],
+    // (he has run right into the cliff: Dot flies back left over his head to the ledge he goes to next, petals over the two gaps)
+    shows: [{ x: 3640, floor: y(960), to: { x: 3395, floor: y(960) } }], petals: petal([3240, 840], [3505, 1040], [3285, 1030], [2960, 960]) });
   by([3610, 960], [3505 - gap, 960], [2700, 960]);
   at('answer');
   at('cloth');
@@ -155,7 +157,7 @@ export function build59(s: Setting, only?: readonly string[], joined = true): Bu
   by([1360, 1500], [1450 + gap, 1500]);
   at('thirsty');
   // (over the whole of room 6; turned the wrong way he is back on the landing before it)
-  beats.push({ name: 'the floor above', x0: 1760, x1: 2200, floors: [t(1760, 2200, 1835)] });
+  beats.push({ name: 'the floor above', x0: 1760, x1: 2200, shows: [{ x: 2164, floor: y(1730), to: { x: 2110, floor: y(1835) } }], petals: petal([2168, 1930]), floors: [t(1760, 2200, 1835)] });
   by([2160, 1835]);
   at('view1');
   // (its far bank and room 9 are 260 deep, no more: the turn passes under them)
