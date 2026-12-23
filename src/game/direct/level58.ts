@@ -321,7 +321,7 @@ export function build58(s: Setting): { layout: DirectLayout; marks: Marks58 } {
   const petals = beats.flatMap((q) => q.petals ?? []) as Row[];
   if (easy) for (const q of beats) q.hearts = [...q.hearts!, ...(q.flags ?? []).map((f) => ({ x: f.x + ([60, -60, 95, -95].find((d) => !petals.some((p) => Math.abs(p.x - f.x - d) < 60 && Math.abs(p.floor - f.floor) < 130)) ?? 60), floor: f.floor }))];
   for (const q of beats) for (const k of ['petals', 'flags', 'moons', 'says', 'hearts'] as const) if (!q[k]!.length) delete q[k];
-  return { layout: { width: x, height: HEIGHT, spawn: { x: 160, floor: Y(620) }, exit: { x: door, floor: Y(doorY) }, light: [{ x: 0, mood: 'moon' }], beats,
+  return { layout: { width: x, height: HEIGHT, spawn: { x: 160, floor: Y(620) }, exit: { x: door, floor: Y(doorY) }, light: [{ x: 0, mood: 'moon' }], boughMist: true, beats,
     // (he learned the soft ground in 5-1: Dot does not say it again between the two halves of her cousin's nest; the lead, 12-22)
     known: ['soft'] } as DirectLayout, marks };
 }
