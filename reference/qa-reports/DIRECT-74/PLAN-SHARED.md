@@ -57,7 +57,7 @@ Head, lamps, bars, doorkeeper: ART after 2 is green, not before.
 The head keeps the lean for the next floor, in all three ideas. The flag at 82 s: yes. His slide stays whole, then the ride; Matt is told it makes three and a half minutes and may say cut. So rides 1 to 3 may not repeat, and ride 1 may be 6 floors. The head sleeps until he leans; the doorkeeper is asleep at the end. ENG-W6BASKET builds the first proof.
 
 ## Ridden by touch on the engine, 4:50 to 5:00 PM (ENG-W6BASKET's 725c685ce; `engine/head-by-touch.jpg`)
-Eleven floors, five bars, upright, sideways and Easy: down every time, 5 hearts, never off its middle. A hop flicked 40 degrees to the side doesn't change his lean. A child who only hops and holds his thumb anywhere gets down too, in 53 s against 33.
+Eleven floors, four bars, upright, sideways and Easy: down every time, 5 hearts, never off its middle. A hop flicked 40 degrees to the side doesn't change his lean. A child who only hops and holds his thumb anywhere gets down too, in 53 s against 33.
 **Calm or slow? At 150 px/s it is slow, but only where nothing is asked of him.** MEASURED, Normal, ride from the first roll to the end:
 | speed | floor | ride, leans at once (0.3 s) | leans after a look (0.9 s) | then it stands waiting at a landing | longest with nothing to do |
 |---|---|---|---|---|---|
