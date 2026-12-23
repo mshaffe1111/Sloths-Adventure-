@@ -73,7 +73,9 @@ export const REST_ROW = {
   /** the wide pool: the pod boat's way, and the bunches on it: over him, low, over him */
   wide: { x0: 2560, x1: 4760, from: 2720, to: 4600, r: 190, stand: [2430, 2548] as const, over: [3200, 4300], low: 3860, /** a root in the boat's road, a flag on it */ root: [3480, 3600] as const },
   roots: { x0: 5260, first: 5400, w: 170, every: 290, n: 5, x1: 6860 },
-  settle: [7150, 7750] as const, width: 8250,
+  /** a bunch that drifts over clear water with its light */
+  drift: { x0: 7000, x1: 8100, from: 7190, to: 7910, r: 190 },
+  settle: [8350, 8950] as const, width: 9450,
 } as const;
 export function restToyLayout(_setting: Setting): DirectLayout {
   const T = REST_ROW, land = (x0: number, x1: number): Floor => ({ x0, x1, y: LAND }), bed = (p: { x0: number; x1: number }): Floor => ({ x0: p.x0, x1: p.x1, y: BED });
@@ -95,11 +97,16 @@ export function restToyLayout(_setting: Setting): DirectLayout {
         },
       },
       {
-        name: 'C Flicker first', x0: T.wide.x1 + 120, x1: T.roots.x1 + 60, floors: [land(T.roots.x1, T.width)], flags: [{ x: T.wide.x1 + 140, floor: LAND }],
+        name: 'C Flicker first', x0: T.wide.x1 + 120, x1: T.roots.x1 + 60, floors: [land(T.roots.x1, T.drift.x0), bed(T.drift), land(T.drift.x1, T.width)], flags: [{ x: T.wide.x1 + 140, floor: LAND }],
         water: [{ kind: 'gray', x0: T.roots.x0, x1: T.roots.x1, y: TOP, bed: BED, roots }],
         fireflies: { night: 0.5, guides: [{ x0: T.roots.x0 - 120, stops: [...roots.map((q) => ({ x: (q.x0 + q.x1) / 2, y: TOP - 26 - 104 })), { x: T.roots.x1 + 60, y: LAND - 110 }] }] },
       },
-      { name: 'D the gap', x0: T.roots.x1 + 60, x1: T.width, flags: [{ x: T.roots.x1 + 100, floor: LAND }], fireflies: { night: 0.42, settle: { x0: T.settle[0], x1: T.settle[1] } } },
+      {
+        name: 'C2 they drift, and the clear water with them', x0: T.roots.x1 + 60, x1: T.drift.x1, flags: [{ x: T.roots.x1 + 80, floor: LAND }],
+        water: [{ kind: 'gray', x0: T.drift.x0, x1: T.drift.x1, y: TOP, bed: BED, lights: [{ id: 'drift', x: T.drift.from, to: T.drift.to, r: T.drift.r, secs: (T.drift.to - T.drift.from) / 98, from: 'none' }] }],
+        fireflies: { night: 0.44, bunches: [{ x: T.drift.from, y: TOP - 110, light: 'drift' }] },
+      },
+      { name: 'D the gap', x0: T.drift.x1, x1: T.width, flags: [{ x: T.drift.x1 + 100, floor: LAND }], fireflies: { night: 0.42, settle: { x0: T.settle[0], x1: T.settle[1] } } },
     ],
   };
 }
