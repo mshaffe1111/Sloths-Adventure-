@@ -1,8 +1,8 @@
 # ENG-W5JOIN: one base for every World 5 level
 
-**STATE (12-22, 11:06 PM ET): J7 IS OUT: `50bc1c35a302302ac1b4ca1afa02194c9959b901`** = release 0.10.20 (b55860112d5d4a2d44584588e85be481201fef40) with 5-5 to 5-9 on it, the base the level
-builders look again on (reference/handoffs/briefs-1222/LOOK-AGAIN-5x.txt). NOT a release, nothing goes to main. All work stops before 2:00 AM 12-23 (Matt); this lane by 1:45. What is proven and what
-is not: "J7" below. NEXT STEP: join what the levels hand over, prove it, and only then "To finish release B". A pushed join is never rewritten.
+**STATE (12-22, 11:30 PM ET): the branch tip is J7 `50bc1c35a302302ac1b4ca1afa02194c9959b901` plus three things of this lane: 5-2's armchair (e186bb7f5), the medals (e3ecf5f2e, 1d1b60fc8) and
+OLD-PIECES.md.** J7 = release 0.10.20 (b55860112d5d4a2d44584588e85be481201fef40) with 5-5 to 5-9. NOT a release, nothing goes to main. What is proven and what is not: "J7" below. NEXT: J7.1 at 1:00 AM,
+one join of the levels whose lanes say the look is done. All work stops before 2:00 AM 12-23 (Matt); this lane by 1:45. A pushed join is never rewritten.
 
 ## For the level builder: what is new in J1 (rows on a `DirectLayout` beat, `src/game/direct/lay.ts`; the maker throws on a fault)
 1. **Polite chairs** `chairs: [{ x0, x1, floor, at: [x, ...], id }]`: one hard floor with 110 px of bark past both ends; no soft, flag or
@@ -273,6 +273,19 @@ builders' table asks the levels' registry through direct/laidLevel.ts: my import
 | tsc, generality, build, chunkcheck | 50bc1c35a | PASS |
 | the lock against 0.10.20, both built the same evening | 850452439; 224 builds again on 50bc1c35a, the same | 3264 builds, 102 stages, 93 the same. Moved: 5-5 to 5-9; 5-1 to 5-4 by one number (Dot says the move at the 2nd put-back, W5E c3dd55c28); 5-2 by the heart and petals. Asked of the lead |
 | the levels' own tests | 850452439 | 4-9 and 5-1 to 5-9 green |
+| the reach search, Normal and Easy, 5-1 to 5-9 | 850452439 | 10 of 10 and 10 of 10 (logs/j7/s-w5RealReach*.txt) |
+| drawcheck, the whole set | 50bc1c35a | PASS, 600 s (logs/j7/draw.txt); 1-10's lair and 5-9 with it |
+| the toys: bots, and opened on the page both ways | 50bc1c35a | 423 runs, 0 bad; 8 page toys, 0 bad, 0 errors, each way |
+| five bots, seeds 1 to 3 (the expert plays Normal only) | 50bc1c35a | 5-5 to 5-8: 27 of 27 each. **5-9: 24 of 27.** All reach the shrine; three stood stuck 20 s and were rescued: x 3,527 to 3,541 Normal (twice), x 6,121 Easy. Told DIRECT-59 |
+| World 5's test files | 1d1b60fc8 | 555 pass, 12 red: the ones named in OLD-PIECES.md section 2, none new |
+| easyMode 4 | 50bc1c35a | RED: Easy flags with no heart on 5-5 and 5-9; DIRECT-55 and 59 have pushed cures |
+| NOT run on J7 | | clipcheck, kbdcheck, paintcheck, the whole suite, Worlds 1 to 4 and 6 to 10 beyond the lock and drawcheck |
+
+**The medals (e3ecf5f2e, 1d1b60fc8), by the lead's order.** What tempts him is read off the level's own rows (src/game/w5Tempt.ts): one he came right by and left is a "no". Measured, 108 bot plays
+(logs/medal-counts.txt): one play of World 5 on Normal gives 23 to 30 treats left alone and 3 to 4 orchid flowers of about 8. Cake Dodger 10/40/120 as it was; Orchid Catcher 3/15/40 on a NEW counter
+(`roadOrchids`), the old petals kept and read by no medal, the saved ids unchanged (orchids_25, _150, _500). Not One Crumb reads all of World 5; a slipped stage comes off the record by a clean clear, and
+the medal's page names it (pics/medal-page-upright.png, medal-page-sideways.png). Tests: w5Tempt 9 of 9, with two saves written by 0.10.19's own code. badges.test: the one-stage test reads its orchid
+number off the laid stages (the lead's yes); the counters test was GIVEN the new counter as one more input, what it asks is the same.
 
 ## J6.2: made here
 - **5-9's draw breach CURED:** a bough, and a puff or spark, is drawn from a small copy near its drawn size (frameCopy.ts, its test 4 of 4), not from the full picture. Sideways at x 6715: 36.75

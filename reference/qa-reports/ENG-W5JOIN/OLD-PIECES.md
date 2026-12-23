@@ -2,7 +2,7 @@
 
 Made 12-22 on J7. CHECKED = asked of the code on e186bb7f5; my VIEW = what I would do, yours to decide.
 
-## 0. FIRST, A FAULT FOR THE PLAYER IN RELEASE B (CHECKED in the code; badges.ts:372 to 386, w5Play.ts:926)
+## 0. CURED SINCE (section 4). A FAULT FOR THE PLAYER IN RELEASE B (CHECKED in the code; badges.ts:372 to 386, w5Play.ts:926)
 - **Cake Dodger (bronze, silver, gold) and Orchid Catcher (bronze, silver, gold) can no longer be won.** They count old cakes left uneaten or trays punched away, and petals caught in closing
   orchids. No stage lays any. Counts players already have are kept, but never grow. Live 0.10.20 still has the old 5-5 to 5-9, so it is release B that breaks them.
 - **The medal for beating the Queen without eating a cake (badges.ts:425) is given to everybody** who has not eaten one on an old build: nothing can be eaten now.
@@ -49,3 +49,28 @@ stageSheets.ts reads one list, W5_ROOM_STAGES. VIEW: delete, after the tests of 
 | w5FindHarness.ts, tools/inspect/gardenToy.ts | the toy they stand on | go last, when nothing above needs them; stepToy and dipToy stay |
 
 Red now for want of such a move: w5Play 2, w5Order 4, w5QA5 1 and 4, w5QA6 11, w5Fair 9, w5Lips 4, w5SpiderView 1 to 5.
+
+## 3. The 33 test files that never open a page (CHECKED: each run on e186bb7f5 WITH the page helper `headlessDom.ts`; logs/paged-*.txt)
+Without a page the game's list still hands them the old 2-8, 6-8, 7-4 and 8-4 and leaves out 4-D and 5-M: they judge levels nobody plays. World 5 is the same either way.
+
+**25 are green with a page. View: KEEP, add the one import line, nothing else:** bossAI, budArt, ctestSurvey, dipWayOut, finds, findsPlaced, flowerReach, giantBoss, glideStages, goalsEasy, harpy,
+jumpTrails, keepArt, layoutMemory, liftRide, petals, pickups, platformPlan, quotaReach, reachMemo, river, sheetWarm, sovereign, stageManifest, stagePlanGoals.
+
+**8 are red with a page. None is a file to delete:**
+
+| file | red with a page | what it says | view |
+|---|---|---|---|
+| climbTime | 1, 2, 4 | the file tests the page switch itself, so it must start without one | KEEP as it is, no page |
+| easyMode | 4 | Easy flags with no heart on 5-5 and 5-9; red without a page too | KEEP; DIRECT-55 and 59 are curing the levels |
+| levels | 1, 2, 12 | 4-D (Dot's flight) and 5-M have no floor at the start or the exit, and no row in the seed table | rewrite: those two are asked by their own tests |
+| levels | 4 | "no stage wider than 30,000 px". 30 stages are wider now (4-7 is 49,950) | rewrite: the cap is older than the hand-laid levels, and it is seconds that matter |
+| levels | 7 | **2-8 as played: flags up to 3,438 px apart; the rule is 2,300** | YOUR CALL: a live level breaks the rule, or the rule needs a word for it. The test is right to ask |
+| skills | 5 | 4-D: no floor at the start | rewrite as levels 1 |
+| zones | 7, 8 | 4-D has no zones and no floor at the start | rewrite as levels 1 |
+| recipes | 1, 2 | 2-8 has no recipe: it is laid by hand | rewrite: ask only the stages the generator builds |
+| recipes | 4 | 4-D: two flags 271 px apart | rewrite as levels 1 |
+| ascentFair | 3 | old seeds of 7-4 and 8-4: the laid 7-4's floor runs past the level's edge, as laid levels do | rewrite: keep the seeds of the climbs still generated |
+| safeStart | 1 | 8-4 as played is dark from its first step | rewrite, if you agree that a lit dark is that level's look and no hurt; else it is 8-4's fault |
+
+## 4. Since this list was made
+Section 0 is cured (e3ecf5f2e, 1d1b60fc8): the medals count what is laid. The `cakes` record stays, Not One Crumb reads it. medalStats 1 and 2 stay as they are until the pieces go.
