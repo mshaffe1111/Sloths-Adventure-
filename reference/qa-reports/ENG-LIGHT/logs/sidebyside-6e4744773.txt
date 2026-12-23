@@ -1,0 +1,11 @@
+== 5-1 sideways, 984 frames each. A: typical 29.7 ms, p95 53.5, over 70 ms 15. B: typical 28.9 ms, p95 47.5, over 70 ms 14. B BESIDE A, frame by frame: 0.985x
+   along the road: 1.03 at x 1753, 0.93 at x 6102, 0.97 at x 9405, 1.02 at x 12899, 0.85 at x 18779, 0.98 at x 22920, 1.01 at x 25770, 0.97 at x 29820
+== 5-2 sideways, 984 frames each. A: typical 28.1 ms, p95 47.8, over 70 ms 7. B: typical 25.9 ms, p95 46.9, over 70 ms 4. B BESIDE A, frame by frame: 0.987x
+   along the road: 0.95 at x 2421, 0.97 at x 5378, 1.04 at x 8324, 1.00 at x 11509, 0.94 at x 14671, 0.99 at x 17266, 1.02 at x 20783, 0.87 at x 22403
+== 5-1 upright, 984 frames each. A: typical 30.1 ms, p95 66.8, over 70 ms 40. B: typical 29.8 ms, p95 63.1, over 70 ms 38. B BESIDE A, frame by frame: 0.986x
+   along the road: 0.97 at x 1753, 0.92 at x 6102, 1.00 at x 9405, 1.09 at x 12899, 0.98 at x 18779, 1.00 at x 22920, 1.07 at x 25770, 0.95 at x 29820
+== 5-2 upright, 984 frames each. A: typical 25.9 ms, p95 44.1, over 70 ms 9. B: typical 26.0 ms, p95 44.4, over 70 ms 9. B BESIDE A, frame by frame: 0.989x
+   along the road: 0.94 at x 2421, 0.92 at x 5378, 1.02 at x 8324, 1.08 at x 11509, 0.91 at x 14671, 1.07 at x 17266, 0.99 at x 20783, 0.95 at x 22403
+FOURDONE
+
+[exited with code 0]

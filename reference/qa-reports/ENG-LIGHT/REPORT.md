@@ -1,5 +1,46 @@
 # ENG-LIGHT: the light of World 5 by his x (gold, dusk, lamps, evening, moon; hall and candles on stand-in backdrops)
 
+## 5-1 AND 5-2 AS PLAYERS HAVE THEM (12-22, 6:00 PM to 10 PM ET), cut on main 88d80496d
+
+**Code head 6e4744773f1284844605b3229520b3671c75abbe** (take the hash, not the branch tip: `t-eng-light` also holds the J6.1 line). Stills: `pics-main/`.
+
+| what the player saw | what it was | what it is now |
+|---|---|---|
+| a ruled line across the evening sky under the HUD | the sky picture ended in a band of lines | the sky grows out of the strip; the great cloud has a rounded top and sides (`tools/art/w5/skyjoin.py`) |
+| evening trees folded, with mirrored buds | the engine folded their own bark upward | painted on up (`<set>-midup.webp`, `tools/art/w5/trunksup.py`; laid by `scenery.ts` `carryUp`) |
+| pits a flat block with a glitter line across | the stage's water, drawn over the mist | no water drawn where there is a light row; mist, then dark, then the trees' roots (`w5GapMist.ts`). The fall costs what it did |
+| a pale shard in a bank, 5-1 at 62% | half a broken log falling on in front of the ground | it lands and is gone (`protoArt.ts` `landsOn`) |
+| evening mist over the afternoon's forest | on a slow line the evening's files came late | files fetched from the first second (`fetchSets`); mist and wash take the light the backdrop shows (`lightSeen`) |
+| narrow pillars with ruled edges | their edge held close to stay solid | they lean a little (`groundPaint.ts` `endFace`) |
+| the root mound rubbed out at its tip; a torn orchid and a hard seam on 5-2's widest trunk | in the strips as painted | a broken stump; whole bark, a whole orchid (`tools/art/w5/mend.py`) |
+
+**To repaint:** put back the originals from 88d80496d, then `mend.py`, `skyjoin.py w5dusk1 w5`, `trunksup.py w5dusk1 w5dusk2`, `seams.py`, in that order.
+
+**Faults of my own, found and cured on the way:** a dark hill of mist round him by a lower lip; a pale shaft of mist across a steep drop; a hitch of about
+170 ms at each step of the light (nine in 5-1), its pictures being painted afresh each time; a one-pixel hair where two copies of the mist met. Each has a test.
+
+**The join, my commits oldest first:** 0e88d2f71, 3819e0fb4, b056a8154, 94d011410, (7563e320e is ENG-W5E's e85a54d16: skip it if you have theirs), 7dea69630,
+efa83d061, 909f66950, 21147c638, 7edb4b9d1, 6e4744773. Pick them; do not merge the cut into a branch that already holds some.
+
+| check on 6e4744773 | result |
+|---|---|
+| tsc; generality | 0; PASS |
+| the lock and drawcheck | NOT RUN by me: this session's auto mode had blocked them. **Run by the lead**, on Matt's yes to the lead, against main 88d80496d. Lock, 3,264 builds a side, 102 stages: 101 unchanged; 5-4 moved ("platforms", all 32 builds) by 7563e320e, ENG-W5E's own commit; mine move none. Drawcheck 5-1 and 5-2, both shapes, 4 spots each: PASS (full-screen pictures 4.78 / 6.20 and 4.75 / 5.45, limit 7.5; draws 107 of 400; fills 552 of 1800; shrunk 13 of 32) |
+| the late evening | the evening's files held back until 175 s: mist and forest turn together, at full and at lowest quality (`4-late-evening.jpg`) |
+| the cost of fetching early | none measurable, 6 runs a side on a 360x640 phone (first 3 s of frames, page memory) |
+| frame time beside main 88d80496d | no slower. Both open at once, turns of 60 frames, both held at full quality and drawn at one size (780x1688, 1688x780), 984 frames each: 5-1 upright **0.986**, sideways **0.985**; 5-2 upright **0.989**, sideways **0.987** (`logs/sidebyside-6e4744773.txt`) |
+| frame time against 4-3, bar 1.2 | **NOT KNOWN.** The figures I gave that evening are withdrawn: the game lowers its own picture quality when frames run slow, and I had not held it. ENG-W5D measures the level's own cost |
+| the hitch and the hair | gone: a step of the light mixes colours in 2-6 ms (about 200 before, same picture); no upright hair over 0.5 of 255 in five stills of the mist (2.5 before) (`12-light-turns-*.jpg`) |
+| tests naming the files touched | 2,286 passed, 0 failed, reference/art present (`logs/tests-6e4744773.txt`) |
+| the build; chunkcheck; artcheck | PASS; PASS; PASS |
+
+**The timing tool:** `node tools/perf/sidebyside.mjs <checkout A> <checkout B> upright "5-1:/tmp/road51.json" 1000`, the road from
+`npx tsx tools/perf/sidebyside.road.mts 5-1 /tmp/road51.json`. It holds the quality, prints the drawn size, and refuses a pair drawn at two sizes.
+
+**Lessons:** a picture painted pixel by pixel in play is a hitch, so work its shape out once and only tint it; time two builds together, never minutes apart; a figure
+nearly twice as good as it should be is a fault in the measuring; look at the finished still again after the cure (one hash did not cure the sky's corner, and the still showed it).
+
+
 **STATE, 12-22, 11:27 AM ET: built and pushed. Final code head a3bd321b89802ee379eb158e3dae2d797f0cced2 on t-eng-light** (later commits hold only
 stills, logs and this page).
 **EXACT NEXT STEP:** none from me. The lock, seeds 1-12 and drawcheck are NOT RUN on this head; they belong to the join's bar (the lead,
