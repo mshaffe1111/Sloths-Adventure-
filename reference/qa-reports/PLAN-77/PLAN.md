@@ -15,7 +15,7 @@ He sleeps in the hollow: the wall ahead opens a breath later. Nobody there: he r
 **Why it is not 6-3 and not 7-5:** there the herd carries Pokey, and there he stands still and is the bait. Here he starts something and has to overtake it.
 
 ## Room by room
-One column is 70 px, a step 70. Every room is at most 8 columns, 560 px: the whole of it in an upright picture, as in the hall of 7-9. s = quick hand / child. Laughs = rows lost, child / grown-up (MODEL, with hands I made up).
+One column is 70 px, a step 70. Rooms 1 to 6 are 8 columns, 560 px: the whole of it in an upright picture, as in the hall of 7-9. s = quick hand / child. Laughs = rows lost, child / grown-up (MODEL, with hands I made up).
 | | s | laughs | What is new | What he does with the two seconds | To spare for a child's catch |
 |---|---|---|---|---|---|
 | **In** | 8/12 | - | The great hand sets him down in gold light. The little one, asleep. Pokey sits by him a moment | - | - |
@@ -28,6 +28,9 @@ One column is 70 px, a step 70. Every room is at most 8 columns, 560 px: the who
 | **6 A stair of them** HARD | 19/26 | 1.9/0.6 | two big ones and him: **each one he catches is where he stands to catch the next** | the first rolls down alone; then there, then there | 2.3, 2.3 |
 | **7 Two at once** | 12/16 | 1/0.3 | he is already rolling, 10 s of it, towards an open hole. Wake the big one that lies before it, so that it fills it in time. Then run on and catch him | the breath of one is the run of the other | 1.5 at the hole, 1.8 at the catch |
 | **8 The arms** | 14/16 | 0 | below | below | - |
+
+**Room 7 is 15 columns, 1050 px, so it does NOT fit on an upright screen.** He is out in front, so the view must look ahead and the open hole must be seen before he passes the big one. Otherwise he is guessing. Try that in gray before anything else in it.
+**You asked for a slope:** I have steps (3) and a gentle slope only in 8. If ENG-W6HERD gives the stone a slope, 160 px a second, it belongs in 3 in place of one step; I have not counted that.
 
 **Between rooms** (7 times, 5 s): he lies in the hollow, the wall opens, one more shove, and he drops through into his bed in the next room. Pokey jumps after him. It always goes down: hand, ruin, ruin, arms. No straight running anywhere.
 **In all** (MODEL) 2:20 for a quick hand and 3:00 for a child if nobody gets a row wrong; a lost row is about 7 s, so more like 2:35 and 3:50. The seconds for the way in, the rest, the arms and between rooms are guesses. **Laughs 7 / 2.** No hearts: nothing here can hurt anybody. 7-6 is planned at 6.9 / 2.8 lost tries, with hearts (REPORTED). So it is as hard as 7-6 for the head and far kinder. **You wrote "harder than 7-6", the journey page has it as the world's breath: I took both that way. Yours to rule.**
