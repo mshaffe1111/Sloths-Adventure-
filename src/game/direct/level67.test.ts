@@ -14,6 +14,10 @@ import { RealPlay } from '../realPlay.ts';
 import { DOUBLE_RISE } from '../physics.ts';
 import { GRAY_ANKLE } from '../openWater.ts';
 import { stageAt } from '../tide.ts';
+import { busiestScreen, PER_SCREEN } from '../petals.ts';
+import { stageLine, wayBox } from '../wayside.ts';
+import { linesSaid } from '../../../tools/inspect/linesSaid.ts';
+import { TIDE_SKILL } from '../../../tools/inspect/tideSkill.ts';
 import { tideWay } from '../../../tools/inspect/tideWay.ts';
 
 const LEVEL = { ...generateAllLevels().find((l) => l.id === '6-7')!, unlocked: true }, SETTINGS = ['normal', 'easy'] as const;
@@ -80,17 +84,25 @@ test('Easy is never the harder one: every board and plank as wide or wider, ever
   gaps(n).forEach((g, i) => assert.ok(gaps(e)[i] <= g));
 });
 
-test('its words: the question once, by the first wheel and never after it; "Oh. It was me." once at the most; Dot says nothing', () => {
+test('its words: the question once, by the first wheel; "Oh. It was me." where he has filled the reeds, or by the buckets their wheel runs; Dot says nothing', () => {
   for (const s of SETTINGS) {
     const L = build67(s), says = L.beats.flatMap((b) => b.says ?? []);
     assert.equal(L.dotAway, true);
     assert.ok(says.every((q) => q.story === 'Pokey'));
-    const start = says.filter((q) => q.text === LINES_67.start);
-    assert.deepEqual(start.map((q) => q.unless), ['wheel:first']);
-    const me = says.filter((q) => q.text === LINES_67.me);
-    assert.equal(me.length, 2);
-    assert.ok(me.every((q) => me.some((o) => o !== q && q.unless === o.on)), 'each waits on its own water and is silent once the other has come');
+    assert.equal(says.filter((q) => q.text === LINES_67.start).length, 1);
+    assert.deepEqual(says.filter((q) => q.text === LINES_67.me).map((q) => q.on).sort(), ['tide:reeds:0:rest', 'wheel:reed']);
+    // (the narrator's place, wayside.ts: the bank by the first raft)
+    const box = wayBox(6, 7)!;
+    assert.ok(stage(s).platforms.some((p) => p.y === box.y1 - 20 && p.x >= box.x0 - 2 && p.x + p.width <= box.x1), `${s}: a bank to stand on in it`);
   }
+});
+test('every line is up long enough to be read, in 7 plays of 8 or more (the lead, 12-23; linesSaid.ts), and in every order of the wheels', () => {
+  const lines = [LINES_67.start, LINES_67.me, stageLine(6, 7)!.text], whole = new Map(lines.map((l) => [l, 0]));
+  const read = (bot: 'kid' | 'adult', s: 'normal' | 'easy', upright: boolean, played: boolean) => { const r = linesSaid('6-7', bot, s, { upright, played }); return lines.filter((l) => [...r.rows, ...r.ways].some((q) => q.text === l && q.seen > 0 && q.seen >= q.takes - 0.05)); };
+  for (const bot of ['kid', 'adult'] as const) for (const s of SETTINGS) for (const upright of [true, false]) for (const l of read(bot, s, upright, upright === (s === 'normal'))) whole.set(l, whole.get(l)! + 1);
+  for (const [l, n] of whole) assert.ok(n >= 7, `"${l}": read whole in ${n} of 8`);
+  const had = TIDE_SKILL.order;
+  try { for (const o of ORDERS.slice(1)) { TIDE_SKILL.order = ['first', ...o]; assert.deepEqual(read('kid', 'normal', true, false), lines, o.join(', ')); } } finally { TIDE_SKILL.order = had; }
 });
 
 test('the letter lies at the bottom of the pool: with every wheel turned by hand he dives to it and has it; with two of the three he cannot have it', () => {
@@ -111,4 +123,31 @@ test('the letter lies at the bottom of the pool: with every wheel turned by hand
   };
   assert.equal(have(WHEELS_67), true);
   assert.equal(have(['high', 'cellar']), false);
+});
+
+test('petals: never over 6 on a screen; the two under the bank over the cellar are a swimmer\'s (the high wheel turned), the two on the bucket ropes a bucket\'s: dry, no leap from any floor under them comes near', () => {
+  for (const s of SETTINGS) {
+    const st = stage(s), all = st.collectibles.filter((c) => c.type === 'flower');
+    assert.ok(all.length >= 40, `${s}: ${all.length}`);
+    assert.ok(busiestScreen(all).n <= PER_SCREEN, JSON.stringify(busiestScreen(all)));
+    const mine = all.filter((c) => (c.x > 2400 && c.x < 2800 && c.y > CELLAR.mark && c.y < 1760) || ((c.x === 1642 || c.x === 1842) && c.y < LAND - 200));
+    assert.equal(mine.length, 4);
+    for (const c of mine) for (const f of st.platforms) if (f.type === 'solid' && !st.buckets?.some((q) => q.ids.includes(f.id)) && f.y > c.y && f.x < c.x + 34 && f.x + f.width > c.x - 34 && f.y - c.y < 600) {
+      if (!st.clawRoots?.some((r) => r.stumps?.some((q) => Math.abs(q.x0 - f.x) < 6 && f.y < r.y - 20))) assert.ok(f.y - DOUBLE_RISE - 20 - c.y > 34, `${s}: the petal at ${c.x}, ${c.y} from the floor at y ${f.y}`);
+    }
+  }
+});
+test('and with the cellar full he swims to those two: down the opening, under, and up', () => {
+  const sim = new RealPlay('6-7', 1), w = stage('normal').wheels!.find((q) => q.id === 'high')!;
+  sim.stand(w.x + 60, w.floor);
+  for (let i = 0; i < 60; i++) sim.frame({ left: true });
+  for (let i = 0; i < 260; i++) sim.frame({});
+  assert.ok(sim.e.moments.includes('wheel:high'));
+  const two = sim.e.collectibles.filter((c: { x: number; y: number; type: string }) => c.type === 'flower' && c.x > 2400 && c.x < 2800 && c.y > CELLAR.mark && c.y < 1760);
+  assert.equal(two.length, 2);
+  sim.stand(CELLAR.opening[0] + 60, CELLAR.mark + 40);
+  // (a thumb held down to go under, then only to the right; and never thrown back, as he was with air under the bank, 200 px in a frame)
+  let was = sim.p.x;
+  for (let i = 0; i < 500; i++) { const p = sim.p, u = p.x < 2420; sim.frame({ down: u && p.y < 1935, right: p.x < 2700 && (p.y > 1900 || !u) }); assert.ok(Math.abs(sim.p.x - was) < 40, `thrown from x ${Math.round(was)} to ${Math.round(sim.p.x)}`); was = sim.p.x; }
+  assert.ok(two.every((c: { collected: boolean }) => c.collected), `he is at ${Math.round(sim.p.x)}, ${Math.round(sim.p.y)}, with ${two.filter((c: { collected: boolean }) => c.collected).length}`);
 });

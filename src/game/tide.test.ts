@@ -107,6 +107,60 @@ test('he digs, the sea comes in: nothing of the mud stays in the hole, and no sa
   }, flats((t) => { delete (t.moves[0] as { mud?: unknown }).mud; }));
 });
 
+test('the pour that carries him: a second, away from the hole, whatever his thumb does; then he is his own; without the word it is a picture', () => {
+  // (6-4, READ-2 12-23: a child who does not turn round hung in the hole he had dug and saw only earth)
+  const far = 600, to = F.x1 - far;
+  for (const held of [{}, { right: true }] as Pad[]) onToy(() => {
+    const r = new RealPlay(LOW_TOY, 1);
+    dig(r, F.sea[0], 'sea');
+    const xs: number[] = [];
+    run(r, 40, held, () => xs.push(r.p.x));
+    assert.ok(Math.min(...xs) < to + 12, `carried to ${Math.round(Math.min(...xs))}, not ${to}`);
+    assert.ok(xs.slice(0, 30).every((x, i) => i === 0 || x <= xs[i - 1] + 0.5), 'one way, never back and forth');
+    const at = r.p.x;
+    run(r, 30, { right: true });
+    assert.ok(r.p.x > at + 60, 'then his thumb is his own');
+  }, flats((t) => { t.moves[0].gush!.carries = far; }));
+  onToy(() => {
+    const r = new RealPlay(LOW_TOY, 1);
+    dig(r, F.sea[0], 'sea');
+    const at = r.p.x;
+    run(r, 30, {});
+    assert.ok(Math.abs(r.p.x - at) < 60, 'no word, no carrying');
+  });
+  onToy(() => {
+    const r = new RealPlay(LOW_TOY, 1);
+    dig(r, F.sea[0], 'sea');
+    const wall = r.p.x - 220;
+    r.e.platforms.push({ id: 99010, x: wall - 40, y: r.p.y - 400, width: 40, height: 460, type: 'solid' } as Platform);
+    let least = r.p.x;
+    run(r, 40, {}, () => { least = Math.min(least, r.p.x); });
+    assert.ok(least > wall && least < wall + 60, `a wall at ${Math.round(wall)}: he comes to ${Math.round(least)}, at it and never into it`);
+  }, flats((t) => { t.moves[0].gush!.carries = far; }));
+  assert.throws(() => onToy(() => new RealPlay(LOW_TOY, 1), flats((t) => { t.moves[0].gush!.carries = 5000; })), /its pour carries him to x/);
+});
+
+test('as the sea comes in no floor is ever without its sand: the water\'s own, or, until it is over it, the wet sand of low tide', () => {
+  // (6-4, 12-23: the first low floor wet, every higher one lost its sand till the water was there: the whole floor blinked brown, a step stood bare for a second)
+  onToy(() => {
+    const r = new RealPlay(LOW_TOY, 1);
+    dig(r, F.sea[0], 'sea');
+    const p = piece<TidePiece>(r, 'tide'), q = tide(r), seen = new Set<string>();
+    (water(r) as unknown as { fitted: boolean }).fitted = true; // (the page fits the sand to the banks as it first draws)
+    run(r, 200, {}, () => {
+      const bare = p.bareSand(q);
+      for (const b of q.all) {
+        if (b.y > F.ground + 20 && q.puddles.some((u) => u.row.y === u.y)) continue; // (the puddle's own floor, while it lies there)
+        const water = !!q.sand?.includes(b), dry = bare.includes(b);
+        assert.ok(water || dry, `the floor at x ${Math.round(b.w0)}, y ${Math.round(b.y)} has no sand with the sea at ${Math.round(q.y)}`);
+        assert.ok(!(water && dry && q.move), `the floor at x ${Math.round(b.w0)} has it twice`);
+        seen.add(water ? 'water' : 'dry');
+      }
+    });
+    assert.ok(seen.has('water') && seen.has('dry'), 'both were seen');
+  }, flats((_t, L) => { L.beats[0].floors!.push({ x0: 1700, x1: 1900, y: 1000 }); }));
+});
+
 test('under a rock that hangs in it the water goes on: a floor of its own there, and its tint with no gap', () => {
   onToy(() => {
     const r = new RealPlay(LOW_TOY, 1), beds = water(r).beds[tide(r).row.water] as Bed[], rock = [1700, 1900];

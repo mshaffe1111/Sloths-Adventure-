@@ -4,9 +4,8 @@ Branch `t-eng-w6a`. The water itself (the swim, gray, rings, light on gray): `RE
 All of it below is CHECKED by me unless it says REPORTED (a lane's own word).
 
 ## Worst first
-- **World 6 is over the frame-time line of 1.2 times 4-3 where it was measured before today's savings** (all REPORTED): 6-4 with its sea in 1.43 upright and 1.35 sideways (DIRECT-64), 6-1 1.43 and 1.33
-  (DIRECT-61), 6-9 1.60 upright (SCOUT-W6). Five savings are in this push; the new numbers are not taken yet. 6-1's far strips are ENG-LIGHT's, still to come.
-- **6-7 has one red, fallEnds**: the test does not know a pool that starts gray and is cleared by wheels. With ENG-W6MUD.
+- **Frame time against 4-3, the line is 1.2.** 6-4 with its sea in: 1.11 upright, 1.08 sideways (it was 1.43 and 1.35; CHECKED on 112f92b07's join, `logs/push6-frames-6-4-wet.txt`). 6-1: 0.98 upright (ENG-LIGHT,
+  REPORTED). 6-2: 0.96 and 0.99 (DIRECT-62, REPORTED). **6-9 was still 1.35 upright** before three more savings; the other levels are being measured.
 - **Worlds 1 to 5 lay some pictures across a view up to twice too wide** (`host.view.w` is in the world's px already, about 20 pieces divide it by the zoom again). Cured for World 6 alone; no live level may
   change now. Worth a job after release B: the same picture for less.
 - **KNOWN: `artUse.test.ts` is red on every World 6 branch.** Eight World 5 pictures nothing draws any more, from ENG-W5JOIN's a99f7d30b in the base under us. It waits for Matt's word; not mine to touch.
@@ -24,6 +23,9 @@ All of it below is CHECKED by me unless it says REPORTED (a lane's own word).
 | fourth | 5b19a9b7d | 3264 of 3264, 102 of 102 | 414 of 414 on every toy, 6-74's wheels among them (run on 2f1d328cc) | PASS, 28 of 28: 6-1 to 6-9, 6-64, 6-70, 6-81, 6-83, 6-90, both shapes (run on 573d1adc6) |
 | on top of it | 816ba906a | 3264 of 3264, 102 of 102 | 414 of 414 on every toy (run on 339733796) | PASS, 36 of 36: 6-1, 6-5, 6-9 and fifteen toys, both shapes |
 | for DIRECT-64, 5:00 PM | 718442c62 | 3264 of 3264, 102 of 102 | ENG-BOTS2 on f2adf497c with the levels in: 144 of 144 home on eight levels (REPORTED) | PASS, 32 of 32: 6-1, 6-5 and fourteen toys, both shapes |
+| **the one hash, 5:27 PM** | **112f92b07** | 3264 of 3264, 102 of 102 (run on 7b5a65a2e; only drawing and tests since) | 450 of 450 on every toy | PASS, 38 of 38, two seas played wet (7b5a65a2e; the trunks' new look: ENG-STEPFOOT, 12 of 12) |
+
+Tests on it: 128 files of 128. Logs: `logs/push6-*`. **After it, for the join of all nine**: the gray waits for Pokey's first step after a put-back; the sea that carries Pokey (DIRECT-64's patch); no dark box under a bank's lip.
 
 **On top of the fourth**: after 816ba906a only tests, bots' tools, the test link's packing and this folder changed. Tests: 53 files of 53 on 339733796, 14 of 14 on 816ba906a. Stage build time, run
 alone on 816ba906a: 349 ms, limit 500. Eight of the nine levels merged on it lay and pass the level check, both settings; 6-7 is not cut from it yet. Page for a level: `PUSH-5.md`. Logs: `logs/push5-*`.

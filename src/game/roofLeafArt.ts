@@ -266,6 +266,8 @@ export function stampLean(ctx: G, name: RoofFrame, i: number, x: number, y: numb
   if (!c) return;
   ctx.save(); ctx.translate(x + ax * dir, y - cy); ctx.scale(dir, 1); ctx.rotate(a); ctx.drawImage(c, -f.w / 2 - ax, -f.h + cy, f.w, f.h); ctx.restore();
 }
+/** the shut roof is solid down to this far over its line (px): 126 over its picture's foot, which hangs 34 under the line (`canopy`), and two to spare */
+export const ROOF_SOLID = 94;
 /** the shut roof from `a` to `b`, its ragged underside at `y`, on up to `up` (the picture's top): one tile across, and plain dark over it */
 export function drawCanopy(ctx: G, a: number, b: number, y: number, up: number): void {
   const c = pic('canopy'), f = ROOF_FRAMES.canopy;

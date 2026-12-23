@@ -1,0 +1,18 @@
+diff --git a/src/game/stageQuality.test.ts b/src/game/stageQuality.test.ts
+index a6e97d25f..3ac617549 100644
+--- a/src/game/stageQuality.test.ts
++++ b/src/game/stageQuality.test.ts
+@@ -93,7 +93,12 @@ function oldStage(l: (typeof levels)[number], variant: number | null): Generated
+ 
+ test('every ordinary stage takes the typical player at least 125 s and the quick player at least 95 s (all 100 stages, several layouts)', () => {
+   const bad: string[] = [];
+-  for (const l of levels) {
++  // (the model walks from the start to the door, left to right. A direct level whose plan goes UP without being a climb goes out and comes
++  //  home, its door over its start: the model reads a few steps. Its length is read off a PLAYED run instead, both settings, 120 s or more:
++  //  handMadePace.test.ts, which plays every direct level from World 6 on)
++  const outAndHome = levels.filter((l) => DIRECT_LEVELS[l.id] && l.travel === 'up' && l.objectiveType !== 'ascent').map((l) => l.id);
++  for (const id of outAndHome) assert.ok(+id.split('-')[0] >= 6, `${id}: neither the model nor a played run reads its length`);
++  for (const l of levels.filter((q) => !outAndHome.includes(q.id))) {
+     for (const v of VARIANTS) {
+       const s = stage(l, v);
+       const t = modelStage(s, MODEL_TYPICAL).total;

@@ -181,7 +181,7 @@ export const FINDS: FindDef[] = [
   {
     id: 'w6_keepsake', world: 6, kind: 'keepsake', icon: 'rattle',
     title: 'A wooden rattle',
-    hint: 'World 6, hidden. Crouch beside a fern.',
+    hint: 'World 6, in plain sight, up on the high boards.',
     pages: [{ text: 'A small wooden rattle, chewed at one end by someone with no teeth yet. It still rattles, very faintly, like a secret.' }],
   },
   {
@@ -449,8 +449,8 @@ export const DOT_HINTS: Record<string, string> = {
   w5_pocket: 'No Tea, Thank You. My pin! It rolled under a tablecloth.',
   w5_snail: "Not One Crumb. He's by the sugar. Just looking, he says.",
   w6_note: "Somewhere under the old mill there's a pink bell. Keep looking!",
-  w6_keepsake: 'The Spear. Crouch by every fern, even the boring ones.',
-  w6_book: 'Stilt Climb: the wide rest shelf, far from its flag.',
+  w6_keepsake: 'The Spear. Look up. Nobody ever does.',
+  w6_book: 'Stilt Climb: out over open air, past the rest shelf.',
   w6_pocket: "Lights in the Roots. There's a feather down there. Don't ask.",
   w6_snail: "Root to Root, he's taking his time. Check the start too.",
   w7_note: 'Brown Vines: look along the bottom before you start climbing.',

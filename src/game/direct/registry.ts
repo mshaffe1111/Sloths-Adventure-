@@ -30,6 +30,14 @@ import { LEVEL_55 } from './level55.ts';
 import { LEVEL_57 } from './level57.ts';
 import { LEVEL_58 } from './level58.ts';
 import { LEVEL_59 } from './level59.ts';
+import { LEVEL_61 } from './level61.ts';
+import { LEVEL_62 } from './level62.ts';
+import { LEVEL_63 } from './level63.ts';
+import { LEVEL_64 } from './level64.ts';
+import { LEVEL_66 } from './level66.ts';
+import { LEVEL_65 } from './level65.ts';
+import { LEVEL_68 } from './level68.ts';
+import { LEVEL_69 } from './level69.ts';
 import { LEVEL_67 } from './level67.ts';
 import { LAID } from './laidLevel.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
@@ -62,6 +70,14 @@ export const DIRECT_LEVELS: Record<string, DirectLevel> = {
   [LEVEL_57.id]: LEVEL_57,
   [LEVEL_58.id]: LEVEL_58,
   [LEVEL_59.id]: LEVEL_59,
+  [LEVEL_61.id]: LEVEL_61,
+  [LEVEL_62.id]: LEVEL_62,
+  [LEVEL_63.id]: LEVEL_63,
+  [LEVEL_64.id]: LEVEL_64,
+  [LEVEL_66.id]: LEVEL_66,
+  [LEVEL_65.id]: LEVEL_65,
+  [LEVEL_68.id]: LEVEL_68,
+  [LEVEL_69.id]: LEVEL_69,
   [LEVEL_67.id]: LEVEL_67,
 };
 
