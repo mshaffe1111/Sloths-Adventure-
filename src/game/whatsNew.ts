@@ -30,7 +30,7 @@ export const WHATS_NEW: Release[] = [
       '5-2: the chairs are proper carved chairs. Still creepy.',
       '5-3: jellies, cookies and cake, all baked again.',
       '5-4: my next leaf glows gold.',
-      'World 5 runs smoother.',
+      '5-1 and 5-2 run smoother.',
     ],
   },
   {
