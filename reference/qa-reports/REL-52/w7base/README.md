@@ -1,0 +1,42 @@
+# World 7's one base
+
+Every builder of World 7 works on this. It is kept as a git bundle because this lane may push only to its own branch.
+A new version gets a new file here; the newest is at the top of the list.
+
+## How to get it (one line, in your own checkout)
+
+    git fetch origin t-eng-w6a t-eng-w7face t-direct-52 t-eng-w6leaf t-eng-w6lights t-eng-w6herd t-eng-w6basket t-eng-stepfoot release-0.10.20 && git show origin/release-0.10.20:reference/qa-reports/REL-52/w7base/w7base-1.bundle > /tmp/w7.bundle && git fetch /tmp/w7.bundle w7base
+
+Then merge the hash you want (FETCH_HEAD), or start a new branch on it.
+
+## Versions
+
+### 1 (written 6:14 PM ET, 12-23)
+
+f08bf35c1dd67bc369fb2cfcd6488c423f8306f0, on World 6's base 112f92b07621b408034e413fc99729cd1a5a10b4.
+
+In it:
+
+| Lane | Hash | What |
+| --- | --- | --- |
+| ENG-W7FACE (W7DIG, STEPFOOT to 719fd1186) | 1b9e187dba2ffe2537bffdef2d8b91734662ccb1 | faces, the digs, the General's copy hand, 7-1's beats |
+| ENG-W6LIGHTS | 26674c9a3595ab7fb53a334948befadf3eef0240 | crossing, ceiling, beams, wall of chairs; 8-8's night tree |
+| ENG-W6LEAF | d6268bde1048b06a1181129c7ed65e967cf42cce | climbing stones, nose, green water, fist vine |
+| DIRECT-52 | f8fbbb03eaa159820e20592ffee12421b231032e | 7-2 |
+| DIRECT-59 | 0db940e43555b074a668cdb11354e8ebf3e89436 (its own commits only, by hand) | 7-9's halls |
+
+CHECKED on exactly that hash: types; the lock, 102 of 102 live stages unchanged against 112f92b07 (4 screen sizes; all 16 come with the last version).
+CHECKED on the way there: no file lost at any join; each lane's own tests green; toys 7-73, 7-74, 7-80 to 7-93 opened by number on a phone-sized page.
+NOT RUN: the whole suite, paintcheck, drawcheck, clipcheck.
+
+## Toy numbers (the lead's yes, 12-23)
+
+7-61 to 7-69 the halls (3, 6, 7, 8 are in as 7-63, 7-66, 7-67, 7-68). 7-70 the lean, 7-71 shove and catch, 7-72 the lean with edges.
+7-73 fist vine, 7-74 green water, 7-75 the stone sentries. 7-80 faces, 7-81 the dig, 7-82 to 7-84 the hall he dug, 7-85 wall of chairs,
+7-86 cracked tile, 7-87 the minute before the Golem, 7-88, 7-89 and 7-91 climbing stones, 7-90 noses, 7-92 the third, 7-93 ceiling,
+7-94 the head, 7-95 whoever wakes comes along, 7-96 two ways. A new toy: ask REL-52 for a number first.
+
+## Never
+
+- Never merge the branch t-eng-stepfoot: git would drop 47 of World 6's files. Its single hashes on 7e569b327 are fine.
+- t-direct-59's evening strip for World 8 (5b2fc1d6d) waits.
