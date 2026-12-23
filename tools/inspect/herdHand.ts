@@ -24,7 +24,7 @@ const LAND = 770, TOP = 784, BED = 1044;
 function bare(x1: number, more: { neighbours?: NeighbourRow[]; herds?: HerdRow[] }): DirectLayout {
   return { width: x1 + 900, height: 1400, spawn: { x: 170, floor: LAND }, exit: { x: x1 + 600, floor: LAND }, beats: [{ name: 'a', x0: 0, x1: x1 + 900, floors: [{ x0: 0, x1: 760, y: LAND }, { x0: x1, x1: x1 + 900, y: LAND }], water: [{ kind: 'gray', x0: 760, x1, y: TOP, bed: BED }], ...more }] };
 }
-const herd = (backs: HerdRow['lines'][number]['backs']) => (s: Setting) => { const h: HerdRow = { x: 760, lines: [{ backs, by: 260 }] }; return bare(herdPlan(h, s === 'easy').x1, { herds: [h] }); };
+const herd = (backs: HerdRow['lines'][number]['backs'], o: Partial<HerdRow> = {}) => (s: Setting) => { const h: HerdRow = { x: 760, lines: [{ backs, by: 260 }], ...o }; return bare(herdPlan(h, s === 'easy').x1, { herds: [h] }); };
 const one = (who: NeighbourRow['who'], o: Partial<NeighbourRow> & { by?: number }) => (s: Setting) => {
   const g = s === 'easy' ? 58 : 70, k = WHO[who], head = k.head ?? 0, l = o.face === 'left' ? head : 0, r = o.face === 'left' ? 0 : head, { by, ...row } = o, x = 760 + g + l + k.w / 2;
   return bare(x + k.w / 2 + r + (by ?? 0) + g, { neighbours: [{ who, x, ...row, ...(by ? { to: x + by } : {}) }] });
@@ -36,7 +36,9 @@ const CASES: Array<[string, string, (s: Setting) => DirectLayout, boolean]> = [
   ['a calf that drifts', NEIGHBOURS_TOY, one('calf', { by: 100 }), true],
   ['the gray of the toy: turtle, caiman, manatee, heron', NEIGHBOURS_TOY, neighboursToyLayout, false],
   ['the herd: manatee, manatee, turtle, manatee, bank', HERD_TOY, herd(['manatee', 'manatee', 'turtle', 'manatee']), true],
-  ['the herd: manatee, calf, manatee, bank', HERD_TOY, herd(['manatee', 'calf', 'manatee']), true],
+  ['the herd: manatee, calf, manatee, bank', HERD_TOY, herd(['manatee', 'calf', 'manatee'], { calf: 3 }), true],
+  // (the widest and shortest a row may be)
+  ['wide: 104 px apart, 3 s each, the calf 2.4', HERD_TOY, herd(['manatee', 'turtle', 'calf', 'manatee'], { gap: 104, hold: 3, calf: 2.4 }), true],
 ];
 console.log(`THE SHARED HAND (${H.VERSION}), ${n} crossings a hand; rough, its habits are guesses`);
 for (const [name, id, lay, toBank] of CASES) {

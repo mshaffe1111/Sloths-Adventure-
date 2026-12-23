@@ -139,6 +139,8 @@ export interface HerdRow {
   gap?: number;
   /** s each holds him (Normal; Easy 1.4 times) */
   hold?: number;
+  /** s the calf holds him: she is small, and holds shorter than the rest (Normal; Easy 1.4 times). Unset: as the rest */
+  calf?: number;
   /** the last back, a manatee, waits with him and has the great breath: this far over the water (px). Then the far bank may be high */
   breath?: number;
   /** who comes up to look once he is over, left to right, to yawn; a calf is always late */
@@ -321,6 +323,8 @@ export function neighbourFaults(rows: readonly NeighbourRow[], herds: readonly H
     const plan = herdPlan(h, easy);
     if (!((h.gap ?? HERD.gap) >= HERD.gapLeast && (h.gap ?? HERD.gap) <= HERD.gapMost)) bad.push(`${name}: ${h.gap} px between two backs: ${HERD.gapLeast} to ${HERD.gapMost}`);
     if (!((h.hold ?? HERD.hold) >= 3 && (h.hold ?? HERD.hold) <= 7)) bad.push(`${name}: each holds him ${s1(h.hold!)}: 3 to 7`);
+    if (h.calf !== undefined && !(h.calf >= 2.4 && h.calf <= (h.hold ?? HERD.hold))) bad.push(`${name}: its calf holds him ${s1(h.calf)}: 2.4 or more, and no longer than the rest (${s1(h.hold ?? HERD.hold)})`);
+    if (h.calf !== undefined && !h.lines.some((l) => l.backs.includes('calf'))) bad.push(`${name}: it says how long its calf holds him, and has no calf`);
     h.lines.forEach((l, k) => {
       if (l.backs.length < 1 || l.backs.length > 6) bad.push(`${name}: line ${k + 1} has ${l.backs.length} backs: 1 to 6`);
       if (!(l.by >= 0 && l.by <= 900)) bad.push(`${name}: line ${k + 1} strolls ${l.by} px: 0 to 900`);

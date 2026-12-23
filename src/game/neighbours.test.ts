@@ -361,6 +361,18 @@ test('they are heard before he steps on: the water trembles and the birds go up 
   each(NEIGHBOURS_TOY, () => { const r = fresh(NEIGHBOURS_TOY); assert.ok(!moments(r).includes(onto_('turtle'))); onto(r, of(r, 'turtle')); assert.ok(moments(r).includes(onto_('turtle')) && !moments(r).includes(onto_('heron'))); });
 });
 
+test('the calf of a herd holds him a little shorter than the rest, and warns as long; other pieces may ask where she is', () => {
+  each(HERD_TOY, (s) => {
+    const easy = s === 'easy', r = fresh(HERD_TOY), h = herdOf(r), all = h.lines.flatMap((l) => l.b);
+    for (const b of all) if (b !== h.breather) assert.ok(Math.abs(b.hold - (b.who === 'calf' ? 3 : 4) * (easy ? HOLD.easy : 1)) < 1e-9, `${s} ${b.who} ${b.hold}`);
+    const T = herdRow(s), w = piece(r); put(r, T.h0 - 100, 766);
+    let seen = 0;
+    run(r, 60, pilot(r, h, 0.3), () => { const x = w.gapAt(1), l = h.lines[1].b; if (x !== null) { seen++; assert.ok(x > l[1].x + l[1].w / 2 && x < l[2].x - l[2].w / 2, 'between the last two'); } return h.over; });
+    assert.ok(seen > 30);
+  });
+  each(NEIGHBOURS_TOY, () => { const r = fresh(NEIGHBOURS_TOY), w = piece(r), m = w.rows.find((q) => q.row.id === 'mum')!; assert.deepEqual(w.where('mum'), { x: m.b.x, carries: false }); assert.equal(w.where('nobody'), null); onto(r, m); assert.equal(w.where('mum')!.carries, true); });
+});
+
 test('another piece may call one: it swims there, does what it is told, and goes back to its own row', () => {
   setDifficulty('normal');
   onToy(NEIGHBOURS_TOY, () => {
@@ -426,6 +438,8 @@ test('the rows: every bad row throws, in words; the toys are right on both setti
     [/it has no line/, (h) => (h.lines = [])],
     [/120 px between two backs: 50 to 104/, (h) => (h.gap = 120)],
     [/each holds him 2 s: 3 to 7/, (h) => (h.hold = 2)],
+    [/its calf holds him 5 s: 2\.4 or more, and no longer than the rest \(4 s\)/, (h) => (h.calf = 5)],
+    [/says how long its calf holds him, and has no calf/, (h) => { h.lines = [{ backs: ['manatee', 'turtle'], by: 200 }]; h.calf = 3; }],
     [/strolls 100 px after its arch: 240 or more/, (h) => (h.lines = [h.lines[0], { backs: ['manatee', 'calf'], by: 100 }])],
     [/on Normal its last back stops 84 px short of x \d+, and no low bank begins there/, (_h, L) => { const w = L.beats[0].water![0], x = w.x1 + 60; w.x1 = x; L.beats[0].floors![1].x0 = x; }],
     [/no bank ends at x 640, where he leaves it/, (h, L) => { h.x = 640; L.beats[0].water![0].x1 += 40; L.beats[0].floors![1].x0 += 40; }],
