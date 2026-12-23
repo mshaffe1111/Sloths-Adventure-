@@ -552,10 +552,12 @@ export class RudePlay {
       if (s.phase !== 'pour') return;
       const c = this.w.cloths?.find((q, k) => Math.abs(q.y - b.y) < 1 && s.x > q.x0 && s.x < q.x1 && !(this.under === k && p && Math.abs(p.x - s.x) < 40));
       // (over a rail: down to the tray going by under it, or his back, low on it; else to the water)
-      const foot = b.rail ? this.underPour(b, s.x, p) : c ? c.y - CLOTH.up : b.y;
+      const on = b.rail ? this.underPour(b, s.x, p) : c ? c.y - CLOTH.up : b.y;
+      // (a drop of World 5's goes down into mist, no water to see: a pour that meets nothing falls on down it, out of sight, and splashes on nothing)
+      const gone = !!b.rail && on >= b.rail.fall, foot = gone ? on + 260 : on;
       const u = Math.min(1, s.t / (b.rail ? 0.3 : 0.16)), hot = b.hot;
       drawRude(ctx, 'teaStream', s.x, top + (foot - top) * u, { h: (foot - top) * u, t, flip: b.side < 0, hot });
-      if (u >= 1) drawRude(ctx, 'teaSplash', s.x, foot, { t, hot });
+      if (u >= 1 && !gone) drawRude(ctx, 'teaSplash', s.x, foot, { t, hot });
       if (u >= 1 && b.rail && p && this.leaf > 0.5 && Math.abs(p.x - s.x) < LEAF.w * 0.42) drawLeafRun(ctx, p.x, p.y - LEAF.up, LEAF.w, !!hot, t);
     });
     const d = this.dotAt(t);
