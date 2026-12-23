@@ -6,7 +6,7 @@ Picture: `sketch.png`, five moments, upright, roughly to scale. Stands on PLAN-S
 ## The whole level in three sentences
 1. **Lean, and it goes that way on the next floor.** (He learns it with one.)
 2. **With nobody on it, it keeps going the same way until a wall, and there it falls asleep.** (That is the card he picked.)
-3. **A bump wakes it.** Roll into a sleeper: a breath, and both go to the open end, the sleeper first.
+3. **A bump wakes it.** Roll into a sleeper: a breath, and both go to the open end, the sleeper first. (No open end on this floor: both sleep, until he leans one.)
 
 Out of 3 comes the joke and the cure at once: **the "wrong" end, where somebody snores, is how you fetch your friend.** So a child gets both down without ever changing heads, until the one place that asks for it.
 
@@ -25,7 +25,7 @@ Under the slide's hole one sleeps in the floor, in a round hollow. **Beside it i
 | **7 THE MEETING** | Both ends of the road lead into the other one, asleep in the middle. His head bumps it, whatever he does. A breath. It opens its eyes. They look at each other, and both roll off, the new one ahead | **a bump wakes** | 6 |
 | **8 to 10** | The new one rolls ahead, BELOW him, where he sees it. On 10 it has a wall before it, and sleeps, and snores. The road leads him into it once more, for nothing | it keeps going until a wall | 9 |
 | **11 to 13** | First real choice: petals and the open end one way, the snoring the other. **Who forgets it learns it at the next landing** | lean toward the snoring | 11 |
-| **14 THE LANDING** | Both ends shut. The two beds, at the two ends. Each head finds its own: in the wrong one it doesn't fit, looks sorry and rolls over to the other. Both in: the floor opens. FLAG. **No clock here.** Here he changes heads for the first time, by a hop, and nothing can go wrong | hop over to the other | 8 |
+| **14 THE LANDING** | Both ends shut, the two beds at the two ends. The two bump in the middle, and because no end is open both fall asleep again, side by side. **So he has to get on each of them once and lean it to its bed.** In the wrong bed it doesn't fit, looks sorry and rolls over to the right one. Both in: the floor opens. FLAG. **No clock.** It is floor 20 without the hurry | hop over to the other | 8 |
 | **15 to 19** | 190 px/s, bars, both on the move. On 17 a wall for the front one just where the bar hangs for him | all of it | 14 |
 | **20 THE HARD PLACE** | below. FLAG on 19 | both words at once | 10 |
 | **The bottom** | the bodies, the four hands, the sky | | 20 |
@@ -78,5 +78,5 @@ Out: "Sorry. I didn't see you there." (the empty bed must be silent), and whatev
 ## Where it may be wrong, worst first
 1. **Floor 20 is three thoughts at once** (whose bed, who first, hop). If children only guess there, the near-and-far goes and only "both at the same time" stays: then an ordinary hand loses about half as much.
 2. **Two bumps for nothing (7 and 10) may be one too many** for a grown-up. Then 10 goes.
-3. **He may never notice that he could change heads** before 14. That is all right; but at 14 he must not be able to leave without having done it once. If the heads find their beds by themselves, he can. *Cure if so: at 14 the empty one sleeps in the middle and only wakes for a rider.*
+3. **He may never notice before 14 that he can change heads.** That is all right: 14 lets nobody by who hasn't been on both.
 4. The window at the edge looks like 7-5's. Two levels in a row: a habit, or worn out? I say habit.
