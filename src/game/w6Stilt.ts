@@ -49,13 +49,8 @@ const canvas = (w: number, h: number, q: Cut, paint: (g: CanvasRenderingContext2
   return cv;
 };
 const inHour = (g: CanvasRenderingContext2D) => { const hour = skyHour(); if (!hour) return; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); layHour(g, hour.wood, 0, 0, g.canvas.width, g.canvas.height); g.restore(); };
-/** the head: as painted, its rope ended */
-const head = (img: HTMLImageElement, v: V, q: Cut) => cachedBake(bakes, `head${v}:${q}`, () => canvas(STILT.wide, HEAD, q, (g) => {
-  g.drawImage(img, STILT.at[v], STILT.top, STILT.wide, HEAD, 0, 0, STILT.wide, HEAD);
-  const y = STILT.rope - STILT.top;
-  g.clearRect(STILT.shaft[1] + 2, y, STILT.wide, HEAD - y);
-  // (the rope's middle at its cut, and the way it hangs there: bound twice, and four strands let go)
-  const x = v ? 99 : 101.5, dx = 0.22;
+/** a rope's end: bound twice, and four strands let go. `x` its middle where it is cut (`y`), `dx` how it hangs there, px across for each down */
+function tip(g: CanvasRenderingContext2D, x: number, y: number, dx: number) {
   g.lineCap = 'round';
   for (const [col, w] of [['#1d1a19', 4.6], ['#8d857b', 2.2]] as const) for (const [a, b, n] of [[-6, -9, 13], [-2, -1.5, 17], [2, 4, 16], [6, 10, 11]]) {
     g.strokeStyle = col; g.lineWidth = w;
@@ -65,6 +60,13 @@ const head = (img: HTMLImageElement, v: V, q: Cut) => cachedBake(bakes, `head${v
     g.strokeStyle = col; g.lineWidth = w;
     g.beginPath(); g.moveTo(x - 8 + u * dx, y + u + 1.5); g.lineTo(x + 8 + u * dx, y + u - 1.5); g.stroke();
   }
+}
+/** the head: as painted, its rope ended */
+const head = (img: HTMLImageElement, v: V, q: Cut) => cachedBake(bakes, `head${v}:${q}`, () => canvas(STILT.wide, HEAD, q, (g) => {
+  g.drawImage(img, STILT.at[v], STILT.top, STILT.wide, HEAD, 0, 0, STILT.wide, HEAD);
+  const y = STILT.rope - STILT.top;
+  g.clearRect(STILT.shaft[1] + 2, y, STILT.wide, HEAD - y);
+  tip(g, v ? 99 : 101.5, y, 0.22);
   inHour(g);
 }));
 const SW = STILT.shaft[1] - STILT.shaft[0];
@@ -136,4 +138,45 @@ export function drawStilt(ctx: CanvasRenderingContext2D, img: HTMLImageElement, 
     if (c) ctx.drawImage(c, -100 * k, dry - p.top - 12 * k, 200 * k, 48 * k);
   }
   ctx.restore();
+}
+
+/** THE OLD ROPE by itself, as long as a level wants it: the strand that hangs from the head, set upright and run on. Its twist is back where it began after `n` rows, so no joint shows.
+ *  `at`: its middle at `row`, px from the post's left edge, and how far it leans a row; `w` how thick it is painted */
+export const OLD_ROPE = { row: 667, n: 41, at: 93.3, lean: 0.2142, w: 17, wide: 24, times: 8, /** its end, under the cut */ tip: 18 } as const;
+const strand = (img: HTMLImageElement, q: Cut) => cachedBake(bakes, `rope:${q}`, () => canvas(OLD_ROPE.wide, OLD_ROPE.n * OLD_ROPE.times, q, (g) => {
+  const R = OLD_ROPE;
+  for (let y = 0; y < R.n * R.times; y++) g.drawImage(img, STILT.at[0] + R.at + R.lean * (y % R.n) - R.wide / 2, R.row + (y % R.n), R.wide, 1, 0, y, R.wide, 1);
+  inHour(g);
+}));
+const ropeEnd = (q: Cut) => cachedBake(bakes, `tip:${q}`, () => canvas(40, 34, q, (g) => { tip(g, 20, 12, 0); inHour(g); }));
+/** from `top` straight down to `b`, `w` thick; `loose`: it ends there, bound and frayed, else something holds it. Laid from its foot up, so its twist stands still as the picture moves */
+export function drawOldRope(ctx: CanvasRenderingContext2D, img: HTMLImageElement, x: number, top: number, b: number, w: number, loose: boolean): void {
+  if (bakedIn !== skyHourKey()) { bakedIn = skyHourKey(); bakes.clear(); }
+  const R = OLD_ROPE, k = w / R.w, q = stiltCut(k), s = strand(img, q), long = R.n * R.times, foot = loose ? b - R.tip * k : b;
+  if (!s) return;
+  for (let y = foot; y > top + 0.01; y -= long * k) {
+    const h = Math.min(long * k, y - top), n = h / k;
+    ctx.drawImage(s, 0, (long - n) * q, R.wide * q, n * q, x - (R.wide / 2) * k, y - h, R.wide * k, h);
+  }
+  const e = loose ? ropeEnd(q) : null;
+  if (e) ctx.drawImage(e, x - 20 * k, foot - 12 * k, 40 * k, 34 * k);
+}
+/** the same rope along a line that bends (a broken one, swinging): straight lengths, each turned its way, the twist running on through them, its end bound and frayed */
+export function drawOldRopeAlong(ctx: CanvasRenderingContext2D, img: HTMLImageElement, line: ReadonlyArray<readonly [number, number]>, w: number): void {
+  if (bakedIn !== skyHourKey()) { bakedIn = skyHourKey(); bakes.clear(); }
+  const R = OLD_ROPE, k = w / R.w, q = stiltCut(k), s = strand(img, q), e = ropeEnd(q);
+  if (!s || !e) return;
+  let at = 0;
+  for (let i = 1; i < line.length; i++) {
+    const [x, y] = line[i - 1], [x1, y1] = line[i], long = Math.hypot(x1 - x, y1 - y), n = long / k;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(Math.atan2(y1 - y, x1 - x) - Math.PI / 2);
+    // (a hair over the next one: no gap opens on the outside of a bend)
+    const over = i < line.length - 1 ? 1.5 : 0;
+    ctx.drawImage(s, 0, at * q, R.wide * q, (n + over / k) * q, (-R.wide / 2) * k, 0, R.wide * k, long + over);
+    if (i === line.length - 1) ctx.drawImage(e, -20 * k, long - 12 * k, 40 * k, 34 * k);
+    ctx.restore();
+    at = (at + n) % (R.n * (R.times - 4));
+  }
 }

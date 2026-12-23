@@ -1,5 +1,6 @@
 /** Where the Trophy Room keeps its record: one small JSON entry in the browser's storage (and in save files). */
 import { emptyCounters, emptyStore, type BadgeCounters, type BadgeStore } from './badges.ts';
+import { loadPlayRecords } from './playRecords.ts';
 
 export const BADGE_KEY = 'sloth_badges';
 export const COSMETIC_KEY = 'sloth_cosmetic';
@@ -30,9 +31,17 @@ export function parseBadgeStore(raw: string | null): BadgeStore {
   }
 }
 
+/** A SAVE FROM BEFORE EVERY FALL WAS COUNTED (ENG-W6BASKET): what it has, and the hearts its stages' records hold (each stage's first clear, the only hearts
+ *  ever written down). Once: `fallsWhole` is saved with it, and whatever is played from now on is counted as it happens */
+export function oldHearts(s: BadgeStore, records: Record<string, { first?: { hl: number } }>): BadgeStore {
+  if (s.counters.fallsWhole) return s;
+  const hearts = Object.values(records).reduce((n, r) => n + (r.first?.hl ?? 0), 0);
+  return { ...s, counters: { ...s.counters, falls: s.counters.falls + hearts, fallsWhole: 1 } };
+}
+
 export function loadBadgeStore(): BadgeStore {
   try {
-    return parseBadgeStore(localStorage.getItem(BADGE_KEY));
+    return oldHearts(parseBadgeStore(localStorage.getItem(BADGE_KEY)), loadPlayRecords());
   } catch {
     return emptyStore();
   }
