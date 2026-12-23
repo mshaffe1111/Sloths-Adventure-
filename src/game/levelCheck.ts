@@ -1747,7 +1747,7 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
       const wall = plats.filter((p) => p.type === 'solid' && Math.abs(p.x + p.width - z.x0) < 4 || Math.abs(p.x - z.x1) < 4).length;
       if (wall < 2) errors.push(`${at}: no bank at one end of the mudflat`);
     }
-    if (z.kind === 'dark') {
+    if (z.kind === 'dark' && !z.night) { // (`night`: ENG-W6LIGHTS)
       // every gap in the dark must have fireflies close enough to light it; or, inside a bead room (3-8), the room's bead, lying where
       // it can lie (landed on a ledge where beadCheck lands it, or set down on the room's ground), lights the gap's middle (ENG-38C)
       const solids = plats.filter((p) => p.type === 'solid' && p.x < z.x1 && p.x + p.width > z.x0).sort((a, b) => a.x - b.x);
