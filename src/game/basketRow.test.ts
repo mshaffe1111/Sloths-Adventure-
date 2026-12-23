@@ -194,7 +194,7 @@ test('THE LIGHT THAT SHINES ONE WAY: caught in it, out of a basket; never behind
       }
       // (the ears are up for a good moment before every going over)
       const sw = { reach: T.reach, hold: T.hold }; let up = 0, least = 9; for (let c = 0; c < 20; c += 1 / 30) { const n = lightAt(sw, 0, c, s === 'easy'); if (n.ears >= 0) up += 1 / 30; else if (!n.lit && up) { least = Math.min(least, up); up = 0; } }
-      assert.ok(least > (s === 'easy' ? 0.95 : 0.65), `${s}: ears ${least.toFixed(2)} s`);
+      assert.ok(least < 3 && least > (s === 'easy' ? 0.95 : 0.65), `${s}: ears ${least.toFixed(2)} s`);
     });
   }
 });
@@ -232,8 +232,8 @@ test('THE RAFT THAT DRIFTS: it goes once he is in its basket and still, never be
         while (f.x < T.x1 - 141 && t < 9) { r.frame(); t += 1 / 30; if (n.phase === 'look' && was !== 'look') { looks++; const o = T.otters[n.who]; assert.ok((r.p.x - o) * n.side > 0 || Math.abs(r.p.x - o) < 40, `${s}: he looks away from him: otter ${o}, him ${Math.round(r.p.x)}, side ${n.side}`); } was = n.phase; assert.ok(Math.abs(r.p.x - f.x - 70) < 3, 'he stands where he stood'); }
         assert.ok(t > 4 && t < 6.7 && looks >= 1 && r.p.hp === hp0 && !!k.worn, `${s}: ${t.toFixed(1)} s, ${looks} looks`);
         till(r, () => r.p.x > T.x1 + 40, { right: true }); assert.ok(r.p.grounded && k.worn, 'off it and onto the bank, in the basket'); run(r, 2); assert.equal(f.x, T.x1 - 140, 'it stays there, against the bank to the hair'); }
-      // (off it from any fraction of a pixel, his thumb held: nothing holds him)
-      for (let i = 0; i < 24; i++) { const { r, k, n, f } = fresh(); f.x = T.x1 - 140 - (i % 3) * 0.7; n.raft!.v = 0; r.p.x = f.x + 60 + i / 24; k.worn!.x = r.p.x; const was = f.x; r.frame(); let t = 0; while (r.p.x < T.x1 + 60 && t < 8) { f.x = was; r.frame(n.phase === 'free' ? { right: true } : {}); t += 1 / 30; } assert.ok(r.p.x >= T.x1 + 60 && k.worn, `${s}: held at ${r.p.x.toFixed(2)}, the raft ${(T.x1 - 140 - was).toFixed(1)} px short`); }
+      // (a crack of a pixel at the bank: off it from any fraction of a pixel, his thumb held, and nothing holds him)
+      for (let i = 0; i < 40; i++) { const { r, k, f } = fresh(), bank = r.platforms.find((p) => p.type === 'solid' && Math.abs(p.x - T.x1) < 1 && p.y === T.floor)!; bank.x += 1.4; f.x = T.x1 - 140; r.p.x = f.x + 60 + i / 9; k.worn!.x = r.p.x; let t = 0; while (r.p.x < T.x1 + 40 && t < 2.2) { k.rows[2].clock = 0; r.frame({ right: true }); t += 1 / 30; } assert.ok(r.p.x >= T.x1 + 40 && k.worn, `${s} ${i}: held at ${r.p.x.toFixed(2)}`); }
       // (moving in a look: caught, and back in the basket on it at the near bank, and it goes again)
       { const { r, k, n, f } = fresh(); till(r, () => n.phase === 'look'); let d = 1; till(r, () => { d = -d; return !!k.caught; }, { right: true }, 1.2); till(r, () => !k.caught); run(r, 0.1);
         assert.ok(k.worn === n.raft!.basket && f.x < T.x0 + 12 && Math.abs(r.p.x - f.x - 70) < 4 && r.p.hp === hp0 - (s === 'easy' ? 0 : 1), `${s}: him at ${Math.round(r.p.x)}, the raft at ${Math.round(f.x)}`);
@@ -293,6 +293,11 @@ test("SOMEBODY'S LUNCH: his look sat out he comes over, hides it, looks round, a
   setDifficulty('normal');
   const bad = (gift: number, say: RegExp) => { const L = tricksToyLayout('normal'); L.beats[4].lunch![0].gift = gift; assert.throws(() => layDirect(threadFixtureLevel(TRICKS_TOY), L, 'normal'), say); }; bad(5, /otter 5 hides his lunch, and there are 2/);
   const L = tricksToyLayout('normal'); L.beats[2].lunch![0].gift = 0; assert.doesNotThrow(() => layDirect(threadFixtureLevel(TRICKS_TOY), tricksToyLayout('normal'), 'normal')); assert.throws(() => layDirect(threadFixtureLevel(TRICKS_TOY), L, 'normal'), /stands on a post: he cannot come over/);
+});
+
+test('floorUnder: two floors with a crack between them are one; a gap, or a step, is not', () => {
+  const f = (x: number, y: number, width: number) => ({ id: x, x, y, width, height: 40, type: 'solid' }) as unknown as Platform, all = [f(0, 100, 140), f(141.5, 100, 200), f(360, 100, 90), f(450.8, 130, 90)];
+  assert.equal(floorUnder(all, 140.7, 100, 130)?.y, 100); assert.equal(floorUnder(all, 350, 100, 130), undefined, 'a gap'); assert.equal(floorUnder(all, 450.4, 100, 130), undefined, 'a step down');
 });
 
 test('the sleepy one cannot catch him the first time, whatever he does; after that he can', () => {
