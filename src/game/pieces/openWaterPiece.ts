@@ -75,6 +75,11 @@ export class OpenWaterPiece implements StagePiece {
     this.roots = this.rows.map((r) => (r.roots ?? []).map((q, k) => rootLook(q.x0, q.x1, r.y - q.up, k)));
     if (this.rows.some((r) => r.roots?.length || r.dress?.length)) stiltArtReady();
     this.mudAt = this.rows.map(() => NaN);
+    this.gaps = this.rows.flatMap((r) => {
+      if (r.kind !== 'gray') return [];
+      const tops = [...(r.roots ?? [])].sort((a, b) => a.x0 - b.x0), xs = [r.x0, ...tops.flatMap((q) => [q.x0, q.x1]), r.x1];
+      return Array.from({ length: xs.length / 2 }, (_, k) => ({ x0: xs[2 * k], x1: xs[2 * k + 1], y: r.y })).filter((g) => g.x1 - g.x0 <= 240);
+    });
     this.school();
     swimAtlasReady();
     warmOpenWater(this.rows.some((r) => r.kind === 'gray' || r.mud));
@@ -181,10 +186,32 @@ export class OpenWaterPiece implements StagePiece {
   asFloors(stage: GeneratedStage): Platform[] {
     return (this.floors ??= swimView(stage).platforms);
   }
-  /** Dot's card keeps off him, the water ahead of him and what lies in it: over it, or at the top of the view */
+  /** Dot's card keeps off him, the water ahead of him and what lies in it: over it, or at the top of the view; and, on his feet by gray water, off
+   *  them and the gap he has to read next (a card lay over both as he was put back, 6-61, ENG-W6A) */
   guideWants(out: Array<{ x0: number; y0: number; x1: number; y1: number }>) {
     if (this.want) out.push(this.want);
+    if (!this.dry) return;
+    let by = false;
+    for (const g of this.gaps) {
+      if (this.px < g.x0 - 260 || this.px > g.x1 + 120 || Math.abs(this.py - g.y) > 160) continue;
+      out.push({ x0: g.x0 - 14, x1: g.x1 + 14, y0: g.y - 50, y1: g.y + 40 });
+      by = true;
+    }
+    if (by) out.push({ x0: this.px - 34, x1: this.px + 34, y0: this.py - 40, y1: this.py + 12 });
   }
+  /** out of the light: the rings round him are a warning like any other */
+  guideDangers(out: Array<{ x0: number; y0: number; x1: number; y1: number }>) {
+    if (this.darkT > 0) out.push({ x0: this.px - 80, x1: this.px + 80, y0: this.py - 130, y1: this.py + 30 });
+  }
+  private dry = false;
+  private px = 0;
+  private py = 0;
+  /** the strips of gray a hop crosses, each between two dry tops */
+  private readonly gaps: Array<{ x0: number; x1: number; y: number }>;
+  /** the root over x shivers this step (PieceHost.waterShiver) */
+  shiver(x: number, k: number) { this.shakeX = x; this.shakeK = k; }
+  private shakeX = NaN;
+  private shakeK = 0;
   private want: { x0: number; y0: number; x1: number; y1: number } | null = null;
   /** where the open air ends at x: the water's top, or the ground's (what floats in the air stays over it, scenery.ts setWeatherFloor) */
   airTop(x: number): number {
@@ -221,6 +248,9 @@ export class OpenWaterPiece implements StagePiece {
 
   step(dt: number, host: PieceHost) {
     this.stepLights(dt, host);
+    this.px = host.player.x; this.py = host.player.y; this.dry = host.player.grounded;
+    // (asked again each step while it lasts: pieces/ringsPiece.ts steps after this one)
+    this.shakeX = NaN;
     const p = host.player, t = host.t, w = this.pool(p.x, !!p.swim);
     const open = p.swim?.open;
     this.want = open || p.leapt !== undefined ? { x0: p.x - 150, y0: (w?.surfaceY ?? p.y) - 60, x1: p.x + 150 + p.facing * 330 * (p.facing > 0 ? 1 : 0), y1: (w?.surfaceY ?? p.y) + 700 } : null;
@@ -395,7 +425,15 @@ export class OpenWaterPiece implements StagePiece {
         if (r.kind === 'clear') drawClearBed(ctx, r, this.beds[i], t, v);
         else if (this.swims[i]) this.drawPatches(ctx, i, v, t);
         if (r.dress) drawStiltDecor(ctx, r.dress, v);
-        if (this.roots[i].length) drawStiltLedges(ctx, this.roots[i], v);
+        const shy = Number.isNaN(this.shakeX) ? -1 : this.roots[i].findIndex((q) => this.shakeX >= q.x && this.shakeX <= q.x + q.w);
+        if (shy < 0) { if (this.roots[i].length) drawStiltLedges(ctx, this.roots[i], v); }
+        else this.roots[i].forEach((q, k) => {
+          // (a root with something under it: a quick shiver, side to side and a hair up)
+          const d = k === shy ? this.shakeK : 0;
+          if (d) { ctx.save(); ctx.translate(Math.sin(t * 61) * 2.6 * d, -Math.abs(Math.sin(t * 47)) * 1.6 * d); }
+          drawStiltLedges(ctx, [q], v);
+          if (d) ctx.restore();
+        });
         for (const f of this.fish) {
           if (f.row !== i || f.x < v.x0 - 30 || f.x > v.x1 + 30) continue;
           stamp(ctx, 'fish', f.kind * 2 + (Math.floor(t * (f.join ? 11 : 5) + f.ph) & 1), f.x, f.y, 1, f.dir, f.rot);

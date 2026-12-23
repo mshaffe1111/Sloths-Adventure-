@@ -80,6 +80,7 @@ export class RingsPiece implements StagePiece {
     if (since >= 0 && since < q.t.rings && host.waterHushed?.(q.x)) q.held = true;
     if (q.held) since = -1;
     const was = q.phase, s = ringsAt(since, q.t, highOf(q.row));
+    if (q.row.at === 'him' && (s.phase === 'rings' || s.phase === 'rise')) host.waterShiver?.(q.x, s.phase === 'rise' ? 1 : 0.35 + 0.65 * s.u); // (it comes up THROUGH that root)
     q.since = since; q.phase = s.phase; q.u = s.u; q.top = s.top;
     if (was === s.phase || Math.abs(q.x - host.player.x) > 420) return;
     if (s.phase === 'rings') sound.playSplash(2);
@@ -104,7 +105,7 @@ export class RingsPiece implements StagePiece {
     for (const q of this.now) { q.since = -1; q.phase = 'quiet'; q.u = 0; q.top = 0; q.held = false; q.raw = -1; }
   }
   /** Dot's card keeps off the rings near him and all the way up to where a thing will hang, before it comes: a card is slower to move than a spear */
-  guideWants(out: Array<{ x0: number; y0: number; x1: number; y1: number }>) {
+  guideDangers(out: Array<{ x0: number; y0: number; x1: number; y1: number }>) {
     for (const q of this.now) {
       const x = q.since >= 0 ? q.x : q.row.at === 'him' && this.px > q.row.x0! && this.px < q.row.x1! ? this.px : NaN;
       if (Math.abs(x - this.px) < SEE) out.push({ x0: x - 44, y0: (q.y || this.py) - highOf(q.row) - 10, x1: x + 44, y1: (q.y || this.py) + 20 });

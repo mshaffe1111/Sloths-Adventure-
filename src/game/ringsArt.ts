@@ -2,15 +2,15 @@
  * ringsArt — RINGS, THEN UP drawn (ringsUp.ts, ENG-W6A). Every picture here is a NAMED STAND-IN (RINGS_FRAMES) for the painted frame of the same
  * name, baked once at its drawn size and stamped: no gradient, filter, clip or path made in a frame (PERFORMANCE-RULES §2). The otter is cut from
  * Matt's own runner sheet (reference/prop-sheets/w6/runners.jpg: rising, startled, diving), a light rim round it so it shows on the dark trees.
- * The warning reads by SHAPE and MOTION first: rings that open outward again and again, drops hopping off their middle, and at the end the water
- * itself standing up in a hump. Dark line and light line side by side, so it shows on any water, and with no colour at all.
+ * The warning reads by SHAPE and MOTION first, from its first moment: three rings that open to the whole width of the gap, one after another, drops
+ * hopping off their middle, and the water itself standing up in a hump, higher and higher. Dark line and light line side by side, so it shows on any water, and with no colour at all.
  */
 import { trackAtlas } from './atlasLoader.ts';
 import { RISERS, type Riser, type RingsPhase } from './ringsUp.ts';
 
 /** the stand-ins by the painted frame's name: size in game px (Pokey stands 89), how many pictures, what it is */
 export const RINGS_FRAMES = {
-  warnRing: { w: 132, h: 40, n: 1, what: 'one warning ring lying on gray water: a light line with a dark one outside it, thicker toward us' },
+  warnRing: { w: 136, h: 46, n: 6, what: 'one warning ring lying on gray water, at six sizes as it opens (its line as thick at each): bright, a dark line outside it, 5 px thick toward us' },
   hump: { w: 96, h: 26, n: 1, what: 'the water standing up in a hump just before something comes: gray, a light rim along its top' },
   crown: { w: 96, h: 44, n: 1, what: 'the splash thrown round it as it breaks the water, and as it falls back in' },
   hop: { w: 9, h: 13, n: 1, what: 'one drop hopping off the middle of the rings' },
@@ -48,7 +48,7 @@ function pic(name: RingsFrame, i = 0): HTMLCanvasElement | null {
 }
 /** bake what a stage's rows need as it starts, never in play */
 export function warmRings(ups: Iterable<Riser>): void {
-  for (const n of ['warnRing', 'hump', 'crown', 'hop'] as const) pic(n);
+  for (const n of ['warnRing', 'hump', 'crown', 'hop'] as const) for (let i = 0; i < RINGS_FRAMES[n].n; i++) pic(n, i);
   for (const u of new Set(ups)) { if (u === 'otter') otter(); for (let i = 0; i < RINGS_FRAMES[u].n; i++) pic(u, i); }
 }
 export function paintRings(name: RingsFrame, i: number, g: CanvasRenderingContext2D): void {
@@ -58,13 +58,14 @@ export function paintRings(name: RingsFrame, i: number, g: CanvasRenderingContex
 const INK = '#232b2e', PALE = '#f3f8f6';
 type G = CanvasRenderingContext2D;
 const PAINT: Record<RingsFrame, (g: G, w: number, h: number, i: number) => void> = {
-  warnRing(g, w, h) {
-    // (its near side thicker: a ring lying flat, seen from a little over it)
-    const line = (rx: number, ry: number, col: string, lw: number) => { g.strokeStyle = col; g.lineWidth = lw; g.beginPath(); g.ellipse(w / 2, h / 2, rx, ry, 0, 0, 7); g.stroke(); };
-    line(w / 2 - 5, h / 2 - 5, 'rgba(35, 43, 46, 0.92)', 9);
-    line(w / 2 - 5.5, h / 2 - 5.5, PALE, 4.6);
-    g.strokeStyle = PALE; g.lineWidth = 6; g.lineCap = 'round';
-    g.beginPath(); g.ellipse(w / 2, h / 2, w / 2 - 5.5, h / 2 - 5.5, 0, 0.35, Math.PI - 0.35); g.stroke();
+  warnRing(g, w, h, i) {
+    // (its near side thicker: a ring lying flat, seen from a little over it. The same line at every size: a small one is no thinner)
+    const rx = (RING_W[i] / 2), ry = Math.max(5, rx * 0.27);
+    const line = (col: string, lw: number, a0 = 0, a1 = 7) => { g.strokeStyle = col; g.lineWidth = lw; g.lineCap = 'round'; g.beginPath(); g.ellipse(w / 2, h / 2, rx - 3, ry, 0, a0, a1); g.stroke(); };
+    line('rgba(28, 36, 40, 0.92)', 7);
+    line('rgba(28, 36, 40, 0.92)', 9, 0.3, Math.PI - 0.3);
+    line('#ffffff', 3.4);
+    line('#ffffff', 5, 0.3, Math.PI - 0.3);
   },
   hump(g, w, h) {
     const top = () => { g.beginPath(); g.moveTo(0, h); g.bezierCurveTo(w * 0.22, h, w * 0.26, 3, w / 2, 3); g.bezierCurveTo(w * 0.74, 3, w * 0.78, h, w, h); };
@@ -153,25 +154,36 @@ const put = (ctx: G, name: RingsFrame, x: number, y: number, sx: number, sy = sx
   ctx.globalAlpha = was;
 };
 
-/** how many rings are out at once, and how long each takes to open (a share of the whole warning) */
-const WAVES = 4, OPEN = 0.42;
-/** the warning at x on water whose top is at y, `u` through it (0..1), `t` s in, its rings never wider than `room` px a side */
+/** the ring's own width at each of its sizes (px) */
+const RING_W = [22, 44, 66, 88, 110, 130] as const;
+/** one ring, `half` px a side, its middle on the water's top at y: the picture of its size, pulled the little way to fit */
+function putRing(ctx: G, x: number, y: number, half: number, a: number, flat = 1): void {
+  let i = 0;
+  while (i < RING_W.length - 1 && RING_W[i + 1] / 2 <= half + 4) i++;
+  const c = pic('warnRing', i), f = RINGS_FRAMES.warnRing;
+  if (!c || a <= 0) return;
+  const s = half / (RING_W[i] / 2), was = ctx.globalAlpha;
+  ctx.globalAlpha = was * a;
+  ctx.drawImage(c, x - (f.w * s) / 2, y + 2 - (f.h * flat) / 2, f.w * s, f.h * flat);
+  ctx.globalAlpha = was;
+}
+/** three rings go out, one after another, each opening to the whole width of the gap, over this share of the warning; the first at once */
+const WAVES = 3, OPEN = 0.5;
+/** the warning at x on water whose top is at y, `u` through it (0..1), `t` s in, its rings opening to `room` px a side */
 export function drawWarning(ctx: G, x: number, y: number, u: number, t: number, room: number): void {
-  const R = Math.min(1, room / (RINGS_FRAMES.warnRing.w / 2));
-  // each ring opens from the middle and thins; they come quicker as it nears
-  for (let k = 0; k < WAVES + 2; k++) {
-    const born = 1 - Math.pow(1 - k / (WAVES + 2), 1.25), v = (u - born * (1 - OPEN * 0.55)) / OPEN;
-    if (v <= 0 || v >= 1) continue;
-    const s = R * (0.2 + 0.8 * Math.sqrt(v));
-    put(ctx, 'warnRing', x, y + 2 + (RINGS_FRAMES.warnRing.h * s) / 2, s, s, Math.min(1, (1 - v) * 2.2));
+  const R = Math.min(room, RINGS_FRAMES.warnRing.w / 2 - 1), narrow = Math.min(1, R / 62);
+  // the water's top bulges from the first moment, more and more, and never quite still
+  put(ctx, 'hump', x, y + 3, Math.max(0.55, narrow * 1.2), 0.34 + 0.86 * Math.pow(u, 1.4) + 0.05 * Math.sin(t * 19));
+  for (let k = 0; k < WAVES; k++) {
+    const v = (u - (k / WAVES) * (1 - OPEN * 0.55)) / OPEN;
+    if (v < 0 || v >= 1) continue;
+    putRing(ctx, x, y, R * (0.3 + 0.7 * Math.sqrt(v)), v < 0.72 ? 1 : (1 - v) / 0.28);
   }
   // drops hop off the middle, higher and higher
   for (let k = 0; k < 3; k++) {
-    const v = (t * 2.6 + k * 0.37) % 1, up = (8 + 22 * u) * 4 * v * (1 - v);
-    put(ctx, 'hop', x + (k - 1) * 11 * R, y - up, 1, 1, u > 0.12 ? 1 : 0);
+    const v = (t * 2.6 + k * 0.37) % 1, up = (12 + 20 * u) * 4 * v * (1 - v);
+    put(ctx, 'hop', x + (k - 1) * 12 * narrow, y - 4 - 14 * u - up, 1.15);
   }
-  // and at the end the water stands up
-  if (u > 0.55) { const q = (u - 0.55) / 0.45; put(ctx, 'hump', x, y + 2, Math.min(1, R * 1.25), 0.25 + 0.95 * q); }
 }
 
 /** the frame of a picture for what it is doing */
@@ -191,6 +203,5 @@ export function drawRiser(ctx: G, up: Riser, x: number, y: number, top: number, 
 }
 /** one plain ring opening where it went under, `u` through (0..1) */
 export function drawAfter(ctx: G, x: number, y: number, u: number, room: number): void {
-  const s = Math.min(1, room / (RINGS_FRAMES.warnRing.w / 2)) * (0.45 + 0.6 * u);
-  put(ctx, 'warnRing', x, y + 2 + (RINGS_FRAMES.warnRing.h * s) / 2, s, s * 0.8, 0.6 * (1 - u));
+  putRing(ctx, x, y, Math.min(room, RINGS_FRAMES.warnRing.w / 2 - 1) * (0.5 + 0.5 * u), 0.7 * (1 - u), 0.8);
 }

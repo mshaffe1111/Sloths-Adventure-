@@ -125,6 +125,11 @@ export function piecesGuideWants(pieces: readonly StagePiece[], out: Array<{ x0:
   for (const p of pieces) p.guideWants?.(out);
 }
 
+/** what the pieces have live now that may cost him (StagePiece.guideDangers), pushed onto `out` for the guide's view */
+export function piecesGuideDangers(pieces: readonly StagePiece[], out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void {
+  for (const p of pieces) p.guideDangers?.(out);
+}
+
 export function piecesLight(pieces: readonly StagePiece[], host: PieceHost, out: DotLight): void {
   out.on = false;
   out.lamp = false;
