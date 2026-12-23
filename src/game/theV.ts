@@ -37,7 +37,7 @@ export const V = {
   prodRings: 0.6, prodHigh: 30, prods: 2,
   /** the fruit he gives back: up, held out, down again (s), its point this high over the ground Pokey stands on (px: his ear), and how near he must stand (px).
    *  `ahead`: once Pokey is this near the place (px) he leaves whatever he is at and goes to wait there: come too late, he gave it to nobody (DIRECT-62) */
-  give: { up: 1, hold: 1.6, down: 1.5, ear: 66, near: 60, ahead: 900 },
+  give: { up: 1, hold: 1.6, down: 1.5, ear: 66, near: 60, farthest: 200, ahead: 900 },
   /** walking along with him for this long (s), then both of them stopped this long: he noticed; and then he leaves him this long before the first poke */
   along: 0.4, both: 0.3, after: 1.8,
   /** the first poke of all waits for that this long (s), for one who only stands there */
@@ -70,12 +70,14 @@ export interface VRow {
   /** somebody else he prods, once Pokey is past `from`: twice (or `times`), and he gives up and goes. A piece that moves says where (TheVPiece.prodAt) */
   prods?: { name: string; x: number; from: number; times?: number };
   /** once, on dry ground by the water's edge at x (its top at `floor`): the spear rises slowly beside Pokey's ear with a fruit on it, waits, and sinks. It
-   *  never hurts. Then he is gone */
-  gives?: { x: number; floor: number; ahead?: number };
+   *  never hurts. Then he is gone. `near`: how far on to the land from x Pokey may stand for it (px, unset 60): he who leaps on to the bank lands further in */
+  gives?: { x: number; floor: number; ahead?: number; near?: number };
 }
 /** the moments a line may wait on (direct/lay.ts Say.on) */
 /** Dot's help when his spear has had Pokey a few times as he hung there: it is an inch short of one who hangs still (elsewhere: RINGS_HELP) */
 export const V_HELP = "Hang still. He's an inch short.";
+/** does Pokey stand, at x, where he may be given it: by the place, or up to `near` further on to the land */
+export const givenAt = (r: VRow, x: number): boolean => { const g = r.gives!, in1 = (x - g.x) * (g.x >= r.x1 ? 1 : -1); return in1 > -V.give.near && in1 < (g.near ?? V.give.near); };
 export const V_MOMENTS = { seen: 'v:seen', dry: 'v:dry', mud: 'v:mud', eats: 'v:eats', burp: 'v:burp', short: 'v:short', lit: 'v:lit', gone: 'v:gone', stops: 'v:stops', gives: 'v:gives' } as const;
 
 /** a poke's times on this setting (ringsUp.ts ringsAt reads them); `every` is not used: he pokes when he is ready */
@@ -156,6 +158,7 @@ export function vFaults(rows: readonly VRow[], water: readonly OpenWaterRow[], p
       const g = r.gives, off = Math.max(r.x0 - g.x, g.x - r.x1), at = `${name}: he gives the fruit back at x ${g.x}`;
       if (!(off >= 0 && off <= V.give.near)) bad.push(`${at}, not on the bank within ${V.give.near} px of his stretch`);
       if (!platforms.some((p) => p.type === 'solid' && Math.abs(p.y - g.floor) < 1 && g.x >= p.x && g.x <= p.x + p.width)) bad.push(`${at}, where no ground lies at y ${g.floor}`);
+      if (g.near !== undefined && !(g.near >= V.give.near && g.near <= V.give.farthest)) bad.push(`${at}, to one who stands up to ${g.near} px from it: ${V.give.near} to ${V.give.farthest}`);
       if (w.y - g.floor + V.give.ear > RISERS.spear.tall - 10) bad.push(`${at}, ${w.y - g.floor} px over the water: over ${RISERS.spear.tall - 10 - V.give.ear}, longer than his spear`);
     }
     if (r.prods && !((r.prods.times ?? V.prods) >= 1 && r.prods.x >= r.x0 && r.prods.x <= r.x1)) bad.push(`${name}: he prods '${r.prods.name}' at x ${r.prods.x}, not in his stretch`);
