@@ -368,6 +368,8 @@ export interface Box {
   x1: number;
   y0: number;
   y1: number;
+  /** upright, the box's foot stands this far down the view (0..1): over a drop, the way he goes has the screen and not the drop */
+  foot?: number;
 }
 
 /** what to show of a landing at (x, y): the first of the ledge past it, and the space over it he comes down through. (Upright the
