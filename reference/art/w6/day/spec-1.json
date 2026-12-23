@@ -69,9 +69,9 @@
   },
   {
    "name": "noseface",
-   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, old temple colours, weathered stone with moss and hairline cracks, one great broad flat funny stone face as wide as a gate, built into a wall like one huge square block with rounded corners, seen exactly from the FRONT: two big closed eyelids, two short thick stone eyebrows, no mouth, and in the middle one ENORMOUS nose, narrow at the top and very wide at the bottom, its end sticking out like a broad flat level shelf with two round dark nostrils under it, gray stone, moss, cracks, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
-   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, human, man, woman, real religious figure, buddha, topknot, hair curls, long earlobes, crown, halo, moai, easter island, totem, mouth, teeth, body, neck, ears, angry, open eyes, pointed nose, side view",
-   "w": 1344,
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, old temple colours, weathered stone with moss and hairline cracks, one very BROAD low stone face, much wider than it is high, like a great squashed toad-shaped boulder set in a wall, seen exactly from the FRONT, sorry for itself and stuffed up with a bad cold: smooth dark brown-green river stone, two thick bushy tufts of green moss for eyebrows slanting sadly, two big puffy closed eyelids, a small unhappy crooked mouth, and in the middle low down one ENORMOUS swollen wide nose whose top is a broad FLAT level shelf, two round dark nostrils at its front, moss all over its head, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, human, man, woman, real religious figure, buddha, topknot, hair curls, long earlobes, crown, halo, moai, easter island, totem, tall face, long face, solemn, noble, gray blocks, cracks in a grid, teeth, body, neck, ears, angry, open eyes, pointed nose, side view, water, statue",
+   "w": 1408,
    "h": 1024,
    "seeds": [
     11,
@@ -478,8 +478,7 @@
    "h": 512,
    "seeds": [
     11,
-    23,
-    37
+    23
    ]
   },
   {
@@ -490,8 +489,7 @@
    "h": 1024,
    "seeds": [
     11,
-    23,
-    37
+    23
    ]
   },
   {
@@ -548,8 +546,7 @@
    "h": 1536,
    "seeds": [
     11,
-    23,
-    37
+    23
    ]
   },
   {
@@ -934,9 +931,27 @@
   {
    "name": "noseopen",
    "src": "file:out/pick-noseface.png",
-   "prompt": "The same great stone face as in the picture, exactly: the same stone, nose, brows, moss, outline, size and place, on the same flat plain background. Change only this: ONE eye is open now, the one at the right: big, round and warm amber, looking down at the end of its own nose; the other eye stays shut",
-   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, both eyes open, angry, mouth, blue light",
-   "w": 1344,
+   "prompt": "The same great stone face as in the picture, exactly: the same stone, nose, moss eyebrows, outline, size and place, on the same flat plain background. Change only this: it has just woken up, surprised: both eyes are wide OPEN, big, round and warm amber, both looking at the top of its own nose; the moss eyebrows are pulled up",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, closed eyes, angry, blue light, water",
+   "w": 1408,
+   "h": 1024,
+   "margin": 0,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "nosebreath",
+   "src": "file:out/pick-noseface.png",
+   "prompt": "The same great stone face as in the picture, exactly: the same stone, nose, moss eyebrows, outline, size and place, on the same flat plain background. Change only this: it is just about to SNEEZE and draws a long breath: both eyes narrowed to thin slits, the moss eyebrows pulled up high, both nostrils blown up very wide and round, the mouth a little open; the flat top of its nose stays exactly where it is",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, wide open eyes, angry, teeth, water, spray",
+   "w": 1408,
    "h": 1024,
    "margin": 0,
    "pad": [
@@ -952,9 +967,9 @@
   {
    "name": "nosesneeze",
    "src": "file:out/pick-noseface.png",
-   "prompt": "The same great stone face as in the picture, exactly: the same stone, nose, moss, outline, size and place, on the same flat plain background. Change only this: it is just about to SNEEZE: both eyes squeezed tight shut with little wrinkles round them, both eyebrows pulled high up, both nostrils blown up wide and round; the flat end of its nose stays exactly where it is",
-   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, open eyes, angry, mouth, water, spray",
-   "w": 1344,
+   "prompt": "The same great stone face as in the picture, exactly: the same stone, nose, moss eyebrows, outline, size and place, on the same flat plain background. Change only this: it SNEEZES: both eyes squeezed tight shut with wrinkles round them, the moss eyebrows pressed down, the nostrils wide, the mouth pulled crooked; no water and no spray, only the face",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, open eyes, angry, teeth, water, spray, drops",
+   "w": 1408,
    "h": 1024,
    "margin": 0,
    "pad": [
