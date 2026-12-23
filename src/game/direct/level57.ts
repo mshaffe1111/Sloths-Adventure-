@@ -79,7 +79,7 @@ export const WAYS: readonly WaysRow[] = [
   // 3 one hop up, then choose: the net beside it, or a bough that crumbles
   { rise: 340, from: 96, posts: [[230]], nets: [[0, 96, 85]], boughs: [[80, 205, 85], [255, 350, 170, 'c'], [125, 235, 255]] },
   // 4 a vine to a perch; from it a net, or two boughs that crumble
-  { rise: 400, from: 50, posts: [[222, undefined, -12, -56]], vines: [[130, 0, 230]], easyNets: [[84, 180, 0, 200]], nets: [[-46, 50, 200]], boughs: [[36, 200, 200], [240, 320, 265, 'c'], [375, 445, 330, 'c']] },
+  { rise: 400, from: 50, posts: [[222, undefined, -12, -56]], vines: [[102, 0, 230]], easyNets: [[84, 180, 0, 200]], nets: [[-46, 50, 200]], boughs: [[36, 200, 200], [240, 320, 265, 'c'], [375, 445, 330, 'c']] },
   // 5 a hop to a perch and the vine from it, or a net round the outside from the ground
   { rise: 430, from: 0, posts: [[66, 58]], nets: [[-110, 0, 0]], vines: [[150, 90, 430]], easyNets: [[108, 204, 90]], boughs: [[20, 126, 90]] },
   // 6 THE POT THEY LEFT: its steam lifts his open leaf up through the gap; or the vine past it
@@ -90,7 +90,7 @@ export const WAYS: readonly WaysRow[] = [
   { rise: 500, from: 0, posts: [[215], [-107, 455]], boughs: [[110, 200, 85, 'c'], [230, 310, 170, 'c'], [110, 200, 255, 'c'], [230, 310, 340, 'c'], [110, 200, 420, 'c'], [-215, -115, 85], [-100, -10, 170], [-215, -115, 255], [-100, -10, 340], [-215, -115, 422]] },
   // 9 THE SECOND POT, out of the camp: it breathes; or a stair that crumbles, with higher leaps beside it (this high: no jump off the camp's
   //   high boughs reaches its road)
-  { rise: 560, from: 265, posts: [[372, undefined, -82], [478, 462, -134]], boughs: [[280, 360, 85], [385, 465, 170, 'c'], [280, 360, 255, 'c'], [385, 465, 340, 'c'], [280, 360, 420, 'c'], [490, 570, 215], [490, 570, 345], [385, 465, 474]] },
+  { rise: 560, from: 265, posts: [[372, undefined, -225], [478, 462, -318]], boughs: [[280, 360, 85], [385, 465, 170, 'c'], [280, 360, 255, 'c'], [385, 465, 340, 'c'], [280, 360, 420, 'c'], [490, 570, 215], [490, 570, 345], [385, 465, 474]] },
   // 10 the same choice, narrower
   { rise: 390, from: 60, posts: [[152, undefined, 40]], vines: [[240, 60, 390]], boughs: [[60, 140, 140], [165, 212, 222, 'c'], [70, 150, 304]] },
   // 11 THE CRUX, up by the trunk: everything the tree has done, one after another, two perches to stand on. Small boughs that crumble; three
@@ -224,11 +224,11 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
     const live = (rows: readonly Seg[]): Seg[] => (easy ? rows.map(([a, b, h]) => [a, b, h] as const) : [...rows]);
     const own = wood(edges), hang = [...(w.nets ?? []), ...((easy && w.easyNets) || [])];
     const all: Wood[] = own.length ? own : (() => {
-      const main = grow(live(roads).filter((q) => !more.some((g) => g.walk?.[0][0] === q[0])), edges, false, low), top = grow(live(high.filter((q) => q[0] >= 0)), edges, true), posts: Wood[] = (w.posts ?? []).map(([u, to, low0 = foot0 === T.ground ? 4 : -12, lean = 0]) => { const z = to ?? w.rise - 26, at = (k: number) => low0 + (z - low0) * k; return { foot: true, root: [[u + lean, at(0), 40], [u - 9 + lean * 0.4, at(0.33), 34], [u + 7, at(0.68), 28], [u, at(1), to === undefined ? 21 : 9]] }; });
+      const main = grow(live(roads).filter((q) => !more.some((g) => g.walk?.[0][0] === q[0])), edges, false, low), top = grow(live(high.filter((q) => q[0] >= 0 && !more.some((g) => g.walk?.[0][0] === q[0]))), edges, true), posts: Wood[] = (w.posts ?? []).map(([u, to, low0 = foot0 === T.ground ? 4 : -12, lean = 0]) => { const z = to ?? w.rise - 26, at = (k: number) => low0 + (z - low0) * k; return { foot: true, root: [[u + lean, at(0), 40], [u - 9 + lean * 0.4, at(0.33), 34], [u + 7, at(0.68), 28], [u, at(1), to === undefined ? 21 : 9]] }; });
       const near = (q: Seg) => { const m = (q[0] + q[1]) / 2; return posts.reduce((p, n) => (Math.abs(n.root[0][0] - m) < Math.abs(p.root[0][0] - m) ? n : p)); };
       // (a small bough far from every upright grows out of the trunk itself)
       const lone = (q: Seg) => !posts.length || Math.abs(near(q).root[0][0] - (q[0] + q[1]) / 2) > 190, small = live(w.boughs ?? []), bare = small.filter(lone).map(([a, b, h, c]) => (c ? [a, b, h - w.rise, c] : [a, b, h - w.rise]) as Seg), face = grow(bare, edges, true);
-      return [...main, ...top, ...twigs(live(roads), main, edges), ...twigs(live(high), [...main, ...top], edges), ...posts, ...face, ...twigs(bare, face, edges), ...small.filter((q) => !lone(q)).flatMap((q) => steps([q], near(q))),
+      return [...main, ...top, ...twigs(live(roads), [...main, ...more], edges), ...twigs(live(high), [...main, ...top], edges), ...posts, ...face, ...twigs(bare, face, edges), ...small.filter((q) => !lone(q)).flatMap((q) => steps([q], near(q))),
         ...hang.map(([a, c, , to]) => (to === undefined ? { ...hangs(a, c), net: [a, c] as const } : { ...hangs(a, c, to, true), net: [a, c] as const }))];
     })();
     const limbs: Limb[] = [...all, ...more].map(finish).map((g) => ({
@@ -314,7 +314,7 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
       tugs: [{ kind: 'drawer', x: q.x(500), floor: q.y(0), side: q.on, id: 'chest' }],
       stumps: [{ x: q.x(1680), floor: q.y(-10), id: 'low' }],
       petals: [...q.pet([905], 100), ...q.hi([1000], 100), ...q.pet([1835], 90)],
-      lights: [{ kind: 'lamp', x: q.x(2012), floor: q.y(0) }], flags: q.flag(230, 1950),
+      lights: [{ kind: 'lamp', x: q.x(2030), floor: q.y(0) }], flags: q.flag(230, 1902),
     }));
 
   // 4 THE STAIR: hop by hop to the top of it, along the net over the break, and down
@@ -368,8 +368,9 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
   // 8 THE TURN AND THE CAMP: storey 3's picture; the ledge would have taken him over the camp. The net down behind the sleepers, or the vine
   //   up and over them, and down to the empty chair in the bowl of the bough. No petals here
   storey('8 the camp', 2600,
-    [[0, 240, -12], ...bend([240, -12], [340, 0]), [340, 910, 0], [910, 1020, -206], ...bend([1020, -206], [1110, -230]), [1110, 1690, -230], ...bend([1690, -230], [1760, -206]), [1760, 1880, -206], ...bend([1965, -190], [2370, 0]), [2370, 2600 + OUT_LEFT + 110, 0]],
-    [[907, 1150, 210], [254, 790, 300], [870, 1150, 310], [1115, 1210, 90]],
+    [[0, 240, -12], ...bend([240, -12], [340, 0]), [340, 910, 0], [910, 1020, -206], ...bend([1020, -206], [1110, -230]), [1110, 1690, -230], ...bend([1690, -230], [1760, -206]), [1760, 1880, -206], [1970, 2032, -186, 'c'], [2160, 2222, -94, 'c'], [2350, 2600 + OUT_LEFT + 110, 0]],
+    // (and out of the camp TWO DEAD BOUGHS, the second the high leap: land, and go. Under them a bough that holds, and steps up round by it)
+    [[907, 1150, 210], [254, 790, 300], [870, 1150, 310], [1115, 1210, 90], [1905, 2330, -300], [2360, 2422, -200], [2440, 2502, -100]],
     (q) => {
       marks.bell = { x: q.x(1380), y: q.y(-230) - 150 };
       return {
@@ -379,14 +380,20 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
         steam: [{ x: q.x(2500), floor: q.y(0), top: q.y(780), breath: { rest: easy ? 3 : 1.6 } }],
         // the trunk itself, hollow at its foot (it lays its own solid): everyone goes on through the arch where the empty chair stands
         backdrops: [{ kind: 'treeArch', x: q.x(1380), floor: q.y(-230) }],
-        lights: [{ kind: 'lamp', x: q.x(2445), floor: q.y(0) }],
+        lights: [{ kind: 'lamp', x: q.x(2466), floor: q.y(0) }],
         sleepers: [...([[978, -206], [1154, -230], [1640, -230], [1810, -206]] as const).map(([u, h]) => ({ x: q.x(u), floor: q.y(h), face: u < 1380 ? q.on : q.back })), { x: q.x(1380), floor: q.y(-230), face: q.back, note: 'w5_note' }],
-        petals: [...q.pet([2130])],
+        petals: [{ x: q.x(2096), floor: q.y(-94) - 60, n: 1 }],
         // (the note's page first; then he asks; she answers as he goes on)
         says: [q.say(1250, -230, 'Pokey', 'note', 'rude:note'), q.say(1530, -230, 'Dot', 'note2', 'rude:note')],
-        flags: q.flag(350, 2390),
+        flags: q.flag(350, 1862, 2404),
       };
-    }, undefined, [{ root: [[1250, 0, 52], [1190, 66, 38], [1096, 98, 26], [896, 85, 11]], net: [910, 1102, 70] }]);
+    }, undefined, [
+      // (the road's own limb goes out low, behind the bough under the leaps, so the dead boughs stand clear of it)
+      { root: [[1500, -370, 108], [1820, -372, 96], [2120, -318, 86], [2290, -150, 74]], walk: [[2350, 0, 62], [2600 + OUT_LEFT + 110, 0, 21]] },
+      // (that bough grows out of it, and the two steps round grow up off the bough)
+      { root: [[1836, -366, 44], [1872, -330, 48]], walk: [[1905, -300, 46], [2330, -300, 20]] },
+      { root: [[2284, -316, 30], [2330, -262, 26]], walk: [[2360, -200, 27], [2422, -200, 14]] }, { root: [[2388, -214, 22], [2418, -158, 24]], walk: [[2440, -100, 26], [2502, -100, 14]] },
+      { root: [[1250, 0, 52], [1190, 66, 38], [1096, 98, 26], [896, 85, 11]], net: [910, 1102, 70] }]);
 
   // 9 THE LEAVES: three of 5-4's singing leaves, the only way over the break. He watches, then goes; a miss lands on the bough hung right
   //   under them, and the small boughs of the way up bring him back (and a bough laid over the top of the camp's hollow trunk)
