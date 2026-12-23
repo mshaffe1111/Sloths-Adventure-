@@ -18,6 +18,8 @@ import { BELL_RANG } from '../lunchBell.ts';
 const SEES = 700, COMES = 0.6;
 /** a line laid on the moment it sticks is up and read in this long (s) */
 const SAID = 5.2;
+/** a light this near the picture is still told to the dark (px) */
+const VEIL_BY = 200;
 /** how far up the roof draws at noon (px) */
 const LIFT = 520;
 /** no vine further than this is one he goes to from here (px; the hand: over 540 nobody has it, tools/difficulty/leafHand.ts --sweep) */
@@ -200,16 +202,19 @@ export class RoofLeafPiece implements StagePiece {
   }
 
   /** the shafts cut the dark, and each vine keeps a little light of its own: the way on is always the lightest thing he sees. Never darker than `inside` */
-  veil(_host: PieceHost, out: VeilLight[]): number {
+  veil(host: PieceHost, out: VeilLight[]): number {
+    // (only the lights in the picture or near it: the dark lets six fireflies fly in each, seen or not; with every leaf of a long level open they were 288 pictures a frame)
+    const v = host.view, near = (x: number, r: number) => x + r > v.x - VEIL_BY && x - r < v.x + v.w + VEIL_BY;
     this.leaves.forEach((r, i) => {
-      const s = this.now[i], q = leafLight(r, s.k, this.at), v = this.vines[i], R = r.light.r * q.k;
-      out.push({ x: r.vine.x, y: v.bottomY - 70, r: 64, ry: 130, a: 0.6, still: true });
+      if (!near(Math.min(r.vine.x, r.light.x), 330) && !near(Math.max(r.vine.x, r.light.x), 330)) return;
+      const s = this.now[i], q = leafLight(r, s.k, this.at), R = r.light.r * q.k;
+      out.push({ x: r.vine.x, y: this.vines[i].bottomY - 70, r: 64, ry: 130, a: 0.6, still: true });
       if (q.k < 0.03) return;
       const h = r.waterY - r.vine.top;
       out.push({ x: r.light.x, y: r.vine.top + 20, r: 210, ry: 150, a: 0.9 * q.k, still: true });
       out.push({ x: (r.light.x + q.x) / 2, y: r.vine.top + h * 0.5, r: 90 + R * 0.75, ry: h * 0.55, a: 0.85 * q.k, still: true });
     });
-    for (const q of this.roots) out.push({ x: (q.x0 + q.x1) / 2, y: q.y - 4, r: (q.x1 - q.x0) / 2 + 26, ry: 34, a: 0.5, still: true });
+    for (const q of this.roots) if (near((q.x0 + q.x1) / 2, (q.x1 - q.x0) / 2)) out.push({ x: (q.x0 + q.x1) / 2, y: q.y - 4, r: (q.x1 - q.x0) / 2 + 26, ry: 34, a: 0.5, still: true });
     return MANGROVE_DARK.inside * (1 - 0.94 * this.noon);
   }
   /** Dot's card keeps off the vine he hangs on or is about to take, and off the light on the water under it */
