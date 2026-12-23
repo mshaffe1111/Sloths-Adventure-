@@ -39,8 +39,8 @@ export const WELL = {
   /** the golden orchid post before the last three rooms: its x, and its height over the foot */
   post: [4520, 2161],
   /** (the foot far enough down that the last table has a whole screen of sky over it: the view stops at the world's top) */
-  foot: 5776, height: 6076, width: 10440, spawn: 160, exit: 10200,
-  seating: [1000, 105], cakes: [1440, 325], tune: [2200, 640], answer: [2200, 960], cloth: [1760, 1160], thirsty: [1760, 1500], view1: [2200, 1835], empty: [3290, 2121], round: [3730, 2121], same: [4650, 2161], view2: [5090, 2381], last: [7060, 2827], answered: [7670, 3179], breath: [9190, 4119],
+  foot: 5776, height: 6076, width: 10720, spawn: 160, exit: 10480,
+  seating: [1000, 105], cakes: [1440, 325], tune: [2200, 640], answer: [2200, 960], cloth: [1760, 1160], thirsty: [1760, 1500], view1: [2200, 1835], empty: [3290, 2121], round: [3730, 2121], same: [4650, 2161], view2: [5090, 2381], last: [7060, 2827], answered: [7670, 3179], breath: [9470, 4119],
 } as const;
 type RoomId = Exclude<keyof typeof WELL, 'next' | 'post' | 'foot' | 'height' | 'width' | 'spawn' | 'exit'>;
 
@@ -207,29 +207,30 @@ export function build59(s: Setting, only?: readonly string[], joined = true): Bu
   // (he comes out leftward, up a climb, and over a gap to the next stretch, the one he came from 170 px under it: a miss is the climb again.
   // (nothing stops him at the left end: a wall there hung in the air. The floor runs on 210 past the climb, and who runs off it lands on a shelf 140 under)
   beats.push({
-    name: 'the last climb', x0: 7080, x1: 7830,
-    floors: [t(7260, 7670, 3529), t(7080, 7230, 3529 - 140), t(7390, 7560, 3699), t(7560 + gap, 7830, 3699)], climbs: [{ x: 7470, top: y(3699), bottom: y(3529), holds: true }], flags: [flag(7600, 3529)],
+    name: 'the last climb', x0: 7080, x1: 8110,
+    floors: [t(7260, 7670, 3529), t(7080, 7230, 3529 - 140), t(7390, 7560, 3699), t(7560 + gap, 8110, 3699)], climbs: [{ x: 7470, top: y(3699), bottom: y(3529), holds: true }], flags: [flag(7600, 3529)],
     lights: [candle(7535, 3699)], petals: petal([7615, 3770]),
   });
   by([7630, 3529], [7470, 3529]);
   way.push({ x: 7470, y: y(3699), rope: true });
-  by([7540, 3699], [7690, 3699], [7800, 3699]);
+  by([7540, 3699], [7690, 3699], [8085, 3699]);
   // HIS ROUND'S BOUGH, THREE IN A ROW (room 10 taught it): each breaks under him, so he goes on; a fall is the road under them, and up again by its step at the far
   // side (Easy: they hold). Then the last climb of all, over any jump, and a breath before the last room: a hill of earth, so the gap at the climb's top has a floor and the
   // road an end (over open air he fell the height of the level: the look again of 12-23)
   const bough = (x0: number, up: number): Floor => ({ ...t(x0, x0 + 96, up), ...(s === 'easy' ? {} : { crumble: true as const }) });
   beats.push({
-    name: 'three boughs, and up', x0: 7830, x1: 9190,
-    floors: [bough(7940, 3749), bough(8146, 3799), bough(8352, 3849), t(7830, 8558, 3685), t(8455, 8558, 3785), t(8558, 8820 + gap, 3899, 260), t(8650, 8820, 4119), t(8820 + gap, 9190, 4119, 480)],
-    climbs: [{ x: 8730, top: y(4119), bottom: y(3899), holds: true }], flags: [flag(8610, 3899), flag(9070, 4119)],
-    petals: petal([7988, 3749], [8194, 3799], [8400, 3849], [8875, 4190]), lights: [candle(8795, 4119), candle(9142, 4119)],
+    name: 'three boughs, and up', x0: 8110, x1: 9470,
+    // (from the road the boughs over it are two jumps up, no more: who fell looks up at them and tries)
+    floors: [bough(8220, 3729), bough(8426, 3749), bough(8632, 3769), t(8170, 8690, 3600), t(8124, 8216, 3496), t(8690, 8764, 3690, 180), t(8764, 8838, 3780, 270), t(8838, 9100 + gap, 3870, 360), t(8930, 9100, 4119), t(9100 + gap, 9470, 4119, 609)],
+    climbs: [{ x: 9010, top: y(4119), bottom: y(3870), holds: true }], flags: [flag(8890, 3870), flag(9350, 4119)],
+    petals: petal([8268, 3729], [8474, 3749], [8680, 3769], [9155, 4190]), lights: [candle(9075, 4119), candle(9422, 4119)],
   });
-  by([7988, 3749], [8194, 3799], [8400, 3849], [8620, 3899], [8730, 3899]);
-  way.push({ x: 8730, y: y(4119), rope: true });
-  by([8800, 4119], [8950, 4119], [9070, 4119]);
+  by([8268, 3729], [8474, 3749], [8680, 3769], [8890, 3870], [9010, 3870]);
+  way.push({ x: 9010, y: y(4119), rope: true });
+  by([9080, 4119], [9230, 4119], [9350, 4119]);
   at('breath');
   // (the last table, up out of the last room. The shrine stands past everything he must reach: the level's end stops him 35 px past it, at every height)
-  const T = 9630;
+  const T = 9910;
   beats.push({
     name: 'the last table', x0: T, x1: W.width, floors: [t(T, W.width, 4480)],
     // (HIS OWN CHAIR beside the last table, set for one: he sits down in it, and only then, if he missed at all, every try at once over the room that took him the most;
