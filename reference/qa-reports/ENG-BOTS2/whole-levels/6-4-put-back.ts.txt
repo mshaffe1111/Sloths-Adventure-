@@ -1,0 +1,9 @@
+import '../../src/game/headlessDom.ts';
+import { firstTimer, taughtBefore } from '../inspect/firsttimer.ts'; import { CAST_BOTS } from '../inspect/castBots.ts'; import { EYE } from '../inspect/handEye.ts';
+import { setDifficulty } from '../../src/game/difficulty.ts';
+const who=process.argv[2], seeds=process.argv[3].split(',').map(Number); setDifficulty('normal');
+for (const seed of seeds) { EYE.bot=who; EYE.seed=seed; let px=0,py=0,hp=5; const out:string[]=[]; let sea=false; const got=new Map<string,number>();
+ firstTimer('6-4', seed, (CAST_BOTS as any)[who].normal, { cap:1200, dotSetting:true, knows:[...new Set([...taughtBefore('6-4','normal' as any),'double','jump','glide'])], realInput:true,
+ onFrame:(sim:any)=>{ const p=sim.p; if (p.swim&&p.x>14000) sea=true; if (sea) for (const c of sim.e.currentStage.checkpoints) { const k=`${Math.round(c.x)},${Math.round(c.y)}`; if (c.reached&&!got.has(k)) got.set(k,Math.round(sim.t)); }
+  if (p.hp<hp && sea) { out.push(`t ${sim.t.toFixed(0)} hurt at ${Math.round(px)},${Math.round(py)} -> back at ${Math.round(p.x)},${Math.round(p.y)}; his flag now ${sim.e.checkpoint?Math.round(sim.e.checkpoint.x)+','+Math.round(sim.e.checkpoint.y):'none'}`); } hp=p.hp; px=p.x; py=p.y; } } as never);
+ console.log(who,seed,out.join(' || ')||'no heart lost','| home flags touched',[...got.keys()].filter(k=>Number(k.split(',')[1])<800).join(' ')); }

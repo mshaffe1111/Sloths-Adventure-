@@ -1,0 +1,48 @@
+child 1 t 223 hurt at 3390,972 -> back at 16210,780; his flag now 16210,780 | home flags touched 
+child 2 no heart lost | home flags touched 
+child 3 t 191 hurt at 3420,866 -> back at 16210,780; his flag now 16210,780 | home flags touched 
+child 4 t 213 hurt at 3207,855 -> back at 3345,788; his flag now 16210,780 | home flags touched 
+child 5 t 237 hurt at 1290,856 -> back at 575,610; his flag now 16210,780 | home flags touched 
+child 6 no heart lost | home flags touched 
+child 7 t 224 hurt at 1298,848 -> back at 575,610; his flag now 16210,780 | home flags touched 
+child 8 t 202 hurt at 3750,1263 -> back at 16210,780; his flag now 16210,780 | home flags touched 
+child 9 t 216 hurt at 3750,1342 -> back at 16210,780; his flag now 16210,780 | home flags touched 
+child 10 no heart lost | home flags touched 
+child 11 t 219 hurt at 3750,1344 -> back at 16210,780; his flag now 16210,780 || t 248 hurt at 1293,856 -> back at 575,610; his flag now 3364,788 | home flags touched 
+child 12 t 211 hurt at 3390,972 -> back at 16210,780; his flag now 16210,780 | home flags touched 
+child 13 t 215 hurt at 3420,866 -> back at 16210,780; his flag now 16210,780 || t 271 hurt at 3750,1344 -> back at 15970,780; his flag now 16210,780 | home flags touched 
+child 14 t 202 hurt at 3750,1344 -> back at 16210,780; his flag now 16210,780 | home flags touched 
+child 15 t 203 hurt at 3420,866 -> back at 16210,780; his flag now 16210,780 | home flags touched 
+child 16 t 212 hurt at 3411,886 -> back at 16210,780; his flag now 16210,780 | home flags touched 
+child 17 no heart lost | home flags touched 
+child 18 t 212 hurt at 3411,891 -> back at 16210,780; his flag now 16210,780 | home flags touched 
+child 19 t 210 hurt at 3390,972 -> back at 16210,780; his flag now 16210,780 | home flags touched 
+child 20 t 229 hurt at 1287,856 -> back at 575,610; his flag now 16210,780 | home flags touched 
+child 21 no heart lost | home flags touched 14660,790
+child 22 no heart lost | home flags touched 14660,790
+child 23 no heart lost | home flags touched 
+child 24 t 220 hurt at 3415,865 -> back at 16210,780; his flag now 16210,780 | home flags touched 
+adult 1 no heart lost | home flags touched 
+adult 2 no heart lost | home flags touched 
+adult 3 t 153 hurt at 3420,866 -> back at 16210,780; his flag now 16210,780 | home flags touched 
+adult 4 t 155 hurt at 3411,963 -> back at 16210,780; his flag now 16210,780 | home flags touched 
+adult 5 t 159 hurt at 1750,832 -> back at 2520,790; his flag now 16210,780 | home flags touched 
+adult 6 no heart lost | home flags touched 
+adult 7 no heart lost | home flags touched 
+adult 8 no heart lost | home flags touched 
+adult 9 t 166 hurt at 1742,853 -> back at 2520,790; his flag now 16210,780 | home flags touched 
+adult 10 no heart lost | home flags touched 
+adult 11 no heart lost | home flags touched 
+adult 12 no heart lost | home flags touched 
+adult 13 t 163 hurt at 1749,853 -> back at 2520,790; his flag now 16210,780 | home flags touched 
+adult 14 t 155 hurt at 3411,946 -> back at 16210,780; his flag now 16210,780 | home flags touched 
+adult 15 no heart lost | home flags touched 
+adult 16 no heart lost | home flags touched 
+adult 17 no heart lost | home flags touched 
+adult 18 no heart lost | home flags touched 
+adult 19 t 164 hurt at 1744,832 -> back at 2520,790; his flag now 16210,780 | home flags touched 
+adult 20 no heart lost | home flags touched 
+adult 21 t 154 hurt at 3411,906 -> back at 3960,790; his flag now 3960,790 | home flags touched 3960,790
+adult 22 no heart lost | home flags touched 14660,790
+adult 23 no heart lost | home flags touched 
+adult 24 t 154 hurt at 3420,866 -> back at 16210,780; his flag now 16210,780 | home flags touched 
