@@ -43,3 +43,21 @@ where I was, on both shapes. The petal over his hole goes once. The hole is dark
 4. Small: at a wall's lower corner, thumb toward the tunnel does nothing; only thumb down, held, takes him round. Both should.
 
 **By hand it is a joy** (`hand/9`): off his own wall, a leap across the shaft, a grip on the far side, down, round the corner, hanging from the next stone. I was afraid this climb would be the dull part of 7-6. It isn't.
+
+# Third time (Wed 12-23, 3:25 PM): fb47e385f
+
+Played by touch on a stepped clock (how the timing FEELS I can't judge). Dig 1: dug by thumb upright and sideways, both let in at the left edge; upright on through the way out. Then dig 1 emptied to the last square, both ways up: that
+digging was done by a script, everything after it by thumb. Digs 2 and 3 not played this time.
+**Mended, seen in play:** in at the left edge, the hall falls, both ways up. Walking off the edge costs nothing: he turns and holds his wall (`hand/10`). The stone is a ride, and he lands unhurt. The light on the landing says where to go.
+
+1. **What stops it: from that hold he can't jump.** Sideways, five jumps of five (thumb still right then up, quick and slow; a new touch slanted right, quick, slow and flat) put him back on the floor, none across. Upright, over the
+   emptied dig, four of five the same and the flattest did nothing. Slid down 60 px first, the same flick leaps across. So: hang, back on top, hang, back on top.
+2. **The late jump is taken from him, same root.** Flicked 49 px (going right) or 21 px (going left) before the edge: a clean jump. Flicked 7 px or 3 px before it, or 5 px past: he drops into the hold. Everywhere else the game forgives
+   0.133 s (Easy 0.167).
+3. **The emptied dig: steps, and mine, but not yet fallen** (`hand/11`, `hand/12`). It is no clutter: two clear steps up, a flat top, two down, the way out in sight, and I went over it without a stop. "Mine", because my own tunnels are drawn on the
+   stones. But every stone lies exactly in its place with the drawing running on across them, so it looks like a carved floor and not like what came down. Let each lie a little crooked or shifted, so that the drawing is broken from
+   stone to stone. The cracks also stop dead at the edges of the squares.
+4. The same leap down onto the heap cost a heart upright and none sideways: by the rule (a fall he can see costs, one he can't doesn't). As a rule it is fair; a child who turns the phone won't know it.
+5. Small: he is let in from x 938; twice I stopped by myself at 934 and 937, his arm over the frame, and nothing happened. The corner answers now, once he is right down at the wall's foot.
+
+**Not tried again, still open from the first time:** the face pushed from beside it, the late lift, the mercy, the stone's shrug.
