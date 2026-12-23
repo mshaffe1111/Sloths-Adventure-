@@ -380,7 +380,7 @@ export class W5Moon {
       if (pl) this.plat.set(pl.id, pl);
     }
     for (const m of moons) for (const q of m.steps) {
-      const under = platforms.filter((p) => !this.plat.has(p.id) && p.type === 'solid' && p.y > q.y && p.y < q.y + 1080 && p.x < q.x + q.w / 2 && p.x + p.width > q.x - q.w / 2).map((p) => p.y);
+      const under = platforms.filter((p) => !this.plat.has(p.id) && p.type === 'solid' && !p.pad && !p.soft && !p.ride && p.y > q.y && p.y < q.y + 1080 && p.x < q.x + q.w / 2 && p.x + p.width > q.x - q.w / 2).map((p) => p.y);
       if (under.length) this.ground.set(q, Math.min(...under));
     }
     this.dark = moons.map((m) => (m.dark ? { t: -1, lit: 0 } : null));

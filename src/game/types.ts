@@ -532,6 +532,8 @@ export interface Vine {
   rope?: boolean;
   /** a silk line in World 5 (w5Kit.ts silkLine): it swings like a liana and is drawn as shining silk (terrain.ts) */
   silk?: boolean;
+  /** World 5: a climb laid with orchids for holds (direct/lay.ts Climb.holds) */
+  holds?: true;
   /** (ENG-W5E) a silk line that LETS GO (w5Pads.ts SILK): it holds him a moment, stretches and drops him, and never throws him; never one of
    *  the stage's own vines, so no reach check credits it. `thin`: how near it is to letting go (0..1), drawn */
   slip?: { thin: number };
