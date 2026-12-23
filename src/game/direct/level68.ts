@@ -229,9 +229,10 @@ export function build68(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
     // (he stands on the last branch: the sun, the gray goes clear from the top down and rises, all in one, over the branch and up to the steps; it carries him while he steers.
     //  Too early it is still gray under him: that costs a heart. Late costs nothing.
     //  His petals hang where the clear water comes to, over the branch: none of them asks him to let go early)
-    say(1290, LAST.up, LINES_68.sun, { on: tideMoves('gray', 0), band: undefined });
+    // (a storey before the sea, on the first of the last holds: at the sea's own moment it stood on till the door, and the next was dropped behind it; the lead, 12-23)
+    say(930, SHY[0][2], LINES_68.sun, { band: [Y(SHY_TOP + 260), Y(SHY[0][2] - 5)] });
     // (as he swims for the steps, the water risen under him; the next one on the last step before the door)
-    say(480, CARRY.high, LINES_68.sleep, { on: tideMoves('gray', 0), band: [Y(CARRY.high + 40), Y(LAST.up + 60)] });
+    say(480, CARRY.high, LINES_68.sleep, { band: [Y(CARRY.high + 260), Y(CARRY.high + 2)] }); // (from the first step to the door: no jump from the holds comes so high)
     for (const [x, up] of [[1420, 4080], [1150, 4105]] as const) petal(x, up, 0);
     beat('12 the ruins');
     // (out of the water he goes on the way he swam, up broad steps into the sun; the door stands before it. Sleep and she: said before the last floor, nobody speaks over the look back)
