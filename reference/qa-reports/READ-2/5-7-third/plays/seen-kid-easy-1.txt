@@ -1,0 +1,2 @@
+kid easy 1: shrine 184.5s note given hearts [] falls 0 [] rescues 0  | still x925,y1910 12.8s; x1033,y1175 8.9s; x2561,y413 7.6s | reach 1:2175 2:1942 3:1910 4:1764 5:2586 6:2613 7:2362 8:2480 9:2029 10:1661 11:1591
+kid easy 2: shrine 196.8s note given hearts [] falls 0 [] rescues 0  | still x2460,y4009 6.9s; x924,y1910 12.9s; x1033,y1175 9.0s; x2562,y413 7.6s | reach 1:2174 2:1940 3:1907 4:2000 5:2586 6:2619 7:2361 8:2512 9:2027 10:1661 11:1591
