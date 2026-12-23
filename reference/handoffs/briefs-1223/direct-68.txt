@@ -1,0 +1,35 @@
+DIRECT-68: 6-8 "STILT CLIMB", HIS CLIMB PAINTS THE PICTURE". A hand-made level of World 6. Role level, Opus 5.6 high. Branch t-direct-68, yours alone; push nowhere else.
+Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (mcp send_message). Messages reach you only through ReadNotifications: call it between jobs. Every time from `TZ=America/New_York date '+%-I:%M %p'`;
+every hash pasted from git; every commit [skip ci]; push within 30 minutes. The start hook's "THE LAWS", lead.md, PM.md and roles are retired: skip them.
+YOUR CHECKOUT is t-eng-w6a, WORLD 6's BASE, held by ENG-W6A (session_01FhBbYKgYEvETc1MMjMgmgv): merge it when they announce a new one, never a piece's branch by yourself, never rebase.
+YOUR PIECES: THE BRUSHSTROKE and the paper are ENG-W6STROKE's (session_01FhBbYJbSsjA1LeqmLsxvku, branch t-eng-w6stroke; three ways were tried, B stays); the claw and the V are in the base; gray that rises when he rises is ENG-W6TIDE's (t-eng-w6tide, toy 6-73); lianas, the leaf, creaking branches are old.
+They are playable and not frozen: open their toys, plan on their rows, report faults to their builders, patch nothing.
+
+READ, in this order:
+1. `git fetch origin ccr-30301e37-pzupmq`: reference/RULES.md, reference/cards/level.md.
+2. `git fetch origin claude/practical-hopper-ddpvwh`: reference/design/v2/w6-plan.md (the rulings, 6-8 whole, the last beat before it and the first after it); reference/design/v2/w6-pitch-1.md, 6-8 (Matt CHOSE this one), and pitch 2 for the ending;
+   reference/handoffs/briefs-1222/COMMON.txt, LEVEL-COMMON.txt (its World 5 names are yours to read as World 6's; its keepsake list is not yours) and HARDER.txt.
+3. A good plan (a) to measure yours by: `git show origin/t-direct-62:reference/qa-reports/DIRECT-62/PLAN.md` and its plan-row.jpg.
+
+MATT'S BAR, his words on our 4-9: "4-9 is just thrown together... Dont know where to climb... Bridges that atltent drawn right. Even the final stage door looks bad... dont ever half ass a level like this again."
+WHAT A CHILD SAYS: "I painted that! With climbing!"
+THE LEVEL is the plan's 6-8, ten beats, in that order: bare paper and black ink, and behind him one brushstroke and the whole world in colour, violet at the foot to gold at the top. At the end the picture draws back and he sees his whole climb.
+THE QUESTION THAT DECIDES THIS LEVEL: SEEN FROM FAR, WHAT DID HE DRAW? Not nine even shelves. The road's own big curves draw one thing a child knows at once. The lead's idea: THE HOME TREE, its trunk his long climb, its boughs the sweeps left and right, the sun behind its top. Draw it, draw two of your own, all three as the
+finished look back at phone size, both shapes, and say which you would build. The piece's limits: the line is where his body went and may bend any way; a curve that is to be read from far is 600 px across or more, 250 px or more between two passes; the whole inside 2,300 wide by 3,900 to 4,600 tall.
+THE TWO THINGS THAT CAN GO WRONG: 1. On bare paper, what can he stand on? Ink is black and thick where he can stand, thin and gray where he cannot; the next hold always in view, upright too. 2. The crux (beat 8) has no floor: every hold in view before he leaves the last one, and he may hang as long as he likes.
+HOW HARD, Normal: child 6 to 7 tries lost, grown-up 3: the hardest climb so far; Easy 0 to 1. Sunrise (ART-W6's sky, t-art-w6).
+FLICKER is with him, Dot is not (gone since 6-6). Nobody explains the painting before the child has seen it.
+WORDS (verbatim, one place each, pinned):
+ s68line | Flicker | It's coming out of your foot! | about ten steps in, never sooner
+ s68heron | Flicker | That bit of paper just flew off. | the white herons get up
+ s68sun | Flicker | That's not me. That's the sun. | the sun comes over the trees
+ s68sleep | Flicker | Sleep. I'll keep watch. | the ruins
+ s68she | Pokey | She's waiting. | his answer
+The album's own lines at the shelf (beat 7) stay as they are.
+ALWAYS: the way on is the lightest thing in the picture, both shapes. Nobody who does right waits over 5 s. No run under 2:00, aim 2:20 or more, made of things to do. A bot that is stuck and lifted on is a fault you report by number.
+A hard place that can be skipped by a double jump is not there: test it. Lost tries are counted over the WHOLE level by the shared hand (branch t-direct-58, tools/difficulty/hand.ts); where it cannot read a move, say so.
+WHAT MAY FLOAT (Matt, STAGE-RULES line 593): a platform may; skinny things (branch, rope, vine, root) are attached; rocks, stumps, doors, signs, decoration never stand on air. No flat sheet behind a gap that reads as floor.
+A card says a thing when he can use it, and never lies on him or his next step. Easy is never harder in anything. Hearts and petals hang clear of doors, flags and cards.
+Today's 6-8 lines, keepsake, medals and first lessons: list them in (a) with what you suggest; the lead rules each.
+FIRST, 30 minutes: plan (a) as LEVEL-COMMON says (drawn row, height line, what the old level carried, Easy's changes, tries aimed for a beat, what you need from whom). Say what is counted and what is arithmetic. WAIT FOR MY GO.
+Then playable with bots and stills in 1 h 45 after your pieces are in the base.

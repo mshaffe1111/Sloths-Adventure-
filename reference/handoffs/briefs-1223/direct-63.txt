@@ -1,0 +1,35 @@
+DIRECT-63: 6-3 "ROOT TO ROOT", THE SLOW STAMPEDE". A hand-made level of World 6. Role level, Opus 5.6 high. Branch t-direct-63, yours alone; push nowhere else.
+Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (mcp send_message). Messages reach you only through ReadNotifications: call it between jobs. Every time from `TZ=America/New_York date '+%-I:%M %p'`;
+every hash pasted from git; every commit [skip ci]; push within 30 minutes. The start hook's "THE LAWS", lead.md, PM.md and roles are retired: skip them.
+YOUR CHECKOUT is t-eng-w6a, WORLD 6's BASE, held by ENG-W6A (session_01FhBbYKgYEvETc1MMjMgmgv): merge it when they announce a new one, never a piece's branch by yourself, never rebase.
+YOUR PIECES: the NEIGHBOURS (manatee, calf, turtle, heron, caiman, the herd) are ENG-W6HERD's (session_01FhBbYNiSRcUF5EA8m6sZVn, branch t-eng-w6herd, first playable 10:44 today); the V, rings, waters and the claw are in the base.
+They are playable and not frozen: open their toys, plan on their rows, report faults to their builders, patch nothing.
+
+READ, in this order:
+1. `git fetch origin ccr-30301e37-pzupmq`: reference/RULES.md, reference/cards/level.md.
+2. `git fetch origin claude/practical-hopper-ddpvwh`: reference/design/v2/w6-plan.md (the rulings, 6-3 whole, the last beat before it and the first after it); reference/design/v2/w6-pitch-3.md, 6-3 (Matt CHOSE this one), and pitches 1 and 2 for the yawns and the V;
+   reference/handoffs/briefs-1222/COMMON.txt, LEVEL-COMMON.txt (its World 5 names are yours to read as World 6's; its keepsake list is not yours) and HARDER.txt.
+3. A good plan (a) to measure yours by: `git show origin/t-direct-62:reference/qa-reports/DIRECT-62/PLAN.md` and its plan-row.jpg.
+
+MATT'S BAR, his words on our 4-9: "4-9 is just thrown together... Dont know where to climb... Bridges that atltent drawn right. Even the final stage door looks bad... dont ever half ass a level like this again."
+WHAT A CHILD SAYS: "They were running! REALLY slowly! And I ran on their backs!"
+THE LEVEL is the plan's 6-3, nine beats, in that order. The heart is beat 8, the stampede: the slowest chase in the world, and it is still a chase. It starts when HE steps on the first back; before that he may look as long as he likes.
+Funny first, then tender: a rock that yawns, and at the end five yawns left to right and the calf, late.
+THE TWO THINGS THAT CAN GO WRONG: 1. Riding is standing. Every ride asks something (an arch to hang from, a back to change to, petals to steer for); no ride longer than 6 s with nothing to do.
+ 2. Which back is safe? Seen at a glance before he jumps: high and dry holds, bubbles at the nose means sinking NOW, teeth end of a caiman is the wrong end. Upright he sees 440 px: the next back is always in it.
+HOW HARD, Normal: child 4 to 5 tries lost, grown-up 2; Easy 0 to 1. Honey light, late afternoon (ART-W6's sky, t-art-w6).
+WORDS (verbatim, one place each, pinned):
+ s63rock | Pokey | That rock yawned at me. | the first manatee, after her yawn
+ s63yawn | Dot | I'm not tired. I'm... haaah. Stop that! | the third yawn is Dot's
+ s63turtle | Dot | He'll hold you. He won't hold you long. | the first turtle
+ s63heron | Dot | Down for the fish. Up to swallow. | the heron, once
+ s63caiman | Dot | Not the end with the teeth. | the four asleep
+ s63run | Dot | Is that... are they RUNNING? | the water trembles, birds up
+ s63calf | Dot | There's always one who's late. | after the last yawn
+ALWAYS: the way on is the lightest thing in the picture, both shapes. Nobody who does right waits over 5 s. No run under 2:00, aim 2:20 or more, made of things to do. A bot that is stuck and lifted on is a fault you report by number.
+A hard place that can be skipped by a double jump is not there: test it. Lost tries are counted over the WHOLE level by the shared hand (branch t-direct-58, tools/difficulty/hand.ts); where it cannot read a move, say so.
+WHAT MAY FLOAT (Matt, STAGE-RULES line 593): a platform may; skinny things (branch, rope, vine, root) are attached; rocks, stumps, doors, signs, decoration never stand on air. No flat sheet behind a gap that reads as floor.
+A card says a thing when he can use it, and never lies on him or his next step. Easy is never harder in anything. Hearts and petals hang clear of doors, flags and cards.
+Today's 6-3 lines, keepsake, medals and first lessons: list them in (a) with what you suggest; the lead rules each.
+FIRST, 30 minutes: plan (a) as LEVEL-COMMON says (drawn row, height line, what the old level carried, Easy's changes, tries aimed for a beat, what you need from whom). Say what is counted and what is arithmetic. WAIT FOR MY GO.
+Then playable with bots and stills in 1 h 45 after your pieces are in the base.

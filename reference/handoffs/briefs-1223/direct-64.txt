@@ -1,0 +1,35 @@
+DIRECT-64: 6-4 "LOW TIDE", DIG IT, THEN SWIM IT". A hand-made level of World 6. Role level, Opus 5.6 high. Branch t-direct-64, yours alone; push nowhere else.
+Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (mcp send_message). Messages reach you only through ReadNotifications: call it between jobs. Every time from `TZ=America/New_York date '+%-I:%M %p'`;
+every hash pasted from git; every commit [skip ci]; push within 30 minutes. The start hook's "THE LAWS", lead.md, PM.md and roles are retired: skip them.
+YOUR CHECKOUT is t-eng-w6a, WORLD 6's BASE, held by ENG-W6A (session_01FhBbYKgYEvETc1MMjMgmgv): merge it when they announce a new one, never a piece's branch by yourself, never rebase.
+YOUR PIECES: SOFT MUD (wall, mound, plug) is ENG-W6MUD's (session_01FhBbYNLw7U2rn873QKHNw8, branch t-eng-w6mud); THE SEA THAT COMES IN, barrels and boats that lift, the mud that follows him are ENG-W6TIDE's (session_01FhBbYKuwPQq4mcPe3WZbA1, branch t-eng-w6tide, toys 6-72 and 6-73); breaking planks are old.
+They are playable and not frozen: open their toys, plan on their rows, report faults to their builders, patch nothing.
+
+READ, in this order:
+1. `git fetch origin ccr-30301e37-pzupmq`: reference/RULES.md, reference/cards/level.md.
+2. `git fetch origin claude/practical-hopper-ddpvwh`: reference/design/v2/w6-plan.md (the rulings, 6-4 whole, the last beat before it and the first after it); reference/design/v2/w6-pitch-3.md, 6-4 (Matt CHOSE this one), and pitches 1 and 2 for the table and the mast;
+   reference/handoffs/briefs-1222/COMMON.txt, LEVEL-COMMON.txt (its World 5 names are yours to read as World 6's; its keepsake list is not yours) and HARDER.txt.
+3. A good plan (a) to measure yours by: `git show origin/t-direct-62:reference/qa-reports/DIRECT-62/PLAN.md` and its plan-row.jpg.
+
+MATT'S BAR, his words on our 4-9: "4-9 is just thrown together... Dont know where to climb... Bridges that atltent drawn right. Even the final stage door looks bad... dont ever half ass a level like this again."
+WHAT A CHILD SAYS: "I let the sea in! And then I swam over the whole level I just walked!"
+THE LEVEL is the plan's 6-4, ten beats, in that order. ONE PLACE, TWICE: he walks and digs it dry one way, and swims it home over the top. Every wall, wreck, mast and hole on the way out has a second use on the way back: draw both ways on one sheet before you lay a floor.
+It is a quiet, lonely, copper evening until he digs the last wall. Then it is his own fault, and it is wonderful.
+THE TWO THINGS THAT CAN GO WRONG: 1. The way home. In the water, upright, a stranger must see where to swim: petals, light, the holes he dug himself, the mast. 2. Digging is waiting with a button. A mound is three scoops and gone; never two walls in a row without something between; each hides or frees something.
+HOW HARD, Normal: child 5 tries lost, grown-up 2; Easy 0 to 1. Copper light, sun almost down (ART-W6's sky, t-art-w6).
+Dot is NOT with him from the first door to the last: nobody explains anything out there. The pictures must.
+WORDS (verbatim, one place each, pinned):
+ s64door | Dot | You dig. I'll sit on this door. It's a very important door. | the start, the door far above him
+ s64crab | Pokey | Sorry! Was this your wall? | the cross crab
+ s64chair | Pokey | One chair. He eats lunch by himself. | the table on the flats
+ s64sea | Pokey | I think I let the sea in. | the last wall, as the water comes
+ s64mud | Pokey | It's awake. Swim! | the gray begins to follow
+ s64stay | Dot | Let's stay till it's dark. | the door, she wakes
+ s64she | Pokey | She's waiting. | his answer, and he goes
+ALWAYS: the way on is the lightest thing in the picture, both shapes. Nobody who does right waits over 5 s. No run under 2:00, aim 2:20 or more, made of things to do. A bot that is stuck and lifted on is a fault you report by number.
+A hard place that can be skipped by a double jump is not there: test it. Lost tries are counted over the WHOLE level by the shared hand (branch t-direct-58, tools/difficulty/hand.ts); where it cannot read a move, say so.
+WHAT MAY FLOAT (Matt, STAGE-RULES line 593): a platform may; skinny things (branch, rope, vine, root) are attached; rocks, stumps, doors, signs, decoration never stand on air. No flat sheet behind a gap that reads as floor.
+A card says a thing when he can use it, and never lies on him or his next step. Easy is never harder in anything. Hearts and petals hang clear of doors, flags and cards.
+Today's 6-4 lines, keepsake, medals and first lessons: list them in (a) with what you suggest; the lead rules each.
+FIRST, 30 minutes: plan (a) as LEVEL-COMMON says (drawn row, height line, what the old level carried, Easy's changes, tries aimed for a beat, what you need from whom). Say what is counted and what is arithmetic. WAIT FOR MY GO.
+Then playable with bots and stills in 1 h 45 after your pieces are in the base.
