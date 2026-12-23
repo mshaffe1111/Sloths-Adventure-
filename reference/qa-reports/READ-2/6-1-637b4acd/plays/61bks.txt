@@ -1,0 +1,20 @@
+{"stage":"6-1","bot":"kid","setting":"normal","orient":"sideways","wall":230,"end":"shrine","g":148.4,"x":27914,"exitX":27950,"lost":[],"hits":0,"rescues":0,"taps":18,"cardTaps":2,"pageErrors":0,"consoleErrors":0,"err":"","plats":[119,119],"endText":"×3 Dot Still nine feet. They're just closer feet now."}
+  SAID STORY (Next): The roots of the Deep Mangrove stood up out of the water in a maze, and the sun only got in where they let it.
+  SAID STORY (Next): The water between them lay flat and gray. Rivers are kind when the Heartbloom is open. This one wasn't.
+  SAID STORY (Next): Water that flat has something under it.
+  SAID STORY (Next): Out of the black water, a spear rose, slowly. It turned to look at them. Then it sank again.
+  SAID STORY (Next): Did the water just look at us?
+  SAID STORY (Next): Somebody's holding it.
+  SAID STORY (Next): That's worse, that's so much worse, I'm fine, I've backed up about nine feet, I'm going to stay over here and be fine from a distance!
+  SAID STORY (Next): "Pokey, the Reaver eats lunch at noon. Do NOT meet him at noon." That's all it says. There's no second line. There's a stain.
+  SAID STORY (Next): What time is it?
+  SAID STORY (Next): Noon. It's noon. I can see the sun, right there, straight down through the roots. Pokey, it is directly overhead.
+  SAID 2.8s x537: DotThat's a lunch bell. Why is that a lunch bell.Tap here when you've read it. I'll wait!
+  SAID 12.9s x2549: DotRings first. Then otter. Rings first. I'm learning.
+  SAID 15.8s x3350: DotCan't see the bottom? Somebody's in it.
+  SAID 41s x7524: DotSlide down to dive. Let go to float.Skip tips
+  SAID 47s x9282: PokeyOh. I'm good at this.
+  SAID 74.4s x14583: DotHe's embarrassed. Don't look at him.
+  SAID 80s x14818: DotUp, up, before the mangrove gets ideas.
+  SAID 111s x19899: DotI could see the bottom. I can't see the bottom. Out! Out!
+  SAID 147.1s x27592: DotStill nine feet. They're just closer feet now.
