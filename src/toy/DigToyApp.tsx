@@ -19,7 +19,7 @@ import type { MaterialId } from '../game/pictures/materials.ts';
 import type { DigGame } from '../game/pictures/dig.ts';
 import { CrossGame } from '../game/pictures/cross.ts';
 
-const ALL = [['dig', 'Dig 1: two sleepers'], ['dig-second', 'Dig 2: two in one room'], ['dig-deep', 'Dig 3: the lock'], ['cross', 'Crossing: five chairs'], ['cross-easy', 'Crossing, Easy'], ['cross-water', 'Crossing 2: over the water'], ['cross-water-easy', 'Crossing 2, Easy']] as const;
+const ALL = [['dig', 'Dig 1: two sleepers'], ['dig-second', 'Dig 2: two in one room'], ['dig-deep', 'Dig 3: the lock'], ['cross', 'Crossing: five chairs'], ['cross-easy', 'Crossing, Easy'], ['cross-water', 'Crossing 2: over the water'], ['cross-water-easy', 'Crossing 2, Easy'], ['dig-three', 'All three digs, one road']] as const;
 /** the picture the page opens on (build.py --first), its own kind at the top of the list and the others below it; its kind's pictures then come one after
  *  the other, and `play again` is from the first of them */
 declare const __TOY_FIRST__: string;

@@ -154,6 +154,8 @@ export function holeFaults(h: DugHall, stage: object, own: readonly number[] = h
   return out;
 }
 export const dugCols = (h: DugHall): number => h.rows[0].length;
+/** does this picture hang over the hall's floor: then it falls where he dug in that one (ENG-W7DIG) */
+export const dugOver = (h: DugHall, w: { x: number; floor: number }): boolean => Math.abs(w.floor - h.y) < 1 && w.x > h.x0 && w.x < h.x0 + dugCols(h) * BAY.w;
 /** is square (c, r) rock? Over row 0 all is air; round the picture, at its sides and under it, all is rock */
 export const rockAt = (h: DugHall, c: number, r: number): boolean => r <= 0 ? false : r >= h.rows.length || c < 0 || (c >= dugCols(h) ? r !== h.out : h.rows[r][c] !== '.');
 export const leftOf = (h: DugHall, c: number): number => h.x0 + c * BAY.w;

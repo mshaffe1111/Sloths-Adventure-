@@ -14,9 +14,10 @@ export const NEAREST = [4, 2, 6, 0, 8], ACROSS = [0, 2, 4, 6, 8];
 export interface CrossPlay { done: boolean; seconds: number; chips: number; /** put out by a third chip */ outs: number; wet: number; polite: number; /** chips at each chair, first to last */ at: number[]; order: number[] }
 const DT = 1 / 30;
 
-export function cross(spec: CrossSpec, who: Who, seed: number, order: readonly number[] = NEAREST, cap = 240): CrossPlay {
-  const g = new CrossGame(spec, seed), r = dice(seed + 500), H = CROSS_HANDS[who], at = spec.chairs.map(() => 0);
-  let t = 0, outs = 0, wet = 0, polite = 0, ready = 0, blind = r() < H.sloppy;
+/** a hand on this picture: asked once a step, the way he flicks now, or nothing */
+export function crossHand(g: CrossGame, who: Who, seed: number, order: readonly number[] = NEAREST): (dt: number) => Way | null {
+  const spec = g.spec, r = dice(seed + 500), H = CROSS_HANDS[who];
+  let t = 0, ready = 0, blind = r() < H.sloppy;
   // (does it look good to be there: what is there now, and what a shadow or a ripple says is coming)
   const dark = (x: number, y: number) => {
     const l = g.lane(y);
@@ -25,7 +26,8 @@ export function cross(spec: CrossSpec, who: Who, seed: number, order: readonly n
     return !g.holds(l, x) || (l.t >= g.beat(l) - spec.shadow && !g.foot(l, x, 1));
   };
   type Go = [Way, number, number];
-  for (; t < cap && !g.done; t += DT) {
+  return (dt) => {
+    if (g.done) return null;
     const h = g.him, chair = order[g.squares.length], l = g.lane(h.y);
     let say: Way | null = null;
     if (h.state === 'in' && h.hop >= 1 && t >= ready) {
@@ -53,7 +55,16 @@ export function cross(spec: CrossSpec, who: Who, seed: number, order: readonly n
       const go = want.find(([, x, y]) => (y === 0 || (x >= 0 && x <= 8)) && g.free(x, y) && !(spec.eleventh?.x === x && spec.eleventh.y === y) && (blind || !dark(x, y)));
       if (go) { say = go[0]; blind = r() < H.sloppy; ready = t + 0.15 + H.react * (0.6 + r() * 0.8); }
     }
-    for (const e of g.step(DT, say)) { if (e === 'chip') at[g.squares.length]++; if (e === 'put-out') outs++; if (e === 'splash') wet++; if (e === 'polite') polite++; }
+    t += dt;
+    return say;
+  };
+}
+
+export function cross(spec: CrossSpec, who: Who, seed: number, order: readonly number[] = NEAREST, cap = 240): CrossPlay {
+  const g = new CrossGame(spec, seed), hand = crossHand(g, who, seed, order), at = spec.chairs.map(() => 0);
+  let t = 0, outs = 0, wet = 0, polite = 0;
+  for (; t < cap && !g.done; t += DT) {
+    for (const e of g.step(DT, hand(DT))) { if (e === 'chip') at[g.squares.length]++; if (e === 'put-out') outs++; if (e === 'splash') wet++; if (e === 'polite') polite++; }
   }
   return { done: g.done, seconds: t, chips: g.hurt, outs, wet, polite, at, order: g.squares.map((q) => q.x) };
 }
