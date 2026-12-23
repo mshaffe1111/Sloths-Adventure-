@@ -21,7 +21,7 @@ import { setDifficulty } from './difficulty.ts';
 import { RealPlay } from './realPlay.ts';
 import { PORTRAIT_VIEW_W } from './cameraFollow.ts';
 import { DOUBLE_RISE } from './physics.ts';
-import { RINGS_SEEN, ringsTimes, SEE } from './ringsUp.ts';
+import { highOf, HIM, RINGS_SEEN, ringsTimes, RISERS, SEE } from './ringsUp.ts';
 import { SITTER_SEEN } from './basketRow.ts';
 
 const SETTINGS: Setting[] = ['normal', 'easy'];
@@ -51,21 +51,21 @@ test('its row, journal and clue as the lead gave them; the words verbatim, each 
   }
 });
 
-test('the boards three times: over nothing he can see, over clear water he can see, over gray; and on Easy the last of them holds', () => {
+test('the boards: over nothing he can see, over clear water he can see, over gray (not on Easy), and three in a row at the end over clear water: only the ones over gray cost anything', () => {
   for (const s of SETTINGS) {
     const B = all(s, 'floors').filter((f) => f.crumble), M = MARKS_61[s];
-    assert.equal(B.length, s === 'easy' ? 2 : 3);
+    assert.equal(B.length, s === 'easy' ? 5 : 6);
     const wet = (x: number) => all(s, 'water').find((w) => x > w.x0 && x < w.x1)!.kind;
-    assert.deepEqual(B.map((f) => wet((f.x0 + f.x1) / 2)), ['clear', 'clear', 'gray'].slice(0, B.length));
+    assert.deepEqual(B.map((f) => wet((f.x0 + f.x1) / 2)), ['clear', 'clear', ...(s === 'easy' ? [] : ['gray']), 'clear', 'clear', 'clear']);
+    assert.deepEqual(B.slice(-3).map((f) => [f.x0, f.x1]), M.last.walks);
     assert.deepEqual([B[0].x0, B[0].x1], M.walk);
     if (s === 'normal') assert.deepEqual([B[2].x0, B[2].x1], [M.crux.roots[4].x0, M.crux.roots[4].x1], 'the fifth stump');
     assert.ok(B.every((f) => f.crumbleAfter === undefined), 'one time for all of them: he learned it at the first');
   }
 });
 
-test('THE FLOOR BREAKS: the ledge he drops from is out of any jump back, the gate out of any jump on, and upright nothing of the clear water shows from the boards', () => {
+test('THE FLOOR BREAKS: the ledge he drops from is out of any jump back, past the walk there is nothing to stand on, and upright nothing of the clear water shows from the boards', () => {
   assert.ok(WALK.ledge - WALK.up > DOUBLE_RISE + 5, 'no way back up');
-  assert.ok(WALK.gate.top - WALK.ledge > DOUBLE_RISE + 26, 'no way over');
   // (the view upright: PORTRAIT_VIEW_W wide on 390 x 844, his feet 55% down it: cameraFollow.ts FRAME.feetAt)
   assert.ok(WALK.up > PORTRAIT_VIEW_W * (844 / 390) * 0.45 + 20, 'the water is under the picture');
   for (const s of SETTINGS) {
@@ -75,7 +75,9 @@ test('THE FLOOR BREAKS: the ledge he drops from is out of any jump back, the gat
     for (const w of all(s, 'water').filter((w) => w.kind === 'clear' && w.x0 < M.walk[0])) assert.ok(F.some((f) => f.x0 <= w.x0 && f.x1 >= w.x1 && f.y === SEA + 40) && w.x1 < M.walk[0] - 3500, `${s}: the clear water at ${w.x0}`);
     assert.ok(all(s, 'water').reduce((a, w) => (w.x0 < a.x0 ? w : a)).kind === 'clear', `${s}: clear is the first water he meets`);
     assert.ok(F.some((f) => f.x1 === M.walk[0] && SEA - f.y === WALK.ledge), `${s}: the ledge ends where the boards begin`);
-    // (his first two seconds in it are his alone: from under the gate at a swim, 300 px a second)
+    const pool = all(s, 'water').find((w) => w.x0 === M.walk[0])!;
+    assert.ok(!F.some((f) => f.x1 > M.walk[1] && f.x0 < pool.x1 && f.y < SEA), `${s}: whoever flies past the walk comes down in the same water`);
+    // (his first two seconds in it are his alone: from under the walk's end at a swim, 300 px a second)
     const first = Math.min(...all(s, 'water').find((w) => w.kind === 'clear' && w.x0 === M.walk[0])!.petals!.map((q) => q[0]));
     assert.ok(first - M.walk[1] > 300, `${s}: the first petal is ${first - M.walk[1]} px past the boards`);
   }
@@ -131,13 +133,49 @@ test('the crux: a flag right before it, six stumps, one otter past the second, t
 
 test('nothing hangs in the air: every high bough stands on stilts that reach the earth or the water under it, the boards on none', () => {
   for (const s of SETTINGS) {
-    const F = all(s, 'floors'), posts = all(s, 'water').flatMap((w) => w.dress ?? []).filter((d) => d.n === 'stilt');
+    const F = all(s, 'floors'), posts = all(s, 'water').flatMap((w) => w.dress ?? []).filter((d) => d.n === 'stilt'), arches = all(s, 'water').flatMap((w) => w.dress ?? []).filter((d) => d.n === 'root-arch');
     for (const f of F.filter((q) => q.thin === 24 && q.y < SEA)) {
       const own = posts.filter((d) => d.x > f.x0 && d.x < f.x1 && Math.abs(d.b - f.y - 14) < 1);
       if (f.crumble) { assert.equal(own.length, 0, `the boards at ${f.x0}`); continue; }
+      // (or it lies on the crown of a root arch, its middle on the arch's middle, and the arch has no post before it)
+      const root = arches.find((d) => Math.abs(d.x - (f.x0 + f.x1) / 2) < 2 && Math.abs(d.b - (d.w * 201) / 320 - (f.y + 24)) < 14);
+      if (root) { assert.equal(own.length, 0, `${s}: posts before the arch at ${root.x}`); continue; }
       assert.ok(own.length >= 2, `${s}: the bough at ${f.x0} has ${own.length} stilts`);
       for (const d of own) assert.ok(d.foot! >= SEA || F.some((q) => !q.thin && d.x > q.x0 - 11 && d.x < q.x1 + 11 && Math.abs(q.y + 6 - d.foot!) < 1), `${s}: the stilt at ${d.x} ends at ${SEA - d.foot!}`);
     }
+  }
+});
+
+test('the great arches: four at the most, each foot on the sea bed or on a stump table, and no post and no board but its own before one', () => {
+  for (const s of SETTINGS) {
+    const A = all(s, 'water').flatMap((w) => (w.dress ?? []).filter((d) => d.n === 'root-arch').map((d) => ({ d, w })));
+    assert.ok(A.length >= 3 && A.length <= 4, `${s}: ${A.length} arches`);
+    for (const { d, w } of A) {
+      if (w.kind === 'clear') assert.ok(Math.abs(d.b - w.bed) <= 8 && d.x - d.w / 2 > w.x0 - 20 && d.x + d.w / 2 < w.x1 + 20, `${s}: the arch at ${d.x} stands on the bed`);
+      else for (const foot of [d.x - d.w * 0.35, d.x + d.w * 0.35]) assert.ok(w.roots!.some((q) => foot > q.x0 && foot < q.x1 && Math.abs(SEA - q.up - d.b) < 8), `${s}: the arch's foot at ${foot}`);
+      const [x0, x1] = [d.x - d.w / 2, d.x + d.w / 2];
+      for (const p of all(s, 'water').flatMap((q) => q.dress ?? []).filter((q) => q.n === 'stilt')) assert.ok(p.x < x0 || p.x > x1, `${s}: a post at ${p.x} before the arch at ${d.x}`);
+    }
+  }
+});
+
+test('BOARDS ARE SAFE, ALWAYS: no otter comes up as high as a board it comes up under, wherever on it he stands', () => {
+  for (const s of SETTINGS) for (const r of all(s, 'rings')) for (const x of [r.at].flat() as number[]) {
+    const reach = RISERS[r.up].half + HIM.half + 4, top = highOf(r) + 5;
+    for (const f of all(s, 'floors').filter((q) => q.thin && q.y < SEA - 60 && q.x0 - 14 < x + reach && q.x1 + 14 > x - reach)) assert.ok(SEA - f.y > top, `${s}: the otter at ${Math.round(x)} comes ${top} px up, the floor over it lies at ${SEA - f.y}`);
+  }
+});
+
+test('ONE LAST TIME: from the flag three walks, each longer than he can stand on, then a claw root in reach of a glide; the water under all of it is clear, with steps to the same door', () => {
+  for (const s of SETTINGS) {
+    const { last, exit } = MARKS_61[s], lip = last.walks[2][1] + 60;
+    assert.ok(exit - last.flag <= 2600, `${s}: ${exit - last.flag} px from the last flag to the door`);
+    assert.ok(last.claw[0] - lip <= 260, 'the glide');
+    const w = all(s, 'water').find((q) => q.x0 <= last.walks[0][0] && q.x1 >= last.claw[0])!;
+    assert.equal(w.kind, 'clear');
+    // (the steps out of it: each one plain hop over the last)
+    const steps = all(s, 'floors').filter((f) => f.x0 >= w.x1).sort((a, b) => a.x0 - b.x0).map((f) => SEA - f.y);
+    steps.forEach((u, i) => assert.ok(u - (i ? steps[i - 1] : 0) <= 95, `${s}: step ${i + 1}`));
   }
 });
 
@@ -151,7 +189,7 @@ test('Easy is never harder in any number: narrower gaps, wider stumps, no more o
   assert.ok(all('easy', 'hearts').length >= all('easy', 'flags').length);
 });
 
-test('flags: about every 1,500 px, none more than 2,300 apart outside the clear pools, on wood or earth', () => {
+test('flags: about every 1,500 px, none more than 2,300 apart outside the clear pools (the last run, over clear water to the door, is one of them), on wood or earth', () => {
   for (const s of SETTINGS) {
     const flags = all(s, 'flags').map((f) => f.x), pools = MARKS_61[s].pools, xs = [L(s).spawn.x, ...flags, L(s).exit.x];
     for (let i = 1; i < xs.length; i++) {
