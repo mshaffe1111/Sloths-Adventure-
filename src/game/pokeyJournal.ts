@@ -110,7 +110,7 @@ export const STAGE_LINES: Record<string, string> = {
   '6-4': 'Dug a hole. Dug another. Let the whole sea in and swam home through my own holes. I would like that noted.',
   '6-5': "We hid in the otters' lunch, Dot and me. Her cheeks puffed. She nearly laughed us both out of it.",
   '6-6': 'Dark in the roots, and no Dot. I stood still, and a firefly came and lit the water. I thanked him twice.',
-  '6-7': 'Raised the water, lowered it, and found a note Dot left me by accident. On purpose. She is terrible at accidents.',
+  '6-7': 'There was a letter at the bottom. Half of it was for me. I read that half.',
   '6-8': "I climbed all morning. When I looked down, I had drawn a tree. Our tree. Flicker says it leans. So does ours.",
   '6-9': "I thought I was alone in there. I was only in the dark. Everybody helped with the last one.",
   '6-10': "Met the Reaver at noon, which the note said not to do. He thought I'd be taller. I get that a lot.",
