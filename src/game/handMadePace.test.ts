@@ -17,7 +17,7 @@ import { generateAllLevels } from './worldsData.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { withFixtureConfig } from './realPlay.ts';
 import { TIDE_TOYS } from './direct/tideHarness.ts';
-import { PACE, paceFaults, paceOf, quietOf, watched, type Pace } from '../../tools/inspect/wayPace.ts';
+import { PACE, paceFaults, paceOf, quietOf, Watch, watched, type Pace } from '../../tools/inspect/wayPace.ts';
 
 const ALL = generateAllLevels().filter((l) => !l.secret), MINE = ALL.filter((l) => l.worldIndex >= 6 && DIRECT_LEVELS[l.id]), SETTINGS = ['normal', 'easy'] as const;
 
@@ -69,12 +69,35 @@ test('planted: what is counted: 4.1 s of nothing is red and 3.9 is not; many sho
 });
 
 test('planted: holding still while the ears are up is doing; the walk before them, the free time after and another place are not', () => {
-  const at = (phase: string, x: number, more: object = {}, clock = NaN) => watched([{ kind: 'basket', rows: [{ row: { x0: 100, x1: 900, ...more }, phase, clock }] } as never], x, 0);
+  const at = (phase: string, x: number, more: object = {}, clock = NaN) => watched([{ kind: 'basket', rows: [{ row: { x0: 100, x1: 900, ...more }, phase, clock }] } as never], x);
   assert.deepEqual([at('ears', 500), at('look', 500), at('free', 500), at('look', 950), at('free', 500, { sweep: {} }, 1), at('free', 500, { sweep: {} })], [true, true, false, false, true, false]);
 });
 
-test('planted: rings in the gap before him are something to do, from the first ring till it is down again; still water, a ring two gaps on and one a storey under him are not', () => {
-  const at = (phase: string, x: number, y = 0) => watched([{ kind: 'rings', now: [{ x: 500, y: 0, phase }] } as never], x, y);
-  assert.deepEqual(['rings', 'rise', 'hang', 'drop', 'quiet'].map((q) => at(q, 400)), [true, true, true, true, false]);
-  assert.deepEqual([at('rings', 500 + PACE.rings - 1), at('rings', 500 - PACE.rings), at('rings', 250), at('rings', 400, 320)], [true, false, false, false]);
+/** he comes by a deed, stands from 1 s on (or `from`) for `rest` s, and does his next; `shows(t)`: the boxes a piece tells Dot of then. The stretches of nothing that leaves */
+function rests(rest: number, shows: (t: number) => Array<[number, number]>, how: { from?: number; walks?: boolean; also?: (t: number) => Array<[number, number]> } = {}): number[] {
+  const w = new Watch(), view = { x0: 0, y0: 0, x1: 844, y1: 390 }, steps: Array<{ t: number; x: number; y: number; on: boolean }> = [], DT = 1 / 30, from = how.from ?? 1;
+  let t = 0;
+  const piece = (f: (t: number) => Array<[number, number]>) => ({ kind: 'any', guideDangers: (out: Array<{ x0: number; y0: number; x1: number; y1: number }>) => { for (const [x, y] of f(t)) out.push({ x0: x - 44, y0: y - 60, x1: x + 44, y1: y + 20 }); } });
+  const pieces = [piece(shows), ...(how.also ? [piece(how.also)] : [])];
+  for (let k = 0; k * DT < from + rest + 1; k++) {
+    t = k * DT;
+    const deed = t < from || t >= from + rest;
+    if (deed) w.deed();
+    steps.push({ t, x: 400, y: 200, on: w.step(pieces, 400, t, DT, !how.walks, view) || deed });
+  }
+  return quietOf(steps, 0.2).map((q) => Math.round(q.s * 2) / 2);
+}
+test('planted: he waits while a thing shows itself in his picture: 2 s of it is busy, 9 s is 5 s of nothing (the lead, 12-23)', () => {
+  const near = (from: number, to: number) => (t: number): Array<[number, number]> => (t >= from && t < to ? [[500, 300]] : []);
+  assert.deepEqual(rests(2, near(1, 3)), []);
+  assert.deepEqual(rests(9, near(1, 10)), [5]);
+});
+test('planted: it is no softer than that: out of his picture, on the walk, always there, turn about, or nothing on the clock at all', () => {
+  const near = (from: number, to: number, x = 500) => (t: number): Array<[number, number]> => (t >= from && t < to ? [[x, 300]] : []);
+  assert.deepEqual(rests(3, near(1, 4, 1000)), [3], 'out of his picture');
+  assert.deepEqual(rests(3, near(1, 4), { walks: true }), [3], 'he walks on by it');
+  assert.deepEqual(rests(3, () => []), [3], 'nothing shows itself');
+  // (there long before he stood: it does not show itself now)
+  assert.deepEqual(rests(3, near(0, 99), { from: 6 }), [3], 'always there');
+  assert.deepEqual(rests(12, near(1, 4), { also: near(4, 13, 300) }), [8], 'two things that take turns give him 4 s in all');
 });
