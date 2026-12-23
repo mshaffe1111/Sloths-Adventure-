@@ -70,9 +70,9 @@ export function build58(s: Setting): { layout: DirectLayout; marks: Marks58 } {
   const Y = (y: number) => y + DOWN;
   const beat = (name: string) => { b = { name, x0: x, x1: x, floors: [], petals: [], flags: [], moons: [], says: [], hearts: [] }; beats.push(b); marks.beats[name.split(' ')[0]] = x; };
   const floor = (x0: number, x1: number, y: number, o: Partial<Floor> = {}) => b.floors!.push({ x0, x1, y: Y(y), style: 'moss_stone', ...o });
-  const shelf = (x0: number, x1: number, y: number) => floor(x0, x1, y, { style: 'branch', thin: 26 });
+  const shelf = (x0: number, x1: number, y: number) => floor(x0, x1, y, { style: 'branch', thin: 26, hung: true });
   /** a crumbling shelf (breaks under him, grows back) */
-  const crumb = (x0: number, x1: number, y: number) => floor(x0, x1, y, { style: 'branch', thin: 26, crumble: true });
+  const crumb = (x0: number, x1: number, y: number) => floor(x0, x1, y, { style: 'branch', thin: 26, crumble: true, hung: true });
   const flag = (at: number, y: number) => { b.flags!.push({ x: at, floor: Y(y) }); }; // (Easy's heart by each flag: heartsBy, once the petals are laid)
   /** Easy: a heart where the way has none of a flag's (heartsBy lays one by every flag) */
   const heart = (at: number, y: number) => { if (easy) b.hearts!.push({ x: at, floor: Y(y) }); };
@@ -110,7 +110,9 @@ export function build58(s: Setting): { layout: DirectLayout; marks: Marks58 } {
     flower(near, y0, st.slice(0, 2), { ...o, pool: { x0: near - 80, x1: st[1].x + 85 } });
     // (Easy: a low road under it all, the flowers standing on it, and steps up out of it: a miss is a walk, never a fall)
     const low = Math.max(y0, farY) + 110, up = Math.ceil((low - farY) / 82) - 1;
-    if (easy) { const x0 = near + ISLE / 2, x1 = x - up * 60; floor(x0, x1, low); for (let i = 0; i < up; i++) floor(x1 + i * 60, x1 + i * 60 + 60, Math.round(low - ((i + 1) * (low - farY)) / (up + 1))); }
+    if (easy) { // (the wide step under the last post is all of it under it: no post stands half over a step's edge)
+      const cuts = [near + ISLE / 2, x - 180, x - 135, x - 38, x].filter((_, i) => i !== 1 || up > 2).filter((_, i, a) => up > 1 || i !== a.length - 3);
+      cuts.slice(1).forEach((x1, i) => floor(cuts[i], x1, Math.round(low - (i * (low - farY)) / (up + 1)))); }
     for (let k = 2; k < st.length - 1; k++) {
       const foot = st[k].x + apart / 2 - (easy ? 20 : 0), y = easy ? low : ys[k] + 150;
       if (!easy) floor(foot - 40, foot + 40, y);
