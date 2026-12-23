@@ -40,6 +40,8 @@ So Pokey always fetches his friend after him. Neither gets to the top alone.
 
 **All of it stands** (0a40f96f3, 5:55 PM): 192 scripted plays, all up; sure 35 s, child about 73; nobody's thumb. **Decided 5:57 PM: the cracked tile leaves the ledge and becomes the SILL with the knocking spot in storey 2** (it went in every play before it meant anything): knock, and be off; the breath is spent on the ledge, with a petal. The wind stays gentle, 45 px/s. The window shuts at once, a pole for the parapets, his floor 240 px/s.
 
+**AS BUILT, 1e138c114, 6:14 PM; the lead has it.** The sill is the tile, x 212 to 300; the wind a third stronger (the lead). 240 of 240 get up. **But a child's hand now falls 2.5 times a climb, 1.4 before, and 4.9 if it thinks first: three in four off the tile. That is my change.** No heart, a short fall. If a real thumb is annoyed by it: on Easy a plain sill.
+
 ## Words
 At the foot, the only line, 5 s, while he may already walk: **"You take that side. I'll race you."** After it nobody speaks.
 On the page, before the start: **"Knock on the worn spot. Step on a face. He is always one breath late."** Afterwards: **"You're both up."** and the time.

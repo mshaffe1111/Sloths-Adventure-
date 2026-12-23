@@ -48,6 +48,18 @@ A hand that lands on him here only rolls him over ("Oof!"). It goes on as long a
 RUN in the sketch, with three model hands (0.15, 0.3 and 0.5 s to react) that already know the answer: all three win with no heart lost, in 13 s. One who never hops or punches is never hurt. One who stands still and punches, or stands still and hops, is never let on to round 1, and never hurt either. One who stands and punches once round 1 has begun never cracks it again, and loses all five hearts over and over.
 
 ## Round 2: the floor is not very good (ring two, three knocks)
+**NEW, ruled YES by the lead, 12-23, about 6:15 PM. This takes the place of the table below, which is kept only for its numbers.** (With the waves gone the roof protected him from nothing, for the hand never aims. SCOUT-W7 missed that.)
+> **"He can't get down here. So I have to make him a hole."**
+> - Five slabs, 76 px each, over a plain floor. Where Pokey hops, the hand hops a breath later, and that slab goes. A hop below, under a slab, makes it go too.
+> - **Three places to knock on,** low on the back wall, under slabs 1, 3 and 5 (Easy two: 1 and 5). He knocks and steps away, a breath later the hand finishes it, if it can get in.
+> - **Through a hole it reaches that column and one to each side. The light that falls in shows exactly that.** In the dark it only knocks on the slab from above, politely, and nothing happens.
+> - A slab falls straight down and lies there, 34 high; he can walk over it. On a place it covers it, and the hand must knock it to pieces first, one knock more. No dead end, only longer.
+> - **The question is which slabs:** holes at 2 and 4 open all three and cover none.
+> - Costs a heart: only standing where he hopped or knocked.
+> - **The funny moment** (DIRECT-54's): he hops, his own floor goes, and he is in it up to the elbow, feeling about. If he finds Pokey, he pats him once, carefully.
+> - **The lead's two conditions:** the holes are HIS hops, no digging, nothing may look like 7-6. And the first hop is free and unavoidable, so that "I hop, he hops, my floor goes" is seen before a place matters.
+> - Drawing: `w7-boss2-page/` (hand.png). Rule, numbers and hands: DIRECT-54.
+
 | | |
 |---|---|
 | **The place** | The floor of the hall is five slabs, 76 px each. Under it a second storey, 240 deep, with ring two in the right-hand wall down there, and a plain whole floor |
