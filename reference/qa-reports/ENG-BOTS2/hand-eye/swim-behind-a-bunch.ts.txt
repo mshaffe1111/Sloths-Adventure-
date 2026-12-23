@@ -1,0 +1,32 @@
+import '../../src/game/headlessDom.ts';
+import { RealPlay } from '../../src/game/realPlay.ts'; import { setDifficulty } from '../../src/game/difficulty.ts';
+setDifficulty('normal');
+// one crossing of beat 7's pool: from the root before it to the root after it. bunch id, his start x, the far root's x
+const [id, x0, y0, goal, endB, tr] = [process.argv[2], +process.argv[3], +process.argv[4], +process.argv[5], +process.argv[6], process.argv[7]];
+const LATE: Record<string, [number, number]> = { sure: [0.2, 0.15], ordinary: [0.2, 0.35], child: [0.2, 0.6] };
+let sd = 7; const rnd = () => { sd = (sd * 1103515245 + 12345) & 0x7fffffff; return sd / 0x7fffffff; };
+function go(how: 'behind' | 'ahead', who: string, D: number, wait: number, log = false): string {
+  const s: any = new RealPlay('6-6', 1), p = s.p; p.x = x0; p.y = y0; p.vx = p.vy = 0; s.safe = { x: x0, y: y0 };
+  for (let i = 0; i < 30 * wait; i++) s.frame({});
+  const w = s.e.pieces.find((q: any) => q.kind === 'fireflies'), B = () => w.bunches.find((q: any) => q.row.light === id), L = LATE[who], late = () => (rnd() * L[1]) / 2;
+  let st = 'wait', due = -1, next = '', hp = p.hp, px = p.x, prev = B().x, endAt = goal - 30, was = 'r', dueF = 0, out = false; 
+  const to = (n: string) => { if (next !== n) { next = n; due = s.t + late(); } };
+  for (let i = 0; i < 30 * 30; i++) {
+    const b = B(), v = (b.x - prev) * 30; prev = b.x; const ahead = b.x - p.x;
+    if (next && s.t >= due) { st = next; next = ''; }
+    let pad: any = {};
+    if (st === 'wait') { if (b.x - x0 < +(process.env.NEAR ?? 300) && v > -5) to('in'); }
+    else if (st === 'in' || st === 'follow') { st = 'follow'; const soon = ahead - p.vx * 0.3; if (s.t >= dueF) { was = soon > 165 ? 'r' : soon < 115 && p.vx > 20 ? 'l' : ''; dueF = s.t + 0.1 + late() * 0.6; } pad = was === 'r' ? { right: true } : was === 'l' ? { left: true } : {};
+      if (p.swim && ahead < 215 && (how === 'ahead' ? true : (endB - b.x < D && v > -5))) to('dive'); }
+    else if (st === 'dive') { pad = { right: true, down: p.y < b.y + 52 + 90 }; if (p.x > b.x + 52 + 14) to('up'); }
+    else if (st === 'up') { if (!p.swim || p.y < 852) out = true; pad = !out ? { jump: i % 8 < 4, press: i % 8 === 0, ...(p.x > goal - 110 && p.vx > 40 ? { left: true } : {}) } : {  right: true, jump: i % 14 < 8, press: i % 14 === 0 && p.y < 846 }; } else if (st === 'never') { pad = how === 'ahead' && v > 20 && p.x < goal - 60 ? (p.x - b.x > 85 ? {} : { right: true }) : { right: p.x < goal + 30, jump: p.y < 852 && i % 10 < 5, press: i % 10 === 0 }; if (p.x > goal - 60 || v < 20) pad = { right: p.x < goal + 30, jump: i % 12 < 7, press: i % 12 === 0 }; }
+    s.frame(pad);
+    if (log && i % 4 === 0) console.log(s.t.toFixed(2), st, "lit", [-30,0,30,60].map((d: number) => +s.e.openW.litAt(p.x + d, 0)).join(""), Math.round(p.x), Math.round(p.y), Math.round(p.vx), Math.round(p.vy), p.grounded ? 'on ' + s.standingOn : p.swim ? 'swim' : 'air', 'b', Math.round(b.x), b.home, JSON.stringify(pad));
+    if (p.hp >= hp && p.x - px > 40 && p.x > goal - 20) return "over"; if (p.hp < hp || Math.abs(p.x - px) > 60) { if (log) console.log("LOSS", p.hp, hp, px, p.x, p.y, s.t); return `lost ${st}`; } px = p.x;
+    if (!p.swim && p.x > goal + 5 && p.y < 774) return 'over';
+  }
+  return 'time ' + st;
+}
+if (tr) { console.log(go('behind', process.argv[8] ?? 'sure', +(process.argv[9] ?? 60), +(process.argv[10] ?? 1), true)); process.exit(0); }
+for (const how of ['behind'] as const) for (const D of [150, 60, 5]) for (const who of ['sure', 'ordinary', 'child']) { const c: Record<string, number> = {}; for (let k = 0; k < 40; k++) { const r = go(how, who, D, rnd() * 12); c[r] = (c[r] ?? 0) + 1; } console.log(id, how, D, who, JSON.stringify(c)); }
+process.exit(0);

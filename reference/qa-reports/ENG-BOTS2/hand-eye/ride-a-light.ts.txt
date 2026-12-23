@@ -1,0 +1,31 @@
+import '../../src/game/headlessDom.ts';
+import { RealPlay } from '../../src/game/realPlay.ts'; import { setDifficulty } from '../../src/game/difficulty.ts';
+setDifficulty('normal');
+// a crossing of beat 7: he rides the light `ride` (its bunch hangs high) and dives under `meet` when it comes the other way. Lateness: the hand's, half of it for what he sees coming
+const [ride, meet, x0, y0, goal, tr] = [process.argv[2], process.argv[3], +process.argv[4], +process.argv[5], +process.argv[6], process.argv[7]];
+const LATE: Record<string, number> = { sure: 0.15, ordinary: 0.35, child: 0.6 };
+let sd = 11; const rnd = () => { sd = (sd * 1103515245 + 12345) & 0x7fffffff; return sd / 0x7fffffff; };
+function go(who: string, wait: number, log = false): string {
+  const s: any = new RealPlay('6-6', 1), p = s.p; p.x = x0; p.y = y0; p.vx = p.vy = 0;
+  for (let i = 0; i < 30 * wait; i++) s.frame({});
+  const w = s.e.pieces.find((q: any) => q.kind === 'fireflies'), B = (id: string) => w.bunches.find((q: any) => q.row.light === id), late = () => rnd() * LATE[who] / 2;
+  const hp = p.hp; let px = p.x, pr = B(ride).x, was = '', want = '', due = 0, near = 60 + rnd() * 60;
+  for (let i = 0; i < 30 * 40; i++) {
+    const r = B(ride), m = B(meet), v = (r.x - pr) * 30; pr = r.x;
+    // what he means to do now; his thumb gets there late
+    let k = 'stay';
+    if (p.grounded && p.x < x0 + 60) k = r.x - 12 - p.x < 330 && v > -5 ? 'right' : 'stay';
+    else { const dx = m.x - p.x, dive = p.swim && dx > -75 && dx < 100 + near; const out = p.x > goal - 170 && v < 15;
+      k = dive ? 'down' : out ? 'out' : p.x < r.x - 25 ? 'right' : p.x > r.x + 45 ? 'left' : 'stay'; }
+    if (k !== want) { want = k; due = s.t + late(); } if (s.t >= due) was = want;
+    const pad: any = was === 'right' ? { right: true } : was === 'left' ? { left: true } : was === 'down' ? { right: p.x < r.x + 60, down: p.y < m.y + 148 } : was === 'out' ? { right: true, jump: i % 14 < 8, press: i % 14 === 0 } : {};
+    s.frame(pad);
+    if (log && i % 4 === 0) console.log(s.t.toFixed(2), was, Math.round(p.x), Math.round(p.y), Math.round(p.vx), Math.round(p.vy), p.grounded ? 'on ' + s.standingOn : p.swim ? 'swim' : 'air', 'ride', Math.round(r.x), 'meet', Math.round(m.x), m.home);
+    if (p.hp >= hp && p.x - px > 40 && p.x > goal - 20) return 'over'; if (p.hp < hp || Math.abs(p.x - px) > 60) return `lost at ${Math.round(px / 50) * 50}`; px = p.x;
+    if (!p.swim && p.x > goal + 5 && p.y < y0 + 2) return 'over';
+  }
+  return 'time';
+}
+if (tr) { console.log(go(process.argv[8] ?? 'sure', +(process.argv[9] ?? 1), true)); process.exit(0); }
+for (const who of ['sure', 'ordinary', 'child']) { const c: Record<string, number> = {}; for (let k = 0; k < 100; k++) { const r = go(who, rnd() * 12); c[r] = (c[r] ?? 0) + 1; } console.log(ride, meet, who, JSON.stringify(c)); }
+process.exit(0);
