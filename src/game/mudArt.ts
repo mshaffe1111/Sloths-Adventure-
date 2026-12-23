@@ -85,7 +85,7 @@ const INK = '#29231f', CLAY = '#625a50', WET = '#ddd9cf';
 export const MUD_CLAY = { tone: '#6c675f', k: 0.6, shine: 0.5 } as const;
 /** this canvas's whole picture drawn toward the clay; what is clear stays clear. At a bake only */
 let copy: HTMLCanvasElement | null = null;
-function toClay(canvas: HTMLCanvasElement): void {
+export function toClay(canvas: HTMLCanvasElement): void {
   const g = canvas.getContext('2d'), c = (copy ??= document.createElement('canvas')), q = c.getContext('2d'), w = canvas.width, h = canvas.height;
   if (!g || !q || !w || !h) return;
   c.width = w; c.height = h;
