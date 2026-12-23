@@ -80,7 +80,7 @@ export const pullRow = (setting: Setting) => {
   const easy = setting === 'easy', g = easy ? 275 : 300, drop = 63, x0 = 1000;
   // the bank stands high, the chain goes down from it to the water
   const BANK = LAND - 140, vines = [0, 1, 2, 3].map((i) => ({ x: x0 - 60 + i * g, foot: BANK - 92 + i * drop })), rootX = vines[2].x - 40;
-  const x1 = vines[3].x + g + 60, last0 = x1 + 520, last = { x0: last0, vine: last0 + 330, x1: last0 + 820 };
+  const x1 = vines[3].x + g + 60, last0 = x1 + 520, last = { x0: last0, vine: last0 + 346, x1: last0 + 850 };
   return { g, x0, BANK, vines, root: [rootX, rootX + 130] as const, x1, last, width: last.x1 + 900 };
 };
 export function pullToyLayout(setting: Setting): DirectLayout {
@@ -97,9 +97,8 @@ export function pullToyLayout(setting: Setting): DirectLayout {
       },
       {
         name: 'B pull together', x0: T.x1, x1: T.width, floors: [land(T.x1, T.last.x0), bed(T.last.x0, T.last.x1), land(T.last.x1, T.width)], flags: [{ x: T.x1 + 200, floor: LAND }],
-        water: [{ kind: 'gray', x0: T.last.x0, x1: T.last.x1, y: TOP, bed: BED, roots: [{ x0: T.last.x0 + 84, x1: T.last.x0 + 254, up: 22 }] }],
-        roofLeaves: [{ vine: { x: T.last.vine, top: FOOT - 290, foot: FOOT - 8 }, light: { x: T.last.x0 + 410, r: 500, last: T.last.x0 + 150 }, kind: 'stuck', pull: ['firefly', 'heron', 'turtle', 'calf', 'manatee'] }],
-        inDark: [{ who: 'turtle', x: T.last.x0 + 140, y: TOP - 22 }],
+        water: [{ kind: 'gray', x0: T.last.x0, x1: T.last.x1, y: TOP, bed: BED, roots: [{ x0: T.last.x0 + 84, x1: T.last.x0 + 298, up: 22 }] }],
+        roofLeaves: [{ vine: { x: T.last.vine, top: FOOT - 290, foot: FOOT - 8 }, light: { x: T.last.x0 + 430, r: 520, last: T.last.x0 + 150 }, kind: 'stuck', pull: ['firefly', 'heron', 'turtle', 'calf', 'manatee'] }],
         says: [{ x: T.x1 + 100, text: LEAF_WORDS.stuck, on: ROOF_MOMENTS.stuck }],
       },
     ],

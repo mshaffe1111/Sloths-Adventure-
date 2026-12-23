@@ -55,6 +55,8 @@ export const ROOF = {
 /** the pull together: the first comes this long after it sticks, each next one this long after the one before, the last one pulls this long after she has it,
  *  and the roof is open this long after that (s). A tug takes this much off the wait for the next */
 export const PULL = { first: 0.9, each: 0.85, takes: 0.7, opens: 1.3, tug: 0.3 } as const;
+/** the wood the heron and the turtle dig their feet into: behind the vine (the side away from its light), from `near` to `far` px off it, at most `up` px over the water */
+export const HAUL_ROOM = { near: 56, far: 220, up: 70 } as const;
 /** the moments a leaf publishes, for a line that waits on one (direct/lay.ts Say.on): one has opened; a heavy one has shut again; the whole roof is open */
 export const ROOF_MOMENTS = { open: 'roof:open', shut: 'roof:shut', stuck: 'roof:stuck', noon: 'roof:noon' } as const;
 
@@ -178,6 +180,10 @@ export function roofFaults(leaves: readonly RoofLeaf[], sits: readonly InDark[],
     if (r.kind !== 'stuck' && r.pull) bad.push(`${name}: only a leaf that sticks has anybody to pull it`);
     if (r.kind === 'stuck' && !(r.pull && r.pull.length >= 2 && r.pull.length <= 6)) bad.push(`${name}: a leaf that sticks needs 2 to 6 to pull it: with one it is no help, with more he waits too long`);
     for (const who of r.pull ?? []) if (!WHO.includes(who)) bad.push(`${name}: nobody is called '${who}' (${WHO.join(', ')})`);
+    if (r.kind === 'stuck') {
+      const back = r.light.x < x ? 1 : -1, [a, b] = [x + back * HAUL_ROOM.near, x + back * HAUL_ROOM.far].sort((p, q) => p - q);
+      if (!solid.some((p) => p.x <= a && p.x + p.width >= b && p.y < w.y && w.y - p.y <= HAUL_ROOM.up)) bad.push(`${name}: they who pull have nowhere to stand: a root or a bank behind its vine, from x ${a} to ${b}, at most ${HAUL_ROOM.up} px over the water`);
+    }
     if (r.kind !== 'heavy') { if (r.shuts !== undefined) bad.push(`${name}: only a heavy one shuts`); continue; }
     const shuts = r.shuts ?? ROOF.shuts;
     if (!(shuts >= ROOF.shutsLeast && shuts <= ROOF.shutsMost)) bad.push(`${name} shuts in ${shuts} s: ${ROOF.shutsLeast} to ${ROOF.shutsMost}`);

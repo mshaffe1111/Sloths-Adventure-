@@ -30,7 +30,7 @@ const SHOTS = [
   ['6-81', 'heavy', async (g) => { await g.hang(4); await g.step(1400); await g.shot('6-heavy-open'); await g.leap(900); await g.shot('7-heavy-going'); await g.step(900); await g.shot('8-heavy-last-of-the-light'); }],
   ['6-82', 'chain', async (g) => { await g.stand(0, -160, true); await g.shot('9-chain-from-the-flag'); await g.hang(1); await g.step(1300); await g.shot('10-chain-second'); await g.leap(500); await g.shot('11-chain-leap'); }],
   ['6-82', 'view', async (g) => { for (const i of [0, 1, 2]) { await g.hang(i); for (const s of [1, 2, 4]) { await g.step(s === 4 ? 2000 : 1000); await g.shot(`view-${i}-${s}s`); } } }],
-  ['6-82', 'pull', async (g) => { await g.hang(4); await g.step(1300); await g.shot('12-stuck-flicker'); await g.step(1700); await g.shot('13-three-of-them'); await g.step(1500); await g.shot('14-she-has-it'); await g.step(4200); await g.shot('15-noon'); }],
+  ['6-82', 'pull', async (g) => { await g.hang(4); await g.step(1300); await g.shot('12-stuck-flicker'); await g.step(2200); await g.shot('13-three-of-them'); await g.step(1700); await g.shot('14-she-has-it'); await g.step(850); await g.shot('15-over-they-go'); await g.step(3600); await g.shot('16-noon'); }],
 ];
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
 const errors = [];

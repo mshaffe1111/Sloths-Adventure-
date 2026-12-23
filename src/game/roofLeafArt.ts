@@ -7,16 +7,19 @@
 import type { Who } from './roofLeaf.ts';
 
 export const ROOF_FRAMES = {
-  bigLeaf: { w: 460, h: 176, n: 1, what: 'one leaf as big as a house, from under, its stalk (the hinge) at the left; the vine is tied two thirds along it' },
-  bigHole: { w: 520, h: 190, n: 1, what: 'the gap in the roof with noon in it, dark leaves hanging in round its rim' },
+  canopy: { w: 640, h: 420, n: 1, what: 'the shut roof: leaf over leaf, dark, ragged underneath; it runs on up out of the picture and repeats across' },
+  bigLeaf: { w: 460, h: 176, n: 1, what: 'one leaf as big as a house, from under, its stalk (the hinge) at the left' },
+  bigHole: { w: 560, h: 300, n: 1, what: 'the gap in the roof with noon in it, dark leaves hanging in round its rim' },
   shutRoof: { w: 520, h: 120, n: 1, what: 'the same place shut: overlapped dark leaves, one thread of light between two' },
   vine: { w: 30, h: 640, n: 1, what: 'the vine, pale worn bark, claw marks low on it, a curled foot; as long as it hangs, taken from its foot up' },
   beam: { w: 150, h: 256, n: 1, what: 'one beam of noon, slanting, soft at both sides' },
   bit: { w: 16, h: 10, n: 1, what: 'a scrap of leaf coming down in the light as a heavy leaf starts to go' },
   eyes: { w: 34, h: 16, n: 3, what: 'two sleepy eyes in the dark: open, half shut, shut' },
   turtle: { w: 96, h: 60, n: 2, what: 'a big old turtle sitting, blinking in the light: eyes open, eyes shut' },
-  heron: { w: 92, h: 150, n: 2, what: 'a heron standing; and leaning back with the vine in its beak' },
-  calf: { w: 136, h: 104, n: 2, what: 'the manatee\'s calf at the top of the water: looking up; pushing' },
+  heron: { w: 92, h: 150, n: 1, what: 'a heron standing' },
+  heronPull: { w: 150, h: 104, n: 1, what: 'the heron hauling: feet dug in, leaning right back, neck out straight and low, the vine in its bill' },
+  turtlePull: { w: 104, h: 66, n: 1, what: 'the turtle hauling: neck right out, somebody\'s tail in its beak, back feet dug in' },
+  calf: { w: 136, h: 104, n: 2, what: 'the manatee\'s calf at the top of the water: looking up; hauling, eyes shut tight' },
   manatee: { w: 250, h: 160, n: 2, what: 'the old manatee\'s head and shoulders out of the water: chewing; the vine\'s end in her mouth' },
   firefly: { w: 44, h: 44, n: 1, what: 'Flicker: a firefly and his small glow' },
 } as const;
@@ -39,8 +42,8 @@ export function pic(name: RoofFrame, i = 0): HTMLCanvasElement | null {
   return c;
 }
 /** bake what a stage needs as it starts, never in play */
-export function warmRoof(who: Iterable<Who>): void {
-  for (const n of ['bigLeaf', 'bigHole', 'shutRoof', 'vine', 'beam', 'bit', 'eyes', ...new Set(who)] as RoofFrame[]) for (let i = 0; i < ROOF_FRAMES[n].n; i++) pic(n, i);
+export function warmRoof(who: Iterable<Who>, pull = false): void {
+  for (const n of ['canopy', 'bigLeaf', 'bigHole', 'shutRoof', 'vine', 'beam', 'bit', 'eyes', ...new Set(who), ...(pull ? ['heronPull', 'turtlePull'] : [])] as RoofFrame[]) for (let i = 0; i < ROOF_FRAMES[n].n; i++) pic(n, i);
 }
 export function paintRoof(name: RoofFrame, i: number, g: CanvasRenderingContext2D): void { PAINT[name](g, ROOF_FRAMES[name].w, ROOF_FRAMES[name].h, i); }
 
@@ -62,13 +65,25 @@ const eye = (g: G, x: number, y: number, r: number, open: boolean) => {
   // (a sleepy lid over the top third)
   g.strokeStyle = INK; g.lineWidth = 2; g.beginPath(); g.moveTo(x - r, y - r * 0.4); g.lineTo(x + r, y - r * 0.4); g.stroke();
 };
+/** the gap's middle, from its picture's top (px) */
+const HOLE_Y = 130;
 const PAINT: Record<RoofFrame, (g: G, w: number, h: number, i: number) => void> = {
-  bigLeaf(g, w, h) { leaf(g, 6, h / 2, w - 12, h * 0.8, 0, '#3b6b3c', '#86ac62', 4); g.strokeStyle = '#cdb98d'; g.lineWidth = 7; g.beginPath(); g.moveTo(w * 0.64, h * 0.36); g.lineTo(w * 0.7, h * 0.64); g.stroke(); },
+  bigLeaf(g, w, h) { leaf(g, 6, h / 2, w - 12, h * 0.8, 0, '#3b6b3c', '#86ac62', 4); },
+  canopy(g, w, h) {
+    g.fillStyle = '#12241a'; g.fillRect(0, 0, w, h - 96);
+    // (leaf over leaf, each drawn again one width to either side so that it repeats with no join; the lowest hang ragged)
+    const cols = ['#15291d', '#1a3222', '#1f3b28', '#183021', '#234430'];
+    let r = 7; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647;
+    for (let row = 0; row < 7; row++) for (let k = 0; k < 8; k++) {
+      const x = ((k + (row % 2) * 0.5) / 8) * w + (rnd() - 0.5) * 34, y = 6 + row * 48 + rnd() * 22, l = 120 + rnd() * 70, a = (rnd() < 0.5 ? 0.35 : Math.PI - 0.35) + (rnd() - 0.5) * 0.5, c = cols[(row + k * 2) % 5];
+      for (const dx of [-w, 0, w]) leaf(g, x + dx, y, l, 58, a, c, '#2d5236', 2.6);
+    }
+  },
   bigHole(g, w, h) {
-    const m = w / 2, y = h * 0.44, s = g.createRadialGradient(m, y, 10, m, y, 190);
+    const m = w / 2, y = HOLE_Y, s = g.createRadialGradient(m, y, 10, m, y, 190);
     s.addColorStop(0, '#fffdf0'); s.addColorStop(0.55, '#fbefb4'); s.addColorStop(1, 'rgba(244, 224, 150, 0)');
     g.save(); g.translate(m, y); g.scale(1, 0.4); g.translate(-m, -y); g.fillStyle = s; g.beginPath(); g.arc(m, y, 190, 0, 7); g.fill(); g.restore();
-    for (const [x, up, l, th, a, c] of [[4, -30, 190, 62, 0.34, '#1f3f28'], [w - 4, -32, 190, 62, Math.PI - 0.34, '#234630'], [70, -72, 190, 56, 0.16, '#1a3522'], [w - 70, -70, 190, 56, Math.PI - 0.16, '#1c3825'], [0, 22, 150, 50, -0.06, '#2b5234'], [w, 24, 150, 50, Math.PI + 0.06, '#2b5234']] as const) leaf(g, x, y + up, l, th, a, c, '#3f6b41');
+    for (const [x, up, l, th, a, c] of [[24, -30, 190, 62, 0.34, '#1f3f28'], [w - 24, -32, 190, 62, Math.PI - 0.34, '#234630'], [90, -72, 190, 56, 0.16, '#1a3522'], [w - 90, -70, 190, 56, Math.PI - 0.16, '#1c3825'], [20, 22, 150, 50, -0.06, '#2b5234'], [w - 20, 24, 150, 50, Math.PI + 0.06, '#2b5234']] as const) leaf(g, x, y + up, l, th, a, c, '#3f6b41');
   },
   shutRoof(g, w, h) {
     for (const [x, y, l, a, c] of [[4, h * 0.3, 260, 0.1, '#1a3522'], [w - 4, h * 0.28, 260, Math.PI - 0.12, '#1c3825'], [90, h * 0.62, 240, -0.08, '#234630'], [w - 60, h * 0.64, 250, Math.PI + 0.06, '#1f3f28']] as const) leaf(g, x, y, l, 74, a, c, '#355c39');
@@ -102,15 +117,31 @@ const PAINT: Record<RoofFrame, (g: G, w: number, h: number, i: number) => void> 
     g.strokeStyle = '#94804d'; g.lineWidth = 3; g.beginPath(); g.moveTo(24, h - 14); g.lineTo(28, 18); g.moveTo(44, h - 14); g.lineTo(44, 12); g.moveTo(60, h - 14); g.lineTo(58, 20); g.moveTo(12, h - 28); g.quadraticCurveTo(40, h - 40, 69, h - 28); g.stroke();
     eye(g, 86, h - 33, 3.8, i === 0);
   },
-  heron(g, w, h, i) {
+  heron(g, _w, h) {
     g.strokeStyle = INK; g.lineWidth = 5; g.beginPath(); g.moveTo(34, h - 44); g.lineTo(32, h - 2); g.moveTo(46, h - 44); g.lineTo(50, h - 2); g.stroke();
     g.strokeStyle = '#c4a25a'; g.lineWidth = 2.4; g.beginPath(); g.moveTo(34, h - 44); g.lineTo(32, h - 2); g.moveTo(46, h - 44); g.lineTo(50, h - 2); g.stroke();
-    const lean = i ? -12 : 0;
     blob(g, '#8fa3b4', () => { g.moveTo(8, h - 46); g.bezierCurveTo(12, h - 82, 44, h - 88, 58, h - 70); g.bezierCurveTo(60, h - 50, 40, h - 36, 8, h - 46); });
-    blob(g, '#e8ecea', () => { g.moveTo(44, h - 74); g.bezierCurveTo(66 + lean, h - 92, 40 + lean, 44, 56 + lean, 24); g.bezierCurveTo(64 + lean, 14, 74 + lean, 22, 68 + lean, 34); g.bezierCurveTo(56 + lean, 52, 74 + lean, h - 84, 58, h - 62); });
-    blob(g, '#e0a63e', () => { g.moveTo(68 + lean, 23); g.lineTo(91 + lean, 30 - (i ? 8 : 0)); g.lineTo(67 + lean, 31); }, 1.8);
-    g.strokeStyle = '#2b3340'; g.lineWidth = 3; g.beginPath(); g.moveTo(62 + lean, 20); g.quadraticCurveTo(46 + lean, 14, 36 + lean, 20); g.stroke();
-    eye(g, 63 + lean, 25, 3.2, true);
+    blob(g, '#e8ecea', () => { g.moveTo(44, h - 74); g.bezierCurveTo(66, h - 92, 40, 44, 56, 24); g.bezierCurveTo(64, 14, 74, 22, 68, 34); g.bezierCurveTo(56, 52, 74, h - 84, 58, h - 62); });
+    blob(g, '#e0a63e', () => { g.moveTo(68, 23); g.lineTo(91, 30); g.lineTo(67, 31); }, 1.8);
+    g.strokeStyle = '#2b3340'; g.lineWidth = 3; g.beginPath(); g.moveTo(62, 20); g.quadraticCurveTo(46, 14, 36, 20); g.stroke();
+    eye(g, 63, 25, 3.2, true);
+  },
+  heronPull(g, w, h) {
+    for (const [c, lw] of [[INK, 5], ['#c4a25a', 2.4]] as const) { g.strokeStyle = c; g.lineWidth = lw; g.lineCap = 'round'; g.beginPath(); g.moveTo(44, h - 46); g.lineTo(72, h - 3); g.moveTo(54, h - 44); g.lineTo(88, h - 3); g.stroke(); }
+    blob(g, '#8fa3b4', () => { g.moveTo(4, h - 40); g.bezierCurveTo(4, h - 78, 40, h - 96, 62, h - 78); g.bezierCurveTo(70, h - 56, 44, h - 36, 4, h - 40); });
+    blob(g, '#e8ecea', () => { g.moveTo(50, h - 80); g.bezierCurveTo(72, h - 78, 92, h - 58, 112, h - 47); g.bezierCurveTo(124, h - 44, 124, h - 30, 112, h - 31); g.bezierCurveTo(88, h - 38, 70, h - 56, 54, h - 58); });
+    blob(g, '#e0a63e', () => { g.moveTo(118, h - 44); g.lineTo(w - 2, h - 34); g.lineTo(117, h - 33); }, 1.8);
+    g.strokeStyle = '#2b3340'; g.lineWidth = 3; g.beginPath(); g.moveTo(108, h - 46); g.quadraticCurveTo(92, h - 62, 80, h - 60); g.stroke();
+    // (its eye shut tight)
+    g.strokeStyle = INK; g.lineWidth = 2; g.beginPath(); g.moveTo(107, h - 42); g.lineTo(113, h - 39); g.lineTo(107, h - 37); g.stroke();
+  },
+  turtlePull(g, w, h) {
+    blob(g, '#6f8f58', () => { g.moveTo(14, h - 16); g.lineTo(30, h - 1); g.lineTo(42, h - 3); g.lineTo(32, h - 20); }, 2);
+    blob(g, '#6f8f58', () => { g.moveTo(50, h - 18); g.lineTo(70, h - 1); g.lineTo(82, h - 4); g.lineTo(66, h - 22); }, 2);
+    blob(g, '#7c9c62', () => { g.moveTo(62, h - 34); g.bezierCurveTo(74, h - 40, 84, h - 46, 92, h - 48); g.bezierCurveTo(104, h - 48, 104, h - 32, 94, h - 32); g.bezierCurveTo(84, h - 30, 76, h - 22, 64, h - 20); });
+    blob(g, '#6b5a35', () => { g.moveTo(3, h - 22); g.bezierCurveTo(-2, 8, 60, -8, 71, h - 28); g.bezierCurveTo(54, h - 14, 24, h - 10, 3, h - 22); });
+    g.strokeStyle = '#94804d'; g.lineWidth = 3; g.beginPath(); g.moveTo(20, h - 18); g.lineTo(22, 22); g.moveTo(40, h - 18); g.lineTo(38, 13); g.moveTo(56, h - 22); g.lineTo(52, 20); g.moveTo(8, h - 34); g.quadraticCurveTo(36, h - 44, 66, h - 38); g.stroke();
+    g.strokeStyle = INK; g.lineWidth = 2; g.beginPath(); g.moveTo(88, h - 44); g.lineTo(94, h - 41); g.lineTo(88, h - 39); g.stroke();
   },
   // (the two in the water are drawn whole: what is under its top is seen through it. Their waterline: 42 px over the calf's foot, 52 over hers)
   calf(g, w, h, i) {
@@ -118,7 +149,7 @@ const PAINT: Record<RoofFrame, (g: G, w: number, h: number, i: number) => void> 
     blob(g, '#84959a', () => { g.moveTo(74, h - 26); g.quadraticCurveTo(66, h - 2, 52, h - 2); g.quadraticCurveTo(50, h - 18, 60, h - 32); }, 2);
     blob(g, '#b6c2c2', () => g.ellipse(119, h - 58, 13, 11, 0.2, 0, 7), 1.8);
     for (const x of [115, 123]) { g.fillStyle = INK; g.beginPath(); g.arc(x, h - 62, 1.8, 0, 7); g.fill(); }
-    eye(g, 98, h - 71, 4, true);
+    if (i) { g.strokeStyle = INK; g.lineWidth = 2; g.beginPath(); g.moveTo(94, h - 78); g.lineTo(101, h - 74); g.lineTo(94, h - 71); g.stroke(); } else eye(g, 98, h - 71, 4, true);
   },
   manatee(g, w, h, i) {
     blob(g, '#7f8f92', () => { g.moveTo(4, h - 46); g.bezierCurveTo(20, h - 96, 92, h - 112, 140, h - 122); g.bezierCurveTo(182, h - 156, 246, h - 134, 246, h - 92); g.bezierCurveTo(246, h - 62, 214, h - 56, 192, h - 34); g.bezierCurveTo(150, h - 2, 50, h + 2, 4, h - 46); }, 3.2);
@@ -147,10 +178,34 @@ export function stampRoof(ctx: G, name: RoofFrame, i: number, x: number, y: numb
   if (dir > 0) { ctx.drawImage(c, x - f.w / 2, y - f.h, f.w, f.h); return; }
   ctx.save(); ctx.translate(x, y); ctx.scale(-1, 1); ctx.drawImage(c, -f.w / 2, -f.h, f.w, f.h); ctx.restore();
 }
-/** the roof over one light: the gap and its leaf. `x` the light's middle, `y` the roof, `vx` the vine's line, `k` how far open (over 1 as a tug jerks it) */
-export function drawRoof(ctx: G, x: number, y: number, vx: number, k: number, t: number): void {
+/** a picture turned by `a` (rad) about its foot, `ax` along it from its middle: somebody leaning back, or tumbling. `cy`: turned about a point this far up instead */
+export function stampLean(ctx: G, name: RoofFrame, i: number, x: number, y: number, dir: 1 | -1, a: number, ax = 0, cy = 0): void {
+  const c = pic(name, i), f = ROOF_FRAMES[name];
+  if (!c) return;
+  ctx.save(); ctx.translate(x + ax * dir, y - cy); ctx.scale(dir, 1); ctx.rotate(a); ctx.drawImage(c, -f.w / 2 - ax, -f.h + cy, f.w, f.h); ctx.restore();
+}
+/** the shut roof from `a` to `b`, its ragged underside at `y`, on up to `up` (the picture's top): one tile across, and plain dark over it */
+export function drawCanopy(ctx: G, a: number, b: number, y: number, up: number): void {
+  const c = pic('canopy'), f = ROOF_FRAMES.canopy;
+  if (!c || b <= a) return;
+  const d = c.width / f.w, top = y + 34 - f.h, from = Math.max(top, up), sy = (from - top) * d;
+  if (from < y + 34) for (let k = Math.floor(a / f.w); k * f.w < b; k++) {
+    const x0 = Math.max(a, k * f.w), x1 = Math.min(b, (k + 1) * f.w);
+    ctx.drawImage(c, (x0 - k * f.w) * d, sy, (x1 - x0) * d, c.height - sy, x0, from, x1 - x0, y + 34 - from);
+  }
+  if (up < top) { ctx.fillStyle = '#12241a'; ctx.fillRect(a, up, b - a, top - up + 1); }
+}
+/** the vine's end pulled tight, from his hold's foot to the mouth that has it */
+export function drawTail(ctx: G, x: number, y: number, tx: number, ty: number): void {
+  const c = pic('vine'), f = ROOF_FRAMES.vine, len = Math.hypot(tx - x, ty - y);
+  if (!c || len < 4) return;
+  const d = c.width / f.w;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(-Math.atan2(tx - x, ty - y)); ctx.drawImage(c, 0, 40 * d, c.width, len * d, -f.w / 2, 0, f.w, len); ctx.restore();
+}
+/** the roof over one light: the gap and its leaf. `x` the light's middle, `y` the roof, `vx` the vine's line, `k` how far open (over 1 as a tug jerks it), `gone`: how much of the whole roof is */
+export function drawRoof(ctx: G, x: number, y: number, vx: number, k: number, t: number, gone = 0): void {
   const hole = pic('bigHole'), shut = pic('shutRoof'), big = pic('bigLeaf'), fh = ROOF_FRAMES.bigHole, fs = ROOF_FRAMES.shutRoof, fb = ROOF_FRAMES.bigLeaf, g = ctx.globalAlpha;
-  if (hole && k > 0.02) { ctx.globalAlpha = g * Math.min(1, k * 2.4); ctx.drawImage(hole, x - fh.w / 2, y - fh.h * 0.44, fh.w, fh.h); ctx.globalAlpha = g; }
+  if (hole && k > 0.02 && gone < 1) { ctx.globalAlpha = g * Math.min(1, k * 2.4) * (1 - gone); ctx.drawImage(hole, x - fh.w / 2, y - HOLE_Y, fh.w, fh.h); ctx.globalAlpha = g; }
   if (shut && k < 0.4) { ctx.globalAlpha = g * (1 - k / 0.4); ctx.drawImage(shut, x - fs.w / 2, y - fs.h / 2, fs.w, fs.h); ctx.globalAlpha = g; }
   if (!big) return;
   // (hinged on the side behind him, over the vine's far side; it folds as it goes down, so open it hangs short and never before the way on)
@@ -162,16 +217,12 @@ export function drawRoof(ctx: G, x: number, y: number, vx: number, k: number, t:
   ctx.drawImage(big, 0, -fb.h / 2, fb.w * fold, fb.h);
   ctx.restore();
 }
-/** the whole roof open: gaps either side of the last one, a beam under each, and noon's own warmth over all of it; `k` how far it has come */
-export function drawNoon(ctx: G, x: number, y: number, foot: number, k: number): void {
-  const hole = pic('bigHole'), beam = pic('beam'), f = ROOF_FRAMES.bigHole, g = ctx.globalAlpha;
-  if (!hole || !beam || k <= 0) return;
-  for (const [dx, w] of [[-640, 300], [-330, 250], [60, 330], [400, 280], [700, 240]] as const) {
-    ctx.globalAlpha = g * k;
-    if (dx !== 60) ctx.drawImage(hole, x + dx - f.w * 0.4, y - 20 - f.h * 0.35, f.w * 0.8, f.h * 0.8);
-    ctx.globalAlpha = g * k * 0.8;
-    ctx.drawImage(beam, x + dx - w * 0.4, y, w, foot - y);
-  }
+/** the whole roof open: beams of noon down through all of it, about `x`, from `y` to the water; `k` how far it has come */
+export function drawNoon(ctx: G, x: number, y: number, foot: number, k: number, x0: number, x1: number): void {
+  const beam = pic('beam'), g = ctx.globalAlpha;
+  if (!beam || k <= 0) return;
+  ctx.globalAlpha = g * k * 0.85;
+  for (const [dx, w] of [[-520, 260], [-230, 210], [70, 280], [380, 230], [680, 240]] as const) if (x + dx + w * 0.6 > x0 && x + dx - w * 0.4 < x1) ctx.drawImage(beam, x + dx - w * 0.4, y, w, foot - y);
   ctx.globalAlpha = g;
 }
 /** noon's warmth over the whole picture, `k` how far it has come: one plain fill that only ever adds light */

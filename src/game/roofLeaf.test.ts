@@ -235,6 +235,10 @@ test('from one leaf to the next: what the rows credit is what he can do; with th
       r.frame({ right: true, ...(leaf ? { jump: true } : {}) });
     }
   });
+  // (the cliff the hand found, tools/difficulty/leafHand.ts --sweep: 60 px lower, 440 px apart is his and 480 is not)
+  const pair = (gap: number) => catches({ vine: { x: 0, top: 300, foot: 600 }, light: { x: 0, r: 200 }, kind: 'heavy' }, { vine: { x: gap, top: 360, foot: 660 }, light: { x: 0, r: 200 }, kind: 'heavy' }, true);
+  setDifficulty('normal');
+  assert.ok(pair(440) && !pair(480), '440 yes, 480 no');
   const far = letGo(true).find((q) => q.y > 60)!, near = letGo(false).find((q) => q.y > 60)!;
   assert.ok(far.x > near.x + 80, `the leaf carries him ${Math.round(far.x)} px where the fall is ${Math.round(near.x)}`);
 });
@@ -266,6 +270,7 @@ test('the rows: every bad one throws, in words; the toys are right on both setti
     [/only a leaf that sticks has anybody to pull it/, (r) => (r.pull = ['heron', 'turtle'])],
     [/a leaf that sticks needs 2 to 6 to pull it/, (r) => { r.kind = 'stuck'; r.pull = ['heron']; }],
     [/nobody is called 'whale'/, (r) => { r.kind = 'stuck'; r.pull = ['heron', 'whale' as never]; }],
+    [/they who pull have nowhere to stand: a root or a bank behind its vine, from x 540 to 704/, (r) => { r.kind = 'stuck'; r.vine.x = 760; r.vine.foot = 690; r.pull = ['heron', 'turtle']; }],
     [/cannot swim out of the gray in time/, (r, L) => { wide(L); r.vine.x = 700; r.light.x = 760; r.light.r = 700; r.light.last = 1400; }],
     [/their vines are under 150 px apart/, (r, L) => L.beats[0].roofLeaves!.push({ ...r, vine: { ...r.vine, x: 640 } })],
     [/two leaves that stick/, (r, L) => { r.kind = 'stuck'; r.pull = ['heron', 'turtle']; L.beats[0].roofLeaves!.push({ ...r, vine: { ...r.vine, x: 300 }, light: { x: 860, r: 240 } }); }],
