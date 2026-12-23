@@ -35,6 +35,8 @@ interface MoodLook {
   /** the night laid on the great tree, whose wood is painted violet already (w5NightWood.ts; unset: as painted), and how much moonlit moss
    *  its thin boughs carry (0 none .. 1) */
   wood?: string;
+  /** the colour of a bough or a fallen trunk he walks on where no great tree stands: of one wood with the painted trees behind it (unset: `wood`, at half) */
+  limb?: string;
   rim?: number;
   /** how bright the moon lies along the great tree's top edges (0 none .. 1) */
   edgeLight?: number;
@@ -48,7 +50,7 @@ interface MoodLook {
 }
 /** the most the wash may weigh where he stands (the wash's middle stop) */
 export const WASH_ON_HIM = 0.1;
-const TEA: MoodLook = { wash: [[255, 186, 104, 0.1], [255, 160, 100, 0.03], [80, 30, 50, 0.1]], sun: 0, base: 'dusk', grade: 'rgba(74, 24, 56, 0.25)', bark: 'rgba(50, 34, 84, 0.6)', wood: 'rgba(120, 62, 62, 0.55)', mist: [158, 112, 122], deep: [38, 22, 32], lights: 1 };
+const TEA: MoodLook = { wash: [[255, 186, 104, 0.1], [255, 160, 100, 0.03], [80, 30, 50, 0.1]], sun: 0, base: 'dusk', grade: 'rgba(74, 24, 56, 0.25)', bark: 'rgba(50, 34, 84, 0.6)', wood: 'rgba(110, 58, 60, 0.5)', limb: 'rgba(146, 84, 84, 0.58)', mist: [158, 112, 122], deep: [38, 22, 32], lights: 1 };
 export const MOOD_LOOK: Record<LightMood, MoodLook> = {
   gold: { wash: [[255, 214, 128, 0.1], [255, 190, 120, 0.04], [255, 170, 150, 0.02]], sun: 1, base: 'gold', mist: [232, 198, 184], deep: [46, 28, 22], lights: 0.25 },
   dusk: { wash: [[255, 170, 120, 0.14], [203, 137, 147, 0.09], [130, 80, 150, 0.16]], sun: 0, base: 'dusk', grade: 'rgba(224, 138, 112, 0.07)', bark: 'rgba(96, 48, 138, 0.5)', wood: 'rgba(110, 60, 80, 0.4)', mist: [186, 146, 176], deep: [48, 32, 42], lights: 0.6 },
@@ -57,7 +59,7 @@ export const MOOD_LOOK: Record<LightMood, MoodLook> = {
   // the tea hour: amber low between the trees, lamps on white cloths
   hall: TEA, clearing: TEA,
   // and dusk down on it: plum, so the lanterns are the light
-  late: { wash: [[255, 170, 110, 0.05], [120, 60, 120, 0.05], [46, 16, 60, 0.16]], sun: 0, base: 'dusk', grade: 'rgba(40, 12, 66, 0.5)', bark: 'rgba(44, 24, 84, 0.6)', wood: 'rgba(70, 34, 60, 0.6)', mist: [104, 66, 112], deep: [24, 11, 30], lights: 1 },
+  late: { wash: [[255, 170, 110, 0.05], [120, 60, 120, 0.05], [46, 16, 60, 0.16]], sun: 0, base: 'dusk', grade: 'rgba(40, 12, 66, 0.5)', bark: 'rgba(44, 24, 84, 0.6)', wood: 'rgba(60, 28, 56, 0.5)', limb: 'rgba(112, 62, 70, 0.62)', mist: [104, 66, 112], deep: [24, 11, 30], lights: 1 },
   // the blue hour
   evening: { wash: [[90, 120, 220, 0.1], [50, 74, 180, 0.1], [22, 32, 100, 0.28]], sun: 0, base: 'twilight', grade: 'rgba(16, 32, 98, 0.62)', bark: 'rgba(20, 35, 110, 0.55)', wood: 'rgba(0, 14, 58, 0.45)', rim: 0.85, edgeLight: 0.2, mist: [92, 102, 176], deep: [16, 18, 42], lights: 1 },
   moon: { wash: [[190, 210, 255, 0.08], [110, 130, 220, 0.08], [26, 34, 104, 0.3]], sun: 0, base: 'night', grade: 'rgba(26, 36, 96, 0.12)', bark: 'rgba(20, 40, 150, 0.55)', wood: 'rgba(0, 26, 104, 0.45)', rim: 0.8, edgeLight: 0.85, mist: [58, 82, 130], deep: [11, 16, 36], lights: 1, shafts: 1, snow: 1 },
