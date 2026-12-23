@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Wed 12-23, 10:08 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Wed 12-23, 10:20 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead's branch is `claude/practical-hopper-ddpvwh` (this session can push only there). Helpers read RULES.md, the cards and the methods from
@@ -110,6 +110,9 @@ has gone through it at phone size, start to finish, both shapes, AND Matt has se
 - **9:56 AM: MATT GAVE HIS WORLD 6 MAINS** (`design/v2/w6-choice/matt-picks.txt`). THE PLAN IS WRITTEN: `design/v2/w6-plan.md` (main + best of the other two, rulings, 16 pieces in order, 3 of them BUILT). First pieces out: THE V (ENG-W6A, briefs-1223/w6-v.txt), THE CLAW (ENG-STEPFOOT, w6-claw.txt). 6-1 can start first.
   10:02: 5-6's cold read (ENG-STEPFOOT, stills opened): the last two butlers catch him from behind: DIRECT-56 cures it before its hash, with three of Dot's lines; the bank cut at x 9,590 to ENG-LIGHT. 5-5's pots now under 5 s for a sure hand (c3e4c9b4d). 5-8's card cured (ENG-W5T 5b4055b93, ACCEPTED). w5MoonStamp red explained: the old "three pools" test.
   10:06: the lead PLAYED 5-8 (17074a855 + join): Normal 247 s, Easy 348 s, both shapes, door, no heart lost. ACCEPTED by eye. 5-9 e464ae72e: hearts and last scene ACCEPTED from stills; are the painted trees missing for a moment after a jump? asked of REL-51 and DIRECT-59.
+  10:20: ENG-LIGHT d3fd49ac0 ACCEPTED by eye (ten frames, four whole plays); its last hash ~10:35, first and alone into the join. REL-51: 5-4, 5-5, 5-7, 5-8, 5-9 all within 1.08x of 4-3 (REPORTED). DIFFICULTY, honest count (ENG-BOTS2 9934e22af, bots that no longer stare): 5-5, 5-7, 5-8 cost
+  nothing on Normal, 5-9 is under 2:00 in 30 of 72 plays. Ordered: 5-9 one more room as its crux; 5-5 two harder places; 5-8 one; 5-7's was ordered already; 5-6 (dry strip between every two butlers, 9e98c0c9d) gets a longer dash. From now on a level's difficulty = THE HAND OVER THE WHOLE LEVEL (lost tries for sure / ordinary / child), ENG-BOTS2 builds that table.
+  Live-levels check (DIRECT-58) found the table cards of 5-1, 5-2, 5-3 gone on the join: being cured with a test. **NEW CLOCK: hashes 5-6, 5-7 11:30; 5-5, 5-8 11:40; 5-9 11:50; J9 ~12:30; full set home ~1:20 PM** (four shares + paintcheck on three + bots on five machines + one spare).
 
 ## Lanes (all on Opus 5.6; all running from 6:26 AM 12-23 but the resting ones)
 DIRECT-55 session_01FhBbYMTA8EL4Qp4ya7AH7K | DIRECT-56 session_01FhBbYKFw9T7FoCtTwYtyMt | DIRECT-57 session_01FhBbYNQ57hHgAAczi5PGfS | DIRECT-58 session_01FhBbYM5cpzCauXkxtV3aSX |

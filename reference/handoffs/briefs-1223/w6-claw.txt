@@ -12,7 +12,7 @@ Straight up or down on a vine always climbs (STAGE-RULES): nothing here may chan
 if it clashes, propose, do not choose.
 HAVE, read first: direct/lay.ts Root (hang and creep), rope.ts, engine.ts updateRope and the catch out of a glide (about lines 2219 and 2610; P2 and P3 read it, nobody tried it), physics.ts canGrabSwing.
 WHAT A LEVEL WRITES: one row on a root: may he roll, may he catch, round at which end. The marked root LOOKS different from bare wood by shape: claw-worn, pale (ruling 5). Code-drawn stand-in.
-PROOF: a toy stage with all four over clear water, then over gray; bots that must use each; the shared hand (3816c9b69) with its misses for a sure, an ordinary and a child hand on each move; planted faults that go red;
+PROOF: a toy stage with all four over clear water, then over gray; bots that must use each; the shared hand (tools/difficulty/hand.ts at 3816c9b6903a12cfb55355d0b4009dafe3737b13, branch t-direct-58) with its misses for a sure, an ordinary and a child hand on each move; planted faults that go red;
 stills in both shapes you looked at; upright, he and the next hold are both in view; drawcheck; the lock (no live stage moves); tsc; generality. Slow runs split, never fewer checks.
 REPORT: reference/qa-reports/ENG-W6CLAW/REPORT.md, worst first, CHECKED or REPORTED. A message to me at the end of each move: hash, still, what a level writes.
 CLOCK: the gestures' message in 25 minutes; moves 1 and 2 in two hours. YOU ALSO HOLD NOTHING ELSE of World 6. A real red of release B goes before this.
