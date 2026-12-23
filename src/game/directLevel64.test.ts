@@ -188,3 +188,22 @@ test('a piranha in the last two puddles and nowhere before; nobody speaks when h
   }
   for (const f of all('easy', 'flags')) assert.ok(all('easy', 'hearts').some((h) => Math.abs(h.x - f.x) <= 60 && h.floor === f.floor), `no heart by the flag at x ${f.x}`);
 });
+
+test('the last wall: dig it and do nothing, or go on to the right: the sea lifts him to its top or out onto the bank, never under a roof, and a petal is close on his left', () => {
+  // (READ-2, 12-23: he hung under the roof of the hole he had just dug, 3 of 3 with right held; the bots turn at once and never met it)
+  for (const s of SETTINGS) for (const how of ['nothing', 'right', 'right, a second']) {
+    setDifficulty(s);
+    const r = new RealPlay('6-4', 1), e = r.e as unknown as { moments: string[]; player: { x: number; y: number; grounded: boolean; swim?: { open?: unknown } }; currentStage: { collectibles: Array<{ x: number; y: number; type: string; collected: boolean }> } };
+    Object.assign(e.player, { x: 15180, y: Y64.bed - 170, vx: 0, vy: 0, grounded: true });
+    let open = -1;
+    for (let i = 0; i < 900 && (open < 0 || i - open < 240); i++) {
+      if (open < 0 && e.moments.includes('open:sea')) open = i;
+      r.frame(open < 0 || how === 'right' || (how !== 'nothing' && i - open < 30) ? { right: true } : {});
+    }
+    const p = e.player, up = Y64.bed - p.y, name = `${s}, ${how}: x ${Math.round(p.x)}, up ${Math.round(up)}`;
+    assert.ok(open > 0, `${name}: the wall was never dug through`);
+    assert.ok(p.x < Y64.width && (p.swim?.open ? up > Y64.mark - 60 : up >= Y64.mark), `${name}: eight seconds after the sea came he is neither at its top nor on the bank`);
+    if (p.swim?.open) assert.ok(e.currentStage.collectibles.some((c) => c.type === 'flower' && !c.collected && c.x < p.x - 30 && c.x > p.x - 180 && Math.abs(c.y - p.y) < 120), `${name}: no petal close on his left`);
+  }
+  setDifficulty('normal');
+});

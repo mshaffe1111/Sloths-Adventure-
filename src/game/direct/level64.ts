@@ -37,7 +37,7 @@ const line = (id: string): string => {
 export const LINES_64 = Object.fromEntries(Object.entries(LINE_IDS_64).map(([k, id]) => [k, line(id)])) as Record<keyof typeof LINE_IDS_64, string>;
 
 /** the world, its deepest mud, the sea's mark over it; the sea's two ends */
-export const Y64 = { width: 15726, height: 1700, bed: 1560, mark: 740, x0: 600, x1: 15426 } as const;
+export const Y64 = { width: 15726, height: 1700, bed: 1560, mark: 740, x0: 600, x1: 15406 } as const;
 /** the door, the nest and the start's floor (up): the door out of reach of any leap from the water, over the nest by a hop and a second one */
 // (he starts at 680, in a hollow that begins at 600: from the door, upright, all under the ledge is earth, never a corner of water (the lead, 12-23))
 export const DOOR_64 = { x: 290, up: 1030, start: 550, spawn: 680 } as const;
@@ -81,7 +81,7 @@ export function build64(s: Setting): DirectLayout {
   const RUN: Run[] = [
     [360, DOOR_64.up], [600, 765], [860, 550], [965, 'puddle'], [1700, 430], [2090, 340], [2710, 250], [KEEL_64.x0, 'puddle'], [3690, 250], [4255, 220], [4405, 'puddle'], [4600, 297], [4745, 222], [4960, 175], [5040, 299],
     [5180, 400], [5640, 510], [5850, 320], [6000, 'puddle'], [6135, 200], [6300, 150], [6360, 277], [6430, 200], [7064, 'puddle'], [7185, 288], [7260, 200], [7776, 305], [8026, 370], [8256, 400], [8406, 260], [8726, 250], [9076, 160], [9246, 240], [9626, 170], [9726, 250], [10146, 170], [10256, 260], [10366, 350], [10476, 440], [10616, 530], [10726, 440], [10836, 350], [10946, 260], [11366, 170], [11476, 200], [12110, 'puddle'], [12150, 305], [12205, 215], [13226, 170], [13326, 260], [13516, 190], [13666, 'puddle'],
-    [13886, 267], [14156, 170], [14306, 'puddle'], [14506, 247], [15426, 170], [Y64.width, 780],
+    [13886, 267], [14156, 170], [14306, 'puddle'], [14506, 247], [15406, 170], [Y64.width, 780],
   ];
   const floors: Floor[] = [], water: NonNullable<Beat['water']> = [];
   let from = 0;
@@ -99,7 +99,7 @@ export function build64(s: Setting): DirectLayout {
   const step = board(KEEL_64.x1 + (easy ? 100 : 130), KEEL_64.x1 + 230);
   // ── the way home, as petals lie along it: [x, up]. At most six on a screen, his way out counted in, and none under a leap (petals.test.ts)
   const HOME: Array<[number, number]> = [
-    [14976, 690], [14426, 650], [14176, 700], [14026, 840], [13876, 700], [13176, 640], [12926, 700], [12676, 850], [12426, 700], [12126, 680], [11626, 790], [11426, 640], [11326, 330], [11156, 250], [10991, 330], [10776, 640], [10546, 840], [10326, 640], [10106, 330], [9936, 270], [9771, 350], [9626, 700], [9056, 700], [8906, 840], [8756, 700], [8226, 720],
+    [15285, 705], [15130, 680], [14976, 690], [14426, 650], [14176, 700], [14026, 840], [13876, 700], [13176, 640], [12926, 700], [12676, 850], [12426, 700], [12126, 680], [11626, 790], [11426, 640], [11326, 330], [11156, 250], [10991, 330], [10776, 640], [10546, 840], [10326, 640], [10106, 330], [9936, 270], [9771, 350], [9626, 700], [9056, 700], [8906, 840], [8756, 700], [8226, 720],
     [7826, 480], [7640, 360], [7260, 640], [7285, 840], [7060, 700], [6660, 690], [6530, 540], [6420, 370], [6250, 385], [5930, 840], [5855, 480], [5655, 590], [5540, 625], [5320, 600], [5130, 650], [4660, 700], [4210, 740], [3960, 840],
     [3810, 600], [3750, 320], [3340, 420], [3200, 690], [3095, 950], [2300, 700], [1900, 640], [1700, 600], [1565, 480], [1370, 560], [1205, 830], [1030, 850], [625, 1010], [450, 1090],
     // (down from the keel to the floor; under the door: the way is right, up by the nest)
@@ -116,7 +116,7 @@ export function build64(s: Setting): DirectLayout {
         wall(WALLS_64.first),
         over(2150, 2260, 380, 470, { hull: true }), over(2150, 2470, 440, 580, { hull: true }), over(2150, 2200, 580, 700, { hull: true }), over(2470, 2570, 440, 770, { hull: true }), over(2375, 2470, 580, 680, { hull: true }), over(KEEL_64.x0 - 2, KEEL_64.x1, 250, KEEL_64.top, { hull: true }), step, ...(easy ? [over(PLANKS_64[0][0] - 10, KEEL_64.x0, 100, PLANKS_64[0][2])] : []), { ...wall(WALLS_64.stern), hull: true as const }, ...PLANKS_64.slice(easy ? 1 : 0).map(([x0, x1, up]) => plank(x0, x1, up)),
         board(1730, 1850), deck(2560, 2930, 1020), board(3890, 4030), deck(4815, 4890, 295), over(6172, 6264, 150, 262, { hull: true }), board(5860, 6000), over(HALF_64.dive[0], HALF_64.dive[1], HALF_64.dive[2], TOP, { hull: true }), over(HALF_64.door[0], HALF_64.door[1], HALF_64.door[2], 763, { hull: true }), board(7210, 7360), wall(WALLS_64.root), over(8726, 9526, 440, 590, { hull: true }), over(8826, 8986, 590, 770, { hull: true }), over(FIN_64[0], FIN_64[1], FIN_64[2], 440, { hull: true }), over(RIBS_64.near[0], RIBS_64.near[1], 340, TOP, { hull: true }), over(RIBS_64.far[0], RIBS_64.far[1], 300, TOP, { hull: true }), board(10476, 10616),
-        board(13956, 14096), over(12206, 12326, 262, 352), over(12326, 12926, 300, 430), over(12566, 12786, 560, 780), over(15246, 15426, 330, 780),
+        board(13956, 14096), over(12206, 12326, 262, 352), over(12326, 12926, 300, 430), over(12566, 12786, 560, 780),
       ],
       flags: [...outFlags, ...homeFlags], water, petals: OUT.map(([x, up]) => ({ ...f(x, up), n: 1 })),
       hearts: easy ? [...outFlags.map((q) => ({ x: q.x === 1740 ? 1722 : q.x - 60, floor: q.floor })), ...homeFlags.map((q) => ({ x: q.x + 40, floor: q.floor }))] : [f(6325, 277), f(9426, 170)],
@@ -126,8 +126,9 @@ export function build64(s: Setting): DirectLayout {
         { at: KEEL_64.x0 + 120, floor: y(KEEL_64.top), path: [[3260, y(300)]], sideways: true }],
       // (a piranha in each of the last two puddles: rings, then up. He looks before he leaps: the lead, 12-23)
       rings: [{ at: 13586, up: 'piranha' }, { at: 14231, up: 'piranha', every: 3 }],
-      // (his own way, out: seen again from over it, going home. Not on the wreck's wood)
-      prints: [{ x0: 600, x1: 2150, y0: y(560), y1: y(150) }, { x0: 3700, x1: 15426, y0: y(560), y1: y(150) }],
+      // (his own way, out: seen again from over it, going home. Not on the wreck's wood, nor on the roots of the two long puddles: the sea takes those, and the
+      //  prints hung in open water. READ-2, 12-23)
+      prints: [[600, 2150], [3700, 6430], [7064, 11476], [12110, 15406]].map(([x0, x1]) => ({ x0, x1, y0: y(560), y1: y(150) })),
       digs: [
         { id: 'first', kind: 'wall', x0: 1460, x1: 1560, top: y(560), floor: y(430), holds: 'petal', light: 'right' },
         { id: 'spoon', kind: 'mound', x0: 1790, x1: 1890, top: y(430), floor: y(340), holds: 'spoon' },
@@ -136,12 +137,14 @@ export function build64(s: Setting): DirectLayout {
         { id: 'root', kind: 'wall', x0: 7506, x1: 7616, top: y(435), floor: y(305), holds: 'petal', light: 'right' },
         { id: 'low', kind: 'wall', x0: 12386, x1: 12486, top: y(300), floor: y(170), light: 'right' },
         { id: 'high', kind: 'wall', x0: 12626, x1: 12726, top: y(560), floor: y(430), holds: 'petal', light: 'right' },
-        { id: 'sea', kind: 'wall', x0: 15256, x1: 15356, top: y(330), floor: y(170) },
+        // (the last one stands in the open, no roof over it and a solid cliff behind: a child who does not turn is lifted to the top by the sea, never held
+        //  under a roof, and the first petals home are in the picture there, upright too. READ-2, 12-23)
+        { id: 'sea', kind: 'wall', x0: 15256, x1: 15356, top: y(400), floor: y(170) },
       ],
       tides: [{
         id: 'sea', x0: Y64.x0, x1: Y64.x1, bed, from: 'dry', fish: 12,
         moves: [{
-          when: { open: 'sea', at: { x: 15331, floor: y(170) } }, to: y(Y64.mark), gush: { x: 15326, y: y(260), dir: -1 }, back: f(15576, 780),
+          when: { open: 'sea', at: { x: 15331, floor: y(170) } }, to: y(Y64.mark), gush: { x: 15400, y: y(310), dir: -1 }, back: f(15576, 780),
           mud: { from: 'right', at: CRUX_64.at - (easy ? 300 : 0), start: CRUX_64.at + (easy ? 400 : 570), speed: easy ? 70 : 115 },
         }],
         floats: [{ kind: 'barrel', x: 985, w: 90, on: y(430) }, { kind: 'barrel', x: 1160, w: 90, on: y(430) }, { kind: 'raft', x: 1945, w: 110, on: y(340) }, { kind: 'raft', x: 4618, w: 110, on: y(222) }, { kind: 'canoe', x: 14676, w: 170, on: y(170) }],
