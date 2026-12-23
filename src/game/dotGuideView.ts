@@ -52,8 +52,8 @@ export interface GuideBush extends GuideThing {
 }
 /** one of World 5's pieces Dot can point at (w5Play.ts guideThings): a cocoon's middle, a closing orchid's cup, or the Seamstress */
 export interface GuideW5 extends GuideThing {
-  /** ('butler': a butler's FACE, where his own line's card points, speaker.ts; 'flicker': Flicker, where he is now) */
-  kind: 'cocoon' | 'orchid' | 'seamstress' | 'butler' | 'flicker';
+  /** ('butler': a butler's FACE, where his own line's card points, speaker.ts; 'flicker', 'otter': him, where he is now) */
+  kind: 'cocoon' | 'orchid' | 'seamstress' | 'butler' | 'flicker' | 'otter';
   /** a cocoon already punched open: nothing to point at */
   done?: boolean;
 }

@@ -208,7 +208,7 @@ test('Dot is away: none of the engine\'s own lines, only the level\'s by their s
 
 test('Flicker speaks: his story line, his lesson and his warning, in his own name, with him on the screen; nobody else\'s name on them', () => {
   const lines = [{ x: 380, text: 'a story' }, { x: 900, text: 'a lesson', teach: true as const }, { x: 1300, text: 'a warning', warn: true as const }, { x: 2900, text: 'over there' }];
-  const own = (away: boolean, row = true) => (s: Setting): DirectLayout => { const L = glowToyLayout(s); if (away) L.dotAway = true; L.beats[0].says = lines.map((l) => ({ ...l, story: 'Flicker' as const })); if (!row) for (const b of L.beats) { delete b.fireflies; b.water = b.water?.map((w) => ({ ...w, lights: w.lights?.map(({ id: _i, ...l }) => l) })); } return L; };
+  const own = (away: boolean, row = true) => (s: Setting): DirectLayout => { const L = glowToyLayout(s); if (away) L.dotAway = true; L.beats[0].says = lines.map((l) => ({ ...l, story: 'Flicker' as const })); if (!row) for (const b of L.beats) { delete b.fireflies; delete b.nights; b.water = b.water?.map((w) => ({ ...w, lights: w.lights?.map(({ id: _i, ...l }) => l) })); } return L; };
   for (const away of [true, false]) onToy(GLOW_TOY, () => {
     setDifficulty('normal');
     const r = start(GLOW_TOY, 300), w = bugs(r), said: Array<[string, string | undefined]> = [], c = (r.e as unknown as { callbacks: { onGuide?: (t: string, n: number, gone?: boolean, o?: { who?: string; teach?: true; warn?: true; laid?: true }) => void } }).callbacks, cam = (r.e as unknown as { camera: { x: number; viewportWidth: number } }).camera;
@@ -297,7 +297,8 @@ test('every bad row throws, in words', () => {
   const lay = (id: string, change: (L: DirectLayout) => void, s: Setting = 'normal') => { const L = LAYS[id](s); change(L); return () => layDirect(threadFixtureLevel(id), L, s); };
   const f = (L: DirectLayout, i: number) => L.beats[i].fireflies as { -readonly [K in keyof FirefliesRow]: FirefliesRow[K] } & { bunches: Bunch[]; lanterns: Array<{ x: number; y: number; light?: string; stand?: [number, number] }> };
   for (const [id, change, says] of [
-    [GLOW_TOY, (L: DirectLayout) => { f(L, 0).night = 0.7; }, /night of 0.7/],
+    [GLOW_TOY, (L: DirectLayout) => { L.beats[0].nights = [{ night: 0.7 }]; }, /night of 0.7/],
+    [GLOW_TOY, (L: DirectLayout) => { L.beats[0].nights = [{ night: 0.3 }, { night: 0.4 }]; }, /has 2 nights/],
     [GLOW_TOY, (L: DirectLayout) => { f(L, 0).bunches = [{ x: 900, y: 712, r: 20 }]; }, /ball 20 px/],
     [GLOW_TOY, (L: DirectLayout) => { f(L, 0).bunches = [{ x: 900, y: 660 }]; }, /no way round them/],
     [GLOW_TOY, (L: DirectLayout) => { f(L, 0).bunches = [{ x: 9000, y: 712 }]; }, /outside their beat/],

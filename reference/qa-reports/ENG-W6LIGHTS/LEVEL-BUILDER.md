@@ -1,12 +1,12 @@
 # Fireflies, pod-lanterns and Flicker, for the level builder (ENG-W6LIGHTS)
 
-One rule for the child: **stand still and the light comes to you.** One row on a beat, `fireflies: { ... }`. Every bad row throws as the level is laid and says
+One rule for the child: **stand still and the light comes to you.** One row on a beat, `fireflies: { ... }`, and the dark over it, `nights: [{ night: 0.42 }]`. Every bad row throws as the level is laid and says
 what is wrong. Working examples: `src/game/direct/firefliesHarness.ts`, toys 6-79 (`#fixture=fireflies`) and 6-80 (`#fixture=fireflies-rest`).
 The water's lights are ENG-W6A's (`reference/qa-reports/ENG-W6A/LEVEL-BUILDER.md`): give each one an `id` and `from: 'none'`, and name that `id` here. Every light with an `id` must have an owner here.
 
 | Field | What | Limits |
 |---|---|---|
-| `night` | how dark the beat is with every firefly at home | 0 to 0.55; the toys use 0.3 to 0.5. Leave it out and I lay no dark (6-9 uses its own `dark` row) |
+| `nights` (its own row on the beat, one) | how dark it is with every firefly at home | 0 to 0.55; the toys use 0.3 to 0.5. None: no dark of mine (6-9 uses its own `dark` row) |
 | `bunches` | `{ x, y, light?, dims? }`, `y` the middle of the ball | see below |
 | `lanterns` | `{ x, y, light?, stand? }`, `y` the middle of the pod | see below |
 | `guides` | `{ x0, stops: [{ x, y, light? }] }`: past `x0` Flicker goes first | first stop 400 px on or nearer, then 440 at the most |
@@ -33,6 +33,7 @@ The water's lights are ENG-W6A's (`reference/qa-reports/ENG-W6A/LEVEL-BUILDER.md
 - Moments to wait on, or to end a card with: `'fireflies:home'` (they came home because he stood still), `'fireflies:called'` (Flicker is in a pod), `'fireflies:gap'` (he sits in the gap).
 - **`dotAway: true`** on the level: Dot never flies in and the engine says none of its own lines. Only yours are said, each with its speaker (`story`); one without, or by Dot, throws. The locked exit still speaks.
 - **Flicker speaks:** `story: 'Flicker'` on any line, a lesson (`teach`) or a warning (`warn`) too. His card points at him, so it waits until he is on the screen, and is given up 600 px past its `x`: after a pod, let it wait on `'fireflies:called'`. A level where he only rides along (6-8) lays `fireflies: {}` on one beat: he sits on the strap.
+- **An Otter speaks:** `story: 'Otter'`, a story line only. It is said while his piece shows him on the screen; that piece has to list his face (`guideThings`).
 
 ## Never
 - Never a pool that can be crossed without its lantern when the lantern matters: 700 px or more of gray, or a root less than you think.

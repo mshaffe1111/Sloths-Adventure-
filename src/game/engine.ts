@@ -12962,8 +12962,18 @@ export class GameEngine {
     this.guide(text, 3, LOCK_LINE);
   }
 
-  /** World 5's own things to point at, or a piece's (ENG-W6LIGHTS: Flicker) */
-  private speakers(): readonly GuideW5[] { return this.w5?.guideThings ?? this.pieces.find((q) => q.guideThings)?.guideThings ?? NO_W5_THINGS; }
+  /** World 5's own things to point at, or the pieces' (ENG-W6LIGHTS: Flicker, an otter) */
+  private speakers(): readonly GuideW5[] {
+    if (this.w5) return this.w5.guideThings;
+    // (one piece's own list as it is; of several, one list filled again, never a new one a frame)
+    let one: readonly GuideW5[] | null = null, all = false;
+    for (const q of this.pieces) if (q.guideThings) { if (one) all = true; one ??= q.guideThings; }
+    if (!all) return one ?? NO_W5_THINGS;
+    this.voices.length = 0;
+    for (const q of this.pieces) if (q.guideThings) this.voices.push(...q.guideThings);
+    return this.voices;
+  }
+  private readonly voices: GuideW5[] = [];
 
   /** a guiding line: kept as the stage hint (one at a time), and handed to the app for Dot to say */
   private guide(text: string, seconds: number, o?: GuideOpts) {
