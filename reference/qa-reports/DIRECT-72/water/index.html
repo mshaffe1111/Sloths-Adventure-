@@ -22,10 +22,12 @@ button{margin-left:auto;font:700 16px/1 system-ui,sans-serif;min-height:44px;pad
 // 7-2, the climb beside the green water: its first third as a small gray picture (DIRECT-52, 12-23). No engine; his numbers are the engine's (physics.ts). Idea: SCOUT-W7's "the same stones, over and over".
 // A storey has a whole floor under it. `R`: the places of the three stones, bottom to top (x, px over the floor). Place n belongs to stone n % 3, counted through the whole wall, so each stone's next place is three up.
 // He treads on a stone: its eyes open, and two eyes open where it will come out. BREATH later it goes in, GAP later it is out there. The third is sleepy: SLEEPY instead of GAP.
+// The moment he hops off it, it goes (the lead, 12-23, 3:55 PM), and it comes out when its breath is out, counted from his tread. (?soon: out GAP after it went. ?stays: it sits its breath out where it is.)
 // ONE RULE for all the rest: each stone waits at its own first place over his head. He is past it, on whichever side: it has heard him, and comes a breath later. He has fallen: it is back at once.
+// On a nose: a stone that is anywhere in this storey stays where it is (he has just sent it up on purpose), one that has left the storey comes back.
 // So nothing he does can leave him without a way, and he may change sides on any row.
 const c=document.getElementById('c'),x=c.getContext('2d'),Q=new URLSearchParams(location.search),EASY=Q.has('easy');
-const FULL=420,LW=84,CRACK=1.1,BACK=2.5,BODY=19,TALL=89,TOE=11,BREATH=EASY?2.5:2,GAP=+(Q.get('gap')||.25),SLEEPY=+(Q.get('sleepy')||.8),SLIDE=.16,NOSEW=140;
+const FULL=420,LW=84,CRACK=1.1,BACK=2.5,BODY=19,TALL=89,TOE=11,BREATH=EASY?2.5:2,GAP=+(Q.get('gap')||.25),SLEEPY=+(Q.get('sleepy')||.8),SLIDE=.16,LEAVES=Q.has('stays')?0:Q.has('soon')?1:2,NOSEW=140;
 const PH={run:285,ga:2600,gd:3400,turn:2200,aa:1700,astop:1300,aturn:900,hop:640,hop2:540,up:1900,down:2500,max:950,coyote:EASY?.167:.133,buffer:EASY?.2:.133,land:EASY?12:8};
 const zig=(n,rise,a=50,b=165)=>Array.from({length:n},(_,i)=>[i%2?b:a,Math.round((i+1)*rise)]);
 const mir=l=>l.map(([a,h,c])=>[FULL-a,h,c]),cr=l=>l.map(([a,h])=>[a,h,'c']),mixed=l=>l.map((q,i)=>i%2?[q[0],q[1],'c']:q);
@@ -65,17 +67,17 @@ function reset(){t=0;log=[];bits=[];won=0;P={x:210,y:0,vx:0,vy:0,f:1,air:0,two:0
 reset();
 function puff(a,b,n,up=0,col){for(let i=0;i<n;i++)bits.push({x:a+(Math.random()-.5)*70,y:b,vx:(Math.random()-.5)*(up?160:50),vy:up?-up*(.4+Math.random()*.8):20+Math.random()*40,t:.5+Math.random()*.5,r:1.5+Math.random()*3,col})}
 function flick(){if(won)return;if(!P.air||P.co>0)leap();else if(!P.two){P.two=1;P.vy=P.vy<0?-Math.hypot(P.vy,PH.hop2):-PH.hop2;P.roll=1;note('double',P.k)}else P.buf=PH.buffer}
-function leap(){P.vy=-PH.hop;P.air=1;P.two=0;P.co=0;P.buf=0;P.sq=-.12;P.on=null;note('hop',P.k)}
+function leap(){if(LEAVES&&P.on&&P.on.at!==undefined&&P.on.t>=0&&P.on.m==='out'){const s=P.on,left=LEAVES===2?BREATH-s.t:0;note('in',s.at);send(s,s.at+3<PL.length?s.at+3:s.at,left+(s.i===2?SLEEPY:GAP))}P.vy=-PH.hop;P.air=1;P.two=0;P.co=0;P.buf=0;P.sq=-.12;P.on=null;note('hop',P.k)}
 // a stone's own first place over his head: the lowest of its places in this storey over `y`, or else its first in the next
 const own=(s,y)=>{let b=-1;PL.forEach((q,n)=>{if(n%3===s.i&&q.y<y-8&&(b<0||q.k<PL[b].k||q.k===PL[b].k&&q.y>PL[b].y))b=n});return b<0?s.at:b};
 // he landed on something that is no stone: whoever is too far up comes back at once; whoever is under him has heard him, and comes a breath later
-function follow(y){for(const s of T){const n=own(s,y);if(s.m==='in'){if(s.to!==n&&PL[s.to].y<PL[n].y)s.to=n;continue}if(s.t>=0||s.at===n)continue;if(PL[s.at].y<PL[n].y)send(s,n,.35);else{s.t=0;s.trod=0}}}
+function follow(y,nose){for(const s of T){if(nose!==undefined&&PL[s.m==='in'?s.to:s.at].k===nose)continue;const n=own(s,y);if(s.m==='in'){if(s.to!==n&&PL[s.to].y<PL[n].y)s.to=n;continue}if(s.t>=0||s.at===n)continue;if(PL[s.at].y<PL[n].y)send(s,n,.35);else{s.t=0;s.trod=0}}}
 const send=(s,to,wait)=>{s.to=to;s.m='in';s.w=wait;s.t=-1;puff(PL[s.at].x,PL[s.at].y+14,5)};
 function land(y,what,k){P.y=y;P.vy=0;P.air=0;P.two=0;P.roll=0;P.sq=Math.min(.18,.1);P.on=what;const down=P.top-y<-150;P.top=y;
   if(what&&what.at!==undefined){if(what.t<0){what.t=0;note('tread',what.at)}what.trod=1;
     // (a stone he hopped past has heard him too)
     for(const q of T)if(q!==what&&q.m==='out'&&q.t<0&&PL[q.at].y>y+8){q.t=0;q.trod=0}}
-  else if(what&&what.nose){if(what.t<0){what.t=0;note('nose',k)}follow(y)}
+  else if(what&&what.nose){if(what.t<0){what.t=0;note('nose',k)}follow(y,what.k)}
   else if(what){follow(y);if(what.c&&what.t<0)what.t=0;for(const b of BD){if(b.t<0&&b.q.k===what.k&&what.i>=b.q.i-2)b.t=0;if(b.q===what&&b.t<BREATH&&!b.got){b.got=t;note('petal',k)}}}
   else{P.on=null;P.fast=0;if(k!==P.k||down)note(k>P.k?'up':k<P.k||down?'fell':'floor',k);P.k=k;
     if(k<TOP)follow(y);
