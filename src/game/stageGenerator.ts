@@ -204,6 +204,8 @@ export interface GeneratedStage {
   stroke?: import('./stroke.ts').StrokeRow;
   /** THE NEIGHBOURS and THE HERD (neighbours.ts; pieces/neighboursPiece.ts runs them; direct/lay.ts Beat.neighbours, Beat.herds): backs he stands on (ENG-W6HERD) */
   neighbours?: import('./neighbours.ts').Neighbours;
+  /** where the ground keeps his footprints (footprints.ts, pieces/footprintsPiece.ts; Beat.prints; ENG-W6MUD) */
+  footprints?: import('./footprints.ts').PrintRow[];
   /** ROCKS ACROSS A SLOPE (slideRocks.ts; the moss piece runs them; direct/lay.ts Beat.slideRocks): set off by him, over a moss run */
   slideRocks?: import('./slideRocks.ts').SlideRock[];
   /** THE LAST LIP (pieces/edgeExitPiece.ts; direct/lay.ts Beat.edgeExit): the shrine at a sheer edge, and the played ending off it */

@@ -1260,7 +1260,12 @@ const underY = (x: number, foot: number) => foot - UNDER_WOB * (0.5 + 0.28 * Mat
  * all the way down; from 130 wide the hold is let go, and it is gone at PILLAR_WIDE. GAPS_MENDED's worlds only.
  */
 const PILLAR_WIDE = 240;
+/** in open water: a bank this wide keeps over half its top at any depth with its faces as painted; and the most a held one's face stands back */
+const WATER_BANK = 320, PILLAR_BACK = 34;
 export function pillarHold(w: number, p: Platform, open: { left: boolean; right: boolean; bare?: boolean }): number | undefined {
+  // (a stage in an hour of its own, where most banks stand alone in open water: held at every width whose two faces would take half of it, and
+  //  closer, ENG-W6A)
+  if (skyHour() && open.left && open.right && !open.bare) return p.width < WATER_BANK ? Math.max(4, Math.min(PILLAR_BACK, Math.round(0.12 * p.width))) : undefined;
   if (!GAPS_MENDED.has(w) || !open.left || !open.right || open.bare || p.width >= PILLAR_WIDE) return undefined;
   return Math.max(4, Math.round((0.12 * p.width) / Math.min(1, (PILLAR_WIDE - p.width) / (PILLAR_WIDE - 130))));
 }
@@ -1516,7 +1521,7 @@ export function drawBankArt(
     // (GAPS_MENDED: on a bank shorter than the piece, each end's turf keeps to its own half; the rock under it, close along its face, is
     //  whole: cut too, it left a straight edge down the bank's middle; and under a low step on its other side, whose piece stops there,
     //  it takes the bank's whole width, or the soil showed between them as a thin line)
-    const own = GAPS_MENDED.has(w) && open.left && open.right && p.width < endPieceIn(w, x), hold = pillarHold(w, p, open);
+    const own = (GAPS_MENDED.has(w) || !!skyHour()) && open.left && open.right && p.width < endPieceIn(w, x), hold = pillarHold(w, p, open);
     // (and a wide bank's rock goes over into the earth in clods, on a bank against a higher one no further in than its own back)
     const room = endRoom(w, p, open, right, hold);
     if (own) {
@@ -2534,7 +2539,7 @@ export function lipUnder(p: Platform, banks: readonly Platform[], right: boolean
   if (!q) return 0;
   // (its face stops at a step standing on p, never down at p itself: stepDownTo)
   // (under a pillar it stops short of the other side's face: run on as far as elsewhere it came out there, a loose square of earth, 5-8 x 1690)
-  const o = GAPS_MENDED.has(kitWorld) && q.width < PILLAR_WIDE ? bankOpen(q, banks)?.open : undefined, hold = o && pillarHold(kitWorld, q, o);
+  const o = (GAPS_MENDED.has(kitWorld) && q.width < PILLAR_WIDE) || skyHour() ? bankOpen(q, banks)?.open : undefined, hold = o && pillarHold(kitWorld, q, o);
   const most = hold === undefined ? q.width : q.width * 0.6;
   if (stepDownTo(q, banks, right ? 'l' : 'r') !== p.y) return Math.min(LIP_UNDER, most);
   // (as far as its face stands back from its end, and 4 past it: World 1's by 94 at the foot of a 400 step)
