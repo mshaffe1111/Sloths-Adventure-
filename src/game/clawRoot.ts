@@ -44,6 +44,8 @@ export interface ClawRoot {
   /** the ends he can go round */
   round?: 'left' | 'right' | 'both';
   speed?: number;
+  /** old stumps standing on it, x0 to x1 and this high (px): solid, so his way on is underneath */
+  stumps?: ReadonlyArray<{ x0: number; x1: number; up: number }>;
 }
 
 /** what a level writes: a root and what he may do on it */
@@ -57,6 +59,7 @@ export function clawRootFaults(rows: readonly ClawRoot[], platforms: ReadonlyArr
     const at = `the claw root at x ${Math.round(r.x0)}`;
     if (r.x1 - r.x0 < 60) out.push(`${at}: ${Math.round(r.x1 - r.x0)} px long, under 60`);
     if (!r.roll && !r.catch) out.push(`${at}: he may neither roll under it nor catch it: lay a floor`);
+    for (const q of r.stumps ?? []) if (q.x0 < r.x0 || q.x1 > r.x1 || q.x1 - q.x0 < 40 || q.up < 40) out.push(`${at}: its stump at x ${Math.round(q.x0)} to ${Math.round(q.x1)}, ${q.up} high: on the root, 40 px wide and high or more`);
     if (r.round && !r.roll) out.push(`${at}: round at an end, but he may not roll under it`);
     const top = r.y + r.thick, low = top + HANG_DROP + 6;
     const hit = platforms.find((q) => q.id !== r.id && q.x < r.x1 && q.x + q.width > r.x0 && q.y < low && q.y + q.height > top);

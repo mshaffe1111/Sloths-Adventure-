@@ -44,17 +44,17 @@ export const clawRow = (setting: Setting) => {
 
 export function clawRootToyLayout(setting: Setting): DirectLayout {
   const T = clawRow(setting), ground = (x0: number, x1: number, y: number = BANK): Floor => ({ x0, x1, y });
-  const stump = ([x0, x1]: readonly [number, number], y: number): Floor => ({ x0, x1, y: y - STUMP, thin: STUMP });
+  const stump = ([x0, x1]: readonly [number, number]) => [{ x0, x1, up: STUMP }];
   const beats = (['clear', 'gray'] as const).flatMap((kind) => {
     const r = T[kind], wet = (x0: number, x1: number) => ({ kind, x0, x1, y: TOP, bed: BED });
     const bed = (x0: number, x1: number): Floor[] => (kind === 'clear' ? [{ x0, x1, y: BED }] : []);
     const say = (x: number, text: string, passX: number) => (kind === 'clear' ? { says: [{ x, text, teach: true as const, passX }] } : {});
     const roots = (...q: ClawRootRow[]) => ({ clawRoots: q });
     return [
-      { name: `${kind} A roll under`, x0: r.bankA[0], x1: r.a.x1, ...say(r.bankA[1] - 200, CLAW_ROOT_WORDS.under, r.stumpA[1]), flags: [{ x: r.bankA[0] + 230, floor: BANK }], floors: [ground(...r.bankA), ...bed(r.bankA[1], r.bankB[0]), stump(r.stumpA, Y)], water: [wet(r.bankA[1], r.bankB[0])], ...roots({ ...r.a, roll: true }) },
-      { name: `${kind} B round the end`, x0: r.bankB[0], x1: r.b.x1, ...say(r.bankB[0] + 40, CLAW_ROOT_WORDS.round, r.b.x1), flags: [{ x: r.bankB[0] + 180, floor: BANK }], floors: [ground(...r.bankB), ...bed(r.bankB[1], r.bankC[0]), stump(r.stumpB, Y)], water: [wet(r.bankB[1], r.bankC[0])], ...roots({ ...r.b, roll: true, round: 'right' as const }) },
-      { name: `${kind} C the catch`, x0: r.bankC[0], x1: r.c.x1, ...say(r.step - 120, CLAW_ROOT_WORDS.catch, r.c.x0), flags: [{ x: r.bankC[0] + 120, floor: BANK }], floors: [ground(r.bankC[0], r.step - 130), ground(r.step - 130, r.step, (BANK + HIGH) / 2), ground(r.step, r.cliff, HIGH), ground(r.cliff, r.bankC[1]), ...bed(r.bankC[1], r.end), stump(r.stumpC, r.c.y)], water: [wet(r.bankC[1], r.end)], ...roots({ ...r.c, catch: true }) },
-      { name: `${kind} D under to under`, x0: r.c.x1, x1: r.end, ...say(r.c.x0 + 60, CLAW_ROOT_WORDS.drop, r.d.x0), floors: [stump(r.stumpD, Y)], ...roots({ ...r.d, roll: true, catch: true }) },
+      { name: `${kind} A roll under`, x0: r.bankA[0], x1: r.a.x1, ...say(r.bankA[1] - 200, CLAW_ROOT_WORDS.under, r.stumpA[1]), flags: [{ x: r.bankA[0] + 230, floor: BANK }], floors: [ground(...r.bankA), ...bed(r.bankA[1], r.bankB[0])], water: [wet(r.bankA[1], r.bankB[0])], ...roots({ ...r.a, roll: true, stumps: stump(r.stumpA) }) },
+      { name: `${kind} B round the end`, x0: r.bankB[0], x1: r.b.x1, ...say(r.bankB[0] + 40, CLAW_ROOT_WORDS.round, r.b.x1), flags: [{ x: r.bankB[0] + 180, floor: BANK }], floors: [ground(...r.bankB), ...bed(r.bankB[1], r.bankC[0])], water: [wet(r.bankB[1], r.bankC[0])], ...roots({ ...r.b, roll: true, round: 'right' as const, stumps: stump(r.stumpB) }) },
+      { name: `${kind} C the catch`, x0: r.bankC[0], x1: r.c.x1, ...say(r.step - 120, CLAW_ROOT_WORDS.catch, r.c.x0), flags: [{ x: r.bankC[0] + 120, floor: BANK }], floors: [ground(r.bankC[0], r.step - 130), ground(r.step - 130, r.step, (BANK + HIGH) / 2), ground(r.step, r.cliff, HIGH), ground(r.cliff, r.bankC[1]), ...bed(r.bankC[1], r.end)], water: [wet(r.bankC[1], r.end)], ...roots({ ...r.c, catch: true, stumps: stump(r.stumpC) }) },
+      { name: `${kind} D under to under`, x0: r.c.x1, x1: r.end, ...say(r.c.x0 + 60, CLAW_ROOT_WORDS.drop, r.d.x0), ...roots({ ...r.d, roll: true, catch: true, stumps: stump(r.stumpD) }) },
     ];
   });
   const last = { name: 'the far bank', x0: T.gray.end, x1: T.width, floors: [ground(T.gray.end, T.width)], flags: [{ x: T.gray.end + 160, floor: BANK }] };

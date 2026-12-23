@@ -6812,6 +6812,7 @@ export class GameEngine {
     else this.clawOff.t = Math.max(0, this.clawOff.t - dt);
     // (let go by something else: a hurt, a respawn, the stage's own moves)
     if (this.claw && !p.hanging) this.claw = null;
+    if (!this.claw) p.clawStill = p.clawTurn = undefined;
     if (!this.claw) {
       if (p.hanging || p.climbing || p.isVineSwinging || p.swim || this.kit?.holding || this.knocked > 0 || this.isGameOver) { this.clawHeld = 0; return false; }
       const on = p.grounded ? this.clawRoots.find((r) => r.id === this.standingOnId) : undefined;
@@ -6844,7 +6845,10 @@ export class GameEngine {
     p.walkCycle += Math.abs(q.vx) * dt * 0.08;
     Object.assign(p, { x: q.x, y: q.y, vx: q.vx, vy: 0, grounded: false });
     this.clawFrom = { x: p.x, y: p.y };
+    p.clawTurn = this.claw.mode === 'under' ? undefined : this.claw.to > 0 ? this.claw.u : 1 - this.claw.u;
+    p.clawStill = this.claw.mode !== 'under' ? undefined : Math.abs(q.vx) > 1 ? 0 : (p.clawStill ?? 0) + dt;
     if (!q.event) return true;
+    p.clawStill = p.clawTurn = undefined;
     this.claw = null;
     p.hanging = false;
     if (q.event === 'top') {
