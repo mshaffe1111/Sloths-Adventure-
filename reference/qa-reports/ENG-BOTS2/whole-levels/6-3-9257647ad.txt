@@ -1,0 +1,67 @@
+6-3 at 9257647ada81b17e36a7eb13313c9d8ac93b67b8, Normal, layout 1. Leaps: hand 1.2, 200/200/300 goes; the hops between backs are not in it. The backs and the otter: the bots with the hand's lateness on every hop and every ring (hand-eye/, a CANDIDATE), touch input on, 40 plays each; 'blind': the same, but he never sees the otter's rings, 24 each; 'own': the bots' own eye, 12 each.
+6-3 crossing by crossing: misses in 100 (fell / came down lower; "got nowhere" left out); sure | ordinary | child; then where a child misses
+x 9682-10207 y 1570 (2)    0 (0/0) |   6 (6/0) |  37 (37/0)   x9914>10207:112
+x 10207-10428 y 1497 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 11522-11983 y 1580 (2)    0 (0/0) |   6 (6/0) |  36 (36/0)   x11690>11983:107
+x 11983-12263 y 1497 (1)    0 (0/0) |   6 (6/0) |  33 (33/0)   x11983>12263:99
+x 12263-12478 y 1420 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 870-1682 y 1538 (2)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 3544-3942 y 1440 (2)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 14684-15517 y 1534 (4)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 16036-16384 y 1360 (2)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 23616-23826 y 1136 (1)    0 (0/0) |   2 (0/2) |  27 (0/27)   x23616>23826:81
+sure expected tries lost a run where the hand can read: {'all': 0.0, 'fell': 0, 'low': 0}
+ordinary expected tries lost a run where the hand can read: {'all': 0.2, 'fell': 0.19, 'low': 0.02}
+child expected tries lost a run where the hand can read: {'all': 2.01, 'fell': 1.64, 'low': 0.37}
+ordinary hardest leaps: ['x 11690,1574 > 11983,1497: 6', 'x 9914,1574 > 10207,1497: 6', 'x 11983,1497 > 12263,1420: 6', 'x 23616,1136 > 23826,1054: 2']
+child hardest leaps: ['x 9914,1574 > 10207,1497: 37', 'x 11690,1574 > 11983,1497: 36', 'x 11983,1497 > 12263,1420: 33', 'x 23616,1136 > 23826,1054: 27']
+
+63b-own {'expert': 12, 'adult': 12, 'kid': 12, 'child': 12} tries {'expert': 0.42, 'adult': 0.33, 'kid': 0.58, 'child': 0.5} warnings {'expert': 0.0, 'adult': 0.0, 'kid': 0.0, 'child': 0.0} put past {'expert': 0, 'adult': 0, 'kid': 0, 'child': 0}
+   (9500, 'soft fall, set back') [0.0, 0.17, 0.08, 0.0]
+   (12000, 'soft fall, set back') [0.08, 0.0, 0.0, 0.0]
+   (15000, 'soft fall, set back') [0.0, 0.0, 0.08, 0.08]
+   (15500, 'soft fall, set back') [0.0, 0.0, 0.08, 0.0]
+   (16500, 'soft fall, set back') [0.08, 0.0, 0.0, 0.08]
+   (17000, 'soft fall, set back') [0.08, 0.17, 0.08, 0.0]
+   (20500, 'soft fall, set back') [0.17, 0.0, 0.25, 0.33]
+63b-eye {'expert': 40, 'adult': 40, 'child': 40} tries {'expert': 0.5, 'adult': 0.4, 'child': 0.3} warnings {'expert': 48.9, 'adult': 50.2, 'child': 47.7} put past {'expert': 0, 'adult': 0, 'child': 0}
+   (9500, 'soft fall, set back') [0.0, 0.05, 0.0]
+   (11000, 'a storey lost, climbed again (jumped)') [0.03, 0.0, 0.0]
+   (12000, 'soft fall, set back') [0.07, 0.0, 0.0]
+   (17000, 'soft fall, set back') [0.03, 0.12, 0.03]
+   (19000, 'soft fall, set back') [0.05, 0.07, 0.03]
+   (20500, 'soft fall, set back') [0.28, 0.0, 0.2]
+   (22500, 'soft fall, set back') [0.0, 0.03, 0.0]
+   (23000, 'soft fall, set back') [0.05, 0.12, 0.05]
+63b-blind {'expert': 24, 'adult': 24, 'child': 24} tries {'expert': 16.67, 'adult': 4.96, 'child': 1.21} warnings {'expert': 145.5, 'adult': 71.0, 'child': 52.2} put past {'expert': 22, 'adult': 14, 'child': 0}
+   (9500, 'soft fall, set back') [0.0, 0.04, 0.0]
+   (11000, 'a storey lost, climbed again (jumped)') [0.04, 0.0, 0.0]
+   (12000, 'soft fall, set back') [0.08, 0.0, 0.0]
+   (16000, 'a storey lost, climbed again (jumped)') [0.08, 0.0, 0.0]
+   (17000, 'soft fall, set back') [0.04, 0.12, 0.04]
+   (17000, 'soft fall, set back, PUT PAST: the bot c') [0.0, 0.04, 0.0]
+   (19000, 'fall (water)') [0.67, 0.04, 0.0]
+   (19000, 'fall (water), PUT PAST: the bot could no') [0.04, 0.08, 0.0]
+   (19000, 'fall (water), soft fall, set back, PUT P') [0.25, 0.04, 0.0]
+   (19000, 'soft fall, set back') [5.12, 1.29, 0.42]
+   (19000, 'soft fall, set back, PUT PAST: the bot c') [1.29, 0.83, 0.0]
+   (19000, 'soft fall, set back, fall (water)') [0.29, 0.0, 0.0]
+   (19500, 'fall (water), soft fall, set back') [0.5, 0.17, 0.0]
+   (19500, 'fall (water), soft fall, set back, PUT P') [0.0, 0.04, 0.0]
+   (19500, 'soft fall, set back') [0.5, 0.38, 0.0]
+   (20500, 'fall (water)') [0.12, 0.0, 0.04]
+   (20500, 'fall (water), PUT PAST: the bot could no') [0.04, 0.0, 0.0]
+   (20500, 'soft fall, set back') [0.46, 0.0, 0.25]
+   (20500, 'soft fall, set back, PUT PAST: the bot c') [0.12, 0.0, 0.0]
+   (22500, 'fall (water)') [0.0, 0.04, 0.0]
+   (22500, 'fall (water), PUT PAST: the bot could no') [0.0, 0.04, 0.0]
+   (22500, 'fall (water), soft fall, set back, PUT P') [0.04, 0.0, 0.0]
+   (22500, 'soft fall, set back') [0.04, 0.38, 0.0]
+   (22500, 'soft fall, set back, PUT PAST: the bot c') [0.0, 0.04, 0.0]
+   (23000, 'fall (water)') [1.17, 0.08, 0.0]
+   (23000, 'fall (water), PUT PAST: the bot could no') [0.12, 0.08, 0.0]
+   (23000, 'fall (water), soft fall, set back') [0.08, 0.0, 0.0]
+   (23000, 'soft fall, set back') [4.96, 0.79, 0.46]
+   (23000, 'soft fall, set back, PUT PAST: the bot c') [0.54, 0.33, 0.0]
+   (23000, 'soft fall, set back, fall (water)') [0.04, 0.0, 0.0]
+   (23500, 'soft fall, set back') [0.0, 0.08, 0.0]

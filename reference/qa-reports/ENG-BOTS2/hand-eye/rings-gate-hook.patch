@@ -1,0 +1,30 @@
+diff --git a/tools/inspect/ringsSkill.ts b/tools/inspect/ringsSkill.ts
+index 6640985a81..65b0483a01 100644
+--- a/tools/inspect/ringsSkill.ts
++++ b/tools/inspect/ringsSkill.ts
+@@ -5,6 +5,7 @@
+  *   aside  rings where he stands: as soon as he has seen them he steps off that spot, on his way if there is room, else back; and waits it out
+  */
+ import { HIM, RISERS } from '../../src/game/ringsUp.ts';
++import { seenAfter } from './handEye.ts';
+ import type { RingsNow, RingsPiece } from '../../src/game/pieces/ringsPiece.ts';
+ import type { Pad } from '../../src/game/realPlay.ts';
+ import type { Platform, PlayerState } from '../../src/game/types.ts';
+@@ -47,7 +48,7 @@ export function ringsBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
+   const seen = Math.min(0.45, b.who.stopReact);
+   // under him: off that spot
+   for (const q of piece.now) {
+-    if (q.row.at !== 'him' || q.phase === 'quiet' || q.since < seen || Math.abs(q.x - p.x) >= reach(q)) continue;
++    if (q.row.at !== 'him' || q.phase === 'quiet' || q.since < seenAfter(b, `r ${q.row.x0 ?? 0}`, q.since, seen) || Math.abs(q.x - p.x) >= reach(q)) continue;
+     const room = (d: number) => (d > 0 ? here.x + here.width - 16 - (q.x + reach(q)) : q.x - reach(q) - (here.x + 16));
+     const d = room(dir) >= 0 ? dir : room(-dir) >= 0 ? -dir : dir;
+     return { pad: on(d) };
+@@ -64,6 +65,8 @@ export function ringsBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
+   for (const q of piece.now) {
+     const d = (q.x - p.x) * dir;
+     if (!(d > -reach(q) && d < AHEAD) || d - left > land + reach(q)) continue;
++    // (THE HAND'S EYE: rings he has not seen yet do not hold him; one in HANDS.early he never sees)
++    if (q.since >= 0 && q.since < (process.env.HAND_RINGS === 'blind' ? Infinity : seenAfter(b, `g ${q.row.herd ?? Math.round(q.x)}`, q.since, 0))) continue;
+     if (upIn(q, Math.max(0, d - reach(q)) / RUN - EARLY, (d + reach(q)) / RUN + LATE)) {
+       // (never where it comes up while he waits: a step back from it)
+       if (d < reach(q) + 4 && (p.x - (dir > 0 ? here.x : here.x + here.width)) * dir > 30) return { pad: on(-dir), wait: true };
