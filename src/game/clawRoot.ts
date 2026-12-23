@@ -31,6 +31,9 @@ export const CLAW = {
   again: 0.4,
 } as const;
 
+/** what a line may teach of it (Say.does): under it, back up on top, round its end, taken from the air, let go of one to the next */
+export type ClawMove = 'claw-under' | 'claw-up' | 'claw-round' | 'claw-catch' | 'claw-next';
+
 /** one marked root, as the level's row lays it */
 export interface ClawRoot {
   id: number;
