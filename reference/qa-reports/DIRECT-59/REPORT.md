@@ -1,6 +1,53 @@
-# DIRECT-59: 5-9 "Table for One" (stopped 12-22, 3:47 PM ET, on the lead's word: the week's usage)
+# DIRECT-59: 5-9 "Table for One"
 
-## THE LOOK AGAIN, SECOND ROUND, 12-22 11:58 PM to 12-23 12:18 AM ET (newest; the lead's seven points)
+## ONE MORE ROOM, HIS OWN CHAIR, AND TWO MINUTES (12-23, morning to noon ET; newest)
+
+**What is new**
+| what | how it is now | where to look |
+|---|---|---|
+| Room 14, "the whole breath" | One flower does both: its low stump is there in the dark, its high petal in the light. He crosses right, turns on the ledge with his card (no room for a chair), leaps back left over his own head, and once more, the long leap, to the door. No waiting: one breath | day-1223/room14 |
+| The last scene | He sits down in his OWN chair first (lilac; every chair that wanted him was rose) and says his line. Only if he missed: every try at once, 5 s, dimmed, lace in the corners, the others seen through, the bar still. Then back in the chair. Nothing missed: he sits, and the door is his | day-1223/last-scene |
+| The ways between | Three broken stairs and a climb before room 12; three breaking boughs, a hill and a climb before room 14 | day-1223/ways |
+| The flowers in the rooms | Their own quicker breath (about 6 s, Easy 7): what he needs is there within a second and for most of it. The valley of 5-8 keeps its own | level59Rooms.ts TURNS |
+| Room 13's leaves | They open the way he goes; the first is there after 0.6 s (3.3 before) | |
+| Dot's flower line | Said to everyone, in the first flower room, and no door takes it away | |
+| A table's card | Stays up 3.2 s once seen, inside the view. ALL World 5 tables | w5Play.ts |
+| No long fall | Outside the rooms a floor has him within 800 px. A test finds any other | directLevel59.test.ts |
+
+**Numbers** (final code 93a2cdec8fa092cb55e2f10dc8ad0bb1f795b07d)
+| what | result |
+|---|---|
+| 72 plays, bots under ENG-BOTS2's rule "goes once the thing has come once" (its patch, laid on this code in a side copy) | 72 reach the door, 0 lifts, 0 lives, NONE under 2:00. Quickest 124.2 s (grown-up, Easy); quickest on Normal 130.9. The kid's middle: Normal 159.9, Easy 132.4. logs/bar-72-watch-once-93a2cdec8.txt |
+| castBots 1 to 40, as the join has them | 358 of 360, none under 2:00. Two lifts: kid Normal seed 19 in room 4, child Easy seed 13 at x 1,629. logs/castbots-1-40-93a2cdec8.txt |
+| Room 14 by the shared hand 1.1, misses in 100, sure / ordinary / child | Normal 0 / 7 / 55, Easy 0 / 0 / 18. Every room: day-1223/hand-v1.1-room-by-room.txt |
+| Ways round room 14 (d59fly.ts, real engine, Normal) | none: 0 of 60 straight for the far ledge, 0 of 180 to the perch, 0 of 180 to the door; one flight off the perch, 2 of 60 |
+| Standing over 5 s, child and kid, same bots as the 72 | 1 to 3% of a play, the longest 8.3 s once (logs/stands-93a2cdec8.txt) |
+| The built page | adult Normal upright and sideways, kid Normal sideways, kid Easy upright: the door, 0 hearts, 0 lives, 0 px drift |
+| The lock against the join's 648eeb399, 4 layouts | only 5-9 moved, 101 of 102 stages unchanged |
+| drawcheck 5-9 | PASS both shapes. The last scene's picture itself is NOT among its spots |
+| level check, tsc, generality, what-holds-it-up | 0 errors on both settings, clean, PASS, PASS |
+| Tests | directLevel59, the rooms, the moon and the last scene are green. TESTLINE |
+
+**What is not as asked, or weak**
+1. Room 14 takes a sure player 6.7 s, not the 12 to 16 asked: in 440 x 460 px more could only be had by waiting or repeating. The two minutes come from the ways between.
+2. An ordinary hand misses room 14 only 7 in 100. For that hand rooms 12 and 13 are the harder ones; 14 is the child's.
+3. The standing numbers lean on ENG-BOTS2's rule (a bot goes once the thing has come once). Under the old rule (it watches a whole turn first) it was 21 to 26% of a play, the longest 11.3 s in room 12.
+4. In the last scene each lost try is drawn at several of its moments, so that there are at least six of him: a child misses his hardest room only one to three times.
+5. The stills of the last scene are staged with real tries out of six child plays, not filmed in one play.
+
+6. stageTimeRooms.test.ts case 1 is RED: the model says 157.8 s, the grown-up took 140.9. It is the model's one constant, TIME.roomSec 2.9 s a room, measured on this level when its flowers were slow; measured the same way now it is 1.69. Not changed by me; the lead has the numbers.
+7. Not run: the whole suite, the frame time against 4-3 (pairwalk), clipcheck.
+
+**Shared files, for ENG-W5JOIN:** w5Moon.ts, w5MoonLook.ts, w5Rooms.ts, w5RoomsLook.ts, w5Play.ts, engine.ts, realReach.ts, tools/difficulty/hand.ts, tools/inspect/firsttimer.ts, tools/engine/heldUp.ts and heldcheck.ts (ENG-W5D's, taken as they are).
+
+**Learned**
+- In a room of 440 x 460 px everything under 200 px is within two jumps: sweep every way round a room in the real engine BEFORE tuning it. I tuned one shape for ten minutes that could be walked around.
+- A catch floor just under a row of jumps becomes the way: either two jumps under it, so he can come back up, or he runs in below it.
+- A new way needs its falls looked at too: "how deep is it off this end" is now a test.
+
+---
+
+## THE LOOK AGAIN, SECOND ROUND, 12-22 11:58 PM to 12-23 12:18 AM ET (the lead's seven points)
 
 | the lead's point | now |
 |---|---|
