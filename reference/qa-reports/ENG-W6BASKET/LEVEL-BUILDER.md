@@ -53,7 +53,20 @@ what is wrong. Examples that work: `src/game/direct/basketHarness.ts`. To open t
   before the first to 200 px past the second. Otters on posts (`post: 62`).
 - It goes once he is in the basket and still for a third of a second. Moving in a look is caught as anywhere: back on it at the near bank, and it goes again. Out of it into the gray costs what gray costs, and it is back.
   Left on the bank, it comes home to him.
-- 54 of 54 bot plays of all three parts clean.
+- The light follows him as he drifts by, and the otter who looks is chosen by where he will be.
+
+## The roll: `roll: { from, to, otter }` on a `lunch` row (toy 6-86, its fourth part)
+- `from` the lip, `to` where it stops, `otter` whose nose that is under. Lay STEPS: level or down all the way, 70 px a step at the most, 100 to 420 px down in all, `to - from` 420 to 1,200, and 60 px of level past the stop.
+  Its basket within 300 px before the lip, that otter 90 to 190 px past the stop.
+- His thumb does nothing on the way and nobody looks. About 2 to 3.5 s. It stops, `basket:rolled` is said, 0.45 s of dizzy, and that otter's ears. Caught there, he is put back there; only a fall back before the lip lets him roll again.
+
+## Into the basket: `gift: <index>` on a `lunch` row (its fifth part)
+- That otter has the look whenever Pokey is in a basket within 340 px of him, until his lunch is given. The look sat out, he comes over, lifts the lid, hides his lunch, looks round three times, and goes: 2 to 4 s, still all
+  through it. Moving is caught, and he tries again at his next look. A heart, once a play; whole already, whole he stays.
+- On the basket's own floor, never on a post, 66 px or more from where the basket stands.
+
+## Two floors that do not quite meet
+A crack of up to 3 px each side between two floors at one height is one floor to a basket. A gap or a step is not.
 
 ## The one who sits: `sits: [{ from, stump }]`
 - Rings at `from` in gray, and he lands on the stump at x `stump`, 50 to 230 px off. Once; `every: 6` for again and again. He hurts nobody, and goes at once if Pokey lands

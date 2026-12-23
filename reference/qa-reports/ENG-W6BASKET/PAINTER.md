@@ -20,6 +20,16 @@
 | `blush` | 34 by 16 | 1 | two red cheeks over the sitter's own |
 | `sweat` | 11 by 16 | 1 | one drop of sweat |
 | `otter` | 128 by 128 | 6 | an otter: on watch, looking away; ears up; his head turned round to look; falling over backwards at what he found; asleep on his back; embarrassed, sitting. Matt's own sheet |
+| `wings` | 52 by 34 | 1 | Dot's two wings up over her eyes, one from each side as a hand would be, four long feathers each, their tips apart: she cannot look |
+| `patch` | 220 by 20 | 1 | a lamp's light lying on the ground, its two ends clear to see: how far a one-way light goes |
+| `foam` | 46 by 12 | 1 | the water curling white at the end of a raft that goes |
+| `lunch` | 26 by 26 | 1 | the otter's lunch: a round red fruit in the shape of a heart, a leaf at its stalk |
+
+**Asked for by the lead, 12-23 (2:19 PM), in this order:**
+1. `wings`. Mine read as feathers now, and were two leaves before. Best as part of her painted head: crown and beak showing, eyes covered.
+2. **The clam** on the chest of the otter asleep on the water, 22 by 16, and the bubble at his nose (`putNapper` in `basketArt.ts`; the otter himself is the painted sleeper, his spear cut off under the water).
+3. **Dot's puffed head**: crown, both eyes and the beak must stand clear of the two cheeks at play size, on a sideways phone too. That is what the stand-in does since 42a482204; the numbers further down are from before it:
+   her head now grows to 0.83 of the atlas's size at the warning, middle at +27, 84 up; the cheeks 0.9 of their size, middle at +22, 70 up.
 
 **From Matt's own sheet** (`reference/prop-sheets/w6/runners.jpg`), six poses cut into `src/assets/w6/basket-otters.webp`, a light rim round each: on watch, ears up, head turned, falling
 over backwards, asleep, embarrassed. The leap and the dive are ENG-W6A's cut, read from its file.
