@@ -12,9 +12,9 @@ anywhere. The three dots, top left: 1.5, 2.0, 2.5, 3.0 on Normal and Easy, "Rest
    bloom 2 took under half of bloom 1's time.
 2. **The sounds have not been heard by me.** The bloom's note, the five lights and his breath are new, made in code (src/audio/sfx.ts). The breath
    matters most: in the black it is what says the phone is not off.
-3. **A player who only ever goes right never gets home from the first gap.** CHECKED: the two plain bots (plainBots.ts) run past the bloom, fall, and
-   jump at the far wall for good. The way out is 900 px behind him, out of an upright view, and nothing there says so. The bloom calls only when he is by
-   it again. A person turns round; a small child may not. My idea, not built: down there for 3 s, the loose lights drift back toward the bloom.
+3. **A player who falls into a gap and never turns round** was found by the plain bots, who jump at the far wall for good. Ruled by the lead, 1:45 PM, and
+   built: after 3 s at the bottom three of the loose lights drift down to him, wait on the bloom's side of him in view, lead as he walks back, and stop at the
+   bloom's rim. No words (the-way-back.jpg). The plain bots cannot see it, so whether a child follows is open. The plays written down count each time.
 4. **The hop between the holes was not tried with a real child's jump.** The stair's steps and the way back out of a gap are 80 to 82 px, a plain
    jump is about 97: a tight one. Two jumps always do it.
 5. **The picture is gray stand-in art** and the dream is black with five lights, as the brief asks.
@@ -57,8 +57,8 @@ Swept from the floor, both steps, the hollow's floor and the wall's foot: nothin
 | Check | Result | Where |
 |---|---|---|
 | The built page by real touches, both ways up | CHECKED on 4b74261ba5: Normal 2.0 to the way out, and a thumb that never lifts to the way out, no page error. The other seven lengths and "Rest a thumb" on 59a526987 (the version before the bow, the dots and the start line): all to the way out | tools/testlink/sleepplay.mjs |
-| Its tests, on the real engine and the real input | 40 of 40: each MUST NOT (away from a bloom, running past, pause menu, hidden page, blur, a call, a turn), three fingers, a tap between two frames, keys | src/game/sleepBloom.test.ts |
-| Planted faults | 16 of 16 red | planted.txt |
+| Its tests, on the real engine and the real input | 43 of 43: each MUST NOT (away from a bloom, running past, pause menu, hidden page, blur, a call, a turn), three fingers, a tap between two frames, keys | src/game/sleepBloom.test.ts |
+| Planted faults | 21 of 21 red | planted.txt |
 | Hands | 1,280 of 1,280 plays to the end: a sure, an ordinary and a child's hand and one that never lets go, 40 each at all eight. On Normal at 2.0 s, late thumbs, thumbs back too soon and 35 falls by the child's 40, none stuck | hand.txt |
 | The lock | 816 of 816 builds, 102 of 102 stages unchanged against 9c81fa891c | lock.txt |
 | Whole test files of what I touched | 510 of 510 on 4b74261ba5: input, touch, idle clips, direct levels, audio, pieces, fixtures, hands, 5-9, the door | |

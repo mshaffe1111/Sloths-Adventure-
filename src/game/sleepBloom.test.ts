@@ -368,7 +368,7 @@ for (const slept of [false, true]) test(`down in a gap for 3 s (${slept ? 'its l
   assert.equal(guides()?.at.length, 3);
   let fastest = 0, was = guides()!.at.map((q) => ({ ...q }));
   for (let i = 0; i < 120; i++) { t.sim.frame({ right: true }); guides()!.at.forEach((q, j) => { fastest = Math.max(fastest, Math.hypot(q.x - was[j].x, q.y - was[j].y) / DT); }); was = guides()!.at.map((q) => ({ ...q })); }
-  assert.ok(fastest <= SLEEP.drift + 1, `slow: ${fastest.toFixed(0)} px/s`);
+  assert.ok(fastest <= 110, `slow: ${fastest.toFixed(0)} px/s`);
   for (const q of guides()!.at) assert.ok(q.x < t.sim.p.x - 25 && q.x > t.sim.p.x - 125 && Math.abs(q.y - t.sim.p.y) < 200, `they wait on the bloom's side of him, in view: ${Math.round(q.x - t.sim.p.x)}, ${Math.round(q.y - t.sim.p.y)}`);
   let lost = -999;
   until(t, () => t.sim.p.x < T.edge1 + T.gap - 340, 4, { left: true });
@@ -379,7 +379,7 @@ for (const slept of [false, true]) test(`down in a gap for 3 s (${slept ? 'its l
   if (slept) { t.go(1); assert.equal(guides(), null, 'he has his bridge: they are done'); return; }
   t.go(6);
   for (const q of guides()!.at) assert.ok(Math.hypot(q.x - rim.x, q.y - rim.y) < 60, `at the rim: ${Math.round(q.x)}, ${Math.round(q.y)}`);
-  t.lay(0); until(t, () => t.r.phase === 'asleep', 3); t.go(1.5);
+  t.stand(T.one - 40); t.lay(0); until(t, () => t.r.phase === 'asleep', 3); t.go(1.5);
   assert.equal(guides(), null);
 });
 
