@@ -9,7 +9,7 @@ L=[
  f'<rect x="42" y="0" width="12" height="58" fill="#4fae8c" stroke="{E}" stroke-width="1.6"/>'+R(3,46,18,6)+R(21,31,18,6)+eyes(30,33,4)+R(3,16,18,6)+P(12,38)+A('M18 32q3-8 10-8m-5-3l5 3l-4 4')),
 ('7-3','Ten Chairs','#cfd8a8','#1d2408','Seen from above: run between the giants’ feet and seat five animals.','Frogger','the order they sit in is the stair you climb outside.',
  R(4,44,14,10)+R(18,34,14,10)+R(32,24,14,10)+R(46,14,10,10)+P(11,36)+A('M20 24q4-12 14-13m-6-3l6 3l-3 6')),
-('7-4','The Way Up','#4a2f1c','#ffeed6','Ride a great stone head down through the temple.','Super Mario Land','lean, and it goes a breath later. Your slide comes first, whole.',
+('7-4','The Way Up','#4a2f1c','#ffeed6','Ride a great stone head down through the temple.','Super Mario Land','lean, and that’s its way on the next floor. Your slide comes first, whole.',
  R(0,50,58,7,1)+f'<circle cx="26" cy="36" r="14" fill="{S}" stroke="{E}" stroke-width="1.6"/>'+eyes(26,33,5)+R(20,41,12,3,1,E)+P(26,15)+A('M42 26h12m-5-5l5 5l-5 5')),
 ('7-5','Stone Sentries','#7fa3a6','#0c1f22','Knock on a sleeping sentry, wait a breath, and find out.','Zelda II','a present, or a friend. No dust on his feet means he walks at night.',
  R(0,51,58,6,1)+R(32,24,14,26)+R(34,12,10,12,2,'#a6aebb')+R(30,8,18,4,1,'#5b6272')+R(34,1,10,7,1,'#5b6272')+'<path d="M36 18h2M40 18h2" stroke="#2b2f38" stroke-width="1.6" stroke-linecap="round"/>'+P(13,43)+A('M20 36h8m-4-4l4 4l-4 4')),
