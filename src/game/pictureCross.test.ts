@@ -131,12 +131,19 @@ const wet = (lanes: CrossSpec['lanes'], more: Partial<CrossSpec> = {}): CrossSpe
 const put = (g: CrossGame, x: number, y: number) => { Object.assign(g.him, { x, y, fromX: x, fromY: y, hop: 1, state: 'in', t: 0 }); g.stood = 0; };
 const SLAB = { y: 3, ring: '...sss......', way: 1 as const, beat: 1, who: 'slab' as const };
 
-test('the crossing over the water is the scout\'s, square by square', () => {
+// (the turtles in threes at 2.4 and the middle slabs in fours: the lead, 12-23, 4:14 PM; found and tried by DIRECT-54, qa-reports/DIRECT-73/ONE-ROAD.md. The rest is the scout's)
+test('the crossing over the water is the scout\'s, square by square, and its rafts the lead\'s', () => {
   const g = new CrossGame(CROSS_WATER, 1);
-  assert.deepEqual([1, 2, 3, 5, 7].map((y) => [...Array(9)].map((_, x) => (g.foot(g.lane(y)!, x) ? 'x' : '.')).join('')), ['xx..xx..x', 'xxx...xxx', 'xxxx..xxx', '.x.x..x.x', 'x.x..x.x.']);
-  assert.deepEqual(g.lanes.map((l) => [l.y, l.way, l.beat, l.water]), [[1, -1, 1.8, true], [2, 1, 1.4, true], [3, -1, 1.5, true], [5, -1, 1.2, false], [7, 1, 1.3, false]]);
+  assert.deepEqual([1, 2, 3, 5, 7].map((y) => [...Array(9)].map((_, x) => (g.foot(g.lane(y)!, x) ? 'x' : '.')).join('')), ['xxx.xxx.x', 'xxxx..xxx', 'xxxx..xxx', '.x.x..x.x', 'x.x..x.x.']);
+  assert.deepEqual(g.lanes.map((l) => [l.y, l.way, l.beat, l.water]), [[1, -1, 2.4, true], [2, 1, 1.4, true], [3, -1, 1.5, true], [5, -1, 1.2, false], [7, 1, 1.3, false]]);
   for (let i = 0; i < 4; i++) g.squares.push({ x: i * 2, y: 0 });
-  assert.ok(Math.abs(g.beat(g.lanes[0]) - 1.8 * 0.95 ** 5) < 1e-9, 'for the tenth chair everybody a little quicker again');
+  assert.ok(Math.abs(g.beat(g.lanes[0]) - 2.4 * 0.95 ** 5) < 1e-9, 'for the tenth chair everybody a little quicker again');
+  // (the three he stands among go under together, and nobody else does)
+  const w = new CrossGame(wet([{ ...CROSS_WATER.lanes[0], beat: 1e9 }]), 1);
+  const row = w.lanes[0], there = [...Array(9)].map((_, x) => w.foot(row, x));
+  put(w, 5, 1);
+  assert.ok(run(w, null, CROSS.sink + 0.2).includes('sink'));
+  assert.equal(there.map((q, x) => (!q ? '.' : w.sunk(row, x) ? 'v' : 'x')).join(''), 'xxx.vvv.x');
 });
 
 test('a slab carries him a square a step; what he hops to goes on under him in the air; beside it he is in the water, and back on the last bank he stood on', () => {

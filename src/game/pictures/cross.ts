@@ -18,7 +18,7 @@ export const CROSS = {
   sit: 0.6,
   /** a foot that has just come down, drawn landing, and a slab going its square (s) */
   land: 0.1,
-  /** a turtle he stands on this long goes under with the other of its pair, for `down`; `warn` before it, its head goes in (s) */
+  /** a turtle he stands on this long goes under with the others beside it, for `down`; `warn` before it, its head goes in (s) */
   sink: 2.4, down: 1.5, warn: 0.8,
   /** the polite one: he stands still on a bank this long, and the giants in front stop for `held` (s), once a row for each animal he carries */
   wait: 1.2, held: 1.8,
@@ -28,7 +28,7 @@ export const CROSS = {
 export type Walker = 'crocodile' | 'panther' | 'owl' | 'oldest';
 /** what goes by in a row: a giant's feet, which come down on him, or over water a thing he can stand on */
 export type Goer = Walker | 'slab' | 'turtle';
-/** a row: its ring of squares (`f` a foot, `s` a slab, `t` a turtle, two to a pair), longer than the board so it comes round again; which way; how long a step (s) */
+/** a row: its ring of squares (`f` a foot, `s` a slab, `t` a turtle, three together), longer than the board so it comes round again; which way; how long a step (s) */
 export interface Lane { y: number; ring: string; way: -1 | 1; beat: number; who: Goer }
 export interface CrossSpec {
   lanes: readonly Lane[];
@@ -66,8 +66,8 @@ export const CROSS_WATER: CrossSpec = {
   first: 5, shadow: 0.5, chairs: [0, 2, 4, 6, 8], last: 8, start: { x: 4, y: 8 }, rush: { from: 4, by: 0.95 }, banks: true, polite: true, eleventh: { x: 0, y: 4 },
   waiting: [{ x: 2, y: 8 }, { x: 7, y: 8 }, { x: 1, y: 8 }, { x: 7, y: 3, rides: true }],
   lanes: [
-    { y: 1, ring: 'tt..tt..tt..', way: -1, beat: 1.8, who: 'turtle' },
-    { y: 2, ring: 'sss...sss...', way: 1, beat: 1.4, who: 'slab' },
+    { y: 1, ring: 'ttt.ttt.ttt.', way: -1, beat: 2.4, who: 'turtle' },
+    { y: 2, ring: 'ssss..ssss..', way: 1, beat: 1.4, who: 'slab' },
     { y: 3, ring: 'ssss..ssss..', way: -1, beat: 1.5, who: 'slab' },
     { y: 5, ring: '.f.f..f.f...', way: -1, beat: 1.2, who: 'panther' },
     { y: 7, ring: 'f.f..f.f....', way: 1, beat: 1.3, who: 'crocodile' },
@@ -120,7 +120,7 @@ export class CrossGame {
   private ringAt(l: LaneNow, x: number, ahead = 0): number { const n = l.ring.length; return (((x - l.way * (l.steps + ahead)) % n) + n) % n; }
   /** is something in this square, `ahead` steps from now: a foot, or over water a thing to stand on */
   foot(l: LaneNow, x: number, ahead = 0): boolean { return l.ring[this.ringAt(l, x, ahead)] !== '.'; }
-  /** which pair of turtles this square's is in (their ring goes by fours), and is it under */
+  /** which turtles this square's is one of (they swim in threes, and their ring goes by fours), and is it under */
   pair(l: LaneNow, x: number): number { return this.ringAt(l, x) >> 2; }
   sunk(l: LaneNow, x: number): boolean { return l.who === 'turtle' && l.under.has(this.pair(l, x)); }
   /** can he stand here, over water */
