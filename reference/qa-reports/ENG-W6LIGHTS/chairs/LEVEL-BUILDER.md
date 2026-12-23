@@ -24,7 +24,7 @@ loneChairs: [{ x: 1500, y: F - 480, animal: 5 }],
 ## What it does by itself
 - His order is kept for the whole level: over flags, lost lives and pauses. A wall that goes is whole again a third of a second after he stands on plain ground.
 - If he walks past the carving, the wall stays shut, and while he stands at it the carving glows.
-- At the wall and on it the view is the flight he is on, all of it, in ONE size from the first hop to the last. Sideways that is far out (0.44; 0.32 on the lowest phone).
+- WHAT HE SEES: the first time at a flight, before his first hop, the whole flight for a second (his hop ends it). Then the view goes with him in one size: up, the next two chairs under the hearts' row (upright on Easy the next three; sideways Easy's third stands over them, in the picture beside the hearts); down, the next two. From the ledge he starts down from, the way down is held already. He is 75 to 79 px tall upright, 56 to 64 sideways, 40 to 44 on the lowest phone (782 x 288); off the look at all five the view takes about a second to come in, and there he was 39 px for the first 0.2 s on the sixth chair. Keep hearts and buttons off the wall's middle: 200 px from each side is theirs.
 - He stands before the face, so its head comes out beside him and looks up at him. A chair alone stands on a column down to the ground.
 - It never hurts him. What is under it is yours.
 

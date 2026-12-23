@@ -166,12 +166,22 @@ test('the last climb asks him to wait: each chair a breath after he trod the one
   let f = 0; for (; f < 90 && W.seats[3].broken; f++) p.r.frame({});
   assert.ok(f / 30 < 1.4 && !W.seats[2].broken, `the next one after ${(f / 30).toFixed(1)} s`);
 });
-test('the view: one size for the whole flight, from his first hop to the last', () => {
-  const { r, C } = given('climb', 'stays', [[2, 1, 3, 0, 4]]), at: string[] = [], e = r.e as unknown as { camFrame: { x0: number; x1: number; y0: number; y1: number } | null };
-  wait(r, 45); foot(r, C);
-  for (let i = 0; i < 5; i++) { assert.ok(hop(r, C, 0, i)); r.frame({}); if (e.camFrame) at.push([e.camFrame.x0, e.camFrame.x1, e.camFrame.y0, e.camFrame.y1].join()); }
-  assert.deepEqual([at.length, new Set(at).size], [5, 1]);
-  assert.equal(at[0], [COURT.wall - 17, COURT.wall + 267, COURT.terrace, COURT.floor + 24].join());
+test('the view: the whole flight once, for a second, before his first hop; then one size all the way, the next two chairs in it; and from the ledge the way down is held before he steps off', () => {
+  type Box = { x0: number; x1: number; y0: number; y1: number };
+  const box = (r: RealPlay) => (r.e as unknown as { camFrame: Box | null }).camFrame, tall = (b: Box) => Math.round(b.y1 - b.y0);
+  for (const [what, set, up] of [['climb', 'normal', 234], ['last', 'normal', 234], ['last', 'easy', 234]] as const) {
+    const { r, C } = given(what, what === 'last' ? 'calls' : 'stays', [[2, 1, 3, 0, 4], [2, 1, 3, 0, 4]], set), w = C.walls[0], sizes = new Set<number>();
+    wait(r, 45); r.stand(w.laid.row.x - 60, COURT.floor); wait(r, 5);
+    assert.equal(box(r)!.y0, COURT.floor - ledgeUp(1), `${what}: all five`);
+    let f = 5; for (; f < 90 && box(r)!.y0 === COURT.floor - ledgeUp(1); f++) r.frame({});
+    assert.ok(Math.abs(f / 30 - CHAIR.look) < 0.15, `for ${(f / 30).toFixed(1)} s`);
+    foot(r, C);
+    for (let i = 0; i < 4; i++) { assert.ok(hop(r, C, 0, i)); r.frame({}); const b = box(r)!; sizes.add(tall(b)); assert.ok(Math.abs(r.p.y - b.y0 - up) < 2 && b.x0 <= w.laid.row.x - 17 && b.x1 >= w.laid.row.x + 267, `chair ${i + 1}`); for (let k = 0; k < 75 && w.seats[i + 1].broken; k++) r.frame({}); }
+    assert.equal(sizes.size, 1);
+  }
+  const { r, C } = given('down', 'goes', [[2, 1, 3, 0, 4]]), row = C.walls[1].laid.row;
+  r.stand(row.x - 60, COURT.terrace); wait(r, 50);
+  const b = box(r)!; assert.ok(b.x0 <= r.p.x - 40 && b.x1 >= row.x + 267 && b.y1 >= COURT.terrace + 170, JSON.stringify(b));
 });
 test('down: last one in, first one down; each goes a breath after, he is let down to the bank by it; and from any order the first is within a hop of the ledge', () => {
   for (const [k, o] of orders().entries()) if (k % 5 === 0) {

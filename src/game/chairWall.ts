@@ -22,6 +22,8 @@ export const CHAIR = {
   slide: 0.22, solid: 0.5,
   /** the first time, in one breath (faceStone.ts): their eyes open one by one, the last this long before it ends; as it ends the first chair comes, then one each `step` (s) */
   then: 0.35, step: 0.25,
+  /** the first time at a flight he is shown all of it, this long (s); and the view holds the wall from this near its side (px) */
+  look: 1, from: 130,
   /** he stands on it: its head comes out beside him, this far from his middle (px), in this long (s), and looks up at him */
   peep: 54, lean: 0.18,
   /** on plain ground this long, a wall that goes is whole again (s) */

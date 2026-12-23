@@ -31,7 +31,7 @@ export function layChairWall(r: ChairWallRow, pictures: ReadonlyArray<{ id?: str
 export const layChair = (r: ChairRow, floors: ReadonlyArray<{ x0: number; x1: number; y: number }>, put: Put): ChairLaid => ({ ...r, foot: Math.min(...floors.filter((q) => q.y > r.y && r.x > q.x0 && r.x < q.x1).map((q) => q.y)), seat: put({ x: r.x - CHAIR.w / 2, y: r.y, width: CHAIR.w, height: CHAIR.lip }) });
 
 interface Fall { it: Collectible; x: number; at: number; lies: number }
-interface WallNow { laid: ChairWallLaid; run: ChairWall; seats: Platform[]; petals: Array<Collectible | undefined>; falls: Fall[]; near: boolean }
+interface WallNow { laid: ChairWallLaid; run: ChairWall; seats: Platform[]; petals: Array<Collectible | undefined>; falls: Fall[]; near: boolean; /** how long he has been shown each flight whole (s) */ seen: number[] }
 
 export class ChairWallPiece implements StagePiece {
   readonly kind = 'chairWall';
@@ -43,7 +43,7 @@ export class ChairWallPiece implements StagePiece {
 
   constructor(private readonly stage: GeneratedStage, easy: boolean) {
     const by = (id: number) => stage.platforms.find((q) => q.id === id) as Platform;
-    this.walls = (stage.chairWalls ?? []).map((laid) => ({ laid, run: new ChairWall(laid.row, easy), seats: laid.seats.map(by), petals: laid.petals.map((id) => stage.collectibles.find((q) => q.id === id)), falls: [], near: false }));
+    this.walls = (stage.chairWalls ?? []).map((laid) => ({ laid, run: new ChairWall(laid.row, easy), seats: laid.seats.map(by), petals: laid.petals.map((id) => stage.collectibles.find((q) => q.id === id)), falls: [], near: false, seen: [] }));
     this.lone = (stage.loneChairs ?? []).map((laid) => ({ laid, run: newLone(), seat: by(laid.seat) }));
     for (const w of this.walls) this.place(w);
     for (const l of this.lone) l.seat.broken = false;
@@ -77,14 +77,11 @@ export class ChairWallPiece implements StagePiece {
       }
       // (as their eyes open he sees all of them, and himself)
       if (w.run.phase === 'eyes' || (r.shows && w.run.t < w.run.n * CHAIR.step + 0.5 && w.run.phase === 'open')) {
+        w.seen[0] = CHAIR.look;
         const top = r.floor - ledgeUp(r.from.length) + 20, x0 = Math.min(p.x - 60, r.x - 20), x1 = Math.max(p.x + 60, r.x + wide + 20);
         host.frame({ x0, x1, y0: Math.min(top, p.y - 110), y1: Math.max(r.floor, p.y) + 20 });
       }
-      // (at it or on it, the view is the flight he is on, all of it, from its foot to the ledge over it: ONE size from the first hop to the last, new only on the sill or the ground)
-      if (w.run.phase === 'open' && p.x > r.x - 40 && p.x < r.x + wide + 40 && p.y <= r.floor + 4 && p.y > r.floor - ledgeUp(r.from.length) + 8) {
-        const f = r.from.findIndex((_, i) => p.y > r.floor - ledgeUp(i + 1) + 4), foot = r.floor - (f ? ledgeUp(f) : 0), box = { x0: r.x - 17, x1: r.x + wide + 17, y0: r.floor - ledgeUp(f + 1), y1: foot + 24 };
-        host.frame(box); host.focus(box);
-      }
+      this.view(w, dt, host);
       w.run.seats.forEach((s, i) => peepSeat(s, dt, i === seat, p.x - (w.seats[i].x + CHAIR.w / 2)));
       this.place(w);
       this.drop(w, host.t);
@@ -97,6 +94,26 @@ export class ChairWallPiece implements StagePiece {
       if (rides) p.y += l.run.low - low;
       l.seat.broken = l.run.seat.k < CHAIR.solid;
     }
+  }
+  /**
+   * WHAT HE SEES OF IT. At the wall for the first time, before his first hop, the whole flight, once, for a second. From then on the wall's whole width and what he hops by: going up the chairs
+   * he has called, going down the next two; a box of one size that goes with him, so nothing swells as he climbs. From the ledge he starts down from it is held already
+   */
+  private view(w: WallNow, dt: number, host: PieceHost) {
+    const r = w.laid.row, p = host.player, wide = CHAIR.cols * CHAIR.col, top = r.floor - ledgeUp(r.from.length), down = r.way === 'down', on = down ? top : r.floor;
+    if (w.run.phase !== 'open') return;
+    const start = p.grounded && Math.abs(p.y - on) < 6 && p.x > r.x - CHAIR.from && p.x < r.x + wide + CHAIR.from, at = p.x > r.x - 40 && p.x < r.x + wide + 40 && p.y < r.floor - 8 && p.y > top + 8;
+    if (!start && !at) return;
+    const f = down ? r.from.length - 1 - Math.max(0, r.from.findIndex((_, i) => p.y < top + ledgeUp(i + 1) - 4)) : Math.max(0, r.from.findIndex((_, i) => p.y > r.floor - ledgeUp(i + 1) + 4)), x0 = Math.min(r.x - 17, p.x - 40), x1 = Math.max(r.x + wide + 17, p.x + 40);
+    w.seen[f] ??= 0;
+    // (the whole flight, once; the first climb has shown itself as they came out)
+    const foot = r.floor - (f ? ledgeUp(f) : 0), head = r.floor - ledgeUp(f + 1), here = p.grounded && Math.abs(p.y - (down ? head : foot)) < 6;
+    // (his first hop ends it: the view comes in to him as he goes)
+    if (!here && w.seen[f] > 0) w.seen[f] = CHAIR.look;
+    if (here && w.seen[f] < CHAIR.look) { w.seen[f] += dt; host.frame({ x0, x1, y0: Math.min(p.y - 100, head), y1: Math.max(p.y, foot) + 20 }); return; }
+    // (sideways two of them under the hearts' row, and on Easy the third in the picture over them, beside the hearts: room for all three made him 33 px on the lowest phone)
+    const up = (host.view.h > host.view.w ? w.run.ahead : Math.min(w.run.ahead, 2)) * CHAIR.row + CHAIR.back.h + 6, box = { x0, x1, y0: p.y - (down ? 90 : up), y1: p.y + (down ? 2 * CHAIR.row + CHAIR.lip : CHAIR.lip) };
+    host.frame(box); host.focus(box);
   }
   /** under each one's eyes a petal shakes loose */
   private loose(w: WallNow, i: number, t: number) {
