@@ -62,7 +62,7 @@ function net3(i,a,own){const q=NETS[i],dn=won?Math.max(0,6.6-won)**2*900:0;if(dn
   if(own){x.translate(P.u,P.v);x.rotate(a);x.translate(0,HAND);const ln0=P.m==='swing'?Math.max(-.6,Math.min(.6,om*.18)):0;x.translate(0,-HAND);x.rotate(ln0);x.translate(0,HAND);pokey(1,I.both())}x.restore()}
   // the posts and the pins
   for(const s of[0,1]){x.save();x.translate(sx(q.x-N*(1-s)),sy(q.y));x.scale(S,S);ln([[0,-6],[0,-54]],9,'#4a5162');ln([[0,-54],[14,-70]],9,'#4a5162');const out=s===0&&i===n&&pinned!==1;const p=s===0&&i===n?Math.max(0,pull)/.75:0;if(!out&&!won){el(0,-p*20,9,9,s?'#c9ced9':'#ffcf5c','#23262f')}
-    if(s===0&&i===n&&P.m!=='walk'){if(out){x.translate(16,-66);dot(0,0,1,0);el(24,-20,7,7,'#ffcf5c','#23262f')}else{x.translate(-20,-6-p*8);dot(0,0,1,p>0?.3+p*.7:0)}}x.restore()}}
+    if(s===0&&i===n&&P.m!=='walk'){if(out){x.translate(14,-68);x.scale(1.7,1.7);dot(0,0,1,0);el(26,-19,5,5,'#ffcf5c','#23262f')}else{x.translate(-38,18-p*12);x.scale(1.7,1.7);dot(0,0,1,p>0?.3+p*.7:0)}}x.restore()}}
 function bubble(s,a,b){x.font=`700 ${Math.max(16,30*S)}px system-ui,sans-serif`;x.textAlign='center';const w=x.measureText(s).width+26,p=Math.max(w/2+8,Math.min(W-w/2-8,a));x.fillStyle='#fffdf2';x.beginPath();x.roundRect(p-w/2,b-34,w,34,13);x.fill();const m=Math.max(p-w/2+20,Math.min(p+w/2-20,a));x.beginPath();x.moveTo(m-8,b-1);x.lineTo(m+8,b-1);x.lineTo(a,b+11);x.fill();x.fillStyle='#22252c';x.fillText(s,p,b-11)}
 function draw(){x.setTransform(DPR,0,0,DPR,0,0);const h=P.m==='walk'?[P.x,P.y-HAND]:hand();
   let i=P.m==='walk'?(P.x<760?0:P.x<1640?1:P.x<2480?2:3):n;const q=NETS[Math.min(2,i)],tx=won?2330:i>2?2560:P.m==='walk'&&!P.air?Math.max(q.x-300,Math.min(q.x-20,P.x+150)):q.x-10,ty=won?860:(i>2?NETS[2].y:q.y)+(W>H?205:250);

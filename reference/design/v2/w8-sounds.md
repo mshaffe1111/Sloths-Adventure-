@@ -1,5 +1,7 @@
 # What World 8 sounds like when nobody speaks (SCOUT-W7, Wed 12-23)
 
+**RULED by the lead, 2:00 PM, all three: YES.** Shut your eyes, and you can hear who is awake. Three notes from 8-1 on, hers alone, and nobody speaks of them before 8-10. Tried first in the sleep toy, with "Did you hear somebody?", after the breath (ENG-W6MUD).
+
 **A page to read. Nobody has heard any of it, and nothing is built from it.** For the lead, not for Matt. ◇ = the line moves if he picks another game there.
 
 ## The one idea: SHUT YOUR EYES, AND YOU CAN HEAR WHO IS AWAKE

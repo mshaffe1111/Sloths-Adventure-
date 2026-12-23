@@ -21,5 +21,5 @@ A stone with a face hears him. **It breathes in for exactly as long as it makes 
 - **It must not be wind.** No whistle, no swirl. Somebody is asleep in there.
 - **With the sound off nothing gets harder.** The eyes, the groove of light and the swelling cheeks say all of it already. Please take none of that away because the sound says it too.
 
-**The test (mine to judge by the lead's word, but it needs ears, so somebody has to listen):** one stone, sound on, eyes shut, ten times. Press, and say "now" when you think it moves. **Eight of ten within a quarter of a second, and it stays.** Then the same with the tune playing. Then once on a phone's own speaker, at half volume. If it only works with headphones, it doesn't work.
+**The test (it needs ears, so it is Matt's: the lead asks him for it when the toy has the sounds):** one stone, sound on, eyes shut, ten times. Press, and say "now" when you think it moves. **Eight of ten within a quarter of a second, and it stays.** Then the same with the tune playing. Then once on a phone's own speaker, at half volume. If it only works with headphones, it doesn't work.
 **A switch in the toy, please:** breath on and off, so the two can be held against each other.

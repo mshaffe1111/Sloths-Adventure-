@@ -4,6 +4,8 @@
 
 **The swinging square can be played:** `w10-pin-page/index.html`, gray, three squares. **It changed one thing on this page.** I had the loose corner catch on the next post. Once it has caught, he can climb to wherever he likes, and then where he held on no longer matters. So nothing catches: **the square swings out and comes home, and he steps off at the far end if there is something there.** Read "click" below as the corner coming home.
 
+**PLAYED by the lead with two thumbs, both shapes, 33 s each, 2:00 PM: IT WORKS, and 10-6 stands on it.** Understood on the first swing home, without a word: the dotted line ended short of the ledge, and the hand went lower. On square 3 two lines side by side said "nearer to the pin that stays". **For the real piece, ruled:** the dotted line stays in the game, as petals or dust off the iron, never a gauge. Dot is big enough on her pin to be seen tugging. The empty lower half of the upright picture belongs to the thumbs: leave it.
+
 **Ideas, on paper.** Nobody has played any of them. One thing is worked out in numbers (the swinging net, `w10-two/pin.py`). None is a board. In all six his thumbs are his hands, his feet or his weight. The law holds in all six: **both thumbs down is always safe.** Lines marked *(draft)* are for the lead.
 
 **First, your question. Yes, Worlds 7 to 10 have used both.** Mario Bros. is 8-8, whole. Tower Toppler is 7-8, **and it is already built and live as 4-9.** So neither has to come first here, and I would build neither here. Each is worked out below anyway, as a second choice, so that you can overrule me.
