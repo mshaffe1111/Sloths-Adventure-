@@ -178,22 +178,23 @@ const last: MakeRoom = (a, s) => ({
 });
 /** Easy's ledge in the crux: its height over the room's door (px) */
 const MID = 232;
-/** 13 ITS ANSWER, THE CRUX (the lead, 12-23): the same tune mirrored, back over his own head; from its far bark the one long leap he has learned, 204 px across and 90
- *  up, onto a petal that is there only in the light, and off it to the door before it goes. He may stand on the far bark and watch the light as long as he
- *  likes. The shared hand (tools/difficulty/hand.ts) misses it about 1 time in 3, the most of any room. Tried and put back: the petal level with the bark and the
- *  door 140 to 166 over it, as in 4 and 7: from the second leaf he hopped straight up to it, and never leapt. (Easy: a firm ledge half way, so the leap is
- *  two hops, and he watches the light from right beside the petal or goes on to the door without it) */
+/** 13 ITS ANSWER, THE CRUX (the lead, 12-23): 12 turned round in everything. The same tune mirrored, back over his own head; and where 12's last step is there in the
+ *  light, this one's is there only in the DARK, as in 4. From the far bark the long leap he has learned, 200 px across, onto it, and off it by two jumps to a
+ *  door as high over it as in 4, before the light is back. He may stand on the far bark and watch the light as long as he likes; who sets off as the dark
+ *  begins makes it (the shared hand on the flower's own clock: 1 miss in 100 so, 12 in any dark; an ordinary hand, tune and all, about 1 in 3). (A lit petal
+ *  would not do: it stands 30 over its place, so the climb is lower than it is checked for; higher up, the leaves' own hop was gone. Easy: a firm ledge half
+ *  way, so the leap is two hops, and he watches the light from right beside the step or goes on to the door without it) */
 const answered: MakeRoom = (a, s) => {
-  const e = easy(s), px = e ? 116 : 124, up = e ? 258 : 290, w = e ? 112 : 72, door = e ? 280 : 350;
+  const e = easy(s), px = e ? 116 : 124, up = e ? 258 : 195, w = e ? 112 : 80, door = e ? 280 : 361;
   return {
     name: '13 and the leap', rise: door, way: [[138, 50], [226, 100], [314, 150], [405, 200], ...(e ? [[224, MID] as const] : [[240, up + 60] as const]), [px, up]], top: door + 97, low: 2, door: 45, left: true,
     beat: {
-      floors: [shelf(a, 0, 90, 0), shelf(a, 364, 446, 200), shelf(a, 0, 58, door), ...(e ? [shelf(a, 186, 262, MID)] : [])],
+      floors: [shelf(a, 0, 90, 0), shelf(a, 364, 446, 200), shelf(a, 0, 58, door), ...(e ? [shelf(a, 184, 268, MID)] : [])],
       // (the leap, the petal and the two jumps are one move: Dot flies over it to the door ahead of him from the far bark, and a petal waits at the door's lip. No petal on the
       //  flight itself: the pickup check reads the drop from the door back to the bark as a jump he must make, and every place on the leap hangs under that)
       shows: [{ x: a.x(400), floor: a.y(200), to: { x: a.x(40), floor: a.y(door) } }], petals: [{ x: a.x(52), floor: a.y(door), n: 1 }],
       pads: [{ id: 'mirror', echo: 'last', at: LEAF.right.map((x, i) => ({ x: a.x(x), y: a.y(LEAF.up * (i + 1)) })) }],
-      moons: [{ x: a.x(20), floor: a.y(door), pool: { x0: a.x(0), x1: a.x(px + 60) }, steps: [{ x: a.x(px), y: a.y(up), w, only: 'light' as const }] }],
+      moons: [{ x: a.x(20), floor: a.y(door), pool: { x0: a.x(0), x1: a.x(px + 60) }, steps: [{ x: a.x(px), y: a.y(up), w, only: 'shade' as const }] }],
     },
   };
 };

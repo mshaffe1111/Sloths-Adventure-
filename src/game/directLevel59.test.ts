@@ -95,7 +95,7 @@ test('his way never goes through the ground of a floor over it, nor past the wal
 });
 
 /** a moment that makes it in each room, in the middle of its window on both settings (tools/engine/d59fly.ts; logs/fly-all-rooms.txt) */
-const GOOD: Record<string, number> = { cloth: 3.3, round: 0.8, answer: 0.8, view1: 4.3, last: 4.3, answered: 4.3 };
+const GOOD: Record<string, number> = { cloth: 3.3, round: 0.8, answer: 0.8, view1: 4.3, last: 4.3, answered: 0.8 };
 test('each timed room can be done by hand from a good moment, and none of 4, 7 and 10 without its piece (Normal: nor 13)', () => {
   for (const s of SETTINGS) played(s, () => {
     for (const [room, wait] of Object.entries(GOOD)) {
