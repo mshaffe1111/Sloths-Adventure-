@@ -70,6 +70,8 @@ One hall, one floor, left to right, 2,100 px. Upright the ordinary picture. Dust
 
 **Aim:** a sure hand 35 to 40 s, a child under 90.
 
+**Added by the lead, about 5:15 PM:** a clean sleeper is also woken by the friend's foot as he walks past, so nothing can be stuck. It costs the same breath, he comes later and further back, and waits at a tile that is down. The dusty one is never woken by it.
+
 ## Words
 Goal: **"Find out who is awake."** At the first moss: **"Good afternoon. Don't get up."** (4 s; he is standing.)
 Only when it isn't found, once each: a crack has gone under them twice, **"Keep going. They're right behind me."** · he has stood at the door for the second time with one eye open, **"It wants two of them."**
