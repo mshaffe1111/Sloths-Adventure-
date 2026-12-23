@@ -205,7 +205,8 @@ test('a bad row is refused as the level is laid, in words', () => {
     [/'That's mud.*teaches, and does not say when he has done it: add unless/, (_r, L) => { L.beats[0].says = L.beats[0].says!.map(({ unless: _u, ...s }) => s); }],
     [/'Soft under you.*does not say where its thing ends: add beforeX or passX/, (_r, L) => { L.beats[2].says = L.beats[2].says!.map(({ beforeX: _b, passX: _p, ...s }) => s); }],
     [/holds no spoon to lie anywhere/, (r) => { r.first.lies = { x: T.first.x0 - 100, floor: T.land }; }],
-    [/on no floor, nor within a table's height/, (r) => { r.spoon.lies = { x: T.table.x, floor: T.low - 140 }; }],
+    [/its spoon lies at x .* on no firm floor/, (r) => { r.spoon.lies = { x: T.table.x, floor: T.low - 140 }; }],
+    [/its table is 200 px high/, (r) => { r.spoon.lies = { ...T.table, top: 200 }; }],
     [/light 'right': 'left' or 'right', and only in a wall's hole/, (r) => { r.floor.light = 'right'; }],
     [/waits on 'open:nobody'/, (_r, L) => { L.beats[1].says![0].on = mudOpen('nobody'); }],
   ];
@@ -261,24 +262,51 @@ test('the light in a dug hole: only once it is dug, wholly under clear water, an
   assert.deepEqual(holeLit(row, 0, sea(400 - LIGHT_IN)), { k: 1, top: 400 - LIGHT_IN });
 });
 
-test('the spoon he dug up lies on the table: not before he has it, not before he has passed the place, and never while it is in the picture; then for good', () => {
+test('the spoon he dug up goes to the table: only with it in his bag and only as he comes by; it hops over, lies there, and stays, a fall or not', () => {
   onToy(() => {
-    const T = SOFT_MUD_ROW, r = at(T.spoon.x0 - 60, T.low - 2), m = mud(r, 'spoon'), cam = (r.e as unknown as { camera: { x: number; y: number; viewportWidth: number } }).camera;
-    const see = (x: number, n = 20) => { for (let i = 0; i < n; i++) { cam.x = x; cam.y = T.low - 300; r.frame({}); } };
-    // passed with no spoon: nothing
-    put(r, T.table.x + 80, T.low - 2); see(0); put(r, T.spoon.x0 - 60, T.low - 2); see(0);
-    assert.ok(!m.laid && !m.passed, 'he has no spoon yet');
+    const T = SOFT_MUD_ROW, r = at(T.spoon.x0 - 60, T.low - 2), m = mud(r, 'spoon'), lies = () => m.laid;
+    // he stands at the table with no spoon: the place stays empty
+    put(r, T.table.x + 60, T.low - 2); run(r, 40, {}); put(r, T.spoon.x0 - 60, T.low - 2);
+    assert.ok(!lies(), 'he has none');
     let n = 0;
     while (m.left > 0 && n++ < 300) r.frame({ right: true });
     n = 0; while (!m.took && n++ < 300) r.frame({ right: r.p.x < (T.spoon.x0 + T.spoon.x1) / 2 });
-    assert.ok(m.took, 'he has it'); see(0, 40);
-    assert.ok(!m.laid, 'he has not come by the table');
-    // (headless the picture stays where it is put: on the table, before he comes by it)
-    see(T.table.x - 200, 1); put(r, T.table.x + 80, T.low - 2); see(T.table.x - 200, 60);
-    assert.ok(m.passed && !m.laid, 'he stands by it: it does not appear before his eyes');
-    see(0, 3);
-    assert.ok(m.laid, 'he has gone on: there it lies');
-    eng(r).respawnAtCheckpoint('hurt'); see(T.table.x - 200, 10);
-    assert.ok(m.laid);
+    run(r, 40, {});
+    assert.ok(m.took && !lies(), 'he has it, and the table is further on');
+    n = 0; while (!lies() && n++ < 200) r.frame({ right: true });
+    assert.ok(lies() && !lies()!.down && Math.abs(r.p.x - T.table.x) < 121, `it leaves him as he comes by (${Math.round(r.p.x - T.table.x)})`);
+    run(r, 25, {});
+    assert.ok(lies()!.down, 'and lies there');
+    eng(r).respawnAtCheckpoint('hurt'); run(r, 30, {});
+    assert.ok(lies()!.down, 'for good');
+    const again = new RealPlay(SOFT_MUD_TOY, 1), w = mud(again, 'spoon');
+    assert.ok(!w.took && !w.laid, 'a new start: empty');
   });
+});
+
+test('nobody jumps into a shut wall, or over it inside its rock (DIRECT-64 found it: 51 tries of 80): from either side, one jump or two, gliding or not, whole or half dug', () => {
+  for (const s of BOTH) {
+    setDifficulty(s);
+    onToy(() => {
+      const r = new RealPlay(SOFT_MUD_TOY, 1);
+      r.useRealInput();
+      const walls = (r.e as unknown as { pieces: Array<{ kind: string; now: MudNow[] }> }).pieces.find((q) => q.kind === 'mud')!.now.filter((m) => m.row.kind === 'wall');
+      assert.equal(walls.length, 3);
+      let tries = 0, high = 0;
+      for (const m of walls) for (const left of [3, 1]) for (const dir of [1, -1] as const) for (const back of [40, 85, 130, 175]) for (const wait of [0, 5, 10]) for (const dbl of [0, 6, 10, 14]) for (const hold of [true, false]) {
+        const q = m.row, cut = ((q.x1 - q.x0) / DIG.lumps) * (DIG.lumps - left), face = dir > 0 ? q.x0 + cut : q.x1 - cut;
+        Object.assign(m, { left, u: 0, thing: null });
+        Object.assign(m.plat, { x: dir > 0 ? q.x0 + cut : q.x0, y: q.top, width: q.x1 - q.x0 - cut, height: q.floor - q.top, broken: false });
+        r.stand(face - dir * back, q.floor);
+        for (let k = 0; k < 55 && m.left === left; k++) {
+          r.frame({ right: dir > 0, left: dir < 0, press: k === wait || (dbl > 0 && k === wait + dbl), jump: hold ? k >= wait : k === wait || (dbl > 0 && k === wait + dbl) });
+          if (m.left < left) break;
+          if (r.p.y < q.top) high++;
+          assert.ok((r.p.x - face) * dir < 1, `${s} '${q.id}', ${left} lumps, going ${dir > 0 ? 'right' : 'left'} from ${back} px, jump at ${wait}, second +${dbl}: ${Math.round((r.p.x - face) * dir)} px in, ${Math.round(q.floor - r.p.y)} up`);
+        }
+        tries++;
+      }
+      assert.ok(tries === 1152 && high > 500, `${tries} tries, ${high} frames of them over the mud's top`);
+    });
+  }
 });

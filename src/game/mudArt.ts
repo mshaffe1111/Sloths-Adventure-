@@ -79,7 +79,7 @@ const PAINT: Record<'bubble' | 'print' | 'spoon' | 'lunch', (g: G, w: number, h:
       g.beginPath(); g.ellipse(8, h / 2 + dy, 6.6, 3.9, 0, 0, 7); g.fill();
       for (const [y, x, lw] of [[-4, 21, 2.3], [0, 24.4, 2.6], [4, 21, 2.3]] as const) { g.lineWidth = lw; g.beginPath(); g.moveTo(16, h / 2 + dy + y * 0.72); g.lineTo(x, h / 2 + dy + y); g.stroke(); }
     };
-    foot(1.5, 'rgba(255, 240, 214, 0.62)'); foot(0, 'rgba(64, 40, 26, 0.86)');
+    foot(1.5, 'rgba(255, 240, 214, 0.42)'); foot(0, 'rgba(64, 40, 26, 0.86)');
   },
   spoon(g, w, h) {
     const m = w / 2;

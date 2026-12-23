@@ -27,9 +27,9 @@ export interface DigRow {
   top: number;
   floor: number;
   holds?: DigHolds;
-  /** the spoon he dug up turns up here, on the table at the one chair (`floor`: the height it lies on): once he has it, has passed this place, and it is out of
-   *  the picture. It is only seen: nothing to take */
-  lies?: { x: number; floor: number };
+  /** the spoon he dug up goes here, on the table at the one chair, `top` px over that floor (0: on the floor): with it in his bag he comes by, and it hops over and
+   *  lies there for good. He never took it: the place stays empty. It is only seen: nothing to take */
+  lies?: { x: number; floor: number; top?: number };
   /** a wall, once it is dug and wholly under clear water: the day's last light falls through its hole, a shaft leaning up out of it to this side (mudArt.ts HOLE_LIGHT) */
   light?: 'left' | 'right';
 }
@@ -48,7 +48,7 @@ export const MOUND_UNDER = Math.floor(JUMP_RISE - 8);
 export const DIG_STAND = 50, DIG_APART = 60, PLUG_ROOM = 110, PLUG_DROP = 900;
 
 /** a table's height at the most, for what lies on one (px) */
-export const TABLE = 90;
+export const TABLE = 130;
 /** the moment one is open, for a line that waits on it (direct/lay.ts Say.on); and the moment he has taken what it held */
 export const mudOpen = (id: string): string => `open:${id}`;
 /** the moment of its FIRST scoop: a line that says 'dig' is done then */
@@ -131,7 +131,8 @@ export function mudFaults(rows: readonly DigRow[], w: MudWorld): string[] {
     if (r.light !== undefined && (r.kind !== 'wall' || (r.light !== 'left' && r.light !== 'right'))) bad.push(`${name}: light '${r.light}': 'left' or 'right', and only in a wall's hole`);
     if (r.lies) {
       if (r.holds !== 'spoon') bad.push(`${name} holds no spoon to lie anywhere`);
-      if (!hard.some((p) => r.lies!.x >= p.x + 20 && r.lies!.x <= p.x + p.width - 20 && p.y >= r.lies!.floor - 1.5 && p.y <= r.lies!.floor + TABLE)) bad.push(`${name}: its spoon lies at x ${r.lies.x}, y ${r.lies.floor}: on no floor, nor within a table's height (${TABLE} px) of one`);
+      if (!hard.some((p) => r.lies!.x >= p.x + 20 && r.lies!.x <= p.x + p.width - 20 && Math.abs(p.y - r.lies!.floor) < 1.5)) bad.push(`${name}: its spoon lies at x ${r.lies.x}, on no firm floor at y ${r.lies.floor}`);
+      if (!((r.lies.top ?? 0) >= 0 && (r.lies.top ?? 0) <= TABLE)) bad.push(`${name}: its table is ${r.lies.top} px high: 0 to ${TABLE}`);
     }
     if (r.holds !== undefined && !DIG_HOLDS.includes(r.holds)) bad.push(`${name} holds '${r.holds}': ${DIG_HOLDS.join(', ')}`);
     for (const p of hard) if (p.x < r.x1 - 1 && p.x + p.width > r.x0 + 1 && p.y < r.floor - 1.5 && p.y + p.height > r.top + 1.5) { bad.push(`${name} has something hard in it (at x ${Math.round(p.x)}, y ${Math.round(p.y)}): opened, it would still be shut`); break; }
