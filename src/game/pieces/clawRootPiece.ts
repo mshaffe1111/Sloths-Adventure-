@@ -341,7 +341,7 @@ class ClawRootPiece implements StagePiece {
       else for (let b = q.run; b > Math.max(y0, q.y0); b -= RUN) if (b - RUN < y1) stamp(ctx, host, cv, x, b - RUN, w, h, q.y0);
     }
   }
-  private readonly fades = new WeakMap<Pic, { cv: HTMLCanvasElement; key: number }>();
+  private readonly fades = new WeakMap<Pic, { cv: HTMLCanvasElement; key: number; ink?: boolean }>();
   /** a picture standing in water, as the water stands NOW: whole over its top; under it paler and down to the foot in clear water, and lost a hand under the top in gray */
   private wet(ctx: CanvasRenderingContext2D, host: PieceHost, p: Pic, x: number, y: number, water: StiltRoot['water'], cut = 0) {
     const live = water?.tide !== undefined ? this.waters[water.tide] : undefined, W = live?.y ?? water?.y ?? Infinity, clear = live ? live.kind === 'clear' : water?.clear;
@@ -350,13 +350,18 @@ class ClawRootPiece implements StagePiece {
     strip(a, Math.min(b, W));
     if (b <= W) return;
     if (clear) { ctx.globalAlpha = was * 0.5; strip(Math.max(a, W), b, null); ctx.globalAlpha = was; return; } // (the ink's stamp sets the alpha itself)
-    // (its last hand's breadth, faded, is a small picture of its own: made again only as the water moves)
-    const deep = 60, k = p.cv.width / p.w, from = W - y - p.y, key = Math.round(from * 2);
+    // (its last hand's breadth, faded, is a small picture of its own: made again only as the water moves, and on a stage in ink six times a second, as its colour comes)
+    const deep = 60, k = p.cv.width / p.w, from = W - y - p.y, wide = Math.round(from * 2);
     let f = this.fades.get(p);
+    const key = wide + (f?.ink ? (Math.floor(host.t * 6) % 1000) * 1e6 : 0);
     if (!f) { f = { cv: document.createElement('canvas'), key: NaN }; f.cv.width = p.cv.width; f.cv.height = Math.ceil(deep * k); this.fades.set(p, f); }
     if (f.key !== key || canvasLost(f.cv, 'clawRoot')) {
       const c = f.cv.getContext('2d')!;
-      f.key = key; c.globalCompositeOperation = 'source-over'; c.clearRect(0, 0, f.cv.width, f.cv.height); c.drawImage(p.cv, 0, -from * k);
+      f.key = key; c.globalCompositeOperation = 'source-over'; c.clearRect(0, 0, f.cv.width, f.cv.height);
+      c.save(); c.scale(k, k); c.translate(-x - p.x, -W);
+      f.ink = !!host.inked?.(c, p.cv, x + p.x, y + p.y, p.w, p.h);
+      if (!f.ink) c.drawImage(p.cv, x + p.x, y + p.y, p.w, p.h);
+      c.restore();
       const g = c.createLinearGradient(0, 0, 0, f.cv.height); g.addColorStop(0, 'rgba(0,0,0,0.2)'); g.addColorStop(0.5, 'rgba(0,0,0,0.65)'); g.addColorStop(1, 'rgba(0,0,0,1)');
       c.globalCompositeOperation = 'destination-out'; c.fillStyle = g; c.fillRect(0, 0, f.cv.width, f.cv.height);
     }

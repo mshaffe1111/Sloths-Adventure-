@@ -63,4 +63,12 @@ A tall stump's wood now goes as high as its picture: into the first floor over i
 - Stilts over a tide stood on its highest mark, so 6-8's ended in the air (DIRECT-68 saw it): now they ask the water where it stands.
 - A tree that goes up into a storey is drawn behind it: stills/tree-into-a-storey-both.jpg (laid for the picture; no toy has it).
 - On the brushstroke every part of the Claw is in ink where he has not been, stilts too: stills/stilt-in-ink-both.jpg (a stilt, a tree and a tide laid on toy 6-83 for the picture only).
-  Rough: the last hand's breadth of a stilt in gray water, and a leg in clear water, stay in colour.
+  Its last hand's breadth in gray water too: stills/stilt-foot-in-ink-both.jpg. Rough: a leg in CLEAR water stays in colour on bare paper.
+
+## THE WHOLE ROUND ON 209b79f76 (12-23)
+- Lock, 16 layouts, against 9dc08cb3: 102 of 102 stages unchanged, 3264 builds, 0 moved (logs/lock16-209b79f7-vs-9dc08cb3.txt).
+- Drawcheck, alone: 6-65, 6-66, 6-67, 6-83, 6-5, 1-4, both shapes, 12 of 12, PASS (logs/drawcheck-209b79f7.txt). Not the gate's whole list, and no toy has a stilt in ink.
+- Every toy's bots: 1803 of 1836 home (logs/bots-all-toys-209b79f7.txt). The 33 that failed are on 6-73 (23), 6-74 (8), 6-76 (1) and 6-63 (1, the kid, Easy, seed 7, x 4179), and the same
+  toys give the same lines on e87fa94c0 without this work. The Claw's four: 432 of 432.
+FOUND, NOT MINE: the ink stamp's flat 40 px squares show as hard bands on tall wood (stills/ink-hard-bands-for-stroke-upright.jpg; strokeArt.ts stampInked).
+FOUND, NOT MINE: World 6's thin plank looks sawn along its underside. It is the kit's picture of a whole stump standing on the ground (assets/kits/w6.webp), squashed into a shelf.
