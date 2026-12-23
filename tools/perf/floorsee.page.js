@@ -402,17 +402,17 @@
     return top ?? { part: 0, force: 0, y: 0, run: 0, under: null };
   }
 
-  /** the EVENEST patch at his feet's height in the crossing, WIDE by DEEP px with no foothold in it: how much its colour moves over it (`even`, 0..: the spread of
+  /** the EVENEST patch in the part x0..x1, y0..y1 of the view, WIDE by DEEP px with no foothold (`on`) in it: how much its colour moves over it (`even`, 0..: the spread of
    *  its CELL px squares), and how light it is. A sheet with nothing in it reads as a floor or as water, with no edge to find */
-  function sheet(q) {
+  function evenest(X0, X1, Y0, Y1, on) {
     const WIDE = 260, DEEP = 90, CELL = 10, g = e(), v = g.camera, k = g.canvas.width / v.viewportWidth, c = CELL * k;
-    const x0 = Math.max(q.X0, v.x), x1 = Math.min(q.X1, v.x + v.viewportWidth), y0 = Math.max(v.y, Math.min(q.ya, q.yb) - 30), y1 = Math.min(v.y + v.viewportHeight, Math.max(q.ya, q.yb) + 150);
+    const x0 = Math.max(X0, v.x), x1 = Math.min(X1, v.x + v.viewportWidth), y0 = Math.max(v.y, Y0), y1 = Math.min(v.y + v.viewportHeight, Y1);
     const n = Math.floor((x1 - x0) / CELL), m = Math.floor((y1 - y0) / CELL), W = WIDE / CELL, H = DEEP / CELL;
     if (n < W || m < H) return null;
     const w = Math.ceil(n * c), h = Math.ceil(m * c), d = orig.get.call(g.ctx, Math.round((x0 - v.x) * k), Math.round((y0 - v.y) * k), w, h).data, M = new Float32Array(n * m * 3), held = new Uint8Array(n * m);
     for (let j = 0; j < m; j++) for (let i = 0; i < n; i++) {
       const X = x0 + (i + 0.5) * CELL, Y = y0 + (j + 0.5) * CELL;
-      held[j * n + i] = q.on.some((p) => X >= p.x0 && X <= p.x1 && Y >= p.y0 - 30 && Y <= p.y1) ? 1 : 0;
+      held[j * n + i] = on.some((p) => X >= p.x0 && X <= p.x1 && Y >= p.y0 - 30 && Y <= p.y1) ? 1 : 0;
       let t = 0;
       for (let b = Math.floor(j * c); b < Math.min(h, (j + 1) * c); b += 2) for (let a = Math.floor(i * c); a < Math.min(w, (i + 1) * c); a += 2) { const z = (b * w + a) * 4; M[(j * n + i) * 3] += d[z]; M[(j * n + i) * 3 + 1] += d[z + 1]; M[(j * n + i) * 3 + 2] += d[z + 2]; t++; }
       for (let z = 0; z < 3; z++) M[(j * n + i) * 3 + z] /= t || 1;
@@ -427,6 +427,14 @@
       if (!top || even < top.even) top = { even, light: (A[0] + A[1] + A[2]) / N / 3, x: Math.round(x0 + i * CELL), y: Math.round(y0 + j * CELL) };
     }
     return top;
+  }
+
+  const sheet = (q) => evenest(q.X0, q.X1, Math.min(q.ya, q.yb) - 30, Math.max(q.ya, q.yb) + 150, q.on);
+  /** ...and from every floor he stands on, anywhere under his feet in the picture (5-6's stair, x 9,133: the field lies over a bridged drop, 200 px below him) */
+  function lookDown(s) {
+    const g = e(), v = g.camera;
+    frame(s); hidden = true; g.gameTime = 100;
+    return bare(() => evenest(v.x, v.x + v.viewportWidth, s.y - 10, v.y + v.viewportHeight, g.platforms.filter((p) => !gone(p)).map((p) => ({ x0: p.x - 6, x1: p.x + p.width + 6, y0: p.y - 14, y1: p.y + p.height + 20 }))));
   }
 
   /** the pickups and the words laid by: nothing in the gap but what is painted there */
@@ -480,5 +488,5 @@
   }
   function stillFalse(q, at) { over(q, at); settle(5); const g = e(); return { u: g.canvas.toDataURL('image/jpeg', 0.88), b: boxOf({ x0: q.x0, x1: q.x1, y: Math.min(q.ya, q.yb) }) }; }
 
-  window.__floorsee = { held, gaps, lookFalse, stillFalse, list, plant, blind, back, steady, wait, look, frame, still(s) { const p = e().player; frame(s); settle(5); const u = e().canvas.toDataURL('image/jpeg', 0.85); void p; return { u, b: boxOf(s), W: e().canvas.width, H: e().canvas.height }; } };
+  window.__floorsee = { lookDown, held, gaps, lookFalse, stillFalse, list, plant, blind, back, steady, wait, look, frame, still(s) { const p = e().player; frame(s); settle(5); const u = e().canvas.toDataURL('image/jpeg', 0.85); void p; return { u, b: boxOf(s), W: e().canvas.width, H: e().canvas.height }; } };
 })();
