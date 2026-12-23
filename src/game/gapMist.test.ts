@@ -83,8 +83,12 @@ test('it lies level with the lip on his side, settles to the other as he crosses
   assert.deepEqual(mistLine(g, 900), [[1000, 800], [1670, 800], [1800, 930]]);
   assert.deepEqual(mistLine(g, 1400), [[1000, 800], [1120, 865], [1680, 865], [1800, 930]]);
   assert.deepEqual(mistLine(g, 1900), [[1000, 800], [1130, 930], [1800, 930]]);
-  assert.deepEqual(mistLine({ x0: 1000, x1: 1150, yl: 800, yr: 1030 }, 900), [[1000, 800], [1150, 1030]], 'a narrow gap: aslant all the way');
-  assert.equal(mistLine({ x0: 0, x1: 400, yl: 200, yr: 1200 }, 0)[0][1], 1200 - GAP_MIST.rise, 'a cliff over a low bank: no wall of mist');
+  assert.deepEqual(mistLine({ x0: 1000, x1: 1100, yl: 800, yr: 860 }, 900), [[1000, 800], [1100, 860]], 'a narrow gap: aslant all the way');
+  assert.deepEqual(mistLine({ x0: 1000, x1: 1150, yl: 800, yr: 1030 }, 900), [[1000, 1030], [1150, 1030]], 'a steep one: level with the lower lip, no shaft of light across it');
+  assert.deepEqual(mistLine({ x0: 0, x1: 400, yl: 200, yr: 1200 }, 0), [[0, 1200], [400, 1200]], 'a cliff over a low bank: no wall of mist');
+  assert.equal(mistLine({ x0: 0, x1: 1000, yl: 600, yr: 1200 }, 0)[0][1], 1200 - GAP_MIST.rise, 'nor on a wide gap under a high one');
+  // (never steeper than it is wide, wherever he stands)
+  for (let dy = 0; dy <= 400; dy += 20) for (const wide of [80, 150, 300, 700]) for (const x of [0, 40, 100, 400]) { const l = mistLine({ x0: 0, x1: wide, yl: 800, yr: 800 + dy }, x); for (let i = 1; i < l.length; i++) assert.ok(Math.abs(l[i][1] - l[i - 1][1]) <= 1.01 * (l[i][0] - l[i - 1][0]), `${dy} over ${wide}, he at ${x}`); }
   assert.equal(mistAt(GAP_MIST.from), 0);
   assert.ok(GAP_MIST.full <= 70 && mistAt(90) >= 0.95, 'the painted bank, about 90 px under the lip, is gone');
   assert.equal(mistAt(GAP_MIST.full), GAP_MIST.a);

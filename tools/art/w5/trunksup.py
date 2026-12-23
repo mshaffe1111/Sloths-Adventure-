@@ -9,7 +9,7 @@ drawn on as the strip's painter has them, its inked edges going on up, wavering 
 strip's flowers and webs that stand over the join stay as painted. Written as <set>-midup.webp at SCALE of the strip's size: its foot is the strip's row
 `join`, its height UP strips. scenery.ts lays it under the strip's first rows (w5SeamData.ts `rise`).
 
-  tools/art/w5/trunksup.py w5dusk1 w5dusk2 ...      (needs numpy, pillow, opencv)
+  tools/art/w5/trunksup.py w5dusk1 w5dusk2      (needs numpy, pillow, opencv; after mend.py, whose bark it carries on)
 """
 import sys
 import cv2
@@ -26,7 +26,7 @@ SETS = {
     'w5dusk1': dict(join=0.321, seed=5, heart=17, trunks=[(50, 365), (849, 1079), (1654, 1868)],
                     keep=[(12, 268, 122, 122), (135, 455, 66, 66), (815, 415, 78, 118), (1890, 332, 100, 112), (1885, 490, 104, 112)],
                     stems=[(86, 300, 128, 419), (1758, 362, 1832, 419)], drop=[(375, 215, 112, 112), (865, 215, 125, 116), (925, 362, 26, 56)]),
-    'w5dusk2': dict(join=0.300, seed=11, trunks=[(2431, 2767), (877, 1080), (1673, 1850)],
+    'w5dusk2': dict(join=0.300, seed=11, trunks=[(2434, 2767), (877, 1080), (1673, 1850)],
                     keep=[(1068, 380, 112, 120), (1652, 462, 108, 116), (1908, 418, 72, 116)],
                     stems=[], drop=[(2400, 285, 130, 122)]),
 }
