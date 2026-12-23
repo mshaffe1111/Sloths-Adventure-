@@ -48,7 +48,6 @@ export function build66(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
   /** ground, `w` px on, `up` over the level's own (under it: a dip he walks through, and steps out of) */
   const bank = (w: number, up = 0): readonly [number, number] => { const x0 = x; x += w; b.floors!.push({ x0, x1: x, y: LAND - up }); return [x0, x]; };
   const flag = (px: number, up = 0) => { b.flags!.push({ x: px, floor: LAND - up }); if (easy) b.hearts!.push({ x: px + 80, floor: LAND - up }); };
-  const stump = (px: number, w: number, up: number) => b.floors!.push({ x0: px, x1: px + w, y: LAND - up, thin: 18, style: 'branch' });
   const bunch = (px: number, y: number, o: { light?: string } = {}) => { (b.fireflies!.bunches as unknown[]).push({ x: px, y, ...o }); marks.bunches.push(px); };
   /** (`stand`: to the lip and TOES past it: he can stand with half of him over the edge, and there too the light comes) */
   const pod = (px: number, light: string, stand: readonly [number, number], y = POD) => { (b.fireflies!.lanterns as unknown[]).push({ x: px, y, light, stand }); marks.pods[light] = { x: px, stand }; };
@@ -80,12 +79,12 @@ export function build66(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
   if (on(2)) {
     beat('2 a brush through them', 0.3);
     // (the first is ON his road, chest high: he walks through it as everyone will. Nothing near it, so he sees what he did)
-    const a = bank(490); flag(a[0] + 160); bunch(a[0] + 350, CHEST);
+    const a = bank(60); bank(90, -48); flag(bank(340)[0] + 50); petal(a[0] + 105, -48); bunch(a[0] + 370, CHEST);
     bank(240, 78);
     // (the second rests where his jump over the dip would meet it: down and under it, or wait and hop short)
     const d = bank(290, -70); bunch(d[0] + 145, LAND - 78 - 108); petal(d[0] + 60, -70); petal(d[0] + 145, -70); petal(d[0] + 230, -70);
-    // (the third at his knees where he comes down off a stump: over it)
-    const e = bank(440, 60); stump(e[0] + 90, 120, 60 + 58); bunch(e[0] + 330, LAND - 60 - 50); petal(e[0] + 330, 60 + 116);
+    // (the third at his knees where he comes down off a hump: over it)
+    const e = bank(90, 60); bank(120, 118); bank(230, 60); bunch(e[0] + 330, LAND - 60 - 50); petal(e[0] + 330, 60 + 116);
     bank(200);
     // BY HIS LIGHT ALONE: darker here. A dip too deep to see into, a root in the middle, and only what Flicker's glow falls on; a petal says where
     b.x1 = x; beat('2 by his light', 0.5);
@@ -99,15 +98,15 @@ export function build66(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
     const f = bank(250); flag(f[0] + 90);
     // (each pool clear in its bunch's glow. The first bunch hangs over him: he drops in and swims beneath. The second sits on the water: he dives. THE THIRD GOES TO AND FRO,
     //  the first light that does: he stands on the root till it comes by, gets in under it and keeps step. Its way is short: upright too he never loses sight of it)
-    const [c] = gray('fly', 2080, [['w1', 300, 330], ['w2', 1030, 340], ['w3', 1585, easy ? 166 : 200]], [['fly1', 600, 90], ['fly2', 1310, 150, 50]]);
-    bunch(c + 320, OVER, { light: 'w1' }); bunch(c + 1040, LOW, { light: 'w2' }); bunch(c + 1585, OVER, { light: 'w3' }); drift('w3', 245); b.flags!.push({ x: c + 1350, floor: WATER - 50 });
+    const [c] = gray('fly', 1970, [['w1', 300, 330], ['w2', 1030, 340], ['w3', 1500, easy ? 166 : 200]], [['fly1', 600, 90], ['fly2', 1310, 150, 50]]);
+    bunch(c + 320, OVER, { light: 'w1' }); bunch(c + 1040, LOW, { light: 'w2' }); bunch(c + 1500, OVER, { light: 'w3' }); drift('w3', 245); b.flags!.push({ x: c + 1350, floor: WATER - 50 });
     const w = b.water!.at(-1)!; b.water![b.water!.length - 1] = { ...w, petals: [[c + 210, WATER + 40], [c + 320, WATER + 64], [c + 430, WATER + 40], [c + 900, WATER + 60], [c + 1040, WATER + 130], [c + 1180, WATER + 60]] };
   }
 
   if (on(4)) {
     beat('4 he goes and sits in it', 0.34);
     // (its lip stands high out of the water: he has to jump out)
-    const f = bank(230, 52); flag(f[0] + 80, 52); bank(360);
+    const f = bank(130, 52); flag(f[0] + 30, 52); bank(460);
     // A POD AT THE LIP: gray stops him, and there he stands. Flicker sits down in it; its water clears
     const [c, c1] = gray('one', 820, [['one', 410, easy ? 380 : 440]]); pod(c + 32, 'one', [c - 200, c + TOES], WATER - 110);
     petal(c1 - 130, 40);
@@ -121,10 +120,10 @@ export function build66(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
     pod(e + 32, 'h1', [e - 340, e + TOES], WATER - 110); pod(e + 760, 'h2', [e + 664, e + 806], WATER - 170);
     // THE THIRD, FROM ABOVE: a pale root goes up and out over the gray, and its pod hangs past the end of it. He stops up there, and sees the water he asked for
     // open under him. (From the lip beneath it works as well: nobody who stops is refused)
-    const h = bank(180); flag(h[0] + 60); const st = bank(170, 70); petal(st[0] + 85, 70); bank(210);
+    bank(76, 54); const h = bank(150); flag(h[0] + 30); const st = bank(170, 70); petal(st[0] + 85, 70); bank(160);
     const [d] = gray('two', 1000, [['two', 500, easy ? 440 : 520]]);
-    b.clawRoots!.push({ x0: d - 130, x1: d + 190, y: LAND - 140, roll: true, from: 'left' }); petal(d + 40, 140); marks.roots.high = [d - 130, d + 190];
-    pod(d + 236, 'two', [d - 110, d + 186], LAND - 250);
+    b.clawRoots!.push({ x0: d - 130, x1: d + 120, y: LAND - 140, roll: true, from: 'left' }); petal(d + 40, 140); marks.roots.high = [d - 130, d + 120];
+    pod(d + 166, 'two', [d - 110, d + 116], LAND - 250);
   }
 
   if (on(5)) {
@@ -173,12 +172,12 @@ export function build66(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
     // as long as his swim over: when he is set down at a root the next one is just coming in at its far side. The first root stands high (he jumps out), the second has the flag. Between the third and
     // the fourth he need not rest at all: the lights meet at an old narrow root, and he goes down under it, out of the one and up in the other (who cannot, climbs out on it)
     bank(76, 54); const f = bank(200); flag(f[0] + 50);
-    const W = easy ? 560 : 600, R = 130, r = easy ? 146 : 176, way = W - 2 * r + 20, a0 = x;
+    const W = easy ? 530 : 560, R = 130, r = easy ? 146 : 176, way = W - 2 * r + 20, a0 = x;
     const from = [r - 10, W + R + r - 10, 2 * (W + R) + r - 10]; from.push(from[2] + way + 370);
     // (a low bunch rests a dive and a breath short of the bank, and he comes up before it)
     const w = from[3] + way + r + 140, roots = [['v0', W, R, 56], ['v1', 2 * W + R, R], ['v2', from[2] + way + 130, 110]] as const;
     gray('edge', w, from.flatMap((u, i) => [[`v${i}a`, u, r], [`v${i}b`, u + way, r]] as const), roots);
-    const q = b.water!.at(-1)!; b.water![b.water!.length - 1] = { ...q, lights: q.lights!.map((k, i) => ({ ...k, to: i % 2 ? k.x - way : k.x + way, secs: way / 98, wait: 0.5 })) };
+    const q = b.water!.at(-1)!; b.water![b.water!.length - 1] = { ...q, lights: q.lights!.map((k, i) => ({ ...k, to: i % 2 ? k.x - way : k.x + way, secs: way / 99, wait: 0.3 })) };
     // (over the third it rides ahead of him; over the last it is low, too)
     from.forEach((u, i) => { bunch(a0 + u + (i === 2 ? 84 : 0), OVER, { light: `v${i}a` }); bunch(a0 + u + way + (i === 3 ? 84 : 0), i === 3 ? LOW : OVER, { light: `v${i}b` }); });
     b.flags!.push({ x: a0 + 2 * W + 1.5 * R, floor: WATER - ROOT });
@@ -215,7 +214,7 @@ export function build66(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
   if (on(9)) {
     beat('9 the gap beside his head', 0.4);
     // (dry land. They settle all over him, but for a place beside his head; Flicker sits in it)
-    const f = bank(420); flag(f[0] + 120); petal(f[0] + 300, 0); const e = bank(300, 46); for (const d of [90, 170, 250]) petal(e[0] + d, 46);
+    bank(76, 54); const f = bank(344); flag(f[0] + 60); petal(f[0] + 230, 0); const e = bank(300, 46); for (const d of [90, 170, 250]) petal(e[0] + d, 46);
     // (the door is close by: him, Flicker and the door in one picture, upright too)
     const g = bank(650); b.fireflies!.settle = { x0: g[0] + 170, x1: g[0] + 380 };
     b.says = [{ x: g[0] + 170, text: LINES_66.slow, story: 'Flicker', on: FIREFLIES_MOMENTS.gap }];
