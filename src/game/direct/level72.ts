@@ -9,7 +9,7 @@
  *   THE SECOND WALL storeys 7 to 16, harder by looking and never by finer thumbs: the sides changed, stones that cross the water, the noses on 12 and 15; on 15 the stone has to be asked first
  *   THE TOP         the great bird
  *
- * NOT REGISTERED YET (registry.ts): played as the toy 7-92 (`?fixture=climb`, `window.__play('7-92')`; as a page `build.py --toy climb`) till the birds, the price of a fall and the great bird are in.
+ * NOT REGISTERED YET (registry.ts): played as the toy 7-92 (`?fixture=climb`, `window.__play('7-92')`; as a page `build.py --toy climb`) till the birds are in.
  */
 import type { Beat, DirectLayout, DirectLevel, Floor, Setting } from './lay.ts';
 import type { ClimbRow, StonePlace } from '../climbStones.ts';
@@ -148,6 +148,8 @@ export function layout72(s: Setting, from: Start72 = 'foot'): DirectLayout {
       },
       {
         name: 'the second wall', x0: P.inB, x1: P.width, ...last,
+        // (from here on a miss costs a heart: down on a storey's floor from over 200 px. Never on Easy, never out of a sneeze: the lead, 12-23)
+        missFloors: B.ys.slice(0, -1).map((y) => ({ x0: B.x0, x1: B.x1, y })),
         floors: [...last.floors, slab(P.inB, B.x1, yA), slab(B.stair - T.face, B.stair, top - 260, yA - T.door - 24 - top + 260), slab(B.x1, P.width, top)],
         beams: [...last.beams, { x0: B.stair - T.face, x1: B.stair, y: yA - T.door - 24, thick: 24 }],
         flags: [{ x: P.inB + 60, floor: yA }, ...last.flags],

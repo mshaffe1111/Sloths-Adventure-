@@ -65,3 +65,11 @@ test('outside: six sills; Easy has them wider and nearer; under them the garden,
     assert.ok(out.climbs!.some((c) => c.x > P.sills[5].x1 && c.x < P.inB && c.bottom >= P.yA + GROUND_72.garden - 60 && c.top <= P.yA), 'a vine up to the second wall');
   }
 });
+
+test('what a miss costs: nothing on the first wall; from the second on one heart, on every storey of it (missFloors)', () => {
+  for (const s of BOTH) {
+    const P = places72(s), rows = layout72(s).beats.flatMap((b) => (b.missFloors ?? []).map((m) => ({ ...m, beat: b.name })));
+    assert.deepEqual(rows.map((m) => m.y), P.B.ys.slice(0, -1));
+    assert.ok(rows.every((m) => m.beat === 'the second wall' && m.x0 === P.B.x0 && m.x1 === P.B.x1));
+  }
+});

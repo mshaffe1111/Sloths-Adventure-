@@ -213,6 +213,8 @@ export interface GeneratedStage {
   climbStones?: import('./climbStones.ts').ClimbLaid[];
   /** the noses that sneeze (sneeze.ts, ENG-W6LEAF; pieces/sneezePiece.ts) */
   noses?: import('./sneeze.ts').NoseLaid[];
+  /** the floors a miss costs a heart on (missFall.ts, ENG-W6LEAF; pieces/missFallPiece.ts) */
+  missFloors?: import('./missFall.ts').MissFloorRow[];
   inDark?: import('./roofLeaf.ts').InDark[];
   /** HIS CLIMB PAINTS THE PICTURE (stroke.ts; pieces/strokePiece.ts runs and draws it; direct/lay.ts DirectLayout.stroke, ENG-W6STROKE) */
   stroke?: import('./stroke.ts').StrokeRow;
