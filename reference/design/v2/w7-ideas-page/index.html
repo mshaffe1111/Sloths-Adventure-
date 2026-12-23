@@ -114,10 +114,12 @@ const SCENE={
    if(out>0){face(316-out*52+0,222,104*out+4,32,1)}
    const s=way(t,[[2.9,3.5,560,300,470,300,0]]);rr(s.x-116,240,84,58,5,'#7d8696',E);sentry(s.x,300,{f:-1,arms:t>2.7&&t<3.7,go:s.go,hat:t>2.4&&t<2.85?Math.sin(u(t,2.4,2.85)*3.14):t>5.4&&t<6.2?Math.sin(u(t,5.4,6.2)*3.14):0});
    pokey(way(t,[[3.9,4.35,276,346,262,222,150],[4.8,5.25,262,222,250,96,140]]),{knock:t>.4&&t<.8,f:1});if(t>.45&&t<1.1)for(const r of[14,26,38])al(1-u(t,.45,1.1),()=>{x.strokeStyle='#ffd98a';x.lineWidth=4;x.beginPath();x.arc(320,300,r+u(t,.45,1.1)*20,0,7);x.stroke()});breath(t,.6,336,190,14)}},
- d2:{T:7.4,still:4.4,draw(t){x.fillStyle='#7b3f55';x.fillRect(0,0,640,400);el(56,150,46,46,'#f0a070');wind(t,0,320,.55);x.fillStyle='#14171e';x.fillRect(352,0,288,400);
-   const o=ez(u(t,2.6,3.1));al(o*.55,()=>{x.fillStyle='#ffcf8a';x.beginPath();x.moveTo(350,120);x.lineTo(350,186);x.lineTo(640,400);x.lineTo(640,210);x.fill()});al(.1+o*.9,()=>{plain(400,330,90);plain(530,262,90);plain(410,196,90);petal(576,240)});
-   rr(316,-10,40,130,2,'#5b6373',E);rr(316,190,40,220,2,'#5b6373',E);rr(322,120+0,28,70*(1-o),2,'#7a5230',E);plain(0,356,318,30);face(150,322,96,34,t>.5&&t<3.4?1:0);plain(236,190,82,22);
-   const p=way(t,[[0,.4,56,356,150,322,40],[3.2,3.7,150,322,272,190,150],[4.0,4.4,272,190,440,196,40],[4.9,5.35,440,196,566,262,40],[5.7,6.15,566,262,446,330,30]]);breath(t,.5,212,300,14);pokey(p)}},
+ // DIRECT-54's idea: two different games for the thumb, one on each side of the wall
+ d2:{T:8.4,still:6.6,draw(t){x.fillStyle='#7b3f55';x.fillRect(0,0,640,400);el(56,330,46,46,'#f0a070');const blow=t<2.5?1:1-u(t,2.5,2.9);wind(t*(.4+blow),0,318,.2+.8*blow);x.fillStyle='#12151c';x.fillRect(352,0,288,400);
+   const o=ez(u(t,6.2,6.6));al(o*.6,()=>el(560,262,190,190,'#ffcf6a'));al(.12+o*.88,()=>{plain(520,212,110);plain(392,122,110);petal(450,100)});
+   rr(316,-10,40,62,2,'#5b6373',E);rr(316,190,40,220,2,'#5b6373',E);plain(20,356,240,30);plain(236,190,84,22);plain(352,316,288,26);face(236,262,64,40,t>.7&&t<4?1:0);face(560,262,74,54,o>.05?o:0);
+   const hang=t>=.55&&t<2.95,p=way(t,[[.2,.55,150,356,206,350,40],[2.95,3.4,206,350,274,190,150],[3.65,4.05,274,190,400,316,60],[4.1,4.3,400,316,500,316,0],[6.75,7.15,500,316,560,212,140],[7.4,7.8,560,212,450,122,50]]);
+   if(hang)ln([[212,300],[212,276]],9,'#8a5a34');pokey(hang?{x:206,y:352,f:1,air:0}:p,{knock:t>4.3&&t<4.65,f:hang?1:p.f});breath(t,.6,288,284,14);breath(t,4.45,560,238,14)}},
  d3:{T:8,still:2.9,draw(t){const c=(t%4),out=c<2,v=Math.sin(u(c%2,0,2)*3.14)**.5;x.fillStyle='#7b3f55';x.fillRect(0,0,640,400);el(56,330,46,46,'#f0a070');wind(t,0,300,out?v:0);x.fillStyle=out?'#3a332c':'#101319';x.fillRect(332,0,308,400);
    for(const[a,b]of[[600,300],[600,150]]){if(out)al(.35,()=>el(a,b,60,60,'#ffcf6a'));rr(a-7,b,14,18,3,'#6d7582',E);if(out)el(a,b-8,7,11,'#ffcf6a');else ln([[a,b-6],[a+4,b-20],[a-2,b-32]],3,'#707683')}if(!out)wind(-t+40,332,308,v*.5);
    for(const[a,b]of[[-10,70],[200,250],[380,400]])rr(298,a,36,b-a-(b===400?0:88),2,'#5b6373',E);rr(298,70-14,36,6,2,'#5b6373');
@@ -148,7 +150,7 @@ const IDEAS=[
   all:'Two doors at the foot: outside in the wind, or inside in the dark. The two ways cross twice, and the sentry you thanked in 7-5 comes along.',
   hard:'Not 4-9 again: there you go round a rock. Here the tower is cut open, and you see both ways at once. Meant to be the hardest of these four.',
   c:[['d1','You go one way, he goes the other','One of you takes the wind, the other the dark.','Knock on the wall, and a breath later he does his part on his side.'],
-     ['d2','Let some light in','Tread on a face outside, and a breath later a shutter opens and lights the dark inside.','What you open now is what you see by after the next crossing.'],
+     ['d2','Two games in one tower','Outside, hold on to a face, and a breath later it holds the wind.','Inside, knock on a stone, and a breath later it opens its eyes and lights the way.'],
      ['d3','The tower breathes','It breathes out, and the wind blows outside. It breathes in, and the lamps go out inside.','Change sides through the windows, just in time.']]}];
 const $=i=>document.getElementById(i),KEY='w7ideas';let on={};try{on=JSON.parse(localStorage.getItem(KEY)||'{}')}catch{}
 $('lv').innerHTML=IDEAS.map(l=>`<section style="--b:${l.bg};--i:${l.ink}"><div class="in"><h2><b>${l.id}</b> ${l.name}</h2><p class="g">${l.game}</p><p>${l.all}</p><p class="h">${l.hard}</p><div class="gs">${l.c.map((c,i)=>`<article data-l="${l.id}" data-c="${c[0]}"><canvas id="${c[0]}" role="img" aria-label="Moving sketch: ${c[2]} ${c[3]}"></canvas><div class="tx">${i?'':'<span class="star">My first choice</span>'}<h3>${c[1]}</h3><p>${c[2]} ${c[3]}</p></div><button type="button" aria-pressed="false">Pick this one</button></article>`).join('')}</div></div></section>`).join('');
