@@ -1,0 +1,21 @@
+Normal knows it       home 200/200, 22 s (middle 22), sentences 1.0 + 1.0 + 1.0, hearts 0.0, again 0.00, walked into 0.0, moved too soon 0.0; still 60 %, longest 4.1; he scratched 2.0 times
+Normal ordinary       home 200/200, 30 s (middle 27), sentences 1.1 + 1.2 + 1.5, hearts 0.2, again 0.00, walked into 0.7, moved too soon 0.0; still 60 %, longest 4.3; he scratched 2.0 times
+Normal child          home 200/200, 48 s (middle 43), sentences 1.5 + 1.7 + 2.6, hearts 0.3, again 0.00, walked into 1.5, moved too soon 1.0; still 61 %, longest 4.6; he scratched 2.0 times
+Normal never learns   home 200/200, 47 s (middle 43), sentences 1.2 + 1.8 + 3.0, hearts 0.4, again 0.00, walked into 2.5, moved too soon 0.0; still 57 %, longest 4.4; he scratched 2.0 times
+Normal never lets go  home 0/200, 60 s (middle 60), sentences 0.0 + 0.0 + 0.0, hearts 0.0, again 0.00, walked into 0.0, moved too soon 0.0; still 0 %, longest 0.0; he scratched 0.0 times
+Normal does nothing   home 0/200, 60 s (middle 60), sentences 0.0 + 0.0 + 0.0, hearts 0.0, again 0.00, walked into 0.0, moved too soon 0.0; still 100 %, longest 60.0; he scratched 10.0 times
+Easy   knows it       home 200/200, 22 s (middle 22), sentences 1.0 + 1.0 + 1.0, hearts 0.0, again 0.00, walked into 0.0, moved too soon 0.0; still 60 %, longest 4.1; he scratched 2.0 times
+Easy   ordinary       home 200/200, 30 s (middle 27), sentences 1.1 + 1.2 + 1.5, hearts 0.0, again 0.00, walked into 0.7, moved too soon 0.0; still 60 %, longest 4.3; he scratched 2.0 times
+Easy   child          home 200/200, 48 s (middle 43), sentences 1.5 + 1.7 + 2.6, hearts 0.0, again 0.00, walked into 1.5, moved too soon 1.0; still 61 %, longest 4.6; he scratched 2.0 times
+Easy   never learns   home 200/200, 47 s (middle 43), sentences 1.2 + 1.8 + 3.0, hearts 0.0, again 0.00, walked into 2.5, moved too soon 0.0; still 57 %, longest 4.4; he scratched 2.0 times
+Easy   never lets go  home 0/200, 60 s (middle 60), sentences 0.0 + 0.0 + 0.0, hearts 0.0, again 0.00, walked into 0.0, moved too soon 0.0; still 0 %, longest 0.0; he scratched 0.0 times
+Easy   does nothing   home 0/200, 60 s (middle 60), sentences 0.0 + 0.0 + 0.0, hearts 0.0, again 0.00, walked into 0.0, moved too soon 0.0; still 100 %, longest 60.0; he scratched 10.0 times
+
+left, up, right    where he is: walked into | stone: WHOLE | floor 130: WHOLE | floor 310: WHOLE | left stair: walked into | right stair: walked into
+right, up, left    where he is: walked into | stone: WHOLE | floor 130: WHOLE | floor 310: WHOLE | left stair: walked into | right stair: walked into
+left, right, up    where he is: walked into | stone: walked into | floor 130: walked into | floor 310: walked into | left stair: WHOLE | right stair: walked into
+right, left, up    where he is: walked into | stone: walked into | floor 130: walked into | floor 310: walked into | left stair: walked into | right stair: WHOLE
+up, left, right    where he is: walked into | stone: walked into | floor 130: walked into | floor 310: walked into | left stair: walked into | right stair: WHOLE
+up, right, left    where he is: walked into | stone: walked into | floor 130: walked into | floor 310: walked into | left stair: WHOLE | right stair: walked into
+longest he stands 4.0
+over the top, stands at x: 100 walked into; 120 WHOLE; 140 WHOLE; 160 WHOLE; 180 WHOLE; 200 WHOLE; 240 WHOLE; 260 WHOLE; 280 WHOLE; 300 WHOLE; 320 WHOLE; 340 WHOLE

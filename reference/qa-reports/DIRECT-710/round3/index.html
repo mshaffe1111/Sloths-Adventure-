@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>He does what I did</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}html,body{height:100%}body{margin:0;background:#12151d;color:#f1eee4;font:17px/1.4 system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+canvas{display:block;width:100%;flex:1 1 0;min-height:0;touch-action:none;user-select:none;-webkit-user-select:none;outline-offset:-4px}canvas:focus:not(:focus-visible){outline:none}
+.how{padding:8px 12px calc(10px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+#w{flex:1 0 100%;margin:0;min-height:1.4em;color:#ffd98a;font-weight:700;font-size:18px}.k{flex:1 0 100%;font-size:15px;display:flex;flex-wrap:wrap;gap:2px 16px}
+button{font:700 15px/1 system-ui,sans-serif;min-height:44px;min-width:44px;padding:0 10px;border-radius:12px;border:2px solid #7b8698;background:none;color:#f1eee4}button[aria-pressed=true]{border-color:#ffd98a;color:#ffd98a}#b{border-color:#ffd98a;color:#ffd98a;margin-left:auto}
+@media (max-width:360px){#w{font-size:15px}.k{font-size:13px;gap:0 10px}button{padding:0 7px;font-size:14px}.how{gap:5px;padding:6px 8px 8px}}
+@media (orientation:landscape) and (max-height:500px){body{flex-direction:row}.how{width:168px;align-content:flex-start;flex:none;padding:10px}.k{display:none}button{flex:1 1 auto;padding:0 8px}#b{margin:0}}
+</style></head><body>
+<canvas id="c" tabindex="0" role="img" aria-label="A playable picture. Drag to walk, flick up to hop, tap to knock. A giant stone hand does what you did, a breath later."></canvas>
+<div class="how"><p id="w" role="status"></p><div class="k"><span><b>Drag</b> to walk</span><span><b>Flick up</b> to hop</span><span><b>Tap</b> to knock</span></div>
+<button type="button" data-p="0" aria-label="From the start">1</button><button type="button" data-p="1" aria-label="From round 2">2</button><button type="button" data-p="2" aria-label="From round 3">3</button><button id="e" type="button">Easy: off</button><button id="b" type="button">Again</button></div>
+<script>{
+// the little films: what w7-ideas-page and w8-picks-page draw with (SCOUT-W7, 12-23). World 640 by 400, y DOWN, Pokey 84 tall. way() is a walk with hops in it.
+const E='#343943',ST='#8f99a9',WATER='#4fae8c';let x,T0=0;
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),u=(t,a,b)=>cl((t-a)/(b-a)),ez=v=>v*v*(3-2*v),mix=(a,b,v)=>a+(b-a)*v;
+const el=(a,b,r,s,f,o)=>{x.fillStyle=f;x.beginPath();x.ellipse(a,b,Math.abs(r),Math.abs(s),0,0,7);x.fill();if(o){x.strokeStyle=o;x.lineWidth=2;x.stroke()}};
+const rr=(a,b,w,h,r,f,o)=>{x.fillStyle=f;x.beginPath();x.roundRect(a,b,w,h,r);x.fill();if(o){x.strokeStyle=o;x.lineWidth=2.4;x.stroke()}};
+const ln=(p,w,f)=>{x.strokeStyle=f;x.lineWidth=w;x.lineCap=x.lineJoin='round';x.beginPath();p.forEach((v,i)=>i?x.lineTo(v[0],v[1]):x.moveTo(v[0],v[1]));x.stroke()};
+const al=(a,f)=>{x.save();x.globalAlpha*=cl(a);f();x.restore()};
+// a way: [t0,t1,x0,y0,x1,y1,height of the hop or 0]. Between two of them he stands
+function way(t,W){let r={x:W[0][2],y:W[0][3],f:1,go:0,air:0};for(const[a,b,p,q,c,d,h]of W){if(t<a)break;const v=u(t,a,b);r={x:mix(p,c,v),y:mix(q,d,v)-(h?4*h*v*(1-v):0),f:c<p?-1:c>p?1:r.f,go:v<1&&!h,air:v<1&&!!h}}return r}
+function pokey(p,o={}){const f=o.f||p.f,br='#b3763f',dk='#8a5a34',w=p.air?6:p.go||o.trot?Math.sin(T0*13)*7:0;x.save();x.translate(p.x,p.y);
+  ln([[-7,-18],[-8+w,-3]],10,dk);ln([[7,-18],[8-w,-3]],10,dk);el(0,-33,18,23,br);el(f*3,-31,11,15,'#ecd2a4');ln(o.knock?[[f*4,-42],[f*26,-44]]:[[-f*2,-44],[f*15,-26-w*.5]],10,dk);
+  el(0,-64,20,18,br);el(f*3,-62,14,12,'#f3e2bf');for(const s of[-6,6]){el(f*3+s,-63,5.5,4,'#6d4526');el(f*4+s,-63,2.2,2.6,'#120b06')}el(f*4,-57,3,2.2,'#120b06');al(.3,()=>el(-f*20,-72,11,11,'#ffe08a'));el(-f*20,-72,4,4,'#fff1b8');x.restore()}
+// a sentry: hat 0..1 lifted, shut: asleep, dust: how deep it lies on his feet
+function sentry(a,b,o={}){const st=o.shut?'#838b97':'#a0a8b5',ed='#3a3f49',w=o.go?Math.sin(T0*9)*7:0,h=(o.hat||0)*20,f=o.f||1;x.save();x.translate(a,b);
+  ln([[-7,-16],[-7+w,-4]],10,ed);ln([[7,-16],[7-w,-4]],10,ed);ln([[-7,-16],[-7+w,-4]],7,st);ln([[7,-16],[7-w,-4]],7,st);rr(-16,-58,32,44,7,st,ed);rr(-14,-84,28,27,7,st,ed);
+  if(o.shut)for(const q of[-6,6])ln([[q-3,-70],[q+3,-70]],2.6,'#23262d');else for(const q of[-5,6])el(f*3+q,-71,2.8,3.4,'#23262d');if(o.arms)for(const s of[0,8])ln([[f*12,-48+s],[f*36,-54+s]],7,ed);
+  if(h>2)ln([[f*14,-50],[f*22,-70],[f*13,-88-h*.6]],6,ed);rr(-17,-90-h,34,7,3,'#6d7582',ed);rr(-11,-106-h,22,17,4,'#6d7582',ed);
+  if(o.dust){x.fillStyle='#d8cdb4';x.beginPath();x.moveTo(-26,2);x.quadraticCurveTo(-12,-14*o.dust,0,-12*o.dust);x.quadraticCurveTo(14,-15*o.dust,26,2);x.fill()}x.restore()}
+// a stone with a face: open 0..1
+function face(a,b,w,h,open,o={}){rr(a-w/2,b,w,h,8,o.col||ST,E);x.fillStyle='#b4bcc8';x.fillRect(a-w/2+8,b,w-16,4);const s=w*.17,y=b+h*.52;for(const d of[-1,1]){if(open<.15)ln([[a+d*s-6,y],[a+d*s,y+3],[a+d*s+6,y]],2.6,E);else{el(a+d*s,y,6.5,6.5*open,'#fff6dc',E);el(a+d*s,y,2.4,2.8*open,E)}}}
+const plain=(a,b,w,h=22)=>{rr(a,b,w,h,3,'#5b6373');x.fillStyle='#a3abba';x.fillRect(a,b,w,5)};
+// a great round head seen from the side or the front. look -1..1, bite 0..1
+function head(a,b,r,rot,o={}){x.save();x.translate(a,b);x.rotate(rot);el(0,0,r,r,ST,E);const l=(o.look||0)*r*.22;if(o.ears)for(const d of[-1,1])rr(d*r*.98-r*.13,-r*.3,r*.26,r*.5,8,'#7d8696',E);
+  for(const d of[-1,1]){el(l+d*r*.34,-r*.2,r*.16,r*.16*(o.shut?.25:1),'#fff6dc',E);el(l*1.4+d*r*.34,-r*.2,r*.06,r*.07*(o.shut?.3:1),E);ln([[l+d*r*.18,-r*.46],[l+d*r*.52,-r*.43]],r*.09,E)}rr(l-r*.1,-r*.16,r*.2,r*.34,6,'#7d8696',E);
+  const m=o.bite||0;rr(l-r*.34,r*.36-m*4,r*.68,r*(.1+m*.36),5,'#2b2f38',E);if(m>.2)for(let i=0;i<4;i++)rr(l-r*.3+i*r*.155,r*.37-m*4,r*.12,r*.1,2,'#e9e4d6');x.restore()}
+const breath=(t,t0,a,b,r=20)=>{const v=u(t,t0,t0+2);if(t<t0||v>=1)return;x.lineWidth=5;x.strokeStyle='rgba(255,217,138,.3)';x.beginPath();x.arc(a,b,r,0,7);x.stroke();x.strokeStyle='#ffd98a';x.beginPath();x.arc(a,b,r,-1.57,-1.57+6.283*(1-v));x.stroke()};
+const arrow=(a,b,c,d,f='#ff8a5c')=>{const g=Math.atan2(d-b,c-a);ln([[a,b],[c,d]],6,f);ln([[c-13*Math.cos(g-.6),d-13*Math.sin(g-.6)],[c,d],[c-13*Math.cos(g+.6),d-13*Math.sin(g+.6)]],6,f)};
+const petal=(a,b)=>{for(let i=0;i<5;i++)el(a+Math.cos(i*1.257)*7,b+Math.sin(i*1.257)*7,5.4,5.4,'#ff9ec4');el(a,b,4,4,'#ffe9a0')};
+const wall=(c='#2c313b',d='#303641')=>{x.fillStyle=c;x.fillRect(0,0,640,400);x.fillStyle=d;for(let i=0;i<5;i++)for(let k=0;k<8;k++)if((i+k)%2)x.fillRect(k*84-(i%2?42:0),i*82,82,80)};
+const fall=(a,w,y0,y1,s=1)=>{if(y1<=y0)return;x.fillStyle=WATER;x.fillRect(a,y0,w,y1-y0);x.save();x.beginPath();x.rect(a,y0,w,y1-y0);x.clip();for(let i=0;i<5;i++)for(let k=-1;k<5;k++)ln([[a+10+i*(w-20)/4,k*110+(T0*260*s+i*37)%110],[a+10+i*(w-20)/4,k*110+(T0*260*s+i*37)%110+46]],4,'#8fd6b8');x.restore()};
+const splash=(t,t0,a,b)=>{const v=t-t0;if(v<0||v>.7)return;for(let i=0;i<8;i++){const g=(i-3.5)*34;el(a+g*v,b-150*v*(1-Math.abs(i-3.5)/6)+320*v*v,5,5,'#8fd6b8')}};
+const wind=(t,a,w,v)=>al(v,()=>{for(let i=0;i<7;i++){const y=30+i*54,s=(t*300+i*83)%(w+80)-40;x.save();x.beginPath();x.rect(a,0,w,400);x.clip();ln([[a+s,y],[a+s+34,y-5],[a+s+56,y]],4,'#dfe8f2');x.restore()}});
+// night, sleep, leaf, Dot, moth, the two thumbs
+const Y='#ffd34d',B='#6b4a30',LEAF='#6fa14a';
+const night=(a='#232a4d',b='#2a3259')=>{x.fillStyle=a;x.fillRect(0,0,640,400);x.fillStyle=b;for(const[c,d,r]of[[90,60,90],[300,30,120],[560,90,130],[430,330,110],[140,300,100]])el(c,d,r,r*.7,b);for(let i=0;i<14;i++)el((i*137)%640,(i*71)%220,1.8,1.8,'#cfd8ff')};
+const bough=(a,b,w,h=22)=>{rr(a,b,w,h,11,B,'#3a2a1c');x.fillStyle='#8a6645';x.fillRect(a+9,b+2,w-18,5)};
+const fly=(a,b,r=5)=>{al(.3,()=>el(a,b,r*2.6,r*2.6,Y));el(a,b,r,r,'#fff3b0')};
+const zz=(t,a,b)=>{for(let i=0;i<3;i++){const v=(t*.45+i/3)%1;al(1-v,()=>{x.fillStyle='#dfe6ff';x.font=`700 ${14+v*14}px system-ui,sans-serif`;x.fillText('z',a+v*24,b-v*44)})}};
+// asleep: the eyes shut
+const sleeper=(p,o={})=>{pokey(p,o);const f=o.f||p.f;for(const s of[-6,6]){el(p.x+f*3+s,p.y-63,6,4.6,'#8a5f3c');ln([[p.x+f*4+s-4,p.y-62],[p.x+f*4+s,p.y-60],[p.x+f*4+s+4,p.y-62]],2.2,'#120b06')}};
+const leaf=(a,b,w=46)=>{x.fillStyle=LEAF;x.strokeStyle='#3d5f26';x.lineWidth=2.4;x.beginPath();x.moveTo(a-w,b);x.quadraticCurveTo(a,b-44,a+w,b);x.quadraticCurveTo(a,b-14,a-w,b);x.fill();x.stroke()};
+const dot=(a,b,o={})=>{x.save();x.translate(a,b);el(0,0,15,12,'#4fb06a','#2c6b3d');ln([[-13,2],[-26,8]],4,'#2c6b3d');ln([[-13,-1],[-27,0]],4,'#3a8a51');el(10,-9,9,8,'#4fb06a','#2c6b3d');ln([[18,-9],[34,-6]],3,'#33302a');if(o.shut)ln([[8,-10],[14,-10]],2,'#120b06');else el(12,-11,2,2.2,'#120b06');x.restore()};
+const bloom=(a,b)=>{al(.35,()=>el(a,b,34,34,'#c9a8ff'));for(let i=0;i<6;i++)el(a+Math.cos(i*1.047)*12,b+Math.sin(i*1.047)*12,9,9,'#e7dbff');el(a,b,7,7,Y)};
+// the two thumbs, low in the corners: down (1) or off the glass (0)
+const thumbs=(l,r)=>{for(const[a,v]of[[44,l],[596,r]]){x.lineWidth=4;x.strokeStyle='#ffffffaa';x.beginPath();x.arc(a,362,20,0,7);x.stroke();if(v)al(.85,()=>el(a,362,16,16,'#ffd98a'))}};
+const moth=(a,b,open)=>{for(const d of[-1,1]){x.fillStyle='#b9a7d8';x.strokeStyle='#54476e';x.lineWidth=3;x.beginPath();x.moveTo(a,b);x.lineTo(a+d*70*open,b-34*open-6);x.lineTo(a+d*62*open+d*8,b+26);x.closePath();x.fill();x.stroke();if(open>.5)el(a+d*42*open,b-4,8,7,'#54476e')}el(a,b+4,13,24,'#8d78b5','#54476e');for(const d of[-1,1])if(open>.5)el(a+d*5,b-8,3,3,'#120b06');else ln([[a+d*3,b-10],[a+d*9,b-7]],3,'#120b06')};
+
+// 7-9, HALL 9: how he comes together behind DIRECT-54's rule (SCOUT-W7, 12-23). Only the drawing; nothing here decides anything.
+// Needs films.js (x, el, rr, ln, al, cl, u, ez, mix, E). World px: the hall 660 wide, x 0 to 660, y DOWN.
+//   drawFace({ x, y, tilt, left, right, open })   the great face; its flat top is the floor they stand on (y = the top's middle). tilt in radians, + = right end down.
+//                                                 left, right 0..1: how deep that side frowns (the heavy side). open 0..1: the eyes, at the very end
+//   drawPart(name, x, y, glow)                    foot, knee, belt, chest, hand: middle of its top. Each lies across the whole of him
+//   drawWords(y, v)                               GOOD., and then the whole sentence on the wall. v = seconds since his eyes stand open
+//   drawTips(side, y, v)                          his fingertips in the wall, a breath before he shoves: v 0..1. side -1 left, 1 right
+const G='#4a5361',GD='#2a2f39',GL='#69e0d2',GOLD='#ffd98a',HALL=660,FACE={w:460,h:236},STACK=[['foot',64],['knee',84],['belt',54],['chest',150]];
+const PARTH={foot:64,knee:84,belt:54,chest:150,hand:58};
+function drawFace(o){const w=FACE.w,h=FACE.h;x.save();x.translate(o.x,o.y);x.rotate(o.tilt||0);
+  rr(-w/2,0,w,h,34,G,GD);x.fillStyle='#8390a3';x.fillRect(-w/2+14,0,w-28,6);
+  // the forehead: two furrows a side. They frown on the heavy side and go smooth when it is level
+  for(const[d,v]of[[-1,o.left||0],[1,o.right||0]]){for(const k of[0,1]){const y=34+k*20,b=v*(34-k*8);al(.35+.65*v,()=>{x.strokeStyle=v>.05?GOLD:'#3a414d';x.lineWidth=6;x.lineCap='round';x.beginPath();x.moveTo(d*190,y-b*.5);x.quadraticCurveTo(d*110,y-b*.3,d*34,y+b);x.stroke()})}
+    // the brow over the eye comes down with it
+    x.save();x.translate(d*108,92-(o.open||0)*16);x.rotate(d*(.05-.34*v+.14*(o.open||0)));rr(-70,-13,140,26,12,'#394150',GD);x.restore();
+    const op=o.open||0;if(op<.06){ln([[d*108-44,132],[d*108,142],[d*108+44,132]],7,GD)}else{x.save();x.beginPath();x.ellipse(d*108,130,46,30*op,0,0,7);x.fillStyle='#fff6dc';x.fill();x.strokeStyle=GD;x.lineWidth=5;x.stroke();x.clip();el(d*108+(o.look||0)*16,126-8*(1-op),15,18,'#1c2230');el(d*108+(o.look||0)*16+5,120,4,5,'#fff');x.restore()}}
+  rr(-26,104,52,66,14,'#566071',GD);const m=o.open||0;if(m<.06)rr(-74,192,148,12,8,GD);else{x.strokeStyle=GD;x.lineWidth=13;x.lineCap='round';x.beginPath();x.moveTo(-78,192);x.quadraticCurveTo(0,192+34*m,78,192);x.stroke()}
+  // moss, and the rune he has everywhere
+  for(const[a,b]of[[-206,2],[-150,1],[176,2]])el(a,b,24,7,'#6f8f4a');x.restore()}
+// the hands come in FOLDED, one closed piece, and only open to his two sides as they drop (g going from 1 to 0): spread 0 folded, 1 at his sides
+function drawPart(n,a,b,g=0,spread=n==='hand'&&g?ez(cl((1-g)*1.25)):0){x.save();x.translate(a,b);const w=n==='chest'?420:n==='belt'?330:n==='knee'?400:n==='foot'?440:250,h=PARTH[n];
+  if(n==='foot'){for(const d of[-1,1]){rr(d*122-98,0,196,h,20,G,GD);for(let i=0;i<4;i++)rr(d*122-90+i*46,h-28,42,28,10,'#5a6474',GD)}}
+  else if(n==='knee'){for(const d of[-1,1]){rr(d*108-92,0,184,h,40,G,GD);el(d*108,h*.5,38,30,'#5a6474',GD)}}
+  else if(n==='belt'){rr(-w/2,0,w,h,14,'#3d4552',GD);rr(-34,-4,68,h+8,10,'#5a6474',GD);ln([[-14,14],[0,h-14],[14,14]],6,GL)}
+  else if(n==='chest'){rr(-w/2,0,w,h,46,G,GD);for(const d of[-1,1])el(d*(w/2-10),44,48,48,'#5a6474',GD);x.strokeStyle=GL;x.lineWidth=7;x.beginPath();x.arc(0,74,30,.6,5.7);x.stroke();ln([[0,74],[0,104]],7,GL)}
+  else if(spread<.03){for(const d of[-1,1]){rr(d<0?-125:5,4,120,h-4,18,'#5a6474',GD)}for(let i=0;i<6;i++){const o=i%2;rr(-57+i*19,o?-2:4,22,h+2,10,o?'#6a7585':'#758194',GD)}}
+  else{const e=mix(62,224,spread);for(const d of[-1,1]){rr(d*e-46,0,92,h,18,'#5a6474',GD);for(let i=0;i<4;i++)rr(d*e-44+i*22.5,h-24,20,34,9,'#6a7585',GD)}}
+  if(g&&spread<.03)al(g*.8,()=>{x.strokeStyle=GOLD;x.lineWidth=5;x.beginPath();x.moveTo(-w/2+10,3);x.lineTo(w/2-10,3);x.stroke()});x.restore()}
+function drawTips(d,y,v){if(v<=0)return;const a=d<0?0:HALL;for(let i=0;i<4;i++){const o=6+26*v+(i%2)*4;rr(d<0?a-20:a-o,y+i*19,20+o,16,8,'#6a7585',GD);al(.5+.5*Math.sin(T0*9),()=>el(a-d*(o-7),y+i*19+8,4,4,GOLD))}}
+// him whole, sitting: feet on the floor at y = F, the face on top of the chest. Returns the y of the face's top
+function drawWhole(F,o={}){let y=F;const at={};for(const[n,h]of STACK){y-=h-6;at[n]=y}for(const[n]of[...STACK].reverse())if(!o.only||o.only.includes(n))drawPart(n,HALL/2,at[n],0);if(!o.only||o.only.includes('hand'))drawPart('hand',HALL/2,at.belt+6,0,1);return{top:y-FACE.h+8,at}}
+
+// RULED by the lead, 6:11 PM: his eyes, 2.0 s with nothing else, then GOOD., then the other eight in the order Pokey met them; his thumb is free, and they go on if he walks off.
+// GOOD. stands in its own place from the start, the last of the nine, so that the rest fills up before it: good, and then not very good.
+// y = the face's top; v = seconds since his eyes stand open. WORDS.end = when the last one is lit
+const WORDS={good:2,first:3.4,each:.28,end:3.4+8*.28+.3};
+function drawWords(y,v){const W=[['MIND','THE','STEP.','THE','FLOOR'],['IS','NOT','VERY','GOOD.']];if(v<WORDS.good)return;x.save();x.textAlign='left';x.font='700 38px system-ui,sans-serif';x.fillStyle='#fff1b8';let n=0;
+  W.forEach((q,k)=>{const w=q.map(z=>x.measureText(z).width),all=w.reduce((a,b)=>a+b,0)+(q.length-1)*18;let a=HALL/2-all/2;q.forEach((z,i)=>{const last=z==='GOOD.',t0=last?WORDS.good:WORDS.first+n++*WORDS.each,on=ez(u(v,t0,t0+.35));
+    if(on>0){x.shadowColor='#ffd98a';x.shadowBlur=4+26*on*(1-u(v,t0+.35,t0+1.1));al(on,()=>x.fillText(z,a,y-172+k*50));x.shadowBlur=0}a+=w[i]+18})});x.restore()}
+
+// 7-10, ROUND 2: the drawing for DIRECT-54's rule (SCOUT-W7, 12-23). It only draws, it decides nothing. Needs ../films.js and ../w7-brow-page/brow.js (his face, the same one as in 7-9's hall 9).
+// World px, 440 wide, y DOWN: the slabs' top is y 0, the floor below is y LOW. Slab i (0 to 4) lies from 30+76i to 106+76i.
+//   drawBack({ look, wide, smile, lids })   him behind the hall. lids 0..1: his eyes half shut, content. up: px his head is higher (round 3: 130, he sits up to listen). look -1..1, wide 0..1 (he has remembered something), smile 0..1
+//                                         rings 3..0: the rune on his chest has three, one goes out a round (left out: the old plain rune)
+//   drawHall(gone)                          both storeys; gone = [bool x5]: the light falls through every hole on that column and one to each side
+//   drawSlab(i, { y, crack, shake })        y = its top (0 in its place, LOW-34 when it lies below), crack 0..1 (its last breath), shake px
+//   drawPlace(i, state)                     a place to knock on, under slab i: 'dark', 'lit', 'cracked' (Pokey's knock, waiting for his), 'done', 'covered'
+//   drawCovered(i, crack)                   a slab has come down ON a place: it leans on the wall right over it, its rubble 34 high at its foot. Instead of drawSlab(i, {y: LOW-34}) there; draw drawPlace first
+//   drawStump(a, b, high)                   what is left of round 1's slab, from x a to b on the sill, `high` px
+//   drawPrint(x, y, q)                      q 1..0: burns down for one breath
+//   drawHand({ x, y, act, k, f, finger, up })   x, y = what it stands or lands on. act: 'stand' | 'hop' (k 0..1 over its arc) | 'tock' (knocks on a shut slab from above, k 0..1) |
+//                                           'elbow' (it is in the hole up to the elbow, x = the hole, k = seconds it has been feeling about) | 'reach' (through hole x to the place at to, k 0..1) | 'pat' (k 0..1, on what stands at to)
+//   THE ENGINE HAS THE ROOM THE OTHER WAY ROUND (the ring on the left): the whole page draws mirrored and sets FLIP = -1. Whatever has to be read goes through upright(x, () => ...): words, numbers, runes
+let FLIP=1;const upright=(a,f)=>{if(FLIP>0)return f();x.save();x.translate(a,0);x.scale(-1,1);x.translate(-a,0);f();x.restore()};
+const HW=440,LOW=274,TH=34,mid=i=>68+76*i,ST2='#5a6474',ST3='#6a7585';
+function drawBack(o){x.save();x.translate(220,0);rr(-190,-190,380,196,60,'#3d4552',GD);if(o.rings===undefined){x.strokeStyle='#2f6f6b';x.lineWidth=7;x.beginPath();x.arc(0,-92,30,.6,5.7);x.stroke();ln([[0,-92],[0,-62]],7,'#2f6f6b')}else drawRings(0,-92,o.rings,o.crack||0);if(o.up)rr(-46,-190-o.up,92,o.up+30,20,'#3d4552',GD);x.scale(.8,.8);x.translate(0,-486-(o.up||0)/.8);
+  drawFace({x:0,y:0,open:Math.max(.2,.62+.38*(o.wide||0)-.36*(o.lids||0)),look:o.look||0});x.restore()}
+// the rune in three rings, the outermost goes first. crack 0..3: knocks in the ring that is next
+function drawRings(a,b,n,crack=0,sx=1){x.save();x.translate(a,b);x.scale(sx*FLIP,1);[46,31,16].forEach((r,i)=>{const on=i>=3-n;x.strokeStyle=on?GL:'#2a313c';x.lineWidth=on?8:6;if(on){x.shadowColor=GL;x.shadowBlur=10}x.beginPath();x.arc(0,0,r,.55,5.75);x.stroke();x.shadowBlur=0;
+  if(on&&i===3-n)for(let k=0;k<crack;k++){const g=[2.6,4.2,1.4][k];ln([[Math.cos(g)*(r-9),Math.sin(g)*(r-9)],[Math.cos(g+.16)*r,Math.sin(g+.16)*r],[Math.cos(g-.05)*(r+10),Math.sin(g-.05)*(r+10)]],4,GOLD)}});if(n>0)ln([[0,2],[0,15]],7,GL);x.restore()}
+function drawHall(gone){
+  // below: dark, and lit where he can reach
+  x.fillStyle='#12151c';x.fillRect(0,0,HW,LOW);for(let r=0;r<3;r++)for(let i=0;i<6;i++)rr(-40+i*84+(r%2)*42,40+r*80,82,78,4,'#171b24');
+  const lit=[0,1,2,3,4].map(i=>gone[i]||gone[i-1]||gone[i+1]);
+  gone.forEach((g,i)=>{if(!g)return;const a=mid(i)-38,L=x.createLinearGradient(0,0,0,LOW);L.addColorStop(0,'rgba(255,217,138,.42)');L.addColorStop(1,'rgba(255,217,138,.13)');x.fillStyle=L;x.beginPath();x.moveTo(a,TH);x.lineTo(a+76,TH);x.lineTo(a+152,LOW);x.lineTo(a-76,LOW);x.fill()});
+  rr(-60,LOW,HW+120,500,0,'#3b4350');lit.forEach((l,i)=>{x.fillStyle=l?'#ffd98a':'#566071';x.fillRect(mid(i)-38,LOW,76,l?6:4)});x.fillStyle='#566071';x.fillRect(-60,LOW,90,4);x.fillRect(410,LOW,90,4);
+  // the sills that hold the slabs
+  rr(-60,0,90,TH,0,'#566071');rr(410,0,90,TH,0,'#566071');x.fillStyle='#8390a3';x.fillRect(-60,0,90,5);x.fillRect(410,0,90,5);rr(-60,TH,72,LOW-TH,0,'#2b323f');rr(428,TH,72,LOW-TH,0,'#2b323f')}
+function drawSlab(i,o={}){const a=mid(i)-38,s=(o.shake||0)*Math.sin(T0*70);x.save();x.translate(s,o.y||0);rr(a+1,0,74,TH,4,'#7d8696',GD);x.fillStyle='#a3adba';x.fillRect(a+3,1,70,5);
+  // cracked from the start: a crack gives. In its last breath they light up
+  const c=o.crack||0,g=c>0?GOLD:'#39404c';for(const p of[[[12,0],[20,12],[14,22],[24,34]],[[44,0],[38,10],[50,20],[46,34]],[[62,6],[56,16],[64,26]]])ln(p.map(q=>[a+q[0],q[1]]),2.2+2.4*c,g);x.restore()}
+function drawPlace(i,st){const a=mid(i),b=LOW-58,l=st==='lit',c=st==='cracked',d=st==='done';x.save();if(FLIP<0){x.translate(a,0);x.scale(-1,1);x.translate(-a,0)}if(st==='dark')x.globalAlpha=.4;el(a,b,27,27,d?'#20252f':'#2b323f',GD);
+  if(!d)for(const r of[20,12]){x.strokeStyle=c?GOLD:l?GL:'#4c7f7c';x.lineWidth=5;x.beginPath();x.arc(a,b,r,.5,5.8);x.stroke()}
+  if(c)for(const p of[[[-20,-14],[-6,-4],[-10,8]],[[18,-12],[6,2],[12,16]]])ln(p.map(q=>[a+q[0],b+q[1]]),3,'#fff6dc');
+  if(d)for(const p of[[[-16,-10],[-2,0],[-8,16]],[[14,-14],[4,0],[14,12]]])ln(p.map(q=>[a+q[0],b+q[1]]),3,'#4a5464');x.restore()}
+const drawPrint=(a,b,q)=>{if(q<=0)return;x.save();x.strokeStyle=GOLD;x.lineWidth=4;x.globalAlpha=.95;x.beginPath();x.ellipse(a,b-2,10+30*q,3+7*q,0,0,7);x.stroke();x.globalAlpha=.3;el(a,b-2,10,3.5,GOLD);x.restore()};
+// an arm in two thick pieces, the joint a ball
+const limb=(p,w=36)=>{ln(p,w+6,GD);ln(p,w,ST2);for(const q of p.slice(1,-1))el(q[0],q[1],w*.62,w*.62,ST3,GD)};
+// the hand itself, wrist at 0,0, fingers down: spread, four fingers, bent by the list b
+function paw(a,b,rot,bend,o={}){x.save();x.translate(a,b);x.rotate(rot);rr(-34,-8,68,46,18,ST2,GD);for(let i=0;i<4;i++){const q=-25+i*16.6,e=bend[i]||0;ln([[q,30],[q+(i-1.5)*3,50],[q+(i-1.5)*3+e*13,68-Math.abs(e)*7]],17,GD);ln([[q,30],[q+(i-1.5)*3,50],[q+(i-1.5)*3+e*13,68-Math.abs(e)*7]],12.5,ST3)}
+  if(!o.fist)ln([[-34,10],[-50,24]],17,GD),ln([[-34,10],[-50,24]],12.5,ST3);x.restore()}
+function drawHand(o){const k=o.k||0,a=o.x,b=o.y||0,f=o.f||1,side=a<220?-1:1,sh=[220+side*176,-150];
+  if(o.act==='elbow'||o.act==='reach'){const to=o.to??a;let ha,hb,rot,bend;
+    if(o.act==='elbow'){ha=a+Math.sin(k*2.1)*34;hb=o.found?mix(150,(o.foundY??LOW-90)-62,ez(cl(k))):128+Math.sin(k*3.3)*16;rot=-Math.sin(k*2.1)*.32;bend=[0,1,2,3].map(i=>Math.sin(k*7+i*1.3)*.9)}
+    else{const v=ez(cl(k));ha=mix(a,to,v);hb=mix(90,LOW-106,v);rot=0;bend=[-.2,-.1,.1,.2]}
+    // the arm above, lying in the hole at the elbow; then the forearm inside it
+    limb([sh,[a+side*46,-66],[a,14]],38);limb([[a,14],[ha,hb]],32);paw(ha,hb,rot,bend);
+    // the edge of the hole lies over the arm
+    return}
+  if(o.act==='pat'){const v=Math.sin(cl(k)*Math.PI*2)**2,ha=o.to??a,hb=(o.toY??LOW-90)-74+10*v;limb([sh,[a+side*46,-66],[a,14]],38);limb([[a,14],[ha,hb]],32);paw(ha,hb,0,[.1,0,0,-.1]);return}
+  if(o.act==='tock'){const q=Math.abs(Math.sin(cl(k)*Math.PI*2)),hb=b-66-q*34;const e=a<130?58:a>310?-58:side*70;limb([sh,[a+e,hb-78],[a,hb]],38);x.save();x.translate(a,hb);rr(-32,-10,64,52,18,ST2,GD);for(let i=0;i<4;i++)rr(-31+i*16,24,15,26,7,ST3,GD);x.restore();return}
+  if(o.act==='fist'){const q=cl(k),p=a-f*(1-q)*62,h=b-54-(1-q)*26;limb([[220-f*150,-160],[p-f*92,h-46],[p-f*22,h]],38);rr(p-34,h-32,70,64,20,ST2,GD);for(let i=0;i<4;i++)rr(p+f*20-13,h-31+i*15.5,26,14,6,ST3,GD);return}
+  if(o.act==='palm'){const v=ez(cl(k));if(v<.5){const l=v*2;limb([sh,[a+side*108,-74-l*30],[a+side*46,b-20-l*20]],38);x.save();x.translate(a,b-14-l*34);x.rotate(side*l*1.2);rr(-42,-10,84,24,11,ST2,GD);el(0,-7,24,5,'#7d8a9c');for(let i=0;i<4;i++){const q=-side*(44+i*1);rr(q-(side>0?26:0),-9+i*5-4,26,8,4,ST3,GD)}x.restore();return}
+    x.save();x.translate(a,b);x.scale(1,.6+.4*(v*2-1));x.translate(-a,-b);drawHand({...o,act:'stand',k:0});x.restore();return}
+  // on two fingers, as in the minute before the fight
+  const up=o.act==='hop'?Math.sin(Math.PI*cl(k))*120:o.up||0,y=b-up,w=o.act==='stand'&&o.walk?Math.sin(o.walk)*13:0;limb([sh,[a+side*64,y-160],[a,y-98]],38);
+  for(const[q,d]of[[-12,-9+w],[12,11-w]]){ln([[a+q,y-58],[a+d,y-28],[a+d+f*3,y-7]],19,GD);ln([[a+q,y-58],[a+d,y-28],[a+d+f*3,y-7]],14,ST3)}rr(a-34,y-104,68,52,19,ST2,GD);
+  if(o.finger){ln([[a+f*24,y-84],[a+f*32,y-134]],18,GD);ln([[a+f*24,y-84],[a+f*32,y-134]],13,'#aeb8c6')}else{ln([[a+f*26,y-76],[a+f*42,y-64]],18,GD);ln([[a+f*26,y-76],[a+f*42,y-64]],13,ST3)}}
+// what lies in front of an arm in a hole: draw it after drawHand. The lip of the slabs beside it
+function drawLip(i){x.fillStyle='#a3adba';for(const d of[-1,1]){const a=mid(i)+d*38;ln([[a,2],[a+d*10,2]],6,'#a3adba')}}
+
+function drawCovered(i,crack=0){const a=mid(i),b=LOW-58;x.save();x.translate(a+3,b+2);x.rotate(-1.18);x.translate(-a,-TH/2);drawSlab(i,{crack});x.restore();
+  // the foot of it: two broken pieces, as high as he has to walk
+  x.lineJoin='round';for(const p of[[[-37,0],[-31,-19],[-12,-27],[2,-14],[5,0]],[[0,0],[6,-24],[22,-31],[33,-17],[37,0]]]){x.beginPath();p.forEach((q,k)=>k?x.lineTo(a+q[0],LOW+q[1]):x.moveTo(a+q[0],LOW+q[1]));x.closePath();x.fillStyle='#7d8696';x.fill();x.strokeStyle=GD;x.lineWidth=2.4;x.stroke()}
+  ln([[a-30,LOW-18],[a-13,LOW-25]],4,'#a3adba');ln([[a+8,LOW-23],[a+21,LOW-29]],4,'#a3adba');if(crack)ln([[a+14,LOW-26],[a+19,LOW-14],[a+13,LOW-3]],2.2+2.4*crack,GOLD)}
+function drawStump(a,b,h){const w=b-a,P=[[0,0],[.06,-.82],[.2,-1],[.36,-.78],[.5,-.95],[.66,-.6],[.8,-.66],[1,0]];x.save();x.lineJoin='round';x.beginPath();P.forEach((q,k)=>k?x.lineTo(a+q[0]*w,q[1]*h):x.moveTo(a+q[0]*w,q[1]*h));x.closePath();x.fillStyle='#8b95a4';x.fill();x.strokeStyle=GD;x.lineWidth=2.6;x.stroke();
+  // the broken side is lighter, the old top still has its moss
+  ln([[a+.36*w,-.72*h],[a+.42*w,-.4*h],[a+.34*w,-.12*h]],2.2,'#39404c');ln([[a+.68*w,-.52*h],[a+.62*w,-.25*h]],2.2,'#39404c');ln([[a+.1*w,-.78*h],[a+.2*w,-.93*h]],4,'#b6bfcb');el(a+.16*w,-.92*h,w*.13,4,'#6f8f4a');for(const[q,r]of[[-.16,4],[1.12,5],[1.28,3]])el(a+q*w,-r*.7,r,r*.8,'#7d8696',GD);x.restore()}
+
+// round 1's slab, whole: he walks up on it. x a to b, high px
+function drawSlope(a,b,h){x.save();x.lineJoin='round';x.beginPath();[[a-4,0],[a+24,-h],[b-24,-h],[b+4,0]].forEach((q,k)=>k?x.lineTo(...q):x.moveTo(...q));x.closePath();x.fillStyle='#8b95a4';x.fill();x.strokeStyle=GD;x.lineWidth=2.6;x.stroke();ln([[a+28,-h+4],[b-28,-h+4]],5,'#b6bfcb');ln([[a+62,-h+6],[a+70,-h*.5],[a+60,-4]],2.4,'#39404c');ln([[a+98,-h+6],[a+92,-h*.45]],2.4,'#39404c');for(const[q,r]of[[34,15],[118,20]])el(a+q,-h,r,5,'#6f8f4a');x.restore()}
+// a wave that runs along the floor: a low white crest with grit in it
+function drawWave(a,h,d,v=1){x.save();x.globalAlpha=cl(v);x.fillStyle='#e8ecf2';x.beginPath();x.moveTo(a-d*26,0);x.quadraticCurveTo(a-d*4,-h*.5,a+d*3,-h*1.05);x.quadraticCurveTo(a+d*18,-h*.9,a+d*13,-h*.35);x.quadraticCurveTo(a+d*12,-2,a+d*18,0);x.fill();for(let i=0;i<4;i++)el(a-d*(8+i*8),-h*.5-Math.abs(Math.sin(T0*14+i*2))*h*.7,2.6,2.6,'#aeb8c6');x.restore()}
+
+// 7-10, ROUND 3, "let him finish": the drawing for DIRECT-54's rule (SCOUT-W7, 12-23). It decides nothing. World px, 440 wide, y DOWN, the floor 0. Needs films.js, brow.js, hand.js.
+//   drawRoom3()                       the floor, the two steps up each wall, the ledge in the middle, the plain stone. ROOM3 has the measures (y up), from w7-boss3-page; the stairs as DIRECT-54 turned them, 6:41 PM: they rise toward the middle
+//                                     THE MIDDLE LEDGE IS HIS OTHER HAND, held out flat for Pokey, palm up. He sits up straight: drawBack({ up: ROOM3.up }). The view: from 560 over the floor to 110 under it
+//   drawEar(k)                        his hand goes up behind his ear, k 0..1. After drawBack, before drawRoom3. At 1 it cups the ear and moves a little by itself
+//   drawScratch(k)                    he scratches his chest, slowly; k = seconds, for as long as you call it. drawBack({ lids: 1, smile: 1 }) with it
+//   pokeyScratch(p, k)                Pokey, his hand on his belly, two strokes a second; p as for pokey()
+//   drawSpot(x, y, state, n)          a place to knock on: 'dark', 'lit', 'laid' (n = its number), 'done'. x, y = its middle
+//   drawRoad(points, o)               points [[x, y], ...]; o.run 0..1: how far his light has come (left out: no light); o.pale: a road that no longer counts; o.hit [x, y]: where he met Pokey
+const ROOM3={stone:[168,272,26],steps:[[84,146,172],[294,356,172],[50,104,86],[336,390,86]],ledge:[132,308,258],spots:[[24,62],[220,326],[416,62]],up:130,start:[220,26]};
+function drawBlock3(a,b,h,t=22){rr(a,-h,b-a,t,6,'#7d8696',GD);x.fillStyle='#a3adba';x.fillRect(a+3,-h+1,b-a-6,5)}
+function drawRoom3(){rr(-900,0,2200,900,0,'#3b4350');rr(-900,0,2200,TH,0,'#566071');x.fillStyle='#8390a3';x.fillRect(-900,0,2200,5);
+  for(let i=0;i<5;i++)for(const d of[1,2])if(i)ln([[30+76*i,7],[30+76*i,TH-2]],2.4,'#454e5c'); // he has put the slabs back, one beside the other, tidily
+  const W3='#39414e';rr(-600,-1200,606,1200,0,W3,GD);rr(434,-1200,606,1200,0,W3,GD);
+  drawPalm(...ROOM3.ledge); // his arm behind the steps: nothing may hide a foothold
+  for(const[a,b,h]of ROOM3.steps){const l=a<220;ln([[l?6:434,-h+14],[l?a+12:b-12,-h+14]],16,GD);ln([[l?6:434,-h+14],[l?a+12:b-12,-h+14]],11,'#566071');drawBlock3(a,b,h)}
+  
+  // the plain stone: smooth, pale, no crack, no moss, no face. It never moves
+  {const[a,b,h]=ROOM3.stone;x.beginPath();x.moveTo(a-2,0);x.quadraticCurveTo(a+10,-h-2,a+30,-h);x.lineTo(b-30,-h);x.quadraticCurveTo(b-10,-h-2,b+2,0);x.closePath();x.fillStyle='#b3bbc6';x.fill();x.strokeStyle=GD;x.lineWidth=2.6;x.stroke();ln([[a+32,-h+4],[b-32,-h+4]],4,'#d5dae1')}}
+// his other hand as the ledge: the arm comes up from his left, the palm lies flat, the four fingers side by side to the right
+function drawPalm(a,b,h){limb([[52,-128],[34,-212],[a+16,-h+20]],34);for(let i=3;i>=0;i--){rr(b-74-i*2,-h+i*5.5,72+i*2,15,7,ST3,GD)}rr(a,-h,b-a-62,34,13,ST2,GD);x.fillStyle='#a3adba';x.fillRect(a+12,-h+1,b-a-22,4);ln([[a+24,-h+4],[a+10,-h-14]],16,GD);ln([[a+24,-h+4],[a+10,-h-14]],11,ST3)}
+function drawEar(k){const v=ez(cl(k)),m=v>.98?Math.sin(T0*1.7)*2.5:0,sh=[392,-128];const U=ROOM3.up;rr(396,-316-U,26,62,11,ST2,GD);rr(402,-304-U,12,38,6,'#424b59'); // the ear itself
+  const ha=[mix(330,418,v)+m,mix(-70,-262-U,v)],el0=[mix(378,434,v),mix(-60,-236,v)];limb([sh,el0,ha],34);
+  x.save();x.translate(ha[0],ha[1]);x.rotate(mix(1.1,-.16,v)+m*.02);rr(-26,-46,52,50,18,ST2,GD);for(let i=0;i<4;i++){const q=-19+i*12.6;ln([[q,-42],[q-3,-68],[q-9,-84+Math.abs(i-1.5)*5]],14,GD);ln([[q,-42],[q-3,-68],[q-9,-84+Math.abs(i-1.5)*5]],9.5,ST3)}x.restore()}
+function drawScratch(k){const w=Math.sin(k*3.6),up=ez(cl(k/.5)),a=mix(350,312,up)+w*24*up,b=mix(-40,-104,up)+Math.cos(k*3.6)*5,e=[410+w*4,-30+w*4];limb([[396,-150],e,[a+42,b+14]],38);
+  x.save();x.translate(a,b);x.rotate(-1.75+w*.1);x.scale(.92,.92);paw(0,-34,0,[.5+w*.5,.4+w*.5,.3+w*.5,.2+w*.5]);x.restore();
+  if(up>=1)for(const d of[-1,0,1]){const q=(k*1.15+d*.33)%1;al(.8*(1-q),()=>el(a-38+d*9,b+8+q*88,3,3,'#aeb8c6'))}} // a little dust comes off him
+function pokeyScratch(p,k){const f=p.f||1,q=Math.sin(k*12.57);pokey({...p,go:0,air:0},{f});x.save();x.translate(p.x,p.y);ln([[f*13,-46],[f*20,-33],[f*4+q*5,-27+Math.abs(q)*3]],13,'#5f3c20');ln([[f*13,-46],[f*20,-33],[f*4+q*5,-27+Math.abs(q)*3]],9.5,'#8a5a34');for(const s of[-6,6]){el(f*3+s,-63,6,4.6,'#8a5f3c');ln([[f*4+s-4,-62],[f*4+s,-60],[f*4+s+4,-62]],2.2,'#120b06')}x.restore()}
+function drawSpot(a,b,st,n){x.save();x.translate(a-mid(0),b-(LOW-58));drawPlace(0,st==='laid'?'lit':st);x.restore();if(st==='laid'){x.save();el(a,b,23,23,'#2b2413');x.strokeStyle=GOLD;x.lineWidth=5;x.shadowColor=GOLD;x.shadowBlur=12;x.beginPath();x.arc(a,b,23,0,7);x.stroke();x.shadowBlur=0;x.fillStyle='#fff1b8';x.font='800 28px system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';upright(a,()=>x.fillText(n,a,b+1.5));x.restore()}}
+function drawRoad(pts,o={}){if(pts.length<2)return;x.save();x.lineCap=x.lineJoin='round';const path=()=>{x.beginPath();pts.forEach((q,i)=>i?x.lineTo(q[0],q[1]-6):x.moveTo(q[0],q[1]-6))};x.strokeStyle=o.pale?'rgba(174,184,198,.16)':'rgba(255,217,138,.2)';x.lineWidth=13;path();x.stroke();x.strokeStyle=o.pale?'#8d98a8':GOLD;x.lineWidth=4.5;x.setLineDash([1,11]);path();x.stroke();x.setLineDash([]);
+  if(o.run!==undefined){const L=[0];for(let i=1;i<pts.length;i++)L.push(L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));const v=cl(o.run)*L[L.length-1];let i=1;while(i<L.length-1&&L[i]<v)i++;const q=(v-L[i-1])/((L[i]-L[i-1])||1),a=mix(pts[i-1][0],pts[i][0],q),b=mix(pts[i-1][1],pts[i][1],q)-6;
+    x.strokeStyle='#fff1b8';x.lineWidth=5;x.beginPath();pts.slice(0,i).forEach((z,j)=>j?x.lineTo(z[0],z[1]-6):x.moveTo(z[0],z[1]-6));x.lineTo(a,b);x.stroke();x.shadowColor=GOLD;x.shadowBlur=18;el(a,b,7.5,7.5,'#fffbe8')}
+  if(o.hit){x.shadowBlur=0;x.strokeStyle='#ff6b57';x.lineWidth=5;x.beginPath();x.arc(o.hit[0],o.hit[1]-40,40,0,7);x.stroke()}x.restore()}
+
+// 7-10, THE HARMLESS MINUTE AND ROUND 1 (SCOUT-W7, 12-23). State y UP, the floor 0; drawn y down with ../w7-boss2-page/hand.js. The rule is w7-boss.md's, from the first gray page (w7-boss-page).
+// He does what Pokey did, in the same place, one breath later. Only a hop and a punch land. He never aims.
+// THE MINUTE: nothing can hurt. The ring in the wall WAKES when two things he did have come back (the lead, 6:20 PM). Then he knocks on it and steps away, a breath later the hand finishes it: it cracks, and the game is over.
+// That knock is not one of the three, and its wave only rolls him over. ROUND 1, DIRECT-65's order, so that each knock asks something new: 1. the slab saves him, and the wave takes it along. 2. he has to hop, and the hop
+// comes back. 3. the ring falls, no wave. Easy: two knocks, a slower wave. The hand's hop sends no small waves. Hit twice in the same place, the third time costs nothing.
+// The numbers are the engine's (DIRECT-65, toy 7-76, 7b381c2af): the slab is 28 high, because there a fall of 30 or more counts as a hop. The shell turns the picture round, the ring on the left, as in the engine.
+const G1={breath:2,breathEasy:2.5,run:285,hop:640,up:1900,dn:2500,lo:20,hi:372,slab:[30,170,28],ring:318,near:46,beside:74,wave:{h:22,v:230,vEasy:190,from:350},hearts:5,safe:1.4,tum:.7,knocks:3,knocksEasy:2};
+const RULE1=(()=>{
+  const breathOf=s=>s.easy?G1.breathEasy:G1.breath,need=s=>s.easy?G1.knocksEasy:G1.knocks;
+  const make=easy=>({easy,t:0,x:196,y:0,vy:0,air:false,f:1,go:0,punch:0,tum:0,kick:0,safe:0,play:true,crack:0,slab:true,hearts:G1.hearts,lost:0,rolls:0,copied:0,awake:false,where:[],again:0,todo:[],waves:[],log:[{t:0,x:196,f:1}],ev:[],woke:false,won:0});
+  const ground=s=>s.slab?Math.max(0,Math.min(G1.slab[2],(s.x-G1.slab[0])*1.4,(G1.slab[1]-s.x)*1.4)):0;
+  function hurt(s,from,free){if(s.safe>0||s.won)return;s.tum=G1.tum;s.safe=G1.safe;s.vy=260;s.y+=1;s.air=true;s.rolled=true;s.kick=s.x<from||from>300?-1:1;if(s.x<60)s.kick=1;if(s.x>350)s.kick=-1;s.ev.push('ow');const same=s.where.length>1&&s.where.every(q=>Math.abs(q-s.x)<60);if(free||same){s.rolls++;if(same&&!free)s.where=[];return}s.where=[...s.where,s.x].slice(-2);s.hearts--;s.lost++}
+  function remember(s,k,x){s.todo.push({k,x,f:s.f,awake:s.awake,t:s.t+breathOf(s)});s.woke=true;s.ev.push(k)}
+  const atRing=(x,f)=>x>G1.ring&&f>0;
+  function lands(s,d){const ring=d.k==='punch'&&atRing(d.x,d.f)&&d.awake;s.copied++;s.ev.push('hand');s.at=d;if(!s.awake&&s.copied>=2){s.awake=true;s.ev.push('awake')}
+    if(s.y<100&&Math.abs(s.x-d.x)<G1.near){hurt(s,d.x,s.play);return} // something soft in the way: he stops short, and it doesn't count
+    if(!ring)return;s.crack++;s.ev.push('ring');if(s.crack>need(s)){s.won=.001;s.todo=[];return}
+    s.waves.push({x:G1.wave.from,d:-1,v:s.easy?G1.wave.vEasy:G1.wave.v,h:G1.wave.h,left:345,free:s.play,takes:!s.play});s.play=false}
+  function step(s,dt,I){s.t+=dt;s.ev.length=0;
+    if(s.hearts<=0){const n={...make(s.easy),t:s.t,lost:s.lost,rolls:s.rolls,again:s.again+1,play:false,crack:1,awake:true,woke:true,copied:s.copied};n.log[0].t=s.t;Object.assign(s,n);s.ev.push('again');return s} // the round from its first crack on, the slab whole again
+    if(s.won){s.won+=dt;if(s.won>.55&&!s.waves.length&&!s.swept)s.waves=[{x:G1.wave.from,d:-1,v:330,h:40,left:900,last:true}];const w=s.waves[0];if(w){w.x+=w.d*w.v*dt;if(w.x<s.x+6&&!s.swept){s.swept=true;s.ev.push('ow')}if(w.x<110)s.slab=false}
+      if(s.swept){s.x=Math.max(-38,s.x-330*dt);s.f=1;const q=(s.x+38)/60;s.y=s.x>-38?Math.max(0,24+Math.abs(Math.sin(s.won*9))*34):0;s.tum=s.x>-38?.4:0;if(s.x<=-38&&!s.there){s.there=s.won}}return s}
+    s.safe=Math.max(0,s.safe-dt);s.tum=Math.max(0,s.tum-dt);s.punch=Math.max(0,s.punch-dt);const go=s.tum>0?0:I.dir;if(go)s.f=go;s.go=go;
+    s.x=Math.max(G1.lo,Math.min(G1.hi,s.x+(go*G1.run+(s.tum>0?s.kick*180:0))*dt));
+    if(I.hop&&!s.air&&s.tum<=0){s.vy=G1.hop;s.air=true;s.rolled=false}
+    const g=ground(s);if(s.air){s.vy-=(s.vy>0?G1.up:G1.dn)*dt;s.y+=s.vy*dt;if(s.y<=g&&s.vy<=0){s.y=g;s.vy=0;s.air=false;if(!s.rolled)remember(s,'hop',s.x);s.rolled=false}}else if(s.y>g+12){s.air=true;s.rolled=true;s.vy=0}else s.y=g;
+    if(I.punch&&s.tum<=0&&s.punch<=0){s.punch=.28;const ring=s.x>G1.ring&&s.f>0;if(!(ring&&s.awake&&s.todo.some(d=>d.k==='punch'&&atRing(d.x,d.f))))remember(s,'punch',s.x)}
+    s.log.push({t:s.t,x:s.x,f:s.f});while(s.log.length>1&&s.log[1].t<=s.t-breathOf(s))s.log.shift();
+    while(s.todo.length&&s.todo[0].t<=s.t&&!s.won)lands(s,s.todo.shift());
+    for(const w of s.waves){w.x+=w.d*w.v*dt;w.left-=w.v*dt;if(w.takes&&s.slab&&w.x<36){s.slab=false;s.ev.push('slab')}
+      if(!w.hit&&!w.last&&s.y<w.h&&Math.abs(s.x-w.x)<20&&s.safe<=0){w.hit=true;hurt(s,w.x,w.free);s.kick=w.d}}
+    s.waves=s.waves.filter(w=>w.left>0&&w.x>0&&w.x<440);return s}
+  return{make,step,breathOf,need,ground}})();
+
+// the picture of the minute and round 1. PART1 is what the shell knows of it
+const PART1=(()=>{let hd,dust,mem,wide,smile,shake,cx;
+  const fresh=()=>{hd={x:92,walk:0,act:'palm',k:0,f:1,at:-9};dust=[];mem=wide=shake=0;smile=.2;cx=220};fresh();
+  const puff=(a,b,n,w=26)=>{for(let i=0;i<n;i++)dust.push({x:a+(Math.random()-.5)*w*2,y:b,vx:(Math.random()-.5)*190,vy:-60-Math.random()*150,t:.7,r:2.5+Math.random()*4})};
+  function hand(s,dt){const n=s.todo[0],left=n?n.t-s.t:9;mem-=dt;wide=Math.max(0,wide-dt*.7);shake=Math.max(0,shake-dt*14);
+    for(const e of s.ev){if(e==='hop'||e==='punch'){mem=.6;wide=1}if(e==='hand'){hd.at=s.t;const d=s.at,p=d.k==='punch'?d.x+d.f*30:d.x;shake=d.k==='hop'?(s.play?7:5):3;puff(p,d.k==='hop'?0:-54,d.k==='hop'?16:8);smile=Math.min(1,smile+.08);if(s.play&&d.k==='hop')for(let i=0;i<7;i++)dust.push({x:30+i*64,y:-430,vx:0,vy:40+i%3*30,t:1.3,r:3+i%3})}
+      if(e==='ring'){shake=9;puff(398,-50,20)}if(e==='slab')puff(100,-20,24,60);if(e==='again')fresh(),hd.act='stand'}
+    // it lies there palm up until he does something; then it turns over and gets up
+    if(hd.act==='palm'){if(!s.woke){hd.k=0;return}const b=RULE1.breathOf(s);hd.k=n?cl(1-(left-.45)/(b*.5)):1;if(hd.k<1)return;hd.act='stand'}
+    if(n&&left<.42){const k=1-Math.max(0,left)/.42;hd.act=n.k==='hop'?'hop':'fist';hd.f=n.f;hd.k=k;const to=n.k==='punch'?n.x+n.f*(n.x>G1.ring&&n.f>0?22:26):n.x;hd.x+=(to-hd.x)*Math.min(1,k*.5);if(left<.02)hd.x=to;return}
+    if(s.t-hd.at<.34){hd.k=1;return}
+    hd.act='stand';const m=s.log[0];let to=m.x;if(Math.abs(to-s.x)<G1.beside)to=s.x+(hd.x<s.x?-G1.beside:G1.beside);if(to<18)to=s.x+G1.beside;if(to>420)to=s.x-G1.beside;const d=to-hd.x;hd.x+=Math.max(-430*dt,Math.min(430*dt,d));hd.f=Math.sign(s.x-hd.x)||1;if(Math.abs(d)>2)hd.walk+=dt*11}
+  function draw(s,W,H){T0=s.t;const land=W>H,top=-420,z=land?H/(LOW+50+190):Math.min(W/HW,H/(LOW+60-top)),oy=land?H-96*z:(H-(LOW+60-top)*z)*.4-top*z; // the same floor line as round 2, upright; sideways his face is in, for here there is nothing below
+    const zz=land?H/(96+440):z;cx+=((s.won&&s.swept?Math.min(220,W/z/2-64):220)-cx)*.05;x.fillStyle='#0f1218';x.fillRect(0,0,W,H);x.save();x.translate(W/2-cx*zz+(shake?Math.sin(s.t*90)*shake*.5:0),(land?H-96*zz:oy)+(shake?Math.cos(s.t*70)*shake*.4:0));x.scale(zz,zz);
+    for(let i=-9;i<15;i++)rr(i*110-30,-1200,34,1200,4,'#171b24');
+    drawBack({look:cl((hd.x-220)/170,-1,1),wide:Math.max(wide,.2),smile,rings:s.won?2:3,crack:s.won?0:Math.min(3,s.crack)});
+    // the floor, still whole; the cracks come with the last knock
+    const c=s.won?cl(s.won/1.2):0;rr(-900,0,2200,900,0,'#3b4350');rr(-900,0,2200,TH,0,'#566071');x.fillStyle='#8390a3';x.fillRect(-900,0,2200,5);if(c)for(let i=0;i<5;i++)al(c,()=>drawSlab(i,{}));
+    // the wall with the ring in it, seen from the side. It goes down with the last knock
+    const dn=s.won?cl((s.won-.2)/1.1)**2*560:0;x.save();x.beginPath();x.rect(300,-900,700,900);x.clip();x.translate(0,dn);rr(392,-560,520,600,8,'#454e5c',GD);for(let r=0;r<7;r++)rr(396,-556+r*80,508,76,4,'#4d5766');al(s.awake?1:.35,()=>drawRings(400,-58,s.won?0:1,0,.42));if(!s.won){x.save();x.translate(400,-58);x.scale(.42,1);for(let k=0;k<s.crack;k++){const g=[2.6,3.6,4.4][k];ln([[Math.cos(g)*8,Math.sin(g)*8],[Math.cos(g+.2)*34,Math.sin(g+.2)*34],[Math.cos(g)*58,Math.sin(g)*58]],6,GOLD)}const lit=s.awake?1:.0;x.globalAlpha=.35+.65*lit;x.strokeStyle=lit?GL:'#4c7f7c';if(lit){x.shadowColor=GL;x.shadowBlur=14+6*Math.sin(s.t*4)}x.lineWidth=9;x.beginPath();x.arc(0,0,46,0,7);x.stroke();x.restore()}x.restore();
+    if(s.slab)drawSlope(...G1.slab);else if(s.won)drawStump(-10,38,40);
+    for(const d of s.todo){const p=d.k==='punch'?d.x+d.f*30:d.x;drawPrint(p,-(s.slab?Math.max(0,Math.min(G1.slab[2],(p-30)*1.4,(170-p)*1.4)):0),(d.t-s.t)/RULE1.breathOf(s))}
+    drawHand({x:hd.x,act:hd.act,k:hd.k,f:hd.f,finger:mem>0&&hd.act==='stand',walk:hd.act==='stand'?hd.walk:0});
+    x.save();if(s.tum>0){x.translate(s.x,-s.y-40);x.rotate((G1.tum-s.tum)*9*(s.won?-1:s.kick));x.translate(-s.x,s.y+40)}if(s.safe>0&&s.tum<=0&&!s.play&&Math.floor(s.t*12)%2)x.globalAlpha=.45;pokey({x:s.x,y:-s.y,f:s.f,go:s.go&&!s.air,air:s.air},{knock:s.punch>0});x.restore();
+    for(const w of s.waves)drawWave(w.x,w.h,w.d,w.last?1:Math.min(1,w.left/40));for(const d of dust)el(d.x,d.y,d.r,d.r,`rgba(180,186,198,${Math.min(1,d.t*1.8)})`);x.restore()}
+  return{name:'Play, and round 1',make:e=>{fresh();return RULE1.make(e)},step:(s,dt,I)=>{RULE1.step(s,dt,I);hand(s,dt);for(const d of dust){d.t-=dt;d.x+=d.vx*dt;d.y+=d.vy*dt;d.vy+=520*dt}dust=dust.filter(d=>d.t>0)},draw,won:s=>!!s.there&&s.won-s.there>.5,hearts:s=>s.play?null:s.hearts,line:s=>s.play?(s.awake?'The ring in the wall is awake. Knock on it.':'Play with him. Nothing here can hurt you.'):s.crack===1&&!s.won?'He does what I did. Only later.':''}})();
+
+// 7-10, round 2 for the shell: made from rule.cjs and draw.js by mk2.py (DIRECT-54). Don't edit here
+const PART2=(()=>{const R=(()=>{// 7-10, round 2: "HE CAN'T GET DOWN HERE. SO I HAVE TO MAKE HIM A HOLE." (idea SCOUT-W7, rule and numbers DIRECT-54, 12-23.) The rule alone, no picture. px, seconds; y up, the upper floor
+// is 0, the lower one -274. The room is SCOUT-W7's drawing (w7-boss2-page/hand.js): 440 wide, slab i from 30 + 76 i.
+// He does what Pokey did, in the same place, one breath later. Only a hop and a punch land; walking he only follows. He never aims.
+//   five slabs are the floor. Where Pokey hops, the hand hops, and that slab goes: it falls straight down and lies there, 28 high to his feet, and Pokey can WALK over it
+//   three places to knock on, low on the back wall downstairs, under slabs 0, 2 and 4 (Easy: 0 and 4). Pokey knocks, steps away, and the hand finishes it, if it can get in:
+//   THROUGH A HOLE IT REACHES THAT COLUMN AND ONE TO EACH SIDE (where it is light). In the dark it only knocks on the slab from above, politely: tock
+//   THE FIRST HOP IS FREE AND CAN'T BE MISSED (the lead): he comes in from the left, and a stump, 40 high and steep, lies in his way on the sill
+//   a slab lying on a place covers it: the first knock breaks the slab to pieces, the next one the place
+const G = { breath: 2, breathEasy: 2.5, n: 5, x0: 30, w: 76, deep: 274, thick: 34, lo: 26, hi: 414, loUp: 44, start: -38, stump: [-10, 38, 40], run: 285, hop: 640, up: 1900, dn: 2500, places: [0, 2, 4], placesEasy: [0, 4], reach: 34, near: 46, fall: .42, lies: 28, hearts: 5, safe: 1.4, tum: .7 };
+const slabAt = (x) => Math.max(0, Math.min(G.n - 1, Math.floor((x - G.x0) / G.w))), mid = (i) => G.x0 + (i + .5) * G.w;
+function round2(easy = false) { return { easy, t: 0, x: G.start, in: false, y: 0, vy: 0, air: false, hopped: false, f: 1, go: 0, punch: 0, tum: 0, kick: 0, safe: 0, hearts: G.hearts, lost: 0, again: 0, rolls: 0, whole: Array(G.n).fill(true), lying: Array(G.n).fill(false), fall: [], todo: [], log: [{ t: 0, x: G.start, y: 0 }], broken: Array(G.n).fill(false), won: 0, tocks: 0, hole: false, ev: [] }; }
+const breathOf = (s) => (s.easy ? G.breathEasy : G.breath), placesOf = (s) => (s.easy ? G.placesEasy : G.places), down = (s) => s.y < -60;
+/** the hand gets in to this column: through its own hole or the one beside it */
+const light = (s, i) => [i, i - 1, i + 1].find((k) => k >= 0 && k < G.n && !s.whole[k]) ?? -1;
+const placeAt = (s, x) => { const i = placesOf(s).find((k) => Math.abs(x - mid(k)) < G.reach); return i === undefined || s.broken[i] ? -1 : i; };
+/** the lower floor, with what lies on it: up one side and down the other on foot */
+const lower = (s, x) => { const i = slabAt(x); return -G.deep + (s.lying[i] ? Math.max(0, Math.min(G.lies, (x - G.x0 - i * G.w) * 1.4, (G.x0 + (i + 1) * G.w - x) * 1.4)) : 0); };
+function hurt(s, from, free) { if (s.safe > 0 || s.won) return; s.tum = G.tum; s.safe = G.safe; s.kick = s.x < from ? -1 : 1; if (s.x < 100) s.kick = 1; if (s.x > 340) s.kick = -1; s.ev.push('ow'); if (free) { s.rolls++; return; } s.hearts--; s.lost++; }
+function remember(s, k, x) { if (k === 'punch' && s.todo.some((d) => d.k === 'punch' && d.x === x)) return; s.todo.push({ k, x, f: s.f, down: down(s), t: s.t + breathOf(s) }); s.ev.push(k); }
+function lands(s, d) { const i = slabAt(d.x), here = (r) => Math.abs(s.x - d.x) < r, first = !s.hole;
+  if (d.k === 'hop') { if (s.whole[i]) { if (!down(s) && here(G.near)) hurt(s, d.x, first); s.whole[i] = false; s.hole = true; s.fall.push({ i, t: G.fall, free: first }); s.ev.push('slab'); return; }
+    if (down(s) && here(G.near)) hurt(s, d.x); s.ev.push('hand'); return; }
+  if (!d.down) { if (!down(s) && here(G.near)) hurt(s, d.x, first); s.ev.push('hand'); return; }
+  if (light(s, i) < 0) { s.tocks++; s.ev.push('tock'); return; }
+  if (down(s) && here(G.near)) { hurt(s, d.x); return; } // something soft in the way: he stops short, and it doesn't count
+  s.ev.push('hand'); const p = placeAt(s, d.x); if (s.lying[i]) { s.lying[i] = false; s.ev.push('bits'); return; } if (p >= 0) { s.broken[p] = true; s.ev.push('ring'); if (placesOf(s).every((k) => s.broken[k])) s.won = .01; } }
+function step(s, dt, dir, hop, punch) { s.t += dt; s.ev.length = 0; if (s.won) { s.won += dt; return s; }
+  if (s.hearts <= 0) { const n = { ...round2(s.easy), t: s.t, lost: s.lost, rolls: s.rolls, again: s.again + 1, tocks: s.tocks }; n.log[0].t = s.t; n.log[0].x = n.x = 190; n.in = true; /* the start of the round, already over the stump */ Object.assign(s, n); s.ev.push('again'); return s; }
+  s.safe = Math.max(0, s.safe - dt); s.tum = Math.max(0, s.tum - dt); s.punch = Math.max(0, s.punch - dt); const go = s.tum > 0 ? 0 : dir; if (go) s.f = go; s.go = go;
+  const lo = s.in ? (down(s) ? G.lo : G.loUp) : G.start - 6, [a, b, high] = G.stump; let x = Math.max(lo, Math.min(G.hi, s.x + (go * G.run + (s.tum > 0 ? s.kick * 170 : 0)) * dt));
+  if (!s.in) { if (s.x <= a && x > a && s.y < high) x = a; if (x > a && x < b && s.y <= high && s.vy <= 0) { x = Math.min(b + 1, s.x + 220 * dt); s.y = high; s.vy = 0; } } s.x = x; // over it, or on it and down the far side
+  const holds = s.y > -G.thick && (s.x < G.x0 || s.x > G.x0 + G.n * G.w || [0, -8, 8].some((o) => s.whole[slabAt(s.x + o)])), g = holds ? 0 : lower(s, s.x);
+  if (hop && !s.air && s.tum <= 0) { s.vy = G.hop; s.air = s.hopped = true; }
+  if (!s.air && s.y > g + 12) s.air = true; const on = !s.in && s.x > a && s.x < b && s.y === high;
+  if (on) ; else if (s.air) { const was = s.y, lid = -G.thick - 84; s.vy = Math.max(-900, s.vy - (s.vy > 0 ? G.up : G.dn) * dt); s.y += s.vy * dt; if (s.vy > 0 && was <= lid && s.y > lid && s.whole[slabAt(s.x)]) { s.y = lid; s.vy = 0; } if (s.vy <= 0 && s.y <= g) { s.y = g; s.vy = 0; s.air = false; if (s.hopped) { s.hopped = false; if (s.x > b) s.in = true; if (s.in) remember(s, 'hop', s.x); } } } else s.y = g;
+  if (punch && s.tum <= 0 && s.punch <= 0) { s.punch = .28; const p = down(s) ? placeAt(s, s.x) : -1; remember(s, 'punch', p >= 0 ? mid(p) : s.x); }
+  s.log.push({ t: s.t, x: s.x, y: s.y }); while (s.log.length > 1 && s.log[1].t <= s.t - breathOf(s)) s.log.shift();
+  while (s.todo.length && s.todo[0].t <= s.t && !s.won) lands(s, s.todo.shift());
+  for (const q of s.fall) if ((q.t -= dt) <= 0) { s.lying[q.i] = true; if (down(s) && Math.abs(s.x - mid(q.i)) < G.w / 2 + 4) hurt(s, mid(q.i), q.free); } s.fall = s.fall.filter((q) => q.t > 0);
+  return s; }
+return { G, slabAt, mid, round2, breathOf, placesOf, down, light, placeAt, lower, step }})();
+// lays SCOUT-W7's drawing (films.js, brow.js, hand.js) behind the rule. Decides nothing.
+const {G:RG,slabAt,round2,breathOf,placesOf,down,light,lower,step}=R;
+let W,H,DPR=1,easy=false,s=round2(false),last=0,cx=null,dust=[],hd,mem=0,wide=0,smile=0,shake=0,I={dir:0,hop:0,punch:0};
+const fresh=()=>{hd={x:330,act:'stand',walk:0,el:null,tock:null,reach:null,f:-1};cx=null;dust=[];mem=wide=smile=shake=0};
+const puff=(a,b,n=9,w=26)=>{for(let i=0;i<n;i++)dust.push({x:a+(Math.random()-.5)*w*2,y:b,vx:(Math.random()-.5)*170,vy:-60-Math.random()*150,t:.7,r:2.5+Math.random()*4})};
+// where the hand gets in for this deed: the hole it goes through, or -1: it stays upstairs
+const through=d=>{const i=slabAt(d.x);if(!d.down)return s.whole[i]?-1:i;if(d.k==='hop')return s.whole[i]?-1:i;return light(s,i)};
+const rest=a=>{let best=null;for(const q of[14,...[0,1,2,3,4].filter(i=>s.whole[i]).map(mid),426])if(best===null||Math.abs(q-a)<Math.abs(best-a))best=q;return s.whole[slabAt(a)]&&a>RG.x0&&a<410?a:best};
+function hand(dt){const n=s.todo[0],left=n?n.t-s.t:9;mem-=dt;wide=Math.max(0,wide-dt*.7);shake=Math.max(0,shake-dt*14);
+  for(const e of s.ev){if(e==='hop'||e==='punch'){mem=.6;wide=1}if(e==='ring')smile+=.3,shake=6,puff(hd.to??hd.x,LOW-58,14);if(e==='bits')shake=5,puff(hd.to??hd.x,LOW-20,18);if(e==='slab'){const q=s.fall.at(-1);shake=6;puff(mid(q.i),20);hd.el={i:q.i,t:s.t,pat:0}}if(e==='tock')hd.tock={x:hd.goal,t:s.t}}
+  if(hd.tock&&s.t-hd.tock.t>.9)hd.tock=null;if(hd.reach&&s.t-hd.reach.t>.45)hd.reach=null;if(hd.el&&(s.t-hd.el.t>4||left<.6||(s.whole[hd.el.i])))hd.el=null;
+  if(n&&left<.45){const h=through(n),k=1-Math.max(0,left)/.45;hd.goal=n.x;hd.el=null;hd.tock=null;if(h>=0){hd.act='reach';hd.hole=h;hd.to=n.x;hd.k=k;hd.reach={t:n.t};return}hd.act=n.k==='hop'?'hop':n.down?'tock0':'hop';hd.x+=(n.x-hd.x)*Math.min(1,k*.5);hd.k=n.k==='hop'?k:0;return}
+  if(hd.el){const q=hd.el,p=down(s)&&Math.abs(s.x-mid(q.i))<56&&s.t-q.t>.9;if(p&&!q.pat)q.pat=s.t;hd.x=mid(q.i);hd.act=q.pat&&s.t-q.pat>.8&&s.t-q.pat<2?'pat':'elbow';hd.k=q.pat?(s.t-q.pat<.8?s.t-q.pat:(s.t-q.pat-.8)/1.2):s.t-q.t;hd.found=!!q.pat&&s.t-q.pat<.8;if(q.pat)wide=Math.max(wide,.8);if(q.pat&&s.t-q.pat>=2)hd.el=null;else wide=Math.max(wide,.75);return}
+  if(hd.reach){hd.act='reach';hd.k=1-(s.t-hd.reach.t)/.45;return}if(hd.tock){hd.act='tock';hd.x=hd.tock.x;hd.k=(s.t-hd.tock.t)/.9;return}
+  hd.act='stand';hd.up=0;let to=s.log[0].x;if(!down(s)&&Math.abs(to-s.x)<74)to=s.x+(hd.x<s.x?-74:74);to=rest(Math.max(14,Math.min(426,to)));const d=to-hd.x,v=Math.max(-430*dt,Math.min(430*dt,d));hd.x+=v;if(Math.abs(d)>2)hd.walk+=dt*11,hd.f=Math.sign(d);else hd.f=Math.sign(s.x-hd.x)||1}
+function draw(){T0=s.t;x.fillStyle='#0f1218';x.fillRect(0,0,W,H);x.save();const land=W>H,top=-420,z=land?H/(LOW+50+190):Math.min(W/HW,H/(LOW+60-top)),want=s.in?220:Math.min(220,W/z/2-64);cx=cx===null?want:cx+(want-cx)*.06;
+  x.translate(W/2-cx*z+(shake?Math.sin(s.t*90)*shake*.5:0),land?190*z:(H-(LOW+60-top)*z)*.4-top*z);x.scale(z,z);for(let i=-9;i<15;i++)rr(i*110-30,-1200,34,1200,4,'#171b24');
+  const gone=s.whole.map(q=>!q),lk=hd.act==='stand'||hd.act==='hop'?hd.x:hd.act==='reach'?hd.to:hd.x;drawBack({look:cl((lk-220)/170,-1,1),wide,smile:cl(smile),rings:s.won?1:2,crack:s.broken.filter(Boolean).length});drawHall(gone);if(land){x.fillStyle='#1a1f28';x.fillRect(-900,0,840,900);x.fillRect(500,0,900,900)}
+  if(!s.in||cx<215)drawStump(...RG.stump);
+  const pend=s.todo.filter(d=>d.k==='punch'&&d.down).map(d=>slabAt(d.x));for(const i of placesOf(s))drawPlace(i,s.broken[i]?'done':light(s,i)<0?'dark':pend.includes(i)&&!s.lying[i]?'cracked':'lit');
+  for(let i=0;i<5;i++){if(s.lying[i]){if(placesOf(s).includes(i)&&!s.broken[i])drawCovered(i,pend.includes(i)?1:0);else drawSlab(i,{y:LOW-TH})}
+    const f=s.fall.find(q=>q.i===i);if(f)drawSlab(i,{y:(LOW-TH)*Math.pow(1-f.t/RG.fall,2)});if(s.whole[i]){const d=s.todo.find(d=>d.k==='hop'&&slabAt(d.x)===i),q=d?1-(d.t-s.t)/breathOf(s):0;drawSlab(i,{crack:d?.25+.75*q:0,shake:d&&d.t-s.t<.3?2:0})}}
+  for(const d of s.todo)drawPrint(d.x,d.down?-lower(s,d.x):0,(d.t-s.t)/breathOf(s));
+  const P=()=>{x.save();if(s.tum>0){x.translate(s.x,-s.y-40);x.rotate((RG.tum-s.tum)*9*s.kick);x.translate(-s.x,s.y+40)}if(s.safe>0&&s.tum<=0&&Math.floor(s.t*12)%2)x.globalAlpha=.45;pokey({x:s.x,y:-s.y,f:s.f,go:s.go&&!s.air,air:s.air},{knock:s.punch>0});x.restore()};
+  const h=hd,o={x:h.x,act:h.act,k:h.k,f:h.f,finger:mem>0,walk:h.walk};if(h.act==='tock0'){o.act='tock';o.k=0}if(h.act==='reach'){o.x=mid(h.hole);o.to=h.to}if(h.act==='elbow'&&h.found){o.found=1;o.foundY=-s.y-88}if(h.act==='pat'){o.to=cl(s.x,mid(slabAt(h.x))-60,mid(slabAt(h.x))+60);o.toY=-s.y-88}
+  if(down(s)){drawHand(o);P()}else if(h.act==='elbow'||h.act==='reach'||h.act==='pat'){drawHand(o);P()}else{drawHand(o);P()}if(['elbow','reach','pat'].includes(h.act))drawLip(slabAt(o.x));
+  for(const d of dust)el(d.x,d.y,d.r,d.r,`rgba(180,186,198,${Math.min(1,d.t*1.8)})`);x.restore();
+}
+function tick(dt){step(s,dt,s.won?0:I.dir,I.hop,I.punch);if(s.ev.includes('again'))fresh();I.hop=I.punch=0;hand(dt);for(const d of dust){d.t-=dt;d.x+=d.vx*dt;d.y+=d.vy*dt;d.vy+=520*dt}dust=dust.filter(d=>d.t>0);}
+
+return{name:'Round 2',make:e=>{easy=e;s=round2(e);fresh();return s},step:(q,dt,J)=>{I={dir:J.dir,hop:J.hop,punch:J.punch};tick(dt)},draw:(q,w,h)=>{W=w;H=h;draw()},won:()=>s.won>1.8,hearts:()=>s.hole?s.hearts:null,line:()=>''}})();
+
+// 7-10, round 3 for the shell: made by mk3.py from rule.cjs and draw3.js (DIRECT-54). Don't edit here
+const PART3=(()=>{// 7-10, round 3, LET HIM FINISH (SCOUT-W7's w7-boss3-page; lit one, two, three: DIRECT-65; the scratch: the lead; rule and numbers DIRECT-54, 12-23). The rule alone, no picture.
+// px, seconds; 440 wide, y UP, the floor 0. Three places on ring three: 0 low left, 1 high in the middle, 2 low right.
+//   Pokey knocks on the places that are lit, and nothing happens. He takes the thumb off: after one breath the giant does it ALL, in order, by the road Pokey took, in 1.9 s.
+//   FIRST sentence: only 0 is lit. SECOND: 2 and 1. THIRD: all three. What is said stays said
+//   So: not on the road, and don't move while he speaks. Moving: he loses his place, nothing that was laid is lost. In the way of his walk: the sentence is lost. Where a knock lands: a heart (Easy: none)
+//   THE STAIRS rise toward the middle. (They rose toward the walls: then every way down ended on the plain stone, thumb down, and his own road ran over the one safe place.) Off the ledge
+//   with the thumb down he lands at the low place itself
+//   THE SCRATCH: thumb off for a second, and Pokey scratches his belly. That was the last thing he did, so it is the last word of the sentence: the giant scratches his. By then he may move again.
+//   With nothing laid, the giant scratches a breath after Pokey, just so. Never a place where nothing comes
+const Q = { breath: 2, say: 1.9, knock: .28, scratchAfter: 1, scratch: 1.6, run: 285, hop: 640, up: 1900, dn: 2500, lo: 20, hi: 420, hearts: 5, safe: 1.4, tum: .7, hit: [60, 70], walk: [46, 70],
+  step: [[50, 104, 86], [84, 146, 172], [132, 308, 258], [336, 390, 86], [294, 356, 172]], place: [[24, 62], [220, 326], [416, 62]], sets: [[0], [1, 2], [0, 1, 2]], ear: [352, 392] };
+// (the plain stone in the middle: low, no face, he can walk up on it)
+const stone = (a) => Math.max(0, Math.min(26, (a - 168) * 1.2, (272 - a) * 1.2));
+function round3(easy = false) { return { easy, t: 0, x: 220, y: 26, vy: 0, air: false, f: 1, go: 0, punch: 0, tum: 0, kick: 0, safe: 0, hearts: Q.hearts, lost: 0, again: 0, set: 0, knocks: [], path: [], still: 0, mode: 'ear', say: null, lit: [false, false, false], hand: { x: Q.ear[0], y: Q.ear[1], f: -1, act: '', k: 0 }, bad: null, scratchT: -9, his: -9, hisAt: 0, won: 0, tries: [0, 0, 0], stat: { hit: 0, walked: 0, moved: 0, said: 0 }, ev: [] }; }
+const breath3 = () => Q.breath; // 2.0 on both settings (the lead, 4:17 PM): a longer breath would only be longer waiting
+const onStep = (s, tol) => { let g = stone(s.x); for (const [a, b, h] of Q.step) if (s.x > a - 10 && s.x < b + 10 && s.y >= h - tol && h > g) g = h; return g; };
+const placeOf = (s) => (s.y < 40 && s.x < 98 ? 0 : s.y < 40 && s.x > 342 ? 2 : s.y > 240 && s.x > 140 && s.x < 300 ? 1 : -1);
+function stops(s, why) { s.mode = 'back'; s.say = null; s.lit = s.lit.map(() => false); s.stat[why]++; s.ev.push(why); }
+function moves(s) { s.still = 0; if (s.mode === 'say') stops(s, 'moved'); }
+function hurt(s, from) { s.tum = Q.tum; s.vy = 260; s.y += 1; s.air = true; s.kick = s.x <= from ? -170 : 170; s.safe = Q.safe; }
+/** the sentence: the road between the first knock and the last. The time goes to the knocks first, the rest by how long the road is */
+function plan(s) { const n = s.knocks.length, a = s.path.slice(0, s.knocks[n - 1].i + 1), L = [0]; for (let i = 1; i < a.length; i++) L.push(L[i - 1] + Math.hypot(a[i][0] - a[i - 1][0], a[i][1] - a[i - 1][1])); const walk = Q.say - n * Q.knock - .1, all = L[L.length - 1] || 1;
+  return { a, L, all, walk, t: 0, done: 0, ev: s.knocks.map((k, i) => ({ k, at: .1 + walk * (n > 1 ? L[k.i] / all : 0) + i * Q.knock + Q.knock * .62 })) }; }
+const where = (r) => { const s = r.t - .1; let i = 0; for (const e of r.ev) { const arrive = r.walk * (r.L[e.k.i] / r.all) + i * Q.knock; if (s < arrive) break; if (s < arrive + Q.knock) return [r.L[e.k.i], e, (s - arrive) / Q.knock]; i++; } return [Math.max(0, Math.min(r.all, ((s - i * Q.knock) / r.walk) * r.all)), null, 0]; };
+const along = (r, v) => { if (r.L.length < 2) return r.a[0]; let i = 1; while (i < r.L.length - 1 && r.L[i] < v) i++; const q = (v - r.L[i - 1]) / (r.L[i] - r.L[i - 1] || 1); return [0, 1].map((j) => r.a[i - 1][j] + (r.a[i][j] - r.a[i - 1][j]) * q); };
+function step(s, dt, dir, hop, punch) { s.t += dt; s.ev.length = 0; if (s.won) { s.won += dt; const go = s.won > 1.2 ? dir : 0; if (go) s.f = go; s.go = go; s.x = Math.max(Q.lo, Math.min(Q.hi, s.x + go * Q.run * dt)); fall(s, dt); if (s.won > .5 && s.his < s.t - 90) { s.his = s.t; s.ev.push('hisScratch'); } return s; }
+  if (s.hearts <= 0) { Object.assign(s, { ...round3(s.easy), t: s.t, set: s.set, lost: s.lost, again: s.again + 1, tries: s.tries, stat: s.stat }); s.ev.push('again'); return s; } // (what he has said stays said)
+  s.safe = Math.max(0, s.safe - dt); s.punch = Math.max(0, s.punch - dt); s.tum = Math.max(0, s.tum - dt); const go = s.tum > 0 ? 0 : dir, ox = s.x, oy = s.y; s.go = go; if (go) { s.f = go; moves(s); }
+  s.x = Math.max(Q.lo, Math.min(Q.hi, s.x + (go * Q.run + (s.tum > 0 ? s.kick : 0)) * dt)); if (hop && !s.air && s.tum <= 0) { s.vy = Q.hop; s.y += 1; s.air = true; moves(s); } fall(s, dt);
+  if (punch && s.tum <= 0 && s.punch <= 0) { s.punch = .3; if (s.mode === 'say') moves(s); else { const q = s.air ? -1 : placeOf(s); s.still = 0; if (q === 0) s.f = -1; if (q === 2) s.f = 1; if (q >= 0 && Q.sets[s.set].includes(q)) knock(s, q); else s.ev.push(q >= 0 ? 'dark' : 'air'); } }
+  if (s.knocks.length && (s.x !== ox || s.y !== oy) && s.tum <= 0) { const q = s.path[s.path.length - 1]; if (!q || Math.hypot(s.x - q[0], s.y - q[1]) > 7) s.path.push([s.x, s.y]); }
+  const h = s.hand, calm = !s.air && !go && s.tum <= 0 && s.punch <= 0;
+  if (s.mode === 'say') { const r = s.say; r.t += dt; s.still += dt; const [v, e, k] = where(r), [a, b] = along(r, v), f = a - h.x, q = Math.min(1, dt * 30); h.x += f * q; h.y += (b - h.y) * q; if (Math.abs(f) > 1) h.f = Math.sign(f); h.act = e ? 'punch' : 'walk'; h.k = e ? Math.min(1, k / .62) : 0; if (e) h.f = e.k.q === 0 ? -1 : 1;
+    const n = r.ev[r.done]; if (n && r.t >= n.at) { r.done++; s.lit[n.k.q] = true; s.ev.push('knocks'); if (Math.abs(n.k.x - s.x) < Q.hit[0] && Math.abs(n.k.y - s.y) < Q.hit[1]) { if (!s.easy) { s.hearts--; s.lost++; } s.bad = { x: s.x, y: s.y, knock: true }; stops(s, 'hit'); hurt(s, n.k.x); return s; } }
+    if (!e && r.t > .3 && Math.abs(h.x - s.x) < Q.walk[0] && Math.abs(b - s.y) < Q.walk[1]) { s.bad = { x: s.x, y: s.y }; s.tum = .35; s.kick = (h.f || 1) * 150; stops(s, 'walked'); return s; }
+    if (r.t >= Q.say + .05) { s.stat.said++; s.mode = 'back'; s.say = null; if (Q.sets[s.set].every((q) => s.lit[q])) { s.knocks = []; s.path = []; s.bad = null; s.set++; s.ev.push('sentence'); if (s.set >= Q.sets.length) { s.won = .01; s.his = -99; return s; } s.lit = [false, false, false]; } else { s.lit = [false, false, false]; s.ev.push('and'); } s.his = s.t; s.ev.push('hisScratch'); s.still = 0; } }
+  else { const d = Math.min(1, dt * (s.mode === 'back' ? 5 : 8)); h.x += (Q.ear[0] - h.x) * d; h.y += (Q.ear[1] - h.y) * d; h.act = 'ear'; h.f = -1; if (s.mode === 'back' && Math.hypot(h.x - Q.ear[0], h.y - Q.ear[1]) < 12) s.mode = 'ear';
+    if (calm && s.mode === 'ear') s.still += dt; else s.still = calm ? s.still : 0;
+    if (s.still >= Q.breath && s.knocks.length && s.mode === 'ear' && s.t - s.his > Q.scratch) { s.say = plan(s); s.mode = 'say'; s.bad = null; s.lit = [false, false, false]; s.tries[s.set]++; s.ev.push('speaks'); }
+    else if (!s.knocks.length && s.scratchT > 0 && s.t - s.scratchT >= Q.breath && s.t - s.scratchT < Q.breath + .1 && s.t - s.his > Q.scratch) { s.his = s.t; s.ev.push('hisScratch'); } }
+  if (s.still >= Q.scratchAfter && s.scratchT < s.t - s.still) { s.scratchT = s.t; s.ev.push('scratch'); } else if (s.still >= Q.scratchAfter && s.t - s.scratchT > 6) { s.scratchT = s.t; s.ev.push('scratch'); }
+  return s; }
+function fall(s, dt) { if (s.air || s.y > onStep(s, 7) + 9) { s.air = true; const was = s.y; s.vy -= (s.vy > 0 ? Q.up : Q.dn) * dt; s.y += s.vy * dt; if (s.vy <= 0) { let g = stone(s.x); for (const [a, b, h] of Q.step) if (s.x > a - 10 && s.x < b + 10 && was >= h - 1 && s.y <= h && h > g) g = h; if (s.y <= g) { s.y = g; s.vy = 0; s.air = false; } } } else s.y = onStep(s, 7); }
+/** each place counts once: knock on it again, and the old knock goes, with all that came before it */
+function knock(s, q) { const old = s.knocks.findIndex((k) => k.q === q); if (old >= 0) s.knocks = s.knocks.slice(old + 1); s.knocks.push({ q, i: s.path.length, x: s.x, y: s.y }); s.path.push([s.x, s.y]); const d = s.knocks[0].i; s.path = s.path.slice(d); for (const k of s.knocks) k.i -= d; s.bad = null; s.ev.push('knock'); }
+// lays SCOUT-W7's drawing (films.js, brow.js, hand.js, hand3.js) behind the rule. Decides nothing.
+const v={};ROOM3.steps=Q.step.filter(q=>q[2]<200); // the stairs turned round: they rise toward the middle
+const fresh=()=>Object.assign(v,{ear:1,wide:0,smile:.2,shake:0,dust:[],was:0,said:0,line:-99,lost:-99,walk:0,sc:0,road:null});
+const puff=(a,b,n=9,w=20)=>{for(let i=0;i<n;i++)v.dust.push({x:a+(Math.random()-.5)*w*2,y:b,vx:(Math.random()-.5)*170,vy:-50-Math.random()*130,t:.8,r:2.5+Math.random()*4})};
+const TXT='I have had that itch for a thousand years.',SAYS=4.6,ENDS=SAYS+6; // the words are SCOUT-W7's draft; spoken without a single dot in between
+const itches=s=>s.won?s.won>.6&&s.won<3.6:s.t-s.his<Q.scratch;
+function tick(s,dt){v.wide=Math.max(0,v.wide-dt*.7);v.shake=Math.max(0,v.shake-dt*14);const say=s.mode==='say';
+  for(const e of s.ev){if(e==='knock'){v.wide=1;const p=Q.place[s.knocks.at(-1).q];puff(p[0],-p[1],6,10)}if(e==='speaks')v.wide=1;if(e==='knocks'){v.shake=6;const p=Q.place[s.lit.findLastIndex((q,i)=>q&&s.say===null?false:q)]??[220,60];const h=s.hand;puff(h.x,-h.y-50,10,16)}
+    if(e==='walked'&&!v.said){v.said=1;v.line=s.t}if(e==='walked'||e==='moved')v.lost=s.t;if(e==='sentence'){v.shake=9;v.smile=Math.min(1,v.smile+.3)}if(e==='hisScratch')v.sc=s.t}
+  v.ear+=((say||itches(s)||s.won?0:1)-v.ear)*Math.min(1,dt*7);v.walk+=dt*16;
+  if(s.won>1&&s.won<3.6&&Math.random()<dt*34)v.dust.push({x:255+Math.random()*70,y:-60-Math.random()*30,vx:(Math.random()-.5)*60,vy:20+Math.random()*40,t:1.4,r:3+Math.random()*7}); // the dust of a thousand years
+  for(const d of v.dust){d.t-=dt;d.x+=d.vx*dt;d.y+=d.vy*dt;d.vy+=420*dt;if(d.y>-3){d.y=-3;d.vy=0;d.vx*=.8}}v.dust=v.dust.filter(d=>d.t>0)}
+let Z=1;const words=(t,a,b,f,sz)=>{sz=Math.max(sz,17/Z);x.font=`700 ${sz}px system-ui,sans-serif`;x.textAlign='center';x.lineJoin='round';x.strokeStyle='#0f1218';x.lineWidth=7;upright(a,()=>{x.strokeText(t,a,b);x.fillStyle=f;x.fillText(t,a,b)});x.textAlign='left'};
+function draw(s,W,H){T0=s.t;const land=W>H,z=Math.min(W/HW,H/(560+(land?64:110))),oy=land?H-64*z:Math.min(H-110*z,(H-670*z)*.45+560*z);Z=z;x.fillStyle='#0f1218';x.fillRect(0,0,W,H);x.save();x.translate(W/2-220*z+(v.shake?Math.sin(s.t*90)*v.shake*.5:0),oy);x.scale(z,z);for(let i=-9;i<15;i++)rr(i*110-30,-1400,34,1400,4,'#171b24');
+  const say=s.mode==='say',it=itches(s),h=s.hand,lk=say?h.x:s.x;drawBack({look:cl((lk-220)/170,-1,1),wide:it?0:v.wide,smile:it||s.won?1:v.smile,lids:it||s.won>0&&s.won<SAYS?1:0,up:ROOM3.up,rings:s.won>.05?0:1,crack:s.set});
+  if(!say&&!it&&v.ear>.03)drawEar(v.ear);if(it)drawScratch(s.won?s.won-.6:s.t-s.his);drawRoom3();
+  // ring three goes all round the hall; at the end it falls
+  const set=Q.sets[Math.min(s.set,2)],n=q=>s.knocks.findIndex(k=>k.q===q)+1;Q.place.forEach(([a,b],i)=>{if(s.won>.35)return;drawSpot(a,-b,s.lit[i]?'done':!set.includes(i)?'dark':n(i)?'laid':'lit',n(i))});
+  if(s.won>.05&&s.won<2.2)for(let i=0;i<18;i++){const f=s.won,g=i/18*6.28;x.save();x.globalAlpha=cl(2.2-f);el(220+Math.cos(g)*(200+f*26),Math.min(-6,-190+Math.sin(g)*150+330*f*f-60*f),8,8,GL,GD);x.restore()}
+  if(s.knocks.length&&!s.won){const e=s.knocks.at(-1).i+1,P=s.path.map(q=>[q[0],-q[1]]);if(P.length>e)drawRoad(P.slice(e-1),{pale:1});let run;if(say){const w=where(s.say);run=w[0]/s.say.all}drawRoad(P.slice(0,e),{run,hit:s.bad?[s.bad.x,-s.bad.y]:undefined})}
+  if(say){const o={x:h.x,y:-h.y,act:h.act==='punch'?'fist':'stand',k:h.k,f:h.f,walk:v.walk};drawHand(o)}
+  // one breath of standing still, over his head
+  const sc=s.t-s.scratchT<1.5&&s.still>0&&!s.go;x.save();if(s.tum>0){x.translate(s.x,-s.y-40);x.rotate((Q.tum-s.tum)*9*(s.kick<0?-1:1));x.translate(-s.x,s.y+40)}if(s.safe>0&&s.tum<=0&&Math.floor(s.t*12)%2)x.globalAlpha=.45;const p={x:s.x,y:-s.y,f:s.f||1,go:s.go&&!s.air,air:s.air};if(sc)pokeyScratch(p,s.t-s.scratchT);else pokey(p,{knock:s.punch>0});x.restore();
+  if(s.mode==='ear'&&s.knocks.length&&s.still>.15){const a=s.x,b=-s.y-108;x.lineWidth=5;x.strokeStyle='rgba(255,217,138,.3)';x.beginPath();x.arc(a,b,12,0,7);x.stroke();x.strokeStyle=GOLD;x.beginPath();x.arc(a,b,12,-1.57,-1.57+6.283*cl(s.still/Q.breath));x.stroke()}
+  for(const d of v.dust)el(d.x,d.y,d.r,d.r,`rgba(180,186,198,${Math.min(1,d.t*1.6)})`);
+  const top=land?-1:Math.max(-540-24,-(oy/z)+64);if(s.t-v.lost<1.6&&!s.won)words('Where... was I...',220,land?46:top,'#fff1b8',30);if(s.t-v.line<3&&!s.won)words('I was standing on his road.',land?cl(s.x,150,290):cl(s.x,160,280),-s.y-128,'#fff',22);
+  if(s.won>SAYS)al(ez(u(s.won,SAYS,SAYS+.4)),()=>{if(land)words(TXT,220,46,'#fff1b8',32);else{words('I have had that itch',220,top-6,'#fff1b8',34);words('for a thousand years.',220,top+34,'#fff1b8',34)}});x.restore()}
+
+return{name:'Round 3',make:e=>{fresh();return round3(e)},step:(s,dt,I)=>{const g=s.again;step(s,dt,I.dir,I.hop,I.punch);if(s.again!==g)fresh();tick(s,dt)},draw,won:s=>s.won>ENDS,hearts:s=>s.won?null:s.hearts,line:()=>''}})();
+
+// the end: the last ring breaks, behind it is a hollow and something wrapped in cloth. The hand opens, palm up, and lifts him to it. From there it is the built story, word for word
+const PARTEND=(()=>{function draw(s,W,H){const t=s.t;T0=t;const land=W>H,z=land?H/(96+440):Math.min(W/HW,H/(LOW+480)),oy=land?H-96*z:(H-(LOW+480)*z)*.4+420*z;x.fillStyle='#0f1218';x.fillRect(0,0,W,H);x.save();x.translate(W/2-220*z,oy);x.scale(z,z);for(let i=-9;i<15;i++)rr(i*110-30,-1200,34,1200,4,'#171b24');
+  const lift=ez(u(t,2.6,4.6)),px=220+58*(1-lift*.55),py=-14-lift*62;drawBack({look:cl((px-220)/170,-1,1)*.5,wide:.3,smile:1,rings:t<.7?1:0});
+  const op=ez(u(t,.7,1.5));if(op>0){el(220,-92,46*op,46*op,'#0d1016',GD);al(op,()=>{al(.5+.15*Math.sin(t*2),()=>el(220,-92,34,34,'#5b4a2e'));x.save();x.translate(220,-90);x.rotate(-.12);rr(-20,-15,40,30,5,'#c9b48c','#7a6440');ln([[-20,-3],[20,-3]],3,'#8f7850');ln([[-3,-15],[-3,15]],3,'#8f7850');x.restore()})}
+  if(t>.7&&t<2)for(let i=0;i<12;i++){const v=t-.7,g=i*.55;el(220+Math.cos(g)*(20+130*v),-92+Math.sin(g)*(20+90*v)+260*v*v,5,5,GL)}
+  rr(-900,0,2200,900,0,'#3b4350');rr(-900,0,2200,TH,0,'#566071');x.fillStyle='#8390a3';x.fillRect(-900,0,2200,5);
+  // palm up, under his feet
+  x.save();x.translate(px,py+14);limb([[396,-150-py-14],[96,-18],[42,2]].map((q,i)=>i?q:[396-px,-150-(py+14)]),38);rr(-52,-4,104,24,12,ST2,GD);for(let i=0;i<4;i++)rr(-76+i*2,-6+i*6-4,30,9,4,ST3,GD);x.restore();
+  pokey({x:t<2?mix(300,px,ez(u(t,.4,1.6))):px,y:t<1.6?-2:py+9,f:t<3?-1:-1,go:t>.4&&t<1.6});x.restore()}
+  return{name:'The end',make:()=>({t:0}),step:(s,dt)=>{s.t+=dt},draw,won:()=>false,hearts:()=>null,line:s=>s.t>5.2?'Now the story goes on as today.':'',end:s=>s.t>5.2}})();
+
+// the shell: one Pokey, one thumb, from the harmless minute to the last ring. PARTS in order; each brings {name, make, step, draw, won, hearts, line}
+const $=i=>document.getElementById(i),c=$('c');x=c.getContext('2d');
+const PARTS=[PART1,PART2,PART3,PARTEND].filter(Boolean);let W=0,H=0,D=1,easy=false,at=0,st,last=0,veil=0,nextAt=-1,plays={t:0,lost:[]};const I={dir:0,hop:0,punch:0};
+const size=()=>{D=Math.min(2,devicePixelRatio||1);W=c.clientWidth;H=c.clientHeight;c.width=W*D;c.height=H*D};new ResizeObserver(size).observe(c);
+function start(i){at=i;st=PARTS[i].make(easy);I.hop=I.punch=0;for(const b of document.querySelectorAll('[data-p]'))b.setAttribute('aria-pressed',+b.dataset.p===i)}
+function tick(dt){const P=PARTS[at];if(nextAt>=0){veil=Math.min(1,veil+dt*2.6);if(veil>=1){start(nextAt);nextAt=-1;return}P.step(st,dt,{dir:0,hop:0,punch:0});return}veil=Math.max(0,veil-dt*2.2);P.step(st,dt,{dir:I.dir*FLIP,hop:I.hop,punch:I.punch});I.hop=I.punch=0;if(P.won(st)&&at<PARTS.length-1)nextAt=at+1}
+function draw(){const P=PARTS[at];x.setTransform(D,0,0,D,0,0);x.globalAlpha=1;x.save();if(FLIP<0){x.translate(W,0);x.scale(-1,1)}P.draw(st,W,H);x.restore();x.setTransform(D,0,0,D,0,0);x.globalAlpha=1;
+  const h=P.hearts(st);if(h!==null)for(let i=0;i<5;i++){x.globalAlpha=i<h?1:.25;x.fillStyle='#d9534f';x.beginPath();x.arc(20+i*24,22,8,0,7);x.fill()}x.globalAlpha=1;
+  if(veil>0){x.globalAlpha=veil;x.fillStyle='#0f1218';x.fillRect(0,0,W,H);x.globalAlpha=1}const l=P.line?P.line(st):'';if($('w').textContent!==l)$('w').textContent=l;$('b').textContent=P.end&&P.end(st)?'Again?':'Again'}
+// his thumb: drag along to walk, flick up to hop, tap to knock
+let q=null;c.addEventListener('pointerdown',e=>{q={x:e.clientX,y:e.clientY,t:performance.now(),m:0,h:0,last:0};c.setPointerCapture(e.pointerId)});
+c.addEventListener('pointermove',e=>{if(!q)return;const a=e.clientX-q.x,b=e.clientY-q.y;if(b<-32&&!q.h&&-b>Math.abs(a)*.8){q.h=q.m=1;I.hop=1;q.y=e.clientY}else if(b>q.last)q.y=Math.max(q.y,e.clientY);if(b>-8)q.h=0;if(Math.abs(a)>14){q.m=1;I.dir=Math.sign(a);if(Math.abs(a)>46)q.x=e.clientX-46*I.dir}q.last=b});
+c.addEventListener('pointerup',()=>{if(q&&!q.m&&performance.now()-q.t<350)I.punch=1;q=null;I.dir=0});c.addEventListener('pointercancel',()=>{q=null;I.dir=0});
+const K={},go=()=>{I.dir=(K.ArrowRight||0)-(K.ArrowLeft||0)};c.addEventListener('keydown',e=>{const k=e.key;if(!['ArrowLeft','ArrowRight','ArrowUp',' '].includes(k))return;e.preventDefault();if(e.repeat)return;K[k]=1;if(k==='ArrowUp')I.hop=1;if(k===' ')I.punch=1;go()});c.addEventListener('keyup',e=>{K[e.key]=0;go()});c.addEventListener('blur',()=>{for(const k in K)K[k]=0;I.dir=0});
+$('b').onclick=()=>{start(0);c.focus({preventScroll:true})};$('e').onclick=()=>{easy=!easy;$('e').textContent=easy?'Easy: on':'Easy: off';start(at);c.focus({preventScroll:true})};for(const b of document.querySelectorAll('[data-p]'))b.onclick=()=>{start(+b.dataset.p);c.focus({preventScroll:true})};
+function loop(m){let dt=Math.min(.1,(m-last)/1000||0);last=m;while(dt>0){tick(Math.min(1/60,dt));dt-=1/60}draw();requestAnimationFrame(loop)}
+FLIP=-1; // one way round for all of 7-10, the engine's (the lead, 6:34 PM): the ring left, the slab right. The parts keep their own numbers, the picture and the thumb are turned
+size();start(0);window.__g=()=>({at,st,PARTS});window.__start=start;start(2);requestAnimationFrame(loop);
+
+}</script></body></html>

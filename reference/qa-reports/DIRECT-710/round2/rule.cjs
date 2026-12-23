@@ -1,12 +1,12 @@
 // 7-10, round 2: "HE CAN'T GET DOWN HERE. SO I HAVE TO MAKE HIM A HOLE." (idea SCOUT-W7, rule and numbers DIRECT-54, 12-23.) The rule alone, no picture. px, seconds; y up, the upper floor
 // is 0, the lower one -274. The room is SCOUT-W7's drawing (w7-boss2-page/hand.js): 440 wide, slab i from 30 + 76 i.
 // He does what Pokey did, in the same place, one breath later. Only a hop and a punch land; walking he only follows. He never aims.
-//   five slabs are the floor. Where Pokey hops, the hand hops, and that slab goes: it falls straight down and lies there, 34 high, and Pokey can WALK over it
+//   five slabs are the floor. Where Pokey hops, the hand hops, and that slab goes: it falls straight down and lies there, 28 high to his feet, and Pokey can WALK over it
 //   three places to knock on, low on the back wall downstairs, under slabs 0, 2 and 4 (Easy: 0 and 4). Pokey knocks, steps away, and the hand finishes it, if it can get in:
 //   THROUGH A HOLE IT REACHES THAT COLUMN AND ONE TO EACH SIDE (where it is light). In the dark it only knocks on the slab from above, politely: tock
 //   THE FIRST HOP IS FREE AND CAN'T BE MISSED (the lead): he comes in from the left, and a stump, 40 high and steep, lies in his way on the sill
 //   a slab lying on a place covers it: the first knock breaks the slab to pieces, the next one the place
-const G = { breath: 2, breathEasy: 2.5, n: 5, x0: 30, w: 76, deep: 274, thick: 34, lo: 26, hi: 414, loUp: 44, start: -38, stump: [-10, 38, 40], run: 285, hop: 640, up: 1900, dn: 2500, places: [0, 2, 4], placesEasy: [0, 4], reach: 34, near: 46, fall: .42, lies: 34, hearts: 5, safe: 1.4, tum: .7 };
+const G = { breath: 2, breathEasy: 2.5, n: 5, x0: 30, w: 76, deep: 274, thick: 34, lo: 26, hi: 414, loUp: 44, start: -38, stump: [-10, 38, 40], run: 285, hop: 640, up: 1900, dn: 2500, places: [0, 2, 4], placesEasy: [0, 4], reach: 34, near: 46, fall: .42, lies: 28, hearts: 5, safe: 1.4, tum: .7 };
 const slabAt = (x) => Math.max(0, Math.min(G.n - 1, Math.floor((x - G.x0) / G.w))), mid = (i) => G.x0 + (i + .5) * G.w;
 function round2(easy = false) { return { easy, t: 0, x: G.start, in: false, y: 0, vy: 0, air: false, hopped: false, f: 1, go: 0, punch: 0, tum: 0, kick: 0, safe: 0, hearts: G.hearts, lost: 0, again: 0, rolls: 0, whole: Array(G.n).fill(true), lying: Array(G.n).fill(false), fall: [], todo: [], log: [{ t: 0, x: G.start, y: 0 }], broken: Array(G.n).fill(false), won: 0, tocks: 0, hole: false, ev: [] }; }
 const breathOf = (s) => (s.easy ? G.breathEasy : G.breath), placesOf = (s) => (s.easy ? G.placesEasy : G.places), down = (s) => s.y < -60;
