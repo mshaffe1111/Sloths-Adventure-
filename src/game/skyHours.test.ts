@@ -1,7 +1,13 @@
+import './headlessDom.ts';
 /** THE HOUR A STAGE STANDS IN (skyHours.ts, ENG-W6A): every hour is whole; clear water and gray are never taken for each other; the world's sets each have one. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { setSkyHour, SKY_HOURS, skyHour, skyHourKey, type Rgba } from './skyHours.ts';
+import { RealPlay, withFixtureConfig } from './realPlay.ts';
+import { DIRECT_LEVELS } from './direct/registry.ts';
+import { threadFixtureLevel } from './threadFixtureStage.ts';
+import { V_TOY, vToyLayout } from './direct/theVHarness.ts';
+import { MUD_TOY, mudToyLayout } from './direct/swimHarness.ts';
 import { FAR_BY_STAGE, stageBackdropStem } from './stageBackdrops.ts';
 
 const rgb = (h: string): number[] => [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16));
@@ -40,4 +46,19 @@ test('the hour goes with the sky: each of the world of nine hours has one, a sta
   setSkyHour(stageBackdropStem('1-1'));
   assert.ok(skyHour() === null && skyHourKey() === '');
   setSkyHour(null);
+});
+
+test('a level with gray water, clear water, mud, roots and marked roots starts and runs with no screen in every hour (DIRECT-65: no bot could play 6-5)', () => {
+  for (const stem of Object.keys(SKY_HOURS)) for (const [id, lay] of [[V_TOY, vToyLayout], [MUD_TOY, mudToyLayout]] as const) {
+    const n = Number(id.split('-')[1]);
+    FAR_BY_STAGE[6][n] = stem;
+    DIRECT_LEVELS[id] = { id, layouts: [{ normal: lay('normal'), easy: lay('easy') }] };
+    try {
+      withFixtureConfig(threadFixtureLevel(id), () => {
+        const r = new RealPlay(id, 1);
+        assert.equal(skyHourKey(), stem, 'it stands in its hour');
+        for (let i = 0; i < 5; i++) r.frame({ right: true });
+      });
+    } finally { delete DIRECT_LEVELS[id]; delete FAR_BY_STAGE[6][n]; }
+  }
 });
