@@ -11,8 +11,8 @@
  * A floor shut when the stage starts (a singing leaf, a moon's step, a drawer) is judged as it opens, he waiting by it, then walking to it; one that opens for
  * neither (WAIT s, WALK s) is NOT judged, and counted as shut. NOT judged either: how WELL a floor stands off its background.
  *   node tools/perf/floorsee.mjs 5-3,5-4 [--setting normal,easy] [--shape upright,sideways] [--x 2300,2600] [--shots 1] [--out dir] [--jobs 4] [--port 5711] [--plant 14200,wall|none|mist[,y]] (a planted fault at x, on the floor at y: must be RED)
- * --false asks the OTHER question (the lead, 12-23: 5-5's crux): in every gap that kills, does something that is no foothold look like one? A bank painted behind, at the
- * height he goes at: one material under one long edge. RED: on 0.6 of the gap, 180 px of it unbroken, a change of 75; LOOK: 0.5, 150, 60. About 1 min a stage and shape.
+ * --false asks the OTHER question (the lead, 12-23: 5-5's crux): in every gap that kills, does something that is no foothold look like one? A bank painted behind, near the
+ * height he goes at: one long edge with moss, earth or wood under it. The whole crossing is read, however many planks he goes by. About 1 min a stage and shape.
  *   node tools/perf/floorsee.mjs 5-5 --false [the same options]
  * Exit 1 on a RED or a run that failed. About 1 to 3.5 minutes a stage and shape, four at a time. The same build reads the
  * same twice: everything is judged at one second of the stage's own time (START), the camera at rest, the pictures of the place all in.
@@ -52,22 +52,30 @@ async function settled(page, s) {
   }
   return same;
 }
-/** --false: in every gap that kills, a long flat edge that is no foothold (floorsee.page.js gaps, edge). Its bars were set by eye on 5-5 at 77b63e138, 17 gaps
- *  seen sideways: those whose bank read as ground were RED, the mist's edges and the flowers were not */
+/** --false: in every crossing that kills, a long flat edge that is no foothold (floorsee.page.js gaps, edge). RED: on 0.45 of the crossing and FLAT px of it unbroken, or
+ *  on three quarters of a short one. The bars were set by eye on 12-23, on 5-5 1a3873977a, 5-6 2c7cd7ddec, 5-8 6bd22bcf2d and 5-9 c8b769f100: RED on all a stranger or the
+ *  lead fell for (5-5's crux x 18,373 and 9,480 between the great roots; 5-6 x 11,290 to 11,570 and 17,290 to 17,750; 5-9 x 2,302; the far painting's meadow on 5-5 at
+ *  394ca35032, x 6,560 and 8,400), and never on the night's mist in 5-8, where nothing ran 150 px */
+const FLAT = 180, ground = (l) => (l.force < 50 ? 0 : (l.part >= 0.45 && l.run >= FLAT) || (l.part >= 0.75 && l.run >= 150) ? 2 : l.part >= 0.45 && l.run >= 120 ? 1 : 0);
 async function falseOnes(page, stage, shape, setting) {
   const rows = [];
   for (const q of await page.evaluate(() => window.__floorsee.gaps())) {
     if (only && !only.split(',').some((x) => q.x0 <= Number(x) && q.x1 >= Number(x))) continue;
     await settled(page, { x0: q.x0 - 20, x1: q.x0 - 8, y: q.ya });
     const r = await page.evaluate((z) => window.__floorsee.lookFalse(z), q);
-    const worst = r.looks.filter((l) => l.false).map((l) => ({ ...l.false, at: l.at, share: l.real ? l.false.force / l.real : 0, real: l.real })).sort((p, z) => z.run * Math.min(1, z.share) - p.run * Math.min(1, p.share))[0];
-    const v = !worst ? 'ok' : worst.part >= 0.6 && worst.run >= 180 && worst.force >= 75 ? 'RED' : worst.part >= 0.5 && worst.run >= 150 && worst.force >= 60 ? 'LOOK' : 'ok';
+    let worst = r.looks.filter((l) => l.false).map((l) => ({ ...l.false, at: l.at, share: l.real ? l.false.force / l.real : 0, real: l.real })).sort((p, z) => ground(z) - ground(p) || z.run - p.run)[0];
+    // (a hop too short for a floor to show in it, and no part of a longer crossing: nothing to mistake, and not counted)
+    if (!worst) continue;
+    // (one a leap over his feet may be a ledge he tries for or a far tree's crown: LOOK, never RED)
+    const high = r.looks.filter((l) => l.high && ground(l.high) === 2).map((l) => ({ ...l.high, at: l.at, real: l.real })).sort((p, z) => z.run - p.run)[0];
+    if (ground(worst) < 2 && high) worst = { ...high, over: true };
+    const v = ['ok', 'LOOK', 'RED'][worst.over ? 1 : ground(worst)];
     if (v === 'RED') reds++;
     rows.push({ stage, shape, setting, ...r, worst, verdict: v });
-    if (v !== 'ok') console.log(v, stage, shape, setting, `gap ${Math.round(q.x0)} to ${Math.round(q.x1)}, floors at ${Math.round(q.ya)} and ${Math.round(q.yb)}:`, `false ground at ${worst.y} on ${worst.part.toFixed(2)} of it, ${worst.run} px unbroken, force ${worst.force.toFixed(0)} (a floor here ${worst.real.toFixed(0)}), seen ${['from its near end', 'over its middle', 'from its far end'][worst.at]}`);
-    if (arg('--shots', '') && worst) { const z = await page.evaluate(([v, at]) => window.__floorsee.stillFalse(v, at), [q, worst.at]); fs.writeFileSync(path.join(out, `false-${stage}-${shape}-${setting}-${Math.round(q.x0)}.jpg`), Buffer.from(z.u.split(',')[1], 'base64')); }
+    if (v !== 'ok') console.log(v, stage, shape, setting, `gap ${Math.round(q.x0)} to ${Math.round(q.x1)}, floors at ${Math.round(q.ya)} and ${Math.round(q.yb)}:`, `${worst.over ? 'a ledge painted over his feet' : 'false ground'} at ${worst.y} on ${worst.part.toFixed(2)} of it, ${worst.run} px unbroken, force ${worst.force.toFixed(0)} (a floor here ${worst.real.toFixed(0)}), seen ${['from its near end', 'over its middle', 'from its far end'][worst.at]}`);
+    if (arg('--shots', '') ) { const z = await page.evaluate(([v, at]) => window.__floorsee.stillFalse(v, at), [q, worst.at]); fs.writeFileSync(path.join(out, `false-${stage}-${shape}-${setting}-${Math.round(q.x0)}.jpg`), Buffer.from(z.u.split(',')[1], 'base64')); }
   }
-  console.log(stage, shape, setting, `${rows.length} gaps that kill, ${rows.filter((r) => !r.worst).length} too small to look at`);
+  console.log(stage, shape, setting, `${rows.length} gaps that kill, ${rows.filter((r) => r.verdict === 'RED').length} RED`);
   fs.writeFileSync(path.join(out, `false-${stage}-${shape}-${setting}.json`), rows.map((r) => JSON.stringify(r)).join('\n') + '\n');
 }
 const verdict = (r) => { const v = r.listed ? r.with : r.seen + r.loose; return v < (r.listed ? 0.05 : 0.1) ? 'RED' : v < 0.6 ? 'LOOK' : 'ok'; };
@@ -93,6 +101,7 @@ async function one(stage, shape, setting) {
   for (let i = 0; i < 400 && (await now()) < START - 1e-6; i++) await page.clock.runFor(16);
   const at = await now();
   if (Math.abs(at - START) > 0.02) console.log('LATE', stage, shape, setting, `judged at ${at.toFixed(2)} s of the stage, not ${START}`);
+  await page.evaluate(async () => { window.__restFrame = (await import('/src/game/cameraFollow.ts')).restFrame; });
   await page.addScriptTag({ path: path.join(here, 'floorsee.page.js') });
   if (process.argv.includes('--false')) { await falseOnes(page, stage, shape, setting); await ctx.close(); return; }
   let list = await page.evaluate(() => window.__floorsee.list());
