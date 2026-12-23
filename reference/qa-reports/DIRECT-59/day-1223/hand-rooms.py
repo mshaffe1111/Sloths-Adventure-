@@ -1,32 +1,29 @@
-import subprocess,re,sys,json
+# 5-9 room by room by the shared hand (tools/difficulty/hand.ts), every place read from the level: python3 hand-rooms.py [rooms]   (from the repo's root)
+import subprocess, re, sys, os, json
 from concurrent.futures import ThreadPoolExecutor
-def L(*p): return ':'.join(f'{x},{y}' for x,y in p)
-def rooms(s):
-  e=s=='easy'; D=dict(r3=4186,r4=3756,r7=2855,r10=2569,r8=2123,r12=1897,r13=1545) if e else dict(r3=4136,r4=3706,r7=2805,r10=2519,r8=2007,r12=1781,r13=1429)
-  o={}
-  def R(k,x0,*pts): o[k]=L(*[(x0+a,D[k.split()[0]]-u) for a,u in pts])
-  R('r3',2200,(60,0),(138,50),(226,100),(314,150),(400,200))
-  R('r4',2200,(400,0),(194,60),(35,226))
-  R('r7',2200,*([(80,0),(160,56),(262,126),(400,226)] if e else [(80,0),(246,60),(400,226)]))
-  R('r10',3730,(230,0),(324 if e else 326,96 if e else 70),(420,236))
-  R('r8',5090,*([(60,0),(148,56),(238,142),(400,226)] if e else [(60,0),(184,36),(290,70),(400,226)]))
-  R('r12',5700,(405,36),(314,86),(226,136),(138,186),(45,232),*([(229,286)] if e else [(236,292)]),(400,352))
-  R('r13 tune',6310,(45,0),(138,50),(226,100),(314,150),(405,200))
-  R('r13 leap',6310,*([(400,200),(224,232),(35,280)] if e else [(400,200),(124,195),(30,361)]))
-  return o
-
+src = "import '../../src/game/headlessDom.ts';import {build59} from '../../src/game/direct/level59.ts';for(const s of ['normal','easy'] as const)for(const r of build59(s).layout.beats.flatMap(q=>q.rooms??[]))console.log(s,r.id,r.x0,r.door.floor)"
+open('tools/engine/zzd.ts', 'w').write(src)
+try: o = subprocess.run(['npx', 'tsx', 'tools/engine/zzd.ts'], capture_output=True, text=True).stdout
+finally: os.remove('tools/engine/zzd.ts')
+D = {(a, b): (float(x), float(y)) for a, b, x, y in (l.split() for l in o.strip().split('\n'))}
+P = {
+ '3 tune': ('tune', [(60,0),(138,50),(226,100),(314,150),(400,200)], None),
+ '4': ('answer', [(400,0),(194,60),(35,226)], None),
+ '7': ('view1', [(80,0),(246,60),(400,226)], [(80,0),(160,56),(262,126),(400,226)]),
+ '8': ('view2', [(60,0),(184,36),(290,70),(400,226)], [(60,0),(148,56),(238,142),(400,226)]),
+ '10': ('round', [(230,0),(326,70),(420,236)], [(230,0),(324,96),(420,236)]),
+ '12': ('last', [(405,36),(314,86),(226,136),(138,186),(45,232),(236,292),(400,352)], [(405,36),(314,86),(226,136),(138,186),(45,232),(229,286),(400,352)]),
+ '13 tune': ('answered', [(45,0),(138,50),(226,100),(314,150),(405,200)], None),
+ '13 leap': ('answered', [(400,200),(136,208),(30,361)], [(400,200),(224,232),(35,280)]),
+ '14': ('breath', [(70,0),(226,42),(404,161),(116,248),(370,361)], [(70,0),(200,30),(404,110),(276,145),(116,242),(384,361)]),
+}
 def run(a):
-  s,k,l=a
-  out=subprocess.run(['npx','tsx','tools/difficulty/hand.ts','5-9','--n','300','--setting',s,'--leaps',l],capture_output=True,text=True).stdout
-  r={}
-  for w in ('sure','ordinary','child'):
-    m=re.search(rf'^\s*{w}\s+about\s+(\d+) in 100 miss \((\d+)',out,re.M); r[w]=int(m[2])/300 if m else None
-  return s,k,r,(out[-300:] if None in r.values() else '')
-J=[(s,k,l) for s in ('normal','easy') for k,l in rooms(s).items()]
-tot={}
+  s, k = a; id, n, e = P[k]; x0, y0 = D[(s, id)]; pts = (e or n) if s == 'easy' else n
+  l = ':'.join(f'{x0+x:g},{y0-u:g}' for x, u in pts)
+  t = subprocess.run(['npx', 'tsx', 'tools/difficulty/hand.ts', '5-9', '--n', '300', '--setting', s, '--leaps', l], capture_output=True, text=True).stdout
+  v = [re.search(rf'^\s*{w}\s+about\s+(\d+) in 100 miss', t, re.M) for w in ('sure', 'ordinary', 'child')]
+  return f"{s:7}{k:9}" + ' / '.join(m[1] if m else '?' for m in v)
+ks = sys.argv[1].split(',') if len(sys.argv) > 1 else list(P)
 with ThreadPoolExecutor(4) as ex:
-  for s,k,r,err in ex.map(run,J):
-    print(s,k,{w:(None if v is None else f'{round(100*v)}% -> {v/(1-v):.2f}') for w,v in r.items()},err)
-    for w,v in r.items():
-      if v is not None: tot[(s,w)]=tot.get((s,w),0)+v/(1-v)
-print({f'{a} {b}':round(v,2) for (a,b),v in tot.items()})
+  print('misses in 100, sure / ordinary / child')
+  for r in ex.map(run, [(s, k) for s in ('normal', 'easy') for k in ks]): print(r, flush=True)

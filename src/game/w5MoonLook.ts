@@ -16,7 +16,7 @@ import { fillTile, groundSheetImage, SOIL_TILE, warmGround } from './groundPaint
 import { drawHungSilk } from './hungSilk.ts';
 import { barkAt } from './w5LightLook.ts';
 import type { LightStop } from './w5LightRow.ts';
-import { type Breath, FOLLOW5, followDir, MAY_GO, MOON5, MOON5_STEP, type Moon, type MoonStep, type W5Moon } from './w5Moon.ts';
+import { type Breath, FOLLOW5, followDir, MAY_GO, MOON5_STEP, turnOf, type Moon, type MoonStep, type W5Moon } from './w5Moon.ts';
 import { drawPetal } from './petalSprites.ts';
 
 const LOTUS_URL = new URL('../assets/w2-1115/w2-crown-open.webp', import.meta.url).href;
@@ -498,8 +498,8 @@ export function drawMoonBack(ctx: Ctx, run: W5Moon, t: number, view: View, light
         if (big !== 1) ctx.scale(big, big);
         // (the bud swells, then the bloom springs open out of it: never the two over each other for long, which reads as a ghost)
         // (in the shade the bud breathes: a faint slow pulse, then two quicker ones just before it opens, so the wait has something to watch)
-        const left = b.phase === 'shade' ? (1 - b.u) * MOON5[run.setting].shade : 0, soon = b.phase === 'shade' ? Math.max(0, 1 - left / 1.1) : 0;
-        const pulse = b.phase === 'shade' ? 0.25 * (0.5 + 0.5 * Math.sin(b.u * MOON5[run.setting].shade * 2.4 - 1.5)) * (1 - soon) + soon * (0.5 - 0.5 * Math.cos(soon * Math.PI * 4)) : 0;
+        const left = b.phase === 'shade' ? (1 - b.u) * turnOf(m.turn ?? run.setting).shade : 0, soon = b.phase === 'shade' ? Math.max(0, 1 - left / 1.1) : 0;
+        const pulse = b.phase === 'shade' ? 0.25 * (0.5 + 0.5 * Math.sin(b.u * turnOf(m.turn ?? run.setting).shade * 2.4 - 1.5)) * (1 - soon) + soon * (0.5 - 0.5 * Math.cos(soon * Math.PI * 4)) : 0;
         if (pulse > 0.02) put(ctx, 'light', 0, -128, 0.75 * pulse, 0.55 + 0.25 * pulse, 0.7 + 0.25 * pulse);
         if (lit < 0.42) put(ctx, 'bud', 0, 0, Math.min(1, (0.42 - lit) * 9), 1 + 0.16 * lit + 0.045 * pulse, 1 + 0.05 * lit + 0.02 * pulse);
         // (a larger one from the great flower's bake, twice the pixels)
@@ -510,7 +510,7 @@ export function drawMoonBack(ctx: Ctx, run: W5Moon, t: number, view: View, light
     }
     // (the light is seen to TRAVEL, the lead 12-22: as the flower opens its glow runs out along the steps, the nearest first, a third of a
     //  second from one to the next, and back the same way as it closes. Light only: every petal is where the breath has it)
-    const order = m.dark ? [] : stepOrder(m), T = MOON5[run.setting], lap = Math.min(GLOW_STEP, (T.over * 0.75) / Math.max(1, m.steps.length - 1));
+    const order = m.dark ? [] : stepOrder(m), T = turnOf(m.turn ?? run.setting), lap = Math.min(GLOW_STEP, (T.over * 0.75) / Math.max(1, m.steps.length - 1));
     m.steps.forEach((q, k) => {
       if (!vis(q.x, 140)) return;
       const kx = q.w / 96;

@@ -56,8 +56,6 @@ const AIR: Partial<Record<LightMood, { mist: readonly number[]; deep: readonly n
   // (the tea hour's: its own purple evening's)
   hall: { mist: [140, 98, 160], deep: [36, 20, 54] }, clearing: { mist: [140, 98, 160], deep: [36, 20, 54] }, late: { mist: [104, 66, 132], deep: [26, 12, 42] },
 };
-/** the mist's colour in the light shown, on such a level, as 'r, g, b' (the haze behind its trees: scenery.ts setBankCuts) */
-export const airTone = (light: { a: LightMood; b: LightMood; k: number }): string => mixed('mist', light.a, light.b, Math.round(light.k * STEPS), true).map(Math.round).join(', ');
 /** how dark the bottom of it is, a share of the mood's own dark */
 const ABYSS = 0.5;
 /** the great trees' roots, gone down past the lips: behind everything, slower than the ground as he walks (`par` of his way), seen in the mist and
@@ -290,6 +288,44 @@ function pic(a: LightMood, b: LightMood, k: number, of: 'mist' | 'low' | 'roots'
   const cv = tint(of === 'roots' ? rootShape() : mistShape(of === 'low'), mixed('mist', a, b, n, air), mixed('deep', a, b, n, air));
   if (cv) { pics.set(key, cv); if (air) AIRY.add(cv); }
   return cv;
+}
+
+/** THE HAZE behind and before the great trees of such a level (scenery.ts setBankCuts lays it, twice): banks of the hour's mist, uneven along their tops, going down into
+ *  its violet. In one flat colour it read as a floor or water (the lead and READ-1, 12-23, 5-5 x 5150 to 6800). `full`: the share of the picture's height from which
+ *  it hides all behind it; `deep`: how far into the mood's dark its foot has gone */
+export const HAZE_BANK = { w: 128, h: 80, full: 0.26, deep: 0.62 } as const;
+export interface HazeBank { cv: HTMLCanvasElement; /** its last row's one colour, on down from there */ foot: string }
+let hazeShape: Shape | null = null;
+export function bankShape(): Shape {
+  if (hazeShape) return hazeShape;
+  const { w, h, full, deep } = HAZE_BANK, q = (hazeShape = shapeOf(w, h)), soft = (u: number) => { const c = Math.min(1, Math.max(0, u)); return c * c * (3 - 2 * c); };
+  for (let x = 0; x < w; x++) {
+    const t = (x / w) * Math.PI * 2;
+    // (whole waves only, so it meets itself: broad banks, small ones on them)
+    const edge = 0.5 + 0.27 * Math.sin(t * 2 + 0.7) + 0.15 * Math.sin(t * 5 + 2.1) + 0.08 * Math.sin(t * 9 + 0.3);
+    for (let y = 0; y < h; y++) {
+      const v = y / (h - 1), i = y * w + x;
+      const lie = 0.48 * Math.sin(t * 2 + v * 9 + 0.4) + 0.32 * Math.sin(t * 5 - v * 14 + 1.9) + 0.2 * Math.sin(t * 7 + v * 23 + 3.1);
+      // (pale along its top, darker the deeper, a pale breath of it hanging here and there; at its foot one colour)
+      const s = Math.min(1, Math.max(0, deep * soft((v - 0.08) / 0.92) + lie * 0.22 * soft(v / 0.3) * soft((1 - v) / 0.35)));
+      q.m[i] = 1 - s;
+      q.d[i] = s;
+      q.a[i] = 255 * soft((v - edge * full * 0.5) / (full * 0.5));
+    }
+  }
+  return q;
+}
+const banks = new Map<string, HazeBank>();
+/** its picture in the light shown (the last few kept: a light on its way passes through STEPS of them) */
+export function hazeBank(light: { a: LightMood; b: LightMood; k: number }): HazeBank | null {
+  const n = Math.round(light.k * STEPS), key = n === 0 ? light.a : n === STEPS ? light.b : `${light.a}>${light.b}:${n}`, hit = banks.get(key);
+  if (hit?.cv.width) return hit;
+  const m = mixed('mist', light.a, light.b, n, true), d = mixed('deep', light.a, light.b, n, true), cv = tint(bankShape(), m, d);
+  if (!cv) return null;
+  const made = { cv, foot: `rgb(${m.map((v, i) => Math.round(v + (d[i] - v) * HAZE_BANK.deep)).join(', ')})` };
+  banks.set(key, made);
+  while (banks.size > 4) { const [old, b] = banks.entries().next().value!; b.cv.width = b.cv.height = 0; banks.delete(old); }
+  return made;
 }
 
 let known: { of: readonly Platform[]; n: number; foot: number; gaps: Drop[] } | null = null;

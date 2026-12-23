@@ -16,7 +16,7 @@ import { withFixtureConfig } from './realPlay.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 
 const STOPS: ReadonlyArray<readonly [keyof typeof REACH_W5, string, string]> = [
-  ['pot', '5-5', 'the shrine'], ['tug', '5-6', 'the shrine'], ['rail', '5-6', 'the shrine'], ['creep', '5-6', 'a find'], ['note', '5-7', 'a find'],
+  ['pot', '5-5', 'the shrine'], ['tug', '5-6', 'the shrine'], ['rail', '5-6', 'the shrine'], ['creep', '5-6', 'a find'],
   ['moon', '5-8', 'the shrine'], ['rooms', '5-9', 'the shrine'],
 ];
 for (const [piece, id, what] of STOPS) test(`planted: '${piece}' off, and ${id} is RED: ${what} is never got to`, (t) => {
@@ -37,20 +37,28 @@ for (const [piece, id, what] of STOPS) test(`planted: '${piece}' off, and ${id} 
   }
 });
 
+/** `fn` with a small level of the test's own laid in the toy's place: no change to a real level can take the example away */
+function onToy<T>(layout: DirectLayout, fn: (id: string) => T): T {
+  const id = SOFT_TOY, was = DIRECT_LEVELS[id];
+  DIRECT_LEVELS[id] = { id, layouts: [{ normal: layout, easy: layout }] };
+  try { return withFixtureConfig(threadFixtureLevel(id), () => fn(id)); } finally {
+    if (was) DIRECT_LEVELS[id] = was;
+    else delete DIRECT_LEVELS[id];
+  }
+}
+
 test("planted: 'whole' off, and a crumbling step an earlier try broke is never stood on; on, it is (a toy of its own: no level of today has the fault, ENG-W5JOIN 12-23)", () => {
   setDifficulty('normal');
-  const ID = SOFT_TOY, was = DIRECT_LEVELS[ID];
   // (bark, a crumbling step up beside a boulder-high ledge, and home: the step is the only way up)
   const y = 900, layout: DirectLayout = {
     width: 2400, height: 1300, spawn: { x: 160, floor: y }, exit: { x: 2200, floor: y - 220 },
     beats: [{ name: 'toy', x0: 0, x1: 2400, floors: [{ x0: 0, x1: 900, y, style: 'moss_stone' }, { x0: 960, x1: 1040, y: y - 100, style: 'moss_stone', thin: 30, crumble: true }, { x0: 1110, x1: 2400, y: y - 220, style: 'moss_stone' }] }],
   };
-  DIRECT_LEVELS[ID] = { id: ID, layouts: [{ normal: layout, easy: layout }] };
   /** the search, the step left as an earlier try leaves it: broken, and he has not stood on it yet */
   const play = (whole: boolean): { step: boolean; home: boolean } => {
     REACH_W5.whole = whole;
-    return withFixtureConfig(threadFixtureLevel(ID), () => {
-      const rr = new RealReach(ID, 1, { traps: false }), step = rr.sim.platforms.find((q) => q.type === 'fragile')!;
+    return onToy(layout, (id) => {
+      const rr = new RealReach(id, 1, { traps: false }), step = rr.sim.platforms.find((q) => q.type === 'fragile')!;
       step.broken = true;
       const r = rr.search();
       return { step: r.platforms.has(step.id), home: r.exitReached };
@@ -59,9 +67,21 @@ test("planted: 'whole' off, and a crumbling step an earlier try broke is never s
   try {
     assert.deepEqual(play(true), { step: true, home: true });
     assert.deepEqual(play(false), { step: false, home: false });
-  } finally {
-    REACH_W5.whole = true;
-    if (was) DIRECT_LEVELS[ID] = was;
-    else delete DIRECT_LEVELS[ID];
-  }
+  } finally { REACH_W5.whole = true; }
+});
+
+test("planted: 'note' off, and the note on an empty chair he can walk by is never got to; on, he stands still there and it is (a toy of its own: 5-7's chair sits him down by itself, 12-23)", () => {
+  setDifficulty('normal');
+  const y = 900, layout: DirectLayout = {
+    width: 2400, height: 1300, spawn: { x: 160, floor: y }, exit: { x: 2200, floor: y },
+    beats: [{ name: 'toy', x0: 0, x1: 2400, floors: [{ x0: 0, x1: 2400, y, style: 'moss_stone' }], sleepers: [{ x: 1200, floor: y, face: 'left', note: 'w5_note' }] }],
+  };
+  const missed = (note: boolean): { missed: string[]; home: boolean } => {
+    REACH_W5.note = note;
+    return onToy(layout, (id) => { const r = new RealReach(id, 1, { traps: false }).search(); return { missed: r.missed.map((c) => c.type), home: r.exitReached }; });
+  };
+  try {
+    assert.deepEqual(missed(true), { missed: [], home: true });
+    assert.deepEqual(missed(false), { missed: ['find'], home: true });
+  } finally { REACH_W5.note = true; }
 });

@@ -27,7 +27,7 @@ export interface RudeBeat {
   /** A WARM POT with a tag the game writes */
   tagPots?: Array<{ x: number; floor: number; tag: string }>;
   /** A SOLDIER ASLEEP in a soft chair; `note`: the EMPTY chair, holding that note (finds.ts id) under a pink bell */
-  sleepers?: Array<{ x: number; floor: number; face?: 'left' | 'right'; chair?: 'pink' | 'lilac'; note?: string }>;
+  sleepers?: Array<{ x: number; floor: number; face?: 'left' | 'right'; chair?: 'pink' | 'lilac'; note?: string; /** with a note: he sits down in it as he comes to it (NoteChair.stop) */ stop?: true }>;
 }
 
 interface LayCtx {
@@ -73,7 +73,7 @@ export function layRude(beats: ReadonlyArray<RudeBeat & { name: string }>, ctx: 
       if (r.note === undefined) sleepers.push(s);
       else {
         if (FIND_BY_ID[r.note]?.kind !== 'note') throw new Error(`beat '${b.name}': the empty chair at ${r.x}: '${r.note}' is no note (finds.ts)`);
-        noteChairs.push({ ...s, note: ctx.pick({ type: 'find', findId: r.note, hidden: false, x: r.x, y: r.floor - 26 } as Omit<Collectible, 'id' | 'collected' | 'bobPhase'>) });
+        noteChairs.push({ ...s, ...(r.stop ? { stop: true as const } : {}), note: ctx.pick({ type: 'find', findId: r.note, hidden: false, x: r.x, y: r.floor - 26 } as Omit<Collectible, 'id' | 'collected' | 'bobPhase'>) });
       }
     }
   }

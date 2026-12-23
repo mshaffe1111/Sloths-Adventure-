@@ -7,7 +7,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { DIRECT_LEVELS } from './direct/registry.ts';
-import { drawHigh, HIGH, highOf, highReady, rowAt, type Climb } from './highBackdrop.ts';
+import { drawHigh, HIGH, highOf, highReady, highTop, rowAt, type Climb } from './highBackdrop.ts';
 import { stripTop } from './scenery.ts';
 
 const C: Climb = { floor: 5900, rise: 5290, from: 340, over: 420 };
@@ -94,5 +94,16 @@ test('a level may keep its great trees to the very top (the crown row\'s `trees`
       assert.equal(q.trees, true);
       if (q.k === 1) assert.ok(mid.top + mid.dh >= row.top + 108 * HIGH.back.size * ps, `${vw}x${vh}, ${up} up: the trees end at ${(mid.top + mid.dh).toFixed(0)}, over the tops at ${row.top.toFixed(0)}`);
     }
+  }
+});
+
+test('over a drop up there a bank of haze stands among the tops (scenery.ts `topped`): from under their crowns, before the near row begins', () => {
+  // (5-5's dusk end sideways, x 21090 to 22200: they lay bare as one level band under his boughs: DIRECT-55 and the lead, 12-23)
+  const src = fs.readFileSync(new URL('./scenery.ts', import.meta.url), 'utf8'), tops = Number(/tops: (0\.\d+) \}/.exec(src)![1]);
+  assert.equal(src.match(/topsStop\(\)\); topped\(\); \}/g)?.length, 2, 'after the tops are drawn, by x and by height');
+  for (const { vw, vh, ps } of VIEWS) for (let up = 800; up <= C.rise; up += 100) {
+    const q = highOf(C, cam(up, vh), vw, vh, ps)!, back = rowAt('back', q, vh, ps, 402).top;
+    assert.equal(highTop(q, vh), back);
+    assert.ok(highTop(q, vh) + tops * vh > back && highTop(q, vh) + tops * vh <= rowAt('front', q, vh, ps, 455).top + 0.01 * vh, `${vw}x${vh}, ${up} up`);
   }
 });
