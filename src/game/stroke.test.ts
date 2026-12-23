@@ -37,6 +37,29 @@ test('a good row is laid, and each bad one is refused in words', () => {
   assert.equal(threadFixtureConfig('stroke'), null, 'the shipped game has no toy');
 });
 
+test('the bed of the water it stands in is never drawn as ground: a floor at or under the picture\'s foot', () => {
+  const st = layDirect(threadFixtureLevel(STROKE_TOY), strokeToyLayout('normal'), 'normal'), foot = st.stroke!.foot, bed = st.platforms.filter((p) => p.y >= foot);
+  assert.ok(bed.length >= 1);
+  for (const p of st.platforms) assert.equal(p.art === 'hidden', p.y >= foot, `${p.x},${p.y}`);
+});
+
+test('its pictures are made however late their sheets come: none at the start, all of them the frame after they are in', () => {
+  const g = globalThis as Record<string, unknown>, was = g.Image, wasDoc = g.document, asked: Array<{ onload?: () => void }> = [];
+  const ctx: unknown = new Proxy(function () {}, { get: (_t, k) => (k === 'getImageData' ? () => ({ data: new Uint8ClampedArray(4) }) : ctx), apply: () => ctx, set: () => true });
+  g.Image = class { onload?: () => void; constructor() { asked.push(this); } };
+  g.document = { ...(wasDoc as object), createElement: () => ({ getContext: () => ctx, style: {}, width: 0, height: 0 }) };
+  try {
+    const R = strokeRoad('normal'), p = new StrokePiece({ ...ROW, roots: R.roots, climbs: R.climbs }, WORLD), all = p as unknown as { baked: boolean };
+    const host = { view: { x: 0, y: 3500, w: 800, h: 500, zoom: 1 }, t: 0, player: hero(200, 3980) } as unknown as PieceHost;
+    p.draw(ctx as CanvasRenderingContext2D, 'far', host);
+    assert.ok(asked.length >= 2, 'its sheets are asked for as the stage is built');
+    assert.equal(all.baked, false);
+    for (const im of asked) im.onload?.();
+    p.draw(ctx as CanvasRenderingContext2D, 'far', host);
+    assert.equal(all.baked, true);
+  } finally { g.Image = was; g.document = wasDoc; }
+});
+
 test('the toy: every ink root is a floor and every ink climb a climb, on both settings; Easy hops are never wider', () => {
   for (const s of ['normal', 'easy'] as const) {
     const st = layDirect(threadFixtureLevel(STROKE_TOY), strokeToyLayout(s), s), R = strokeRoad(s);
