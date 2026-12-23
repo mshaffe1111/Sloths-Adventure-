@@ -10,10 +10,10 @@
   const orig = {};
   // (HE is not the floor: not drawn while `hidden`, and left standing where he stands. Lifted out of the picture instead, as he was till 12-23, the drop's mist
   //  lay by where he had gone, and hid a painted meadow that he sees in play: 5-5's baskets)
-  let hidden = false;
+  let hidden = false, unpainted = null; // (`unpainted`: --plant none, the painter whose strokes are left out)
   for (const k of ['drawImage', 'fill', 'stroke', 'fillRect']) {
     const real = P[k];
-    P[k] = orig[k] = function (...a) { return hidden && this.canvas === e().canvas && /\/src\/game\/heroSprite\.ts/.test(new Error().stack || '') ? undefined : real.apply(this, a); };
+    P[k] = orig[k] = function (...a) { if (unpainted?.test(new Error().stack || '')) return undefined; return hidden && this.canvas === e().canvas && /\/src\/game\/heroSprite\.ts/.test(new Error().stack || '') ? undefined : real.apply(this, a); };
   }
   let rec = null;
 
@@ -43,7 +43,7 @@
       const cut = () => {
         if (run.length * 8 >= 24) {
           const a = run[0] - 4, b = run[run.length - 1] + 4, n = Math.max(1, Math.round((b - a) / STRETCH));
-          for (let k = 0; k < n; k++) out.push({ i, id: p.id, x0: a + ((b - a) * k) / n, x1: a + ((b - a) * (k + 1)) / n, y: p.y, px: p.x, w: p.width, h: p.height, type: p.type, style: p.style, art: p.art, tag: p.tag, soft: !!p.soft, listed: own.has(p.id) && !byPiece(p), shut: !!p.broken, no: notAsked(p) });
+          for (let k = 0; k < n; k++) out.push({ i, id: p.id, x0: a + ((b - a) * k) / n, x1: a + ((b - a) * (k + 1)) / n, y: p.y, px: p.x, w: p.width, h: p.height, type: p.type, style: p.style, art: p.art, tag: p.tag, soft: !!p.soft, listed: own.has(p.id) && !byPiece(p), shut: !!p.broken, turns: !!(p.rises || p.moonflower), no: notAsked(p) });
         }
         run = [];
       };
@@ -187,6 +187,7 @@
    *  drawn, 'mist' the drop's mist lies over it. Laid into the game's own render, so every picture taken here has it */
   function plant(s, how) {
     const g = e(), was = g.render.bind(g);
+    if (how === 'none' && !s.listed) { unpainted = /\/src\/game\/(pieces\/plankPiece|limbArt|openWaterArt)\.ts/; return; }
     if (how === 'none') {
       g.render = () => without(s, was);
       return;
@@ -269,6 +270,8 @@
     return all.filter((q) => { const z = now.get(q.id); return z && !gone(z) && Math.abs((q.x0 + q.x1) / 2 + x1(q) - x) < 700 && Math.abs(q.y - s.y) < 500; }).map((q) => ({ ...q, shut: false, was: q.x0, x0: q.x0 + x1(q), x1: q.x1 + x1(q), px: now.get(q.id).x, y: now.get(q.id).y }));
   }
 
+  /** who paints what lies BEHIND: the far pictures, the haze and the mist, the great tree */
+  const FAR_ART = /^(scenery|highBackdrop|greatTreeArt|w5GapMist)\.ts/;
   /** `opened`: it has just opened, and is judged at the stage's own moment, not at the one all the others are */
   function look(s, opened = false) {
     const g = e(), p = g.player, at = g.gameTime, him = { x: p.x, y: p.y, vx: p.vx, vy: p.vy, grounded: p.grounded, climbing: p.climbing, hanging: p.hanging };
@@ -295,8 +298,9 @@
       let up = 0;
       for (let r = row(4); r >= 0 && own[r * b.w + x] === it; r--) up++;
       const rise = up / b.k; // how far the same drawing goes on up from just under the top
-      if (rise < 30) near++; else if (rise < UP - 2) loose++;
       const name = it < 0 ? 'nothing' : ops[it];
+      // (a far painting whose own edge lies just over his feet is no floor: 6-1's bridge taken out of the picture read `ok` by the shore behind it, 12-23)
+      if (it < 0 || FAR_ART.test(name)) { /* nothing of a floor's here */ } else if (rise < 30) near++; else if (rise < UP - 2) loose++;
       const u = under.get(name) ?? [0, 0];
       u[0]++; if (rise >= 30) u[1]++;
       under.set(name, u);
