@@ -2,7 +2,7 @@
 import './headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { drawFarLights, FAR_WATER, farLights } from './farWater.ts';
+import { drawFarLights, FAR_WATER, farGlints, farLights } from './farWater.ts';
 
 test('longer, wider apart and dimmer the nearer; none so long it is a line across the view, where a water\'s top is one', () => {
   const l = farLights(), far = l.filter((q) => q.y < FAR_WATER.h * 0.3), near = l.filter((q) => q.y > FAR_WATER.h * 0.6);
@@ -13,16 +13,17 @@ test('longer, wider apart and dimmer the nearer; none so long it is a line acros
   for (const q of l) assert.ok(q.y - q.thick > 0 && q.y + q.thick < FAR_WATER.h, `none cut at its picture's top or foot: ${q.y.toFixed(0)}`);
 });
 
-test('it covers the view from side to side, from the strip\'s foot to the view\'s, for a few stamps; none where that foot is out of the view', () => {
+test('each glint is stamped by itself wherever a copy of it is in the view, small and few; none where the strip\'s foot is out of it', () => {
   for (const [vw, vh] of [[390, 844], [844, 390], [1280, 720]]) for (const x0 of [0, -311.5, -4000]) {
-    const at: number[][] = [], ctx = { drawImage: (_: unknown, ...n: number[]) => at.push(n) } as unknown as CanvasRenderingContext2D;
-    drawFarLights(ctx, '#eefbe8', x0, vh - 200, vw, vh, 0.8);
-    assert.ok(at.length >= 1 && at.length <= 4, `${at.length} stamps`);
-    const x = at.map((n) => n[4]);
-    assert.ok(Math.min(...x) <= 0 && Math.max(...x) + FAR_WATER.w * 0.8 >= vw);
-    for (const n of at) assert.ok(Math.abs(n[5] + n[7] - vh) < 0.01 || n[7] === FAR_WATER.h * 0.8);
+    const at: number[][] = [], ctx = { drawImage: (_: unknown, ...n: number[]) => at.push(n) } as unknown as CanvasRenderingContext2D, s = 0.8, y = vh - 300;
+    drawFarLights(ctx, '#eefbe8', x0, y, vw, vh, s);
+    let want = 0;
+    for (const g of farGlints()) for (let n = -20; n < 20; n++) { const x = x0 + g.x * s + n * FAR_WATER.w * s; if (x + g.w * s > 0 && x < vw && y + g.y * s < vh) { want++; assert.ok(at.some((q) => Math.abs(q[4] - x) < 0.01 && Math.abs(q[5] - y - g.y * s) < 0.01), 'a glint missing'); } }
+    assert.equal(at.length, want);
+    assert.ok(at.length >= 3 && at.length <= (vw > 1000 ? 40 : 30), `${at.length} stamps at ${vw}`);
+    assert.ok(at.reduce((a, q) => a + q[6] * q[7], 0) < (2 / 3) * vw * Math.min(300, FAR_WATER.h * s), `${(at.reduce((a, q) => a + q[6] * q[7], 0) / (vw * vh)).toFixed(3)} of the view: over two thirds of what the one sheet covered`);
     at.length = 0;
-    drawFarLights(ctx, '#eefbe8', x0, vh + 3, vw, vh, 0.8);
+    drawFarLights(ctx, '#eefbe8', x0, vh + 3, vw, vh, s);
     assert.equal(at.length, 0);
   }
 });
