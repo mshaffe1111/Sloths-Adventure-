@@ -100,7 +100,7 @@ test('a level may keep its great trees to the very top (the crown row\'s `trees`
 test('over a drop up there a bank of haze stands among the tops (scenery.ts `topped`): from under their crowns, before the near row begins', () => {
   // (5-5's dusk end sideways, x 21090 to 22200: they lay bare as one level band under his boughs: DIRECT-55 and the lead, 12-23)
   const src = fs.readFileSync(new URL('./scenery.ts', import.meta.url), 'utf8'), tops = Number(/tops: (0\.\d+) \}/.exec(src)![1]);
-  assert.equal(src.match(/backdropStop\); topped\(\); \}/g)?.length, 2, 'after the tops are drawn, by x and by height');
+  assert.equal(src.match(/topsStop\(\)\); topped\(\); \}/g)?.length, 2, 'after the tops are drawn, by x and by height');
   for (const { vw, vh, ps } of VIEWS) for (let up = 800; up <= C.rise; up += 100) {
     const q = highOf(C, cam(up, vh), vw, vh, ps)!, back = rowAt('back', q, vh, ps, 402).top;
     assert.equal(highTop(q, vh), back);
