@@ -101,7 +101,7 @@ export class JackfruitPiece implements StagePiece {
   }
 
   draw(ctx: G, layer: PieceLayer, host: PieceHost): void {
-    const v = host.view, x0 = v.x - 90, x1 = v.x + v.w / v.zoom + 90, t = host.t;
+    const v = host.view, x0 = v.x - 90, x1 = v.x + v.w + 90, t = host.t;
     for (const j of this.now) {
       const r = j.row, s = t - j.at, f = JACK.fruit;
       if (Math.max(r.x, j.x) < x0 || Math.min(r.x, j.x) > x1) continue;

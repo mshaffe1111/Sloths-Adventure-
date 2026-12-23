@@ -36,7 +36,7 @@ export function millToyLayout(setting: Setting): DirectLayout {
   const posts = [3350, 3610, 3870], pw = easy ? 90 : 70;
   const stair = (x: number, k: number, d: number): Floor => ({ x0: x, x1: x + 100, y: H + d * (k + 1) });
   return {
-    width: T.width, height: T.height, spawn: { x: T.spawn, floor: H }, exit: { x: T.width - 200, floor: T.high },
+    deeds: true, width: T.width, height: T.height, spawn: { x: T.spawn, floor: H }, exit: { x: T.width - 200, floor: T.high },
     beats: [
       {
         name: 'A up the left', x0: 0, x1: 1500,
@@ -47,7 +47,7 @@ export function millToyLayout(setting: Setting): DirectLayout {
       {
         name: 'B the middle, and the cellar under it', x0: 1500, x1: 3060,
         floors: [
-          { x0: 1500, x1: 1520, y: H }, { x0: 1520, x1: 1730, y: H, thin: 48 }, { x0: 1730, x1: 2660, y: H, thin: C.roof - H }, { x0: 2760, x1: 2950, y: H, thin: 28 },
+          { x0: 1500, x1: 1520, y: H }, { x0: 1520, x1: 1730, y: H, thin: 48, boards: true }, { x0: 1730, x1: 2660, y: H, thin: C.roof - H }, { x0: 2760, x1: 2950, y: H, thin: 28, boards: true },
           { x0: 1520, x1: 1670, y: C.mark + 30 }, { x0: 1670, x1: 1720, y: C.mark + 80 }, { x0: 1720, x1: 1770, y: C.mark + 130 }, ...stands,
           ...pits.map((x) => ({ x0: x, x1: x + gap, y: C.bed })),
           { x0: 2760, x1: 2860, y: H + 262 }, { x0: 2860, x1: 2960, y: H + 170 }, { x0: 2960, x1: 3060, y: H + 85 },
@@ -78,7 +78,7 @@ export function millToyLayout(setting: Setting): DirectLayout {
           id: 'pool', x0: P.x0, x1: P.x1, bed: P.bed, from: H + 16, gray: true, fish: 3,
           moves: [{ when: { wheels: [...MILL_WHEELS], n: 1 }, clear: H + 170 }, { when: { wheels: [...MILL_WHEELS], n: 2 }, clear: H + 320 }, { when: { wheels: [...MILL_WHEELS], n: 3 }, clear: 'bed' }],
         }],
-        says: [{ x: R.wheel + 60, text: MILL_WORDS.dive, teach: true, warn: true, on: 'tide:pool:2:rest', passX: P.x1 + 20 }],
+        says: [{ x: R.wheel + 60, text: MILL_WORDS.dive, teach: true, warn: true, does: 'dive', on: 'tide:pool:2:rest', passX: P.x1 + 20 }],
       },
       {
         name: 'E the raft in its tank', x0: 5300, x1: T.width,

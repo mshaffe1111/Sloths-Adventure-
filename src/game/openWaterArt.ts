@@ -20,6 +20,7 @@ export const WATER_FRAMES = {
   sandEnd: { w: 58, h: 74, n: 1, what: 'the slab\'s open right end: a rounded shoulder with the same bright rim, a little spilling over (mirrored for the left)' },
   bankToe: { w: 56, h: 92, n: 1, what: 'the foot of a low bank over the water\'s and the sand\'s end beside it: earth, small roots and grass hanging over (mirrored for the other way)' },
   sandUnder: { w: 64, h: 74, n: 1, what: 'the sand thinning out to the right where it runs in under a bank\'s face (mirrored for the left)' },
+  barUnder: { w: 46, h: 74, n: 1, what: 'the slab\'s end against a bank: it thins and slopes away to the right, its foot with it (mirrored for the left; ENG-W6HERD)' },
   lightWeb: { w: 256, h: 46, n: 1, what: 'the net of light lying on the sand, soft, gone at its top and foot; repeats across, two copies slide over each other' },
   weed: { w: 46, h: 84, n: 3, what: 'water weed, three plants, each swayed by code from its foot' },
   fish: { w: 36, h: 20, n: 6, what: 'small fish facing right, dim shapes in the deep colour: three builds, two tail beats each' },
@@ -127,6 +128,18 @@ function mirror(): HTMLImageElement | null {
 /** the bed's sand: how far down its picture its top lies at x (it repeats every picture); its ends' own top lies level at SAND_LEVEL */
 const dune = (x: number) => { const u = x / WATER_FRAMES.sand.w; return 14 + 5 * Math.sin(u * Math.PI * 4) + 3 * Math.sin(u * Math.PI * 10 + 2); };
 const SAND_LEVEL = 17;
+/** (ENG-W6HERD) the sand picture's stones and its shell, [x, half its width]: no end of a bed is joined on through one of them, half a stone showed there.
+ *  The same draws as `sand` makes, 3 for each of its 22 ripples first */
+const SAND_STONES: readonly (readonly [number, number])[] = (() => {
+  const r = rnd(1234), out: [number, number][] = [[330, 13]];
+  for (let k = 0; k < 66; k++) r();
+  for (let k = 0; k < 9; k++) { const x = r() * WATER_FRAMES.sand.w; r(); out.push([x, 5 + r() * 6]); }
+  return out;
+})();
+/** does a line down the sand at x (world px, or the picture's own) go through no stone? */
+export const sandClear = (x: number) => SAND_STONES.every(([at, a]) => { const W = WATER_FRAMES.sand.w, d = (((x - at) % W) + W) % W; return Math.min(d, W - d) > a; });
+/** where in the sand picture a bed's end is cut from: level with the end's top, and through no stone */
+export const UNDER_FROM = (() => { for (let x = 0; x < WATER_FRAMES.sand.w - 64; x++) if (Math.abs(dune(x) - SAND_LEVEL) < 0.4 && sandClear(x)) return x; return 0; })();
 /** clear water's colours, top to foot, by day */
 const CLEAR = ['#b4ead6', '#83cfc0', '#4a9f9d', '#2a7078'] as const;
 /** THE COMING GRAY'S EDGE, `u` of the way down (0 the waves, 1 the sand), in a picture `w` px wide: how far its rolls have come, longer the deeper; in a deep water it is pulled
@@ -375,7 +388,7 @@ const PAINT: Record<WaterFrame, (g: CanvasRenderingContext2D, w: number, h: numb
   sandUnder(g, w, h) {
     const c = pic('sand');
     if (!c) return;
-    g.drawImage(c, 0, 0, w * DENSITY, h * DENSITY, 0, 0, w, h);
+    g.drawImage(c, UNDER_FROM * DENSITY, 0, w * DENSITY, h * DENSITY, 0, 0, w, h);
     g.globalCompositeOperation = 'destination-out';
     g.fillStyle = '#000';
     g.beginPath();
@@ -386,6 +399,20 @@ const PAINT: Record<WaterFrame, (g: CanvasRenderingContext2D, w: number, h: numb
     const l = g.createLinearGradient(w * 0.35, 0, w, 0);
     l.addColorStop(0, 'rgba(0, 0, 0, 0)');
     l.addColorStop(1, 'rgba(0, 0, 0, 1)');
+    g.fillStyle = l;
+    g.fillRect(0, 0, w, h);
+  },
+  barUnder(g, w, h) {
+    const c = pic('sandBar');
+    if (!c) return;
+    g.drawImage(c, 0, 0, w * DENSITY, h * DENSITY, 0, 0, w, h);
+    // (its top slopes down and its foot comes up to meet it: a tongue of sand, soft at its tip)
+    g.globalCompositeOperation = 'destination-out';
+    g.fillStyle = '#000';
+    g.beginPath(); g.moveTo(w * 0.1, -1); g.quadraticCurveTo(w * 0.4, 8, w + 1, 40); g.lineTo(w + 1, -1); g.fill();
+    g.beginPath(); g.moveTo(w * 0.2, h); g.lineTo(w * 0.2, 53); g.quadraticCurveTo(w * 0.7, 50, w + 1, 36); g.lineTo(w + 1, h); g.fill();
+    const l = g.createLinearGradient(0, 0, w, 0);
+    for (const [at, k] of [[0, 0], [0.15, 0.03], [0.35, 0.2], [0.55, 0.5], [0.75, 0.8], [0.9, 0.96], [1, 1]] as const) l.addColorStop(at, `rgba(0, 0, 0, ${k})`);
     g.fillStyle = l;
     g.fillRect(0, 0, w, h);
   },
@@ -604,12 +631,12 @@ export function drawClearBody(ctx: CanvasRenderingContext2D, r: OpenWaterRow, v:
 /** the sand's picture starts this far over the bed it lies on (px) */
 const SAND_UP = 19;
 /** a bed's stretch: a floor's top under the water */
-export interface Bed { /** a low bank over it at that side: its top */ lowL?: number; lowR?: number; x0: number; x1: number; y: number; /** its stretch of open water, bank to bank (its sand runs on in under the faces) */ w0: number; w1: number; /** how the bed's sand ends there: at an 'open' edge, or running in 'under' a bank's face that leans back; unset, flush */ endL?: 'open' | 'under'; endR?: 'open' | 'under'; /** a floor under something that hangs in the water: and where its water's tint takes up: at that thing's own top, for its painted wood is narrower than its floor (ENG-W6TIDE) */ top?: number; /** the sand on both sides runs on through under it already: only its water is its own */ bare?: true }
+export interface Bed { /** a low bank over it at that side: its top */ lowL?: number; lowR?: number; x0: number; x1: number; y: number; /** its stretch of open water, bank to bank (its sand runs on in under the faces) */ w0: number; w1: number; /** how the bed's sand ends there: at an 'open' edge, or running in 'under' a bank's face that leans back; unset, flush */ endL?: 'open' | 'under'; endR?: 'open' | 'under'; /** a floor under something that hangs in the water: and where its water's tint takes up: at that thing's own top, for its painted wood is narrower than its floor (ENG-W6TIDE) */ top?: number; /** the sand on both sides runs on through under it already: only its water is its own */ bare?: true; /** a wreck's deck: nothing grows on it */ wood?: true }
 /** behind him, over the ground: the weed on each bed */
 export function drawClearBed(ctx: CanvasRenderingContext2D, r: OpenWaterRow, beds: readonly Bed[], time: number, v: WaterView) {
   for (const b of beds) {
     const a = Math.max(v.x0, b.x0), q = Math.min(v.x1, b.x1);
-    if (q <= a || b.y - 20 > v.y1) continue;
+    if (q <= a || b.y - 20 > v.y1 || b.wood) continue;
     const deep = b.y - (b.top ?? r.y) > 90;
     if (deep) for (let k = Math.floor(a / 190); k * 190 < q + 60; k++) {
       const x = k * 190 + ((k * 73) % 90), i = Math.abs(k) % 3;
@@ -627,19 +654,31 @@ export function drawClearBed(ctx: CanvasRenderingContext2D, r: OpenWaterRow, bed
 /** how far out from a light's middle its net lies on the sand, a share of its width at the top: where the murk has closed over it again */
 const WEB = 0.5;
 /** over him and the veil: the sand on each bed (his toes in it, wading), and the net of light sliding over it */
+const LAP = 3;
 export function drawSand(ctx: CanvasRenderingContext2D, r: OpenWaterRow, beds: readonly Bed[], time: number, v: WaterView, lamps?: readonly LampOn[]) {
   for (const b of beds) {
     const a = Math.max(v.x0, b.x0), q = Math.min(v.x1, b.x1);
     if (q <= a || b.y - 20 > v.y1 || b.bare) continue;
     const S = WATER_FRAMES.sand.h, y = b.y - SAND_UP, slab = b.endL === 'open' || b.endR === 'open';
-    const kind = (k?: 'open' | 'under') => (k === 'open' ? 'sandEnd' : 'sandUnder') as 'sandEnd' | 'sandUnder';
+    const kind = (k?: 'open' | 'under') => (k === 'open' ? 'sandEnd' : slab ? 'barUnder' : 'sandUnder') as 'sandEnd' | 'sandUnder' | 'barUnder';
     // (a bar too narrow for a dune between its ends is the two ends alone, each half of it)
     const half = b.endL === 'open' && b.endR === 'open' && b.x1 - b.x0 < WATER_FRAMES.sandEnd.w * 2 + 64 ? (b.x1 - b.x0) / 2 : 0;
-    const eL = half || (b.endL ? WATER_FRAMES[kind(b.endL)].w : 0), eR = half || (b.endR ? WATER_FRAMES[kind(b.endR)].w : 0);
+    let eL = half || (b.endL ? WATER_FRAMES[kind(b.endL)].w : 0), eR = half || (b.endR ? WATER_FRAMES[kind(b.endR)].w : 0);
+    // (ENG-W6HERD: an end reaches a little further in where it would meet the bed in the middle of a stone)
+    if (!slab && b.x1 - b.x0 > eL + eR + 80) {
+      if (eL) for (let k = 0; k < 40 && !sandClear(b.x0 + eL); k++) eL++;
+      if (eR) for (let k = 0; k < 40 && !sandClear(b.x1 - eR); k++) eR++;
+    }
     if (slab) {
       // (whole dunes between its ends, pulled a little to fit, so each side meets its end level)
       const m0 = b.x0 + eL, m1 = b.x1 - eR, n = Math.max(1, Math.round((m1 - m0) / WATER_FRAMES.sandBar.w)), one = (m1 - m0) / n, c = pic('sandBar');
-      if (c && one > 1) for (let k = 0; k < n; k++) if (m0 + k * one < q && m0 + (k + 1) * one > a) ctx.drawImage(c, m0 + k * one, y, one + 0.5, S);
+      // (ENG-W6HERD: too narrow for a dune, it is not squeezed, that made a pinch: the dune's own level side, and the same turned about)
+      if (c && one > 1 && one < WATER_FRAMES.sandBar.w * 0.45) {
+        // (a hair in from its edge, which thins there, and lapped over both ends)
+        const h2 = one / 2 + LAP, m = m0 + one / 2;
+        ctx.drawImage(c, LAP * DENSITY, 0, h2 * DENSITY, S * DENSITY, m0 - LAP, y, h2 + 0.5, S);
+        ctx.save(); ctx.translate(m1 + LAP, 0); ctx.scale(-1, 1); ctx.drawImage(c, LAP * DENSITY, 0, h2 * DENSITY, S * DENSITY, 0, y, m1 + LAP - m, S); ctx.restore();
+      } else if (c && one > 1) for (let k = 0; k < n; k++) if (m0 + k * one < q && m0 + (k + 1) * one > a) ctx.drawImage(c, m0 + k * one, y, one + 0.5, S);
     } else tile(ctx, 'sand', Math.max(a, snap(b.x0 + eL)), Math.min(q, snap(b.x1 - eR)), y, S);
     for (const [k, x, w, dir] of [[b.endL, b.x0 + eL, eL, -1], [b.endR, b.x1 - eR, eR, 1]] as const) {
       const c = k && pic(kind(k));
@@ -654,7 +693,8 @@ export function drawSand(ctx: CanvasRenderingContext2D, r: OpenWaterRow, beds: r
       ctx.drawImage(c, 0, 0, w + lap, S * tall);
       ctx.restore();
     }
-    if (half) continue;
+    // (nor on a bar all but its ends: the web's own sides showed on it, cut square; ENG-W6HERD)
+    if (half || (slab && b.x1 - b.x0 - eL - eR < WATER_FRAMES.sandBar.w * 0.45)) continue;
     // (the light lies on the sand itself, short of its worn ends)
     const wa = Math.max(a, b.x0 + eL * 0.7), wq = Math.min(q, b.x1 - eR * 0.7), h = Math.min(slab ? 27 : 46, b.y - r.y + 14);
     const g = ctx.globalAlpha;

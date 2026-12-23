@@ -71,7 +71,7 @@ export class DotPlacePiece implements StagePiece {
 
   private move(dt: number, host: PieceHost): void {
     const p = host.player, v = host.view, row = rowAt(this.rows, p.x, p.y);
-    this.view.x0 = v.x; this.view.x1 = v.x + v.w / v.zoom; this.view.y0 = v.y + 62 / v.zoom; this.view.y1 = v.y + v.h / v.zoom;
+    this.view.x0 = v.x; this.view.x1 = v.x + v.w; this.view.y0 = v.y + 62 / v.zoom; this.view.y1 = v.y + v.h;
     this.off.length = 0;
     host.dangers?.(this.off);
     if (row !== this.row) this.enter(row, host);
@@ -210,7 +210,7 @@ export class DotPlacePiece implements StagePiece {
     if (this.mode === 'off') return;
     const sit = !this.flying, d = this.ducked(host.t), bob = (this.mode === 'beside' ? Math.sin(host.t * 3.8) * 3 : 0) + (sit ? 8 : DUCK.down) * d;
     // (the picture has moved on since her step: just over its side she is held whole at it)
-    const v = host.view, l = v.x + EDGE, r = v.x + v.w / v.zoom - EDGE, x = this.mode === 'beside' ? (this.x < l && this.x > l - 120 ? l : this.x > r && this.x < r + 120 ? r : this.x) : this.x;
+    const v = host.view, l = v.x + EDGE, r = v.x + v.w - EDGE, x = this.mode === 'beside' ? (this.x < l && this.x > l - 120 ? l : this.x > r && this.x < r + 120 ? r : this.x) : this.x;
     if (!drawDotFrame(ctx, d > 0 ? 'flinch' : this.asleep ? 'sleep' : sit ? 'perch' : flyFrame(host.t), x, this.y + bob, DOT_K, this.face)) {
       ctx.fillStyle = '#10b981';
       ctx.beginPath(); ctx.arc(x, this.y, 11, 0, Math.PI * 2); ctx.fill();

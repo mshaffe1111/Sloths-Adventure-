@@ -13,7 +13,7 @@ import { FlipFlopWatch, frameSpread, JitterWatch } from './glitchWatch.ts';
 import { goalLine, sealedLine } from './stagePlan.ts';
 import { bindSent, FIRST_OF_STAGE, forgetSent, markTipHeard, tipHeard, tipKept, unsend } from './tipMemory.ts';
 import { FERN, inHollow, newFernRun, thingWords, type ThingId, stepCover, stepFern, type FernRun, type FernView, type LightQuery } from './fernPiece.ts';
-import { drawFoundThing, drawGlowMushrooms, drawHollowBack, drawHollowCover, drawSearchFern, warmFernArt } from './fernArt.ts';
+import { drawFoundThing, drawGlowMushrooms, drawHollowBack, drawHollowCover, drawSearchFern, settleFerns, warmFernArt } from './fernArt.ts';
 import { FERN_HMM, firstOf, laidAhead, teachDue, zoneLine, zoneLineHushed, zoneLineNear, zoneLineWaits } from './dotTips.ts';
 import { harmlessPass, hidden, lureShadow, newWatch, sees, shadowX as plainShadowX, stepWatch, WATCH, zoneAt, type WatchState } from './watcher.ts';
 import { drawPostItem } from './postDraw.ts';
@@ -995,6 +995,7 @@ export class GameEngine {
       e.revealUntil = Math.max(e.revealUntil, e.gameTime + SHOW_HOLD_S);
     },
     setBack: (x, y) => e.lanternSetBack(x, y),
+    fell: () => e.fellFree(),
     respawnAt: (x, y) => {
       if (flagFurther(e.currentStage, e.mode, { x, y }, e.checkpoint)) e.checkpoint = { x, y };
     },
@@ -1179,6 +1180,13 @@ export class GameEngine {
   // what happened this stage, for badges
   private statLivesLost = 0;
   private statHeartsLost = 0;
+  /** THE GENERAL'S COUNT (ENG-W6BASKET, storyNotice.ts): a fall is a heart lost, or, where no heart went with it, the life or the put-back. Each is one, on
+   *  either setting; `heartsThen`: the hearts lost as this step began */
+  private statNoHeart = 0;
+  private heartsThen = 0;
+  private fellFree() { if (this.statHeartsLost === this.heartsThen) this.statNoHeart++; }
+  /** (a room that sends him to its door, and a horn lookout's send-back, keep their own count) */
+  private freeFalls(): number { return this.statNoHeart + (this.w5?.rooms?.misses ?? 0) + (this.w4?.sendBacks ?? 0); }
   private statStomps = 0;
   private statMaxStompChain = 0;
   private statMaxCombo = 0;
@@ -2335,6 +2343,7 @@ export class GameEngine {
    * Main Physics & Simulation Tick (30 FPS)
    */
   private update(dt: number) {
+    this.heartsThen = this.statHeartsLost;
     this.updateGame(dt);
     this.giveBackThumb();
   }
@@ -3840,6 +3849,7 @@ export class GameEngine {
           sound.playSplash(1);
           this.addFloatingText('SPLASH!', p.x, waterY! - 40, '#7dd3fc');
         }
+        this.fellFree();
         p.x = pool.backX;
         p.y = pool.backY;
         this.follow?.setBack();
@@ -3854,6 +3864,7 @@ export class GameEngine {
         this.spawnWaterSplash(p.x, river.surfaceY);
         sound.playSplash(1);
         this.addFloatingText('SPLASH!', p.x, river.surfaceY - 40, '#7dd3fc');
+        this.fellFree();
         p.x = river.safe.backX;
         p.y = river.safe.backY;
         this.follow?.setBack();
@@ -6362,6 +6373,7 @@ export class GameEngine {
       stars,
       livesLost: this.statLivesLost,
       heartsLost: this.statHeartsLost,
+      falls: this.statHeartsLost + this.freeFalls(),
       floraTotal,
       floraCollected,
       ...(countedGoal(this.currentStage.config) === 'harvest' ? { floraGoal: { cur: this.player.fruitsCollected, target: this.currentStage.config.targetCount } } : {}),
@@ -7201,6 +7213,7 @@ export class GameEngine {
     if (this.bossGuideUp) this.clearGuide();
     this.lives -= 1;
     this.statLivesLost++;
+    this.fellFree();
     this.callbacks.onLivesChange?.(this.lives, this.maxLives);
     // the beat (AN-1): the world holds, he goes down (knocked flat by a hit; a splash or a fall is already its own picture), the dark
     // closes in on him, and only then the flag, or on the last life the Game Over card
@@ -7644,6 +7657,7 @@ export class GameEngine {
   private softFall(): boolean {
     const softAt = this.softAt;
     if (!this.softOn || !softAt) return false;
+    this.fellFree();
     const p = this.player;
     // (a soft fall while a phrase counts in or plays puts him back on ITS listening ledge, its middle, and the put-back hooks run: the
     //  phrase starts again on the first ONE after he steps off it, and the pieces put back what his try changed. The lead's ruling,
@@ -7768,7 +7782,7 @@ export class GameEngine {
         fruits: p.fruitsCollected, beaten: p.enemiesDefeated, relics: p.relicsFound, freed: p.crittersRescued,
         livesLost: this.statLivesLost, heartsLost: this.statHeartsLost, stomps: this.statStomps, chain: this.statMaxStompChain,
         combo: this.statMaxCombo, glide: this.statGlideSec, shimmy: this.statShimmySec, swings: this.statSwings, punches: this.statPunches,
-        kicks: this.statKicks,
+        kicks: this.statKicks, noHeart: this.freeFalls(),
       },
       kills: { ...this.statKills },
       seen: Array.from(this.statSeen),
@@ -7795,6 +7809,8 @@ export class GameEngine {
     p.crittersRescued = n('freed');
     this.statLivesLost = n('livesLost');
     this.statHeartsLost = n('heartsLost');
+    // (a run held before this was counted: its lives at least)
+    this.statNoHeart = h.n.noHeart ?? n('livesLost');
     this.statStomps = n('stomps');
     this.statMaxStompChain = n('chain');
     this.statMaxCombo = n('combo');
@@ -10086,7 +10102,7 @@ export class GameEngine {
    * Main Render Pass
    */
   /** the stage's pieces make what they draw from (stageReady.ts, under the title card) */
-  settlePieces() { for (const q of this.pieces) q.settle?.(); }
+  settlePieces() { for (const q of this.pieces) q.settle?.(); if (this.currentStage.searchFerns?.length) settleFerns(); }
   public render() {
     const ctx = this.ctx;
     const dpr = this.renderDpr();
@@ -11711,6 +11727,7 @@ export class GameEngine {
 
   /** a priced drop: back at his last rest (his flag, a golden post, the start), as a lost life puts him back, with none lost */
   private restBack() {
+    this.fellFree();
     this.rungPutBack(this.player.x);
     this.respawnAtCheckpoint('pit', true, false);
   }
@@ -11905,6 +11922,7 @@ export class GameEngine {
     const lanterns = (this.currentStage.hush?.lanterns ?? []).map((l) => ({ ...l, reached: (this.currentStage.checkpoints ?? []).some((c) => c.reached && c.x === l.x && c.y === l.y) }));
     const back = lastLantern(lanterns, this.mode.travel === 'left' ? -1 : 1);
     if (back) this.checkpoint = { x: back.x, y: back.y };
+    this.fellFree();
     this.tangleWarm = IRIS_OPEN_SECS;
     this.respawnAtCheckpoint('pit', true, false);
     p.hp = hp;
@@ -12126,6 +12144,7 @@ export class GameEngine {
         else if (zone?.setback !== undefined) {
           // (8-1's sleeping-bat run: the bats flutter out round him and he scrambles back to the bough's start; no heart lost)
           this.addFloatingText('SHOO!', p.x, p.y - 80, '#fbbf24');
+          this.fellFree();
           p.x = zone.setback;
           p.vx = 0;
           this.watchCaught = true;
