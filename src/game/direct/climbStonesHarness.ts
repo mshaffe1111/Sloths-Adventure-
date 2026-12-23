@@ -58,3 +58,12 @@ export const fourteenLayout = (_s?: Setting): DirectLayout => ({
     climbStones: [{ x0: 240, x1: 660, stones: [{ places: [{ x: 540, y: FOURTEEN - 595 }], sleepy: 0.8 }, { places: [{ x: 618, y: FOURTEEN - 512 }] }, { places: [{ x: 618, y: FOURTEEN - 82 }, { x: 540, y: FOURTEEN - 430 }, { x: 400, y: FOURTEEN - 800 }] }] }],
   }],
 });
+
+/** a fork: one storey with its three, and left of them one that stays home, a petal over it (`window.__play('7-99')`, `?fixture=climb-fork`) */
+export const CLIMB_FORK = '7-99', FORK_HOME = { x: 120, up: 206 } as const;
+export const forkLayout = (s: Setting): DirectLayout => {
+  const L = climbToyLayout(s, 'one'), P = climbPlaces('one'), T = CLIMB_ROW, base = P.floors[0], b = L.beats[0], row = b.climbStones![0];
+  // (no plain ledges here: what holds him is a stone or the floor)
+  const at = { x: T.left + FORK_HOME.x, y: base - FORK_HOME.up };
+  return { ...L, beats: [{ ...b, floors: b.floors!.filter((f) => f.x1 - f.x0 > STONE.w + 1), petals: [{ x: at.x, floor: at.y - 60, n: 1 }], climbStones: [{ ...row, stones: [...row.stones, { places: [at], home: true }] }] }] };
+};
