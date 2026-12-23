@@ -51,8 +51,10 @@ export const PLANKS_64: ReadonlyArray<readonly [number, number, number]> = [[279
 export const RIBS_64 = { near: [9811, 10061], far: [11031, 11281] } as const;
 /** a piece of the boat's own keel, hung under it: [x0, x1, up of its foot]. Without it he swims home under the ribs and the boat for 5.5 s with a still thumb (wayPace.ts) */
 export const FIN_64 = [9300, 9400, 320] as const;
+/** the wreck's other half, over the way home: he dives under the one piece and climbs through the door the other makes with the hill (from, to, up of its foot) */
+export const HALF_64 = { dive: [6080, 6420, 415], door: [5420, 5650, 670] } as const;
 /** where the gray wakes, and where its front begins: out of his picture behind the crux's flag */
-export const CRUX_64 = { flag: 3960, at: 5060, /** one more past the keel, before the last dive (the lead, 12-23); too far from the wreck to be reached dry */ last: 1790 } as const;
+export const CRUX_64 = { flag: 3960, at: 5700, /** he says so once he is out of the door */ says: 5400, /** one more past the keel, before the last dive (the lead, 12-23); too far from the wreck to be reached dry */ last: 1790 } as const;
 /** the narrow roots standing in the two long puddles: from, to, over the water */
 export const ROOTS_64: ReadonlyArray<readonly [number, number, number]> = [[6580, 6672, 14], [6822, 6914, 28], [11626, 11718, 14], [11868, 11960, 43]];
 /** Easy: a puddle is this much narrower (px) */
@@ -77,7 +79,7 @@ export function build64(s: Setting): DirectLayout {
   type Run = readonly [number, number | 'puddle'];
   const RUN: Run[] = [
     [360, DOOR_64.up], [860, 550], [965, 'puddle'], [1700, 430], [2090, 340], [2710, 250], [KEEL_64.x0, 'puddle'], [3690, 250], [4255, 220], [4405, 'puddle'], [4600, 297], [4745, 222], [4960, 175], [5040, 299],
-    [5180, 370], [5640, 430], [5850, 320], [6000, 'puddle'], [6135, 200], [6300, 150], [6360, 277], [6430, 200], [7064, 'puddle'], [7185, 288], [7260, 200], [7776, 305], [8026, 370], [8256, 400], [8406, 260], [8726, 250], [9076, 160], [9246, 240], [9626, 170], [9726, 250], [10146, 170], [10256, 260], [10366, 350], [10476, 440], [10616, 530], [10726, 440], [10836, 350], [10946, 260], [11366, 170], [11476, 200], [12110, 'puddle'], [12150, 305], [12205, 215], [13226, 170], [13326, 260], [13516, 190], [13666, 'puddle'],
+    [5180, 400], [5640, 510], [5850, 320], [6000, 'puddle'], [6135, 200], [6300, 150], [6360, 277], [6430, 200], [7064, 'puddle'], [7185, 288], [7260, 200], [7776, 305], [8026, 370], [8256, 400], [8406, 260], [8726, 250], [9076, 160], [9246, 240], [9626, 170], [9726, 250], [10146, 170], [10256, 260], [10366, 350], [10476, 440], [10616, 530], [10726, 440], [10836, 350], [10946, 260], [11366, 170], [11476, 200], [12110, 'puddle'], [12150, 305], [12205, 215], [13226, 170], [13326, 260], [13516, 190], [13666, 'puddle'],
     [13886, 267], [14156, 170], [14306, 'puddle'], [14506, 247], [15426, 170], [Y64.width, 780],
   ];
   const floors: Floor[] = [], water: NonNullable<Beat['water']> = [];
@@ -97,14 +99,14 @@ export function build64(s: Setting): DirectLayout {
   // ── the way home, as petals lie along it: [x, up]
   const HOME: Array<[number, number]> = [
     [14976, 690], [14426, 650], [14176, 700], [14026, 840], [13876, 700], [13176, 640], [12926, 700], [12676, 850], [12426, 700], [12126, 680], [11626, 790], [11426, 640], [11326, 330], [11156, 250], [10991, 330], [10776, 640], [10546, 840], [10326, 640], [10106, 330], [9936, 270], [9771, 350], [9626, 700], [9056, 700], [8906, 840], [8756, 700], [8226, 720],
-    [7826, 480], [7746, 360], [7640, 360], [7376, 380], [7260, 640], [7285, 840], [7060, 700], [6080, 700], [5930, 840], [5780, 690], [5600, 620], [5400, 590], [5180, 620], [4660, 700], [4210, 740], [3960, 840],
+    [7826, 480], [7746, 360], [7640, 360], [7376, 380], [7260, 640], [7285, 840], [7060, 700], [6660, 690], [6530, 540], [6420, 370], [6250, 330], [6080, 370], [5930, 840], [5760, 570], [5540, 565], [5320, 600], [5130, 650], [4660, 700], [4210, 740], [3960, 840],
     [3810, 600], [3750, 320], [3570, 310], [3340, 420], [3200, 690], [3095, 950], [2300, 700], [1900, 640], [1700, 500], [1600, 485], [1370, 560], [1205, 830], [1030, 850], [830, 920], [625, 1010], [450, 1090],
     // (over the drop from the keel: a line down to the floor; under the door: the way is right, up by the nest)
     [3215, 800], [3215, 560], [3215, 420], [560, 815], [690, 840],
   ];
   // ── and the petals he walks by on the way out, on the dry floor: [x, up]
-  const OUT: Array<[number, number]> = [[1270, 430], [1650, 430], [2340, 250], [3200, 250], [3440, 250], [3730, 220], [4210, 220], [4450, 297], [5000, 299], [5220, 430], [5410, 430], [5700, 320], [6060, 200], [7710, 305], [7950, 370], [8190, 400], [8440, 250], [8680, 250], [9000, 160], [9280, 170], [9520, 170], [9760, 170], [10000, 170], [10290, 350], [10650, 440], [10890, 260], [11130, 170], [12210, 170], [12820, 170], [13060, 170], [13380, 190], [14350, 247], [14590, 170], [14870, 170]];
-  const outFlags = [f(1740, 340), f(KEEL_64.x0 + 120, KEEL_64.top), f(4120, 220), f(5550, 430), f(7130, 288), f(7356, 305), f(9166, 240), f(10421, 440), f(11421, 200), f(13286, 260)];
+  const OUT: Array<[number, number]> = [[1270, 430], [1650, 430], [2340, 250], [3200, 250], [3440, 250], [3730, 220], [4210, 220], [4450, 297], [5000, 299], [5220, 510], [5400, 510], [5700, 320], [6060, 200], [7710, 305], [7950, 370], [8190, 400], [8440, 250], [8680, 250], [9000, 160], [9280, 170], [9520, 170], [9760, 170], [10000, 170], [10290, 350], [10650, 440], [10890, 260], [11130, 170], [12210, 170], [12820, 170], [13060, 170], [13380, 190], [14350, 247], [14590, 170], [14870, 170]];
+  const outFlags = [f(1740, 340), f(KEEL_64.x0 + 120, KEEL_64.top), f(4120, 220), f(5550, 510), f(7130, 288), f(7356, 305), f(9166, 240), f(10421, 440), f(11421, 200), f(13286, 260)];
   const homeFlags = [{ ...f(14026, 763), swim: true as const }, { ...f(12676, 780), swim: true as const }, { ...f(10546, 763), swim: true as const }, { ...f(8906, 770), swim: true as const }, { ...f(7285, 763), swim: true as const }, { ...f(5930, 763), swim: true as const }, { ...f(CRUX_64.flag, 763), swim: true as const }, { ...f(CRUX_64.last, 763), swim: true as const }];
   const beats: Beat[] = [
     {
@@ -112,7 +114,7 @@ export function build64(s: Setting): DirectLayout {
         ...floors, over(360, 480, 940, DOOR_64.up), over(480, 670, 860, 950), over(360, 720, 675, 765),
         wall(WALLS_64.first),
         over(2150, 2260, 380, 470, { hull: true }), over(2150, 2470, 440, 580, { hull: true }), over(2150, 2200, 580, 700, { hull: true }), over(2470, 2570, 440, 770, { hull: true }), over(2375, 2470, 580, 680, { hull: true }), over(KEEL_64.x0 - 2, KEEL_64.x1, 250, KEEL_64.top, { hull: true }), step, ...(easy ? [over(PLANKS_64[0][0] - 10, KEEL_64.x0, 100, PLANKS_64[0][2])] : []), { ...wall(WALLS_64.stern), hull: true as const }, ...PLANKS_64.slice(easy ? 1 : 0).map(([x0, x1, up]) => plank(x0, x1, up)),
-        board(1730, 1850), deck(2560, 2930, 1020), board(3890, 4030), deck(4815, 4890, 295), over(6172, 6264, 150, 262, { hull: true }), board(5860, 6000), board(7210, 7360), wall(WALLS_64.root), over(8726, 9526, 440, 590, { hull: true }), over(8826, 8986, 590, 770, { hull: true }), over(FIN_64[0], FIN_64[1], FIN_64[2], 440, { hull: true }), over(RIBS_64.near[0], RIBS_64.near[1], 340, TOP, { hull: true }), over(RIBS_64.far[0], RIBS_64.far[1], 300, TOP, { hull: true }), board(10476, 10616),
+        board(1730, 1850), deck(2560, 2930, 1020), board(3890, 4030), deck(4815, 4890, 295), over(6172, 6264, 150, 262, { hull: true }), board(5860, 6000), over(HALF_64.dive[0], HALF_64.dive[1], HALF_64.dive[2], TOP, { hull: true }), over(HALF_64.door[0], HALF_64.door[1], HALF_64.door[2], 763, { hull: true }), board(7210, 7360), wall(WALLS_64.root), over(8726, 9526, 440, 590, { hull: true }), over(8826, 8986, 590, 770, { hull: true }), over(FIN_64[0], FIN_64[1], FIN_64[2], 440, { hull: true }), over(RIBS_64.near[0], RIBS_64.near[1], 340, TOP, { hull: true }), over(RIBS_64.far[0], RIBS_64.far[1], 300, TOP, { hull: true }), board(10476, 10616),
         board(13956, 14096), over(12206, 12326, 262, 352), over(12326, 12926, 300, 430), over(12566, 12786, 560, 780), over(15246, 15426, 330, 780),
       ],
       flags: [...outFlags, ...homeFlags], water, petals: OUT.map(([x, up]) => ({ ...f(x, up), n: 1 })),
@@ -151,11 +153,11 @@ export function build64(s: Setting): DirectLayout {
         { x: 980, text: LINES_64.dig, teach: true, warn: true, unless: 'dug:first', beforeX: 1460, passX: 1600 },
         { x: 2100, text: LINES_64.crab, story: 'Pokey', on: mudOpen('crab') },
         // (OWED with ART-W6's painted chair and table, x 5360 on the hill; until they stand there nobody speaks of them (the lead, 12-23). Then: chair: 'say.6-4.chair'
-        //  in LINE_IDS_64, { x: 5260, text: LINES_64.chair, story: 'Pokey', band: [y(480), y(350)], beforeX: 5640 } here, and on the spoon's dig
-        //  lies: { x: 5360, floor: y(430), top: 90 })
+        //  in LINE_IDS_64, { x: 5260, text: LINES_64.chair, story: 'Pokey', band: [y(560), y(430)], beforeX: 5640 } here, and on the spoon's dig
+        //  lies: { x: 5360, floor: y(510), top: 90 })
         { x: 8926, text: LINES_64.sea, story: 'Pokey', on: tideMoves('sea', 0) },
         // (a band is read 48 px under his feet: this one is gone when he stands on the crux's flag rock)
-        { x: 1600, text: LINES_64.mud, story: 'Pokey', on: tideRests('sea', 0), beforeX: CRUX_64.at, band: [y(710), y(0)] },
+        { x: 1600, text: LINES_64.mud, story: 'Pokey', on: tideRests('sea', 0), beforeX: CRUX_64.says, band: [y(710), y(0)] },
         { x: 0, text: LINES_64.stay, story: 'Dot', on: 'dot:wakes', beforeX: 700 },
         { x: 0, text: LINES_64.she, story: 'Pokey', on: 'dot:wakes', beforeX: DOOR_64.x + 130 },
       ],
@@ -167,9 +169,9 @@ export function build64(s: Setting): DirectLayout {
     return { n: 'stilt' as const, x, b: q.y + 14, w: 18, foot: under + 6, v: (i % 2) as 0 | 1 };
   }));
   // (and the timbers the wreck lies on: the boat over his head, the deck's far end; he walks between them)
-  const props = [8760, 9010, 9260, 9492, 2494, 2546].map((x, i) => {
+  const props = ([[8760], [9010], [9260], [9492], [2494], [2546], [HALF_64.dive[0] + 26, HALF_64.dive[2]], [HALF_64.dive[1] - 26, HALF_64.dive[2]], [HALF_64.door[0] + 24, HALF_64.door[2]], [HALF_64.door[1] - 32, HALF_64.door[2]]] as Array<[number, number?]>).map(([x, up = 440], i) => {
     const under = Math.max(...every.filter((g) => g.thin === undefined && x > g.x0 && x < g.x1).map((g) => Y64.bed - g.y));
-    return { n: 'stilt' as const, x, b: y(440), w: 24, foot: y(under) + 6, v: (i % 2) as 0 | 1 };
+    return { n: 'stilt' as const, x, b: y(up), w: 24, foot: y(under) + 6, v: (i % 2) as 0 | 1 };
   });
   water[0] = { ...water[0], dress: [...posts, ...props] };
   return { width: Y64.width, height: Y64.height, spawn: { x: DOOR_64.spawn, floor: y(DOOR_64.start) }, exit: { x: DOOR_64.x, floor: y(DOOR_64.up) }, flagsMet: true,
