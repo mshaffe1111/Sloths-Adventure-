@@ -10,8 +10,9 @@
 | `foot` | 24 by 12 | 1 | one of his feet, out from under it as he shuffles |
 | `fish` | 40 by 26 | 2 | one fish lying on the lid, two ways up |
 | `raft` | 140 by 40 | 1 | a raft of tied logs, its deck level, drawn at the queue's own width |
-| `post` | 54 by 150 | 1 | a thick mooring post an otter stands on, its foot down in the water |
-| `lantern` | 34 by 128 | 2 | a watcher's own lantern on its stick, beside him: dim; lit (he is the one who looks next) |
+| `post` | 136 by 186 | 1 | a thick mooring post an otter stands on, its foot down in the water. PAINTED: the game's own (w6c) |
+| `stick` | 40 by 136 | 1 | the tall stick a watcher's lantern hangs on, with its short arm: it holds the lamp over his head |
+| `lantern` | 30 by 60 | 2 | a watcher's own lamp, hung over his shoulder: dim; lit (he is the one who looks next). PAINTED: the game's own (dressnew-w6) |
 | `glow` | 180 by 180 | 1 | the lit lantern's light |
 | `beam` | 300 by 150 | 1 | the light of an otter's look, from his face at its left down to the floor at its right |
 | `ears` | 36 by 18 | 1 | two small round ears sprung straight up, a little bigger than the otter's own |
@@ -23,10 +24,13 @@
 **From Matt's own sheet** (`reference/prop-sheets/w6/runners.jpg`), six poses cut into `src/assets/w6/basket-otters.webp`, a light rim round each: on watch, ears up, head turned, falling
 over backwards, asleep, embarrassed. The leap and the dive are ENG-W6A's cut, read from its file.
 
-**Most needed in paint, in this order:** 1. the basket with the two heads and Dot's cheeks (the whole joke); 2. the sitter: sitting, looking away, red to the ears; 3. an otter seen from
-behind, on watch, so "looking away" is plain; 4. the raft and the post; 5. the lantern on its stick.
+**Already painted, the game's own:** the post and the lamp, cut into `src/assets/w6/basket-props.webp` (`tools/art/w6basket/cut-props.py`), on ART-W6's word.
+
+**In ART-W6's first run:** the basket (front rim whole, one dark oval), the lid, Dot's whole puffed head 60 by 50 in two pictures. Pokey's three faces are cut already, on t-art-w6.
+**Still waiting, in this order:** the sitter: sitting, looking away, red to the ears; an otter seen from behind, on watch; a raft from the SIDE, its deck level (ENG-W6TIDE's is seen from
+above at a slant: seven of them end to end do not read as a floor).
 
 **Where the two heads sit** (px from the middle of the basket's foot; right and up are plus). The basket is 104 wide, its rim's middle 52 up, its lid 112 wide. Pokey's head: middle at -23,
 its foot 49 up, 54 wide; it goes down 10 for a look, eyes shut. Dot's head: middle at +24, 46 wide, its middle 69 up; for the warning it comes up 17 more and a little to the right, her eyes
 over her cheeks. Her cheeks: middle at +27, 77 up, 62 wide by 34 high, from -4 to +58: they stop short of his eyes. The lid tips up on her side, 11 degrees.
-A watcher's lantern stands 34 px behind him (19 on a post) and is lit only while he is the one who looks.
+A watcher's lantern stands 32 px behind him (17 on a post), its lamp 101 px up, and is lit only while he is the one who looks.

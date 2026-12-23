@@ -6,7 +6,7 @@ what is wrong. Examples that work: `src/game/direct/basketHarness.ts`. To open t
 ## The stretch: `lunch: [{ x0, x1, floor, otters, at }]` on a beat
 | Field | What | Limits |
 |---|---|---|
-| `x0`, `x1`, `floor` | what the otters watch. Each watcher has his own lantern, laid by itself; it is lit only while he is the one who looks | 200 px or longer; two stretches 320 px apart |
+| `x0`, `x1`, `floor` | what the otters watch. Each watcher has his own lantern, set beside him by the piece; it is lit only while he is the one who looks | 200 px or longer; two stretches 320 px apart |
 | `otters` | `{ x }`, `{ x, floor }`, or `{ x, post: 62 }`: on a post in the water, over the line's baskets | one within 200 px of every place in the stretch |
 | `sleepy: true` | on one otter: his is the first look, and it catches nobody | within 240 px of `x0` |
 | `at` | the open baskets: an x, or `[x, floor]` | the first stands before `x0`, within 300 px of it |
@@ -56,7 +56,8 @@ Put it on the line (`says: [{ x, text, teach: true, does: 'still' }]`). It goes 
 - "This one's off." has no speaker yet: an otter who talks needs a row in `speaker.ts`. That is the lead's.
 
 ## Bots
-`npx tsx tools/inspect/basketBots.ts --toy 6-77 --seeds 1-12`. `--noskill` turns the skill off: then nobody reaches the door.
+`npx tsx tools/inspect/basketBots.ts --toy 6-77 --seeds 1-12`. `--noskill` turns the skill off: then nobody gets through clean. Of 72 such runs 53 fail; 19 blunder
+through after being caught 3 to 38 times, most of them the child, who now and then stops for no reason.
 
 ## For another piece that teaches (the lead, 12-23: the one way for World 6's cards)
 Add your word to `does` in `protoStage.ts` StageHint and `direct/lay.ts` Say, and call `host.did?.('yourword')` in your piece the moment he has done it (`stagePiece.types.ts`

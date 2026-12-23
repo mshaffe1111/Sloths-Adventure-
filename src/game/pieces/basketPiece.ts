@@ -15,12 +15,14 @@ import {
   BASKET, BASKET_BROKE, BASKET_CAUGHT, BASKET_IN, BASKET_LOOKED, COMES, feetOf, floorUnder, LEAVES, LOOK, lookAt, lookTimes, NEAR, placeOf, pullAt, QUEUE, SIT, sitAt, sitArc,
   SITTER_SEEN, spearTimes, STILL, type LunchRow, type LookPhase, type LookTimes, type OtterAt, type SitPhase, type SitRow,
 } from '../basketRow.ts';
-import { BASKET_FRAMES, put, putLeaper, putOtter, warmBaskets } from '../basketArt.ts';
+import { BASKET_FRAMES, LAMP, put, putLantern, putLeaper, putOtter, putPost, warmBaskets } from '../basketArt.ts';
 
 /** his speed's share while he is held: nothing to see (at 0 itself the run code would brake him backward) */
 const HELD = 1e-4;
 /** upright he sees this far ahead of him, more than behind (px) */
-const AHEAD = 270;
+const AHEAD = 290;
+/** his basket hides an otter this near his middle; and he shuffles this much farther on before his thumb is off (px) */
+const HIDES = 74, STEPS = 60;
 /** the engine's input state, as far as this reads and writes it */
 export interface BasketInput { left: boolean; right: boolean; up: boolean; down: boolean; jumpPressed: boolean; jumpHeld: boolean; punchPressed: boolean; kickPressed: boolean; megaPunchPressed: boolean }
 export interface BasketNow { row: number; home: { x: number; y: number }; x: number; y: number; /** just got out of: not to be stepped into till he is clear of it */ left: boolean; gone: boolean; /** fish on its lid, and how long the last has been falling onto it */ fish: number; fishT: number }
@@ -197,7 +199,7 @@ export class BasketPiece implements StagePiece {
 
   /** whose turn: of those an upright phone shows him (and his own basket does not hide; if it hides the only one, the next ahead), the next after the last who looked; the sleepy one has the first */
   private turnOf(r: RowNow, x: number) {
-    const o = r.row.otters, seen = o.map((q, i) => i).filter((i) => Math.abs(o[i].x - x) <= NEAR), clear = seen.filter((i) => Math.abs(o[i].x - x) > 74), on = o.map((q, i) => i).filter((i) => o[i].x - x > NEAR && o[i].x - x <= AHEAD), near = clear.length ? clear : on.length ? on : seen, all = near.length ? near : [o.reduce((m, q, i) => (Math.abs(q.x - x) < Math.abs(o[m].x - x) ? i : m), 0)];
+    const o = r.row.otters, seen = o.map((q, i) => i).filter((i) => Math.abs(o[i].x - x) <= NEAR), clear = seen.filter((i) => o[i].x - x < -HIDES || o[i].x - x > HIDES + STEPS), on = o.map((q, i) => i).filter((i) => o[i].x - x > NEAR && o[i].x - x <= AHEAD), near = clear.length ? clear : on.length ? on : seen, all = near.length ? near : [o.reduce((m, q, i) => (Math.abs(q.x - x) < Math.abs(o[m].x - x) ? i : m), 0)];
     const sleepy = o.findIndex((q) => q.sleepy);
     r.mild = sleepy >= 0 && !r.slept;
     r.who = r.mild ? sleepy : all.find((i) => i > r.who) ?? all[0];
@@ -389,11 +391,11 @@ export class BasketPiece implements StagePiece {
       if (!on(o.x, 200)) return;
       const y = feetOf(o, w.floor), mine = live && i === r.who, away: 1 | -1 = mine ? (r.side === 1 ? -1 : 1) : this.px < o.x ? 1 : -1;
       const asleep = !!o.sleepy && !r.slept;
-      if (o.post) put(ctx, 'post', 0, o.x, y + BASKET_FRAMES.post.h - 4);
       // (each watcher has his own lantern, and it is lit for one thing only: he is the one who looks now)
-      const lx = o.x - (this.px < o.x ? 1 : -1) * (o.post ? 19 : 34), lit = mine && hot;
-      if (lit) put(ctx, 'glow', 0, lx, y - 15, 1, 1, r.phase === 'ears' ? Math.min(1, r.s * 6) : 1);
-      put(ctx, 'lantern', lit ? 1 : 0, lx, y);
+      const out: 1 | -1 = this.px < o.x ? -1 : 1, lx = o.x + out * (o.post ? 17 : 32), lit = mine && hot;
+      if (lit) put(ctx, 'glow', 0, lx + out * LAMP.out, y - LAMP.up + 90, 1, 1, r.phase === 'ears' ? Math.min(1, r.s * 6) : 1);
+      putLantern(ctx, lit, lx, y, out);
+      if (o.post) putPost(ctx, o.x, y, o.post + BASKET_FRAMES.raft.h - 4);
       if (this.caught?.row === r && this.caught.who === i) { const u = this.caught.t; putOtter(ctx, 'caught', o.x, y - Math.max(0, 26 * (1 - Math.abs(u * 5 - 1))), away === 1 ? -1 : 1); put(ctx, 'start', 0, o.x, y - 100, 1.1, 1.1, 1 - u); return; }
       if (mine && r.phase === 'ears') {
         // (ears first: he starts up a little, and they spring over his head; the sleepy one gets to his feet for it)

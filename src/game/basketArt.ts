@@ -1,7 +1,7 @@
 /**
  * basketArt — TWO IN ONE BASKET and THE OTTERS WHO LOOK drawn (basketRow.ts, ENG-W6BASKET). Every picture is a NAMED STAND-IN (BASKET_FRAMES) for the
  * painted frame of the same name, baked once at its drawn size and stamped: no gradient, filter, clip or path made in a frame (PERFORMANCE-RULES §2).
- * The otters are cut from Matt's own runner sheet (reference/prop-sheets/w6/runners.jpg); the three ENG-W6A cut are read from its sheet, never cut twice.
+ * The otters are cut from Matt's own runner sheet (reference/prop-sheets/w6/runners.jpg), the post and the lantern from the game's own; the three ENG-W6A cut are read from its sheet, never cut twice.
  * The one warning is told twice, by shape and motion, with the sound off: the otter's ears spring up, and Dot's cheeks swell out of the basket's gap.
  */
 import { trackAtlas } from './atlasLoader.ts';
@@ -16,8 +16,9 @@ export const BASKET_FRAMES = {
   foot: { w: 24, h: 12, n: 1, what: 'one of his feet, out from under it as he shuffles' },
   fish: { w: 40, h: 26, n: 2, what: 'one fish lying on the lid, two ways up' },
   raft: { w: 140, h: 40, n: 1, what: 'a raft of tied logs, its deck level, drawn at the queue\'s own width' },
-  post: { w: 54, h: 150, n: 1, what: 'a thick mooring post an otter stands on, its foot down in the water' },
-  lantern: { w: 34, h: 128, n: 2, what: 'a watcher\'s own lantern on its stick, beside him: dim; lit (he is the one who looks next)' },
+  post: { w: 136, h: 186, n: 1, what: 'a thick mooring post an otter stands on, its foot down in the water. PAINTED: the game\'s own (w6c)' },
+  stick: { w: 40, h: 136, n: 1, what: 'the tall stick a watcher\'s lantern hangs on, with its short arm: it holds the lamp over his head' },
+  lantern: { w: 30, h: 60, n: 2, what: 'a watcher\'s own lamp, hung over his shoulder: dim; lit (he is the one who looks next). PAINTED: the game\'s own (dressnew-w6)' },
   glow: { w: 180, h: 180, n: 1, what: 'the lit lantern\'s light' },
   beam: { w: 300, h: 150, n: 1, what: 'the light of an otter\'s look, from his face at its left down to the floor at its right' },
   ears: { w: 36, h: 18, n: 1, what: 'two small round ears sprung straight up, a little bigger than the otter\'s own' },
@@ -27,6 +28,8 @@ export const BASKET_FRAMES = {
   otter: { w: 128, h: 128, n: 6, what: 'an otter: on watch, looking away; ears up; his head turned round to look; falling over backwards at what he found; asleep on his back; embarrassed, sitting. Matt\'s own sheet' },
 } as const;
 export type BasketFrame = keyof typeof BASKET_FRAMES;
+/** drawn by code and baked here; the rest are pictures already */
+export type Baked = Exclude<BasketFrame, 'otter' | 'post' | 'lantern'>;
 /** the otter's pictures in their order on the sheet */
 export const OTTER = { idle: 0, ears: 1, look: 2, caught: 3, sleep: 4, blush: 5 } as const;
 export type OtterPose = keyof typeof OTTER;
@@ -50,12 +53,18 @@ const otters = sheet(new URL('../assets/w6/basket-otters.webp', import.meta.url)
 /** ENG-W6A's three (ringsArt.ts): rising, startled in the air, diving; each picture's top at its cell's top, 128 px a cell */
 const leapers = sheet(new URL('../assets/w6/rings-otter.webp', import.meta.url).href);
 
+/** the post, the lamp dim, the lamp lit (tools/art/w6basket/cut-props.py): each one's box on the sheet, at about twice its drawn size */
+const props = sheet(new URL('../assets/w6/basket-props.webp', import.meta.url).href);
+const PROPS = { post: { x: 0, y: 1, w: 272, h: 371, foot: 75, top: 13 }, dim: { x: 331, y: 166, w: 50, h: 100 }, lit: { x: 525, y: 166, w: 50, h: 100 } } as const;
+/** the lamp's middle: this far up its stick and out along the arm (px), over a standing otter's shoulder, never behind him */
+export const LAMP = { out: 9, up: 101 } as const;
+
 const baked = new Map<string, HTMLCanvasElement>();
 /** THE ONE LOOKUP: a frame by its name (and its state), baked at twice its drawn size. A painted one drops in here by the same name */
 function pic(name: BasketFrame, i = 0): HTMLCanvasElement | null {
   const key = `${name}${i}`, had = baked.get(key);
   if (had) return had;
-  if (typeof document === 'undefined' || name === 'otter') return null;
+  if (typeof document === 'undefined' || name === 'otter' || name === 'post' || name === 'lantern') return null;
   const f = BASKET_FRAMES[name], c = document.createElement('canvas');
   c.width = f.w * DENSITY;
   c.height = f.h * DENSITY;
@@ -68,10 +77,10 @@ function pic(name: BasketFrame, i = 0): HTMLCanvasElement | null {
 }
 /** bake what a stage's rows need as it starts, never in play */
 export function warmBaskets(): void {
-  otters(); leapers();
+  otters(); leapers(); props();
   for (const [n, f] of Object.entries(BASKET_FRAMES) as Array<[BasketFrame, { n: number }]>) for (let i = 0; i < f.n; i++) pic(n, i);
 }
-export const paintBasket = (name: Exclude<BasketFrame, 'otter'>, i: number, g: G): void => PAINT[name](g, BASKET_FRAMES[name].w, BASKET_FRAMES[name].h, i);
+export const paintBasket = (name: Baked, i: number, g: G): void => PAINT[name](g, BASKET_FRAMES[name].w, BASKET_FRAMES[name].h, i);
 
 const oval = (g: G, x: number, y: number, rx: number, ry: number, fill: string, line = 0, ink = INK) => { g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, 7); g.fillStyle = fill; g.fill(); if (line) { g.lineWidth = line; g.strokeStyle = ink; g.stroke(); } };
 /** woven straw inside the path already made: rows of short strokes, each row half a stroke along */
@@ -89,7 +98,7 @@ function weave(g: G, x0: number, y0: number, x1: number, y1: number, row: number
 function shade(g: G, w: number, h: number): void { g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(20, 30, 34, 0.58)'; g.fillRect(0, 0, w, h); g.globalCompositeOperation = 'source-over'; }
 /** his own: a step lighter than any other, so he never loses himself in the line */
 function lift(g: G, w: number, h: number): void { g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(255, 236, 190, 0.22)'; g.fillRect(0, 0, w, h); g.globalCompositeOperation = 'source-over'; }
-const PAINT: Record<Exclude<BasketFrame, 'otter'>, (g: G, w: number, h: number, i: number) => void> = {
+const PAINT: Record<Baked, (g: G, w: number, h: number, i: number) => void> = {
   basket(g, w, h, i) {
     const m = w / 2;
     if (i !== 1) oval(g, m, 13, 45, 10, DARK, 2.4);
@@ -154,20 +163,10 @@ const PAINT: Record<Exclude<BasketFrame, 'otter'>, (g: G, w: number, h: number, 
     g.fillStyle = INK; for (const x of [26, w - 34]) g.fillRect(x, 0, 9, h - 4);
     g.fillStyle = '#d8c08a'; for (const x of [27.5, w - 32.5]) for (let y = 1; y < h - 6; y += 6) g.fillRect(x, y, 6, 4);
   },
-  post(g, w, h) {
+  stick(g, w, h) {
     const m = w / 2;
-    g.beginPath(); g.moveTo(m - 20, 8); g.lineTo(m - 16, h); g.lineTo(m + 16, h); g.lineTo(m + 20, 8); g.closePath(); g.fillStyle = '#6d4f36'; g.fill(); g.lineWidth = 3; g.strokeStyle = INK; g.stroke();
-    g.strokeStyle = '#4c3624'; g.lineWidth = 2; for (const x of [-9, 0, 8]) { g.beginPath(); g.moveTo(m + x, 20); g.lineTo(m + x * 0.8, h); g.stroke(); }
-    oval(g, m, 9, 24, 7, '#a5825a', 3);
-    g.fillStyle = '#d8c08a'; g.fillRect(m - 19, 34, 38, 5); g.fillRect(m - 19, 42, 38, 5);
-  },
-  lantern(g, w, h, i) {
-    const m = w / 2;
-    g.lineCap = 'round'; g.strokeStyle = INK; g.lineWidth = 7; g.beginPath(); g.moveTo(m, 36); g.lineTo(m - 1, h); g.stroke(); g.strokeStyle = '#8a6844'; g.lineWidth = 3.4; g.beginPath(); g.moveTo(m, 36); g.lineTo(m - 1, h); g.stroke();
-    g.beginPath(); g.moveTo(m - 10, 9); g.lineTo(m + 10, 9); g.lineTo(m + 13, 34); g.lineTo(m - 13, 34); g.closePath(); g.fillStyle = i ? '#ffe08a' : '#6d6656'; g.fill(); g.lineWidth = 2.8; g.stroke();
-    if (i) oval(g, m, 23, 5, 8, '#fffbe6');
-    g.beginPath(); g.moveTo(m, 9); g.lineTo(m, 34); g.strokeStyle = INK; g.lineWidth = 1.8; g.stroke();
-    g.fillStyle = INK; g.fillRect(m - 14, 5, 28, 5); g.fillRect(m - 15, 33, 30, 5);
+    g.lineCap = 'round';
+    for (const [c, l] of [[INK, 7], ['#8a6844', 3.6]] as const) { g.strokeStyle = c; g.lineWidth = l; g.beginPath(); g.moveTo(m, 5); g.lineTo(m - 1, h); g.moveTo(m - 7, 8); g.lineTo(m + 13, 6); g.stroke(); }
   },
   glow(g, w, h) {
     const q = g.createRadialGradient(w / 2, h / 2, 6, w / 2, h / 2, w / 2);
@@ -192,7 +191,7 @@ for (const d of [-1, 1]) { const x = w / 2 + d * 11; oval(g, x, h / 2 + 2, 6.2, 
 };
 
 /** a frame with its middle's foot at (x, y); `a` how much of it shows */
-export function put(ctx: G, name: Exclude<BasketFrame, 'otter'>, i: number, x: number, y: number, sx = 1, sy = sx, a = 1): void {
+export function put(ctx: G, name: Baked, i: number, x: number, y: number, sx = 1, sy = sx, a = 1): void {
   const c = pic(name, i);
   if (!c || a <= 0.01) return;
   const f = BASKET_FRAMES[name], was = ctx.globalAlpha;
@@ -211,6 +210,19 @@ export function putOtter(ctx: G, pose: OtterPose, x: number, y: number, face: 1 
   ctx.save(); ctx.translate(x, y); ctx.scale(-1, 1);
   ctx.drawImage(s, OTTER[pose] * CELL, 0, CELL, CELL, -w / 2, -h, w, h);
   ctx.restore();
+}
+/** a mooring post, its top (where his feet are) at (x, y), drawn `down` px of it: the rest is under the rafts and the water */
+export function putPost(ctx: G, x: number, y: number, down: number): void {
+  const s = props(), f = PROPS.post, h = Math.min(f.h / 2, down);
+  if (!s) { ctx.fillStyle = '#6d4f36'; ctx.fillRect(x - 24, y, 48, h); return; }
+  ctx.drawImage(s, f.x, f.y, f.w, h * 2, x - f.foot / 2, y - f.top / 2, f.w / 2, h);
+}
+/** a watcher's lantern, its stick's foot at (x, y), the lamp hung out to `side` */
+export function putLantern(ctx: G, lit: boolean, x: number, y: number, side: 1 | -1): void {
+  const s = props(), f = lit ? PROPS.lit : PROPS.dim, { w, h } = BASKET_FRAMES.lantern, lx = x + side * LAMP.out;
+  if (side > 0) put(ctx, 'stick', 0, x, y); else { ctx.save(); ctx.translate(x, y); ctx.scale(-1, 1); put(ctx, 'stick', 0, 0, 0); ctx.restore(); }
+  if (!s) { ctx.fillStyle = lit ? '#ffe08a' : '#6d6656'; ctx.fillRect(lx - 10, y - LAMP.up - 14, 20, 28); return; }
+  ctx.drawImage(s, f.x, f.y, f.w, f.h, lx - w / 2, y - LAMP.up - h / 2, w, h);
 }
 /** the sitter in the air (ENG-W6A's cut): 0 rising, 1 startled, 2 diving; his top at y, no lower than `water` */
 export function putLeaper(ctx: G, i: 0 | 1 | 2, x: number, y: number, water: number): void {
