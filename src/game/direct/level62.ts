@@ -21,7 +21,7 @@ import { V_MOMENTS } from '../theV.ts';
 import { DOT_LINES } from '../dotLinesData.ts';
 
 /** the level's lines by their dotLinesData id (the lead's words, 12-23: a change is a text edit in that one row) */
-export const LINE_IDS_62 = { under: 'say.6-2.under', up: 'say.6-2.up', round: 'say.6-2.round', stroll: 'say.6-2.stroll', fruit: 'say.6-2.fruit', cross: 'say.6-2.cross' } as const;
+export const LINE_IDS_62 = { under: 'say.6-2.under', up: 'say.6-2.up', round: 'say.6-2.round', stroll: 'say.6-2.stroll', fruit: 'say.6-2.fruit', inch: 'say.6-2.inch', cross: 'say.6-2.cross' } as const;
 const line = (id: string): string => {
   const r = DOT_LINES.find((q) => q[0] === id);
   if (!r?.[5]) throw new Error(`6-2: no line '${id}' in dotLinesData.ts`);
@@ -59,10 +59,12 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
   const flag = (px: number, up: number) => { b.flags!.push({ x: px, floor: Y(up) }); if (easy) b.hearts!.push({ x: px + 70, floor: Y(up) }); };
   const open = (v: Partial<VRowOf> = {}) => { gray = { x0: x, roots: [], v }; };
   /** a root in the gray, `g` px on from where he is; petals over the gap */
-  const root = (g: number, w: number, up: number, name?: string): readonly [number, number] => {
+  const root = (g: number, w: number, up: number, name?: string, bare = false): readonly [number, number] => {
     // (Easy: its gaps are shorter, so a double jump flies past a short root: none is under 210 there)
     const x0 = x + gap(g), at = [x0, x0 + (easy ? Math.max(w, 210) : w)] as const;
-    arc(x, x0, up); gray!.roots.push({ x0, x1: at[1], up }); x = at[1]; b.x1 = x;
+    // (off a claw's root he drops to it: the petal is over where he lands, clear of the knob)
+    if (b.clawRoots?.some((q) => q.x1 === x)) petal(x0 + 70, up, 60); else if (!bare) arc(x, x0, up);
+    gray!.roots.push({ x0, x1: at[1], up }); x = at[1]; b.x1 = x;
     if (name) marks.roots[name] = at;
     return at;
   };
@@ -137,7 +139,7 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     const f = bank(300, 66); flag(f[0] + 90, 66);
     open(); marks.fruit.push(x + gap(82) / 2);
     b.says!.push({ x: f[1] - 150, text: LINES_62.fruit, teach: true, passX: f[1] + 260 });
-    const over = x + 150, low = root(82, 560, WET, 'low');
+    const over = x + 150, low = root(82, 560, WET, 'low', true);
     for (const dx of [120, 230, 340, 450]) petal(low[0] + dx, WET);
     root(82, 260, WET); petal(x - 130, WET); root(82, 230, 30); root(82, 130, DRY);
     // (the high road, laid over the low one)
@@ -148,12 +150,13 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
 
   if (on(6)) {
     // THE HEART. Nothing else is here: no petal beneath, no card, no second thing. The first root is a hand higher, so the first meeting cannot cost;
-    // it ends plain, so he comes to rest there by himself. The second, a hand lower: only being still saves him
+    // past its tree it ends in the open: he comes to rest there, and up is the way on. The second, a hand lower: only being still saves him
     beat('6 an inch short');
     const f = bank(160, 66); flag(f[0] + 80, 66); bank(140, 100);
     open(); root(72, 100, DRY);
-    claw(40, 380, CLEAR, { trunk: [110, 290], stumps: [[316, 380]], name: 'first' });
-    claw(100, 640, SHORT, { trunk: [0, 190], stumps: [[310, 400], [500, 594]], knob: true, name: 'inch' });
+    const one = claw(40, 390, CLEAR, { trunk: [110, 290], name: 'first' });
+    b.says!.push({ x: one[0], text: LINES_62.inch, story: 'Pokey', on: V_MOMENTS.short });
+    claw(90, 700, SHORT, { trunk: [130, 310], stumps: [[420, 500], [590, 654]], knob: true, name: 'inch' });
     root(60, 150, 24); shut(82, 66);
   }
 
