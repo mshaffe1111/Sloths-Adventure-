@@ -53,6 +53,9 @@ export interface FirefliesRow {
   /** the dry stretch where they settle on him */
   settle?: { x0: number; x1: number };
 }
+/** WAIT FOR ME: he who swims on out of a floating lantern's circle, ahead of it, this many times and is put back each time, is shown what to do: Flicker sits still in it and
+ *  goes dark for as long as Pokey is ahead of him and still going, and shines, sparks round him, when he waits or falls back beside him. It ends the first time he keeps in the circle `keeps` s. No card, and nothing else changes */
+export const RUSH = { times: 3, keeps: 3, fast: 40, ahead: 0.12, over: 0.3, dim: 0.75 } as const;
 /** A NIGHT over a beat (direct/lay.ts Beat.nights): how dark it is with every firefly at home (0..NIGHT.most; Easy NIGHT.easy of it); each scattered bunch
  *  adds NIGHT.step. A beat with none has no dark of its own (its `dark` row says it, and another piece how deep; the lights are cut in that) */
 export interface NightRow { night: number }

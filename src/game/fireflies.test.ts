@@ -16,7 +16,7 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 import { layDirect, type DirectLayout } from './direct/lay.ts';
 import { threadFixtureConfig, threadFixtureFor, threadFixtureLevel } from './threadFixtureStage.ts';
 import { GLOW_ROW, GLOW_TOY, GLOW_TOYS, glowToyLayout, REST_ROW, REST_TOY, restToyLayout } from './direct/firefliesHarness.ts';
-import { BUG, bumped, FIREFLIES_MOMENTS, homeAt, nightNow, SETTLE, waitFor, type Bunch, type FirefliesRow } from './fireflies.ts';
+import { BUG, bumped, FIREFLIES_MOMENTS, homeAt, nightNow, SETTLE, waitFor, type Bunch, type FirefliesRow, RUSH } from './fireflies.ts';
 import { BUG_FRAMES, paintBug, type BugFrame } from './firefliesArt.ts';
 import { setDifficulty } from './difficulty.ts';
 import { engineGuideLine } from './dotLines.ts';
@@ -186,6 +186,25 @@ test('the boat comes to whatever he stands on: fall anywhere on its way, and he 
   });
 });
 
+test('wait for me: he who swims on ahead of the boat and is put back three times sees Flicker dim while he hurries and brighten while he waits; it ends when he has kept in the circle; both settings', () => {
+  each(REST_TOY, (s) => {
+    const T = REST_ROW.wide, r = start(REST_TOY, T.stand[1] - 60), w = bugs(r);
+    run(r, 3);
+    assert.equal(mode(w), 'sit');
+    // (the thumb held to the right, every time)
+    let tries = 0, was = w.rushed;
+    for (let i = 0; i < 6000 && w.rushed < RUSH.times; i++) { assert.equal(w.dim, 0, `${s}: nothing before the third`); r.frame({ right: true }); if (w.rushed !== was) { tries++; was = w.rushed; } // (Easy lets him swim the last stretch in the dark: back to the start with him)
+      if (r.p.x > T.x1) { put(r, T.stand[1] - 60); run(r, 4); } }
+    assert.equal(tries, RUSH.times, `${s}: three times ahead of it, three times back`);
+    let low = 0; for (let i = 0; i < 60; i++) { r.frame({ right: true }); low = Math.max(low, w.dim); }
+    assert.ok(low > 0.95, `${s}: he hurries, Flicker dims (${low})`);
+    run(r, 4);
+    assert.equal(w.dim, 0, `${s}: he waits, Flicker shines`);
+    // (now he goes with it: only on when he has fallen behind its middle)
+    for (let i = 0; i < 1500 && w.rushed; i++) { const l = w.lanterns[0]; r.frame(r.p.grounded || r.p.x < l.x - 20 ? { right: true } : {}); }
+    assert.equal(w.rushed, 0, `${s}: he kept in the circle, and it is over`);
+  });
+});
 test('Dot is away: none of the engine\'s own lines, only the level\'s by their speakers; a line of hers is refused', () => {
   const away = (say: { text: string; story?: 'Pokey' | 'Dot' }) => (s: Setting): DirectLayout => { const L = glowToyLayout(s); L.dotAway = true; L.beats[0].says = [{ x: 500, ...say }]; return L; };
   setDifficulty('normal');
