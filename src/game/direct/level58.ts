@@ -86,7 +86,7 @@ export function build58(s: Setting): { layout: DirectLayout; marks: Marks58 } {
    *  other step (the good line) */
   const run = (kinds: string, ys: number[], apart = APART): MoonStepRow[] => {
     const st = [...kinds].map((k, i) => step(x + OFF + W / 2 + i * apart, ys[i], k));
-    ys.forEach((y, i) => petal(x + OFF + W / 2 + i * apart + (i % 2 ? apart / 2 : 0), y, i % 2 ? 128 : i === 0 && kinds[0] !== 'b' ? 112 : 78));
+    ys.forEach((y, i) => petal(x + OFF + W / 2 + i * apart + (i % 2 ? apart / 2 : 0), y, i % 2 ? 128 : i === 0 && kinds[0] !== 'b' ? (kinds.startsWith('lb') ? 128 : 112) : 78));
     x += OFF + kinds.length * apart;
     b.x1 = x;
     return st;
@@ -273,8 +273,8 @@ export function build58(s: Setting): { layout: DirectLayout; marks: Marks58 } {
   };
   road(340, 1120, 220); petal(x - 200, 1120);
   // (a flag on the first bank between: thirteen hops with none was the longest way back in the level, and a late thumb, read with
-  //  tools/difficulty/hand.ts, went back over it three or four times; 12-23)
-  wave([['bllb', [1095, 1048, 1060, 1010], 1008, 110], ['llb', [1015, 965, 940], 944], ['llb', [952, 900, 878]]], 1120);
+  //  tools/difficulty/hand.ts, went back over it three or four times; and the middle step of the third flower is whole, the lead, 12-23)
+  wave([['bllb', [1095, 1048, 1060, 1010], 1008, 110], ['llb', [1015, 965, 940], 944], ['lbb', [952, 900, 878]]], 1120);
   road(160, 878, 60); petal(x - 60, 878); road(170, 890); petal(x - 60, 890); heart(x - 130, 890);
   {
     const lip = x;

@@ -411,8 +411,7 @@ function warmPosts(ctx: Ctx, run: W5Moon, light: readonly LightStop[] | undefine
 const springy = (u: number) => (u >= 1 ? 1 : 1 - Math.pow(1 - u, 3) * Math.cos(u * 5.2));
 
 /** the soft light over (x, y), as `put` draws it, kept at the screen's own pixels and stamped (softStamp.ts): for one that holds its size, however it
- *  moves or brightens. `name`: one picture is kept for each (a wide one is some megabytes, so the flowers' pools share a few, handed on along the way) */
-const POOLS = 3;
+ *  moves or brightens. `name`: one picture is kept for each (a wide one is some megabytes, so the flowers' pools share a few, handed on along the way: poolSlot) */
 function shine(ctx: Ctx, name: string, x: number, y: number, alpha: number, kx: number, ky = kx): void {
   const cv = alpha > 0.01 ? art('light') : null;
   if (!cv) return;
@@ -436,22 +435,45 @@ export function drawMoonPosts(ctx: Ctx, run: W5Moon, view: { x0: number; x1: num
   }
 }
 
+/** THE LIGHT WANES: over the last part of its time a flower slowly folds, its glow sinks and its petals fold a little with it, before anything goes. So
+ *  he sees how late in the light it is, and waits for the next rather than set out on two petals with time for one (the lead, 12-23: "a timing he cannot
+ *  see"; by the hand 10 in 100 fell so at the first drop, and 0 of those who would not set out in the last part of the light). Look only: every
+ *  petal holds him as before. Each number: how much of it is gone at the end */
+const WANE = { from: 0.3, glow: 0.75, bloom: 0.34, petal: 0.2, pale: 0.3 };
+/** 0 while there is time, up to 1 at the end of the light, and so till it is shut */
+export const waned = (b: Pick<Breath, 'phase' | 'u'>): number => {
+  const u = b.phase === 'light' ? Math.max(0, (b.u - WANE.from) / (1 - WANE.from)) : b.phase === 'going' ? 1 : 0;
+  return u * u * (3 - 2 * u);
+};
+/** the flowers' pools share POOLS kept pictures. Two of one width share one; a new width takes the one longest out of sight. (They went round by the
+ *  flowers' order: at 5-8's wave six flowers in sight fought over three pictures of other widths, and each was stretched anew every frame, 12-23) */
+const POOLS = 4;
+const pools: Array<{ w: number; at: number }> = [];
+let poolClock = 0;
+export function poolSlot(w: number, slots = pools): number {
+  const now = ++poolClock;
+  let i = slots.findIndex((q) => q.w === w);
+  if (i < 0) i = slots.length < POOLS ? slots.length : slots.reduce((a, q, k) => (q.at < slots[a].at ? k : a), 0);
+  slots[i] = { w, at: now };
+  return i;
+}
+
 /** behind him: the light, the flowers, the steps */
 export function drawMoonBack(ctx: Ctx, run: W5Moon, t: number, view: View, light?: readonly LightStop[]): void {
   warmPosts(ctx, run, light);
   const vis = (x: number, pad: number) => x > view.x0 - pad && x < view.x1 + pad;
   run.moons.forEach((m, i) => {
     if (m.follow) return drawGreat(ctx, run, m, i, t, view, light);
-    const b = run.breath(m), lit = m.dark ? 0 : b.lit;
+    const b = run.breath(m), lit = m.dark ? 0 : b.lit, late = m.dark ? 0 : waned(b), glow = lit * (1 - WANE.glow * late), open = lit * (1 - WANE.bloom * late);
     const mid = (m.pool.x0 + m.pool.x1) / 2, w = m.pool.x1 - m.pool.x0;
     const ys = m.steps.map((q) => q.y), low = Math.max(...ys);
     // (its light on the valley: one wide soft pool over its steps, breathing with it, and the bloom's own glow)
-    if (lit > 0.02 && vis(mid, w)) shine(ctx, `pool ${i % POOLS}`, mid, low - 90, lit * 0.62, (w + 160) / 256, 470 / 256);
+    if (lit > 0.02 && vis(mid, w / 2 + 80)) shine(ctx, `pool ${poolSlot(w)}`, mid, low - 90, glow * 0.62, (w + 160) / 256, 470 / 256);
     if (vis(m.x, 160 * (m.size ?? 1))) {
       if (m.dark) put(ctx, 'dark', m.x, m.y + 3);
       else {
         const sway = Math.sin(t * 1.1 + m.x) * 0.012, big = m.size ?? 1;
-        if (lit > 0.02) shine(ctx, `bloom ${big}`, m.x, m.y - 128 * big, lit * 0.9, 1.25 * big);
+        if (lit > 0.02) shine(ctx, `bloom ${big}`, m.x, m.y - 128 * big, glow * 0.9, 1.25 * big);
         ctx.save();
         ctx.translate(m.x, m.y + 3);
         ctx.rotate(sway);
@@ -461,10 +483,10 @@ export function drawMoonBack(ctx: Ctx, run: W5Moon, t: number, view: View, light
         const left = b.phase === 'shade' ? (1 - b.u) * MOON5[run.setting].shade : 0, soon = b.phase === 'shade' ? Math.max(0, 1 - left / 1.1) : 0;
         const pulse = b.phase === 'shade' ? 0.25 * (0.5 + 0.5 * Math.sin(b.u * MOON5[run.setting].shade * 2.4 - 1.5)) * (1 - soon) + soon * (0.5 - 0.5 * Math.cos(soon * Math.PI * 4)) : 0;
         if (pulse > 0.02) put(ctx, 'light', 0, -128, 0.75 * pulse, 0.55 + 0.25 * pulse, 0.7 + 0.25 * pulse);
-        if (lit < 0.42) put(ctx, 'bud', 0, 0, Math.min(1, (0.42 - lit) * 9), 1 + 0.16 * lit + 0.045 * pulse, 1 + 0.05 * lit + 0.02 * pulse);
+        if (open < 0.42) put(ctx, 'bud', 0, 0, Math.min(1, (0.42 - open) * 9), 1 + 0.16 * open + 0.045 * pulse, 1 + 0.05 * open + 0.02 * pulse);
         // (a larger one from the great flower's bake, twice the pixels)
         const k = big > 1 ? 0.5 : 1;
-        if (lit > 0.3) put(ctx, big > 1 ? 'great' : 'open', 0, 0, Math.min(1, (lit - 0.3) * 8), (0.5 + 0.5 * lit) * k, (0.8 + 0.2 * lit) * k);
+        if (open > 0.3) put(ctx, big > 1 ? 'great' : 'open', 0, 0, Math.min(1, (open - 0.3) * 8), (0.5 + 0.5 * open) * k, (0.8 + 0.2 * open) * k);
         ctx.restore();
       }
     }
@@ -493,13 +515,13 @@ export function drawMoonBack(ctx: Ctx, run: W5Moon, t: number, view: View, light
         const grow = b.phase === 'coming' ? 0.35 + 0.65 * springy(b.u) : b.phase === 'going' ? 1 - 0.3 * Math.max(0, b.u - MOON5_STEP.tell) : 1;
         const a = b.phase === 'coming' ? Math.min(1, b.u * 3) : b.phase === 'going' ? 1 - 0.65 * Math.max(0, (b.u - 0.6) / 0.4) : 1;
         const at = order[k] * lap, since = b.phase === 'coming' ? b.u * T.over - at : b.phase === 'going' ? T.over * (1 - b.u) - at : 9;
-        const glow = Math.max(0, Math.min(1, since / 0.35));
+        const near = Math.max(0, Math.min(1, since / 0.35)) * (1 - WANE.glow * late);
         // (as it reaches a step it flares a moment, then settles)
         const flare = b.phase === 'coming' && since > 0 ? Math.max(0, 1 - since / 0.6) : 0;
-        if (flare > 0) put(ctx, 'light', q.x, y + 2 - 10 * flare, Math.min(1, (0.8 + 0.6 * flare) * glow), (0.72 + 0.5 * flare) * kx, 0.4 + 0.5 * flare);
-        else shine(ctx, `step ${q.w}`, q.x, y + 2, 0.8 * glow, 0.72 * kx, 0.4);
+        if (flare > 0) put(ctx, 'light', q.x, y + 2 - 10 * flare, Math.min(1, (0.8 + 0.6 * flare) * near), (0.72 + 0.5 * flare) * kx, 0.4 + 0.5 * flare);
+        else shine(ctx, `step ${q.w}`, q.x, y + 2, 0.8 * near, 0.72 * kx, 0.4);
         if (flare > 0.05) drawFx(ctx, `spark${Math.floor(t * 12 + k) % 6}` as 'spark0', q.x, y - 16 - 26 * (1 - flare), 34, { alpha: flare });
-        put(ctx, 'petal', q.x + shiver, y, a, kx * grow, 0.55 + 0.45 * grow);
+        put(ctx, 'petal', q.x + shiver, y, a * (1 - WANE.pale * late), kx * grow * (1 - WANE.petal * late), 0.55 + 0.45 * grow);
       }
     });
   });

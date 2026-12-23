@@ -65,6 +65,8 @@ const SCENES = {
       ['2b-posts-on-the-ground', async (n) => go(n, 4300, 1070, { at: 0.5, wait: 300 })],
       ['3a-arch', async (n) => go(n, ...by(3, 0, LIT))],
       ['3b-dip', async (n) => go(n, ...by(3, 1, 0.4))],
+      ['3c-light-early', async (n) => go(n, ...by(3, 0, 4.1, { wait: 200 }))],
+      ['3d-light-late', async (n) => go(n, ...by(3, 0, 6.5, { wait: 200 }))],
       ['4a-part', async (n) => go(n, B[4] + 290, 1010, { at: LIT, wait: 400 })],
       ['4b-middle-flower', async (n) => go(n, M.middle - 150, 1040, { at: LIT + 3.4, wait: 400 })],
       ['5a-over-the-shade', async (n) => go(n, ...by(5, 0, LIT))],
@@ -87,6 +89,7 @@ const SCENES = {
       ['8b-the-great-flower', async (n) => go(n, M.flower - 200, 428, { wait: 1800 })],
       ['9a-he-looks', async (n) => go(n, M.lip - 40, 428, { wait: 200 })],
       ['9aa-walked-to-the-lip', async (n) => { await go('9aa-0-by-the-flower', M.flower + 40, 428, { wait: 1200 }); for (let i = 0; i < 40; i++) { if (await h.read((x) => window.__engine().player.x > x, M.lip - 70)) break; await h.key('ArrowRight', 100); } await h.shot(n); await h.step(3000); await h.shot('9ab-stood-there-3-s'); }],
+      ['9ac-back-after-a-fall', async (n) => { const [x, f] = [M.lip - 40, 428]; await go(n, x, f, { wait: 4000 }); }],
       ['9b-it-follows', async (n) => { await h.key('ArrowRight', 2600); await h.shot(n); }],
       ['9c-the-stairs', async (n) => { await h.key('ArrowRight', 4600); await h.shot(n); }],
     ];

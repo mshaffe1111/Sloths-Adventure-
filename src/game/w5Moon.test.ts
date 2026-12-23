@@ -22,7 +22,7 @@ import { flickerGone, MOON_MOMENT, MOON5_SIZE, breathAt, breathOf, DARK5, FOLLOW
 import { SOFT, W5_TEACH } from './w5Kit.ts';
 import type { W5Play } from './w5Play.ts';
 import { barkAt, MOOD_LOOK } from './w5LightLook.ts';
-import { barkStops } from './w5MoonLook.ts';
+import { barkStops, poolSlot } from './w5MoonLook.ts';
 import { GuideQueue, hushAll, type GuideLine } from './dotGuide.ts';
 import type { DirectLayout, Setting } from './direct/lay.ts';
 import type { Platform } from './types.ts';
@@ -473,4 +473,15 @@ test("set back from a seat on a light-only petal, he is never left on one about 
     C.back = 0;
     try { const red = sweep(s); assert.ok(red.dropped > 0, `${s}: planted: RED`); t.diagnostic(`${s}: ${now.asked} set-backs, none left on a folding one, ${now.furthest.toFixed(0)} px at the furthest; planted ${red.dropped}`); } finally { C.back = was; }
   }
+});
+
+test("the flowers' pools share a few kept pictures and never fight over one: at 5-8's wave (DIRECT-58, 12-23) four widths in sight, frame after frame, keep each its own", () => {
+  const slots: Array<{ w: number; at: number }> = [], frame = () => [522, 265, 265, 265, 357, 799].map((w) => poolSlot(w, slots));
+  const first = frame();
+  for (let i = 0; i < 5; i++) assert.deepEqual(frame(), first);
+  assert.equal(new Set(first).size, 4);
+  // (a new width takes the one longest out of sight, and no fifth picture is ever kept)
+  frame(); poolSlot(265, slots); poolSlot(357, slots); poolSlot(799, slots);
+  assert.equal(poolSlot(1186, slots), first[0]);
+  assert.equal(slots.length, 4);
 });
