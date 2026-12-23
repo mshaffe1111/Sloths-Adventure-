@@ -1,0 +1,9 @@
+// every ledge end in every room: he is put on it and runs off with the thumb down for 1.5 s. Where is he, and is he out by the door?
+import '../../src/game/headlessDom.ts';
+import { chairToy } from '../../src/game/direct/chairsToy.ts';
+import { DT } from '../../src/game/realPlay.ts';
+import { BRINK_ROOMS, BRINK_TOY, brinkRooms } from '../../src/game/direct/brinkHarness.ts';
+import { lies } from '../../src/game/roller.ts';
+for (const room of BRINK_ROOMS as any[]) { if (room.slope) continue; for (const [a, b, up, th] of room.floors) { if (!th) continue; for (const d of [-1, 1]) { const end = d < 0 ? a : b; if (end <= 0 || end >= room.w) continue; const sim = chairToy(BRINK_TOY, () => brinkRooms([room]), 'normal') as any, p = sim.p, piece = sim.e.pieces.find((q: any) => q.kind === 'roller'), E = piece.rows[0].edges, X = E.bounds[0], was = lies(E, piece.stones);
+  p.x = X + end - d * 60; p.y = 1000 - up; p.vx = p.vy = 0; let min = 1e9, max = -1e9, hole = 0; for (let i = 0; i < 20 && !p.grounded; i++) sim.frame({}); const t: string[] = []; let out = 0, laughed = 0; for (let k = 0; k < 2.6 / DT; k++) { sim.frame(d < 0 ? { left: true } : { right: true }); if (p.grounded && p.y > 1040) hole = 1; min = Math.min(min, p.x - X); max = Math.max(max, p.x - X); if (!out && (p.x < X - 20 || p.x > X + room.w + 20)) out = k * DT; if (!laughed && piece.log.some((e: any) => e.what === 'laugh' || e.what === 'wake')) laughed = k * DT; }
+  console.log(`room ${room.n}: off the ledge at ${end},${up} to the ${d < 0 ? 'left' : 'right'}, thumb down: ends at x ${Math.round(p.x - X)}, ${Math.round(1000 - p.y)}${hole ? ', in a hole' : ''}${out ? `, OUT BY THE DOOR after ${out.toFixed(1)} s` : ''}${laughed ? `, the room starts to laugh at ${laughed.toFixed(1)}` : ''}  (${was} -> ${lies(E, piece.stones)})`); } } }

@@ -1,0 +1,12 @@
+// each room's first pushes really made (by brinkHand's rules: the stones put where they lie after them), then off the ledge with the thumb down 1.2 s, then he turns round at once and comes back. What is left of the work?
+import '../../src/game/headlessDom.ts';
+import { chairToy } from '../../src/game/direct/chairsToy.ts';
+import { DT } from '../../src/game/realPlay.ts';
+import { BRINK_ROOMS, BRINK_TOY, brinkRooms } from '../../src/game/direct/brinkHarness.ts';
+import { lies } from '../../src/game/roller.ts';
+const CASES: any = { '1': [[[ 'L', 360, 240, -1 ]], [160, 240, -1]], '3': [[['S', 360, 240, -1]], [240, 240, -1]], '4': [[['L', 440, 480, -1]], [320, 480, -1]], '5': [[['S', 280, 480, 1], ['S', 440, 240, -1], ['L', 120, 480, 1]], [400, 240, -1]], '6': [[['S', 440, 0, -1], ['S', 360, 240, 1], ['S', 440, 0, -1], ['L', 200, 240, -1]], [160, 240, -1]] };
+for (const room of BRINK_ROOMS as any[]) { const c = CASES[room.n]; if (!c) continue; const sim = chairToy(BRINK_TOY, () => brinkRooms([room]), 'normal') as any, p = sim.p, piece = sim.e.pieces.find((q: any) => q.kind === 'roller'), E = piece.rows[0].edges, X = E.bounds[0], key = () => lies(E, piece.stones), start = key(); let ok = true;
+  const put = (x: number, up: number) => { p.x = X + x; p.y = 1000 - up; p.vx = p.vy = 0; p.climbing = false; };
+  for (const [k, mid, up, d] of c[0]) { const q = piece.stones.find((z: any) => lies(E, [z]) === `${k}${mid},${up}`); if (!q) { ok = false; console.log('  no', k, mid, up, key()); break; } put(mid - d * (q.s.size / 2 + 26), up); for (let i = 0; i < 12 / DT && !['tip', 'fall', 'in'].includes(q.r.phase); i++) sim.frame(d < 0 ? { left: true } : { right: true }); put(mid - d * (q.s.size / 2 + 26), up); for (let i = 0; i < 6 / DT && !piece.stones.every((z: any) => ['sleep', 'in'].includes(z.r.phase)); i++) sim.frame({}); }
+  const done = key(), [edge, up, d] = c[1]; put(edge - d * 60, up); for (let i = 0; i < 10; i++) sim.frame({}); let out = 0, i = 0; for (; i < 1.5 / DT && !out; i++) { sim.frame({ left: true }); if (p.x < X - 40) out = i * DT; } for (let j = 0; j < .35 / DT; j++) sim.frame({ left: true }); for (let j = 0; j < 7 / DT; j++) sim.frame(p.x < X + 20 ? { right: true } : {});
+  console.log(`room ${room.n}: after ${c[0].length} pushes ${done}; off the edge at ${edge} with the thumb down${out ? `, out after ${out.toFixed(1)} s` : ''}; back at once: ${key()}  ${key() === start && done !== start ? 'ALL THE WORK GONE' : key() === done ? 'kept' : 'changed'}`); }
