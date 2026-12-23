@@ -21,10 +21,12 @@ import { HABITS, HANDS, type Who } from './hand2.ts';
 
 type Setting = 'normal' | 'easy';
 const DT = 1 / 30, LIMIT = 60;
-/** his body is out of a pour's reach this far past its end (px), and he stops this much short of that; he sees a table coming from here, a run's 0.4 s off (px) */
-const REACH = POUR.half + POUR.body, SHORT = 16, SEES = 130;
-export interface Road { x0: number; x1: number; y: number; pours: Pourer[]; cloths: Cloth[]; hot: boolean; /** a wilted flower on it: he goes to it, and waters it by the butler's own pour */ flower?: Thirsty }
-export interface RoadResult { who: Who; n: number; /** pours that cost him a heart; pours that only sat him down (all of them on Easy, any under a cloth) */ hearts: number; sits: number; clean: number; fell: number; lost: number; at: Record<string, number>; seconds: number }
+/** his body is out of a pour's reach this far past its end (px), and he stops this much short of that; he ducks for a table from somewhere in SEES before it (px): nobody does it at the same place twice */
+const REACH = POUR.half + POUR.body, SHORT = 16, SEES = [50, 150] as const;
+export interface Road { x0: number; x1: number; y: number; pours: Pourer[]; cloths: Cloth[]; hot: boolean; /** a wilted flower on it: he goes to it, and waters it by the butler's own pour */ flower?: Thirsty; /** in a room he goes from its door in to its door out */ dir?: 1 | -1 }
+export interface RoadResult { who: Who; n: number; /** pours that cost him a heart; pours that only sat him down (all of them on Easy, any under a cloth) */ hearts: number; sits: number; /** in a room (5-9): sent back to its door */ sent: number; clean: number; fell: number; lost: number; at: Record<string, number>; seconds: number }
+interface Rooms { misses: number; at: number; row: { rooms: Array<{ x0: number; x1: number; top: number; bottom: number; door: { x: number; floor: number }; out: { x: number } }> } }
+const roomsOf = (sim: RealPlay): Rooms | undefined => (sim.e as unknown as { w5?: { rooms?: Rooms } }).w5?.rooms;
 const rudeOf = (sim: RealPlay): RudePlay | undefined => (sim.e as unknown as { w5?: { rude?: RudePlay } }).w5?.rude;
 
 // (a road is found on one play and walked on others: its rows by where they are, not by which object)
@@ -44,15 +46,19 @@ export function roads(sim: RealPlay): Road[] {
     r.x1 = Math.max(r.x1, ...r.cloths.map((c) => c.x1));
     r.flower = (w?.thirsty ?? []).find((f) => f.y === r.y && f.x > r.x0 && f.x < r.x1 + 60);
   }
+  for (const r of out) {
+    const m = roomsOf(sim)?.row.rooms.find((q) => r.x0 > q.x0 && r.x1 < q.x1 && Math.abs(q.door.floor - r.y) < 5);
+    if (m) r.dir = m.out.x > m.door.x ? 1 : -1;
+  }
   return out.sort((a, b) => a.x0 - b.x0);
 }
 
 /** `n` goes along a road by one hand, `dir` the way he goes */
-export function road(make: () => RealPlay, r: Road, who: Who, n = 200, dir: 1 | -1 = 1, seed = 58): RoadResult {
+export function road(make: () => RealPlay, r: Road, who: Who, n = 200, dir: 1 | -1 = r.dir ?? 1, seed = 58): RoadResult {
   const H = HANDS[who];
   let s = seed;
   const rnd = () => (s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 4294967296;
-  const res: RoadResult = { who, n, hearts: 0, sits: 0, clean: 0, fell: 0, lost: 0, at: {}, seconds: 0 };
+  const res: RoadResult = { who, n, hearts: 0, sits: 0, sent: 0, clean: 0, fell: 0, lost: 0, at: {}, seconds: 0 };
   let sim = make();
   const start = dir > 0 ? r.x0 - 150 : r.x1 + 150, goal = r.flower ? r.flower.x : dir > 0 ? r.x1 + 90 : r.x0 - 90, easy = !!(sim.e as unknown as { easy?: boolean }).easy;
   for (let c = 0; c < n; c++) {
@@ -63,7 +69,7 @@ export function road(make: () => RealPlay, r: Road, who: Who, n = 200, dir: 1 | 
     sim.stand(start - dir * rnd() * 20, r.y);
     sim.wait(1 + rnd() * 6);
     const t0 = sim.t, hit = r.pours.map(() => false), looks = new Map<number, { late: number; blind: boolean; seen: boolean; t: number }>();
-    let duck = -1, caught = 0, end = '', ducking = false, away = -1, dozed = false;
+    let duck = -1, sees = SEES[0] + rnd() * (SEES[1] - SEES[0]), caught = 0, end = '', ducking = false, away = -1, dozed = false, missed = roomsOf(sim)?.misses ?? 0;
     const flower = r.flower ? rude.view.w.thirsty!.findIndex((f) => f.x === r.flower!.x && f.y === r.y) : -1;
     for (let i = 0; i < LIMIT / DT && !end; i++) {
       const p = sim.p, v = rude.view, pad: { left?: boolean; right?: boolean; down?: boolean } = {}, on = () => { pad[dir > 0 ? 'right' : 'left'] = true; };
@@ -86,16 +92,16 @@ export function road(make: () => RealPlay, r: Road, who: Who, n = 200, dir: 1 | 
         if (go) l.t = 1e9; else if (l.t < 1e8) stop = true;
       }
       if (!stop) on();
-      if (cloth && !under && mouth < SEES && mouth > -HALF * 2) {
+      if (cloth && !under && mouth < sees && mouth > -HALF * 2) {
         if (duck < 0) duck = rnd() * H.late;
         duck -= DT;
         if (duck <= 0) { duck = 0; ducking = true; }
       }
-      if (under) { duck = -1; }
+      if (under) { if (duck >= 0) sees = SEES[0] + rnd() * (SEES[1] - SEES[0]); duck = -1; }
       if (ducking && !stop) pad.down = true;
       if (ducking && !under && !cloth) ducking = false;
       if (ducking && under) ducking = true;
-      if (ducking && !under && mouth > SEES) { ducking = false; duck = -1; }
+      if (ducking && !under && mouth > SEES[1]) { ducking = false; duck = -1; }
       // (AT THE FLOWER: he stands by it as bait; when he sees the pot tip he steps out from under it, back the way he came, his lateness after; and in again as it rests)
       if (flower >= 0 && Math.abs(goal - p.x) < 180 && !under) {
         const s = r.pours.filter((b) => goal > b.x0 - REACH && goal < b.x1 + REACH).map((b) => v.pourers[pourAt(v.w, b)])[0];
@@ -117,6 +123,8 @@ export function road(make: () => RealPlay, r: Road, who: Who, n = 200, dir: 1 | 
         if (h && !hit[k] && b.hot && !easy && rude.view.under < 0) { caught++; const at = `x ${Math.round(q.x / 50) * 50}`; res.at[at] = (res.at[at] ?? 0) + 1; }
         hit[k] = h;
       });
+      const gone = roomsOf(sim)?.misses ?? 0;
+      if (gone > missed) { caught++; res.sent += gone - missed; missed = gone; ducking = false; duck = -1; looks.clear(); away = -1; res.at['back at the door'] = (res.at['back at the door'] ?? 0) + 1; }
       if (rude.dozing && !dozed) res.sits++;
       dozed = rude.dozing;
       if (flower >= 0 && bloomUp(rude.view.thirsty[flower])) end = 'over';
@@ -124,7 +132,7 @@ export function road(make: () => RealPlay, r: Road, who: Who, n = 200, dir: 1 | 
       if (sim.died || q.y > r.y + 160) end = 'fell';
       else if ((q.x - goal) * dir >= 0) end = 'over';
     }
-    res.hearts += caught;
+    if (!r.dir) res.hearts += caught;
     if (end === 'over' && !caught) res.clean++;
     if (end === 'fell') res.fell++;
     if (!end) res.lost++;
@@ -147,7 +155,7 @@ function nextWet(r: Road, x: number, dir: 1 | -1, inCloth?: Cloth): { d: number;
   const n = all.filter((q) => near(q) >= -4).sort((q, w) => near(q) - near(w))[0];
   return n ? { d: near(n), key: Math.round(n.a), pours: n.p } : null;
 }
-export const sayRoad = (r: RoadResult): string => `${r.who.padEnd(8)} ${String(Math.round((100 * (r.n - r.clean)) / r.n)).padStart(3)} in 100 lose a heart or do not get over; hearts ${(r.hearts / r.n).toFixed(2)} a go, sat down ${(r.sits / r.n).toFixed(2)}${r.fell ? `, ${r.fell} fell` : ''}${r.lost ? `, ${r.lost} got nowhere` : ''}; ${r.seconds.toFixed(1)} s${Object.keys(r.at).length ? `; ${Object.entries(r.at).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([k, v]) => `${k}: ${v}`).join(', ')}` : ''}`;
+export const sayRoad = (r: RoadResult): string => `${r.who.padEnd(8)} ${String(Math.round((100 * (r.n - r.clean)) / r.n)).padStart(3)} in 100 lose a try or do not get over; ${r.sent ? `sent back ${(r.sent / r.n).toFixed(2)}` : `hearts ${(r.hearts / r.n).toFixed(2)}`} a go, sat down ${(r.sits / r.n).toFixed(2)}${r.fell ? `, ${r.fell} fell` : ''}${r.lost ? `, ${r.lost} got nowhere` : ''}; ${r.seconds.toFixed(1)} s${Object.keys(r.at).length ? `; ${Object.entries(r.at).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([k, v]) => `${k}: ${v}`).join(', ')}` : ''}`;
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const arg = (k: string, d = ''): string => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? process.argv[i + 1] : d; };
