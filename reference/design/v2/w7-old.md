@@ -261,7 +261,7 @@ round rooms. He puts his paw on it.
 - Grows: A small carving: one stone, two sleepers, no hurry. He steps out, a breath, and a piece of the hall drops: a step down he needed. A second: he needs a hole
   there and a floor here, and he draws it.
 - Turns: The third carving is of the hall he is standing in. The way on is under the far end. Everything he hollows between here and there he will have to cross.
-- The hard place: Out of the wall and across the hall, twenty seconds, the floor going a breath behind him exactly where he dug it. If he was greedy it is a hard
+- The hard place: Out of the wall and across the hall, ten to fifteen seconds, the floor going a breath behind him exactly where he dug it. If he was greedy it is a hard
   run. If he was neat it is a stroll. He can go back in and dig again.
 - Ends: At the bottom of it all, in the biggest hole he made, is a great face that was buried there. It opens its eyes to tell him about the floor.
 - His hands: hold a way and he digs that way. Tap close to a sleeper to tickle it: it holds its breath and swells, and can't move until it has laughed.
