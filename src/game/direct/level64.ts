@@ -41,7 +41,7 @@ export const Y64 = { width: 16360, height: 1700, bed: 1560, mark: 740, x0: 360, 
 /** the door, the nest and the start's floor (up): the door out of reach of any leap from the water, over the nest by a hop and a second one */
 export const DOOR_64 = { x: 290, up: 1030, start: 550, spawn: 470 } as const;
 /** the walls he dives under: their holes' floors and roofs (up) */
-export const WALLS_64 = { first: { x0: 1390, x1: 1640, floor: 430 }, stern: { x0: 3450, x1: 3690, floor: 250 }, root: { x0: 8070, x1: 8320, floor: 305 } } as const;
+export const WALLS_64 = { first: { x0: 1390, x1: 1640, floor: 430 }, stern: { x0: 3470, x1: 3710, floor: 250 }, root: { x0: 8070, x1: 8320, floor: 305 } } as const;
 /** the wreck's KEEL, solid down to its bed. Out, dry, he climbs over it by the planks inside the wreck; home, wet, nothing leads through it or
  *  round it: he leaps it. (The lead, 12-23: "A crux that can be gone round is not there") */
 export const KEEL_64 = { x0: 2920, x1: 3160, top: 880 } as const;
@@ -60,13 +60,15 @@ const HOLE = 130, TOP = 1110;
 
 export function build64(s: Setting): DirectLayout {
   const easy = s === 'easy', { bed } = Y64, y = (up: number) => bed - up;
-  const land = (x0: number, x1: number, up: number): Floor => ({ x0, x1, y: y(up) });
+  const land = (x0: number, x1: number, up: number): Floor => ({ x0, x1, y: y(up), ...(x0 === KEEL_64.x0 ? { lit: true as const } : {}) });
   /** something over his head, from its underside to its top. 90 px deep or more it is painted wood, under 50 a thin shelf; between the two the ground's
    *  drawer takes it for earth and paints it down to the bottom of the picture: never that */
   const over = (x0: number, x1: number, lo: number, hi: number, o: Partial<Floor> = {}): Floor => {
     if (hi - lo >= 50 && hi - lo < 90) throw new Error(`6-4: the wood at x ${x0} is ${hi - lo} px deep: under 50, or 90 and more`);
     return { x0, x1, y: y(hi), thin: hi - lo, ...o };
   };
+  /** old boards on two lianas, to stand on with the sea in: what hangs in the air says what it hangs from */
+  const board = (x0: number, x1: number): Floor => ({ x0, x1, y: y(763), thin: 40, hung: 'board' });
   const wall = (w: { x0: number; x1: number; floor: number }) => over(w.x0, w.x1, w.floor + HOLE, TOP);
   const f = (x: number, up: number) => ({ x, floor: y(up) });
   // ── the ground, end to end: [to, up], and a puddle is [to, 'puddle']
@@ -89,7 +91,7 @@ export function build64(s: Setting): DirectLayout {
   });
   const hold = easy ? 1.7 : undefined, plank = (x0: number, x1: number, up: number): Floor => ({ x0: easy ? x0 - 10 : x0, x1: easy ? x1 + 10 : x1, y: y(up), thin: 22, crumble: true, planks: true, ...(hold ? { crumbleAfter: hold } : {}) });
   // (the one step out of the water between keel and stern, a gap from either: out, round, and leap. Easy: it reaches nearer the keel)
-  const step = over(KEEL_64.x1 + (easy ? 100 : 140), KEEL_64.x1 + 230, 640, 772);
+  const step = board(KEEL_64.x1 + (easy ? 100 : 130), KEEL_64.x1 + 230);
   // ── the way home, as petals lie along it: [x, up]
   const HOME: Array<[number, number]> = [
     [15610, 690], [15060, 650], [14810, 700], [14660, 840], [14510, 700], [13810, 640], [13560, 700], [13310, 850], [13060, 700], [12760, 680], [12260, 790], [12060, 640], [11960, 330], [11790, 250], [11625, 330], [11410, 640], [11180, 840], [10960, 640], [10740, 330], [10570, 270], [10405, 350], [10260, 700], [9690, 700], [9540, 840], [9390, 700], [8860, 720],
@@ -99,15 +101,15 @@ export function build64(s: Setting): DirectLayout {
   // ── and the petals he walks by on the way out, on the dry floor: [x, up]
   const OUT: Array<[number, number]> = [[1270, 430], [1650, 430], [2340, 250], [2960, 250], [3200, 250], [3440, 250], [3730, 220], [4210, 220], [4450, 297], [4940, 299], [5220, 430], [5460, 430], [5700, 320], [6040, 200], [8340, 305], [8580, 370], [8820, 400], [9080, 250], [9320, 250], [9630, 160], [9920, 170], [10160, 170], [10400, 170], [10640, 170], [10930, 350], [11290, 440], [11770, 170], [12040, 260], [12300, 250], [12580, 170], [12820, 170], [13450, 170], [13690, 170], [14010, 190], [14980, 247], [15220, 170], [15500, 170]];
   const outFlags = [f(1740, 340), f(4120, 220), f(5550, 430), f(7130, 288), f(7990, 305), f(9800, 240), f(11055, 440), f(12460, 250), f(13920, 260)];
-  const homeFlags = [f(14660, 770), f(13310, 780), f(11180, 770), f(9540, 770), f(7285, 770), f(5930, 770), f(CRUX_64.flag, 770)];
+  const homeFlags = [f(14660, 763), f(13310, 780), f(11180, 763), f(9540, 770), f(7285, 763), f(5930, 763), f(CRUX_64.flag, 763)];
   const beats: Beat[] = [
     {
       name: '1 the whole level, out and home', x0: 0, x1: Y64.width, floors: [
         ...floors, over(360, 480, 940, DOOR_64.up), over(480, 670, 860, 950), over(360, 720, 675, 765),
         wall(WALLS_64.first),
         over(2150, 2260, 380, 470), over(2150, 2470, 440, 580), over(2150, 2200, 580, 700), over(2470, 2570, 440, 770), over(2375, 2470, 580, 680), over(KEEL_64.x0, KEEL_64.x1, 100, KEEL_64.top), step, ...(easy ? [over(PLANKS_64[0][0] - 10, KEEL_64.x0, 100, PLANKS_64[0][2])] : []), wall(WALLS_64.stern), ...PLANKS_64.slice(easy ? 1 : 0).map(([x0, x1, up]) => plank(x0, x1, up)),
-        over(3890, 4030, 560, 770), over(5860, 6000, 520, 770), over(7210, 7360, 480, 770), wall(WALLS_64.root), over(9360, 10160, 440, 590), over(9460, 9620, 590, 770), over(RIBS_64.near[0], RIBS_64.near[1], 340, TOP), over(RIBS_64.far[0], RIBS_64.far[1], 300, TOP), over(11110, 11250, 670, 770),
-        over(14590, 14730, 520, 770), over(12840, 12960, 262, 352), over(12960, 13560, 300, 430), over(13200, 13420, 560, 780), over(15880, 16060, 330, 780),
+        board(3890, 4030), board(5860, 6000), board(7210, 7360), wall(WALLS_64.root), over(9360, 10160, 440, 590), over(9460, 9620, 590, 770), over(RIBS_64.near[0], RIBS_64.near[1], 340, TOP), over(RIBS_64.far[0], RIBS_64.far[1], 300, TOP), board(11110, 11250),
+        board(14590, 14730), over(12840, 12960, 262, 352), over(12960, 13560, 300, 430), over(13200, 13420, 560, 780), over(15880, 16060, 330, 780),
       ],
       flags: [...outFlags, ...homeFlags], water, petals: OUT.map(([x, up]) => ({ ...f(x, up), n: 1 })),
       hearts: easy ? [...outFlags.map((q) => ({ x: q.x - 60, floor: q.floor })), ...homeFlags.map((q) => ({ x: q.x + 40, floor: q.floor }))] : [f(6325, 277), f(10060, 170)],
