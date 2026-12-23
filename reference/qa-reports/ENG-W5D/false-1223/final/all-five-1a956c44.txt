@@ -1,0 +1,52 @@
+known, looked at by the lead: 5-5 upright normal gap 6360 to 6930: an even, light sheet by x 6660, y 2246 (its colour moves 4.7, light 142), seen from its near end
+known, looked at (flowers over the mist): 5-5 upright normal gap 6360 to 6930, floors at 2146 and 2292: false ground at 2097 on 0.50 of it, 163 px unbroken, force 101 (a floor here 0), seen in the air, 0.3 of the way
+RED 5-5 upright easy gap 6120 to 6730, floors at 2420 and 2292: false ground at 2384 on 0.52 of it, 167 px unbroken, force 96 (a floor here 169), seen in the air, 0.65 of the way
+known, looked at (flowers over the mist): 5-5 upright easy gap 6360 to 6730, floors at 2146 and 2292: false ground at 2108 on 0.47 of it, 148 px unbroken, force 92 (a floor here 0), seen in the air, 0.3 of the way
+LOOK 5-5 sideways easy gap 6360 to 6730, floors at 2146 and 2292: false ground at 2082 on 0.40 of it, 124 px unbroken, force 120 (a floor here 131), seen in the air, 0.65 of the way
+LOOK 5-5 upright easy gap 7930 to 8245, floors at 2176 and 2246: false ground at 2125 on 0.42 of it, 98 px unbroken, force 72 (a floor here 0), seen in the air, 0.3 of the way
+known, looked at (the edge of the far hill): 5-5 upright easy gap 18463 to 18653, floors at 908 and 948: false ground at 842 on 0.86 of it, 136 px unbroken, force 92 (a floor here 98), seen from its far end
+LOOK 5-5 upright normal gap 19943 to 20383, floors at 914 and 914: a ledge painted over his feet at 812 on 0.49 of it, 129 px unbroken, force 81 (a floor here 81), seen in the air, 0.65 of the way
+known, looked at by the lead: 5-5 upright normal gap 20803 to 21263: an even, light sheet by x 20963, y 918 (its colour moves 4.1, light 101), seen from its near end
+LOOK 5-5 upright easy gap 19968 to 20183, floors at 914 and 914: a ledge painted over his feet at 813 on 0.71 of it, 128 px unbroken, force 76 (a floor here 113), seen in the air, 0.3 of the way
+LOOK 5-5 upright normal gap 21413 to 21849, floors at 798 and 798: a ledge painted over his feet at 719 on 0.47 of it, 120 px unbroken, force 102 (a floor here 91), seen in the air, 0.65 of the way
+known, looked at by the lead: 5-5 upright easy gap 20803 to 21263: an even, light sheet by x 20963, y 918 (its colour moves 4.1, light 101), seen from its near end
+LOOK 5-5 upright easy gap 21413 to 21649, floors at 798 and 798: a ledge painted over his feet at 719 on 0.65 of it, 123 px unbroken, force 97 (a floor here 100), seen in the air, 0.65 of the way
+known, looked at by the lead: 5-5 upright normal from x 20695, y 914: an even, light sheet under him by x 20901, y 914 (its colour moves 2.9, light 101)
+5-5 upright normal 16 gaps that kill, 0 RED
+RED 5-5 upright easy from x 17587, y 908: an even, light sheet under him by x 17549, y 1018 (its colour moves 3.6, light 100)
+known, looked at by the lead: 5-5 upright easy from x 20696, y 914: an even, light sheet under him by x 20892, y 914 (its colour moves 3.1, light 101)
+RED 5-5 upright easy from x 22021, y 798: an even, light sheet under him by x 21973, y 988 (its colour moves 1.9, light 102)
+5-5 upright easy 17 gaps that kill, 1 RED
+known, looked at by the lead: 5-5 sideways normal from x 17587, y 908: an even, light sheet under him by x 17762, y 1028 (its colour moves 5.0, light 101)
+5-5 sideways normal 16 gaps that kill, 0 RED
+known, looked at by the lead: 5-5 sideways easy from x 17587, y 908: an even, light sheet under him by x 17762, y 1028 (its colour moves 5.0, light 101)
+5-5 sideways easy 17 gaps that kill, 0 RED
+5-6 upright normal 9 gaps that kill, 0 RED
+5-6 upright easy 9 gaps that kill, 0 RED
+5-6 sideways normal 9 gaps that kill, 0 RED
+5-6 sideways easy 9 gaps that kill, 0 RED
+5-9 upright normal 2 gaps that kill, 0 RED
+5-9 upright easy 1 gaps that kill, 0 RED
+5-9 sideways normal 2 gaps that kill, 0 RED
+5-9 sideways easy 0 gaps that kill, 0 RED
+5-8 upright normal 46 gaps that kill, 0 RED
+5-8 upright easy 28 gaps that kill, 0 RED
+5-8 sideways normal 46 gaps that kill, 0 RED
+5-8 sideways easy 28 gaps that kill, 0 RED
+RED 5-7 upright normal from x 3333, y 2548: an even, light sheet under him by x 3381, y 2748 (its colour moves 4.1, light 108)
+5-7 upright normal 0 gaps that kill, 0 RED
+RED 5-7 upright easy from x 3333, y 2548: an even, light sheet under him by x 3381, y 2748 (its colour moves 4.1, light 108)
+5-7 upright easy 0 gaps that kill, 0 RED
+RED 5-7 sideways normal from x 2782, y 2170: an even, light sheet under him by x 2987, y 2250 (its colour moves 5.2, light 116)
+RED 5-7 sideways normal from x 2800, y 3910: an even, light sheet under him by x 3015, y 3950 (its colour moves 5.1, light 117)
+RED 5-7 sideways normal from x 2845, y 4740: an even, light sheet under him by x 3050, y 4760 (its colour moves 5.2, light 117)
+RED 5-7 sideways normal from x 2928, y 2970: an even, light sheet under him by x 3114, y 3030 (its colour moves 5.1, light 117)
+RED 5-7 sideways normal from x 2954, y 1850: an even, light sheet under him by x 3129, y 1940 (its colour moves 5.0, light 117)
+5-7 sideways normal 0 gaps that kill, 0 RED
+RED 5-7 sideways easy from x 2792, y 2170: an even, light sheet under him by x 2997, y 2290 (its colour moves 5.2, light 116)
+RED 5-7 sideways easy from x 2855, y 4740: an even, light sheet under him by x 3060, y 4760 (its colour moves 5.2, light 117)
+RED 5-7 sideways easy from x 2969, y 1850: an even, light sheet under him by x 3144, y 1940 (its colour moves 5.1, light 117)
+RED 5-7 sideways easy from x 3013, y 3910: an even, light sheet under him by x 3179, y 3950 (its colour moves 5.3, light 118)
+RED 5-7 sideways easy from x 3155, y 2970: an even, light sheet under him by x 3150, y 3040 (its colour moves 5.2, light 118)
+5-7 sideways easy 0 gaps that kill, 0 RED
+RED: 15
