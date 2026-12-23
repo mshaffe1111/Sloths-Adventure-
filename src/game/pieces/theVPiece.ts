@@ -52,7 +52,7 @@ const hangs = (p: PieceHost['player']): boolean => !!p.hanging;
 
 export class TheVPiece implements StagePiece {
   readonly kind = 'theV';
-  readonly layers: readonly PieceLayer[] = ['back', 'world', 'front', 'glow'];
+  readonly layers: readonly PieceLayer[] = ['world', 'front', 'glow'];
   readonly now: VNow[];
   /** the dark there is on this stage (zones.ts 'dark'): in it he rests with his eyes over the water. None: he is drawn as by day, no eyes */
   private readonly nights: ReadonlyArray<{ x0: number; x1: number; top: number; bottom: number }>;
@@ -383,9 +383,9 @@ export class TheVPiece implements StagePiece {
   }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = host.view, x0 = v.x - 90, x1 = v.x + v.w / v.zoom + 90, t = host.t;
-    // (mud lies in the water, behind the roots that stand in it)
-    if (layer === 'back') { for (const q of this.now) for (const m of q.row.mud ?? []) if (m.x1 > x0 && m.x0 < x1) drawMudBank(ctx, m.x0, m.x1, q.w.y); return; }
     if (layer === 'world') {
+      // (a mud bank stands before the legs of the roots over it: behind them it was a stain in the water; READ-2, DIRECT-62)
+      for (const q of this.now) for (const m of q.row.mud ?? []) if (m.x1 > x0 && m.x0 < x1) drawMudBank(ctx, m.x0, m.x1, q.w.y);
       for (const b of this.bark) if (b.is === 'dry' && b.x1 > x0 && b.x0 < x1) drawBark(ctx, Math.max(b.x0, x0), Math.min(b.x1, x1), b.x0, b.x1, b.y);
       for (const b of this.bellies) if (b.x1 > x0 && b.x0 < x1) drawBelly(ctx, b.is, x0, x1, b.x0, b.x1, b.y);
       for (const q of this.now) {

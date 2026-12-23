@@ -90,6 +90,8 @@ const wrapX = (g: CanvasRenderingContext2D, w: number, draw: () => void) => {
 /** the gray's colours, top to bottom, and what lies thinly over all of it: by day, or the hour's (skyHours.ts) */
 const GRAY = ['#929c9c', '#7b8587', '#4f5a5f'] as const, GRAY_VEIL = '#869092';
 const grayNow = (): { c: readonly string[]; veil: string } => { const h = skyHour(); return h ? { c: h.gray, veil: h.gray[1] } : { c: GRAY, veil: GRAY_VEIL }; };
+/** the gray's colours now, top to bottom, for what is made of it (grayShallows.ts, ENG-W6MUD) */
+export const grayTones = (): readonly string[] => grayNow().c;
 /** the gray body's last line, for what is filled on down under it */
 export const grayFoot = (): readonly [number, number, number] => { const { c, veil } = grayNow(), at = (s: string, k: number) => parseInt(s.slice(k, k + 2), 16); return [1, 3, 5].map((k) => Math.round(at(c[2], k) * 0.8 + at(veil, k) * 0.2)) as unknown as [number, number, number]; };
 /** what a clear water deeper than its picture has under that picture */

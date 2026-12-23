@@ -591,3 +591,20 @@ test('his wake ends clear of the light, whichever way he whips round; by night h
     assert.equal(drawn(under, 0.2), 0, 'and not while he pokes: he is seen by that');
   });
 });
+
+test('THE MUD BANK is one solid gray heap before the roots\' legs: no brown in it, nothing seen through its upper half (READ-2 on 6-2: a see-through brown one read as a stain)', () => {
+  const colours: string[] = [], body: Array<[number, string]> = [];
+  let grads = 0;
+  const set = new Map<PropertyKey, unknown>();
+  const g = new Proxy({}, {
+    get: (_, k) => (k === 'createLinearGradient' || k === 'createRadialGradient' ? () => { const n = grads++; return { addColorStop: (u: number, c: string) => { colours.push(c); if (n === 0) body.push([u, c]); } }; } : set.has(k) ? set.get(k) : () => undefined),
+    set: (_, k, v) => { if ((k === 'fillStyle' || k === 'strokeStyle') && typeof v === 'string') colours.push(v); set.set(k, v); return true; },
+  }) as unknown as CanvasRenderingContext2D;
+  paintV('mudBank', 0, g);
+  const rgba = (c: string) => (c[0] === '#' ? [1, 3, 5].map((k) => parseInt(c.slice(k, k + 2), 16)) : c.match(/[\d.]+/g)!.map(Number));
+  assert.ok(colours.length > 40, `${colours.length} colours`);
+  // (brown: red well over blue; the old heap's paints were up to 0.46)
+  for (const c of colours) { const [r, gr, b] = rgba(c); assert.ok((r - b) / Math.max(r, gr, b) <= 0.2, `${c} is brown`); }
+  for (const [u, c] of body.filter(([u]) => u <= 0.4)) assert.equal(rgba(c)[3], 1, `see-through at ${u}: ${c}`);
+  onToy(() => assert.ok(!piece(at(vRow('normal').dry[0] + 120, DRY)).layers.includes('back'), 'it is not laid behind the roots'));
+});
