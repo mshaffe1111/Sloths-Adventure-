@@ -31,7 +31,7 @@ A hand that lands on him here only rolls him over ("Oof!"). It goes on as long a
 | **Tries lost** | child 1.5, grown-up 0.3 |
 | **It ends** | The outer ring drops off the wall. He looks at his own hand. A flag |
 
-RUN in the sketch, with three model hands (0.15, 0.3 and 0.5 s to react) that already know the answer: all three win with no heart lost, in 13 s. One who never hops or punches is never hurt. One who stands still and punches, or stands still and hops, is never let on to round 1, and never hurt either.
+RUN in the sketch, with three model hands (0.15, 0.3 and 0.5 s to react) that already know the answer: all three win with no heart lost, in 13 s. One who never hops or punches is never hurt. One who stands still and punches, or stands still and hops, is never let on to round 1, and never hurt either. One who stands and punches once round 1 has begun never cracks it again, and loses all five hearts over and over.
 
 ## Round 2: the floor is not very good (ring two, three knocks)
 | | |

@@ -11,7 +11,7 @@ const run=(name,breath)=>p.evaluate(([name,breath])=>{
     if(won>0)return {name,hurtAt,won:Math.round(t),hits:count.hits,resets,hops:count.hops,late:Math.max(0,...late).toFixed(3)};
     wait-=1/60;
     if(name==='never acts'){go(220+150*Math.sin(t*.8))}
-    else if(name==='stands and punches'){go(371);if(P.x>366&&wait<0){dir=0;P.f=1;punch();wait=.6}}
+    else if(name==='stands and punches'){go(371);if(P.x>360&&wait<0){dir=0;P.f=1;punch();wait=.6}}
     else if(name==='stands and hops'){dir=0;if(wait<0){hop();wait=.9}}
     else if(wait<0){ // reads: punch the rune, get away, deal with the wave, come back
       if(mode===''){go(371);if(P.x>=364){dir=0;P.f=1;punch();mode='away';wait=react}}
