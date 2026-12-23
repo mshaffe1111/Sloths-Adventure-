@@ -29,9 +29,12 @@
 Frame times are a software renderer's, with no phone behind them: read one side against the other, never the milliseconds alone. Whole walks, full picture size, live and new in turns (`tools/perf/pairwalk.mjs`).
 - **Over our bar of 1.2 times 4-3's middle frame:** 5-4 at 1.52 upright and 1.29 sideways, 5-1 upright at 1.27, 5-3 upright at 1.22. Against 0.10.19: 5-1 is
   3 to 4% faster at the middle, 5-3 is 3 to 6% slower and 5-4 is 3 to 9% slower; 5-1, 5-2 and 5-4 have a clearly lower p95, 5-3 the same.
-- **4-9 upright is over the bar and slower than 0.10.19's:** 1.32 times 4-3's middle frame (29.8 ms against 22.5; 19.0 on 0.10.19), p95 1.07 times;
-  929 of its 3,689 frames over 33 ms (0.10.19: 40), 32 over 50 ms (0.10.19: 2). (Measured by ENG-SPIREFOOT on its own cut, REPORTED; this lane's walk on the candidate goes beside it.)
+- **4-9 upright is over the bar and slower than 0.10.19's.** On the candidate (this lane's walk): 1.26 times 4-3's middle frame and 1.13 times its p95;
+  22.0 ms at the middle against 14.6 on 0.10.19; 204 of 3,689 frames over 33 ms (0.10.19: 29), 20 over 50 ms (3). ENG-SPIREFOOT's own walk of the same cut, REPORTED: 1.32 and 1.07 times 4-3;
+  29.8 ms against 19.0; 929 frames over 33 ms (40), 32 over 50 ms (2). Sideways it is 0.72 times 4-3, 1.15 times 0.10.19.
 - **4-9's far cloud:** nothing is drawn under its solid part any more; 12 of 241 million pixels differ, by 1 of 255, inside the cloud: no difference a person can see. (REPORTED by ENG-SPIREFOOT, accepted by the lead.)
+- **What 5-4 holds in memory**, at full quality, upright: canvases at most 217 MB (0.10.19: 189), decoded pictures at most 404 MB (0.10.19: 431), both together at most 621 MB (619).
+  Our own rule asks for under about 300 MB of decoded pictures a stage: over it on 0.10.19 and here. The count takes every picture the page still holds, so it is a ceiling.
 - **Single slow frames, over 85 ms, are still there in 5-1 and 5-2**, one each at the same places as on 0.10.19: 5-1 upright near x 24,500 (the longest), 1,720 and 2,100, sideways at 1,355, 1,754 and 31,670; 5-2 at 2,152 upright and 1,753 sideways. Their cause is not found.
 
 ## Merged into this branch
@@ -46,7 +49,9 @@ Frame times are a software renderer's, with no phone behind them: read one side 
 ## The checks
 To be filled from the candidate's run.
 
-`tools/perf/floorsee.mjs` (can every floor be seen where he stands?) is new and is NOT in CI yet: it is run by hand on 4-9 and 5-1 to 5-4, both settings, both shapes.
+floorsee, a new tool not yet in CI, is RED on 4-9 at 18 places: 17 pillar tops that share a line with the ledge they carry, and her own ledge, whose cause is likely
+but not proven; the lead has looked at both kinds and played the level. Its cure is owed before it goes into CI. On 5-1 to 5-4, Easy and Normal, both shapes: 0 red, six
+places to look at (0.53 to 0.58 of the top changes); the lowest upright and the lowest sideways were opened, and he stands on plainly drawn ground in both.
 
 ## Play Store §6
 To be filled on the frozen head.
