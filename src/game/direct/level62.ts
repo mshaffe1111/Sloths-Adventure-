@@ -193,10 +193,12 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
 
   if (on(7)) {
     beat('7 over, round, under');
-    const f = bank(280, 90); flag(f[0] + 210, 90);
-    // (said here, just after the inch: at the first gray it stood in the way of "just walking", once the low hops were cut)
-    b.says!.push({ x: f[0] + 40, text: LINES_62.black, story: 'Dot', passX: f[0] + 2000 });
-    petal(f[0] + 60, 90); petal(f[0] + 140, 90, 90);
+    // (high enough that he comes down ON the first root and not under it: this one is for going over)
+    const f = bank(280, 124); flag(f[0] + 210, 124);
+    // (said here, just after the inch: at the first gray it stood in the way of "just walking", once the low hops were cut.
+    //  It begins on the root before this bank and is gone before he hangs again: it stood over a whole hang, the lead, 12-23)
+    b.says!.push({ x: f[0] - 290, text: LINES_62.black, story: 'Dot', passX: f[0] + 600 });
+    petal(f[0] + 60, 124); petal(f[0] + 140, 124, 90);
     open();
     const over = claw(70, 350, SHORT, { from: 'left', name: 'over' }); petal(over[0] + 70, SHORT); petal(over[0] + 200, SHORT); petal(over[0] + 334, SHORT);
     // (this one has a row of petals all along under it: nobody else's has, and it says creep)
@@ -224,23 +226,26 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     const a = root(82, 220, 20); petal(a[0] + 110, 20); root(96, 210, 26); petal(x - 60, 26); 
     const m = root(88, 240, 20); const d = root(82, 170, DRY); flag(d[0] + 90, DRY);
     // (a short one, a single tree on it, and he is cross all the way under it: here the rings always come while he hangs)
-    const c = claw(50, 420, kind, { trunk: [90, 340], knob: true, name: 'cross' });
+    //  Then WHICH SIDE IS DRY? (the lead, 12-23: harder by what he must read, never by finer thumbs.) He drops off its end on to a wet root whose mud end is AHEAD of
+    //  him; up beneath a second one; and down on to a root whose mud is right WHERE HE LANDS. The lantern flower says which, as it has since beat 4)
+    const c = claw(50, 420, kind, { trunk: [90, 250], stumps: [[280, 420]], name: 'cross' });
     petal(c[0] + 50, kind);
-    const z = root(70, 230, 24); petal(z[1] - 30, 24); root(96, 250, 26); petal(x - 125, 26);
-    gray!.v = { cross: [c0, c[1]], mud: [{ x0: m[1] - 80, x1: m[1] }] };
+    const r1 = root(-80, 250, 24, 'ahead', true); const c2 = claw(20, 380, kind, { trunk: [0, 160], stumps: [[190, 380]], name: 'cross2', bare: true });
+    const r2 = root(-80, 270, 26, 'here', true); petal(r2[1] - 60, 26);
+    gray!.v = { cross: [c0, r2[1]], mud: [{ x0: m[1] - 80, x1: m[1] }, { x0: r1[1] - 90, x1: r1[1] }, { x0: r2[0], x1: r2[0] + 110 }] };
     // (a landing stage stood here once: posts two by two, one broken board still slung between a pair. Steep and thin, so nobody takes it for a step)
     shut(88, 66);
     const post = (px: number, w: number, down: number, flip = false) => ({ n: 'mooring-post' as const, x: px, b: WATER + down, w, ...(flip ? { flip: true } : {}) });
     const board = (px: number, up: number, tx: number, down: number) => ({ n: 'brace' as const, x: px, b: Y(up), to: [tx, WATER + down] as [number, number], w: 17 });
     // (and the lantern flower that stands on mud wherever there is mud: beats 4, 7 and 8)
-    dress([{ n: 'lantern-flower', x: m[1] - 58, b: Y(14), w: 62 }, post(a[0] - 58, 62, 40), post(a[1] + 14, 58, 44), board(a[1] + 12, 50, a[1] + 88, 20), post(a[1] + 86, 52, 52, true), post(m[0] - 74, 56, 46), board(m[0] - 6, 44, m[0] - 66, 24), post(m[0] - 10, 60, 40, true)]);
+    dress([{ n: 'lantern-flower', x: m[1] - 58, b: Y(14), w: 62 }, { n: 'lantern-flower', x: r1[1] - 40, b: Y(18), w: 62 }, { n: 'lantern-flower', x: r2[0] + 34, b: Y(20), w: 42 }, post(a[0] - 58, 62, 40), post(a[1] + 14, 58, 44), board(a[1] + 12, 50, a[1] + 88, 20), post(a[1] + 86, 52, 52, true), post(m[0] - 74, 56, 46), board(m[0] - 6, 44, m[0] - 66, 24), post(m[0] - 10, 60, 40, true)]);
   }
 
   if (on(9)) {
     // THE CRUX. Over; beneath to the knob; a short top with the fruit by it; beneath again to that root's end. Then BOTH LESSONS AT ONCE (the lead, 12-23): he
     // drops to wet bark, and has to be off it and up under the next root (its tree stands at its very tip, so no leap goes over it), still there; and down again
     beat('9 the crux');
-    const f = bank(320, 90); flag(f[0] + 285, 90); petal(f[0] + 120, 90);
+    const f = bank(320, 90); flag(f[0] + 285, 90); petal(f[0] + 90, 90); petal(f[0] + 200, 90, 90);
     open(); marks.crux = x;
     // (upright, one slow look along it from the flag: over, beneath, the fruit, and where he can rest past it)
     b.lookAlong = [{ at: f[0] + 285, floor: Y(90), path: [[x + 330, Y(150)], [x + 830, Y(170)]] }];

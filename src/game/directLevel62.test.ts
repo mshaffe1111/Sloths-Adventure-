@@ -32,7 +32,7 @@ const under = (up: number) => up - CLAW_THICK;
 /** the lead's words for 6-2, verbatim (reference/handoffs/briefs-1223/direct-62.txt and his GO, 12-23): the one place a test holds them */
 const WORDS: Record<keyof typeof LINE_IDS_62, string> = {
   under: 'Hold down on a pale root. Roll under!', up: 'Flick up. Back on top.', round: 'Keep going. All the way around the end.',
-  black: 'Not afraid of black water. Just what lives in it, with opinions.', jack: "Was that ours? It didn't come down.", stroll: "He's just walking. Under us. In step with us.", fruit: "He's hungry. Knock it in.", still: 'Hang still. He tucks his feet up.', inch: 'That was close to my good foot.',
+  black: "The gray doesn't scare me. What lives in it has opinions.", jack: "Was that ours? It didn't come down.", stroll: "He's just walking. Under us. In step with us.", fruit: "He's hungry. Knock it in.", still: 'Hang still. He tucks his feet up.', inch: 'That was close to my good foot.',
   cross: 'He ate the last one. He wants another.', catch: 'Hop. Grab it from underneath.', sorry: 'He said excuse me. Why is that worse?',
 };
 
@@ -79,6 +79,18 @@ test('the row: ten beats in order; a flag every 2300 px at most; the fruit makes
     const n = all(s, 'petals').reduce((q, p) => q + p.n, 0) + all(s, 'water').reduce((q, w) => q + (w.petals?.length ?? 0), 0);
     assert.ok(n >= 90 && n <= 130, `${s}: ${n} petals`);
   }
+});
+
+test('beat 8, which side is dry: twice he drops on to wet bark with a mud end, once ahead of him and once under him, and the lantern flower stands on the mud', () => {
+  for (const s of SETTINGS) {
+    const c = at(s, 'cross'), c2 = at(s, 'cross2'), a = MARKS_62[s].roots.ahead, h = MARKS_62[s].roots.here, B = L(s).beats.find((q) => q.name.startsWith('8 '))!, v = B.theV![0];
+    const mud = (r: readonly [number, number]) => v.mud!.find((m) => m.x0 >= r[0] && m.x1 <= r[1])!, drop = (r: { x1: number }) => r.x1 - 22, flowers = B.water!.at(-1)!.dress!.filter((q) => q.n === 'lantern-flower');
+    assert.ok(drop(c) > a[0] && drop(c) < mud(a).x0 - 40, `${s}: the first has its mud ahead of where he comes down`);
+    assert.ok(drop(c2) > mud(h).x0 + 20 && drop(c2) < mud(h).x1 - 20, `${s}: the second has it right there`);
+    for (const m of v.mud!) assert.ok(flowers.some((q) => q.x > m.x0 && q.x < m.x1), `${s}: a flower on the mud at x ${m.x0}`);
+  }
+  // (and the words: gone before he hangs again)
+  for (const s of SETTINGS) assert.ok(all(s, 'says').find((q) => q.text === WORDS.black)!.passX! < at(s, 'over').x1 - 60);
 });
 
 test('beat 9, both lessons at once: wet bark under the end he drops from, the next root out of reach from over it, and somebody still under him there', () => {
