@@ -74,6 +74,23 @@ test('he strolls: seen first, a beat behind, slower than a run, stopping where P
   });
 });
 
+test('there is one of him: walking from one stretch to the next he is never seen in both', () => {
+  setDifficulty('normal');
+  onToy(() => {
+    const T = vRow('normal'), r = at(T.half[0] + 40, LOW), w = piece(r), all = new Set<number>();
+    r.safe = true;
+    run(r, 60, {});
+    // (carried along over the bank and on, at a walk, to and fro)
+    for (const [a, b] of [[T.half[0] + 40, T.road[0] + 300], [T.road[0] + 300, T.half[0] + 40]]) for (let i = 0; i <= 200; i++) {
+      put(r, a + ((b - a) * i) / 200, 700); r.p.vy = 0; r.frame({});
+      const seen = w.now.filter((q) => q.there > 0);
+      seen.forEach((q) => all.add(w.now.indexOf(q)));
+      assert.ok(seen.length <= 1, `at ${Math.round(r.p.x)}: ${seen.length} of him`);
+    }
+    assert.ok(all.has(0) && all.has(1), 'he was in both, one after the other');
+  });
+});
+
 test('dry bark: he may stand there for ever, the spear stopping under it', () => {
   for (const s of BOTH) {
     setDifficulty(s);

@@ -72,12 +72,23 @@ export class TheVPiece implements StagePiece {
     const p = host.player;
     this.px = p.x; this.py = p.y;
     this.still = hangs(p) && Math.abs(p.vx) < 5 ? this.still + dt : 0;
-    let under = false;
-    for (const q of this.now) { this.fruits(q, dt, host); this.live(q, dt, host); if (q.mode === 'poke' && Math.abs(q.px - p.x) < 60) under = true; }
+    let under = false, here = Infinity;
+    // (there is one of him: in the stretch Pokey is nearest to, and in no other till he has gone from there)
+    for (const q of this.now) here = Math.min(here, this.off(q));
+    const gone = this.now.every((q) => q.there <= 0 || this.off(q) === here);
+    for (const q of this.now) {
+      this.fruits(q, dt, host);
+      if (this.off(q) === here) { if (gone || q.mode !== 'away') this.live(q, dt, host); }
+      else if (q.mode !== 'away' && q.mode !== 'gone') { q.since = -1; q.phase = 'quiet'; q.top = 0; if ((q.there -= dt / 0.4) <= 0) this.reset(q); }
+      else if (q.mode === 'gone') q.there = Math.max(0, q.there - dt / 0.4);
+      if (q.mode === 'poke' && Math.abs(q.px - p.x) < 60) under = true;
+    }
     // (his toes come up only for a spear: hanging with nobody under him he hangs as ever)
     const want = under && this.still >= TOES.still ? 1 : 0;
     this.tuck += Math.max(-dt / 0.2, Math.min(dt / 0.1, want - this.tuck));
   }
+  /** how far Pokey is from a stretch (px, 0: over it) */
+  private off(q: VNow): number { return Math.max(0, q.row.x0 - this.px, this.px - q.row.x1); }
   private fruits(q: VNow, dt: number, host: PieceHost) {
     const p = host.player, hit = (p.punching && (p.attackU ?? 1) < 0.6) || p.kicking;
     for (const f of q.fruit) {
@@ -117,7 +128,7 @@ export class TheVPiece implements StagePiece {
     q.x = Math.max(q.row.x0 + 12, Math.min(q.row.x1 - 12, x));
   }
   private live(q: VNow, dt: number, host: PieceHost) {
-    const p = host.player, r = q.row, off = p.x < r.x0 ? r.x0 - p.x : p.x > r.x1 ? p.x - r.x1 : 0;
+    const p = host.player, r = q.row, off = this.off(q);
     if (q.mode === 'gone') { q.there = Math.max(0, q.there - dt / 0.8); return; }
     if (q.mode === 'away') {
       if (off > SEE || Math.abs(p.y - q.w.y) > 460) return;
