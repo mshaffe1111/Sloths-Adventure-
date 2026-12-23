@@ -33,7 +33,7 @@ The solver takes it that he gets everywhere. With a plain vine at a ledge's end 
 | planted faults | 19 of 19 red in the end; two were green at first (`logs/planted.txt`) |
 | tsc, generality | clean; PASS, none new |
 | the lock, 16 layouts | 100 of 100 stages unchanged |
-| the other tests that import these files, and ciTests | 237 files import the toy list; they are running, result to follow here |
+| the other tests that import these files, and ciTests | 237 files, 2,346 tests: none red |
 | stills looked at | `rooms-upright.webp`, `rooms-sideways.webp`, `edges-upright.webp`: the whole room is in view from its door, both ways up |
 
 REPORTED, not checked by me: the rooms' solutions and `keeps` are DIRECT-54's solver's; the engine agreed with them wherever the plays went.
