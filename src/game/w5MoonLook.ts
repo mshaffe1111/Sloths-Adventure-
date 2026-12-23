@@ -17,7 +17,7 @@ import { fillTile, groundSheetImage, SOIL_TILE, warmGround } from './groundPaint
 import { drawHungSilk } from './hungSilk.ts';
 import { barkAt } from './w5LightLook.ts';
 import type { LightStop } from './w5LightRow.ts';
-import { FOLLOW5, followDir, MOON5, MOON5_STEP, type Moon, type MoonStep, type W5Moon } from './w5Moon.ts';
+import { type Breath, FOLLOW5, followDir, MOON5, MOON5_STEP, type Moon, type MoonStep, type W5Moon } from './w5Moon.ts';
 
 const LOTUS_URL = new URL('../assets/w2-1115/w2-crown-open.webp', import.meta.url).href;
 let lotus: HTMLImageElement | null = null, lotusReady = false;
@@ -206,14 +206,17 @@ const intoDark = (c: Ctx, w: number, h: number, from: number, to: number) => {
   c.fillRect(0, from, w, h - from);
   c.globalCompositeOperation = 'source-over';
 };
-/** the colour of the light its place stands in, laid on the bark as on the carved trunks (w5LightLook.ts barkAt): the whole of it down its body, `top`
- *  of it on its cut top, which stays the lighter: that is what he stands on. In daylight, and with no light row, as painted */
-export function barkStops(bark: string | null, top: number, body = 1): Array<[at: number, colour: string]> {
+/** a post stands FORWARD of the trees behind it (the lead, 12-23: they were the same blue, and what he stands on must read first): its body keeps this
+ *  share of the night's blue, so its bark is brown as the banks and logs are */
+const FORWARD = 0.5;
+/** the colour of the light its place stands in, laid on the bark as on the carved trunks (w5LightLook.ts barkAt): `body` of it down its body, `top`
+ *  of it on its cut top: that is what he stands on. In daylight, and with no light row, as painted */
+export function barkStops(bark: string | null, top: number, body = FORWARD): Array<[at: number, colour: string]> {
   if (!bark) return [];
   const at = (k: number) => bark.replace(/[\d.]+\)$/, (a) => `${(parseFloat(a) * k).toFixed(3)})`);
   return [[0, at(top)], [0.45, at(top)], [0.62, at(body)], [1, at(body)]];
 }
-const inLight = (c: Ctx, w: number, h: number, bark: string | null, top: number, body = 1) => {
+const inLight = (c: Ctx, w: number, h: number, bark: string | null, top: number, body?: number) => {
   if (!bark) return;
   const g = c.createLinearGradient(0, 0, 0, 60);
   for (const [t, colour] of barkStops(bark, top, body)) g.addColorStop(t, colour);
@@ -246,7 +249,7 @@ export const MOON_ART = {
   barkDeep: { w: 104, h: 1100, ax: 52, ay: 14, ready: () => w5ArtReady(), make: (c, w, h, bark) => { trunkLong(c, w, h); inLight(c, w, h, bark, 0.5); intoDark(c, w, h, 130, 560); } },
   /** the same where another room lies under the drop: a whole stump with its own foot, hung on two threads (post) */
   barkHung: { w: 124, h: 190, ax: 60, ay: 14, ready: () => w5ArtReady(), make: (c, w, h, bark) => { drawW5(c, 'trunkB', w / 2, h, w); inLight(c, w, h, bark, 0.5); } },
-  barkLit: { w: 104, h: 120, ax: 52, ay: 14, ready: () => w5ArtReady(), make: (c, w, h, bark) => { trunkTop(c, w, h); inLight(c, w, h, bark, 0.3, 0.7); tone(c, w, h, 'rgba(190, 206, 255, 0.12)'); footFade(c, w, h, h * 0.22); } },
+  barkLit: { w: 104, h: 120, ax: 52, ay: 14, ready: () => w5ArtReady(), make: (c, w, h, bark) => { trunkTop(c, w, h); inLight(c, w, h, bark, 0.3); tone(c, w, h, 'rgba(190, 206, 255, 0.12)'); footFade(c, w, h, h * 0.22); } },
   /** where she stood: World 5's own soil showing through the moss, trodden pale, its edge soft (from the ground's painted sheet) */
   worn: { w: 210, h: 34, ax: 105, ay: 13, ready: () => warmGround(5) && !!groundSheetImage(5), make: (c, w, h) => {
     // (a stretch of the first soil tile with no stone in it: 145 px in and 122 down of its SOIL_TILE square)
@@ -408,8 +411,7 @@ function warmPosts(ctx: Ctx, run: W5Moon, light: readonly LightStop[] | undefine
 const springy = (u: number) => (u >= 1 ? 1 : 1 - Math.pow(1 - u, 3) * Math.cos(u * 5.2));
 
 /** the soft light over (x, y), as `put` draws it, kept at the screen's own pixels and stamped (softStamp.ts): for one that holds its size, however it
- *  moves or brightens. `name`: one picture is kept for each (a wide one is some megabytes, so the flowers' pools share a few, handed on along the way) */
-const POOLS = 3;
+ *  moves or brightens. `name`: one picture is kept for each (a wide one is some megabytes, so the flowers' pools share a few, handed on along the way: poolSlot) */
 function shine(ctx: Ctx, name: string, x: number, y: number, alpha: number, kx: number, ky = kx): void {
   const cv = alpha > 0.01 ? art('light') : null;
   if (!cv) return;
@@ -419,22 +421,61 @@ function shine(ctx: Ctx, name: string, x: number, y: number, alpha: number, kx: 
   ctx.globalAlpha = was;
 }
 
+/** how much of a breathing step's bark shows */
+const barkShown = (b: Breath): number => (b.phase === 'light' ? 0 : b.phase === 'coming' ? 1 - 0.55 * b.u : b.phase === 'going' ? 0.45 + 0.55 * b.u : 1);
+/** a post that goes down past the screen's bottom, over an open drop */
+const overDrop = (run: W5Moon, q: MoonStep): boolean => run.ground.get(q) === undefined && !run.stacked;
+/** the breathing posts over a drop, drawn before the floors: a bough of a lower road hangs in FRONT of one, or he seems to stand on a stripe of its
+ *  bark (ENG-W5D's floorsee, 12-23: 5-8 x 9,863) */
+export function drawMoonPosts(ctx: Ctx, run: W5Moon, view: { x0: number; x1: number }, light?: readonly LightStop[]): void {
+  for (const m of run.moons) {
+    if (m.dark || m.follow) continue;
+    const b = run.breath(m);
+    if (b.bark) for (const q of m.steps) if (q.bark !== undefined && q.x > view.x0 - 140 && q.x < view.x1 + 140 && overDrop(run, q)) post(ctx, run, q, barkShown(b), q.w / 96, barkAt(light, q.x));
+  }
+}
+
+/** THE LIGHT RUNS OUT, and he sees it: over the last part of its time a flower folds, to two thirds of its width by the end, its glow shrinking with
+ *  it; in the last half second the standing petals dip and shiver; only then does anything go. So he sees how late in the light it is, and waits for
+ *  the next rather than set out on two petals with time for one (the lead, 12-23: "a timing he cannot see", and "a shape that closes, not a shade
+ *  that pales"; by the hand 10 in 100 fell so at the first drop, and 0 of those who would not set out late in the light). Look only: every petal
+ *  holds him as before. `glow`, `size`, `fold`, `petal`: how much of it is gone at the end; `dip`, `shake`: px, over the last `last` s */
+const WANE = { from: 0.3, glow: 0.6, size: 0.4, fold: 0.36, petal: 0.12, dip: 5, shake: 2.2, last: 0.5 };
+/** 0 while there is time, up to 1 at the end of the light, and so till it is shut */
+export const waned = (b: Pick<Breath, 'phase' | 'u'>): number => {
+  const u = b.phase === 'light' ? Math.max(0, (b.u - WANE.from) / (1 - WANE.from)) : b.phase === 'going' ? 1 : 0;
+  return u * u * (3 - 2 * u);
+};
+/** the flowers' pools share POOLS kept pictures. Two of one width share one; a new width takes the one longest out of sight. (They went round by the
+ *  flowers' order: at 5-8's wave six flowers in sight fought over three pictures of other widths, and each was stretched anew every frame, 12-23) */
+const POOLS = 4;
+const pools: Array<{ w: number; at: number }> = [];
+let poolClock = 0;
+export function poolSlot(w: number, slots = pools): number {
+  const now = ++poolClock;
+  let i = slots.findIndex((q) => q.w === w);
+  if (i < 0) i = slots.length < POOLS ? slots.length : slots.reduce((a, q, k) => (q.at < slots[a].at ? k : a), 0);
+  slots[i] = { w, at: now };
+  return i;
+}
+
 /** behind him: the light, the flowers, the steps */
 export function drawMoonBack(ctx: Ctx, run: W5Moon, t: number, view: View, light?: readonly LightStop[]): void {
   warmPosts(ctx, run, light);
   const vis = (x: number, pad: number) => x > view.x0 - pad && x < view.x1 + pad;
   run.moons.forEach((m, i) => {
     if (m.follow) return drawGreat(ctx, run, m, i, t, view, light);
-    const b = run.breath(m), lit = m.dark ? 0 : b.lit;
+    const b = run.breath(m), lit = m.dark ? 0 : b.lit, late = m.dark ? 0 : waned(b), glow = lit * (1 - WANE.glow * late), fold = 1 - WANE.fold * late;
     const mid = (m.pool.x0 + m.pool.x1) / 2, w = m.pool.x1 - m.pool.x0;
     const ys = m.steps.map((q) => q.y), low = Math.max(...ys);
     // (its light on the valley: one wide soft pool over its steps, breathing with it, and the bloom's own glow)
-    if (lit > 0.02 && vis(mid, w)) shine(ctx, `pool ${i % POOLS}`, mid, low - 90, lit * 0.62, (w + 160) / 256, 470 / 256);
+    if (lit > 0.02 && vis(mid, w / 2 + 80)) shine(ctx, `pool ${poolSlot(w)}`, mid, low - 90, glow * 0.62, (w + 160) / 256, 470 / 256);
     if (vis(m.x, 160 * (m.size ?? 1))) {
       if (m.dark) put(ctx, 'dark', m.x, m.y + 3);
       else {
         const sway = Math.sin(t * 1.1 + m.x) * 0.012, big = m.size ?? 1;
-        if (lit > 0.02) shine(ctx, `bloom ${big}`, m.x, m.y - 128 * big, lit * 0.9, 1.25 * big);
+        // (shrinking, it is another size each frame: no picture is kept of that)
+        if (lit > 0.02) (late > 0.01 ? put(ctx, 'light', m.x, m.y - 128 * big, glow * 0.9, 1.25 * big * (1 - WANE.size * late)) : shine(ctx, `bloom ${big}`, m.x, m.y - 128 * big, glow * 0.9, 1.25 * big));
         ctx.save();
         ctx.translate(m.x, m.y + 3);
         ctx.rotate(sway);
@@ -447,7 +488,7 @@ export function drawMoonBack(ctx: Ctx, run: W5Moon, t: number, view: View, light
         if (lit < 0.42) put(ctx, 'bud', 0, 0, Math.min(1, (0.42 - lit) * 9), 1 + 0.16 * lit + 0.045 * pulse, 1 + 0.05 * lit + 0.02 * pulse);
         // (a larger one from the great flower's bake, twice the pixels)
         const k = big > 1 ? 0.5 : 1;
-        if (lit > 0.3) put(ctx, big > 1 ? 'great' : 'open', 0, 0, Math.min(1, (lit - 0.3) * 8), (0.5 + 0.5 * lit) * k, (0.8 + 0.2 * lit) * k);
+        if (lit > 0.3) put(ctx, big > 1 ? 'great' : 'open', 0, 0, Math.min(1, (lit - 0.3) * 8), Math.max(0.5, (0.5 + 0.5 * lit) * fold) * k, (0.8 + 0.2 * lit) * k);
         ctx.restore();
       }
     }
@@ -467,23 +508,24 @@ export function drawMoonBack(ctx: Ctx, run: W5Moon, t: number, view: View, light
       }
       if (q.bark !== undefined) {
         // (in the shade it stands; as the light has it, it sinks back into the dark of the valley)
-        const a = b.phase === 'light' ? 0 : b.phase === 'coming' ? 1 - 0.55 * b.u : b.phase === 'going' ? 0.45 + 0.55 * b.u : 1;
-        if (b.bark) post(ctx, run, q, a, kx, barkAt(light, q.x));
+        if (b.bark && !overDrop(run, q)) post(ctx, run, q, barkShown(b), kx, barkAt(light, q.x));
       }
       if (q.petal !== undefined && b.petal) {
-        const y = q.y - MOON5_STEP.rise * b.up;
+        // (the last half second of the light: it dips a little and shivers, and so till it sinks)
+        const end = b.phase === 'going' ? 1 : b.phase === 'light' ? Math.max(0, 1 - ((1 - b.u) * T.light) / WANE.last) : 0;
+        const y = q.y - MOON5_STEP.rise * b.up + WANE.dip * end;
         // (its tell: it shivers, still high, before it sinks)
-        const shiver = b.phase === 'going' ? Math.sin(t * 34 + q.x) * 1.8 * Math.min(1, b.u * 4) * (1 - b.u * 0.5) : 0;
+        const shiver = Math.sin(t * 34 + q.x) * WANE.shake * end * (b.phase === 'going' ? 1 - b.u * 0.5 : 1);
         const grow = b.phase === 'coming' ? 0.35 + 0.65 * springy(b.u) : b.phase === 'going' ? 1 - 0.3 * Math.max(0, b.u - MOON5_STEP.tell) : 1;
         const a = b.phase === 'coming' ? Math.min(1, b.u * 3) : b.phase === 'going' ? 1 - 0.65 * Math.max(0, (b.u - 0.6) / 0.4) : 1;
         const at = order[k] * lap, since = b.phase === 'coming' ? b.u * T.over - at : b.phase === 'going' ? T.over * (1 - b.u) - at : 9;
-        const glow = Math.max(0, Math.min(1, since / 0.35));
+        const near = Math.max(0, Math.min(1, since / 0.35)) * (1 - WANE.glow * late);
         // (as it reaches a step it flares a moment, then settles)
         const flare = b.phase === 'coming' && since > 0 ? Math.max(0, 1 - since / 0.6) : 0;
-        if (flare > 0) put(ctx, 'light', q.x, y + 2 - 10 * flare, Math.min(1, (0.8 + 0.6 * flare) * glow), (0.72 + 0.5 * flare) * kx, 0.4 + 0.5 * flare);
-        else shine(ctx, `step ${q.w}`, q.x, y + 2, 0.8 * glow, 0.72 * kx, 0.4);
+        if (flare > 0) put(ctx, 'light', q.x, y + 2 - 10 * flare, Math.min(1, (0.8 + 0.6 * flare) * near), (0.72 + 0.5 * flare) * kx, 0.4 + 0.5 * flare);
+        else shine(ctx, `step ${q.w}`, q.x, y + 2, 0.8 * near, 0.72 * kx, 0.4);
         if (flare > 0.05) drawFx(ctx, `spark${Math.floor(t * 12 + k) % 6}` as 'spark0', q.x, y - 16 - 26 * (1 - flare), 34, { alpha: flare });
-        put(ctx, 'petal', q.x + shiver, y, a, kx * grow, 0.55 + 0.45 * grow);
+        put(ctx, 'petal', q.x + shiver, y, a, kx * grow * (1 - WANE.petal * late), 0.55 + 0.45 * grow);
       }
     });
   });
