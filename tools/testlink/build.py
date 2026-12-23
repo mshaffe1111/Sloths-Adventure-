@@ -2,6 +2,8 @@
 
     python3 tools/testlink/build.py "what this build adds"     build, check the file count, write the map
     python3 tools/testlink/build.py --published                after the publish succeeded: keep this build as what is live
+    python3 tools/testlink/build.py --toy faces                one toy as a page of its own, in tools/testlink/dist-toy-faces (never Matt's link: no map)
+    python3 tools/testlink/build.py --toy dig --first cross    the same, opening on that one of its pictures, in dist-toy-dig-cross
 
 0. REFUSES (exit 1, nothing built) a tree that lacks main's last release, and prints HEAD, main's tip and their merge-base either way
    (D174, CI #121: the World 3 line ran three releases behind main and a preview nearly went over Matt's link without 2-6..2-9).
@@ -25,7 +27,7 @@ and once it is published, run `build.py --published` (it copies dist to dist-pub
 On a fresh machine there is no dist-published, so the map lists every file and removes none; before that publish, list the artifact's
 files (Artifact list, scope "files") and add every published path that is not in tools/testlink/dist to the map as null.
 """
-import hashlib, json, shutil, subprocess, sys
+import hashlib, json, os, shutil, subprocess, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -163,6 +165,21 @@ def vite_build() -> None:
     subprocess.run(['npx', 'vite', 'build', '-c', 'tools/testlink/vite.testlink.config.ts'], cwd=REPO, check=True)
 
 
+def build_toy(toy: str, here: Path = HERE, first: str = '') -> int:
+    """one toy as a page of its own: never the test link, so no map is written and nothing of the link's is touched"""
+    dist = here / f'dist-toy-{toy}{first and "-" + first}'
+    if dist.exists():
+        shutil.rmtree(dist)
+    subprocess.run(['npx', 'vite', 'build', '-c', 'tools/testlink/vite.testlink.config.ts'], cwd=REPO, check=True, env={**os.environ, 'TOY': toy, 'TOY_FIRST': first})
+    pack_audio(dist)
+    bad = room_problems(dist)
+    for b in bad:
+        print(f'toy {toy}: FAIL: {b}')
+    size = sum(p.stat().st_size for p in dist.rglob('*') if p.is_file()) / 1e6
+    print(f'toy {toy}: {count_files(dist)} files, {size:.0f} MB, largest {largest_mb(dist):.1f} MB -> {dist}/index.html (built only: not put anywhere)')
+    return 1 if bad else 0
+
+
 def main_guard(repo: Path = REPO, main_ref: str = 'origin/main', head: str = 'HEAD', fetch: bool = True) -> list:
     """D174 (CI #121, R-165.660): a test link is built only from a tree that holds main's last release. main takes nothing but release
     merges, so its tip IS the last release. The World 3 line was cut from release 0.10.2 and ran three releases behind; a 3-1 preview
@@ -194,6 +211,11 @@ def main(argv: list, here: Path = HERE, build=vite_build, guard=main_guard) -> i
     and a git repo of its own)"""
     if '--published' in argv:
         return mark_published(here)
+    if '--toy' in argv:
+        stale = guard()
+        for s in stale:
+            print(f'toy: FAIL: {s}')
+        return 1 if stale else build_toy(argv[argv.index('--toy') + 1], here, argv[argv.index('--first') + 1] if '--first' in argv else '')
     args = [a for a in argv[1:] if not a.startswith('--')]
     note = args[0] if args else 'test build'
     # (no map from an earlier build is left to publish if this one fails)

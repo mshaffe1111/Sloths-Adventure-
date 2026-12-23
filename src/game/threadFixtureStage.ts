@@ -68,6 +68,8 @@ import { STUMP_TOY, stumpToyLayout } from './direct/stumpHarness.ts';
 import { PADS_TOY, padsToyLayout, RING_TOY, ringToyLayout, SILK_TOY, silkToyLayout, SWING_TOY, swingToyLayout, WEB_TOY, webToyLayout } from './direct/webHarness.ts'; // (ENG-W5E)
 import { TROLLEY_TOY, trolleyToyLayout } from './direct/trolleyHarness.ts';
 import { FALL_TOY, fallToyLayout } from './direct/fallHarness.ts'; // ENG-W5T
+import { FACE_TOY, faceToyLayout } from './direct/faceHarness.ts'; // ENG-W7FACE
+import { DIG_TOY, digToyLayout } from './direct/digHarness.ts'; // ENG-W7DIG
 import { VOICE_TOY, voiceToyLayout } from './direct/voiceHarness.ts'; // ENG-W5T
 import * as CH from './direct/chairsHarness.ts'; // ENG-W5C
 import { RUDE_TOYS } from './direct/rudeHarness.ts'; // ENG-W5G
@@ -111,6 +113,7 @@ import { CRUX_TOY, cruxToyLayout, LUNCH_TOY, BASKET_WORDS, lunchToyLayout, QUEUE
 import { SOFT_MUD_TOY, softMudToyLayout, SOFT_MUD_WORDS } from './direct/softMudHarness.ts'; // (ENG-W6MUD)
 import { DOT_PLACE_TOY, dotPlaceToyLayout, DOT_PLACE_WORDS } from './direct/dotPlaceHarness.ts'; // (ENG-W6MUD)
 import { LEAF_WORDS, PULL_TOY, pullToyLayout, ROOF_TOY, roofToyLayout } from './direct/roofLeafHarness.ts'; // (ENG-W6LEAF)
+import { DEEP_TOY, DEEP_WORDS, deepToyLayout, DUG_TOY, DUG_WORDS, dugToyLayout, FALLEN_TOY, FALLEN_WORDS, fallenToyLayout } from './direct/dugHarness.ts'; // (ENG-W6LIGHTS)
 import { GLOW_TOY, GLOW_WORDS, glowToyLayout, REST_TOY, restToyLayout } from './direct/firefliesHarness.ts'; // (ENG-W6LIGHTS)
 import { qaBuild } from './playRecorder.ts'; // (ENG-SWIM)
 import { MILL_TOY, MILL_WORDS, millToyLayout } from './direct/millHarness.ts'; // [ENG-W6TIDE]
@@ -436,6 +439,9 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   mill: { id: MILL_TOY, layout: millToyLayout, from: '6-1', cfg: { travel: 'up', asides: false, miniIndex: 1, objectiveType: 'sprint', ...MILL_WORDS.mill }, qa: true }, // [ENG-W6TIDE]
   roofleaf: { id: ROOF_TOY, layout: roofToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...LEAF_WORDS.leaf }, qa: true }, // (ENG-W6LEAF)
   pulltogether: { id: PULL_TOY, layout: pullToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...LEAF_WORDS.pull }, qa: true }, // (ENG-W6LEAF)
+  'dug-falls': { id: FALLEN_TOY, layout: fallenToyLayout, from: '7-6', cfg: { asides: false, miniIndex: 6, objectiveType: 'sprint', ...FALLEN_WORDS }, qa: true }, // (ENG-W6LIGHTS)
+  'dug-deep': { id: DEEP_TOY, layout: deepToyLayout, from: '7-6', cfg: { asides: false, miniIndex: 6, objectiveType: 'sprint', ...DEEP_WORDS }, qa: true }, // (ENG-W6LIGHTS)
+  dug: { id: DUG_TOY, layout: dugToyLayout, from: '7-6', cfg: { asides: false, miniIndex: 6, objectiveType: 'sprint', ...DUG_WORDS }, qa: true }, // (ENG-W6LIGHTS)
   fireflies: { id: GLOW_TOY, layout: glowToyLayout, from: '6-6', cfg: { asides: false, miniIndex: 6, objectiveType: 'sprint', ...GLOW_WORDS.gray }, qa: true }, // (ENG-W6LIGHTS)
   'fireflies-rest': { id: REST_TOY, layout: restToyLayout, from: '6-6', cfg: { asides: false, miniIndex: 6, objectiveType: 'sprint', ...GLOW_WORDS.rest }, qa: true }, // (ENG-W6LIGHTS)
   // [ENG-W6HERD]
@@ -501,6 +507,10 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   cookierun: { id: RUN_TOY, layout: (s) => runToyLayout(s), from: '5-1', cfg: { asides: false } },
   // (ENG-W5T: a line said by the Butler who stands there)
   voice: { id: VOICE_TOY, layout: voiceToyLayout, from: '5-1', cfg: { asides: false } },
+  // (ENG-W7FACE: three stones with a face, on 7-1's config)
+  // (ENG-W7DIG: the carved wall he goes into and digs)
+  dig: { id: DIG_TOY, layout: (s) => digToyLayout(s), from: '7-1', cfg: { asides: false } },
+  faces: { id: FACE_TOY, layout: faceToyLayout, from: '7-1', cfg: { asides: false } },
 };
 /** may this build open this toy: every one in a DEV build, a `qa` one in the test link's build too; none in the shipped game */
 const opens = (t: { qa?: true } | undefined): boolean => !!t && (devBuild() || (!!t.qa && qaBuild()));

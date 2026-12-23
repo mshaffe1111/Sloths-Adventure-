@@ -47,7 +47,8 @@ const flower = (x: number, far = 600, more: Partial<Moon> = {}): Moon => ({ x, y
 const LIT = MOON5.normal.shade + MOON5.normal.over + 0.4;
 const start = (moons: Moon[]) => { dropSoft(); made.length = 0; camX = 0; const run = new W5Moon(moons, []), screen = canvas(); run.t = LIT; return { run, screen, ctx: screen.getContext() as CanvasRenderingContext2D }; };
 const view = () => ({ x0: camX, x1: camX + VW, y0: 0, y1: VH });
-/** drawn at another size with the browser's smoothing, a filter over every pixel (not one stamped plainly from its kept picture: softStamp.ts) */
+/** drawn at another size with the browser's smoothing, a filter over every pixel (not one stamped plainly from its kept picture: how far
+ *  from its own size that may be is softStamp.ts NEAR, 1.25 times at most, held by softStamp.test.ts) */
 const stretched = (cv: Cv) => cv.drew.filter((d) => !d.plain && (Math.abs(d.from[2] - d.to[2]) > 0.01 || Math.abs(d.from[3] - d.to[3]) > 0.01));
 /** the canvases a light was stretched into (the art itself is painted with a gradient, never drawn into) */
 const kept = (screen: Cv) => made.filter((c) => c !== screen && c.drew.length > 0);

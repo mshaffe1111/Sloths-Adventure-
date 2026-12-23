@@ -300,6 +300,8 @@ class SoundEngine {
   playLogKnock(easy: boolean) { this.c.fx('knock', easy ? 1 : 0); }
   /** a teapot's lid tapping and its whistle rising before it pours (`step` 0..7: pieces/darePiece.ts) [ENG-W5F] */
   playPot(step: number) { this.c.fx('kettle', step); }
+  /** a stone with a face hears him: one low stone note (pieces/facePiece.ts) */
+  playStoneHears() { this.c.fx('stoneHears'); }
   /** a jackfruit whistling: 0, up and away; else coming down for this many seconds, louder till it lands (pieces/jackfruitPiece.ts) [ENG-W6MUD] */
   playFruitWhistle(secs: number) { this.c.fx('fruitWhistle', Math.round(secs * 10)); }
   /** the lunch bell, far off, once, and the birds go quiet with it; and both cut now (pieces/bellPiece.ts) [ENG-W6MUD] */
