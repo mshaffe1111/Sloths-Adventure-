@@ -50,8 +50,8 @@ export class RingsPiece implements StagePiece {
       if (row.at === 'him') { this.follow(row, i, all[0], dt, host); return; }
       let near = Infinity;
       for (const q of all) near = Math.min(near, Math.abs(q.x - p.x));
-      if (Number.isNaN(this.clock[i])) { if (near < SEE) this.clock[i] = -RINGS.first; else return; }
-      else if (near > GONE) { this.clock[i] = NaN; for (const q of all) this.set(q, -1, host); return; }
+      if (Number.isNaN(this.clock[i])) { if (near < (row.from ?? SEE)) this.clock[i] = -RINGS.first; else return; }
+      else if (near > GONE + (row.from ?? SEE) - SEE) { this.clock[i] = NaN; for (const q of all) this.set(q, -1, host); return; }
       const c = (this.clock[i] += dt);
       all.forEach((q, k) => { const s = c - k * q.t.turn; this.set(q, s < 0 ? -1 : s % q.t.every, host); });
     });

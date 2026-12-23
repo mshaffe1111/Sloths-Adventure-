@@ -866,6 +866,16 @@ export function drawPatchTop(ctx: CanvasRenderingContext2D, r: OpenWaterRow, a: 
   }
   ctx.globalAlpha = g;
 }
+/** the mud in the water that runs on in behind the banks' faces (UNDER_BANK), at each end it has reached: drawn before the banks, or it ends in a
+ *  straight line with clean water beside it */
+export function drawMudEnds(ctx: CanvasRenderingContext2D, r: OpenWaterRow, front: number, dir: 1 | -1, v: WaterView) {
+  const b = pic('mudBody'), top = r.y + 3, h = r.bed + 8 - top;
+  if (!b) return;
+  for (const [x, p, q] of [[r.x0, r.x0 - UNDER_BANK, r.x0], [r.x1, r.x1, r.x1 + UNDER_BANK]] as const) {
+    const a = Math.max(v.x0, p), z = Math.min(v.x1, q);
+    if ((dir > 0 ? front >= x : front <= x) && z > a) ctx.drawImage(b, 8, 0, b.width - 16, b.height, a, top, z - a, h);
+  }
+}
 /** the mud over what is in it: its body up to `front`, its edge MUD.edge px on the way it goes (`dir`), and billows rolling up off the sand
  *  along it; under the waves, short of the sand */
 export function drawMud(ctx: CanvasRenderingContext2D, r: OpenWaterRow, front: number, dir: 1 | -1, time: number, v: WaterView) {
