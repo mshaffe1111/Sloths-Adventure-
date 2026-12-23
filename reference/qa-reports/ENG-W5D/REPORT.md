@@ -119,14 +119,15 @@ Polish check, all in `pics-table/`: `pieces-up.jpg`, `pieces-side.jpg` (the cook
 On 382bafe3b: tsc clean; feast, sky, draw, feastPlay and directLevel53 tests 55/55; generality, build and chunkcheck PASS; clipcheck PASS; frame against 4-3 over 40 places, one round: upright 0.94, sideways 0.92.
 On e002553b7, before the crumbs: drawcheck PASS on 5-3, 5-65 to 5-69 and 5-96; floorsee (t-eng-w5f's) PASS on all of 5-3, both settings and shapes.
 paintcheck PASS on 382bafe3b.
-STILL RUNNING as this is written: the whole suite. It began on e002553b7, before the crumbs change (3 lines of play code); no second whole run, the join runs the full set on one hash.
+The whole suite did NOT run through: it began on e002553b7, before the crumbs change (3 lines of play code), and a container restart stopped it at about 9 PM with 3,553 passed; its one "not ok" is a TODO on main too (R-165.312), not a failure. The files it had not finished (568 of 1,062) are being run on 382bafe3b.
 
 Still stand-ins, worth a painting: the jelly, the cookie, the cloths' folds, the cake's inside, the icing, the satin ribbon.
 
 Learned: judge Easy's own ground too, its stairs meet a slope where Normal has none; a repeat that does not add up to its tile's height shows as a hairline; a still of each piece in each state goes with the first push, not on request.
 
-## 5-2's dining room (12-22 evening; WAITING FOR THE LEAD'S YES, not part of 5-3's take)
-Carved chairs, seats on rails with front legs, turned table legs, a round bounce cushion, the polite armchairs' back in carved wood: `w5ChairsWood.ts`, baked over World 5's own painted trunk; the frame names in `w5ChairsLook.ts` are as they were. No size, top or box changed. Sheets, before above after: `pics-dining/dining-side.jpg`, `pics-dining/dining-up.jpg`.
+## 5-2's dining room (12-22 evening; accepted by the lead on d762f6bf8; not part of 5-3's take)
+Carved chairs, seats on rails with front legs, turned table legs, a round bounce cushion, the polite armchairs' back in carved wood: `w5ChairsWood.ts`, baked over World 5's own painted trunk; the frame names in `w5ChairsLook.ts` are as they were. No size, top or box changed. Sheets, before above after: `pics-dining/dining-side.jpg`, `pics-dining/dining-up.jpg`; the whole of 5-2, a still about every 3 s: `walk52-side.jpg`, `walk52-up.jpg`. The two cushions over drops hang on silk (`hungSilk.ts`) and dip with him.
+Frame: over 40 places against 4-3, upright 1.79, sideways 1.35, OVER the 1.2 bar, and so it was before: old furniture against new on 20 places, upright 30.1 and 29.6 ms, sideways 25.4 and 25.6. Slow round x 6900, 12900, 14300, 19000, 23100; cause not looked for.
 
 ## OWED
 1. **Paint**, dropped in by name in `w5FeastArt.ts` (FEAST_ATLAS): cubeA/B, cream, jellyA/B/C, jellyBig 240x96, cookie + cookieCrack1/2, crumbA/B/C, icingTop, beetleA/B, ribbonBow/Mid/Tail,
