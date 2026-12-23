@@ -79,8 +79,13 @@ import { FIST_TOY, fistToyLayout } from './direct/fistHarness.ts'; // (ENG-W6LEA
 import { CRACK_TOY, crackToyLayout } from './direct/crackHarness.ts';
 import { LEVEL_76, WORDS_76, level76Layout } from './direct/level76.ts'; // (DIRECT-58)
 import { PALM_TOY, palmToyLayout } from './direct/palmHarness.ts'; // (DIRECT-58)
+import { CATCH_TOY, catchToyLayout, LEAN_TOY, leanToyLayout } from './direct/leanHarness.ts'; // ENG-W6HERD
+import { BRINK_TOY, brinkToyLayout } from './direct/brinkHarness.ts'; // ENG-W6HERD
 import { DIG_TOY, digToyLayout } from './direct/digHarness.ts'; // ENG-W7DIG
 import { GOLEM_TOY, golemToyLayout } from './direct/golemHarness.ts';
+import { SENTRY_TOY, sentryToyLayout } from './direct/sentryHarness.ts'; // ENG-W7SENTRY
+import { HEAD_TOY, headToyLayout } from './direct/headHarness.ts'; // ENG-W7HEAD
+import { ALONG_TOY, alongToyLayout } from './direct/alongHarness.ts'; // ENG-W7SENTRY
 import { VOICE_TOY, voiceToyLayout } from './direct/voiceHarness.ts'; // ENG-W5T
 import * as CH from './direct/chairsHarness.ts'; // ENG-W5C
 import { RUDE_TOYS } from './direct/rudeHarness.ts'; // ENG-W5G
@@ -541,6 +546,9 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   fists: { id: FIST_TOY, layout: (s) => fistToyLayout(s), from: '7-1', cfg: { asides: false } }, // (ENG-W6LEAF)
   // (ENG-W7DIG: the giant whose hand does what he did)
   golem: { id: GOLEM_TOY, layout: golemToyLayout, from: '7-1', cfg: { asides: false } },
+  head: { id: HEAD_TOY, layout: headToyLayout, from: '7-1', cfg: { asides: false } },
+  sentry: { id: SENTRY_TOY, layout: sentryToyLayout, from: '7-1', cfg: { asides: false } },
+  along: { id: ALONG_TOY, layout: alongToyLayout, from: '7-1', cfg: { asides: false } },
   faces: { id: FACE_TOY, layout: faceToyLayout, from: '7-1', cfg: { asides: false } },
   hall3: { id: HALL3_TOY, layout: hall3ToyLayout, from: '7-1', cfg: { objectiveType: 'sprint', targetCount: 0, travel: 'stay', asides: false } },
   hall6: { id: HALL6_TOY, layout: hall6ToyLayout, from: '7-1', cfg: { objectiveType: 'sprint', targetCount: 0, travel: 'stay', asides: false } },
@@ -551,6 +559,10 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   level76: { id: LEVEL_76, layout: level76Layout, from: '7-6', cfg: { asides: false, miniIndex: 6, objectiveType: 'sprint', ...WORDS_76 }, qa: true }, // (DIRECT-58: 7-6 in gray)
   palm: { id: PALM_TOY, layout: (s) => palmToyLayout(s), from: '7-1', cfg: { asides: false } },
   cracks: { id: CRACK_TOY, layout: (s) => crackToyLayout(s), from: '7-1', cfg: { asides: false, travel: 'up' } },
+  // (ENG-W6HERD: he leans, and the row goes)
+  lean: { id: LEAN_TOY, layout: leanToyLayout, from: '7-1', cfg: { asides: false } },
+  catch: { id: CATCH_TOY, layout: catchToyLayout, from: '7-1', cfg: { asides: false } },
+  brink: { id: BRINK_TOY, layout: brinkToyLayout, from: '7-1', cfg: { asides: false } },
 };
 /** may this build open this toy: every one in a DEV build, a `qa` one in the test link's build too; none in the shipped game */
 const opens = (t: { qa?: true } | undefined): boolean => !!t && (devBuild() || (!!t.qa && qaBuild()));

@@ -384,6 +384,8 @@ export interface Platform {
   moonflower?: true;
   /** SOFT MUD he digs through (softMud.ts, ENG-W6MUD): the way he pushes into its side this step (the engine's wall loop; 0: nobody). Never a place a fall sets him back on */
   mud?: { push: -1 | 0 | 1 | 2; /** pushed by a swimmer this step */ wet?: boolean; /** it fills a hole in a floor */ plug?: boolean; /** a shut wall that hangs from rock: it is a wall up to here (that rock's top), and has no lip: he came up through the rock and over it */ over?: number };
+  /** A ROLLER he leans on (roller.ts, ENG-W6HERD): the way his shoulder is to it this step (the engine's wall loop; 0: not) */
+  lean?: { push: -1 | 0 | 1 };
   /** the bed of a clear water (openWater.ts, ENG-SWIM): sand lies on it, so nothing that grows on land grows on it (draw only) */
   bed?: true;
   /** [ENG-W6TIDE] a floor a tide comes over (tide.ts): ground like any while the water is out, and no place to put him back on while it is under */
@@ -444,6 +446,8 @@ export interface Platform {
   /** a floor that lifts whoever stands on it out of the ground it rests flush on (a bud's pad, patience.ts): of two floors level under his
    *  feet it is the one he stands on, as a moving one is (lift.ts pickFloor), so it never rises without him */
   rises?: true;
+  /** (ENG-W7HEAD) its piece moves him with it itself, his speed too: a jump off it is given none of its move again */
+  moves?: true;
   /** drawn by a painted piece instead of the platform look: the lift's basket, a step of the carved steps, a porch deck (riverArt.ts), World 4's fern bridge, a bud's pad (patience.ts), a pushed boulder and a pool's floating log (w4Play.ts), and World 4's little mossy rocks to hop (`rock`, protoArt drawRockArt), the mailbox post at a porch's dead end in 2-6 (`post`, a knot: `lip`), and 6-8's ledges in World 6's pieces (`stilt`, w6StiltArt.ts), and a direct level's lip rock under a laid lip's picture (`lipRock`, direct/lay.ts lipRocks) */
   art?: 'lift' | 'steps' | 'porch' | 'frond' | 'boulder' | 'poolLog' | 'orchid' | 'kit' | 'rock' | 'post' | 'stilt' | 'hidden' | 'crownLily' | 'snapStone' | 'lipRock' | 'bud' | 'deck' | 'stumps' | 'limb' | 'claw';
   /** a piece's own block that IS the level's ground (the feast's tablecloth and cake, w5Feast.ts): a fall may set him back on it (fallPrice.ts), though a

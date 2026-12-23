@@ -17,6 +17,9 @@
  * A GATE may answer instead (`answer.gate`, 7-1): a slab that hangs in the way, its face on its foot. Asked, it opens a breath later, quickly; it stands open GATE.rest
  * s, sags GATE.sags s with its eyes drooping, and drops shut. It never comes down on him: it waits. And a WEIGHT on the asking stone (a fallen tile, crackTile.ts) is a
  * foot that never leaves: it hears it, it opens, and it does not shut.
+ * THE LIGHT RUNS BACK (the lead and DIRECT-62): from the moment a gate stands open the light goes out of its line, evenly, from the gate down to the face, and is gone as he no
+ *  longer fits: that is how he knows, from wherever he is, that it is shutting. By the gate, never by him. A weight keeps the whole line lit. Asked again meanwhile, it is lit
+ *  from the face again, and the gate opens again when it arrives, whatever it did till then.
  *
  * The answering stone is a pillar: its body comes up out of the ground with it, so nobody is ever under it, and it never sinks onto
  * someone who is in the way of it (puzzlePlay.ts liftOver, asked by the piece).
@@ -135,6 +138,8 @@ export interface FaceRun {
   asleep: boolean;
   slept: number;
   twitch: number;
+  /** a gate asked again while it stood open or sagged: seconds since (undefined: not) */
+  ask?: number;
   /** awake because the face it waits for has heard him */
   woken: boolean;
 }
@@ -171,12 +176,16 @@ export function stepFace(l: Pick<FaceLaid, 'rise' | 'speed' | 'gate'>, r: FaceRu
   }
   r.t += dt;
   const eps = dt * 0.01;
+  // (a gate asked again: heard on the same step, and a breath later it opens from wherever it has sunk to)
+  if (l.gate && weight) r.ask = undefined;
+  else if (r.ask !== undefined) { r.ask += dt; if (r.ask >= r.breath - eps) { r.ask = undefined; go('move', 'move'); return ev; } }
+  else if (l.gate && trod && (r.phase === 'rest' || r.phase === 'back')) { r.breath = breathS; r.ask = 0; ev = 'heard'; }
   if (r.phase === 'breath') { if (r.t >= r.breath - eps) go('move', 'move'); }
   else if (r.phase === 'move') { r.up = Math.min(l.rise, r.up + (l.gate ? l.rise / GATE.opens : l.speed ?? FACE.speed) * dt); if (r.up >= l.rise) go('rest', 'top'); }
-  else if (r.phase === 'rest') { if (weight) r.t = 0; else if (r.t >= (l.gate?.rest ?? FACE.rest) - eps) go('back', 'back'); }
+  else if (r.phase === 'rest') { if (weight) r.t = 0; else if (r.t >= (l.gate?.rest ?? FACE.rest) - eps) { const was = ev; go('back', was ?? 'back'); } }
   // (a gate the weight comes on to as it sags goes up again: it is a foot, and it is on it now)
   else if (l.gate && weight) go('move', 'move');
-  else if (!held) { r.up = Math.max(0, r.up - (l.gate ? (r.up > GATE.fits ? (l.rise - GATE.fits) / GATE.sags : GATE.fits / GATE.drops) : l.speed ?? FACE.speed) * dt); if (r.up <= 0) { go('shut', 'shut'); r.blink = 0; } }
+  else if (!held) { r.up = Math.max(0, r.up - (l.gate ? (r.up > GATE.fits ? (l.rise - GATE.fits) / GATE.sags : GATE.fits / GATE.drops) : l.speed ?? FACE.speed) * dt); if (r.up <= 0 && r.ask === undefined) { go('shut', 'shut'); r.blink = 0; } }
   // (asked again while it is busy: it heard him, one blink, and nothing starts over)
   if (trod && ev === null) { r.blink = FACE.blink; ev = 'blink'; }
   return ev;
@@ -204,7 +213,9 @@ export const SHINE = { first: 0.4, ahead: 3, dim: 0.65, wide: 22, sinks: 0.8, g:
  *  how much it starts at hearing him (0..1), and how far the light has run along the groove (0..1) */
 export interface FaceLook { open: number; swell: number; strain: number; start: number; light: number }
 const ease = (u: number): number => { const v = Math.max(0, Math.min(1, u)); return v * v * (3 - 2 * v); };
-export function faceLook(r: FaceRun): FaceLook {
+/** how much of a gate's line is still lit as it stands open and sags: 1 the moment it is up, 0 when he no longer fits */
+const left = (r: FaceRun, gate: { rest: number }): number => Math.max(0, 1 - (r.t + (r.phase === 'back' ? gate.rest : 0)) / (gate.rest + GATE.sags));
+export function faceLook(r: FaceRun, gate?: { rest: number }): FaceLook {
   const o: FaceLook = { open: 0, swell: 0, strain: 0, start: 0, light: 0 };
   if (r.phase === 'shut') {
     // (asleep: shut, breathing slowly, its brow twitching if he treads on it; woken and waiting for him: half open)
@@ -216,12 +227,16 @@ export function faceLook(r: FaceRun): FaceLook {
   else if (r.phase === 'move') { o.open = 0.45; o.strain = 1; o.swell = 1 - ease(r.t / 0.5); o.light = 1; }
   else if (r.phase === 'rest') { o.open = 1 - 0.55 * ease((r.t - (FACE.rest - FACE.droop)) / FACE.droop); o.light = 1; }
   else { o.open = 0.45; o.strain = 0.4; o.light = 0; }
+  if (gate && (r.phase === 'rest' || r.phase === 'back')) {
+    o.light = left(r, gate);
+    if (r.ask !== undefined) { o.light = Math.min(1, r.ask / r.breath); o.open = 1; o.swell = ease(r.ask / r.breath); }
+  }
   if (r.blink > 0) o.open = 0;
   return o;
 }
 
 /** the ANSWERING stone's own look, when it is not the one he trod on: its peek back at its asker, else its row's */
-export const stoneLook = (r: FaceRun): FaceLook => (r.phase === 'shut' && r.peek > 0 ? { open: 1, swell: 0, strain: 0, start: Math.max(0, 1 - (FACE.peek - r.peek) / FACE.start), light: 0 } : faceLook(r));
+export const stoneLook = (r: FaceRun, gate?: { rest: number }): FaceLook => (r.phase === 'shut' && r.peek > 0 ? { open: 1, swell: 0, strain: 0, start: Math.max(0, 1 - (FACE.peek - r.peek) / FACE.start), light: 0 } : faceLook(r, gate));
 
 /** what is wrong with a row, in words (none: it may be laid) */
 export function faceFaults(f: FaceRow, floors: ReadonlyArray<{ x0: number; x1: number; y: number }>, height: number): string[] {

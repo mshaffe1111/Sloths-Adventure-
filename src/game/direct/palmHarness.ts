@@ -1,5 +1,5 @@
 /**
- * 7-6's LAST FLOOR in gray on one toy row (DIRECT-58; the lead's GO of 12-23): `window.__play('7-94')` or `?fixture=palm`, DEV only; in no world's list. A toy HARNESS
+ * 7-6's LAST FLOOR in gray on one toy row (DIRECT-58; the lead's GO of 12-23): `window.__play('7-96')` or `?fixture=palm`, DEV only; in no world's list. A toy HARNESS
  * (generalitycheck.ts exempts *Harness.ts): it names its id. World 7's own config, flat gray, no words.
  *
  * He drops down a shaft on to a FINGER of the buried hand (a shaft, for on a bank beside it he stepped on, stepped back, and waited in safety for the palm to pass). It bends away under him in half a second, so nobody waits on it. The palm hears it, and comes a breath later, flat, from far under
@@ -11,7 +11,7 @@
  */
 import type { DirectLayout, Floor, Setting } from './lay.ts';
 
-export const PALM_TOY = '7-94';
+export const PALM_TOY = '7-96';
 const F = 1400;
 export interface PalmDials { /** how many tiles, how wide */ tiles: number; tile: number; /** the finger: how wide (the shaft and its far wall, PALM_ROW.wall), how soon it bends away (s) */ finger: number; bends: number; /** the palm waits this far under the world's foot, and comes this fast (px, px/s) */ deep: number; speed: number }
 /**
