@@ -1,7 +1,42 @@
 # DIRECT-56: 5-6 "No Tea, Thank You"
 
-**STATE:** ACCEPTED by the lead (played both ways, 1:04 PM). Merged with J6a at df8ff231531e02611dc7413cea605f564e72c8a8; the lead: "the one for release B". Its bar is done.
-**EXACT NEXT STEP:** none in this lane; the whole unit suite runs once on the join (the lead, 1:01 PM).
+**STATE:** looked at again on the built page, cured, and ACCEPTED by the lead (12-22, every before/after pair opened at full size). Game code: 914fb71305e47504a539d73c4c86148108b5d0ac, on J7 50bc1c35a.
+**EXACT NEXT STEP:** none in this lane; ENG-W5JOIN takes that hash, and the whole unit suite runs once on the join.
+
+## LOOK AGAIN, the night of 12-22 (the pairs: look-again/pairs/)
+
+### Cured, worst first
+1. **Both flowers could be leapt past from the tablecloth's top** (11 of 24 plays Normal, 20 of 24 Easy). My test had only tried the floor, and I had called it proved. The ledge now stands 370 px off: 0 of 24, both
+   settings, and the test proves it from every cloth's top (red on the old distance).
+2. **He could not be seen under a table.** The cloth is thin over him, with the shade and legs behind him: he, and what falls on him, read at once.
+3. **The tables were white slabs and the butlers' bough hung on nothing.** ENG-W5D's table (turned legs, gathered cloth) and one limb on vines.
+4. **The flower did not say "thirsty", and three waits were dull.** It droops from a cup of dry earth; two pours on every setting, each lifting it, the second opening it. An adult spends 7 to 10 s there (was 11 to 14).
+5. **The second flower asked the same as the first.** Now two butlers with hot tea, by turns.
+6. The tea is one smooth stream with a soft splash, and falls on into the mist where nothing is under it. Lanterns lead down the steps to the door.
+7. My own fault on the way: the limb used the title's leaf, and artUse's falling-leaves test went red. Another leaf; the test is untouched.
+
+### Left, worst first
+1. **The first drawer reads as a small crate** with its ribbon loose. A stand-in picture; not cured.
+2. **"Touch the door!" stands at the screen's edge before the door is in view**, upright. The engine's line on every stage (sanctuaryDoor.ts:98): named to ENG-W5D, as the lead said.
+3. **A speech card can cover a butler's head or his tea.** ENG-W5D's (df3418c8e on his branch, not in this hash; REPORTED).
+4. On a save that has read nothing, "I am." carries the "Tap here when you've read it" line under it, which blunts the joke.
+5. Child Normal seed 10 (fake input) is put past at the first dip: the one miss of 720.
+
+### Checks tonight
+| check | on | result |
+|---|---|---|
+| built page, start to door, upright and sideways | adult seed 2 on 0e9ee0738; kid seed 1 on 0c2350c40 | door reached in all four; adult 212.5 s, 2 hearts lost; kid 206.6 s, 3 hearts lost |
+| tsc, art tests, level, rude pieces (62), w5Rude (39) | 914fb7130 | PASS |
+| generality, registry --stage 5-6, petals | 2dca07d41 | PASS (only two leaf names changed since) |
+| castBots 1-40, fake and touch, both settings | 2dca07d41 | 719 of 720 unaided (712 before), none under 2:00 (quickest 170.4 s) |
+| tries lost by touch, seeds 1-12 | 2dca07d41 | Normal: kid 4 (3 to 7), adult 1.5 (0 to 3). Easy: 0 and 0. Crux at 86% |
+| frame time against 4-3, tools/perf/pairwalk.mjs (bar 1.2) | 0e9ee0738 | middle frame 0.73 upright, 0.73 sideways; p95 0.58 and 0.74. PASS |
+| stageQuality | 2dca07d41 | **2 red of 25, the same two on plain J7:** 5-9's length, and the flower-row sample (125, needs over 150: hand-made levels are left out of it) |
+| lock against J7 | 914fb7130 | still running at 11:55 PM ET |
+| lines on the page, a save that knows the moves, four plays | 914fb7130 | still running at 11:55 PM ET |
+| drawcheck, the whole unit suite | not run tonight | the join |
+
+Everything below is the afternoon's report, on df8ff231, as it was accepted for release B.
 
 ## The level in ten lines
 1 the carving, a hop. 2 a broken bough or the dip; the first cloth. 4 Dot pulls a drawer. 5 a butler in the way with a cup, and a gap past him; the pour over a long cloth (the pin
@@ -48,6 +83,8 @@ child Easy 1, who leaned on the wall past the open flower till time ran out: the
 - A square hole shows at the foot of some steps (ENG-STEPFOOT's).
 
 ## Learned
+- Prove "he cannot get past" from every place he can stand, the tops of things included, not from the floor alone.
+- Before using a leaf or a picture in a new drawing, grep the tests for its name: one may be counting on nobody else drawing it.
 - A gap just past a single jump (165 px and 20 up) looks like one and is not: every adult fell once. Make it plainly a double (180 or more).
 - A lesson's first turn should cost nothing. With hot tea the first flower was the hardest place in the level, at 53%.
 - A card needs 4 s, which is 1,140 px at a run. Count a level's lines in that length before laying them; a line laid within 600 px of where he will stand and wait is never lost.
