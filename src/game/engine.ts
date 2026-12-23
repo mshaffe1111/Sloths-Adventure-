@@ -3880,7 +3880,7 @@ export class GameEngine {
       // Checkpoints
       for (const cp of this.currentStage.checkpoints ?? []) {
         // (a flag on a shut fig gate's bough waits for the gate to open: never claimed from on or over the shut wood, fieldPlay.ts)
-        if (!cp.reached && !cp.closed && Math.abs(p.x - cp.x) < 70 && p.y > cp.y - 150 && p.y < cp.y + 40 && !this.field?.flagWaits(cp.x, cp.y)) {
+        if (!cp.reached && !cp.closed && Math.abs(p.x - cp.x) < 70 && ((p.y > cp.y - 150 && p.y < cp.y + 40) || (cp.swim && this.swimsUnder(cp))) && !this.field?.flagWaits(cp.x, cp.y)) {
           cp.reached = true;
           recorder.event('checkpoint', Math.round(cp.x));
           // a flag touched while backtracking never replaces a later one (a tall climb goes up, a run goes right, a descent goes down)
@@ -9488,6 +9488,11 @@ export class GameEngine {
     // [ENG-W6TIDE] (a channel in the air: well under its bed he is under it, not in it)
     const w = this.openW?.pool(x, !!this.player.swim || this.openW.wet), over = !!w && this.player.y > w.bottomY + 60;
     return poolAt(this.calmPools(), x) ?? (over ? undefined : w); // (ENG-W6A: a swimmer, or one who leapt out of it, swims in gray too, for the second it gives him)
+  }
+  /** [ENG-W6TIDE] a flag marked `swim` (direct/lay.ts): it stands at the top of the water he is in, and he passes under it, at any depth, swimming or on a floor there */
+  private swimsUnder(cp: { x: number; y: number }): boolean {
+    const p = this.player, w = this.swimWater(p.x);
+    return !!w && p.y > w.surfaceY && p.y < w.bottomY + 8 && cp.y > w.surfaceY - 150 && cp.y < w.surfaceY + 40;
   }
   /** the calm water of this stage (swim.ts): today, the water a puzzle room's raft floats in (6-7's well) */
   private calmPools(): CalmPool[] {

@@ -184,6 +184,60 @@ test('a gray puddle in the sea\'s stretch: it has him while the sea is out, is g
   });
 });
 
+/** a perch at the full sea's top with a flag on it, over the sea floor */
+const flagged = (swim?: true) => flats((_t, L) => { L.beats[0].floors!.push({ x0: 1700, x1: 1800, y: 490, thin: 30 }); L.beats[0].flags = [...(L.beats[0].flags ?? []), { x: 1750, floor: 490, ...(swim ? { swim } : {}) }]; });
+const flagAt = (r: RealPlay) => r.stage.checkpoints!.find((c) => c.x === 1750)!;
+/** the sea come in and at rest */
+const seaIn = (r: RealPlay) => { r.safe = true; dig(r, F.sea[0], 'sea'); for (let i = 0; i < 60 * 30 && !moments(r).includes(tideRests('sea', 0)); i++) r.frame({}); assert.ok(moments(r).includes(tideRests('sea', 0)), 'the sea is in'); };
+
+test('a flag marked `swim`: whoever passes in the water under it has it, near its top, deep, or on the sea floor; dry, only from beside it', () => {
+  for (const [what, y] of [['near the top', 640], ['deep', 900], ['on the sea floor', F.ground - 2]] as const) onToy(() => {
+    const r = new RealPlay(LOW_TOY, 1), f = flagAt(r);
+    put(r, 1750, F.ground - 2); run(r, 30, {});
+    assert.ok(!f.reached, 'not from the dry floor under it, the sea out');
+    seaIn(r);
+    assert.ok(!f.reached);
+    put(r, 1750, y);
+    assert.ok(f.reached, `${what}: it is his`);
+    assert.equal((r.e as unknown as { checkpoint: { x: number } }).checkpoint.x, 1750, 'and he comes back there');
+  }, flagged(true));
+  onToy(() => {
+    const r = new RealPlay(LOW_TOY, 1), f = flagAt(r);
+    seaIn(r);
+    for (const y of [700, 900, F.ground - 2]) put(r, 1750, y);
+    assert.ok(!f.reached, 'not marked: as ever, only from beside it');
+    const dry = new RealPlay(LOW_TOY, 1);
+    put(dry, 1750, 486);
+    assert.ok(flagAt(dry).reached, 'and from beside it');
+  }, flagged());
+  onToy(() => { const r = new RealPlay(LOW_TOY, 1), f = flagAt(r); put(r, 1750, 486); assert.ok(f.reached, 'marked, over dry ground: from beside it, as ever'); }, flagged(true));
+});
+
+test('what lives in a puddle the sea has covered is gone: no ring, no bite; it looks up once, and at the next start it is there again', () => {
+  onToy(() => {
+    const r = new RealPlay(LOW_TOY, 1), rings = () => piece<{ now: Array<{ phase: string; top: number; look: number }>; hurts(h: unknown): unknown }>(r, 'rings'), mid = (F.puddle[0] + F.puddle[1]) / 2;
+    const phases = (n: number, each?: () => void) => { const seen = new Set<string>(); for (let i = 0; i < n; i++) { r.frame({}); seen.add(rings().now[0].phase); each?.(); } return seen; };
+    r.safe = true;
+    put(r, F.puddle[0] - 90, F.ground - 2);
+    assert.ok(phases(400).has('hang'), 'the sea out: rings, then up');
+    assert.ok(Number.isNaN(rings().now[0].look));
+    seaIn(r);
+    r.safe = false;
+    const before = r.p.hp;
+    let top = 0, look = 0;
+    const seen = phases(600, () => { r.p.x = mid; r.p.y = F.ground + 6; r.p.vx = r.p.vy = 0; top = Math.max(top, rings().now[0].top); look = Math.max(look, rings().now[0].look || 0); });
+    assert.deepEqual([...seen], ['quiet'], 'nothing stirs');
+    assert.equal(top, 0);
+    assert.equal(r.p.hp, before, 'and nothing bites');
+    assert.ok(look > 5, 'it looked up, once: its look has run out and does not come again');
+    const again = new RealPlay(LOW_TOY, 1), now = piece<{ now: Array<{ phase: string }> }>(again, 'rings').now[0], seen2 = new Set<string>();
+    again.safe = true;
+    put(again, F.puddle[0] - 90, F.ground - 2);
+    for (let i = 0; i < 400; i++) { again.frame({}); seen2.add(now.phase); }
+    assert.ok(seen2.has('hang'), 'at the next start it lives there again');
+  }, flats((t, L) => { delete (t.moves[0] as { mud?: unknown }).mud; L.beats[0].rings = [{ at: (F.puddle[0] + F.puddle[1]) / 2, up: 'piranha' }]; }));
+});
+
 test('the level check and the bots see the same: a puddle is water that costs, then nothing', () => {
   onToy(() => {
     const stage = new RealPlay(LOW_TOY, 1).stage, grays = (had: string[]) => (stageAt(stage, (n) => had.includes(n)).openWater ?? []).filter((w) => w.kind === 'gray').length;

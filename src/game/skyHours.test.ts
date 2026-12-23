@@ -25,6 +25,8 @@ test('in every hour clear water is far from gray where they meet his eye, at the
     assert.ok(lab(h.clear[1])[0] - lab(h.gray[0])[0] >= 18, `${name}: the clear is ${(lab(h.clear[1])[0] - lab(h.gray[0])[0]).toFixed(0)} lighter`);
     assert.ok(apart(h.clear[1], h.gray[0]) >= 32, `${name}: ${apart(h.clear[1], h.gray[0]).toFixed(0)} apart at the top`);
     assert.ok(apart(h.clear[2], h.gray[1]) >= 18, `${name}: ${apart(h.clear[2], h.gray[1]).toFixed(0)} apart lower down`);
+    // (nor is it taken for the bank beside it: at night, upright, it was the earth's own dark to a step, and nearly black: DIRECT-58, 12-23. The earth stands at 14 to 24 there)
+    assert.ok(lab(h.gray[1])[0] >= 31, `${name}: the gray's middle is ${lab(h.gray[1])[0].toFixed(0)} light, near the earth's dark`);
     // (gray is the world's one danger sign: it says GRAY at every hour. In the honey hour it had gone brown: the lead, 12-23)
     for (const c of h.gray) assert.ok(Math.hypot(lab(c)[1], lab(c)[2]) < 6.5 && lab(c)[2] < 4, `${name}: gray with a colour, ${c}`);
   }
