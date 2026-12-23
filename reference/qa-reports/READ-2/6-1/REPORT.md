@@ -1,8 +1,8 @@
 # First cold look at 6-1 (READ-2)
 
 t-direct-61 at ced8562a (marked "in work"), 12-23. Three page plays at phone size (kid Normal upright, child Normal sideways, kid Easy sideways), read
-at about one still a second, start to about 200 s sideways and 126 s upright; the Easy one was filmed, not read. Eight plays without pictures.
-All eleven reached the door on their own. Hearts, Normal, counted from his own hearts: child 1, 2, 3; kid 0, 0, 1.
+at about one still a second, start to about 200 s sideways and 126 s upright; the Easy one was filmed, not read. Seven plays without pictures.
+All ten reached the door on their own. Hearts, Normal, counted from his own hearts: child 1, 2, 3; kid 0, 0, 1.
 
 ## The lead's question: does he know, without a word, when the water is safe?
 
