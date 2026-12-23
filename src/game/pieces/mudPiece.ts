@@ -15,6 +15,8 @@ import { DIG, mudFound, mudOpen, scooped, type Dig } from '../softMud.ts';
 export const CRAB = { cross: 1.1, speed: 74, lasts: 5.5, sink: 0.6 } as const;
 /** what hops out: its hop (px/s up), how near he takes it (px), how long it takes to go to him (s) */
 const HOP = { v: 330, near: 42, go: 0.45 } as const;
+/** holding down this near a plug's edge he shuffles onto it, this fast (px, px/s) */
+const PLUG_NEAR = 48, SHUFFLE = 170;
 const G = 1100, LUMPS = 6, DROPS = 18, SPLAT = 2.6;
 
 export interface MudNow {
@@ -73,6 +75,7 @@ export class MudPiece implements StagePiece {
         const side = m.plat.mud!.push;
         m.plat.mud!.push = 0;
         m.push = m.row.kind === 'plug' ? (host.standingOnId === m.plat.id && p.grounded && p.ducking ? 2 : 0) : side;
+        if (m.row.kind === 'plug' && p.grounded && p.ducking) this.shuffle(m, dt, host);
         if (m.push === 0) continue;
         m.u += dt / each;
         this.soundT -= dt;
@@ -88,6 +91,15 @@ export class MudPiece implements StagePiece {
     for (const d of this.drops) if (host.t - d.at < 0.7) { d.vy += G * dt; d.x += d.vx * dt; d.y += d.vy * dt; }
   }
 
+  /** he holds down with a foot beside the plug, or a step from it: he means it, and shuffles over onto it (the hand: a third of all thumbs stop short) */
+  private shuffle(m: MudNow, dt: number, host: PieceHost): void {
+    const p = host.player, r = m.row;
+    if (host.standingOnId !== m.plat.id && Math.abs(p.y - r.top) > 3) return;
+    if (p.x < r.x0 - PLUG_NEAR || p.x > r.x1 + PLUG_NEAR) return;
+    const to = Math.max(r.x0 + 24, Math.min(r.x1 - 24, p.x)), by = SHUFFLE * dt;
+    p.x += Math.max(-by, Math.min(by, to - p.x));
+  }
+
   private scoop(m: MudNow, host: PieceHost): void {
     const p = host.player, push = m.push as -1 | 1 | 2, pl = m.plat;
     m.u = 0;
@@ -97,10 +109,12 @@ export class MudPiece implements StagePiece {
     m.way = push === 2 ? p.facing : push;
     // the lump: back over his shoulder, to the floor behind him
     const l = this.lumps[this.ln++ % LUMPS], back = -m.way;
-    Object.assign(l, { x: fx, y: fy, vx: back * (205 + 30 * (this.ln % 3)), vy: -400, k: 0.62 + 0.08 * (this.ln % 3), i: this.ln % 5, floor: push === 2 ? m.row.top : p.y, at: host.t, down: -99 });
-    // (the second one of a heap goes at Dot, if she is behind him and near enough; she ducks)
-    const dx = this.dot.x - fx, dy = this.dot.y - 6 - fy, T = 0.56;
-    if (m.left === 1 && dx * back > 70 && dx * back < 330 && Math.abs(dy) < 260) { l.vx = dx / T; l.vy = dy / T - (G * T) / 2; this.atDot = host.t + T; }
+    Object.assign(l, { x: fx, y: fy, vx: back * (118 + 26 * (this.ln % 2)), vy: -400, k: 0.62 + 0.08 * (this.ln % 3), i: this.ln % 5, floor: push === 2 ? m.row.top : p.y, at: host.t, down: -99 });
+    // (the second one of a heap goes at Dot, if she is behind him and near enough; she ducks. The others fall short of her, or, with her at his
+    //  ear, go high over her: none goes through her)
+    const dx = this.dot.x - fx, dy = this.dot.y - 12 - fy, T = 0.56;
+    if (dx * back > 0 && dx * back < 125) { l.vy = -580; l.vx = back * 235; }
+    if (m.left === 1 && dx * back > 140 && dx * back < 330 && Math.abs(dy) < 260) { l.vx = dx / T; l.vy = dy / T - (G * T) / 2; this.atDot = host.t + T; }
     for (let i = 0; i < 5; i++) { const d = this.drops[this.dn++ % DROPS]; d.x = fx; d.y = fy + 8 * (i - 2); d.vx = back * (60 + 55 * i); d.vy = -230 - 40 * ((i * 3) % 5); d.at = host.t; }
     sound.playSplash(2);
     sound.playLand(0.5);

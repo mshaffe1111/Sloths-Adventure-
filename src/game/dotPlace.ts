@@ -45,7 +45,9 @@ export const hitsBox = (x: number, y: number, b: Box): boolean => x + DOT_HALF.w
  */
 export function besideHim(px: number, py: number, side: -1 | 1, near: number, view: Box, hard: readonly Platform[], off: readonly Box[], out: { x: number; y: number }): void {
   // (as far as she stays, back AND up: an upright phone shows 150 px behind him, and 150 back and 155 up is nine feet all the same)
-  let x = Math.max(view.x0 + EDGE, Math.min(view.x1 - EDGE, px + side * near));
+  // (the picture is still on its way to him: her place is by him, not by it)
+  const inIt = px > view.x0 && px < view.x1;
+  let x = inIt ? Math.max(view.x0 + EDGE, Math.min(view.x1 - EDGE, px + side * near)) : px + side * near;
   let y = py - Math.max(88, Math.sqrt(Math.max(0, near * near - (x - px) * (x - px))));
   // (at the picture's edge she still never sits on him: then she is over him)
   if (Math.abs(x - px) < NEAR.least) y = Math.min(y, py - 96 - DOT_HALF.h);

@@ -287,6 +287,7 @@ export class RealReach {
     (w5?.w5?.cocoons ?? []).forEach((c, i) => {
       if (c.block && w5?.cocoons?.[i]) w5.cocoons[i].freed = true;
     });
+    for (const q of this.sim.platforms) if (q.mud) q.broken = true; // (soft mud starts dug: softMud.ts, ENG-W6MUD)
     // (a puzzle kit room's lift starts solved: its plank stands aside and a trunk stands where it rises, from the ground under it to the
     // top of the lift's climb. What is searched here is where he can get to; each room is worked through in the real engine in its own
     // test, w4Puzzles.test.ts for World 4's)

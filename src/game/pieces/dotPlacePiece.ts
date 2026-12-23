@@ -14,7 +14,7 @@ import { besideHim, DOT_HALF, EDGE, FLY, hitsBox, himBox, IDLE, NEAR, nextFor, r
 export const DOT_K = 0.6;
 const KEEP = 5.5, TOP = 620;
 /** ducking a lump: this long before it is by her, for this long (s), this far down (px) */
-const DUCK = { before: 0.2, lasts: 0.62, down: 40 } as const;
+const DUCK = { before: 0.2, lasts: 0.62, down: 46 } as const;
 /** he has run at her this far (px) and she goes round behind him again */
 const ROUND = 90;
 
@@ -144,7 +144,10 @@ export class DotPlacePiece implements StagePiece {
     this.x += Math.max(-cap, Math.min(cap, (this.to.x - this.x) * k)) * lift;
     this.y += Math.max(-cap, Math.min(cap, (ty - this.y) * k * (cross ? 1.8 : 1)));
     // (the picture never leaves her behind at its edge, half out of it)
-    if (Math.abs(this.x - p.x) < 500) this.x = Math.max(this.view.x0 + EDGE, Math.min(this.view.x1 - EDGE, this.x));
+    if (p.x > this.view.x0 && p.x < this.view.x1 && Math.abs(this.x - p.x) < 500) this.x = Math.max(this.view.x0 + EDGE, Math.min(this.view.x1 - EDGE, this.x));
+    // (he runs at her, or turns: she is never caught on his head: beside it, or over it)
+    const near0 = 26 + DOT_HALF.w, dx = this.x - p.x;
+    if (Math.abs(dx) < near0 && this.y > p.y - 96 - DOT_HALF.h && this.y < p.y) { if (dx * this.side > 24) this.x = p.x + this.side * near0; else this.y = p.y - 96 - DOT_HALF.h; }
     const gone = Math.abs(this.x - p.x) > 900 || Math.abs(this.y - p.y) > 900;
     if (gone) { this.x = this.to.x; this.y = this.to.y; }
     this.face = Math.abs(p.vx) > 60 ? (p.vx > 0 ? 1 : -1) : p.x >= this.x ? 1 : -1;

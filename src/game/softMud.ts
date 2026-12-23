@@ -60,6 +60,11 @@ export function scooped(p: { x: number; y: number; width: number; height: number
   p.width -= d;
 }
 
+/** the stage with all its mud dug, for whoever asks where he can get to (levelCheck.ts): any heap can be dug, from either side, at any time, and never comes back */
+export function mudDug<S extends { platforms: Platform[]; softMud?: readonly Dig[] }>(stage: S): S {
+  return stage.softMud?.length ? { ...stage, platforms: stage.platforms.filter((p) => !p.mud), softMud: undefined } : stage;
+}
+
 export interface MudWorld {
   platforms: readonly Platform[];
   /** where he can come back to: the start, the flags; and the way out */
