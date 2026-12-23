@@ -18,7 +18,7 @@ import { DT, RealPlay, withFixtureConfig, type Pad } from './realPlay.ts';
 import { setDifficulty } from './difficulty.ts';
 import { buildThreadFixtureStage, threadFixtureLevel } from './threadFixtureStage.ts';
 import { MOON_ROW, MOON_TOY, moonToyLayout, WALKON_ROW, WALKON_TOY, walkOnToyLayout, WAVE_TOY, waveToyLayout } from './direct/moonHarness.ts';
-import { flickerGone, MOON_MOMENT, MOON5_SIZE, breathAt, breathOf, DARK5, FOLLOW5, layMoons, MOON5, MOON5_CHILD, moonFaults, moonHolds, stepThere, type Moon, type MoonRow } from './w5Moon.ts';
+import { flickerGone, MOON_MOMENT, MOON5_SIZE, breathAt, breathOf, DARK5, FOLLOW5, layMoons, MOON5, MOON5_CHILD, moonFaults, moonHolds, stepThere, W5Moon, type Moon, type MoonRow } from './w5Moon.ts';
 import { SOFT, W5_TEACH } from './w5Kit.ts';
 import type { W5Play } from './w5Play.ts';
 import { barkAt, MOOD_LOOK } from './w5LightLook.ts';
@@ -152,6 +152,21 @@ test('a wave of light (`onward`, 5-8\'s, the lead 2026-12-22) is judged the way 
   assert.match(lay(1.35, true, [{ x: 500, y: 900 }]), /its far bank carries no flag/, 'the flag before it does not count');
   assert.match(lay(1.35, false, flag), /he may set off to cross them in 0% of a breath/, 'without the word it is judged both ways, as every run is');
   assert.match(lay(1.7, true, flag), /under 15%/, 'the 15% stays, the way he goes');
+});
+
+test("each flower of a wave is heard as it opens, a note higher than the one before it, and only from near; a flower that is no wave's never", () => {
+  let id = 1;
+  const F = 900, platforms = [{ id: id++, x: 0, y: F, width: 3000, height: 400, type: 'solid', style: 'log' } as Platform], P = breathOf('normal');
+  const rows = [0, 1, 2, 3].map((k): MoonRow => ({ x: 500 + 200 * k, floor: F, phase: (((-1.2 * k) / P) % 1 + 1) % 1, steps: [{ x: 600 + 200 * k, y: 842, only: 'light' }], ...(k < 3 ? { onward: true as const } : {}) }));
+  const listen = (x: number) => {
+    const moon = new W5Moon(layMoons(rows, platforms, () => id++, 'normal'), platforms), out: Array<[number, number]> = [];
+    for (let t = 0; t < P; t += 1 / 30) moon.step(1 / 30, { player: { x, y: F, grounded: true } as never, easy: false, steer: 0, sfx: () => {}, note: (k) => out.push([k, Math.round(moon.t * 10) / 10]) });
+    return out;
+  };
+  const near = listen(480), lit = MOON5.normal.shade;
+  assert.deepEqual(near.map((q) => q[0]), [0, 1, 2]);
+  near.forEach(([, at], k) => assert.ok(Math.abs(at - lit - 1.2 * k) < 0.15, `note ${k} at ${at} s`));
+  assert.deepEqual(listen(2900), []);
 });
 
 test('the maker refuses a bad row: each fault, planted', () => {
