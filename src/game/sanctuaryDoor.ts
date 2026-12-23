@@ -114,8 +114,8 @@ export function drawSanctuaryDoor(ctx: CanvasRenderingContext2D, time: number, l
   // (inside the way through, a little over his head, not above the gate: on a phone held sideways the top of the gate is up under the
   // HUD when he stands at it, and the prompt was crowded in with it)
   const y = BASE_Y - GATE_H * 0.62 + bounce;
-  // (kept inside the screen near its edge, and clear of the score's plate, the caret still over the door: labelSafe.ts)
-  const tx = safeLabelX(ctx, text, 0, y - bounce);
+  // (kept inside the screen near its edge, the caret still over the door: labelSafe.ts)
+  const tx = safeLabelX(ctx, text, 0);
   ctx.strokeText(text, tx, y);
   ctx.fillStyle = '#fde047';
   ctx.fillText(text, tx, y);

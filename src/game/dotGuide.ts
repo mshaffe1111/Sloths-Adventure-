@@ -36,7 +36,7 @@ export type TopicId =
   | 'cocoon' | 'orchid' | 'seamstress'
   // (a puzzle room's active part: GuideView.kit)
   | 'puzzle';
-export type GuideWho = 'Dot' | 'Pokey' | 'Petal' | 'Flicker' | 'Butler' | 'Otter';
+export type GuideWho = 'Dot' | 'Pokey' | 'Petal' | 'Flicker' | 'Butler';
 
 export interface GuideLine {
   /** the same key is never queued twice */
