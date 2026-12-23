@@ -429,7 +429,7 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
       ...(easy ? [{ ...hangs(TOP.road - 60, TOP.bough[0] - EASY_REACH - 2, TOP.high), net: [TOP.road - 60, TOP.bough[0] - EASY_REACH - 2, TOP.high + NET_OVER] as const }] : []),
     ]);
 
-  return { marks, layout: { width: T.width, height: T.height, spawn: f(T.left + 60, T.ground), exit: f(marks.exit.x, marks.exit.y), flagsMet: true,
+  return { marks, layout: { width: T.width, height: T.height, spawn: f(T.left + 60, T.ground), exit: f(marks.exit.x, marks.exit.y), flagsMet: true, storeys: true,
       // (the light goes by how high he is, ENG-LIGHT's row, the lead's yes 12-22: warm at the foot, night in the middle, the moon at the door)
       light: [{ x: 0, mood: 'dusk' }, { x: 1560, mood: 'evening' }, { x: 5000, mood: 'moon' }], lightBy: 'height', crown: { from: 340, over: 420 }, beats } };
 }

@@ -4,18 +4,18 @@ import assert from 'node:assert/strict';
 import { CUT_KEEP, setBackdropHidden } from './backdropOpen.ts';
 import { dropSoft, stampSoft } from './softStamp.ts';
 
-interface Cv { width: number; height: number; drew: number[][]; getContext(): unknown }
+interface Cv { width: number; height: number; drew: number[][]; smooth: boolean[]; getContext(): unknown }
 const made: Cv[] = [];
 const canvas = (k = 2): Cv & { k: number } => {
-  const cv = { width: 300, height: 150, drew: [] as number[][], k, getContext: () => ctx };
-  const ctx = { imageSmoothingQuality: 'high', drawImage: (s: Cv, ...a: number[]) => void cv.drew.push([s === small ? 0 : 1, ...a]), getTransform: () => ({ a: cv.k, b: 0, c: 0, d: cv.k, e: 0, f: 0 }), setTransform() {}, save() {}, restore() {}, isContextLost: () => false };
+  const cv = { width: 300, height: 150, drew: [] as number[][], smooth: [] as boolean[], k, getContext: () => ctx }, held: boolean[] = [];
+  const ctx = { imageSmoothingEnabled: true, imageSmoothingQuality: 'high', drawImage: (s: Cv, ...a: number[]) => { cv.drew.push([s === small ? 0 : 1, ...a]); cv.smooth.push(ctx.imageSmoothingEnabled); }, getTransform: () => ({ a: cv.k, b: 0, c: 0, d: cv.k, e: 0, f: 0 }), setTransform() {}, save() { held.push(ctx.imageSmoothingEnabled); }, restore() { ctx.imageSmoothingEnabled = held.pop()!; }, isContextLost: () => false };
   made.push(cv);
   return cv;
 };
 (globalThis as Record<string, unknown>).document = { createElement: () => canvas() };
 const small = { width: 50, height: 100 } as unknown as Cv;
 const src = small as unknown as HTMLCanvasElement;
-const screen = (k = 2) => { dropSoft(); made.length = 0; const cv = canvas(k); return { cv, ctx: cv.getContext() as CanvasRenderingContext2D }; };
+const screen = (k = 2) => { dropSoft(); made.length = 0; const cv = canvas(k); return { cv, smooth: cv.smooth, ctx: cv.getContext() as CanvasRenderingContext2D }; };
 
 test('stretched once into the screen\'s own pixels, then stamped one to one, for as long as it stays as it is', () => {
   const s = screen();
@@ -29,14 +29,42 @@ test('stretched once into the screen\'s own pixels, then stamped one to one, for
   assert.equal(made.length, 2, 'in the same canvas');
 });
 
-test('one that changes every frame (the camera zooms) is stretched as before, and kept again once it stands', () => {
+test('one that only changes size (the camera zooms) is stamped from the one kept, each pixel the nearest, and made at the new size once that stands', () => {
   const s = screen();
   for (let i = 0; i < 20; i++) { s.cv.k = 2 + i * 0.01; stampSoft(s.ctx, 'lamp', 'warm', src, 10, 10, 340, 340); }
+  assert.equal(made[1].drew.length, 1, 'never made for a frame that passes');
+  assert.equal(s.cv.drew.filter((d) => d[0] === 0).length, 0, 'never stretched over the screen');
+  assert.deepEqual(s.cv.drew.at(-1), [1, 0, 0, 680, 680, 22, 22, 745, 745], 'the whole of it, over the place and size asked for');
+  assert.equal(s.smooth.filter((v) => !v).length, 19, 'plain-sampled while its size is another');
+  for (let i = 0; i < 20; i++) stampSoft(s.ctx, 'lamp', 'warm', src, 10, 10, 340, 340);
+  assert.equal(made[1].drew.length, 2, 'the size stands: made at it, once');
+  assert.deepEqual(s.cv.drew.at(-1), [1, 0, 0, 745, 745, 22, 22, 745, 745]);
+  assert.equal(s.smooth.at(-1), true);
+  // (up to 1.25 times its size it stands for the light; past that it is made again, and that one serves on)
+  const at = 745 / 340;
+  s.cv.k = at * 1.24;
+  stampSoft(s.ctx, 'lamp', 'warm', src, 10, 10, 340, 340);
+  assert.equal(made[1].drew.length, 2);
+  s.cv.k = at * 1.26;
+  stampSoft(s.ctx, 'lamp', 'warm', src, 10, 10, 340, 340);
+  assert.equal(made[1].drew.length, 3);
+  assert.equal(s.smooth.at(-1), true, 'at its own size again');
+});
+
+test('several that come to a stand together are made one at a time, not in one frame', () => {
+  const s = screen(), names = ['far', 'mid', 'near'], frame = () => { const n = made.slice(1).reduce((a, c) => a + c.drew.length, 0); for (const q of names) stampSoft(s.ctx, q, 'foot', src, 0, 0, 390, 180); return made.slice(1).reduce((a, c) => a + c.drew.length, 0) - n; };
+  frame();
+  s.cv.k = 2.02;
+  const each = Array.from({ length: 60 }, frame);
+  assert.equal(each.reduce((a, b) => a + b, 0), 3, 'all three made in the end');
+  assert.ok(Math.max(...each) <= 1, each.join());
+});
+
+test('a new picture on it every frame is stretched, as before: never made for one stamp', () => {
+  const s = screen();
+  for (let i = 0; i < 20; i++) stampSoft(s.ctx, 'sun', `t${i}`, src, 0, 0, 390, 500);
   assert.equal(made[1].drew.length, 1);
   assert.equal(s.cv.drew.filter((d) => d[0] === 0).length, 19);
-  for (let i = 0; i < 5; i++) stampSoft(s.ctx, 'lamp', 'warm', src, 10, 10, 340, 340);
-  assert.equal(made[1].drew.length, 2);
-  assert.ok(s.cv.drew.slice(-5).every((d) => d[0] === 1));
 });
 
 test('a part of it: the same place and the same pixels as the whole would give there; no screen to ask, as before', () => {

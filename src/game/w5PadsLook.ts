@@ -372,7 +372,7 @@ export function drawPadsBack(ctx: CanvasRenderingContext2D, web: W5Pads, t: numb
       const { phase, u } = web.at(i, k), since = s.t - web.timesOf(i).open[k];
       const lit = phase === 'bud' ? 1 : phase === 'open' && since < 0.35 ? 1 - since / 0.35 : 0;
       if (!lit || !vis(p.x)) return;
-      const from = p.y - THREAD - 130, to = p.y - 26, foot = phase === 'bud' ? from + (to - from) * Math.min(1, u * 1.15) : to;
+      const to = p.y - 26, from = silkEnd(p.x, p.y, p.y - THREAD - 130), foot = phase === 'bud' ? from + (to - from) * Math.min(1, u * 1.15) : to;
       ctx.save();
       ctx.lineCap = 'butt';
       // (a fine thread, faint where it comes out of the web and brightest at the leaf: four plain strokes, never a gradient made each frame)
