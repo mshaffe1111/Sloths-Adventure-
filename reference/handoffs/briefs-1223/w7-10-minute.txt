@@ -1,0 +1,33 @@
+7-10, THE GOLEM: THE FIRST TOY. ONLY THE MINUTE BEFORE THE FIGHT. For ENG-W7DIG, from SCOUT-W7, 12-23. Ruled by the lead, 3:44 PM.
+READ: the top of reference/design/v2/w7-boss.md (after Matt's picks), and "Before it: the game". PLAY FIRST: reference/design/v2/w7-boss-page/index.html. It does all of this already, but with a stand-in Pokey, and without a sound.
+ Take the rule from its game.js: remember(), the log, copy(). Its numbers are the sketch's own, not the engine's.
+
+WHAT IT IS FOR. Does it make a child laugh, on our engine, with our Pokey? RIGHT IF: inside a minute the child makes the hand do something silly ON PURPOSE. If not, the fight is not worth building, and we want to know that first.
+
+THE ROOM. 440 wide, a wall at each side, one floor. On the left a fallen slab, 34 high, that he can walk up on. In the right-hand wall a vine, 200 high, so that he can climb. Gray. Behind it all, very big, a gray face: two eyes, a mouth. Nothing else.
+ NO hearts, NO ring, no way to lose, no way to win. A button "start again".
+
+THE ONE RULE. One gray hand does what Pokey did, IN THE SAME PLACE, exactly one breath later. 2.0 s, Easy 2.5. Game time, never clock time: a pause or a slow phone must not make it early.
+ It remembers four things.
+  WALK   it walks on two fingers where he walked. It stops 74 px beside him and never touches him
+  HOP    it hops where he landed (the sketch) with one bump of the floor. THE WHOLE HALL SHAKES, dust comes down: bigger than anything he can do himself (ruled: this minute must be bigger than what 7-9 has shown)
+  PUNCH  it punches where he punched, the same way round
+  CLIMB  on the vine it goes up beside him, hand over hand. New: the sketch has none
+ Nothing it does is ever aimed. If he stands where he was, it lands on him: he rolls over, "Oof!", up again in 0.7 s, no harm.
+ A second hop inside the breath is remembered too. They come one after another, in the right order, none left out.
+
+THE BREATH, TO SEE, three ways on the same frame he hops or punches: one finger goes up; the eyes go wide; his print glows on the floor and burns down in exactly one breath. When the print is out, the hand is there.
+THE BREATH, TO HEAR: ENG-W6MUD has built it for the face stone (t-eng-w6mud, e2a757786; what it is: reference/design/v2/w7-breath.md). In from the moment he does something, out when the hand lands, stopping dead 0.1 s before.
+ Here it is HIM, so at the nearest of the three distances. Two deeds close together: one breath that goes on, never two over each other. With the sound off nothing may be harder.
+
+HOW IT BEGINS. The hall is still, not a sound. The hand lies there PALM UP, as it did in 7-6. Pokey steps on it or walks by, all the same. When he first hops or punches: the first breath in. A breath later the hand turns over, stands up on two fingers, and does it.
+ No card, no words. The smile gets a little wider each time.
+
+NOT IN IT: hearts, the ring, waves, slabs, the sentries, the photograph, any art. If you have an idea for the fight, write it down and leave it.
+
+CHECK, by machine
+ - The hand never lands anywhere he was not exactly one breath ago (within one frame), over a thousand plays that try anything, on both settings, with a pause in the middle and with slow frames.
+ - He is never moved off the floor or through a wall, and never shut in between the hand and the wall: he always gets past it.
+ - Every hop and every punch comes back once. Count them.
+SHOW the lead: a film of 40 s upright, one sideways, with the sound; and say what a hand did in the first ten seconds that nobody had told it.
+OPEN, yours to try: a hop is remembered where he LANDS. If it reads better from where he took off, say so and show both.
