@@ -8,7 +8,8 @@ import { RealPlay, withFixtureConfig, type Pad } from './realPlay.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { layDirect, type DirectLayout } from './direct/lay.ts';
 import { threadFixtureConfig, threadFixtureFor, threadFixtureLevel } from './threadFixtureStage.ts';
-import { basketRow, CRUX_TOY, cruxRow, cruxToyLayout, lunchToyLayout, LUNCH_TOY, QUEUE_TOY, queueRow, queueToyLayout } from './direct/basketHarness.ts';
+import { basketRow, CRUX_TOY, cruxRow, cruxToyLayout, lunchToyLayout, LUNCH_TOY, QUEUE_TOY, queueRow, queueToyLayout, TRICKS_TOY, tricksRow, tricksToyLayout } from './direct/basketHarness.ts';
+import { clearRun, darkAt, inLight, lightAt, longestWait } from './basketLight.ts';
 import { PLANK_TOY, plankRow, plankToyLayout } from './direct/plankHarness.ts';
 import { BASKET, BASKET_BROKE, BASKET_CAUGHT, BASKET_IN, BASKET_LOOKED, feetOf, floorUnder, LOOK, lookTimes, NEAR, queueNeeds, shuffleEnd, SITTER_SEEN, spearTimes, type LunchRow } from './basketRow.ts';
 import { BASKET_FRAMES, paintBasket, type BasketFrame } from './basketArt.ts';
@@ -22,7 +23,7 @@ import { castRun } from '../../tools/inspect/castBots.ts';
 import { BASKET_SKILL } from '../../tools/inspect/basketSkill.ts';
 
 type Setting = 'normal' | 'easy';
-const BOTH = ['normal', 'easy'] as const, LAYS = { [LUNCH_TOY]: lunchToyLayout, [QUEUE_TOY]: queueToyLayout, [CRUX_TOY]: cruxToyLayout } as Record<string, (s: Setting) => DirectLayout>;
+const BOTH = ['normal', 'easy'] as const, LAYS = { [LUNCH_TOY]: lunchToyLayout, [QUEUE_TOY]: queueToyLayout, [CRUX_TOY]: cruxToyLayout, [TRICKS_TOY]: tricksToyLayout } as Record<string, (s: Setting) => DirectLayout>;
 function onToy<T>(id: string, fn: () => T): T {
   DIRECT_LEVELS[id] = { id, layouts: [{ normal: LAYS[id]('normal'), easy: LAYS[id]('easy') }] };
   try { return withFixtureConfig(threadFixtureLevel(id), fn); } finally { delete DIRECT_LEVELS[id]; }
@@ -175,6 +176,46 @@ test('she cannot look (`blind`): from an x, from a row, or from a moment on, her
       });
     } finally { delete DIRECT_LEVELS[LUNCH_TOY]; }
   }
+});
+
+test('THE LIGHT THAT SHINES ONE WAY: caught in it, out of a basket; never behind him, never at his feet, never out of its reach; ears first, every time', () => {
+  for (const s of BOTH) {
+    setDifficulty(s);
+    onToy(TRICKS_TOY, () => {
+      const T = tricksRow(s), o = T.a.otters[0], stand = (x: number, secs: number) => { const r = new RealPlay(TRICKS_TOY, 1), k = piece(r); r.safe = false; put(r, x, 766); let lit = 0, hit = false, was = -1; for (let i = 0; i < secs * 30 && !hit; i++) { r.frame(); const n = k.rows[0].lights![0]; if (n.lit && was >= 0 && n.lit !== was) assert.fail('it went over with no moment between'); if (inLight(k.rows[0].row.sweep!, o, n, r.p.x)) lit += 1 / 30; hit ||= !!k.caught; } return { r, k, lit, hit }; };
+      for (const x of [o - 30, o, o + 30, o - T.reach - 6, o + T.reach + 6]) { const q = stand(x, 14); assert.ok(!q.hit && q.lit === 0, `${s}: ${x - o} px from him it is always dark`); }
+      for (const x of [o - T.reach + 10, o - 60, o + 60, o + T.reach - 10]) {
+        const q = stand(x, 14), grace = s === 'easy' ? 0.4 : 0.2;
+        assert.ok(q.hit && q.lit >= grace - 0.04 && q.lit < grace + 0.2, `${s}: ${x - o}: caught after ${q.lit.toFixed(2)} s in it`);
+        const hp = q.r.p.hp; q.r.frame(); assert.ok(s === 'easy' ? q.r.p.hp === q.r.p.maxHp : hp === q.r.p.maxHp - 1 || q.r.p.hp === q.r.p.maxHp - 1);
+        run(q.r, 1.6); assert.ok(!q.k.caught && Math.abs(q.r.p.x - (T.a.x0 - 30)) < 6, 'back before it all, in the dark');
+      }
+      // (the ears are up for a good moment before every going over)
+      const sw = { reach: T.reach, hold: T.hold }; let up = 0, least = 9; for (let c = 0; c < 20; c += 1 / 30) { const n = lightAt(sw, 0, c, s === 'easy'); if (n.ears >= 0) up += 1 / 30; else if (!n.lit && up) { least = Math.min(least, up); up = 0; } }
+      assert.ok(least > (s === 'easy' ? 0.95 : 0.65), `${s}: ears ${least.toFixed(2)} s`);
+    });
+  }
+});
+
+test('the lights: whoever does right gets through one and two of them, and never stands over 3 s (Easy 3.6) in one place; a bad row throws, in words', () => {
+  for (const s of BOTH) {
+    setDifficulty(s);
+    const T = tricksRow(s), e = s === 'easy';
+    assert.ok(longestWait({ reach: T.reach, hold: T.hold }, T.a.otters, e) <= (e ? 3.6 : 3)); assert.ok(longestWait({ reach: T.reach, hold: T.hold, first: [-1, 1], late: [0, 0.5] }, T.b.otters, e) <= (e ? 3.6 : 3));
+    // (played: he stands in the dark till the way to the next dark is clear, whenever he comes)
+    onToy(TRICKS_TOY, () => {
+      for (const [i, w] of [[0, T.a], [1, T.b]] as const) for (const late of [0, 0.7, 1.5, 2.6]) {
+        const r = new RealPlay(TRICKS_TOY, 1), k = piece(r), row = k.rows[i], sw = row.row.sweep!, at = row.row.otters.map((o) => o.x), hp = r.p.hp;
+        r.safe = false; put(r, w.x0 + 10, 766); run(r, 0.3 + late); let wait = 0, most = 0, t = 0;
+        while (r.p.x < w.x1 && t < 30) { const go = !darkAt(sw, at, r.p.x) || clearRun(sw, at, row.clock, r.p.x, 225, e, 0.1); wait = go ? 0 : wait + 1 / 30; most = Math.max(most, wait); r.frame(go ? { right: true } : {}); t += 1 / 30; assert.ok(!k.caught, `${s} ${i} ${late}: caught at ${Math.round(r.p.x)}`); }
+        assert.ok(r.p.x >= w.x1 && r.p.hp === hp && most <= 4, `${s} ${i} ${late}: ${most.toFixed(1)} s in one place`);
+      }
+    });
+  }
+  setDifficulty('normal');
+  const bad = (f: (r: LunchRow) => void, say: RegExp) => { const L = tricksToyLayout('normal'); f(L.beats[1].lunch![0]); assert.throws(() => layDirect(threadFixtureLevel(TRICKS_TOY), L, 'normal'), say); };
+  bad((r) => Object.assign(r.sweep!, { first: [-1, -1], late: [0, 0] }), /there is no way through the lights/); bad((r) => Object.assign(r.sweep!, { hold: 2.4 }), /he may have to stand \d\.\d s in one place for them: 3 at the most/);
+  bad((r) => Object.assign(r.sweep!, { reach: 90 }), /a light 90 px long: 140 to 340/); bad((r) => Object.assign(r.sweep!, { late: [0] }), /`late` has 1 for 2 otters/); bad((r) => Object.assign(r, { x0: 2200 }), /the stretch begins at x 2200/); bad((r) => Object.assign(r, { x1: 2900 }), /the stretch ends at x 2900, inside the last light/);
 });
 
 test('the sleepy one cannot catch him the first time, whatever he does; after that he can', () => {

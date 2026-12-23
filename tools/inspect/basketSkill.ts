@@ -5,9 +5,11 @@
  *   freeze  ears or cheeks up: as soon as he has seen them his thumb is off the glass, till the look is over and he has seen that
  *   on      free: he shuffles on; where the basket stops he waits for the end of a look, then out, over, and into the next one
  *   up      where the way on is over his head he goes back onto the step behind him, and up from there into the next basket
+ *   lights  by a light that shines one way he stands where it is always dark, and runs to the next such place when nobody's light is on the way
  *   line    in the queue he shuffles down the line whenever he is free, and off a raft that rings
  */
 import { BASKET, OVERLINE, shuffleEnd } from '../../src/game/basketRow.ts';
+import { clearRun, darkAt } from '../../src/game/basketLight.ts';
 import type { BasketPiece, RowNow } from '../../src/game/pieces/basketPiece.ts';
 import type { Pad } from '../../src/game/realPlay.ts';
 import type { Platform, PlayerState } from '../../src/game/types.ts';
@@ -46,6 +48,16 @@ export function basketBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
   const right: Pad = { right: true }, left: Pad = { left: true };
   const row = piece.rows.find((r) => !r.done && p.x > r.row.x0 - 300 && p.x < r.row.x1 + 4 && Math.abs(p.y - r.row.floor) < 320);
   if (!row) return null;
+  if (row.row.sweep) {
+    const s = row.row.sweep, at = row.row.otters.map((o) => o.x);
+    if (piece.caught) return { pad: {}, wait: true };
+    if (Number.isNaN(row.clock) || p.x < at[0] - s.reach - 30 || !darkAt(s, at, p.x)) return { pad: right };
+    // (at one's feet: to the middle of the dark, so a slow thumb is still in it)
+    const feet = at.find((x) => Math.abs(p.x - x) <= 34);
+    const room = Math.min(0.45, b.who.stopReact), go = clearRun(s, at, row.clock + 0.1, p.x, RUN * 0.8, (piece as unknown as { easy: boolean }).easy, Math.min(0.15, room / 2));
+    if (go) return { pad: right };
+    return feet !== undefined && p.x < feet - 10 ? { pad: right } : { pad: {}, wait: true };
+  }
   const mine = piece.baskets.filter((q) => piece.rows[q.row] === row && !q.gone);
   const first = mine.reduce((m, q) => (q.home.x < m.home.x ? q : m), mine[0]);
   if (!first) return null;

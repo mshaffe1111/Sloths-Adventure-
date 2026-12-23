@@ -13,6 +13,7 @@
  *
  * ONE CLOCK is the fairness: "freeze" and "move" are never within APART of each other, because the spear's rings begin the moment a look ends.
  */
+import { sweepFaults, type SweepRow } from './basketLight.ts';
 import type { OpenWaterRow } from './openWater.ts';
 import { PHYS } from './physics.ts';
 import { APART, grayAt, HIM, READ_BOX, RINGS, RISERS, placesOf, ringsTimes, type RingsRow, type RingsTimes } from './ringsUp.ts';
@@ -83,6 +84,8 @@ export interface LunchRow {
   passer?: readonly [from: number, to: number];
   /** the otter who catches him says this, the first time he is caught anywhere on the level with this line, once a play (the same words on each row: said once) */
   caughtSay?: string;
+  /** THE LIGHT THAT SHINES ONE WAY (basketLight.ts): these do not look by turns; each has a lamp that lights one side of him, then the other. No basket needed: `at` may be [] */
+  sweep?: SweepRow;
   /** SHE CANNOT LOOK: Dot has her wings over her eyes, and her cheeks tell nothing any more: only the otters do. For the whole level, from this row on (true), once
    *  he is past this x, or once this moment has come (BASKET_MOMENTS) */
   blind?: true | number | string;
@@ -196,6 +199,14 @@ export function basketFaults(rows: readonly LunchRow[], sits: readonly SitRow[],
     if (r.caughtSay !== undefined && !(r.caughtSay.trim().length > 0 && r.caughtSay.length <= 60)) bad.push(`${name}: what the otter says who catches him: 1 to 60 letters`);
     if (typeof r.blind === 'string' && !BASKET_MOMENTS.includes(r.blind)) bad.push(`${name}: Dot covers her eyes at '${r.blind}', which nothing says: ${BASKET_MOMENTS.join(', ')}`);
     if (r.free !== undefined && !(r.free >= LOOK.least.normal && r.free <= LOOK.most)) bad.push(`${name}: ${s2(r.free)} free between looks: ${LOOK.least.normal} to ${LOOK.most}`);
+    if (r.sweep) {
+      for (const o of r.otters) if (!stands(o.x, o.floor ?? r.floor, 20)) bad.push(`${name}: the otter at x ${o.x} stands on nothing at y ${o.floor ?? r.floor}`);
+      if (r.queue || r.breaks !== undefined || r.passer) bad.push(`${name}: a light that shines one way, and a queue, a lid that breaks or another basket: one thing at a time`);
+      if (!r.otters.length) bad.push(`${name}: nobody looks`);
+      bad.push(...sweepFaults(name, r.sweep, r.otters.map((o) => o.x), r.x0, r.x1, easy));
+      for (const f of flags) if (f.x > r.x0 + 40 && f.x < r.x1 && Math.abs(f.y - r.floor) < 320) bad.push(`${name}: a flag at x ${f.x} inside it: he would come back in the light. Before it, or past its end`);
+      return;
+    }
     const t = lookTimes(r, easy);
     // ("freeze" is the ears, "move" is the look's end; with a queue its rings begin with the look's end, so they are one)
     if (t.ears + t.look < apart || t.free < Math.max(apart, LOOK.least[s]) - 1e-6) bad.push(`${name}: on ${on} "freeze" and "move" come within ${apart} s of each other`);

@@ -38,6 +38,13 @@ what is wrong. Examples that work: `src/game/direct/basketHarness.ts`. To open t
 - **`blind: true | <x> | '<moment>'`** on any one `lunch` row: Dot has her wings over her eyes, and her cheeks tell nothing any more, in the basket or out of it. From that row on, once he is past that x, or once
   that moment has come (`basket:in`, `looked`, `caught`, `broke`, `sat`). For good, through every put-back. The otter's ears, turn and look stay, so from there on he must be able to SEE the otter.
 
+## The light that shines one way: `sweep: { reach, hold, first?, late? }` on a `lunch` row, `at: []` (toy 6-86, `#fixture=tricks`)
+- **Good numbers: `reach: 260, hold: 1.5`.** Two otters 300 to 400 px apart: also `first: [-1, 1], late: [0, 0.5]`. Both lighting the same side at once has no way through, and the check says so.
+- `x0` is 20 to 260 px before the first light's reach (he is put back 30 px before it), `x1` past the last light's reach. `floor` under each otter; no post, queue, breaking lid or passer on such a row.
+- Dark for good: 34 px each side of an otter's feet, and beyond every reach. The check walks it from every moment he may come: nobody who does right stands over 3 s in one place (Easy 3.6).
+- His ears go up 0.7 s before the light goes over (Easy 1 s). Dot's cheeks swell if it is about to come over onto Pokey. The view holds him and the otters ahead of him, up to 640 px.
+- 72 of 72 bot plays clean.
+
 ## The one who sits: `sits: [{ from, stump }]`
 - Rings at `from` in gray, and he lands on the stump at x `stump`, 50 to 230 px off. Once; `every: 6` for again and again. He hurts nobody, and goes at once if Pokey lands
   beside him.

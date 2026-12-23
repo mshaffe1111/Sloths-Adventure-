@@ -9,9 +9,10 @@
 import type { DirectLayout, Floor, Setting } from './lay.ts';
 import { BASKET_CAUGHT, BASKET_IN, BASKET_LOOKED, SITTER_SEEN } from '../basketRow.ts';
 
-export const LUNCH_TOY = '6-77', QUEUE_TOY = '6-78', CRUX_TOY = '6-85';
+export const LUNCH_TOY = '6-77', QUEUE_TOY = '6-78', CRUX_TOY = '6-85', TRICKS_TOY = '6-86';
 /** STAND-INS (the words are the lead's) */
 export const BASKET_WORDS = {
+  tricks: { name: 'Baskets With Tricks', description: 'Not the same again' },
   basket: { name: 'Two In One Basket', description: 'Be lunch. Be very still.' },
   queue: { name: 'The Lunch Line', description: 'Shuffle back before the spear!' },
   crux: { name: 'The Front One', description: 'It eats the one ahead. Go up!' },
@@ -99,4 +100,19 @@ export function cruxToyLayout(setting: Setting): DirectLayout {
     }],
   };
 }
-export const LUNCH_TOYS: Array<readonly [string, (s: Setting) => DirectLayout]> = [[LUNCH_TOY, lunchToyLayout], [QUEUE_TOY, queueToyLayout], [CRUX_TOY, cruxToyLayout]];
+/** 6-86 'tricks': not the same hide again. A: one light that shines one way; B: two of them that cross and part */
+export const tricksRow = (_setting: Setting) => {
+  const a = { x0: 760, x1: 1420, otters: [1100] as const }, b = { x0: 2080, x1: 3080, otters: [2420, 2770] as const };
+  return { a, b, reach: 260, hold: 1.5, width: b.x1 + 900 };
+};
+export function tricksToyLayout(setting: Setting): DirectLayout {
+  const T = tricksRow(setting);
+  return {
+    width: T.width, height: 1400, spawn: { x: 170, floor: LAND }, exit: { x: T.width - 340, floor: LAND },
+    beats: [
+      { name: 'A one light', x0: 0, x1: 1700, floors: [{ x0: 0, x1: 1700, y: LAND }], flags: [{ x: 420, floor: LAND }], lunch: [{ x0: T.a.x0, x1: T.a.x1, floor: LAND, otters: T.a.otters.map((x) => ({ x })), at: [], sweep: { reach: T.reach, hold: T.hold } }] },
+      { name: 'B two lights', x0: 1700, x1: T.width, floors: [{ x0: 1700, x1: T.width, y: LAND }], flags: [{ x: 1800, floor: LAND }], lunch: [{ x0: T.b.x0, x1: T.b.x1, floor: LAND, otters: T.b.otters.map((x) => ({ x })), at: [], sweep: { reach: T.reach, hold: T.hold, first: [-1, 1], late: [0, 0.5] } }] },
+    ],
+  };
+}
+export const LUNCH_TOYS: Array<readonly [string, (s: Setting) => DirectLayout]> = [[LUNCH_TOY, lunchToyLayout], [QUEUE_TOY, queueToyLayout], [CRUX_TOY, cruxToyLayout], [TRICKS_TOY, tricksToyLayout]];
