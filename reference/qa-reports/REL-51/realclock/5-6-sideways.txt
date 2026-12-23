@@ -1,0 +1,5 @@
+5-6 sideways: 5173 screen frames, gap middle 16.7 p95 33.3 p99 50 worst 83.4 ms, quality ended at 1
+  gaps of 80 ms or more: 83.3@4230,972 83.4@4287,972
+  77 ms at x 4230 y 972: (program) 43 | paintDecorAt envKit.ts 17 | topItem terrain.ts 17 | draw terrain.ts 17 | topDecor terrain.ts 17 | renderWorldObjects terrain.ts 17 | restore 16 | drawGroundFlora paintedScenery.ts 16
+  75 ms at x 4287 y 972: drawGroundChunks protoArt.ts 42 | drawImage 38 | drawLightRow w5LightLook.ts 26 | drawLight w5Play.ts 26 | restore 18 | paintTile protoArt.ts 12 | (anon) protoArt.ts 12 | sheetsSince protoArt.ts 12
+  72 ms at x 5456 y 978: drawGroundChunks protoArt.ts 44 | paintTile protoArt.ts 43 | drawImage 43 | drawBankArt protoArt.ts 41 | drawGround protoArt.ts 41 | drawEnd groundPaint.ts 35 | end protoArt.ts 35 | drawImage inkBox.ts 15 | drawBranchArt protoArt.ts 13

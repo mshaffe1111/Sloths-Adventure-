@@ -310,6 +310,11 @@ w3Tower.test.ts gave no verdict in 55 minutes in a trial share: slow, not stuck.
 It was then run alone on 0b0f84985: 13 of 13 green, 37.5 minutes.
 envW2.test.ts did not end once (12-23, all its cases passed, cut off at 280 s on a full machine); nine runs since ended green in 15 to 20 s. Seen once.
 
+### J9-candidate: `b3ffceed29c9c09981a25990b4f984b90b637ae2` (12:22 PM ET, a DRY RUN: it may find, it proves nothing)
+Last hashes on it: 5-5 b6da92d04, 5-6 8191fab4f, 5-7 6c4083996, 5-8 75b5c4ec7, 5-9 209f1759e; ENG-LIGHT eafc49b6a, REL-51 6f791d1d9, ENG-W5T 7f9b49726. Lock against the join before it: only 5-7.
+On top of it, for the head that ships: 5-9's petal e6cc73106; ENG-W5D's 67bbc3753 (w5ReachPieces: 'note' has a toy of its own, 5-7's chair sits him down now).
+Share 2 began at 12:30, not 12:22: this machine's disk was full of its own old share trees and share.sh hid git's reason. The cure (it prints the reason and the disk; and sharesplit can set a file alone) waits as after-B-share-tools.patch: nothing goes into the head without the lead's word.
+
 What slipped, and the cure: 5-5's c9cf80369 turned wayside.test 1 and 5 red, and 5-7's and 5-9's first hashes turned fallEnds 1 and flowerReach 5 red, each after I had pushed the join. I had run only the levels' own tests by name; and tools/team/touched.ts lists direct imports only, so a test that goes over every level is not on it when a level changes. Since 8d5a191f1 each join runs, before the push: the short touched files, the short files that read a whole folder, and the 94 short files that go over every level.
 
 ## J7.1: `1e98c9f6942d09bb6448e080625ad0e476ec8283`

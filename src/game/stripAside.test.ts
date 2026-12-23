@@ -5,7 +5,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { ASIDE_WAIT_MS, asideIn, asidesHeld, drawAside, hasAside, letAsideGo, letAsidesGo, roadOf, unpackAside } from './stripAside.ts';
+import { ASIDE_WAIT_MS, asideIn, asidesHeld, drawAside, hasAside, letAsideGo, letAsidesGo, roadOf, spentCopies, unpackAside } from './stripAside.ts';
 
 test('the road: plain over a half, from the half at or under it, the <img> itself for an odd side or a quarter', () => {
   assert.equal(roadOf(3520, 1736, 2654, 1309), 'whole');
@@ -102,6 +102,13 @@ test('the copies go: once a stage is ready, once a set in play has every fit, an
   const src = (f: string) => fs.readFileSync(new URL(f, import.meta.url), 'utf8');
   const ready = src('./stageReady.ts'), scene = src('./scenery.ts');
   assert.ok(ready.indexOf('fitScenery(cfg.worldIndex, engine);') < ready.indexOf('letAsidesGo();'), 'after the stage\'s fits are cut');
-  assert.match(scene, /if \(m === 'fit' && !warming && !going\) letSetGo\(q\);/);
+  assert.match(scene, /if \(!going\) for \(const \[q, m, other, mo\] of \[\[ltA, mA, ltB, mB\], \[ltB, mB, ltA, mA\]\] as const\) if \(q && m === 'fit'\) letSetGo\(q, mo === 'fit' \? null : other\);/);
   assert.match(scene, /onSetGone\(\(set\) => \{[^\n]*letSetGo\(set\); \}\);/);
+});
+
+test("one set in two lights (5-7's dusk and evening): the finished light lets go of no copy the other has still to cut from", () => {
+  const p = (n: string) => ({ n }), far = p('far'), mid = p('mid'), near = p('near'), sky = p('sky'), own = p('own');
+  assert.deepEqual(spentCopies([far, mid, near, sky, null], [far, mid, near, sky, null]), [], 'the very same set: every one is still needed');
+  assert.deepEqual(spentCopies([far, mid, near, sky, null], [own, mid, null, null, null]), [far, near, sky], 'one shared strip stays, the rest go');
+  assert.deepEqual(spentCopies([far, null, near, undefined], null), [far, near], 'the other light is all cut, or there is none: all go');
 });

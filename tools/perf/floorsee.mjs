@@ -79,8 +79,11 @@ const SHEETS = [
   { stage: '5-5', shape: 'upright', x: 20803, even: 4.1 }, { stage: '5-5', shape: 'upright', x: 3430, even: 5.1 },
   // (and on the join's 1a956c44b, Easy, 12:32 PM ET)
   { stage: '5-5', shape: 'upright', x: 17587, even: 3.6 }, { stage: '5-5', shape: 'upright', x: 22021, even: 1.9 },
+  // (FOREST, 5-7: the hills and far crowns right of the great tree, where the earth ends at x 2,930; no top edge a foot would trust. One picture behind every floor there, so
+  //  marked by where the patch lies, not by the floor: twelve lines on 1a956c44b, sixteen on b3ffceed29, whose floors stand elsewhere)
+  { stage: '5-7', patch: 2880, even: 3.7 },
 ];
-const passed = (stage, shape, x, w) => SHEETS.some((k) => k.stage === stage && k.shape === shape && Math.abs(k.x - x) < 20 && w.even >= k.even - 0.15);
+const passed = (stage, shape, x, w) => SHEETS.some((k) => k.stage === stage && w.even >= k.even - 0.15 && (k.patch ? w.x >= k.patch : k.shape === shape && Math.abs(k.x - x) < 20));
 const from = (at) => (at === 0 ? 'from its near end' : at === 1 ? 'from its far end' : at === 2 ? 'gliding on past the foothold it begins at' : `in the air, ${at} of the way`);
 async function falseOnes(page, stage, shape, setting) {
   const rows = [], restless = [];
