@@ -130,6 +130,7 @@ function makePair(name: InkFrame, w: number): Pair | null {
     a.globalCompositeOperation = 'source-over';
   }
   if (!inkOf(paint, b)) return null;
+  // (in its own paint, not the stage's hour, skyHours.ts: the green moss coming in on the paper is the picture; the hour took it to brown)
   const p = { ink, paint, w, h: f.h * k, top: f.top * k };
   pairs.set(key, p);
   return p;
@@ -213,23 +214,25 @@ export function inkTwin(pic: HTMLCanvasElement): HTMLCanvasElement {
 const TILE = 40, MIX = 10;
 /** a picture over the world box (x, y, w, h), ink where there is no colour yet, painted where there is: in one piece where it is all the one, else in
  *  squares, each run of alike ones together */
-export function stampInked(ctx: Ctx, pic: HTMLCanvasElement, x: number, y: number, w: number, h: number, k: Colour): void {
-  const nx = Math.max(1, Math.ceil(w / TILE)), ny = Math.max(1, Math.ceil(h / TILE)), tw = w / nx, th = h / ny, q = (i: number, j: number) => Math.round(k(x + (i + 0.5) * tw, y + (j + 0.5) * th) * MIX);
-  const first = q(0, 0);
+export function stampInked(ctx: Ctx, pic: HTMLCanvasElement, x: number, y: number, w: number, h: number, k: Colour, from = y, to = y + h): void {
+  // (the tests' page has no real canvas: it answers every question with itself, headlessDom.ts)
+  const was = typeof ctx.globalAlpha === 'number' ? ctx.globalAlpha : 1, nx = Math.max(1, Math.ceil(w / TILE)), ny = Math.max(1, Math.ceil(h / TILE)), tw = w / nx, th = h / ny, q = (i: number, j: number) => Math.round(k(x + (i + 0.5) * tw, y + (j + 0.5) * th) * MIX);
+  const first = q(0, Math.max(0, Math.floor((from - y) / th)));
   let one = true;
-  for (let j = 0; j < ny && one; j++) for (let i = 0; i < nx && one; i++) one = q(i, j) === first;
+  const j0 = Math.max(0, Math.floor((from - y) / th)), j1 = Math.min(ny, Math.ceil((to - y) / th)), up = from - y, low = to - y;
+  for (let j = j0; j < j1 && one; j++) for (let i = 0; i < nx && one; i++) one = q(i, j) === first;
   const lay = (a: number, b: number, c: number, d: number, m: number) => {
-    const X = a * tw, Y = c * th, W = Math.min(w - X, (b - a) * tw + 0.4), H = Math.min(h - Y, (d - c) * th + 0.4), put = (p: HTMLCanvasElement) => { const sx = p.width / w, sy = p.height / h; ctx.drawImage(p, X * sx, Y * sy, W * sx, H * sy, x + X, y + Y, W, H); };
+    const X = a * tw, Y = Math.max(up, c * th), W = Math.min(w - X, (b - a) * tw + 0.4), H = Math.min(low - Y, d * th - Y + 0.4), put = (p: HTMLCanvasElement) => { const sx = p.width / w, sy = p.height / h; ctx.drawImage(p, X * sx, Y * sy, W * sx, H * sy, x + X, y + Y, W, H); };
     if (m < MIX) put(inkTwin(pic));
-    if (m > 0) { ctx.globalAlpha = m / MIX; put(pic); ctx.globalAlpha = 1; }
+    if (m > 0) { ctx.globalAlpha = (was * m) / MIX; put(pic); ctx.globalAlpha = was; }
   };
-  if (one) { lay(0, nx, 0, ny, first); return; }
-  for (let j = 0; j < ny; j++) for (let i = 0; i < nx;) { const m = q(i, j); let e = i + 1; while (e < nx && q(e, j) === m) e++; lay(i, e, j, j + 1, m); i = e; }
+  if (one) { lay(0, nx, j0, j1, first); return; }
+  for (let j = j0; j < j1; j++) for (let i = 0; i < nx;) { const m = q(i, j); let e = i + 1; while (e < nx && q(e, j) === m) e++; lay(i, e, j, j + 1, m); i = e; }
 }
 
 // ───────────── lianas
 /** one hanging liana of the world's own, baked once in ink and in colour: its leafy head, a middle that is laid again and again, its end */
-const LIANA = { w: 210, up: 56, len: 420, head: 150, foot: 130 } as const;
+const LIANA = { w: 210, up: 56, len: 308, head: 61.6, /** two half turns of its strands: it repeats whole */ mid: 61.6, foot: 61.6 } as const;
 let liana: { ink: HTMLCanvasElement; paint: HTMLCanvasElement } | null = null;
 export function warmLiana(): boolean {
   if (liana) return true;
@@ -249,18 +252,15 @@ export function drawInkLiana(ctx: Ctx, x: number, top: number, len: number, ang:
   ctx.translate(x, top);
   ctx.rotate(-ang);
   // (from `a` to `b` of the baked one, laid at `at` down this one)
-  const lay = (a: number, b: number, at: number, h: number, over = false) => {
-    const m = Math.round(k(x + sin * (at + h / 2), top + cos * (at + h / 2)) * MIX) / MIX, put = (p: HTMLCanvasElement) => ctx.drawImage(p, 0, (L.up + a) * DENSE, p.width, (b - a) * DENSE, -L.w / 2, over ? -at - h - 0.5 : at, L.w, h + 0.5);
-    if (over) ctx.scale(1, -1);
+  const lay = (a: number, b: number, at: number, h: number) => {
+    const m = Math.round(k(x + sin * (at + h / 2), top + cos * (at + h / 2)) * MIX) / MIX, put = (p: HTMLCanvasElement) => ctx.drawImage(p, 0, (L.up + a) * DENSE, p.width, (b - a) * DENSE, -L.w / 2, at, L.w, h + 0.5);
     if (m < 1) put(liana!.ink);
     if (m > 0) { ctx.globalAlpha = m; put(liana!.paint); ctx.globalAlpha = 1; }
-    if (over) ctx.scale(1, -1);
   };
-  // (its middle an odd number of times over, every second one upside down: each join is one end laid against itself, so none shows)
-  const mid = L.len - L.head - L.foot, head = Math.min(L.head, len * 0.4), foot = Math.min(L.foot, len * 0.35), rest = len - head - foot, n = 2 * Math.max(0, Math.round((rest / mid - 1) / 2)) + 1, h = rest / n;
+  const head = Math.min(L.head, len * 0.4), foot = Math.min(L.foot, len * 0.35), n = Math.max(1, Math.round((len - head - foot) / L.mid)), h = (len - head - foot) / n;
   lay(-L.up, 0, -L.up, L.up);
   lay(0, L.head, 0, head);
-  for (let i = 0; i < n; i++) lay(L.head, L.head + mid, head + i * h, h, i % 2 === 1);
+  for (let i = 0; i < n; i++) lay(L.head, L.head + L.mid, head + i * h, h);
   lay(L.len - L.foot, L.len + 8, len - foot, foot + 8);
   ctx.restore();
 }

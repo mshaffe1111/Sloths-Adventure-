@@ -37,6 +37,29 @@ test('a good row is laid, and each bad one is refused in words', () => {
   assert.equal(threadFixtureConfig('stroke'), null, 'the shipped game has no toy');
 });
 
+test('the bed of the water it stands in is never drawn as ground: a floor at or under the picture\'s foot', () => {
+  const st = layDirect(threadFixtureLevel(STROKE_TOY), strokeToyLayout('normal'), 'normal'), foot = st.stroke!.foot, bed = st.platforms.filter((p) => p.y >= foot);
+  assert.ok(bed.length >= 1);
+  for (const p of st.platforms) assert.equal(p.art === 'hidden', p.y >= foot, `${p.x},${p.y}`);
+});
+
+test('its pictures are made however late their sheets come: none at the start, all of them the frame after they are in', () => {
+  const g = globalThis as Record<string, unknown>, was = g.Image, wasDoc = g.document, asked: Array<{ onload?: () => void }> = [];
+  const ctx: unknown = new Proxy(function () {}, { get: (_t, k) => (k === 'getImageData' ? () => ({ data: new Uint8ClampedArray(4) }) : ctx), apply: () => ctx, set: () => true });
+  g.Image = class { onload?: () => void; constructor() { asked.push(this); } };
+  g.document = { ...(wasDoc as object), createElement: () => ({ getContext: () => ctx, style: {}, width: 0, height: 0 }) };
+  try {
+    const R = strokeRoad('normal'), p = new StrokePiece({ ...ROW, roots: R.roots, climbs: R.climbs }, WORLD), all = p as unknown as { baked: boolean };
+    const host = { view: { x: 0, y: 3500, w: 800, h: 500, zoom: 1 }, t: 0, player: hero(200, 3980) } as unknown as PieceHost;
+    p.draw(ctx as CanvasRenderingContext2D, 'far', host);
+    assert.ok(asked.length >= 2, 'its sheets are asked for as the stage is built');
+    assert.equal(all.baked, false);
+    for (const im of asked) im.onload?.();
+    p.draw(ctx as CanvasRenderingContext2D, 'far', host);
+    assert.equal(all.baked, true);
+  } finally { g.Image = was; g.document = wasDoc; }
+});
+
 test('the toy: every ink root is a floor and every ink climb a climb, on both settings; Easy hops are never wider', () => {
   for (const s of ['normal', 'easy'] as const) {
     const st = layDirect(threadFixtureLevel(STROKE_TOY), strokeToyLayout(s), s), R = strokeRoad(s);
@@ -186,7 +209,7 @@ test('any piece asks one question and is drawn in ink or in colour, and stands i
   assert.equal(q.colourAt(600, 3940), 1, 'where he has been a while');
   assert.equal(q.colourAt(600, 3000), 0);
   const rim = [...Array(12)].map((_, i) => q.colourAt(600, 3940 - 30 * i));
-  assert.ok(rim.every((v, i) => !i || v <= rim[i - 1]) && rim.some((v) => v > 0.05 && v < 0.95), `soft at its rim: ${rim.map((v) => v.toFixed(2))}`);
+  assert.ok(rim.every((v, i) => !i || v <= rim[i - 1]) && rim.filter((v) => v > 0.05 && v < 0.95).length >= 3, `soft at its rim: ${rim.map((v) => v.toFixed(2))}`);
   pic.width = 100; pic.height = 60;
   const asked: number[] = [], ctx = new Proxy({}, { get: (_t, k) => (k === 'drawImage' ? (...a: unknown[]) => void asked.push(a.length) : k === 'globalAlpha' ? 1 : () => {}), set: () => true }) as unknown as CanvasRenderingContext2D;
   assert.equal(q.inked(ctx, pic, 500, 3900, 200, 60), true);
@@ -194,6 +217,10 @@ test('any piece asks one question and is drawn in ink or in colour, and stands i
   asked.length = 0;
   q.inked(ctx, pic, 700, 3500, 400, 400);
   assert.ok(asked.length > 2 && asked.length < 60, `across the rim: ${asked.length}`);
+  // (only a strip of it: a stilt going under the water)
+  asked.length = 0;
+  q.inked(ctx, pic, 700, 3500, 400, 400, 3500, 3540);
+  assert.ok(asked.length >= 1 && asked.length <= 12, `one row of it: ${asked.length}`);
   assert.equal((q as unknown as { seen: Map<string, unknown> }).seen.size, 2);
   q.exit(h);
   let n = 0;

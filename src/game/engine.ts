@@ -1035,7 +1035,7 @@ export class GameEngine {
       e.launched = true;
     },
     // [/ENG-W6HERD]
-    inked: (ctx, pic, x, y, w, h) => e.stroke?.inked(ctx, pic, x, y, w, h) ?? false,
+    inked: (ctx, pic, x, y, w, h, a, b) => e.stroke?.inked(ctx, pic, x, y, w, h, a, b) ?? false,
     kitLights: () => e.kit?.lights() ?? [],
     wantOut: (id) => !!e.wants?.output(id),
     addRope: (r) => {

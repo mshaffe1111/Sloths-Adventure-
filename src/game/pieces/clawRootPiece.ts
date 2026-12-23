@@ -316,7 +316,7 @@ class ClawRootPiece implements StagePiece {
   step() { /* the engine moves him (engine.ts clawMove) */ }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = host.view, x0 = v.x - 60, x1 = v.x + v.w / v.zoom + 60, y0 = v.y - 60, y1 = v.y + v.h / v.zoom + 60;
-    if (layer === 'back') { for (const q of this.stilts) this.drawStilt(ctx, q, x0, x1, y0, y1); return; }
+    if (layer === 'back') { for (const q of this.stilts) this.drawStilt(ctx, q, x0, x1, y0, y1, host); return; }
     for (const q of this.rows) {
       if (q.x1 < x0 || q.x0 > x1 || q.y1 < y0 || q.y0 > y1) continue;
       if (canvasLost(q.pic?.cv, 'clawRoot')) q.pic = null;
@@ -325,14 +325,14 @@ class ClawRootPiece implements StagePiece {
       for (let b = q.run; b > y0; b -= RUN) if (b - RUN < y1 && !host.inked?.(ctx, cv, x, b - RUN, w, h)) ctx.drawImage(cv, x, b - RUN, w, h);
     }
   }
-  private drawStilt(ctx: CanvasRenderingContext2D, q: ClawRootPiece['stilts'][number], x0: number, x1: number, y0: number, y1: number) {
+  private drawStilt(ctx: CanvasRenderingContext2D, q: ClawRootPiece['stilts'][number], x0: number, x1: number, y0: number, y1: number, host: PieceHost) {
     const { s } = q, join = s.foot - FOOT, tip = s.top, out = s.w + 110;
     if (s.x + out < x0 || s.x - out > x1 || s.top > y1 || s.foot < y0) return;
     const put = (part: 'foot' | 'body', y: number, cut = 0) => {
       if (canvasLost(q[part]?.cv, 'clawRoot')) q[part] = null;
       const p = (q[part] ??= stilt(s, part));
       // (a strip of it, from y a to y b)
-      const strip = (a: number, b: number) => { const u = (a - y - p.y) / p.h, l = (b - a) / p.h; if (b - a > 0.5) ctx.drawImage(p.cv, 0, u * p.cv.height, p.cv.width, l * p.cv.height, s.x + p.x, a, p.w, b - a); };
+      const strip = (a: number, b: number) => { const u = (a - y - p.y) / p.h, l = (b - a) / p.h; if (b - a > 0.5 && !host.inked?.(ctx, p.cv, s.x + p.x, y + p.y, p.w, p.h, a, b)) ctx.drawImage(p.cv, 0, u * p.cv.height, p.cv.width, l * p.cv.height, s.x + p.x, a, p.w, b - a); };
       // (a top that runs into a floor stops there. Clear water shows it paler, down to its foot; in gray it is lost a hand under the top)
       const a = y + p.y + cut, b = y + p.y + p.h, W = s.water?.y ?? Infinity;
       strip(a, Math.min(b, W));
