@@ -117,9 +117,10 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     beat('2 the jackfruit');
     const a = bank(430, 66); petal(a[0] + 350, 66, 90);
     b.jackfruit = [{ x: a[0] + 150, floor: Y(66), way: 'up' }];
-    b.says!.push({ x: a[0], text: LINES_62.jack, story: 'Dot', on: JACK_UP, passX: a[0] + 1200 });
+    b.says!.push({ x: a[0], text: LINES_62.jack, story: 'Dot', on: JACK_UP, passX: a[0] + 1130 });
     const c = bank(280, 118); petal(c[0] + 170, 118, 90);
-    // (room to have read her line and laughed, before the gray says anything)
+    // (a hollow to hop, or to drop into and climb out of: her line has its time, and his feet have something to do)
+    const h = bank(118, 20); petal(h[0] + 59, 118, 100); const e = bank(230, 112); petal(e[0] + 120, 112);
     const d = bank(270, 96); flag(d[0] + 80, 96); petal(d[0] + 190, 96);
   }
 
@@ -127,11 +128,11 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     // HIGH DRY ROOTS: his spear stops under them. The first gap is the first gray of the level: narrow, and down a step
     beat('3 in step with us'); open();
     const a = root(66, 380, DRY, 'stroll'); petal(a[0] + 90, DRY); petal(a[0] + 300, DRY);
-    // (the gray's own line as he comes to it, gone by the second root. Then: he stopped because Pokey did; who never stops hears it at the first poke under dry bark)
-    b.says!.push({ x: marks.beats.at(-1)! - 170, text: LINES_62.black, story: 'Dot', passX: a[1] + 450 });
-    for (const q of [{ on: V_MOMENTS.stops }, { on: V_MOMENTS.dry, unless: V_MOMENTS.stops }]) b.says!.push({ x: a[0] + 20, text: LINES_62.stroll, story: 'Dot', ...q });
+    // (three lines, one after another at a run: the jackfruit's, the gray's own on the second root, over by the mud; and "just walking" on beat 4's
+    //  dry root, with him under it: from the place, so everybody hears it, and gone before the fruit's lesson)
     // (from here every hop is another length, and each lands on less)
     const c = root(82, 250, DRY + 0); petal(c[0] + 150, DRY);
+    b.says!.push({ x: c[0] + 60, text: LINES_62.black, story: 'Dot', passX: c[0] + 1700 });
     root(112, 180, 66); const e = root(136, 210, DRY); petal(e[0] + 120, DRY); root(96, 130, 66);
     shut(118, 66); dress([{ n: 'cattails', x: a[1] + 40, b: WATER + 52, w: 104 }, { n: 'cattails', x: c[1] + 62, b: WATER + 60, w: 130, flip: true }, { n: 'cattails', x: e[0] - 74, b: WATER + 50, w: 112 }]);
   }
@@ -142,7 +143,8 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     open();
     const half = root(82, 360, 20, 'half'); petal(half[0] + 70, 20); petal(half[0] + 290, 20);
     const bare = root(82, 250, 26, 'bare');
-    root(88, 110, DRY);
+    const stub = root(88, 110, DRY);
+    b.says!.push({ x: stub[0] + 10, text: LINES_62.stroll, story: 'Dot', passX: stub[0] + 780 });
     // (the third: mud under its last strides only, so he crosses the wet part between two pokes)
     const last = root(82, 270, 20, 'last'); petal(last[1] - 24, 20); petal(bare[0] + 125, 26);
     gray!.v = { mud: [{ x0: half[0] + 180, x1: half[1] }, { x0: last[1] - 80, x1: last[1] }] };

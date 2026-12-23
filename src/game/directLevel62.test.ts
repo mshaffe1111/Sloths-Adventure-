@@ -47,8 +47,7 @@ test('the registry: 6-2 is its hand-made file on both settings, the same stage o
   assert.equal(STAGE_LINES['6-2'], 'Somebody in the water was hungrier than me. I gave him my fruit. He said excuse me.');
   for (const s of SETTINGS) {
     const said = all(s, 'says');
-    // (one row each, but for the stroll: a second row for who never stops, and never both)
-    assert.deepEqual(said.filter((q) => !(q.text === WORDS.stroll && q.unless === 'v:stops')).map((q) => q.text).sort(), Object.values(WORDS).sort(), `${s}: each line once`);
+    assert.deepEqual(said.map((q) => q.text).sort(), Object.values(WORDS).sort(), `${s}: each line once`);
   }
 });
 
