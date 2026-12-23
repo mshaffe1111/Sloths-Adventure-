@@ -3,8 +3,8 @@
 Belongs to `../w7-old.md` (7-3 Frogger, 7-6 Dig Dug). Design, no game code. The three small Python files are models: they check the rules on this page, not the game.
 Read against ENG-W7DIG's toy at 9a26b5470 (`src/game/pictures/`). **CHECKED** = a model here ran it. **A guess** = to try in the hand.
 
-## The one thing to decide first: one picture, not two
-The toy lays each picture out twice, 9 by 15 upright and 16 by 8 sideways, and starts it again when the phone is turned. That is fine for a picture that only has to be finished.
+## One picture, not two (RULED by the lead, 12-23)
+The toy laid each picture out twice, 9 by 15 upright and 16 by 8 sideways, and started it again when the phone was turned. That is fine for a picture that only has to be finished.
 **It cannot work in 7-6, where his own dig becomes the real hall:** turn the phone and his hall is gone. And at 9 by 15 upright the picture runs down to 14 px from the foot
 of the screen, so his thumb lies on the bottom rows. So for both carvings here:
 
@@ -18,10 +18,10 @@ of the screen, so his thumb lies on the bottom rows. So for both carvings here:
 | ordinary, sideways | 844 x 390 | 41 px | 369 | about 230 px on each side |
 | lowest, sideways | 782 x 288 | 30 px | 270 | about 250 px on each side |
 
-- Upright: hearts and chips on top (132 px, the toy's own number), then the picture, then nothing but thumb. In `pictureRect` that is `foot` 240 upright, where it is 14 now.
+- Upright: hearts and chips on top (132 px, the toy's own number), then the picture, then nothing but thumb. In `pictureRect` that is `foot` 240 upright, where it was 14.
 - Sideways: hearts to the left of the picture and chips to the right, not above it. Above it the lowest phone would have 22 px squares, too small to read.
 - 9 is odd, so there is a middle; five chairs fit with a wall between each two; and a square is as wide as in the toy today, so its drawing can stay.
-- Pictures: `7-3-upright-390.png`, `7-3-sideways-844.png`, `7-6-upright-390.png`, `7-6-sideways-844.png`. Code-drawn, for the layout only.
+- Pictures: `7-3-giants-A.png`, `7-3-giants-B.png`, `7-6-upright-390.png`, `7-6-sideways-844.png`. Code-drawn, for the layout only.
 
 ## His thumb
 A square is something to see, never something to hit. He touches anywhere, and best in the free part.
@@ -35,16 +35,22 @@ A square is something to see, never something to hit. He touches anywhere, and b
 ```
      A B C D E F G H I
  0   c | c | c | c | c     five chairs, a wall between
- 1   . . . . . . . . .     a step to breathe on
- 2   f . f . f . . . .     <  a giant, three feet, a square each 1.1 s
- 3   . . . . . . a . .     the middle bank, one small animal waiting
- 4   f f . . . . f f .     >  two walking in step, 1.0 s
- 5   f . f . . . f . f     <  two, 1.1 s
+ 1   . f . f . f . . .     <  the oldest: two feet and a stick, a square each 1.1 s
+ 2   . . . . . . . . .     the last bank: line up with a chair here
+ 3   . f . f . . . f .     >  owls, 1.1 s
+ 4   . . . . . a . . .     a bank, one small animal waiting
+ 5   . f . f . . . f .     <  panthers, 1.2 s
  6   . . . . . . . . .     a bank
- 7   f . f . . . . . f     >  two, 1.2 s
+ 7   f . f . . . . . f     >  crocodiles, 1.3 s
  8   . . a . P . a a .     he starts here, one animal on his back
 ```
-- `f` is a foot that is down. A lane is a ring of 12 squares, 9 in view: `f.f.....f.f.`, `f.f...f.f...`, `ff....ff....`, `f.f.f.......` for rows 7, 5, 4, 2.
+**The lanes have moved since 82bafda05:** a bank after every lane. Where two lanes touched, the giants stood on each other's feet and nobody could have read it.
+
+**The giants must read as giants at 42 px.** Two ways, upright: `7-3-giants-A.png` (the whole giant from above, see-through, feet solid) and `7-3-giants-B.png` (legs like tree trunks, fading out above).
+**My pick is B.** Seen at the phone's own size, B says "somebody enormous is walking past" before you look twice. A says "a strange animal": from above, a paw in front of a head looks like the head.
+B is what the old games did too: the floor from above, everybody on it from in front. Its price: a shin covers part of the square above, so it fades to nothing there and never covers a small animal or him.
+
+- `f` is a foot that is down. A lane is a ring of 12 squares, 9 in view: `f.f.....f.f.`, `.f.f...f.f..`, `.f.f...f.f..`, `.f.f.f......` for rows 7, 5, 3, 1.
 - **Everything goes by whole squares.** A foot never slides: its shadow falls on the next square 0.4 s before it (Easy 0.6), then it is there. So one look tells him, and nothing has to be guessed.
 - Each chair filled, every lane steps 8 in 100 quicker. A chair is filled once and stays filled, even if the third chip puts him out.
 - A foot on him is a chip and he is back on row 8 with his animal. It lifts again at once, and its owner bows.
@@ -54,13 +60,13 @@ CHECKED (`python3 cross_check.py`), with a model hand that sees only the square 
 
 | | Chipped on the first crossing | on the last | The whole carving |
 |---|---|---|---|
-| Normal, child | 23 in 100 | 54 | 3.3 chips (about one heart), 50 s |
-| Normal, ordinary | 12 | 18 | 0.8 chips, 34 s |
-| Normal, sure | 0 | 0 | none, 26 s |
-| Easy, child | 10 | 20 | 1.2 chips and never a heart, 45 s |
+| Normal, child | 30 in 100 | 49 | 3.0 chips (one heart), 48 s |
+| Normal, ordinary | 12 | 18 | 0.7 chips, 32 s |
+| Normal, sure | 0 | 0 | none, 25 s |
+| Easy, child | 13 | 19 | 1.1 chips and never a heart, 42 s |
 
-A careful road was there from 200 of 200 starts. A planted lane with no gap: nobody crosses. My first speeds, a quarter quicker, chipped that child more than twice as often. These hands are mine,
-not the shared hand; they say which way a number pushes, not what a child will do. It is short for "a minute or more": the second carving, with the water, makes it two.
+A careful road was there from 200 of 200 starts. A planted lane with no gap: nobody crosses. A quarter quicker, the child loses 8 chips and not 3. These hands are mine,
+not the shared hand; they say which way a number pushes, not what a child will do.
 
 ## 7-6, the first carving: one stone, two sleepers
 ```
@@ -92,11 +98,11 @@ CHECKED at the toy's speeds (`python3 first_dig.py`: dig 4 squares a second, wal
 With a yawn of 1 s a child is touched every time; with 2 s, unless he goes straight on. So: 3 s here, 2 in the second picture, 1 in the third.
 
 ## The hall falls where he dug: the rule, for a machine
-**Outside.** One square of the picture is one bay of the hall, 320 px wide and 120 deep: 9 bays, 2,880 px. Row 0 is the hall's air and row 1 its floor.
+**Outside.** One square of the picture is one bay of the hall, 320 px wide and 140 deep (the lead's ruling; it was 120): 9 bays, 2,880 px. Row 0 is the hall's air and row 1 its floor.
 1. **AIR.** Every square he hollowed is air out there too.
 2. **THIN.** A floor square (row 1) of earth with a hollow right under it is thin. It shows a crack. One breath after he treads on it, it goes, and is air from then on.
 3. **HOLD.** What he dug, he can hold: he walks its floors, climbs its walls, creeps under its roofs, and goes round their corners. The claw marks are his own.
-4. **FALL.** He may let go anywhere, and lands on the next floor below. More than 3 rows (360 px) costs a heart on Normal, nothing on Easy.
+4. **FALL.** He may let go anywhere, and lands on the next floor below. More than 3 rows (420 px; a fall in a climb may be 450 at most) costs a heart on Normal, nothing on Easy.
 5. **STONES** that fell go back to sleep in the earth and leave the hollow open. A sleeper he did not settle is out there, in the same tunnel.
 
 **The check. A dig leaves a road when, from every place he can ever stand or land, he can still get to the door and back to the carving,** both before the thin floor goes and after all of it has gone.
@@ -121,4 +127,4 @@ The danger is stopping, and the sleepers he left.
 ## Not known
 - Nothing here has been in a hand. The 24 px, the shadow's 0.4 s, the yawn and the bay's size are guesses to try.
 - The deep carving of 7-6 and the water carving of 7-3 are not laid out yet.
-- The rule has not been tried in the engine: caves 320 by 120 px around a sloth 104 tall are low, and may want 140.
+- The rule has not been tried in the engine. The check counts squares, not px, so 140 for 120 changes nothing in it (run again: the same 0 of 500).

@@ -7,7 +7,8 @@ from collections import deque
 W, RING, TICK, HOP, SHADOW = 9, 12, .05, .15, .4
 CHAIRS = (0, 2, 4, 6, 8)
 #  row: (feet, which way, seconds a step with no chair filled)
-LANES = {7: ('f.f.....f.f.', 1, 1.2), 5: ('f.f...f.f...', -1, 1.1), 4: ('ff....ff....', 1, 1.0), 2: ('f.f.f.......', -1, 1.1)}
+LANES = {7: ('f.f.....f.f.', 1, 1.3), 5: ('.f.f...f.f..', -1, 1.2), 3: ('.f.f...f.f..', 1, 1.1), 1: ('.f.f.f......', -1, 1.1)}
+LAST_BANK = 2                    # where he lines up with his chair: the next hop is a lane, the one after it the chair
 EASY = {r: (s, d, b * 1.25) for r, (s, d, b) in LANES.items()}      # and the shadow .6 s; chips never cost a heart
 QUICK = .92                      # each chair filled: every step this much shorter
 START_ROW, HOME_ROW = 8, 0
@@ -51,7 +52,7 @@ def hand(rng, filled, chair, react, sloppy, lanes=LANES):
             if r - 1 != HOME_ROW: want.append((c, r - 1))
             elif c == chair: return True, (t + hop - t0) * TICK
             side = (c + (1 if chair > c else -1), r) if c != chair else None
-            if side: want = [side] + want if r not in lanes and rng.random() < .6 or r == 1 else want + [side]
+            if side: want = [side] if r == LAST_BANK else [side] + want if r not in lanes and rng.random() < .6 else want + [side]
             if dark(c, r, t) and r in lanes: want.append((c, r + 1))         # a shadow on his own square: anywhere clear, back too
             for n in want:
                 if n[1] == START_ROW + 1: continue
@@ -76,7 +77,7 @@ if __name__ == '__main__':
     for filled in (0, 4):
         got = [cross(make(filled), ch, t0, .4) for ch in CHAIRS for t0 in range(0, 240, 12)]
         print(f'{filled} filled: a careful road exists from {sum(g is not None for g in got)} of {len(got)} starts, the longest {max(g for g in got if g is not None):.1f} s')
-    wall = dict(LANES); wall[4] = ('ffffffffffff', 1, 1.)
+    wall = dict(LANES); wall[3] = ('ffffffffffff', 1, 1.)
     print('planted, a lane with no gap:', 'nobody crosses, as it should be' if cross(make(0, wall), 4, 0, .1, 12) is None else 'CROSSED, AND SHOULD NOT')
     N = 600
     for name, lanes, shadow in (('Normal', LANES, .4), ('Easy', EASY, .6)):
