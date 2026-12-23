@@ -66,10 +66,10 @@ export function build66(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
   beat('1 the next root is just like hers', 0.26);
   {
     bank(430); flag(330);
-    const a = bank(330, -56); pale(a[0] + 60, 210, 104);
-    bank(280, 40);
+    const a = bank(330, -56); pale(a[0] + 60, 210, 104); petal(a[0] + 210, -56);
+    const m = bank(280, 40); petal(m[0] + 140, 40);
     const c = bank(420, -90); pale(c[0] + 90, 230, 130); petal(c[0] + 210, -90);
-    bank(270, 84); bank(320, 10);
+    const y = bank(270, 84); petal(y[0] + 135, 84); const z = bank(320, 10); petal(z[0] + 160, 10);
   }
 
   if (on(2)) {
@@ -97,7 +97,7 @@ export function build66(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
     const [c] = gray('fly', 2060, [['w1', 300, 330], ['w2', 1030, 340], ['w3', 1760, 330]], [['fly1', 600, 120], ['fly2', 1310, 150]]);
     bunch(c + 320, OVER, { light: 'w1' }); bunch(c + 1040, LOW, { light: 'w2' }); bunch(c + 1770, LOW, { light: 'w3' });
     pale(c + 1472, 150, 130);
-    const w = b.water!.at(-1)!; b.water![b.water!.length - 1] = { ...w, petals: [[c + 320, WATER + 40], [c + 1040, WATER + 130], [c + 1770, WATER + 130]] };
+    const w = b.water!.at(-1)!; b.water![b.water!.length - 1] = { ...w, petals: [[c + 210, WATER + 40], [c + 320, WATER + 64], [c + 430, WATER + 40], [c + 900, WATER + 60], [c + 1040, WATER + 130], [c + 1180, WATER + 60], [c + 1660, WATER + 90], [c + 1770, WATER + 136], [c + 1880, WATER + 60]] };
   }
 
   if (on(4)) {
@@ -114,7 +114,7 @@ export function build66(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
     pod(e + 32, 'h1', [e - 160, e - 4], WATER - 110); pod(e + 770, 'h2', [e + 650, e + 826], WATER - 140);
     // THE THIRD, FROM ABOVE: a pale root goes up and out over the gray, and its pod hangs past the end of it. He stops up there, and sees the water he asked for
     // open under him. (From the lip beneath it works as well: nobody who stops is refused)
-    const h = bank(600); flag(h[0] + 110); petal(h[0] + 260, 0);
+    const h = bank(600); flag(h[0] + 110); for (const d of [250, 350]) petal(h[0] + d, 0);
     const [d] = gray('two', 1000, [['two', 500, easy ? 440 : 520]]);
     b.clawRoots!.push({ x0: d - 130, x1: d + 190, y: LAND - 140, roll: true, from: 'left' }); petal(d + 40, 140); marks.roots.high = [d - 130, d + 190];
     pod(d + 236, 'two', [d - 110, d + 186], LAND - 250);
@@ -122,7 +122,7 @@ export function build66(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
 
   if (on(5)) {
     beat('5 two pools, one Flicker', 0.36);
-    const f = bank(460); flag(f[0] + 100);
+    const f = bank(460); flag(f[0] + 100); petal(f[0] + 230, 0);
     const [a] = gray('a', 820, [['a', 410, easy ? 380 : 440]]); pod(a + 32, 'a', [a - 200, a - 4], WATER - 110);
     const g = bank(440); flag(g[0] + 110); petal(g[0] + 270, 0);
     // LEAVE HIM OR BRING HIM: four pale roots go on over the dark (quicker; a miss is a heart), and there is a pod (stop, then swim). Both ways are a way
@@ -163,17 +163,19 @@ export function build66(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
     b.flags!.push({ x: a0 + 2 * W + 1.5 * R, floor: WATER - ROOT });
     b.theV = [{ x0: a0 + 20, x1: a0 + w - 20, reach: 40, mud: roots.map(([, at]) => ({ x0: a0 + at + 20, x1: a0 + at + R - 20 })) }];
     // (nothing to do for a long root's length: he looks to his shoulder. The ground itself is quiet)
-    const g = bank(330); flag(g[0] + 90); bank(300, -50);
+    for (const i of [0, 2]) petal(a0 + W + i * (W + R) + R / 2, 8);
+    const g = bank(330); flag(g[0] + 90); const k = bank(300, -50); for (const d of [80, 150, 220]) petal(k[0] + d, -50);
 
     // AND THEN HE GOES FIRST, root by root, as she did: he sits down on the next one and waits. What he has lit stays lit. The darkest water of the level
     b.x1 = x; beat('7 he goes first, as she did', 0.5);
     const h = bank(280); void h;
-    // (a low root, a high pale one, by turns: under each high one his light opens the water, so a miss there is a swim)
-    const at = [[126, 170, 0], [470, 130, 130], [780, 160, 0], [1110, 150, 152], [1420, 160, 0], [1750, 130, 116]] as const, wide = 2060;
-    const [d] = gray('first', wide, at.flatMap(([u, k, up], i) => (up ? [[`g${i}`, u + k / 2, 262] as const] : [])), at.flatMap(([u, k, up], i) => (up ? [] : [[`g${i}`, u, k] as const])));
-    for (const [u, k, up] of at) if (up) pale(d + u, k, up);
-    b.flags!.push({ x: d + 860, floor: WATER - ROOT });
-    b.fireflies!.guides = [{ x0: d - 140, stops: [...at.map(([u, k, up], i) => ({ x: d + u + k / 2, y: LAND - up - 112, ...(up ? { light: `g${i}` } : {}) })), { x: d + wide + 60, y: LAND - 120 }] }];
+    // (each asks another step of him: a hop, UP to a high one, DOWN again, UNDER one with an old stump on it, and one LONGER LEAP. Where a miss is likely his light is on the water: it is a swim)
+    const [d] = gray('first', 2300, [['g1', 528, 262], ['g3', 1250, 340], ['g5', 1880, 200]], [['g0', 126, 170], ['g2', 760, 160], ['g4', 1580, 160], ['g5', 2020, 150]]);
+    petal(d + 211, 8); pale(d + 430, 140, 150); petal(d + 1660, 8); petal(d + 2095, 8);
+    b.clawRoots!.push({ x0: d + 1060, x1: d + 1440, y: LAND - 132, roll: true, from: 'left', stumps: [{ x0: d + 1200, x1: d + 1290, up: 300 }] }); petal(d + 1100, 132); petal(d + 1245, 10); petal(d + 1400, 132);
+    b.flags!.push({ x: d + 840, floor: WATER - ROOT });
+    const sits = ([at, up, light]: readonly [number, number, string?]) => ({ x: d + at, y: LAND - up - 112, ...(light ? { light } : {}) });
+    b.fireflies!.guides = [{ x0: d - 140, stops: ([[211, 0], [500, 150, 'g1'], [840, 0], [1120, 132, 'g3'], [1390, 132], [1660, 0], [2095, 0, 'g5'], [2360, 8]] as const).map(sits) }];
   }
 
   if (on(8)) {
@@ -191,9 +193,10 @@ export function build66(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
   if (on(9)) {
     beat('9 the gap beside his head', 0.4);
     // (dry land. They settle all over him, but for a place beside his head; Flicker sits in it)
-    const f = bank(420); flag(f[0] + 120); bank(300, 46);
-    const g = bank(820); b.fireflies!.settle = { x0: g[0] + 60, x1: g[0] + 460 };
-    b.says = [{ x: g[0] + 60, text: LINES_66.slow, story: 'Flicker', on: FIREFLIES_MOMENTS.gap }];
+    const f = bank(420); flag(f[0] + 120); petal(f[0] + 300, 0); const e = bank(300, 46); for (const d of [90, 170, 250]) petal(e[0] + d, 46);
+    // (the door is close by: him, Flicker and the door in one picture, upright too)
+    const g = bank(650); b.fireflies!.settle = { x0: g[0] + 130, x1: g[0] + 350 };
+    b.says = [{ x: g[0] + 130, text: LINES_66.slow, story: 'Flicker', on: FIREFLIES_MOMENTS.gap }];
   }
 
   if (to < 9) bank(900);
