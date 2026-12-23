@@ -82,5 +82,5 @@ A jump left out of the script made all 40 of 40 tries at the gap miss, so its ze
 - **Mine, and Pokey paid for it.** Among the lights a fall in the gray put him back on a lit pillar, and he was caught 2 to 4 s later. Caught over a gap he dropped in the gray and paid again 0.4 s later. The long run had the second one too.
 - Now: one heart and the bank. CHECKED with no thumb on the glass for ten seconds; with either cure taken out the test is red. Hopping off the drifting raft during a look is now a catch, not a fall.
 - The long run's picture holds the far basket whole, or 75 px past the end. CHECKED on 6-5 itself (49c3e092f), both ways up. Upright the view may open to 1.98 (was 1.94).
-- CHECKED: 38 of 38 tests; bots 54 of 54 home on 6-86 and 6-87; 102 of 102 other stages laid the same (3264 of 3264); draw check passes on 6-77, 6-78 and 6-84 to 6-87, both ways up. NOT run: the bots on 6-5 with it.
+- CHECKED: 38 of 38 tests; bots 54 of 54 home on 6-86 and 6-87; 102 of 102 other stages laid the same (3264 of 3264); draw check passes on 6-77, 6-78 and 6-84 to 6-87, both ways up. On 6-5 itself (49c3e092f with this in it), five bots, both settings, seeds 1 and 2, touch: 18 of 18 home, no hit, no life.
 - The lesson: ask what a set-back costs with nobody's thumb on the glass. My bots move at once, so they never stood where the light came.
