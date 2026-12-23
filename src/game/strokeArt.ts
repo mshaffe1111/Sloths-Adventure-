@@ -743,10 +743,11 @@ export class Picture {
   }
   /** the picture has no cut edge: paper runs in over it, further here and less there */
   private edge(g: Ctx, cv: HTMLCanvasElement) {
-    const r = 30, prints = [0, 1, 2].map((i) => print(r, 900 + i * 50, INK.paper)), round = 2 * (cv.width + cv.height);
-    for (let at = 0, i = 0; at < round; at += r * 0.55, i++) {
+    // (deep and uneven: held sideways it is drawn twice as big while it rolls, and a shallow edge was a ruled one there)
+    const r = 58, prints = [0, 1, 2].map((i) => print(r, 900 + i * 50, INK.paper)), round = 2 * (cv.width + cv.height);
+    for (let at = 0, i = 0; at < round; at += r * 0.4, i++) {
       const side = at < cv.width ? 0 : at < cv.width + cv.height ? 1 : at < 2 * cv.width + cv.height ? 2 : 3, along = side === 0 ? at : side === 1 ? at - cv.width : side === 2 ? at - cv.width - cv.height : at - 2 * cv.width - cv.height;
-      const e = prints[i % 3], out = r * (0.62 - 0.5 * (0.5 + 0.5 * wander(i * 0.31))), x = side === 0 || side === 2 ? along : side === 1 ? cv.width + out : -out, y = side === 1 || side === 3 ? along : side === 2 ? cv.height + out : -out;
+      const e = prints[i % 3], out = r * (0.78 - 0.74 * (0.5 + 0.5 * wander(i * 0.37))), x = side === 0 || side === 2 ? along : side === 1 ? cv.width + out : -out, y = side === 1 || side === 3 ? along : side === 2 ? cv.height + out : -out;
       if (e) g.drawImage(e, x - e.width / 2, y - e.height / 2);
     }
   }

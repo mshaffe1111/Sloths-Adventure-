@@ -998,6 +998,7 @@ export class GameEngine {
       e.guide(text, seconds);
     },
     passTip: (text) => e.callbacks.onGuide?.(text, 0, true),
+    hush: () => e.clearGuide(), // (ENG-W6STROKE)
     moment: (name, on = true) => {
       const i = e.moments.indexOf(name);
       if (on && i < 0) e.moments.push(name);
@@ -2086,6 +2087,7 @@ export class GameEngine {
     if (typeof document !== 'undefined') {
       delete document.documentElement.dataset.wayLow;
       delete document.documentElement.dataset.wayBoss;
+      delete document.documentElement.dataset.lookBack; // (ENG-W6STROKE)
     }
     this.wayLow = false;
     this.isRunning = false;
@@ -13011,6 +13013,8 @@ export class GameEngine {
   /** a guiding line: kept as the stage hint (one at a time), and handed to the app for Dot to say */
   private guide(text: string, seconds: number, o?: GuideOpts) {
     // (Dot is away on this level: only its own lines, by their speakers, and the locked exit's; ENG-W6LIGHTS)
+    // (nothing is said over the whole climb: ENG-W6STROKE)
+    if (this.stroke && this.stroke.back >= 0) return;
     if (this.currentStage.dotAway && !o?.lock && !(o?.who && o.who !== 'Dot')) return;
     // (the recorder's `dot` moment is logged when she has shown it, takeShown)
     // (the tips just marked sent are kept on the phone once this line has been shown: tipMemory.ts)

@@ -17,6 +17,8 @@ import { Brush, Inked, drawBlot, drawInk, drawInkLiana, freeInk, hueAt, INK, ink
  *  anywhere sees the coloured picture, the dearest there is */
 export const WALKED: { road: ReadonlyArray<readonly [number, number]> | null } = { road: null };
 
+/** how much of the view's height the whole picture takes at the end */
+const TALL = 0.93;
 /** he is never drawn smaller than this in the look back (a share of his size) */
 const HIM = 0.5;
 const ease = (u: number) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
@@ -92,7 +94,7 @@ export class StrokePiece implements StagePiece {
   step(dt: number, host: PieceHost) {
     const p = host.player;
     // (the picture is made a part a step, under the climb still on the screen; then the look back begins)
-    if (this.back >= 0) { if (this.picture && !this.picture.done) this.picture.grow(); else this.back += dt; return; }
+    if (this.back >= 0) { this.alone(this.back < lookBackSecs); if (this.picture && !this.picture.done) this.picture.grow(); else this.back += dt; return; }
     this.others.step(dt, this.dabs.length > 0);
     for (const r of this.water) { const to = r.kind === 'clear' ? 0 : 1, was = this.inkOn.get(r) ?? to; this.inkOn.set(r, was + Math.max(-dt * 2, Math.min(dt * 2, to - was))); }
     // (a fall from the paper birds is a put-back: strokeBirds.ts)
@@ -139,6 +141,8 @@ export class StrokePiece implements StagePiece {
     if (this.back >= 0) return;
     const v = host.view;
     this.back = 0;
+    host.hush?.();
+    this.alone(true);
     this.him = { ...host.player, vx: 0, vy: 0, grounded: true, climbing: false, facing: 1 };
     this.from = { x: v.x, y: v.y };
     while (this.dabs.length) { const d = this.dabs.pop()!; this.sheet.press(d, 1, this.dabN); this.grid.soak(d.x, d.y, STROKE.round, 1); }
@@ -147,6 +151,8 @@ export class StrokePiece implements StagePiece {
       lianas: this.lianas.map((v) => ({ x: v.x, top: v.topY, bottom: v.bottomY })), water: this.water.filter((r) => r.kind !== 'clear' && r.y > low && r.y < this.row.foot) });
     this.again = new Brush(this.line, this.row, LOOK_BACK.fat);
   }
+  /** the hearts, the way bar and the leaf fade out while the picture is up (hud.css) */
+  private alone(on: boolean) { const d = typeof document === 'undefined' ? undefined : document.documentElement?.dataset; if (d && !!d.lookBack !== on) { if (on) d.lookBack = '1'; else delete d.lookBack; } }
   skip() { if (this.back >= 0) this.back = Math.max(this.back, lookBackSecs); }
   exitHolds(): boolean { return this.back >= 0 && this.back < lookBackSecs; }
 
@@ -186,15 +192,15 @@ export class StrokePiece implements StagePiece {
     const v = host.view, vw = v.w, vh = v.h, r = this.row, L = LOOK_BACK;
     const pic = this.picture?.cv;
     if (!pic) return;
-    // (in view px. `fit`: all of it in the view, under the hearts)
-    const w = r.x1 - r.x0, h = r.foot - r.top, wide = vw > vh, fit = Math.min((vw * 0.94) / w, (vh * (wide ? 0.84 : 0.8)) / h), X1 = (vw - w * fit) / 2, Y1 = vh * (wide ? 0.13 : 0.15) + (vh * (wide ? 0.84 : 0.8) - h * fit) / 2;
+    // (in view px. `fit`: all of it in the view, which is its own: the hearts and the bar are away)
+    const w = r.x1 - r.x0, h = r.foot - r.top, wide = vw > vh, fit = Math.min((vw * 0.94) / w, (vh * TALL) / h), X1 = (vw - w * fit) / 2, Y1 = (vh - h * fit) / 2;
     const t0 = L.in + (wide ? 0 : L.back), go = Math.min(1, Math.max(0, (this.back - t0) / L.line)), n = Math.round(this.line.n * go);
     if (this.picture) this.again?.lay(n, this.picture.onto);
     let s = fit, x = X1, y = Y1;
     if (wide) {
       // the scroll rolls up with the tip of the line, never past its own ends, and draws back at the last
       const S = (vw * L.wide) / w, tip = this.line.xy[Math.max(0, n - 1) * 2 + 1], want = vh * 0.55 - (tip - r.top) * S, u = ease((this.back - t0 - L.line) / L.back);
-      const low = vh * 0.97 - h * S, y0 = Math.max(low, Math.min(vh * 0.13, want));
+      const low = vh * 0.97 - h * S, y0 = Math.max(low, Math.min(vh * 0.05, want));
       this.roll = Number.isNaN(this.roll) ? y0 : this.roll + (y0 - this.roll) * 0.14;
       s = Math.exp(Math.log(S) + (Math.log(fit) - Math.log(S)) * u);
       const a = (s - fit) / Math.max(1e-6, S - fit);
@@ -241,7 +247,7 @@ export class StrokePiece implements StagePiece {
     drawHeroSloth(ctx, p, host.t + this.back);
     ctx.restore();
   }
-  free() { this.others.free(); this.sheet.free(); this.picture?.free(); freeInk(); }
+  free() { this.alone(false); this.others.free(); this.sheet.free(); this.picture?.free(); freeInk(); }
 }
 
 let last: StrokePiece | null = null;
