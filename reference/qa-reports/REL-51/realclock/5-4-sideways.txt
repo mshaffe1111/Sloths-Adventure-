@@ -1,0 +1,4 @@
+5-4 sideways: 3168 screen frames, gap middle 16.7 p95 33.3 p99 50 worst 100 ms, quality ended at 2
+  gaps of 80 ms or more: 83.3@3552,1000 83.3@4321,710 100@7551,605
+  81 ms at x 3552 y 1000: drawGroundChunks protoArt.ts 27 | drawImage 20 | restore 20 | paintDecorAt envKit.ts 19 | topItem terrain.ts 19 | draw terrain.ts 19 | topDecor terrain.ts 19 | renderWorldObjects terrain.ts 19 | drawGroundFlora paintedScenery.ts 18
+  72 ms at x 4321 y 710: drawImage 41 | drawGroundChunks protoArt.ts 33 | drawBranchArt protoArt.ts 15 | sheetsSince protoArt.ts 15 | paintTile protoArt.ts 12 | (anon) protoArt.ts 12 | drawBankArt protoArt.ts 9 | drawGround protoArt.ts 9
