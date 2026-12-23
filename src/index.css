@@ -1664,7 +1664,8 @@
 .st-tier { display: inline-block; margin-top: 4px; padding: 3px 12px; border-radius: 999px; font: 800 12px var(--font-ui); letter-spacing: .08em; text-transform: uppercase; color: #fff8e0; background: #8a5a14; }
 .st-tier-bronze { background: #9a5a2a; } .st-tier-silver { background: #6f7f8c; } .st-tier-gold { background: #b07d10; } .st-tier-platinum { background: #3f8f84; }
 .st-desc { margin: 4px 6px 8px; font-family: var(--font-read); font-size: 16.5px; line-height: 1.4; color: #3a2510; }
-.st-pg { margin: 0 10px 8px; }
+.st-pg { width: auto; margin: 0 10px 8px; }
+.st-pg span { color: #7a5a34; }
 .st-state { display: inline-flex; align-items: center; gap: 6px; font: 700 14px var(--font-ui); color: #7a5a34; }
 .st-state.got { color: #2f7a3a; }
 /* creature cards: tap for the story */
@@ -1764,6 +1765,8 @@
 @media (orientation: landscape) and (max-height: 500px) { .mp-pop { top: max(8px, env(safe-area-inset-top)); } }
 @media (prefers-reduced-motion: reduce) { .mp-pop { animation: none; transform: translateX(-50%); } }
 @media (orientation: landscape) and (max-height: 500px) { .cr-pic { height: 108px; } .st-big .tr-medal { zoom: .75; } .cr-lore { font-size: 15px; margin: 4px; } }
+/* a medal sideways: its art beside its words, so all it says is on the card without a scroll */
+@media (orientation: landscape) and (max-height: 500px) { .st-close .nv-body { display: grid; grid-template-columns: auto 1fr; gap: 0 16px; align-content: start; justify-items: center; } .st-close .st-big { grid-row: 1 / span 9; align-self: center; } .st-close .st-pg { width: calc(100% - 20px); align-items: center; } .st-close .st-desc { margin-bottom: 4px; } }
 .sh-head .nv-back { position: static; flex: none; }
 .sh-head { gap: 8px; } .sh-head .tr-titles { min-width: 0; flex: 1 1 auto; display: flex; justify-content: center; }
 @media (max-width: 440px) { .sh-head .tr-h1 { font-size: 16px; padding-inline: 12px; } .sh-head .nv-back-tag { font-size: 14px; } }
