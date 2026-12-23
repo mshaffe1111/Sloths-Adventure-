@@ -19,12 +19,12 @@ He puts his shoulder to it: one eye opens, a breath, and it rolls as long as he 
 | **3 On his back** THE TURN | 4 | 20 / 29 | 1.3 / 0.4 | **The big one isn't for the little one. He is for POKEY to stand on** | the little one straight after the big one |
 | **4 He goes alone** | 3 | 12 / 19 | 0.5 / 0.2 | Three floors, two edges on each, no help | right: the short way down |
 | **Rest** | 0-1 | 12 / 18 | - | The valley, and the old tree with the face, asleep. The bear on a shelf 240 up: a big one off the left edge, and he reaches it. Or he walks by. FLAG | - |
-| **5 The other way** | 5 | 21 / 33 | 1.3 / 0.4 | The second big one goes off the OTHER edge and rolls all the way back over the first | the near big one off its near edge, before the hole is filled |
-| **6 The whole road** HARD | 7 | 33 / 50 | 2.1 / 0.7 | Each big one goes the road before him | the top one first |
+| **5 The whole road** | 5 | 23 / 35 | 1.3 / 0.4 | Room 4 again, with company: the big one goes the road before him, into the hole | the little one after the first push, before the hole is filled |
+| **6 The other way** HARD | 5 | 20 / 32 | 1.3 / 0.4 | The second big one goes off the OTHER edge and rolls all the way back over the first | the near big one off its near edge, before the hole is filled |
 | **The slope** | 1 | 8 / 11 | 0.5 / 0.2 (GUESS) | He leans, and there is nothing to lean on: **flat on his nose.** The little one trundles off down four steps, asleep. Over it, past it, and BE THERE | he lies there and looks |
 | **The arms** | 1 | 14 / 16 | 0 | below | - |
 
-**In all about 2:45 for a quick hand and 4:00 for a child (SUM, with 2 s for each drop between rooms), if no row is lost. A child loses about 7, a grown-up 2 or 3.** The rooms alone 109 and 167 s. No padding. A quick bot that never thinks is about 15 s faster: still over 2:00.
+**PLAYED, 5:10 PM (`rooms-played/README.md`): the climbing was missing in these sums.** With it the rooms take about 164 s for a sure hand and 175 for a child, the whole level **about 3:40 and 4:15**, lost pushes on top. No padding.
 CHECKED: every room can be done, every one has wrong rows on the way, and without any one of its big ones it can't be done. Rooms 1 to 5 have one shortest way, room 6 two.
 
 ## The last half minute
@@ -50,6 +50,7 @@ He is the one who pushes, so his thumb is always on something. The longest hold 
 | A test player who leans, and reads `rooms.json` | before any count | M |
 
 ## Where it is weak
-- **Room 6 is the longest thing, right before the end.** If a hand loses heart there: take out the far hole and the big one on the middle ledge. Then it is five rows, one way, 24 and 36 s (CHECKED), and the thought stays. (The lead, 3:46 PM: take it without asking if 6 is too long when it is played.)
-- **Rooms 5 and 6 have the same trick** (one rolls over the other's back). If one goes, it is 5.
+- **The whole road was seven pushes and took a minute when it was played;** it is five now and stands fifth, the harder one last (the lead, 3:46 PM: without asking).
+- **After a wrong push:** 4 s of nothing and then the laugh are 8 s in all. Asked of the lead: one breath, 2.0 s, instead of 4.
+- **The hollow must be the better joke of the two:** he rolls in, turns over once, sinks with a long out-breath, and with that breath the wall goes down.
 - **What would prove it wrong:** a child who laughs with the stone and then does the same again. Then the laugh is the prize and not the lesson; so it must be a better joke to see him sink into the hollow. Try rooms 1 and 2 for that.

@@ -1,0 +1,4 @@
+import '../../src/game/headlessDom.ts';
+import { ROOMS_77 } from '../../src/game/direct/rooms77.ts';
+import { playBrink } from './brinkHand.ts';
+for (const n of ['1', '2', '3', '4', '5', '6', '6v', '6b']) { const room = ROOMS_77.find((r) => r.n === n)!; let o = `room ${n}`; for (const who of ['sure', 'ordinary', 'child'] as const) { const P = Array.from({ length: 8 }, (_, k) => playBrink(room, 'normal', who, k + 1)), ok = P.filter((q) => q.done); o += ` | ${who} ${ok.length}/8 ${(ok.reduce((a, q) => a + q.seconds, 0) / Math.max(1, ok.length)).toFixed(0)} s`; if (ok.length < 8) o += ` ${P.find((q) => !q.done)!.log.slice(-1)}`; } const W = Array.from({ length: 6 }, (_, k) => playBrink(room, 'normal', 'ordinary', k + 1, 12)); o += ` | at random 12: ${W.filter((q) => q.done).length}/6`; console.log(o); }

@@ -1,0 +1,127 @@
+== r7-upright
+   16.6 s: L from 360,240 right (WRONG on purpose) -> L360,240
+   20.8 s: L from 360,240 left -> L120,0
+   24.5 s: L from 120,0 left -> L40,0 in
+upright room 1: DONE 26.0 s; leaning and rolling 7.4; thumb off 11.9 (46 %), longest 7.8
+   14.1 s: L from 120,240 right (WRONG on purpose) -> L120,240 S440,0
+   19.3 s: S from 440,0 left -> L120,240 S360,-80
+   26.0 s: L from 120,240 right -> L360,0 S360,-80
+   30.6 s: L from 360,0 right -> L600,0 in S360,-80
+upright room 2: DONE 32.2 s; leaning and rolling 10.8; thumb off 13.0 (41 %), longest 7.9
+   9.4 s: S from 360,240 left -> L520,240 S200,0
+   14.8 s: cannot get behind S200,0; he is at 141,-80
+   20.1 s: cannot get behind S200,0; he is at 141,-80
+   25.4 s: cannot get behind S200,0; he is at 141,-80
+upright room 3: NOT DONE 29.2 s; leaning and rolling 3.0; thumb off 1.8 (6 %), longest 0.8
+   15.1 s: L from 440,480 right (WRONG on purpose) -> L440,480
+   18.7 s: L from 440,480 left -> L280,240
+   22.2 s: L from 280,240 right -> L360,0
+   25.5 s: L from 360,0 left -> L200,0 in
+upright room 4: DONE 27.1 s; leaning and rolling 8.4; thumb off 13.1 (48 %), longest 7.8
+   8.7 s: S from 440,0 left -> L200,240 S360,240 S280,-80
+   27.5 s: cannot get behind S360,240; he is at 363,0
+   46.6 s: cannot get behind S360,240; he is at 363,0
+   65.8 s: cannot get behind S360,240; he is at 372,0
+upright room 5: NOT DONE 69.7 s; leaning and rolling 4.2; thumb off 5.6 (8 %), longest 3.9
+   17.8 s: cannot get behind S520,240; he is at 39,480
+   32.9 s: cannot get behind S520,240; he is at 144,480
+   51.8 s: cannot get behind S520,240; he is at 148,480
+upright room 6: NOT DONE 55.6 s; leaning and rolling 30.6; thumb off 4.7 (8 %), longest 3.8
+== r7-sideways
+   16.6 s: L from 360,240 right (WRONG on purpose) -> L360,240
+   20.9 s: L from 360,240 left -> L120,0
+   24.5 s: L from 120,0 left -> L40,0 in
+sideways room 1: DONE 26.1 s; leaning and rolling 7.4; thumb off 11.9 (46 %), longest 7.8
+   14.1 s: L from 120,240 right (WRONG on purpose) -> L120,240 S440,0
+   19.3 s: S from 440,0 left -> L120,240 S360,-80
+   26.0 s: L from 120,240 right -> L360,0 S360,-80
+   30.6 s: L from 360,0 right -> L600,0 in S360,-80
+sideways room 2: DONE 32.2 s; leaning and rolling 10.8; thumb off 13.0 (41 %), longest 7.9
+   10.1 s: S from 360,240 left -> L520,240 S200,0
+   15.5 s: cannot get behind S200,0; he is at 141,-80
+   20.8 s: cannot get behind S200,0; he is at 141,-80
+   26.2 s: cannot get behind S200,0; he is at 141,-80
+sideways room 3: NOT DONE 30.0 s; leaning and rolling 3.0; thumb off 1.8 (6 %), longest 0.8
+   15.1 s: L from 440,480 right (WRONG on purpose) -> L440,480
+   18.7 s: L from 440,480 left -> L280,240
+   22.2 s: L from 280,240 right -> L360,0
+   25.5 s: L from 360,0 left -> L200,0 in
+sideways room 4: DONE 27.1 s; leaning and rolling 8.4; thumb off 13.1 (48 %), longest 7.8
+   9.6 s: S from 440,0 left -> L200,240 S360,240 S280,-80
+   28.4 s: cannot get behind S360,240; he is at 372,0
+   47.5 s: cannot get behind S360,240; he is at 363,0
+   66.7 s: cannot get behind S360,240; he is at 372,0
+sideways room 5: NOT DONE 70.6 s; leaning and rolling 4.2; thumb off 5.6 (8 %), longest 3.9
+   15.3 s: cannot get behind S520,240; he is at -106,0
+   28.3 s: cannot get behind S520,240; he is at 212,480
+   47.3 s: cannot get behind S520,240; he is at 152,480
+sideways room 6: NOT DONE 51.1 s; leaning and rolling 23.8; thumb off 4.9 (10 %), longest 3.8
+== r7b-upright3
+   10.9 s: S from 360,240 left -> L520,240 S200,0
+   17.3 s: S from 200,0 left -> L520,240 S120,-80
+   25.2 s: L from 520,240 left -> L200,0 S120,-80
+   29.4 s: L from 200,0 right -> L440,-80 in S120,-80
+upright room 3: DONE 31.0 s; leaning and rolling 10.6; thumb off 6.6 (21 %), longest 2.2
+== r7b-upright5
+   9.3 s: S from 440,0 left -> L200,240 S360,240 S280,-80
+   15.7 s: S from 360,240 right -> L200,240 S440,0 S280,-80
+   20.4 s: S from 440,0 left -> L200,240 S120,-80 S280,-80
+   26.7 s: L from 200,240 left -> L120,0 S120,-80 S280,-80
+   30.3 s: L from 120,0 left -> L40,0 in S120,-80 S280,-80
+upright room 5: DONE 31.9 s; leaning and rolling 12.5; thumb off 7.0 (22 %), longest 1.6
+== r7c-0upright6
+   9.5 s: S from 520,240 left -> L120,480 S280,480 S360,-80
+   21.0 s: S from 280,480 right -> L120,480 S440,240 S360,-80
+   24.5 s: S from 440,240 left -> L120,480 S360,0 S360,-80
+   37.2 s: L from 120,480 right -> L440,240 S360,0 S360,-80
+   44.5 s: S from 360,0 left -> L440,240 S120,-80 S360,-80
+   50.2 s: L from 440,240 left -> L360,0 S120,-80 S360,-80
+   55.8 s: L from 360,0 left -> L40,0 in S120,-80 S360,-80
+upright room 6: DONE 57.4 s; leaning and rolling 18.9; thumb off 10.8 (19 %), longest 1.6
+== r7c-0sideways6
+   9.4 s: S from 520,240 left -> L120,480 S280,480 S360,-80
+   21.0 s: S from 280,480 right -> L120,480 S440,240 S360,-80
+   24.6 s: S from 440,240 left -> L120,480 S360,0 S360,-80
+   37.4 s: L from 120,480 right -> L440,240 S360,0 S360,-80
+   44.9 s: S from 360,0 left -> L440,240 S120,-80 S360,-80
+   50.6 s: L from 440,240 left -> L360,0 S120,-80 S360,-80
+   56.7 s: L from 360,0 left -> L40,0 in S120,-80 S360,-80
+sideways room 6: DONE 58.3 s; leaning and rolling 18.9; thumb off 10.7 (18 %), longest 1.6
+== r7c-1upright3,5
+   10.6 s: S from 360,240 left -> L520,240 S200,0
+   23.9 s: L from 520,240 left (WRONG on purpose) -> L520,240 S200,0
+   30.6 s: S from 200,0 left -> L520,240 S120,-80
+   37.4 s: L from 520,240 left -> L200,0 S120,-80
+   41.6 s: L from 200,0 right -> L440,-80 in S120,-80
+upright room 3: DONE 43.2 s; leaning and rolling 13.4; thumb off 15.0 (35 %), longest 7.9
+   9.6 s: S from 440,0 left -> L200,240 S360,240 S280,-80
+   22.9 s: L from 200,240 left (WRONG on purpose) -> L200,240 S360,240 S280,-80
+   27.6 s: S from 360,240 right -> L200,240 S440,0 S280,-80
+   32.2 s: S from 440,0 left -> L200,240 S120,-80 S280,-80
+   37.6 s: L from 200,240 left -> L120,0 S120,-80 S280,-80
+   41.2 s: L from 120,0 left -> L40,0 in S120,-80 S280,-80
+upright room 5: DONE 42.8 s; leaning and rolling 13.9; thumb off 15.2 (36 %), longest 7.7
+== r7c-1sideways6
+   9.4 s: S from 520,240 left -> L120,480 S280,480 S360,-80
+   20.9 s: S from 280,480 right -> L120,480 S440,240 S360,-80
+   34.2 s: L from 120,480 right (WRONG on purpose) -> L120,480 S440,240 S360,-80
+   38.0 s: S from 440,240 left -> L120,480 S360,0 S360,-80
+   50.0 s: L from 120,480 right -> L440,240 S360,0 S360,-80
+   57.4 s: S from 360,0 left -> L440,240 S120,-80 S360,-80
+   63.3 s: L from 440,240 left -> L360,0 S120,-80 S360,-80
+   69.3 s: L from 360,0 left -> L40,0 in S120,-80 S360,-80
+sideways room 6: DONE 70.9 s; leaning and rolling 21.6; thumb off 19.2 (27 %), longest 8.0
+== r7s-upright0
+   3.6 s: it is away; he at 208,160
+   6.6 s: he stood in its way 0.5 s; it lies at 776 in
+upright slope: DONE 8.2 s; thumb off 2.1, longest 2.1
+== r7s-sideways0
+   3.6 s: it is away; he at 208,160
+   6.6 s: he stood in its way 0.5 s; it lies at 776 in
+sideways slope: DONE 8.2 s; thumb off 2.1, longest 2.1
+== r7s-upright1
+   3.6 s: it is away; he at 208,160
+   12.1 s: too late, it is back at 120
+   14.9 s: it is away; he at 208,160
+   17.9 s: he stood in its way 0.5 s; it lies at 776 in
+upright slope: DONE 19.5 s; thumb off 5.1, longest 3.0

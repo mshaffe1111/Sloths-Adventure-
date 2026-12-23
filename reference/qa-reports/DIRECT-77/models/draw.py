@@ -8,8 +8,8 @@ WORDS={'1 TWO EDGES':('One stone, two edges. Down there he can be pushed, but he
 '2 A FLOOR':('The hole swallows him. So the big one first: he is a floor.','What a child tries: the little one first, he goes straight into the hole.'),
 '3 ON HIS BACK':('THE TURN. 1 and 2: the big one into the corner hole. Now POKEY has something','to stand on, and pushes the little one back under the ledge he came from.'),
 '4 HE GOES ALONE':('Three floors, no help. Two edges on each floor, and one of them is right.','What a child tries: the short way, right, straight to the bottom.'),
-'5 THE OTHER WAY':('Two holes. The near one first; the second big one goes off the OTHER edge','and all the way back, over the first one\'s back. The little one last.'),
-'6 THE WHOLE ROAD':('THE HARD ONE. Each big one goes the road before him. The far hole is','filled by the one from the top. He comes last, floor by floor.')}
+'6 THE OTHER WAY':('THE HARD ONE. The near hole first; the second big one off the OTHER edge','and all the way back, over the first one\'s back. The little one last.'),
+'5 THE WHOLE ROAD':('Room 4 again, with company. The big one goes first, into the hole.','The little one after him, floor by floor. ')}
 rows=[LEVEL[:3],LEVEL[3:6]];Y=110;hs=[max(r.h for r in R)*C for R in rows]
 W=GX+3*(8*C+GX);H=Y+sum(hs)+2*130+20
 im=Image.new('RGB',(W,H),BG);d=ImageDraw.Draw(im);d.text((GX,24),'7-7 HEAVY SLEEPER, with edges: he leans, and nothing ever comes up again',font=F(27,1),fill=INK)
