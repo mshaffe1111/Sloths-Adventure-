@@ -435,11 +435,11 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   pulltogether: { id: PULL_TOY, layout: pullToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...LEAF_WORDS.pull }, qa: true }, // (ENG-W6LEAF)
   fireflies: { id: GLOW_TOY, layout: glowToyLayout, from: '6-6', cfg: { asides: false, miniIndex: 6, objectiveType: 'sprint', ...GLOW_WORDS.gray }, qa: true }, // (ENG-W6LIGHTS)
   'fireflies-rest': { id: REST_TOY, layout: restToyLayout, from: '6-6', cfg: { asides: false, miniIndex: 6, objectiveType: 'sprint', ...GLOW_WORDS.rest }, qa: true }, // (ENG-W6LIGHTS)
-  stroke: { id: STROKE_TOY, layout: (s) => strokeToyLayout(s), from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...STROKE_WORDS.stroke }, qa: true }, // (ENG-W6STROKE)
   // [ENG-W6HERD]
   neighbours: { id: NEIGHBOURS_TOY, layout: neighboursToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...HERD_WORDS.neighbours }, qa: true },
   herd: { id: HERD_TOY, layout: herdToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...HERD_WORDS.herd }, qa: true },
   // [/ENG-W6HERD]
+  stroke: { id: STROKE_TOY, layout: (s) => strokeToyLayout(s), from: '6-1', cfg: { asides: false, travel: 'up', miniIndex: 1, objectiveType: 'sprint', ...STROKE_WORDS.stroke }, qa: true }, // (ENG-W6STROKE)
   mud: { id: MUD_TOY, layout: mudToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...SWIM_WORDS.mud }, qa: true },
   // (World 5's soft ground, ENG-W5A: on 5-1's config, its world's look)
   soft: { id: SOFT_TOY, layout: softToyLayout, from: '5-1', cfg: { asides: false } },

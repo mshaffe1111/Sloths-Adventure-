@@ -83,4 +83,8 @@ test('two floors of one marked root, a tree between them, are no gap to leap: ju
   const pairs = (s: GeneratedStage) => jumpEdges(s).map((j) => `${j.from.id}-${j.to.id}`).join(' ');
   assert.equal(pairs(stage([])), '1-2 2-3');
   assert.equal(pairs(stage([{ id: 1, tops: [{ id: 1, x0: 0, x1: 200 }, { id: 2, x0: 290, x1: 490 }] }])), '2-3');
+  // (and the tops of two stumps on it, high over it, 6-2)
+  const S = [top(1, 0, 600), { ...top(2, 100, 80), y: 300, height: 300 }, { ...top(3, 324, 80), y: 300, height: 300 }] as Platform[], root = { id: 1, y: 600, stumps: [{ x0: 100, x1: 180, up: 300 }, { x0: 324, x1: 404, up: 300 }] };
+  const leaps = (r: unknown[]) => jumpEdges({ platforms: S, clawRoots: r } as unknown as GeneratedStage).filter((j) => j.from.id === 2 && j.to.id === 3).length;
+  assert.deepEqual([leaps([]), leaps([root])], [1, 0]);
 });

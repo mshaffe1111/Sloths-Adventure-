@@ -54,11 +54,11 @@ export const BREATH = { after: 0.5, first: 2.2, in: 1, easyIn: 1.4, out: 2.3, ea
 export const NEAR = 640, GONE = 1200;
 
 /**
- * the herd: the gap between two backs (Normal, Easy), how long each holds him, how fast the line strolls and gets there once he is on its last
- * back; how many are up ahead of him; how long after he has left one it goes under; how far off the ones that go by under an arch come up, how fast; upright, where
+ * the herd: the gap between two backs (Normal, Easy), how long each holds him, how fast the line strolls (`leap`: while he is in the
+ * air, so a hop is as wide as it looks) and gets there once he is on its last back; how many are up ahead of him; how long after he has left one it goes under; how far off the ones that go by under an arch come up, how fast; upright, where
  * in the view's height the water under them stands (0..1)
  */
-export const HERD = { gap: 84, easyGap: 66, hold: 4, stroll: 55, brisk: 200, last: 2.2, acc: 260, ahead: 2, left: 0.8, from: 480, pass: 240, arch: 130, gapLeast: 50, gapMost: 104, foot: 0.8 } as const;
+export const HERD = { gap: 84, easyGap: 66, hold: 4, stroll: 55, leap: 12, brisk: 200, last: 2.2, acc: 420, ahead: 2, left: 0.8, from: 480, pass: 240, arch: 130, gapLeast: 50, gapMost: 104, foot: 0.8 } as const;
 /**
  * he comes this near the bank (px) and they are heard: the water trembles, a beat every `beat` s (the first `thuds` of them shake the view), birds go up,
  * and far behind the line he rides there are more of them, `far` small pale backs, that stroll as it strolls (`deep`: how much of his way they go by)
@@ -115,7 +115,7 @@ export interface HerdBack {
   who: Who;
   /** s it holds him (Normal; Easy 1.4 times): one that dives early */
   hold?: number;
-  /** px of water before it (Normal; Easy its own share): one long leap */
+  /** px of water before it (Normal; on Easy never wider than the rest): one long leap */
   gap?: number;
   /** it only starts to come up this long after he steps on the one before it (s; Easy: at once, as the rest): he waits for it, or falls */
   late?: number;
@@ -253,7 +253,7 @@ export function herdPlan(r: HerdRow, easy: boolean): HerdPlan {
   r.lines.forEach((l, k) => {
     const at: number[] = [], own = l.backs.map(backOf);
     let x = k === 0 ? from : arches[k - 1].mid - (WHO[own[0]?.who]?.w ?? 0) / 2;
-    own.forEach((q, i) => { const w = WHO[q.who]?.w ?? 0; if (i || k === 0) x += (q.gap === undefined ? gap : share(q.gap)) - gap; at.push(x + w / 2); x += w + gap; });
+    own.forEach((q, i) => { const w = WHO[q.who]?.w ?? 0; if (i || k === 0) x += (q.gap === undefined ? gap : easy ? Math.min(gap, share(q.gap)) : q.gap) - gap; at.push(x + w / 2); x += w + gap; });
     lines.push({ who: own.map((q) => q.who), at, by: l.by, hold: own.map((q) => holdOf(q.hold ?? (q.who === 'calf' ? r.calf : undefined) ?? r.hold ?? HERD.hold, easy)), late: own.map((q) => (easy ? 0 : q.late ?? 0)) });
     from = x + l.by;
     if (k < r.lines.length - 1) { const mid = at[at.length - 1] + l.by; arches.push({ x0: mid - HERD.arch, x1: mid + HERD.arch, mid }); }

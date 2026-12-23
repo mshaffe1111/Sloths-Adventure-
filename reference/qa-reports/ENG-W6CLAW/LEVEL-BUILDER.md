@@ -23,7 +23,8 @@ Read your own place: `npx tsx tools/difficulty/clawHand.ts` (it plays the toy's 
 - WHAT HOLDS IT, one of these always: `from: 'left' | 'right' | 'both'` (it arches down at that end into ground or water, at most 420 px), or
   `trunk: { x0, x1 }` (a tree that goes up out of the picture and stands on stilt roots; solid, no way past it on top). An end cannot be both arched and round.
   or `grows: 'left' | 'right' | 'both'` (it grows out of a stilt or a big root's side there). THIS IS THE ONE FOR A ROOT IN MID-CLIMB: see below.
-- `stumps: [{ x0, x1, up }]` broken wood on it, solid.
+- `stumps: [{ x0, x1, up }]` wood standing on it, solid to `up` px and no higher. Up to 200 px it is drawn broken off, pale wood on top. Over 200 he can never jump
+  onto it (his best rise is 167 px Normal, 186 Easy) and it is drawn as a tree, on up out of the picture. If anything higher lets him come down on that top, lay a `trunk`.
 
 ## A root in mid-climb, high among storeys
 `trunk` is solid from the root up out of the picture and cuts every storey over it; `from` wants ground or water within 420 px. High in the air use `grows`:

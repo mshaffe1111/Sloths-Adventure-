@@ -186,7 +186,7 @@ export class HerdRun {
       d[0].x = arch.mid - HERD.from - (at[front] - at[0]);
     }
     if (this.passing) this.pass(dt, p.hanging ? p.x : NaN);
-    else if (this.started && !this.over) this.stroll(dt, !!on || (this.cur >= 0 && !p.grounded && l.b[this.cur].off < 1.1 && !p.swim));
+    else if (this.started && !this.over) this.stroll(dt, !!on, !!on || (this.cur >= 0 && !p.grounded && l.b[this.cur].off < 1.1 && !p.swim));
     // who is up: the one he is on and two ahead; the ones he has left go under
     const cur = this.lines[this.line].b;
     if (!this.passing) cur.forEach((b, i) => {
@@ -218,7 +218,6 @@ export class HerdRun {
     const n = Math.floor(this.coming / COMING.beat);
     this.coming += dt;
     if (!this.started && n < COMING.thuds && Math.floor(this.coming / COMING.beat) > n) host.shake(0.09);
-    if (this.started && !this.passing && !p.hanging) this.roam += this.v * dt * COMING.roam;
   }
   private hold(q: { b: Back; plat: Platform }, dt: number, on: Back | null, host: PieceHost, counts: boolean): void {
     const was = q.b.phase;
@@ -232,12 +231,13 @@ export class HerdRun {
     return this.all.some((q) => q.b !== b && q.b.phase !== 'under' && Math.abs(q.b.x - b.x) < (q.b.w + b.w) / 2 + 20);
   }
   /** the line strolls with him, and gets there a little quicker once he is on its last back; it stops at its mark by itself */
-  private stroll(dt: number, his: boolean): void {
+  private stroll(dt: number, stands: boolean, his: boolean): void {
     const l = this.lines[this.line], rem = this.by - this.s, last = this.cur === l.b.length - 1;
-    const want = !his || rem <= 0 ? 0 : Math.min(last ? Math.max(HERD.stroll, Math.min(HERD.brisk, rem / HERD.last)) : HERD.stroll, rem * 3 + 6);
+    const want = !his || rem <= 0 ? 0 : Math.min(!stands ? HERD.leap : last ? Math.max(HERD.stroll, Math.min(HERD.brisk, rem / HERD.last)) : HERD.stroll, rem * 3 + 6);
     this.v += Math.max(-HERD.acc * dt, Math.min(HERD.acc * dt, want - this.v));
     this.v = Math.max(0, Math.min(this.v, rem / dt));
     this.s += this.v * dt;
+    this.roam += this.v * dt * COMING.roam;
     l.b.forEach((b, i) => { b.x = this.at[i] + this.s; b.v = this.v; });
   }
   /** they swim up under him while he hangs: two go by, and the one behind them stops under HIM, wherever on the arch he hangs, and waits */
