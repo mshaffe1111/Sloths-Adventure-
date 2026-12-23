@@ -25,7 +25,7 @@ export function walkToyLayout(_s: Setting): DirectLayout {
       nightBlooms: [{
         x: T.bloom, floor: F, gap: [T.edge, T.far], light: { x: T.top[1] - 24, y: at(3) - 70 },
         walk: {
-          soft: F + T.soft, waits: 1, stays: true, closing: ['Have you been standing here long?', 'I walked.'], round: { x: 800, w: 150, top: at(3) - 190 }, talk: { x: 1030, y: at(2) + 8 },
+          soft: F + T.soft, waits: 1, stays: true, closing: [['Dot', 'Have you been standing here long?'], ['Pokey', 'I walked.']], round: { x: 800, w: 150, top: at(3) - 190 }, talk: { x: 1030, y: at(2) + 8 },
           storeys: [
             { x0: T.bloom + 30, x1: T.x1, y: F, holes: [{ x: 800, w }] },
             { x0: T.x1, x1: T.x0, y: at(1), holes: [{ x: 800, w }] },

@@ -32,6 +32,8 @@ const note = (n: number): number => { const d = lullabyDegrees(), k = d[n % d.le
 const FELL = 90;
 /** the picture goes dark and comes back as his eyes open (s) */
 const BLINK = 0.5;
+/** the crown of what a road winds round, past its trunk's top (px; roadLook.ts drawRound) */
+const CROWN = { side: 340, up: 290 } as const;
 /** the pace his legs are drawn at on the road (px/s): an amble, under his run's */
 const AMBLE = 70;
 
@@ -115,9 +117,16 @@ export class SleepPiece implements StagePiece {
   private close(dt: number, host: PieceHost) {
     const c = this.closing!, l = this.rows[this.over], says = l.walk!.closing ?? [], C = WALK.close, p = host.player;
     c.t += dt;
-    if (c.said < says.length && c.t >= C.first + c.said * C.line) host.say?.(says[c.said++]);
+    if (c.said < says.length && c.t >= C.first + c.said * C.line) {
+      // (the one before it goes: a story card waits for a tap or 12 s, and the answer would come after the end)
+      if (c.said) host.passTip?.(says[c.said - 1][1]);
+      const [who, line] = says[c.said++];
+      host.say?.(line, who);
+    }
     if (c.t >= C.wait + C.rise + C.up + C.rest && c.t >= C.first + says.length * C.line) c.done = true;
-    host.frame({ x0: p.x - 60, x1: Math.max(...l.road!.pts.map((q) => q.x)) + 20, y0: p.y - 420, y1: p.y + 60 });
+    // (he, the whole tree the road went round, from its foot, and the air over it: where the lights are going)
+    const r = l.walk!.round, xs = l.road!.pts.map((q) => q.x), side = r ? CROWN.side : 0;
+    host.frame({ x0: Math.min(p.x - 60, (r?.x ?? p.x) - side), x1: Math.max(Math.max(...xs) + 20, (r?.x ?? p.x) + side), y0: Math.min(p.y - 420, r ? r.top - CROWN.up : p.y), y1: r ? l.walk!.soft + 24 : p.y + 60 });
   }
   /** one step of his walk asleep */
   private walk(i: number, dt: number, tap: boolean, host: PieceHost) {

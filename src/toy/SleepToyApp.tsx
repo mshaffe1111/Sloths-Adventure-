@@ -77,7 +77,7 @@ export function SleepPage({ row }: { row: Row }) {
     const e = new GameEngine(canvas.current, { ...threadFixtureLevel(row.id), unlocked: true }, input, {
       onProgressUpdate: none, onDefeat: () => start(now.current), onFatal: none,
       // (the stand-in for Dot: her line, plain, for as long as it is up)
-      onGuide: (text: string, seconds: number) => { if (!text) return; setLine(text); window.setTimeout(() => setLine((t) => (t === text ? '' : t)), seconds * 1000); },
+      onGuide: (said: string, seconds: number, passed?: boolean, o?: { who?: string }) => { if (passed) return setLine(''); if (!said) return; const text = o?.who ? `${o.who}: ${said}` : said; setLine(text); window.setTimeout(() => setLine((t) => (t === text ? '' : t)), seconds * 1000); },
       onVictory: () => {
         watch.current.ended = (e as unknown as Inside).gameTime;
         keep();

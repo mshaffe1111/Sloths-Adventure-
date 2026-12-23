@@ -122,7 +122,8 @@ function played(door: boolean) {
   const e = sim.e as unknown as { callbacks: Record<string, unknown>; input: Hands; isGameOver: boolean; exitTotemReached: boolean };
   const heard: string[] = [], got: { win?: [number, number, number]; stats?: Record<string, unknown> } = {}, said: string[] = [];
   Object.assign(e.callbacks, { onVictory: (...a: [number, number, number]) => { heard.push('victory'); got.win = a; }, onStageStats: (s: Record<string, unknown>) => { heard.push('stats'); got.stats = s; }, onDefeat: () => heard.push('defeat') });
-  (sim.e as unknown as { pieceHost: { say(s: string): void } }).pieceHost.say = (s) => { said.push(s); };
+  (sim.e as unknown as { pieceHost: { say(s: string, who?: string): void } }).pieceHost.say = (s, who) => { said.push(`${who}: ${s} @${sim.t.toFixed(1)}`); };
+  (sim.e as unknown as { pieceHost: { passTip(s: string): void } }).pieceHost.passTip = (s) => { said.push(`gone: ${s}`); };
   Object.assign(sim.p, { x: T.bloom - 50, y: 1000, vx: 0, vy: 0 });
   const t = { sim, piece, road, tap: () => { e.input.touchesBegun++; } } as unknown as Toy;
   const hop = hopper(t);
@@ -138,7 +139,9 @@ test('the end without a door counts for all a door counts: the same report, the 
   assert.equal(own.got.win![0], door.got.win![0]);
   assert.ok(Math.abs(own.got.win![1] - own.top) < 1.5, `his time is when he woke (${own.top.toFixed(1)} s), not when the last light was up: ${own.got.win![1]}`);
   assert.ok(own.end - own.top > 8 && own.end - own.top < 14, `the card comes ${(own.end - own.top).toFixed(1)} s after`);
-  assert.deepEqual(own.said, ['Have you been standing here long?', 'I walked.']);
+  const at = own.said.filter((q) => q.includes(' @')).map((q) => Number(q.split(' @')[1]));
+  assert.deepEqual(own.said.map((q) => q.split(' @')[0]), ['Dot: Have you been standing here long?', 'gone: Have you been standing here long?', 'Pokey: I walked.'], 'the answer is his, and her card is gone by itself');
+  assert.ok(at[1] - at[0] >= 4 && own.end - at[1] >= 4, `each is up long enough to read: ${at.map((q) => q.toFixed(1))}, the end ${own.end.toFixed(1)}`);
 });
 
 test('a tap of the thumb that hopped him does not cut the end short; a later one does', () => {
