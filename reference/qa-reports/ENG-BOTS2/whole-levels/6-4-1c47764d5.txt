@@ -1,0 +1,71 @@
+6-4 at 1c47764d5d113a9c5e88b3b8dfc52434888eae77 (five hard puddles, World 6's fourth push), Normal, layout 1, written 2:41 PM ET.
+ONE WHO KNOWS IT, tries a run, sure / ordinary / child: 0 / 0.4 / 3.4 (hearts 0 / 0.4 / 3.1). = leaps 0 / 0.35 / 3.0 + the piranhas, seen, 0 / 0 / 0.1 + the way home 0 / 0.05 / 0.3.
+ONE WHO NEVER LOOKS AT A PIRANHA'S RINGS (x 13,586 and 14,231): 0.3 / 0 / 1.4 more. The leaps past them are read without the fish; the fish by the bots, HAND_EYE=own (40 plays), HAND_RINGS=blind (24).
+THE WAY HOME: 0.2 / 0.15 / 0.2 tries more were lost afloat against the keel's walls, x 3,220 and 3,770, y 866, the bot lying still for seconds: I count that the BOT's, not the level's. It is most of what 'look2' (he stops 2 s at each 400 px) loses, too, so look2 is NOT a reading, and the 0.8 / 1.0 / 0.9 I gave for the crux with a 2 s look (205014d4c) was too high by an unknown part of the same.
+PUT PAST at x 14,650 to 14,790, 12,514 (late bots 1 / 8 / 6 of 40): not traced; never with the bots' own thumb. NOT READ: x 700 to 825 and 790 (the mast stands only once the sea is in), x 1,965, x 3,140 and 12,906 (long let-downs the hand does not play).
+6-4 crossing by crossing: misses in 100 (fell / came down lower; "got nowhere" left out); sure | ordinary | child; then where a child misses
+x 2690-2820 y 1310 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 2810-2720 y 1240 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 2730-2875 y 1130 (1)    0 (0/0) |   0 (0/0) |   8 (0/8)   x2730>2875:24
+x 2850-2760 y 1020 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 2770-2948 y 912 (2)    0 (0/0) |   0 (0/0) |  13 (0/13)   x2875>2948:38
+x 3140-2950 y 680 (1)  n/a | n/a | n/a   x3140>2950:300
+x 4235-5210 y 1340 (6)    0 (0/0) |   9 (9/0) |  37 (36/1)   x4235>4502:108 x4673>4852:3
+x 5830-7290 y 1240 (8)    0 (0/0) |   7 (7/0) |  31 (31/0)   x6868>7124:91 x6395>6626:1
+x 10126-10976 y 1390 (8)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 11346-12356 y 1390 (6)    0 (0/0) |   5 (5/0) |  32 (32/0)   x11914>12130:96
+x 12906-12235 y 1130 (1)  n/a | n/a | n/a   x12906>12235:300
+x 13206-13696 y 1390 (3)    0 (0/0) |   5 (5/0) |  39 (39/0)   x13421>13696:117
+x 14136-14336 y 1390 (1)    0 (0/0) |   6 (6/0) |  35 (35/0)   x14136>14336:105
+x 3310-3130 y 797 (1)    0 (0/0) |   0 (0/0) |   6 (0/6)   x3310>3130:17
+x 1965-1820 y 804 (1)  ERR | ERR | ERR   
+x 700-825 y 795 (1)  100 (0/100, lost 99) | 100 (0/100, lost 96) | 100 (0/100, lost 91)   x700>825:300
+x 790-330 y 700 (3)  100 (0/100) | 100 (0/100) | 100 (0/100)   x790>575:300
+
+64n-own {'expert': 12, 'adult': 12, 'kid': 12, 'child': 12} tries {'expert': 0.0, 'adult': 0.0, 'kid': 0.08, 'child': 0.17} warnings {'expert': 0.0, 'adult': 0.0, 'kid': 0.0, 'child': 0.0} put past {'expert': 0, 'adult': 0, 'kid': 0, 'child': 0}
+   (1500, 'soft fall, set back') [0.0, 0.0, 0.08, 0.17]
+64n-eye {'expert': 40, 'adult': 40, 'child': 40} tries {'expert': 0.25, 'adult': 0.4, 'child': 0.72} warnings {'expert': 2.0, 'adult': 2.0, 'child': 2.0} put past {'expert': 1, 'adult': 8, 'child': 6}
+   (1500, 'soft fall, set back') [0.0, 0.03, 0.12]
+   (3000, 'soft fall, set back') [0.07, 0.12, 0.33]
+   (3500, 'soft fall, set back') [0.0, 0.03, 0.05]
+   (4000, 'PUT PAST: the bot could not do it') [0.0, 0.03, 0.0]
+   (4000, 'fall (water)') [0.03, 0.0, 0.0]
+   (4000, 'soft fall, set back') [0.12, 0.03, 0.0]
+   (12500, 'PUT PAST: the bot could not do it') [0.0, 0.05, 0.03]
+   (14000, 'PUT PAST: the bot could not do it') [0.0, 0.0, 0.03]
+   (14000, 'soft fall, set back') [0.0, 0.0, 0.03]
+   (14500, 'PUT PAST: the bot could not do it') [0.0, 0.07, 0.07]
+   (14500, 'soft fall, set back') [0.0, 0.0, 0.05]
+   (15000, 'PUT PAST: the bot could not do it') [0.03, 0.05, 0.03]
+64n-blind {'expert': 24, 'adult': 24, 'child': 24} tries {'expert': 0.54, 'adult': 0.38, 'child': 2.25} warnings {'expert': 0.0, 'adult': 0.0, 'child': 0.0} put past {'expert': 0, 'adult': 6, 'child': 5}
+   (1500, 'fall (water)') [0.0, 0.0, 0.04]
+   (1500, 'soft fall, set back') [0.0, 0.0, 0.12]
+   (3000, 'soft fall, set back') [0.17, 0.08, 0.33]
+   (3500, 'soft fall, set back') [0.0, 0.04, 0.08]
+   (4000, 'PUT PAST: the bot could not do it') [0.0, 0.04, 0.0]
+   (4000, 'soft fall, set back') [0.04, 0.0, 0.0]
+   (12500, 'PUT PAST: the bot could not do it') [0.0, 0.08, 0.0]
+   (13500, 'soft fall, set back') [0.29, 0.0, 0.38]
+   (14000, 'PUT PAST: the bot could not do it') [0.0, 0.0, 0.04]
+   (14000, 'fall (water)') [0.0, 0.0, 0.12]
+   (14000, 'soft fall, set back') [0.04, 0.0, 0.46]
+   (14500, 'soft fall, set back') [0.0, 0.0, 0.5]
+   (14500, 'soft fall, set back, PUT PAST: the bot c') [0.0, 0.0, 0.04]
+   (15000, 'PUT PAST: the bot could not do it') [0.0, 0.12, 0.12]
+64n-look2 {'expert': 24, 'adult': 24, 'child': 24} tries {'expert': 2.83, 'adult': 1.42, 'child': 2.88} warnings {'expert': 2.0, 'adult': 2.0, 'child': 2.0} put past {'expert': 4, 'adult': 8, 'child': 5}
+   (1000, 'soft fall, set back') [0.04, 0.0, 0.0]
+   (1500, 'fall (water)') [0.0, 0.0, 0.04]
+   (1500, 'soft fall, set back') [0.04, 0.08, 0.17]
+   (3000, 'fall (water)') [0.0, 0.0, 0.12]
+   (3000, 'soft fall, set back') [0.71, 0.62, 0.92]
+   (3000, 'soft fall, set back, PUT PAST: the bot c') [0.04, 0.0, 0.0]
+   (3500, 'soft fall, set back') [0.17, 0.08, 0.25]
+   (4000, 'fall (water)') [0.21, 0.0, 0.04]
+   (4000, 'soft fall, set back') [1.5, 0.29, 1.0]
+   (4000, 'soft fall, set back, PUT PAST: the bot c') [0.08, 0.12, 0.0]
+   (12500, 'PUT PAST: the bot could not do it') [0.0, 0.08, 0.04]
+   (14000, 'PUT PAST: the bot could not do it') [0.0, 0.0, 0.04]
+   (14000, 'soft fall, set back') [0.0, 0.0, 0.04]
+   (14500, 'PUT PAST: the bot could not do it') [0.0, 0.04, 0.08]
+   (14500, 'soft fall, set back') [0.0, 0.0, 0.08]
+   (15000, 'PUT PAST: the bot could not do it') [0.04, 0.08, 0.04]

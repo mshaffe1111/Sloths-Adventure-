@@ -1,4 +1,4 @@
-# ENG-BOTS2, 12-23: WORLD 6 IN ONE LOOK, Normal, tries one run costs a player who KNOWS the level (last change 2:32 PM ET)
+# ENG-BOTS2, 12-23: WORLD 6 IN ONE LOOK, Normal, tries one run costs a player who KNOWS the level (last change 2:41 PM ET)
 
 What it costs him to learn a new rule the first time comes on top; no tool here knows that. sure / ordinary / child. Tables: `whole-levels/`. READ AS ROUGH: every habit of the hand is a guess.
 
@@ -7,7 +7,7 @@ What it costs him to learn a new rule the first time comes on top; no tool here 
 | 6-1 | 34b059447 | 0.6 / 0.5 / 1.5 (child 2.2 by the high boughs) | nearly all | 1, 3: UNDER | the crux's otters, x 24,336 and 24,513: 0.4 / 0.1 / 0.4 tries |
 | 6-2 | 5857beed1 | 0.4 / 0.5 / 1.3 | all | child 2 to 3 | the last stretch, x 17,000 on: 0.1 / 0.1 / 0.4 tries |
 | 6-3 | 9257647ad | 0.5 / 0.7 / 2.4 | 0.5 / 0.65 / 2.0 | 1 to 1.5, 3.5 | beat 5's three leaps, each 0 / 6 / 35 |
-| 6-4 | 205014d4c | 0.1 / 0.5 / 4.9 | nearly all | 2, 5 | the two long puddles: 0 / 23 / 65 |
+| 6-4 | 1c47764d5 | 0 / 0.4 / 3.4 (0.3 / 0 / 1.4 more for one who never looks at a piranha's rings) | 0 / 0.4 / 3.1 | 1, 3.5 | the two leaps past a piranha, x 13,421 and 14,136: 0 / 5 / 39 and 0 / 6 / 35 |
 | 6-5 | 4c37d7bdb | 0.3 / 0.7 / 2.4 | 0 / 0.2 / 1.6 | 2 to 3, 5 to 6 | the crux's roots: 0 / 13 / 53 |
 | 6-6 | f1dd046c3 | 0.3 / 1.1 / 2.4 (2 to 5 more for one who dives at once under a moving light) | nearly all | 1.5, 3.5 | the circle that goes with him: 0.2 / 0.6 / 1.4 tries |
 | 6-7 | | not laid whole | | | |
@@ -21,7 +21,7 @@ THE TOOLS, all but the first CANDIDATES on this branch only:
 - `hand2/handRoad`: the butlers of World 5.
 
 FOUND ON THE WAY: 6-4 sent him back to the start of the sea from its crux, for a swimmer touched no flag (`6-4-put-back.txt`; the trial cure holds, `6-4-put-back-cured.txt`). 6-8's hold under beat 6 ends 35 px short of where he falls.
-TAKEN BACK: 6-4's crux was first read at 0.1 / 0.4 / 0.8: the swimming hand took walls he sees for surprises. It is 0.1 / 0 / 0.3, and 0.8 / 1.0 / 0.9 for one who stops about 2 s to look.
+TAKEN BACK: 6-4's crux was first read at 0.1 / 0.4 / 0.8: the swimming hand took walls he sees for surprises. It is 0.1 / 0 / 0.3, and the 0.8 / 1.0 / 0.9 for one who stops about 2 s to look is too high: in most of those the bot lay still against a wall.
 
 ---
 
