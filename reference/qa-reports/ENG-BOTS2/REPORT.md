@@ -1,4 +1,4 @@
-# ENG-BOTS2, 12-23: WORLD 6 IN ONE LOOK, Normal, tries one run costs a player who KNOWS the level (last change 4:35 PM ET)
+# ENG-BOTS2, 12-23: WORLD 6 IN ONE LOOK, Normal, tries one run costs a player who KNOWS the level (last change 4:44 PM ET)
 
 What it costs him to learn a new rule the first time comes on top; no tool here knows that. sure / ordinary / child. Tables: `whole-levels/`. READ AS ROUGH: every habit of the hand is a guess.
 
@@ -8,7 +8,7 @@ What it costs him to learn a new rule the first time comes on top; no tool here 
 | 6-2 | 5857beed1 | 0.4 / 0.5 / 1.3 | all | child 2 to 3 | the last stretch, x 17,000 on: 0.1 / 0.1 / 0.4 tries |
 | 6-3 | 9257647ad | 0.5 / 0.7 / 2.4 | 0.5 / 0.65 / 2.0 | 1 to 1.5, 3.5 | beat 5's three leaps, each 0 / 6 / 35 |
 | 6-4 | 244f45765 | 0 / 0.4 / 3.5 (0.3 / 0 / 1.4 more for one who never looks at a piranha's rings) | 0 / 0.4 / 3.1 | 1, 3.5 | the two leaps past a piranha, x 13,421 and 14,136: 0 / 5 / 39 and 0 / 6 / 35 |
-| 6-5 | 6d77c2028 (one more hash comes) | 0.1 / 0.45 / 1.6 | all | 1.2, 2 to 3 | the last roots, x 17,302 to 17,867: 0 / 13 / 53 |
+| 6-5 | 686cd5ccf | 0.2 / 1.0 / 5.7 | all | 1, 2 to 3 | two hides, x 13,085 and 16,997: 0 / 0.3 / 2.1 to 2.95 tries each |
 | 6-6 | c3f6eced6 | 0.3 / 1.1 / 2.1 (0.2 / 0.5 / 2.4 more for one who dives at once under a moving light) | nearly all | 1.5, 3.5 | the circle that goes with him: 0.2 / 0.6 / 1.4 tries |
 | 6-7 | | not laid whole | | | |
 | 6-8 | 81b141e2d | 0.5 / 2.3 / 3.7 | 0.1 / 0.3 / 0.9 | 0.5, 1.5 to 2, 4 | letting go of a blunt root, three times: 0 to 10 / 35 to 39 / 43 to 47, strolls |
