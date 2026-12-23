@@ -12,29 +12,38 @@ export const silkEnd = (x: number, y: number, up: number): { top: number; loose:
   const c = ceiling?.(x, y);
   return c && c.top > up ? c : { top: up, loose: false };
 };
-/** a thread's colour (`rgb`, at `a`), thinning out over its last 110 px where nothing holds it */
-export function silkInk(ctx: CanvasRenderingContext2D, rgb: string, a: number, end: { top: number; loose: boolean }): string | CanvasGradient {
-  if (!end.loose) return `rgba(${rgb}, ${a})`;
-  const g = ctx.createLinearGradient(0, end.top, 0, end.top + 110);
-  g.addColorStop(0, `rgba(${rgb}, 0)`);
-  g.addColorStop(1, `rgba(${rgb}, ${a})`);
-  return g;
+/** where a thread is still whole: a loose one thins out over the last of it (silkTips) */
+const TIP = 28, TIPS = [0.62, 0.36, 0.16] as const;
+export const silkWhole = (end: { top: number; loose: boolean }): number => (end.loose ? end.top + TIP * TIPS.length : end.top);
+/** a loose thread's end, thinning out in three short strokes in the colour and width the thread was just drawn in (no gradient: none is made in a frame) */
+export function silkTips(ctx: CanvasRenderingContext2D, xs: readonly number[], end: { top: number; loose: boolean }): void {
+  if (!end.loose) return;
+  const was = ctx.globalAlpha;
+  TIPS.forEach((a, k) => {
+    const y = silkWhole(end) - k * TIP;
+    ctx.globalAlpha = was * a;
+    ctx.beginPath();
+    for (const x of xs) { ctx.moveTo(x, y); ctx.lineTo(x, y - TIP); }
+    ctx.stroke();
+  });
+  ctx.globalAlpha = was;
 }
 export function drawHungSilk(ctx: CanvasRenderingContext2D, p: { x: number; y: number; width: number; height: number }, up: number) {
   const end = silkEnd(p.x + p.width / 2, p.y, up);
   ctx.save();
   ctx.lineCap = 'round';
-  for (const [col, lw] of [[silkInk(ctx, '58, 44, 84', 0.42, end), 3.6], [silkInk(ctx, '250, 246, 255', 0.8, end), 1.9]] as const) {
+  for (const [col, lw] of [['rgba(58, 44, 84, 0.42)', 3.6], ['rgba(250, 246, 255, 0.8)', 1.9]] as const) {
     ctx.strokeStyle = col;
     ctx.lineWidth = lw;
     ctx.beginPath();
     for (const x of [p.x + 13, p.x + p.width - 13]) {
-      ctx.moveTo(x, end.top);
+      ctx.moveTo(x, silkWhole(end));
       ctx.lineTo(x, p.y + 2);
       // (three turns round the bark)
       for (const d of [-4, 0, 4]) { ctx.moveTo(x + d - 1, p.y); ctx.lineTo(x + d + 1, p.y + p.height); }
     }
     ctx.stroke();
+    silkTips(ctx, [p.x + 13, p.x + p.width - 13], end);
   }
   ctx.restore();
 }

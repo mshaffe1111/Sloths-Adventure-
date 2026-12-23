@@ -7,7 +7,7 @@
  */
 import { drawW5, type W5Piece } from './w5Art.ts';
 import { drawLeafPiece } from './leafSprites.ts';
-import { silkEnd, silkInk } from './hungSilk.ts';
+import { silkEnd, silkTips, silkWhole } from './hungSilk.ts';
 import { drawHangingSpider } from './w5Creatures.ts';
 import { drawFx } from './bossFx.ts';
 import { MOOD_LOOK } from './w5LightLook.ts';
@@ -357,14 +357,15 @@ export function drawPadsBack(ctx: CanvasRenderingContext2D, web: W5Pads, t: numb
         ctx.quadraticCurveTo(p.x + d * part * 0.8 + sway, p.y - KNOT * 0.6, p.x, p.y - KNOT);
       }
       // (and the one they make goes on up out of sight, as the web does: nothing here hangs from the air)
-      ctx.lineTo(p.x, end.loose ? end.top : p.y - 1400);
+      ctx.lineTo(p.x, end.loose ? silkWhole(end) : p.y - 1400);
     }
-    ctx.strokeStyle = silkInk(ctx, '58, 44, 84', 0.5, end);
+    ctx.strokeStyle = 'rgba(58, 44, 84, 0.5)';
     ctx.lineWidth = 3.4;
     ctx.stroke();
-    ctx.strokeStyle = silkInk(ctx, '250, 246, 255', 0.9, end);
+    ctx.strokeStyle = 'rgba(250, 246, 255, 0.9)';
     ctx.lineWidth = 1.6;
     ctx.stroke();
+    silkTips(ctx, g.pads.filter((p) => vis(p.x)).map((p) => p.x), end);
     ctx.restore();
     // (THE THREAD LIGHTS UP: as a bud swells, brightness runs down the web to it and meets it as it opens: which leaf is next, with no sound)
     g.pads.forEach((p, k) => {
