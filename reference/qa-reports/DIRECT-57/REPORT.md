@@ -1,5 +1,31 @@
 # DIRECT-57: 5-7 "Just for a Minute"
 
+**State, 12-23, 12:27 PM ET: the version in release B is `6c4083996c392ea55dd25b2ecb15a7535d5feda5`, accepted by the lead at 12:27 PM.** This section is the newest; the older ones are under it and describe earlier versions.
+
+## What changed this morning
+- **The camp stops him.** He sits down in the empty chair as he comes to it (`NoteChair.stop`), the note is his, the pink bell goes out. He asks on the way in, she answers just past the chair.
+- **Harder, by leaps he can see:** storey 6 two high leaps, storey 10 three rising ones, each with a bough close under. Storey 5 one real drop (a heart on Normal, only back to the flag on Easy). A trolley twice on the only way.
+- **No storey can be skipped,** flown from every floor in the engine, both settings. **Only sky in a real drop.** Both are tests in `directLevel57.test.ts`.
+- **One sky:** no veil under a web hung above the garden's bank (`w5PadsLook.ts`).
+
+## Counts on this version
+- Bots, seeds 1 to 40: all home; average tries lost Normal kid 0.1, child 0.2, adult 0; Easy 0.1, 0.1, 0 (`logs/g40-normal.txt`, `logs/g40-easy.txt`).
+- Hand version 1.1, whole level, by ENG-BOTS2 on the earlier `4388f3e9b`: sure 0, ordinary 1.5, child 3.8. Not run again on this version.
+- Draw limits pass. The wood's pictures: 68.5 MB Normal, 78.1 MB Easy, if all were held at once (limit 80).
+
+## Left, worst first
+1. The leaves hold a careful player two whole turns, about 11 s at the third place (the lead, for after B).
+2. Easy: 6.4 s of walk and vine with nothing asked, from the vine past the real drop along storey 6 (bar 6 s). Normal: 7.2 s from storey 9 to 10.
+3. REL-51 found one stop of 167 ms upright near x 2,399, y 890. The last commit changed wood near there; not timed since.
+4. When a dead plank goes, its twig stays standing (DIRECT-58). The twigs are baked with the limbs: a change to the drawing, next release.
+5. The grown-up bot stands over 15 s at a trolley in 7 of 40 plays (Easy 8): its own habit on even seeds.
+
+## Learned (for the next tower)
+- Bots do not show a badly placed step. The hand does: a small step's middle belongs over the bough he leaves.
+- He rises about 200 px at most: keep 210 or more between storeys wherever one can be reached from the other.
+- Wood painted across a gap is read as a floor.
+- A line tied to a moment is dropped when that place leaves the screen; lay the answer on the road instead.
+
 **State, 12-23, 7:54 AM ET: the version to take is `dfc130951a70c51ab435f8d54a7076a4e268d67d`, on J8.** The newest section is this one; the night's is under it.
 
 ## What is left, worst first
