@@ -177,5 +177,5 @@ read from the bill. World 5's painting day, if it is still to come, takes up to 
 
 ## Found on the way, not mine
 - `w6dawn-mid.webp` (live in 6-1 and 6-3) has a straight cut wall and a loose ragged piece. My sets do not use it.
-- `w6moon-mid.webp` (live in 6-4, 6-6, 6-8) has a crown cut straight where the strip repeats. Mended in my copies only.
+- `w6moon-mid.webp` and `w6-mid.webp`: a crown cut straight at the join, and tall crowns fading away flat. Mended in my sets (`relight.py` mend, crowns).
 - Upright, the game darkens the middle of the screen by up to 30% in every world (`scenery.ts` VIG).

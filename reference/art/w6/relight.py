@@ -9,6 +9,11 @@ import numpy as np
 from PIL import Image, ImageFilter
 
 BD = 'src/assets/backdrops/'
+if not os.path.exists(BD + 'w6moon-far.webp'):  # (the old dawn, moon and dusk sets left src when these replaced them: read from git)
+    import subprocess, tempfile
+    T = tempfile.mkdtemp() + '/'
+    for f in [f'w6{s}-{p}' for s in ('', 'dawn', 'dusk', 'moon') for p in ('far', 'sky', 'mid', 'near')]: open(T + f + '.webp', 'wb').write(subprocess.run(['git', 'show', '2776760d6:src/assets/backdrops/' + f + '.webp'], capture_output=True, check=True).stdout)
+    BD = T
 SKY_OVER = 65  # rows of the sky strip that lie over the far strip's top (scenery.ts SKY_OVERLAP 0.05 of 1302)
 H = 1302
 
@@ -115,6 +120,21 @@ def mend(a):
     edge = 652 - 1.55 * x + 9 * np.sin(x / 5.5) + 4 * np.sin(x / 2.3); z = (x < 52) & (y > 572) & (y < 655); al = a[..., 3].copy()
     a[..., 3] = np.where(z, al * np.clip((y - edge) / 1.6, 0, 1), al); line = z & (y - edge > 0) & (y - edge < 4.5) & (al > .5); a[line, :3] = hx('#070b14'); return a
 
+def crowns(a, rows=(300, 386), least=60):
+    """w6-mid's tall crowns fade away flat over their top rows: each gets a rounded top of leafy lumps with a line on it, from its own paint"""
+    a = a.copy(); h, w = a.shape[:2]; al = a[..., 3]; r0, r1 = rows; band = al[r0:r1]; faded = ((band > .03) & (band < .9)).sum(0) > 12; faded = blur(np.repeat(faded[None].astype(float), 9, 0), 6)[4] > .3
+    xs = np.flatnonzero(np.diff(np.concatenate([[0], faded.astype(int), [0]]))); yy, xx = np.mgrid[0:h, 0:w]; rnd = np.random.RandomState(6)
+    for x0, x1 in zip(xs[::2], xs[1::2]):
+        if x1 - x0 < least: continue
+        first = r0 + int(np.argmax((al[r0:r1, x0:x1] > .05).mean(1) > .25)); c, hw = (x0 + x1) / 2, (x1 - x0) / 2; new = np.zeros((h, w), bool); X = x0 - 4
+        side = [int(np.argmax(al[r0:, min(w - 1, max(0, q))] > .5)) + r0 for q in (x0 - 9, x1 + 9)]  # (it meets what stands beside it at that one's own height)
+        while X < x1 + 4:  # lumps along a dome, big in the middle, smaller to the sides
+            u = max(-1, min(1, (X - c) / hw)); r = rnd.uniform(26, 40) * (1 - .35 * u * u); y = first + 12 + r + max(0, min(side[int(u > 0)], r1 + 10) - first - 14) * abs(u) ** 2.4; new |= np.hypot(xx - X, (yy - y) * 1.12) < r; new |= (abs(xx - X) < r * .8) & (yy > y); X += r * rnd.uniform(1.0, 1.35)
+        z = np.zeros((h, w), bool); z[:r1, max(0, x0 - 8):x1 + 8] = True; have = al > .012; body = z & new & have
+        soft = blur((new & have).astype(float), 1.1); line = z & body & (blur((~new).astype(float), 2.2) > .22)
+        al[z] = np.where(new & have, 1, 0)[z] * np.clip(soft[z] * 1.6, 0, 1); a[line, :3] = a[line, :3] * .18 + np.array([.05, .045, .04])
+    return a
+
 def wrecks(a, spots):
     """our own painted canoe (props-made/w6c) as a wreck stuck in the flats, behind what the strip already has: (x of its middle, y of its foot, width, tilt, mirrored)"""
     f = __import__('json').load(open('src/assets/w6to10/props-made/w6c.json')); f = (f.get('frames') or f)['canoe']
@@ -128,7 +148,8 @@ def wrecks(a, spots):
 def strip_look(src, flip, stops, keep, haze=None, hang=None, wreck=None):
     a = load(BD + src.split('@')[0] + '.webp')
     if '@' in src: a = np.asarray(Image.fromarray((a * 255).astype('uint8')).resize((2113, H), Image.LANCZOS), float) / 255  # (a near strip's low roots, as a middle one: open country)
-    if src.startswith('w6moon-mid'): a = mend(a)
+    if src.startswith('w6moon-mid'): a = crowns(mend(a), (440, 534), 300); a[:462, :420, 3] = 0  # (its one tall crown; a stray fleck over the first tree)
+    if src == 'w6-mid': a = crowns(a)
     a = a[:, ::-1] if flip else a
     if wreck: a = wrecks(a, wreck)
     Y = lum(a); lo, hi = np.percentile(Y[a[..., 3] > .9][::97], [2, 98]); v = np.clip((Y - lo) / (hi - lo), 0, 1)
@@ -143,7 +164,9 @@ if __name__ == '__main__':
     out = sys.argv[1]; os.makedirs(out, exist_ok=True)
     for n in sys.argv[2:] or LOOKS:
         L = LOOKS[n]; src = L['far']; t = src() if callable(src) else tall(src, L.get('flip', False))
-        f, s = split(far_look(t, L)); save(f, f'{out}/w6{n}-far.webp'); save(s, f'{out}/w6{n}-sky.webp')
+        t = far_look(t, L)
+        if t.shape[1] > 2800: t = np.asarray(Image.fromarray((t * 255 + .5).astype('uint8')).resize((2800, t.shape[0]), Image.LANCZOS), float) / 255  # (stageBackdrops' limit, ENG-W6A)
+        f, s = split(t); save(f, f'{out}/w6{n}-far.webp'); save(s, f'{out}/w6{n}-sky.webp')
         for part in ('mid', 'near'):
             p = L[part]; save(strip_look(*p), f'{out}/w6{n}-{part}.webp')
         print(n, 'done')
