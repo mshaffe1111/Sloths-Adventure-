@@ -138,11 +138,25 @@
   function plant(s, how) {
     const g = e(), was = g.render.bind(g);
     if (how === 'none') {
-      g.render = () => { const keep = [g.platforms, g.drawPlats, g.paintedPlats], not = (q) => q.id !== s.id; [g.platforms, g.drawPlats, g.paintedPlats] = keep.map((l) => l.filter(not)); try { was(); } finally { [g.platforms, g.drawPlats, g.paintedPlats] = keep; } };
+      g.render = () => without(s, was);
       return;
     }
     const lay = new Function('ctx', 'x', 'y', 'w', 'h', "ctx.fillStyle = 'rgb(74, 50, 60)'; ctx.fillRect(x, y, w, h);" + (how === 'mist' ? '\n//# sourceURL=/src/game/w5GapMist.ts' : ''));
     g.render = () => { was(); const v = g.camera, k = g.canvas.width / v.viewportWidth, c = g.ctx; c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; lay(c, (s.x0 - 60 - v.x) * k, (s.y - 90 - v.y) * k, (s.x1 - s.x0 + 120) * k, 200 * k); c.restore(); };
+  }
+
+  /**
+   * The picture with the FLOOR ON THIS LINE gone, not the one block: every solid whose top is at the same height over the stretch (4-9's pillars end level with
+   * the ledge they carry: a pillar alone taken away changed nothing, and 17 plain floors were RED), and her ledge on the tower, which is painted from the
+   * tower's own data (spire.ts herLedge) and not from the platforms
+   */
+  function without(s, draw) {
+    const g = e(), keep = [g.platforms, g.drawPlats, g.paintedPlats, g.spire], over = (a, b, y) => Math.abs(y - s.y) <= 1 && Math.min(b, s.x1) - Math.max(a, s.x0) > 4;
+    const ids = new Set(g.platforms.filter((q) => q.id === s.id || (!gone(q) && over(q.x, q.x + q.width, q.y))).map((q) => q.id)), not = (q) => !ids.has(q.id);
+    g.platforms = keep[0].filter(not); g.drawPlats = keep[1].filter(not); g.paintedPlats = keep[2].filter(not);
+    const her = g.spire?.herLedge;
+    if (her && over(her.x0, her.x1, her.y)) g.spire = { ...g.spire, herLedge: undefined };
+    try { return draw(); } finally { [g.platforms, g.drawPlats, g.paintedPlats, g.spire] = keep; }
   }
 
   const settle = (n) => { for (let k = 0; k < n; k++) e().render(); };
@@ -150,6 +164,9 @@
   function look(s) {
     const g = e(), p = g.player, at = g.gameTime;
     const moved = frame(s);
+    // (one moment for every reading: what sways and drifts behind a floor goes by the game's clock, and where that stood when a run came here moved a
+    //  reading by up to 0.05 from run to run)
+    g.gameTime = 100;
     // (he is lifted out of the picture: his own body is not the floor)
     const y = p.y;
     p.y = s.y - 4000;
@@ -177,17 +194,14 @@
     }
     const res = { ...s, moved, seen: near / cols, loose: loose / cols, under: [...under].sort((q, w) => w[1][0] - q[1][0]).slice(0, 3).map(([k, v]) => `${k} ${Math.round((100 * v[0]) / cols)}%`) };
     if (s.listed && !s.shut) {
-      const A = read(b).slice(), keep = [g.platforms, g.drawPlats, g.paintedPlats], not = (q) => q.id !== s.id;
+      const A = read(b).slice();
       g.render(); // the control: the same frame again
       const A2 = read(b).slice();
       // (the block taken away, World 5 fills the hole it leaves with a drop's dark mist: nothing he ever sees, and as dark as a floor's own lip. 5-2's ladder
       //  floor, 12-22: its edge as it was, the number down from 0.10 to 0.02 because the mist's colour had changed. So where no mist lies on
       //  this floor in play, the two pictures are compared without any)
       const C = clear(() => { settle(5); return read(b).slice(); });
-      g.platforms = keep[0].filter(not); g.drawPlats = keep[1].filter(not); g.paintedPlats = keep[2].filter(not);
-      settle(5);
-      const B = read(b).slice(), D = clear(() => { settle(5); return read(b).slice(); });
-      [g.platforms, g.drawPlats, g.paintedPlats] = keep;
+      const [B, D] = without(s, () => { settle(5); return [read(b).slice(), clear(() => { settle(5); return read(b).slice(); })]; });
       settle(5);
       let c = 0;
       for (let x = 0; x < b.w; x++) {
