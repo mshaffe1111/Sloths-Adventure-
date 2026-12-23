@@ -7,11 +7,13 @@
 import type { Platform } from './types.ts';
 
 export interface HullPart { x0: number; x1: number; y0: number; y1: number }
-export interface Hull { parts: HullPart[]; x0: number; x1: number; y0: number; y1: number }
-export const HULL = { /** a plank is this high (px) */ plank: 27, /** a piece is this deep at the least */ least: 90, /** the ship's ribs stand up over it by at most this (px) */ ribs: 150 } as const;
+export interface Hull { parts: HullPart[]; x0: number; x1: number; y0: number; y1: number; /** the sea's own mark on it: weed and shells along that height, the wood under it wet */ mark?: number; /** it stands on the ground; else it hangs, and its foot is broken off */ stands?: true }
+export const HULL = { /** a plank is this high (px) */ plank: 27, /** a piece is this deep at the least */ least: 90, /** the ship's ribs stand up over it by at most this (px) */ ribs: 150, /** a piece this much taller than it is wide (and this tall, px) is a ship's bow or stern on end: two great bent timbers with her planks between them */ tall: 1.7, high: 260, /** a loose end may hang out of the wood he stands on by this much and no more (px) */ out: 14 } as const;
+/** a piece on end */
+export const onEnd = (p: HullPart): boolean => p.y1 - p.y0 >= HULL.high && p.y1 - p.y0 >= HULL.tall * (p.x1 - p.x0) && p.x1 - p.x0 >= 140;
 
 /** the pieces that touch, each lot one ship */
-export function hullsOf(own: readonly Pick<Platform, 'x' | 'y' | 'width' | 'height'>[]): Hull[] {
+export function hullsOf(own: readonly Pick<Platform, 'x' | 'y' | 'width' | 'height'>[], ground: readonly Platform[] = [], seas: ReadonlyArray<{ x0: number; x1: number; y: number }> = []): Hull[] {
   const parts = own.map((p): HullPart => ({ x0: p.x, x1: p.x + p.width, y0: p.y, y1: p.y + p.height })), lots: HullPart[][] = [];
   const meet = (a: HullPart, b: HullPart) => a.x0 <= b.x1 + 2 && a.x1 >= b.x0 - 2 && a.y0 <= b.y1 + 2 && a.y1 >= b.y0 - 2;
   for (const p of parts) {
@@ -19,7 +21,12 @@ export function hullsOf(own: readonly Pick<Platform, 'x' | 'y' | 'width' | 'heig
     for (const l of mine) lots.splice(lots.indexOf(l), 1);
     lots.push([p, ...mine.flat()]);
   }
-  return lots.map((l) => ({ parts: l, x0: Math.min(...l.map((q) => q.x0)), x1: Math.max(...l.map((q) => q.x1)), y0: Math.min(...l.map((q) => q.y0)), y1: Math.max(...l.map((q) => q.y1)) }));
+  return lots.map((l): Hull => {
+    const h = { parts: l, x0: Math.min(...l.map((q) => q.x0)), x1: Math.max(...l.map((q) => q.x1)), y0: Math.min(...l.map((q) => q.y0)), y1: Math.max(...l.map((q) => q.y1)) };
+    const sea = seas.find((s) => s.x0 < h.x1 && s.x1 > h.x0 && s.y > h.y0 + 12 && s.y < h.y1 - 12);
+    const stands = ground.some((q) => !q.hull && !q.mud && q.type === 'solid' && l.some((p) => p.y1 === h.y1 && q.x < p.x1 - 4 && q.x + q.width > p.x0 + 4) && q.y <= h.y1 + 3 && q.y + q.height > h.y1 + 3);
+    return { ...h, ...(sea ? { mark: sea.y } : {}), ...(stands ? { stands: true } : {}) };
+  });
 }
 /** what of [a, b] at height y is wood */
 export function woodAt(h: Hull, y: number): Array<[number, number]> {

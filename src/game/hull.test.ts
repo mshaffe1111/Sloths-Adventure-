@@ -8,7 +8,7 @@ import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { layBoards } from './boards.ts';
-import { hullsOf, topsOf, woodAt } from './hull.ts';
+import { hullsOf, onEnd, topsOf, woodAt } from './hull.ts';
 import { bedsOf } from './pieces/openWaterPiece.ts';
 import { BoardsPiece } from './pieces/boardsPiece.ts';
 import { HullPiece } from './pieces/hullPiece.ts';
@@ -59,6 +59,18 @@ test('hull: what touches is one ship; its tops; its wood at a height', () => {
   assert.deepEqual(topsOf(ship), [{ x0: 2150, x1: 2200, y: 860 }, { x0: 2200, x1: 2470, y: 980 }, { x0: 2470, x1: 2570, y: 790 }]);
   assert.deepEqual(woodAt(ship, 1000), [[2150, 2570]]);
   assert.deepEqual(woodAt(ship, 900), [[2150, 2200], [2470, 2570]]);
+});
+
+test('hull: it knows the sea that comes over it, and whether it stands on the ground or hangs; a tall piece is one on end', () => {
+  const ground = p(2800, 1310, 600, 400), keel = p(2920, 680, 240, 630, { hull: true }), rib = p(9811, 450, 250, 770, { hull: true }), seas = [{ x0: 360, x1: 15426, y: 820 }];
+  const [a, b] = hullsOf([keel, rib], [ground, keel, rib], seas);
+  assert.deepEqual([a.mark, a.stands, b.mark, b.stands], [820, true, 820, undefined]);
+  assert.equal(hullsOf([keel], [keel], [])[0].mark, undefined);
+  assert.equal(hullsOf([p(2150, 980, 320, 140)], [], seas)[0].mark, undefined, 'all of it under the sea: no mark on it');
+  assert.ok(onEnd(a.parts[0]) && onEnd(b.parts[0]) && !onEnd({ x0: 0, x1: 320, y0: 0, y1: 140 }) && !onEnd({ x0: 0, x1: 100, y0: 0, y1: 330 }));
+  const piece = new HullPiece([a, b]), ctx = document.createElement('canvas').getContext('2d')!;
+  piece.settle();
+  for (const l of piece.layers) assert.doesNotThrow(() => piece.draw(ctx, l, { view: { x: 2500, y: 300, w: 8000, h: 1300, zoom: 1 } } as never));
 });
 
 test('no sand and no weed on a wreck\'s deck under water, and the sea floor beside it has its own', () => {
