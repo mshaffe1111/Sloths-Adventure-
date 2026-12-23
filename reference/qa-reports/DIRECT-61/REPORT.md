@@ -58,3 +58,12 @@ The whole suite, the lock, castBots seeds 1 to 40, drawcheck, frame time against
 - Test a danger with a bot that ignores it. If it does as well as one that looks, the danger is decoration.
 - After a wide gap, a wide stump. No petal in a crux. No high ledge before one.
 - Read WHERE a try is lost before calling it difficulty: three of mine were traps.
+
+## After the lead's play of 67d706c93 (12:10 PM)
+- **The crux, one step harder by what he sees.** An otter past stump 2, then the pair past stumps 3 and 4: both in view upright from the MIDDLE of stump 3, turn about, both down for one short moment a round. Stills `pair-upright.webp`, `pair-sideways.webp`.
+  - 37 kids: mean 1.1 tries on the level (0 to 4). 37 grown-ups: mean 0.2 (0 to 1). **0 lifted.** Under the aim of 2 to 3 and 1.
+  - Why not more: the tool lifts a bot after three falls from one place, so one place that costs 2 to 3 lifts somebody. Every harder shape tried (about 60) did.
+  - Bots that ignore the rings lose about 3 on the level, kid and grown-up (measured on the numbers just before the last two stumps were widened).
+- **The otter who sat** (ENG-W6BASKET) sits on 6b's third stump with his line. Stills `sat-upright.webp`, `sat-sideways.webp`.
+- **The blue fish is out**: an otter in each place it had.
+- Learned: the stump after ANY leap he cannot look out from first must catch two jumps (gap and stump 260 or more); a tall stump (70) catches a kid's double jump that sails over a low one; look at a fall's last ten frames before blaming the danger beside it.

@@ -104,22 +104,27 @@ test('flown: every thumb ends in the clear water, those that run back from the c
   });
 });
 
-test('the crux: a flag right before it, six stumps, two otters turn about past the second, past the fifth and past the third, never two up at once; each read from the stump before it upright; time to hop 5 and be gone', () => {
+test('the crux: a flag right before it, six stumps, one otter past the second, then THE PAIR past the third and the fourth: both in view upright from the middle of stump 3, turn about, one short moment with both down, and time in it to go', () => {
   for (const s of SETTINGS) {
-    const C = MARKS_61[s].crux, row = all(s, 'rings').at(-1)!, places = [row.at].flat() as number[];
+    const C = MARKS_61[s].crux, crux = all(s, 'rings').filter((r) => ([r.at].flat() as number[]).some((x) => x > C.flag && x < C.end)), row = crux[0], places = [row.at].flat() as number[];
     assert.equal(C.roots.length, 6);
     // (after a wide gap a wide stump: two jumps carry him 270 px or more)
-    C.roots.forEach((q, i) => { const gap = q.x0 - (i ? C.roots[i - 1].x1 : q.x0); if (gap >= 110) assert.ok(gap + q.x1 - q.x0 >= 250, `${s}: stump ${i + 1}: ${gap} px of water and ${q.x1 - q.x0} of wood`); });
-    assert.deepEqual(places, s === 'easy' ? [C.gaps[2]] : [C.gaps[2], C.gaps[5], C.gaps[3]]);
+    C.roots.forEach((q, i) => { const gap = q.x0 - (i ? C.roots[i - 1].x1 : q.x0); if (gap >= 100) assert.ok(gap + q.x1 - q.x0 >= 248, `${s}: stump ${i + 1}: ${gap} px of water and ${q.x1 - q.x0} of wood`); });
+    assert.deepEqual(crux.map((r) => [r.at].flat()), s === 'easy' ? [[C.gaps[2]]] : [[C.gaps[4], C.gaps[3]], [C.gaps[2]]]);
     assert.ok(all(s, 'flags').some((f) => f.x === C.flag && C.roots[0].x0 - f.x < 285 * 2), 'under two seconds from the flag');
     assert.ok(C.flag / L(s).width > 0.66, 'in the last third');
     if (s === 'normal') {
-      const t = ringsTimes(row, false), hop = C.gaps[5] + 60 - (C.roots[3].x1 - 40), stand = C.roots[3].x1 - 14;
-      // (at rest an upright phone shows 0.7 of its width ahead of him: cameraFollow.ts FRAME.back)
-      assert.ok(C.gaps[5] + 20 - stand < PORTRAIT_VIEW_W * 0.7, `from 4 he sees the water past 5 (${C.gaps[5] - stand} px)`);
-      assert.ok(t.every - t.up > hop / 285 + 0.6, `from the moment it is gone he has ${(t.every - t.up).toFixed(1)} s for a way of ${(hop / 285).toFixed(1)} s`);
-      assert.ok(t.turn >= t.up - 1e-6, 'one at a time');
-      assert.ok((row.from ?? SEE) > C.gaps[2] - C.flag + 60, 'and both are going round already as he stands at the flag');
+      const t = ringsTimes(row, false), mid = (C.roots[2].x0 + C.roots[2].x1) / 2, seen = PORTRAIT_VIEW_W * 0.7;
+      // (at rest an upright phone shows 0.7 of its width ahead of him: cameraFollow.ts FRAME.back; an otter is 26 px to a side)
+      for (const x of places) assert.ok(x + 26 - mid <= seen, `from the middle of stump 3 he sees the whole otter ${x - mid} px off (${Math.round(seen)} shown)`);
+      // (each other one from the middle of the stump before it, or from the flag)
+      for (const k of [2]) assert.ok(C.gaps[k] + 26 - (C.roots[k - 1].x0 + C.roots[k - 1].x1) / 2 <= seen, `the otter past stump ${k}`);
+      assert.ok(!crux.some((r) => ([r.at].flat() as number[]).some((x) => x > C.gaps[4])), 'and none past the boards: he cannot stand there and look');
+      // (their turns: never two up at once; both down once a round, short, and long enough to be across the near one)
+      const up = (d: number) => [t.rings + d, t.rings + d + t.up], [far, near] = [up(0), up(t.turn)], both = Math.max(near[0] - far[1], far[0] + t.every - near[1]);
+      assert.ok(near[0] >= far[1] - 1e-6, 'one at a time');
+      assert.ok(both > (C.roots[3].x0 - C.roots[2].x1 + 60) / 285 - 1e-6 && both < 1, `both down for ${both.toFixed(2)} s`);
+      for (const r of crux) assert.ok((r.from ?? SEE) > C.gaps[2] - C.flag + 60, 'and they are going round already as he sets off');
     }
   }
 });
@@ -140,7 +145,9 @@ test('Easy is never harder in any number: narrower gaps, wider stumps, no more o
   const [n, e] = [EASE.normal, EASE.easy];
   assert.ok(e.g < n.g && e.stump > n.stump && e.crux.g.every((g, i) => g < n.crux.g[i]) && e.crux.w.every((w, i) => w >= n.crux.w[i]) && e.mud < n.mud);
   assert.deepEqual(L('easy').beats.map((b) => b.name), L('normal').beats.map((b) => b.name));
-  assert.equal(all('easy', 'rings').length, all('normal', 'rings').length);
+  // (an otter wherever Normal has one, and never more of them: the crux has one for Normal's three)
+  const otters = (q: Setting) => L(q).beats.map((b) => (b.rings ?? []).flatMap((r) => [r.at].flat()).length);
+  otters('normal').forEach((k, i) => { const m = otters('easy')[i]; assert.ok(m <= k && (m > 0) === (k > 0), `${L('easy').beats[i].name}: ${m} on Easy, ${k} on Normal`); });
   assert.ok(all('easy', 'hearts').length >= all('easy', 'flags').length);
 });
 

@@ -90,8 +90,8 @@ const uneven = (x: number, ws: readonly number[], gs: readonly number[], us: rea
 };
 /** the numbers the two settings differ in */
 export const EASE = {
-  normal: { g: 146, stump: 106, crux: { w: [90, 90, 150, 130, 140, 150], g: [90, 96, 142, 120, 84, 94, 100], every: 3.1, rings: 1, order: [2, 5, 3], up: [22, 30, 60, 22, 24, 60] }, mud: 168 },
-  easy: { g: 72, stump: 140, crux: { w: [132, 132, 150, 140, 150, 160], g: [66, 72, 72, 72, 72, 66, 60], every: 3.4, rings: 1, order: [2], up: [22, 22, 40, 22, 24, 40] }, mud: 120 },
+  normal: { g: 146, stump: 106, crux: { w: [100, 140, 118, 96, 150, 190], g: [96, 108, 142, 84, 78, 108, 100], every: 2.95, turn: 1.2, rings: 1, order: [4, 3], alone: [2], up: [22, 40, 22, 70, 24, 30] }, mud: 168 },
+  easy: { g: 72, stump: 140, crux: { w: [132, 140, 150, 140, 150, 190], g: [66, 72, 72, 72, 72, 66, 60], every: 3.4, turn: 3.4, rings: 1, order: [2], alone: [], up: [22, 22, 40, 22, 24, 40] }, mud: 120 },
 } as const;
 /** the boards of the fall: how long and how high they are (485: an upright phone shows about 430 under his feet, so nothing of the clear water); the ledge he drops onto them from,
  *  227 over them: whoever hears them creak and turns back cannot hop up again (a kid did, and stood over the hole: the bots, 12-23); the gate behind them, its top and its foot over the water */
@@ -146,7 +146,7 @@ function lay61(s: Setting): { layout: DirectLayout; marks: Marks61 } {
   const mid4 = gaps4.map(([p, q]) => Math.round((p + q) / 2)), P0 = x4 + 340, W0 = P0, W1 = W0 + WALK.long;
   beat('4 the stairs', e3, P0, {
     floors: [ground(e3, b4, 40), ...steps4, ground(x4, P0, WALK.ledge)], climbs: [{ x: x4 - 24, top: up(WALK.ledge), bottom: up(301) }], flags: [at(e3 + 110, 40), at(x4 + 170, WALK.ledge)], water: gaps4.map(([p, q]) => gray(p, q)),
-    rings: [{ at: mid4[0], up: 'otter' }, { at: mid4[1], up: 'fish', high: 270 }, { at: mid4[2], up: 'otter', high: 290 }],
+    rings: [{ at: mid4[0], up: 'otter' }, { at: mid4[1], up: 'otter', high: 270 }, { at: mid4[2], up: 'otter', high: 290 }],
     petals: [...gaps4.map(([p, q], i) => petal((p + q) / 2, H4[i], 74)), petal(x4 - 24, 430, 0), petal(x4 - 24, 560, 0), petal(x4 + 70, WALK.ledge)],
   });
   // 5 THE FLOOR BREAKS. The gate hangs to the water: he sees the way in and walks for it, and there is no way over (the gate stands 268 over the ledge, 495 over the boards).
@@ -189,7 +189,7 @@ function lay61(s: Setting): { layout: DirectLayout; marks: Marks61 } {
   // lands ON the stump; he hurts nobody and flops back in)
   const b6 = wall6 + 260, s6 = b6 + 230, q6 = row(s6, 5, E.stump, g + 4, 24), c6 = q6.end + 280;
   beat('6b the otter who sat', b6, q6.end, {
-    floors: [ground(b6, s6, 60)], water: [gray(s6, q6.end, q6.roots)], rings: [{ at: [q6.gaps[1], q6.gaps[3]], turn: 0.6, up: 'otter' }, { at: q6.gaps[5], up: 'fish' }],
+    floors: [ground(b6, s6, 60)], water: [gray(s6, q6.end, q6.roots)], rings: [{ at: [q6.gaps[1], q6.gaps[3]], turn: 0.6, up: 'otter' }, { at: q6.gaps[5], up: 'otter' }],
     sits: [{ from: q6.gaps[2], stump: (q6.roots[2].x0 + q6.roots[2].x1) / 2 }], says: [dot(s6 - 60, LINES_61.sat, { on: SITTER_SEEN, passX: c6 })],
     petals: [petal(q6.gaps[0], 24, 104), petal(q6.gaps[4], 24, 104), petal((q6.roots[4].x0 + q6.roots[4].x1) / 2, 24)],
   });
@@ -198,7 +198,7 @@ function lay61(s: Setting): { layout: DirectLayout; marks: Marks61 } {
   beat('6c two roads', q6.end, f6 + 900, {
     floors: [ground(q6.end, c6, 60), ...up6, ground(f6, f6 + 260, 50), ground(f6 + 260 + g6, f6 + 560, 125), ground(f6 + 560 + g6, f6 + 900, 200), bough(f6 + 300, f6 + 420, 262), bough(f6 + 520, f6 + 660, 300)],
     water: [gray(c6, f6, l6.roots), gray(f6 + 260, f6 + 260 + g6), gray(f6 + 560, f6 + 560 + g6)],
-    rings: [{ at: [l6.gaps[1], l6.gaps[3], l6.gaps[5]], turn: 1.1, up: 'otter' }, { at: f6 + 560 + g6 / 2, up: 'fish' }], flags: [at(q6.end + 140, 60), at(f6 + 730, 200)],
+    rings: [{ at: [l6.gaps[1], l6.gaps[3], l6.gaps[5]], turn: 1.1, up: 'otter' }, { at: f6 + 560 + g6 / 2, up: 'otter' }], flags: [at(q6.end + 140, 60), at(f6 + 730, 200)],
     petals: [petal(c6 + 85, 145), petal(c6 + 940, 205), petal(f6 + 440, 125), petal(f6 + 360, 262), petal(f6 + 590, 300)],
   });
   // 7 BOARDS AGAIN, over water he can see to the bottom of: stand still and drop in, or run on along the bough and dive off its end. Then the mud
@@ -215,12 +215,14 @@ function lay61(s: Setting): { layout: DirectLayout; marks: Marks61 } {
   const up8 = [bough(e7 + 270, e7 + 390, 150), bough(e7 + 520, e7 + 640, 205), bough(e7 + 770, e7 + 900, 230), bough(e7 + 1040, k8 + 10, 140)]; // (low, and its end 320 px before the crossing: from a high one he glided over the flag)
   beat('8a the way in', e7, k8, {
     floors: [ground(e7, e7 + 240, 60), ...up8],
-    water: [gray(e7 + 240, k8, i8.roots)], rings: [{ at: [i8.gaps[1], i8.gaps[3], i8.gaps[4]], turn: 1, up: 'fish' }], petals: [petal(e7 + 110, 60), petal(e7 + 330, 150), petal(e7 + 888, 230), petal(k8 - 60, 140)],
+    water: [gray(e7 + 240, k8, i8.roots)], rings: [{ at: [i8.gaps[1], i8.gaps[3], i8.gaps[4]], turn: 1, up: 'otter' }], petals: [petal(e7 + 110, 60), petal(e7 + 330, 150), petal(e7 + 888, 230), petal(k8 - 60, 140)],
   });
   beat('8b the crux', k8, x8.end, {
     floors: [ground(k8, C, 60), ...(easy ? [] : [boards(five.x0, five.x1, 24)])], flags: [at(C - 44, 60)], hearts: easy ? [] : [at(k8 + 150, 60)],
     water: [gray(C, x8.end, easy ? x8.roots : x8.roots.filter((q) => q !== five))],
-    rings: [{ at: easy ? x8.gaps[2] : E.crux.order.map((k) => x8.gaps[k]), up: 'otter', every: E.crux.every, rings: E.crux.rings, turn: E.crux.every / E.crux.order.length, from: 700 } as RingsRow],
+    rings: [{ at: E.crux.order.map((k) => x8.gaps[k]), up: 'otter', every: E.crux.every, rings: E.crux.rings, turn: E.crux.turn, from: 700 }, ...E.crux.alone.map((k): RingsRow => ({ at: x8.gaps[k], up: 'otter', every: E.crux.every, from: 700 }))],
+    // (THE PAIR past stumps 3 and 4, the lead 12-23: both in view from the MIDDLE of stump 3 on an upright phone, their turns apart so that both are
+    //  down for one short moment. Stump 4 stands tall: a kid's double jump lands on it and does not sail over it)
     // (held upright the picture goes along the row once and back: both otters, before he sets off)
     lookAlong: [{ at: C - 44, floor: up(60), path: [[C + 400, up(120)], [C + 940, up(120)]], speed: 760 }],
     // (none past the second stump: a kid leapt twice for one and came down past the sixth. Nothing pulls his thumb in here: the bots, 12-23)
