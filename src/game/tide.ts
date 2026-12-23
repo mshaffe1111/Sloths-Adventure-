@@ -192,6 +192,14 @@ export function stageAt<S extends Pick<GeneratedStage, 'platforms' | 'openWater'
   };
 }
 
+/** the stage's water as it stands from the start to the end, in the level's own order: a state for each thing he does that moves it. [] where nothing does */
+export function tideStates<S extends Pick<GeneratedStage, 'platforms' | 'openWater' | 'tides' | 'thorns'>>(stage: S): S[] {
+  const names: string[] = [];
+  const add = (n: string) => { if (!names.includes(n)) names.push(n); };
+  for (const t of stage.tides ?? []) t.moves.forEach((m, k) => { const w = m.when; if ('open' in w) add(isOpen(w.open)); else if ('wheel' in w) add(wheelTurned(w.wheel)); else if ('wheels' in w) w.wheels.forEach((q) => add(wheelTurned(q))); else add(climbed(t.id, k)); });
+  return names.length ? Array.from({ length: names.length + 1 }, (_, n) => stageAt(stage, (q) => names.indexOf(q) >= 0 && names.indexOf(q) < n)) : [];
+}
+
 // ───────────── the check, in words
 const CELL = 20;
 /** the water he can swim to at a mark: a grid over it, each cell the number of its room (0: solid, or too tight for him) */

@@ -9,7 +9,7 @@ type G = CanvasRenderingContext2D;
 export const V_FRAMES = {
   wake: { w: 112, h: 56, n: 1, what: 'the V: two soft bent lines from one point, spreading and fading behind him, pointing where he goes' },
   nose: { w: 46, h: 20, n: 1, what: 'the water pushed up over his head, a light rim' },
-  lurk: { w: 150, h: 104, n: 3, what: 'the Marsh Reaver under the water: a great dark otter\'s head and shoulders, two small round ears, two green eyes looking up; the same, blinking; and with his arm up beside his head, the spear\'s shaft in his paw at the picture\'s middle' },
+  lurk: { w: 172, h: 104, n: 3, what: 'the Marsh Reaver under the water: a great dark otter\'s flat wide head and shoulders, tiny ears low at its sides, a pale muzzle and whiskers, two green eyes looking up; the same, blinking; and with his arm up beside his head, the spear\'s shaft in his paw at the picture\'s middle' },
   peep: { w: 58, h: 46, n: 2, what: 'the Marsh Reaver at night: the dark crown of his head, two round ears, two green eyes half under heavy lids, looking the way he faces, cut by the water under them; the same, blinking' },
   peepRing: { w: 80, h: 16, n: 1, what: 'the ring he makes on the water where it cuts him, open at its back' },
   under: { w: 58, h: 28, n: 2, what: 'the Marsh Reaver under a root at night: his two half shut green eyes alone, glimmering through the water; the same, blinking' },
@@ -130,12 +130,21 @@ const PAINT: Record<VFrame, (g: G, w: number, h: number, i: number) => void> = {
   lurk(g, w, h, i) {
     const s = g.createLinearGradient(0, 6, 0, h); s.addColorStop(0, 'rgba(22, 31, 34, 0.94)'); s.addColorStop(0.5, 'rgba(24, 34, 37, 0.86)'); s.addColorStop(1, 'rgba(30, 42, 45, 0)');
     const m = 50, eye = 33;
-    // ears, head, shoulders: one shape
+    // ears, head, shoulders: one shape. An otter's: the head flat on top and wide, the ears tiny and low at its sides (the lead, 12-23)
     g.fillStyle = s;
-    g.beginPath(); g.arc(m - 27, 20, 9, 0, 7); g.arc(m + 27, 20, 9, 0, 7); g.fill();
-    g.beginPath(); g.moveTo(m, 7); g.bezierCurveTo(m + 34, 7, m + 38, 34, m + 34, 52); g.bezierCurveTo(m + 40, 66, m + 54, 78, m + 60, h); g.lineTo(m - 50, h); g.bezierCurveTo(m - 50, 78, m - 42, 66, m - 34, 52); g.bezierCurveTo(m - 38, 34, m - 34, 7, m, 7); g.fill();
+    g.beginPath(); for (const d of [-1, 1]) { g.moveTo(m + d * 41.5 + 4.6, 31); g.ellipse(m + d * 41.5, 31, 4.6, 5.4, d * 0.4, 0, 7); } g.fill();
+    g.beginPath(); g.moveTo(m, 13); g.bezierCurveTo(m + 27, 11.5, m + 43, 21, m + 44, 38); g.bezierCurveTo(m + 44.5, 50, m + 37, 58, m + 37, 65); g.bezierCurveTo(m + 43, 74, m + 55, 84, m + 60, h);
+    g.lineTo(m - 50, h); g.bezierCurveTo(m - 48, 84, m - 42, 74, m - 37, 65); g.bezierCurveTo(m - 37, 58, m - 44.5, 50, m - 44, 38); g.bezierCurveTo(m - 43, 21, m - 27, 11.5, m, 13); g.closePath(); g.fill();
     // the light along the top of him, as the water lets it down
-    g.strokeStyle = 'rgba(200, 222, 222, 0.5)'; g.lineWidth = 2; g.lineCap = 'round'; g.beginPath(); g.moveTo(m - 24, 14); g.quadraticCurveTo(m, 4.5, m + 24, 14); g.stroke();
+    g.lineCap = 'round'; g.strokeStyle = 'rgba(200, 222, 222, 0.5)'; g.lineWidth = 2; g.beginPath(); g.moveTo(m - 30, 17.5); g.quadraticCurveTo(m, 9.5, m + 30, 17.5); g.stroke();
+    // his muzzle, pale and broad under the eyes: two soft pads, the nose over them, the mouth's short line, and his whiskers
+    g.fillStyle = 'rgba(190, 200, 188, 0.5)';
+    g.beginPath(); g.ellipse(m - 11, 54, 16, 9.4, 0.16, 0, 7); g.ellipse(m + 11, 54, 16, 9.4, -0.16, 0, 7); g.fill();
+    g.fillStyle = '#141b1e'; g.beginPath(); g.moveTo(m - 8.5, 45.5); g.quadraticCurveTo(m, 42, m + 8.5, 45.5); g.quadraticCurveTo(m + 6.5, 51.5, m, 52); g.quadraticCurveTo(m - 6.5, 51.5, m - 8.5, 45.5); g.fill();
+    g.strokeStyle = 'rgba(20, 27, 30, 0.75)'; g.lineWidth = 1.7; g.beginPath(); g.moveTo(m, 51.5); g.lineTo(m, 55.5); g.moveTo(m - 10, 57.5); g.quadraticCurveTo(m - 3.5, 60.5, m, 55.5); g.quadraticCurveTo(m + 3.5, 60.5, m + 10, 57.5); g.stroke();
+    g.strokeStyle = 'rgba(222, 232, 226, 0.62)'; g.lineWidth = 1.2; g.beginPath();
+    for (const d of [-1, 1]) for (const [y0, x1, y1] of [[52, 38, 57], [55, 37, 63.5], [58, 31, 69]] as const) { g.moveTo(m + d * 17, y0); g.quadraticCurveTo(m + d * 29, y0 + 0.5, m + d * x1, y1); }
+    g.stroke();
     if (i === 2) {
       // (his arm up, the shaft in his paw)
       g.strokeStyle = 'rgba(24, 33, 36, 0.94)'; g.lineWidth = 19; g.beginPath(); g.moveTo(m + 34, 82); g.quadraticCurveTo(w / 2 + 22, 66, w / 2, 40); g.stroke();

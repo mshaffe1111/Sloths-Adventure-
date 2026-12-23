@@ -9,7 +9,7 @@ import { sound } from '../audio.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { OpenWaterPiece } from './openWaterPiece.ts';
 import { drawDeepWater, drawFloat, drawGush, drawMast, drawMurk, drawUnderBanks, drawWetFloor, warmTide } from '../tideArt.ts';
-import { warmOpenWater, type Bed } from '../openWaterArt.ts';
+import { drawClearBehind, warmOpenWater, type Bed } from '../openWaterArt.ts';
 import type { OpenWaterRow } from '../openWater.ts';
 import { depthAt, SWIM, SWIM_BODY, type CalmPool } from '../swim.ts';
 import { climbedName, TIDE_LOOK, deckAt, DRY, FLOATS, isPuddle, markAfter, mastUp, speedOf, TIDE, tideMoves, tideRests, whenDone, type MastRow, type TideLaid, type TideMark } from '../tide.ts';
@@ -80,6 +80,7 @@ export class TidePiece implements StagePiece {
       q.pool = this.open?.pool((q.row.x0 + q.row.x1) / 2, true) ?? null;
       q.sand = this.theirs()?.beds[q.row.water] ?? null;
       q.all = [...(q.sand ?? [])];
+      this.open?.late.add(q.row.water);
       this.sync(q);
     }
   }
@@ -234,10 +235,15 @@ export class TidePiece implements StagePiece {
     const m = q.move!, g = q.row.moves[m.k].gush;
     if (!this.open || !g || m.to >= m.from || q.y < g.y) return;
     this.spray += 1;
-    if (this.spray % 5 === 0) this.open.burst(g.x + g.dir * 70, Math.min(q.y, q.row.bed) + 2, host.t, 4, 210);
+    if (this.spray % 5 === 0) this.open.burst(g.x + g.dir * 70, Math.min(q.y, this.landsOn(q, g)) + 2, host.t, 4, 210);
     if (this.spray % 22 === 0) sound.playSplash(2);
   }
   private spray = 0;
+  /** the floor under where it pours, whatever the bed is elsewhere */
+  private landsOn(q: TideNow, g: { x: number; y: number; dir: -1 | 1 }): number {
+    const x = g.x + g.dir * 70;
+    return Math.min(q.row.bed, ...q.all.filter((b) => b.w0 <= x && b.w1 >= x && b.y > g.y).map((b) => b.y));
+  }
   /** its fish come in with it, from where it pours */
   private fishIn(q: TideNow, x: number) {
     for (const f of this.open?.fish ?? []) if (f.row === q.row.water) { f.x = x; f.y = q.y + 40; }
@@ -278,10 +284,11 @@ export class TidePiece implements StagePiece {
       const row = q.water;
       if (layer === 'under') {
         drawDeepWater(ctx, row, r.bed, v);
+        if (row.kind === 'clear' && q.y < DRY) drawClearBehind(ctx, row, this.open?.stands[r.water] ?? [], host.t, v);
         if (row.kind === 'clear' && q.y < DRY) drawUnderBanks(ctx, row, this.open?.front(r.water), host.t, v);
         // (behind the bank it comes out of)
         const m = q.move, g = m && r.moves[m.k].gush;
-        if (g && m.to < m.from) drawGush(ctx, g, Math.min(q.y, r.bed), host.t, Math.min(1, m.at / 0.3) * Math.min(1, (m.secs - m.at) / 0.4) * Math.max(0, Math.min(1, (q.y - g.y + 20) / 40)), v);
+        if (g && m.to < m.from) drawGush(ctx, g, Math.min(q.y, this.landsOn(q, g)), host.t, Math.min(1, m.at / 0.3) * Math.min(1, (m.secs - m.at) / 0.4) * Math.max(0, Math.min(1, (q.y - g.y + 20) / 40)), v);
       }
       else if (layer === 'world') {
         q.floats.forEach((f, k) => {
