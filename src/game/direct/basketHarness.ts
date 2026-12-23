@@ -4,7 +4,7 @@
  *
  *   6-77 'basket'   a basket on a dock: step in, shuffle, bump down a ledge; one sleepy otter looks; two look by turns; then out, over a gap and into the
  *                   next one between two looks; another basket shuffles by, the other way
- *   6-78 'queue'    three stumps over gray and the otter who sits on one (6-1's); then the line of rafts, the spear eating its near end, and the lid that breaks
+ *   6-78 'queue'    two wide stumps over gray and the otter who sits on one (6-1's: wide, for the toy is about him and not about hops); then the line of rafts, the spear eating its near end, and the lid that breaks
  */
 import type { DirectLayout, Floor, Setting } from './lay.ts';
 import { BASKET_CAUGHT, BASKET_IN, BASKET_LOOKED, SITTER_SEEN } from '../basketRow.ts';
@@ -55,9 +55,9 @@ export function lunchToyLayout(setting: Setting): DirectLayout {
 }
 
 export const queueRow = (setting: Setting) => {
-  const g = setting === 'easy' ? 60 : 66, s0 = 740, w = 150, roots = Array.from({ length: 3 }, (_, i) => ({ x0: s0 + g + i * (w + g), x1: s0 + (i + 1) * (w + g), up: 34 })), s1 = s0 + 3 * (w + g) + g;
+  const g = setting === 'easy' ? 60 : 66, s0 = 740, w = 260, roots = Array.from({ length: 2 }, (_, i) => ({ x0: s0 + g + i * (w + g), x1: s0 + (i + 1) * (w + g), up: 34 })), s1 = s0 + 2 * (w + g) + g;
   const dock = s1 + 640, pitch = 140, n = 7, q = { x0: dock, x1: dock + n * pitch, pitch, floor: LAND + 22 };
-  return { g, s0, s1, roots, sit: { from: s0 + g + w + g / 2, stump: (roots[1].x0 + roots[1].x1) / 2 + 14 }, dock, q, basket: dock - 120, x0: dock - 10, x1: q.x1 + 420, breaks: q.x1 + 230, width: q.x1 + 1300 };
+  return { g, s0, s1, roots, sit: { from: s0 + g + w + g / 2, stump: roots[1].x0 + 80 }, dock, q, basket: dock - 120, x0: dock - 10, x1: q.x1 + 420, breaks: q.x1 + 230, width: q.x1 + 1300 };
 };
 export function queueToyLayout(setting: Setting): DirectLayout {
   const T = queueRow(setting), low = T.q.floor;

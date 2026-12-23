@@ -258,14 +258,14 @@ test('the otter who sits: rings first, up and onto the stump, once; he hurts nob
     onToy(QUEUE_TOY, () => {
       const T = queueRow(s), root = T.roots[0], r = new RealPlay(QUEUE_TOY, 1);
       r.safe = false;
-      put(r, (root.x0 + root.x1) / 2, 770);
+      put(r, root.x1 - 60, 770);
       const q = piece(r).sitters[0], saw: string[] = [], hp = r.p.hp;
       run(r, 8, {}, () => { if (saw[saw.length - 1] !== q.phase) saw.push(q.phase); });
       assert.equal(saw.join(' ').replace(/^quiet /, ''), 'rings leap sit flop done', s);
       assert.ok(q.done && eng(r).moments.includes(SITTER_SEEN));
       const p = new RealPlay(QUEUE_TOY, 1);
       p.safe = false;
-      put(p, (root.x0 + root.x1) / 2, 770);
+      put(p, root.x1 - 60, 770);
       const v = piece(p).sitters[0];
       till(p, () => v.phase === 'sit');
       put(p, T.sit.stump - 40, 770);
@@ -308,7 +308,7 @@ test('the rows: each bad one throws, in words', () => {
     [QUEUE_TOY, /the otter who sits .* comes on the spot of the rings/, (L) => set(L.beats[0], { rings: [{ at: Q.sit.from, up: 'otter' }] })],
     [QUEUE_TOY, /no stump there to sit on/, (L) => set(L.beats[0].sits![0], { stump: Q.roots[1].x1 + 20 })],
     [QUEUE_TOY, /no gray water there to come up through/, (L) => set(L.beats[0].sits![0], { from: 300 })],
-    [QUEUE_TOY, /he leaps \d+ px: 50 to 230/, (L) => set(L.beats[0].sits![0], { stump: Q.roots[2].x0 + 90 })],
+    [QUEUE_TOY, /he leaps \d+ px: 50 to 230/, (L) => set(L.beats[0].sits![0], { stump: Q.roots[1].x1 - 34 })],
     [QUEUE_TOY, /or there is no time to cross/, (L) => set(L.beats[0].sits![0], { every: 3 })],
   ];
   for (const [id, say, f] of bad) assert.throws(lay(id, 'normal', f), say, String(say));
