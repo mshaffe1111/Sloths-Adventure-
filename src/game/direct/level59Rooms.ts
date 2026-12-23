@@ -82,6 +82,8 @@ const thirsty: MakeRoom = (a) => ({
     floors: [shelf(a, 0, 360, 0), shelf(a, 360, 440, 230)],
     butlers2: [{ kind: 'pour', x0: a.x(170), x1: a.x(310), floor: a.y(0), perch: a.y(200), stands: 'left', id: 'late' }],
     thirsty: [{ x: a.x(270), floor: a.y(0), id: 'thirsty' }],
+    // (from the ledge the way on is UP, through the floor: the climb he knows from the landing, its orchids for holds)
+    climbs: [{ x: a.x(404), top: a.y(335), bottom: a.y(230), holds: true }],
     petals: [195, 335].map((x) => ({ x: a.x(x), floor: a.y(0), n: 1 })),
   },
 });
