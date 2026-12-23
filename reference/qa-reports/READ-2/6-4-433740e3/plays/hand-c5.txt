@@ -1,0 +1,24 @@
+at the wall {"x":15130,"f":1438,"g":3.6,"hp":5,"l":3,"card":""}
+sea in {"x":15335,"f":1438,"g":6,"hp":5,"l":3,"card":"Pokey I think I let the sea in."}
+PLAN - 4
+ card 0.0 x 15335 Pokey I think I let the sea in.
+   0.0 15335 1438 hp 5
+   2.8 15344 1197 hp 5
+PLAN ArrowRight 5
+ card 4.5 x 15452 Pokey +1 I think I let the sea in.
+ card 5.2 x 15646 
+ card 5.5 x 15706 Pokey Run through petals to pick them up.
+   5.6 15706 828 hp 5
+   8.4 15706 828 hp 5
+PLAN - 20
+   11.1 15706 828 hp 5
+   14.1 15706 828 hp 5
+   17.1 15706 828 hp 5
+   19.9 15706 828 hp 5
+ card 20.8 x 15706 
+   22.8 15706 828 hp 5
+   25.6 15706 828 hp 5
+   28.4 15706 828 hp 5
+PLAN ArrowLeft 5
+   31.2 15094 939 hp 5
+ card 32.0 x 14776 Pokey Flick up to hop up or over.

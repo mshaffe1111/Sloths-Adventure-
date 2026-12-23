@@ -1,0 +1,8 @@
+{"stage":"6-4","bot":"kid","setting":"easy","orient":"sideways","wall":180,"end":"shrine","g":143.9,"x":327,"exitX":290,"lost":[],"hits":0,"rescues":0,"taps":4,"cardTaps":4,"pageErrors":0,"consoleErrors":0,"err":"","plats":[114,114],"endText":"STAGE CLEARED! Stage 6-4 · Low Tide Easy NEW MEDALS Not a scratch! TIME 2:24 SCORE 5,450 BEST New! PETALS 34/81 FOES 0 HITS 0 Meeca's trail: His Own Prints Smal"}
+  SAID 2.4s x1040: DotThat's mud, not a wall. Dig!
+  SAID 10.9s x2210: PokeySorry! Was this your wall?
+  SAID 78.5s x15289: PokeyI think I let the sea in.
+  SAID 116.4s x5338: PokeyIt's awake. Swim!
+  SAID 137.7s x643: DotLet's stay till it's dark.Tap here when you've read it. I'll wait!
+  SAID 138.9s x379: Dot+1Let's stay till it's dark.Tap here when you've read it. I'll wait!
+  SAID 142.4s x619: PokeyShe's waiting.

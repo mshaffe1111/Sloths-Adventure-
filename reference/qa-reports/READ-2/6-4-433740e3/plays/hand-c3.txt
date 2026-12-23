@@ -1,0 +1,15 @@
+at the wall {"x":15130,"f":1438,"g":3.5,"hp":5,"l":3,"card":"Pokey Reach the shrine to finish the stage."}
+sea in {"x":15332,"f":1438,"g":5.8,"hp":5,"l":3,"card":"Pokey +1 I think I let the sea in."}
+PLAN ArrowRight 9
+ card 0.1 x 15345 Pokey +1 I think I let the sea in.
+   0.1 15345 1438 hp 5
+   3.4 15346 1116 hp 5
+ card 4.6 x 15471 Pokey +2 I think I let the sea in.
+ card 5.2 x 15636 
+ card 5.6 x 15706 Pokey +1 Reach the shrine to finish the stage.
+   6.4 15706 828 hp 5
+PLAN - 5
+   9.1 15706 828 hp 5
+ card 10.9 x 15706 
+ card 11.1 x 15706 Pokey Run through petals to pick them up.
+   11.9 15706 828 hp 5

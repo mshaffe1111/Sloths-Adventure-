@@ -1,0 +1,9 @@
+at the wall {"x":15130,"f":1438,"g":3.4,"hp":5,"l":3,"card":""}
+sea in {"x":15338,"f":1438,"g":5.8,"hp":5,"l":3,"card":"Pokey I think I let the sea in."}
+PLAN - 12
+ card 0.0 x 15340 Pokey I think I let the sea in.
+   0.0 15340 1438 hp 5
+   3.3 15354 1121 hp 5
+   6.2 15376 914 hp 5
+   9.0 15376 914 hp 5
+   11.8 15376 914 hp 5
