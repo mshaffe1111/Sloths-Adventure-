@@ -18,6 +18,13 @@ Every bad row throws as the level is laid and says what is wrong. Examples: `src
 - **Never:** a plug on or beside a root marked for the claw (hold down rolls him under there; NOT checked until ENG-STEPFOOT joins); a plug as the only way back up.
 - The level check walks the level as if ALL mud is dug. So a plug in a road he must also cross is judged as a gap: keep it one he can jump.
 
+## A teaching line says when he has DONE the thing, and where the thing is
+- `unless: '<moment>'`: something in the level is done or changed (mud dug: `open:<id>`; a tide moved). `does: '<move>'`: a move of his own, the same in every level (`swim`,
+  `dive`, `leap`, the basket's `hide`, `still`, `over`, `line`). Either way: never said once done, and its card goes as he does it (a card up under 1.5 s stays till 1.5 s).
+- And its place: `beforeX` (not said past it) and `passX` (goes once he stands on the ground past it). A place alone is not enough: hanging or riding he is never "past".
+- `deeds: true` in the layout refuses a teaching line without them, by name. Lay the line about 480 px before its thing: her flight and his run take a second and a half.
+- How long a card really stands: `node tools/inspect/cardTime.mjs <port> <toy> <plan.json>`, at the game's own speed.
+
 ## Dot's place: `dot: [{ x0, x1, y0?, y1?, near }]` or `dot: [{ x0, x1, first: [{ x, floor }, ...] }]`
 - `near`: px from him, 56 to 320: `NEAR.ear` 62, `NEAR.feet` 216 (nine feet; upright she is back AND up, or she would be off the picture). `'gone'`: no Dot at all.
 - `first`: two places or more, each on firm floor 20 px or more in from its ends, at most 290 px on and 260 up or down from the last. She lands, waits for ever, flies on

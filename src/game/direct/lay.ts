@@ -103,6 +103,7 @@ import { digPlatform, mudFaults, mudMoments, type Dig, type DigRow } from '../so
 import { dotFaults, type DotRow } from '../dotPlace.ts'; // (ENG-W6MUD)
 import { jackFaults, jackMoments, type JackRow } from '../jackfruit.ts'; // (ENG-W6MUD)
 import { bellFaults, bellMoments, type BellRow } from '../lunchBell.ts'; // (ENG-W6MUD)
+import { deedFaults } from '../teachLines.ts'; // (ENG-W6MUD)
 // (ENG-W5D: the feast at bug size)
 import { W5_TEACH } from '../w5Kit.ts'; // (ENG-W5D: DirectLayout.known)
 import { CREAM, feastEmpty, feastFaults, layFeast, newFeastRow, type FeastBeat } from '../w5Feast.ts';
@@ -730,6 +731,8 @@ export function arriveFaults(st: Pick<GeneratedStage, 'platforms' | 'enemies' | 
 }
 
 export interface DirectLayout {
+  /** (ENG-W6MUD) every teaching line here says when he has done its thing (`unless` or `does`) and where the thing is, or the level is refused (teachLines.ts) */
+  deeds?: true;
   /** (ENG-LIGHT) THE LIGHT BY HIS X (World 5; w5LightRow.ts, lightFaults): the first stop at 0; at a stop's x the light is its mood, and it
    *  arrives over the 1600 px of walking before it (`over`, never under 1200), after at least 400 px of the steady light before it */
   light?: LightStop[];
@@ -1662,6 +1665,10 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`);
   }
   // [ENG-W6MUD]
+  if (L.deeds) {
+    const bad = deedFaults(L.beats.flatMap((b) => (b.says ?? []).map((s) => ({ ...s, beat: b.name }))));
+    if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`);
+  }
   if (digs.length || dotRows.length || jacks.length || bells.length) {
     const stands = [{ x: L.spawn.x, y: L.spawn.floor, what: 'the start' }, { x: L.exit.x, y: L.exit.floor, what: 'the way out' }, ...checkpoints.map((c) => ({ x: c.x, y: c.y, what: 'a flag' }))];
     const bad = [...mudFaults(digs, { platforms, stands, water }), ...dotFaults(dotRows, platforms, rings.flatMap((r) => (r.at === 'him' ? [] : typeof r.at === 'number' ? [r.at] : [...r.at])), L.width), ...jackFaults(jacks, platforms), ...bellFaults(bells, L.width, levelMoments)];

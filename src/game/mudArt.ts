@@ -142,9 +142,9 @@ export function bakeBody(canvas: HTMLCanvasElement, row: DigRow, box: { x: numbe
   if (plug) {
     // (it was up to the brim: what he has dug has left a smear on both sides of the shaft)
     const lip = row.top - 5;
-    over.push([row.x0 - 7, lip - 1], [row.x0 + 4, lip], [row.x0 + 9 + 3 * rnd(1), (lip + y0) / 2], [row.x0 + 22, y0 + 1], [m - w * 0.16, y0 + 5], [m + w * 0.18, y0 + 4], [row.x1 - 22, y0 + 1], [row.x1 - 9 - 3 * rnd(2), (lip + y0) / 2], [row.x1 - 4, lip], [row.x1 + 7, lip - 1]);
+    over.push([row.x0 - 8, lip + 9], [row.x0 - 6, lip], [row.x0 + 3, lip - 1], [row.x0 + 10, lip + 6], [row.x0 + 10 + 3 * rnd(1), (lip + y0) / 2 + 3], [row.x0 + 22, y0 + 1], [m - w * 0.16, y0 + 5], [m + w * 0.18, y0 + 4], [row.x1 - 22, y0 + 1], [row.x1 - 10 - 3 * rnd(2), (lip + y0) / 2 + 3], [row.x1 - 10, lip + 6], [row.x1 - 3, lip - 1], [row.x1 + 6, lip], [row.x1 + 8, lip + 9]);
     // (clinging further down each side, thin there; and the middle has sagged, with a drip)
-    under.push([row.x1 + 1, y1 + 27], [row.x1 - 9, y1 + 13], [row.x1 - 24, y1 - 2], [m + w * 0.22, y1 + 6], [m + 13, y1 + 14], [m + 7, y1 + 33], [m + 1, y1 + 35], [m - 5, y1 + 18], [m - w * 0.24, y1 + 8], [row.x0 + 24, y1 - 3], [row.x0 + 9, y1 + 15], [row.x0 - 1, y1 + 31]);
+    under.push([row.x1 + 7, y1 + 12], [row.x1 + 3, y1 + 22], [row.x1 - 8, y1 + 24], [row.x1 - 17, y1 + 17], [row.x1 - 27, y1 + 7], [m + w * 0.24, y1 + 7], [m + 19, y1 + 13], [m + 13, y1 + 26], [m + 3, y1 + 32], [m - 7, y1 + 27], [m - 13, y1 + 15], [m - w * 0.24, y1 + 8], [row.x0 + 28, y1 + 8], [row.x0 + 17, y1 + 20], [row.x0 + 7, y1 + 28], [row.x0 - 4, y1 + 25], [row.x0 - 7, y1 + 13]);
   } else if (row.kind === 'mound') {
     const h = box.height, L = dug[0] ? 0.55 : 1, R = dug[1] ? 0.55 : 1;
     over.push([x0 - 36 * L, y1 + 3], [x0 - 18 * L, y1 - 7], [x0 - 9, y1 - h * 0.3], [x0 - 4, y1 - h * 0.56], [x0 + w * 0.09, y1 - h * 0.86], [x0 + w * 0.24, y0 - 1], [m - w * 0.12, y0 + 1], [m + w * 0.02, y0 - 11], [x0 + w * 0.7, y0 - 5], [x1 - w * 0.13, y1 - h * 0.82], [x1 - 1, y1 - h * 0.6], [x1 + 7, y1 - h * 0.28], [x1 + 18 * R, y1 - 8], [x1 + 38 * R, y1 + 3]);

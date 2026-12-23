@@ -201,6 +201,9 @@ test('a bad row is refused as the level is laid, in words', () => {
     [/nothing under it/, (_r, L) => { const b = L.beats[2]; b.floors = b.floors!.map((q) => (q.y === T.low ? { ...q, x0: T.plug.x1 + 40 } : q)); }],
     [/of room under it/, (_r, L) => { const b = L.beats[2]; b.floors = b.floors!.map((q) => (q.y === T.low ? { ...q, y: T.plug.under + 90 } : q)); }],
     [/is on a flag/, (_r, L) => { L.beats[1].flags = [{ x: T.mound.x0 + 40, floor: T.land }]; }],
+    // (its lines: each teaching one says when he has done it, and where; teachLines.ts)
+    [/'Round and wet.*teaches, and does not say when he has done it: add unless/, (_r, L) => { L.beats[0].says = L.beats[0].says!.map(({ unless: _u, ...s }) => s); }],
+    [/'Soft under you.*does not say where its thing ends: add beforeX or passX/, (_r, L) => { L.beats[2].says = L.beats[2].says!.map(({ beforeX: _b, passX: _p, ...s }) => s); }],
     [/waits on 'open:nobody'/, (_r, L) => { L.beats[1].says![0].on = mudOpen('nobody'); }],
   ];
   for (const [re, f] of bad) assert.throws(lay(f), re, String(re));
