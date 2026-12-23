@@ -1,0 +1,23 @@
+RED  no inner corner, roof to wall | not ok 1 - every corner there can be: the four squares that 
+RED  no inner corner, wall to roof | not ok 1 - every corner there can be: the four squares that 
+RED  no outer corner, round the end of a roof | not ok 1 - every corner there can be: the four squares that 
+RED  no outer corner, round the foot of a wall | not ok 1 - every corner there can be: the four squares that 
+RED  no outer corner, up over the head of a wall | not ok 1 - every corner there can be: the four squares that 
+RED  no way over the end of a floor | not ok 1 - every corner there can be: the four squares that 
+RED  only with his middle on the floor | not ok 2 - at a floor's very end, his heels alone on it, the
+RED  a roof takes him as he walks under it | not ok 2 - at a floor's very end, his heels alone on it, the
+RED  let go, it takes him back | not ok 2 - at a floor's very end, his heels alone on it, the
+--- the hall that falls
+RED  he may walk off while it falls | not ok 4 - he steps out on the sill: whole till then; a breath, and it
+RED  it falls at once, no breath | not ok 4 - he steps out on the sill: whole till then; a breath, and it
+RED  the picture falls and the blocks do not | not ok 4 - he steps out on the sill: whole till then; a breath, and it
+RED  a thin bay goes under a hand that keeps going | not ok 6 - a thin bay: whole till he treads on it; a breath after, it 
+RED  a thin bay never goes | not ok 6 - a thin bay: whole till he treads on it; a breath after, it 
+RED  put back, the thin floor stays gone | not ok 6 - a thin bay: whole till he treads on it; a breath after, it 
+RED  what stood on it stays in the air | not ok 6 - a thin bay: whole till he treads on it; a breath after, it 
+RED  no fall ever costs | not ok 7 - a fall of more than three rows costs a heart on Normal and 
+RED  it costs on Easy too | not ok 7 - a fall of more than three rows costs a heart on Normal and 
+RED  three rows cost already | not ok 7 - a fall of more than three rows costs a heart on Normal and 
+RED  he hangs on where the rock has gone | not ok 7 - a fall of more than three rows costs a heart on Normal and 
+RED  the sill is dug away | not ok 8 - whatever he dug, the hall it leaves has a road, before its 
+RED  a dig without a road is let through | not ok 8 - whatever he dug, the hall it leaves has a road, before its 

@@ -119,3 +119,21 @@ test('only a WIDE view hands its vignette over: upright the vignette is at full 
     assert.equal(liftUnderVignette(0.5, vw / 2, vh / 2, vw, vh), 0.5);
   }
 });
+
+test('in a stage with an hour of its own the shade lies on the edges upright too: clear in the middle, where he stands; every other stage, and sideways, as ever', async () => {
+  // (inside out, it lay whole over the middle: World 6 upright was duller and darker than sideways, sky and trees: the lead, 12-23)
+  const { setSkyHour, SKY_HOURS } = await import('./skyHours.ts');
+  const side = vignetteAlpha(0, 0, 880, 400);
+  for (const h of Object.keys(SKY_HOURS)) {
+    setSkyHour(h);
+    for (const [vw, vh] of [[400, 880], [440, 952], [571, 1257]] as const) {
+      assert.equal(vignetteAlpha(vw / 2, vh / 2, vw, vh), 0, `${h} ${vw}x${vh}: the middle is clear`);
+      assert.equal(vignetteAlpha(0, vh / 2, vw, vh), 0, 'and out to both sides of it');
+      const top = vignetteAlpha(vw / 2, 0, vw, vh);
+      assert.ok(top > 0.1 && top < 0.2 && vignetteAlpha(0, 0, vw, vh) > top && vignetteAlpha(0, 0, vw, vh) < 0.3, `${h}: its top and foot a little, its corners most (${top.toFixed(2)})`);
+    }
+    assert.equal(vignetteAlpha(0, 0, 880, 400), side, 'sideways nothing moved');
+  }
+  setSkyHour(null);
+  assert.equal(vignetteAlpha(200, 440, 400, 880), 0.3);
+});

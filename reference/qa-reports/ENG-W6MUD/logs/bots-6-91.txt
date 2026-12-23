@@ -1,0 +1,11 @@
+6-91 kid normal: 12/12 PASS, 7/12 CLEAN, times 27,28,29,29,30,28,29,28,28,28,28,28 s
+6-91 kid easy: 12/12 PASS, 10/12 CLEAN, times 27,28,28,27,27,27,28,27,28,28,27,28 s
+6-91 adult normal: 12/12 PASS, 11/12 CLEAN, times 28,28,28,29,30,28,29,28,28,29,30,29 s
+6-91 adult easy: 12/12 PASS, 11/12 CLEAN, times 27,27,27,29,31,28,29,28,28,28,29,27 s
+6-91 child normal: 12/12 PASS, 5/12 CLEAN, times 84,88,75,70,77,83,71,75,86,79,82,73 s
+6-91 child easy: 12/12 PASS, 5/12 CLEAN, times 62,50,58,51,59,46,49,52,49,61,51,54 s
+6-91 middle normal: 12/12 PASS, 10/12 CLEAN, times 47,39,37,38,40,38,36,40,38,38,42,40 s
+6-91 middle easy: 12/12 PASS, 7/12 CLEAN, times 41,34,35,39,35,38,38,39,37,39,40,36 s
+6-91 expert normal: 12/12 PASS, 8/12 CLEAN, times 33,35,36,34,32,35,39,32,33,34,34,36 s
+w6mudBots touch input, seeds 1-12: 108/108 PASS, 74/108 CLEAN
+EXIT 0
