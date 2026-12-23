@@ -216,3 +216,49 @@ call). The unit test holds the cause instead: over the finished view a mood lays
 ## Hours and cost
 Start line 9:48 AM ET, this page 11:27 AM ET: about 1 h 40 min of a 3 h budget. Cost not known to me: I did not look it up. The time went on
 gold to dusk (first delivery 9:59 AM), the walk-in forest, then the lead's faults from playing: beams, trunks, gaps, pond.
+
+---
+
+# 5-7's height, 5-9's mist, 5-5's foot (12-23, on J7 50bc1c35a)
+
+**Code: `36a81ecbe15bbf1de7687318aeb964cbcfc75e29`.** The commit after it adds only this page and the stills in `pics-j7/`.
+
+## What was wrong, and what it is now
+- **5-7: the forest floor stood behind him at every height.** The backdrop only knew left and right. Now (`src/game/highBackdrop.ts`) his ground stays where it is in the world and
+  sinks away as he climbs. Two rows of tree tops come in under him, lower the higher he is. The far hills sink too, so the top is open sky, stars and the moon.
+  A level gets this when it has a light by height and a `crown` row: only 5-7 today.
+- **The far country is 5-7's own** (`w5high1` for dusk and evening, `w5high2` for the moon): the evening's hills with the leftovers painted out, then the same hills by moonlight. The night
+  painting could not serve: its trees are as tall as the picture, so they stood beside him at the top.
+- **5-8 upright: the speckled purple strip** was World 5's old night-sky picture. Repainted, so every moon level's sky changes.
+- **5-9's doors: the wedge of mist.** It rose at 45 degrees from the low bank to the high one. It now falls at most about 20 degrees and stops short of a high lip (`GAP_MIST.steep`,
+  `over`). The same wedge stood in 5-1 (x 30,078) and 5-3 (x 20,710), and is gone there too.
+- **5-5 near x 6,600:** the dark under the near strip fades in with its strip.
+- DIRECT-55's cure of the thin sky lines (2418973d6, `scenery.ts` only) is taken in as written.
+
+## To paint again (from our own pictures, nothing bought)
+`tools/art/w5/high.py` (the tops), `tools/art/w5/highfar.py` (the hills), `tools/art/w5/seams.py`. `tools/art/w5/skyjoin.py w5night` runs on the ORIGINAL night sky only (the file at 50bc1c35a).
+
+## Checked
+- tsc 0. 256 test files that name what I touched: two tests fail, both on the base too. `fallPrice` "3 the price" (5-5 says 'rest', the test wants 'heart'), and `diveRow` "her
+  paintings", which needs `CATALOG-MASTER.csv`, left out of my light checkout.
+- The build, chunkcheck, artcheck, generality: pass.
+- pairwalk on 5-7, base and mine in turns, quality held at 0, same drawn size, one run each:
+
+| 5-7, ms a frame | middle | 95 in 100 under | frames over 33.4 | over 50 | over 85 |
+|---|---|---|---|---|---|
+| upright, base | 19.3 | 35.5 | 642 | 56 | 1 |
+| upright, mine | 18.5 | 33.0 | 463 | 49 | 1 |
+| sideways, base | 20.8 | 33.6 | 532 | 18 | 0 |
+| sideways, mine | 19.5 | 32.1 | 347 | 8 | 0 |
+
+- 0 px differ on 5-1 upright at three places. 5-1 sideways and 4-3 upright prove nothing: there the base differs from itself between runs.
+- Existing tests whose numbers I changed, because the rule they pin changed: `gapMist.test.ts` (the mist's slopes), `lightRow.test.ts` (the names of 5-7's sets).
+
+## NOT RUN
+The lock, seeds 1-12 and drawcheck: blocked in this session.
+
+## Owed
+- 5-5 and 5-9 climb too, but have no `crown` row, so their ground still comes along.
+- 5-5 near x 6,600: a much fainter step is left to the right of the cured one.
+- The six new pictures have no row in the master catalog.
+- The fading foot has no test of its own: it was judged on stills.
