@@ -30,12 +30,12 @@ Never by chance: the same ones wake every time, on every try. Never by color alo
 | | Clock | What | Open or shared |
 |---|---|---|---|
 | 1 | 0:00 | Up out of the hole, out of the arms of 7-4's doorkeeper, into light. Nobody. "I'm the loudest thing in these ruins. That has never happened before." *(built)* His own steps, very loud | shared |
-| 2 | 0:10 | The first sleeper, thick dust. There is no way to go wrong. A knock; nothing; he turns to go; a petal rolls past him | shared |
+| 2 | 0:10 | The first sleeper, thick dust. There is no way to go wrong. **He knocks and holds out his paw, because he knows by now. A breath. The present drops one step beside it.** (Ruled 4:11 PM: "he turns away, and behind his back it answers" is told once in this world, in 7-1) | shared, RULED |
 | 3 | 0:20 | Two side by side, one dusty, one clean. The clean one wakes: the flower. The moss goes up. **The laugh, inside 30 s** | shared |
-| 4 | 0:32 | A gap with cracked tiles. A crack gives a breath late, he knows it from 7-1. FLAG | shared |
+| 4 | 0:32 | A gap with cracked tiles. **A crack holds 1.1 s, as everywhere in World 7** (ruled 4:11 PM); the breath belongs to faces only. FLAG | shared |
 | **5** | 0:40 to 1:50 | **THE HEART: three rooms, each a little more. Second reading in the second room, third in the third. FLAG after each** | **OPEN** |
 | 6 | 1:50 | The three at their own door, the last stretch, everything of the hall in one picture | open: how he gets there. Shared: it ends here |
-| 7 | 2:15 | **They stop at the sill. They don't go over it.** He goes, looks back. A breath. Three mosses up, the flower first | shared, RULED |
+| 7 | 2:15 | **They stop at the sill. They don't go over it.** He goes, looks back. A breath. Three mosses up, the flower first. It is the first late goodbye in the world: 7-4's doorkeeper is asleep when he looks back | shared, RULED |
 | 8 | 2:25 | The word on the wall: FLOOR. Then the built halfway scene. **The statue that says nothing has thick dust on its feet** | shared |
 
 ## What the heart must do, whichever it is

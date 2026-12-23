@@ -38,6 +38,13 @@ His words: `w7-choice/matt-picks.txt` on the lead's branch. **Picked as we had t
 - *(Proposal)* The one with the chip in his hat has a small white flower in his moss instead.
 - *(Seen, for whoever paints 7-3's carving)* `w7-carvings/README.md` has panthers and "the oldest, with a stick" among the walking ten. Of the ten friends the cat can be the first; the second needs a name, I'd say the elephant.
 
+### RULED 4:11 PM, from DIRECT-52's reading of 7-1 to 7-6 as one evening (`qa-reports/W7-ONE-EVENING/`, t-direct-52)
+- **The world's joke is told ONCE, in 7-1:** he asks, nothing, he turns away, and behind his back it answers. After that every opening plays with what he now knows. **7-3:** he pushes the chair and steps aside at once, without looking. **7-5:** he knocks and holds out his paw; a breath; the present drops one step beside it. **7-6:** an empty hall and the first picture, no pillar, no tiles.
+- **7-3's last climb asks "who did you sit down next?"** and doesn't hurry him. "It goes, don't stop" belongs to 7-2 alone. DIRECT-54 has the wall.
+- **7-4's doorkeeper is asleep when Pokey looks back.** So the three mosses at the end of 7-5 are the first late goodbye. And the great head sleeps until he leans: the one place in 7-4 where he can rest as long as he likes.
+- **A crack holds 1.1 s everywhere.** The breath, 2.0, belongs to faces. The floors he digs in 7-6 keep their 2.0 and must look like earth, not like cracked tiles.
+- **7-4's slide is 110 s,** so the level is about 3:26 with a ride; how much of it stays is Matt's to say. The head keeps the lean for the next floor, in all three ideas.
+
 ### What stays, whatever he chooses
 The breath and the law. The sentence, a word at each exit. **The stone bird** at the end of 7-2. **The ten chairs and the eleventh. The ten friends and the gap,** on 7-8's wall. **The arms that close** in 7-7. The great face asleep in the tree (7-1, 7-3, 7-7) and "THAT'S THE FACE!" in 7-9. The hand at the end of 7-6. The one who is always first to lift his moss. Her note in 7-2, the bear, the Thorn Gate, the album. His slide, whole.
 
@@ -68,7 +75,7 @@ The breath and the law. The sentence, a word at each exit. **The stone bird** at
 | 7-1 to 7-2 | the court from a window | the foot of an old wall, water running inside it | yes |
 | 7-2 to 7-3 | the bird | the bird sets him down beside a chair on its back | as before, the best one |
 | 7-3 to 7-4 | the plain chair at the top | the sign, the floor gives way, **the slide, and at its foot something round opens one eye** | yes: the slide ends ON the head |
-| 7-4 to 7-5 | the statue puts him up through the hole he fell down | noon, a long hall, everybody asleep | yes, and quiet after loud |
+| 7-4 to 7-5 | the statue puts him up through the hole he fell down | noon, a long hall, everybody asleep | yes, and quiet after loud. He looks back down: the doorkeeper is asleep |
 | 7-5 to 7-6 | three hats at their door; the halfway scene | a long, sound, empty hall | yes |
 | 7-7 to 7-8 | the arms close | sunset, two doors, and somebody in a hat already there | yes |
 | 7-8 to 7-9 | fault D | the hall inside the tower | yes |
