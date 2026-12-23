@@ -30,11 +30,11 @@ const up = (y: number) => Y64.bed - y;
 
 /** the lead's words for 6-4, verbatim (briefs-1223/direct-64.txt and his ruling D of 12-23): the one place a test holds them */
 const WORDS = {
-  door: "You dig. I'll sit on this door. It's a very important door.", dig: "That's mud, not a wall. Dig!", crab: 'Sorry! Was this your wall?', chair: 'One chair. He eats lunch by himself.',
+  door: "You dig. I'll sit on this door. It's a very important door.", dig: "That's mud, not a wall. Dig!", crab: 'Sorry! Was this your wall?',
   sea: 'I think I let the sea in.', mud: "It's awake. Swim!", stay: "Let's stay till it's dark.", she: "She's waiting.",
 } as const;
 type Word = keyof typeof WORDS;
-const WHO: Record<Word, 'Dot' | 'Pokey' | undefined> = { door: 'Dot', dig: undefined, crab: 'Pokey', chair: 'Pokey', sea: 'Pokey', mud: 'Pokey', stay: 'Dot', she: 'Pokey' };
+const WHO: Record<Word, 'Dot' | 'Pokey' | undefined> = { door: 'Dot', dig: undefined, crab: 'Pokey', sea: 'Pokey', mud: 'Pokey', stay: 'Dot', she: 'Pokey' };
 const ON: Partial<Record<Word, string>> = { crab: mudOpen('crab'), sea: tideMoves('sea', 0), mud: tideRests('sea', 0), stay: DOT_WAKES, she: DOT_WAKES };
 
 test('the registry: 6-4 is its hand-made file on both settings; its row, journal and clue as the lead gave them', () => {
@@ -154,7 +154,15 @@ test('the crux cannot be gone round (the lead, 12-23): the keel stands down to t
   // (two jumps rise 218 at the most: the plank after next is out of reach but the one straight over him, on his own side)
   assert.ok(KEEL_64.top - PLANKS_64[PLANKS_64.length - 2][2] > 218, 'the last plank can be skipped');
   assert.equal(all('normal', 'floors').filter((f) => f.crumble).length, 5);
-  // (old planks on two ropes, never a stump in the air: the lead, 12-23)
+  // (old planks on two ropes, never a stump in the air: the lead, 12-23; and every deck stands on two posts that reach the ground under it)
+  for (const s of SETTINGS) {
+    const posts = (all(s, 'water')[0] as { dress?: ReadonlyArray<{ n: string; x: number; foot?: number }> }).dress!.filter((d) => d.n === 'stilt');
+    for (const f of all(s, 'floors').filter((q) => q.thin === 40)) {
+      const mine = posts.filter((d) => d.x > f.x0 && d.x < f.x1);
+      assert.equal(mine.length, 2, `${s}: the deck at x ${f.x0}`);
+      for (const d of mine) assert.ok(all(s, 'floors').some((g) => g !== f && d.x > g.x0 && d.x < g.x1 && Math.abs(g.y + 6 - d.foot!) < 1), `${s}: the post at x ${d.x} ends in the air`);
+    }
+  }
   for (const s of SETTINGS) for (const f of all(s, 'floors').filter((q) => q.crumble)) assert.equal(f.planks, true, `${s}: x ${f.x0} hangs on nothing`);
 });
 

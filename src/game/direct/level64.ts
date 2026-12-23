@@ -27,7 +27,7 @@ import { tideMoves, tideRests } from '../tide.ts';
 
 /** the level's lines by their dotLinesData id (the lead's words, 12-23: a change is a text edit in that one row) */
 export const LINE_IDS_64 = {
-  door: 'say.6-4.door', dig: 'say.6-4.dig', crab: 'say.6-4.crab', chair: 'say.6-4.chair', sea: 'say.6-4.sea', mud: 'say.6-4.mud', stay: 'say.6-4.stay', she: 'say.6-4.she',
+  door: 'say.6-4.door', dig: 'say.6-4.dig', crab: 'say.6-4.crab', sea: 'say.6-4.sea', mud: 'say.6-4.mud', stay: 'say.6-4.stay', she: 'say.6-4.she',
 } as const;
 const line = (id: string): string => {
   const r = DOT_LINES.find((q) => q[0] === id);
@@ -67,8 +67,8 @@ export function build64(s: Setting): DirectLayout {
     if (hi - lo >= 50 && hi - lo < 90) throw new Error(`6-4: the wood at x ${x0} is ${hi - lo} px deep: under 50, or 90 and more`);
     return { x0, x1, y: y(hi), thin: hi - lo, ...o };
   };
-  /** old boards on two lianas, to stand on with the sea in: what hangs in the air says what it hangs from */
-  const board = (x0: number, x1: number): Floor => ({ x0, x1, y: y(763), thin: 40, hung: 'board' });
+  /** a deck to stand on with the sea in: boards on two posts of the wreck, down to the ground, dry and wet (never on a liana: leaves are what he climbs) */
+  const board = (x0: number, x1: number): Floor => ({ x0, x1, y: y(763), thin: 40 });
   const wall = (w: { x0: number; x1: number; floor: number }) => over(w.x0, w.x1, w.floor + HOLE, TOP);
   const f = (x: number, up: number) => ({ x, floor: y(up) });
   // ── the ground, end to end: [to, up], and a puddle is [to, 'puddle']
@@ -125,7 +125,7 @@ export function build64(s: Setting): DirectLayout {
       prints: [{ x0: 360, x1: 2150, y0: y(560), y1: y(150) }, { x0: 3700, x1: 15426, y0: y(560), y1: y(150) }],
       digs: [
         { id: 'first', kind: 'wall', x0: 1460, x1: 1560, top: y(560), floor: y(430), holds: 'petal', light: 'right' },
-        { id: 'spoon', kind: 'mound', x0: 1790, x1: 1890, top: y(430), floor: y(340), holds: 'spoon', lies: { x: 5360, floor: y(430), top: 90 } },
+        { id: 'spoon', kind: 'mound', x0: 1790, x1: 1890, top: y(430), floor: y(340), holds: 'spoon' },
         { id: 'crab', kind: 'wall', x0: 2160, x1: 2250, top: y(380), floor: y(250), holds: 'crab' },
         { id: 'stern', kind: 'wall', x0: 3510, x1: 3610, top: y(380), floor: y(250), light: 'right' },
         { id: 'root', kind: 'wall', x0: 7506, x1: 7616, top: y(435), floor: y(305), holds: 'petal', light: 'right' },
@@ -148,7 +148,9 @@ export function build64(s: Setting): DirectLayout {
         { x: DOOR_64.spawn, text: LINES_64.door, story: 'Dot', beforeX: 840, passX: 970 },
         { x: 980, text: LINES_64.dig, teach: true, warn: true, unless: 'dug:first', beforeX: 1460, passX: 1600 },
         { x: 2100, text: LINES_64.crab, story: 'Pokey', on: mudOpen('crab') },
-        { x: 5260, text: LINES_64.chair, story: 'Pokey', band: [y(480), y(350)], beforeX: 5640 },
+        // (OWED with ART-W6's painted chair and table, x 5360 on the hill; until they stand there nobody speaks of them (the lead, 12-23). Then: chair: 'say.6-4.chair'
+        //  in LINE_IDS_64, { x: 5260, text: LINES_64.chair, story: 'Pokey', band: [y(480), y(350)], beforeX: 5640 } here, and on the spoon's dig
+        //  lies: { x: 5360, floor: y(430), top: 90 })
         { x: 8926, text: LINES_64.sea, story: 'Pokey', on: tideMoves('sea', 0) },
         // (a band is read 48 px under his feet: this one is gone when he stands on the crux's flag rock)
         { x: 1600, text: LINES_64.mud, story: 'Pokey', on: tideRests('sea', 0), beforeX: CRUX_64.at, band: [y(710), y(0)] },
@@ -157,6 +159,12 @@ export function build64(s: Setting): DirectLayout {
       ],
     },
   ];
+  // (their posts: pictures, hung on the first puddle's row, which draws them wherever they stand)
+  const every = beats[0].floors!, posts = every.filter((q) => q.thin === 40).flatMap((q) => [0.2, 0.8].map((k, i) => {
+    const x = Math.round(q.x0 + (q.x1 - q.x0) * k), under = Math.min(...every.filter((g) => g !== q && g.y > q.y + 40 && x > g.x0 && x < g.x1 && !g.crumble).map((g) => g.y));
+    return { n: 'stilt' as const, x, b: q.y + 14, w: 18, foot: under + 6, v: (i % 2) as 0 | 1 };
+  }));
+  water[0] = { ...water[0], dress: posts };
   return { width: Y64.width, height: Y64.height, spawn: { x: DOOR_64.spawn, floor: y(DOOR_64.start) }, exit: { x: DOOR_64.x, floor: y(DOOR_64.up) }, flagsMet: true, beats };
 }
 export const LEVEL_64: DirectLevel = { id: '6-4', layouts: [{ normal: build64('normal'), easy: build64('easy') }] };
