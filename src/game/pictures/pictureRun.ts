@@ -55,12 +55,13 @@ export class PictureRun {
   /** the whole screen is the picture's: the stage behind it need not be drawn */
   get full(): boolean { return this.phase === 'play' || this.phase === 'hold'; }
 
-  step(dt: number, way: Way | null) {
+  step(dt: number, way: Way | null, tap = false) {
     this.t += dt;
     const go = (p: PictureRun['phase']) => { this.phase = p; this.t = 0; };
     if (this.phase === 'in') { if (this.t >= FRAME.grow) go('play'); }
     else if (this.phase === 'play') {
       this.played += dt;
+      if (tap) this.game.tap?.();
       const said = this.game.step(dt, way);
       for (const what of said) if (this.log.length < 4000) this.log.push({ t: this.played, what });
       if (this.game.done) go('hold');

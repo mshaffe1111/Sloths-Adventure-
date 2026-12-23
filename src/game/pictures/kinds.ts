@@ -13,7 +13,7 @@ const DIG_SOUND: Readonly<Record<DigEvent, () => void>> = {
   dig: () => sound.playStep(), seed: () => sound.playFruitPickup(), wobble: () => sound.playRockWarn(), fall: () => {}, land: () => sound.playRock(),
   one: () => sound.playFlowerPickup(4), two: () => sound.playSuperHeart(), rub: () => { sound.playPuzzle('reset'); }, drawn: () => sound.playRespawn(),
   eyes: () => {}, out: () => sound.playCrumble(), wake: () => sound.playCrumble(), carve: () => { sound.playPuzzle('drop'); }, away: () => sound.playWhoosh(), leave: () => {}, done: () => sound.playShrineUnlocked(),
-  face: () => sound.playStoneHears(), bump: () => sound.playRockWarn(),
+  face: () => sound.playStoneHears(), bump: () => sound.playRockWarn(), call: () => sound.playFruitWhistle(0.3),
 };
 class DigPicture implements PictureGame<DigEvent> {
   readonly game: DigGame;
@@ -23,6 +23,7 @@ class DigPicture implements PictureGame<DigEvent> {
   get done() { return this.game.done; }
   get squares() { return this.game.squares; }
   step(dt: number, way: Way | null) { const ev = this.game.step(dt, way); for (const e of ev) DIG_SOUND[e](); return ev; }
+  tap() { this.game.call(); }
   draw(ctx: CanvasRenderingContext2D, cell: number, m: Material, show?: PictureShow) { drawDig(ctx, this.game, cell, m, show); }
   drawPiece(ctx: CanvasRenderingContext2D, q: Square, m: Material) { drawDigPiece(ctx, this.game, q, m); }
   drawHim(ctx: CanvasRenderingContext2D, m: Material, at: { x: number; y: number } | null, whole: number, rubbing: boolean) {

@@ -6,6 +6,7 @@
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { Platform } from '../types.ts';
 import { sound } from '../audio.ts';
+import { drawGreatFinger, drawGreatPalm } from './greatHandArt.ts';
 import { FACE, GATE, breathNow, faceLook, stoneLook, shineHead, shineWalls, SHINE, newFaceRun, stepFace, drowse, type FaceEvent, type FaceLaid, type FaceRun } from '../faceStone.ts';
 import { drawDust, drawFaceStone, drawGate, drawGroove, drawOwnGroove, drawShine, drawWallShine } from '../faceArt.ts';
 import { liftOver } from '../puzzlePlay.ts';
@@ -123,6 +124,7 @@ export class FacePiece implements StagePiece {
         drawShine(ctx, s.x, s.width, lit, s.y);
         drawWallShine(ctx, Math.min(a.x, s.x), Math.max(a.x + a.width, s.x + s.width) - Math.min(a.x, s.x), SHINE.wide, walls.y, s.y, walls.u, r.t);
       }
+      if (l.hand) { this.drawHand(ctx, l, a, s, i, look.light, r.t, host); return; }
       // (a finger that bent away takes its pole down with it)
       const sunk = a.broken ? this.sunk[i] ?? 0 : 0, down = 0.5 * SHINE.g * sunk * sunk;
       if (sunk > SHINE.sinks) { drawFaceStone(ctx, s.x, s.y, s.width, l.baseY + FACE.h, stoneLook(r), his); return; }
@@ -137,6 +139,19 @@ export class FacePiece implements StagePiece {
       drawFaceStone(ctx, s.x, s.y, s.width, l.baseY + FACE.h, a === s ? look : stoneLook(r), his);
       if (a === s) drawOwnGroove(ctx, s.x, s.y, s.width, look.light);
     });
+  }
+  /** the great hand: its finger, which bends away under him and goes down into the hole, and its palm coming up out of it */
+  private drawHand(ctx: CanvasRenderingContext2D, l: FaceLaid, a: Platform, s: Platform, i: number, light: number, t: number, host: PieceHost) {
+    const sunk = a.broken ? this.sunk[i] ?? 0 : 0, heard = this.runs[i].phase === 'shut' ? 0 : this.runs[i].phase === 'breath' ? light : 1;
+    drawGreatPalm(ctx, s.x, s.y, s.width, l.baseY + FACE.h, heard);
+    if (sunk > SHINE.sinks) return;
+    const foot = l.shines?.from ?? a.y + 460, on = host.standingOnId === l.ask, fall = 0.5 * SHINE.g * sunk * sunk;
+    ctx.save();
+    // (it does not break off: it bends back and goes down into its hole, and stays in it: never over the rock beside it)
+    ctx.beginPath(); ctx.rect(a.x - 3, a.y - 40, a.width + s.width + 8, foot - a.y + 40); ctx.clip();
+    if (sunk) { ctx.translate(a.x + a.width, a.y + 420 + fall); ctx.rotate(Math.min(1, sunk / SHINE.sinks) * 0.2); ctx.translate(-a.x - a.width, -a.y - 420); }
+    drawGreatFinger(ctx, a.x, a.y, a.width, foot + 20, heard, t, sunk ? 0 : on ? 1 : 0);
+    ctx.restore();
   }
 }
 
