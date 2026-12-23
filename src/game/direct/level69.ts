@@ -15,7 +15,7 @@
  *   8 THE CRUX              four heavy leaves, and each light shows another thing he knows: SWIM, RUN ACROSS, HANG STILL, FLY. He reads the place and
  *                           picks the move; while he hangs nothing shuts
  *   9 EVERYBODY             the great leaf sticks, and they come, one after another. Noon
- *  10 THE BELL              the walk to somebody's table
+ *  10 THE BELL              the walk to somebody's table; past the door, all but this one
  *
  * Heights are px OVER THE WATER (`up`). The leaves, the neighbours, the claw, the V, Flicker and the water are frozen pieces; a bad row throws. Dot is away.
  * Easy: the same places in the same order; gaps EASY_69 narrower, roots wider, a heart by every flag; the pieces' own Easy does the rest.
@@ -48,7 +48,7 @@ export function build69(s: Setting): { layout: DirectLayout; marks: Marks69 } {
   const easy = s === 'easy', beats: Beat[] = [];
   const marks: Marks69 = { beats: [], vines: {}, crux: { flag: 0, x0: 0, x1: 0 }, heron: { x: 0, ledge: 0 } };
   const gap = (n: number): number => (easy ? n - EASY_69.gap : n);
-  let x = 0, b: Beat = null!, w: { x0: number; kind: 'gray' | 'clear'; roots: Array<{ x0: number; x1: number; up: number }>; petals: Array<[number, number]> } | null = null;
+  let x = 0, exit = 0, b: Beat = null!, w: { x0: number; kind: 'gray' | 'clear'; roots: Array<{ x0: number; x1: number; up: number }>; petals: Array<[number, number]> } | null = null;
   const beat = (name: string): void => {
     b = { name, x0: x, x1: x, floors: [], petals: [], flags: [], hearts: [], says: [], water: [], roofLeaves: [], inDark: [], neighbours: [], clawRoots: [], theV: [], rings: [] };
     beats.push(b); marks.beats.push([name.split(' ')[0], x]);
@@ -100,7 +100,7 @@ export function build69(s: Setting): { layout: DirectLayout; marks: Marks69 } {
     const v1 = e[1] - 38, v2 = v1 + gap(375), v3 = v2 + gap(355);
     leaf('light1', v1, 292, w!.x0, v2 + 20, 'light'); leaf('nobody', v2, 238, v2 - 60, v3 + 40, 'light'); leaf('light3', v3, 190, v3 - 60, v3 + 330, 'light');
     petal((v1 + v2) / 2, 190, 60); petal((v2 + v3) / 2, 150, 60);
-    x = w!.x0 + 60; const o = root(60, 150, 24, true); sits('heron', o[0] + 75, 24);
+    x = w!.x0 + 60; const o = root(60, 150, 24, true); sits('otter', o[0] + 75, 24);
     x = v3 + 60; const m = root(90, 150, 24, true); sits('manatee', m[0] + 60, 24, true); root(120, 130, 40); root(136, 130, 24); shut(110); }
   { const [a] = ground([90, 66], [110, 104]); petal(a[0] + 50, 66); }
 
@@ -109,7 +109,7 @@ export function build69(s: Setting): { layout: DirectLayout; marks: Marks69 } {
   { const [a, , d] = ground([180, 66], [150, 150], [300, 240], [76, 66]); flag(a[0] + 70, 66); petal(d[0] + 90, 240); petal(d[0] + 210, 240); open();
     const v1 = x - 38, v2 = v1 + gap(452);
     leaf('high', v1, 332, w!.x0, v1 + 330, 'light'); leaf('far', v2, 246, v2 - 110, v2 + 390, 'light'); petal(v1 + 210, 250, 60);
-    x = v2 + 40; const r = root(100, 170, 24, true); sits('turtle', r[0] + 60, 24, true);
+    x = v2 + 40; const r = root(100, 170, 24, true); sits('otterBasket', r[0] + 80, 24, true);
     const h = r[1] + 90; b.neighbours!.push({ who: 'heron', x: h, face: 'left' }); marks.heron.x = h; x = h + 40 + gap(52); shut(0); }
   { const [, c, d, e] = ground([66, 66], [300, 246], [170, 160], [220, 66]); marks.heron.ledge = 246; petal(c[0] + 100, 246); petal(c[0] + 200, 246); petal(d[0] + 90, 160); flag(e[0] + 110, 66); }
 
@@ -183,13 +183,15 @@ export function build69(s: Setting): { layout: DirectLayout; marks: Marks69 } {
 
   // 10 THE BELL: the walk to somebody's table, flat on purpose
   beat('10 the bell');
-  { const [a] = ground([800, 66]); for (let i = 0; i < 7; i++) petal(a[0] - 220 + i * 110, 66); b.bell = { x: a[0] + 60, birds: true }; }
+  { const [a] = ground([720, 66]); for (let i = 0; i < 7; i++) petal(a[0] - 220 + i * 110, 66); b.bell = { x: a[0] + 60, birds: true }; exit = a[0] + 600; }
+  // ALL BUT THIS ONE: past the door, over the last of the gray, a leaf that never opens. It shakes. Somebody is holding it from under there (6-10)
+  { open(); const w0 = x; leaf('reaver', w0 + 90, 150, w0 + 30, w0 + 520, 'shut'); shut(560); ground([200, 66]); }
 
   for (const q of beats) {
     q.dark = [{ x0: q.x0, x1: q.x1, floor: Y(66) }];
     for (const k of ['petals', 'flags', 'hearts', 'says', 'water', 'floors', 'roofLeaves', 'inDark', 'neighbours', 'clawRoots', 'theV', 'rings'] as const) if (!(q[k] as unknown[]).length) delete q[k];
   }
-  return { layout: { width: x, height: HEIGHT, spawn: { x: 160, floor: Y(330) }, exit: { x: x - 200, floor: Y(66) }, dotAway: true, deeds: true, beats }, marks };
+  return { layout: { width: x, height: HEIGHT, spawn: { x: 160, floor: Y(330) }, exit: { x: exit, floor: Y(66) }, dotAway: true, deeds: true, beats }, marks };
 }
 
 const N = build69('normal'), E = build69('easy');
