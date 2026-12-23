@@ -9,7 +9,7 @@
 import '../../src/game/headlessDom.ts';
 import { RealPlay, withFixtureConfig, type Pad } from '../../src/game/realPlay.ts';
 import { DIRECT_LEVELS } from '../../src/game/direct/registry.ts';
-import { ALONG, ALONG_TOY, alongToyLayout } from '../../src/game/direct/alongHarness.ts';
+import { ALONG, ALONG_TOY, alongRoomsLayout, alongToyLayout } from '../../src/game/direct/alongHarness.ts';
 import { threadFixtureLevel } from '../../src/game/threadFixtureStage.ts';
 import { setDifficulty } from '../../src/game/difficulty.ts';
 import type { SentryPiece } from '../../src/game/pieces/sentryPiece.ts';
@@ -18,12 +18,12 @@ export type Goer = 'sure' | 'runs' | 'treads' | 'past' | 'child';
 /** where he stands at the door */
 export const AT = ALONG.door - 30;
 export interface Went { out: boolean; t: number; sinks: number; still: number; stillAt: number; hurt: number; log: SentryPiece['log'] }
-export function onAlong<R>(s: 'normal' | 'easy', fn: () => R): R {
-  setDifficulty(s); DIRECT_LEVELS[ALONG_TOY] = { id: ALONG_TOY, layouts: [{ normal: alongToyLayout('normal'), easy: alongToyLayout('easy') }] };
+export function onAlong<R>(s: 'normal' | 'easy', fn: () => R, rooms = false): R {
+  const lay = rooms ? alongRoomsLayout : alongToyLayout; setDifficulty(s); DIRECT_LEVELS[ALONG_TOY] = { id: ALONG_TOY, layouts: [{ normal: lay('normal'), easy: lay('easy') }] };
   try { return withFixtureConfig(threadFixtureLevel(ALONG_TOY), fn); } finally { delete DIRECT_LEVELS[ALONG_TOY]; setDifficulty('normal'); }
 }
 /** him in the hall, and a thumb for him; `each` after every frame */
-export function goer(each?: () => void) {
+export function goer(each?: () => void, cracks: ReadonlyArray<readonly [number, number]> = ALONG.cracks) {
   const r = new RealPlay(ALONG_TOY, 1), k = (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'sentry') as unknown as SentryPiece; r.safe = false;
   const q = { r, k, t: 0, still: 0, most: 0, at: 0,
     frame(pad: Pad = {}) { r.frame(pad); q.t += 1 / 30; if (Math.abs(r.p.vx) < 8 && r.p.grounded && !k.hall!.through) { q.still += 1 / 30; if (q.still > q.most) { q.most = q.still; q.at = r.p.x; } } else q.still = 0; each?.(); },
@@ -31,7 +31,7 @@ export function goer(each?: () => void) {
     /** to x; `hop(i)`: whether he hops tile i; out of a hole he always hops */
     to(x: number, hop: (i: number) => boolean = () => true, most = 25) {
       let j = 0, n = 0; while (Math.abs(r.p.x - x) > 10 && n++ < most * 30) {
-        const d = r.p.x < x ? 1 : -1, i = ALONG.cracks.findIndex(([a, b]) => { const lip = d > 0 ? a - r.p.x : r.p.x - b; return lip < 28 && lip > -4; }), deep = r.p.grounded && r.p.y > ALONG.floor + 20, up = r.p.grounded && ((i >= 0 && hop(i)) || deep);
+        const d = r.p.x < x ? 1 : -1, i = cracks.findIndex(([a, b]) => { const lip = d > 0 ? a - r.p.x : r.p.x - b; return lip < 28 && lip > -4; }), deep = r.p.grounded && r.p.y > ALONG.floor + 20, up = r.p.grounded && ((i >= 0 && hop(i)) || deep);
         if (up) j = deep ? 20 : 12; q.frame({ right: d > 0, left: d < 0, press: up || (deep && j === 8), jump: j-- > 0 });
       }
     },
