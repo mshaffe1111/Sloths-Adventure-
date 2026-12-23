@@ -142,8 +142,8 @@ function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
   // 7c ONE BREATH: the two of them on posts, both on an upright screen; from one basket to the next is one hop, and a hop is all there is time for
   const o = 11700, B = o + 1070;
   beat('7c one breath', o, B, {
-    floors: [ground(o, o + (easy ? 450 : 420), 90, true, true)], flags: [at(o + 150, 90)],
-    water: [gray(o + (easy ? 450 : 420), B, [[o + 530, o + 690, 48], [o + 800, o + 960, 70]])],
+    floors: [ground(o, o + (easy ? 442 : 420), 90, true, true)], flags: [at(o + 150, 90)],
+    water: [gray(o + (easy ? 442 : 420), B, [[o + 530, o + 690, 48], [o + 800, o + 960, 70]])],
     lunch: [{ x0: o + (easy ? 276 : 300), x1: o + 940, floor: up(60), at: [[o + (easy ? 195 : 270), up(90)], [o + 575, up(48)], [o + 845, up(70)]], otters: [{ x: o + 475, floor: up(28), post: 62 }, { x: o + 745, floor: up(28), post: 62 }], ...(easy ? {} : { free: SHORT }) }],
     petals: [petal(o + 40, 90), ...arc(o + 420, o + 530, 90, 48), ...arc(o + 690, o + 800, 48, 70), petal(o + 1015, 90, 100)],
   });
