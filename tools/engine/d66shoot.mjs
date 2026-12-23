@@ -2,7 +2,7 @@
  * Stills of 6-6 (DIRECT-58) on the real page at phone size, 2x:
  *   node tools/engine/d66shoot.mjs <out dir> <upright|sideways|both> <scenes.json> [port] [easy]
  * A scene: { name, beat, x, up?, do?: [[keys, ms], ...] }: in the whole level, him stood `x` px past the start of beat `beat` (level66.ts MARKS_66), `up` px over the ground, then each
- * of `do` in turn: keys held (an array, empty for standing still) that long. (d62shoot.mjs's harness; the clock is held, so a still is of that moment.)
+ * of `do` in turn: keys held (an array, empty for standing still) that long, or till he is `{ to }` px past the beat's start. `film: ms`: a picture every so many ms on the way, too. (d62shoot.mjs's harness; the clock is held, so a still is of that moment.)
  */
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -49,7 +49,14 @@ async function shoot(shape) {
       Object.assign(p, { x: x0 + x, y: 770 - up, vx: 0, vy: 0, grounded: true, climbing: false, hanging: false, facing: 1, invincibleTimer: 0 }); e.lives = 9; e.hearts = 5;
     }, { ...q, x0: marks[q.beat - 1] });
     await step(300);
-    for (const [keys, ms] of q.do ?? []) { for (const k of keys) await page.keyboard.down(k); await step(ms); for (const k of keys) await page.keyboard.up(k); }
+    let n = 0, since = 0;
+    const roll = async (ms) => { for (let u = 0; u < ms; u += 100) { await step(100); since += 100; if (q.film && since >= q.film) { since = 0; await page.screenshot({ path: path.join(outDir, `${q.name}-${shape}${easy ? '-easy' : ''}-f${String(n++).padStart(2, '0')}.jpg`), type: 'jpeg', quality: 88 }); } } };
+    const xNow = () => page.evaluate(() => window.__engine().player.x);
+    for (const [keys, ms] of q.do ?? []) {
+      for (const k of keys) await page.keyboard.down(k);
+      if (typeof ms === 'number') await roll(ms); else for (let i = 0; i < 120 && (await xNow()) < marks[q.beat - 1] + ms.to; i++) await roll(100);
+      for (const k of keys) await page.keyboard.up(k);
+    }
     const file = path.join(outDir, `${q.name}-${shape}${easy ? '-easy' : ''}.jpg`);
     await page.screenshot({ path: file, type: 'jpeg', quality: 88 }); shots++;
     console.log(path.basename(file), JSON.stringify(await page.evaluate(() => { const p = window.__engine().player; return { x: Math.round(p.x), y: Math.round(p.y), swim: !!p.swim, lives: window.__engine().hearts }; })));

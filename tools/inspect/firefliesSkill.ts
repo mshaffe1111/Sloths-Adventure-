@@ -20,8 +20,10 @@ interface Bot {
   e: { pieces?: ReadonlyArray<{ kind: string }>; standingOnId: number };
   sim: { p: PlayerState; platforms: Platform[]; stage: { openWater?: ReadonlyArray<{ kind: string; x0: number; x1: number; y: number }> } };
   way: number;
-  prog: { target(p: PlayerState, ahead: number): { x: number; y: number } | null; relocate?(p: { x: number; y: number }, level?: boolean): void };
+  prog: { target(p: PlayerState, ahead: number): { x: number; y: number } | null; relocate?(p: { x: number; y: number }, level?: boolean): void; pts?: ReadonlyArray<{ x: number; y: number }> };
 }
+/** the circle he is dropping into */
+const dropping = new WeakMap<object, { x: number; r: number }>();
 /** where he left his way for a lantern, and which */
 const offWay = new WeakMap<object, { x: number; i: number; back?: boolean }>();
 export function firefliesBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
@@ -29,12 +31,26 @@ export function firefliesBotStep(bot: unknown): { pad: Pad; wait?: true } | null
   if (!FIREFLIES_SKILL.on || !w) return null;
   const p = b.sim.p, to = b.prog.target(p, 200), dir: -1 | 1 = to && Math.abs(to.x - p.x) > 16 ? (to.x > p.x ? 1 : -1) : b.way < 0 ? -1 : 1;
   const on = (d: number): Pad => (d > 0 ? { right: true } : { left: true });
+  // LET GO: up on a limb with one of Flicker's circles under its lip and no limb further on, he walks off it, and steers for the middle as he falls
+  const under = dropping.get(b);
+  if (under && !p.grounded && !p.swim && !p.climbing) { const d = under.x - p.x; return { pad: Math.abs(d) > under.r * 0.55 ? on(d) : {} }; }
+  dropping.delete(b);
   if (p.grounded && !p.climbing && !p.swim) {
+    const limb = b.sim.platforms.find((q) => q.id === b.e.standingOnId), lip = limb ? (dir > 0 ? limb.x + limb.width : limb.x) : NaN;
+    const drop = w.lanterns.find((q) => q.lit && q.k > 0.96 && q.to === undefined && q.water && limb && limb.y < q.water.y - 120 && Math.abs(lip + dir * 34 - q.water.x) < q.r - 20);
+    if (drop && Math.abs(lip - p.x) < 260 && !notIn(b)) { dropping.set(b, { x: drop.water!.x, r: drop.r }); return { pad: on(dir) }; }
+    // (Flicker's boat is on its way to him, where he stands: he waits for it at the lip)
+    const come = w.lanterns.find((l) => l.to !== undefined && l.lit && w.waitsFor(p, b.sim.platforms, l) !== null);
+    if (come) {
+      const at = w.waitsFor(p, b.sim.platforms, come)!, f = b.sim.platforms.find((q) => q.id === b.e.standingOnId);
+      if ((come.to! - come.x0) * dir > 0 && f && (come.to! - f.x) * dir > f.width && Math.abs(come.x - at) > 8 && (dir > 0 ? f.x + f.width - p.x : p.x - f.x) < 60) return { pad: {}, wait: true };
+    }
     // (he left his way to stand by one behind bars: back to where he left it, and on)
     const left = offWay.get(b);
     if (left !== undefined && w.lanterns[left.i].lit && w.lanterns[left.i].row.x < p.x) offWay.delete(b);
     else if (left !== undefined && w.lanterns[left.i].lit && w.lanterns[left.i].k > 0.96) {
-      if (!left.back && !barredAhead(b)) offWay.delete(b);
+      // (nor when his way goes up from here: he turns to it where he stands)
+      if (!left.back && (!barredAhead(b) || wayHere(b))) { offWay.delete(b); b.prog.relocate?.(p, true); }
       else if (((left.back = true), Math.abs(p.x - left.x) > 24)) return { pad: on(left.x - p.x) };
       else { offWay.delete(b); b.prog.relocate?.(p, true); }
       return null;
@@ -70,7 +86,19 @@ export function firefliesBotStep(bot: unknown): { pad: Pad; wait?: true } | null
   }
   return low ? { pad: { ...on(dir), ...down } } : null;
 }
+/** his way has a point within a few steps of him, on this floor */
+const wayHere = (b: Bot): boolean => !!b.prog.pts?.some((q) => Math.abs(q.x - b.sim.p.x) < 70 && Math.abs(q.y - b.sim.p.y) < 40);
 /** a wall stands between him and the lip ahead: there is no going in from here, however light the water past it is (the way on is another) */
+/** nothing for the light's own skill here (firsttimer.ts pad): bars stand before the lip, or he is up on a limb and his way goes on along the next one, over the water */
+export function notIn(bot: unknown): boolean {
+  if (barredAhead(bot)) return true;
+  const b = bot as Bot, p = b.sim.p;
+  if (!b.e.pieces?.some((q) => q.kind === 'fireflies') || !p.grounded) return false;
+  const f = b.sim.platforms.find((q) => q.id === b.e.standingOnId), w = b.sim.stage.openWater?.find((q) => p.x > q.x0 - 200 && p.x < q.x1);
+  if (!f || !w || f.y > w.y - 120) return false;
+  const dir = b.way < 0 ? -1 : 1, lip = dir > 0 ? f.x + f.width : f.x;
+  return b.sim.platforms.some((q) => q !== f && q.type === 'solid' && q.width >= 60 && Math.abs(q.y - f.y) < 110 && ((dir > 0 ? q.x : q.x + q.width) - lip) * dir > 4 && ((dir > 0 ? q.x : q.x + q.width) - lip) * dir < 330);
+}
 export function barredAhead(bot: unknown): boolean {
   const b = bot as Bot, p = b.sim.p;
   if (!b.e.pieces?.some((q) => q.kind === 'fireflies') || !p.grounded) return false;

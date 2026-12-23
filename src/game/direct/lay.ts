@@ -797,6 +797,9 @@ export interface DirectLayout {
   /** put-backs at one piece before Dot says the move it asks (helpRung.ts; both settings). Unset: the world's own (fallPrice.ts WORLD_HELP_AT: World 5, 2),
    *  else 3 */
   helpAt?: number;
+  /** (ENG-W6LIGHTS) DOT IS AWAY for the whole level: she never flies in, and none of the engine's own lines are said (her move after put-backs, the first
+   *  dark, a piece's tip). Only the level's lines are, each by its speaker (Say.story, never 'Dot': checked), and the locked exit's */
+  dotAway?: true;
   beats: Beat[];
   /** the words the stage's count is said in (the counter and the end card: "Grandma's things"); unset: the world's own (stagePlan.ts) */
   count?: { one: string; many: string };
@@ -1436,6 +1439,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     //  3-9's "Can we hurry?" was about the salamander laid in its beat and closed 2 s after it showed)
     for (const s of b.says ?? []) {
       for (const id of s.about ?? []) if (!levelWants.some((w) => w.id === id)) throw new Error(`direct level ${config.id}: line '${s.text}' in beat '${b.name}': it is about '${id}', no want of this level (${levelWants.map((w) => w.id).join(', ') || 'none'})`);
+      if (L.dotAway && (!s.story || s.story === 'Dot')) throw new Error(`direct level ${config.id}: line '${s.text}' in beat '${b.name}': Dot is away on this level: name who says it (story)`); // (ENG-W6LIGHTS)
       const waits = waitFault(s, levelMoments); // ENG-W5T
       if (waits) throw new Error(`direct level ${config.id}: line '${s.text}' in beat '${b.name}': ${waits}`);
       if (s.on !== undefined && !levelMoments.has(s.on)) throw new Error(`direct level ${config.id}: line '${s.text}' in beat '${b.name}': it waits on '${s.on}', no moment this level's wants publish, nor its other rows (${[...levelMoments].join(', ') || 'none'})`);
@@ -1899,6 +1903,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     ...(water.length ? { openWater: water } : {}), // (ENG-SWIM)
     ...(rings.length ? { ringsUp: rings } : {}), // (ENG-W6A)
     ...(fireflies.length ? { fireflies } : {}), // (ENG-W6LIGHTS)
+    ...(L.dotAway ? { dotAway: true as const } : {}), // (ENG-W6LIGHTS)
     ...(theV.length ? { theV } : {}), // (ENG-W6A)
     ...(clawRoots.length ? { clawRoots } : {}), // (ENG-W6CLAW)
     ...(digs.length ? { softMud: digs } : {}), ...(dotRows.length ? { dotPlaces: dotRows } : {}), ...(jacks.length ? { jackfruit: jacks } : {}), ...(bells.length ? { bells } : {}), // (ENG-W6MUD)

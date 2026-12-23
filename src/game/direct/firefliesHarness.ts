@@ -71,7 +71,7 @@ export function glowToyLayout(_setting: Setting): DirectLayout {
 export const REST_ROW = {
   one: { x0: 760, x1: 2060, lights: [1060, 1760], r: 320, root: [1370, 1470] as const },
   /** the wide pool: the pod boat's way, and the bunches on it: over him, low, over him */
-  wide: { x0: 2560, x1: 4760, from: 2720, to: 4600, r: 190, stand: [2430, 2548] as const, over: [3240, 4300], low: 3760 },
+  wide: { x0: 2560, x1: 4760, from: 2720, to: 4600, r: 190, stand: [2430, 2548] as const, over: [3200, 4300], low: 3860, /** a root in the boat's road, a flag on it */ root: [3480, 3600] as const },
   roots: { x0: 5260, first: 5400, w: 170, every: 290, n: 5, x1: 6860 },
   settle: [7150, 7750] as const, width: 8250,
 } as const;
@@ -87,8 +87,8 @@ export function restToyLayout(_setting: Setting): DirectLayout {
         fireflies: { night: 0.32, bunches: [{ x: T.one.lights[0], y: TOP - 104, light: 'under0' }, { x: T.one.lights[1], y: TOP - 34, light: 'under1' }] },
       },
       {
-        name: 'B the pod boat', x0: T.one.x1 + 120, x1: T.wide.x1 + 120, floors: [bed(T.wide), land(T.wide.x1, T.roots.x0)], flags: [{ x: T.one.x1 + 140, floor: LAND }],
-        water: [{ kind: 'gray', x0: T.wide.x0, x1: T.wide.x1, y: TOP, bed: BED, lights: [{ id: 'boat', x: T.wide.from, to: T.wide.to, secs: (T.wide.to - T.wide.from) / 98, r: T.wide.r, from: 'none' }] }],
+        name: 'B the pod boat', x0: T.one.x1 + 120, x1: T.wide.x1 + 120, floors: [bed(T.wide), land(T.wide.x1, T.roots.x0)], flags: [{ x: T.one.x1 + 140, floor: LAND }, { x: (T.wide.root[0] + T.wide.root[1]) / 2, floor: TOP - 22 }],
+        water: [{ kind: 'gray', x0: T.wide.x0, x1: T.wide.x1, y: TOP, bed: BED, roots: [{ x0: T.wide.root[0], x1: T.wide.root[1], up: 22 }], lights: [{ id: 'boat', x: T.wide.from, to: T.wide.to, secs: (T.wide.to - T.wide.from) / 98, r: T.wide.r, from: 'none' }] }],
         fireflies: {
           night: 0.4, lanterns: [{ x: T.wide.from, y: TOP - 66, light: 'boat', stand: T.wide.stand }],
           bunches: [...T.wide.over.map((x) => ({ x, y: TOP - 140, dims: 'boat' })), { x: T.wide.low, y: TOP - 30, dims: 'boat' }],

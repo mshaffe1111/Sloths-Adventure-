@@ -41,6 +41,7 @@ const bugs = (r: RealPlay) => inner(r).pieces.find((q) => q.kind === 'fireflies'
 const run = (r: RealPlay, secs: number, pad: Pad = {}, step?: () => void) => { for (let i = 0; i < Math.round(secs * 30); i++) { r.frame(pad); step?.(); } };
 function put(r: RealPlay, x: number, y = 765) { r.p.x = x; r.p.y = y; r.p.vx = r.p.vy = 0; r.p.grounded = false; r.p.swim = undefined; r.p.leapt = undefined; r.p.invincibleTimer = 0; }
 const start = (id: string, x: number, y?: number) => { const r = new RealPlay(id, 1); r.safe = false; put(r, x, y); return r; };
+const platformUnder = (r: RealPlay) => r.platforms.find((q) => q.type === 'solid' && !q.bed && r.p.x >= q.x - 10 && r.p.x <= q.x + q.width + 10 && Math.abs(q.y - r.p.y) < 8);
 const backs = (r: RealPlay) => { const c = { n: 0 }, e = inner(r), was = e.pricedFall.bind(e); e.pricedFall = (...a) => { c.n++; return was(...a); }; return c; };
 
 test('a bunch: a touch scatters it and the place goes darker; still, one, two, five are home inside 2 s; walking off then is no bump', () => {
@@ -146,6 +147,53 @@ test('the pod boat: it leaves when he gets in, waits when he falls behind, hurri
     dims.forEach((b, i) => { b.home = false; b.u.fill(0); run(r, 1.4, {}, () => { r.p.vx = 60; r.p.x = l.x; for (const q of dims.slice(0, i + 1)) q.since = -1; }); assert.ok(l.k < k && Math.abs(l.k - bumped(i + 1)) < 0.02, `${s}: bump ${i + 1}: ${l.k.toFixed(2)}`); k = l.k; });
     assert.equal(k, 0, `${s}: three are too many`);
   });
+});
+
+test('the boat comes to whatever he stands on: fall anywhere on its way, and he is set down with it beside him and can go on', () => {
+  each(REST_TOY, (s) => {
+    const T = REST_ROW.wide;
+    for (let x = T.x0 + 60; x < T.x1 - 40; x += 180) {
+      if (x > T.root[0] - 20 && x < T.root[1] + 20) continue;
+      const r = start(REST_TOY, T.stand[1] - 60), w = bugs(r), l = w.lanterns[0], c = backs(r);
+      run(r, 2.6);
+      // (as he plays it: past the root he has stood on it, and its flag is his)
+      if (x > T.root[1]) { put(r, (T.root[0] + T.root[1]) / 2, TOP - 30); run(r, 3.6); assert.ok(Math.abs(l.x - T.root[1]) < l.r, `${s}: he stands on the root, it has come (x ${Math.round(l.x)})`); }
+      put(r, x, TOP - 20);
+      // (into the dark: the light is kept off him)
+      w.lanterns[0].k = 0;
+      run(r, 1.2, {}, () => { if (!c.n) { l.k = 0; r.p.x = x; } });
+      assert.equal(c.n, 1, `${s}: he falls in at ${x}`);
+      const root = platformUnder(r)!, near = () => Math.abs(l.x - r.p.x) < l.r + root.width;
+      let t = 0;
+      for (; t < 5 && !(near() && l.lit && l.k > 0.96); t += 1 / 30) r.frame({});
+      assert.ok(t < 5, `${s}: fell at ${x}, set down at ${Math.round(r.p.x)}: the boat is at ${Math.round(l.x)} after ${t.toFixed(1)} s`);
+      assert.ok(inner(r).openW.litAt(root.x + root.width + 30), `${s}: and lit where he goes in, x ${root.x + root.width + 30}`);
+      // (in, and it goes with him)
+      const x0 = l.x;
+      for (let i = 0; i < 70; i++) r.frame(r.p.x - l.x < l.r * 0.2 ? { right: true } : {});
+      assert.ok(c.n === 1 && r.p.swim && (l.x > x0 + 60 || l.x > T.to - 4), `${s}: from ${Math.round(root.x + root.width)} it goes with him (${Math.round(x0)} to ${Math.round(l.x)}, ${c.n} falls)`);
+    }
+  });
+});
+
+test('Dot is away: none of the engine\'s own lines, only the level\'s by their speakers; a line of hers is refused', () => {
+  const away = (say: { text: string; story?: 'Pokey' | 'Dot' }) => (s: Setting): DirectLayout => { const L = glowToyLayout(s); L.dotAway = true; L.beats[0].says = [{ x: 500, ...say }]; return L; };
+  setDifficulty('normal');
+  const heard = (layout: (s: Setting) => DirectLayout) => onToy(GLOW_TOY, () => {
+    const r = start(GLOW_TOY, 300), said: string[] = [], c = (r.e as unknown as { callbacks: { onGuide?: (t: string, n: number, gone?: boolean) => void } }).callbacks;
+    c.onGuide = (t, _n, gone) => { if (!gone && t) said.push(t); };
+    // (he passes the level's line; then falls, over and over: with her there, she comes with the move)
+    put(r, 430); run(r, 1, { right: true });
+    for (let i = 0; i < 4; i++) { put(r, GLOW_ROW.one.x0 - 260); run(r, 0.4); for (let k = 0; k < 60; k++) r.frame({ right: true, ...(r.p.x > GLOW_ROW.one.x0 - 24 && r.p.grounded ? { press: true, jump: true } : {}) }); run(r, 0.6); r.p.hp = 5; }
+    // (and a piece of the engine's asks for a word of hers)
+    inner(r).pieceHost.say?.('asked');
+    // (and her help after put-backs, helpRung.ts: is it kept at all)
+    return { said, helps: !!(r.e as unknown as { rung: unknown }).rung };
+  }, layout);
+  const here = (s: Setting) => { const L = away({ text: 'mine', story: 'Pokey' })(s); delete L.dotAway; return L; };
+  assert.deepEqual(heard(away({ text: 'mine', story: 'Pokey' })), { said: ['mine'], helps: false }, 'only the level\'s own line');
+  assert.deepEqual(heard(here), { said: ['mine', 'asked'], helps: true }, 'with her there, both');
+  for (const say of [{ text: 'hers' }, { text: 'hers', story: 'Dot' as const }]) assert.throws(() => layDirect(threadFixtureLevel(GLOW_TOY), away(say)('normal'), 'normal'), /Dot is away on this level/);
 });
 
 test('Flicker first: always one stop ahead, what he has lit stays lit; and then he is back with him', () => {

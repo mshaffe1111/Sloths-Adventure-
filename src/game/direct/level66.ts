@@ -29,7 +29,6 @@ export function build66(s: Setting, to = 4): { layout: DirectLayout; marks: Mark
   const easy = s === 'easy', beats: Beat[] = [];
   const marks: Marks66 = { beats: [], pools: {}, pods: {}, bunches: [], roots: {} };
   let x = 0, b: Beat = null!;
-  /** a circle on the gray, a fifth wider on Easy where the pool has room (its edge at the banks is the same) */
   const beat = (name: string, night: number) => { if (b) b.x1 = x; b = { name, x0: x, x1: x, floors: [], petals: [], flags: [], hearts: [], water: [], clawRoots: [], fireflies: { night, bunches: [], lanterns: [] } }; beats.push(b); marks.beats.push(x); };
   const petal = (px: number, up: number) => (b.petals as Row[]).push({ x: Math.round(px), floor: Math.round(LAND - up), n: 1 });
   const bank = (w: number): readonly [number, number] => { const x0 = x; x += w; b.floors!.push({ x0, x1: x, y: LAND }); return [x0, x]; };
