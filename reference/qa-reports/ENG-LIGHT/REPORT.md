@@ -1,5 +1,22 @@
 # ENG-LIGHT: the light of World 5 by his x (gold, dusk, lamps, evening, moon; hall and candles on stand-in backdrops)
 
+**WORLD 5 HOLDS ONLY WHAT A LEVEL SHOWS, 12-22, 3:28 PM ET: code head 19936a6e32f79f3739b37fdbd5dbcdb76575b94e, sent to ENG-W5JOIN for J6.1.**
+- **Why**: a level in the registry but not in `HAND_STAGES` was taken for a rolled one (`stageSheets.ts`), so 5-7 loaded the gold snake, eagle,
+  ocelot, tayra and boa and laid none. Its sleeping soldiers are one frame of a 45 MB sheet, held with a 34 MB copy.
+- **Cure**: the early list reads the registry; `creatureAnim.ts only()` keeps the frames a level names and frees the sheet (soldier, firefly);
+  by height the backdrop behind goes at the stop (`w5LightRow.ts holdRise`). By x nothing changed. A frame no level named brings the sheet back.
+- **Held, upright, the same road** (`logs/held-road-5-7.txt`): 5-7 599 to 630 MB, 687 with two backdrops; now 442 to 471, and 529. The old build's
+  last stretch was not read (its page failed to open). Two backdrops during the turn still cost about 85 MB. Beside it (`logs/held-not-shown.txt`):
+  5-1 547 to 534, 5-4 631 to 562 (with ENG-LAIRDRAW's Seamstress, a small sheet of her own).
+- **Laid against asked for**: 5-1 to 5-4, 5-6 and 5-8 were clean; 5-5 asked for a spider it does not lay; 5-9 on DIRECT-59's 1c2e2676d is clean.
+- **Same picture** (`pics-held/`): the sleeper at 12 breaths and three sizes, at most 15 of 255 apart. The firefly was NOT compared by eye.
+- **Loaded in play on 5-7**: the moon's backdrop (asked for ahead; twice on this road, he fell back) and the note's close button.
+- **A miss of mine**: my first word to the lead came from the lists alone and did not see 5-4's 631 MB; the page did. And `only()` first left the
+  sheet alive in the loader's own calls: only the page's reading showed it. Both have a test or a reading now.
+- **CHECKED**: 230 touched test files, 2274 pass, 0 fail (`logs/touched-19936a6e3.txt`); tsc 0; generality, build, chunkcheck PASS.
+  **NOT RUN by me**: the lock, seeds 1-12, drawcheck (ENG-W5JOIN's).
+- **Next, not asked for**: the turn's 85 MB could fall by about half if each strip came and went by itself (RISE_PASS); an estimate.
+
 **STATE, 12-22, 11:27 AM ET: built and pushed. Final code head a3bd321b89802ee379eb158e3dae2d797f0cced2 on t-eng-light** (later commits hold only
 stills, logs and this page).
 **EXACT NEXT STEP:** none from me. The lock, seeds 1-12 and drawcheck are NOT RUN on this head; they belong to the join's bar (the lead,
