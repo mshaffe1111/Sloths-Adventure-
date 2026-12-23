@@ -51,7 +51,8 @@ export function thirdToyLayout(_s: Setting, from = 0): DirectLayout {
     s.petals.forEach((i) => { const [x, h] = s.stones[i]; petals.push({ x: P.x0 + x, floor: y - h, n: 1 }); });
     // (a stone bird's place: till its art is there, only the petal it sleeps on)
     P.beams.filter((b) => b.k === k && s.far.includes(b.i)).forEach((b) => petals.push({ x: b.i % 2 ? b.x0 + 48 : b.x1 - 48, floor: b.y, n: 1 }));
-    if (s.nose) petals.push(...[210, 280, 350].map((h) => ({ x: P.x0 + s.nose!.x, floor: y - h, n: 1 })));
+    // (the first lies on the nose itself: nothing else says that a nose is ground. The lead stood before it for a minute, 12-23. To the left of its middle: he comes up on the right, and would have it before he saw it)
+    if (s.nose) petals.push(...([[-40, s.nose.over], [0, 280], [0, 350]] as const).map(([dx, h]) => ({ x: P.x0 + s.nose!.x + dx, floor: y - h, n: 1 })));
   });
   floors.push(...P.pegs.map((q) => slab(q.x - T.peg / 2, q.x + T.peg / 2, q.y, 14)));
   return {
