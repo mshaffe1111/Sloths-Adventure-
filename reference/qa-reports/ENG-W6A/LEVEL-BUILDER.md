@@ -39,6 +39,7 @@ wrong. Clear water, mud, lines: `reference/qa-reports/ENG-SWIM/LEVEL-BUILDER.md`
 - Out of the light: rings, and a second (Easy two). From the dry he gets no second, so give him light where he drops in.
 - **Dark he must not cross: 700 px or more.** I worked that out from his speeds, I did not fly it: a leap out of the light, then the half second he has left,
   could take him about 450, more with a second jump. Run the bots on anything nearer.
+- `r` is its width AT THE SURFACE, and that is the rule. The picture narrows on the way down, so lay petals inside about half of `r` near the bed.
 - Another piece may drive a light that has an `id`: `OpenWaterPiece.drive(id, { x, k })`, `k` 0 shut to 1 open.
 - Held sideways the leaf in the roof is mostly out of the picture. The shaft and the water must tell it; do not hang the lesson on the leaf.
 
