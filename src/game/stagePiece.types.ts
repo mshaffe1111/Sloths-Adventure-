@@ -150,6 +150,10 @@ export interface PieceHost {
   /** the picture leaves him, goes this way and comes back; the world is held meanwhile, and any press ends it (lookAlong.ts) */
   travel?(row: import('./lookAlong.ts').TravelRow): void;
   // [/ENG-W6TIDE]
+  // [ENG-W6MUD]
+  /** what may cost him now, and its warning (StagePiece.guideDangers, all of them, and the cast's of World 5): pushed onto `out`. Dot keeps off them (dotPlace.ts) */
+  dangers?(out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void;
+  // [/ENG-W6MUD]
   /** the view: its left and top in world px and its size in screen px, and the zoom (a 'screen' piece maps world to screen by it) */
   readonly view: { readonly x: number; readonly y: number; readonly w: number; readonly h: number; readonly zoom: number };
 }

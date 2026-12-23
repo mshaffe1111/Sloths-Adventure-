@@ -378,6 +378,8 @@ export interface Platform {
   /** a MOONFLOWER step (3-4, ENG-MOON; moon.ts): solid only while the moon zone's beam has it open (it opens BLOOM s after the band
    *  reaches it, droops after the band leaves, then closes: the engine reads it as broken, and he falls through) */
   moonflower?: true;
+  /** SOFT MUD he digs through (softMud.ts, ENG-W6MUD): the way he pushes into its side this step (the engine's wall loop; 0: nobody). Never a place a fall sets him back on */
+  mud?: { push: -1 | 0 | 1 };
   /** the bed of a clear water (openWater.ts, ENG-SWIM): sand lies on it, so nothing that grows on land grows on it (draw only) */
   bed?: true;
   /** [ENG-W6TIDE] a floor a tide comes over (tide.ts): ground like any while the water is out, and no place to put him back on while it is under */

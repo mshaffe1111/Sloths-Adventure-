@@ -104,6 +104,8 @@ import { RINGS_TOY, ringsToyLayout, RINGS_WORDS } from './direct/ringsHarness.ts
 import { V_TOY, vToyLayout, V_WORDS } from './direct/theVHarness.ts'; // (ENG-W6A)
 import { CLAW_ROOT_TOY, CLAW_ROOT_WORDS, clawRootToyLayout } from './direct/clawRootHarness.ts'; // (ENG-W6CLAW)
 import { LIGHT_TOY, lightToyLayout, LIGHT_WORDS } from './direct/waterLightHarness.ts'; // (ENG-W6A)
+import { SOFT_MUD_TOY, softMudToyLayout, SOFT_MUD_WORDS } from './direct/softMudHarness.ts'; // (ENG-W6MUD)
+import { DOT_PLACE_TOY, dotPlaceToyLayout, DOT_PLACE_WORDS } from './direct/dotPlaceHarness.ts'; // (ENG-W6MUD)
 import { qaBuild } from './playRecorder.ts'; // (ENG-SWIM)
 import { MILL_TOY, MILL_WORDS, millToyLayout } from './direct/millHarness.ts'; // [ENG-W6TIDE]
 import { LOW_TOY, lowToyLayout, MARKS_TOY, marksToyLayout, TIDE_WORDS } from './direct/tideHarness.ts'; // [ENG-W6TIDE]
@@ -415,6 +417,8 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   lowtide: { id: LOW_TOY, layout: lowToyLayout, from: '6-1', cfg: { travel: 'up', asides: false, miniIndex: 1, objectiveType: 'sprint', ...TIDE_WORDS.low }, qa: true }, // [ENG-W6TIDE]
   mill: { id: MILL_TOY, layout: millToyLayout, from: '6-1', cfg: { travel: 'up', asides: false, miniIndex: 1, objectiveType: 'sprint', ...MILL_WORDS.mill }, qa: true }, // [ENG-W6TIDE]
   marks: { id: MARKS_TOY, layout: marksToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...TIDE_WORDS.marks }, qa: true }, // [ENG-W6TIDE]
+  softmud: { id: SOFT_MUD_TOY, layout: softMudToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...SOFT_MUD_WORDS.mud }, qa: true }, // (ENG-W6MUD)
+  dotplace: { id: DOT_PLACE_TOY, layout: dotPlaceToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...DOT_PLACE_WORDS.dot }, qa: true }, // (ENG-W6MUD)
   mud: { id: MUD_TOY, layout: mudToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...SWIM_WORDS.mud }, qa: true },
   // (World 5's soft ground, ENG-W5A: on 5-1's config, its world's look)
   soft: { id: SOFT_TOY, layout: softToyLayout, from: '5-1', cfg: { asides: false } },

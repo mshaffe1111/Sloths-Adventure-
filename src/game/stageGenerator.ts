@@ -182,6 +182,12 @@ export interface GeneratedStage {
   thorns?: import('./thornBed.ts').ThornRow[];
   /** THE V (theV.ts; pieces/theVPiece.ts runs and draws it; direct/lay.ts Beat.theV): who strolls under him in its gray water */
   theV?: import('./theV.ts').VRow[];
+  // [ENG-W6MUD] soft mud he digs (softMud.ts, pieces/mudPiece.ts; Beat.digs); Dot's place (dotPlace.ts, pieces/dotPlacePiece.ts; Beat.dot); the jackfruit (jackfruit.ts, pieces/jackfruitPiece.ts)
+  softMud?: import('./softMud.ts').Dig[];
+  dotPlaces?: import('./dotPlace.ts').DotRow[];
+  jackfruit?: import('./jackfruit.ts').JackRow[];
+  /** the lunch bell far off, and the birds go quiet (lunchBell.ts, pieces/bellPiece.ts; Beat.bell) */
+  bells?: import('./lunchBell.ts').BellRow[];
   /** ROCKS ACROSS A SLOPE (slideRocks.ts; the moss piece runs them; direct/lay.ts Beat.slideRocks): set off by him, over a moss run */
   slideRocks?: import('./slideRocks.ts').SlideRock[];
   /** THE LAST LIP (pieces/edgeExitPiece.ts; direct/lay.ts Beat.edgeExit): the shrine at a sheer edge, and the played ending off it */
