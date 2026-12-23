@@ -4,7 +4,7 @@
 
 For DIRECT-52 (7-2, 7-4, 7-6), DIRECT-54 (7-3, 7-7, 7-8, 7-9), DIRECT-63 (7-5), ENG-STEPFOOT (7-1), ENG-W7DIG (7-10). **No line is said in a level that isn't on this page.** Drafts are the lead's to finish, and Matt's to like.
 
-**How to read it.** BUILT = in the code today, word for word. SHORT = the built line in its short form (`dotLinesData.ts`). NEW = mine. ★ = only for my first idea in that level; Matt has not chosen yet. **He can't find it** = silent first: it is said only when a child has missed three times.
+**How to read it.** BUILT = in the code today, word for word. SHORT = the built line in its short form (`dotLinesData.ts`). NEW = mine. ★ = only for my first idea in that level. **7-2: Matt has picked it (5:43 PM, "LOVE THE 7-2 IDEA!!!"), so its ★ lines stand.** 7-4, 7-5 and 7-8 are still open. **He can't find it** = silent first: it is said only when a child has missed three times.
 **How long it stands** is the game's own rule (`dotGuide.ts`, `readMs`): 1.5 s and half a second a word, never under 4. So a line of 12 words needs 7.5 s in which nothing else is asked. The slide's lines have their own times and keep them.
 **Who speaks.** Dot is away. Pokey, dry and polite. The narrator, seldom. Flicker once, and only when Pokey is hurt. The sentries never. The voice in the stone, one word a level.
 **Kept out:** "he asks, he turns away, and it answers" is told once, in 7-1, and without a word. The moss has no words, ever. Nobody asks him to stand still before 7-10. (7-1 says "Don't stand still." The last fight says "I'll stand still." The world has a beginning and an end.) Nobody is "asleep" in 7-9. Nobody mentions the eleventh chair, the arms, the gap at the table, or the face in the tree. **No line says who sat there.**

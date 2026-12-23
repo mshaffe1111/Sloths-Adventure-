@@ -19,7 +19,7 @@
 **THE LAW OF WORLD 7 (RULED by the lead, 12-23): a face answers. A crack gives. Plain stone never moves.** For the levels, the pieces and the art: a child can check it with his eyes.
 
 ## AFTER MATT'S PICKS (Wed 12-23, 3:21 PM). Where a line further down says otherwise, this part wins
-His words: `w7-choice/matt-picks.txt` on the lead's branch. **Picked as we had them:** 7-1 Prince of Persia, 7-3 Frogger, 7-6 Dig Dug, 7-7 Sokoban, 7-9 BurgerTime. **Changed:** 7-2 Contra's waterfall, 7-4 Super Mario Land, 7-5 Zelda II, 7-8 Castlevania III. Three main ideas for each of the four are on `w7-ideas-page/`; he has not chosen among them. So what stands here holds whichever he takes. What is my proposal says so.
+His words: `w7-choice/matt-picks.txt` on the lead's branch. **Picked as we had them:** 7-1 Prince of Persia, 7-3 Frogger, 7-6 Dig Dug, 7-7 Sokoban, 7-9 BurgerTime. **Changed:** 7-2 Contra's waterfall, 7-4 Super Mario Land, 7-5 Zelda II, 7-8 Castlevania III. Three main ideas for each of the four are on `w7-ideas-page/`. **7-2 is chosen, 12-23, 5:43 PM: "LOVE THE 7-2 IDEA!!!", the same stones, over and over.** Among 7-4's, 7-5's and 7-8's he has not chosen. So what stands here holds whichever he takes. What is my proposal says so.
 
 ### What falls
 | Falls | Was in | Where it goes |

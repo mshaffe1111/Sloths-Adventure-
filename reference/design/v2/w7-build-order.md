@@ -22,5 +22,6 @@ Only the six whose idea he has given are counted: 7-1, 7-3, 7-6, 7-7, 7-9, 7-10.
 ## Who, so that nobody waits
 - ENG-STEPFOOT and DIRECT-62: 7-1 · DIRECT-54: 7-3 tonight, while ENG-W6HERD does its list; then 7-7 · DIRECT-59: 7-9 · ENG-W7DIG: hall 2 and the hand, not 7-10's rounds; DIRECT-52 lays 7-6 behind it · one engine builder for the bot, one for the base (ENG-W6BASKET and ENG-W6MUD come free when the two toys stand).
 
-## If Matt picks tonight
-**7-2 overtakes 7-7, 7-9 and 7-6.** Six of its storeys stand on the engine, for the idea "the same stones, over and over"; DIRECT-52 says about an hour for the rest if he takes that one. If he takes another, only the first third stays. So his one tap on the four ideas is worth more than any builder's hour.
+## RULED by the lead, 5:45 PM
+**The order is 7-2, 7-1, 7-3, 7-7, 7-9, then 7-6.** Matt picked 7-2 at 5:43 PM ("LOVE THE 7-2 IDEA!!!"); DIRECT-52 lays it whole now. The base: REL-52. The bot inside a carving: ENG-W6LIGHTS. Paint waits for his tap. **Half way = five levels accepted by the lead from start to door, in gray.** Painted is another word, and he will be told so.
+For 7-6 and 7-10 ENG-W7DIG says since then: 7-6 as one road 2 to 3 h, its bot 1 to 2 more; 7-10 3 to 5 h.
