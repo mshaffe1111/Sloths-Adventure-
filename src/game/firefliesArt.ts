@@ -60,11 +60,11 @@ function pod(g: G, w: number, h: number, lit: boolean) {
   const m = w / 2;
   g.lineJoin = 'round';
   g.beginPath(); g.moveTo(m, 3); g.bezierCurveTo(m + 10, 14, w - 4, h * 0.34, w - 5, h * 0.62); g.bezierCurveTo(w - 7, h * 0.9, m + 14, h - 4, m, h - 3); g.bezierCurveTo(m - 14, h - 4, 7, h * 0.9, 5, h * 0.62); g.bezierCurveTo(4, h * 0.34, m - 10, 14, m, 3); g.closePath();
-  g.fillStyle = lit ? '#e8a94a' : '#6f7358'; g.fill(); g.strokeStyle = '#1b1512'; g.lineWidth = 3; g.stroke();
+  g.fillStyle = lit ? '#e8a94a' : '#8b8560'; g.fill(); g.strokeStyle = '#1b1512'; g.lineWidth = 3; g.stroke();
   g.strokeStyle = lit ? '#fbd98a' : '#8d917a'; g.lineWidth = 2;
   for (const d of [-1, 1]) { g.beginPath(); g.moveTo(m + d * 4, 12); g.bezierCurveTo(m + d * 14, 24, w / 2 + d * (m - 11), h * 0.4, w / 2 + d * (m - 12), h * 0.64); g.stroke(); }
-  g.beginPath(); g.ellipse(m, h * 0.57, 22, 25, 0, 0, 7); g.fillStyle = lit ? '#fff2bc' : '#23281f'; g.fill(); g.strokeStyle = lit ? '#8a5a1c' : '#1b1512'; g.lineWidth = 2.6; g.stroke();
-  g.strokeStyle = lit ? '#8a5a1c' : '#9b8a68'; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath(); g.moveTo(m - 17, h * 0.74); g.lineTo(m + 17, h * 0.74); g.stroke();
+  g.beginPath(); g.ellipse(m, h * 0.57, 22, 25, 0, 0, 7); g.fillStyle = lit ? '#fff2bc' : '#3d3524'; g.fill(); g.strokeStyle = '#1b1512'; g.lineWidth = 5.6; g.stroke(); g.strokeStyle = lit ? '#ffe39a' : '#c98a3c'; g.lineWidth = 2.6; g.stroke();
+  g.strokeStyle = lit ? '#8a5a1c' : '#e0a24a'; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath(); g.moveTo(m - 17, h * 0.74); g.lineTo(m + 17, h * 0.74); g.stroke();
 }
 
 const baked = new Map<BugFrame, HTMLCanvasElement>();
