@@ -741,7 +741,7 @@ export function drawSwingLianaArt(ctx: CanvasRenderingContext2D, v: { x: number;
 
 /** a straight run of the painted liana's twisted middle from y0 to y1, its middle at x, `k` its thickness's share (World 5: up a climb's trunk,
  *  and over a swinging one, on up out of sight) */
-function lianaStrand(ctx: CanvasRenderingContext2D, x: number, y0: number, y1: number, k = 1) {
+export function lianaStrand(ctx: CanvasRenderingContext2D, x: number, y0: number, y1: number, k = 1) {
   const own = kitWorld !== 1 && !!KIT_FRAMES[kitWorld]?.liana, { img, f } = frameOf('liana');
   const fit = (own ? LIANA_FIT[kitWorld] : LIANA_FIT[1]) ?? LIANA_DEFAULT, s = (LIANA_THICK / (fit.strand * f.w)) * k;
   const sy = f.y + f.h * fit.capT, sh = f.h * (1 - fit.capT - fit.capB), n = Math.max(1, Math.round((y1 - y0) / (sh * s))), h = (y1 - y0) / n;

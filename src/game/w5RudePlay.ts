@@ -20,7 +20,7 @@ import {
   rudeMoment, stepCamp, stepCloth, stepCupper, stepPourer, stepThirsty, stepTug, THIRST, TUG, tugOut, tugShows, drawerSpan,
   type CampState, type ClothState, type CupperState, type Pourer, type PourerState, type RudeRows, type ThirstyState, type Tug, type TugState,
 } from './w5Rude.ts';
-import { BOUGH, boughPic, underPic, hangPic, drawChina, drawCloth, drawHang, drawHotDrop, drawLeafRun, drawRude, drawTag, drawTailTip, tablePic, TEA, warmRude } from './w5RudeLook.ts';
+import { underPic, drawChina, drawCloth, drawLimb, limbPic, drawHotDrop, drawLeafRun, drawRude, drawTag, drawTailTip, tablePic, TEA, warmRude } from './w5RudeLook.ts';
 
 /** what W5Play hands on each frame; `miss`: a room (5-9) takes a set-back itself (ROOM-RESTART rule 5) */
 export type RudeHost = W5Host & { miss?: (why: string) => boolean };
@@ -503,13 +503,10 @@ export class RudePlay {
     (w.pourers ?? []).forEach((b, i) => {
       const s = this.pourers[i], bx = boughSpan(b).x0, bw = boughSpan(b).x1 - bx;
       if (bx < view.x1 && bx + bw > view.x0) {
-        const q = this.pics.get(`p${i}`) ?? boughPic(bw);
+        const q = this.pics.get(`p${i}`) ?? limbPic(bw);
         if (q) {
           this.pics.set(`p${i}`, q);
-          // (nothing holds his bough but silk, up out of sight: two threads over a gap, and over the road one at each end and at every place two logs meet)
-          const seg = Math.max(1, Math.round(bw / 190));
-          for (const at of b.rail ? [0.16, 0.84] : Array.from({ length: seg + 1 }, (_, k) => (k === 0 ? 14 / bw : k === seg ? 1 - 14 / bw : k / seg))) if (bx + bw * at > view.x0 - 20 && bx + bw * at < view.x1 + 20) drawHang(ctx, bx + bw * at, b.perch + 8, Math.max(470, b.perch - (view.y0 ?? 0) + 60));
-          ctx.drawImage(q, bx, b.perch - BOUGH.top, bw, BOUGH.h);
+          drawLimb(ctx, q, bx, b.perch, bw, view.y0 ?? b.perch - 700, view);
         }
       }
       if (!vis(s.x)) return;
@@ -532,9 +529,7 @@ export class RudePlay {
       if (this.cloths[i].off || c.x1 < view.x0 - 40 || c.x0 > view.x1 + 40) return;
       if (this.under === i && p && inSpan(c, p.x)) drawTailTip(ctx, p.x, c.y, p.facing, this.moving, t);
       const pic = this.pic(i, true);
-      const hung = this.pics.get(`h${i}`) ?? hangPic(c.x1 - c.x0);
-      if (hung) this.pics.set(`h${i}`, hung);
-      if (pic) drawCloth(ctx, pic, c.x0, c.y, c.x1 - c.x0, this.under === i && p && p.x > c.x0 - HALF && p.x < c.x1 + HALF ? p.x : null, t, hung);
+      if (pic) drawCloth(ctx, pic, c.x0, c.y, c.x1 - c.x0, this.under === i && p && p.x > c.x0 - HALF && p.x < c.x1 + HALF ? p.x : null, t);
     });
     (w.tugs ?? []).forEach((g, i) => {
       if (!vis(g.x) || (g.kind === 'cloth' && tugOut(this.tugs[i]))) return;
