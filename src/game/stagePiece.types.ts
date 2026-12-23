@@ -205,6 +205,8 @@ export interface PieceHurt {
   toFlag?: boolean;
   /** it had him over the gray water it came out of: what that water costs, once, and never the hit too (ringsUp.ts; engine.ts pricedFall at `fromX`) */
   toRoot?: boolean;
+  /** with `toRoot`: ground (his x and feet) that what had him cannot reach. He is put back on the last such place he stood on, never where it has him again (theV.ts) */
+  safe?: (x: number, feet: number) => boolean;
   /** the hurt HOLDS him where he stands: a straight jolt up, no knock to the side (a snap stone's bite, 2-5.md: "it still holds him and
    *  hurts"; the side knock threw him off an 80 px stone into the river, a heart and a life for one bite) */
   hold?: boolean;

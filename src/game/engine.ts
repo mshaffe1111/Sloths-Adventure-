@@ -3949,7 +3949,7 @@ export class GameEngine {
       const hurt = piecesHurt(this.pieces, this.pieceHost);
       // (`toFlag`: a heart and back to the flag, heartToFlag)
       // (`toRoot`: what the gray water at that x costs, ENG-W6A)
-      if (hurt?.toRoot) { if (!this.isGameOver && !this.pricedFall('water', hurt.fromX)) this.loseLife('water'); }
+      if (hurt?.toRoot) { if (!this.isGameOver && !this.pricedFall('water', hurt.fromX, hurt.safe)) this.loseLife('water'); }
       else if (hurt) hurt.toFlag ? this.heartToFlag() : this.damagePlayer(hurt.amount, hurt.fromX, hurt.hold);
     }
     for (const e of this.enemies) {
@@ -11637,7 +11637,7 @@ export class GameEngine {
    * deadly water. 'heart': Normal one heart, back on the ledge he left; 'rest': the same, back at his last rest; his last heart is a life lost
    * as any fall; Easy the same set-back, nothing lost. False: this drop has no price of its own ('life'): the stage's old rule
    */
-  private pricedFall(reason: 'water' | 'pit', x = this.player.x): boolean {
+  private pricedFall(reason: 'water' | 'pit', x = this.player.x, safe?: (x: number, feet: number) => boolean): boolean {
     const p = this.player;
     const price = this.currentStage.fallPrice ? fallPriceAt(this.currentStage.fallPrice, x) : 'life';
     if (price === 'life') return false;
@@ -11655,7 +11655,7 @@ export class GameEngine {
       }
     }
     const lit = price === 'heart' ? this.pieces.map((q) => q.fallBack?.(p.x)).find((q) => !!q) : null; // (ENG-W6LIGHTS: back beside Flicker's lantern)
-    const at = lit ?? (price === 'heart' ? this.ledges?.back(this.platforms, this.enemies, p.x) ?? null : null);
+    const at = lit ?? (price === 'heart' ? this.ledges?.back(this.platforms, this.enemies, p.x, safe) ?? null : null);
     if (at) this.ledgeBack(at.x, at.y);
     else this.restBack();
     p.hp = hp;
