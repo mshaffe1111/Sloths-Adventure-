@@ -1,0 +1,9 @@
+World 10, pick your old games (SCOUT-W7, 12-23, for the lead to show Matt after World 9). python3 build.py makes index.html from page.html, game.js, ../films.js and ../picks.js. Not published, held.
+First choices: w10-journey.md, with 10-6 and 10-8 as in w10-two.md (ruled). 10-9 and 10-10 have nothing to pick. 10-5 is Dot's own story: the page says it is Matt's to say yes or no to.
+WHOSE: "one you used to love" = his favorites, 11-14: Smurf, Mario Bros., Tower Toppler. "On your list" = plans/PLATFORMER-100-MATT.md: Pitfall! no. 1, Jungle Hunt 2, Kung-Fu Master 4, Bionic Commando 11, Ninja Gaiden 14.
+ "On your idea list" = the table in plans/INSPIRED-BY.md: Donkey Kong, Ice Climber, Elevator Action, Montezuma's Revenge. All others are mine. He has named none of them for World 10.
+SHOWN BEFORE: Jungle Hunt (its vines) and Mario Bros. are on World 8's page. Here it is Jungle Hunt's rocks; and the Mario Bros. card says that 8-8 is the same game. Pitfall II is on World 9's.
+LOOKED UP today, search summaries only: Impossible Mission, Kung-Fu Master (they hang on, you shake them off), Jungle Hunt's rocks, Lady Bug, Rally-X, Crazy Climber, Ninja Gaiden, Ice Climber, Fire, Defender, Montezuma's Revenge, Rolling Thunder; earlier today Donkey Kong's pins, Track & Field, Tower Toppler, Mario Bros.
+FROM MEMORY: Smurf, Pitfall!'s two ways, Pac-Man, Kaboom!, Space Invaders, Bionic Commando, Elevator Action's red doors, and the three bounces in Fire.
+YEARS: his list has Jungle Hunt 1983 and Kung-Fu Master 1985. The pages say 1982 and 1984.
+Checked: eight films looked at in seven moments each; tap, copy at 390, 320 and 844 wide, by script. No real phone. About 16 phone screens.
