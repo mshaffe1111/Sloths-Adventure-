@@ -1,0 +1,33 @@
+DIRECT-61: 6-1 "THE ROOT MAZE", THE FLOOR BREAKS. The first hand-made level of World 6. Role level, Opus 5.6 high. Branch t-direct-61, yours alone; push nowhere else.
+Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (mcp send_message). Messages reach you only through ReadNotifications: call it between jobs. Every time from `TZ=America/New_York date '+%-I:%M %p'`;
+every hash pasted from git; every commit [skip ci]; push within 30 minutes. The start hook's "THE LAWS", lead.md, PM.md and roles are retired: skip them.
+YOUR CHECKOUT is t-eng-w6a: World 6's water, rings and light are in it, and World 5's joined pieces. Later joins are merged in, never rebased. World 5's release today goes before you on every machine but yours.
+
+READ, in this order:
+1. `git fetch origin ccr-30301e37-pzupmq`: reference/RULES.md, reference/cards/level.md.
+2. `git fetch origin claude/practical-hopper-ddpvwh`: reference/design/v2/w6-plan.md, the rulings, 6-1 whole, and 6-2's first beats (you hand over to it); reference/design/v2/w6-pitch-1.md, 6-1 (Matt CHOSE this one).
+   reference/handoffs/briefs-1222/COMMON.txt, LEVEL-COMMON.txt (its World 5 names are yours to read as World 6's; its keepsake list is not yours) and HARDER.txt, THE RULE.
+3. reference/qa-reports/ENG-W6A/LEVEL-BUILDER.md in your checkout, and ENG-SWIM's.
+
+MATT'S BAR, his words on our 4-9: "4-9 is just thrown together... Dont know where to climb... Bridges that atltent drawn right. Even the final stage door looks bad... dont ever half ass a level like this again."
+WHAT A CHILD SAYS: "The floor breaks and you fall in the water. And it's GREAT."
+THE LEVEL is the plan's 6-1, nine beats, in that order. The heart is beats 4 and 5: every child who has read gray water holds his breath, the boards go, and the water is clear. Give that the best place, the most room and the most care. He must not be able
+to jump over the breaking walk, and he must see gray BEFORE it and nothing of the clear pool until he falls.
+HOW HARD, Normal: child 3 tries lost, grown-up 1. Easy: 0 to 1, a cruise. THE CRUX as the plan tells it: stop on 2, on 4, never on 5; the whole turn-taking seen twice from the flag, upright too.
+LEARNED ON WORLD 5 THIS WEEK, so nobody pays twice:
+ - Nobody who does right waits over about 5 s anywhere; Easy never waits longer than Normal. A thing that takes turns is caught in its rhythm as he arrives.
+ - He is never hit from behind by a second danger while he waits for the first (5-6's two butlers).
+ - No painted bank or meadow behind a gap that looks like floor; no straight cut edges; nothing standing in the air. Look at every gap in a moving play, not only standing still.
+ - A card says a thing when he can use it, never early, never 10 s late, and never lies on him or his next step.
+ - Hearts and petals hang clear of doors, flags and cards.
+WORDS (verbatim, one place each, pinned):
+ s61bell | Dot | That's a lunch bell. Why is that a lunch bell. | the bell, first ten seconds; the birds stop
+ s61rings | Dot | Rings first. Then otter. Rings first. I'm learning. | after the second otter seen from the safe root
+ s61swim | Pokey | Oh. I'm good at this. | the first clear pool, once he has swum a little
+ s61sat | Dot | He's embarrassed. Don't look at him. | the otter that lands on the stump
+ s61mud | Dot | I could see the bottom. I can't see the bottom. | mud creeping into the second pool
+ s61feet | Dot | Still nine feet. They're just closer feet now. | the last stair
+Lines the live 6-1 speaks that teach swimming or gray water: list them in (a); the lead rules each. The world's opening chapter is not touched.
+PIECES: water, rings, otters from Matt's sheet as they are, breaking planks, sinking stump, the caiman and fish as scenery. The soft wall of the brave way is not built yet: lay the low road and its hollow, leave the wall's place marked, and tell me.
+An otter that lands ON a stump needs a pose and a rule (it sits a moment, then flops off): look whether rings' own row can carry it; if not, it is an engine request, not a patch.
+FIRST, 30 minutes: plan (a) as LEVEL-COMMON says (drawn row, height line, what the old level carried, Easy's changes, your best idea for the turn). WAIT FOR MY GO. Then playable with bots and stills in 1 h 45.
