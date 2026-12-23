@@ -8,6 +8,7 @@ import { layDirect } from './direct/lay.ts';
 import { dentsOf, HEAVY, heavyOver, type HeavyRow } from './heavyHall.ts';
 import type { DirectLayout } from './direct/lay.ts';
 import { along, AT, goer, onAlong } from '../../tools/inspect/alongPlay.ts';
+import { SENTRY, Sentries } from './sentryMan.ts';
 
 const BOTH = ['normal', 'easy'] as const, ONE = 0, DUSTY = 1, TWO = 2, C = ALONG.cracks;
 const did = (q: ReturnType<typeof goer>, w: string) => q.k.log.filter((e) => e.what === w).length;
@@ -79,7 +80,7 @@ test('THE DOOR WANTS TWO: Pokey alone, both eyes shut; one friend, one eye and n
     q.to(440); q.knock(ONE); q.k.men.men[TWO].by = 0; // (this once no friend's foot wakes him)
     q.to(AT); q.wait(() => n() === 1, 9); q.wait(() => false, 4); assert.ok(n() === 1 && h.eyes[0] > 0.95 && h.eyes[1] < 0.05 && !h.open, `${s}: ${h.eyes}`);
     assert.ok(q.k.men.men[ONE].stands && Math.abs(q.k.men.men[ONE].x - ALONG.plate[0] - dentsOf(2)[1]) < 2); q.to(1500); q.wait(() => false, 1); assert.ok(n() === 0 && !q.k.men.men[ONE].stands && q.k.men.men[ONE].x < ALONG.plate[0], `${s}: he comes along again, at ${q.k.men.men[ONE].x.toFixed(0)}`);
-    q.knock(TWO); q.to(AT); q.wait(() => n() >= 1, 14); let t = 0; while (!h.open && t < 5) { q.frame(); t += 1 / 30; } assert.ok(n() === 2 && Math.abs(t - q.k.men.breath) < 0.1 && h.door.broken, `${s}: ${t.toFixed(2)} s`);
+    q.knock(TWO); q.to(AT); q.wait(() => n() >= 1, 14); let t = 0; while (!h.open && t < 5) { q.frame(); t += 1 / 30; } assert.ok(n() === 2 && Math.abs(t - q.k.men.breath) < 0.1 && h.door.broken, `${s}: ${t.toFixed(2)} s`); assert.equal(q.k.log.filter((e) => e.who === ONE && e.what === 'petal').length, 1, 'one petal, and no second for him who went and came again');
   });
 });
 
@@ -102,7 +103,9 @@ test('A FRIEND\'S FOOT wakes a clean sleeper, a breath later, and shivers a dust
 test('A KNOCK A STEP TOO FAR OFF: he stirs, and sleeps on; from further he does not', () => {
   onAlong('normal', () => {
     const q = goer(), m = q.k.men.men[ONE]; q.wait(() => q.r.p.grounded, 1); q.to(m.x - 260); q.frame({ punch: true }); q.wait(() => false, 0.6); assert.equal(did(q, 'stirs'), 0); q.to(m.x - 150); q.frame({ punch: true }); q.wait(() => false, 0.1); assert.ok(did(q, 'stirs') === 1 && m.stir > 0 && did(q, 'knock') === 0); let peek = 0; q.wait(() => { peek = Math.max(peek, m.peeks); return false; }, 0.7); assert.ok(peek > 0.9 && m.dust === 0, 'no dust on him: one eye comes half open, and no z');
-    const d = q.k.men.men[DUSTY]; q.to(d.x + 150); q.frame({ left: true }); q.frame({ punch: true }); q.wait(() => { peek = Math.max(0, d.peeks); return false; }, 0.3); assert.ok(d.stir > 0 && peek === 0, 'dust on him: he only stirs'); q.wait(() => false, 4); assert.ok(m.phase === 'asleep' && m.stir === 0);
+    const d = q.k.men.men[DUSTY]; q.to(d.x + 150); q.frame({ left: true }); q.frame({ punch: true }); q.wait(() => { peek = Math.max(0, d.peeks); return false; }, 0.3); assert.ok(d.stir > 0 && peek === 0, 'dust on him: he only stirs'); assert.equal(d.snores, false, 'and no z: it never reached him'); q.wait(() => false, 4); assert.ok(m.phase === 'asleep' && m.stir === 0);
+    // (really knocked on, he shivers and sleeps on: now the z; and none again for the next one too far off)
+    q.knock(DUSTY); let z = false; q.wait(() => { z ||= d.snores && d.stir > 0 && d.phase === 'asleep'; return z; }, 5); assert.ok(z, 'a z over one who was knocked on'); q.wait(() => false, 1.5); q.to(d.x - 150); q.frame({ right: true }); q.frame({ punch: true }); q.wait(() => false, 0.1); assert.ok(d.stir > 0 && !d.snores);
   });
 });
 
@@ -141,12 +144,22 @@ test('THREE ROOMS: a door for one, who comes on through it a breath after him; t
     // (he goes back: they come out where they went in; and in again)
     q.to(R.way.x0 - 160); assert.ok(q.wait(() => men[0].phase === 'awake' && men[1].phase === 'awake', 3) && men.slice(0, 2).every((m) => m.x < R.way.x0 + 2), 'back out at the near end'); q.to(R.hole[0] - 25); assert.ok(q.wait(() => men[0].phase === 'inside' && men[1].phase === 'inside', 6));
     for (let i = 0; i < 45 && !(q.r.p.grounded && q.r.p.x > R.hole[1]); i++) q.frame({ right: true, press: i === 1 || i === 13, jump: i < 26 }); assert.ok(q.r.p.x > R.hole[1] && q.r.p.y === R.floor, `${s}: he is over, at ${q.r.p.x.toFixed(0)}`); q.to(R.way.x1 + 120);
-    assert.ok(q.wait(() => men[0].phase === 'awake' && men[1].phase === 'awake', 4) && men.slice(0, 2).every((m) => m.x >= R.way.x1 - 2), `${s}: out at the far end, ${men.map((m) => m.x.toFixed(0))}`); q.wait(() => false, 1); assert.ok(Math.abs(men[0].x - men[1].x) > 24, 'one behind the other');
-    q.to(R.doors[1] - 25); assert.ok(q.wait(() => q.k.halls[1].open, 6), `${s}: the second door`); assert.equal(did(q, 'petal'), 3, 'a petal from each, at every door'); q.to(R.three - 40); assert.ok(q.wait(() => men[0].x > R.doors[1] + 60 && men[1].x > R.doors[1] + 60, 8), 'and both come on'); q.frame({ right: true }); q.frame({ punch: true }); up(2);
+    assert.ok(q.wait(() => men[0].phase === 'awake' && men[1].phase === 'awake', 4) && men.slice(0, 2).every((m) => m.x >= R.way.x1 - 2), `${s}: out at the far end, ${men.map((m) => m.x.toFixed(0))}`); q.wait(() => false, 1); assert.ok(Math.abs(men[0].x - men[1].x) > 24, 'one behind the other'); assert.equal(did(q, 'comes out'), 4, 'back once and over once, each: never out and in again');
+    q.to(R.doors[1] - 25); assert.ok(q.wait(() => q.k.halls[1].open, 6), `${s}: the second door`); assert.equal(did(q, 'petal'), 3, 'a petal from each, at every door');
+    // (back and forth at an open door: they have paid)
+    q.to(R.doors[1] - 60); q.wait(() => false, 0.5); assert.equal(did(q, 'petal'), 3); q.to(R.three - 40); assert.ok(q.wait(() => men[0].x > R.doors[1] + 60 && men[1].x > R.doors[1] + 60, 8), 'and both come on'); q.frame({ right: true }); q.frame({ punch: true }); up(2);
     // three
     q.to(R.crack[1] + 110); q.wait(() => men.every((m) => m.x > R.crack[1] + 14), 9); q.to(R.doors[2] - 25); assert.ok(q.wait(() => q.k.halls[2].open, 8), `${s}: the third door: ${men.map((m) => `${m.phase} ${m.x.toFixed(0)}`)}`); assert.ok(had('heavy:open:3')); assert.deepEqual(men.map((m) => Math.round(m.x - (R.doors[2] - 170))).sort((a, b) => a - b), dentsOf(3));
     q.to(R.doors[2] + 80, () => false, 4); q.wait(() => did(q, 'goodbye') > 0, 5); assert.equal(did(q, 'goodbye'), 1); q.wait(() => false, 4); assert.ok(men.every((m) => m.stands), 'there they stay'); assert.equal(did(q, 'sinks'), 0);
   }, true);
+});
+
+test('ONE BY ONE out of their way, a pace apart; and whom somebody is brought past at the door, he has woken', () => {
+  const floor = [{ id: 'f', x: 0, y: 800, width: 3000, height: 50 }] as unknown as Parameters<Sentries['step']>[2], k = new Sentries([{ x: 300, floor: 800, comes: true }, { x: 332, floor: 800, comes: true }, { x: 1400, floor: 800, comes: true, byFriend: true }, { x: 1500, floor: 800, comes: true }], false), out: number[] = []; let t = 0;
+  k.ways = [{ x0: 500, x1: 900, floor: 800 }]; k.plate = { x0: 2000, x1: 2110, floor: 800, dents: [23, 78] }; for (const i of [0, 1]) Object.assign(k.men[i], { phase: 'awake' });
+  const run = (x: number, secs: number) => { for (let i = 0; i < secs * 30; i++) { for (const e of k.step(1 / 30, { x, y: 800 }, floor)) if (e.what === 'comes out') out.push(t); t += 1 / 30; } }; run(700, 3); assert.ok(k.men[0].phase === 'inside' && k.men[1].phase === 'inside' && !out.length); run(1200, 2);
+  assert.equal(out.length, 2); assert.ok(out[1] - out[0] >= SENTRY.gap / SENTRY.walk - 0.01, `${(out[1] - out[0]).toFixed(2)} s apart`);
+  k.bring(0, 1700); assert.deepEqual(k.men.map((m) => m.phase), ['awake', 'awake', 'hears', 'asleep']); assert.equal(k.men[0].x, 1700);
 });
 
 test('THREE ROOMS, any thumb: twenty hands that try anything for a minute, and nobody is lost: each is asleep, on a floor, in the sand, or in the wall, and Pokey can fetch them', () => {

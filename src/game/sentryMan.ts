@@ -219,7 +219,8 @@ export class Sentries {
   private byWay(m: Man, to: number, dir: 1 | -1, say: (w: number, e: SentryEvent['what']) => void): number {
     for (const [i, w] of (this.ways ?? []).entries()) {
       const mouth = dir > 0 ? w.x0 : w.x1, out = dir > 0 ? w.x1 : w.x0; if (Math.abs(m.y - w.floor) > 12 || (m.x - mouth) * dir > 4 || (out - m.x) * dir <= 0 || (to - mouth) * dir <= 0) continue;
-      if (Math.abs(m.x - mouth) < 6) { m.phase = 'inside'; m.t = 0; m.way = { i, dir }; m.x = mouth; say(this.men.indexOf(m), 'goes in'); } return mouth;
+      // (only after him who IS over there: where he was half a second ago, a friend just come out would turn round and go in again)
+      if (Math.abs(m.x - mouth) < 6 && (this.hisX - mouth) * dir > 0) { m.phase = 'inside'; m.t = 0; m.way = { i, dir }; m.x = mouth; say(this.men.indexOf(m), 'goes in'); } return mouth;
     }
     return to;
   }
