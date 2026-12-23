@@ -9,6 +9,17 @@
 ## Weighed, not a find
 - The card says a level "never opens on an empty sky". The code waits up to 4 s more for the forest's files, then opens on the drawn layers. On a line that slow or gone, "never" is a little too strong. Nothing to hold for.
 
+## Hearts lost, plays without pictures, run again with the game's real touch input (852382d7, the head that ships)
+| level | child, Normal | kid, Normal | child, Easy |
+|---|---|---|---|
+| 5-5 | 1, 0, 0 | 0, 0, 0 | not run |
+| 5-6 | 3, 2, 4 | 1, 0, 1 | not run |
+| 5-7 | 0, 0 | 0, 0 | not run |
+| 5-8 | 0, 1, 0 | 0, 0, 0 | 0, 0 |
+| 5-9 | 0, 0 | 0, 0, 0 | not run |
+
+No life lost and no lift by Dot in any of the 29. My first counts, in `../J9-b3ffceed/REPORT.md`, had left the touch input out and made 5-5 look much harder than it is (child 3, 1, 3 and kid 1, 2, 0). Logs: `plays/hearts-real-input.txt`.
+
 ## Not covered on this head
 - Whole plays of 5-5 and 5-8 (clean on b3ffceed).
 - How smooth it runs on a phone: no graphics card here.

@@ -53,3 +53,6 @@ No life lost and no lift by Dot in any of the 29.
 - **The stuck sky is in 5-6 and 5-7 only.** 5-1, 5-2, 5-4 and 5-5 were walked at 8 or 9 places each, both shapes: every change of light comes on time. 5-3, 5-8 and 5-9 have one light.
 - **The sawn limbs are cured** at de8d3d15 (t-direct-57): two whole plays of 5-7, child Easy upright and kid Normal sideways, to the shrine, no heart lost, no cut end seen. Still: `5-7-limbs-cured-de8d3d15.jpg`. That branch does not have the stuck sky, so its plays also show dusk, evening and night coming in turn.
 - Still open: the sky's cure, to be read on the next candidate.
+
+## Put right, 1:54 PM ET
+The plays without pictures (the hearts table, "2 of 6" at 5-5's first vine, "one fall in 6 plays, 3 in 6" at 5-5's second leap) had left out the game's real touch input, so their numbers are wrong. Run again with it on the head that ships: `../J9-852382d7/REPORT.md`. 5-5 is easier than the table says (child 1, 0, 0; kid 0, 0, 0), and in those six plays nobody fell at the first vine or the second leap. The filmed plays on the real page always had the touch input on: the heart lost at the first vine there is real, and so are the finds.
