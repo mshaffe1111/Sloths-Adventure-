@@ -7,7 +7,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { LOOK_BACK, lookBackSecs, PaperGrid, STROKE, StrokeLine, strokeFaults, wideAt, type StrokeRow } from './stroke.ts';
 import { StrokePiece } from './pieces/strokePiece.ts';
-import { inkPieces } from './strokeArt.ts';
+import { inkPieces, type Inked } from './strokeArt.ts';
 import { strokeRoad, strokeToyLayout, STROKE_TOY } from './direct/strokeHarness.ts';
 import { layDirect } from './direct/lay.ts';
 import { threadFixtureConfig, threadFixtureLevel } from './threadFixtureStage.ts';
@@ -216,12 +216,26 @@ test('any piece asks one question and is drawn in ink or in colour, and stands i
   assert.equal(asked.length, 1, 'all painted: one picture');
   asked.length = 0;
   q.inked(ctx, pic, 700, 3500, 400, 400);
-  assert.ok(asked.length > 2 && asked.length < 60, `across the rim: ${asked.length}`);
-  // (only a strip of it: a stilt going under the water)
-  asked.length = 0;
-  q.inked(ctx, pic, 700, 3500, 400, 400, 3500, 3540);
-  assert.ok(asked.length >= 1 && asked.length <= 12, `one row of it: ${asked.length}`);
-  assert.equal((q as unknown as { seen: Map<string, unknown> }).seen.size, 2);
+  assert.equal(asked.length, 1, 'half and half: still one picture');
+  const others = (q as unknown as { others: Inked }).others, half = [...others.all.values()];
+  assert.deepEqual(half.map((z) => !!z.mix), [false, true], 'only the one at the rim is kept half inked');
+  // (two in the view are shown anew together, never one alone: they would meet in a line)
+  const two = () => { q.step(DT, h); q.inked(ctx, pic, 700, 3500, 400, 400); q.inked(ctx, pic, 1100, 3500, 400, 400); };
+  two();
+  const [a, b] = [half[1], [...others.all.values()][2]];
+  p.x = 1000; p.y = 3900;
+  let turns = 0, both = 0;
+  for (let i = 0; i < 60; i++) { const was = [a.sum, b.sum]; two(); const now = [a.sum !== was[0], b.sum !== was[1]]; if (now[0] || now[1]) turns++; if (now[0] && now[1]) both++; p.x += 4; }
+  assert.ok(turns >= 3 && both >= turns / 2, `${both} of ${turns} looks changed both`);
+  const last = [a.sum, b.sum];
+  for (let i = 0; i < 60; i++) two();
+  const still = [a.sum, b.sum];
+  for (let i = 0; i < 30; i++) two();
+  assert.deepEqual([a.sum, b.sum], still, `he stands: nothing is made (${last})`);
+  for (let i = 0; i < 40; i++) q.step(DT, h);
+  others.step(DT, true);
+  assert.ok(!a.mix && !b.mix, 'long out of the view: let go');
+  assert.equal(others.all.size, 3);
   q.exit(h);
   let n = 0;
   while (q.back === 0 && n < 50) { q.step(DT, h); n++; }
