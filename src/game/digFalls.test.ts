@@ -12,7 +12,7 @@ import type { Collectible } from './types.ts';
 import type { PictureLook } from './pictures/picture.ts';
 import type { PicturePiece } from './pieces/picturePiece.ts';
 import type { DugHallPiece } from './pieces/dugHallPiece.ts';
-import { BAY, dugRoad, FALLS, rockAt, thinAt, topOf, type DugNode } from './dugHall.ts';
+import { BAY, DUG, dugRoad, FALLS, rockAt, thinAt, topOf, type DugNode } from './dugHall.ts';
 import { digHand, type Kind } from '../../tools/difficulty/digHand.ts';
 import { nodeKey } from './dugHall.ts';
 import { playStep, roadTo, whereNow } from '../../tools/inspect/dugPlay.ts';
@@ -208,9 +208,9 @@ test('walked off a deep edge he dug, he turns and holds his own wall: no heart, 
   sim.frame({});
   for (let i = 0; i < 60 && !hold(); i++) sim.frame({ right: true });
   assert.deepEqual([hold()?.on, hold()?.d], ['wall', -1], 'his hands on the wall he came over');
-  for (let i = 0; i < 60; i++) sim.frame({ right: true });
-  assert.ok(hold() && Math.abs(sim.p.x - edge) < 60 && sim.p.y < DUG_ROW.y + 200, 'and he hangs on, thumb held or not');
-  for (let i = 0; i < 40; i++) sim.frame({}); assert.equal(sim.p.hp, hp);
+  sim.frame({});
+  for (let i = 0; i < 60; i++) sim.frame({});
+  assert.ok(hold() && Math.abs(sim.p.x - edge) < 60 && sim.p.y < DUG_ROW.y + 200, 'the thumb lifted, he hangs on');
   // (the thumb let go of just as he runs off it)
   Object.assign(sim.p, { x: edge - 150, y: DUG_ROW.y - 2, vx: 0, vy: 0, grounded: false, climbing: false, hanging: false }); (sim.e as unknown as { dugHold: unknown }).dugHold = null;
   for (let i = 0; i < 90 && sim.p.x < edge + 6; i++) sim.frame({ right: true });
@@ -229,6 +229,27 @@ test('walked off a deep edge he dug, he turns and holds his own wall: no heart, 
   Object.assign(sim.p, { x: DUG_ROW.x0 + 7 * BAY.w - 60, y: DUG_ROW.y - 2, vx: 0, vy: 0, grounded: false, climbing: false, hanging: false }); (sim.e as unknown as { dugHold: unknown }).dugHold = null;
   for (let i = 0; i < 10; i++) sim.frame({});
   for (let i = 0; i < 25; i++) { sim.frame({ right: true }); assert.ok(!hold(), 'one row down: he steps'); }
+});
+
+test('a thumb always does something: held on the way he walked off, he hangs half a second and drops, and is not hurt; lifted he hangs; down drops at once; up held climbs; pressed anew away he hangs till he jumps', () => {
+  for (const setting of ['normal', 'easy'] as const) for (const how of ['held', 'lifted', 'down', 'up', 'anew'] as const) {
+    const { sim, W, H } = set(setting), g = (W.run!.game as unknown as { game: DigGame }).game, hold = () => (sim.e as unknown as { dugHold: { turn?: unknown } | null }).dugHold, say = `${setting}, ${how}`;
+    g.squares.push(...[3, 4, 5, 6, 7].map((y) => ({ x: 3, y })));
+    for (let i = 0; i < 300 && H.mode !== 'open'; i++) sim.frame({});
+    sim.useRealInput(); sim.safe = false; sim.p.invincibleTimer = 0; sim.frame({});
+    const hp = sim.p.hp;
+    for (let i = 0; i < 90 && (!hold() || hold()!.turn); i++) sim.frame({ right: true });
+    assert.ok(hold(), say);
+    if (how === 'anew') sim.frame({});
+    let n = 0;
+    for (; n < 90 && hold(); n++) sim.frame(how === 'down' ? { down: true } : how === 'up' ? { up: true } : how === 'lifted' ? {} : { right: true });
+    if (how === 'held') assert.ok(Math.abs(n * DT - DUG.hang) < 0.1, `${say}: he lets go after ${(n * DT).toFixed(2)} s`);
+    else if (how === 'lifted' || how === 'anew') { assert.equal(n, 90, `${say}: he hangs on`); if (how === 'anew') { sim.frame({ right: true, press: true, jump: true }); assert.ok(!hold() && sim.p.vx > 0 && sim.p.vy < 0, 'and jumps'); } continue; }
+    else if (how === 'up') { assert.ok(sim.p.y <= DUG_ROW.y + 2 && sim.p.x < DUG_ROW.x0 + 3 * BAY.w, `${say}: up on the floor again`); continue; }
+    else assert.ok(n <= 2, `${say}: at once (${n})`);
+    for (let i = 0; i < 90 && !sim.p.grounded; i++) sim.frame({});
+    assert.ok(sim.p.grounded && sim.p.y > DUG_ROW.y + 6 * BAY.h && sim.p.hp === hp, `${say}: down at the foot of it, unhurt (${sim.p.y - DUG_ROW.y})`);
+  }
 });
 
 test('a jump at his own deep edge is a jump whenever it comes: just before the end, forgiven just after it, as he turns to the wall and hanging on it; a flick of up is no climb; both settings', () => {
