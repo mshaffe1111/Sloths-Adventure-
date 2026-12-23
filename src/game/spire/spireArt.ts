@@ -340,7 +340,7 @@ const lipOut = { u: 0, per: TS as number, end: 0 };
  */
 const COLUMN = { /** no wider than this (world px); taller than this */ wide: 100, tall: 120, /** its blocks stand a little past it each side (shares of its
   *  width) */ side: 1 / 30, /** how dark the round's shade gets on it (less than the tower: it stands out), its side's stone and its line */ shade: 0.34,
-  flank: 'rgb(84, 80, 88)', /** its cap and its foot stone stand this far past its face (world px) */ lip: 4, /** its shadow on the wall beside it (world px) */ cast: 26, /** its parts in the painting
+  flank: 'rgb(65, 82, 72)', /** its cap and its foot stone stand this far past its face (world px) */ lip: 4, /** its shadow on the wall beside it (world px) */ cast: 26, /** its parts in the painting
   *  (tools/art/spire/buttress.py), px: x, y, w, h */ shaft: [0, 0, 150, 720], cap: [160, 0, 196, 60], foot: [160, 70, 180, 48], side_: [364, 0, 70, 720], capSide: [160, 130, 78, 60], footSide: [160, 200, 78, 48], /** its foot stone's
   *  bottom under the walking line, a cap's top under a ledge it carries (world px) */ sunk: 6, under: 26, /** the shadow on the ledge: past its foot
   *  each side, how tall (world px) */ pool: 44, poolH: 24, /** its shaft repeats down after this (world px) */ tile: 360, /** its side is plain stone while it is narrower than this, its blocks drawn whole from the second (world px: squeezed
