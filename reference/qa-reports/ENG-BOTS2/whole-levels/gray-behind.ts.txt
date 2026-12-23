@@ -1,0 +1,10 @@
+import '../../src/game/headlessDom.ts';
+import { firstTimer, taughtBefore } from '../inspect/firsttimer.ts'; import { CAST_BOTS } from '../inspect/castBots.ts';
+import { setDifficulty } from '../../src/game/difficulty.ts';
+const who=process.argv[2]; setDifficulty('normal');
+for (const seed of [1,2,3,4,5,6]) { let min=1e9, at=0, t0=0, t1=0, cap=1e9, capAt=0; const stops:string[]=[]; let sx=0, st=0; const gaps=new Map<number,number>();
+ firstTimer('6-4', seed, (CAST_BOTS as any)[who].normal, { cap:1200, dotSetting:true, knows:[...new Set([...taughtBefore('6-4','normal' as any),'double','jump','glide'])], realInput:true,
+  onFrame:(sim:any)=>{ const w=sim.e.openW, p=sim.p; if (!w) return; for (let i=0;i<w.rows.length;i++) { const r=w.rows[i]; if (!r.mud) continue; const f=w.front(i); if (f===undefined||Number.isNaN(f)) continue; t0||=sim.t; if (p.x<700) { t1||=sim.t; return; } if (t1) return;
+    const g=r.mud.from==='right'?f-p.x:p.x-f; if (g<min) { min=g; at=p.x; } const b=Math.round(p.x/500)*500; gaps.set(b,Math.min(gaps.get(b)??1e9,g)); 
+    if (Math.abs(p.x-sx)>40) { if (sim.t-st>1.2) stops.push(`x${Math.round(sx)}:${(sim.t-st).toFixed(1)}s`); sx=p.x; st=sim.t; } } } } as never);
+ console.log(who,seed,`crux ${(t1-t0).toFixed(1)} s, nearest ${Math.round(min)} px at x ${Math.round(at)}`,[...gaps].map(([a,b])=>`${a}:${Math.round(b)}`).join(' '),'stops',stops.join(' ')); }

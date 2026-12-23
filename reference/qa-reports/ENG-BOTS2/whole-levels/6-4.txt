@@ -1,0 +1,50 @@
+6-4 at a1d8c5367f0ac0324e115ddc0eb9aa434009a916 (marked wip by its builder), Normal, layout 1. Leaps: hand 1.2, 200/200/300 goes. Bots: 12 plays each, with the builder's own tideWay-shut-mud.patch (without it all 48 are put past x 13,420).
+6-4 crossing by crossing: misses in 100 (fell / came down lower; "got nowhere" left out); sure | ordinary | child; then where a child misses
+x 840-995 y 1010 (3)    0 (0/0, lost 4) |   0 (0/0, lost 10) |   0 (0/0, lost 11)   x1205>995:34
+x 2690-2820 y 1310 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 2810-2755 y 1240 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 2765-2875 y 1130 (1)    0 (0/0) |   0 (0/0) |   2 (0/2)   x2765>2875:5
+x 2850-2760 y 1020 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 2770-2950 y 912 (2)    0 (0/0) |   0 (0/0) |  13 (0/13)   x2875>2950:38
+x 3140-2950 y 680 (1)  n/a | n/a | n/a   x3140>2950:300
+x 4235-5210 y 1340 (5)    0 (0/0) |   3 (3/0) |  56 (56/0)   x4235>4502:114 x4673>4968:54
+x 5830-7924 y 1240 (10)    0 (0/0) |  23 (23/0) |  65 (65/0)   x6068>6322:88 x6868>7124:69 x7698>7924:38 x6395>6626:1
+x 10760-11610 y 1390 (6)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 13840-14330 y 1390 (3)    0 (0/0) |   5 (5/0) |  39 (39/0)   x14055>14330:117
+x 14770-14970 y 1390 (1)    0 (0/0) |   6 (6/0) |  35 (35/0)   x14770>14970:105
+x 3320-3130 y 788 (1)    0 (0/0) |   0 (0/0) |   6 (0/6)   x3320>3130:17
+x 700-825 y 795 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 790-330 y 700 (3)    0 (0/0) |   0 (0/0) |   0 (0/0)   x790>575:1
+sure expected tries lost a run where the hand can read: {'all': 0.0, 'fell': 0, 'low': 0}
+ordinary expected tries lost a run where the hand can read: {'all': 0.45, 'fell': 0.44, 'low': 0.01}
+child expected tries lost a run where the hand can read: {'all': 4.56, 'fell': 4.34, 'low': 0.23}
+ordinary hardest leaps: ['x 1205,1072 > 995,1130: 12', 'x 6068,1360 > 6322,1283: 12', 'x 6868,1348 > 7124,1272: 9', 'x 14770,1390 > 14970,1313: 6', 'x 14055,1370 > 14330,1293: 5', 'x 7698,1333 > 7924,1255: 4', 'x 4235,1340 > 4502,1263: 3', 'x 3320,788 > 3130,680: 0']
+child hardest leaps: ['x 14055,1370 > 14330,1293: 39', 'x 4235,1340 > 4502,1263: 38', 'x 14770,1390 > 14970,1313: 35', 'x 6868,1348 > 7124,1272: 33', 'x 6068,1360 > 6322,1283: 29', 'x 4673,1310 > 4968,1261: 29', 'x 7698,1333 > 7924,1255: 27', 'x 1205,1072 > 995,1130: 13']
+
+THE WRECK'S PLANKS AS ONE CLIMB (instead of the single planks above)
+6-4 crossing by crossing: misses in 100 (fell / came down lower; "got nowhere" left out); sure | ordinary | child; then where a child misses
+x 2690-3000 y 1310 (6)    0 (0/0) |   0 (0/0) |  18 (18/0)   x2875>3000:36 x2700>2875:17 x2720>2875:1
+sure expected tries lost a run where the hand can read: {'all': 0.0, 'fell': 0, 'low': 0}
+ordinary expected tries lost a run where the hand can read: {'all': 0.0, 'fell': 0, 'low': 0}
+child expected tries lost a run where the hand can read: {'all': 0.22, 'fell': 0.22, 'low': 0.0}
+ordinary hardest leaps: []
+child hardest leaps: ['x 2875,805 > 3000,680: 13', 'x 2700,1130 > 2875,1020: 6', 'x 2720,912 > 2875,805: 0']
+
+64-eye {'expert': 12, 'adult': 12, 'kid': 12, 'child': 12} tries {'expert': 2.5, 'adult': 0.5, 'kid': 1.83, 'child': 3.42} warnings {'expert': 0.0, 'adult': 0.0, 'kid': 0.0, 'child': 0.0} put past {'expert': 0, 'adult': 1, 'kid': 0, 'child': 0}
+   (1000, 'PUT PAST: the bot could not do it') [0.0, 0.08, 0.0, 0.0]
+   (2500, 'a storey lost, climbed again (jumped)') [0.0, 0.08, 0.08, 0.0]
+   (2500, 'soft fall, set back') [0.08, 0.0, 0.0, 0.0]
+   (3000, 'a storey lost, climbed again (jumped)') [0.17, 0.08, 0.08, 0.25]
+   (3000, 'a storey lost, climbed again (the floor ') [0.08, 0.0, 0.0, 0.17]
+   (3000, 'soft fall, set back') [0.5, 0.17, 0.58, 1.67]
+   (4500, 'soft fall, set back') [0.0, 0.0, 0.0, 0.08]
+   (5000, 'soft fall, set back') [0.0, 0.0, 0.08, 0.0]
+   (6500, 'soft fall, set back') [0.17, 0.0, 0.08, 0.08]
+   (7000, 'soft fall, set back') [0.25, 0.0, 0.42, 0.08]
+   (7500, 'soft fall, set back') [0.5, 0.0, 0.08, 0.92]
+   (8000, 'fall (water)') [0.17, 0.0, 0.0, 0.08]
+   (8000, 'soft fall, set back') [0.5, 0.08, 0.42, 0.0]
+   (14000, 'soft fall, set back') [0.08, 0.0, 0.0, 0.0]
+   (15000, 'soft fall, set back') [0.0, 0.0, 0.0, 0.08]
+
+THE GRAY BEHIND HIM, x 5,060 to the nest: the adult bot, seeds 1 to 6, comes within 105 to 120 px of its front at the keel (x 3,370 to 3,410), 0.9 to 1.0 s of its speed (115 px/s). The child bot: 100, 78, 29, and three times it is past him (-63, -110, -111) without a price. Elsewhere it is 420 to 500 px behind. Tool: gray-behind.ts.txt
