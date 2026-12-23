@@ -376,7 +376,7 @@ test('the rows: every bad row throws, in words; the toys are right on both setti
     [/only a caiman 'yawns'/, ({ t }) => (t.yawns = 'near')],
     [/only a heron has a 'high'/, ({ t }) => (t.high = 200)],
     [/a heron does not sink/, ({ m }) => { m.who = 'heron'; m.hold = 3; }],
-    [/up there, 176 px over the water, is no ledge within a hop to get off onto/, ({ m }) => { m.who = 'heron'; }],
+    [/up there, 226 px over the water, is no ledge within a hop to get off onto/, ({ m }) => { m.who = 'heron'; }],
     [/say where it goes: to/, ({ m }) => (m.ride = true)],
     [/it goes at 300 px\/s: 40 to 150/, (q) => { wide(q, 1700); q.m.to = q.m.x + 500; q.m.ride = true; q.m.speed = 300; }],
     [/it goes only 20 px/, ({ m }) => (m.to = m.x + 20)],
@@ -386,8 +386,12 @@ test('the rows: every bad row throws, in words; the toys are right on both setti
     [/its yawning end no floor/, (q) => { wide(q, 1500); q.t.who = 'caiman'; q.t.hold = undefined; q.t.face = 'left'; q.t.yawns = 'near'; q.t.x = 600 + 100 + 72 + 62; q.m.x = q.t.x + 62 + 76 + 78; }],
     [/meets the turtle/, ({ m, t }) => (m.x = t.x + 54 + 10 + 78)],
     [/only a manatee has the great breath/, ({ t }) => (t.breath = 260)],
-    [/one with the great breath does not sink/, (q) => { wide(q, q.x1, 600); q.m.breath = 260; q.m.hold = 4; }],
-    [/no bank within 190 px is 64 px or more under the top of it/, (q) => { wide(q, q.x1, 540); q.m.breath = 260; }],
+    [/one with the great breath does not sink/, (q) => { wide(q, q.x1, 540); q.m.breath = 310; q.m.hold = 4; }],
+    [/its breath goes 260 px over the water: 300 to 320/, (q) => { wide(q, q.x1, 600); q.m.breath = 260; }],
+    [/no bank within 190 px is 64 px or more under the top of it/, (q) => { wide(q, q.x1, 520); q.m.breath = 310; }],
+    // (flown: two jumps from her back reach 192 px on Normal, 210 on Easy)
+    [/two jumps reach that bank, 232 px over the water, without being lifted: 241 or more/, (q) => { wide(q, q.x1, 552); q.m.breath = 310; }],
+    [/two jumps reach that ledge, 214 px over the water, without being lifted: 239 or more/, (q) => { wide(q, q.x1, 570); q.m.x += 39; q.m.who = 'heron'; q.m.face = 'left'; }],
   ];
   for (const [words, f, s] of bad) assert.throws(build(f, s), words, String(words));
   // the herd's
@@ -408,7 +412,7 @@ test('the rows: every bad row throws, in words; the toys are right on both setti
     [/on Normal its last back stops 84 px short of x \d+, and no low bank begins there/, (_h, L) => { const w = L.beats[0].water![0], x = w.x1 + 60; w.x1 = x; L.beats[0].floors![1].x0 = x; }],
     [/no bank ends at x 640, where he leaves it/, (h, L) => { h.x = 640; L.beats[0].water![0].x1 += 40; L.beats[0].floors![1].x0 += 40; }],
     [/is in the way of its arch/, (_h, L) => L.beats[0].floors!.push({ x0: 1100, x1: 1200, y: 600, thin: 20 })],
-    [/its last back has the great breath, and only a manatee has/, (h) => (h.breath = 260)],
+    [/its last back has the great breath, and only a manatee has/, (h) => (h.breath = 310)],
   ];
   for (const [words, f] of worse) assert.throws(herd(f), words, String(words));
   for (const s of BOTH) for (const [id, lay] of Object.entries(LAY)) { setDifficulty(s); assert.deepEqual(validateStage(layDirect(threadFixtureLevel(id), lay(s), s)).errors, [], `${id} ${s}`); }

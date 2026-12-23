@@ -50,7 +50,7 @@ function breathStep(p: PlayerState, b: Back, high: number, air: number, easy: bo
 }
 
 function herdStep(b: Bot, w: NeighboursPiece, h: HerdRun, d: number): Step {
-  const p = b.sim.p, plan = h.h.plan, l = h.lines[h.line].b, last = h.cur === l.length - 1;
+  const p = b.sim.p, plan = h.h.plan, l = h.lines[h.line].b, under = h.lines[h.line].plat.findIndex((q) => q.id === b.e.standingOnId), cur = p.grounded && under >= 0 ? under : h.cur, last = cur === l.length - 1;
   if (!h.started || h.over) return null;
   if (h.h.row.breath !== undefined && !Number.isNaN(h.air)) { const s = breathStep(p, h.breather, h.h.row.breath, h.air, b.e.easy, b.sim.platforms); if (s) return s; }
   if (p.hanging) {
@@ -59,19 +59,19 @@ function herdStep(b: Bot, w: NeighboursPiece, h: HerdRun, d: number): Step {
     return at.phase === 'up' && Math.abs(at.x - p.x) < at.w / 2 - 24 && Math.abs(at.v) < 40 ? { pad: { down: true } } : { pad: {}, wait: true };
   }
   // (up for the arch: he holds the jump till his hands are on it)
-  if (!p.grounded && !h.passing && h.cur >= 0 && last && plan.arches[h.line] && l[h.cur].off < 0.7 && p.x > plan.arches[h.line].x0 - 20) return { pad: p.vy < 60 ? { jump: true } : {} };
-  if (!p.grounded || h.cur < 0 || h.passing) return null;
-  const here = l[h.cur];
-  if (!here.on) return null;
+  if (!p.grounded && !h.passing && cur >= 0 && last && plan.arches[h.line] && l[cur].off < 0.7 && p.x > plan.arches[h.line].x0 - 20) return { pad: p.vy < 60 ? { jump: true } : {} };
+  if (!p.grounded || cur < 0 || h.passing) return null;
+  const here = l[cur];
+  if (!here.on && cur !== under) return null;
   const arch = plan.arches[h.line];
   if (last && arch) {
     // (under it, and it is close enough: straight up)
-    const under = p.x > arch.x0 + 6 && p.x < arch.x1 - 6;
-    if (under && here.off === 0 && (h.s > h.by - 40 || p.x > arch.x0 + 60)) return { pad: { jump: true, press: true } };
+    const below = p.x > arch.x0 + 6 && p.x < arch.x1 - 6;
+    if (below && here.off === 0 && (h.s > h.by - 40 || p.x > arch.x0 + 60)) return { pad: { jump: true, press: true } };
     return still(p, here.x, 24);
   }
   if (last) return h.h.row.breath !== undefined ? still(p, here.x, 24) : h.s < h.by - 24 ? atLip(p, here, d) : null;
-  return nextStep(p, here, l[h.cur + 1], d, b);
+  return nextStep(p, here, l[cur + 1], d, b);
 }
 /** on `here`, the next to hop to is `next`: is it there */
 function nextStep(p: PlayerState, here: Back, next: Back, d: number, b: Bot): Step {
@@ -84,16 +84,17 @@ function nextStep(p: PlayerState, here: Back, next: Back, d: number, b: Bot): St
  * ON AND OFF THE HERON, his own hops: its head is no stone to the bots' eye (it is low, and then it is as high as the bank past it), so they leapt over it
  * at the bank. From the lip, one jump at the head, and he steers to come down on it; and from up there, over to the ledge
  */
-const flying = new WeakMap<object, { x: number; near: number; t: number }>();
+const flying = new WeakMap<object, { x: number; near: number; t: number; from: number }>();
 function hopTo(bot: object, p: PlayerState, lip: number, d: number, to: { x: number; near: number }): Step {
   if ((lip - p.x) * d > 20) return { pad: on(d) };
-  flying.set(bot, { ...to, t: 0 });
+  flying.set(bot, { ...to, t: 0, from: (bot as Bot).e.standingOnId });
   return { pad: { ...on(d), press: true, jump: true } };
 }
 function flight(bot: object, p: PlayerState): Step {
   const f = flying.get(bot);
   if (!f) return null;
-  if ((p.grounded && f.t > 2) || p.swim || p.hanging || p.climbing || ++f.t > 60) { flying.delete(bot); return null; }
+  // (his thumb's press is a few steps on its way to the glass: still on what he left)
+  if ((p.grounded && (f.t > 14 || (bot as Bot).e.standingOnId !== f.from)) || p.swim || p.hanging || p.climbing || ++f.t > 150) { flying.delete(bot); return null; }
   return { pad: { ...(Math.abs(f.x - p.x) > f.near ? on(f.x - p.x) : {}), ...(p.vy < 0 ? { jump: true } : {}) } };
 }
 
@@ -114,7 +115,8 @@ export function herdBotStep(bot: unknown): Step {
   for (const h of w.herds) if (p.x > h.h.row.x - 40 && p.x < h.h.plan.x1 + 60) { const s = herdStep(b, w, h, d); if (s) return s; }
   for (const q of w.rows) if (q.row.breath !== undefined) { const s = breathStep(p, q.b, q.row.breath, q.air, b.e.easy, b.sim.platforms); if (s) return s; }
   if (!p.grounded) return null;
-  const here = w.rows.find((q) => q.b.on), seen = Math.min(SEES, b.who.stopReact);
+  // (what is under his feet, the very step he lands: the piece knows it a step later)
+  const here = w.rows.find((q) => q.b.on || q.plat.id === b.e.standingOnId || q.head?.id === b.e.standingOnId), seen = Math.min(SEES, b.who.stopReact);
   if (here) {
     // up on the heron, till it can go no higher
     if (here.row.who === 'heron') {
