@@ -593,6 +593,7 @@ src/game/haptics.test.ts	0.00
 src/game/hapticsGate.test.ts	0.00
 src/game/harpy.test.ts	0.81
 src/game/harpyDive.test.ts	0.00
+src/game/heldBots.test.ts	3.10
 src/game/heldSheet.test.ts	0.00
 src/game/heldThumb.test.ts	0.22
 src/game/heldThumbAtStart.test.ts	0.00
@@ -701,6 +702,8 @@ src/game/mistEnds.test.ts	0.00
 src/game/mistLook.test.ts	0.19
 src/game/mistRow.test.ts	0.01
 src/game/mistWrap.test.ts	0.01
+src/game/mixer/stumps.test.ts	0.60
+src/game/mixer/support.test.ts	0.20
 src/game/modeKeptByRun.test.ts	0.03
 src/game/modeSwitchMidRun.test.ts	0.06
 src/game/momentCamera.test.ts	0.03
@@ -908,6 +911,7 @@ src/game/stageManifest.test.ts	0.65
 src/game/stageModes.test.ts	0.16
 src/game/stagePanel.test.ts	0.02
 src/game/stagePlanGoals.test.ts	0.19
+src/game/stageQuality.test.ts	8.00
 src/game/stageSheets.test.ts	2.16
 src/game/stageStart.test.ts	0.34
 src/game/stageTimeDives.test.ts	0.03
@@ -920,6 +924,8 @@ src/game/stepFoot.test.ts	0.11
 src/game/stepToy.test.ts	0.09
 src/game/stillRow.test.ts	0.26
 src/game/stillSpot.test.ts	0.04
+src/game/stillTiles.test.ts	0.00
+src/game/stillView.test.ts	0.00
 src/game/stillness.test.ts	0.00
 src/game/stillsTools.test.ts	0.00
 src/game/storageKeys.test.ts	0.01
@@ -939,6 +945,7 @@ src/game/storyShots.test.ts	0.00
 src/game/storyStyle.test.ts	0.00
 src/game/storyTip.test.ts	0.07
 src/game/storyTyping.test.ts	0.00
+src/game/stripAside.test.ts	0.20
 src/game/stripInk.test.ts	0.00
 src/game/stuckHelper.test.ts	0.00
 src/game/stumpRow.test.ts	0.41
@@ -979,6 +986,7 @@ src/game/vineField.test.ts	0.00
 src/game/vineFlickMirror.test.ts	0.30
 src/game/vineFollowUps.test.ts	1.02
 src/game/vinePair.test.ts	0.11
+src/game/vineSelfSwing.test.ts	10.00
 src/game/vineSnake.test.ts	0.19
 src/game/vineTop.test.ts	0.03
 src/game/vineTopStill.test.ts	0.00
@@ -988,6 +996,7 @@ src/game/w1Clue.test.ts	0.22
 src/game/w1CutArt.test.ts	0.03
 src/game/w1DoubleTeach.test.ts	0.53
 src/game/w1NewArt.test.ts	0.41
+src/game/w1Overhang.test.ts	27.80
 src/game/w1Pits.test.ts	0.97
 src/game/w2Flags.test.ts	0.03
 src/game/w2NextArt.test.ts	0.00
