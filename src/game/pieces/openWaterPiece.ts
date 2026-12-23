@@ -248,6 +248,10 @@ export class OpenWaterPiece implements StagePiece {
     }
     return undefined;
   }
+  /** ground (x, feet) that gray stands over as it is now */
+  drowned(x: number, feet: number): boolean {
+    return this.rows.some((r, i) => x > r.x0 && x < r.x1 && feet > r.y + GRAY_ANKLE && feet < r.bed + 40 && graySwum(r, x, this.front(i)));
+  }
   /** ground (his x and feet) that is in gray, now or once its mud has come: nobody is put back there (engine.ts pricedFall) */
   grayAt(x: number, feet: number): boolean {
     return this.rows.some((r) => (r.kind === 'gray' || !!r.mud) && x > r.x0 && x < r.x1 && feet > r.y + GRAY_ANKLE && feet < r.bed + 40);

@@ -3786,7 +3786,8 @@ export class GameEngine {
       // calm water (swim.ts): in deep enough, he swims; it never costs a life
       this.swimCheck(dt);
 
-      if (this.ledges && p.grounded && !p.climbing) this.ledges.stand(this.platforms.find((q) => q.id === this.standingOnId), p.x); // ENG-W5T
+      // (ground the gray stands over is none to come back to: noted, it was the last he stood on, and he lost every heart there in a second, 6-8's rising gray)
+      if (this.ledges && p.grounded && !p.climbing && !this.openW?.grayAt(p.x, p.y)) this.ledges.stand(this.platforms.find((q) => q.id === this.standingOnId), p.x); // ENG-W5T
       // (Easy's soft falls: the last still ground he stood on; World 8 Normal's heart falls set him back there too)
       if ((this.softOn || this.currentStage.heartFalls?.length) && p.grounded && !p.climbing) {
         const g = this.platforms.find((q) => q.id === this.standingOnId);
@@ -3891,7 +3892,8 @@ export class GameEngine {
       // Checkpoints
       for (const cp of this.currentStage.checkpoints ?? []) {
         // (a flag on a shut fig gate's bough waits for the gate to open: never claimed from on or over the shut wood, fieldPlay.ts)
-        if (!cp.reached && !cp.closed && Math.abs(p.x - cp.x) < 70 && ((p.y > cp.y - 150 && p.y < cp.y + 40) || (cp.swim && this.swimsUnder(cp))) && !this.field?.flagWaits(cp.x, cp.y)) {
+        // (nor one the gray stands over: touched as he sinks past it, he came back to it in the gray)
+        if (!cp.reached && !cp.closed && (cp.swim || !this.openW?.drowned(cp.x, cp.y)) && Math.abs(p.x - cp.x) < 70 && ((p.y > cp.y - 150 && p.y < cp.y + 40) || (cp.swim && this.swimsUnder(cp))) && !this.field?.flagWaits(cp.x, cp.y)) {
           cp.reached = true;
           recorder.event('checkpoint', Math.round(cp.x));
           // a flag touched while backtracking never replaces a later one (a tall climb goes up, a run goes right, a descent goes down)

@@ -151,6 +151,38 @@ test('gray he stands in costs a heart as gray he falls in does, after 0.4 s of b
   setDifficulty('normal');
 });
 
+test('gray 60 px over a floor, a ledge above it: a drop costs one heart, and he stands on the ledge; drowned since he stood there, a ledge is passed over for the one before it (DIRECT-68, 6-8)', () => {
+  for (const setting of ['normal', 'easy'] as const) {
+    setDifficulty(setting);
+    onToy(TWO_WATERS_TOY, () => {
+      const r = new RealPlay(TWO_WATERS_TOY, 1), e = r.e as unknown as { openW: OpenWaterPiece; lives: number }, row = e.openW.rows.find((q) => q.kind === 'gray')! as { x0: number; x1: number; y: number }, life = () => r.p.hp + 100 * e.lives;
+      const mid = (row.x0 + row.x1) / 2, solid = (id: number, x: number, y: number, width: number) => ({ id, x, y, width, height: 24, type: 'solid', style: 'log' }) as Platform;
+      r.safe = false;
+      r.e.platforms = [...r.platforms, solid(99010, mid - 60, row.y + 60, 120), solid(99011, row.x0 - 260, row.y - 200, 200), solid(99012, row.x0 - 560, row.y - 320, 200)];
+      (r.e as unknown as { ledges: LedgeMemory }).ledges = new LedgeMemory(r.platforms);
+      const upper = [99012, 99011].map((id) => r.platforms.find((q) => q.id === id)!);
+      for (const q of upper) { r.stand(q.x + 100, q.y); run(r, 6, {}); }
+      const drop = () => { r.p.x = mid; r.p.y = row.y - 30; r.p.vx = r.p.vy = 0; r.p.grounded = false; r.p.invincibleTimer = 0; };
+      let was = life();
+      drop();
+      run(r, 90, {});
+      assert.equal(was - life(), setting === 'easy' ? 0 : 1, `${setting}: one price`);
+      assert.ok(r.p.grounded && Math.abs(r.p.y - upper[1].y) < 2 && Math.abs(r.p.x - upper[1].x - 100) < 110, `${setting}: on the ledge above, at ${Math.round(r.p.x)},${Math.round(r.p.y)}`);
+      // (the gray rises over that ledge as he falls again: the higher one)
+      const top = row.y, x0 = row.x0;
+      was = life();
+      drop();
+      row.y = upper[1].y - 40; row.x0 = upper[1].x - 40;
+      r.p.y = row.y + 20;
+      run(r, 90, {});
+      assert.equal(was - life(), setting === 'easy' ? 0 : 1, `${setting}: one price again`);
+      assert.ok(r.p.grounded && Math.abs(r.p.y - upper[0].y) < 2, `${setting}: on the higher ledge, at ${Math.round(r.p.x)},${Math.round(r.p.y)}`);
+      row.y = top; row.x0 = x0;
+    });
+  }
+  setDifficulty('normal');
+});
+
 test('no road runs over ground in gray: the level check sees none there deeper than his ankles', () => {
   const row = { kind: 'gray', x0: 500, x1: 900, y: 784, bed: 1050 } as OpenWaterRow, floor = (id: number, x: number, y: number, width: number) => ({ id, x, y, width, height: 24, type: 'solid' }) as Platform;
   const left = (y: number, r = row) => aboveGray({ openWater: [r], platforms: [floor(1, 300, y, 400), floor(2, 600, 1050, 100)] }).platforms.map((p) => [p.id, p.x, p.x + p.width]);
