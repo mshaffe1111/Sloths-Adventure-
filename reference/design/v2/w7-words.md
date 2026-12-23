@@ -23,8 +23,7 @@ For DIRECT-52 (7-2, 7-4, 7-6), DIRECT-54 (7-3, 7-7, 7-8, 7-9), DIRECT-63 (7-5), 
 | | he has stood on the nose, and it ran; he is out in daylight | Pokey | Bless you. | 4 | ruled 4:39 PM: about the sneeze. About the water nobody says a word |
 | | he steps off the bird | the stone | THE | lit | |
 | **7-3** | the card | goal | Give everybody back their chair. | card | NEW |
-| | he sets the first chair on its feet | narrator | One of the ten chairs is knocked over. He sets it right. | 7.5 | SHORT |
-| | he stands before the first carving | Pokey | **That's this court. That's me.** | 4 | NEW. **② How you go in** |
+| | at the flag before the first carving; it stands UNDER the picture while that opens, never over it | Pokey | **That's this court. That's me.** | 4 | NEW. **② How you go in** |
 | | the first climb has come out in his order | Pokey | First one in, first one up. | 4.5 | from the brief |
 | | last climb, he can't find it | Pokey | Who did I sit down next? | 4.5 | NEW |
 | | the plain chair at the top | the stone | STEP. | lit | |
@@ -59,7 +58,7 @@ For DIRECT-52 (7-2, 7-4, 7-6), DIRECT-54 (7-3, 7-7, 7-8, 7-9), DIRECT-63 (7-5), 
 | | the top | | *nothing* | | |
 | | the door | the stone | VERY | lit | |
 | **7-9** | the card | goal | Get all four of you through the hall. | card | NEW |
-| | the three have fallen in behind him, late, in step | Pokey | Everything in these ruins is slower than me. I feel young. | 7 | SHORT |
+| | hall 3's door, plain floor (hall 1 is over in 4.5 s) | Pokey | Everything here is slower than me. I feel young. | 6 | SHORT, three words less. *Asked of the lead, 4:52 PM* |
 | | the first ride that went wrong; three faces turn to him | Pokey | I know. I know. | 4 | NEW, once |
 | | he has crossed a piece three times and it won't go | Pokey | It wants all four of us. | 4.5 | NEW, he can't find it |
 | | he has opened his eyes | the stone | GOOD. | lit | |
@@ -80,12 +79,13 @@ All BUILT but for the one cut. *"A stone face watched him fall" only where there
 **① It heard me. It's just slow. I like it here. ② That's this court. That's me. ③ Lean now, for the next floor. ★ ④ Thanks for not interrupting. ⑤ What I dig in there falls out here. ⑥ He does what I did. Only later.**
 Four teach, one is the world's joke, one opens the pictures. If Matt picks another idea for 7-4, ③ goes with it. The nine words in the stone are not a line, they are the world.
 
-## Read aloud, and cut: 18 of 52
+## Read aloud, and cut: 19 of 52
 I read it from the top as somebody would beside a child, and stopped wherever the picture had said it already.
 | Cut | Why |
 |---|---|
 | 7-1 "Ten chairs. Somebody knocked one over." | he sees it from the window |
 | 7-2 "I can walk, you know." (to the bird) | nobody talks over the best twenty seconds |
+| 7-3 the narrator's "One of the ten chairs is knocked over. He sets it right." (BUILT; *asked of the lead, 4:52 PM*) | found by DIRECT-54: there are 3 s for its 7.5. And it isn't true any more: he pushes, steps aside, and the chair gets up by itself |
 | 7-3 "It holds me. Then it sits down." | the chair says it by doing it, and the last climb is no longer in a hurry |
 | 7-4 "So that's where you live." · "Thank you. Go back to sleep." | the click is the joke; and he is asleep already |
 | 7-5 "Thank you. A little to the left next time." · "Come on, then." · "This is as far as you go. I know." | the paw held out is funnier empty. And the last one says what three mosses say better |
@@ -95,7 +95,7 @@ I read it from the top as somebody would beside a child, and stopped wherever th
 | 7-9 "Hop, and it goes again." · "That's the face. From the tree." | the petal says it; and the child has to say the second one, not Pokey |
 | 7-10 "Again?" | his smile asks |
 
-**Left: 34 lines in ten levels,** besides the slide's own eight, the goal cards and the stone's nine words. Four of them only come for whoever gets stuck. Three are the narrator's, one is the Golem's, the rest Pokey's.
+**Left: 33 lines in ten levels,** besides the slide's own eight, the goal cards and the stone's nine words. Four of them only come for whoever gets stuck. Two are the narrator's, one is the Golem's, the rest Pokey's.
 
 ## What I noticed while reading
 1. **"Excuse me" may be said once in this world:** in the halfway scene. I had it at 7-2's nose too, and it took the later one's laugh. Hence "Bless you."
