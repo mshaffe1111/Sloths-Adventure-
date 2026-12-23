@@ -47,10 +47,10 @@ async function shoot(shape) {
     await step(1500);
     await page.evaluate(({ x, up, climb }) => {
       const e = window.__engine(), p = e.player;
-      Object.assign(p, { x, y: 4770 - up, vx: 0, vy: 0, grounded: !climb, climbing: !!climb, hanging: false, facing: 1, invincibleTimer: 0 }); e.lives = 9; e.hearts = 5;
+      Object.assign(p, { x, y: 4890 - up, vx: 0, vy: 0, grounded: !climb, climbing: !!climb, hanging: false, facing: 1, invincibleTimer: 0 }); e.lives = 9; e.hearts = 5;
     }, q);
     // (`gray`: his last flag is the shelf's, and the gray stands this high, px over the foot)
-    if (q.gray !== undefined) await page.evaluate((up) => { const e = window.__engine(), t = e.pieces.find((k) => k.kind === 'tide').tides[0]; e.checkpoint = { x: 1900, y: 4770 - 3720 }; t.y = 4770 - up; t.best = 4770 - up - 440; }, q.gray);
+    if (q.gray !== undefined) await page.evaluate((up) => { const e = window.__engine(), t = e.pieces.find((k) => k.kind === 'tide').tides[0]; e.checkpoint = { x: 1900, y: 4890 - 3720 }; t.y = 4890 - up; t.best = 4890 - up - 440; }, q.gray);
     await step(300);
     if (q.first) await step(q.first);
     for (const k of q.keys ?? []) await page.keyboard.down(k);

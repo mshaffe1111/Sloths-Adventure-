@@ -12,6 +12,8 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 const { chromium } = createRequire(import.meta.url)('playwright');
 const [outDir, shapes = 'both', scenesFile, portArg, which] = process.argv.slice(2);
 const port = Number(portArg || 5621), easy = which === 'easy', TOY = '6-8', play = JSON.parse(fs.readFileSync(scenesFile, 'utf8'));
+// (FROM=1: only the ending, from the last branch)
+if (process.env.FROM) { const f = play.n0 - 20; play.rec = play.rec.slice(f); play.shots = play.shots.map(([n, a]) => [n, a - f]).filter(([, a]) => a > 0); play.from = true; }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 fs.mkdirSync(outDir, { recursive: true });
 const vite = spawn('npx', ['vite', '--port', String(port), '--host', '127.0.0.1', '--strictPort'], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
@@ -37,8 +39,8 @@ async function shoot(shape) {
   for (let i = 0; i < 10; i++) { await page.clock.runFor(250); await sleep(60); }
   await step(1500);
   // the recorded thumbs, one engine step a frame through the real touch layer; off the recorded place by over 12 px he is put back on it, and it is counted
-  await page.evaluate(({ rec, hold }) => {
-    const e = window.__engine(), p = e.player, first = rec[0]; Object.assign(p, { x: first[1], y: first[2], vx: 0, vy: 0, grounded: true }); e.vineClock = first[6]; e.lives = 9;
+  await page.evaluate(({ rec, hold, from }) => {
+    const e = window.__engine(), p = e.player, first = rec[0]; if (from) { const t = e.pieces.find((k) => k.kind === 'tide').tides[0]; t.y = t.water.y = 4890 - 3560; t.best = 4890 - 4000; e.checkpoint = { x: 1900, y: 4890 - 3720 }; } Object.assign(p, { x: first[1], y: first[2], vx: 0, vy: 0, grounded: true }); e.vineClock = first[6]; e.lives = 9;
     const last = { dir: 0, climb: 0, jump: false }, out = window.__d68 = { i: 1, snaps: [], hearts: [], end: rec.length };
     // (the page's own loop only draws while the recording steps the engine)
     const stepIt = e.update.bind(e), draw = e.render.bind(e); e.update = () => {}; window.__draws = (on) => { let n = 0; e.render = on ? draw : () => { if (++n % 2) draw(); }; }; window.__draws(false);
@@ -48,7 +50,7 @@ async function shoot(shape) {
       if (climb !== last.climb) inp.triggerTouchClimb(climb);
       if (b & 32) inp.triggerTouchUp(0, hold); else if (last.jump && !held) inp.releaseTouchUp();
       Object.assign(last, { dir, climb, jump: held });
-      const hp = p.hp; stepIt(1 / 30); if (p.hp < hp) out.hearts.push([out.i, Math.round(p.x), 4770 - Math.round(p.y)]);
+      const hp = p.hp; stepIt(1 / 30); if (p.hp < hp) out.hearts.push([out.i, Math.round(p.x), 4890 - Math.round(p.y)]);
       if (Math.abs(e.vineClock - vc) > 0.02) e.vineClock = vc;
       if (Math.hypot(p.x - x, p.y - y) > 12) { out.snaps.push([out.i, Math.round(p.x - x), Math.round(p.y - y), st]); Object.assign(p, { x, y, vx, vy }); if (st === 1) p.grounded = true; }
     } if (out.i >= rec.length) delete e.update; return out.i; };

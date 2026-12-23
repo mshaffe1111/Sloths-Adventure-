@@ -15,7 +15,7 @@ import { DOT_HINTS } from './finds.ts';
 import { DOT_LINES } from './dotLinesData.ts';
 import { stageLine } from './wayside.ts';
 import { layDirect, type Beat, type DirectLayout, type Setting } from './direct/lay.ts';
-import { build68, LEVEL_68, LINE_IDS_68, LINES_68, TREE68 } from './direct/level68.ts';
+import { build68, LAST, LEVEL_68, LINE_IDS_68, LINES_68, TREE68 } from './direct/level68.ts';
 import { withGoals } from './goals.ts';
 import { pickupCheck } from './petalPass.ts';
 import { setDifficulty } from './difficulty.ts';
@@ -98,10 +98,10 @@ test('THE GRAY climbs when he climbs and rests when he rests', () => {
 
 test('NO PLACE HE IS PUT BACK TO lies under the gray, however high he got before he fell (with the album\'s ledge under it he lost every heart at once, 12-23)', () => {
   for (const s of SETTINGS) played(s, ({ rp, run, at, gray, water, p, e }) => {
-    const floors = rp.stage.platforms.filter((q: Any) => q.type === 'solid' && q.width >= 80 && F - q.y >= 0 && F - q.y < 4040);
+    const floors = rp.stage.platforms.filter((q: Any) => q.type === 'solid' && q.width >= 80 && F - q.y >= 0 && F - q.y < 4200);
     assert.ok(floors.length > 30);
     for (const q of floors) {
-      const up = F - q.y, x = q.x + q.width / 2, top = Math.min(4040, up + 460);
+      const up = F - q.y, x = q.x + q.width / 2, top = Math.min(4180, up + 460);
       rp.died = false; e.lives = 9; p.hp = 5; e.checkpoint = { x, y: q.y };
       gray(Math.min(up - 100, up - 60), up);
       for (let i = 0; i < 300; i++) { at(x, top); run(1); }
@@ -110,16 +110,23 @@ test('NO PLACE HE IS PUT BACK TO lies under the gray, however high he got before
   });
 });
 
-test('THE END: he waits on the last branch, the gray goes clear, comes up and carries him to the top bough; late costs nothing, and early costs one heart, not the level', () => {
+test('THE END: he waits on the last branch, the gray goes clear, comes up and carries him to the steps, and up them he is at the door; late costs nothing, and early costs one heart, not the level', () => {
   for (const s of SETTINGS) for (const wait of [3, 12]) played(s, ({ rp, run, at, gray, kind, p, e, up }) => {
     e.checkpoint = { x: 1900, y: F - 3720 };
     gray(3560, 4000);
-    at(250, 4052);
+    at(LAST.x0 + 60, LAST.up + 220);
     run(wait * 30);
     assert.equal(kind(), 'clear', `${s}: still gray after ${wait} s`);
     let t = 0;
-    for (; t < 600 && !(p.grounded && up() > 4200); t++) rp.frame({ right: p.x < 1700, ...(p.swim && p.x > 1450 ? { up: true, jump: t % 24 < 8, press: t % 24 === 0 } : {}) });
-    assert.ok(t < 600 && p.hp === 5, `${s}: waited ${wait} s, then at ${Math.round(p.x)},${up()} with ${p.hp} hearts`);
+    for (; t < 300 && !(p.grounded && up() > 4540); t++) rp.frame({ left: true, ...(t % 20 < 6 ? { jump: true, press: t % 20 === 0 } : {}) });
+    assert.ok(t < 300 && p.hp === 5, `${s}: waited ${wait} s, then at ${Math.round(p.x)},${up()} with ${p.hp} hearts`);
+  });
+  // (his thumb held toward the steps is enough to get him out of the water)
+  played('normal', ({ rp, run, at, gray, p, e, up }) => {
+    e.checkpoint = { x: 1900, y: F - 3720 };
+    gray(3560, 4000); at(LAST.x0 + 60, LAST.up + 220); run(180);
+    for (let t = 0; t < 120 && !(p.grounded && up() > 4300); t++) rp.frame({ left: true });
+    assert.ok(p.grounded && up() > 4300, `he swims at ${Math.round(p.x)},${up()}`);
   });
   played('normal', ({ rp, run, at, gray, p, e, kind }) => {
     e.checkpoint = { x: 1900, y: F - 3720 };

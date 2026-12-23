@@ -47,10 +47,10 @@ async function shoot(shape) {
     await step(1500);
     await page.evaluate(({ x, up, climb }) => {
       const e = window.__engine(), p = e.player;
-      Object.assign(p, { x, y: 4770 - up, vx: 0, vy: 0, grounded: !climb, climbing: !!climb, hanging: false, facing: 1, invincibleTimer: 0 }); e.lives = 9; e.hearts = 5;
+      Object.assign(p, { x, y: 4890 - up, vx: 0, vy: 0, grounded: !climb, climbing: !!climb, hanging: false, facing: 1, invincibleTimer: 0 }); e.lives = 9; e.hearts = 5;
     }, q);
     // (`gray`: his last flag is the shelf's, and the gray stands this high, px over the foot)
-    if (q.gray !== undefined) await page.evaluate((up) => { const e = window.__engine(), t = e.pieces.find((k) => k.kind === 'tide').tides[0]; e.checkpoint = { x: 1900, y: 4770 - 3720 }; t.y = 4770 - up; t.best = 4770 - up - 440; }, q.gray);
+    if (q.gray !== undefined) await page.evaluate((up) => { const e = window.__engine(), t = e.pieces.find((k) => k.kind === 'tide').tides[0]; e.checkpoint = { x: 1900, y: 4890 - 3720 }; t.y = 4890 - up; t.best = 4890 - up - 440; }, q.gray);
     await step(300);
     let was = '', t = 0; const LINES = ['of your foot', 'just flew off', "Dot's spot", "That's the sun", 'keep watch', "She's waiting"];
     for (; t < 34000; t += 500) { if (q.keys && t % 4000 === 0) { for (const k of ['ArrowLeft', 'ArrowRight']) await page.keyboard.up(k); await page.keyboard.down(t % 8000 ? 'ArrowRight' : 'ArrowLeft'); } await step(500); const now = await page.evaluate((all) => all.filter((k) => document.body.innerText.includes(k)).join(','), LINES); if (now !== was) { console.log(q.name, (t / 1000 + 0.5).toFixed(1) + ' s:', now || '(nothing)'); was = now; } }
