@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import './headlessDom.ts';
 import { DT, type Pad, type RealPlay } from './realPlay.ts';
-import { CLIMB_ROW as T, CLIMB_TOY, FOURTEEN, climbPlaces, climbToyLayout, fourteenLayout as fourteen, type ClimbToy } from './direct/climbStonesHarness.ts';
+import { CLIMB_FORK, FORK_HOME, forkLayout, CLIMB_ROW as T, CLIMB_TOY, FOURTEEN, climbPlaces, climbToyLayout, fourteenLayout as fourteen, type ClimbToy } from './direct/climbStonesHarness.ts';
 import { layDirect } from './direct/lay.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { STONE, climbFaults, nextShown, outNow, own, stoneFace, wallBreath, type ClimbRow } from './climbStones.ts';
@@ -193,4 +193,47 @@ test('what is wrong with a shaft is said in words, and the lay refuses it', () =
   assert.match(bad({ stones: [{ ...row.stones[0], sleepy: 0.1 }] }), /sleepy, yet no longer/);
   assert.throws(() => layDirect(threadFixtureLevel(CLIMB_TOY), { ...L, beats: [{ ...L.beats[0], climbStones: [{ ...row, stones: [] }] }] }, 'normal'), /the shaft/);
   assert.equal(outNow({ phase: 'in', t: 1, at: 0, to: 0, hold: 0, wait: 0, trod: false, on: false }), 0);
+});
+
+// ONE THAT STAYS HOME (Stone.home; a fork)
+const fork = (s: Setting) => { setBreath(null); const sim = chairToy(CLIMB_FORK, forkLayout, s), e = sim.e as unknown as Record<string, unknown>; delete e.updateCamera; e.viewCssW = 390; e.viewCssH = 844; /* (the real camera, as climbSim) */
+  const piece = (sim.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'climbStones') as unknown as ClimbStonesPiece, base = climbPlaces('one').floors[0], run = (i: number) => piece.runs[0][i], plat = (i: number) => (sim.e.platforms as Array<{ id: number; x: number; y: number; width: number; broken?: boolean }>).find((p) => p.id === piece.rows[0].ids[i])!;
+  return { sim, piece, base, run, plat, /** he comes down on it out of the air, as a thumb brings him (set down, the engine would not know for a step what he stands on) */ stand: (i: number) => { sim.fly(plat(i).x + plat(i).width / 2, plat(i).y - 30); until(sim, {}, () => sim.p.grounded, 1); assert.equal(sim.standingOn, piece.rows[0].ids[i]); sim.frame({}); } }; };
+
+for (const s of S) test(`${s}: one that stays home wakes under him, cross; goes in when he hops off; and is out again where it was, a breath after his tread`, () => {
+  const q = fork(s), { sim } = q, here = { x: q.plat(3).x, y: q.plat(3).y };
+  q.stand(3); assert.deepEqual([q.run(3).phase, stoneFace(q.piece.rows[0].stones[3], q.run(3)).open], ['breath', 0.5], 'its eyes half open');
+  const heard = sim.t; sim.wait(0.4); sim.frame({ press: true, jump: true });
+  until(sim, { jump: true }, () => q.run(3).phase === 'in', 0.2); assert.ok(q.plat(3).broken || q.run(3).t < STONE.slide);
+  sim.stand(T.left + 380, q.base); until(sim, {}, () => q.run(3).phase === 'rest', 4);
+  assert.ok(Math.abs(sim.t - heard - HOLD[s] - STONE.gone - STONE.slide) < 0.2, `back out ${(sim.t - heard).toFixed(2)} s after his tread`);
+  assert.deepEqual([q.plat(3).x, q.plat(3).y, q.plat(3).broken], [here.x, here.y, false]);
+  // (stood on for the whole breath it goes from under him, like the others)
+  q.stand(3); until(sim, {}, () => !sim.p.grounded, HOLD[s] + 0.3);
+});
+
+test('and stirs nobody: from it, on it, over it, the other three stay where they are; from the first stone over it to the third he finds the third in its place', () => {
+  const q = fork('normal'), { sim } = q, but = () => q.piece.log.filter((l) => l.stone !== 3).length;
+  // (its place is over the first two stones' and under the third's: any other ground there would call both)
+  assert.ok(q.plat(3).y < q.plat(1).y && q.plat(3).y > q.plat(2).y, 'the toy is laid as this test needs it');
+  const feet = () => (q.piece as unknown as { feet: number }).feet;
+  sim.stand(T.left + 380, q.base); sim.wait(0.2);
+  q.stand(3); sim.wait(1.5); assert.equal(but(), 0, 'he stands on it');
+  assert.equal(feet(), q.base, 'the others go on reckoning from the floor he came from');
+  sim.frame({ press: true, jump: true }); for (let i = 0; i < 12; i++) sim.frame({ jump: true }); assert.equal(but(), 0, 'he hops off');
+  const f = fork('normal');
+  f.stand(0); f.sim.wait(0.3); f.stand(3); f.sim.wait(0.6); f.stand(2);
+  assert.deepEqual([f.run(1).phase === 'rest' || f.run(1).trod === false, f.run(2).at], [true, 0]);
+});
+
+test('fallen from it he finds his way as ever: each of the three at its lowest place over the floor', () => {
+  const q = fork('normal'), { sim } = q;
+  q.stand(0); until(sim, {}, () => q.run(0).phase === 'in'); q.stand(3); sim.wait(0.5);
+  sim.stand(T.left + 380, q.base); until(sim, {}, () => [0, 1, 2].every((i) => q.run(i).phase === 'rest' && q.run(i).at === 0), 5);
+});
+
+test('one that stays home has one place, or the row throws', () => {
+  const L = forkLayout('normal'), c = L.beats[0].climbStones![0];
+  assert.deepEqual(climbFaults(c, [], L), []);
+  assert.match(climbFaults({ ...c, stones: [{ places: [{ x: 400, y: 300 }, { x: 400, y: 200 }], home: true }] }, [], L).join(), /stays home, yet it has 2 places/);
 });

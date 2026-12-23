@@ -12,6 +12,9 @@
  *   he stands on a nose (sneeze.ts)                    one that is anywhere in this storey stays where it is; one that has left it comes back
  * It goes by height, never by a storey, so nothing he does can leave him without a way. Any ground that is no stone counts as ground: a floor, a plain ledge.
  *
+ * ONE THAT STAYS HOME (`home`, for a fork; the lead, 12-23): one place, no teeth, and cross at being woken. It goes in when he hops off, or a breath after his tread, and comes out
+ *   again where it was. It is ground to him and to nobody else: while he stands on it no other stone stirs, for him or after him.
+ *
  *   rest    out, its eyes shut
  *   breath  its eyes and the eyes of its next place are open. THE GUARD: under his feet the breath begins only once that place is in his view (`seen`)
  *   in      going into the wall, STONE.slide s, and in it till STONE.gone s (a sleepy one: its own time, and it yawns first)
@@ -36,7 +39,7 @@ export const STONE = {
 
 /** one place: the ledge's middle and its top */
 export interface StonePlace { x: number; y: number }
-export interface Stone { places: readonly StonePlace[]; w?: number; /** SLEEPY: it is this long in the wall instead of STONE.gone (s), and yawns first */ sleepy?: number }
+export interface Stone { places: readonly StonePlace[]; w?: number; /** SLEEPY: it is this long in the wall instead of STONE.gone (s), and yawns first */ sleepy?: number; /** it stays at its one place, and stirs none of the others */ home?: true }
 /** ONE SHAFT: its two walls, and its stones, each with its own look by where it stands in the list */
 export interface ClimbRow { x0: number; x1: number; stones: readonly Stone[] }
 export interface ClimbLaid extends ClimbRow { ids: number[] }
@@ -99,9 +102,9 @@ export const wallBreath = (r: StoneRun): { near: number; chest: number } => (r.p
 
 /** its face: eyes 0 shut .. 1 wide; how hard it is about to go (0..1); a yawn (0..1); how much it starts at hearing him (0..1) */
 export interface StoneLook { open: number; shiver: number; yawn: number; start: number }
-export function stoneFace(l: Pick<Stone, 'sleepy'>, r: StoneRun): StoneLook {
+export function stoneFace(l: Pick<Stone, 'sleepy' | 'home'>, r: StoneRun): StoneLook {
   const o: StoneLook = { open: 0, shiver: 0, yawn: 0, start: 0 };
-  if (r.phase === 'breath') { o.open = l.sleepy ? 0.5 : 1; o.start = Math.max(0, 1 - r.t / FACE.start); o.shiver = Math.max(0, Math.min(1, (r.t - (r.hold - STONE.shiver)) / STONE.shiver)); }
+  if (r.phase === 'breath') { o.open = l.sleepy || l.home ? 0.5 : 1; o.start = Math.max(0, 1 - r.t / FACE.start); o.shiver = Math.max(0, Math.min(1, (r.t - (r.hold - STONE.shiver)) / STONE.shiver)); }
   else if (r.phase !== 'rest') { o.open = 1; if (l.sleepy && r.phase === 'in') { const y = r.wait * STONE.yawn; o.yawn = r.t < y ? Math.sin((r.t / y) * Math.PI) : 0; o.open = r.t < y ? 0 : 1; } }
   return o;
 }
@@ -114,6 +117,7 @@ export function climbFaults(c: ClimbRow, floors: ReadonlyArray<{ x0: number; x1:
   const spans: Array<{ k: number; x0: number; x1: number; y: number }> = [];
   c.stones.forEach((s, k) => {
     if (!s.places.length) out.push(`${at}: stone ${k + 1} has no place`);
+    if (s.home && s.places.length > 1) out.push(`${at}: stone ${k + 1} stays home, yet it has ${s.places.length} places`);
     if (s.sleepy !== undefined && !(s.sleepy > STONE.gone)) out.push(`${at}: stone ${k + 1} is sleepy, yet no longer in the wall than the others`);
     s.places.forEach((p, i) => {
       const me = `${at}: stone ${k + 1}'s place ${i + 1} (x ${p.x}, y ${p.y})`, { x, w } = ledgeAt(s, p);

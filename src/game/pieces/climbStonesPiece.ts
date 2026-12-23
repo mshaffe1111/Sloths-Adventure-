@@ -27,7 +27,7 @@ export class ClimbStonesPiece implements StagePiece {
   private readonly his = { x: 0, y: 0 };
   /** each shaft's highest and lowest place, and the furthest over his head a stone of it ever goes from under him (px) */
   private readonly shaft: Array<{ top: number; foot: number; rise: number }>;
-  /** the last ground he stood on: where his feet are, as the stones take it while he is in the air */
+  /** the last ground he stood on: where his feet are, as the stones take it while he is in the air. One that stays home is none (Stone.home) */
   private feet = NaN;
 
   /** each shaft's whole floors, from wall to wall (their tops), and the noses of the stage (sneeze.ts): on one of those a stone of this storey is left alone */
@@ -36,7 +36,7 @@ export class ClimbStonesPiece implements StagePiece {
   constructor(readonly rows: readonly ClimbLaid[], private readonly noses: ReadonlySet<number> = new Set()) {
     this.runs = rows.map((c) => c.stones.map(newStoneRun));
     this.shaft = rows.map((c) => { const ys = c.stones.flatMap((s) => s.places.map((p) => p.y)); return { top: Math.min(...ys), foot: Math.max(...ys), rise: Math.max(...c.stones.flatMap((s) => s.places.map((p, i) => (i ? s.places[i - 1].y - p.y : 0)))) }; });
-    warmStones(Math.max(...rows.map((c) => c.stones.length)));
+    warmStones(Math.max(...rows.map((c) => c.stones.length)), rows.some((c) => c.stones.some((s) => s.home)));
   }
   private find(host: PieceHost) {
     if (this.plats.length && this.plats.every((q) => q.every((p) => host.platforms.includes(p)))) return;
@@ -52,7 +52,8 @@ export class ClimbStonesPiece implements StagePiece {
   step(dt: number, host: PieceHost) {
     this.find(host);
     const p = host.player;
-    if (p.grounded || Number.isNaN(this.feet)) this.feet = p.y;
+    const home = p.grounded && this.rows.some((c) => c.stones.some((s, i) => s.home && c.ids[i] === host.standingOnId));
+    if ((p.grounded && !home) || Number.isNaN(this.feet)) this.feet = p.y;
     this.rows.forEach((c, k) => {
       const S = this.shaft[k];
       if (p.x < c.x0 - 30 || p.x > c.x1 + 30 || p.y < S.top - 200 || p.y > S.foot + 400) return;
@@ -64,11 +65,11 @@ export class ClimbStonesPiece implements StagePiece {
       c.stones.forEach((s, i) => {
         const r = this.runs[k][i], to = r.phase === 'breath' ? r.to : Math.min(r.at + 1, s.places.length - 1), seen = to === r.at || this.sees(s.places[to], host);
         if (r.phase === 'breath' && r.trod && r.t === 0 && !seen) this.waited += dt;
-        const ev = stepStone(s, r, dt, { y: this.feet, on: mine === i, ground: p.grounded && mine < 0, other: mine >= 0 && mine !== i, seen, breath: breathNow(host.easy), storey });
+        const ev = stepStone(s, r, dt, { y: this.feet, on: mine === i, ground: p.grounded && !home && mine < 0, other: mine >= 0 && mine !== i && !home, seen, breath: breathNow(host.easy), storey });
         this.place(k, i);
         if (!ev) return;
         this.log.push({ t: host.t, row: k, stone: i, what: ev, at: r.at });
-        if (ev === 'heard') sound.playStoneHears(); else if (ev === 'in') sound.playPuzzle('lift'); else sound.playRock();
+        if (ev === 'heard') { sound.playStoneHears(); if (s.home) sound.playWhoosh(); } else if (ev === 'in') sound.playPuzzle('lift'); else sound.playRock();
       });
     });
   }
