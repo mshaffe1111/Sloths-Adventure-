@@ -153,13 +153,14 @@ function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
   });
   x += 880;
   // HIDE 8, THE RAFT: it drifts while they sit. Still IS how he travels
-  const dr = { x0: x + 370, x1: x + 370 + 660, floor: up(RAFT_UP) };
-  beat('9 the raft', x, dr.x1 + 420, {
-    floors: [ground(x + 110, dr.x0, RAFT_UP, true), ground(dr.x1, dr.x1 + 260, RAFT_UP), ground(dr.x1 + 260, dr.x1 + 420, 66, false, true)], flags: [at(x + 170, RAFT_UP)], water: [gray(x, x + 110), { ...gray(dr.x0, dr.x1), x0: dr.x0, x1: dr.x1 }],
-    lunch: [{ x0: dr.x0 + 102, x1: dr.x1 - 10, floor: dr.floor, at: [], otters: [{ x: dr.x0 + 300, post: 62 }, { x: dr.x0 + 560, post: 62 }], drift: dr }],
-    petals: [petal(x + 300, RAFT_UP), petal(dr.x0 + 430, RAFT_UP, 128), petal(dr.x1 + 170, RAFT_UP)],
+  // (590 px of way: he sits 3.9 s at the most, both settings; the lead, 12-23, 5:22 PM)
+  const dr = { x0: x + 370, x1: x + 370 + 590, floor: up(RAFT_UP) }, land = x + 1450;
+  beat('9 the raft', x, land, {
+    floors: [ground(x + 110, dr.x0, RAFT_UP, true), ground(dr.x1, land - 160, RAFT_UP), ground(land - 160, land, 66, false, true)], flags: [at(x + 170, RAFT_UP)], water: [gray(x, x + 110), { ...gray(dr.x0, dr.x1), x0: dr.x0, x1: dr.x1 }],
+    lunch: [{ x0: dr.x0, x1: dr.x1 - 10, floor: dr.floor, at: [], otters: [{ x: dr.x0 + 200, post: 62 }, { x: dr.x0 + 428, post: 62 }], drift: dr }],
+    petals: [petal(x + 300, RAFT_UP), petal(dr.x0 + 314, RAFT_UP, 128), petal(land - 250, RAFT_UP)],
   });
-  x = dr.x1 + 420;
+  x = land;
   // HIDE 9, ONE BREATH: a basket on the first little root and none on the four after it: over them all and gone, two thirds of a second to spare (the lead, 12-23, 3:30 PM: half a second; ENG-BOTS2 at 4:46: a child's own run over the little roots is slower, so a little shorter).
   // (Easy: the same road with all the time the piece gives it, 3.3 s and a longer warning)
   beat('10 one breath', x, x + 1790, {
