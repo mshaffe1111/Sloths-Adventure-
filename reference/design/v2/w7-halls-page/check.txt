@@ -3,6 +3,7 @@
 3 hall 2, tries anything, 60 hands: home 60, the middle one 74 s, falls 9.3 each, a sentry over nothing 0 times
 3 hall 3, tries anything, 60 hands: home 60, the middle one 24 s, falls 0.0 each, a sentry over nothing 0 times
 3 hall 4, tries anything, 60 hands: home 60, the middle one 119 s, falls 2.8 each, a sentry over nothing 0 times
-3 hall 6, tries anything, 60 hands: home 60, the middle one 120 s, falls 10.6 each, a sentry over nothing 0 times
-3 hall 8, tries anything, 60 hands: home 60, the middle one 154 s, falls 8.7 each, a sentry over nothing 0 times
+3 hall 6, tries anything, 60 hands: home 60, the middle one 128 s, falls 11.2 each, a sentry over nothing 0 times
+3 hall 7, tries anything, 60 hands: home 60, the middle one 254 s, falls 11.7 each, a sentry over nothing 0 times
+3 hall 8, tries anything, 60 hands: home 60, the middle one 166 s, falls 8.6 each, a sentry over nothing 0 times
 4 no hand: hop 0.4, seen that it closes on air 2.9, back up 0.8, in all 4.1 s

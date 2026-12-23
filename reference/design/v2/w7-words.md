@@ -58,7 +58,7 @@ For DIRECT-52 (7-2, 7-4, 7-6), DIRECT-54 (7-3, 7-7, 7-8, 7-9), DIRECT-63 (7-5), 
 | | the top | | *nothing* | | |
 | | the door | the stone | VERY | lit | |
 | **7-9** | the card | goal | Get all four of you through the hall. | card | NEW |
-| | hall 3's door, plain floor (hall 1 is over in 4.5 s) | Pokey | Everything here is slower than me. I feel young. | 6 | SHORT, three words less. *Asked of the lead, 4:52 PM* |
+| | hall 3's door, plain floor (hall 1 is over in 4.5 s) | Pokey | Everything here is slower than me. I feel young. | 6 | SHORT, three words less. Ruled 4:52 PM |
 | | the first ride that went wrong; three faces turn to him | Pokey | I know. I know. | 4 | NEW, once |
 | | he has crossed a piece three times and it won't go | Pokey | It wants all four of us. | 4.5 | NEW, he can't find it |
 | | he has opened his eyes | the stone | GOOD. | lit | |
@@ -85,7 +85,7 @@ I read it from the top as somebody would beside a child, and stopped wherever th
 |---|---|
 | 7-1 "Ten chairs. Somebody knocked one over." | he sees it from the window |
 | 7-2 "I can walk, you know." (to the bird) | nobody talks over the best twenty seconds |
-| 7-3 the narrator's "One of the ten chairs is knocked over. He sets it right." (BUILT; *asked of the lead, 4:52 PM*) | found by DIRECT-54: there are 3 s for its 7.5. And it isn't true any more: he pushes, steps aside, and the chair gets up by itself |
+| 7-3 the narrator's "One of the ten chairs is knocked over. He sets it right." (BUILT; out, ruled 4:52 PM) | found by DIRECT-54: there are 3 s for its 7.5. And it isn't true any more: he pushes, steps aside, and the chair gets up by itself |
 | 7-3 "It holds me. Then it sits down." | the chair says it by doing it, and the last climb is no longer in a hurry |
 | 7-4 "So that's where you live." · "Thank you. Go back to sleep." | the click is the joke; and he is asleep already |
 | 7-5 "Thank you. A little to the left next time." · "Come on, then." · "This is as far as you go. I know." | the paw held out is funnier empty. And the last one says what three mosses say better |

@@ -2,26 +2,30 @@
 // World px, y DOWN. Columns A B C (D) from the left, floors FH apart, floor 0 on top. All four ON a piece, standing or not: it goes.
 //   Air under it: down a floor, with what it lands on. A hand beside every piece that moved: it stays. If not it closes on air, twice, and carries them back.
 //   Plain floor (or a piece that can't move) under it: it stands up on its four fingers, one floor, lies down there and pulls them in.
-// It goes again only when somebody has stepped off, or when Pokey hops. rule() is DIRECT-54's models/both.py, line for line; check.cjs holds the two against each other.
+// It goes again only when somebody has stepped off, or when Pokey hops. COMING IN NEVER COUNTS (the lead, 4:46 PM): the piece he comes in on goes only after he has stepped off it or hopped,
+//   so he may look as long as he likes. Where it is the right one (6, 7, 8) a petal hangs over it, and the hop for it begins the ride; where it is the wrong one (4) none does.
+// rule() is DIRECT-54's models/both.py, line for line; check.cjs holds the two against each other.
 // A petal floats past on every ride, at hop height. Where the next thing to do is "again!", it hangs there after the landing, so that the hop for it is the "again!".
 // The moss goes up for good day and for goodbye, and for nothing else.
 const c=document.getElementById('c'),x=c.getContext('2d'),FH=200,PW=190,LW=22,TH=44,RUN=285,AIR=340,HOP=640,MARCH=190,GAP=32,LAG=.5,SINK=8;
-const NAMES=[1,2,3,4,6,8],HALLS=[
+const NAMES=[1,2,3,4,6,7,8],HALLS=[
  // 1: three on guard, awake, looking at the door he comes in by (nobody is asleep in 7-9). big: the usual size, the picture goes with him. four: the door wants all four of them
  {H:1,cols:[[],[],[],[]],solid:[[0,0],[1,0],[2,0],[3,0]],hd:[],in:[-1,0],out:[1,0],big:1,sleep:[300,350,400],four:1,pet:[[560,-138],[690,-138],[800,-138]]},
  // 2: an arm, then a foot. ih: a hand held out by a pillar, [column, side, floor]. part: a piece of floor inside a column, [column, floor, from, to]
  {H:3,cols:[[],[0],[1],[]],solid:[[0,0],[3,2]],hd:[],ih:[[1,-1,1],[2,1,2]],part:[[3,1,96,190]],in:[-1,0],out:[1,2],big:1,pet:[[790,60],[830,60]]},
  {H:3,cols:[[],[1]],solid:[[0,0],[0,1],[0,2],[1,2]],hd:[],in:[-1,1],out:[-1,0]},
- // 4: three in a row and one hand. He comes in standing on A: that one goes only after he has stepped off it or hopped (first), so he may look as long as he likes. lid: where a piece went down, the floor above shuts. link: a stair behind the wall, back up
+ // 4: three in a row and one hand.  lid: where a piece went down, the floor above shuts. link: a stair behind the wall, back up
  {H:2,cols:[[0],[0],[0]],solid:[],hd:['R1'],in:[-1,0],out:[-1,1],lid:1,link:1},
  {H:4,cols:[[0],[1],[0]],solid:[[1,2],[1,3],[0,2]],hd:['R1','R2','R3'],in:[-1,0],out:[1,3],again:[[2,1],[2,2]]},
+ // 7 (DIRECT-54's, the lead's yes 4:46 PM): the way out is over his head, and the way up begins with going down
+ {H:4,cols:[[1],[2],[1]],solid:[[0,0],[1,0],[0,3],[1,3],[2,2]],hd:[],in:[-1,1],out:[-1,0]},
  {H:4,cols:[[0,2],[1,3],[0,2]],solid:[[1,2]],hd:['L1','L2','L3','R1','R3'],in:[1,0],out:[1,3],again:[[0,1]]}];
 let hall=0,pets=[],met=0,L,N,WD,W,H,S=1,SW=1,DPR=1,t=0,last=0,P,G,Q,g,R=null,log,dust=[],won=0,cx=0,cy=0,back=0,calm=0,stat;
 const x0=k=>LW+k*(PW+LW),solid=(k,f)=>L.solid.some(q=>q[0]===k&&q[1]===f),wallHand=(d,f)=>L.hd.includes((d<0?'L':'R')+f);
 function reset(to=hall){hall=to;L={...HALLS[hall]};L.solid=L.solid.slice();pets=(L.pet||[]).map(p=>({x:p[0],y:p[1]}));met=L.sleep?0:1;N=L.cols.length;WD=N*(PW+LW)+LW;g=L.in[1];const s=L.in[0],e=s<0?0:WD;R=null;
   Q=[];L.cols.forEach((a,k)=>a.forEach(f=>Q.push({id:Q.length+k,c:k,g:f,y:0,sag:0,n:0,t:0,armed:1,f:[0,0,0,0],d:[0,0,0,0],reach:[0,0],grab:[0,0],glow:9})));
   P={link:0,x:L.big?56:e-s*(LW+PW*.5+34),h:0,vy:0,f:-s,walk:0,air:0,off:0,fall:0};G=[0,1,2].map(i=>({x:L.sleep?L.sleep[2-i]:e+s*(26+i*34),f:L.sleep?-1:-s,hat:0,wait:.1+i*.17,off:0,go:0,look:0,i,zz:!!L.sleep}));
-  if(L.lid)Q[0].first=1;log=[];won=0;dust=[];back=L.big?0:2.6;calm=1;stat={rides:'',wrong:0,falls:0};size()}
+  {const q=pieceAt(P.x);if(q){q.first=1;if(!L.lid)pets.push({r:q,u:0,wait:1,h:134,ox:P.x-x0(q.c)-PW/2})}}log=[];won=0;dust=[];back=L.big?0:2.6;calm=1;stat={rides:'',wrong:0,falls:0};size()}
 const at=(k,f)=>Q.find(q=>q.c===k&&q.g===f),col=v=>{const k=Math.floor((v-LW)/(PW+LW));return k>=0&&k<N&&v<x0(k)+PW?k:-1};
 const pieceAt=v=>{const k=col(v);return k<0?null:at(k,g)||null};
 // how high the way is at v on the floor they are on; null: nothing there
@@ -74,7 +78,7 @@ function step(dt){t+=dt;for(const d of dust){d.t-=dt;d.x+=d.vx*dt;d.vy+=160*dt;d
     if(!busy)q.sag+=(n*SINK-q.sag)*Math.min(1,dt*8);
     if(!R&&n===4&&q.armed&&!q.first&&!P.fall&&!won&&(still||rule(q).kind!=='stuck')){q.t+=dt;if(q.t>.35){const r=rule(q);R={q,...r,ph:r.kind==='back'?'down':r.kind,t:0,v:0,base:under(q)};q.t=0;q.armed=0;back=0;pets=pets.filter(p=>!p.r);if(r.kind!=='back'&&r.kind!=='stuck')pets.push({r:q,u:0,h:134,s:P.x<x0(q.c)+PW/2?1:-1});break}}else q.t=0}
   // the petals: hanging ones, and the one that floats across the piece he rides on, from the side he isn't on
-  for(const p of pets){if(p.got){p.got+=dt;continue}if(p.r){p.u+=dt;const q=p.r,a=p.wait?Math.sin(p.u*2)*12:p.s*(1-Math.min(1,p.u/1.9)*2)*62;p.x=x0(q.c)+PW/2+a;p.y=q.g*FH+q.y+q.sag-p.h+Math.sin(p.u*3)*4}if(!P.fall&&Math.abs(p.x-P.x)<27&&Math.abs(p.y-(PY()-45))<50){p.got=.01;stat.pet=(stat.pet||0)+1}}pets=pets.filter(p=>!(p.got>.5));
+  for(const p of pets){if(p.got){p.got+=dt;continue}if(p.r){p.u+=dt;const q=p.r,a=p.wait?Math.sin(p.u*2)*12:p.s*(1-Math.min(1,p.u/1.9)*2)*62;p.x=x0(q.c)+PW/2+(p.ox||0)+a;p.y=q.g*FH+q.y+q.sag-p.h+Math.sin(p.u*3)*4}if(!P.fall&&Math.abs(p.x-P.x)<27&&Math.abs(p.y-(PY()-45))<50){p.got=.01;stat.pet=(stat.pet||0)+1}}pets=pets.filter(p=>!(p.got>.5));
   // sideways the view draws back once before each choice: when everybody stands still after a ride
   if(still&&!won){calm+=dt;if(calm>.15&&calm<.15+dt*1.5&&!L.big)back=1.9}else if(!still)calm=Math.min(calm,.2);if(back>0)back-=dt;
   if(L.link&&g===1&&Q.some(q=>q.g===0)&&!R&&!won&&!P.air&&P.x>WD-LW-4&&!(P.link>0))P.link=.8;
@@ -126,7 +130,7 @@ function draw(){x.setTransform(DPR,0,0,DPR,0,0);const px=P.x,hh=(L.H-1)*FH,near=
   for(const[k,d,f]of L.ih||[]){const q=at(k,f);if(q&&!(R&&R.ps.includes(q)))continue;const nr=R&&R.ph==='feel'&&R.ps.find(p=>p.c===k&&p.g+1===f);palm(d<0?x0(k)-2:x0(k)+PW+2,f*FH+22,-d,nr?.45:.4+.1*Math.sin(t*3+f),nr?nr.grab[d<0?0:1]:0)}
   Q.forEach(piece);for(const s of G.slice().sort((a,b)=>a.x-b.x)){if(s.x<-46||s.x>WD+46)continue;sentry(s)}
   for(const d of dust){x.globalAlpha=Math.min(1,d.t*2)*.7;el(d.x,d.y,d.r,d.r,'#b9c0cb')}x.globalAlpha=1;for(const p of pets){const k=p.got?1-p.got*2:1;x.globalAlpha=Math.max(0,k);const a=p.got?p.y-p.got*60:p.y;for(let i=0;i<5;i++)el(p.x+Math.cos(i*1.257+t)*7,a+Math.sin(i*1.257+t)*7,5.4,5.4,'#ff9ec4');el(p.x,a,4,4,'#ffe9a0')}x.globalAlpha=1;pokey();if(P.link>0){x.globalAlpha=1-Math.abs(P.link-.4)/.4;x.fillStyle='#0d0f14';x.fillRect(WD-90,-160,200,hh+300);x.globalAlpha=1}
-  x.restore();for(let i=0;i<HALLS.length;i++)el(W/2+(i-2.5)*20,16,i===hall?6:4,i===hall?6:4,i===hall?'#ffd98a':'#5b6272')}
+  x.restore();for(let i=0;i<HALLS.length;i++)el(W/2+(i-3)*20,16,i===hall?6:4,i===hall?6:4,i===hall?'#ffd98a':'#5b6272')}
 function size(){DPR=Math.min(2,devicePixelRatio||1);W=c.clientWidth;H=c.clientHeight;c.width=W*DPR;c.height=H*DPR;SW=Math.min(W/(WD+100),H/((L.H-1)*FH+TH+176),1)}
 // ---- hands: drag to walk, flick up to hop
 const K={};const I={T:new Map(),dx:0,read(){let a=(K.ArrowRight?1:0)-(K.ArrowLeft?1:0);for(const v of I.T.values()){const p=v.x-v.ox;if(Math.abs(p)>12){a=Math.sign(p);if(Math.abs(p)>46)v.ox=v.x-46*a}}I.dx=a}};

@@ -19,3 +19,5 @@ CHECKED by scripts (check.txt). The rule against the old page's, which was held 
  They found one dead end, mended: in hall 4 with all three down, the stair took everybody up to a floor with no way back. Now that door is shut then.
  Played through by touch events at 390x844, 844x390 and 320x640. NOT CHECKED: a person's thumb, a child, a real phone.
 After DIRECT-54 played it (4:38 PM): hall 1's three are awake and look at the door he comes in by. Hall 4: the piece he comes in on goes only after he has stepped off it or hopped, so he may look as long as he likes (looked at for 10 s: nothing goes).
+4:52 PM, after the lead's yes: HALL 7 (DIRECT-54's) is in, seven halls: index 5 is hall 7, index 6 is hall 8. And one rule for coming in: the piece he comes in on goes only after he has stepped off it or hopped, in every hall. In 6, 7 and 8 a petal hangs over him from the start, and the hop for it begins the ride; in 4 none.
+Standing, a hand that hops: hall 6 58 %, hall 7 57, hall 8 59; never over 2.5 s anywhere. Hall 7 takes 13 s. All seven through by touch at 390, 844 and 320: 94 s. Hands that try anything: 60 of 60 home in each.
