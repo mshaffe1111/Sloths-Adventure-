@@ -1013,6 +1013,7 @@ export class GameEngine {
     waterHushed: (x) => !!e.openW?.hushed(x), // (ENG-W6A)
     waterShiver: (x, k) => e.openW?.shiver(x, k),
     did: (what) => e.waterDid(what), // (ENG-W6BASKET)
+    says: (text, who) => e.saysAs(text, who), // (ENG-W6BASKET)
     dangers: (out) => { e.w5?.guideDangers(out); piecesGuideDangers(e.pieces, out); }, // (ENG-W6MUD)
     // [ENG-W6TIDE]
     had: (name) => e.moments.includes(name),
@@ -12959,6 +12960,8 @@ export class GameEngine {
     ctx.restore();
   }
 
+  /** a piece's own line from its row, by a speaker who stands in the stage (stagePiece.types.ts says; ENG-W6BASKET) */
+  saysAs(text: string, who: SayWho) { this.sayLaid(text, TIP_SAY_S, who); }
   /**
    * A line in the stage's own words that its data lays at a place (a says row, StageHint.story; a piece's own line from its row, a
    * wrong or rude fern's `say`): said as the level's story line by its speaker, so her queue shows it on every help setting with the

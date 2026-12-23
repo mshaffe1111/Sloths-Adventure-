@@ -15,7 +15,7 @@ export const BASKET_WORDS = {
   basket: { name: 'Two In One Basket', description: 'Be lunch. Be very still.' },
   queue: { name: 'The Lunch Line', description: 'Shuffle back before the spear!' },
   into: 'Into the basket! Quick!', walk: 'Shuffle along. Flick up to hop out.', still: 'My cheeks puff? Be STILL!', phew: 'He thinks we are lunch.', caught: 'He put us back. Wait till I puff!',
-  out: 'Nobody looking? Hop out, over, and in again!', sat: 'He is sitting on your stump.', line: 'It eats the front one. Shuffle along the line!',
+  out: 'Nobody looking? Hop out, over, and in again!', sat: 'He is sitting on your stump.', off: "This one's off.", line: 'It eats the front one. Shuffle along the line!',
 } as const;
 const LAND = 770, TOP = 812, BED = TOP + 260;
 
@@ -74,7 +74,7 @@ export function queueToyLayout(setting: Setting): DirectLayout {
       {
         name: 'B the lunch line', x0: T.s1, x1: T.width, floors: [{ x0: T.s1, x1: T.dock, y: LAND }, { x0: T.q.x1, x1: T.width, y: low }], flags: [{ x: T.s1 + 200, floor: LAND }],
         water: [{ kind: 'gray', x0: T.dock, x1: T.q.x1, y: TOP, bed: BED }],
-        lunch: [{ x0: T.x0, x1: T.x1, floor: low, at: [[T.basket, LAND]], otters, queue: T.q, breaks: T.breaks }],
+        lunch: [{ x0: T.x0, x1: T.x1, floor: low, at: [[T.basket, LAND]], otters, queue: T.q, breaks: T.breaks, caughtSay: BASKET_WORDS.off }],
         says: [{ x: T.basket - 190, text: BASKET_WORDS.line, teach: true, warn: true, does: 'line', passX: T.q.x1 }],
       },
     ],
