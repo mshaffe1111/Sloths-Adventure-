@@ -1,6 +1,6 @@
 # 7-7, THE LEAN WITH EDGES: DIRECT-54's six rooms and the slope, on the gray toy (7-72; it was 7-87)
 
-**STATE, 6:20 PM ET, 12-23.** The lead played 5ff589122 by touch and took it as 7-7's engine; DIRECT-54 has played it to the end by script. Their list is in: one breath, the hollow, the shorter long room, the right one stirs, the way off a vine. Nobody has played these five yet.
+**STATE, 6:21 PM ET, 12-23.** The lead played 5ff589122 by touch and took it as 7-7's engine; DIRECT-54 has played it to the end by script. Their list is in: one breath, the hollow, the shorter long room, the right one stirs, the way off a vine. Nobody has played these five yet.
 **EXACT NEXT STEP:** the arms (SCOUT-W7, t-w7-scout ad8d67fa3, reference/design/v2/w7-7-arms/README.md). Then he falls on his nose when the little one gets away.
 
 ## Worst first
@@ -33,7 +33,7 @@
 | planted faults (`logs/planted.txt`) | 33 of 33 red in the end; four were green at first |
 | the lock, 16 layouts | 100 of 100 live stages unchanged, with the vine change in |
 | tsc, generality, the audio tests | clean; PASS; 210 of 210 |
-| 54 vine, climb, ledge, touch and swing test files | running as this is written; the result follows here |
+| 54 vine, climb, ledge, touch and swing test files | 390 tests, none red |
 | stills looked at | `rooms-upright.webp`, `rooms-sideways.webp`, `the-hollow.webp`, `stirs.webp`, `edges-upright.webp` |
 
 At 5ff589122 the 237 files that import the toy list were green (2,346 tests); not run again since. NOT RUN: the whole suite, drawcheck, clipcheck. I have not HEARD the sigh; it is made of the game's own tones.
