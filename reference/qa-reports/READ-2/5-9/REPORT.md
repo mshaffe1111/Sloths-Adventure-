@@ -1,6 +1,7 @@
 # Cold read of 5-9 "Table for One" (READ-2)
 
-t-direct-59 at e464ae72e, 12-23, 10:10 to 10:22 AM ET. Read before opening the builder's report. Four plays on the real page at phone size, a still about
+t-direct-59 at e464ae72e, 12-23, 10:10 to 10:22 AM ET. Read before opening the builder's report. (The branch
+has since moved to e9d030ac; that commit is not read.) Four plays on the real page at phone size, a still about
 every half second (kid Normal upright, child Normal sideways, child Easy upright, kid Easy sideways), then 20 plays without pictures (kid and
 child, Normal and Easy, five seeds each). All 24 reached the door. No heart and no life lost in any.
 
@@ -31,8 +32,9 @@ child, Normal and Easy, five seeds each). All 24 reached the door. No heart and 
 ## Weighed, not finds
 
 - **For the lead, not 5-9's: the level can open on bare sky with no forest.** All four page plays, about 1 s in the first 3 (still 5, bottom left), on the
-  dev page. The built page did it once in five loads on this busy machine, and at a quarter of the speed both 5-9 and 5-6 had it. So it is the start of
-  the level (seen in both), on a slow phone. Unloaded, the built page opened clean.
+  dev page. On the built page:
+  clean with the machine free (one load); bare in one of the two busy loads a still caught; at a quarter of the speed one still of 5-9 and one of
+  5-6 was bare (one load each). So it is the start of a level on a slow phone, not this level.
 - Nothing here takes a heart. Two kid Normal plays of 5-6 lost 3 and 4. Missing a room costs only that room, and the kid bot missed up to 7 times, so it is not empty.
 - "Miss one and it's back to its door." is said in the chair room, where there is nothing to miss yet.
 - The turn at x 3600 (a wall, and the way on back up to the left): the slow child looked about for 5 s, the petals then led.
