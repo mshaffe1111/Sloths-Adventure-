@@ -281,6 +281,12 @@ With ENG-W5D; the test is not to be loosened.
 **The suite on 2aefee463** (stopped at 917 of 1,099 files, when the head it judged was no longer the one to judge): red only heroMidRead (cured, job 1), w5ReachPieces 8 (below) and the old pieces' cases (gone, job 4).
 **w5ReachPieces 8, open:** its planted fault bites on no level today, so the test cannot prove itself. ENG-W5D's; the lead: find the place where the rule still decides, never a softer assertion.
 
+### Joined on the way to J9 (each with its lock against the join before it: 3,264 builds, all 102 stages, 16 layouts, both settings)
+| tip | what came in | lock |
+|---|---|---|
+| a99f7d30b | the pieces no level lays, out | nothing moved |
+| 0aaf516d3 | Dot's thirteen lines out; ENG-W5D 33b6c0d81 (floorsee's shut floors, a limb with no backdrop, a narrow top holds him: 5-2's settee) | nothing moved |
+
 ## J7.1: `1e98c9f6942d09bb6448e080625ad0e476ec8283`
 **What is in it, on J7:** 5-5 0ea1d80d5, 5-6 507304ec2, 5-7 3f1e67360, 5-8 8b650b261, 5-9 8eefa1f70; ENG-W5D's df3418c8e (no card over a live danger) and 46afd8456 (the door's words); ENG-LIGHT's
 36a81ecbe; REL-51's c3918fa2f with e3d276853 (the change of light, one strip at a time); ENG-LAIRDRAW's f6bf2c2d0; and this lane's medals, 2-8's flags, the 25 test files and the cures below.
