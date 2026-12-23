@@ -391,7 +391,7 @@ test('a back of a line with a way of its own: one dives early, the next comes up
   each(HERD_TOY, (s) => {
     const easy = s === 'easy', T = herdRow(s), r = fresh(HERD_TOY), h = herdOf(r), [, , t, m] = h.lines[0].b, two = T.plan.lines[1];
     assert.ok(Math.abs(t.hold - 2.8 * (easy ? HOLD.easy : 1)) < 1e-9, 'the turtle: her own time');
-    assert.equal(Math.round(two.at[1] - two.at[0] - (WHO.manatee.w + WHO.calf.w) / 2), easy ? 102 : 130, 'the calf: her own water');
+    assert.equal(Math.round(two.at[1] - two.at[0] - (WHO.manatee.w + WHO.calf.w) / 2), easy ? T.plan.gap : 130, 'the calf: her own water, and none on Easy');
     put(r, T.h0 - 100, 766);
     const go = pilot(r, h, 0.3);
     run(r, 40, go, () => h.cur === 2);
