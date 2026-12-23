@@ -69,5 +69,5 @@ Any width (24 at the least), its top at `y`, `thick` 16 to 30 for a beam (24 if 
 - **Refused in words:** less than 100 px of room under it; another floor lying in it (a foothold *beside* its end is fine); too narrow, too thin.
 - **A stair as in 7-2** (`beamLayout`, on the toy page: "A stair of beams"): room 540, beams 468, 72 open at one end and then the other, a 44 px foothold (an ordinary thin floor) half way up each rise in the open end. Rises of 124, 138 and 165 all climb, both settings.
 - **Good to know:** a head that overlaps a beam's end by 14 px or less is moved past it, as at a ceiling's rim. So under a beam that ends flush with a doorway's wall, he hops up to 14 px out into the doorway.
-- Gray stand-in: heavy timber, its cut ends seen; deeper than 40 px it is drawn as a wall's stones.
+- Stand-in: heavy timber, its cut ends seen; deeper than 40 px a standing wall of old stones, solid from both sides (26 wide, 198 to 400 tall, tested), its light top edge to stand on. Made to sit on World 7's painted old wall (`beams-old-wall.jpg`, DIRECT-52's climb).
 
