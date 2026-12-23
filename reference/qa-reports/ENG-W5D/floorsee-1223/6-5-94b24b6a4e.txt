@@ -1,0 +1,9 @@
+floorsee.mjs 6-5 on t-direct-65 94b24b6a4ea948983096d401b52594fa6a194569, tool 73cb4caed6, 12-23; heldcheck PASS
+LOOK 6-5 upright normal x 8230 to 8334, y 1410, moss_stone solid #32 with 0.20, under its top: protoArt.ts drawGroundChunks 100%
+LOOK 6-5 upright normal x 14604 to 14692, y 1458, moss_stone solid #54 with 0.47, under its top: protoArt.ts drawBranchArt 100%
+6-5 upright normal 98 stretches of 72 solids, 0 shut and not judged, 306 s
+LOOK 6-5 upright easy x 8230 to 8334, y 1410, moss_stone solid #32 with 0.20, under its top: protoArt.ts drawGroundChunks 100%
+6-5 upright easy 98 stretches of 72 solids, 0 shut and not judged, 309 s
+6-5 sideways normal 98 stretches of 72 solids, 0 shut and not judged, 349 s
+6-5 sideways easy 98 stretches of 72 solids, 0 shut and not judged, 353 s
+PASS
