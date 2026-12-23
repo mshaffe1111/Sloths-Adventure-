@@ -162,6 +162,9 @@ test('wherever he stops on the piece, it goes: where there is no room behind him
     while (t.sim.t < from + 10 && !t.s().ride) { t.sim.frame({}); see(); }
     assert.ok(t.s().ride, `${setting}: he stands ${(at - left(1)).toFixed(0)} px in, the three at ${t.s().three.map((q) => q.x.toFixed(0))}`);
     if (side()) round++;
+    // (only those for whom there is no room go round)
+    const inn = at - left(1), fit = inn - 13 >= 66 ? 3 : Math.floor((inn - 1) / HALL.gap);
+    if (!already && inn > 0 && inn < HALL.piece - 40) assert.equal(side(), 3 - fit, `${inn.toFixed(0)} px in`);
     // (nobody is still behind him as it goes: each has his own place)
     const xs = t.s().three.map((q) => q.x).sort((a, b) => a - b);
     assert.ok(already || xs.every((x, i) => (!i || x - xs[i - 1] > 15) && Math.abs(x - at) > 15), `${setting}, ${(at - left(1)).toFixed(0)} px in: he at ${at.toFixed(0)}, they at ${xs.map((x) => x.toFixed(0))}`);
@@ -196,7 +199,7 @@ test('hall 4, the longest way for them: he stops with his toes on the far piece,
   }
 });
 
-test('hall 6: he hops over the hole on to the far piece and stands: the three stay at their edge and look at him, nobody goes round through the air', () => {
+test('hall 6: he hops over the hole on to the far piece and stands: the three stay at their edge, the first in line looks at him, nobody goes round through the air', () => {
   const t = toy('easy', 6), see = watch(t, 'over the hole');
   while (t.x() < 60) { t.sim.frame({ right: true }); see(); }
   for (let i = 0; i < 60; i++) { t.sim.frame({}); see(); }
@@ -207,7 +210,7 @@ test('hall 6: he hops over the hole on to the far piece and stands: the three st
   for (let i = 0; i < 5; i++) { t.sim.frame({}); see(); }
   assert.ok(t.sim.p.grounded && colAt(HALL6, t.x()) === 2 && Math.abs(t.y()) < 8, `he is at ${t.x().toFixed(0)}, ${t.y().toFixed(0)}`);
   for (let i = 0; i < 150; i++) { t.sim.frame({}); see(); }
-  assert.ok(t.s().three.every((q) => q.x < 240 && q.look === 2) && !t.s().ride, `${t.s().three.map((q) => `${q.x.toFixed(0)} looks ${q.look}`)}`);
+  assert.ok(t.s().three.every((q) => q.x < 240) && t.s().three.some((q) => q.look === 2) && !t.s().ride, `${t.s().three.map((q) => `${q.x.toFixed(0)} looks ${q.look}`)}`);
 });
 
 test('under a floor he hits his head, he is not in it', () => {
