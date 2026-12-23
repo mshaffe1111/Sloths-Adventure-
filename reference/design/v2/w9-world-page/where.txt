@@ -1,0 +1,1 @@
+World 9 on one phone page (SCOUT-W7, 12-23, for the lead). Draft, looked at upright, measured at 320 and sideways. Sources: w9-journey.md (9-10 as ruled there) and SCOUT-W6's w9-deeper.md. Not published. python3 build.py.

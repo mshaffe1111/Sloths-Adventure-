@@ -1,0 +1,1 @@
+World 10 on one phone page (SCOUT-W7, 12-23, for the lead). Draft, looked at upright, measured at 320 and sideways. Sources: w10-journey.md, w10-two.md (10-6 and 10-8 as ruled), SCOUT-W6's w10-deeper.md. 10-5 is Matt's to decide and says so. Not published. python3 build.py.

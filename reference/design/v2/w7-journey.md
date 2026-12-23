@@ -44,7 +44,9 @@ The breath and the law. The sentence, a word at each exit. **The stone bird** at
 | **7-8** The Upper Temple | sunset | ten friends round one table, arguing, and a gap | the ten again, carved; the sentry he thanked | Castlevania III | change sides because he has SEEN something |
 
 ### New faults, worst first
-| # | Where | What is wrong | What I would do *(proposals)* |
+**RULED by the lead, 3:42 PM: A, B, C, D and E as proposed** (7-1 about 5 lost tries for a child; 7-2's left side about 4, only its right side 8). F is still a draft. If one of Matt's four picks upsets any of these, it is changed the same hour. The sentry is built once (ENG-W6BASKET has the list).
+
+| # | Where | What is wrong | What to do |
 |---|---|---|---|
 | A | **7-5, 7-8, 7-9** | If 7-5 becomes "whoever wakes comes along", sentries walk behind him in three levels out of five, and 7-9's joke (three hats go up and they fall in behind him) has been told already | Say it as a stair: **in 7-5 he wakes them one by one, and they stay in their hall. In 7-8 ONE goes with him. In 7-9 all three do.** At the end of 7-5 they stop at their own door, and three hats go up |
 | B | **7-4 against 7-9** | A body finds its head in 7-4, and the Golem finds his face in 7-9. The same discovery twice, and the big one is second | Make the first one the small one: 7-4's statue is a doorkeeper, about four Pokeys tall, with a plain cheerful round head. **He knows where his head belongs; nobody has to discover it.** And he is not the Golem: another stone, another color, and he sits down again when he has put Pokey up |
