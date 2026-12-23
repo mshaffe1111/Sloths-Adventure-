@@ -177,14 +177,15 @@ const PAINT: Record<Exclude<BasketFrame, 'otter'>, (g: G, w: number, h: number, 
   },
   ears(g, w, h) {
     for (const d of [-1, 1]) {
-      const x = w / 2 + d * 12;
-      const ear = () => { g.beginPath(); g.moveTo(x - 7, h - 2); g.bezierCurveTo(x - 9, 9, x + d * 3 - 6, 3, x + d * 4, 2.5); g.bezierCurveTo(x + d * 4 + 6, 4, x + 9, 10, x + 7, h - 2); g.closePath(); };
-      ear(); g.lineJoin = 'round'; g.strokeStyle = 'rgba(214, 226, 220, 0.85)'; g.lineWidth = 4.4; g.stroke();
+      // (short, broad at the foot, a point leaning out: his own as the sheet has them, and half as big again)
+      const x = w / 2 + d * 10;
+      const ear = () => { g.beginPath(); g.moveTo(x - d * 6, h - 2); g.quadraticCurveTo(x - d * 3, 10, x + d * 6, 4); g.quadraticCurveTo(x + d * 10, 11, x + d * 8, h - 2); g.closePath(); };
+      ear(); g.lineJoin = 'round'; g.strokeStyle = 'rgba(214, 226, 220, 0.85)'; g.lineWidth = 4.2; g.stroke();
       ear(); g.fillStyle = '#4b3733'; g.fill(); g.strokeStyle = INK; g.lineWidth = 1.6; g.stroke();
-      oval(g, x + d * 1.5, h - 9, 3, 5.4, '#a8827a');
+      g.beginPath(); g.moveTo(x - d * 1, h - 4); g.quadraticCurveTo(x + d * 1, 13, x + d * 5, 9); g.quadraticCurveTo(x + d * 6.5, 14, x + d * 5, h - 4); g.closePath(); g.fillStyle = '#94706a'; g.fill();
     }
   },
-  blush(g, w, h) { for (const d of [-1, 1]) { oval(g, w / 2 + d * 7.5, h / 2, 5, 3.8, 'rgba(255, 84, 92, 0.8)'); } },
+  blush(g, w, h) { for (const d of [-1, 1]) { oval(g, w / 2 + d * 5.8, h / 2, 4.4, 3.4, 'rgba(255, 84, 92, 0.8)'); } },
   sweat(g, w, h) { g.beginPath(); g.moveTo(w / 2, 1.5); g.bezierCurveTo(w / 2 + 1, h * 0.4, w - 1.5, h * 0.5, w - 1.5, h * 0.68); g.arc(w / 2, h * 0.68, w / 2 - 1.5, 0, Math.PI); g.bezierCurveTo(1.5, h * 0.5, w / 2 - 1, h * 0.4, w / 2, 1.5); g.fillStyle = '#d6f1fb'; g.fill(); g.lineWidth = 1.6; g.strokeStyle = INK; g.stroke(); },
   start(g, w, h) {
     g.lineCap = 'round';

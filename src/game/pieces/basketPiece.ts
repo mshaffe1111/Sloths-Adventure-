@@ -505,7 +505,7 @@ export class BasketPiece implements StagePiece {
       const f = this.px < row.stump ? -1 : 1;
       putOtter(ctx, 'blush', row.stump, top + 1, f, sq);
       // (red to the ears, one drop of sweat running down: what he wanted was the water)
-      put(ctx, 'blush', 0, row.stump + f * 14, top - 49 * sq, 1, 1, Math.min(1, s * 3));
+      put(ctx, 'blush', 0, row.stump + f * 17, top - 49 * sq, 1, 1, Math.min(1, s * 3));
       const v = (s * 0.9) % 1;
       if (s > 0.25) put(ctx, 'sweat', 0, row.stump - f * 7, top - 80 + 26 * v, 1, 1, 1 - v * v);
       if (s < 0.5) put(ctx, 'start', 0, row.stump, top - 92, 1, 1, 1 - s * 2);
