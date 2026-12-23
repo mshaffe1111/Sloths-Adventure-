@@ -81,16 +81,16 @@ const row = (x: number, n: number, w: number, g: number, u: number): { roots: Ro
 
 /** roots as wide as `ws` says with these gaps between them, one before the first and one after the last. AFTER A WIDE GAP A WIDE STUMP: two jumps carry
  *  him 270 to 300 px, so whoever takes them over a gap of 130 comes down past a stump of 90 (traced on the bots, 12-23): a trap, and no difficulty */
-const uneven = (x: number, ws: readonly number[], gs: readonly number[], u: number): { roots: Root[]; gaps: number[]; end: number } => {
+const uneven = (x: number, ws: readonly number[], gs: readonly number[], us: readonly number[]): { roots: Root[]; gaps: number[]; end: number } => {
   const roots: Root[] = [], gaps: number[] = [];
   let p = x;
-  gs.forEach((g, i) => { gaps.push(Math.round(p + g / 2)); p += g; if (i < ws.length) { roots.push({ x0: p, x1: p + ws[i], up: u }); p += ws[i]; } });
+  gs.forEach((g, i) => { gaps.push(Math.round(p + g / 2)); p += g; if (i < ws.length) { roots.push({ x0: p, x1: p + ws[i], up: us[i] }); p += ws[i]; } });
   return { roots, gaps, end: p };
 };
 /** the numbers the two settings differ in */
 export const EASE = {
-  normal: { g: 146, stump: 106, crux: { w: [90, 90, 140, 130, 140, 150], g: [80, 90, 130, 120, 84, 94, 100], every: 3.1, rings: 1, order: [2, 5, 3] }, mud: 168 },
-  easy: { g: 72, stump: 140, crux: { w: [132, 132, 150, 140, 150, 160], g: [66, 72, 72, 72, 72, 66, 60], every: 3.4, rings: 1, order: [2] }, mud: 120 },
+  normal: { g: 146, stump: 106, crux: { w: [90, 90, 150, 130, 140, 150], g: [90, 96, 142, 120, 84, 94, 100], every: 3.1, rings: 1, order: [2, 5, 3], up: [22, 30, 60, 22, 24, 60] }, mud: 168 },
+  easy: { g: 72, stump: 140, crux: { w: [132, 132, 150, 140, 150, 160], g: [66, 72, 72, 72, 72, 66, 60], every: 3.4, rings: 1, order: [2], up: [22, 22, 40, 22, 24, 40] }, mud: 120 },
 } as const;
 /** the boards of the fall: how long and how high they are (485: an upright phone shows about 430 under his feet, so nothing of the clear water); the ledge he drops onto them from,
  *  227 over them: whoever hears them creak and turns back cannot hop up again (a kid did, and stood over the hole: the bots, 12-23); the gate behind them, its top and its foot over the water */
@@ -208,11 +208,11 @@ function lay61(s: Setting): { layout: DirectLayout; marks: Marks61 } {
     says: [dot(m7 + 20, LINES_61.mud, { passX: m7 + 420 })], petals: [petal(b7[1] + 280, 200)],
   });
   // 8 THE CRUX. In by two roads; the flag; six stumps and two otters, turn about: one in the gap past 2, one past 5, and 5 is one of the boards
-  const i8 = row(e7 + 240, 5, 110, g, 22), k8 = i8.end, C = k8 + 330, x8 = uneven(C, E.crux.w, E.crux.g, 24), five = x8.roots[4];
-  const up8 = [bough(e7 + 270, e7 + 390, 150), bough(e7 + 520, e7 + 640, 205), bough(e7 + 770, e7 + 900, 230), bough(e7 + 1040, k8 + 200, 190)];
+  const i8 = row(e7 + 240, 5, 110, g, 22), k8 = i8.end, C = k8 + 330, x8 = uneven(C, E.crux.w, E.crux.g, E.crux.up), five = x8.roots[4];
+  const up8 = [bough(e7 + 270, e7 + 390, 150), bough(e7 + 520, e7 + 640, 205), bough(e7 + 770, e7 + 900, 230), bough(e7 + 1040, k8 + 10, 140)]; // (low, and its end 320 px before the crossing: from a high one he glided over the flag)
   beat('8a the way in', e7, k8, {
     floors: [ground(e7, e7 + 240, 60), ...up8],
-    water: [gray(e7 + 240, k8, i8.roots)], rings: [{ at: [i8.gaps[1], i8.gaps[3], i8.gaps[4]], turn: 1, up: 'fish' }], petals: [petal(e7 + 110, 60), petal(e7 + 330, 150), petal(e7 + 888, 230), petal(k8 + 60, 190)],
+    water: [gray(e7 + 240, k8, i8.roots)], rings: [{ at: [i8.gaps[1], i8.gaps[3], i8.gaps[4]], turn: 1, up: 'fish' }], petals: [petal(e7 + 110, 60), petal(e7 + 330, 150), petal(e7 + 888, 230), petal(k8 - 60, 140)],
   });
   beat('8b the crux', k8, x8.end, {
     floors: [ground(k8, C, 60), ...(easy ? [] : [boards(five.x0, five.x1, 24)])], flags: [at(C - 44, 60)], hearts: easy ? [] : [at(k8 + 150, 60)],

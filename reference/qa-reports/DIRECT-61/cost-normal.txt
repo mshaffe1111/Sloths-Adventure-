@@ -1,17 +1,15 @@
 WHAT 6-1 COSTS: 40 plays, seeds 1-8, castBots' bots in the real engine, on the phone's touch layer
 
 == NORMAL ==
-1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 2, 146.4 s): 5, 22 s in all, 15% of the level  <- the rule: none but two named rests
-   x 163 -> 1272: 1100 px, 5.2 s; from the start to jump over a drop; in 8 of 8 plays
-   x 1924 -> 3601: 1667 px, 6.1 s; from jump over a drop to jump over a drop; in 8 of 8 plays
-   x 15156 -> 15952: 787 px, 3.2 s; from jump over a drop to jump over a drop; in 6 of 8 plays
-   x 23801 -> 24667: 856 px, 3.1 s; from jump over a drop to jump over a drop; in 8 of 8 plays
-   x 27625 -> 28503: 877 px, 4 s; from jump over a drop to the end; in 8 of 8 plays
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 2, 143.1 s): 3, 15 s in all, 11% of the level  <- the rule: none but two named rests
+   x 163 -> 1263: 1091 px, 5.4 s; from the start to jump over a drop; in 8 of 8 plays
+   x 1943 -> 3601: 1649 px, 6 s; from jump over a drop to jump over a drop; in 8 of 8 plays
+   x 28033 -> 28887: 853 px, 3.9 s; from jump over a drop to the end; in 8 of 8 plays
 2. TRIES LOST a play (hearts + falls + put-backs + storeys climbed again), the median
-   kid     1.5 (0-4); got there 8/8, put past a spot in 0; where: x 25723-26075 56% (soft fall, set back 9); x 16341-16744 19% (soft fall, set back 3); x 17246-17309 13% (soft fall, set back 2)  <- one spot takes more than half
-   adult     1 (1-2); got there 8/8, put past a spot in 0; where: x 25723-25730 70% (soft fall, set back 7); x 16072-16341 30% (soft fall, set back 3)  <- one spot takes more than half
-   child     2 (0-4); got there 8/8, put past a spot in 0; where: x 25726-26075 47% (soft fall, set back 8); x 16583-17067 29% (soft fall, set back 5); x 17692-18158 12% (soft fall, set back 2)
-   middle  0.5 (0-3); got there 8/8, put past a spot in 0; where: x 25540-25795 63% (soft fall, set back 5); x 16745-17309 38% (soft fall, set back 3)  <- one spot takes more than half
-   expert    0 (0-3); got there 8/8, put past a spot in 0; where: x 18917-18917 50% (soft fall, set back 3); x 25730-25732 33% (soft fall, set back 2); x 16773-16773 17% (soft fall, set back 1)
-3. THE CRUX (kid and adult): x 25723-26075, 16 tries in 16 plays (soft fall, set back 16); 92% through the level; 8.5 s after the flag or the put-back
-4. THE LEAD'S BARS: PASS the slow child at most 8 tries, put past a spot in at most 1 play of 12; PASS the crux at 60% or later
+   kid       0 (0-2); got there 8/8, put past a spot in 0; where: x 16937-17533 100% (soft fall, set back 4)
+   adult     0 (0-0); got there 8/8, put past a spot in 0
+   child   2.5 (0-8); got there 8/8, put past a spot in 0; where: x 25427-25501 29% (soft fall, set back 5, fall (water) 1); x 24342-24386 19% (other 4); x 26150-26434 19% (soft fall, set back 4)
+   middle  0.5 (0-2); got there 8/8, put past a spot in 0; where: x 16509-16509 43% (soft fall, set back 3); x 24355-24401 29% (other 2); x 17533-17533 29% (soft fall, set back 2)
+   expert    0 (0-2); got there 8/8, put past a spot in 0; where: x 16434-16434 25% (soft fall, set back 1); x 5707-5707 25% (soft fall, set back 1); x 17533-17533 25% (soft fall, set back 1)
+3. THE CRUX (kid and adult): x 16937-17533, 4 tries in 16 plays (soft fall, set back 4); 59% through the level  <- before 60%; 7.2 s after the flag or the put-back
+4. THE LEAD'S BARS: PASS the slow child at most 8 tries, put past a spot in at most 1 play of 12; RED the crux at 60% or later
