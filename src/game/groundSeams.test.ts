@@ -552,7 +552,7 @@ test('a zooming camera keeps the painted ground: across a scale change no square
       if (f === 23) {
         // (held for 12 frames: every square painted again at 2.3, its source rect at 2.3)
         const sq = recs.filter(square);
-        for (const r of sq) assert.ok(Math.abs(r.a[2] - 256 * 2.3) < 1e-6, `a square drawn from a tile of scale ${(r.a[2] / 256).toFixed(4)} after the zoom held`);
+        for (const r of sq) assert.ok(Math.abs(r.a[2] / r.a[6] - 2.3) < 1e-6, `a square drawn from a tile of scale ${(r.a[2] / r.a[6]).toFixed(4)} after the zoom held`);
       }
     }
     // (zooming out shows 8 new squares, more than a frame paints: the 8 painted ones are still drawn from their tiles, only the new ones live)

@@ -77,6 +77,7 @@ import { cachedLinearGradient } from './gradCache.ts';
 import { devicePx, frameCopy } from './frameCopy.ts';
 import { DRESS_FOOT, cachedBake, footCut, type DressFoot } from './columnDress.ts';
 import { inkContext, type InkBox } from './inkBox.ts';
+import { inkParts, stampParts, type InkPart } from './inkCells.ts';
 export { fitTrunks };
 type DecoLeaves = { x: number; y: number; w: number; flip?: boolean; kind?: 'bushWide' | 'fernClump' | 'bushTall' };
 let decoTrunks: ReadonlyArray<DecoTrunk> = [];
@@ -2940,7 +2941,8 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
       //  squares, half a screen a frame for nothing (drawcheck's drawImageScreens, ENG-PERF47). A square with paint is stamped whole as
       //  ever: cut to its box, the GPU sampled the cut square differently, up to 6 of 255 inside the soil, the uncut A/B)
       if (squareInk.get(cv) === null) continue;
-      ctx.drawImage(cv, CHUNK_PAD * s, CHUNK_PAD * s, CHUNK * s, CHUNK * s, cx * CHUNK, cy * CHUNK, CHUNK, CHUNK);
+      // (one that is mostly air, only where its paint is: ENG-W6LEAF)
+      stampParts(ctx, cv, squareParts.get(cv), m, CHUNK_PAD * s, CHUNK_PAD * s, CHUNK * s, CHUNK * s, cx * CHUNK, cy * CHUNK, CHUNK, CHUNK);
     }
   return true;
 }
@@ -3011,6 +3013,7 @@ function paintTile(platforms: Platform[], banks: Platform[], cx: number, cy: num
   const hour = skyHour();
   if (hour) layGroundHour(g0, hour, banks, { x0: x - CHUNK_PAD - 1, y0: y - CHUNK_PAD - 1, x1: x + CHUNK + CHUNK_PAD + 1, y1: y + CHUNK + CHUNK_PAD + 1 });
   squareInk.set(cv, ink.box(INK_MARGIN));
+  squareParts.set(cv, inkParts(ink.cells));
   return cv;
 }
 /** (TEST, tools: the painted squares with their scale and ink box, to read that every pixel left undrawn is clear) */
@@ -3023,6 +3026,8 @@ export function groundSquaresInk(): Array<{ k: string; cv: HTMLCanvasElement; s:
 }
 /** each painted square's ink box (inkContext, its own pixels), or null where its paint reached nothing: that square is not stamped */
 const squareInk = new WeakMap<HTMLCanvasElement, InkBox | null>();
+/** the parts of it that have paint; null: it is stamped whole */
+const squareParts = new WeakMap<HTMLCanvasElement, readonly InkPart[] | null>();
 /** clear pixels kept round a square's ink box (the pixel check reads that no paint lies outside it: inkverify.cjs) */
 const INK_MARGIN = 4;
 
