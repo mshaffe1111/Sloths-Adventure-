@@ -30,7 +30,7 @@ try {
 }
 
 import { FAR_ONLY, stageBackdropStem } from './stageBackdrops.ts';
-import { measureInk } from './stripInk.ts';
+import { readyStrip } from './stripInk.ts';
 
 export interface PaintedSet {
   far: HTMLImageElement;
@@ -55,9 +55,13 @@ const now = (): number => (typeof performance !== 'undefined' ? performance.now(
 type Part = keyof PaintedSet;
 const PARTS: Part[] = ['far', 'mid', 'near', 'sky', 'midup'];
 
+/** (ENG-LIGHT) a climb's sets (w5LightRow.ts RISE) have their own far country and sky, and stand in these sets' trees at its foot */
+export const TREES_OF: Partial<Record<string, string>> = { w5high1: 'w5twi1', w5high2: 'w5night' };
+
 function urlFor(stem: string, part: Part): string | null {
   const own = FILES[`../assets/backdrops/${stem}-${part}.webp`];
   if (own || part === 'sky' || part === 'midup') return own ?? null; // (the sky goes with its own far strip, the trunks' tops with their middle one: never borrowed)
+  if (part !== 'far' && TREES_OF[stem]) return FILES[`../assets/backdrops/${TREES_OF[stem]}-${part}.webp`] ?? null;
   // a far-only set (Worlds 1-4 and 6-10 through the day, stageBackdrops.ts) uses its own middle and near strips where it has them
   // (<stem>-mid / -near: hf-backdrops 2026-10-31, painted in that set's light) and borrows its world's for any it has not
   if (part !== 'far' && FAR_ONLY.includes(stem)) return FILES[`../assets/backdrops/w${worldOf(stem)}-${part}.webp`] ?? null;
@@ -131,12 +135,30 @@ export function onPaintedReady(fn: (world: number) => void): () => void {
   return () => listeners.delete(fn);
 }
 
+/** each strip's file name, by its picture (stripInkData.ts's rows go by it) */
+const nameOf = new WeakMap<HTMLImageElement, string>();
+let names: Map<string, string> | null = null;
+function named(im: HTMLImageElement, url: string): HTMLImageElement {
+  names ??= new Map(Object.entries(FILES).map(([f, u]) => [u, f.slice(f.lastIndexOf('/') + 1, -5)]));
+  nameOf.set(im, names.get(url) ?? '');
+  return im;
+}
+/** the wait between two strips made ready (ms): over one screen frame at 60 Hz, so a frame of play always comes between */
+const STRIP_TURN_MS = 17;
+/** decoded strips made ready one at a time, a frame of play between each (stripInk.ts readyStrip): never a set in one block */
+async function readyInTurn(imgs: readonly HTMLImageElement[]): Promise<void> {
+  for (let i = 0; i < imgs.length; i++) {
+    if (i) await new Promise<void>((r) => { setTimeout(r, STRIP_TURN_MS); });
+    readyStrip(imgs[i], nameOf.get(imgs[i]) ?? '');
+  }
+}
+
 /** a set's pictures asked for: their files come in, and nothing is decoded until they are drawn or waited on */
 const pictures = (stem: string): HTMLImageElement[] => PARTS.filter((p) => !!urlFor(stem, p)).map((p) => {
   const im = new Image();
   im.decoding = 'async';
   im.src = urlFor(stem, p)!;
-  return im;
+  return named(im, urlFor(stem, p)!);
 });
 /** (ENG-LIGHT) the files of the sets a level will pass to later, in hand before he comes near them (about half a MB a set; decoded only when their
  *  turn comes, loadSet): asked for only then, on a slow line the evening came after he had walked into it */
@@ -159,8 +181,8 @@ function loadSet(stem: string) {
   let topless = false;
   const comes = (im: HTMLImageElement): Promise<void> => (im.decode ? im.decode() : new Promise<void>((res, rej) => { im.onload = () => res(); im.onerror = rej; }));
   Promise.all(imgs.map((im, i) => (parts[i] === 'midup' ? comes(im).catch(() => { topless = true; }) : comes(im))))
+    .then(() => readyInTurn(topless ? imgs.filter((_, i) => parts[i] !== 'midup') : imgs))
     .then(() => {
-      imgs.forEach((im, i) => { if (parts[i] !== 'midup') measureInk(im); });
       const at = (p: Part) => imgs[parts.indexOf(p)] ?? null;
       ready.set(stem, { far: at('far')!, mid: at('mid')!, near: at('near'), sky: at('sky'), midup: topless ? null : at('midup'), at: now() });
       listeners.forEach((fn) => fn(world));
@@ -360,9 +382,8 @@ function loadCanopy(world: number, stem = stemFor(Math.abs(world))): Promise<voi
   mid.src = mu;
   near.src = nu;
   const p = Promise.all([mid, near].map((im) => (im.decode ? im.decode() : new Promise<void>((res, rej) => { im.onload = () => res(); im.onerror = rej; }))))
+    .then(() => readyInTurn([named(mid, mu), named(near, nu)]))
     .then(() => {
-      measureInk(mid);
-      measureInk(near);
       if ([...ready.keys()].some((q) => worldOf(q) === Math.abs(world) && (world < 0 || ownMid(q)))) canopyReady.set(world, { mid, near, at: now() });
     })
     .catch(() => { canopyFailed.add(world); /* the ground strips stay */ })
@@ -394,11 +415,11 @@ export function revealSet(parts: { far: string; mid: string; near: string }): Pa
     const im = new Image();
     im.decoding = 'async';
     im.src = u!;
-    return im;
+    return named(im, u!);
   });
   Promise.all(imgs.map((im) => (im.decode ? im.decode() : new Promise<void>((res, rej) => { im.onload = () => res(); im.onerror = rej; }))))
+    .then(() => readyInTurn(imgs))
     .then(() => {
-      imgs.forEach(measureInk);
       reveals.set(key, { far: imgs[0], mid: imgs[1], near: imgs[2], sky: imgs[3] ?? null, at: typeof performance !== 'undefined' ? performance.now() : 0 });
     })
     .catch(() => { /* no reveal: the world's own strips stay */ })

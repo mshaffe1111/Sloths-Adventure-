@@ -741,7 +741,7 @@ export function drawSwingLianaArt(ctx: CanvasRenderingContext2D, v: { x: number;
 
 /** a straight run of the painted liana's twisted middle from y0 to y1, its middle at x, `k` its thickness's share (World 5: up a climb's trunk,
  *  and over a swinging one, on up out of sight) */
-function lianaStrand(ctx: CanvasRenderingContext2D, x: number, y0: number, y1: number, k = 1) {
+export function lianaStrand(ctx: CanvasRenderingContext2D, x: number, y0: number, y1: number, k = 1) {
   const own = kitWorld !== 1 && !!KIT_FRAMES[kitWorld]?.liana, { img, f } = frameOf('liana');
   const fit = (own ? LIANA_FIT[kitWorld] : LIANA_FIT[1]) ?? LIANA_DEFAULT, s = (LIANA_THICK / (fit.strand * f.w)) * k;
   const sy = f.y + f.h * fit.capT, sh = f.h * (1 - fit.capT - fit.capB), n = Math.max(1, Math.round((y1 - y0) / (sh * s))), h = (y1 - y0) / n;
@@ -2125,7 +2125,10 @@ function drawGround(ctx: CanvasRenderingContext2D, platforms: Platform[], banks:
     // stood under its thorns as a blue-grey box, the lead 11-12)
     if (p.pit === 'hurt') continue;
     // (a piece of a stacked lower leg is no pit's floor between two banks of the leg over it)
-    const walls = cs.length && underCeiling(p, cs) ? tall.filter((q) => !ceilingsOver(q, cs).length) : tall;
+    const near = cs.length && underCeiling(p, cs) ? tall.filter((q) => !ceilingsOver(q, cs).length) : tall;
+    // (nor a floor a wall of earth hangs in the air over: 5-9's rooms stand over one another, and a floor 600 px up shaded a straight-sided box of the
+    //  sky under it, 12-22. World 5 alone for now: the others' towers are unread)
+    const walls = kitWorld === 5 ? near.filter((q) => q.y + q.height >= p.y - 40) : near;
     const L = walls.filter((q) => q.y <= p.y - 60 && q.x + q.width <= p.x + p.width + 2 && q.x + q.width >= p.x - 300).sort((a, b) => b.x + b.width - (a.x + a.width))[0];
     const R = walls.filter((q) => q.y <= p.y - 60 && q.x >= p.x - 2 && q.x <= p.x + p.width + 300).sort((a, b) => a.x - b.x)[0];
     if (!L || !R) continue;
@@ -2851,7 +2854,7 @@ export function drawProtoScene(
   ctx: CanvasRenderingContext2D,
   platforms: Platform[],
   trees: Array<{ x: number; topY: number }>,
-  vines: Array<{ vineType?: string; x: number; topY: number; bottomY?: number; rope?: boolean; pair?: number; field?: unknown; off?: boolean; kit?: boolean }>,
+  vines: Array<{ vineType?: string; x: number; topY: number; bottomY?: number; rope?: boolean; pair?: number; field?: unknown; off?: boolean; kit?: boolean; holds?: true }>,
   t: number,
   view: { x0: number; x1: number; y0?: number; y1?: number },
   st: ProtoSceneState,
@@ -2891,7 +2894,9 @@ export function drawProtoScene(
     if (v.off && !v.kit) continue;
     const bottom = (v as { bottomY?: number }).bottomY ?? v.topY + 300;
     const perchTop = perchTops.find((p) => perchOver(v, p))?.y;
-    const top = perchTop ?? v.topY - 30;
+    // (a climb laid with holds goes up UNDER the ledge at its top, however long that ledge is: joined to it, no sawn end stands over the floor)
+    const under = perchTop ?? (v.holds ? platforms.find((p) => perchable(p) && v.x >= p.x && v.x <= p.x + p.width && Math.abs(v.topY - p.y) < 4)?.y : undefined);
+    const top = under ?? v.topY - 30;
     if (bottom + 14 < vy0 - 40 || top > vy1 + 40) continue;
     // (a draped pair is a liana thrown over the bough, not a trunk: pairArt.ts)
     if (v.pair) {
@@ -3041,7 +3046,9 @@ export function drawProtoScene(
     if (p.style === 'roost_branch' && drawRoostBough(ctx, p)) continue;
     // (a creaky limb at a trunk's top keeps its own notched look: drawn as a perch it read as a sound branch, gen2/creak.ts; perchOver)
     const trunk = tops.find((v) => perchOver(v, p));
-    if (trunk) {
+    // (World 5's climb is its own great trunk with a liana all the way up: the borrowed perch laid its pole's body over the top half, a pale patch with
+    //  straight edges across the bark, and the liana ended under it in nothing. The ledge alone, the trunk going up under it)
+    if (trunk && kitWorld !== 5) {
       drawPerchArt(ctx, trunk.x, p.y, p.x + p.width, p.x, p, trunk.bottomY ?? trunk.topY + 300);
       continue;
     }
@@ -3069,6 +3076,8 @@ export function drawProtoScene(
           ctx.restore();
           drawCrumbs(ctx, p, (p.creak ?? 1.1) - p.fragileTimer, 26);
         } else drawBranchArt(ctx, p, p.fragileTimer !== undefined || p.creak !== undefined || showsBreak(p) ? 'creak' : 'whole', 0);
+        // (one hung by silk, World 5: its threads go when it breaks and are back when it is)
+        if (p.hung) drawHungSilk(ctx, p, vy0 - 20);
       }
       continue;
     }

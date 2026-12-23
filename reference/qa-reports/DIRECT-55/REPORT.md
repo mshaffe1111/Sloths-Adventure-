@@ -1,6 +1,6 @@
 # DIRECT-55: 5-5 "The Golden Dare"
 
-Level head: `f38cba80b64fb2e0e60b48ce1b0197f6af394014` on `t-direct-55` (J6 `edf69962` merged in). Data only: `src/game/direct/level55.ts`,
+**Newest: `LOOK-AGAIN.md` (12-22 night, on J7).** What follows is the afternoon level, head `f38cba80b` on `t-direct-55` (J6 `edf69962` merged in). Data only: `src/game/direct/level55.ts`,
 its test `directLevel55.test.ts`, `fallEnds.test.ts`, its rows and words. Accepted as a level by the lead (12:39 PM), then the last dare added at
 the lead's yes (2:43 PM). Times are ET, 12-22.
 

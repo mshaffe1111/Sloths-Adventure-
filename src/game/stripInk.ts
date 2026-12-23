@@ -6,9 +6,12 @@
  * area a set for nothing; up a climb, where the strips cross-fade to the canopy ones, two sets of it (1-4 sideways: 8.02 screens > 7.5).
  * Clear rows drawn under source-over change no pixel, so leaving them out is exact.
  *
- * The rows are measured ONCE, when a strip has decoded (paintedBackdrops.ts), never in a frame: no readback ever runs in the frame path
- * (PERFORMANCE-RULES §2). A strip not measured (a canvas stand-in, no document, the node tests) starts at row 0: drawn whole, as before.
+ * The rows are data (stripInkData.ts, measured by tools/perf/stripink.mjs with the search below). They used to be measured when a strip had
+ * decoded: far, middle, near and sky in one block, a quarter of a second in the middle of play at World 5's change of light (REL-51, 12-22).
+ * A strip with no row there (a new picture not measured yet) is measured as before; one never asked about (a canvas stand-in, no document,
+ * the node tests) starts at row 0: drawn whole.
  */
+import { STRIP_INK } from './stripInkData.ts';
 
 /** rows read back at a time while looking for the first painted one (the search stops at it: about half a strip is read) */
 const BAND = 64;
@@ -37,7 +40,30 @@ export function firstInkRow(w: number, h: number, read: (y0: number, n: number) 
   return 0;
 }
 
-/** measure a decoded strip once (paintedBackdrops.ts calls it when a set, a canopy or a reveal has decoded) */
+let one: CanvasRenderingContext2D | null = null;
+/**
+ * One decoded strip made ready for its first cut (paintedBackdrops.ts, each in a turn of its own between frames): its first painted row,
+ * by its file's name, and one pixel of it drawn, which unpacks the picture now and not in the frame that cuts it.
+ */
+export function readyStrip(img: HTMLImageElement, name: string): void {
+  if (typeof document === 'undefined') return;
+  const row = STRIP_INK[name];
+  if (row === undefined || !img.naturalHeight) { measureInk(img); return; }
+  inks.set(img, row / img.naturalHeight);
+  if (!one) {
+    const cv = document.createElement('canvas');
+    cv.width = cv.height = 1;
+    one = cv.getContext('2d', { willReadFrequently: true });
+  }
+  try {
+    one?.drawImage(img, 0, 0, 1, 1, 0, 0, 1, 1);
+    one?.getImageData(0, 0, 1, 1);
+  } catch {
+    /* not drawable: the first cut unpacks it, as before */
+  }
+}
+
+/** measure a decoded strip once: one with no row in stripInkData.ts */
 export function measureInk(img: HTMLImageElement): void {
   if (inks.has(img) || typeof document === 'undefined') return;
   const w = img.naturalWidth, h = img.naturalHeight;

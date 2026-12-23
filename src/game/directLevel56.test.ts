@@ -73,13 +73,20 @@ test("the words, verbatim, each held in one place, laid in road order by their s
   }
   assert.ok(!rows.some((r) => r[1] === '5-6' && !(Object.values(LINE_IDS_56) as string[]).includes(r[0])), 'an old 5-6 line is still there');
   assert.deepEqual([RUDE_LINES.cloth, RUDE_LINES.tug, RUDE_LINES.pour], ['Slide down and creep under the cloth.', "Stand by the ribbon. I'll do it.", 'He pours, then he rests. Go then.']);
-  const lessons: string[] = [RUDE_LINES.cloth, RUDE_LINES.pour];
+  // (the lead, 12-23: the first tea that burns is taught before it can burn him, in these words, a warning on every help setting)
+  const STEAM = 'Steaming tea burns! Wait under the table.';
+  assert.deepEqual(rows.filter((r) => r[5] === STEAM).map((r) => [r[0], r[1]]), [[LINE_IDS_56.hot, '5-6']]);
+  const lessons: string[] = [RUDE_LINES.cloth, RUDE_LINES.pour, STEAM];
   for (const s of SETTINGS) {
     assert.deepEqual(all(s, 'says').filter((q) => !lessons.includes(q.text)).map((q) => [q.text, q.story]), (Object.keys(WORDS) as Word[]).map((k) => [WORDS[k], WHO[k]]), s);
     // (the two lessons the level is about are its own lines, so they are never crowded out; each well before its thing)
     const M = MARKS_56[s], x = (t: string) => all(s, 'says').filter((q) => q.text === t).map((q) => q.x);
     assert.equal(x(RUDE_LINES.cloth).length, 1); assert.equal(x(RUDE_LINES.pour).length, 1);
     assert.ok(M.cloths[0].x0 - x(RUDE_LINES.cloth)[0] >= 800 && M.pourers[0].x0 - x(RUDE_LINES.pour)[0] >= 450, `${s}: a lesson too close to its thing`);
+    const steam = all(s, 'says').filter((q) => q.text === STEAM), burns = Math.min(...all(s, 'butlers2').flatMap((b) => ('hot' in b && b.hot ? ['x0' in b ? b.x0 : b.x] : [])));
+    const table = M.cloths.find((q) => q.x1 > burns)!;
+    assert.deepEqual(steam.map((q) => q.warn), [true], s);
+    assert.ok(Number.isFinite(burns) && Math.min(burns, table.x0) - steam[0].x >= 350, `${s}: the steam's line at ${steam[0].x}, the first hot tea from ${burns}, its table from ${table.x0}`);
   }
 });
 
@@ -162,6 +169,29 @@ test("a ledge that needs Dot or the flower: with the drawer in, the cloth gone o
     }
     assert.ok(NEED.tug > 211 && NEED.flower > 211);
   });
+});
+
+test('no ledge can be leapt from a tablecloth: from the TOP of the cloth before it (72 px up), every take-off, second jump and leaf, both settings; and the flower stands close enough to its ledge to throw him up it (LOOK-AGAIN, 12-22: every second grown-up skipped it)', () => {
+  for (const s of SETTINGS) {
+    const M = MARKS_56[s], ground = all(s, 'floors').filter((q) => !q.thin);
+    played(s, () => {
+      const tried: string[] = [];
+      for (const c of M.cloths) {
+        const led = ground.filter((q) => q.x0 > c.x1 && q.x0 - c.x1 < 700 && q.y < c.y - 200).sort((a, b) => a.x0 - b.x0)[0];
+        if (!led || ground.some((q) => q.x0 >= c.x1 && q.x0 < led.x0 && q.y < c.y)) continue;
+        tried.push(c.id);
+        for (const off of [90, 50, 25, 10, 3]) for (let gap = 6; gap <= 24; gap += 3) {
+          const at = leap(new RealPlay('5-6', 1), { x: Math.max(c.x0 + 20, c.x1 - off - 190), y: c.y - 72 }, c.x1 - off, gap, 170);
+          assert.ok(!(at.x > led.x0 - 25 && at.y < c.y - 180), `${s}: from the cloth ${c.id}, ${off} px before its end, the second jump ${gap} frames on: up on the ledge at ${led.x0}`);
+        }
+      }
+      assert.ok(['flowercloth', 'flower2cloth', 'long2'].every((q) => tried.includes(q)), `${s}: tried ${tried}`);
+      for (const f of M.flowers) {
+        const led = ground.filter((q) => q.x0 > f.x).sort((a, b) => a.x0 - b.x0)[0];
+        assert.ok(led.x0 - f.x <= 115, `${s}: the flower at ${f.x} stands ${led.x0 - f.x} px from its ledge`);
+      }
+    });
+  }
 });
 
 test("a ride IS the way (the lead, 12-22): with the trolley away, his best double jump with the leaf from the lip never lands on the far bank, both settings", () => {

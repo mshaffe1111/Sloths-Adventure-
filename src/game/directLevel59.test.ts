@@ -110,7 +110,7 @@ test('each timed room can be done by hand from a good moment, and none of 4, 7 a
 test('Easy is never harder: no gap wider, no door higher; and every petal is kept by the petal rules', () => {
   const rise = (s: Setting) => all(s, 'rooms').map((r) => r.door.floor - r.out.floor);
   rise('easy').forEach((up, i) => assert.ok(up <= rise('normal')[i], `${ROOMS[i]}: ${up} on Easy, ${rise('normal')[i]} on Normal`));
-  const leap = (s: Setting) => { const f = L(s).beats.find((b) => b.name === 'the leap, learned')!.floors!; return f[3].x0 - f[0].x1; };
+  const leap = (s: Setting) => { /* (the floors either side of the hollow, whichever beat holds them: touching floors are laid as one) */ const b = L(s).beats.find((q) => q.name === 'the leap, learned')!, f = L(s).beats.flatMap((q) => q.floors ?? []), at = (x: number, y: number) => f.find((q) => x > q.x0 && x < q.x1 && Math.abs(q.y - y) < 1)!; const far = L(s).beats.find((q) => q.name === '9 the empty room')!.rooms![0].door; return at(far.x, far.floor).x0 - at(b.flags![0].x, b.flags![0].floor).x1; };
   assert.ok(leap('easy') < leap('normal'));
   for (const s of SETTINGS) assert.deepEqual(pickupCheck(withGoals(generateStage(cfg(), s))), [], s);
 });
