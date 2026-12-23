@@ -157,7 +157,11 @@ export interface PlayerState {
   /** hanging from a rope (shimmy) */
   hanging?: boolean;
   /** swimming in calm water (swim.ts): the water's top, how far under he has dived (0..1), and seconds into his first swim's moment */
-  swim?: { surfaceY: number; under: number; first?: number };
+  /** (`open`, in open water (swim.ts SwimFeel, openWater.ts): how far through this stroke he is (0..1; unset: gliding), how far over onto
+   *  his back he has turned (0..1), and whether he is kicking up) */
+  swim?: { surfaceY: number; under: number; first?: number; open?: { stroke?: number; back: number; kick: boolean } };
+  /** leapt out of open water: seconds since, until he is down, holds on, jumps again or is back in it (openWaterPiece.ts draws him over it) */
+  leapt?: number;
   /** how far the rope is drawn giving under him at his hands (world units, for the drawing only: ropeArt.ts ropeDip, heroRope.ts) */
   hangDip?: number;
   swingVineId?: number;
@@ -370,6 +374,8 @@ export interface Platform {
   /** a MOONFLOWER step (3-4, ENG-MOON; moon.ts): solid only while the moon zone's beam has it open (it opens BLOOM s after the band
    *  reaches it, droops after the band leaves, then closes: the engine reads it as broken, and he falls through) */
   moonflower?: true;
+  /** the bed of a clear water (openWater.ts, ENG-SWIM): sand lies on it, so nothing that grows on land grows on it (draw only) */
+  bed?: true;
   /** drawn as bare bark: the branch picture without its bromeliad and moss (draw only) */
   bare?: boolean;
   /** a painted piece draws the rock under this shelf itself (its own floor: the rest nook under its roof): the shelf painter draws its
@@ -393,9 +399,6 @@ export interface Platform {
   swayOffset?: number;
   /** 'drift' platforms: a log carried across a river (see river.ts) */
   drift?: import('./river.ts').DriftInfo;
-  /** it takes him over, one way, while he stands on it (a trolley on its rail), said by the piece that moves it: the view shows the way over (cameraFollow.ts
-   *  RIDE_CAM) */
-  over?: true;
   /** 'roost_branch': World 8's painted roost branch as the bough (8-1's roost loft, batArt.ts drawRoostBough).
    *  'fungus_shelf': a bracket of the world's fungus, a set piece (World 8's fungus steps and knot perches): its look is never swapped */
   style?: 'branch' | 'log' | 'moss_stone' | 'ruin' | 'canopy_bridge' | 'fungus_shelf' | 'roost_branch';
@@ -622,8 +625,6 @@ export interface Collectible {
   isLocked?: boolean;
   /** the open door has been touched (he is in it): its "Touch the door!" is no longer drawn (ENG-34L) */
   touched?: boolean;
-  /** he stands on the door's own floor, or took off from it (sanctuaryDoor.ts onDoorFloor): only then does the open door call */
-  here?: boolean;
   /** the sanctuary door, sealed, with the new HUD (beta): how many of the goal are still missing (the door shows it) */
   missing?: number;
   /** a relic drawn as one of Meeca's trail marks (the mixer's 1-5 marks goal): her M cut in a slab of bark, glowing; or a petal drawn

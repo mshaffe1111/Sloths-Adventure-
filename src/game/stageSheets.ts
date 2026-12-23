@@ -76,6 +76,7 @@ import { CHASE_FIXTURE_ID } from './chaseFixtureStage.ts';
 import { WHEEL_FIXTURE_IDS } from './wheelFixtureStage.ts';
 import { gen2Creatures, gen2Rafts, gen2Water, GEN2_STAGES, isGen2Stage, laysRafts } from './gen2/game.ts';
 import { listedStage } from './gen2/listed.ts';
+import { W5_ROOM_STAGES } from './gen2/worlds/w5.ts';
 import { W6_ROOM_STAGES } from './gen2/worlds/w6.ts';
 import { W7_ROOM_STAGES, W7_SENTRY_STAGE } from './gen2/worlds/w7.ts';
 import { W6_SWIM_STAGES } from './gen2/worlds/w6Rooms.ts';
@@ -175,7 +176,7 @@ const BOSS_MINIONS: Record<number, readonly string[]> = { 1: ['goldsnake'], 5: [
 
 /** the gen2 stages that hold puzzle rooms (6-3, 6-6 and 6-7's rooms; 7-3 and 7-7's; 8-1,
  *  8-2 and 8-5's) */
-const GEN2_ROOMS: ReadonlySet<string> = new Set<string>([...W6_ROOM_STAGES, ...W7_ROOM_STAGES, ...W8_ROOM_STAGES]);
+const GEN2_ROOMS: ReadonlySet<string> = new Set<string>([...W5_ROOM_STAGES, ...W6_ROOM_STAGES, ...W7_ROOM_STAGES, ...W8_ROOM_STAGES]);
 
 /** World 4's stages with waterfalls (w4Play.ts: the painted waterfall set, w4FallsArt.ts) */
 export const W4_FALL_STAGES: ReadonlySet<string> = new Set(['4-8', '4-9']);

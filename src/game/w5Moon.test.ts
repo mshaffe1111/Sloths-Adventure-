@@ -22,7 +22,7 @@ import { flickerGone, MOON_MOMENT, MOON5_SIZE, breathAt, breathOf, DARK5, FOLLOW
 import { SOFT, W5_TEACH } from './w5Kit.ts';
 import type { W5Play } from './w5Play.ts';
 import { barkAt, MOOD_LOOK } from './w5LightLook.ts';
-import { barkStops, poolSlot, waned } from './w5MoonLook.ts';
+import { barkStops } from './w5MoonLook.ts';
 import { GuideQueue, hushAll, type GuideLine } from './dotGuide.ts';
 import type { DirectLayout, Setting } from './direct/lay.ts';
 import type { Platform } from './types.ts';
@@ -431,7 +431,7 @@ test('a piece in a room starts again the same: restartRoom puts the breath at it
   });
 });
 
-test("a step's post takes the light of its place, as the carved trunks do (DIRECT-58, 12-22: daylight beige under the moon): in its own colour, but half as deep, body and cut top: it stands forward of the blue trees behind it (the lead, 12-23: with the whole of it the two were one blue); in daylight, and with no light row, as painted", () => {
+test("a step's post takes the light of its place, as the carved trunks do (DIRECT-58, 12-22: daylight beige under the moon): the whole of it down its body, less on the cut top he stands on; in daylight, and with no light row, as painted", () => {
   const alpha = (c: string) => Number(c.match(/([\d.]+)\)$/)![1]), rgb = (c: string) => c.replace(/,[^,]*$/, '');
   let lit = 0;
   for (const mood of Object.keys(MOOD_LOOK) as Array<keyof typeof MOOD_LOOK>) {
@@ -440,7 +440,7 @@ test("a step's post takes the light of its place, as the carved trunks do (DIREC
     lit++;
     const [top, body] = [stops[0][1], stops[stops.length - 1][1]];
     assert.ok(rgb(top) === rgb(bark) && rgb(body) === rgb(bark), `${mood}: the trunks' own colour`);
-    assert.ok(Math.abs(alpha(body) - alpha(bark) / 2) < 2e-3 && Math.abs(alpha(top) - alpha(bark) / 2) < 2e-3, `${mood}: ${top} over ${body}`);
+    assert.ok(Math.abs(alpha(body) - alpha(bark)) < 1e-6 && Math.abs(alpha(top) - alpha(bark) / 2) < 2e-3, `${mood}: ${top} over ${body}`);
   }
   assert.ok(lit >= 5 && barkAt([{ x: 0, mood: 'gold' }], 500) === null);
   assert.deepEqual(barkStops(barkAt(undefined, 500), 0.5), []);
@@ -472,25 +472,5 @@ test("set back from a seat on a light-only petal, he is never left on one about 
     const C = MOON5_CHILD as { back: number }, was = C.back;
     C.back = 0;
     try { const red = sweep(s); assert.ok(red.dropped > 0, `${s}: planted: RED`); t.diagnostic(`${s}: ${now.asked} set-backs, none left on a folding one, ${now.furthest.toFixed(0)} px at the furthest; planted ${red.dropped}`); } finally { C.back = was; }
-  }
-});
-
-test("the flowers' pools share a few kept pictures and never fight over one: at 5-8's wave (DIRECT-58, 12-23) four widths in sight, frame after frame, keep each its own", () => {
-  const slots: Array<{ w: number; at: number }> = [], frame = () => [522, 265, 265, 265, 357, 799].map((w) => poolSlot(w, slots));
-  const first = frame();
-  for (let i = 0; i < 5; i++) assert.deepEqual(frame(), first);
-  assert.equal(new Set(first).size, 4);
-  // (a new width takes the one longest out of sight, and no fifth picture is ever kept)
-  frame(); poolSlot(265, slots); poolSlot(357, slots); poolSlot(799, slots);
-  assert.equal(poolSlot(1186, slots), first[0]);
-  assert.equal(slots.length, 4);
-});
-
-test("a flower shows how late in its light it is (the lead, 12-23: 'a timing he cannot see'): it stands open at first, folds without a step back over the rest, and is folded before anything goes", () => {
-  for (const s of ['normal', 'easy'] as const) {
-    const M = MOON5[s], from = M.shade + M.over, at = (k: number) => waned(breathAt(from + M.light * k, 0, s));
-    assert.ok(waned(breathAt(M.shade / 2, 0, s)) === 0 && waned(breathAt(M.shade + M.over / 2, 0, s)) === 0 && at(0.01) === 0 && at(0.25) === 0, s);
-    for (let k = 0; k < 0.98; k += 0.02) assert.ok(at(k + 0.02) >= at(k), `${s} ${k}`);
-    assert.ok(at(0.65) >= 0.45 && at(0.99) > 0.97 && waned(breathAt(from + M.light + 0.05, 0, s)) === 1, `${s}: ${at(0.65)}`);
   }
 });

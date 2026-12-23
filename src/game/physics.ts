@@ -99,13 +99,6 @@ export interface AirDrive {
   drive: -1 | 0 | 1;
   /** carried by that push rather than by the thumb: held to a gentler speed until the thumb steers */
   lean: boolean;
-  /** the push is onto a narrow top (engine.ts narrowTop): it sets him down over this x and carries him no further */
-  to?: number;
-}
-/** the speed (px/s, as `vx`) of a push that must set him down at `to`: slower the nearer he is, none there or past it */
-export function pushTo(vx: number, x: number, drive: -1 | 0 | 1, to: number): number {
-  const left = (to - x) * drive;
-  return left <= 0.5 ? 0 : drive * Math.min(Math.max(0, vx * drive), left * 9);
 }
 /** the forward push of a second jump is this share of his run speed */
 export const LEAN_SPEED = 0.75;

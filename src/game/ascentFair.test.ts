@@ -1,11 +1,9 @@
-import './headlessDom.ts'; // (a page: the stages asked are the ones played, 4-D and 5-M among them)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { generateAllLevels } from './worldsData.ts';
 import { generateStage, setLayoutVariant, buildStage } from './stageGenerator.ts';
 import { validateStage } from './levelCheck.ts';
 import type { GeneratedStage } from './stageGenerator.ts';
-import { HAND_STAGES } from './protoStage.ts';
 
 // The engine keeps the hero inside [20, W - 20]. An ascent used to grow sideways without looking at the world's edge: in a few layouts
 // of the 7th world onwards a platform or the climbing tree stood beyond it and the only way up was cut off.
@@ -63,8 +61,7 @@ test('the layouts that used to have no way up are fixed (same seeds as the audit
     const s = generateStage(l);
     setLayoutVariant(null);
     assert.equal(validateStage(s).ok, true, `${id} variant ${v}`);
-    // (7-4 is laid by hand now, no climb: its floor runs on past the level's edge on purpose, so there is no strip to keep to; it still has its way through)
-    if (!HAND_STAGES[id]) assert.deepEqual(insideStrip(s), [], `${id} variant ${v}`);
+    assert.deepEqual(insideStrip(s), [], `${id} variant ${v}`);
   }
 });
 

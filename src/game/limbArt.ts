@@ -206,14 +206,10 @@ function bake(l: Limb, cut: Box, light: WoodLight | null, foot: { y: number; h: 
 /** a stage's limbs, each picture made as it comes near and let go when it is far */
 export class LimbSet {
   private readonly rows: Array<{ l: Limb; b: Box; p: Pic | null }>;
-  /** `light`: what falls on each limb */
-  constructor(limbs: readonly Limb[], private readonly light: (l: Limb) => WoodLight | null, private readonly foot: { y: number; h: number }) {
+  constructor(limbs: readonly Limb[], private readonly light: WoodLight | null, private readonly foot: { y: number; h: number }) {
     // (bare wood stands behind mossed wood, always)
     this.rows = limbs.flatMap((l) => limbBoxes(l).map((b) => ({ l, b, p: null as Pic | null }))).sort((a, z) => (a.b.rank ?? 0) - (z.b.rank ?? 0));
   }
-
-  /** is wood of these limbs drawn at (x, y)? (backdropPiece.test.ts) */
-  at(x: number, y: number): boolean { return this.rows.some(({ b }) => x >= b.x0 && x <= b.x1 && y >= b.y0 && y <= b.y1); }
 
   draw(ctx: CanvasRenderingContext2D, v: Box) {
     if (!ready) return;
@@ -226,7 +222,7 @@ export class LimbSet {
       if (off > LIMB_LOOK.near) { if (r.p && off > LIMB_LOOK.far) { r.p.cv.width = 0; r.p = null; } continue; }
       if (r.p && canvasLost(r.p.cv, 'limb')) r.p = null;
       // (one a frame ahead of the view; in it, at once)
-      if (!r.p && (off <= 0 || !made)) { made = true; r.p = bake(r.l, b, this.light(r.l), this.foot); }
+      if (!r.p && (off <= 0 || !made)) { made = true; r.p = bake(r.l, b, this.light, this.foot); }
       if (r.p && off <= 0) ctx.drawImage(r.p.cv, r.p.x, r.p.y, r.p.w, r.p.h);
     }
     ctx.imageSmoothingQuality = was;

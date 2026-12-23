@@ -163,7 +163,7 @@ export const errorKind = (e: string) => e.replace(/[-\d.]+/g, '').replace(/\s+/g
 function goalTargets(type: string, st: Stage): Array<{ x: number; y: number }> {
   let pts: Array<{ x: number; y: number }> = [];
   if (type === 'harvest') pts = st.collectibles.filter((c) => c.type === 'flower' || c.type === 'leaf');
-  else if (type === 'rescue') pts = st.collectibles.filter((c) => c.type === 'cage');
+  else if (type === 'rescue') pts = [...st.collectibles.filter((c) => c.type === 'cage'), ...(st.proto?.w5?.cocoons ?? [])];
   else if (type === 'relic_hunt') pts = st.collectibles.filter((c) => c.type === 'relic');
   else if (type === 'purge' || type === 'gauntlet') {
     pts = st.enemies.filter((m) => m.type !== 'eagle').map((m) => ({ x: m.x, y: surfaceOf(m) - 20 }));

@@ -206,11 +206,8 @@ test("the level check's 'past the shrine' is the engine's own wall, whichever wa
  * Pits a fall can strand him in: a stretch of floor with a wall on each side (solid blocks at least 50 tall, which he cannot walk
  * through) whose lower side is deeper than the engine climbs with a second jump, and nothing in it to climb or bounce on.
  */
-function strandingPits(st: ReturnType<typeof buildProtoStage>, gated: Gated[] = []): string[] {
+function strandingPits(st: ReturnType<typeof buildProtoStage>): string[] {
   const out: string[] = [];
-  // (a wall that is a winch gate's door rises on its clock and he walks out under it, 4-8's floor III: such a stretch is handed to `gated`, and the test
-  //  below has him walk out of it in the real engine)
-  const doors = new Set((st.winchGates ?? []).map((g) => g.platform));
   const walls = st.platforms.filter((w) => !w.broken && w.type === 'solid' && w.height >= 50);
   for (const fl of st.platforms) {
     if (fl.broken || fl.type !== 'solid') continue;
@@ -226,60 +223,17 @@ function strandingPits(st: ReturnType<typeof buildProtoStage>, gated: Gated[] = 
       const raised = st.platforms.some((q) => q !== fl && q !== a && q !== b && q.y < fl.y && fl.y - q.y <= PIT_ESCAPE && q.y - Math.max(a.y, b.y) <= PIT_ESCAPE && q.x < x1 && q.x + q.width > x0);
       const climb = st.vines.some((v) => v.x > x0 - 30 && v.x < x1 + 30 && v.bottomY > fl.y - 200);
       const rope = (st.ropes ?? []).some((r) => r.x0 < x1 && r.x1 > x0);
-      const door = [a, b].find((w) => doors.has(w.id));
-      if (!raised && !climb && !rope && door) { gated.push({ x: (x0 + x1) / 2, floor: fl.y, gate: door.id }); continue; }
       if (!raised && !climb && !rope) out.push(`a ${Math.round(x1 - x0)} px pit at x ${Math.round(x0)} (floor ${fl.y}, ${Math.round(deep)} deep)`);
     }
   }
   return out;
 }
 
-type Gated = { x: number; floor: number; gate: number };
-/**
- * Between a winch gate and another wall (Gated: strandingPits hands them over): the real engine, no jump, pushing on and pushing back, begun at five places in
- * the gate's clock: he must be out past the gates within one turn of it. What it finds shut is returned. `plant` spoils the stage first (the test's own faults)
- */
-function shutIn(id: string, seed: number, gated: readonly Gated[], plant: (sim: RealPlay) => void = () => {}): string[] {
-  const out: string[] = [], starts = 5;
-  for (const q of gated) for (const dir of ['right', 'left'] as const) {
-    const sim = new RealPlay(id, seed), gates = sim.stage.winchGates!, turn = gates.find((w) => w.platform === q.gate)!.clock.period;
-    plant(sim);
-    const doors = sim.e.platforms.filter((w: Platform) => gates.some((o) => o.platform === w.id) && Math.abs(w.x - q.x) < 400) as Platform[];
-    const edge = dir === 'right' ? Math.max(...doors.map((w) => w.x + w.width)) : Math.min(...doors.map((w) => w.x)), isOut = () => (dir === 'right' ? sim.p.x >= edge : sim.p.x <= edge);
-    for (let k = 0; k < starts; k++) {
-      sim.wait(turn / starts);
-      sim.stand(q.x, q.floor);
-      for (let t = 0; t < (turn + 1) * 30 && !isOut(); t++) sim.frame({ [dir]: true });
-      if (!isOut()) out.push(`${id} seed ${seed}: shut in at x ${Math.round(q.x)}, going ${dir}, from ${k}/${starts} of the gate's clock`);
-    }
-  }
-  return out;
-}
-
 test('no pit between stepping stones strands him (4-2\'s stones left gaps between two tall stones deeper than any jump climbs out of)', () => {
-  let between = 0;
   for (const [id, plan] of Object.entries(HAND_STAGES)) {
     for (const s of SEEDS) {
-      const gated: Gated[] = [];
-      assert.deepEqual(strandingPits(buildProtoStage(levelConfig(id), s, plan), gated), [], `${id} seed ${s}`);
-      assert.deepEqual(shutIn(id, s, gated), []);
-      between += gated.length;
+      const st = buildProtoStage(levelConfig(id), s, plan);
+      assert.deepEqual(strandingPits(st), [], `${id} seed ${s}`);
     }
   }
-  assert.ok(between > 0, 'a stretch between two winch gates is in the game (4-8), so the gates\' own rule is asked');
-});
-
-test('PLANTED: between two winch gates he is shut in by a gate that never opens, and by a plain wall as tall beside a gate', () => {
-  const id = Object.keys(HAND_STAGES).find((k) => { const g: Gated[] = []; strandingPits(buildProtoStage(levelConfig(k), 1, HAND_STAGES[k]), g); return g.length > 0; })!;
-  const st = buildProtoStage(levelConfig(id), 1, HAND_STAGES[id]), gated: Gated[] = [];
-  strandingPits(st, gated);
-  const q = gated[0], door = st.platforms.find((w) => w.id === q.gate)!;
-  // (the gates' clocks stopped shut)
-  const stopped = shutIn(id, 1, [q], (sim) => { for (const g of sim.stage.winchGates!) { const c = g.clock as { period: number; offset: number }; sim.e.platforms.find((w: Platform) => w.id === g.platform).y = q.floor - door.height; c.offset = -1e6; c.period = 1e7; } });
-  assert.ok(stopped.some((l) => l.includes('right')) && stopped.some((l) => l.includes('left')), `a gate that never opens: ${JSON.stringify(stopped)}`);
-  const wall: Platform = { ...door, id: 999_999, x: q.x + 60 }, near: Gated[] = [];
-  assert.deepEqual(strandingPits({ ...st, platforms: [...st.platforms, wall] }, near), [], 'beside a gate it is asked by playing it');
-  const walled = shutIn(id, 1, near, (sim) => { sim.e.platforms.push({ ...wall }); });
-  assert.ok(near.length >= 2 && walled.some((l) => l.includes('right')) && walled.some((l) => l.includes('left')), `a plain wall beside a gate: ${JSON.stringify(walled)}`);
-  if (process.env.SHOW) console.log(stopped.join('\n'), '\n', walled.join('\n'));
 });

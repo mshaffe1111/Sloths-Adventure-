@@ -8,20 +8,24 @@
  *   2. Dips with a one-step exit: a straight flick with the thumb lifted went straight up beside the step and came down where it began.
  *      Now, in World 5, it lands on the step (engine.ts STEP_UP): every dip is left with one plain flick a step, silk on him or not.
  *   3. The silk: Dot says the rule the first time he stands still, before it can start; a jump sheds it; he wobbles in it as he pulls.
+ *   4. Hits from behind: a spider's rush went on after he got past it, turning to bite his back with no warning of its own. A rush is
+ *      one way now (w5Kit SPIDER5.past): coming back takes a new crouch, in view.
  */
-import { dipToy, sitDown, softPlace, stepToy } from './w5FindHarness.ts';
+import { dipToy, GARDEN, stepToy, softChair, w5Where } from './w5FindHarness.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { RealPlay } from './realPlay.ts';
 import { G, buildProtoStage, HAND_STAGES } from './protoStage.ts';
 import { levelConfig } from './realPlay.ts';
 import { DOUBLE_RISE, JUMP_RISE, PHYS, secondJumpV } from './physics.ts';
-import { SOFT, W5_TEACH } from './w5Kit.ts';
+import { SOFT, SPIDER5, W5_TEACH, newGate, stepGate, type W5Extras } from './w5Kit.ts';
 import { engineGuideLine } from './dotLines.ts';
 import { W5_DOT_LINES } from './w5Lines.ts';
 import type { Enemy, Platform } from './types.ts';
 
 const SEEDS = Array.from({ length: 16 }, (_, i) => 1 + i * 37);
+/** behind the spider (px past its middle, the far side from where it crouched facing him): bitten there, it came at his back */
+const BEHIND = 8;
 
 /** a thumb on the glass: the touch jump help (jumpHelp.ts) is the game's own */
 function touch(sim: RealPlay) {
@@ -204,18 +208,25 @@ test('the step help is a plain flick\'s only: at a face taller than one jump, or
 
 // ───────────────────────────── 3. the soft ground (ENG-W5A: the stillness rule retired) ─────────────────────────────
 
-test('the soft rule is taught the first time his eyes droop on soft (5-1\'s rug and bed, in the order he meets them: directLevel51.test.ts), before he can sit, as a thing tip', () => {
+test('the soft rule is taught the first time his eyes droop on soft (a soft chair\'s seat; the direct 5-1\'s rug and bed: directLevel51.test.ts), before he can sit, as a thing tip', () => {
   const row = W5_DOT_LINES.find((l) => l[0] === 'w5.soft')!;
   assert.ok(row, 'the line is approved');
-  for (const id of ['5-1']) {
+  for (const id of [GARDEN]) {
     try {
       localStorage.removeItem(`sloth_tips_${id}`);
     } catch {
       /* no storage */
     }
     const sim = new RealPlay(id, 1);
-    const satAt = sitDown(sim, softPlace(sim, id));
-    const toldAt = sim.said.find((s) => s.text === W5_TEACH.soft)?.t ?? -1;
+    const chair = (sim.stage as unknown as { proto: { w5: W5Extras } }).proto.w5.chairs!.find((c) => !c.wrapped)!;
+    sim.stand(chair.x - 40, chair.y);
+    for (let i = 0; i < 6 && sim.p.x < chair.x - 4; i++) sim.frame({ right: true });
+    let toldAt = -1, satAt = -1;
+    for (let i = 0; i < 30 * 2; i++) {
+      sim.frame();
+      if (toldAt < 0 && sim.said.some((s) => s.text === W5_TEACH.soft)) toldAt = sim.t;
+      if (satAt < 0 && sim.e.w5.held) satAt = sim.t;
+    }
     assert.ok(toldAt > 0 && satAt > 0, `${id}: told ${toldAt}, sat ${satAt}`);
     assert.ok(toldAt <= satAt, `${id}: the rule came first`);
     // (the new look says it as a thing's tip: a phone that has slid before still hears it)
@@ -228,8 +239,12 @@ test('the soft rule is taught the first time his eyes droop on soft (5-1\'s rug 
 });
 
 test('held in a soft seat, every wiggle makes him wobble in the silk; free, no wobble however he steers', () => {
-  const sim = new RealPlay('5-1', 1);
-  sitDown(sim, softPlace(sim, '5-1'));
+  const at = w5Where('a soft chair', (q) => !!softChair(q));
+  const sim = new RealPlay(at.id, at.seed);
+  const chair = softChair(at.st)!;
+  sim.stand(chair.x - 40, chair.y);
+  for (let i = 0; i < 6 && sim.p.x < chair.x - 4; i++) sim.frame({ right: true });
+  for (let i = 0; i < 60 && !sim.e.w5.held; i++) sim.frame();
   sim.wait(SOFT.sink + 0.1);
   assert.equal(sim.e.w5.wobble(sim.t), 0, 'no wobble sitting still');
   let most = 0;
@@ -238,10 +253,104 @@ test('held in a soft seat, every wiggle makes him wobble in the silk; free, no w
     most = Math.max(most, Math.abs(sim.e.w5.wobble(sim.t)));
   }
   assert.ok(most > 1, `wobble ${most}`);
-  const s2 = new RealPlay('5-1', 1);
+  const s2 = new RealPlay(GARDEN, 1);
   for (let i = 0; i < 20; i++) {
     s2.frame({ right: i % 4 < 2, left: i % 4 >= 2 });
     assert.equal(s2.e.w5.wobble(s2.t), 0);
   }
+});
+
+// ───────────────────────────── 4. spiders from behind ─────────────────────────────
+
+test('a spider\'s rush is one way: once he is past it, it must crouch again before it comes back', () => {
+  const near = { dx: 120, dy: 0, alarm: false, hunting: true, grounded: true, seen: true, shown: true };
+  let g = newGate();
+  g = stepGate(g, near, 1 / 30);
+  assert.equal(g.phase, 'windup');
+  for (let i = 0; i < 30; i++) g = stepGate(g, { ...near, dx: 80 }, 1 / 30);
+  assert.equal(g.phase, 'go');
+  // he hops over it and is behind it: the rush is over
+  g = stepGate(g, { ...near, dx: -SPIDER5.past - 2 }, 1 / 30);
+  assert.equal(g.phase, 'calm');
+  // the next frame it crouches again, facing him: the whole warning before it comes
+  g = stepGate(g, { ...near, dx: -60 }, 1 / 30);
+  assert.equal(g.phase, 'windup');
+  let frames = 0;
+  while (g.phase === 'windup' && frames < 60) {
+    g = stepGate(g, { ...near, dx: -60 }, 1 / 30);
+    frames++;
+  }
+  assert.ok(frames / 30 >= 0.6, `${frames} frames`);
+  // and a crouch he gets past is called off, to start again
+  g = stepGate(newGate(), near, 1 / 30);
+  g = stepGate(g, { ...near, dx: -40 }, 1 / 30);
+  assert.equal(g.phase, 'calm');
+});
+
+test('5-5 upright at 320 x 782: no spider bites him from behind unless it crouched facing that way, on screen, first', () => {
+  const bad: string[] = [];
+  let hits = 0;
+  for (const id of [GARDEN]) {
+    for (const every of [1.5, 1.1]) {
+      const r = new RealPlay(id, 1);
+      const e = r.e;
+      delete e.updateCamera;
+      delete e.loseLife;
+      e.viewCssW = 320;
+      e.viewCssH = 782;
+      e.introT = 99;
+      e.applyZoom();
+      r.safe = false;
+      const p = r.p;
+      p.invincibleTimer = 0;
+      e.camera.x = Math.max(0, p.x - e.camera.viewportWidth * 0.45);
+      const w5: W5Extras = (r.stage as unknown as { proto: { w5: W5Extras } }).proto.w5;
+      const ids = new Set((w5.spiders ?? []).map((s) => s.id));
+      const gates = e.w5.gates as Map<number, { phase: string; dir?: number }>;
+      /** each spider's last crouch: the way it faced, and how long it was wholly on screen */
+      const crouch = new Map<number, { dir: number; shown: number }>();
+      const hurt = e.damagePlayer.bind(e);
+      e.damagePlayer = (amount: number, fromX?: number) => {
+        const lost = e.statHeartsLost;
+        hurt(amount, fromX);
+        if (e.statHeartsLost === lost) return;
+        p.hp = p.maxHp;
+        const s = (e.enemies as Enemy[]).find((q) => ids.has(q.id) && !q.defeated && q.x === fromX);
+        if (!s) return;
+        hits++;
+        const c = crouch.get(s.id);
+        // (from the side its crouch faced him: dx from the spider to him has the crouch's sign, or he is on top of it)
+        const dx = p.x - s.x;
+        if (!c || c.shown < 0.6 || (c.dir * dx < -BEHIND)) bad.push(`${id} hop ${every}: spider ${s.id} at ${r.t.toFixed(1)} s, dx ${Math.round(dx)}, crouch ${c ? `${c.dir > 0 ? 'right' : 'left'} ${c.shown.toFixed(2)} s` : 'none'}`);
+      };
+      const end = r.stage.exitTotemX;
+      const hopEvery = Math.round(every * 30);
+      let bestAt = 0, best = p.x;
+      for (let i = 0; i < 30 * 300 && p.x < end - 60; i++) {
+        e.lives = 9;
+        const stuck = r.t - bestAt > 2;
+        const k = i % hopEvery;
+        // (5-5's first cocoon is tied across the path: a punch or two opens it, as Dot says; w5SpiderView.test.ts)
+        const blocked = (w5.cocoons ?? []).some((c, ci) => c.block && !e.w5.cocoons[ci].freed && c.x - p.x > 0 && c.x - p.x < 60 && p.grounded);
+        r.frame({ right: true, press: !blocked && (k === 0 || (stuck && k === 9)), jump: !blocked && k < 16, punch: blocked && i % 14 === 0 });
+        if (p.x > best + 20) {
+          best = p.x;
+          bestAt = r.t;
+        }
+        const cam = e.camera;
+        for (const s of (e.enemies as Enemy[]).filter((q) => ids.has(q.id))) {
+          const g = gates.get(s.id)!;
+          const on = s.x - s.width / 2 >= cam.x && s.x + s.width / 2 <= cam.x + cam.viewportWidth;
+          if (g.phase === 'windup') {
+            const c = crouch.get(s.id);
+            crouch.set(s.id, { dir: g.dir ?? 0, shown: on ? (c && c.dir === g.dir && c.shown >= 0 ? c.shown + 1 / 30 : 1 / 30) : 0 });
+          }
+        }
+      }
+      assert.ok(p.x >= end - 60, `${id}: the run stopped at ${Math.round(p.x)}`);
+    }
+  }
+  assert.ok(hits > 5, `${hits} hits: they still come`);
+  assert.deepEqual(bad, []);
 });
 

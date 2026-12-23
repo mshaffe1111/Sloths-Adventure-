@@ -136,14 +136,34 @@ test('thorn vines on the clock: every vine does exactly what it did, the one tha
   assert.ok(n > 2_000_000, `${n} reads compared`);
 });
 
-// ───────────── the second round: surging falls, Dot's gusts, river logs, lifts ─────────────
+// ───────────── the second round: teapots, orchids, surging falls, Dot's gusts, river logs, lifts ─────────────
+import { ORCHID, orchidAt, potAt, type Orchid, type OrchidPhase, type PotPhase, type Teapot } from './w5Kit.ts';
 import { surgeFlow, type Waterfall } from './waterfalls.ts';
 import { GUST_WARN, gustState, type Gust } from './dotFlightStage.ts';
 import { driftCycle, driftProgress, driftX, type DriftInfo } from './river.ts';
 import { liftCycle, liftY, type LiftInfo } from './lift.ts';
 
-// ── frozen as of 347d50fa (the eaglets' nestAt retired with eaglet.ts, ENG-46A 12-17; World 5's teapots and closing orchids with their code, 12-23):
-//    waterfalls.ts surgeFlow, dotFlightStage.ts gustState, river.ts driftX and driftProgress, lift.ts liftY ──
+// ── frozen as of 347d50fa (the eaglets' nestAt retired with eaglet.ts, ENG-46A 12-17): w5Kit.ts potAt and orchidAt, waterfalls.ts surgeFlow, dotFlightStage.ts gustState,
+//    river.ts driftX and driftProgress, lift.ts liftY ──
+function oldPotAt(p: Teapot, t: number): { phase: PotPhase; u: number } {
+  const cyc = p.idle + p.warn + p.puff;
+  const s = (((t + p.offset) % cyc) + cyc) % cyc;
+  if (s < p.idle) return { phase: 'idle', u: s / p.idle };
+  if (s < p.idle + p.warn) return { phase: 'warn', u: (s - p.idle) / p.warn };
+  return { phase: 'puff', u: (s - p.idle - p.warn) / p.puff };
+}
+function oldOrchidAt(o: Orchid, t: number): { phase: OrchidPhase; open: number; solid: boolean; picks: boolean } {
+  const s = (((t + o.offset) % o.period) + o.period) % o.period;
+  const tell = ORCHID.tell;
+  if (s < o.open) return { phase: 'open', open: 1, solid: true, picks: true };
+  if (s < o.open + tell) {
+    const u = (s - o.open) / tell;
+    return { phase: 'closing', open: 1 - 0.55 * u, solid: true, picks: true };
+  }
+  if (s < o.period - tell) return { phase: 'shut', open: 0, solid: false, picks: false };
+  const u = (s - (o.period - tell)) / tell;
+  return { phase: 'opening', open: u, solid: false, picks: false };
+}
 type Surge = NonNullable<Waterfall['surge']>;
 function oldSurgeFlow(s: Surge, t: number): number {
   const T = s.pour + s.ease + s.quiet;
@@ -178,6 +198,30 @@ function oldLiftY(l: LiftInfo, t: number): number {
   if (u < 2 * l.wait + ride) return l.top;
   return l.top + (l.bottom - l.top) * ease((u - 2 * l.wait - ride) / ride);
 }
+
+test('teapots and orchids on the clock: each does exactly what it did', () => {
+  const roll = rng(5404);
+  const ts = moments(roll);
+  let n = 0;
+  const seen = new Set<string>();
+  // (225 rolls: the 150 rolls of three pieces read over 2,000,000 times; two pieces need half as many again to keep that bar)
+  for (let i = 0; i < 225; i++) {
+    // (the draws the retired eagle nest took: the teapots and orchids are rolled as before)
+    if (i) { len(roll, 4, 9); len(roll, 0, 9); }
+    const pot = { x: 0, y: 0, dir: 1, idle: len(roll, 1, 4), warn: len(roll, 0.4, 1.6), puff: len(roll, 0.4, 2), offset: len(roll, 0, 7) } as Teapot;
+    const period = i % 3 ? 6 : len(roll, 4.5, 8);
+    const orchid = { x: 0, y: 0, w: 120, period, open: Math.min(period - 2 * ORCHID.tell - 0.6, len(roll, ORCHID.minOpen, 4.2)), offset: len(roll, 0, 7) } as Orchid;
+    for (const t of ts) {
+      const b = potAt(pot, t);
+      const c = orchidAt(orchid, t);
+      seen.add('pot ' + b.phase).add('orchid ' + c.phase);
+      n += same(b, oldPotAt(pot, t), () => `${JSON.stringify(pot)} at ${t}`);
+      n += same(c, oldOrchidAt(orchid, t), () => `${JSON.stringify(orchid)} at ${t}`);
+    }
+  }
+  assert.equal(seen.size, 3 + 4, [...seen].join());
+  assert.ok(n > 2_000_000, `${n} reads compared`);
+});
 
 test('surging falls, Dot\'s gusts, river logs and lifts on the clock: each does exactly what it did', () => {
   const roll = rng(7505);

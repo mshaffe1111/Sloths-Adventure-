@@ -17,7 +17,7 @@ export interface RudeBeat {
    *  purpose, so under is the only way */
   cloths?: Array<{ x0: number; x1: number; floor: number; id?: string; low?: true }>;
   /** THE BUTLERS: one who POURS (his spout keeps between x0 and x1; `perch` is the y of his bough, which the piece draws: lay no floor there; `stands`: his side of the spout, by default ahead of Pokey, the other where his range ends at a ledge), and one who offers a CUP in the
-   *  path (`bow`: the last one, who bows). */
+   *  path (`bow`: the last one, who bows). The live tray Butler is W5Extras.butlers, untouched */
   butlers2?: Array<{ kind: 'pour'; x0: number; x1: number; floor: number; perch: number; stands?: 'left' | 'right'; start?: number; /** HOT TEA: caught, a heart on Normal */ hot?: true; id?: string } | { /** A BUTLER OVER A TROLLEY'S RAIL: he pours on his own beat at `x`; ducked on the tray he is missed */ kind: 'railpour'; x: number; floor: number; perch: number; start?: number; hot?: true; id?: string } | { kind: 'cup'; x: number; floor: number; dir?: 'left' | 'right'; bow?: true; id?: string }>;
   /** A THIRSTY FLOWER inside a pouring butler's range: his pours water it, and it stands up as a bounce bloom */
   thirsty?: Array<{ x: number; floor: number; id?: string }>;

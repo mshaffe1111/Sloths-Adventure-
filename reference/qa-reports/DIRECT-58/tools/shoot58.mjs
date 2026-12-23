@@ -18,7 +18,7 @@ const port = Number(portArg || 5483);
 const setting = which === 'easy' ? 'easy' : 'normal';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 fs.mkdirSync(outDir, { recursive: true });
-const toyId = process.env.STAGE || '5-8';
+const toyId = '5-8';
 
 const vite = spawn('npx', ['vite', '--port', String(port), '--host', '127.0.0.1', '--strictPort'], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
 let vout = '';
@@ -31,26 +31,6 @@ let shots = 0;
 
 /** every beat of 5-8, in order: he is stood a little before it and walks on, so what moves is moving; places read from the level's own layout */
 const SCENES = {
-  /** any stage, him set down at places and walked on a little: STAGE=4-9 AT=27880,-100:29600,-100 WALK=0 ... spots (his feet, the engine's heights) */
-  async spots(h) {
-    for (const [i, at] of process.env.AT.split(':').entries()) {
-      const [x, y] = at.split(',').map(Number);
-      await h.stand(x, y, 600);
-      if (Number(process.env.WALK)) await h.key('ArrowRight', Number(process.env.WALK));
-      await h.shot(`spot-${i}-${x}`);
-    }
-  },
-  /** any stage's moon posts (STAGE=5-9 ... posts): beside the first post of each flower, its bark there */
-  async posts(h) {
-    const at = await h.read(() => { const e = window.__engine(); return (e.w5?.moon?.moons ?? []).filter((m) => m.steps.length).map((m) => { const q = m.steps[0], f = e.platforms.filter((p) => !p.soft && p.width > 100 && p.type === 'solid' && p.y > q.y - 260 && p.y < q.y + 420).map((p) => ({ x: Math.max(p.x + 40, Math.min(p.x + p.width - 40, q.x - 90)), y: p.y })).sort((a, b) => Math.hypot(a.x - q.x, a.y - q.y) - Math.hypot(b.x - q.x, b.y - q.y))[0]; return { q: [q.x, q.y], f, phase: m.phase }; }); });
-    for (const [i, m] of at.entries()) {
-      if (!m.f || (process.env.ONLY && !process.env.ONLY.split(',').includes(String(i)))) continue;
-      await h.stand(m.f.x, m.f.y, 300);
-      await h.read(([ph, t0]) => { const w = window.__engine().w5.moon; w.t = t0 + (1 - (ph % 1)) * (w.moons.length ? 8.4 : 0); }, [m.phase, Number(process.env.T || 0.5)]);
-      await h.step(300);
-      await h.shot(`posts-${i}`);
-    }
-  },
   async level(h) {
     const M = await h.read(async (s) => (await import('/src/game/direct/level58.ts')).MARKS_58[s], setting);
     const D = 400, B = M.beats;
@@ -74,8 +54,6 @@ const SCENES = {
       ['2b-posts-on-the-ground', async (n) => go(n, 4300, 1070, { at: 0.5, wait: 300 })],
       ['3a-arch', async (n) => go(n, ...by(3, 0, LIT))],
       ['3b-dip', async (n) => go(n, ...by(3, 1, 0.4))],
-      // (five moments across one light)
-      ['3c-light', async () => { const [x, f, o] = by(3, 1, 3.8), k = setting === 'easy' ? 1.27 : 1; await go('3c-light-1-of-5', x, f, o); for (const [i, ms] of [1000, 800, 500, 400].entries()) { await h.step(ms * k); await h.shot(`3c-light-${i + 2}-of-5`); } }],
       ['4a-part', async (n) => go(n, B[4] + 290, 1010, { at: LIT, wait: 400 })],
       ['4b-middle-flower', async (n) => go(n, M.middle - 150, 1040, { at: LIT + 3.4, wait: 400 })],
       ['5a-over-the-shade', async (n) => go(n, ...by(5, 0, LIT))],
@@ -88,7 +66,6 @@ const SCENES = {
       ['6b-the-small-light', async (n) => go(n, M.dark + 170, 1290, { wait: 1700 })],
       ['6c-three-steps', async (n) => { await h.step(2600); await h.shot(n); }],
       ['7a-the-wave', async (n) => go(n, ...by(7, 0, LIT))],
-      ['7aa-the-flag-between', async (n) => go(n, 18810, 1008, { at: 0.5, wait: 300 })],
       ['7b-the-crux', async (n) => go(n, pads[pads.length - 1].at[0].x - 110, 890, { wait: 5600 })],
       ['7bb-three-steps', async (n) => go(n, ...by(7, 3, LIT))],
       ['7bc-easy-steps', async (n) => go(n, M.crux + 560, 914, { at: 0.5, wait: 300 })],
@@ -97,12 +74,8 @@ const SCENES = {
       ['8a-the-place', async (n) => go(n, M.carving - 230, 443, { walk: 400, wait: 300 })],
       ['8b-the-great-flower', async (n) => go(n, M.flower - 200, 428, { wait: 1800 })],
       ['9a-he-looks', async (n) => go(n, M.lip - 40, 428, { wait: 200 })],
-      ['9aa-walked-to-the-lip', async (n) => { await go('9aa-0-by-the-flower', M.flower + 40, 428, { wait: 1200 }); for (let i = 0; i < 40; i++) { if (await h.read((x) => window.__engine().player.x > x, M.lip - 70)) break; await h.key('ArrowRight', 100); } await h.shot(n); await h.step(3000); await h.shot('9ab-stood-there-3-s'); }],
-      ['9ac-back-after-a-fall', async (n) => { const [x, f] = [M.lip - 40, 428]; await go(n, x, f, { wait: 4000 }); }],
       ['9b-it-follows', async (n) => { await h.key('ArrowRight', 2600); await h.shot(n); }],
       ['9c-the-stairs', async (n) => { await h.key('ArrowRight', 4600); await h.shot(n); }],
-      // (he walks the whole way, so its light has come with him)
-      ['9d-by-the-door', async (n) => { await h.stand(M.flower + 40, topAt(M.flower + 40, 428 + D) + D, 600); await h.key('ArrowRight', 13800); await h.step(900); await h.shot(n); }],
     ];
     for (const [n, f] of shots) if (!only || only.some((o) => n.startsWith(o))) await f(n);
   },

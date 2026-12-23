@@ -325,7 +325,7 @@ test('World 5 after a fall: the lead\'s three lines, each once a stage, never tw
     }
     assert.deepEqual(said.sort(), [...WORDS, ...things.map((t) => LAID[t])].sort(), `5-${mini} ${things.join(' and ')}`);
   }
-  assert.deepEqual([laidThings({ web: {} }), laidThings({ feast: {} }), laidThings({ web: {}, feast: {} }), laidThings({}), laidThings(undefined)], [['web'], ['cake'], ['web', 'cake'], [], []]);
+  assert.deepEqual([laidThings({ web: {} }), laidThings({ feast: {} }), laidThings({ cakes: [1], cocoons: [1] }), laidThings({ cakes: [], sheets: [] }), laidThings(undefined)], [['web'], ['cake'], ['web', 'cake'], [], []]);
   // (the other worlds are as they were: one a stage)
   for (let w = 1; w <= 10; w++) if (w !== 5) for (let m = 1; m <= 9; m++) assert.equal(hurtLines(w, m).length, 1);
 });

@@ -1,0 +1,9 @@
+RED | gray.y - 40, '#7dd3fc');
+        if (!this.pricedFall('water')) this -> gray.y - 40, '#7dd3fc');
+        this |   error: 'normal: no life'   code: 'ERR_ASSERTION' 
+RED | GRAY_UNDER = 36 -> GRAY_UNDER = 20 |   error: 'easy: pressed 5 frames after the lip: hp 5 of 5, at 3414, the far root from 3538'   code: 'ERR_ASSERTION' 
+RED |  && !q.bed ->  |   error: |-     Expected values to be strictly equal: 
+RED | STEP_DOWN = 40 -> STEP_DOWN = 0 |   error: 'normal: at 1606, hp 3'   code: 'ERR_ASSERTION' 
+RED | price: GRAY_PRICE -> price: 'life' |   error: 'normal: no life'   code: 'ERR_ASSERTION' 
+RED | if (low < GRAY_LOW) -> if (low < 0) |   error: 'Missing expected exception.'   code: 'ERR_ASSERTION' 
+RED | p.isVineSwinging || p.swim || !this.e.skills -> p.isVineSwinging || !this.e.skills |   error: 'kid 1: shrine, rescues 0, put back at 2051,2798,3570'   code: 'ERR_ASSERTION' 

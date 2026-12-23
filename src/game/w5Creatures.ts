@@ -12,6 +12,8 @@
  * Butler's stand-in), so nothing ever disappears.
  */
 import { SEAMSTRESS_KNIT, SEAMSTRESS_KNIT_URL } from './seamstressKnitData.ts';
+import type { Enemy } from './types.ts';
+import { bodyFor } from './creatureRig.ts';
 import { makeCreatureAnim } from './creatureAnim.ts';
 import { trackAtlas } from './atlasLoader.ts';
 import { SPIDER_ANIM, SPIDER_ANIM_UP, SPIDER_ANIM_URL, SPIDER_SEQ } from './spiderAnimData.ts';
@@ -25,9 +27,47 @@ import { SEAMSTRESS } from './w5Kit.ts';
 const spiderAnim = makeCreatureAnim(SPIDER_ANIM_URL, SPIDER_ANIM, SPIDER_SEQ, SPIDER_ANIM_UP);
 /** the old stills' scale (spiderSprite.ts K): the clips carry the stills' anchor, drawn at K / ANIM_UP */
 const SPIDER_K = 0.46;
+/** the enemy's origin sits this far above its feet */
+const SPIDER_GROUND = 12;
+/** world units walked per walk cycle (17 frames) */
+const SPIDER_STRIDE = 70;
+/** it is on top of Pokey (fangs out: the painted attack still) this close */
+const BITE = 46;
 
 /** start the spider's clips loading (a World 5 stage with spiders, as it starts); true once they are in */
 export const warmW5Spider = (): boolean => spiderAnim.ready();
+
+/**
+ * A World 5 jumping spider from its clips: crouched (the 0.7 s warning before it rushes: `crouch` 0..1 through it), hurt, walking by the
+ * distance it covers, or idling. False for what the clips do not hold (knocked out, dizzy, fangs out on top of him) and while the sheet
+ * loads: the caller then draws the painted stills (spiderSprite.ts), which hold those poses.
+ */
+export function drawW5Spider(ctx: CanvasRenderingContext2D, e: Enemy, t: number, playerX: number, crouch: number | null): boolean {
+  if (e.defeated || (e.stagger ?? 0) > 0) return false;
+  if (crouch === null && Math.abs(playerX - e.x) < BITE && !(e.recoil && e.recoil > 0.35)) return false;
+  if (!spiderAnim.ready()) return false;
+  const b = bodyFor('w5spider', e, t);
+  if (!b.rig) b.rig = { dist: e.id * 11 };
+  const r = b.rig as { dist: number };
+  const moving = Math.abs(b.fv) > 10;
+  if (b.dt > 0 && moving) r.dist += Math.abs(b.fv) * b.dt;
+  let name: string;
+  if ((e.recoil ?? 0) > 0.35) name = spiderAnim.at('hurt', 1 - Math.min(1, e.recoil ?? 0));
+  else if (crouch !== null) name = spiderAnim.at('crouch', crouch);
+  else if (moving) name = spiderAnim.at('walk', (r.dist / SPIDER_STRIDE) % 1);
+  else name = spiderAnim.ping('idle', t + e.id * 0.37, 10);
+  ctx.save();
+  ctx.translate(e.x, e.y + SPIDER_GROUND);
+  // (the clips face right; turned with the rig's eased facing, as the stills are)
+  ctx.scale(b.fs < 0 ? -Math.max(0.6, -b.fs) : Math.max(0.6, b.fs), 1);
+  ctx.fillStyle = 'rgba(0,0,0,0.2)';
+  ctx.beginPath();
+  ctx.ellipse(0, 1, 26, 3.4, 0, 0, Math.PI * 2);
+  ctx.fill();
+  const ok = spiderAnim.draw(ctx, name, SPIDER_K);
+  ctx.restore();
+  return ok;
+}
 
 /**
  * (ENG-W5E) the spider on its thread, its feet at (x, y), facing `face`; `bow` 0..1: it dips, head down (the crouch clip, tipped forward).
@@ -164,6 +204,11 @@ function edgedStill(name: keyof typeof SEAMSTRESS_FRAMES): HTMLCanvasElement | n
   return c;
 }
 
+/** how far her head is from her feet's middle across (world px, the way she faces): her stills are anchored at the feet, off centre */
+export const seamHeadDx = (pose: SeamPose): number => {
+  const f = SEAMSTRESS_FRAMES[SEAM_STILL[pose]];
+  return ((f.w * 0.45 - f.ax) * SEAMSTRESS.h) / SEAMSTRESS_FRAMES[SEAM_STILL.idle].h;
+};
 /** how tall her still for this pose stands, at the scale she is drawn (world px): the tell's raised needles stand over her head */
 export const seamTop = (pose: SeamPose): number => (SEAMSTRESS.h * SEAMSTRESS_FRAMES[SEAM_STILL[pose]].h) / SEAMSTRESS_FRAMES[SEAM_STILL.idle].h;
 

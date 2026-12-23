@@ -11,7 +11,7 @@ export const W5_ROWS: Readonly<Record<string, { kind: string; built: string; /**
   cream: { kind: 'cream', built: 'feast' }, jellies: { kind: 'jelly bridge', built: 'feast' }, cookies: { kind: 'cookie', built: 'feast', n: (r: { n?: number }) => r.n ?? 1 },
   cookieDrops: { kind: 'cookie drop', built: 'feast' }, beetles: { kind: 'sleeping beetle', built: 'feast' },
   posts: { kind: 'orchid post', built: 'dare' }, steam: { kind: 'teapot steam', built: 'dare' },
-  cloths: { kind: 'long cloth', built: 'rude', n: (r: object) => ('floor' in r ? 1 : 0) }, butlers2: { kind: 'rude butler', built: 'rude' },
+  cloths: { kind: 'long cloth', built: 'rude', n: (r: object) => ('floor' in r ? 1 : 0) }, butlers2: { kind: 'rude butler', built: 'rude' }, trayButlers: { kind: 'butler with a tray', built: 'butlers' },
   moons: { kind: 'moonflower', built: 'moons' }, rooms: { kind: 'one-screen room', built: 'rooms' },
   thirsty: { kind: 'thirsty flower', built: 'rude' }, tugs: { kind: 'tug', built: 'rude' },
   basketRows: { kind: 'basket', built: 'dare', n: (r: { baskets: unknown[] }) => r.baskets.length },
@@ -61,6 +61,7 @@ export function w5Laid(s: ReturnType<typeof generateStage>): Array<{ row: string
     // (a butler over a trolley's rail pours on the ride, over the gap: reached by a rail on his height that runs under him, both its banks reached)
     ...(g?.pourers ?? []).map((q) => { const x = (q.x0 + q.x1) / 2, r = (w.trolleys ?? []).filter((k) => k.rail && Math.abs(k.y - q.y) < 1 && k.x0 < x && k.x1 > x); return { row: 'butlers2', at: `${x}`, reached: q.rail ? r.some((k) => floorAt(k.x0, k.y) && floorAt(k.x1, k.y)) : floorAt(x, q.y) }; }),
     ...(g?.cuppers ?? []).map((q) => ({ row: 'butlers2', at: `${q.x}`, reached: floorAt(q.x, q.y) })),
+    ...(w.butlers ?? []).map((q) => ({ row: 'trayButlers', at: `${q.x}`, reached: floorAt(q.x, q.y) })),
     ...(g?.thirsty ?? []).map((q) => ({ row: 'thirsty', at: `${q.x}`, reached: floorAt(q.x, q.y) })),
     ...(g?.tugs ?? []).map((q) => ({ row: 'tugs', at: `${q.x}`, reached: floorAt(q.x, q.y) })),
     // (a flower's steps come and go; the level check counts each as there, one place a step: comesAndGoes.ts asIfThere)

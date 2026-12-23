@@ -16,6 +16,7 @@ import type { LevelConfig } from '../types.ts';
 import { provenGen2Stage } from './pipeline.ts';
 import { GEN2_SEEDS, type Gen2Seed } from './seeds.ts';
 import type { Gen2Stage, WorldKit } from './types.ts';
+import { w5Kit } from './worlds/w5.ts';
 import { w6Finish } from './worlds/w6.ts';
 import { W6_GAME_STAGES, w6GameKit } from './worlds/w6Game.ts';
 import { W7_GAME_STAGES, w7GameKit } from './worlds/w7Game.ts';

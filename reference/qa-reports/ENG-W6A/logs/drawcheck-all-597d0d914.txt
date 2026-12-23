@@ -1,0 +1,43 @@
+draw check: 6-60, 6-61, 6-62, 6-63, 6-64 at q0, upright and sideways, 4 spots each
+[port 13:24:43] 6-60 port 42s 4 spots, 32 counted frames, 91 sites 
+[land 13:24:44] 6-60 land 42s 4 spots, 32 counted frames, 96 sites 
+[port 13:25:24] 6-61 port 41s 4 spots, 33 counted frames, 83 sites 
+[land 13:25:26] 6-61 land 42s 4 spots, 34 counted frames, 90 sites 
+[port 13:26:06] 6-62 port 42s 4 spots, 32 counted frames, 92 sites 
+[land 13:26:08] 6-62 land 42s 4 spots, 32 counted frames, 92 sites 
+[port 13:26:47] 6-63 port 41s 4 spots, 32 counted frames, 82 sites 
+[land 13:26:49] 6-63 land 41s 4 spots, 32 counted frames, 83 sites 
+[port 13:27:29] 6-64 port 41s 4 spots, 34 counted frames, 96 sites 
+[land 13:27:30] 6-64 land 42s 4 spots, 32 counted frames, 105 sites 
+
+✓ 6-60 port
+  note shrunkOver2_5x 1.00 at spot 0 (x 280) (reported; fails over 32)
+      src/game/w6StiltArt.ts:198 (blit) 0.25/frame  | ctx.drawImage(img, f.x, f.y, f.w * cut, f.h, -w / 2, 0, w, h);
+      src/game/openWaterArt.ts:548 (stamp) 0.03/frame  | if (dir === 1 && rot === 0) { ctx.drawImage(c, x - w / 2, y - h / 2, w, h); return; }
+✓ 6-61 port
+✓ 6-62 port
+✓ 6-63 port
+✓ 6-64 port
+✓ 6-60 land
+  note shrunkOver2_5x 2.00 at spot 3 (x 6570) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.50/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/w6StiltArt.ts:198 (blit) 0.25/frame  | ctx.drawImage(img, f.x, f.y, f.w * cut, f.h, -w / 2, 0, w, h);
+      src/game/openWaterArt.ts:548 (stamp) 0.03/frame  | if (dir === 1 && rot === 0) { ctx.drawImage(c, x - w / 2, y - h / 2, w, h); return; }
+✓ 6-61 land
+  note shrunkOver2_5x 2.00 at spot 2 (x 3001) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.00/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✓ 6-62 land
+  note shrunkOver2_5x 2.00 at spot 3 (x 4600) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.50/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✓ 6-63 land
+  note shrunkOver2_5x 2.00 at spot 3 (x 5158) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.50/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✓ 6-64 land
+  note shrunkOver2_5x 2.00 at spot 2 (x 5254) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.00/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.25/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+
+played 10 of 10 asked (scenario x orientation)
+
+PASS (223 s; raw results in /tmp/drawcheck-fmXWqn)
+EXIT 0
