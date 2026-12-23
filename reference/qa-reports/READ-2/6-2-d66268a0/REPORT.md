@@ -17,7 +17,7 @@ Three whole plays on the real page, all to the door: child Normal upright (217 s
 | 1 hit again on the low root | cured: one heart, then left alone for 17 to 21 s (x 7,800 in both shapes, x 12,246 upright) |
 | 2 nobody says the rule | cured in two plays of three, see above |
 | 3 the third lesson | cured: in all three plays he comes up, crosses, rolls under and round the end while the card says so |
-| 4 the plain walk | better: x 2,150 to 3,500 is about 9 s, with a step and two hollows |
+| 4 the plain walk | better: x 2,150 to 3,500 is 10 s for the child (it was 13) and 6 s for the other two, with a step and two hollows |
 | 5 reeds on nothing | gone, both places clean |
 | 6 mud, 8 bare trunks | left out, still open |
 | 7 the arch | gone, the flag and the stump stand clear |
