@@ -146,6 +146,8 @@ export function herdBotStep(bot: unknown): Step {
   // (a bank made of steps: the next step begins where this one ends, and that is no lip to wait at; DIRECT-63's find)
   if (b.sim.platforms.some((q) => q !== floor && q.type === 'solid' && !q.broken && !q.bed && q.art !== 'kit' && q.x < lip + d * 24 && q.x + q.width > lip + d * 24 && q.y < floor.y + 200)) return null;
   if (gap < 0 || gap > 300 || (lip - p.x) * d > 120) return null;
+  // (a ride: at her where she lies now, never at a place she only swims to later, as the route's one long floor has it; DIRECT-63's find)
+  if (next.row.ride && next.b.phase === 'up' && next.s < 0.02 && gap <= FAR + 30) return hopTo(b, p, lip, d, { x: next.b.x, near: 20 });
   return mouthStep(p, me, next, d, seen) ?? (next.b.phase !== 'up' || gap > FAR + 30 ? atLip(p, me, d) : null);
 }
 /** a mouth toward him that will open, or is opening: he waits till it is wide and it is plain where it ends */
