@@ -30,7 +30,7 @@ const played = <T>(s: Setting, f: () => T): T => { setDifficulty(s); try { retur
 const xOf = (q: number | readonly [number, number]) => (typeof q === 'number' ? q : q[0]);
 
 const WORDS = {
-  joke: "I'm saving a joke for halfway. A real one. Remind me.", still: 'When my cheeks puff, be STILL!', lunch: 'He thinks we are lunch.', hop: 'Nobody looking? Hop over!', off: "This one's off.",
+  joke: "I'm saving a joke for halfway. A real one. Remind me.", still: 'When my cheeks puff, be STILL!', lunch: 'He thinks we are lunch.', hop: 'Nobody looking? Hop over!', off: "This one's off.", look: "I can't look. You look.",
 } as const;
 
 test('its row, journal and clue as the lead gave them; the words verbatim, each held in one place', () => {
@@ -42,7 +42,7 @@ test('its row, journal and clue as the lead gave them; the words verbatim, each 
     assert.equal(LINES_65[k], WORDS[k]);
   }
   for (const s of SETTINGS) {
-    assert.deepEqual(all(s, 'says').map((q) => q.text), [WORDS.joke, WORDS.still, WORDS.lunch, WORDS.hop]);
+    assert.deepEqual(all(s, 'says').map((q) => q.text), [WORDS.joke, WORDS.still, WORDS.lunch, WORDS.hop, WORDS.look]);
     assert.ok(all(s, 'lunch').every((w) => w.caughtSay === WORDS.off), 'whichever stretch catches him first');
     // (whoever runs past the dock's sleepy one is still told in the next stretch)
     assert.ok(all(s, 'says')[1].passX! > MARKS_65[s].lunch[1][0], 'BE STILL waits for him past the dock');
