@@ -241,6 +241,9 @@
     // (leaves that sing only once a silk line rings them, w5Pads.ts `ring`: rung here, as his letting go of the line rings them; they open on their own clock)
     const web = e().w5?.web;
     web?.plats.forEach((ps, i) => { if (web.groups[i].ring && !web.st[i].on && ps.some((q) => q.id === s.id)) Object.assign(web.st[i], { on: true, t: 0, left: web.groups[i].ring.rounds ?? 1 }); });
+    // (a page he finds on his walk, or Normal's offer of help, stops the stage until it is put away: put away here, as a child does, or he waits for ever)
+    if (e().helpAsking) e().answerHelp(false);
+    if (e().isPaused) e().resume();
     const g = e(), x = (s.x0 + s.x1) / 2, far = (q) => Math.hypot(Math.max(q.x0 + 12 - x, 0, x - q.x1 + 12), 2 * (q.y - s.y));
     const at = list().filter((q) => !q.shut && !all.some((z) => z.id === q.id)).sort((a, b) => far(a) - far(b))[0];
     if (walk) g.player.hp = g.player.maxHp;
