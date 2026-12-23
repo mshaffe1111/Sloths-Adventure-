@@ -1,6 +1,6 @@
 # World 6's art: what we own, the nine skies, the paint list and its price (ART-W6, Wed 12-23)
 
-**In short (4:10 PM ET).** The nine skies cost nothing and are done. What must be painted is **one run for Worlds 6 and 7 together**; World 8 is a run of its own, so
+**In short (3:59 PM ET).** The nine skies cost nothing and are done. What must be painted is **one run for Worlds 6 and 7 together**; World 8 is a run of its own, so
 Matt can say yes to one without the other. **Nothing is spent. Every run is Matt's own tap.**
 
 | | Buys | Price | On the machine |
@@ -181,7 +181,7 @@ Edits start from a picture picked in the same run, or from one we own, so an ani
 **Changed since this morning.** Dropped: the whole wreck, stern, mast, keel, tall arch and second boat. 6-4 is built of ENG-W6TIDE's parts (DIRECT-64, 3:48 PM). Those parts in
 paint are in run 2: drawn by code they look right already. In: the haulers of 6-9 at SCOUT-W6's sizes, all of World 7.
 
-**Changed at 4 PM (the lead):** the green water is out (ENG-W6LEAF's, from World 4's, f16297404). 7-2's ledges are three, told apart by shape, and the great face with the nose is in
+**Changed at 3:56 PM (the lead):** the green water is out (ENG-W6LEAF's, from World 4's, f16297404). 7-2's ledges are three, told apart by shape, and the great face with the nose is in
 (DIRECT-52's page, 9abeb4430: ledges 84 wide, face 376x273, nose 140). The sentry lifts his cap of moss. The ten friends are in run 3: with them run 1 would have taken up to 175 minutes.
 To keep run 1 inside two and a half hours, nine pictures have one try less.
 
