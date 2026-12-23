@@ -83,7 +83,7 @@ export function build68(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
   /** a hop's three petals over a gap, highest in the middle */
   const arc = (x0: number, x1: number, up: number) => { const m = (x0 + x1) / 2; petal(m, up, 104); };
   const flag = (x: number, up: number) => { b.flags!.push({ x, floor: Y(up) }); marks.flags.push({ x, up: up + lift }); if (easy) b.hearts!.push({ x: x + 70, floor: Y(up) }); };
-  const say = (x: number, up: number, text: string, more: Partial<Say> = {}) => b.says!.push({ x, text, story: 'Pokey', band: [Y(up) - 130, Y(up) + 30], ...more }); // STAND-IN speaker: Flicker is not one of speaker.ts's yet
+  const say = (x: number, up: number, text: string, more: Partial<Say> = {}) => b.says!.push({ x, text, story: 'Flicker', band: [Y(up) - 130, Y(up) + 30], ...more });
   type Claw = Omit<ClawRootRow, 'y'> & { up: number };
   const claw = ({ up, ...r }: Claw) => { (b.clawRoots ??= []).push({ ...r, y: Y(up) }); marks.claws.push({ x0: r.x0, x1: r.x1, up: up + lift }); };
   /** a creaking branch: cracked to the eye, it holds one breath */
@@ -200,7 +200,7 @@ export function build68(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
     root(1400, 1776 - ASIDE, 4190); arc(1320, 1400, 4210);
     root(1040, 1320, 4240, 'arch'); arc(960, 1040, 4230);
     root(560, 960, 4210, 'shelf');
-    say(940, 4210, LINES_68.sleep); say(800, 4210, LINES_68.she, { beforeX: 940 });
+    say(940, 4210, LINES_68.sleep); say(800, 4210, LINES_68.she, { beforeX: 940, story: 'Pokey' });
   }
 
   marks.way.push([560, 0], [830, 14], [1100, 28], [1350, 14], [1560, 0], [1560, 310], [1460, 320], [1190, 400], [1090, 350], [1030, 350], [1030, 740], [1130, 750], [1270, 750], [1270, 1130], [1170, 1140], [1030, 1140], [1030, 1510],
@@ -210,6 +210,8 @@ export function build68(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
     [1360, 4490], [1300, 4460], [1060, 4460], [1000, 4510], [930, 4430], [680, 4430]);
   lift = 0;
   const top = to >= 9 ? marks.flags.at(-2)! : marks.flags.at(-1)!, last = to >= 9 ? { x: 680, up: 4210 + HIGH } : to >= 8 ? { x: 46, up: CRUX.last[2] + HIGH } : to >= 7 ? { x: 1990, up: 3180 + HIGH } : to >= 6 ? { x: 160, up: 2610 + LIFT } : to >= 5 ? { x: 1960, up: 2350 } : { x: 300, up: 2030 };
+  // FLICKER on the strap of his bag the whole way (an empty row: no bunches, no lanterns); Dot is away
+  beats[0].fireflies = {};
   // THE GRAY under all of it: it climbs when he climbs, rests when he rests, and is never near his flag
   beats[0].floors!.push({ x0: 0, x1: TREE68.width, y: TREE68.bed });
   beats[0].tides = [{ id: 'gray', x0: 0, x1: TREE68.width, bed: TREE68.bed, from: TREE68.foot + GRAY.from, gray: true, follows: { gap: GRAY.gap, top: Y(top.up) + GRAY.flag }, fish: 0, moves: to >= 9 ? [
@@ -218,7 +220,7 @@ export function build68(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
   for (const q of beats) for (const k of ['floors', 'lianas', 'flags', 'petals', 'says', 'hearts'] as const) if (!q[k]?.length) delete q[k];
   return {
     layout: {
-      width: TREE68.width, height: TREE68.height, spawn: { x: 560, floor: Y(0) }, exit: { x: last.x, floor: Y(last.up) }, tempo: TEMPO, fall: 'heart', flagsMet: true, storeys: true,
+      width: TREE68.width, height: TREE68.height, spawn: { x: 560, floor: Y(0) }, exit: { x: last.x, floor: Y(last.up) }, tempo: TEMPO, fall: 'heart', flagsMet: true, storeys: true, dotAway: true,
       stroke: { x0: 0, x1: TREE68.width, top: Math.max(TREE68.foot + 160 - 4850, Y(last.up) - 700), foot: TREE68.foot + 160, roots, climbs, ...(to > 8 ? { sun: { x: 1900, y: Y(4400), r: 260 } } : {}) }, beats,
     }, marks,
   };

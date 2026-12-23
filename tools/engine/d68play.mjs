@@ -41,7 +41,7 @@ async function shoot(shape) {
     const e = window.__engine(), p = e.player, first = rec[0]; Object.assign(p, { x: first[1], y: first[2], vx: 0, vy: 0, grounded: true }); e.vineClock = first[6]; e.lives = 9;
     const last = { dir: 0, climb: 0, jump: false }, out = window.__d68 = { i: 1, snaps: [], hearts: [], end: rec.length };
     // (the page's own loop only draws while the recording steps the engine)
-    const stepIt = e.update.bind(e); e.update = () => {};
+    const stepIt = e.update.bind(e), draw = e.render.bind(e); e.update = () => {}; window.__draws = (on) => { let n = 0; e.render = on ? draw : () => { if (++n % 2) draw(); }; }; window.__draws(false);
     window.__frames = (n) => { for (let k = 0; k < n && out.i < rec.length; k++, out.i++) {
       const [b, x, y, vx, vy, st, vc] = rec[out.i], inp = e.input, dir = b & 1 && !(b & 2) ? -1 : b & 2 && !(b & 1) ? 1 : 0, climb = b & 8 ? 1 : b & 4 && !(b & 48) ? -1 : 0, held = !!(b & 48);
       if (dir !== last.dir) inp.triggerTouchMove(dir > 0 ? 'right' : dir < 0 ? 'left' : 'none');
@@ -53,12 +53,18 @@ async function shoot(shape) {
       if (Math.hypot(p.x - x, p.y - y) > 12) { out.snaps.push([out.i, Math.round(p.x - x), Math.round(p.y - y), st]); Object.assign(p, { x, y, vx, vy }); if (st === 1) p.grounded = true; }
     } if (out.i >= rec.length) delete e.update; return out.i; };
   }, play);
+  // every line on the screen: when it came and when it went
+  const LINES = ['of your foot', 'just flew off', "Dot's spot", "That's the sun", 'keep watch', "She's waiting"], up = {}, said = [];
+  const seen = async (i) => { const now = await page.evaluate((all) => all.filter((q) => document.body.innerText.includes(q)), LINES); for (const q of LINES) if (now.includes(q) !== !!up[q]) { if (up[q]) said.push(`${q}: ${(up[q] / 30).toFixed(1)} to ${(i / 30).toFixed(1)} s`); up[q] = now.includes(q) ? i || 1 : 0; } };
   for (const [name, at] of play.shots) {
-    for (let i = 0; i < at; ) { i = await page.evaluate((to) => { const o = window.__d68; return window.__frames(Math.min(10, to - o.i)); }, at); await page.clock.runFor(34); await sleep(2); if (i >= play.rec.length) break; }
+    for (let i = 0; i < at; ) { i = await page.evaluate((to) => { const o = window.__d68; return window.__frames(Math.min(10, to - o.i)); }, at); await page.clock.runFor(330); await seen(i); if (i >= play.rec.length) break; }
+    await page.evaluate(() => window.__draws(true));
     if (at > play.rec.length) await step((at - play.rec.length) * 1000 / 30);
     await page.clock.runFor(34); await sleep(40);
     await page.screenshot({ path: path.join(outDir, `${name}-${shape}.jpg`), type: 'jpeg', quality: 88 }); shots++;
+    if (at < play.rec.length) await page.evaluate(() => window.__draws(false));
   }
+  console.log(shape, 'lines:', said.join(' | '), '| still up:', Object.keys(up).filter((q) => up[q]).join(', '));
   console.log(shape, JSON.stringify(await page.evaluate(() => { const o = window.__d68; return { frames: o.i, putBackOnTheRecording: o.snaps.length, first: o.snaps.slice(0, 12), hearts: o.hearts }; })));
   await ctx.close();
 }
