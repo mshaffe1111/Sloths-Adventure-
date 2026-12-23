@@ -308,6 +308,12 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["say.4-9.turn", "4-9", "stage hint", "info", "Walk on. Her spire turns as you go!", "Walk on. Her spire turns as you go!", null, null, "the spire"],
   ["say.4-9.fern", "4-9", "stage hint", "info", "A fern! Stand still beside it, and it grows.", "A fern! Stand still beside it, and it grows.", null, null, "the curled fern"],
   ["say.4-9.door", "4-9", "stage hint", "info", "A door! Slide your thumb up to go through.", "A door! Slide your thumb up to go through.", null, null, "the door"],
+  // (6-8 "Stilt Climb", direct/level68.ts: the lead's words, 12-23, reference/handoffs/briefs-1223/direct-68.txt)
+  ["say.6-8.line", "6-8", "stage hint", "story", "It's coming out of your foot!", "It's coming out of your foot!", null, null, null],
+  ["say.6-8.heron", "6-8", "stage hint", "story", "That bit of paper just flew off.", "That bit of paper just flew off.", null, null, null],
+  ["say.6-8.sun", "6-8", "stage hint", "story", "That's not me. That's the sun.", "That's not me. That's the sun.", null, null, null],
+  ["say.6-8.sleep", "6-8", "stage hint", "story", "Sleep. I'll keep watch.", "Sleep. I'll keep watch.", null, null, null],
+  ["say.6-8.she", "6-8", "stage hint", "story", "She's waiting.", "She's waiting.", null, null, null],
   // (5-8 "Where She Stopped", direct/level58.ts: the lead's words, 12-22, reference/handoffs/briefs-1222/direct-58.txt)
   ["say.5-8.stare", "5-8", "stage hint", "story", "Anyway! Did I tell you about my cousin's nest?", "Anyway! Did I tell you about my cousin's nest?", null, null, null],
   ["say.5-8.stare2", "5-8", "stage hint", "story", "It's a very bad nest. Keep walking.", "It's a very bad nest. Keep walking.", null, null, null],

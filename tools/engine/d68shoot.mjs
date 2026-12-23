@@ -47,7 +47,7 @@ async function shoot(shape) {
     await step(1500);
     await page.evaluate(({ x, up, climb }) => {
       const e = window.__engine(), p = e.player;
-      Object.assign(p, { x, y: 4730 - up, vx: 0, vy: 0, grounded: !climb, climbing: !!climb, hanging: false, facing: 1, invincibleTimer: 0 }); e.lives = 9; e.hearts = 5;
+      Object.assign(p, { x, y: 4770 - up, vx: 0, vy: 0, grounded: !climb, climbing: !!climb, hanging: false, facing: 1, invincibleTimer: 0 }); e.lives = 9; e.hearts = 5;
     }, q);
     await step(300);
     for (const k of q.keys ?? []) await page.keyboard.down(k);

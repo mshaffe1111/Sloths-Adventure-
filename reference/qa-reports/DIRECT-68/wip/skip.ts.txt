@@ -1,13 +1,13 @@
 // THE SKIP TEST: from every floor at or over `from` px, running each way and standing, a jump, a second one at every moment, and the leaf held: which floors and claw roots does he reach that
 // are further along the road than the next hold? npx tsx skip.ts <setting> <crux json> <from> <to>
-import './src/game/headlessDom.ts';
-import { RealPlay } from './src/game/realPlay.ts';
-import { setDifficulty } from './src/game/difficulty.ts';
-import { DIRECT_LEVELS } from './src/game/direct/registry.ts';
-import { build68, CRUX } from './src/game/direct/level68.ts';
+import '../game/headlessDom.ts';
+import { RealPlay } from '../game/realPlay.ts';
+import { setDifficulty } from '../game/difficulty.ts';
+import { DIRECT_LEVELS } from '../game/direct/registry.ts';
+import { build68, CRUX } from '../game/direct/level68.ts';
 const [setting, crux, lo, hi] = process.argv.slice(2) as any; if (crux && crux !== '-') Object.assign(CRUX, JSON.parse(crux));
 DIRECT_LEVELS['6-8'] = { id: '6-8', layouts: [{ normal: build68('normal').layout, easy: build68('easy').layout }] }; setDifficulty(setting);
-let rp: any = new RealPlay('6-8', 1), e = rp.e; const plats = [...rp.stage.platforms], up = (y: number) => 4730 - Math.round(y); for (let i = 0; i < 10; i++) rp.frame({});
+let rp: any = new RealPlay('6-8', 1), e = rp.e; const plats = [...rp.stage.platforms], up = (y: number) => 4770 - Math.round(y); for (let i = 0; i < 10; i++) rp.frame({});
 let flights = 0; const reach = new Map<string, Map<string, number>>();
 for (const q of plats) { const h = up(q.y); if (h < +lo || h > +hi || q.width < 80 || q.type !== 'solid') continue;
   rp = new RealPlay('6-8', 1); e = rp.e; for (let i = 0; i < 10; i++) rp.frame({});

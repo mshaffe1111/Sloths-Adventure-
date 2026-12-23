@@ -1,9 +1,18 @@
 # DIRECT-68: 6-8 "Stilt Climb"
 
-STATE, 12:02 PM: from the foot to the last hold of the crux is laid and played, on a scratch join (never pushed) of base c820d7ff4, the brushstroke 05666eaaa and the claw 71059be16. The level's file:
-`wip/level68.ts.txt`; it compiles only where all three are. NEXT: the water that carries him, the ruins and the door; then harder and longer; then the brave way with the album, near roots, herons.
+STATE, 12:14 PM: on World 6's base 5a02e1901, the level's own file is in the game: `src/game/direct/level68.ts`, from the foot to the crux's last hold, with two ways on beat 5 and the curl's rule on beat 6.
+The ending (`build68(s, 9)`: the water that carries him, the ruins, the door) is written and does not lay: the tide's check is wrong for it (sent to ENG-W6TIDE). Tests that name the old 6-8 are red now and not yet
+moved. NEXT: the ending when the check is cured; the middle's spread of tries; the brave way with the album; near roots, herons.
 
-## Foot to crux, bots by touch, Normal, seeds 1 to 8 (a door stands at the crux's top for now)
+## The ink shows the way (12:13 PM lay), Normal, seeds 1 to 5
+- **Beat 5, cracked or whole:** straight on, two cracked branches over the gray, a breath each; or up onto a whole pale root with a curl, where he may hang as long as he likes.
+- **Beat 6, curl or no curl:** the first root ends blunt: let go, and catch the next, 30 px on and 140 lower. The second has a curl: creep round it.
+- **A truly dead root does not work here** (arithmetic from the claw's own reach): a second jump and the claws take him up to the next hold from anything less than about 340 px under it, more than a storey.
+- Lost tries, median: child 4, middle 2, grown-up 1. They fall on beats 5, 6 and the crux. **Nobody climbs all of it alone in this lay:** 14 of 15 are lifted on, once at the crux's first liana (the let-go
+  ENG-STEPFOOT is teaching them), and in 5 runs also on beat 6, where they come to stand between the second root's tree and its end, or on top of the tree. 1 of 15 never ended.
+- Skip test, 320 flights from beats 5 and 6: no storey is skipped (it had found one: fixed with 50 px more height and a tree on the whole root).
+
+## Before that: Foot to crux, bots by touch, Normal, seeds 1 to 8 (a door stands at the crux's top for now)
 | Bot | Climbs all of it alone | Median lost tries | Median seconds |
 |---|---|---|---|
 | child ("kid") | 8 of 8 | 1 | 106 |

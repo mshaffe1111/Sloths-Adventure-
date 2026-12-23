@@ -1,10 +1,10 @@
 // every release off a liana, flown in the real engine: npx tsx rel.ts <vineX> <dir> <setting> : at each hold and each moment of the swing, let go and keep the leaf open; where does he end?
-import './src/game/headlessDom.ts';
-import { RealPlay } from './src/game/realPlay.ts';
-import { setDifficulty } from './src/game/difficulty.ts';
-import { vineAngle, vineOmega, vinePeriod } from './src/game/physics.ts';
-import { DIRECT_LEVELS } from './src/game/direct/registry.ts';
-import { build68, CRUX } from './src/game/direct/level68.ts';
+import '../game/headlessDom.ts';
+import { RealPlay } from '../game/realPlay.ts';
+import { setDifficulty } from '../game/difficulty.ts';
+import { vineAngle, vineOmega, vinePeriod } from '../game/physics.ts';
+import { DIRECT_LEVELS } from '../game/direct/registry.ts';
+import { build68, CRUX } from '../game/direct/level68.ts';
 if (process.argv[5]) { Object.assign(CRUX, JSON.parse(process.argv[5])); DIRECT_LEVELS['6-8'] = { id: '6-8', layouts: [{ normal: build68('normal').layout, easy: build68('easy').layout }] }; }
 const [vx, dir, setting] = [Number(process.argv[2]), Number(process.argv[3]) as -1 | 1, (process.argv[4] ?? 'normal') as any]; setDifficulty(setting);
 const rp: any = new RealPlay('6-8', 1), e = rp.e, v = rp.stage.vines.find((q: any) => q.isSwingingVine && q.x === vx), T = vinePeriod(v), L = v.bottomY - v.topY;
@@ -15,6 +15,6 @@ for (const len of [L, L - 60, L - 120, L - 180, L - 240].filter((q) => q >= 80))
     // (let go: the engine's own launch, from this place in the swing)
     rp.swing(v, { angle: th, omega: vineOmega(v, t), len, t }); rp.frame({}); const pad = dir < 0 ? { left: true } : { right: true };
     rp.frame({ ...pad, jump: true, press: true }); let end = '.';
-    for (let k = 0; k < 110; k++) { rp.frame({ ...pad, jump: leaf || k < 5 }); if (e.claw || p.hanging) { end = 'C'; break; } if (p.isVineSwinging && k > 6) { end = 'v'; break; } if (p.grounded && !p.climbing) { const up = 4730 - p.y; end = up > 3600 ? 'K' : up > 3480 ? 'T' : 'o'; break; } if (p.hp < 5) { end = 'x'; break; } }
+    for (let k = 0; k < 110; k++) { rp.frame({ ...pad, jump: leaf || k < 5 }); if (e.claw || p.hanging) { end = 'C'; break; } if (p.isVineSwinging && k > 6) { end = 'v'; break; } if (p.grounded && !p.climbing) { const up = 4770 - p.y; end = up > 3740 ? 'K' : up > 3620 ? 'T' : 'o'; break; } if (p.hp < 5) { end = 'x'; break; } }
     row += end; }
   console.log(`hold ${Math.round(len)} of ${Math.round(L)} ${leaf ? 'leaf ' : 'plain'} ${row}`); }
