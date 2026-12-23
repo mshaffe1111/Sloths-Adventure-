@@ -229,12 +229,14 @@ function veilPic(of: 'gold' | 'dusk', l: boolean, r: boolean): HTMLCanvasElement
   return cv;
 }
 function drawVeils(ctx: CanvasRenderingContext2D, web: W5Pads, rows: readonly Veil[], view: { x0: number; x1: number; y1: number }, gold: number) {
-  const V = BANK_VEIL;
+  // (the picture ends and its last row's shade goes on from one whole device pixel: half a pixel of both, one veil over the other, stood as a
+  //  dark level line in the air: DIRECT-55, seen from under 5-5's leaves)
+  const V = BANK_VEIL, m = ctx.getTransform?.(), on = (y: number) => (m && m.d > 0 ? (Math.round(y * m.d + m.f) - m.f) / m.d : y);
   for (const v of rows) {
     const near = v.always ? 1 : web.focus[v.i] ?? 0;
     if (near < 0.02 || v.x1 <= view.x0 || v.x0 >= view.x1 || v.y >= view.y1) continue;
     // (whole repeats, each a little wider or narrower, so its two ends are its own)
-    const n = Math.max(1, Math.round((v.x1 - v.x0) / V.w)), w = (v.x1 - v.x0) / n, h = Math.min(V.h, view.y1 - v.y);
+    const n = Math.max(1, Math.round((v.x1 - v.x0) / V.w)), w = (v.x1 - v.x0) / n, foot = on(v.y + V.h), h = Math.min(V.h, view.y1 - v.y);
     for (const of of ['gold', 'dusk'] as const) {
       const k = near * (of === 'gold' ? gold : 1 - gold);
       if (k <= 0.01) continue;
@@ -244,8 +246,11 @@ function drawVeils(ctx: CanvasRenderingContext2D, web: W5Pads, rows: readonly Ve
       for (let q = 0; q < n; q++) {
         const x = v.x0 + q * w, pic = x + w <= view.x0 || x >= view.x1 ? null : veilPic(of, q === 0, q === n - 1);
         if (!pic) continue;
-        ctx.drawImage(pic, 0, 0, pic.width, (h / V.h) * pic.height, x, v.y, w, h);
-        if (view.y1 > v.y + V.h) ctx.drawImage(pic, 0, pic.height - 1, pic.width, 1, x, v.y + V.h - 0.5, w, view.y1 - v.y - V.h + 0.5);
+        if (view.y1 <= foot) ctx.drawImage(pic, 0, 0, pic.width, (h / V.h) * pic.height, x, v.y, w, h);
+        else {
+          ctx.drawImage(pic, x, v.y, w, foot - v.y);
+          ctx.drawImage(pic, 0, pic.height - 1, pic.width, 1, x, foot, w, view.y1 - foot);
+        }
       }
       ctx.restore();
     }
