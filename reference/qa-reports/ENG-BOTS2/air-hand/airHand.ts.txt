@@ -48,7 +48,7 @@ function read(kind: string, from: string, tos: string, who: Who, up = 0, seed = 
   const H = HANDS[who], out: AirRead = { on: 0, low: 0, fell: 0, how: {}, secs: 0 }; let s = seed;
   const rnd = () => (s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 4294967296, late = () => rnd() * H.late;
   let r = open(), paid = false;
-  const hook = () => { const e = r.e as unknown as E, was = e.pricedFall; if (was) e.pricedFall = (...a) => { const y = was.apply(e, a); paid ||= y; return y; }; };
+  const hook = () => { const e = r.e as unknown as E, was = e.pricedFall; if (was) e.pricedFall = (...a) => { const X = r.p.x, Y0 = r.p.y, o0 = (r.e as any).openW, lit0 = o0 ? [-60, 0, 60].map((d) => +o0.litAt(X + d, 0)).join('') : ''; const y = was.apply(e, a); if (y && process.env.DBG) { const o = (r.e as any).openW; console.log('  PAID', 'fell at', Math.round(X), Math.round(Y0), lit0, ...a.map((q) => typeof q === 'number' ? Math.round(q) : ''), 'x', Math.round(r.p.x), 'y', Math.round(r.p.y), 'lit', [-300, -200, -100, 0, 100, 200, 300].map((d) => +o.litAt(r.p.x + d, 0)).join('')); } paid ||= y; return y; }; };
   hook();
   for (let c = 0; c < n; c++) {
     if (c && c % 25 === 0) { r = open(); hook(); }
@@ -120,9 +120,9 @@ function read(kind: string, from: string, tos: string, who: Who, up = 0, seed = 
     if (process.env.DBG) console.log(c, h, Math.round(r.p.x), Math.round(r.p.y), t.toFixed(1), r.died, paid, how);
     // (`on`: any of the wood he meant, or a trunk that stands on it. The gray keeps DEEP under his best height on a level that has it: lower wood than that is under it)
     const has = (g: Goal) => h === `${g.kind[0]}${g.id}` || (g.kind === 'claw' && Math.abs(r.p.y - g.y) < 3 && r.p.x > g.x0 - 30 && r.p.x < g.x1 + 30) || (g.kind === 'floor' && h![0] === 't' && r.p.x > g.x0 - 10 && r.p.x < g.x1 + 10 && r.p.y < g.y + 20);
-    end = lost() || h === undefined ? 'fell' : goals.some(has) ? 'on' : r.p.y > y0 + DEEP ? 'fell' : 'low';
+    end = lost() ? 'fell' : h === undefined ? (r.p.swim ? 'low' : 'fell') : goals.some(has) ? 'on' : 'low';
     out[end as 'on']++; out.secs += t / n;
-    if (end !== 'on') { const k = `${end}${how ? `, ${how}` : ''}${end === 'low' ? ` on ${h}` : ''}`; out.how[k] = (out.how[k] ?? 0) + 1; }
+    if (end !== 'on') { const k = `${end}${how ? `, ${how}` : ''}${end === 'low' ? ` on ${h ?? 'the water, swimming'}` : ''}`; out.how[k] = (out.how[k] ?? 0) + 1; }
   }
   return out;
 }

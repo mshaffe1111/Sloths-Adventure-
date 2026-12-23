@@ -1,0 +1,83 @@
+6-9 at d0cdcbbdde2ecc84d4cafaca90b06361ca79dc9e (SCOUT-W6, with their line in lightSkill.ts on my side only), Normal, layout 1, written 2:57 PM ET.
+ONE WHO KNOWS IT, tries a run, sure / ordinary / child: 0 to 0.1 / 0.1 / 1.3. = leaps 0 / 0.03 / 0.84 + vine to vine 0 / 0 / 0.2 + the four backs about 0.05 / 0.05 / 0.2 (rough) + the V and the spears, seen, 0 / 0 / 0.1.
+ONE WHO DOES NOT LOOK: 0.3 / 0.3 / 1.1 more. He flies past the low root at x 10,902 with the leaf open, and the spear at x 11,052 starts under him as he leaves: 0.3 for everybody; and the spear past the third back, x 18,914 to 18,951, 0 / 0.03 / 0.7.
+HOW THE BACKS WERE READ: the hand's own number for the FIRST hop (18 to 24 in 100, the same for a sure hand) is my tool: each go starts on a back that has just gone down. With a fresh level each go: 3 to 7 (sure), 5 (ordinary), 7 to 12 (child); what a sure hand loses there is the start as well.
+THE HEAVY LEAVES (x 8,032 and 17,200): he cannot let go too soon, the vine keeps him; and in the water he may lie idle 1.5 s, not 2 s. Table 4. The late bots lost nothing in either swim, 120 plays.
+NOT COUNTED: from vine 4 and vine 15 a child flies too far, 11 to 16 in 100: my hand never steers back. NOT READ: the climb of the first bank pieces, a first look at what the light shows.
+
+1. LEAPS on the bots' way
+6-9 crossing by crossing: misses in 100 (fell / came down lower; "got nowhere" left out); sure | ordinary | child; then where a child misses
+x 720-1520 y 950 (2)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 2820-3440 y 1076 (3)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 4858-5814 y 1060 (6)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 9416-10018 y 1080 (4)   23 (23/0) |  24 (24/0) |  22 (22/0)   x9416>9633:65
+x 10168-12562 y 1034 (7)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 16218-16928 y 928 (2)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 18586-19432 y 1072 (4)   18 (18/0) |  18 (18/0) |  22 (22/0)   x18586>18796:62 x19036>19317:5
+x 20288-20520 y 928 (2)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 21686-22128 y 1084 (2)    0 (0/0) |   2 (2/0) |  30 (30/0)   x21686>21926:90
+x 22278-22842 y 1034 (4)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+
+2. LEAPS over every hold a person would use
+x 10150-11950 y 1034 (7)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 16200-16683 y 928 (2)    0 (0/0) |   1 (1/0) |  29 (29/0)   x16353>16683:88
+x 21626-22150 y 1084 (2)    0 (0/0) |   2 (2/0) |  30 (30/0)   x21626>21926:90
+x 4553-5299 y 1076 (3)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+
+3. VINES (air-hand/, 150 goes; low = he came down on other wood)
+swing v4:f24+f25 sure      misses   5 in 100 (fell 5, low 3); 14.2 s {"fell, thumb let go":5,"low, thumb let go on f26":3}
+swing v4:f24+f25 ordinary  misses  14 in 100 (fell 15, low 6); 14.1 s {"low, thumb let go on f26":6,"fell, thumb let go":14,"fell, let go blind":1}
+swing v4:f24+f25 child     misses  17 in 100 (fell 17, low 9); 13.8 s {"fell, thumb let go":15,"fell, let go blind":2,"low, thumb let go on f26":9}
+swing v5:v6     sure      misses   0 in 100 (fell 0, low 0); 13.7 s {}
+swing v5:v6     ordinary  misses   0 in 100 (fell 0, low 0); 13.6 s {}
+swing v5:v6     child     misses   9 in 100 (fell 0, low 13); 13.5 s {"low, thumb let go on f36":12,"low, let go blind on f36":1}
+swing v2:v3     sure      misses   0 in 100 (fell 0, low 0); 13.4 s {}
+swing v2:v3     ordinary  misses   0 in 100 (fell 0, low 0); 13.3 s {}
+swing v2:v3     child     misses   9 in 100 (fell 13, low 0); 13.2 s {"fell, thumb let go":12,"fell, let go blind":1}
+swing v3:v4     sure      misses   0 in 100 (fell 0, low 0); 13.4 s {}
+swing v3:v4     ordinary  misses   0 in 100 (fell 0, low 0); 13.2 s {}
+swing v3:v4     child     misses   9 in 100 (fell 0, low 13); 13.1 s {"low, thumb let go on f24":12,"low, let go blind on f24":1}
+swing v10:f75+c75 sure      misses   0 in 100 (fell 0, low 0); 13.6 s {}
+swing v10:f75+c75 ordinary  misses   0 in 100 (fell 0, low 0); 13.4 s {}
+swing v10:f75+c75 child     misses   0 in 100 (fell 0, low 0); 13.1 s {}
+swing v13:f94+c94 sure      misses   0 in 100 (fell 0, low 0); 13.5 s {}
+swing v13:f94+c94 ordinary  misses   0 in 100 (fell 0, low 0); 13.4 s {}
+swing v13:f94+c94 child     misses   0 in 100 (fell 0, low 0); 13.1 s {}
+swing v14:v15   sure      misses   0 in 100 (fell 0, low 0); 13.7 s {}
+swing v14:v15   ordinary  misses   0 in 100 (fell 0, low 0); 13.5 s {}
+swing v14:v15   child     misses   9 in 100 (fell 13, low 0); 13.4 s {"fell, thumb let go":12,"fell, let go blind":1}
+glide f18:v2    sure      misses   0 in 100 (fell 0, low 0); 0.5 s {}
+glide f18:v2    ordinary  misses   0 in 100 (fell 0, low 0); 0.5 s {}
+glide f18:v2    child     misses   0 in 100 (fell 0, low 0); 0.5 s {}
+glide f29:v5    sure      misses   0 in 100 (fell 0, low 0); 0.9 s {}
+glide f29:v5    ordinary  misses   0 in 100 (fell 0, low 0); 1.0 s {}
+glide f29:v5    child     misses   0 in 100 (fell 0, low 0); 1.0 s {}
+swing v15:f97   sure      misses   5 in 100 (fell 8, low 0); 14.1 s {"fell, thumb let go":8}
+swing v15:f97   ordinary  misses  11 in 100 (fell 16, low 0); 14.0 s {"fell, thumb let go":16}
+swing v15:f97   child     misses  16 in 100 (fell 24, low 0); 13.8 s {"fell, thumb let go":22,"fell, let go blind":2}
+
+4. OFF A HEAVY LEAF: he hangs so long, then lies idle so long in the water
+v7 hangs 0.2 s | idle 0: time at 8032 | idle 0.3: time at 8032 | idle 0.6: time at 8032 | idle 1: time at 8032 | idle 1.5: time at 8032 | idle 2: time at 8032
+v7 hangs 0.5 s | idle 0: over 3.1 | idle 0.3: over 3.0 | idle 0.6: over 3.1 | idle 1: over 3.4 | idle 1.5: over 4.0 | idle 2: lost at 8534 after 3.5
+v7 hangs 1 s | idle 0: over 2.5 | idle 0.3: over 2.6 | idle 0.6: over 2.8 | idle 1: over 3.0 | idle 1.5: over 3.5 | idle 2: lost at 8542 after 3.1
+v7 hangs 2 s | idle 0: over 2.5 | idle 0.3: over 2.6 | idle 0.6: over 2.8 | idle 1: over 3.0 | idle 1.5: over 3.5 | idle 2: lost at 8542 after 3.1
+v11 hangs 0.2 s | idle 0: time at 17200 | idle 0.3: time at 17200 | idle 0.6: time at 17200 | idle 1: time at 17200 | idle 1.5: time at 17200 | idle 2: time at 17200
+v11 hangs 0.5 s | idle 0: over 2.8 | idle 0.3: over 3.1 | idle 0.6: over 3.1 | idle 1: over 3.5 | idle 1.5: over 3.8 | idle 2: lost at 17720 after 3.6
+v11 hangs 1 s | idle 0: over 2.4 | idle 0.3: over 2.6 | idle 0.6: over 2.7 | idle 1: over 3.0 | idle 1.5: over 3.4 | idle 2: lost at 17728 after 3.2
+v11 hangs 2 s | idle 0: over 2.4 | idle 0.3: over 2.6 | idle 0.6: over 2.7 | idle 1: over 3.0 | idle 1.5: over 3.4 | idle 2: lost at 17728 after 3.2
+
+69-own {'expert': 12, 'adult': 12, 'kid': 12, 'child': 12} tries {'expert': 0.25, 'adult': 0.25, 'kid': 0.5, 'child': 0.42} caught {'expert': 0.0, 'adult': 0.0, 'kid': 0.0, 'child': 0.0} warnings {'expert': 0.0, 'adult': 0.0, 'kid': 0.0, 'child': 0.0} put past {'expert': 0, 'adult': 0, 'kid': 0, 'child': 0}
+   (5000, 'soft fall, set back') [0.0, 0.08, 0.17, 0.17]
+   (11000, 'soft fall, set back') [0.25, 0.17, 0.33, 0.25]
+69-eye {'expert': 40, 'adult': 40, 'child': 40} tries {'expert': 0.33, 'adult': 0.38, 'child': 0.23} caught {'expert': 0.0, 'adult': 0.0, 'child': 0.0} warnings {'expert': 4.5, 'adult': 4.0, 'child': 5.3} put past {'expert': 0, 'adult': 0, 'child': 0}
+   (5000, 'soft fall, set back') [0.0, 0.05, 0.05]
+   (11000, 'soft fall, set back') [0.3, 0.33, 0.15]
+   (16500, 'soft fall, set back') [0.0, 0.0, 0.03]
+   (22000, 'soft fall, set back') [0.03, 0.0, 0.0]
+69-blind {'expert': 40, 'adult': 40, 'child': 40} tries {'expert': 0.45, 'adult': 0.4, 'child': 1.32} caught {'expert': 0.0, 'adult': 0.0, 'child': 0.0} warnings {'expert': 2.4, 'adult': 2.0, 'child': 4.5} put past {'expert': 0, 'adult': 0, 'child': 0}
+   (5000, 'soft fall, set back') [0.0, 0.05, 0.05]
+   (11000, 'soft fall, set back') [0.42, 0.33, 0.38]
+   (16500, 'soft fall, set back') [0.0, 0.0, 0.07]
+   (19000, 'fall (water)') [0.0, 0.0, 0.05]
+   (19000, 'soft fall, set back') [0.0, 0.03, 0.75]
+   (22000, 'soft fall, set back') [0.03, 0.0, 0.03]

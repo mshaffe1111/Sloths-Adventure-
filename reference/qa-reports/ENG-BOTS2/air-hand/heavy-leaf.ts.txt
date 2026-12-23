@@ -1,0 +1,26 @@
+import '../../src/game/headlessDom.ts';
+import { RealPlay } from '../../src/game/realPlay.ts'; import { setDifficulty } from '../../src/game/difficulty.ts';
+setDifficulty('normal');
+// off a heavy leaf's vine after `hang` s, idle `idle` s in the water (or on the way), then swims to floor `to`
+function go(v: number, to: number, hang: number, idle: number, jump: boolean, log = false): string {
+  const r: any = new RealPlay('6-9', 1), q = r.vines.find((z: any) => z.id === v), f = r.platforms.find((z: any) => z.id === to), p = r.p;
+  let paid = false; const w = r.e.pricedFall; if (w) r.e.pricedFall = (...a: any[]) => { const y = w.apply(r.e, a); paid ||= y; return y; };
+  r.safe = true; r.swing(q, { angle: 0, omega: 0, len: q.bottomY - q.topY - 20, t: 0 });
+  let t = 0, minLit = 9; const dt = 1 / 30;
+  for (; t < hang; t += dt) r.frame({});
+  let t2 = 0, wet = -1, last = p.x;
+  for (; t2 < 14; t2 += dt) {
+    if (p.swim && wet < 0) wet = t2;
+    const still = wet >= 0 && t2 < wet + idle;
+    const wall = p.x > f.x - 90 && p.x < f.x + 20;
+    const pad: any = t2 < dt ? { press: true, jump: true, right: jump } : { right: !still && (wet >= 0 || jump), jump: wall && Math.floor(t2 * 30) % 14 < 8, press: wall && Math.floor(t2 * 30) % 14 === 0 };
+    r.frame(pad);
+    if (log && Math.floor(t2 * 30) % 6 === 0) console.log(t2.toFixed(2), Math.round(p.x), Math.round(p.y), p.swim ? 'swim' : p.grounded ? 'on ' + r.standingOn : 'air', [-60, 0, 60].map((d) => +r.e.openW.litAt(p.x + d, 0)).join(''));
+    if (paid || r.died || p.x < last - 300) return `lost at ${Math.round(last)} after ${t2.toFixed(1)}`; last = p.x;
+    if (!p.swim && p.x > f.x - 5 && p.y < f.y + 8 && t2 > 0.5) return `over ${t2.toFixed(1)}`;
+  }
+  return 'time at ' + Math.round(p.x);
+}
+if (process.argv[2] === 't') { console.log(go(+process.argv[3], +process.argv[4], +process.argv[5], +process.argv[6], true, true)); process.exit(0); }
+for (const [v, to] of [[7, 40], [11, 82]]) { for (const hang of [0.2, 0.5, 1, 2]) console.log('v' + v, 'hangs', hang, 's |', [0, 0.3, 0.6, 1, 1.5, 2].map((i) => `idle ${i}: ${go(v, to, hang, i, true)}`).join(' | ')); }
+process.exit(0);
