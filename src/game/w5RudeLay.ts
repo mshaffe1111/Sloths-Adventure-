@@ -9,13 +9,13 @@
 import type { Collectible, Platform } from './types.ts';
 import type { Trolley } from './w5Kit.ts';
 import { FIND_BY_ID } from './finds.ts';
-import { boughSpan, CAMP, CLOTH, CUP, drawerSpan, HALF, POUR, RAIL_POUR, rudeMoment, THIRST, TUG, type Cloth, type ClothTint, type Cupper, type NoteChair, type Pourer, type RudeRows, type Sleeper, type TagPot, type Thirsty, type Tug } from './w5Rude.ts';
+import { boughSpan, CAMP, CLOTH, CUP, drawerSpan, HALF, POUR, RAIL_POUR, rudeMoment, THIRST, TUG, type Cloth, type Cupper, type NoteChair, type Pourer, type RudeRows, type Sleeper, type TagPot, type Thirsty, type Tug } from './w5Rude.ts';
 
 /** the rows a beat may hold (lay.ts Beat). x and floor in world px; `floor` is the y of the floor's top */
 export interface RudeBeat {
   /** A LONG TABLECLOTH: a table CLOTH.up high from x0 to x1; he ducks and creeps under it. `low`: the level hangs something close over it on
    *  purpose, so under is the only way */
-  cloths?: Array<{ x0: number; x1: number; floor: number; id?: string; low?: true; /** a rose or a pale honey cloth (unset: white) */ tint?: ClothTint }>;
+  cloths?: Array<{ x0: number; x1: number; floor: number; id?: string; low?: true }>;
   /** THE BUTLERS: one who POURS (his spout keeps between x0 and x1; `perch` is the y of his bough, which the piece draws: lay no floor there; `stands`: his side of the spout, by default ahead of Pokey, the other where his range ends at a ledge), and one who offers a CUP in the
    *  path (`bow`: the last one, who bows). */
   butlers2?: Array<{ kind: 'pour'; x0: number; x1: number; floor: number; perch: number; stands?: 'left' | 'right'; start?: number; /** HOT TEA: caught, a heart on Normal */ hot?: true; id?: string } | { /** A BUTLER OVER A TROLLEY'S RAIL: he pours on his own beat at `x`; ducked on the tray he is missed */ kind: 'railpour'; x: number; floor: number; perch: number; start?: number; hot?: true; id?: string } | { kind: 'cup'; x: number; floor: number; dir?: 'left' | 'right'; bow?: true; id?: string }>;
@@ -51,7 +51,7 @@ export function layRude(beats: ReadonlyArray<RudeBeat & { name: string }>, ctx: 
   const tugged = new Set(beats.flatMap((b) => (b.tugs ?? []).flatMap((g) => (g.kind === 'cloth' && !g.refuse ? [g.cloth] : []))));
   for (const b of beats) {
     for (const r of b.cloths ?? []) {
-      const c: Cloth = { x0: r.x0, x1: r.x1, y: r.floor, ...(r.id ? { id: r.id } : {}), ...(r.tint ? { tint: r.tint } : {}) };
+      const c: Cloth = { x0: r.x0, x1: r.x1, y: r.floor, ...(r.id ? { id: r.id } : {}) };
       const step = !!r.id && tugged.has(r.id);
       c.soft = kit(r.x0, r.floor - CLOTH.up, r.x1 - r.x0, CLOTH.up, { soft: true, broken: true });
       c.bare = kit(r.x0, r.floor - CLOTH.up, r.x1 - r.x0, CLOTH.up, step ? {} : { broken: true });
