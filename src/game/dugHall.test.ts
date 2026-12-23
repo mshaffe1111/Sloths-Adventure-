@@ -112,7 +112,7 @@ test('a hall that cannot be is refused in words; the check on his dig says where
   // (down a shaft and along under the hall, the shaft's own floor gone from under it: only the roof leads back)
   const h = hall(['....', '#.##', '#..#', '#..#', '#..#', '####']);
   assert.equal(dugRoad(h, { c: 2, r: 4 }), '');
-  assert.match(dugRoad(hall(['.....', '#.###', '#...#', '##..#', '#...#', '#.###', '#####']), undefined, { wall: true, roof: false, inner: true, outer: true }), /no way back to the hall/);
+  assert.match(dugRoad(hall(['.....', '#.###', '#...#', '##..#', '#...#', '#.###', '#####']), undefined, { wall: true, roof: false, inner: true, outer: true }), /no way back to the sill/);
 });
 
 // ───────────── the hall that falls where he dug (pieces/dugHallPiece.ts)
