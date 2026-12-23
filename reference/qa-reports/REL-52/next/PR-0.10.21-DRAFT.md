@@ -38,8 +38,17 @@ Five new hand-made stages. They take the place of the old 5-5 to 5-9, which are 
   Most of what is left is the ground's own squares.
 - **5-4's memory** is over our own rule of about 300 MB of decoded pictures a stage, as on 0.10.20 (404 MB there by its count, 395 by the same count since; 334 MB of it can be unpacked at once, REL-51). [FILL: REL-51 reads it on the head that
   ships]
-- **5-6, 5-7 and 5-8 are easier than the lead asked**, by the test players and the shared hand (Normal, tries a kid loses: 5-6 1.4, 5-7 0.1, 5-8 none). The shared hand's habits are guesses: how hard the five are, only
-  people can say.
+- **How hard the five are, on Normal. 5-6 is the easy one.** Tries lost in one whole level. The test players hardly ever miss a leap, so a second reading uses a hand that is a little late, as people are.
+  Its habits are guesses, and only people can say how hard a level is. (REPORTED by the lead, from the levels' own lanes)
+
+  | | the late hand: sure / ordinary / child | test players |
+  |---|---|---|
+  | 5-5 | 0 / 0.7 / 6.0 | 12 plays a player: two lives lost in 108 |
+  | 5-6 | 0 / 0.2 / 1.3, its leaps alone | grown-up 1.0, child 1.9 |
+  | 5-7 | 0 / 1.5 / 3.8, on `4388f3e9b`; only 0.14 of it costs a heart | grown-up 0, child 0.2 |
+  | 5-8 | 0.8 / 1.4 / 9.1 | none lost |
+  | 5-9 | [FILL: whole level; its last room, misses in 100: 0 / 7 / 55] | none lost a life |
+
 - **5-9, helped past once in a while:** 2 of 360 test plays needed a lift (one on Normal in room 4, one on Easy at x 1,629). The other 358 finished alone. (REPORTED, DIRECT-59, `93a2cdec8`)
 - **5-5 upright on Normal: two mist banks lie nearly level** at x 6,660 and x 8,582, just at our own check's bar. (REPORTED, ENG-LIGHT)
 - **5-9: no test notices a room that makes him stand and wait.** The time test asks only that the model never says longer than a real play. A second row comes after this release. (CHECKED, REL-52)
@@ -78,7 +87,7 @@ These are not of the head that ships. 5-6 is DIRECT-56's (`ae8cb86ff`), the othe
 | the same: 5-8 | `8b650b26` | DIRECT-58 | 360 of 360 alone (REPORTED) |
 | the same: 5-9 | `93a2cdec8` | DIRECT-59 | 358 of 360 alone, none under two minutes (REPORTED) |
 | test players, 12 seeds: 5-5 | its last | DIRECT-55 | 108 of 108, two lives lost, quickest 2:11 (REPORTED) |
-| start to door on the page, both ways up, a kid on Normal | 5-5 and 5-6 `8d5a191f1`; 5-7 `6c4083996`; 5-8 `75b5c4ec7`; 5-9 `209f1759e` | the lead | door reached each time, no drift: 5-5 182 s, 5-6 196 s, 5-7 180 s, 5-9 197 s, 5-8 [FILL its time] |
+| start to door on the page, both ways up, a kid on Normal | 5-5 and 5-6 `8d5a191f1`; 5-7 `6c4083996`; 5-8 `75b5c4ec7`; 5-9 `209f1759e` | the lead | door reached each time, no drift: 5-5 182 s, 5-6 196 s, 5-7 180 s, 5-9 197 s, 5-8 270 s and no heart lost |
 | the time model on 5-9's rooms | `93a2cdec8` | REL-52 | 1.6 s a room; twelve plays, quickest 140.9 s, the model 139.6 (CHECKED) |
 | the store build, the test page (how many files), clipcheck, drawcheck | [FILL] | | [FILL] |
 
