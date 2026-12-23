@@ -56,10 +56,11 @@ async function shoot(shape) {
   // every line on the screen: when it came and when it went
   const LINES = ['of your foot', 'just flew off', "Dot's spot", "That's the sun", 'keep watch', "She's waiting"], up = {}, said = [];
   const seen = async (i) => { const now = await page.evaluate((all) => all.filter((q) => document.body.innerText.includes(q)), LINES); for (const q of LINES) if (now.includes(q) !== !!up[q]) { if (up[q]) said.push(`${q}: ${(up[q] / 30).toFixed(1)} to ${(i / 30).toFixed(1)} s`); up[q] = now.includes(q) ? i || 1 : 0; } };
+  let after = play.rec.length;
   for (const [name, at] of play.shots) {
     for (let i = 0; i < at; ) { i = await page.evaluate((to) => { const o = window.__d68; return window.__frames(Math.min(10, to - o.i)); }, at); await page.clock.runFor(330); await seen(i); if (i >= play.rec.length) break; }
     await page.evaluate(() => window.__draws(true));
-    if (at > play.rec.length) await step((at - play.rec.length) * 1000 / 30);
+    if (at > play.rec.length) { await step((at - after) * 1000 / 30); after = at; }
     await page.clock.runFor(34); await sleep(40);
     await page.screenshot({ path: path.join(outDir, `${name}-${shape}.jpg`), type: 'jpeg', quality: 88 }); shots++;
     if (at < play.rec.length) await page.evaluate(() => window.__draws(false));
