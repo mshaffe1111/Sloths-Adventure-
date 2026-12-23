@@ -79,14 +79,14 @@ function beasts(ctx: CanvasRenderingContext2D, g: DigGame, C: Material) {
     dot(ctx, -0.2, 0.32 + step, 0.1, C.beast); dot(ctx, 0.2, 0.32 - step, 0.1, C.beast);
     if (asleep || yawn > 0.35) {
       // (its eyes shut)
-      ctx.strokeStyle = C.light; ctx.lineWidth = 0.05;
+      ctx.strokeStyle = C.mark; ctx.lineWidth = 0.055;
       for (const d of [-0.14, 0.14]) { ctx.beginPath(); ctx.arc(d, -0.08, 0.08, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke(); }
-      if (yawn) { const o = Math.sin(((1 - yawn) / 0.65) * Math.PI); ctx.fillStyle = C.light; ctx.beginPath(); ctx.ellipse(0, 0.15, 0.13, 0.03 + 0.13 * o, 0, 0, TAU); ctx.fill(); ctx.fillStyle = C.ink; ctx.beginPath(); ctx.ellipse(0, 0.15, 0.09, 0.01 + 0.1 * o, 0, 0, TAU); ctx.fill(); }
+      if (yawn) { const o = Math.sin(((1 - yawn) / 0.65) * Math.PI); ctx.fillStyle = C.mark; ctx.beginPath(); ctx.ellipse(0, 0.15, 0.13, 0.03 + 0.13 * o, 0, 0, TAU); ctx.fill(); ctx.fillStyle = C.ink; ctx.beginPath(); ctx.ellipse(0, 0.15, 0.09, 0.01 + 0.1 * o, 0, 0, TAU); ctx.fill(); }
       ctx.restore();
       continue;
     }
     for (const d of [-0.13, 0.15]) { dot(ctx, d, -0.05, 0.09, C.light); dot(ctx, d + 0.03 * sx, -0.05, 0.04, C.ink); }
-    ctx.fillStyle = C.light;
+    ctx.fillStyle = C.mark;
     for (const d of [-0.16, -0.02, 0.12]) { ctx.beginPath(); ctx.moveTo(d, 0.13); ctx.lineTo(d + 0.12, 0.13); ctx.lineTo(d + 0.06, 0.24); ctx.fill(); }
     ctx.restore();
   }

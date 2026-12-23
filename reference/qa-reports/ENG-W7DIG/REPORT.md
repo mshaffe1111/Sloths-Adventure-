@@ -10,8 +10,8 @@ Walk to the big carving, stand still, and he is in. Thumb anywhere. The "••�
    on the beasts' ending). They say whether it can be done, not whether anybody wants to.
 2. **The second picture is still my own, and rougher.** Both beasts go under a stone in 228 of 450 plays there and he is caught 2 to 3 times a play.
    SCOUT-W7 has a better one ready (two sleepers in one room), which should replace it.
-3. **A finger that plays by a plain script** on the real page got one beast under a stone and the other left out of kindness, in four plays of four.
-   After the first stone it runs into the second beast. A child may too.
+3. **A finger that plays by a plain script** on the real page did worse than the practice hands: over its last four plays 4 of 8 beasts went under a
+   stone and he was caught 2 to 6 times a play. After the first stone it runs into the second beast. A child may too.
 4. **The hearts and the picture have not been seen together** sideways, where they should sit beside it. This page has none.
 5. **Not in:** a sleeper nobody can pass, a tap as a tickle, level bots that can play a picture, anything for World 8's list.
 
