@@ -9,10 +9,11 @@
  *   D. on the played stage, every standing petal is counted exactly when it is inside its piece's walked span on a piece off no miss;
  *   E. a stage whose brief says petals LOW gets no arc, and a fill only over a stretch past Matt's 2 screens (the lead's ruling INT-10d).
  * F (planted): a stage with petals off the walked path: the door's count leaves them out; with the exclusion switched off the share asks
- * for more than every run passes (sealed). G: placement is main's again (6-2 holds main's 73).
+ * for more than every run passes (sealed). G: placement is main's again (6-2 holds main's 73, 6-4 its 65, 8-6 its 149).
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { rolledOf, rolledSample } from '../rolledSample.ts';
 import '../headlessDom.ts';
 import { walkedSpan, jumpTouchdown, TAKEOFF_FAR, WALKED_MIN } from './walkedSpan.ts';
 import { generateStage, setLayoutVariant, type GeneratedStage } from '../stageGenerator.ts';
@@ -95,7 +96,7 @@ const played = (id: string, d: 'normal' | 'easy', v: number) => {
 const crumbling = (st: Built) => st.collectibles.filter((c) => (c.type === 'flower' || c.type === 'leaf') && c.walked !== false && !c.arc && onCrumbling(c, st.platforms)).length;
 const standing = (st: Built, c: { x: number; y: number }) => st.platforms.filter((p) => !p.broken && p.type !== 'bouncy' && c.x >= p.x && c.x <= p.x + p.width && p.y - c.y > 0 && p.y - c.y <= 60).sort((p, q) => p.y - q.y)[0];
 
-const D_STAGES: Array<[string, number]> = [['1-6', 3], ['1-1', 2], ['1-7', 1], ['6-1', 1], ['7-3', 1], ['8-2', 1]];
+const D_STAGES: Array<[string, number]> = [['1-6', 3], ['1-1', 2], ['1-7', 1], [rolledSample('6-1', '6-3', '8-3'), 1], [rolledSample('7-3', '7-5', '7-6'), 1], ['8-2', 1]];
 test('D: gen2 stages of four worlds (1-6 layouts 1-3), both settings, as the game plays them: the door counts a standing petal exactly when it is inside the walked span of its piece, never on a miss piece', () => {
   for (const [id, n] of D_STAGES) for (const d of ['normal', 'easy'] as const) {
     for (let v = 1; v <= n; v++) {
@@ -137,10 +138,15 @@ test('F: 1-6 layouts 1-3 (Normal) hold petals off the walked path; the door asks
   }
 });
 
-// (G: placement is main's again. 6-2 layout 1 Normal holds main 73e7bed0's 73 petals: the walked-span lay had left 5, INT-10c 83)
-test('G: placement is main\'s lay: 6-2 layout 1 Normal holds main\'s 73 petals', () => {
-  const st = played('6-2', 'normal', 1);
-  assert.equal(st.collectibles.filter((c) => isPetal(c as never, st as never)).length, 73);
+// (G: placement is main's again: layout 1 Normal of a rolled stage holds the petals main holds. 6-2's 73 are main 73e7bed0's (the walked-span lay had left 5,
+//  INT-10c 83); 6-4's 65 and 8-6's 149 were read on live main db5991b36 and on World 6's base alike, 12-23, for the day 6-2 and 6-4 are laid by hand)
+const MAINS: Readonly<Record<string, number>> = { '6-2': 73, '6-4': 65, '8-6': 149 };
+test('G: placement is main\'s lay: layout 1 Normal of a rolled stage holds main\'s petals (6-2 73, 6-4 65, 8-6 149)', () => {
+  rolledSample(...Object.keys(MAINS));
+  for (const id of rolledOf(Object.keys(MAINS))) {
+    const st = played(id, 'normal', 1);
+    assert.equal(st.collectibles.filter((c) => isPetal(c as never, st as never)).length, MAINS[id], id);
+  }
 });
 
 // (E, restated to the lead's ruling INT-10d 11-15 2:08 PM ET: Matt's 2-screen rule outranks 'low'. 'low' means few, never a bare stretch:

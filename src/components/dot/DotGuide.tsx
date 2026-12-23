@@ -11,7 +11,7 @@ import { DotSay } from '../../game/dotSay.ts';
 import { PUZZLE_STEPS, laidAhead, laidSoon } from '../../game/dotTips.ts';
 import { dotLine, dotText, engineGuideLine, passedKeys, swapLine } from '../../game/dotLines.ts';
 import { countedText, FADE_K, GUIDE, GuideQueue, hushAll, isUrgent, repeatHoldPx, wholeHoldPx, noteSaid, roomMaySay, readMs, storyWaits, wordCount, type GuideLine, type LessonPlace, type LineMoment, type MoveId, type Showing, type TickEnv, type TopicId } from '../../game/dotGuide.ts';
-import { MoveWatch, StruggleWatch, inDanger, type DeathCause, type StruggleHelp } from '../../game/dotGuideWatch.ts';
+import { MoveWatch, StruggleWatch, inDanger, needsEyes, type DeathCause, type StruggleHelp } from '../../game/dotGuideWatch.ts';
 import { SKIP_ARM_MS, SKIP_DONE, SKIP_DONE_MS, dotHelp, helpAllows, markMoveDone, markSkillSeen, markSkipOffered, markTapLearned, movesDone, offersSkip, seenSkills, skipTapCounts, skipTips, tapLearned, type DotHelp } from '../../game/dotGuideHelp.ts';
 import { recorder } from '../../game/playRecorder.ts';
 import { cardTrail } from '../../game/dotCardHit.ts';
@@ -65,7 +65,7 @@ import {
   type SafeArea,
   type Target,
 } from '../../game/dotGuidePerch.ts';
-import { HURT_WINDOW_MS, dotPresent, dueLine, hidesFern, isHurtFlag, markShown, wasShown, wayCard, waysideApplies, waysideEnabled, type HurtThing, type WayFlag } from '../../game/wayside.ts';
+import { HURT_WINDOW_MS, dotPresent, dueLine, hidesFern, isHurtFlag, markShown, wasShown, wayBox, WayPlace, wayCard, waysideApplies, waysideEnabled, type HurtThing, type WayFlag } from '../../game/wayside.ts';
 import { findForStage, loadFinds } from '../../game/finds.ts';
 import { DOT_ATLAS_SIZE, DOT_ATLAS_URL, DOT_FRAMES, flyFrame, warmDot } from '../../game/dotSprite.ts';
 import { GLOWWORM_URL } from '../../game/lampArt.ts';
@@ -234,7 +234,7 @@ interface Plan {
 }
 
 /** everything one run of a stage keeps: the queue, the watches, the story bookkeeping and Dot's flight */
-class GuideRun {
+export class GuideRun {
   view: GuideView = emptyGuideView();
   /** Worlds 1-4 have Dot toned down (dotGuide.ts CALM); not Dot's own flight */
   queue: GuideQueue;
@@ -281,7 +281,10 @@ class GuideRun {
   dotSay: DotSay;
   storyOn = waysideEnabled();
   applies: boolean;
-  dot: boolean;
+  /** she is by him at this point of the story (wayside.ts dotPresent) */
+  private readonly here: boolean;
+  /** and here, by the level's own word (dotAway.ts) */
+  get dot(): boolean { return this.here && !this.view.dotAway; }
   world: number;
   mini: number;
   stageId: string;
@@ -303,6 +306,9 @@ class GuideRun {
   prevHp = -1;
   storyMarked = false;
   nextStoryCheck = 0;
+  /** the place this stage's aside belongs to (wayside.ts WayBox), and when its clock last ran */
+  place: WayPlace | null = null;
+  placeAt = 0;
   // deaths and progress
   prevLives = -1;
   alive = { x: 0, y: 0, foe: false, falling: false };
@@ -366,8 +372,8 @@ class GuideRun {
   linesHold = (): boolean => this.queue.ownPending(this.clock);
   /** the thing a line is about (GuideLine.pastX) is behind him, the way the stage travels (dotBehind.ts; ENG-DQ) */
   behind = (l: GuideLine): boolean => l.pastX !== undefined && thingBehind(l.pastX, this.view);
-  /** the line's speaker stands in the stage and none of them is on the screen: not said (TickEnv.voiceless; speaker.ts) */
-  voiceless = (l: GuideLine): boolean => !!SPEAKER_KIND[l.who] && !speakerOn(l.who, this.view.w5, this.view.px, viewNow(this.view));
+  /** the line's speaker stands in the stage and none of them is on the screen, or it is Dot's and she is away here (dotAway.ts): not said (TickEnv.voiceless; speaker.ts) */
+  voiceless = (l: GuideLine): boolean => (l.who === 'Dot' && !!this.view.dotAway) || (!!SPEAKER_KIND[l.who] && !speakerOn(l.who, this.view.w5, this.view.px, viewNow(this.view)));
   /** a place (world px) is off the screen (GuideLine.moment) */
   offView = (at: { x: number; y: number }): boolean => offScreen(this.view, at);
   /** since when (her clock, ms) each want a line is about has been out of the camera's view (engine.ts wantInView) */
@@ -410,7 +416,9 @@ class GuideRun {
     this.stageId = level.id;
     this.replay = stageCleared(level.id);
     this.applies = waysideApplies(level);
-    this.dot = dotPresent(this.world, this.mini);
+    this.here = dotPresent(this.world, this.mini);
+    const box = wayBox(this.world, this.mini);
+    this.place = box ? new WayPlace(box) : null;
     this.L = wasShown(this.world, this.mini, 'L');
     this.H = wasShown(this.world, this.mini, 'H');
     this.I = wasShown(this.world, this.mini, 'I');
@@ -439,6 +447,7 @@ class GuideRun {
 
   /** queue a line if Dot's help lets it through */
   say(l: GuideLine): void {
+    if (l.who === 'Dot' && this.view.dotAway) return; // (she is away here, dotAway.ts)
     this.dotSay.storyOn = this.storyOn;
     this.dotSay.say(l, this.clock);
   }
@@ -1225,14 +1234,15 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       }
       run.wasInRoom = inRoom;
       // (a reveal begins with a story aside up: it steps out of the way, and comes back after)
+      // (one he has read and left, Showing.away, does not)
       if (v.reveal && !run.wasReveal && run.queue.cur?.line.kind === 'story') {
-        const l = run.queue.cur.line;
+        const { line: l, away } = run.queue.cur;
         run.queue.clear((q) => q.key === l.key, run.clock, true);
-        run.queue.push(l, run.clock);
+        if (!away) run.queue.push(l, run.clock);
       }
       run.wasReveal = v.reveal;
       run.engineNow = latest.current.engine;
-      run.lastEnv = { danger, hold: cardUp, roomDoor: run.view.roomDoor, room: run.view.room, moveCount: run.countMove, swinging: run.view.swinging, gone: run.gone, stale: run.stale, late: run.late, nearGoal: run.nearGoal, behind: run.behind, away: run.away, voiceless: run.voiceless, offView: run.offView, hush: v.reveal ? run.hushReveal : inRoom ? run.hushRoom : undefined, px: run.view.px,
+      run.lastEnv = { danger, hold: cardUp, roomDoor: run.view.roomDoor, room: run.view.room, moveCount: run.countMove, swinging: run.view.swinging, offFeet: !v.onFeet, gone: run.gone, stale: run.stale, late: run.late, nearGoal: run.nearGoal, behind: run.behind, away: run.away, voiceless: run.voiceless, offView: run.offView, hush: v.reveal ? run.hushReveal : inRoom ? run.hushRoom : undefined, px: run.view.px, py: run.view.py, eyes: needsEyes(run.view),
         // (ENG-DOTQ: a kit line about a thing a line the level lays names just ahead waits behind it, dotTips laidAhead)
         laidAhead: (l) => !!l.mech && laidAhead(l.mech, v.hints, v.px, v.travel === 'right' ? 1 : v.travel === 'left' ? -1 : 0),
         // (and a repeat does not start with the level's own line due within her flight and the blink floor's walk ahead, the lead 12:52 and
@@ -1257,6 +1267,13 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         const id = lessonOfLine(l);
         if (id && !lessonsSeen().has(id)) latest.current.engine()?.lessonUntaught(id);
       }
+      const takeDown = (gone: Showing) => {
+        run.show = null;
+        run.endedAt = run.clock;
+        // (its bubble fades out over 0.3 s, a move tip's too, rather than vanishing: DOT-17; a new line replaces it at once)
+        run.fadeUntil = now + BUBBLE_FADE_MS;
+        window.setTimeout(() => setShow((s) => (s && s.n === gone.n ? null : s)), BUBBLE_FADE_MS);
+      };
       for (const ev of run.queue.drain()) {
         if (ev.type === 'start') {
           noteSaid(ev.show.line);
@@ -1278,16 +1295,11 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
           }
           // what follows it: the next step of a lesson once this one is done, a second half once read
           if (l.next && (ev.why === 'done' || read)) run.say(l.next);
-          if (run.show === ev.show) {
-            run.show = null;
-            run.endedAt = run.clock;
-            // (its bubble fades out over 0.3 s, a move tip's too, rather than vanishing: DOT-17; a new line replaces it at once)
-            const n = ev.show.n;
-            run.fadeUntil = now + BUBBLE_FADE_MS;
-            window.setTimeout(() => setShow((s) => (s && s.n === n ? null : s)), BUBBLE_FADE_MS);
-          }
+          if (run.show === ev.show) takeDown(ev.show);
         }
       }
+      // (a story card read and left: off the screen, its place in the queue kept, Showing.away)
+      if (run.show?.away) takeDown(run.show);
       const cur = run.show;
       // a story line counts as heard (and is not said again on a replay) once it has been up 1.5 s
       if (cur && cur.line.source === 'story' && !run.storyMarked && run.clock - cur.startedAt >= 1500) {
@@ -1828,6 +1840,9 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       // story asides (the "Story lines in stages" switch; Dot's help does not silence them)
       // (not on 7-4's slide: an aside in the banner would cover the flume ahead; its line is in the hall, before it)
       if (run.applies && run.storyOn && !v.slide && run.clock >= run.nextStoryCheck) {
+        // (the place this stage's line belongs to: left, it and the fern's go, and are said again there if they had not been read)
+        if (run.place?.step(v.py, run.clock - run.placeAt)) for (const f of ['L', 'F'] as const) if (q.leave(storyKey(f), run.clock)) run[f] = false;
+        run.placeAt = run.clock;
         run.nextStoryCheck = run.clock + 200;
         if (run.hurtAt >= 0 && run.clock - run.hurtAt > HURT_WINDOW_MS) run.hurtAt = -1;
         const due = dueLine({
@@ -1836,9 +1851,14 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
           ratio: latest.current.ratio,
           playedMs: run.clock,
           hurtAgoMs: run.hurtAt >= 0 ? run.clock - run.hurtAt : undefined,
+          offFeet: !v.onFeet,
+          px: v.px,
+          py: v.py,
+          lineUnread: q.unread(storyKey('L'), run.clock),
           lost: run.hurtLost,
           by: run.hurtBy,
           things: v.things,
+          dotAway: v.dotAway,
           lastHurtMs: run.hurtSaid >= 0 ? run.clock - run.hurtSaid : undefined,
           shownL: run.L,
           shownH: run.H,
@@ -1870,7 +1890,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
               return { key: `${storyKey(due.flag)}:${i + 1}`, text: swapLine(m.text)?.text ?? m.text, kind: 'story', who: m.who, source: 'story', waitMs: 60000, next: reply(i + 1) };
             };
             // (the fern card is about the stage's hidden find: once its fern is behind him the card is old news, ENG-DQ)
-            const fernX = due.flag === 'F' ? hiddenFindX(v.collectibles) : undefined;
+            const fernX = due.flag === 'F' && !run.place ? hiddenFindX(v.collectibles) : undefined;
             run.say({ key: storyKey(due.flag), text: sw?.text ?? due.line.text, kind: due.flag === 'F' ? 'info' : 'story', who: due.line.who, source: 'story', ...wayCard(due.flag), next: reply(0), ...(fernX !== undefined ? { pastX: fernX } : {}) });
           }
         }
@@ -1943,7 +1963,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         >
           {art && <canvas ref={bubArt} className="dg-bub-art" aria-hidden="true" />}
           {art ? <span ref={tailRef} className="dg-ptail" aria-hidden="true" style={pieceStyle('tail', TAIL_W)} /> : <span className="dg-tail b" />}
-          {tag && <span className={`dg-tag ${tag === 'Pokey' ? 'pokey' : tag === 'Flicker' ? 'flicker' : tag === 'Butler' ? 'butler' : ''}`}>{tag}</span>}
+          {tag && <span className={`dg-tag ${tag === 'Pokey' ? 'pokey' : tag === 'Flicker' ? 'flicker' : tag === 'Butler' ? 'butler' : tag === 'Otter' ? 'otter' : ''}`}>{tag}</span>}
           <span ref={moreRef} className="dg-more" hidden aria-label="More from Dot after this" />
           <div className="dg-bub-body">
             <p>{l.counted && props.count ? countedText(l.text, props.count.target - props.count.cur) : l.text}</p>
