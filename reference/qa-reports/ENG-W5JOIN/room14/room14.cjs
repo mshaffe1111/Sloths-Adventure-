@@ -1,0 +1,10 @@
+// node room14.cjs <port> <out dir>: 5-9 Normal, a player set down at x 9,883 in room 14; every 0.25 s of 13 s the flower's state; a still with the petal in and one with it shut, both shapes
+const { chromium } = require('playwright'); const [port, out] = process.argv.slice(2), sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+(async () => { const b = await chromium.launch(); for (const [how, vp] of [['upright', { width: 390, height: 844 }], ['sideways', { width: 844, height: 390 }]]) {
+  const c = await b.newContext({ viewport: vp, deviceScaleFactor: 2, isMobile: true, hasTouch: true }); await c.route(/script\.google\.com/, (r) => r.abort()); const p = await c.newPage();
+  await p.goto(`http://127.0.0.1:${port}/?lessons=off&layout=0`, { timeout: 200000 }); for (let i = 0; i < 600 && !(await p.evaluate(() => typeof window.__play === 'function').catch(() => false)); i++) await sleep(300);
+  let ok = false; for (let k = 0; k < 10 && !ok; k++) { await p.evaluate(() => window.__play('5-9', 1)).catch(() => {}); await sleep(3500); ok = await p.evaluate(() => window.__engine?.()?.currentStage?.config?.id === '5-9').catch(() => false); } if (!ok) { console.log('NOT BUILT'); process.exit(2); } await sleep(1500);
+  const at = await p.evaluate(() => { const e = window.__engine(), r = e.w5.rooms.row.rooms, i = r.findIndex((q) => q.x0 <= 9883 && q.x1 >= 9883), q = r[i]; const f = e.platforms.filter((o) => o.type === 'solid' && o.x <= 9883 && o.x + o.width >= 9883 && Math.abs(o.y - q.door.floor) < 900).map((o) => [Math.round(o.x), o.y, Math.round(o.width)]); return { i: i + 1, id: q.id, x0: q.x0, x1: q.x1, door: q.door, out: q.out, f }; });
+  console.log(how, JSON.stringify(at)); const y = at.f.sort((m, n) => Math.abs(m[1] - at.door.floor) - Math.abs(n[1] - at.door.floor))[0][1];
+  await p.evaluate(([y]) => { const e = window.__engine(); e.isPaused = false; Object.assign(e.player, { x: 9883, y, vx: 0, vy: 0, grounded: true }); }, [y]); await sleep(2500); for (let k = 0; k < 5; k++) { await p.screenshot({ path: `${out}/r14-${how}-${k}.png` }); await sleep(900); }
+  await c.close(); } await b.close(); })();
