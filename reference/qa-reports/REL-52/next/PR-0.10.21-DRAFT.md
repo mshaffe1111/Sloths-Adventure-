@@ -59,19 +59,19 @@ Five new hand-made stages. They take the place of the old 5-5 to 5-9, which are 
 - **Found before the release and cured, never on the live game** (REL-51 `9f86d4d5d599c0e2d044917be98cbfb2e19a0c34`, joined in `750a77914`; the lead and READ-2 looked and said yes): 5-7's sky stayed at dusk nearly to the top and then jumped to night, and
   5-6's last evening light never came. A check now climbs the level and reads the light.
 
-**Frame times** against 4-3, middle and p95; our bar is 1.2. A software renderer, not a phone: read the ratios, not the ms. [FILL: REL-51 reads all five, and 5-4, on the head that ships]
+**Speed.** 5-6 [FILL: and 5-7, held until REL-51 has seen its evening light on during the timed walk] draws faster than the level it replaces; 5-5 upright is heavier than the old one, about the same as 4-3.
+(The lead's line.) REL-51 walked each level whole on `d9f4d8650`, in turns with 4-3 and with the old level. The machine has no graphics chip, so only the ratios count. Middle frame / slowest twentieth; our
+bar is 1.2 of 4-3.
 
-| | upright | sideways |
-|---|---|---|
-| 5-4 | 1.05, 1.01 (it was 1.36, 1.24) | 0.99, 0.98 |
-| 5-5 | 0.98, 1.06 | 0.91, 1.06 |
-| 5-6 | 0.76, 0.80 | 0.87, 0.88 |
-| 5-7 | [FILL: REL-51 reads it again with the evening light really drawn] | [FILL] |
-| 5-8 | 1.08, 0.96 | 1.04, 0.96 |
-| 5-9 | 1.00, 0.90 | 0.84, 0.89 |
+| | upright, of 4-3 | upright, of the old level | sideways, of 4-3 | sideways, of the old level |
+|---|---|---|---|---|
+| 5-5 | 1.04 / 1.08 | 1.17 / 1.53 | 1.00 / 1.02 | 1.05 / 1.18 |
+| 5-6 | 0.91 / 0.90 | 0.81 / 0.92 | 1.03 / 0.99 | 0.90 / 0.95 |
+| 5-7 | [FILL: held] | [FILL: held] | [FILL: held] | [FILL: held] |
+| 5-8 | [FILL] | [FILL] | [FILL] | [FILL] |
+| 5-9 | [FILL] | [FILL] | 1.02 / 1.09 | [FILL] |
 
-These are not of the head that ships. 5-6 is DIRECT-56's (`ae8cb86ff`), the others REL-51's (`f4dd3a127`; 5-9 on DIRECT-59's `de5b7e9df` with it merged in). ENG-LIGHT read three again after the new mist, one walk each:
-5-5 1.04 and 0.95, 5-6 0.91 and 1.03, 5-9 1.00 and 0.93 in the middle, the highest p95 1.11.
+5-4, read before on `f4dd3a127`: upright 1.05 / 1.01 of 4-3 (it was 1.36 / 1.24), sideways 0.99 / 0.98.
 
 **The change of light**, longest time between two pictures, real clock, one page (REL-51, `c3918fa2f`): 5-1 upright 200 to 300 ms, now 100 to 117; 5-1 sideways 267, now 100 (one run); 5-2 upright
 200 to 267, now 100 to 117.
