@@ -1,0 +1,12 @@
+{
+  CBA: 'C+B+A+ HOME wrong 0 29 s',
+  ACBA: 'A-C+B+A+ HOME wrong 1 33 s',
+  BCBA: 'B-C+B+A+ HOME wrong 1 33 s',
+  CABA: 'C+A-B+A+ HOME wrong 1 35 s',
+  ABCBA: 'A-B-C+B+A+ HOME wrong 2 37 s',
+  ABC: 'A-B-C+ no wrong 2 33 s',
+  BAC: 'B-A-C+ no wrong 2 36 s',
+  wrongRide: 'gone, empty hand seen after 1.3 s, back up after 3.3 s',
+  walkOver: 'pieces gone by themselves: 0, wrong 0',
+  random: '23 of 100 home, median 621 s, slowest 839, bad 0'
+}
