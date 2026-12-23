@@ -22,7 +22,7 @@ Everything before 11 AM today, with every hash and ruling: `reference/archive/st
 
 ## RELEASE B = 0.10.21: 5-5 to 5-9, and 4-9's two blind glides
 - **One base with all five levels: t-eng-w5join 0b0f84985a21929472643e2af97f562a0aecb320** (before J9). CHECKED: the lead played all five on it, kid, Normal, both shapes, every door reached: 5-5 182 s, 5-6 196 s (3 hearts), 5-7 160 s, 5-8 247 s, 5-9 189 s (`scratchpad/pj12`). Newer tip 648eeb3999 has ENG-W5T 7f9b49726 and 5-6 ae8cb86ff.
-- **CLOCK:** ENG-LIGHT 9f67f7f8e63d5e92b274ef754ff0bed9650a3be5 taken (one more small hash 12:15: 5-5 dusk end sideways x 21,090 to 22,200 needs mist); 5-7 12:00 to 12:15; 5-9 at 93a2cdec, final 12:20; J9 ~12:45; full set home ~1:40; the lead plays J9 (and 2-8); pictures to Matt; then ask about a release. ENG-W5JOIN has 5-5, 5-6, REL-51 and ENG-LIGHT joined, pushing.
+- **CLOCK:** ENG-W5JOIN 8d5a191f1: the lead played 5-5 (3:10) and 5-6 (2:59, 3:16) to the door, both shapes: ACCEPTED on the join. 2-8 on the tape tool drifts at frame 210 (page 110 px behind): ENG-W5T traces, answer 12:25. ENG-LIGHT last cut 12:15; 5-7 12:15; 5-9 final 12:20; J9 ~12:45; full set home ~1:40; the lead plays J9; pictures to Matt; then ask about a release.
 - **The full set on J9:** ENG-W5JOIN, REL-52 (share 1), ENG-W5T (share 3), REL-51 (share 4); READ-1 castBots on 5-7; DIRECT-56 w3Tower alone; drawcheck, clipcheck, kbdcheck DIRECT-58; bots 1 to 12 both settings; ENG-W5D floors and heldcheck by hand. REL-51 drawcheck 5-1 to 5-9 and 4-3 PASS on 6f791d1d9.
 | Level | In the base | Still to come |
 |---|---|---|
@@ -44,11 +44,11 @@ Everything before 11 AM today, with every hash and ruling: `reference/archive/st
 | 6-2 | DIRECT-62 | f7c55e65f: all beats and six new pictures ACCEPTED; first-timer 3 to 6 with a lapse; one tree moves from beat 7 to the crux; the lead plays it on the join with "He said excuse me" |
 | 6-3 | DIRECT-63 | all nine beats ACCEPTED; takes the hung boards (`hung: 'board'`, 6b849c3a3); child 0 to 1, aim 4: stampede by decisions on the herd's new backs |
 | 6-4 | DIRECT-64 | real level plays out and home 10 of 10 (2:10 to 3:22), 26 places opened by the lead; far too easy (0.1 tries): long puddles, nearer gray, a fish in the last two; black slab under the door, floating stumps, cut sand edges sent back; needs the join |
-| 6-6 | DIRECT-58 | beats 1 to 4 and a stranger's test 1:00; boat, climb round, Dot away done (ENG-W6LIGHTS 2f6f841fb); Flicker and Otter as speakers 12:20, the V at night 12:50 (ENG-W6LIGHTS) |
-| 6-8 | DIRECT-68 | b109bfc90: beats 1, 4, 5 ACCEPTED from stills (the prettiest of World 6); too easy, too short (1:40); 5b to 8 now on the mid-climb claw root 71059be16; traces why a miss puts him back too far |
+| 6-6 | DIRECT-58 | 9c5874bb2: beat 4 (pods) and pod 3 on the root ACCEPTED; beats 1 to 3 sent back (flat walk); READ-1 says if beat 4 is understood; soft flag light ENG-LIGHT after B; beats 5, 6 on |
+| 6-8 | DIRECT-68 | first screen ACCEPTED (stroke fe8f0cc0c, lock to run); too easy, too short; crux waits on the bots leaving a swinging liana with the leaf open (ENG-STEPFOOT, b4bda618b) |
 | 6-5 | DIRECT-65 | plan GO 11:52 (0566c5b78): crux and beat 9 first, stills 1:15; World 7 must teach the harpy; goal "Keep up with Dot." |
 | 6-9 | DIRECT-69 (session_01FhBbYKoVhBZEm1dN6K35jS) | made 11:09, not started (limit on running sessions): ONE message when a place is free, never a second session |
-| 6-7 | DIRECT-56 | walked gray plan 1:15, on its own branch t-direct-56; then J9 checks first |
+| 6-7 | DIRECT-56 | plan GO 11:58 (three thorn-crawl rooms, pipes to read, feathers meant); arms and times 1:30 on t-direct-56; needs a channel in the air and a tank raft (ENG-W6TIDE 1:15); w3Tower first |
 Pieces ACCEPTED by eye (each still owes lock, bots, faults): the V; claw FROZEN 86f9e3bbf0e5f2358e6f47012dc3052e316134b8; tide and long look c6c66f598; herd 735f77ed6 (birds, trembling water, far herd, yawns); basket 1f796e3ed (all); fireflies 5aedf475f;
 leaf 8a6381ee015ee5edaee8f9f73585ae6fa1684986 (393 of 420 test files NOT run); basket proven b4668aab2; brushstroke with ink and sun 8326ed51112c3d24c782fc48607b791e8cf245cb (never c31655fd1); tide 12e25dd5e; mud 5ea10d014. Mud: move yes, look by ART-W6; teaching cards by the deed (ENG-W6MUD, `unless`/`does`). **ENG-W6A's ONE JOIN, first of all:** tide 62730b9ee and mud ac59ce5cc, claw 71059be16, lights 2f6f841fb, leaf 8a6381ee0, then herd, basket, stroke as their locks go green; first push 12:20. Then "He said excuse me", blue-gray puddles in 6-4, smudge, smear in 6-3. The hand must learn to count a fall into gray (ENG-BOTS2, after 5-9).
 
