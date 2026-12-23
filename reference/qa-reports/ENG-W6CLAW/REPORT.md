@@ -83,3 +83,17 @@ FOUND, NOT MINE: World 6's thin plank looks sawn along its underside. It is the 
   line for line the same on World 6's base b91195a24 without this work. Logs: *-d0fd23c0*.txt.
 - World 6's thin floors: stills/world6-thin-floor-candidates.jpg, three looks in the real 6-1 and on toy 6-66, drawn by the game (a trial, not in any commit). 6-1 lays the squashed stump about
   20 times; 6-3 has a painted hung board of its own. My pick: the deck planks.
+
+## WORLD 6'S OLD WOOD, AND DOT AWAY (12-23, afternoon; the rows are in WOOD.md)
+- 77aa866bd deck planks for every thin floor (stills/world6-deck-planks*.jpg). 6-3 does not change: its thin floors are hung boards with their own painting.
+- 03b69649f while Dot is away a find opens without her words (stills/find-while-dot-is-away.jpg). My first version passed its tests and failed on the real screen: a save that never cleared 4-D
+  or 5-M, levels added later, counted as standing in World 4. The test had left those two levels out.
+- 686778e06, f8a260025 the stilts: no joints, a rope that ends, feet that fade (stills/world6-stilts-*.jpg). 6-5's pictures drawn over 2.5 times too big: 46 before (GitHub's run), 4 after; limit 32.
+- 6fa22e17c a post under a sea that has risen over its planks (it was not drawn at all: DIRECT-64 saw it), and the order: pictures, posts, floors (stills/world6-stilts-in-the-sea-6-4.jpg,
+  world6-decks-before-arches-6-1.jpg).
+- 49877478a the old rope; 06a60e2c1 the wet root; 14ca1f1df a broken walk leaves its own rope (stills/world6-old-rope.jpg, world6-wet-root-6-3.jpg, world6-rope-snaps-6-4.jpg).
+- Lock 102 of 102, 0 moved, on 77aa866bd, 03b69649f, 686778e06, 6db2b27b1, 6fa22e17c and 4cfe7c9d5. Drawcheck, six scenarios, 12 of 12, on 77aa866bd, 686778e06, 6fa22e17c and 4cfe7c9d5.
+- RED BEFORE ME: artUse.test.ts on World 6's base 769a23259 (World 5 pieces nothing draws). NOT RUN: the whole unit suite.
+
+LEARNED: a green test that filters its own data proves nothing: ask the game's whole list. And look at the thing zoomed in, at its edges and its ends: the post cut off in the air at a bank's
+end, and the one cut off under the water, were both in stills I had already called good.
