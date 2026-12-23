@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knock upward</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#1b1f29;color:#f1eee4;font:18px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1{line-height:1.1;margin:0;font-weight:700;text-wrap:balance;font-size:clamp(32px,7vw,50px)}
+p{margin:14px 0 0;max-width:58ch}
+canvas{display:block;width:100%;height:clamp(300px,74svh,680px);touch-action:none;-webkit-user-select:none;user-select:none;cursor:pointer;outline-offset:-4px}canvas:focus:not(:focus-visible){outline:none}
+.how{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:12px max(16px,4vw);background:#12151d;font-size:16px}
+.how .go{flex:1 0 100%;margin:0;max-width:none;font-size:20px;color:#ffd98a;font-weight:700}
+button{margin-left:auto;font:700 16px/1 system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid #ffd98a;background:none;color:#ffd98a}
+.in{max-width:980px;margin:0 auto;padding:clamp(26px,5vw,52px) max(16px,4vw)}
+</style></head><body>
+<canvas id="c" tabindex="0" role="img" aria-label="A small playable picture. Pokey is inside an old stone wall, floor over floor, with no stairs. Some stones in the ceiling have a sleeping face. He hops, knocks on one with his head, and a breath later it swings open. Higher up a stone beetle closes the holes he leaves."></canvas>
+<div class="how"><p class="go">Get to the top.</p><span><b>Drag</b> to walk</span><span><b>Flick up</b> to hop, and again in the air</span><button id="b" type="button">Start again</button></div>
+<div class="in"><h1>Knock upward</h1>
+<p>An old wall, floor over floor, and no stairs. There are faces in the ceilings, and they hear you. They only take a breath to answer.</p>
+<p>Somebody has been keeping this place tidy.</p>
+<p>This is a sketch in gray shapes, not the game&rsquo;s art. On the keys, the arrows walk and hop.</p></div>
+<script>{
+// 7-2 "Brown Vines", floors 1 to 5, as a small gray picture (DIRECT-52, 12-23), on SCOUT-W7's page frame. No engine; his numbers are the engine's (physics.ts).
+// A wall is rows of three stones. F a face, p plain, o a hole already there. `home`: the end of the floor ABOVE where a Tidy One lives. `pet`: where a petal hangs in this floor's ceiling (px).
+// It is out of reach. The first knock on this floor shakes it loose, so there is something to run for exactly while the stone thinks.
+// He hops 16 px and his head meets the stone. A plain one only sheds dust. A face opens its eyes, and BREATH later it swings up and stays up.
+// Low floors: neither a hole nor a cork can be hopped (his head is on the ceiling), so each one parts the floor.
+// So the holes go from end to end, A, C, A, C: he always has two stones' length to run in, and a face at the end of it. `late`: it sets out only when he is up on its floor.
+const c=document.getElementById('c'),x=c.getContext('2d'),Q=new URLSearchParams(location.search);
+const W=140,SLAB=30,H1=135,HOLE=120,FULL=3*W,CAP=80,FOOT=23,PUSH=70,LIP=Q.has('nolip')?0:26,HANG=Q.has('nohang')?0:.5,BODY=19,TALL=89,BREATH=Q.has('easy')?2.5:2;
+const PH={run:285,ga:2600,gd:3400,turn:2200,aa:1700,aturn:900,hop:640,hop2:540,up:1900,down:2500,max:950,coyote:.133,buffer:.133};
+const WALL=[{s:'Fpp',pet:[388]},{s:'ppF',pet:[160]},{s:'opp',home:'L',pet:[262]},{s:'ppF',home:'L',late:1,pet:[160]},{s:'pFp',pet:[]}];
+const top=k=>-k*H1;                                        // the y of floor k's top; floor 0 is the ground, ceiling k is floor k+1's stones
+let CW,CH,S=1,DPR=1,t=0,last=0,P,G,B,bits,camY,won,log;
+const note=(e,k)=>log.push([+t.toFixed(2),e,k]);
+function reset(){t=0;log=[];bits=[];won=0;P={hang:0,x:W+80,y:0,vx:0,vy:0,f:-1,air:0,two:0,co:0,buf:0,walk:0,cap:0,blink:0,sq:0,k:0};
+  G=WALL.map(r=>({...r,st:[...r.s].map(q=>({q:q==='o'?'F':q,o:q==='o'?1:0,t:-1,up:q==='o'?1:0,cork:0,hit:0})),got:r.pet.map(()=>0),drop:r.pet.map(()=>0)}));
+  // the beetle on floor k+1 belongs to ceiling k. d: which way it goes out; bx: where its stone is
+  B=WALL.flatMap((r,k)=>r.home?[{k,d:r.home==='L'?1:-1,home:r.home==='L'?-W/2:FULL+W/2,x:r.home==='L'?-W/2-92:FULL+W/2+92,m:'home',w:0,to:0,stone:1,leg:0,glad:0}]:[]);camY=0}
+reset();
+const mid=i=>i*W+W/2,col=a=>Math.max(0,Math.min(2,Math.floor(a/W)));
+const open=(k,a)=>{if(k<0||a<0||a>FULL)return 0;const i=col(a),s=G[k].st[i];return s.o&&!s.cork&&Math.abs(a-mid(i))<HOLE/2-1?1:0};
+const corkAt=(k,i)=>k>=0&&G[k].st[i].cork;
+function puff(a,b,n,up=0){for(let i=0;i<n;i++)bits.push({x:a+(Math.random()-.5)*70,y:b,vx:(Math.random()-.5)*50,vy:up?-60-Math.random()*60:20+Math.random()*40,t:.5+Math.random()*.5,r:1.5+Math.random()*3})}
+function flick(){if(won)return;if(!P.air||P.co>0)leap();else if(!P.two){P.two=1;P.vy=P.vy<0?-Math.hypot(P.vy,PH.hop2):-PH.hop2;P.roll=1}else P.buf=PH.buffer}
+function leap(){P.vy=-PH.hop;P.air=1;P.two=0;P.co=0;P.buf=0;P.sq=-.12;note('hop',P.k)}
+// his head meets ceiling k at `a`
+function bump(k,a){const s=G[k].st[col(a)],y=top(k+1)+SLAB;P.vy=60;P.sq=.2;P.blink=.35;s.hit=.25;puff(a,y,s.q==='p'?14:6);
+  if(s.q==='p'&&!s.cork){P.cap=1.6;bits.push({x:a+8,y,vx:0,vy:0,t:1.4,r:5,peb:1});note('bump',k)}
+  else if((!s.o||s.cork)&&s.t<0){s.t=0;note('knock',k);G[k].drop=G[k].drop.map(d=>d||t)}}
+function step(dt){t+=dt;for(const b of bits){b.t-=dt;b.vy+=(b.peb?1400:260)*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;if(b.peb&&!b.off&&Math.abs(b.x-P.x)<20&&b.y>P.y-TALL-3&&b.vy>0){b.off=1;b.vy=-190;b.vx=95;P.sq=.12}}bits=bits.filter(b=>b.t>0);
+  if(won){won-=dt;if(won<=0)reset();return}
+  for(const f of ['cap','blink','co','buf'])P[f]=Math.max(0,P[f]-dt);P.sq*=Math.pow(.0005,dt);
+  // the stones that heard him
+  G.forEach((g,k)=>g.st.forEach((s,i)=>{s.hit=Math.max(0,s.hit-dt);if(s.t>=0){s.t+=dt;if(s.t>=BREATH){s.t=-1;if(s.cork){s.cork=0;s.fly=.6}s.o=1;note('open',k);puff(mid(i),top(k+1)+SLAB,10)}}s.up+=((s.o?1:0)-s.up)*Math.min(1,dt*14);if(s.fly>0)s.fly-=dt}));
+  // him: along
+  const d=I.dx,g=!P.air;if(d){P.f=d;const rev=Math.sign(P.vx)===-d&&Math.abs(P.vx)>20;P.vx=Math.max(-PH.run,Math.min(PH.run,P.vx+d*((g?PH.ga:PH.aa)+(rev?(g?PH.turn:PH.aturn):0))*dt));if(g)P.walk+=dt*11}
+  else if(g){const s=PH.gd*dt;P.vx=Math.abs(P.vx)<=s?0:P.vx-Math.sign(P.vx)*s}
+  if(P.cap&&Math.abs(P.vx)>120){puff(P.x,P.y-TALL,8,1);P.cap=0}
+  const x0=P.x;P.x=Math.max(BODY,Math.min(FULL-BODY,P.x+P.vx*dt));
+  // a cork is a wall on a low floor, and so is the stone somebody pushes. That one takes him along
+  const F=Math.round(-P.y/H1);if(P.y>top(F)-45||g)for(let i=0;i<3;i++)if(corkAt(F-1,i)&&Math.abs(P.y-top(F))<45){const l=mid(i)-65-BODY,r=mid(i)+65+BODY;if(P.x>l&&P.x<r){P.x=x0<mid(i)?l:r;P.vx=0}}
+  for(const b of B)if(b.m==='push'&&Math.abs(P.y-top(b.k+1))<60){const l=b.x+b.d*92-65-BODY,r=b.x+b.d*92+65+BODY;if(P.x>l&&P.x<r){P.x=b.d>0?r:l;if(!P.shove){P.shove=1;note('shoved',b.k+1)}P.x=Math.max(BODY,Math.min(FULL-BODY,P.x))}else P.shove=0}
+  // and up and down
+  if(P.air){const h0=P.y-TALL,y0=P.y;P.vy=Math.min(PH.max,P.vy+(P.vy<0?PH.up:PH.down)*dt);P.y+=P.vy*dt;
+    if(P.vy<0)for(let k=0;k<WALL.length;k++){const u=top(k+1)+SLAB;if(h0>=u-.01&&P.y-TALL<u){
+      if(open(k,P.x)){const m=mid(col(P.x)),e=HOLE/2-BODY;P.x=Math.max(m-e,Math.min(m+e,P.x));continue}   // (the hole's edge steers him in)
+      const i=col(P.x),near=[i-1,i,i+1].find(j=>j>=0&&j<3&&open(k,mid(j))&&Math.abs(P.x-mid(j))<HOLE/2+14);if(near!==undefined){P.x=mid(near)+Math.sign(P.x-mid(near))*(HOLE/2-BODY);continue}
+      P.y=u+TALL;bump(k,P.x);break}}
+    // (his paws find the edge, and if his thumb has not said which way, he hangs there HANG s: feet up to LIP under a hole's rim, no longer rising fast, and going its way: he is on it. The engine does this for thick blocks only)
+    if(P.vy>=-120)for(let k=1;k<=WALL.length;k++){const f=top(k),i=col(P.x),w=d||(Math.abs(P.vx)>30?Math.sign(P.vx):0),can=i+w>=0&&i+w<3&&!open(k-1,mid(i)+w*W)&&!corkAt(k-1,i+w);if(LIP&&!(w&&can)&&P.y>f&&P.y<=f+LIP&&open(k-1,P.x)&&P.hang<HANG){P.hang+=dt;P.y=Math.min(P.y,f+16);P.vy=0;break}
+      if(w&&P.y>f&&P.y<=f+LIP&&open(k-1,P.x)&&!open(k-1,mid(i)+w*W)&&(P.x-mid(i))*w>-BODY-8&&i+w>=0&&i+w<3&&!corkAt(k-1,i+w)){P.x=mid(i)+w*(HOLE/2+4);P.y=f;P.vy=0;P.air=0;P.two=0;P.roll=0;P.sq=.1;if(k!==P.k){note(k>P.k?'up':'down',k);P.k=k}break}}
+    if(P.air&&P.vy>0)for(let k=WALL.length;k>=0;k--){const f=top(k);if(y0<=f+.01&&P.y>=f&&!(k&&open(k-1,P.x)&&Math.abs(P.x-mid(col(P.x)))<HOLE/2-8)){P.y=f;P.vy=0;P.air=0;P.two=0;P.roll=0;P.sq=.1;if(k!==P.k){note(k>P.k?'up':'down',k);P.k=k}if(P.buf>0)leap();break}}}
+  else{P.hang=0;const k=P.k;if(k&&open(k-1,P.x)){P.air=1;P.vy=0;P.two=0;P.co=PH.coyote}}
+  const petY=(r,k,n)=>r.drop[n]?Math.min(top(k)-40,top(k+1)+SLAB+6+(t-r.drop[n])*75):top(k+1)+SLAB+6;
+  G.forEach((r,k)=>r.pet.forEach((a,n)=>{if(!r.got[n]&&r.drop[n]&&P.k===k&&Math.abs(P.x-a)<30&&petY(r,k,n)>top(k)-92){r.got[n]=t;note('petal',k)}}));
+  if(P.k===WALL.length&&!P.air&&!won){won=2.6;note('top',P.k)}
+  B.forEach(b=>beetle(b,dt))}
+// THE TIDY ONE: to the nearest hole on its floor, never past it; it corks it, goes home, and is pleased. It sets out when he is on the floor below or on its own
+function beetle(b,dt){const s=G[b.k].st,order=b.d>0?[0,1,2]:[2,1,0];b.glad=Math.max(0,b.glad-dt);
+  if(b.m==='home'){let to=-1;for(const i of order){if(s[i].cork)break;if(s[i].o){to=i;break}}b.w=to>=0&&P.k>=b.k+(G[b.k].late?1:0)&&!P.air||b.w>0&&to>=0?b.w+dt:0;if(b.w>.35){b.m='push';b.to=to;b.stone=1;note('beetle',b.k+1)}}
+  else if(b.m==='push'){const at=b.x+b.d*92,goal=mid(b.to);b.leg+=dt*9;if((goal-at)*b.d>0)b.x+=b.d*PUSH*dt;
+    else if(!(Math.abs(P.x-goal)<HOLE/2&&P.y<top(b.k+1)+TALL+SLAB&&P.y>top(b.k+1)-60)){const q=s[b.to];q.cork=1;q.t=-1;b.stone=0;b.m='back';b.glad=1.2;puff(goal,top(b.k+1),12);note('corked',b.k)}}
+  else if(b.glad<=0){b.leg+=dt*12;b.x-=b.d*120*dt;if((b.x-(b.home-b.d*92))*b.d<=0){b.x=b.home-b.d*92;b.m='home';b.w=0;b.stone=1}}}
+// ---- drawing
+const el=(a,b,r,s,f,o)=>{x.fillStyle=f;x.beginPath();x.ellipse(a,b,Math.max(0,r),Math.max(0,s),0,0,7);x.fill();if(o){x.strokeStyle=o;x.lineWidth=1.6;x.stroke()}};
+const rr=(a,b,w,h,r,f,o)=>{x.fillStyle=f;x.beginPath();x.roundRect(a,b,w,h,r);x.fill();if(o){x.strokeStyle=o;x.lineWidth=2;x.stroke()}};
+const ln=(p,w,f)=>{x.strokeStyle=f;x.lineWidth=w;x.lineCap=x.lineJoin='round';x.beginPath();p.forEach((v,i)=>i?x.lineTo(v[0],v[1]):x.moveTo(v[0],v[1]));x.stroke()};
+const face=(a,b,w,k=1)=>{for(const s of[-17,17])if(w){el(a+s*k,b,8*k,8*k*w,'#23262d');el(a+s*k,b+1,3.4*k,3.4*k*w,'#ffd98a')}else ln([[a+(s-8)*k,b-1],[a+s*k,b+4*k],[a+(s+8)*k,b-1]],3*k,'#23262d')};
+function pokey(a,b){const f=P.f,br='#b3763f',dk='#8a5a34',w=P.hang&&!P.vy&&P.air?0:P.air?6:Math.sin(P.walk)*(I.dx?7:0),q=P.sq;x.save();x.translate(a,b);x.scale(1+q,1-q);if(P.roll&&P.vy<0){x.translate(0,-44);x.rotate(P.f*Math.min(1,(PH.hop2+P.vy)/PH.hop2)*6.28);x.translate(0,44)}
+  ln([[-7,-18],[-8+w,-3]],10,dk);ln([[7,-18],[8-w,-3]],10,dk);el(0,-33,18,23,br);el(f*3,-31,11,15,'#ecd2a4');ln([[-f*2,-44],[f*15,-26-w*.5]],10,dk);
+  el(0,-66,20,19,br);el(f*3,-64,14,12,'#f3e2bf');for(const s of[-6,6]){el(f*3+s,-65,5.5,4,'#6d4526');if(P.blink)ln([[f*4+s-3,-65],[f*4+s+3,-65]],2,'#120b06');else el(f*4+s,-65,2.2,2.6,'#120b06')}el(f*4,-59,3,2.2,'#120b06');
+  if(P.cap){x.globalAlpha=Math.min(1,P.cap*2);el(0,-84,17,6,'#c3c9d4');el(-5,-88,8,5,'#d5dae3');el(7,-87,6,4,'#b4bcc9');x.globalAlpha=1}x.restore()}
+function stone(k,i){const s=G[k].st[i],y=top(k+1),a=i*W,sh=s.hit?Math.sin(t*90)*s.hit*8:s.t>=0?Math.sin(t*50)*1.1:0;
+  if(s.o){for(const q of[a,a+W-10])rr(q,y,10,SLAB,2,'#6b7382','#2a2e37')}
+  else{x.save();x.translate(sh,s.hit?-s.hit*8:0);const face0=s.q==='F';rr(a+1,y,W-2,SLAB,3,face0?'#a4adbb':'#59606d','#2a2e37');x.fillStyle=face0?'#c3cad6':'#747c8b';x.fillRect(a+4,y+2,W-8,4);x.fillStyle=face0?'#7f8898':'#33373f';x.fillRect(a+3,y+SLAB-9,W-6,8);
+    if(face0)face(a+W/2,y+15,s.t<0?0:Math.min(1,s.t*6)*(s.t>BREATH-.3?1.25:1));else{el(a+W/2,y+SLAB-4,20,3.4,'#8b929f');ln([[a+24,y+9],[a+37,y+17],[a+33,y+23]],1.6,'#3d424c')}x.restore()}
+  if(s.cork)cork(a+W/2,y,s.t)}
+// a stone that has swung up leans at the back of its hole, behind everybody
+function leaf(k,i){const s=G[k].st[i];if(!s.o||s.cork||s.up<.02)return;x.save();x.translate(i*W+10,top(k+1)+6);x.rotate(-1.45*s.up);x.globalAlpha=.55;rr(0,-6,HOLE,18,4,'#7d8696','#3a3f49');x.restore();x.globalAlpha=1}
+function cork(a,y,w){const j=w>=0?Math.sin(t*50)*1.2:0;x.save();x.translate(a+j,y);rr(-HOLE/2+4,-2,HOLE-8,FOOT+2,4,'#96795a','#3b2f22');rr(-65,-CAP,130,CAP,9,'#b18e68','#3b2f22');x.fillStyle='#c9a67f';x.fillRect(-58,-CAP+4,116,5);face(0,-CAP/2,w>=0?1:0,1.3);
+  if(w>=0){x.save();x.translate(0,FOOT-5);face(0,-5,1,.95);x.restore()}else face(0,FOOT-11,0,.95);x.restore()}
+function tidy(b){const y=top(b.k+1);if(b.m==='push'||b.stone&&b.m==='home'){x.save();const a=b.x+b.d*92;cork(a,y-FOOT,-1);x.restore()}
+  x.save();x.translate(b.x,y);x.scale(b.d*(b.m==='back'&&b.glad<=0?-1:1),1);for(const q of[-18,-2,14])ln([[q,-10],[q+Math.sin(b.leg+q)*6,-1]],5,'#46513f');el(-3,-24,29,21,'#75876c','#2c3527');ln([[-4,-44],[-6,-6]],2,'#2c3527');el(26,-18,12,11,'#75876c','#2c3527');
+  if(b.glad)ln([[25,-21],[29,-25],[33,-21]],2.4,'#20271b');else{el(30,-20,3.4,3.4,'#ffd98a');ln([[24,-28],[35,-24]],2.6,'#20271b')}x.restore()}
+function draw(){x.setTransform(DPR,0,0,DPR,0,0);const g0=x.createLinearGradient(0,0,0,CH);g0.addColorStop(0,'#4d4355');g0.addColorStop(1,'#a87b52');x.fillStyle=g0;x.fillRect(0,0,CW,CH);
+  const view=CH/S,want=Math.min(Math.max(0,-P.y-view*.3),Math.max(0,WALL.length*H1+150-view+70));camY+=(want-camY)*.09;
+  x.save();x.translate(CW/2-FULL/2*S,CH-52*S+camY*S);x.scale(S,S);
+  // the wall's own back, and its two ends with a door where somebody lives
+  x.fillStyle='#343843';x.fillRect(-26,-WALL.length*H1,FULL+52,WALL.length*H1);x.strokeStyle='rgba(20,22,28,.5)';x.lineWidth=2;for(let r=0;r<WALL.length*3;r++){x.beginPath();x.moveTo(-26,-r*45);x.lineTo(FULL+26,-r*45);x.stroke();for(let k=0;k<5+(r+1)%2;k++){const a=k*84+(r%2)*42;x.beginPath();x.moveTo(a,-r*45);x.lineTo(a,-r*45-45);x.stroke()}}
+  for(const a of[-26,FULL]){x.fillStyle='#565d6a';x.fillRect(a,-WALL.length*H1,26,WALL.length*H1)}
+  for(const b of B){const l=b.d>0?-150:FULL,y=top(b.k+1);x.fillStyle='#20232b';x.fillRect(l,y-H1+SLAB,150,H1-SLAB);x.fillStyle='#565d6a';x.fillRect(l,y,150,SLAB);x.fillRect(l,y-H1,150,SLAB)}
+  x.fillStyle='#565d6a';x.fillRect(-1500,0,3400,600);x.fillStyle='#747c8b';x.fillRect(-1500,0,3400,5);
+  G.forEach((r,k)=>r.pet.forEach((i,n)=>{const u=r.got[n]?(t-r.got[n])*2:0;if(u>=1)return;const f=r.drop[n],Y0=top(k+1)+SLAB+4,X=i+(f&&!r.got[n]?Math.sin((t-f)*5)*5*Math.max(0,1-(t-f)):0),Y=(f?Math.min(top(k)-40,Y0+(t-f)*75):Y0)-u*26;x.globalAlpha=1-u;for(let j=0;j<5;j++)el(X+Math.cos(j*1.257)*8,Y+Math.sin(j*1.257)*8,6,6,'#ff9ec4');el(X,Y,4.4,4.4,'#ffe9a0');x.globalAlpha=1}));
+  for(let k=0;k<WALL.length;k++)for(let i=0;i<3;i++)leaf(k,i);
+  for(const b of B)tidy(b);for(let k=0;k<WALL.length;k++)for(let i=0;i<3;i++)stone(k,i);
+  pokey(P.x,P.y);for(const b of bits){x.globalAlpha=Math.min(1,b.t*3)*(b.peb?1:.75);el(b.x,b.y,b.r,b.r,b.peb?'#8b929f':'#c9ced8',b.peb?'#2a2e37':0)}x.globalAlpha=1;x.restore()}
+function size(){DPR=Math.min(2,devicePixelRatio||1);CW=c.clientWidth;CH=c.clientHeight;c.width=CW*DPR;c.height=CH*DPR;S=Math.min(CW/490,Math.max(CH/540,.52))}
+new ResizeObserver(size).observe(c);size();
+// ---- hands: any thumb drags to walk and flicks up to hop; a thumb already down hops again when it sinks a little and flicks
+const K={};const I={T:new Map(),dx:0,read(){let a=(K.ArrowRight?1:0)-(K.ArrowLeft?1:0);for(const v of I.T.values()){const p=v.x-v.ox;if(v.steer||Math.abs(p)>14){v.steer=1;if(Math.abs(p)>14)v.dir=Math.sign(p);if(Math.abs(p)>30)v.ox=v.x-30*Math.sign(p);a=v.dir||0}}I.dx=Math.sign(a)}};
+c.addEventListener('pointerdown',e=>{I.T.set(e.pointerId,{x:e.offsetX,y:e.offsetY,ox:e.offsetX,low:e.offsetY,lx:e.offsetX,arm:1});try{c.setPointerCapture(e.pointerId)}catch{}});
+c.addEventListener('pointermove',e=>{const v=I.T.get(e.pointerId);if(!v)return;const r=c.getBoundingClientRect(),nx=e.clientX-r.left,ny=e.clientY-r.top,dy=ny-v.y,dx=nx-v.x;v.y=ny;
+  if(ny>v.low||v.top!==undefined&&ny>v.top+8){v.low=ny;v.lx=nx;v.top=undefined;v.arm=1}if(!v.arm)v.top=Math.min(v.top??ny,ny);
+  // (a thumb on its way up is flicking, not steering: it drifts sideways as it goes)
+  if(dy<0&&-dy>Math.abs(dx)*.8)v.ox+=dx;v.x=nx;
+  if(v.arm&&v.low-ny>24&&v.low-ny>Math.abs(nx-v.lx)*.5){v.arm=0;v.top=ny;flick()}});
+const lift=e=>I.T.delete(e.pointerId);c.addEventListener('pointerup',lift);c.addEventListener('pointercancel',lift);c.addEventListener('contextmenu',e=>e.preventDefault());
+c.addEventListener('keydown',e=>{if(!/^(Arrow\w+| )$/.test(e.key))return;e.preventDefault();if(!e.repeat){K[e.key]=1;if(e.key==='ArrowUp'||e.key===' ')flick()}});c.addEventListener('keyup',e=>{K[e.key]=0});c.addEventListener('blur',()=>{for(const k in K)K[k]=0});
+function tick(dt){I.read();step(dt)}
+function loop(m){if(window.__wall?.stop)return;let dt=Math.min(.1,(m-last)/1000||0);last=m;while(dt>0){tick(Math.min(1/60,dt));dt-=1/60}draw();requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+const b=document.getElementById('b');b.onclick=()=>{reset();c.focus({preventScroll:true})};
+window.__wall={I,step,flick,reset,get P(){return P},get G(){return G},get B(){return B},get log(){return log},get t(){return t}};
+}</script></body></html>

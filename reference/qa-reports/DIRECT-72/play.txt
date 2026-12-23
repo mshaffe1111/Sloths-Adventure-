@@ -1,0 +1,6 @@
+sideways               to the top in 18.2 s; knocks 4, bumps on plain 4, petals 3 of 3, corked 1, shoved 1, down a storey 0
+upright                to the top in 18.2 s; knocks 4, bumps on plain 4, petals 3 of 3, corked 1, shoved 1, down a storey 0
+upright-slow           to the top in 21.3 s; knocks 4, bumps on plain 4, petals 3 of 3, corked 1, shoved 2, down a storey 0
+sideways-slow-Easy     to the top in 31.4 s; knocks 5, bumps on plain 9, petals 3 of 3, corked 2, shoved 3, down a storey 1
+small-phone            to the top in 19.4 s; knocks 4, bumps on plain 4, petals 3 of 3, corked 1, shoved 1, down a storey 0
+upright-dawdles        to the top in 28.3 s; knocks 5, bumps on plain 7, petals 3 of 3, corked 2, shoved 2, down a storey 1
