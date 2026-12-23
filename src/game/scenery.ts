@@ -2946,6 +2946,8 @@ export const edgeVignette = (vw: number, vh: number): boolean => vigRings(vw, vh
 export function liftUnderVignette(a: number, x: number, y: number, vw: number, vh: number): number {
   return a / (1 - vignetteAlpha(x, y, vw, vh));
 }
+/** the circle (px of the view) the vignette is quite clear in, for the veil that carries it (zoneArt.ts drawDarkness `even`) */
+export const vignetteRing = (vw: number, vh: number): { x: number; y: number; r: number } => ({ x: vw / 2, y: vh / 2, r: vigRings(vw, vh)[0] < vigRings(vw, vh)[1] ? vigRings(vw, vh)[0] : 0 });
 let vigPic: HTMLCanvasElement | null = null;
 let vigKey = '';
 const vigView = newStillView();
