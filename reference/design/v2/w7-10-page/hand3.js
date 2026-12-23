@@ -5,6 +5,7 @@
 //   drawScratch(k)                    he scratches his chest, slowly; k = seconds, for as long as you call it. drawBack({ lids: 1, smile: 1 }) with it
 //   pokeyScratch(p, k)                Pokey, his hand on his belly, two strokes a second; p as for pokey()
 //   drawSpot(x, y, state, n)          a place to knock on: 'dark', 'lit', 'laid' (n = its number), 'done'. x, y = its middle
+//   drawRingFalls(t)                  the last ring breaks: t = seconds since. All three rings of his chest spring apart, fall, bounce on the floor, roll away. 0 to 3.2 s; after drawRoom3, before Pokey
 //   drawRoad(points, o)               points [[x, y], ...]; o.run 0..1: how far his light has come (left out: no light); o.pale: a road that no longer counts; o.hit [x, y]: where he met Pokey
 const ROOM3={stone:[168,272,26],steps:[[84,146,172],[294,356,172],[50,104,86],[336,390,86]],ledge:[132,308,258],spots:[[24,62],[220,326],[416,62]],up:130,start:[220,26]};
 function drawBlock3(a,b,h,t=22){rr(a,-h,b-a,t,6,'#7d8696',GD);x.fillStyle='#a3adba';x.fillRect(a+3,-h+1,b-a-6,5)}
@@ -30,3 +31,9 @@ function drawRoad(pts,o={}){if(pts.length<2)return;x.save();x.lineCap=x.lineJoin
   if(o.run!==undefined){const L=[0];for(let i=1;i<pts.length;i++)L.push(L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));const v=cl(o.run)*L[L.length-1];let i=1;while(i<L.length-1&&L[i]<v)i++;const q=(v-L[i-1])/((L[i]-L[i-1])||1),a=mix(pts[i-1][0],pts[i][0],q),b=mix(pts[i-1][1],pts[i][1],q)-6;
     x.strokeStyle='#fff1b8';x.lineWidth=5;x.beginPath();pts.slice(0,i).forEach((z,j)=>j?x.lineTo(z[0],z[1]-6):x.moveTo(z[0],z[1]-6));x.lineTo(a,b);x.stroke();x.shadowColor=GOLD;x.shadowBlur=18;el(a,b,7.5,7.5,'#fffbe8')}
   if(o.hit){x.shadowBlur=0;x.strokeStyle='#ff6b57';x.lineWidth=5;x.beginPath();x.arc(o.hit[0],o.hit[1]-40,40,0,7);x.stroke()}x.restore()}
+
+function drawRingFalls(t){if(t<0||t>3.2)return;const cx=220,cy=-92;x.save();
+  if(t<.34){const f=t/.34;x.globalAlpha=1-f*.6;x.strokeStyle='#fff6dc';x.shadowColor=GOLD;x.shadowBlur=30;for(const r of[16,31,46]){x.lineWidth=9;x.beginPath();x.arc(cx,cy,r*(1+f*.12),0,7);x.stroke()}x.restore();return}
+  const v=t-.34;x.globalAlpha=1-cl((t-2.4)/.8);[46,31,16].forEach((r,i)=>{for(let k=0;k<3;k++){const g=.55+(k+.5)*1.733,sx=Math.cos(g)*(60+r*1.5)+(k-1)*26,sy=-150-r-i*30+Math.sin(g)*70,G=760;let px=cx+Math.cos(g)*r+sx*v,y0=cy+Math.sin(g)*r,py=y0+sy*v+G*v*v/2;
+      const tf=(-sy+Math.sqrt(sy*sy+2*G*(-10-y0)))/G;if(v>tf){const w=v-tf,u2=210-i*30,tb=2*u2/G;px=cx+Math.cos(g)*r+sx*tf+sx*.55*w;py=w<tb?-10-u2*w+G*w*w/2:-10}
+      const on=i===2,rot=g*0+(sx>0?1:-1)*v*(5+i*2);x.save();x.translate(px,py);x.rotate(rot);x.translate(-Math.cos(g)*r,-Math.sin(g)*r);x.lineCap='round';x.strokeStyle=GD;x.lineWidth=13;x.beginPath();x.arc(0,0,r,g-.72,g+.72);x.stroke();x.strokeStyle=on?GL:'#4c7f7c';if(on){x.shadowColor=GL;x.shadowBlur=14}x.lineWidth=8;x.beginPath();x.arc(0,0,r,g-.72,g+.72);x.stroke();x.restore()}});x.restore()}

@@ -1,13 +1,13 @@
-// DIRECT-54's round 2 (t-direct-54 e59ff4018), put into the shape of a part by SCOUT-W7. Theirs replaces it as soon as it comes
+// 7-10, round 2 for the shell: made from rule.cjs and draw.js by mk2.py (DIRECT-54). Don't edit here
 const PART2=(()=>{const R=(()=>{// 7-10, round 2: "HE CAN'T GET DOWN HERE. SO I HAVE TO MAKE HIM A HOLE." (idea SCOUT-W7, rule and numbers DIRECT-54, 12-23.) The rule alone, no picture. px, seconds; y up, the upper floor
 // is 0, the lower one -274. The room is SCOUT-W7's drawing (w7-boss2-page/hand.js): 440 wide, slab i from 30 + 76 i.
 // He does what Pokey did, in the same place, one breath later. Only a hop and a punch land; walking he only follows. He never aims.
-//   five slabs are the floor. Where Pokey hops, the hand hops, and that slab goes: it falls straight down and lies there, 34 high, and Pokey can WALK over it
+//   five slabs are the floor. Where Pokey hops, the hand hops, and that slab goes: it falls straight down and lies there, 28 high to his feet, and Pokey can WALK over it
 //   three places to knock on, low on the back wall downstairs, under slabs 0, 2 and 4 (Easy: 0 and 4). Pokey knocks, steps away, and the hand finishes it, if it can get in:
 //   THROUGH A HOLE IT REACHES THAT COLUMN AND ONE TO EACH SIDE (where it is light). In the dark it only knocks on the slab from above, politely: tock
 //   THE FIRST HOP IS FREE AND CAN'T BE MISSED (the lead): he comes in from the left, and a stump, 40 high and steep, lies in his way on the sill
 //   a slab lying on a place covers it: the first knock breaks the slab to pieces, the next one the place
-const G = { breath: 2, breathEasy: 2.5, n: 5, x0: 30, w: 76, deep: 274, thick: 34, lo: 26, hi: 414, loUp: 44, start: -38, stump: [-10, 38, 40], run: 285, hop: 640, up: 1900, dn: 2500, places: [0, 2, 4], placesEasy: [0, 4], reach: 34, near: 46, fall: .42, lies: 34, hearts: 5, safe: 1.4, tum: .7 };
+const G = { breath: 2, breathEasy: 2.5, n: 5, x0: 30, w: 76, deep: 274, thick: 34, lo: 26, hi: 414, loUp: 44, start: -38, stump: [-10, 38, 40], run: 285, hop: 640, up: 1900, dn: 2500, places: [0, 2, 4], placesEasy: [0, 4], reach: 34, near: 46, fall: .42, lies: 28, hearts: 5, safe: 1.4, tum: .7 };
 const slabAt = (x) => Math.max(0, Math.min(G.n - 1, Math.floor((x - G.x0) / G.w))), mid = (i) => G.x0 + (i + .5) * G.w;
 function round2(easy = false) { return { easy, t: 0, x: G.start, in: false, y: 0, vy: 0, air: false, hopped: false, f: 1, go: 0, punch: 0, tum: 0, kick: 0, safe: 0, hearts: G.hearts, lost: 0, again: 0, rolls: 0, whole: Array(G.n).fill(true), lying: Array(G.n).fill(false), fall: [], todo: [], log: [{ t: 0, x: G.start, y: 0 }], broken: Array(G.n).fill(false), won: 0, tocks: 0, hole: false, ev: [] }; }
 const breathOf = (s) => (s.easy ? G.breathEasy : G.breath), placesOf = (s) => (s.easy ? G.placesEasy : G.places), down = (s) => s.y < -60;
@@ -40,8 +40,9 @@ function step(s, dt, dir, hop, punch) { s.t += dt; s.ev.length = 0; if (s.won) {
   for (const q of s.fall) if ((q.t -= dt) <= 0) { s.lying[q.i] = true; if (down(s) && Math.abs(s.x - mid(q.i)) < G.w / 2 + 4) hurt(s, mid(q.i), q.free); } s.fall = s.fall.filter((q) => q.t > 0);
   return s; }
 return { G, slabAt, mid, round2, breathOf, placesOf, down, light, placeAt, lower, step }})();
+// lays SCOUT-W7's drawing (films.js, brow.js, hand.js) behind the rule. Decides nothing.
 const {G:RG,slabAt,round2,breathOf,placesOf,down,light,lower,step}=R;
-let W,H,DPR=1,s=round2(false),cx=null,dust=[],hd,mem=0,wide=0,smile=0,shake=0,I={dir:0,hop:0,punch:0};
+let W,H,DPR=1,easy=false,s=round2(false),last=0,cx=null,dust=[],hd,mem=0,wide=0,smile=0,shake=0,I={dir:0,hop:0,punch:0};
 const fresh=()=>{hd={x:330,act:'stand',walk:0,el:null,tock:null,reach:null,f:-1};cx=null;dust=[];mem=wide=smile=shake=0};
 const puff=(a,b,n=9,w=26)=>{for(let i=0;i<n;i++)dust.push({x:a+(Math.random()-.5)*w*2,y:b,vx:(Math.random()-.5)*170,vy:-60-Math.random()*150,t:.7,r:2.5+Math.random()*4})};
 // where the hand gets in for this deed: the hole it goes through, or -1: it stays upstairs
@@ -57,7 +58,7 @@ function hand(dt){const n=s.todo[0],left=n?n.t-s.t:9;mem-=dt;wide=Math.max(0,wid
 function draw(){T0=s.t;x.fillStyle='#0f1218';x.fillRect(0,0,W,H);x.save();const land=W>H,top=-420,z=land?H/(LOW+50+190):Math.min(W/HW,H/(LOW+60-top)),want=s.in?220:Math.min(220,W/z/2-64);cx=cx===null?want:cx+(want-cx)*.06;
   x.translate(W/2-cx*z+(shake?Math.sin(s.t*90)*shake*.5:0),land?190*z:(H-(LOW+60-top)*z)*.4-top*z);x.scale(z,z);for(let i=-9;i<15;i++)rr(i*110-30,-1200,34,1200,4,'#171b24');
   const gone=s.whole.map(q=>!q),lk=hd.act==='stand'||hd.act==='hop'?hd.x:hd.act==='reach'?hd.to:hd.x;drawBack({look:cl((lk-220)/170,-1,1),wide,smile:cl(smile),rings:s.won?1:2,crack:s.broken.filter(Boolean).length});drawHall(gone);if(land){x.fillStyle='#1a1f28';x.fillRect(-900,0,840,900);x.fillRect(500,0,900,900)}
-  if(!s.in||cx<215)drawStump(RG.stump[0],RG.stump[1],RG.stump[2]);
+  if(!s.in||cx<215)drawStump(...RG.stump);
   const pend=s.todo.filter(d=>d.k==='punch'&&d.down).map(d=>slabAt(d.x));for(const i of placesOf(s))drawPlace(i,s.broken[i]?'done':light(s,i)<0?'dark':pend.includes(i)&&!s.lying[i]?'cracked':'lit');
   for(let i=0;i<5;i++){if(s.lying[i]){if(placesOf(s).includes(i)&&!s.broken[i])drawCovered(i,pend.includes(i)?1:0);else drawSlab(i,{y:LOW-TH})}
     const f=s.fall.find(q=>q.i===i);if(f)drawSlab(i,{y:(LOW-TH)*Math.pow(1-f.t/RG.fall,2)});if(s.whole[i]){const d=s.todo.find(d=>d.k==='hop'&&slabAt(d.x)===i),q=d?1-(d.t-s.t)/breathOf(s):0;drawSlab(i,{crack:d?.25+.75*q:0,shake:d&&d.t-s.t<.3?2:0})}}
@@ -69,4 +70,4 @@ function draw(){T0=s.t;x.fillStyle='#0f1218';x.fillRect(0,0,W,H);x.save();const 
 }
 function tick(dt){step(s,dt,s.won?0:I.dir,I.hop,I.punch);if(s.ev.includes('again'))fresh();I.hop=I.punch=0;hand(dt);for(const d of dust){d.t-=dt;d.x+=d.vx*dt;d.y+=d.vy*dt;d.vy+=520*dt}dust=dust.filter(d=>d.t>0);}
 
- return{name:'Round 2',make:e=>{s=round2(e);fresh();return s},step:(q,dt,I0)=>{I={dir:I0.dir,hop:I0.hop,punch:I0.punch};tick(dt)},draw:(q,w,h)=>{W=w;H=h;draw()},won:()=>s.won>1.8,hearts:()=>s.hole?s.hearts:null,line:()=>''}})();
+return{name:'Round 2',make:e=>{easy=e;s=round2(e);fresh();return s},step:(q,dt,J)=>{I={dir:J.dir,hop:J.hop,punch:J.punch};tick(dt)},draw:(q,w,h)=>{W=w;H=h;draw()},won:()=>s.won>1.8,hearts:()=>s.hole?s.hearts:null,line:()=>''}})();
