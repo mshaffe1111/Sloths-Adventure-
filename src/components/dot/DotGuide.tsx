@@ -1943,7 +1943,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         >
           {art && <canvas ref={bubArt} className="dg-bub-art" aria-hidden="true" />}
           {art ? <span ref={tailRef} className="dg-ptail" aria-hidden="true" style={pieceStyle('tail', TAIL_W)} /> : <span className="dg-tail b" />}
-          {tag && <span className={`dg-tag ${tag === 'Pokey' ? 'pokey' : tag === 'Flicker' ? 'flicker' : tag === 'Butler' ? 'butler' : ''}`}>{tag}</span>}
+          {tag && <span className={`dg-tag ${tag === 'Pokey' ? 'pokey' : tag === 'Flicker' ? 'flicker' : tag === 'Butler' ? 'butler' : tag === 'Otter' ? 'otter' : ''}`}>{tag}</span>}
           <span ref={moreRef} className="dg-more" hidden aria-label="More from Dot after this" />
           <div className="dg-bub-body">
             <p>{l.counted && props.count ? countedText(l.text, props.count.target - props.count.cur) : l.text}</p>

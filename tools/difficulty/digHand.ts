@@ -38,9 +38,10 @@ function toward(g: DigGame, goal: (x: number, y: number) => boolean, fear: numbe
   }
 }
 
-export function play(spec: DigSpec, who: Who, seed: number, cap = 240, kind: Kind = 'short'): DigPlay {
-  const g = new DigGame(spec, seed), r = dice(seed + 1000), H = HANDS[who];
-  let said: Way | null = null, want: Way | null = null, due = 0, stuck = 0, trap: { s: number; side: Way } | null = null, away = 0, t = 0, since = 0;
+/** a hand on this picture: asked once a step, what his thumb says now (its own lateness in it) */
+export function digHand(g: DigGame, who: Who, seed: number, kind: Kind = 'short'): (dt: number) => Way | null {
+  const spec = g.spec, r = dice(seed + 1000), H = HANDS[who];
+  let said: Way | null = null, want: Way | null = null, due = 0, trap: { s: number; side: Way } | null = null, t = 0, since = 0;
   const locked = spec.end === 'face' && spec.rows.some((_, y) => spec.rows[y].includes('@') && g.door && g.stones.some((s) => Math.abs(s.x - g.door!.x) + Math.abs(s.y - g.door!.y) === 1));
   /** how far from the nearest beast this step takes him */
   const run = (w: Way) => Math.min(99, ...g.beasts.filter((b) => b.state === 'walk').map((b) => Math.hypot(b.x - Math.round(g.him.x) - DX[w], b.y - Math.round(g.him.y) - DY[w])));
@@ -102,11 +103,20 @@ export function play(spec: DigSpec, who: Who, seed: number, cap = 240, kind: Kin
     trap = { s: k, side: sides.find((w) => !g.open(hx, hy, w)) ?? sides[0] ?? 'down' };
     return null;
   };
-  for (; t < cap && !g.done; t += DT) {
+  return (dt) => {
     const w = think();
     if (w !== want) { want = w; due = t + r() * H.late * 0.6; }
     if (t >= due) said = want;
-    const x = g.him.x, y = g.him.y;
+    t += dt;
+    return said;
+  };
+}
+
+export function play(spec: DigSpec, who: Who, seed: number, cap = 240, kind: Kind = 'short'): DigPlay {
+  const g = new DigGame(spec, seed), hand = digHand(g, who, seed, kind);
+  let t = 0, away = 0, stuck = 0;
+  for (; t < cap && !g.done; t += DT) {
+    const said = hand(DT), x = g.him.x, y = g.him.y;
     for (const e of g.step(DT, said)) if (e === 'away') away++;
     if (said && g.him.state === 'in' && g.him.x === x && g.him.y === y) stuck += DT;
   }
