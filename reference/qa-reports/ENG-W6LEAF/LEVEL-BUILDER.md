@@ -19,32 +19,43 @@ inDark: [{ who: 'turtle', x: 4600, y: 762 }],
 - **You do not write the light on the water row.** The leaf lays it there itself. The gray needs a bed and banks or roots he can climb, as any lit gray does.
 - **The light goes out from behind him.** It draws in on `last`: unset, its end away from the vine. Put a root or a bank there. A fall is then a swim the right way.
 - Let go, there is a beat (0.5 s, Easy 0.8) before it starts to shut. Caught again, it opens again.
+- The shut roof is drawn over the whole level, at each leaf's `top`, on up out of the picture. At noon it draws away.
 - For the first 0.9 s, while the leaf opens, the vine keeps him: an eager flick does nothing.
 - The first one of a level: over solid ground, the pool beside it. The first heavy one too, so he sees it shut from the bank.
 - First vine from a floor: its foot about 90 px over it.
 - At his flag again: a light leaf he opened is still open, a heavy one is shut, the whole roof stays open.
 
 ## From vine to vine: the hand's numbers
-In 100, who has the next vine: a sure hand / an ordinary one / a child. Flick, thumb kept up. Rough: the habits are guesses. Level with each other, he needs the vines under about 240 px apart.
+How far apart two vines may hang, by how much lower the next one's foot is (Normal):
 
-HANDTABLE
+| The next foot is lower by | 0 | 20 | 40 | 60 | 80 | 100 px |
+|---|---|---|---|---|---|---|
+| **the rows allow, px apart** | 270 | 320 | 355 | 400 | 445 | 495 |
+| the hand still has it at | 240 | 320 | 360 | 440 | 480 | 520 |
+| the hand has lost it at | | | 400 | 480 | 520 | |
 
-- **There is a cliff, not a slope.** Stay 40 px inside it.
-- Wider than about 300 px apart, the picture eases out upright so the next vine shows. Two on are only in view held sideways.
+- Inside that, in 100: a sure hand 99, an ordinary one 93 to 97, a child 81 to 93. Past it, 1 to 3, 8 to 17, 10 to 18. **A cliff, not a slope**, 40 px wide. Easy reaches 15 to 20 px further.
+- Rough: read by the shared hand (1.1) in the real engine, 100 leaps a cell; its habits are guesses. A blank was not reached.
+- So 6-9's wide gap at 440 px needs the next foot 80 px lower. 480 px at 60 lower is refused.
+- **The refusal stands only where nothing else takes him there.** With a root under the next vine the row is let through, for he can jump up from the root.
+- The next vine is always in the picture before he lets go: the view eases wider for it. Two on: only held sideways.
 - To read your own: `npx tsx tools/difficulty/leafHand.ts <toy> [--setting easy] [--chain]`, or `--sweep` for the table.
 
 ## Who sits in the dark: `inDark`
 Two sleepy eyes in the dark; the light falls, and there they are, blinking. They are never a floor: lay a root under them. No light ever on them: refused.
 
 ## The pull together
-He hangs; it opens halfway and sticks; each in `pull` comes 0.85 s after the last; with five, noon is about 6.5 s after he takes hold. His flicks are tugs, and bring the next one
-sooner. Hang the vine near the water: they have to reach it. Give it a light as wide as its pool.
+He hangs; it opens halfway and sticks; each in `pull` comes 0.85 s after the last; with five, noon is about 6.3 s after he takes hold. His flicks are tugs, and bring the next one
+sooner. The heron has its bill on the vine, the turtle has the heron's tail, the calf the turtle's; the manatee takes the vine's end out in front. When it gives, over they go.
+- **Behind the vine, the side away from its light: a root or bank from 56 to 220 px off it**, for the heron and the turtle to dig in on. Refused without. About 300 px of water behind for the calf.
+- In front, 250 px of open water for the manatee. The vine's foot about 100 px over the water. `r` wider than half its pool.
 
 ## The dark
 Lay the row that exists already: `dark: [{ x0, x1, floor }]`. The leaf sets how deep it is, thins it under an open leaf, and lifts it at noon.
 
-## Lines may wait on
-`on: 'roof:open'`, `'roof:shut'`, `'roof:stuck'`, `'roof:noon'`: each the first time it happens.
+## Lines
+- A line laid within 700 px before a vine goes as he first flies off that vine.
+- One may wait on `on: 'roof:open'`, `'roof:shut'`, `'roof:stuck'` or `'roof:noon'`: each comes once.
 
 ## Never
 - A light on the water row with an id beginning `roof:`.

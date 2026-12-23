@@ -243,6 +243,21 @@ test('from one leaf to the next: what the rows credit is what he can do; with th
   assert.ok(far.x > near.x + 80, `the leaf carries him ${Math.round(far.x)} px where the fall is ${Math.round(near.x)}`);
 });
 
+test('hanging, the vine he goes to next is asked into the picture; as he first flies, the lines that led up to it are taken down, and no line further on', () => {
+  toy(PULL_TOY, 'normal', (t) => {
+    const { r, e, q } = t, eng = e as unknown as { camFrame: { x0: number; x1: number } | null; callbacks: { onGuide?: (s: string, n: number, over?: boolean) => void } }, gone: string[] = [], was = eng.callbacks.onGuide;
+    eng.callbacks.onGuide = (s, n, over) => { if (over) gone.push(s); was?.(s, n, over); };
+    hang(t, 0);
+    let seen = 0;
+    run(r, 1.2, {}, () => { if (eng.camFrame && eng.camFrame.x0 < r.p.x && eng.camFrame.x1 > q.leaves[1].vine.x + 30) seen++; });
+    assert.ok(seen > 25, `${seen} frames of 36`);
+    assert.deepEqual(gone, [], 'he hangs: the line stays');
+    r.frame(FLICK);
+    run(r, 0.2, { right: true });
+    assert.deepEqual(gone, [LEAF_WORDS.low], 'he flies: it goes');
+  });
+});
+
 test('the rows: every bad one throws, in words; the toys are right on both settings', () => {
   type R = { vine: { x: number; top: number; foot: number }; light: { x: number; r: number; last?: number }; kind: RoofLeafRow['kind']; shuts?: number; pull?: RoofLeafRow['pull'] };
   const build = (f: (r: R, L: DirectLayout, d: InDark[]) => void, s: Setting = 'normal') => {
