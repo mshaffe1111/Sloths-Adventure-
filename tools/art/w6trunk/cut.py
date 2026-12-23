@@ -1,5 +1,5 @@
 """World 6's climbing trunk: World 5's painted great trunk (assets/props/w5-props.webp, trunkTall, 220 x 460), its flat top broken off jagged and its bark
-toned to the mangroves' gray brown, its roots going on into the earth. One picture, game px x 1.  python3 tools/art/w6trunk/cut.py   (writes src/assets/w6/trunk.webp)"""
+toned to the gray wood of World 6's kit (each stage's hour of day is laid on it in the game), its roots going on into the earth. One picture, game px x 1.  python3 tools/art/w6trunk/cut.py   (writes src/assets/w6/trunk.webp)"""
 import os
 from PIL import Image, ImageDraw, ImageFilter, ImageChops
 R = os.path.join(os.path.dirname(__file__), '..', '..', '..')
@@ -13,9 +13,9 @@ for y in range(im.height):
         if not p[3]: continue
         l = 0.3 * p[0] + 0.59 * p[1] + 0.11 * p[2]
         if p[1] > p[0] * 1.02 and p[1] > p[2] * 1.15: px[x, y] = (int(p[0] * 0.62), int(p[1] * 0.68), int(p[2] * 0.6), p[3]); continue
-        k = 0.52
+        k = 0.84
         c = [l * k + v * (1 - k) for v in p[:3]]
-        px[x, y] = (int(c[0] * 0.80), int(c[1] * 0.80), int(c[2] * 0.82), p[3])
+        px[x, y] = (int(c[0] * 0.84), int(c[1] * 0.83), int(c[2] * 0.83), p[3])
 # the top, broken: splinters of their own heights, the pale wood inside showing along the break
 Z = 4
 edge = [(40, 44), (50, 30), (55, 37), (62, 9), (69, 31), (75, 25), (82, 46), (90, 33), (97, 40), (106, 16), (113, 35), (121, 29), (127, 47), (136, 22), (143, 38), (150, 4), (157, 27), (163, 34), (170, 46)]
@@ -48,7 +48,7 @@ def root(p0, p1, p2, w0, tone):
     d.line(big(L + Rr[::-1] + L[:1]), fill=(38, 26, 18, 255), width=int(3 * Z), joint='curve')
     d.polygon(big(L + Rr[::-1]), fill=tone)
     d.line(big([((a[0] + 2 * b[0]) / 3, (a[1] + 2 * b[1]) / 3) for a, b in zip(L, Rr)][3:15]), fill=tuple(min(255, c + 26) for c in tone[:3]) + (170,), width=int(1.6 * Z), joint='curve')
-A, B = (92, 70, 53, 255), (82, 61, 45, 255)
+A, B = (82, 69, 59, 255), (73, 61, 52, 255)
 # (the thin ones first, the thick over them: each leaves the flare it grows from and bends away, none straight down like a claw)
 for r_ in [((66, 456), (40, 478), (18, 474), 9, B), ((160, 456), (184, 484), (206, 478), 9, B), ((100, 460), (112, 492), (88, 512), 10, B), ((136, 474), (166, 488), (172, 510), 8, B),
            ((58, 444), (62, 482), (34, 500), 17, A), ((128, 440), (124, 488), (146, 520), 20, A), ((178, 440), (172, 480), (198, 502), 15, A), ((92, 444), (86, 480), (66, 520), 15, A)]: root(*r_)

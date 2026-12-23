@@ -3098,7 +3098,9 @@ export function drawProtoScene(
     // (ENG-W6HERD: World 6's own broken mangrove, splinters at its top and roots at its foot: w6TrunkArt.ts)
     if (kitWorld === 6 && !cut && !st.pillars) {
       ctx.restore();
-      if (drawW6Trunk(ctx, v.x, top, bottom, 74, vy0, vy1)) continue;
+      // (a ledge over its top: no break stands up through it. Under a plank, thin, it stops behind the plank itself; a bough hides its tuck)
+      const lid = platforms.find((p) => !p.broken && v.x >= p.x && v.x <= p.x + p.width && Math.abs(v.topY - p.y) < 8);
+      if (drawW6Trunk(ctx, v.x, under ?? (lid && lid.style !== 'branch' ? lid.y + 6 : top), bottom, 74, vy0, vy1, under !== undefined || !!lid)) continue;
       ctx.save();
       ctx.beginPath();
       ctx.rect(v.x - tw, top, tw * 2, end - top);
