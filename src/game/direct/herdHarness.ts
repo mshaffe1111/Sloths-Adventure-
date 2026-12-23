@@ -5,7 +5,7 @@
  *   6-75 'neighbours'  one new neighbour at a time over CLEAR water (a miss is a swim): a manatee who never sinks (stand still on her: the yawn),
  *                      turtles that hold him and go under, a calf that swims there and back, a heron that lifts him to a high ledge, caimans asleep, one yawning at each end; then the
  *                      same four over GRAY, one that drifts among them
- *   6-76 'herd'        a ride on one manatee; a low arch, learned over clear; then the herd over gray: three hops, the turtle diving early and the next one coming late, an arch while two go by, a drop, a long leap to the calf, and a great breath up to a high bank;
+ *   6-76 'herd'        a ride on one manatee; a low arch, learned over clear; then the herd over gray: three hops, the turtle diving early and the next one coming late, an arch while two go by, a drop, a long leap to the calf, an otter up out of the gap past her, and a great breath up to a high bank;
  *                      five yawns, left to right, and the calf's, late
  */
 import type { DirectLayout, Floor, Setting } from './lay.ts';
@@ -113,6 +113,8 @@ export function herdToyLayout(setting: Setting, even = false): DirectLayout {
       {
         name: 'C the herd', x0: T.h0 - 260, x1: T.width, floors: [ground(T.plan.x1, T.plan.x1 + 620, HIGH), ground(T.plan.x1 + 620, T.width)], flags: [{ x: T.h0 - 220, floor: LAND }],
         water: [{ kind: 'gray', x0: T.h0, x1: T.plan.x1, y: TOP, bed: BED }], herds: [T.herd],
+        // (the otter comes up between the last two, and goes along with them: ringsUp.ts, ENG-W6A)
+        rings: [{ at: 'herd', herd: 1, x0: T.h0 + 20, x1: T.plan.x1 - 20, up: 'otter' }],
         says: [{ x: T.h0 - 400, text: HERD_WORDS.run, warn: true, on: HERD_NEAR, passX: T.h0 + 200 }, { x: T.h0, text: HERD_WORDS.breath, warn: true, on: BREATHES, unless: LIFTED }, { x: T.h0, text: HERD_WORDS.over, story: 'Dot', on: HERD_YAWNED }],
       },
     ],

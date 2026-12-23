@@ -35,7 +35,7 @@ Every row is checked as it is laid; a bad one throws and says why. `neighbours: 
 
 ## Never
 - A bank or ledge that two jumps reach where she should lift him. It throws. Flown: 192 px over her back on Normal, **210 on Easy**.
-- One wide ring by itself near a back: in World 6 that means somebody is coming up. Rings go only by a gap where he may stand and wait, with every back near it holding.
+- One wide ring by itself near a back: in World 6 that means somebody is coming up. **The one place for it in a herd is the gap between its last two backs**: `rings: [{ at: 'herd', herd: 1, x0, x1, up: 'otter' }]` in the beat (ringsUp.ts, ENG-W6A; `herd` counts from 0), and it goes along with them. The back he waits on there holds 3 s or more.
 - A clock over his head, or a second danger, while a back counts under him.
 - A back as the only way over clear water: he swims there, and she is a kindness.
 - Anything of your own on `art: 'kit'` floors: they belong to the pieces.
