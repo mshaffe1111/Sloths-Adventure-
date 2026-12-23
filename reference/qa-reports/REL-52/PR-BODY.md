@@ -44,6 +44,9 @@ read with all the games in one shared browser, which made long frames of its own
 | 4-9 sideways | 15.7 > 18.2 | 25.7 > 30.2 | 1.0% > 2.8% | 0.0% > 0.1% | 0 > 0 | 0.70 / 0.68 |
 
 - **Open: 5-4 upright is over the bar**, 1.42 times 4-3's middle frame, and no faster than live there; its slow frames are fewer.
+- **Open: one stop at the change of light in World 5, on 0.10.19 too.** Between two frames the picture stands still once: 200 to 300 ms in 5-1 upright (267 sideways, one
+  run) and 200 to 267 ms in 5-2 upright (REL-51, real clock, one page). The table above counts drawing time and does not show it. The cure is built (100 to 117 ms) and comes
+  with the next release.
 - **4-9 is slower than 0.10.19's**, 1.48 times upright and 1.16 sideways: the tower has far more on it. Upright it stands just under the bar.
 - **4-9's far cloud:** nothing is drawn under its solid part any more; 12 of 241 million pixels differ, by 1 of 255, inside the cloud: no difference a person can see. (REPORTED by ENG-SPIREFOOT, accepted by the lead.)
 - **On 5-1 and 5-4 the older test player in this release gives up at two spots; the newer one, run on the same version, finishes 20 of 20.** (The lead, on `4f2bc1710`, Normal, a kid and an adult, seeds 1 to 5: the older one 4 of 10 and 3 of 10 home, stopping at x 2,340 and x 2,415, the two spots 0.10.19's PR named. The newer one comes with the next release.)
