@@ -2,7 +2,8 @@
  * THE BOTS ON 7-3's ONE ROAD (ENG-W6LIGHTS, by the lead's order 12-23; direct/chairWallHarness.ts 'road'): castBots' five on the real engine, both settings, from the bird to the door: two carvings they go
  * into (pictureSkill.ts, played by ENG-W7DIG's pictureHand.ts) and the walls their own order makes (chairSkill.ts). One line a run: how long, where the time went, what a wrong chair cost. A run PASSES
  * when it is at the door with no rescue. The stage's clock stands while he is in a carving (castBots' time leaves it out): the time here is the whole one, both. The toy is found by id while the run lasts (realPlay.ts withFixtureConfig).
- *   npx tsx tools/inspect/roadBots.ts [--seeds 1-12] [--bots kid,adult,child,middle,expert] [--part 1/4] [--json]
+ *   --road dig | dig-short | dig-second | dig-deep | dig-three: ENG-W7DIG's digs (7-6) and the halls that fall, in place of it.
+ *   npx tsx tools/inspect/roadBots.ts [--road chairs] [--seeds 1-12] [--bots kid,adult,child,middle,expert] [--part 1/4] [--json]
  */
 import '../../src/game/headlessDom.ts';
 import { castRun, CAST_BOTS } from './castBots.ts';
@@ -10,19 +11,22 @@ import { withFixtureConfig } from '../../src/game/realPlay.ts';
 import { DIRECT_LEVELS } from '../../src/game/direct/registry.ts';
 import { threadFixtureLevel } from '../../src/game/threadFixtureStage.ts';
 import { CHAIR_WALL_TOY, chairWallLayout } from '../../src/game/direct/chairWallHarness.ts';
+import { DIG_TOY, digHallLayout, isDig } from '../../src/game/direct/digHarness.ts';
 import { picturesOf } from './pictureSkill.ts';
 import { chairsOf } from './chairSkill.ts';
 
 const arg = (k: string, d: string) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
-const [a, b] = arg('--seeds', '1-12').split('-').map(Number), seeds = Array.from({ length: (b ?? a) - a + 1 }, (_, i) => a + i), bots = arg('--bots', Object.keys(CAST_BOTS).join(',')).split(','), [part, parts] = arg('--part', '1/1').split('/').map(Number), json = process.argv.includes('--json');
+const [a, b] = arg('--seeds', '1-12').split('-').map(Number), seeds = Array.from({ length: (b ?? a) - a + 1 }, (_, i) => a + i), bots = arg('--bots', Object.keys(CAST_BOTS).join(',')).split(','), [part, parts] = arg('--part', '1/1').split('/').map(Number), json = process.argv.includes('--json'), road = arg('--road', 'chairs'), id = road === 'chairs' ? CHAIR_WALL_TOY : DIG_TOY;
+if (road !== 'chairs' && !isDig(road)) throw new Error(`no road '${road}'`);
+const lay = (s: 'normal' | 'easy', seed: number) => (road === 'chairs' ? chairWallLayout(s, 'road', undefined, seed) : digHallLayout(s, road, seed));
 let runs = 0, passes = 0, j = 0;
 for (const bot of bots) for (const setting of ['normal', 'easy'] as const) {
   if (!CAST_BOTS[bot]?.[setting] || j++ % parts !== part - 1) continue;
   const times: number[] = [], outs: number[] = [], fell: string[] = [], wrongs: number[] = [], bad: string[] = [];
   for (const seed of seeds) {
     // (each seed its own giants: the carvings' seed is the run's)
-    DIRECT_LEVELS[CHAIR_WALL_TOY] = { id: CHAIR_WALL_TOY, layouts: [{ normal: chairWallLayout('normal', 'road', undefined, seed), easy: chairWallLayout('easy', 'road', undefined, seed) }] };
-    const r = withFixtureConfig(threadFixtureLevel(CHAIR_WALL_TOY), () => castRun(bot, setting, CHAIR_WALL_TOY, seed)), P = picturesOf(), C = chairsOf();
+    DIRECT_LEVELS[id] = { id, layouts: [{ normal: lay('normal', seed), easy: lay('easy', seed) }] };
+    const r = withFixtureConfig(threadFixtureLevel(id), () => castRun(bot, setting, id, seed)), P = picturesOf(), C = chairsOf();
     const inside = P.reduce((t, q) => t + q.seconds, 0), whole = r.time + inside;
     runs++; if (r.pass) { passes++; times.push(Math.round(whole)); outs.push(P.filter((q) => !q.done).length); wrongs.push(C.wrong); fell.push(...C.fell); }
     const line = `${bot} ${setting} ${seed}: ${r.pass ? 'PASS' : `FAIL ${r.end}`} ${whole.toFixed(0)} s, ${r.time.toFixed(0)} of them outside; carvings ${P.map((q) => `${q.seconds.toFixed(0)}${q.done ? '' : '-'}`).join(' ') || 'none'}; climbs ${C.climbs}, falls ${C.falls}${C.falls ? ` (${C.fell.join('; ')})` : ''}, wrong ones ${C.wrong}; rescues ${r.rescues}, lives ${r.lives}`;

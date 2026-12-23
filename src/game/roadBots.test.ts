@@ -7,13 +7,15 @@ import { withFixtureConfig } from './realPlay.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { CHAIR_WALL_TOY, chairWallLayout } from './direct/chairWallHarness.ts';
+import { DIG_TOY, digHallLayout } from './direct/digHarness.ts';
 import { handOf, orderFor, PICTURE_SKILL, picturesOf } from '../../tools/inspect/pictureSkill.ts';
 import { CHAIR_SKILL, chairsOf } from '../../tools/inspect/chairSkill.ts';
 
-const road = (bot: string, setting: 'normal' | 'easy', seed: number) => {
-  const was = DIRECT_LEVELS[CHAIR_WALL_TOY];
-  DIRECT_LEVELS[CHAIR_WALL_TOY] = { id: CHAIR_WALL_TOY, layouts: [{ normal: chairWallLayout('normal', 'road', undefined, seed), easy: chairWallLayout('easy', 'road', undefined, seed) }] };
-  try { return { r: withFixtureConfig(threadFixtureLevel(CHAIR_WALL_TOY), () => castRun(bot, setting, CHAIR_WALL_TOY, seed)), pics: picturesOf(), chairs: chairsOf() }; } finally { if (was) DIRECT_LEVELS[CHAIR_WALL_TOY] = was; else delete DIRECT_LEVELS[CHAIR_WALL_TOY]; }
+type S = 'normal' | 'easy';
+const road = (bot: string, setting: S, seed: number, id = CHAIR_WALL_TOY, lay = (s: S) => chairWallLayout(s, 'road', undefined, seed)) => {
+  const was = DIRECT_LEVELS[id];
+  DIRECT_LEVELS[id] = { id, layouts: [{ normal: lay('normal'), easy: lay('easy') }] };
+  try { return { r: withFixtureConfig(threadFixtureLevel(id), () => castRun(bot, setting, id, seed)), pics: picturesOf(), chairs: chairsOf() }; } finally { if (was) DIRECT_LEVELS[id] = was; else delete DIRECT_LEVELS[id]; }
 };
 
 for (const [bot, setting, seed] of [['child', 'easy', 2], ['middle', 'normal', 2], ['expert', 'normal', 2]] as const) test(`${bot}, ${setting}: from the bird to the door, both carvings done, both climbs climbed`, () => {
@@ -27,6 +29,12 @@ test('a child who is put out of a carving goes in again, and comes to the door',
   assert.ok(pics.some((q) => !q.done), 'he was put out of none: take another seed');
   assert.ok(r.pass && r.rescues === 0, `${r.end}, ${r.rescues} rescues`);
   assert.deepEqual(pics.filter((q) => q.done).map((q) => q.wall), [0, 1]);
+});
+// (both were rescued once: the first before a dig he paced in front of, the second at a hall's way out, where he turned round)
+for (const [kind, bot] of [['dig', 'expert'], ['dig-deep', 'expert']] as const) test(`${kind}, ${bot}: he digs, walks out of the hall that fell, and on to the door`, () => {
+  const { r, pics } = road(bot, 'normal', 1, DIG_TOY, (s) => digHallLayout(s, kind, 1));
+  assert.ok(r.pass && r.rescues === 0, `${r.end}, ${r.rescues} rescues`);
+  assert.deepEqual(pics.map((q) => q.done), [true]);
 });
 test('without the skill for the chairs nobody comes to the door', () => {
   CHAIR_SKILL.on = false;
