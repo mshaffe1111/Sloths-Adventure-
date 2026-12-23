@@ -225,6 +225,8 @@ export interface RoomsHost {
   on?(box: RoomBox, secs: number): void;
   /** [ENG-W5F] is the golden orchid post at (x, floor) still a rest for this miss (asked once a miss: an Easy bud is spent by it) */
   rest?(x: number, floor: number): boolean;
+  /** has that post given its orchid and its rest (only asks) */
+  spent?(x: number, floor: number): boolean;
   say(text: string): void;
   sfx(kind: 'pop' | 'ring' | 'free'): void;
 }
@@ -257,6 +259,9 @@ export class W5Rooms {
   private crowdDone = false;
   /** how long he has stood on the floor of the crowd's spot (s) */
   private stood = 0;
+  /** THE GOLDEN DOOR: the room whose door in every miss goes back to now, his orchid picked, while he has a room that shares it before him (-1 none): the orchid
+   *  hangs over it (w5RoomsLook.ts), so he sees why he is there (the lead, 12-23) */
+  golden = -1;
   /** the room he left last, and how long ago (s) */
   left = { room: -1, t: 0 };
   /** WHERE A LINE IS SAID (GuideLine.room, ENG-W5T): the room he is in, or the way between two rooms (-1, then -2, ...: each its own place) */
@@ -381,6 +386,7 @@ export class W5Rooms {
   step(dt: number, h: RoomsHost): void {
     if (this.crowd) return this.stepCrowd(dt, h);
     const p = h.player, rooms = this.row.rooms, mine = rooms[this.at];
+    this.golden = this.goldenDoor(h);
     // (flung at a side faster than the side is deep, he was through it in one frame, out of the room and falling: he is held first. Set down far off, by a life
     //  lost or a lift, he is not)
     if (mine && p.y > mine.top - 90 && p.y < mine.bottom + ROOM.under + ROOM.clear) {
@@ -436,6 +442,15 @@ export class W5Rooms {
     const g = this.row.shared?.find((q) => q.rooms.includes(this.row.rooms[i].id ?? ''));
     const ks = g ? g.rooms.map((id) => this.row.rooms.findIndex((r) => r.id === id)) : [];
     return !g || ks[0] === i || (h.rest?.(g.post.x, g.post.floor) ?? true) ? [i] : ks;
+  }
+
+  private goldenDoor(h: RoomsHost): number {
+    for (const g of this.row.shared ?? []) {
+      if (!h.spent?.(g.post.x, g.post.floor)) continue;
+      const ks = g.rooms.map((id) => this.row.rooms.findIndex((r) => r.id === id)), l = this.left.room;
+      if (ks.includes(this.at) || (this.at < 0 && l < ks[ks.length - 1])) return ks[0];
+    }
+    return -1;
   }
 
   private sendBack(why: MissWhy, h: RoomsHost): void {

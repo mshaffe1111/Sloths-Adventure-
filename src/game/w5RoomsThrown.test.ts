@@ -36,3 +36,17 @@ for (const s of ['normal', 'easy'] as Setting[]) {
     } finally { setDifficulty('normal'); }
   });
 }
+
+test('his orchid picked: the shared door wears it for as long as a miss leads there, and a miss goes to that door; the crux keeps its own', () => {
+  const sim = new RealPlay('5-9', 1), e = sim.e as unknown as { w5: W5Play; dare: { posts: Array<{ phase: string }> } }, rooms = e.w5.rooms!, id = (q: string) => rooms.row.rooms.findIndex((r) => r.id === q);
+  const into = (q: string) => { const r = rooms.row.rooms[id(q)]; sim.stand(r.door.x, r.door.floor); for (let k = 0; k < 10; k++) sim.frame(); assert.equal(rooms.at, id(q)); return r; };
+  const missed = () => { rooms.miss('fall'); for (let k = 0; k < 3; k++) sim.frame(); return rooms.row.rooms[rooms.at].id; };
+  for (const q of ['same', 'view2', 'last', 'answered']) { into(q); assert.equal(rooms.golden, -1, `${q}: the orchid still on its post`); assert.equal(missed(), q); }
+  e.dare.posts[0] = { ...e.dare.posts[0], phase: 'bare' };
+  for (const q of ['same', 'view2', 'last']) { into(q); assert.equal(rooms.golden, id('same'), `${q}: the gold over the first door`); assert.equal(missed(), 'same'); }
+  into('answered');
+  assert.equal(rooms.golden, -1, 'the crux: no gold');
+  assert.equal(missed(), 'answered');
+  into('round');
+  assert.equal(rooms.golden, -1, 'nor in a room before the post');
+});
