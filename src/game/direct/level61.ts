@@ -172,6 +172,8 @@ function lay61(s: Setting): { layout: DirectLayout; marks: Marks61 } {
         ...curve(4555 + D, 3, 85, (u) => 90 + 80 * Math.sin(u * Math.PI)), ...curve(4960 + D, 3, 110, (u) => 10 - LEAP * Math.sin(u * Math.PI)),
       ],
     }],
+    // (THE ONE JOKE OF THE LONG SWIM: an otter asleep on his back, a clam on his chest, over the deepest dive, so that he is looked at from below. He hurts nobody)
+    naps: [{ x: 3330 + D }],
     // (over the boards, from the ledge: this way down)
     petals: [petal(W0 + 80, WALK.up, 90)],
     says: [
@@ -197,7 +199,7 @@ function lay61(s: Setting): { layout: DirectLayout; marks: Marks61 } {
   const b6 = wall6 + 260, s6 = b6 + 230, q6 = row(s6, 5, E.stump, g + 4, 24), c6 = q6.end + 280;
   beat('6b the otter who sat', b6, q6.end, {
     floors: [ground(b6, s6, 60)], water: [gray(s6, q6.end, q6.roots)], rings: [{ at: [q6.gaps[1], q6.gaps[3]], turn: 0.6, up: 'otter' }, { at: q6.gaps[5], up: 'otter' }],
-    sits: [{ from: q6.gaps[2], stump: (q6.roots[2].x0 + q6.roots[2].x1) / 2 }], says: [dot(s6 - 60, LINES_61.sat, { on: SITTER_SEEN, passX: c6 })],
+    sits: [{ from: q6.gaps[2], stump: (q6.roots[2].x0 + q6.roots[2].x1) / 2, near: 1050, stay: 4 }], says: [dot(s6 - 60, LINES_61.sat, { on: SITTER_SEEN, passX: c6 })],
     petals: [petal(q6.gaps[0], 24, 104), petal(q6.gaps[4], 24, 104), petal((q6.roots[4].x0 + q6.roots[4].x1) / 2, 24)],
   });
   // 6c TWO ROADS: low roots with otters, or up the step and over by the boughs, where a miss falls through to the gray
