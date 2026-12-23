@@ -1,0 +1,2 @@
+first carving: 120 orders, 360 questions, nobody to put beside the right one: 0; somebody already climbed has to serve: 60; a hop of four columns in it: 90
+second carving: 24 orders, 72 questions, nobody to put beside the right one: 0; somebody already climbed has to serve: 8; a hop of four columns in it: 9
