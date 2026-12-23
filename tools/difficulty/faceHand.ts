@@ -9,7 +9,7 @@ import { pathToFileURL } from 'node:url';
 import { DT, type Pad, type RealPlay } from '../../src/game/realPlay.ts';
 import { chairToy } from '../../src/game/direct/chairsToy.ts';
 import { FACE_ROW as T, FACE_TOY, THREE, faceToyLayout } from '../../src/game/direct/faceHarness.ts';
-import { BREATH_TRY, setBreath } from '../../src/game/faceStone.ts';
+import { BREATH_TRY, tryBreath } from '../../src/game/faceStone.ts';
 import { FaceWatch } from '../../src/game/faceWatch.ts';
 import type { FacePiece } from '../../src/game/pieces/facePiece.ts';
 import { HANDS, HABITS, type Who } from './hand.ts';
@@ -18,8 +18,7 @@ type Setting = 'normal' | 'easy';
 export const NAMES = ['stone 1', 'stone 2', 'face A', 'face B'];
 export interface Play { done: boolean; seconds: number; /** asks of 2 and A over the one each needs */ extra: number; drops: number; watch: FaceWatch; /** B's stone came level with A's top this long after he got there (s; - before) */ gap: number | null; /** frames his body was in a rising stone's, and where */ inStone: number; where: string[] }
 export function toySim(setting: Setting, breath: number): { sim: RealPlay; piece: FacePiece } {
-  setBreath(null);
-  setBreath(setting === 'easy' ? { easy: breath } : { normal: breath, easy: Math.max(breath, 2) });
+  tryBreath(setting, breath);
   const sim = chairToy(FACE_TOY, faceToyLayout, setting);
   return { sim, piece: (sim.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'face') as unknown as FacePiece };
 }
@@ -38,7 +37,7 @@ export function play(setting: Setting, breath: number, who: Who, seed: number, c
     eye?.(sim, piece);
     for (const s of stones) if (sim.p.y > s.y + 8 && sim.p.y - 40 < s.y + s.height && sim.p.x + 19 > s.x + 6 && sim.p.x - 19 < s.x + s.width - 6) { inStone++; where.push(`stone at ${s.x} top ${Math.round(s.y)}: he is at ${Math.round(sim.p.x)},${Math.round(sim.p.y)} vx ${Math.round(sim.p.vx)} vy ${Math.round(sim.p.vy)} ${sim.p.grounded ? `on ${on()}` : 'in the air'}`); }
     if (topAt < 0 && piece.runs[2].phase === 'rest' && on() === piece.rows[2].stone) topAt = sim.t;
-    if (gap === null && piece.runs[3].up >= T.rise && topAt >= 0) gap = sim.t - topAt;
+    if (gap === null && piece.runs[3].up >= T.tall && topAt >= 0) gap = sim.t - topAt;
   };
   const wait = (s: number) => { for (let k = 0; k < s / DT; k++) frame({}); };
   const see = () => wait(HABITS.see + rnd() * H.late);
@@ -51,7 +50,7 @@ export function play(setting: Setting, breath: number, who: Who, seed: number, c
       const block = sim.platforms.find((q) => !q.broken && (q.height >= 50 || (d > 0 && q.id === piece.rows[3].ask)) && p.y > q.y + 6 && p.y - 48 < q.y + q.height && (d > 0 ? q.x >= p.x : q.x + q.width <= p.x) && (d > 0 ? q.x - p.x : p.x - q.x - q.width) < 70);
       if (p.grounded) {
         air = 0; second = false;
-        if (block && p.y - block.y < 175) {
+        if (block && p.y - block.y < 160) {
           if (bump < 0) bump = rnd() * H.late * HABITS.flick;
           bump -= DT;
           if (bump < 0) { pad.press = pad.jump = true; bump = -1; }
@@ -60,7 +59,7 @@ export function play(setting: Setting, breath: number, who: Who, seed: number, c
         air += DT;
         // (a flick held as long as his are; the second one only when he comes down short of its top)
         pad.jump = second || air < HABITS.hold;
-        if (!second && block && p.y - block.y > 8 && p.vy > (p.y - block.y > 60 ? -40 : 60)) { pad.press = true; second = true; }
+        if (!second && block && p.y - block.y > 8 && p.y - block.y < 160 && p.vy > (p.y - block.y > 60 ? -40 : 60)) { pad.press = true; second = true; }
       }
       frame(pad);
     }
@@ -87,20 +86,23 @@ export function play(setting: Setting, breath: number, who: Who, seed: number, c
   }
   // 3: A, up on B, A's lift; at the top he looks for B's; across; to the way out
   const past = () => sim.p.x > THREE.far + 10 && sim.p.y < F - T.high + 20;
-  for (let k = 0; k < 8 && !past() && !out(); k++) {
+  for (let k = 0; !past() && !out(); k++) {
     topAt = -1; gap = null;
-    // (back for another try he waits till every eye is shut: hopping home over the wall he often comes down on B, and that asks it before A)
-    if (k) { settle(THREE.a); for (let s = 0; s < 14 && (piece.runs[2].phase !== 'shut' || piece.runs[3].phase !== 'shut'); s += DT) frame({}); see(); }
+    // (back for another try he goes straight home to A, over a sleeping B, and asks as soon as he is there)
     go(k ? -1 : 1, stood(piece.rows[2].ask));
     // (up on B: he means to stand on it, so his thumb comes off over it)
-    go(1, () => on() === piece.rows[3].ask || (!sim.p.grounded && sim.p.x > T.three + T.b - 30), 5);
-    for (let s = 0; s < 1 && !sim.p.grounded; s += DT) frame({});
+    //  (run past in front of it, he turns round for it once)
+    for (let t = 0; t < 2 && on() !== piece.rows[3].ask; t++) {
+      if (t) go(-1, () => sim.p.x < T.three + T.b - 60 && sim.p.grounded, 2);
+      go(1, () => on() === piece.rows[3].ask || (!sim.p.grounded && sim.p.x > T.three + T.b - 30) || sim.p.x > T.three + T.b + 60, 5);
+      for (let s = 0; s < 1 && !sim.p.grounded; s += DT) frame({});
+    }
     see();
     if (go(1, stood(piece.rows[2].stone), 4)) {
       settle(THREE.a);
       for (let s = 0; s < 8 && piece.runs[2].phase !== 'rest' && on() === piece.rows[2].stone; s += DT) frame({});
       // (now and then he goes without looking)
-      if (rnd() >= 1 / H.early) for (let s = 0; s < 1.9 && piece.runs[3].up < T.rise - 70; s += DT) frame({});
+      if (rnd() >= 1 / H.early) for (let s = 0; s < 1.9 && piece.runs[3].up < T.tall - 70; s += DT) frame({});
       see();
       go(1, () => on() === piece.rows[3].stone || past(), 3);
       settle(THREE.b);
@@ -109,8 +111,9 @@ export function play(setting: Setting, breath: number, who: Who, seed: number, c
     }
     if (past()) break;
     // (behind the wall: B's stone at rest under him. Up the step, back over the wall)
-    for (let s = 0; s < 14 && (piece.runs[2].phase !== 'shut' || piece.runs[3].phase !== 'shut'); s += DT) frame({});
     if (sim.p.x > THREE.wall) {
+      // (B's stone, if it is up, stands between him and home: that one he has to wait for)
+      for (let s = 0; s < 14 && piece.runs[3].phase !== 'shut'; s += DT) frame({});
       drops++;
       go(1, () => sim.p.grounded && sim.p.x > THREE.far && sim.p.y < F - 100, 4);
       // (off the step's edge with a jump, the second at its top, till he is over the wall)

@@ -1,6 +1,6 @@
 /**
  * Stills of THE STONES WITH A FACE (ENG-W7FACE; direct/faceHarness.ts) on the real page at phone size, upright 390x844 and sideways 844x390, 2x:
- *   node tools/engine/faceshoot.mjs <out dir> <scene: one|two|three|peek> [port] [easy]
+ *   node tools/engine/faceshoot.mjs <out dir> <scene: one|two|three> [port] [easy]
  * (w5hshoot.mjs's harness.) Each shot's line: his place and every stone's state.
  */
 import { spawn } from 'node:child_process';
@@ -89,8 +89,7 @@ const SCENES = {
     await h.shot('2e-rest', st);
     // trodden on without asking: it looks back at the one he should ask
     await till(h, 1, 'shut', 0, 20000);
-    await h.stand(1800, 1000, 100);
-    await h.stand(1720, 1000, 200);
+    await h.stand(1668, 1000, 200);
     await kb.down('ArrowRight');
     for (let i = 0; i < 60 && !(await h.read(() => window.__engine().pieces.find((q) => q.kind === 'face').runs[1].peek > 0)); i++) await h.step(34);
     await kb.up('ArrowRight');
@@ -107,14 +106,14 @@ const SCENES = {
     await h.shot('3b-A-heard', st);
     await kb.down('ArrowUp');
     await h.step(200);
-    for (let i = 0; i < 30 && (await h.read(() => window.__engine().player.x)) < 2745; i++) await h.step(34);
+    for (let i = 0; i < 30 && (await h.read(() => window.__engine().player.x)) < 2712; i++) await h.step(34);
     await kb.up('ArrowUp');
     await kb.up('ArrowRight');
     await till(h, 3, 'breath');
     await h.step(34);
     await h.shot('3c-B-heard', st);
     await kb.down('ArrowRight');
-    for (let i = 0; i < 40 && (await h.read(() => window.__engine().player.x)) < 2905; i++) await h.step(34);
+    for (let i = 0; i < 40 && (await h.read(() => window.__engine().player.x)) < 2848; i++) await h.step(34);
     await kb.up('ArrowRight');
     await till(h, 2, 'move', 0.7);
     await h.shot('3d-A-moving', st);
@@ -123,10 +122,14 @@ const SCENES = {
     for (let i = 0; i < 60 && (await h.read(() => window.__engine().pieces.find((q) => q.kind === 'face').runs[3].up)) < 200; i++) await h.step(34);
     await h.shot('3f-B-level', st);
     await kb.down('ArrowRight');
-    for (let i = 0; i < 40 && (await h.read(() => window.__engine().player.x)) < 3060; i++) await h.step(34);
+    for (let i = 0; i < 40 && (await h.read(() => window.__engine().player.x)) < 2965; i++) await h.step(34);
     await kb.up('ArrowRight');
     await till(h, 3, 'rest', 0.3);
     await h.shot('3g-B-up', st);
+    // back at the start of it: come down on a sleeping B, it asks nothing
+    await h.read(() => { const e = window.__engine(); e.pieces.find((q) => q.kind === 'face').respawn(e.pieceHost); });
+    await h.stand(2740, 940, 1400);
+    await h.shot('3h-B-asleep-under-him', st);
   },
 };
 

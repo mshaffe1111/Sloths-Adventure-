@@ -63,7 +63,7 @@ export function drawFaceStone(ctx: CanvasRenderingContext2D, x: number, y: numbe
   ctx.fillStyle = RAISED;
   for (const d of [-1, 1]) {
     ctx.beginPath();
-    ctx.ellipse(mid + d * (P.cheekX + 2 * s), y + P.cheekY, 11 + 5 * s, 8 + 5 * s, 0, 0, Math.PI * 2);
+    ctx.ellipse(mid + d * (Math.min(P.cheekX, w / 2 - 18) + 2 * s), y + P.cheekY, 11 + 5 * s, 8 + 5 * s, 0, 0, Math.PI * 2);
     ctx.fill();
   }
   const by = y + P.browY - 3 * s - 5 * look.start + 7 * look.strain, bh = 9 + 4 * s;

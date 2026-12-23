@@ -21,7 +21,7 @@ const srv = http.createServer((q, r) => {
   fs.createReadStream(f).pipe(r);
 });
 await new Promise((r) => srv.listen(0, '127.0.0.1', r));
-const url = arg('url', `http://127.0.0.1:${srv.address().port}/`), [setting, breath] = arg('breath', 'normal:1.5').split(':');
+const url = arg('url', `http://127.0.0.1:${srv.address().port}/`), [setting, breath] = arg('breath', 'normal:2.0').split(':');
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] });
 let bad = 0;
 const loaded = new Map();
@@ -51,28 +51,28 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([na
     await page.waitForTimeout(500);
     await shot('3-breath');
     await until((q) => q.on === q.ids[1][0] || q.r[1][0] === 'breath', 20);
-    // (over the three small stones)
-    await until((q) => q.x > 1550);
+    // (over the two small stones)
+    await until((q) => q.x > 1535);
     await kb.down('ArrowUp'); await page.waitForTimeout(260); await kb.up('ArrowUp');
-    await until((q) => q.on === q.ids[1][1] || q.x > 1770, 6);
+    await until((q) => q.on === q.ids[1][1] || q.x > 1725, 6);
     await kb.up('ArrowRight');
     await until((q) => q.r[1][0] === 'rest');
     await kb.down('ArrowRight');
     await until((q) => q.r[2][0] === 'breath');
-    await until((q) => q.x > 2650);
+    await until((q) => q.x > 2640);
     await kb.down('ArrowUp'); await page.waitForTimeout(230); await kb.up('ArrowUp');
-    await until((q) => q.x > 2745);
+    await until((q) => q.x > 2712);
     await kb.up('ArrowRight');
     await until((q) => q.r[3][0] === 'breath', 4);
     await page.waitForTimeout(150);
     await shot('4-two-faces');
     await kb.down('ArrowRight');
-    await until((q) => q.x > 2900);
+    await until((q) => q.x > 2848);
     await kb.up('ArrowRight');
     await until((q) => q.r[2][0] === 'rest');
     await until((q) => q.r[3][1] > 170);
     await kb.down('ArrowRight');
-    await until((q) => q.x > 3040);
+    await until((q) => q.x > 2965);
     await kb.up('ArrowRight');
     await until((q) => q.r[3][0] === 'rest');
     await kb.down('ArrowRight');

@@ -7,14 +7,14 @@ import { threadFixtureLevel, buildThreadFixtureStage } from './threadFixtureStag
 import { FACE_ROW, FACE_TOY, THREE, faceToyLayout } from './direct/faceHarness.ts';
 import { layDirect } from './direct/lay.ts';
 import { play } from '../../tools/difficulty/faceHand.ts';
-import { BREATH_TRY, FACE, breathNow, faceFaults, faceLook, setBreath, stoneLook } from './faceStone.ts';
+import { BREATH_TRY, FACE, breathNow, faceFaults, faceLook, setBreath, stoneLook, tryBreath } from './faceStone.ts';
 import { PORTRAIT_VIEW_W } from './cameraFollow.ts';
 import { FaceWatch } from './faceWatch.ts';
 import type { FacePiece } from './pieces/facePiece.ts';
 import type { Setting } from './direct/lay.ts';
 
 const ALL = (['normal', 'easy'] as const).flatMap((s) => BREATH_TRY[s].map((b) => [s, b] as const));
-const set = (s: Setting, b: number) => { setBreath(null); setBreath(s === 'easy' ? { easy: b } : { normal: b, easy: Math.max(2, b) }); };
+const set = tryBreath;
 function toy(s: Setting, b: number): { sim: RealPlay; piece: FacePiece } {
   set(s, b);
   const sim = chairToy(FACE_TOY, faceToyLayout, s);
@@ -24,8 +24,8 @@ const run = (sim: RealPlay, pad: Pad, until: () => boolean, cap = 20) => { const
 
 test('the breath is one number a setting, changed while it runs, and Easy is never shorter than Normal', () => {
   setBreath(null);
-  assert.deepEqual([breathNow(false), breathNow(true)], [1.5, 2]);
-  assert.throws(() => setBreath({ normal: 2.5 }), /never shorter/);
+  assert.deepEqual([breathNow(false), breathNow(true)], [2, 2.5]);
+  assert.throws(() => setBreath({ normal: 3 }), /never shorter/);
   for (const [s, b] of ALL) { set(s, b); assert.equal(breathNow(s === 'easy'), b); }
   setBreath(null);
 });
@@ -113,7 +113,7 @@ test('stone 2: both stones open their eyes on the same frame; watched from the f
     sim.frame({});
     assert.deepEqual([faceLook(r).open, stoneLook(r).open], [1, 1], `${s} ${b}`);
     run(sim, {}, () => r.phase === 'rest');
-    assert.equal(by(sim, l.stone).y, F - FACE_ROW.rise);
+    assert.equal(by(sim, l.stone).y, F - FACE_ROW.tall);
     assert.equal(sim.p.y, F, 'without him');
     run(sim, {}, () => r.phase === 'shut');
     assert.equal(by(sim, l.stone).y, F);
@@ -122,7 +122,7 @@ test('stone 2: both stones open their eyes on the same frame; watched from the f
 
 test('an answering stone trodden on without asking looks back at its asker for under a second, and does not move', () => {
   const { sim, piece } = toy('normal', 1), r = piece.runs[1], l = piece.rows[1];
-  sim.stand(FACE_ROW.two + FACE_ROW.lift - 85, F);
+  sim.stand(FACE_ROW.two + FACE_ROW.lift - 66, F);
   run(sim, { right: true }, () => r.peek > 0);
   assert.equal(stoneLook(r).open, 1);
   assert.equal(faceLook(r).open, 0, 'the asker sleeps on');
@@ -146,6 +146,41 @@ test('face B is a choice: he may run on past it, and hopped on to it hears him',
   run(sim, { jump: true, right: true }, () => sim.p.x > b - 20);
   run(sim, {}, () => piece.runs[3].phase === 'breath', 2);
   assert.equal(sim.p.y, F - FACE_ROW.up);
+});
+
+test('face B sleeps till A hears him, wakes on that frame, and sleeps again once A\'s stone is up: come down on asleep it asks nothing', () => {
+  const { sim, piece } = toy('normal', 2), A = piece.runs[2], B = piece.runs[3], b = FACE_ROW.three + FACE_ROW.b;
+  sim.stand(b, F - FACE_ROW.up);
+  sim.wait(1);
+  assert.deepEqual([B.phase, B.asleep, faceLook(B).open], ['shut', true, 0]);
+  assert.equal(piece.log.length, 0, 'it asks nothing');
+  sim.stand(FACE_ROW.three - 100, F);
+  run(sim, { right: true }, () => A.phase === 'breath');
+  assert.deepEqual([B.asleep, faceLook(B).open > 0.5], [false, true], 'awake on the same frame');
+  run(sim, {}, () => A.phase === 'rest');
+  sim.frame({});
+  assert.ok(B.asleep);
+  const far = faceToyLayout('normal');
+  far.beats[2].faces![1].after = 'C';
+  assert.throws(() => layDirect(threadFixtureLevel(FACE_TOY), far, 'normal'), /no face laid before it/);
+});
+
+test('no stone is skipped: his highest double jump off a small stone, off B, and off the wall itself, does not get up without the stone', () => {
+  for (const s of ['normal', 'easy'] as const) {
+    const { sim, piece } = toy(s, 2);
+    for (const [x0, x1, up, goal] of [[FACE_ROW.two + FACE_ROW.hops[0], FACE_ROW.two + FACE_ROW.hops[1] + 16, FACE_ROW.hopH, FACE_ROW.two + FACE_ROW.lift + 60], [FACE_ROW.three + FACE_ROW.b - 40, FACE_ROW.three + FACE_ROW.b + 56, FACE_ROW.up, THREE.wall], [THREE.wall + 2, THREE.wall + 18, FACE_ROW.tall, THREE.far]] as const) {
+      for (let x = x0; x <= x1; x += 8) for (let two = 5; two < 20; two += 3) {
+        piece.respawn((sim.e as unknown as { pieceHost: Parameters<FacePiece['respawn']>[0] }).pieceHost);
+        sim.stand(x, F - up);
+        sim.frame({ right: true, press: true, jump: true });
+        for (let i = 0; i < 50; i++) {
+          sim.frame({ right: true, jump: true, press: i === two });
+          assert.ok(!(sim.p.x > goal - 20 && sim.p.y <= F - (goal === THREE.far ? FACE_ROW.high : FACE_ROW.tall) + 1), `${s}: from x ${x}, up ${up}, the second jump at frame ${two}`);
+          if (sim.p.grounded && i > 4) break;
+        }
+      }
+    }
+  }
 });
 
 test('nobody is under a stone: put in its way as it comes down it waits, and goes on when he has gone', () => {
@@ -187,11 +222,11 @@ test('behind the wall he is not stuck: up the step and back over, at both settin
 test('an answer out of an upright view from the ask is not laid, nor one with no ground under it', () => {
   const floors = [{ x0: 0, x1: 2000, y: F }], at = (x: number) => faceFaults({ x: 400, floor: F, rise: 200, answer: { x, floor: F } }, floors, 1400);
   assert.deepEqual(at(400 + FACE_ROW.lift), []);
-  assert.deepEqual(at(400 + FACE.ahead + 60), []);
-  assert.match(at(400 + FACE.ahead + 90).join(), /out of an upright view/);
+  assert.deepEqual(at(400 + FACE.ahead - 60), []);
+  assert.match(at(400 + FACE.ahead - 50).join(), /out of an upright view/);
   assert.match(at(1990).join(), /no floor laid/);
   const far = faceToyLayout('normal');
-  far.beats[1].faces![0].answer!.x += 160;
+  far.beats[1].faces![0].answer!.x += 60;
   assert.throws(() => layDirect(threadFixtureLevel(FACE_TOY), far, 'normal'), /out of an upright view/);
   assert.ok(FACE.ahead < PORTRAIT_VIEW_W * 0.7);
 });

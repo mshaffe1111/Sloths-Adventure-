@@ -13,7 +13,7 @@ import { setDifficulty } from '../game/difficulty.ts';
 import { DIRECT_LEVELS } from '../game/direct/registry.ts';
 import { FACE_TOY, faceToyLayout } from '../game/direct/faceHarness.ts';
 import { threadFixtureLevel } from '../game/threadFixtureStage.ts';
-import { BREATH_START, BREATH_TRY, setBreath } from '../game/faceStone.ts';
+import { BREATH_START, BREATH_TRY, tryBreath } from '../game/faceStone.ts';
 import { FaceWatch } from '../game/faceWatch.ts';
 import { sound } from '../game/audio.ts';
 import type { FacePiece } from '../game/pieces/facePiece.ts';
@@ -39,6 +39,7 @@ export default function App() {
   const now = React.useRef(pick);
   const [open, setOpen] = React.useState(false);
   const [done, setDone] = React.useState(false);
+  const [told, setTold] = React.useState(true);
   const [log, setLog] = React.useState(false);
   const [plays, setPlays] = React.useState<Kept[]>(load);
   const [muted, setMuted] = React.useState(sound.isMuted);
@@ -61,10 +62,9 @@ export default function App() {
     keep();
     engine.current?.stop();
     now.current = p;
-    setPick(p); setOpen(false); setDone(false); setLog(false);
+    setPick(p); setOpen(false); setDone(false); setLog(false); setTold(true);
     setDifficulty(p.setting);
-    setBreath(null);
-    setBreath(p.setting === 'easy' ? { easy: p.breath } : { normal: p.breath, easy: Math.max(BREATH_START.easy, p.breath) });
+    tryBreath(p.setting, p.breath);
     watch.current = new FaceWatch();
     input.clearAll();
     const none = () => {};
@@ -89,6 +89,7 @@ export default function App() {
       const e = engine.current as unknown as Inside | null, f = e?.pieces.find((q) => q.kind === 'face') as unknown as FacePiece | undefined;
       if (!e || !f || e.gameTime === seen) return;
       seen = e.gameTime;
+      if (f.log.length) setTold(false);
       watch.current.step(f, e.player, e.standingOnId, e.platforms, e.gameTime);
     };
     raf = requestAnimationFrame(look);
@@ -102,6 +103,7 @@ export default function App() {
       <canvas ref={canvas} className="ft-canvas" />
       {!done && <ControlSwitch inputEngine={input} world={7} />}
       <button type="button" className="ft-chip" aria-expanded={open} onClick={() => setOpen(!open)}>{pick.breath.toFixed(1)}</button>
+      {told && !done && !log && <p className="ft-line">Step on a face and see what it does.</p>}
       {open && (
         <div className="ft-card ft-pick" role="dialog" aria-label="The breath">
           {(['normal', 'easy'] as const).map((s) => (
@@ -149,6 +151,7 @@ const CSS = `
 .ft button:focus-visible { outline: 3px solid #26262b; outline-offset: 2px; }
 .ft button.wide { flex: 1; }
 .ft .ft-chip { position: absolute; z-index: 80; left: calc(env(safe-area-inset-left, 0px) + 10px); top: calc(env(safe-area-inset-top, 0px) + 10px); opacity: 0.75; }
+.ft-line { position: absolute; z-index: 60; left: 50%; transform: translateX(-50%); top: calc(env(safe-area-inset-top, 0px) + 72px); width: max-content; max-width: calc(100% - 32px); margin: 0; text-align: center; pointer-events: none; font-size: 19px; padding: 6px 14px; border-radius: 12px; background: rgba(255, 255, 255, 0.88); }
 .ft-card { background: #fff; border-radius: 14px; padding: 12px; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25); }
 .ft-pick { position: absolute; z-index: 80; left: calc(env(safe-area-inset-left, 0px) + 10px); top: calc(env(safe-area-inset-top, 0px) + 62px); display: grid; gap: 8px; }
 .ft-row { display: flex; gap: 8px; align-items: center; }

@@ -6,7 +6,7 @@
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { Platform } from '../types.ts';
 import { sound } from '../audio.ts';
-import { FACE, breathNow, faceLook, stoneLook, newFaceRun, stepFace, type FaceEvent, type FaceLaid, type FaceRun } from '../faceStone.ts';
+import { FACE, breathNow, faceLook, stoneLook, newFaceRun, stepFace, drowse, type FaceEvent, type FaceLaid, type FaceRun } from '../faceStone.ts';
 import { drawDust, drawFaceStone, drawGroove, drawOwnGroove } from '../faceArt.ts';
 import { liftOver } from '../puzzlePlay.ts';
 
@@ -41,6 +41,7 @@ export class FacePiece implements StagePiece {
     this.rows.forEach((l, i) => {
       const r = this.runs[i], s = this.stone[i];
       if (!s) return;
+      if (l.after !== undefined) drowse(r, this.runs[l.after]);
       const rides = p.grounded && host.standingOnId === l.stone;
       const held = !rides && r.phase === 'back' && liftOver(s, l.baseY, p.x, p.y) && p.x + HALF > s.x + 1 && p.x - HALF < s.x + s.width - 1;
       const ev = stepFace(l, r, dt, p.grounded && host.standingOnId === l.ask, held, breathNow(host.easy), l.ask !== l.stone && rides);

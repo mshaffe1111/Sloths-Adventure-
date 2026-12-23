@@ -1005,7 +1005,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const kinds = new Set<string>();
   const wantRows: Array<WantLaid & { beat: string }> = [];
   const parades: ParadeRow[] = [], halls: HallRow[] = [];
-  const friendRows: Array<FriendsRow & { beat: string }> = [], friends: FriendsLaid[] = [], faces: FaceLaid[] = [];
+  const friendRows: Array<FriendsRow & { beat: string }> = [], friends: FriendsLaid[] = [], faces: FaceLaid[] = [], faceIds = new Map<string, number>();
   const threads: Thread[] = [], fuses: Fuse[] = [], eyes: EyePair[] = [];
   const frogLines: FrogLine[] = [], walkers: BeatScript[] = [];
   const lianas: Vine[] = [], pods: PodColumn[] = [], caps: Platform[] = [], ledges: ListeningLedge[] = [], checked: CheckedLedge[] = [];
@@ -1112,7 +1112,9 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     for (const f of b.faces ?? []) {
       const bad = faceFaults(f, L.beats.flatMap((q) => q.floors ?? []), L.height);
       if (bad.length) throw new Error(`direct level ${config.id}: beat '${b.name}': ${bad.join('; ')}`);
-      faces.push(layFace(f, (q) => { const pl = { id: pid++, ...q } as Platform; platforms.push(pl); return pl; }));
+      if (f.after !== undefined && !faceIds.has(f.after)) throw new Error(`direct level ${config.id}: beat '${b.name}': the face at x ${f.x} waits for '${f.after}', and no face laid before it has that name`);
+      if (f.id !== undefined) faceIds.set(f.id, faces.length);
+      faces.push(layFace(f, (q) => { const pl = { id: pid++, ...q } as Platform; platforms.push(pl); return pl; }, f.after !== undefined ? faceIds.get(f.after) : undefined));
     }
     if (b.friends) {
       // (its steps and its light's ledge laid now, broken: not there until each friend lands, friends.ts)
