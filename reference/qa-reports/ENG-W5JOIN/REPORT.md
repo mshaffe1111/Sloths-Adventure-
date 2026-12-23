@@ -1,8 +1,9 @@
 # ENG-W5JOIN: one base for every World 5 level
 
-**STATE (12-22, 11:30 PM ET): the branch tip is J7 `50bc1c35a302302ac1b4ca1afa02194c9959b901` plus three things of this lane: 5-2's armchair (e186bb7f5), the medals (e3ecf5f2e, 1d1b60fc8) and
-OLD-PIECES.md.** J7 = release 0.10.20 (b55860112d5d4a2d44584588e85be481201fef40) with 5-5 to 5-9. NOT a release, nothing goes to main. What is proven and what is not: "J7" below. NEXT: J7.1 at 1:00 AM,
-one join of the levels whose lanes say the look is done. All work stops before 2:00 AM 12-23 (Matt); this lane by 1:45. A pushed join is never rewritten.
+**STATE (12-23, 1:30 AM ET, STOPPED for the night): J7.1 IS OUT: `1e98c9f6942d09bb6448e080625ad0e476ec8283`** (code; later commits on the branch are reports). Release 0.10.20 with 5-5 to 5-9 looked at again. NOT a
+release, nothing goes to main. What is proven, red and not in it: "J7.1" below. NEXT WORK DAY, when Matt says so (the lead's order): 1. release 0.10.20's candidate into this tip
+(it holds World 5's flag glow, 4f2bc1710), 2. ENG-W5D's b89e3d260 (floorsee, farSky), then DIRECT-57's eb2dc1b1fef39239895dedb1c43a79aff0d2a6f4 (REPORTED: w5RealReachEasy 7 cured, level57.ts only), 3. heroMidRead 5 and 7, each with one line on why its read is safe; then the reds there; the seven test files and the code no stage lays (OLD-PIECES.md); clipcheck, kbdcheck and
+paintcheck; the whole suite on one head; then "To finish release B". A pushed join is never rewritten.
 
 ## For the level builder: what is new in J1 (rows on a `DirectLayout` beat, `src/game/direct/lay.ts`; the maker throws on a fault)
 1. **Polite chairs** `chairs: [{ x0, x1, floor, at: [x, ...], id }]`: one hard floor with 110 px of bark past both ends; no soft, flag or
@@ -263,6 +264,38 @@ With ENG-W5D; the test is not to be loosened.
 - On 1b7f4d35f (without ENG-W5G's tree): 22 test files, 21 green. Cured: botsRoomSkills, leap, moonRow, softRow, bloomRow, trolleyRail, waitLine, levels, gen2's game proofs.
 - On d314d640e: tsc; greatTree, lightHold, levelHolds, w5LightOnce, w5Rude 59 of 59; drawcheck of 5-9 and 5-49: 5-9 sideways still 36.75, 5-49 12.7 (it swings with the particles in the air).
 - NOT RUN on J6.1: the lock, the toys, the rest of drawcheck, the bots on the levels, the page, World 5's other tests, the whole suite.
+
+## J7.1: `1e98c9f6942d09bb6448e080625ad0e476ec8283`
+**What is in it, on J7:** 5-5 0ea1d80d5, 5-6 507304ec2, 5-7 3f1e67360, 5-8 8b650b261, 5-9 8eefa1f70; ENG-W5D's df3418c8e (no card over a live danger) and 46afd8456 (the door's words); ENG-LIGHT's
+36a81ecbe; REL-51's c3918fa2f with e3d276853 (the change of light, one strip at a time); ENG-LAIRDRAW's f6bf2c2d0; and this lane's medals, 2-8's flags, the 25 test files and the cures below.
+
+**What each clash settled**
+- scenery.ts, 5-5's light and 5-7's: ENG-LIGHT's file, which holds DIRECT-55's cure word for word and his own fade.
+- w5MoonLook.ts, a moon step's post, 5-8's and 5-9's: with ground under it, 5-8's rooted tree; with none, 5-9's stump hung on silk where rooms lie stacked, and else down into the dark as it was.
+- stripInkData.ts measured again (202 strips): REL-51 ships each strip's first painted row as data, and 5-7 brought new strips.
+- registry.ts: 5-6 stood before 4-9 in the levels' list since an earlier join of mine (helpAt.test 3); now in its place.
+- tools/gen2/curate.ts: the toy world keeps its own height and the way it runs; it took them from 5-7, now a tower (curate.test 5).
+
+| check | on | result |
+|---|---|---|
+| tsc | 1e98c9f69 | PASS |
+| generality, build, chunkcheck, artcheck, knowncheck | c9460dc33 (after it only 5-8's level file changed) | PASS |
+| the lock against 0.10.20 | c9460dc33 | 3264 builds, 102 stages. Moved: 5-5 to 5-9; 2-8 (flags; Easy's hearts); 5-1 to 5-4 `helpAt` and 5-2's collectibles, accepted by the lead on J7. Nothing else |
+| drawcheck 5-1, 5-5 to 5-9, 2-8, both ways up | 1e98c9f69 | PASS, 14 of 14 |
+| reach search, 5-1 to 5-9 | Normal c9460dc33; Easy the same, 5-8's last change perhaps in it | Normal 10 of 10. Easy 9 of 10: 5-7, a 12 px slab (x 2060 to 2072, y 2700) level with the floor beside it that he walks over and never stands on; shrine and pickups reached. DIRECT-57 is told |
+| five bots, seeds 1 to 3 (the expert Normal only) | 1e98c9f69 | 5-5, 5-6, 5-8, 5-9: 27 of 27. 5-7: 26 of 27 (kid, Normal, seed 1: fell back 3 times at x 1,568, lifted once, finished) |
+| 5-6's lines (linesSaid.ts, not the page) | c9460dc33 | all come up but the last, "That was the rudest thing you've ever said."; DIRECT-56 saw it on the page (REPORTED) |
+| the whole suite, STOPPED at 1:29 AM by the clock | files run between 12:32 and 1:29 AM on 9d73d7cff, 77028dd40 or 1e98c9f69, not all on one head | of 1,098 files: 858 green (6,199 cases), 9 red (named below), 5 cut off by their time limit (heldBots, stageQuality, vineSelfSwing, w1Overhang, w5ReachPieces), 224 not run, all of them the generator's (gen2/); w5RealReach and its Easy are the row above. Every file: logs/j7.1/suite.txt |
+| NOT run | | clipcheck, kbdcheck, paintcheck; no frame time of this lane's |
+
+**Red, by name:** w5RealReachEasy 7 (above); stageQuality's time test (5-9 at 68 s, the model; last seen on 7d381621b, cut off on J7.1); heroMidRead 5 and 7 (two lists kept by name: ENG-W5T changed a listed line of engine.ts, ENG-W5E's
+linesSaid.ts is a caller not listed; the lead's yes is needed to list them); realPlay 8 (the 4-8 pit, the test's number); the 12 old-piece cases (w5Fair 9, w5Lips 4, w5Order 4, w5Play 2, w5QA5 1 and 4,
+w5QA6 11, w5SpiderView 1 to 5).
+**5-7's frame time** 1.95x and 1.73x of 4-3 (REPORTED by DIRECT-57, before its limbs were made lighter): in J7.1 for the look only, not to go out before it is under the bar (the lead).
+**Not in J7.1:** World 5's flag glow (it is in 0.10.20's candidate, 4f2bc1710: the next join).
+
+**Looked at** (pics/J7.1-asked.png, J7.1-moon-steps.png): 5-9's butlers stand on DIRECT-56's limb on vines and its tables have legs, the same pieces as 5-6's; 5-7's climb and 5-5's trunk climb stand right. 5-6 and 5-8
+lay no plain climb.
 
 ## J7
 What each clash settled: level49, 51, 53 and 54 are 0.10.20's files whole (so ENG-W5E's later places for lines in 5-3 and 5-4, be5dba3ce and 2d75b02d5, are NOT in); level52 is release B's (a heart and two
