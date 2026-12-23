@@ -69,6 +69,12 @@ test('planted: what is counted: 4.1 s of nothing is red and 3.9 is not; many sho
 });
 
 test('planted: holding still while the ears are up is doing; the walk before them, the free time after and another place are not', () => {
-  const at = (phase: string, x: number, more: object = {}, clock = NaN) => watched([{ kind: 'basket', rows: [{ row: { x0: 100, x1: 900, ...more }, phase, clock }] } as never], x);
+  const at = (phase: string, x: number, more: object = {}, clock = NaN) => watched([{ kind: 'basket', rows: [{ row: { x0: 100, x1: 900, ...more }, phase, clock }] } as never], x, 0);
   assert.deepEqual([at('ears', 500), at('look', 500), at('free', 500), at('look', 950), at('free', 500, { sweep: {} }, 1), at('free', 500, { sweep: {} })], [true, true, false, false, true, false]);
+});
+
+test('planted: rings in the gap before him are something to do, from the first ring till it is down again; still water, a ring two gaps on and one a storey under him are not', () => {
+  const at = (phase: string, x: number, y = 0) => watched([{ kind: 'rings', now: [{ x: 500, y: 0, phase }] } as never], x, y);
+  assert.deepEqual(['rings', 'rise', 'hang', 'drop', 'quiet'].map((q) => at(q, 400)), [true, true, true, true, false]);
+  assert.deepEqual([at('rings', 500 + PACE.rings - 1), at('rings', 500 - PACE.rings), at('rings', 250), at('rings', 400, 320)], [true, false, false, false]);
 });

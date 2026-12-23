@@ -1,26 +1,25 @@
 /**
- * GRAY OVER A FLOOR CLOSE UNDER IT (ENG-W6MUD; DIRECT-63's find on 6-1, the lead, 12-23): where he can stand knee deep in the gray it takes nothing from him, and then the next
- * gap does. So he sees before he steps in that it is no floor: slow fat bubbles swell and pop at its top. (Once he stands in it, pieces/openWaterPiece.ts stepAnkles says no.)
- * A picture only: nothing here is a rule, and nothing deep ever bubbles.
+ * GRAY OVER A FLOOR CLOSE UNDER IT (ENG-W6MUD; DIRECT-63's find on 6-1, the lead, 12-23): a sunken limb seen through gray that has just turned looks like a floor, and it is none:
+ * the gray has whoever stands there (openWater.ts GRAY_HOLD). So he is told before he steps in: slow fat bubbles swell and pop at its top. (Once he is in it,
+ * pieces/openWaterPiece.ts has bubbles at his feet.) A picture only: nothing here is a rule.
  *
- * No level names it: it is wherever a floor lies nearer under the gray than the depth at which gray has him (openWater.ts GRAY_UNDER). Clear water the mud comes through has them
- * only where the mud has got to. None where rings warn of something coming up, and none in a level with a herd: there bubbles at
- * a nose mean "she goes under now".
+ * No level names it: it is wherever a floor lies over his ankles but near under the gray. The open deep has none. Clear water the mud comes through has them only where the mud
+ * has got to. None where rings warn of something coming up, and none in a level with a herd: there bubbles at a nose mean "she goes under now".
  */
-import { GRAY_UNDER, graySwum, type OpenWaterRow } from './openWater.ts';
+import { GRAY_ANKLE, graySwum, type OpenWaterRow } from './openWater.ts';
 import { grayTones, stamp } from './openWaterArt.ts';
 import { skyHourKey, thin } from './skyHours.ts';
 import type { GeneratedStage } from './stageGenerator.ts';
 
-/** `apart`: one place each so many px of open gray; `swell`: how long one grows, `gone`: its pop, `beat`: from one at a place to the next there (s); `shy`: this far from any rings (px) */
-export const GRAY_BUBBLE = { w: 34, h: 20, apart: 64, swell: 2, gone: 0.3, beat: 2.6, shy: 260 } as const;
+/** `apart`: one place each so many px of open gray; `swell`: how long one grows, `gone`: its pop, `beat`: from one at a place to the next there (s); `shy`: this far from any rings (px); `under`: a floor this far down still looks like one to stand on (px) */
+export const GRAY_BUBBLE = { w: 34, h: 20, apart: 64, swell: 2, gone: 0.3, beat: 2.6, shy: 260, under: 60 } as const;
 
 /** a place one comes up at, again and again: over the floor at `floor`, in water `row` */
 export interface BubblePlace { x: number; row: number; floor: number }
 
 type Water = Pick<GeneratedStage, 'platforms' | 'ringsUp' | 'neighbours'> & { openWater?: readonly OpenWaterRow[] };
-/** a floor he stands on so near under the gray that it has not got him */
-const near = (floor: number, y: number): boolean => floor > y + 4 && floor <= y + GRAY_UNDER;
+/** a floor so near under the gray that he may take it for one to stand on */
+const near = (floor: number, y: number): boolean => floor > y + GRAY_ANKLE && floor <= y + GRAY_BUBBLE.under;
 
 /** every place in a level's gray, left to right */
 export function bubblePlaces(stage: Water): BubblePlace[] {
