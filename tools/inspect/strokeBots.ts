@@ -24,7 +24,7 @@ withFixtureConfig(threadFixtureLevel(id), () => {
     for (let seed = a; seed <= (b ?? a); seed++) {
       const r = castRun(bot, setting, id, seed, input);
       runs++; times.push(Math.round(r.time));
-      if (r.pass) { ok++; passes++; } else console.log(JSON.stringify({ toy: id, bot, setting, seed, end: r.end, time: Math.round(r.time), rescues: r.rescues, lives: r.lives, hits: r.hits, putBacks: r.putBacks }));
+      if (r.pass) { ok++; passes++; } else console.log(JSON.stringify({ toy: id, bot, setting, seed, end: r.end, time: Math.round(r.time), rescues: r.rescues, lives: r.lives, hits: r.hits, putBacks: r.putBacks, rescueXs: r.rescueXs, rescueWhat: r.rescueWhat }));
     }
     console.log(`${id} ${bot} ${setting}: ${ok}/${times.length} PASS, times ${times.join(',')} s`);
   }

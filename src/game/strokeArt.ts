@@ -224,7 +224,7 @@ export function stampInked(ctx: Ctx, pic: HTMLCanvasElement, x: number, y: numbe
 
 // ───────────── lianas
 /** one hanging liana of the world's own, baked once in ink and in colour: its leafy head, a middle that is laid again and again, its end */
-const LIANA = { w: 210, up: 56, len: 520, head: 150, mid: 90, foot: 100, /** the loop at the end of the painted one (px from its end) */ loop: 130 } as const;
+const LIANA = { w: 210, up: 56, len: 420, head: 150, mid: 90, foot: 130 } as const;
 let liana: { ink: HTMLCanvasElement; paint: HTMLCanvasElement } | null = null;
 export function warmLiana(): boolean {
   if (liana) return true;
@@ -232,12 +232,6 @@ export function warmLiana(): boolean {
   if (!paint || !ink || !a || !b) return false;
   a.scale(DENSE, DENSE);
   if (!drawSwingLianaArt(a, { x: LIANA.w / 2, topY: LIANA.up, bottomY: LIANA.up + LIANA.len, id: 2 }, 0)) return false;
-  // (the painted one ends in a loop, and in black on white paper that is a noose: it tapers away over it, as every end does here)
-  const end = LIANA.up + LIANA.len - LIANA.loop, f = a.createLinearGradient(0, end - 74, 0, end);
-  f.addColorStop(0, 'rgba(0, 0, 0, 0)'); f.addColorStop(1, 'rgba(0, 0, 0, 1)');
-  a.globalCompositeOperation = 'destination-out';
-  a.fillStyle = f;
-  a.fillRect(0, end - 74, LIANA.w, 400);
   if (!inkOf(paint, b)) return false;
   liana = { ink, paint };
   return true;
@@ -259,7 +253,7 @@ export function drawInkLiana(ctx: Ctx, x: number, top: number, len: number, ang:
   lay(-L.up, 0, -L.up, L.up);
   lay(0, head, 0, head);
   for (let i = 0; i < n; i++) lay(L.head, L.head + L.mid, head + i * h, h);
-  lay(L.len - L.loop - L.foot, L.len - L.loop, len - foot, foot + 10);
+  lay(L.len - L.foot, L.len + 8, len - foot, foot + 8);
   ctx.restore();
 }
 

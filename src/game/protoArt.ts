@@ -677,6 +677,8 @@ const LIANA_FIT: Record<number, { ax: number; strand: number; capT: number; capB
   2: { ax: 0.54, strand: 0.25, capT: 0.33, capB: 0.24, lift: 0 },
   3: { ax: 0.5, strand: 0.25, capT: 0.28, capB: 0.12, lift: 0.04 },
   4: { ax: 0.55, strand: 0.15, capT: 0.12, capB: 0.28, lift: 0.04 },
+  // (its loose end: LOOSE_END, the caps are shares of the picture without its loop)
+  6: { ax: 0.5, strand: 0.22, capT: 0.24, capB: 0.32, lift: 0.04 },
 };
 const LIANA_DEFAULT = { ax: 0.5, strand: 0.22, capT: 0.16, capB: 0.16, lift: 0.04 };
 let lianaTops = true;
@@ -686,6 +688,27 @@ export function setLianaTops(on: boolean) {
 }
 /** worlds whose own painted liana is not a single hanging vine to swing on (see drawSwingLianaArt) */
 const SWING_LIANA_FROM_W1 = new Set([2, 9]);
+/**
+ * A painted liana that ends in a LOOP hangs with a LOOSE END instead (the lead, 12-23: no rope or liana in a children's game ends in a loop; ENG-W6STROKE):
+ * its picture down to where the loop begins (`cut`, a share of its height), its last stretch drawn in to a point. By world; the others are the lead's to say
+ */
+const LOOSE_END: Record<number, { cut: number; taper: number }> = { 6: { cut: 0.68, taper: 0.3 } };
+const loose = new Map<number, { img: HTMLCanvasElement; f: { x: number; y: number; w: number; h: number } }>();
+/** the liana `f` of `img` with its loose end, made once a world; null where there is no canvas to make it on */
+function looseEnd(w: number, img: CanvasImageSource, f: { x: number; y: number; w: number; h: number }, ax: number) {
+  const had = loose.get(w);
+  if (had && had.img.width) return had;
+  const { cut, taper } = LOOSE_END[w], c = document.createElement('canvas'), h = Math.round(f.h * cut), from = Math.round(h * (1 - taper));
+  c.width = Math.ceil(f.w); c.height = h;
+  const g = c.getContext('2d');
+  if (!g) return null;
+  g.drawImage(img, f.x, f.y, f.w, from, 0, 0, f.w, from);
+  // (row by row toward the strand's own middle, thin and thinner)
+  for (let y = from; y < h; y += 2) { const u = (y - from) / (h - from), k = Math.max(0.05, 1 - u * u * 0.3 - u * 0.68), m = ax * f.w; g.drawImage(img, f.x, f.y + y, f.w, 2, m - m * k, y, f.w * k, 2.2); }
+  const made = { img: c, f: { x: 0, y: 0, w: f.w, h } };
+  loose.set(w, made);
+  return made;
+}
 /** how thick a swing liana's strand is drawn, in world units */
 const LIANA_THICK = 15;
 
@@ -701,9 +724,10 @@ export function drawSwingLianaArt(ctx: CanvasRenderingContext2D, v: { x: number;
   // World 2's painted rope (a coil at the top and a loop at the bottom) read as a noose, and World 9's is a swing seat on two ropes:
   // those worlds swing on World 1's jungle liana instead
   const borrow = SWING_LIANA_FROM_W1.has(kitWorld);
-  const { img, f } = borrow ? { img: imgs.get(1)!, f: PROTO_FRAMES.liana } : frameOf('liana');
-  const own = !borrow && kitWorld !== 1 && !!KIT_FRAMES[kitWorld]?.liana && img === imgs.get(kitWorld);
+  const at = borrow ? { img: imgs.get(1)!, f: PROTO_FRAMES.liana } : frameOf('liana');
+  const own = !borrow && kitWorld !== 1 && !!KIT_FRAMES[kitWorld]?.liana && at.img === imgs.get(kitWorld);
   const fit = (own ? LIANA_FIT[kitWorld] : LIANA_FIT[1]) ?? LIANA_DEFAULT;
+  const { img, f } = (own && LOOSE_END[kitWorld] && looseEnd(kitWorld, at.img, at.f, fit.ax)) || at;
   const k = LIANA_THICK / (fit.strand * f.w);
   const w = f.w * k;
   const len = v.bottomY - v.topY;

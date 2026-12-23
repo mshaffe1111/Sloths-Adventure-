@@ -411,7 +411,7 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   'the-v': { id: V_TOY, layout: vToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...V_WORDS.v }, qa: true }, // (ENG-W6A)
   'claw-root': { id: CLAW_ROOT_TOY, layout: clawRootToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...CLAW_ROOT_WORDS.claw }, qa: true }, // (ENG-W6CLAW)
   waterlight: { id: LIGHT_TOY, layout: lightToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...LIGHT_WORDS.light }, qa: true }, // (ENG-W6A)
-  stroke: { id: STROKE_TOY, layout: (s) => strokeToyLayout(s), from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...STROKE_WORDS.stroke }, qa: true }, // (ENG-W6STROKE)
+  stroke: { id: STROKE_TOY, layout: (s) => strokeToyLayout(s), from: '6-1', cfg: { asides: false, travel: 'up', miniIndex: 1, objectiveType: 'sprint', ...STROKE_WORDS.stroke }, qa: true }, // (ENG-W6STROKE)
   mud: { id: MUD_TOY, layout: mudToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...SWIM_WORDS.mud }, qa: true },
   // (World 5's soft ground, ENG-W5A: on 5-1's config, its world's look)
   soft: { id: SOFT_TOY, layout: softToyLayout, from: '5-1', cfg: { asides: false } },

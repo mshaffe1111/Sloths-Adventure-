@@ -17,6 +17,10 @@ export const STROKE_TOY = '6-83';
 export const STROKE_WORDS = { stroke: { name: 'Ink', description: 'Climb. The colour comes with you.' }, first: 'It was all paper before you came.' } as const;
 const W = 2300, RISE = 410, STOREYS = 9, TOP = 700, FOOT = TOP + RISE * (STOREYS - 1), IN = 60;
 
+/** a gap a liana carries him over (px), and how far over the floors its end hangs: low, as 5-4's do, so he takes it at a hop's height */
+const SWING = { normal: 270, easy: 240, up: 20, under: 90 } as const;
+/** the creaking branch: how long it is (px), and how long it holds (s): a slow child is over it in under two */
+const BRANCH = { w: 260, normal: 2.4, easy: 3.4 } as const;
 export const strokeRoad = (setting: Setting) => {
   const roots: InkRoot[] = [], climbs: InkClimb[] = [], petals: Array<{ x: number; floor: number; n: number }> = [], flags: Array<{ x: number; floor: number }> = [];
   const claws: ClawRootRow[] = [], lianas: InkLiana[] = [];
@@ -26,13 +30,15 @@ export const strokeRoad = (setting: Setting) => {
     // (he climbs at one side; the storey over it begins beside the climb, and the next climb is at the other side)
     const x0 = k === 0 ? 60 : right ? 60 + IN + 84 : 60, x1 = k === 0 ? W - 60 : right ? W - 60 : W - 60 - IN - 84;
     // (the first storey is whole: there is nothing under it)
-    const gaps = k === 0 ? [] : k % 3 === 2 ? [0.36, 0.66] : [0.5], cuts = [x0, ...gaps.flatMap((u) => { const m = Math.round(x0 + (x1 - x0) * u); return [m - hop / 2, m + hop / 2]; }), x1];
+    const gaps = k === 0 ? [] : k % 3 === 2 ? [0.36, 0.66] : [0.5], wide = k === 5 ? (setting === 'easy' ? SWING.easy : SWING.normal) : hop, cuts = [x0, ...gaps.flatMap((u) => { const m = Math.round(x0 + (x1 - x0) * u); return [m - wide / 2, m + wide / 2]; }), x1];
     for (let i = 0; i < cuts.length; i += 2) {
       // (what else he climbs on in 6-8, one of each, to see it in ink: a claw root, a creaking branch, lianas over two gaps)
       if (k === 2 && i === 2) claws.push({ x0: cuts[i], x1: cuts[i + 1], y, roll: true, catch: true, from: 'both' });
-      else roots.push({ x0: cuts[i], x1: cuts[i + 1], y, look: looks[(k + i) % 4], ...(k === 4 && i === 2 ? { creak: setting === 'easy' ? 5 : 4 } : {}) });
+      else if (k === 4 && i === 2) roots.push({ x0: cuts[i], x1: cuts[i] + BRANCH.w, y, creak: BRANCH[setting] }, { x0: cuts[i] + BRANCH.w + 10, x1: cuts[i + 1], y, look: 'shelf' });
+      else roots.push({ x0: cuts[i], x1: cuts[i + 1], y, look: looks[(k + i) % 4] });
     }
-    if (k === 5) for (const u of gaps) lianas.push({ x: Math.round(x0 + (x1 - x0) * u), top: y - 395, bottom: y - 215 });
+    // (a ledge close under each: a miss is a hop back up, not a storey lost; without it a child fell eight times)
+    if (k === 5) for (const u of gaps) { const m = Math.round(x0 + (x1 - x0) * u); lianas.push({ x: m, top: y - 400, bottom: y - SWING.up }); roots.push({ x0: m - wide / 2 - 20, x1: m + wide / 2 + 20, y: y + SWING.under, look: 'plank' }); }
     if (!last) climbs.push({ x: right ? W - 60 - IN - 60 : 60 + IN + 60, top: y - RISE, bottom: y });
     petals.push({ x: Math.round((x0 + x1) / 2) - 500, floor: y, n: 3 });
     if (k && k % 3 === 0) flags.push({ x: right ? x0 + 220 : x1 - 220, floor: y });
