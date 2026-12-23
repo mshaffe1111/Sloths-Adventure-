@@ -993,6 +993,7 @@ export class GameEngine {
     lightAt: (x, y) => e.lightAt(x, y),
     waterHushed: (x) => !!e.openW?.hushed(x), // (ENG-W6A)
     waterShiver: (x, k) => e.openW?.shiver(x, k),
+    driveLight: (id, to) => e.openW?.drive(id, to), // (ENG-W6LIGHTS)
     kitLights: () => e.kit?.lights() ?? [],
     wantOut: (id) => !!e.wants?.output(id),
     addRope: (r) => {
@@ -5667,6 +5668,7 @@ export class GameEngine {
   private startPieces() {
     this.pieces = startPieces(this.currentStage, this.pieceHost);
     this.openW = (this.pieces.find((q) => q.kind === 'openWater') as OpenWaterPiece | undefined) ?? null; // (ENG-SWIM)
+    for (const q of this.pieces) if (q.placed) { q.placed(this.pieceHost); this.openW?.respawn(); } // (ENG-W6LIGHTS: a stage's first picture has its lights as they are)
     this.openCamK = 0;
     if (this.dare && this.w5?.rooms && !this.w5.roomPieces.includes(this.dare)) this.w5.roomPieces.push(this.dare); // [ENG-W5F] (a room starts its pots again)
     this.startHum();
@@ -9139,7 +9141,8 @@ export class GameEngine {
       const cap = this.pieces.length ? piecesVeil(this.pieces, this.pieceHost, this.pieceVeil) : undefined;
       for (const l of this.pieceVeil) lights.push({ ...l, x: l.x - cx0, y: l.y - cy0 });
       const dark0 = grotto ? { heroR: 125, ink: 'rgb(2, 12, 10)', fireflies: false, shade } : this.lanternRun ? { heroR: this.lanternRun.radius(), ...LANTERN_NIGHT } : this.currentStage.config.worldIndex === 8 ? W8_DARK : undefined;
-      const dark = cap !== undefined ? { ...dark0, depth: Math.min((dark0 as { depth?: number } | undefined)?.depth ?? 0.9, cap) } : dark0;
+      const look = this.pieces.find((q) => q.veilLook)?.veilLook; // (ENG-W6LIGHTS: the fireflies' gray night)
+      const dark = cap !== undefined ? { ...dark0, ...look, depth: Math.min((dark0 as { depth?: number } | undefined)?.depth ?? 0.9, cap) } : dark0;
       // (the veil as drawn, for the light query: lightAt)
       {
         const v = this.veil;
@@ -11338,7 +11341,8 @@ export class GameEngine {
         return true;
       }
     }
-    const at = price === 'heart' ? this.ledges?.back(this.platforms, this.enemies, p.x) ?? null : null;
+    const lit = price === 'heart' ? this.pieces.map((q) => q.fallBack?.(p.x)).find((q) => !!q) : null; // (ENG-W6LIGHTS: back beside Flicker's lantern)
+    const at = lit ?? (price === 'heart' ? this.ledges?.back(this.platforms, this.enemies, p.x) ?? null : null);
     if (at) this.ledgeBack(at.x, at.y);
     else this.restBack();
     p.hp = hp;

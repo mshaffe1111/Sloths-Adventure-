@@ -99,6 +99,7 @@ import { LIGHT_KIND, lightFaults, lightMoment, lightSourceFaults, type LightBy, 
 import { GRAY_PRICE, ROOT_UNDER, WATER_SHAKE, waterFaults, type OpenWaterRow } from '../openWater.ts'; // (ENG-SWIM)
 import { swimsGray } from '../waterLight.ts'; // (ENG-W6A)
 import { RINGS_SEEN, ringsFaults, type RingsRow } from '../ringsUp.ts'; // (ENG-W6A)
+import { firefliesFaults, GAP_FILLED, nightZones, type FirefliesLaid, type FirefliesRow } from '../fireflies.ts'; // (ENG-W6LIGHTS)
 // (ENG-W5D: the feast at bug size)
 import { W5_TEACH } from '../w5Kit.ts'; // (ENG-W5D: DirectLayout.known)
 import { CREAM, feastEmpty, feastFaults, layFeast, newFeastRow, type FeastBeat } from '../w5Feast.ts';
@@ -312,6 +313,7 @@ const MOMENT_NAMERS: ReadonlyArray<(beats: readonly Beat[]) => readonly string[]
   (beats) => (beats.some((b) => b.posts?.length) ? Object.values(DARE_MOMENTS) : []), // the golden orchid posts (w5Dare.ts, ENG-W5F)
   moonMomentNames, // the breathing valley: 'moon:light-gone' (w5Moon.ts, ENG-W5H)
   (beats) => (beats.some((b) => b.water?.some((w) => w.kind === 'clear')) ? [WATER_SHAKE] : []), // he shakes himself dry (openWater.ts, ENG-SWIM)
+  (beats) => (beats.some((b) => b.fireflies?.settle) ? [GAP_FILLED] : []), // Flicker sits in the gap beside his head (fireflies.ts, ENG-W6LIGHTS)
   (beats) => (beats.some((b) => b.rings?.length) ? [RINGS_SEEN] : []), // one has come up and gone back in his sight (ringsUp.ts, ENG-W6A)
 ];
 
@@ -439,6 +441,9 @@ export interface Beat extends Omit<FeastBeat, 'cloths'>, Omit<RudeBeat, 'cloths'
   /** RINGS, THEN UP (ringsUp.ts, ENG-W6A): on gray water, rings for about a second, then a spear, an otter or a fish straight up at that place. Checked
    *  (ringsFaults): gray under it, time to cross, a dry place to read it from on an upright phone, never two warnings on one spot */
   rings?: RingsRow[];
+  /** FIREFLIES AND THE POD-LANTERNS (fireflies.ts, ENG-W6LIGHTS): how dark the beat is, bunches that scatter at a touch and come home to a still sloth,
+   *  lanterns he calls Flicker into by standing still, Flicker going first, and the place they settle on him. Checked (firefliesFaults) */
+  fireflies?: FirefliesRow;
   /** a story find (finds.ts id): hidden by a fern unless it is a note or the snail, by its own kind (as every generated stage lays it) */
   finds?: Array<Spot & { id: string }>;
   /** the giants that walk this beat (gait.ts): move while one walks, be still when it stops */
@@ -1026,6 +1031,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const moss: MossRun[] = [];
   const water: OpenWaterRow[] = []; // (ENG-SWIM)
   const rings: RingsRow[] = []; // (ENG-W6A)
+  const fireflies: FirefliesLaid[] = []; // (ENG-W6LIGHTS)
   const slideRockRows: Array<{ x: number; drop?: number; beat: string }> = [];
   let edgeExit: import('../pieces/edgeExitPiece.ts').EdgeExit | undefined;
   const looks: import('../pieces/lookDownPiece.ts').LookRow[] = [];
@@ -1387,6 +1393,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     }
     // (ENG-SWIM: open water, and the petals along a swim, laid where the row puts them)
     rings.push(...(b.rings ?? [])); // (ENG-W6A)
+    if (b.fireflies) fireflies.push({ ...b.fireflies, x0: b.x0, x1: b.x1 }); // (ENG-W6LIGHTS)
     for (const w of b.water ?? []) {
       water.push(w);
       for (const q of w.roots ?? []) platforms.push({ id: pid++, x: q.x0, y: w.y - q.up, width: q.x1 - q.x0, height: q.up + ROOT_UNDER, type: 'solid', style: 'log', art: 'stilt' } as Platform);
@@ -1638,6 +1645,13 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     const bad = ringsFaults(rings, water, platforms, setting === 'easy');
     if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`);
   }
+  // [ENG-W6LIGHTS: the fireflies' own check, and their dark]
+  if (fireflies.length) {
+    const bad = firefliesFaults(fireflies, water, platforms, setting === 'easy');
+    if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`);
+    zones.push(...nightZones(fireflies, L.height));
+  }
+  // [/ENG-W6LIGHTS]
   // (the patience spots: their pads, bridges and hidden ledges laid as platforms, then checked against the floors; patienceFaults)
   const patience = patienceRows.length ? layPatience(config.id, patienceRows, platforms, () => pid++, L, config.worldIndex, L.beats.flatMap((b) => (b.finds ?? []).map((f) => f.id))) : [];
   // (a spray is World 4's warm air: the engine's and the level check's, ONE list, as 4-7 lays it)
@@ -1769,6 +1783,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     ...(letDowns.length ? { letDowns: letDowns.map(({ bi, ...d }) => ({ ...d, after: flagBeat.filter((f) => f.bi > bi).map((f) => ({ x: f.x, y: f.y })) })) } : {}),
     ...(water.length ? { openWater: water } : {}), // (ENG-SWIM)
     ...(rings.length ? { ringsUp: rings } : {}), // (ENG-W6A)
+    ...(fireflies.length ? { fireflies } : {}), // (ENG-W6LIGHTS)
     ...(dare ? { dare, ...(dare.steams.length ? { updrafts: [...updrafts, ...dives.map(wakeDraft), ...dare.steams.map(steamDraft)] } : {}) } : {}), // [ENG-W5F]
     ...(fallPrice ? { fallPrice } : {}),
     ...(helpAt !== undefined ? { helpAt } : {}),
