@@ -9,7 +9,7 @@ The lead's branch is `claude/practical-hopper-ddpvwh` (this session can push onl
 **HIS BAR (5:56 PM, on the live 4-9):** "4-9 is just thrown together. This is just AI alop. Dont know where to climb... dont ever half ass a level like this again". No level goes out until the lead
 has gone through it at phone size, start to finish, both shapes, AND Matt has seen pictures of it. PR only on his word "push".
 
-1. **GOING LIVE**: 0.10.20, merged by Matt 6:26 AM, main ba83039a1708e9db2fc63feadcbb327c9171e13c. APK v0.10.20-65 is on Releases (CHECKED 6:50). Website publish run 51320866558 still running 6:50, nothing red; next look 7:21.
+1. **LIVE: 0.10.20**, merged by Matt 6:26 AM, main ba83039a1708e9db2fc63feadcbb327c9171e13c. Website: publish run 51320866558 and the pages build green, gh-pages e064ac993 says 0.10.20 (CHECKED 7:24). APK v0.10.20-65 on Releases (CHECKED 6:50).
 2. **0.10.20 (the cures of 4-9 and 5-1 to 5-4) = PR #97, opened 6:20 AM on his word, MERGED 6:26 AM.** Branch release-0.10.20, head 809bdd72d59e953ee3e9c36f55038f3ff2a8405d;
    candidate 4f2bc17107e68a3a81bffe6f2932220d0468a828 (after it only reference/ changes).
    - Full run https://github.com/mshaffe1111/Sloths-Adventure-/actions/runs/51244576384 SUCCESS (CHECKED). REL-52's own list green on the locked packages (REPORTED). Played by the lead on the candidate, both shapes (CHECKED):
@@ -53,8 +53,7 @@ has gone through it at phone size, start to finish, both shapes, AND Matt has se
   look sent back (one long bough only, table sizes and cloth colours, a real mound, the hollow deeper sideways, the drawer). 5-7: new last crossing 524c2775f ACCEPTED (picture sent to Matt); a miss costs a climb, no heart; 3a (high leap first met
   at storey 6) and 3b (trolley on the long road) yes. 5-8: brown posts, boughs in front ACCEPTED (aa5d4407f); the lip at 25181 in the flower's dark to look at. ENG-LIGHT dfcff00fe ACCEPTED but two: the broken pale ring round flags, 5-9's black lower third.
   THE SHARED HAND flips between 100 and 108 px up: DIRECT-58 cures it, then it is frozen for this release; no level is tuned to it before.
-  0.10.20's website: 29 jobs green, test (2) and test (5) still running at 7:11.
-- ENG-W6A session_01FhBbYKgYEvETc1MMjMgmgv started 6:51 AM: World 6's shared water, the pieces all three pitches want (briefs-1223/eng-w6a.txt), t-eng-w6a.
+- ENG-W6A session_01FhBbYKgYEvETc1MMjMgmgv started 6:51 AM: World 6's shared water, the pieces all three pitches want (briefs-1223/eng-w6a.txt), t-eng-w6a. 7:21: swim joined, gray costs one heart, built at 3a8d578fc (6-61: 0 lives lost, was 79; REPORTED; its lock and tests still running); on rings-then-up.
 
 ## Lanes (all on Opus 5.6; all running from 6:26 AM 12-23 but the resting ones)
 DIRECT-55 session_01FhBbYMTA8EL4Qp4ya7AH7K | DIRECT-56 session_01FhBbYKFw9T7FoCtTwYtyMt | DIRECT-57 session_01FhBbYNQ57hHgAAczi5PGfS | DIRECT-58 session_01FhBbYM5cpzCauXkxtV3aSX |
