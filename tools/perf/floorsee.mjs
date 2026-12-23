@@ -57,8 +57,14 @@ async function settled(page, s) {
  *  x 18,373 and 9,480 between the great roots; 5-6 x 11,290 to 11,570 and 17,290 to 17,750; 5-9 x 2,302; and the far painting's meadow on 5-5 at 394ca35032: x 6,560,
  *  8,400 under the baskets, 13,126 and 13,645 from the vines), never on ferns in a row (5-5 x 8,965: 0.44) nor on the night's mist in 5-8 (nothing of 80 px) */
 const FLAT = 115, ground = (l) => (l.force < 48 || l.part < 0.4 ? 0 : l.part >= 0.45 && l.run >= FLAT ? 2 : l.run >= 90 ? 1 : 0);
-/** RED by the bar and looked at by a person, who saw no ground there: said on its line, and not counted (the lead, 12-23) */
-const LOOKED = [{ stage: '5-5', shape: 'upright', x: 7930, was: 'the foot of the far trees' }, { stage: '5-5', shape: 'upright', x: 6360, was: 'flowers over the mist' }];
+/** RED by the bar and looked at by a person, who saw no ground there: said on its line, and not counted (the lead, 12-23). Each at the height it was looked at,
+ *  within 30 px: another edge at the same place is RED as any other */
+const LOOKED = [
+  { stage: '5-5', shape: 'upright', x: 7930, y: 2140, was: 'the foot of the far trees' },
+  { stage: '5-5', shape: 'upright', x: 6360, y: 2100, was: 'flowers over the mist' },
+  { stage: '5-5', shape: 'upright', x: 6120, y: 2354, was: 'flowers over the mist' },
+  { stage: '5-5', shape: 'upright', x: 18373, y: 842, was: 'the edge of the far hill' },
+];
 async function falseOnes(page, stage, shape, setting) {
   const rows = [];
   for (const q of await page.evaluate(() => window.__floorsee.gaps())) {
@@ -72,7 +78,7 @@ async function falseOnes(page, stage, shape, setting) {
     const high = r.looks.filter((l) => l.high && ground(l.high) === 2).map((l) => ({ ...l.high, at: l.at, real: l.real })).sort((p, z) => z.run - p.run)[0];
     if (ground(worst) < 2 && high) worst = { ...high, over: true };
     const v = ['ok', 'LOOK', 'RED'][worst.over ? 1 : ground(worst)];
-    const seen = v === 'RED' && LOOKED.find((k) => k.stage === stage && k.shape === shape && Math.abs(k.x - q.x0) < 20);
+    const seen = v === 'RED' && LOOKED.find((k) => k.stage === stage && k.shape === shape && Math.abs(k.x - q.x0) < 20 && Math.abs(k.y - worst.y) < 30);
     if (v === 'RED' && !seen) reds++;
     rows.push({ stage, shape, setting, ...r, worst, verdict: v, ...(seen ? { known: seen.was } : {}) });
     if (v !== 'ok') console.log(seen ? `known, looked at (${seen.was}):` : v, stage, shape, setting, `gap ${Math.round(q.x0)} to ${Math.round(q.x1)}, floors at ${Math.round(q.ya)} and ${Math.round(q.yb)}:`, `${worst.over ? 'a ledge painted over his feet' : 'false ground'} at ${worst.y} on ${worst.part.toFixed(2)} of it, ${worst.run} px unbroken, force ${worst.force.toFixed(0)} (a floor here ${worst.real.toFixed(0)}), seen ${worst.at === 0 ? 'from its near end' : worst.at === 1 ? 'from its far end' : worst.at === 2 ? 'gliding on past the foothold it begins at' : `in the air, ${worst.at} of the way`}`);
