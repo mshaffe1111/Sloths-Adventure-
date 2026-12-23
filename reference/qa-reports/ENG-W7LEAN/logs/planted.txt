@@ -23,3 +23,23 @@ RED   hopping, he stops it | not ok 19 - he stands in its way anywhere: it stops
 RED   no stone is a floor to another | not ok 11 - the big one in the gap is a floor, level, for him and for the little one; the little one in its ho; not ok 12 - a hundred hands' plays reach the way
 RED   the big one drops on the little one in the hole | not ok 25 - two at once: in time, the little one rolls over the big one's back; too late, it lies in the hole,
 RED   the wall sinks at once | not ok 20 - room 1: down the step, a wall stops it in the hollow, nobody catches it; a breath later the wall s
+-- the lean with edges, 7-7's rooms (4:25 PM ET, 12-23): 19 planted. Two were green at first (the narrow gap: its test was mended; the feet on the slope: that code did nothing, it was replaced), then red
+RED   it drops where it is, not into the next cell | 20 | not ok 28 - off an edge it drops square into the next cell, level, asleep; the next one lies
+RED   let go, it lies where it stopped | 6 | not ok 29 - he lets go: it settles in the middle of the nearest cell, on or back, and he is never le; not
+RED   it drops on him | 1 | not ok 31 - it never drops on him: he stands where it would land, and it says no at the brink; he wa
+RED   one with another on its back goes | 1 | not ok 30 - one with another on its back does not move, and nobody leans one back into the ledge
+RED   it goes back to where the room began, not one push | 3 | not ok 45 - normal: a push that spoils the room is undone, that push alone: the stone l
+RED   he pushes a spoiled one a second time | 1 | not ok 51 - nor on the same one again: it laughs, it is not pushed a second time, and both ways it i
+RED   it laughs at the thumb he never lifted | 1 | not ok 51 - nor on the same one again: it laughs, it is not pushed a second time, and both ways it 
+RED   the runaway missed: he waits 4 s | 1 | not ok 53 - on a slope it gets away from his hands: he runs down past it and stands behind the hollo
+RED   he steps aside and it stays on the slope | 1 | not ok 54 - caught half way down it sleeps against his feet, and is off again when he steps aside
+RED   a spoiled room says nothing | 5 | not ok 45 - normal: a push that spoils the room is undone, that push alone: the stone laughs and is ; not ok 4
+RED   leaning on another, the laugh still waits | 1 | not ok 50 - he can't wait for the laugh and leans on another one: it laughs now
+RED   leaving the room changes nothing | 1 | not ok 52 - he asks for it again himself: out by the door he came in, and the whole room is as it wa
+RED   going for a vine in the doorway resets the room | 2 | not ok 47 - on foot, up its vines, by three hands: every room to its open wall; and twelve
+RED   it comes down on him as he walks in | 1 | not ok 31 - it never drops on him: he stands where it would land, and it says no at the brink; he wa
+RED   he climbs down a vine through a stone | 2 | not ok 47 - on foot, up its vines, by three hands: every room to its open wall; and twelve pushes at
+RED   a stone at the ledge's end shuts the vine | 2 | not ok 47 - on foot, up its vines, by three hands: every room to its open wall; and twelve pushe
+RED   settling, it takes him into itself | 1 | not ok 29 - he lets go: it settles in the middle of the nearest cell, on or back, and he is never le
+RED   it goes down a gap narrower than itself
+RED   in the air from step to step

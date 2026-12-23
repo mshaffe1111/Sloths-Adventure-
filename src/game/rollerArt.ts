@@ -102,6 +102,18 @@ export function drawWorn(ctx: CanvasRenderingContext2D, x: number, floor: number
   ctx.fillStyle = '#d3d3d8'; ctx.beginPath(); ctx.moveTo(x - w / 2, floor); ctx.quadraticCurveTo(x, floor + 22, x + w / 2, floor); ctx.fill();
   ctx.fillStyle = '#b4b4bc'; ctx.beginPath(); ctx.moveTo(x - w / 2 + 8, floor); ctx.quadraticCurveTo(x, floor + 10, x + w / 2 - 8, floor); ctx.fill();
 }
+/** a slope over the fine stair he walks on */
+export function drawSlope(ctx: CanvasRenderingContext2D, q: { x0: number; x1: number; y0: number; y1: number }) {
+  ctx.fillStyle = '#74747c'; ctx.beginPath(); ctx.moveTo(q.x0, q.y0); ctx.lineTo(q.x1, q.y1); ctx.lineTo(q.x1, Math.max(q.y0, q.y1) + 420); ctx.lineTo(q.x0, Math.max(q.y0, q.y1) + 420); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = '#8e8e97'; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(q.x0, q.y0 + 4); ctx.lineTo(q.x1, q.y1 + 4); ctx.stroke();
+}
+/** a way up on to a ledge: a hanging vine with leaves, gray */
+export function drawVine(ctx: CanvasRenderingContext2D, x: number, top: number, bottom: number) {
+  ctx.strokeStyle = '#5f6b5c'; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x, top - 6);
+  for (let y = top, k = 0; y < bottom; y += 30, k++) ctx.quadraticCurveTo(x + (k % 2 ? -7 : 7), y + 15, x, Math.min(bottom, y + 30));
+  ctx.stroke(); ctx.fillStyle = '#7d8a79';
+  for (let y = top + 14, k = 0; y < bottom - 8; y += 34, k++) { const d = k % 2 ? -1 : 1; ctx.beginPath(); ctx.ellipse(x + d * 10, y, 9, 4.5, d * 0.5, 0, Math.PI * 2); ctx.fill(); }
+}
 /** moss on a floor, x0 to x1: a soft dark strip with tufts standing up out of it */
 export function drawMoss(ctx: CanvasRenderingContext2D, x0: number, x1: number, floor: number) {
   ctx.fillStyle = '#5f6b5c'; ctx.fillRect(x0, floor - 2, x1 - x0, 9);

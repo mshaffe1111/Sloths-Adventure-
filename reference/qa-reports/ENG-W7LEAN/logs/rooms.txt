@@ -1,0 +1,55 @@
+room 1     normal sure     out 24 of 24; 19.6 s; laughs 0.0; in a stone 0 frames
+room 1     normal ordinary out 24 of 24; 20.0 s; laughs 0.0; in a stone 0 frames
+room 1     normal child    out 24 of 24; 20.7 s; laughs 0.0; in a stone 0 frames
+room 1     easy   sure     out 24 of 24; 20.4 s; laughs 0.0; in a stone 0 frames
+room 1     easy   ordinary out 24 of 24; 20.9 s; laughs 0.0; in a stone 0 frames
+room 1     easy   child    out 24 of 24; 21.5 s; laughs 0.0; in a stone 0 frames
+room 2     normal sure     out 24 of 24; 23.2 s; laughs 0.0; in a stone 0 frames
+room 2     normal ordinary out 24 of 24; 23.9 s; laughs 0.0; in a stone 0 frames
+room 2     normal child    out 24 of 24; 24.9 s; laughs 0.0; in a stone 0 frames
+room 2     easy   sure     out 24 of 24; 24.6 s; laughs 0.0; in a stone 0 frames
+room 2     easy   ordinary out 24 of 24; 25.4 s; laughs 0.0; in a stone 0 frames
+room 2     easy   child    out 24 of 24; 26.0 s; laughs 0.0; in a stone 0 frames
+room 3     normal sure     out 24 of 24; 29.1 s; laughs 0.0; in a stone 0 frames
+room 3     normal ordinary out 24 of 24; 30.0 s; laughs 0.0; in a stone 0 frames
+room 3     normal child    out 24 of 24; 30.9 s; laughs 0.0; in a stone 0 frames
+room 3     easy   sure     out 24 of 24; 30.8 s; laughs 0.0; in a stone 0 frames
+room 3     easy   ordinary out 24 of 24; 31.8 s; laughs 0.0; in a stone 0 frames
+room 3     easy   child    out 24 of 24; 32.8 s; laughs 0.0; in a stone 0 frames
+room 4     normal sure     out 24 of 24; 21.4 s; laughs 0.0; in a stone 0 frames
+room 4     normal ordinary out 24 of 24; 22.0 s; laughs 0.0; in a stone 0 frames
+room 4     normal child    out 24 of 24; 23.0 s; laughs 0.0; in a stone 0 frames
+room 4     easy   sure     out 24 of 24; 22.8 s; laughs 0.0; in a stone 0 frames
+room 4     easy   ordinary out 24 of 24; 23.5 s; laughs 0.0; in a stone 0 frames
+room 4     easy   child    out 24 of 24; 24.1 s; laughs 0.0; in a stone 0 frames
+room 5     normal sure     out 24 of 24; 35.5 s; laughs 0.0; in a stone 0 frames
+room 5     normal ordinary out 24 of 24; 36.4 s; laughs 0.0; in a stone 0 frames
+room 5     normal child    out 24 of 24; 37.5 s; laughs 0.0; in a stone 0 frames
+room 5     easy   sure     out 24 of 24; 37.7 s; laughs 0.0; in a stone 0 frames
+room 5     easy   ordinary out 24 of 24; 38.6 s; laughs 0.0; in a stone 0 frames
+room 5     easy   child    out 24 of 24; 40.0 s; laughs 0.0; in a stone 0 frames
+room 6     normal sure     out 24 of 24; 56.6 s; laughs 0.0; in a stone 0 frames
+room 6     normal ordinary out 24 of 24; 58.1 s; laughs 0.0; in a stone 0 frames
+room 6     normal child    out 24 of 24; 59.9 s; laughs 0.0; in a stone 0 frames
+room 6     easy   sure     out 24 of 24; 59.6 s; laughs 0.0; in a stone 0 frames
+room 6     easy   ordinary out 24 of 24; 60.8 s; laughs 0.0; in a stone 0 frames
+room 6     easy   child    out 24 of 24; 63.2 s; laughs 0.0; in a stone 0 frames
+room slope normal sure     out 24 of 24; 9.8 s; laughs 0.0; in a stone 0 frames
+room slope normal ordinary out 24 of 24; 10.1 s; laughs 0.0; in a stone 0 frames
+room slope normal child    out 24 of 24; 11.2 s; laughs 0.0; in a stone 0 frames
+room slope easy   sure     out 24 of 24; 10.9 s; laughs 0.0; in a stone 0 frames
+room slope easy   ordinary out 24 of 24; 12.6 s; laughs 0.1; in a stone 0 frames
+room slope easy   child    out 24 of 24; 12.8 s; laughs 0.0; in a stone 0 frames
+room 1     normal twelve pushes at random: as the rules say 24 of 24; undone 16; in a stone 0 frames
+room 1     easy   twelve pushes at random: as the rules say 24 of 24; undone 28; in a stone 0 frames
+room 2     normal twelve pushes at random: as the rules say 24 of 24; undone 38; in a stone 0 frames
+room 2     easy   twelve pushes at random: as the rules say 24 of 24; undone 37; in a stone 0 frames
+room 3     normal twelve pushes at random: as the rules say 24 of 24; undone 109; in a stone 0 frames
+room 3     easy   twelve pushes at random: as the rules say 24 of 24; undone 116; in a stone 0 frames
+room 4     normal twelve pushes at random: as the rules say 24 of 24; undone 48; in a stone 0 frames
+room 4     easy   twelve pushes at random: as the rules say 24 of 24; undone 47; in a stone 0 frames
+room 5     normal twelve pushes at random: as the rules say 24 of 24; undone 159; in a stone 0 frames
+room 5     easy   twelve pushes at random: as the rules say 24 of 24; undone 161; in a stone 0 frames
+room 6     normal twelve pushes at random: as the rules say 24 of 24; undone 156; in a stone 0 frames
+room 6     easy   twelve pushes at random: as the rules say 24 of 24; undone 159; in a stone 0 frames
+brinkHand: 1296 plays, 0 not out

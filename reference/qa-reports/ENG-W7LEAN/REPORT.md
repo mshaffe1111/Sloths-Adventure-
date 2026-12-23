@@ -1,49 +1,46 @@
-# 7-7: LEAN, or SHOVE AND CATCH? One gray room, two ways to play it (toys 7-85, 7-86)
+# 7-7, THE LEAN WITH EDGES: DIRECT-54's six rooms and the slope, on the gray toy (7-87)
 
-**STATE, 3:10 PM ET, 12-23.** Both play from the door to the way out, on t-eng-w6herd (World 7's t-eng-w7face b97e9e35d is merged in). Nobody has felt either yet.
-**EXACT NEXT STEP:** the lead plays both on the page and picks. Then only the shapes SCOUT-W7's ruled plan asks for.
+**STATE, 4:52 PM ET, 12-23.** All six rooms (rooms.json, t-direct-54 80923b4cd) and the slope play from door to open wall on t-eng-w6herd. No person has played them yet.
+**EXACT NEXT STEP:** DIRECT-54 and the lead play 1, 2 and the slope on the page. Then: the hollow opening under him, the arms.
 
 ## Worst first
-1. **THE CATCH IS MOSTLY WAITING, as it stands.** Behind the hollow he stands still for 2.3 s before the stone reaches him (Easy 2.8), and SCOUT-W7's own limit is about 1. At SCOUT-W7's speed (110) it was 3.5. Speed alone can't cure it: at 260 px/s it is still 1.7, because the 2 s breath hands him his whole head start. Cures, in my order: something for him to do on the way (the big one still to be shoved into the gap while the little one rolls); or a breath of about 1.2 s here too.
-2. The lean's question, leaning or waiting, no machine answers. The clock is below.
-3. The level bots cannot use these stones. No level can be built on them until they learn.
-4. Not there: the statue's arms, the solver, the face in the floor, a slope, two stones rolling at once (not tried).
+1. **Does a child laugh once and then do it the other way?** No machine answers that. On Normal the laugh comes 4 s after the stone lies still; watch whether he waits or wanders.
+2. The hollow holds the little one and nothing more happens: it is not yet "the better joke of the two". The way out is a wall going down.
+3. Room 6 sideways: the game's progress board covers the top of the upper big stone at the door. Not on the page (no board there).
+4. The level bots can't use these stones. The hand and the map below stand in for them.
 
 ## Play it
-`python3 tools/testlink/build.py --toy lean`, serve `tools/testlink/dist-toy-lean/`. Top left: Lean or Catch, Normal or Easy, sound, and the log of every play. In a DEV build: `?fixture=lean`, `?fixture=catch`.
+`python3 tools/testlink/build.py --toy lean`, serve `tools/testlink/dist-toy-lean/`. It opens on room 1. Top left: Rooms / Lean / Catch, the room (1 to 6, slope), Normal / Easy, sound, the log of plays. In a DEV build `?fixture=brink`.
 
-## The lean
-He leans; it answers on the next frame. For one breath it gives under his shoulder, up to 9 px and further with each shove, and pushes him back; his feet slip; one eye opens, looks at him, looks away, shuts. It goes, and rolls as long as he leans. He lets go, it settles; the next push is a new row. A thumb that slips for under half a second loses nothing, and the breath never runs on without him. In a wrong place it wakes, laughs, and trundles home, over his head if he is in the way.
+## The rule, as it plays
+- He leans: 2 s the first time on each stone (Easy 2.5), then 0.9 (1.2). It rolls while he leans; he lets go, it settles in the middle of the nearest cell.
+- Off an edge it drops square into the next cell and lies there: a floor, a step, a lid. With another on its back it won't move. It never drops on him.
+- A push the room can't be done from (`keeps`): it laughs, at once on Easy, after 4 s on Normal, and lies where it lay before THAT push. He leans on any stone before then, the same one too: it laughs now. So it is never more than one push.
+- Out by the door he came in, 100 px and more: the whole room again.
+- The slope: it gets away from his hands; he must be behind the hollow before it. Missed, it laughs at once.
 
-THE BREATH, ruled by the lead 12-23: 2 s (Easy 2.5) the first time he leans on a stone, 1.2 (1.5) after that, with a yawn. The first looks come in turn: at him, at the other stone, or a peep and shut all the harder. The rows are longer now (row 1 is 4.5 s of rolling, row 3 is 4.8).
-
-| scripted plays, 3 to 4 rows | leaning through breaths | rolling | |
-|---|---|---|---|
-| before the ruling, 2 s every row | 7.1 to 7.5 s | 6.9 s | 1 to 0.9 |
-| Normal now | 5.9 to 6.2 s | 10.9 s | 1 to 1.8; without the mistake 1 to 2 |
-| Easy now | 7.3 to 7.7 s | 10.9 s | 1 to 1.4 to 1.5 |
-
-One held thumb from the first step (touch, 2 s) gives row 1, the drop, the bump and the laugh by itself; that play, before the ruling, had 4 rows, 9.1 s still and 7.2 rolling.
-
-## The catch
-One shove (a quarter second), a whole breath every time, and it rolls by itself at 170 px/s (Easy 140) till a wall, a stone, a hole or he stops it. Standing on the floor in its way is enough: it stops at his feet and never moves him. He hops, it rolls on under him; he stands on it, it takes him along. In a hollow he sleeps only if he is stopped there; a breath later the wall sinks and the lid slides over the hole (never over his head). Too late: into the hole, it laughs, and is back in under 5 s where it lay before that shove.
-**Changed from the brief:** a shove AWAY from home takes 0.8 s, not a quarter. Caught, it lies against him, and to hop back over it his thumb presses into it first: at a quarter second the played page sent it off the wrong way.
+## Mine to answer for: the vines
+The solver takes it that he gets everywhere. With a plain vine at a ledge's end he did not: a stone on that end shut him out. Room 5 could not be done at all, 3 and 4 had dead ends. Now a vine ends on the back of a stone that lies across its foot, and lets him off on the back of one at its ledge's end. In all 1,672 arrangements of stones and him, over the six rooms, it can still be done from where he is.
+**For whoever lays a slope:** the last 48 px of the floor above it must be thin, or the engine lifts him back up as he creeps on to it. The layout is refused otherwise.
 
 ## CHECKED by me
 | what | result |
 |---|---|
-| scripted plays, three hands, both settings, 40 each | lean 240 of 240, catch 240 of 240 to the way out, 0 frames inside a stone (`logs/hand.txt`) |
-| the built page by touch, both ways up, both ways to play | to the way out, no page error |
-| its own tests, `roller.test.ts` | 25 of 25 |
-| planted faults | lean 11 of 12 red; the twelfth (no wake in the wrong hole) stays green because the "stuck" rule wakes it too. Catch 8 of 8 in the end; one was green at first, its test was mended (`logs/planted.txt`) |
-| tsc, generality | clean; PASS, 24 known, none new |
-| the lock, 16 layouts | 100 of 100 stages unchanged, on 5085f4bbb. Since then only the rollers' own files, `lay.ts` (their own block) and the toy list changed |
-| 64 neighbouring test files | 63 green on 5085f4bbb; `artUse` red, not mine: eight World 5 pictures nobody draws, red on the base too |
-| stills looked at | `one-breath-upright.webp`, `the-room-upright.webp`, `the-room-sideways.webp`, `the-catch-upright.webp`, `the-catch-sideways.webp` |
+| 1,296 scripted plays on foot, three hands, both settings (`logs/rooms.txt`) | 1,008 by the right rows, all out; 288 of twelve pushes at random, after each the stones where the rules say or put back; 0 frames inside a stone |
+| a right play, a child's hand, Normal | rooms 1 to 6: 21, 25, 31, 23, 38, 60 s; the slope 11 |
+| the built page by touch, both ways up | room 1; room 2 wrong first, its laugh, then right; the slope. No page error |
+| `roller.test.ts` | 56 of 56 |
+| planted faults | 19 of 19 red in the end; two were green at first (`logs/planted.txt`) |
+| tsc, generality | clean; PASS, none new |
+| the lock, 16 layouts | 100 of 100 stages unchanged |
+| the other tests that import these files, and ciTests | 237 files import the toy list; they are running, result to follow here |
+| stills looked at | `rooms-upright.webp`, `rooms-sideways.webp`, `edges-upright.webp`: the whole room is in view from its door, both ways up |
 
-## Found and fixed on the way
-- The breath ran out and the stone went with nobody leaning. Let go at the wrong moment, he was left inside it and walked through it. Both have a test.
-- With the little one's bed 62 px off the ledge he ran out over its head and hardly got behind it. 135 px is right. For the 7-7 plan.
+REPORTED, not checked by me: the rooms' solutions and `keeps` are DIRECT-54's solver's; the engine agreed with them wherever the plays went.
+NOT RUN: the whole test suite, drawcheck, clipcheck.
+
+## Before this
+The lean alone and shove-and-catch stay on the page until the rooms are played (494bb01e3; stills `one-breath`, `the-room`, `the-catch`).
 
 ## Where
-`src/game/roller.ts` (the rule), `pieces/rollerPiece.ts`, `rollerArt.ts`, `leanWatch.ts` (the log), `direct/leanHarness.ts` (the room), `src/toy/LeanToyApp.tsx`, `tools/difficulty/leanHand.ts`, `tools/engine/leanshoot.mjs`. Hook lines marked ENG-W6HERD in `engine.ts` (2), `types.ts`, `lay.ts`, `stageGenerator.ts`, `pieces/index.ts`, `threadFixtureStage.ts`.
+`roller.ts`, `pieces/rollerPiece.ts`, `rollerArt.ts`, `direct/brinkHarness.ts` (lays a room), `direct/rooms77.ts` (his numbers, my vines), `tools/difficulty/brinkHand.ts` (the hand), `brinkMap.ts` (the map; is he stuck?).

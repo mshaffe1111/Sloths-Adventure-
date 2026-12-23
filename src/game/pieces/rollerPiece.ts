@@ -4,16 +4,22 @@
  * tests and the toy's play log. It never hurts him, and names no stage.
  */
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
-import type { Platform } from '../types.ts';
+import type { Platform, Vine } from '../types.ts';
 import { sound } from '../audio.ts';
 import { breathNow } from '../faceStone.ts';
-import { CATCH, givesNow, LEAN, leanBreath, leanFace, newRollerRun, rollerLook, solidNow, stepRoller, inHollow, onMoss, type Around, type RollerEvent, type RollerLaid, type RollerRun, type RollerStone } from '../roller.ts';
-import { drawGate, drawHollow, drawMoss, drawRoller, drawSlip, drawWorn } from '../rollerArt.ts';
+import { CATCH, givesNow, LEAN, leanBreath, leanFace, newRollerRun, rollerLook, solidNow, stepRoller, inHollow, lies, onMoss, slopeAt, type Around, type RollerEvent, type RollerLaid, type RollerRun, type RollerStone } from '../roller.ts';
+import { drawGate, drawHollow, drawMoss, drawRoller, drawSlip, drawSlope, drawVine, drawWorn } from '../rollerArt.ts';
 
 /** half his body, as the walls hold him (engine.ts) */
 const HALF = 19;
 interface Live { s: RollerStone; r: RollerRun; plat?: Platform; /** how far its face is off upright (radians) */ face: number; was: number; quarter: number; row: number; /** givesNow, last step */ gives: number; /** seconds he has stood still in its way */ wait: number }
 
+/** this far out of its door he has left a room (px) */
+const LEAVES = 100;
+/** down a slope he is pressed on to it this hard (px/s): 4 px a frame and his own fall */
+const PRESS = 130;
+/** a stone this near a vine stands where he would come off it (px) */
+const CLOSE = 44;
 /** as wide a piece of a room as an upright phone shows (px) */
 const VIEW = 640;
 
@@ -28,9 +34,13 @@ export class RollerPiece implements StagePiece {
   readonly ways: Array<{ t: number; k: number }>;
   /** shove and catch: how long he stood waiting in its way before each catch (s) */
   readonly waits: number[] = [];
+  /** the ways up in its rooms: a stone that lies across a vine's foot is what the vine ends on (he climbed
+   *  down through it), and one that lies at the end of the ledge it goes to is what he comes off it on to (it stood where he comes up, and shut him out) */
+  private readonly hung: ReadonlyArray<{ row: number; vine: Vine; top: number; bottom: number }>;
   private readonly his = { x: 0, y: 0 };
   private readonly at = { x: 0, y: 0 };
-  constructor(readonly rows: readonly RollerLaid[]) {
+  constructor(readonly rows: readonly RollerLaid[], vines: readonly Vine[] = []) {
+    this.hung = rows.flatMap((l, row) => (l.edges?.vines ?? []).flatMap((v) => { const vine = vines.find((q) => q.vineType === 'tree_climb' && Math.abs(q.x - v.x) < 1 && Math.abs(q.topY - v.top) < 1); return vine ? [{ row, vine, top: v.top, bottom: v.bottom }] : []; }));
     this.stones = rows.flatMap((l, row) => l.stones.map((s) => ({ s, r: newRollerRun(s), face: 0, was: 0, quarter: 0, row, gives: 0, wait: 0 })));
     this.ways = rows.map(() => ({ t: 0, k: 0 }));
   }
@@ -49,8 +59,14 @@ export class RollerPiece implements StagePiece {
     const mine = new Set(this.stones.map((q) => q.plat)), plain = host.platforms.filter((p) => !p.broken && p.type === 'solid' && !mine.has(p));
     const box = (q: Live) => ({ x: q.r.x, y: q.r.y, width: q.s.size, height: q.s.size }), near = this.stones.filter((q) => q !== me && solidNow(q.r)), others = near.map(box);
     // (another's back is a floor, if it lies as deep as that: in a hole, or against a step)
-    const floors = [...plain, ...others], row = this.rows[me.row], ends = row.catch?.bounds, full = row.holes.filter((h) => near.some((q) => q.r.phase !== 'in' && q.r.x + q.s.size > h.x0 && q.r.x < h.x1 && q.r.y + q.s.size > h.top + 4));
+    const floors = [...plain, ...others], row = this.rows[me.row], ends = (row.catch ?? row.edges)?.bounds, full = (row.edges ? [] : row.holes).filter((h) => near.some((q) => q.r.phase !== 'in' && q.r.x + q.s.size > h.x0 && q.r.x < h.x1 && q.r.y + q.s.size > h.top + 4));
+    const p = host.player;
     return {
+      easy: host.easy,
+      loaded: () => near.some((q) => Math.abs(q.r.y + q.s.size - me.r.y) < 3 && q.r.x < me.r.x + me.s.size - 3 && q.r.x + q.s.size > me.r.x + 3),
+      below: (x0, x1, y) => p.x + HALF > x0 + 2 && p.x - HALF < x1 - 2 && p.y > y + 6,
+      off: () => this.off(host, me),
+      edge: (x, y, dir) => { let e = x; for (const q of floors) if (Math.abs(q.y - y) < 2 && x - dir * me.s.size > q.x - 3 && x - dir * me.s.size < q.x + q.width + 3 || Math.abs(q.y - y) < 2 && x - dir * 12 > q.x - 3 && x - dir * 12 < q.x + q.width + 3) { const end = dir > 0 ? q.x + q.width : q.x; if (e === x || (end - e) * dir > 0) e = end; } return e; },
       under: (x, y) => { let best = Infinity; for (const p of floors) if (x >= p.x - 3 && x <= p.x + p.width + 3 && p.y >= y - 1 && p.y < best) best = p.y; return best; },
       wall: (x, dir, top, foot, stones) => {
         let best = dir * Infinity;
@@ -93,18 +109,26 @@ export class RollerPiece implements StagePiece {
       // (it rocks back whether he leans or not, and takes him with it: left inside its side, he walked on through it)
       if (more * r.dir < 0 && p.y > r.y + 8 && p.y - p.height < r.y + s.size) { const at = r.dir > 0 ? plat.x - HALF : plat.x + s.size + HALF; if ((p.x - at) * r.dir > 0 && (p.x - at) * r.dir < 14) p.x = at; } plat.broken = !solidNow(r);
       // (his shoulder stays to it as it goes)
-      if (push && !caught && was === 'roll' && r.x !== x) { p.x += r.x - x; p.vx = r.v * r.dir; }
+      if (push && !caught && was === 'roll' && !r.loose && r.x !== x) { p.x += r.x - x; p.vx = r.v * r.dir; }
       // (he stands on it as it rolls: it takes him along, a ball under his feet)
       else if (caught && was === 'roll' && host.standingOnId === plat.id && p.grounded) p.x += r.x - x;
       // its face turns with it, and comes upright by itself when it lies still
       const turned = (r.rolled - q.was) / (s.little ? s.size / 2 : (s.size * 2) / Math.PI);
       q.was = r.rolled;
       q.face += turned;
-      if (r.phase !== 'roll' && r.phase !== 'home' && r.phase !== 'fall' && r.phase !== 'bed') { q.face = Math.atan2(Math.sin(q.face), Math.cos(q.face)); q.face *= Math.exp(-dt * 9); }
+      if (r.phase !== 'roll' && r.phase !== 'home' && r.phase !== 'fall' && r.phase !== 'tip' && r.phase !== 'bed') { q.face = Math.atan2(Math.sin(q.face), Math.cos(q.face)); q.face *= Math.exp(-dt * 9); }
       const quarter = Math.floor(Math.abs(r.rolled) / s.size);
       if (quarter !== q.quarter) { q.quarter = quarter; sound.playLand((s.little ? 0.12 : 0.3) * (onMoss(this.rows[q.row], s, r) ? 0.4 : 1)); }
       if (r.phase === 'think') { const n = Math.max(1, Math.round(r.breath / 0.55)), k = (v: number) => Math.floor((v / r.breath) * n); if (k(r.t) > k(t) && r.t < r.breath) sound.playStep(); }
       if (r.phase === 'laugh' && Math.floor(r.t / 0.3) > Math.floor(t / 0.3)) sound.playBounce();
+      // (it comes down beside a ledge, and he walks in under it: eased out in front, never under it)
+      if ((r.phase === 'tip' || r.phase === 'fall') && this.rows[q.row].edges) { const at = r.phase === 'tip' ? r.to : r.x; if (p.y > r.y + s.size - 6 && p.x + HALF > at && p.x - HALF < at + s.size) p.x += r.dir * Math.min(420 * dt, Math.max(0, (r.dir > 0 ? at + s.size + HALF - p.x : p.x - at + HALF))); }
+      const E = this.rows[q.row].edges;
+      // (it settles toward him: it takes him along, he is never left inside it)
+      if (E && r.phase === 'bed' && p.y > r.y + 8 && p.y - p.height < r.y + s.size && p.x + HALF > r.x && p.x - HALF < r.x + s.size) p.x = p.x < r.x + s.size / 2 ? r.x - HALF : r.x + s.size + HALF;
+      // (all still again: can it be done from here? If not, this push is undone: on Easy at once, on Normal after a while. He leans on another one before that: now)
+      if (E?.keeps && (ev === 'settle' || ev === 'land') && all.every((z) => z.r.phase === 'sleep') && !E.keeps.includes(lies(E, all))) { r.lost = CATCH.lost[host.easy ? 'easy' : 'normal']; r.hold = 0; }
+      if (E && ev === 'lean') for (const z of all) if (z !== q && z.r.lost > 0) z.r.lost = 0;
       if (!ev) continue;
       this.log.push({ t: host.t, id: s.id, what: ev, ...(ev === 'let' || ev === 'go' ? { s: ev === 'go' ? r.breath : t } : {}) });
       if (ev === 'lean') sound.playStoneHears();
@@ -117,17 +141,44 @@ export class RollerPiece implements StagePiece {
       // (a breath after the little one sleeps where it was wanted; once begun, it opens for good)
       const there = l.catch ? home.r.phase === 'sleep' && inHollow(l, home.s, home.r) : home.r.phase === 'in';
       if (!o.k) o.t = there ? o.t + dt : 0;
+      // (it is done: whatever else lies wherever it lies)
+      if (there && l.edges) for (const q of this.stones) if (q.row === i) q.r.lost = NaN;
       if (!w || !gate || o.k >= 1 || !(o.k || o.t >= (l.catch ? breathNow(host.easy) : LEAN.opens))) return;
       if (!o.k) sound.playPuzzle('lift');
       o.k = Math.min(1, o.k + dt / CATCH.opens);
       gate.y = w.floor - w.h * (1 - o.k); gate.height = Math.max(1, w.floor - gate.y); gate.broken = o.k >= 1;
     });
-    // (the whole room in the picture, or as much of a long one as goes in, ahead of him)
-    const room = this.rows.find((l) => l.catch && p.x > l.catch.bounds[0] - 30 && p.x < l.catch.bounds[1] + 10)?.catch;
-    if (room) {
-      const [a, z] = room.bounds, x0 = z - a <= VIEW ? a : Math.max(a, Math.min(z - VIEW, p.x - 150));
-      host.frame({ x0: Math.min(x0, p.x - 24), x1: Math.max(Math.min(z, x0 + VIEW), p.x + 24), y0: Math.min(p.y - 96, room.hollow.floor - 150), y1: Math.max(p.y, room.hollow.floor) + 50 });
+    for (const h of this.hung) {
+      const x = h.vine.x; let top = h.top, bottom = h.bottom;
+      for (const { s, r, row } of this.stones) if (row === h.row && solidNow(r)) {
+        if (x > r.x && x < r.x + s.size && r.y > h.top + 40 && r.y < bottom) bottom = r.y - 1;
+        if (Math.abs(r.y + s.size - h.top) < 3 && Math.max(r.x - x, x - r.x - s.size) < CLOSE) top = r.y;
+      }
+      h.vine.topY = top; h.vine.bottomY = bottom;
     }
+    // (out by the door he came in: he asks for the room again)
+    this.rows.forEach((l, i) => {
+      if (!l.edges || this.ways[i].t || this.ways[i].k || p.x > l.edges.bounds[0] - LEAVES || p.x < l.edges.bounds[0] - 400) return;
+      const all = this.stones.filter((q) => q.row === i);
+      if (all.every((q) => q.r.phase === 'sleep') && all.some((q) => Math.abs(q.r.x - q.s.x) > 2 || Math.abs(q.r.y + q.s.size - q.s.floor) > 2)) this.again(all, host.t);
+    });
+    // (down a slope his feet stay on it: it falls away under a run faster than he falls in a frame, and he was in the air one frame in seven)
+    for (const l of this.rows) {
+      const q = l.edges?.slope;
+      // (only at a run: pressed at a creep, the engine held him where he stood)
+      if (q && !p.climbing && p.vx * (q.y1 - q.y0) > 0 && Math.abs(p.vx) > PRESS && p.vy >= 0 && p.vy < PRESS && p.x > q.x0 && p.x < q.x1 && Math.abs(p.y - slopeAt(q, p.x)) < 9) p.vy = PRESS;
+    }
+    // (the whole room in the picture, or as much of a long one as goes in, ahead of him)
+    const row = this.rows.find((l) => { const b = (l.catch ?? l.edges)?.bounds; return b && p.x > b[0] - (l.edges ? 90 : 30) && p.x < b[1] + 10; }), room = row && (row.catch ?? row.edges);
+    if (row && room) {
+      const [a, z] = room.bounds, [top, foot] = row.edges?.view ?? [row.catch!.hollow.floor - 150, row.catch!.hollow.floor], x0 = z - a <= VIEW ? a : Math.max(a, Math.min(z - VIEW, p.x - 150));
+      host.frame({ x0: Math.min(x0, p.x - 24), x1: Math.max(Math.min(z, x0 + VIEW), p.x + 24), y0: Math.min(p.y - 96, top), y1: Math.max(p.y, foot) + 50 });
+    }
+  }
+
+  /** these wake, laugh and go back to where they first lay */
+  private again(all: readonly Live[], t: number) {
+    for (const { s, r } of all) if (r.phase !== 'wake' && r.phase !== 'laugh' && r.phase !== 'home') { Object.assign(r, { last: { x: s.x, floor: s.floor }, phase: 'wake', t: 0, v: 0, vy: 0, lost: NaN, loose: false }); this.log.push({ t, id: s.id, what: 'wake' }); }
   }
 
   draw(ctx: CanvasRenderingContext2D, _layer: PieceLayer, host: PieceHost) {
@@ -135,13 +186,15 @@ export class RollerPiece implements StagePiece {
     const p = host.player;
     this.his.x = p.x; this.his.y = p.y - 50;
     for (const l of this.rows) {
-      if (l.hollow) { const of = l.stones.find((s) => s.id === l.hollow!.of)!; drawHollow(ctx, l.hollow.x, (of.bed ?? of).floor, of.size / 2); }
+      if (l.hollow) { const of = l.stones.find((s) => s.id === l.hollow!.of)!; drawHollow(ctx, l.hollow.x, l.hollow.floor ?? (of.bed ?? of).floor, of.size / 2); }
+      if (l.edges?.slope) drawSlope(ctx, l.edges.slope);
+      for (const v of l.edges?.vines ?? []) drawVine(ctx, v.x, v.top, v.bottom);
       if (l.catch) drawWorn(ctx, l.catch.hollow.x, l.catch.hollow.floor, CATCH.worn);
     }
     this.rows.forEach((l, i) => { const w = l.gate ?? l.catch?.gate; if (w) drawGate(ctx, w.x, w.floor - w.h * (1 - this.ways[i].k), w.w, w.floor); });
     for (const q of this.stones) {
       const { s, r } = q, look = rollerLook(r), turn = r.rolled / (s.little ? s.size / 2 : (s.size * 2) / Math.PI);
-      const still = r.phase !== 'roll' && r.phase !== 'home' && r.phase !== 'fall' && r.phase !== 'bed';
+      const still = r.phase !== 'roll' && r.phase !== 'home' && r.phase !== 'fall' && r.phase !== 'tip' && r.phase !== 'bed';
       // (lying still, the square ones lie flat: their body looks the same at any quarter, so it eases to the nearest)
       const flat = still && !s.little ? 0 : turn, sunk = r.phase === 'in' && s.id === this.rows[q.row].hollow?.of ? LEAN.hollow * Math.min(1, r.t / 0.18) : onMoss(this.rows[q.row], s, r) && r.phase !== 'home' && r.phase !== 'fall' ? CATCH.sinks : 0;
       if (r.phase === 'think' && r.slack === 0) {
@@ -157,4 +210,4 @@ export class RollerPiece implements StagePiece {
   }
 }
 
-export const ROLLER_PIECE: PieceKind = { id: 'roller', start: (stage) => (stage.rollers?.length ? new RollerPiece(stage.rollers) : null) };
+export const ROLLER_PIECE: PieceKind = { id: 'roller', start: (stage) => (stage.rollers?.length ? new RollerPiece(stage.rollers, stage.vines) : null) };

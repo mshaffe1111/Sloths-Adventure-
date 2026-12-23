@@ -1,6 +1,6 @@
 /**
  * Stills of THE LEAN TOY (ENG-W6HERD; direct/leanHarness.ts) on the real page at phone size, upright 390x844 and sideways 844x390, 2x:
- *   node tools/engine/leanshoot.mjs <out dir> <scene: breath|room|catch> [port] [easy]
+ *   node tools/engine/leanshoot.mjs <out dir> <scene: breath|room|catch|brink> [port] [easy]
  * (faceshoot.mjs's harness.) Each shot's line: his place and every stone's state.
  */
 import { spawn } from 'node:child_process';
@@ -18,7 +18,7 @@ const port = Number(portArg || 5591);
 const setting = which === 'easy' ? 'easy' : 'normal';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 fs.mkdirSync(outDir, { recursive: true });
-const toyId = toyName === 'catch' ? '7-86' : '7-85';
+const toyId = { catch: '7-86', brink: '7-87' }[toyName] ?? '7-85';
 
 const vite = spawn('npx', ['vite', '--port', String(port), '--host', '127.0.0.1', '--strictPort'], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
 let vout = '';
@@ -90,6 +90,31 @@ const SCENES = {
     await till(h, 7, 'roll', 0.25); await h.shot('r7-both-on-their-way', st);
     await h.stand(X[4] + 676, 1000, 200); await till(h, 7, 'in', 0.6); await h.shot('r7-filled-in-time', st);
     await till(h, 6, 'sleep', 0.3); await h.shot('r7-caught', st);
+  },
+  /** the lean with edges (toy 7-87): 7-7's rooms as they start, and what happens in 1, 2, 3 and on the slope */
+  async brink(h) {
+    const st = state(h), kb = h.page.keyboard, X = await h.read(() => window.__engine().pieces.find((q) => q.kind === 'roller').rows.map((l) => l.edges.bounds[0]));
+    const no = await h.read(() => window.__engine().pieces.find((q) => q.kind === 'roller').stones.map((q) => `${q.row}:${q.s.id}`)), of = (row, id) => no.indexOf(`${row}:${id}`);
+    const lean = async (i, x, up, d, phase, t) => { await h.stand(x, 1000 - up, 250); await kb.down(d > 0 ? 'ArrowRight' : 'ArrowLeft'); await till(h, i, phase, t); }, off = () => Promise.all([kb.up('ArrowRight'), kb.up('ArrowLeft')]);
+    const push = async (i, x, up, d) => { await lean(i, x, up, d, 'fall', 0); await off(); await till(h, i, 'sleep', 0.2); };
+    for (let k = 0; k < 6; k++) { await h.stand(X[k] - 60, 1000, 3000); await kb.down('ArrowRight'); await h.step(300); await kb.up('ArrowRight'); await h.step(500); await h.shot(`${k + 1}-starts`, st); }
+    // 1: the wrong promise, its laugh, and the right one
+    let L = of(0, 'little'); await lean(L, X[0] + 313, 240, 1, 'think', 1.2); await h.shot('1a-leans', st); await off(); await till(h, L, 'sleep', 0.6);
+    await push(L, X[0] + 407, 240, -1); await h.shot('1b-down-beside-the-ledge', st);
+    await lean(L, X[0] + 168, 0, -1, 'in', 0.8); await off(); await h.shot('1c-home', st);
+    // 2: into the hole with it, the laugh, back; the big one a floor
+    L = of(1, 'little'); let B = of(1, 'big1');
+    await lean(L, X[1] + 73, 240, 1, 'tip', 0.1); await h.shot('2a-over-the-edge', st); await off(); await till(h, L, 'sleep', 1); await h.shot('2b-that-was-no-good', st);
+    await till(h, L, 'laugh', 0.4); await h.shot('2c-laughs', st); await till(h, L, 'home', 0.25); await h.shot('2d-that-row-back', st); await till(h, L, 'sleep', 0.2);
+    await push(B, X[1] + 501, 0, -1); await h.shot('2e-a-floor', st);
+    // 3: on his back
+    B = of(2, 'big1'); L = of(2, 'little');
+    await push(B, X[2] + 421, 240, -1); await h.stand(X[2] + 216, 920, 900); await h.shot('3a-he-stands-on-its-back', st);
+    await push(B, X[2] + 261, 0, -1); await push(L, X[2] + 567, 240, -1); await h.stand(X[2] + 120, 1000, 600); await lean(L, X[2] + 153, 0, 1, 'think', 0.5); await h.shot('3b-leans-from-its-back', st); await off();
+    // the slope
+    const S = X.length - 1; L = of(S, 'little'); await h.stand(X[S] - 20, 840, 3000); await h.shot('s1-starts', st);
+    await lean(L, X[S] + 73, 160, 1, 'roll', 0.9); await off(); await h.step(300); await h.shot('s2-gets-away', st); await h.stand(X[S] + 600, 962, 100); await h.shot('s3-ahead-of-it', st);
+    await h.stand(X[S] + 806, 1000, 100); await till(h, L, 'in', 0.6); await h.shot('s4-there', st);
   },
 };
 
