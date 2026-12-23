@@ -16,10 +16,13 @@ const R=(()=>{// 7-9, hall 9, THE BROW: he has to be level (DIRECT-54, 12-23). T
 // His fingertips show in a wall for one breath; then a part of him slides in UNDER that end and lifts it. So: run TO the hand. As it slides on to its place the lift
 // fades, and he has to come back with it. Level: the frown goes smooth and the face sinks. Tipped right over: the part goes back, he tries it once more. Nobody is hurt.
 const B = { half: 230, edge: 216, run: 285, march: 190, lag: .5, gap: 32, breath: 2, breathEasy: 2.5,
-  tips: 240, wide: [40, 38, 36, 34, 32], three: 'inside', kind: .6, easyWide: 1.5, easyTips: 1.4, slow: .8, sink: 48, notch: 100, over: .45, home: 1.5, at: 215, creep: 150, grab: .35 };
+  tips: 240, wide: [40, 38, 36, 34, 32], three: 'inside', kind: .6, easyWide: 1.5, easyTips: 1.4, slow: .8, sink: 48, notch: 100, over: .45, home: 1.5, at: 215, creep: 150, grab: .35,
+  // NOBODY STANDS WHERE NOTHING COMES (the lead, 6:11 PM): neither level nor over for this long, and the three take a step toward the high side, one every so often, till it lies level or he
+  // moves. One who has not moved at all since the hand showed: it goes over, and the hand comes again
+  still: 3, step: 48, each: .7 };
 const PARTS = [['foot', -1, 1.3], ['knee', 1, 1.8], ['belt', 1, 2.0], ['chest', -1, 2.2], ['hand', 1, 2.5]];
 function brow(easy = false) {
-  const s = { t: 0, x: 0, vx: 0, h: 0, vy: 0, air: false, three: [{ x: -32 }, { x: -64 }, { x: -96 }], tilt: 0, load: 0, y: 0, n: 0, part: null, over: 0, lost: 0, here: 0, back: 0, done: 0, log: [[0, 0]], ev: [], levelFor: 0 };
+  const s = { t: 0, x: 0, vx: 0, h: 0, vy: 0, air: false, three: [{ x: -32 }, { x: -64 }, { x: -96 }], tilt: 0, load: 0, y: 0, n: 0, part: null, over: 0, lost: 0, here: 0, back: 0, done: 0, log: [[0, 0]], ev: [], levelFor: 0, still: 0, help: 0, helps: false, stepT: 0, moved: false, stood: 0 };
   for (const q of s.three) q.w = 0; s.easy = easy; return s;
 }
 /** where it lifts: at the very end first, and as the face sinks it slides on toward its place under the middle */
@@ -41,11 +44,14 @@ function step(s, dt, dir, hop) {
   if (hop && !s.air) { s.air = true; s.vy = -640; } if (s.air) { s.h += s.vy * dt; s.vy += (s.vy < 0 ? 1900 : 2500) * dt; if (s.h >= 0) { s.h = 0; s.air = false; s.vy = 0; } }
   s.log.push([s.t, s.x]); while (s.log.length > 1 && s.log[1][0] <= s.t - B.lag) s.log.shift(); const seen = s.log[0][1];
   if (B.three === 'stand') for (const d of [-1, 1]) { const l = s.three.filter((q) => (q.x < seen ? -1 : 1) === d).sort((a, b) => d * (a.x - b.x)); let e = seen; for (const q of l) { const m = e + d * B.gap - q.x; q.go = 0; if (Math.abs(m) > 3 && Math.sign(m) === -d) { q.x += Math.sign(m) * Math.min(B.march * dt, Math.abs(m)); q.go = 1; } q.x = Math.max(-B.edge - 8, Math.min(B.edge + 8, q.x + slope * dt)); e = d < 0 ? Math.min(e, q.x) : Math.max(e, q.x); } }
-  else { const d = (seen < 0 ? -1 : 1) * (B.three === 'outside' ? 1 : -1); s.three.forEach((q, i) => { const m = seen + d * B.gap * (i + 1) - q.x; q.go = 0; if (Math.abs(m) > 3) { q.x += Math.sign(m) * Math.min(B.march * dt, Math.abs(m)); q.go = 1; } q.x = Math.max(-B.edge - 8, Math.min(B.edge + 8, q.x + slope * dt)); }); }
+  else { const d = (seen < 0 ? -1 : 1) * (B.three === 'outside' ? 1 : -1); s.three.forEach((q, i) => { const m = Math.max(-B.edge - 8, Math.min(B.edge + 8, seen + d * B.gap * (i + 1) + s.help)) - q.x; q.go = 0; if (Math.abs(m) > 3) { q.x += Math.sign(m) * Math.min(B.march * dt, Math.abs(m)); q.go = 1; } q.x = Math.max(-B.edge - 8, Math.min(B.edge + 8, q.x + slope * dt)); }); }
   if (s.back > 0) return s;
-  if (!s.part) s.part = { t: 0 }; s.part.t += dt;
-  const want = turn(s) / tipsOf(s); s.tilt += (Math.max(-1.6, Math.min(1.6, want)) - s.tilt) * Math.min(1, dt / B.slow);
+  if (!s.part) s.part = { t: 0 }; if (!s.part.t) { s.moved = false; s.still = 0; s.helps = false; s.help = 0; } s.part.t += dt;
+  if (dir) { s.moved = true; if (Math.abs(s.x - s.stood) > 24) { s.stood = s.x; s.still = 0; s.helps = false; s.help = 0; } }
+  const want = s.still >= B.still && !s.moved ? 1.3 * (Math.sign(s.tilt) || 1) : turn(s) / tipsOf(s); s.tilt += (Math.max(-1.6, Math.min(1.6, want)) - s.tilt) * Math.min(1, dt / B.slow);
   const held = s.part.t > breathOf(s) + B.grab, flat = Math.abs(s.tilt) < levelOf(s); s.flat = flat;
+  if (held && !flat) s.still += dt; else if (!s.helps && !(s.still >= B.still)) s.still = 0;
+  if (s.still >= B.still && s.moved) { s.helps = true; if (Math.abs(s.tilt) > levelOf(s) * .5 && s.t - s.stepT >= B.each) { s.stepT = s.t; s.help -= Math.sign(s.tilt) * B.step; s.ev.push('step'); } }
   if (held && flat) { s.y += B.sink * dt; s.levelFor += dt; if (s.y >= (s.n + 1) * B.notch) { s.y = (s.n + 1) * B.notch; s.n++; s.here = 0; s.ev.push('place'); s.part = null; if (s.n >= PARTS.length) { s.done = .01; s.ev.push('whole'); } } }
   s.over = Math.abs(s.tilt) >= 1 ? s.over + dt : 0;
   if (s.over > B.over) { s.over = 0; s.lost++; s.here++; s.back = B.home; s.part = null; s.ev.push('slides'); }
@@ -131,10 +137,13 @@ function drawTips(d,y,v){if(v<=0)return;const a=d<0?0:HALL;for(let i=0;i<4;i++){
 // him whole, sitting: feet on the floor at y = F, the face on top of the chest. Returns the y of the face's top
 function drawWhole(F,o={}){let y=F;const at={};for(const[n,h]of STACK){y-=h-6;at[n]=y}for(const[n]of[...STACK].reverse())if(!o.only||o.only.includes(n))drawPart(n,HALL/2,at[n],0);if(!o.only||o.only.includes('hand'))drawPart('hand',HALL/2,at.belt+6,0,1);return{top:y-FACE.h+8,at}}
 
-// the word he says, over his head, and then all nine along the wall, each a little after the other. y = the face's top; v = seconds since his eyes were open
-function drawWords(y,v){const W=[['MIND','THE','STEP.','THE','FLOOR'],['IS','NOT','VERY','GOOD.']];x.textAlign='left';
-  const big=ez(u(v,0,.5))*(1-ez(u(v,1.5,1.9)));if(big>0)al(big,()=>{x.fillStyle='#fff1b8';x.font='700 54px system-ui,sans-serif';x.textAlign='center';x.fillText('GOOD.',HALL/2,y-150);x.textAlign='left'});
-  if(v>1.7){x.font='700 34px system-ui,sans-serif';let n=0;W.forEach((q,k)=>{const w=q.map(z=>x.measureText(z).width),all=w.reduce((a,b)=>a+b,0)+(q.length-1)*18;let a=HALL/2-all/2;q.forEach((z,i)=>{const on=ez(u(v,1.8+n*.16,2.1+n*.16));n++;al(on,()=>{x.fillStyle='#fff1b8';x.fillText(z,a,y-172+k*44)});a+=w[i]+18})})}}
+// RULED by the lead, 6:11 PM: his eyes, 2.0 s with nothing else, then GOOD., then the other eight in the order Pokey met them; his thumb is free, and they go on if he walks off.
+// GOOD. stands in its own place from the start, the last of the nine, so that the rest fills up before it: good, and then not very good.
+// y = the face's top; v = seconds since his eyes stand open. WORDS.end = when the last one is lit
+const WORDS={good:2,first:3.4,each:.28,end:3.4+8*.28+.3};
+function drawWords(y,v){const W=[['MIND','THE','STEP.','THE','FLOOR'],['IS','NOT','VERY','GOOD.']];if(v<WORDS.good)return;x.save();x.textAlign='left';x.font='700 38px system-ui,sans-serif';x.fillStyle='#fff1b8';let n=0;
+  W.forEach((q,k)=>{const w=q.map(z=>x.measureText(z).width),all=w.reduce((a,b)=>a+b,0)+(q.length-1)*18;let a=HALL/2-all/2;q.forEach((z,i)=>{const last=z==='GOOD.',t0=last?WORDS.good:WORDS.first+n++*WORDS.each,on=ez(u(v,t0,t0+.35));
+    if(on>0){x.shadowColor='#ffd98a';x.shadowBlur=4+26*on*(1-u(v,t0+.35,t0+1.1));al(on,()=>x.fillText(z,a,y-172+k*50));x.shadowBlur=0}a+=w[i]+18})});x.restore()}
 
 // lays SCOUT-W7's drawing (films.js, brow.js) behind the rule. Decides nothing.
 const {B:RB,PARTS,brow,step,levelAt,breathOf,gripAt,levelOf,tipsOf}=R;
@@ -151,7 +160,7 @@ function draw(){x.setTransform(DPR,0,0,DPR,0,0);T0=s.t;const y=topY(),tilt=ang(s
  else if(s.back>0&&gone){const v=s.t-gone.t;if(v<.6)drawPart(gone.n,gone.X+gone.d*v*1100,y+FACE.h+4)}
  const lv=levelOf(s),m=s.done||s.back>0?0:cl((Math.abs(s.tilt)-lv*.6)/(1-lv*.6)),calm=s.done?0:.15*(1-s.n/5);for(const i of[0,1])frown[i]+=(((i?s.tilt>0:s.tilt<0)?Math.max(m,calm):calm)-frown[i])*.25;
  const look=s.done>2?cl((s.x)/180,-1,1):0;drawFace({x:X0,y,tilt,left:frown[0],right:frown[1],open:s.done?ez(u(s.done,1.8,2.6)):0,look});
- const on=a=>y+a*Math.tan(tilt);s.three.forEach((q,i)=>{const o=s.done?ez(u(s.done,3.6+i*.12,4.1+i*.12)):0;moss(X0+q.x,on(q.x),{f:Math.sign(s.x-q.x)||1,go:q.go,fl:!i,up:o,down:s.back>.7?1:0})});
+ const on=a=>y+a*Math.tan(tilt);s.three.forEach((q,i)=>{const o=s.done?ez(u(s.done,4.6+i*.12,5.1+i*.12)):0;moss(X0+q.x,on(q.x),{f:Math.sign(s.x-q.x)||1,go:q.go,fl:!i,up:o,down:s.back>.7?1:0})});
  pokey({x:X0+s.x,y:on(s.x)+s.h,f:s.f||1,go:s.dir&&!s.air,air:s.air});
  if(s.part&&!s.done&&(s.n===0||easy)&&s.part.t<breathOf(s)+4){const a=levelAt(s.n,-PARTS[s.n][1],gripAt(s));petal(X0+a,on(a)-122+Math.sin(s.t*3)*4)}
  if(s.done>2.6)drawWords(y,s.done-2.6);x.restore()}

@@ -1,0 +1,4 @@
+Normal runs there, stands  4125 places: SEES something after 3.0 s at worst; ENDS after 8.6 s at worst (hand, lost here 2, x 16, after 0), over 9 s in 0; the part comes home in 3074, 13 s
+Normal never moves         1375 places: SEES something after 3.0 s at worst; ENDS after 3.0 s at worst (foot, lost here 1, x -128, after 0), over 9 s in 0; the part comes home in 208, 4 s
+Easy   runs there, stands  4125 places: SEES something after 3.0 s at worst; ENDS after 8.0 s at worst (hand, lost here 3, x -192, after 0), over 9 s in 0; the part comes home in 3762, 9 s
+Easy   never moves         1375 places: SEES something after 3.0 s at worst; ENDS after 3.0 s at worst (foot, lost here 0, x -32, after 0), over 9 s in 0; the part comes home in 375, 5 s

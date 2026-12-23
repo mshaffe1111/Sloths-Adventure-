@@ -13,7 +13,7 @@ function draw(){x.setTransform(DPR,0,0,DPR,0,0);T0=s.t;const y=topY(),tilt=ang(s
  else if(s.back>0&&gone){const v=s.t-gone.t;if(v<.6)drawPart(gone.n,gone.X+gone.d*v*1100,y+FACE.h+4)}
  const lv=levelOf(s),m=s.done||s.back>0?0:cl((Math.abs(s.tilt)-lv*.6)/(1-lv*.6)),calm=s.done?0:.15*(1-s.n/5);for(const i of[0,1])frown[i]+=(((i?s.tilt>0:s.tilt<0)?Math.max(m,calm):calm)-frown[i])*.25;
  const look=s.done>2?cl((s.x)/180,-1,1):0;drawFace({x:X0,y,tilt,left:frown[0],right:frown[1],open:s.done?ez(u(s.done,1.8,2.6)):0,look});
- const on=a=>y+a*Math.tan(tilt);s.three.forEach((q,i)=>{const o=s.done?ez(u(s.done,3.6+i*.12,4.1+i*.12)):0;moss(X0+q.x,on(q.x),{f:Math.sign(s.x-q.x)||1,go:q.go,fl:!i,up:o,down:s.back>.7?1:0})});
+ const on=a=>y+a*Math.tan(tilt);s.three.forEach((q,i)=>{const o=s.done?ez(u(s.done,4.6+i*.12,5.1+i*.12)):0;moss(X0+q.x,on(q.x),{f:Math.sign(s.x-q.x)||1,go:q.go,fl:!i,up:o,down:s.back>.7?1:0})});
  pokey({x:X0+s.x,y:on(s.x)+s.h,f:s.f||1,go:s.dir&&!s.air,air:s.air});
  if(s.part&&!s.done&&(s.n===0||easy)&&s.part.t<breathOf(s)+4){const a=levelAt(s.n,-PARTS[s.n][1],gripAt(s));petal(X0+a,on(a)-122+Math.sin(s.t*3)*4)}
  if(s.done>2.6)drawWords(y,s.done-2.6);x.restore()}
