@@ -128,11 +128,9 @@ export const SNIFF = {
 export const RIBBON = { w: 40, ledge: 40, foot: 100, speed: 220 } as const;
 export const FAR = {
   par: 0.22,
-  /** its foot is sunk this far under the ground's line in front of it (px); the ground is read over this width at the least, and a
-   *  step in it moves the foot over this share of that width (all the way by the time its middle is past the step) */
-  sink: 14, span: 360, ease: 0.5,
-  /** it stands while no one real drop takes more than this share of its width (footGone) */
-  stands: 0.62,
+  /** the far table's edge down the view (a share of its height), how far the things sit in over it, a small thing's place every so far, and the room
+   *  the row's own take (px on the screen) */
+  line: 0.43, sit: 9, apart: 168, room: 150,
 } as const;
 export type FarKind = 'fork' | 'spoon' | 'teapot' | 'cup' | 'cakes';
 
@@ -178,8 +176,8 @@ export interface FeastBeat {
   ribbons?: Array<{ x: number; top: number; bottom: number }>;
   /** TABLECLOTH ground: a hard floor x0..x1 at `y`, drawn as the table's cloth; `cake`: drawn as cake with icing on (a cake hill, a cliff) */
   cloths?: Array<{ x0: number; x1: number; y: number; cake?: true }>;
-  /** THE FAR TABLE: things standing far off on it like towers (never a floor): `x` where the camera has them in its middle, `h` how
-   *  tall. Each stands on the feast's own ground in front of it (farFoot); `floor`: where, over ground the feast did not lay */
+  /** THE FAR TABLE: a long table far off behind the level (never a floor; w5FeastLook.ts farShown), with these standing on it, each in the middle of the
+   *  view where the camera is at `x`; small things are laid between them. `floor` and `h` are not read by the picture */
   farTable?: Array<{ kind: FarKind; x: number; floor: number; h?: number; flip?: true }>;
   /** AN ICING SLOPE: a slide (mossSlide.ts) along `pts` (x rising), a floor meeting it at both ends */
   icing?: Array<{ pts: Array<{ x: number; y: number }> }>;
@@ -342,50 +340,6 @@ export function dropFaults(d: Pick<CookieDrop, 'x0' | 'x1' | 'y' | 'cliff' | 'di
   return out;
 }
 
-// ───────────────────────────── the far table's foot, and the notches ─────────────────────────────
-
-/** a low cloth with a higher one right against each side (a drop's pit, the floor under a row of cookies): the lower neighbour's top, and
- *  whether that wall is cake; null when it is no notch */
-export function notchOf(c: Cloth, all: readonly Cloth[]): { top: number; cake: boolean } | null {
-  const l = all.find((q) => q !== c && Math.abs(q.x1 - c.x0) < 2 && q.y < c.y - 20), r = all.find((q) => q !== c && Math.abs(q.x0 - c.x1) < 2 && q.y < c.y - 20);
-  return l && r && c.x1 - c.x0 < 1400 ? { top: Math.max(l.y, r.y), cake: !!l.cake || !!r.cake } : null;
-}
-/**
- * where a far thing's foot stands while it is drawn `w` wide with its middle at x (world px): on the lowest ground in front of it, so it never hangs in the
- * air over a slope or a lower floor (the lead, 12-22: the far cake hung over 5-69's icing). It reads the ground the feast laid: cloths (a
- * notch as its wall's top, since the wall hides what is behind it) and icing; a step comes in as the thing passes over it, never at once.
- * `y` where there is none
- */
-export function farFoot(row: Pick<FeastRow, 'cloths' | 'icing'>, x: number, w: number, y: number): number {
-  const half = Math.max(w, FAR.span) / 2, x0 = x - half, x1 = x + half;
-  const over: Array<{ y: number; w: number }> = [];
-  const add = (a: number, b: number, at: number) => { const w = Math.min(b, x1) - Math.max(a, x0); if (w > 0) over.push({ y: at, w }); };
-  for (const c of row.cloths) add(c.x0, c.x1, notchOf(c, row.cloths)?.top ?? c.y);
-  for (const m of row.icing) for (let i = 1; i < m.pts.length; i++) {
-    const a = m.pts[i - 1], b = m.pts[i], at = (x: number) => a.y + ((b.y - a.y) * (Math.max(a.x, Math.min(b.x, x)) - a.x)) / (b.x - a.x);
-    add(a.x, b.x, Math.max(at(x0), at(x1)));
-  }
-  const high = Math.min(...over.map((o) => o.y));
-  if (!over.length) return y;
-  return Math.max(...over.map((o) => high + (o.y - high) * Math.min(1, o.w / ((x1 - x0) * FAR.ease)))) + FAR.sink;
-}
-/** a far thing over a WIDE real drop has no ground to stand on: how far its foot is gone into the haze there (0..1), by the share of its width
- *  one hole takes. A narrow one takes too little: the thing stands crisp on the ledges both sides (5-3 has 29 drops, one of them wide) */
-export function footGone(x: number, w: number, holes: ReadonlyArray<{ x0: number; x1: number }>): number {
-  let share = 0;
-  for (const h of holes) share = Math.max(share, (Math.min(h.x1, x + w / 2) - Math.max(h.x0, x - w / 2)) / w);
-  const u = Math.max(0, Math.min(1, (share - FAR.stands) / (1 - FAR.stands) * 1.4));
-  return u * u * (3 - 2 * u);
-}
-/** the REAL drops of a laid level (nothing solid and no slide at any depth, between its first ground and its last), for the far things to keep
- *  out of */
-export function holesOf(platforms: readonly Platform[], slides: ReadonlyArray<{ pts: ReadonlyArray<{ x: number }> }>): Array<{ x0: number; x1: number }> {
-  const ps = [...platforms.filter((q) => q.type === 'solid' && !q.broken), ...slides.map((m) => ({ x: m.pts[0].x, width: m.pts[m.pts.length - 1].x - m.pts[0].x }))].sort((a, b) => a.x - b.x), out: Array<{ x0: number; x1: number }> = [];
-  let to = ps[0]?.x ?? 0;
-  for (const q of ps) { if (q.x > to + 8) out.push({ x0: to, x1: q.x }); to = Math.max(to, q.x + q.width); }
-  return out;
-}
-
 // ───────────────────────────── the maker (direct/lay.ts) ─────────────────────────────
 
 /** what the maker lends while the beats are laid */
@@ -418,7 +372,7 @@ export function layFeast(row: FeastRow, b: FeastBeat, h: FeastLayHost): void {
     row.bridges.push({ x0: j.x0, y: j.y, n: j.n, gap, ids, foot: j.y + JELLY.h });
     if (j.petalOver !== undefined) h.petal(j.x0 + j.petalOver * (JELLY.w + gap) + JELLY.w / 2, j.y - PETAL_OVER);
   }
-  const cookie = (x0: number, y: number, o: Partial<Platform> = {}): number => block(x0, y, COOKIE.w, { type: 'fragile', height: COOKIE.thin, ...o });
+  const cookie = (x0: number, y: number, o: Partial<Platform> = {}): number => block(x0, y, COOKIE.w, { type: 'fragile', height: COOKIE.thin, ownCrumbs: true, ...o });
   for (const c of b.cookies ?? []) {
     const n = c.n ?? 1, step = COOKIE.w + (c.apart ?? 60), run = c.drop ? { x0: c.x0, x1: c.x0 + (n - 1) * step + COOKIE.w } : undefined;
     const first = h.way > 0 ? 0 : n - 1;
@@ -696,12 +650,9 @@ export class FeastPlay {
   st: FeastState;
   private readonly pl = new Map<number, Platform>();
   private readonly tops: number[];
-  /** the level's real drops, for the far things to keep out of (none looked for where it has none) */
-  readonly holes: ReadonlyArray<{ x0: number; x1: number }>;
 
   constructor(readonly row: FeastRow, platforms: readonly Platform[]) {
     this.st = newFeast(row);
-    this.holes = row.far.length ? holesOf(platforms, row.icing) : [];
     const ids = new Set([...row.bridges.flatMap((b) => b.ids), ...row.cookies.map((c) => c.id), ...row.drops.map((d) => d.jelly), ...row.beetles.map((b) => b.id)]);
     for (const q of platforms) if (ids.has(q.id)) this.pl.set(q.id, q);
     this.tops = row.beetles.map((b) => shellTop(b, 0));

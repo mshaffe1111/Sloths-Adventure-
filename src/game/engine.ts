@@ -3784,7 +3784,7 @@ export class GameEngine {
         if (plat.fragileTimer <= 0) {
           plat.broken = true;
           plat.regrowAt = this.gameTime + regrowDelay(plat.id);
-          this.spawnDebrisBurst(plat.x + plat.width * 0.5, plat.y, '#a16207');
+          if (!plat.ownCrumbs) this.spawnDebrisBurst(plat.x + plat.width * 0.5, plat.y, '#a16207');
           sound.playCrumble();
           // (a creaky limb that is a drop trap's load falls as the load, and chases off what it lands beside: castPlay.ts limbGone)
           this.cast?.limbGone(plat.id);

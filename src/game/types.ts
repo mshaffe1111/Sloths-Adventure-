@@ -383,6 +383,8 @@ export interface Platform {
   /** a boss ledge that starts cracking (becomes fragile) from this phase of the fight */
   crackFrom?: number;
   broken?: boolean;
+  /** what flies up as it breaks is drawn by its own piece (a cookie's crumbs, w5FeastLook.ts): the engine throws no earth there */
+  ownCrumbs?: true;
   /** a broken crumbling platform grows back at this game time (engine.ts), so nothing that breaks can ever be needed to finish */
   regrowAt?: number;
   moveRange?: number;
