@@ -8,11 +8,11 @@ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { Collectible, Platform } from '../types.ts';
 import { breathNow } from '../faceStone.ts';
-import { CHAIR, ChairWall, ledgeUp, newFallen, newLone, OTHER, peepSeat, orderOf, seatAt, seatEyes, stepFallen, stepLone, type ChairRow, type ChairWallRow, type FallenChair, type FallenChairRow, type LoneChair } from '../chairWall.ts';
+import { CHAIR, ChairWall, ledgeUp, newFallen, newLone, OTHER, peepSeat, orderOf, seatAt, seatEyes, startOf, stepFallen, stepLone, type ChairRow, type ChairWallRow, type FallenChair, type FallenChairRow, type LoneChair } from '../chairWall.ts';
 import { drawChair, drawCarvingGlow, drawFallenChair, drawLedge, drawLoosePetal, drawSigh, drawWall, drawWave } from '../chairArt.ts';
 
 /** a wall as the stage holds it: which picture fills each flight (-1: its order is in the row), its seats' platforms, and its petals */
-export interface ChairWallLaid { row: ChairWallRow; pictures: number[]; seats: number[]; /** a wall that asks: the other one's seat */ guest: number; petals: number[]; /** its carvings' places, to glow */ carvings: Array<{ x: number; floor: number }> }
+export interface ChairWallLaid { row: ChairWallRow; pictures: number[]; seats: number[]; /** a wall that asks: the other one's seat */ guest: number; petals: number[]; /** it stands in open water: the water's bed */ bed?: number; /** a way down with no ledge: the height of the chair alone he comes from */ begins?: number; /** its carvings' places, to glow */ carvings: Array<{ x: number; floor: number }> }
 export interface ChairLaid extends ChairRow { seat: number; /** the ground its column stands on */ foot: number }
 export interface FallenChairLaid extends FallenChairRow { seat: number }
 type Put = (p: { x: number; y: number; width: number; height: number }) => number;
@@ -21,10 +21,12 @@ const PETAL = { fall: 230, sway: 26, lies: 30, /** one that hangs over a chair: 
 /** the first animal of the second flight, of a wall or a carving, is the sixth */
 export const animalOf = (i: number): number => i % 10;
 
-export function layChairWall(r: ChairWallRow, pictures: ReadonlyArray<{ id?: string; x: number; floor: number }>, put: Put, petal: (x: number, y: number) => number): ChairWallLaid {
+export function layChairWall(r: ChairWallRow, pictures: ReadonlyArray<{ id?: string; x: number; floor: number }>, put: Put, petal: (x: number, y: number) => number, floors: ReadonlyArray<{ x0: number; x1: number; y: number }> = [], alone: readonly ChairRow[] = [], waters: ReadonlyArray<{ x0: number; x1: number; bed: number }> = []): ChairWallLaid {
   const of = r.from.map((q) => (typeof q === 'string' ? pictures.findIndex((p) => p.id === q) : -1)), n = r.from.length * CHAIR.cols;
+  const mid = r.x + (CHAIR.cols * CHAIR.col) / 2, bed = floors.some((q) => Math.abs(q.y - r.floor) < 1 && mid >= q.x0 && mid <= q.x1) ? undefined : waters.find((q) => mid > q.x0 && mid < q.x1)?.bed;
+  const wide = CHAIR.cols * CHAIR.col, top = r.floor - ledgeUp(r.from.length), ledge = floors.some((q) => Math.abs(q.y - top) < 1 && q.x0 <= r.x + wide + 60 && q.x1 >= r.x - 60), begins = ledge ? undefined : startOf(r, alone)?.y;
   return {
-    row: r, pictures: of, carvings: of.filter((k) => k >= 0).map((k) => ({ x: pictures[k].x, floor: pictures[k].floor })),
+    row: r, ...(bed === undefined ? {} : { bed }), ...(begins === undefined ? {} : { begins }), pictures: of, carvings: of.filter((k) => k >= 0).map((k) => ({ x: pictures[k].x, floor: pictures[k].floor })),
     seats: Array.from({ length: n }, (_, i) => { const q = seatAt(r, i, 0); return put({ x: q.x - CHAIR.w / 2, y: q.y, width: CHAIR.w, height: CHAIR.lip }); }),
     guest: r.mode === 'asks' ? put({ x: r.x, y: r.floor - CHAIR.row, width: CHAIR.w, height: CHAIR.lip }) : -1,
     petals: r.shows || r.petals ? Array.from({ length: n }, (_, i) => { const q = seatAt(r, i, 2); return petal(q.x, q.y); }) : [],
@@ -142,14 +144,14 @@ export class ChairWallPiece implements StagePiece {
    * going down, the next two rows; a box of one size that goes with him, so nothing swells as he climbs. From the ledge he starts down from it is held already
    */
   private view(w: WallNow, dt: number, host: PieceHost) {
-    const r = w.laid.row, p = host.player, wide = CHAIR.cols * CHAIR.col, top = r.floor - ledgeUp(r.from.length), down = r.way === 'down', on = down ? top : r.floor;
+    const r = w.laid.row, p = host.player, wide = CHAIR.cols * CHAIR.col, top = r.floor - ledgeUp(r.from.length), down = r.way === 'down', from = w.laid.begins ?? top, on = down ? from : r.floor;
     if (w.run.phase !== 'open') return;
     const start = p.grounded && Math.abs(p.y - on) < 6 && p.x > r.x - CHAIR.from && p.x < r.x + wide + CHAIR.from, at = p.x > r.x - 40 && p.x < r.x + wide + 40 && p.y < r.floor - 8 && p.y > top + 8;
     if (!start && !at) return;
     const f = down ? r.from.length - 1 - Math.max(0, r.from.findIndex((_, i) => p.y < top + ledgeUp(i + 1) - 4)) : Math.max(0, r.from.findIndex((_, i) => p.y > r.floor - ledgeUp(i + 1) + 4)), x0 = Math.min(r.x - 17, p.x - 40), x1 = Math.max(r.x + wide + 17, p.x + 40);
     w.seen[f] ??= 0;
     // (the whole flight, once; the first climb has shown itself as they came out)
-    const foot = r.floor - (f ? ledgeUp(f) : 0), head = r.floor - ledgeUp(f + 1), here = p.grounded && Math.abs(p.y - (down ? head : foot)) < 6;
+    const foot = r.floor - (f ? ledgeUp(f) : 0), head = f === r.from.length - 1 ? from : r.floor - ledgeUp(f + 1), here = p.grounded && Math.abs(p.y - (down ? head : foot)) < 6;
     // (his first hop ends it: the view comes in to him as he goes)
     if (!here && w.seen[f] > 0) w.seen[f] = CHAIR.look;
     if (here && w.seen[f] < CHAIR.look) { w.seen[f] += dt; host.frame({ x0, x1, y0: Math.min(p.y - 100, head), y1: Math.max(p.y, foot) + 20 }); return; }
@@ -187,12 +189,12 @@ export class ChairWallPiece implements StagePiece {
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = host.view, x0 = v.x - 140, x1 = v.x + v.w / v.zoom + 140, p = host.player, breath = breathNow(host.easy);
     // (the wall stands behind the ledges he walks on; a gray toy's flat ground is drawn over all that is behind, so there the wall comes after it, and its ledges once more)
-    if (layer === 'back') { if (!this.stage.gray) for (const w of this.walls) if (w.laid.row.x < x1 && w.laid.row.x + CHAIR.cols * CHAIR.col > x0) drawWall(ctx, w.laid.row); return; }
+    if (layer === 'back') { if (!this.stage.gray) for (const w of this.walls) if (w.laid.row.x < x1 && w.laid.row.x + CHAIR.cols * CHAIR.col > x0) drawWall(ctx, w.laid.row, w.laid.bed); return; }
     for (const w of this.walls) {
       const r = w.laid.row, wide = CHAIR.cols * CHAIR.col;
       if (w.near) for (const c of w.laid.carvings) drawCarvingGlow(ctx, c.x, c.floor, host.t);
       if (r.x + wide < x0 || r.x > x1) continue;
-      if (this.stage.gray) { drawWall(ctx, r); for (const q of host.platforms) if (!q.broken && q.art !== 'kit' && q.y < r.floor && q.height < 80 && q.x < r.x + wide + 30 && q.x + q.width > r.x - 30) drawLedge(ctx, q); }
+      if (this.stage.gray) { drawWall(ctx, r, w.laid.bed); for (const q of host.platforms) if (!q.broken && q.art !== 'kit' && q.y < r.floor && q.height < 80 && q.x < r.x + wide + 30 && q.x + q.width > r.x - 30) drawLedge(ctx, q); }
       // (the ones still in first, so a chair that is out is over its neighbours)
       for (const out of [false, true]) w.run.seats.forEach((s, i) => {
         const c = w.run.order[i];

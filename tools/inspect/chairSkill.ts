@@ -8,7 +8,7 @@
  */
 import type { Pad, RealPlay } from '../../src/game/realPlay.ts';
 import type { Platform } from '../../src/game/types.ts';
-import { ledgeUp } from '../../src/game/chairWall.ts';
+import { ledgeUp, startOf } from '../../src/game/chairWall.ts';
 import type { ChairWallPiece } from '../../src/game/pieces/chairWallPiece.ts';
 import { MIN_TOUCH_JUMP_HOLD_MS } from '../../src/game/inputEngine.ts';
 import { AskHand, Hop, type HopPad } from './chairHand.ts';
@@ -42,8 +42,8 @@ export class Thumbs {
 export interface ChairPlay { climbs: number; falls: number; wrong: number; /** where he fell from, and what he was after */ fell: string[] }
 class Climber {
   readonly play: ChairPlay = { climbs: 0, falls: 0, wrong: 0, fell: [] };
-  private hop: Hop | null = null; private goal = ''; private readonly done = new Set<number>(); private ask: AskHand | null = null; private wall = -1; private aloft = false; private high = false; /** going down: the lowest chair he has stood on; 0, he has been on them all */ private low = 0;
-  constructor(private readonly r: RealPlay, private readonly C: ChairWallPiece, private readonly react: number, private readonly knows: number, private readonly seed: number, private readonly thumbs: Thumbs) {}
+  private hop: Hop | null = null; private goal = ''; private readonly done = new Set<number>(); private ask: AskHand | null = null; private wall = -1; private aloft = false; private high = false; /** going down: the lowest chair he has stood on; 0, he has been on them all */ private low = 0; private was: { x: number; y: number };
+  constructor(private readonly r: RealPlay, private readonly C: ChairWallPiece, private readonly react: number, private readonly knows: number, private readonly seed: number, private readonly thumbs: Thumbs) { this.was = { x: r.p.x, y: r.p.y }; }
   private mid = (q: Platform) => ({ x: q.x + q.width / 2, y: q.y });
   /** to a place, one goal at a time; a goal he has not reached in three seconds he tries afresh */
   private to(name: string, at: { x: number; y: number }): Pad { if (name !== this.goal || !this.hop || this.hop.t > 90) { this.goal = name; this.hop = new Hop(at, this.react); } return this.hop.pad(this.r.p); }
@@ -53,6 +53,9 @@ class Climber {
   private fall(from: string) { this.play.falls++; this.play.fell.push(from); }
   private go(): Pad | null {
     const p = this.r.p, on = this.r.standingOn, W = this.C.walls;
+    // (put back at a flag: a fall into water, and all of it from there again)
+    if (Math.hypot(p.x - this.was.x, p.y - this.was.y) > 150) { if (this.hop && this.goal) this.fall(`put back, after ${this.goal}`); this.hop = null; this.goal = ''; this.low = 0; this.high = false; }
+    this.was = { x: p.x, y: p.y };
     if (!p.grounded) return this.wall >= 0 && this.ask ? this.ask.pad(p, on) : this.hop?.pad(p) ?? null;
     // (he stands on a chair of one, or by the foot of one that is open and not climbed yet)
     let k = W.findIndex((w) => w.laid.seats.includes(on) || w.laid.guest === on);
@@ -84,7 +87,8 @@ class Climber {
     const p = this.r.p, w = this.C.walls[k], r = w.laid.row, on = w.laid.seats.indexOf(this.r.standingOn), i = on < 0 ? w.seats.length - 1 : on - 1;
     if (on < 0 && p.y > r.floor - 60) { if (this.low > 0) this.fall(`wall ${k} down, over ${this.low} chairs`); this.done.add(k); this.aloft = false; this.hop = null; this.goal = ''; return null; }
     this.wall = -1; this.low = on < 0 ? w.seats.length : on;
-    if (i < 0) return this.to(`${k}:bank`, { x: p.x + 90, y: r.floor });
+    // (ground under it: off it, and on. Over water: a hop to the bank, 44 px on to it)
+    if (i < 0) { const B = this.r.platforms.filter((q) => !q.broken && Math.abs(q.y - r.floor) < 2 && q.x + q.width > p.x + 90).sort((a, b) => a.x - b.x)[0]; return this.to(`${k}:bank`, { x: B && B.x > p.x ? B.x + 44 : p.x + 90, y: r.floor }); }
     return w.seats[i].broken ? {} : this.to(`${k}:${i}`, this.mid(w.seats[i]));
   }
   /** up on a ledge: on along it, to its end; over the gap by the chair alone; down by the wall that goes down */
@@ -95,7 +99,11 @@ class Climber {
     const floor = this.C.walls.some((w) => p.y > w.laid.row.floor - 60);
     if (floor) { this.aloft = false; const k = Number(this.goal.split(':')[0]); if (!this.goal.endsWith(':bank')) this.fall(`${this.goal.includes(':') ? `wall ${k} down` : 'the ledge'}, after ${this.goal || 'nothing'}`); if (this.goal.includes(':')) this.done.add(k); return null; }
     const D = this.C.walls.findIndex((w, i) => w.laid.row.way === 'down' && !this.done.has(i) && w.run.phase === 'open' && Math.abs(w.laid.row.x - end) < 90);
-    const next = lone ? undefined : this.C.lone.find((l) => l.laid.x > end - 10 && l.laid.x < end + 200 && Math.abs(l.laid.y - here.y) < 120 && l.laid.animal !== null);
+    const over = this.C.lone.find((l) => l.laid.x > end - 10 && l.laid.x < end + 260 && Math.abs(l.laid.y - here.y) < 120 && l.laid.animal !== null), next = lone ? undefined : over;
+    // (from a chair alone: the wall down that begins there; or the next chair alone; or the ledge)
+    const E = lone ? this.C.walls.findIndex((w, i) => w.laid.begins !== undefined && !this.done.has(i) && w.run.phase === 'open' && startOf(w.laid.row, [lone.laid]) === lone.laid) : -1;
+    if (E >= 0) return this.down(E);
+    if (lone && over) return over.seat.broken ? {} : this.to(`lone ${over.laid.x}`, this.mid(over.seat));
     if (lone) { const L = this.r.platforms.filter((q) => !q.broken && q.id !== on && q.x > p.x && q.x < p.x + 260 && Math.abs(q.y - here.y) < 60).sort((a, b) => a.x - b.x)[0]; return L ? this.to('over', { x: L.x + 44, y: L.y }) : null; }
     if (next) return end - p.x > 44 ? this.walk(end - 34) : next.seat.broken ? {} : this.to('lone', this.mid(next.seat));
     if (D >= 0) return end - p.x > 60 ? this.walk(end - 40) : this.down(D);
