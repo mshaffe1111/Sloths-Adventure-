@@ -7,17 +7,17 @@ const land = (x0: number, x1: number, up: number): Floor => ({ x0, x1, y: y(up) 
 /** something over his head: from its underside `lo` to its top `hi` */
 export const over = (x0: number, x1: number, lo: number, hi: number): Floor => ({ x0, x1, y: y(hi), thin: hi - lo });
 const HOLDS0: Array<[string, Floor]> = [
-  ['door ledge', over(360, 560, 880, 970)],
-  ['HOLE 2', over(1440, 1580, 560, 1110)],
-  ['wreck deck', over(2150, 2800, 440, 580)], ['keel', over(2420, 2540, 580, 800)], ['bow', over(2150, 2260, 380, 440)],
-  ['HOLE 1 (stern)', over(2900, 3030, 380, 1110)],
+  ['door ledge', over(360, 560, 985, 1075)],
+  ['HOLE 2', { ...over(1440, 1580, 560, 1110), style: 'moss_stone' }],
+  ['wreck deck', over(2150, 2800, 440, 580)], ['keel', { ...over(2420, 2540, 580, 800), style: 'moss_stone' }], ['bow', over(2150, 2260, 380, 440)],
+  ['HOLE 1 (stern)', { ...over(2900, 3030, 380, 1110), style: 'moss_stone' }],
   ['arch', over(3330, 3470, 560, 770)], ['arch', over(5450, 5600, 480, 770)],
   ['boat in the trees', over(6900, 7700, 440, 590)], ['wheelhouse', over(7200, 7360, 590, 770)],
   ['rock', over(8500, 9100, 300, 430)], ['rock', over(8740, 8960, 560, 780)],
   ['last wall', over(10820, 11000, 330, 780)],
 ];
 const GROUND0: Floor[] = [
-  land(0, 360, 970), land(360, 1000, 490), land(1000, 1110, 330), land(1110, 1700, 430), land(1700, 2090, 340), land(2090, 2440, 250), land(2440, 2620, 90), land(2620, 3130, 250),
+  land(0, 360, 1075), land(360, 940, 550), land(940, 1050, 330), land(1050, 1700, 430), land(1700, 2090, 340), land(2090, 2440, 250), land(2440, 2620, 90), land(2620, 3130, 250),
   land(3130, 3700, 290), land(3700, 3850, 120), land(3850, 4180, 230), land(4180, 4345, 60), land(4345, 4600, 180), land(4600, 5130, 250), land(5130, 5270, 70), land(5270, 5760, 200),
   land(5760, 5900, 20), land(5900, 6050, 170), land(6050, 6210, 40), land(6210, 6650, 210), land(6650, 6900, 270), land(6900, 7250, 160), land(7250, 7420, 240), land(7420, 7800, 170),
   land(7800, 8080, 250), land(8080, 9400, 170), land(9400, 9680, 260), land(9680, 9840, 60), land(9840, 10080, 210), land(10080, 11000, 170), land(11000, W, 780),
@@ -30,12 +30,12 @@ const DIGS0 = [
   { id: 'low', kind: 'wall', x0: 8560, x1: 8660, top: y(300), floor: y(170) }, { id: 'high', kind: 'wall', x0: 8800, x1: 8900, top: y(560), floor: y(430), holds: 'petal' },
   { id: 'sea', kind: 'wall', x0: 10830, x1: 10930, top: y(330), floor: y(170) },
 ] as const;
-const FLOATS0 = [{ kind: 'barrel', x: 1120, w: 90, on: y(430) }, { kind: 'barrel', x: 1290, w: 90, on: y(430) }, { kind: 'raft', x: 1715, w: 110, on: y(340) }, { kind: 'canoe', x: 10250, w: 170, on: y(170) }] as const;
-export const NEST = { x0: 760, x1: 900, up: 870 };
+const FLOATS0 = [{ kind: 'barrel', x: 1060, w: 90, on: y(430) }, { kind: 'barrel', x: 1235, w: 90, on: y(430) }, { kind: 'raft', x: 1715, w: 110, on: y(340) }, { kind: 'canoe', x: 10250, w: 170, on: y(170) }] as const;
+export const NEST = { x0: 760, x1: 900, up: 930 };
 const OUT0: Array<[number, number]> = [[2010, 340], [3560, 290], [5060, 250], [6500, 210], [8000, 250], [9500, 260]];
 export const HOME_FLAGS: Array<[number, number]> = [[12100, 770], [10750, 780], [8980, 770], [6725, 770], [5370, 770], [3400, 770]];
 /** the good line home, x and up */
-const HOME0: Array<[number, number]> = [[10700, 700], [10300, 650], [9800, 700], [9300, 600], [9050, 500], [8850, 490], [8650, 510], [8300, 680], [7900, 780], [7500, 670], [7150, 670], [6700, 720], [6200, 620], [5800, 740], [5525, 830], [5100, 680], [4600, 560], [4100, 700], [3650, 740], [3400, 830], [3250, 600], [3080, 330], [2960, 310], [2860, 420], [2700, 680], [2480, 870], [2250, 700], [1900, 640], [1650, 500], [1510, 490], [1400, 600], [1275, 790], [1055, 800], [830, 930], [560, 1010]];
+const HOME0: Array<[number, number]> = [[10700, 700], [10300, 650], [9800, 700], [9300, 600], [9050, 500], [8850, 490], [8650, 510], [8300, 680], [7900, 780], [7500, 670], [7150, 670], [6700, 720], [6200, 620], [5800, 740], [5525, 830], [5100, 680], [4600, 560], [4100, 700], [3650, 740], [3400, 830], [3250, 600], [3080, 330], [2960, 310], [2860, 420], [2700, 680], [2480, 870], [2250, 700], [1900, 640], [1650, 500], [1510, 490], [1400, 600], [1275, 830], [1105, 850], [830, 990], [560, 1115]];
 /** the row made 2500 px longer: at 5270 (the flats), 6650 (look up), 9840 (the canoe) */
 const sx = (x: number) => x + (x > 5270 ? 1200 : 0) + (x > 6650 ? 700 : 0) + (x > 9840 ? 600 : 0);
 const mv = <T extends { x0: number; x1: number }>(f: T): T => ({ ...f, x0: sx(f.x0), x1: sx(f.x1) });
@@ -51,14 +51,13 @@ export const OUT_FLAGS: Array<[number, number]> = OUT0.map(([x, up]) => [sx(x), 
 export const HOME: Array<[number, number]> = [...HOME0.filter(([x]) => x !== 7150 && x !== 7500).map(([x, up]) => [sx(x), up] as [number, number]), ...[12100, 8980, 5370].flatMap((x) => [[x + 150, 700], [x, 840], [x - 150, 700]] as Array<[number, number]>)].sort((p, q) => q[0] - p[0]);
 export function plan64(_s: Setting, puddle = false): DirectLayout {
   return {
-    width: W, height: H, spawn: { x: 470, floor: y(490) }, exit: { x: 200, floor: y(970) }, flagsMet: true,
+    width: W, height: H, spawn: { x: 470, floor: y(550) }, exit: { x: 200, floor: y(1075) }, flagsMet: true,
     beats: [{
       name: 'all', x0: 0, x1: W, floors: [...GROUND, ...HOLDS.map(([, f]) => f), ...STEPS, over(NEST.x0, NEST.x1, NEST.up - 26, NEST.up), over(610, 720, 735, 765), over(360, 500, 735, 765)],
       flags: [...OUT_FLAGS, ...HOME_FLAGS].map(([x, up]) => ({ x, floor: y(up) })), digs: DIGS.map((d) => ({ ...d })),
-      ...(process.env.WHEEL ? { wheels: [{ id: 'sea', x: 13240, floor: y(170) }] } : {}),
       dot: [{ x0: 0, x1: W, near: 'gone' }],
       ...(puddle ? { water: [{ kind: 'gray', x0: 3700, x1: 3850, y: y(230), bed: y(120) }] } : {}),
-      tides: [{ id: 'sea', x0: 360, x1: 13500, bed: BED, from: 'dry', fish: 12, moves: [{ when: (process.env.WHEEL ? { wheel: 'sea' } : { open: 'sea', at: { x: 13405, floor: y(170) } }) as any, to: y(MARK), gush: { x: 13400, y: y(260), dir: -1 }, mud: { from: 'right', at: 3230 }, back: { x: 13650, floor: y(780) } }], floats: FLOATS.map((f) => ({ ...f })), petals: HOME.map(([x, up]) => [x, y(up)] as const) }],
+      tides: [{ id: 'sea', x0: 360, x1: 13500, bed: BED, from: 'dry', fish: 12, moves: [{ when: { open: 'sea', at: { x: 13405, floor: y(170) } }, to: y(MARK), gush: { x: 13400, y: y(260), dir: -1 }, mud: { from: 'right', at: 3230 }, back: { x: 13650, floor: y(780) } }], floats: FLOATS.map((f) => ({ ...f })), petals: HOME.map(([x, up]) => [x, y(up)] as const) }],
     } as any],
   } as DirectLayout;
 }
