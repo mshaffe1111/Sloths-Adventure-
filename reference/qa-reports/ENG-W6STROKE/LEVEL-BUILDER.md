@@ -17,9 +17,22 @@ Working example: `src/game/direct/strokeHarness.ts` (6-83). To open it: `#fixtur
 - So a longer climb is WOUND from side to side, never made taller. The toy's nine storeys are 410 px apart and about 19,000 px of road.
 - 410 to 450 px between storeys: colour comes in 250 px round him, so each storey's colour meets the last one's and a little paper is left at the edges.
 
+## The two rules of the look (the lead, 12-23)
+1. **Nothing in ink ends in a straight cut.** The stand-ins' heads and feet run out into the paper by themselves (`INK_FRAMES` `fade`). A picture of your own
+   must fade or taper too (ART-W6's free roots taper: root-shelf, root-thin-arch, root-hanging, root-pole).
+2. **The road's long curves draw something a child knows**, seen from far at the door: not nine even shelves. What the piece allows:
+   - His line bends any way at all: it is where his body went. Lianas, glides, slants, loops, going back over himself all cost the same.
+   - `roots` are level tops and `climbs` stand upright; a curve is drawn by lianas, round roots and glides.
+   - Make it big: a curve 600 px across or more, 250 px or more between two passes of the line. Held sideways, 100 px of world is 12 px of a phone.
+
+## The colours
+Violet at `foot`, rose, coral, gold at `top`, by height alone. The sky behind is the stage's own strips: 6-8's row in `stageBackdrops.ts` must name `w6gold`
+(the toy's does). His line and his blots are always the light that comes next, so they stand out. Ask for no other colours.
+
 ## Never
 - Never a painted ground block (`floors`) in it: only `roots` and `climbs` have an ink picture. Under the first storey is paper.
 - Never two rows, and never another piece's own back wall behind it (`backdrops`, `views`, `sky`): the paper lies over them.
 - Another piece in this level (a liana, a round root, a creaking branch, water) shows in its own colours from the start until it asks
   `host.colourAt(x, y)` (0 ink, 1 painted) and draws its ink: one call makes that from the paint, `strokeArt.ts inkOf`.
+- Never count on his line after a restart: a level opened again at a flag begins its line there, and what is under it stays ink.
 - Leaves, fireflies and the dark edge of the screen are left out all level long.
