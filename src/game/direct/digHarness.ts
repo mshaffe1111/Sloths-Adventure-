@@ -35,5 +35,5 @@ export const isDig = (kind: string): boolean => kind in DIGS;
  */
 export function digHallLayout(_s: Setting, kind = 'dig', seed = 1, material: MaterialId = 'stone'): DirectLayout {
   const { spec, door } = DIGS[kind], g = new DigGame(spec), L = fallLayout({ door, rock: spec.rows.flatMap((_, y) => (y ? [...Array(g.cols)].flatMap((_q, x) => (g.rock[g.at(x, y)] ? [{ x, y }] : [])) : [])) });
-  return { ...L, spawn: { x: DUG_ROW.x0 - 240, floor: DUG_ROW.y }, beats: L.beats.map((b) => ({ ...b, pictures: [{ x: DUG_ROW.x0 + BAY.w / 2, floor: DUG_ROW.y, kind, seed, material }] })) };
+  return { ...L, gray: true, spawn: { x: DUG_ROW.x0 - 240, floor: DUG_ROW.y }, beats: L.beats.map((b) => ({ ...b, pictures: [{ x: DUG_ROW.x0 + BAY.w / 2, floor: DUG_ROW.y, kind, seed, material }] })) };
 }

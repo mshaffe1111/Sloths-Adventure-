@@ -10,7 +10,7 @@ import { ControlSwitch } from '../components/ControlSwitch.tsx';
 import { startLoaded } from '../components/screenFlow.ts';
 import { bootDone } from '../game/boot.ts';
 import { DIRECT_LEVELS } from '../game/direct/registry.ts';
-import { DIG_TOY, digToyLayout } from '../game/direct/digHarness.ts';
+import { DIG_TOY, digHallLayout, digToyLayout, isDig } from '../game/direct/digHarness.ts';
 import { threadFixtureLevel } from '../game/threadFixtureStage.ts';
 import { sound } from '../game/audio.ts';
 import type { PicturePiece } from '../game/pieces/picturePiece.ts';
@@ -104,7 +104,9 @@ export default function App() {
     setEnd(kind); setOpen(false); setDone(false); setLog(false); setTold(true);
     // (another roll of the beasts' ways each time)
     const n = seed.current++;
-    DIRECT_LEVELS[DIG_TOY] = { id: DIG_TOY, layouts: [{ normal: digToyLayout('normal', kind, n, lookNow.current), easy: digToyLayout('easy', kind, n, lookNow.current) }] };
+    // (a dig: the hall behind it falls where he dug; a crossing: the real stone comes down)
+    const lay = isDig(kind) ? digHallLayout : digToyLayout;
+    DIRECT_LEVELS[DIG_TOY] = { id: DIG_TOY, layouts: [{ normal: lay('normal', kind, n, lookNow.current), easy: lay('easy', kind, n, lookNow.current) }] };
     watch.current = new Watch();
     input.clearAll();
     const none = () => {};

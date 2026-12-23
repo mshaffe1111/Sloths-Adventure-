@@ -23,7 +23,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([na
   page.on('pageerror', (e) => errors.push(e.message.slice(0, 200)));
   page.on('console', (m) => { if (m.type() === 'error' && !/404/.test(m.text())) errors.push(m.text().slice(0, 200)); });
   const shot = (n) => page.screenshot({ path: path.join(out, `dig-${n}-${name}.jpg`), type: 'jpeg', quality: 86 });
-  const S = () => page.evaluate(() => { const e = window.__toy.engine(), f = e.pieces.find((q) => q.kind === 'picture'), g = f.run?.game.game; return { x: e.player.x, y: e.player.y, phase: f.run?.phase ?? null, stone: f.walls[0].stone, again: !!document.querySelector('.ft-again'), g: g && { x: g.him.x, y: g.him.y, way: g.him.way, state: g.him.state, cols: g.cols, seeds: g.seeds, done: g.done, ...(g.lanes ? { hop: g.him.hop, chips: g.hurt, order: g.squares.map((s) => s.x), stood: g.stood, still: g.still, water: g.lanes.filter((l) => l.water).map((l) => [l.y, l.way]), dark: g.lanes.map((l) => [l.y, [0, 1, 2, 3, 4, 5, 6, 7, 8].map((x) => (l.water ? !g.holds(l, x) || (l.t >= g.beat(l) - g.spec.shadow && !g.foot(l, x, 1)) : g.foot(l, x) || g.shadow(l, x)))]) } : { beasts: g.beasts.map((b) => b.state), at: g.beasts.map((b) => ({ x: b.x, y: b.y, state: b.state })), sent: g.sent, stones: g.stones.map((s) => ({ x: s.x, y: s.y, state: s.state })), rubs: g.rubs, rock: [...g.rock] }) } }; });
+  const S = () => page.evaluate(() => { const e = window.__toy.engine(), f = e.pieces.find((q) => q.kind === 'picture'), g = f.run?.game.game; return { x: e.player.x, y: e.player.y, phase: f.run?.phase ?? null, stone: f.walls[0].stone, wall: f.walls[0].row.x, hall: e.pieces.find((q) => q.kind === 'dugHall')?.mode ?? null, again: !!document.querySelector('.ft-again'), g: g && { x: g.him.x, y: g.him.y, way: g.him.way, state: g.him.state, cols: g.cols, seeds: g.seeds, done: g.done, ...(g.lanes ? { hop: g.him.hop, chips: g.hurt, order: g.squares.map((s) => s.x), stood: g.stood, still: g.still, water: g.lanes.filter((l) => l.water).map((l) => [l.y, l.way]), dark: g.lanes.map((l) => [l.y, [0, 1, 2, 3, 4, 5, 6, 7, 8].map((x) => (l.water ? !g.holds(l, x) || (l.t >= g.beat(l) - g.spec.shadow && !g.foot(l, x, 1)) : g.foot(l, x) || g.shadow(l, x)))]) } : { beasts: g.beasts.map((b) => b.state), at: g.beasts.map((b) => ({ x: b.x, y: b.y, state: b.state })), sent: g.sent, stones: g.stones.map((s) => ({ x: s.x, y: s.y, state: s.state })), rubs: g.rubs, rock: [...g.rock] }) } }; });
   const until = async (fn, s = 12) => { for (const end = Date.now() + s * 1000; Date.now() < end; await page.waitForTimeout(16)) { const q = await S(); if (fn(q)) return q; } throw new Error(`stuck: ${JSON.stringify(await S()).slice(0, 700)}`); };
   const cdp = await ctx.newCDPSession(page), fing = { x: width / 2, y: height * 0.72, down: false };
   const send = (type) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: fing.x, y: fing.y, id: 1 }] });
@@ -48,7 +48,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([na
     for (const kind of ROW) {
     await page.waitForTimeout(500);
     await slide(60, 0, 8);
-    await until((q) => q.x > 385);
+    await until((q) => q.x > q.wall - 35);
     await lift();
     await until((q) => q.phase === 'in');
     await page.waitForTimeout(220);
@@ -129,7 +129,17 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([na
       await shot('7-second-the-face');
       console.log(`${name}: the second picture by a finger: sent off by a stone ${q.g?.sent}, rubbed out ${q.g?.rubs}, done ${q.g?.done}`);
     }
-    {
+    if (kind.startsWith('dig')) {
+      // (out of the picture, standing where he stood: a breath, his picture grows on to the hall, and it falls where he dug)
+      await until((q) => q.phase === null, 6);
+      await until((q) => q.hall === 'breath', 4); await page.waitForTimeout(500); await shot(`9-${kind}-hall-a-breath`); await page.waitForTimeout(1150); await shot(`9-${kind}-hall-b-it-lies-on-it`);
+      await until((q) => q.hall === 'fall', 4); await page.waitForTimeout(900); await shot(`9-${kind}-hall-c-it-falls`); await page.waitForTimeout(1000); await shot(`9-${kind}-hall-d-to-the-door`);
+      await until((q) => q.hall === 'open', 8); await page.waitForTimeout(300); await shot(`9-${kind}-hall-e-his`);
+      const kb = page.keyboard, y0 = (await S()).y;
+      await kb.down('ArrowRight'); await until((q) => q.y > y0 + 200, 12); await kb.up('ArrowRight'); await until((q) => q.y > y0 + 500, 4).catch(() => {}); await page.waitForTimeout(500); await shot(`9-${kind}-hall-f-down-in-it`);
+      const q = await S();
+      console.log(`${name}: it fell where he dug, and he went down into it: x ${Math.round(q.x - q.wall)}, ${Math.round(q.y - y0)} under the floor`);
+    } else {
       await until((q) => q.phase === null && q.stone === 'wobble', 6);
       await until((q) => q.stone === 'down');
       await shot('9-the-real-stone');
