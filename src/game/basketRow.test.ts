@@ -8,10 +8,10 @@ import { RealPlay, withFixtureConfig, type Pad } from './realPlay.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { layDirect, type DirectLayout } from './direct/lay.ts';
 import { threadFixtureConfig, threadFixtureFor, threadFixtureLevel } from './threadFixtureStage.ts';
-import { basketRow, CRUX_TOY, cruxRow, cruxToyLayout, lunchToyLayout, LUNCH_TOY, QUEUE_TOY, queueRow, queueToyLayout, TRICKS_TOY, tricksRow, tricksToyLayout } from './direct/basketHarness.ts';
+import { basketRow, CRUX_TOY, cruxRow, cruxToyLayout, lunchToyLayout, LUNCH_TOY, QUEUE_TOY, queueRow, queueToyLayout, TRICKS_TOY, tricksRow, tricksToyLayout, DASH_AT, DASH_TOY, dashToyLayout } from './direct/basketHarness.ts';
 import { clearRun, darkAt, inLight, lightAt, litSpans, longestWait } from './basketLight.ts';
 import { PLANK_TOY, plankRow, plankToyLayout } from './direct/plankHarness.ts';
-import { BASKET, BASKET_BROKE, BASKET_CAUGHT, BASKET_GIFT, BASKET_ROLLED, BASKET_IN, BASKET_LOOKED, feetOf, floorUnder, LOOK, lookTimes, NEAR, queueNeeds, shuffleEnd, SITTER_SEEN, spearTimes, type LunchRow } from './basketRow.ts';
+import { BASKET, BASKET_BROKE, BASKET_CAUGHT, BASKET_GIFT, BASKET_ROLLED, BASKET_IN, BASKET_LOOKED, feetOf, floorUnder, LOOK, lookTimes, NAP, NAP_PETAL, breathUp, DASH, dashSpare, NEAR, queueNeeds, shuffleEnd, SITTER_SEEN, spearTimes, type LunchRow, type NapRow } from './basketRow.ts';
 import { BASKET_FRAMES, paintBasket, type BasketFrame } from './basketArt.ts';
 import { APART } from './ringsUp.ts';
 import { PHYS } from './physics.ts';
@@ -26,7 +26,7 @@ import type { Platform } from './types.ts';
 type Setting = 'normal' | 'easy';
 /** the top of the roll's hill (y) */
 const LAND_TOP = 770 - 176;
-const BOTH = ['normal', 'easy'] as const, LAYS = { [LUNCH_TOY]: lunchToyLayout, [QUEUE_TOY]: queueToyLayout, [CRUX_TOY]: cruxToyLayout, [TRICKS_TOY]: tricksToyLayout } as Record<string, (s: Setting) => DirectLayout>;
+const BOTH = ['normal', 'easy'] as const, LAYS = { [LUNCH_TOY]: lunchToyLayout, [QUEUE_TOY]: queueToyLayout, [CRUX_TOY]: cruxToyLayout, [TRICKS_TOY]: tricksToyLayout, [DASH_TOY]: dashToyLayout } as Record<string, (s: Setting) => DirectLayout>;
 function onToy<T>(id: string, fn: () => T): T {
   DIRECT_LEVELS[id] = { id, layouts: [{ normal: LAYS[id]('normal'), easy: LAYS[id]('easy') }] };
   try { return withFixtureConfig(threadFixtureLevel(id), fn); } finally { delete DIRECT_LEVELS[id]; }
@@ -670,6 +670,51 @@ test('the otter who sits, started from far (`near`, `stay`): a runner has him in
       assert.ok(framed > 30 && apart <= 632 && !e.camFrame, `${s} ${v}: ${framed} frames, ${apart.toFixed(0)} px apart`);
     });
   }
+});
+
+test('THE OTTER ASLEEP WITH A PETAL ON HIS NOSE: walking by, over his feet or standing there it only flutters; a hop has it off, once, and it counts; he sleeps on, and hurts nobody', () => {
+  for (const s of BOTH) onToy(TRICKS_TOY, () => {
+    const at = tricksRow(s).nap, nose = at - 39, fresh = (x: number) => { const r = new RealPlay(TRICKS_TOY, 1), k = piece(r), n = k.naps[0]; r.safe = false; put(r, x, 770); run(r, 0.3); return { r, k, n, c: n.petal!, had: () => (r.e as unknown as { moments: string[] }).moments.filter((m) => m === NAP_PETAL).length, got: () => r.p.fruitsCollected }; };
+    // (by him both ways, a stand at his nose, a slide, a punch: it lifts and flutters, and stays)
+    { const q = fresh(at - 260); let hi = 0, lo = 1e9; const see = () => { hi = Math.max(hi, 770 - q.c.y); lo = Math.min(lo, 770 - q.c.y); };
+      run(q.r, 4); see(); for (let i = 0; i < 100; i++) { q.r.frame({}); see(); } assert.ok(hi - lo > 9 && hi - lo < 14, `his breath has it up ${(hi - lo).toFixed(1)} px`);
+      run(q.r, 2.2, { right: true }); assert.ok(q.r.p.x > at + 100); run(q.r, 2.2, { left: true }); put(q.r, nose, 770); run(q.r, 1.5); q.r.frame({ punch: true }); run(q.r, 0.5); run(q.r, 0.5, { down: true });
+      assert.ok(q.c.held && !q.c.collected && q.got() === 0 && q.had() === 0 && Math.abs(q.c.x - nose) < 4, 'still on his nose'); }
+    // (a hop on the spot beside him, a hop over him either way, a double one: it flies to him and is picked up; one more petal, one moment)
+    for (const [from, dir] of [[nose - 30, 0], [nose, 0], [nose - 150, 1], [nose + 190, -1]] as const) {
+      const q = fresh(from), hp = q.r.p.hp; for (let i = 0; i < 24 && Math.abs(q.r.p.x - nose) > 75; i++) q.r.frame({ right: dir > 0, left: dir < 0 });
+      q.r.frame({ press: true, jump: true, right: dir > 0, left: dir < 0 }); let t = 0; while (!q.c.collected && t++ < 45) q.r.frame({ jump: t < 8, right: dir > 0, left: dir < 0 });
+      assert.ok(q.c.collected && t < 36, `${s} from ${from - nose}: ${(t / 30).toFixed(2)} s`); run(q.r, 3); assert.ok(q.got() === 1 && q.had() === 1 && q.r.p.hp === hp && q.n.off > 2);
+    }
+    // (what is drawn: he snores, a bubble no fuller than his breath is out; the petal gone, one eye, then the paw, never two at once; and he snores on)
+    { const [e0, e1] = NAP.eye, [r0, r1] = NAP.rub; assert.ok(e0 + e1 <= r0 && r0 + r1 < 5 && Math.max(...[0, 0.5, 1, 1.4].map(breathUp)) < 0.01 && breathUp(2.32) > 0.95); }
+    // (a hop well away from him: nothing)
+    { const q = fresh(nose - 130); q.r.frame({ press: true, jump: true }); run(q.r, 1.2); assert.ok(q.c.held && !q.had()); }
+  });
+  const bad = (f: (n: NapRow, L: DirectLayout) => void, say: RegExp) => { const L = tricksToyLayout('normal'); f(L.beats[6].naps![0], L); assert.throws(() => layDirect(threadFixtureLevel(TRICKS_TOY), L, 'normal'), say); };
+  bad((n) => { n.floor = 770 - 40; }, /no dry ground at/); bad((n) => { n.x = tricksRow('normal').f.x1 + 20; }, /no dry ground at/); bad((n) => { delete n.floor; }, /no clear water|a petal lies only/);
+  bad((n, L) => { L.beats[6].floors!.push({ x0: n.x - 60, x1: n.x + 60, y: 770 - 150 }); }, /less than 200 px over him/); bad((n, L) => { L.beats[6].naps!.push({ ...n, x: n.x + 90 }); }, /another sleeps on top of him/);
+});
+
+test('THE LONG RUN (dash): on Normal 680 px in the open fit between two looks with 0.4 s or more left, by the real run; the next basket is in the picture while he sits; Easy keeps the plain rule', () => {
+  const D = DASH_AT; setDifficulty('normal');
+  onToy(DASH_TOY, () => {
+    const r = new RealPlay(DASH_TOY, 1), k = piece(r), n = k.rows[0], e = r.e as unknown as { camFrame: { x0: number; x1: number; wide?: number } | null }; r.safe = false;
+    put(r, D.first, 730); till(r, () => !!k.worn && r.p.grounded, {}, 2); till(r, () => r.p.x > D.lip - 14, { right: true }, 12);
+    // (he sits a look out at the lip; the picture holds him and the far basket)
+    till(r, () => n.phase === 'look'); till(r, () => n.phase === 'free');
+    assert.ok(e.camFrame && e.camFrame.x0 <= r.p.x - 40 && e.camFrame.x1 >= D.next + 40 && e.camFrame.wide === DASH.wide, JSON.stringify(e.camFrame));
+    // (a late thumb, and off: a run, a hop at each lip)
+    run(r, DASH.thumb); let t = DASH.thumb, near = false; const tops = [[1100, 1200], [1304, 1420]];
+    while (!(k.worn && r.p.x > D.next - 60) && t < 6) { const lip = r.p.grounded && [D.lip, ...tops.map((q) => q[1])].some((x) => x - r.p.x < 16 && x - r.p.x > -14); r.frame({ right: true, jump: lip || near, press: lip }); near = lip || (near && r.p.vy < 0); t += 1 / 30; }
+    const left = n.t.free + n.t.ears + n.t.grace - t; assert.ok(k.worn && r.p.x > D.next - 60 && left > 0.3 && left < 0.75, `${left.toFixed(2)} s left at ${Math.round(r.p.x)}, the sum says ${dashSpare(n.t, D.next - D.lip).toFixed(2)}`);
+    run(r, 2); assert.ok(!k.caught && k.worn, 'and nobody caught him'); assert.equal(e.camFrame, null);
+  });
+  const lay = (s: Setting, f: (r: LunchRow) => void) => () => { const L = dashToyLayout(s); f(L.beats[0].lunch![0]); layDirect(threadFixtureLevel(DASH_TOY), L, s); };
+  for (const s of BOTH) assert.doesNotThrow(lay(s, () => {}));
+  assert.throws(lay('normal', (r) => { delete r.dash; }), /the next one is 680 px on: over 333, further than he gets between two looks on Normal/);
+  assert.throws(lay('normal', (r) => { (r as unknown as { at: number[] }).at = [D.first, D.next + 40]; }), /the next one is 720 px on: over 697, which leaves him 0.4 s on Normal/);
+  assert.throws(lay('easy', (r) => { (r as unknown as { at: number[] }).at = [D.first, D.next]; }), /the next one is 680 px on: over 616, further than he gets between two looks on Easy/);
 });
 
 test('WHAT THE LIGHT LIES ON: each floor under it on its own top, the water between them faint, nothing at his feet, on a floor over his lamp or past its reach', () => {

@@ -692,6 +692,8 @@ export interface Collectible {
    *  from that platform's left end and top; the engine sets it there every step (ridePickups.ts), so it goes where the platform goes, and
    *  while its log is under a bank it is hidden with it, never drawn or picked up */
   rides?: { id: number; dx: number; dy: number };
+  /** a piece of the stage has hold of it (a petal on a sleeper's nose, basketRow.ts NapRow): shown where the piece puts it, not to be picked up or drawn to him until it lets go */
+  held?: true;
 }
 
 export interface Particle {

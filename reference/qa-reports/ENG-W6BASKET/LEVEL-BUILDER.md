@@ -80,6 +80,16 @@ A crack of up to 3 px each side between two floors at one height is one floor to
 - On his back on `clear` water, a clam on his chest, breathing. A picture: hurts nobody, no floor, no sound, nothing to do. `face: 1` turns his head to the right.
 - 160 px of clear water round `x`, with no root, plank or floor within 40 px under him or 70 over.
 
+## An otter asleep on dry ground, a petal on his nose: `naps: [{ x, floor, petal: true, face? }]`
+
+`x` is his middle; his nose, and the petal, are 39 px to the left of it (`face: 1`: to the right). The petal is laid by the row itself: do not lay one there too.
+- It lifts 12 px as he breathes out. Somebody walking by, standing, sliding or punching there only makes it flutter. A HOP within 62 px of his nose has it off: it flies to
+  him who hopped, and counts like any other petal. One eye opens, looks at him, and shuts; the otter rubs his nose and
+  snores on, a bubble at his nose as he breathes out. No light, no look, nobody caught. He lies in the evening's warm light.
+- The moment, once: `nap:petal` (`NAP_PETAL`), for a line or the pace tool.
+- Refused, in words: no dry floor 132 px wide at `floor`; anything standing on him, or less than 200 px over him (nobody could hop there); a petal on one who sleeps on water.
+- Without `petal` he just sleeps there.
+
 ## Every teaching line goes once he has done it: `does`
 Put it on the line (`says: [{ x, text, teach: true, does: 'still' }]`). It goes if it is up, and is never said if he did it before.
 | `does` | Done when |
@@ -133,3 +143,12 @@ The rings, the spear and the front raft are at `x1`. Each bite draws the line, a
 - **It ends clear of the spear and near the bank**: 170 px at most from its end to `x1`, and not over the spear (the check gives the x; on 130 px rafts about `x1 - 150`). My first one ended 234 px short and every bot came down where the spear does.
 - **A basket on it**: he is watched up there too.
 - Upright he sees the front only from about two rafts off: show it to him first (`lookAlong`), or the first bites happen out of his sight.
+
+## The long run: `dash: true` on a `lunch` row
+On Normal a run from where a basket stops to the next one, or to the row's end, may be as long as leaves him 0.4 s: free + ears + grace, less a thumb 0.2 s late, 0.25 s to get
+going, and 274 px a second (`dashSpare`, `dashReach` in basketRow.ts). At `free: 2.2` that is 697 px, against 333 without the word. Easy keeps the plain rule (616 px at its 3.3 s):
+lay one more basket on the way there, and give `free` on Normal alone.
+- Played by the engine, 680 px with two gaps in it left 0.67 s, where the sum says 0.46: the sum is the careful one.
+- THE VIEW: while he sits within 120 px of the run's start it opens until the next safe place is in it, upright too (680 px fits, Pokey still 42 css px tall), and closes as he goes.
+- THE LAST HOP must land SHORT of the next basket: a root's end within 180 px before it and he flies over it, and has to turn round in the open.
+- Not together with a queue or a roll.

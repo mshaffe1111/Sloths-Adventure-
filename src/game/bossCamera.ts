@@ -90,12 +90,12 @@ export const GIANT_FRAME = {
   rateIn: 1.4,
 } as const;
 
-export function frameWide(usualVw: number, usualVh: number, band: number, footShare: number, box: { x0: number; x1: number; y0: number; y1: number }): number {
+export function frameWide(usualVw: number, usualVh: number, band: number, footShare: number, box: { x0: number; x1: number; y0: number; y1: number; wide?: number }): number {
   // (a hair over the pad the view is then placed with, keepInView: a box that only just fits is still placed)
   const across = (box.x1 - box.x0 + 2 * GIANT_FRAME.padX + 8) / usualVw;
   // (the clear height: from under the HUD band to the foot line; the band is css px, so it grows with the view)
   const tall = (box.y1 - box.y0 + 2 * GIANT_FRAME.padY) / (usualVh * footShare - band);
-  return Math.max(1, Math.min(GIANT_FRAME.max, Math.max(across, tall)));
+  return Math.max(1, Math.min(box.wide ?? GIANT_FRAME.max, Math.max(across, tall)));
 }
 
 /** ease the widening toward its target (the swing camera's ease, cameraFollow.ts swingWideEase, at this frame's rates) */
