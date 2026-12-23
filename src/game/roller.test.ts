@@ -7,7 +7,8 @@ import { CATCH_ROOMS, catchToyLayout, LEAN_ROW as T, leanToyLayout, roomX } from
 import { CATCH, EDGE, LEAN, lies, NAP, napNow, STIR, slopeAt, givesNow, leanBreath, leanFace, newRollerRun, rollerFaults, rollerLook, type RollerRow } from './roller.ts';
 import { breathNow } from './faceStone.ts';
 import { chairToy } from './direct/chairsToy.ts';
-import { BRINK_ROOMS, BRINK_TOY, brinkRooms, SLOPE_ROOM as SLOPE, STACK_ROOM as STACK, type BrinkRoom } from './direct/brinkHarness.ts';
+import { BRINK_ROOMS, BRINK_TOY, brinkRooms, SLOPE_ROOM as SLOPE, STACK_ROOM as STACK } from './direct/brinkHarness.ts';
+import type { BrinkRoom } from './direct/brinkLay.ts';
 import { ROOMS_77 } from './direct/rooms77.ts';
 import { playBrink } from '../../tools/difficulty/brinkHand.ts';
 import { lain, pushed, stuckIn, type Lain } from '../../tools/difficulty/brinkMap.ts';
@@ -396,7 +397,7 @@ test('off a vine beside a ledge a leap toward it lands on it, not over it: thumb
     for (let k = 0; k < 8; k++) sim.frame({ left: true }); assert.ok(sim.p.climbing && F - sim.p.y > up + 20 || F - sim.p.y > 300, `${s}, from ${up}: ${Math.round(sim.p.x - X)}, ${Math.round(F - sim.p.y)}`);
     for (let k = 0; k < 120 && !(sim.p.grounded && !sim.p.climbing); k++) sim.frame(sim.p.climbing ? { up: true } : {}); assert.equal(Math.round(F - sim.p.y), 320);
   }
-  const { sim, X } = brink(ROOMS_77[0]); Object.assign(sim.p, { x: X + 584, y: F - 200, vx: 0, vy: 0, grounded: false, climbing: true }); sim.frame({}); sim.frame({ right: true, press: true, jump: true }); assert.ok(sim.p.vx > 300);
+  const { sim, X } = brink(ROOMS_77[0]); Object.assign(sim.p, { x: X + 136, y: F - 200, vx: 0, vy: 0, grounded: false, climbing: true }); sim.frame({}); sim.frame({ left: true, press: true, jump: true }); assert.ok(sim.p.vx < -300);
 });
 
 test('a vine ends on a stone that lies across its foot, and comes off on to the back of one that lies at its ledge\'s end', () => {
