@@ -994,7 +994,7 @@ export class GameEngine {
       if (flagFurther(e.currentStage, e.mode, { x, y }, e.checkpoint)) e.checkpoint = { x, y };
     },
     // (a piece's line, a must on every help setting: engine.ts GuideOpts `warn`)
-    say: (text) => e.guide(text, TIP_SAY_S, WARN_LINE),
+    say: (text, who) => (who ? e.sayLaid(text, TIP_SAY_S, who) : e.guide(text, TIP_SAY_S, WARN_LINE)),
     // [ENG-W5F: the golden orchid posts' three words, pieces/darePiece.ts]
     tip: (key, text, seconds) => {
       const id = e.currentStage.config.id;

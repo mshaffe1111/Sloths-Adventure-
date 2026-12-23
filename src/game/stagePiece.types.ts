@@ -92,9 +92,10 @@ export interface PieceHost {
   respawnAt(x: number, y: number): void;
   /**
    * Dot says this line now, as a must on every help setting (a giant's rule said again after his put-backs, gait.ts REMIND). Unset on
-   * a host that has no guide (a test's)
+   * a host that has no guide (a test's). With `who`, the level's own story in that speaker's name instead, on his own card (Pokey's answer
+   * is never in Dot's mouth): on the story switch, as every line a level lays is
    */
-  say?(text: string): void;
+  say?(text: string, who?: import('./speaker.ts').SayWho): void;
   /**
    * Dot's HELP when he is lost (lostWatch.ts, ENG-37B): struggle help in the level's own words, through her one queue (one voice at a
    * time), said on Help and Tips, never on Quiet. `key` is the rung's own (said once); `at` is where she flies to (world px), a little way
