@@ -1,0 +1,186 @@
+/**
+ * 5-9's rooms (DIRECT-59; the plan: reference/qa-reports/DIRECT-59/PLAN.md), each a function of its left side and its door's floor; level59.ts stands
+ * them in the stairwell.
+ *
+ * Every door stands where its piece alone brings him: 218 px up is out of his reach on either setting, 200 px up is across 274 (ENG-W5E's
+ * skipflight.ts); the chair's ledges on Easy are the one exception, the lead's ruling.
+ */
+import type { Beat, Floor, Setting } from './lay.ts';
+import { ROOM } from '../w5Rooms.ts';
+
+/** a place in a room: `dx` px from its left side, `up` px over its door's floor */
+export type At = { x: (dx: number) => number; y: (up: number) => number };
+export interface Made { name: string; /** how far its door out is over its door in */ rise: number; /** the box over and under the door's floor */ top: number; low: number; door?: number; sit?: 'wiggle'; /** he leaves by the top: up from its last floor through the thin floor over it (both sides stay shut) */ up?: true; /** he comes in at the right and goes out at the left */ left?: true; /** its way-out ledge goes this far on into the next room, as that room's near floor */ over?: number; /** the places he passes between its door in and its door out: [dx, up] */ way?: ReadonlyArray<readonly [number, number]>; beat: Partial<Beat> }
+/** `near`: it lays its own near floor (false: the room before has laid it) */
+export type MakeRoom = (a: At, s: Setting, near: boolean) => Made;
+
+export const ground = (a: At, x0: number, x1: number, up: number): Floor => ({ x0: a.x(x0), x1: a.x(x1), y: a.y(up), style: 'moss_stone' });
+/** a floor of a room with other rooms under it: this deep, never down to the world's bed */
+export const slab = (a: At, x0: number, x1: number, up: number, thin = 150): Floor => ({ ...ground(a, x0, x1, up), thin });
+export const shelf = (a: At, x0: number, x1: number, up: number): Floor => ({ ...ground(a, x0, x1, up), thin: 24 });
+
+/** `only`: just these rooms (a room played on its own while the level is being built) */
+
+const easy = (s: Setting) => s === 'easy';
+
+/** three leaves of one tune, each a hop up from the last: their middles, 50 px apart in height, the third 50 under the bark after it */
+const LEAF = { right: [138, 226, 314], left: [302, 214, 126], up: 50, notes: [0, 1, 2] } as const;
+const leaves = (a: At, xs: readonly number[], base = 0, notes: readonly number[] = LEAF.notes) => xs.map((x, i) => ({ x: a.x(x), y: a.y(base + LEAF.up * (i + 1)), n: notes[i] }));
+
+/**
+ * the chair's ledge: one face 170 px wide from CHAIR.face on, 70 of it in this room, the rest the next room's near floor (the piece asks a ledge
+ * 120 wide). 1 takes the piece's middle height on Normal, 10 the highest it was flown at
+ */
+const CHAIR = { face: 370, over: 100, stretch: [110, 306] } as const;
+const chairLedge = (a: At, up: number): Floor[] => [ground(a, 0, CHAIR.face, 0), { ...ground(a, CHAIR.face, 440 + CHAIR.over, up) }];
+
+/** 1 SEATING: he turns his back, the chair brings itself */
+const seating: MakeRoom = (a, s) => {
+  const up = easy(s) ? 170 : 220;
+  return {
+    name: '1 seating', rise: up, way: [[348, 0], [285, 84]], top: up + 105, low: 40, over: CHAIR.over,
+    beat: { floors: chairLedge(a, up), chairs: [{ x0: a.x(CHAIR.stretch[0]), x1: a.x(CHAIR.stretch[1]), floor: a.y(0), at: [a.x(149)], id: 'seating', ladder: { x: a.x(CHAIR.face), floor: a.y(up) } }] },
+  };
+};
+/** 2 CAKES: the cookie goes nowhere; stood on, it lets him down onto the jelly, and that throws him up the cliff */
+const cakes: MakeRoom = (a, _s, near) => ({
+  name: '2 cakes', rise: 240, way: [[170, 0], [190, -90], [270, 290]], top: 345, low: 115, over: 0,
+  beat: {
+    floors: [...(near ? [ground(a, -70, 100, 0)] : []), { ...ground(a, 98, 302, -186) }, ground(a, 300, 440, 240)],
+    cookieDrops: [{ x0: a.x(100), x1: a.x(300), y: a.y(0), cliff: a.y(240) }],
+  },
+});
+/** 3 A TUNE */
+const tune: MakeRoom = (a) => ({
+  name: '3 a tune', rise: 200, way: [[138, 50], [226, 100], [314, 150]], top: 305, low: 60, door: 20,
+  beat: { floors: [ground(a, 0, 90, 0), ground(a, 364, 440, 200)], pads: [{ id: 'tune', at: leaves(a, LEAF.right) }] },
+});
+/** 4 WHEN THE LIGHT GOES: over the way he came, going left. The one step between him and the door is there only in the dark: he waits for the light to go, a
+ *  long hop out to it, and off it by two jumps to a door high over it before the light is back (room 7 is the other way about) */
+const dark: MakeRoom = (a) => ({
+  name: '4 when the light goes', rise: 226, way: [[190, 60]], top: 331, low: 60, door: 420, left: true,
+  beat: {
+    floors: [shelf(a, 338, 440, 0), shelf(a, 0, 70, 226)],
+    moons: [{ x: a.x(30), floor: a.y(226), pool: { x0: a.x(0), x1: a.x(300) }, steps: [{ x: a.x(194), y: a.y(60), w: 72, only: 'shade' as const }] }],
+  },
+});
+/** 5 UNDER THE CLOTH, two butlers over it: on the table it is soft and they pour true, so who stops there, or runs over without looking, sits down in
+ *  his tea; under it they are always a beat behind whoever goes on, and only behind him */
+const cloth: MakeRoom = (a) => ({
+  name: '5 under the cloth', rise: 0, way: [[340, 0], [100, 0]], top: 325, low: 10, door: 410, left: true,
+  beat: {
+    floors: [shelf(a, 0, 440, 0)], cloths: [{ x0: a.x(110), x1: a.x(330), floor: a.y(0), id: 'under' }],
+    // (two of them, turn about: a run over the top that does not look gets by 1 time in 3, d59fly.ts `cloth`)
+    butlers2: (['left', 'right'] as const).map((stands, i) => ({ kind: 'pour' as const, x0: a.x(110), x1: a.x(330), floor: a.y(0), perch: a.y(200), stands, start: 1.65 * i, id: `over${i}` })),
+  },
+});
+/** 6 THIRSTY: the butler pours where he was; petals either side of the flower, so each pour is his own run past it. The bloom throws him up to the
+ *  ledge, and he goes on up through the floor above */
+const thirsty: MakeRoom = (a) => ({
+  name: '6 thirsty', rise: 230, way: [[270, 0], [270, 64], [320, 290]], top: 334, low: 10, up: true,
+  beat: {
+    floors: [shelf(a, 0, 360, 0), shelf(a, 360, 440, 230)],
+    butlers2: [{ kind: 'pour', x0: a.x(170), x1: a.x(310), floor: a.y(0), perch: a.y(200), stands: 'left', id: 'late' }],
+    thirsty: [{ x: a.x(270), floor: a.y(0), id: 'thirsty' }],
+    petals: [195, 335].map((x) => ({ x: a.x(x), floor: a.y(0), n: 1 })),
+  },
+});
+/** where the chair of 9 and of 11 stands: the same place in both, or the joke is told; its wooden back to the door. Seat to the door, a run in put him
+ *  on the seat, held (the kid 14 times). From here its seat slides under him at 8 of the 17 places past it where he may stop and look up at 10's
+ *  door, from 2.6 s on (seat to the door 5; at 220 3) */
+export const SAME_CHAIR = 180;
+/**
+ * THE VIEW: three petals up to a door VIEW.door over the floor, more than his jump, his second jump and the lip's hoist together, and no bark
+ * between to rest on or cheat from: with the light away nothing in the room gets him up there. `phase`: each petal's flower, by its breath
+ */
+/** how much later the second flower of room 8 breathes (of a breath) */
+const LATE = 0.5;
+const VIEW = { door: 226, floor: 102, up: [56, 112, 168], x: [148, 238, 328], w: 76 } as const;
+type Petals = { up: readonly number[]; x: readonly number[]; w: number; floor: number };
+const view = (name: string, flowers: ReadonlyArray<{ x: number; up: number; phase?: number; petals: readonly number[]; pool: [number, number] }>, P: Petals = VIEW) => (a: At, _s?: Setting, near = true): Made => ({
+  name, rise: VIEW.door, way: P.x.map((x, i) => [x, P.up[i]] as const), top: VIEW.door + 105, low: 60,
+  beat: {
+    floors: [...(near ? [shelf(a, 0, P.floor, 0)] : []), shelf(a, 372, ROOM.w, VIEW.door)],
+    moons: flowers.map((f) => ({
+      x: a.x(f.x), floor: a.y(f.up), ...(f.phase ? { phase: f.phase } : {}), pool: { x0: a.x(f.pool[0]), x1: a.x(f.pool[1]) },
+      steps: f.petals.map((k) => ({ x: a.x(P.x[k]), y: a.y(P.up[k]), w: P.w, only: 'light' as const })),
+    })),
+  },
+});
+/** 7 one flower, one petal: a long hop out to it in the light, and off it by two jumps to a door high over it, before it goes. On Easy a second petal
+ *  stands between, so no jump asks for the second one at its right moment (that was what cost the kid: 166 px up off the one petal) */
+const oneLeapNormal = view('7 the view, one petal', [{ x: 60, up: 0, petals: [0], pool: [90, ROOM.w] }], { up: [60], x: [246], w: 72, floor: 102 });
+const oneLeapEasy = view('7 the view, one petal', [{ x: 60, up: 0, petals: [0, 1], pool: [90, ROOM.w] }], { up: [60, 120], x: [176, 248], w: 72, floor: 102 });
+const oneLeap: MakeRoom = (a, s, near) => (easy(s) ? oneLeapEasy : oneLeapNormal)(a, s, near);
+/** 8 two flowers, the second later than the first: he sets off as the first is already closing on him. One petal each, and off the second, low, by the two
+ *  jumps of 4 and 7 before its light goes too (Easy: three petals, stairs to the door) */
+const twoFlowersEasy = view('8 the view, two flowers', [{ x: 76, up: 0, petals: [0, 1], pool: [90, 290] }, { x: 428, up: VIEW.door, phase: 0.5, petals: [2], pool: [280, ROOM.w] }]);
+const twoFlowersLow = view('8 the view, two flowers', [{ x: 76, up: 0, petals: [0], pool: [90, 235] }, { x: 428, up: VIEW.door, phase: LATE, petals: [1], pool: [235, ROOM.w] }], { up: [36, 70], x: [184, 290], w: 72, floor: 102 });
+const twoFlowers: MakeRoom = (a, s, near) => (easy(s) ? twoFlowersEasy : twoFlowersLow)(a, s, near);
+/** the card's words, in the empty room, the same room and on the last table */
+export const NAME_CARD = 'Mr. Pokey';
+/** the card with his name, past the chair, in the same place in both: by the door it stood in front of him */
+const CARD = 285;
+/** how far room 9's floor runs on into room 10 */
+const ON = 260;
+/** 9 THE EMPTY ROOM: a chair. It never moves */
+const empty: MakeRoom = (a) => ({
+  name: '9 the empty room', rise: 0, way: [[120, 0], [260, 0]], top: 341, low: 40, sit: 'wiggle', over: ON,
+  // (and room 10's near floor with it, one floor: as two, this one's bottom corner showed as a dark square under the other)
+  beat: { floors: [slab(a, 0, ROOM.w + ON, 0, 260)], chairs: [{ x0: a.x(110), x1: a.x(306), floor: a.y(0), at: [a.x(SAME_CHAIR)], lane: 'right', still: true, id: 'empty' }], tagPots: [{ x: a.x(CARD), floor: a.y(0), tag: NAME_CARD }] },
+});
+/** 10 HIS ROUND: the quiet is over. The butler pours along the open floor, a beat behind whoever goes on; at its end a bough that breaks, no place to stand and look,
+ *  and off it two jumps to a door high over it (Easy: the bough holds, and is nearer the door) */
+/** (its ledge and the landing after it are ONE floor: laid as two, the rock of the one was cut off dead straight at the soil of the other) */
+const REST = 240;
+const round: MakeRoom = (a, s, near) => ({
+  name: '10 his round', rise: 236, way: [[240, 0], [326, easy(s) ? 96 : 70]], top: 341, low: 40, door: 26, over: REST,
+  beat: {
+    floors: [...(near ? [slab(a, 0, ON, 0, 260)] : []), easy(s) ? shelf(a, 286, 362, 96) : { ...shelf(a, 290, 362, 70), crumble: true }, ground(a, 390, ROOM.w + REST, 236)],
+    butlers2: [{ kind: 'pour', x0: a.x(90), x1: a.x(212), floor: a.y(0), perch: a.y(200), stands: 'left', id: 'round' }],
+  },
+});
+/** 11 THE SAME ROOM: what 9 taught him (hop over it, it is just a chair) seats him here. The highest ledge the piece was flown at */
+const same: MakeRoom = (a, s) => {
+  const up = easy(s) ? 170 : 236;
+  return {
+    name: '11 the same room', rise: up, way: [[120, 0], [348, 0], [285, 84]], top: up + 105, low: 40, over: CHAIR.over,
+    beat: {
+      floors: chairLedge(a, up), tagPots: [{ x: a.x(CARD), floor: a.y(0), tag: NAME_CARD }],
+      chairs: [{ x0: a.x(CHAIR.stretch[0]), x1: a.x(CHAIR.stretch[1]), floor: a.y(0), at: [a.x(SAME_CHAIR)], lane: 'right', bow: false, id: 'same', ladder: { x: a.x(CHAIR.face), floor: a.y(up) } }],
+    },
+  };
+};
+/**
+ * 12 THE LAST ROOM, the crux's first half: over the cookie to the post, the tune back left, and off its shelf by the petal that is there only in the light to a
+ * door across it all (the long leap makes it too, for whoever dares). The low floor under the cookie is only what the cookie's maker asks for: the
+ * room's foot is over it, so a fall is a miss, and his price is the try
+ */
+const last: MakeRoom = (a) => ({
+  name: '12 the last room', rise: 352, way: [[215, 0], [400, 36], [314, 86], [226, 136], [138, 186], [50, 232], [236, 292]], top: 449, low: 4, door: 22,
+  beat: {
+    floors: [ground(a, 0, 95, 0), ground(a, 95, ROOM.w, -60), shelf(a, 364, 446, 36), shelf(a, 0, 90, 232), shelf(a, 364, 440, 352)],
+    cookies: [{ x0: a.x(150), y: a.y(0), n: 1 }],
+    pads: [{ id: 'last', at: leaves(a, LEAF.right.slice().reverse(), 36, [2, 4, 5]) }],
+    moons: [{ x: a.x(418), floor: a.y(352), pool: { x0: a.x(120), x1: a.x(ROOM.w) }, steps: [{ x: a.x(236), y: a.y(292), w: 72, only: 'light' as const }] }],
+  },
+});
+/** 13 ITS ANSWER, the crux: the same tune mirrored, back over his own head; and from its far bark the one long leap he has learned, 200 px across, onto a petal
+ *  that is there only in the light, and off it to the door before it goes (Easy: the petal nearer and lower, but past his reach from the third leaf: nearer still, he stood on that leaf for the light until it folded under him) */
+const answered: MakeRoom = (a, s) => {
+  const e = easy(s), px = e ? 140 : 124, up = e ? 240 : 290, w = e ? 96 : 72, door = up + 60;
+  return {
+    name: '13 and the leap', rise: door, way: [[138, 50], [226, 100], [314, 150], [405, 200], [240, up + 60], [px, up]], top: door + 97, low: 2, door: 45, left: true,
+    beat: {
+      floors: [shelf(a, 0, 90, 0), shelf(a, 364, 446, 200), shelf(a, 0, 58, door)],
+      pads: [{ id: 'mirror', echo: 'last', at: LEAF.right.map((x, i) => ({ x: a.x(x), y: a.y(LEAF.up * (i + 1)) })) }],
+      moons: [{ x: a.x(20), floor: a.y(door), pool: { x0: a.x(0), x1: a.x(px + 60) }, steps: [{ x: a.x(px), y: a.y(up), w, only: 'light' as const }] }],
+    },
+  };
+};
+/** every room by its id */
+export const ROOMS_59: Record<string, MakeRoom> = { seating, cakes, tune, answer: dark, cloth, thirsty, view1: oneLeap, view2: twoFlowers, empty, round, same, last, answered };
+
+/** THE GOLDEN POST'S TEETH (ENG-W5F; the lead's ruling): he picks the orchid, and the rooms after it have one door between them, room 11's. The rows for the
+ *  beat 'the golden post'; its line hangs on 'orchid:taken' */
+export const POST_59 = (at: { x: number; floor: number }) => ({ posts: [at], sharedDoor: { post: at, rooms: ['same', 'view2', 'last', 'answered'] } });

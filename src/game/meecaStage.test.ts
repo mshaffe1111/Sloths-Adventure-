@@ -18,7 +18,7 @@ import assert from 'node:assert/strict';
 import { buildMeecaStage, meecaCheckStage, meecaGeneratedStage, meecaSeconds, TRAIL_SECTIONS, MEECA_G, GULLY } from './meecaStage.ts';
 import { FLICKER_HINTS, MEECA_CARD, MEECA_ENDING, MEECA_ENDING_A, MEECA_ENDING_B, MEECA_GOAL, MEECA_SAY, MEECA_WARNINGS, ROOM_LINES, wordsIn } from './meecaLines.ts';
 import { carvingsForPokey, loadCarved, markCarvingsDone, parseCarved, recordCarving } from './meecaCarved.ts';
-import { EXTRA_STAGES, MEECA_STAGE_ID, meecaStageConfig, withExtraStages } from './extraStages.ts';
+import { EXTRA_STAGES, PLANNED_STAGES, MEECA_STAGE_ID, meecaStageConfig, withExtraStages } from './extraStages.ts';
 import { easyHoldCheck, validateStage } from './levelCheck.ts';
 import { easyStage } from './easyMode.ts';
 import { kitPlatId, roomBox, tipText, type RoomSpec } from './puzzleKit.ts';
@@ -231,4 +231,18 @@ test("5-M: first in World 5 (after 4-10, before 5-1), built by the generator, at
   // (the old stage's march is gone: no column, no look-backs, no ferns to hide in)
   const m = buildMeecaStage(1) as unknown as Record<string, unknown>;
   assert.ok(!('marchers' in m) && !('stretches' in m) && !('ferns' in m));
+});
+
+// (from w5Stage55.test.ts, whole, when the old 5-5 went)
+test("Meeca's stage is the first of World 5 (before 5-1), as Dot's flight 4-D sits after 4-5: the built stages keep their numbers", () => {
+  const m = EXTRA_STAGES.find((p) => p.after === '4-10')!;
+  assert.ok(m, 'an extra stage after 4-10');
+  const c = m.config();
+  assert.equal(c.worldIndex, 5);
+  assert.equal(c.id, '5-M');
+  assert.equal(c.name, 'On the March North');
+  assert.ok(!PLANNED_STAGES.some((e) => e.after === '4-10'), 'built: no longer only planned');
+  const list = withExtraStages([levelConfig('4-10'), levelConfig('5-1'), levelConfig('5-2')], true);
+  assert.deepEqual(list.map((l) => l.id), ['4-10', '5-M', '5-1', '5-2']);
+  assert.equal(w5BackdropStem(c.id), 'w5night', 'the night she got away');
 });

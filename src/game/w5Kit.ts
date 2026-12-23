@@ -292,11 +292,9 @@ export const TROLLEY = {
   /** parked at home at least this long (s) before it comes out again */
   park: 4,
   /** but the FIRST time a parked one is this near ahead of him (px; w5Play.ts SEE, where its lesson is said) it sets out at once, so it is
-   *  never passed unseen behind its ferns with its lesson unsaid (DIRECT-51, 12-22); after that it keeps its round */
+   *  never passed parked with its lesson unsaid (DIRECT-51, 12-22); after that it keeps its round. Only on its own road: from a bough below
+   *  or above its one eager outing would be over, and it parked again, by the time he is there (w5Sight.ts; DIRECT-57's tree) */
   meet: 560,
-  /** and he is up on its level: his feet within this of its floor (px; over a plain hop). From a bough further below or above he sees it, but
-   *  its one eager outing would be over, and it parked again, by the time he is there (DIRECT-57's tree) */
-  level: 120,
   /** the shortest stretch (px): three bodies, so it rolls out, offers and goes home with room */
   minStretch: 288,
   /** bark (not soft, no gap) beyond each end of its stretch where he can wait (px): its reach and a body more */
@@ -747,6 +745,17 @@ export const butlerFaces = (w5: Pick<W5Extras, 'butlers' | 'rude'>): Array<{ x: 
 ];
 /** a pouring butler's face, on his bough beside his spout (at `px`, its x): he walks it as he follows Pokey */
 export const pourerFace = (b: { perch: number; side: -1 | 1 }, px: number): { x: number; y: number } => ({ x: px + b.side * POUR.spoutOut, y: b.perch - BUTLER.face });
+
+/** a box round something live that a speech card may not lie on (world px; W5Play.guideDangers) */
+export interface DangerBox { x0: number; x1: number; y0: number; y1: number }
+/** a butler in his: half his width, his head over his feet, and his shoes left out (px). His own card stands right over his head or right under his
+ *  bough (dotGuidePerch.ts placeSpeaker), and the air kept round the box (WANT_CLEAR) covers his hair and his shoes */
+export const BUTLER_BOX = { half: 40, up: 92, foot: 12 } as const;
+/** one who stands on a floor and holds something out, his hand with it */
+export const butlerBox = (b: { x: number; y: number; dir: -1 | 1 }): DangerBox => {
+  const hand = b.x + b.dir * (BUTLER.trayOut + 18), back = b.x - b.dir * BUTLER_BOX.half;
+  return { x0: Math.min(hand, back), x1: Math.max(hand, back), y0: b.y - BUTLER_BOX.up, y1: b.y - BUTLER_BOX.foot };
+};
 
 export type ButlerPhase = 'idle' | 'offer' | 'knocked' | 'refill';
 export interface ButlerState {
@@ -1290,8 +1299,6 @@ export interface W5Extras {
   decor?: W5Decor[];
   /** petals drifting down through the light (a lovely stage) */
   petals?: boolean;
-  /** 5-5: the rest branch where the orchids hang in rows, and the pouch scene played on it (w5Play.ts, w5Lines.ts W5_POUCH) */
-  rest?: RestBranch;
   /** stand-to-find: bare stumps with a sparkle, each hiding a petal (laid by data: lay.ts Beat.stumps) */
   stumps?: FindStump[];
   /** the polite tea trolleys (laid by data: lay.ts Beat.trolleys) */
@@ -1306,6 +1313,8 @@ export interface W5Extras {
   firefly?: { x: number; when?: import('./w5LightRow.ts').LightMoment };
   /** (ENG-LIGHT) the light by his x, in place of `mood` (laid by data: lay.ts DirectLayout.light; w5LightRow.ts) */
   light?: import('./w5LightRow.ts').LightStop[];
+  /** the light goes by height: the spawn's floor its stops are measured from (lay.ts lightBy) */
+  lightFoot?: number;
   /** (ENG-LIGHT) the lamps, lanterns and candles, lit by the light row's mood (laid by data: lay.ts Beat.lights) */
   lights?: import('./w5LightRow.ts').LightSource[];
   /** the bounce blooms (laid by data: lay.ts Beat.blooms; their bouncy platforms are in the stage), and whether each is over water: the
@@ -1328,20 +1337,6 @@ export interface W5Extras {
   rooms?: import('./w5Rooms.ts').RoomsRow;
   // ── /ENG-W5H ──
 }
-
-// ───────────────────────────── 5-5: the rest branch ─────────────────────────────
-
-/** a branch to rest on, [x0, x1] at height y: a story beat plays when he comes to it, and standing on it then is no danger */
-export interface RestBranch {
-  x0: number;
-  x1: number;
-  y: number;
-  /** where its calm stretch ends (the flag after the quiet garden past it): the pouch scene plays only up to here */
-  calm?: number;
-}
-
-/** is he standing on the rest branch? */
-export const onRest = (r: RestBranch, px: number, py: number, grounded: boolean): boolean => grounded && px >= r.x0 && px <= r.x1 && Math.abs(py - r.y) < 3;
 
 // ───────────────────────────── what Dot says the first time ─────────────────────────────
 

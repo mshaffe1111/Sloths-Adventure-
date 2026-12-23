@@ -9,7 +9,7 @@ import type { ControlStyle } from '../../game/controlPrefs.ts';
 import { lessonDotLine, lessonOfLine, lessonSaidBy, goalNear, goalTooNear, lessonStale, lessonsSeen, type LessonId } from '../../game/lessons.ts';
 import { DotSay } from '../../game/dotSay.ts';
 import { PUZZLE_STEPS, laidAhead, laidSoon } from '../../game/dotTips.ts';
-import { dotLine, dotText, engineGuideLine, swapLine } from '../../game/dotLines.ts';
+import { dotLine, dotText, engineGuideLine, passedKeys, swapLine } from '../../game/dotLines.ts';
 import { countedText, FADE_K, GUIDE, GuideQueue, hushAll, isUrgent, repeatHoldPx, wholeHoldPx, noteSaid, roomMaySay, readMs, storyWaits, wordCount, type GuideLine, type LessonPlace, type LineMoment, type MoveId, type Showing, type TickEnv, type TopicId } from '../../game/dotGuide.ts';
 import { MoveWatch, StruggleWatch, inDanger, type DeathCause, type StruggleHelp } from '../../game/dotGuideWatch.ts';
 import { SKIP_ARM_MS, SKIP_DONE, SKIP_DONE_MS, dotHelp, helpAllows, markMoveDone, markSkillSeen, markSkipOffered, markTapLearned, movesDone, offersSkip, seenSkills, skipTapCounts, skipTips, tapLearned, type DotHelp } from '../../game/dotGuideHelp.ts';
@@ -42,6 +42,7 @@ import {
   perchPoseFor,
   placeBubble,
   cardOnHim,
+  cardOnDanger,
   cardOnWant,
   placeSpeaker,
   wantRects,
@@ -115,7 +116,11 @@ export interface GuideFeed {
   moment?: LineMoment;
   /** the thing a lesson is about (engine.ts GuideOpts `place`): GuideLine.place */
   place?: LessonPlace;
-  recent?: ReadonlyArray<{ text: string; ms: number; n: number; passed?: boolean; teach?: true; lock?: true; who?: SayWho; warn?: true; laid?: true; pastX?: number; lost?: LostLine; about?: readonly string[]; closes?: string; thing?: string; gustLane?: number; moment?: LineMoment; place?: LessonPlace }>;
+  /** the room the line is said for (engine.ts GuideOpts `room`): GuideLine.room */
+  room?: number;
+  /** he is through this room's door (engine.ts GuideOpts `leaves`): GuideQueue.leaveRoom */
+  leaves?: number;
+  recent?: ReadonlyArray<{ text: string; ms: number; n: number; passed?: boolean; teach?: true; lock?: true; who?: SayWho; warn?: true; laid?: true; pastX?: number; lost?: LostLine; about?: readonly string[]; closes?: string; thing?: string; gustLane?: number; moment?: LineMoment; place?: LessonPlace; room?: number; leaves?: number }>;
 }
 /** a first-time lesson from the engine (App.tsx onLesson), numbered so each is said once, as the engine's lines are */
 export interface LessonFeed {
@@ -235,6 +240,8 @@ class GuideRun {
   replay = false;
   /** when her bubble last moved off Pokey (performance.now ms) */
   awayAt = -1e9;
+  /** ... and off something live (GuideView.dangers) */
+  dangerAt = -1e9;
   /** the bubble of the line that just ended fades until then (performance.now ms) */
   fadeUntil = 0;
   /** how long he has been in the air (ms of play), not holding on */
@@ -425,7 +432,7 @@ class GuideRun {
    * A line from the engine, in its old words: what it is comes from those words (a warning, the locked exit, a tip and the move that
    * closes it), and what is said is Matt's approved line for it (dotLines.ts). A cut line is not said.
    */
-  engineLine(text: string, ms: number, teach?: boolean, lock?: boolean, who?: SayWho, warn?: boolean, laid?: boolean, pastX?: number, lost?: LostLine, about?: readonly string[], closes?: string, thing?: string, gustLane?: number, moment?: LineMoment, place?: LessonPlace): void {
+  engineLine(text: string, ms: number, teach?: boolean, lock?: boolean, who?: SayWho, warn?: boolean, laid?: boolean, pastX?: number, lost?: LostLine, about?: readonly string[], closes?: string, thing?: string, gustLane?: number, moment?: LineMoment, place?: LessonPlace, room?: number): void {
     // (1-1's help ladder, helpLadder.ts: its lines go straight in as struggle help, on Help and Tips, never on Quiet. Her tip rules
     // dropped them as a move already taught, R-165.62)
     const help = helpGuideLine(text, this.help, ms);
@@ -441,7 +448,7 @@ class GuideRun {
       this.queue.closeAbout(closes, l0 && this.dotSay.allows(l0) ? { ...l0, about: [closes] } : null, this.clock, this.view.px);
       return;
     }
-    const l = l0 && { ...l0, ...(about?.length ? { about } : {}), ...(moment ? { moment } : {}), ...(place ? { place } : {}) };
+    const l = l0 && { ...l0, ...(about?.length ? { about } : {}), ...(moment ? { moment } : {}), ...(place ? { place } : {}), ...(room !== undefined ? { room } : {}) };
     if (!l) return;
     // (a replay of a stage already cleared, its goal met in full: no "Still N to collect!", DOT-17)
     if (l.counted && this.replay) return;
@@ -473,8 +480,8 @@ class GuideRun {
       this.queue.clear((q) => q.key === `engine:${text}`, this.clock, true);
       return;
     }
-    const l = engineGuideLine(text, this.stageId, { dot: this.dot });
-    if (l) this.queue.clear((q) => q.key === l.key, this.clock);
+    const keys = passedKeys(text, this.stageId, this.dot);
+    this.queue.clear((q) => keys.has(q.key), this.clock);
   }
 }
 
@@ -676,11 +683,13 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       run.lastGuide = g.n;
       // (a move tip about a spot he is now past: it goes, up or waiting, done or not)
       if (g.passed) run.passedLine(g.text);
+      // (through a room's door: that room's lines are over, up or waiting, GuideQueue.leaveRoom)
+      else if (g.leaves !== undefined) run.queue.leaveRoom(g.leaves, run.clock);
       // (a want calmed with no calmed line of its own: its lines are done, up or waiting, GuideQueue.closeAbout)
       else if (!g.text && g.closes) run.queue.closeAbout(g.closes, null, run.clock);
       // (in a boss fight every line of hers belongs to an attack: its end takes it down)
       else if (!g.text) run.queue.clear((l) => l.source === 'engine' && (l.kind === 'danger' || run.view.boss), run.clock);
-      else run.engineLine(g.text, g.ms, g.teach, g.lock, g.who, g.warn, g.laid, g.pastX, g.lost, g.about, g.closes, g.thing, g.gustLane, g.moment, g.place);
+      else run.engineLine(g.text, g.ms, g.teach, g.lock, g.who, g.warn, g.laid, g.pastX, g.lost, g.about, g.closes, g.thing, g.gustLane, g.moment, g.place, g.room);
     }
     run.lastGuide = guide.n;
   }, [guide?.n]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -1201,7 +1210,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       }
       run.wasReveal = v.reveal;
       run.engineNow = latest.current.engine;
-      run.lastEnv = { danger, hold: cardUp, moveCount: run.countMove, swinging: run.view.swinging, gone: run.gone, stale: run.stale, late: run.late, nearGoal: run.nearGoal, behind: run.behind, away: run.away, voiceless: run.voiceless, offView: run.offView, hush: v.reveal ? run.hushReveal : inRoom ? run.hushRoom : undefined, px: run.view.px,
+      run.lastEnv = { danger, hold: cardUp, roomDoor: run.view.roomDoor, room: run.view.room, moveCount: run.countMove, swinging: run.view.swinging, gone: run.gone, stale: run.stale, late: run.late, nearGoal: run.nearGoal, behind: run.behind, away: run.away, voiceless: run.voiceless, offView: run.offView, hush: v.reveal ? run.hushReveal : inRoom ? run.hushRoom : undefined, px: run.view.px,
         // (ENG-DOTQ: a kit line about a thing a line the level lays names just ahead waits behind it, dotTips laidAhead)
         laidAhead: (l) => !!l.mech && laidAhead(l.mech, v.hints, v.px, v.travel === 'right' ? 1 : v.travel === 'left' ? -1 : 0),
         // (and a repeat does not start with the level's own line due within her flight and the blink floor's walk ahead, the lead 12:52 and
@@ -1567,13 +1576,17 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         // (and never on a want's animal or the answer she points at (job 9a): placed clear, a view that then moves (job 7b's frame,
         //  his run) can carry one under it: it is placed again, over the whole safe area, the want boxes in its law)
         const onWant = cardOnWant(v, bx, by, run.bw, run.bh);
+        // (nor on what is live: World 5's butlers walk their boughs, and one walked in under a card already up. On its own half second, so a
+        //  move off one never keeps the card on Pokey)
+        const onDanger = cardOnDanger(v, bx, by, run.bw, run.bh) && now - run.dangerAt > 500;
         // (job 10: a card whose want has left the view never moves: it is over, so it ends instead (the moves seen sideways were it being
         //  placed again off him as the view came back to him after the bat's frame))
         const subjectGone = !!cur.line.about?.length && cur.line.about.every((id) => !(latest.current.engine()?.wantInView(id) ?? true));
         if (subjectGone && (onWant || cardOnHim(v, bx, by, run.bw, run.bh))) run.queue.clear((l) => l.key === cur.line.key, run.clock, true);
-        else if ((onWant || cardOnHim(v, bx, by, run.bw, run.bh)) && now - run.awayAt > 500) {
-          run.awayAt = now;
-          const far = onWant ? safeNow() : awayHalf(v, safeNow(), pr);
+        else if (onDanger || ((onWant || cardOnHim(v, bx, by, run.bw, run.bh)) && now - run.awayAt > 500)) {
+          if (onDanger) run.dangerAt = now;
+          else run.awayAt = now;
+          const far = onWant || onDanger ? safeNow() : awayHalf(v, safeNow(), pr);
           hardNow();
           const nb = placeBubble((far.rect.x0 + far.rect.x1) / 2, (far.rect.y0 + far.rect.y1) / 2, run.bw, run.bh, far, [], ['above', 'below', 'left', 'right'], 0, [pr], 0, pr, run.law, run.soft, run.pick, run.must);
           // (its new place: it glides there from the next frame, ENG-36K)

@@ -237,14 +237,7 @@ export function pickRoute(type: string, st: Stage) {
 }
 
 export function silkLight(st: Stage): ((d: Dead) => number) | undefined {
-  const w5 = st.proto?.w5;
-  if (!w5) return undefined;
-  const rest = w5.rest;
-  return (d) => {
-    const lo = Math.min(d.x0, d.x1), hi = Math.max(d.x0, d.x1);
-    const inRest = rest ? Math.max(0, Math.min(hi, rest.x1) - Math.max(lo, rest.x0)) / Math.max(1, hi - lo) : 0;
-    return 0.5 * (1 - inRest) + inRest;
-  };
+  return st.proto?.w5 ? () => 0.5 : undefined;
 }
 
 // ---- the shape measures ----

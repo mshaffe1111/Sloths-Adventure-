@@ -5,6 +5,7 @@
  * Everything a row remembers is its one state (newX), on its own clock, so restartRoom puts any row back to a fresh start in one call and lets
  * go of him: out from under a cloth, awake.
  */
+import { BUTLER_BOX, butlerBox, type DangerBox } from './w5Kit.ts';
 import type { Collectible, InputState, Platform, PlayerState as Player } from './types.ts';
 import type { W5Host } from './w5Play.ts';
 import { isStill } from './patience.ts';
@@ -14,6 +15,7 @@ import { drawSteam } from './w5Look.ts';
 import { drawLeafOver } from './leafSprites.ts';
 import { steamPuff } from './w5Art.ts';
 import { warmW5Butler } from './w5Creatures.ts';
+import { inSight } from './w5Sight.ts';
 import {
   atMouth, bellSeen, boughSpan, bloomUp, CAMP, CLOTH, creepShare, CUP, HALF, inSpan, newCamp, newCloth, newCupper, newPourer, newThirsty, newTug, politeNow, POUR, respawnedBefore, RUDE_LINES,
   rudeMoment, stepCamp, stepCloth, stepCupper, stepPourer, stepThirsty, stepTug, THIRST, TUG, tugOut, tugShows, drawerSpan,
@@ -68,6 +70,8 @@ export class RudePlay {
   private patter = 0;
   /** he crept this frame (the china hops) */
   private moving = false;
+  /** the floor he stands on, or took off from (his feet's y) */
+  private stood?: number;
 
   constructor(private readonly w: RudeStage, platforms: Platform[]) {
     this.cloths = (w.cloths ?? []).map(newCloth);
@@ -166,11 +170,14 @@ export class RudePlay {
     this.player = p;
     if (this.placed) this.putBack(p);
     const x = heroMid(p), feet = heroFeet(p);
-    const ahead = (ax: number, y: number, far = SEE) => ax > x - 40 && ax - x < far && Math.abs(y - feet) < 260;
+    const ahead = (ax: number, y: number, far = SEE) => inSight(p, ax, y, far);
     const say = (text: string, s = 4, at?: { x0: number; x1: number; y: number }) => h.tip(`tip:${text}`, text, s, undefined, at);
     const free = p.grounded && !p.climbing && !p.hanging && !p.isVineSwinging;
     const still = free && isStill(p) && h.steer === 0 && this.doze <= 0;
     this.moving = this.under >= 0 && Math.abs(p.vx) > 10;
+    // (a hop is still by the thing he hops at: the floor he took off from)
+    if (p.grounded || p.climbing || p.hanging || p.isVineSwinging || this.stood === undefined) this.stood = feet;
+    const stood = this.stood;
 
     // he wakes by himself
     const wasDoze = this.doze;
@@ -241,12 +248,12 @@ export class RudePlay {
     const busy = this.tugs.findIndex((s) => s.phase === 'look' || s.phase === 'fly' || s.phase === 'yank' || s.phase === 'back' || s.phase === 'shake');
     let near = -1;
     (w.tugs ?? []).forEach((g, i) => {
-      if (this.tugs[i].phase === 'in' && Math.abs(feet - g.y) < 100 && (near < 0 || Math.abs(g.x - x) < Math.abs(w.tugs![near].x - x))) near = i;
+      if (this.tugs[i].phase === 'in' && Math.abs(stood - g.y) < 100 && (near < 0 || Math.abs(g.x - x) < Math.abs(w.tugs![near].x - x))) near = i;
     });
     (w.tugs ?? []).forEach((g, i) => {
       if (this.tugs[i].phase === 'in' && !g.refuse && ahead(g.x, g.y)) say(RUDE_LINES.tug, 4, { x0: g.x, x1: g.x, y: g.y });
       if (busy >= 0 ? i !== busy : this.tugs[i].phase === 'in' && i !== near) return;
-      const r = stepTug(g, this.tugs[i], { x, feet, still, easy, under: g.kind === 'cloth' && g.cloth === this.under }, dt);
+      const r = stepTug(g, this.tugs[i], { x, feet, stood, still, easy, under: g.kind === 'cloth' && g.cloth === this.under }, dt);
       this.tugs[i] = r.s;
       if (r.ease) p.x += r.ease;
       if (r.refused) say(g.say ?? RUDE_LINES.refuse, 3);
@@ -298,6 +305,7 @@ export class RudePlay {
   private placed = false;
   private putBack(p: Player): void {
     this.placed = false;
+    this.stood = undefined;
     const way = this.w.way ?? 1;
     (this.w.tugs ?? []).forEach((g, i) => {
       if (!respawnedBefore(p, g, way)) return;
@@ -359,6 +367,18 @@ export class RudePlay {
       const q = boughSpan(b);
       if (q.x1 > view.x0 && q.x0 < view.x1) out.push({ x0: q.x0, y0: b.perch - 112, x1: q.x1, y1: b.y + 6 });
     }
+  }
+
+  /** what is live now and must be seen (W5Play.guideDangers): each pouring butler where he stands on his bough, what he pours from its tip to where it
+   *  falls, and a cup held out */
+  dangers(out: DangerBox[]): void {
+    (this.w.pourers ?? []).forEach((b, i) => {
+      const s = this.pourers[i], far = s.x + b.side * (POUR.spoutOut + BUTLER_BOX.half);
+      out.push({ x0: Math.min(s.x, far), x1: Math.max(s.x, far), y0: b.perch - BUTLER_BOX.up, y1: b.perch - BUTLER_BOX.foot });
+      // (over a rail he pours at one place, whoever comes: that stays clear from the start, so no card has to move as he tips)
+      if (b.rail || s.phase === 'tip' || s.phase === 'pour') out.push({ x0: s.x - POUR.half - 6, x1: s.x + POUR.half + 6, y0: b.perch - POUR.spoutUp, y1: b.rail ? this.underPour(b, s.x, this.player) : b.y });
+    });
+    (this.w.cuppers ?? []).forEach((b, i) => { if (this.cuppers[i].phase === 'offer') out.push(butlerBox(b)); });
   }
 
   // ───────────────────────────── drawing ─────────────────────────────

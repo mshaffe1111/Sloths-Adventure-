@@ -20,10 +20,14 @@
  */
 import { G } from '../../protoStage.ts';
 import { newTeapot, orchidTiming, TABLE_CARD, W5_TEACH, type W5Extras } from '../../w5Kit.ts';
-import { COCOON_UP, W5_LESSON_ORCHID } from '../../w5Stages.ts';
 import type { Enemy } from '../../types.ts';
 import type { CreatureDef, FilledSocket, PropDef, PropEmitter, PropPair, StageSink, WorldKit, WorldManifest } from '../types.ts';
 import { W5_SECTIONS } from './w5Sections.ts';
+
+/** how far over the ground a cocoon's bottom hangs: his fist (40 px up) lands by its middle (w5Kit COCOON.mid, 34 px over its bottom) */
+const COCOON_UP = 18;
+/** a closing orchid over the ground: one plain hop up, its bloom's width, its beat and how long open */
+export const W5_LESSON_ORCHID = { up: 94, w: 108, period: 8, open: 5.6 } as const;
 
 /** World 5's ground, its bank's depth, and how deep a soft pit's floor lies under its lips: 110 (w5Stages.ts lays 130), so the stitcher
  *  lays one wide step out of an Easy pit, not two narrow ones the kid bot aims for (33 px steps cost it 15% on a 99 px pit) */
@@ -126,11 +130,9 @@ export const W5_DECOR: WorldManifest['decor'] = [
 
 // ───────────────────────────── the manifest ─────────────────────────────
 
-/** the stages of World 5 gen2 builds: 5-7 and 5-9 (5-8 stays hand-built, Matt 2026-10-28; 5-1..5-6 and the guardian are hand-built) */
-export const W5_GEN2_STAGES = ['5-7', '5-9'] as const;
-
-/** the stages of World 5 that may hold a puzzle room (2-3 puzzle moments per world, STAGE-RULES §3): 5-9's arena gates */
-export const W5_ROOM_STAGES = ['5-9'] as const;
+/** the stages of World 5 that may hold a puzzle room: none since 5-9 went direct (12-22; direct/level59.ts). No stage of World 5 is gen2's any more; its kit and
+ *  its two rooms are proved in a toy (tools/inspect/gardenToy.ts) */
+export const W5_ROOM_STAGES: readonly string[] = [];
 
 export const W5_MANIFEST: WorldManifest = {
   world: 5,
@@ -148,7 +150,7 @@ export const W5_MANIFEST: WorldManifest = {
   flowers: ['orchid', 'hibiscus'],
   sections: W5_SECTIONS,
   handBuilt: ['5-1', '5-2', '5-3', '5-4', '5-5', '5-6', '5-8', '5-10'],
-  // (the stage that first teaches each piece: every one before 5-7 except the teapots, which 5-7 teaches itself: w5-pot-lesson)
+  // (the stage that first teaches each piece: every one before 5-9 except the teapots, which it teaches itself: w5-pot-lesson)
   lessons: {
     // (5-1 is the direct level "Don't Sit" since 12-22: it teaches the soft ground alone; the rest is first met in 5-2)
     still: '5-1',

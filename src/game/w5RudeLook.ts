@@ -262,7 +262,8 @@ export function drawRude(ctx: CanvasRenderingContext2D, n: RudeFrame, x: number,
 export function warmRude(need: { tea?: boolean; guard?: boolean; chestArt?: boolean; note?: boolean; ribbon?: boolean }): void {
   w5ArtReady();
   painted?.();
-  if (need.guard) SOLDIER_CLIPS.ready();
+  // (nine sleepers or one, all they show of the soldiers' sheet, 45 MB and its copy 34, is one frame: creatureAnim.ts only)
+  if (need.guard) SOLDIER_CLIPS.only([SLEEP_FRAME]);
   if (need.tea) falls();
   if (need.chestArt) chestArt();
   if (need.note) scroll();

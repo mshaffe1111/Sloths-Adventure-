@@ -6,7 +6,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { RealPlay } from './realPlay.ts';
-import { softChair, W5_LIVE, w5Live, w5OpenCakes, w5Orchids, w5Where } from './w5FindHarness.ts';
+import { softChair, W5_ROLLED, w5Live, w5OpenCakes, w5Orchids, w5Where } from './w5FindHarness.ts';
 import { G } from './protoStage.ts';
 import { BUTLER, ORCHID, onScreen, SPIDER5, W5_TEACH, type GateState, type W5Extras } from './w5Kit.ts';
 
@@ -67,7 +67,7 @@ test("a thread's hum wakes the sleeping spiders; each in view crouches for its w
   // (found by property in the live stages, as the game builds them: a thread whose hum reaches a sleeper on the screen and one off it; none is
   //  a failure)
   let met: ReturnType<typeof hum> | null = null;
-  for (const id of W5_LIVE) for (let seed = 1; seed <= 6 && !met; seed++) {
+  for (const id of W5_ROLLED) for (let seed = 1; seed <= 6 && !met; seed++) {
     const q = (new RealPlay(id, seed).stage as unknown as { proto?: { w5?: W5Extras } }).proto?.w5;
     if (!q || (q.spiders ?? []).filter((s) => s.doze).length < 2) continue;
     for (let k = 0; k < (q.threads ?? []).length && !met; k++) {
@@ -144,7 +144,7 @@ test("walking into the Butler's held-out tray is eating its cake (sleepy), and j
   assert.equal(sim2.e.w5.asleep, 0, 'jumped clean over the tray');
 });
 
-test('a closing orchid (5-7 and 5-9 hold them): open, it holds him and gives up the flowers in its cup; it shivers, then shuts and drops him to the ground; a shut cup gives nothing', () => {
+test('a closing orchid (the garden toy holds them): open, it holds him and gives up the flowers in its cup; it shivers, then shuts and drops him to the ground; a shut cup gives nothing', () => {
   for (const at0 of w5Orchids(3)) {
   const sim = new RealPlay(at0.id, at0.seed), G = at0.ground;
   const o = w5Of(sim).orchids![at0.k];
