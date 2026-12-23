@@ -13,7 +13,7 @@ import { STAGE_LINES } from './pokeyJournal.ts';
 import { STAGE_CLUES } from '../components/stageClue.ts';
 import { DOT_LINES } from './dotLinesData.ts';
 import { layDirect, type Beat, type DirectLayout, type Setting } from './direct/lay.ts';
-import { EASE, LEVEL_61, LINE_IDS_61, LINES_61, MARKS_61, SEA, WALK } from './direct/level61.ts';
+import { BED, EASE, LEVEL_61, LINE_IDS_61, LINES_61, MARKS_61, SEA, WALK } from './direct/level61.ts';
 import { validateStage } from './levelCheck.ts';
 import { withGoals } from './goals.ts';
 import { pickupCheck } from './petalPass.ts';
@@ -167,15 +167,18 @@ test('BOARDS ARE SAFE, ALWAYS: no otter comes up as high as a board it comes up 
   }
 });
 
-test('THE BLUE TURNS: a pool of its own, roots from its first yard; whoever runs in meets the gray 3 s or more after it set out, whoever dawdles later; and where they meet it is knee deep', () => {
+test('THE BLUE TURNS: a pool of its own, roots from its first yard; Dot speaks 2.5 s or more before the gray meets whoever runs, longer for whoever dawdles; the sunken limb ends before they meet, and the gray costs wherever he is in it, on the limb too', () => {
   for (const s of SETTINGS) {
-    const w = all(s, 'water').find((q) => q.mud)!, says = all(s, 'says').find((q) => q.text === LINES_61.mud)!, knee = all(s, 'floors').find((f) => f.x0 === w.x0 && f.y === SEA + 30)!;
-    // (she speaks once he is in, 2.5 s or more before a runner is where it can cost anything)
-    assert.ok(says.x >= w.x0 && (knee.x1 - says.x) / 285 >= 2.5, `${s}: ${((knee.x1 - says.x) / 285).toFixed(1)} s`);
-    const walk = (v: number) => { let x = w.x0, front = mudStart(w), t = 0; while (x < front - MUD.edge && t < 60) { x += v / 30; front = mudStep(w, front, x, 1 / 30, s === 'easy'); t += 1 / 30; } return { x, t }; };
-    for (const v of [285, 200, 120, 60]) { const m = walk(v); assert.ok(m.t >= (s === 'easy' ? 2.6 : 3), `${s}, ${v} px/s: ${m.t.toFixed(1)} s`); assert.ok(m.x + MUD.edge * 0.5 < knee.x1, `${s}, ${v} px/s: met at ${Math.round(m.x - w.x0)}, knee deep to ${knee.x1 - w.x0}`); }
-    assert.ok(knee.y - SEA < GRAY_UNDER, 'he stands in it and it does not have him');
-    assert.ok(w.roots!.filter((q) => q.x0 >= knee.x1).length >= 2, 'the last gaps are deep');
+    const w = all(s, 'water').find((q) => q.mud)!, says = all(s, 'says').find((q) => q.text === LINES_61.mud)!, limb = all(s, 'floors').find((f) => f.x0 === w.x0 && f.thin && f.y > SEA)!;
+    // (the lead's law, 12-23: no place in the gray is free. The limb lies deeper than the gray lets him stand)
+    assert.ok(limb.y - SEA > GRAY_UNDER, `the limb lies ${limb.y - SEA} px under: over ${GRAY_UNDER}`);
+    assert.equal(all(s, 'floors').filter((f) => !f.crumble && f.y > SEA && f.y < BED && f.x1 > w.x0 && f.x0 < w.x1).length, 1, 'and nothing else to stand on in it');
+    const walk = (v: number) => { let x = w.x0, front = mudStart(w), t = 0, said = NaN; while (x < front - MUD.edge && t < 60) { x += v / 30; front = mudStep(w, front, x, 1 / 30, s === 'easy'); t += 1 / 30; if (Number.isNaN(said) && x >= says.x) said = t; } return { x, t: t - said }; };
+    for (const v of [285, 200, 120, 60]) { const m = walk(v); assert.ok(m.t >= 2.5, `${s}, ${v} px/s: ${m.t.toFixed(1)} s from her word to its edge`); }
+    assert.ok(walk(285).x > limb.x1, `${s}: a runner meets it at ${Math.round(walk(285).x - w.x0)}, the limb ends at ${limb.x1 - w.x0}`);
+    // (out of it anywhere: a root on both sides of every gap, one plain hop wide)
+    const R = [w.x0, ...w.roots!.flatMap((q) => [q.x0, q.x1]), w.x1];
+    for (let k = 0; k < R.length; k += 2) assert.ok(R[k + 1] - R[k] <= EASE[s].mud, `${s}: the gap at ${R[k]}`);
   }
 });
 

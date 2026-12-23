@@ -188,19 +188,19 @@ function lay61(s: Setting): { layout: DirectLayout; marks: Marks61 } {
   const c6at = (k: number) => (lows[k].x0 + lows[k].x1) / 2, over6 = Math.round((c6at(1) + c6at(2)) / 2), w6arch = Math.round((c6at(2) - c6at(1)) / 0.7), crown = Math.round(w6arch * ARCH_TALL) + 16; // (the root's crown closes over the board's underside: grown on, not put down)
   beat('6a the root he climbs over', P1, wall6 + 260, {
     floors: [ground(P1, a6, 50), bough(a6 - 10, a6 + 110, 128), bough(c6at(0) - 40, c6at(1) - 150, 208), bough(over6 - 100, over6 + 100, crown), bough(c6at(2) + 150, c6at(3) + 40, 208), bough(c6at(4) - 80, c6at(4) + 60, 150),
-      ground(e6, wall6, 40), ground(wall6, wall6 + 260, 110), bough(e6, wall6 + 10, 186), bough(wall6 + 90, wall6 + 250, 230)],
-    flags: [at(P1 + 200, 50), at(wall6 + 50, 110)], // THE BRAVE WAY's soft wall, across the low road: whoever keeps on running digs it, three scoops; somebody's lunch is in it
-    digs: [{ id: 'lunch', kind: 'wall', x0: wall6 - 190, x1: wall6 - 100, top: up(162), floor: up(40), holds: 'lunch' }], water: [gray(a6, e6, lows)],
+      ground(e6, wall6, 40), ground(wall6, wall6 + 260, 110), bough(e6, wall6 - 230, 186), bough(wall6 + 90, wall6 + 250, 230)],
+    flags: [at(P1 + 200, 50), at(wall6 + 50, 110)], // A MOUND OF SOFT MUD on the road, somebody's lunch in it: through it in three scoops, or one hop over it; both can be seen (as a wall up to the board it held a child 9 s)
+    digs: [{ id: 'lunch', kind: 'mound', x0: wall6 - 190, x1: wall6 - 100, top: up(130), floor: up(40), holds: 'lunch' }], water: [gray(a6, e6, lows)],
     rings: [{ at: [r6.gaps[1], r6.gaps[3]], turn: 0.9, up: 'otter', high: 150 }, { at: [r6.gaps[2], r6.gaps[4]], turn: 0.9, up: 'otter' }],
     petals: [petal(a6 + 50, 128), petal(c6at(0) + 30, 208), petal(c6at(3) - 20, 208), petal(c6at(4), 150), petal(e6 + 60, 40), petal(e6 + 150, 186), petal(wall6 + 170, 230)],
   });
-  // 6b THE OTTER WHO SAT (ENG-W6BASKET's `sits`: rings in the gap before the third stump, so whoever has learned to wait sees it all from the second: he leaps, misses, and
-  // lands ON the stump; he hurts nobody and flops back in)
+  // 6b THE OTTER WHO SAT (ENG-W6BASKET's `sits`): rings before the FIRST stump, he leaps, misses, and lands on it, red. Pokey sees all of it from the bank, and Dot's line comes
+  //   while he stands there: over the third stump her card lay on his leap between two otters (READ-2). No danger beside the joke: the row's own otters come after it
   const b6 = wall6 + 260, s6 = b6 + 230, q6 = row(s6, 5, E.stump, g + 4, 24), c6 = q6.end + 280;
   beat('6b the otter who sat', b6, q6.end, {
-    floors: [ground(b6, s6, 60)], water: [gray(s6, q6.end, q6.roots)], rings: [{ at: [q6.gaps[1], q6.gaps[3]], turn: 0.6, up: 'otter' }, { at: q6.gaps[5], up: 'otter' }],
-    sits: [{ from: q6.gaps[2], stump: (q6.roots[2].x0 + q6.roots[2].x1) / 2, near: 1050, stay: 4 }], says: [dot(s6 - 60, LINES_61.sat, { on: SITTER_SEEN, passX: c6 })],
-    petals: [petal(q6.gaps[0], 24, 104), petal(q6.gaps[4], 24, 104), petal((q6.roots[4].x0 + q6.roots[4].x1) / 2, 24)],
+    floors: [ground(b6, s6, 60)], water: [gray(s6, q6.end, q6.roots)], rings: [{ at: [q6.gaps[2], q6.gaps[4]], turn: 0.6, up: 'otter' }],
+    sits: [{ from: q6.gaps[0], stump: (q6.roots[0].x0 + q6.roots[0].x1) / 2, near: 1050, stay: 4.5 }], says: [dot(wall6 + 60, LINES_61.sat, { on: SITTER_SEEN, passX: q6.roots[1].x1 })],
+    petals: [petal(q6.gaps[1], 24, 104), petal(q6.gaps[3], 24, 104), petal((q6.roots[4].x0 + q6.roots[4].x1) / 2, 24)],
   });
   // 6c TWO ROADS: low roots with otters, or up the step and over by the boughs, where a miss falls through to the gray
   const l6 = row(c6, 5, 100, g + 6, 20), f6 = l6.end, up6 = [bough(c6 + 20, c6 + 150, 145), bough(c6 + 280, c6 + 410, 215), bough(c6 + 550, c6 + 680, 240), bough(c6 + 820, f6 + 160, 205), bough(c6 + 180, c6 + 1070, 424)], g6 = easy ? 72 : 92;
@@ -224,10 +224,12 @@ function lay61(s: Setting): { layout: DirectLayout; marks: Marks61 } {
   });
   // 7b THE BLUE TURNS. A pool of its own: the mud sets out from its far end as he comes in at the near one (a front `from: 'right'` starts while he is short of its point: laid
   //   in the long pool it had been on its way since the boards, and was under him before Dot spoke; READ-2's find 2). Roots from the first yard, so it never turns under a leap he
-  //   cannot finish; and a sunken limb lies under the first gaps, as in his very first water: the first time in it he stands, and it costs nothing. The last gaps are deep
-  const M0 = m7 + 230, n7 = easy ? 6 : 5, mud7 = row(M0, n7, 140, E.mud, 22), e7 = mud7.end, knee7 = mud7.roots[n7 - 2].x0;
+  //   cannot finish; and a sunken limb lies under the
+  //   first two gaps, as in his very first water, and ends before the gray meets him. THE GRAY COSTS WHEREVER HE IS IN IT OVER THE ANKLES (the lead's law, 12-23), on the limb too:
+  //   it lies 40 deep, so whoever dawdles on it pays there as everywhere
+  const M0 = m7 + 230, n7 = easy ? 6 : 5, mud7 = row(M0, n7, 140, E.mud, 22), e7 = mud7.end, knee7 = mud7.roots[1].x1;
   beat('7b the blue turns', m7, e7, {
-    floors: [ground(m7, M0, 60), bed(M0, e7), bough(M0, knee7, -30)], flags: [at(m7 + 60, 60)],
+    floors: [ground(m7, M0, 60), bed(M0, e7), bough(M0, knee7, SEA - KNEE)], flags: [at(m7 + 60, 60)],
     water: [{ kind: 'clear', x0: M0, x1: e7, y: SEA, bed: BED, fish: 3, mud: { from: 'right', at: e7 - 260 }, roots: mud7.roots, petals: mud7.gaps.slice(1, n7).map((x): [number, number] => [x, SEA - 126]) }],
     // (she speaks as the brown comes into an upright picture, not over blue water; DIRECT-63 read it as somebody new)
     says: [dot(M0 + 70, LINES_61.mud, { passX: M0 + 800 })],
@@ -267,7 +269,7 @@ function lay61(s: Setting): { layout: DirectLayout; marks: Marks61 } {
   // THE PLACES. The arch he wades under; the great root he climbs over (6a); the reeds (6b); the old boathouse (6c: its posts and roof beam still stand, its ropes hang); reeds
   // again (8a); the bare water of the crux, and nothing in it; the claw root before the door
   const put = (name: string, ...pics: Pic[]) => { const w = beats.find((b) => b.name.startsWith(name))!.water![0] as { dress?: readonly Pic[] }; w.dress = [...(w.dress ?? []), ...pics]; };
-  put('1', arch(585, 500, DEEP - SEA), reeds(1318, 90, -30), reeds(1790, 100, -30, true));
+  put('1', arch(585, 450, DEEP - SEA), reeds(1318, 90, -30), reeds(1790, 100, -30, true));
   put('2', reeds(2150, 120), reeds(3090, 130, -8, true));
   put('6a', { ...arch(over6, w6arch), b: up(16) });
   put('6b', ...q6.gaps.flatMap((x, i) => [reeds(x - 34, 118 + (i % 3) * 16, -10, i % 2 === 0), ...(i % 2 ? [reeds(x + 60, 96, -10)] : [])]));
@@ -282,7 +284,7 @@ function lay61(s: Setting): { layout: DirectLayout; marks: Marks61 } {
   }
   return {
     layout: { width: end, height: HEIGHT, spawn: at(160, 60), exit: at(end - 170, 290), beats },
-    marks: { softWall: at(wall6 - 145, 40), sat: q6.roots[2], crux: { flag: C - 44, roots: x8.roots, gaps: x8.gaps, end: x8.end }, pools: [[P0, P1], [w7, m7], [M0, e7], [B9 + 84, k9 - 100]], walk: [W0, W1], second: b7, last: { flag: L9 + 80, walks: walks9, claw: [c9, k9] }, exit: end - 170 },
+    marks: { softWall: at(wall6 - 145, 40), sat: q6.roots[0], crux: { flag: C - 44, roots: x8.roots, gaps: x8.gaps, end: x8.end }, pools: [[P0, P1], [w7, m7], [M0, e7], [B9 + 84, k9 - 100]], walk: [W0, W1], second: b7, last: { flag: L9 + 80, walks: walks9, claw: [c9, k9] }, exit: end - 170 },
   };
 }
 export const build61 = (s: Setting): DirectLayout => lay61(s).layout;
