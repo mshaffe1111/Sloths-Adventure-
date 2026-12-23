@@ -1,7 +1,7 @@
 /**
  * THE PICTURE IN DEEP OPEN WATER (deepDive.ts, engine.ts updateCamera; ENG-W6MUD), on the real engine and its real camera, upright and sideways, on a
  * pool 720 px deep and a shallow one:
- *   he is in it        down, along the bed, up and out by a leap: his whole body, on every frame
+ *   he is in it        down, along the bed, up and out by a leap: his whole body, on every frame, and under the hearts as he surges up
  *   it leads           going down there is more of the picture under him than when he swims along; going up, more over him
  *   no jump            never more than STEP px in a frame, whatever the thumb does
  *   shallow water      the swim's own picture, as it was, to the pixel
@@ -55,6 +55,8 @@ test('in deep water all of him is in the picture on every frame, down, along the
       const at = (r.p.y - c.y) / c.viewportHeight;
       low = Math.max(low, at);
       assert.ok(at < 0.93 && r.p.y - 90 > c.y, `${w}x${h}: his feet at ${at.toFixed(2)} of it, y ${Math.round(r.p.y - TOP)}`);
+      // (surging up from the bed he does not run ahead of it, up behind the hearts)
+      if (r.p.swim && r.p.y > TOP + 60) assert.ok(at > 0.45, `${w}x${h}: at ${at.toFixed(2)} of it on his way up, ${Math.round(r.p.y - TOP)} down`);
       most = Math.max(most, Math.abs(c.y - last)); last = c.y;
     } };
     go(110, { down: true });
