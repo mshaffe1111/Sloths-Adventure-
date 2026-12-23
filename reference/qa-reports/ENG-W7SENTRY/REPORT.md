@@ -23,25 +23,25 @@ Tests 9 of 9; planted faults 28 of 28 red (5 were green at first, their tests ar
 
 # "WHOEVER WAKES COMES ALONG" (toy 7-95), so that Matt can play the first of 7-5's three ideas
 
-The plan is SCOUT-W7's (`w7-toys.md`, part 2). Page: `python3 tools/testlink/build.py --toy along`. Pictures: `whoever-wakes-upright.webp`, `whoever-wakes-sideways.webp`. Code: `heavyHall.ts`, `hallArt.ts`, `sentryMan.ts`, toy `alongHarness.ts`.
+SCOUT-W7's hall (`w7-toys.md`, part 2) with the lead's ONE AT A TIME (5:49 PM). Page: `python3 tools/testlink/build.py --toy along`. Pictures: `whoever-wakes-upright.webp`, `whoever-wakes-sideways.webp`. Code: `heavyHall.ts`, `hallArt.ts`, `sentryMan.ts`, toy `alongHarness.ts`.
+
+**The rule:** a cracked tile bears one of them, not two. He stops on the firm step: they look down at the tile and come one by one. He runs: they all run after him, two on a tile, down into the sand and out again, sand out of their ears. One friend on one tile; a row of two with him; the third sleeper; a row of three with both.
 
 **Worst first**
 - **Nobody has played it with a thumb.** The times are bots' and a scripted touch.
-- **It may be too short and too kind.** A sure hand is through in 19 s by my bot, 24 s by scripted touch; the plan hoped for 35 to 40. Running over every tile costs only 3 to 4 s more.
-- **At the door the thumb can stand still over 4 s:** 4.8 s when all goes well, 8 s when a friend was in the sand and Pokey does not go back for him. The plan says never over 4.
-- **Upright, the friend in the sand was out of the picture** while Pokey ran on. Cured with a small window at the screen's edge. It is mine, not in the plan: rule on it.
-- My touch play found what my bots had not: a toe on a tile's edge started its clock. Now only Pokey's middle counts.
-- Everything but the sentry himself is gray, drawn in code. The stuck-at-the-door line is tested by nobody yet.
+- **Running is still as quick as minding them:** 23 s against 26 by my bots, 28 against 31 by scripted touch, because nobody may wait at the door over 4 s. What it costs is said at the end: "28 s, 2 down in the sand" or "nobody in the sand". That line is mine.
+- **31 s for a sure scripted hand,** the order was 35 to 45. A person who looks and reads will be slower; I have not measured one.
+- **At the door:** the last friend is on the plate within 4 s, then the face takes its breath (2 s, Easy 2.5). So a thumb may still rest about 6 s there. Two petals to hop for (SCOUT-W7's idea) did not draw in the toy's page; I took them out.
+- **The last row has three tiles, not two:** with two it was over in 24 s.
+- Everything but the sentry himself is gray, drawn in code.
 
 | | |
 |---|---|
-| The sum: two friends over 110 px, the last heel 0.23 s before the tile goes | CHECKED, both settings |
-| A tile holds 1.1 s from the first foot; under a friend it lets him down 90 px, he walks out on the left and comes along by himself; whole 2.5 s after the last is out, never on top of anybody | CHECKED |
-| Pokey alone: both eyes shut. One friend: one eye. Both: both eyes, a breath, the mouth opens. One alone comes along again if Pokey goes back | CHECKED |
-| Through the door he stops and looks back, his thumb still pushing; a breath, two mosses, the flower first | CHECKED |
-| A friend's foot wakes the clean one after the same breath; the dusty one shivers, no present | CHECKED |
-| Past the third and straight to the door, touching nothing: he comes on alone and the second eye opens | CHECKED, 19 s (Easy 21) |
-| Never stuck: 16 random thumbs for 40 s each, then a player finishes | CHECKED |
-| Nobody is hurt; 30 bot plays, all out | CHECKED |
-| The built page by real touch, Normal both ways up hopping and running, Easy both ways up | CHECKED |
-| A knock a step too far off: he stirs, a z over his head (the lead, 5:23 PM) | CHECKED |
+| He stops on each step: never two on a tile, nobody down, he waits under 3.2 s a step | CHECKED, both settings |
+| He runs: both down, 90 px, out on the left, along again by themselves one by one | CHECKED |
+| One friend alone never goes down; a tile Pokey trod on goes 1.1 s later, as everywhere in World 7 | CHECKED |
+| At the door: from any tile, in the sand or not, the last is on the plate in under 4.4 s by a test that starts them there; who is out of the picture is brought nearer, never in it | CHECKED |
+| Too few at the door: 3 s, "It wants two of them.", and the window shows who still sleeps | CHECKED |
+| Pokey alone: both eyes shut. One: one eye. Both: a breath, the mouth opens. He stops and looks back, two mosses, the flower first | CHECKED |
+| Never stuck: 16 random thumbs for 40 s, then a player finishes; 30 bot plays, all out, nobody hurt | CHECKED |
+| The built page by real touch: Normal stopping, Easy running, both ways up | CHECKED |
