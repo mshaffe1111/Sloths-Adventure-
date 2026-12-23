@@ -8,17 +8,20 @@ import type { GeneratedStage } from '../stageGenerator.ts';
 import type { DotLight } from '../dotLight.ts';
 import { drawDotFrame, flyFrame, warmDot } from '../dotSprite.ts';
 import { mudOf, type MudPiece } from './mudPiece.ts';
-import { besideHim, DOT_HALF, EDGE, FLY, hitsBox, himBox, IDLE, NEAR, nextFor, rowAt, SIT, type Box, type DotRow } from '../dotPlace.ts';
+import type { OpenWaterRow } from '../openWater.ts';
+import { besideHim, DOT_HALF, DOT_WAKES, EDGE, FLY, hitsBox, himBox, IDLE, LIES, NEAR, nextFor, OVER_WATER, roofed, rowAt, SIT, WAKES, type Box, type DotRow } from '../dotPlace.ts';
 
 /** her drawn size (dotSprite.ts scale, as pieces/showPiece.ts); how fast she keeps up beside him (1/s, px/s) */
 export const DOT_K = 0.6;
-const KEEP = 5.5, TOP = 620;
+const KEEP = 5.5, TOP = 620, OVER = OVER_WATER;
 /** ducking a lump: this long before it is by her, for this long (s), this far down (px) */
 const DUCK = { before: 0.2, lasts: 0.62, down: 46 } as const;
 /** he has run at her this far (px) and she goes round behind him again */
 const ROUND = 90;
 
-export type DotMode = 'off' | 'beside' | 'fly' | 'sit' | 'leave';
+export type DotMode = 'off' | 'beside' | 'fly' | 'sit' | 'leave' | 'seat';
+/** the tide's reader (ENG-W6TIDE): has this moment come */
+type Reader = PieceHost & { had?(name: string): boolean };
 
 export class DotPlacePiece implements StagePiece {
   readonly kind = 'dotPlace';
@@ -47,7 +50,13 @@ export class DotPlacePiece implements StagePiece {
   /** she is ducking a lump of mud till then (game time) */
   private duck = -9;
 
-  constructor(rows: readonly DotRow[], private readonly mud?: MudPiece) { this.rows = rows; warmDot(); }
+  /** asleep where she sits; and he has woken her: she does not drop off again */
+  asleep = false;
+  private woken = false;
+  /** the water's top at x now (a tide moves its own row), or none */
+  private readonly wet = (x: number): number | undefined => { for (const w of this.water) if (x >= w.x0 && x < w.x1 && w.y < 50000) return w.y; return undefined; };
+
+  constructor(rows: readonly DotRow[], private readonly mud?: MudPiece, private readonly water: readonly OpenWaterRow[] = []) { this.rows = rows; warmDot(); }
 
   step(dt: number, host: PieceHost): void {
     this.move(dt, host);
@@ -75,6 +84,7 @@ export class DotPlacePiece implements StagePiece {
       return;
     }
     if (this.mode === 'beside') { this.beside(dt, host); return; }
+    if (this.mode === 'seat') { this.seat(host); return; }
     const spots = this.row!.first!, s = spots[this.at];
     if (this.mode === 'fly') {
       const u = Math.min(1, (host.t - this.t0) / this.from.secs), e = u * u * (3 - 2 * u);
@@ -121,8 +131,28 @@ export class DotPlacePiece implements StagePiece {
     }
     this.side = this.x >= p.x ? 1 : -1;
     if (row.first) this.goTo(nextFor(row.first, p.x, p.y), host);
-    else this.mode = 'beside';
+    else if (row.sits) {
+      this.mode = 'seat';
+      // (she is there already, unless he sees her leave from here)
+      const s = row.sits, seen = was !== 'off' && this.x > this.view.x0 && this.x < this.view.x1 && this.y > this.view.y0 && this.y < this.view.y1;
+      this.from.x = seen ? this.x : s.x; this.from.y = seen ? this.y : s.floor - SIT; this.t0 = host.t;
+      this.from.secs = Math.max(0.01, Math.min(2.2, Math.hypot(s.x - this.from.x, s.floor - SIT - this.from.y) / FLY.v));
+    } else this.mode = 'beside';
   }
+  /** at her one place: awake, looking for him; asleep once she has waited long enough; awake again when he is there */
+  private seat(host: PieceHost): void {
+    const p = host.player, r = this.row!, s = r.sits!, u = Math.min(1, (host.t - this.t0) / this.from.secs), e = u * u * (3 - 2 * u), by = Math.hypot(p.x - s.x, p.y - s.floor) < (r.wakes ?? WAKES);
+    const slept = this.asleep;
+    this.asleep = u >= 1 && !this.woken && r.sleeps !== undefined && !by && !!(host as Reader).had?.(r.sleeps);
+    if (slept && !this.asleep && by) { this.woken = true; this.satAt = host.t; host.moment?.(DOT_WAKES); }
+    this.x = this.from.x + (s.x - this.from.x) * e;
+    this.y = this.from.y + (s.floor - (this.asleep ? LIES : SIT) - this.from.y) * e - (u < 1 ? FLY.arc * Math.sin(Math.PI * e) : 0);
+    if (!this.asleep) this.face = p.x >= this.x ? 1 : -1;
+    // (woken with a start: one hop)
+    if (this.woken && host.t - this.satAt < 0.3) this.y -= 13 * Math.sin((Math.PI * (host.t - this.satAt)) / 0.3);
+  }
+  /** she is on the wing (not sitting, not asleep) */
+  private get flying(): boolean { return this.mode === 'beside' || this.mode === 'fly' || this.mode === 'leave' || (this.mode === 'seat' && !this.asleep && Math.hypot(this.x - this.row!.sits!.x, this.y - this.row!.sits!.floor + SIT) > 16); }
   private goTo(i: number, host: PieceHost): void {
     const s = this.row!.first![i], d = Math.hypot(s.x - this.x, s.floor - SIT - this.y);
     this.at = i;
@@ -137,7 +167,16 @@ export class DotPlacePiece implements StagePiece {
     // which side of him: at his ear, behind his head; further off, behind him the way he goes (he has to mean it: she does not flit about)
     if (p.vx * this.side > 40) this.ran += Math.abs(p.vx) * dt; else if (p.vx * this.side < -40) this.ran = 0;
     if (this.ran > ROUND) { this.side = this.side > 0 ? -1 : 1; this.ran = 0; }
-    besideHim(p.x, p.y, this.side, near, this.view, host.platforms, this.off, this.to);
+    besideHim(p.x, p.y, this.side, near, this.view, host.platforms, this.off, this.to, this.wet);
+    // (over the water she goes along above him; rock down to the water's top, and she waits at its edge till he is out from under it)
+    const top = this.wet(this.x), wide = p.swim ? this.wet(p.x) : undefined;
+    if (p.swim && top !== undefined && wide !== undefined && !roofed(this.x, top, host.platforms)) {
+      const ahead = this.x + Math.sign(this.to.x - this.x) * Math.min(26, Math.abs(this.to.x - this.x));
+      if (roofed(ahead, top, host.platforms)) {
+        if (Math.abs(this.x - p.x) > 420 && !roofed(this.to.x, wide, host.platforms)) { this.x = p.x < this.x ? this.view.x1 + 50 : this.view.x0 - 50; this.y = this.to.y; }
+        else { this.to.x = this.x; this.to.y = top - OVER; this.y += (this.to.y - this.y) * (1 - Math.exp(-dt * KEEP)); this.face = p.x >= this.x ? 1 : -1; return; }
+      }
+    }
     // (going round him she goes over his head, never across his face)
     const cross = (this.x - p.x) * (this.to.x - p.x) < 0;
     const ty = cross || (Math.abs(this.x - p.x) < NEAR.least - 4 && Math.abs(this.to.x - p.x) >= NEAR.least) ? Math.min(this.to.y, p.y - 100 - DOT_HALF.h) : this.to.y;
@@ -152,19 +191,22 @@ export class DotPlacePiece implements StagePiece {
     if (Math.abs(dx) < near0 && this.y > p.y - 96 - DOT_HALF.h && this.y < p.y) { if (dx * this.side > 24) this.x = p.x + this.side * near0; else this.y = p.y - 96 - DOT_HALF.h; }
     const gone = Math.abs(this.x - p.x) > 900 || Math.abs(this.y - p.y) > 900;
     if (gone) { this.x = this.to.x; this.y = this.to.y; }
+    // (and never through its top on the way, however fast he goes down)
+    const sea = this.wet(this.x);
+    if (sea !== undefined) this.y = Math.min(this.y, sea - OVER + 8);
     this.face = Math.abs(p.vx) > 60 ? (p.vx > 0 ? 1 : -1) : p.x >= this.x ? 1 : -1;
   }
   /** put back by a fall: she is where he can find her, at the next place on from him */
-  respawn(): void { this.back = true; }
+  respawn(): void { this.back = true; if (this.row?.sits) { this.from.x = this.row.sits.x; this.from.y = this.row.sits.floor - SIT; this.from.secs = 0.01; } }
 
   /** she is on the stage now */
   get out(): boolean { return this.mode !== 'off'; }
   draw(ctx: CanvasRenderingContext2D, _layer: PieceLayer, host: PieceHost): void {
     if (this.mode === 'off') return;
-    const sit = this.mode === 'sit', d = this.ducked(host.t), bob = (this.mode === 'beside' ? Math.sin(host.t * 3.8) * 3 : 0) + (sit ? 8 : DUCK.down) * d;
+    const sit = !this.flying, d = this.ducked(host.t), bob = (this.mode === 'beside' ? Math.sin(host.t * 3.8) * 3 : 0) + (sit ? 8 : DUCK.down) * d;
     // (the picture has moved on since her step: just over its side she is held whole at it)
     const v = host.view, l = v.x + EDGE, r = v.x + v.w / v.zoom - EDGE, x = this.mode === 'beside' ? (this.x < l && this.x > l - 120 ? l : this.x > r && this.x < r + 120 ? r : this.x) : this.x;
-    if (!drawDotFrame(ctx, d > 0 ? 'flinch' : sit ? 'perch' : flyFrame(host.t), x, this.y + bob, DOT_K, this.face)) {
+    if (!drawDotFrame(ctx, d > 0 ? 'flinch' : this.asleep ? 'sleep' : sit ? 'perch' : flyFrame(host.t), x, this.y + bob, DOT_K, this.face)) {
       ctx.fillStyle = '#10b981';
       ctx.beginPath(); ctx.arc(x, this.y, 11, 0, Math.PI * 2); ctx.fill();
     }
@@ -177,4 +219,4 @@ export class DotPlacePiece implements StagePiece {
   }
 }
 
-export const DOT_PLACE_PIECE: PieceKind = { id: 'dotPlace', start: (stage: GeneratedStage) => (stage.dotPlaces?.length ? new DotPlacePiece(stage.dotPlaces, mudOf.get(stage)) : null) };
+export const DOT_PLACE_PIECE: PieceKind = { id: 'dotPlace', start: (stage: GeneratedStage) => (stage.dotPlaces?.length ? new DotPlacePiece(stage.dotPlaces, mudOf.get(stage), stage.openWater) : null) };
