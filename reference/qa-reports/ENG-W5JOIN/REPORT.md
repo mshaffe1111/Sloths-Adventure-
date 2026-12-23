@@ -340,7 +340,7 @@ The plan of the full run had left out seven of CI's gates: coveragecheck, roadma
 | check | on | by | result |
 |---|---|---|---|
 | the whole suite, five shares (shares/j9-852382d71/) | 852382d71 | REL-52, this lane, ENG-W5T, REL-51, DIRECT-56 | 1,108 of 1,108 files, 1,107 green, 7,807 cases; RED: artUse 1, the eight pictures, waits for Matt |
-| CI, everything (run 51411429661) | d9f4d8650 | GitHub | written here when it ends |
+| CI, everything (run 51411429661) | d9f4d8650 | GitHub | 30 of 31 jobs green; test (4) red, 1,384 of 1,385: artUse 1 alone |
 | lock | 852382d71 | this lane | against the candidate one petal of 5-9; against live 11 stages of 102 |
 | drawcheck, clipcheck, kbdcheck | 852382d71 | DIRECT-58 | 58 of 58, PASS (83 known), PASS |
 | paintcheck, three parts | 852382d71 | ENG-W6MUD, ENG-W6TIDE, ENG-W6HERD | 0 breaches in 6,514 builds; failed on 173 cured entries only, off in the head |
@@ -351,7 +351,7 @@ The plan of the full run had left out seven of CI's gates: coveragecheck, roadma
 Looked at besides: ENG-W6MUD's vines that top out inside wood (5-4, 5-7 Easy, 5-9): climbed on the page with UP held, eleven of eleven end standing on the bough, the vine tucked in under it; no fault.
 
 ### After B
-heroMidRead's gate for every file, its three cured; after-B-share-tools.patch; touched.ts learns the tests that go over every level; stageQuality judges laid levels; ENG-BOTS2's four patches (71e2d97ac, w5/j8); ENG-W5D's floorsee 5f7347fd6; a second row for stageTimeRooms (REL-52); 5-9 room 14: the lily or the door's lip a little nearer (a child went round for up to 87 s, DIRECT-59); What's New: a softer word than "never opens on an empty sky" (READ-2); ENG-BOTS2's bot that turns back in the air there; 5-7: "Warm steam! Open your leaf and ride it." comes back at the three swinging leaves, the steam behind him (the lead).
+heroMidRead's gate for every file, its three cured; after-B-share-tools.patch; touched.ts learns the tests that go over every level; stageQuality judges laid levels; ENG-BOTS2's four patches (71e2d97ac, w5/j8); ENG-W5D's two tools as files, not a merge, from t-eng-w5d 562aab8399adc41a1a59e879b3920b08f42488bf (tools/perf/floorsee.mjs, tools/perf/floorsee.page.js, tools/engine/heldUp.ts, tools/engine/heldcheck.ts, src/game/heldUp.test.ts; in place of 5f7347fd6 and 49e3056a5); a second row for stageTimeRooms (REL-52); 5-9 room 14: the lily or the door's lip a little nearer (a child went round for up to 87 s, DIRECT-59); What's New: a softer word than "never opens on an empty sky" (READ-2); ENG-BOTS2's bot that turns back in the air there; 5-7: "Warm steam! Open your leaf and ride it." comes back at the three swinging leaves, the steam behind him (the lead).
 
 What slipped, and the cure: 5-5's c9cf80369 turned wayside.test 1 and 5 red, and 5-7's and 5-9's first hashes turned fallEnds 1 and flowerReach 5 red, each after I had pushed the join. I had run only the levels' own tests by name; and tools/team/touched.ts lists direct imports only, so a test that goes over every level is not on it when a level changes. Since 8d5a191f1 each join runs, before the push: the short touched files, the short files that read a whole folder, and the 94 short files that go over every level.
 
