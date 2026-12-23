@@ -321,8 +321,8 @@ class ClawRootPiece implements StagePiece {
       if (q.x1 < x0 || q.x0 > x1 || q.y1 < y0 || q.y0 > y1) continue;
       if (canvasLost(q.pic?.cv, 'clawRoot')) q.pic = null;
       const { cv, x, y, w, h } = (q.pic ??= q.make());
-      if (q.run === undefined) { ctx.drawImage(cv, x, y, w, h); continue; }
-      for (let b = q.run; b > y0; b -= RUN) if (b - RUN < y1) ctx.drawImage(cv, x, b - RUN, w, h);
+      if (q.run === undefined) { if (!host.inked?.(ctx, cv, x, y, w, h)) ctx.drawImage(cv, x, y, w, h); continue; } // (in ink on a stage that begins so, ENG-W6STROKE)
+      for (let b = q.run; b > y0; b -= RUN) if (b - RUN < y1 && !host.inked?.(ctx, cv, x, b - RUN, w, h)) ctx.drawImage(cv, x, b - RUN, w, h);
     }
   }
   private drawStilt(ctx: CanvasRenderingContext2D, q: ClawRootPiece['stilts'][number], x0: number, x1: number, y0: number, y1: number) {

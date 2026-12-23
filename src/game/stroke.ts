@@ -8,11 +8,15 @@
  */
 
 /** a root he stands on, ink until his line has passed it: its walkable top at `y` (the pictures: strokeArt.ts INK_FRAMES) */
-export interface InkRoot { x0: number; x1: number; y: number; look?: 'shelf' | 'plank' | 'arch' }
+export interface InkRoot { x0: number; x1: number; y: number; look?: 'shelf' | 'plank' | 'arch'; /** a CREAKING BRANCH: it holds him this long once he is on it (s), then breaks; whole again when he comes back to life */ creak?: number }
 /** a root he climbs, ink until his line has run up it */
 export interface InkClimb { x: number; top: number; bottom: number }
+/** a liana that swings by itself (one on the stage's bar is laid as ever, Beat.lianas: any liana of the level is drawn in ink) */
+export interface InkLiana { x: number; top: number; bottom: number }
+/** THE SUN in the look back, low behind what he painted: its middle and how big it is */
+export interface InkSun { x: number; y: number; r: number }
 /** THE ROW, one a level: the part of the world that is the picture (`x0`..`x1`, `top`..`foot`), and the roots in it */
-export interface StrokeRow { x0: number; x1: number; top: number; foot: number; roots?: InkRoot[]; climbs?: InkClimb[] }
+export interface StrokeRow { x0: number; x1: number; top: number; foot: number; roots?: InkRoot[]; climbs?: InkClimb[]; lianas?: InkLiana[]; sun?: InkSun }
 
 export const STROKE = {
   /** his line: it is kept this far over his feet (px) and drawn this wide */
@@ -61,6 +65,9 @@ export function strokeFaults(r: StrokeRow, world: { width: number; height: numbe
     if (!(q.x1 - q.x0 >= 90)) out.push(`the ink root at x ${q.x0}..${q.x1} is under 90 px wide`);
     if (q.x0 < r.x0 || q.x1 > r.x1 || q.y < r.top || q.y > r.foot) out.push(`the ink root at x ${q.x0}..${q.x1}, y ${q.y} is outside the picture`);
   }
+  for (const q of r.roots ?? []) if (q.creak !== undefined && !(q.creak >= 0.8)) out.push(`the creaking branch at x ${q.x0}..${q.x1} holds ${q.creak} s, under 0.8`);
+  for (const l of r.lianas ?? []) if (!(l.bottom - l.top >= 160) || l.x < r.x0 || l.x > r.x1 || l.top < r.top || l.bottom > r.foot) out.push(`the ink liana at x ${l.x}: 160 px long or more, inside the picture`);
+  if (r.sun && (!(r.sun.r >= 80) || r.sun.x - r.sun.r < r.x0 || r.sun.x + r.sun.r > r.x1 || r.sun.y - r.sun.r < r.top || r.sun.y + r.sun.r > r.foot)) out.push(`its sun (${r.sun.x}, ${r.sun.y}, ${r.sun.r} px round): 80 or more, all of it inside the picture`);
   for (const c of r.climbs ?? []) {
     if (!(c.bottom - c.top >= 120)) out.push(`the ink climb at x ${c.x} is under 120 px tall`);
     if (c.x < r.x0 || c.x > r.x1 || c.top < r.top || c.bottom > r.foot) out.push(`the ink climb at x ${c.x} is outside the picture`);
@@ -139,12 +146,17 @@ export class StrokeLine {
   }
 }
 
+const FIELD = 40;
 /** WHERE THE PAPER IS STILL SOLID, in squares (STROKE.cell): a square a dab has touched is not. `box`: the largest solid box of a view */
 export class PaperGrid {
   readonly cols: number;
   readonly rows: number;
   readonly touched: Uint8Array;
   version = 0;
+  /** HOW MUCH COLOUR there is, 0 to 255, in small squares (FIELD px): it comes in as the dabs soak, soft at their rims */
+  readonly field: Uint8Array;
+  readonly fc: number;
+  readonly fr: number;
   private readonly high: Uint8Array;
   private key = '';
   private last: { x0: number; x1: number; y0: number; y1: number } | null = null;
@@ -152,6 +164,8 @@ export class PaperGrid {
     this.cols = Math.ceil(w / STROKE.cell); this.rows = Math.ceil(h / STROKE.cell);
     this.touched = new Uint8Array(this.cols * this.rows);
     this.high = new Uint8Array(this.cols);
+    this.fc = Math.ceil(w / FIELD) + 1; this.fr = Math.ceil(h / FIELD) + 1;
+    this.field = new Uint8Array(this.fc * this.fr);
   }
   touch(x: number, y: number, r: number) {
     const C = STROKE.cell, a = Math.max(0, Math.floor((x - r) / C)), b = Math.min(this.cols - 1, Math.floor((x + r) / C)), c = Math.max(0, Math.floor((y - r) / C)), d = Math.min(this.rows - 1, Math.floor((y + r) / C));
@@ -161,6 +175,19 @@ export class PaperGrid {
       const nx = Math.max(i * C, Math.min(x, (i + 1) * C)), ny = Math.max(j * C, Math.min(y, (j + 1) * C));
       if (Math.hypot(nx - x, ny - y) < r) { this.touched[k] = 1; this.version++; }
     }
+  }
+  /** a dab at (x, y), `u` (0..1) of the way soaked in */
+  soak(x: number, y: number, r: number, u: number) {
+    const a = Math.max(0, Math.ceil((x - r) / FIELD)), b = Math.min(this.fc - 1, Math.floor((x + r) / FIELD)), c = Math.max(0, Math.ceil((y - r) / FIELD)), d = Math.min(this.fr - 1, Math.floor((y + r) / FIELD));
+    for (let j = c; j <= d; j++) for (let i = a; i <= b; i++) {
+      const q = Math.hypot(i * FIELD - x, j * FIELD - y) / r, v = Math.round(255 * u * Math.min(1, Math.max(0, (1 - q) / 0.32))), k = j * this.fc + i;
+      if (v > this.field[k]) this.field[k] = v;
+    }
+  }
+  /** how much colour there is at (x, y), 0..1 */
+  colour(x: number, y: number): number {
+    const i = Math.max(0, Math.min(this.fc - 1.001, x / FIELD)), j = Math.max(0, Math.min(this.fr - 1.001, y / FIELD)), a = Math.floor(i), b = Math.floor(j), u = i - a, v = j - b, f = this.field, k = b * this.fc + a;
+    return ((f[k] * (1 - u) + f[k + 1] * u) * (1 - v) + (f[k + this.fc] * (1 - u) + f[k + this.fc + 1] * u) * v) / 255;
   }
   /** the largest box of whole squares in the view with no dab in it (world px), or none. Worked out again only when the squares in view, or they, change */
   box(x0: number, x1: number, y0: number, y1: number): { x0: number; x1: number; y0: number; y1: number } | null {
