@@ -1,9 +1,9 @@
-at 5b8b49e87 (code; the commits after it change tests and bots only)
+at c6e38ae7b
 draw check: 6-75, 6-76 at q0, upright and sideways, 4 spots each
-[port 17:19:57] 6-75 port 38s 4 spots, 32 counted frames, 90 sites 
-[land 17:19:57] 6-75 land 40s 4 spots, 32 counted frames, 94 sites 
-[land 17:20:37] 6-76 land 40s 4 spots, 32 counted frames, 89 sites 
-[port 17:20:37] 6-76 port 40s 4 spots, 32 counted frames, 83 sites 
+[port 18:38:45] 6-75 port 36s 4 spots, 32 counted frames, 90 sites 
+[land 18:38:46] 6-75 land 37s 4 spots, 32 counted frames, 94 sites 
+[port 18:39:24] 6-76 port 39s 4 spots, 32 counted frames, 83 sites 
+[land 18:39:25] 6-76 land 39s 4 spots, 32 counted frames, 89 sites 
 
 ✓ 6-75 port
     gradients 0.00 (limit 2)
@@ -43,10 +43,10 @@ draw check: 6-75, 6-76 at q0, upright and sideways, 4 spots each
     fillStrokeCalls 303.00 (limit 1800)
     clips 0.00 (limit 19)
     shrunkOver2_5x 1.00 (limit 32)
-  note shrunkOver2_5x 1.00 at spot 3 (x 6700) (reported; fails over 32)
+  note shrunkOver2_5x 1.00 at spot 3 (x 6608) (reported; fails over 32)
       src/game/paintedScenery.ts:102 (drawGroundFlora) 0.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
 
 played 4 of 4 asked (scenario x orientation)
 
-PASS (103 s; raw results in /tmp/drawcheck-dsjiQD)
+PASS (98 s; raw results in /tmp/drawcheck-Wd8Yuq)
 EXIT 0
