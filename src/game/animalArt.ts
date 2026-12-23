@@ -4,6 +4,8 @@
  * top of the head, a trunk, a hooked beak and a crest, ears at the sides, a snout. NAMED STAND-INS, code-drawn flat, till their paint. A head fills a box one unit wide, its middle at 0, 0.
  */
 export const ANIMALS = ['crocodile', 'hare', 'owl', 'bear', 'cat', 'frog', 'elephant', 'parrot', 'monkey', 'pig'] as const;
+/** these two are seen from the side, looking to the right */
+export const FROM_THE_SIDE: ReadonlySet<number> = new Set([0, 7]);
 export interface AnimalInk { /** the animal */ fur: string; /** its pale parts: a muzzle, a beak, teeth */ pale: string; /** eyes lit */ light: string; ink: string }
 export interface AnimalLook { /** eyes open, 0 to 1 */ open: number; /** where they look, -1 to 1 */ x?: number; y?: number }
 const TAU = Math.PI * 2;

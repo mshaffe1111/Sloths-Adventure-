@@ -46,9 +46,12 @@ export default function App() {
   React.useEffect(() => {
     bootDone();
     start();
-    const look = window.setInterval(() => { if (((engine.current as unknown as { pieces: Array<{ kind: string }> } | null)?.pieces.find((q) => q.kind === 'picture') as unknown as PicturePiece | undefined)?.run) setTold(false); }, 200);
+    // (the line goes the moment the picture opens: nothing lies over it)
+    let raf = 0;
+    const look = () => { raf = requestAnimationFrame(look); const f = (engine.current as unknown as { pieces: Array<{ kind: string }> } | null)?.pieces.find((q) => q.kind === 'picture') as unknown as PicturePiece | undefined; if (f?.run || f?.walls.some((w) => w.done)) setTold(false); };
+    look();
     (window as unknown as { __toy?: unknown }).__toy = { engine: () => engine.current };
-    return () => { window.clearInterval(look); engine.current?.stop(); };
+    return () => { cancelAnimationFrame(raf); engine.current?.stop(); };
   }, [start]);
 
   return (

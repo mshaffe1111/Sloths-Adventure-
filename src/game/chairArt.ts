@@ -2,8 +2,8 @@
  * chairArt — the look of a wall of chairs and of a chair alone (chairWall.ts, ENG-W6LIGHTS): NAMED STAND-INS, code-drawn in gray, till their paint. The wall is a block of cut stones, each
  * animal's own stone among them with its face asleep on it; out, the chair stands from the wall: its back with the face, and a pale seat under it, which is what he stands on.
  */
-import { CHAIR, ledgeUp, rowsUp, type ChairWallRow } from './chairWall.ts';
-import { drawAnimal, type AnimalInk } from './animalArt.ts';
+import { CHAIR, ledgeUp, rowsUp, type ChairWallRow, type Seat } from './chairWall.ts';
+import { drawAnimal, FROM_THE_SIDE, type AnimalInk } from './animalArt.ts';
 
 const G = { stone: '#a3a3ab', stone2: '#989aa1', joint: '#7c7c85', edge: '#55555c', back: '#c3c3ca', seat: '#efeee6', seatEdge: '#3a3a41', creeper: '#6d7a6c' } as const;
 const AWAKE: AnimalInk = { fur: '#4a4a52', pale: '#e9e8e0', light: '#fffbe8', ink: '#1f1f24' };
@@ -29,21 +29,34 @@ export function drawWall(ctx: CanvasRenderingContext2D, r: ChairWallRow) {
   }
 }
 
-/** a chair, its seat's middle at x, its seat's top at y; `k` how far it is out, `eyes` how open, `him` whom it looks at; `alone`: on a post, no wall behind it */
-export function drawChair(ctx: CanvasRenderingContext2D, x: number, y: number, animal: number, k: number, eyes: number, him: { x: number; y: number }, shake = 0, alone = false) {
-  const B = CHAIR.back, my = y - B.h / 2 - 1, dx = him.x - x, dy = him.y - 60 - my, far = Math.max(1, Math.hypot(dx, dy)), look = { open: eyes, x: dx / far, y: dy / far };
+/** a chair, its seat's middle at x, its seat's top at y; `k` how far it is out, `eyes` how open, `him` whom it looks at, `s` how its head leans out beside him; `foot`: a chair alone, on a column
+ *  that stands on the ground there */
+export function drawChair(ctx: CanvasRenderingContext2D, x: number, y: number, animal: number, k: number, eyes: number, him: { x: number; y: number }, s: Pick<Seat, 'lean' | 'side'>, shake = 0, foot?: number) {
+  const B = CHAIR.back, alone = foot !== undefined, z = alone ? Math.max(0.05, k) : 0.72 + 0.28 * k, w = B.w * z, h = B.h * z, X = x + shake * 1.5;
+  // (where its head is: on the chair's back; he stands before it, and it comes out beside him, tilted, to look up at him)
+  const e = s.lean * s.lean * (3 - 2 * s.lean), hx = X + (him.x + s.side * CHAIR.peep - X) * e, hy = y - h / 2 - 1 - 10 * e, dx = him.x - hx, dy = him.y - 74 - hy, far = Math.max(1, Math.hypot(dx, dy)), look = { open: eyes, x: dx / far, y: dy / far };
+  if (alone) {
+    ctx.fillStyle = G.edge; ctx.fillRect(x - 25, y + CHAIR.lip, 50, foot - y - CHAIR.lip);
+    ctx.fillStyle = G.stone; ctx.fillRect(x - 22, y + CHAIR.lip, 44, foot - y - CHAIR.lip);
+    ctx.fillStyle = G.joint; for (let q = y + CHAIR.lip + 46; q < foot - 10; q += 60) ctx.fillRect(x - 22, q, 44, 3);
+  }
   if (k <= 0 && !alone) {
     // (in: its own stone, the face asleep in it, or awake and waiting)
     drawAnimal(ctx, animal, x, y - CHAIR.row / 2, 44, eyes > 0.02 ? AWAKE : ASLEEP, look);
     return;
   }
-  const s = alone ? Math.max(0.05, k) : 0.72 + 0.28 * k, w = B.w * s, h = B.h * s, X = x + shake * 1.5;
   ctx.globalAlpha = alone ? k : 1;
-  if (alone) { ctx.fillStyle = G.edge; ctx.fillRect(x - 7, y + CHAIR.lip, 14, 60); ctx.fillRect(x - 20, y + CHAIR.lip + 50, 40, 10); }
   ctx.fillStyle = G.seatEdge; ctx.beginPath(); ctx.roundRect(X - w / 2 - 3, y - h - 3, w + 6, h + 6, [16, 16, 4, 4]); ctx.fill();
   ctx.fillStyle = G.back; ctx.beginPath(); ctx.roundRect(X - w / 2, y - h, w, h, [14, 14, 2, 2]); ctx.fill();
-  drawAnimal(ctx, animal, X, y - h / 2 - 1, 58 * s, AWAKE, look);
-  const sw = CHAIR.w * s;
+  if (e > 0.01) {
+    // (its neck, from the chair's back to where its head is)
+    ctx.strokeStyle = AWAKE.fur; ctx.lineWidth = 20; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(X, y - 20); ctx.lineTo(hx, hy + 6); ctx.stroke();
+    ctx.save(); ctx.translate(hx, hy); ctx.rotate(s.side * 0.22 * e);
+    // (one drawn from the side turns to him)
+    const turned = s.side > 0 && FROM_THE_SIDE.has(animal); if (turned) ctx.scale(-1, 1);
+    drawAnimal(ctx, animal, 0, 0, 58 * z, AWAKE, turned ? { ...look, x: -look.x } : look); ctx.restore();
+  } else drawAnimal(ctx, animal, hx, hy, 58 * z, AWAKE, look);
+  const sw = CHAIR.w * z;
   ctx.fillStyle = G.seatEdge; ctx.fillRect(X - sw / 2, y, sw, CHAIR.lip);
   ctx.fillStyle = G.seat; ctx.fillRect(X - sw / 2 + 3, y + 2, sw - 6, CHAIR.lip - 6);
   ctx.globalAlpha = 1;

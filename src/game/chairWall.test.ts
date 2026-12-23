@@ -158,6 +158,18 @@ test('down: last one in, first one down; each goes a breath after, he is let dow
   assert.ok(hop(r, C, 1, 4)); for (let f = 0; f < 45 && !out().includes(2); f++) r.frame({});
   assert.ok(out().includes(2) && !out().includes(1), `${out()}`);
 });
+test('he stands on one: its head comes out beside him, on the side he leaves free, and goes back when he has gone; a chair alone stands on a column down to the ground', () => {
+  const { r, C } = given('climb', 'stays', [[2, 1, 3, 0, 4]]), w = C.walls[0], s = w.run.seats;
+  wait(r, 45);
+  for (const [i, off, side] of [[0, 20, -1], [2, -20, 1]] as const) {
+    r.stand(w.seats[i].x + CHAIR.w / 2 + off, w.seats[i].y); wait(r, 12);
+    assert.deepEqual([s[i].lean, s[i].side], [1, side]);
+    assert.ok(s.every((q, k) => k === i || q.lean === 0), 'nobody else');
+  }
+  r.stand(COURT.wall - 100, COURT.floor); wait(r, 12);
+  assert.ok(s.every((q) => q.lean === 0));
+  assert.equal(C.lone[0].laid.foot, COURT.floor);
+});
 test('a chair alone: it goes in a breath after he treads, or down with him, and is whole again; it never comes up under him nor shuts on him', () => {
   const { r, C } = given('climb', 'stays', [[0, 1, 2, 3, 4]]), l = C.lone[0];
   r.stand(l.laid.x, l.laid.y); let f = 0; for (; f < 200 && !l.seat.broken; f++) r.frame({});

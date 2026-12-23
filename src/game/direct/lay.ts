@@ -1264,7 +1264,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
       const bad = [...(b.chairWalls ?? []).flatMap((r) => chairWallFaults(r, all, new Set(pictures.flatMap((q) => (q.id ? [q.id] : []))))), ...(b.loneChairs ?? []).flatMap((r) => loneChairFaults(r, all))];
       if (bad.length) throw new Error(`direct level ${config.id}: beat '${b.name}': ${bad.join('; ')}`);
       for (const r of b.chairWalls ?? []) chairWalls.push(layChairWall(r, pictures, put, (x, y) => { pick({ type: 'flower', botanicalVariant: 'orchid', x, y, arc: true }); const q = collectibles[collectibles.length - 1]; q.collected = true; return q.id; }));
-      for (const r of b.loneChairs ?? []) loneChairs.push(layChair(r, put));
+      for (const r of b.loneChairs ?? []) loneChairs.push(layChair(r, all, put));
     }
     if (b.friends) {
       // (its steps and its light's ledge laid now, broken: not there until each friend lands, friends.ts)

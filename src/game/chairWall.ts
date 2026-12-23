@@ -21,8 +21,11 @@ export const CHAIR = {
   slide: 0.22, solid: 0.5,
   /** the first time, in one breath (faceStone.ts): their eyes open one by one, the last this long before it ends; as it ends the first chair comes, then one each `step` (s) */
   then: 0.35, step: 0.25,
-  /** while he is on it the view holds the wall's whole width, and this much over his feet going up, under them going down (px; DIRECT-54, measured on every phone) */
+  /** while he is on it the view holds the wall's whole width and all of the flight he is on, up to its last chair, or this much over his feet where that is more; and this much under them going
+   *  down (px; DIRECT-54, measured on every phone) */
   over: 240, under: 180,
+  /** he stands on it: its head comes out beside him, this far from his middle (px), in this long (s), and looks up at him */
+  peep: 54, lean: 0.18,
   /** on plain ground this long, a wall that goes is whole again (s) */
   whole: 0.35,
   /** a chair alone, gone, is back after this long; one that goes down goes this fast (px/s) */
@@ -62,9 +65,10 @@ export interface Seat {
   /** since he first trod on it, till it is in (s); -1: not trodden on */ trod: number;
   /** open eyes, 0 to 1 */ eyes: number;
   blink: number;
+  /** how far its head has come out beside him, 0 to 1, and to which side */ lean: number; side: 1 | -1;
   /** it has gone in under him, and is not out again till he has stood on plain ground */ gone: boolean;
 }
-export const newSeat = (): Seat => ({ k: 0, trod: -1, eyes: 0, blink: 0, gone: false });
+export const newSeat = (): Seat => ({ k: 0, trod: -1, eyes: 0, blink: 0, lean: 0, side: 1, gone: false });
 const to = (now: number, want: number, by: number): number => (now < want ? Math.min(want, now + by) : Math.max(want, now - by));
 /** one step of one chair: `want` it out, `awake` its eyes open. True on the step it begins to come or to go */
 export function stepSeat(s: Seat, dt: number, want: boolean, awake: boolean): boolean {
@@ -73,6 +77,11 @@ export function stepSeat(s: Seat, dt: number, want: boolean, awake: boolean): bo
   s.k = to(s.k, want ? 1 : 0, dt / CHAIR.slide);
   s.eyes = to(s.eyes, awake ? 1 : 0, dt / 0.12);
   return (was === 0 && s.k > 0) || (was === 1 && s.k < 1);
+}
+/** he stands on it, his middle `off` px from its own: its head comes out on the side he leaves free, and goes back as he goes */
+export function peepSeat(s: Seat, dt: number, on: boolean, off: number): void {
+  if (on && s.lean === 0) s.side = off > 0 ? -1 : 1;
+  s.lean = to(s.lean, on ? 1 : 0, dt / CHAIR.lean);
 }
 /** how open its eyes are to be seen: a blink as he lands, heavy lids before it goes */
 export const seatEyes = (s: Seat, breath: number): number => (s.blink > 0 ? 0 : s.eyes * (s.trod < 0 ? 1 : 1 - 0.6 * Math.max(0, Math.min(1, (s.trod - (breath - CHAIR.droop)) / CHAIR.droop))));

@@ -24,7 +24,8 @@ loneChairs: [{ x: 1500, y: F - 480, animal: 5 }],
 ## What it does by itself
 - His order is kept for the whole level: over flags, lost lives and pauses. A wall that goes is whole again a third of a second after he stands on plain ground.
 - If he walks past the carving, the wall stays shut, and while he stands at it the carving glows.
-- While he is on the wall the view holds its whole width and the chair after next, over him or under him, on every phone.
+- While he is on the wall the view holds its whole width and every chair of the flight he is on; going down, the chair after next. On every phone.
+- He stands before the face, so its head comes out beside him and looks up at him. A chair alone stands on a column down to the ground.
 - It never hurts him. What is under it is yours.
 
 ## Not in it

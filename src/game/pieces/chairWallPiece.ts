@@ -8,12 +8,12 @@ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { Collectible, Platform } from '../types.ts';
 import { breathNow } from '../faceStone.ts';
-import { CHAIR, ChairWall, ledgeUp, newLone, orderOf, seatAt, seatEyes, stepLone, type ChairRow, type ChairWallRow, type LoneChair } from '../chairWall.ts';
+import { CHAIR, ChairWall, ledgeUp, newLone, peepSeat, orderOf, seatAt, seatEyes, stepLone, type ChairRow, type ChairWallRow, type LoneChair } from '../chairWall.ts';
 import { drawChair, drawCarvingGlow, drawLedge, drawLoosePetal, drawWall } from '../chairArt.ts';
 
 /** a wall as the stage holds it: which picture fills each flight (-1: its order is in the row), its seats' platforms, and its petals */
 export interface ChairWallLaid { row: ChairWallRow; pictures: number[]; seats: number[]; petals: number[]; /** its carvings' places, to glow */ carvings: Array<{ x: number; floor: number }> }
-export interface ChairLaid extends ChairRow { seat: number }
+export interface ChairLaid extends ChairRow { seat: number; /** the ground its column stands on */ foot: number }
 type Put = (p: { x: number; y: number; width: number; height: number }) => number;
 /** a petal shaken loose: how fast it falls, how far it sways to each side, how high over the ground it lies (px) */
 const PETAL = { fall: 230, sway: 26, lies: 30 } as const;
@@ -28,7 +28,7 @@ export function layChairWall(r: ChairWallRow, pictures: ReadonlyArray<{ id?: str
     petals: r.shows ? Array.from({ length: n }, (_, i) => { const q = seatAt(r, i, 2); return petal(q.x, q.y); }) : [],
   };
 }
-export const layChair = (r: ChairRow, put: Put): ChairLaid => ({ ...r, seat: put({ x: r.x - CHAIR.w / 2, y: r.y, width: CHAIR.w, height: CHAIR.lip }) });
+export const layChair = (r: ChairRow, floors: ReadonlyArray<{ x0: number; x1: number; y: number }>, put: Put): ChairLaid => ({ ...r, foot: Math.min(...floors.filter((q) => q.y > r.y && r.x > q.x0 && r.x < q.x1).map((q) => q.y)), seat: put({ x: r.x - CHAIR.w / 2, y: r.y, width: CHAIR.w, height: CHAIR.lip }) });
 
 interface Fall { it: Collectible; x: number; at: number; lies: number }
 interface WallNow { laid: ChairWallLaid; run: ChairWall; seats: Platform[]; petals: Array<Collectible | undefined>; falls: Fall[]; near: boolean }
@@ -83,15 +83,18 @@ export class ChairWallPiece implements StagePiece {
       // (on it, or in the air before it: the wall whole across, and the chair after next, over him or under him)
       const top = r.floor - ledgeUp(r.from.length);
       if (w.run.phase === 'open' && p.x > r.x - 40 && p.x < r.x + wide + 40 && p.y < r.floor - 8 && p.y > top + 8) {
-        const box = { x0: r.x - 17, x1: r.x + wide + 17, y0: p.y - (r.way === 'down' ? 100 : CHAIR.over), y1: p.y + (r.way === 'down' ? CHAIR.under : 24) };
+        const flight = Math.min(r.from.length, 1 + r.from.findIndex((_, f) => f === r.from.length - 1 || p.y > r.floor - ledgeUp(f + 1) + 4));
+        const box = { x0: r.x - 17, x1: r.x + wide + 17, y0: r.way === 'down' ? p.y - 100 : Math.min(p.y - CHAIR.over, r.floor - ledgeUp(flight)), y1: p.y + (r.way === 'down' ? CHAIR.under : 24) };
         host.frame(box); host.focus(box);
       }
+      w.run.seats.forEach((s, i) => peepSeat(s, dt, i === seat, p.x - (w.seats[i].x + CHAIR.w / 2)));
       this.place(w);
       this.drop(w, host.t);
     });
     for (const l of this.lone) {
       const rides = on === l.laid.seat, low = l.run.low, e = stepLone(l.run, l.laid, dt, rides, breath);
       if (e) { this.log.push({ t: host.t, wall: -1, what: e, seat: this.lone.indexOf(l) }); if (e === 'trod') sound.playStoneHears(); else sound.playRock(); }
+      peepSeat(l.run.seat, dt, rides, p.x - l.laid.x);
       l.seat.y = l.laid.y + l.run.low;
       if (rides) p.y += l.run.low - low;
       l.seat.broken = l.run.seat.k < CHAIR.solid;
@@ -135,13 +138,13 @@ export class ChairWallPiece implements StagePiece {
         const c = w.run.order[i];
         if (c === null || s.k > 0 !== out) return;
         const q = seatAt(r, i, c);
-        drawChair(ctx, q.x, q.y, animalOf(i), s.k, seatEyes(s, breath), p, s.trod >= breath - CHAIR.droop ? Math.sin(s.trod * 60) : 0);
+        drawChair(ctx, q.x, q.y, animalOf(i), s.k, seatEyes(s, breath), p, s, s.trod >= breath - CHAIR.droop ? Math.sin(s.trod * 60) : 0);
       });
       if (this.stage.gray) for (const f of w.falls) if (!f.it.collected) drawLoosePetal(ctx, f.it.x, f.it.y, host.t + f.at);
     }
     for (const l of this.lone) if (l.laid.x > x0 && l.laid.x < x1) {
       const s = l.run.seat;
-      drawChair(ctx, l.laid.x, l.laid.y + l.run.low, animalOf(l.laid.animal), s.k, seatEyes(s, breath), p, l.laid.down === undefined && s.trod >= breath - CHAIR.droop ? Math.sin(s.trod * 60) : 0, true);
+      drawChair(ctx, l.laid.x, l.laid.y + l.run.low, animalOf(l.laid.animal), s.k, seatEyes(s, breath), p, s, l.laid.down === undefined && s.trod >= breath - CHAIR.droop ? Math.sin(s.trod * 60) : 0, l.laid.foot);
     }
   }
 }
