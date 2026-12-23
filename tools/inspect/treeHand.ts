@@ -1,0 +1,123 @@
+/**
+ * A HAND FOR THE NIGHT TREE (8-8; ENG-W6LIGHTS; src/game/nightTree.ts): it sees what the screen shows, and plays by the phone's own pad. `react` steps pass between what it sees and what it does.
+ * It looks ahead as anybody does by eye: the rules run on without him for a few seconds (`ahead`), and it goes where somebody will come by over it soonest. It picks one: on its back, it goes up by the gap and rolls it to an end that is open; up and about, it goes under it and hops. `blind` hops wherever it stands and never looks.
+ */
+import type { NightTreePiece } from '../../src/game/pieces/nightTreePiece.ts';
+import { BEASTS, boughY, NightTree, TREE, topOf, type Beast } from '../../src/game/nightTree.ts';
+export interface Pad { left?: boolean; right?: boolean; press?: boolean; jump?: boolean }
+interface Me { x: number; y: number; vx: number; vy: number; grounded: boolean }
+
+export class TreeHand {
+  private air = 0; private second = false; private wait = 0; private past: Array<{ beasts: Beast[] }> = [];
+  private going: { gap: number; side: number } | null = null;
+  constructor(private readonly P: NightTreePiece, private readonly react = 6, private readonly blind = false, private seed = 1) {}
+  private rnd() { this.seed = (this.seed * 48271) % 2147483647; return this.seed / 2147483647; }
+  /** how well it aims this time (px) */
+  private aim = 0;
+  private storey(p: Me): number { const r = this.P.tree.r; for (let k = topOf(r); k > 0; k--) if (p.y <= boughY(r, k) + 3) return k; return 0; }
+  /** the gap of storey `up`, its middle and half its width */
+  private gap(up: number): { x: number; half: number; x0: number; x1: number } { const r = this.P.tree.r, row = r.boughs.filter((b) => b.up === up).sort((a, b) => a.x0 - b.x0); let best = { x: 0, half: 0, x0: 0, x1: 0 }; row.slice(1).forEach((b, i) => { const a = row[i].x1; if ((b.x0 - a) / 2 > best.half) best = { x: r.x + (a + b.x0) / 2, half: (b.x0 - a) / 2, x0: r.x + a, x1: r.x + b.x0 }; }); return best; }
+  private to(p: Me, x: number, near = 8): Pad { return Math.abs(p.x - x) < near ? {} : p.x < x ? { right: true } : { left: true }; }
+  /** up through the gap of the storey over him, and over to its `side` */
+  private climb(p: Me, up: number, side: number): Pad {
+    const g = this.gap(up);
+    if (p.grounded) { this.air = 0; this.second = false; const at = g.x + side * Math.min(20, g.half - 26); if (Math.abs(p.x - at) > 12) return this.to(p, at, 6); return { press: true, jump: true }; }
+    this.air++;
+    const y = boughY(this.P.tree.r, up), lean = p.y < y + 30 ? (side > 0 ? { right: true } : { left: true }) : this.to(p, g.x + side * (g.half - 24), 5);
+    if (!this.second && p.vy > -260) { this.second = true; return { press: true, jump: true, ...lean }; }
+    return { jump: true, ...lean };
+  }
+  /** the one it is after, and for how long (it does not change its mind at every step) */
+  private after = -1; private long = 0;
+  pad(p: Me): Pad {
+    const T = this.P.tree, r = T.r;
+    this.past.push({ beasts: T.beasts.map((b) => ({ ...b })) }); while (this.past.length > this.react + 1) this.past.shift();
+    if (this.blind) { this.wait = (this.wait + 1) % 24; return this.wait === 0 ? { press: true, jump: true } : this.wait < 6 ? { jump: true } : {}; }
+    const seen = this.past[0].beasts, me = this.storey(p);
+    if (this.going) { const g = this.going; if (!p.grounded) return this.climb(p, g.gap, g.side); this.going = null; }
+    if (!p.grounded) { this.air++; return { jump: this.air < 4, ...this.lean }; }
+    this.air = 0; this.lean = {};
+    const open = T.hollows.filter((h) => h.full === null);
+    if (T.calm >= 0) { const h = open[0]; if (!h) return {}; if (h.up === me) return Math.abs(p.x - h.x) < TREE.his - 8 ? {} : this.to(p, h.x); return this.travel(p, me, h.up, h.x); }
+    this.long++;
+    const now = this.after >= 0 ? T.beasts[this.after] : undefined, lies = seen.some((b, i) => b.mode === 'over' && b.t > 2 && T.beasts[i].mode === 'over');
+    if (lies || now?.mode === 'over') { if (now?.mode !== 'over') { this.after = this.pick(p, seen, me); this.long = 0; } }
+    else {
+      // (nobody lies: where will somebody walk over a place it can be at in time)
+      if (this.meet === null || this.long >= 10) { this.meet = this.ahead(p, me); this.after = this.meet?.i ?? -1; this.long = 0; this.aim = (this.rnd() - 0.5) * 16; }
+      const m = this.meet;
+      if (!m) return this.dodge(p, seen, this.idle(p, me));
+      m.t -= 1 / 30;
+      const over = seen.find((b) => b.mode === 'stroll' && b.up === me + 1 && b.hop < 0 && Math.abs(b.x + b.d * ((b.hits ? BEASTS[b.kind].cross : BEASTS[b.kind].v) * (this.react / 30 + 0.12)) + this.aim - p.x) < 26 && r.boughs.some((q) => q.up === b.up && p.x > r.x + q.x0 + 4 && p.x < r.x + q.x1 - 4));
+      if (over) { this.after = seen.indexOf(over); this.meet = null; return { press: true, jump: true }; }
+      return this.dodge(p, seen, m.up - 1 === me ? this.to(p, m.x, 10) : this.travel(p, me, m.up - 1, m.x));
+    }
+    const b = this.after >= 0 ? seen[this.after] : undefined;
+    if (!b || b.up < 0) return this.dodge(p, seen, b ? {} : this.idle(p, me));
+    if (b.mode === 'over') {
+      if (b.up !== me) return this.dodge(p, seen, this.travel(p, me, b.up, b.x));
+      const side = this.plan(b.up, b.x).d, d = b.x - p.x;
+      const on: Pad = side > 0 ? { right: true } : { left: true }, back: Pad = side > 0 ? { left: true } : { right: true };
+      if (d * side > 0) return on;
+      // (on the wrong side of it: over it first)
+      if (Math.abs(d) < 80) { this.lean = back; return { press: true, jump: true, ...back }; }
+      return back;
+    }
+    return {};
+  }
+  private lean: Pad = {};
+  /** the next one to walk over a place it can be at in time: who, on which storey, where, in how long (s) */
+  private meet: { i: number; up: number; x: number; t: number } | null = null;
+  private ahead(p: Me, me: number): { i: number; up: number; x: number; t: number } | null {
+    const T = this.P.tree, g = new NightTree(T.r, T.set === 'easy'), r = T.r;
+    g.beasts = T.beasts.map((b) => ({ ...b })); T.hollows.forEach((h, i) => Object.assign(g.hollows[i], h)); g.night = T.night; g.log = { ...T.log };
+    const far = { x: -9999, y: 9999, vx: 0, vy: 0, grounded: false, steer: 0 } as const;
+    for (let k = 1; k < 7 * 30; k++) {
+      g.step(1 / 30, far);
+      for (const [i, b] of g.beasts.entries()) {
+        if (b.mode !== 'stroll' || b.up < 1 || b.hop >= 0 || b.yawn >= 0) continue;
+        const s = b.up - 1 - me, way = s ? Math.abs(this.gap(s > 0 ? me + 1 : me).x - p.x) + Math.abs(b.x - this.gap(s > 0 ? b.up - 1 : b.up).x) : Math.abs(b.x - p.x);
+        if (k / 30 > Math.abs(s) * (s > 0 ? 1.1 : 0.7) + way / 285 + this.react / 30 + 0.1 && r.boughs.some((q) => q.up === b.up && b.x > r.x + q.x0 + 14 && b.x < r.x + q.x1 - 14)) return { i, up: b.up, x: b.x, t: k / 30 };
+      }
+    }
+    return null;
+  }
+  /** which way to roll one that lies on storey `up` at x, by what is open: to an end; down by the gap and on from there; or, all full from here down, at an end, and up the bark she goes; and how far
+   *  that is (px, a turn as 200, a storey up and another bump as 500) */
+  private plan(up: number, x: number, deep = 0): { d: -1 | 1; far: number } {
+    const T = this.P.tree, g = up > 0 ? this.gap(up) : null, closed = up < topOf(T.r) && T.hollows.every((h) => h.up > up || h.full !== null), go = (d: -1 | 1): number => {
+      if (deep > 6) return 9999;
+      if (g && (g.x - x) * d > 0) { const at = d > 0 ? g.x0 + 30 : g.x1 - 30, on = this.plan(up - 1, at, deep + 1); return Math.abs(at - x) + 60 + on.far + (on.d === d ? 0 : 200); }
+      const h = T.hollowAt(up, d), end = d < 0 ? T.r.x : T.r.x + T.r.w, far = Math.abs(end - x); if (h && h.full === null) return far;
+      return closed ? far + 500 + (T.hollowAt(up + 1, d)?.full === null ? 0 : this.plan(up + 1, end - d * 60, deep + 1).far) : 9999;
+    }, l = go(-1), R = go(1);
+    return l < R ? { d: -1, far: l } : { d: 1, far: R };
+  }
+  /** whom to go for: one on its back it can reach in time, else one up and about, the nearest storey first */
+  private pick(p: Me, seen: Beast[], me: number): number {
+    let best = -1, cost = Infinity;
+    seen.forEach((b, i) => { if (b.up < 0 || (b.mode !== 'over' && b.mode !== 'stroll') || (b.mode === 'stroll' && b.up === 0)) return; const s = Math.abs((b.mode === 'over' ? b.up : b.up - 1) - me), comes = b.mode === 'stroll' && b.up === me + 2, c = (comes ? 2 : s * 3) + Math.abs(b.x - p.x) / 285 - (b.mode === 'over' && b.t > s * 1.4 + 0.6 ? 20 : 0); if (c < cost) { cost = c; best = i; } });
+    return best;
+  }
+  /** nobody to go for: under the log if they are all at the foot, else to the lowest gap */
+  private idle(p: Me, me: number): Pad {
+    const T = this.P.tree, r = T.r, low = T.beasts.some((b) => b.mode === 'stroll' && b.up === 0);
+    if (low && r.log && T.log.left > 0) { if (me) return this.travel(p, me, 0, 0); const x = r.x + r.log.x; return Math.abs(p.x - x) < 14 ? { press: true, jump: true } : this.to(p, x, 10); }
+    return me > 1 ? {} : this.travel(p, me, 1, r.x + r.w * 0.5);
+  }
+  /** one who is up comes at him on his own storey: at a run, over it; standing, a run at it first */
+  private dodge(p: Me, seen: Beast[], go: Pad): Pad {
+    const near = seen.filter((b) => b.mode === 'stroll' && Math.abs(b.y - p.y) < 12).sort((a, b) => Math.abs(a.x - p.x) - Math.abs(b.x - p.x))[0];
+    if (!near || this.P.tree.him.safe > 0.5) return go;
+    const d = near.x - p.x, side = Math.sign(d), v = BEASTS[near.kind].v || 90, comes = near.d === -side, gap = Math.abs(d) - (comes ? v * this.react / 30 : 0), into = (side > 0 && !!go.right) || (side < 0 && !!go.left);
+    if (gap > 120 || (!comes && !into)) return go;
+    const at: Pad = side > 0 ? { right: true } : { left: true };
+    if (gap < 78 && gap > 30) { this.lean = at; return { press: true, jump: true, ...at }; }
+    return into || comes ? at : go;
+  }
+  private travel(p: Me, me: number, to: number, x: number): Pad {
+    if (to > me) { const g = this.gap(me + 1), on = to > me + 1 ? this.gap(me + 2).x : x, side = on < g.x ? -1 : 1, q = this.climb(p, me + 1, side); if (q.press) this.going = { gap: me + 1, side }; return q; }
+    if (to === me) return this.to(p, x);
+    return this.to(p, this.gap(me).x, 4);
+  }
+}
