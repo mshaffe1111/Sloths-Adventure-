@@ -286,7 +286,10 @@ function lay63(s: Setting): { layout: DirectLayout; marks: Marks63 } {
   say(over.x0, LINES_63.calf, { on: HERD_YAWNED, passX: step.x1 + 120 }); // (gone by the ridge: never over the door)
   // (a ridge, down behind it, and the door on the last root of all, over clear water: never on a wall of earth; the lead, 12-23)
   bank(400, HIGH.ridge, { p: [300] }); b.petals.push(petal(x + 40, 400)); bank(220, 66);
-  water('clear'); root(70, 340, HIGH.door); const exit = x - 120; x += 90; shore();
+  water('clear'); root(70, 340, HIGH.door);
+  // (the tide has begun to go: wet wood 28 px over the water, a pale line where it stood; 6-4 is Low Tide. The lead, 12-23)
+  w.roots = w.roots!.map((q, i, all) => (i === all.length - 1 ? { ...q, wet: 28 } : q));
+  const exit = x - 120; x += 90; shore();
   bank(240, 64);
   b.x1 = x;
   return {
