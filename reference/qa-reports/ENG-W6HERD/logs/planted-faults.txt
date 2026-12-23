@@ -1,0 +1,39 @@
+PLANTED FAULTS: one line of the code broken at a time in a clean copy, then src/game/neighbours.test.ts. Every run must turn it red.
+0 ; a back that never tires ; RED ; a turtle holds him so long, shivers for its last second, goes under and comes up | standing still she strolls on with him and the bank comes nearer; four seconds,  | a back of a line with a way of its own: one dives early, the next comes up late 
+1 ; it goes under with no warning ; RED ; a turtle holds him so long, shivers for its last second, goes under and comes up
+2 ; it stays down ; RED ; a turtle holds him so long, shivers for its last second, goes under and comes up | a ride: she waits for him, carries him, waits with him there; and comes back for | one that comes up under a swimmer takes him up on her back; a swimmer climbs out
+3 ; it counts with nobody on it ; RED ; a turtle holds him so long, shivers for its last second, goes under and comes up | the herd waits for him, and sets off at his first step; the gap to the next neve | standing still she strolls on with him and the bank comes nearer; four seconds, 
+4 ; a floor that swims off without him ; RED ; there and back: he goes where she goes, never out of his reach longer than he sh | a ride: she waits for him, carries him, waits with him there; and comes back for | the herd waits for him, and sets off at his first step; the gap to the next neve
+5 ; one that comes up under a swimmer leaves him in the water ; RED ; one that comes up under a swimmer takes him up on her back; a swimmer climbs out
+6 ; the heron that does not lift ; RED ; the heron: his head is low; it goes up with him on it, as high as it says; and c | the bots reach the door; with their skill off they fall in again and again
+7 ; the open mouth is a floor ; RED ; a yawning caiman: its eyes first, then wide; that end is no floor then; in its m | the bots reach the door; with their skill off they fall in again and again
+8 ; the mouth keeps him ; RED ; a yawning caiman: its eyes first, then wide; that end is no floor then; in its m
+9 ; the ride that does not wait for him ; RED ; a ride: she waits for him, carries him, waits with him there; and comes back for
+10 ; the gap to the next one grows ; RED ; the herd waits for him, and sets off at his first step; the gap to the next neve | the arch: a hop off a back reaches it; he hangs as long as he likes, wherever on
+11 ; only one is up ahead ; RED ; the herd waits for him, and sets off at his first step; the gap to the next neve | the arch: a hop off a back reaches it; he hangs as long as he likes, wherever on | a miss: the gray costs what it costs, he is back on the bank (never on a back), 
+13 ; the arch may be caught again after he let go ; RED ; the herd waits for him, and sets off at his first step; the gap to the next neve | he may run flat out over the backs, or take his time: both ways over | a miss: the gray costs what it costs, he is back on the bank (never on a back), 
+15 ; the breath comes with no breath in ; RED ; the great breath: slowly in before it comes, then it lifts his open leaf over th | no two jumps from her back reach a bank she should lift him to, whenever the sec
+16 ; the breath that does not lift ; RED ; the herd waits for him, and sets off at his first step; the gap to the next neve | he may run flat out over the backs, or take his time: both ways over | the arch: a hop off a back reaches it; he hangs as long as he likes, wherever on
+17 ; a bank two jumps reach is let through ; RED ; no two jumps from her back reach a bank she should lift him to, whenever the sec | the rows: every bad row throws, in words; the toys are right on both settings, a
+18 ; the number itself too low (a bank two jumps reach) ; RED ; no two jumps from her back reach a bank she should lift him to, whenever the sec | the rows: every bad row throws, in words; the toys are right on both settings, a
+19 ; a yawn while one counts under him ; RED ; the yawn: he stands still, he yawns, and it goes along them left to right, the c
+20 ; the last yawns all at once ; RED ; the yawn: he stands still, he yawns, and it goes along them left to right, the c
+21 ; the calf does not yawn late ; RED ; the yawn: he stands still, he yawns, and it goes along them left to right, the c
+22 ; the far herd walks on while he hangs ; RED ; they are heard before he steps on: the water trembles and the birds go up as he 
+23 ; heard only once he is on ; RED ; they are heard before he steps on: the water trembles and the birds go up as he 
+24 ; nothing told when he stands on one ; RED ; they are heard before he steps on: the water trembles and the birds go up as he 
+25 ; a calf that holds like the rest ; RED ; the calf of a herd holds him a little shorter than the rest, and warns as long; 
+26 ; one that should be late is there at once ; RED ; a back of a line with a way of its own: one dives early, the next comes up late 
+27 ; a leap of its own that is as the rest ; RED ; a back of a line with a way of its own: one dives early, the next comes up late  | the rows: every bad row throws, in words; the toys are right on both settings, a
+28 ; one that dives early does not ; RED ; a back of a line with a way of its own: one dives early, the next comes up late  | the calf of a herd holds him a little shorter than the rest, and warns as long; 
+29 ; one too late to be made is let through ; RED ; the rows: every bad row throws, in words; the toys are right on both settings, a
+30 ; the line swims on under his leap ; RED ; a hop is as wide as it looks: while he is in the air the line all but stops, and
+31 ; a practice herd sends the birds up ; RED ; a back of a line with a way of its own: one dives early, the next comes up late 
+32 ; called, she does not come ; RED ; another piece may call one: it swims there, does what it is told, and goes back 
+33 ; two in one place are let through ; RED ; the rows: every bad row throws, in words; the toys are right on both settings, a
+34 ; a gap over one hop is let through ; RED ; the rows: every bad row throws, in words; the toys are right on both settings, a
+35 ; Easy as wide as Normal ; RED ; one with no hold never sinks under him, and every hold is longer on Easy | the rows: every bad row throws, in words; the toys are right on both settings, a | the bots reach the door; with their skill off they fall in again and again
+14 ; STILL GREEN on the first run (95aee0dfa): no test saw a herd left as it was after a fall out of clear water. Test written, run again at 05325e4a7:
+14 ; the herd is not put back after a fall ; RED ; over clear water nothing sets him back: he swims out onto the bank he came from,
+12 ; the first planting (backs 40 px higher) was refused by the row check, so it proved nothing about the arch; planted again as a lower arch at eb3a20acb: RED ; the arch: a hop off a back reaches it
+36 of 36 red

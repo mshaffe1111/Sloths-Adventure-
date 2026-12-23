@@ -6,7 +6,7 @@
  * Pure geometry: world points in, world or screen points out. The screen's safe area comes from the HUD (setGuideSafeArea), with a
  * fallback until the new HUD registers its own: the band under the top HUD, and never the bottom corners (the thumbs).
  */
-import { SPEAKER_DOWN, SPEAKER_UP } from './speaker.ts';
+import { FLICKER_ROOM, SPEAKER_DOWN, SPEAKER_UP } from './speaker.ts';
 import type { TopicId } from './dotGuide.ts';
 import { grownSteps } from './helpLadder.ts';
 import { toScreenX, toScreenY, type GuideView } from './dotGuideView.ts';
@@ -464,22 +464,35 @@ export function placeBubble(
  * his feet, else on his far side from Pokey; never on him or on Pokey, and never past Pokey on the other side: there, sideways, its tail stood
  * at Pokey's head and it read as Pokey's own thought (ENG-W5T's stills). The rest as placeBubble has it. `hard` and `must` are added to
  */
-export function placeSpeaker(v: GuideView, by: { x: number; y: number }, w: number, h: number, safe: SafeArea, avoid: readonly Rect[], hard: Rect[], body: Rect, law: readonly Rect[], soft: readonly Rect[], pick: readonly Rect[], must: Rect[]): BubblePlace {
+export function placeSpeaker(v: GuideView, by: { x: number; y: number; kind?: string }, w: number, h: number, safe: SafeArea, avoid: readonly Rect[], hard: Rect[], body: Rect, law: readonly Rect[], soft: readonly Rect[], pick: readonly Rect[], must: Rect[]): BubblePlace {
   const z = v.zoom, r = safe.rect;
   const x = toScreenX(v, by.x), y = toScreenY(v, by.y), px = toScreenX(v, viewMid(v));
-  hard.push({ x0: x - 30 * z, y0: y - SPEAKER_UP * z, x1: x + 30 * z, y1: y + SPEAKER_DOWN * z });
+  const small = by.kind === 'flicker', upR = small ? FLICKER_ROOM : SPEAKER_UP, down = small ? FLICKER_ROOM : SPEAKER_DOWN; // (ENG-W6LIGHTS)
+  hard.push({ x0: x - 30 * z, y0: y - upR * z, x1: x + 30 * z, y1: y + down * z });
   // (24 px short of Pokey's middle: room for a card centred on a speaker who stands close, its tail clear of its name tab)
   if (Math.abs(x - px) > 60 * z) must.push(x > px ? { x0: r.x0, y0: r.y0 - BUBBLE_TAG_H, x1: px - 24 * z, y1: r.y1 } : { x0: px + 24 * z, y0: r.y0 - BUBBLE_TAG_H, x1: r.x1, y1: r.y1 });
   // (measured from his body's middle, with his own half height: placeBubble's gap is made for Dot, who is small)
-  const half = ((SPEAKER_UP + SPEAKER_DOWN) / 2) * z;
-  const b = placeBubble(x, y + ((SPEAKER_DOWN - SPEAKER_UP) / 2) * z, w, h, safe, avoid, ['above', 'below', x > px ? 'right' : 'left'], half - 12, hard, half, body, law, soft, pick, must);
+  const half = ((upR + down) / 2) * z;
+  const b = placeBubble(x, y + ((down - upR) / 2) * z, w, h, safe, avoid, ['above', 'below', x > px ? 'right' : 'left'], half - 12, hard, half, body, law, soft, pick, must);
   // (under his feet: centred on him if a spot a little lower is clear, or its tail stands behind its own name tab)
   if (b.y > y) for (let yy = b.y; yy <= Math.min(b.y + 48, r.y1 - h); yy += 4) {
     const x0 = Math.max(r.x0, Math.min(r.x1 - w, x - w / 2)), box = { x0, y0: yy - BUBBLE_TAG_H, x1: x0 + w, y1: yy + h };
     if (![safe.keepOut, safe.never ?? [], avoid, hard, law, soft, pick, must].some((l) => l.some((k) => overlap(box, k) > 0))) return { x: x0, y: yy, tail: 't', at: Math.max(18, Math.min(w - 30, x - x0 - 8)), cost: b.cost };
   }
+  // (an otter is small, one of several, and Pokey stands close by him: a card far off reads as another's. So it goes under his feet or over his head, slid
+  //  along till it is clear of everything, before it goes far; what a double jump might pass gives way first. ENG-W6LIGHTS)
+  if (by.kind === 'otter' && Math.max(b.x - x, x - b.x - w, b.y - BUBBLE_TAG_H - y, y - b.y - h) > OTTER_FAR) {
+    const all = [safe.keepOut, safe.never ?? [], avoid, hard, law, pick, must], up = y - upR * z - 12 - h, dn = y + down * z + 12 + BUBBLE_TAG_H;
+    for (const lists of [[...all, soft], all]) for (let d = 0; d <= w / 2 - 18; d += 6) for (const [y0, tail] of [[dn, 't'], [up, 'b']] as const) for (const s of [-1, 1]) for (let k = 0; k <= 24; k += 6) {
+      const x0 = Math.max(r.x0, Math.min(r.x1 - w, x - w / 2 + s * d)), yy = y0 + (tail === 't' ? k : -k), box = { x0, y0: yy - BUBBLE_TAG_H, x1: x0 + w, y1: yy + h };
+      if (box.y0 < r.y0 || box.y1 > r.y1 || lists.some((l) => l.some((q) => overlap(box, q) > 0))) continue;
+      return { x: x0, y: yy, tail, at: Math.max(18, Math.min(w - 30, x - x0 - 8)), cost: b.cost };
+    }
+  }
   return b;
 }
+/** an otter's card this far from his face or nearer reads as his (screen px) */
+const OTTER_FAR = 72;
 
 /**
  * Has Pokey come under a card that is already up (at bx, by, size bw x bh, screen px)? Then it moves to the half of the screen away from

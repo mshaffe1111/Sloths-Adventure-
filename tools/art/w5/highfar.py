@@ -74,13 +74,6 @@ for c, r in (((250, 960), (120, 92)), ((356, 938), (104, 84)), ((470, 930), (110
     cv2.ellipse(bush, c, r, 0, 0, 360, 1, -1, cv2.LINE_AA)
 bush = cv2.GaussianBlur(bush, (0, 0), 1)[..., None]
 far = far * (1 - bush) + np.array([7, 6, 20.0]) * bush
-plain = far.copy()  # (what the night is made from)
-# ---- the trees and the leaves on the hills: near black, they stood forward of the boughs he stands on (the lead, 12-23). Far things pale into the air: the nearer the
-# picture's foot the less, and nothing as dark as his way
-AIR = np.array([92, 62, 142.0])
-dark = 1 - smooth(far.mean(axis=2), 34, 84)
-dark = cv2.GaussianBlur(dark, (0, 0), 0.8)[..., None]
-far = far * (1 - 0.62 * dark) + AIR * 0.62 * dark
 save('w5high1-far', far)
 # ---- the sky's own strip: the tree top that hung in it, the smears under it
 tree = cv2.dilate((sky.mean(axis=2) < 120).astype(np.uint8), np.ones((31, 31))).astype(bool)
@@ -93,14 +86,14 @@ save('w5high1-sky', s1, alpha)
 
 # ---- by moonlight. The hills: the same shapes, from the night painting's own darks to its pale distance
 night = load('w5night-far')
-l = plain.mean(axis=2)
+l = far.mean(axis=2)
 mask = np.zeros((H, W), bool)
 top = np.array([int(np.argmax(l[:, x] < 122)) for x in range(W)])
 solid = (l < 122) & (Y >= top[None, :])
 solid |= Y >= np.maximum.reduce([top + 0, np.full(W, 470)])[None, :]
-pale = cv2.medianBlur(((~solid) & (plain[..., 0] < plain[..., 2] + 4) & (Y > 345)).astype(np.uint8), 21).astype(bool)  # (the palest hills, at the back)
+pale = cv2.medianBlur(((~solid) & (far[..., 0] < far[..., 2] + 4) & (Y > 345)).astype(np.uint8), 21).astype(bool)  # (the palest hills, at the back)
 stops = np.array([0, 20, 45, 62, 105, 150, 200.0])
-ramp = np.array([[19, 35, 68], [20, 38, 73], [18, 36, 70], [18, 36, 70], [38, 70, 112], [56, 96, 138], [70, 112, 152.0]])
+ramp = np.array([[5, 10, 26], [9, 18, 42], [9, 20, 43], [11, 25, 52], [38, 70, 112], [56, 96, 138], [70, 112, 152.0]])
 hill = np.dstack([np.interp(l, stops, ramp[:, i]) for i in range(3)])
 # the sky: the night painting's, read down its open middle, on up into the strip over it
 col = np.median(night[:, 1080:1360], axis=1)[:520]
