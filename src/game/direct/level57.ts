@@ -384,8 +384,9 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
 
   // 9 THE LEAVES: three of 5-4's singing leaves, the only way over the break. He watches, then goes; a miss lands on the bough hung right
   //   under them, and the small boughs of the way up bring him back (and a bough laid over the top of the camp's hollow trunk)
-  storey('9 the leaves', 2270, [[247, 382, 0], [900, 1150, 160], [1150, 1230, 160, 'c'], [1230, 1400, 160], ...bend([1400, 160], [1660, 60]), [1660, 2270 + OUT, 60]], [[530, 1148, -290], [1118, 1322, -35]],
-    (q) => ({ pads: [{ id: 'nine', at: ([[458, 42, 0], [634, 92, 2], [810, 142, 4]] as const).map(([u, h, n]) => ({ x: q.x(u), y: q.y(h), n })) }], petals: [...q.pet([1010], 60)], lights: [{ kind: 'lamp', x: q.x(2170), floor: q.y(60) }], flags: q.flag(310, 2100) }));
+  storey('9 the leaves', 2270, [[247, 382, 0], [900, 1150, 160], [1150, 1230, 160, 'c'], ...bend([1230, 160], [1490, 60]), [1490, 2270 + OUT, 60]], [[530, 1148, -290], [1118, 1322, -35]],
+    // (the trolley again, up here: the long run after the leaves has it to hop, and the road under the crux stays whole)
+    (q) => ({ trolleys: [{ ...span(q.x(1680), q.x(1975)), floor: q.y(60), id: 'high' }], pads: [{ id: 'nine', at: ([[458, 42, 0], [634, 92, 2], [810, 142, 4]] as const).map(([u, h, n]) => ({ x: q.x(u), y: q.y(h), n })) }], petals: [...q.pet([1010], 60)], lights: [{ kind: 'lamp', x: q.x(2170), floor: q.y(60) }], flags: q.flag(310, 2100) }));
   // 10 THE CRUX, and no words: small boughs, every other one crumbling, straight after a flag; storey 9's road lies right under all of it, by the way up. Then the
   //    bough is broken off past a chest: Dot, who would not at the camp, gives the ribbon its tug without being asked twice; or a hop
   storey('10 on up again', 2070, [[60, 300, 0], [364, 420, -20, 'c'], [482, 600, 0], [672, 732, -20, 'c'], [788, 880, 0], [955, 1230, 0], [1310, 2070 + OUT, 0]], [[1227, 1370, 210]],
