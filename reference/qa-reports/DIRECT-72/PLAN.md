@@ -27,7 +27,7 @@ The heart is SCOUT-W7's first idea, "the same stones, over and over"; the turn i
 | top | the great bird. He takes its feet, one breath, and it goes up. THE | |
 
 ## The long way is long, against any thumb (RULED by the lead, 4:18 PM: a third longer, measured with the thumb that cheats)
-My plain ledges were not: hopping straight up past every second one took 53 s where the stones take 71. My practice hands took every ledge like good children and hid it; my own thumb on the engine found it. **`water/cheat.mjs` now tries every thumb there is** (every way to steer and hop, a new one each 1/15 s) and says how quickly a storey can be done behind the wall. It found a second hole at once, a window he could climb in by; that one has bars now.
+My plain ledges were not: hopping straight up past every second one took 53 s where the stones take 71. My practice hands took every ledge like good children and hid it; my own thumb on the engine found it. **`water/cheat.mjs` now tries every thumb there is** (every way to steer and hop, a new one each 1/15 s) and says how quickly a storey can be done behind the wall. It found a second hole at once, a window he could climb in by; that one has bars now. **Since 5:15 PM all windows have bars:** the last foothold of a stair stands right beside the open one, and on the engine my thumb drifted out of it at once, down the whole storey. He changes sides by the door on every floor.
 | Storey | 1 | 2 | 3 | 4 | 5 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | stones, a sure hand (s) | 2.2 | 3.0 | 4.2 | 5.3 | 5.4 | 2.2 | 6.6 | 5.4 | 4.1 | 3.6 | 4.6 | 5.4 | 6.0 | 9.5 |

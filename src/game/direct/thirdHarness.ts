@@ -46,10 +46,8 @@ export function thirdToyLayout(_s: Setting, from = 0): DirectLayout {
     // the floor over it: before the wall a thin one, he comes up through it; over the stair it holds his head, but for the plank at the near end
     floors.push(slab(P.x0, right, up, T.floor));
     if (stairs) { solid.push({ x0: P.stair, x1: P.wall - T.plank, y: up }); floors.push(slab(P.wall - T.plank, P.x0, up, T.floor)); }
-    // the wall: open as a door at the floor and, from the second beam on, as a window over every other beam
-    const open = [...(k <= STOREYS.length ? [y - T.door] : [])], sills = P.beams.filter((b) => b.k === k && b.i && b.i % 2 === 0).map((b) => b.y);
-    let foot = open[0];
-    for (const sill of [...sills, up]) { if (foot - sill > T.beam) { floors.push(slab(P.wall, P.x0, sill, foot - sill)); solid.push({ x0: P.wall, x1: P.x0, y: foot - T.beam }); } foot = sill - T.door; }
+    // the wall: a door at every floor, and whole over it: an open window behind the last foothold took him out of it and down the storey (DIRECT-52's own thumb, first try)
+    floors.push(slab(P.wall, P.x0, up, s.h - T.door)); solid.push({ x0: P.wall, x1: P.x0, y: y - T.door - T.beam });
     s.petals.forEach((i) => { const [x, h] = s.stones[i]; petals.push({ x: P.x0 + x, floor: y - h, n: 1 }); });
     // (a stone bird's place: till its art is there, only the petal it sleeps on)
     P.beams.filter((b) => b.k === k && s.far.includes(b.i)).forEach((b) => petals.push({ x: b.i % 2 ? b.x0 + 48 : b.x1 - 48, floor: b.y, n: 1 }));
