@@ -35,6 +35,8 @@ export const WALK = {
   sink: 230,
   /** a curl's bulge past the storeys' ends (px) */
   curl: 30,
+  /** the most a stretch of it hangs under its line (px) */
+  sag: 9,
   /** THE END of a level that ends here: he stands a moment; the road rises light by light from its foot, over `rise`, each up for `up`; the lines, one
    *  each `line` (four or five words are read in 4 s, and nobody has to tap one away at an ending), from `first`; the last of it is held for `rest` (s) */
   close: { first: 0.9, line: 4.2, wait: 1.6, rise: 4.6, up: 2.6, rest: 1.2 },
@@ -73,6 +75,13 @@ export function layRoad(r: WalkRow): Road {
   return { pts, at, len, holes, soft: r.soft };
 }
 /** the place `s` px along the road, and which way he faces there */
+/** how far the road hangs under its line at s (px): each stretch between two holes a little, like a rope laid for him; at its ends not at all */
+export function sagAt(r: Road, s: number): number {
+  let a = 0, z = r.len;
+  for (const h of r.holes) { if (s >= h.b) a = h.b; else { if (s > h.a) return 0; z = h.a; break; } }
+  const u = (s - a) / Math.max(1, z - a);
+  return u <= 0 || u >= 1 ? 0 : Math.min(WALK.sag, (z - a) * 0.03) * Math.sin(Math.PI * u);
+}
 export function onRoad(r: Road, s: number): Pt & { dir: -1 | 1 } {
   let i = 1;
   while (i < r.at.length - 1 && r.at[i] < s) i++;

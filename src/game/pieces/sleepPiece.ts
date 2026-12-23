@@ -8,7 +8,7 @@
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { Platform } from '../types.ts';
 import { sound } from '../audio.ts';
-import { newWalk, onRoad, stepWalk, WALK, type WalkEvent, type WalkRun } from '../sleepWalk.ts';
+import { newWalk, onRoad, sagAt, stepWalk, WALK, type WalkEvent, type WalkRun } from '../sleepWalk.ts';
 import { lullabyDegrees } from '../../audio/motifs.ts';
 import { drawLid, drawRoad, drawRound, drawStars } from './roadLook.ts';
 import { answerOrder, BOUGH, bowAt, breathAt, callsHim, fellPast, GRIP, holds, inGap, ladderAt, newSleep, SLEEP, sleepTime, stepSleep, type BloomLaid, type Glass, type SleepEvent, type SleepRun } from '../sleepBloom.ts';
@@ -70,6 +70,7 @@ export class SleepPiece implements StagePiece {
   /** he hangs on this row's stem (BloomRow.grip): since when, and how far out it is bent (0..1, a thumb that pushes on bends it further) */
   gripped: { row: number; t: number; bend: number } | null = null;
   private need = 2;
+  private shadeless = false;
 
   constructor(readonly rows: readonly BloomLaid[], host: PieceHost) {
     const g = host.glass?.();
@@ -119,6 +120,9 @@ export class SleepPiece implements StagePiece {
     });
     // (at the end he stands and looks: no yawn, no wave)
     if (this.closing) { p.idleBy = { clip: null, at: 0 }; p.sleepy = undefined; } else if (!mine && p.idleBy) { p.idleBy = undefined; p.sleepy = undefined; }
+    // (no shadow on lights, nor under one who hangs over a drop)
+    const lit = !!this.gripped || this.walks.some(Boolean);
+    if (lit !== this.shadeless) { this.shadeless = lit; p.noShadow = lit || undefined; }
     this.guide(dt, host);
     // (he ran past one that has not slept yet, and fell)
     const past = this.rows.findIndex((l, i) => this.runs[i].phase === 'awake' && p.y > l.floor + FELL && Math.abs(p.x - l.x) < 520);
@@ -211,7 +215,7 @@ export class SleepPiece implements StagePiece {
     const w = this.walks[i]!, q = onRoad(this.rows[i].road!, w.s), p = host.player, hop = w.air >= 0, u = hop ? w.air / WALK.hop.secs : 0;
     // (at the look he stands at the bloom; the road's first light is under his feet by the time he goes)
     p.x = w.phase === 'look' ? p.x + (q.x - p.x) * Math.min(1, (w.t / WALK.look) ** 2) : q.x;
-    p.y = q.y - w.up + w.sunk;
+    p.y = q.y + sagAt(this.rows[i].road!, w.s) - w.up + w.sunk;
     p.vx = w.phase === 'walk' ? q.dir * (hop ? WALK.hop.px / WALK.hop.secs : AMBLE) : 0;
     p.vy = hop ? -(4 * WALK.hop.up * (1 - 2 * u)) / WALK.hop.secs : 0;
     p.facing = q.dir;
@@ -306,6 +310,8 @@ export class SleepPiece implements StagePiece {
     this.blink = 0;
     this.gripped = null;
     host.player.grips = undefined;
+    host.player.noShadow = undefined;
+    this.shadeless = false;
     this.yawnAt = null;
     this.guides = null;
     this.downFor = 0;

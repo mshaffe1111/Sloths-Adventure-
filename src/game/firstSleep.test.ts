@@ -8,6 +8,8 @@ import { FIRST as K, FIRST_TOY, firstToyLayout } from './direct/walkHarness.ts';
 import type { Setting } from './direct/lay.ts';
 import { pickLesson, type LessonScene } from './lessons.ts';
 import type { SleepPiece } from './pieces/sleepPiece.ts';
+import { roadFlies } from './pieces/roadLook.ts';
+import { sagAt, WALK } from './sleepWalk.ts';
 
 function toy(s: Setting = 'normal') {
   const sim = chairToy(FIRST_TOY, firstToyLayout, s), e = sim.e as unknown as { pieces: Array<{ kind: string }>; revealUntil: number; input: { touchesDown: number; touchesBegun: number }; pieceHost: { say(t: string, who?: string): void } };
@@ -109,5 +111,22 @@ test('the lesson for a gap ("Flick up to hop up or over.") is never taught at on
   for (const x of [K.one - 20, K.two - 20]) {
     assert.equal(pickLesson(scene(x, undefined), new Set()), 'gap', `the toy's gap at ${x} would have it`);
     assert.equal(pickLesson(scene(x, stage.nightBlooms), new Set()), null);
+  }
+});
+
+test('no shadow lies on the lights, nor under him over the drop; he has it again on the far side', () => {
+  const t = toy(); let off = 0;
+  t.until(() => t.sim.p.x > K.far1 && t.piece.runs[0].phase === 'awake', 18, () => { if (t.sim.t > 0.1 && !t.sim.p.noShadow) off++; return {}; });
+  assert.equal(off, 0); for (let i = 0; i < 3; i++) t.sim.frame({}); assert.equal(t.sim.p.noShadow, undefined);
+});
+
+test('the road: a light at each end of each stretch, on its line; never two far enough apart to pass for a hole, and none in one', () => {
+  for (const r of toy().piece.rows.map((l) => l.road!)) {
+    const row = roadFlies(r).filter((f) => f.dy < 9).map((f) => f.s).sort((a, b) => a - b), cuts = [0, ...r.holes.flatMap((h) => [h.a, h.b]), r.len];
+    assert.ok(row.every((s) => !r.holes.some((h) => s > h.a && s < h.b)));
+    for (let i = 0; i + 1 < cuts.length; i += 2) for (const [end, side] of [[cuts[i], 1], [cuts[i + 1], -1]] as const) assert.ok(roadFlies(r).some((f) => f.end && f.dy === 0 && Math.abs(f.s - end - side * 3) < 1), `an end at ${end}`);
+    for (let i = 1; i < row.length; i++) if (!r.holes.some((h) => row[i - 1] <= h.a && row[i] >= h.b)) assert.ok(row[i] - row[i - 1] < 30, `${(row[i] - row[i - 1]).toFixed(0)} px dark at ${row[i].toFixed(0)}`);
+    for (const h of r.holes) { assert.equal(sagAt(r, h.a), 0); assert.equal(sagAt(r, h.b), 0); }
+    assert.ok(Math.max(...Array.from({ length: 200 }, (_, k) => sagAt(r, (r.len * k) / 200))) <= WALK.sag + 0.01);
   }
 });
