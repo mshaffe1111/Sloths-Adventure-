@@ -23,21 +23,23 @@ const r = await p.evaluate(async (speed) => {
   if (!row?.length) return null;
   const path = []; let x = e.player.x, y = e.player.y;
   for (const [u, v] of e.platforms.filter((q) => q.width > 40 && q.y < e.player.y + 60).sort((a, c) => c.y - a.y).map((q) => [q.x + q.width / 2, q.y])) { const k = Math.max(1, Math.round(Math.hypot(u - x, v - y) / 9.5)); for (let i = 1; i <= k; i++) path.push([x + (u - x) * i / k, y + (v - y) * i / k]); x = u; y = v; }
-  const out = [], seen = new Set(); let u = 0, last = await new Promise(requestAnimationFrame), late = 0, worst = 0, most = 0, frames = 0;
+  const out = [], seen = new Set(); let u = 0, last = await new Promise(requestAnimationFrame), late = 0, worst = 0, most = 0, frames = 0, stops = null;
   while (u < path.length - 1) {
     const n = await new Promise(requestAnimationFrame), dt = Math.min(200, n - last); last = n; frames++;
     u = Math.min(path.length - 1, u + dt * 30 / 1000 * speed); const at = path[Math.floor(u)]; if (e.lives < 9) e.lives = 9;
+    if (e.isPaused) { stops ??= `${Math.round(at[1])}: ${(document.querySelector('[role=dialog]')?.textContent ?? 'no dialog').slice(0, 90)}`; e.isPaused = false; } // (a card he would tap away: the light stands still behind it)
     Object.assign(e.player, { x: at[0], y: at[1], vx: 0, vy: 0, grounded: true, climbing: false, hanging: false });
     const want = e.w5?.lightView?.s ?? 0, l = S.lightSeen(); if (!l) continue;
     const i = row.findIndex((q) => q.mood === l.a), shown = i + (l.b !== l.a ? l.k : 0), lag = want - shown; if (l.k < 0.02 || l.a === l.b) seen.add(l.a); if (l.k > 0.98) seen.add(l.b);
     late = Math.abs(lag) > 0.5 ? late + dt : 0; worst = Math.max(worst, late); most = Math.max(most, Math.abs(lag));
     if (!out.length || Math.abs(out.at(-1).y - at[1]) >= 300) out.push({ y: Math.round(at[1]), want: +want.toFixed(2), shown: +shown.toFixed(2) });
   }
-  return { out, worst: Math.round(worst), most: +most.toFixed(2), seen: [...seen], moods: row.map((q) => q.mood), frames };
+  return { out, worst: Math.round(worst), most: +most.toFixed(2), seen: [...seen], moods: row.map((q) => q.mood), frames, stops };
 }, +speed);
 await b.close();
 if (!r) { console.log(`risecheck ${id}: no light row`); process.exit(2); }
 console.log('  y: light asked for / shown (0 the first of the row):', r.out.map((q) => `${q.y}: ${q.want}/${q.shown}`).join('  '));
+if (r.stops) console.log('  the game was paused by a card at y', r.stops);
 const bad = r.worst > 5000 || r.moods.some((m) => !r.seen.includes(m));
 console.log(`risecheck ${id} ${how}, ${speed} times his run, slowed ${rate} times, ${r.frames} frames: the shown light at most ${r.most} of a passage off, over half a one for ${(r.worst / 1000).toFixed(1)} s at the longest; shown: ${r.seen.join(', ')} of ${r.moods.join(', ')}: ${bad ? 'FAIL' : 'PASS'}`);
 process.exit(bad ? 1 : 0);
