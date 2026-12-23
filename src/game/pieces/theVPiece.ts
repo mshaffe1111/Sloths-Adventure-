@@ -42,6 +42,8 @@ const NEAR = { open: 6, root: 30 } as const;
 /** the light (px outside the water that counts as lit): his wake ends this far short of it (30 px clear of where its edge has thinned out to the eye), he stops this far short, and moves off when one comes this near. And
  *  a night's edge: his eyes come out over this much of it */
 const LIT = { wake: 64, stop: 22, flee: 16, dusk: 120 } as const;
+/** at night: he starts to sink this far from a low root's wood, and is under it this far from it (px) */
+const DIVE = { from: 48, to: 24 } as const;
 /** how near he comes to a thing he goes to (px) */
 const THERE = 8;
 
@@ -138,6 +140,12 @@ export class TheVPiece implements StagePiece {
     while (d < WAKE_LONG + LIT.wake && !this.lit(q.x - q.dir * d, host)) d += 4;
     const land = this.nightAt(q.x, q.w.y) > 0 ? (q.dir > 0 ? q.x - q.w.x0 : q.w.x1 - q.x) : WAKE_LONG;
     return Math.max(0, Math.min(d >= WAKE_LONG + LIT.wake ? WAKE_LONG : d - 4 - LIT.wake, land)) / WAKE_LONG;
+  }
+  /** how far he is under a low root's wood (0..1): at night he sinks as he comes to it, and passes below */
+  private under(x: number): number {
+    let n = 0;
+    for (const b of this.bark) if (b.is === 'wet') n = Math.max(n, Math.min(1, (DIVE.from - Math.max(b.x0 - x, x - b.x1)) / (DIVE.from - DIVE.to)));
+    return Math.max(0, n);
   }
   /** is it night at (x, y): 0 by day, 1 well inside a dark place */
   private nightAt(x: number, y: number): number {
@@ -380,7 +388,7 @@ export class TheVPiece implements StagePiece {
       // (over the dark, in view px: his eyes, where he goes and where he rests; not while he eats, burps or pokes: then he is seen by that)
       if (this.nights.length) for (const q of this.now) {
         if (q.there <= 0 || q.x < x0 || q.x > x1 || q.mode === 'eat' || q.mode === 'burp' || q.since >= 0) continue;
-        drawPeep(ctx, q.x - v.x, q.w.y + q.near - v.y, q.dir, q.there * this.nightAt(q.x, q.w.y), t);
+        drawPeep(ctx, q.x - v.x, q.w.y - v.y, q.dir, q.there * this.nightAt(q.x, q.w.y), this.under(q.x), t);
       }
       return;
     }
@@ -388,7 +396,7 @@ export class TheVPiece implements StagePiece {
       if (q.there <= 0 || q.x < x0 || q.x > x1) continue;
       if (q.mode === 'eat') drawMeal(ctx, q.x, q.w.y, q.t, t);
       else if (q.mode === 'burp') drawBurp(ctx, q.x, q.w.y, q.t / V.burp);
-      else if (q.phase === 'quiet' || q.at === 'mud') drawWake(ctx, q.x, q.w.y + q.near, q.v, q.dir, q.there, t, q.tail);
+      else if (q.phase === 'quiet' || q.at === 'mud') { const n = this.nights.length ? this.nightAt(q.x, q.w.y) : 0; drawWake(ctx, q.x, q.w.y + q.near * (1 - n), q.v, q.dir, q.there * (1 - n * this.under(q.x)), t, q.tail, 1 - n); }
       if (q.since < 0) continue;
       const rings = q.at === 'prod' ? V.prodRings : this.t.rings;
       if (q.at === 'give') {

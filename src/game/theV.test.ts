@@ -500,11 +500,15 @@ test('his wake ends clear of the light, whichever way he whips round; by night h
     assert.ok(seen > 60 && whips > 0, `his wake was there to see ${seen} frames, ${whips} whips round`);
     // his eyes: on the layer over the dark, at night alone
     const v = piece(r) as unknown as { nights: Array<{ x0: number; x1: number; top: number; bottom: number }>; nightAt(x: number, y: number): number; draw: TheVPiece['draw'] };
-    const drawn = (since = -1) => { let n = 0; const ctx = new Proxy({}, { get: (_t, k) => (k === 'drawImage' ? () => { n++; } : k === 'globalAlpha' ? 1 : () => {}), set: () => true }) as unknown as CanvasRenderingContext2D; Object.assign(q, { x: r.p.x + 100, there: 1, since, mode: 'stroll' }); v.draw(ctx, 'glow', (r.e as unknown as { pieceHost: PieceHost }).pieceHost); return n; };
-    assert.equal(drawn(), 0, 'by day nothing');
+    const drawn = (x: number, since = -1) => { let n = 0; const ctx = new Proxy({}, { get: (_t, k) => (k === 'drawImage' ? () => { n++; } : k === 'globalAlpha' ? 1 : () => {}), set: () => true }) as unknown as CanvasRenderingContext2D; Object.assign(q, { x, there: 1, since, mode: 'stroll' }); v.draw(ctx, 'glow', (r.e as unknown as { pieceHost: PieceHost }).pieceHost); return n; };
+    const open = T.light, under = (T.eOn[0] + T.eOn[1]) / 2;
+    r.e.camera.x = open - 200;
+    assert.equal(drawn(open) + drawn(under), 0, 'by day nothing');
     v.nights = [{ x0: T.e[0] - 400, x1: T.e[1] + 400, top: -400, bottom: 4000 }];
     assert.equal(v.nightAt(q.x, q.w.y), 1);
-    assert.equal(drawn(), 1, 'by night his eyes');
-    assert.equal(drawn(0.2), 0, 'and not while he pokes: he is seen by that');
+    assert.equal(drawn(open), 2, 'by night his head, and the ring it makes on the water');
+    r.e.camera.x = under - 200;
+    assert.equal(drawn(under), 1, 'under a root his eyes alone');
+    assert.equal(drawn(under, 0.2), 0, 'and not while he pokes: he is seen by that');
   });
 });
