@@ -274,8 +274,8 @@ export class W5Play {
     // ── ENG-W5H ──
     this.moon = w5.moons?.length ? new W5Moon(w5.moons, platforms) : null;
     this.rooms = w5.rooms ? new W5Rooms(w5.rooms, platforms) : null;
-    const hold = this.rooms ? platforms.filter((q) => q.type === 'solid' && !q.broken && !q.soft && !q.pad && q.width > 60).map((q) => ({ x0: q.x, x1: q.x + q.width, under: q.y + q.height - 6 })) : [];
-    setSilkCeiling(this.rooms ? (x, y) => { let top = -Infinity; for (const q of hold) if (x > q.x0 && x < q.x1 && q.under < y - 46 && q.under > top) top = q.under; return top; } : null);
+    const over = !!this.rooms || !!w5.storeys, hold = over ? platforms.filter((q) => q.type === 'solid' && !q.broken && !q.soft && !q.pad && q.width > 60).map((q) => ({ x0: q.x, x1: q.x + q.width, under: q.y + q.height - 6 })) : [];
+    setSilkCeiling(over ? (x, y) => { let top = -Infinity; for (const q of hold) if (x > q.x0 && x < q.x1 && q.under < y - 46 && q.under > top) top = q.under; return top; } : null);
     if (this.moon) {
       this.moon.stacked = !!this.rooms;
       this.roomPieces.push(this.moon);
