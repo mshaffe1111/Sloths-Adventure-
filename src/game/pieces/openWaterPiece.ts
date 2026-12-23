@@ -24,6 +24,7 @@ import { drawWarning, warmRings } from '../ringsArt.ts';
 import { drawLashed, drawStiltDecor, drawStiltLedges, SET_FRAMES, stiltArtReady, type StiltDecor, type StiltLedge } from '../w6StiltArt.ts';
 import { DECK } from '../w6Deck.ts';
 import { FOOT, type Stilt } from '../w6Stilt.ts';
+import { GrayShallows } from '../grayShallows.ts'; // [ENG-W6MUD]
 
 /** the school: how near they notice him, how he has to be swimming, how far behind him the first comes and each after it (frames) */
 export const SCHOOL = { see: 420, from: 110, after: 0.45, first: 8, each: 5, top: 620, circle: 74, home: 90 } as const;
@@ -84,6 +85,9 @@ export class OpenWaterPiece implements StagePiece {
   private crownN = 0;
   private readonly drops = Array.from({ length: DROPS }, () => ({ x: 0, y: 0, vx: 0, vy: 0, at: -9, up: false, s: 1, end: 0 }));
   private bubbleT = 0;
+  /** [ENG-W6MUD] gray with a floor close under it bubbles (grayShallows.ts) */
+  readonly shallows: GrayShallows;
+  private readonly frontOf = (i: number): number | undefined => this.front(i);
   private rippleT = 0;
   private wetAt = NaN;
   private still = 0;
@@ -122,6 +126,7 @@ export class OpenWaterPiece implements StagePiece {
       // (a taller stand is behind a lower one: its posts first)
     }).sort((a, b) => a.post.top - b.post.top);
     this.mudAt = this.rows.map(() => NaN);
+    this.shallows = new GrayShallows(stage, this.rows); // [ENG-W6MUD]
     this.gaps = this.rows.flatMap((r) => {
       if (r.kind !== 'gray') return [];
       const tops = [...(r.roots ?? [])].sort((a, b) => a.x0 - b.x0), xs = [r.x0, ...tops.flatMap((q) => [q.x0, q.x1]), r.x1];
@@ -595,6 +600,7 @@ export class OpenWaterPiece implements StagePiece {
     }
     if (layer === 'world') this.drawCrowns(ctx, t, v);
     if (layer !== 'front') return;
+    this.shallows.draw(ctx, t, v, this.frontOf); // [ENG-W6MUD]
     const g = ctx.globalAlpha;
     for (const r of this.rings) {
       const u = (t - r.at) / 1.1;
