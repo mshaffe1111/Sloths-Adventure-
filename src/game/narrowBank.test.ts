@@ -16,7 +16,7 @@ import assert from 'node:assert/strict';
   decode() { return { then: (ok: () => void) => ok() }; }
 };
 const { setSkyHour } = await import('./skyHours.ts');
-const { bankOpen, drawBankArt, floorThrough, protoArtReady, setKitWorld, shadeSteps, GAPS_MENDED, pillarHold, soilOutline } = await import('./protoArt.ts');
+const { bankOpen, drawBankArt, floorThrough, protoArtReady, setKitWorld, shadeSteps, GAPS_MENDED, pillarHold, pitsOf, soilOutline } = await import('./protoArt.ts');
 const { END_H, END_TURF, endPieceIn, warmGround } = await import('./groundPaint.ts');
 type Platform = import('./types.ts').Platform;
 type Box = [number, number, number, number];
@@ -202,5 +202,20 @@ test('in an hour of its own (World 6, banks alone in deep gray water) no bank ge
       setSkyHour(stem);
       for (const width of [50, 70, 90, 130, 180, 240, 280, 319, 321, 400]) assert.ok(least(width) >= 0.5, `${stem}, ${width} wide: ${least(width).toFixed(2)} of its top`);
     }
+  } finally { setSkyHour(null); }
+});
+
+test('in an hour of its own, no pit is seen between a ledge and a pillar that hang in the air over a far floor (6-4: a brown block smeared across its sky); a real pit still is', () => {
+  const at = (x: number, y: number, width: number, height: number): Platform => ({ id: x, x, y, width, height, type: 'solid' }) as unknown as Platform;
+  // (6-4's own: the ledge and its step, the pillar, the sea's bed far under)
+  const air = [at(2420, 690, 120, 290), at(2540, 788, 110, 192), at(2890, 450, 240, 730), at(2150, 980, 630, 140), at(2840, 1310, 290, 400)];
+  const pit = [at(0, 800, 500, 900), at(500, 1000, 260, 700), at(760, 800, 500, 900)];
+  setKitWorld(6);
+  const across = (banks: Platform[]) => [...pitsOf(banks, []).values()].filter((o) => o.x0 < 2800 && o.x1 > 2700).length;
+  assert.ok(across(air) > 0, 'without the hour it is (and this test can see it)');
+  try {
+    setSkyHour('w6copper');
+    assert.equal(across(air), 0);
+    assert.equal(pitsOf(pit, []).size, 1, 'a floor sunk between two banks is a pit');
   } finally { setSkyHour(null); }
 });

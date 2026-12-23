@@ -4,6 +4,7 @@
  * makes a gradient, a filter or a clip (PERFORMANCE-RULES §2).
  */
 import { FLICKER_CLIPS } from './flickerClips.ts';
+import { layHour, skyHour, skyHourKey } from './skyHours.ts';
 import { FLICKER_ANIM_FPS, FLICKER_ANIM_H, FLICKER_SEQ } from './flickerAnimData.ts';
 
 /** w, h: its size in the world (px); ax, ay: the point it is placed by, a share of them */
@@ -74,7 +75,11 @@ function pod(g: G, w: number, h: number, lit: boolean) {
 }
 
 const baked = new Map<BugFrame, HTMLCanvasElement>();
+/** what is wood or shell takes the stage's hour, as every root round it does (skyHours.ts); what shines keeps its own colours */
+const IN_HOUR: ReadonlySet<BugFrame> = new Set(['rootBars', 'cord', 'boat']);
+let madeIn = '';
 function pic(name: BugFrame): HTMLCanvasElement | null {
+  if (madeIn !== skyHourKey()) { madeIn = skyHourKey(); for (const n of IN_HOUR) baked.delete(n); }
   const had = baked.get(name);
   if (had) return had;
   if (typeof document === 'undefined') return null;
@@ -84,6 +89,8 @@ function pic(name: BugFrame): HTMLCanvasElement | null {
   if (!g) return null;
   g.scale(DENSITY, DENSITY);
   PAINT[name](g, f.w, f.h);
+  const hour = IN_HOUR.has(name) ? skyHour() : null;
+  if (hour) layHour(g, hour.wood, 0, 0, f.w, f.h);
   baked.set(name, c);
   return c;
 }
