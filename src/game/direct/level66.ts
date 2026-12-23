@@ -126,8 +126,10 @@ export function build66(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
     const f = bank(460); flag(f[0] + 100); petal(f[0] + 230, 0);
     // ONE COMES TOWARD HIM: Flicker lights the way to a root and no more; past it there is a light of its own that goes to and fro, its bunch low on the water. He waits
     // on the root till it comes, gets into the front of it, and goes down under the bunch that rides behind
-    const [a] = gray('a', 1300, [['a', 270, easy ? 252 : 302], ['near', 1050, easy ? 166 : 200]], [['wait', 536, 124]]); pod(a + 32, 'a', [a - 200, a - 4], WATER - 110);
+    const [a] = gray('a', 1300, [['a', 270, easy ? 252 : 302], ['near', 1050, easy ? 166 : 200], ['far', 1204, easy ? 110 : 132]], [['wait', 536, 124]]); pod(a + 32, 'a', [a - 200, a - 4], WATER - 110);
     bunch(a + 1160, LOW, { light: 'near' }); drift('near', -265);
+    // (the first low one that moves: whoever dives while it is still going comes up past its light, and there is a still pool by the bank to come up in. It costs him a way, not a try)
+    bunch(a + 1234, HIGH, { light: 'far' });
     const g = bank(440); flag(g[0] + 110); petal(g[0] + 270, 0);
     // LEAVE HIM OR BRING HIM: four pale roots go on over the dark (quicker; a miss is a heart), and there is a pod (stop, then swim). Both ways are a way
     const [c] = gray('b', 1330, [['b', 600, easy ? 538 : 645]], [['isle', 980, 220]]); pod(c - 40, 'b', [c - 150, c - 4]);
