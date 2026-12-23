@@ -12,6 +12,8 @@
  * EACH SIDE HAS ITS OWN BROWSER (REL-51, 12-22). In one browser the sides share one store of unpacked pictures (512 MB in all): three games
  * overfilled it, Chrome dropped sheets and unpacked them again in the frame that drew them, and 5-1 showed 100 to 206 ms frames at the same
  * places every walk (Flicker's sheet at x 24,526) that no walk with one page open has. A phone plays one page.
+ * A SHORTER WALK GOES ROUND AGAIN until the longest is done (REL-51, 12-23): left standing, it gave the longest one's last part the machine to
+ * itself, and 5-7 (10,001 frames beside 4-3's 2,106) read 1.23x where the part they shared read 1.38x.
  * A software renderer: read one side against another, never the ms alone. Compare a stage twice with itself to tell its own slow frames (the
  * same place both times) from the machine's.
  */
@@ -60,7 +62,7 @@ const pages = await Promise.all(who.map(async (w) => {
 }));
 for (const q of pages) console.log(q.name, q.id, how, JSON.stringify(q.info));
 const n = Math.max(...pages.map((q) => q.info.frames));
-for (let i = 0, t = 0; i < n; i += BLOCK, t++) for (let k = 0; k < pages.length; k++) { const q = pages[(k + t) % pages.length]; if (i < q.info.frames) q.r.push(...await q.p.evaluate(([a, c]) => window.__pair(a, c), [i, BLOCK])); }
+for (let i = 0, t = 0; i < n; i += BLOCK, t++) for (let k = 0; k < pages.length; k++) { const q = pages[(k + t) % pages.length]; const lap = Math.floor(q.info.frames / BLOCK) * BLOCK || q.info.frames, j = i % lap; if (i && !j) await q.p.evaluate(() => { for (let g = 0; g < 45; g++) window.__pair(0, 1); }); q.r.push(...await q.p.evaluate(([a, c]) => window.__pair(a, c), [j, BLOCK])); }
 const at = (a, f) => [...a].sort((x, y) => x - y)[Math.min(a.length - 1, Math.floor(a.length * f))];
 const sizes = pages.map((q) => [...new Set(q.r.map((x) => x[4]))]);
 if (new Set(sizes.flat()).size !== 1) { console.log(`${how} REFUSED: drawn at different sizes: ${pages.map((q, i) => `${q.name} ${sizes[i].join(' ')}`).join('; ')}`); process.exitCode = 3; }
