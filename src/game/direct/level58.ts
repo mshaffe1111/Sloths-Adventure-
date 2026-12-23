@@ -51,7 +51,7 @@ export const PACE = 218;
  *  (108 px edge to edge; the maker's fair most is 110) */
 const APART = 170, CHAIN = 190, FULL = 204, OFF = 74, W = MOON5_STEP.w;
 /** how long after the one before it each flower of the wave opens (s, Normal): he may set off in a fifth of a breath or a little more */
-const WAVE = 1.1;
+const WAVE = 1.35;
 /** an islet's width: a flower's foot and room for him beside it */
 const ISLE = 90;
 /** a petal floats this far over its floor (lay.ts PETAL_UP) */
@@ -101,18 +101,20 @@ export function build58(s: Setting): { layout: DirectLayout; marks: Marks58 } {
    * the first two, which share the one on the bank he sets off from. Each flower opens `later` s after the one before it: the next one opening is
    * his cue, and nothing between is a rest. The flowers between stand on thin banks far under the gaps; the last one stands on the far bank
    */
-  const chain = (kinds: string, ys: number[], later: number, farY: number, far: number) => {
-    const apart = easy ? APART : CHAIN, near = x - ISLE / 2, y0 = b.floors![b.floors!.length - 1].y - DOWN, st = run(kinds, ys, apart);
+  const chain = (kinds: string, ys: number[], later: number, farY: number, far: number, o: Partial<MoonRow> = {}) => {
+    const apart = easy ? APART : CHAIN, near = x - ISLE / 2, y0 = b.floors![b.floors!.length - 1].y - DOWN, before = b.petals!.length, st = run(kinds, ys, apart);
+    // (a petal straight over every other step: over a rising row the good line is the hop itself)
+    b.petals!.length = before; st.forEach((q, i) => { if (i % 2 === 0 && i < 4) petal(q.x, ys[i], 120); });
     const lit = (k: number) => (((-later * k) / breathOf(s)) % 1 + 1) % 1;
-    flower(near, y0, st.slice(0, 2), { pool: { x0: near - 80, x1: st[1].x + 85 } });
+    flower(near, y0, st.slice(0, 2), { ...o, pool: { x0: near - 80, x1: st[1].x + 85 } });
     for (let k = 2; k < st.length - 1; k++) {
       const foot = st[k].x + apart / 2, y = ys[k] + 150;
       floor(foot - 40, foot + 40, y);
-      flower(foot, y, [st[k]], { phase: lit(k - 1), pool: { x0: st[k].x - 85, x1: foot + 85 } });
+      flower(foot, y, [st[k]], { ...o, phase: lit(k - 1), pool: { x0: st[k].x - 85, x1: foot + 85 } });
     }
     // (Easy's hops are shorter: its far bank begins sooner, and ends where Normal's does)
     const wide = far + (easy ? kinds.length * (CHAIN - APART) : 0), last = st[st.length - 1];
-    flower(x + 50, farY, [last], { phase: lit(st.length - 2), pool: { x0: last.x - 85, x1: x + 130 } });
+    flower(x + 50, farY, [last], { ...o, phase: lit(st.length - 2), pool: { x0: last.x - 85, x1: x + 130 } });
     bank(wide, farY);
   };
 
@@ -215,9 +217,9 @@ export function build58(s: Setting): { layout: DirectLayout; marks: Marks58 } {
     b.x1 = x;
   }
   if (easy) road(4 * (FULL - APART), 930);
-  // one broad bank (a rest from both sides); then the light goes ahead of him for the first time, three steps: the wave of the full ask, small
-  road(560, 935, 380); petal(x - 460, 935); petal(x - 260, 935); petal(x - 90, 935); heart(x - 400, 935);
-  chain(easy ? 'lbl' : 'lll', [938, 950, 966], 1.1, 984, 200); heart(x - 80, 984);
+  // one broad bank (a rest from both sides); then the light goes ahead of him for the first time, three steps of light and two whole ones: the wave of the full ask, small
+  road(560, 935, 380); petal(x - 480, 935); petal(x - 320, 935); petal(x - 40, 935); heart(x - 400, 935);
+  chain(easy ? 'lblbb' : 'lllbb', [932, 940, 950, 960, 970], 1.1, 984, 200); flag(x - 70, 984);
   road(70, 1100); road(70, 1215);
 
   // 6 THE DARK FLOWER, the lowest place
@@ -264,7 +266,7 @@ export function build58(s: Setting): { layout: DirectLayout; marks: Marks58 } {
   };
   road(340, 1120, 220); petal(x - 200, 1120);
   wave([['bllb', [1095, 1048, 1060, 1010], 1008], ['llb', [1015, 965, 940], 944], ['llb', [952, 900, 878]]], 1120);
-  road(200, 878); petal(x - 110, 878); heart(x - 60, 878); road(240, 890, 130); petal(x - 60, 890);
+  road(200, 878, 60); petal(x - 60, 878); road(240, 890); petal(x - 60, 890); heart(x - 130, 890);
   {
     const lip = x;
     b.pads = [{ id: 'five', at: ([[884, 0], [834, 4], [876, 1, true], [812, 6], [846, 2]] as Array<[number, number, true?]>).map(([y, n, w], i) => ({ x: lip + 66 + 110 * i, y: Y(y), n, ...(w ? { with: true as const } : {}) })) }];
@@ -276,15 +278,15 @@ export function build58(s: Setting): { layout: DirectLayout; marks: Marks58 } {
   // THE WAVE, the hardest place: five flowers open one after another down the valley, and six steps are there in their light alone, over a real
   // drop, with nothing to rest on. He goes with the light, neither ahead of it nor behind. (Easy: every other step is whole)
   marks.crux = x;
-  chain(easy ? 'lblblbl' : 'lllblll', [780, 756, 732, 708, 684, 660, 636], WAVE, 610, 250); flag(x - 125, 610);
+  chain(easy ? 'lblblb' : 'llllll', [778, 750, 722, 694, 666, 638], WAVE, 610, 250, { onward: true }); flag(x - 125, 610);
   wave([[easy ? 'sbb' : 'ssb', [602, 550, 504]]], 610, easy ? APART : 200);
   // (Easy's hops are shorter: its bank begins where Normal's does)
   if (easy) { floor(x, x + 90, 508); x += 90; }
-  road(200, 508, 60); petal(x - 70, 508);
+  road(260, 508, 160); petal(x - 190, 508);
 
   // 8 WHERE SHE STOPPED
   beat('8 where she stopped');
-  road(200, 443); petal(x - 100, 443); heart(x - 40, 443);
+  road(160, 443); petal(x - 100, 443);
   marks.carving = x + 170;
   b.carvings = [{ x: marks.carving, floor: Y(483), warn: 'look' }];
   road(560, 483); road(260, 455); road(700, GREAT);
@@ -304,7 +306,7 @@ export function build58(s: Setting): { layout: DirectLayout; marks: Marks58 } {
   x += n * 100;
   const top = GREAT - up * (n - 1);
   // (a broad bank, a screen of it past the door: the door stands in the middle of the picture, clear of the corner's button)
-  road(260, top, 130); petal(x - 190, top); road(1000, top - 50); const door = x - 640;
+  road(260, top, 90); petal(x - 240, top); road(1000, top - 50); const door = x - 640;
 
   // (Easy: a heart by every flag, on the side of it no petal floats)
   const petals = beats.flatMap((q) => q.petals ?? []) as Row[];

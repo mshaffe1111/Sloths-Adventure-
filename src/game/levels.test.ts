@@ -60,7 +60,7 @@ test('ascent stages get taller by world', () => {
  * both settings, jumping at every rhythm and turning back, and no drop he can reach, nothing that hurts, nothing that breaks for good. The
  * 2300 does not move, and every other stretch of every stage is held to it. A row whose flags have moved is red too
  */
-const SAFE_STRETCH: ReadonlyArray<{ id: string; x0: number; x1: number }> = [{ id: '5-8', x0: 23647, x1: 27277 }];
+const SAFE_STRETCH: ReadonlyArray<{ id: string; x0: number; x1: number }> = [{ id: '5-8', x0: 23637, x1: 27307 }];
 
 /**
  * the flag gaps a player walks (ENG-TESTS): along x from the stage's left edge; or, on a stage whose flags carry `order` (a LOOP,

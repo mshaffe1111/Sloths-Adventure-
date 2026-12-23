@@ -134,6 +134,26 @@ for (const s of BOTH) {
   });
 }
 
+test('a wave of light (`onward`, 5-8\'s, the lead 2026-12-22) is judged the way he goes, from the same 15% of a breath, and only with a flag on its far bank; planted: the flag gone, the word gone, the light too slow, RED', () => {
+  const P = breathOf('normal'), lay = (later: number, word: boolean, flags: Array<{ x: number; y: number }>) => {
+    let id = 1;
+    const bank = (x0: number, x1: number, y = 900) => ({ id: id++, x: x0, y, width: x1 - x0, height: 400, type: 'solid', style: 'moss_stone' }) as Platform;
+    // (six light steps, 190 px apart, over a drop, a flower for each but the first two; before it the first breath over solid ground)
+    const xs = Array.from({ length: 6 }, (_, i) => 1121 + i * 190), platforms = [bank(0, 1000), bank(2190, 3000), ...xs.slice(2, 5).map((x) => bank(x + 60, x + 130, 1050))];
+    const rows: MoonRow[] = [{ x: 200, floor: 900, steps: [{ x: 300, y: 842 }] }, ...[[0, 1], [2], [3], [4], [5]].map((of, k): MoonRow => ({
+      x: k === 0 ? 955 : k === 4 ? 2240 : xs[of[0]] + 95, floor: k === 0 || k === 4 ? 900 : 1050, phase: (((-later * k) / P) % 1 + 1) % 1, pool: { x0: 900, x1: 2400 },
+      steps: of.map((i) => ({ x: xs[i], y: 880, only: 'light' as const })), ...(word ? { onward: true as const } : {}),
+    }))];
+    return moonFaults(layMoons(rows, platforms, () => id++, 'normal'), platforms, { width: 3000 }, 'normal', undefined, undefined, flags).join('; ');
+  };
+  const flag = [{ x: 2400, y: 900 }];
+  assert.equal(lay(1.35, true, flag), '');
+  assert.match(lay(1.35, true, []), /its far bank carries no flag/);
+  assert.match(lay(1.35, true, [{ x: 500, y: 900 }]), /its far bank carries no flag/, 'the flag before it does not count');
+  assert.match(lay(1.35, false, flag), /he may set off to cross them in 0% of a breath/, 'without the word it is judged both ways, as every run is');
+  assert.match(lay(1.7, true, flag), /under 15%/, 'the 15% stays, the way he goes');
+});
+
 test('the maker refuses a bad row: each fault, planted', () => {
   const F = 900;
   const lay = (rows: MoonRow[], gap?: [number, number], bark: Array<[number, number, string?]> = [], roomOf?: (x: number, y: number) => number, way: 1 | -1 = 1) => {
