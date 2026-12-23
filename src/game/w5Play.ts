@@ -22,7 +22,7 @@ import { drawFigure, warmFigure } from './figuresLook.ts'; // ENG-W5T
 import { WALL_H } from './physics.ts';
 // ── ENG-W5H ──
 import { W5Moon } from './w5Moon.ts';
-import { drawMoonBack, drawMoonFront, warmMoonArt } from './w5MoonLook.ts';
+import { drawMoonBack, drawMoonFront, drawMoonPosts, warmMoonArt } from './w5MoonLook.ts';
 import { W5Rooms, type MissWhy, type RoomBox, type RoomPiece } from './w5Rooms.ts';
 import { setSilkCeiling } from './hungSilk.ts';
 import { drawCrowd, drawHolds, drawRoomsBack, drawRoomsFront } from './w5RoomsLook.ts';
@@ -267,20 +267,17 @@ export class W5Play {
     if (w5.followers?.length || w5.dining?.length || w5.cushions?.length) { this.chairs = new ChairsPlay(w5, platforms); w5bArtReady(); } // ENG-W5C
     this.shySt = (w5.shy ?? []).map(() => ({ open: 1, shut: false }));
     this.trolleyPl = (w5.trolleys ?? []).map((tr) => ({ body: platforms.find((q) => q.id === tr.body), seat: platforms.find((q) => q.id === tr.seatId) }));
+    (w5.trolleys ?? []).forEach((tr, i) => { const q = this.trolleyPl[i].body; if (q && tr.rail) q.over = true; });
     this.placeTrolleys();
     for (const tr of w5.trolleys ?? []) { const q = tr.rail && platforms.find((f) => f.id === tr.rail!.plank); if (q) q.broken = true; } // ENG-W5G: the level check's plank
     if (w5.rude) this.rude = new RudePlay(w5.rude, platforms); // ENG-W5G
     // ── ENG-W5H ──
     this.moon = w5.moons?.length ? new W5Moon(w5.moons, platforms) : null;
     this.rooms = w5.rooms ? new W5Rooms(w5.rooms, platforms) : null;
-    const rooms = this.rooms?.row.rooms, hold = rooms ? platforms.filter((q) => q.type === 'solid' && !q.broken && !q.soft && !q.pad && q.width > 60) : [];
-    setSilkCeiling(rooms ? (x, y) => {
-      const over = Math.max(-Infinity, ...hold.filter((q) => x > q.x && x < q.x + q.width && q.y + q.height < y - 40).map((q) => q.y + q.height));
-      const room = rooms.find((r) => x > r.x0 && x < r.x1 && y > r.top - 20 && y < r.bottom + 20)?.top ?? y - 420;
-      return over > room ? { top: over - 6, loose: false } : { top: room, loose: true };
-    } : null);
+    const hold = this.rooms ? platforms.filter((q) => q.type === 'solid' && !q.broken && !q.soft && !q.pad && q.width > 60).map((q) => ({ x0: q.x, x1: q.x + q.width, under: q.y + q.height - 6 })) : [];
+    setSilkCeiling(this.rooms ? (x, y) => { let top = -Infinity; for (const q of hold) if (x > q.x0 && x < q.x1 && q.under < y - 46 && q.under > top) top = q.under; return top; } : null);
     if (this.moon) {
-      this.moon.stacked = !!rooms;
+      this.moon.stacked = !!this.rooms;
       this.roomPieces.push(this.moon);
       warmMoonArt(w5.moons!.some((q) => q.dark));
     }
@@ -854,6 +851,7 @@ export class W5Play {
       }
       ctx.restore();
     }
+    if (this.moon) drawMoonPosts(ctx, this.moon, view, this.w5.light); // (a step's post stands behind the floors: a bough hangs in front of it)
   }
 
   /** how much of the gold light there is now (0 .. 1) */

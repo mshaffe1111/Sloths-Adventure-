@@ -1723,6 +1723,7 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
     return (hopsMemo = h);
   };
   const windRead: WindLaneRead[] = [];
+  const carriesLight = !!(stage as { proto?: { lantern?: unknown } }).proto?.lantern;
 
   // zones (Worlds 3 and 4): a rhythm that can always be waited out, a hop that is possible in either state, nothing hostile or
   // risky standing inside one
@@ -1753,6 +1754,8 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
         const y = (lip.y + solids[i].y) / 2;
         if (solids[i].x + solids[i].width > reach) { reach = solids[i].x + solids[i].width; lip = solids[i]; }
         if (gap <= 24) continue;
+        // (a stage with a carried light, the jar of the lantern run (protoStage.ts ProtoExtras.lantern): the light is where he is)
+        if (carriesLight) continue;
         if ((z.lights ?? []).some((l) => Math.abs(l.x - mid) <= 120 && l.r >= 150)) continue;
         if (beadRooms().some((b) => mid >= b.box.x0 && mid <= b.box.x1 && y >= b.box.y0 && y <= b.box.y1 && b.lights(mid, y))) continue;
         errors.push(`${at}: a ${Math.round(gap)}px gap at x=${Math.round(mid)} has no light on it`);
@@ -1786,7 +1789,8 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
     for (const e of keepsClear(z) ? stage.enemies : []) {
       if (e.x > z.x0 - 30 && e.x < z.x1 + 30 && e.y > (isDamaging(z) ? z.baseY - 150 : z.top) && e.y < z.bottom + 60) errors.push(`enemy #${e.id} stands inside the ${at}`);
     }
-    for (const c of keepsClear(z) ? stage.checkpoints ?? [] : []) {
+    // (a flag in the dark cannot be seen, but on a stage with a carried light: it is lit as he comes to it)
+    for (const c of keepsClear(z) && !(z.kind === 'dark' && carriesLight) ? stage.checkpoints ?? [] : []) {
       if (c.x > z.x0 && c.x < z.x1 && c.y > z.top && c.y < z.bottom) errors.push(`a checkpoint flag stands inside the ${at}`);
     }
     // every gap the zone covers: a plain jump must cross it, and a headwind must still leave the double jump a way over

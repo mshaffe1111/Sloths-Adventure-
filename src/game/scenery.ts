@@ -7,9 +7,11 @@
  */
 import { backdropHidden, drawOpen, openBoxes } from './backdropOpen.ts'; // ENG-W5G
 import { dropSoft, stampSoft } from './softStamp.ts';
+import { newStillView, stillView } from './stillView.ts';
 import { getSceneSeed, onSceneSeedChange } from './sceneSeed.ts';
 import { canvasLost } from './canvasLost.ts';
 import { fitInkRow, inkTop } from './stripInk.ts';
+import { drawAside, letAsideGo, makeHalf } from './stripAside.ts';
 import { drawPaintedLeaf } from './leafSprites.ts';
 import { drawPetal } from './petalSprites.ts';
 import { renderLifeBack, renderLifeFront } from './life.ts';
@@ -2094,7 +2096,7 @@ export function layRise(c: CanvasRenderingContext2D, img: Layer, rise: Layer, x:
     c.save();
     c.translate(x, flip ? y - h : y);
     if (flip) c.scale(1, -1);
-    c.drawImage(rise, 0, 0, layerWpx(rise), layerH(rise), 0, -h, w, h);
+    drawAside(c, rise, layerWpx(rise), layerH(rise), 0, -h, w, h);
     c.restore();
   }
 }
@@ -2195,6 +2197,8 @@ function makeFit(img: HTMLImageElement, sky: Layer | null, pitch: number, dh: nu
     if (!part) {
       dropGoing();
       going = part = { img, key, cv, n: 0 };
+      // (the strip's half, where it is cut from that, has this turn to itself: stripAside.ts)
+      if (makeHalf(img, bw, d)) return null;
     }
     const at = (n: number) => Math.round((bw * n) / FIT_SLICES);
     c.save();
@@ -2203,8 +2207,9 @@ function makeFit(img: HTMLImageElement, sky: Layer | null, pitch: number, dh: nu
     c.clip();
   }
   // (the same two draws drawStrip made every frame, in the same order: the strip, then its sky fading into its top)
-  c.drawImage(img, 0, 0, layerWpx(img), layerH(img), 0, oy, bw, d);
-  if (sky) c.drawImage(sky, 0, 0, layerWpx(sky), layerH(sky), 0, oy + skyY, bw, sh);
+  // (from its copy unpacked off the main thread, the same px: stripAside.ts)
+  drawAside(c, img, layerWpx(img), layerH(img), 0, oy, bw, d);
+  if (sky) drawAside(c, sky, layerWpx(sky), layerH(sky), 0, oy + skyY, bw, sh);
   else if (stripUp) carryUp(c, img, stripUp, oy, bw, d);
   // the grade, laid over the strip's own pixels only: a layer graded so and drawn over a graded layer is the same picture as the grade
   // laid over both afterwards (premultiplied "over" is linear), so the full-screen fill is not needed over a frame of fitted strips
@@ -2678,8 +2683,10 @@ function spareFits(im: Layer, n: number, grade?: string): void {
   for (const f of list) if (!live!.includes(f)) freeFit(f);
   fits.set(im, live!);
 }
+/** a set's copies unpacked aside are let go (stripAside.ts) */
+const letSetGo = (s: PaintedSet): void => { for (const im of [s.far, s.mid, s.near, s.sky, s.midup]) letAsideGo(im); };
 // (a set let go by paintedBackdrops.ts, a new stage's start or a third world's: its fits with it)
-onSetGone((set) => { for (const im of [set.far, set.mid, set.near]) if (im) freeFits(im); });
+onSetGone((set) => { for (const im of [set.far, set.mid, set.near]) if (im) freeFits(im); letSetGo(set); });
 function freeFits(im: Layer): void {
   for (const f of fits.get(im) ?? []) freeFit(f);
   if (going?.img === im) dropGoing();
@@ -2848,6 +2855,8 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
         fitSliced = !warming && (away || has);
         const m = planned(q, g);
         fitSliced = false;
+        // (every fit of it is cut: its unpacked copies go. Under the title card the lighter picture steps' are still to come: stageReady.ts)
+        if (m === 'fit' && !warming && !going) letSetGo(q);
         if (wait) fitBudget = kept;
         return m;
       };
@@ -3004,8 +3013,11 @@ export function liftUnderVignette(a: number, x: number, y: number, vw: number, v
 }
 let vigPic: HTMLCanvasElement | null = null;
 let vigKey = '';
+const vigView = newStillView();
 /** the screen-edge darkening's picture for a view: painted once into a small canvas (smooth, so it needs no detail), to be stretched over it */
-function vignettePic(col: string, vw: number, vh: number): HTMLCanvasElement | null {
+function vignettePic(col: string, viewW: number, viewH: number): HTMLCanvasElement | null {
+  // (in shares of the view: kept while the camera opens wider or comes back, stillView.ts)
+  const { vw, vh } = stillView(vigView, viewW, viewH);
   const key = `${col}|${Math.round(vw)}x${Math.round(vh)}`;
   const bw = Math.max(16, Math.round(vw / 8));
   const bh = Math.max(16, Math.round(vh / 8));

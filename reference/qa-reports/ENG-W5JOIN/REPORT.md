@@ -281,6 +281,18 @@ With ENG-W5D; the test is not to be loosened.
 **The suite on 2aefee463** (stopped at 917 of 1,099 files, when the head it judged was no longer the one to judge): red only heroMidRead (cured, job 1), w5ReachPieces 8 (below) and the old pieces' cases (gone, job 4).
 **w5ReachPieces 8, open:** its planted fault bites on no level today, so the test cannot prove itself. ENG-W5D's; the lead: find the place where the rule still decides, never a softer assertion.
 
+### Joined on the way to J9 (each with its lock against the join before it: 3,264 builds, all 102 stages, 16 layouts, both settings)
+| tip | what came in | lock |
+|---|---|---|
+| a99f7d30b | the pieces no level lays, out | nothing moved |
+| 0aaf516d3 | Dot's thirteen lines out; ENG-W5D 33b6c0d81 (floorsee's shut floors, a limb with no backdrop, a narrow top holds him: 5-2's settee) | nothing moved |
+| 2ea22faa8 | ENG-BOTS2's old-leap line (the 200 recorded runs: as recorded); DIRECT-57's 5-7 dfc130951; verdicts asks 6-7 | only 5-7 |
+| c0f8c3eef | ENG-BOTS2's view of Dot's flights | nothing moved |
+| 6fbfa2140 | DIRECT-58's 5-8 5e2931f05 (clash in w5Play drawDrift: the moon's posts in, the old petals and spiders stay out) | only 5-8 |
+| 59bb735ce | DIRECT-58's 4-9 petals 84b487c76 | only 4-9, its petals |
+| 848a662a7 | DIRECT-58's 2f2e03e4e (5-8's light by the door), hand 1.1, the butlers' swings on silk aef955759 ddcdf57c0; five test files ask the played stages, 8-4 in them | nothing moved |
+| 8eed7c84d | ENG-STEPFOOT's cart camera ad5a78e43 | nothing moved |
+
 ## J7.1: `1e98c9f6942d09bb6448e080625ad0e476ec8283`
 **What is in it, on J7:** 5-5 0ea1d80d5, 5-6 507304ec2, 5-7 3f1e67360, 5-8 8b650b261, 5-9 8eefa1f70; ENG-W5D's df3418c8e (no card over a live danger) and 46afd8456 (the door's words); ENG-LIGHT's
 36a81ecbe; REL-51's c3918fa2f with e3d276853 (the change of light, one strip at a time); ENG-LAIRDRAW's f6bf2c2d0; and this lane's medals, 2-8's flags, the 25 test files and the cures below.
