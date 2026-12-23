@@ -40,6 +40,7 @@ import type { LostPlace } from '../lostWatch.ts';
 import { railEnds, railFaults, railY } from '../predators/rail.ts';
 import { HUSH, hushFaults, lanternPost, type Border, type Lantern, type LeafStrip } from '../hush.ts';
 import { FIND_BY_ID } from '../finds.ts';
+import { PLAIN_FINDS } from '../plainFindArt.ts'; // (ENG-W6LIGHTS)
 import { lampFaults } from '../lampCheck.ts';
 import { panelFaults, type PanelSpot } from '../stagePanel.ts';
 import { STAGE_PANELS } from '../storyStage.ts';
@@ -96,13 +97,13 @@ const PHYS_RUN = PHYS.maxRun;
 import { lipFaults } from '../mossReach.ts';
 import { skillGuaranteedAt } from '../skills.ts';
 import { LIGHT_KIND, lightFaults, lightMoment, lightSourceFaults, type LightBy, type LightKind, type LightMoment, type LightStop } from '../w5LightRow.ts'; // (ENG-LIGHT)
-import { CLAW_THICK, clawFeet, clawGrown, clawRootFaults, clawStilts, clawTops, layStilts, stiltFaults, type ClawMove, type ClawRoot, type ClawRootRow, type StiltRow } from '../clawRoot.ts'; // (ENG-W6CLAW)
+import { CLAW_THICK, clawFeet, clawGrown, clawRootFaults, clawStilts, clawTops, layStilts, stiltFaults, treeUp, type ClawMove, type ClawRoot, type ClawRootRow, type StiltRow } from '../clawRoot.ts'; // (ENG-W6CLAW)
 import { GRAY_PRICE, ROOT_UNDER, WATER_SHAKE, waterFaults, type OpenWaterRow } from '../openWater.ts'; // (ENG-SWIM)
 import { swimsGray } from '../waterLight.ts'; // (ENG-W6A)
 import { strokeFaults, type StrokeRow } from '../stroke.ts'; // (ENG-W6STROKE)
 import { RINGS_SEEN, ringsFaults, type RingsRow } from '../ringsUp.ts'; // (ENG-W6A)
 import { thornFaults, type ThornRow } from '../thornBed.ts'; // [ENG-W6TIDE]
-import { firefliesFaults, FIREFLIES_MOMENTS, layBars, nightZones, type FirefliesLaid, type FirefliesRow } from '../fireflies.ts'; // (ENG-W6LIGHTS)
+import { firefliesFaults, FIREFLIES_MOMENTS, layBars, nightZone, type NightRow, type FirefliesLaid, type FirefliesRow } from '../fireflies.ts'; // (ENG-W6LIGHTS)
 import { plankFault } from '../plankWalk.ts'; // (the plank walk, ENG-W6BASKET)
 import { BASKET_MOMENTS, basketFaults, layQueues, type LunchRow, type SitRow } from '../basketRow.ts'; // (ENG-W6BASKET)
 import { V_MOMENTS, vFaults, type VRow } from '../theV.ts'; // (ENG-W6A)
@@ -110,10 +111,11 @@ import { digPlatform, mudFaults, mudMoments, type Dig, type DigRow } from '../so
 import { dotFaults, dotMoments, type DotRow } from '../dotPlace.ts'; // (ENG-W6MUD)
 import { jackFaults, jackMoments, type JackRow } from '../jackfruit.ts'; // (ENG-W6MUD)
 import { bellFaults, bellMoments, type BellRow } from '../lunchBell.ts'; // (ENG-W6MUD)
+import { printFaults, type PrintRow } from '../footprints.ts'; // (ENG-W6MUD)
 import { deedFaults } from '../teachLines.ts'; // (ENG-W6MUD)
 import { alongFaults, type LookAlongRow } from '../lookAlong.ts'; // [ENG-W6TIDE]
 import { BUCKET, bucketCount, bucketFaults, bucketY, WHEEL, wheelFaults, type BucketLaid, type BucketRow, type WheelLaid, type WheelRow } from '../wheels.ts'; // [ENG-W6TIDE]
-import { deckAt, FLOATS, rowOf, tideFaults, tideMomentNames, topMark, wheelTurned, type TideLaid, type TideRow } from '../tide.ts'; // [ENG-W6TIDE]
+import { deckAt, FLOATS, lowMark, mastFloors, rowOf, tideFaults, tideMomentNames, topMark, wheelTurned, type TideLaid, type TideRow } from '../tide.ts'; // [ENG-W6TIDE]
 import { lastOf, lightOf, roofFaults, roofMomentNames, vineOf, type InDark, type RoofLeaf, type RoofLeafRow } from '../roofLeaf.ts'; // (ENG-W6LEAF)
 import { layNeighbours, neighbourMoments, type HerdRow, type NeighbourRow } from '../neighbours.ts'; // (ENG-W6HERD)
 // (ENG-W5D: the feast at bug size)
@@ -469,6 +471,8 @@ export interface Beat extends Omit<FeastBeat, 'cloths'>, Omit<RudeBeat, 'cloths'
   /** FIREFLIES AND THE POD-LANTERNS (fireflies.ts, ENG-W6LIGHTS): how dark the beat is, bunches that scatter at a touch and come home to a still sloth,
    *  lanterns he calls Flicker into by standing still, Flicker going first, and the place they settle on him. Checked (firefliesFaults) */
   fireflies?: FirefliesRow;
+  /** THE NIGHT over the beat (fireflies.ts, ENG-W6LIGHTS): one row, how dark it is with every firefly at home */
+  nights?: NightRow[];
   /** TWO IN ONE BASKET (basketRow.ts, ENG-W6BASKET): a stretch the otters watch by turns, its open baskets, and its queue for the spear. Checked
    *  (basketFaults): hidden before the first look, somebody he can see, out and into the next one between two looks, one clock for "freeze" and "move" */
   lunch?: LunchRow[];
@@ -486,6 +490,8 @@ export interface Beat extends Omit<FeastBeat, 'cloths'>, Omit<RudeBeat, 'cloths'
   jackfruit?: JackRow[];
   /** THE LUNCH BELL, far off, once, as he passes or once a moment has come; `birds`: the birds go quiet with it (lunchBell.ts). Checked (bellFaults) */
   bell?: BellRow;
+  /** HIS FOOTPRINTS stay in this stretch, where he really stepped (footprints.ts). Checked (printFaults) */
+  prints?: PrintRow[];
   // [/ENG-W6MUD]
   /** WATER TO A MARK (tide.ts, ENG-W6TIDE): a body of water that rises or sinks to a mark because he did something, and rests there; what floats on it.
    *  Checked (tideFaults) at every mark: a way out of it, no flag left under it, no float against a roof, nobody stranded as it sinks */
@@ -509,8 +515,9 @@ export interface Beat extends Omit<FeastBeat, 'cloths'>, Omit<RudeBeat, 'cloths'
    *  bank's lip and the arches are worked out: herdPlan(row, easy). Checked with the neighbours */
   herds?: HerdRow[];
   // [/ENG-W6HERD]
-  /** a story find (finds.ts id): hidden by a fern unless it is a note or the snail, by its own kind (as every generated stage lays it) */
-  finds?: Array<Spot & { id: string }>;
+  /** a story find (finds.ts id): hidden by a fern unless it is a note or the snail, by its own kind (as every generated stage lays it).
+   *  `plain` (ENG-W6LIGHTS): it lies in plain sight as itself, `floor` its foot, taken at a touch: for a place where he cannot crouch, the water above all */
+  finds?: Array<Spot & { id: string; plain?: true }>;
   /** the giants that walk this beat (gait.ts): move while one walks, be still when it stops */
   giants?: Giant[];
   /** glowworm threads (thread.ts: a row's `climb` makes it a climb he takes like any vine) and the fuses that light them */
@@ -1111,7 +1118,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const fireflies: FirefliesLaid[] = []; // (ENG-W6LIGHTS)
   const lunch: LunchRow[] = [], sitters: SitRow[] = []; // (ENG-W6BASKET)
   const theV: VRow[] = []; // (ENG-W6A)
-  const digs: Dig[] = [], dotRows: DotRow[] = [], jacks: JackRow[] = [], bells: BellRow[] = []; // (ENG-W6MUD)
+  const digs: Dig[] = [], dotRows: DotRow[] = [], jacks: JackRow[] = [], bells: BellRow[] = [], prints: PrintRow[] = []; // (ENG-W6MUD)
   const tides: TideLaid[] = [], wheels: WheelLaid[] = [], buckets: BucketLaid[] = [], lookAlong: LookAlongRow[] = [], thorns: ThornRow[] = []; // [ENG-W6TIDE]
   const roofs: RoofLeaf[] = [], inDark: InDark[] = []; // (ENG-W6LEAF)
   const slideRockRows: Array<{ x: number; drop?: number; beat: string }> = [];
@@ -1175,7 +1182,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     // (ENG-W6CLAW: its top is a floor like any other, or two with a tree between them)
     for (const { thick = CLAW_THICK, ...r } of b.clawRoots ?? []) {
       const tops = clawTops(r).map(([x0, x1]) => ({ id: pid++, x0, x1 }));
-      clawRoots.push({ ...r, id: tops[0]?.id ?? pid++, thick, tops });
+      clawRoots.push({ ...r, ...(r.stumps ? { stumps: r.stumps.map((q) => ({ ...q })) } : {}), id: tops[0]?.id ?? pid++, thick, tops });
       for (const t of tops) platforms.push({ id: t.id, x: t.x0, y: r.y, width: t.x1 - t.x0, height: thick, type: 'solid', style: 'log', art: 'claw' } as Platform);
       if (r.trunk) platforms.push({ id: pid++, x: r.trunk.x0, y: -600, width: r.trunk.x1 - r.trunk.x0, height: r.y + thick + 600, type: 'solid', style: 'log', art: 'claw' } as Platform);
       for (const q of r.stumps ?? []) platforms.push({ id: pid++, x: q.x0, y: r.y - q.up, width: q.x1 - q.x0, height: q.up + thick, type: 'solid', style: 'log', art: 'claw' } as Platform);
@@ -1270,6 +1277,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
       } as Zone);
     }
     for (const r of b.leads ?? []) leads.push({ ...r, beat: b.name });
+    for (const _n of b.nights ?? []) zones.push({ kind: 'dark', ...nightZone(b, L.height) }); // (ENG-W6LIGHTS)
     for (const d of b.dark ?? []) {
       zones.push({
         kind: 'dark', x0: d.x0, x1: d.x1, top: d.floor - 320, bottom: d.floor + 260, baseY: d.floor, dir: 1, period: 1, warn: 0, active: 1, force: 0, offset: 0, glow: true,
@@ -1472,7 +1480,8 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     //  rule as stageGenerator.ts addFinds; REL-0109, 3-5's keepsake)
     for (const f of b.finds ?? []) {
       const kind = FIND_BY_ID[f.id]?.kind;
-      pick({ type: 'find', findId: f.id, hidden: kind !== undefined && kind !== 'note' && kind !== 'snail', x: f.x, y: f.floor - 26 });
+      if (f.plain && !PLAIN_FINDS[f.id]) throw new Error(`direct level ${config.id}: beat '${b.name}': the find '${f.id}' lies in plain sight and has no picture of its own (plainFindArt.ts PLAIN_FINDS: ${Object.keys(PLAIN_FINDS).join(', ')})`); // (ENG-W6LIGHTS)
+      pick({ type: 'find', findId: f.id, hidden: !f.plain && kind !== undefined && kind !== 'note' && kind !== 'snail', ...(f.plain ? { plain: true as const } : {}), x: f.x, y: f.floor - 26 });
     }
     for (const s of b.says ?? []) {
       if (s.beforeX !== undefined && !(s.beforeX >= s.x)) throw new Error(`direct level ${config.id}: line '${s.text}' in beat '${b.name}': its beforeX ${s.beforeX} is under its x ${s.x} (it could never be said)`);
@@ -1492,11 +1501,14 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     }
     // (ENG-SWIM: open water, and the petals along a swim, laid where the row puts them)
     rings.push(...(b.rings ?? [])); // (ENG-W6A)
-    if (b.fireflies) fireflies.push({ ...b.fireflies, x0: b.x0, x1: b.x1 }); // (ENG-W6LIGHTS)
+    // [ENG-W6LIGHTS]
+    if ((b.nights?.length ?? 0) > 1) throw new Error(`direct level ${config.id}: beat '${b.name}' has ${b.nights!.length} nights: one`);
+    if (b.fireflies || b.nights?.length) fireflies.push({ ...b.fireflies, ...b.nights?.[0], x0: b.x0, x1: b.x1 });
+    // [/ENG-W6LIGHTS]
     lunch.push(...(b.lunch ?? [])); sitters.push(...(b.sits ?? [])); platforms.push(...layQueues(b.lunch ?? [], () => pid++)); // (ENG-W6BASKET: and the rafts he stands on)
     theV.push(...(b.theV ?? [])); // (ENG-W6A)
     // (ENG-W6MUD: each heap of mud a platform, solid till it is dug; a petal in it is laid as any petal)
-    dotRows.push(...(b.dot ?? [])); jacks.push(...(b.jackfruit ?? [])); if (b.bell) bells.push(b.bell);
+    dotRows.push(...(b.dot ?? [])); jacks.push(...(b.jackfruit ?? [])); if (b.bell) bells.push(b.bell); prints.push(...(b.prints ?? []));
     for (const r of b.digs ?? []) {
       digs.push({ ...r, plat: pid });
       platforms.push(digPlatform(r, pid++));
@@ -1514,7 +1526,13 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
         platforms.push({ id: pid, x: f.x, y: deckAt(f, topMark(t)), width: f.w, height: FLOATS[f.kind].h, type: 'solid', style: 'log', art: 'kit', rises: true } as Platform);
         return pid++;
       });
-      tides.push({ ...t, water: -1, floatIds });
+      const mastIds = (t.masts ?? []).map((m): [number, number] => {
+        const { lying, nest } = mastFloors(m);
+        platforms.push({ id: pid, ...lying, type: 'solid', style: 'log', art: 'kit', rises: true } as Platform, { id: pid + 1, ...nest, type: 'solid', style: 'log', art: 'kit', rises: true, broken: true } as Platform);
+        pid += 2;
+        return [pid - 2, pid - 1];
+      });
+      tides.push({ ...t, water: -1, floatIds, ...(mastIds.length ? { mastIds } : {}) });
       for (const [x, y] of t.petals ?? []) pick({ type: 'flower', botanicalVariant: 'hibiscus', x, y });
     }
     lookAlong.push(...(b.lookAlong ?? []));
@@ -1767,16 +1785,6 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   }
   // (a floor a laid lip's picture covers is the lip's own rock: its art, never a bank of earth; lipRocks)
   for (const q of lipRocks(floorPlats, gorge.lips)) q.art = 'lipRock';
-  // (ENG-W6CLAW: a marked root he cannot use as its row says)
-  const stiltRoots = layStilts(stiltRows, platforms, water, L.height);
-  for (const r of clawRoots) { if (r.grows) r.grown = clawGrown(r, stiltRoots, platforms); r.feet = clawFeet(r, platforms, water); if (r.trunk) r.stilts = clawStilts(r, platforms, water); }
-  { const bad = [...stiltFaults(stiltRoots), ...clawRootFaults(clawRoots, platforms, [
-    ...L.beats.flatMap((b) => [
-      ...(b.flags ?? []).map((q) => ({ what: 'a flag', x0: q.x, x1: q.x, y: q.floor })), ...(b.ferns ?? []).map((q) => ({ what: 'a fern', x0: q.x, x1: q.x, y: q.floor })),
-      ...(b.cloths ?? []).map((q) => ({ what: 'a cloth', x0: q.x0, x1: q.x1, y: 'floor' in q ? q.floor : q.y })),
-    ]),
-    ...searchFerns.map((q) => ({ what: 'a fern', x0: q.x, x1: q.x, y: q.y })), { what: 'the door', x0: L.exit.x, x1: L.exit.x, y: L.exit.floor },
-  ])]; if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`); }
   // (ENG-W6LEAF: each roof leaf's vine, and its light on the gray row under it, before the water is checked)
   for (const r of L.beats.flatMap((b) => b.roofLeaves ?? [])) {
     const i = water.findIndex((w) => w.kind === 'gray' && r.light.x > w.x0 && r.light.x < w.x1), id = vines.reduce((m, v) => Math.max(m, v.id), 0) + 1;
@@ -1787,6 +1795,23 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   }
   // (ENG-SWIM: the builder's check on the open water, once every floor and root in it is laid)
   for (const t of tides) t.water = water.push(rowOf(t)) - 1; // [ENG-W6TIDE] (after every other water: a puddle in its own stretch is found first while it is out)
+  // (ENG-W6CLAW: a marked root he cannot use as its row says)
+  // (a tall stump is a tree: its wood goes on up into the first storey over it, or as high as a trunk's; every floor is laid by now)
+  for (const r of clawRoots) for (const q of r.stumps ?? []) {
+    const wood = platforms.find((p) => p.art === 'claw' && p.x === q.x0 && p.y === r.y - q.up && p.y + p.height === r.y + r.thick)!;
+    Object.assign(q, treeUp(r, q, platforms)); wood.y = r.y - q.up; wood.height = q.up + r.thick;
+  }
+  // (every water is in its place by now, the tides last: a tide at its lowest, and before the puddles in its own stretch)
+  const roots0 = [...tides.map((t) => ({ ...water[t.water], y: lowMark(t), tide: t.water })), ...water.filter((_, i) => !tides.some((t) => t.water === i))];
+  const stiltRoots = layStilts(stiltRows, platforms, roots0, L.height);
+  for (const r of clawRoots) { if (r.grows) r.grown = clawGrown(r, stiltRoots, platforms); r.feet = clawFeet(r, platforms, roots0); if (r.trunk) r.stilts = clawStilts(r, platforms, roots0); }
+  { const bad = [...stiltFaults(stiltRoots), ...clawRootFaults(clawRoots, platforms, [
+    ...L.beats.flatMap((b) => [
+      ...(b.flags ?? []).map((q) => ({ what: 'a flag', x0: q.x, x1: q.x, y: q.floor })), ...(b.ferns ?? []).map((q) => ({ what: 'a fern', x0: q.x, x1: q.x, y: q.floor })),
+      ...(b.cloths ?? []).map((q) => ({ what: 'a cloth', x0: q.x0, x1: q.x1, y: 'floor' in q ? q.floor : q.y })),
+    ]),
+    ...searchFerns.map((q) => ({ what: 'a fern', x0: q.x, x1: q.x, y: q.y })), { what: 'the door', x0: L.exit.x, x1: L.exit.x, y: L.exit.floor },
+  ])]; if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`); }
   if (water.length) {
     for (const p of platforms) if (p.height >= 50 && !p.mud && water.some((w) => (w.kind === 'clear' || swimsGray(w, water)) && p.y > w.y && p.x < w.x1 && p.x + p.width > w.x0)) p.bed = true;
     for (const t of tides) for (const p of platforms) if (p.bed && p.x < t.x1 && p.x + p.width > t.x0) p.tide = t.from === 'dry' || p.y < t.from ? 'out' : 'under'; // [ENG-W6TIDE]
@@ -1812,14 +1837,13 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   }
   // [/ENG-W6TIDE]
   if (rings.length) {
-    const bad = ringsFaults(rings, water, platforms, setting === 'easy');
+    const bad = ringsFaults(rings, water, platforms, setting === 'easy', L.beats.reduce((n, b) => n + (b.herds?.length ?? 0), 0));
     if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`);
   }
   // [ENG-W6LIGHTS: the fireflies' own check, and their dark]
   if (fireflies.length) {
     const bad = [...layBars(fireflies, platforms), ...firefliesFaults(fireflies, water, platforms, setting === 'easy')];
     if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`);
-    zones.push(...nightZones(fireflies, L.height));
   }
   // [/ENG-W6LIGHTS]
   if (lunch.length || sitters.length) { // (ENG-W6BASKET)
@@ -1835,9 +1859,9 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     const bad = deedFaults(L.beats.flatMap((b) => (b.says ?? []).map((s) => ({ ...s, beat: b.name }))));
     if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`);
   }
-  if (digs.length || dotRows.length || jacks.length || bells.length) {
+  if (digs.length || dotRows.length || jacks.length || bells.length || prints.length) {
     const stands = [{ x: L.spawn.x, y: L.spawn.floor, what: 'the start' }, { x: L.exit.x, y: L.exit.floor, what: 'the way out' }, ...checkpoints.map((c) => ({ x: c.x, y: c.y, what: 'a flag' }))];
-    const bad = [...mudFaults(digs, { platforms, stands, water }), ...dotFaults(dotRows, platforms, rings.flatMap((r) => (r.at === 'him' ? [] : typeof r.at === 'number' ? [r.at] : [...r.at])), L.width, levelMoments), ...jackFaults(jacks, platforms), ...bellFaults(bells, L.width, levelMoments)];
+    const bad = [...mudFaults(digs, { platforms, stands, water }), ...dotFaults(dotRows, platforms, rings.flatMap((r) => (typeof r.at === 'string' ? [] : typeof r.at === 'number' ? [r.at] : [...r.at])), L.width, levelMoments), ...jackFaults(jacks, platforms), ...bellFaults(bells, L.width, levelMoments), ...printFaults(prints, platforms, L.width)];
     if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`);
   }
   // [/ENG-W6MUD]
@@ -1931,7 +1955,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   if (faultsG.length) throw new Error(`direct level ${config.id}: figures: ${faultsG.join('; ')}`);
   if (figures.length) Object.assign(w5Rows, { figures });
   for (const h of hints) {
-    const bad = speakerFault(h, butlerFaces(w5Rows as Parameters<typeof butlerFaces>[0]));
+    const bad = speakerFault(h, butlerFaces(w5Rows as Parameters<typeof butlerFaces>[0]), { flicker: fireflies.length > 0, otter: rings.some((r) => r.up === 'otter') || L.beats.some((b) => !!b.lunch?.length || !!b.sits?.length) });
     if (bad) throw new Error(`direct level ${config.id}: line '${h.text}': ${bad}`);
   }
   const proto = {
@@ -1980,7 +2004,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     ...(lunch.length ? { lunch } : {}), ...(sitters.length ? { sitters } : {}), // (ENG-W6BASKET)
     ...(theV.length ? { theV } : {}), // (ENG-W6A)
     ...(clawRoots.length ? { clawRoots } : {}), ...(stiltRoots.length ? { stiltRoots } : {}), // (ENG-W6CLAW)
-    ...(digs.length ? { softMud: digs } : {}), ...(dotRows.length ? { dotPlaces: dotRows } : {}), ...(jacks.length ? { jackfruit: jacks } : {}), ...(bells.length ? { bells } : {}), // (ENG-W6MUD)
+    ...(digs.length ? { softMud: digs } : {}), ...(dotRows.length ? { dotPlaces: dotRows } : {}), ...(jacks.length ? { jackfruit: jacks } : {}), ...(bells.length ? { bells } : {}), ...(prints.length ? { footprints: prints } : {}), // (ENG-W6MUD)
     ...(tides.length ? { tides } : {}), ...(wheels.length ? { wheels } : {}), ...(buckets.length ? { buckets } : {}), ...(lookAlong.length ? { lookAlong } : {}), ...(thorns.length ? { thorns } : {}), // [ENG-W6TIDE]
     ...(roofs.length ? { roofLeaves: roofs } : {}), ...(inDark.length ? { inDark } : {}), // (ENG-W6LEAF)
     ...(L.stroke ? { stroke: L.stroke } : {}), // (ENG-W6STROKE)

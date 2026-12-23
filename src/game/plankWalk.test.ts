@@ -53,7 +53,7 @@ test('they tip one by one from him outward, after 0.4 s and never before; the on
 test('all of it lets go outward from him within a third of a second, and none goes in before him', () => {
   for (const at of [T.x0 + 60, MID, T.x1 - 60]) {
     const by = idx.map((i) => ({ far: Math.abs(T.x0 + ((i + 0.5) * 740) / idx.length - at), t: letGo(WALK, i, at) })).sort((a, b) => a.far - b.far);
-    for (const [k, q] of by.entries()) { assert.ok(q.t > 0 && q.t <= PLANKS.let + 1e-9, `${q.t}`); if (k) assert.ok(q.t >= by[k - 1].t); }
+    for (const [k, q] of by.entries()) { assert.ok(q.t > 0 && q.t <= 0.34, `${q.t}`); if (k) assert.ok(q.t >= by[k - 1].t); }
   }
   let his = -1, first = -1, planks = 0;
   drop(MID, 110, (r, _e, p, w, i) => { const now = w.walks.find((q) => q.p === p)!; if (his < 0 && r.p.swim) his = i; if (first < 0 && now.splashed.size) first = i; planks = Math.max(planks, now.splashed.size); });
@@ -96,7 +96,7 @@ test('a hung board always holds him, gives a little in the picture and comes to 
 test('the builder is told in words what is wrong with a row', () => {
   const ok = { x0: 0, x1: 740, thin: 24, crumble: true, planks: true } as const;
   assert.equal(plankFault(ok), null); assert.equal(plankFault({ x0: 0, x1: 200, thin: 24, hung: 'board' }), null);
-  for (const [f, say] of [[{ ...ok, crumble: undefined }, /does not break/], [{ ...ok, x1: 100 }, /or more/], [{ ...ok, thin: undefined }, /thin/], [{ x0: 0, x1: 60, thin: 24, hung: 'board' }, /100 to 420/], [{ x0: 0, x1: 200, thin: 24, hung: 'board', crumble: true }, /always holds/], [{ x0: 0, x1: 200, hung: 'board' }, /thin/]] as const) assert.match(plankFault(f) ?? '', say);
+  for (const [f, say] of [[{ ...ok, crumble: undefined }, /does not break/], [{ ...ok, x1: 80 }, /or more/], [{ ...ok, thin: undefined }, /thin/], [{ x0: 0, x1: 60, thin: 24, hung: 'board' }, /100 to 420/], [{ x0: 0, x1: 200, thin: 24, hung: 'board', crumble: true }, /always holds/], [{ x0: 0, x1: 200, hung: 'board' }, /thin/]] as const) assert.match(plankFault(f) ?? '', say);
   const c = threadFixtureLevel(PLANK_TOY), l = plankToyLayout('normal');
   onToy(() => assert.throws(() => layDirect(c, { ...l, beats: l.beats.map((b) => ({ ...b, floors: b.floors!.map((f) => (f.planks ? { ...f, crumble: undefined } : f)) })) } , 'normal'), /planks on a floor that does not break/));
 });
