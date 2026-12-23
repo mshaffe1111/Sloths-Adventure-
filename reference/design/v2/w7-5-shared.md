@@ -10,7 +10,7 @@ Square head with a flat cap of moss, a spear in one hand, a rune on his belly, a
 - **RULED: he has no hat. He lifts his MOSS, politely, and is bald under it.** A breath late, like everything.
 - **Asleep:** eyes shut, rune dark. The clip has shut eyes already, he blinks in it.
 - **The spear:** it points up, always. He leans on it asleep, and its foot goes *tock* when he walks. With that foot he knocks. It is never lowered at anybody, so the painted attack is not used. **He looks cross, and he is polite: that is the joke, and nobody explains it.**
-- **RULED:** 190 px/s, a breath late. He never speaks, never hurts. Three wake in this hall and no more. They stay here.
+- **RULED:** 190 px/s, a breath late. He never speaks, never hurts. Those who wake stay in this hall. Three of them are THE three (7-9); if he picks "Pass it on", more wake for a moment, knock, and nod off again.
 - **The one from 7-8 and first in line in 7-9** *(proposal; it was a chip in the hat)*: a small white flower grows in his moss. When he lifts it, he looks after the flower first.
 
 ## Reading, and it grows the same way in all three ideas
@@ -40,13 +40,13 @@ Never by chance: the same ones wake every time, on every try. Never by color alo
 ## What the heart must do, whichever it is
 1. It asks more than 6-9 (planned 7 / 3). My aim is 8 to 9 / 3 to 4, Easy 0 to 1: the world's spike.
 2. A wrong knock costs time or the way, never a heart by itself. Hearts are lost to drops and cracked floors.
-3. Never stuck: whoever wakes can always be sent back to sleep by leaving the room, and a room is whole again after a fall.
+3. Never stuck: whoever was woken too many nods off again when Pokey leaves the room, and a room is whole again after a fall.
 4. No thumb still for over 4 s, no waiting for a sentry over 3.
 
 | If he picks | The three rooms *(first thoughts)* | New pieces |
 |---|---|---|
 | **Whoever wakes comes along** | one holds a door for him; two are needed and three stand there; cracked floor on the way: they go over it after him, so he must lead them round | follows late; plate; door HAVE; counts for a cracked tile |
-| **Stand as still as they do** | he fetches a present past one who is awake; no gap to stand in where he needs it, so he has to knock one asleep into place; two awake, from both ends | sees only what moves; open arms, spear in the crook |
+| **Stand as still as they do** | he fetches a present past one who is awake; the gaps to stand in are far apart, and one is in the shade, where he can't tell a sleeper from a wall; two awake, from both ends | sees only what moves; open arms, spear in the crook |
 | **Pass it on** | a row of four and a short road; two rows, one with a dusty one in it; the row goes one way and his road the other | knocks on the next: with the foot of the spear |
 
 ## From the old level: kept, and gone
