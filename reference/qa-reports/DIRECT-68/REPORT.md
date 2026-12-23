@@ -1,16 +1,24 @@
 # DIRECT-68: 6-8 "Stilt Climb"
 
-STATE, 12:14 PM: on World 6's base 5a02e1901, the level's own file is in the game: `src/game/direct/level68.ts`, from the foot to the crux's last hold, with two ways on beat 5 and the curl's rule on beat 6.
-The ending (`build68(s, 9)`: the water that carries him, the ruins, the door) is written and does not lay: the tide's check is wrong for it (sent to ENG-W6TIDE). Tests that name the old 6-8 are red now and not yet
-moved. NEXT: the ending when the check is cured; the middle's spread of tries; the brave way with the album; near roots, herons.
+STATE, 12:31 PM: `src/game/direct/level68.ts` on World 6's e87fa94c0 with the claw 209b79f76, from the foot to the crux's last hold. The level check reaches every hold on the way. The ending (`build68(s, 9)`) waits for
+ENG-W6TIDE's 26c6bf884 in the base. The tests that name the old 6-8 are red: w6Stages 3, finds 2; game and stageQuality ran out of time and are not read. NEXT: the ending; those tests; the album; more to do.
 
-## The ink shows the way (12:13 PM lay), Normal, seeds 1 to 5
-- **Beat 5, cracked or whole:** straight on, two cracked branches over the gray, a breath each; or up onto a whole pale root with a curl, where he may hang as long as he likes.
-- **Beat 6, curl or no curl:** the first root ends blunt: let go, and catch the next, 30 px on and 140 lower. The second has a curl: creep round it.
-- **A truly dead root does not work here** (arithmetic from the claw's own reach): a second jump and the claws take him up to the next hold from anything less than about 340 px under it, more than a storey.
-- Lost tries, median: child 4, middle 2, grown-up 1. They fall on beats 5, 6 and the crux. **Nobody climbs all of it alone in this lay:** 14 of 15 are lifted on, once at the crux's first liana (the let-go
-  ENG-STEPFOOT is teaching them), and in 4 runs also on beat 6, where they come to stand between the second root's tree and its end, or on top of the tree. 1 of 15 never ended.
-- Skip test, 320 flights from beats 5 and 6: no storey is skipped (it had found one: fixed with 50 px more height and a tree on the whole root).
+## Now, bots by touch, Normal, seeds 1 to 5 (they prove that the way goes, not how hard it is)
+| Bot | Climbs it alone | Seconds to the crux's top |
+|---|---|---|
+| middle | 5 of 5 | 85 to 109 |
+| child | 1 of 5 | 83 to 103 |
+| grown-up | 0 of 5 | 94 to 100, 20 of them hanging still |
+
+The runs that fail are one snag: on the crux's second liana these two bots climb to its top and do not let go (ENG-STEPFOOT has it). Before the mist sheet changed, seeds 1 to 8, the slow child and the expert on
+Normal and child and grown-up on Easy climbed all of it, 32 of 32.
+**Taken back:** "child 4, middle 2, grown-up 1 lost tries" of 12:16 came from a stand-in door that stood behind the last branch.
+
+## The ink shows the way
+- Beat 5, cracked or whole: two cracked branches over the gray, a breath each; or a whole pale root with a curl. Both are on the upright screen when he chooses.
+- Beat 6, no curl: a broken tree stands at the blunt end; let go, catch the next, 30 px on and 140 lower. That one has a curl.
+- Beat 7, the same after a glide, over nothing. By the claw builder's own table 27 ordinary hands and 39 children's in 100 miss a 30 px gap; my own two places are not read yet.
+- Skip test, 384 flights from beats 6 and 7: no storey is skipped.
 
 ## Before that: Foot to crux, bots by touch, Normal, seeds 1 to 8 (a door stands at the crux's top for now)
 | Bot | Climbs all of it alone | Median lost tries | Median seconds |
