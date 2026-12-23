@@ -1,10 +1,10 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Tue 12-22, rewritten 7:36 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Tue 12-22, rewritten 7:58 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead's branch is `claude/practical-hopper-ddpvwh` (this session can push only there). Helpers read RULES.md, the cards and the methods from
 `ccr-30301e37-pzupmq` (5c0951528). Monday in full: `reference/archive/status/2026-12-21-to-1041pm.md`. Earlier days in the same folder.
 
-## START HERE (written 7:36 PM ET, Tue 12-22)
+## START HERE (written 7:58 PM ET, Tue 12-22)
 Matt 5:39 PM: "Why did we stop .. have 10 percent left". 5:56 PM, on the live 4-9, with three stills: "4-9 is just thrown together. This is just AI alop. Dont know where to climb...
 Bridges that atltent drawn right. Even the final stage door looks bad. Unexceptionable dont ever half ass a level like this again". 5:57 PM: "going forward, I expect higher quality. So I hope when I
 play the 1.1 through 1.4, they are much better than this, or we're going to have some big issues." (read as 5-1 to 5-4). The lead had passed 4-9 and all four: the faults were in the lead's own stills.
@@ -12,13 +12,13 @@ play the 1.1 through 1.4, they are much better than this, or we're going to have
 1. **LIVE**: 0.10.18 (4-9) since 4:17 PM. **0.10.19 (5-1 to 5-4) MERGED by Matt 5:41 PM**, PR #96, main 88d80496dd59e30cd42f8ec00318cedcddba80fa; APK v0.10.19-64 on Releases; Publish run 51189090251 green,
    gh-pages d331f0a3b5 = 88d8049, live on the web since 6:43 PM (CHECKED). Matt was asked several times whether to stop it and did not answer, so it went out as merged, without the cures below.
 2. **THE CURES, for 0.10.20** (cut on main 88d80496d; nothing joined yet; "ACCEPTED" = the lead opened the stills):
-   - 4-9, ENG-SPIREFOOT (session_01FhBbYMSTTVcW5aD5rKzJ3f, t-eng-spirefoot 6603533b8c): LOOK ACCEPTED 7:18 PM: ladder, ledges, doors, buttresses, cloud sea, falls, and each of the six rings its own face, built into the wall, catalog art only.
-     OPEN: the last walk and finish, three whole plays, bots, lock, frames, drawcheck, REPORT with one hash.
+   - 4-9, ENG-SPIREFOOT (session_01FhBbYMSTTVcW5aD5rKzJ3f, t-eng-spirefoot 9c0cb181a8): WHOLE LEVEL ACCEPTED 7:58 PM on full plays and the last walk, both shapes (CHECKED). Logs read by the lead: bots 12 of 12 in every row, 0 hits (it is gentle; World 4 is not reworked for difficulty); drawcheck PASS; frame p95 0.93x upright, 0.76x sideways of 4-3 in pass 2.
+     OPEN: what the lock's "4-9: platforms, spire" means for the player; tower's edges after the last draw saving; frames and drawcheck on the final hash; REPORT and take line.
    - 5-4, ENG-W5E (session_01FhBbYNm2hMdC3ukXFvWg9s, t-eng-w5e 7bc98da3f3dc736156097eea62675cd0560c29c6): LOOK ACCEPTED 7:44 PM, both settings; the web he is on is now the one lit and framed. Bots 18 of 18 again (REPORTED). OPEN: the art tool wrongly calls the leaf sheet's leaves unused; CHECKED by the lead (replayed the title's seeded sequence): the title and the map draw them, big_B05_0 at the second opening. The tool learns exactly that pick, planted twice; 7 names come off the unused list; no picture changes. Then suite, paintcheck in full, clipcheck, build, 40 places sideways (p95 1.25x on a short run). Its tree holds five of ENG-LIGHT's older commits.
      It ran the lock and drawcheck before the lead's hold reached it; results set aside unseen, NOT COUNTED, until Matt answers.
    - 5-3, ENG-W5D (session_01FhBbYN5E3qL8hAgHtpMXJk, t-eng-w5d bd3084a20): LOOK ACCEPTED 7:36 PM, whole level both shapes: cookies on silk (code-drawn over painted crumb), moulded jellies, cakes. OPEN: golden crumbs when a cookie breaks; frame time, clipcheck, paintcheck, build, rest of the suite. AT THE JOIN: protoArt.ts imports hungSilk.ts; look at the pit past the tall cake with ENG-LIGHT's mist.
-   - 5-1, 5-2, ENG-LIGHT (session_01FhBbYNWETZhoKvYo8WhYSz, 21147c638d28a8e4f7f591db48d4570117ee989a, by hash, not the tip): sky, pits, late evening, trunk joins ACCEPTED 7:42 PM (upright; sideways comes with the plays). OPEN: one ragged orchid on 5-2's widest trunk, the root mound's faded tip, whole plays, frame time, build.
-   - Pace, ENG-STEPFOOT (session_01FhBbYNLr9hCrjvymVezNSJ, 11395e2b55359f670850524040b2dddb2cb87625): 5-1 0.79 to 0.85x, 5-2 0.98 to 1.04x (medians of three; one pass of 5-2 sideways 1.23x at p95), long stop gone, log read by the lead. OPEN: it sits on release B's join, so it is being recut on main, its own commits only.
+   - 5-1, 5-2, ENG-LIGHT (session_01FhBbYNWETZhoKvYo8WhYSz, 7edb4b9d1f67ee91721a7ae681b55579d17622d6, by hash, not the tip): sky, pits, late evening, trunks, root mound ACCEPTED. OPEN: whole plays of both levels in both shapes (the lead judges those next), frame time, build, the order of its commits for the join.
+   - Pace, ENG-STEPFOOT (session_01FhBbYNLr9hCrjvymVezNSJ, 11395e2b55359f670850524040b2dddb2cb87625): 5-1 0.79 to 0.85x, 5-2 0.98 to 1.04x (medians of three; one pass of 5-2 sideways 1.23x at p95), long stop gone, log read by the lead. Recut on main as ddce7dc76c (12 source files, its own); its checks and one timing pass there are still to be reported.
    **WAITS FOR MATT (asked 6:56 PM and since): may the lock and drawcheck run on the 5-1, 5-2 and 5-4 work?** The auto mode refused them to ENG-LIGHT. Until his own yes: NOT RUN, not handed to anyone else.
    When all are accepted: one join on main, full set once, the lead plays it at phone size, pictures to Matt, then a PR on his word.
 3. **RELEASE B (5-5 to 5-9) RESTS**: c57b937d0c2b6cf66a1d7c5c64aa292aefb5b8fa (t-eng-w5join), all nine new levels on 0.10.19, NOT PROVEN (no lock, toys, drawcheck, page). 5-9's drawing breach cured. Waiting to join: DIRECT-55 06acf7911de03af7e3d3d66ec7e15041847ea83d;
