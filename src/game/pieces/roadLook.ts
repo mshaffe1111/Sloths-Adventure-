@@ -5,7 +5,7 @@ import { onRoad, sagAt, WALK, type Road, type WalkRow, type WalkRun } from '../s
 /** the tall tree in the colours of the two skies, drawn once for each and stamped: STILL A STAND-IN (its painting is on the lead's list) */
 const trees = new Map<string, HTMLCanvasElement>();
 function paintedTree(ctx: CanvasRenderingContext2D, r: NonNullable<WalkRow['round']>, foot: number, dream: boolean) {
-  const W = 760, up = 300, H = foot - r.top + up, key = `${dream} ${r.w} ${H}`, K = 1.5;
+  const W = 760, up = 300, G = foot - r.top + up, H = G + 64, key = `${dream} ${r.w} ${H}`, K = 1.5;
   let cv = trees.get(key);
   if (!cv) {
     cv = document.createElement('canvas');
@@ -15,12 +15,23 @@ function paintedTree(ctx: CanvasRenderingContext2D, r: NonNullable<WalkRow['roun
     const g = c.createLinearGradient(X - w / 2, 0, X + w / 2, 0);
     g.addColorStop(0, dark); g.addColorStop(0.5, mid); g.addColorStop(0.82, lit); g.addColorStop(1, mid);
     c.fillStyle = g;
-    c.beginPath(); c.moveTo(X - w * 0.95, H); c.quadraticCurveTo(X - w * 0.5, H - 60, X - w * 0.47, H - 220); c.bezierCurveTo(X - w * 0.36, H - 420, X - w * 0.46, T + 120, X - w * 0.5, T - 20);
-    c.lineTo(X + w * 0.5, T - 20); c.bezierCurveTo(X + w * 0.4, T + 140, X + w * 0.42, H - 400, X + w * 0.47, H - 220); c.quadraticCurveTo(X + w * 0.52, H - 70, X + w * 0.95, H); c.fill();
-    // (the bark: long uneven furrows, and roots at its foot)
+    c.beginPath(); c.moveTo(X - w * 0.62, G); c.quadraticCurveTo(X - w * 0.5, G - 70, X - w * 0.47, G - 220); c.bezierCurveTo(X - w * 0.36, G - 420, X - w * 0.46, T + 120, X - w * 0.5, T - 20);
+    c.lineTo(X + w * 0.5, T - 20); c.bezierCurveTo(X + w * 0.4, T + 140, X + w * 0.42, G - 400, X + w * 0.47, G - 220); c.quadraticCurveTo(X + w * 0.5, G - 70, X + w * 0.62, G); c.fill();
+    // (its roots: round and tapering, in the trunk's own light, each its own length and into the ground at its own place)
+    const wide = c.createLinearGradient(X - w * 1.3, 0, X + w * 1.3, 0);
+    for (const [at, tone] of [[0, dark], [0.36, dark], [0.52, mid], [0.68, lit], [1, mid]] as const) wide.addColorStop(at, tone);
+    for (const [from, to, high, thick, dip] of [[-0.3, -1.3, 120, 25, 16], [0.32, 1.22, 132, 26, 20], [-0.22, -0.86, 150, 27, 27], [0.26, 0.8, 158, 27, 28], [-0.1, -0.42, 120, 25, 34], [0.12, 0.44, 112, 25, 32], [0.02, 0.03, 100, 26, 30]] as const) {
+      const at = (u: number) => ({ x: X + w * (from + (to - from) * u ** 1.9), y: G - high + (high + dip) * (1 - (1 - u) ** 1.35), r: thick * (1 - 0.8 * u) });
+      c.fillStyle = wide;
+      c.beginPath(); for (let k = 0; k <= 40; k++) { const q = at(k / 40); c.moveTo(q.x + q.r, q.y); c.arc(q.x, q.y, q.r, 0, Math.PI * 2); } c.fill();
+      // (the light lies along its upper side, the shade under it)
+      for (const [tone, off, a, wd] of [[lit, -0.5, 0.4, 3], [dark, 0.55, 0.45, 4]] as const) { c.strokeStyle = tone; c.globalAlpha = a; c.lineWidth = wd; c.beginPath(); for (let k = 9; k <= 38; k++) { const q = at(k / 40); if (k === 9) c.moveTo(q.x + q.r * off * -Math.sign(to - 0.01), q.y); else c.lineTo(q.x + q.r * off * -Math.sign(to - 0.01), q.y); } c.stroke(); }
+      c.globalAlpha = 1;
+    }
+    // (the bark: long uneven furrows)
     c.lineCap = 'round';
     for (let k = 0; k < 26; k++) {
-      const u = own(k, 21) - 0.5, y0 = T + own(k, 22) * (H - T - 160), len = 60 + own(k, 23) * 170;
+      const u = own(k, 21) - 0.5, y0 = T + own(k, 22) * (G - T - 190), len = 60 + own(k, 23) * 170;
       c.strokeStyle = own(k, 24) > 0.4 ? dark : lit; c.globalAlpha = 0.28 + 0.3 * own(k, 25); c.lineWidth = 1.5 + 3 * own(k, 26);
       c.beginPath(); c.moveTo(X + u * w * 0.82, y0); c.quadraticCurveTo(X + u * w * 0.7 + 8, y0 + len / 2, X + u * w * 0.84, y0 + len); c.stroke();
     }
@@ -30,6 +41,13 @@ function paintedTree(ctx: CanvasRenderingContext2D, r: NonNullable<WalkRow['roun
       const a = own(k + n, 31) * Math.PI * 2, d = Math.sqrt(own(k + n, 32)), x = X + Math.cos(a) * d * 285, y = T - 92 + Math.sin(a) * d * 128 - off * 1.6, s = (42 + 44 * own(k + n, 33)) * (off ? 0.8 : 1.1) * (off > 20 ? 0.55 : 1);
       c.fillStyle = tone; c.globalAlpha = off > 20 ? 0.5 : 0.96;
       c.beginPath(); for (let j = 0; j < 9; j++) { const b = (j / 9) * Math.PI * 2; c.moveTo(x + Math.cos(b) * s * 0.72 + s * 0.4, y + Math.sin(b) * s * 0.46); c.arc(x + Math.cos(b) * s * 0.72, y + Math.sin(b) * s * 0.46, s * 0.4, 0, Math.PI * 2); } c.rect(x - s * 0.55, y - s * 0.35, s * 1.1, s * 0.7); c.fill();
+    }
+    // (grass grows over where it goes into the ground: three rows, dark behind and light before, thick by the trunk and thinner out, none of them level)
+    const greens = dream ? ['#143444', '#1d4a5a', '#2c6572'] : ['#25333a', '#34494c', '#4d6a62'];
+    for (let row = 0; row < 3; row++) for (let k = 0; k < 74; k++) {
+      const n = k + row * 97, u = (k + own(n, 41)) / 37 - 1, x = X + Math.sign(u) * Math.abs(u) ** 1.15 * w * 1.55, y = G + 8 + row * 7 + 9 * own(n, 43) - 5 * Math.cos(u * 9 + row), tall = (17 + 25 * own(n, 42)) * (1 - 0.5 * Math.abs(u)), lean = (own(n, 44) - 0.5) * 24 + u * 7, h = 3.2 + 2.4 * own(n, 46);
+      c.fillStyle = greens[Math.min(2, row + (own(n, 45) > 0.78 ? 1 : 0))];
+      c.beginPath(); c.moveTo(x - h, y); c.quadraticCurveTo(x - h * 0.5 + lean * 0.25, y - tall * 0.6, x + lean, y - tall); c.quadraticCurveTo(x + h * 0.9 + lean * 0.35, y - tall * 0.45, x + h, y); c.quadraticCurveTo(x, y + 5, x - h, y); c.fill();
     }
     trees.set(key, cv);
   }
