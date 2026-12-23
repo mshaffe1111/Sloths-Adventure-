@@ -171,7 +171,7 @@
 
   /**
    * Is the picture he will be judged in all there: the same, to the pixel, as the last time this was asked? The backdrop's pictures of a new place come in
-   * and are made ready over many frames: read at once, 5-2's floor at 13,855 said 1.00 alone and 0.57 in a whole run
+   * and are made ready over many frames. (A guard: no reading was seen to move by it)
    */
   let last = null;
   function steady(s) {
@@ -191,7 +191,7 @@
     const g = e(), p = g.player, at = g.gameTime;
     const moved = frame(s);
     // (one moment for every reading: what sways and drifts behind a floor goes by the game's clock, and where that stood when a run came here moved a
-    //  reading by up to 0.05 from run to run)
+    //  reading a little from run to run: 5-4, 0.55 or 0.56)
     g.gameTime = 100;
     // (he is lifted out of the picture: his own body is not the floor)
     const y = p.y;
