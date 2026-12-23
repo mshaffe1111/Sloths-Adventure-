@@ -1,0 +1,28 @@
+up think 0.3 hops 1 | hall 1: 4.6 s, stands 1.4 (31 %), longest 1.1 at 5.7; moss 1; petals 3; rides ; falls 0; home
+up think 0.3 hops 1 | hall 2: 9.1 s, stands 6.2 (68 %), longest 2.0 at 3.4; moss 0; petals 2; rides B C ; falls 0; home
+up think 0.3 hops 1 | hall 3: 6.0 s, stands 4.6 (76 %), longest 2.1 at 3.2; moss 0; petals 1; rides B^ ; falls 0; home
+up think 0.3 hops 1 | hall 4: 19.0 s, stands 10.5 (56 %), longest 2.6 at 4.4; moss 0; petals 3; rides C B A ; falls 0; home
+up think 0.3 hops 1 | hall 6: 15.1 s, stands 10.2 (68 %), longest 2.0 at 2.0; moss 0; petals 5; rides A B^ C C C ; falls 0; home
+up think 0.3 hops 1 | hall 8: 18.5 s, stands 12.4 (67 %), longest 2.1 at 17.3; moss 1; petals 5; rides C B^ A A C ; falls 0; home
+up think 0.3 hops 1 | all: 72 s, stands 39 (54 %)
+side think 0.3 hops 1 | hall 1: 4.5 s, stands 1.4 (31 %), longest 1.1 at 5.7; moss 1; petals 3; rides ; falls 0; home
+side think 0.3 hops 1 | hall 2: 9.1 s, stands 6.2 (68 %), longest 2.0 at 3.3; moss 0; petals 2; rides B C ; falls 0; home
+side think 0.3 hops 1 | hall 3: 6.1 s, stands 4.6 (76 %), longest 2.1 at 3.2; moss 0; petals 1; rides B^ ; falls 0; home
+side think 0.3 hops 1 | hall 4: 19.0 s, stands 10.5 (55 %), longest 2.5 at 4.4; moss 0; petals 3; rides C B A ; falls 0; home
+side think 0.3 hops 1 | hall 6: 15.0 s, stands 10.1 (67 %), longest 2.0 at 2.0; moss 0; petals 5; rides A B^ C C C ; falls 0; home
+side think 0.3 hops 1 | hall 8: 18.6 s, stands 12.5 (67 %), longest 2.1 at 17.3; moss 1; petals 5; rides C B^ A A C ; falls 0; home
+side think 0.3 hops 1 | all: 72 s, stands 39 (54 %)
+up think 1.2 hops 1 | hall 1: 5.5 s, stands 3.1 (56 %), longest 1.2 at 1.2; moss 1; petals 3; rides ; falls 0; home
+up think 1.2 hops 1 | hall 2: 11.8 s, stands 8.9 (75 %), longest 1.9 at 4.3; moss 0; petals 2; rides B C ; falls 0; home
+up think 1.2 hops 1 | hall 3: 7.5 s, stands 6.0 (80 %), longest 1.9 at 6.3; moss 0; petals 1; rides B^ ; falls 0; home
+up think 1.2 hops 1 | hall 4: 27.1 s, stands 15.5 (57 %), longest 2.5 at 25.1; moss 0; petals 3; rides A- C B A ; falls 0; home
+up think 1.2 hops 1 | hall 6: 17.7 s, stands 12.8 (72 %), longest 2.0 at 2.0; moss 0; petals 5; rides A B^ C C C ; falls 0; home
+up think 1.2 hops 1 | hall 8: 22.1 s, stands 16.0 (73 %), longest 2.1 at 20.0; moss 1; petals 5; rides C B^ A A C ; falls 0; home
+up think 1.2 hops 1 | all: 92 s, stands 56 (61 %)
+side think 0.3 hops 0 | hall 1: 4.5 s, stands 1.7 (38 %), longest 1.1 at 5.7; moss 1; petals 0; rides ; falls 0; home
+side think 0.3 hops 0 | hall 2: 9.1 s, stands 7.4 (82 %), longest 3.1 at 4.5; moss 0; petals 0; rides B C ; falls 0; home
+side think 0.3 hops 0 | hall 3: 6.0 s, stands 5.2 (86 %), longest 3.8 at 4.8; moss 0; petals 0; rides B^ ; falls 0; home
+side think 0.3 hops 0 | hall 4: 18.9 s, stands 12.4 (65 %), longest 3.7 at 5.5; moss 0; petals 0; rides C B A ; falls 0; home
+side think 0.3 hops 0 | hall 6: 15.7 s, stands 13.9 (89 %), longest 3.4 at 7.4; moss 0; petals 0; rides A B^ C C C ; falls 0; home
+side think 0.3 hops 0 | hall 8: 18.8 s, stands 15.8 (84 %), longest 3.4 at 7.4; moss 1; petals 0; rides C B^ A A C ; falls 0; home
+side think 0.3 hops 0 | all: 73 s, stands 50 (68 %)

@@ -10,6 +10,8 @@
 5. **Halls 5 and 7 are out,** as long as the level stays over 2:00 on the engine. If it doesn't, 7 comes back, not 5. The level is 1, 2, 3, 4, 6, 8, 9.
 6. **Black inside, and only what is his glows.** Halls 1, 2 and the brow at the usual size, Pokey 79 px upright; the others whole on the screen.
 7. The bar: never over 4 s without something for his thumb. Half of the time on a lift with a petal is to be PLAYED before anything is added.
+8. **PLAYED at 4:27 PM (`halls-played/README.md`):** never over 3.8 s without a thumb; the level is under two minutes without 7. **So hall 7 comes back, as a new one: the door right over his head, and the way up begins with going down** (A, B up, C up). Proposed, the lead rules.
+9. The piece he comes in on goes by itself only where that is right: 6, 7 and 8, not 4. In hall 1 the three are awake.
 
 **Ruled at 2:57 PM.** (1) **The push: YES,** with an easy hall of its own before it meets the hands: hall 3. (2) A lost ride is not a heart. 7-9 is the thinking level, 7-8's hard storey is the spike. **A lost ride is short and funny: under 6 s until his thumb works again, and he sees why.** (3) Sideways the view draws back once before each choice, so that everything he needs is in the picture, and goes in again; a hall that can't be shown that way loses a floor. **The hard hall lost one:** five floors would have made Pokey 34 px, 25 on the lowest phone. The new one has four, and the push is in it.
 
