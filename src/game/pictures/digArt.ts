@@ -16,6 +16,9 @@ function tunnels(ctx: CanvasRenderingContext2D, g: DigGame, his: boolean) {
   }
 }
 
+/** how long it is seen falling (s) */
+const STAND_FALL = 0.6;
+
 function sloth(ctx: CanvasRenderingContext2D, g: DigGame, C: Material) {
   const h = g.him;
   drawHim(ctx, {
@@ -75,6 +78,18 @@ function stones(ctx: CanvasRenderingContext2D, g: DigGame, C: Material) {
   }
 }
 
+/** a petal flower or a heart, `r` from its middle to its rim: on the picture's top line, and on the hall seen from far off */
+export function drawStand(ctx: CanvasRenderingContext2D, what: 'petal' | 'heart', x: number, y: number, r: number, C: Material) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(r, r);
+  ctx.lineJoin = 'round'; ctx.lineWidth = 0.36; ctx.strokeStyle = C.ink; ctx.fillStyle = what === 'heart' ? C.heart : C.petal;
+  ctx.beginPath();
+  if (what === 'heart') { ctx.moveTo(0, 0.9); ctx.bezierCurveTo(-1.5, -0.1, -0.9, -1.1, 0, -0.4); ctx.bezierCurveTo(0.9, -1.1, 1.5, -0.1, 0, 0.9); }
+  else for (let k = 0; k < 5; k++) { const a = (k / 5) * TAU - TAU / 4, px = Math.cos(a) * 0.55, py = Math.sin(a) * 0.55; ctx.moveTo(px + 0.42, py); ctx.arc(px, py, 0.42, 0, TAU); }
+  ctx.stroke(); ctx.fill();
+  if (what === 'petal') dot(ctx, 0, 0, 0.26, C.pick);
+  ctx.restore();
+}
+
 /** the face in the wall, asleep; when the picture is done its eyes open and so does its mouth: the way on */
 function face(ctx: CanvasRenderingContext2D, g: DigGame, C: Material) {
   if (!g.face) return;
@@ -119,6 +134,12 @@ export function drawDig(ctx: CanvasRenderingContext2D, g: DigGame, cell: number,
   if (bare) { ctx.restore(); return; }
   // the edge he came in at, open: the way out
   ctx.fillStyle = C.light; ctx.fillRect(g.start.x - 0.5, g.start.y - 0.34, 0.16, 0.68);
+  // (what stands on the hall, small on the floor of the top line; hollowed under, it tips down the hole)
+  for (const s of g.stands) {
+    const t = s.fell < 0 ? 0 : g.t - s.fell, was = ctx.globalAlpha;
+    if (t > STAND_FALL) continue;
+    ctx.globalAlpha = was * (1 - t / STAND_FALL); drawStand(ctx, s.what, s.x, g.start.y + 0.2 + 3.2 * t * t, 0.2, C); ctx.globalAlpha = was;
+  }
   for (const s of g.seeds) if (!s.got) {
     const b = Math.sin(g.t * 3 + s.x) * 0.03;
     ctx.fillStyle = C.ink; ctx.beginPath(); ctx.ellipse(s.x, s.y + 0.03, 0.2, 0.27, 0.5, 0, TAU); ctx.fill();

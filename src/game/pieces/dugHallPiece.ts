@@ -6,6 +6,7 @@
 import { sound } from '../audio.ts';
 import type { PictureLook } from '../pictures/picture.ts';
 import { stayAwake } from '../heroClips.ts';
+import { drawStand } from '../pictures/digArt.ts';
 import { drawHim } from '../pictures/himArt.ts';
 import { MATERIALS } from '../pictures/materials.ts';
 import type { PieceHost, PieceHurt, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
@@ -195,7 +196,13 @@ export class DugHallPiece implements StagePiece {
     }
     this.drawCracks(ctx);
     if (host.t !== this.now) this.falling(host.t);
+    // (a gray toy's backdrop lies over the game's own pickups too)
+    if (this.stage.gray) this.drawThings(ctx, v.zoom);
     this.drawDrops(ctx, x0, y0, x1, y1);
+  }
+  /** what stands on his bays, or goes down with one: never so small out here that it is lost */
+  private drawThings(ctx: CanvasRenderingContext2D, z: number) {
+    for (const { it } of this.things) if (!it.collected) drawStand(ctx, it.type === 'heart' ? 'heart' : 'petal', it.x, it.y, Math.max(24, 6 / z), MATERIALS.stone);
   }
   /** the slabs that fall, and the ones that shake before they do; without `waiting` only those that fall (far off his picture lies where the others are) */
   private drawDrops(ctx: CanvasRenderingContext2D, x0: number, y0: number, x1: number, y1: number, waiting = true) {
@@ -287,7 +294,7 @@ export class DugHallPiece implements StagePiece {
     this.draw(ctx, 'back', as); this.draw(ctx, 'world', as);
     if (look.wall) { const q = look.wall(), m = 14; ctx.fillStyle = '#4c4c54'; ctx.fillRect(q.x - m, q.y - m, q.w + 2 * m, q.h + 2 * m); ctx.fillStyle = '#fffbe8'; ctx.fillRect(q.x - m + 4, q.y - m + 4, q.w + 2 * m - 8, q.h + 2 * m - 8); look.draw(ctx, q.x, q.y, q.w, q.h); }
     // (what stands on it, and what of it is falling)
-    for (const { it } of this.things) if (!it.collected) { ctx.fillStyle = it.type === 'heart' ? '#d8323c' : '#d9688c'; ctx.strokeStyle = GRAY.line; ctx.lineWidth = 2 / z; ctx.beginPath(); ctx.arc(it.x, it.y, Math.max(24, 5 / z), 0, 7); ctx.fill(); ctx.stroke(); }
+    if (!this.stage.gray) this.drawThings(ctx, z);
     // (him, on the sill: small as he is out here, never too small to find)
     const s = Math.max(96, 26 / z);
     drawHim(ctx, { x: 0, y: 0, facing: 'right', moving: false, t: this.now, whole: 1, rubbing: false, faint: false, at: { x: p.x, y: p.y - s * 0.44, s } }, MATERIALS.stone);

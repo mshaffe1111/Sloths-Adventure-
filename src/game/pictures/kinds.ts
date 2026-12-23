@@ -1,7 +1,7 @@
 /** kinds — every carved picture there is, by its name (a level's row names one: direct/lay.ts Beat.pictures). A picture is a RULE with
  *  its layout (here) in a MATERIAL (materials.ts), both named by the row. A new old-style game is one file of rules, one drawing and one line here; the frame (pictureRun.ts) is not touched for it. */
 import { sound } from '../audio.ts';
-import type { PictureGame, PictureKind, Way } from './picture.ts';
+import type { PictureGame, PictureKind, Stand, Way } from './picture.ts';
 import { DIG_DEEP, DIG_FIRST, DIG_SECOND, DigGame, type DigEvent, type DigSpec } from './dig.ts';
 import type { Material } from './materials.ts';
 import { drawDig } from './digArt.ts';
@@ -15,7 +15,7 @@ const DIG_SOUND: Readonly<Record<DigEvent, () => void>> = {
 };
 class DigPicture implements PictureGame<DigEvent> {
   readonly game: DigGame;
-  constructor(spec: DigSpec, seed: number) { this.game = new DigGame(spec, seed); }
+  constructor(spec: DigSpec, seed: number, stands?: readonly Stand[]) { this.game = new DigGame(spec, seed, stands); }
   get cols() { return this.game.cols; }
   get rows() { return this.game.rows; }
   get done() { return this.game.done; }
@@ -40,7 +40,7 @@ class CrossPicture implements PictureGame<CrossEvent> {
 }
 
 const cross = (id: string, spec: CrossSpec): PictureKind => ({ id, make: (seed) => new CrossPicture(spec, seed) });
-const dig = (id: string, spec: DigSpec): PictureKind => ({ id, make: (seed) => new DigPicture(spec, seed) });
+const dig = (id: string, spec: DigSpec): PictureKind => ({ id, make: (seed, stands) => new DigPicture(spec, seed, stands) });
 
 export const PICTURE_KINDS: Readonly<Record<string, PictureKind>> = Object.fromEntries([
   dig('dig', DIG_FIRST), dig('dig-second', DIG_SECOND), dig('dig-deep', DIG_DEEP),

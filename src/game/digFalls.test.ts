@@ -9,6 +9,7 @@ import { DIG_TOY, digHallLayout } from './direct/digHarness.ts';
 import { DigGame } from './pictures/dig.ts';
 import { drawDig } from './pictures/digArt.ts';
 import { MATERIALS } from './pictures/materials.ts';
+import type { Collectible } from './types.ts';
 import type { PictureLook } from './pictures/picture.ts';
 import type { PicturePiece } from './pieces/picturePiece.ts';
 import type { DugHallPiece } from './pieces/dugHallPiece.ts';
@@ -107,6 +108,25 @@ test('what lies on the hall is what falls: his own squares and the air he starts
     dens += [...at(false)].filter((q) => !his.has(q)).length;
   }
   assert.ok(dens > 0, 'some hand left a den shut');
+});
+
+test('dig under a petal, lose the petal: what stands on the third hall is on the picture\'s top line, and what goes down his hole in there is what is gone out here', () => {
+  const lost = new Set<string>();
+  for (const [who, seed, way] of [['ordinary', 1, 'neat'], ['ordinary', 2, 'greedy'], ['child', 3, 'greedy']] as const) {
+    const { sim, H, g, until } = dug('dig-deep', who, seed, 'normal', way), fell = g.stands.filter((s) => s.fell >= 0).map((s) => s.x), under = g.squares.filter((q) => q.y === 1).map((q) => q.x);
+    assert.deepEqual(g.stands.map((s) => `${s.x} ${s.what}`), ['1 petal', '2 petal', '3 petal', '4 petal', '5 heart', '6 petal']);
+    assert.deepEqual(fell, g.stands.map((s) => s.x).filter((x) => under.includes(x)));
+    const things = () => sim.e.collectibles.filter((q: Collectible) => !q.collected && (q.type === 'flower' || q.type === 'heart')).map((q: Collectible) => Math.round((q.x - DUG_ROW.x0) / BAY.w - 0.5)).sort();
+    assert.deepEqual(things(), [1, 2, 3, 4, 5, 6], 'all of it stands till the hall falls');
+    until(() => H.mode === 'open', () => ({}), 12, 'it falls');
+    assert.deepEqual(things(), [1, 2, 3, 4, 5, 6].filter((x) => !fell.includes(x)), `${who} ${seed} ${way}`);
+    // (and they are seen there, not only laid: each at its place, on the stage's own layer)
+    const seen: number[] = [], ctx = new Proxy({} as Record<string, unknown>, { get: (_t, k) => (k === 'translate' ? (x: number, y: number) => { if (Math.abs(y - (H.hall.y - 34)) < 1) seen.push(Math.round((x - DUG_ROW.x0) / BAY.w - 0.5)); } : () => {}), set: () => true }) as unknown as CanvasRenderingContext2D;
+    H.draw(ctx, 'world', { view: { x: 0, y: 0, w: 9000, h: 9000, zoom: 1 }, t: sim.e.gameTime, player: sim.p, platforms: [] } as never);
+    assert.deepEqual(seen.sort(), things(), 'seen where they stand');
+    lost.add(fell.join());
+  }
+  assert.ok(lost.size > 1 && ![...lost].includes(''), `it is his to choose, and never nothing: ${[...lost].join(' | ')}`);
 });
 
 test('and he gets out by it: down his own shaft and along his own tunnels, by thumb alone, out at the door of each of the three', () => {

@@ -7,7 +7,7 @@
  * Places are in cells, a cell's middle at whole numbers. Everyone walks from middle to middle and turns only there; a turn asked a little
  * late is still taken (DIG.late), since a thumb is.
  */
-import { BACK, BOARD, DX, DY, WAYS, dice, type Square, type Way } from './picture.ts';
+import { BACK, BOARD, DX, DY, WAYS, dice, type Square, type Stand, type Way } from './picture.ts';
 
 export const DIG = {
   /** cells a second: him digging and in an open tunnel, a beast walking and as eyes, a stone falling */
@@ -78,6 +78,8 @@ export type DigEnd = 'beasts' | 'face';
 interface Mover { x: number; y: number; way: Way | null }
 export interface Beast extends Mover { state: 'sleep' | 'yawn' | 'walk' | 'eyes' | 'home' | 'gone'; until: number; fromX: number; fromY: number; /** its own room */ readonly homeX: number; readonly homeY: number; /** under a stone: which */ under: number }
 export interface Stone { x: number; y: number; state: 'still' | 'wobble' | 'fall' | 'lie' | 'gone'; t: number; hit: number; /** how long he has held it up, and how long it shivers before it falls (s) */ hold: number; wait: number }
+/** what stands on the hall over a column (the top line shows it), and since when it is falling, as he hollowed under it (-1: it stands) */
+export interface Standing { x: number; what: NonNullable<Stand>; fell: number }
 export interface Seed { x: number; y: number; got: boolean }
 
 export class DigGame {
@@ -91,6 +93,7 @@ export class DigGame {
   readonly beasts: Beast[] = [];
   readonly stones: Stone[] = [];
   readonly seeds: Seed[] = [];
+  readonly stands: Standing[] = [];
   readonly start: { x: number; y: number };
   done = false;
   readonly squares: Square[] = [];
@@ -121,7 +124,7 @@ export class DigGame {
   private readonly rnd: () => number;
   private out: DigEvent[] = [];
 
-  constructor(spec: DigSpec, seed = 1) {
+  constructor(spec: DigSpec, seed = 1, stands: readonly Stand[] = []) {
     const layout = spec.rows;
     this.end = spec.end;
     this.spec = spec;
@@ -151,6 +154,7 @@ export class DigGame {
     this.door = f && by ? { x: f.x + DX[by], y: f.y + DY[by] } : null;
     if (this.end === 'face' && !this.door) throw new Error('dig: no hollow beside the face to end in');
     this.start = start;
+    stands.forEach((what, x) => { if (what && x < this.cols) this.stands.push({ x, what, fell: -1 }); });
     this.given = new Uint8Array(this.rows * this.cols);
     for (const q of this.room(start.x, start.y)) this.given[this.at(q.x, q.y)] = 1;
     this.him = { ...start, way: null, state: 'in', t: 0, safe: 0, facing: 'right' };
@@ -186,6 +190,8 @@ export class DigGame {
       if (v === 'right') this.right[this.at(nx, ny)] = 1; else if (v === 'left') this.right[this.at(x, y)] = 1; else if (v === 'down') this.down[this.at(nx, ny)] = 1; else this.down[this.at(x, y)] = 1;
     }
     for (const q of his) if (!this.given[this.at(q.x, q.y)]) { this.given[this.at(q.x, q.y)] = 1; this.squares.push(q); }
+    // (dug away right under it: what stood there goes down the hole, here as it will out there)
+    for (const s of this.stands) if (s.fell < 0 && his.some((q) => q.x === s.x && q.y === this.start.y + 1)) s.fell = this.t;
   }
   /** the squares joined to this one that were hollow as it was laid */
   private room(x0: number, y0: number): Square[] {

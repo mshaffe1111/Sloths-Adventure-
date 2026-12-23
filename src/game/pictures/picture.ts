@@ -41,9 +41,12 @@ export interface PictureLook {
   wall?(): { x: number; y: number; w: number; h: number };
 }
 /** a kind of picture: a rule with its layout */
+/** a thing that stands on the picture's top line, or nothing */
+export type Stand = 'petal' | 'heart' | null;
 export interface PictureKind {
   readonly id: string;
-  make(seed: number): PictureGame;
+  /** `stands`: what stands on the place it is a picture of, column by column, for a picture that shows it */
+  make(seed: number, stands?: readonly Stand[]): PictureGame;
 }
 
 /** a small random of its own, so a picture plays the same from the same seed */
