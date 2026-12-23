@@ -131,6 +131,7 @@ import { WADE, WATER_SHAKE } from './openWater.ts'; // (ENG-SWIM)
 import type { OpenWaterPiece } from './pieces/openWaterPiece.ts'; // (ENG-SWIM)
 import { carry as carrySettle } from './vineFeel.ts'; // (ENG-SWIM)
 import { depthAt } from './swim.ts'; // (ENG-SWIM)
+import type { BasketPiece } from './pieces/basketPiece.ts'; // (ENG-W6BASKET)
 import { CLUE_NAME, clearOfHollowLogs, drawHollowLog, drawW1Clue, drawW1Dress, insideHollow } from './w1NewArt.ts';
 import { drawMudSplash, drawW1Creek } from './w1Creek.ts';
 import { paintedBank, setW1PitWater } from './w1Pits.ts';
@@ -2715,6 +2716,9 @@ export class GameEngine {
     }
     // (ENG-SWIM: wading knee deep he is slow, as a sloth is on his feet; then the bed drops away and he is quick)
     if (this.openW?.wading(p)) this.dragSpeed *= WADE;
+    // [ENG-W6BASKET] (in a basket he shuffles, and a flick is him getting out of it)
+    if (this.basket) this.dragSpeed *= this.basket.steer(this.input.state, this.pieceHost);
+    // [/ENG-W6BASKET]
     this.drowsyShow += (this.drowsy - this.drowsyShow) * Math.min(1, dt * 4);
     if (this.drowsy > 0) {
       this.zzzTimer -= dt;
@@ -5667,6 +5671,7 @@ export class GameEngine {
   private startPieces() {
     this.pieces = startPieces(this.currentStage, this.pieceHost);
     this.openW = (this.pieces.find((q) => q.kind === 'openWater') as OpenWaterPiece | undefined) ?? null; // (ENG-SWIM)
+    this.basket = (this.pieces.find((q) => q.kind === 'basket') as BasketPiece | undefined) ?? null; // (ENG-W6BASKET)
     this.openCamK = 0;
     if (this.dare && this.w5?.rooms && !this.w5.roomPieces.includes(this.dare)) this.w5.roomPieces.push(this.dare); // [ENG-W5F] (a room starts its pots again)
     this.startHum();
@@ -8952,7 +8957,7 @@ export class GameEngine {
     const cfg = this.currentStage.config;
     out.live = !this.isGameOver;
     out.flight = !!this.dotRun;
-    out.dotOut = !!this.w4?.dotOut() || !!this.w5?.rude?.dotOut(); // (ENG-W5G: or at a ribbon)
+    out.dotOut = !!this.w4?.dotOut() || !!this.w5?.rude?.dotOut() || !!this.basket?.dotOut(); // (ENG-W5G: or at a ribbon; ENG-W6BASKET: or in a basket with him)
     out.slide = !!this.slideRun?.sliding;
     out.lostWatch = !!this.currentStage.lostPlaces?.length;
     out.stageId = cfg.id;
@@ -9222,6 +9227,8 @@ export class GameEngine {
   private readonly openAirTop = (x: number): number => (this.openW ? this.openW.airTop(this.camera.x + x) - this.camera.y : Infinity);
   /** ENG-SWIM: the stage's open water (openWater.ts, its running piece), or none */
   private openW: OpenWaterPiece | null = null;
+  /** ENG-W6BASKET: the stage's baskets and the otters who look (pieces/basketPiece.ts), or none */
+  private basket: BasketPiece | null = null;
   /** the calm water at x he may swim in: a puzzle room's (6-7's well), or the stage's own open water */
   private swimWater(x: number): CalmPool | undefined {
     return poolAt(this.calmPools(), x) ?? this.openW?.pool(x, !!this.player.swim || this.openW.wet); // (ENG-W6A: a swimmer, or one who leapt out of it, swims in gray too, for the second it gives him)

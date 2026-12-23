@@ -1,0 +1,216 @@
+/**
+ * basketArt — TWO IN ONE BASKET and THE OTTERS WHO LOOK drawn (basketRow.ts, ENG-W6BASKET). Every picture is a NAMED STAND-IN (BASKET_FRAMES) for the
+ * painted frame of the same name, baked once at its drawn size and stamped: no gradient, filter, clip or path made in a frame (PERFORMANCE-RULES §2).
+ * The otters are cut from Matt's own runner sheet (reference/prop-sheets/w6/runners.jpg); the three ENG-W6A cut are read from its sheet, never cut twice.
+ * The one warning is told twice, by shape and motion, with the sound off: the otter's ears spring up, and Dot's cheeks swell out of the basket's gap.
+ */
+import { trackAtlas } from './atlasLoader.ts';
+
+/** the stand-ins by the painted frame's name: size in game px (Pokey stands 89), how many pictures (its states), what it is */
+export const BASKET_FRAMES = {
+  basket: { w: 104, h: 76, n: 3, what: 'a lunch basket with no lid, big enough for one sloth: whole, a dark inside at the top; its front alone, to go over their heads; one of the line, farther back and darker' },
+  lid: { w: 112, h: 30, n: 2, what: 'its lid, domed, a loop on top; and the darker one of the line' },
+  gap: { w: 100, h: 62, n: 1, what: 'the dark between the lid and the rim, behind their heads' },
+  pokey: { w: 54, h: 46, n: 3, what: 'Pokey\'s head up out of it, seen from the front: looking at you; peering to the right as he goes; eyes squeezed shut' },
+  cheeks: { w: 78, h: 40, n: 1, what: 'Dot\'s cheeks blown right up, her beak shut tight between them, laid over her face (her atlas\'s "surprise"): the warning, so it is as big as his head' },
+  fish: { w: 40, h: 26, n: 2, what: 'one fish lying on the lid, two ways up' },
+  raft: { w: 140, h: 40, n: 1, what: 'a raft of tied logs, its deck level, drawn at the queue\'s own width' },
+  post: { w: 54, h: 150, n: 1, what: 'a thick mooring post an otter stands on, its foot down in the water' },
+  lantern: { w: 34, h: 128, n: 2, what: 'a lantern on a stick at each end of what the otters watch: dim, lit' },
+  glow: { w: 180, h: 180, n: 1, what: 'the lit lantern\'s light' },
+  beam: { w: 300, h: 150, n: 1, what: 'the light of an otter\'s look, from his face at its left down to the floor at its right' },
+  ears: { w: 40, h: 24, n: 1, what: 'two ears sprung straight up, bigger than life, over the otter\'s own' },
+  start: { w: 40, h: 34, n: 1, what: 'three short strokes over his head as the ears go up, and as he is caught' },
+  otter: { w: 128, h: 128, n: 6, what: 'an otter: on watch, looking away; ears up; his head turned round to look; falling over backwards at what he found; asleep on his back; embarrassed, sitting. Matt\'s own sheet' },
+} as const;
+export type BasketFrame = keyof typeof BASKET_FRAMES;
+/** the otter's pictures in their order on the sheet */
+export const OTTER = { idle: 0, ears: 1, look: 2, caught: 3, sleep: 4, blush: 5 } as const;
+export type OtterPose = keyof typeof OTTER;
+/** his picture's own size over the sheet's (Pokey stands 89, a standing otter about 88 to his crown) */
+const OTTER_K = 0.52;
+const CELL = 256, DENSITY = 2;
+
+type G = CanvasRenderingContext2D;
+const INK = '#2b2019', STRAW = '#b98a4c', STRAW_L = '#dcb273', STRAW_D = '#835a2e', DARK = '#1c1512';
+const sheet = (url: string) => {
+  let img: HTMLImageElement | null = null, ok = false;
+  return (): HTMLImageElement | null => {
+    if (!img && typeof Image !== 'undefined') {
+      const im = (img = new Image()), gone = () => { img = null; ok = false; };
+      trackAtlas(im, url, () => { ok = true; }, gone, gone);
+    }
+    return ok ? img : null;
+  };
+};
+const otters = sheet(new URL('../assets/w6/basket-otters.webp', import.meta.url).href);
+/** ENG-W6A's three (ringsArt.ts): rising, startled in the air, diving; each picture's top at its cell's top, 128 px a cell */
+const leapers = sheet(new URL('../assets/w6/rings-otter.webp', import.meta.url).href);
+
+const baked = new Map<string, HTMLCanvasElement>();
+/** THE ONE LOOKUP: a frame by its name (and its state), baked at twice its drawn size. A painted one drops in here by the same name */
+function pic(name: BasketFrame, i = 0): HTMLCanvasElement | null {
+  const key = `${name}${i}`, had = baked.get(key);
+  if (had) return had;
+  if (typeof document === 'undefined' || name === 'otter') return null;
+  const f = BASKET_FRAMES[name], c = document.createElement('canvas');
+  c.width = f.w * DENSITY;
+  c.height = f.h * DENSITY;
+  const g = c.getContext('2d');
+  if (!g) return null;
+  g.scale(DENSITY, DENSITY);
+  PAINT[name](g, f.w, f.h, i);
+  baked.set(key, c);
+  return c;
+}
+/** bake what a stage's rows need as it starts, never in play */
+export function warmBaskets(): void {
+  otters(); leapers();
+  for (const [n, f] of Object.entries(BASKET_FRAMES) as Array<[BasketFrame, { n: number }]>) for (let i = 0; i < f.n; i++) pic(n, i);
+}
+export const paintBasket = (name: Exclude<BasketFrame, 'otter'>, i: number, g: G): void => PAINT[name](g, BASKET_FRAMES[name].w, BASKET_FRAMES[name].h, i);
+
+const oval = (g: G, x: number, y: number, rx: number, ry: number, fill: string, line = 0, ink = INK) => { g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, 7); g.fillStyle = fill; g.fill(); if (line) { g.lineWidth = line; g.strokeStyle = ink; g.stroke(); } };
+/** woven straw inside the path already made: rows of short strokes, each row half a stroke along */
+function weave(g: G, x0: number, y0: number, x1: number, y1: number, row: number): void {
+  g.save(); g.clip();
+  g.fillStyle = STRAW; g.fillRect(x0, y0, x1 - x0, y1 - y0);
+  g.lineCap = 'round';
+  for (let y = y0 + row / 2, k = 0; y < y1 + row; y += row, k++) for (let x = x0 - 12 + (k % 2) * 8; x < x1 + 12; x += 16) {
+    g.strokeStyle = STRAW_D; g.lineWidth = row * 0.86; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 9, y); g.stroke();
+    g.strokeStyle = STRAW_L; g.lineWidth = row * 0.42; g.beginPath(); g.moveTo(x, y - row * 0.14); g.lineTo(x + 8, y - row * 0.14); g.stroke();
+  }
+  g.restore();
+}
+/** one of the line: farther back, so darker. Only over what is painted */
+function shade(g: G, w: number, h: number): void { g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(24, 34, 38, 0.4)'; g.fillRect(0, 0, w, h); g.globalCompositeOperation = 'source-over'; }
+const PAINT: Record<Exclude<BasketFrame, 'otter'>, (g: G, w: number, h: number, i: number) => void> = {
+  basket(g, w, h, i) {
+    const m = w / 2;
+    if (i !== 1) oval(g, m, 13, 45, 10, DARK, 2.4);
+    const body = () => { g.beginPath(); g.moveTo(m - 46, 13); g.quadraticCurveTo(m, 28, m + 46, 13); g.bezierCurveTo(m + 49, 36, m + 42, 60, m + 34, h - 4); g.quadraticCurveTo(m, h + 1, m - 34, h - 4); g.bezierCurveTo(m - 42, 60, m - 49, 36, m - 46, 13); g.closePath(); };
+    body(); weave(g, 0, 10, w, h, 9);
+    body(); g.strokeStyle = INK; g.lineWidth = 3; g.stroke();
+    // the rim, thick, light on its top; and a shade down the far side
+    g.lineCap = 'round';
+    for (const [c, l] of [[INK, 11], [STRAW_D, 7.4], [STRAW_L, 3]] as const) { g.strokeStyle = c; g.lineWidth = l; g.beginPath(); g.moveTo(m - 45, 14 - (l === 3 ? 1.4 : 0)); g.quadraticCurveTo(m, 29 - (l === 3 ? 1.4 : 0), m + 45, 14 - (l === 3 ? 1.4 : 0)); g.stroke(); }
+    if (i === 2) shade(g, w, h);
+  },
+  lid(g, w, h, i) {
+    const m = w / 2;
+    g.strokeStyle = INK; g.lineWidth = 7; g.beginPath(); g.arc(m, 8, 5.5, Math.PI, 0); g.stroke(); g.strokeStyle = STRAW_L; g.lineWidth = 3; g.beginPath(); g.arc(m, 8, 5.5, Math.PI, 0); g.stroke();
+    const top = () => { g.beginPath(); g.moveTo(3, h - 7); g.bezierCurveTo(18, 4, w - 18, 4, w - 3, h - 7); g.quadraticCurveTo(m, h + 5, 3, h - 7); g.closePath(); };
+    top(); weave(g, 0, 0, w, h, 7);
+    top(); g.strokeStyle = INK; g.lineWidth = 3; g.stroke();
+    if (i === 1) shade(g, w, h);
+  },
+  gap(g, w, h) { g.beginPath(); g.moveTo(5, h); g.bezierCurveTo(4, 14, 16, 4, w / 2, 3); g.bezierCurveTo(w - 16, 4, w - 4, 14, w - 5, h); g.closePath(); g.fillStyle = DARK; g.fill(); },
+  pokey(g, w, h, i) {
+    const m = w / 2;
+    // the top of his head, his pale face, the dark patches his eyes sit in
+    g.beginPath(); g.moveTo(3, h); g.bezierCurveTo(1, 16, 14, 2, m, 2); g.bezierCurveTo(w - 14, 2, w - 1, 16, w - 3, h); g.closePath(); g.fillStyle = '#b9763f'; g.fill(); g.lineWidth = 2.6; g.strokeStyle = INK; g.stroke();
+    g.beginPath(); g.moveTo(9, h); g.bezierCurveTo(8, 20, 17, 11, m, 13); g.bezierCurveTo(w - 17, 11, w - 8, 20, w - 9, h); g.closePath(); g.fillStyle = '#f3dcb4'; g.fill();
+    for (const d of [-1, 1]) {
+      const x = m + d * 11, y = 25;
+      g.save(); g.translate(x, y); g.rotate(d * 0.42); oval(g, 0, 1, 8.6, 9.6, '#5a3a25'); g.restore();
+      if (i === 2) { g.strokeStyle = '#fff3dd'; g.lineWidth = 2.6; g.lineCap = 'round'; g.beginPath(); g.moveTo(x - 4.6, y); g.quadraticCurveTo(x, y + 4.4, x + 4.6, y); g.stroke(); continue; }
+      oval(g, x, y, 5.6, 6, '#fffaf0');
+      oval(g, x + (i === 1 ? 2.3 : 0), y + 0.6, 3.2, 3.8, '#20160f');
+      oval(g, x + (i === 1 ? 1.2 : -1.1), y - 1.2, 1.2, 1.2, '#fff');
+    }
+    oval(g, m, 35, 4.4, 3, '#3a261a');
+  },
+  cheeks(g, w, h) {
+    const m = w / 2;
+    for (const d of [-1, 1]) {
+      oval(g, m + d * 20, h / 2, 17.5, 17.5, '#d63b86', 3, '#4d1433');
+      oval(g, m + d * 20 - 5, h / 2 - 7, 6, 4, '#ff9cc8');
+      g.strokeStyle = 'rgba(77, 20, 51, 0.5)'; g.lineWidth = 1.6; g.beginPath(); g.arc(m + d * 20, h / 2 + 2, 10, 0.4, 1.5); g.stroke();
+    }
+    // her beak, shut tight, pointing at us
+    g.beginPath(); g.moveTo(m - 7, h / 2 - 7); g.quadraticCurveTo(m, h / 2 - 13, m + 7, h / 2 - 7); g.lineTo(m, h / 2 + 12); g.closePath(); g.fillStyle = '#55474a'; g.fill(); g.lineWidth = 2.2; g.strokeStyle = INK; g.stroke();
+  },
+  fish(g, w, h, i) {
+    g.save(); if (i) { g.translate(w, 0); g.scale(-1, 1); }
+    g.lineJoin = 'round'; g.lineWidth = 2.2; g.strokeStyle = INK; g.fillStyle = i ? '#7fa9c4' : '#8fc0c9';
+    g.beginPath(); g.moveTo(3, h / 2 + 2); g.bezierCurveTo(10, 3, 24, 5, 30, h / 2 + 1); g.lineTo(38, 5); g.lineTo(37, h - 3); g.lineTo(30, h / 2 + 4); g.bezierCurveTo(24, h - 1, 10, h - 1, 3, h / 2 + 2); g.closePath(); g.fill(); g.stroke();
+    oval(g, 10.5, h / 2 - 0.5, 2.8, 2.8, '#fff'); oval(g, 10, h / 2 - 0.5, 1.4, 1.4, INK);
+    g.beginPath(); g.moveTo(16, h / 2 - 4); g.quadraticCurveTo(19, h / 2 + 2, 16, h / 2 + 7); g.stroke();
+    g.restore();
+  },
+  raft(g, w, h) {
+    for (let k = 0; k < 3; k++) { const y = 17 + k * 9; g.beginPath(); g.rect(2, y - 7, w - 4, 11); g.fillStyle = ['#8d6a45', '#6f5034', '#54402c'][k]; g.fill(); g.strokeStyle = INK; g.lineWidth = 2; g.stroke(); }
+    // the deck: one flat pale plank edge, where his feet are
+    g.fillStyle = '#c79f6b'; g.fillRect(1, 1, w - 2, 9); g.strokeStyle = INK; g.lineWidth = 2; g.strokeRect(1, 1, w - 2, 9);
+    g.fillStyle = '#e4c391'; g.fillRect(3, 2.4, w - 6, 2.4);
+    g.fillStyle = INK; for (const x of [26, w - 34]) g.fillRect(x, 0, 9, h - 4);
+    g.fillStyle = '#d8c08a'; for (const x of [27.5, w - 32.5]) for (let y = 1; y < h - 6; y += 6) g.fillRect(x, y, 6, 4);
+  },
+  post(g, w, h) {
+    const m = w / 2;
+    g.beginPath(); g.moveTo(m - 20, 8); g.lineTo(m - 16, h); g.lineTo(m + 16, h); g.lineTo(m + 20, 8); g.closePath(); g.fillStyle = '#6d4f36'; g.fill(); g.lineWidth = 3; g.strokeStyle = INK; g.stroke();
+    g.strokeStyle = '#4c3624'; g.lineWidth = 2; for (const x of [-9, 0, 8]) { g.beginPath(); g.moveTo(m + x, 20); g.lineTo(m + x * 0.8, h); g.stroke(); }
+    oval(g, m, 9, 24, 7, '#a5825a', 3);
+    g.fillStyle = '#d8c08a'; g.fillRect(m - 19, 34, 38, 5); g.fillRect(m - 19, 42, 38, 5);
+  },
+  lantern(g, w, h, i) {
+    const m = w / 2;
+    g.lineCap = 'round'; g.strokeStyle = INK; g.lineWidth = 7; g.beginPath(); g.moveTo(m, 36); g.lineTo(m - 1, h); g.stroke(); g.strokeStyle = '#8a6844'; g.lineWidth = 3.4; g.beginPath(); g.moveTo(m, 36); g.lineTo(m - 1, h); g.stroke();
+    g.beginPath(); g.moveTo(m - 10, 9); g.lineTo(m + 10, 9); g.lineTo(m + 13, 34); g.lineTo(m - 13, 34); g.closePath(); g.fillStyle = i ? '#ffe08a' : '#6d6656'; g.fill(); g.lineWidth = 2.8; g.stroke();
+    if (i) oval(g, m, 23, 5, 8, '#fffbe6');
+    g.beginPath(); g.moveTo(m, 9); g.lineTo(m, 34); g.strokeStyle = INK; g.lineWidth = 1.8; g.stroke();
+    g.fillStyle = INK; g.fillRect(m - 14, 5, 28, 5); g.fillRect(m - 15, 33, 30, 5);
+  },
+  glow(g, w, h) {
+    const q = g.createRadialGradient(w / 2, h / 2, 6, w / 2, h / 2, w / 2);
+    q.addColorStop(0, 'rgba(255, 214, 120, 0.6)'); q.addColorStop(0.35, 'rgba(255, 200, 100, 0.22)'); q.addColorStop(1, 'rgba(255, 190, 90, 0)');
+    g.fillStyle = q; g.fillRect(0, 0, w, h);
+  },
+  beam(g, w, h) {
+    const q = g.createLinearGradient(0, 0, w, 0);
+    q.addColorStop(0, 'rgba(255, 238, 170, 0.62)'); q.addColorStop(0.7, 'rgba(255, 232, 160, 0.34)'); q.addColorStop(1, 'rgba(255, 228, 150, 0)');
+    g.fillStyle = q; g.beginPath(); g.moveTo(0, 26); g.lineTo(w, 0); g.lineTo(w, h); g.lineTo(0, 40); g.closePath(); g.fill();
+  },
+  ears(g, w, h) {
+    for (const d of [-1, 1]) {
+      const x = w / 2 + d * 12;
+      const ear = () => { g.beginPath(); g.moveTo(x - 7, h - 2); g.bezierCurveTo(x - 9, 9, x + d * 3 - 6, 3, x + d * 4, 2.5); g.bezierCurveTo(x + d * 4 + 6, 4, x + 9, 10, x + 7, h - 2); g.closePath(); };
+      ear(); g.lineJoin = 'round'; g.strokeStyle = 'rgba(214, 226, 220, 0.85)'; g.lineWidth = 4.4; g.stroke();
+      ear(); g.fillStyle = '#4b3733'; g.fill(); g.strokeStyle = INK; g.lineWidth = 1.6; g.stroke();
+      oval(g, x + d * 1.5, h - 9, 3, 5.4, '#a8827a');
+    }
+  },
+  start(g, w, h) {
+    g.lineCap = 'round';
+    for (const [c, l] of [[INK, 7], ['#fff3b0', 3.8]] as const) { g.strokeStyle = c; g.lineWidth = l; for (const d of [-1, 0, 1]) { g.beginPath(); g.moveTo(w / 2 + d * 7, h - 6); g.lineTo(w / 2 + d * 15, 6 + Math.abs(d) * 5); g.stroke(); } }
+  },
+};
+
+/** a frame with its middle's foot at (x, y); `a` how much of it shows */
+export function put(ctx: G, name: Exclude<BasketFrame, 'otter'>, i: number, x: number, y: number, sx = 1, sy = sx, a = 1): void {
+  const c = pic(name, i);
+  if (!c || a <= 0.01) return;
+  const f = BASKET_FRAMES[name], was = ctx.globalAlpha;
+  ctx.globalAlpha = was * a;
+  ctx.drawImage(c, x - (f.w * sx) / 2, y - f.h * sy, f.w * sx, f.h * sy);
+  ctx.globalAlpha = was;
+}
+/** an otter on his feet at (x, y), looking `face` (1 right) as his picture is drawn */
+export function putOtter(ctx: G, pose: OtterPose, x: number, y: number, face: 1 | -1, sy = 1): void {
+  const s = otters(), w = CELL * OTTER_K, h = w * sy;
+  if (!s) { // (only until his sheet is here: a plain dark shape, so the one who looks is never unseen)
+    ctx.fillStyle = '#4a3632'; ctx.fillRect(x - 14, y - 84 * sy, 28, 84 * sy);
+    return;
+  }
+  if (face > 0) { ctx.drawImage(s, OTTER[pose] * CELL, 0, CELL, CELL, x - w / 2, y - h, w, h); return; }
+  ctx.save(); ctx.translate(x, y); ctx.scale(-1, 1);
+  ctx.drawImage(s, OTTER[pose] * CELL, 0, CELL, CELL, -w / 2, -h, w, h);
+  ctx.restore();
+}
+/** the sitter in the air (ENG-W6A's cut): 0 rising, 1 startled, 2 diving; his top at y, no lower than `water` */
+export function putLeaper(ctx: G, i: 0 | 1 | 2, x: number, y: number, water: number): void {
+  const s = leapers(), h = Math.min(128, water - y);
+  if (h <= 0) return;
+  if (!s) { ctx.fillStyle = '#4a3632'; ctx.fillRect(x - 14, y, 28, Math.min(h, 90)); return; }
+  ctx.drawImage(s, i * CELL, 0, CELL, h * 2, x - 64, y, 128, h);
+}
