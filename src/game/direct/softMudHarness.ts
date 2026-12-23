@@ -25,7 +25,7 @@ const LAND = 770, LOW = 1120, HIGH = 1500;
 export const SOFT_MUD_ROW = {
   land: LAND, low: LOW, width: 5400,
   first: { x0: 800, x1: 900, top: 610 }, mound: { x0: 1420, x1: 1540, top: 684 }, plug: { x0: 2470, x1: 2590, under: 840 },
-  lunch: { x0: 3500, x1: 3590, top: 960 }, spoon: { x0: 4120, x1: 4210, top: 960 }, gray: { x0: 4560, x1: 4624 },
+  lunch: { x0: 3500, x1: 3590, top: 960 }, spoon: { x0: 4120, x1: 4210, top: 960 }, gray: { x0: 4560, x1: 4624 }, table: { x: 4380, floor: LOW },
 } as const;
 /** a rock over a way: its foot is the roof of the hole */
 const rock = (x0: number, x1: number, y: number, foot: number): Floor => ({ x0, x1, y, thin: foot - y });
@@ -60,7 +60,7 @@ export function softMudToyLayout(_setting: Setting): DirectLayout {
       },
       {
         name: 'E still open', x0: 3800, x1: T.width, floors: [rock(4060, 4280, 700, T.spoon.top), { x0: T.gray.x1, x1: T.width, y: LOW }], flags: [{ x: 3900, floor: LOW }],
-        digs: [{ id: 'spoon', kind: 'wall', ...pick(T.spoon), floor: LOW, holds: 'spoon' }],
+        digs: [{ id: 'spoon', kind: 'wall', ...pick(T.spoon), floor: LOW, holds: 'spoon', lies: T.table }],
         water: [{ kind: 'gray', x0: T.gray.x0, x1: T.gray.x1, y: TOP, bed: TOP + 240 }],
       },
     ],

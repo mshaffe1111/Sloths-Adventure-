@@ -119,6 +119,15 @@ export function stampPrint(ctx: G, x: number, y: number, way: 1 | -1): void {
   const f = MUD_FRAMES.print;
   if (way < 0) { ctx.save(); ctx.translate(x, y); ctx.scale(-1, 1); ctx.drawImage(c.img, -f.w / 2, -f.h / 2, f.w, f.h); ctx.restore(); } else ctx.drawImage(c.img, x - f.w / 2, y - f.h / 2, f.w, f.h);
 }
+/** the spoon lying down, its middle at x on a top at y: a shade under it, its bowl to the left */
+export function stampSpoonLying(ctx: G, x: number, y: number): void {
+  const c = mudPic('spoon'), f = MUD_FRAMES.spoon, k = 0.82;
+  if (!c) return;
+  ctx.save(); ctx.translate(x, y - 5);
+  ctx.fillStyle = 'rgba(30, 18, 12, 0.3)'; ctx.beginPath(); ctx.ellipse(0, 6, f.h * k * 0.5, 3, 0, 0, 7); ctx.fill();
+  ctx.rotate(-Math.PI / 2 + 0.05); ctx.scale(0.62, 1); ctx.drawImage(c.img, (-f.w * k) / 2, (-f.h * k) / 2, f.w * k, f.h * k);
+  ctx.restore();
+}
 /** one lump flying, its middle at (x, y), its tail to `turn`, drawn out by `long` */
 export function stampLump(ctx: G, i: number, x: number, y: number, k: number, turn: number, long: number): void {
   const c = mudPic('lump', i);
