@@ -30,8 +30,9 @@ function gitCommit(): string {
 // script that names it (most of them into index.js, which reached 14.6 MB of the artifact's 16 MB a file). Here, test link only, each
 // such literal becomes an import of 'x.webp?url' (the same url, or the same data: url once inlined), so the picture is a module of its
 // own and goes in the art packs below with every other one. (Template-literal names already go through import.meta.glob ?url.)
-/** pictures under this many KB are inlined (test link only) */
-export const INLINE_KB = 96;
+/** pictures under this many KB are inlined (test link only; 100, not 96, since 12-23: ENG-LIGHT's six backdrops left 39 files free where 40 must be, so the
+ *  fourteen or so between the two go into the packs) */
+export const INLINE_KB = 100;
 /** an art pack's most bytes: the artifact takes 16 MB a file, and LINK-ROOM's goal keeps every file under 13 MB (build.py MAX_FILE_MB) */
 export const ART_PACK = 11_000_000;
 export const NEW_URL_ART = /new URL\(\s*(['"])([^'"`$\n]+?\.(?:webp|png))\1\s*,\s*import\.meta\.url\s*\)/g;
