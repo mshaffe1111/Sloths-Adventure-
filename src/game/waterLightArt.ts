@@ -72,7 +72,8 @@ const PAINT: Record<LightFrame, (g: G, w: number, h: number) => void> = {
 };
 
 /** what the light comes from, and its shaft down onto the water: `half` its lit half width now, `k` how far open, hung `up` px over the water */
-export function drawLight(ctx: G, from: 'leaf' | 'firefly', x: number, y: number, half: number, k: number, up: number, t: number): void {
+export function drawLight(ctx: G, from: 'leaf' | 'firefly' | 'roof' | 'none', x: number, y: number, half: number, k: number, up: number, t: number): void {
+  if (from === 'none') return;
   const g = ctx.globalAlpha, top = y - up;
   const s = pic('shaft');
   if (s && half > 4) {
@@ -80,6 +81,7 @@ export function drawLight(ctx: G, from: 'leaf' | 'firefly', x: number, y: number
     drawBands(ctx, s, x, half * 1.12, top, up + 4, shaftAt);
     ctx.globalAlpha = g;
   }
+  if (from === 'roof') return;
   if (from === 'firefly') {
     const c = pic('firefly'), f = LIGHT_FRAMES.firefly;
     if (c) ctx.drawImage(c, x - f.w / 2 + Math.sin(t * 2.1) * 5, top - f.h / 2 + Math.sin(t * 3.3) * 4, f.w, f.h);
