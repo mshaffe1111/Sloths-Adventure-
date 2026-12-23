@@ -6,7 +6,7 @@ what is wrong. Examples that work: `src/game/direct/basketHarness.ts`. To open t
 ## The stretch: `lunch: [{ x0, x1, floor, otters, at }]` on a beat
 | Field | What | Limits |
 |---|---|---|
-| `x0`, `x1`, `floor` | what the otters watch; a lantern stands at each end by itself | 200 px or longer; two stretches 320 px apart |
+| `x0`, `x1`, `floor` | what the otters watch. Each watcher has his own lantern, laid by itself; it is lit only while he is the one who looks | 200 px or longer; two stretches 320 px apart |
 | `otters` | `{ x }`, `{ x, floor }`, or `{ x, post: 62 }`: on a post in the water, over the line's baskets | one within 200 px of every place in the stretch |
 | `sleepy: true` | on one otter: his is the first look, and it catches nobody | within 240 px of `x0` |
 | `at` | the open baskets: an x, or `[x, floor]` | the first stands before `x0`, within 300 px of it |
@@ -38,6 +38,15 @@ what is wrong. Examples that work: `src/game/direct/basketHarness.ts`. To open t
   beside him.
 - Never on a spot a `rings` row uses.
 
+## Every teaching line goes once he has done it: `does`
+Put it on the line (`says: [{ x, text, teach: true, does: 'still' }]`). It goes if it is up, and is never said if he did it before.
+| `does` | Done when |
+|---|---|
+| `'hide'` | he has stepped into a basket |
+| `'still'` | he has sat out one look |
+| `'over'` | he has got out of one basket and into another |
+| `'line'` | the spear has eaten one with him on the line, past the front raft |
+
 ## Lines may wait on
 `basket:in`, `basket:looked` (the first look is over), `basket:caught`, `basket:broke`, `basket:sat`.
 
@@ -48,3 +57,7 @@ what is wrong. Examples that work: `src/game/direct/basketHarness.ts`. To open t
 
 ## Bots
 `npx tsx tools/inspect/basketBots.ts --toy 6-77 --seeds 1-12`. `--noskill` turns the skill off: then nobody reaches the door.
+
+## For another piece that teaches (the lead, 12-23: the one way for World 6's cards)
+Add your word to `does` in `protoStage.ts` StageHint and `direct/lay.ts` Say, and call `host.did?.('yourword')` in your piece the moment he has done it (`stagePiece.types.ts`
+PieceHost.did). Calling it again does nothing. Test it as `basketRow.test.ts` "each line goes once he has done what it says" does: not done before, done after.
