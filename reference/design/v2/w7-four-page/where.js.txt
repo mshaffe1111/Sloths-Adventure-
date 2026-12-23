@@ -1,0 +1,15 @@
+const {chromium}=require('playwright'),fs=require('fs');const D='/home/user/Sloths-Adventure-/reference/design/v2/w7-four-page/',S='/tmp/claude-0/s/801783104108/scratchpad/';
+(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:390,height:844}});p.on('pageerror',e=>console.log('ERR',e.message));
+fs.writeFileSync(S+'four.html',fs.readFileSync(D+'index.html','utf8').replace('<script>{','<script>').replace(/}<\/script>/,'</script>').replace('requestAnimationFrame(loop);\n','').replace(/draw\(\);requestAnimationFrame\(loop\)/,'draw()'));
+await p.goto('file://'+S+'four.html');
+console.log(await p.evaluate(()=>{const out={};const walk=(to,max=8)=>{let k=0;while(Math.abs(P.x-to)>4&&k<max*60){I.T.clear();K.ArrowRight=to>P.x?1:0;K.ArrowLeft=to<P.x?1:0;tick(1/60);k++}K.ArrowRight=K.ArrowLeft=0};const rest=s=>{for(let i=0;i<s*60;i++)tick(1/60)};
+ // where does he have to stand on each piece, and how long does he wait there?
+ const at=(pre,xs,i)=>xs.map(X=>{reset();pre();walk(X);let k=0;while(!Q[i].go&&k<480){tick(1/60);k++}return X+':'+(Q[i].go?(k/60).toFixed(1):'-')}).join(' ');
+ const ride=i=>{let k=0;while(!Q[i].done&&k++<900)tick(1/60)};
+ out.arm=at(()=>{},[280,320,360,380,400,440,480,530],0);
+ const one=()=>{walk(480);ride(0)};out.foot=at(one,[200,150,110,90,80,70,60,45,36],1);
+ const two=()=>{one();walk(55);ride(1)};out.brow_not_fetched=at(two,[300,400,510],2);
+ out.brow_fetched=at(()=>{two();walk(300);const z=G.find(s=>s.doze);out.dozer=z?z.x|0:JSON.stringify([P.x|0,P.y|0,P.on,G.map(s=>[s.x|0,s.y|0,s.on,s.in,s.doze,s.go]),Q.map(q=>[q.n,q.done,q.y|0])]);if(z)walk(z.x,3);rest(.8)},[300,340,400,420,440,500],2);
+ reset();one();walk(20);rest(2);out.shaft=[P.x|0,P.y|0,falls];
+ reset();const t0=t;two();walk(450);rest(1.5);const z=G.find(s=>s.doze);if(z)walk(z.x);rest(.7);walk(450);ride(2);out.whole=[(t-t0).toFixed(1)+' s','won '+(won>0),'waited '+stat.wait.map(v=>v.toFixed(1))];return out}));
+await b.close()})()

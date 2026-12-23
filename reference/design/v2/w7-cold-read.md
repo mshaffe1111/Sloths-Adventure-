@@ -28,6 +28,12 @@ The same bright idea in the same room: a hall four floors high, ladders, three s
 
 **A near second: 7-1 and 7-8.** Tread on a face, get to a door before it is gone. They stand seven levels apart, and one goes round a tower. That can pass for "taught, and harder".
 
+**To play: `w7-four-page/index.html`,** gray, about 20 seconds, three pieces. The whole hall fits one upright phone, four floors, at 560 px wide. What it is built to find out: is it fun to WAIT for somebody, and does he see that it takes all four?
+- A piece sinks a little for each one on it, and a stretch of its groove lights. Four, and it shivers and goes, all of them on it.
+- **They stop one behind the other, so where HE stands decides whether the last one is on.** Arm: anywhere past 400 of 250 to 540. Foot: past it is the shaft, so the last 40 px. Brow: one of them has nodded off on the floor behind, and he has to go back for him.
+- The wait is 1.2 to 1.8 s. That is the breath of World 7 without a clock, and there is a petal overhead to hop for.
+- Whoever gets down without the others is put back beside them.
+
 ## Four faults I found on the way
 1. **7-2 can't do what it promises.** "A good climber knocks the next ceiling before he has left this one": he can't, it is over the next floor. **Change:** the holes don't stand over each other. He knocks one, runs for the petals in the far corner while it thinks, and comes back to an open hole. The breath gets something to do, and the Tidy One gets his chance.
 2. **7-7 breaks the law.** "Plain stone never moves", and he pushes plain stones into gaps. **Change:** every stone that can be pushed has a face, fast asleep, and it goes on sleeping. Plain stone doesn't budge. Then a child can see from the door what can be pushed.
