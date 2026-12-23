@@ -1,0 +1,137 @@
+/**
+ * 6-5 "The Spear" (direct/level65.ts): the lead's words verbatim, each in one place; one new thing a stretch; one Dot at a time; the wall no jump
+ * clears and the crate that helps; her hops that get shorter, and the last root with nothing else on it; the boughs held up; Easy never harder;
+ * the game's own checks on both settings.
+ */
+import './headlessDom.ts';
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { generateStage } from './stageGenerator.ts';
+import { generateAllLevels } from './worldsData.ts';
+import { stageSpec } from './stagePlan.ts';
+import { STAGE_LINES } from './pokeyJournal.ts';
+import { STAGE_CLUES } from '../components/stageClue.ts';
+import { DOT_LINES } from './dotLinesData.ts';
+import { layDirect, type Beat, type DirectLayout, type Setting } from './direct/lay.ts';
+import { LEVEL_65, LINE_IDS_65, LINES_65, MARKS_65, SEA } from './direct/level65.ts';
+import { validateStage } from './levelCheck.ts';
+import { withGoals } from './goals.ts';
+import { pickupCheck } from './petalPass.ts';
+import { setDifficulty } from './difficulty.ts';
+import { PORTRAIT_VIEW_W } from './cameraFollow.ts';
+import { DOUBLE_RISE, JUMP_RISE } from './physics.ts';
+import { RealPlay } from './realPlay.ts';
+
+const SETTINGS: Setting[] = ['normal', 'easy'];
+const cfg = () => ({ ...generateAllLevels().find((l) => l.id === '6-5')!, unlocked: true });
+const L = (s: Setting): DirectLayout => LEVEL_65.layouts[0][s];
+const all = <K extends keyof Beat>(s: Setting, k: K) => L(s).beats.flatMap((b) => (b[k] as unknown[] | undefined) ?? []) as NonNullable<Beat[K]> extends Array<infer T> ? T[] : never;
+const played = <T>(s: Setting, f: () => T): T => { setDifficulty(s); try { return f(); } finally { setDifficulty('normal'); } };
+const xOf = (q: number | readonly [number, number]) => (typeof q === 'number' ? q : q[0]);
+
+const WORDS = {
+  joke: "I'm saving a joke for the halfway. A real one. Don't let me forget it.", still: 'My cheeks puff? Be STILL!', lunch: 'He thinks we are lunch.', hop: 'Nobody looking? Hop out, over, and in again!',
+} as const;
+
+test('its row, journal and clue as the lead gave them; the words verbatim, each held in one place', () => {
+  assert.deepEqual([stageSpec(6, 5)?.type, stageSpec(6, 5)?.name, stageSpec(6, 5)?.desc], ['sprint', 'The Spear', 'Keep up with Dot.']);
+  assert.equal(STAGE_LINES['6-5'], "We hid in the otters' lunch, Dot and me. Her cheeks puffed. She nearly laughed us both out of it.");
+  assert.equal(STAGE_CLUES['6-5'].text, "Dusk, by lantern. The otters are packing somebody's lunch.");
+  for (const k of Object.keys(WORDS) as Array<keyof typeof WORDS>) {
+    assert.deepEqual(DOT_LINES.filter((r) => r[5] === WORDS[k] && r[1] === '6-5').map((r) => r[0]), [LINE_IDS_65[k]], WORDS[k]);
+    assert.equal(LINES_65[k], WORDS[k]);
+  }
+  for (const s of SETTINGS) {
+    assert.deepEqual(all(s, 'says').map((q) => q.text), [WORDS.joke, WORDS.still, WORDS.lunch, WORDS.hop]);
+    // (whoever runs past the dock's sleepy one is still told in the next stretch)
+    assert.ok(all(s, 'says')[1].passX! > MARKS_65[s].lunch[1][0], 'BE STILL waits for him past the dock');
+    assert.equal(JSON.stringify(generateStage(cfg(), s)), JSON.stringify(layDirect(cfg(), L(s), s)), `${s}: the loader changed what the file placed`);
+  }
+});
+
+test('one Dot at a time: her place by him never reaches a stretch where she sits in the basket', () => {
+  for (const s of SETTINGS) for (const d of all(s, 'dot')) for (const w of all(s, 'lunch')) {
+    const from = Math.min(...w.at.map(xOf));
+    assert.ok(d.x1 <= from || d.x0 >= w.x1, `${s}: her place ${d.x0}-${d.x1} and the baskets ${from}-${w.x1}`);
+  }
+});
+
+test('BACK AND UP: the wall is over any double jump, the crate is behind him, and from it one jump is enough', () => {
+  for (const s of SETTINGS) {
+    const { wall } = MARKS_65[s], [c0, c1, cu] = wall.crate;
+    assert.ok(wall.top - wall.floor > DOUBLE_RISE + 20, 'never from the floor');
+    assert.ok(c1 < wall.x - 80 && c0 > wall.x - 300, 'over his shoulder, on the same upright screen');
+    assert.ok(cu - wall.floor < DOUBLE_RISE - 40 && wall.top - cu < JUMP_RISE - 6, 'up onto it, and on');
+  }
+});
+
+test('the crux: in the last third, a flag right before it, the line, a gap, the lid that breaks, then roots with the spear in the first two gaps', () => {
+  for (const s of SETTINGS) {
+    const C = MARKS_65[s].crux, rings = all(s, 'rings').at(-1)!;
+    assert.ok(C.flag > L(s).width * 0.62 && C.x0 - C.flag < 285 * 2, `${s}: flag at ${C.flag}`);
+    assert.ok(C.breaks > C.x1 && (rings.at as number[]).every((x) => x > C.end), 'nothing rings while he is told to be still');
+    assert.ok(all(s, 'flags').every((f) => !all(s, 'lunch').some((w) => f.x > w.x0 && f.x < w.x1)));
+  }
+});
+
+test('SHE STAYS: every hop of hers shorter than the last, and past the last one no petal, no flag, no card, and the door out of the picture', () => {
+  for (const s of SETTINGS) {
+    const p = MARKS_65[s].last, hops = p.slice(1).map((q, i) => q.x - p[i].x), end = p.at(-1)!.x;
+    for (let i = 1; i < hops.length; i++) assert.ok(hops[i] < hops[i - 1], `${s}: her hops ${hops.join(', ')}`);
+    for (const k of ['petals', 'flags', 'hearts', 'says'] as const) assert.ok(all(s, k).every((q) => q.x < p[0].x), `${s}: ${k} after she has begun`);
+    // (sideways a phone shows more ahead: 844 by 390, about 640 px of it)
+    assert.ok(MARKS_65[s].exit - end > Math.max(PORTRAIT_VIEW_W, 700), `${s}: the door ${MARKS_65[s].exit - end} px past her`);
+  }
+});
+
+test('nothing hangs in the air: every bough on two stilts that reach the earth or the water', () => {
+  for (const s of SETTINGS) {
+    const F = all(s, 'floors'), posts = all(s, 'water').flatMap((w) => w.dress ?? []).filter((d) => d.n === 'stilt');
+    for (const f of F.filter((q) => q.thin)) {
+      const own = posts.filter((d) => d.x > f.x0 && d.x < f.x1 && Math.abs(d.b - f.y - 14) < 1);
+      assert.equal(own.length, 2, `${s}: the bough at ${f.x0}`);
+      for (const d of own) assert.ok(d.foot! >= SEA || F.some((q) => !q.thin && d.x > q.x0 - 11 && d.x < q.x1 + 11 && Math.abs(q.y + 6 - d.foot!) < 1), `${s}: its stilt at ${d.x}`);
+    }
+  }
+});
+
+test('Easy is never harder: the same beats, no gap wider, no more otters or spears, a heart by every flag', () => {
+  assert.deepEqual(L('easy').beats.map((b) => b.name), L('normal').beats.map((b) => b.name));
+  const [n, e] = [all('normal', 'water'), all('easy', 'water')];
+  assert.equal(n.length, e.length);
+  n.forEach((w, i) => assert.ok(e[i].x1 - e[i].x0 <= w.x1 - w.x0, `the water at ${w.x0}`));
+  for (const k of ['rings', 'lunch'] as const) assert.equal(all('easy', k).length, all('normal', k).length);
+  assert.ok(all('easy', 'hearts').length >= all('easy', 'flags').length);
+});
+
+test('flags: none more than 2,300 px apart', () => {
+  for (const s of SETTINGS) {
+    const xs = [L(s).spawn.x, ...all(s, 'flags').map((f) => f.x), L(s).exit.x];
+    for (let i = 1; i < xs.length; i++) assert.ok(xs[i] - xs[i - 1] <= 2300 && xs[i] > xs[i - 1], `${s}: ${xs[i - 1]} to ${xs[i]}`);
+  }
+});
+
+test('played: once the lid has broken it stays broken, a fall on the roots after it included', () => {
+  for (const s of SETTINGS) played(s, () => {
+    const sim = new RealPlay('6-5', 1), C = MARKS_65[s].crux;
+    sim.safe = false;
+    const w = (sim.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'basket') as unknown as import('./pieces/basketPiece.ts').BasketPiece, row = w.rows.at(-1)!;
+    const last = w.baskets.filter((b) => w.rows[b.row] === row).at(-1)!;
+    sim.stand(last.home.x, last.home.y);
+    for (let i = 0; i < 300 && !row.done; i++) sim.frame(row.phase === 'free' ? { right: true } : {});
+    assert.ok(row.done, 'it broke');
+    // (into the gray past the bank)
+    sim.p.x = C.end + 135; sim.p.y = SEA - 10; sim.p.grounded = false;
+    for (let i = 0; i < 300; i++) { sim.frame({}); assert.ok(!w.caught, `${s}: caught again at ${Math.round(sim.p.x)}, ${(i / 30).toFixed(1)} s after the fall`); }
+  });
+});
+
+test("the game's own checks on both settings: no error, every petal and heart reached", () => {
+  for (const s of SETTINGS) played(s, () => {
+    const st = withGoals(generateStage(cfg(), s));
+    const r = validateStage(st as never) as { errors?: string[] };
+    assert.deepEqual(r.errors ?? [], [], s);
+    const miss = pickupCheck(st as never) as unknown;
+    assert.deepEqual(Array.isArray(miss) ? miss : (miss as { errors?: unknown[] }).errors ?? [], [], `${s}: petals`);
+  });
+});

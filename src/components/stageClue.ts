@@ -76,7 +76,7 @@ export const STAGE_CLUES: Record<string, StageClue> = {
   '6-2': C('A Spear Tip', 'A spear tip breaks the water, turns to look at you, and sinks again.'),
   '6-3': C('A Stain', 'A stain on a leaf, about the shape of lunch.'),
   '6-4': C('Webbed Prints', 'The tide is out. Big webbed prints lead off into the roots.'),
-  '6-5': C('Noon', 'The sun is nearly straight overhead. Lunch is coming.'),
+  '6-5': C('Noon', "Dusk, by lantern. The otters are packing somebody's lunch."),
   '6-6': C('A Small Light', 'A small light rides on the satchel strap. It says it is just passing.'),
   '6-7': C('Something of Dot\'s', 'A green feather tucked in the roots, where only you would look.'),
   '6-8': C('Dry Wood', 'Up on the stilts the wood is dry, and you cannot hear the water.'),

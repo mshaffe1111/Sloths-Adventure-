@@ -176,7 +176,7 @@ export const W7_MANIFEST: WorldManifest = {
   sections: W7_GROUND_SECTIONS,
   handBuilt: ['7-2', '7-4', '7-8', '7-10'],
   // (the cats were met in World 3, the boa in World 1, the rest in World 6; the tiles are 7-1's)
-  lessons: { ocelot: '3-9', jaguar: '3-9', boa: '1-9', tayra: '6-2', harpy: '6-5', frog: '6-2', [W7_LESSON.crumble]: '7-1' },
+  lessons: { ocelot: '3-9', jaguar: '3-9', boa: '1-9', tayra: '6-2', frog: '6-2', [W7_LESSON.crumble]: '7-1' },
   tips: W7_TIPS,
 };
 

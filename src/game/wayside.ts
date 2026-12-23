@@ -215,7 +215,7 @@ export const WAYSIDE: Record<number, WorldWay> = {
     stages: {
       2: dot('start', 'I\'m not afraid of black water. I\'m afraid of what lives in it and has opinions.'),
       3: dot('half', 'From up here the water looks like a mirror. It looks back, mostly.'),
-      5: dot('start', 'I\'m saving a joke for the halfway. A real one. Don\'t let me forget it.'),
+      // (6-5 "The Spear", direct/level65.ts, says the joke line itself, as he sets off after her: one place)
       // (Flicker lights the roots from here on: STORY-REVIEW-2026-10-27.md item 6, word for word)
       6: flicker('start', 'Don\'t look at me. Look where I\'m lighting.'),
       7: petal('half', 'The sealed note sits in the satchel. He doesn\'t touch it. He knows exactly where it is.'),

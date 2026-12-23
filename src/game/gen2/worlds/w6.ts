@@ -163,7 +163,7 @@ export const W6_DECOR: WorldManifest['decor'] = [
 export const W6_SOFT_STAGES: readonly number[] = [4, 6];
 
 /** the stages of World 6 gen2 builds (6-8 Stilt Climb stays hand-built; 6-10 is the guardian's lair) */
-export const W6_GEN2_STAGES = ['6-1', '6-2', '6-3', '6-4', '6-5', '6-6', '6-7', '6-9'] as const;
+export const W6_GEN2_STAGES = ['6-1', '6-2', '6-3', '6-4', '6-6', '6-7', '6-9'] as const;
 
 /** the stages of World 6 that hold a puzzle room (STAGE-RULES §3): 6-3's root seesaw, 6-6's dark hollow, 6-7's water well (w6Rooms.ts,
  *  required on every roll: w6Game.ts) */

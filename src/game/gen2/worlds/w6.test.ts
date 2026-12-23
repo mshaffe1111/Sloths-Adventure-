@@ -35,7 +35,7 @@ import { W6_GROUND_SECTIONS, W6_MUD_GAPS, W6_THEME } from './w6Ground.ts';
 
 const LEVELS = generateAllLevels();
 const cfgOf = (id: string) => LEVELS.find((c) => c.id === id)!;
-const STAGES = ['6-2', '6-4', '6-5', '6-9'] as const;
+const STAGES = ['6-2', '6-4', '6-9'] as const;
 const SEEDS = Array.from({ length: 20 }, (_, i) => i + 1);
 const cache = new Map<string, Gen2Stage>();
 const build = (id: string, seed: number, difficulty: Difficulty) => {
@@ -60,7 +60,7 @@ test('the manifest: ids unique, every socket asks for something the world has, e
   const creatures = new Set(W6_CREATURES.flatMap((c) => [c.id, ...(c.tags ?? [])]));
   const themes = new Set<string>(Object.values(W6_THEME));
   const taughtBy = new Set(W6_GROUND_SECTIONS.flatMap((s) => (s.teaches ? [s.teaches] : [])));
-  const budget = planBudget(cfgOf('6-5'), W6_MANIFEST, 'normal');
+  const budget = planBudget(cfgOf('6-9'), W6_MANIFEST, 'normal');
   for (const s of W6_GROUND_SECTIONS) {
     const L = layLocal(s, budget, rngFor(3));
     const keys = new Set(L.pieces.map((p) => p.key));
@@ -120,8 +120,9 @@ test('Easy is the same stage as Normal under kinder rules: the same sections, ne
     }
     assert.ok(easy <= normal * 0.8, `${id}: Easy ${easy} animals over the rolls, Normal ${normal}`);
   }
-  // the purge and the gauntlet lay their goal + 2 (Easy: easyMode's 60% + 2) before the shrine
-  for (const id of ['6-5', '6-9']) {
+  // the gauntlet lays its goal + 2 (6-5 was the purge until direct/level65.ts; it has no animals)
+  // (Easy: easyMode's 60% + 2) before the shrine
+  for (const id of ['6-9'] as const) {
     for (const seed of SEEDS) {
       for (const d of ['normal', 'easy'] as const) {
         const st = build(id, seed, d);
@@ -165,9 +166,9 @@ test('teaching: no animal in the opening seconds, and each thing is taught befor
       assert.ok(tides.length >= 6, `${tag}: ${tides.length} mudflats`);
       assert.ok(x !== undefined && x < Math.min(...tides.map((z) => z.x0)), `${tag}: the tide taught at ${x}`);
     }
-    if (id === '6-5' || id === '6-9') {
-      assert.match(gate, id === '6-5' ? /^w6-hunt-gate-/ : /^w6-fight-gate-/, tag);
-      const [x] = hintX(st, W6_TIPS[id === '6-5' ? W6_LESSON.hunt : W6_LESSON.fight]);
+    if (id === '6-9') {
+      assert.match(gate, /^w6-fight-gate-/, tag);
+      const [x] = hintX(st, W6_TIPS[W6_LESSON.fight]);
       assert.ok(x !== undefined && x < firstFoe, `${tag}: the shut shrine explained at ${x}, the first animal at ${firstFoe}`);
     }
     // every section that uses a theme comes after the gate that opened it
@@ -230,7 +231,7 @@ test('the creeks cost a life (warned first on Easy), every other fall lands soft
   // (the water stages have creeks: a few a roll in a knee-root theme, many in the pools)
   for (const [id, k] of creeks) assert.ok(k >= SEEDS.length * 2 * 3, `${id}: ${k} creeks over the rolls`);
   // calling w6Finish again changes nothing
-  const st = build('6-5', 1, 'normal');
+  const st = build('6-9', 1, 'normal');
   const before = JSON.stringify(st.proto.hints);
   w6Finish(st);
   assert.equal(JSON.stringify(st.proto.hints), before);

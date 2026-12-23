@@ -155,7 +155,8 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
     S('stealth', 'Flat Water', 'Water that flat has something under it. Stay hidden.'),
     S('vine_runner', 'Root to Root', 'Keep swinging. The water is watching.'),
     S('sprint', 'Low Tide', 'Cross the mudflats while the tide is out.'),
-    S('purge', 'The Spear', 'Chase the hunters out of the mangrove.'),
+    // (6-5 is a direct level (direct/level65.ts): two in one basket; the shrine alone opens its exit)
+    S('sprint', 'The Spear', 'Keep up with Dot.'),
     S('sprint', 'Lights in the Roots', 'The roots go dark. Let the firefly light the way.'),
     S('vine_runner', 'Through the Roots', 'Raise the water, lower the water, and find what Dot left you.'),
     S('ascent', 'Stilt Climb', 'Climb the stilt roots up out of the swamp.'),

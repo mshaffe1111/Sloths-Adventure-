@@ -315,6 +315,11 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["say.5-8.light2", "5-8", "stage hint", "story", "See what?", "See what?", null, null, null],
   ["say.5-8.here", "5-8", "stage hint", "story", "She stopped here.", "She stopped here.", null, null, null],
   ["say.5-8.here2", "5-8", "stage hint", "story", "And you're not going to.", "And you're not going to.", null, null, null],
+  // (6-5 "The Spear", direct/level65.ts: the lead's words, 12-23, reference/handoffs/briefs-1223/direct-65.txt; "This one's off." waits for an otter in speaker.ts)
+  ["say.6-5.joke", "6-5", "stage hint", "story", "I'm saving a joke for the halfway. A real one. Don't let me forget it.", "I'm saving a joke for the halfway. A real one. Don't let me forget it.", null, null, null],
+  ["say.6-5.still", "6-5", "stage hint", "move", "My cheeks puff? Be STILL!", "My cheeks puff? Be STILL!", null, null, null],
+  ["say.6-5.lunch", "6-5", "stage hint", "story", "He thinks we are lunch.", "He thinks we are lunch.", null, null, null],
+  ["say.6-5.hop", "6-5", "stage hint", "move", "Nobody looking? Hop out, over, and in again!", "Nobody looking? Hop out, over, and in again!", null, null, null],
   // (5-1 "Don't Sit", direct/level51.ts: the lead's words, 12-22, reference/design/v2/w5-words-51.md)
   ["say.5-5.keep", "5-5", "stage hint", "story", "Sensible. I like sensible.", "Sensible. I like sensible.", null, null, null],
   ["say.5-5.take", "5-5", "stage hint", "story", "Brave. I hate brave.", "Brave. I hate brave.", null, null, null],
@@ -582,7 +587,6 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["way.6.hurt2", "", "wayside", "story", "The petal warms against his wrist until he is on his feet again.", "The petal warms on his wrist until he's back on his feet.", null, null, null],
   ["way.6-2", "6-2", "wayside", "story", "I'm not afraid of black water. I'm afraid of what lives in it and has opinions.", "Not afraid of black water. Just what lives in it, with opinions.", null, null, null],
   ["way.6-3", "6-3", "wayside", "story", "From up here the water looks like a mirror. It looks back, mostly.", "From up here the water's a mirror. It looks back, mostly.", null, null, null],
-  ["way.6-5", "6-5", "wayside", "story", "I'm saving a joke for the halfway. A real one. Don't let me forget it.", "I'm saving a joke for halfway. A real one. Remind me.", null, null, null],
   ["way.6-6", "6-6", "wayside", "story", "Don't look at me. Look where I'm lighting.", "Don't look at me. Look where I'm lighting.", null, null, null],
   ["way.6-7", "6-7", "wayside", "story", "The sealed note sits in the satchel. He doesn't touch it. He knows exactly where it is.", "He doesn't touch the sealed note. He knows exactly where it is.", null, null, null],
   ["way.6-8", "6-8", "wayside", "story", "He saves Dot's spot. Flicker takes it. Roomy, for a firefly.", "He saves Dot's spot. Flicker takes it. Roomy, for a firefly.", null, null, null],
