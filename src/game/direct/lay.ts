@@ -451,7 +451,7 @@ export interface Beat extends Omit<FeastBeat, 'cloths'>, Omit<RudeBeat, 'cloths'
   wheels?: WheelRow[];
   buckets?: BucketRow[];
   /** ONE SLOW LOOK ALONG IT (lookAlong.ts, ENG-W6TIDE): as he stands at this flag the picture travels a stretch once and comes back; a tap or a step ends it.
-   *  Checked (alongFaults): a flag or the start there, its speed, and never over 5.5 s */
+   *  Checked (alongFaults): a flag or the start there, its speed, and never over 2.6 s there and back */
   lookAlong?: LookAlongRow[];
   /** a story find (finds.ts id): hidden by a fern unless it is a note or the snail, by its own kind (as every generated stage lays it) */
   finds?: Array<Spot & { id: string }>;

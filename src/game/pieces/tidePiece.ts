@@ -12,7 +12,7 @@ import { drawDeepWater, drawFloat, drawGush, drawMurk, drawUnderBanks, drawWetFl
 import { warmOpenWater, type Bed } from '../openWaterArt.ts';
 import type { OpenWaterRow } from '../openWater.ts';
 import { depthAt, SWIM, SWIM_BODY, type CalmPool } from '../swim.ts';
-import { climbedName, deckAt, DRY, FLOATS, markAfter, speedOf, TIDE, tideMoves, tideRests, whenDone, type TideLaid, type TideMark } from '../tide.ts';
+import { climbedName, TIDE_LOOK, deckAt, DRY, FLOATS, markAfter, speedOf, TIDE, tideMoves, tideRests, whenDone, type TideLaid, type TideMark } from '../tide.ts';
 import type { Platform } from '../types.ts';
 
 /** one tide as it stands now */
@@ -97,6 +97,7 @@ export class TidePiece implements StagePiece {
     for (const p of q.beds) p.tide = p.y > q.y + 8 ? 'under' : 'out';
     // (gray until the clear is deep enough to swim in: then it is clear water to him, with a soft floor where the gray begins)
     w.kind = !swims && (q.gray || q.clear < q.row.bed) ? 'gray' : 'clear';
+    this.wet(q);
     if (!q.pool) return;
     q.pool.surfaceY = q.y;
     q.pool.bottomY = swims ? Math.min(q.row.bed, q.clear) : q.y;
@@ -144,6 +145,8 @@ export class TidePiece implements StagePiece {
     // (the ground he left lies under water from here on, or gray is coming: a drop from now puts him back on what he stands on next)
     host.forgetGround?.();
     host.moment?.(tideMoves(q.row.id, k));
+    // (what he did changed something he does not see from where he stands: the picture goes there once, sees it begin, and comes back)
+    if (m.shows) host.travel?.({ path: [[m.shows.x, m.shows.y]], ...TIDE_LOOK, runs: true });
     if (!q.move && q.clear >= q.clearTo) host.moment?.(tideRests(q.row.id, k));
   }
   private run(q: TideNow, dt: number, host: PieceHost) {

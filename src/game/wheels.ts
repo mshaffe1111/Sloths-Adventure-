@@ -28,8 +28,8 @@ export const WHEEL = {
   /** let go, it holds what he has turned; turned, it spins on this long (s) */
   spin: 1.6,
 } as const;
-/** the picture's run (s) along the pipe: at `speed` px/s, between `least` and `far`; on what changed; home. Never over `most` in all */
-export const LOOK = { speed: 1500, least: 0.8, far: 1.4, hold: 0.95, back: 0.6, most: 3 } as const;
+/** the picture's run (s) along the pipe: at `speed` px/s, between `least` and `far`; on what changed; home. Never over `most` in all (the lead, 12-23) */
+export const LOOK = { speed: 1500, least: 0.7, far: 1.3, hold: 0.7, back: 0.5, most: 2.5 } as const;
 /** how long a wheel's water and its picture take along its pipe (s) */
 export function pipeTime(w: WheelRow): number {
   let len = 0;

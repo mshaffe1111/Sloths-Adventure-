@@ -33,6 +33,8 @@ export interface TideMove {
   mud?: MudRow;
   /** where a lost life puts him from now on: needed when his flags so far go under */
   back?: { x: number; floor: number };
+  /** he cannot see it from where he does it: the picture goes there once (its middle), sees it begin, and comes back (lookAlong.ts). A wheel has its own pipe for that */
+  shows?: { x: number; y: number };
   /** where it pours in, for the eye: the hole he dug */
   gush?: { x: number; y: number; dir: -1 | 1 };
 }
@@ -69,6 +71,8 @@ export const TIDE = {
   /** it never comes nearer to the flag he goes back to than this (px) */
   flag: 90,
 } as const;
+/** the picture's way to a move that `shows`: there, on it, and home (s); 2.5 in all (the lead: it never keeps his hands from him for long) */
+export const TIDE_LOOK = { go: 0.6, hold: 1.4, back: 0.5 } as const;
 /** where its row stands while it is dry: far under everything */
 export const DRY = 100000;
 /** a float: how high its deck stands off what it lies on, and off the water afloat (px) */
@@ -217,6 +221,8 @@ export function tideFaults(rows: readonly TideLaid[], platforms: readonly Platfo
       if (was.gray && m.to !== undefined && m.clear === undefined && Math.min(now.y, r.bed) < from) bad.push(`${at} raises gray water: gray rises only as he climbs (\`follows\`), or it could have him where he stands. Or \`clear\` it in the same move: it is clear before it stirs`);
       if (m.clear !== undefined && !was.gray && was.clear >= r.bed) bad.push(`${at} clears water that is clear`);
       if (typeof m.clear === 'number' && m.clear - now.y < TIDE.swims) bad.push(`${at} clears it ${Math.round(m.clear - now.y)} px deep: under ${TIDE.swims} he cannot swim in it`);
+      if (m.shows && ('wheel' in w || 'wheels' in w)) bad.push(`${at} \`shows\` a place, and a wheel's own pipe shows it already: say it on the wheel`);
+      if (m.shows && (m.shows.x < r.x0 || m.shows.x > r.x1)) bad.push(`${at} shows x ${m.shows.x}, which is not in its water`);
       if (now.y === DRY) { if (m.mud) bad.push(`${at}: mud in no water`); if (was.y === DRY && m.to !== undefined) bad.push(`${at}: it is dry already`); }
       // ── a flag under the water puts him back where he cannot stand
       if (m.back && !still.some((p) => Math.abs(p.y - m.back!.floor) < 2 && m.back!.x > p.x + 20 && m.back!.x < p.x + p.width - 20)) bad.push(`${at}: no floor under its \`back\` at x ${m.back.x}`);

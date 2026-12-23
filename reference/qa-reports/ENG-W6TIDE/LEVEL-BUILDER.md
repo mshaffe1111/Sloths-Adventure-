@@ -9,20 +9,21 @@ As he **stands** at a flag the picture leaves him once, goes along a stretch, an
 
 ```ts
 flags: [{ x: 2620, floor: 640 }],
-lookAlong: [{ at: 2620, floor: 640, path: [[3000, 580], [3470, 740], [3940, 580]] }],
+lookAlong: [{ at: 2620, floor: 640, path: [[3060, 580], [3470, 700]] }],
 ```
 
 | Field | What | Unset |
 |---|---|---|
 | `at`, `floor` | the flag he stands at, exactly as the flag's own row has it; or the level's start | |
 | `path` | where the **middle of the picture** goes, point by point, from his own picture on. Corners are rounded for you | |
-| `speed` | 260 to 560 px/s | 430 |
+| `speed` | 400 to 760 px/s | 640 |
 | `sideways: true` | held sideways too, if the stretch does not fit there either | upright only |
 
 - It starts when he has stood still for a quarter of a second, within 90 px of the flag. One who runs on is not stopped.
 - The world is held, all of it: nothing can touch him, no beat or ring moves on. Dot and her card are out of the picture meanwhile.
 - A tap or a step ends it at once. A thumb he has held since before does not.
 - Once for each flag. Never as he is put back there. Never if all the points are in his picture already.
-- At most 5.5 s, there and back: about 1,500 px from the flag at 430 px/s. Longer throws: put the flag nearer, or show less.
-- **Put the points where the wood is, not where the water is:** a phone held upright shows about 510 px across, so what stands over 250 px from the line is not seen.
+- At most 2.6 s, there and back (the lead: it never keeps his hands from him for long): the last point about 900 px from the flag. Longer throws: put the
+  flag nearer, or show less. He sees half a picture past the last point.
+- **Put the points where the wood is, not where the water is:** a phone held upright shows about 490 px across, so what stands over 245 px to the side of the line is not seen.
 - **Never set:** a look at a flag where something could already be on its way to him that he should watch; a look where the way on is one screen away.

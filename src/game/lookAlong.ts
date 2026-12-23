@@ -21,7 +21,7 @@ export interface Travel extends TravelRow {
   /** with less motion asked for (the phone's setting): it cuts there and cuts back */
   still: boolean;
 }
-export const TRAVEL = { /** home after a press (s) */ quick: 0.3, /** its corners are rounded over this much of the way, a side (px) */ round: 90, /** it sets off and stops over this long (s), at the most a third of the way */ ease: 0.6 } as const;
+export const TRAVEL = { /** home after a press (s) */ quick: 0.3, /** its corners are rounded over this much of the way, a side (px) */ round: 90, /** it sets off and stops over this long (s), at the most a third of the way */ ease: 0.4 } as const;
 
 export function startTravel(row: TravelRow, from: Eye, still: boolean): Travel | null {
   if (!row.path.length) return null;
@@ -76,11 +76,11 @@ export interface LookAlongRow {
   sideways?: true;
 }
 export const ALONG = {
-  speed: 430, least: 260, most: 560, hold: 0.5, back: 0.8,
+  speed: 640, least: 400, most: 760, hold: 0.3, back: 0.5,
   /** he stands: this near the flag (px), this still (px/s), for this long (s) */
   near: 90, still: 12, settle: 0.25,
-  /** the longest it may take there, and in all (s) */
-  longest: 5.5,
+  /** the longest it may take, there and back (s): it never keeps his hands from him for long (the lead, 12-23) */
+  longest: 2.6,
   /** a point is in his picture when it stands this far inside it (px) */
   inside: 30,
 } as const;

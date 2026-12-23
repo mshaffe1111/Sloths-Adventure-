@@ -66,10 +66,10 @@ export function marksToyLayout(setting: Setting): DirectLayout {
     beats: [
       {
         name: 'A it climbs when he climbs', x0: 0, x1: T.shaft,
-        floors: [land(0, 700, T.low), land(700, T.shaft, T.shaftBed), ...steps], flags: [{ x: (steps[3].x0 + steps[3].x1) / 2, floor: steps[3].y }],
+        floors: [land(0, 700, T.low), land(700, T.shaft, T.shaftBed), ...steps], flags: [3, 5].map((i) => ({ x: (steps[i].x0 + steps[i].x1) / 2, floor: steps[i].y })),
         tides: [{
-          id: 'sky', x0: 0, x1: T.shaft, bed: T.shaftBed, from: T.low + 110, gray: true, follows: { gap: 300, top: steps[3].y + 90 }, fish: 5,
-          moves: [{ when: { above: last.y + 2, x0: last.x0, x1: last.x1 }, to: T.land + 16, clear: 'bed', back: { x: T.shaft + 150, floor: T.land } }],
+          id: 'sky', x0: 0, x1: T.shaft, bed: T.shaftBed, from: T.low + 110, gray: true, follows: { gap: 300, top: steps[5].y + 90 }, fish: 5,
+          moves: [{ when: { above: last.y + 2, x0: last.x0, x1: last.x1 }, to: T.land + 16, clear: 'bed', shows: { x: 780, y: 1010 }, back: { x: T.shaft + 150, floor: T.land } }],
         }],
         says: [{ x: 330, text: TIDE_WORDS.gray, teach: true, warn: true }, { x: 0, text: TIDE_WORDS.clears, teach: true, on: tideMoves('sky', 0), passX: T.shaft + 20 }],
       },
@@ -89,7 +89,7 @@ export function marksToyLayout(setting: Setting): DirectLayout {
         name: 'C it sinks', x0: p1, x1: T.width,
         floors: [land(p1, q0), land(q0 + 300, q1 - 300, T.poolBed), { x0: 3430, x1: 3500, y: T.land - 190, thin: T.poolBed - 130 - (T.land - 190) }, land(q1, T.width),
           ...[0, 1, 2].flatMap((i) => [stair(q0 + i * 100, 100, T.land + 92 * (i + 1)), stair(q1 - i * 100, -100, T.land + 92 * (i + 1))])],
-        flags: [{ x: p1 + 200, floor: T.land }], lookAlong: [{ at: p1 + 200, floor: T.land, path: [[q0, T.land - 60], [(q0 + q1) / 2, T.land + 100], [q1, T.land - 60]] }],
+        flags: [{ x: p1 + 200, floor: T.land }], lookAlong: [{ at: p1 + 200, floor: T.land, path: [[q0 + 60, T.land - 60], [(q0 + q1) / 2, T.land + 60]] }],
         wheels: [{ id: 'pool', x: q0 - 130, floor: T.land, pipe: [[q0 - 110, T.land + 60], [q0 - 40, T.land + 60], [q0 - 40, T.poolBed - 30]], shows: { x: (q0 + q1) / 2, y: T.land + 200 } }],
         tides: [{ id: 'pool', x0: q0, x1: q1, bed: T.poolBed, from: T.land + 16, moves: [{ when: { wheel: 'pool' }, to: 'dry' }], fish: 4 }],
         says: [{ x: q0 - 320, text: TIDE_WORDS.sinks, teach: true, on: tideMoves('pool', 0), passX: 3520 }],

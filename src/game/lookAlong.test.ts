@@ -42,7 +42,7 @@ test('he stands at the flag: the picture goes along the stretch and comes home t
     const l = e.travelLook!, home = { x: e.camera.x, y: e.camera.y }, him = { x: r.p.x, y: r.p.y, hp: r.p.hp }, time = e.gameTime, moving = JSON.stringify(r.stage.platforms.map((p) => [p.x, p.y]));
     let far = -Infinity, n = 0, step = 0, was = e.camera.x;
     while (e.travelLook && n++ < 400) { r.frame({}); far = Math.max(far, e.camera.x + e.camera.viewportWidth / 2); if (e.travelLook) step = Math.max(step, Math.abs(e.camera.x - was)); was = e.camera.x; assert.ok(!e.travelLook || (r.p.x === him.x && r.p.y === him.y && r.p.hp === him.hp), 'he is held'); assert.ok(!e.travelLook || e.gameTime === time, 'the stage\'s time is held'); }
-    assert.ok(Math.abs(far - MARKS.pool[1]) < 3, `to the end of the stretch: ${Math.round(far)}`);
+    assert.ok(Math.abs(far - (MARKS.pool[0] + MARKS.pool[1]) / 2) < 3, `to the end of the stretch: ${Math.round(far)}`);
     assert.ok(Math.abs(e.camera.x - home.x) < 1 && Math.abs(e.camera.y - home.y) < 1, `home: ${e.camera.x}, ${e.camera.y} of ${home.x}, ${home.y}`);
     assert.ok(Math.abs(n / 30 - travelTime(l)) < 0.15 && travelTime(l) <= ALONG.longest, `${n / 30} s of ${travelTime(l)}`);
     assert.equal(JSON.stringify(r.stage.platforms.map((p) => [p.x, p.y])), moving, 'nothing moved');
@@ -55,7 +55,7 @@ test('a tap or a step ends it at once; a thumb held since before does not; the p
     for (const [what, pad] of [['a step', { right: true }], ['a flick', { press: true, jump: true }], ['a tap', { punch: true }]] as Array<[string, Pad]>) {
       const r = at(FLAG - 20), e = E(r);
       assert.ok(until(r));
-      run(r, 40, {});
+      run(r, 20, {});
       let n = 0;
       r.frame(pad);
       while (e.travelLook && n++ < 60) r.frame(what === 'a step' ? pad : {});
@@ -79,7 +79,7 @@ test('a tap or a step ends it at once; a thumb held since before does not; the p
     assert.ok(until(r));
     // (a thumb already down as it began: written in as held)
     (e.travelLook as unknown as { held: number }).held = 2;
-    run(r, 30, { right: true });
+    run(r, 20, { right: true });
     assert.ok(e.travelLook && !e.travelLook.cut, 'held since before: it goes on');
   }, both);
 });
@@ -120,14 +120,14 @@ test('who needs it: upright; sideways only where the row says so; nobody for who
 });
 
 test('with less motion asked for it cuts there and back; its corners are rounded', () => {
-  const l = startTravel(alongRow({ at: 0, floor: 0, path: [[600, 0], [600, 600]] }, { x: 0, y: 0 }), { x: 0, y: 0 }, true)!;
+  const l = startTravel(alongRow({ at: 0, floor: 0, path: [[400, 0], [400, 400]] }, { x: 0, y: 0 }), { x: 0, y: 0 }, true)!;
   const seen = new Set<string>();
   for (let on = true; on; ) { const e = travelEye(l); seen.add(`${e.x},${e.y}`); on = stepTravel(l, false, 1 / 30); }
-  assert.deepEqual([...seen], ['600,600', '0,0']);
-  const m = startTravel(alongRow({ at: 0, floor: 0, path: [[600, 0], [600, 600]] }, { x: 0, y: 0 }), { x: 0, y: 0 }, false)!;
+  assert.deepEqual([...seen], ['400,400', '0,0']);
+  const m = startTravel(alongRow({ at: 0, floor: 0, path: [[400, 0], [400, 400]] }, { x: 0, y: 0 }), { x: 0, y: 0 }, false)!;
   let turn = 0, a: { x: number; y: number } | null = null, b: { x: number; y: number } | null = null;
   while (m.t < m.go) { const e = travelEye(m); if (a && b) turn = Math.max(turn, Math.hypot(e.x - 2 * b.x + a.x, e.y - 2 * b.y + a.y)); a = b; b = e; stepTravel(m, false, 1 / 30); }
-  assert.ok(turn < 7, `no sharp corner: ${turn.toFixed(1)} px a frame a frame`);
+  assert.ok(turn < 9, `no sharp corner: ${turn.toFixed(1)} px a frame a frame`);
 });
 
 test('the rows: each bad one throws as the level is laid, in words', () => {
@@ -137,12 +137,12 @@ test('the rows: each bad one throws as the level is laid, in words', () => {
     return layDirect(threadFixtureLevel(MARKS_TOY), L, 'normal');
   };
   assert.doesNotThrow(lay({}));
-  assert.doesNotThrow(lay({ at: 150, floor: MARKS.low, path: [[900, 900]] }), 'the start is a place too');
+  assert.doesNotThrow(lay({ at: 150, floor: MARKS.low, path: [[600, 1100]] }), 'the start is a place too');
   assert.throws(lay({}, true), /is laid twice/);
   assert.throws(lay({ at: FLAG + 40 }), /no flag stands there/);
   assert.throws(lay({ path: [] }), /goes nowhere/);
   assert.throws(lay({ path: [[90000, 100]] }), /leaves the world/);
-  assert.throws(lay({ speed: 900 }), /900 px\/s/);
+  assert.throws(lay({ speed: 1900 }), /1900 px\/s/);
   assert.throws(lay({ speed: 100 }), /100 px\/s/);
-  assert.throws(lay({ path: [[4600, 600]], speed: 300 }), /over 5\.5/);
+  assert.throws(lay({ path: [[4000, 600]] }), /over 2\.6/);
 });
