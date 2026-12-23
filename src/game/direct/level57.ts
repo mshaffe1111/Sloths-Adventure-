@@ -92,7 +92,7 @@ export const WAYS: readonly WaysRow[] = [
   //   high boughs reaches its road)
   { rise: 560, from: 265, posts: [[372, undefined, -82], [478, 462, -134]], boughs: [[280, 360, 85], [385, 465, 170, 'c'], [280, 360, 255, 'c'], [385, 465, 340, 'c'], [280, 360, 420, 'c'], [490, 570, 215], [490, 570, 345], [385, 465, 474]] },
   // 10 the same choice, narrower
-  { rise: 390, from: 60, posts: [[152, undefined, 40]], vines: [[240, 60, 390]], easyNets: [[176, 272, 60]], boughs: [[60, 140, 140], [165, 212, 222, 'c'], [70, 150, 304]] },
+  { rise: 390, from: 60, posts: [[152, undefined, 40]], vines: [[240, 60, 390]], boughs: [[60, 140, 140], [165, 212, 222, 'c'], [70, 150, 304]] },
   // 11 THE CRUX, up by the trunk: everything the tree has done, one after another, two perches to stand on. Small boughs that crumble; three
   //    singing leaves, the only way across; and small boughs again. Beside each stair, for who has broken it or dares, higher leaps that hold
   { rise: 850, from: 96, posts: [[215, 316], [352, 234]],
