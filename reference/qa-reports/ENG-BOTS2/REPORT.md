@@ -1,3 +1,30 @@
+# ENG-BOTS2, 12-23: WORLD 6 IN ONE LOOK, Normal, tries one run costs a player who KNOWS the level (written 2:04 PM ET)
+
+What it costs him to learn a new rule the first time comes on top; no tool here knows that. sure / ordinary / child. Tables: `whole-levels/`. READ AS ROUGH: every habit of the hand is a guess.
+
+| level | hash | tries a run | hearts among them | aim (ordinary, child) | its hardest place, misses in 100 |
+|---|---|---|---|---|---|
+| 6-1 | | not read yet | | | |
+| 6-2 | 5857beed1 | 0.4 / 0.5 / 1.3 | all | child 2 to 3 | the last stretch, x 17,000 on: 0.1 / 0.1 / 0.4 tries |
+| 6-3 | 9257647ad | 0.5 / 0.7 / 2.4 | 0.5 / 0.65 / 2.0 | 1 to 1.5, 3.5 | beat 5's three leaps, each 0 / 6 / 35 |
+| 6-4 | 205014d4c | 0.1 / 0.5 / 4.9 | nearly all | 2, 5 | the two long puddles: 0 / 23 / 65 |
+| 6-5 | 4c37d7bdb | 0.3 / 0.7 / 2.4 | 0 / 0.2 / 1.6 | 2 to 3, 5 to 6 | the crux's roots: 0 / 13 / 53 |
+| 6-6 | 5c8cccb31 | 0.8 / 1.1 / 1.9 | nearly all | 1.5, 3.5 | the circle that goes with him: 0.4 / 0.75 / 1.3 tries |
+| 6-7 | | not laid whole | | | |
+| 6-8 | 5453f48d5 | 0.3 / 1.8 / 2.9 | 0.1 / 0.9 / 1.6 | 2, 5 | letting go of the blunt roots: 10 / 39 / 47 |
+| 6-9 | | not laid whole | | | |
+
+THE TOOLS, all but the first CANDIDATES on this branch only:
+- `hand-1.2/`: the shared hand, leaps; a fall into gray water is a fall. World 6's builders have it.
+- `hand-eye/`: the bots' way and body, acting as late as the hand on a warning (rings, ears, the V), on every hop between backs and on every stroke he swims. Their plays run through the phone's real touch layer.
+- `air-hand/`: letting go of a root, gliding to one, swinging, falling off a lip with the leaf. Exact keys with the hand's lateness, no touch layer; so are the leaps.
+- `hand2/handRoad`: the butlers of World 5.
+
+FOUND ON THE WAY: 6-4 sent him back to the start of the sea from its crux, for a swimmer touched no flag (`6-4-put-back.txt`; the trial cure holds, `6-4-put-back-cured.txt`). 6-8's hold under beat 6 ends 35 px short of where he falls.
+TAKEN BACK: 6-4's crux was first read at 0.1 / 0.4 / 0.8: the swimming hand took walls he sees for surprises. It is 0.1 / 0 / 0.3, and 0.8 / 1.0 / 0.9 for one who stops about 2 s to look.
+
+---
+
 # ENG-BOTS2, 12-23: WHOLE LEVELS BY THE HAND, Normal: how many tries one run costs (written 11:48 AM ET)
 
 The lead's order (10:18 AM): this sum is what "harder as the game goes" is judged by. Tables, scripts: `whole-levels/`. All CHECKED by me on the hash named.

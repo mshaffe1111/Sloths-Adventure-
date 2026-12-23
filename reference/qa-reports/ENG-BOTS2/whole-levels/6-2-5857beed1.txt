@@ -1,0 +1,60 @@
+6-2 at 5857beed1acae7c4e3af0281380f00dee8b46f3d (the fourth push), Normal, layout 1. Leaps: hand 1.2, 200/200/300 goes. The V: the bots with the hand's lateness (hand-eye/, a CANDIDATE), touch input on, 40 plays each; 'own': 12 each.
+6-2 crossing by crossing: misses in 100 (fell / came down lower; "got nowhere" left out); sure | ordinary | child; then where a child misses
+x 460-570 y 734 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 3588-3704 y 704 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 4034-4166 y 730 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 4366-4534 y 730 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 4764-4896 y 734 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 5206-5338 y 780 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 5538-6220 y 774 (2)    0 (0/0) |   0 (0/0) |  18 (18/0)   x5701>6220:54
+x 6470-6602 y 734 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 8040-8426 y 628 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 9278-9418 y 608 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 10048-10390 y 628 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 10620-10740 y 710 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 11040-11180 y 628 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 11850-11980 y 628 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 12710-13090 y 628 (2)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 13370-13502 y 734 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 13672-13818 y 780 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 13978-14116 y 774 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 14306-14673 y 780 (2)    0 (0/0) |   0 (0/0, lost 4) |   0 (0/0, lost 3)   x14493>14673:9
+x 15028-15148 y 628 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 15328-15474 y 776 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 15674-15812 y 774 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 16082-16222 y 710 (1)    0 (0/0) |   0 (0/0, lost 4) |   0 (0/0)   
+x 16792-16918 y 628 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 18158-18288 y 778 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+sure expected tries lost a run where the hand can read: {'all': 0.0, 'fell': 0, 'low': 0}
+ordinary expected tries lost a run where the hand can read: {'all': 0.0, 'fell': 0, 'low': 0}
+child expected tries lost a run where the hand can read: {'all': 0.22, 'fell': 0.22, 'low': 0.0}
+ordinary hardest leaps: ['x 14493,730 > 14673,628: 5', 'x 16082,710 > 16222,628: 4']
+child hardest leaps: ['x 5701,730 > 6220,734: 18', 'x 14493,730 > 14673,628: 3']
+
+62c-own {'expert': 12, 'adult': 12, 'kid': 12, 'child': 12} tries {'expert': 0.5, 'adult': 0.0, 'kid': 0.17, 'child': 0.17} warnings {'expert': 0.0, 'adult': 0.0, 'kid': 0.0, 'child': 0.0} put past {'expert': 0, 'adult': 0, 'kid': 0, 'child': 0}
+   (6000, 'soft fall, set back') [0.17, 0.0, 0.08, 0.0]
+   (8500, 'soft fall, set back') [0.0, 0.0, 0.08, 0.0]
+   (9500, 'soft fall, set back') [0.17, 0.0, 0.0, 0.0]
+   (11000, 'soft fall, set back') [0.08, 0.0, 0.0, 0.0]
+   (12000, 'soft fall, set back') [0.0, 0.0, 0.0, 0.08]
+   (14000, 'soft fall, set back') [0.08, 0.0, 0.0, 0.0]
+   (17500, 'soft fall, set back') [0.0, 0.0, 0.0, 0.08]
+62c-eye {'expert': 40, 'adult': 40, 'child': 40} tries {'expert': 0.45, 'adult': 0.5, 'child': 0.88} warnings {'expert': 20.8, 'adult': 18.7, 'child': 29.6} put past {'expert': 0, 'adult': 0, 'child': 0}
+   (5500, 'soft fall, set back') [0.03, 0.0, 0.0]
+   (6000, 'soft fall, set back') [0.03, 0.0, 0.0]
+   (7500, 'soft fall, set back') [0.0, 0.0, 0.03]
+   (9500, 'soft fall, set back') [0.03, 0.07, 0.03]
+   (10000, 'soft fall, set back') [0.0, 0.03, 0.1]
+   (11000, 'soft fall, set back') [0.05, 0.0, 0.0]
+   (11500, 'soft fall, set back') [0.03, 0.12, 0.1]
+   (12000, 'soft fall, set back') [0.0, 0.0, 0.07]
+   (12500, 'soft fall, set back') [0.0, 0.0, 0.03]
+   (13500, 'soft fall, set back') [0.03, 0.0, 0.0]
+   (14000, 'soft fall, set back') [0.03, 0.0, 0.05]
+   (14500, 'soft fall, set back') [0.07, 0.0, 0.0]
+   (15000, 'soft fall, set back') [0.03, 0.0, 0.03]
+   (15500, 'soft fall, set back') [0.03, 0.0, 0.0]
+   (16500, 'soft fall, set back') [0.03, 0.15, 0.03]
+   (17000, 'soft fall, set back') [0.03, 0.0, 0.0]
+   (17500, 'soft fall, set back') [0.07, 0.03, 0.23]
+   (18000, 'soft fall, set back') [0.0, 0.1, 0.2]
