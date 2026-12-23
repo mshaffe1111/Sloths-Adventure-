@@ -6,9 +6,9 @@ import { DARK_TOPS, drawDarkTops, openTop, rimAt, type DarkTop } from './darkTop
 
 const top = (o: Partial<DarkTop>): DarkTop => ({ x: 0, y: 500, width: 400, height: 60, type: 'solid', ...o });
 const view = { x: 0, y: 0, w: 390, h: 844 };
-function laid(tops: DarkTop[], lit: (x: number, y: number) => number, a = 1, v = view, own = false) {
+function laid(tops: DarkTop[], lit: (x: number, y: number) => number, a = 1, v = view, own = false, waters: Parameters<typeof drawDarkTops>[6] = []) {
   const out: Array<{ x: number; y: number; w: number; k: number }> = [], ctx = { globalAlpha: 1, drawImage(...n: number[]) { out.push({ x: n[5], y: n[6], w: n[7], k: this.globalAlpha }); } };
-  drawDarkTops(ctx as unknown as CanvasRenderingContext2D, tops, v, lit, a, own);
+  drawDarkTops(ctx as unknown as CanvasRenderingContext2D, tops, v, lit, a, own, waters);
   assert.equal(ctx.globalAlpha, 1);
   return out;
 }
@@ -29,6 +29,15 @@ test('a top he can stand on, and nothing else: no water\'s bed, no board that br
   const low = top({}), high = top({ x: 150, y: 420, width: 100, height: 300 });
   assert.deepEqual(openTop(low, [low, high]), [[0, 150], [250, 400]]);
   assert.deepEqual(openTop(low, [low, top({ y: 300, height: 40 })]), [[0, 400]], 'a board high over it hides nothing');
+});
+
+test('nothing under a water\'s top glows, whatever it is called: a bed under plain gray, or a bank\'s foot that runs on into it; a root over it does', () => {
+  const gray = [{ x0: 100, x1: 700, y: 480 }], bed = top({ x: 60, width: 680, y: 700 });
+  assert.deepEqual(openTop(bed, [bed, top({ x: 0, width: 100, y: 470, height: 400 }), top({ x: 700, width: 200, y: 470, height: 400 })], gray), []);
+  assert.deepEqual(openTop(top({ x: 0, width: 300, y: 500 }), [], gray), [[0, 100]], 'the dry part of a low step');
+  assert.deepEqual(openTop(top({ x: 300, width: 120, y: 460, height: 54 }), [], gray), [[300, 420]], 'a root over the water');
+  assert.ok(laid([top({ x: 100, width: 600, y: 700 })], () => 0.2, 1, view).length > 0, 'told of no water it would');
+  assert.equal(laid([top({ x: 100, width: 600, y: 700 })], () => 0.2, 1, view, false, gray).length, 0);
 });
 
 test('it never runs past his footing, thins out at its ends, and costs a few small stamps', () => {
