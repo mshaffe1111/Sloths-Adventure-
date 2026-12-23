@@ -85,11 +85,12 @@ import { newGlide, glideStep, glideBrake, glideLift, drawGlideLeaf, GLIDE } from
 import { MOSS, MOSS_SETBACK_LINE, mossAt, mossFlagRide, mossJump, mossLand, mossPath, mossS, mossStep, mossValley, type MossPath, type MossRide } from './mossSlide.ts';
 import { mossFaceIn, mossFaceOut, mossFaces, mossFills, type MossFace, type MossFill } from './mossBody.ts';
 import { drawGlideSprite, drawLeafBit } from './leafSprites.ts';
-import { renderScenery, stripsFoot, renderOverlay, takeVignette, takeVignetteUnder, renderDrift, setCanopy, setClimb, setLightBackdrop, lightSeen, startLightBackdrop, setBackdropStop, setReveal, setWeatherAvoid, setWeatherFloor, lookFor } from './scenery.ts';
+import { renderScenery, stripsFoot, renderOverlay, takeVignette, takeVignetteUnder, renderDrift, setCanopy, setClimb, setLightBackdrop, lightSeen, startLightBackdrop, setBackdropStop, setBackdropStart, setReveal, setWeatherAvoid, setWeatherFloor, lookFor } from './scenery.ts';
 import { stageMade } from './creatureAnim.ts';
 import { revealSet, setBackdropStage } from './paintedBackdrops.ts';
 import { stageBackdropStem } from './stageBackdrops.ts'; // (ENG-W6A)
 import type { NeighboursPiece } from './pieces/neighboursPiece.ts'; // (ENG-W6HERD)
+import { setHangLift } from './life.ts'; // (ENG-LIGHT)
 import { setSkyHour, skyHour } from './skyHours.ts'; // (ENG-W6A)
 import type { WaterCover } from './protoArt.ts';
 import { drawDarkTops } from './darkTops.ts'; // (ENG-LIGHT)
@@ -9502,6 +9503,8 @@ export class GameEngine {
   /** he has just jumped (`second`: double jumped). A plain jump is as it always was; a second jump taken with nothing steering pushes forward the way he faces, except where a drift would hurt (the climbing and boss stages) */
   /** ENG-SWIM: the view's y of the ground or the water at a view x (scenery.ts setWeatherFloor; made once, never a closure a frame) */
   private readonly openAirTop = (x: number): number => (this.nightPiece ? -Infinity : this.openW ? this.openW.airTop(this.camera.x + x) - this.camera.y : Infinity);
+  /** ENG-LIGHT: how far what hangs at a view x is drawn up out of the picture (life.ts setHangLift) */
+  private readonly openHang = (x: number, half: number): number => (this.openW ? this.openW.hangLift(this.camera.x + x, half, this.camera.y + this.camera.viewportHeight) : 0);
   /** ENG-W6LIGHTS: the stage's fireflies are its own (pieces/firefliesPiece.ts): none of the weather's float about among them */
   /** what the pieces paint over the backdrop, whole and solid (StagePiece.covers), this frame */
   private solidWater(): WaterCover[] {
@@ -9510,6 +9513,12 @@ export class GameEngine {
     return this.waterCovers;
   }
   private readonly waterCovers: WaterCover[] = [];
+  /** how far down a piece hangs solid before the backdrop from the view's top (world y), or -Infinity */
+  private solidRoof(): number {
+    let y = -Infinity;
+    for (const q of this.pieces) y = Math.max(y, q.coversTo?.(this.pieceHost) ?? -Infinity);
+    return y;
+  }
   private readonly litAt = (x: number, y: number): number => this.lightAt(x, y);
   private get nightPiece(): boolean { return this.pieces.some((q) => q.veilLook?.fireflies === false); }
   /** ENG-SWIM: the stage's open water (openWater.ts, its running piece), or none */
@@ -10125,6 +10134,7 @@ export class GameEngine {
       //  are drawn for the view unshaken (drawGroundChunks), so a shaken frame shows the backdrop in a strip at its edge, 4-5 x 11210)
       const still = shakeX === 0 && shakeY === 0;
       setBackdropStop(still && this.paintKit && protoArtReady() ? groundCoverTop(this.platforms, this.camera.x - 2, this.camera.x + vw + 2, this.solidWater(), this.camera.y + vh + 2) - this.camera.y + 1 : Infinity);
+      setBackdropStart(still ? this.solidRoof() - this.camera.y - 1 : -Infinity);
       // (ENG-LIGHT: the backdrops the light is between, by his x)
       const lit = this.w5?.lightView;
       if (lit) {
@@ -10136,6 +10146,7 @@ export class GameEngine {
       setBackdropHidden(still ? this.behindTrunk(wallView, dpr * this.zoom) : null);
       renderScenery(ctx, world.id, this.camera.x - shakeX, this.camera.y - shakeY, vw, vh, this.gameTime, this.quality > 0, stripVh);
       setBackdropStop(Infinity);
+      setBackdropStart(-Infinity);
       if (lit) this.w5!.drawSky(ctx, vw, vh, this.gameTime); // (ENG-LIGHT)
       setBackdropHidden(null);
       // the falling petals or leaves drift behind the stage, so the ground and its soil hide them (scenery.ts renderDrift; BUILD-24c)
@@ -10730,8 +10741,10 @@ export class GameEngine {
       // (World 5's light, a row's or the older one, is laid straight over it: the light's pictures carry it)
       else if (!bloom && (this.w5?.lightView || this.w5?.oldLight)) washVignette = takeVignetteUnder(world.id, this.camera.viewportWidth, this.camera.viewportHeight);
       if (this.openW) setWeatherFloor(this.openAirTop); // (ENG-SWIM: no firefly under the ground or the water)
+      if (this.openW && skyHour()) setHangLift(this.openHang);
       if (!this.stroke?.bareAir) renderOverlay(ctx, world.id, this.camera.x, this.camera.viewportWidth, this.camera.viewportHeight, this.gameTime, this.quality > 0, ownScene, false);
       if (this.openW) setWeatherFloor(null);
+      setHangLift(null);
     }
     if (bloom) drawBloom(ctx, rig, this.camera.viewportWidth, this.camera.viewportHeight);
     this.w5?.drawLight(ctx, this.camera.viewportWidth, this.camera.viewportHeight, this.gameTime, this.camera, washVignette);

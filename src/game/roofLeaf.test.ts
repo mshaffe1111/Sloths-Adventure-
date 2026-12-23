@@ -489,3 +489,16 @@ test('the bots reach the door by the leaves, on both settings; with the skill of
     try { assert.ok(!castRun('expert', 'normal', id, 1, 'touch').pass, `${id}: crossed with no eye for the leaf`); } finally { ROOF_SKILL.on = true; }
   });
 });
+
+test('the shut roof hides what is behind it down to where its underside begins, and the backdrop is told so; not once noon lifts it (ENG-LIGHT)', () => {
+  toy(PULL_TOY, 'normal', (t) => {
+    const { q, e } = t, v = e.pieceHost.view, y = q.coversTo(e.pieceHost)!;
+    assert.ok(Number.isFinite(y));
+    // (its picture stands 420 high, its foot 34 under the line; its solid part ends 126 over its foot)
+    const line = Math.min(...(q as unknown as { roof: Array<{ a: number; b: number; y: number }> }).roof.filter((r) => r.b > v.x && r.a < v.x + v.w).map((r) => r.y));
+    assert.equal(ROOF_FRAMES.canopy.h, 420);
+    assert.ok(y <= line + 34 - 126, `${y} by ${line}`);
+    (q as unknown as { warm: number }).warm = 0.2;
+    assert.equal(q.coversTo(e.pieceHost), undefined);
+  });
+});
