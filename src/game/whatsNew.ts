@@ -20,6 +20,21 @@ export interface Release {
 
 export const WHATS_NEW: Release[] = [
   {
+    version: '0.10.21',
+    date: '2026-12-23',
+    title: 'All the way up to her parlour',
+    items: [
+      'World 5 goes on: five new stages, all the way up to her parlour.',
+      '5-5: I can pick the golden orchid, but then my resting place is gone. Do I dare?',
+      '5-6: I creep under the tablecloths. Dot does the rude bits.',
+      '5-7: a whole tree of hiding places. Everyone in it sat down for just a minute.',
+      '5-8: the moonflowers breathe. I walk when they do, and I don\'t stop to stare.',
+      '5-9: tiny rooms up the stairs, one rule in each. If I miss, I start that room again.',
+      'On a slow phone, a level now waits for its trees. It never opens on an empty sky.',
+      '5-4: the evening woods don\'t flash up in the afternoon any more.',
+    ],
+  },
+  {
     version: '0.10.20',
     date: '2026-12-22',
     title: 'Her tower, and the orchids, done properly',
