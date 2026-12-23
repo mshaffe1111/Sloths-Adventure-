@@ -46,7 +46,7 @@ export const WALLS_64 = { first: { x0: 1390, x1: 1640, floor: 430 }, stern: { x0
  *  round it: he leaps it. (The lead, 12-23: "A crux that can be gone round is not there") */
 export const KEEL_64 = { x0: 2920, x1: 3160, top: 880 } as const;
 /** the planks he climbs it by, over the bilge: from, to, up. Each gives under him */
-export const PLANKS_64: ReadonlyArray<readonly [number, number, number]> = [[2790, 2920, 320], [2580, 2785, 430], [2830, 2920, 540], [2645, 2790, 648], [2830, 2920, 755]];
+export const PLANKS_64: ReadonlyArray<readonly [number, number, number]> = [[2790, 2920, 320], [2580, 2750, 430], [2830, 2920, 540], [2645, 2790, 648], [2830, 2920, 755]];
 /** the ribs of the great wreck, hanging over two valleys with a hill between: going home he dives under the far one, over the hill, under the near one */
 export const RIBS_64 = { near: [10445, 10695], far: [11665, 11915] } as const;
 /** where the gray wakes, and where its front begins: out of his picture behind the crux's flag */
