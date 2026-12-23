@@ -29,7 +29,7 @@ stone: he chips. The third chip and the wall hands him back out, which costs a h
 | 7-4 The Way Up | Montezuma's Revenge, 1984 | the side | THE | decides which key to carry |
 | 7-5 Stone Sentries | Lode Runner, 1983 | the side | FLOOR | lets the sentry walk to where the hole will be |
 | 7-6 Falling Floors | **Dig Dug, 1982** | **a cut through the earth, carved** | IS | the whole dig is the breath; then the real floor falls where he dug |
-| 7-7 (to be renamed) | Sokoban, 1982 | the side | NOT | thinks before he pushes |
+| 7-7 Heavy Sleeper | Sokoban, 1982 | the side | NOT | thinks before he pushes |
 | 7-8 The Upper Temple | Tower Toppler, 1987 | the side, and the tower turns | VERY | runs round to meet the door |
 | 7-9 The Golem's Hall | BurgerTime, 1982 | the side | GOOD. | gets the sentries to stand on the bit that is about to fall |
 
@@ -293,7 +293,7 @@ round rooms. He puts his paw on it.
 - What is ours: petals for cherries, and nobody is squashed.
 - Needs: S on the carving. I would add its idea to the star: petals or sleepers, either opens the wall.
 
-## 7-7 (to be renamed): you can push, you can't pull
+## 7-7 Heavy Sleeper: you can push, you can't pull
 **Late gold.** Tries, child / grown-up on Normal, a target: 4 / 1 to 2 (the breath).
 **Moment.** In the rubble something round is asleep. It is stone, it has a face, and it is about the size of a coconut. Not far off sits a very large statue with its
 arms curved round nothing.

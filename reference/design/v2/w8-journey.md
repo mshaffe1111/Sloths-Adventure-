@@ -1,5 +1,9 @@
 # World 8 as one journey (SCOUT-W7, Wed 12-23)
 
+**THE LAW OF WORLD 8 (RULED by the lead, 12-23): never frightening while he sleeps. Asleep is the safe place.** For the levels, the pieces, the sound and the art, and at the top of every brief.
+
+**ACCEPTED by the lead, 1:23 PM.** The fourteen faults are ruled as written: skies, a day between, both goals, the moon, the window and the smoke, the journal, the clue, the fireflies without words. The gray sky is on the painting list; the red dawn goes to 9-1.
+
 **Read, not played.** The designs are SCOUT-W6's and accepted: `last-half.md`, `w8-deeper.md`, `last-half-story-check.md`, `last-half-words.md`, on t-w6-scout at e3798b43a. I have changed none of them. I laid them end to end and held them against the story, the finds,
 the clues, the goals and the skies as they are in the code on this branch. **Only 8-4 is built.** Lines marked *(draft)* are for the lead. Matt's open picks are marked ◇.
 
@@ -47,7 +51,7 @@ World 7 asked "who sat there?" World 8 has a question like it, and I don't think
 | 1 | **8-10** | **The Monarch has no page.** One line: "awake he can't see her; asleep he can". 8-9 teaches him he must NOT let go, and she asks him to. That could be the best turn in the world or a muddle, and nobody has laid it | A page like the Reaver's and the Golem's, before 8-9 is laid. **I'd start from this: at 8-9 it is wrong to sleep because Dot is asleep. When she lands, she says he may** |
 | 2 | **the skies** | `stageBackdrops.ts`: 8-1, 8-3 and 8-8 have the DAWN sky, 8-2 and 8-5 the sunset, 8-7 and 8-9 night. One night can't go dawn, sunset, dawn, sunset, night, dawn, night | One night in order. I looked at all four painted sets. **w8sunset** (violet, the sun half gone, first stars) is 8-1. **w8night** (blue, stars, white blooms on the boughs) is 8-2, 8-5 and 8-6. **The world's own w8** (dark, a huge moon) is 8-3, 8-4, 8-7 and 8-8. **w8dawn** (red and orange) is nobody's here: it could be 9-1's red morning. **Missing: one grey sky,** for 8-9. That is the only new one |
 | 3 | **World 7 to World 8** | The photograph scene ends in full night. World 8 opens at dusk, then night, and 8-1 is "last light". And Dot has been gone "three days" | **A day has passed.** Then dusk is right, and three days is right: she left on the night of 6-6, lunch was the next noon, World 7 the day after, and this is the evening after that. One mood in the code: W8_A and W8_B are set at `night` and should be dusk going dark |
-| 4 | **8-8, 8-9** | The goals say "Drive off the night hunters" and "Fight through the Monarch's wood" (`stagePlan.ts`). In the new levels he tucks them in, and he tiptoes | "Put the night hunters to bed." and "Through the Monarch's wood. Don't wake Dot." *(drafts)* |
+| 4 | **8-8, 8-9** | The goals say "Drive off the night hunters" and "Fight through the Monarch's wood" (`stagePlan.ts`). In the new levels he tucks them in, and he tiptoes | "Put the night hunters to bed." and "Through the Monarch's wood. Don't wake Dot." (RULED) |
 | 5 | **the moon** | In the story and in 8-3's clue something crosses the moon. In the table the moon comes up in 8-5 | Up from the start: both painted nights have a full moon, and a full moon rises as the sun goes down. 8-5 is "moon high", as I have written it above |
 | 6 | **8-6 and 8-7** | The fortress with one window lit is the end of 8-7 in the page. 8-6's clue has it already: "a small square of light". 8-7's own clue is smoke in the north | The window to 8-6, at the start, before he goes down. The smoke to 8-7, from the top: that is World 9, and it is the first time anybody sees it |
 | 7 | **8-10, the journal** | "The Monarch says the night is hers. I've been up through most of it lately." Now he has slept through most of it | "I've slept through most of it lately. We came to an arrangement." *(draft)* One word, and it is funnier |
@@ -80,7 +84,7 @@ World 7 asked "who sat there?" World 8 has a question like it, and I don't think
 | Child | 8 to 9 | 7 | 4 | 5 | 6 | 6 | **8** | 5 | 7 | 8 to 9 | **9** | *no number* |
 | Grown-up | 3 to 4 | 2.5 | 1 | 2 | 2 | 2 | 3 | 2 | 3 | 3 | 4 | |
 - **The same shape as Worlds 6 and 7:** soft in, a spike at the fifth, a breath after it, the top at the ninth. The breath is one level earlier than in World 7, right after the halfway scene. Good.
-- **8-8 and 8-9 are both at the very top, one after the other.** 8-9 is hard because he must be careful, and a tired child is not careful. If one gives, let 8-8 be 7.
+- **8-8 and 8-9 are both at the very top, one after the other.** 8-9 is hard because he must be careful, and a tired child is not careful. RULED: if one gives, 8-8 is 7 and 8-9 stays 9.
 - **8-10 should be under 8-9,** as in the two worlds before it.
 
 ## Where it is light, and where it is a little frightening
