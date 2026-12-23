@@ -1,0 +1,134 @@
+diff --git a/tools/difficulty/hand.test.ts b/tools/difficulty/hand.test.ts
+index c6e6123b28..d4c24da341 100644
+--- a/tools/difficulty/hand.test.ts
++++ b/tools/difficulty/hand.test.ts
+@@ -9,7 +9,12 @@
+ import { test } from 'node:test';
+ import assert from 'node:assert/strict';
+ import { cross, goingOf, HANDS, misses, say, type Who } from './hand.ts';
+-import { RealPlay } from '../../src/game/realPlay.ts';
++import { RealPlay, withFixtureConfig } from '../../src/game/realPlay.ts';
++import { DIRECT_LEVELS } from '../../src/game/direct/registry.ts';
++import type { DirectLayout } from '../../src/game/direct/lay.ts';
++import { TWO_WATERS_TOY } from '../../src/game/direct/swimHarness.ts';
++import { threadFixtureLevel } from '../../src/game/threadFixtureStage.ts';
++import { setDifficulty } from '../../src/game/difficulty.ts';
+ import type { W5Moon } from '../../src/game/w5Moon.ts';
+ import type { Platform, Vine } from '../../src/game/types.ts';
+ 
+@@ -65,3 +70,23 @@ test('the same crossing and seed is the same number every time, a floor under it
+   assert.ok(c.low > 5 && c.fell === 0, JSON.stringify(c));
+   assert.throws(() => cross(top57(null), [{ x: 100, y: 100 }, LEAPS[1]], 'sure', 'normal', 1), /no floor at 100,100/);
+ });
++
++// (DIRECT-65, 12-23: gray water has him 36 px under its top, a heart gone and back on his bank. Version 1.1 looked for 130 px or a lost life: on Normal it saw none of
++//  the first four, on Easy none at all, and called a gap nobody can cross `got nowhere`)
++test('a fall into gray water is a fall, every one of them, on both settings: planted, a gray no jump crosses, `fell` each time and never `got nowhere`; a hop over 90 px of it is no miss', () => {
++  const lay = (gap: number): DirectLayout => ({ width: 2600, height: 1400, spawn: { x: 170, floor: 770 }, exit: { x: 2400, floor: 770 }, beats: [{ name: 'gray', x0: 0, x1: 2600, floors: [{ x0: 0, x1: 1000, y: 770 }, { x0: 1000 + gap, x1: 2600, y: 770 }], flags: [{ x: 300, floor: 770 }], water: [{ kind: 'gray', x0: 1000, x1: 1000 + gap, y: 784, bed: 1044 }] }] });
++  try {
++    for (const setting of ['normal', 'easy'] as const) {
++      setDifficulty(setting);
++      for (const [gap, n] of [[90, 60], [900, 4], [900, 12]] as const) {
++        DIRECT_LEVELS[TWO_WATERS_TOY] = { id: TWO_WATERS_TOY, layouts: [{ normal: lay(gap), easy: lay(gap) }] };
++        withFixtureConfig(threadFixtureLevel(TWO_WATERS_TOY), () => {
++          const sim = new RealPlay(TWO_WATERS_TOY, 1), r = cross(sim, [{ x: 980, y: 770 }, { x: 1040 + gap, y: 770 }], 'sure', setting, n);
++          console.log(`  ${setting}, ${gap} px: ${say(r)}`);
++          assert.deepEqual([r.fell, r.low, r.lost], gap === 90 ? [0, 0, 0] : [n, 0, 0], `${setting}, ${gap} px`);
++          assert.ok(!Object.hasOwn(sim.e, 'pricedFall'), 'the level is left as it was');
++        });
++      }
++    }
++  } finally { delete DIRECT_LEVELS[TWO_WATERS_TOY]; setDifficulty('normal'); }
++});
+diff --git a/tools/difficulty/hand.ts b/tools/difficulty/hand.ts
+index 49640c534a..c07285d188 100644
+--- a/tools/difficulty/hand.ts
++++ b/tools/difficulty/hand.ts
+@@ -1,5 +1,8 @@
+ /**
+- * VERSION 1.1, 2026-12-23 (over 1: in a level with rooms, 5-9, he reads a flower by its own clock, which its room starts again, not the stage's; found by
++ * VERSION 1.2, 2026-12-23 (over 1.1: a drop with a price is a fall the moment it takes him, fallPrice.ts. World 6's gray water has him 36 px under its top, a
++ *  heart gone and back on his root: 1.1 saw it on Normal only once his hearts were gone, the fifth fall, and on Easy never; found by DIRECT-65. And the level's list takes a leap over gray, however
++ *  near its bed. A flower with a pace of its own (5-9) is read by it, DIRECT-59's line. Elsewhere every number is 1.1's to the digit: 478 of 480 readings of World 5; the two that moved, by 0 and 2 of 60, are 5-6's boughs over the mist, the same fault).
++ * Version 1.1 (over 1: in a level with rooms, 5-9, he reads a flower by its own clock, which its room starts again, not the stage's; found by
+  * DIRECT-59. Elsewhere every number is version 1's to the digit). FROZEN for this release (the lead, 12-23): every level reads by the same hand, so nobody edits it; what is wrong goes to the lead.
+  * A HUMAN HAND ON A CROSSING (the lead's shared tool, 2026-12-23; made of DIRECT-58's hand for the wave of 5-8 and DIRECT-57's for the leaps of 5-7).
+  * The bots count right and hardly miss a leap, so a place they never lose says nothing about a person. This takes one crossing over and over in the
+@@ -34,7 +37,7 @@ import type { Platform, Vine } from '../../src/game/types.ts';
+ 
+ type Setting = 'normal' | 'easy';
+ /** which hand a number was read by: name it with the number */
+-export const VERSION = 'version 1.1, 2026-12-23';
++export const VERSION = 'version 1.2, 2026-12-23';
+ export type Who = 'sure' | 'ordinary' | 'child';
+ /** THE HABITS, ALL GUESSES (the lead and DIRECT-58, 12-22: "a sure hand up to 0.15 s late, an ordinary one up to 0.35 s, a child up to 0.6 s, and now and
+  *  then one hop too early"). `late`: each thing he does comes 0 to this many seconds late, any lateness as likely as another. `early`: one hop in
+@@ -66,7 +69,7 @@ function floorsAt(sim: RealPlay, s: Spot): Platform[] {
+   // (a step that is a petal by light and bark by shade is two platforms at one place: he uses whichever is there)
+   return c.filter((q) => Math.abs(q.x + q.width / 2 - best.x - best.width / 2) < 4 && Math.abs(q.width - best.width) < 8 && Math.abs(q.y - best.y) < 40);
+ }
+-type W5Flower = { phase: number; dark?: true; follow?: true; steps: ReadonlyArray<{ petal?: number; bark?: number }> };
++type W5Flower = { phase: number; turn?: Parameters<typeof breathAt>[2]; dark?: true; follow?: true; steps: ReadonlyArray<{ petal?: number; bark?: number }> };
+ type W5 = { moon?: { moons: ReadonlyArray<W5Flower>; clock(m: W5Flower): number }; web?: { groups: ReadonlyArray<{ pads: ReadonlyArray<{ plat: number }> }>; at(i: number, k: number): { phase: string } } };
+ const w5Of = (sim: RealPlay): W5 | undefined => (sim.e as unknown as { w5?: W5 }).w5;
+ /** is one of a hold's platforms going away as he looks at it: a moon petal whose light goes out, a step of the shade as the light comes, a leaf that folds */
+@@ -81,8 +84,8 @@ export function goingOf(sim: RealPlay, setting: Setting): (q: Platform) => boole
+   (w5?.web?.groups ?? []).forEach((g, i) => g.pads.forEach((p, k) => pad.set(p.plat, [i, k])));
+   return (q) => {
+     const id = q.id as unknown as number, light = petal.get(id), shade = bark.get(id), at = pad.get(id);
+-    if (light) return breathAt(w5!.moon!.clock(light), light.phase, setting).phase === 'going';
+-    if (shade) return breathAt(w5!.moon!.clock(shade), shade.phase, setting).phase === 'coming';
++    if (light) return breathAt(w5!.moon!.clock(light), light.phase, light.turn ?? setting).phase === 'going';
++    if (shade) return breathAt(w5!.moon!.clock(shade), shade.phase, shade.turn ?? setting).phase === 'coming';
+     if (at) return w5!.web!.at(at[0], at[1]).phase === 'fold';
+     return q.type === 'fragile' && (q as { fragileTimer?: number }).fragileTimer !== undefined;
+   };
+@@ -105,6 +108,11 @@ export function cross(sim: RealPlay, spots: readonly Spot[], who: Who, setting:
+   const there = (h: Platform[]) => h.find((q) => !q.broken), good = (h: Platform[]) => h.some((q) => !q.broken && !going(q)), any = (h: Platform[]) => there(h) ?? h[0];
+   const res: HandResult = { who, n, fell: 0, low: 0, lost: 0, sat: 0, vine: 0, at: {}, seconds: 0 };
+   sim.safe = true;
++  // (A DROP WITH A PRICE, engine.ts pricedFall: it has taken his heart and put him back on his ledge before he is FELL px down)
++  const e = sim.e as unknown as { pricedFall?: (...a: unknown[]) => boolean }, price = e.pricedFall, own = Object.hasOwn(e, 'pricedFall');
++  let paid = false;
++  if (price) e.pricedFall = (...a) => { const yes = price.apply(e, a); paid ||= yes; return yes; };
++  try {
+   const first = holds[0][0], dir = spots[1].x >= spots[0].x ? 1 : -1, gap0 = dir > 0 ? any(holds[1]).x - first.x - first.width : first.x - any(holds[1]).x - any(holds[1]).width;
+   // (a leap that needs a run gets one, as far as the floor goes; a hop starts a step from the edge)
+   const run = Math.min(first.width - 24, gap0 > B.hop ? 320 : 60), from0 = dir > 0 ? first.x + first.width - run : first.x + run;
+@@ -117,6 +125,7 @@ export function cross(sim: RealPlay, spots: readonly Spot[], who: Who, setting:
+     // (never from the same pixel: a step is 9 px, and with one start every crossing would come to the edge on the same one)
+     sim.stand(from0 - dir * rnd() * 12, first.y);
+     const t0 = sim.t;
++    paid = false;
+     let k = 0, wait = -1, late = rnd() * H.late, blind = rnd() < 1 / H.early, went = false, off = 0, hold = 0, press = 0, flick = 0, stood = 0, still = 0, wig = 0, lastX = sim.p.x, sat = false, hung = -1, slow = 0, air = 0, beat = 0, high = false, wide = false, snagged = false, end = '';
+     for (let i = 0, since = 0; i - since < LIMIT / DT && !end; i++) {
+       const p = sim.p, now = any(holds[k]), to = any(holds[k + 1]), last = k + 2 === holds.length, pad: { left?: boolean; right?: boolean; press?: boolean; jump?: boolean } = {};
+@@ -182,7 +191,7 @@ export function cross(sim: RealPlay, spots: readonly Spot[], who: Who, setting:
+       sim.frame(pad);
+       const q = sim.p;
+       // (a fall is one with no floor under it: over one he comes down there, `low`)
+-      if (sim.died || (q.y > Math.max(now.y, to.y) + FELL && !sim.platforms.some((f) => !f.broken && (f as { pit?: string }).pit !== 'hurt' && q.x >= f.x - 8 && q.x <= f.x + f.width + 8 && f.y >= q.y - 6 && f.y < q.y + 700))) { end = 'fell'; break; }
++      if (sim.died || paid || (q.y > Math.max(now.y, to.y) + FELL && !sim.platforms.some((f) => !f.broken && (f as { pit?: string }).pit !== 'hurt' && q.x >= f.x - 8 && q.x <= f.x + f.width + 8 && f.y >= q.y - 6 && f.y < q.y + 700))) { end = 'fell'; break; }
+       if (!q.grounded) continue;
+       const on = holds.findIndex((h, j) => j > k && h.some((f) => !f.broken && Math.abs(q.y - f.y) < 24 && q.x >= f.x - 30 && q.x <= f.x + f.width + 30));
+       if (on > k) {
+@@ -196,6 +205,7 @@ export function cross(sim: RealPlay, spots: readonly Spot[], who: Who, setting:
+     if (end !== 'over') { res[end === 'fell' ? 'fell' : end === 'low' ? 'low' : 'lost']++; const at = `leap ${k + 1}`; res.at[at] = (res.at[at] ?? 0) + 1; }
+     res.seconds += (sim.t - t0) / n;
+   }
++  } finally { if (price) { if (own) e.pricedFall = price; else delete e.pricedFall; } }
+   return res;
+ }
+ /** the crossings that did not get over: fell, came down on a floor under it, or got nowhere */
+@@ -217,8 +227,10 @@ export async function crossings(stage: string, setting: Setting, seed = 1): Prom
+     cap: 1200, dotSetting: true, knows: [...new Set([...taughtBefore(stage, setting), 'double', 'jump', 'glide'])], realInput: true,
+     onFrame: (sim: RealPlay) => {
+       const p = sim.p, e = sim.e as unknown as { standingOnId?: unknown };
++      // (gray water under him is a drop, however near its bed)
++      const gray = (sim.stage as unknown as { openWater?: ReadonlyArray<{ kind: string; x0: number; x1: number; y: number }> }).openWater?.filter((r) => r.kind === 'gray') ?? [];
+       if (p.climbing) by = 'a climb'; else if (p.isVineSwinging) by = 'a liana or line'; else if (p.hanging) by = 'a rope';
+-      if (!p.grounded) { if (!sim.platforms.some((q) => !q.broken && p.x >= q.x && p.x <= q.x + q.width && q.y >= p.y - 6 && q.y < p.y + 200)) deep = true; return; }
++      if (!p.grounded) { if (gray.some((r) => p.x > r.x0 && p.x < r.x1 && p.y < r.y + 40 && p.y > r.y - 400) || !sim.platforms.some((q) => !q.broken && p.x >= q.x && p.x <= q.x + q.width && q.y >= p.y - 6 && q.y < p.y + 200)) deep = true; return; }
+       const q = sim.platforms.find((z) => z.id === e.standingOnId);
+       if (!q || q.id === lastId) return;
+       if (['moving', 'drift'].includes(q.type)) by ||= 'a floor that moves';

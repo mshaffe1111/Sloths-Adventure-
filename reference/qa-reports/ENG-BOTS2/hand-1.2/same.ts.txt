@@ -1,0 +1,10 @@
+// 1.1 and the candidate side by side on every crossing of these ways: _same.ts i k n W.json...
+import fs from 'node:fs'; import * as A from './hand.ts'; import * as B from './hand12.ts';
+import { RealPlay } from '../../src/game/realPlay.ts'; import { setDifficulty } from '../../src/game/difficulty.ts';
+const [i, k, n] = process.argv.slice(2, 5).map(Number); let c = 0, same = 0; const T: string[] = [];
+for (const f of process.argv.slice(5)) { const d = JSON.parse(fs.readFileSync(f, 'utf8')); const se = d.setting ?? 'normal';
+  for (const p of d.ps) { if (c++ % k !== i) continue; for (const who of ['sure', 'child'] as const) { setDifficulty(se); let a: any, b: any;
+    try { a = A.cross(new RealPlay(d.stage, 1), p.spots, who, se, n); } catch (e) { a = { err: (e as Error).message }; }
+    setDifficulty(se); try { b = B.cross(new RealPlay(d.stage, 1), p.spots, who, se, n); } catch (e) { b = { err: (e as Error).message }; }
+    if (JSON.stringify(a) === JSON.stringify(b)) same++; else T.push(`${d.stage} ${se} ${who} ${p.spots[0].x.toFixed(0)}>${p.spots.at(-1).x.toFixed(0)}: 1.1 ${a.err ?? `${a.fell}/${a.low}/${a.lost} ${a.seconds.toFixed(2)}s`} | new ${b.err ?? `${b.fell}/${b.low}/${b.lost} ${b.seconds.toFixed(2)}s`}`); } } }
+console.log(`same ${same}, different ${T.length}\n${T.join('\n')}`);

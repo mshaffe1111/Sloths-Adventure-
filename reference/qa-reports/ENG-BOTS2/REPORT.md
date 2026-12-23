@@ -4,7 +4,7 @@ The lead's order (10:18 AM): this sum is what "harder as the game goes" is judge
 
 | level | hash | sure / ordinary / child, tries lost a run | of these hearts | aim (ordinary, child) |
 |---|---|---|---|---|
-| 5-4 (live) | live | 0.1 / 0.3 / 1.3 | 0.1 / 0.3 / 1.0 | |
+| 5-4 (live) | level54.ts of ba83039a1 | 0.1 / 0.3 / 1.3 | 0.1 / 0.3 / 1.0 | |
 | 5-5 | f769bd93b | 0 / 0.7 / 6.0 | 0 / 0.7 / 5.6 | child 5 |
 | 5-6 | c328157ac | 0.1 / 0.8 / 2.2 | 0.1 / 0.7 / 1.7 | 2, 4: UNDER |
 | 5-7 | 4388f3e9b | 0 / 1.5 / 3.8 | 0 / 0.09 / 0.14 | met (the lead) |
