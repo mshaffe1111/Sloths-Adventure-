@@ -67,8 +67,8 @@ Eleven floors, four bars, upright, sideways and Easy: down every time, 5 hearts,
 
 Faster cures little: the breath stays 2 s, so whoever looks first only stands about longer. **The empty places are the floors that go the same way as the one before and have no bar** (3 and 7 there): nothing to lean, nothing to hop. So:
 1. **No floor without a question:** it goes the other way, or something hangs in it. Then nothing is longer than about 3 s (a sum).
-2. **Ride 1 at 150, ride 2 at 170, ride 3 at 190** (a proposal): in ride 3 it rolls through for him who has learned to look ahead, and waits for him who hasn't.
-3. **The first floor is shut until it rolls.** Every way I hopped toward the sleeping head went over it, past it or out of the open end, and from the floor below he can never get back to it. Under the slide's hole stand two walls, so that he can only come down on it, and a plug in the open end that it pushes out as it wakes.
+2. **Ride 1 at 150, ride 2 at 170, ride 3 at 190; Easy always 150** (ruled yes, 5:03 PM; Easy is mine: at 2.5 s of breath anything faster only makes it wait): in ride 3 it rolls through for him who has learned to look ahead, and waits for him who hasn't.
+3. **The first floor is shut until it rolls.** Every way I hopped toward the sleeping head went over it, past it or out of the open end, and from the floor below he can never get back to it. Under the slide's hole stand two walls, so that he can only come down on it, and a plug in the open end that it pushes out as it wakes. BUILT, 5:09 PM (ENG-W6BASKET's 0610ea9eb: `shut`, `roll`, and while it sleeps whoever comes down within 210 px of it is brought over it, in every level). Not yet ridden by me.
 
 ## What I had asked
 1. **Matt's, one question:** "Your slide is 1 minute 50. With the stone head after it, 7-4 is about three and a half minutes. Which do you want?" **(a) All of it, slide and ride** (what I'd do: it is his, and 7-6 is 3:08 too). (b) The slide's first 50 seconds, statues, planks and gaps, then the head: 2:26. (c) All of the slide and a short ride: 3:05.

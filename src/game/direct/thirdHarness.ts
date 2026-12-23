@@ -7,7 +7,6 @@ import type { Beat, DirectLayout, Floor, Setting } from './lay.ts';
 import type { StonePlace } from '../climbStones.ts';
 
 export const THIRD_TOY = '7-92';
-export const THIRD_WORDS = { name: 'Beside the Green Water', description: 'He sits down beside three stones, and they go up with him.' } as const;
 /** the shaft, the wall behind it, the stair's room; the plank at the end of a stair, the foothold half way up each rise, a doorway; how thick a floor and a beam are (px) */
 export const THIRD = { shaft: 420, wall: 26, room: 540, plank: 72, peg: 44, door: 132, floor: 20, beam: 16, sleepy: 0.8, margin: 300, foot: 220, head: 420 } as const;
 type At = readonly [number, number];
@@ -37,7 +36,8 @@ export function thirdPlaces(): { x0: number; wall: number; stair: number; ys: nu
   });
   return { x0, wall, stair, ys, places, beams, pegs };
 }
-export function thirdToyLayout(_s: Setting): DirectLayout {
+/** `from`: the storey he starts on (0 the foot) */
+export function thirdToyLayout(_s: Setting, from = 0): DirectLayout {
   const T = THIRD, P = thirdPlaces(), base = P.ys[0], top = P.ys[P.ys.length - 1], right = P.x0 + T.shaft, width = right + 460, style = 'moss_stone' as const;
   const slab = (x0: number, x1: number, y: number, thin?: number): Floor => ({ x0, x1, y, style, ...(thin ? { thin } : {}) }), floors: Floor[] = [slab(0, right, base), slab(right, width, top), slab(0, P.stair, top - 260, base - top + 260)];
   const solid: BeamAt[] = P.beams.map(({ x0, x1, y }) => ({ x0, x1, y })), petals: NonNullable<Beat['petals']> = [];
@@ -48,8 +48,8 @@ export function thirdToyLayout(_s: Setting): DirectLayout {
     if (stairs) { solid.push({ x0: P.stair, x1: P.wall - T.plank, y: up }); floors.push(slab(P.wall - T.plank, P.x0, up, T.floor)); }
     // the wall: open as a door at the floor and, from the second beam on, as a window over every other beam
     const open = [...(k <= STOREYS.length ? [y - T.door] : [])], sills = P.beams.filter((b) => b.k === k && b.i && b.i % 2 === 0).map((b) => b.y);
-    let from = open[0];
-    for (const sill of [...sills, up]) { if (from - sill > T.beam) { floors.push(slab(P.wall, P.x0, sill, from - sill)); solid.push({ x0: P.wall, x1: P.x0, y: from - T.beam }); } from = sill - T.door; }
+    let foot = open[0];
+    for (const sill of [...sills, up]) { if (foot - sill > T.beam) { floors.push(slab(P.wall, P.x0, sill, foot - sill)); solid.push({ x0: P.wall, x1: P.x0, y: foot - T.beam }); } foot = sill - T.door; }
     s.petals.forEach((i) => { const [x, h] = s.stones[i]; petals.push({ x: P.x0 + x, floor: y - h, n: 1 }); });
     // (a stone bird's place: till its art is there, only the petal it sleeps on)
     P.beams.filter((b) => b.k === k && s.far.includes(b.i)).forEach((b) => petals.push({ x: b.i % 2 ? b.x0 + 48 : b.x1 - 48, floor: b.y, n: 1 }));
@@ -59,7 +59,7 @@ export function thirdToyLayout(_s: Setting): DirectLayout {
   // TILL THE BEAM PIECE IS THERE (ENG-W6LIGHTS): plain floors, which his head goes up through
   floors.push(...solid.filter((q) => q.x1 - q.x0 > 100).map((q) => slab(q.x0, q.x1, q.y, T.beam)));
   return {
-    width, height: base + T.foot, spawn: { x: P.x0 + 210, floor: base }, exit: { x: right + 300, floor: top },
+    width, height: base + T.foot, spawn: { x: P.x0 + (from ? 80 : 210), floor: P.ys[from] }, exit: { x: right + 300, floor: top },
     beats: [{
       name: 'beside the green water', x0: 0, x1: width, floors, petals,
       climbStones: [{ x0: P.x0, x1: right, stones: [0, 1, 2].map((i) => ({ places: P.places.filter((_, n) => n % 3 === i), ...(i === 2 ? { sleepy: T.sleepy } : {}) })) }],

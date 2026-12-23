@@ -527,7 +527,7 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   dig: { id: DIG_TOY, layout: (s) => digToyLayout(s), from: '7-1', cfg: { asides: false } },
   'climb-stones': { id: CLIMB_TOY, layout: (s) => climbToyLayout(s), from: '7-2', cfg: { asides: false } }, // (ENG-W6LEAF)
   'climb-fourteen': { id: CLIMB_FOURTEEN, layout: fourteenLayout, from: '7-2', cfg: { asides: false } }, // (ENG-W6LEAF)
-  'climb-third': { id: THIRD_TOY, layout: thirdToyLayout, from: '7-2', cfg: { asides: false } }, // (DIRECT-52)
+  'climb-third': { id: THIRD_TOY, layout: (s) => thirdToyLayout(s), from: '7-2', cfg: { asides: false } }, // (DIRECT-52)
   'climb-three': { id: CLIMB_THREE, layout: (s) => climbToyLayout(s, 'three'), from: '7-2', cfg: { asides: false } }, // (ENG-W6LEAF)
   sneeze: { id: SNEEZE_TOY, layout: (s) => sneezeToyLayout(s), from: '7-2', cfg: { asides: false } }, // (ENG-W6LEAF)
   'wall-water': { id: WALL_WATER_TOY, layout: wallWaterLayout, from: '7-2', cfg: { asides: false } }, // (ENG-W6LEAF)
