@@ -12,7 +12,7 @@ import { drawHeroSloth } from '../vectorArt.ts';
 import { GRAY_ANKLE, GRAY_HOLD, GRAY_UNDER, graySwum, MUD, mudStart, mudStep, OPEN_FEEL, poolOf, swimView, type OpenWaterRow } from '../openWater.ts';
 import { drawFx } from '../bossFx.ts';
 import { skyHour } from '../skyHours.ts';
-import { bodyPast, bodyUnder, drawBankToes, drawClearBed, drawClearBody, drawClearEnds, drawSand, sandPast, drawClearFront, drawClearBehind, drawGray, drawCones, drawDeep, drawGrayBody, drawMud, drawMudEnds, drawMudLaps, warmMudLap, drawPatchTop, snapWater, letMirrorGo, warmRow, warmTails, stamp, warmOpenWater, WATER_FRAMES, type Bed, type LampOn, type Stand } from '../openWaterArt.ts';
+import { bodyPast, bodyUnder, drawBedFoot, drawBankToes, drawClearBed, drawClearBody, drawClearEnds, drawSand, sandPast, drawClearFront, drawClearBehind, drawGray, drawCones, drawDeep, drawGrayBody, drawMud, drawMudEnds, drawMudLaps, warmMudLap, drawPatchTop, snapWater, letMirrorGo, warmRow, warmTails, stamp, warmOpenWater, WATER_FRAMES, type Bed, type LampOn, type Stand } from '../openWaterArt.ts';
 import type { WaterCover } from '../protoArt.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import { bankOpen, groundBanks, protoArtReady } from '../protoArt.ts';
@@ -547,7 +547,10 @@ export class OpenWaterPiece implements StagePiece {
   covers(host: PieceHost, out: WaterCover[]) {
     const v = this.view(host);
     this.rows.forEach((r, i) => {
-      if (this.swims[i] || r.x1 < v.x0 || r.x0 > v.x1 || r.y > v.y1 || r.bed + 60 < v.y0) return; // (one whose bed is over the view is not drawn: drawRows)
+      if (r.x1 < v.x0 || r.x0 > v.x1 || r.y > v.y1 || r.bed + 60 < v.y0) return; // (one whose bed is over the view is not drawn: drawRows)
+      // (gray with a light in it: solid too, lit or not, by the gray's own picture or the light's water; on under its bed by the strip laid there, drawRows. Where clear water
+      //  meets it, only as far as it goes itself)
+      if (this.swims[i]) { out.push({ x0: r.x0 - (this.joins(r, r.x0) ? 0 : bodyPast(r)), x1: r.x1 + (this.joins(r, r.x1) ? 0 : bodyPast(r)), top: r.y + 2, foot: r.bed + bodyUnder(r) }); return; }
       out.push({ x0: r.x0 - bodyPast(r), x1: r.x1 + bodyPast(r), top: r.y + 2, foot: r.kind === 'gray' ? Infinity : r.y + Math.min(r.bed + bodyUnder(r) - r.y, WATER_FRAMES.clearBody.h) });
     });
   }
@@ -576,6 +579,7 @@ export class OpenWaterPiece implements StagePiece {
             // (behind the banks' faces at each end: the gray, and what of a light's water reaches in there; the rest over its bed, next layer)
             // (never where clear water meets it: that end is the clear water's own)
             const on = this.lamps(i, v);
+            drawBedFoot(ctx, r, v);
             if (!this.joins(r, r.x0)) { drawGrayBody(ctx, r, v, r.x0, r.x0 + 1); drawCones(ctx, r, on, v, r.x0 - 70, r.x0); }
             if (!this.joins(r, r.x1)) { drawGrayBody(ctx, r, v, r.x1 - 1, r.x1); drawCones(ctx, r, on, v, r.x1, r.x1 + 70); }
           }

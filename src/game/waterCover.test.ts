@@ -41,7 +41,7 @@ test('a water whose picture ends over the view\'s foot counts only with a bed of
   assert.equal(coverLow([...banks, 330, 870, 920], 3, none, [water({ foot: 900 })], 200, 1000, 1400), 920, 'a gap of 20 px: hidden only from the bed down');
 });
 
-test('in play each solid water says so, from bank to bank; none with a light in it, whose gray is let through', () => {
+test('in play every water says so, from bank to bank, gray with a light in it too: lit or not, it is solid', () => {
   onToy(TWO_WATERS_TOY, () => {
   const e = new RealPlay(TWO_WATERS_TOY, 1).e as unknown as { openW: OpenWaterPiece; pieceHost: PieceHost; camera: { x: number; y: number } }, w = e.openW as unknown as { rows: OpenWaterRow[]; swims: boolean[]; covers(h: PieceHost, out: WaterCover[]): void }, seen: WaterCover[] = [];
   assert.ok(w.rows.length > 1);
@@ -50,7 +50,7 @@ test('in play each solid water says so, from bank to bank; none with a light in 
     const out: WaterCover[] = [];
     w.covers(e.pieceHost, out);
     const mine = out.find((q) => q.top === r.y + 2 && q.x0 <= r.x0 && q.x1 >= r.x1);
-    assert.equal(!!mine, !w.swims[i], `${r.kind} at ${r.x0}`);
+    assert.ok(mine, `${r.kind} at ${r.x0}`);
     if (mine) seen.push(mine);
   });
   assert.ok(seen.length > 0);

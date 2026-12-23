@@ -682,6 +682,13 @@ export const UNDER_BED = 44;
 /** how far that body goes on past the water's ends and under its bed: in a channel of planks no further than into the wood (trough.ts) */
 export const bodyPast = (r: Pick<OpenWaterRow, 'trough'>): number => (r.trough ? 14 : UNDER_BANK);
 export const bodyUnder = (r: Pick<OpenWaterRow, 'trough'>): number => (r.trough ? 14 : UNDER_BED);
+/** behind the ground: a lit gray's own dark on under its bed, down to the soil's whole part (the backdrop showed there through the sand's worn foot) */
+export function drawBedFoot(ctx: CanvasRenderingContext2D, r: OpenWaterRow, v: WaterView) {
+  const a = Math.max(v.x0, r.x0), b = Math.min(v.x1, r.x1);
+  if (b <= a || r.bed - 6 > v.y1) return;
+  ctx.fillStyle = `rgb(${grayFoot().join(', ')})`;
+  ctx.fillRect(a, r.bed - 6, b - a, bodyUnder(r) + 6);
+}
 /** behind the ground: a clear water's body */
 export function drawClearBody(ctx: CanvasRenderingContext2D, r: OpenWaterRow, v: WaterView) {
   tile(ctx, 'clearBody', Math.max(v.x0, r.x0 - bodyPast(r)), Math.min(v.x1, r.x1 + bodyPast(r)), r.y, r.bed + bodyUnder(r) - r.y);
