@@ -41,11 +41,11 @@ Everything before 11 AM today, with every hash and ruling: `reference/archive/st
 | Level | Who | Where it is |
 |---|---|---|
 | 6-1 | DIRECT-61 | sent back 11:28 (costs nothing, no maze, start box); the breaking floor of planks 6b849c3a35ecc727003c9c77e3de7297052c070f ACCEPTED (its lock running); the lead plays again 12:45 |
-| 6-2 | DIRECT-62 | f7c55e65f: all beats and six new pictures ACCEPTED; first-timer 3 to 6 with a lapse; one tree moves from beat 7 to the crux; the lead plays it on the join with "He said excuse me" |
+| 6-2 | DIRECT-62 | 821b28534: the "excuse me" ending ACCEPTED (8 of 8 read it), old landing ACCEPTED; mud bank to be drawn like mud, one hop before the jackfruit; then one head on 5a02e1901 and the lead plays it |
 | 6-3 | DIRECT-63 | all nine beats ACCEPTED; takes the hung boards (`hung: 'board'`, 6b849c3a3); child 0 to 1, aim 4: stampede by decisions on the herd's new backs |
 | 6-4 | DIRECT-64 | real level plays out and home 10 of 10 (2:10 to 3:22), 26 places opened by the lead; far too easy (0.1 tries): long puddles, nearer gray, a fish in the last two; black slab under the door, floating stumps, cut sand edges sent back; needs the join |
 | 6-6 | DIRECT-58 | 9c5874bb2: beat 4 (pods) and pod 3 on the root ACCEPTED; beats 1 to 3 sent back (flat walk); READ-1 says if beat 4 is understood; soft flag light ENG-LIGHT after B; beats 5, 6 on |
-| 6-8 | DIRECT-68 | first screen ACCEPTED (stroke fe8f0cc0c, lock to run); too easy, too short; crux waits on the bots leaving a swinging liana with the leaf open (ENG-STEPFOOT, b4bda618b) |
+| 6-8 | DIRECT-68 | laid from foot to crux, first screen and crux look ACCEPTED; 72 s and 1 try: far too short and easy: two ways on a storey, the ink shows the dead one, 1:15; a square grid at the paper edge (ENG-W6STROKE) |
 | 6-5 | DIRECT-65 | plan GO 11:52 (0566c5b78): crux and beat 9 first, stills 1:15; World 7 must teach the harpy; goal "Keep up with Dot." |
 | 6-9 | DIRECT-69 (session_01FhBbYKoVhBZEm1dN6K35jS) | made 11:09, not started (limit on running sessions): ONE message when a place is free, never a second session |
 | 6-7 | DIRECT-56 | plan GO 11:58 (three thorn-crawl rooms, pipes to read, feathers meant); arms and times 1:30 on t-direct-56; needs a channel in the air and a tank raft (ENG-W6TIDE 1:15); w3Tower first |
