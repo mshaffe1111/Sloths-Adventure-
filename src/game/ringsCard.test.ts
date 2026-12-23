@@ -2,7 +2,7 @@
  * NO CARD OVER A WARNING, NOR OVER HIS FEET AS HE IS PUT BACK (ENG-W6A; the lead, 12-23): Dot's card lay over the spear and his face (6-63), and over his
  * feet and the gap he had just missed (6-61). On the real engine, both shapes of the phone: what rings, and what comes up, is in the guide's view all the
  * way to its height, before it comes (GuideView.dangers); after a put-back his feet and the next gap are (GuideView.wants); a card put down by DotGuide's
- * own rule is off all of them, one already lying there is seen and moved. Planted, with the lists empty, the card lies on them. (w5Danger.test.ts's way)
+ * own rule is off all of them, and one already lying there is seen, so DotGuide moves it. Planted, with the list empty, nobody sees it. (w5Danger.test.ts's way)
  */
 import './headlessDom.ts';
 import { test } from 'node:test';
@@ -39,18 +39,18 @@ const drop = (sim: RealPlay, x: number, y: number) => { sim.p.x = x; sim.p.y = y
 test('the rings and what comes up in them: in the view to their full height from the first ring on; a card keeps off, or is moved', () => {
   onToy(RINGS_TOY, ringsToyLayout, () => {
     const T = ringsRow('normal'), root = T.c.row.roots![0];
-    let planted = 0;
-    for (const [x0, what] of [[T.first[0] - 110, 'fish'], [(root.x0 + root.x1) / 2, 'spear']] as const) {
+    for (const [x0, what, far] of [[T.first[0] - 110, 'fish', 0], [(root.x0 + root.x1) / 2, 'spear', 0], [T.b.row.x0 - 60, 'otter', T.b.gaps[2]]] as const) {
       const sim = new RealPlay(RINGS_TOY, 1);
       drop(sim, x0, 755);
       sim.safe = false;
       const q = (sim.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((k) => k.kind === 'rings') as unknown as RingsPiece;
-      const live = () => q.now.find((k) => k.phase !== 'quiet' && k.row.up === what);
+      const live = () => q.now.find((k) => k.phase !== 'quiet' && k.row.up === what && (!far || k.x === far));
       for (const phase of ['rings', 'hang'] as const) {
         let n = 0;
         while (live()?.phase !== phase && n++ < 300) sim.frame({});
         const at = live()!, high = at.y - RISERS[what].high + 20;
-        for (const shape of SHAPES) {
+        // (two gaps on: only held sideways does he see it)
+        for (const shape of far ? SHAPES.slice(0, 1) : SHAPES) {
           const v = seen(sim, shape), name = `${what}, ${phase}, ${shape[0]}x${shape[1]}`;
           for (const y of [at.y, high]) {
             assert.ok(v.dangers.some((b) => at.x > b.x0 && at.x < b.x1 && y >= b.y0 && y <= b.y1), `${name}: in the view at ${Math.round(at.y - y)} px up`);
@@ -58,13 +58,12 @@ test('the rings and what comes up in them: in the view to their full height from
             assert.ok(cardOnDanger(v, bad.x, bad.y, width(shape[0]), H), `${name}: a card lying there is seen`);
             const c = put(v, at.x, y + 70 / v.zoom);
             assert.ok(!over(v, c, at.x, at.y) && !over(v, c, at.x, high) && !over(v, c, v.px, v.py - 50), `${name}: a card put down keeps off it, and off him`);
-            const p = put(Object.assign(seen(sim, shape), { dangers: [], wants: [] }), at.x, y + 70 / v.zoom);
-            if (cardOnDanger(v, p.x, p.y, width(shape[0]), H)) planted++;
+            // (down at the water the gap itself is kept clear too, OpenWaterPiece.guideWants; up where it hangs, only this list)
+            if (y === high) assert.ok(!cardOnDanger({ ...v, dangers: [] }, bad.x, bad.y, width(shape[0]), H) && !cardOnWant({ ...v, dangers: [] }, bad.x, bad.y, width(shape[0]), H), `${name}: planted, the list empty: nobody sees it, and it stays there`);
           }
         }
       }
     }
-    assert.ok(planted >= 6, `planted, with the lists empty, the card lies on it: ${planted} of 16`);
   });
 });
 

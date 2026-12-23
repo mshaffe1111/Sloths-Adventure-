@@ -10,6 +10,9 @@ import type { OpenWaterRow } from '../openWater.ts';
 import { drawAfter, drawRiser, drawWarning, warmRings } from '../ringsArt.ts';
 import { GONE, grayAt, highOf, placesOf, RINGS, RINGS_SEEN, RISERS, ringsAt, ringsHit, ringsTimes, rootOf, SEE, type RingsPhase, type RingsRow, type RingsTimes } from '../ringsUp.ts';
 
+/** how far off a warning is his to read, and no card's to cover (px) */
+const READS = 560;
+
 /** one place now: where, the water's top there, how long since its rings began (s; under 0: it has not), what it does */
 export interface RingsNow { row: RingsRow; x: number; y: number; since: number; phase: RingsPhase; u: number; top: number; /** its rings' room, a side (px) */ room: number; t: RingsTimes; /** this turn of it is called off (a light fell there while it rang), and its own clock, called off or not */ held: boolean; raw: number }
 
@@ -108,7 +111,8 @@ export class RingsPiece implements StagePiece {
   guideDangers(out: Array<{ x0: number; y0: number; x1: number; y1: number }>) {
     for (const q of this.now) {
       const x = q.since >= 0 ? q.x : q.row.at === 'him' && this.px > q.row.x0! && this.px < q.row.x1! ? this.px : NaN;
-      if (Math.abs(x - this.px) < SEE) out.push({ x0: x - 44, y0: (q.y || this.py) - highOf(q.row) - 10, x1: x + 44, y1: (q.y || this.py) + 20 });
+      // (all a phone held sideways shows of them: he reads the third gap from here as well as the first)
+      if (Math.abs(x - this.px) < READS) out.push({ x0: x - 44, y0: (q.y || this.py) - highOf(q.row) - 10, x1: x + 44, y1: (q.y || this.py) + 20 });
     }
   }
   private px = NaN;
