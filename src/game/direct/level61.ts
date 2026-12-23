@@ -1,47 +1,204 @@
-/** 6-1 "The Root Maze" (DIRECT-61): GRAY DRAFT, for plan (a) only: floors, water, rings. No petals, words or dress yet */
-import type { Beat, DirectLayout, DirectLevel, Floor, Setting } from './lay.ts';
+/**
+ * 6-1 "The Root Maze" (World 6's first hand-made level; reference/design/v2/w6-plan.md, the lead's brief direct-61.txt, his GO of 12-23 10:31 AM).
+ * One idea: THE FLOOR BREAKS, three times. A surprise (he falls, and the water is clear, and he is wonderful in it), then a choice (he sees the
+ * clear water under the boards, and stands still on purpose), then a danger (one stump of the last six is a board, over gray: never on 5).
+ *
+ *   1 THE GATE          root steps up through it; the lunch bell; a hollow under the high root
+ *   2 THE HIGH ROOT     safe: an otter pops up right under his feet, then a second one: rings first, then otter
+ *   3 THREE STUMPS      the first gray, one step down; then stumps with rings in one gap at a time, or the high boughs, wider leaps, no otter
+ *   4 THE STAIRS        up over gray, a fish through a gap: gray is the last water he sees
+ *   5 THE FLOOR BREAKS  the boards go, all of them, under a gate that hangs to the water; the long clear pool
+ *   6 THE BIG STAIR     an otter through each bend; low roots along the gray under it, and the hollow with the soft wall's place; then the
+ *                       stump an otter will sit on, and two roads again
+ *   7 BOARDS AGAIN      over clear water he can see; then mud from the far end, and out along the roots
+ *   8 THE CRUX          six stumps, two otters turn about: stop on 2, stop on 4, never on 5
+ *   9 THE LAST STAIR    a high way and a low one, up to where the whole mangrove lies flat
+ *
+ * One sea level (SEA); every height here is px OVER THE WATER. Gray costs what it costs (openWater.ts): a heart and the way back; Easy the way back.
+ * Easy: the same asks, gaps narrower, stumps wider, one otter in the crux and its fifth stump holds, a heart by every flag.
+ */
+import type { Beat, DirectLayout, DirectLevel, Floor, Say, Setting } from './lay.ts';
+import type { RingsRow } from '../ringsUp.ts';
+import { RINGS_SEEN } from '../ringsUp.ts';
+import { DOT_LINES } from '../dotLinesData.ts';
 
-/** the water's top, one sea all through the level; heights below are px OVER it */
-export const SEA = 1600;
-const BED = SEA + 330;
+/** the level's lines by their dotLinesData id (the lead's words, 12-23: a change is a text edit in that one row) */
+export const LINE_IDS_61 = {
+  bell: 'say.6-1.bell', gray: 'say.6-1.gray', rings: 'say.6-1.rings', swim: 'say.6-1.swim', dive: 'say.6-1.dive', good: 'say.6-1.good', leap: 'say.6-1.leap',
+  sat: 'say.6-1.sat', mud: 'say.6-1.mud', feet: 'say.6-1.feet',
+} as const;
+const line = (id: string): string => {
+  const r = DOT_LINES.find((q) => q[0] === id);
+  if (!r?.[5]) throw new Error(`6-1: no line '${id}' in dotLinesData.ts`);
+  return r[5];
+};
+export const LINES_61 = Object.fromEntries(Object.entries(LINE_IDS_61).map(([k, id]) => [k, line(id)])) as Record<keyof typeof LINE_IDS_61, string>;
+
+/** the water's top, and its bed */
+export const SEA = 1600, BED = SEA + 330;
+/** a petal floats this far over its floor (lay.ts PETAL_UP) */
+const PETAL = 34;
+type Pt = { x: number; floor: number };
+type Root = { x0: number; x1: number; up: number };
 const up = (u: number): number => SEA - u;
+const at = (x: number, u: number): Pt => ({ x: Math.round(x), floor: up(u) });
 const ground = (x0: number, x1: number, u: number): Floor => ({ x0, x1, y: up(u), style: 'moss_stone' });
 const bough = (x0: number, x1: number, u: number): Floor => ({ ...ground(x0, x1, u), thin: 24 });
+/** THE BOARDS: they go 1.1 s after his first step on them (the engine's own), all of one row at once */
 const boards = (x0: number, x1: number, u: number): Floor => ({ ...bough(x0, x1, u), crumble: true });
-const at = (x: number, u: number) => ({ x, floor: up(u) });
 const bed = (x0: number, x1: number): Floor => ({ x0, x1, y: BED });
+/** one petal, its middle `over` px over a floor at height u */
+const petal = (x: number, u: number, over = PETAL) => ({ x: Math.round(x), floor: Math.round(up(u) - (over - PETAL)), n: 1 });
+/** the petals of a hop from height a to height b over a gap x0..x1: up, over, down */
+const hop = (x0: number, x1: number, a: number, b: number) => { const w = x1 - x0, m = Math.max(a, b); return [petal(x0 + w * 0.15, m, 80), petal(x0 + w * 0.5, m, 112), petal(x0 + w * 0.85, m, 80)]; };
+/** petals along a sine in or over the water: `n` of them, `every` px apart, `d(u)` px under its top */
+const curve = (x0: number, n: number, every: number, d: (u: number) => number): Array<[number, number]> => Array.from({ length: n }, (_, i) => [x0 + i * every, Math.round(SEA + d(i / (n - 1)))]);
+/** World 6's root arch in clear water, a sandbar under each foot (swimHarness.ts's own numbers) */
+const arch = (x: number, flip = false) => ({ n: 'root-arch' as const, x, b: SEA + 120, w: 470, flip });
+const bars = (x: number): Floor[] => [-170, 170].map((d) => ({ x0: x + d - 62, x1: x + d + 62, y: SEA + 112 }));
+/** THE STILTS that hold a high bough up, from its underside down into the water: nothing stands in the air */
+const stilts = (...floors: Floor[]) => floors.flatMap((f) => (f.x1 - f.x0 > 260 ? [0.12, 0.5, 0.88] : [0.24, 0.76]).map((k, i) => ({ n: 'stilt' as const, x: Math.round(f.x0 + (f.x1 - f.x0) * k), b: f.y + 14, w: 16, foot: SEA + 26, v: (i % 2) as 0 | 1 })));
+/** `n` roots `w` wide from x on, a gap `g` before each and after the last */
+const row = (x: number, n: number, w: number, g: number, u: number): { roots: Root[]; gaps: number[]; end: number } => ({
+  roots: Array.from({ length: n }, (_, i) => ({ x0: x + g + i * (w + g), x1: x + (i + 1) * (w + g), up: u })),
+  gaps: Array.from({ length: n + 1 }, (_, i) => Math.round(x + g / 2 + i * (w + g))), end: x + n * (w + g) + g,
+});
 
-export function build61(s: Setting): DirectLayout {
-  const easy = s === 'easy', g = easy ? 70 : 84;
-  const gray = (x0: number, x1: number, roots?: Array<{ x0: number; x1: number; up: number }>) => ({ kind: 'gray' as const, x0, x1, y: SEA, bed: BED, ...(roots ? { roots } : {}) });
-  const row = (x: number, n: number, w: number, gap: number, u: number) => Array.from({ length: n }, (_, i) => ({ x0: x + gap + i * (w + gap), x1: x + (i + 1) * (w + gap), up: u }));
+/** the numbers the two settings differ in */
+export const EASE = {
+  normal: { g: 98, stump: 104, crux: { w: 94, g: 96 }, mud: 150 },
+  easy: { g: 72, stump: 140, crux: { w: 132, g: 72 }, mud: 120 },
+} as const;
+/** the boards of the fall: how long and how high they are (485: an upright phone shows about 430 under his feet, so nothing of the clear water); the ledge he drops onto them from,
+ *  227 over them: whoever hears them creak and turns back cannot hop up again (a kid did, and stood over the hole: the bots, 12-23); the gate behind them, its top and its foot over the water */
+export const WALK = { long: 740, up: 485, ledge: 712, gate: { w: 300, top: 980, foot: 70 } } as const;
+
+export interface Marks61 { /** the lunch bell rings and the birds stop (ENG-W6MUD) */ bell: number; /** the soft wall of the brave way (ENG-W6MUD): the hollow's far face */ softWall: Pt; /** the stump the otter lands on (ENG-W6BASKET) */ sat: Root; /** the crux: the flag, its stumps and its gaps */ crux: { flag: number; roots: Root[]; gaps: number[]; end: number }; pools: Array<[number, number]>; /** the boards of the fall */ walk: [number, number]; second: [number, number]; exit: number }
+
+function lay61(s: Setting): { layout: DirectLayout; marks: Marks61 } {
+  const easy = s === 'easy', E = EASE[s], g = E.g;
   const beats: Beat[] = [];
-  beats.push({ name: '1 the gate', x0: 0, x1: 1500, floors: [ground(0, 520, 60), ground(520, 820, 110), ground(820, 1060, 160), ground(1060, 1500, 60)] });
-  beats.push({ name: '2 the high root', x0: 1500, x1: 2560, floors: [bough(1060, 2560, 200)], water: [gray(1500, 2560)], rings: [{ at: 1760, up: 'otter', high: 150 }, { at: 2260, up: 'otter', high: 150 }] });
-  const s3 = 3420, w3 = 130, e3 = s3 + 3 * (w3 + g) + g;
-  beats.push({ name: '3 three stumps', x0: 2560, x1: e3, floors: [ground(2560, 2800, 150), ground(2800, 3060, 100), ground(3126, s3, 60)], flags: [at(2900, 100)],
-    water: [gray(3060, 3126), gray(s3, e3, row(s3, 3, w3, g, 22))], rings: [{ at: [0, 1, 2, 3].map((i) => Math.round(s3 + g / 2 + i * (w3 + g))), up: 'otter', every: 3.6 }] });
-  const b4 = 4460;
-  beats.push({ name: '4 the stairs', x0: e3, x1: 5500, floors: [ground(e3, b4, 40), ground(b4 + g, 4760, 110), ground(4760 + g, 5060, 190), ground(5060, 5240, 275), ground(5240, 5500, 360)], flags: [at(5330, 360)],
-    water: [gray(b4, b4 + g), gray(4760, 4760 + g)], rings: [{ at: 4760 + g / 2, up: 'fish' }] });
-  const P1 = 11700;
-  beats.push({ name: '5 the floor breaks', x0: 5500, x1: P1, floors: [bough(5500, 5600, 360), boards(5600, 6340, 360), { ...ground(6340, 6460, 660), thin: 590 }, bed(5500, P1)],
-    water: [{ kind: 'clear', x0: 5500, x1: P1, y: SEA, bed: BED, fish: 9, roots: [{ x0: 5500, x1: 5590, up: 20 }, { x0: 7900, x1: 8100, up: 20 }, { x0: 9700, x1: 9850, up: 22 }] }] });
-  const st = [12150, 12480, 12800, 13120];
-  const s6 = 13500, r6 = row(s6, 4, 120, g + 4, 24), e6 = s6 + 4 * (120 + g + 4) + g + 4;
-  beats.push({ name: '6a the big stair', x0: P1, x1: s6, floors: [ground(P1, st[0], 50), ground(st[0] + g, st[1], 120), ground(st[1] + g, st[2], 200), ground(st[2] + g, st[3], 280), ground(st[3] + g, s6, 190)], flags: [at(11880, 50)],
-    water: st.map((x) => gray(x, x + g)), rings: st.map((x) => ({ at: x + g / 2, up: 'otter' as const, high: 178 })) });
-  beats.push({ name: '6b the otter who sat', x0: s6, x1: e6, water: [gray(s6, e6, r6)], rings: [{ at: [1, 3].map((i) => Math.round(s6 + (g + 4) / 2 + i * (120 + g + 4))), up: 'otter' }] });
-  const l6 = e6 + 300, n6 = 6, L = row(l6, n6, 100, g + 8, 20), le = l6 + n6 * (100 + g + 8) + g + 8;
-  beats.push({ name: '6c two roads', x0: e6, x1: le + 300, floors: [ground(e6, l6, 60), bough(l6 - 160, l6 + 360, 200), bough(l6 + 520, le + 60, 230), ground(le, le + 300, 40)], flags: [at(e6 + 90, 60)],
-    water: [gray(l6, le, L)], rings: [{ at: [1, 3, 5].map((i) => Math.round(l6 + (g + 8) / 2 + i * (100 + g + 8))), up: 'otter' }], climbs: [{ x: le + 276, top: up(220), bottom: up(40) }] });
-  const p7 = le + 300, w7 = p7 + 300, e7 = w7 + 2600, m7 = w7 + 860, g7 = easy ? 120 : 146;
-  beats.push({ name: '7 the second boards, the mud', x0: p7, x1: e7, floors: [ground(p7, w7, 220), bough(w7, w7 + 100, 220), boards(w7 + 100, w7 + 460, 220), bough(w7 + 460, w7 + 800, 220), bed(w7, e7)], flags: [at(p7 + 120, 220)],
-    water: [{ kind: 'clear', x0: w7, x1: e7, y: SEA, bed: BED, fish: 6, mud: { from: 'right', at: m7 }, roots: [{ x0: w7, x1: w7 + 90, up: 20 }, ...[w7 + 310, w7 + 660].map((x) => ({ x0: x, x1: x + 140, up: 22 })), ...Array.from({ length: 6 }, (_, k) => ({ x0: e7 - (6 - k) * (140 + g7), x1: e7 - (6 - k) * (140 + g7) + 140, up: 22 }))] }] });
-  const c = e7 + 460, wc = easy ? 130 : 110, gc = (i: number) => Math.round(c + g / 2 + i * (wc + g)), stumps = row(c, 6, wc, g, 24), ce = c + 6 * (wc + g) + g;
-  beats.push({ name: '8 the crux', x0: e7, x1: ce, floors: [ground(e7, c, 60), ...(easy ? [] : [boards(stumps[4].x0, stumps[4].x1, 24)])], flags: [at(c - 100, 60)],
-    water: [gray(c, ce, easy ? stumps : stumps.filter((_, i) => i !== 4))], rings: [{ at: easy ? gc(2) : [gc(2), gc(5)], up: 'otter' }] });
-  beats.push({ name: '9 the last stair', x0: ce, x1: ce + 2300, floors: [ground(ce, ce + 280, 60), ground(ce + 280, ce + 560, 150), ground(ce + 560, ce + 860, 240), ground(ce + 860, ce + 1180, 330), ground(ce + 1180, ce + 2300, 420)], flags: [at(ce + 700, 240)] });
-  return { width: ce + 2300, height: 2300, spawn: at(160, 60), exit: at(ce + 2000, 420), beats };
+  const gray = (x0: number, x1: number, roots?: Root[], over: Floor[] = []) => ({ kind: 'gray' as const, x0, x1, y: SEA, bed: BED, ...(roots ? { roots } : {}), ...(over.length ? { dress: stilts(...over) } : {}) });
+  const beat = (name: string, x0: number, x1: number, r: Partial<Beat>) => {
+    // (Easy: a heart just past every flag)
+    const hearts = [...(r.hearts ?? []), ...(easy ? (r.flags ?? []).map((q) => ({ x: q.x + 70, floor: q.floor })) : [])];
+    beats.push({ name, x0, x1, ...r, ...(hearts.length ? { hearts } : {}) });
+  };
+  const dot = (x: number, text: string, more: Partial<Say> = {}): Say => ({ x, text, story: 'Dot', ...more });
+
+  // 1 THE GATE. Up the root steps; the high root starts with two gaps over a hollow, 180 under it, where a miss costs the climb back (petals there)
+  const high = [bough(760, 980, 240), bough(1080, 1290, 240), bough(1390, 2100, 240), bough(2100, 2640, 226)];
+  beat('1 the gate', 0, 1600, {
+    floors: [ground(0, 340, 60), ground(340, 560, 150), ground(560, 760, 226), ground(760, 1320, 60), ground(1320, 1600, 145), ...high.slice(0, 3)],
+    says: [dot(300, LINES_61.bell)],
+    petals: [petal(300, 60, 90), petal(450, 150), petal(540, 150, 90), petal(850, 240), ...hop(980, 1080, 240, 240), ...hop(1290, 1390, 240, 240), petal(1000, 60), petal(1150, 60), petal(1480, 145)],
+  });
+  // 2 THE HIGH ROOT, one long safe limb: the first otter comes up right under his feet
+  beat('2 the high root', 1600, 2640, {
+    floors: [high[3]], water: [gray(1600, 2640, undefined, [{ ...high[2], x0: 1600 }, high[3]])],
+    rings: [{ at: 1850, up: 'otter', high: 188 }, { at: 2380, up: 'otter', high: 174 }],
+    says: [dot(2430, LINES_61.rings, { on: RINGS_SEEN })],
+    petals: [petal(1650, 240), petal(2170, 226), petal(2560, 226)],
+  });
+  // 3 THREE STUMPS. The first gray is narrow and a step down. Low: the stumps, rings in one gap at a time. High: wider leaps over the same gray, out of any otter's reach
+  const s3 = 3400, r3 = row(s3, 3, E.stump, g, 22), e3 = r3.end;
+  const up3 = [bough(s3 + 24, s3 + 144, 150), bough(s3 + 274, s3 + 390, 200), bough(s3 + 530, e3 + 40, 200)];
+  beat('3 three stumps', 2640, e3, {
+    floors: [ground(2640, 2860, 160), ground(2860, 3100, 100), ground(3166, s3, 60), ...up3],
+    flags: [at(2960, 100)], water: [gray(3100, 3166), gray(s3, e3, r3.roots, up3)], rings: [{ at: [r3.gaps[1], r3.gaps[3], r3.gaps[2]], up: 'otter', every: 3.6 }],
+    says: [{ x: 2800, text: LINES_61.gray, teach: true, warn: true, passX: 3200 }],
+    petals: [...hop(3090, 3176, 100, 60), petal(s3 + 207, 200, 90), petal(s3 + 335, 200), petal(s3 + 465, 200, 90), petal((r3.roots[1].x0 + r3.roots[1].x1) / 2, 22), petal(e3 - 40, 200)],
+  });
+  // 4 THE STAIRS: three steps up, gray in every gap and something in each, then a root to climb: the last water he sees before the boards is gray
+  const b4 = e3 + 250, g4 = easy ? 68 : 84, H4 = [125, 213, 301], steps4: Floor[] = [], gaps4: Array<[number, number]> = [];
+  let x4 = b4;
+  for (const [i, u] of H4.entries()) { const w = i === 2 ? 260 : 190; gaps4.push([x4, x4 + g4]); steps4.push(ground(x4 + g4, x4 + g4 + w, u)); x4 += g4 + w; }
+  const mid4 = gaps4.map(([p, q]) => Math.round((p + q) / 2)), P0 = x4 + 400, W0 = P0, W1 = W0 + WALK.long;
+  beat('4 the stairs', e3, P0, {
+    floors: [ground(e3, b4, 40), ...steps4, ground(x4, P0, WALK.ledge)], climbs: [{ x: x4 - 24, top: up(WALK.ledge), bottom: up(301) }], flags: [at(x4 + 170, WALK.ledge)], water: gaps4.map(([p, q]) => gray(p, q)),
+    rings: [{ at: mid4[0], up: 'otter' }, { at: mid4[1], up: 'fish', high: 270 }, { at: mid4[2], up: 'otter', high: 290 }],
+    petals: [...gaps4.map(([p, q], i) => petal((p + q) / 2, H4[i], 74)), petal(x4 - 24, 430, 0), petal(x4 - 24, 560, 0), petal(x4 + 300, WALK.ledge)],
+  });
+  // 5 THE FLOOR BREAKS. The gate hangs to the water: he sees the way in and walks for it, and there is no way over (the gate stands 268 over the ledge, 495 over the boards).
+  //   Its near shore is a knee-deep shelf of sand: whoever runs back as the boards creak comes down in the clear water all the same.
+  //   The first two seconds in the water are his alone: no petal and no card before the first curve but the swim's own, which waits on a thumb that does nothing
+  const gx = W1, P1 = P0 + 6200, D = P0 - 5440;
+  beat('5 the floor breaks', P0, P1, {
+    floors: [boards(W0, W1, WALK.up), { ...ground(gx, gx + WALK.gate.w, WALK.gate.top), thin: WALK.gate.top - WALK.gate.foot }, bed(P0, P1), { x0: P0, x1: P0 + 90, y: SEA + 34 }, ...bars(7560 + D), ...bars(10250 + D)],
+    water: [{
+      kind: 'clear', x0: P0, x1: P1, y: SEA, bed: BED, fish: 9, roots: [{ x0: 8420 + D, x1: 8600 + D, up: 18 }, { x0: 9560 + D, x1: 9710 + D, up: 22 }],
+      dress: [arch(7560 + D), arch(10250 + D, true)],
+      petals: [
+        ...curve(6920 + D, 6, 78, (u) => 14 + 130 * Math.sin((u * Math.PI) / 2)), ...curve(7475 + D, 3, 85, (u) => 90 + 90 * Math.sin(u * Math.PI)),
+        ...curve(7860 + D, 4, 100, (u) => 10 - 150 * Math.sin(u * Math.PI)), ...curve(8410 + D, 3, 110, (u) => 120 + 30 * Math.sin(u * Math.PI)),
+        ...curve(8800 + D, 7, 105, (u) => 30 + 220 * Math.sin(u * Math.PI)), ...curve(10165 + D, 3, 85, (u) => 60 + 90 * Math.sin(u * Math.PI)),
+        ...curve(10560 + D, 4, 95, (u) => 10 - 150 * Math.sin(u * Math.PI)), ...curve(11030 + D, 4, 95, (u) => 10 - 150 * Math.sin(u * Math.PI)),
+      ],
+    }],
+    says: [
+      { x: gx + 260, text: LINES_61.swim, teach: true, does: 'swim', passX: 7000 + D }, { x: 6900 + D, text: LINES_61.dive, teach: true, does: 'dive', passX: 7900 + D },
+      { x: 7950 + D, text: LINES_61.good, story: 'Pokey' }, { x: 8900 + D, text: LINES_61.leap, teach: true, does: 'leap', passX: 10400 + D },
+    ],
+  });
+  // 6a THE BIG STAIR: boughs up and down over the gray, an otter through each bend; under each bough a low root, the same gaps, the same otters
+  const a6 = P1 + 300, w6 = easy ? 190 : 160, n6 = 5, low6 = easy ? 24 : 12, H6 = [115, 185, 250, 250, 180], p6 = w6 + g, r6 = row(a6, n6, w6, g, 22);
+  const lows = r6.roots.map((q) => ({ ...q, x0: q.x0 + low6, x1: q.x1 - low6 })), e6 = r6.end, wall6 = e6 + 330;
+  beat('6a the big stair', P1, wall6 + 260, {
+    floors: [ground(P1, a6, 50), ...r6.roots.map((q, i) => bough(q.x0, q.x1, H6[i])), ground(e6, wall6, 40), ground(wall6, wall6 + 260, 110), bough(e6, wall6 + 10, 186)],
+    flags: [at(P1 + 170, 50)], hearts: [at(wall6 - 70, 40)], water: [gray(a6, e6, lows, r6.roots.map((q, i) => bough(q.x0, q.x1, H6[i])))],
+    rings: [{ at: [r6.gaps[1], r6.gaps[3]], up: 'otter', high: 235 }, { at: [r6.gaps[2], r6.gaps[4]], up: 'otter', high: 235 }],
+    petals: [petal(P1 + 60, 50), ...[0, 1, 2, 3, 4].map((i) => petal(r6.gaps[i], Math.max(H6[i], H6[Math.max(0, i - 1)]), 100)), ...lows.map((q) => petal((q.x0 + q.x1) / 2, 22)), petal(e6 + 90, 40), petal(e6 + 150, 186), petal(wall6 + 130, 110)],
+  });
+  // 6b THE OTTER WHO SAT (ENG-W6BASKET lands it on the third stump; until then an otter comes up beside it like any other)
+  const b6 = wall6 + 260, s6 = b6 + 230, q6 = row(s6, 4, E.stump, g + 4, 24);
+  beat('6b the otter who sat', b6, q6.end, {
+    floors: [ground(b6, s6, 60)], flags: [at(b6 + 90, 60)], water: [gray(s6, q6.end, q6.roots)], rings: [{ at: [q6.gaps[1], q6.gaps[3]], up: 'otter' }],
+    petals: [0, 2, 4].flatMap((i) => [petal(q6.gaps[i], 24, 104)]),
+  });
+  // 6c TWO ROADS: low roots with otters, or up the step and over by the boughs, where a miss falls through to the gray
+  const c6 = q6.end + 280, l6 = row(c6, 5, 100, g + 6, 20), f6 = l6.end, up6 = [bough(c6 + 20, c6 + 150, 145), bough(c6 + 280, c6 + 410, 215), bough(c6 + 550, c6 + 680, 240), bough(c6 + 820, f6 + 160, 205)], g6 = easy ? 72 : 92;
+  beat('6c two roads', q6.end, f6 + 1010, {
+    floors: [ground(q6.end, c6, 60), ...up6, ground(f6, f6 + 260, 50), ground(f6 + 260 + g6, f6 + 560, 125), ground(f6 + 560 + g6, f6 + 1010, 200), bough(f6 + 300, f6 + 420, 262), bough(f6 + 520, f6 + 660, 300)],
+    water: [gray(c6, f6, l6.roots, up6), gray(f6 + 260, f6 + 260 + g6), gray(f6 + 560, f6 + 560 + g6)],
+    rings: [{ at: [l6.gaps[1], l6.gaps[3], l6.gaps[5]], up: 'otter' }, { at: f6 + 560 + g6 / 2, up: 'fish' }], flags: [at(f6 + 790, 200)],
+    petals: [petal(c6 + 215, 215, 90), petal(c6 + 350, 215), petal(c6 + 480, 240, 90), petal(c6 + 615, 240), petal(c6 + 750, 240, 80), petal(l6.gaps[2], 20, 104), petal(l6.gaps[4], 20, 104), petal(f6 + 130, 50), petal(f6 + 440, 125), petal(f6 + 230, 262, 80), petal(f6 + 470, 300, 80), petal(f6 + 590, 300)],
+  });
+  // 7 BOARDS AGAIN, over water he can see to the bottom of: stand still and drop in, or run on along the bough and dive off its end. Then the mud
+  const w7 = f6 + 1010, e7 = w7 + 2600, m7 = w7 + 900, b7: [number, number] = [w7 + 100, w7 + 460];
+  const roots7: Root[] = [{ x0: w7, x1: w7 + 90, up: 20 }, ...[w7 + 310, w7 + 660].map((x) => ({ x0: x, x1: x + 140, up: 22 })), ...Array.from({ length: 6 }, (_, k) => { const x = e7 - (6 - k) * (140 + E.mud); return { x0: x, x1: x + 140, up: 22 }; })];
+  const up7 = [bough(w7, b7[0], 200), boards(b7[0], b7[1], 200), bough(b7[1], b7[1] + 330, 200)];
+  beat('7 boards again, then the mud', w7, e7, {
+    floors: [...up7, bed(w7, e7)],
+    water: [{ kind: 'clear', x0: w7, x1: e7, y: SEA, bed: BED, fish: 6, mud: { from: 'right', at: m7 }, roots: roots7, dress: stilts(up7[0], up7[2]), petals: [...curve(w7 + 200, 3, 60, () => 60), ...curve(w7 + 480, 3, 70, (u) => 90 + 40 * Math.sin(u * Math.PI)), ...roots7.slice(4).map((q): [number, number] => [q.x0 - E.mud / 2, SEA - 126])] }],
+    says: [dot(m7 + 20, LINES_61.mud)], petals: [petal(b7[1] + 160, 200), petal(b7[1] + 300, 200, 60)],
+  });
+  // 8 THE CRUX. In by two roads; the flag; six stumps and two otters, turn about: one in the gap past 2, one past 5, and 5 is one of the boards
+  const i8 = row(e7 + 240, 3, 110, g + 4, 22), k8 = i8.end, C = k8 + 330, x8 = row(C, 6, E.crux.w, E.crux.g, 24), five = x8.roots[4];
+  const up8 = [bough(e7 + 270, e7 + 390, 150), bough(e7 + 520, e7 + 640, 205), bough(e7 + 770, k8 + 60, 170)];
+  beat('8a the way in', e7, k8, {
+    floors: [ground(e7, e7 + 240, 60), ...up8],
+    water: [gray(e7 + 240, k8, i8.roots, up8)], rings: [{ at: [i8.gaps[1], i8.gaps[2]], up: 'fish' }], petals: [petal(e7 + 110, 60), petal(e7 + 455, 205, 90), petal(e7 + 580, 205), petal(e7 + 705, 205, 90), petal(i8.gaps[1], 22, 104)],
+  });
+  beat('8b the crux', k8, x8.end, {
+    floors: [ground(k8, C, 60), ...(easy ? [] : [{ ...boards(five.x0, five.x1, 24), crumbleAfter: 0.9 }])], flags: [at(C - 100, 60)], hearts: easy ? [] : [at(k8 + 90, 60)],
+    water: [gray(C, x8.end, easy ? x8.roots : x8.roots.filter((q) => q !== five))],
+    rings: [{ at: easy ? x8.gaps[2] : [x8.gaps[2], x8.gaps[5]], up: 'otter', every: 3.1 } as RingsRow],
+    shows: [{ ...at(C - 100, 60), to: at((x8.roots[3].x0 + x8.roots[3].x1) / 2, 24) }],
+    petals: [0, 1, 3, 4, 6].map((i) => petal(x8.gaps[i], 24, 104)),
+  });
+  // 9 THE LAST STAIR, easy: over two last gaps of gray, a high way and a low one, then up to where all of it lies flat under him
+  const z = x8.end, g9 = easy ? 66 : 80, y9 = z + 620 + 2 * g9, end = y9 + 1960;
+  beat('9 the last stair', z, end, {
+    floors: [ground(z, z + 260, 60), ground(z + 260 + g9, z + 460 + g9, 140), ground(z + 460 + 2 * g9, y9 + 220, 225), ground(y9 + 220, y9 + 620, 40), ground(y9 + 620, y9 + 860, 130), bough(y9 + 200, y9 + 350, 300), bough(y9 + 460, y9 + 600, 350), bough(y9 + 710, y9 + 880, 330),
+      ground(y9 + 860, y9 + 1120, 225), ground(y9 + 1120, y9 + 1380, 315), ground(y9 + 1380, end, 400), bough(y9 + 980, y9 + 1130, 420), bough(y9 + 1230, y9 + 1390, 480)],
+    water: [gray(z + 260, z + 260 + g9), gray(z + 460 + g9, z + 460 + 2 * g9)], flags: [at(y9 + 60, 225)], says: [dot(end - 560, LINES_61.feet)],
+    petals: [petal(z + 130, 60), ...hop(z + 260, z + 260 + g9, 60, 140), petal(y9 + 275, 300), petal(y9 + 405, 350, 90), petal(y9 + 530, 350), petal(y9 + 655, 350, 90), petal(y9 + 795, 330), petal(y9 + 350, 40), petal(y9 + 500, 40), petal(y9 + 740, 130), petal(y9 + 990, 225), petal(y9 + 1250, 315), petal(y9 + 930, 420, 90), petal(y9 + 1060, 420), petal(y9 + 1180, 480, 90), petal(y9 + 1310, 480)],
+  });
+  return {
+    layout: { width: end, height: 2300, spawn: at(160, 60), exit: at(end - 170, 400), beats },
+    marks: { bell: 240, softWall: at(wall6, 40), sat: q6.roots[2], crux: { flag: C - 100, roots: x8.roots, gaps: x8.gaps, end: x8.end }, pools: [[P0, P1], [w7, e7]], walk: [W0, W1], second: b7, exit: end - 170 },
+  };
 }
+export const build61 = (s: Setting): DirectLayout => lay61(s).layout;
+export const MARKS_61 = { normal: lay61('normal').marks, easy: lay61('easy').marks } as const;
 export const LEVEL_61: DirectLevel = { id: '6-1', layouts: [{ normal: build61('normal'), easy: build61('easy') }] };

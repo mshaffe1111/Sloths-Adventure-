@@ -315,6 +315,17 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["say.5-8.light2", "5-8", "stage hint", "story", "See what?", "See what?", null, null, null],
   ["say.5-8.here", "5-8", "stage hint", "story", "She stopped here.", "She stopped here.", null, null, null],
   ["say.5-8.here2", "5-8", "stage hint", "story", "And you're not going to.", "And you're not going to.", null, null, null],
+  // (6-1 "The Root Maze", direct/level61.ts: the lead's words, 12-23, reference/handoffs/briefs-1223/direct-61.txt and his GO; swim, dive and leap are ENG-SWIM's)
+  ["say.6-1.bell", "6-1", "stage hint", "story", "That's a lunch bell. Why is that a lunch bell.", "That's a lunch bell. Why is that a lunch bell.", null, null, null],
+  ["say.6-1.gray", "6-1", "stage hint", "info", "Can't see the bottom? Somebody's in it.", "Can't see the bottom? Somebody's in it.", null, null, null],
+  ["say.6-1.rings", "6-1", "stage hint", "story", "Rings first. Then otter. Rings first. I'm learning.", "Rings first. Then otter. Rings first. I'm learning.", null, null, null],
+  ["say.6-1.swim", "6-1", "stage hint", "move", "Hold your thumb the way you want to swim.", "Hold your thumb the way you want to swim.", null, null, null],
+  ["say.6-1.dive", "6-1", "stage hint", "move", "Slide down to dive. Let go and you float up.", "Slide down to dive. Let go and you float up.", null, null, null],
+  ["say.6-1.good", "6-1", "stage hint", "story", "Oh. I'm good at this.", "Oh. I'm good at this.", null, null, null],
+  ["say.6-1.leap", "6-1", "stage hint", "move", "Flick up to leap right out!", "Flick up to leap right out!", null, null, null],
+  ["say.6-1.sat", "6-1", "stage hint", "story", "He's embarrassed. Don't look at him.", "He's embarrassed. Don't look at him.", null, null, null],
+  ["say.6-1.mud", "6-1", "stage hint", "story", "I could see the bottom. I can't see the bottom. Out! Out!", "I could see the bottom. I can't see the bottom. Out! Out!", null, null, null],
+  ["say.6-1.feet", "6-1", "stage hint", "story", "Still nine feet. They're just closer feet now.", "Still nine feet. They're just closer feet now.", null, null, null],
   // (5-1 "Don't Sit", direct/level51.ts: the lead's words, 12-22, reference/design/v2/w5-words-51.md)
   ["say.5-5.keep", "5-5", "stage hint", "story", "Sensible. I like sensible.", "Sensible. I like sensible.", null, null, null],
   ["say.5-5.take", "5-5", "stage hint", "story", "Brave. I hate brave.", "Brave. I hate brave.", null, null, null],
