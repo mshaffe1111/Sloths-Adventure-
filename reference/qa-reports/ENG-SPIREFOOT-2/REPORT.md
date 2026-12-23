@@ -14,7 +14,7 @@ FRAME NUMBERS ARE A SOFTWARE RENDERER'S (headless Chromium, no phone GPU): only 
 2. **The bridges.** The fern is a deck as long as its gap, at its own size (`spire/spireFern.ts`). A picture wider than 40 px is laid round the tower in
    slices (`spire/spireCtx.ts`), not stood off it like a board.
 3. **The last door.** Seated in the wall, no aura bars, its sill with end stones (World 4's gate picture: looked at on 4-1 to 4-8, open).
-4. **What stops him.** Every pillar and door buttress is a pale stone wall standing on the ledge he walks: capstone, foot stone, shadow on the ledge;
+4. **What stops him.** Every pillar and door buttress is a wall of the tower's own stone, a clear step lighter, mossed like it (redone 10:20 PM, stills/job10-*), standing on the ledge he walks: capstone, foot stone, shadow on the ledge;
    side-on it is the same stone in shade on the ledge's own end (`spireArt.ts` drawColumns, drawLedgeEnds).
 5. **The ledges.** Pieces that meet are one ledge with one smooth shade; the end stones go on from the ledge's own (they were cut 24 px from every end).
 6. **Each ring a face of its own,** built into the wall (`spireArt.ts` bakeSkin, `SpireSpec.faces`, `tools/art/spire/faces.py`): moss; flowers; broken
@@ -71,6 +71,8 @@ frame lays only the rows in view, straight onto the frame, then one shade over a
 | median turning frame, upright | 39 and 41 ms | 30 and 32 ms | 54 ms |
 | median turning frame, sideways | 32 ms | 35 ms | 41 ms |
 
+- CORRECTION, 10:17 PM: resolution was held at full on every timed frame, on both levels, but the POLISH TIER was not held or recorded, and the engine
+  lowers it first. So this compares 4-9 and 4-3 at the same drawn size, not at full polish.
 - The goal is met, upright by a little and not by much. This box's speed drifts: the old build read 35.3%, 9.0%, 19.7%, 18.2% and 30.3% in five runs
   today. So only runs taken side by side mean anything, and I ran them in turn: new, 4-3, new, 4-3, old.
 - The set before the last small change was mixed: new 2.0% and 6.9%, 4-3 5.7% and 2.8%, one win each (logs/cost/before-last-change).
