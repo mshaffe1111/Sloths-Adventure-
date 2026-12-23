@@ -1,0 +1,11 @@
+import { createRequire } from 'node:module'; const { chromium } = createRequire(import.meta.url)('playwright'); const out = process.argv[2], B = 1560;
+const b = await chromium.launch();
+await Promise.all([['up', 390, 844], ['side', 844, 390]].map(async ([id, width, height]) => {
+  const p = await (await b.newContext({ viewport: { width, height }, deviceScaleFactor: 2, isMobile: true, hasTouch: true })).newPage();
+  await p.goto('http://127.0.0.1:5267/?lessons=off&layout=0'); await p.waitForFunction(() => typeof window.__play === 'function'); await p.waitForTimeout(800);
+  await p.evaluate(() => window.__play('6-4', 1)); await p.waitForFunction(() => typeof window.__engine === 'function' && window.__engine()?.currentStage?.config?.id === '6-4'); await p.waitForTimeout(2600);
+  const put = (x, up, sw) => p.evaluate(([x, y, sw]) => Object.assign(window.__engine().player, { x, y, vx: 0, vy: 0, grounded: !sw, swim: undefined, facing: sw ? -1 : 1, invincibleTimer: 0 }), [x, B - up, sw]);
+  await put(15690, 170, false); await p.waitForTimeout(700); await p.keyboard.down('ArrowRight'); for (let i = 0; i < 14; i++) { await p.waitForTimeout(280); await p.screenshot({ path: `${out}/2-${String(i).padStart(2, '0')}-${id}.png` }); } await p.keyboard.up('ArrowRight'); await p.waitForTimeout(6000);
+  for (const [n, x, up, sw] of [['1', 2330, 720, true], ['3', 620, 775, false], ['3b', 450, 700, true]]) { await put(x, up, sw); await p.waitForTimeout(900); await p.screenshot({ path: `${out}/${n}-${id}.png` }); }
+}));
+await b.close();

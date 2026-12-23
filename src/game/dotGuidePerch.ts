@@ -520,6 +520,34 @@ export function cardOnHim(v: GuideView, bx: number, by: number, bw: number, bh: 
   return bx < pr.x1 && bx + bw > pr.x0 && by - BUBBLE_TAG_H < pr.y1 && by + bh > pr.y0 - 8;
 }
 
+/** ... or will he be under it within `secs`, the way the two of them move on the screen now (`rx`, `ry`: the card's speed past him, px/s)? A card beside her perch goes by with the
+ *  stage as he runs: moved only once it lay on him, it slid off across him (6-1, DIRECT-61). Looked at every 0.05 s */
+export function cardSoonOnHim(v: GuideView, bx: number, by: number, bw: number, bh: number, rx: number, ry: number, secs: number = CARD_SOON): boolean {
+  for (let t = 0; t <= secs + 1e-6; t += 0.05) if (cardOnHim(v, bx + rx * t, by + ry * t, bw, bh)) return true;
+  return false;
+}
+/** does a card gliding straight from (x0, y0) to (x1, y1) pass over him where he is now? (one that lies on him already: whether it goes on across him, past his middle) */
+export function cardCrosses(v: GuideView, x0: number, y0: number, x1: number, y1: number, bw: number, bh: number): boolean {
+  const on = cardOnHim(v, x0, y0, bw, bh), pr = pokeyRect(v, 4); let out = !on;
+  if (cardOnHim(v, x1, y1, bw, bh)) return true;
+  if (on) { const px = (pr.x0 + pr.x1) / 2, py = (pr.y0 + pr.y1) / 2, sx = Math.sign(x0 + bw / 2 - px), sy = Math.sign(y0 + bh / 2 - py), left = x1 + bw <= pr.x0, right = x1 >= pr.x1; return left ? sx > 0 : right ? sx < 0 : y1 + bh <= pr.y0 ? sy > 0 : sy < 0; }
+  for (let i = 1; i <= 12; i++) { const k = i / 12; if (cardOnHim(v, x0 + (x1 - x0) * k, y0 + (y1 - y0) * k, bw, bh)) { if (out) return true; } else out = true; }
+  return false;
+}
+/** the card hides him now: more than a corner of it (a twelfth of him) lies over his body. It goes faint until it is off him (DotGuide.tsx): on a wide phone, as he leaps, there is
+ *  not always a way round him, and he must see where he comes down */
+export function cardHidesHim(v: GuideView, bx: number, by: number, bw: number, bh: number): boolean {
+  const p = pokeyRect(v, 0);
+  return overlap({ x0: bx, y0: by - BUBBLE_TAG_H, x1: bx + bw, y1: by + bh }, p) > ((p.x1 - p.x0) * (p.y1 - p.y0)) / 12;
+}
+/** the safe area's parts he does not stand in, for a card that has to go: to his left, to his right, over him, under him */
+export function besideHim(him: Rect, safe: SafeArea): SafeArea[] {
+  const p = { x0: him.x0 - 8, y0: him.y0 - 8, x1: him.x1 + 8, y1: him.y1 + 8 }, r = safe.rect;
+  return [{ ...r, x1: p.x0 }, { ...r, x0: p.x1 }, { ...r, y1: p.y0 - 8 }, { ...r, y0: p.y1 + BUBBLE_TAG_H }].map((rect) => ({ ...safe, rect }));
+}
+/** a card needs this long to glide clear of him (s) */
+export const CARD_SOON = 0.3;
+
 /** Pokey's box on screen, grown by `m` */
 export function pokeyRect(v: GuideView, m = 24): Rect {
   const x = toScreenX(v, viewLeft(v));

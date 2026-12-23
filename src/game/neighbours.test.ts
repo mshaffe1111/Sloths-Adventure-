@@ -10,13 +10,16 @@
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { RealPlay, withFixtureConfig, type Pad } from './realPlay.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { layDirect, type DirectLayout } from './direct/lay.ts';
 import { threadFixtureConfig, threadFixtureFor, threadFixtureLevel } from './threadFixtureStage.ts';
 import { HERD_TOY, herdRow, herdToyLayout, NEIGHBOURS_TOY, neighboursRow, neighboursToyLayout } from './direct/herdHarness.ts';
 import { ARCH_UP, archSpare, BREATH, breathAt, BREATHES, COMING, onto as onto_, HERD, HERD_NEAR, HERD_OVER, HERD_RUNS, HERON, herdPlan, HOLD, leftOf, newBack, NO_JUMP, shiverOf, TWO_BACKS, WAIT_MOST, warnOf, WHO, YAWN, YAWNED, type HerdRow, type NeighbourRow, type Who } from './neighbours.ts';
-import { drawArch, drawBeside, drawBreath, drawFar, drawFlight, drawNeighbour, neighbourWaterline, type NeighbourLook } from './neighboursArt.ts';
+import { drawArch, drawBeside, drawBreath, drawFar, drawFlight, drawNeighbour, heronHead, neighbourWaterline, type NeighbourLook } from './neighboursArt.ts';
+import { HERON_TOP } from './heronTop.ts';
 import { NEIGHBOUR_FRAMES } from './neighboursAtlasData.ts';
 import type { HerdRun, Neighbour, NeighboursPiece } from './pieces/neighboursPiece.ts';
 import { HANG_DROP, HAND_REACH } from './rope.ts';
@@ -114,6 +117,30 @@ test('the heron: his head is low; it goes up with him on it, as high as it says;
     run(r, 10, {}, () => { assert.equal(q.lift, 1, 'it stays up while he is there'); });
     put(r, q.b.x - 300, 600);
     assert.ok(run(r, 5, {}, () => q.lift === 0) < 3, 'and down again for him');
+  });
+});
+
+test('the heron\'s floor is its painted head: walked from end to end, low, half way and up, calm and yawning, his feet are on the paint and never past it; nothing is measured by hand', () => {
+  assert.equal(createHash('sha256').update(readFileSync(new URL('../assets/w6/neighbours.webp', import.meta.url))).digest('hex').slice(0, 16), HERON_TOP.sheet, 'the sheet changed: python3 tools/art/neighbours/headTop.py');
+  /** the paint's top under x, off the picture where it is drawn; NaN: no paint there */
+  const paint = (q: Neighbour, wide: boolean, x: number): number => {
+    const h = heronHead(q.b), t = HERON_TOP[wide ? 'wide' : 'calm'], u = (((x - h.x) * h.f) / h.k - t.x0) / HERON_TOP.step, i = Math.floor(u);
+    return i >= 0 && i + 1 < t.y.length ? h.y + (t.y[i] + (t.y[i + 1] - t.y[i]) * (u - i)) * h.k : NaN;
+  };
+  each(NEIGHBOURS_TOY, (s) => {
+    for (const wide of [false, true]) for (const lift of [0, 0.35, 0.7, 1]) {
+      const r = fresh(NEIGHBOURS_TOY), q = of(r, 'heron'), xs: number[] = [];
+      const hold = () => { q.lift = lift; q.wait = 0; q.b.yawn = wide ? YAWN.lasts / 2 : NaN; };
+      // (its neck where it is wanted first, then he on it)
+      put(r, q.b.x - 200, 600); hold(); r.frame({}); put(r, q.b.x + q.b.face * -8, q.b.y - q.b.up - 6); for (let i = 0; i < 6; i++) { hold(); r.frame({}); }
+      assert.ok(q.b.on);
+      for (const pad of [{ left: true }, { right: true }] as Pad[]) for (let i = 0; i < 60; i++) {
+        hold(); r.frame(i % 3 ? {} : pad); if (!r.p.grounded || !q.b.on) { hold(); put(r, q.b.x + q.b.face * -8, q.b.y - q.b.up - 6); for (let k = 0; k < 8; k++) { hold(); r.frame({}); } break; }
+        hold(); r.frame({}); const top = paint(q, wide, r.p.x); xs.push(r.p.x - q.b.x);
+        assert.ok(Math.abs(r.p.y - top) < 2, `${s}, ${wide ? 'yawning' : 'calm'}, lift ${lift}, ${Math.round(r.p.x - q.b.x)} px off its middle: his feet at ${r.p.y.toFixed(1)}, the paint at ${top.toFixed(1)}`);
+      }
+      assert.ok(Math.max(...xs) - Math.min(...xs) > 70, `${s}: he walked ${Math.round(Math.min(...xs))} to ${Math.round(Math.max(...xs))}`);
+    }
   });
 });
 

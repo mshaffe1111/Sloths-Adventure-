@@ -21,7 +21,7 @@ import { findTarget } from '../../src/game/dotGuidePerch.ts';
 import { laidAhead, laidSoon } from '../../src/game/dotTips.ts';
 import { thingBehind } from '../../src/game/dotBehind.ts';
 import { SPEAKER_KIND, speakerOn } from '../../src/game/speaker.ts';
-import { dotPresent, dueLine, hidesFern, wayBox, wayCard, WayPlace, type WayFlag } from '../../src/game/wayside.ts';
+import { dotPresent, dueLine, wayBox, wayCard, WayPlace, type WayFlag } from '../../src/game/wayside.ts';
 import { CAST_BOTS } from './castBots.ts';
 import { firstTimer } from './firsttimer.ts';
 
@@ -133,7 +133,7 @@ export function linesSaid(id: string, bot: keyof typeof CAST_BOTS, setting: 'nor
         placeAt = clock;
         nextWay = clock + 200;
         const has = (f: WayFlag) => shownWay.has(f);
-        const due = dueLine({ world, mini, ratio, playedMs: clock, things: v.things, shownL: has('L'), shownH: has('H'), shownI: has('I'), shownJ: has('J'), shownK: has('K'), shownM: has('M'), shownN: has('N'), shownP: has('P'), fernOpen: !!place && hidesFern(world, mini), shownF: has('F'), px: v.px, py: v.py, offFeet: !v.onFeet, lineUnread: q.unread('story:L', clock), moments: v.moments } as never);
+        const due = dueLine({ world, mini, ratio, playedMs: clock, things: v.things, shownL: has('L'), shownH: has('H'), shownI: has('I'), shownJ: has('J'), shownK: has('K'), shownM: has('M'), shownN: has('N'), shownP: has('P'), fernOpen: !!place && !!v.fern, shownF: has('F'), px: v.px, py: v.py, offFeet: !v.onFeet, lineUnread: q.unread('story:L', clock), moments: v.moments } as never);
         if (due && !q.has(`story:${due.flag}`)) {
           shownWay.add(due.flag);
           const row: SaidRow = { text: due.line.text, at: `aside ${due.flag}`, sent: t, up: null, off: null, seen: 0, takes: 0, why: 'waiting at the end', x: Math.round(v.px) };
