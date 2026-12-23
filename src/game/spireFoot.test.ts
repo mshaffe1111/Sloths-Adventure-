@@ -8,13 +8,14 @@
  *   - no two rows of the bank have a puff at the same place along;
  *   - with the foot off screen, not one call of it is made;
  *   - until the cloud's picture is in, the rock runs on down out of the view.
- * And the wall over it (spireArt.ts drawWall, ENG-SPIREFOOT job 3): one tile of it laid round, copied down the view: every copy on whole px,
- * exactly the tile's height from the next, its rows one to one, from the view's top (or the rock's) to its foot with no px missed or laid
- * twice; a hop or a climb on one spot lays nothing round again, a step round does.
+ * And the wall over it (spireArt.ts drawWall, ENG-SPIREFOOT 2; the lead, 8:19 PM 12-22): the tower's own skin laid round once, straight onto the
+ * view, only the rows in it, no px missed and none laid twice but where one part runs on under the next, every row on the wall's own line
+ * (whole px, never half a px from its place); then one strip of the round's shade over all of it. The same way as he turns and as he stands,
+ * so nothing shifts by a px when he stops.
  * And its crown (drawCrown, job 4): behind the crown's ragged foot stands the wall's own stone, so no sky shows through at the join
  * (tools/join.mjs looks for it on the real paintings, a full turn).
- * Plants (reference/qa-reports/ENG-SPIREFOOT/logs): the old cut (the rock stopped at the spec's foot); the bank left out; a copy off by
- * 1 px; no stone behind the crown's foot.
+ * Plants (reference/qa-reports/ENG-SPIREFOOT-2/tools/plants.py): the old cut (the rock stopped at the spec's foot); the bank left out; the wall
+ * a px off its line; a part laid without the one under it; a second shade; no stone behind the crown's foot.
  */
 import './headlessDom.ts';
 import test from 'node:test';
@@ -26,14 +27,16 @@ interface Call { what: 'draw' | 'fill'; img?: unknown; /** the picture's own row
 const CLEAR = 170;
 class Cv {
   width = 0; height = 0;
-  /** how many pictures were laid on it, and each since it was last cleared: the picture, and the rows it fills (at its left side) */
+  /** how many pictures were laid on it, and each since it was last cleared: the picture, its rows drawn, where its left side stands and the
+   *  rows it fills there */
   laid = 0;
-  log: Array<{ img: unknown; y0: number; y1: number }> = [];
+  log: Array<{ img: unknown; sx: number; x0: number; y0: number; y1: number; sy: number; sh: number }> = [];
   private ty = 0;
+  private tx = 0;
   getContext() {
     const cv = this;
-    return { drawImage(img: unknown, ...a: number[]) { cv.laid++; const d = a.length === 8 ? a.slice(4) : a; cv.log.push({ img, y0: cv.ty + d[1], y1: cv.ty + d[1] + d[3] }); },
-      clearRect() { cv.log = []; }, setTransform(...m: number[]) { cv.ty = m[5]; }, set globalAlpha(_v: number) {}, fillRect() {}, save() {}, restore() {}, scale() {}, createLinearGradient: () => ({ addColorStop() {} }), set fillStyle(_v: unknown) {},
+    return { drawImage(img: unknown, ...a: number[]) { cv.laid++; const d = a.length === 8 ? a.slice(4) : a; cv.log.push({ img, sx: a[0], x0: cv.tx + d[0], y0: cv.ty + d[1], y1: cv.ty + d[1] + d[3], sy: a[1], sh: a[3] }); },
+      clearRect() { cv.log = []; }, setTransform(...m: number[]) { cv.tx = m[4]; cv.ty = m[5]; }, set globalAlpha(_v: number) {}, fillRect() {}, save() {}, restore() {}, scale() {}, createLinearGradient: () => ({ addColorStop() {} }), createRadialGradient: () => ({ addColorStop() {} }), set fillStyle(_v: unknown) {},
       set globalCompositeOperation(_v: string) {}, set imageSmoothingQuality(_v: string) {},
       getImageData(_x: number, y0: number, w: number, h: number) {
         const d = new Uint8ClampedArray(w * h * 4).fill(240);
@@ -69,16 +72,17 @@ function sheet() {
   } as unknown as CanvasRenderingContext2D };
 }
 const isBank = (c: Call) => c.what === 'draw' && c.img instanceof Cv && c.img.height === FOOT_MIST.h * FOOT_MIST.px;
-/** the wall's stamps on the view: a copy of its round tile (spireArt.ts drawWall: WALL_H at K device px), or a slice of the baked band (where
- *  the rock's own top is in the view) */
-const isCopy = (c: Call) => c.what === 'draw' && c.img instanceof Cv && c.img.height === WALL_H * K;
-const isSlice = (c: Call) => c.what === 'draw' && c.img instanceof Cv && c.img.height === 5 * 720 + 32;
-const isRock = (c: Call) => isCopy(c) || isSlice(c);
+/** a part of the tower's skin (spireArt.ts bakeSkin): as wide as the picture C round, and not the crown (427 px tall) */
+const isSkin = (img: unknown): boolean => img instanceof Cv && img.width === Math.round(C * 2) && img.height !== 427;
+/** the wall's stamps on the view: slices of its skin; and its shade, one row of px */
+const isRock = (c: Call) => c.what === 'draw' && isSkin(c.img);
+const isShade = (c: Call) => c.what === 'draw' && c.img instanceof Cv && c.img.height === 1;
 
 const s = spire49(), K = 2, C = 2 * Math.PI * s.r;
 const SHAPES = [[440, 952], [1169, 540]] as const;
-const { drawSpire, clipOutsideRock, copyTop, CROWN, WALL_H } = await import('./spire/spireArt.ts');
+const { drawSpire, clipOutsideRock, wallLine, COURSE, CROWN, ROCK_BAND, SPIRE_TILT, WALL_H } = await import('./spire/spireArt.ts');
 const { solidY, solidRow, FOOT_MIST } = await import('./spire/spireFoot.ts');
+const TILT_SIN = Math.sin(SPIRE_TILT), rise = (r: number, a: number) => r * (1 - Math.cos(a)) * TILT_SIN;
 const draw = (centre: number, camY: number, vw: number, vh: number, t = 0) => {
   const sh = sheet();
   drawSpire(sh.ctx, s, { centre, camY, axis: vw / 2, vw, vh, k: K, t }, []);
@@ -146,38 +150,91 @@ test('no two rows of the bank have a puff at the same place along; the solid row
   assert.equal(solidRow(px, 4, 6), 4, 'one thin px in one column is enough');
 });
 
-test('the wall is one tile laid round and copied down: whole px, one tile from copy to copy, its rows one to one, nothing missed or laid twice', () => {
-  let copies = 0;
+test("the wall is the tower's skin laid round once, straight on the view: only the rows in it, each on the wall's own line, nothing missed or laid twice; then one shade over it all", () => {
+  let views = 0, met = 0;
+  const lift = s.r * TILT_SIN * K, over = ROCK_BAND.over;
   for (const [vw, vh] of SHAPES) for (let n = 0; n < 60; n++) {
-    const camY = 60 + n * 41.3, where = `${vw}x${vh}, the view's top at ${camY}`, calls = draw(900 + n * 13.7, camY, vw, vh), cs = calls.filter(isCopy).sort((a, b) => a.y0 - b.y0);
-    if (!cs.length) continue;
-    const h = WALL_H * K, phase = (c: Call) => (((c.y0 - c.sy!) % h) + h) % h;
-    for (const [i, c] of cs.entries()) {
-      copies++;
-      assert.ok(Number.isInteger(c.y0) && Number.isInteger(c.x0) && c.y1 - c.y0 === c.sh, `${where}: a copy at ${c.y0} of ${c.sh} rows on ${c.y1 - c.y0}`);
-      assert.equal(phase(c), phase(cs[0]), `${where}: copy ${i} is off the wall's line by ${phase(c) - phase(cs[0])} px`);
-      if (i) assert.equal(c.y0, cs[i - 1].y1, `${where}: copies ${i - 1} and ${i} do not meet`);
+    const camY = 60 + n * 41.3, where = `${vw}x${vh}, the view's top at ${camY}`, calls = draw(900 + n * 13.7, camY, vw, vh), rock = calls.filter(isRock);
+    if (!rock.length) { assert.ok(solidY(s) <= camY, `${where}: no wall`); continue; }
+    views++;
+    const { at } = wallLine(s.ringY, camY, vh, K), L = (vw / 2 - s.r) * K, R = (vw / 2 + s.r) * K, foot = Math.min(vh, solidY(s) - camY) * K, top = Math.max(0, (s.top - camY) * K);
+    const cols = new Map<number, Call[]>();
+    for (const c of rock) { if (!cols.has(c.x0)) cols.set(c.x0, []); cols.get(c.x0)!.push(c); }
+    let x = Math.round(L);
+    for (const [x0, cs] of [...cols].sort((a, b) => a[0] - b[0])) {
+      assert.equal(x0, x, `${where}: the slices do not meet at x ${x0}`);
+      x = cs[0].x1;
+      // (down one column: the parts in their own order from the view's top, or the rock's, to its foot; each runs on `over` px under the next)
+      const least = (c: Call) => c.y1 - c.sh!; // (a slice's own top at its lower side: a px of the skin is a px here)
+      for (const [i, c] of cs.entries()) {
+        assert.equal(c.x1, x, `${where}: a column of two widths`);
+        if (!i) assert.ok(least(c) <= (top ? top + 0.5 : 0) + 1e-6, `${where}: the wall starts at ${least(c)}, the view (or the rock) at ${top}`);
+        else { met++; assert.ok(Math.abs(cs[i - 1].y1 - least(c) - Math.min(over, c.sh!)) < 1e-6, `${where}: parts ${i - 1} and ${i} overlap by ${cs[i - 1].y1 - least(c)} px`); assert.equal(c.sy, 0, `${where}: part ${i} is not laid from its own top`); }
+        // (its rows on the wall's line: the parts start on a course, so a row's place in its course is the same in every part)
+        //  (toward the edge the curve falls away under a slice's whole-px side: there the next column's own meeting says it)
+        const from = [x0, x].map((q) => q - (vw / 2) * K).sort((p, q) => Math.abs(q) - Math.abs(p))[1] / (s.r * K);
+        const off = (((least(c) + rise(s.r, Math.asin(from)) * K - c.sy! - at) % (COURSE * K)) + COURSE * K) % (COURSE * K);
+        if (Math.abs(from) < 0.9) assert.ok(Math.min(off, COURSE * K - off) <= 0.25, `${where}, x ${x0}: a row is ${Math.min(off, COURSE * K - off)} px off the wall's line`);
+      }
+      const end = cs[cs.length - 1].y1, tall = cs.reduce((h, c) => h + c.sh!, 0) - cs.slice(1).reduce((h, c) => h + Math.min(over, c.sh!), 0);
+      assert.ok(end - lift >= foot - 1e-6 || end >= foot - 1e-6, `${where}: the wall ends at ${end} of ${foot}`);
+      assert.ok(tall <= foot - top + lift + 3 * K, `${where}: ${tall} px laid down a column for ${foot - top} in view: rows nobody sees`);
     }
-    // (from the view's top, or from the slices laid round the rock's own curved top, down to the view's foot or the solid cloud)
-    const slices = calls.filter(isSlice);
-    if (slices.length) assert.ok(s.top > camY && Math.max(...slices.map((c) => c.y1)) >= cs[0].y0 && cs[0].y0 >= (s.top - camY) * K, `${where}: the rock's top does not meet its copies`);
-    else assert.equal(cs[0].y0, 0, `${where}: the wall starts at ${cs[0].y0}`);
-    assert.ok(cs[cs.length - 1].y1 >= Math.min(vh, solidY(s) - camY) * K - 1, `${where}: the wall ends at ${cs[cs.length - 1].y1}`);
+    assert.equal(x, Math.round(R), `${where}: the wall ends at x ${x}`);
+    // (one shade, over all of the wall, after the last of it)
+    const last = calls.lastIndexOf(rock[rock.length - 1]), shade = calls.filter((c) => isShade(c) && c.x1 - c.x0 === R - L);
+    assert.equal(shade.length, 1, `${where}: ${shade.length} shades over the wall`);
+    assert.equal(calls.indexOf(shade[0]), last + 1, `${where}: the shade is not laid right after the wall`);
+    assert.ok(shade[0].x0 === L && shade[0].y0 <= Math.max(0, top - lift) + 0.5 && shade[0].y1 >= Math.min(foot, vh * K) - 1, `${where}: the shade is over ${shade[0].y0}..${shade[0].y1}`);
   }
-  assert.ok(copies > 150, `${copies} copies looked at`);
+  assert.ok(views > 90 && met > 300, `${views} views, ${met} joints between two parts`);
+  // (and at a phone's own scales, where a slice at the edge can be under a px wide: no slice stands out past the rock, where no shade is)
+  for (const k of [1.7727, 1.8727, 1.91, 2]) for (let n = 0; n < 50; n++) {
+    const sh = sheet(), vw = 440;
+    drawSpire(sh.ctx, s, { centre: 900 + n * 23.7, camY: 1000, axis: vw / 2, vw, vh: 952, k, t: 0 }, []);
+    const rock = sh.calls.filter(isRock), L = Math.round((vw / 2 - s.r) * k), R = Math.round((vw / 2 + s.r) * k);
+    assert.ok(rock.length > 10);
+    assert.deepEqual([Math.min(...rock.map((c) => c.x0)), Math.max(...rock.map((c) => c.x1))].map((x) => +x.toFixed(6)), [L, R], `k ${k}, turn ${n}: the wall's sides`);
+  }
 });
 
-test('a hop or a climb on one spot lays nothing round again; a step round does; and the copies move with the view, never a px apart from its line', () => {
-  const tile = () => (draw(2000, 1000, 440, 952).find(isCopy)!.img as Cv);
-  const t = tile(), was = t.laid;
-  for (let i = 0; i < 20; i++) draw(2000, 1000 + i * 7.3, 440, 952);
-  assert.equal(t.laid, was, 'the view moved up and down: the tile is as it was');
-  draw(2001, 1000, 440, 952);
-  assert.ok(t.laid > was + 5, 'a step round: laid again');
-  for (let y = 0; y < 400; y += 0.37) {
-    const top = copyTop(s.ringY, 900 + y, 952, 1.7727, 638, 0), line = s.ringY + Math.round((900 + y + 476 - s.ringY) / WALL_H) * WALL_H, at = (line - 900 - y) * 1.7727;
-    const off = (((top - at) % 638) + 638) % 638;
-    assert.ok(top <= 0 && top > -638 && Math.min(off, 638 - off) <= 0.5 + 1e-6, `the copies are ${off} px off the wall's line`);
+test('he stops and nothing shifts: standing still the same rows of the skin are at the same px as turning, from a sheet laid once; and the wall is never half a px from its place', () => {
+  /** what row of which part of the skin is at each px down each column (its left side), the last laid on top */
+  type Lay = Array<{ img: unknown; sx: number; x0: number; y0: number; y1: number; sy: number; sh: number }>;
+  const rows = (lay: Lay, dx: number, dy: number, vh: number): Map<number, string[]> => {
+    const cols = new Map<number, Lay>(), out = new Map<number, string[]>();
+    for (const c of lay) { const x = c.x0 + dx; if (!cols.has(x)) cols.set(x, []); cols.get(x)!.push(c); }
+    for (const [x, cs] of cols) out.set(x, Array.from({ length: Math.floor((vh * K) / 61) }, (_, i) => { const y = i * 61 + 0.5, c = cs.filter((q) => q.y0 + dy <= y && q.y1 + dy > y).at(-1); return c ? `${ids.indexOf(c.img) < 0 ? ids.push(c.img) - 1 : ids.indexOf(c.img)}:${(c.sy + ((y - c.y0 - dy) / (c.y1 - c.y0)) * c.sh).toFixed(3)} from ${c.sx.toFixed(3)}` : '-'; }));
+    return out;
+  };
+  const ids: unknown[] = [];
+  // (a stamp's left side, on the view: its box's own corner is the higher of its two sides)
+  const slices = (centre: number, camY: number, vw: number, vh: number): Lay => { const got: Lay = [], sh = sheet(), was = sh.ctx.setTransform, d = sh.ctx.drawImage as (...a: unknown[]) => void; let m = [1, 0, 0, 1, 0, 0];
+    Object.assign(sh.ctx, { setTransform: (...a: number[]) => { m = a; (was as (...a: number[]) => void)(...a); }, drawImage: (img: unknown, ...a: number[]) => { if (isSkin(img)) got.push({ img, sx: a[0], x0: m[4] + a[4], y0: m[5] + a[5], y1: m[5] + a[5] + a[7], sy: a[1], sh: a[3] }); d(img, ...a); } });
+    drawSpire(sh.ctx, s, { centre, camY, axis: vw / 2, vw, vh, k: K, t: 0 }, []); return got; };
+  for (const [vw, vh] of SHAPES) for (const at of [2000, 9000.5, 24310.25]) {
+    const cams = [1000, 1003.3, 1030, 1077.7, 1150, 1300, 1290, 990.4, 700], turning = cams.map((y) => { draw(at - 7, y, vw, vh); return rows(slices(at, y, vw, vh), 0, 0, vh); });
+    draw(at, 1000, vw, vh);
+    let sheetPic: Cv | null = null, lays = 0;
+    for (const [i, y] of cams.entries()) {
+      const was = sheetPic?.laid ?? 0, calls = draw(at, y, vw, vh), copy = calls.filter((c) => c.what === 'draw' && c.img instanceof Cv && c.img.log.length > 5 && c.img.log.every((q) => isSkin(q.img)));
+      assert.equal(calls.filter(isRock).length, 0, `${vw}x${vh}, ${at}, ${y}: laid round again on the view`);
+      assert.equal(copy.length, 1, `${copy.length} copies of the sheet`);
+      const c = copy[0];
+      sheetPic = c.img as Cv;
+      if (sheetPic.laid !== was) lays++;
+      assert.ok([c.x0, c.y0, c.sy!].every(Number.isInteger) && c.y1 - c.y0 === c.sh, `the sheet is copied from ${c.sy} (${c.sh} rows) to ${c.y0}..${c.y1}`);
+      assert.deepEqual([...rows(sheetPic.log, c.x0, c.y0 - c.sy!, vh)], [...turning[i]], `${vw}x${vh}, ${at}, the view at ${y}: not the same rows at the same px`);
+    }
+    assert.ok(lays >= 2 && lays <= 5, `the sheet was laid ${lays} times over ${cams.length} heights`);
+    // (a few steps on he stands again, the view as high as it was: the sheet is of the new place, not the last)
+    const y = cams[cams.length - 1], there = rows(slices(at + 60, y, vw, vh), 0, 0, vh), c = draw(at + 60, y, vw, vh).find((q) => q.img === sheetPic)!;
+    assert.deepEqual([...rows(sheetPic!.log, c.x0, c.y0 - c.sy!, vh)], [...there], `${vw}x${vh}, ${at + 60}: the sheet of the last place he stood`);
+  }
+  for (const k of [1.7727, 1.8727, 2]) for (let y = 0; y < 1500; y += 0.37) {
+    const { line, at, per } = wallLine(s.ringY, 300 + y, 952, k), rows = WALL_H * per;
+    assert.ok(Number.isInteger(at) && Math.abs(rows - Math.round(rows)) < 1e-9 && (line - s.ringY) % WALL_H === 0, `the line ${line} at ${at}, ${rows} px a tile`);
+    assert.ok(Math.abs(at - (line - 300 - y) * k) <= 0.5 + 1e-6, `the wall is ${at - (line - 300 - y) * k} px off its place`);
   }
 });
 
@@ -185,9 +242,9 @@ test("behind the crown's ragged foot stands the wall's own stone, laid first, fr
   // (the painted crown is whole down to its row 395 of 427 at 2x: 16 px over its foot, 5 over the wall's top; measured on w4-49/crown-band.webp)
   const RAGGED = 16;
   for (const [vw, vh] of SHAPES) for (let n = 0; n < 24; n++) {
-    const camY = s.top - 260, calls = draw(300 + (n / 24) * C, camY, vw, vh), at = calls.filter((c) => c.img instanceof Cv && c.img.height > 1 && !isRock(c) && !isBank(c));
+    const camY = s.top - 260, calls = draw(300 + (n / 24) * C, camY, vw, vh), at = calls.filter((c) => c.img instanceof Cv && c.img.log.some((q) => q.img instanceof Cv && q.img.height === 427));
     assert.equal(at.length, 1, `the crown is one picture on the view (${at.length})`);
-    const cv = at[0].img as Cv, wallTop = (s.top - camY) * K - at[0].y0, stone = cv.log.filter((q) => q.img instanceof Cv && q.img.height === 5 * 720 + 32), crown = cv.log.filter((q) => q.img instanceof Cv && q.img.height === 427);
+    const cv = at[0].img as Cv, wallTop = (s.top - camY) * K - at[0].y0, stone = cv.log.filter((q) => isSkin(q.img)), crown = cv.log.filter((q) => q.img instanceof Cv && q.img.height === 427);
     assert.ok(Number.isInteger(at[0].y0) && stone.length > 5 && crown.length > 5, `turn ${n}: ${stone.length} slices of stone, ${crown.length} of the crown`);
     assert.ok(cv.log.indexOf(stone[stone.length - 1]) < cv.log.indexOf(crown[0]), 'the stone is behind the crown');
     // (each slice's own top and foot, its side lifted by the look down on the spire; the front's, the lowest)

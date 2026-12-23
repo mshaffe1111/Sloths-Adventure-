@@ -97,7 +97,7 @@ test('5-4 upright (320 x 782): pumping a long liana and letting go at any moment
 
 const lessonOf = (sim: RealPlay) => (sim.e as Engine).proto.w5.orchids.find((o: { lesson?: boolean }) => o.lesson);
 
-// (5-7 and 5-9 hold the closing orchids since the direct 5-3, 12-22: found by property, w5FindHarness.ts w5Orchids)
+// (the closing orchids are on the garden toy, found by property: w5FindHarness.ts w5Orchids)
 test('a closing orchid over the ground: a plain hop up from the ground lands on it, with its cup\'s petals, whenever it is open', () => {
   for (const q of w5Orchids(4)) {
     for (const s of [0.2, q.o.open / 2, q.o.open]) {

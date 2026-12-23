@@ -8,6 +8,7 @@
  * While the sheet loads nothing is drawn but the soft code glow under each cue, so a warning is never missing for long; the sheet is
  * asked for as a boss stage starts (warmBossFx).
  */
+import { devicePx, frameCopy } from './frameCopy.ts';
 import { trackAtlas } from './atlasLoader.ts';
 import { BOSS_FX } from './bossFxData.ts';
 import { drawSheet } from './sheetBake.ts';
@@ -64,7 +65,11 @@ export function drawFx(ctx: CanvasRenderingContext2D, name: FxName, x: number, y
   if (o.rot) ctx.rotate(o.rot);
   if (o.flipX) ctx.scale(-1, 1);
   const src = o.recolor ? tintedPiece(name, o.recolor, 'color') : o.cut ? fxCut(name) : null;
-  if (src) ctx.drawImage(src, 0, 0, f.w, f.h, -w * ax, -h * ay, w, h);
+  if (src) {
+    // (a puff drawn at a fifth of its piece: from a copy near its size, frameCopy.ts; hot tea put ten and more a frame up from the full one, toy 5-49)
+    const c = frameCopy(src, { x: 0, y: 0, w: f.w, h: f.h }, Math.max(w / f.w, h / f.h) * devicePx(ctx));
+    ctx.drawImage(c.img, c.x, c.y, c.w, c.h, -w * ax, -h * ay, w, h);
+  }
   else drawSheet(ctx, img, f.x, f.y, f.w, f.h, -w * ax, -h * ay, w, h);
   ctx.restore();
   return true;

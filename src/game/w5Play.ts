@@ -50,7 +50,7 @@ import type { Collectible, Enemy, Platform, PlayerState as Player, Vine } from '
 import { FONT_UI } from './fonts.ts';
 // (ENG-W5E: the musical web)
 import { W5Pads, type PadsHost } from './w5Pads.ts';
-import { drawPadsBack, drawPadsFront } from './w5PadsLook.ts';
+import { bankVeils, drawPadsAir, drawPadsBack, drawPadsFront, type Veil } from './w5PadsLook.ts';
 import type { LessonPlace } from './dotGuide.ts';
 // (ENG-W5D: the feast at bug size)
 import { FeastPlay } from './w5Feast.ts';
@@ -384,6 +384,12 @@ export class W5Play {
   }
 
   // ── ENG-LIGHT ──
+  /** the light the backdrop shows now (scenery.ts lightSeen, each frame drawn; null: none of its pictures are in, or nothing is drawn) */
+  lightSeen: ReturnType<typeof lightMix> | null = null;
+  /** the light all that is drawn in its colours takes: the backdrop's own, never ahead of it */
+  get lightDrawn(): ReturnType<typeof lightMix> | null {
+    return this.lightView && (this.lightSeen ?? this.lightView);
+  }
   /** the light shown now (the two moods, how far between, and which stops' backdrops to hold); null on a stage with no light row */
   get lightView(): (ReturnType<typeof lightMix> & { s: number; pair: number; two: boolean; rise?: boolean }) | null {
     const row = this.w5.light;
@@ -1031,8 +1037,7 @@ export class W5Play {
     });
     this.drawShy(ctx, vis);
     // (ENG-W5E: its lace turns rose with the gold light, where white would be lost on the cream sky)
-    const lv = this.web ? this.lightView : null;
-    if (this.web) drawPadsBack(ctx, this.web, t, view, lv ? (lv.a === 'gold' ? 1 - lv.k : 0) + (lv.b === 'gold' ? lv.k : 0) : 0);
+    if (this.web) drawPadsBack(ctx, this.web, t, view, this.goldNow());
     // (ENG-LIGHT: the lamps, lanterns and candles themselves; their light is laid over the world in drawLight)
     for (const q of w5.lights ?? []) if (vis(q.x, 100)) drawW5(ctx, LIGHT_KIND[q.kind].piece, q.x, q.y + 2, w5Width(LIGHT_KIND[q.kind].piece, LIGHT_KIND[q.kind].h));
     // (the hop props and the soft beds, painted at their own size (w5-props2.webp); a soft piece sunk SOFT_SINK into the ground line)
@@ -1193,7 +1198,7 @@ export class W5Play {
   drawDrift(ctx: CanvasRenderingContext2D, t: number, view: { x0: number; x1: number; y0: number; y1: number }) {
     if (this.feast) drawFeastFar(ctx, this.feast, view); // (ENG-W5D)
     // (ENG-LIGHT: in the moonlight they come down slow as snow, hardly turning)
-    const lit = this.lightView, snow = lit ? lightSnow(lit) : 0;
+    const lit = this.lightDrawn, snow = lit ? lightSnow(lit) : 0;
     if (snow > 0.02) {
       const vw = view.x1 - view.x0, vh = view.y1 - view.y0, wrap = (v: number, n: number) => ((v % n) + n) % n;
       ctx.save();
@@ -1247,17 +1252,40 @@ export class W5Play {
     void t;
   }
 
+  /** how much of the gold light there is now (0 .. 1) */
+  private goldNow(): number {
+    const lv = this.lightDrawn;
+    return lv ? (lv.a === 'gold' ? 1 - lv.k : 0) + (lv.b === 'gold' ? lv.k : 0) : 0;
+  }
+  /** the light a trunk at x stands in (w5LightLook.ts barkAt): a colour laid on its bark, none in the gold */
+  barkAt(x: number): string | null {
+    return barkAt(this.w5.light, x);
+  }
+  /** where the webs' leaves hang (world x): the mist lies lower under them (w5GapMist.ts LOW) */
+  get webSpans(): Array<{ x0: number; x1: number }> {
+    return (this.spans ??= (this.web?.groups ?? []).map((g) => { const xs = g.pads.map((q) => q.x); return { x0: Math.min(...xs), x1: Math.max(...xs) }; }));
+  }
+  private spans: Array<{ x0: number; x1: number }> | null = null;
+  /** (ENG-W5E) the haze behind a web's leaves (world space, after the backdrop, before the mist and the ground) */
+  drawAir(ctx: CanvasRenderingContext2D, view: { x0: number; x1: number; y1: number }, platforms: readonly Platform[], foot: number) {
+    if (this.web) drawPadsAir(ctx, this.web, view, this.goldNow(), (this.veils ??= bankVeils(this.web, platforms, foot)));
+  }
+  private veils: Veil[] | null = null;
+
   /** (ENG-LIGHT) a light row's sun or moon in the sky (screen space, after the backdrop, before the world) */
   drawSky(ctx: CanvasRenderingContext2D, vw: number, vh: number, t: number) {
-    const row = this.lightView;
+    const row = this.lightDrawn;
     if (row) drawLightBehind(ctx, vw, vh, row, t);
   }
 
+  /** whether the stage stands in one light all through, World 5's older way (w5Look.ts drawW5Light) */
+  get oldLight(): boolean { return !this.lightView && !!this.w5.mood; }
+
   /** the light of the stage (screen space, after the world is drawn) */
   drawLight(ctx: CanvasRenderingContext2D, vw: number, vh: number, t: number, cam?: { x: number; y: number }, under: { pic: HTMLCanvasElement; key: string } | null = null) {
-    const row = this.lightView;
+    const row = this.lightDrawn;
     if (row) drawLightRow(ctx, vw, vh, row, t, this.w5.lights, cam, under);
-    else if (this.w5.mood) drawW5Light(ctx, vw, vh, this.w5.mood, t);
+    else if (this.w5.mood) drawW5Light(ctx, vw, vh, this.w5.mood, t, under);
     // (the firefly's one pass, in the view's own space at its left edge: his painted glow clip, small; no touch, no cost)
     const u = this.fireflyAt < 0 ? 1 : (t - this.fireflyAt) / FIREFLY.life;
     if (u >= 0 && u < 1) {

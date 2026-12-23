@@ -2,7 +2,7 @@
  * World 5's fixes from QA's sideways gate (v198, 2026-10-26: "the Jen bot", 918 x 370 sideways, one thumb), items 2 to 9. Item 1, the
  * lips Pokey could not get up onto, is w5Lips.test.ts.
  */
-import { awakeSpiders, w5Where } from './w5FindHarness.ts';
+import { awakeSpiders, GARDEN, w5Where } from './w5FindHarness.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -34,7 +34,7 @@ test('World 5\'s jumping spiders: a clean stomp beats one, and a jump over one, 
   assert.equal(stompTest({ x: 1000, y: G - 4, vy: 300 }, G - 20, sp), null, 'a spider elsewhere');
   assert.deepEqual(stompTest({ x: 1000, y: G - 4, vy: 300 }, G - 20, { ...sp, stompable: true }), { kind: 'stomp', damage: 1 });
   let runs = 0, hits = 0, beaten = 0;
-  for (const id of ['5-5'] as const) {
+  for (const id of [GARDEN]) {
     const base = new RealPlay(id, 1);
     const spiders = (base.e.enemies as Enemy[]).filter((e) => e.type === 'spider');
     assert.ok(spiders.length > 0, `${id}: no spider to test`);
@@ -137,13 +137,13 @@ test('the pouch\'s picture sequence follows 5-5 as every world\'s halfway scene 
 // ───────────────────────────── 6. the silk's words ─────────────────────────────
 
 test('the silk he swings on (5-5\'s, since 5-4 is a direct level) is taught in silk words, and the let-go follows the grab at once, while he swings', () => {
-  const l = engineGuideLine(W5_TEACH.silk, '5-5', { dot: true })!;
+  const l = engineGuideLine(W5_TEACH.silk, GARDEN, { dot: true })!;
   assert.ok(/silk/i.test(l.text) && !/vine/i.test(l.text), l.text);
   assert.ok(l.next && l.next.text.split(/\s+/).length <= 8, l.next?.text);
   // (urgent: no breath before it; QA v198 let go in the first sweet spot and the line came after)
   assert.equal(l.next!.kind, 'must');
   // the vine lesson ("Flick up into the vine to grab it") never comes at a silk line
-  const sim = new RealPlay('5-5', 1);
+  const sim = new RealPlay(GARDEN, 1);
   const first = sim.vines.filter((v) => v.silk).sort((a, b) => a.x - b.x)[0];
   const lessons: string[] = [];
   sim.e.callbacks.onLesson = (id: string) => lessons.push(id);

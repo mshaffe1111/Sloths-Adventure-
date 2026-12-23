@@ -50,6 +50,7 @@ import { clearDress, ownPetals, placeSeed } from './mixer/post.ts';
 import { dressSize } from './dressArt.ts';
 import { inDoorBox } from './mixer/propSupport.ts';
 import { buildSinkhole, w3Pick } from './w3Sections.ts';
+import { LAID } from './direct/laidLevel.ts';
 import { addKitPlatforms, roomBox, type Anchor, type KitExtras, type RoomSpec, type RoomTips } from './puzzleKit.ts';
 
 /** every stage built the new way so far (behind the New stages switch): stage id -> its plan */
@@ -411,7 +412,15 @@ export function buildProtoStage(config: LevelConfig, seed: number, plan: StagePl
   // water taught before it costs a life (LV-8), the petal trail (petalPass.ts): the pickups are final before the dressing sees them
   // (a stage that places its own petals, `proto.ownPetals` (the mixer's stages), gets none added by the petal pass: mixer/post.ts holds
   // them to the pass's rules itself, and petals.test.ts checks every stage)
-  const made = teachWater(buildPlan(config, seed, plan, easy));
+  const planned = buildPlan(config, seed, plan, easy);
+  // (no plan left here: the stage is a level laid by hand now, direct/registry.ts, and that is what is played. The game takes it before it asks this
+  //  table (stageGenerator.ts); a test that asks it was handed an EMPTY stage and passed on that: World 5, ENG-AIRREACH 12-22)
+  if (planned.platforms.length < 2) { // (the start's own floor and nothing after it is no stage)
+    const laid = LAID.stage?.(config, easy ? 'easy' : 'normal');
+    if (!laid) throw new Error(`${config.id}: no plan '${plan}' and no level laid by hand${LAID.stage ? '' : ' (direct/registry.ts is not loaded)'}: an empty stage`);
+    return laid as GeneratedStage & { proto: ProtoExtras };
+  }
+  const made = teachWater(planned);
   const st = made.proto.ownPetals ? made : petalPass(made);
   if (made.proto.ownPetals) ownPetals(st);
   // (a spec's secret golden seed over a mushroom, mixer/post.ts placeSeed)

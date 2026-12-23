@@ -7,18 +7,9 @@
 import { trackAtlas } from './atlasLoader.ts';
 import { LEAF_FRAMES, type LeafFrame } from './leafAtlasData.ts';
 import { drawSheet } from './sheetBake.ts';
+import { BY_SET, leafFor } from './leafPick.ts';
 
 export const DEFAULT_SPRITE_LEAVES = true;
-
-type SetName = 'green' | 'warm' | 'big';
-const BY_SET: Record<SetName, string[]> = { green: [], warm: [], big: [] };
-for (const [k, f] of Object.entries(LEAF_FRAMES)) BY_SET[f.set].push(k);
-
-/** how the falling leaves of a world are mixed (shares add up to 1), and how many of the 30 motes are big drifters */
-const MIX: Record<number, { green: number; warm: number; big: number }> = {
-  1: { green: 0.8, warm: 0.1, big: 0.1 },
-  7: { green: 0.26, warm: 0.66, big: 0.08 },
-};
 
 let enabled: boolean | null = null;
 function isEnabled(): boolean {
@@ -51,15 +42,6 @@ export function warmLeaves(): boolean {
   if (!isEnabled()) return false;
   load();
   return true;
-}
-
-/** which leaf a mote is (stable for the mote), given its random number c */
-export function leafFor(world: number, c: number): { key: string; big: boolean } {
-  const mix = MIX[world] ?? MIX[1];
-  const u = (c % 1000) / 1000;
-  const set: SetName = u < mix.big ? 'big' : u < mix.big + mix.warm ? 'warm' : 'green';
-  const list = BY_SET[set].length ? BY_SET[set] : BY_SET.green;
-  return { key: list[Math.floor(c / 7) % list.length], big: set === 'big' };
 }
 
 /**
@@ -149,7 +131,7 @@ export function drawLeafBit(ctx: CanvasRenderingContext2D, set: 'green' | 'warm'
   return true;
 }
 
-/** (ENG-W5E) one painted leaf of the sheet by its name, its middle at (x, y), drawn w x h; false until the sheet has loaded */
+/** (ENG-W5E) one painted leaf of the sheet by its name, its middle at (x, y), drawn w x h (h 0: the painting's own shape); false until the sheet has loaded */
 export function drawLeafPiece(ctx: CanvasRenderingContext2D, key: string, x: number, y: number, w: number, h: number, o: { rot?: number; alpha?: number; flip?: boolean } = {}): boolean {
   load();
   const f = LEAF_FRAMES[key];
@@ -159,7 +141,8 @@ export function drawLeafPiece(ctx: CanvasRenderingContext2D, key: string, x: num
   if (o.rot) ctx.rotate(o.rot);
   if (o.flip) ctx.scale(-1, 1);
   if (o.alpha !== undefined) ctx.globalAlpha *= o.alpha;
-  drawSheet(ctx, atlas, f.x, f.y, f.w, f.h, -w / 2, -h / 2, w, h);
+  const tall = h || (w * f.h) / f.w;
+  drawSheet(ctx, atlas, f.x, f.y, f.w, f.h, -w / 2, -tall / 2, w, tall);
   ctx.restore();
   return true;
 }

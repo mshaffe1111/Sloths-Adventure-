@@ -1,7 +1,24 @@
 # DIRECT-57: 5-7 "Just for a Minute"
 
-**State, 12-22, 3:29 PM ET: J6.1.** The lead played J6 to the top and asked for one cure: the long walk back after a miss at the crux. It is in, on J6 (`edf699622`), in the commit this report comes with. The sections below "J6.1" describe the J6 version (`af2672a8e`).
-**Next step:** ENG-W5JOIN takes this head for J6.1; the lead plays kid seed 2 on it. ENG-LAIRDRAW measures frame time; if it is still over 1.2x it is an engine job (the lead).
+**State, 12-22, 6:03 PM ET: paused at the lead's word, at a safe point.** This commit is IN WORK, not for a release: 5-7 on J6.1 (`d314d640e`) with the crux moved into the last third. The version accepted for J6.1 is `a6a60c8f63f16fc12b48096461544df7413732ee`.
+
+## The crux in the last third (the lead, 5:40 PM)
+| By ENG-WATCH3's counter (`b3410f92c`), touch, seeds 1-12 | J6.1 | Now |
+|---|---|---|
+| the hardest place, Normal | 55% through (storey 7's last long leap; misses went off the tree's side) | **82%: storey 10's second leap, 2.2 s after its flag** |
+| tries lost on Normal, median: kid, adult | 1, 0 | 1, 0 (18 and 2 in all, over 12 plays each) |
+| all home, nobody put past | yes | yes (and 48 of 48 over seeds 1-24 by my own counter) |
+
+**What changed, all in `level57.ts`:** storey 7's long leap lands on a wide bough (`[1838, 2060]`). It was missed by overshooting, so a wider landing cured it and a shorter leap made it worse. The top bough has three leaps instead of two (`const TOP`), and the door stands 280 px further on. On Easy, the net up to storey 10 hangs nearer. Level's own test 11 of 11, level check true on both settings.
+
+## What is left, in order
+1. **Easy has one plain run of 8.4 s** (storey 9's road and the way up from it; the bar is 6 s). It came with the crux's cure, which made that road longer; the nearer net did not mend it. It needs one small thing to do on that road, but no hole: the road is what catches a miss at the crux.
+2. **The kid is over 25 s at one place in 2 of 12 plays** (worst 30.4 s), **the adult over 15 s in 1 of 12** (19.4 s): three or four goes in a row at storey 10's second leap, about 6 s back each time.
+3. **Tries are still low:** kid 1, adult 0, against the lead's 3 and 1. What moves the count is the number of leaps and the run-up before each; the length of a leap hardly does. Settings tried for the three leaps, seeds 1-24, average tries for kid and adult: `1562, 1628, 1834, 1900, 2106` 2.25 and 1.62, but 7 of 48 plays put past; `1566, 1622, 1838, 1904, 2110` 1.38 and 0.79; `1562, 1612, 1816, 1878, 2084` (laid now) 1.42 and 0.92; `1562, 1624, 1836, 1906, 2100` 1.08 and 1.08.
+4. **From the first lip he does not see the door any more:** it stands about 930 px away. The lead wanted both leaps and the door in view.
+5. **The full proof on this version:** seeds 1-40 in every tier, both shapes to the shrine, drawcheck, frame time, the lock, and stills of the new top. None of it has been run; no picture of the third leap has been looked at.
+6. **The bough between the leaps must not crumble.** It grows back only after 30 s and off his screen (`regrow.ts`, `engine.ts:3782`), so one miss would leave him no way on.
+7. **A bough under storey 5's high road: I advise against it.** Two drops there in 280 plays, 11 and 16 s back; and it would let him skip a storey from storey 4's net.
 
 ## J6.1: the way back from the crux
 An overshoot at storey 10's second leap glided past the left end of storey 9's road and fell under the leaves. Now the leap stands 170 px further right, the road reaches 60 px further left and ends 60 px higher, and the vine up stands by the crux's start. The second leap's own numbers are unchanged; the first is 15 px shorter than J6's, because J6's newer bots missed it three times running.
