@@ -82,6 +82,8 @@ test('a fall from the paper birds puts him back on the ground he left for them; 
   for (const b of [...birds].reverse()) assert.equal(step((b.x0 + b.x1) / 2, b.y), null, 'on a bird');
   const back = step(birds[1].x0, low.y);
   assert.ok(back && back.y === Y && back.x >= ledge.x0 + 30, 'back on the ledge he came from, clear of its rim');
+  // (the first leap missed, no bird touched)
+  step(ledge.x0 + 60, Y); assert.equal(step(birds[1].x0, low.y)?.y, Y, 'back too');
   assert.equal(step(birds[0].x0 - 120, Y), null, 'over them');
   // (off a bird's back any lower floor is a fall, however far he flew; and once he is over, a way down is only a way down)
   const wide = { x: -900, y: low.y, width: 300, height: 26, type: 'solid', id: 9001 } as Platform, far0 = [...st.platforms, wide];
