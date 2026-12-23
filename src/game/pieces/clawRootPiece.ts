@@ -359,8 +359,24 @@ class ClawRootPiece implements StagePiece {
     });
   }
   step() { /* the engine moves him (engine.ts clawMove) */ }
+  private made = false;
+  /** every picture of theirs, and its ink, made at the first frame drawn, which is under the title card (stageReady.ts): each made as he first came by it, the
+   *  frame that showed him a new root was the slowest of the climb (100 ms; the lead, 12-23) */
+  private makeAll(host: PieceHost) {
+    this.made = true;
+    const one = document.createElement('canvas');
+    one.width = one.height = 1;
+    const c = one.getContext('2d');
+    for (const q of this.stilts) { q.foot ??= stilt(q.s, 'foot'); q.body ??= stilt(q.s, 'body'); }
+    for (const q of [...this.held, ...this.rows]) {
+      const p = (q.pic ??= q.make()), run = (q as { run?: number }).run;
+      if (this.paper && c) host.inked?.(c, p.cv, p.x, run === undefined ? p.y : run - RUN, p.w, p.h);
+    }
+    one.width = 0;
+  }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = host.view, x0 = v.x - 60, x1 = v.x + v.w / v.zoom + 60, y0 = v.y - 60, y1 = v.y + v.h / v.zoom + 60;
+    if (!this.made) this.makeAll(host);
     if (layer === 'back') {
       for (const q of this.stilts) this.drawStilt(ctx, host, q, x0, x1, y0, y1);
       for (const q of this.held) {

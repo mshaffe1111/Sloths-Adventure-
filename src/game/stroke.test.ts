@@ -11,6 +11,10 @@ import { inkPieces, type Inked } from './strokeArt.ts';
 import { strokeRoad, strokeToyLayout, STROKE_TOY } from './direct/strokeHarness.ts';
 import { layDirect } from './direct/lay.ts';
 import { threadFixtureConfig, threadFixtureLevel } from './threadFixtureStage.ts';
+import { BIRD, BIRD_UP, birdNow, flight, PaperBirds } from './strokeBirds.ts';
+import { regrowDelay } from './regrow.ts';
+import type { OpenWaterRow } from './openWater.ts';
+import type { Platform } from './types.ts';
 import type { PieceHost } from './stagePiece.types.ts';
 
 const WORLD = { width: 2300, height: 4240, spawn: { x: 200, floor: 3980 }, exit: { x: 2060, floor: 700 } };
@@ -41,6 +45,45 @@ test('the bed of the water it stands in is never drawn as ground: a floor at or 
   const st = layDirect(threadFixtureLevel(STROKE_TOY), strokeToyLayout('normal'), 'normal'), foot = st.stroke!.foot, bed = st.platforms.filter((p) => p.y >= foot);
   assert.ok(bed.length >= 1);
   for (const p of st.platforms) assert.equal(p.art === 'hidden', p.y >= foot, `${p.x},${p.y}`);
+});
+
+test('clear water never has the gray\'s ink over it: gone within half a second of turning clear, and back when it turns gray', () => {
+  const row = { kind: 'gray', x0: 0, x1: 2300, y: 3990, bed: 4200 } as unknown as OpenWaterRow, p = hero(200, 3980), h = host(p), q = new StrokePiece(ROW, WORLD, [], [row]), on = () => (q as unknown as { inkOn: Map<OpenWaterRow, number> }).inkOn.get(row);
+  q.step(DT, h); assert.equal(on(), 1);
+  (row as { kind: string }).kind = 'clear'; for (let i = 0; i < 6; i++) q.step(DT, h); assert.ok(on()! > 0.3 && on()! < 0.8, 'softly');
+  for (let i = 0; i < 12; i++) q.step(DT, h); assert.equal(on(), 0);
+  (row as { kind: string }).kind = 'gray'; for (let i = 0; i < 18; i++) q.step(DT, h); assert.equal(on(), 1);
+});
+
+test('a paper bird: refused without its breath or too wide; it holds always the same long, flies up and away, and is never in colour', () => {
+  const cfg = threadFixtureLevel(STROKE_TOY), lay = strokeToyLayout('normal'), bad = (q: object) => () => layDirect(cfg, { ...lay, stroke: { ...lay.stroke!, roots: [...lay.stroke!.roots!, { x0: 1000, x1: 1120, y: 3000, look: 'heron', ...q }] as never } }, 'normal');
+  assert.throws(bad({}), /holds for ever/); assert.throws(bad({ creak: 1.2, x1: 1300 }), /300 px wide/); assert.doesNotThrow(bad({ creak: 1.2 }));
+  const f = { id: 7, hold: 1.2, fragileTimer: undefined, broken: false } as never as Platform;
+  assert.equal(birdNow(f, 5).breath, 0);
+  f.fragileTimer = 0.6; assert.ok(Math.abs(birdNow(f, 5).breath - 0.5) < 1e-9 && Number.isNaN(birdNow(f, 5).flown));
+  f.broken = true; f.regrowAt = 5 + regrowDelay(7); assert.ok(Math.abs(birdNow(f, 5.5).flown - 0.5) < 1e-6);
+  for (let s = 0.05; s < BIRD.gone; s += 0.05) assert.ok(flight(s, -1).y < flight(s - 0.05, -1).y && flight(s, -1).x < 0, 'up, and the way it looks');
+  assert.ok(flight(BIRD.gone, 1).y < -1000, 'out of the picture');
+  assert.ok(!inkPieces(lay.stroke!.roots!, []).some((q) => lay.stroke!.roots!.some((r) => r.look === 'heron' && q.my === r.y && q.mx0 >= r.x0 && q.mx1 <= r.x1)), 'the brush never colours one');
+});
+
+test('a fall from the paper birds puts him back on the ground he left for them; no other fall does, and nobody on the way over is touched', () => {
+  const R = strokeRoad('normal'), st = layDirect(threadFixtureLevel(STROKE_TOY), strokeToyLayout('normal'), 'normal'), birds = R.roots.filter((q) => q.look === 'heron'), said: string[] = [];
+  const at = (x: number, y: number) => ({ x, y, grounded: true }), Y = birds[0].y, low = R.roots.find((q) => q.y === Y + 200)!, k = new PaperBirds(R.roots, st.platforms, R.climbs), step = (x: number, y: number) => k.step(at(x, y), st.platforms, (n) => said.push(n));
+  assert.equal(k.birds.length, 3);
+  assert.deepEqual(k.birds.map((b) => b.dir), [-1, -1, -1], 'all look the way he goes');
+  assert.equal(step(birds[2].x1 + 120, Y), null);
+  for (const b of [...birds].reverse()) assert.equal(step((b.x0 + b.x1) / 2, b.y), null, 'on a bird');
+  const back = step(birds[1].x0, low.y);
+  assert.ok(back && back.y === Y && back.x > birds[2].x1 + 30, 'back on the ledge he came from, clear of its rim');
+  assert.equal(step(birds[0].x0 - 120, Y), null, 'over them');
+  k.birds[1].floor.broken = true; step(birds[0].x0 - 120, Y); step(birds[0].x0 - 120, Y);
+  assert.deepEqual(said, [BIRD_UP], 'said once');
+  // (far under the birds he falls from something else: a liana, two storeys down)
+  const far = R.roots.filter((q) => q.y > low.y + 300 && q.x0 < 900 && q.x1 > 700).sort((a, b) => a.y - b.y);
+  step((far[0].x0 + far[0].x1) / 2, far[0].y);
+  for (const q of far.slice(1)) assert.equal(step((q.x0 + q.x1) / 2, q.y), null, `${q.y}`);
+  assert.equal(st.platforms.filter((p) => p.flies).length, 3);
 });
 
 test('its pictures are made however late their sheets come: none at the start, all of them the frame after they are in', () => {
