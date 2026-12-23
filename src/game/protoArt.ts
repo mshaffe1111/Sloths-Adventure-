@@ -2554,6 +2554,12 @@ export function groundSoil(banks: readonly Platform[], deep = Math.max(0, ...ban
   return out;
 }
 
+/** one bank's soil outline as drawGround paints it, run on down to `deep` (groundSoil's own row for it); null: it paints none */
+export function bankSoil(p: Platform, banks: readonly Platform[], deep: number, cs: readonly Ceiling[] = []): Array<[number, number]> | null {
+  const how = bankOpen(p, banks, bankSig(banks), cs);
+  return how && soilOutline(kitWorld, p, how.open, deep).pts;
+}
+
 /** how far apart, or one in under the other, two banks' ends may be and still meet: a hand-laid floor runs 2 in under the banks beside it
  *  (5-9's jelly floor, 1538 under a bank ending at 1540). At "less than 2" the bank did not see it, and its undercut face ran on down
  *  beside the floor's straight side: a dark slit to the bottom of the view (ENG-STEPFOOT; the same at one foot of 4-5) */
