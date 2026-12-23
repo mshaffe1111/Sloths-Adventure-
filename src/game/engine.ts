@@ -32,7 +32,7 @@ import { breathFrom, heroFeet, heroLeft, heroMid, heroRight } from './heroPoint.
 import { SectionTrack } from './sectionTrack.ts';
 import { isGen2Stage } from './gen2/game.ts';
 import { maxGap, softFallStage, TIP_SAY_S } from './gen2/pipeline.ts';
-import { drawDoorPlate } from './sanctuaryDoor.ts';
+import { doorFloor, drawDoorPlate, onDoorFloor } from './sanctuaryDoor.ts';
 import { MODES, reached, travelSpan, type TravelMode } from './stageModes.ts';
 import { metBarOf, routeBarOf, type MetBar, type RouteBar } from './routeBar.ts';
 import { postMoments } from './post.ts';
@@ -73,7 +73,7 @@ import { controlStyle } from './controlPrefs.ts';
 import { ropesToTeach, lessonPickedAt, cardSafe, DONE_LESSONS, GOAL_LESSONS, HARMLESS_LESSONS, lessonDone, lessonInputMode, lessonsOn, lessonsSeen, lessonStale, markLessonSeen, pickLesson, setLessonLookTip, type LessonId } from './lessons.ts';
 import { rockAt } from './rockfall.ts';
 import { gameSpeed, startingLives } from './assist.ts';
-import { ASSIST, DOUBLE_RISE, JUMP_RISE, EDGE, FORGIVE, LEAN_SPEED, LET_GO, PHYS, airCarry, airTakeOff, blockBeside, lipHasRoom, secondJumpV, canGrabSwing, easeAssist, inSweetSpot, knockDir, newAirDrive, releaseCall, RELEASE, swingGrab, swingLanding, SWING_LAND, swingStep, swingSetup, timedLaunch, vineAmp, vineAngle, WALL_H, type SwingState, STAND_SIDE, HERO_WIDTH, SIM_DTS, DOWN_SECS } from './physics.ts';
+import { ASSIST, DOUBLE_RISE, JUMP_RISE, EDGE, FORGIVE, LEAN_SPEED, LET_GO, PHYS, airCarry, pushTo, airTakeOff, blockBeside, lipHasRoom, secondJumpV, canGrabSwing, easeAssist, inSweetSpot, knockDir, newAirDrive, releaseCall, RELEASE, swingGrab, swingLanding, SWING_LAND, swingStep, swingSetup, timedLaunch, vineAmp, vineAngle, WALL_H, type SwingState, STAND_SIDE, HERO_WIDTH, SIM_DTS, DOWN_SECS } from './physics.ts';
 import { jumpHelp } from './jumpHelp.ts';
 import { HAND_REACH, HANG_DROP, HANG_PICK, ROPE_FROM, ROPE_GRAB, ROPE_SLIDE, ropeSpeed, ropeYAt } from './rope.ts';
 import { NET, netBeside, netGrab, netVault, stepNetStill, stepOnNet, type Net } from './net.ts';
@@ -128,6 +128,7 @@ import { deepEnough, kitPools, poolAt, startsSwim, SWIM, SWIM_CAM, SWIM_FIRST_LI
 import { drawCalmRing, drawCalmWaterBack, drawCalmWaterFront, drawCalmWaterOver, drawCalmWaterPlain } from './calmWaterArt.ts';
 import { swimHeadY } from './heroSwim.ts';
 import { WADE, WATER_SHAKE } from './openWater.ts'; // (ENG-SWIM)
+import { CLAW, clawCatch, clawStep, clawUnder, type ClawRoot, type ClawState } from './clawRoot.ts'; // (ENG-W6CLAW)
 import type { OpenWaterPiece } from './pieces/openWaterPiece.ts'; // (ENG-SWIM)
 import { startTravel, stepTravel, travelEye, type Travel, type TravelRow } from './lookAlong.ts'; // [ENG-W6TIDE]
 import { carry as carrySettle } from './vineFeel.ts'; // (ENG-SWIM)
@@ -213,7 +214,7 @@ import { DotLog } from './dotRecord.ts';
 import { FALLS } from './waterfalls.ts';
 import { drawCheckpointArt, GATE_H, setWaterSinks } from './stageArt.ts';
 import { drawW4Bush } from './w4Art.ts';
-import { camAnchor, hurtFocus, shelterFrame, shelterRoof, camLook, camRun, CAM, FRAME, framing, RUN, runOffset, snapCam, HUD_BAND, landingAhead, landingBox, REST_LAND, restFrame, showBoth, swingWideTarget, swingWideEase, SWING_CAM, swingHeroBox, AHEAD, underHud, keepHeroX, HERO_KEEP, travelFeet, newRepick, repick, markCam, HERO_HEAD, focusY, focusHero, nearAcross, WORLD_VIEW_H, PORTRAIT_VIEW_W, usualZoom, chaseBack, chaseSpan, TIP_VIEW, camXRange, type Box } from './cameraFollow.ts';
+import { camAnchor, newRideCam, RIDE_CAM, rideLanding, rideStep, rideView, hurtFocus, shelterFrame, shelterRoof, camLook, camRun, CAM, FRAME, framing, RUN, runOffset, snapCam, HUD_BAND, landingAhead, landingBox, REST_LAND, restFrame, showBoth, swingWideTarget, swingWideEase, SWING_CAM, swingHeroBox, AHEAD, underHud, keepHeroX, HERO_KEEP, travelFeet, newRepick, repick, markCam, HERO_HEAD, focusY, focusHero, nearAcross, WORLD_VIEW_H, PORTRAIT_VIEW_W, usualZoom, chaseBack, chaseSpan, TIP_VIEW, camXRange, type Box } from './cameraFollow.ts';
 import { ArrivalWarm, warmStageSheets } from './sheetWarm.ts';
 import { drawZoneBases, drawZoneEffects, drawDrowsyVeil, drawCrumbleTiles, drawDarkness, VEIL_SHADE_EDGE } from './zoneArt.ts';
 import {
@@ -449,6 +450,8 @@ export const STEP_FACE = { min: 30, max: 100 } as const;
 export const STEP_UP = { min: 20, max: 96, near: 14 } as const;
 /** how far off a face a second flick with nothing steering is still carried onto it (px: a stand two steps back, engine faceBeside) */
 export const FACE_NEAR = 90;
+/** World 5: a top shorter than this from its face (px: the flick's flight, about 125 past it, and his body) is narrow, and how far onto it the push goes */
+export const NARROW = { top: 150, in: 40 } as const;
 /** World 5: how far over a ledge's edge the lip's hoist puts his body (px past the face), so a foot is on it (the floor check wants ~8) */
 export const LIP_IN = 13;
 
@@ -613,6 +616,12 @@ export class GameEngine {
   private platforms: Platform[];
   private vines: Vine[];
   private ropes: Rope[];
+  /** THE CLAW (clawRoot.ts, ENG-W6CLAW): the marked roots, how he holds one now, how long his thumb has been down on one, and the one just let go */
+  private clawRoots: readonly ClawRoot[] = [];
+  private claw: ClawState | null = null;
+  private clawHeld = 0;
+  private clawOff = { root: -1, t: 0 };
+  private clawFrom: { x: number; y: number } | null = null;
   /** climbable nets (net.ts): held anywhere, climbed any way (updateNet) */
   private nets: Net[] = [];
   private netCooldown = 0;
@@ -721,6 +730,8 @@ export class GameEngine {
   private floatingTexts: FloatingText[] = [];
   /** the stage's exit (its door), as the last update found it: its plate is drawn with the words in play (drawPopups) */
   private exitItemRef: Collectible | undefined;
+  /** the exit's door and all the floor it stands on, found once (sanctuaryDoor.ts doorFloor) */
+  private doorStand: { of?: Collectible; floor: ReturnType<typeof doorFloor> } = { floor: null };
   /** stage tips said that go once he is past their spot (StageHint.passX), with the words they were said in */
   /** a said move tip's moment: once he stands on the ground past `x`, or (a tower's rolled tip, R-165.664) past its section's height
    *  `band` the way the stage travels, the line goes, up or waiting */
@@ -1479,6 +1490,11 @@ export class GameEngine {
     // each liana's own swing: its size (neighbours' swings never meet) and its place in the swing (physics.ts swingSetup)
     swingSetup(this.vines);
     this.ropes = this.currentStage.ropes ?? [];
+    this.clawRoots = this.currentStage.clawRoots ?? [];
+    this.claw = null;
+    this.clawFrom = null;
+    this.clawHeld = 0;
+    this.clawOff = { root: -1, t: 0 };
     // (the engine's own copies: a knot unties one in play, net.ts Net.off, and the stage as built keeps them as laid)
     this.nets = (this.currentStage.nets ?? []).map((n) => ({ ...n, ...(n.holes ? { holes: n.holes.map((h) => ({ ...h })) } : {}) }));
     this.ropesHung.clear();
@@ -1684,6 +1700,10 @@ export class GameEngine {
     this.checkpoint = { x: this.currentStage.spawnX, y: this.currentStage.spawnY };
     if (this.proto?.slide) this.startSlide(this.proto.slide);
     this.camLedge = null;
+    this.camRide = newRideCam();
+    this.rideOn = null;
+    this.rideSide = null;
+    this.rideV = 0;
     this.camLand = null;
     this.travelStart();
 
@@ -2919,7 +2939,7 @@ export class GameEngine {
       const movingToward = toward !== 0 && p.vx * toward > 20;
       wantGrab = p.grounded ? !aimedAway : movingToward || !aimedAway;
     }
-    const onRope = this.updateRope(dt);
+    const onRope = (this.clawRoots.length > 0 && this.clawMove(dt)) || this.updateRope(dt);
     this.updateRopeLoad(dt);
     // (on a net the vine's climb below is skipped: updateNet has done all the moving, net.ts)
     const onNet = !onRope && this.updateNet(dt, wantGrab);
@@ -3345,6 +3365,11 @@ export class GameEngine {
           } else if (this.inputGrace <= 0) {
             dir = airCarry(this.airDrive, steer, this.input.state.down);
             leaning = this.airDrive.lean && steer === 0;
+            // (a flick's push onto a narrow top ends over it)
+            if (leaning && this.airDrive.to !== undefined) {
+              p.vx = pushTo(p.vx, p.x, this.airDrive.drive, this.airDrive.to);
+              if (p.vx === 0 && (this.airDrive.to - p.x) * this.airDrive.drive <= 0.5) dir = 0;
+            }
           }
           // that push is gentler than a run, so a double jump does not fly off a small platform
           if (leaning) maxSpeed *= LEAN_SPEED;
@@ -3482,6 +3507,7 @@ export class GameEngine {
       // --- Solid ground blocks: walls you cannot walk through (Mario-style) ---
       p.pushing = false;
       let wallSide = 0;
+      let wallTop: Platform | null = null;
       // (ENG-SWIM: in open water the roots and banks are swimStep's own: he lies along the water, he does not stand in it)
       const openSwim = !!p.swim?.open;
       if (!p.climbing && !p.isVineSwinging && !p.hanging && !this.mossRide && !openSwim) {
@@ -3548,7 +3574,7 @@ export class GameEngine {
           if (fromLeft && p.vx > 0) p.vx = 0;
           if (fromRight && p.vx < 0) p.vx = 0;
           // in the air below the lip: he cannot hold on, so he is drawn a little off the face (wallOff), not with a paw on it
-          if (!p.grounded) wallSide = fromLeft ? 1 : -1;
+          if (!p.grounded) { wallSide = fromLeft ? 1 : -1; wallTop = plat; }
         }
       } else this.leftFloorId = -1; // (a climb, a hang or a swing: he has not just left a floor)
       // THE ROCK UNDER A RUN (mossBody.ts): what a run draws as rock is rock to him from the side and from below, as a wall is
@@ -3559,7 +3585,7 @@ export class GameEngine {
       // Always on for touch, whatever the Jump help setting: it fixes that misread, it is not an extra (Matt, 2026-10-30: the options start off)
       if (wallSide !== 0 && this.stepHelp && this.input.source === 'gesture') {
         const steerNow = this.input.state.left ? -1 : this.input.state.right ? 1 : 0;
-        if (steerNow !== -wallSide && !this.input.state.down) this.airDrive = { drive: wallSide as -1 | 1, lean: true };
+        if (steerNow !== -wallSide && !this.input.state.down) this.airDrive = { drive: wallSide as -1 | 1, lean: true, ...(wallTop ? this.narrowTop(wallTop, wallSide as -1 | 1) : {}) };
       }
       // (eased, so meeting a wall and leaving it never pops the drawing sideways)
       this.wallOff += (-wallSide * WALL_OFF - this.wallOff) * Math.min(1, dt * 18);
@@ -4023,8 +4049,6 @@ export class GameEngine {
       } else if (e.type === 'spider') {
         // a spiderling waits, then rushes in short bursts with a pause between (the pause is the moment to stomp it)
         e.animTimer += dt;
-        // World 5's spiders sleep, or crouch before they rush (w5Play.ts): held, it stands still and harmless this frame
-        if (this.w5?.spiderHeld(e)) continue;
         const step = stepSpider(e, { x: p.x, y: p.y }, dt);
         if (step.ev.notice) this.addFloatingText('?', e.x, e.y - 30, '#fde047');
         // it ran onto a punch or kick already thrown at it: the blow wins, never a trade (QA v195: a heart lost on the frame he beat it)
@@ -4283,9 +4307,8 @@ export class GameEngine {
       // his feet, 86 px under the rope, it was out of reach on every rope of 8-2: w8-rope2)
       const dist = distance2D(p.x, p.y - (p.hanging ? HANG_PICK : 20), c.x, c.y);
       // swinging, he cannot steer to a flower the way he can running, so the reach is wider (the control test: flowers along the
-      // vines were the hardest thing to line up, 2026-10-23); and in World 5 an open orchid's cup gives up its petals to a hop that lands
-      // anywhere in it (w5Play.ts inCup)
-      if (dist < (p.isVineSwinging ? SWING_PICK : 34) || (this.w5 && !p.isVineSwinging && this.w5.inCup(c, p.x, p.y))) {
+      // vines were the hardest thing to line up, 2026-10-23)
+      if (dist < (p.isVineSwinging ? SWING_PICK : 34)) {
         // a heart is for when he is hurt: at full health it stays where it is, for later (the heart card says so)
         if (c.type === 'heart' && p.hp >= p.maxHp) {
           if (!this.zoneHinted.fullHeart) {
@@ -4449,6 +4472,9 @@ export class GameEngine {
     this.exitItemRef = exitItem;
     if (exitItem) {
       exitItem.isLocked = !isExitUnlocked;
+      // (its call waits till he stands on its own floor: a hop there keeps it, a climb up to it does not start it)
+      if (this.doorStand.of !== exitItem) this.doorStand = { of: exitItem, floor: doorFloor(this.platforms, exitItem.x, exitItem.y) };
+      if (p.grounded) exitItem.here = onDoorFloor(this.doorStand.floor, p.x, p.y);
       // a sealed door shows how many are still missing
       exitItem.missing = isQuotaType ? Math.max(0, this.currentStage.config.targetCount - currentProgress) : undefined;
     }
@@ -6792,6 +6818,73 @@ export class GameEngine {
     return true;
   }
 
+  /**
+   * THE CLAW (clawRoot.ts): true while he holds a marked root (and this has done all his moving for the frame). He is `hanging` all the
+   * while, so the view, the thumb's rules on a rope and every "holding" check read him as on a rope.
+   */
+  private clawMove(dt: number): boolean {
+    const p = this.player, inp = this.input.state, from = this.clawFrom;
+    this.clawFrom = { x: p.x, y: p.y };
+    // (a root he let go of on purpose never takes him back: not until he has stood, or held something else)
+    if (p.grounded || p.climbing || p.isVineSwinging || p.swim || (p.hanging && !this.claw)) this.clawOff.t = 0;
+    else this.clawOff.t = Math.max(0, this.clawOff.t - dt);
+    // (let go by something else: a hurt, a respawn, the stage's own moves)
+    if (this.claw && !p.hanging) this.claw = null;
+    if (!this.claw) p.clawStill = p.clawTurn = undefined;
+    if (!this.claw) {
+      if (p.hanging || p.climbing || p.isVineSwinging || p.swim || this.kit?.holding || this.knocked > 0 || this.isGameOver) { this.clawHeld = 0; return false; }
+      const on = p.grounded ? this.clawRoots.find((r) => r.id === this.standingOnId) : undefined;
+      this.clawHeld = on && inp.down && !this.inputGrace ? this.clawHeld + dt : 0;
+      if (on) this.claw = clawUnder(on, p.x, this.clawHeld);
+      else if (!p.grounded && from && Math.abs(p.x - from.x) < 60 && Math.abs(p.y - from.y) < 60) {
+        const pad = { dir: ((inp.right ? 1 : 0) - (inp.left ? 1 : 0)) as -1 | 0 | 1, down: inp.down };
+        for (const r of this.clawRoots) if ((r.id !== this.clawOff.root || this.clawOff.t <= 0) && (this.claw = clawCatch(r, from, p, pad))) break;
+      }
+      if (!this.claw) return false;
+      this.clawHeld = 0;
+      Object.assign(p, { hanging: true, climbing: false, isVineSwinging: false, ducking: false, grounded: false, vx: 0, vy: 0, jumpsLeft: 1, isDoubleJumping: false, somersaultAngle: 0 });
+      this.standingOnId = -1;
+      this.ropeId = -1;
+      this.lineHeld = false;
+      this.glide = newGlide();
+      this.ropeGrace = 0.25; // (the press that brought him must not also take him off it)
+      inp.jumpPressed = false;
+      this.jumpBufferTimer = 0;
+      this.upIntent = 0;
+      sound.playVineGrab();
+    }
+    const root = this.clawRoots.find((r) => r.id === this.claw!.root)!;
+    this.ropeGrace = Math.max(0, this.ropeGrace - dt);
+    if (this.ropeGrace > 0) inp.jumpPressed = false;
+    const dir = ((inp.right ? 1 : 0) - (inp.left ? 1 : 0)) as -1 | 0 | 1;
+    const q = clawStep(root, this.claw, { dir, down: inp.down, jump: inp.jumpPressed, lean: inp.jumpPressed ? ((inp.jumpLean || dir) as -1 | 0 | 1) : 0 }, dt, (x) => !this.platforms.some((b) => b.id !== root.id && !b.broken && b.type === 'solid' && x + 19 > b.x && x - 19 < b.x + b.width && b.y < root.y && b.y + b.height > root.y - 60));
+    inp.jumpPressed = false;
+    if (dir !== 0) p.facing = dir as -1 | 1;
+    p.walkCycle += Math.abs(q.vx) * dt * 0.08;
+    Object.assign(p, { x: q.x, y: q.y, vx: q.vx, vy: 0, grounded: false });
+    this.clawFrom = { x: p.x, y: p.y };
+    p.clawTurn = this.claw.mode === 'under' ? undefined : this.claw.to > 0 ? this.claw.u : 1 - this.claw.u;
+    p.clawStill = this.claw.mode !== 'under' ? undefined : Math.abs(q.vx) > 1 ? 0 : (p.clawStill ?? 0) + dt;
+    if (!q.event) return true;
+    p.clawStill = p.clawTurn = undefined;
+    this.claw = null;
+    p.hanging = false;
+    if (q.event === 'top') {
+      Object.assign(p, { grounded: true, jumpsLeft: 2, vx: 0 });
+      this.standingOnId = root.id;
+      return true;
+    }
+    this.clawOff = { root: root.id, t: q.event === 'drop' ? Infinity : CLAW.again };
+    p.jumpsLeft = 1;
+    if (q.event === 'drop') { p.vy = 60; return false; }
+    const jd = q.hop || (p.facing as -1 | 1);
+    p.facing = jd;
+    Object.assign(p, { vx: jd * 230, vy: -PHYS.jumpV * 0.82, squashX: 0.8, squashY: 1.25 });
+    this.launched = true;
+    sound.playJump();
+    return false;
+  }
+
   private updateRope(dt: number): boolean {
     const p = this.player;
     this.ropeCooldown = Math.max(0, this.ropeCooldown - dt);
@@ -8339,8 +8432,18 @@ export class GameEngine {
     let landShown: Box | null = null;
     let landX = 0;
     let landY = 0;
+    // (put back at a flag, or a stage begun: nothing of the last ride is left)
+    if (!Number.isFinite(prevAnchor)) { this.camRide = newRideCam(); this.rideOn = null; this.rideSide = null; }
+    const rideSide = this.rideNow(dt);
     if (!look && !kf && !this.currentStage.arena && !atTip) {
-      const land = this.landingToShow(dt);
+      let land = this.landingToShow(dt);
+      const side = span && mid >= span.x0 && mid <= span.x1 ? null : rideSide;
+      if (side !== null && this.rideOn && p.grounded) {
+        this.camLand = land = rideLanding(land, this.rideOn, side, p.facing);
+        this.camLandRest = false;
+      }
+      rideStep(this.camRide, side, dt);
+      this.camera.targetX = rideView(this.camRide, this.camera.targetX, p.x, this.rideV, vw, dt);
       landShown = land;
       if (land) {
         // (on a swing, upright, ALL of his drawn swing pose beside the landing: it trails 91 px behind his swing point, SWING_CAM.body)
@@ -8349,6 +8452,8 @@ export class GameEngine {
         landY = v.y - this.camera.targetY;
       }
     } else {
+      rideStep(this.camRide, null, dt);
+      this.camera.targetX = rideView(this.camRide, this.camera.targetX, p.x, this.rideV, vw, dt);
       // (no landing look here: no at-rest frame either, and the dwell starts again when it is back)
       this.camLandRest = false;
       this.camStill = 0;
@@ -8538,6 +8643,36 @@ export class GameEngine {
   /** 4-7: the height the mist under the ledges starts at (eased after the ledge he stands on) */
   private abyssLip = NaN;
   private camLedge: Platform | null = null;
+  /** taken over (cameraFollow.ts RIDE_CAM): the glide, what is under him, where it was last frame, how fast it goes, and the way it takes
+   *  him (null: nowhere, or it has not set off yet) */
+  private camRide = newRideCam();
+  private rideOn: Platform | null = null;
+  private rideX = NaN;
+  private rideV = 0;
+  private rideSide: number | null = null;
+  /** the way what is under him takes him over this frame, read off the thing itself as it moves */
+  private rideNow(dt: number): number | null {
+    const p = this.player;
+    // (a hop up and down on it: as it was. Clear of it, he is off, and the view starts back at once: held till he landed, it went back all
+    //  in one)
+    if (!p.grounded && !p.climbing && !p.hanging && !p.isVineSwinging && !p.swim) {
+      const c = this.rideOn;
+      return this.rideSide !== null && c && Math.abs(p.x - c.x - c.width / 2) < c.width / 2 + RIDE_CAM.clear ? this.rideSide : (this.rideSide = null);
+    }
+    if (this.rideOn?.id !== this.standingOnId || !p.grounded) {
+      this.rideOn = p.grounded && this.standingOnId >= 0 ? this.platforms.find((q) => q.id === this.standingOnId) ?? null : null;
+      this.rideX = this.rideOn?.x ?? NaN;
+      this.rideV = 0;
+      return (this.rideSide = null);
+    }
+    const q = this.rideOn;
+    if (!q?.over) return null;
+    this.rideV = dt > 0 ? (q.x - this.rideX) / dt : 0;
+    this.rideX = q.x;
+    // (once it has carried him it is his ride, stood at the far bank too, till he is off it)
+    if (Math.abs(this.rideV) >= RIDE_CAM.least) this.rideSide = Math.sign(this.rideV);
+    return this.rideSide;
+  }
   private camLand: Box | null = null;
   /** the landing shown is the at-rest one (REST_LAND): upright, him and its near part are framed (restFrame) */
   private camLandRest = false;
@@ -9702,9 +9837,9 @@ export class GameEngine {
     // and down beside it; this is aimed at that face only, not the forward push On + forward gives every second jump.
     if (second && steer === 0 && this.airDrive.drive === 0 && this.stepHelp && this.input.source === 'gesture') {
       const face: -1 | 1 = this.player.facing >= 0 ? 1 : -1;
-      if (this.faceBeside(face)) {
-        this.airDrive.drive = face;
-        this.airDrive.lean = true;
+      const q = this.faceBeside(face);
+      if (q) {
+        this.airDrive = { drive: face, lean: true, ...this.narrowTop(q, face) };
       }
     }
     // World 5: a plain flick up with the thumb off the glass, standing right at a step one jump climbs, lands on it. One thumb lifts
@@ -9718,9 +9853,9 @@ export class GameEngine {
       // way by chance, and one that leaned away from the step he faced went straight up and down: QA's sideways player, v198, at every
       // soft pit's lip, one try in two)
       const dir = lean !== 0 && this.stepAt(lean) ? lean : face;
-      if (this.stepAt(dir)) {
-        this.airDrive.drive = dir;
-        this.airDrive.lean = true;
+      const q = this.stepAt(dir);
+      if (q) {
+        this.airDrive = { drive: dir, lean: true, ...this.narrowTop(q, dir) };
         this.player.facing = dir;
       }
     }
@@ -9731,29 +9866,47 @@ export class GameEngine {
   }
 
   /** in the air: a face on the `dir` side, within FACE_NEAR of him, whose top is above his feet and within a second jump's reach */
-  private faceBeside(dir: -1 | 1): boolean {
+  private faceBeside(dir: -1 | 1): Platform | null {
     const p = this.player;
     for (const q of this.platforms) {
       if (q.type !== 'solid' || q.broken || q.height < WALL_H) continue;
       const near = dir > 0 ? q.x - (p.x + 19) : p.x - 19 - (q.x + q.width);
       if (near < -2 || near > FACE_NEAR) continue;
       const rise = p.y - q.y;
-      if (rise > 0 && rise <= DOUBLE_RISE && q.y + q.height >= p.y - 12) return true;
+      if (rise > 0 && rise <= DOUBLE_RISE && q.y + q.height >= p.y - 12) return q;
     }
-    return false;
+    return null;
   }
 
   /** a step one plain jump climbs (STEP_UP), right against him on the `dir` side, standing on the ground */
-  private stepAt(dir: -1 | 1): boolean {
+  private stepAt(dir: -1 | 1): Platform | null {
     const p = this.player;
     for (const q of this.platforms) {
       if (q.type !== 'solid' || q.broken || q.height < WALL_H) continue;
       const near = dir > 0 ? q.x - (p.x + 19) : p.x - 19 - (q.x + q.width);
       if (near < -2 || near > STEP_UP.near) continue;
       const rise = p.y - q.y;
-      if (rise >= STEP_UP.min && rise <= STEP_UP.max && q.y + q.height >= p.y - 12) return true;
+      if (rise >= STEP_UP.min && rise <= STEP_UP.max && q.y + q.height >= p.y - 12) return q;
     }
-    return false;
+    return null;
+  }
+
+  /**
+   * World 5's furniture has narrow tops: a chair's back, a settee's arm (30 px). The flick's push flew him clean over one and into the gap past it (5-2's
+   * settee, x 8,808: a heart; the lead, 12-23). Where the top he is carried onto (with whatever joins on to it at its height) is shorter than that flight,
+   * the push ends over it: its middle, or no more than NARROW.in past its face. {} on a long one, and one with a higher face behind it: as it was
+   */
+  private narrowTop(q: Platform, dir: -1 | 1): { to?: number } {
+    if (!this.w5) return {};
+    let x0 = q.x, x1 = q.x + q.width;
+    for (let more = true; more; ) {
+      more = false;
+      for (const r of this.platforms) if (!r.broken && r.type !== 'fragile' && Math.abs(r.y - q.y) <= 8 && r.x <= x1 + 2 && r.x + r.width >= x0 - 2 && (r.x < x0 || r.x + r.width > x1)) { x0 = Math.min(x0, r.x); x1 = Math.max(x1, r.x + r.width); more = true; }
+    }
+    const face = dir > 0 ? q.x : q.x + q.width, on = dir > 0 ? x1 - face : face - x0;
+    // (a higher face right behind it: nothing to fly off into, and a second flick goes on up it, as at a soft pit's step under its bank)
+    const end = dir > 0 ? x1 : x0, wall = this.platforms.some((r) => !r.broken && r.type === 'solid' && r.y < q.y - 8 && r.y + r.height >= q.y && (dir > 0 ? r.x >= end - 2 && r.x <= end + 6 : r.x + r.width <= end + 2 && r.x + r.width >= end - 6));
+    return on >= NARROW.top || wall ? {} : { to: face + dir * Math.min(on / 2, NARROW.in) };
   }
 
   /** how much early-stage help is in force on this stage (1 on stage 1-1, fading to 0 by stage 25) */
@@ -10219,8 +10372,7 @@ export class GameEngine {
         } else if (enemy.type === 'frog') {
           if (!drawFrogSprite(ctx, enemy, this.gameTime)) drawHazardEntity(ctx, enemy, this.gameTime);
         } else if (enemy.type === 'spider') {
-          // (World 5's jumping spiders: their trained clips, w5Play.ts)
-          if (!this.w5?.drawSpider(ctx, enemy, this.gameTime, this.player.x) && !drawSpiderSprite(ctx, enemy, this.gameTime, this.player.x)) drawHazardEntity(ctx, enemy, this.gameTime);
+          if (!drawSpiderSprite(ctx, enemy, this.gameTime, this.player.x)) drawHazardEntity(ctx, enemy, this.gameTime);
         } else {
           drawHazardEntity(ctx, enemy, this.gameTime);
         }
@@ -10444,13 +10596,11 @@ export class GameEngine {
     }
     if (bloom) drawBloom(ctx, rig, this.camera.viewportWidth, this.camera.viewportHeight);
     this.w5?.drawLight(ctx, this.camera.viewportWidth, this.camera.viewportHeight, this.gameTime, this.camera, washVignette);
-    drawDrowsyVeil(ctx, this.camera.viewportWidth, this.camera.viewportHeight, Math.max(this.drowsyShow, this.w5?.veil ?? 0), this.gameTime);
+    drawDrowsyVeil(ctx, this.camera.viewportWidth, this.camera.viewportHeight, this.drowsyShow, this.gameTime);
     if (this.w5) {
       ctx.save();
       ctx.translate(-snapCam(this.camera.x, snap) + shakeX, -snapCam(this.camera.y, snap) + shakeY);
       this.drawPopups(ctx);
-      // (and its warnings over all of it: a crouching spider's "!" is never under the words or the light)
-      this.w5.drawWarnings(ctx, this.gameTime, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth, zoom: this.zoom });
       ctx.restore();
     }
     if (this.fillVeil()) {
@@ -10772,7 +10922,7 @@ export class GameEngine {
         this.callbacks.onVictory(stars, Math.round(this.gameTime), this.runScore);
       },
       score: (n) => (this.runScore += n),
-      stepAt: (dir) => this.stepAt(dir),
+      stepAt: (dir) => !!this.stepAt(dir),
       artReady: meecaArtReady,
       sfx: (kind) => {
         if (sound.playPuzzle(kind)) return;

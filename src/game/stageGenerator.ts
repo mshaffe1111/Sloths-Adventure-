@@ -167,6 +167,8 @@ export interface GeneratedStage {
   moss?: import('./mossSlide.ts').MossRun[];
   /** OPEN WATER (openWater.ts; pieces/openWaterPiece.ts runs and draws it; direct/lay.ts Beat.water): clear, to swim in, and gray, a heart and the way back */
   openWater?: import('./openWater.ts').OpenWaterRow[];
+  /** THE CLAW's marked roots (clawRoot.ts; direct/lay.ts Beat.clawRoots): he rolls under them, hangs, comes back on top, catches them (ENG-W6CLAW) */
+  clawRoots?: import('./clawRoot.ts').ClawRoot[];
   /** RINGS, THEN UP (ringsUp.ts; pieces/ringsPiece.ts runs and draws it; direct/lay.ts Beat.rings): what comes up out of its gray water, where and when */
   ringsUp?: import('./ringsUp.ts').RingsRow[];
   /** WATER TO A MARK (tide.ts; pieces/tidePiece.ts moves it; direct/lay.ts Beat.tides): which of its open waters rise and sink because he did something, ENG-W6TIDE */
@@ -178,6 +180,8 @@ export interface GeneratedStage {
   buckets?: import('./wheels.ts').BucketLaid[];
   /** THORNS on the bottom of a gap (thornBed.ts; pieces/turnPiece.ts; direct/lay.ts Beat.thorns), ENG-W6TIDE */
   thorns?: import('./thornBed.ts').ThornRow[];
+  /** THE V (theV.ts; pieces/theVPiece.ts runs and draws it; direct/lay.ts Beat.theV): who strolls under him in its gray water */
+  theV?: import('./theV.ts').VRow[];
   /** ROCKS ACROSS A SLOPE (slideRocks.ts; the moss piece runs them; direct/lay.ts Beat.slideRocks): set off by him, over a moss run */
   slideRocks?: import('./slideRocks.ts').SlideRock[];
   /** THE LAST LIP (pieces/edgeExitPiece.ts; direct/lay.ts Beat.edgeExit): the shrine at a sheer edge, and the played ending off it */

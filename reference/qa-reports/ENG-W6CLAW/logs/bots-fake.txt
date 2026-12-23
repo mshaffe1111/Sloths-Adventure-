@@ -1,0 +1,16 @@
+{"toy":"6-65","bot":"child","setting":"normal","seed":1,"end":"shrine","time":70,"goal":{"got":1,"need":1},"rescues":0,"turnBacks":0,"lives":0,"hits":0,"hitBy":{},"putBacks":[5298],"stuck":[],"verdict":"PASS"}
+{"toy":"6-65","bot":"child","setting":"normal","seed":3,"end":"shrine","time":74,"goal":{"got":1,"need":1},"rescues":0,"turnBacks":0,"lives":0,"hits":0,"hitBy":{},"putBacks":[4450],"stuck":[],"verdict":"PASS"}
+{"toy":"6-65","bot":"child","setting":"easy","seed":3,"end":"shrine","time":60,"goal":{"got":1,"need":1},"rescues":0,"turnBacks":0,"lives":0,"hits":0,"hitBy":{},"putBacks":[5607],"stuck":[],"verdict":"PASS"}
+{"toy":"6-65","bot":"middle","setting":"easy","seed":4,"end":"shrine","time":57,"goal":{"got":1,"need":1},"rescues":0,"turnBacks":0,"lives":0,"hits":0,"hitBy":{},"putBacks":[6723],"stuck":[],"verdict":"PASS"}
+{"toy":"6-65","bot":"expert","setting":"normal","seed":2,"end":"shrine","time":58,"goal":{"got":1,"need":1},"rescues":0,"turnBacks":0,"lives":0,"hits":0,"hitBy":{},"putBacks":[6744],"stuck":[],"verdict":"PASS"}
+6-65 kid normal: 4/4 PASS, 4/4 CLEAN, times 54,55,54,55 s
+6-65 kid easy: 4/4 PASS, 4/4 CLEAN, times 55,55,53,54 s
+6-65 adult normal: 4/4 PASS, 4/4 CLEAN, times 53,53,53,54 s
+6-65 adult easy: 4/4 PASS, 4/4 CLEAN, times 53,53,53,54 s
+6-65 child normal: 4/4 PASS, 2/4 CLEAN, times 70,78,74,77 s
+6-65 child easy: 4/4 PASS, 3/4 CLEAN, times 66,61,60,70 s
+6-65 middle normal: 4/4 PASS, 4/4 CLEAN, times 60,57,58,60 s
+6-65 middle easy: 4/4 PASS, 3/4 CLEAN, times 57,58,56,57 s
+6-65 expert normal: 4/4 PASS, 3/4 CLEAN, times 55,58,55,55 s
+swimBots fake input, seeds 1-4: 36/36 PASS, 31/36 CLEAN, 5 put-backs
+EXIT 0

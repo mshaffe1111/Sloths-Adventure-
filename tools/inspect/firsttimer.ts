@@ -78,9 +78,11 @@ import { CAP, awayLeft, looking, type CapState, type Capuchin } from '../../src/
 import { inFall, type Waterfall } from '../../src/game/waterfalls.ts';
 import { SwimThumb, waterDeck } from './swimSkill.ts'; // (ENG-SWIM)
 import { ringsBotStep } from './ringsSkill.ts'; // (ENG-W6A)
+import { vBotStep } from './vSkill.ts'; // (ENG-W6A)
 import { lightBotStep } from './lightSkill.ts'; // (ENG-W6A)
 import { tideBotStep, TIDE_SKILL } from './tideSkill.ts'; // [ENG-W6TIDE]
 import { tideDeck, tideWay } from './tideWay.ts'; // [ENG-W6TIDE]
+import { clawBotStep } from './clawSkill.ts'; // (ENG-W6CLAW)
 import type { OpenWaterPiece } from '../../src/game/pieces/openWaterPiece.ts'; // (ENG-SWIM)
 import type { FruitTree } from '../../src/game/w4Play.ts';
 import { airStep, ASSIST, blockBeside, canGrabSwing, lipHasRoom, WALL_H, DOUBLE_RISE, FORGIVE, secondJumpV, JUMP_RISE, PHYS, SWING, reachJump, reachJumpHeld, TIMED, pressLaunches, groundStep, takeOffStep, vineAmp, vinePeriod, LAND_HALF } from '../../src/game/physics.ts';
@@ -9252,6 +9254,9 @@ export class FirstTimerRun {
     if (left > 300 || !this.leapOver(q, lip)) return null;
     // (a few steps back, as far as the ledge and a room's side let him)
     const run = Math.min(LEAP.run, here.width - 44);
+    // (one he meant at another lip and never made, the bough gone from under him first, is forgotten: kept, he steered this one for the old far side,
+    //  turned back in the air and fell. DIRECT-55's find and cure, 5-5's last dare)
+    if (this.leap && this.leap.q !== q) this.leap = null;
     this.leap ??= { q, dir, at: -1, second: 0, two: false, back: left < run * 0.6 && p.vx * dir < 200, since: this.t };
     const me = this.leap;
     // (something stands behind him, a parked trolley: he goes from where he is)
@@ -9271,6 +9276,8 @@ export class FirstTimerRun {
     const held = this.softPad();
     if (held) return this.thumbOn(held);
     const rings = ringsBotStep(this); if (rings) { if (rings.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(rings.pad); } // rings, then up (ringsSkill.ts, ENG-W6A)
+    const v = vBotStep(this); if (v) { if (v.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(v.pad); } // the V under him (vSkill.ts, ENG-W6A)
+    const claw = clawBotStep(this); if (claw) { if (claw.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(claw.pad); } // the Claw's marked roots (clawSkill.ts, ENG-W6CLAW)
     const light = lightBotStep(this); if (light) { if (light.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(light.pad); } // light on gray water (lightSkill.ts, ENG-W6A)
     const tide = tideBotStep(this); if (tide) { if (tide.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(tide.pad); } // water that moves, and the wheels that move it (tideSkill.ts, ENG-W6TIDE)
     const moon = this.moonPad(); // ENG-W5H
