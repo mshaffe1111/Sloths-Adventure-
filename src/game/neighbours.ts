@@ -55,10 +55,11 @@ export const NEAR = 640, GONE = 1200;
 
 /**
  * the herd: the gap between two backs (Normal, Easy), how long each holds him, how fast the line strolls (`leap`: while he is in the
- * air, so a hop is as wide as it looks, and while the one he is on warns him) and gets there once he is on its last back; how many are up ahead of him; how long after he has left one it goes under; how far off the ones that go by under an arch come up, how fast; upright, where
+ * air, so a hop is as wide as it looks, and while the one he is on warns him; never on
+ * the last back, whose bank or arch it still brings nearer) and gets there once he is on its last back; how many are up ahead of him; how long after he has left one it goes under; how far off the ones that go by under an arch come up, how fast; upright, where
  * in the view's height the water under them stands (0..1)
  */
-export const HERD = { gap: 84, easyGap: 66, hold: 4, stroll: 55, leap: 12, brisk: 200, last: 2.2, acc: 420, ahead: 2, left: 0.8, from: 480, pass: 240, arch: 130, gapLeast: 50, gapMost: 104, foot: 0.8 } as const;
+export const HERD = { gap: 84, easyGap: 66, hold: 4, stroll: 70, leap: 12, brisk: 240, last: 1.3, acc: 420, ahead: 2, left: 0.8, from: 480, pass: 240, arch: 130, gapLeast: 50, gapMost: 104, foot: 0.8 } as const;
 /**
  * he comes this near the bank (px) and they are heard: the water trembles, a beat every `beat` s (the first `thuds` of them shake the view), birds go up,
  * and far behind the line he rides there are more of them, `far` small pale backs, that stroll as it strolls (`deep`: how much of his way they go by)

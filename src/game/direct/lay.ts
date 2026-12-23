@@ -101,6 +101,7 @@ import { CLAW_THICK, clawFeet, clawGrown, clawRootFaults, clawStilts, clawTops, 
 import { GRAY_PRICE, ROOT_UNDER, WATER_SHAKE, waterFaults, type OpenWaterRow } from '../openWater.ts'; // (ENG-SWIM)
 import { swimsGray } from '../waterLight.ts'; // (ENG-W6A)
 import { strokeFaults, type StrokeRow } from '../stroke.ts'; // (ENG-W6STROKE)
+import { BIRD_UP } from '../strokeBirds.ts';
 import { RINGS_SEEN, ringsFaults, type RingsRow } from '../ringsUp.ts'; // (ENG-W6A)
 import { thornFaults, type ThornRow } from '../thornBed.ts'; // [ENG-W6TIDE]
 import { firefliesFaults, FIREFLIES_MOMENTS, layBars, nightZone, type NightRow, type FirefliesLaid, type FirefliesRow } from '../fireflies.ts'; // (ENG-W6LIGHTS)
@@ -1086,7 +1087,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   // (the level's wants, and every moment they can publish: what a line may be about, or wait on (Say.about, Say.on))
   const levelWants = L.beats.flatMap((b) => b.wants ?? []);
   // (and every named knot's moments: a snag's catch, a knot freed; netLay.ts knotMomentNames)
-  const levelMoments = new Set([...levelWants.flatMap((w) => (WANT_KINDS[w.kind] ? wantMomentNames(w, WANT_KINDS[w.kind]) : [])), ...MOMENT_NAMERS.flatMap((names) => names(L.beats))]);
+  const levelMoments = new Set([...levelWants.flatMap((w) => (WANT_KINDS[w.kind] ? wantMomentNames(w, WANT_KINDS[w.kind]) : [])), ...MOMENT_NAMERS.flatMap((names) => names(L.beats)), ...(L.stroke?.roots?.some((q) => q.look === 'heron') ? [BIRD_UP] : [])]); // (the first paper bird gets up: strokeBirds.ts, ENG-W6STROKE)
   for (const q of L.light ?? []) levelMoments.add(lightMoment(q.mood)); // (ENG-LIGHT: and its light's: 'light:dusk')
   const zones: Zone[] = [], hints: StageHint[] = [], bushes: Bush[] = [], checkpoints: NonNullable<GeneratedStage['checkpoints']> = [];
   // (a loop's flags carry the order he meets them in: DirectLayout.flagsMet)
@@ -1842,7 +1843,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   }
   // [ENG-W6LIGHTS: the fireflies' own check, and their dark]
   if (fireflies.length) {
-    const bad = [...layBars(fireflies, platforms), ...firefliesFaults(fireflies, water, platforms, setting === 'easy')];
+    const bad = [...layBars(fireflies, platforms), ...firefliesFaults(fireflies, water, platforms, setting === 'easy', roofs.map((q) => q.lightId))]; // (a roof leaf's light is its own: SCOUT-W6)
     if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`);
   }
   // [/ENG-W6LIGHTS]

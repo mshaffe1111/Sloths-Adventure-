@@ -32,6 +32,7 @@ The stretch lies in one gray water. There is one of him, and no `rings` rows on 
 - `gives.x` is on dry ground within 60 px of his stretch's end; `floor` is that ground's y.
 - `gives.ahead` (px, unset 900): this far short of the place he leaves whatever he is doing and goes to wait there, so for that stretch no spear comes up. On a level whose
   last hanging part is shorter than that, set it: 6-2 uses 170.
+- `gives.near` (px, unset 60, up to 200): how far in on the land Pokey may land and still be given the fruit. After a leap on to the bank set it: a double jump lands 130 to 166 px in.
 - `prods.name` is a neighbour's id: he prods her where she is, and never while she carries Pokey.
 - At the third put-back on his water, Pokey hears Dot: "Hang still. He's an inch short." The level writes nothing for it.
 - A wet root is 90 px wide or more, so there is room for a step aside, or has 60 px of mud under it.
