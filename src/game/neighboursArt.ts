@@ -37,6 +37,8 @@ export interface NeighbourLook {
   gray: boolean;
   /** only its head is up, to look */
   peek: boolean;
+  /** drawn this much bigger than life (they have come close) */
+  big: number;
   /** her great breath: in, out, and how far through (0..1) */
   air: BreathPhase;
   airU: number;
@@ -63,7 +65,7 @@ export function drawNeighbour(ctx: CanvasRenderingContext2D, b: Back, L: Neighbo
   // (the shiver: quick, small, side to side; and a stroll's slow roll)
   const x = b.x + (L.shiver > 0 ? Math.sin(t * 58) * (0.8 + 1.8 * L.shiver) : 0), sy = 1 + 0.018 * breath, yawn = yawnOf(b);
   // (only its head is up: they have come to look)
-  if (L.peek) { if (b.who !== 'heron' && b.who !== 'caiman') put(ctx, `${b.who}-peek${yawn === 2 ? '-wide' : ''}`, b.x, y + 1.6 * breath, b.face, b.y + 1.5); return; }
+  if (L.peek) { if (b.who !== 'heron' && b.who !== 'caiman') put(ctx, `${b.who}-peek${yawn === 2 ? '-wide' : ''}`, b.x, b.y - b.up * L.big + 1.6 * breath, b.face, b.y + 1.5, L.big, L.big); return; }
   if (b.who === 'heron') { heron(ctx, b, L, t, cut, yawn > 0); return; }
   if (b.who === 'caiman') {
     const g = L.gape, wide = yawn === 2 || g > 0.55, half = yawn === 1 || g > 0.12;
@@ -115,11 +117,24 @@ function heron(ctx: CanvasRenderingContext2D, b: Back, L: NeighbourLook, t: numb
   put(ctx, yawn ? 'heron-wide' : 'heron-calm', b.x, b.y - b.up + dip, -f as 1 | -1, cut);
 }
 
+/** going under NOW: the water breaks white all along her back and over it, her tail up behind her. Before it, through the warning, only at her two ends */
+function churn(ctx: CanvasRenderingContext2D, b: Back, L: NeighbourLook, t: number): void {
+  const g = ctx.globalAlpha, w = b.w / 2, n = Math.sin(t * 23);
+  if (b.phase === 'sink') {
+    const u = Math.min(1, b.t / 0.18), tall = 0.9 + 0.5 * Math.max(0, 1 - b.t / 0.6) + 0.08 * n;
+    if (b.who === 'manatee' || b.who === 'calf') { const k = b.who === 'calf' ? 0.64 : 1; put(ctx, 'tail', b.x - b.face * (w + 26 * k), b.y - 46 * k * Math.sin(Math.min(1, b.t / 0.6) * Math.PI), b.face, b.y + 2, k, k); }
+    ctx.globalAlpha = g * u;
+    for (const [d, z] of [[-0.62, 1], [0.62, 0.9], [0, 1.15]] as const) put(ctx, 'foam', b.x + d * w, b.y + 4, d < 0 ? 1 : -1, NaN, z * (w / 62), z * tall);
+  } else for (const d of [-1, 1] as const) { ctx.globalAlpha = g * L.shiver * 0.9; put(ctx, 'foam', b.x + d * (w + 2) + n, b.y + 4, d, NaN, 0.42, 0.42 + 0.1 * n); }
+  ctx.globalAlpha = g;
+}
+
 /** over it and him: the water lapping at the body, its wake as it swims, the bubbles at its nose before it goes under. Never a ring: on this water rings
  *  mean that somebody is coming up (ringsUp.ts) */
 export function neighbourWaterline(ctx: CanvasRenderingContext2D, b: Back, L: NeighbourLook, t: number): void {
   if (b.who === 'heron') return;
-  const w = L.peek ? 34 : b.w / 2, f = b.face, go = Math.abs(b.v) > 12 ? (b.v > 0 ? 1 : -1) : 0, g = ctx.globalAlpha;
+  if (b.phase === 'sink' || (L.shiver > 0 && !L.peek)) churn(ctx, b, L, t);
+  const w = L.peek ? 34 * L.big : b.w / 2, f = b.face, go = Math.abs(b.v) > 12 ? (b.v > 0 ? 1 : -1) : 0, g = ctx.globalAlpha;
   if (b.up > -6) for (const d of [-1, 1] as const) {
     const m = Math.sin(t * 1.3 + d + b.w);
     ctx.globalAlpha = g * (0.62 + 0.25 * m);
@@ -130,13 +145,13 @@ export function neighbourWaterline(ctx: CanvasRenderingContext2D, b: Back, L: Ne
       put(ctx, 'wake', b.x - go * (w + 26 + 58 * u), b.y + 2, go as 1 | -1, NaN, 0.8 + 0.5 * u);
     }
   }
-  if (L.shiver > 0 || b.phase === 'sink') {
+  if ((L.shiver > 0 && !L.peek) || b.phase === 'sink') {
     const nose = b.x + f * (w + (b.who === 'caiman' ? 58 : b.who === 'turtle' ? 8 : b.who === 'calf' ? 34 : 52));
     for (let k = 0; k < 6; k++) {
       const u = (t * 1.7 + k * 0.173) % 1;
       ctx.globalAlpha = g * Math.min(1, (1 - u) * 1.8) * Math.min(1, 0.6 + L.shiver);
-      const s = (0.62 + 0.24 * ((k * 7) % 4)) * (0.6 + 0.6 * u), x = nose + ((k * 13) % 36) - 18 + Math.sin(u * 7 + k) * 3;
-      put(ctx, 'bubble', x, b.y - 4 - 30 * u, 1, NaN, s, s);
+      const s = (0.8 + 0.36 * ((k * 7) % 4)) * (0.6 + 0.6 * u), x = nose + ((k * 13) % 40) - 20 + Math.sin(u * 7 + k) * 3;
+      put(ctx, 'bubble', x, b.y - 6 - 46 * u, 1, NaN, s, s);
     }
   }
   ctx.globalAlpha = g;

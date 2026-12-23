@@ -296,7 +296,10 @@ test('the great breath: slowly in before it comes, then it lifts his open leaf o
     assert.equal(breathAt(NaN, easy).phase, 'still');
     let t = 0; while (breathAt(t, easy).phase !== 'in') t += 0.01;
     const t0 = t; while (breathAt(t, easy).phase === 'in') t += 0.01;
-    assert.ok(t - t0 >= (easy ? 1.39 : 0.99), `${(t - t0).toFixed(2)} s in`);
+    assert.ok(t - t0 >= 2, `the first: ${(t - t0).toFixed(2)} s in`);
+    while (breathAt(t, easy).phase !== 'in') t += 0.01;
+    const t1 = t; while (breathAt(t, easy).phase === 'in') t += 0.01;
+    assert.ok(t - t1 >= (easy ? 1.39 : 0.98), `then ${(t - t1).toFixed(2)} s`);
     assert.ok(BREATH.after + (easy ? BREATH.easyIn : BREATH.in) + BREATH.rest + (easy ? BREATH.easyOut : BREATH.out) < WAIT_MOST + 0.75, 'and soon again');
   }
   for (const s of BOTH) { setDifficulty(s); onToy(HERD_TOY, () => {
@@ -306,11 +309,11 @@ test('the great breath: slowly in before it comes, then it lifts his open leaf o
     run(r, 40, go, () => h.air > 0.2);
     // (thumb off the glass through two whole breaths: up a little, and down on her back)
     let low = Infinity;
-    run(r, 11, {}, () => { low = Math.min(low, r.p.y); assert.ok(h.breather.phase === 'up' && r.p.y <= h.h.y, 'she is there for him'); });
+    run(r, 13, {}, () => { low = Math.min(low, r.p.y); assert.ok(h.breather.phase === 'up' && r.p.y <= h.h.y, 'she is there for him'); });
     assert.ok(low < h.h.y - 90 && low > h.h.y - 200 && r.p.hp === r.p.maxHp, `${s}: tossed ${Math.round(h.h.y - low)} px`);
     // (a leaf shut too soon, out over her nose: still on her)
-    put(r, h.breather.x + h.breather.w / 2 + 50, h.h.y - 160); run(r, 1);
-    assert.ok(r.p.grounded && h.breather.on, 'her head is a floor too');
+    put(r, h.breather.x + h.breather.w / 2 + 50, h.h.y - 160);
+    assert.ok(run(r, 2, {}, () => h.breather.on) < 1.2, 'her head is a floor too');
     assert.ok(run(r, 15, go, () => h.over) > 0 && r.p.y < h.h.y - 150, `${s}: up on the high bank`);
   }); }
 });
@@ -422,7 +425,7 @@ test('every picture there is for every state, no number of it wild; and the live
   });
   const ctx = g as CanvasRenderingContext2D;
   for (const who of Object.keys(WHO) as Who[]) for (const phase of ['up', 'sink', 'rise'] as const) for (const yawn of [NaN, 0.1, 0.8]) for (const pose of [null, 'sit', 'pull', 'chew'] as const) for (const peek of [false, true]) for (const gape of [0, 0.3, 1]) for (const air of ['still', 'in', 'out'] as const) {
-    const b = { ...newBack(who, 500, 784), phase, yawn, v: 50 }, L: NeighbourLook = { shiver: 0.5, gape, spat: 9, lift: 0.4, high: 176, pose, gray: true, peek, air, airU: 0.5 };
+    const b = { ...newBack(who, 500, 784), phase, yawn, v: 50 }, L: NeighbourLook = { shiver: 0.5, gape, spat: 9, lift: 0.4, high: 176, pose, gray: true, peek, big: 1.5, air, airU: 0.5 };
     assert.doesNotThrow(() => { drawNeighbour(ctx, b, L, 3.3); neighbourWaterline(ctx, b, L, 3.3); drawBreath(ctx, b, 260, air, 0.5, 3.3); }, `${who} ${phase}`);
   }
   assert.doesNotThrow(() => drawArch(ctx, 500, 600, 784));

@@ -12,7 +12,7 @@ import type { OpenWaterRow } from '../openWater.ts';
 import type { Platform, Rope } from '../types.ts';
 import { drawArch, drawBreath, drawNeighbour, neighbourWaterline, warmNeighbours, type NeighbourLook } from '../neighboursArt.ts';
 import {
-  ARCH_UP, BREATH, BREATHES, breathAt, inBreath, faceOf, GAPE, GONE, HERD, HERD_OVER, HERD_RUNS, HERON, highOf, HOLD, holdOf, NEAR, newBack, riseNow, RIDE_ON, DRIFT, shiverOf, sinkNow, solidNow, stepHold, upOf, WHO, YAWN, YAWNED,
+  ARCH_UP, BREATH, BREATHES, LIFTED, goodbyeOf, breathAt, inBreath, faceOf, GAPE, GONE, HERD, HERD_OVER, HERD_RUNS, HERD_YAWNED, HERON, highOf, HOLD, holdOf, NEAR, newBack, riseNow, RIDE_ON, DRIFT, shiverOf, sinkNow, solidNow, stepHold, upOf, WHO, YAWN, YAWNED,
   type Back, type LaidHerd, type LaidNeighbour, type Neighbours, type Who,
 } from '../neighbours.ts';
 
@@ -61,13 +61,16 @@ function liftOut(b: Back, plat: Platform, host: PieceHost): void {
   p.grounded = true;
 }
 
+/** this high over the water he is on his way (px) */
+const LIFTS = 130;
 /** her great breath, `air` s since he stepped on her: it goes on while he is on her or in it, and lifts him off her back as it begins */
 function stepAir(b: Back, air: number, high: number, there: boolean, easy: boolean, dt: number, host: PieceHost): number {
   const p = host.player, was = breathAt(air, easy).phase;
-  if (Number.isNaN(air)) { if (!b.on || !there) return NaN; host.moment?.(BREATHES); return 0; }
+  if (Number.isNaN(air)) return b.on && there ? 0 : NaN;
   if (!b.on && !inBreath(b, high + 90, p.x, p.y) && was !== 'out') return NaN;
   const now = breathAt(air + dt, easy).phase;
-  if (now === 'in' && was !== 'in' && Math.abs(b.x - p.x) < 500) sound.playGlide(0);
+  if (now === 'in' && was !== 'in') { host.moment?.(BREATHES); if (Math.abs(b.x - p.x) < 500) sound.playGlide(0); }
+  if (!b.on && !p.grounded && p.y < b.y - LIFTS) host.moment?.(LIFTED);
   if (now === 'out' && was !== 'out') {
     sound.playWhoosh();
     host.shake(0.1);
@@ -95,6 +98,8 @@ export class HerdRun {
   /** the ones who come up to look once he is over (pictures: nothing stands on them), and since when (s) */
   readonly bye: Back[] = [];
   overT = 0;
+  /** how much bigger than life they are drawn */
+  big = 1;
   private at: number[] = [];
   /** the last back of all: hers is the great breath, where the row gives it one; s since he stood on her there (NaN: not) */
   get breather(): Back { const l = this.lines[this.lines.length - 1].b; return l[l.length - 1]; }
@@ -108,8 +113,9 @@ export class HerdRun {
     const row = (whos: readonly Who[], xs: readonly number[], ids: readonly number[]) => { const all = whos.map((w, i) => make(w, xs[i], ids[i])); return { b: all.map((q) => q.b), plat: all.map((q) => q.plat) }; };
     this.lines = h.plan.lines.map((l, k) => row(l.who, l.at, h.backs[k]));
     if (h.row.breath !== undefined) this.breather.hold = Infinity;
-    const g = h.row.goodbye ?? [];
-    g.forEach((who, i) => this.bye.push(newBack(who, h.plan.x1 - 62 - (g.length - 1 - i) * 92, h.y, { under: true })));
+    const g = goodbyeOf(h.row, h.plan.x1);
+    this.big = g?.big ?? 1;
+    g?.who.forEach((who, i) => this.bye.push(newBack(who, g.x - (g.who.length - 1 - i) * g.apart, h.y, { under: true })));
     this.all = this.lines.flatMap((l) => l.b.map((b, i) => ({ b, plat: l.plat[i] })));
     this.home(null);
   }
@@ -238,7 +244,9 @@ export class HerdRun {
       if (b.phase !== 'under' && y >= 0 && y < YAWN.lasts && Number.isNaN(b.yawn)) b.yawn = 0;
     }
     const all = when(late[late.length - 1] ?? order[order.length - 1]) + YAWN.lasts;
-    if (this.overT >= all && this.overT - dt < all) host.moment?.(YAWNED);
+    // (the last picture of it: no chatter over it till the calf has had her yawn)
+    if (this.overT > 0.4 && this.overT < all && Math.abs(host.player.x - this.h.plan.x1) < 420) host.show();
+    if (this.overT >= all && this.overT - dt < all) host.moment?.(HERD_YAWNED);
     if (this.overT > all + 6) for (const b of this.bye) sinkNow(b);
   }
 }
@@ -265,7 +273,7 @@ export class NeighboursPiece implements StagePiece {
       s: 0, dir: 1, wait: 0, speed: 0, lift: 0, gape: 0, gapeT: NaN, spat: 9, awake: false, air: NaN,
     }));
     this.herds = n.herds.map((h) => new HerdRun(h, platforms, stage.ropes ?? [], easy));
-    warmNeighbours(new Set([...n.rows.map((r) => r.row.who), ...n.herds.flatMap((h) => [...h.row.lines.flatMap((l) => l.backs), ...(h.row.goodbye ?? [])])]));
+    warmNeighbours(new Set([...n.rows.map((r) => r.row.who), ...n.herds.flatMap((h) => [...h.row.lines.flatMap((l) => l.backs), ...(goodbyeOf(h.row, 0)?.who ?? [])])]));
   }
 
   // ───────────── what another piece may ask
@@ -395,7 +403,7 @@ export class NeighboursPiece implements StagePiece {
     this.here = this.next = null;
     for (const h of this.herds) {
       // (over, and up on the bank: they are below him, come to look)
-      if (h.over && h.bye.length && h.overT < 12 && p.x > h.h.plan.x1 - 40 && p.x < h.h.plan.x1 + 420) { host.frame({ x0: Math.max(h.h.plan.x1 - 470, p.x - 640), x1: Math.max(p.x + 40, h.h.plan.x1 + 90), y0: p.y - 120, y1: h.h.y + 50 }); return; }
+      if (h.over && h.bye.length && h.overT < 12 && p.x > h.h.plan.x1 - 40 && p.x < h.h.plan.x1 + 420) { host.frame({ x0: Math.max(h.bye[0].x - 64 * h.big, p.x - 600), x1: p.x + 40, y0: p.y - 110, y1: h.h.y + 130 }); return; }
       if (!h.started || h.over) continue;
       const n = h.now();
       this.here = n.here; this.next = n.next;
@@ -432,7 +440,7 @@ export class NeighboursPiece implements StagePiece {
   }
 
   // ───────────── drawing
-  private readonly lookOf: NeighbourLook = { shiver: 0, gape: 0, lift: 0, high: 0, spat: 9, pose: null, gray: true, peek: false, air: 'still', airU: 0 };
+  private readonly lookOf: NeighbourLook = { shiver: 0, gape: 0, lift: 0, high: 0, spat: 9, pose: null, gray: true, peek: false, air: 'still', airU: 0, big: 1 };
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost): void {
     const v = host.view, x0 = v.x - 200, x1 = v.x + v.w / v.zoom + 200, L = this.lookOf;
     if (layer === 'back') {
@@ -459,7 +467,8 @@ export class NeighboursPiece implements StagePiece {
         L.shiver = shiverOf(b, this.easy);
         if (high !== undefined && b === h.breather) { air(h.air); one(b); if (layer === 'front') drawBreath(ctx, b, high, L.air, L.airU, host.t); L.air = 'still'; } else one(b);
       }
-      if (h.over) { L.shiver = 0; L.peek = true; for (const b of h.bye) one(b); L.peek = false; }
+      // (from the bank back: nobody's face is behind the next one's head)
+      if (h.over) { L.shiver = 0; L.peek = true; L.big = h.big; for (let i = h.bye.length - 1; i >= 0; i--) one(h.bye[i]); L.peek = false; L.big = 1; }
     }
   }
 }

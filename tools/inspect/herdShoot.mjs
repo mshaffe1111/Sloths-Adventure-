@@ -24,9 +24,11 @@ const SCENES = [
   { toy: '6-75', name: 'caiman-spat', at: { row: 8, dx: -20 }, s: 5, shots: [4, 4.2], hopAt: 3.4 },
   { toy: '6-75', name: 'gray', at: { row: 9, dx: -10 }, s: 3.8, shots: [0.8, 2.9, 3.6] },
   { toy: '6-75', name: 'gray-manatee', at: { row: 11, dx: 0 }, s: 5.4, shots: [1.2, 4.2] },
+  { toy: '6-75', name: 'three-turtle', at: { row: 1, dx: 0 }, s: 4.6, shots: [1.4, 2.9, 3.35] },
+  { toy: '6-76', name: 'three-manatee', at: { herd: 1, back: 0 }, s: 6, shots: [1.6, 3.9, 4.35] },
   { toy: '6-76', name: 'lift', at: { row: 0, dx: 10, under: true }, s: 5.5, shots: [0.6, 1.1, 1.5, 2.2] },
   { toy: '6-76', name: 'ride', at: { row: 0, dx: 0 }, s: 3, shots: [2.4] },
-  { toy: '6-76', name: 'herd', at: { herd: 1 }, s: 30, pilot: true, shots: ['bank', 'first', 'second', 'third', 'hang', 'pass', 'wait', 'dropped', 'calf', 'last', 'in', 'breath', 'over', 'yawns', 'late'] },
+  { toy: '6-76', name: 'herd', at: { herd: 1 }, s: 36, pilot: true, shots: ['bank', 'first', 'second', 'third', 'hang', 'pass', 'wait', 'dropped', 'calf', 'last', 'in', 'breath', 'over', 'yawns', 'late'] },
 ];
 const up = async () => { try { return (await fetch(`http://127.0.0.1:${port}/`)).ok; } catch { return false; } };
 let vite = null;
@@ -63,6 +65,7 @@ await Promise.all([{ id: 'upright', viewport: { width: 390, height: 844 } }, { i
       w.respawn(e.pieceHost);
       p.x = h ? h.h.row.x - 90 : w.rows[at.row].row.x + at.dx; p.y = h ? 768 : w.rows[at.row].plat.y - 4;
       if (!h && at.dx < -150) p.y = 700;
+      if (h && at.back !== undefined) { const b = h.lines[0].b[at.back]; p.x = b.x; p.y = b.y - b.up - 4; }
       if (at.under) { const b = w.rows[at.row].b; b.phase = 'under'; b.t = -0.4; b.up = -74; p.y = b.y + 40; w.rows[at.row].plat.broken = true; }
       p.vx = p.vy = 0; p.grounded = false; p.swim = undefined; p.hanging = false; e.camera.x = Math.max(0, p.x - 200); window.__t = 0; window.__w = 0; window.__seen = {};
     };
@@ -96,7 +99,7 @@ await Promise.all([{ id: 'upright', viewport: { width: 390, height: 844 } }, { i
       }
       e.render();
       const h = w.herds[1] ?? null, l = h?.lines[h.line].b;
-      const now = !h ? null : h.over ? (h.overT < 1 ? 'over' : h.bye.filter((b) => b.yawn >= 0 && b.yawn < 2).length >= 2 ? 'yawns' : h.bye[h.bye.length - 1].yawn > 0.6 && h.bye[h.bye.length - 1].yawn < 1.5 ? 'late' : null) : h.passing ? (l[0].v < 12 && l[0].phase === 'up' ? 'wait' : l.slice(1).some((b) => Math.abs(b.x - p.x) < 40) ? 'pass' : 'hang') : !h.started ? 'bank' : h.air > 1.7 && !p.grounded ? 'breath' : !p.grounded ? null : h.line === 0 ? ['first', 'second', 'third', 'fourth'][h.cur] : (h.air >= 0.7 ? 'in' : ['dropped', 'calf', 'last'][h.cur]);
+      const now = !h ? null : h.over ? (h.overT < 1 ? 'over' : h.bye.filter((b) => b.yawn >= 0 && b.yawn < 2).length >= 2 ? 'yawns' : h.bye[h.bye.length - 1].yawn > 0.6 && h.bye[h.bye.length - 1].yawn < 1.5 ? 'late' : null) : h.passing ? (l[0].v < 12 && l[0].phase === 'up' ? 'wait' : l.slice(1).some((b) => Math.abs(b.x - p.x) < 40) ? 'pass' : 'hang') : !h.started ? 'bank' : h.air > 2.9 && !p.grounded ? 'breath' : !p.grounded ? null : h.line === 0 ? ['first', 'second', 'third', 'fourth'][h.cur] : (h.air >= 1.7 ? 'in' : ['dropped', 'calf', 'last'][h.cur]);
       return { t: +window.__t.toFixed(2), now, x: Math.round(p.x), y: Math.round(p.y), vy: Math.round(p.vy), g: p.grounded, hang: !!p.hanging, line: h?.line, cur: h?.cur, by: h ? Math.round(h.by - h.s) : 0, air: h?.air, l0: l?.map((b) => `${Math.round(b.x)}${b.phase[0]}`).join(' ') };
     };
   });
@@ -109,6 +112,8 @@ await Promise.all([{ id: 'upright', viewport: { width: 390, height: 844 } }, { i
       // (a moment by name: a little into it)
       if (process.env.TRACE && r.t > (+process.env.FROM || 0) && f % (+process.env.EVERY || 20) === 0) console.log(JSON.stringify(r));
       if (name && !clip && typeof sc.shots[0] === 'string') await page.evaluate(([n, s]) => window.__run(n, s), [name === 'pass' || name === 'over' ? 0 : 6, sc]);
+      // (the guide keeps real time: a moment for its card to come up)
+      if (name === 'in' && !clip) await page.waitForTimeout(700);
       if (name) await page.screenshot({ path: path.join(out, clip ? `${o.id}-${sc.name}-${String(k++).padStart(4, '0')}.jpg` : `${o.id}-${sc.name}-${String(k++).padStart(2, '0')}-${name}.png`), ...(clip ? { type: 'jpeg', quality: 80 } : {}) });
     }
     if (want.length && !clip) console.log(o.id, sc.name, 'not seen:', want.join(', '));

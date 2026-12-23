@@ -10,7 +10,7 @@
  */
 import type { DirectLayout, Floor, Setting } from './lay.ts';
 import type { OpenWaterRow } from '../openWater.ts';
-import { BREATHES, herdPlan, HERD_OVER, WHO, YAWNED, type HerdRow, type NeighbourRow } from '../neighbours.ts';
+import { BREATHES, HERD_YAWNED, herdPlan, LIFTED, WHO, YAWNED, type HerdRow, type NeighbourRow } from '../neighbours.ts';
 
 export const NEIGHBOURS_TOY = '6-75', HERD_TOY = '6-76';
 /** STAND-INS (the words are the lead's) */
@@ -24,7 +24,7 @@ export const HERD_WORDS = {
   yawned: "Don't. Don't you start. ...*yawn*",
   ride: 'She knows the way. Hold on!',
   arch: 'Low arch! Jump up and hang.',
-  breath: 'She breathes in... now! Hold on up!',
+  breath: 'She breathes in... flick up and hold!',
   run: 'Is that... are they RUNNING?',
   over: 'They came to see you off.',
 } as const;
@@ -92,7 +92,7 @@ export const herdRow = (setting: Setting) => {
   const h0 = lp.x1 + 520;
   const herd: HerdRow = { x: h0, lines: [{ backs: ['manatee', 'manatee', 'turtle', 'manatee'], by: 260 }, { backs: ['manatee', 'calf', 'manatee'], by: 300 }], breath: 260, goodbye: ['manatee', 'turtle', 'manatee', 'turtle', 'manatee', 'calf'] };
   const plan = herdPlan(herd, easy);
-  return { a0, a1, ride, l0, learn, lp, h0, herd, plan, width: plan.x1 + 1100 };
+  return { a0, a1, ride, l0, learn, lp, h0, herd, plan, width: plan.x1 + 1700 };
 };
 export function herdToyLayout(setting: Setting): DirectLayout {
   const T = herdRow(setting), clear = (x0: number, x1: number): OpenWaterRow => ({ kind: 'clear', x0, x1, y: TOP, bed: BED });
@@ -110,9 +110,9 @@ export function herdToyLayout(setting: Setting): DirectLayout {
         says: [{ x: T.l0 - 160, text: HERD_WORDS.arch, teach: true, passX: T.lp.arches[0].x1 }],
       },
       {
-        name: 'C the herd', x0: T.h0 - 260, x1: T.width, floors: [ground(T.plan.x1, T.plan.x1 + 420, HIGH), ground(T.plan.x1 + 420, T.width)], flags: [{ x: T.h0 - 220, floor: LAND }],
+        name: 'C the herd', x0: T.h0 - 260, x1: T.width, floors: [ground(T.plan.x1, T.plan.x1 + 620, HIGH), ground(T.plan.x1 + 620, T.width)], flags: [{ x: T.h0 - 220, floor: LAND }],
         water: [{ kind: 'gray', x0: T.h0, x1: T.plan.x1, y: TOP, bed: BED }], herds: [T.herd],
-        says: [{ x: T.h0 - 200, text: HERD_WORDS.run, teach: true, warn: true, passX: T.h0 + 200 }, { x: T.h0, text: HERD_WORDS.breath, teach: true, on: BREATHES, passX: T.plan.x1 - 40 }, { x: T.h0, text: HERD_WORDS.over, story: 'Dot', on: HERD_OVER }],
+        says: [{ x: T.h0 - 200, text: HERD_WORDS.run, teach: true, warn: true, passX: T.h0 + 200 }, { x: T.h0, text: HERD_WORDS.breath, warn: true, on: BREATHES, unless: LIFTED }, { x: T.h0, text: HERD_WORDS.over, story: 'Dot', on: HERD_YAWNED }],
       },
     ],
   };

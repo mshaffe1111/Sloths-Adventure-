@@ -88,11 +88,20 @@ const out = await page.evaluate(async (src) => {
   const poly = (g, pts) => { g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); };
   // a turtle: Matt's snapper, asleep in the sun (its cross eye shut), and its open mouth as a yawn
   const TK = 0.68;
+  /** his snapper made kind: its frown painted out in its own skin, a shut eye, a soft brow, a small shut smile */
+  const kind = (g, k) => {
+    g.fillStyle = k.skin;
+    for (const [x, y, rx, ry, a] of [k.brow, [k.eye[0], k.eye[1], 13, 9, 0.1], k.mouth]) { g.beginPath(); g.ellipse(x, y, rx, ry, a, 0, TAU); g.fill(); }
+    g.strokeStyle = INK; g.lineCap = 'round';
+    g.lineWidth = 2.6; g.beginPath(); g.arc(k.eye[0], k.eye[1] - 3, 7.5, 0.35, Math.PI - 0.35); g.stroke();
+    g.lineWidth = 1.8; g.beginPath(); g.arc(k.eye[0] - 1, k.eye[1] - 1, 13, Math.PI + 0.75, TAU - 0.75); g.stroke();
+    g.lineWidth = 2.4; g.beginPath(); g.moveTo(k.mouth[0] - 13, k.mouth[1] - 3); g.quadraticCurveTo(k.mouth[0], k.mouth[1] + 6, k.mouth[0] + 13, k.mouth[1] - 5); g.stroke();
+    g.fillStyle = 'rgba(214,140,120,0.35)'; g.beginPath(); g.ellipse(k.mouth[0] - 17, k.mouth[1] - 5, 6, 4, 0, 0, TAU); g.fill();
+  };
   const turtle = (yawn) => (g) => {
     if (yawn) { cut(g, 'turtle', [507, 190, 265, 218], TK); return; }
     cut(g, 'turtle', [288, 412, 234, 161], TK);
-    g.fillStyle = '#6f8070'; g.beginPath(); g.ellipse(174 * TK, 92 * TK, 12, 8.5, 0.15, 0, TAU); g.fill();
-    g.strokeStyle = INK; g.lineWidth = 2.4; g.lineCap = 'round'; g.beginPath(); g.arc(174 * TK, 88 * TK, 7, 0.3, Math.PI - 0.3); g.stroke();
+    kind(g, { eye: [174 * TK, 91 * TK], brow: [180 * TK, 81 * TK, 19, 6.5, 0.18], mouth: [188 * TK, 111 * TK, 15, 6.5, 0], skin: '#74846f' });
   };
   // a caiman: Matt's, asleep; basking, its mouth a little open; and wide, the same head with its upper jaw swung up
   const CK = 1.12, REST = [0, 395, 230, 56], BASK = [655, 188, 225, 61];
@@ -134,7 +143,7 @@ const out = await page.evaluate(async (src) => {
   for (const [f, what] of Object.entries(faces)) if (!['chew', 'in', 'out'].includes(f)) add(`calf-${f}`, Math.ceil(344 * CS), Math.ceil(176 * CS), 168 * CS, 40 * CS, (g) => { g.scale(CS, CS); cow(g, f, true); }, what);
   // the ones who come up only to look: heads
   for (const who of ['manatee', 'calf']) for (const f of ['calm', 'wide']) add(`${who}-peek${f === 'wide' ? '-wide' : ''}`, 112, 96, 50, 40, (g) => cow(g, f, who === 'calf', true), f === 'wide' ? 'only its head out of the water, looking up: yawning' : 'only its head out of the water, looking up at him');
-  const turtleHead = (f, pts, dx, dy, eye) => (g) => { g.save(); g.translate(dx, dy); g.scale(TK, TK); poly(g, pts); g.clip(); g.drawImage(img.turtle, f[0], f[1], f[2], f[3], 0, 0, f[2], f[3]); g.restore(); if (eye) { g.fillStyle = '#75866f'; g.beginPath(); g.ellipse(eye[0], eye[1] - 1, 12, 8, 0.2, 0, TAU); g.fill(); g.strokeStyle = INK; g.lineWidth = 2.4; g.lineCap = 'round'; g.beginPath(); g.arc(eye[0], eye[1] - 3, 7, 0.3, Math.PI - 0.3); g.stroke(); } };
+  const turtleHead = (f, pts, dx, dy, eye) => (g) => { g.save(); g.translate(dx, dy); g.scale(TK, TK); poly(g, pts); g.clip(); g.drawImage(img.turtle, f[0], f[1], f[2], f[3], 0, 0, f[2], f[3]); g.restore(); if (eye) kind(g, { eye, brow: [eye[0] + 3, eye[1] - 6, 19, 7, 0.15], mouth: [eye[0] + 13, eye[1] + 19, 15, 7.5, 0], skin: '#7a8b74' }); };
   add('turtle-peek', 104, 96, 44, 40, turtleHead([0, 190, 255, 198], [[150, 62], [172, 44], [200, 36], [236, 44], [256, 80], [250, 118], [214, 130], [176, 128], [156, 170], [128, 170], [132, 100]], -84, -20, [52, 23]), 'only its head and neck, looking up at him');
   add('turtle-peek-wide', 104, 104, 44, 48, turtleHead([507, 190, 265, 218], [[176, 40], [190, 6], [236, -2], [266, 20], [266, 90], [240, 118], [206, 116], [184, 150], [120, 160], [118, 104]], -78, 4), 'only its head and neck: the yawn');
   add('turtle-calm', 160, 110, 80, 10, turtle(false), 'asleep in the sun, its shell flat enough to stand on');
@@ -174,6 +183,8 @@ const out = await page.evaluate(async (src) => {
     for (const [x, y, w] of [[-148, 34, 30], [-96, 20, 24], [96, 21, 20], [142, 36, 26]]) { g.beginPath(); g.moveTo(X + x - w, y + 8); g.quadraticCurveTo(X + x - w * 0.5, y - 9, X + x, y - 7); g.quadraticCurveTo(X + x + w * 0.6, y - 9, X + x + w, y + 7); g.quadraticCurveTo(X + x + w * 0.5, y + 3, X + x + w * 0.2, y + 9); g.quadraticCurveTo(X + x - w * 0.3, y + 3, X + x - w, y + 8); g.closePath(); g.fill(); g.stroke(); }
     g.strokeStyle = '#6f8a4c'; g.lineWidth = 2.6; for (const [x, y, l] of [[-154, 44, 34], [-146, 46, 22], [150, 46, 30], [158, 50, 18]]) { g.beginPath(); g.moveTo(X + x, y); g.quadraticCurveTo(X + x + 4, y + l * 0.5, X + x - 1, y + l); g.stroke(); }
   }, 'a pale claw-worn mangrove root bending over the water on its prop roots: his hands go on its underside');
+  add('foam', 84, 34, 42, 30, (g) => { g.beginPath(); g.moveTo(2, 33); const tops = [[8, 20], [17, 10], [27, 17], [37, 3], [48, 14], [58, 7], [68, 18], [77, 14], [82, 33]]; let px = 2; for (const [x, y] of tops) { g.quadraticCurveTo((px + x) / 2 - 2, y - 5, x, y + (x > 80 ? 0 : 7)); px = x; } g.fillStyle = '#eef5f2'; g.fill(); g.strokeStyle = 'rgba(35,43,46,0.7)'; g.lineWidth = 2; g.lineJoin = 'round'; g.stroke(); g.strokeStyle = 'rgba(120,146,150,0.75)'; g.lineWidth = 2; for (const [x, y] of [[20, 24], [38, 18], [57, 23], [70, 27]]) { g.beginPath(); g.arc(x, y, 5, 3.5, 5.9); g.stroke(); } }, 'white water breaking over a back as it goes under NOW');
+  add('tail', 74, 92, 37, 14, (g) => { g.lineJoin = 'round'; g.beginPath(); g.moveTo(28, 92); g.bezierCurveTo(30, 62, 26, 52, 12, 40); g.bezierCurveTo(-4, 24, 12, 4, 37, 6); g.bezierCurveTo(62, 4, 78, 24, 62, 40); g.bezierCurveTo(48, 52, 46, 62, 48, 92); g.closePath(); g.fillStyle = '#7c8886'; g.fill(); g.strokeStyle = INK; g.lineWidth = 3.2; g.stroke(); g.strokeStyle = 'rgba(40,46,46,0.4)'; g.lineWidth = 2; for (const d of [-1, 0, 1]) { g.beginPath(); g.moveTo(37 + d * 15, 16 + Math.abs(d) * 4); g.quadraticCurveTo(37 + d * 9, 30, 37 + d * 3, 44); g.stroke(); } }, 'her tail, a round paddle, up out of the water as she goes under nose first');
   // packed in rows
   const W = 2048, P = 4, pos = {}; let x = 0, y = 0, row = 0;
   for (const [n, f] of Object.entries(F).sort((a, b) => b[1].h - a[1].h)) { const w = Math.ceil(f.w * D), h = Math.ceil(f.h * D); if (x + w > W) { x = 0; y += row + P; row = 0; } pos[n] = { x, y, w, h }; x += w + P; row = Math.max(row, h); }
