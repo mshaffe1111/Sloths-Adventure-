@@ -220,7 +220,7 @@ export const WAYSIDE: Record<number, WorldWay> = {
       6: flicker('start', 'Don\'t look at me. Look where I\'m lighting.'),
       7: petal('half', 'The sealed note sits in the satchel. He doesn\'t touch it. He knows exactly where it is.'),
       8: petal('near', 'He saves Dot\'s spot. Flicker takes it. Roomy, for a firefly.'),
-      9: pokey('start', 'Blackwater. Dot would have a name for it. Something rude. I\'m trying to think of one for her.'),
+      // (9: none. 6-9 is hand-made, direct/level69.ts, and says it itself as he comes under the dark lid; the lead, 12-23)
     },
     hurt: [
       hDot('The water\'s watching. Don\'t give it anything to talk about.', 1, 5),

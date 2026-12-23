@@ -586,7 +586,12 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["way.6-6", "6-6", "wayside", "story", "Don't look at me. Look where I'm lighting.", "Don't look at me. Look where I'm lighting.", null, null, null],
   ["way.6-7", "6-7", "wayside", "story", "The sealed note sits in the satchel. He doesn't touch it. He knows exactly where it is.", "He doesn't touch the sealed note. He knows exactly where it is.", null, null, null],
   ["way.6-8", "6-8", "wayside", "story", "He saves Dot's spot. Flicker takes it. Roomy, for a firefly.", "He saves Dot's spot. Flicker takes it. Roomy, for a firefly.", null, null, null],
-  ["way.6-9", "6-9", "wayside", "story", "Blackwater. Dot would have a name for it. Something rude. I'm trying to think of one for her.", "Blackwater. Dot would call it something rude. I'm working on one.", null, null, null],
+  // (6-9 "Blackwater", direct/level69.ts: the lead's words, 12-23, briefs-1223/direct-69.txt and his rulings of 1:20 PM; the aside of the old 6-9 is its first line now)
+  ["say.6-9.name", "6-9", "stage hint", "story", "Blackwater. Dot would call it something rude. I'm working on one.", "Blackwater. Dot would call it something rude. I'm working on one.", null, null, null],
+  ["say.6-9.first", "6-9", "stage hint", "story", "I'll go first. Don't watch me do it.", "I'll go first. Don't watch me do it.", null, null, null],
+  ["say.6-9.shaft", "6-9", "stage hint", "story", "You can't see me in this. I'm still here.", "You can't see me in this. I'm still here.", null, null, null],
+  ["say.6-9.help", "6-9", "stage hint", "story", "I'm helping.", "I'm helping.", null, null, null],
+  ["say.6-9.fruit", "6-9", "stage hint", "story", "There it is.", "There it is.", null, null, null],
   ["way.7.hurt0", "", "wayside", "story", "He tells the ruins \"I'm fine.\" Nobody argues. Flicker blinks.", "He tells the ruins \"I'm fine.\" Nobody argues. Flicker blinks.", null, null, null],
   ["way.7.hurt1", "", "wayside", "story", "A stone face watched him fall. It has seen slower.", "A stone face watched him fall. It has seen slower.", null, null, null],
   ["way.7.hurt2", "", "wayside", "story", "Don't tell Dot. She'd have so much to say about it. Tell her anyway.", "Don't tell Dot. She'd have so much to say. Tell her anyway.", null, null, null],
