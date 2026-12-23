@@ -393,6 +393,14 @@ test('light: he never comes into it, wherever Pokey swims in it; he paces its ed
     run(r, 300, {}, () => { assert.ok(q.x < a || q.x > b, `at ${q.x}`); near = Math.min(near, Math.abs(q.x - a), Math.abs(q.x - b)); });
     assert.ok(near < 40 && q.since < 0 && moments(r).includes(V_MOMENTS.lit), `${Math.round(near)} px from its edge`);
     assert.ok(r.p.swim, 'and he swims there');
+    // (a light that comes over him with nowhere to go, at a bank: he is gone under, no wake in it; and there again when it has passed)
+    const w = r.e as unknown as { openW: { hushed(x: number): boolean } }, was = w.openW.hushed.bind(w.openW);
+    w.openW.hushed = () => true;
+    run(r, 20, {});
+    assert.ok(q.there === 0 && q.tail === 0, `under the light ${q.there} of him, ${q.tail} of his wake`);
+    w.openW.hushed = was;
+    run(r, 60, {});
+    assert.ok((q.there as number) > 0.9, 'back when it has gone');
   });
 });
 

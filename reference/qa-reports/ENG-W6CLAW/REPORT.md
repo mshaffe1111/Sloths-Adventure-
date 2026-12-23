@@ -47,4 +47,11 @@ New: `grows` on a root and `stiltRoots` in a beat (LEVEL-BUILDER.md). 26 of 26 C
 Stills looked at: mid-climb-glide-*, mid-climb-storeys-*, and stilt-foot-water-and-wall-sideways (a stilt on ground, in clear, in gray, and a root out of a cliff: laid for
 the picture only, on no toy).
 Rough: code-drawn, like the rest of the Claw. A stilt's foot spreads about 80 px each way: near a bank's edge its toes hang over.
+Lock, 16 layouts, b7955e15c against 9dc08cb3: 102 of 102 stages unchanged, 3264 builds, 0 moved (logs/lock16-b7955e15-vs-9dc08cb3.txt).
 Found, not mine: toy 6-63, the kid bot, Easy, seed 7 fails here and on 86f9e3bbf alike (one rescue, at x 4179).
+
+## THE TREE AND ITS ROOT ARE ONE BODY, AND NO SPIKES IN THE SKY (12-23)
+Drawing only: one file, pieces/clawRootPiece.ts. A tree's foot runs out into the root both ways over about its own width, its bark's lines turning into the root's; the root
+is up to 9 px thicker under a tree. The spikes the lead saw in 6-2 were stumps 300 px tall: over 200 px a stump is now drawn as a tree, out of the picture; under it, broken
+off with pale wood on top. Before and after: stills/one-body-before-after-*.jpg (stumps laid for the picture only; no toy has them). moves-1-2-* and moves-3-4-* shot again.
+Rough: a tall stump's solid still ends at its `up`, so the picture is taller than the wood. No jump reaches it from the root; something higher could.

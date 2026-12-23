@@ -27,6 +27,8 @@ export interface DigRow {
   top: number;
   floor: number;
   holds?: DigHolds;
+  /** a wall, once it is dug and wholly under clear water: the day's last light falls through its hole, a shaft leaning up out of it to this side (mudArt.ts HOLE_LIGHT) */
+  light?: 'left' | 'right';
 }
 /** a row laid: its platform's id */
 export interface Dig extends DigRow { plat: number }
@@ -60,6 +62,14 @@ export function scooped(p: { x: number; y: number; width: number; height: number
   const d = (row.x1 - row.x0) / DIG.lumps;
   if (push === 1) p.x += d;
   p.width -= d;
+}
+
+/** how strongly the light stands in a dug hole now (0..1): none till the water's top is over the hole's, then in over this many px of it */
+export const LIGHT_IN = 60;
+export function holeLit(row: DigRow, left: number, water: ReadonlyArray<{ kind: string; x0: number; x1: number; y: number }>): { k: number; top: number } | null {
+  if (!row.light || left > 0) return null;
+  const w = water.find((q) => q.kind === 'clear' && q.x0 <= row.x0 && q.x1 >= row.x1 && q.y < row.top);
+  return w ? { k: Math.min(1, (row.top - w.y) / LIGHT_IN), top: w.y } : null;
 }
 
 /** the stage with all its mud dug, for whoever asks where he can get to (levelCheck.ts): any heap can be dug, from either side, at any time, and never comes back */
@@ -113,6 +123,7 @@ export function mudFaults(rows: readonly DigRow[], w: MudWorld): string[] {
     if (!r.id) bad.push(`${name} has no id`);
     if (rows.findIndex((q) => q.id === r.id) < i) bad.push(`${name}: its id is used twice`);
     if (!(wide > 0 && high > 0)) { bad.push(`${name}: x1 is over x0, and its floor under its top`); return; }
+    if (r.light !== undefined && (r.kind !== 'wall' || (r.light !== 'left' && r.light !== 'right'))) bad.push(`${name}: light '${r.light}': 'left' or 'right', and only in a wall's hole`);
     if (r.holds !== undefined && !DIG_HOLDS.includes(r.holds)) bad.push(`${name} holds '${r.holds}': ${DIG_HOLDS.join(', ')}`);
     for (const p of hard) if (p.x < r.x1 - 1 && p.x + p.width > r.x0 + 1 && p.y < r.floor - 1.5 && p.y + p.height > r.top + 1.5) { bad.push(`${name} has something hard in it (at x ${Math.round(p.x)}, y ${Math.round(p.y)}): opened, it would still be shut`); break; }
     if (r.kind === 'plug') {

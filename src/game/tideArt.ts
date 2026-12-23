@@ -7,7 +7,7 @@ import { trackAtlas } from './atlasLoader.ts';
 import type { FloatKind } from './tide.ts';
 import { DRY } from './tide.ts';
 import type { OpenWaterRow } from './openWater.ts';
-import { skyHourKey } from './skyHours.ts';
+import { skyHour, skyHourKey, thin } from './skyHours.ts';
 import { clearFoot, drawClearFront, drawMud, drawSand, grayFoot, WATER_FRAMES, type Bed, type WaterView } from './openWaterArt.ts';
 
 /** the floats' pictures: where on the sheet, how far down the picture its deck lies (a share of its height), how much wider than its floor it is drawn */
@@ -46,15 +46,17 @@ const PAINT: Record<TideFrame, (g: G, w: number, h: number) => void> = {
   },
   puddle(g, w, h) {
     const s = g.createRadialGradient(0, 0, 4, 0, 0, w / 2);
-    s.addColorStop(0, 'rgba(206, 232, 222, 0.85)'); s.addColorStop(0.7, 'rgba(150, 190, 186, 0.7)'); s.addColorStop(1, 'rgba(120, 150, 140, 0)');
+    // (what lies in it is the sky: the hour's, as in the clear water's top)
+    const c = skyHour()?.clear;
+    s.addColorStop(0, c ? thin(c[0], 0.85) : 'rgba(206, 232, 222, 0.85)'); s.addColorStop(0.7, c ? thin(c[1], 0.7) : 'rgba(150, 190, 186, 0.7)'); s.addColorStop(1, c ? thin(c[1], 0) : 'rgba(120, 150, 140, 0)');
     g.save(); g.translate(w / 2, h / 2); g.scale(1, h / w); g.fillStyle = s; g.beginPath(); g.arc(0, 0, w / 2, 0, 7); g.fill(); g.restore();
     g.strokeStyle = 'rgba(255, 255, 246, 0.8)'; g.lineWidth = 1.6; g.lineCap = 'round';
     for (const [x, y, l] of [[0.3, 0.4, 26], [0.52, 0.58, 34], [0.66, 0.36, 18]] as const) { g.beginPath(); g.moveTo(w * x, h * y); g.lineTo(w * x + l, h * y); g.stroke(); }
   },
   gush(g, w, h) {
     const path = (top: number, foot: number, end: number) => { g.beginPath(); g.moveTo(0, top); g.quadraticCurveTo(w * 0.62, top, end, h); g.lineTo(end - foot, h); g.quadraticCurveTo(w * 0.36, top + 46, 0, top + 46); g.closePath(); };
-    path(6, 78, w - 8); g.fillStyle = 'rgba(120, 196, 186, 0.92)'; g.fill();
-    path(16, 40, w - 26); g.fillStyle = 'rgba(190, 236, 222, 0.9)'; g.fill();
+    path(6, 78, w - 8); const c = skyHour()?.clear; g.fillStyle = c ? thin(c[1], 0.92) : 'rgba(120, 196, 186, 0.92)'; g.fill();
+    path(16, 40, w - 26); g.fillStyle = c ? thin(c[0], 0.9) : 'rgba(190, 236, 222, 0.9)'; g.fill();
     g.strokeStyle = 'rgba(255, 255, 250, 0.92)'; g.lineWidth = 3; g.lineCap = 'round';
     for (const [t, e] of [[8, 10], [22, 34], [36, 62], [46, 84]] as const) { g.beginPath(); g.moveTo(0, t); g.quadraticCurveTo(w * (0.62 - t / 170), t, w - e, h); g.stroke(); }
   },

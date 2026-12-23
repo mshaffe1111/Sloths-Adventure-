@@ -18,6 +18,8 @@ export interface SkyHour {
   pale?: number;
   edge: Rgba;
   wood: Rgba;
+  /** the world's own fireflies drift in this hour (scenery.ts): at dusk alone. By day there are none, and at night the only ones are those a level lays */
+  flies?: true;
   /** behind Pokey, soft (scenery.ts lanePool): light at every hour, so he is the dark shape on it and never stands in a smudge */
   pool: { col: string; a: number };
   clear: readonly [string, string, string, string];
@@ -50,7 +52,7 @@ export const SKY_HOURS: Readonly<Record<string, SkyHour>> = {
     sand: ['#e0955c', '#d4864a', '#bc723b', '#97582d'],
   },
   w6plum: {
-    earth: [92, 62, 102, 0.4], edge: [236, 170, 216, 0.38], wood: [134, 102, 150, 0.4], pool: { col: '#ffd6ec', a: 0.24 },
+    flies: true, earth: [92, 62, 102, 0.4], edge: [236, 170, 216, 0.38], wood: [134, 102, 150, 0.4], pool: { col: '#ffd6ec', a: 0.24 },
     clear: ['#e2bcf0', '#92b8ea', '#3f84c6', '#1f5292'], top: [[226, 186, 244, 0.5], [246, 226, 255, 0.78]], gray: ['#5a4a64', '#463950', '#2d2536'],
     sand: ['#e6c2d8', '#cfa0c0', '#a87aa0', '#7c567c'],
   },
@@ -87,6 +89,8 @@ export function setSkyHour(stem: string | null): void { now = stem !== null && S
 export const skyHour = (): SkyHour | null => now?.hour ?? null;
 /** its name, for what keeps a baked picture ('' : none) */
 export const skyHourKey = (): string => now?.stem ?? '';
+/** a #rrggbb with an opacity of its own */
+export const thin = (hex: string, a: number): string => `rgba(${[1, 3, 5].map((k) => parseInt(hex.slice(k, k + 2), 16)).join(', ')}, ${a})`;
 export const css = (c: Rgba, k = 1): string => `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${+(c[3] * k).toFixed(3)})`;
 
 let keep: HTMLCanvasElement | null = null;
