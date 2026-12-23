@@ -1,6 +1,7 @@
 # 7-7 "HEAVY SLEEPER", with edges: the plan (DIRECT-54, Wed 12-23). Paper; ENG-W6HERD builds rooms 1 and 2 in gray
 
 **Ruled by the lead, 3:29 and 3:43 PM:** he LEANS, with his whole body; he can't pull; off an edge a stone lies a floor lower and never comes up. The question of every room: *which one, and off which edge?* The catch comes once, near the end. A wrong promise undoes THAT ROW, not the room. Kept from SCOUT-W7's plan (PLAN-77, t-w7-scout): no hearts, the arms, the bear, the face in the tree, the laugh (at once on Easy, after 4 s on Normal).
+**Ruled 4:17 PM: 7-7 is OUTSIDE.** No walls left and right and no frame: ruins on a slope in gold light, the valley behind. Where the solver needs a wall (the sides of every room) stands a tree trunk or a tall stone. The first thing and the last (the hand; the slope and the arms) at the usual size, Pokey 79; the view opens for the rooms.
 Pictures: `rooms.png`, `end.png`. The rooms in px: `rooms.json`. **CHECKED** = my solver says so (`models/lev.py`, answers in `rooms.txt`). **SUM** = reckoned. All else is a GUESS; nobody has played it.
 
 ## The one thing a child says

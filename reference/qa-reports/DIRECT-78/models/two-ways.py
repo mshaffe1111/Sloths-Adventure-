@@ -56,13 +56,13 @@ pok(170,legs[0]+160);sen(560,legs[0]+80)
 cx,cy=X(320),Y(TOP+70);d.ellipse((X(120),cy-16,X(520),cy+20),outline='#ffe2a6',width=4)
 for i,x in enumerate((75,130,185,240,400,455,510,565)):friend(x,TOP+(110 if 0<i<7 else 60),'#ffe2a6')
 friend(215,TOP+10,'#ffe2a6');friend(425,TOP+10,'#ffe2a6');pok(320,TOP);
-T=[(TOP+240,'THE TOP','Both ways come out at the two ends of one bench. Now both','halves of the wall are one picture: ten friends round a table,','all talking, and a gap. He stands in it. He turns to tell','somebody. And the sentry is there. A breath. The moss goes up. VERY.'),
+T=[(TOP+240,'THE TOP','Both ways come out at the two ends of one bench. Now both','halves of the wall are one picture: ten friends round a table,','all talking, and a gap. He stands in it. He turns to tell','somebody. And the sentry is there. The moss goes up. VERY.'),
 (legs[2]+470,'LEG 3, the hard one','All of it in view from the crossing.','The last storey has no window: here he is alone.'),
 (land[1]+100,'CROSSING 2','Again. Now he knows both.'),
 (legs[1]+470,'LEG 2, three storeys','Now each way needs something from the other.'),
-(land[0]+100,'CROSSING 1','Stay, or change. The sentry comes through too, and lifts','his moss. From here both next legs are in view, whole.'),
+(land[0]+100,'CROSSING 1','Stay, or change. The sentry crosses too, on his own way.','From here both next legs are in view, whole.'),
 (legs[0]+470,'LEG 1','Each way teaches its one thing.','THE WINDOWS: he sees the sentry on the other way, the petals','over there, and the other half of the picture on the wall:','out here one friend points, in there is what he points at.'),
-(110,'THE FOOT','Two doors. A leaf blows out of one, the other is dark.','He takes one; a breath later the sentry takes the other.')]
+(110,'THE FOOT','Two doors. A leaf blows out of one, the other is dark.','He takes one, the sentry the other.')]
 for hh,t,*w in T:
     y=Y(hh);d.text((640,y),t,font=F(18,1),fill=INK)
     for i,l in enumerate(w):d.text((640,y+25+i*19),l,font=F(14),fill=INK)
