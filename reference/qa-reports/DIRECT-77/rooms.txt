@@ -1,0 +1,94 @@
+1 TWO EDGES
+   . . . . . . . .
+   . . . L . . . .
+   . . # # # # . .
+   . . . . . . . .
+   * . . . . . . .
+   # # # # # # # #
+   the way: little (3,4) left 3, off the edge
+   wrong instead of row 1: little (3,4) right 2; little (3,4) right 4, off the edge
+   rows 1, shortest ways 1, places 6, of them spoiled 2; quick 5 s, child 7 s; rows lost: trying anything 1.0, a child 0.3, a grown-up 0.1
+2 A FLOOR
+   . . . . . . . .
+   . L . . . . . .
+   # # # # . . . .
+   . . . . . . . .
+   . . . . . S . *
+   # # # # . # # #
+   the way: big (5,1) left 1, off the edge; little (1,4) right 4, off the edge; little (5,1) right 2
+   wrong instead of row 1: little (1,4) right 3, off the edge; little (1,4) left 1
+   wrong instead of row 2: little (1,4) left 1
+   wrong instead of row 3: little (5,1) left 5
+   rows 3, shortest ways 1, places 24, of them spoiled 11; quick 15 s, child 22 s; rows lost: trying anything 3.7, a child 0.8, a grown-up 0.3
+3 ON HIS BACK
+   . . . . . . . .
+   . . . . S . L .
+   . . . . # # # #
+   . . . . . . . .
+   . . . . . . . .
+   # . # # # * # #
+   # # # # # # # #
+   the way: big (4,5) left 2, off the edge; big (2,2) left 1, off the edge; little (6,5) left 4, off the edge; little (2,2) right 3, off the edge
+   wrong instead of row 1: little (6,5) right 1; little (6,5) left 1
+   wrong instead of row 2: little (6,5) right 1; little (6,5) left 3, off the edge
+   wrong instead of row 3: little (6,5) right 1
+   wrong instead of row 4: little (2,2) left 2
+   rows 4, shortest ways 1, places 18, of them spoiled 6; quick 20 s, child 29 s; rows lost: trying anything 5.6, a child 1.2, a grown-up 0.4
+4 HE GOES ALONE
+   . . . . . . . .
+   . . . . . L . .
+   . . . . # # # .
+   . . . . . . . .
+   . . . . . . . .
+   . # # # . . . .
+   . . . . . . . .
+   . . * . . . . .
+   # # # # # # # .
+   # # # # # # # #
+   the way: little (5,8) left 3, off the edge; little (2,5) right 3, off the edge; little (5,2) left 3
+   wrong instead of row 1: little (5,8) right 1; little (5,8) right 2, off the edge
+   wrong instead of row 2: little (2,5) left 1; little (2,5) left 2, off the edge
+   wrong instead of row 3: little (5,2) right 1; little (5,2) right 2, off the edge
+   rows 3, shortest ways 1, places 13, of them spoiled 5; quick 15 s, child 22 s; rows lost: trying anything 3.1, a child 0.8, a grown-up 0.3
+5 THE OTHER WAY
+   . . . . . . . .
+   . . L . S . . .
+   . . # # # . . .
+   . . . . . . . .
+   * . . . . S . .
+   # . # . # # # #
+   # # # # # # # #
+   the way: big (5,2) left 2, off the edge; big (4,5) right 2, off the edge; big (6,2) left 5, off the edge; little (2,5) left 2, off the edge
+   wrong instead of row 1: little (2,5) left 1, off the edge; big (4,5) right 2, off the edge
+   wrong instead of row 2: little (2,5) left 1, off the edge
+   wrong instead of row 3: little (2,5) left 1, off the edge
+   wrong instead of row 4: -
+   rows 4, shortest ways 1, places 36, of them spoiled 24; quick 20 s, child 30 s; rows lost: trying anything 5.7, a child 1.1, a grown-up 0.3
+6 THE WHOLE ROAD
+   . . . . . . . .
+   . L . S . . . .
+   # # # # # . . .
+   . . . . . . . .
+   . . . . . . S .
+   . . . . . # # #
+   . . . . . . . .
+   * . . . . . . .
+   # . # # . # # #
+   # # # # # # # #
+   the way: big (6,5) left 2, off the edge; big (3,8) right 3, off the edge; big (6,5) left 3, off the edge; little (1,8) right 5, off the edge; big (3,2) left 2, off the edge; little (6,5) left 3, off the edge; little (3,2) left 3
+   wrong instead of row 1: little (1,8) right 1; little (1,8) left 1; big (3,8) right 2, off the edge
+   wrong instead of row 2: little (1,8) right 1; little (1,8) left 1
+   wrong instead of row 3: little (1,8) right 4, off the edge; little (1,8) left 1
+   wrong instead of row 4: little (1,8) left 1
+   wrong instead of row 5: little (6,5) right 1; little (6,5) left 2, off the edge
+   wrong instead of row 6: little (6,5) right 1
+   wrong instead of row 7: little (3,2) right 4
+   rows 7, shortest ways 2, places 160, of them spoiled 100; quick 37 s, child 53 s; rows lost: trying anything 14.7, a child 2.5, a grown-up 0.8
+rows 22; the rooms alone: quick 111 s, child 164 s without a lost row
+
+2 A FLOOR without one big one: STUCK, as it should be
+3 ON HIS BACK without one big one: STUCK, as it should be
+5 THE OTHER WAY without one big one: STUCK, as it should be
+5 THE OTHER WAY without one big one: STUCK, as it should be
+6 THE WHOLE ROAD without one big one: STUCK, as it should be
+6 THE WHOLE ROAD without one big one: STUCK, as it should be
