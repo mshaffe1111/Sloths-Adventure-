@@ -6844,7 +6844,9 @@ export class GameEngine {
     p.walkCycle += Math.abs(q.vx) * dt * 0.08;
     Object.assign(p, { x: q.x, y: q.y, vx: q.vx, vy: 0, grounded: false });
     this.clawFrom = { x: p.x, y: p.y };
+    p.clawTurn = this.claw.mode === 'under' ? undefined : this.claw.to > 0 ? this.claw.u : 1 - this.claw.u;
     if (!q.event) return true;
+    p.clawTurn = undefined;
     this.claw = null;
     p.hanging = false;
     if (q.event === 'top') {
