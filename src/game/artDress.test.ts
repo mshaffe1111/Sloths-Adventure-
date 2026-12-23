@@ -123,8 +123,8 @@ test('Worlds 1 and 6: their stages wear dressing sets, two stages in a row never
     setLayoutVariant(1);
     try { return generateStage({ ...cfg(id), unlocked: true }, 'normal') as unknown as { platforms: unknown; proto?: { dress?: Array<{ n: string }> }; dress?: Array<{ n: string }> }; } finally { setLayoutVariant(null); }
   };
-  // (the second pair was World 5's until all its stages were laid by hand, 12-22: those wear no set, so the next world's first two)
-  for (const ids of [['1-8', '1-9'], ['6-1', '6-2']]) {
+  // (the second pair was World 5's until all its stages were laid by hand, 12-22: those wear no set, so the next world's; 6-2 was, 12-23, so two after it)
+  for (const ids of [['1-8', '1-9'], ['6-3', '6-4']]) {
     const looks = ids.map((id) => {
       const st = built(id);
       const ds = st.proto?.dress ?? st.dress ?? [];

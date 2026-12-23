@@ -39,9 +39,9 @@ function played(id: string, variant: number, easy: boolean): Played {
   }
 }
 
-test('gen2 builds World 6 but 6-8, World 7 but its ascents (7-2, 7-4, 7-8), and World 8 but 8-4, 8-7 and 8-10, each from the kit its 16 shipped rolls were curated on', () => {
-  assert.deepEqual(Object.keys(GEN2_STAGES).sort(), ['6-1', '6-2', '6-3', '6-4', '6-5', '6-6', '6-7', '6-9', '7-1', '7-3', '7-5', '7-6', '7-7', '7-9', '8-1', '8-2', '8-3', '8-5', '8-6', '8-8', '8-9']);
-  for (const id of ['5-7', '5-8', '5-9', '6-8', '7-2', '7-4', '7-8', '7-10', '8-4', '8-7']) assert.equal(isGen2Stage(lv(id)), false, id);
+test('gen2 builds World 6 but 6-2 and 6-8, World 7 but its ascents (7-2, 7-4, 7-8), and World 8 but 8-4, 8-7 and 8-10, each from the kit its 16 shipped rolls were curated on', () => {
+  assert.deepEqual(Object.keys(GEN2_STAGES).sort(), ['6-1', '6-3', '6-4', '6-5', '6-6', '6-7', '6-9', '7-1', '7-3', '7-5', '7-6', '7-7', '7-9', '8-1', '8-2', '8-3', '8-5', '8-6', '8-8', '8-9']);
+  for (const id of ['5-7', '5-8', '5-9', '6-2', '6-8', '7-2', '7-4', '7-8', '7-10', '8-4', '8-7']) assert.equal(isGen2Stage(lv(id)), false, id);
   for (const id of Object.keys(GEN2_STAGES)) {
     const e = GEN2_SEEDS[id];
     assert.ok(e, `${id}: no curated rolls in seeds.ts`);

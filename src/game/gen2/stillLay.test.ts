@@ -165,7 +165,7 @@ function proveStill(name: string, st: Built): { zones: number; hides: number } {
   return { zones: watch.length, hides: bushes.length };
 }
 
-for (const [id, what] of [['6-2', "World 6's watched water"], ['8-2', "World 8's roosts"], ['8-1', "World 8's sleeping-bat run"]] as const) {
+for (const [id, what] of [['6-7', "World 6's watched water"], ['8-2', "World 8's roosts"], ['8-1', "World 8's sleeping-bat run"]] as const) {
   test(`${what} (${id}, as the game builds it, 6 rolls, both settings): every stretch is fair and the watcher's rule holds on it`, () => {
     let zones = 0;
     for (const d of ['normal', 'easy'] as const) for (let v = 1; v <= 6; v++) zones += proveStill(`${id} ${d} ${v}`, played(id, d, v)).zones;

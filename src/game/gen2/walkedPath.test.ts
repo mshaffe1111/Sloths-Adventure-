@@ -9,7 +9,7 @@
  *   D. on the played stage, every standing petal is counted exactly when it is inside its piece's walked span on a piece off no miss;
  *   E. a stage whose brief says petals LOW gets no arc, and a fill only over a stretch past Matt's 2 screens (the lead's ruling INT-10d).
  * F (planted): a stage with petals off the walked path: the door's count leaves them out; with the exclusion switched off the share asks
- * for more than every run passes (sealed). G: placement is main's again (6-2 holds main's 73).
+ * for more than every run passes (sealed). G: placement is main's again (6-4 holds main's 65; it was 6-2's 73 until 6-2 was laid by hand, 12-23).
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -137,10 +137,11 @@ test('F: 1-6 layouts 1-3 (Normal) hold petals off the walked path; the door asks
   }
 });
 
-// (G: placement is main's again. 6-2 layout 1 Normal holds main 73e7bed0's 73 petals: the walked-span lay had left 5, INT-10c 83)
-test('G: placement is main\'s lay: 6-2 layout 1 Normal holds main\'s 73 petals', () => {
-  const st = played('6-2', 'normal', 1);
-  assert.equal(st.collectibles.filter((c) => isPetal(c as never, st as never)).length, 73);
+// (G: placement is main's again. It was read on 6-2 (main 73e7bed0's 73 petals: the walked-span lay had left 5, INT-10c 83) until 12-23, when 6-2 was
+//  laid by hand; 6-4, the same sections, holds 65 on layout 1 Normal, read before and after that change)
+test('G: placement is main\'s lay: 6-4 layout 1 Normal holds main\'s 65 petals', () => {
+  const st = played('6-4', 'normal', 1);
+  assert.equal(st.collectibles.filter((c) => isPetal(c as never, st as never)).length, 65);
 });
 
 // (E, restated to the lead's ruling INT-10d 11-15 2:08 PM ET: Matt's 2-screen rule outranks 'low'. 'low' means few, never a bare stretch:

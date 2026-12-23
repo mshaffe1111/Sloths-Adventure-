@@ -34,7 +34,8 @@ import {
 import { W6_GROUND_SECTIONS, W6_MUD_GAPS, W6_THEME } from './w6Ground.ts';
 
 const LEVELS = generateAllLevels();
-const cfgOf = (id: string) => LEVELS.find((c) => c.id === id)!;
+// (6-2 is laid by hand since 12-23, direct/level62.ts, a sprint; what is proven here is the world's flat-water sections, built as the stealth stage they are for)
+const cfgOf = (id: string) => { const c = LEVELS.find((q) => q.id === id)!; return id === '6-2' ? { ...c, objectiveType: 'stealth' as const } : c; };
 const STAGES = ['6-2', '6-4', '6-5', '6-9'] as const;
 const SEEDS = Array.from({ length: 20 }, (_, i) => i + 1);
 const cache = new Map<string, Gen2Stage>();
