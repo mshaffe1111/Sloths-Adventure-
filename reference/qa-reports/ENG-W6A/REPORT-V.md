@@ -3,6 +3,18 @@
 Branch `t-eng-w6a`. **Code head: fefd3991fed39faa69681f21dc40df56cfb0482e.** Everything below was CHECKED by me; the head each run stood on is in its log's name, in `logs/`.
 For the level builder: `LEVEL-BUILDER-V.md`, one page. Play it: `#fixture=the-v`.
 
+## Since then: the four for 6-2 (0fb16ccdf74b7cb7f00c5b27cc36c87b16f9c621), on the base with the claw
+Built 10:46 to 11:01 AM ET. "When the claw joins" below is done, all four of it: going round a root is as good as creeping.
+| Asked | Built | Proof |
+|---|---|---|
+| (a) his check reads marked roots | a height that is neither safe nor clear is refused in words; a fruit may be knocked in from under one | tests |
+| (b) he gives the last fruit back | `gives`: up beside Pokey's ear in 1.7 s with no rings, held, sunk, gone; it cannot hurt | test; `v-gives-back`, `v-gives-back-upright` |
+| (c) he stopped when I stopped | the moment `v:stops`, once, never for one who only stood there; 1.8 s before his first rings | test |
+| (d) a wet underside looks wet | barnacles and drips; the dry one straw | `v-undersides`, `v-undersides-upright` |
+
+16 tests; **23 of 23 planted faults red** (four were green on the first run: tests too weak, tightened). Drawcheck, both shapes: 5.59 of 7.5 screens at worst. Bots, seed 1: 9 of 9.
+**Weak spot:** the drawcheck and the bots ran on 9f2441b66; since then a swimmer's thumb at a wall changed, and tests.
+
 ## Worst first
 - **The 531 test files that import something I touched have NOT been run on the V's code,** only on e7125abd8 before it (`REPORT.md`). The V's own 13 and the other water tests have.
 - **The lock and the other five toys' bots ran on 856435ac7,** three commits before the head. Since then only the V's running piece, pictures and tests changed, and a light's `'none'`.

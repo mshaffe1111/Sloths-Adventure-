@@ -19,7 +19,7 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 import { layDirect, type DirectLayout } from './direct/lay.ts';
 import { threadFixtureConfig, threadFixtureFor, threadFixtureLevel } from './threadFixtureStage.ts';
 import { V_AT, V_TOY, vRow, vToyLayout } from './direct/theVHarness.ts';
-import { hangOf, inMud, MUD_OFF, standFor, TOES, V, V_MOMENTS, type VRow } from './theV.ts';
+import { hangOf, inMud, MUD_OFF, pokeTimes, standFor, TOES, V, V_MOMENTS, type VRow } from './theV.ts';
 import { paintV, V_FRAMES, type VFrame } from './theVArt.ts';
 import { ROPE_FRAMES } from './heroRopeData.ts';
 import { ROPE_K } from './heroRope.ts';
@@ -211,9 +211,15 @@ test('under a marked root (clawRoot.ts): still, an inch short for as long as he 
       const c = at(mid, 784 - 138 - 38 - 2);
       assert.ok(until(c, 60, {}, () => c.p.grounded) >= 0);
       const q = piece(c).now[2];
-      until(c, 400, {}, () => q.phase === 'rings' && q.u > 0.72);
-      assert.ok(until(c, 40, { down: true }, () => c.p.invincibleTimer > 0) >= 0, `${s}: going round it as the spear comes, it has him`);
+      until(c, 400, {}, () => q.phase === 'rings' && q.since > pokeTimes(s === 'easy').rings - 0.3);
+      let turn = 1;
+      assert.ok(until(c, 40, { down: true }, () => { if (c.p.invincibleTimer <= 0) turn = c.p.clawTurn ?? 1; return c.p.invincibleTimer > 0; }) >= 0, `${s}: going round it as the spear comes, it has him`);
+      assert.ok(turn < 0.95, `${s}: while he goes round, not after (${turn.toFixed(2)})`);
     }, layout());
+    // (a fruit he can knock in only from under it)
+    const fed = (up: number) => { const L = layout()(s), T = vRow(s), v = L.beats[2].theV![0]; L.beats[2].theV = [{ ...v, fruit: [{ x: (T.hang[0] + T.hang[1]) / 2, up }] }]; return () => layDirect(threadFixtureLevel(V_TOY), L, s); };
+    assert.doesNotThrow(fed(90));
+    assert.throws(fed(150), /hangs 150 px over the water: no root near it to knock it down from/);
     assert.throws(() => layDirect(threadFixtureLevel(V_TOY), layout(126)(s), s), /under the marked root at x \d+ his hands are 126 px over the water: 130 to 142 .* or 152 and more/);
   }
 });
@@ -249,6 +255,8 @@ test('feed him: he goes and eats as long as the row says, burps, and only then p
       run(r, 6, {});
       run(r, 3, { left: true });
       assert.equal(q.fruit[0].state, 'hang');
+      // (as one he has met before: the wait before the first poke of all would hide the rest after the burp)
+      (piece(r) as unknown as { noticed: boolean }).noticed = true;
       r.frame({ punch: true });
       assert.ok(until(r, 40, {}, () => q.fruit[0].state === 'in') >= 0, `${s}: knocked in`);
       assert.ok(until(r, 120, {}, () => q.mode === 'eat') >= 0, `${s}: he goes to it`);
@@ -284,6 +292,47 @@ test('cross: two in a row with 1.2 s between them, then a rest; never on Easy', 
       assert.equal(r.p.hp, r.p.maxHp ?? r.p.hp, `${s}: nothing had him`);
       if (s === 'easy') assert.ok(gaps.every((g) => g > V.pause.easy + 1.3), `Easy: one at a time, ${gaps.map((g) => g.toFixed(2))}`);
       else assert.ok(gaps[0] >= V.again - 0.05 && gaps[0] < V.again + 0.2 && gaps[1] >= V.pause.normal + 0.9 && gaps[2] < V.again + 0.2, `two, a rest, two: ${gaps.map((g) => g.toFixed(2))}`);
+    });
+  }
+});
+
+test('he stopped when Pokey stopped: noticed once, before his first poke, with time for a line; never when Pokey only stood there', () => {
+  setDifficulty('normal');
+  onToy(() => {
+    const T = vRow('normal'), r = at(T.dry[0] + 40, DRY), q = piece(r).now[0];
+    // (walking and stopping till he has once walked along)
+    run(r, 40, {});
+    let n = 0, first = -1, noticed = -1;
+    const each = () => { n++; if (first < 0 && q.since >= 0) first = n; if (noticed < 0 && moments(r).includes(V_MOMENTS.stops)) noticed = n; };
+    run(r, 34, { right: true }, each);
+    run(r, 240, {}, each);
+    assert.ok(noticed > 0 && first > noticed && (first - noticed) / 30 >= 1.5, `noticed at ${noticed / 30} s, his first rings at ${first / 30} s`);
+    const s = at(T.road2[0] + 100, LOW);
+    run(s, 200, {});
+    assert.ok(piece(s).now[1].since >= 0 || piece(s).now[1].t < 6, 'he pokes all the same');
+    assert.ok(!moments(s).includes(V_MOMENTS.stops), 'standing there from the first, nobody stopped with anybody');
+  });
+});
+
+test('he gives the last fruit back: on the bank, once, slowly, beside his ear, with none of the warning; it never hurts; then he is gone', () => {
+  for (const s of BOTH) {
+    setDifficulty(s);
+    onToy(() => {
+      const T = vRow(s), r = at(T.e[1] + 34, 765), q = piece(r).now[4], hp = r.p.hp;
+      let most = 0, was = 0, quick = 0, said = -1, n = 0;
+      assert.ok(until(r, 200, {}, () => q.at === 'give' && q.since >= 0) >= 0, `${s}: he comes`);
+      while (q.mode === 'give' && n++ < 300) { r.frame({}); quick = Math.max(quick, Math.abs(q.top - was) * 30); was = q.top; most = Math.max(most, q.top); if (said < 0 && moments(r).includes(V_MOMENTS.gives)) said = q.top; }
+      assert.ok(Math.abs(most - (784 - 770 + V.give.ear)) < 1 && quick < 160 && n / 30 > 4, `${s}: ${most} px up, at most ${Math.round(quick)} px/s, ${n / 30} s`);
+      assert.ok(said > most - 12, 'the line comes as it begins to sink');
+      assert.ok(q.mode === 'gone' && Math.abs(q.px - r.p.x) < 60 && r.p.hp === hp);
+      run(r, 120, {});
+      assert.equal(q.there, 0, 'gone');
+      // (he hops right through it: nothing)
+      const t = at(T.e[1] + 6, 765), k = piece(t).now[4];
+      until(t, 300, {}, () => k.top > 40);
+      put(t, k.px, 742);
+      run(t, 3, {});
+      assert.equal(t.p.hp, hp);
     });
   }
 });
@@ -343,6 +392,8 @@ test('the rows: every bad row throws, in words; the toy is right on both setting
     [/the fruit at x 760 would land on a root/, ({ r }) => (r.fruit = [{ x: 760, up: 62 }])],
     [/the fruit at x 645 hangs 160 px over the water: no root near it to knock it down from/, ({ r }) => (r.fruit = [{ x: 645, up: 160 }])],
     [/the fruit at x 1450 would fall on the mud/, ({ r }) => { r.mud = [{ x0: 1420, x1: 1490 }]; r.fruit = [{ x: 1450, up: 62 }]; }],
+    [/he gives the fruit back at x 1400, not on the bank within 60 px of his stretch/, ({ r }) => (r.gives = { x: 1400, floor: 714 })],
+    [/he gives the fruit back at x 1530, where no ground lies at y 700/, ({ r }) => (r.gives = { x: 1530, floor: 700 })],
     [/he prods 'calf' at x 2000, not in his stretch/, ({ r }) => (r.prods = { name: 'calf', x: 2000, from: 700 })],
   ];
   for (const [words, f] of bad) assert.throws(build(f), words);

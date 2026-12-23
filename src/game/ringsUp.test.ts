@@ -74,6 +74,13 @@ test('nothing starts before he is near enough to see it on an upright phone, and
     run(r, 5, {});
     assert.ok(Number.isNaN(w.clock[0]), 'gone: it waits');
   });
+  // (a row that says so goes round already as he comes to it, and is not forgotten sooner than another)
+  const far = (s: Setting): DirectLayout => { const L = ringsToyLayout(s); L.beats.forEach((b) => { if (b.rings) b.rings = b.rings.map((q, i) => (i || q.at === 'him' ? q : { ...q, from: 700 })); }); return L; };
+  onToy(() => {
+    const T = ringsRow('normal'), x = T.first[0] + T.g / 2, r = at(x - 680, 700), w = piece(r);
+    run(r, 10, {});
+    assert.ok(!Number.isNaN(w.clock[0]), 'from 700 px: it goes round');
+  }, far);
 });
 
 test('one mistake, one price: caught in the air over gray a heart and back on his root (Easy only back); on his feet a heart and he stays', () => {
@@ -137,6 +144,7 @@ test('the rows: every bad row throws, in words; the toy is right on both setting
     [/there is no gray water wide enough/, ({ r }) => (r.at = 610)],
     [/leaves 0\.48 s of quiet water after it, under 0\.9: no time to cross/, ({ r }) => (r.every = 2.5)],
     [/rings for 0\.5 s/, ({ r }) => (r.rings = 0.5)],
+    [/it starts from 100 px off: 230 to 900/, ({ r }) => (r.from = 100)],
     [/hangs 40 px over the water/, ({ r }) => (r.high = 40)],
     [/two warnings on one spot, at x 885 and 900, start 0\.6 s apart: 1\.2 s or more on Normal/, ({ r }) => { r.at = [885, 900]; r.turn = 0.6; }],
     [/two warnings on one spot, at x 885 and 900, start 1\.95 s apart: 2 s or more on Easy/, ({ r }) => { r.at = [885, 900]; r.turn = 1.5; }, 'easy'],
