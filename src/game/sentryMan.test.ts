@@ -100,6 +100,16 @@ test('ON A PIECE that sinks and comes up he goes with it and stays on it; a step
   for (const [h, over] of [[12, true], [20, false]] as const) { const S = [floor(1, 0, 300, 800), floor(2, 300, 700, 800 - h)], q = up([{ x: 100, floor: 800 }]); run(q, 5, { x: 600, y: 800 - h }, S); assert.equal(q.men[0].x > 320, over, `a step of ${h}: he is at ${q.men[0].x}`); if (over) assert.equal(q.men[0].y, 800 - h); }
 });
 
+test('Pokey in the air is still somebody to walk after: a hop, however high, does not stop them; a floor over them does', () => {
+  const P = [floor(1, 0, 900, 800)], m = up([{ x: 100, floor: 800 }]); run(m, 0.2, { x: 200, y: 800 }, P); const x = m.men[0].x; for (let i = 0; i < 45; i++) m.step(1 / 30, { x: 600, y: 640, grounded: false }, P); assert.ok(m.men[0].x > x + 150, `he has come ${(m.men[0].x - x).toFixed(0)} px`);
+  const n = up([{ x: 100, floor: 800 }]); for (let i = 0; i < 60; i++) n.step(1 / 30, { x: 600, y: 640, grounded: true }, P); assert.equal(n.men[0].x, 100);
+});
+
+test('A TILE IS NO PLACE TO STAND: Pokey stops so near past it that his friend\'s place would be on it: on it already he walks on over; before it, he stays before it', () => {
+  const P = [floor(1, 0, 900, 800)], tiles = [{ x0: 300, x1: 410, floor: 800, gone: false }];
+  for (const [x, ends] of [[340, 428], [200, 282]] as const) { const m = up([{ x, floor: 800 }]); m.tiles = tiles; run(m, 4, { x: 425, y: 800 }, P); assert.ok(Math.abs(m.men[0].x - ends) < 7, `from ${x} he stands at ${m.men[0].x.toFixed(0)}, not ${ends}`); }
+});
+
 test('THREE ON ONE PIECE with him: shoved up closer when the last lacks a little, never nearer than 22 px', () => {
   const P = [floor(1, 0, 900, 800)], him = { x: 780, y: 800 }, rows = [{ x: 200, floor: 800 }, { x: 300, floor: 800 }, { x: 400, floor: 800 }], last = (m: Sentries) => Math.min(...m.men.map((q) => q.x));
   const a = up(rows); run(a, 6, him, P); assert.ok(Math.abs(last(a) - (780 - 96)) < 13, `${last(a)}`); const edge = 780 - 13 - 72; run(a, 2, him, P, [edge, 900]); assert.ok(last(a) >= edge + 12, `the last at ${last(a).toFixed(0)}, the piece from ${edge}`);

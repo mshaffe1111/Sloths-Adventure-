@@ -42,3 +42,8 @@ export function drawPlate(g: G, h: HeavyHall): void {
   // (the size of their feet)
   for (const d of HEAVY.dents) { g.fillStyle = INK; g.beginPath(); g.ellipse(p.x0 + d - 8, y + 3.5, 7, 3, 0, 0, 7); g.ellipse(p.x0 + d + 9, y + 3.5, 7, 3, 0, 0, 7); g.fill(); }
 }
+/** one petal of Meeca's, coming down */
+export function drawHallPetal(g: G, x: number, y: number, t: number): void {
+  g.save(); g.translate(x, y); g.fillStyle = 'rgba(255, 236, 170, 0.45)'; g.beginPath(); g.arc(0, 0, 19, 0, 7); g.fill(); g.rotate(Math.sin(t * 5) * 0.5); g.beginPath(); g.moveTo(0, 13); g.bezierCurveTo(-15, 4, -13, -13, -3, -13); g.quadraticCurveTo(0, -9, 3, -13); g.bezierCurveTo(13, -13, 15, 4, 0, 13); g.closePath();
+  g.fillStyle = '#ef7fa6'; g.fill(); g.lineWidth = 2; g.strokeStyle = '#7c2346'; g.stroke(); g.beginPath(); g.moveTo(0, 10); g.lineTo(0, -5); g.lineWidth = 1.3; g.strokeStyle = 'rgba(124, 35, 70, 0.6)'; g.stroke(); g.restore();
+}
