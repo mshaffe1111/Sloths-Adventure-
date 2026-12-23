@@ -36,14 +36,14 @@ Floors 7 to 9 and 11 have two faces. On 7 and 8 one of them is the mess. On 11 i
 ## Floor by floor
 | Floor | Over him | Who is about | What is new | What he does with the two seconds |
 |---|---|---|---|---|
-| foot | | | 15 s: a path, a brown vine, her note in plain sight | |
+| foot | | | 24 s: a path, the first stone bird, the first rolled vine with her note in it (`OUTSIDE.md`) | |
 | 1 | F p p | | he hops, as in six worlds, and bumps. Then the face | runs for the petal it shook loose |
 | 2 | p p F | | the other way round | the same, once |
 | 3 | o p p | above, left | a hole nobody needs, corked before his eyes. **The cork can be knocked awake,** and its petal hangs right beside it | the petal; or he was quicker than the beetle |
 | 4 | p p F | behind him | no face shines | the petal, a body's width from the beetle's stone |
 | 5 | p F p | left, on his floor | it takes him along | keeps his place under the face, or goes down a storey, unhurt |
 | 6 HIGH | p F p | left | by accident: corked behind him, and the cork is a step | the petal |
-| outside | | | 45 s: vines on the wall's face, a creep, windows with somebody tidying behind them. FLAG | |
+| outside | | | 33 s, row by row in `OUTSIDE.md`: it lifts him, it lets go for him, it flies away from him | |
 | 7 | F p F | right | which hole is my way, and which my mess? | opens the other one |
 | 8 HIGH | F p F | both ends | THE TURN: a mess under the high face | two petals, out of its way |
 | 9 HIGH | F p F | both ends | he makes the mess from above, by treading | off the stone before it swings |
@@ -62,10 +62,10 @@ Floors 7 to 9 and 11 have two faces. On 7 and 8 one of them is the mess. On 11 i
 
 - **Stuck: never.** 640 climbs of 640, Easy with them. That is climbing, not a proof of every state; both shut-in floors were found by it at once.
 - **No standing over 5 s:** kept by all but the gaping one, who stands because he gapes. Floors 8 and 9: the longest is 3.7 s, where the first plan had about 11 s in all.
-- **In all:** foot 15, wall 23, outside 45, wall 25, bird 20: **2:08 for a quick hand.** Without 45 s outside it falls under two minutes.
+- **In all:** foot 24, wall 23, outside 33, wall 25, bird 20: **2:05 for a quick hand,** 74 s of it counted or measured.
 
-## It is still too kind in hearts, and I would leave it
-You asked for 3 costly falls for the child. I get 0 to 0.3. With the shove free, the paws on the rim and no fall he could not see, **there is hardly a way left to lose a heart here, and I think that is right for this level.** What it costs a child is TIME AND CHANGING HIS MIND: his hole is closed in front of him 1.4 to 2.7 times. If you want hearts, the honest place is floors 10 to 12: let the shove cost there, where he has known the beetle for six floors. I would not. Yours to rule.
+## Hearts (ruled by the lead, 12-23, 3 PM)
+The shove is free on all twelve floors. The walls' price is the hole closed in front of him: 1.4 for a child who knows the rules, 2.7 the first time. **The hearts are lost outside:** 0.75 to 1.0 for a child, counted without the petals (`OUTSIDE.md`).
 
 ## Missing pieces
 | Piece | First needed | Size |

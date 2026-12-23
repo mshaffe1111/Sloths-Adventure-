@@ -1,0 +1,18 @@
+// 7-2's OUTSIDE, a gray draft to count tries on (it stands in for 5-2 in a throw-away worktree; never laid in the game). HAVE pieces only: floors, trunks for vines, crumbling shelves that hold one breath.
+import type { DirectLayout, DirectLevel, Setting } from './lay.ts';
+const Y = 1700; const P = (process.env.P72 ?? '140,210,100,228,80,3,150').split(',').map(Number);
+export function outside(s: Setting): DirectLayout {
+  const easy = s === 'easy', hold = easy ? 2.5 : 2; let x = 0; const floors: any[] = [], climbs: any[] = [], flags: any[] = [], petals: any[] = [];
+  const solid = (w: number, y: number) => { floors.push({ x0: x, x1: x + w, y, style: 'moss_stone' }); x += w; }, crack = (w: number, y: number) => { floors.push({ x0: x, x1: x + w, y, thin: 40, style: 'moss_stone', crumble: true, crumbleAfter: hold }); x += w; }, shelf = (w0: number, y: number) => { const w = easy && w0 < 130 ? w0 + 35 : w0; floors.push({ x0: x, x1: x + w, y, thin: 40, style: 'moss_stone' }); x += w; }, gap = (w: number) => { x += easy && w > 150 ? w - 45 : w; };
+  // O1: the stone that lifts him (here its gap and its far stone alone; the lift is ENG-W7FACE's, counted there)
+  solid(420, Y); flags.push({ x: 90, floor: Y }); gap(P[0]); solid(300, Y); flags.push({ x: x - 60, floor: Y });
+  // O2: the rolled-up vines. A plain sill with the face that holds the roll; a hop; a cracked sill under the vine; up; three times. (Here the vines hang already: the roll is NEW.) Then a leap
+  let y = Y; for (let i = 0; i < P[5]; i++) { gap(i ? 70 : 110); if (i) shelf(130, y); gap(i ? P[6] : 0); crack(P[2], y); gap(50); climbs.push({ x, top: y - 250, bottom: y - 20 }); y -= 240; }
+  gap(70); shelf(120, y); gap(P[1]); shelf(200, y); flags.push({ x: x - 100, floor: y });
+  // O3: sills with a gap between each two, a small stone bird asleep on a petal at the far end of each
+  for (let i = 0; i < 6; i++) { gap(P[3] + [0, 10, 0, 10, 0, 0][i]); const h = y + [0, -30, 0, -40, 10, -20][i]; shelf(P[4], h); petals.push({ x: x - 24, floor: h, n: 1 }); } gap(P[3]);
+  solid(420, y);
+  return { width: x, height: 2000, spawn: { x: 60, floor: Y }, exit: { x: x - 120, floor: y }, waterY: 1880, beats: [{ name: 'outside', x0: 0, x1: x, floors, climbs, flags, petals } as any] };
+}
+export const LEVEL_52: DirectLevel = { id: '5-2', layouts: [{ normal: outside('normal'), easy: outside('easy') }] };
+export const MARKS_52: any = {}; export const SKY = 300;

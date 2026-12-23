@@ -1,0 +1,26 @@
+WHAT 5-2 COSTS: 72 plays, seeds 1-12, castBots' bots in the real engine, on the phone's touch layer
+
+== NORMAL ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 2, 25.6 s): 0, 0 s in all, 0% of the level
+2. TRIES LOST a play (hearts + falls + put-backs + storeys climbed again), the median
+   kid       1 (0-2)  target 2: TOO EASY; got there 12/12, put past a spot in 0; where: x 4266-4797 78% (soft fall, set back 7); x 3631-3727 22% (soft fall, set back 2)
+   adult     0 (0-1)  target 0 to 1: OK; got there 12/12, put past a spot in 0; where: x 4764-4791 100% (soft fall, set back 3)
+   child     1 (0-2); got there 12/12, put past a spot in 0; where: x 4258-4797 67% (soft fall, set back 8); x 3324-3324 17% (soft fall, set back 2); x 3952-4156 17% (soft fall, set back 2)  <- one spot takes more than half
+3. THE CRUX (kid and adult): x 4266-4797, 10 tries in 24 plays (soft fall, set back 10); 90% through the level; 10.4 s after the flag or the put-back
+4. THE LEAD'S BARS: PASS the slow child at most 8 tries, put past a spot in at most 1 play of 12; PASS the crux at 60% or later
+
+== EASY ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 9, 23 s): 0, 0 s in all, 0% of the level
+2. TRIES LOST a play (hearts + falls + put-backs + storeys climbed again), the median
+   kid       0 (0-1)  target 0 to 1: OK; got there 12/12, put past a spot in 0; where: x 4611-4682 75% (soft fall, set back 3); x 3630-3630 25% (soft fall, set back 1)
+   adult     0 (0-0); got there 12/12, put past a spot in 0
+   child     0 (0-2); got there 12/12, put past a spot in 0; where: x 4228-4682 60% (soft fall, set back 3); x 3626-3665 40% (soft fall, set back 2)
+3. THE CRUX (kid and adult): x 4611-4682, 3 tries in 24 plays (soft fall, set back 3); 93% through the level; 9.1 s after the flag or the put-back
+4. THE LEAD'S BARS: PASS Easy at most 35% straight, no run over 6 s
+k-140,210,100,228,80,3,150.json
+   normal/kid     plays 12 time 29 lost mean 0.75 worst 2 put past 0
+   normal/adult   plays 12 time 26.3 lost mean 0.25 worst 1 put past 0
+   normal/child   plays 12 time 38.7 lost mean 1.0 worst 2 put past 0
+   easy/kid       plays 12 time 24 lost mean 0.33 worst 1 put past 0
+   easy/adult     plays 12 time 24.4 lost mean 0.0 worst 0 put past 0
+   easy/child     plays 12 time 28.4 lost mean 0.42 worst 2 put past 0
