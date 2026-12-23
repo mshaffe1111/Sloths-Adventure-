@@ -26,6 +26,8 @@ import { ROPE_K } from './heroRope.ts';
 import { validateStage } from './levelCheck.ts';
 import { setDifficulty } from './difficulty.ts';
 import type { TheVPiece, VNow } from './pieces/theVPiece.ts';
+import { emptyGuideView, toScreenX, toScreenY, type GuideView } from './dotGuideView.ts';
+import { BUBBLE_TAG_H, cardOnDanger, cardOnWant, dangerRects, fallbackSafeArea, lawRects, placeBubble, pokeyRect, wantRects } from './dotGuidePerch.ts';
 
 type Setting = 'normal' | 'easy';
 const BOTH = ['normal', 'easy'] as const;
@@ -57,8 +59,13 @@ test('he strolls: seen first, a beat behind, slower than a run, stopping where P
     let first = -1, seen = -1;
     run(r, 100, {}, () => { if (first < 0 && q.since >= 0) first = q.t; if (seen < 0 && moments(r).includes(V_MOMENTS.seen)) seen = 1; });
     assert.ok(seen > 0 && q.there === 1, 'he is there to be seen');
-    until(r, 200, {}, () => q.mode === 'stroll' && Math.abs(q.v) < 5 && Math.abs(q.x - r.p.x) < 20);
-    assert.ok(Math.abs(q.x - r.p.x) < 20, `under him where he stands: ${Math.round(q.x)}, ${Math.round(r.p.x)}`);
+    // between two pokes he waits a little way behind; he runs in before the rings, never after them
+    until(r, 300, {}, () => q.since > 0);
+    until(r, 100, {}, () => q.since < 0);
+    assert.ok(until(r, 90, {}, () => Math.abs(q.v) < 5 && Math.abs(Math.abs(q.x - r.p.x) - V.aside) < 14) >= 0, `he waits ${Math.round(Math.abs(q.x - r.p.x))} px off`);
+    let ran = 0;
+    until(r, 200, {}, () => { ran = Math.max(ran, Math.abs(q.v)); return q.since >= 0; });
+    assert.ok(ran > V.speed && Math.abs(q.x - r.p.x) <= V.at + 2, `he ran in at ${Math.round(ran)} px/s, to ${Math.round(Math.abs(q.x - r.p.x))} px`);
     // a run leaves him behind; then he comes up again
     let far = 0, top = 0;
     run(r, 36, { right: true }, () => { far = Math.max(far, r.p.x - q.x); top = Math.max(top, Math.abs(q.v)); });
@@ -178,6 +185,29 @@ test('an inch short: hanging still it never has him, both settings, end to end; 
   // (heroRope.ts: the still picture's feet and the tucked one's, under the rope)
   const f = ROPE_FRAMES.f7, k = ROPE_FRAMES.f2;
   assert.ok(Math.abs((f.h - f.gy) * ROPE_K - TOES.down) < 3 && Math.abs((132 + (k.h - 132) * 0.5 - k.gy) * ROPE_K - TOES.up) < 3);
+});
+
+test('no card on his face, nor on the rings or the spear: one put down keeps off them, one lying there is seen, both shapes of the phone', () => {
+  setDifficulty('normal');
+  onToy(() => {
+    const T = vRow('normal'), H = 48;
+    for (const [how, sim, k] of [['on a root', at(T.road2[0] + 120, LOW), 1], ['hanging', hung((T.hang[0] + T.hang[1]) / 2).r, 2]] as const) for (const phase of ['rings', 'hang']) {
+      const q = piece(sim).now[k];
+      // (on a root he steps off the spot, or it has him)
+      if (phase === 'hang' && k === 1) sim.p.x += 40;
+      assert.ok(until(sim, 400, {}, () => q.phase === phase) >= 0);
+      for (const [w, h, zoom] of [[844, 390, 0.8], [390, 844, 0.89]] as const) {
+        const v: GuideView = Object.assign((sim.e as unknown as { guideView(o: GuideView): GuideView }).guideView(emptyGuideView()), { cssW: w, cssH: h, zoom });
+        v.camX = v.px - (w * (w > h ? 0.4 : 0.3)) / zoom; v.camY = v.py - (h * (w > h ? 0.55 : 0.52)) / zoom;
+        const wide = Math.min(260, w - 60), face = [q.px + q.side * 25, q.w.y + q.near + 38] as const, name = `${how}, ${phase}, ${w}x${h}`;
+        assert.ok(cardOnDanger(v, toScreenX(v, face[0]) - wide / 2, toScreenY(v, face[1]) - H / 2, wide, H), `${name}: a card on his face is seen`);
+        const c = placeBubble(toScreenX(v, sim.p.x), toScreenY(v, sim.p.y - 90), wide, H, fallbackSafeArea(w, h), [...dangerRects(v, []), pokeyRect(v)], ['above', 'left', 'right', 'below'], 26, [pokeyRect(v, 24)], 26, pokeyRect(v, 24), lawRects(v, [], 24), [], [], wantRects(v, []));
+        const over = (x: number, y: number) => { const sx = toScreenX(v, x), sy = toScreenY(v, y); return sx > c.x && sx < c.x + wide && sy > c.y - BUBBLE_TAG_H && sy < c.y + H; };
+        assert.ok(!over(face[0], face[1]) && !over(q.px, q.w.y) && !over(q.px, q.w.y - 40) && !over(sim.p.x, sim.p.y - 40), `${name}: one put down is off all of it`);
+        assert.ok(cardOnWant(v, toScreenX(v, sim.p.x) - wide / 2, toScreenY(v, face[1]) - H / 2, wide, H));
+      }
+    }
+  });
 });
 
 test('feed him: he goes and eats as long as the row says, burps, and only then pokes; put back at his flag, the fruit hangs there again', () => {

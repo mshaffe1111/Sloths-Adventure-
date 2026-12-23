@@ -1,6 +1,7 @@
 /**
- * theV — SOMEBODY UNDER THE GRAY (World 6, ENG-W6A): he is never seen. A V on the water keeps step under Pokey, a beat behind, slow to turn; it
- * stops when he stops; a small cough; then rings for a second (ringsUp.ts, the world's one warning) and a spear, straight up and down again.
+ * theV — SOMEBODY UNDER THE GRAY (World 6, ENG-W6A): he is never seen out of it. A V on the water keeps step with Pokey, a beat behind, slow to turn; it
+ * stops when he stops; a small cough; then it runs in under him: rings for a second (ringsUp.ts, the world's one warning), a dark shape under them with
+ * two eyes looking up, and a spear, straight up and down again. The spear is HIS: nobody may take it for a thing that grows.
  *   reach    how high the spear comes over the water, one height for the whole stretch. Bark under it is wet and barnacled, bark over it dry
  *   mud      thick under a root: he cannot get in there, and stands at the empty end nearest; what is over the mud he cannot reach
  *   fruit    knocked into the gray, he hurries to it and eats, for as long as the level says; the burp is the sign that he is back
@@ -19,6 +20,8 @@ import { lightReach } from './waterLight.ts';
 export const V = {
   /** his stroll and his hurry to a fruit (px/s), how he gathers speed (px/s²), how long he takes to turn round (s): a run (285) leaves him behind */
   speed: 165, hurry: 300, acc: 520, turn: 0.4,
+  /** between two pokes he keeps this far behind him (px); then he RUNS IN, this long before (s): the ripples come to the spot, and the rings after them */
+  aside: 84, runIn: 0.5,
   /** he pokes from this near (px), standing still, and never sooner than this after Pokey came into the stretch or was put back (s) */
   at: 24, first: 1.4,
   /** the rest between two pokes (s), and where he can see it will not reach */
