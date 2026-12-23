@@ -387,6 +387,19 @@ test('he is there to give it: from a good way short of the bank he leaves his fr
   }
 });
 
+test('one who lands well in on the bank is given it too, where the row says how far (`near`): on the land side alone; unset, only by the place', () => {
+  for (const s of BOTH) for (const near of [180, undefined]) {
+    setDifficulty(s);
+    const layout = (q: Setting): DirectLayout => { const L = vToyLayout(q), T = vRow(q), b = L.beats[L.beats.length - 1]; b.water = b.water!.map((w) => ({ ...w, lights: undefined })); b.theV = [{ ...b.theV![0], fruit: undefined, gives: { x: T.e[1] + 34, floor: 770, ...(near ? { near } : {}) } }]; return L; };
+    onToy(() => {
+      const T = vRow(s), g = T.e[1] + 34, given = (x: number) => { const r = at(x, 765), q = piece(r).now[4]; until(r, 60, {}, () => q.given); return q.given; };
+      assert.equal(given(g + 166), !!near, `${s}, near ${near}: landed 166 px in`);
+      assert.equal(given(g + 200), false, 'further in than the row says');
+      assert.ok(given(g + 40), 'by the place, as ever');
+    }, layout);
+  }
+});
+
 test("had by the spear a few times, Dot's help is about him: hang still, or watch for rings; never a jump's; both settings the same", () => {
   for (const s of BOTH) {
     setDifficulty(s);
@@ -491,6 +504,7 @@ test('the rows: every bad row throws, in words; the toy is right on both setting
     [/the fruit at x 645 hangs 160 px over the water: no root near it to knock it down from/, ({ r }) => (r.fruit = [{ x: 645, up: 160 }])],
     [/the fruit at x 1450 would fall on the mud/, ({ r }) => { r.mud = [{ x0: 1420, x1: 1490 }]; r.fruit = [{ x: 1450, up: 62 }]; }],
     [/he gives the fruit back at x 1400, not on the bank within 60 px of his stretch/, ({ r }) => (r.gives = { x: 1400, floor: 714 })],
+    [/he gives the fruit back at x 1530, to one who stands up to 400 px from it: 60 to 200/, ({ r }) => (r.gives = { x: 1530, floor: 714, near: 400 })],
     [/he gives the fruit back at x 1530, where no ground lies at y 700/, ({ r }) => (r.gives = { x: 1530, floor: 700 })],
     [/he prods 'calf' at x 2000, not in his stretch/, ({ r }) => (r.prods = { name: 'calf', x: 2000, from: 700 })],
   ];
