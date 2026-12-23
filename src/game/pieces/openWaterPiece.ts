@@ -9,7 +9,7 @@ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece
 import { sound } from '../audio.ts';
 import { drawOpenSwim, swimAtlasReady } from '../heroSwim.ts';
 import { drawHeroSloth } from '../vectorArt.ts';
-import { GRAY_UNDER, graySwum, MUD, mudStart, mudStep, OPEN_FEEL, poolOf, swimView, type OpenWaterRow } from '../openWater.ts';
+import { GRAY_ANKLE, GRAY_HOLD, GRAY_UNDER, graySwum, MUD, mudStart, mudStep, OPEN_FEEL, poolOf, swimView, type OpenWaterRow } from '../openWater.ts';
 import { drawFx } from '../bossFx.ts';
 import { skyHour } from '../skyHours.ts';
 import { drawBankToes, drawClearBed, drawClearBody, drawClearEnds, drawSand, drawClearFront, drawClearBehind, drawGray, drawCones, drawDeep, drawGrayBody, drawMud, drawMudEnds, drawPatchTop, snapWater, letMirrorGo, warmRow, stamp, warmOpenWater, type Bed, type LampOn, type Stand } from '../openWaterArt.ts';
@@ -249,9 +249,17 @@ export class OpenWaterPiece implements StagePiece {
         // (his second over, the water's touch is enough: leaping again the moment he is down is no way to stay)
         if (swims && feet > r.y + 4 && feet < r.bed + 40) return r;
       }
-      if (x > r.x0 && x < r.x1 && feet > r.y + GRAY_UNDER && feet < r.bed + 40 && graySwum(r, x, this.front(i))) return r;
+      if (x > r.x0 && x < r.x1 && feet > r.y + (this.ankleT >= GRAY_HOLD ? GRAY_ANKLE : GRAY_UNDER) && feet < r.bed + 40 && graySwum(r, x, this.front(i))) return r;
     }
     return undefined;
+  }
+  /** ground (x, feet) that gray stands over as it is now */
+  drowned(x: number, feet: number): boolean {
+    return this.rows.some((r, i) => x > r.x0 && x < r.x1 && feet > r.y + GRAY_ANKLE && feet < r.bed + 40 && graySwum(r, x, this.front(i)));
+  }
+  /** ground (his x and feet) that is in gray, now or once its mud has come: nobody is put back there (engine.ts pricedFall) */
+  grayAt(x: number, feet: number): boolean {
+    return this.rows.some((r) => (r.kind === 'gray' || !!r.mud) && x > r.x0 && x < r.x1 && feet > r.y + GRAY_ANKLE && feet < r.bed + 40);
   }
   private floors: Platform[] | null = null;
   /** the stage's floors with clear water a floor at its top (openWater.ts swimView), for the lessons' eye */
@@ -396,17 +404,16 @@ export class OpenWaterPiece implements StagePiece {
     this.stepFish(dt, host);
   }
 
-  /** GRAY AT HIS ANKLES: on a shelf so near its top that it cannot have him (GRAY_UNDER), it still says no: bubbles come up at his feet, a ring goes out, and now
-   *  and then it has him by the ankle for a moment. It costs nothing, and nobody learns from it that gray is a puddle (DIRECT-63 read it so on 6-1) */
+  /** GRAY HE STANDS IN, on a shelf so near its top that he never sinks: it has him all the same, after GRAY_HOLD (costs()). Till then it says so: bubbles come up
+   *  at his feet, a ring goes out, and his step is held; one leap out of it is enough */
   private stepAnkles(dt: number, host: PieceHost) {
-    const p = host.player, r = p.grounded && !p.swim ? this.rows.find((q, i) => p.x > q.x0 && p.x < q.x1 && p.y > q.y + 4 && p.y <= q.y + GRAY_UNDER && graySwum(q, p.x, this.front(i)) && !this.litIn(i, p.x)) : undefined;
+    const p = host.player, r = p.grounded && !p.swim ? this.rows.find((q, i) => p.x > q.x0 && p.x < q.x1 && p.y > q.y + GRAY_ANKLE && p.y <= q.y + GRAY_UNDER && graySwum(q, p.x, this.front(i)) && !this.litIn(i, p.x)) : undefined;
     if (!r) { this.ankleT = 0; return; }
-    const was = this.ankleT, beat = (s: number) => Math.floor(was / s) !== Math.floor(this.ankleT / s);
-    if (was === 0) { this.ring(p.x, r.y, host.t, 0.7); sound.playSplash(2); }
+    const was = this.ankleT;
+    if (was === 0) { this.ring(p.x, r.y, host.t, 0.9); sound.playSplash(2); }
     this.ankleT += dt;
-    if (beat(ANKLES.bubble)) { const k = (this.dropN * 7) % 5; this.drop(p.x + (k - 2) * 13, p.y - 3, (k - 2) * 5, -52, host.t, 0.85 + 0.14 * k, true, r.y); }
-    if (beat(ANKLES.tug)) this.ring(p.x, r.y, host.t, 0.8);
-    if (this.ankleT % ANKLES.tug < ANKLES.held && this.ankleT > ANKLES.tug) p.vx *= Math.max(0, 1 - dt * 20);
+    if (was === 0 || Math.floor(was / ANKLES.bubble) !== Math.floor(this.ankleT / ANKLES.bubble)) for (const d of [-1, 1]) { const k = (this.dropN * 7) % 5; this.drop(p.x + d * (8 + k * 5), p.y - 3, d * 6, -70, host.t, 0.85 + 0.14 * k, true, r.y); }
+    p.vx *= Math.max(0, 1 - dt * ANKLES.held);
   }
   private ankleT = 0;
 
@@ -489,7 +496,7 @@ export class OpenWaterPiece implements StagePiece {
   respawn() {
     this.mudAt.fill(NaN);
     this.school();
-    this.lightT = this.darkT = 0;
+    this.lightT = this.darkT = this.ankleT = 0;
     this.wet = false;
     this.setLights(0);
     this.tn = 0;
@@ -706,8 +713,8 @@ export class OpenWaterPiece implements StagePiece {
 const LIGHT_CLEAR = 110;
 /** how near a coming front is to be kept clear for him (px) */
 const FRONT_SEEN = 900;
-/** gray at his ankles: a bubble every so often, a tug every so often and for how long (s) */
-const ANKLES = { bubble: 0.17, tug: 1.1, held: 0.2 } as const;
+/** gray he stands in: two bubbles every so often (s), and how hard it holds his step (a share of his speed a second) */
+const ANKLES = { bubble: 0.09, held: 5 } as const;
 /** how far in under a bank's face that leans back the bed's sand runs (px), thinning out to nothing */
 const UNDER_FACE = 84;
 /** a shelf's sand against the bank it grows from runs in this far (px): a tongue, no more (ENG-W6HERD). A shelf's own side over a deeper bed always leans back as

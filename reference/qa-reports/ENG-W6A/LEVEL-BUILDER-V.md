@@ -8,6 +8,7 @@ theV: [{ x0, x1, reach: 52 }]                          // he strolls here; his s
 theV: [{ x0, x1, reach: 52,
   mud:   [{ x0: 1554, x1: 1714 }],                     // thick mud: he cannot get in there
   fruit: [{ x: 2237, up: 62 }], eat: 6,                // knock it in and he is busy for 6 s, then he burps
+  known: true,                                         // Pokey met him on a level before: his first poke comes sooner
   cross: [4966, 5864],                                 // two in a row in here (never on Easy)
   prods: { name: 'manatee', x: 900, from: 840 },       // once Pokey is past 840 he prods her twice, gives up and goes
   gives: { x: 6034, floor: 770 } }]                    // on the bank by his water he gives a fruit back, once, slowly; then he is gone

@@ -11,7 +11,7 @@
 import '../../src/game/headlessDom.ts';
 import { GameEngine, type GuideOpts } from '../../src/game/engine.ts';
 import { FADE_K, GuideQueue, isUrgent, readMs, repeatHoldPx, wholeHoldPx, type GuideLine, type TickEnv } from '../../src/game/dotGuide.ts';
-import { engineGuideLine } from '../../src/game/dotLines.ts';
+import { engineGuideLine, passedKeys } from '../../src/game/dotLines.ts';
 import { goalNear, goalTooNear, lessonDotLine, lessonOfLine, lessonSaidBy, lessonStale, lessonsSeen, type LessonId } from '../../src/game/lessons.ts';
 import { DotSay } from '../../src/game/dotSay.ts';
 import { dotHelp, movesDone, seenSkills } from '../../src/game/dotGuideHelp.ts';
@@ -70,7 +70,7 @@ export function linesSaid(id: string, bot: keyof typeof CAST_BOTS, setting: 'nor
     e.callbacks.onGuide = (text: string, s: number, passed?: boolean, go?: GuideOpts) => {
       g?.(text, s, passed, go as never);
       const a = (go ?? {}) as GuideOpts & Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
-      if (passed || !text) { const c = text ? engineGuideLine(text, id, { dot: dotPresent(world, mini) }) : null; q.clear((k) => (c ? k.key === c.key : k.source === 'engine' && k.kind === 'danger'), clock); return; }
+      if (passed || !text) { /* (by the page's own keys, DotGuide.tsx passedLine: a story card with its spot passed never left here, and the line after it read as lost, DIRECT-64) */ const c = text ? passedKeys(text, id, dotPresent(world, mini)) : null; q.clear((k) => (c ? c.has(k.key) : k.source === 'engine' && k.kind === 'danger'), clock); return; }
       const row = rows.get(text);
       if (row && row.sent === null) { row.sent = t; row.x = Math.round(e.player.x); row.why = 'waiting at the end'; }
       const l0 = engineGuideLine(text, id, { boss: v.boss, flight: v.flight, dot: dotPresent(world, mini), ms: s * 1000, teach: a.teach, lock: a.lock, who: a.who, warn: a.warn, laid: a.laid, pastX: a.pastX, lost: a.lost, thing: a.thing, gustLane: a.gustLane });

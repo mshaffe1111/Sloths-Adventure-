@@ -17,7 +17,7 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 import { layDirect, type DirectLayout } from './direct/lay.ts';
 import { threadFixtureConfig, threadFixtureFor, threadFixtureLevel } from './threadFixtureStage.ts';
 import { MUD_TOY, SWIM_ROW, SWIM_TOY, SWIM_TOYS, twoRow, TWO_WATERS_TOY } from './direct/swimHarness.ts';
-import { GRAY_UNDER, graySwum, MUD, mudStart, mudStep, OPEN_FEEL, poolOf, swimView, type OpenWaterRow } from './openWater.ts';
+import { aboveGray, GRAY_ANKLE, GRAY_HOLD, GRAY_UNDER, graySwum, MUD, mudStart, mudStep, OPEN_FEEL, poolOf, swimView, type OpenWaterRow } from './openWater.ts';
 import { SWIM, swimStep, type CalmPool, type SwimState } from './swim.ts';
 import { validateStage } from './levelCheck.ts';
 import { paintWater, shore, topRuns, WATER_FRAMES, type WaterFrame } from './openWaterArt.ts';
@@ -109,42 +109,89 @@ test('the way out: pushed at a bank from the bed, thumb slipped down, he comes u
   });
 });
 
-test('gray at his ankles, on a shelf too high for it to have him: it costs nothing, and says no: bubbles, rings, a tug now and then; in clear water there, or once he is off it, none of it; and Dot\'s card keeps off its front', () => {
+test('gray he stands in costs a heart as gray he falls in does, after 0.4 s of bubbles with his step held; a leap out in time, or gray no higher than his ankles, costs nothing; and he is never put back into it', () => {
   for (const setting of ['normal', 'easy'] as const) {
     setDifficulty(setting);
     onToy(MUD_TOY, () => {
-      type Drop = { at: number; up: boolean; x: number };
-      const r = new RealPlay(MUD_TOY, 1), e = r.e as unknown as { openW: OpenWaterPiece; lives: number }, w = e.openW, i = w.rows.findIndex((q) => q.mud), row = w.rows[i], x = row.x0 + 420;
-      r.e.platforms = [...r.platforms, { id: 99002, x: x - 200, y: row.y + 26, width: 400, height: 24, type: 'solid' } as Platform];
-      const go = (gray: boolean, pad: Pad) => {
-        r.stand(x - (pad.right ? 150 : 0), row.y + 26);
+      const r = new RealPlay(MUD_TOY, 1), e = r.e as unknown as { openW: OpenWaterPiece; lives: number }, w = e.openW, i = w.rows.findIndex((q) => q.mud), row = w.rows[i], x = row.x0 + 420, life = () => r.p.hp + 100 * e.lives;
+      const list = () => (w as unknown as { drops: Array<{ at: number; up: boolean; x: number }> }).drops;
+      r.safe = false;
+      r.stand(row.x0 - 60, 770);
+      run(r, 6, {});
+      const bank = r.p.x;
+      const go = (down: number, gray: boolean, frames: number, pad: (k: number) => Pad = () => ({})) => {
+        r.e.platforms = [...r.platforms.filter((q) => q.id !== 99002), { id: 99002, x: x - 200, y: row.y + down, width: 400, height: 24, type: 'solid', bed: true } as Platform];
+        r.p.invincibleTimer = 0;
+        r.stand(x, row.y + down);
         w.mudAt[i] = gray ? x + 600 : NaN;
-        const from = r.p.x, hp = r.p.hp, lives = e.lives;
-        // (his bubbles from here on: what the last one left in the list is no new one)
-        const list = () => (w as unknown as { drops: Drop[] }).drops, before = new Set(list().map((d) => `${d.at}:${d.x}`)), seen = new Set<string>();
-        let least = Infinity, most = 0;
-        for (let k = 0; k < 90; k++) {
-          r.frame(pad);
+        const was = life(), before = new Set(list().map((d) => `${d.at}:${d.x}`)), seen = new Set<string>();
+        let cost = -1;
+        for (let k = 0; k < frames && cost < 0; k++) {
+          r.frame(pad(k));
           for (const d of list()) if (d.up && !before.has(`${d.at}:${d.x}`)) seen.add(`${d.at}:${d.x}`);
-          if (k > 20) { least = Math.min(least, Math.abs(r.p.vx)); most = Math.max(most, Math.abs(r.p.vx)); }
-          if (pad.right && r.p.x > x + 150) break;
+          if (Math.abs(r.p.x - x) > 250 && r.p.x < row.x0) cost = (k + 1) / 30;
         }
-        assert.ok(r.p.hp === hp && e.lives === lives, `${setting}: it cost nothing`);
-        return { bubbles: seen.size, least, most, went: r.p.x - from };
+        return { cost, lost: was - life(), bubbles: seen.size };
       };
-      const still = go(true, {}), clear = go(false, {});
-      assert.ok(still.bubbles >= 8, `${setting}: ${still.bubbles} bubbles in 3 s`);
-      assert.equal(clear.bubbles, 0, `${setting}: none in clear water`);
-      const tugged = go(true, { right: true });
-      assert.ok(tugged.went > 200, `${setting}: he gets off it, ${Math.round(tugged.went)} px`);
-      const free = go(false, { right: true });
-      assert.ok(tugged.least < tugged.most * 0.6 && free.least > free.most * 0.8, `${setting}: held by the ankle once on the way (${Math.round(tugged.least)} of ${Math.round(tugged.most)}), never in clear water (${Math.round(free.least)} of ${Math.round(free.most)})`);
+      const stood = go(26, true, 90);
+      assert.ok(stood.cost >= GRAY_HOLD - 0.05 && stood.cost < GRAY_HOLD + 0.15, `${setting}: it had him after ${stood.cost} s`);
+      assert.equal(stood.lost, setting === 'easy' ? 0 : 1, `${setting}: its price`);
+      assert.ok(stood.bubbles >= 6, `${setting}: ${stood.bubbles} bubbles first`);
+      run(r, 20, {});
+      assert.ok(Math.abs(r.p.x - bank) < 200 && !w.grayAt(r.p.x, r.p.y), `${setting}: back on the bank, at ${Math.round(r.p.x)}`);
+      for (const [name, got] of [['over his ankles only', go(GRAY_ANKLE - 2, true, 90)], ['clear water', go(26, false, 60)]] as const) assert.ok(got.cost < 0 && got.lost === 0 && got.bubbles === 0, `${setting}, ${name}: ${JSON.stringify(got)}`);
+      // (a leap 0.2 s after it is on him)
+      const leapt = go(26, true, 12, (k) => (k >= 5 ? { jump: true, press: k === 5 } : {}));
+      assert.ok(leapt.cost < 0 && leapt.lost === 0 && r.p.y < row.y, `${setting}: out in time, at ${Math.round(r.p.y - row.y)}`);
       // (the front: a box over it while he can see it, none while it is far)
       const box = (front: number) => { w.mudAt[i] = front; const out: Array<{ x0: number; x1: number }> = []; w.guideWants(out as never); return out.some((q) => q.x0 < front && q.x1 > front && q.x1 - q.x0 === 380); };
       assert.ok(box(r.p.x + 400) && !box(r.p.x + 1200));
     });
   }
   setDifficulty('normal');
+});
+
+test('gray 60 px over a floor, a ledge above it: a drop costs one heart, and he stands on the ledge; drowned since he stood there, a ledge is passed over for the one before it (DIRECT-68, 6-8)', () => {
+  for (const setting of ['normal', 'easy'] as const) {
+    setDifficulty(setting);
+    onToy(TWO_WATERS_TOY, () => {
+      const r = new RealPlay(TWO_WATERS_TOY, 1), e = r.e as unknown as { openW: OpenWaterPiece; lives: number }, row = e.openW.rows.find((q) => q.kind === 'gray')! as { x0: number; x1: number; y: number }, life = () => r.p.hp + 100 * e.lives;
+      const mid = (row.x0 + row.x1) / 2, solid = (id: number, x: number, y: number, width: number) => ({ id, x, y, width, height: 24, type: 'solid', style: 'log' }) as Platform;
+      r.safe = false;
+      r.e.platforms = [...r.platforms, solid(99010, mid - 150, row.y + 60, 300), solid(99011, row.x0 - 260, row.y - 200, 200), solid(99012, row.x0 - 560, row.y - 320, 200)];
+      (r.e as unknown as { ledges: LedgeMemory }).ledges = new LedgeMemory(r.platforms);
+      // (the gray lies all over that floor)
+      row.x0 = Math.min(row.x0, mid - 150); (row as { x1: number }).x1 = Math.max(row.x1, mid + 150);
+      const upper = [99012, 99011].map((id) => r.platforms.find((q) => q.id === id)!);
+      for (const q of upper) { r.stand(q.x + 100, q.y); run(r, 6, {}); }
+      // (as fast as out of a long fall, and so that one frame ends just under the top and the next on the drowned floor)
+      const drop = (high = 1) => { r.p.x = mid; r.p.y = row.y - high; r.p.vx = 0; r.p.vy = 950; r.p.grounded = false; r.p.invincibleTimer = 0; };
+      let was = life();
+      drop();
+      run(r, 90, {});
+      assert.equal(was - life(), setting === 'easy' ? 0 : 1, `${setting}: one price`);
+      assert.ok(r.p.grounded && Math.abs(r.p.y - upper[1].y) < 2 && Math.abs(r.p.x - upper[1].x - 100) < 110, `${setting}: on the ledge above, at ${Math.round(r.p.x)},${Math.round(r.p.y)}`);
+      // (the gray rises over that ledge as he falls again: the higher one)
+      const top = row.y, x0 = row.x0;
+      was = life();
+      drop();
+      row.y = upper[1].y - 40; row.x0 = upper[1].x - 40;
+      r.p.y = row.y + 20;
+      run(r, 90, {});
+      assert.equal(was - life(), setting === 'easy' ? 0 : 1, `${setting}: one price again`);
+      assert.ok(r.p.grounded && Math.abs(r.p.y - upper[0].y) < 2, `${setting}: on the higher ledge, at ${Math.round(r.p.x)},${Math.round(r.p.y)}`);
+      row.y = top; row.x0 = x0;
+    });
+  }
+  setDifficulty('normal');
+});
+
+test('no road runs over ground in gray: the level check sees none there deeper than his ankles', () => {
+  const row = { kind: 'gray', x0: 500, x1: 900, y: 784, bed: 1050 } as OpenWaterRow, floor = (id: number, x: number, y: number, width: number) => ({ id, x, y, width, height: 24, type: 'solid' }) as Platform;
+  const left = (y: number, r = row) => aboveGray({ openWater: [r], platforms: [floor(1, 300, y, 400), floor(2, 600, 1050, 100)] }).platforms.map((p) => [p.id, p.x, p.x + p.width]);
+  assert.deepEqual(left(784 + 26), [[1, 300, 500], [2, 600, 700]]);
+  assert.deepEqual(left(784 + GRAY_ANKLE), [[1, 300, 700], [2, 600, 700]]);
+  assert.deepEqual(left(784 + 26, { ...row, kind: 'clear' }), [[1, 300, 700], [2, 600, 700]]);
 });
 
 test('a wall with no way out over it: a thumb held down goes down, to the hole in it; with no thumb down he comes up it as at any bank', () => {
