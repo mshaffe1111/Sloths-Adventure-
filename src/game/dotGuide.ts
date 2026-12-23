@@ -39,6 +39,8 @@ export type TopicId =
 export type GuideWho = 'Dot' | 'Pokey' | 'Petal' | 'Flicker' | 'Butler' | 'Otter';
 
 export interface GuideLine {
+  /** it comes up only as he stands: what is said about a hurt, "until he's back on his feet" (wayside.ts wayCard) (ENG-W6LEAF) */
+  stands?: true;
   /** the same key is never queued twice */
   key: string;
   text: string;
@@ -351,6 +353,8 @@ export interface TickEnv {
   moveCount(m: MoveId): number;
   /** he is swinging on a liana: a tip about a gap in the ground waits (heldBack) */
   swinging?: boolean;
+  /** he is not on his feet (GuideView.onFeet): a line that waits till he stands (GuideLine.stands) waits (heldBack) (ENG-W6LEAF) */
+  offFeet?: boolean;
   /** (a calm queue) the thing this move tip is about is nowhere in view (a trunk, a vine, a rope, a log): the tip has had its moment */
   gone?(l: GuideLine): boolean;
   /** no line starts at all, not even an urgent one (the stage-start goal card is up: they share the top-centre lane) */
@@ -451,7 +455,7 @@ const rank = (l: GuideLine): number => (l.laid ? PRIORITY.teach + 0.25 : PRIORIT
 const movedOn = (s: Showing, env: TickEnv): boolean => s.landedX !== undefined && env.px !== undefined && Math.abs(env.px - s.landedX) > LATE.px;
 /** how far his x is from the thing a lesson is about (px) */
 const placeOff = (at: LessonPlace, px: number): number => Math.max(0, at.x0 - px, px - at.x1);
-const heldBack = (l: GuideLine, env?: TickEnv): boolean => (!!env?.swinging && l.topic === 'gap' && l.move === 'jump') || (!!env?.laidAhead && general(l) && env.laidAhead(l));
+const heldBack = (l: GuideLine, env?: TickEnv): boolean => (!!env?.offFeet && !!l.stands) || (!!env?.swinging && l.topic === 'gap' && l.move === 'jump') || (!!env?.laidAhead && general(l) && env.laidAhead(l));
 
 export type GuideEvent =
   | { type: 'start'; show: Showing }

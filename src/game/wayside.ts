@@ -404,7 +404,7 @@ export const HURT_WINDOW_MS = 9000;
 export const HURT_APART_MS = 60000;
 export const HURT_SHOW_MS = 3700;
 /** how long a story card may wait its turn, and stand (Dot's guide: GuideLine.waitMs, capMs, brief) */
-export const wayCard = (f: WayFlag): { waitMs: number; capMs?: number; brief?: true } => (isHurtFlag(f) ? { waitMs: 9000, capMs: HURT_SHOW_MS, brief: true } : { waitMs: 60000 });
+export const wayCard = (f: WayFlag): { waitMs: number; capMs?: number; brief?: true; stands?: true } => (isHurtFlag(f) ? { waitMs: 9000, capMs: HURT_SHOW_MS, brief: true, stands: true } : { waitMs: 60000 });
 
 export interface WayProbe {
   world: number;
@@ -415,6 +415,8 @@ export interface WayProbe {
   playedMs: number;
   /** a fall happened this many ms ago (undefined = none waiting) */
   hurtAgoMs?: number;
+  /** he is not on his feet: the line about it waits till he stands, as long as it is still news (HURT_WINDOW_MS) (ENG-W6LEAF) */
+  offFeet?: boolean;
   /** the hearts it took (unset: not told, one) */
   lost?: number;
   /** what took them, where a line names it */
@@ -445,7 +447,7 @@ export function dueLine(p: WayProbe): { flag: WayFlag; line: WayLine & { more?: 
     const line = fernLine(p.world, p.mini);
     if (line) return { flag: 'F', line };
   }
-  if (p.hurtAgoMs !== undefined && p.hurtAgoMs >= HURT_DELAY_MS && p.hurtAgoMs <= HURT_WINDOW_MS && (p.lastHurtMs ?? Infinity) >= HURT_APART_MS) {
+  if (!p.offFeet && p.hurtAgoMs !== undefined && p.hurtAgoMs >= HURT_DELAY_MS && p.hurtAgoMs <= HURT_WINDOW_MS && (p.lastHurtMs ?? Infinity) >= HURT_APART_MS) {
     const said: Partial<Record<WayFlag, boolean>> = { H: p.shownH, I: p.shownI, J: p.shownJ, K: p.shownK, M: p.shownM, N: p.shownN, P: p.shownP };
     const may = hurtLines(p.world, p.mini, p.things).filter((h) => !said[h.flag] && (!h.oneHeart || (p.lost ?? 1) === 1) && (!h.by || h.by === p.by));
     const h = may.find((q) => q.by) ?? may[0];

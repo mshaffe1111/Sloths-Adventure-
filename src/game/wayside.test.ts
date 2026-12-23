@@ -187,6 +187,24 @@ test('a fall is answered a beat later, once, and before the scripted line', () =
   assert.equal(dueLine({ ...late, hurtAgoMs: HURT_WINDOW_MS + 1, shownL: true }), null, 'old news is dropped');
 });
 
+test('a line about a hurt waits till he stands: not in the air, nor in the water; still news, it comes as he is up; too late, it is dropped, and is not used up', () => {
+  const at = Object.keys(WAYSIDE).map(Number).flatMap((w) => Object.keys(WAYSIDE[w].stages).map((m) => ({ w, m: Number(m) }))).find(({ w, m }) => !!hurtLine(w, m))!;
+  const p = { world: at.w, mini: at.m, ratio: 0, playedMs: 1000, shownL: true, shownH: false };
+  assert.equal(dueLine({ ...p, hurtAgoMs: HURT_DELAY_MS + 500, offFeet: true }), null);
+  assert.equal(dueLine({ ...p, hurtAgoMs: HURT_WINDOW_MS - 1, offFeet: false })?.flag, 'H');
+  assert.equal(dueLine({ ...p, hurtAgoMs: HURT_WINDOW_MS + 1, offFeet: false }), null);
+  // (and one that waits in the queue behind another card does not come up over his jump)
+  const q = new GuideQueue(), up = () => q.cur?.line.key ?? null, env = (offFeet: boolean) => ({ danger: false, moveCount: () => 0, offFeet });
+  q.push({ key: 'story:H', text: 'Ouch.', kind: 'story', who: 'Pokey', source: 'story', ...wayCard('H') }, 0);
+  for (let t = 0; t < 4000; t += 33) q.tick(t, env(true));
+  assert.equal(up(), null, 'off his feet');
+  for (let t = 4000; t < 6000; t += 33) q.tick(t, env(false));
+  assert.equal(up(), 'story:H', 'on his feet');
+  // (every line about a hurt, and no other wayside card)
+  for (const f of ['H', 'I', 'J', 'K', 'M', 'N', 'P'] as const) assert.equal(wayCard(f).stands, true, f);
+  for (const f of ['L', 'F'] as const) assert.equal(wayCard(f).stands, undefined, f);
+});
+
 test('the same stage always says the same thing', () => {
   for (let w = 1; w <= 10; w++) for (let m = 1; m <= 9; m++) assert.deepEqual(hurtLine(w, m), hurtLine(w, m));
 });
