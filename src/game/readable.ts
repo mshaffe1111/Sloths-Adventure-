@@ -65,10 +65,13 @@ export function drawSoftAura(ctx: CanvasRenderingContext2D, rx: number, ry: numb
     g.fillStyle = gr;
     g.fillRect(0, 0, n, n);
   });
-  const prev = ctx.globalAlpha;
+  const prev = ctx.globalAlpha, q0 = ctx.imageSmoothingQuality;
+  // (one smooth light, enlarged: plain. The finest filter took 7 of 41 ms at 6-2's door: ENG-STEPFOOT, 12-23)
+  ctx.imageSmoothingQuality = 'low';
   ctx.globalAlpha = prev * (0.8 + 0.2 * (0.5 + 0.5 * Math.sin(time * 3.1 + phase)));
   ctx.drawImage(pic, -rx, -ry, rx * 2, ry * 2);
   ctx.globalAlpha = prev;
+  ctx.imageSmoothingQuality = q0;
 }
 
 /** how deep the dark pool should be on this world: a light backdrop needs more of it, a dark one barely any */
