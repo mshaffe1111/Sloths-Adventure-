@@ -13,7 +13,7 @@
 import { layHour, skyHour, skyHourKey } from './skyHours.ts'; // (ENG-W6A)
 import { trackAtlas } from './atlasLoader.ts';
 import { cachedBake } from './columnDress.ts';
-import { drawOldRope, drawStilt, type Stilt, type StiltWater } from './w6Stilt.ts';
+import { drawOldRope, drawOldRopeAlong, drawStilt, type Stilt, type StiltWater } from './w6Stilt.ts';
 
 type Frame = { x: number; y: number; w: number; h: number };
 const SHEETS = {
@@ -267,6 +267,11 @@ const ROPE_LEAST = 6;
 export function drawRope(ctx: CanvasRenderingContext2D, x: number, top: number, b: number, w: number, loose: boolean) {
   const img = imgs.get('set');
   if (img && ready.has('set')) drawOldRope(ctx, img, x, top, b, w, loose);
+}
+/** the same, broken: along a line that bends, its end loose */
+export function drawRopeBent(ctx: CanvasRenderingContext2D, line: ReadonlyArray<readonly [number, number]>, w: number) {
+  const img = imgs.get('set');
+  if (img && ready.has('set')) drawOldRopeAlong(ctx, img, line, w);
 }
 /** a stilt post from b down to foot, `w` wide: the cap, then the shaft laid down to the foot (the last one cut short) */
 function drawPost(ctx: CanvasRenderingContext2D, x: number, b: number, foot: number, w: number, view: View, flip = false) {
