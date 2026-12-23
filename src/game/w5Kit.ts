@@ -857,8 +857,6 @@ export interface W5Extras {
   light?: import('./w5LightRow.ts').LightStop[];
   /** the light goes by height: the spawn's floor its stops are measured from (lay.ts lightBy) */
   lightFoot?: number;
-  /** storeys over one another: silk stops at the first floor over it (lay.ts DirectLayout.storeys; hungSilk.ts) */
-  storeys?: true;
   /** (ENG-LIGHT) the lamps, lanterns and candles, lit by the light row's mood (laid by data: lay.ts Beat.lights) */
   lights?: import('./w5LightRow.ts').LightSource[];
   /** the bounce blooms (laid by data: lay.ts Beat.blooms; their bouncy platforms are in the stage), and whether each is over water: the
