@@ -14,9 +14,6 @@ import { ctestEnabled } from './playRecorder.ts';
 import { goalLateCount } from './stagePlan.ts';
 import type { SayWho } from './speaker.ts';
 
-/** first-time control tips that may not wait (GuideLine.soon) */
-const SOON_TIPS: ReadonlySet<string> = new Set(['w5.silk']);
-
 export interface DotLine {
   id: string;
   stage: string;
@@ -286,10 +283,7 @@ export function engineGuideLine(text: string, stageId: string, o: { boss?: boole
   // (a puzzle's first line is said as he walks in, ahead of a plain line: waiting behind one, it was taken down when he left the room
   // unsaid, 1-6 on Help)
   if (step === 'name') kind = 'teach';
-  // (World 5's let-go on the silk follows the grab at once, with no breath: a quick thumb let go in the first sweet spot, and the line
-  // came after it, QA v198 sideways. It is said while he swings, before he needs it)
-  const thenNow = sw?.line.id === 'w5.silk';
-  const then: GuideLine | undefined = sw?.then ? { key: `${key}:then`, text: sw.then, kind: thenNow ? 'must' : kind === 'teach' ? 'info' : kind, who, topic, source: 'engine' } : undefined;
+  const then: GuideLine | undefined = sw?.then ? { key: `${key}:then`, text: sw.then, kind: kind === 'teach' ? 'info' : kind, who, topic, source: 'engine' } : undefined;
   return {
     key,
     text: said,
@@ -326,7 +320,6 @@ export function engineGuideLine(text: string, stageId: string, o: { boss?: boole
     ...(sw?.line.id.startsWith('ctest.') && ctestEnabled() ? { soon: true, ctest: true } : {}),
     // (a control taught the first time it is needed, where the thing is right there: it may not wait out the busy cap. 5-5's silk line
     // came 255 px late once the spiders' and the threads' first lines named the danger instead of the move, the lead's sweep)
-    ...(sw && SOON_TIPS.has(sw.line.id) ? { soon: true } : {}),
     // (where the thing it is about stands, when the engine knows it (a hidden find's fern): behind him, the tip is old news, ENG-DQ)
     ...(o.pastX !== undefined ? { pastX: o.pastX } : {}),
     // (ENG-CARDLIFE job 4: the gust lane it is about: its chime tip going up drops its gust line waiting, dotGuide.ts begin)

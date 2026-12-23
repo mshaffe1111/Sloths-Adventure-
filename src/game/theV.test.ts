@@ -19,13 +19,16 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 import { layDirect, type DirectLayout } from './direct/lay.ts';
 import { threadFixtureConfig, threadFixtureFor, threadFixtureLevel } from './threadFixtureStage.ts';
 import { V_AT, V_TOY, vRow, vToyLayout } from './direct/theVHarness.ts';
-import { hangOf, inMud, MUD_OFF, standFor, TOES, V, V_MOMENTS, type VRow } from './theV.ts';
+import { hangOf, inMud, MUD_OFF, pokeTimes, standFor, TOES, V, V_HELP, V_MOMENTS, type VRow } from './theV.ts';
+import { RINGS_HELP } from './ringsUp.ts';
 import { paintV, V_FRAMES, type VFrame } from './theVArt.ts';
 import { ROPE_FRAMES } from './heroRopeData.ts';
 import { ROPE_K } from './heroRope.ts';
 import { validateStage } from './levelCheck.ts';
 import { setDifficulty } from './difficulty.ts';
 import type { TheVPiece, VNow } from './pieces/theVPiece.ts';
+import { emptyGuideView, toScreenX, toScreenY, type GuideView } from './dotGuideView.ts';
+import { BUBBLE_TAG_H, cardOnDanger, cardOnWant, dangerRects, fallbackSafeArea, lawRects, placeBubble, pokeyRect, wantRects } from './dotGuidePerch.ts';
 
 type Setting = 'normal' | 'easy';
 const BOTH = ['normal', 'easy'] as const;
@@ -57,8 +60,13 @@ test('he strolls: seen first, a beat behind, slower than a run, stopping where P
     let first = -1, seen = -1;
     run(r, 100, {}, () => { if (first < 0 && q.since >= 0) first = q.t; if (seen < 0 && moments(r).includes(V_MOMENTS.seen)) seen = 1; });
     assert.ok(seen > 0 && q.there === 1, 'he is there to be seen');
-    until(r, 200, {}, () => q.mode === 'stroll' && Math.abs(q.v) < 5 && Math.abs(q.x - r.p.x) < 20);
-    assert.ok(Math.abs(q.x - r.p.x) < 20, `under him where he stands: ${Math.round(q.x)}, ${Math.round(r.p.x)}`);
+    // between two pokes he waits a little way behind; he runs in before the rings, never after them
+    until(r, 300, {}, () => q.since > 0);
+    until(r, 100, {}, () => q.since < 0);
+    assert.ok(until(r, 90, {}, () => Math.abs(q.v) < 5 && Math.abs(Math.abs(q.x - r.p.x) - V.aside) < 14) >= 0, `he waits ${Math.round(Math.abs(q.x - r.p.x))} px off`);
+    let ran = 0;
+    until(r, 200, {}, () => { ran = Math.max(ran, Math.abs(q.v)); return q.since >= 0; });
+    assert.ok(ran > V.speed && Math.abs(q.x - r.p.x) <= V.at + 2, `he ran in at ${Math.round(ran)} px/s, to ${Math.round(Math.abs(q.x - r.p.x))} px`);
     // a run leaves him behind; then he comes up again
     let far = 0, top = 0;
     run(r, 36, { right: true }, () => { far = Math.max(far, r.p.x - q.x); top = Math.max(top, Math.abs(q.v)); });
@@ -71,6 +79,23 @@ test('he strolls: seen first, a beat behind, slower than a run, stopping where P
     run(r, 30, { left: true }, () => { n++; if (turned < 0 && q.dir !== d0) turned = n / 30; });
     if (d0 > 0) assert.ok(turned >= V.turn - 0.05, `he turned after ${turned} s, from x ${Math.round(x0)}`);
     run(r, 600, { left: true }, () => { for (const k of piece(r).now) assert.ok(k.x >= k.row.x0 && k.x <= k.row.x1); });
+  });
+});
+
+test('there is one of him: walking from one stretch to the next he is never seen in both', () => {
+  setDifficulty('normal');
+  onToy(() => {
+    const T = vRow('normal'), r = at(T.half[0] + 40, LOW), w = piece(r), all = new Set<number>();
+    r.safe = true;
+    run(r, 60, {});
+    // (carried along over the bank and on, at a walk, to and fro)
+    for (const [a, b] of [[T.half[0] + 40, T.road[0] + 300], [T.road[0] + 300, T.half[0] + 40]]) for (let i = 0; i <= 200; i++) {
+      put(r, a + ((b - a) * i) / 200, 700); r.p.vy = 0; r.frame({});
+      const seen = w.now.filter((q) => q.there > 0);
+      seen.forEach((q) => all.add(w.now.indexOf(q)));
+      assert.ok(seen.length <= 1, `at ${Math.round(r.p.x)}: ${seen.length} of him`);
+    }
+    assert.ok(all.has(0) && all.has(1), 'he was in both, one after the other');
   });
 });
 
@@ -163,6 +188,66 @@ test('an inch short: hanging still it never has him, both settings, end to end; 
   assert.ok(Math.abs((f.h - f.gy) * ROPE_K - TOES.down) < 3 && Math.abs((132 + (k.h - 132) * 0.5 - k.gy) * ROPE_K - TOES.up) < 3);
 });
 
+test('under a marked root (clawRoot.ts): still, an inch short for as long as he hangs; creeping, or going round it, it has him; its height is checked', () => {
+  const layout = (up = 138) => (s: Setting): DirectLayout => {
+    const T = vRow(s), b = vToyLayout(s), c = b.beats[2];
+    // (the toy's rope gives way to a marked root, its underside `up` over the water)
+    b.beats[2] = { ...c, roots: undefined, clawRoots: [{ x0: T.hang[0], x1: T.hang[1], y: 784 - up - 38, roll: true, catch: true, round: 'both', trunk: { x0: T.hang[1] - 74, x1: T.hang[1] - 4 } }] };
+    return b;
+  };
+  for (const s of BOTH) {
+    setDifficulty(s);
+    onToy(() => {
+      const T = vRow(s), mid = (T.hang[0] + T.hang[1]) / 2, under = (x: number) => { const { r, q } = hung(x); return { r, q }; };
+      const a = under(mid), hp = a.r.p.hp;
+      let pokes = 0, was = 'quiet';
+      run(a.r, 30 * 12, {}, () => { if (a.q.phase === 'hang' && was !== 'hang') pokes++; was = a.q.phase; });
+      assert.ok(pokes >= 2 && a.r.p.hp === hp && a.r.p.hanging && a.r.p.clawStill! > 5 && moments(a.r).includes(V_MOMENTS.short), `${s}: still, ${pokes} pokes, ${a.r.p.hp} of ${hp}`);
+      const b = under(T.hang[0] + 70);
+      until(b.r, 300, {}, () => b.q.phase === 'rings');
+      assert.ok(until(b.r, 90, { right: true }, () => b.r.p.invincibleTimer > 0) >= 0, `${s}: creeping on, it has him`);
+      run(b.r, 20, {});
+      assert.ok(b.r.p.grounded && !b.r.p.hanging, 'back on a root');
+      // (rolling down into it as it comes up)
+      const c = at(mid, 784 - 138 - 38 - 2);
+      assert.ok(until(c, 60, {}, () => c.p.grounded) >= 0);
+      const q = piece(c).now[2];
+      until(c, 400, {}, () => q.phase === 'rings' && q.since > pokeTimes(s === 'easy').rings - 0.3);
+      let turn = 1;
+      assert.ok(until(c, 40, { down: true }, () => { if (c.p.invincibleTimer <= 0) turn = c.p.clawTurn ?? 1; return c.p.invincibleTimer > 0; }) >= 0, `${s}: going round it as the spear comes, it has him`);
+      assert.ok(turn < 0.95, `${s}: while he goes round, not after (${turn.toFixed(2)})`);
+    }, layout());
+    // (a fruit he can knock in only from under it)
+    const fed = (up: number) => { const L = layout()(s), T = vRow(s), v = L.beats[2].theV![0]; L.beats[2].theV = [{ ...v, fruit: [{ x: (T.hang[0] + T.hang[1]) / 2, up }] }]; return () => layDirect(threadFixtureLevel(V_TOY), L, s); };
+    assert.doesNotThrow(fed(90));
+    assert.throws(fed(150), /hangs 150 px over the water: no root near it to knock it down from/);
+    assert.throws(() => layDirect(threadFixtureLevel(V_TOY), layout(126)(s), s), /under the marked root at x \d+ his hands are 126 px over the water: 130 to 142 .* or 152 and more/);
+  }
+});
+
+test('no card on his face, nor on the rings or the spear: one put down keeps off them, one lying there is seen, both shapes of the phone', () => {
+  setDifficulty('normal');
+  onToy(() => {
+    const T = vRow('normal'), H = 48;
+    for (const [how, sim, k] of [['on a root', at(T.road2[0] + 120, LOW), 1], ['hanging', hung((T.hang[0] + T.hang[1]) / 2).r, 2]] as const) for (const phase of ['rings', 'hang']) {
+      const q = piece(sim).now[k];
+      // (on a root he steps off the spot, or it has him)
+      if (phase === 'hang' && k === 1) sim.p.x += 40;
+      assert.ok(until(sim, 400, {}, () => q.phase === phase) >= 0);
+      for (const [w, h, zoom] of [[844, 390, 0.8], [390, 844, 0.89]] as const) {
+        const v: GuideView = Object.assign((sim.e as unknown as { guideView(o: GuideView): GuideView }).guideView(emptyGuideView()), { cssW: w, cssH: h, zoom });
+        v.camX = v.px - (w * (w > h ? 0.4 : 0.3)) / zoom; v.camY = v.py - (h * (w > h ? 0.55 : 0.52)) / zoom;
+        const wide = Math.min(260, w - 60), face = [q.px + q.side * 25, q.w.y + q.near + 38] as const, name = `${how}, ${phase}, ${w}x${h}`;
+        assert.ok(cardOnDanger(v, toScreenX(v, face[0]) - wide / 2, toScreenY(v, face[1]) - H / 2, wide, H), `${name}: a card on his face is seen`);
+        const c = placeBubble(toScreenX(v, sim.p.x), toScreenY(v, sim.p.y - 90), wide, H, fallbackSafeArea(w, h), [...dangerRects(v, []), pokeyRect(v)], ['above', 'left', 'right', 'below'], 26, [pokeyRect(v, 24)], 26, pokeyRect(v, 24), lawRects(v, [], 24), [], [], wantRects(v, []));
+        const over = (x: number, y: number) => { const sx = toScreenX(v, x), sy = toScreenY(v, y); return sx > c.x && sx < c.x + wide && sy > c.y - BUBBLE_TAG_H && sy < c.y + H; };
+        assert.ok(!over(face[0], face[1]) && !over(q.px, q.w.y) && !over(q.px, q.w.y - 40) && !over(sim.p.x, sim.p.y - 40), `${name}: one put down is off all of it`);
+        assert.ok(cardOnWant(v, toScreenX(v, sim.p.x) - wide / 2, toScreenY(v, face[1]) - H / 2, wide, H));
+      }
+    }
+  });
+});
+
 test('feed him: he goes and eats as long as the row says, burps, and only then pokes; put back at his flag, the fruit hangs there again', () => {
   for (const s of BOTH) {
     setDifficulty(s);
@@ -171,6 +256,8 @@ test('feed him: he goes and eats as long as the row says, burps, and only then p
       run(r, 6, {});
       run(r, 3, { left: true });
       assert.equal(q.fruit[0].state, 'hang');
+      // (as one he has met before: the wait before the first poke of all would hide the rest after the burp)
+      (piece(r) as unknown as { noticed: boolean }).noticed = true;
       r.frame({ punch: true });
       assert.ok(until(r, 40, {}, () => q.fruit[0].state === 'in') >= 0, `${s}: knocked in`);
       assert.ok(until(r, 120, {}, () => q.mode === 'eat') >= 0, `${s}: he goes to it`);
@@ -206,6 +293,92 @@ test('cross: two in a row with 1.2 s between them, then a rest; never on Easy', 
       assert.equal(r.p.hp, r.p.maxHp ?? r.p.hp, `${s}: nothing had him`);
       if (s === 'easy') assert.ok(gaps.every((g) => g > V.pause.easy + 1.3), `Easy: one at a time, ${gaps.map((g) => g.toFixed(2))}`);
       else assert.ok(gaps[0] >= V.again - 0.05 && gaps[0] < V.again + 0.2 && gaps[1] >= V.pause.normal + 0.9 && gaps[2] < V.again + 0.2, `two, a rest, two: ${gaps.map((g) => g.toFixed(2))}`);
+    });
+  }
+});
+
+test('he stopped when Pokey stopped: noticed once, before his first poke, with time for a line; never when Pokey only stood there', () => {
+  setDifficulty('normal');
+  onToy(() => {
+    const T = vRow('normal'), r = at(T.dry[0] + 40, DRY), q = piece(r).now[0];
+    // (walking and stopping till he has once walked along)
+    run(r, 40, {});
+    let n = 0, first = -1, noticed = -1;
+    const each = () => { n++; if (first < 0 && q.since >= 0) first = n; if (noticed < 0 && moments(r).includes(V_MOMENTS.stops)) noticed = n; };
+    run(r, 34, { right: true }, each);
+    run(r, 240, {}, each);
+    assert.ok(noticed > 0 && first > noticed && (first - noticed) / 30 >= 1.5, `noticed at ${noticed / 30} s, his first rings at ${first / 30} s`);
+    const s = at(T.road2[0] + 100, LOW);
+    run(s, 200, {});
+    assert.ok(piece(s).now[1].since >= 0 || piece(s).now[1].t < 6, 'he pokes all the same');
+    assert.ok(!moments(s).includes(V_MOMENTS.stops), 'standing there from the first, nobody stopped with anybody');
+  });
+});
+
+test('he gives the last fruit back: on the bank, once, slowly, beside his ear, with none of the warning; it never hurts; then he is gone', () => {
+  for (const s of BOTH) {
+    setDifficulty(s);
+    onToy(() => {
+      const T = vRow(s), r = at(T.e[1] + 34, 765), q = piece(r).now[4], hp = r.p.hp;
+      let most = 0, was = 0, quick = 0, said = -1, n = 0;
+      assert.ok(until(r, 200, {}, () => q.at === 'give' && q.since >= 0) >= 0, `${s}: he comes`);
+      while (q.mode === 'give' && n++ < 300) { r.frame({}); quick = Math.max(quick, Math.abs(q.top - was) * 30); was = q.top; most = Math.max(most, q.top); if (said < 0 && moments(r).includes(V_MOMENTS.gives)) said = q.top; }
+      assert.ok(Math.abs(most - (784 - 770 + V.give.ear)) < 1 && quick < 160 && n / 30 > 4, `${s}: ${most} px up, at most ${Math.round(quick)} px/s, ${n / 30} s`);
+      assert.ok(said > most - 12, 'the line comes as it begins to sink');
+      assert.ok(q.mode === 'gone' && Math.abs(q.px - r.p.x) < 60 && r.p.hp === hp);
+      run(r, 120, {});
+      assert.equal(q.there, 0, 'gone');
+      // (he hops right through it: nothing)
+      const t = at(T.e[1] + 6, 765), k = piece(t).now[4];
+      until(t, 300, {}, () => k.top > 40);
+      put(t, k.px, 742);
+      run(t, 3, {});
+      assert.equal(t.p.hp, hp);
+    });
+  }
+});
+
+test('he is there to give it: from a good way short of the bank he leaves his fruit and goes to wait; up in a second, the line while it is held out', () => {
+  for (const s of BOTH) {
+    setDifficulty(s);
+    // (no light in his way, and the row's own distance)
+    const layout = (q: Setting): DirectLayout => { const L = vToyLayout(q), T = vRow(q), b = L.beats[L.beats.length - 1]; b.water = b.water!.map((w) => ({ ...w, lights: undefined })); b.theV = [{ ...b.theV![0], fruit: undefined, gives: { x: T.e[1] + 34, floor: 770 } }]; return L; };
+    onToy(() => {
+      const T = vRow(s), r = at(T.e[0] - 60, 765), q = piece(r).now[4];
+      run(r, 30, {});
+      Object.assign(q, { mode: 'eat', t: 0, meal: -1, there: 1, x: T.e[0] + 40 });
+      put(r, T.e[1] - 500, 700);
+      // (carried along at a run, over his water)
+      let pokes = 0;
+      for (let i = 0; i < 135; i++) { put(r, Math.min(T.e[1] - 40, T.e[1] - 500 + i * 4), 700); r.frame({}); if (q.since >= 0) pokes++; }
+      assert.ok(Math.abs(q.x - (T.e[1] - 14)) < 24 && pokes === 0, `${s}: he waits at ${Math.round(q.x)}, the bank at ${T.e[1]}`);
+      put(r, T.e[1] + 34, 765);
+      const n = until(r, 90, {}, () => moments(r).includes(V_MOMENTS.gives));
+      assert.ok(n >= 0 && n / 30 < 1.5 && q.phase === 'hang', `${s}: the line after ${n / 30} s, the fruit held out`);
+    }, layout);
+  }
+});
+
+test("had by the spear a few times, Dot's help is about him: hang still, or watch for rings; never a jump's; both settings the same", () => {
+  for (const s of BOTH) {
+    setDifficulty(s);
+    onToy(() => {
+      const T = vRow(s);
+      // (creeping on through the rings, again and again; then stood on a low root, again and again)
+      for (const [how, want] of [['hung', V_HELP], ['stood', RINGS_HELP]] as const) {
+        const said: string[] = [], first = how === 'hung' ? hung(T.hang[0] + 70).r : at(T.road2[0] + 100, LOW);
+        const cb = (first.e as unknown as { callbacks: { onGuide?: (t: string, ms: number, down?: boolean) => void } }).callbacks, was = cb.onGuide;
+        cb.onGuide = (t, ms, down) => { if (!down) said.push(t); was?.(t, ms, down); };
+        const q = piece(first).now[how === 'hung' ? 2 : 1];
+        for (let n = 0; n < 4; n++) {
+          if (how === 'hung') { put(first, T.hang[0] + 70, 740); until(first, 20, { up: true, jump: true, press: true }, () => !!first.p.hanging); } else put(first, T.road2[0] + 100, LOW);
+          until(first, 400, {}, () => q.phase === 'rings');
+          until(first, 120, how === 'hung' ? { right: true } : {}, () => first.p.invincibleTimer > 0);
+          run(first, 40, {});
+        }
+        assert.ok(said.includes(want), `${s}, ${how}: she says '${want}', not ${JSON.stringify(said)}`);
+        assert.ok(!said.some((t) => /[Jj]ump|flick/.test(t)), `${s}, ${how}: nothing about a jump`);
+      }
     });
   }
 });
@@ -265,6 +438,8 @@ test('the rows: every bad row throws, in words; the toy is right on both setting
     [/the fruit at x 760 would land on a root/, ({ r }) => (r.fruit = [{ x: 760, up: 62 }])],
     [/the fruit at x 645 hangs 160 px over the water: no root near it to knock it down from/, ({ r }) => (r.fruit = [{ x: 645, up: 160 }])],
     [/the fruit at x 1450 would fall on the mud/, ({ r }) => { r.mud = [{ x0: 1420, x1: 1490 }]; r.fruit = [{ x: 1450, up: 62 }]; }],
+    [/he gives the fruit back at x 1400, not on the bank within 60 px of his stretch/, ({ r }) => (r.gives = { x: 1400, floor: 714 })],
+    [/he gives the fruit back at x 1530, where no ground lies at y 700/, ({ r }) => (r.gives = { x: 1530, floor: 700 })],
     [/he prods 'calf' at x 2000, not in his stretch/, ({ r }) => (r.prods = { name: 'calf', x: 2000, from: 700 })],
   ];
   for (const [words, f] of bad) assert.throws(build(f), words);

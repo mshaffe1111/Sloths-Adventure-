@@ -41,7 +41,7 @@ test('doing nothing wins nothing: standing at the start of every stage, cleared 
     const sim = new RealPlay(id, 1);
     sim.wait(2);
     const r = stats(sim);
-    assert.deepEqual([r.cakesAvoided, r.roadOrchids, r.orchidPetals, r.tookTreat], [0, 0, 0, false], id);
+    assert.deepEqual([r.cakesAvoided, r.roadOrchids, r.orchidPetals ?? 0, r.tookTreat], [0, 0, 0, false], id);
     s = recordStage(s, r);
   }
   const got = evaluate({ store: s, levels: [], gateFound: false, thornHeart: false, finds: [] } as unknown as EvalContext);
@@ -103,7 +103,7 @@ test('a flower picked in a shy orchid counts on the new counter, never on the ol
   for (let i = 0; i < 10 && !c.collected; i++) sim.frame();
   assert.ok(c.collected, 'picked as he goes by');
   const r = stats(sim), s = recordStage(emptyStore(), r);
-  assert.deepEqual([r.orchidPetals, s.counters.orchidPetals], [0, 0]);
+  assert.deepEqual([r.orchidPetals ?? 0, s.counters.orchidPetals], [0, 0]);
   assert.ok(r.roadOrchids! >= 1);
   assert.equal(s.counters.roadOrchids, r.roadOrchids);
 });

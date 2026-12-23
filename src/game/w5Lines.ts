@@ -45,19 +45,6 @@ const TEACH_ROWS: DotLineRow[] = [
   ['w5.moon', '', 'guide', 'info', T.moon, T.moon, null, null, 'moonflower'],
   ['w5.room', '', 'guide', 'info', T.room, T.room, null, null, 'door'],
   // ── /ENG-W5H ──
-  ['w5.chair', '', 'guide', 'info', T.chair, 'Soft chairs. They keep whoever sits.', null, null, 'soft chair'],
-  ['w5.cake', '', 'guide', 'info', T.cake, 'Cakes make you slow!', null, null, 'cake'],
-  ['w5.ate', '', 'guide', 'help', T.ate, 'That cake made you slow. Keep sliding.', null, null, 'pokey'],
-  ['w5.butler', '', 'guide', 'info', T.butler, 'A butler! He won\'t let you by.', null, null, 'tray'],
-  ['w5.pot', '', 'guide', 'info', T.pot, 'That teapot puffs sleepy steam.', null, null, 'teapot'],
-  ['w5.steam', '', 'guide', 'help', T.steam, 'Sleepy steam! Slide past between puffs.', null, null, 'pokey'],
-  ['w5.thread', '', 'guide', 'info', T.thread, 'Threads! The spiders listen to them.', null, null, 'thread'],
-  ['w5.hummed', '', 'guide', 'info', T.hummed, 'It hummed! Spiders coming!', null, null, 'spider'],
-  ['w5.orchid', '', 'guide', 'info', T.orchid, 'Orchids! They close, then open again.', null, null, 'orchid'],
-  ['w5.sway', '', 'guide', 'info', T.sway, 'This orchid sways. Jump when it swings close.', null, null, 'orchid'],
-  ['w5.cocoon', '', 'guide', 'info', T.cocoon, 'Somebody\'s in there!', null, null, 'cocoon'],
-  ['w5.silk', '', 'guide', 'move', T.silk, 'Flick up into the silk to swing.', 'Then flick up and forward to let go.', 'flick-up', 'vine'],
-  ['w5.spider', '', 'guide', 'info', T.spider, 'Spiders! These ones are soft.', null, null, 'spider'],
   // (ENG-W5D: the feast's; the sniffs' three are said as they happen)
   ['w5.jelly', '', 'guide', 'info', F.jelly, F.jelly, null, null, 'jelly'],
   ['w5.cookie', '', 'guide', 'info', F.cookie, F.cookie, null, null, 'cookie'],
@@ -86,7 +73,6 @@ export const W5_THING_TIPS: ReadonlySet<string> = new Set([
   'w5.post', 'w5.warmSteam', 'w5.plant', // [ENG-W5F]
   'w5.cloth', 'w5.pour', 'w5.cup', 'w5.rail', 'w5.duck', // ENG-W5G
   'w5.moon', 'w5.room', // ENG-W5H
-  'w5.chair', 'w5.cake', 'w5.ate', 'w5.butler', 'w5.pot', 'w5.thread', 'w5.orchid', 'w5.sway', 'w5.cocoon', 'w5.silk', 'w5.spider',
   'hint.5-4.chain',
 ]);
 

@@ -124,11 +124,11 @@ export function paintCloth(g: G, w: number): void {
 
 // ───────────────────────────── the butler's limb ─────────────────────────────
 
-/** the limb's picture: this tall, his feet this far down it (px); and how far apart at the most the vines that hold it hang */
+/** the limb's picture: this tall, his feet this far down it (px); and how far apart at the most the threads that hold it hang */
 export const LIMB = { h: 76, top: 26, thick: 25, apart: 330 } as const;
-/** where a limb `w` long hangs: a vine near each end and between them, never level steps apart */
-export const limbVines = (w: number): number[] => { const n = Math.max(2, Math.ceil((w - 90) / LIMB.apart) + 1); return Array.from({ length: n }, (_, i) => 45 + ((w - 90) * i) / (n - 1) + (i && i < n - 1 ? 36 * (spin(i + w) - 0.5) : 0)); };
-/** one long limb, thick in its middle and drawn out to a twig at each end, the vines wound round it. False until its leaves are in */
+/** where a limb `w` long hangs: a thread near each end and between them, never level steps apart */
+export const limbTies = (w: number): number[] => { const n = Math.max(2, Math.ceil((w - 90) / LIMB.apart) + 1); return Array.from({ length: n }, (_, i) => 45 + ((w - 90) * i) / (n - 1) + (i && i < n - 1 ? 36 * (spin(i + w) - 0.5) : 0)); };
+/** one long limb, thick in its middle and drawn out to a twig at each end, green stems wound round it. False until its leaves are in */
 export function paintLimb(g: G, w: number): boolean {
   const T = LIMB.top, D = LIMB.thick;
   const deep = (x: number) => { const u = x / w; return D * Math.min(1, 0.34 + 4.2 * Math.min(u, 1 - u)) + 2.4 * Math.sin(x * 0.021 + 1) + 1.5 * Math.sin(x * 0.053); }, rise = (x: number) => 0.7 * Math.sin(x * 0.026) + (Math.min(x, w - x) < 34 ? ((34 - Math.min(x, w - x)) / 34) ** 2 * -5 : 0);
@@ -155,6 +155,6 @@ export function paintLimb(g: G, w: number): boolean {
   for (let x = 40, i = 0; x < w - 60; x += 34 + 40 * spin(i * 2 + 1), i++) { const y = T + 6 + (deep(x) - 11) * spin(i * 3); stroke(g, 'rgba(58, 24, 22, 0.45)', 1.2, () => { g.moveTo(x, y); g.quadraticCurveTo(x + 14, y + 3 * (spin(i) - 0.5), x + 24 + 18 * spin(i + 9), y + 1); }); }
   for (let x = 95, i = 0; x < w - 80; x += 190 + 120 * spin(i + 5), i++) for (const [rx, col] of [[6, 'rgba(62, 26, 22, 0.75)'], [3, 'rgba(196, 128, 80, 0.8)']] as const) { g.beginPath(); g.ellipse(x, T + 13, rx, rx * 0.62, 0.1, 0, 2 * Math.PI); g.strokeStyle = col; g.lineWidth = 1.4; g.stroke(); }
   // the vines' turns round it
-  for (const x of limbVines(w)) for (const d of [-7, 0, 7]) for (const [col, q] of [['#23331f', 5.6], ['#5f7d3f', 3.4], ['rgba(190, 214, 130, 0.6)', 1]] as const) stroke(g, col, q, () => { g.moveTo(x + d - 3, T - 1.5); g.quadraticCurveTo(x + d + 3.5, T + deep(x) / 2, x + d + 2, T + deep(x) + 1.5); });
+  for (const x of limbTies(w)) for (const d of [-7, 0, 7]) for (const [col, q] of [['#23331f', 5.6], ['#5f7d3f', 3.4], ['rgba(190, 214, 130, 0.6)', 1]] as const) stroke(g, col, q, () => { g.moveTo(x + d - 3, T - 1.5); g.quadraticCurveTo(x + d + 3.5, T + deep(x) / 2, x + d + 2, T + deep(x) + 1.5); });
   return ok;
 }

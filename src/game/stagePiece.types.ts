@@ -114,8 +114,15 @@ export interface PieceHost {
   waterHushed?(x: number): boolean;
   /** the root standing in the water at x shivers this step, `k` 0..1: something is under it (pieces/openWaterPiece.ts draws its roots). Unset: none does */
   waterShiver?(x: number, k: number): void;
+  /** (ENG-W6LEAF) the light named `id` on gray water goes where this piece says from now (OpenWaterPiece.drive); is the water at x lit now. Unset: no open water */
+  waterLit?(x: number): boolean;
   /** [ENG-W6LIGHTS] the light of this name on the gray water goes here / is this far open from now (openWaterPiece.ts drive); null: by its own row. Unset: no water */
   driveLight?(id: string, to: { x?: number; k?: number; later?: (s: number) => { x: number; k: number } } | null): void;
+  /** how much colour there is at (x, y) on a stage that begins as ink (pieces/strokePiece.ts, ENG-W6STROKE): 0 ink, 1 painted. A piece on such a stage draws its
+   *  ink picture under 1 (strokeArt.ts inkOf makes one from its paint). Unset, or always 1: a stage in colour */
+  colourAt?(x: number, y: number): number;
+  /** he has just done what a laid line teaches (Say.does): it goes if it is up, and is never said if it was still to come (ENG-W6BASKET). Unset: no guide */
+  did?(what: NonNullable<import('./protoStage.ts').StageHint['does']>): void;
   /** the puzzle kit's glowing things this step (puzzlePlay.ts lights(): a bead set down, landed or flying, a lit cradle; a carried bead
    *  is dim and gives none): world middle and radius. Unlike lightAt it is the rooms' own state, the same headless. Unset: none */
   kitLights?(): ReadonlyArray<{ x: number; y: number; r: number }>;
@@ -136,6 +143,30 @@ export interface PieceHost {
    *  he claims it where he stands, as any flag), or still does ('same'): the app's kept flag is written again each time with what he holds */
   savePlace?(x: number, y: number, how: 'shut' | 'open' | 'same'): void;
   // [/ENG-W5F]
+  // [ENG-W6MUD]
+  /** what may cost him now, and its warning (StagePiece.guideDangers, all of them, and the cast's of World 5): pushed onto `out`. Dot keeps off them (dotPlace.ts) */
+  dangers?(out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void;
+  // [/ENG-W6MUD]
+  // [ENG-W6TIDE: water to a mark, pieces/tidePiece.ts]
+  /** has this moment come on this stage run (`moment`, above)? */
+  had?(name: string): boolean;
+  /** the stage's open water as it runs, or none */
+  openWater?(): import('./pieces/openWaterPiece.ts').OpenWaterPiece | null;
+  /** the place a lost life puts him back at now (his last flag, or the start) */
+  flag?(): { x: number; y: number } | null;
+  /** from now a lost life puts him back here, whichever way the level runs: his old place is under water (`respawnAt` only ever moves it on) */
+  flagAt?(x: number, y: number): void;
+  /** the ground he stood on before now is no place to put him back on (it lies under water) */
+  forgetGround?(): void;
+  /** the way his thumb is held now (pieces/turnPiece.ts: pushing on against a wheel), 0 for neither */
+  readonly steer?: -1 | 0 | 1;
+  /** the picture leaves him, goes this way and comes back; the world is held meanwhile, and any press ends it (lookAlong.ts) */
+  travel?(row: import('./lookAlong.ts').TravelRow): void;
+  // [/ENG-W6TIDE]
+  // [ENG-W6HERD: pieces/neighboursPiece.ts]
+  /** he is thrown up at `up` px/s, and across at `vx` (unset: as he goes): a launch, never cut short as a tapped jump is */
+  toss?(up: number, vx?: number): void;
+  // [/ENG-W6HERD]
   /** the view: its left and top in world px and its size in screen px, and the zoom (a 'screen' piece maps world to screen by it) */
   readonly view: { readonly x: number; readonly y: number; readonly w: number; readonly h: number; readonly zoom: number };
 }
@@ -146,6 +177,8 @@ export interface FocusBox {
   y0: number;
   x1: number;
   y1: number;
+  /** (ENG-W6HERD) `frame` only, upright: the box's foot (y1) stands at least this far down the view (0..1): what is under it is empty (cameraFollow.ts Box.foot) */
+  foot?: number;
 }
 
 /**
@@ -198,6 +231,12 @@ export interface StagePiece {
   guideWants?(out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void;
   /** the boxes (world px) of what this piece has LIVE now that may cost him, and its warning (GuideView.dangers): no card is put on one, and one that comes
    *  under a card moves it (rings on the water and what comes up in them, pieces/ringsPiece.ts, ENG-W6A) */
+  /**
+   * he was put back from world x: is it this piece's doing, or its water he fell in? Then Dot's help after a few put-backs there (helpRung.ts) is this
+   * line, about IT, and never a jump's (ENG-W6A: "Jump, then flick up again in the air!" for a spear). `k`: what they are counted at; `past`: where along
+   * the way he is past it. Null: not its doing
+   */
+  helpFor?(x: number): { k: string; text: string; past: number } | null;
   guideDangers?(out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void;
   /** what Dot reads of the light this frame (3-4's hum, dotLight.ts): a piece that makes her light writes `out` (on: true); others leave it */
   dotLight?(host: PieceHost, out: import('./dotLight.ts').DotLight): void;

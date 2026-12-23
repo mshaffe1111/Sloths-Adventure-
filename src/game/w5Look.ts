@@ -13,19 +13,13 @@
  * petal, the Butler a head taller than him. Colours from the sheets: rose and lilac velvet, cream silk, china white with gold rims.
  */
 import { halfOnScreen, safeLabelX } from './labelSafe.ts';
-import { drawFx } from './bossFx.ts';
 import { shakyLetters, type Carving } from './w5Kit.ts';
-import { drawButlerPose, type ButlerPose } from './w5Creatures.ts';
-import { W5_FRAMES } from './w5PropsData.ts';
-import { drawScratch, drawW5, drawW5Box, drawW5Orchid, steamPuff, w5ArtReady, w5Height, w5Width, type W5Piece as ArtPiece } from './w5Art.ts';
+import { drawScratch, drawW5, steamPuff, w5ArtReady, w5Height, w5Width, type W5Piece as ArtPiece } from './w5Art.ts';
 import { FONT_READ, FONT_UI } from './fonts.ts';
 import { cachedLinearGradient, cachedRadialGradient } from './gradCache.ts';
 import { canvasLost } from './canvasLost.ts';
 
-export type W5Piece =
-  | 'table' | 'chair' | 'chairLilac' | 'wrappedChair' | 'wrappedStool' | 'cake' | 'cakePlate' | 'teapot' | 'cup' | 'card'
-  | 'carvedTrunk' | 'orchidOpen' | 'orchidHalf' | 'orchidClosed' | 'silkThread' | 'silkBridge' | 'silkSheet' | 'cocoon' | 'cocoonOpen'
-  | 'doily' | 'pinkBell' | 'fern' | 'shrine' | 'flag' | 'butler' | 'butlerOffer';
+export type W5Piece = 'table' | 'cake' | 'cakePlate' | 'teapot' | 'cup' | 'card' | 'pinkBell' | 'fern' | 'shrine' | 'flag';
 
 export interface W5Frame { x: number; y: number; w: number; h: number }
 let atlas: { img: CanvasImageSource; frames: Partial<Record<W5Piece, W5Frame>> } | null = null;
@@ -51,31 +45,15 @@ export function drawW5Art(ctx: CanvasRenderingContext2D, n: W5Piece, x: number, 
 }
 
 /**
- * Which painted pieces (w5-props) stand for each look: one take, or two (or more) to vary by placement. The orchids go through
- * w5Art.ts drawW5Orchid (open, half and shut, two takes), the trunks behind the carvings are picked by their height (carvingTrunk).
+ * Which painted pieces (w5-props) stand for each look: one take, or two (or more) to vary by placement. The trunks
+ * behind the carvings are picked by their height (carvingTrunk).
  */
 export const PAINTED: Partial<Record<W5Piece, readonly ArtPiece[]>> = {
   table: ['teaTable'],
-  chair: ['armchairRose', 'armchairRose2'],
-  chairLilac: ['armchairLilac', 'armchairLilac2'],
-  // (only the two takes whose wooden frame and tan cloth show through the silk: the all-white ones, a big wrapped bundle on the seat,
-  // read as cocoons, and both QA bots stopped to punch them, v198. A chair back, legs and wood: furniture, a guest who sat)
-  wrappedChair: ['wrappedArmchair2', 'wrappedChair2'],
-  wrappedStool: ['wrappedStool'],
   cake: ['cakeIcon', 'cakeIcon2'],
   cakePlate: ['cakePlate', 'cakePlate2'],
   teapot: ['teapot', 'teapot2'],
   cup: ['teacup', 'teacup2'],
-  carvedTrunk: ['trunkTall', 'trunkShort'],
-  orchidOpen: ['orchidOpen', 'orchidOpen2'],
-  orchidHalf: ['orchidHalf', 'orchidHalf2'],
-  orchidClosed: ['orchidClosed'],
-  silkThread: ['silkThread'],
-  silkBridge: ['silkBridge'],
-  silkSheet: ['silkSheet'],
-  cocoon: ['cocoonHanging'],
-  cocoonOpen: ['cocoonHangingTorn'],
-  doily: ['doily'],
   pinkBell: ['bell', 'bell2'],
   fern: ['fern'],
   shrine: ['totem', 'totem2'],
@@ -135,83 +113,6 @@ const fillStroke = (ctx: CanvasRenderingContext2D, fill: string, lw = 2.5) => {
 };
 
 // ───────────────────────────── chairs and the table ─────────────────────────────
-
-const VELVET: Record<string, [string, string]> = { pink: ['#f2a7b5', '#e48a9c'], lilac: ['#c4a8e8', '#a98bd6'], cream: ['#f4ead8', '#e2d3b8'] };
-
-/** a soft wing armchair, its seat at the ground `b`, `w` wide, facing `face` (+1 right); `tug` 0..1 leans it toward him a little */
-export function drawChair(ctx: CanvasRenderingContext2D, x: number, b: number, w: number, color: 'pink' | 'lilac' | 'cream' = 'pink', face: 1 | -1 = 1, tug = 0, t = 0) {
-  // (the painted chairs face front-left: turned toward the path they lean in)
-  if (paint(ctx, color === 'lilac' ? 'chairLilac' : 'chair', x, b, { h: w * 1.12 }, { flip: face > 0, rot: tug * 0.04 * Math.sin(t * 5) })) return;
-  const [main, dark] = VELVET[color];
-  const k = w / 80;
-  ctx.save();
-  ctx.translate(x, b);
-  ctx.scale(face * k, k);
-  ctx.rotate(tug * 0.04 * Math.sin(t * 5));
-  // legs
-  ctx.fillStyle = '#8a5a3c';
-  for (const lx of [-26, 24]) {
-    rr(ctx, lx - 4, -12, 8, 12, 3);
-    fillStroke(ctx, '#9a6a48', 2);
-  }
-  // the back, a tall rounded wing
-  rr(ctx, -34, -96, 56, 76, 22);
-  fillStroke(ctx, main);
-  ctx.fillStyle = dark;
-  for (const [bx, by] of [[-16, -76], [2, -76], [-7, -60]]) {
-    ctx.beginPath();
-    ctx.arc(bx, by, 3, 0, Math.PI * 2);
-    ctx.fill();
-  }
-  // the seat cushion and the arm toward the front
-  rr(ctx, -36, -42, 70, 30, 12);
-  fillStroke(ctx, main);
-  rr(ctx, 16, -56, 22, 42, 11);
-  fillStroke(ctx, dark);
-  rr(ctx, -40, -58, 18, 44, 9);
-  fillStroke(ctx, dark);
-  ctx.restore();
-}
-
-/** one of the guests who sat: a chair wrapped all over in silk, with the round shape of whoever sat in it */
-export function drawWrappedChair(ctx: CanvasRenderingContext2D, x: number, b: number, w: number, flip = false, stool = false) {
-  if (paint(ctx, stool ? 'wrappedStool' : 'wrappedChair', x, b, { h: w * (stool ? 0.92 : 1.18) }, { flip })) return;
-  const k = w / 80;
-  ctx.save();
-  ctx.translate(x, b);
-  ctx.scale((flip ? -1 : 1) * k, k);
-  ctx.fillStyle = '#efe7dc';
-  if (stool) {
-    rr(ctx, -24, -54, 48, 12, 6);
-    fillStroke(ctx, '#f3ece2');
-    for (const lx of [-18, 14]) {
-      rr(ctx, lx, -44, 6, 44, 3);
-      fillStroke(ctx, '#e9e0d3', 2);
-    }
-  } else {
-    rr(ctx, -34, -96, 56, 80, 22);
-    fillStroke(ctx, '#f3ece2');
-    rr(ctx, -38, -44, 74, 34, 12);
-    fillStroke(ctx, '#ece3d6');
-    ctx.beginPath();
-    ctx.arc(-6, -58, 22, 0, Math.PI * 2);
-    fillStroke(ctx, '#f6efe6');
-    for (const lx of [-26, 22]) {
-      rr(ctx, lx - 4, -12, 8, 12, 3);
-      fillStroke(ctx, '#e9e0d3', 2);
-    }
-  }
-  // the wrapping, criss-crossed
-  ctx.strokeStyle = 'rgba(160, 150, 170, 0.75)';
-  ctx.lineWidth = 2;
-  for (let i = 0; i < 6; i++) {
-    ctx.beginPath();
-    ctx.moveTo(-40, -90 + i * 15);
-    ctx.lineTo(38, -78 + i * 13 - (i % 2) * 24);
-    ctx.stroke();
-  }
-  ctx.restore();
-}
 
 /** the little table set for two: a round cloth with a lace hem, china cups, a plate of tiny cakes, the pot, and the card */
 export function drawTeaTable(ctx: CanvasRenderingContext2D, x: number, b: number, t: number) {
@@ -632,237 +533,7 @@ export function drawCarving(ctx: CanvasRenderingContext2D, c: Carving, seed: num
 
 // ───────────────────────────── orchids ─────────────────────────────
 
-/** 5-3's swaying orchid, painted on Hugging Face from the kit's orchid (tools/art/hfground/spec-w5sway.json, take s11 at 0.60): one bloom on
- * its stem, keyed, the stem cut where it meets the pit floor */
-const SWAY_URL = new URL('../assets/props/w5-sway.webp', import.meta.url).href;
-let swayImg: HTMLImageElement | null = null;
-const swayArt = (): HTMLImageElement | null => {
-  if (typeof Image === 'undefined') return null;
-  if (!swayImg) {
-    swayImg = new Image();
-    swayImg.src = SWAY_URL;
-  }
-  return swayImg.complete && swayImg.naturalWidth ? swayImg : null;
-};
-/** the painted piece's bloom across the sheet (its width in the art's own pixels) and its bloom's middle (share of the width) */
-const SWAY_ART = { bloom: 488, mid: 0.5 } as const;
-
-/**
- * A swaying orchid (5-3): the bloom's top petals are the ledge at (hx, hy), its stem down to the root (rx, ry) in the pit floor, the
- * whole plant leaning the way the head has swung. Painted (w5-sway.webp), rotated about the bloom and clipped at the floor; until the
- * picture has loaded, a stem drawn in code under the kit's open orchid.
- */
-export function drawSwayOrchid(ctx: CanvasRenderingContext2D, rx: number, ry: number, hx: number, hy: number, w: number, t: number, swing = 0) {
-  const img = swayArt();
-  const L = Math.max(40, ry - hy);
-  const lean = Math.max(-0.9, Math.min(0.9, (hx - rx) / L));
-  // (a faint arc of motion at the ends of the swing: `swing` is where the head is in its beat, -1 to 1; it shows near either end)
-  const end = Math.max(0, Math.abs(swing) - 0.6) / 0.4;
-  if (end > 0) {
-    ctx.save();
-    ctx.globalAlpha = 0.45 * end;
-    ctx.strokeStyle = '#fff6e0';
-    ctx.lineWidth = 3;
-    ctx.lineCap = 'round';
-    const dir = -Math.sign(swing);
-    for (let k = 0; k < 2; k++) {
-      ctx.beginPath();
-      ctx.arc(rx, ry, L - 6 + k * 12, -Math.PI / 2 + Math.asin(lean) + dir * 0.02, -Math.PI / 2 + Math.asin(lean) + dir * 0.16, dir < 0);
-      ctx.stroke();
-    }
-    ctx.restore();
-  }
-  if (img) {
-    // (the bloom about as wide as the ledge: its head a shade over Pokey's body, no more)
-    const s = (w * 1.05) / SWAY_ART.bloom;
-    const dw = img.naturalWidth * s, dh = img.naturalHeight * s;
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(hx - dw * 2, hy - dh, dw * 4, ry - (hy - dh));
-    ctx.clip();
-    // (the stem bends: drawn in three bands, each leaning further than the one below it, so the plant curves as the head swings)
-    const ang = Math.asin(lean) * 1.25;
-    ctx.translate(hx, hy - 6);
-    ctx.rotate(ang);
-    ctx.drawImage(img, -dw * SWAY_ART.mid, 0, dw, dh);
-    ctx.restore();
-    // (the stem's lower part, from the painted stem's foot down to the root in the floor, a green line bowing the other way)
-    const fx = hx - Math.sin(ang) * dh * 0.98, fy = hy - 6 + Math.cos(ang) * dh * 0.98;
-    if (fy < ry) {
-      ctx.save();
-      ctx.lineCap = 'round';
-      for (const [col, lw] of [['#2a4f24', 9], ['#58884a', 5]] as const) {
-        ctx.strokeStyle = col;
-        ctx.lineWidth = lw;
-        ctx.beginPath();
-        ctx.moveTo(fx, fy);
-        ctx.quadraticCurveTo((fx + rx) / 2 - (hx - rx) * 0.3, (fy + ry) / 2, rx, ry);
-        ctx.stroke();
-      }
-      ctx.restore();
-    }
-  } else {
-    const dx = hx - rx;
-    ctx.save();
-    ctx.lineCap = 'round';
-    for (const [col, lw] of [['#2f5a28', 11], ['#6f9e46', 6]] as const) {
-      ctx.strokeStyle = col;
-      ctx.lineWidth = lw;
-      ctx.beginPath();
-      ctx.moveTo(rx, ry);
-      ctx.quadraticCurveTo(rx - dx * 0.3, (ry + hy) / 2, hx, hy + 18);
-      ctx.stroke();
-    }
-    ctx.restore();
-    drawOrchid(ctx, hx, hy + 30, w, 1, 0, t);
-  }
-  // the standing line: no plate of its own, the top petals' edge is the ledge; a faint warm glow along it so it reads (soft ends, the
-  // petals' own tint, behind him)
-  ctx.save();
-  const g = ctx.createRadialGradient(hx, hy + 2, 0, hx, hy + 2, w * 0.5);
-  g.addColorStop(0, 'rgba(255, 226, 170, 0.38)');
-  g.addColorStop(1, 'rgba(255, 226, 170, 0)');
-  ctx.fillStyle = g;
-  ctx.beginPath();
-  ctx.ellipse(hx, hy + 2, w * 0.5, 7, 0, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.restore();
-}
-
-
-/** a big orchid, its bloom's top at (x, y), `w` wide; `open` 1 open (a ledge), 0 shut (a bud); `shiver` while it is about to close */
-export function drawOrchid(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, open: number, shiver: number, t: number, stemTo?: number) {
-  const n: W5Piece = open > 0.7 ? 'orchidOpen' : open > 0.25 ? 'orchidHalf' : 'orchidClosed';
-  const jig = shiver > 0 ? Math.sin(t * 34) * 2 * shiver : 0;
-  if (stemTo !== undefined) {
-    ctx.save();
-    ctx.strokeStyle = '#5f8a3a';
-    ctx.lineWidth = 7;
-    ctx.beginPath();
-    ctx.moveTo(x, y + 14);
-    ctx.quadraticCurveTo(x + 18, (y + stemTo) / 2, x - 6, stemTo);
-    ctx.stroke();
-    ctx.restore();
-  }
-  if (drawW5Art(ctx, n, x + jig, y + w * 0.45, w)) return;
-  // the painted bloom (open, half, shut; two takes by where it grows): its top petals are the ledge he stands on
-  if (!atlas?.frames[n] && w5ArtReady() && drawW5Orchid(ctx, x + jig, y + w5Height(takeAt(x, 2) ? 'orchidOpen2' : 'orchidOpen', w) * 0.9, w, open, takeAt(x, 2) ? 2 : 1)) return;
-  ctx.save();
-  ctx.translate(x + jig, y + 6);
-  const spread = 0.25 + 0.75 * open;
-  // five petals fanning out as it opens
-  const petals = [-1.25, -0.62, 0, 0.62, 1.25];
-  petals.forEach((a, i) => {
-    ctx.save();
-    ctx.rotate(a * spread);
-    ctx.beginPath();
-    ctx.ellipse(0, -w * 0.18 * spread, w * 0.16, w * 0.3 * (0.6 + 0.4 * spread), 0, 0, Math.PI * 2);
-    ctx.fillStyle = i % 2 ? '#f4d9f0' : '#fbeefa';
-    ctx.fill();
-    ctx.strokeStyle = '#9c6b9a';
-    ctx.lineWidth = 2;
-    ctx.stroke();
-    ctx.restore();
-  });
-  if (open > 0.3) {
-    // the wide lip he stands on
-    ctx.beginPath();
-    ctx.ellipse(0, 2, w * 0.5 * open, 9, 0, 0, Math.PI * 2);
-    ctx.fillStyle = '#f3c6e6';
-    ctx.fill();
-    ctx.strokeStyle = '#9c6b9a';
-    ctx.lineWidth = 2;
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.arc(0, -6, 6, 0, Math.PI * 2);
-    ctx.fillStyle = '#facc15';
-    ctx.fill();
-  }
-  ctx.restore();
-}
-
 // ───────────────────────────── silk ─────────────────────────────
-
-/** a humming thread strung low across the way between two little posts; `quiver` 0..1 after a touch. Its dew drops tremble and a glint
- *  runs along it now and then: the sign that this one hums (it must read at a glance, at running speed) */
-export function drawThread(ctx: CanvasRenderingContext2D, x0: number, x1: number, y: number, quiver: number, t: number) {
-  ctx.save();
-  ctx.lineCap = 'round';
-  // the posts: two little twigs it is tied to, each with a knot of silk
-  for (const px of [x0, x1]) {
-    ctx.strokeStyle = INK;
-    ctx.lineWidth = 6;
-    ctx.beginPath();
-    ctx.moveTo(px, y + 14);
-    ctx.lineTo(px + (px === x0 ? -3 : 3), y - 26);
-    ctx.stroke();
-    ctx.strokeStyle = '#9a6a48';
-    ctx.lineWidth = 3.5;
-    ctx.stroke();
-    ctx.fillStyle = '#fbf6ff';
-    ctx.beginPath();
-    ctx.ellipse(px, y, 5, 4, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(120, 100, 140, 0.8)';
-    ctx.lineWidth = 1.2;
-    ctx.stroke();
-  }
-  const amp = quiver * 7;
-  const pathAt = (u: number) => ({ x: x0 + (x1 - x0) * u, y: y + Math.sin(u * Math.PI) * (3 + amp * Math.sin(t * 50 + u * 9)) });
-  const line = () => {
-    ctx.beginPath();
-    for (let i = 0; i <= 24; i++) {
-      const q = pathAt(i / 24);
-      if (i === 0) ctx.moveTo(q.x, q.y);
-      else ctx.lineTo(q.x, q.y);
-    }
-    ctx.stroke();
-  };
-  ctx.strokeStyle = 'rgba(255, 226, 160, 0.55)';
-  ctx.lineWidth = 7;
-  line();
-  // the painted dewy thread (its strand runs a quarter of the way down its picture, the dew hanging under it), shaking as it hums
-  const bh = 18;
-  const painted = !atlas?.frames.silkThread && w5ArtReady() && drawW5Box(ctx, 'silkThread', x0 - 4, y - bh * 0.22 + 2 + amp * 0.6 * Math.sin(t * 50), x1 - x0 + 8, bh, takeAt(x0, 2) === 1);
-  if (!painted) {
-    ctx.strokeStyle = 'rgba(80, 60, 90, 0.55)';
-    ctx.lineWidth = 3.6;
-    line();
-    ctx.strokeStyle = '#ffffff';
-    ctx.lineWidth = 2.2;
-    line();
-  }
-  // a glint running along it every couple of seconds
-  const g = (t * 0.6 + x0 * 0.001) % 1.6;
-  if (g < 1) {
-    const q = pathAt(g);
-    ctx.beginPath();
-    ctx.arc(q.x, q.y, 12, 0, Math.PI * 2);
-    fillGlow(ctx, cachedRadialGradient(ctx, 0, 0, 0, 0, 0, 12, GLINT_GLOW), q.x, q.y, 1);
-  }
-  // dew drops that tremble (the painted thread has its own)
-  for (let i = 1; i < 4 && !painted; i++) {
-    const q = pathAt(i / 4);
-    ctx.fillStyle = `rgba(255, 236, 170, ${0.8 + 0.2 * Math.sin(t * 3 + i * 2)})`;
-    ctx.strokeStyle = 'rgba(120, 90, 40, 0.6)';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.arc(q.x, q.y + 4 + Math.sin(t * 6 + i) * 0.8, 3, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-  }
-  if (quiver > 0.05) {
-    // the hum itself, rings going out
-    ctx.strokeStyle = `rgba(255, 236, 179, ${0.8 * quiver})`;
-    ctx.lineWidth = 2.5;
-    for (let k = 0; k < 3; k++) {
-      ctx.beginPath();
-      ctx.ellipse((x0 + x1) / 2, y, 20 + (1 - quiver) * 110 + k * 26, 8 + (1 - quiver) * 30 + k * 9, 0, 0, Math.PI * 2);
-      ctx.stroke();
-    }
-  }
-  ctx.restore();
-}
 
 /** a liana made of silk (World 5's silk lines): a pale, shining strand with a few dew beads, swung about its top */
 export function drawSilkStrand(ctx: CanvasRenderingContext2D, v: { x: number; topY: number; bottomY: number; id: number; slip?: { thin: number } }, ang: number, t: number) {
@@ -904,383 +575,9 @@ export function drawSilkStrand(ctx: CanvasRenderingContext2D, v: { x: number; to
   ctx.restore();
 }
 
-/** a shimmering sheet of silk hanging over [x0, x1] from `top` to `bottom`: lovely, slow light moving across it */
-export function drawSilkSheet(ctx: CanvasRenderingContext2D, x0: number, x1: number, top: number, bottom: number, t: number, near: number) {
-  if (drawW5Art(ctx, 'silkSheet', (x0 + x1) / 2, bottom, x1 - x0, { alpha: 0.9 })) return;
-  const w = x1 - x0;
-  if (w5ArtReady()) {
-    // the painted sheets hung side by side across it (each kept near its own shape), and slow light moving over them; brighter as he lingers
-    const hh = bottom - top;
-    const n = Math.max(1, Math.round(w / w5Width('silkSheet', hh)));
-    const sw = w / n;
-    for (let i = 0; i < n; i++) drawW5Box(ctx, 'silkSheet', x0 + i * sw - 4, top, sw + 8, hh, (i + takeAt(x0, 2)) % 2 === 1);
-    ctx.save();
-    ctx.globalCompositeOperation = 'lighter';
-    const s = (t * 0.25) % 1;
-    const lx = x0 - 60 + (w + 120) * s;
-    const g = ctx.createLinearGradient(lx - 50, 0, lx + 50, 0);
-    g.addColorStop(0, 'rgba(255, 236, 200, 0)');
-    g.addColorStop(0.5, `rgba(255, 236, 200, ${0.16 + 0.14 * near})`);
-    g.addColorStop(1, 'rgba(255, 236, 200, 0)');
-    ctx.fillStyle = g;
-    ctx.fillRect(Math.max(x0, lx - 50), top + hh * 0.08, Math.min(x1, lx + 50) - Math.max(x0, lx - 50), hh * 0.8);
-    ctx.restore();
-    return;
-  }
-  ctx.save();
-  ctx.beginPath();
-  ctx.moveTo(x0, top);
-  for (let i = 0; i <= 10; i++) ctx.lineTo(x0 + (w * i) / 10, top + Math.sin(i * 1.7) * 6);
-  for (let i = 10; i >= 0; i--) ctx.lineTo(x0 + (w * i) / 10 + Math.sin(t * 0.8 + i) * 6, bottom - 6 - Math.abs(Math.sin(i * 2.1)) * 22);
-  ctx.closePath();
-  const g = ctx.createLinearGradient(x0, top, x1, bottom);
-  const s = (t * 0.25) % 1;
-  g.addColorStop(0, 'rgba(255, 250, 255, 0.55)');
-  g.addColorStop(Math.max(0, s - 0.12), 'rgba(240, 225, 255, 0.5)');
-  g.addColorStop(s, `rgba(255, 244, 214, ${0.75 + 0.2 * near})`);
-  g.addColorStop(Math.min(1, s + 0.12), 'rgba(236, 222, 255, 0.5)');
-  g.addColorStop(1, 'rgba(255, 250, 255, 0.5)');
-  ctx.fillStyle = g;
-  ctx.fill();
-  ctx.strokeStyle = 'rgba(150, 120, 180, 0.55)';
-  ctx.lineWidth = 2;
-  ctx.stroke();
-  // the weave: long hanging threads, and a few crossing them, catching the light
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
-  ctx.lineWidth = 1.2;
-  for (let i = 1; i < 8; i++) {
-    const lx = x0 + (w * i) / 8;
-    ctx.beginPath();
-    ctx.moveTo(lx, top + 4);
-    ctx.quadraticCurveTo(lx + Math.sin(t + i) * 8, (top + bottom) / 2, lx, bottom - 20);
-    ctx.stroke();
-  }
-  ctx.strokeStyle = 'rgba(255, 240, 210, 0.7)';
-  for (let k = 1; k < 5; k++) {
-    const ly = top + ((bottom - top - 30) * k) / 5;
-    ctx.beginPath();
-    ctx.moveTo(x0 + 6, ly);
-    ctx.quadraticCurveTo((x0 + x1) / 2, ly + 14 + Math.sin(t * 0.7 + k) * 5, x1 - 6, ly);
-    ctx.stroke();
-  }
-  // a lace hem
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
-  for (let lx = x0 + 10; lx < x1 - 6; lx += 16) {
-    ctx.beginPath();
-    ctx.arc(lx, bottom - 26 + Math.sin(t * 0.8 + lx * 0.05) * 3, 6, 0, Math.PI);
-    ctx.fill();
-  }
-  ctx.restore();
-}
-
-/**
- * How a hanging cocoon reads among the orchids, stumps and grass (QA, 5-5 at 320x782, v198: it did not): the painted cocoon is drawn
- * with its body where his fist lands (its middle COCOON_MID over its hang point, at his head; the sheet's piece hangs its body high on a
- * long thread, above his head), a dark halo round it against the pale garden, a wriggle every couple of seconds and a peephole with two
- * eyes looking out at him, blinking. The first one of the stage is tied across the path by two silk guy-lines (it stops him until it is
- * punched open: w5Play.ts).
- */
-export const COCOON_LOOK = {
-  /** the painted piece's height (the sheet's 273 px tall piece: thread, body and its loose tail) */
-  h: 170,
-  /** where its body's middle is in the piece, from its top (0..1), shut and torn open */
-  mid: 0.385,
-  midOpen: 0.56,
-  /** the body's middle sits this far over the point it hangs from (w5Kit COCOON.mid) */
-  over: 34,
-  /** a wriggle this often (s), lasting this long */
-  every: 2.6,
-  wriggle: 0.6,
-  /** the halo round it */
-  halo: 'rgba(42, 18, 66, 0.92)',
-  haloBlur: 12,
-} as const;
-
-/** how much it is wriggling at `t` (0..1): a short squirm every COCOON_LOOK.every seconds, each cocoon on its own beat */
-export function cocoonWriggle(t: number, x: number): number {
-  const u = (((t + x * 0.0137) % COCOON_LOOK.every) + COCOON_LOOK.every) % COCOON_LOOK.every;
-  return u < COCOON_LOOK.wriggle ? Math.sin((Math.PI * u) / COCOON_LOOK.wriggle) : 0;
-}
-
-/**
- * a cocoon hanging with its bottom at (x, b): someone wrapped inside; `shake` after a hit, `cracks` hits so far, `open` freed. `o.look`:
- * which way the eyes look (toward Pokey); `o.block`: tied across the path (the first of the stage); `o.floor`: the ground under it
- */
-export function drawCocoon(ctx: CanvasRenderingContext2D, x: number, b: number, shake: number, cracks: number, open: boolean, t: number, o: { look?: number; block?: boolean; floor?: number } = {}) {
-  const jig = shake > 0 ? Math.sin(t * 40) * 3 * shake : Math.sin(t * 1.3 + x) * 0.8;
-  if (drawW5Art(ctx, open ? 'cocoonOpen' : 'cocoon', x + jig, b, 46)) return;
-  // the painted cocoon on its thread (torn open once he is free), the cracks of each punch scored over it
-  const L = COCOON_LOOK;
-  const piece = paintedFor(open ? 'cocoonOpen' : 'cocoon', x);
-  if (piece && w5ArtReady() && !atlas?.frames[open ? 'cocoonOpen' : 'cocoon']) {
-    // (both pieces at the one scale: the shut one L.h tall)
-    const k = L.h / W5_FRAMES.cocoonHanging.h;
-    const fr = W5_FRAMES[piece];
-    const h = fr.h * k;
-    const w = fr.w * k;
-    const mid = b - L.over;
-    // (drawn lower than the piece's own bottom: its body at his head, the loose tail below it hidden under the ground)
-    const bottom = mid + h * (1 - (open ? L.midOpen : L.mid));
-    const floor = o.floor ?? b + 18;
-    const wr = open ? 0 : cocoonWriggle(t, x);
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(x - 200, bottom - h - 400, 400, floor - (bottom - h - 400));
-    ctx.clip();
-    if (o.block && !open) {
-      // tied across the path: two silk guy-lines from its middle down to the ground either side, a tuft where each is stuck
-      ctx.lineCap = 'round';
-      for (const [c, lw] of [['rgba(42, 18, 66, 0.55)', 4.5], ['#fbf6ff', 2.2]] as const) {
-        ctx.strokeStyle = c;
-        ctx.lineWidth = lw;
-        for (const s of [-1, 1]) {
-          ctx.beginPath();
-          ctx.moveTo(x + jig + s * 10, mid + 14);
-          ctx.quadraticCurveTo(x + s * 30, mid + 30, x + s * 46, floor - 1);
-          ctx.stroke();
-        }
-      }
-      ctx.fillStyle = '#fbf6ff';
-      for (const s of [-1, 1]) {
-        ctx.beginPath();
-        ctx.ellipse(x + s * 46, floor - 2, 7, 3.5, 0, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-    // the wriggle: a sway about where its thread is tied, and a squirm of the body
-    const top = bottom - h;
-    ctx.translate(x + jig, top);
-    ctx.rotate(Math.sin(t * 15) * 0.05 * wr);
-    ctx.translate(0, mid - top);
-    const sq = Math.sin(t * 21) * 0.06 * wr;
-    ctx.scale(1 + sq, 1 - sq * 0.6);
-    ctx.translate(0, top - mid);
-    // a dark halo against the pale orchids and grass
-    drawHaloed(ctx, piece, bottom - top, w, L.halo, L.haloBlur);
-    const my = mid - top;
-    if (!open) {
-      // a peephole torn in the silk, and two eyes looking out of it at him (they blink now and then)
-      const look = Math.max(-1, Math.min(1, o.look ?? 0));
-      ctx.fillStyle = '#2a1838';
-      ctx.beginPath();
-      ctx.ellipse(0, my - 12, 15, 10, 0, 0, Math.PI * 2);
-      ctx.fill();
-      const blink = ((t + x * 0.007) % 3.3) < 0.14;
-      for (const ex of [-6, 6]) {
-        if (blink) {
-          ctx.strokeStyle = '#fdfaff';
-          ctx.lineWidth = 1.6;
-          ctx.beginPath();
-          ctx.moveTo(ex - 3.5, my - 12);
-          ctx.lineTo(ex + 3.5, my - 12);
-          ctx.stroke();
-          continue;
-        }
-        ctx.fillStyle = '#fdfaff';
-        ctx.beginPath();
-        ctx.arc(ex, my - 12, 4.3, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = '#1b0f24';
-        ctx.beginPath();
-        ctx.arc(ex + look * 1.6, my - 11.5, 2.4, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      if (cracks > 0) {
-        ctx.strokeStyle = INK;
-        ctx.lineWidth = 2.2;
-        ctx.lineCap = 'round';
-        for (let k = 0; k < cracks; k++) {
-          const cx = -8 + k * 7, cy = my + 22 - k * 13;
-          ctx.beginPath();
-          ctx.moveTo(cx - 4, cy + 5);
-          ctx.lineTo(cx + 2, cy - 2);
-          ctx.lineTo(cx - 2, cy - 8);
-          ctx.lineTo(cx + 4, cy - 13);
-          ctx.stroke();
-        }
-      }
-    }
-    ctx.restore();
-    return;
-  }
-  ctx.save();
-  ctx.translate(x + jig, b);
-  // the thread it hangs from
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.8)';
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.moveTo(0, -70);
-  ctx.lineTo(0, -150);
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.ellipse(0, -36, 20, 34, 0, 0, Math.PI * 2);
-  fillStroke(ctx, open ? 'rgba(243, 236, 226, 0.6)' : '#f3ece2');
-  ctx.strokeStyle = 'rgba(160, 150, 170, 0.7)';
-  ctx.lineWidth = 1.5;
-  for (let i = 0; i < 6; i++) {
-    ctx.beginPath();
-    ctx.moveTo(-19, -60 + i * 9);
-    ctx.lineTo(19, -52 + i * 9 - (i % 2) * 12);
-    ctx.stroke();
-  }
-  if (!open) {
-    // a pair of eyes peeking through
-    ctx.fillStyle = INK;
-    for (const ex of [-6, 6]) {
-      ctx.beginPath();
-      ctx.arc(ex, -42, 2.6, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.strokeStyle = INK;
-    ctx.lineWidth = 2;
-    for (let k = 0; k < cracks; k++) {
-      ctx.beginPath();
-      ctx.moveTo(-10 + k * 8, -20 - k * 10);
-      ctx.lineTo(-4 + k * 8, -28 - k * 10);
-      ctx.lineTo(-8 + k * 8, -34 - k * 10);
-      ctx.stroke();
-    }
-  }
-  ctx.restore();
-}
-
 // ───────────────────────────── the Butler (a stand-in until his clips land) ─────────────────────────────
 
-/** the Butler, feet at (x, b), facing `dir`: lavender fuzz, big eyes, a striped waistcoat and a bow tie, holding his tray */
-export function drawButler(ctx: CanvasRenderingContext2D, x: number, b: number, dir: 1 | -1, tray: { x: number; y: number; out: number }, cake: boolean, t: number, bow = 0, pose?: ButlerPose) {
-  // the trained Butler (w5Creatures.ts): his poses carry their own tray and cake, so nothing more is drawn over him
-  if (pose && !atlas?.frames.butler && drawButlerPose(ctx, x, b, dir, pose, t, bow)) return;
-  if (!drawW5Art(ctx, tray.out > 0.5 ? 'butlerOffer' : 'butler', x, b, 84, { flip: dir < 0 })) {
-    ctx.save();
-    ctx.translate(x, b);
-    ctx.scale(dir, 1);
-    const bob = Math.sin(t * 3) * 1.5;
-    // legs
-    ctx.strokeStyle = '#4a3a55';
-    ctx.lineWidth = 4;
-    ctx.lineCap = 'round';
-    for (const [hx, fx] of [[-10, -26], [-4, -14], [4, 12], [10, 28]]) {
-      ctx.beginPath();
-      ctx.moveTo(hx, -30);
-      ctx.quadraticCurveTo(hx * 2.2, -22, fx, 0);
-      ctx.stroke();
-    }
-    ctx.translate(0, bob);
-    ctx.rotate(bow * 0.35);
-    // body in its waistcoat
-    ctx.beginPath();
-    ctx.ellipse(0, -42, 20, 22, 0, 0, Math.PI * 2);
-    fillStroke(ctx, '#b9a2dc');
-    ctx.save();
-    ctx.clip();
-    ctx.fillStyle = '#8f78b8';
-    for (let i = -20; i < 20; i += 6) ctx.fillRect(i, -64, 3, 44);
-    ctx.restore();
-    ctx.beginPath();
-    ctx.moveTo(-8, -60);
-    ctx.lineTo(0, -46);
-    ctx.lineTo(8, -60);
-    ctx.fillStyle = '#ffffff';
-    ctx.fill();
-    // the bow tie
-    ctx.fillStyle = '#1f1724';
-    ctx.beginPath();
-    ctx.moveTo(0, -60);
-    ctx.lineTo(-9, -65);
-    ctx.lineTo(-9, -55);
-    ctx.closePath();
-    ctx.moveTo(0, -60);
-    ctx.lineTo(9, -65);
-    ctx.lineTo(9, -55);
-    ctx.closePath();
-    ctx.fill();
-    // the fuzzy head with its big polite eyes
-    ctx.beginPath();
-    ctx.arc(2, -80, 17, 0, Math.PI * 2);
-    fillStroke(ctx, '#c7b2e6');
-    for (const ex of [-4, 9]) {
-      ctx.beginPath();
-      ctx.arc(ex, -82, 6, 0, Math.PI * 2);
-      ctx.fillStyle = '#ffffff';
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(ex + 1, -82, 4.2, 0, Math.PI * 2);
-      ctx.fillStyle = '#140f18';
-      ctx.fill();
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath();
-      ctx.arc(ex + 2.4, -83.5, 1.3, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.strokeStyle = INK;
-    ctx.lineWidth = 1.6;
-    ctx.beginPath();
-    ctx.arc(3, -74, 4, 0.2, Math.PI - 0.2);
-    ctx.stroke();
-    ctx.restore();
-  }
-  // the arm and the tray (drawn by the game, so it moves with the rule's tray)
-  ctx.save();
-  ctx.strokeStyle = '#4a3a55';
-  ctx.lineWidth = 4;
-  ctx.lineCap = 'round';
-  ctx.beginPath();
-  ctx.moveTo(x + dir * 12, b - 44);
-  ctx.lineTo(tray.x, tray.y + 4);
-  ctx.stroke();
-  if (tray.out >= 0) {
-    ctx.beginPath();
-    ctx.ellipse(tray.x, tray.y + 2, 20, 5, 0, 0, Math.PI * 2);
-    fillStroke(ctx, '#d9dde6', 2);
-    if (cake) drawCake(ctx, tray.x, tray.y - 9, 20, t, tray.out > 0.9);
-  }
-  ctx.restore();
-}
-
-/** a flying tray, knocked away (spinning off on its arc) */
-export function drawFlyingTray(ctx: CanvasRenderingContext2D, x: number, y: number, spin: number) {
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.rotate(spin);
-  ctx.beginPath();
-  ctx.ellipse(0, 0, 20, 5, 0, 0, Math.PI * 2);
-  fillStroke(ctx, '#d9dde6', 2);
-  ctx.restore();
-}
-
 // ───────────────────────────── dressing ─────────────────────────────
-
-/** a lace doily (on the table, under a cake, on a web) */
-export function drawDoily(ctx: CanvasRenderingContext2D, x: number, y: number, r: number) {
-  if (paint(ctx, 'doily', x, y + r, { w: r * 2 })) return;
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
-  for (let i = 0; i < 14; i++) {
-    const a = (i / 14) * Math.PI * 2;
-    ctx.beginPath();
-    ctx.arc(Math.cos(a) * r * 0.86, Math.sin(a) * r * 0.86, r * 0.2, 0, Math.PI * 2);
-    ctx.fill();
-  }
-  ctx.beginPath();
-  ctx.arc(0, 0, r * 0.82, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.strokeStyle = 'rgba(190, 170, 200, 0.8)';
-  ctx.lineWidth = 1;
-  for (let k = 1; k < 4; k++) {
-    ctx.beginPath();
-    ctx.arc(0, 0, (r * 0.8 * k) / 4, 0, Math.PI * 2);
-    ctx.stroke();
-  }
-  for (let i = 0; i < 8; i++) {
-    const a = (i / 8) * Math.PI * 2;
-    ctx.beginPath();
-    ctx.moveTo(0, 0);
-    ctx.lineTo(Math.cos(a) * r * 0.8, Math.sin(a) * r * 0.8);
-    ctx.stroke();
-  }
-  ctx.restore();
-}
 
 /** a fern clump, bottom middle at (x, b) */
 export function drawFern(ctx: CanvasRenderingContext2D, x: number, b: number, w: number, t: number) {
@@ -1311,48 +608,9 @@ export function drawFern(ctx: CanvasRenderingContext2D, x: number, b: number, w:
   ctx.restore();
 }
 
-/** a flowering bush of small pink blossoms (the lovely garden), bottom middle at (x, b) */
-export function drawBlossom(ctx: CanvasRenderingContext2D, x: number, b: number, w: number, t: number, hue = 0) {
-  // painted: the little orchids growing by the path (the sprout in its soil, the small one), swaying a touch
-  if (w5ArtReady() && drawW5(ctx, hue % 2 ? 'orchidSprout2' : 'orchidSprout', x, b + 2, w * (hue % 2 ? 0.62 : 0.7), { flip: takeAt(x, 2) === 1, rot: Math.sin(t * 1.3 + x * 0.02) * 0.03 })) return;
-  ctx.save();
-  ctx.translate(x, b);
-  ctx.fillStyle = '#5f8a3a';
-  ctx.beginPath();
-  ctx.ellipse(0, -w * 0.22, w * 0.5, w * 0.26, 0, 0, Math.PI * 2);
-  ctx.fill();
-  const cols = hue % 2 ? ['#f9a8d4', '#fbcfe8', '#f472b6'] : ['#e9d5ff', '#f5d0fe', '#c4b5fd'];
-  for (let i = 0; i < 9; i++) {
-    const a = i * 2.4;
-    const r = w * (0.18 + 0.22 * ((i * 37) % 10) / 10);
-    ctx.fillStyle = cols[i % 3];
-    ctx.beginPath();
-    ctx.arc(Math.cos(a) * r, -w * 0.26 + Math.sin(a) * r * 0.5 + Math.sin(t * 1.5 + i) * 0.6, w * 0.07, 0, Math.PI * 2);
-    ctx.fill();
-  }
-  ctx.restore();
-}
-
 /** any painted World 5 piece by its sheet name (w5PropsData.ts), bottom middle at (x, b), `w` wide: a stage's own dressing. False until loaded. */
 export function drawPiece(ctx: CanvasRenderingContext2D, n: ArtPiece, x: number, b: number, w: number, flip = false): boolean {
   return w5ArtReady() && drawW5(ctx, n, x, b, w, { flip });
-}
-
-/** a silk bridge strung from x0 to x1, its walk at y (the painted rope-and-silk bridge; two thin cords as a stand-in) */
-export function drawSilkBridge(ctx: CanvasRenderingContext2D, x0: number, x1: number, y: number) {
-  // (the bridge's planks run about two thirds of the way down its picture)
-  const h = Math.max(30, (x1 - x0) * (122 / 412));
-  if (!atlas?.frames.silkBridge && w5ArtReady() && drawW5Box(ctx, 'silkBridge', x0 - 10, y - h * 0.62, x1 - x0 + 20, h)) return;
-  ctx.save();
-  ctx.strokeStyle = '#fbf6ff';
-  ctx.lineWidth = 3;
-  for (const dy of [0, -22]) {
-    ctx.beginPath();
-    ctx.moveTo(x0, y + dy);
-    ctx.quadraticCurveTo((x0 + x1) / 2, y + dy + 10, x1, y + dy);
-    ctx.stroke();
-  }
-  ctx.restore();
 }
 
 /**
@@ -1410,7 +668,7 @@ export function drawPinkBell(ctx: CanvasRenderingContext2D, x: number, ground: n
  * prompt over his head. Bottom middle at (x, ground). A sealed exit keeps the plain shrine (its lock and the count of what is missing are
  * what Dot explains): false then, and until the sheet has loaded.
  */
-export function drawShrineArt(ctx: CanvasRenderingContext2D, x: number, ground: number, t: number, locked: boolean): boolean {
+export function drawShrineArt(ctx: CanvasRenderingContext2D, x: number, ground: number, t: number, locked: boolean, call: boolean): boolean {
   if (locked || atlas?.frames.shrine || !w5ArtReady()) return false;
   const piece = paintedFor('shrine', x) ?? 'totem';
   const h = 262;
@@ -1437,8 +695,9 @@ export function drawShrineArt(ctx: CanvasRenderingContext2D, x: number, ground: 
   ctx.arc(dx, dy, h * 0.2, 0, Math.PI * 2);
   fillGlow(ctx, cachedRadialGradient(ctx, 0, 0, 2, 0, 0, h * 0.2, DOOR_GLOW), dx, dy, br);
   ctx.restore();
-  // the prompt, a little over his head (as the plain shrine has it), and only with the door in the picture (labelSafe.ts halfOnScreen)
-  if (!halfOnScreen(ctx, x - w / 2, ground + 4 - h, x + w / 2, ground + 4)) return true;
+  // the prompt, a little over his head (as the plain shrine has it), only while the door calls (`call`: sanctuaryDoor.ts
+  // doorCallShown) and with the door in the picture (labelSafe.ts halfOnScreen)
+  if (!call || !halfOnScreen(ctx, x - w / 2, ground + 4 - h, x + w / 2, ground + 4)) return true;
   const y = ground - 118 + Math.sin(t * 5) * 4;
   ctx.save();
   ctx.font = `bold 15px ${FONT_UI}`;
@@ -1648,50 +907,8 @@ export function fillView(ctx: CanvasRenderingContext2D, g: CanvasGradient, vw: n
 const LANTERN_GLOW = [[0, 'rgba(255, 220, 140, 0.5)'], [1, 'rgba(255, 220, 140, 0)']] as const;
 const DOOR_GLOW = [[0, 'rgba(255, 226, 150, 0.55)'], [0.6, 'rgba(255, 200, 120, 0.18)'], [1, 'rgba(255, 200, 120, 0)']] as const;
 const PENNANT_GLOW = [[0, 'rgba(253, 224, 71, 0.5)'], [1, 'rgba(253, 224, 71, 0)']] as const;
-const GLINT_GLOW = [[0, 'rgba(255, 250, 220, 0.95)'], [1, 'rgba(255, 250, 220, 0)']] as const;
 const CAKE_HALO = [[0, 'rgba(255, 244, 170, 0.75)'], [0.7, 'rgba(255, 230, 120, 0.35)'], [1, 'rgba(255, 230, 120, 0)']] as const;
 
-/**
- * A painted piece with a soft halo round it (shadowBlur), drawn from a copy baked once with the halo (PERFORMANCE-RULES §2.2: no
- * shadowBlur on a frame; the cocoon set one a frame on 5-5, ENG-DRAW59). Bottom middle at (0, bottom), w wide, under the transform as it
- * stands. The copy is made at the screen's scale rounded up to a step of 1/16 of a doubling (as envKit.ts's plant pictures), so its halo is
- * the blur it was in screen pixels; where there is no transform to read (a test) it draws as it did, with the shadow.
- */
-const haloed = new Map<string, { cv: HTMLCanvasElement; k: number; pad: number }>();
-function drawHaloed(ctx: CanvasRenderingContext2D, piece: ArtPiece, bottom: number, w: number, color: string, blur: number) {
-  const h = w5Height(piece, w);
-  const m = typeof document !== 'undefined' && typeof ctx.getTransform === 'function' ? ctx.getTransform() : null;
-  const sc = m ? Math.hypot(m.a, m.b) : 0;
-  if (!m || !(sc > 0)) {
-    ctx.shadowColor = color;
-    ctx.shadowBlur = blur;
-    drawW5(ctx, piece, 0, bottom, w);
-    ctx.shadowBlur = 0;
-    ctx.shadowColor = 'transparent';
-    return;
-  }
-  const step = Math.ceil(Math.log2(sc) * 16);
-  const key = piece + '|' + w + '|' + step + '|' + color + '|' + blur;
-  let b = haloed.get(key);
-  if (!b || canvasLost(b.cv, 'w5 halo')) {
-    const k = 2 ** (step / 16);
-    // (the blur reaches about 1.5 of its size past the piece)
-    const pad = Math.ceil(blur * 1.5) + 2;
-    const cv = document.createElement('canvas');
-    cv.width = Math.ceil(w * k) + pad * 2;
-    cv.height = Math.ceil(h * k) + pad * 2;
-    const g = cv.getContext('2d');
-    if (!g) return;
-    if (haloed.size > 24) haloed.clear();
-    g.setTransform(k, 0, 0, k, pad, pad);
-    g.shadowColor = color;
-    g.shadowBlur = blur;
-    drawW5(g, piece, w / 2, h, w);
-    b = { cv, k, pad };
-    haloed.set(key, b);
-  }
-  ctx.drawImage(b.cv, -w / 2 - b.pad / b.k, bottom - h - b.pad / b.k, b.cv.width / b.k, b.cv.height / b.k);
-}
 /**
  * Fill the current path with a glow built at the origin, laid at (x, y) and faded by a (its stops' alphas all scaled by a, as the glow
  * made each frame had them: the same paint). The path is drawn where it stands; only the gradient moves with the transform.
@@ -1706,51 +923,3 @@ function fillGlow(ctx: CanvasRenderingContext2D, g: CanvasGradient, x: number, y
   ctx.globalAlpha = was;
 }
 
-/**
- * Sleepy (a cake, the steam): a soft lilac tint over Pokey, breathing slowly, and over his head a little moon in a ring that empties
- * as it wears off, so a player can see what has happened to him and that it passes (QA, 5-2, 2026-10-26: "z" alone did not say it).
- * `left` is the share of the sleep still to go (0..1); feet at (x, y).
- */
-export function drawSleepyOnPokey(ctx: CanvasRenderingContext2D, x: number, y: number, left: number, t: number) {
-  if (left <= 0.005) return;
-  const fade = Math.min(1, left * 6);
-  ctx.save();
-  const breath = 0.78 + 0.22 * Math.sin(t * 2.2);
-  const cy = y - 34;
-  const g = ctx.createRadialGradient(x, cy, 4, x, cy, 50);
-  g.addColorStop(0, `rgba(196, 181, 253, ${0.5 * fade * breath})`);
-  g.addColorStop(0.7, `rgba(167, 139, 250, ${0.28 * fade * breath})`);
-  g.addColorStop(1, 'rgba(167, 139, 250, 0)');
-  ctx.fillStyle = g;
-  ctx.beginPath();
-  ctx.ellipse(x, cy, 46, 50, 0, 0, Math.PI * 2);
-  ctx.fill();
-  // the moon in its ring, bobbing slowly over his head
-  const bx = x, by = y - 96 + Math.sin(t * 1.7) * 2.5;
-  const R = 13;
-  ctx.globalAlpha = fade;
-  ctx.fillStyle = 'rgba(46, 16, 101, 0.78)';
-  ctx.beginPath();
-  ctx.arc(bx, by, R + 3, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.strokeStyle = 'rgba(221, 214, 254, 0.35)';
-  ctx.lineWidth = 3;
-  ctx.beginPath();
-  ctx.arc(bx, by, R, 0, Math.PI * 2);
-  ctx.stroke();
-  ctx.strokeStyle = '#ddd6fe';
-  ctx.lineCap = 'round';
-  ctx.beginPath();
-  ctx.arc(bx, by, R, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(1, left));
-  ctx.stroke();
-  // a crescent: a lilac disc with a dark disc bitten out of it
-  ctx.fillStyle = '#ede9fe';
-  ctx.beginPath();
-  ctx.arc(bx - 1, by, 7.5, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillStyle = 'rgba(46, 16, 101, 1)';
-  ctx.beginPath();
-  ctx.arc(bx + 3, by - 2.5, 6.5, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.restore();
-}

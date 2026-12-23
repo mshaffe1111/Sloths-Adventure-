@@ -55,9 +55,13 @@ export interface RingsRow {
   turn?: number;
   /** how far over the water its top hangs (px). Unset: its picture's own */
   high?: number;
+  /** it starts when he is this near (px). Unset: SEE, the edge of an upright phone; further, and it goes round already as he comes to it. Not for 'him' */
+  from?: number;
 }
 
 export interface RingsTimes { rings: number; every: number; turn: number; up: number }
+/** Dot's help when what comes up here has sent him back a few times, or its gray water has (StagePiece.helpFor) */
+export const RINGS_HELP = 'Watch for rings. Then go.';
 export const placesOf = (r: RingsRow): readonly number[] => (r.at === 'him' ? [] : typeof r.at === 'number' ? [r.at] : r.at);
 export const highOf = (r: RingsRow): number => r.high ?? RISERS[r.up].high;
 /** a row's times on this setting: `up` from the last ring to back under */
@@ -104,6 +108,7 @@ export function ringsFaults(rows: readonly RingsRow[], water: readonly OpenWater
     if (!k) { bad.push(`${name}: no picture called '${r.up}' (${Object.keys(RISERS).join(', ')})`); return; }
     const t = ringsTimes(r, easy), high = highOf(r), reach = k.half + SPOT;
     if (!((r.rings ?? RINGS.rings) >= RINGS_LEAST && (r.rings ?? RINGS.rings) <= RINGS_MOST)) bad.push(`${name}: rings for ${r.rings} s: ${RINGS_LEAST} to ${RINGS_MOST}`);
+    if (r.from !== undefined && (r.at === 'him' || !(r.from >= SEE && r.from <= 900))) bad.push(`${name}: it starts from ${r.from} px off: ${SEE} to 900, and never the one that follows him`);
     if (!(high >= 60 && high <= 300)) bad.push(`${name}: it hangs ${high} px over the water: 60 to 300`);
     const quiet = t.every - t.rings - t.up;
     if (quiet < RINGS.quiet - 1e-6) bad.push(`${name}: on ${on} its beat of ${s2(t.every)} leaves ${s2(Math.max(0, quiet))} of quiet water after it, under ${RINGS.quiet}: no time to cross`);

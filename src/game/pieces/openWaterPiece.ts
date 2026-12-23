@@ -10,7 +10,7 @@ import { sound } from '../audio.ts';
 import { drawOpenSwim, swimAtlasReady } from '../heroSwim.ts';
 import { drawHeroSloth } from '../vectorArt.ts';
 import { GRAY_UNDER, graySwum, MUD, mudStart, mudStep, OPEN_FEEL, poolOf, swimView, type OpenWaterRow } from '../openWater.ts';
-import { drawBankToes, drawClearBed, drawClearBody, drawSand, drawClearFront, drawGray, drawCones, drawDeep, drawGrayBody, drawMud, drawPatchTop, snapWater, warmDeep, stamp, warmOpenWater, type Bed, type LampOn } from '../openWaterArt.ts';
+import { drawBankToes, drawClearBed, drawClearBody, drawSand, drawClearFront, drawGray, drawCones, drawDeep, drawGrayBody, drawMud, drawMudEnds, drawPatchTop, snapWater, warmDeep, stamp, warmOpenWater, type Bed, type LampOn } from '../openWaterArt.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import { bankOpen, groundBanks, protoArtReady } from '../protoArt.ts';
 import { depthAt, SWIM, type CalmPool } from '../swim.ts';
@@ -39,9 +39,10 @@ export class OpenWaterPiece implements StagePiece {
   readonly layers: readonly PieceLayer[] = ['under', 'back', 'world', 'front'];
   readonly rows: readonly OpenWaterRow[];
   private readonly pools: Array<CalmPool | null>;
-  private readonly beds: Bed[][];
+  /** each water's floors as beds (a piece that moves the water reads them: ENG-W6TIDE) */
+  readonly beds: Bed[][];
   /** the beds' ends have been fitted to the banks' painted faces (once the ground's art is in) */
-  private fitted = false;
+  fitted = false;
   private readonly platforms: readonly Platform[];
   /** each row's roots, as World 6's painted root shelves */
   private readonly roots: StiltLedge[][];
@@ -230,7 +231,7 @@ export class OpenWaterPiece implements StagePiece {
   private want: { x0: number; y0: number; x1: number; y1: number } | null = null;
   /** where the open air ends at x: the water's top, or the ground's (what floats in the air stays over it, scenery.ts setWeatherFloor) */
   airTop(x: number): number {
-    for (const r of this.rows) if (x > r.x0 && x < r.x1) return r.y;
+    for (const r of this.rows) if (x > r.x0 && x < r.x1 && r.y < r.bed) return r.y; // (r.y under its bed: a tide that is out; ENG-W6TIDE)
     let y = Infinity;
     for (const p of this.platforms) if (p.height >= 90 && x >= p.x && x <= p.x + p.width && p.y < y) y = p.y;
     return y;
@@ -422,10 +423,14 @@ export class OpenWaterPiece implements StagePiece {
     }
     for (let i = 0; i < this.rows.length; i++) {
       const r = this.rows[i];
-      if (r.x1 + 80 < v.x0 || r.x0 - 80 > v.x1 || r.y - 40 > v.y1 || r.bed + 80 < v.y0) continue;
+      if (r.x1 + 80 < v.x0 || r.x0 - 80 > v.x1 || r.y - 40 > v.y1 || r.bed + 80 < v.y0) {
+        // (its dress may stand past its ends, on the land beside it: each picture by its own place)
+        if (layer === 'world' && r.dress) drawStiltDecor(ctx, r.dress, v);
+        continue;
+      }
       const front = this.front(i), left = r.mud?.from === 'left';
       if (layer === 'under') {
-        if (r.kind === 'clear') drawClearBody(ctx, r, v);
+        if (r.kind === 'clear') { drawClearBody(ctx, r, v); if (front !== undefined) drawMudEnds(ctx, r, front, left ? 1 : -1, v); }
         if (r.kind === 'gray') {
           if (!this.swims[i]) drawGrayBody(ctx, r, v, r.x0, r.x1);
           else {
@@ -617,7 +622,8 @@ export function bedsOf(r: OpenWaterRow, platforms: readonly Platform[]): Bed[] {
   const out: Bed[] = [];
   const w = poolOf(r);
   let at: Bed | null = null;
-  const floors = platforms.filter((p) => p.height > 80);
+  // (soft mud is no bed: dug, it is gone, and its sand would hang in the hole; softMud.ts)
+  const floors = platforms.filter((p) => p.height > 80 && !p.mud);
   for (let x = r.x0; x < r.x1; x += 5) {
     const y = r.y + depthAt(w, Math.min(r.x1 - 5, Math.max(r.x0 + 5, x + 2)), floors);
     if (at && at.y === y) at.x1 = Math.min(r.x1, x + 5);

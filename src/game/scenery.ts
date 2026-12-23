@@ -7,9 +7,11 @@
  */
 import { backdropHidden, drawOpen, openBoxes } from './backdropOpen.ts'; // ENG-W5G
 import { dropSoft, stampSoft } from './softStamp.ts';
+import { newStillView, stillView } from './stillView.ts';
 import { getSceneSeed, onSceneSeedChange } from './sceneSeed.ts';
 import { canvasLost } from './canvasLost.ts';
 import { fitInkRow, inkTop } from './stripInk.ts';
+import { drawAside, letAsideGo, makeHalf } from './stripAside.ts';
 import { drawPaintedLeaf } from './leafSprites.ts';
 import { drawPetal } from './petalSprites.ts';
 import { renderLifeBack, renderLifeFront } from './life.ts';
@@ -22,6 +24,7 @@ import { warmFloraArt, sceneryFlowers, paintShrub } from './paintedScenery.ts';
 import { isRich } from './rainforest.ts';
 import { drawHigh, dropHigh, highOf, highReady, type Climb } from './highBackdrop.ts';
 import { backdropStage, canopyFor, paintedFor, peekPainted, onPaintedReady, hasPainted, keepOnly, onSetGone, setFailed, setIn, fetchSets, setNamed, showNamed, FADE_IN_MS, type PaintedSet } from './paintedBackdrops.ts';
+import { skyHour } from './skyHours.ts'; // (ENG-W6A)
 import { w5Mood, type W5Mood } from './w5Backdrop.ts';
 import { passPart, risePart, seamAt, type LightMood } from './w5LightRow.ts';
 import { W5_SEAMS } from './w5SeamData.ts';
@@ -163,7 +166,9 @@ export const LOOKS: Record<number, Look> = {
     trunk: ['#5a4a34', '#1a120a'], crowns: ['#4a7a3a', '#6a9a44', '#34603a', '#8ab048'],
     trees: ['willow', 'jungle', 'willow', 'umbrella'],
     leaves: ['#3f7a34', '#2a6030', '#6a9a3a', '#1f4a30'], flora: ['#ffd23a', '#ff8a3a', '#e8e08a', '#c85a7a'],
-    rays: '#d8e0a0', rayA: 0.12, weather: 'fireflies', glow: '#d8ff7a', grade: ['#3a5a2a', 0.12],
+    rays: '#d8e0a0', rayA: 0.12, weather: 'fireflies', glow: '#d8ff7a',
+    // (no tint of its own: its nine hours are in their paintings)
+    grade: ['#3a5a2a', 0],
     ground: { cap: '#6e8a57', capHi: '#adc489', capDark: '#384a2f', dirt: '#4a3e30', dirtDark: '#1a1208', stone: '#8a8a70', outline: '#14100a', kind: 'moss' },
     // "the water between them lay flat and gray" (the story, and the painted swamp)
     water: { top: '#4a4e4c', bottom: '#0e1010', foam: '#b8bcb4' },
@@ -1442,6 +1447,9 @@ const POOL: Record<number, { light: boolean; a: number }> = {
 /** keyed weakly: every run rolls a fresh Look, and a strong Map here kept each old one (and its palette) alive for the whole session */
 const poolCache = new WeakMap<Look, { col: string; a: number }>();
 export function poolFor(look: Look, world: number): { col: string; a: number } {
+  // (a stage in an hour of its own: the hour's, skyHours.ts)
+  const hour = skyHour();
+  if (hour) return hour.pool;
   let p = poolCache.get(look);
   if (p) return p;
   const cfg = POOL[world] ?? POOL[1];
@@ -2092,7 +2100,7 @@ export function layRise(c: CanvasRenderingContext2D, img: Layer, rise: Layer, x:
     c.save();
     c.translate(x, flip ? y - h : y);
     if (flip) c.scale(1, -1);
-    c.drawImage(rise, 0, 0, layerWpx(rise), layerH(rise), 0, -h, w, h);
+    drawAside(c, rise, layerWpx(rise), layerH(rise), 0, -h, w, h);
     c.restore();
   }
 }
@@ -2150,8 +2158,11 @@ function sinkInDark(c: CanvasRenderingContext2D, cv: HTMLCanvasElement, bw: numb
   g.imageSmoothingQuality = 'high';
   g.drawImage(cv, 0, cv.height - n, bw, n, 0, 0, 1, 1);
   g.drawImage(t, 0, 0, 1, 1, 0, 0, 96, 32);
-  g.fillStyle = 'rgba(8, 5, 12, 0.72)';
+  const hour = skyHour();
+  g.fillStyle = hour ? hour.gray[2] : 'rgba(8, 5, 12, 0.72)';
+  g.globalAlpha = hour ? 0.8 : 1;
   g.fillRect(0, 0, 96, 32);
+  g.globalAlpha = 1;
   g.globalCompositeOperation = 'destination-in';
   g.drawImage(deepMask, 0, 0);
   c.globalCompositeOperation = 'source-atop';
@@ -2193,6 +2204,8 @@ function makeFit(img: HTMLImageElement, sky: Layer | null, pitch: number, dh: nu
     if (!part) {
       dropGoing();
       going = part = { img, key, cv, n: 0 };
+      // (the strip's half, where it is cut from that, has this turn to itself: stripAside.ts)
+      if (makeHalf(img, bw, d)) return null;
     }
     const at = (n: number) => Math.round((bw * n) / FIT_SLICES);
     c.save();
@@ -2201,8 +2214,9 @@ function makeFit(img: HTMLImageElement, sky: Layer | null, pitch: number, dh: nu
     c.clip();
   }
   // (the same two draws drawStrip made every frame, in the same order: the strip, then its sky fading into its top)
-  c.drawImage(img, 0, 0, layerWpx(img), layerH(img), 0, oy, bw, d);
-  if (sky) c.drawImage(sky, 0, 0, layerWpx(sky), layerH(sky), 0, oy + skyY, bw, sh);
+  // (from its copy unpacked off the main thread, the same px: stripAside.ts)
+  drawAside(c, img, layerWpx(img), layerH(img), 0, oy, bw, d);
+  if (sky) drawAside(c, sky, layerWpx(sky), layerH(sky), 0, oy + skyY, bw, sh);
   else if (stripUp) carryUp(c, img, stripUp, oy, bw, d);
   // the grade, laid over the strip's own pixels only: a layer graded so and drawn over a graded layer is the same picture as the grade
   // laid over both afterwards (premultiplied "over" is linear), so the full-screen fill is not needed over a frame of fitted strips
@@ -2587,8 +2601,10 @@ function spareFits(im: Layer, n: number, grade?: string): void {
   for (const f of list) if (!live!.includes(f)) freeFit(f);
   fits.set(im, live!);
 }
+/** a set's copies unpacked aside are let go (stripAside.ts) */
+const letSetGo = (s: PaintedSet): void => { for (const im of [s.far, s.mid, s.near, s.sky, s.midup]) letAsideGo(im); };
 // (a set let go by paintedBackdrops.ts, a new stage's start or a third world's: its fits with it)
-onSetGone((set) => { for (const im of [set.far, set.mid, set.near]) if (im) freeFits(im); });
+onSetGone((set) => { for (const im of [set.far, set.mid, set.near]) if (im) freeFits(im); letSetGo(set); });
 function freeFits(im: Layer): void {
   for (const f of fits.get(im) ?? []) freeFit(f);
   if (going?.img === im) dropGoing();
@@ -2692,7 +2708,10 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
         stripUp = of ? upOf(of, setNamed(of)!) : null;
         drawStrip(ctx, set.mid, 'mid', 0.2, camX, vw, vh, ps, yo * 0.8);
         stripUp = null;
+        // (in an hour of its own the near strip goes down into the hour's dark water: high up, its last rows stood under it as a smeared bar, skyHours.ts)
+        stripDeep = !!skyHour();
         if (set.near) drawStrip(ctx, set.near, 'near', 0.42, camX, vw, vh, grown(world, 'near', ps), yo);
+        stripDeep = false;
         ctx.globalAlpha = 1;
       }
       if (cano && k > 0.01 && rk < 0.99) {
@@ -2750,6 +2769,8 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
         fitSliced = !warming && (away || has);
         const m = planned(q, g);
         fitSliced = false;
+        // (every fit of it is cut: its unpacked copies go. Under the title card the lighter picture steps' are still to come: stageReady.ts)
+        if (m === 'fit' && !warming && !going) letSetGo(q);
         if (wait) fitBudget = kept;
         return m;
       };
@@ -2905,8 +2926,11 @@ export function liftUnderVignette(a: number, x: number, y: number, vw: number, v
 }
 let vigPic: HTMLCanvasElement | null = null;
 let vigKey = '';
+const vigView = newStillView();
 /** the screen-edge darkening's picture for a view: painted once into a small canvas (smooth, so it needs no detail), to be stretched over it */
-function vignettePic(col: string, vw: number, vh: number): HTMLCanvasElement | null {
+function vignettePic(col: string, viewW: number, viewH: number): HTMLCanvasElement | null {
+  // (in shares of the view: kept while the camera opens wider or comes back, stillView.ts)
+  const { vw, vh } = stillView(vigView, viewW, viewH);
   const key = `${col}|${Math.round(vw)}x${Math.round(vh)}`;
   const bw = Math.max(16, Math.round(vw / 8));
   const bh = Math.max(16, Math.round(vh / 8));
