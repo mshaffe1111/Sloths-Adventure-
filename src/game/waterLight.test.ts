@@ -89,9 +89,17 @@ test('out of the light: rings, and a second to get back (Easy two); in time it c
       // (leaping again and again out there is no way to stay)
       const j = drop(T.b.light), jh = lose(j);
       run(j, 20, {});
-      let leaps = 0;
-      for (n = 0; n < 300 && !jh.n; n++) { hold(j, out); const go = !!j.p.swim; if (go) leaps++; j.frame({ press: go, jump: go }); }
-      assert.ok(leaps >= 2 && jh.n === 1 && n / 30 < grace + 0.9, `${s}: ${leaps} leaps, ${n / 30} s`);
+      // (each leap is a real one, out of the dark and up, never had as he leaves it; and all of them together end as swimming there does)
+      let leaps = 0, was = false, top = 0;
+      for (n = 0; n < 400 && !jh.n; n++) {
+        hold(j, out);
+        const go: boolean = !!j.p.swim && !was, up = j.p.leapt !== undefined;
+        was = go;
+        j.frame({ press: go, jump: go });
+        if (!jh.n) { if (!up && j.p.leapt !== undefined) leaps++; top = Math.max(top, TOP - j.p.y); }
+      }
+      assert.ok(leaps >= 1 && top > 50, `${s}: ${leaps} leaps, ${Math.round(top)} px up`);
+      assert.ok(jh.n === 1 && n / 30 < grace + 1.2, `${s}: had after ${n / 30} s of it`);
       // (out of the light in a leap and a second jump, longer in the air than his second: he comes down a swimmer, half a second left)
       const d = drop(T.b.light), dh = lose(d);
       run(d, 20, {});

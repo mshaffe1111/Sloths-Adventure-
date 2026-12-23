@@ -3723,7 +3723,7 @@ export class GameEngine {
       }
       if (this.splashedIn && (p.grounded || p.climbing || p.y < this.splashedIn.y - 30)) this.splashedIn = null;
       // (ENG-SWIM, ENG-W6A: gray water, or a clear one the mud has turned: a drop with a price like any other, openWater.ts GRAY_PRICE)
-      const gray = this.isGameOver ? undefined : this.openW?.costs(p.x, p.y, !!p.swim);
+      const gray = this.isGameOver ? undefined : this.openW?.costs(p.x, p.y, !!p.swim || this.openW.wet);
       if (gray) {
         this.spawnWaterSplash(p.x, gray.y);
         sound.playSplash(0);

@@ -167,7 +167,11 @@ export class OpenWaterPiece implements StagePiece {
   costs(x: number, feet: number, swims = false): OpenWaterRow | undefined {
     for (let i = 0; i < this.rows.length; i++) {
       const r = this.rows[i];
-      if (this.swims[i] && x >= r.x0 && x < r.x1 && (this.litIn(i, x) || (swims && this.darkT < this.grace))) return undefined;
+      if (this.swims[i] && x >= r.x0 && x < r.x1) {
+        if (this.litIn(i, x) || (swims && this.darkT < this.grace)) return undefined;
+        // (his second over, the water's touch is enough: leaping again the moment he is down is no way to stay)
+        if (swims && feet > r.y + 4 && feet < r.bed + 40) return r;
+      }
       if (x > r.x0 && x < r.x1 && feet > r.y + GRAY_UNDER && feet < r.bed + 40 && graySwum(r, x, this.front(i))) return r;
     }
     return undefined;
