@@ -1,0 +1,199 @@
+<!DOCTYPE html><meta charset="utf-8"><style>body{margin:0;background:#fff}canvas{display:block}</style><canvas id="c" width="1960" height="1040"></canvas><script>{// the little films: what w7-ideas-page and w8-picks-page draw with (SCOUT-W7, 12-23). World 640 by 400, y DOWN, Pokey 84 tall. way() is a walk with hops in it.
+const E='#343943',ST='#8f99a9',WATER='#4fae8c';let x,T0=0;
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),u=(t,a,b)=>cl((t-a)/(b-a)),ez=v=>v*v*(3-2*v),mix=(a,b,v)=>a+(b-a)*v;
+const el=(a,b,r,s,f,o)=>{x.fillStyle=f;x.beginPath();x.ellipse(a,b,Math.abs(r),Math.abs(s),0,0,7);x.fill();if(o){x.strokeStyle=o;x.lineWidth=2;x.stroke()}};
+const rr=(a,b,w,h,r,f,o)=>{x.fillStyle=f;x.beginPath();x.roundRect(a,b,w,h,r);x.fill();if(o){x.strokeStyle=o;x.lineWidth=2.4;x.stroke()}};
+const ln=(p,w,f)=>{x.strokeStyle=f;x.lineWidth=w;x.lineCap=x.lineJoin='round';x.beginPath();p.forEach((v,i)=>i?x.lineTo(v[0],v[1]):x.moveTo(v[0],v[1]));x.stroke()};
+const al=(a,f)=>{x.save();x.globalAlpha*=cl(a);f();x.restore()};
+// a way: [t0,t1,x0,y0,x1,y1,height of the hop or 0]. Between two of them he stands
+function way(t,W){let r={x:W[0][2],y:W[0][3],f:1,go:0,air:0};for(const[a,b,p,q,c,d,h]of W){if(t<a)break;const v=u(t,a,b);r={x:mix(p,c,v),y:mix(q,d,v)-(h?4*h*v*(1-v):0),f:c<p?-1:c>p?1:r.f,go:v<1&&!h,air:v<1&&!!h}}return r}
+function pokey(p,o={}){const f=o.f||p.f,br='#b3763f',dk='#8a5a34',w=p.air?6:p.go||o.trot?Math.sin(T0*13)*7:0;x.save();x.translate(p.x,p.y);
+  ln([[-7,-18],[-8+w,-3]],10,dk);ln([[7,-18],[8-w,-3]],10,dk);el(0,-33,18,23,br);el(f*3,-31,11,15,'#ecd2a4');ln(o.knock?[[f*4,-42],[f*26,-44]]:[[-f*2,-44],[f*15,-26-w*.5]],10,dk);
+  el(0,-64,20,18,br);el(f*3,-62,14,12,'#f3e2bf');for(const s of[-6,6]){el(f*3+s,-63,5.5,4,'#6d4526');el(f*4+s,-63,2.2,2.6,'#120b06')}el(f*4,-57,3,2.2,'#120b06');al(.3,()=>el(-f*20,-72,11,11,'#ffe08a'));el(-f*20,-72,4,4,'#fff1b8');x.restore()}
+// a sentry: hat 0..1 lifted, shut: asleep, dust: how deep it lies on his feet
+function sentry(a,b,o={}){const st=o.shut?'#838b97':'#a0a8b5',ed='#3a3f49',w=o.go?Math.sin(T0*9)*7:0,h=(o.hat||0)*20,f=o.f||1;x.save();x.translate(a,b);
+  ln([[-7,-16],[-7+w,-4]],10,ed);ln([[7,-16],[7-w,-4]],10,ed);ln([[-7,-16],[-7+w,-4]],7,st);ln([[7,-16],[7-w,-4]],7,st);rr(-16,-58,32,44,7,st,ed);rr(-14,-84,28,27,7,st,ed);
+  if(o.shut)for(const q of[-6,6])ln([[q-3,-70],[q+3,-70]],2.6,'#23262d');else for(const q of[-5,6])el(f*3+q,-71,2.8,3.4,'#23262d');if(o.arms)for(const s of[0,8])ln([[f*12,-48+s],[f*36,-54+s]],7,ed);
+  if(h>2)ln([[f*14,-50],[f*22,-70],[f*13,-88-h*.6]],6,ed);rr(-17,-90-h,34,7,3,'#6d7582',ed);rr(-11,-106-h,22,17,4,'#6d7582',ed);
+  if(o.dust){x.fillStyle='#d8cdb4';x.beginPath();x.moveTo(-26,2);x.quadraticCurveTo(-12,-14*o.dust,0,-12*o.dust);x.quadraticCurveTo(14,-15*o.dust,26,2);x.fill()}x.restore()}
+// a stone with a face: open 0..1
+function face(a,b,w,h,open,o={}){rr(a-w/2,b,w,h,8,o.col||ST,E);x.fillStyle='#b4bcc8';x.fillRect(a-w/2+8,b,w-16,4);const s=w*.17,y=b+h*.52;for(const d of[-1,1]){if(open<.15)ln([[a+d*s-6,y],[a+d*s,y+3],[a+d*s+6,y]],2.6,E);else{el(a+d*s,y,6.5,6.5*open,'#fff6dc',E);el(a+d*s,y,2.4,2.8*open,E)}}}
+const plain=(a,b,w,h=22)=>{rr(a,b,w,h,3,'#5b6373');x.fillStyle='#a3abba';x.fillRect(a,b,w,5)};
+// a great round head seen from the side or the front. look -1..1, bite 0..1
+function head(a,b,r,rot,o={}){x.save();x.translate(a,b);x.rotate(rot);el(0,0,r,r,ST,E);const l=(o.look||0)*r*.22;if(o.ears)for(const d of[-1,1])rr(d*r*.98-r*.13,-r*.3,r*.26,r*.5,8,'#7d8696',E);
+  for(const d of[-1,1]){el(l+d*r*.34,-r*.2,r*.16,r*.16*(o.shut?.25:1),'#fff6dc',E);el(l*1.4+d*r*.34,-r*.2,r*.06,r*.07*(o.shut?.3:1),E);ln([[l+d*r*.18,-r*.46],[l+d*r*.52,-r*.43]],r*.09,E)}rr(l-r*.1,-r*.16,r*.2,r*.34,6,'#7d8696',E);
+  const m=o.bite||0;rr(l-r*.34,r*.36-m*4,r*.68,r*(.1+m*.36),5,'#2b2f38',E);if(m>.2)for(let i=0;i<4;i++)rr(l-r*.3+i*r*.155,r*.37-m*4,r*.12,r*.1,2,'#e9e4d6');x.restore()}
+const breath=(t,t0,a,b,r=20)=>{const v=u(t,t0,t0+2);if(t<t0||v>=1)return;x.lineWidth=5;x.strokeStyle='rgba(255,217,138,.3)';x.beginPath();x.arc(a,b,r,0,7);x.stroke();x.strokeStyle='#ffd98a';x.beginPath();x.arc(a,b,r,-1.57,-1.57+6.283*(1-v));x.stroke()};
+const arrow=(a,b,c,d,f='#ff8a5c')=>{const g=Math.atan2(d-b,c-a);ln([[a,b],[c,d]],6,f);ln([[c-13*Math.cos(g-.6),d-13*Math.sin(g-.6)],[c,d],[c-13*Math.cos(g+.6),d-13*Math.sin(g+.6)]],6,f)};
+const petal=(a,b)=>{for(let i=0;i<5;i++)el(a+Math.cos(i*1.257)*7,b+Math.sin(i*1.257)*7,5.4,5.4,'#ff9ec4');el(a,b,4,4,'#ffe9a0')};
+const wall=(c='#2c313b',d='#303641')=>{x.fillStyle=c;x.fillRect(0,0,640,400);x.fillStyle=d;for(let i=0;i<5;i++)for(let k=0;k<8;k++)if((i+k)%2)x.fillRect(k*84-(i%2?42:0),i*82,82,80)};
+const fall=(a,w,y0,y1,s=1)=>{if(y1<=y0)return;x.fillStyle=WATER;x.fillRect(a,y0,w,y1-y0);x.save();x.beginPath();x.rect(a,y0,w,y1-y0);x.clip();for(let i=0;i<5;i++)for(let k=-1;k<5;k++)ln([[a+10+i*(w-20)/4,k*110+(T0*260*s+i*37)%110],[a+10+i*(w-20)/4,k*110+(T0*260*s+i*37)%110+46]],4,'#8fd6b8');x.restore()};
+const splash=(t,t0,a,b)=>{const v=t-t0;if(v<0||v>.7)return;for(let i=0;i<8;i++){const g=(i-3.5)*34;el(a+g*v,b-150*v*(1-Math.abs(i-3.5)/6)+320*v*v,5,5,'#8fd6b8')}};
+const wind=(t,a,w,v)=>al(v,()=>{for(let i=0;i<7;i++){const y=30+i*54,s=(t*300+i*83)%(w+80)-40;x.save();x.beginPath();x.rect(a,0,w,400);x.clip();ln([[a+s,y],[a+s+34,y-5],[a+s+56,y]],4,'#dfe8f2');x.restore()}});
+// night, sleep, leaf, Dot, moth, the two thumbs
+const Y='#ffd34d',B='#6b4a30',LEAF='#6fa14a';
+const night=(a='#232a4d',b='#2a3259')=>{x.fillStyle=a;x.fillRect(0,0,640,400);x.fillStyle=b;for(const[c,d,r]of[[90,60,90],[300,30,120],[560,90,130],[430,330,110],[140,300,100]])el(c,d,r,r*.7,b);for(let i=0;i<14;i++)el((i*137)%640,(i*71)%220,1.8,1.8,'#cfd8ff')};
+const bough=(a,b,w,h=22)=>{rr(a,b,w,h,11,B,'#3a2a1c');x.fillStyle='#8a6645';x.fillRect(a+9,b+2,w-18,5)};
+const fly=(a,b,r=5)=>{al(.3,()=>el(a,b,r*2.6,r*2.6,Y));el(a,b,r,r,'#fff3b0')};
+const zz=(t,a,b)=>{for(let i=0;i<3;i++){const v=(t*.45+i/3)%1;al(1-v,()=>{x.fillStyle='#dfe6ff';x.font=`700 ${14+v*14}px system-ui,sans-serif`;x.fillText('z',a+v*24,b-v*44)})}};
+// asleep: the eyes shut
+const sleeper=(p,o={})=>{pokey(p,o);const f=o.f||p.f;for(const s of[-6,6]){el(p.x+f*3+s,p.y-63,6,4.6,'#8a5f3c');ln([[p.x+f*4+s-4,p.y-62],[p.x+f*4+s,p.y-60],[p.x+f*4+s+4,p.y-62]],2.2,'#120b06')}};
+const leaf=(a,b,w=46)=>{x.fillStyle=LEAF;x.strokeStyle='#3d5f26';x.lineWidth=2.4;x.beginPath();x.moveTo(a-w,b);x.quadraticCurveTo(a,b-44,a+w,b);x.quadraticCurveTo(a,b-14,a-w,b);x.fill();x.stroke()};
+const dot=(a,b,o={})=>{x.save();x.translate(a,b);el(0,0,15,12,'#4fb06a','#2c6b3d');ln([[-13,2],[-26,8]],4,'#2c6b3d');ln([[-13,-1],[-27,0]],4,'#3a8a51');el(10,-9,9,8,'#4fb06a','#2c6b3d');ln([[18,-9],[34,-6]],3,'#33302a');if(o.shut)ln([[8,-10],[14,-10]],2,'#120b06');else el(12,-11,2,2.2,'#120b06');x.restore()};
+const bloom=(a,b)=>{al(.35,()=>el(a,b,34,34,'#c9a8ff'));for(let i=0;i<6;i++)el(a+Math.cos(i*1.047)*12,b+Math.sin(i*1.047)*12,9,9,'#e7dbff');el(a,b,7,7,Y)};
+// the two thumbs, low in the corners: down (1) or off the glass (0)
+const thumbs=(l,r)=>{for(const[a,v]of[[44,l],[596,r]]){x.lineWidth=4;x.strokeStyle='#ffffffaa';x.beginPath();x.arc(a,362,20,0,7);x.stroke();if(v)al(.85,()=>el(a,362,16,16,'#ffd98a'))}};
+const moth=(a,b,open)=>{for(const d of[-1,1]){x.fillStyle='#b9a7d8';x.strokeStyle='#54476e';x.lineWidth=3;x.beginPath();x.moveTo(a,b);x.lineTo(a+d*70*open,b-34*open-6);x.lineTo(a+d*62*open+d*8,b+26);x.closePath();x.fill();x.stroke();if(open>.5)el(a+d*42*open,b-4,8,7,'#54476e')}el(a,b+4,13,24,'#8d78b5','#54476e');for(const d of[-1,1])if(open>.5)el(a+d*5,b-8,3,3,'#120b06');else ln([[a+d*3,b-10],[a+d*9,b-7]],3,'#120b06')};
+
+// 7-9, HALL 9: how he comes together behind DIRECT-54's rule (SCOUT-W7, 12-23). Only the drawing; nothing here decides anything.
+// Needs films.js (x, el, rr, ln, al, cl, u, ez, mix, E). World px: the hall 660 wide, x 0 to 660, y DOWN.
+//   drawFace({ x, y, tilt, left, right, open })   the great face; its flat top is the floor they stand on (y = the top's middle). tilt in radians, + = right end down.
+//                                                 left, right 0..1: how deep that side frowns (the heavy side). open 0..1: the eyes, at the very end
+//   drawPart(name, x, y, glow)                    foot, knee, belt, chest, hand: middle of its top. Each lies across the whole of him
+//   drawWords(y, v)                               GOOD., and then the whole sentence on the wall. v = seconds since his eyes stand open
+//   drawTips(side, y, v)                          his fingertips in the wall, a breath before he shoves: v 0..1. side -1 left, 1 right
+const G='#4a5361',GD='#2a2f39',GL='#69e0d2',GOLD='#ffd98a',HALL=660,FACE={w:460,h:236},STACK=[['foot',64],['knee',84],['belt',54],['chest',150]];
+const PARTH={foot:64,knee:84,belt:54,chest:150,hand:58};
+function drawFace(o){const w=FACE.w,h=FACE.h;x.save();x.translate(o.x,o.y);x.rotate(o.tilt||0);
+  rr(-w/2,0,w,h,34,G,GD);x.fillStyle='#8390a3';x.fillRect(-w/2+14,0,w-28,6);
+  // the forehead: two furrows a side. They frown on the heavy side and go smooth when it is level
+  for(const[d,v]of[[-1,o.left||0],[1,o.right||0]]){for(const k of[0,1]){const y=34+k*20,b=v*(34-k*8);al(.35+.65*v,()=>{x.strokeStyle=v>.05?GOLD:'#3a414d';x.lineWidth=6;x.lineCap='round';x.beginPath();x.moveTo(d*190,y-b*.5);x.quadraticCurveTo(d*110,y-b*.3,d*34,y+b);x.stroke()})}
+    // the brow over the eye comes down with it
+    x.save();x.translate(d*108,92-(o.open||0)*16);x.rotate(d*(.05-.34*v+.14*(o.open||0)));rr(-70,-13,140,26,12,'#394150',GD);x.restore();
+    const op=o.open||0;if(op<.06){ln([[d*108-44,132],[d*108,142],[d*108+44,132]],7,GD)}else{x.save();x.beginPath();x.ellipse(d*108,130,46,30*op,0,0,7);x.fillStyle='#fff6dc';x.fill();x.strokeStyle=GD;x.lineWidth=5;x.stroke();x.clip();el(d*108+(o.look||0)*16,126-8*(1-op),15,18,'#1c2230');el(d*108+(o.look||0)*16+5,120,4,5,'#fff');x.restore()}}
+  rr(-26,104,52,66,14,'#566071',GD);const m=o.open||0;if(m<.06)rr(-74,192,148,12,8,GD);else{x.strokeStyle=GD;x.lineWidth=13;x.lineCap='round';x.beginPath();x.moveTo(-78,192);x.quadraticCurveTo(0,192+34*m,78,192);x.stroke()}
+  // moss, and the rune he has everywhere
+  for(const[a,b]of[[-206,2],[-150,1],[176,2]])el(a,b,24,7,'#6f8f4a');x.restore()}
+// the hands come in FOLDED, one closed piece, and only open to his two sides as they drop (g going from 1 to 0): spread 0 folded, 1 at his sides
+function drawPart(n,a,b,g=0,spread=n==='hand'&&g?ez(cl((1-g)*1.25)):0){x.save();x.translate(a,b);const w=n==='chest'?420:n==='belt'?330:n==='knee'?400:n==='foot'?440:250,h=PARTH[n];
+  if(n==='foot'){for(const d of[-1,1]){rr(d*122-98,0,196,h,20,G,GD);for(let i=0;i<4;i++)rr(d*122-90+i*46,h-28,42,28,10,'#5a6474',GD)}}
+  else if(n==='knee'){for(const d of[-1,1]){rr(d*108-92,0,184,h,40,G,GD);el(d*108,h*.5,38,30,'#5a6474',GD)}}
+  else if(n==='belt'){rr(-w/2,0,w,h,14,'#3d4552',GD);rr(-34,-4,68,h+8,10,'#5a6474',GD);ln([[-14,14],[0,h-14],[14,14]],6,GL)}
+  else if(n==='chest'){rr(-w/2,0,w,h,46,G,GD);for(const d of[-1,1])el(d*(w/2-10),44,48,48,'#5a6474',GD);x.strokeStyle=GL;x.lineWidth=7;x.beginPath();x.arc(0,74,30,.6,5.7);x.stroke();ln([[0,74],[0,104]],7,GL)}
+  else if(spread<.03){for(const d of[-1,1]){rr(d<0?-125:5,4,120,h-4,18,'#5a6474',GD)}for(let i=0;i<6;i++){const o=i%2;rr(-57+i*19,o?-2:4,22,h+2,10,o?'#6a7585':'#758194',GD)}}
+  else{const e=mix(62,224,spread);for(const d of[-1,1]){rr(d*e-46,0,92,h,18,'#5a6474',GD);for(let i=0;i<4;i++)rr(d*e-44+i*22.5,h-24,20,34,9,'#6a7585',GD)}}
+  if(g&&spread<.03)al(g*.8,()=>{x.strokeStyle=GOLD;x.lineWidth=5;x.beginPath();x.moveTo(-w/2+10,3);x.lineTo(w/2-10,3);x.stroke()});x.restore()}
+function drawTips(d,y,v){if(v<=0)return;const a=d<0?0:HALL;for(let i=0;i<4;i++){const o=6+26*v+(i%2)*4;rr(d<0?a-20:a-o,y+i*19,20+o,16,8,'#6a7585',GD);al(.5+.5*Math.sin(T0*9),()=>el(a-d*(o-7),y+i*19+8,4,4,GOLD))}}
+// him whole, sitting: feet on the floor at y = F, the face on top of the chest. Returns the y of the face's top
+function drawWhole(F,o={}){let y=F;const at={};for(const[n,h]of STACK){y-=h-6;at[n]=y}for(const[n]of[...STACK].reverse())if(!o.only||o.only.includes(n))drawPart(n,HALL/2,at[n],0);if(!o.only||o.only.includes('hand'))drawPart('hand',HALL/2,at.belt+6,0,1);return{top:y-FACE.h+8,at}}
+
+// RULED by the lead, 6:11 PM: his eyes, 2.0 s with nothing else, then GOOD., then the other eight in the order Pokey met them; his thumb is free, and they go on if he walks off.
+// GOOD. stands in its own place from the start, the last of the nine, so that the rest fills up before it: good, and then not very good.
+// y = the face's top; v = seconds since his eyes stand open. WORDS.end = when the last one is lit
+const WORDS={good:2,first:3.4,each:.28,end:3.4+8*.28+.3};
+function drawWords(y,v){const W=[['MIND','THE','STEP.','THE','FLOOR'],['IS','NOT','VERY','GOOD.']];if(v<WORDS.good)return;x.save();x.textAlign='left';x.font='700 38px system-ui,sans-serif';x.fillStyle='#fff1b8';let n=0;
+  W.forEach((q,k)=>{const w=q.map(z=>x.measureText(z).width),all=w.reduce((a,b)=>a+b,0)+(q.length-1)*18;let a=HALL/2-all/2;q.forEach((z,i)=>{const last=z==='GOOD.',t0=last?WORDS.good:WORDS.first+n++*WORDS.each,on=ez(u(v,t0,t0+.35));
+    if(on>0){x.shadowColor='#ffd98a';x.shadowBlur=4+26*on*(1-u(v,t0+.35,t0+1.1));al(on,()=>x.fillText(z,a,y-172+k*50));x.shadowBlur=0}a+=w[i]+18})});x.restore()}
+
+// 7-10, ROUND 2: the drawing for DIRECT-54's rule (SCOUT-W7, 12-23). It only draws, it decides nothing. Needs ../films.js and ../w7-brow-page/brow.js (his face, the same one as in 7-9's hall 9).
+// World px, 440 wide, y DOWN: the slabs' top is y 0, the floor below is y LOW. Slab i (0 to 4) lies from 30+76i to 106+76i.
+//   drawBack({ look, wide, smile, lids })   him behind the hall. lids 0..1: his eyes half shut, content. up: px his head is higher (round 3: 130, he sits up to listen). look -1..1, wide 0..1 (he has remembered something), smile 0..1
+//                                         rings 3..0: the rune on his chest has three, one goes out a round (left out: the old plain rune)
+//   drawHall(gone)                          both storeys; gone = [bool x5]: the light falls through every hole on that column and one to each side
+//   drawSlab(i, { y, crack, shake })        y = its top (0 in its place, LOW-34 when it lies below), crack 0..1 (its last breath), shake px
+//   drawPlace(i, state)                     a place to knock on, under slab i: 'dark', 'lit', 'cracked' (Pokey's knock, waiting for his), 'done', 'covered'
+//   drawCovered(i, crack)                   a slab has come down ON a place: it leans on the wall right over it, its rubble 34 high at its foot. Instead of drawSlab(i, {y: LOW-34}) there; draw drawPlace first
+//   drawStump(a, b, high)                   what is left of round 1's slab, from x a to b on the sill, `high` px
+//   drawPrint(x, y, q)                      q 1..0: burns down for one breath
+//   drawHand({ x, y, act, k, f, finger, up })   x, y = what it stands or lands on. act: 'stand' | 'hop' (k 0..1 over its arc) | 'tock' (knocks on a shut slab from above, k 0..1) |
+//                                           'elbow' (it is in the hole up to the elbow, x = the hole, k = seconds it has been feeling about) | 'reach' (through hole x to the place at to, k 0..1) | 'pat' (k 0..1, on what stands at to)
+const HW=440,LOW=274,TH=34,mid=i=>68+76*i,ST2='#5a6474',ST3='#6a7585';
+function drawBack(o){x.save();x.translate(220,0);rr(-190,-190,380,196,60,'#3d4552',GD);if(o.rings===undefined){x.strokeStyle='#2f6f6b';x.lineWidth=7;x.beginPath();x.arc(0,-92,30,.6,5.7);x.stroke();ln([[0,-92],[0,-62]],7,'#2f6f6b')}else drawRings(0,-92,o.rings,o.crack||0);if(o.up)rr(-46,-190-o.up,92,o.up+30,20,'#3d4552',GD);x.scale(.8,.8);x.translate(0,-486-(o.up||0)/.8);
+  drawFace({x:0,y:0,open:Math.max(.2,.62+.38*(o.wide||0)-.36*(o.lids||0)),look:o.look||0});x.restore()}
+// the rune in three rings, the outermost goes first. crack 0..3: knocks in the ring that is next
+function drawRings(a,b,n,crack=0,sx=1){x.save();x.translate(a,b);x.scale(sx,1);[46,31,16].forEach((r,i)=>{const on=i>=3-n;x.strokeStyle=on?GL:'#2a313c';x.lineWidth=on?8:6;if(on){x.shadowColor=GL;x.shadowBlur=10}x.beginPath();x.arc(0,0,r,.55,5.75);x.stroke();x.shadowBlur=0;
+  if(on&&i===3-n)for(let k=0;k<crack;k++){const g=[2.6,4.2,1.4][k];ln([[Math.cos(g)*(r-9),Math.sin(g)*(r-9)],[Math.cos(g+.16)*r,Math.sin(g+.16)*r],[Math.cos(g-.05)*(r+10),Math.sin(g-.05)*(r+10)]],4,GOLD)}});if(n>0)ln([[0,2],[0,15]],7,GL);x.restore()}
+function drawHall(gone){
+  // below: dark, and lit where he can reach
+  x.fillStyle='#12151c';x.fillRect(0,0,HW,LOW);for(let r=0;r<3;r++)for(let i=0;i<6;i++)rr(-40+i*84+(r%2)*42,40+r*80,82,78,4,'#171b24');
+  const lit=[0,1,2,3,4].map(i=>gone[i]||gone[i-1]||gone[i+1]);
+  gone.forEach((g,i)=>{if(!g)return;const a=mid(i)-38,L=x.createLinearGradient(0,0,0,LOW);L.addColorStop(0,'rgba(255,217,138,.42)');L.addColorStop(1,'rgba(255,217,138,.13)');x.fillStyle=L;x.beginPath();x.moveTo(a,TH);x.lineTo(a+76,TH);x.lineTo(a+152,LOW);x.lineTo(a-76,LOW);x.fill()});
+  rr(-60,LOW,HW+120,500,0,'#3b4350');lit.forEach((l,i)=>{x.fillStyle=l?'#ffd98a':'#566071';x.fillRect(mid(i)-38,LOW,76,l?6:4)});x.fillStyle='#566071';x.fillRect(-60,LOW,90,4);x.fillRect(410,LOW,90,4);
+  // the sills that hold the slabs
+  rr(-60,0,90,TH,0,'#566071');rr(410,0,90,TH,0,'#566071');x.fillStyle='#8390a3';x.fillRect(-60,0,90,5);x.fillRect(410,0,90,5);rr(-60,TH,72,LOW-TH,0,'#2b323f');rr(428,TH,72,LOW-TH,0,'#2b323f')}
+function drawSlab(i,o={}){const a=mid(i)-38,s=(o.shake||0)*Math.sin(T0*70);x.save();x.translate(s,o.y||0);rr(a+1,0,74,TH,4,'#7d8696',GD);x.fillStyle='#a3adba';x.fillRect(a+3,1,70,5);
+  // cracked from the start: a crack gives. In its last breath they light up
+  const c=o.crack||0,g=c>0?GOLD:'#39404c';for(const p of[[[12,0],[20,12],[14,22],[24,34]],[[44,0],[38,10],[50,20],[46,34]],[[62,6],[56,16],[64,26]]])ln(p.map(q=>[a+q[0],q[1]]),2.2+2.4*c,g);x.restore()}
+function drawPlace(i,st){const a=mid(i),b=LOW-58,l=st==='lit',c=st==='cracked',d=st==='done';x.save();if(st==='dark')x.globalAlpha=.4;el(a,b,27,27,d?'#20252f':'#2b323f',GD);
+  if(!d)for(const r of[20,12]){x.strokeStyle=c?GOLD:l?GL:'#4c7f7c';x.lineWidth=5;x.beginPath();x.arc(a,b,r,.5,5.8);x.stroke()}
+  if(c)for(const p of[[[-20,-14],[-6,-4],[-10,8]],[[18,-12],[6,2],[12,16]]])ln(p.map(q=>[a+q[0],b+q[1]]),3,'#fff6dc');
+  if(d)for(const p of[[[-16,-10],[-2,0],[-8,16]],[[14,-14],[4,0],[14,12]]])ln(p.map(q=>[a+q[0],b+q[1]]),3,'#4a5464');x.restore()}
+const drawPrint=(a,b,q)=>{if(q<=0)return;x.save();x.strokeStyle=GOLD;x.lineWidth=4;x.globalAlpha=.95;x.beginPath();x.ellipse(a,b-2,10+30*q,3+7*q,0,0,7);x.stroke();x.globalAlpha=.3;el(a,b-2,10,3.5,GOLD);x.restore()};
+// an arm in two thick pieces, the joint a ball
+const limb=(p,w=36)=>{ln(p,w+6,GD);ln(p,w,ST2);for(const q of p.slice(1,-1))el(q[0],q[1],w*.62,w*.62,ST3,GD)};
+// the hand itself, wrist at 0,0, fingers down: spread, four fingers, bent by the list b
+function paw(a,b,rot,bend,o={}){x.save();x.translate(a,b);x.rotate(rot);rr(-34,-8,68,46,18,ST2,GD);for(let i=0;i<4;i++){const q=-25+i*16.6,e=bend[i]||0;ln([[q,30],[q+(i-1.5)*3,50],[q+(i-1.5)*3+e*13,68-Math.abs(e)*7]],17,GD);ln([[q,30],[q+(i-1.5)*3,50],[q+(i-1.5)*3+e*13,68-Math.abs(e)*7]],12.5,ST3)}
+  if(!o.fist)ln([[-34,10],[-50,24]],17,GD),ln([[-34,10],[-50,24]],12.5,ST3);x.restore()}
+function drawHand(o){const k=o.k||0,a=o.x,b=o.y||0,f=o.f||1,side=a<220?-1:1,sh=[220+side*176,-150];
+  if(o.act==='elbow'||o.act==='reach'){const to=o.to??a;let ha,hb,rot,bend;
+    if(o.act==='elbow'){ha=a+Math.sin(k*2.1)*34;hb=o.found?mix(150,(o.foundY??LOW-90)-62,ez(cl(k))):128+Math.sin(k*3.3)*16;rot=-Math.sin(k*2.1)*.32;bend=[0,1,2,3].map(i=>Math.sin(k*7+i*1.3)*.9)}
+    else{const v=ez(cl(k));ha=mix(a,to,v);hb=mix(90,LOW-106,v);rot=0;bend=[-.2,-.1,.1,.2]}
+    // the arm above, lying in the hole at the elbow; then the forearm inside it
+    limb([sh,[a+side*46,-66],[a,14]],38);limb([[a,14],[ha,hb]],32);paw(ha,hb,rot,bend);
+    // the edge of the hole lies over the arm
+    return}
+  if(o.act==='pat'){const v=Math.sin(cl(k)*Math.PI*2)**2,ha=o.to??a,hb=(o.toY??LOW-90)-74+10*v;limb([sh,[a+side*46,-66],[a,14]],38);limb([[a,14],[ha,hb]],32);paw(ha,hb,0,[.1,0,0,-.1]);return}
+  if(o.act==='tock'){const q=Math.abs(Math.sin(cl(k)*Math.PI*2)),hb=b-66-q*34;const e=a<130?58:a>310?-58:side*70;limb([sh,[a+e,hb-78],[a,hb]],38);x.save();x.translate(a,hb);rr(-32,-10,64,52,18,ST2,GD);for(let i=0;i<4;i++)rr(-31+i*16,24,15,26,7,ST3,GD);x.restore();return}
+  if(o.act==='fist'){const q=cl(k),p=a-f*(1-q)*62,h=b-54-(1-q)*26;limb([[220-f*150,-160],[p-f*92,h-46],[p-f*22,h]],38);rr(p-34,h-32,70,64,20,ST2,GD);for(let i=0;i<4;i++)rr(p+f*20-13,h-31+i*15.5,26,14,6,ST3,GD);return}
+  if(o.act==='palm'){const v=ez(cl(k));if(v<.5){const l=v*2;limb([sh,[a+side*108,-74-l*30],[a+side*46,b-20-l*20]],38);x.save();x.translate(a,b-14-l*34);x.rotate(side*l*1.2);rr(-42,-10,84,24,11,ST2,GD);el(0,-7,24,5,'#7d8a9c');for(let i=0;i<4;i++){const q=-side*(44+i*1);rr(q-(side>0?26:0),-9+i*5-4,26,8,4,ST3,GD)}x.restore();return}
+    x.save();x.translate(a,b);x.scale(1,.6+.4*(v*2-1));x.translate(-a,-b);drawHand({...o,act:'stand',k:0});x.restore();return}
+  // on two fingers, as in the minute before the fight
+  const up=o.act==='hop'?Math.sin(Math.PI*cl(k))*120:o.up||0,y=b-up,w=o.act==='stand'&&o.walk?Math.sin(o.walk)*13:0;limb([sh,[a+side*64,y-160],[a,y-98]],38);
+  for(const[q,d]of[[-12,-9+w],[12,11-w]]){ln([[a+q,y-58],[a+d,y-28],[a+d+f*3,y-7]],19,GD);ln([[a+q,y-58],[a+d,y-28],[a+d+f*3,y-7]],14,ST3)}rr(a-34,y-104,68,52,19,ST2,GD);
+  if(o.finger){ln([[a+f*24,y-84],[a+f*32,y-134]],18,GD);ln([[a+f*24,y-84],[a+f*32,y-134]],13,'#aeb8c6')}else{ln([[a+f*26,y-76],[a+f*42,y-64]],18,GD);ln([[a+f*26,y-76],[a+f*42,y-64]],13,ST3)}}
+// what lies in front of an arm in a hole: draw it after drawHand. The lip of the slabs beside it
+function drawLip(i){x.fillStyle='#a3adba';for(const d of[-1,1]){const a=mid(i)+d*38;ln([[a,2],[a+d*10,2]],6,'#a3adba')}}
+
+function drawCovered(i,crack=0){const a=mid(i),b=LOW-58;x.save();x.translate(a+3,b+2);x.rotate(-1.18);x.translate(-a,-TH/2);drawSlab(i,{crack});x.restore();
+  // the foot of it: two broken pieces, as high as he has to walk
+  x.lineJoin='round';for(const p of[[[-37,0],[-31,-19],[-12,-27],[2,-14],[5,0]],[[0,0],[6,-24],[22,-31],[33,-17],[37,0]]]){x.beginPath();p.forEach((q,k)=>k?x.lineTo(a+q[0],LOW+q[1]):x.moveTo(a+q[0],LOW+q[1]));x.closePath();x.fillStyle='#7d8696';x.fill();x.strokeStyle=GD;x.lineWidth=2.4;x.stroke()}
+  ln([[a-30,LOW-18],[a-13,LOW-25]],4,'#a3adba');ln([[a+8,LOW-23],[a+21,LOW-29]],4,'#a3adba');if(crack)ln([[a+14,LOW-26],[a+19,LOW-14],[a+13,LOW-3]],2.2+2.4*crack,GOLD)}
+function drawStump(a,b,h){const w=b-a,P=[[0,0],[.06,-.82],[.2,-1],[.36,-.78],[.5,-.95],[.66,-.6],[.8,-.66],[1,0]];x.save();x.lineJoin='round';x.beginPath();P.forEach((q,k)=>k?x.lineTo(a+q[0]*w,q[1]*h):x.moveTo(a+q[0]*w,q[1]*h));x.closePath();x.fillStyle='#8b95a4';x.fill();x.strokeStyle=GD;x.lineWidth=2.6;x.stroke();
+  // the broken side is lighter, the old top still has its moss
+  ln([[a+.36*w,-.72*h],[a+.42*w,-.4*h],[a+.34*w,-.12*h]],2.2,'#39404c');ln([[a+.68*w,-.52*h],[a+.62*w,-.25*h]],2.2,'#39404c');ln([[a+.1*w,-.78*h],[a+.2*w,-.93*h]],4,'#b6bfcb');el(a+.16*w,-.92*h,w*.13,4,'#6f8f4a');for(const[q,r]of[[-.16,4],[1.12,5],[1.28,3]])el(a+q*w,-r*.7,r,r*.8,'#7d8696',GD);x.restore()}
+
+// round 1's slab, whole: he walks up on it. x a to b, high px
+function drawSlope(a,b,h){x.save();x.lineJoin='round';x.beginPath();[[a-4,0],[a+24,-h],[b-24,-h],[b+4,0]].forEach((q,k)=>k?x.lineTo(...q):x.moveTo(...q));x.closePath();x.fillStyle='#8b95a4';x.fill();x.strokeStyle=GD;x.lineWidth=2.6;x.stroke();ln([[a+28,-h+4],[b-28,-h+4]],5,'#b6bfcb');ln([[a+62,-h+6],[a+70,-h*.5],[a+60,-4]],2.4,'#39404c');ln([[a+98,-h+6],[a+92,-h*.45]],2.4,'#39404c');for(const[q,r]of[[34,15],[118,20]])el(a+q,-h,r,5,'#6f8f4a');x.restore()}
+// a wave that runs along the floor: a low white crest with grit in it
+function drawWave(a,h,d,v=1){x.save();x.globalAlpha=cl(v);x.fillStyle='#e8ecf2';x.beginPath();x.moveTo(a-d*26,0);x.quadraticCurveTo(a-d*4,-h*.5,a+d*3,-h*1.05);x.quadraticCurveTo(a+d*18,-h*.9,a+d*13,-h*.35);x.quadraticCurveTo(a+d*12,-2,a+d*18,0);x.fill();for(let i=0;i<4;i++)el(a-d*(8+i*8),-h*.5-Math.abs(Math.sin(T0*14+i*2))*h*.7,2.6,2.6,'#aeb8c6');x.restore()}
+
+// 7-10, ROUND 3, "let him finish": the drawing for DIRECT-54's rule (SCOUT-W7, 12-23). It decides nothing. World px, 440 wide, y DOWN, the floor 0. Needs films.js, brow.js, hand.js.
+//   drawRoom3()                       the floor, the two steps up each wall, the ledge in the middle, the plain stone. ROOM3 has the measures (y up), from w7-boss3-page
+//                                     THE MIDDLE LEDGE IS HIS OTHER HAND, held out flat for Pokey, palm up. He sits up straight: drawBack({ up: ROOM3.up }). The view: from 560 over the floor to 110 under it
+//   drawEar(k)                        his hand goes up behind his ear, k 0..1. After drawBack, before drawRoom3. At 1 it cups the ear and moves a little by itself
+//   drawScratch(k)                    he scratches his chest, slowly; k = seconds, for as long as you call it. drawBack({ lids: 1, smile: 1 }) with it
+//   pokeyScratch(p, k)                Pokey, his hand on his belly, two strokes a second; p as for pokey()
+//   drawSpot(x, y, state, n)          a place to knock on: 'dark', 'lit', 'laid' (n = its number), 'done'. x, y = its middle
+//   drawRoad(points, o)               points [[x, y], ...]; o.run 0..1: how far his light has come (left out: no light); o.pale: a road that no longer counts; o.hit [x, y]: where he met Pokey
+const ROOM3={stone:[168,272,26],steps:[[84,142,86],[22,96,172],[298,356,86],[344,418,172]],ledge:[132,308,258],spots:[[24,62],[220,326],[416,62]],up:130,start:[220,26]};
+function drawBlock3(a,b,h,t=22){rr(a,-h,b-a,t,6,'#7d8696',GD);x.fillStyle='#a3adba';x.fillRect(a+3,-h+1,b-a-6,5)}
+function drawRoom3(){rr(-900,0,2200,900,0,'#3b4350');rr(-900,0,2200,TH,0,'#566071');x.fillStyle='#8390a3';x.fillRect(-900,0,2200,5);
+  for(let i=0;i<5;i++)for(const d of[1,2])if(i)ln([[30+76*i,7],[30+76*i,TH-2]],2.4,'#454e5c'); // he has put the slabs back, one beside the other, tidily
+  const W3='#39414e';rr(-600,-1200,606,1200,0,W3,GD);rr(434,-1200,606,1200,0,W3,GD);
+  drawPalm(...ROOM3.ledge); // his arm behind the steps: nothing may hide a foothold
+  for(const[a,b,h]of ROOM3.steps){const l=a<220;ln([[l?6:434,-h+14],[l?a+12:b-12,-h+14]],16,GD);ln([[l?6:434,-h+14],[l?a+12:b-12,-h+14]],11,'#566071');drawBlock3(a,b,h)}
+  
+  // the plain stone: smooth, pale, no crack, no moss, no face. It never moves
+  {const[a,b,h]=ROOM3.stone;x.beginPath();x.moveTo(a-2,0);x.quadraticCurveTo(a+10,-h-2,a+30,-h);x.lineTo(b-30,-h);x.quadraticCurveTo(b-10,-h-2,b+2,0);x.closePath();x.fillStyle='#b3bbc6';x.fill();x.strokeStyle=GD;x.lineWidth=2.6;x.stroke();ln([[a+32,-h+4],[b-32,-h+4]],4,'#d5dae1')}}
+// his other hand as the ledge: the arm comes up from his left, the palm lies flat, the four fingers side by side to the right
+function drawPalm(a,b,h){limb([[52,-128],[34,-212],[a+16,-h+20]],34);for(let i=3;i>=0;i--){rr(b-74-i*2,-h+i*5.5,72+i*2,15,7,ST3,GD)}rr(a,-h,b-a-62,34,13,ST2,GD);x.fillStyle='#a3adba';x.fillRect(a+12,-h+1,b-a-22,4);ln([[a+24,-h+4],[a+10,-h-14]],16,GD);ln([[a+24,-h+4],[a+10,-h-14]],11,ST3)}
+function drawEar(k){const v=ez(cl(k)),m=v>.98?Math.sin(T0*1.7)*2.5:0,sh=[392,-128];const U=ROOM3.up;rr(396,-316-U,26,62,11,ST2,GD);rr(402,-304-U,12,38,6,'#424b59'); // the ear itself
+  const ha=[mix(330,418,v)+m,mix(-70,-262-U,v)],el0=[mix(378,434,v),mix(-60,-236,v)];limb([sh,el0,ha],34);
+  x.save();x.translate(ha[0],ha[1]);x.rotate(mix(1.1,-.16,v)+m*.02);rr(-26,-46,52,50,18,ST2,GD);for(let i=0;i<4;i++){const q=-19+i*12.6;ln([[q,-42],[q-3,-68],[q-9,-84+Math.abs(i-1.5)*5]],14,GD);ln([[q,-42],[q-3,-68],[q-9,-84+Math.abs(i-1.5)*5]],9.5,ST3)}x.restore()}
+function drawScratch(k){const w=Math.sin(k*3.6),up=ez(cl(k/.5)),a=mix(350,312,up)+w*24*up,b=mix(-40,-104,up)+Math.cos(k*3.6)*5,e=[410+w*4,-30+w*4];limb([[396,-150],e,[a+42,b+14]],38);
+  x.save();x.translate(a,b);x.rotate(-1.75+w*.1);x.scale(.92,.92);paw(0,-34,0,[.5+w*.5,.4+w*.5,.3+w*.5,.2+w*.5]);x.restore();
+  if(up>=1)for(const d of[-1,0,1]){const q=(k*1.15+d*.33)%1;al(.8*(1-q),()=>el(a-38+d*9,b+8+q*88,3,3,'#aeb8c6'))}} // a little dust comes off him
+function pokeyScratch(p,k){const f=p.f||1,q=Math.sin(k*12.57);pokey({...p,go:0,air:0},{f});x.save();x.translate(p.x,p.y);ln([[f*13,-46],[f*20,-33],[f*4+q*5,-27+Math.abs(q)*3]],13,'#5f3c20');ln([[f*13,-46],[f*20,-33],[f*4+q*5,-27+Math.abs(q)*3]],9.5,'#8a5a34');for(const s of[-6,6]){el(f*3+s,-63,6,4.6,'#8a5f3c');ln([[f*4+s-4,-62],[f*4+s,-60],[f*4+s+4,-62]],2.2,'#120b06')}x.restore()}
+function drawSpot(a,b,st,n){x.save();x.translate(a-mid(0),b-(LOW-58));drawPlace(0,st==='laid'?'lit':st);x.restore();if(st==='laid'){x.save();el(a,b,23,23,'#2b2413');x.strokeStyle=GOLD;x.lineWidth=5;x.shadowColor=GOLD;x.shadowBlur=12;x.beginPath();x.arc(a,b,23,0,7);x.stroke();x.shadowBlur=0;x.fillStyle='#fff1b8';x.font='800 28px system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(n,a,b+1.5);x.restore()}}
+function drawRoad(pts,o={}){if(pts.length<2)return;x.save();x.lineCap=x.lineJoin='round';const path=()=>{x.beginPath();pts.forEach((q,i)=>i?x.lineTo(q[0],q[1]-6):x.moveTo(q[0],q[1]-6))};x.strokeStyle=o.pale?'rgba(174,184,198,.16)':'rgba(255,217,138,.2)';x.lineWidth=13;path();x.stroke();x.strokeStyle=o.pale?'#8d98a8':GOLD;x.lineWidth=4.5;x.setLineDash([1,11]);path();x.stroke();x.setLineDash([]);
+  if(o.run!==undefined){const L=[0];for(let i=1;i<pts.length;i++)L.push(L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));const v=cl(o.run)*L[L.length-1];let i=1;while(i<L.length-1&&L[i]<v)i++;const q=(v-L[i-1])/((L[i]-L[i-1])||1),a=mix(pts[i-1][0],pts[i][0],q),b=mix(pts[i-1][1],pts[i][1],q)-6;
+    x.strokeStyle='#fff1b8';x.lineWidth=5;x.beginPath();pts.slice(0,i).forEach((z,j)=>j?x.lineTo(z[0],z[1]-6):x.moveTo(z[0],z[1]-6));x.lineTo(a,b);x.stroke();x.shadowColor=GOLD;x.shadowBlur=18;el(a,b,7.5,7.5,'#fffbe8')}
+  if(o.hit){x.shadowBlur=0;x.strokeStyle='#ff6b57';x.lineWidth=5;x.beginPath();x.arc(o.hit[0],o.hit[1]-40,40,0,7);x.stroke()}x.restore()}
+
+const c=document.getElementById('c');x=c.getContext('2d');T0=1.2;const S=ROOM3.spots.map(q=>[q[0],-q[1]]);
+const sc=(i,f)=>{x.save();x.beginPath();x.rect(i*490,0,484,1040);x.clip();x.translate(i*490+22,640);x.fillStyle='#0f1218';x.fillRect(-30,-700,560,1200);f();x.restore()};
+sc(0,()=>{drawBack({up:ROOM3.up,rings:1,smile:.6,wide:.3});drawEar(1);drawRoom3();for(const s of S)drawSpot(...s,'lit');pokey({x:220,y:-26,f:1})});
+sc(1,()=>{drawBack({up:ROOM3.up,rings:1,smile:.6});drawEar(.5);drawRoom3();drawSpot(...S[0],'laid',1);drawSpot(...S[1],'laid',2);drawSpot(...S[2],'dark');drawRoad([[40,0],[90,0],[113,-86],[60,-172],[150,-258],[220,-258],[300,-258],[330,-172]],{});pokey({x:330,y:-172,f:1})});
+sc(2,()=>{drawBack({up:ROOM3.up,rings:1,smile:.9,wide:.2});drawRoom3();drawSpot(...S[0],'done');drawSpot(...S[1],'laid',2);drawSpot(...S[2],'laid',3);const P=[[40,0],[90,0],[113,-86],[60,-172],[150,-258],[220,-258],[300,-258],[380,-172],[327,-86],[400,0]];drawRoad(P,{run:.52});drawHand({x:224,y:-258,act:'stand',walk:3});pokey({x:220,y:-26,f:1})});
+sc(3,()=>{drawBack({up:ROOM3.up,rings:1,smile:1,lids:1});drawScratch(1.35);drawRoom3();for(const s of S)drawSpot(...s,'dark');pokeyScratch({x:220,y:-26,f:-1},.1)});
+}</script>

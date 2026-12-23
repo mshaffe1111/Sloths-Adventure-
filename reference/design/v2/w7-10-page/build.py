@@ -2,5 +2,5 @@
 import os
 d=os.path.dirname(os.path.abspath(__file__))+'/'; r=lambda p:open(d+p).read() if os.path.exists(d+p) else ''
 p2=r('part2.js') or 'const PART2=null;'; p3=r('part3.js') or 'const PART3=null;'
-js='\n'.join([r('../films.js'),r('../w7-brow-page/brow.js'),r('../w7-boss2-page/hand.js'),r('part01.js').split("if(typeof module")[0],r('draw01.js'),p2,p3,r('end.js'),r('shell.js')])
+js='\n'.join([r('../films.js'),r('../w7-brow-page/brow.js'),r('../w7-boss2-page/hand.js'),r('hand3.js'),r('rule01.cjs').split("if(typeof module")[0],r('draw01.js'),p2,p3,r('end.js'),r('shell.js')])
 open(d+'index.html','w').write(r('page.html').replace('@game',js));print(os.path.getsize(d+'index.html'),'bytes; round 2',bool(r('part2.js')),'round 3',bool(r('part3.js')))

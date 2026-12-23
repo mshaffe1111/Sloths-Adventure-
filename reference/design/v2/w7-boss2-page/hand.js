@@ -1,6 +1,6 @@
 // 7-10, ROUND 2: the drawing for DIRECT-54's rule (SCOUT-W7, 12-23). It only draws, it decides nothing. Needs ../films.js and ../w7-brow-page/brow.js (his face, the same one as in 7-9's hall 9).
 // World px, 440 wide, y DOWN: the slabs' top is y 0, the floor below is y LOW. Slab i (0 to 4) lies from 30+76i to 106+76i.
-//   drawBack({ look, wide, smile })         him behind the hall. look -1..1, wide 0..1 (he has remembered something), smile 0..1
+//   drawBack({ look, wide, smile, lids })   him behind the hall. lids 0..1: his eyes half shut, content. up: px his head is higher (round 3: 130, he sits up to listen). look -1..1, wide 0..1 (he has remembered something), smile 0..1
 //                                         rings 3..0: the rune on his chest has three, one goes out a round (left out: the old plain rune)
 //   drawHall(gone)                          both storeys; gone = [bool x5]: the light falls through every hole on that column and one to each side
 //   drawSlab(i, { y, crack, shake })        y = its top (0 in its place, LOW-34 when it lies below), crack 0..1 (its last breath), shake px
@@ -11,8 +11,8 @@
 //   drawHand({ x, y, act, k, f, finger, up })   x, y = what it stands or lands on. act: 'stand' | 'hop' (k 0..1 over its arc) | 'tock' (knocks on a shut slab from above, k 0..1) |
 //                                           'elbow' (it is in the hole up to the elbow, x = the hole, k = seconds it has been feeling about) | 'reach' (through hole x to the place at to, k 0..1) | 'pat' (k 0..1, on what stands at to)
 const HW=440,LOW=274,TH=34,mid=i=>68+76*i,ST2='#5a6474',ST3='#6a7585';
-function drawBack(o){x.save();x.translate(220,0);rr(-190,-190,380,196,60,'#3d4552',GD);if(o.rings===undefined){x.strokeStyle='#2f6f6b';x.lineWidth=7;x.beginPath();x.arc(0,-92,30,.6,5.7);x.stroke();ln([[0,-92],[0,-62]],7,'#2f6f6b')}else drawRings(0,-92,o.rings,o.crack||0);x.scale(.8,.8);x.translate(0,-486);
-  drawFace({x:0,y:0,open:.62+.38*(o.wide||0),look:o.look||0});x.restore()}
+function drawBack(o){x.save();x.translate(220,0);rr(-190,-190,380,196,60,'#3d4552',GD);if(o.rings===undefined){x.strokeStyle='#2f6f6b';x.lineWidth=7;x.beginPath();x.arc(0,-92,30,.6,5.7);x.stroke();ln([[0,-92],[0,-62]],7,'#2f6f6b')}else drawRings(0,-92,o.rings,o.crack||0);if(o.up)rr(-46,-190-o.up,92,o.up+30,20,'#3d4552',GD);x.scale(.8,.8);x.translate(0,-486-(o.up||0)/.8);
+  drawFace({x:0,y:0,open:Math.max(.2,.62+.38*(o.wide||0)-.36*(o.lids||0)),look:o.look||0});x.restore()}
 // the rune in three rings, the outermost goes first. crack 0..3: knocks in the ring that is next
 function drawRings(a,b,n,crack=0,sx=1){x.save();x.translate(a,b);x.scale(sx,1);[46,31,16].forEach((r,i)=>{const on=i>=3-n;x.strokeStyle=on?GL:'#2a313c';x.lineWidth=on?8:6;if(on){x.shadowColor=GL;x.shadowBlur=10}x.beginPath();x.arc(0,0,r,.55,5.75);x.stroke();x.shadowBlur=0;
   if(on&&i===3-n)for(let k=0;k<crack;k++){const g=[2.6,4.2,1.4][k];ln([[Math.cos(g)*(r-9),Math.sin(g)*(r-9)],[Math.cos(g+.16)*r,Math.sin(g+.16)*r],[Math.cos(g-.05)*(r+10),Math.sin(g-.05)*(r+10)]],4,GOLD)}});if(n>0)ln([[0,2],[0,15]],7,GL);x.restore()}
