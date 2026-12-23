@@ -1,0 +1,108 @@
+/**
+ * 6-6 "Lights in the Roots" (World 6's sixth stage; w6-plan.md 6-6, the lead's GO of 12-23): the whole level, hand-made. One idea: DON'T BUMP THE LIGHTS;
+ * stand still, and the light comes to you. Night, the roots, no Dot, and nobody says so. Left to right:
+ *
+ *   1 THE NEXT ROOT IS JUST LIKE HERS   pale roots, each like the ones she landed on. Not a word
+ *   2 A BRUSH THROUGH THEM              fireflies chest high on his road: up they go, a step darker; he stops, they come home. Then under, over, under
+ *   3 UNDER, AND UNDER THE WATER        three pools lit by three bunches: swim under one, dive under two
+ *   4 HE GOES AND SITS IN IT            a pod at the lip; ONE POOL IN TWO HALVES (he stops by himself, twice, and there is only one of him); a pod back from the lip
+ *
+ * (Beats 5 to 9 are laid after the lead has read beat 4.) Heights are px OVER THE GROUND (`up`). The fireflies, the pods and the water are frozen pieces;
+ * a bad row throws. Every step is wood: no light is ever a step. Easy: the same places in the same order; smaller balls, wider circles, shorter ways, a heart by every flag.
+ */
+import type { Beat, DirectLayout, DirectLevel, Setting } from './lay.ts';
+
+/** the ground, the water a hand under it, its bed, the world's height */
+export const LAND = 770, WATER = LAND + 14, BED = WATER + 260, HEIGHT = 1400;
+/** a bunch he walks into; one he goes under upright; one he jumps; one he swims under; one he dives under; a pod over dry ground (all: the ball's or pod's middle) */
+export const CHEST = LAND - 58, HEAD = LAND - 150, KNEE = LAND - 52, OVER = WATER - 104, LOW = WATER - 34, POD = LAND - 140;
+/** a root in the gray stands this far over it */
+const ROOT = 22;
+
+type Row = { x: number; floor: number; n: number };
+type Water = NonNullable<Beat['water']>[number];
+type Light = NonNullable<Water['lights']>[number];
+export interface Marks66 { beats: number[]; pools: Record<string, readonly [number, number]>; pods: Record<string, { x: number; stand: readonly [number, number] }>; bunches: number[]; roots: Record<string, readonly [number, number]> }
+
+/** the level from its start to beat `to`, a bank after it (the tests and the bots may take fewer beats; the game takes them all) */
+export function build66(s: Setting, to = 4): { layout: DirectLayout; marks: Marks66 } {
+  const easy = s === 'easy', beats: Beat[] = [];
+  const marks: Marks66 = { beats: [], pools: {}, pods: {}, bunches: [], roots: {} };
+  let x = 0, b: Beat = null!;
+  /** a circle on the gray, a fifth wider on Easy where the pool has room (its edge at the banks is the same) */
+  const beat = (name: string, night: number) => { if (b) b.x1 = x; b = { name, x0: x, x1: x, floors: [], petals: [], flags: [], hearts: [], water: [], clawRoots: [], fireflies: { night, bunches: [], lanterns: [] } }; beats.push(b); marks.beats.push(x); };
+  const petal = (px: number, up: number) => (b.petals as Row[]).push({ x: Math.round(px), floor: Math.round(LAND - up), n: 1 });
+  const bank = (w: number): readonly [number, number] => { const x0 = x; x += w; b.floors!.push({ x0, x1: x, y: LAND }); return [x0, x]; };
+  const flag = (px: number) => { b.flags!.push({ x: px, floor: LAND }); if (easy) b.hearts!.push({ x: px + 80, floor: LAND }); };
+  const bunch = (px: number, y: number, o: { light?: string } = {}) => { (b.fireflies!.bunches as unknown[]).push({ x: px, y, ...o }); marks.bunches.push(px); };
+  const pod = (px: number, light: string, stand: readonly [number, number], y = POD) => { (b.fireflies!.lanterns as unknown[]).push({ x: px, y, light, stand }); marks.pods[light] = { x: px, stand }; };
+  /** gray from here, `w` px wide, its circles and roots by where they are in it */
+  const gray = (name: string, w: number, lights: ReadonlyArray<readonly [id: string, at: number, r: number]>, roots: ReadonlyArray<readonly [name: string, at: number, w: number]> = [], dress?: Water['dress']) => {
+    const x0 = x, ls: Light[] = lights.map(([id, at, r]) => ({ id, x: x0 + at, r, from: 'none' }));
+    b.water!.push({ kind: 'gray', x0, x1: x0 + w, y: WATER, bed: BED, lights: ls, ...(roots.length ? { roots: roots.map(([, at, rw]) => ({ x0: x0 + at, x1: x0 + at + rw, up: ROOT })) } : {}), ...(dress ? { dress } : {}) });
+    b.floors!.push({ x0, x1: x0 + w, y: BED });
+    for (const [n, at, rw] of roots) marks.roots[n] = [x0 + at, x0 + at + rw];
+    marks.pools[name] = [x0, x0 + w]; x += w;
+    return [x0, x0 + w] as const;
+  };
+  /** a pale claw-worn root over dry ground, held at its left end; he walks over it, or upright under it */
+  const pale = (at: number, w: number, up: number) => { b.clawRoots!.push({ x0: at, x1: at + w, y: LAND - up, roll: true, from: 'left' }); petal(at + w - 50, up); };
+  const on = (n: number): boolean => n <= to;
+
+  // NOT A WORD. Each root like the one she stood on; nobody stands on it. Ground beneath: nothing can go wrong here
+  beat('1 the next root is just like hers', 0.26);
+  {
+    const a = bank(2050); flag(a[0] + 330);
+    b.floors!.push({ x0: 610, x1: 760, y: LAND - 62, thin: 18, style: 'branch' });
+    pale(860, 230, 140); pale(1230, 190, 176); pale(1560, 230, 140);
+  }
+
+  if (on(2)) {
+    beat('2 a brush through them', 0.3);
+    const a = bank(2300), at = (d: number) => a[0] + d; flag(at(60));
+    // (the first is ON his road, chest high: he walks through it as everyone will. Nothing near it, so he sees what he did)
+    bunch(at(430), CHEST);
+    // (the second over petals: upright, walking, he goes under. The third at his knees behind a step up: over. The last hangs where a jump would meet it)
+    bunch(at(1010), HEAD); for (const d of [900, 1010, 1120]) petal(at(d), 0);
+    b.floors!.push({ x0: at(1330), x1: at(1470), y: LAND - 62, thin: 18, style: 'branch' }); petal(at(1400), 62);
+    bunch(at(1660), KNEE); petal(at(1660), 120);
+    bunch(at(2040), HEAD); petal(at(2040), 0);
+  }
+
+  if (on(3)) {
+    beat('3 under, and under the water', 0.32);
+    const f = bank(250); flag(f[0] + 90);
+    // (each pool clear in its bunch's glow. The first bunch hangs over him: he drops in and swims beneath. The next two sit on the water: he dives. Roots between to stand on)
+    const [c] = gray('fly', 2060, [['w1', 300, 330], ['w2', 1030, 340], ['w3', 1760, 330]], [['fly1', 600, 120], ['fly2', 1340, 120]]);
+    bunch(c + 320, OVER, { light: 'w1' }); bunch(c + 1040, LOW, { light: 'w2' }); bunch(c + 1770, LOW, { light: 'w3' });
+    const w = b.water!.at(-1)!; b.water![b.water!.length - 1] = { ...w, petals: [[c + 320, WATER + 40], [c + 1040, WATER + 130], [c + 1770, WATER + 130]] };
+  }
+
+  if (on(4)) {
+    beat('4 he goes and sits in it', 0.34);
+    const f = bank(640); flag(f[0] + 80);
+    // A POD AT THE LIP: gray stops him, and there he stands. Flicker sits down in it; its water clears
+    const [c, c1] = gray('one', 820, [['one', 410, easy ? 380 : 440]]); pod(c + 32, 'one', [c - 200, c - 4], WATER - 110);
+    petal(c1 - 130, 40);
+    const g = bank(520); flag(g[0] + 110);
+    // ONE POOL IN TWO HALVES: at its lip he stops himself, and the first half clears. On the root between he stops himself again: Flicker comes, the second
+    // half clears, and the water he just swam goes gray behind him. There is only one of him
+    const [e] = gray('halves', 1460, [['h1', 315, easy ? 300 : 340], ['h2', 1145, easy ? 300 : 340]], [['between', 630, 200]]);
+    pod(e + 32, 'h1', [e - 160, e - 4], WATER - 110); pod(e + 770, 'h2', [e + 650, e + 826], WATER - 140);
+    // THE THIRD: a stride back from the lip, so he has to choose to stop by it
+    const h = bank(600); flag(h[0] + 110); petal(h[0] + 260, 0);
+    const [d] = gray('two', 800, [['two', 400, easy ? 370 : 430]]); pod(d - 126, 'two', [d - 236, d - 66]);
+  }
+
+  if (to < 9) { const z = bank(900); b.x1 = x; void z; }
+  b.x1 = x;
+  for (const q of beats) {
+    for (const k of ['petals', 'flags', 'hearts', 'water', 'clawRoots', 'floors'] as const) if (!q[k]!.length) delete q[k];
+    const f = q.fireflies!; q.fireflies = { night: f.night, ...(f.bunches!.length ? { bunches: f.bunches } : {}), ...(f.lanterns!.length ? { lanterns: f.lanterns } : {}) };
+  }
+  return { layout: { width: x, height: HEIGHT, spawn: { x: 170, floor: LAND }, exit: { x: x - 220, floor: LAND }, dotAway: true, beats }, marks };
+}
+
+const N = build66('normal'), E = build66('easy');
+export const MARKS_66: Record<Setting, Marks66> = { normal: N.marks, easy: E.marks };
+export const LEVEL_66: DirectLevel = { id: '6-6', layouts: [{ normal: N.layout, easy: E.layout }] };

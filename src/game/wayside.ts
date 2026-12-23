@@ -77,6 +77,8 @@ const dot = (at: WayAt, text: string): StageWay => ({ at, who: 'Dot', text });
 const pokey = (at: WayAt, text: string): StageWay => ({ at, who: 'Pokey', text });
 const petal = (at: WayAt, text: string): StageWay => ({ at, who: 'Petal', text });
 const flicker = (at: WayAt, text: string): StageWay => ({ at, who: 'Flicker', text });
+/** Flicker's line on a moment of play (StageWay.on) */
+const flickerOn = (on: string, text: string): StageWay => ({ at: 'on', on, who: 'Flicker', text });
 /** Dot's line on a moment of play (StageWay.on) */
 const dotOn = (on: string, text: string): StageWay => ({ at: 'on', on, who: 'Dot', text });
 /** Pokey's line on a moment of play (StageWay.on) */
@@ -217,7 +219,8 @@ export const WAYSIDE: Record<number, WorldWay> = {
       3: dot('half', 'From up here the water looks like a mirror. It looks back, mostly.'),
       5: dot('start', 'I\'m saving a joke for the halfway. A real one. Don\'t let me forget it.'),
       // (Flicker lights the roots from here on: STORY-REVIEW-2026-10-27.md item 6, word for word)
-      6: flicker('start', 'Don\'t look at me. Look where I\'m lighting.'),
+      // (6-6 is hand-made, direct/level66.ts: he says it as he sits down in the first pod he is called to; the lead, 12-23)
+      6: flickerOn('fireflies:called', 'Don\'t look at me. Look where I\'m lighting.'),
       7: petal('half', 'The sealed note sits in the satchel. He doesn\'t touch it. He knows exactly where it is.'),
       8: petal('near', 'He saves Dot\'s spot. Flicker takes it. Roomy, for a firefly.'),
       9: pokey('start', 'Blackwater. Dot would have a name for it. Something rude. I\'m trying to think of one for her.'),
