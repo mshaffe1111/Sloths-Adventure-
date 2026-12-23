@@ -254,6 +254,19 @@ test('the mud costs only in full gray, the same price; he is back on the last ro
     assert.equal(w.front(0), undefined, 'clear again');
     assert.ok(r.p.y < TOP, `on dry wood, at ${Math.round(r.p.x)},${Math.round(r.p.y)}`);
   });
+  // (put back on a deck past its point, where it would start at once: he may stand there as long as he likes, and it comes only when he has moved. It came on under him, and his next leap
+  //  cost him another heart: 6-4, READ-2)
+  onToy(MUD_TOY, () => {
+    const r = new RealPlay(MUD_TOY, 1), w = water(r), row = w.rows.find((q) => q.mud)!, x = row.x0 + 420, hp = r.p.hp;
+    (row.mud as { at: number }).at = row.mud!.from === 'left' ? x - 200 : x + 200;
+    r.e.platforms = [...r.platforms, { id: 99002, x: x - 200, y: row.y - 30, width: 400, height: 24, type: 'solid' } as Platform];
+    r.stand(x, row.y - 30);
+    w.respawn((r.e as unknown as { pieceHost: never }).pieceHost);
+    run(r, 600, {});
+    assert.ok(w.front(w.rows.indexOf(row)) === undefined && r.p.hp === hp, 'twenty seconds where he was put back, and no gray');
+    run(r, 12, { right: true });
+    assert.ok(w.front(w.rows.indexOf(row)) !== undefined, 'he has moved: it comes');
+  });
   // (a shelf he waded on under the water, and no other ground since: his last rest, not the shelf)
   const st = layDirect(threadFixtureLevel(SWIM_TOY), lay(SWIM_TOY)('normal'), 'normal'), shelf = st.platforms.find((p) => p.bed)!;
   const mem = new LedgeMemory(st.platforms);

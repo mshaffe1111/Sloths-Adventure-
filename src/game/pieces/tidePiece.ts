@@ -124,6 +124,7 @@ export class TidePiece implements StagePiece {
       }
       this.run(q, dt, host);
     }
+    this.sweep(dt, host);
   }
   /** what he has climbed over: an `above` move's word, and the height a gray one may follow him to */
   private climbs(q: TideNow, host: PieceHost) {
@@ -131,6 +132,22 @@ export class TidePiece implements StagePiece {
     if (!(p.grounded || p.climbing || p.hanging || p.isVineSwinging)) return;
     q.row.moves.forEach((m, k) => { if ('above' in m.when && p.y <= m.when.above + 1 && p.x >= m.when.x0 && p.x <= m.when.x1) host.moment?.(climbedName(q.row.id, k)); });
     if (q.row.follows && p.x > q.row.x0 - 60 && p.x < q.row.x1 + 60) q.best = Math.min(q.best, p.y);
+  }
+  /** the pour has him: from where, to where, how long (s) */
+  private swept: { t: number; from: number; to: number } | null = null;
+  /** (his height is the ground's or the water's; only his way along is the pour's, whatever his thumb does. A second, and it lets go) */
+  private sweep(dt: number, host: PieceHost) {
+    const w = this.swept, p = host.player;
+    if (!w) return;
+    w.t += dt;
+    const u = Math.min(1, w.t / TIDE.sweeps.secs);
+    const to = w.from + (w.to - w.from) * (1 - (1 - u) ** 2), side = Math.sign(w.to - w.from), edge = to + side * SWIM.half;
+    // (never into wood or earth: there it lets go)
+    if (this.platforms.some((s) => !s.broken && s.type === 'solid' && !s.bed && s.y < p.y - 14 && s.y + s.height > p.y - 60 && edge > s.x && edge < s.x + s.width && !(p.x > s.x && p.x < s.x + s.width))) { this.swept = null; return; }
+    p.x = to;
+    p.vx = 0;
+    p.facing = w.to < w.from ? -1 : 1;
+    if (u >= 1) this.swept = null;
   }
   private setOff(q: TideNow, host: PieceHost) {
     const k = q.done++, m = q.row.moves[k], to = markAfter(q.row, q.done);
@@ -143,6 +160,8 @@ export class TidePiece implements StagePiece {
       host.shake(0.22);
       sound.playSplash(0);
       if (end < from && !q.gray) this.fishIn(q, m.gush?.x ?? q.row.x0 + 60);
+      const g = m.gush, p = host.player;
+      if (g?.carries && Math.abs(p.x - g.x) < TIDE.sweeps.near && Math.abs(p.y - g.y) < TIDE.sweeps.near && (g.x + g.dir * g.carries - p.x) * g.dir > 0) this.swept = { t: 0, from: p.x, to: g.x + g.dir * g.carries };
     }
     if (m.clear !== undefined) {
       if (q.gray) q.clear = q.y;
@@ -263,6 +282,7 @@ export class TidePiece implements StagePiece {
 
   /** put back or at his flag: what was moving has come to its mark */
   respawn(host: PieceHost) {
+    this.swept = null;
     if (!this.started) this.begin(host);
     for (const q of this.tides) {
       const s: TideMark = markAfter(q.row, q.done), was = q.move?.k ?? (q.clear < q.clearTo ? q.done - 1 : -1);

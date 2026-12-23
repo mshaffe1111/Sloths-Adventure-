@@ -10,6 +10,7 @@ import { sound } from '../audio.ts';
 import { drawOpenSwim, swimAtlasReady } from '../heroSwim.ts';
 import { drawHeroSloth } from '../vectorArt.ts';
 import { GRAY_ANKLE, GRAY_HOLD, GRAY_UNDER, graySwum, MUD, mudStart, mudStep, OPEN_FEEL, poolOf, swimView, type OpenWaterRow } from '../openWater.ts';
+import { MOVED } from '../ringsUp.ts';
 import { drawFx } from '../bossFx.ts';
 import { skyHour } from '../skyHours.ts';
 import { bodyPast, bodyUnder, drawBankToes, drawClearBed, drawClearBody, drawClearEnds, drawSand, sandPast, drawClearFront, drawClearBehind, drawGray, drawCones, drawDeep, drawGrayBody, drawMud, drawMudEnds, drawMudLaps, warmMudLap, drawPatchTop, snapWater, letMirrorGo, warmRow, warmTails, stamp, warmOpenWater, WATER_FRAMES, type Bed, type LampOn, type Stand } from '../openWaterArt.ts';
@@ -327,6 +328,8 @@ export class OpenWaterPiece implements StagePiece {
     const w = p.grounded ? this.pool(p.x) : undefined;
     return w && p.y > w.surfaceY + 4 && p.y < w.surfaceY + SWIM.minDepth ? w : undefined;
   }
+  /** where he was put back, till he moves from there */
+  private spared = NaN;
   front(i: number): number | undefined {
     return Number.isNaN(this.mudAt[i]) ? undefined : this.mudAt[i];
   }
@@ -376,8 +379,11 @@ export class OpenWaterPiece implements StagePiece {
     } else this.tn = 0;
     this.swum = open && Math.abs(p.vx) > SCHOOL.from ? this.swum + dt : wet ? this.swum : 0;
     // the mud starts as he passes its point
+    // (put back, he may stand there as long as he likes: it does not come till he has moved. It came on under a deck he waited on and filled the picture, and his next leap cost him
+    //  another heart: 6-4, READ-2. As the V and what comes up through rings do, ringsUp.ts MOVED)
+    if (!Number.isNaN(this.spared) && (Math.abs(p.x - this.spared) > MOVED || !!p.swim || (!p.grounded && p.vy < 0 && p.invincibleTimer <= 0))) this.spared = NaN;
     this.rows.forEach((r, i) => {
-      if (!r.mud) return;
+      if (!r.mud || !Number.isNaN(this.spared)) return;
       if (!Number.isNaN(this.mudAt[i])) { this.mudAt[i] = mudStep(r, this.mudAt[i], p.x, dt, host.easy); return; }
       if (p.x <= r.x0 || p.x >= r.x1) return;
       if (r.mud.from === 'left' ? p.x < r.mud.at : p.x > r.mud.at) return;
@@ -502,8 +508,9 @@ export class OpenWaterPiece implements StagePiece {
   }
 
   /** the mud is gone and the fish are home: the water he met */
-  respawn() {
+  respawn(host?: PieceHost) {
     this.mudAt.fill(NaN);
+    this.spared = host ? host.player.x : NaN;
     this.school();
     this.lightT = this.darkT = this.ankleT = 0;
     this.wet = false;
