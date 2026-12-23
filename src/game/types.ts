@@ -719,6 +719,8 @@ export interface FloatingText {
   life: number;
   maxLife: number;
   scale: number;
+  /** a thing it is never drawn over (world px): it stands beside it, `side` chosen as it is first drawn */
+  off?: { x0: number; x1: number; top: number; side?: -1 | 0 | 1 };
 }
 
 export interface Camera {
