@@ -1,0 +1,6 @@
+import '../src/game/headlessDom.ts';
+import { castRun } from './inspect/castBots.ts';
+import { RealPlay } from '../src/game/realPlay.ts';
+const f0 = (RealPlay.prototype as any).frame; let min = 1e9, at = 0, t0 = 0, t1 = 0, n = 0; const L: string[] = [];
+(RealPlay.prototype as any).frame = function (pad: any) { f0.call(this, pad); n++; const e = this.e, ow = e.pieces.find((q: any) => q.kind === 'openWater'), i = e.currentStage.openWater.findIndex((w: any) => w.x1 - w.x0 > 5000), fr = ow.front(i); if (fr === undefined || Number.isNaN(fr)) return; if (!t0) t0 = n; const d = fr + 60 - this.p.x; if (this.p.x > 880) { t1 = n; if (d < min) { min = d; at = this.p.x; } } if ((n - t0) % 60 === 0 && L.length < 14) L.push(`${((n - t0) / 30).toFixed(0)}s x${Math.round(this.p.x)} ${Math.round(d)}`); };
+const [b, s, k] = process.argv.slice(2); const r = castRun(b, s as any, '6-4', Number(k), 'touch') as any; console.log(b, s, k, r.end, 'crux', ((t1 - t0) / 30).toFixed(1), 's; the gray that costs never nearer than', Math.round(min), 'px, at x', Math.round(at), '|', L.join(', '));

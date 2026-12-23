@@ -1,0 +1,9 @@
+import '../src/game/headlessDom.ts';
+import { RealPlay } from '../src/game/realPlay.ts';
+const S = new RealPlay('6-4', 1), e = (S as any).e; S.useRealInput(); const B = 1560, mud = e.pieces.find((q: any) => q.kind === 'mud').now;
+for (const m of mud) { if (m.row.kind !== 'wall') continue; const f = B - m.row.floor; let through = 0, n = 0; const ex: string[] = [];
+  for (const back of [40, 70, 100, 130, 160]) for (const wait of [0, 3, 6, 10]) for (const dbl of [0, 6, 10, 14]) { n++;
+    Object.assign(m.plat, { x: m.row.x0, y: m.row.top, width: m.row.x1 - m.row.x0, height: m.row.floor - m.row.top, broken: false }); m.left = 3; m.u = 0;
+    S.stand(m.row.x0 - back, m.row.floor); let on = false; for (let k = 0; k < 60; k++) { S.frame({ right: true, press: k === wait || (dbl > 0 && k === wait + dbl), jump: k >= wait } as any); const up = B - S.p.y; if (S.p.x > m.row.x0 + 6 && S.p.x < m.row.x1 && m.left === 3 && !m.plat.broken) on = true; if (S.p.x > m.row.x1 + 10) break; }
+    if (m.left > 0 && (S.p.x > m.row.x1 || on)) { through++; if (ex.length < 2) ex.push(`from ${back} px, jump at ${wait}, second +${dbl}: at x ${Math.round(S.p.x)} up ${Math.round(B - S.p.y)}`); } }
+  console.log(`${m.row.id} (floor ${f}, hole ${m.row.floor - m.row.top}): in or through undug ${through} of ${n}`, ex.join(' | ')); }
