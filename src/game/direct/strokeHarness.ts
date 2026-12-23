@@ -3,8 +3,8 @@
  * the shipped game has none of it. A toy HARNESS (generalitycheck.ts exempts *Harness.ts): it names its ids. On 6-1's own look, w6dawn.
  *
  *   6-83 'stroke'  nine storeys of ink roots wound from side to side, a gap or two to hop on each, a root to climb at its end. A miss is a drop to
- *                  the storey under it: a blot, and the line goes on. `?paint=storey|band|none` (or VITE_STROKE_PAINT, a dev server's own, for pairwalk) opens it another way (the cost runs: none is the same
- *                  climb with no paper at all).
+ *                  the storey under it: a blot, and the line goes on. `?paint=storey|band|none|plain` (or VITE_STROKE_PAINT, a dev server's own, for pairwalk) opens it another way (the cost runs: none is the same
+ *                  climb with no paper at all, plain that without the screen's leaves and fireflies too).
  */
 import type { DirectLayout, Setting } from './lay.ts';
 import { BARE } from '../pieces/strokePiece.ts';
@@ -39,13 +39,14 @@ const road = (R: { roots: InkRoot[]; climbs: InkClimb[] }): Array<[number, numbe
   to(W - 240, TOP);
   return out;
 };
-export function strokeToyLayout(setting: Setting, paint?: StrokePaint | 'none'): DirectLayout {
-  const R = strokeRoad(setting), asked = typeof location !== 'undefined' ? /[?&#]paint=(\w+)/.exec(location.href)?.[1] ?? (import.meta.env?.VITE_STROKE_PAINT as string | undefined) : undefined, by = paint ?? (asked as StrokePaint | 'none' | undefined) ?? 'patch';
-  BARE.on = by === 'none';
+export function strokeToyLayout(setting: Setting, paint?: StrokePaint | 'none' | 'plain'): DirectLayout {
+  const R = strokeRoad(setting), asked = typeof location !== 'undefined' ? /[?&#]paint=(\w+)/.exec(location.href)?.[1] ?? (import.meta.env?.VITE_STROKE_PAINT as string | undefined) : undefined, by = paint ?? (asked as StrokePaint | 'none' | 'plain' | undefined) ?? 'patch';
+  BARE.on = by === 'none' || by === 'plain';
+  BARE.air = by === 'plain';
   BARE.walked = import.meta.env?.VITE_STROKE_WALKED ? road(R) : null;
   return {
     width: W, height: FOOT + 260, spawn: { x: 200, floor: FOOT }, exit: { x: W - 240, floor: TOP },
-    stroke: { x0: 0, x1: W, top: TOP - 420, foot: FOOT + 180, paint: by === 'none' ? 'patch' : by, roots: R.roots, climbs: R.climbs },
+    stroke: { x0: 0, x1: W, top: TOP - 420, foot: FOOT + 180, paint: by === 'none' || by === 'plain' ? 'patch' : by, roots: R.roots, climbs: R.climbs },
     beats: [{ name: 'the climb', x0: 0, x1: W, flags: R.flags, petals: R.petals, says: [{ x: 420, text: STROKE_WORDS.first, story: 'Pokey', band: [FOOT - 200, FOOT + 20] }] }],
   };
 }

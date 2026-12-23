@@ -11,9 +11,10 @@ import { drawHeroSloth } from '../vectorArt.ts';
 import { LOOK_BACK, lookBackSecs, PaperGrid, PICTURE, STROKE, StrokeLine, type StrokePaint, type StrokeRow } from '../stroke.ts';
 import { Brush, drawBlot, drawInk, drawStorey, deepAt, freeInk, INK, inkBytes, inkPieces, PaperSheet, Picture, warmBlots, warmFront, warmInk, type Dab, type InkPiece } from '../strokeArt.ts';
 
-/** for the cost runs alone (direct/strokeHarness.ts). `on`: the same climb with no paper, no line and every root painted; `walked`: this road is behind him
+/** for the cost runs alone (direct/strokeHarness.ts). `on`: the same climb with no paper, no line and every root painted; `air`: and the screen's leaves and fireflies left
+ *  out, as the paper leaves them; `walked`: this road is behind him
  *  already as the stage starts (his feet), so a check that sets him down anywhere sees the coloured picture */
-export const BARE: { on: boolean; walked: ReadonlyArray<readonly [number, number]> | null } = { on: false, walked: null };
+export const BARE: { on: boolean; air?: boolean; walked: ReadonlyArray<readonly [number, number]> | null } = { on: false, walked: null };
 
 /** he is never drawn smaller than this in the look back (a share of his size) */
 const HIM = 0.5;
@@ -64,7 +65,7 @@ export class StrokePiece implements StagePiece {
     else if (BARE.walked) this.walk(BARE.walked);
   }
   /** over bare paper hang no leaves, no fireflies and no dark edge: the engine's overlay is left undrawn */
-  get bareAir(): boolean { return !this.bare; }
+  get bareAir(): boolean { return !this.bare || !!BARE.air; }
   /** what it holds in memory (bytes) */
   memory() { return { line: this.line.bytes, paper: this.sheet?.bytes ?? 0, picture: this.picture?.bytes ?? 0, ink: inkBytes() }; }
 
