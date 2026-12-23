@@ -23,11 +23,11 @@ He puts his shoulder to it: one eye opens, a breath, and it rolls as long as he 
 | **The slope** | 1 | 8 / 11 | 0.5 / 0.2 (GUESS) | He leans, and there is nothing to lean on: **flat on his nose.** The little one trundles off down four steps, asleep. Over it, past it, and BE THERE | he lies there and looks |
 | **The arms** | 1 | 14 / 16 | 0 | below | - |
 
-**In all about 2:45 for a quick hand and 4:00 for a child, 7 lost rows more (SUM, with 2 s for each drop between rooms).** The rooms alone 109 and 167 s. No padding. A quick bot that never thinks is about 15 s faster: still over 2:00.
+**In all about 2:45 for a quick hand and 4:00 for a child (SUM, with 2 s for each drop between rooms), if no row is lost. A child loses about 7, a grown-up 2 or 3.** The rooms alone 109 and 167 s. No padding. A quick bot that never thinks is about 15 s faster: still over 2:00.
 CHECKED: every room can be done, every one has wrong rows on the way, and without any one of its big ones it can't be done. Rooms 1 to 5 have one shortest way, room 6 two.
 
 ## The last half minute
-**The slope comes right before the arms, nothing in between** (SCOUT-W7's wish, and it is right: the arms only mean something if somebody had to be there a moment ago). He catches it: it bumps against his feet and sleeps on. The hollow is behind an open hole, and he has 1.7 s to spare, a child 1.4 (Easy 2.5 and 2.2; SUM). Too late: into the hole, a laugh, and it sits at the top again.
+**The slope comes right before the arms, nothing in between** (SCOUT-W7's wish, and it is right: the arms only mean something if somebody had to be there a moment ago). He catches it: it bumps against his feet and sleeps on. Behind his feet is an open hole. He has 1.7 s to spare, a child 1.4 (Easy 2.5 and 2.2; SUM). Too late: into the hole, a laugh, and it sits at the top again.
 Then once more. The gold goes red, the floor falls away a little, it rolls by itself, and he runs ahead, as he just has. **And there is no room for him.** A hollow, worn smooth, in two great arms. Somebody is there already. It rolls in. Everything holds still, 2.0 s. The arms close. No sound. Then the voice, very low: NOT.
 
 ## Nothing idle over 4 s
