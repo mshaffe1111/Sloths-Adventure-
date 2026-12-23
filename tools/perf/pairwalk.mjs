@@ -6,7 +6,7 @@
  *   node tools/perf/pairwalk.mjs out/4-9-upright.json upright 1 9999 live=5302:4-9 m2=5301:4-9 m2of43=5301:4-3
  * THE ROAD: layout 1 (__play(id, 1)) on a fresh save, from where he starts to 500 px short of the exit, 9.5 px a frame (285 a second, his run), on the floor nearest the
  * height he is at; where the floor steps he is taken up or down 30 px a frame. (A stage longer than max frames is walked faster: give 9999. A
- * stage taller than it is wide is walked ledge to ledge, upward.) On a turning tower he moves along the ledges, so it turns nearly all the time.
+ * stage taller than 0.6 of its width is walked ledge to ledge, upward: along the floors 5-9, 7,030 x 5,076, was left after 646 frames.) On a turning tower he moves along the ledges, so it turns nearly all the time.
  * A FRAME: the engine's own update and render, closed by a 1 px readback so the drawing it queued is paid for inside it. Quality is held at 0 on
  * every side before every frame, the drawn size is kept with every frame, and sides drawn at different sizes are REFUSED (exit 3).
  * EACH SIDE HAS ITS OWN BROWSER (REL-51, 12-22). In one browser the sides share one store of unpacked pictures (512 MB in all): three games
@@ -40,7 +40,7 @@ const pages = await Promise.all(who.map(async (w) => {
     const e = window.__engine(); window.requestAnimationFrame = () => 0; e.isPaused = false;
     const W = e.currentStage.config.levelWidth, H = e.currentStage.config.levelHeight, solid = e.platforms.filter((q) => q.type === 'solid' && q.width > 60);
     const floorAt = (x, y) => solid.filter((q) => q.x <= x && q.x + q.width >= x).sort((a, c) => Math.abs(a.y - y) - Math.abs(c.y - y))[0]?.y ?? y;
-    const path = []; let x = e.player.x, y = e.player.y; const tall = H > W, end = Math.min(W - 700, (e.currentStage.exitTotemX ?? W) - 500);
+    const path = []; let x = e.player.x, y = e.player.y; const tall = H > W * 0.6, end = Math.min(W - 700, (e.currentStage.exitTotemX ?? W) - 500);
     if (tall) { // up it, ledge by ledge
       const l = e.platforms.filter((q) => q.width > 40 && q.y < e.player.y + 60).sort((a, c) => c.y - a.y).map((q) => [q.x + q.width / 2, q.y]);
       let len = 0; { let a = x, c = y; for (const [u, v] of l) { len += Math.hypot(u - a, v - c); a = u; c = v; } }

@@ -24,6 +24,7 @@ import { settleSheetBakes, warmSheetMips } from './sheetBake.ts';
 import { warmFxCuts } from './bossFx.ts';
 import { releaseDecorPics, settleDecorBakes } from './envKit.ts';
 import { loadPlain, plainUrls, warmPlain } from './plainSheets.ts';
+import { letAsidesGo } from './stripAside.ts';
 import { lightByOf, lightPlace, lightStem, newLight, type LightStop } from './w5LightRow.ts';
 import { barkAt } from './w5LightLook.ts';
 import { warmBoughMoss } from './w5NightWood.ts';
@@ -129,6 +130,8 @@ export async function readyBuiltStage(
   fitScenery(cfg.worldIndex, engine);
   // (each fit stamped once on the game's canvas: its upload now, not on the frame it is first drawn, a quality step's included)
   const fitMB = ctx ? Math.round(stampSceneryFits(ctx) / 1e5) / 10 : 0;
+  // (every strip is cut at every size it will be drawn at: the copies they were cut from go, stripAside.ts)
+  letAsidesGo();
   // (the checkpoint flags and the pit water, and World 6-10's dirty water, baked at this view's scale and stamped once: stageArt.ts,
   // badWaterArt.ts; each skips a sheet not in yet)
   const k = engine.viewNow().k;
