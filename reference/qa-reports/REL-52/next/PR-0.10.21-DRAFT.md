@@ -49,6 +49,7 @@ Five new hand-made stages. They take the place of the old 5-5 to 5-9, which are 
   | 5-7 | 100 / 67 | 83 / 83 |
   | 5-8, 5-9, 4-3 | [FILL: REL-51] | [FILL: REL-51] |
 
+  Held upright, 5-6 and 5-7 also have a single stop a little longer than the levels they replace (117 against 100 and 100 against 67 thousandths of a second).
   A stop of 167 ms near 5-7's top, read on an earlier version, is gone.
 
 - **5-4's memory**, upright, pictures really unpacked: 334 MB while playing, and 396 for about a second and a half as the dusk comes in. The live game: 350, then 412 to the end. Better than live, still over our
