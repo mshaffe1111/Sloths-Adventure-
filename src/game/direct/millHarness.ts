@@ -47,7 +47,7 @@ export function millToyLayout(setting: Setting): DirectLayout {
       {
         name: 'B the middle, and the cellar under it', x0: 1500, x1: 3060,
         floors: [
-          { x0: 1500, x1: 1520, y: H }, { x0: 1520, x1: 1730, y: H, thin: 60 }, { x0: 1730, x1: 2660, y: H, thin: C.roof - H }, { x0: 2760, x1: 2950, y: H, thin: 28 },
+          { x0: 1500, x1: 1520, y: H }, { x0: 1520, x1: 1730, y: H, thin: 48 }, { x0: 1730, x1: 2660, y: H, thin: C.roof - H }, { x0: 2760, x1: 2950, y: H, thin: 28 },
           { x0: 1520, x1: 1670, y: C.mark + 30 }, { x0: 1670, x1: 1720, y: C.mark + 80 }, { x0: 1720, x1: 1770, y: C.mark + 130 }, ...stands,
           ...pits.map((x) => ({ x0: x, x1: x + gap, y: C.bed })),
           { x0: 2760, x1: 2860, y: H + 262 }, { x0: 2860, x1: 2960, y: H + 170 }, { x0: 2960, x1: 3060, y: H + 85 },

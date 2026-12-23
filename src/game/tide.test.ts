@@ -183,7 +183,7 @@ test('a tide with no moves leaves the bots their own way: the same run, step for
   const still = (_s: Setting): DirectLayout => ({
     width: 2400, height: 1300, spawn: { x: 150, floor: 600 }, exit: { x: 2250, floor: 380 },
     beats: [{
-      name: 'a bridge over it, and a climb', x0: 0, x1: 2400, floors: [{ x0: 0, x1: 900, y: 600 }, { x0: 900, x1: 1200, y: 1100 }, { x0: 900, x1: 1200, y: 600, thin: 60 }, { x0: 1200, x1: 1700, y: 600 }, { x0: 1700, x1: 2400, y: 380 }],
+      name: 'a bridge over it, and a climb', x0: 0, x1: 2400, floors: [{ x0: 0, x1: 900, y: 600 }, { x0: 900, x1: 1200, y: 1100 }, { x0: 900, x1: 1200, y: 600, thin: 48 }, { x0: 1200, x1: 1700, y: 600 }, { x0: 1700, x1: 2400, y: 380 }],
       climbs: [{ x: 1665, top: 250, bottom: 580 }], // (a vine: a way the tide's own planner does not know)
       tides: [{ id: 'low', x0: 900, x1: 1200, bed: 1100, from: 1000, gray: true, follows: { gap: 300, top: 900 }, moves: [] }],
     }],
@@ -229,7 +229,7 @@ test('a channel in the air: its bed is the floor it stands on; what lies below i
     width: 2000, height: 1300, spawn: { x: 100, floor: 1000 }, exit: { x: 1850, floor: 1000 },
     beats: [{
       name: 'under it', x0: 0, x1: 2000,
-      floors: [{ x0: 0, x1: 2000, y: 1000 }, { x0: 600, x1: 1200, y: 640, thin: 60 }, { x0: 540, x1: 600, y: 540, thin: 160 }, { x0: 1200, x1: 1260, y: 540, thin: 160 }],
+      floors: [{ x0: 0, x1: 2000, y: 1000 }, { x0: 600, x1: 1200, y: 640, thin: 90 }, { x0: 540, x1: 600, y: 540, thin: 160 }, { x0: 1200, x1: 1260, y: 540, thin: 160 }],
       water: [{ kind: 'clear', x0: 600, x1: 1200, y: 556, bed: 640, fish: 0 }],
     }],
   });
@@ -259,7 +259,7 @@ const mast = (m: Partial<MastRow> = {}): Tweak => (t, L) => {
   t.moves = [{ ...t.moves[0], to: LOW_MARK, mud: undefined }];
   t.floats = [];
   // (a stair at its left end to get out by at that mark, a shelf beside the nest)
-  L.beats[0].floors!.push({ x0: 1270, x1: 1370, y: LOW_MARK - 20, thin: 60 }, { x0: F.x0, x1: F.x0 + 90, y: LOW_MARK - 16, thin: 60 });
+  L.beats[0].floors!.push({ x0: 1270, x1: 1370, y: LOW_MARK - 20, thin: 48 }, { x0: F.x0, x1: F.x0 + 90, y: LOW_MARK - 16, thin: 48 });
 };
 
 test('a mast lies over the puddle, a floor to cross it on; the sea in, it stands and its nest is a floor; at the next start it lies again', () => {
@@ -314,7 +314,7 @@ test('a bad row is refused, in words', () => {
     ['out of its water', { x: 700 }, /the mast at x 700 leaves its water/],
   ];
   for (const [what, m, says] of masts) cases.push([what, mast(m), says]);
-  cases.push(['a shelf he swims under', (t, L) => { mast()(t, L); for (const f of L.beats[0].floors!) if (f.thin === 60) f.thin = 30; }, /under 16 he swims under it/]);
+  cases.push(['a shelf he swims under', (t, L) => { mast()(t, L); for (const f of L.beats[0].floors!) if (f.thin === 48) f.thin = 30; }, /under 16 he swims under it/]);
   cases.push(['lights on it', (t) => { (t as unknown as { lights: unknown }).lights = []; }, /has `lights`: a gray that moves/]);
   cases.push(['half up', (t, L) => { mast()(t, L); (t.moves[0] as { to: number }).to = F.ground - 90; }, /stands half up at the mark 1010/]);
   // (a barrel in the puddle, under it: 42 px clear of it dry. It wakes in time, or it is refused)
@@ -339,6 +339,14 @@ test('a tide with a light on its own water is refused: its baked pictures would 
   assert.equal(say(), 0);
 });
 
+test('a floor 50 to 89 px thick is refused: it was drawn as a dark box down to the foot of the picture', () => {
+  const thick = (thin: number) => flats((_t, L) => { L.beats[0].floors!.push({ x0: 1700, x1: 1900, y: 700, thin }); });
+  onToy(() => {
+    for (const thin of [49, 90]) assert.doesNotThrow(() => layDirect(threadFixtureLevel(LOW_TOY), thick(thin)('normal'), 'normal'), `${thin}`);
+    for (const thin of [50, 89]) assert.throws(() => layDirect(threadFixtureLevel(LOW_TOY), thick(thin)('normal'), 'normal'), /drawn as a dark box down to the foot of the picture/, `${thin}`);
+  });
+});
+
 test('the raft in its tank: up because he stands on it, the gate shut behind him; down once he is off; nobody walks in under it', () => {
   const lock = (tweak?: (t: TankRow) => void) => (_s: Setting): DirectLayout => {
     const t: TankRow = { id: 'lock', x0: 626, x1: 816, low: 1000, high: 460, door: -1 };
@@ -355,9 +363,10 @@ test('the raft in its tank: up because he stands on it, the gate shut behind him
     assert.ok(q.y === 1000 && q.gate.broken, 'nobody on it: it lies there, its gate open');
     put(r, 560, 998);
     while (r.p.x < 721) r.frame({ right: true });
-    let secs = 0;
-    while (deck() > 460 && secs < 9) { r.frame({}); secs += 1 / 30; if (q.y < 990) assert.ok(!q.gate.broken, 'shut while it is not at its foot'); }
+    let secs = 0, off = 0;
+    while (deck() > 460 && secs < 9) { r.frame({}); secs += 1 / 30; if (q.y < 990) assert.ok(!q.gate.broken, 'shut while it is not at its foot'); off = Math.max(off, Math.abs(r.p.y - q.y)); }
     assert.ok(deck() === 460 && r.p.grounded && Math.abs(r.p.y - 460) < 2, `up, and he on it: ${q.y}, ${Math.round(r.p.y)}`);
+    assert.ok(off < 0.5, `his feet on its deck in every frame, never dragged up after it: ${off.toFixed(1)} px off`);
     assert.ok(secs < 5.2, `in ${secs.toFixed(1)} s`);
     run(r, 40, {});
     assert.equal(q.y, 460, 'it waits while he stands there');

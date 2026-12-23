@@ -30,13 +30,13 @@ export class TankPiece implements StagePiece {
     const awake = r.wheel === undefined || !!host.had?.(wheelTurned(r.wheel));
     const to = awake && (here ? t.on >= TANK.on || t.y < r.low : t.off < TANK.off && t.y < r.low) ? r.high : r.low, up = to < t.y, most = tankSpeed(r, up), far = Math.abs(to - t.y);
     // (it sets off and comes to rest softly: never faster than lets it stop at its mark)
-    const want = far < 0.5 ? 0 : (up ? -1 : 1) * Math.min(most, Math.max(24, far / TANK.ease * 1.4)), a = (most / TANK.ease) * dt, was = t.y;
+    const want = far < 0.5 ? 0 : (up ? -1 : 1) * Math.min(most, Math.max(24, far / TANK.ease * 1.4)), a = (most / TANK.ease) * dt;
     if (t.v === 0 && want !== 0 && t.y >= r.low) { sound.playSplash(0); host.shake(0.1); }
     t.v += Math.max(-a, Math.min(a, want - t.v));
     t.y = Math.max(r.high, Math.min(r.low, t.y + t.v * dt));
     if (Math.abs(to - t.y) < 0.5) { t.y = to; t.v = 0; }
     t.raft.y = t.y;
-    if (here && t.y !== was) host.player.y += t.y - was;
+    // (he goes with it by himself: engine.ts seats his feet on the floor he stands on every step, the raft's as any)
     // (the gate: up behind him before the raft has left the landing; down when it is back at it)
     const shut = t.y < r.low - 1 || (awake && here && t.on > TANK.on * 0.4 && Math.abs(host.player.x - (r.x0 + r.x1) / 2) < (r.x1 - r.x0) / 2 - 16);
     t.gate.broken = !shut;

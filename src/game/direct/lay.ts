@@ -1171,6 +1171,8 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   // ── /ENG-W6STROKE ──
   for (const [bi, b] of L.beats.entries()) {
     for (const f of b.floors ?? []) {
+      // [ENG-W6TIDE] (wood this deep has no picture: the painted earth begins at 90, a shelf ends under 50, and between them terrain.ts painted a dark box down to the foot of the view)
+      if (f.thin !== undefined && f.thin >= 50 && f.thin < 90 && (f.style ?? 'log') === 'log' && !f.stumps && !f.limb && !f.hung) throw new Error(`direct level ${config.id}: beat '${b.name}': the floor at x ${f.x0}-${f.x1}, y ${f.y} is ${f.thin} px thick: under 50 (a shelf) or 90 and more (earth); between them it is drawn as a dark box down to the foot of the picture`);
       if (f.crumbleAfter !== undefined) {
         const at = `direct level ${config.id}: floor at x ${f.x0}..${f.x1} (y ${f.y}) in beat '${b.name}'`;
         if (!f.crumble) throw new Error(`${at}: crumbleAfter ${f.crumbleAfter} on a floor that does not crumble`);

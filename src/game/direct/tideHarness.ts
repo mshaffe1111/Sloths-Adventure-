@@ -36,7 +36,7 @@ export function lowToyLayout(_setting: Setting): DirectLayout {
     beats: [
       {
         name: 'A the sea floor', x0: 0, x1: T.x1,
-        floors: [{ x0: 0, x1: T.x0, y: T.land }, { x0: T.x0, x1: 640, y: T.start }, { x0: 640, x1: T.x1, y: T.bed }, { x0: 890, x1: 1040, y: T.start, thin: 40 }, { x0: T.x0, x1: 450, y: T.land, thin: 30 }, { x0: 380, x1: 480, y: 738, thin: 58 }, ...wall(T.walls[0], 890), ...wall(T.walls[1], 1010), { x0: 1340, x1: 1500, y: 1250, thin: 26 }, { x0: 2440, x1: 2600, y: 1180, thin: 26 }, { x0: T.mud[0] - 20, x1: T.mud[1] + 20, y: 1000, thin: 370 }],
+        floors: [{ x0: 0, x1: T.x0, y: T.land }, { x0: T.x0, x1: 640, y: T.start }, { x0: 640, x1: T.x1, y: T.bed }, { x0: 890, x1: 1040, y: T.start, thin: 40 }, { x0: T.x0, x1: 450, y: T.land, thin: 30 }, { x0: 380, x1: 480, y: 738, thin: 48 }, ...wall(T.walls[0], 890), ...wall(T.walls[1], 1010), { x0: 1340, x1: 1500, y: 1250, thin: 26 }, { x0: 2440, x1: 2600, y: 1180, thin: 26 }, { x0: T.mud[0] - 20, x1: T.mud[1] + 20, y: 1000, thin: 370 }],
         petals: [{ x: 700, floor: T.bed, n: 3, apart: 90 }, { x: 2350, floor: T.bed, n: 3, apart: 90 }],
         digs: [{ id: 'sea', kind: 'wall', x0: T.mud[0], x1: T.mud[1], top: 1370, floor: T.bed }],
         tides: [{

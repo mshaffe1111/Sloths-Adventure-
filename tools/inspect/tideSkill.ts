@@ -151,6 +151,8 @@ function tankPad(b: Bot, tank: TankPiece | undefined): Pad | null {
 export function tideBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
   const b = bot as Bot, st = b.sim.stage as GeneratedStage;
   if (!TIDE_SKILL.on || !stopsOf(st).length) return null;
+  // (a stretch their own route-finder laid: theirs, but for the water he is in)
+  if (b.prog.pts[b.prog.cur]?.own && !b.sim.p.swim) return null;
   const p = b.sim.p, turn = b.e.pieces.find((q) => q.kind === 'turn') as unknown as TurnPiece | undefined, tide = b.e.pieces.find((q) => q.kind === 'tide') as unknown as TidePiece | undefined;
   // (a wheel that is turned is behind him, wherever he stood to turn it: the way on past it counts from now)
   const g = b.prog as unknown as { pin: number; pinFloor: number }, did = stopsOf(st).filter((s) => s.wheel || s.dig), turned = did.filter((s) => b.e.moments.includes(s.name)).length;
