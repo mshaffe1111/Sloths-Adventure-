@@ -196,6 +196,20 @@ test('hall 4, the longest way for them: he stops with his toes on the far piece,
   }
 });
 
+test('hall 6: he hops over the hole on to the far piece and stands: the three stay at their edge and look at him, nobody goes round through the air', () => {
+  const t = toy('easy', 6), see = watch(t, 'over the hole');
+  while (t.x() < 60) { t.sim.frame({ right: true }); see(); }
+  for (let i = 0; i < 60; i++) { t.sim.frame({}); see(); }
+  // (a run along the first piece, a hop at its end, a second one in the air)
+  while (t.x() < 210) { t.sim.frame({ right: true }); see(); }
+  for (let i = 0; i < 90 && !(i > 5 && t.sim.p.grounded); i++) { t.sim.frame({ right: t.x() < 540, press: i === 0 || i === 11, jump: true }); see(); }
+  for (let i = 0; i < 40 && t.x() > 560; i++) { t.sim.frame({ left: true }); see(); }
+  for (let i = 0; i < 5; i++) { t.sim.frame({}); see(); }
+  assert.ok(t.sim.p.grounded && colAt(HALL6, t.x()) === 2 && Math.abs(t.y()) < 8, `he is at ${t.x().toFixed(0)}, ${t.y().toFixed(0)}`);
+  for (let i = 0; i < 150; i++) { t.sim.frame({}); see(); }
+  assert.ok(t.s().three.every((q) => q.x < 240 && q.look === 2) && !t.s().ride, `${t.s().three.map((q) => `${q.x.toFixed(0)} looks ${q.look}`)}`);
+});
+
 test('under a floor he hits his head, he is not in it', () => {
   const t = toy();
   while (t.x() < 100) t.sim.frame({ right: true });
