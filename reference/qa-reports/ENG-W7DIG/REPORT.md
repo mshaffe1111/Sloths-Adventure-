@@ -28,7 +28,7 @@ the foot (Easy 0.75, everybody a quarter slower). One slide of the thumb is one 
 | put out by the third chip, a play | 0 | 0.02 | 0.41 | 0.01 |
 
 The scout's model said 25, 32 and 42 s and 0, 0.3 and 1.4 chips. Left to right costs no more than nearest first. By a finger on the real page: all five,
-both ways up, 0 to 2 chips in six of seven plays; in the seventh the third chip put him out with four chairs filled, as it should.
+both ways up, 0 to 2 chips in seven of eight plays; in the eighth the third chip put him out with four chairs filled, as it should.
 **It hands back the chairs in the order he filled them** (`squares`, the same list the digs hand back). ENG-W6MUD has the shape.
 **Mine, not the scout's:** a foot that is standing there only blocks him. It is a chip only when it comes down on him.
 
@@ -55,7 +55,7 @@ enough for the wall to take him again. A level's row names the rule and the mate
 One switch by which a mode owns both thumbs: `InputEngine.takeThumbs(reader)` (src/game/thumbs.ts). With no owner the touch layer is as it was.
 
 ## Checks
-- `pictureDig.test.ts` 22 pass, `pictureCross.test.ts` 8 pass. Planted faults: 45. Five stayed green at first; those holes are closed and all 45 go red.
+- `pictureDig.test.ts` 22 pass, `pictureCross.test.ts` 8 pass. Planted faults: 45. Four stayed green at first; those holes are closed and all 45 go red.
 - The lock: 100 of 100 stages unchanged (on 8a95b4269; since then only the pictures' own files, their wall piece, the toy and tests changed).
 - The 64 touch and input test files: 637 pass, 0 fail (on 31411435f; the touch files have not changed since).
 - 256 wider related files: 2,416 pass, 1 fail (on 86ff92f05): LINK-ROOM, red before I started. tsc and generalitycheck clean.
