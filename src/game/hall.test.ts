@@ -158,10 +158,13 @@ test('wherever he stops on the piece, it goes: where there is no room behind him
     const t = toy(setting), see = watch(t, `stops at ${to}`);
     while (t.x() < to && t.sim.t < 5) { t.sim.frame({ right: true }); see(); }
     while (Math.abs(t.sim.p.vx) > 1) { t.sim.frame({}); see(); }
-    const at = t.x(), from = t.sim.t, side = () => t.s().three.filter((q) => q.x > t.x()).length;
+    const at = t.x(), from = t.sim.t, already = !!t.s().ride, side = () => t.s().three.filter((q) => q.x > t.x()).length;
     while (t.sim.t < from + 10 && !t.s().ride) { t.sim.frame({}); see(); }
     assert.ok(t.s().ride, `${setting}: he stands ${(at - left(1)).toFixed(0)} px in, the three at ${t.s().three.map((q) => q.x.toFixed(0))}`);
     if (side()) round++;
+    // (nobody is still behind him as it goes: each has his own place)
+    const xs = t.s().three.map((q) => q.x).sort((a, b) => a - b);
+    assert.ok(already || xs.every((x, i) => (!i || x - xs[i - 1] > 15) && Math.abs(x - at) > 15), `${setting}, ${(at - left(1)).toFixed(0)} px in: he at ${at.toFixed(0)}, they at ${xs.map((x) => x.toFixed(0))}`);
     longest = Math.max(longest, t.sim.t - from);
     if (to % 25 === 1) waits.push(`${(at - left(1)).toFixed(0)} px in: ${(t.sim.t - from).toFixed(1)} s, ${side()} round`);
   }
