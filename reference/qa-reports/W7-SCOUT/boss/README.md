@@ -6,3 +6,12 @@
 | jumps what comes along the floor, goes in at the glow | lost 3 of 3, in 129 to 180 s, 20 or 21 left | lost 3 of 3, in 111 to 166 s, 9 to 20 left |
 
 What hit the second one most: the hammer smash (5 to 10 times a fight) and the eye beam (5 to 7). A better reader would do better.
+
+# The Monarch as she is today (8-10, same day, same two bots)
+`monarch-bots.ts.txt`, `monarch-runs.txt`. Upright, seeds 1 to 3.
+| Player | Normal | Easy |
+|---|---|---|
+| never reads, only punches | won 1 of 3, in 37 to 42 s | won 1 of 3, in 37 to 42 s |
+| jumps what comes along the floor, goes in at the glow | lost 3 of 3, in 64 to 117 s, 21 to 38 of 46 left | lost 3 of 3, in 70 to 106 s, 16 to 26 left |
+
+The one who tries to read her does worse than the one who only punches. The bot was written for the Reaver and doesn't know her rings (jump the low, stay down for the high), so read it as "about".

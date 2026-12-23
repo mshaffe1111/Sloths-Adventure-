@@ -1,0 +1,15 @@
+import { BossPlay } from '/home/user/Sloths-Adventure-/src/game/bossPlay.ts';
+import { BossBot, seeded, type Tactic } from '/home/user/Sloths-Adventure-/src/game/bossBot.ts';
+const mash: Tactic = (bot: any) => bot.sim.spot ? { kind: 'hit', spot: bot.sim.spot } : { kind: 'stand', x: bot.sim.boss.x + (bot.p.x < bot.sim.boss.x ? -120 : 120), ledge: null };
+const read: Tactic = (bot: any) => { const b = bot.sim.boss, p = bot.p, bl = bot.belief, a = bot.sim.arena;
+  for (const h of bot.sim.e.hazards) { if (h.kind !== 'shock' || h.warn > 0) continue; const eta = Math.abs(p.x - h.x) / Math.max(1, Math.abs(h.vx)); if (Math.sign(p.x - h.x) === Math.sign(h.vx) && eta < 0.32 && eta > 0.05 && !bot.on) return { kind: 'hop', dbl: false }; }
+  if (bot.open ?? bot.sim.open) return { kind: 'hit', spot: bot.sim.spot! };
+  if ((bl.state === 'tell' || bl.state === 'act') && bl.move === 'sonicDive') return { kind: 'hop', dbl: true };
+  const side = p.x < b.x ? -1 : 1; let x = Math.max(a.left + 30, Math.min(a.right - 30, b.x + side * 460)); if (Math.abs(x - b.x) < 330) x = b.x - side * 460; return { kind: 'stand', x, ledge: null }; };
+const [mode, easy, seed] = process.argv.slice(2);
+Math.random = seeded(+seed * 7919);
+const sim = new BossPlay('8-10', easy === '1', { w: 390, h: 844 }); sim.skipEntrance();
+const r: any = new BossBot(sim, mode === 'mash' ? mash : read, { rnd: seeded(+seed) }).play(240);
+const by: any = {}; for (const h of (sim.e as any).bossHurtLog ?? []) by[h.move ?? h.by] = (by[h.move ?? h.by] ?? 0) + 1;
+const tells: any = {}; for (const t of sim.tells) tells[t.move] = (tells[t.move] ?? 0) + 1;
+console.log(mode, easy === '1' ? 'Easy' : 'Normal', seed, r.won ? 'WON' : 'lost', Math.round(r.seconds) + 's', 'hp', sim.boss.hp, 'hurt', sim.hurt.length, JSON.stringify(by), 'open', sim.openings.length, JSON.stringify(tells), 'lives', (sim.e as any).lives);

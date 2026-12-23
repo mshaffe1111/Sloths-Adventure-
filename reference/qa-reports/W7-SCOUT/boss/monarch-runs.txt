@@ -1,0 +1,12 @@
+mash Normal 1 lost 38s hp 10 hurt 15 {"wingBuffet":4,"screech":2,"echoRings":2,"stalactites":3,"batFlock":3,"sonicDive":1} open 11 {"wingBuffet":2,"screech":2,"echoRings":2,"stalactites":3,"batFlock":1,"swoop":1,"sonicDive":1} lives 0
+mash Normal 2 lost 42s hp 6 hurt 16 {"wingBuffet":4,"stalactites":3,"echoRings":4,"swoop":3,"screech":2} open 11 {"wingBuffet":2,"stalactites":2,"screech":3,"echoRings":3,"swoop":2} lives 0
+mash Normal 3 WON 37s hp 0 hurt 11 {"screech":1,"wingBuffet":6,"echoRings":1,"swoop":1,"stalactites":1,"sonicDive":1} open 10 {"screech":2,"swoop":2,"wingBuffet":3,"echoRings":1,"stalactites":1,"sonicDive":1} lives 1
+mash Easy 1 lost 42s hp 10 hurt 16 {"wingBuffet":4,"stalactites":4,"swoop":3,"screech":3,"echoRings":2} open 11 {"wingBuffet":2,"stalactites":3,"swoop":3,"screech":3,"echoRings":1} lives 0
+mash Easy 2 lost 40s hp 1 hurt 16 {"wingBuffet":4,"swoop":2,"stalactites":1,"sonicDive":4,"echoRings":4,"screech":1} open 10 {"wingBuffet":2,"swoop":2,"stalactites":1,"sonicDive":3,"echoRings":2,"screech":1} lives 0
+mash Easy 3 WON 37s hp 0 hurt 13 {"screech":3,"wingBuffet":6,"swoop":2,"stalactites":2} open 10 {"screech":3,"wingBuffet":3,"swoop":2,"stalactites":2} lives 1
+read Normal 1 lost 94s hp 24 hurt 17 {"wingBuffet":7,"screech":3,"swoop":6,"echoRings":1} open 22 {"wingBuffet":9,"screech":3,"swoop":7,"stalactites":1,"echoRings":3} lives 0
+read Normal 2 lost 64s hp 38 hurt 17 {"wingBuffet":5,"screech":7,"swoop":5} open 16 {"wingBuffet":5,"screech":7,"swoop":5} lives 0
+read Normal 3 lost 117s hp 21 hurt 17 {"screech":7,"swoop":6,"wingBuffet":3,"echoRings":1} open 29 {"screech":7,"wingBuffet":7,"swoop":6,"echoRings":7,"stalactites":3} lives 0
+read Easy 1 lost 70s hp 26 hurt 16 {"wingBuffet":6,"screech":6,"swoop":4} open 16 {"wingBuffet":7,"screech":6,"swoop":4} lives 0
+read Easy 2 lost 78s hp 24 hurt 17 {"wingBuffet":4,"screech":7,"swoop":6} open 18 {"wingBuffet":5,"screech":7,"swoop":7} lives 0
+read Easy 3 lost 106s hp 16 hurt 17 {"screech":5,"swoop":6,"wingBuffet":5,"stalactites":1} open 25 {"screech":5,"wingBuffet":8,"swoop":6,"stalactites":4,"echoRings":3} lives 0
