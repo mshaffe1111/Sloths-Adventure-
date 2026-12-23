@@ -206,10 +206,14 @@ function bake(l: Limb, cut: Box, light: WoodLight | null, foot: { y: number; h: 
 /** a stage's limbs, each picture made as it comes near and let go when it is far */
 export class LimbSet {
   private readonly rows: Array<{ l: Limb; b: Box; p: Pic | null }>;
-  constructor(limbs: readonly Limb[], private readonly light: WoodLight | null, private readonly foot: { y: number; h: number }) {
+  /** `light`: what falls on each limb */
+  constructor(limbs: readonly Limb[], private readonly light: (l: Limb) => WoodLight | null, private readonly foot: { y: number; h: number }) {
     // (bare wood stands behind mossed wood, always)
     this.rows = limbs.flatMap((l) => limbBoxes(l).map((b) => ({ l, b, p: null as Pic | null }))).sort((a, z) => (a.b.rank ?? 0) - (z.b.rank ?? 0));
   }
+
+  /** is wood of these limbs drawn at (x, y)? (backdropPiece.test.ts) */
+  at(x: number, y: number): boolean { return this.rows.some(({ b }) => x >= b.x0 && x <= b.x1 && y >= b.y0 && y <= b.y1); }
 
   /** may a limb lie in this box? */
   has(v: Box): boolean { return this.rows.some(({ b }) => b.x0 - 2 < v.x1 && b.x1 + 2 > v.x0 && b.y0 - 2 < v.y1 && b.y1 + 2 > v.y0); }
@@ -222,7 +226,7 @@ export class LimbSet {
       const { b } = r, off = Math.max(b.x0 - v.x1, v.x0 - b.x1, b.y0 - v.y1, v.y0 - b.y1);
       if (off > LIMB_LOOK.near) { if (r.p && off > LIMB_LOOK.far) { r.p.cv.width = 0; r.p = null; } continue; }
       if (r.p && canvasLost(r.p.cv, 'limb')) r.p = null;
-      if (!r.p && off > 0 && !made) { made = true; r.p = bake(r.l, b, this.light, this.foot); }
+      if (!r.p && off > 0 && !made) { made = true; r.p = bake(r.l, b, this.light(r.l), this.foot); }
     }
   }
 
@@ -236,7 +240,7 @@ export class LimbSet {
       const { b } = r;
       // (a picture runs on up to 2 px past its box: bake)
       if (Math.max(b.x0 - v.x1, v.x0 - b.x1, b.y0 - v.y1, v.y0 - b.y1) > 2) continue;
-      r.p ??= bake(r.l, b, this.light, this.foot);
+      r.p ??= bake(r.l, b, this.light(r.l), this.foot);
       if (r.p) ctx.drawImage(r.p.cv, r.p.x, r.p.y, r.p.w, r.p.h);
     }
     ctx.imageSmoothingQuality = was;
