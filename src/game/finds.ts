@@ -450,7 +450,7 @@ export const DOT_HINTS: Record<string, string> = {
   w5_snail: "Not One Crumb. He's by the sugar. Just looking, he says.",
   w6_note: "Somewhere in Flat Water there's a pink bell. Keep looking!",
   w6_keepsake: 'The Spear. Crouch by every fern, even the boring ones.',
-  w6_book: 'Stilt Climb: the wide rest shelf, far from its flag.',
+  w6_book: 'Stilt Climb: out over open air, past the rest shelf.',
   w6_pocket: "Lights in the Roots. My feather's down there. Don't laugh.",
   w6_snail: "Root to Root, he's taking his time. Check the start too.",
   w7_note: 'Brown Vines: look along the bottom before you start climbing.',

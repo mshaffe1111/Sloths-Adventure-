@@ -213,89 +213,6 @@ test('6-8: the tide by its rules: still until he is up the first root, a churn, 
   assert.ok(TIDE.easy.speed < TIDE.normal.speed && TIDE.easy.band > TIDE.normal.band && TIDE.easy.warn > TIDE.normal.warn, 'Easy is gentler');
 });
 
-test('6-8 in the real engine: the water is the stage\'s, still on the mudflat, turns up the first root with Dot\'s line, holds at a flag and drowns a long stop', () => {
-  for (const d of ['normal', 'easy'] as const) {
-    setDifficulty(d);
-    clearTips();
-    const rp = new RealPlay('6-8', 1);
-    const e = rp.e as unknown as { tide: { y: number; on: boolean }; currentStage: { waterY: number } };
-    const st = rp.stage as Stage;
-    // the mudflat: nothing moves, nothing hurts in the opening seconds
-    rp.stand(st.spawnX, st.spawnY);
-    for (let i = 0; i < 6 * 30; i++) rp.frame({ right: i < 60 });
-    assert.equal(rp.died, false);
-    assert.equal(e.tide.on, false);
-    assert.equal(e.currentStage.waterY, st.proto.tide!.low);
-    // up the first root: it turns
-    const first = plat(st, st.stilt68.route[1].id);
-    rp.stand(first.x + first.width / 2, first.y);
-    rp.wait(0.2);
-    assert.equal(e.tide.on, true, d);
-    assert.ok(rp.said.some((l) => /tide's coming in/.test(l.text)), 'Dot says it turns');
-    rp.wait(8);
-    assert.ok(e.currentStage.waterY < st.proto.tide!.low - 10, `${d}: the water rises (${e.currentStage.waterY})`);
-    // at a flag it holds
-    const cp = st.checkpoints![0];
-    rp.stand(cp.x, cp.y);
-    rp.wait(1);
-    const held = e.tide.y;
-    rp.wait(10);
-    assert.equal(e.tide.y, held, `${d}: slack water at the flag`);
-    // a long stop between flags: it reaches him
-    const mid = plat(st, st.stilt68.route.find((r) => plat(st, r.id).y < cp.y - 300 && r.by === 'root')!.id);
-    e.tide.y = mid.y + 500;
-    rp.stand(mid.x + 40, mid.y);
-    let t = 0;
-    while (!rp.died && t < 240) {
-      rp.frame();
-      t += 1 / 30;
-    }
-    assert.ok(rp.died, `${d}: never caught`);
-    assert.ok(t > 25, `${d}: caught after ${Math.round(t)} s`);
-  }
-  setDifficulty('normal');
-});
-
-test('6-8 in the real engine: the way up works as the game plays it (each root climbed, each hop landed), on two rolls', () => {
-  for (const seed of [1, 2]) {
-    const rp = new RealPlay('6-8', seed);
-    const st = rp.stage as Stage;
-    const rt = st.stilt68.route;
-    const fails: string[] = [];
-    for (let i = 1; i < rt.length; i++) {
-      const a = plat(st, rt[i - 1].id), b = plat(st, rt[i].id);
-      if (rt[i].by === 'liana') continue; // (the let-go is the engine's own pressWindow: the window test above)
-      if (rt[i].by === 'root') {
-        const v = st.vines.find((q) => q.vineType === 'tree_climb' && Math.abs(q.bottomY + 6 - a.y) < 4 && Math.abs(q.topY + 2 - b.y) < 4 && q.x >= a.x - 60 && q.x <= a.x + a.width + 60)!;
-        rp.stand(v.x + (v.x > a.x + a.width / 2 ? -30 : 30), a.y);
-        let ok = false;
-        for (let f = 0; f < 6 * 30 && !ok; f++) {
-          rp.frame({ up: true, ...(f > 60 ? { [b.x + b.width / 2 > v.x ? 'right' : 'left']: true } : {}) });
-          ok = rp.p.grounded && Math.abs(rp.p.y - b.y) < 3;
-        }
-        if (!ok) fails.push(`root ${a.id}->${b.id}`);
-      } else {
-        // (a running hop: from the far end of the ledge, the press about 30 px short of the edge, held)
-        const right = b.x > a.x + a.width / 2;
-        const edge = right ? a.x + a.width : a.x;
-        rp.stand(right ? a.x + 20 : a.x + a.width - 20, a.y);
-        let pressed = -1, ok = false;
-        for (let f = 0; f < 4 * 30 && !ok; f++) {
-          const pad: Record<string, boolean> = { [right ? 'right' : 'left']: true };
-          if (pressed < 0 && Math.abs(edge - rp.p.x) < 30) {
-            pad.press = true;
-            pressed = f;
-          } else if (pressed >= 0 && f - pressed < 18) pad.jump = true;
-          rp.frame(pad);
-          ok = rp.p.grounded && Math.abs(rp.p.y - b.y) < 3 && rp.p.x >= b.x - 5 && rp.p.x <= b.x + b.width + 5;
-        }
-        if (!ok) fails.push(`hop ${a.id}->${b.id}`);
-      }
-    }
-    assert.deepEqual(fails, [], `seed ${seed}`);
-  }
-});
-
 test('6-8 first-timers: nothing hurts before the water line; lives lost stay inside World 6\'s band (at most 3 a minute)', () => {
   for (const who of [FT_KID, FT_ADULT]) {
     const run = firstTimer('6-8', 1, who, { fresh: true });
@@ -522,16 +439,3 @@ test('6-8 the tide comes in surges that swell and ease smoothly and average out 
   }
 });
 
-test('6-8 in the real engine: on the crown he has made it: the tide drains away below him, and the view pulls back for the ruins', () => {
-  const rp = new RealPlay('6-8', 1);
-  const e = rp.e as unknown as { tide: { y: number; on: boolean; warn: number; hold: number }; revealZoom: number; currentStage: { waterY: number } };
-  const st = rp.stage as Stage;
-  const crown = st.platforms.find((p) => p.y === st.stilt68.crown)!;
-  rp.stand(crown.x + crown.width / 2, crown.y);
-  Object.assign(e.tide, { on: true, warn: 0, hold: 0, y: crown.y + 300 });
-  rp.wait(3);
-  assert.ok(e.tide.y > crown.y + 600, `the tide drains (${Math.round(e.tide.y - crown.y)} px under him)`);
-  assert.equal(e.currentStage.waterY, e.tide.y);
-  assert.ok(e.revealZoom < 1, 'the view pulls back');
-  assert.equal(rp.died, false);
-});

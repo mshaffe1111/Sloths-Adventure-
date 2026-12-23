@@ -111,7 +111,7 @@ export const STAGE_LINES: Record<string, string> = {
   '6-5': "Chased the Reaver's hunters out of the mangrove. They had spears. I had manners, and claws.",
   '6-6': 'Dark in the roots, and no Dot. Then a firefly lit the next step for me. I thanked him twice.',
   '6-7': 'Raised the water, lowered it, and found a note Dot left me by accident. On purpose. She is terrible at accidents.',
-  '6-8': "The tide came in under me the whole climb, fast and dirty. I didn't look down. I didn't have time.",
+  '6-8': "I climbed all morning and forgot to look down. When I did, I had drawn a tree. Our tree. Flicker says it leans. So does ours.",
   '6-9': "Caimans that look like roots, and frogs you mustn't touch. I touched nothing. Nothing is my best event.",
   '6-10': "Met the Reaver at noon, which the note said not to do. He thought I'd be taller. I get that a lot.",
   // World 7 · Ancient Ruins
