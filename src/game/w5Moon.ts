@@ -560,7 +560,7 @@ export class W5Moon {
     const phase = this.breath(next.m).phase, was = s.was;
     s.was = phase;
     // (a step of the shade alone comes as the light goes)
-    if (was && phase !== was && phase === (next.steps[0].only === 'shade' ? 'going' : 'coming') && s.t >= breathOf(this.setting))
+    if (was && phase !== was && phase === (next.steps[0].only === 'shade' ? 'going' : 'coming') && s.t >= breathOf(next.m.turn ?? this.setting))
       this.sign = { at: this.t, way: [{ x: p.x, y: p.y - MAY_GO.over }, ...next.steps.slice(0, MAY_GO.most).map((q) => ({ x: q.x, y: q.y - MAY_GO.over }))] };
   }
 
