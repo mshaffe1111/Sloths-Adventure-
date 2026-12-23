@@ -1,0 +1,22 @@
+normal sure      the wall in    58 s, falls that cost 0.2, petals 18, standing with nothing to do 11.1 s
+normal ordinary  the wall in    63 s, falls that cost 0.3, petals 18, standing with nothing to do 10.6 s
+normal child     the wall in    87 s, falls that cost 1.4, petals 22, standing with nothing to do 10.7 s
+easy   sure      the wall in    60 s, falls that cost 0.2, petals 18, standing with nothing to do 12.9 s
+easy   ordinary  the wall in    63 s, falls that cost 0.2, petals 18, standing with nothing to do 12.2 s
+easy   child     the wall in    78 s, falls that cost 0.8, petals 20, standing with nothing to do 12.1 s
+  floor  1 (1)  5.0 s   he hops, as always, and bumps his head. Then the face
+  floor  2 (1)  5.0 s   the other way round: a face, a far corner
+  floor  3 (2)  2.4 s   a hole nobody needs, and somebody above closes it
+  floor  4 (2)  4.6 s   two faces: the near one is the one it is coming to
+  floor  5 (3)  4.8 s   it is on HIS floor, and shoves him along
+  floor  6 (3)  5.3 s   BY ACCIDENT: too high. It corks the hole he came by, and the cork is a step
+  floor  7 (4)  4.3 s   after the vines outside: which hole is his, and which is the mess
+  floor  8 (4)  6.8 s   THE TURN: a mess under the high face, and wait for somebody to be annoyed
+  floor  9 (4)  7.4 s   and once more, the other way: the first mess must be made from above, by treading
+  floor 10 (5)  6.3 s   two of them. One hole to be busy with, one to go by
+  floor 11 (5)  5.6 s   a cork is a wall: behind it a hole is safe
+  floor 12 (5)  4.7 s   only the middle, and both are coming
+168 states, stuck in 0 []
+a ceiling with no face: 16 states stuck
+a high floor with nobody on it: 4 states stuck
+the high face over plain floor: 12 states stuck
