@@ -11,6 +11,8 @@ import { setDifficulty } from './difficulty.ts';
 import { CLAW_CLIMB_TOY, CLAW_ROOT_TOY, CLAW_ROOT_WORDS, clawClimbLayout, clawClimbRow, clawRow, clawRootToyLayout } from './direct/clawRootHarness.ts';
 import { CLAW, clawSpan } from './clawRoot.ts';
 import { HANG_DROP } from './rope.ts';
+import { clawLinks } from './clawReach.ts';
+import { PHYS } from './physics.ts';
 
 function onToy<T>(fn: () => T): T {
   DIRECT_LEVELS[CLAW_ROOT_TOY] = { id: CLAW_ROOT_TOY, layouts: [{ normal: clawRootToyLayout('normal'), easy: clawRootToyLayout('easy') }] };
@@ -190,4 +192,35 @@ test('in mid-climb: a root that grows out of nothing is refused by name; out of 
   assert.throws(lay({ grows: 'left' }, [{ x: 1080, w: 20 }]), /20 px thick/);
   // (the near cliff's side, under its lip)
   assert.equal(lay({ x0: T.lip + 4, x1: T.lip + 220, y: T.y + 120, grows: 'left' })().clawRoots!.at(-1)!.grown![0].on, 'wall');
+});
+
+// THE LEVEL CHECK'S SECOND JUMP TO AN UNDERSIDE (clawReach.ts), held against the engine: a root over a ledge, `up` px from the ledge to the root's top, one end `gap` px past its lip
+const secondJump = (up: number, gap: number, twice: boolean): { check: boolean; frames: number } => {
+  let frames = 0, check = false;
+  onClimb((s, T, q) => {
+    if (s !== 'normal') return;
+    const x0 = T.lip + gap, root = { ...q.stage.clawRoots![0], id: 900, x0, x1: x0 + 300, y: T.y - up, catch: true as const, roll: undefined, round: undefined, tops: [] };
+    const near = q.stage.platforms.filter((p) => p.x + p.width <= T.lip + 1), lip = near.find((p) => p.y === T.y)!;
+    check = clawLinks([root], near, false, twice).some(([a, b]) => a === `p${lip.id}` && b === 'c900');
+    // (the engine: off the lip at a run, and again so many frames on, the thumb up one frame before; no leaf: let go once he falls)
+    for (let k = 3; k < 24; k++) {
+      const r = new RealPlay(CLAW_CLIMB_TOY, 1); (r.e as unknown as { clawRoots: unknown[] }).clawRoots = [root];
+      r.stand(T.lip - 90, T.y); hold(r, { right: true }, () => r.p.x > T.lip - 14, 60);
+      r.frame({ right: true, jump: true, press: true });
+      for (let i = 1; i < 80 && !hangs(r) && r.p.y < T.y + 200; i++) r.frame({ right: true, jump: i !== k - 1 && (i < k ? r.p.vy < 0 : i === k || r.p.vy < 0), press: twice && i === k });
+      if (hangs(r)) frames++;
+    }
+  });
+  return { check, frames };
+};
+test('the level check flies a second jump to an underside where the engine makes it, and not where it does not', () => {
+  let made = 0, not = 0;
+  for (const up of [150, 200, 240, 270, 300, 330]) for (const gap of [120, 220, 320, 420, 520]) {
+    const two = secondJump(up, gap, true), one = secondJump(up, gap, false);
+    if (two.check) assert.ok(two.frames >= 3, `${up} up, ${gap} on: credited, but the engine makes it at ${two.frames} moments`);
+    if (two.frames >= 8) assert.ok(two.check, `${up} up, ${gap} on: the engine makes it at ${two.frames} moments, not credited`);
+    if (two.check && !one.check) { made++; assert.equal(one.frames, 0, `${up} up, ${gap} on: one jump was enough, and the check said not`); }
+    if (!two.check) not++;
+  }
+  assert.ok(made >= 3 && not >= 3, `the row proves nothing: ${made} only by a second jump, ${not} out of reach`);
 });
