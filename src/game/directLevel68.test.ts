@@ -17,6 +17,8 @@ import { stageLine } from './wayside.ts';
 import { layDirect, type Beat, type DirectLayout, type Setting } from './direct/lay.ts';
 import { build68, LAST, LEVEL_68, LINE_IDS_68, LINES_68, TREE68 } from './direct/level68.ts';
 import { withGoals } from './goals.ts';
+import { easyStage } from './easyMode.ts';
+import { validateStage } from './levelCheck.ts';
 import { pickupCheck } from './petalPass.ts';
 import { setDifficulty } from './difficulty.ts';
 import { RealPlay } from './realPlay.ts';
@@ -195,4 +197,17 @@ test('the first real rise: no ink stands in a straight cut, at most three uprigh
     for (const b of L(s).beats) for (const q of b.stiltRoots ?? []) assert.ok((b.stiltRoots ?? []).filter((k) => k.x >= q.x && k.x <= q.x + 840).length <= 3, `${s}: ${q.x}`);
     assert.ok(st68.length > 0);
   }
+});
+
+test("the game's own level check passes on both settings: with the gray under him, and again with the water risen", () => {
+  for (const s of SETTINGS) {
+    let st = withGoals(generateStage(cfg(), s));
+    if (s === 'easy') st = easyStage(st);
+    const v = validateStage(st as never) as { ok: boolean; errors: string[] };
+    assert.ok(v.ok, `${s}: ${v.errors.slice(0, 4).join('; ')}`);
+  }
+});
+
+test('the rest shelf is where two lines of the game are tied to it by its place (ENG-W5T, wayside.ts): x 1750 to 2136, y 1170, on both settings', () => {
+  for (const s of SETTINGS) assert.ok((L(s).stroke!.roots ?? []).some((q) => q.x0 === 1750 && q.x1 === 2136 && q.y === 1170), s);
 });

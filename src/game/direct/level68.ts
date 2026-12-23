@@ -221,8 +221,8 @@ export function build68(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
     beat('12 the ruins');
     // (out of the water he goes on the way he swam, up broad steps into the sun; the door stands before it. Sleep and she: said before the last floor, nobody speaks over the look back)
     const T = CARRY.high + 8;
-    // (the lowest runs on under all the others, and each step begins over the one before: no gap to walk into, nothing to miss)
-    root(20, 1060, T, 'shelf'); flag(960, T);
+    // (each step begins over the one before: no gap to walk into, nothing to miss. The lowest ends under the second, not at the world's edge: the check looks for its drowned petals past its end)
+    root(500, 1060, T, 'shelf'); flag(960, T);
     root(500, 712, T + 84, 'arch'); petal(520, T + 168, 60);
     root(320, 522, T + 168, 'arch'); say(0, T + 168, LINES_68.she, { story: 'Pokey' });
     root(40, 342, T + 212, 'shelf');
@@ -236,7 +236,7 @@ export function build68(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
   // folded, so that decides how many there are). None from the last branch to the ruins but those the clear
   // water comes to: nothing there may ask him to let go early
   {
-    const got = beats.flatMap((q) => (q.petals ?? []).map((k) => [k.x, k.floor] as const)), all = marks.way, end = all.findIndex(([x, up]) => up >= LAST.up + HIGH && x > LAST.x0 + 40);
+    const got = beats.flatMap((q) => (q.petals ?? []).map((k) => [k.x, k.floor] as const)), all = marks.way, hearts = beats.flatMap((q) => q.hearts ?? []), end = all.findIndex(([x, up]) => up >= LAST.up + HIGH && x > LAST.x0 + 40);
     const full = (x: number, y: number) => { const w = [...got, [x, y] as const].filter(([a, c]) => Math.abs(a - x) <= 840 && Math.abs(c - y) <= 640); return w.some(([l]) => w.some(([, m]) => w.filter(([a, c]) => a >= l && a <= l + 840 && Math.abs(c - m) <= 320).length > 6)); };
     let since = 0;
     for (let i = 1; i < (end < 0 ? all.length : end); i++) {
@@ -244,7 +244,7 @@ export function build68(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
       for (let k = 1; k <= n; k++) {
         since += 10;
         const x = Math.round(x0 + ((x1 - x0) * k) / n), floor = Math.round(TREE68.foot - (u0 + ((u1 - u0) * k) / n));
-        if (since < 190 || got.some(([a, c]) => Math.hypot(a - x, c - floor) < 150) || full(x, floor)) continue;
+        if (since < 190 || got.some(([a, c]) => Math.hypot(a - x, c - floor) < 150) || full(x, floor) || hearts.some((h) => Math.hypot(h.x - x, h.floor - floor) < 90)) continue;
         got.push([x, floor]); beats[0].petals!.push({ x, floor, n: 1 }); since = 0;
       }
     }
