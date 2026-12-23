@@ -25,6 +25,7 @@ the clues, the goals and the skies as they are in the code on this branch. **Onl
 
 > **RULED by the lead, 12-23, 4:16 PM, from `five-worlds.md`; where a line below says otherwise, this wins.**
 > - **The fireflies' one law: they sit on whoever is STILL.** Awake he can be still, or he can walk. Asleep he can do both. 6-6 has taught it already: he stands still, awake, and they settle all over him. In 8-1 Dot says it, two bubbles: *"They only sit on you when you're still."* *"You're the only person I know who can walk and be still."* "They won't sit for anybody who's awake" is gone, everywhere.
+> - **Held against the evening toy, ruled 4:52 PM (`w8-corrections.md`):** he falls asleep HANGING on a flower over the drop, the thumb is his grip. **8-2:** he sleepwalks over the bridge he drew and wakes on the far side, and Dot is the one who sees it. **8-9:** where a flower leans out he must hold on, and this time not let go. **8-3:** no sleepwalk. **8-4:** a sleep only if a child can tell its flower from the jar's in gray, otherwise none. **8-1** is not picked any more, it is played; Matt may still say no. After 8-1 Dot sits still, wings folded, whenever he sleeps, and never wakes him again. 8-1's tree isn't called tall.
 > - **8-3: the seesaw and the night monkey first** (Circus Atari), the liana second (Jungle Hunt). Matt chooses. Two friends who don't agree belongs to the liana; in 10-8 it is one line.
 > - **8-6 alone has the puff with the soft landing.** 9-7 has none any more.
 > - **What he does in a dream is his way outside: a rule from the first second,** no surprise. In 8-2 he draws a bridge, in 8-7 he builds a stair. If a picture has to go, 8-7 is the first.
@@ -37,7 +38,7 @@ the clues, the goals and the skies as they are in the code on this branch. **Onl
 | *story* | the light goes | the nest, the petal, "Especially then." *The only dream of the petal there is* | | | tender |
 | **8-1** As the Light Goes ◇ | last light | that he is still walking. He is | a thumb, for him; the fireflies hold him up | Moon Patrol. *Our kind of level* | **funny.** A sloth walks off the end of a branch, asleep |
 | **8-2** Night Blooms ◇ | first stars | gathering lights, and they follow him | the fireflies | **Snake,** *whole, a picture* | light, and quiet |
-| **8-3** Long Swings ◇ | night | one short walk over a gap | a small night monkey, who is up anyway | Circus Atari, the seesaw. *Ours, old heart.* Second: Jungle Hunt, with Dot and Flicker both counting | funny. The first long shadow over the moon |
+| **8-3** Long Swings ◇ | night | *awake* | a small night monkey, who is up anyway | Circus Atari, the seesaw. *Ours, old heart.* Second: Jungle Hunt, with Dot and Flicker both counting | funny. The first long shadow over the moon |
 | **8-4** Lantern Run | deep blue | nothing. The jar goes out to feed while he sleeps | the lights in the jar | Adventure Island *(our comparison)*. *In the game. Matt picked the Firefly Lantern Run by that name, 10-29* | **the dark comes close,** and a flower pushes it back |
 | **8-5** Next Branch ◇ | moon high | *awake* | | Joust. *Ours, old heart* | light: a very offended moth |
 | *halfway* | night | | *Dot asks about "a bird". "Next branch."* | | the tenderest minute in the world |

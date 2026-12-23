@@ -84,7 +84,7 @@ The page is his rest: about 3 s, nothing can happen in it. No petal is ever ment
 
 ### Round 2: the way over is only there for a sleeper (pages 4 to 6)
 - She hangs up on the far side of a drop, 900 px. Awake there is nothing in it: the fireflies part round him. **Shut your eyes for the whole two seconds and they settle into a bough** (8-1's piece, unchanged). And then he walks, asleep, the way he was facing, and a thumb can only hop him over the holes: three of them.
-- She is reading to herself. A page lasts about 8 s, and then she turns it and moves on. The walk takes 6.
+- She is reading to herself. **She reads for 16 s,** and then she turns the page and moves on (ruled 4:52 PM, 12-23). The way over takes him about 13: 5 from letting go to his first step, 8 on the lights (flown in 8-1's toy; I had written 6).
 - **The choice:** which way he faces and from where, before he lets go. Asleep he can't turn round.
 - **What loses:** a hole. He wakes in the air, the leaf opens, he sinks to the bough below, **and his eyes are open,** so she is coming. He isn't hurt by the fall. He may be by what he does next.
 - **Tries lost:** child 3, grown-up 1.

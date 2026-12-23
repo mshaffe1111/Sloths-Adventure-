@@ -7,3 +7,4 @@ FROM MEMORY: Super Mario Bros. 3's airships, Mega Man's coming and going blocks,
 Nothing on it repeats a card he has already seen on World 7's page, except that Super Mario Bros. was there with another moment.
 Checked: eight films looked at in seven moments each; tap, change, copy at 390, 320 and 844 wide.
 4:16 PM: 8-3's first choice is the seesaw now (Circus Atari), the liana second, at the lead's word. New film, looked at in seven moments.
+5:10 PM, after w8-corrections.md (ruled): new films for 8-1, 8-2 and 8-9; 8-1 is no longer picked, its card says it can be played already. THE LINK IS EMPTY: put the address into EVENING at the top of game.js and run build.py, and the card shows "Play it". Rainbow Islands is out of 8-7; 8-4 promises no sleep any more.
