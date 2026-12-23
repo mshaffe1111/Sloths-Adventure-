@@ -69,7 +69,7 @@ export const THIRD = {
   normal: { hold: 3.2, gap: 100, lines: [{ by: 760, backs: [
     'manatee', { who: 'calf', late: 1.2, hold: 2.4, gap: 124 }, { who: 'manatee', gap: 140 }, { who: 'calf', tired: 1.7, gap: 66 }, { who: 'manatee', gap: 66 },
     { who: 'turtle', hold: 2.4 }, 'manatee', { who: 'calf', late: 1.2, hold: 2.4, gap: 124 }, { who: 'manatee', gap: 140 }, { who: 'manatee', gap: 126 }] }] },
-  easy: { hold: 4.4, gap: 84, lines: [{ by: 700, backs: ['manatee', 'calf', 'manatee', 'turtle', 'manatee', 'calf', 'manatee', 'manatee'] }] },
+  easy: { hold: 4.4, gap: 84, lines: [{ by: 420, backs: ['manatee', 'calf', 'manatee', 'turtle', 'manatee', 'calf', 'manatee', 'manatee'] }] },
 } as const satisfies Record<Setting, Omit<HerdRow, 'x'>>;
 const TAU = Math.PI * 2;
 
@@ -155,7 +155,7 @@ function lay63(s: Setting): { layout: DirectLayout; marks: Marks63 } {
   bank(640, 100, { flag: 470, p: [596] });
   bank(250, 62, { p: [120] });
   water('clear');
-  const [first] = backs({ who: 'manatee', g: 70, by: 460, ride: true, speed: 70 });
+  const [first] = backs({ who: 'manatee', g: 70, by: 460, ride: true, speed: 78 });
   x += E(76); shore();
   say(first.x, LINES_63.rock, { story: 'Pokey', on: YAWNED });
   // (a must: a story line waits 8 s after the last one, and his was just said: linesSaid.ts, 12-23)
