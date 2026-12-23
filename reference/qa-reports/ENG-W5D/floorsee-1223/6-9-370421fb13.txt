@@ -1,0 +1,15 @@
+floorsee.mjs 6-9 on t-w6-scout 370421fb13fdc01ef9e9a8f93f99ef76293e1584, tool 73cb4caed6, 12-23; heldcheck PASS
+LOOK 6-9 upright normal x 7380 to 7444, y 1034, log solid #34 with 0.47, under its top: neighboursArt.ts put 52%
+LOOK 6-9 upright normal x 17624 to 17744, y 1024, log solid #81 with 0.59, under its top: protoArt.ts drawGroundChunks 100%
+LOOK 6-9 upright normal x 7249 to 7321, y 1076, kit solid #129 seen 0.45, under its top: scenery.ts drawFitted 55%
+6-9 upright normal 114 stretches of 110 solids, 0 shut and not judged, 72 of deep water's bottom not asked, 2 trunk ends out of the picture not asked, 310 s
+LOOK 6-9 upright easy x 7296 to 7360, y 1034, log solid #34 with 0.07, under its top: neighboursArt.ts put 95%
+LOOK 6-9 upright easy x 7193 to 7265, y 1076, kit solid #129 seen 0.55, under its top: neighboursArt.ts put 55%
+6-9 upright easy 114 stretches of 110 solids, 0 shut and not judged, 69 of deep water's bottom not asked, 2 trunk ends out of the picture not asked, 312 s
+LOOK 6-9 sideways normal x 7380 to 7444, y 1034, log solid #34 with 0.28, under its top: protoArt.ts drawGroundChunks 51%
+LOOK 6-9 sideways normal x 7249 to 7321, y 1076, kit solid #129 seen 0.45, under its top: scenery.ts drawFitted 55%
+6-9 sideways normal 114 stretches of 110 solids, 0 shut and not judged, 72 of deep water's bottom not asked, 2 trunk ends out of the picture not asked, 347 s
+LOOK 6-9 sideways easy x 7296 to 7360, y 1034, log solid #34 with 0.06, under its top: neighboursArt.ts put 94%
+LOOK 6-9 sideways easy x 7193 to 7265, y 1076, kit solid #129 seen 0.49, under its top: scenery.ts drawFitted 51%
+6-9 sideways easy 114 stretches of 110 solids, 0 shut and not judged, 69 of deep water's bottom not asked, 2 trunk ends out of the picture not asked, 351 s
+PASS
