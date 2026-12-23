@@ -69,6 +69,8 @@ type Pt = { x: number; y: number };
 type Row = { x: number; floor: number; n: number; apart?: number };
 const ground = (x0: number, x1: number, y: number): Floor => ({ x0, x1, y, style: 'moss_stone' });
 const bough = (x0: number, x1: number, y: number): Floor => ({ x0, x1, y, style: 'moss_stone', thin: 24 });
+/** over the mist it hangs by silk (5-5's rule) */
+const hung = (q: Floor): Floor => ({ ...q, hung: true });
 const petal = (x: number, floor: number, up: number = PETAL): Row => ({ x, floor: floor - (up - PETAL), n: 1 });
 const arc = (x: number, floor: number, half = 85, top = 116): Row[] => [petal(x - half, floor, 66), petal(x, floor, top), petal(x + half, floor, 66)];
 const ring = (x: number, floor: number): Row[] => [petal(x - 92, floor, 66), petal(x - 48, floor, 138), petal(x + 48, floor, 138), petal(x + 92, floor, 66)];
@@ -216,7 +218,7 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
     m.gaps.push(...m.boughs);
     beats.push({
       name: '6d the broken boughs', x0, x1: at(end + 300),
-      floors: [bough(at(p1), at(q1), y - 20), bough(at(p2), at(q2), y - 40), { ...bough(at(p3), at(q3), y - 30), ...(easy ? {} : { crumble: true as const }) }, bough(at(p4), at(q4), y), ground(at(end), at(end + 300), y)],
+      floors: [hung(bough(at(p1), at(q1), y - 20)), hung(bough(at(p2), at(q2), y - 40)), { ...hung(bough(at(p3), at(q3), y - 30)), ...(easy ? {} : { crumble: true as const }) }, hung(bough(at(p4), at(q4), y)), ground(at(end), at(end + 300), y)],
       butlers2: [cup(at(p4 + 235), y, 'over')], says: [{ x: at(p4 + 30), text: LINES_56.teaDot, story: 'Dot', passX: at(end) }], ...(easy ? { softWater: [{ x0, x1: at(end), back: f(x0 - 40, y) }] } : {}),
       petals: [petal(at(a / 2), y, 100), petal(at(p2 - b1 / 2), y, 120), petal(at(p3 - b2 / 2), y, 120), petal(at(p4 - b3 / 2), y, 120), petal(at(end - z / 2), y, 110), petal(at(p1 + 95), y - 20), petal(at(p4 + 110), y), petal(at(end + 240), y)],
       flags: [f(at(end + 170), y)], hearts: easy ? [f(at(end + 90), y)] : [],
@@ -234,7 +236,7 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
     road('6e the hot dash', e1 + 150, Y56.low - up, (at, y) => {
       const low = Y56.low;
       return {
-        floors: [ground(at(0), at(st), low), ground(at(st), at(e1 + 150), y)], says: [{ x: hot, text: LINES_56.hot, warn: true }],
+        floors: [ground(at(0), at(st), low), ground(at(st), at(e1 + 150), y)], says: [{ x: hot, text: LINES_56.hot, warn: true, /* (gone once he is past the table it speaks of) */ passX: at(e0) }],
         lights: [candle(at(e1 - 45), y)], cloths: [cloth(at(IN), at(e0), low, 'peek'), cloth(at(s1), at(e1), y, 'peek2')],
         butlers2: [pour(at(easy ? e0 + 10 : e0 + 130), at(st - 60), low, { stands: 'left', up: 180, ...HOT }), pour(at(st + 100), at(s1 + 50), y, { stands: 'right', up: 215, start: 2, ...HOT })],
         petals: [petal(at(170), low), petal(at(IN + a * 0.35), low, TOP), petal(at(IN + a * 0.7), low, TOP), petal(at(st + 50), y), petal(at(s1 + z / 2), y, TOP), petal(at(e1 + 90), y)],
@@ -272,7 +274,7 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
     m.gaps.push(...m.last);
     beats.push({
       name: '7b the last boughs', x0, x1: at(end + 300),
-      floors: [...b.map((q) => ({ ...bough(at(q.p), at(q.q), q.y), ...(easy ? {} : { crumble: true as const }) })), ground(at(end), at(end + 300), y)],
+      floors: [...b.map((q) => ({ ...hung(bough(at(q.p), at(q.q), q.y)), ...(easy ? {} : { crumble: true as const }) })), ground(at(end), at(end + 300), y)],
       ...(easy ? { softWater: [{ x0, x1: at(end), back: f(x0 - 40, y) }] } : {}),
       petals: [...m.last.map(([p, q], i) => petal((p + q) / 2, y, 110 + 8 * i)), ...b.slice(0, 2).map((q) => petal(at((q.p + q.q) / 2), q.y))],
       flags: [f(at(end + 170), y)], hearts: easy ? [f(at(end + 90), y)] : [],

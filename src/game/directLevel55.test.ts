@@ -32,7 +32,7 @@ const all = <K extends keyof Beat>(s: Setting, k: K) => L(s).beats.flatMap((b) =
 const played = <T>(s: Setting, f: () => T): T => { setDifficulty(s); try { return f(); } finally { setDifficulty('normal'); } };
 const dare = (sim: RealPlay) => (sim.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'dare') as unknown as DarePiece;
 
-const WORDS = { keep: 'Sensible. I like sensible.', take: 'Brave. I hate brave. Now find a sleeping stump.', gift: "They're for somebody.", rested: 'Good thing you rested here.', rattle: 'The lid rattles first. Then whoosh.', aunt: 'My aunt nested in a teapot once. Very warm.', top: 'Jump. Wait for the top. Then jump again!' } as const;
+const WORDS = { keep: 'Sensible. I like sensible.', take: 'Brave. I hate brave. Now find a sleeping stump.', gift: "They're for somebody.", rested: 'Good thing you rested here.', rattle: 'The lid rattles first. Then whoosh.', top: 'Jump. Wait for the top. Then jump again!' } as const;
 
 test('its row, journal and clue as the lead gave them; the words verbatim, each held in one place', () => {
   assert.deepEqual([stageSpec(5, 5)?.type, stageSpec(5, 5)?.name, stageSpec(5, 5)?.desc], ['sprint', 'The Golden Dare', 'Gold orchids on the resting places. Take one if you dare.']);
@@ -44,7 +44,7 @@ test('its row, journal and clue as the lead gave them; the words verbatim, each 
   }
   for (const s of SETTINGS) {
     assert.deepEqual(all(s, 'says').map((q) => [q.text, q.story ?? null, q.on ?? null]), [
-      [WORDS.rested, 'Dot', DARE_MOMENTS.rested], [WORDS.keep, 'Dot', DARE_MOMENTS.kept], [WORDS.take, 'Dot', DARE_MOMENTS.taken], [DARE_TEACH.warmSteam, null, null], [WORDS.rattle, 'Dot', null], [WORDS.aunt, 'Dot', null], [WORDS.top, 'Dot', null], [WORDS.gift, 'Pokey', DARE_MOMENTS.carried]]);
+      [WORDS.rested, 'Dot', DARE_MOMENTS.rested], [WORDS.keep, 'Dot', DARE_MOMENTS.kept], [WORDS.take, 'Dot', DARE_MOMENTS.taken], [DARE_TEACH.warmSteam, null, null], [WORDS.rattle, 'Dot', null], [WORDS.top, 'Dot', null], [WORDS.gift, 'Pokey', DARE_MOMENTS.carried]]);
     assert.equal(JSON.stringify(generateStage(cfg(), s)), JSON.stringify(layDirect(cfg(), L(s), s)), `${s}: the loader changed what the file placed`);
   }
 });
@@ -290,13 +290,15 @@ test('the five full leaps of the lamps, the crux, the last dare and the way home
   for (const s of SETTINGS) {
     const floors = all(s, 'floors').filter((f) => f.thin), shows = all(s, 'shows');
     const leaps = shows.filter((q) => q.x !== all(s, 'posts')[5].x);
+    const crux = L(s).beats.find((b) => b.name.startsWith('7d'))!.floors![0];
     assert.equal(leaps.length, 5, s);
     for (const q of leaps) {
+      // (on the bough between the crux's two leaps it may start as he lands on it: the sooner the better, the view needs the time. READ-2, 12-23)
       // (the way home's is shown from the last leaf, one hop before the short bough he leaps from)
       const leaf = all(s, 'pads').flatMap((g) => g.at).find((a) => a.x === q.x && a.y === q.floor);
       const from = leaf ? floors.find((f) => f.x0 > leaf.x && f.x0 - leaf.x < 150)! : floors.find((f) => f.y === q.floor && q.x >= f.x0 && q.x <= f.x1)!, to = floors.find((f) => f.y === q.to.floor && q.to.x >= f.x0 && q.to.x <= f.x1)!;
       assert.ok(from && to && from !== to, `${s}: ${q.x} is no flight from wood to wood`);
-      assert.ok(to.x0 - from.x1 <= (s === 'easy' ? 260 : 440) && from.x1 - q.x <= (leaf ? 260 : 200), `${s}: from ${q.x} over ${to.x0 - from.x1}`);
+      assert.ok(to.x0 - from.x1 <= (s === 'easy' ? 260 : 440) && from.x1 - q.x <= (leaf ? 260 : from.x0 === crux.x0 ? from.x1 - from.x0 : 200), `${s}: from ${q.x} over ${to.x0 - from.x1}`);
     }
   }
 });
@@ -346,4 +348,26 @@ test('that card is done once no golden orchid is in his sight: picked, or walked
   };
   card((r) => r.stand(1700, Y.first));
   card((r) => { (r.e as unknown as { pieces: DarePiece[] }).pieces.find((q) => q.kind === 'dare')!.posts[0].phase = 'bare'; });
+});
+
+test('the golden orchid\'s card stays through a hop, and comes once more at a later post for whoever has picked none; never for one who has', () => {
+  const run = (pick: boolean) => {
+    const r = new RealPlay('5-5', 1), e = r.e as unknown as { guide: (t: string, ...a: unknown[]) => void; callbacks: { onGuide?: (t: string, s: number, passed?: boolean) => void } }, said: number[] = [], done: number[] = [];
+    const g = e.guide.bind(e), was = e.callbacks.onGuide;
+    e.guide = (t, ...a) => { if (t === DARE_TEACH.post) said.push(r.t); g(t, ...a); };
+    e.callbacks.onGuide = (t, n, passed) => { if (passed && t === DARE_TEACH.post) done.push(r.t); was?.(t, n, passed); };
+    r.stand(X.gold[0] - 200, Y.first); r.wait(0.5);
+    for (let i = 0; i < 24; i++) r.frame({ jump: i < 8, press: i === 0 });
+    assert.equal(done.length, 0, 'a hop in front of it is no walking by');
+    if (pick) {
+      r.stand(X.gold[0], Y.first); r.wait(0.7);
+      for (let i = 0; i < 33; i++) r.frame({ down: true });
+      assert.equal((r.e as unknown as { pieces: DarePiece[] }).pieces.find((q) => q.kind === 'dare')!.count.picked, 1);
+    }
+    r.stand(2500, Y.high); r.wait(46);
+    r.stand(X.gold[2] - 60, Y.third); r.wait(1);
+    return said.length;
+  };
+  assert.equal(run(false), 2);
+  assert.equal(run(true), 1);
 });

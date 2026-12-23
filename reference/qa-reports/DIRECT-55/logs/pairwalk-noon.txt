@@ -1,0 +1,4 @@
+sideways mine 5-5 x1: middle 26 p95 45.3 worst 80 ms (2400 frames, every one drawn at 1688x780@q0) | over 33.4: 619 | over 50: 68 | over 85: 0 | to mine: 1.000x middle, 1.000x p95
+sideways of43 4-3 x1: middle 29.5 p95 48.7 worst 92.9 ms (2400 frames, every one drawn at 1688x780@q0) | over 33.4: 773 | over 50: 84 | over 85: 1 at x8636,y820 92.9 | to mine: 1.135x middle, 1.075x p95
+upright mine 5-5 x1: middle 22.3 p95 48.9 worst 105.4 ms (2400 frames, every one drawn at 780x1688@q0) | over 33.4: 549 | over 50: 104 | over 85: 2 at x863,y2680 105.4; x14401,y1600 98.2 | to mine: 1.000x middle, 1.000x p95
+upright of43 4-3 x1: middle 26.4 p95 46.3 worst 66.9 ms (2400 frames, every one drawn at 780x1688@q0) | over 33.4: 558 | over 50: 72 | over 85: 0 | to mine: 1.184x middle, 0.947x p95
