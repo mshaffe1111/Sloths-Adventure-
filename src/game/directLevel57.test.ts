@@ -19,6 +19,8 @@ import { layDirect, type Beat, type DirectLayout, type Setting } from './direct/
 import { LEVEL_57, LINE_IDS_57, LINES_57, MARKS_57, TAG_57, TREE57, WAYS } from './direct/level57.ts';
 import { validateStage } from './levelCheck.ts';
 import { bankVeils } from './w5PadsLook.ts';
+import { limbPath } from './limbArt.ts';
+import type { Limb } from './limbLine.ts';
 import { easyStage } from './easyMode.ts';
 import { pickupCheck } from './petalPass.ts';
 import { setDifficulty } from './difficulty.ts';
@@ -73,7 +75,9 @@ test('the words, verbatim, each held in one place and said on its own storey onl
       const storeys = lines.filter((y) => y > q.band![0] - 60 && y < q.band![1] + 60).length;
       assert.ok(storeys <= 1, `${s}: '${q.text}' would be said on ${storeys} storeys`);
     }
-    assert.deepEqual(says.filter((q) => q.on).map((q) => [q.text, q.on]), [[WORDS.note, 'rude:note'], [WORDS.note2, 'rude:note']]);
+    // (no line waits for a moment: her answer is laid just past the chair, and nobody gets by that without the note: he sits down in it as he comes)
+    assert.deepEqual(says.filter((q) => q.on), []);
+    assert.equal(all(s, 'sleepers').filter((q) => q.note && q.stop).length, 1);
   }
 });
 
@@ -248,4 +252,29 @@ test('NO STOREY CAN BE SKIPPED: flown in the engine from every floor of every st
     assert.deepEqual(now.skips.slice(0, 6), []);
     assert.ok(fly(s, 40).skips.length > 0, `${s}: planted`);
   });
+});
+
+test('ONLY SKY IN A REAL DROP: where a gap in a storey\'s road has no floor and no ground anywhere under it, no painted limb crosses it (one ran up over it like a ramp, and he fell through it); planted (that limb): RED', () => {
+  const crossed = (s: Setting, more: Limb[] = []): { drops: number; bad: string[] } => {
+    // (a bough's own thin tip hangs this far past its end, px; on Easy each end reaches 20 further than its row says)
+    const TIP = s === 'easy' ? 56 : 36;
+    const floors = all(s, 'floors'), limbs = [...all(s, 'limbs'), ...more], bad: string[] = [];
+    let drops = 0;
+    for (const q of MARKS_57[s].storeys) {
+      const d = q.to > q.from ? 1 : -1, row = q.roads.map((r) => ({ x0: Math.min(q.from + d * r[0], q.from + d * r[1]), x1: Math.max(q.from + d * r[0], q.from + d * r[1]), y: TREE57.ground - q.y - r[2] })).sort((a, b) => a.x0 - b.x0);
+      row.slice(1).forEach((b, i) => {
+        const a = row[i], mid = (a.x1 + b.x0) / 2, top = Math.min(a.y, b.y);
+        if (b.x0 - a.x1 < 40 || floors.some((g) => g.y > top + 30 && g.x0 < mid && g.x1 > mid)) return;
+        drops++;
+        for (const l of limbs) for (const p of limbPath(l, 7)) if (p.x > a.x1 + TIP && p.x < b.x0 - TIP && p.y + p.w / 2 > top - 60) { bad.push(`${s}: ${q.name}: a limb at ${Math.round(p.x)},${Math.round(p.y)} in the drop ${a.x1}..${b.x0}`); break; }
+      });
+    }
+    return { drops, bad };
+  };
+  for (const s of SETTINGS) {
+    const now = crossed(s);
+    assert.ok(now.drops >= 1, `${s}: ${now.drops} real drops`);
+    assert.deepEqual(now.bad, []);
+    assert.equal(crossed(s, [{ pts: [[2003, 4250, 83], [2700, 4080, 70], [3098, 3927, 40], [3300, 3920, 14]] }]).bad.length, 1, 'planted');
+  }
 });
