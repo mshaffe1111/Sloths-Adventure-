@@ -1,0 +1,76 @@
+/**
+ * THE ARMS (ENG-W6HERD; SCOUT-W7's w7-7-arms, 12-23): the end of the level of the sleeping stones. After the catch he leans the little one once more, and it rolls away by itself
+ * down a long gentle way. He runs ahead, as he has just learned. Where his feet belong, behind the hollow, a hand is lying already: it bumps against that as it did against him.
+ * Two seconds of nothing. The other hand comes up over it, evenly, without a sound. Then one word, and the wall beside goes down.
+ * It can't be missed and it costs nothing. It closes for somebody, never for nobody, and never on him: the two seconds begin only when he is there and out of its way.
+ * Numbers and the clock; the stone is roller.ts's, the piece pieces/rollerPiece.ts, the look stoneArmsArt.ts. It names no stage.
+ */
+import type { Slope, Wall } from './roller.ts';
+
+/** px from the hollow's middle, heights over its floor; seconds */
+export const ARMS = {
+  /** the hand it stops against: from, to, how high (a step for him) */
+  right: { x0: 27, x1: 63, h: 70 },
+  /** the open one, flat on the floor; its ends rise this gently (px) */
+  left: { x0: -140, x1: -26, h: 14, ends: 34 },
+  /** closed, it lies this high over the stone */
+  fist: { x0: -58, h: 62 },
+  /** the way out, its middle */
+  gate: 330,
+  /** he is there: this near */
+  near: 200,
+  waits: 2, closes: 1,
+  /** after it has closed: the word, and then the wall (s); it goes down in */
+  word: 0.6, wall: 1.4, opens: 1.1,
+  /** the picture: from, to, up */
+  view: { x0: -170, x1: 270, up: 380 },
+} as const;
+/** `way`: the long slope down to it; `x`, `floor`: its hollow's middle */
+export interface ArmsRow { way: Slope; x: number; floor: number; gate: Wall }
+export interface ArmsRun { /** s of nothing */ still: number; /** how far the other hand has come over (0..1) */ lift: number; /** s since it closed */ shut: number; /** the wall (0..1) */ k: number }
+export const newArmsRun = (): ArmsRun => ({ still: 0, lift: 0, shut: 0, k: 0 });
+export type ArmsEvent = 'stirs' | 'shut' | 'word' | 'wall' | null;
+/** one step. `home`: the little one lies there; `near`: he is; `clear`: he is not where the hand comes */
+export function stepArms(o: ArmsRun, dt: number, home: boolean, near: boolean, clear: boolean): ArmsEvent {
+  if (!home) return null;
+  if (o.lift === 0) {
+    // (he goes away, or stands in its way: the two seconds begin again)
+    o.still = near && clear ? o.still + dt : 0;
+    if (o.still < ARMS.waits) return null;
+    o.lift = dt / ARMS.closes;
+    return 'stirs';
+  }
+  if (o.lift < 1) {
+    if (clear) o.lift = Math.min(1, o.lift + dt / ARMS.closes);
+    return o.lift === 1 ? 'shut' : null;
+  }
+  const was = o.shut;
+  o.shut += dt;
+  if (o.shut >= ARMS.wall) o.k = Math.min(1, o.k + dt / ARMS.opens);
+  return was < ARMS.word && o.shut >= ARMS.word ? 'word' : was < ARMS.wall && o.shut >= ARMS.wall ? 'wall' : null;
+}
+/** is he out of the way of the hand that comes over: not on it, not on the stone, not in the hollow. On the other hand he may stand */
+export const clearOf = (a: ArmsRow, x: number, feet: number, half: number): boolean => {
+  const d = x - a.x, up = a.floor - feet;
+  return d + half < ARMS.left.x0 - 4 || d - half > ARMS.right.x0 - 2 || up > 130 || (d > ARMS.right.x0 - 13 && up >= ARMS.right.h - 1);
+};
+/** the open hand's top over the floor (px), `d` px from the hollow's middle: he walks over it, the stone rolls over it */
+export const palmAt = (d: number): number => {
+  const q = ARMS.left;
+  return d <= q.x0 || d >= q.x1 ? 0 : q.h * Math.min(1, (d - q.x0) / q.ends, (q.x1 - d) / q.ends);
+};
+/** the floor on the way down and under the hands, over x */
+export const armsFloor = (a: ArmsRow, x: number, open: boolean): number => a.way.y0 + (a.way.y1 - a.way.y0) * Math.max(0, Math.min(1, (x - a.way.x0) / (a.way.x1 - a.way.x0))) - (open ? palmAt(x - a.x) : 0);
+
+/** the floors and walls it is made of, for the layout: the hand that stops it, the open hand in thin steps, the closed one (not there yet), the wall */
+export interface ArmsIds { right: number; palm: number[]; fist: number; gate: number }
+interface Box { x: number; y: number; width: number; height: number; broken?: true }
+export function layArms(a: ArmsRow, add: (b: Box) => number): ArmsIds {
+  const palm: number[] = [], n = Math.round((ARMS.left.x1 - ARMS.left.x0) / 6), w = (ARMS.left.x1 - ARMS.left.x0) / n;
+  for (let k = 0; k < n; k++) { const d = ARMS.left.x0 + k * w; palm.push(add({ x: a.x + d, y: a.floor - palmAt(d + w / 2), width: w, height: 24 })); }
+  return {
+    right: add({ x: a.x + ARMS.right.x0, y: a.floor - ARMS.right.h, width: ARMS.right.x1 - ARMS.right.x0, height: ARMS.right.h }), palm,
+    fist: add({ x: a.x + ARMS.fist.x0, y: a.floor - ARMS.fist.h, width: ARMS.right.x0 - ARMS.fist.x0, height: ARMS.fist.h, broken: true }),
+    gate: add({ x: a.gate.x, y: a.gate.floor - a.gate.h, width: a.gate.w, height: a.gate.h }),
+  };
+}

@@ -125,6 +125,7 @@ import { BUCKET, bucketCount, bucketFaults, bucketY, WHEEL, wheelFaults, type Bu
 import { dotFarFaults } from '../dotAway.ts';
 import { deckAt, FLOATS, lowMark, mastFloors, rowOf, tideFaults, tideMomentNames, topMark, wheelTurned, type TideLaid, type TideRow } from '../tide.ts'; // [ENG-W6TIDE]
 import { lastOf, lightOf, roofFaults, roofMomentNames, vineOf, type InDark, type RoofLeaf, type RoofLeafRow } from '../roofLeaf.ts'; // (ENG-W6LEAF)
+import { layArms } from '../stoneArms.ts'; // (ENG-W6HERD)
 import { layNeighbours, neighbourMoments, type HerdRow, type NeighbourRow } from '../neighbours.ts'; // (ENG-W6HERD)
 // (ENG-W5D: the feast at bug size)
 import { W5_TEACH } from '../w5Kit.ts'; // (ENG-W5D: DirectLayout.known)
@@ -1276,7 +1277,9 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
       const ids: Record<string, number> = {}, g = q.gate ?? q.catch?.gate;
       for (const s of q.stones) platforms.push({ id: (ids[s.id] = pid++), x: s.x, y: s.floor - s.size, width: s.size, height: s.size, type: 'solid', art: 'kit', lean: { push: 0 } } as Platform);
       if (g) platforms.push({ id: pid++, x: g.x, y: g.floor - g.h, width: g.w, height: g.h, type: 'solid', art: 'kit' } as Platform);
-      rollers.push({ ...q, ids, ...(g ? { gateId: pid - 1 } : {}) });
+      const gateId = pid - 1, arms = q.edges?.arms;
+      const armIds = arms && layArms(arms, (box) => { platforms.push({ id: pid++, type: 'solid', art: 'kit', ...box } as Platform); return pid - 1; });
+      rollers.push({ ...q, ids, ...(g ? { gateId } : {}), ...(armIds ? { armIds } : {}) });
     }
     for (const q of b.pictures ?? []) pictures.push(layPicture(q, (p) => { const pl = { id: pid++, ...p } as Platform; platforms.push(pl); return pl; }));
     if (b.friends) {
