@@ -21,7 +21,11 @@ import type { TankRow } from './tank.ts';
 import type { TankPiece } from './pieces/tankPiece.ts';
 import { TidePiece, type TideNow } from './pieces/tidePiece.ts';
 import type { OpenWaterPiece } from './pieces/openWaterPiece.ts';
-import type { Bed } from './openWaterArt.ts';
+import { topRuns, type Bed, type Stand } from './openWaterArt.ts';
+import { standsOf } from './pieces/openWaterPiece.ts';
+import { bankOpen, groundBanks, soilOutline } from './protoArt.ts';
+import { setSkyHour } from './skyHours.ts';
+import type { Platform } from './types.ts';
 import { swimView, type OpenWaterRow } from './openWater.ts';
 import { mudOpen } from './softMud.ts';
 import { setDifficulty } from './difficulty.ts';
@@ -123,6 +127,33 @@ test('under several things that hang on one another the floor still has its sand
   }, flats((_t, L) => { L.beats[0].floors!.push(...stack); }));
 });
 
+test('the sea\'s top is never seen inside the earth: none over a floor it has not reached, none across what stands out of it', () => {
+  const bed = (w0: number, w1: number, y: number, top?: number): Bed => ({ x0: w0, x1: w1, w0, w1, y, ...(top !== undefined ? { top } : {}) });
+  // (a low floor, a higher one, a rock over the higher one's far end that stands out of the full sea and is one with the bank there)
+  const beds = [bed(0, 500, 1000), bed(500, 800, 800), bed(800, 900, 400), bed(800, 900, 800, 408)], rock: Stand[] = [{ x0: 800, x1: 900, top: 350, foot: 640 }];
+  const at = (y: number) => topRuns({ kind: 'clear', x0: 0, x1: 900, y, bed: 1000 }, beds, rock.filter((s) => s.top < y - 4 && s.foot > y + 4), 0, 900);
+  assert.deepEqual(at(900), [[0, 500]], 'under the higher floor yet: over the low one alone');
+  assert.deepEqual(at(700), [[0, 900]], 'over both, and on in under the rock');
+  assert.deepEqual(at(400), [[0, 800]], 'full: it goes behind the rock');
+});
+
+test('a wall under what hangs on it is broken earth, no ruler line; its hanging piece is found whole', () => {
+  onToy(() => {
+    const r = new RealPlay(LOW_TOY, 1), row = water(r).rows[tide(r).row.water], all = (r.e as unknown as { platforms: Platform[] }).platforms, stands = standsOf(row, all);
+    assert.ok(stands.some((s) => s.x0 === F.x0 && s.x1 === F.x0 + 160 && s.top === F.land && s.foot === F.land + 300), JSON.stringify(stands));
+    const line = (hour: string | null) => {
+      setSkyHour(hour);
+      try {
+        const banks = groundBanks(all.map((p) => ({ ...p }))), wall = banks.find((p) => Math.abs(p.x + p.width - F.x0) < 2 && p.y === F.land)!;
+        return soilOutline(6, wall, bankOpen(wall, banks)!.open, 2400).pts.filter((q) => q[0] > F.x0 - 60 && q[1] > F.land + 330 && q[1] < F.ground - 40).map((q) => Math.round(q[0]));
+      } finally { setSkyHour(null); }
+    };
+    const xs = line('w6copper');
+    assert.ok(new Set(xs).size > 6 && Math.max(...xs) <= F.x0 + 1 && Math.min(...xs) >= F.x0 - 25, `its line: ${xs.join(' ')}`);
+    assert.equal(line(null).length, 0, 'and a stage with no hour of its own keeps its straight side');
+  }, flats((_t, L) => { L.beats[0].floors!.push({ x0: F.x0, x1: F.x0 + 160, y: F.land, thin: 300 }); L.spawn = { x: 560, floor: F.ground }; }));
+});
+
 test('a gray puddle in the sea\'s stretch: it has him while the sea is out, is gone once it is in, and lies there again at the next start', () => {
   onToy(() => {
     const r = new RealPlay(LOW_TOY, 1), mid = (F.puddle[0] + F.puddle[1]) / 2;
@@ -151,6 +182,60 @@ test('a gray puddle in the sea\'s stretch: it has him while the sea is out, is g
     run(again, 2, {});
     assert.ok(water(again).costs(mid, F.ground + 60), 'and it lies there again at the next start');
   });
+});
+
+/** a perch at the full sea's top with a flag on it, over the sea floor */
+const flagged = (swim?: true) => flats((_t, L) => { L.beats[0].floors!.push({ x0: 1700, x1: 1800, y: 490, thin: 30 }); L.beats[0].flags = [...(L.beats[0].flags ?? []), { x: 1750, floor: 490, ...(swim ? { swim } : {}) }]; });
+const flagAt = (r: RealPlay) => r.stage.checkpoints!.find((c) => c.x === 1750)!;
+/** the sea come in and at rest */
+const seaIn = (r: RealPlay) => { r.safe = true; dig(r, F.sea[0], 'sea'); for (let i = 0; i < 60 * 30 && !moments(r).includes(tideRests('sea', 0)); i++) r.frame({}); assert.ok(moments(r).includes(tideRests('sea', 0)), 'the sea is in'); };
+
+test('a flag marked `swim`: whoever passes in the water under it has it, near its top, deep, or on the sea floor; dry, only from beside it', () => {
+  for (const [what, y] of [['near the top', 640], ['deep', 900], ['on the sea floor', F.ground - 2]] as const) onToy(() => {
+    const r = new RealPlay(LOW_TOY, 1), f = flagAt(r);
+    put(r, 1750, F.ground - 2); run(r, 30, {});
+    assert.ok(!f.reached, 'not from the dry floor under it, the sea out');
+    seaIn(r);
+    assert.ok(!f.reached);
+    put(r, 1750, y);
+    assert.ok(f.reached, `${what}: it is his`);
+    assert.equal((r.e as unknown as { checkpoint: { x: number } }).checkpoint.x, 1750, 'and he comes back there');
+  }, flagged(true));
+  onToy(() => {
+    const r = new RealPlay(LOW_TOY, 1), f = flagAt(r);
+    seaIn(r);
+    for (const y of [700, 900, F.ground - 2]) put(r, 1750, y);
+    assert.ok(!f.reached, 'not marked: as ever, only from beside it');
+    const dry = new RealPlay(LOW_TOY, 1);
+    put(dry, 1750, 486);
+    assert.ok(flagAt(dry).reached, 'and from beside it');
+  }, flagged());
+  onToy(() => { const r = new RealPlay(LOW_TOY, 1), f = flagAt(r); put(r, 1750, 486); assert.ok(f.reached, 'marked, over dry ground: from beside it, as ever'); }, flagged(true));
+});
+
+test('what lives in a puddle the sea has covered is gone: no ring, no bite; it looks up once, and at the next start it is there again', () => {
+  onToy(() => {
+    const r = new RealPlay(LOW_TOY, 1), rings = () => piece<{ now: Array<{ phase: string; top: number; look: number }>; hurts(h: unknown): unknown }>(r, 'rings'), mid = (F.puddle[0] + F.puddle[1]) / 2;
+    const phases = (n: number, each?: () => void) => { const seen = new Set<string>(); for (let i = 0; i < n; i++) { r.frame({}); seen.add(rings().now[0].phase); each?.(); } return seen; };
+    r.safe = true;
+    put(r, F.puddle[0] - 90, F.ground - 2);
+    assert.ok(phases(400).has('hang'), 'the sea out: rings, then up');
+    assert.ok(Number.isNaN(rings().now[0].look));
+    seaIn(r);
+    r.safe = false;
+    const before = r.p.hp;
+    let top = 0, look = 0;
+    const seen = phases(600, () => { r.p.x = mid; r.p.y = F.ground + 6; r.p.vx = r.p.vy = 0; top = Math.max(top, rings().now[0].top); look = Math.max(look, rings().now[0].look || 0); });
+    assert.deepEqual([...seen], ['quiet'], 'nothing stirs');
+    assert.equal(top, 0);
+    assert.equal(r.p.hp, before, 'and nothing bites');
+    assert.ok(look > 5, 'it looked up, once: its look has run out and does not come again');
+    const again = new RealPlay(LOW_TOY, 1), now = piece<{ now: Array<{ phase: string }> }>(again, 'rings').now[0], seen2 = new Set<string>();
+    again.safe = true;
+    put(again, F.puddle[0] - 90, F.ground - 2);
+    for (let i = 0; i < 400; i++) { again.frame({}); seen2.add(now.phase); }
+    assert.ok(seen2.has('hang'), 'at the next start it lives there again');
+  }, flats((t, L) => { delete (t.moves[0] as { mud?: unknown }).mud; L.beats[0].rings = [{ at: (F.puddle[0] + F.puddle[1]) / 2, up: 'piranha' }]; }));
 });
 
 test('the level check and the bots see the same: a puddle is water that costs, then nothing', () => {

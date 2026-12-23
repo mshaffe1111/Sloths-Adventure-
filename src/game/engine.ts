@@ -33,6 +33,7 @@ import { SectionTrack } from './sectionTrack.ts';
 import { isGen2Stage } from './gen2/game.ts';
 import { maxGap, softFallStage, TIP_SAY_S } from './gen2/pipeline.ts';
 import { doorFloor, drawDoorPlate, onDoorFloor } from './sanctuaryDoor.ts';
+import { dotAwayAt, dotOffBy } from './dotAway.ts';
 import { MODES, reached, travelSpan, type TravelMode } from './stageModes.ts';
 import { metBarOf, routeBarOf, type MetBar, type RouteBar } from './routeBar.ts';
 import { postMoments } from './post.ts';
@@ -219,7 +220,7 @@ import { roomBox, tipText } from './puzzleKit.ts';
 import { dotText, isStoryRow } from './dotLines.ts';
 import { DotLog } from './dotRecord.ts';
 import { FALLS } from './waterfalls.ts';
-import { drawCheckpointArt, GATE_H, setWaterSinks } from './stageArt.ts';
+import { drawCheckpointArt, GATE_H, gateWidth, setWaterSinks } from './stageArt.ts';
 import { drawW4Bush } from './w4Art.ts';
 import { camAnchor, newRideCam, RIDE_CAM, rideLanding, rideStep, rideView, hurtFocus, shelterFrame, shelterRoof, camLook, camRun, CAM, FRAME, framing, RUN, runOffset, snapCam, HUD_BAND, landingAhead, landingBox, REST_LAND, restFrame, showBoth, swingWideTarget, swingWideEase, SWING_CAM, swingHeroBox, AHEAD, underHud, keepHeroX, HERO_KEEP, travelFeet, newRepick, repick, markCam, HERO_HEAD, focusY, focusHero, nearAcross, WORLD_VIEW_H, PORTRAIT_VIEW_W, usualZoom, chaseBack, chaseSpan, TIP_VIEW, camXRange, type Box } from './cameraFollow.ts';
 import { ArrivalWarm, warmStageSheets } from './sheetWarm.ts';
@@ -471,7 +472,7 @@ const SHRINE_LINE: Record<number, string> = {
   3: 'The glowworms light the way out.',
   4: 'Out of the mist, and on.',
   5: 'Still standing. Good.',
-  6: 'Out of the black water.',
+  6: 'Out of the gray.',
   7: 'The old stones let you pass.',
   8: 'One more branch behind you.',
   9: 'Through the heat, and on.',
@@ -629,6 +630,8 @@ export class GameEngine {
   private claw: ClawState | null = null;
   private clawHeld = 0;
   private clawOff = { root: -1, t: 0 };
+  /** the height of the footing he last left (clawMove) */
+  private clawStood = -Infinity;
   private clawFrom: { x: number; y: number } | null = null;
   /** climbable nets (net.ts): held anywhere, climbed any way (updateNet) */
   private nets: Net[] = [];
@@ -3877,7 +3880,7 @@ export class GameEngine {
       // Checkpoints
       for (const cp of this.currentStage.checkpoints ?? []) {
         // (a flag on a shut fig gate's bough waits for the gate to open: never claimed from on or over the shut wood, fieldPlay.ts)
-        if (!cp.reached && !cp.closed && Math.abs(p.x - cp.x) < 70 && p.y > cp.y - 150 && p.y < cp.y + 40 && !this.field?.flagWaits(cp.x, cp.y)) {
+        if (!cp.reached && !cp.closed && Math.abs(p.x - cp.x) < 70 && ((p.y > cp.y - 150 && p.y < cp.y + 40) || (cp.swim && this.swimsUnder(cp))) && !this.field?.flagWaits(cp.x, cp.y)) {
           cp.reached = true;
           recorder.event('checkpoint', Math.round(cp.x));
           // a flag touched while backtracking never replaces a later one (a tall climb goes up, a run goes right, a descent goes down)
@@ -4198,7 +4201,7 @@ export class GameEngine {
           // (a line whose data names the thing it teaches, StageHint.thing: that thing's teach, said once per save on Tips, ENG-CHIME)
           const o: GuideOpts | undefined = h.warn ? WARN_LINE : h.teach ? TEACH_LINE : undefined;
           // (ENG-W6LIGHTS: a lesson of Flicker's, or of anybody's while Dot is away, is said by its speaker)
-          const by = h.story && h.story !== 'Dot' && (h.story === 'Flicker' || this.currentStage.dotAway) ? { who: h.story } : undefined;
+          const by = h.story && h.story !== 'Dot' && (h.story === 'Flicker' || dotOffBy(this.currentStage, p.x)) ? { who: h.story } : undefined;
           this.guide(said, TIP_SAY_S, h.thing || by ? { ...o, ...(h.thing ? { thing: h.thing } : {}), ...by } : o);
         }
         if (h.unless !== undefined) this.waitSaid.push({ unless: h.unless, text: said });
@@ -4557,6 +4560,8 @@ export class GameEngine {
           this.linesTap = this.exitTapDown();
           this.spawnSparkBurst(this.currentStage.exitTotemX, p.y - 30, '#34d399');
           this.addFloatingText(SHRINE_LINE[this.currentStage.config.worldIndex] ?? 'Onward.', p.x, p.y - 60, '#34d399');
+          // (beside the door, never over it or over him in it: drawPopups)
+          { const ft = this.floatingTexts[this.floatingTexts.length - 1], half = gateWidth(this.currentStage.config.worldIndex) / 2 + 8; if (ft) ft.off = { x0: this.currentStage.exitTotemX - half, x1: this.currentStage.exitTotemX + half, top: p.y - GATE_H }; }
         } else {
           // Push player back gently from sealed barrier and show clear reminder
           p.x = this.currentStage.exitTotemX - 35;
@@ -6873,6 +6878,8 @@ export class GameEngine {
   private clawMove(dt: number): boolean {
     const p = this.player, inp = this.input.state, from = this.clawFrom;
     this.clawFrom = { x: p.x, y: p.y };
+    // (the footing he last left, for 'claw-below': none once he has held or swum in something)
+    if (p.grounded) this.clawStood = p.y; else if (p.hanging || p.climbing || p.isVineSwinging || p.swim) this.clawStood = -Infinity;
     // (a root he let go of on purpose never takes him back: not until he has stood, or held something else)
     if (p.grounded || p.climbing || p.isVineSwinging || p.swim || (p.hanging && !this.claw)) this.clawOff.t = 0;
     else this.clawOff.t = Math.max(0, this.clawOff.t - dt);
@@ -6889,6 +6896,8 @@ export class GameEngine {
         for (const r of this.clawRoots) if ((r.id !== this.clawOff.root || this.clawOff.t <= 0) && (this.claw = clawCatch(r, from, p, pad))) break;
         // (Dot's line about it goes as he does it: hanging, he never stands past its spot)
         if (this.claw) this.waterDid(this.clawOff.t === Infinity ? 'claw-next' : 'claw-catch');
+        const held = this.claw && this.clawRoots.find((r) => r.id === this.claw!.root);
+        if (held && this.clawStood > held.y + held.thick) this.waterDid('claw-below');
       }
       if (!this.claw) return false;
       this.clawHeld = 0;
@@ -9186,6 +9195,9 @@ export class GameEngine {
     return this.follow ? lineFaces(this.follow.line, this.follow.stage.covers) : null;
   }
 
+  /** Dot is not by him now, by the story or by the level (dotAway.ts): a find opens without her words */
+  public dotIsAway(): boolean { return dotAwayAt(this.currentStage.config, this.currentStage, this.player.x); }
+
   public guideView(out: GuideView): GuideView {
     const p = this.player;
     const cam = this.camera;
@@ -9193,6 +9205,7 @@ export class GameEngine {
     out.live = !this.isGameOver;
     out.flight = !!this.dotRun;
     out.dotOut = !!this.w4?.dotOut() || !!this.w5?.rude?.dotOut() || !!this.basket?.dotOut(); // (ENG-W5G: or at a ribbon; ENG-W6BASKET: or in a basket with him)
+    out.dotAway = dotOffBy(this.currentStage, p.x);
     out.slide = !!this.slideRun?.sliding;
     out.lostWatch = !!this.currentStage.lostPlaces?.length;
     out.stageId = cfg.id;
@@ -9477,6 +9490,11 @@ export class GameEngine {
     // [ENG-W6TIDE] (a channel in the air: well under its bed he is under it, not in it)
     const w = this.openW?.pool(x, !!this.player.swim || this.openW.wet), over = !!w && this.player.y > w.bottomY + 60;
     return poolAt(this.calmPools(), x) ?? (over ? undefined : w); // (ENG-W6A: a swimmer, or one who leapt out of it, swims in gray too, for the second it gives him)
+  }
+  /** [ENG-W6TIDE] a flag marked `swim` (direct/lay.ts): it stands at the top of the water he is in, and he passes under it, at any depth, swimming or on a floor there */
+  private swimsUnder(cp: { x: number; y: number }): boolean {
+    const p = this.player, w = this.swimWater(p.x);
+    return !!w && p.y > w.surfaceY && p.y < w.bottomY + 8 && cp.y > w.surfaceY - 150 && cp.y < w.surfaceY + 40;
   }
   /** the calm water of this stage (swim.ts): today, the water a puzzle room's raft floats in (6-7's well) */
   private calmPools(): CalmPool[] {
@@ -11347,8 +11365,12 @@ export class GameEngine {
     for (const ft of this.floatingTexts) {
       const half = ctx.measureText(ft.text).width / 2 + 6;
       const x0 = cam.x + half, x1 = cam.x + cam.viewportWidth - half;
-      const x = x0 > x1 ? cam.x + cam.viewportWidth / 2 : Math.max(x0, Math.min(x1, ft.x));
-      let y = Math.max(cam.y + 22, Math.min(cam.y + cam.viewportHeight - 8, ft.y));
+      // (words that keep off a thing stand over it where the view has clear air there, else beside it, where they were first drawn)
+      const off = ft.off;
+      if (off) off.side ??= off.top - cam.y > cam.viewportHeight / 4 ? 0 : off.x0 - half >= x0 ? -1 : off.x1 + half <= x1 ? 1 : 0;
+      const at = !off ? ft.x : off.side ? (off.side < 0 ? off.x0 - half : off.x1 + half) : (off.x0 + off.x1) / 2;
+      const x = x0 > x1 ? cam.x + cam.viewportWidth / 2 : Math.max(x0, Math.min(x1, at));
+      let y = Math.max(cam.y + 22, Math.min(cam.y + cam.viewportHeight - 8, off?.side === 0 ? Math.min(ft.y, off.top - 8) : ft.y));
       if (dotOn && x - half < dot.x + dw && x + half > dot.x - dw && y > dot.y - dh && y - fs < dot.y + dh) y = dot.y - dh - 2;
       for (let k = 0; k < 6; k++) {
         const hit = placed.find((q) => x - half < q.x1 && x + half > q.x0 && Math.abs(y - q.y) < fs + 2);
@@ -13015,7 +13037,7 @@ export class GameEngine {
     // (Dot is away on this level: only its own lines, by their speakers, and the locked exit's; ENG-W6LIGHTS)
     // (nothing is said over the whole climb: ENG-W6STROKE)
     if (this.stroke && this.stroke.back >= 0) return;
-    if (this.currentStage.dotAway && !o?.lock && !(o?.who && o.who !== 'Dot')) return;
+    if (dotOffBy(this.currentStage, this.player.x) && !o?.lock && !(o?.who && o.who !== 'Dot')) return;
     // (the recorder's `dot` moment is logged when she has shown it, takeShown)
     // (the tips just marked sent are kept on the phone once this line has been shown: tipMemory.ts)
     bindSent(text);

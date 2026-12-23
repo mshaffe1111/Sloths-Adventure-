@@ -5,6 +5,7 @@
  * The log, the rock, the golden seed, the leaf curtain, the branches (whole, creaking, snapped), the perch, the earth banks, the moss
  * floor and the root wall. Every draw returns false until the atlas has loaded, and the caller then draws the old shapes.
  */
+import { w6Deck } from './w6Deck.ts';
 import { drawLeafPiece } from './leafSprites.ts';
 import { drawW5, drawW5Trunk } from './w5Art.ts';
 import { drawHungSilk } from './hungSilk.ts';
@@ -1048,6 +1049,15 @@ export function drawBranchArt(ctx: CanvasRenderingContext2D, p: Platform, state:
   if (!protoArtReady()) return false;
   // (a world whose shelves are cut from its own ground sheet: the lip and bank end over the banks' soil, one baked sprite, lipShelf.ts)
   if (state === 'whole' && drawLipShelf(ctx, kitWorld, p)) return true;
+  // (World 6's thin floors are old deck planks, w6Deck.ts: whole or cracked in one picture, cut where a neighbour's begins)
+  if (kitWorld === 6 && state !== 'snapped') {
+    const d = w6Deck(p, state);
+    if (d) {
+      const x0 = Math.max(d.x, p.drawX0 ?? -Infinity), x1 = Math.min(d.x + d.w, p.drawX1 ?? Infinity), k = d.cv.width / d.w;
+      if (x1 > x0) ctx.drawImage(d.cv, (x0 - d.x) * k, 0, (x1 - x0) * k, d.cv.height, x0, d.y, x1 - x0, d.h);
+      return true;
+    }
+  }
   // (a bough that will break, in a world that borrows World 1's log: the dry one, cracked before he stands on it, and its halves)
   const dry = state !== 'whole' && showsBreak(p) && !KIT_FRAMES[kitWorld]?.branchCreak;
   const f = frameOf('branch').f;
@@ -1059,6 +1069,8 @@ export function drawBranchArt(ctx: CanvasRenderingContext2D, p: Platform, state:
   const y = p.y + 2 - (own ? measureFrame(own, 'dry')?.top ?? 0.29 : solidTop(name, 0.29)) * h;
   if (state === 'snapped') {
     const half1 = (n: 'snapL' | 'snapR', w: number, ht: number) => {
+      const deck = kitWorld === 6 ? w6Deck(p, n === 'snapL' ? 'left' : 'right') : null;
+      if (deck) { ctx.drawImage(deck.cv, n === 'snapL' ? 0 : deck.cv.width / 2 - 12, 0, deck.cv.width / 2 + 12, deck.cv.height, -deck.w / 4 - (n === 'snapL' ? 0 : 8), 0, deck.w / 2 + 8, deck.h); return; }
       const d = dry ? dryBough(n) : null;
       if (d) ctx.drawImage(d.img, d.f.x, d.f.y, d.f.w, d.f.h, -w * 0.5, 0, w, ht * 1.3);
       else blit(ctx, n, -w * 0.5, 0, w, ht * 1.3);
@@ -1256,6 +1268,23 @@ export interface BankOpen {
   underside?: boolean;
   /** a higher bank stands against this side (GAPS_MENDED's worlds): the lip's band goes over into the earth there (groundPaint.ts earthBack) */
   wallL?: boolean; wallR?: boolean;
+  /** [ENG-W6TIDE] a closed side with open air beside it for a way down: under a piece that hangs from it, to the next one or the floor (nooks) */
+  nookL?: ReadonlyArray<readonly [number, number]>; nookR?: ReadonlyArray<readonly [number, number]>;
+}
+/** [ENG-W6TIDE] the open stretches [from, to] down bank p's side, between what hangs on it and what lies at its foot. A side was open or closed, whole: under
+ *  a hanging piece the wall came down as one ruler line, 6-4's two ends. Only in a stage with an hour of its own (World 6) */
+function nooks(p: Platform, banks: readonly Platform[], side: 'l' | 'r'): Array<readonly [number, number]> | undefined {
+  const at = banks.filter((q) => q !== p && !q.soil && Math.abs(side === 'l' ? q.x + q.width - p.x : p.x + p.width - q.x) < 2 && q.y + q.height > p.y).sort((a, b) => a.y - b.y), out: Array<readonly [number, number]> = [];
+  let foot = Infinity;
+  for (const q of at) { if (q.y - foot >= SOIL_ROOM) out.push([foot, q.y]); foot = foot === Infinity ? q.y + q.height : Math.max(foot, q.y + q.height); }
+  return out.length ? out : undefined;
+}
+/** how far the wall stands back from its line in such a stretch, `y` between a and b: broken earth, never a ruler; none where it meets the piece over it and
+ *  where the floor's sand meets it */
+function nookIn(y: number, a: number, b: number, x: number): number {
+  const s = (u: number) => { const k = Math.max(0, Math.min(1, u)); return k * k * (3 - 2 * k); };
+  const n = 0.5 + 0.26 * Math.sin(y / 23 + x) + 0.16 * Math.sin(y / 9.1 + x * 1.7) + 0.08 * Math.sin(y / 4.3 + 0.6);
+  return (8 + 16 * n) * s((y - a) / 26) * s((b - y) / 22);
 }
 
 /** room for him under a bank: his collider's height (engine.ts, 48) */
@@ -1341,7 +1370,12 @@ export function soilOutline(w: number, p: Platform, open: BankOpen, viewBottom: 
     const x = right ? p.x + p.width : p.x, d = right ? 1 : -1;
     if (!(right ? open.right : open.left)) {
       const run = (right ? open.underR : open.underL) ?? 0, to = right ? open.footR : open.footL;
-      const own: Array<[number, number]> = [[x + d, soilTop], [x + d, bottom]];
+      const own: Array<[number, number]> = [[x + d, soilTop], [x + d, bottom]], nook = right ? open.nookR : open.nookL;
+      if (nook) {
+        const line: Array<[number, number]> = [[x + d, soilTop]];
+        for (const [a, b] of nook) { const y0 = a - UNDER_WOB, y1 = b - 16; line.push([x + d, y0]); for (let y = y0 + 4; y < y1; y += 4) line.push([x - d * nookIn(y, y0, y1, x), y]); line.push([x + d, y1]); }
+        return [...line, [x + d, bottom]];
+      }
       if (!run || to === undefined || to <= soilTop || to >= (open.underside ? foot - UNDER_CORNER : bottom)) return own;
       return [[x + d * run, soilTop], [x + d * run, to], [x + d, to], [x + d, bottom]];
     }
@@ -2443,6 +2477,7 @@ export function bankOpen(p: Platform, banks: readonly Platform[], sig = bankSig(
     if (!open.right && banks.some((q) => q !== p && q.y < p.y - 2 && Math.abs(p.x + p.width - q.x) < 2)) open.wallR = true;
   }
   // (the lip runs further than LIP_UNDER only with earth behind it)
+  if (skyHour()) { if (!open.left) open.nookL = nooks(p, banks, 'l'); if (!open.right) open.nookR = nooks(p, banks, 'r'); }
   open.underL = Math.min(lipUnder(p, banks, false), open.footL === undefined ? LIP_UNDER : Infinity);
   open.underR = Math.min(lipUnder(p, banks, true), open.footR === undefined ? LIP_UNDER : Infinity);
   // (R-165.441: open space under it down to a lower bank: its soil stops at its own bottom, over a painted underside)

@@ -68,7 +68,7 @@ export interface OpenWaterRow {
   /** petals in it and over it (feet-high points): a curve to swim along */
   petals?: ReadonlyArray<readonly [number, number]>;
   /** ROOTS HE CAN STAND ON in it (World 6's painted root shelf, its stilts going down into the water): climbed out onto by swimming into them,
-   *  or swum under; `up` px over the water (at most SWIM.climbOut) */
+   *  or swum under; `up` px over the water (at most SWIM.climbOut; over plain gray, where nobody swims, ROOT_TALL) */
   roots?: ReadonlyArray<{ x0: number; x1: number; up: number }>;
   /** pictures standing in it, behind him: World 6's root arches, cattails, posts (w6StiltArt.ts StiltDecor); nothing in them touches him */
   dress?: readonly StiltDecor[];
@@ -83,6 +83,8 @@ export const poolOf = (r: OpenWaterRow): CalmPool => ({ x0: r.x0, x1: r.x1, surf
 
 /** a root's wood goes this far under the water (px): solid, from its top down; the rest of it, its stilts, is a picture */
 export const ROOT_UNDER = 30;
+/** how high over plain gray a root may stand on its long legs (px; the narrow root's picture reaches 229 under its top at its narrowest) */
+export const ROOT_TALL = 190;
 
 /** the mud may come at most at this share of his swim, and a way out is never further than this ahead of anywhere in it (px) */
 export const MUD_MAX = 0.4;
@@ -121,7 +123,9 @@ export function waterFaults(rows: readonly OpenWaterRow[], platforms: readonly P
       // (ENG-W6A: low roots standing in it, to hop along)
       for (const q of r.roots ?? []) {
         if (q.x0 < r.x0 + 40 || q.x1 > r.x1 - 40) bad.push(`${name}: its root at x ${q.x0} is not in it, 40 px or more from its ends`);
-        if (!(q.up >= GRAY_LOW && q.up <= SWIM.climbOut)) bad.push(`${name}: its root at x ${q.x0} is ${q.up} px over the water: ${GRAY_LOW} to ${SWIM.climbOut}`);
+        // (where nobody swims it may stand on long legs; where he can, no higher than he climbs out)
+        const most = swimsGray(r, rows) ? SWIM.climbOut : ROOT_TALL;
+        if (!(q.up >= GRAY_LOW && q.up <= most)) bad.push(`${name}: its root at x ${q.x0} is ${q.up} px over the water: ${GRAY_LOW} to ${most}`);
         if (q.x1 - q.x0 < 90) bad.push(`${name}: its root at x ${q.x0} is under 90 px wide`);
       }
       if (!swimsGray(r, rows)) return;
@@ -168,6 +172,8 @@ export function waterFaults(rows: readonly OpenWaterRow[], platforms: readonly P
   return bad;
 }
 
+/** what the view moved, as the stage lays it: a petal deep in the water, a root it walls to its bed (ENG-W6MUD) */
+export const asLaid = <T extends object>(q: T): T => (q as { laid?: T }).laid ?? q;
 /**
  * a stage as the level check and the route read it (levelCheck.ts validateStage, tools/inspect/route.ts): clear water deep enough to swim is a
  * FLOOR lying at its top, for he goes anywhere in it, climbs out of it onto any bank or root, and leaps from it; its bed is no floor, and a
@@ -176,6 +182,8 @@ export function waterFaults(rows: readonly OpenWaterRow[], platforms: readonly P
  */
 export const DECK = 29;
 const DECK_ID = 900000;
+/** a floor of the view alone, the top of a clear water */
+export const isDeck = (p: { id: number }): boolean => p.id >= DECK_ID;
 export function swimView<S extends { openWater?: OpenWaterRow[]; platforms: Platform[]; collectibles: Array<{ x: number; y: number }> }>(stage: S): S {
   const rows = stage.openWater ?? [], clear = rows.filter((r) => r.kind === 'clear' || swimsGray(r, rows));
   if (!clear.length) return stage;
@@ -198,14 +206,14 @@ export function swimView<S extends { openWater?: OpenWaterRow[]; platforms: Plat
   const under = (c: { x: number; y: number }) => clear.find((r) => c.x > r.x0 && c.x < r.x1 && c.y > r.y - 20 && c.y < r.bed);
   // (a root he swims under is a wall to a walker on that floor: over it, never under)
   const rootIn = (p: Platform) => (p.type !== 'solid' ? undefined : clear.find((r) => p.y <= r.y && p.y + p.height > r.y && p.y + p.height < r.bed && p.x < r.x1 && p.x + p.width > r.x0));
-  const plats = stage.platforms.filter((p) => !beds.has(p)).map((p) => { const r = rootIn(p); return r ? { ...p, height: r.bed - p.y } : p; });
+  const plats = stage.platforms.filter((p) => !beds.has(p)).map((p) => { const r = rootIn(p); return r ? { ...p, height: r.bed - p.y, laid: p } : p; });
   return {
     ...stage, platforms: [...plats, ...decks],
     collectibles: stage.collectibles.map((c) => {
       const r = under(c);
       if (!r) return c;
       const root = stage.platforms.find((p) => rootIn(p) && c.x > p.x - 20 && c.x < p.x + p.width + 20);
-      return { ...c, x: root ? (c.x < root.x + root.width / 2 ? root.x - 30 - (c.x - root.x) : root.x + root.width + 30 + (root.x + root.width - c.x)) : c.x, y: r.y - 10 };
+      return { ...c, x: root ? (c.x < root.x + root.width / 2 ? root.x - 30 - (c.x - root.x) : root.x + root.width + 30 + (root.x + root.width - c.x)) : c.x, y: r.y - 10, laid: c };
     }),
   };
 }

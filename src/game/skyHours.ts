@@ -18,6 +18,8 @@ export interface SkyHour {
   pale?: number;
   edge: Rgba;
   wood: Rgba;
+  /** in a dark hour: how much of the edge's light a marked root (clawRoot.ts) keeps over all of it, 0..1: the way on is the lightest wood in the picture */
+  mark?: number;
   /** the world's own fireflies drift in this hour (scenery.ts): at dusk and under the shut roof. By day there are none, and at night the only ones are those a level lays */
   flies?: true;
   /** behind Pokey, soft (scenery.ts lanePool): light at every hour, so he is the dark shape on it and never stands in a smudge */
@@ -67,6 +69,7 @@ export const SKY_HOURS: Readonly<Record<string, SkyHour>> = {
     sand: ['#e6c2d8', '#cfa0c0', '#a87aa0', '#7c567c'],
   },
   w6night: {
+    mark: 0.16,
     sun: '#dce9ff',
     earth: [40, 58, 92, 0.46], edge: [138, 178, 226, 0.4], wood: [76, 100, 138, 0.46], pool: { col: '#9cc0f0', a: 0.22 },
     flag: 0.62,
@@ -93,6 +96,7 @@ export const SKY_HOURS: Readonly<Record<string, SkyHour>> = {
     sand: ['#ffeab8', '#f4d08e', '#d6aa6a', '#a9824e'],
   },
   w6roof: {
+    mark: 0.24,
     sun: '#fff8d2',
     flag: 0.62,
     flies: true, earth: [36, 74, 54, 0.44], edge: [134, 214, 160, 0.36], wood: [74, 110, 86, 0.44], pool: { col: '#a8ecc4', a: 0.22 },

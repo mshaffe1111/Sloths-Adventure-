@@ -16,7 +16,7 @@ import { layDirect, type DirectLayout } from './direct/lay.ts';
 import { threadFixtureConfig, threadFixtureFor, threadFixtureLevel } from './threadFixtureStage.ts';
 import { HERD_TOY, herdRow, herdToyLayout, NEIGHBOURS_TOY, neighboursRow, neighboursToyLayout } from './direct/herdHarness.ts';
 import { ARCH_UP, archSpare, BREATH, breathAt, BREATHES, COMING, onto as onto_, HERD, HERD_NEAR, HERD_OVER, HERD_RUNS, HERON, herdPlan, HOLD, leftOf, newBack, NO_JUMP, shiverOf, TWO_BACKS, WAIT_MOST, warnOf, WHO, YAWN, YAWNED, type HerdRow, type NeighbourRow, type Who } from './neighbours.ts';
-import { drawArch, drawBreath, drawNeighbour, neighbourWaterline, type NeighbourLook } from './neighboursArt.ts';
+import { drawArch, drawBeside, drawBreath, drawFar, drawFlight, drawNeighbour, neighbourWaterline, type NeighbourLook } from './neighboursArt.ts';
 import { NEIGHBOUR_FRAMES } from './neighboursAtlasData.ts';
 import type { HerdRun, Neighbour, NeighboursPiece } from './pieces/neighboursPiece.ts';
 import { HANG_DROP, HAND_REACH } from './rope.ts';
@@ -160,8 +160,10 @@ test('one that comes up under a swimmer takes him up on her back; a swimmer clim
     const t = run(r, 6, {}, () => { jump = Math.max(jump, Math.abs(r.p.y - y)); y = r.p.y; return q.b.on; });
     assert.ok(t < WAIT_MOST && r.p.grounded && !r.p.swim, `on her back after ${t.toFixed(1)} s`);
     assert.ok(jump < 12, `lifted, never snapped (${jump.toFixed(1)} px in a frame)`);
-    put(r, q.b.x - 200, q.b.y + 40); run(r, 0.3);
-    assert.ok(run(r, 3, { right: true }, () => r.p.grounded && r.p.y < q.b.y) < 3, 'he climbs out onto her');
+    // (from her far side, in the water: on this side 200 px off her is the bank's earth)
+    put(r, q.b.x + 200, q.b.y + 40); run(r, 0.3);
+    assert.ok(r.p.swim, 'he swims, off her');
+    assert.ok(run(r, 3, { left: true }, () => r.p.grounded && r.p.y < q.b.y) < 3, 'he climbs out onto her');
   });
 });
 
@@ -612,6 +614,7 @@ test('every picture there is for every state, no number of it wild; and the live
     assert.doesNotThrow(() => { drawNeighbour(ctx, b, L, 3.3); neighbourWaterline(ctx, b, L, 3.3); drawBreath(ctx, b, 260, air, 0.5, 3.3); }, `${who} ${phase}`);
   }
   assert.doesNotThrow(() => drawArch(ctx, 500, 600, 784));
+  for (let t = 0; t < 12; t += 0.31) assert.doesNotThrow(() => { drawFar(ctx, 0, 5000, 784, 1000, 2000, 40 * t, 1, t); drawBeside(ctx, 0, 5000, 784, 1000, 2000, 40 * t, 1, t); drawFlight(ctx, 784, 1000, 1440, t); });
   for (const [n, f] of Object.entries(NEIGHBOUR_FRAMES)) { used.add(n); assert.ok(f.w > 0 && f.h > 0 && f.gw > 0 && f.x + f.w <= 2048 && f.y + f.h <= 4096, n); }
   for (const who of ['manatee', 'calf', 'turtle', 'caiman', 'heron']) assert.ok([...used].some((n) => n.startsWith(`${who}-calm`)) && [...used].some((n) => n.startsWith(`${who}-wide`)), who);
   for (const w of ['neighbours', 'herd']) assert.equal(threadFixtureConfig(w), null);

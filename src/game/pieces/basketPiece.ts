@@ -199,7 +199,9 @@ export class BasketPiece implements StagePiece {
       r.clock = 0;
       if (this.worn && p.grounded) this.back = { x: p.x, y: p.y, basket: this.worn, row: r };
     } else if (p.x < w.x0 - LEAVES || p.x > w.x1 + LEAVES) { this.rest(r); return; }
-    r.clock += dt;
+    // (out past the end nobody can catch him: no new ears go up for him there, nor her cheeks, which we have taught him mean freeze. The clock waits at the
+    //  very end of the free time: back inside, the ears are the first thing he gets. DIRECT-65)
+    if (!(p.x > w.x1 && r.phase === 'free' && lookAt(r.clock + dt, r.t).phase === 'ears')) r.clock += dt;
     if (w.breaks !== undefined && this.worn && p.x >= w.breaks && p.grounded) { this.burst(r, host); return; }
     const was = r.phase, now = lookAt(r.clock, r.t);
     r.phase = now.phase; r.s = now.s; r.u = now.u; r.since = now.since;

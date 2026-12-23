@@ -19,7 +19,7 @@ import { layDirect, type DirectLayout } from './direct/lay.ts';
 import { threadFixtureConfig, threadFixtureFor, threadFixtureLevel } from './threadFixtureStage.ts';
 import { LEAF_WORDS, PULL_TOY, pullToyLayout, ROOF_TOY, roofToyLayout } from './direct/roofLeafHarness.ts';
 import { catches, goesAt, holdsFor, letGo, PULL, ROOF, ROOF_MOMENTS, shutsIn, type InDark, type RoofLeafRow } from './roofLeaf.ts';
-import { paintRoof, ROOF_FRAMES, type RoofFrame } from './roofLeafArt.ts';
+import { paintRoof, pic, ROOF_FRAMES, type RoofFrame } from './roofLeafArt.ts';
 import type { RoofLeafPiece } from './pieces/roofLeafPiece.ts';
 import type { OpenWaterPiece } from './pieces/openWaterPiece.ts';
 import { waysOut } from './openWater.ts';
@@ -272,7 +272,7 @@ test('the rows: every bad one throws, in words; the toys are right on both setti
   for (const s of BOTH) assert.doesNotThrow(build((r) => { r.vine.x = 1320; r.light.x = 1020; }, s), s);
   const wide = (L: DirectLayout) => { const b = L.beats[0]; b.floors![1].x1 = b.floors![2].x0 = 2200; (b.water![0] as { x1: number }).x1 = 2200; };
   const bad: Array<[RegExp, (r: R, L: DirectLayout, d: InDark[]) => void]> = [
-    [/a leaf is light, heavy or stuck, not 'big'/, (r) => (r.kind = 'big' as never)],
+    [/a leaf is light, heavy, stuck or shut, not 'big'/, (r) => (r.kind = 'big' as never)],
     [/its vine is 100 px long, under 140/, (r) => (r.vine.top = 580)],
     [/no gray water where its light falls/, (r) => (r.light.x = 300)],
     [/is 80 px a side: under 100/, (r) => (r.light.r = 80)],
@@ -286,6 +286,7 @@ test('the rows: every bad one throws, in words; the toys are right on both setti
     [/only a leaf that sticks has anybody to pull it/, (r) => (r.pull = ['heron', 'turtle'])],
     [/a leaf that sticks needs 2 to 6 to pull it/, (r) => { r.kind = 'stuck'; r.pull = ['heron']; }],
     [/nobody is called 'whale'/, (r) => { r.kind = 'stuck'; r.pull = ['heron', 'whale' as never]; }],
+    [/nobody is called 'otter' who pulls/, (r) => { r.kind = 'stuck'; r.pull = ['heron', 'otter']; }],
     [/they who pull have nowhere to stand: a root or a bank behind its vine, from x 540 to 704/, (r) => { r.kind = 'stuck'; r.vine.x = 760; r.vine.foot = 690; r.pull = ['heron', 'turtle']; }],
     [/cannot swim out of the gray in time/, (r, L) => { wide(L); r.vine.x = 700; r.light.x = 760; r.light.r = 700; r.light.last = 1400; }],
     [/he cannot fly to its vine from the one before it, at x 700: 500 px apart and its foot 10 px lower/, (r, L) => { wide(L); L.beats[0].water![0] = { ...L.beats[0].water![0], roots: [{ x0: 1130, x1: 1290, up: 22 }] }; r.vine.x = 700; r.light = { x: 900, r: 260, last: 1160 }; L.beats[0].roofLeaves!.push({ kind: 'light', vine: { x: 1200, top: 400, foot: 690 }, light: { x: 1250, r: 200 } }); }],
@@ -293,6 +294,8 @@ test('the rows: every bad one throws, in words; the toys are right on both setti
     [/two roof leaves are called 'a'/, (r, L) => { r.id = 'a'; L.beats[0].roofLeaves!.push({ ...r, vine: { ...r.vine, x: 300 } }); }],
     [/it is not said once 'roof:flew:b' has come/, (r, L) => { r.id = 'a'; L.beats[0].says = [{ x: 100, text: 'Flick!', unless: 'roof:flew:b' }]; }],
     [/two leaves that stick/, (r, L) => { r.kind = 'stuck'; r.pull = ['heron', 'turtle']; L.beats[0].roofLeaves!.push({ ...r, vine: { ...r.vine, x: 300 }, light: { x: 860, r: 240 } }); }],
+    [/a leaf that stays shut when all the others open needs one that sticks/, (r, L) => L.beats[0].roofLeaves!.push({ kind: 'shut', vine: { x: 1000, top: 200, foot: 480 }, light: { x: 1100, r: 150 } })],
+    [/only a leaf that sticks has anybody to pull it/, (r) => { r.kind = 'shut'; r.pull = ['heron', 'turtle']; }],
     [/no light ever falls there, so nobody ever sees it/, (_r, _L, d) => d.push({ who: 'turtle', x: 300, y: 770 })],
     [/somebody in the dark at x 860: nobody is called 'whale'/, (_r, _L, d) => d.push({ who: 'whale' as never, x: 860, y: 770 })],
   ];
@@ -301,6 +304,106 @@ test('the rows: every bad one throws, in words; the toys are right on both setti
   assert.doesNotThrow(build((r, L) => { wide(L); L.beats[0].water![0] = { ...L.beats[0].water![0], roots: [{ x0: 1130, x1: 1290, up: 22 }] }; r.vine.x = 700; r.light = { x: 900, r: 260, last: 1160 }; L.beats[0].roofLeaves!.push({ kind: 'light', fresh: true, vine: { x: 1200, top: 400, foot: 690 }, light: { x: 1250, r: 200 } }); }));
   for (const [id, lay] of [[ROOF_TOY, roofToyLayout], [PULL_TOY, pullToyLayout]] as const) for (const s of BOTH) { setDifficulty(s); assert.deepEqual(validateStage(layDirect(threadFixtureLevel(id), lay(s), s)).errors, [], `${id} ${s}`); }
   assert.ok(Object.values(LEAF_WORDS).length);
+});
+
+/** a page's canvas that says what it is asked to draw: each picture's box as it lands, through every move, turn and stretch */
+type Mat = [number, number, number, number, number, number];
+interface Drawn { of: unknown; x0: number; x1: number; y0: number; y1: number }
+const pencil = (into: Drawn[]): CanvasRenderingContext2D => {
+  let m: Mat = [1, 0, 0, 1, 0, 0];
+  const kept: Mat[] = [], mul = (n: Mat): Mat => [m[0] * n[0] + m[2] * n[1], m[1] * n[0] + m[3] * n[1], m[0] * n[2] + m[2] * n[3], m[1] * n[2] + m[3] * n[3], m[0] * n[4] + m[2] * n[5] + m[4], m[1] * n[4] + m[3] * n[5] + m[5]];
+  const does: Record<string, (...a: number[]) => void> = {
+    save: () => kept.push(m), restore: () => { m = kept.pop() ?? m; }, translate: (x, y) => { m = mul([1, 0, 0, 1, x, y]); }, scale: (x, y) => { m = mul([x, 0, 0, y, 0, 0]); },
+    rotate: (a) => { m = mul([Math.cos(a), Math.sin(a), -Math.sin(a), Math.cos(a), 0, 0]); }, transform: (...n) => { m = mul(n as Mat); },
+    drawImage: (of, ...n) => { const [x, y, w, h] = n.slice(-4), at = [[x, y], [x + w, y], [x, y + h], [x + w, y + h]].map(([p, q]) => [m[0] * p + m[2] * q + m[4], m[1] * p + m[3] * q + m[5]]); into.push({ of, x0: Math.min(...at.map((q) => q[0])), x1: Math.max(...at.map((q) => q[0])), y0: Math.min(...at.map((q) => q[1])), y1: Math.max(...at.map((q) => q[1])) }); },
+  };
+  return new Proxy({ globalAlpha: 1 } as Record<string, unknown>, { get: (o, k) => does[k as string] ?? o[k as string] ?? (() => ({})), set: (o, k, v) => { o[k as string] = v; return true; } }) as unknown as CanvasRenderingContext2D;
+};
+/** with canvases that can be told apart, for as long as `run` */
+const withCanvas = (run: () => void) => {
+  const real = document.createElement;
+  (document as { createElement: unknown }).createElement = () => { const c = { width: 0, height: 0 } as Record<string, unknown>, g: object = new Proxy({}, { get: () => () => ({ addColorStop: () => {} }), set: () => true }); c.getContext = () => g; return c; };
+  try { run(); } finally { (document as { createElement: unknown }).createElement = real; }
+};
+test('A VINE IS ATTACHED: no roof vine\'s top is ever seen, on either way of holding the phone, however wide the view, shut, open, sinking or at noon; and its leaf\'s stalk is wound round it', () => {
+  withCanvas(() => {
+    for (const s of BOTH) for (const id of [ROOF_TOY, PULL_TOY]) toy(id, s, (t) => {
+      const { r, e, q } = t;
+      const vine = pic('vine'), tie = pic('tie');
+      let seen = 0;
+      const look = (at: string) => q.leaves.forEach((L, i) => {
+        const v = r.stage.vines.find((o) => o.id === L.vineId)!;
+        for (const [w, h] of [[390, 844], [844, 390], [360, 640], [932, 430]]) for (const zoom of [1.1, 0.89, 0.68, 0.45]) for (const up of [0.3, 0.6, 0.9]) {
+          const view = { x: L.vine.x - w / zoom / 2, y: v.bottomY - (h / zoom) * up, w, h, zoom }, into: Drawn[] = [], here = `${id} ${s} ${at}, leaf ${i}, ${w}x${h} at ${zoom}`;
+          q.draw(pencil(into), 'world', { ...e.pieceHost, player: r.p, view } as unknown as PieceHost);
+          const cuts = into.filter((c) => c.of === vine && c.x0 < L.vine.x && c.x1 > L.vine.x).sort((a, b) => a.y0 - b.y0);
+          assert.ok(cuts.length > 0, `${here}: its vine is drawn`);
+          assert.ok(cuts[0].y0 <= view.y, `${here}: the vine's top is a cut end, ${Math.round(cuts[0].y0 - view.y)} px inside the picture`);
+          for (let k = 1; k < cuts.length; k++) assert.ok(cuts[k].y0 <= cuts[k - 1].y1 + 0.01, `${here}: a gap in the vine at ${cuts[k - 1].y1}`);
+          assert.ok(cuts[cuts.length - 1].y1 >= v.bottomY, `${here}: it reaches down to his hands`);
+          const knot = into.find((c) => c.of === tie && c.x0 < L.vine.x && c.x1 > L.vine.x);
+          if (q.now[i].done === false && L.vine.top > view.y + 60 && L.vine.top + 90 < view.y + h / zoom) { seen++; assert.ok(knot && knot.y0 < v.topY + 30 && knot.y1 > v.topY - 30, `${here}: the leaf's stalk is not wound round its vine`); }
+        }
+      });
+      look('shut');
+      for (const i of q.leaves.keys()) if (q.leaves[i].kind !== 'shut') { hang(t, i); run(r, 0.4); look('sinking'); run(r, 1.2); look('open'); }
+      run(r, 9);
+      look('at the end');
+      assert.ok(seen > 40, `${id} ${s}: the knot was looked for ${seen} times`);
+    });
+  });
+});
+
+test('ALL BUT ONE: when everybody pulls the whole roof opens, every leaf in it, for good; one never: it shakes when he is by it, and holds, the gray and the dark still under it, whatever he does', () => {
+  for (const s of BOTH) toy(PULL_TOY, s, (t) => {
+    const { r, e, q } = t, one = q.leaves.findIndex((L) => L.kind === 'shut'), L = q.leaves[one], big = q.leaves.findIndex((o) => o.kind === 'stuck');
+    assert.ok(one >= 0 && L.id === 'one');
+    const under = () => { for (let x = L.light.x - L.light.r; x <= L.light.x + L.light.r; x += 30) assert.ok(!e.openW.litAt(x), `${s}: gray at ${x}`); };
+    // (before: he hangs on it, and it holds)
+    under();
+    hang(t, one);
+    run(r, 4, {}, () => assert.equal(q.now[one].k, 0));
+    under();
+    r.frame(FLICK);
+    run(r, 0.1);
+    assert.ok(!r.p.isVineSwinging, `${s}: it does not keep him: a flick, and he is off`);
+    assert.ok(!e.moments.includes(ROOF_MOMENTS.stays), 'nothing to say of it yet');
+    hang(t, big);
+    run(r, 9);
+    assert.ok(q.now[big].done);
+    q.leaves.forEach((o, i) => { assert.equal(q.now[i].k, i === one ? 0 : 1, `${s}: leaf ${i} (${o.kind})`); if (i !== one) assert.ok(e.openW.litAt(o.light.x), `${s}: noon under leaf ${i}`); });
+    run(r, 8);
+    q.leaves.forEach((_, i) => assert.equal(q.now[i].k, i === one ? 0 : 1, `${s}: and for good`));
+    under();
+    assert.ok(!e.moments.includes(ROOF_MOMENTS.stays), `${s}: he is not there to see it`);
+    Object.assign(r.p, { x: L.vine.x - 420, y: L.waterY - 14, vx: 0, vy: 0, isVineSwinging: false, grounded: true });
+    run(r, 0.5);
+    assert.ok(e.moments.includes(ROOF_MOMENTS.stays) && e.moments.includes(`${ROOF_MOMENTS.stays}:one`), `${s}: it shakes as he comes to it`);
+    hang(t, one);
+    run(r, 5, {}, () => assert.equal(q.now[one].k, 0));
+    under();
+    q.respawn(e.pieceHost);
+    assert.equal(q.now[one].k, 0);
+    under();
+  });
+});
+
+test('the lunch bell after noon: everybody who pulled takes one step back, away from the vine, once; before it, and with no bell, nobody does', () => {
+  withCanvas(() => toy(PULL_TOY, 'normal', (t) => {
+    const { r, e, q } = t, big = q.leaves.findIndex((o) => o.kind === 'stuck'), L = q.leaves[big], who = ['heron', 'turtle', 'calf', 'manatee'] as const;
+    const at = () => { const into: Drawn[] = [], view = { x: L.vine.x - 600, y: L.vine.top - 100, w: 1300, h: 800, zoom: 1 }; q.draw(pencil(into), 'front', { ...e.pieceHost, player: r.p, view } as unknown as PieceHost); return who.map((n) => { const c = into.find((o) => o.of === pic(n) || (n === 'calf' && o.of === pic(n, 1))); assert.ok(c, `${n} is drawn`); return (c.x0 + c.x1) / 2; }); };
+    hang(t, big);
+    run(r, 12);
+    const was = at();
+    run(r, 3);
+    at().forEach((x, i) => assert.ok(Math.abs(x - was[i]) < 1, `${who[i]} waits`));
+    e.moments.push('bell');
+    run(r, 1);
+    const now = at();
+    now.forEach((x, i) => assert.ok(Math.abs(x - L.vine.x) - Math.abs(was[i] - L.vine.x) > 12, `${who[i]} steps back: ${Math.round(x - was[i])} px`));
+    run(r, 3);
+    at().forEach((x, i) => assert.ok(Math.abs(x - now[i]) < 1, `${who[i]}: one step`));
+  }));
 });
 
 test('it draws with no gradient, filter or clip in a frame, and few pictures; every picture paints; the live game has none of it', () => {
