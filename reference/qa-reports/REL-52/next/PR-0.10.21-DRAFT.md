@@ -39,7 +39,7 @@ Five new hand-made stages. They take the place of the old 5-5 to 5-9, which are 
 
 ## Known, and left for later
 - **5-5 is a little rougher than before.** Held upright, 5-5 draws about a quarter slower than 4-3 for the few seconds in which the gold turns to dusk; the level as a whole is level with 4-3. It is first after
-  this release. (The lead's words, from REL-51's readings on `d9f4d8650`)
+  this release. (REL-51, `d9f4d8650`: that stretch 1.29 / 1.22 of 4-3, middle frame / slowest twentieth; the whole level 1.04 / 1.08, and 1.00 / 1.12 in a second walk; our bar is 1.2)
 - **The longest single stop on each level**, the most time between two pictures, new level against the live one (REL-51, `d9f4d8650`):
 
   | | upright, new / live | sideways, new / live |
@@ -49,7 +49,10 @@ Five new hand-made stages. They take the place of the old 5-5 to 5-9, which are 
   | 5-7 | 100 / 67 | 83 / 83 |
   | 5-8, 5-9, 4-3 | [FILL: REL-51] | [FILL: REL-51] |
 
-- **5-4's memory**, upright: 396 MB of decoded pictures at the most, the live game 412. Our own rule is 300. (REL-51, `d9f4d8650`)
+  A stop of 167 ms near 5-7's top, read on an earlier version, is gone.
+
+- **5-4's memory**, upright, pictures really unpacked: 334 MB while playing, and 396 for about a second and a half as the dusk comes in. The live game: 350, then 412 to the end. Better than live, still over our
+  own rule of 300. (REL-51, `d9f4d8650`)
 - **How hard the five are.** In our test plays with a child's thumb, 5-6 cost the most hearts (2 to 4 on Normal), the other four 0 or 1; no lives were lost. (READ-2, the page's own touch input, `852382d71`, three
   plays a level.)
 - **5-9, room 6: the pot tips fast for a small child.** Left for after this release. (REPORTED by the lead)
