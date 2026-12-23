@@ -563,6 +563,18 @@ function nearestY(m: Moon, x: number): number {
   return d < 400 ? best : m.y;
 }
 
+/** the great flower shines from within (the lead, 12-23): a glow at its heart, laid over the night's own wash, which grays its white; it is gone before
+ *  the petals end, so there is no ring round it */
+export function drawMoonHeart(ctx: Ctx, run: W5Moon, t: number, cam: { x: number; y: number }, vw: number): void {
+  for (const m of run.moons) {
+    if (!m.follow || m.x < cam.x - 160 || m.x > cam.x + vw + 160) continue;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    put(ctx, 'light', m.x - cam.x, m.y - cam.y - 238, 0.4 + 0.06 * Math.sin(t * 0.9), 1.3, 1.2);
+    ctx.restore();
+  }
+}
+
 /** over him: the dark ahead of the great flower's light (he is always in the light: it starts past its edge), and the firefly */
 export function drawMoonFront(ctx: Ctx, run: W5Moon, t: number, view: View, him: { x: number; y: number; facing: number }): void {
   run.moons.forEach((m, i) => {
