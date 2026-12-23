@@ -42,10 +42,10 @@ test('its row, journal and clue as the lead gave them; the words verbatim, each 
     assert.equal(LINES_65[k], WORDS[k]);
   }
   for (const s of SETTINGS) {
-    assert.deepEqual(all(s, 'says').map((q) => q.text), [WORDS.joke, WORDS.still, WORDS.lunch, WORDS.hop, WORDS.look]);
+    assert.deepEqual(all(s, 'says').map((q) => q.text), [WORDS.still, WORDS.lunch, WORDS.joke, WORDS.hop, WORDS.look]);
     assert.ok(all(s, 'lunch').every((w) => w.caughtSay === WORDS.off), 'whichever stretch catches him first');
     // (whoever runs past the dock's sleepy one is still told in the next stretch)
-    assert.ok(all(s, 'says')[1].passX! > MARKS_65[s].lunch[1][0], 'BE STILL waits for him past the dock');
+    assert.ok(all(s, 'says')[0].passX! > MARKS_65[s].lunch[1][0], 'BE STILL waits for him past the dock');
     assert.equal(JSON.stringify(generateStage(cfg(), s)), JSON.stringify(layDirect(cfg(), L(s), s)), `${s}: the loader changed what the file placed`);
   }
 });
@@ -96,14 +96,14 @@ test('between the hides no crossing twice (the lead, 12-23): low roots and one s
   }
 });
 
-test('ONE BREATH and THE LID: a long run out of a basket with half a second to spare on Normal (the lead, 12-23, 3:30 PM); Easy the shorter run and the longest free time; four bare roots, and no basket on any', () => {
+test('ONE BREATH and THE LID: a long run out of a basket with half to two thirds of a second to spare on Normal (the lead and ENG-BOTS2, 12-23); Easy the shorter run and the longest free time; four bare roots, and no basket on any', () => {
   for (const s of SETTINGS) {
     const D = all(s, 'lunch').filter((w) => (s === 'easy' ? w.breaks || w.otters.length === 4 : w.dash));
     assert.equal(D.length, 2, s);
     if (s === 'normal') for (const w of D) assert.equal(w.free, Math.min(...all(s, 'lunch').map((q) => q.free ?? 9)), 'nowhere shorter');
     else assert.ok(D.every((w) => !w.dash && w.free === undefined), 'Easy has all the time there is');
     const [breath, lid] = D, runs = [breath.x1 - 124 - xOf(breath.at[1]), xOf(lid.at[1]) - (xOf(lid.at[0]) + 245)];
-    for (const r of runs) assert.ok(s === 'normal' ? r > 700 && r < 800 : r < 660, `${s}: ${runs.map(Math.round).join(', ')} px`);
+    for (const r of runs) assert.ok(s === 'normal' ? r > 680 && r < 760 : r < 660, `${s}: ${runs.map(Math.round).join(', ')} px`);
     assert.equal(all(s, 'water').find((g) => g.x0 < breath.x0 && g.x1 > breath.x0)!.roots!.length, 4);
   }
 });

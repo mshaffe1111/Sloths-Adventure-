@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { BONUS_FIND, FINDS, FIND_BY_ID, FIND_STAGE, FIND_STAGE_IN, allFound, findForStage, findStage, parseFinds, stageFinds, withFind, type FindKind } from './finds.ts';
 import type { PatienceSpot } from './patience.ts';
+import { PLAIN_FINDS } from './plainFindArt.ts';
 import { generateAllLevels } from './worldsData.ts';
 import { generateStage, setLayoutVariant } from './stageGenerator.ts';
 import { validateStage } from './levelCheck.ts';
@@ -63,7 +64,10 @@ test('each find sits in its own stage, on ground the player can reach, clear of 
       continue;
     }
     const c = f.c!;
-    assert.equal(c.hidden, expected.kind !== 'note' && expected.kind !== 'snail', `${l.id}: a fern hides it, unless it is a note or the snail`);
+    // (or it lies in plain sight as itself, with a picture of its own: plainFindArt.ts, the lead, 12-23)
+    const plain = (c as { plain?: boolean }).plain === true;
+    if (plain) assert.ok(PLAIN_FINDS[expected.id], `${l.id}: in plain sight, so it needs a picture of its own`);
+    assert.equal(c.hidden, !plain && expected.kind !== 'note' && expected.kind !== 'snail', `${l.id}: a fern hides it, unless it is a note, the snail or in plain sight`);
     const plat = stage.platforms.find((p) => p.type === 'solid' && c.x >= p.x && c.x <= p.x + p.width && Math.abs(p.y - (c.y + 26)) < 1);
     assert.ok(plat, `${l.id}: the find stands on a solid platform`);
     assert.ok(res.reachableIds.includes(plat!.id), `${l.id}: the platform is reachable`);
