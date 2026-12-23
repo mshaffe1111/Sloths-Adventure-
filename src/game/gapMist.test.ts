@@ -5,7 +5,7 @@ import './headlessDom.ts';
 import { test } from 'node:test';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
-import { wayLies, BOUGHS, boughWays, deepTone, drawGapMist, dropFloor, dropSpans, GAP_MIST, gapLight, LOW, mistAt, mistDark, mistEdge, mistLine, openDrops } from './w5GapMist.ts';
+import { wayLies, BOUGHS, boughWays, deepTone, drawGapMist, dropFloor, dropSpans, bankShape, HAZE_BANK, GAP_MIST, gapLight, LOW, mistAt, mistDark, mistEdge, mistLine, openDrops } from './w5GapMist.ts';
 import { MOOD_LOOK } from './w5LightLook.ts';
 import { layDirect } from './direct/lay.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
@@ -237,4 +237,21 @@ test('a narrow ledge at the foot of higher ground is the drop\'s too: the painte
   assert.deepEqual(dropSpans([bank(0, 900, 100), bank(900, 275, 150), bank(1900, 700, 150)], 700), [[1175, 1900]], 'a low step is no such ledge');
   assert.deepEqual(dropSpans([bank(0, 900, 100), bank(900, 400, 260), bank(1900, 700, 260)], 700), [[1300, 1900]], 'nor is wide ground');
   assert.deepEqual(dropSpans([bank(0, 700, 260), bank(1500, 200, 260), bank(1700, 700, 100)], 700), [[700, 1700]], 'on the far side as on the near');
+});
+
+test('the haze by the great trees lies in uneven banks that go down into the dark: never one flat colour, never a level top, and it meets itself', () => {
+  // (5-5 x 5150 to 6800: one flat lilac, the trees' feet on one level line; it read as a floor or water: the lead and READ-1, 12-23)
+  const q = bankShape(), at = (x: number, y: number) => y * q.w + x, full = Math.ceil(HAZE_BANK.full * (q.h - 1));
+  const tops = Array.from({ length: q.w }, (_, x) => { let y = 0; while (q.a[at(x, y)] < 128) y++; return y; });
+  assert.ok(Math.max(...tops) - Math.min(...tops) >= q.h * 0.08, `its top wanders ${Math.max(...tops) - Math.min(...tops)} rows of ${q.h}`);
+  for (let x = 0; x < q.w; x++) {
+    assert.equal(q.a[at(x, 0)], 0, 'it begins from nothing');
+    for (let y = full; y < q.h; y++) assert.ok(q.a[at(x, y)] >= 254, `it hides all behind it from its full row on (${x}, ${y})`);
+    assert.ok(Math.abs(q.d[at(x, q.h - 1)] - HAZE_BANK.deep) < 0.01, 'its foot is one colour, and the fill under it is the same');
+  }
+  const mean = (y: number) => Array.from({ length: q.w }, (_, x) => q.d[at(x, y)]).reduce((a, b) => a + b, 0) / q.w;
+  assert.ok(mean(full) < 0.2 && mean(Math.round(q.h * 0.6)) > mean(full) + 0.15, 'darker the deeper');
+  const row = Array.from({ length: q.w }, (_, x) => q.d[at(x, Math.round(q.h * 0.4))]);
+  assert.ok(Math.max(...row) - Math.min(...row) > 0.12, 'with banks in it');
+  for (let y = 0; y < q.h; y++) assert.ok(Math.abs(q.a[at(0, y)] - q.a[at(q.w - 1, y)]) < 30 && Math.abs(q.d[at(0, y)] - q.d[at(q.w - 1, y)]) < 0.04, `its two ends meet at row ${y}`);
 });
