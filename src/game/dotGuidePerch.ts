@@ -526,8 +526,10 @@ export function nextFoothold(v: GuideView): Rect | null {
   let best: GuideView['platforms'][number] | null = null, near = Infinity;
   for (const q of v.platforms) {
     if (q.broken || (q.x <= viewRight(v) && q.x + q.width >= viewLeft(v) && Math.abs(q.y - v.py) < 8)) continue;
-    const ahead = down ? Math.max(0, q.x - mid, mid - q.x - q.width) : ((f > 0 ? q.x : q.x + q.width) - front) * f;
-    if (ahead < -40 || ahead > JUMP_LEN || q.y > v.py + (down ? 400 : 160) || q.y < v.py - (down ? -8 : JUMP_RISE)) continue;
+    // (in the air, one he is over is where he comes down)
+    const under = !v.grounded && q.y > v.py + 8 && q.x < viewRight(v) && q.x + q.width > viewLeft(v);
+    const ahead = down ? Math.max(0, q.x - mid, mid - q.x - q.width) : under ? 0 : ((f > 0 ? q.x : q.x + q.width) - front) * f;
+    if (ahead < -40 || ahead > JUMP_LEN * AHEAD_JUMPS || q.y > v.py + 400 || q.y < v.py - (down ? -8 : JUMP_RISE)) continue;
     const d = Math.hypot(Math.max(0, ahead), q.y - v.py);
     if (d < near) { near = d; best = q; }
   }
@@ -536,6 +538,9 @@ export function nextFoothold(v: GuideView): Rect | null {
   return { x0: toScreenX(v, a), y0: toScreenY(v, best.y) - 40 * z, x1: toScreenX(v, Math.min(best.x + best.width, a + 120)), y1: toScreenY(v, best.y) + 10 * z };
 }
 
+/** does a card (its name tab too) lie on one of these? `but`: not counting this one */
+export const boxOn = (keeps: readonly Rect[], bx: number, by: number, bw: number, bh: number, but: Rect | null = null): boolean =>
+  keeps.some((k) => k !== but && bx < k.x1 && bx + bw > k.x0 && by - BUBBLE_TAG_H < k.y1 && by + bh > k.y0);
 /** the furthest a card is nudged in a frame (px): his fastest fall on the screen, and a little */
 const NUDGE_MAX = 44;
 /**

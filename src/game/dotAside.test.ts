@@ -137,6 +137,11 @@ test('his next foothold is the nearest ledge ahead he can land on, and a card is
   const f = nextFoothold(v)!;
   assert.deepEqual([f.x0, f.x1], [330, 450]);
   assert.ok(f.y0 < 220 && f.y1 > 220);
+  // (a drop of 220 px; and in the air, the floor he is over, however far back it begins)
+  const drop = nextFoothold(view(844, 390, 200, 150, { platforms: [{ x: 100, y: 150, width: 140 }, { x: 300, y: 370, width: 300 }] as unknown as GuideView['platforms'] }))!;
+  assert.ok(drop && drop.x0 === 300 && drop.y1 > 370);
+  const fall = nextFoothold(view(844, 390, 400, 150, { grounded: false, platforms: [{ x: 0, y: 240, width: 800 }] as unknown as GuideView['platforms'] }))!;
+  assert.ok(fall && fall.x0 > 380 && fall.x1 <= 545 && fall.y1 > 240);
   const n = nudgeClear(250, 150, 90, 50, [f], { x0: 16, y0: 60, x1: 828, y1: 380 })!;
   assert.ok(n && (n.y + 50 <= f.y0 || n.x + 90 <= f.x0));
 });
@@ -156,4 +161,6 @@ test('DotGuide.tsx runs both: the card is never slid without hopPast, and she is
   assert.equal(src.match(/[^.]\bglideCard\(/g)?.length, 1);
   assert.match(src, /if \(out \|\| dotOnHim\(v, p\.sx, p\.sy\)\) run\.aside = true;/);
   assert.match(src, /easeAside\(v, asideAt, to, dt\);/);
+  // (and fading out, its line over: gone at once when he comes under it)
+  assert.match(src, /now < run\.fadeUntil && !boxOn\(cardKeeps\(v, run\.keeps\), run\.lastBx/);
 });
