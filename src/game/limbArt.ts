@@ -4,7 +4,7 @@
  * the points of it he walks on (its top edge there is the floor's top: limbLine.ts makes the rows and checks them). Its root sinks into the
  * trunk it grows from, in the trunk's own dusk; what he walks is forward, mossed and lit.
  * Paint: w5tree/w5-limbkit.webp (tools/art/w5/limbkit.py: the tree's own quilted bark, the painted log's own moss). Each limb is laid once
- * along its line into a picture of its own, only when it is near, and let go when it is far: one drawImage a limb a frame.
+ * along its line into pictures of its own, cut close, each made only when it is near and let go when it is far.
  */
 import { canvasLost } from './canvasLost.ts';
 import type { Limb } from './limbLine.ts';
@@ -16,7 +16,7 @@ const URL_KIT = new URL('../assets/w5tree/w5-limbkit.webp', import.meta.url).hre
 const KIT = { w: 1024, bark: 150, moss: 112, mossTop: 10, /** the moss comes round again after this many of its columns */ mossRound: 576 } as const;
 export const LIMB_LOOK = {
   /** picture px a world px: a limb he walks, and one that only holds */
-  k: 1.25, kHold: 0.8,
+  k: 1.2, kHold: 0.8,
   /** along the line, one slice of bark this long (px); the outline's width; what every picture keeps clear round its limb */
   step: 7, ink: 2.6, pad: 10,
   /** the root goes into the trunk's bark over this much of its line (px) */
@@ -24,7 +24,9 @@ export const LIMB_LOOK = {
   /** how much of the dusk lies on a root where it starts */
   dusk: 0.62,
   /** pictures are made this far (px) before they come into view, and let go this far after */
-  near: 500, far: 1400,
+  near: 260, far: 700,
+  /** a limb's picture is cut in pieces about this wide (px) */
+  cut: 300,
 } as const;
 const INK = '36, 22, 52', DUSK = '58, 38, 92';
 
@@ -63,17 +65,27 @@ export function limbPath(l: Limb, step: number): At[] {
 }
 
 interface Pic { cv: HTMLCanvasElement; x: number; y: number; w: number; h: number }
-const boxOf = (l: Limb): { x0: number; x1: number; y0: number; y1: number } => {
-  const x = l.pts.map((p) => p[0]), y = l.pts.map((p) => p[1]), m = Math.max(...l.pts.map((p) => p[2])) / 2 + LIMB_LOOK.pad + 14;
-  return { x0: Math.min(...x) - m, x1: Math.max(...x) + m, y0: Math.min(...y) - m, y1: Math.max(...y) + m };
-};
+interface Box { x0: number; x1: number; y0: number; y1: number }
+/** a limb's pictures: it is cut along x into pieces this wide (LIMB_LOOK.cut), each only as tall as the wood in it (a long limb that slants is mostly air) */
+export function limbBoxes(l: Limb): Box[] {
+  const A = limbPath(l, 12), m = LIMB_LOOK.pad, x0 = Math.min(...A.map((q) => q.x - q.w / 2)) - m, x1 = Math.max(...A.map((q) => q.x + q.w / 2)) + m, n = Math.max(1, Math.round((x1 - x0) / LIMB_LOOK.cut)), out: Box[] = [];
+  // (never cut through the root's faded end: two pieces' shared px would show there)
+  const soft = A.filter((q) => l.sink !== false && q.s <= LIMB_LOOK.sink + 12).map((q) => [q.x - q.w / 2 - 6, q.x + q.w / 2 + 6]), s0 = Math.min(...soft.map((q) => q[0])), s1 = Math.max(...soft.map((q) => q[1]));
+  const cuts = Array.from({ length: n + 1 }, (_, i) => Math.floor(x0 + ((x1 - x0) * i) / n)).filter((x, i) => i === 0 || i === n || x < s0 || x > s1);
+  for (let i = 0; i + 1 < cuts.length; i++) {
+    const a = cuts[i], b = cuts[i + 1], at = A.filter((q) => q.x + q.w / 2 + m >= a && q.x - q.w / 2 - m <= b);
+    if (at.length) out.push({ x0: a, x1: b, y0: Math.floor(Math.min(...at.map((q) => q.y - q.w / 2))) - m, y1: Math.ceil(Math.max(...at.map((q) => q.y + q.w / 2))) + m + (l.walk ? 8 : 0) });
+  }
+  return out;
+}
 const scaleOf = (l: Limb) => (l.walk ? LIMB_LOOK.k : LIMB_LOOK.kHold);
-/** what a limb's picture holds in memory (bytes) */
-export const limbBytes = (l: Limb): number => { const b = boxOf(l), k = scaleOf(l); return Math.ceil((b.x1 - b.x0) * k) * Math.ceil((b.y1 - b.y0) * k) * 4; };
+/** what a limb's pictures hold in memory (bytes) */
+export const limbBytes = (l: Limb): number => limbBoxes(l).reduce((s, b) => s + Math.ceil((b.x1 - b.x0 + 1) * scaleOf(l)) * Math.ceil((b.y1 - b.y0) * scaleOf(l)) * 4, 0);
 
-function bake(l: Limb, light: WoodLight | null, foot: { y: number; h: number }): Pic | null {
+function bake(l: Limb, cut: Box, light: WoodLight | null, foot: { y: number; h: number }): Pic | null {
   if (!kit || typeof document === 'undefined') return null;
-  const b = boxOf(l), k = scaleOf(l), cv = document.createElement('canvas'), A = limbPath(l, LIMB_LOOK.step);
+  // (a px over its right side, under the next piece: no hairline between two)
+  const b = { ...cut, x1: cut.x1 + 1 }, k = scaleOf(l), cv = document.createElement('canvas'), A = limbPath(l, LIMB_LOOK.step);
   cv.width = Math.ceil((b.x1 - b.x0) * k);
   cv.height = Math.ceil((b.y1 - b.y0) * k);
   const c = cv.getContext('2d');
@@ -103,6 +115,7 @@ function bake(l: Limb, light: WoodLight | null, foot: { y: number; h: number }):
   const S = LIMB_LOOK.step, last = end.s + out;
   const bent = (i: number) => { const p = A[Math.max(0, i - 1)], n = A[Math.min(A.length - 1, i + 1)]; return Math.abs(Math.asin(Math.max(-1, Math.min(1, p.tx * n.ty - p.ty * n.tx)))); };
   const lay = (q: At, i: number, round: number, m: number, sy: number, sh: number, dy: number, dh: number) => {
+    if (q.x + q.w + S < b.x0 || q.x - q.w - S > b.x1) return;
     const len = S + 4 + q.w * bent(i) * 0.7, sw = len / m, sx = (((q.s + seed - len / 2) / m) % round + round) % round;
     c.setTransform(k * q.tx, k * q.ty, -k * q.ty * up, k * q.tx * up, (q.x - b.x0) * k, (q.y - b.y0) * k);
     c.drawImage(kit!, sx, sy, sw, sh, -len / 2, dy, len, dh);
@@ -167,26 +180,22 @@ function bake(l: Limb, light: WoodLight | null, foot: { y: number; h: number }):
 
 /** a stage's limbs, each picture made as it comes near and let go when it is far */
 export class LimbSet {
-  private readonly pics = new Map<Limb, Pic>();
-  private readonly boxes: ReadonlyArray<{ l: Limb; b: ReturnType<typeof boxOf> }>;
-  constructor(rows: readonly Limb[], private readonly light: WoodLight | null, private readonly foot: { y: number; h: number }) {
+  private readonly rows: Array<{ l: Limb; b: Box; p: Pic | null }>;
+  constructor(limbs: readonly Limb[], private readonly light: WoodLight | null, private readonly foot: { y: number; h: number }) {
     // (the ones that only hold stand behind the ones he walks)
-    this.boxes = [...rows].sort((a, z) => (a.walk ? 1 : 0) - (z.walk ? 1 : 0)).map((l) => ({ l, b: boxOf(l) }));
+    this.rows = [...limbs].sort((a, z) => (a.walk ? 1 : 0) - (z.walk ? 1 : 0)).flatMap((l) => limbBoxes(l).map((b) => ({ l, b, p: null })));
   }
 
-  draw(ctx: CanvasRenderingContext2D, v: { x0: number; x1: number; y0: number; y1: number }) {
+  draw(ctx: CanvasRenderingContext2D, v: Box) {
     if (!ready) return;
     let made = false;
-    for (const { l, b } of this.boxes) {
-      const off = Math.max(b.x0 - v.x1, v.x0 - b.x1, b.y0 - v.y1, v.y0 - b.y1), had = this.pics.get(l);
-      if (off > LIMB_LOOK.far) { if (had) { had.cv.width = 0; this.pics.delete(l); } continue; }
-      if (off > LIMB_LOOK.near) continue;
-      let p = had && !canvasLost(had.cv, 'limb') ? had : null;
+    for (const r of this.rows) {
+      const { b } = r, off = Math.max(b.x0 - v.x1, v.x0 - b.x1, b.y0 - v.y1, v.y0 - b.y1);
+      if (off > LIMB_LOOK.near) { if (r.p && off > LIMB_LOOK.far) { r.p.cv.width = 0; r.p = null; } continue; }
+      if (r.p && canvasLost(r.p.cv, 'limb')) r.p = null;
       // (one a frame ahead of the view; in it, at once)
-      if (!p && (off <= 0 || !made)) { made = true; p = bake(l, this.light, this.foot); if (p) this.pics.set(l, p); }
-      if (p && off <= 0) ctx.drawImage(p.cv, p.x, p.y, p.w, p.h);
+      if (!r.p && (off <= 0 || !made)) { made = true; r.p = bake(r.l, b, this.light, this.foot); }
+      if (r.p && off <= 0) ctx.drawImage(r.p.cv, r.p.x, r.p.y, r.p.w, r.p.h);
     }
   }
-
-  stop() { for (const p of this.pics.values()) p.cv.width = 0; this.pics.clear(); }
 }
