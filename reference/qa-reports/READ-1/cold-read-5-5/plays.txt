@@ -1,0 +1,203 @@
+# hearts lost, last floor stood on @ second (67939abe)
+5-5 child easy 1 shrine t 278 hearts lost 0 
+5-5 child easy 2 shrine t 267 hearts lost 0 
+5-5 child normal 1 shrine t 287 hearts lost 5 5357/2040@57 9458/2366@102 9451/2366@107 12234/2010@149 21319/798@262
+5-5 child normal 2 shrine t 280 hearts lost 3 12231/2010@132 18368/908@222 17685/908@228
+5-5 child normal 3 shrine t 301 hearts lost 3 12900/2010@152 18366/908@230 19852/914@258
+5-5 child normal 4 shrine t 270 hearts lost 2 8355/2246@92 9441/2366@117
+5-5 kid easy 1 shrine t 220 hearts lost 0 
+5-5 kid easy 2 shrine t 227 hearts lost 0 
+5-5 kid normal 1 shrine t 217 hearts lost 1 17684/908@172
+5-5 kid normal 2 shrine t 210 hearts lost 0 
+5-5 kid normal 3 shrine t 217 hearts lost 1 11319/2044@106
+5-5 kid normal 4 shrine t 209 hearts lost 0 
+# standing still 5 s or more, x:seconds ('deaths' there counts lives, not hearts); first block 055654a6 or 67939abe as named
+## 055654a6 (child rows seed 2, kid 2,3, expert, middle)
+5-5 child easy 2 shrine t 261 hits 0 deaths 0 STILL 110s 4479:15 5252:13 7034:10 10660:8 14411:14 16209:15 16910:11 19073:11 20671:13
+5-5 child normal 2 shrine t 278 hits 0 deaths 0 STILL 100s 4460:13 5487:14 7065:7 10086:8 10663:7 14411:12 16195:14 16896:9 19049:7 20665:9
+5-5 expert normal 1 shrine t 128 hits 0 deaths 0 STILL 0s 
+5-5 kid easy 2 shrine t 224 hits 0 deaths 0 STILL 106s 4479:14 5476:14 7041:9 10652:10 14411:13 16209:13 16910:11 19078:9 20689:13
+5-5 kid easy 3 shrine t 224 hits 0 deaths 0 STILL 103s 4469:14 5461:12 7057:9 10645:8 14411:13 16209:15 16964:11 19077:8 20644:13
+5-5 kid normal 2 shrine t 208 hits 0 deaths 0 STILL 86s 4460:13 5451:10 7069:6 10232:10 14411:9 16209:11 16902:10 19067:7 20663:10
+5-5 kid normal 3 shrine t 215 hits 0 deaths 0 STILL 90s 4493:13 5480:9 7068:6 10217:10 14411:14 16209:11 16970:9 19052:7 20661:11
+5-5 middle normal 1 shrine t 154 hits 0 deaths 0 STILL 20s 4471:13 7004:7
+## 67939abe
+5-5 child normal 2 shrine t 280 hits 0 deaths 0 STILL 100s 4460:13 5487:14 7065:7 10086:8 10663:7 14411:12 16195:14 16896:9 19049:7 20665:9
+5-5 child normal 3 shrine t 301 hits 0 deaths 0 STILL 107s 4469:13 5439:8 7052:7 10219:14 10635:6 14411:11 16209:7 16271:7 16909:10 19040:13 20660:11
+5-5 kid normal 2 shrine t 210 hits 0 deaths 0 STILL 86s 4460:13 5451:10 7069:6 10232:10 14411:9 16209:11 16902:10 19067:7 20663:10
+5-5 kid normal 3 shrine t 217 hits 0 deaths 0 STILL 90s 4493:13 5480:9 7068:6 10217:10 14411:14 16209:11 16970:9 19052:7 20661:11
+== p55 child-easy-sideways
+{"stage":"5-5","bot":"child","setting":"easy","orient":"sideways","wall":283,"end":"shrine","g":253.8,"x":22876,"exitX":22913,"lost":[],"hits":[],"rescues":0,"taps":7,"cardTaps":7,"pageErrors":0,"consoleErrors":0,"err":"","plats":[65,65],"endText":"WORLD 5 · THE POUCH SKIP SCENE WORLD 5 The Pouch TAP TO CONTINUE"}
+  SAID 2.8s x425: DotA resting place! Duck to pick it, but then it's gone.Skip tips
+  SAID 3.2s x545: Dot+1A resting place! Duck to pick it, but then it's gone.Skip tips
+  SAID 4.1s x781: Dot+2A resting place! Duck to pick it, but then it's gone.Skip tips
+  SAID 5s x876: DotSensible. I like sensible.Tap here when you've read it. I'll wait!
+  SAID 5.4s x996: Dot+3Sensible. I like sensible.Tap here when you've read it. I'll wait!
+  SAID 6.9s x1214: DotFlick up to hop up or over.
+  SAID 7.3s x1214: Dot+3Flick up to hop up or over.
+  SAID 9.6s x1696: DotSensible. I like sensible.
+  SAID 10s x1816: Dot+3Sensible. I like sensible.
+  SAID 11.5s x2187: DotWarm steam! Open your leaf and ride it.
+  SAID 12.3s x2178: Dot+2Warm steam! Open your leaf and ride it.
+  SAID 14.1s x2431: DotA resting place! Duck to pick it, but then it's gone.
+  SAID 14.9s x2614: Dot+2A resting place! Duck to pick it, but then it's gone.
+  SAID 16.5s x2871: DotShaky branches drop. Don't stop on them!
+  SAID 16.9s x2871: Dot+2Shaky branches drop. Don't stop on them!
+  SAID 17.3s x2909: Dot+1Shaky branches drop. Don't stop on them!
+  SAID 20.7s x3655: DotA resting place! Duck to pick it, but then it's gone.
+  SAID 23s x4291: DotThe lid rattles first. Then whoosh.
+  SAID 23.5s x4405: Dot+2The lid rattles first. Then whoosh.
+  SAID 28.3s x4496: DotA resting place! Duck to pick it, but then it's gone.
+  SAID 29.1s x4496: Dot+1A resting place! Duck to pick it, but then it's gone.
+  SAID 32.4s x4496: DotA resting place! Duck to pick it, but then it's gone.
+  SAID 32.8s x4496: Dot+1A resting place! Duck to pick it, but then it's gone.
+  SAID 66.2s x6425: DotA flag! Fall, and you start again here.
+  SAID 70s x7070: Dot+1A flag! Fall, and you start again here.
+  SAID 72.5s x7070: DotMy aunt nested in a teapot once. Very warm.
+  SAID 114.5s x11129: DotFlick up into the vine to grab it.
+  SAID 121.2s x11358: DotFlick up as you swing forward to leap.
+  SAID 125.8s x12348: DotJump. Wait for the top. Then jump again!
+  SAID 126.2s x12467: Dot+1Jump. Wait for the top. Then jump again!
+  SAID 127.7s x12571: DotA sparkle on bare bark. Stand by it a moment.
+  SAID 128.5s x12643: Dot+1A sparkle on bare bark. Stand by it a moment.
+  SAID 133.6s x13017: DotJump. Wait for the top. Then jump again!
+  SAID 140.7s x14219: DotSlide your thumb up to climb.
+  SAID 247.5s x22266: DotReach the shrine to finish the stage.
+== p55 child-normal-sideways
+{"stage":"5-5","bot":"child","setting":"normal","orient":"sideways","wall":274,"end":"shrine","g":246,"x":22878,"exitX":22913,"lost":[],"hits":[],"rescues":0,"taps":7,"cardTaps":7,"pageErrors":0,"consoleErrors":0,"err":"","plats":[65,65],"endText":"WORLD 5 · THE POUCH SKIP SCENE WORLD 5 The Pouch TAP TO CONTINUE"}
+  SAID 2.8s x310: DotA resting place! Duck to pick it, but then it's gone.Skip tips
+  SAID 3.2s x310: Dot+1A resting place! Duck to pick it, but then it's gone.Skip tips
+  SAID 5.2s x440: DotA resting place! Duck to pick it, but then it's gone.Skip tips
+  SAID 6s x652: DotFlick up to hop up or over.
+  SAID 7.5s x774: Dot+1Flick up to hop up or over.
+  SAID 8.3s x827: Dot+2Flick up to hop up or over.
+  SAID 9s x827: DotSensible. I like sensible.Tap here when you've read it. I'll wait!
+  SAID 9.4s x835: Dot+1Sensible. I like sensible.Tap here when you've read it. I'll wait!
+  SAID 12.4s x1357: DotShaky branches drop. Don't stop on them!
+  SAID 13.6s x1445: Dot+2Shaky branches drop. Don't stop on them!
+  SAID 16.2s x1675: DotWarm steam! Open your leaf and ride it.
+  SAID 17s x1905: Dot+3Warm steam! Open your leaf and ride it.
+  SAID 17.4s x2015: Dot+2Warm steam! Open your leaf and ride it.
+  SAID 19.8s x2182: DotSensible. I like sensible.
+  SAID 20.2s x2302: Dot+1Sensible. I like sensible.
+  SAID 21.5s x2537: Dot+2Sensible. I like sensible.
+  SAID 24.6s x3105: DotA resting place! Duck to pick it, but then it's gone.
+  SAID 29.1s x4255: DotThe lid rattles first. Then whoosh.
+  SAID 29.5s x4262: Dot+1The lid rattles first. Then whoosh.
+  SAID 30.3s x4304: Dot+2The lid rattles first. Then whoosh.
+  SAID 34.7s x4494: DotA resting place! Duck to pick it, but then it's gone.
+  SAID 35.5s x4494: Dot+1A resting place! Duck to pick it, but then it's gone.
+  SAID 39.2s x4494: DotA resting place! Duck to pick it, but then it's gone.
+  SAID 39.5s x4494: Dot+1A resting place! Duck to pick it, but then it's gone.
+  SAID 57.6s x7066: DotMy aunt nested in a teapot once. Very warm.
+  SAID 60.2s x7066: Dot+1My aunt nested in a teapot once. Very warm.
+  SAID 64.6s x7162: DotA flag! Fall, and you start again here.
+  SAID 113.4s x11331: DotFlick up as you swing forward to leap.
+  SAID 116.9s x12335: DotJump. Wait for the top. Then jump again!
+  SAID 117.4s x12455: Dot+1Jump. Wait for the top. Then jump again!
+  SAID 118.8s x12825: DotA sparkle on bare bark. Stand by it a moment.
+  SAID 119.6s x12915: Dot+1A sparkle on bare bark. Stand by it a moment.
+  SAID 121.1s x12961: DotJump. Wait for the top. Then jump again!
+  SAID 127.5s x14219: DotFlick up into the trunk to grab it.
+  SAID 130.5s x14455: DotSlide your thumb up to climb.
+  SAID 193.2s x18329: DotThat's one heart. You've still got me.
+  SAID 237.5s x22231: DotReach the shrine to finish the stage.
+== p55 kid-easy-upright
+{"stage":"5-5","bot":"kid","setting":"easy","orient":"upright","wall":255,"end":"shrine","g":224.5,"x":22879,"exitX":22913,"lost":[],"hits":[],"rescues":0,"taps":4,"cardTaps":4,"pageErrors":0,"consoleErrors":0,"err":"","plats":[65,65],"endText":"WORLD 5 · THE POUCH SKIP SCENE They stopped to rest on a branch where the orchids hung in rows. Next"}
+  SAID 2.9s x605: DotA resting place! Duck to pick it, but then it's gone.Skip tips
+  SAID 4s x891: Dot+3A resting place! Duck to pick it, but then it's gone.Skip tips
+  SAID 4.4s x1001: Dot+2A resting place! Duck to pick it, but then it's gone.Skip tips
+  SAID 5.2s x1223: DotFlick up to hop up or over.
+  SAID 6s x1444: Dot+2Flick up to hop up or over.
+  SAID 6.7s x1646: Dot+3Flick up to hop up or over.
+  SAID 7.4s x1849: DotWarm steam! Open your leaf and ride it.
+  SAID 7.9s x1978: Dot+2Warm steam! Open your leaf and ride it.
+  SAID 10.1s x2132: DotA resting place! Duck to pick it, but then it's gone.
+  SAID 10.9s x2343: Dot+1A resting place! Duck to pick it, but then it's gone.
+  SAID 11.7s x2545: Dot+2A resting place! Duck to pick it, but then it's gone.
+  SAID 12.4s x2748: DotShaky branches drop. Don't stop on them!Tap here when you've read it. I'll wait!
+  SAID 12.9s x2877: Dot+1Shaky branches drop. Don't stop on them!Tap here when you've read it. I'll wait!
+  SAID 16.4s x3712: DotA resting place! Duck to pick it, but then it's gone.
+  SAID 18.3s x4256: DotThe lid rattles first. Then whoosh.
+  SAID 18.8s x4376: Dot+2The lid rattles first. Then whoosh.
+  SAID 23.7s x4494: DotA resting place! Duck to pick it, but then it's gone.
+  SAID 24.5s x4494: Dot+1A resting place! Duck to pick it, but then it's gone.
+  SAID 27.8s x4494: DotA resting place! Duck to pick it, but then it's gone.
+  SAID 57.5s x6417: DotA flag! Fall, and you start again here.
+  SAID 60.8s x7062: Dot+1A flag! Fall, and you start again here.
+  SAID 63.8s x7062: DotMy aunt nested in a teapot once. Very warm.
+  SAID 105.7s x11291: DotFlick up into the vine to grab it.
+  SAID 108.4s x11392: DotFlick up as you swing forward to leap.
+  SAID 112.2s x12324: DotJump. Wait for the top. Then jump again!
+  SAID 112.6s x12444: DotA sparkle on bare bark. Stand by it a moment.
+  SAID 113.4s x12499: Dot+1A sparkle on bare bark. Stand by it a moment.
+  SAID 117.5s x12965: DotJump. Wait for the top. Then jump again!
+  SAID 123.8s x14219: DotFlick up into the trunk to grab it.
+  SAID 126.6s x14455: DotSlide your thumb up to climb.
+  SAID 222.2s x22294: DotReach the shrine to finish the stage.
+== p55 kid-normal-upright
+{"stage":"5-5","bot":"kid","setting":"normal","orient":"upright","wall":246,"end":"shrine","g":215.7,"x":22879,"exitX":22913,"lost":[],"hits":[],"rescues":0,"taps":4,"cardTaps":4,"pageErrors":0,"consoleErrors":0,"err":"","plats":[65,65],"endText":"WORLD 5 · THE POUCH SKIP SCENE They stopped to rest on a branch where the orchids hung in rows. Next"}
+  SAID 3.1s x596: DotA resting place! Duck to pick it, but then it's gone.Skip tips
+  SAID 4.1s x873: Dot+2A resting place! Duck to pick it, but then it's gone.Skip tips
+  SAID 4.5s x974: Dot+1A resting place! Duck to pick it, but then it's gone.Skip tips
+  SAID 5.4s x1231: DotFlick up to hop up or over.
+  SAID 6.2s x1444: Dot+1Flick up to hop up or over.
+  SAID 6.9s x1646: Dot+2Flick up to hop up or over.
+  SAID 7.7s x1849: DotWarm steam! Open your leaf and ride it.
+  SAID 8.1s x1968: Dot+1Warm steam! Open your leaf and ride it.
+  SAID 10.3s x2127: DotA resting place! Duck to pick it, but then it's gone.
+  SAID 11.9s x2542: Dot+1A resting place! Duck to pick it, but then it's gone.
+  SAID 12.7s x2763: DotShaky branches drop. Don't stop on them!Tap here when you've read it. I'll wait!
+  SAID 13.2s x2883: Dot+1Shaky branches drop. Don't stop on them!Tap here when you've read it. I'll wait!
+  SAID 16.9s x3810: DotA resting place! Duck to pick it, but then it's gone.
+  SAID 18.5s x4234: DotThe lid rattles first. Then whoosh.
+  SAID 19.3s x4455: Dot+2The lid rattles first. Then whoosh.
+  SAID 23.7s x4491: DotA resting place! Duck to pick it, but then it's gone.
+  SAID 24.5s x4491: Dot+1A resting place! Duck to pick it, but then it's gone.
+  SAID 27.9s x4491: DotA resting place! Duck to pick it, but then it's gone.
+  SAID 54s x6574: DotA flag! Fall, and you start again here.
+  SAID 55.9s x7064: Dot+1A flag! Fall, and you start again here.
+  SAID 60.3s x7064: DotMy aunt nested in a teapot once. Very warm.
+  SAID 105.2s x11202: DotFlick up into the vine to grab it.
+  SAID 108.3s x11485: DotFlick up as you swing forward to leap.
+  SAID 109.8s x11909: DotJump. Wait for the top. Then jump again!
+  SAID 111.5s x12369: Dot+1Jump. Wait for the top. Then jump again!
+  SAID 111.9s x12471: DotA sparkle on bare bark. Stand by it a moment.
+  SAID 112.7s x12692: Dot+1A sparkle on bare bark. Stand by it a moment.
+  SAID 115.6s x12992: DotJump. Wait for the top. Then jump again!
+  SAID 121.9s x14219: DotFlick up into the trunk to grab it.
+  SAID 212.8s x22254: DotReach the shrine to finish the stage.
+== p55b child-normal-sideways
+{"stage":"5-5","bot":"child","setting":"normal","orient":"sideways","wall":272,"end":"shrine","g":249.9,"x":23465,"exitX":23499,"lost":[],"hits":[],"rescues":0,"taps":4,"cardTaps":4,"pageErrors":0,"consoleErrors":0,"err":"","plats":[66,66],"endText":"WORLD 5 · THE POUCH SKIP SCENE WORLD 5 The Pouch TAP TO CONTINUE"}
+  SAID 2.8s x462: DotA resting place! Duck to pick it, but then it's gone.Skip tips
+  SAID 7.2s x830: DotSensible. I like sensible.Tap here when you've read it. I'll wait!
+  SAID 8s x857: Dot+1Sensible. I like sensible.Tap here when you've read it. I'll wait!
+  SAID 12.1s x1389: DotA resting place! Duck to pick it, but then it's gone.
+  SAID 13.6s x1714: DotWarm steam! Open your leaf and ride it.
+  SAID 26.9s x4248: DotThe lid rattles first. Then whoosh.
+  SAID 57.5s x7062: DotMy aunt nested in a teapot once. Very warm.
+  SAID 120.5s x11751: DotJump. Wait for the top. Then jump again!
+  SAID 120.9s x11874: Dot+1Jump. Wait for the top. Then jump again!
+  SAID 122.8s x12390: Dot+2Jump. Wait for the top. Then jump again!
+  SAID 123.1s x12491: DotA sparkle on bare bark. Stand by it a moment.
+  SAID 123.9s x12712: Dot+2A sparkle on bare bark. Stand by it a moment.
+  SAID 129.8s x13032: DotJump. Wait for the top. Then jump again!
+  SAID 130.2s x13090: Dot+1Jump. Wait for the top. Then jump again!
+  SAID 143.4s x14455: DotThat's one heart. You've still got me.
+  SAID 206.2s x19049: DotCareful! Webs are sticky. Don't ask how I know.
+== p55b kid-normal-upright
+{"stage":"5-5","bot":"kid","setting":"normal","orient":"upright","wall":252,"end":"shrine","g":230.9,"x":23465,"exitX":23499,"lost":[],"hits":[],"rescues":0,"taps":3,"cardTaps":3,"pageErrors":0,"consoleErrors":0,"err":"","plats":[66,66],"endText":"WORLD 5 · THE POUCH SKIP SCENE WORLD 5 The Pouch TAP TO CONTINUE"}
+  SAID 2.7s x605: DotA resting place! Duck to pick it, but then it's gone.Skip tips
+  SAID 3.9s x928: Dot+1A resting place! Duck to pick it, but then it's gone.Skip tips
+  SAID 4.2s x1029: DotA resting place! Duck to pick it, but then it's gone.Skip tips
+  SAID 6.8s x1738: DotWarm steam! Open your leaf and ride it.
+  SAID 7.2s x1858: Dot+1Warm steam! Open your leaf and ride it.
+  SAID 10.2s x2183: DotA resting place! Duck to pick it, but then it's gone.
+  SAID 17.9s x4216: DotThe lid rattles first. Then whoosh.Tap here when you've read it. I'll wait!
+  SAID 55.9s x7061: DotMy aunt nested in a teapot once. Very warm.
+  SAID 109.8s x11909: DotJump. Wait for the top. Then jump again!
+  SAID 111.4s x12351: Dot+1Jump. Wait for the top. Then jump again!
+  SAID 111.8s x12452: DotA sparkle on bare bark. Stand by it a moment.
+  SAID 112.6s x12674: Dot+1A sparkle on bare bark. Stand by it a moment.
+  SAID 115.9s x13076: DotJump. Wait for the top. Then jump again!
+  SAID 217.6s x20698: DotThat's one heart. You've still got me.

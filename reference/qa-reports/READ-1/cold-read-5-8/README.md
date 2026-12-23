@@ -2,7 +2,8 @@
 
 Played at d7c878a2 (t-direct-58) before opening the builder's report. Four plays on the real page (dev server), start to door, stills about every
 0.4 s, looked at on sheets about a second apart and closer at the finds: kid upright on Normal and Easy, child sideways on Normal and Easy.
-Thirteen more without pictures: kid x6, child x4, expert x2 (Normal), middle x1 (Normal). Log: plays.txt. Every play reached the door: no life lost, no hit, no rescue.
+Thirteen more without pictures: kid x6, child x4, expert x2 (Normal), middle x1 (Normal). Log: plays.txt. Every play reached the door: no life lost, no rescue.
+CORRECTED 10:33 AM ET: the first count missed falls, which cost a heart. Recounted on ten of the thirteen: one heart, child Normal, off x 18904. The four page plays lost none.
 
 ## Finds, worst first
 1. **Easy ties him up for waiting, seven times a play; Normal never does.** x 5515, 10749, 12501, 13955, 18086, 21637, 21984. He waits on a stump, the
@@ -23,7 +24,7 @@ Thirteen more without pictures: kid x6, child x4, expert x2 (Normal), middle x1 
 - "Dot, did you see that?" comes about 10 s and 1500 px after the small light has gone.
 - Low swings' threads run down through the upper road's lilies (x 8320, 9396). Dot hovers over his face (x 10747 Normal, 12500 Easy).
 - A closed bud sits on his head like a hat where he waits (x 6751, 12154, 19542). It may charm.
-- Nobody was hurt in 17 plays; the kid took 4 hits in his one Normal play of 5-6. 5-8 asks for patience more than skill.
+- One heart lost in the 14 plays whose hearts were counted; the kid took 4 hits in his one Normal play of 5-6. 5-8 asks for patience more than skill.
 
 ## Clear
 The way on, apart from find 5; the small light in the dark hollow; the leaves; the carving; the lit walk after the big flower (the best minute of the level); the door.

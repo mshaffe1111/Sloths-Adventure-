@@ -1,3 +1,15 @@
+# RECOUNT 10:33 AM ET: hearts lost, which the lines below miss (their 'hits' and 'deaths' do not count a fall's heart)
+5-8 child easy 2 shrine t 326 hearts lost 0 
+5-8 child easy 3 shrine t 328 hearts lost 0 
+5-8 child normal 2 shrine t 314 hearts lost 0 
+5-8 child normal 3 shrine t 314 hearts lost 1 18904/1408@209
+5-8 kid easy 2 shrine t 287 hearts lost 0 
+5-8 kid easy 3 shrine t 286 hearts lost 0 
+5-8 kid easy 4 shrine t 288 hearts lost 0 
+5-8 kid normal 2 shrine t 253 hearts lost 0 
+5-8 kid normal 3 shrine t 254 hearts lost 0 
+5-8 kid normal 4 shrine t 252 hearts lost 0 
+
 5-8 child easy 2 shrine t 326 hits 0 deaths 0 STILL 153s 5474:11 6616:12 10776:11 12514:10 13603:10 13948:6 18068:11 18774:11 19558:12 20426:12 21229:12 21608:6 21614:7 21991:12 22714:10
 5-8 child easy 3 shrine t 328 hits 0 deaths 0 STILL 155s 5528:11 6705:11 10776:15 12484:6 12526:6 13607:10 13984:12 18077:5 18778:11 19560:12 20425:12 21255:11 21652:11 21991:12 22718:10
 5-8 child normal 2 shrine t 314 hits 0 deaths 0 STILL 118s 5699:6 6702:10 8328:10 9369:6 10778:10 12150:12 13602:9 18078:6 18776:9 19556:9 20488:9 21228:14 22737:8
