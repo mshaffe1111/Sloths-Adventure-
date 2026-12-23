@@ -1,7 +1,7 @@
 # DIRECT-56: 5-6 "No Tea, Thank You"
 
-**STATE (12-23):** relaid by the lead's word (6:26 AM: "it is butler, table, butler, table, on one flat line"). In work; the hash for release B goes to ENG-W5JOIN by 11:30 AM ET.
-**EXACT NEXT STEP:** the lock, drawcheck, frame time, the page plays start to door; merge ENG-LIGHT's new rose and bark; then the hash.
+**STATE (12-23, 11:25 AM ET):** code c328157ac86249d019f222cbdd0e34a76884a00c, sent to ENG-W5JOIN for release B (its fallback: ae8cb86ffa4b11f7c34ad2c2293fbb4dd11bef04).
+**EXACT NEXT STEP:** ENG-LIGHT's own colour for the mist in 5-6's three stretches is the join's to take; the plain-input bots and the built page start to door on the joined build.
 
 ## THE DAY OF 12-23: no two places alike (pictures: places/)
 
@@ -29,29 +29,39 @@ half the tables, lanterns home. "Touch the door!" waits for the door (ENG-W5D, i
 
 6. **He stood on his own name card as he spoke of it** (the lead, 8:42 AM). It stands a step short of the table's near end now, and reads from the step below in both shapes (places/09-his-table-*).
 
-### Accepted by the lead today
-The table places (8:36), the bow and the lit stair (8:42), his name card (8:46), the difficulty (8:47: "leave it as laid").
+### Cured by the cold reads of 12-23 (ENG-STEPFOOT, READ-2) and the lead's rulings
+1. **Between the last two butlers there was no place to stand**: 60 px between their spouts, about 10 of it dry. He stopped for the right one and the left one poured on his head. Now DRY = 124 px between any two
+   butlers in the level, with a test (places/08-log-dry-*: both pour, he stands between).
+2. **Touching the table's end was burnt**, right after "Wait under the table". A pour row can say `beside`: the tea falls on the cloth next to him (places/08-log-at-the-table-*); test with the rule planted out.
+3. **A child stood 11.4 s before the first dash** (8.6 s on Easy at the last two). Longest stand now 5.4 s (12 seeds, child and adult).
+4. Cards: "Slide down and creep under the cloth." only on the cloth's own floor and once; "He pours wherever you are, Pokey." as he comes to the first flower; "I am." is out; the steam's card goes past its table;
+   "One of these plants isn't like the others" is not said where the find lies under a cloth.
+5. The boughs over the mist hang on silk; no painted bank behind a drop (ENG-LIGHT's boughMist); a brave heart on the last table.
+**What I got wrong on the way:** I moved "I am." by guess three times before reading how the card queue drops a late line. My first margin for the table's end was too thin; its test caught it.
 
-### What it costs, by touch (bots 1-40, 565ccf4d4; tries lost a run, mean and median)
-| | kid | child (fitted to the testers) | adult | middle | expert |
-|---|---|---|---|---|---|
-| Normal | 2.5 (3) | 3.6 (3) | 1.6 (2) | 2.2 (2) | 2.4 (2) |
-| Easy | 0 | 0 | 0 | 0 | 0 |
-
-By hand, version 1 (its habits are guesses; leaps only, 300 crossings each, Normal, 2c7cd7dde): sure 0; ordinary 6 in 100 fall at the last boughs (x 16743 to 17803, leap 2); child 37 in 100 there and 18 in 100 at the first
-boughs (x 10618 to 11638, leap 2). It got nowhere at the two flower ledges and could not judge two turned-back ways (x 3707, x 21600): not measured, not passed.
+### What it costs, by touch (bots 1-40, c3bd6846c; tries lost a run, mean)
+Normal: kid 1.4, child (fitted to the testers) 1.9, adult 1.0, middle 1.9, expert 1.4. Easy: 0 for all. It was 2.5, 3.6, 1.6, 2.2 and 2.4 this morning: most of what went was the unfair pour. **Under the lead's aim (4 and 2).**
+Longer runs were tried at the last two tables (470, 560, 640 px) and in the long room (480, 600, 700): none made it harder.
+By hand 1.1 (ENG-BOTS2, d8f81803a, REPORTED): sure 0, ordinary 0.2, child 1.3 tries a run, leaps only. Hardest leap for a child: 37 in 100 at x 16953 to 17533, ruled fair.
 
 ### Left, worst first
-1. The plain-input child is rescued twice in 40 on Normal: at x 1672 (a 168 px climb out of the first dip) and x 9059 (a 172 px wall). By touch, the phone's own input, nobody is.
-2. The 37 in 100 above: the hardest leap for a child. Ruled fair by the lead.
+1. The level is easier than the aim, above. A decision for after release B.
+2. The plain-input bots were last run on 565ccf4d4 (358 of 360; two child runs rescued at x 1672 and x 9059, walls of 168 and 172 px; by touch nobody is).
+3. "He pours wherever you are, Pokey." asks for a tap on a save that has not read it.
 
 ### Checks today
 | check | on | result |
 |---|---|---|
-| castBots 1-40, touch, both settings | 565ccf4d4 | 360 of 360 unaided |
-| castBots 1-40, plain input, both settings | 565ccf4d4 | 358 of 360 unaided (the two above) |
-| level test (11) | 16e55cdd3 | PASS |
-| directLevel57, w5HotTea, w5Sight, rudeRow, stageSheets (77) | 16e55cdd3 | **1 red**: "no tea is red", the rose cloth's tint out of 2a009a95d3 (ENG-LIGHT's; the hue is to move, the test stays) |
+| tsc; World 5 level, rude, danger, mist, silk, wayside, tea tests (256) | c328157ac | PASS |
+| lock, 3,264 builds, against the join's 967e46e5e with ENG-LIGHT a2e1a2f98 | c3bd6846c | only 5-6 moved |
+| what changed after the lock: 5-6's laid stage, both settings, value by value | c328157ac against ae8cb86ff | 7 boughs marked as hung (drawn only) and one card's end; nothing else |
+| castBots 1-40, touch, both settings | c3bd6846c | 360 of 360 unaided |
+| drawcheck 5-6, both shapes | c328157ac | PASS |
+| frame time against 4-3 (bar 1.2; REL-51's pairwalk) | ae8cb86ff | middle 0.76 upright, 0.87 sideways; p95 0.80, 0.88 |
+| page plays, all 13 lines in order | c3bd6846c two, c328157ac one | PASS |
+| built page start to door | e7360e132 (before the cold reads) | kid seed 1, both shapes: door, 191 s, 2 hearts lost. The adult's tape stopped at the pin's card, which waits for a tap the tape has not: not a fault of the level |
+| artUse | 0aaf516d3 | red, eight props nobody lays: the join's, known |
+| whole unit suite | not run | the join's |
 
 ## LOOK AGAIN, the night of 12-22 (the pairs: look-again/pairs/)
 
