@@ -20,6 +20,20 @@ export interface Release {
 
 export const WHATS_NEW: Release[] = [
   {
+    version: '0.10.20',
+    date: '2026-12-22',
+    title: 'Her tower, and the orchids, done properly',
+    items: [
+      'Her tower is round now, and the ledges go all the way around it.',
+      'On her tower I can see where to climb next.',
+      '5-1: the drops go down into mist, and the evening comes in slowly.',
+      '5-2: the chairs are proper carved chairs. Still creepy.',
+      '5-3: jellies, cookies and cake, all baked again.',
+      '5-4: my next leaf glows gold.',
+      'World 5 runs smoother.',
+    ],
+  },
+  {
     version: '0.10.19',
     date: '2026-12-22',
     title: 'Do not sit down',
