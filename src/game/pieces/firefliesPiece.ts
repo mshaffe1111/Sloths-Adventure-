@@ -56,7 +56,8 @@ export class FirefliesPiece implements StagePiece {
   private readonly calmSet: StillSetting;
   private readonly held = newStill();
   /** the veil's own gray, and his own light in it (engine.ts fillVeil): smaller when Flicker is not with him */
-  readonly veilLook = { ink: 'rgb(24, 29, 42)', heroR: 190, fireflies: false };
+  readonly veilLook?: { ink: string; heroR: number; fireflies: false };
+  private night = false;
   /** how dark it is now, eased */
   dark: number;
   // Flicker
@@ -93,6 +94,7 @@ export class FirefliesPiece implements StagePiece {
     });
     this.guides = this.rows.flatMap((r) => r.guides ?? []);
     this.litStops = this.guides.map(() => 0);
+    if (this.rows.some((r) => r.night !== undefined)) this.veilLook = { ink: 'rgb(24, 29, 42)', heroR: 190, fireflies: false };
     this.dark = nightNow(this.rows[0]?.night ?? 0, 0, easy);
     this.fx = stage.spawnX;
     this.fy = stage.spawnY - 60;
@@ -118,13 +120,16 @@ export class FirefliesPiece implements StagePiece {
     this.stepBunches(dt, host);
     this.stepFlicker(dt, host, dry);
     this.stepLanterns(dt, host);
+    this.lookDown(host);
     this.stepSettle(dt, host);
     // how dark
-    const row = this.rowAt(p.x), gone = this.bunches.reduce((n, b) => n + (!b.home && Math.abs(b.x - p.x) < NIGHT.round ? 1 - b.k * 0.6 : 0), 0);
-    const want = nightNow(row?.night ?? 0, gone, this.easy);
+    const row = this.rowAt(p.x) ?? this.rows.find((q) => q.x0 > p.x) ?? this.rows[this.rows.length - 1];
+    this.night = row.night !== undefined;
+    const gone = this.bunches.reduce((n, b) => n + (!b.home && Math.abs(b.x - p.x) < NIGHT.round ? 1 - b.k * 0.6 : 0), 0);
+    const want = nightNow(row.night ?? 0, gone, this.easy);
     this.dark += (want - this.dark) * Math.min(1, dt * (want > this.dark ? 5 : 2.2));
     const r = (this.mode === 'strap' || this.mode === 'gap' ? 190 : 120) - this.lean * 40;
-    this.veilLook.heroR += (r - this.veilLook.heroR) * Math.min(1, dt * 3);
+    if (this.veilLook) this.veilLook.heroR += (r - this.veilLook.heroR) * Math.min(1, dt * 3);
   }
 
   private stepBunches(dt: number, host: PieceHost) {
@@ -185,7 +190,7 @@ export class FirefliesPiece implements StagePiece {
     return u >= 1;
   }
   private strap(p: PieceHost['player']): { x: number; y: number } {
-    return p.swim ? { x: p.x - p.facing * 4, y: p.y - 78 } : { x: p.x - p.facing * 20, y: p.y - 70 };
+    return p.swim ? { x: p.x - p.facing * 4, y: p.y - 78 } : { x: p.x - p.facing * 32, y: p.y - 82 };
   }
 
   private stepFlicker(dt: number, host: PieceHost, dry: boolean) {
@@ -282,6 +287,18 @@ export class FirefliesPiece implements StagePiece {
     this.guides.forEach((g, i) => g.stops.forEach((q, k) => { if (q.light !== undefined) host.driveLight?.(q.light, { k: k < this.litStops[i] ? 1 : 0 }); }));
   }
 
+  /** he stands high over a circle of light: both stay in the view, so he sees where to drop */
+  private lookDown(host: PieceHost) {
+    const p = host.player;
+    if (!p.grounded) return;
+    for (const l of this.lanterns) {
+      const q = l.lit && l.row.light !== undefined ? lightNamed(this.stage.openWater ?? [], l.row.light) : null;
+      if (!q || p.y > q.w.y - 180 || Math.abs((l.to !== undefined ? l.x : q.l.x) - p.x) > l.r + 260) continue;
+      host.frame({ x0: p.x - 60, x1: p.x + 60, y0: p.y - 110, y1: q.w.y + 60 });
+      return;
+    }
+  }
+
   private stepSettle(dt: number, host: PieceHost) {
     const p = host.player, r = this.rows.find((q) => q.settle && p.x >= q.settle.x0 && p.x <= q.settle.x1);
     const on = !!r && p.grounded && this.still;
@@ -318,14 +335,14 @@ export class FirefliesPiece implements StagePiece {
 
   // ───────────── drawing
   /** the lights they cut in the dark, and how dark it may be at the most: how dark it is */
-  veil(host: PieceHost, out: VeilLight[]): number {
+  veil(host: PieceHost, out: VeilLight[]): number | void {
     const v = host.view, x0 = v.x - 260, x1 = v.x + v.w + 260;
     for (const b of this.bunches) if (b.x > x0 && b.x < x1 && b.k > 0.02) out.push({ x: b.x, y: b.y, r: 90 + 80 * b.k, a: 0.9 * b.k, still: true });
     out.push({ x: this.fx, y: this.fy, r: this.mode === 'sit' ? 190 : 120, still: this.mode === 'sit' });
     for (const l of this.lanterns) if (!l.lit && l.x > x0 && l.x < x1) out.push({ x: l.x, y: l.y, r: 74, a: 0.5 + 0.3 * this.lean, still: true });
     this.guides.forEach((g, i) => g.stops.forEach((q, k) => { if (k < this.litStops[i] && q.x > x0 && q.x < x1) out.push({ x: q.x, y: q.y, r: 130, a: 0.8, still: true }); }));
     if (this.settled > 0) out.push({ x: host.player.x, y: host.player.y - 45, r: 60 + 130 * this.settled, a: 0.95 * this.settled, still: true });
-    return this.dark;
+    if (this.night) return this.dark;
   }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = host.view, x0 = v.x - 120, x1 = v.x + v.w + 120, t = this.t;

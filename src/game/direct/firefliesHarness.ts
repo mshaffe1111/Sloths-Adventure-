@@ -14,21 +14,21 @@ export const GLOW_WORDS = { gray: { name: 'A Gray Toy', description: '' } } as c
 
 const LAND = 770, TOP = LAND + 14, BED = TOP + 260;
 /** how high over the ground a bunch he walks into hangs, and a pod */
-const BUNCH = LAND - 58, POD = LAND - 124;
+const BUNCH = LAND - 58, POD = LAND - 96;
 
 export const GLOW_ROW = {
   dry: [900, 1400],
   /** each pool: its ends, its light (middle, half), its pod, where he stands for it */
-  one: { x0: 1900, x1: 2720, light: 2310, r: 400, pod: 1932, stand: [1780, 1896] as const },
-  two: { x0: 3280, x1: 4180, light: 3730, r: 440, pod: 3312, stand: [3160, 3276] as const, root: [3660, 3800] as const },
-  three: { x0: 5080, x1: 5900, light: 5490, r: 400, pod: 4760, stand: [4650, 4870] as const },
-  four: { x0: 6500, x1: 7070, light: 6800, r: 235, pod: 6640, stand: [6330, 6460] as const, bars: [6468, 6500] as const, shelf: [6390, 6600] as const, high: 330, curtain: [6860, 6892] as const },
-  width: 7900,
+  one: { x0: 1900, x1: 2720, light: 2310, r: 440, pod: 1932, stand: [1780, 1896] as const },
+  two: { x0: 3280, x1: 4180, light: 3730, r: 480, pod: 3312, stand: [3160, 3276] as const, root: [3660, 3800] as const },
+  three: { x0: 5080, x1: 5900, light: 5490, r: 440, pod: 4870, stand: [4780, 4950] as const },
+  four: { x0: 6800, x1: 7370, light: 7090, r: 235, pod: 6860, stand: [6640, 6756] as const, bars: [6768, 6800] as const, shelf: [6500, 6900] as const, vine: 6480, high: LAND - 300, curtain: [7160, 7192] as const },
+  width: 8250,
 } as const;
 
 export function glowToyLayout(_setting: Setting): DirectLayout {
   const T = GLOW_ROW, land = (x0: number, x1: number): Floor => ({ x0, x1, y: LAND }), bed = (p: { x0: number; x1: number }): Floor => ({ x0: p.x0, x1: p.x1, y: BED });
-  const step = (x0: number, x1: number, y: number): Floor => ({ x0, x1, y, thin: 26, style: 'branch' });
+  const step = (x0: number, x1: number, y: number): Floor => ({ x0, x1, y, thin: 18, style: 'branch' });
   const wall = (x: readonly [number, number], y: number, foot: number): Floor => ({ x0: x[0], x1: x[1], y, thin: foot - y, style: 'log' });
   return {
     width: T.width, height: 1400, spawn: { x: 170, floor: LAND }, exit: { x: T.width - 340, floor: LAND },
@@ -55,10 +55,10 @@ export function glowToyLayout(_setting: Setting): DirectLayout {
       {
         name: 'C let go', x0: T.three.x1 + 160, x1: T.width,
         floors: [
-          bed(T.four), land(T.four.x1, T.width), step(6220, 6330, LAND - 112), step(6070, 6180, LAND - 222), step(6220, 6330, LAND - 330),
+          bed(T.four), land(T.four.x1, T.width), 
           { ...step(T.four.shelf[0], T.four.shelf[1], T.four.high), thin: 34 }, wall(T.four.bars, T.four.high + 34, LAND), wall(T.four.curtain, 0, TOP - 74),
         ],
-        flags: [{ x: T.three.x1 + 90, floor: LAND }],
+        climbs: [{ x: T.four.vine, top: T.four.high, bottom: LAND }], flags: [{ x: T.three.x1 + 90, floor: LAND }],
         water: [{ kind: 'gray', x0: T.four.x0, x1: T.four.x1, y: TOP, bed: BED, lights: [{ id: 'four', x: T.four.light, r: T.four.r, from: 'firefly' }] }],
         fireflies: { night: 0.42, lanterns: [{ x: T.four.pod, y: POD, light: 'four', stand: T.four.stand }] },
       },

@@ -14,6 +14,8 @@ import { SWIM_TOYS } from '../../src/game/direct/swimHarness.ts';
 import { RINGS_SKILL } from './ringsSkill.ts';
 import { LIGHT_SKILL } from './lightSkill.ts';
 import { LIGHT_TOYS } from '../../src/game/direct/waterLightHarness.ts';
+import { FIREFLIES_SKILL } from './firefliesSkill.ts'; // (ENG-W6LIGHTS)
+import { GLOW_TOYS } from '../../src/game/direct/firefliesHarness.ts'; // (ENG-W6LIGHTS)
 import { RINGS_TOYS } from '../../src/game/direct/ringsHarness.ts'; // (ENG-W6A)
 
 const arg = (k: string) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : undefined; };
@@ -23,8 +25,9 @@ const only = arg('--toy')?.split(','), bots = (arg('--bots') ?? Object.keys(CAST
 const input = (arg('--input') ?? 'fake') as CastInput, quiet = process.argv.includes('--quiet');
 if (process.argv.includes('--norings')) RINGS_SKILL.on = false;
 if (process.argv.includes('--nolight')) LIGHT_SKILL.on = false;
+if (process.argv.includes('--nostill')) FIREFLIES_SKILL.on = false; // (ENG-W6LIGHTS)
 let lines = 0, passes = 0, clean = 0, backs = 0;
-for (const [id, lay] of [...SWIM_TOYS, ...RINGS_TOYS, ...LIGHT_TOYS]) {
+for (const [id, lay] of [...SWIM_TOYS, ...RINGS_TOYS, ...LIGHT_TOYS, ...GLOW_TOYS]) {
   if (only && !only.includes(id)) continue;
   DIRECT_LEVELS[id] = { id, layouts: [{ normal: lay('normal'), easy: lay('easy') }] };
   const sum: Record<string, { runs: number; pass: number; clean: number; times: number[] }> = {};

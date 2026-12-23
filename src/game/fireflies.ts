@@ -44,8 +44,9 @@ export interface Guide {
   stops: ReadonlyArray<{ x: number; y: number; light?: string }>;
 }
 export interface FirefliesRow {
-  /** how dark the beat is with every firefly at home (0..NIGHT.most; Easy NIGHT.easy of it). Each scattered bunch adds NIGHT.step */
-  night: number;
+  /** how dark the beat is with every firefly at home (0..NIGHT.most; Easy NIGHT.easy of it). Each scattered bunch adds NIGHT.step. Unset: no dark of its
+   *  own (the beat's `dark` row says it, and another piece how deep; its lights are cut in that) */
+  night?: number;
   bunches?: readonly Bunch[];
   lanterns?: readonly Lantern[];
   guides?: readonly Guide[];
@@ -83,7 +84,7 @@ export const FLOAT = { behind: 0.5, bump: 0.25, bumps: 3 } as const;
 /** a fall puts him back to Flicker from no further than this (px) */
 export const BACK_MOST = 900;
 /** the dark: the most a level may ask, what a scattered bunch adds, the most there ever is, Easy's share, how far round him bunches count (px) */
-export const NIGHT = { most: 0.55, step: 0.15, top: 0.78, easy: 0.8, round: 760 } as const;
+export const NIGHT = { most: 0.55, step: 0.2, top: 0.78, easy: 0.8, round: 760 } as const;
 /** settled on him: how many, over how long (s); the gap is this wide (px) and Flicker is in it this long after */
 export const SETTLE = { n: 34, over: 1.5, gap: 44, then: 0.35 } as const;
 /** the moment Flicker sits down in the gap, for a line that waits on it (direct/lay.ts Say.on) */
@@ -121,7 +122,7 @@ export function lightNamed(water: readonly OpenWaterRow[], id: string): { l: Wat
 }
 /** each beat's dark, for the veil (zones.ts 'dark'): its box is the beat's, the whole height of the world */
 export const nightZones = (rows: readonly FirefliesLaid[], height: number): Zone[] =>
-  rows.map((r) => ({ kind: 'dark', x0: r.x0, x1: r.x1, top: -400, bottom: height + 400, baseY: height, dir: 1, period: 1, warn: 0, active: 1, force: 0, offset: 0, glow: true, lights: [] }));
+  rows.filter((r) => r.night !== undefined).map((r) => ({ kind: 'dark', x0: r.x0, x1: r.x1, top: -400, bottom: height + 400, baseY: height, dir: 1, period: 1, warn: 0, active: 1, force: 0, offset: 0, glow: true, lights: [] }));
 
 /** what is wrong with a stage's fireflies, in words (direct/lay.ts throws them); [] when they are right. Judged on the setting it is laid for */
 export function firefliesFaults(rows: readonly FirefliesLaid[], water: readonly OpenWaterRow[], platforms: readonly Platform[], easy: boolean): string[] {
@@ -139,7 +140,7 @@ export function firefliesFaults(rows: readonly FirefliesLaid[], water: readonly 
     return at;
   };
   for (const r of rows) {
-    if (!(r.night >= 0 && r.night <= NIGHT.most)) bad.push(`the fireflies' night of ${r.night}: 0 to ${NIGHT.most}`);
+    if (r.night !== undefined && !(r.night >= 0 && r.night <= NIGHT.most)) bad.push(`the fireflies' night of ${r.night}: 0 to ${NIGHT.most}`);
     for (const b of r.bunches ?? []) {
       const name = `the fireflies at x ${b.x}`, size = b.r ?? BUG.r, over = water.find((w) => b.x > w.x0 && b.x < w.x1 && b.y < w.y + size);
       if (!(size >= 36 && size <= 90)) bad.push(`${name} are a ball ${size} px a side: 36 to 90`);
@@ -170,6 +171,13 @@ export function firefliesFaults(rows: readonly FirefliesLaid[], water: readonly 
       for (let x = a; x <= z; x += 10) if (dry(x, l.y)) room += 10;
       if (room < 60) bad.push(`${name}: nowhere dry to stand by it (x ${a}-${z}, within ${LANTERN.reach} px of its height)`);
       if (at && at.l.to !== undefined && Math.abs(l.x - at.l.x) > 1) bad.push(`${name} floats: it stands over its own light, at x ${at.l.x}`);
+      // (the bank he calls from runs down to its water: the light must reach that lip, or he steps off into the dark beside it)
+      if (at && at.l.to === undefined) for (const [lip, d] of [[at.w.x0, 1], [at.w.x1, -1]] as const) {
+        const by = platforms.filter((p) => p.type === 'solid' && !p.broken && p.x <= lip - d * 6 && p.x + p.width >= lip - d * 6 && p.y < at.w.y && p.y + p.height > at.w.y - 100);
+        if (!by.length || by.some((p) => p.y < at.w.y - 100) || !by.some((p) => z > p.x && a < p.x + p.width)) continue;
+        const [e0, e1] = lightReach(at.l, easy), short = d > 0 ? e0 - lip : lip - e1;
+        if (short > -20) bad.push(`${name}: its light ends ${Math.round(short)} px short of the lip at x ${lip}, where he goes in: 20 px past it or more`);
+      }
       if (at && Math.abs(l.x - at.l.x) > at.l.r + 340) bad.push(`${name} is ${Math.round(Math.abs(l.x - at.l.x))} px from the water it lights: nobody can tell it is his`);
     }
     for (const g of r.guides ?? []) {
