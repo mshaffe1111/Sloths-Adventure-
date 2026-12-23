@@ -61,10 +61,12 @@ export const NEAR = 640, GONE = 1200;
  */
 export const HERD = { gap: 84, easyGap: 66, hold: 4, stroll: 70, leap: 12, brisk: 240, last: 1.3, acc: 420, ahead: 2, left: 0.8, from: 480, pass: 240, arch: 130, gapLeast: 50, gapMost: 104, foot: 0.8 } as const;
 /**
- * he comes this near the bank (px) and they are heard: the water trembles, a beat every `beat` s (the first `thuds` of them shake the view), birds go up,
- * and far behind the line he rides there are more of them, `far` small pale backs, that stroll as it strolls (`deep`: how much of his way they go by)
+ * he comes this near the bank (px) and they are heard: the water trembles, a beat every `beat` s (the first `thuds` of them shake the view), birds go up.
+ * Then he is in the middle of them, never on a ferry: far behind the line he rides one small pale back every `far` px of water, however long it is; between
+ * those and him bigger ones, one every `by` px, that rise and dip with spray, before him and behind him, some passing him as the line runs; and a flight of
+ * birds going along, every `flight` s. `deep`, `side`: how much of his way they go by. Pictures, all of them, and none looks like a step
  */
-export const COMING = { near: 360, gone: 760, beat: 0.8, thuds: 4, birds: 8, fly: 2.6, far: 7, deep: 0.4, roam: 0.7 } as const;
+export const COMING = { near: 360, gone: 760, beat: 0.8, thuds: 4, birds: 8, fly: 2.6, far: 230, deep: 0.4, roam: 0.7, by: 300, side: 0.72, flight: 7 } as const;
 /** one that comes up late is up this long before the one under him goes (s): seen, and jumped for */
 const LATE_SEEN = 1;
 /** a tired one: how long she may still have (s), and how far two jumps take him over her, water, back and water (px;
@@ -352,7 +354,7 @@ export function neighbourFaults(rows: readonly NeighbourRow[], herds: readonly H
     if (h.calf !== undefined && !(h.calf >= 2.4 && h.calf <= (h.hold ?? HERD.hold))) bad.push(`${name}: its calf holds him ${s1(h.calf)}: 2.4 or more, and no longer than the rest (${s1(h.hold ?? HERD.hold)})`);
     if (h.calf !== undefined && !herdWho(h).includes('calf')) bad.push(`${name}: it says how long its calf holds him, and has no calf`);
     h.lines.forEach((l, k) => {
-      if (l.backs.length < 1 || l.backs.length > 6) bad.push(`${name}: line ${k + 1} has ${l.backs.length} backs: 1 to 6`);
+      if (l.backs.length < 1 || l.backs.length > 10) bad.push(`${name}: line ${k + 1} has ${l.backs.length} backs: 1 to 10`);
       if (!(l.by >= 0 && l.by <= 900)) bad.push(`${name}: line ${k + 1} strolls ${l.by} px: 0 to 900`);
       if (k > 0 && l.by < 240) bad.push(`${name}: line ${k + 1} strolls ${l.by} px after its arch: 240 or more, so he may drop on whoever goes by`);
       const own = l.backs.map(backOf), who = plan.lines[k].who, at = plan.lines[k].at;

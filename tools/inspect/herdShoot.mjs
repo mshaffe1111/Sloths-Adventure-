@@ -90,7 +90,8 @@ await Promise.all([{ id: 'upright', viewport: { width: 390, height: 844 } }, { i
             const here = q.here, lip = here ? here.x + here.w / 2 : h.h.row.x, last = h.started && h.cur === l.length - 1;
             if (last && h.line === 0) { pad = p.x > h.h.plan.arches[0].x0 + 30 && window.__w > 0.6 ? { flick: true } : {}; if (pad.flick) window.__w = 0; }
             else if (last && h.h.row.breath) pad = {};
-            else if (window.__w > (h.started ? 1 : 1.6) && !(last && h.s < h.by - 4)) { pad = p.x > lip - 26 ? { flick: true, right: true } : { right: true }; if (pad.flick) window.__w = 0; }
+            // (a tired one ahead or under him: he does not dawdle)
+            else if (window.__w > (!h.started ? 1.6 : h.tiring && (h.tiring === q.next || h.tiring === q.here) ? 0.35 : 1) && !(last && h.s < h.by - 4)) { pad = p.x > lip - 26 ? { flick: true, right: true } : { right: true }; if (pad.flick) window.__w = 0; }
           } else { const tx = q.next ? q.next.x : h.h.plan.x1 + 70; pad = { right: p.x < tx - 12 }; }
         }
         window.__air = !p.grounded;
