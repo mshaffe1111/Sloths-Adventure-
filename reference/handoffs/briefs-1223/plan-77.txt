@@ -1,0 +1,32 @@
+7-7 "HEAVY SLEEPER": THE BRIEF FOR ITS PLAN. Written by SCOUT-W7, 12-23. For one planner. PAPER ONLY: nothing is laid before Matt has picked World 7. Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8.
+
+READ, on t-w7-scout: the 7-7 part of reference/design/v2/w7-old.md, WITH THE RULING ON TOP OF IT; w7-cold-read.md; the 7-7 row, faults 2, 10, 13 and 14, and "the thread that ends at the photograph" in w7-journey.md.
+You deliver: the rooms one by one with their answers, one page and one gray sketch. Every number is a plan until somebody has run it.
+
+WHAT 7-7 IS FOR. THE BREATH OF THE WORLD, AND ITS HEART. Nobody is after him, nothing is falling, there is no hurry anywhere. He finds somebody very small, asleep, and rolls him home. Late gold. Pokey and Flicker, no Dot.
+Tries lost on Normal, child 4, grown-up 1 to 2. Easy 0 to 1. Two minutes at the very least.
+THE THING THAT MUST NOT GO WRONG: at the end two great stone arms, worn smooth on the inside to exactly this shape, close round him. NOBODY EXPLAINS IT. Three levels on, a photograph does. If the game in between were changed, the arms would still have to close.
+
+THE ONE RULE: he walks into it, and it rolls. He can push, he can't pull. He can hop over it, to get to the other side.
+ EVERYTHING THAT CAN BE PUSHED HAS A FACE, FAST ASLEEP (ruled). Plain stone never budges. A child sees from the door what will move and what won't.
+ A STONE THINKS ONCE, BEFORE THE FIRST PUSH OF A ROW (ruled). One breath; then, as long as he keeps his shoulder to it, it rolls on. He lets go, it settles, and the next push is a new row.
+ASK THIS OF EVERY PUSH: WHAT DOES HE DO WITH THESE TWO SECONDS? LATE IS FUNNY, SLOW ISN'T. Here he leans. He puts his shoulder to it, his feet slip, it opens one eye, thinks better of it, and goes. That is worth looking at five times, not twenty: COUNT THE ROWS. No room needs more than four, and the plan says how many each one has.
+
+ THE FIRST ROOM teaches: he rolls.   One push along the level, off a small ledge, down on to moss. He doesn't wake.
+ THE FIRST GAP teaches: a sleeper can be a floor.   Another stone, not the little one, goes into the gap, and he and the little one go over its back.
+ THE FIRST MISTAKE teaches: it is all right.   Pushed where he can't be got back, the little one wakes, LAUGHS, and trundles home to where the room began. The other stones too, yawning. That laugh is the only "wrong" in the level. Make sure every child hears it once.
+ A FACE IN THE FLOOR, rolled over, opens the way a breath later. He is still rolling when it does.
+ THE TURN: a room where the last stone has to be used twice: once as a floor, and then, from the other side, as a step.
+ THE HARD PLACE: one room, two stones and the little one, four rows at most. It looks impossible for a minute, and it never hurries anyone. All of it in view, upright, 440 px wide.
+ THE LAST PUSH: a hollow in two great arms. All level long he has only been able to push him away. This is the last time. A breath. The arms close. No sound. The great voice, one word: NOT. Give it a moment to itself first.
+
+THE LIGHT: he comes from three halls down. The low sun falls in through the hole he made in 7-6, and he rolls the little one along that light.
+ALSO IN HERE, already in the code: the mended bear, on a shelf two pushes out of the way; a ledge about Dot's size; the Thorn Gate to the hidden stage, in a room of its own that no push can block. (faults 13 and 14)
+STUCK IS WORSE THAN HARD. The laugh is the way out of everything. And a solver has to prove that every room can be done, and in how few rows; say in the plan what it must know (rolling off a ledge is for ever; a hop goes over one stone, not two).
+
+HAVE: a stone that is pushed (World 4's, catalog.ts), the face and its breath (faceStone.ts, t-eng-w7face).
+NEW, S to M: one that rolls on, a breath late. NEW, S: the wake, the laugh, the trundling home. NEW, M: the solver. NEW, art: the little one, and the statue with its arms. Say which room first needs each.
+FIRST, A GRAY TOY, one room and two stones: does one breath a row feel like leaning, or like waiting? If it is waiting, the breath here comes down to a yawn, and the lead rules on that, not the plan.
+DON'T: anybody chasing, a clock, a count of moves, a star for fewer. No words about the arms, from anybody.
+SOUND: a stone being rolled along, gently, by somebody who doesn't want to wake it. The level is just as clear with the sound off.
+WHAT WOULD PROVE THE PLAN WRONG: a child who doesn't mind which stone he puts in the arms.

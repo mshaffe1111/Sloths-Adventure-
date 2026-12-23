@@ -1,0 +1,34 @@
+7-9 "THE GOLEM'S HALL": THE BRIEF FOR ITS PLAN. Written by SCOUT-W7, 12-23. For one planner. PAPER ONLY: nothing is laid before Matt has picked World 7. Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8.
+
+PLAY FIRST, on t-w7-scout: reference/design/v2/w7-four-page/index.html. It is the heart of this level, in gray, twenty seconds. ACCEPTED by the lead as the idea. Whether waiting is fun, Matt's thumb says.
+THEN READ: w7-cold-read.md; the 7-9 part of w7-old.md WITH THE RULING ON TOP OF IT (the page under it is the older version); the 7-9 row, faults 9 and 12 of w7-journey.md; and plan-75.txt, for the two levels belong together.
+You deliver: the hall piece by piece, one page and one gray sketch, upright first. Every number is a plan until somebody has run it.
+
+WHAT 7-9 IS FOR. IN 7-5 HE RAN FROM THEM. HERE HE WAITS FOR THEM. And without noticing he builds a giant, out of a friend who has been trying to get up for three weeks.
+Blue dusk, rune light. The inside of the tower he has just walked round. Pokey, Flicker, and three stone sentries. It is the top of the world: tries lost on Normal, child 8 to 9, grown-up 3 to 4. Easy 0 to 1. Two minutes at the very least.
+ THE TOY IS NOT THAT HARD. The plan has to find the difficulty without a chase: in WHERE he stands, in what falls away behind him, in who has been left where. If it can't be found, say so, and give the honest number.
+
+THE ONE RULE: a long piece of the Golem lies across the hall like a bridge. IT GOES DOWN A FLOOR ONLY WHEN ALL FOUR OF THEM ARE ON IT.
+ They fall in behind him, a little late, in step, and stop one behind the other, 44 px apart. So where HE stands decides whether the last one is on.
+ The piece answers with its own body (ruled): for each one who gets on, a finger comes up behind them; four, and the hand closes a little and goes down. The foot, four toes. The brow, four furrows going smooth. It sinks about 9.5 px for each. No lights, no numbers.
+ Nothing floats: every piece lies on something until it goes. No ladders. The pieces are the way down, and when they lie one on the other, the way up.
+ASK THIS OF EVERY PIECE: WHAT DOES HE DO WITH THESE TWO SECONDS? LATE IS FUNNY, SLOW ISN'T. The seconds here are the others arriving, 1.6 or so. A petal overhead to hop for. An edge to get closer to. Somebody to go back for.
+
+ THE FIRST PIECE teaches: they come along.   He walks past three sentries. A moment later three hats go up, and they turn and follow. Give him floor to run up and down on, just to see it.
+ AN ARM teaches: all four.   Long, walls both sides. He walks out on it. One finger. He waits. Four.
+ A FOOT teaches: where I stand.   Its far end is open. He has to go near the edge, or the last one isn't on.
+ THE SLEEPER teaches: nobody is left behind.   One has nodded off, standing. Two come. Three furrows are smooth, one is still wavy. He goes back for him. This is the heart of the level: once, and well, and never as a trick again and again.
+ THE PIECES KNOCK ON: one that comes down lands on another, and that one gives a floor as well, with all of them on it. A long way down in one go, and it ought to be the best three seconds in the hall.
+ THE TURN: a piece they can't get to. They don't hop. He has to bring something down first, so that it lies where they can walk.
+ THE HARD PLACE: the whole of him. Six pieces, feet, knees, belt, chest, hands, brow, and the order matters: what is on the floor first is what the rest will lie on. All of it in view from the flag, or as much as a phone shows.
+ THE END: everything is there but the brow, and they are standing on it. It opens its eyes. The great voice, and it is right under his feet: GOOD. The whole sentence lights along the wall: MIND THE STEP. THE FLOOR IS NOT VERY GOOD. There is a crack in the floor. The three lift their hats, and stay up there.
+
+THE UPRIGHT PICTURE. The toy settles it: a hall 560 px wide, four floors 200 apart, whole on a phone of 390 by 844. Taller than that, and the view goes with him.
+WHO GETS DOWN WITHOUT THE OTHERS is put back beside them, no heart. Falling past an edge costs a heart (Easy, none).
+STUCK IS WORSE THAN HARD: in the toy, somebody pressing at random got stranded under the sentries in half his games, till it was cured. Six pieces have many more ways. The bot that checks must be one that thinks, and one that doesn't.
+
+HAVE: the sentry painted (sentrySprite.ts), the Golem painted (golemAtlasData.ts), 7-5's sentries by then, the toy's numbers.
+NEW, M: a piece that counts who is on it, answers, goes down, knocks on. NEW, S to M: three who follow him along a floor and stop at its edge. NEW, art: six pieces, their fingers, toes and furrows. NEW, M: the bots.
+DON'T: anybody chasing him; dust in a sentry's face; words from the sentries, ever. He remembers a foot, for 7-1's doorstep was a toe. No finds, petals or clue but the lead's.
+SOUND: the breathing that has been under the whole world HAS STOPPED. Each piece lands with one deep note, lower than the last. The level is just as clear with the sound off.
+WHAT WOULD PROVE THE PLAN WRONG: a child who stops noticing the three. Then they are a key with legs, and nobody would go back for one.
