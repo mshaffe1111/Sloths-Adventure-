@@ -44,11 +44,11 @@ Everything before 11 AM today, with every hash and ruling: `reference/archive/st
 |---|---|---|
 | 6-1 | DIRECT-61 | 7c6896b31 PLAYED again by the lead, both shapes, 140 s: ACCEPTED. Last three: heart and petals under the second boards, a second hard place on the long high root, less empty gray upright; then the long bars |
 | 6-2 | DIRECT-62 | 34d5d8505: harder stretch works for a child (0.42), left so. Still ordered: the first fruit falls when he flies into it (`bump: true`), fewer low hops, varied rolls, five lines; then the lead plays it whole |
-| 6-3 | DIRECT-63 | e4ab7ec3e PLAYED, both shapes, 126 s: ACCEPTED up to the stampede; the stampede too short and easy: a third line, wider late calf, more herd round him, child 3 to 4 tries, 2:20 |
+| 6-3 | DIRECT-63 | e4ab7ec3e PLAYED, both shapes, 126 s: ACCEPTED up to the stampede; read 0.1 / 0.2 / 0.5, much too easy: a third stampede line, second tired calf, beat 5 three leaps 150/77, no hold under 2.2 s; aim child 3.5; 2:35 |
 | 6-4 | DIRECT-64 | d69fef9e1 PLAYED WHOLE, both shapes, 163 s: ACCEPTED. Three drawing faults with ENG-W6TIDE; chair, table, stern wait for ART-W6; then the full bar on the final head |
 | 6-6 | DIRECT-58 | ca180d21d, all nine beats, stills opened: good. Crux asks more (child 1.25 hearts), Flicker flies ahead YES, one card three times, the door nearer in the last talk |
 | 6-8 | DIRECT-68 | ce9fcbca6 plays foot to door, 1:45, stills opened: the finest picture of World 6. Open: birds, two drops, a real choice in beat 5, the brave way, over 2:00, Flicker mute (ENG-W6LIGHTS), whole climb in the sideways look back; next word 1:50 |
-| 6-5 | DIRECT-65 | ACCEPTED; harder crux 4c37d7bdb read by ENG-BOTS2 0.3 / 0.7 / 2.4, left so; first line four rafts; waits for the fourth push |
+| 6-5 | DIRECT-65 | ACCEPTED at 33a5dcf56, first line shows the spear ahead; crux read 0.3 / 0.7 / 2.4, stays. Before it ships: post stands have seams and square feet (ENG-STEPFOOT, fourth push), the light otter too dark (ENG-LIGHT) |
 | 6-9 | SCOUT-W6 | plan (a) e3798b43a on t-w6-scout ACCEPTED, GO 1:21: everybody sits in the light he lets in; crux of four leaves, he picks the move; one leaf stays shut; stills of the crux 2:20, whole in gray 4:30 |
 | 6-7 | DIRECT-56 | 339d99b8e; stills sent back (black boxes: cause found, floors 50 to 89 px, d36ab3b58); children still get stuck under the window: before every picture; fireflies on each wheel; play 4 to 4:30 |
 Pieces ACCEPTED by eye (each still owes lock, bots, faults): the V; claw FROZEN 86f9e3bbf0e5f2358e6f47012dc3052e316134b8; tide and long look c6c66f598; herd 735f77ed6 (birds, trembling water, far herd, yawns); basket 1f796e3ed (all); fireflies 5aedf475f;
