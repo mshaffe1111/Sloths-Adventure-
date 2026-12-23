@@ -211,6 +211,24 @@ export function putOtter(ctx: G, pose: OtterPose, x: number, y: number, face: 1 
   ctx.drawImage(s, OTTER[pose] * CELL, 0, CELL, CELL, -w / 2, -h, w, h);
   ctx.restore();
 }
+/** asleep on his back afloat, his middle at x, the water's top at y, breathing (`t`): his picture without the spear he lies on ashore, a clam on his chest, a bubble at his nose */
+export function putNapper(ctx: G, x: number, y: number, face: 1 | -1, t: number, breath: number): void {
+  const s = otters(), u = (t / breath) % 1, b = 0.5 - 0.5 * Math.cos(u * 2 * Math.PI), top = 0.55, foot = 0.918, W = CELL * OTTER_K, up = 34 + 2 * b + 1.4 * Math.sin(t * 1.1);
+  if (!s) return;
+  ctx.save(); ctx.translate(x, y - up); if (face > 0) ctx.scale(-1, 1);
+  // (his back round under the water, where the spear was)
+  ctx.save(); ctx.beginPath(); ctx.moveTo(-W / 2, -2); ctx.lineTo(W / 2, -2); ctx.lineTo(W / 2, 24); ctx.ellipse(0, 24, W / 2, (foot - top) * W - 25, 0, 0, Math.PI); ctx.closePath(); ctx.clip();
+  ctx.drawImage(s, OTTER.sleep * CELL, top * CELL, CELL, (foot - top) * CELL, -W / 2, 0, W, (foot - top) * W);
+  ctx.restore();
+  // (the clam, up and down with his breath)
+  const cx = -19, cy = 17 - 3 * b;
+  ctx.lineWidth = 2; ctx.strokeStyle = '#3a2a2c'; ctx.fillStyle = '#e9c9a0';
+  ctx.beginPath(); ctx.ellipse(cx, cy, 11, 8, 0, Math.PI, 0); ctx.quadraticCurveTo(cx, cy + 9, cx - 11, cy); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.lineWidth = 1.2; ctx.strokeStyle = '#a9764f'; ctx.beginPath(); for (const d of [-5, 0, 5]) { ctx.moveTo(cx, cy + 3); ctx.lineTo(cx + d, cy - 6.5); } ctx.stroke();
+  // (and a bubble at his nose, out as he breathes out, gone at the end of it)
+  if (u > 0.45 && u < 0.97) { const k = (u - 0.45) / 0.52, r = 2 + 7 * k; ctx.fillStyle = 'rgba(214, 244, 248, 0.45)'; ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(-42 - r * 0.4, 9 - r, r, 0, 7); ctx.fill(); ctx.stroke(); }
+  ctx.restore();
+}
 /** a mooring post, its top (where his feet are) at (x, y), drawn `down` px of it: the rest is under the rafts and the water */
 export function putPost(ctx: G, x: number, y: number, down: number): void {
   const s = props(), f = PROPS.post, h = Math.min(f.h / 2, down);

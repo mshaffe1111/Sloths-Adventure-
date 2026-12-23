@@ -1,16 +1,18 @@
-# ENG-W6BASKET: two in one basket, the otters who look, the queue, the one who sits (pieces 9 and 10)
+# ENG-W6BASKET: the basket and the otters (pieces 9, 10); the floor that breaks; the hung board
 
-Branch `t-eng-w6basket`, base 9f774e55aa83a824fd5dfbc79bdf18728ec86ecf. **Code head: @HEAD@.** CHECKED by me unless it says REPORTED. For the level builder:
-`LEVEL-BUILDER.md`. For the painter: `PAINTER.md`. To play: `#fixture=lunch` (6-77), `#fixture=queue` (6-78).
+Branch `t-eng-w6basket`, base 9f774e55aa83a824fd5dfbc79bdf18728ec86ecf, merged with the lead's c820d7ff4c73c1318aaf536b41879977bdeebec2 and, at 8ac8a266c, with `t-eng-w6a`. **Code head: 8240c1e838383ba210503cbecfa83c9e696f2ccc.** CHECKED by me unless it says REPORTED. For the level builder:
+`LEVEL-BUILDER.md`. For the painter: `PAINTER.md`. To play: `#fixture=lunch` (6-77), `#fixture=queue` (6-78), `#fixture=planks` (6-84), `#fixture=crux` (6-85).
 
 ## Worst first
-@OPEN@
+- **Three commits, three hashes.** 121b0fe6247b5ecdeb317e6c271aebeed1a073da is what ENG-W6A took. 9c1a5c0f853ec38e755ee57739dd4c55cd566d87 adds 6-5's line eaten ahead of him; 8240c1e83 adds "no new ears past a stretch's end". Take World 6 by hash: the branch's head also carries another job's reports.
+- **I pushed one commit with a red test** (6b19cc197), because I chained the commit to the test. Cured in 9c1a5c0f8, and told at once.
 - **No thumb on glass has played it.** The bots and the shared hand say it is fair. Whether it is funny is Matt's to say.
 - **Off the ringing raft, a child on Normal misses about 24 in 100** when he stands in its very middle as the look ends. Over the whole queue that comes to a spear in one
   crossing of six. Easy: none.
 - **The queue is not the plan's words.** The spear eats the end he boards; the way on is down the line, away from it. The lead accepted it at 10:20 AM.
 - **The warning's sound is a stand-in** (a tap). It must read with the sound off, and does, but it deserves a sound of its own.
-- **"This one's off." is not said.** An otter who talks needs a row in `speaker.ts`; that is shared, so I left it.
+- **The Otter's card stands well away from him** in both shapes and its tail is hard to see (`otter-card.webp`). That is the shared card's placing: told to ENG-W6LIGHTS, not changed. An otter may speak once their 2d0c89400 and this are joined.
+- **The breaking floor's two sounds have not been listened to.** 0 s plays `knock` (also World 1's rolling log, The V's dry landing, 5-2's chairs); 0.4 s plays `gate` (also the secret thorn gate and the puzzle gates). The lead: fine for 6-1, which has neither The V nor a secret gate.
 - **Everything but the otters and Dot's face is drawn by code** and waits for paint. The sitter is the weakest picture.
 - **6-78's stumps are wide (260 px) on purpose**: at 150 px one kid run in 108 needed a rescue on plain hops. 6-1's own stumps must be judged on 6-1.
 
@@ -20,16 +22,25 @@ Branch `t-eng-w6basket`, base 9f774e55aa83a824fd5dfbc79bdf18728ec86ecf. **Code h
 | The rules, times, checks in words | one clock a row, so "freeze" and "move" cannot meet | `src/game/basketRow.ts` |
 | The running piece | in, shuffle, lip, out; looks by turns; caught and put back; the queue; the sitter | `src/game/pieces/basketPiece.ts` |
 | The pictures | 17 named stand-ins, one lookup, baked once | `src/game/basketArt.ts`, `src/assets/w6/basket-otters.webp` |
-| The toys | 6-77, 6-78 | `src/game/direct/basketHarness.ts` |
+| The toys | 6-77, 6-78, 6-85 (a line eaten ahead of him) | `src/game/direct/basketHarness.ts` |
 | Bots, the control, a trace, the hand | | `tools/inspect/basketSkill.ts`, `basketBots.ts`, `basketTrace.ts`, `tools/difficulty/basketHand.ts` |
-| Hook lines, marked with my name | row and checks; his input before he moves; no second Dot | `direct/lay.ts`, `engine.ts`, `stageGenerator.ts`, `pieces/index.ts`, `threadFixtureStage.ts`, `firsttimer.ts` |
+| The floor that breaks, the hung board | looks and sound only; the hold and the solid are the engine's | `src/game/plankWalk.ts`, `src/game/pieces/plankPiece.ts`, `src/game/direct/plankHarness.ts`, `src/assets/w6/planks.webp`, `plank-looks.webp` (cut by `tools/art/w6planks/cut.py` from our own painted bridge and story sheet; no Hugging Face) |
+| Hook lines, marked with my name | row and checks; his input before he moves; no second Dot | `direct/lay.ts`, `engine.ts`, `stageGenerator.ts`, `pieces/index.ts`, `threadFixtureStage.ts`, `firsttimer.ts`; for the planks `types.ts`, `protoArt.ts`, `terrain.ts` (one condition each) |
 
 `tools/difficulty/hand.ts` is the lead's shared hand, copied whole from 3816c9b6903a12cfb55355d0b4009dafe3737b13, not changed.
 
 ## The proof
 | Check | Result | Log |
 |---|---|---|
-@PROOF@
+| My tests | basketRow 24 of 24, plankWalk 10 of 10, basketTime all | |
+| Every test file, on 121b0fe62 | @LIST@ | |
+| The tests the last two commits touch, on 8240c1e83 | @TOUCHED@ | |
+| The lock: every build on every stage the same as before mine | 121b0fe62, 9c1a5c0f8: 3,264 of 3,264, 102 of 102 stages. 8240c1e83: @LOCK8@ | `lock-*.txt` |
+| Draw check, both shapes | 6-77, 6-78, 6-84, 6-85: @DRAW8@ | `draw-*.txt` |
+| Planted faults | the basket 31 of 31; planks 23 of 23; put-back 5 of 5; the caught line 3 of 3; the clocks 4 of 4; the crux 7 of 7; no ears past the end 1 of 1 | `planted*.txt` |
+| Bots, clean plays | 6-77, 6-78, 6-84 and the rest 216 of 216 on b4668aab2; 6-77, 6-78 54 of 54 and 6-85 54 of 54 on 9c1a5c0f8. Not run again on 8240c1e83 | |
+| Types, generality | clean | |
+| Three files red on b4668aab2 | realPlay, stageQuality, gen2/verdicts: red the same way on the base 9f774e55a, so not mine; the lead found realPlay green on the release base | |
 
 ## The shared hand (version 1.1; misses in 100, 300 tries; the habits are guesses)
 | Move | Normal: sure, ordinary, child | Easy |
@@ -48,7 +59,13 @@ A jump left out of the script made all 40 of 40 tries at the gap miss, so its ze
 - Upright, the ringing raft was off the left edge. The view now holds it with him.
 - Two planted faults were green at first. One test read its width from the constant I had changed; the other plant changed nothing a player would see.
 
+- **Put back inside a stretch he could not win (DIRECT-65 found it, not I).** After the lid broke, gray set him back inside the stretch, the otters looked again, and he had no basket. Now he always has one on there, no look starts until he has moved, and a broken lid stays broken past the row's start. Root cause: I tested being caught, and never a set-back that was not mine. The new test puts him back every 97 px along every stretch.
+- **The crux's floor ended 234 px short of the front**, and every bot came down where the spear does. The row now refuses it, in words.
+- As the floor broke he jumped 14 px up in the picture, out of the sag. Seen in my own stills; cured.
+
 ## Learned
+- For any piece with a "he must have X here", test a put-back at every place in it, not only the piece's own.
+- A limit in a test is written as a number, never read from the constant it checks. That mistake hid a fault twice today.
 - Plant the fault the bots found first. "With the skill off nobody passes" caught what my own cases did not.
 - Put the danger and the "you may go" on one clock, and there is nothing left to tune between them.
 

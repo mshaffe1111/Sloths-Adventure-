@@ -88,6 +88,8 @@ export interface PieceHost {
    * whole): a giant's stamp knocks him back to its last firm print (gait.ts). Never a heart
    */
   setBack(x: number, y: number): void;
+  /** a piece that puts him back by its own hand, not by `setBack`, says so: one more fall for the General's count (engine.ts fellFree) */
+  fell?(): void;
   /** from now a lost heart or life puts him back here, when it is further on than the place he would have come back to (a firm print) */
   respawnAt(x: number, y: number): void;
   /**
@@ -124,6 +126,8 @@ export interface PieceHost {
   /** how much colour there is at (x, y) on a stage that begins as ink (pieces/strokePiece.ts, ENG-W6STROKE): 0 ink, 1 painted. A piece on such a stage draws its
    *  ink picture under 1 (strokeArt.ts inkOf makes one from its paint). Unset, or always 1: a stage in colour */
   colourAt?(x: number, y: number): number;
+  /** this line now, by a speaker who stands in the stage (speaker.ts): the level's own words for what has just happened (ENG-W6BASKET). Unset: no guide */
+  says?(text: string, who: import('./speaker.ts').SayWho): void;
   /** he has just done what a laid line teaches (Say.does): it goes if it is up, and is never said if it was still to come (ENG-W6BASKET). Unset: no guide */
   did?(what: NonNullable<import('./protoStage.ts').StageHint['does']>): void;
   /** the puzzle kit's glowing things this step (puzzlePlay.ts lights(): a bead set down, landed or flying, a lit cradle; a carried bead
