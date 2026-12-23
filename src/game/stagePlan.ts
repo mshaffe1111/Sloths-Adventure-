@@ -153,7 +153,8 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
   6: [
     S('vine_runner', 'The Root Maze', 'Swing root to root over the black water.'),
     S('stealth', 'Flat Water', 'Water that flat has something under it. Stay hidden.'),
-    S('vine_runner', 'Root to Root', 'Keep swinging. The water is watching.'),
+    // (6-3 is a direct level (direct/level63.ts): the neighbours' backs and the slow stampede; the shrine alone opens its exit)
+    S('sprint', 'Root to Root', 'Everyone here is a stepping stone. Say thank you.'),
     S('sprint', 'Low Tide', 'Cross the mudflats while the tide is out.'),
     S('purge', 'The Spear', 'Chase the hunters out of the mangrove.'),
     S('sprint', 'Lights in the Roots', 'The roots go dark. Let the firefly light the way.'),

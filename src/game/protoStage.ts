@@ -54,12 +54,13 @@ import { LAID } from './direct/laidLevel.ts';
 import { addKitPlatforms, roomBox, type Anchor, type KitExtras, type RoomSpec, type RoomTips } from './puzzleKit.ts';
 
 /** every stage built the new way so far (behind the New stages switch): stage id -> its plan */
-export type StagePlan = '1-1' | '1-9' | '3-2' | '3-3' | '3-4' | '3-5' | '3-6' | '3-7' | '3-8' | '3-9' | '4-1' | '4-2' | '4-3' | '4-4' | '4-5' | '4-6' | '4-7' | '4-8' | '4-9' | '5-1' | '5-2' | '5-3' | '5-4' | '5-5' | '5-6' | '5-7' | '5-8' | '5-9' | '6-8' | '7-4' | '8-4';
+export type StagePlan = '1-1' | '1-9' | '3-2' | '3-3' | '3-4' | '3-5' | '3-6' | '3-7' | '3-8' | '3-9' | '4-1' | '4-2' | '4-3' | '4-4' | '4-5' | '4-6' | '4-7' | '4-8' | '4-9' | '5-1' | '5-2' | '5-3' | '5-4' | '5-5' | '5-6' | '5-7' | '5-8' | '5-9' | '6-3' | '6-8' | '7-4' | '8-4';
 export const HAND_STAGES: Record<string, StagePlan> = { '1-1': '1-1', '3-2': '3-2', '3-3': '3-3', '3-4': '3-4', '3-5': '3-5', '3-6': '3-6', '3-7': '3-7', '3-8': '3-8', '3-9': '3-9', '4-1': '4-1', '4-2': '4-2', '4-3': '4-3', '4-4': '4-4', '4-5': '4-5', '4-6': '4-6', '4-7': '4-7', '4-8': '4-8', '4-9': '4-9', '5-1': '5-1', '5-2': '5-2', '5-3': '5-3', '5-4': '5-4', '5-6': '5-6', '6-8': '6-8' };
 HAND_STAGES['5-5'] = '5-5'; // (the direct level direct/level55.ts)
 HAND_STAGES['5-6'] = '5-6'; // (the direct level direct/level56.ts)
 HAND_STAGES['5-7'] = '5-7'; // (the direct level direct/level57.ts: listed, or the loading screen fetches the old generator's five animals and not World 5's props)
 HAND_STAGES['5-8'] = '5-8'; // (the direct level direct/level58.ts)
+HAND_STAGES['6-3'] = '6-3'; // (the direct level direct/level63.ts)
 HAND_STAGES['5-9'] = '5-9'; // (the direct level direct/level59.ts, listed for the same reason as 5-7)
 // 7-4 The Way Down (Matt, 2026-10-29: not a climb; the floor crumbles into a slide seen from behind: w7Slide.ts)
 HAND_STAGES['7-4'] = '7-4';
@@ -397,6 +398,7 @@ export const STAGE_SECONDS: Record<string, number> = {
   '5-6': 185, // the direct level direct/level56.ts: a hushed hall, the tables and the butlers (castBots' quick median)
   '5-7': 150, // just for a minute: the direct level direct/level57.ts (the adult bot's Normal median over 40 seeds, DIRECT-57)
   '5-8': 155, // where she stopped: the direct level direct/level58.ts (castBots' quick median)
+  '6-3': 145, // the slow stampede: the direct level direct/level63.ts (the child bot's Normal median, DIRECT-63, 12-23)
   '5-9': 145, // table for one: the direct level direct/level59.ts, thirteen rooms (castBots' quick median)
 };
 export const stageSeconds = (id: string): number => STAGE_SECONDS[id] ?? EXPERT_SECONDS;

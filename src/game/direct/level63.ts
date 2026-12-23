@@ -140,8 +140,9 @@ function lay63(s: Setting): { layout: DirectLayout; marks: Marks63 } {
   bank(250, 62, { p: [120] });
   water('clear');
   const [first] = backs({ who: 'manatee', g: 70, by: 430, ride: true, speed: 80 });
-  say(first.x, LINES_63.rock, { story: 'Pokey', on: YAWNED, passX: x + 300 });
   x += E(76); shore();
+  // (it goes as he steps off her)
+  say(first.x, LINES_63.rock, { story: 'Pokey', on: YAWNED, passX: x });
   say(x + 30, LINES_63.yawn, { on: YAWNED, passX: x + 760 });
   bank(270, 64, { p: [60, 150] }); bank(210, 112, { p: [100] });
 
