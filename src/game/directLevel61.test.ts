@@ -39,7 +39,7 @@ const WORDS = {
 
 test('its row, journal and clue as the lead gave them; the words verbatim, each held in one place, in order; the otter who sat brings his own line with him', () => {
   assert.deepEqual([stageSpec(6, 1)?.type, stageSpec(6, 1)?.name, stageSpec(6, 1)?.desc], ['sprint', 'The Root Maze', "Swim where it's clear. Hop where it's gray."]);
-  assert.equal(STAGE_LINES['6-1'], 'A maze of roots over black water. I took every wrong turn there was, and I took them carefully.');
+  assert.equal(STAGE_LINES['6-1'], 'A maze of roots over the gray. I took every wrong turn there was, and I took them carefully.');
   assert.equal(STAGE_CLUES['6-1'].title, 'Flat Water');
   for (const k of Object.keys(WORDS) as Array<keyof typeof WORDS>) {
     assert.deepEqual(DOT_LINES.filter((r) => r[1] === '6-1' && r[5] === WORDS[k]).map((r) => r[0]), [LINE_IDS_61[k]], WORDS[k]);

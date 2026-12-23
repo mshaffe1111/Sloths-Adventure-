@@ -84,3 +84,10 @@ The whole suite, the lock, castBots seeds 1 to 40, drawcheck, frame time against
 - **Pace** (ENG-W6MUD's wayPace, a134b67a4): whole on both settings (162 s and 151 s), before Easy's last gap went from 190 to 226 px.
 - Learned: a hole he can hop back in front of holds him for good (twice in this level: the first bridge, the last): let every piece fall, or show him a way down. `from: 'right'` on mud is for one who swims left.
 - OPEN, not the level's: `fallEnds.test` wants him standing on the bed of blue water, he swims; `heldcheck` does not know a claw root that grows out of a trunk (`stiltRoots`).
+
+## After READ-2's second read (3:32 PM), with the gray's law ef97eb376
+- **The gray costs everywhere** (the lead's law): the sunken limb is 40 deep and ends under the second gap, before a runner meets the gray. Dot speaks 2.5 s or more before it reaches him, at any speed. A test pins it.
+- **The sitter** sits on the first stump, so his line comes while Pokey is on or over the bank's end, with no danger beside it. Seen in 23 of 23 plays, 2 s from his leap to Pokey passing (1.4 s of it sitting).
+  Was the line the reason for the hearts there? The bots, who cannot see a card, lose the same with it and without it (10 falls in 24 kid plays, both ways): so the row was the reason too, and it has two otters now, was four.
+- **The mud pillar** is a mound now: one hop over it, or three scoops through it. The board over it ends before it.
+- Not the level's: the sand cut square at x 21,330 and 21,470 (ENG-STEPFOOT has it), the arch picture's soft purple edge.
