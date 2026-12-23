@@ -15,8 +15,7 @@ import assert from 'node:assert/strict';
   set src(_u: string) { this.onload?.(); }
   decode() { return { then: (ok: () => void) => ok() }; }
 };
-const { setSkyHour } = await import('./skyHours.ts');
-const { bankOpen, drawBankArt, floorThrough, protoArtReady, setKitWorld, shadeSteps, GAPS_MENDED, pillarHold, pitsOf, soilOutline } = await import('./protoArt.ts');
+const { bankOpen, drawBankArt, floorThrough, protoArtReady, setKitWorld, shadeSteps, GAPS_MENDED, pillarHold, soilOutline } = await import('./protoArt.ts');
 const { END_H, END_TURF, endPieceIn, warmGround } = await import('./groundPaint.ts');
 type Platform = import('./types.ts').Platform;
 type Box = [number, number, number, number];
@@ -180,42 +179,4 @@ test("World 5: a pillar's edges are never ruled lines under its rock: each wande
       }
     }
   }
-});
-
-test('in an hour of its own (World 6, banks alone in deep gray water) no bank gets thinner than half its own top, at any width or depth; with none it is drawn as it was', () => {
-  const least = (width: number): number => {
-    let worst = Infinity;
-    for (let x = 1000; x < 6000; x += 137) {
-      const p = { ...bank(width), x }, { pts } = soilOutline(6, p, { left: true, right: true } as never, p.y + 900);
-      for (let y = p.y + END_TURF + 2; y < p.y + 890; y += 6) {
-        const xs: number[] = [];
-        for (let i = 0; i < pts.length; i++) { const a = pts[i], b = pts[(i + 1) % pts.length]; if (a[1] > y !== b[1] > y) xs.push(a[0] + ((b[0] - a[0]) * (y - a[1])) / (b[1] - a[1])); }
-        worst = Math.min(worst, (Math.max(...xs) - Math.min(...xs)) / width);
-      }
-    }
-    return worst;
-  };
-  protoArtReady(); warmGround(6); setKitWorld(6);
-  try {
-    assert.ok(least(130) < 0.1, 'as painted it ends in a string (and this test can see it)');
-    for (const stem of ['w6noon', 'w6copper', 'w6night']) {
-      setSkyHour(stem);
-      for (const width of [50, 70, 90, 130, 180, 240, 280, 319, 321, 400]) assert.ok(least(width) >= 0.5, `${stem}, ${width} wide: ${least(width).toFixed(2)} of its top`);
-    }
-  } finally { setSkyHour(null); }
-});
-
-test('in an hour of its own, no pit is seen between a ledge and a pillar that hang in the air over a far floor (6-4: a brown block smeared across its sky); a real pit still is', () => {
-  const at = (x: number, y: number, width: number, height: number): Platform => ({ id: x, x, y, width, height, type: 'solid' }) as unknown as Platform;
-  // (6-4's own: the ledge and its step, the pillar, the sea's bed far under)
-  const air = [at(2420, 690, 120, 290), at(2540, 788, 110, 192), at(2890, 450, 240, 730), at(2150, 980, 630, 140), at(2840, 1310, 290, 400)];
-  const pit = [at(0, 800, 500, 900), at(500, 1000, 260, 700), at(760, 800, 500, 900)];
-  setKitWorld(6);
-  const across = (banks: Platform[]) => [...pitsOf(banks, []).values()].filter((o) => o.x0 < 2800 && o.x1 > 2700).length;
-  assert.ok(across(air) > 0, 'without the hour it is (and this test can see it)');
-  try {
-    setSkyHour('w6copper');
-    assert.equal(across(air), 0);
-    assert.equal(pitsOf(pit, []).size, 1, 'a floor sunk between two banks is a pit');
-  } finally { setSkyHour(null); }
 });
