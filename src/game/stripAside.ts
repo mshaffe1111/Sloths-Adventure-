@@ -16,14 +16,24 @@ const asides = new Map<HTMLImageElement, Aside>();
 /** a copy nobody has cut from for this long goes by itself (ms): the map's or a story's strips, never fitted */
 export const ASIDE_IDLE_MS = 10000;
 
+/** the longest an unpacking is waited for (ms): one that hangs is given up, and the strip decoded as a picture, as before, well inside the title card's 8 s.
+ *  While it is awaited in play the light he is in stays, whole: a set is passed to only when every strip of it is in (paintedBackdrops.ts `ready`) */
+export const ASIDE_WAIT_MS = 4000;
+
 /** the strip's file unpacked aside; resolves when it is in, or will not be (then `hasAside` says no) */
 export async function unpackAside(img: HTMLImageElement, url: string): Promise<void> {
   if (asides.has(img) || typeof createImageBitmap !== 'function' || typeof fetch !== 'function') return;
+  let late = false, stop: ReturnType<typeof setTimeout> | undefined;
+  const wait = new Promise<void>((r) => { stop = setTimeout(() => { late = true; r(); }, ASIDE_WAIT_MS); });
+  await Promise.race([wait, unpack(img, url, () => late)]);
+  clearTimeout(stop);
+}
+async function unpack(img: HTMLImageElement, url: string, late: () => boolean): Promise<void> {
   try {
     const r = await fetch(url);
-    if (!r.ok) return;
+    if (!r.ok || late()) return;
     const bm = await createImageBitmap(await r.blob());
-    if (bm.width !== img.naturalWidth || bm.height !== img.naturalHeight || asides.has(img)) { bm.close(); return; }
+    if (late() || bm.width !== img.naturalWidth || bm.height !== img.naturalHeight || asides.has(img)) { bm.close(); return; }
     asides.set(img, { bm, half: null, used: performance.now() });
     idle(img);
   } catch {

@@ -5,7 +5,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { asidesHeld, drawAside, hasAside, letAsideGo, letAsidesGo, roadOf, unpackAside } from './stripAside.ts';
+import { ASIDE_WAIT_MS, asidesHeld, drawAside, hasAside, letAsideGo, letAsidesGo, roadOf, unpackAside } from './stripAside.ts';
 
 test('the road: plain over a half, from the half at or under it, the <img> itself for an odd side or a quarter', () => {
   assert.equal(roadOf(3520, 1736, 2654, 1309), 'whole');
@@ -59,6 +59,25 @@ test('no copy where the file does not come, or is another size: the picture itse
   const small = { ...picture(), naturalWidth: 100 } as HTMLImageElement;
   await unpackAside(small, 'u');
   assert.deepEqual([hasAside(small), b.open()], [false, 0]);
+});
+
+test('one that hangs is given up in time, and what comes of it later is let go: the picture itself is drawn, as before', async (t) => {
+  const b = browser(t), im = picture(), make = g.createImageBitmap as () => Promise<unknown>;
+  let come = () => {};
+  g.createImageBitmap = () => new Promise((r) => { come = () => { void make().then(r); }; });
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  let done = false;
+  const w = unpackAside(im, 'u').then(() => { done = true; });
+  for (let i = 0; i < 9; i++) await Promise.resolve();
+  t.mock.timers.tick(ASIDE_WAIT_MS - 1);
+  for (let i = 0; i < 9; i++) await Promise.resolve();
+  assert.equal(done, false, 'waited for');
+  t.mock.timers.tick(1);
+  await w;
+  assert.ok(ASIDE_WAIT_MS <= 5000 && !hasAside(im));
+  come();
+  for (let i = 0; i < 9; i++) await Promise.resolve();
+  assert.deepEqual([hasAside(im), b.open()], [false, 0], 'late: closed, never kept');
 });
 
 test('the copies go: once a stage is ready, once a set in play has every fit, and with a set let go', () => {
