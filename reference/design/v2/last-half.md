@@ -14,7 +14,7 @@ World 6 stays as he picked it. Design only.
 | **10 Highlands** | The General, and his map | The table from "The Map": pins, forks, one spoon. **You are the spoon** | The thunder flashes, and we see his table | **Both**: each thumb is a hand |
 
 - **Three of the four are points of light on black.** That is what an old arcade screen looked like, it is cheap to paint, and it looks like nothing else in the game.
-- **In a picture:** a frame on a grid, a four-way thumb, one screen, one rule, three tries. Losing costs the try, never a heart. Every one has something greedy in the far corner.
+- **In a picture:** a frame on a grid, a four-way thumb, one screen, one rule. A miss is a chip; the third chip hands you back out and costs a heart (Easy: chips only). That is SCOUT-W7's price, now the same in all four worlds. Every one has something greedy in the far corner.
 - **Beside each picture is a score to beat, and it is somebody's.** The Golem's took him a thousand years. The Drake's says PLAYER TWO: 0. On the General's table there is a higher score than his,
   in small neat letters: M.
 - **After the ending the Drake says "Wednesday?"** (he does already). His cave is where every picture can be played again, any time, and Player Two is no longer 0.
@@ -25,18 +25,18 @@ view with the old game's rule as its heart. HAVE / NEW with S, M, L are my guess
 
 ---
 
-## World 7, the Ancient Ruins *(SCOUT-W7's nine, agreed 12:09 PM; their page has the depth)*
+## World 7, the Ancient Ruins *(SCOUT-W7's nine; the depth is in `w7-old.md`, t-w7-scout fd38671da)*
 | | Hour | Story beat | Old game | The rule, as a child says it | What is ours | View | Engine |
 |---|---|---|---|---|---|---|---|
-| 7-1 | dawn | He knocks. One eye opens | Prince of Persia, 1989 #99's grandfather, **new** | "Look before you step, and hold on to edges" | The door is somebody, and it is polite | side | faces: toy built |
+| 7-1 | dawn | He knocks. One eye opens | Prince of Persia, 1989 #99's grandfather, **new** | "The gate's closing! Get there, or drop a stone on the switch" | The doors are people, and they yawn shut | side | faces: toy built |
 | 7-2 | gold morning | Brown vines, green behind them | Ice Climber **S** | "Bump through the ceiling, then climb up through your own hole" | The wall answers a breath late | side | break from below NEW S-M |
 | 7-3 | long shadows | Ten chairs, and the plain one | **Frogger ♥** | "Cross when there's a gap. Get everybody home" | From above: ten guardians walking to their table, and he is under their feet | **PICTURE** | frame NEW M |
 | 7-4 | noon | "The Way Up" goes down first | Montezuma's Revenge **S** | "The red key is for the red door, and you can only carry so much" | The doors have faces, and opinions | side | gates, keys HAVE mostly |
 | 7-5 | noon, stripes of light | The sentries | Lode Runner **S** | "Dig a hole, he falls in, walk over his head" | He says thank you as you cross | side | holes NEW M |
 | 7-6 | white dust | The floors are not good | **Dig Dug ♥** | "Make your own tunnels. Drop the rock on whoever follows" | A cut through the earth. Where he digs in the picture, the real floor falls | **PICTURE** | frame, then S |
 | 7-7 | late gold | The photograph | Sokoban **S** | "You can push, but you can't pull" | What wants to go home is a very small stone somebody | side | pushing HAVE |
-| 7-8 | sunset | The top of the temple | Tower Toppler ♥ | "Round and round, in one door and out of another" | 4-9 is this already: 7-8 must do what 4-9 can't | side | HAVE (4-9) |
-| 7-9 | blue dusk | The Golem, getting up | BurgerTime **new** | "Walk right along it, and it drops" | Four storeys of him. You build him by walking on him | side | NEW M |
+| 7-8 | sunset | The top of the temple | Tower Toppler ♥ | "Round and round, in one door and out of another" | In 4-9 the view goes round a still rock. Here the rings themselves turn, when he asks | side | 4-9's tower HAVE; turning rings NEW |
+| 7-9 | blue dusk | The Golem, getting up | BurgerTime **new** | "Walk right along it, and it drops" | Four storeys of him. You build him by walking on him, with the sentries stood on the bit about to drop | side | NEW M |
 
 ## World 8, the Twilight Treetops *(he is so tired, and they are both here)*
 | | Hour | Story beat | Old game | The rule, as a child says it | What is ours | View | Engine |
