@@ -25,14 +25,14 @@ export const PLANS_59: Record<string, (s: Setting) => { right: Plan; skips: Reco
   // (one breath: over the low step in its dark, a stand on the far ledge till the light is up, the leap back left to its petal, and at once the leap right)
   breath: (s) => {
     const e = s === 'easy', B = BREATH[s], P = BREATH.normal.petal, up = door(s, 'breath') - 6, turn = 384;
-    const out: Leg[] = [{ off: 80, to: 200, up: B.step - 6 }, { off: 224, to: 404, up: B.far - 6, two: true }];
+    const out: Leg[] = [{ off: 80, to: B.at, up: B.step - 6 }, { off: B.at + 24, to: 404, up: B.far - 6, two: true }];
     const back: Leg[] = e ? [{ off: turn, to: 276, up: BREATH.easy.mid - 6, stay: 0.3 }, { off: 250, to: 116, up: B.perchUp - 6, two: true, stay: 0.3 }] : [{ off: turn, to: P.x, up: P.up - 6, two: true, stay: 1.2 }];
     return {
       right: { from: [20, 0], legs: [...out, ...back, { off: e ? 138 : P.x + 26, to: 404, up, two: true, stay: 0.1 }] },
       skips: {
         'straight for the far ledge': { from: [20, 0], legs: [{ off: 84, to: 404, up: B.far - 6, two: true }] },
         'from the low step up to the perch': { from: [20, 0], legs: [out[0], { off: 176, to: 26, up: B.perchUp - 6, two: true }] },
-        'from the low step for the door': { from: [20, 0], legs: [out[0], { off: 224, to: 404, up, two: true }] },
+        'from the low step for the door': { from: [20, 0], legs: [out[0], { off: B.at + 24, to: 404, up, two: true }] },
         ...(e ? { 'from the ledge half way for the door': { from: [276, BREATH.easy.mid], legs: [{ off: 296, to: 404, up, two: true as const }] } } : { 'by the long leap off the perch': { from: [404, B.far], legs: [{ off: 384, to: 22, up: B.perchUp - 6, two: true as const }, { off: 36, to: 404, up, two: true as const }] } }),
       },
     };
