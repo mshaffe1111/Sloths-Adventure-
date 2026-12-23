@@ -2241,6 +2241,80 @@ function footId(foot: object): number {
  * resized). `fitS` is the scale it is fitted at, the most it is ever drawn at: only a far strip with no painted sky changes size with the
  * climb (farScale), and it is drawn that little (at most 2%) smaller from its largest fit. In 'plan' it only makes sure of the fit.
  */
+/** (ENG-LIGHT) NO PAINTED GROUND OVER A DROP (the lead, 12-23: 5-5's baskets, 5-6's planks, a cold play stepped off onto it twice). The near strip's mossy bank lies in the
+ *  view about where his feet are, so over a gap it ran on from lip to lip at the height he stood at. On a level that asks for it (direct/lay.ts boughMist) the bank
+ *  ends at each lip: `cuts`, the drops in the view's px, left to right; it thins out over `fade` px behind the ground on either side, never at an edge */
+// (and the trees behind it stand on ground of their own: over a drop their trunks thin out before it, from `from` to `to` of their strip's height)
+const BANK = { fade: 150, in: 12, from: 0.72, to: 0.85 } as const;
+let bankCuts: ReadonlyArray<readonly [number, number]> | null = null;
+export function setBankCuts(cuts: ReadonlyArray<readonly [number, number]> | null): void {
+  // (two drops with less ground between them than two ends take: no bank on that pier)
+  const out: Array<[number, number]> = [];
+  for (const [a, b] of cuts ?? []) {
+    const p = out[out.length - 1];
+    if (p && a - p[1] < 2 * (BANK.fade + BANK.in)) p[1] = Math.max(p[1], b); else out.push([a, b]);
+  }
+  bankCuts = out.length ? out : null;
+}
+let bankEnd: HTMLCanvasElement | null = null;
+/** how much of the trees' ground is away, over a drop: none at its top row, all by its last; its left and right thirds come in from the side too */
+let groundMask: HTMLCanvasElement | null = null;
+function maskOfGround(): HTMLCanvasElement | null {
+  if (groundMask && !canvasLost(groundMask, 'ground mask')) return groundMask;
+  const cv = document.createElement('canvas'), n = 48;
+  cv.width = n * 3;
+  cv.height = n;
+  const c = cv.getContext('2d');
+  if (!c) return null;
+  const px = c.createImageData(n * 3, n), soft = (u: number) => { const v = Math.min(1, Math.max(0, u)); return v * v * (3 - 2 * v); };
+  for (let y = 0; y < n; y++) for (let x = 0; x < n * 3; x++) px.data[(y * n * 3 + x) * 4 + 3] = 255 * soft(y / (n - 1)) * soft(Math.min(x, n * 3 - 1 - x) / (n - 1));
+  c.putImageData(px, 0, 0);
+  return (groundMask = cv);
+}
+/** the trees' feet over a drop a..b (device px), columns l..r, from row y down: thinned out over `deep` rows */
+function thinTrees(ctx: CanvasRenderingContext2D, l: number, r: number, y: number, h: number, k: number, a: number, b: number, fw: number, deep: number, paint: (c: CanvasRenderingContext2D) => void): void {
+  const m = maskOfGround(), w = r - l;
+  if (w < 1 || h < 1 || !m) return;
+  if (!bankEnd || canvasLost(bankEnd, 'bank end')) bankEnd = document.createElement('canvas');
+  if (bankEnd.width < w || bankEnd.height < h) { bankEnd.width = Math.max(bankEnd.width, w); bankEnd.height = Math.max(bankEnd.height, h); }
+  const c = bankEnd.getContext('2d');
+  if (!c) return;
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  c.globalCompositeOperation = 'source-over';
+  c.globalAlpha = 1;
+  c.clearRect(0, 0, w, h);
+  c.setTransform(k, 0, 0, k, -l, -y);
+  c.imageSmoothingQuality = 'low';
+  paint(c);
+  c.setTransform(1, 0, 0, 1, -l, 0);
+  c.globalCompositeOperation = 'destination-out';
+  for (const [sx, x0, x1] of [[0, a - fw, a], [48, a, b], [96, b, b + fw]] as const) {
+    c.drawImage(m, sx + 0.5, 0, 47, 48, x0, 0, x1 - x0, deep);
+    if (h > deep) c.drawImage(m, sx + 0.5, 47, 47, 1, x0, deep, x1 - x0, h - deep);
+  }
+  ctx.drawImage(bankEnd, 0, 0, w, h, l / k, y / k, w / k, h / k);
+}
+/** an end of the bank, thinning out: its columns l..r (device px), `paint`ed on a canvas of their own, masked there and stamped once */
+function thinBank(ctx: CanvasRenderingContext2D, l: number, r: number, y: number, h: number, k: number, out: 1 | -1, g0: number, g1: number, paint: (c: CanvasRenderingContext2D) => void): void {
+  if (r - l < 1 || h < 1) return;
+  if (!bankEnd || canvasLost(bankEnd, 'bank end')) bankEnd = document.createElement('canvas');
+  const w = r - l, c = bankEnd.getContext('2d');
+  if (bankEnd.width < w || bankEnd.height < h) { bankEnd.width = Math.max(bankEnd.width, w); bankEnd.height = Math.max(bankEnd.height, h); }
+  if (!c) return;
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  c.globalCompositeOperation = 'source-over';
+  c.clearRect(0, 0, w, h);
+  c.setTransform(k, 0, 0, k, -l, -y);
+  c.imageSmoothingQuality = 'low';
+  paint(c);
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  c.globalCompositeOperation = 'destination-in';
+  const g = c.createLinearGradient(g0 - l, 0, g1 - l, 0); // (the whole end's, however much of it is in the view)
+  for (let i = 0; i <= 8; i++) { const u = i / 8, v = out > 0 ? 1 - u : u; g.addColorStop(u, `rgba(0, 0, 0, ${v * v * (3 - 2 * v)})`); }
+  c.fillStyle = g;
+  c.fillRect(0, 0, w, h);
+  ctx.drawImage(bankEnd, 0, 0, w, h, l / k, y / k, w / k, h / k);
+}
 function drawFitted(ctx: CanvasRenderingContext2D, img: HTMLImageElement, part: keyof typeof STRIP_FIT, par: number, camX: number, vw: number, vh: number, s: number, fitS: number, top: number, dh: number, pitch: number, k: number, sky: Layer | null) {
   // (worked out from fitS itself, never as pitch / r: a size that came out a hair different each frame would be fitted again each frame)
   const pitchF = tileW(img) * fitS * STRIP_FIT[part].k;
@@ -2290,7 +2364,17 @@ function drawFitted(ctx: CanvasRenderingContext2D, img: HTMLImageElement, part: 
   const soft = span && span.from > -SPAN_SOFT ? Math.round(SPAN_SOFT * k) : 0;
   const c0 = span ? Math.max(0, Math.round(span.from * k) + soft) : 0, c1 = span ? Math.min(W, Math.round(span.to * k)) : W;
   // (ENG-W5G: and nothing where a great tree's solid trunk stands before it, backdropOpen.ts: one box, the whole view, on every other stage)
-  const boxes = openBoxes(backdropHidden(), k, W, Hd, r === 1);
+  const open = openBoxes(backdropHidden(), k, W, Hd, r === 1);
+  // (and no bank over a drop: the boxes between the cuts, whole; its thin ends after)
+  const cuts = (part === 'near' || part === 'mid') && stripLit && bankCuts ? bankCuts.map(([a, b]) => [Math.round((a - BANK.in) * k), Math.round((b + BANK.in) * k)] as const).filter(([a, b]) => b > -BANK.fade * k && a < W + BANK.fade * k) : [];
+  const fw = Math.round(BANK.fade * k), kept: Array<[number, number]> = [];
+  let at0 = 0;
+  for (const [a, b] of cuts) { if (a - fw > at0) kept.push([at0, a - fw]); at0 = Math.max(at0, b + fw); }
+  if (at0 < W) kept.push([at0, W]);
+  let boxes = cuts.length ? open.flatMap(([a, b, t, f]) => kept.map(([l, q]) => [Math.max(a, l), Math.min(b, q), t, f] as const).filter(([l, q]) => q > l)) : open;
+  // (the trees: whole down to where they thin out, in the columns over a drop)
+  const thinTop = Math.round((top + dh * BANK.from) * k);
+  if (cuts.length && part === 'mid') boxes = [...boxes, ...open.flatMap(([a, b, t, f]) => cuts.map(([l, q]) => [Math.max(a, l - fw), Math.min(b, q + fw), t, Math.min(f, thinTop)] as const).filter(([l, q, y0, y1]) => q > l && y1 > y0))];
   for (let x = x0; x < vw; x += pitch) {
     const px = snapDev(x, k);
     const dx = Math.round(px * k);
@@ -2310,8 +2394,10 @@ function drawFitted(ctx: CanvasRenderingContext2D, img: HTMLImageElement, part: 
     if (soft && sh2 > 0) {
       const s0 = Math.round(((span!.at ?? 0) * pitch * k) / r);
       if (Math.round(span!.from * k) >= dx && Math.round(span!.from * k) < dx + Math.round(pitch * k)) {
-        const e = softEdge(f, s0, Math.ceil(soft / r) + 1);
-        if (e) ctx.drawImage(e, 0, sy, e.width, sh2, Math.round(span!.from * k) / k, (y0 + sy * r) / k, (e.width * r) / k, (sh2 * r) / k);
+        // (a forest that begins over a drop: neither its bank nor its trees' ground)
+        const s1 = Math.round(span!.from * k), over = cuts.some(([a, b]) => s1 > a - fw && s1 < b + fw), rows = !over ? sh2 : part === 'near' ? 0 : Math.min(sh2, Math.floor((thinTop - y0) / r) - sy);
+        const e = rows > 0 ? softEdge(f, s0, Math.ceil(soft / r) + 1) : null;
+        if (e) ctx.drawImage(e, 0, sy, e.width, rows, s1 / k, (y0 + sy * r) / k, (e.width * r) / k, (rows * r) / k);
       }
     }
     // (a screen taller than any phone: the sky's top row carries on up to the edge)
@@ -2320,10 +2406,12 @@ function drawFitted(ctx: CanvasRenderingContext2D, img: HTMLImageElement, part: 
     if (gap > 0 && f.foot && stripLit) {
       // (ENG-LIGHT: the foot under its own columns only, stamped at the screen's own pixels: softStamp.ts)
       // (and where the strip fades in, so does its foot: whole from its first column, the dark under the near strip changed at an upright edge, 5-5 x 6600)
-      const l = Math.max(c0, dx), n = Math.min(c1, dx + Math.min(bw, own) * r) - l;
+      for (const [k0, k1] of cuts.length ? kept : [[c0, c1]]) {
+      const l = Math.max(c0, dx, k0), n = Math.min(c1, dx + Math.min(bw, own) * r, k1) - l;
       if (n > 0) stampSoft(ctx, `foot ${part} ${fitGrade}`, String(footId(f.foot)), f.foot, dx / k, top + dh - 1 / k, (bw * r) / k, gap + 2, ((gap + 2) * rowsToStop(top + dh - 1 / k, gap + 2, FOOT_H)) / FOOT_H, (l - dx) / (bw * r), (l - dx + n) / (bw * r));
+      }
       const s1 = soft ? Math.round(span!.from * k) : 0;
-      if (soft && s1 >= dx && s1 < dx + Math.round(pitch * k)) {
+      if (soft && s1 >= dx && s1 < dx + Math.round(pitch * k) && !cuts.some(([a, b]) => s1 > a - fw && s1 < b + fw)) {
         const e = softFoot(f, Math.round(((span!.at ?? 0) * pitch * k) / r), Math.ceil(soft / r) + 1), rows = rowsToStop(top + dh - 1 / k, gap + 2, FOOT_H);
         if (e && rows > 0) ctx.drawImage(e, 0, 0, soft / r, rows, s1 / k, top + dh - 1 / k, soft / k, ((gap + 2) * rows) / FOOT_H);
       }
@@ -2331,6 +2419,21 @@ function drawFitted(ctx: CanvasRenderingContext2D, img: HTMLImageElement, part: 
       const fy = top + dh - 1 / k, rows = rowsToStop(fy, gap + 2, FOOT_H);
       if (rows === FOOT_H) ctx.drawImage(f.foot, 0, 0, FOOT_W, FOOT_H, px, fy, (bw * r) / k, gap + 2);
       else if (rows > 0) ctx.drawImage(f.foot, 0, 0, FOOT_W, rows, px, fy, (bw * r) / k, ((gap + 2) * rows) / FOOT_H);
+    }
+  }
+  if (cuts.length) {
+    const foot = f.foot, y = Math.max(0, y0), h = Hd - y;
+    const paint = (c: CanvasRenderingContext2D) => {
+      for (let x = x0; x < vw; x += pitch) {
+        const px = snapDev(x, k);
+        c.drawImage(cv, 0, 0, bw, cv.height, px, y0 / k, (bw * r) / k, (cv.height * r) / k);
+        if (gap > 0 && foot) c.drawImage(foot, 0, 0, FOOT_W, FOOT_H, px, top + dh - 1 / k, (bw * r) / k, gap + 2);
+      }
+    };
+    if (part === 'mid') { for (const [a, b] of cuts) thinTrees(ctx, Math.max(a - fw, c0), Math.min(b + fw, c1), thinTop, Hd - thinTop, k, a, b, fw, Math.round(dh * (BANK.to - BANK.from) * k), paint); }
+    else for (const [a, b] of cuts) {
+      if (a > 0 && a - fw < W) thinBank(ctx, Math.max(a - fw, c0), Math.min(a, c1), y, h, k, 1, a - fw, a, paint);
+      if (b < W && b + fw > 0) thinBank(ctx, Math.max(b, c0), Math.min(b + fw, c1), y, h, k, -1, b, b + fw, paint);
     }
   }
   ctx.imageSmoothingQuality = q;
