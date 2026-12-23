@@ -17,6 +17,15 @@ then lock, bots, drawcheck, frame time and the level's test once. Last hash to E
 three, child 1.17 (18 plays). Those differences are noise: `tools/inspect/vSkill.ts` does not know the mud, it only steps aside from the rings, so a root that asks him to read costs a bot nothing. A child who takes no notice of
 the V at all loses 56 a run and is helped on (105 times in 18 plays). A real child lies between; only a child can say where. Leaps and hangs (ENG-BOTS2's readings, about 0.2 each) come on top.
 
+**ENG-BOTS2's reading of fb3dcacf5, whole, Normal, 180 late plays, leaps and hangs counted (theirs, not run by me; `whole-levels/6-2-fb3dcacf5.txt` on t-eng-bots2):**
+| tries a run | sure | ordinary | child |
+|---|---|---|---|
+| one who knows the level | 0.4 | 0.5 | **1.7** (1.3 on 5857beed1, before the three roots) |
+| of it, the three wet roots | 0.07 | 0 | 0.53 |
+| the crux and after | 0.07 | 0.18 | 0.47 |
+
+Reading the wrong side as dry: NOT MEASURED. Their worst case, one who trusts the place he stands on every single time, loses 4.2 on those roots (child). So a child who misreads now and then lies between 1.7 and 5.4; about 2 is a guess.
+
 ## Frame time against 4-3 (bar 1.2x): GREEN with the lighter trunks
 | | median | worst spot | runs |
 |---|---|---|---|
