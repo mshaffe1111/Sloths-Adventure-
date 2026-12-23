@@ -30,7 +30,7 @@ const SCENES = [
   { toy: '6-3', name: '5c-order', at: { row: 23, dx: 0 }, s: 3, shots: [1] },
   { toy: '6-3', name: '6a-arches', at: { herd: 0 }, s: 14, pilot: true, shots: [0.6, 3.2, 5.5, 8] },
   { toy: '6-3', name: 'd-bank', at: { x: 'door', dx: -950, up: 250 }, s: 2, shots: [0.8] },
-  { toy: '6-3', name: 'd-board', at: { x: 'door', dx: -902, up: 470 }, s: 2, shots: [0.8] },
+  { toy: '6-3', name: 'd-board', at: { x: 'door', dx: -902, up: 480 }, s: 2, shots: [0.8] },
   { toy: '6-3', name: 'd-ridge', at: { x: 'door', dx: -310, up: 540 }, s: 2, shots: [0.8] },
   { toy: '6-3', name: 'd-low', at: { x: 'door', dx: -190, up: 70 }, s: 2, shots: [0.8] },
   { toy: '6-3', name: 'd-door', at: { x: 'door' }, s: 2, shots: [0.8] },
