@@ -139,6 +139,8 @@
         pc.clearRect(0, 0, b.w, b.h);
         pc.setTransform(m.a, m.b, m.c, m.d, m.e - b.x, m.f - b.y);
         pc.globalAlpha = this.globalAlpha;
+        // (smoothed as it was: far out, at 0.55, a raft's own copy came out otherwise and was not known again, 6-5, 12-23)
+        pc.imageSmoothingEnabled = this.imageSmoothingEnabled; pc.imageSmoothingQuality = this.imageSmoothingQuality; pc.filter = this.filter;
         if (k === 'fillRect') pc.fillStyle = this.fillStyle;
         orig[k].apply(pc, a);
         const it = orig.get.call(pc, 0, 0, b.w, b.h).data;
