@@ -161,6 +161,8 @@ async function one(stage, shape, setting) {
   const rows = [];
   let restless = 0;
   for (const s of list) {
+    // (how far it has come, on stderr: a run that hangs is seen to)
+    if (rows.length % 50 === 0) console.error(`  ${stage} ${shape} ${setting}: ${rows.length} of ${list.length}, ${Math.round((Date.now() - t0) / 1000)} s`);
     const same = await settled(page, s);
     if (same < 4) restless++;
     const r = await page.evaluate((q) => window.__floorsee.look(q), s); rows.push({ stage, shape, setting, ...(same < 4 ? { restless: true } : {}), ...r }); if (arg('--shots', '')) { const q = await page.evaluate((z) => window.__floorsee.still(z), s); fs.writeFileSync(path.join(out, `${stage}-${shape}-${setting}-${Math.round(s.x0)}-${s.id}.jpg`), Buffer.from(q.u.split(',')[1], 'base64')); fs.appendFileSync(path.join(out, 'boxes.txt'), `${stage}-${shape}-${setting}-${Math.round(s.x0)}-${s.id} ${q.b.x} ${Math.round(q.b.y + 64 * q.b.k)} ${q.b.w} ${q.b.k}
