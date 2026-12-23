@@ -1,5 +1,7 @@
 # Two free recordings for World 7: the list (SCOUT-W7, Wed 12-23, 4:45 PM; the lead decides from it)
 
+**RULED by the lead, 4:46 PM: nothing runs on Hugging Face for this tonight, Matt is not at the screen. The nine numbers go on the list for him and the lead. No recording enters the game until its own page has been read.
+
 Wanted: **1. a big stone dragged on stone,** 2 s with an end. **2. a round stone rolling,** 3 s that can go round, no knocks. Only recordings free for any use with no name to be given. **Nothing was downloaded, no account made, nothing paid. Nobody has heard any of these.**
 
 **⚠ I could not open one single page.** This session's network doesn't let freesound.org or opengameart.org through, neither for me nor for a helper. Everything below is what a search engine quotes from the pages. **So the licence is not here "word for word" as you asked,** only the name the search gives. Before anything is used, its own page has to be read.
