@@ -1,0 +1,27 @@
+{"stage":"4-9","bot":"adult","setting":"normal","orient":"sideways","wall":219,"end":"shrine","g":202.7,"x":36005,"exitX":36040,"lost":[],"hits":0,"rescues":0,"taps":9,"cardTaps":9,"pageErrors":0,"consoleErrors":0,"err":"","plats":[88,88],"endText":"STAGE CLEARED! Stage 4-9 · Nothing Climbs My Cliffs Normal NEW MEDALS Not a scratch! TIME 3:23 SCORE 10,350 BEST New! PETALS 59/61 FOES 0 HITS 0 Meeca's trail: "}
+  SAID 2.8s x877: DotWalk on. Her spire turns as you go!Tap here when you've read it. I'll wait!
+  SAID 5.7s x1720: Dot+1Walk on. Her spire turns as you go!Tap here when you've read it. I'll wait!
+  SAID 8.3s x2105: Dot+2Walk on. Her spire turns as you go!Tap here when you've read it. I'll wait!
+  SAID 9.4s x2410: DotA fern! Stand still beside it, and it grows.Skip tips
+  SAID 12.2s x2436: Dot+1A fern! Stand still beside it, and it grows.Skip tips
+  SAID 16.1s x2436: DotFlick up to hop up or over.
+  SAID 17.9s x2436: Dot+1Flick up to hop up or over.
+  SAID 20.8s x2932: DotFlick up to hop up or over.
+  SAID 24.3s x3908: DotSlide your thumb down to climb down.
+  SAID 40.1s x6343: DotFlick up by the ladder to grab on.
+  SAID 43.2s x6915: DotSlide your thumb up to climb.
+  SAID 48.1s x7924: DotCracked ledges fall. Keep moving!
+  SAID 68.4s x12317: DotA door! Slide your thumb up to go through.
+  SAID 73.9s x13745: Dot+1A door! Slide your thumb up to go through.
+  SAID 77.3s x14413: DotFlick up by the post to grab on.
+  SAID 88s x15763: DotSlide your thumb to creep along.
+  SAID 100.3s x17630: Dot+1Slide your thumb to creep along.
+  SAID 112.3s x19741: DotChimes! Wind's coming.
+  SAID 113.6s x20040: Dot+1Chimes! Wind's coming.
+  SAID 115.3s x20277: Dot+2Chimes! Wind's coming.
+  SAID 117.6s x20895: DotGusts blow on a beat. Watch the leaves.
+  SAID 137.5s x26070: DotJump, jump, then hold the leaf.
+  SAID 139.3s x26409: Dot+1Jump, jump, then hold the leaf.
+  SAID 141.5s x26991: DotJump, jump, then hold the leaf.
+  SAID 172.8s x29170: DotA flag! Fall, and you start again here.
+  SAID 199.5s x35448: DotReach the shrine to finish the stage.

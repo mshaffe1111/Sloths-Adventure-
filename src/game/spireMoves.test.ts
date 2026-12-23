@@ -16,7 +16,7 @@ import { buildThreadFixtureStage, threadFixtureLevel } from './threadFixtureStag
 import { setDifficulty } from './difficulty.ts';
 import { validateStage } from './levelCheck.ts';
 import { SpireCtx } from './spire/spireCtx.ts';
-import { LEDGE_LOOK, SPIRE_TILT } from './spire/spireArt.ts';
+import { LEDGE_LOOK, LIP, SPIRE_TILT, stampLedge } from './spire/spireArt.ts';
 import { lessonDotLine } from './lessons.ts';
 import { dotText } from './dotLines.ts';
 import { spireKindFaults } from './spire/spireKinds.ts';
@@ -32,11 +32,11 @@ const SP = spireMovesSpec(), C = circ(SP);
 
 /** a canvas that only records the transform each placing call was made under */
 function recorder() {
-  const calls: Array<{ op: string; t: number[] }> = [];
+  const calls: Array<{ op: string; t: number[]; /** a picture's place under it: x, y, w, h */ at?: number[] }> = [];
   let t = [1, 0, 0, 1, 0, 0];
   const ctx = {
     save() {}, restore() {}, setTransform(a: number, b: number, c: number, d: number, e: number, f: number) { t = [a, b, c, d, e, f]; },
-    drawImage() { calls.push({ op: 'drawImage', t }); }, fillRect() { calls.push({ op: 'fillRect', t }); },
+    drawImage(_i: unknown, ...a: number[]) { calls.push({ op: 'drawImage', t, at: a.length === 8 ? a.slice(4) : a }); }, fillRect() { calls.push({ op: 'fillRect', t }); },
     fillText() { calls.push({ op: 'fillText', t }); }, strokeText() { calls.push({ op: 'strokeText', t }); },
     moveTo(x: number, y: number) { calls.push({ op: `moveTo ${x},${y}`, t }); }, lineTo(x: number, y: number) { calls.push({ op: `lineTo ${x},${y}`, t }); },
   } as unknown as CanvasRenderingContext2D;
@@ -71,36 +71,41 @@ test('the projecting context: each call drawn at its own point round the spire; 
   // (one turn on, the camera one turn on: the same transforms; asserted above by placing in both)
 });
 
-/** how far a foot drawn through the ledge pass is from the ledge's drawn top under it (device px; + = into the ledge's top band, - = over
- *  it, floating), at each of its two corners and its middle: a picture `w` px wide standing at x (its foot at `floor`) */
-function footGaps(sc: SpireCtx, x: number, w: number, floor: number, k: number, axis: number, centre: number, camY: number): number[] {
-  const { ctx, calls } = recorder();
-  const p = sc.begin(ctx, SP, { centre, camX: centre - axis, camY, axis, k, out: SP.depth });
+/** how far a foot drawn through the ledge pass is from the ledge's drawn top under it, in every device px it covers (+ = into the ledge's top
+ *  band, - = over it, floating): a picture `w` px wide standing at x (its foot at `floor`), as its slices land (spireCtx.ts round; one placed
+ *  whole is one slice), against the ledge's own slices as they land (spireArt.ts stampLedge), and how wide it is drawn */
+function footGaps(sc: SpireCtx, x: number, w: number, floor: number, k: number, axis: number, centre: number, camY: number): { gaps: number[]; x0: number; x1: number } {
+  const foot = recorder(), ledge = recorder();
+  const p = sc.begin(foot.ctx, SP, { centre, camX: centre - axis, camY, axis, k, out: SP.depth });
   p.drawImage({ width: w, height: 100 } as unknown as CanvasImageSource, x - w / 2, floor - 100, w, 100);
   sc.end();
-  const R = SP.r + SP.depth, T = Math.sin(SPIRE_TILT), out: number[] = [];
-  for (const dx of [-w / 2, 0, w / 2]) {
-    const [X, Y] = place(calls[0].t, x + dx, floor);
-    const u = (X / k - axis) / R;
-    // (a corner past the rock's edge stands on nothing drawn: not judged)
-    if (Math.abs(u) >= 1) continue;
-    const a = Math.asin(u);
-    out.push(Y - k * (floor - camY - R * (1 - Math.cos(a)) * T));
+  // (the ledge all the way round under it, its walking line LIP.top under its picture's top)
+  stampLedge(ledge.ctx, SP, { centre, camY, axis, vw: 2 * axis, vh: 952, k }, { width: 576, height: 92 } as unknown as ImageBitmap, { x: centre - 2 * C, y: floor, width: 4 * C }, false, 0, 0, 0, 0);
+  const lands = (c: { t: number[]; at?: number[] }, row: number) => ({ x0: c.t[4] + c.t[0] * c.at![0], x1: c.t[4] + c.t[0] * (c.at![0] + c.at![2]), y: (X: number) => c.t[5] + (c.t[1] * (X - c.t[4])) / c.t[0] + c.t[3] * row });
+  const feet = foot.calls.map((c) => lands(c, c.at![1] + c.at![3])), tops = ledge.calls.map((c) => lands(c, LIP.top * k)), gaps: number[] = [];
+  for (const f of feet) for (let q = Math.floor(f.x0); q < Math.ceil(f.x1); q++) {
+    // (a px past the ledge's drawn edge stands on nothing drawn: not judged)
+    const X = q + 0.5, top = tops.find((l) => X >= l.x0 && X <= l.x1);
+    if (top) gaps.push(f.y(X) - top.y(X));
   }
-  return out;
+  return { gaps, x0: Math.min(...feet.map((f) => f.x0)), x1: Math.max(...feet.map((f) => f.x1)) };
 }
 
 test('what stands on a ledge has its foot on the ledge\'s drawn top at its own point of the round: at the front, half way and at the rim (the exit\'s gate, 120 px wide)', () => {
   const k = 2, axis = 206, camY = 0, centre = 5000, floor = 400, sc = new SpireCtx();
   for (const [where, a] of [['the front', 0], ['half way', Math.PI / 4], ['the rim', 1.25]] as const) {
-    const gaps = footGaps(sc, centre + a * SP.r, 120, floor, k, axis, centre, camY);
-    assert.ok(gaps.length >= 2, `${where}: judged at ${gaps.length} points`);
+    const { gaps, x0, x1 } = footGaps(sc, centre + a * SP.r, 120, floor, k, axis, centre, camY);
+    assert.ok(gaps.length >= 60, `${where}: judged in ${gaps.length} px`);
+    // (and it is as wide as the arc it stands on, seen from where he is; past the spire's edge it is cut off there)
+    const R = SP.r + SP.depth, X = (q: number) => k * (axis + R * Math.sin(Math.min(Math.PI / 2, q))), half = 60 / SP.r;
+    assert.ok(Math.abs(x0 - X(a - half)) <= 1 && Math.abs(x1 - X(a + half)) <= 1, `${where}: drawn ${x0}..${x1}, its arc ${X(a - half)}..${X(a + half)}`);
     // (never over the top; into its top band (LEDGE_FACE.top, 9 world px) at most: the round's own bow under a wide foot)
-    for (const g of gaps) assert.ok(g >= -1 && g <= 9 * k, `${where}: the foot ${g.toFixed(1)} px from the ledge's top (${gaps.map((q) => q.toFixed(1)).join(', ')})`);
+    for (const g of gaps) assert.ok(g >= -1 && g <= 9 * k, `${where}: the foot ${g.toFixed(1)} px from the ledge's top in one px of ${gaps.length} (${Math.min(...gaps).toFixed(2)} to ${Math.max(...gaps).toFixed(2)})`);
+    console.log(`# ${where}: ${Math.min(...gaps).toFixed(2)} to ${Math.max(...gaps).toFixed(2)} px over ${gaps.length} px`);
   }
 });
 
-test('words stay level round the spire: "Touch the door!" is placed at its turned point but drawn with no slope, where a picture beside it slopes', () => {
+test('words stay level round the spire: "Touch the door!" is placed at its turned point but drawn with no slope, where a picture beside it slopes; toward the rim, where what they speak of has turned away, they are not drawn', () => {
   const k = 2, axis = 206, camY = 0, centre = 5000;
   for (const a of [Math.PI / 4, 1.25]) {
     const { ctx, calls } = recorder();
@@ -111,14 +116,19 @@ test('words stay level round the spire: "Touch the door!" is placed at its turne
     w.strokeText('Touch the door!', x, 250);
     w.fillText('Touch the door!', x, 250);
     sc.end();
-    const [img, st, ft] = calls;
-    assert.ok(Math.abs(img.t[1]) > 0.1, `a = ${a.toFixed(2)}: the picture slopes (${img.t[1].toFixed(3)})`);
+    // (the picture is laid round in slices: the one its middle column is in)
+    const mid = k * (axis + (SP.r + SP.depth) * Math.sin(a)), pics = calls.filter((c) => c.op === 'drawImage'), [st, ft] = calls.filter((c) => c.op !== 'drawImage');
+    // (at the rim the words are gone, so none leans there: ENG-SPIREFOOT 2, "Touch the door!" hung in the sky beside the tower)
+    if (a > 1) { assert.equal(st, undefined, `a = ${a.toFixed(2)}: words drawn where their thing has turned away`); assert.ok(pics.length > 0); continue; }
+    const img = pics.find((c) => place(c.t, c.at![0], 0)[0] <= mid + 0.5 && place(c.t, c.at![0] + c.at![2], 0)[0] >= mid - 0.5)!;
+    const slope = img.t[1] / img.t[0];
+    assert.ok(Math.abs(slope) > 0.1, `a = ${a.toFixed(2)}: the picture slopes (${slope.toFixed(3)})`);
     for (const c of [st, ft]) {
       assert.equal(c.t[1], 0, `a = ${a.toFixed(2)}: ${c.op} drawn with no slope (b ${c.t[1].toFixed(3)}: ${(Math.atan2(c.t[1], c.t[0]) * 180 / Math.PI).toFixed(1)} degrees)`);
       assert.equal(c.t[3], k, `${c.op}: its height unchanged`);
       // (placed at its turned point: the same place as the picture's middle column, at its own height)
-      const [sx] = place(c.t, x, 250), [ix] = place(img.t, x, 250);
-      assert.ok(Math.abs(sx - ix) < 1e-6, `${c.op}: at the turned point (${sx.toFixed(2)} vs ${ix.toFixed(2)})`);
+      const [sx] = place(c.t, x, 250);
+      assert.ok(Math.abs(sx - mid) < 1e-6, `${c.op}: at the turned point (${sx.toFixed(2)} vs ${mid.toFixed(2)})`);
     }
   }
 });
@@ -189,9 +199,18 @@ test('the crumble tip follows the look: on the spire\'s stone, "Cracked ledges f
     assert.equal(lessonDotLine('crumble', 'screen')?.text, 'Cracked ledges fall. Keep moving!');
     assert.equal(dotText(LEDGE_LOOK.crumbleTip), 'Cracked ledges fall. Keep moving!');
   });
+  // (and the way up is a ladder there, with what the lesson says next after it; the lead's words, 12-22)
+  inMoves('normal', (make) => {
+    make();
+    const l = lessonDotLine('climb', 'screen')!;
+    assert.deepEqual([l.text, l.next?.text], ['Flick up by the ladder to grab on.', 'Slide your thumb up to climb.']);
+    assert.equal(lessonDotLine('climb', 'pad')?.text, 'Jump at the ladder, hold Pad up.');
+  });
   // (a stage of the game with crumbling branches, no spire: the engine puts the lesson's own words back as it starts)
   new RealPlay('1-5', 1);
   assert.equal(lessonDotLine('crumble', 'screen')?.text, "Shaky branches drop. Don't stop on them!");
+  assert.equal(lessonDotLine('climb', 'screen')?.text, 'Flick up into the trunk to grab it.');
+  assert.equal(lessonDotLine('climb', 'pad')?.text, 'Jump at the trunk, hold Pad up.');
 });
 
 function inMoves<R>(s: S, fn: (make: () => RealPlay) => R): R {

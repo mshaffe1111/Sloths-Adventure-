@@ -92,6 +92,36 @@ function tinted(n: W5Piece, tint: string): HTMLCanvasElement | null {
   return cv;
 }
 
+/**
+ * World 5's own great trunk (trunkTall) from `top` to `bottom`, `neck` px across: its sawn top with the two twigs and its rooted foot keep
+ * their shape, the bark between repeats and gives a little. `tint`: the light it stands in, as drawW5's. False until loaded.
+ */
+const TRUNK = { neck: 128, mid: 106, cap: 112, foot: 352, sink: 7 } as const;
+export function drawW5Trunk(ctx: CanvasRenderingContext2D, x: number, top: number, bottom: number, neck: number, from = -Infinity, to = Infinity, tint: string | null = null): boolean {
+  if (!w5ArtReady()) return false;
+  const own = tint ? tinted('trunkTall', tint) : null, pic = own ?? img!, f = own ? { ...W5_FRAMES.trunkTall, x: 0, y: 0 } : W5_FRAMES.trunkTall, k = neck / TRUNK.neck, x0 = x - TRUNK.mid * k, w = f.w * k;
+  const part = (sy: number, sh: number, y: number, h: number) => { if (y < to && y + h > from) ctx.drawImage(pic, f.x, f.y + sy, f.w, sh, x0, y, w, h); };
+  const capH = TRUNK.cap * k, footH = (f.h - TRUNK.foot) * k, y1 = bottom + TRUNK.sink - footH;
+  const room = y1 - top - capH, one = (TRUNK.foot - TRUNK.cap) * k;
+  // (a climb shorter than its two ends: the whole painting, pressed to its height)
+  if (room < one * 0.2) { part(0, f.h, top, bottom + TRUNK.sink - top); return true; }
+  // (every other length is laid upside down, so bark meets its own bark and no ring shows: always an odd number, so the last meets the foot as painted)
+  const n = 2 * Math.max(0, Math.round((room / one - 1) / 2)) + 1, h = room / n;
+  for (let i = 0; i < n; i++) {
+    const y = top + capH + i * h;
+    if (y >= to || y + h <= from) continue;
+    if (i % 2 === 0) { ctx.drawImage(pic, f.x, f.y + TRUNK.cap, f.w, TRUNK.foot - TRUNK.cap, x0, y - 0.5, w, h + 1); continue; }
+    ctx.save();
+    ctx.translate(0, y + h);
+    ctx.scale(1, -1);
+    ctx.drawImage(pic, f.x, f.y + TRUNK.cap, f.w, TRUNK.foot - TRUNK.cap, x0, -0.5, w, h + 1);
+    ctx.restore();
+  }
+  part(0, TRUNK.cap, top, capH);
+  part(TRUNK.foot, f.h - TRUNK.foot, y1, footH);
+  return true;
+}
+
 /** draw a piece stretched to fill the box (x, y, w, h): a silk thread or bridge spanning a gap, a doily ledge. False until loaded. */
 export function drawW5Box(ctx: CanvasRenderingContext2D, n: W5Piece, x: number, y: number, w: number, h: number, flip = false): boolean {
   if (!w5ArtReady()) return false;

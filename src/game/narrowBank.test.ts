@@ -167,3 +167,16 @@ test("World 5: a narrow bank hung over open space has one round foot, its middle
     assert.ok(mid > at(0) + 8 && mid > at(1) + 8, `${width} wide: its middle at ${(mid - p.y).toFixed(0)}, its sides at ${(at(0) - p.y).toFixed(0)} and ${(at(1) - p.y).toFixed(0)}`);
   }
 });
+test("World 5: a pillar's edges are never ruled lines under its rock: each wanders at least 8 px in any 260 px of its way down, both alike (5-1 upright)", () => {
+  setKitWorld(5);
+  for (const width of [64, 85, 102, 124, 200]) for (const x of [3475, 4698, 10764, 15810, 21186]) {
+    const p = { ...bank(width), x }, { pts } = soilOutline(5, p, { left: true, right: true } as never, p.y + 1000);
+    for (const right of [false, true]) {
+      const edge = pts.filter((q) => (right ? q[0] > x + width / 2 : q[0] < x + width / 2) && q[1] > p.y + 330 && q[1] < p.y + 990);
+      for (let y = p.y + 330; y < p.y + 720; y += 30) {
+        const xs = edge.filter((q) => q[1] >= y && q[1] <= y + 260).map((q) => q[0]);
+        assert.ok(Math.max(...xs) - Math.min(...xs) >= 8, `${width} wide at ${x}, ${right ? 'right' : 'left'}, ${y - p.y} down: ${(Math.max(...xs) - Math.min(...xs)).toFixed(1)}`);
+      }
+    }
+  }
+});

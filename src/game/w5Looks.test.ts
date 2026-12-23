@@ -89,3 +89,23 @@ test('its crumbs drop when he lands and are gone before it breaks; its halves ar
   assert.equal(D.breaks({ type: 'fragile', crumbleAfter: 0.85, height: 40 }), false);
   assert.equal(D.breaks({ type: 'solid', height: 24 }), false);
 });
+
+test('a broken bough over ground comes down on it and is gone; over an open drop it falls away as it did', () => {
+  A.setKitWorld(5);
+  const b = P(2, 500, 500, 160, 24, { style: 'branch', type: 'fragile', broken: true }), floor = P(1, 300, 700, 280, 600);
+  assert.deepEqual(A.landsOn(b, [b, floor]), [700, Infinity], 'the ground is under its left half alone');
+  assert.deepEqual(A.landsOn(b, [b, P(3, 400, 300, 400, 20)]), [Infinity, Infinity], 'nothing over it is under it');
+  const at = (since: number, land?: [number, number]) => {
+    const ys: number[] = [];
+    const ctx = new Proxy({}, { get: (_t, k) => (k === 'translate' ? (_x: number, y: number) => ys.push(y) : () => {}), set: () => true }) as unknown as CanvasRenderingContext2D;
+    A.drawBranchArt(ctx, b, 'snapped', since, land);
+    return ys;
+  };
+  for (let s = 0; s < 1.4; s += 1 / 30) {
+    const free = at(s), over = at(s, [700, Infinity]);
+    assert.equal(free.length, 2, `at ${s.toFixed(2)} s both fall`);
+    assert.equal(over.at(-1), free[1], 'the half over the drop as it was');
+    if (over.length === 2) assert.ok(over[0] <= 700, `at ${s.toFixed(2)} s the other is no deeper than the ground: ${over[0].toFixed(0)}`);
+    if (s > 0.9) assert.equal(over.length, 1, 'and it is gone');
+  }
+});
