@@ -26,9 +26,9 @@
 | what | result |
 |---|---|
 | 1,440 scripted plays on foot (`logs/rooms.txt`) | none left in a room: 1,008 by the right rows, 288 of twelve random pushes, 144 with the thumb held through every drop; 0 frames inside a stone |
-| a child's hand that knows the way, rooms 1 to 6, Normal | 22, 26, 32, 24, 39, 39 s; thumb held: 33, 43, 52, 30, 64, 56 |
+| a child's hand that knows the way, rooms 1 to 6, Normal | 19, 26, 32, 24, 39, 39 s; thumb held: 32, 43, 52, 30, 64, 56 |
 | every arrangement times every place he can stand, 1,094 | it can always still be done from there |
-| the built page by touch, both ways up | rooms 1, 2 (wrong first) and the slope to the end; room 3 to its second row; the leap in rooms 1, 4, 5, 6 |
+| the built page by touch, both ways up | rooms 1, 2 (wrong first) and the slope to the end; room 3 to its second row; the leap in rooms 1, 4, 5, 6. Room 1 was played with its old vine, at the right end |
 | `roller.test.ts` | 63 of 63 |
 | planted faults (`logs/planted.txt`) | 33 of 33 red in the end; four were green at first |
 | the lock, 16 layouts | 100 of 100 live stages unchanged, with the vine change in |
@@ -43,4 +43,4 @@ At 5ff589122 the 237 files that import the toy list were green (2,346 tests); no
 - A plain vine let him off where a stone lay, and shut him out: room 6 (once 5) could not be done. A vine now lets him off on that stone's back.
 
 ## Where
-`roller.ts`, `pieces/rollerPiece.ts`, `rollerArt.ts`, `direct/brinkHarness.ts`, `direct/rooms77.ts` (DIRECT-54's numbers, my vines), `vineTop.ts` stepOff, `tools/difficulty/brinkHand.ts`, `brinkMap.ts`. Hooks marked ENG-W6HERD in `engine.ts`, `types.ts`, `lay.ts`, `stageGenerator.ts`, `sfx.ts`, `audio.ts`, `threadFixtureStage.ts`. The lean alone (7-70) and shove-and-catch (7-71) stay on the page for now.
+`roller.ts`, `pieces/rollerPiece.ts`, `rollerArt.ts`, `direct/brinkLay.ts` (layRoom: one call, a room at any x), `brinkHarness.ts` (the toy), `rooms77.ts` (DIRECT-54's numbers, my vines; room 1's is DIRECT-62's), `vineTop.ts` stepOff, `tools/difficulty/brinkHand.ts`, `brinkMap.ts`. Hooks marked ENG-W6HERD in `engine.ts`, `types.ts`, `lay.ts`, `stageGenerator.ts`, `sfx.ts`, `audio.ts`, `threadFixtureStage.ts`. The lean alone (7-70) and shove-and-catch (7-71) stay on the page for now.

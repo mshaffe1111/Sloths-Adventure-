@@ -1,9 +1,9 @@
-room 1     normal sure     out 24 of 24; 21.1 s; laughs 0.0; in a stone 0 frames
-room 1     normal ordinary out 24 of 24; 21.5 s; laughs 0.0; in a stone 0 frames
-room 1     normal child    out 24 of 24; 22.2 s; laughs 0.0; in a stone 0 frames
-room 1     easy   sure     out 24 of 24; 21.9 s; laughs 0.0; in a stone 0 frames
-room 1     easy   ordinary out 24 of 24; 22.4 s; laughs 0.0; in a stone 0 frames
-room 1     easy   child    out 24 of 24; 23.0 s; laughs 0.0; in a stone 0 frames
+room 1     normal sure     out 24 of 24; 18.0 s; laughs 0.0; in a stone 0 frames
+room 1     normal ordinary out 24 of 24; 18.5 s; laughs 0.0; in a stone 0 frames
+room 1     normal child    out 24 of 24; 19.1 s; laughs 0.0; in a stone 0 frames
+room 1     easy   sure     out 24 of 24; 18.9 s; laughs 0.0; in a stone 0 frames
+room 1     easy   ordinary out 24 of 24; 19.4 s; laughs 0.0; in a stone 0 frames
+room 1     easy   child    out 24 of 24; 20.0 s; laughs 0.0; in a stone 0 frames
 room 2     normal sure     out 24 of 24; 24.4 s; laughs 0.0; in a stone 0 frames
 room 2     normal ordinary out 24 of 24; 25.0 s; laughs 0.0; in a stone 0 frames
 room 2     normal child    out 24 of 24; 26.0 s; laughs 0.0; in a stone 0 frames
@@ -40,14 +40,14 @@ room slope normal child    out 24 of 24; 12.7 s; laughs 0.0; in a stone 0 frames
 room slope easy   sure     out 24 of 24; 12.4 s; laughs 0.0; in a stone 0 frames
 room slope easy   ordinary out 24 of 24; 14.1 s; laughs 0.1; in a stone 0 frames
 room slope easy   child    out 24 of 24; 14.4 s; laughs 0.0; in a stone 0 frames
-room 1     normal child, his thumb held through every drop: out 24 of 24; 32.9 s (22.2); lands in a hole 0.0 times (0.0)
+room 1     normal child, his thumb held through every drop: out 24 of 24; 32.0 s (19.1); lands in a hole 0.0 times (0.0)
 room 2     normal child, his thumb held through every drop: out 24 of 24; 42.9 s (26.0); lands in a hole 0.0 times (0.0)
 room 3     normal child, his thumb held through every drop: out 24 of 24; 51.6 s (32.4); lands in a hole 1.0 times (0.0)
 room 4     normal child, his thumb held through every drop: out 24 of 24; 29.9 s (24.4); lands in a hole 0.0 times (0.0)
 room 5     normal child, his thumb held through every drop: out 24 of 24; 63.5 s (38.8); lands in a hole 0.0 times (0.0)
 room 6     normal child, his thumb held through every drop: out 24 of 24; 55.6 s (38.9); lands in a hole 0.0 times (0.0)
-room 1     normal twelve pushes at random: as the rules say 24 of 24; undone 26; in a stone 0 frames
-room 1     easy   twelve pushes at random: as the rules say 24 of 24; undone 32; in a stone 0 frames
+room 1     normal twelve pushes at random: as the rules say 24 of 24; undone 23; in a stone 0 frames
+room 1     easy   twelve pushes at random: as the rules say 24 of 24; undone 46; in a stone 0 frames
 room 2     normal twelve pushes at random: as the rules say 24 of 24; undone 54; in a stone 0 frames
 room 2     easy   twelve pushes at random: as the rules say 24 of 24; undone 50; in a stone 0 frames
 room 3     normal twelve pushes at random: as the rules say 24 of 24; undone 123; in a stone 0 frames

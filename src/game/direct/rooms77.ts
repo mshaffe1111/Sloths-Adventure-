@@ -2,15 +2,16 @@
  * 7-7's six rooms, DRAWN AND SOLVED BY DIRECT-54 (t-direct-54 af15ed1b6, reference/qa-reports/DIRECT-77/rooms.json; the solver is models/edges.py there), copied as they stand by a
  * script: x from the room's left end, heights over its floor. `keeps`: every arrangement the room can still be done from. `way`: the right rows, for the tests. `next`: from each of them, the stone
  * that is next and which way (his next.json, 06ee3ceb6). The vines are
- * ENG-W6HERD's, one or more a ledge. Laid by brinkHarness.ts.
+ * ENG-W6HERD's, one or more a ledge. Room 1's hangs at the left end by DIRECT-62: he comes up beside the
+ * stone's wrong side first, and hears the laugh. Laid by brinkLay.ts layRoom.
  */
-import type { BrinkRoom } from './brinkHarness.ts';
+import type { BrinkRoom } from './brinkLay.ts';
 
 export interface Way77 { stone: string; mid: number; up: number; to: 1 | -1 }
 export const ROOMS_77: ReadonlyArray<BrinkRoom & { way: readonly Way77[] }> = [
   {
     n: '1', w: 640, floors: [[0, 640, 0], [160, 560, 240, 40]],
-    stones: [{ id: 'little', mid: 360, up: 240, size: 52, little: true }], hollow: [40, 0], vines: [[584, 240, 0]], enter: 0, out: 0,
+    stones: [{ id: 'little', mid: 360, up: 240, size: 52, little: true }], hollow: [40, 0], vines: [[136, 240, 0]], enter: 0, out: 0,
     way: [{ stone: 'little', mid: 360, up: 240, to: -1 }, { stone: 'little', mid: 120, up: 0, to: -1 }],
     keeps: ['L120,0', 'L200,0', 'L200,240', 'L280,0', 'L280,240', 'L360,0', 'L360,240', 'L40,0', 'L440,0', 'L440,240', 'L520,0'],
     next: { 'L120,0': ['L120,0', -1], 'L200,0': ['L200,0', -1], 'L280,0': ['L280,0', -1], 'L360,0': ['L360,0', -1], 'L440,0': ['L440,0', -1], 'L520,0': ['L520,0', -1], 'L360,240': ['L360,240', -1], 'L440,240': ['L440,240', -1], 'L280,240': ['L280,240', -1], 'L200,240': ['L200,240', -1] },
@@ -51,3 +52,5 @@ export const ROOMS_77: ReadonlyArray<BrinkRoom & { way: readonly Way77[] }> = [
     next: { 'L120,0 S120,-80 S280,-80': ['L120,0', -1], 'L200,0 S120,-80 S280,-80': ['L200,0', -1], 'L280,0 S120,-80 S280,-80': ['L280,0', -1], 'L360,0 S120,-80 S280,-80': ['L360,0', -1], 'L440,0 S120,-80 S280,-80': ['L440,0', -1], 'L520,0 S120,-80 S280,-80': ['L520,0', -1], 'L200,240 S120,-80 S280,-80': ['L200,240', -1], 'L200,240 S280,-80 S440,0': ['S440,0', -1], 'L200,240 S280,-80 S520,0': ['S520,0', -1], 'L200,240 S280,-80 S360,0': ['S360,0', -1], 'L200,240 S280,-80 S280,0': ['S280,0', -1], 'L200,240 S200,0 S280,-80': ['S200,0', -1], 'L200,240 S280,-80 S360,240': ['S360,240', 1], 'L200,240 S360,240 S440,0': ['S440,0', -1], 'L200,240 S360,240 S520,0': ['S520,0', -1], 'L200,240 S360,0 S360,240': ['S360,0', -1] },
   }, // 6 the other way
 ];
+/** THE SLOPE, the level's one catch: it gets away from his hands, and he has to be ahead of it */
+export const SLOPE_77: BrinkRoom = { n: 'slope', w: 960, floors: [[0, 240, 160], [720, 960, 0]], slope: [240, 720, 160, 0], stones: [{ id: 'little', mid: 120, up: 160, size: 52, little: true }], hollow: [760, 0], enter: 160, out: 0 };
