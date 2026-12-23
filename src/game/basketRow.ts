@@ -70,6 +70,8 @@ export interface LunchRow {
   breaks?: number;
   /** one more basket shuffles by, the other way, a glow through its side (a picture only): from, to */
   passer?: readonly [from: number, to: number];
+  /** the otter who catches him says this, the first time he is caught anywhere on the level with this line, once a play (the same words on each row: said once) */
+  caughtSay?: string;
 }
 export interface SitRow {
   /** where his rings are, in gray water */
@@ -158,6 +160,7 @@ export function basketFaults(rows: readonly LunchRow[], sits: readonly SitRow[],
     const name = `the baskets at x ${r.x0}-${r.x1}`;
     if (!(r.x1 - r.x0 >= 200)) { bad.push(`${name}: a watched stretch is 200 px or longer`); return; }
     for (const q of rows.slice(i + 1)) if (q.x0 - LEAVES < r.x1 && q.x1 + LEAVES > r.x0) bad.push(`${name} and those at x ${q.x0}-${q.x1} are under ${LEAVES} px apart: two clocks on him at once`);
+    if (r.caughtSay !== undefined && !(r.caughtSay.trim().length > 0 && r.caughtSay.length <= 60)) bad.push(`${name}: what the otter says who catches him: 1 to 60 letters`);
     if (r.free !== undefined && !(r.free >= LOOK.least.normal && r.free <= LOOK.most)) bad.push(`${name}: ${s2(r.free)} free between looks: ${LOOK.least.normal} to ${LOOK.most}`);
     const t = lookTimes(r, easy);
     // ("freeze" is the ears, "move" is the look's end; with a queue its rings begin with the look's end, so they are one)

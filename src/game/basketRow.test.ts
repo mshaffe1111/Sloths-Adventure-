@@ -378,6 +378,29 @@ test('whose line it is (story Otter): nobody before the first ears; then the one
   });
 });
 
+test('caughtSay: the otter who catches him says it, the first time on the level, once a play, whichever stretch that is', () => {
+  setDifficulty('normal');
+  const text = "This one's off.", lay = (s: Setting): DirectLayout => { const L = lunchToyLayout(s); return { ...L, beats: L.beats.map((b) => ({ ...b, lunch: b.lunch?.map((w) => ({ ...w, caughtSay: text })) })) }; };
+  const was = LAYS[LUNCH_TOY]; LAYS[LUNCH_TOY] = lay;
+  try {
+    for (const first of [1, 2]) onToy(LUNCH_TOY, () => {
+      const r = new RealPlay(LUNCH_TOY, 1), k = piece(r), his = () => r.said.filter((l) => l.text === text);
+      r.safe = false;
+      for (const i of [first, first, first === 1 ? 2 : 1]) {
+        const w = k.rows[i].row, before = his().length, y = w.floor;
+        put(r, w.x0 + 60, y - 4); r.p.invincibleTimer = 0;
+        till(r, () => !!k.caught, {}, 20);
+        const o = w.otters[k.caught!.who];
+        assert.ok(k.guideThings.length === 1 && k.guideThings[0].x === o.x, 'he is the one who speaks');
+        run(r, 2.5);
+        assert.equal(his().length, before === 0 ? 1 : before, `stretch ${i}, first ${first}`);
+      }
+      assert.deepEqual(his().map((l) => l.o?.who), ['Otter']);
+    });
+    onToy(LUNCH_TOY, () => { const r = new RealPlay(LUNCH_TOY, 1); run(r, 6, { right: true }); assert.ok(!piece(r).caught); assert.equal(r.said.filter((l) => l.text === text).length, 0, 'not caught: never said'); });
+  } finally { LAYS[LUNCH_TOY] = was; }
+});
+
 test('the otter who sits: rings first, up and onto the stump, once; he hurts nobody, and goes at once if somebody lands beside him', () => {
   for (const s of BOTH) {
     setDifficulty(s);

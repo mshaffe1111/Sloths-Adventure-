@@ -69,6 +69,8 @@ export class BasketPiece implements StagePiece {
   /** where he came back, until he has moved from it */
   private still: number | null = null;
   private putBack = false;
+  /** what an otter has said to him as he caught him (LunchRow.caughtSay): kept through every put-back of this play */
+  private readonly told = new Set<string>();
   /** after a put-back: how long the view still holds the otter who caught him (s) */
   private showT = 0;
   private showAt: OtterAt | null = null;
@@ -274,6 +276,9 @@ export class BasketPiece implements StagePiece {
     this.worn = null;
     p.vx = 0;
     host.moment?.(BASKET_CAUGHT);
+    this.speaks();
+    const say = r.row.caughtSay;
+    if (say && !this.told.has(say)) { this.told.add(say); host.says?.(say, 'Otter'); }
     sound.playBounce();
   }
   private stepCaught(dt: number, host: PieceHost) {
