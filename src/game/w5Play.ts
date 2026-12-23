@@ -819,7 +819,8 @@ export class W5Play {
     if (p) {
       for (const tb of [...(w5.tables ?? []), ...(this.chairs?.cards(p) ?? [])]) { // (ENG-W5C: and a card a chair holds out)
         // (only on its own floor: 5-9's last table held its card out over the room two floors under it, and hid that room's way out)
-        if (p.y + p.height > tb.y + 40 || p.y + p.height < tb.y - CARD_LEVEL) continue;
+        // (p.y IS his feet: read from a body's height under them, every card went out as he stood at its table, 5-1 to 5-3, 12-23)
+        if (p.y > tb.y + 40 || p.y < tb.y - CARD_LEVEL) continue;
         const d = Math.abs(p.x - tb.x);
         // (as large on the screen as upright at 320 x 782 shows it, where it reads: sideways and short the view is zoomed out, and at
         // 782 x 288 its words were too small to read; QA 5-1, 2026-10-26)
