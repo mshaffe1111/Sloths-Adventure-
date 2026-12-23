@@ -602,12 +602,12 @@ export function drawClearBody(ctx: CanvasRenderingContext2D, r: OpenWaterRow, v:
 /** the sand's picture starts this far over the bed it lies on (px) */
 const SAND_UP = 19;
 /** a bed's stretch: a floor's top under the water */
-export interface Bed { /** a low bank over it at that side: its top */ lowL?: number; lowR?: number; x0: number; x1: number; y: number; /** its stretch of open water, bank to bank (its sand runs on in under the faces) */ w0: number; w1: number; /** how the bed's sand ends there: at an 'open' edge, or running in 'under' a bank's face that leans back; unset, flush */ endL?: 'open' | 'under'; endR?: 'open' | 'under'; /** a floor under something that hangs in the water: and where its water's tint takes up: at that thing's own top, for its painted wood is narrower than its floor (ENG-W6TIDE) */ top?: number; /** the sand on both sides runs on through under it already: only its water is its own */ bare?: true }
+export interface Bed { /** a low bank over it at that side: its top */ lowL?: number; lowR?: number; x0: number; x1: number; y: number; /** its stretch of open water, bank to bank (its sand runs on in under the faces) */ w0: number; w1: number; /** how the bed's sand ends there: at an 'open' edge, or running in 'under' a bank's face that leans back; unset, flush */ endL?: 'open' | 'under'; endR?: 'open' | 'under'; /** a floor under something that hangs in the water: and where its water's tint takes up: at that thing's own top, for its painted wood is narrower than its floor (ENG-W6TIDE) */ top?: number; /** the sand on both sides runs on through under it already: only its water is its own */ bare?: true; /** a wreck's deck: nothing grows on it */ wood?: true }
 /** behind him, over the ground: the weed on each bed */
 export function drawClearBed(ctx: CanvasRenderingContext2D, r: OpenWaterRow, beds: readonly Bed[], time: number, v: WaterView) {
   for (const b of beds) {
     const a = Math.max(v.x0, b.x0), q = Math.min(v.x1, b.x1);
-    if (q <= a || b.y - 20 > v.y1) continue;
+    if (q <= a || b.y - 20 > v.y1 || b.wood) continue;
     const deep = b.y - (b.top ?? r.y) > 90;
     if (deep) for (let k = Math.floor(a / 190); k * 190 < q + 60; k++) {
       const x = k * 190 + ((k * 73) % 90), i = Math.abs(k) % 3;

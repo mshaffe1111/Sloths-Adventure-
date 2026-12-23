@@ -199,6 +199,8 @@ export interface GeneratedStage {
   tanks?: import('./tank.ts').TankLaid[];
   /** steps of old boards and what holds each up (boards.ts; pieces/boardsPiece.ts; direct/lay.ts Floor.boards), ENG-W6TIDE */
   boards?: import('./boards.ts').BoardsLaid;
+  /** the wrecks: solid pieces drawn as a ship's side (hull.ts; pieces/hullPiece.ts; direct/lay.ts Floor.hull), ENG-W6TIDE */
+  hulls?: import('./hull.ts').Hull[];
   /** THORNS on the bottom of a gap (thornBed.ts; pieces/turnPiece.ts; direct/lay.ts Beat.thorns), ENG-W6TIDE */
   thorns?: import('./thornBed.ts').ThornRow[];
   /** THE ROOF LEAF and who sits in the dark (roofLeaf.ts, ENG-W6LEAF; pieces/roofLeafPiece.ts runs and draws it; direct/lay.ts Beat.roofLeaves, Beat.inDark) */

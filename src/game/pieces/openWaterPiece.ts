@@ -730,6 +730,9 @@ export function bedsOf(r: OpenWaterRow, platforms: readonly Platform[]): Bed[] {
     else out.push((at = { x0: x, x1: Math.min(r.x1, x + 5), y, w0: 0, w1: 0 }));
   }
   for (const b of out) { b.w0 = b.x0; b.w1 = b.x1; }
+  // (a wreck's wood: water over it, no sand and no weed; hull.ts, ENG-W6TIDE)
+  const wood = floors.filter((p) => p.hull);
+  if (wood.length) for (const b of out) if (wood.some((p) => Math.abs(p.y - b.y) < 1.5 && p.x < (b.x0 + b.x1) / 2 && p.x + p.width > (b.x0 + b.x1) / 2)) { b.bare = true; b.wood = true; }
   // (what hangs in the water has a floor under it too: its own water, and its sand where the hanging thing is wide. It had none: a strip with a hard edge; ENG-W6TIDE)
   const low: Bed[] = [];
   /** down from a top at y through all that stands or hangs on it at x: where the open water begins again (several may lie on one another, a wreck's deck and its bow) */
