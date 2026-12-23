@@ -50,6 +50,12 @@ test('a platform may float (Matt, 11-07): a log and an island of earth on open a
   assert.equal(say({ ...at, platforms: [floor({ style: 'branch', y: 500 }), floor({ id: 990002, style: 'branch', x: 100, y: 524 })] }).length, 2);
 });
 
+test("a claw's root (World 6, clawRoot.ts): held by its trunk, or by a foot in the water or on a floor; with neither, RED", () => {
+  const at = { config: { id: 'toy', levelHeight: 2000 }, platforms: [floor({ y: 1500, height: 500 })] }, root = { x0: 0, x1: 900, y: 1200 };
+  const red = (r: object) => say({ ...at, clawRoots: [{ ...root, ...r }] }).length;
+  assert.deepEqual([red({ trunk: { x0: 400, x1: 500 } }), red({ feet: [{ x: 900, y: 1600, wet: true }] }), red({ feet: [{ x: 60, y: 1500 }] }), red({ feet: [{ x: 700, y: 1500 }] }), red({})], [0, 0, 0, 1, 1]);
+});
+
 test('a row of World 5 this check does not know is named, never passed in silence', () => {
   const st = stage('5-5') as HeldStage & { proto: { w5: Record<string, unknown> } };
   st.proto.w5.newThing = [{ x: 1, y: 2 }];
