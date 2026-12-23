@@ -86,3 +86,15 @@ test('air holds no square', () => {
   settle(s);
   assert.deepEqual([s.tiles.held(), s.frame().stamps.length, s.frame().live], [0, 0, 0]);
 });
+
+test("a stage started again lets the last one's squares go", () => {
+  const s = screen(), before = made;
+  s.cam.x = 700; s.cam.y = 2000;
+  settle(s);
+  const old = [...before];
+  assert.ok(old.length > 20 && old.every((c) => c.width === TILE));
+  new StillTiles({ has: () => false, paint: () => true });
+  assert.ok(old.every((c) => c.width === 0));
+  settle(s);
+  assert.equal(s.frame().live, 0, 'and one still drawn fills again');
+});

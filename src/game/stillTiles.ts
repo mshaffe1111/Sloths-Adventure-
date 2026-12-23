@@ -26,6 +26,7 @@ const AGAIN = 10;
 /** squares this many past the view are given up */
 const KEEP = 2;
 
+let living: StillTiles | null = null;
 export class StillTiles {
   private readonly tiles = new Map<string, { i: number; j: number; cv: HTMLCanvasElement | null }>();
   private readonly spare: HTMLCanvasElement[] = [];
@@ -33,7 +34,17 @@ export class StillTiles {
   private want = 0;
   private stood = 0;
   private wait = 0;
-  constructor(private readonly src: StillPaint) {}
+  constructor(private readonly src: StillPaint) {
+    // (a stage started, or started again: the last one's pixels go now, not whenever the collector gets to them)
+    living?.letGo();
+    living = this;
+  }
+  private letGo(): void {
+    for (const t of this.tiles.values()) if (t.cv) this.spare.push(t.cv);
+    for (const cv of this.spare) cv.width = cv.height = 0;
+    this.spare.length = 0;
+    this.tiles.clear();
+  }
 
   /** the squares held (for the checks) */
   held(): number { let n = this.spare.length; for (const t of this.tiles.values()) if (t.cv) n++; return n; }
