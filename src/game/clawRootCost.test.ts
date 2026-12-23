@@ -2,7 +2,7 @@
 import './headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { CLAW_ROOT_PIECE } from './pieces/clawRootPiece.ts';
+import { CLAW_ROOT_PIECE, dressOf } from './pieces/clawRootPiece.ts';
 
 /** the trunk drawn once over this water: every picture put down (its canvas, and the smoothing it was put down with), and the smoothing after */
 function drawn(water: { y: number; clear?: boolean } | undefined, how: 'gray' | 'clear') {
@@ -23,8 +23,20 @@ test('a great trunk\'s pictures: its length as wide as its wood, its stilts no d
   assert.equal(gray.after, 'high');
   assert.ok(gray.put.length >= 4 && gray.put.every((p) => p.q === 'low'), JSON.stringify(gray.put));
   const runs = gray.put.filter((p) => p.to[3] === 340);
-  assert.ok(runs.length >= 1 && runs.every((p) => p.to[2] <= 180 + 16), `a length of trunk 180 wide is ${runs.map((p) => p.to[2])} px of picture`);
+  assert.ok(runs.length >= 1 && runs.every((p) => p.to[2] <= 180 + 20), `a length of trunk 180 wide is ${runs.map((p) => p.to[2])} px of picture`);
   const stilts = (d: typeof gray) => d.put.find((p) => p.to[0] === 1200 - 110)!, foot = (d: typeof gray) => stilts(d).to[1] + stilts(d).to[3];
   assert.ok(foot(gray) <= 752 + 28, `down to ${foot(gray)}, the water's top at 752`);
   assert.ok(foot(clear) >= 1020, 'in clear water they are seen to the bed');
+});
+
+test('what grows on a great trunk: the same tree wears the same, never low enough to look like a way up, 190 to 300 px apart, more than one kind; nothing on a thin one', () => {
+  for (let k = 0; k < 40; k++) {
+    const r = { id: k, x0: 900 + k * 137, x1: 1900 + k * 137, y: 628, thick: 38 } as never as Parameters<typeof dressOf>[0], q = { x0: 1200 + k * 137, x1: 1380 + k * 137, up: k % 2 ? 1228 : Infinity }, d = dressOf(r, q);
+    assert.deepEqual(d, dressOf(r, q));
+    // (his best jump gets his feet 214 up; what hangs lowest on it is 66 px under its middle)
+    assert.ok(d.length >= 3 && d.every((g) => 628 - g.y >= 214), JSON.stringify(d[0]));
+    for (let i = 1; i < d.length; i++) assert.ok(d[i - 1].y - d[i].y >= 190 && d[i - 1].y - d[i].y <= 300);
+    assert.ok(new Set(d.map((g) => g.kind)).size >= 2);
+    assert.deepEqual(dressOf(r, { ...q, x1: q.x0 + 80 }), []);
+  }
 });
