@@ -24,7 +24,7 @@ export const basketRow = (setting: Setting) => {
   // A the lesson: a dock, one sleepy otter; B two of them, a ledge down; C the gap, out and in again; the other basket
   const a = { x0: 760, x1: 1480, basket: 640, otter: [940, 1180, 1420] as const };
   const b = { x0: 2140, x1: 3080, basket: 2020, ledge: 2560, otters: [2300, 2620, 2930] as const };
-  const c0 = 3760, gap = c0 + 420, c = { x0: c0, x1: c0 + 1160, basket: c0 - 120, gap: [gap, gap + g] as const, next: gap + g + 90, otters: [c0 + 150, c0 + 370, c0 + 600, c0 + 840, c0 + 1060] as const, low: LAND + 40 };
+  const c0 = 3760, gap = c0 + 420, c = { x0: c0, x1: c0 + 1160, basket: c0 - 120, gap: [gap, gap + g] as const, next: gap + g + 90, otters: [c0 + 150, c0 + 370, c0 + 700, c0 + 880, c0 + 1060] as const, low: LAND + 40 };
   return { g, a, b, c, width: c.x1 + 900 };
 };
 export function lunchToyLayout(setting: Setting): DirectLayout {
@@ -36,8 +36,8 @@ export function lunchToyLayout(setting: Setting): DirectLayout {
         name: 'A the sleepy one', x0: 0, x1: 1800, floors: [ground(0, 1800)], flags: [{ x: 420, floor: LAND }],
         lunch: [{ x0: T.a.x0, x1: T.a.x1, floor: LAND, at: [T.a.basket], otters: T.a.otter.map((x, i) => (i === 0 ? { x, sleepy: true as const } : { x })) }],
         says: [
-          { x: T.a.basket - 190, text: BASKET_WORDS.into, teach: true, passX: T.a.x0 }, { x: T.a.basket - 60, text: BASKET_WORDS.still, teach: true, warn: true, on: BASKET_IN, passX: T.a.x1 + 40 },
-          { x: T.a.basket - 60, text: BASKET_WORDS.phew, story: 'Pokey', on: BASKET_LOOKED, passX: T.a.x1 + 40 }, { x: T.a.basket - 60, text: BASKET_WORDS.caught, teach: true, on: BASKET_CAUGHT, passX: T.a.x1 + 40 },
+          { x: T.a.basket - 190, text: BASKET_WORDS.into, teach: true, does: 'hide', passX: T.a.x0 }, { x: T.a.basket - 60, text: BASKET_WORDS.still, teach: true, warn: true, does: 'still', on: BASKET_IN, passX: T.a.x1 + 40 },
+          { x: T.a.basket - 60, text: BASKET_WORDS.phew, story: 'Pokey', on: BASKET_LOOKED, passX: T.a.x0 + 330 }, { x: T.a.basket - 60, text: BASKET_WORDS.caught, teach: true, on: BASKET_CAUGHT, passX: T.a.x1 + 40 },
         ],
       },
       {
@@ -48,7 +48,7 @@ export function lunchToyLayout(setting: Setting): DirectLayout {
         name: 'C out and in again', x0: 3400, x1: T.width, floors: [ground(3400, T.c.gap[0], low), ground(T.c.gap[1], T.width, low)], flags: [{ x: 3480, floor: low }],
         water: [{ kind: 'gray', x0: T.c.gap[0], x1: T.c.gap[1], y: low + 42, bed: BED }],
         lunch: [{ x0: T.c.x0, x1: T.c.x1, floor: low, at: [T.c.basket, T.c.next], otters: T.c.otters.map((x) => ({ x })), passer: [T.c.x1 + 60, T.c.next + 210] }],
-        says: [{ x: T.c.gap[0] - 210, text: BASKET_WORDS.out, teach: true, warn: true, passX: T.c.gap[1] + 20 }],
+        says: [{ x: T.c.gap[0] - 210, text: BASKET_WORDS.out, teach: true, warn: true, does: 'over', passX: T.c.gap[1] + 20 }],
       },
     ],
   };
@@ -75,7 +75,7 @@ export function queueToyLayout(setting: Setting): DirectLayout {
         name: 'B the lunch line', x0: T.s1, x1: T.width, floors: [{ x0: T.s1, x1: T.dock, y: LAND }, { x0: T.q.x1, x1: T.width, y: low }], flags: [{ x: T.s1 + 200, floor: LAND }],
         water: [{ kind: 'gray', x0: T.dock, x1: T.q.x1, y: TOP, bed: BED }],
         lunch: [{ x0: T.x0, x1: T.x1, floor: low, at: [[T.basket, LAND]], otters, queue: T.q, breaks: T.breaks }],
-        says: [{ x: T.basket - 190, text: BASKET_WORDS.line, teach: true, warn: true, passX: T.q.x1 }],
+        says: [{ x: T.basket - 190, text: BASKET_WORDS.line, teach: true, warn: true, does: 'line', passX: T.q.x1 }],
       },
     ],
   };

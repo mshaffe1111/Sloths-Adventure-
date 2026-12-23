@@ -8,19 +8,19 @@ import { trackAtlas } from './atlasLoader.ts';
 
 /** the stand-ins by the painted frame's name: size in game px (Pokey stands 89), how many pictures (its states), what it is */
 export const BASKET_FRAMES = {
-  basket: { w: 104, h: 76, n: 3, what: 'a lunch basket with no lid, big enough for one sloth: whole, a dark inside at the top; its front alone, to go over their heads; one of the line, farther back and darker' },
-  lid: { w: 112, h: 30, n: 2, what: 'its lid, domed, a loop on top; and the darker one of the line' },
+  basket: { w: 104, h: 76, n: 3, what: 'a lunch basket with no lid, big enough for one sloth: whole, a dark inside at the top; HIS, its front alone, to go over their heads, a step lighter than any other; one of the line, farther back and well darker' },
+  lid: { w: 112, h: 30, n: 3, what: 'its lid, domed, a loop on top; the darker one of the line; and his, a step lighter' },
   gap: { w: 100, h: 62, n: 1, what: 'the dark between the lid and the rim, behind their heads' },
   pokey: { w: 54, h: 46, n: 3, what: 'Pokey\'s head up out of it, seen from the front: looking at you; peering to the right as he goes; eyes squeezed shut' },
-  cheeks: { w: 78, h: 40, n: 1, what: 'Dot\'s cheeks blown right up, her beak shut tight between them, laid over her face (her atlas\'s "surprise"): the warning, so it is as big as his head' },
+  cheeks: { w: 62, h: 34, n: 1, what: 'Dot\'s two cheeks blown right up, one each side of her shut beak, growing out of her own face (her atlas\'s "surprise", 46 wide) as her head comes 16 px up over the rim: the warning. As wide as his head, her eyes over them, and never over his' },
   foot: { w: 24, h: 12, n: 1, what: 'one of his feet, out from under it as he shuffles' },
   fish: { w: 40, h: 26, n: 2, what: 'one fish lying on the lid, two ways up' },
   raft: { w: 140, h: 40, n: 1, what: 'a raft of tied logs, its deck level, drawn at the queue\'s own width' },
   post: { w: 54, h: 150, n: 1, what: 'a thick mooring post an otter stands on, its foot down in the water' },
-  lantern: { w: 34, h: 128, n: 2, what: 'a lantern on a stick at each end of what the otters watch: dim, lit' },
+  lantern: { w: 34, h: 128, n: 2, what: 'a watcher\'s own lantern on its stick, beside him: dim; lit (he is the one who looks next)' },
   glow: { w: 180, h: 180, n: 1, what: 'the lit lantern\'s light' },
   beam: { w: 300, h: 150, n: 1, what: 'the light of an otter\'s look, from his face at its left down to the floor at its right' },
-  ears: { w: 40, h: 24, n: 1, what: 'two ears sprung straight up, bigger than life, over the otter\'s own' },
+  ears: { w: 36, h: 18, n: 1, what: 'two small round ears sprung straight up, a little bigger than the otter\'s own' },
   start: { w: 40, h: 34, n: 1, what: 'three short strokes over his head as the ears go up, and as he is caught' },
   blush: { w: 34, h: 16, n: 1, what: 'two red cheeks over the sitter\'s own' },
   sweat: { w: 11, h: 16, n: 1, what: 'one drop of sweat' },
@@ -86,7 +86,9 @@ function weave(g: G, x0: number, y0: number, x1: number, y1: number, row: number
   g.restore();
 }
 /** one of the line: farther back, so darker. Only over what is painted */
-function shade(g: G, w: number, h: number): void { g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(24, 34, 38, 0.4)'; g.fillRect(0, 0, w, h); g.globalCompositeOperation = 'source-over'; }
+function shade(g: G, w: number, h: number): void { g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(20, 30, 34, 0.58)'; g.fillRect(0, 0, w, h); g.globalCompositeOperation = 'source-over'; }
+/** his own: a step lighter than any other, so he never loses himself in the line */
+function lift(g: G, w: number, h: number): void { g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(255, 236, 190, 0.22)'; g.fillRect(0, 0, w, h); g.globalCompositeOperation = 'source-over'; }
 const PAINT: Record<Exclude<BasketFrame, 'otter'>, (g: G, w: number, h: number, i: number) => void> = {
   basket(g, w, h, i) {
     const m = w / 2;
@@ -97,7 +99,7 @@ const PAINT: Record<Exclude<BasketFrame, 'otter'>, (g: G, w: number, h: number, 
     // the rim, thick, light on its top; and a shade down the far side
     g.lineCap = 'round';
     for (const [c, l] of [[INK, 11], [STRAW_D, 7.4], [STRAW_L, 3]] as const) { g.strokeStyle = c; g.lineWidth = l; g.beginPath(); g.moveTo(m - 45, 14 - (l === 3 ? 1.4 : 0)); g.quadraticCurveTo(m, 29 - (l === 3 ? 1.4 : 0), m + 45, 14 - (l === 3 ? 1.4 : 0)); g.stroke(); }
-    if (i === 2) shade(g, w, h);
+    if (i === 2) shade(g, w, h); else if (i === 1) lift(g, w, h);
   },
   lid(g, w, h, i) {
     const m = w / 2;
@@ -105,7 +107,7 @@ const PAINT: Record<Exclude<BasketFrame, 'otter'>, (g: G, w: number, h: number, 
     const top = () => { g.beginPath(); g.moveTo(3, h - 7); g.bezierCurveTo(18, 4, w - 18, 4, w - 3, h - 7); g.quadraticCurveTo(m, h + 5, 3, h - 7); g.closePath(); };
     top(); weave(g, 0, 0, w, h, 7);
     top(); g.strokeStyle = INK; g.lineWidth = 3; g.stroke();
-    if (i === 1) shade(g, w, h);
+    if (i === 1) shade(g, w, h); else if (i === 2) lift(g, w, h);
   },
   gap(g, w, h) { g.beginPath(); g.moveTo(5, h); g.bezierCurveTo(4, 14, 16, 4, w / 2, 3); g.bezierCurveTo(w - 16, 4, w - 4, 14, w - 5, h); g.closePath(); g.fillStyle = DARK; g.fill(); },
   pokey(g, w, h, i) {
@@ -124,14 +126,16 @@ const PAINT: Record<Exclude<BasketFrame, 'otter'>, (g: G, w: number, h: number, 
     oval(g, m, 35, 4.4, 3, '#3a261a');
   },
   cheeks(g, w, h) {
-    const m = w / 2;
+    const m = w / 2, y = h / 2;
     for (const d of [-1, 1]) {
-      oval(g, m + d * 20, h / 2, 17.5, 17.5, '#d63b86', 3, '#4d1433');
-      oval(g, m + d * 20 - 5, h / 2 - 7, 6, 4, '#ff9cc8');
-      g.strokeStyle = 'rgba(77, 20, 51, 0.5)'; g.lineWidth = 1.6; g.beginPath(); g.arc(m + d * 20, h / 2 + 2, 10, 0.4, 1.5); g.stroke();
+      // (her throat's own rose, blown up: a soft dark edge, paler to its top, two rows of feathers stretched over it)
+      oval(g, m + d * 13.5, y, 13.5, 14, '#c2307a', 1.8, '#641f45');
+      oval(g, m + d * 13.5, y - 2, 11.4, 10.6, '#dc4f96'); oval(g, m + d * 14.5, y - 4.5, 7.6, 6, '#ee7fb4');
+      oval(g, m + d * 15.5, y - 7, 3.4, 2.2, '#ffe0ee');
+      g.strokeStyle = 'rgba(100, 31, 69, 0.4)'; g.lineWidth = 1.2; for (const q of [4, 8]) for (let x = -6; x <= 6; x += 6) { g.beginPath(); g.arc(m + d * 13.5 + x, y + q, 3, 0.2, Math.PI - 0.2); g.stroke(); }
     }
     // her beak, shut tight, pointing at us
-    g.beginPath(); g.moveTo(m - 7, h / 2 - 7); g.quadraticCurveTo(m, h / 2 - 13, m + 7, h / 2 - 7); g.lineTo(m, h / 2 + 12); g.closePath(); g.fillStyle = '#55474a'; g.fill(); g.lineWidth = 2.2; g.strokeStyle = INK; g.stroke();
+    g.beginPath(); g.moveTo(m - 4.2, y - 6); g.quadraticCurveTo(m, y - 10, m + 4.2, y - 6); g.lineTo(m, y + 7); g.closePath(); g.fillStyle = '#4c4146'; g.fill(); g.lineWidth = 1.6; g.strokeStyle = INK; g.stroke();
   },
   foot(g, w, h) { oval(g, w / 2, h / 2, w / 2 - 1.5, h / 2 - 1.5, '#8a5a34', 2); },
   fish(g, w, h, i) {
@@ -176,14 +180,8 @@ const PAINT: Record<Exclude<BasketFrame, 'otter'>, (g: G, w: number, h: number, 
     g.fillStyle = q; g.beginPath(); g.moveTo(0, 26); g.lineTo(w, 0); g.lineTo(w, h); g.lineTo(0, 40); g.closePath(); g.fill();
   },
   ears(g, w, h) {
-    for (const d of [-1, 1]) {
-      // (short, broad at the foot, a point leaning out: his own as the sheet has them, and half as big again)
-      const x = w / 2 + d * 10;
-      const ear = () => { g.beginPath(); g.moveTo(x - d * 6, h - 2); g.quadraticCurveTo(x - d * 3, 10, x + d * 6, 4); g.quadraticCurveTo(x + d * 10, 11, x + d * 8, h - 2); g.closePath(); };
-      ear(); g.lineJoin = 'round'; g.strokeStyle = 'rgba(214, 226, 220, 0.85)'; g.lineWidth = 4.2; g.stroke();
-      ear(); g.fillStyle = '#4b3733'; g.fill(); g.strokeStyle = INK; g.lineWidth = 1.6; g.stroke();
-      g.beginPath(); g.moveTo(x - d * 1, h - 4); g.quadraticCurveTo(x + d * 1, 13, x + d * 5, 9); g.quadraticCurveTo(x + d * 6.5, 14, x + d * 5, h - 4); g.closePath(); g.fillStyle = '#94706a'; g.fill();
-    }
+    // (small and round, as an otter's are)
+for (const d of [-1, 1]) { const x = w / 2 + d * 11; oval(g, x, h / 2 + 2, 6.2, 6.6, 'rgba(214, 226, 220, 0.85)'); oval(g, x, h / 2 + 2, 4.8, 5.2, '#4b3733', 1.2); oval(g, x, h / 2 + 3, 2, 2.6, '#94706a'); }
   },
   blush(g, w, h) { for (const d of [-1, 1]) { oval(g, w / 2 + d * 5.8, h / 2, 4.4, 3.4, 'rgba(255, 84, 92, 0.8)'); } },
   sweat(g, w, h) { g.beginPath(); g.moveTo(w / 2, 1.5); g.bezierCurveTo(w / 2 + 1, h * 0.4, w - 1.5, h * 0.5, w - 1.5, h * 0.68); g.arc(w / 2, h * 0.68, w / 2 - 1.5, 0, Math.PI); g.bezierCurveTo(1.5, h * 0.5, w / 2 - 1, h * 0.4, w / 2, 1.5); g.fillStyle = '#d6f1fb'; g.fill(); g.lineWidth = 1.6; g.strokeStyle = INK; g.stroke(); },

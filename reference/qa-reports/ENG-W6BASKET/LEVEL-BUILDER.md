@@ -23,13 +23,14 @@ what is wrong. Examples that work: `src/game/direct/basketHarness.ts`. To open t
 - **A flick up** is his ordinary jump out of it. Straight up lands him back in it.
 - **Out and in again:** where the basket stops, the next one must stand within what he runs in one free time (487 px on Normal). The check works it out.
 - **Caught:** tipped out, no heart. He is back in his basket where he last sat out a look, stepped in or got out, on this stretch. The view holds that otter with him.
-- **The put-back never goes behind this stretch.** You need no flag for it.
+- **The put-back never goes behind this stretch.** You need no flag for it, and a flag inside a stretch throws: he would come back watched, with nothing on.
 
 ## The queue: `queue: { x0, x1, floor, pitch }` on the row
 - `x0` is the end the spear eats, and where he boards. **The way on is away from it, toward `x1`.** Each bite pulls the line, and him, one raft back.
 - `pitch` 120 to 200 (140 is good), four rafts or more, all of it inside `x0`-`x1` of the stretch, over gray water, tops 14 to 40 px over it.
 - Lay no floor there: the rafts are the floor. The far bank level with them or lower. A basket on the dock within 260 px of `x0`.
 - The rings start the moment a look ends, so "you may move" and "it is coming" are one signal. The spear costs what gray costs.
+- Upright, the view holds the front raft with him while he is within 330 px of it. Nothing else may ask for the view there.
 - It takes the middle 76 px of the front raft. Seven rafts take about 27 s (Easy 23).
 
 ## The one who sits: `sits: [{ from, stump }]`

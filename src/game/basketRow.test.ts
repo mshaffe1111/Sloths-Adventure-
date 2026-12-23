@@ -91,6 +91,21 @@ test('who looks is on an upright phone with him, and they take turns', () => {
   });
 });
 
+test('the one who looks is never hidden behind his own basket while another is in the picture', () => {
+  setDifficulty('normal');
+  onToy(LUNCH_TOY, () => {
+    const T = basketRow('normal'), r = worn(LUNCH_TOY, T.c.next, T.c.low), row = piece(r).rows[2];
+    for (const x of [T.c.otters[2] - 60, T.c.otters[2], T.c.otters[3] + 10]) {
+      till(r, () => row.phase === 'free');
+      put(r, x, T.c.low - 4);
+      till(r, () => row.phase === 'ears');
+      const d = Math.abs(T.c.otters[row.who] - r.p.x);
+      assert.ok(d > 74 && d <= 270, `him at ${Math.round(r.p.x)}, he at ${T.c.otters[row.who]}`);
+      till(r, () => row.phase === 'look');
+    }
+  });
+});
+
 test('still in the basket he is never caught; the fish pile up on the lid, three and no more', () => {
   for (const s of BOTH) {
     setDifficulty(s);
@@ -187,6 +202,41 @@ test('he is a basket: he shuffles, bumps down a ledge, stops at a lip over water
     q.frame({ right: true, press: true, jump: true });
     run(q, 1.6, { right: true, jump: true });
     assert.ok(v.worn && v.worn.home.x === T.c.next, 'in the next one');
+  });
+});
+
+test('each line goes once he has done what it says: into a basket, still through a look, over and into the next one, on past a bite', () => {
+  setDifficulty('normal');
+  const done = (r: RealPlay, does: string) => (r.e as unknown as { proto: { hints: Array<{ does?: string; done?: boolean }> } }).proto.hints.find((h) => h.does === does)!.done === true;
+  onToy(LUNCH_TOY, () => {
+    const T = basketRow('normal'), r = new RealPlay(LUNCH_TOY, 1), row = () => piece(r).rows[0];
+    r.safe = false;
+    run(r, 0.5);
+    assert.ok(!done(r, 'hide'));
+    put(r, T.a.basket, 760);
+    run(r, 0.4);
+    assert.ok(done(r, 'hide') && !done(r, 'still'));
+    put(r, T.a.x0 + 60, 766);
+    till(r, () => row().phase === 'look');
+    assert.ok(!done(r, 'still'));
+    till(r, () => row().phase === 'free');
+    assert.ok(done(r, 'still') && !done(r, 'over'));
+    const q = worn(LUNCH_TOY, T.c.basket, T.c.low), w = piece(q);
+    put(q, T.c.gap[0] - 20, T.c.low - 4);
+    till(q, () => w.rows[2].since > 0.1);
+    q.frame({ right: true, press: true, jump: true });
+    run(q, 1.2, { right: true, jump: true });
+    assert.ok(w.worn?.home.x === T.c.next && done(q, 'over'));
+  });
+  onToy(QUEUE_TOY, () => {
+    const T = queueRow('normal'), r = worn(QUEUE_TOY, T.basket), row = piece(r).rows[0];
+    put(r, T.q.x0 + T.q.pitch * 3.5, T.q.floor - 6);
+    till(r, () => row.phase === 'look');
+    assert.ok(!done(r, 'line'));
+    till(r, () => row.phase === 'free');
+    till(r, () => row.phase === 'ears');
+    run(r, 0.1);
+    assert.ok(done(r, 'line'));
   });
 });
 

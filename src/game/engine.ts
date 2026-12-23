@@ -994,6 +994,7 @@ export class GameEngine {
     lightAt: (x, y) => e.lightAt(x, y),
     waterHushed: (x) => !!e.openW?.hushed(x), // (ENG-W6A)
     waterShiver: (x, k) => e.openW?.shiver(x, k),
+    did: (what) => e.waterDid(what), // (ENG-W6BASKET)
     kitLights: () => e.kit?.lights() ?? [],
     wantOut: (id) => !!e.wants?.output(id),
     addRope: (r) => {
@@ -9368,7 +9369,7 @@ export class GameEngine {
   }
 
   /** ENG-SWIM: he has just done what a water line teaches (Say.does): the line goes if it is up, and is never said if it was still to come */
-  private waterDid(what: 'swim' | 'dive' | 'leap') {
+  private waterDid(what: NonNullable<import('./protoStage.ts').StageHint['does']>) {
     for (const h of this.proto?.hints ?? []) {
       if (h.does !== what || h.done) continue;
       h.done = true;
