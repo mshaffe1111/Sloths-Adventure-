@@ -1,0 +1,22 @@
+Planted against Dot's round (15, one at a time, in a side copy of 70a758399a; dotRound.test.ts):
+RED   she never comes back the first time | normal: the first time she finds him about half way and he wakes; lett
+RED   she finds him at the far end, not half way | he wakes where he is: eyes open and the evening back while the lights 
+RED   she does not wake him | normal: the first time she finds him about half way and he wakes; lett
+RED   the clock runs to her perch, not to the far edge | WHEN: up to 4 s after she leaves he gets over; 5 s after he does not, 
+RED   she is never away longer | WHEN: up to 4 s after she leaves he gets over; 5 s after he does not, 
+RED   she goes before he has hold | she does not go before he can see her go: only once he has hold of the
+RED   by her he nods off all the same | by her he cannot nod off: his eyes open again, his hands hold on, and 
+RED   woken by her he goes again by himself | by her he cannot nod off: his eyes open again, his hands hold on, and 
+RED   the lights are gone at once | he wakes where he is: eyes open and the evening back while the lights 
+RED   the night stays when he wakes | he wakes where he is: eyes open and the evening back while the lights 
+RED   two Dots | one Dot, never two: out in the stage from the flower until he is over,
+RED   she stays away for good after | one Dot, never two: out in the stage from the flower until he is over,
+RED   her call stays up | normal: the first time she finds him about half way and he wakes; lett
+RED   she calls every time | WHEN: up to 4 s after she leaves he gets over; 5 s after he does not, 
+RED   a round nobody can make is laid | a round nobody could make is not laid
+
+The evening's page by real touches (tools/testlink/eveningplay.mjs; the second pair: --grab --late 6):
+sideways: to the end; over at 15, 36, 68, 88 s; Dot woke him 1 time(s); no page error
+upright: to the end; over at 15, 36, 67, 88 s; Dot woke him 1 time(s); no page error
+upright, a thumb from the first second: to the end; over at 18, 38, 94, 114 s; Dot woke him 2 time(s); no page error
+sideways, a thumb from the first second: to the end; over at 18, 39, 95, 115 s; Dot woke him 2 time(s); no page error

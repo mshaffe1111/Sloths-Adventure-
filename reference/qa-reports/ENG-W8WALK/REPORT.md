@@ -61,6 +61,22 @@ both ways up, untouched at the start (over the first gap at 15 s) and with a thu
 **Not known:** whether a child lifts the thumb. That is the question to watch when somebody plays it.
 **Still rough:** his hands do not open finger by finger, his vine pictures stand in; the flower and the lights are my drawing.
 
+## Dot's round, and the evening as one page (3:40 to 4:10 PM)
+Pictures: `beat5-upright.jpg`, `beat5-sideways.jpg`, `way-of-lights.jpg`, `evening-played.jpg`. **Play it: `python3 tools/testlink/build.py --toy evening`, then `tools/testlink/dist-toy-evening/`** (91 files, 30 MB, in
+World 8's paint), or the dev server, `/?fixture=evening`. The four sleeps one after another: about 1:40 for a quick grown-up. Beats 2, 4 and 6 are only floor.
+
+- **The first time** she is out already. He is half way over when she finds him: "Pokey? Pokey, I found a..." He wakes, stands on nothing for a second while the lights flicker, and drops soft.
+- **Then** she sits by the flower, quite still, wings folded. She leaves when he has hold of it again, so he always sees her go. Up to 4 s after that he may let go; later, and she is back too soon.
+- **Beside her he cannot nod off:** his eyes open and his hands hold on. A thumb must come down again before he can let go.
+- **Woken again,** she stays away 3 s longer the next time, 12 at most. Nobody is told.
+- **One Dot, never two:** her real picture, out in the stage; the guide draws none by him meanwhile.
+- **The way of lights** (the lead, 3:38 PM): fireflies of two kinds and two brightnesses, a little sag, brighter where he treads, an unbroken shimmer under them so only a hole is dark. The same lights
+  rise as the stars. Alone it costs 2.1 ms a frame in this container.
+
+CHECKED: 9 of 9 tests and 15 of 15 planted faults (three got past the first round; the tests hold them now); lock 816 of 816 on 70a758399a; the page to the end by real touches, both ways up, once untouched at
+the start and once with a thumb from the first second and 6 s late at Dot's round (`round-and-evening.txt`).
+**Not known:** whether a child sees that it is about WHEN. **Not measured:** the whole evening on the slowed-down phone; only the skies were. **Stand-ins:** the tall tree (in the skies' colours now), the flower, his hands.
+
 ## The engine lines for ENG-W6A to read, one commit each
 | Commit | What |
 |---|---|
@@ -70,6 +86,7 @@ both ways up, untouched at the start (over the first gap at 15 s) and with a thu
 | 093a612fca677950d5e77d831c7de8ac97fe8b47 | the two skies (engine, scenery, backdrops, the card's wait) |
 | 54c825e1f56201a20873bd4adaf274235677111a | the gap lesson is not taught where a gap is crossed asleep |
 | in c72f0e0afc4b150b48d7d7d3363b289010062448 | he may be drawn holding something upright of a piece's own (`PlayerState.grips`, one line in heroSprite.ts). Cut out at the join |
+| in 666d6f0ceae51b25429246067d8d3de577798118 | a piece may have Dot out in the stage (`StagePiece.dotOut`, one line in guideView). Cut out at the join |
 | in c163e23f772e92a35b1308e889b21994d26f6fdc | a piece may place him, and says he dreams. Not yet a commit of its own: I cut it out at the join |
 
 ## Checks

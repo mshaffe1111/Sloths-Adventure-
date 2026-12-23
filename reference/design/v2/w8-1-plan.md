@@ -29,7 +29,7 @@ Stands on `w8-journey.md` as ruled, `w8-deeper.md` 8-1 and the falling-asleep to
 | 2 | 0:16 | boughs, a liana, a drop of 500 for his leaf, 3,800 px | plays as he always has; petals | he is as able as ever. The sun a finger lower | 5 s |
 | 3 | 0:40 | gap 1,400, one pale light far off | **lets go himself.** He runs out onto the second flower and hangs over the drop **for as long as his thumb is on the glass. The thumb is his grip.** To go on, the child must let go of it over nothing. Three holes in the road, 50, 60, 70 px: a thumb hops him 150 px, so he has 1.0 to 0.8 s to do it in. The last light before a hole blinks. At the first he marks time until a thumb comes | "Oh, the flower." Dot, only if he has jumped at the gap (draft): "They won't sit for anybody who's awake. I've tried." Flicker is sitting on his strap | 4 s |
 | 4 | 1:08 | up a trunk, 160 px, two boughs | climbs; from the top the tall tree is seen for the first time | the first stars | 4 s |
-| 5 | 1:24 | gap 850. Dot comes and goes: out to the next branch, gone 17 s, back, to tell him about it | lets go. Half way over, she is back: "Pokey? Pokey, I found a..." (draft). **He wakes.** The lights startle, flicker a second and go; out comes the leaf, down to the branch below, a liana up. Then he lets go **as she leaves**: he needs 13 s | **the turn: when to let go.** The one who wakes him is the one who missed him. **She never says she is sorry.** The next time he sleeps she is there, quite still, wings folded | 5 s |
+| 5 | 1:24 | gap 850. Dot comes and goes: out to the next branch, gone 17 s, back, to tell him about it | lets go. Half way over, she is back: "Pokey? Pokey, I found a..." (draft). **He wakes.** The lights startle, flicker a second and go; out comes the leaf, down to the branch below, a liana up. Then he lets go **as she leaves**: he needs 12.3 s. She goes only when he has hold of the flower, so he always sees it. Woken again, she stays away 3 s longer the next time | **the turn: when to let go.** The one who wakes him is the one who missed him. **She never says she is sorry.** The next time he sleeps she is there, quite still, wings folded | 5 s |
 | 6 | 1:56 | up to the foot of the tall tree's crown | climbs, 260 px, the sun a red line | all of beat 7 in view before he lets go | 5 s |
 | 7 | 2:08 | the road winds up round the tree: four storeys, each 320 wide and 110 over the last. Dot and Flicker talk on a limb by the third | **one long sleep, 15 s on the road, five hops,** close by the two on their limb | the crux. Everything he has learned, once | 3 s |
 | 8 | 2:28 | the top | wakes. The end, below | the lights rise | 3 s |
@@ -53,14 +53,14 @@ Sizes are my time: S under an hour, M two to three hours.
 |---|---|---|---|
 | The sleepwalk | | **built** (ENG-W8WALK) | done |
 | Eyes shut, eyes open | | **built,** measured on a slowed-down phone | done |
-| **Dot's round, and waking him** | she flies out and back by the clock; near him asleep she wakes him; the lights flicker 1 s and go | the leaf; the bloom works again at once | **S to M** |
+| Dot's round, and waking him | | **built** on the toy | done |
 | A level that ends where he stands | | **built;** card, petals, record and next level seen | done |
 | The road sings | | **built,** not heard by me | done |
 | The first sleep, and the flower at the brink | | **built** on the toy, gray and in paint | done |
 | The bots | hop holes asleep; let go when Dot leaves | their rule is written (`qa-reports/ENG-W8WALK/bots-rule.md`) | **S to M** |
 | **Art** (the lead's) | **Pokey hanging on the flower:** one hand opening, then the other, eyes shutting (today his painted vine pictures stand in, and they fit); **Pokey walking asleep,** arms a little out, about 16 frames; the bloom shut, half and open; a row of fireflies that reads as a floor | gray ones now. Boughs, trunks, lianas are painted | the walk is the one that matters |
 
-**Order:** Dot's round; then the level. When it is laid, its row in `stageBackdrops.ts` changes from `w8dawn` to `w8sunset`.
+**Order:** the level: beats 2, 4 and 6, which only join the four sleeps now. When it is laid, its row in `stageBackdrops.ts` changes from `w8dawn` to `w8sunset`.
 
 ## The faults found today, and how this level avoids them
 - **Floors behind big scenery:** the tall tree stands behind the road on every storey, and nothing is painted in front of a road.
@@ -77,9 +77,9 @@ Sizes are my time: S under an hour, M two to three hours.
 **What proves it wrong:** in the toy, a child hangs on the second flower for more than 15 s without lifting the thumb. Then the picture does not say "let go", and Dot must.
 
 ## What the toy taught (12-23)
-- **Falling asleep and getting up cost 5.6 s before his first step:** 2.0 until his eyes shut, 1.3 black, 2.3 while the lights settle. My sums had 4. So gap 1 is 900 and not 1,200,
+- **Falling asleep and getting up cost 5.0 s before his first step** (flown; I had written 5.6): 2.0 until his eyes shut, 1.3 black, 1.7 while the lights settle. My sums had 4. So gap 1 is 900 and not 1,200,
   and gap 3 is 1,400. My choice: nobody watches longer than about 8 s before his thumb has something to do.
-- **Dot must be gone 17 s, not 13.** A gap of 850 takes him 12.7 s from letting go. With 13 there were 0.3 s to spare: nobody would have made it on purpose. With 17 he may be 4 s late.
+- **Dot must be gone 17 s, not 13.** A gap of 850 takes him 12.3 s from letting go (flown). With 13 there was half a second to spare: nobody would have made it on purpose. With 17 he may be 4 s late.
 - **A storey is 320 wide,** or the road's ends leave an upright picture.
 - **A hole is seen by the light before it,** which blinks. What is missing is not seen in a row of lights.
 - **After a miss the bloom stands lit, near:** he never looks for it longer than 5 s.
