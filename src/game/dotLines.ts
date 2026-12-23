@@ -208,6 +208,8 @@ export function engineGuideLine(text: string, stageId: string, o: { boss?: boole
   // Pokey's mouth: with her away, her line is not said)
   // (a story line the stage's data LAYS at a place, StageHint.story (`laid`), is the level's own words for that moment: it waits as the
   // stage's own teach line does and the queue sees that it is shown, GuideLine.laid. A race's end keeps its 9 s: it is old news after)
+  // (ENG-W6LIGHTS: a lesson or a warning by a speaker is that lesson, in his name)
+  if (o.who && o.who !== 'Dot' && !o.laid && (o.warn || o.teach)) { const l = engineGuideLine(text, stageId, { ...o, who: undefined }); return l && { ...l, who: o.who }; }
   if (o.who) return o.who === 'Dot' && o.dot === false ? null : { key: `engine:${text}`, text, kind: 'story', who: o.who, source: 'story', waitMs: o.laid ? TEACH_WAIT_MS : RACE_END_WAIT_MS, ...(o.laid ? { laid: true as const } : {}) };
   // (Dot's help when he is lost (lostWatch.ts, ENG-37B): the level's own words for the next place, struggle help in its own key, so Tips
   // says it as it says help after struggle (dotGuideHelp.ts helpAllows) and Quiet does not; at rung 2 she flies to `at`, a little way

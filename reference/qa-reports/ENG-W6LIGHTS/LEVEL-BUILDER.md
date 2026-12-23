@@ -21,7 +21,7 @@ The water's lights are ENG-W6A's (`reference/qa-reports/ENG-W6A/LEVEL-BUILDER.md
 - `dims`: the light of a floating lantern on whose way it hangs. Each scattered one takes a quarter off the circle; the third takes all of it.
 
 ## Lanterns
-- He stands still 0.45 s in `stand` and Flicker flies in. Unset, `stand` is 110 px either side. **Let it run to the lip**, where everyone stops anyway.
+- He stands still 0.45 s in `stand` and Flicker flies in. Unset, `stand` is 110 px either side. **Let it run to the lip**, where everyone stops anyway: with a place that ended short of it, a child's hand ran past in 36 of 100.
 - The pod hangs 130 px or less back from its lip, and 400 or less from anywhere in `stand`. Two `stand`s never overlap.
 - Its light must reach 20 px past the lip he goes in from. Over dry land hang the pod 140 px up, so it clears his head; over water 96.
 - When Pokey is within 640 px of the next empty pod, Flicker comes along to lean at it. The pool he left stays clear until he is called.
@@ -32,6 +32,7 @@ The water's lights are ENG-W6A's (`reference/qa-reports/ENG-W6A/LEVEL-BUILDER.md
 ## Lines
 - Moments to wait on, or to end a card with: `'fireflies:home'` (they came home because he stood still), `'fireflies:called'` (Flicker is in a pod), `'fireflies:gap'` (he sits in the gap).
 - **`dotAway: true`** on the level: Dot never flies in and the engine says none of its own lines. Only yours are said, each with its speaker (`story`); one without, or by Dot, throws. The locked exit still speaks.
+- **Flicker speaks:** `story: 'Flicker'` on any line, a lesson (`teach`) or a warning (`warn`) too. His card points at him, so it waits until he is on the screen, and is given up 600 px past its `x`: after a pod, let it wait on `'fireflies:called'`. A level where he only rides along (6-8) lays `fireflies: {}` on one beat: he sits on the strap.
 
 ## Never
 - Never a pool that can be crossed without its lantern when the lantern matters: 700 px or more of gray, or a root less than you think.
