@@ -1022,7 +1022,7 @@ function clods(x: number, y: number): number {
  * The face, its ink and the roots on it are as they were. Only a small mask is made and kept (its sixth, 24 KB, a few dozen a stage), and
  * shadeEnd lays it on the copy it shades.
  */
-const SOFT = { wide: 44, foot: 16, rim: 11, from: 50, shelf: 24, over: 26, end: 250, feather: 12, small: 6 };
+const SOFT = { wide: 44, foot: 16, rim: 11, from: 50, shelf: 17, over: 26, end: 250, feather: 12, small: 6, tuft: 107 };
 const softMasks = new Map<string, HTMLCanvasElement>();
 function softMask(e: GroundSheet['end'], key: string, room: number, cut: number, face: (d: number) => number, hold?: number): HTMLCanvasElement | null {
   const got = softMasks.get(key);
@@ -1045,13 +1045,63 @@ function softMask(e: GroundSheet['end'], key: string, room: number, cut: number,
       const s = ease((wide - into + n * 36) / SOFT.feather + 0.5);
       // (cut clean at a low step, whose own lip covers the cut outside: inside, it goes over into the earth above the cut)
       const low = ease((cut - d - 3 + q * 14) / 14), edge = ease((into - SOFT.rim + 5) / 8);
-      px.data[(r * mask.width + c) * 4 + 3] = Math.round(255 * (1 - edge * (1 - (1 - on + on * s) * low)));
+      // (and past the inner end of the grass tuft, by the wall, the dirt it stands in too: the lip's own grass is under it)
+      const by = shut ? 1 - ease((into + back - SOFT.tuft + q * 6) / 7) * ease((d + 2) / 5) : 1;
+      px.data[(r * mask.width + c) * 4 + 3] = Math.round(255 * (1 - edge * (1 - (1 - on + on * s) * low * by)));
     }
   }
   m.putImageData(px, 0, 0);
   if (softMasks.size >= 96) softMasks.delete(softMasks.keys().next().value!);
   softMasks.set(key, mask);
   return mask;
+}
+
+/** beside a higher bank: how far in the earth comes back over a low bank's brown band, from how far under its line (its grass ends there) down
+ *  past the band, and the pixels a unit of its picture */
+const BACK = { wide: 46, from: 11, to: 65, px: 2, small: 3 };
+/** the last ones made, by where they stand (each about 40 KB): one lies on two to four squares */
+const backs = new Map<string, HTMLCanvasElement>();
+/**
+ * THE BROWN BAND UNDER A LOW BANK'S GRASS, WHERE IT MEETS A HIGHER BANK at x (`dir` 1: this bank lies to the right of the join; its line at y).
+ * The band ran whole to the join, and the higher bank's earth, painted after it, cut it off there in one upright line beside his feet, through
+ * boulder and root (the lead, 12-22). Here the same painted earth comes back over it as it nears the wall, uneven as the rock's inner side is
+ * (softMask's clods), so the two banks' earth is one at the join. The grass over it stays. `room`: how far in it may reach.
+ */
+export function earthBack(ctx: C, w: number, x: number, dir: 1 | -1, y: number, room: number, viewBottom: number, viewTop: number, depthAt?: DepthAt) {
+  const wide = Math.min(BACK.wide, Math.floor(room)), x0 = dir > 0 ? x : x - wide, top = y + BACK.from, tall = BACK.to - BACK.from;
+  if (wide < 12 || offSquare(x0, top, x0 + wide, top + tall)) return;
+  const key = `${w}|${x}|${dir}|${y}|${wide}|${viewBottom}|${viewTop}|${depthAt ? depthAt(x).join() : ''}|${!!blobField()}`;
+  let cv = backs.get(key);
+  if (!cv || canvasLost(cv, 'earth by a wall')) {
+    cv = document.createElement('canvas');
+    cv.width = Math.ceil(wide * BACK.px);
+    cv.height = tall * BACK.px;
+    const mask = document.createElement('canvas'), n = BACK.small;
+    mask.width = Math.ceil(cv.width / n);
+    mask.height = Math.ceil(cv.height / n);
+    const g = cv.getContext('2d'), m = mask.getContext('2d');
+    if (!g || !m) return;
+    // (all of it, whatever square asked for it first)
+    const box = paintBox;
+    paintBox = null;
+    g.setTransform(BACK.px, 0, 0, BACK.px, -x0 * BACK.px, -top * BACK.px);
+    g.imageSmoothingQuality = 'high';
+    drawSoil(g, w, x0, x0 + wide, top, top + tall, viewBottom, viewTop, true, depthAt);
+    paintBox = box;
+    const px = m.createImageData(mask.width, mask.height), ease = (v: number) => { const a = Math.max(0, Math.min(1, v)); return a * a * (3 - 2 * a); };
+    for (let r = 0; r < mask.height; r++) for (let c = 0; c < mask.width; c++) {
+      // (in from the join and down from the grass, in units: whole at the join, none at `wide`)
+      const u = ((c + 0.5) * n) / BACK.px, into = dir > 0 ? u : wide - u, d = ((r + 0.5) * n) / BACK.px, q = clods(into + Math.abs(x % 97), d + 51) - 0.5;
+      px.data[(r * mask.width + c) * 4 + 3] = Math.round(255 * Math.max(ease((wide * 0.55 - into + q * wide * 0.8) / 12 + 0.5) * ease((wide - into - 2) / 8), ease(1.4 - into / 8)) * ease((d - 1 + q * 5) / 6));
+    }
+    m.putImageData(px, 0, 0);
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.globalCompositeOperation = 'destination-in';
+    g.drawImage(mask, 0, 0, mask.width * n, mask.height * n);
+    if (backs.size >= 24) backs.delete(backs.keys().next().value!);
+    backs.set(key, cv);
+  }
+  ctx.drawImage(cv, x0, top, cv.width / BACK.px, cv.height / BACK.px);
 }
 
 /** the mask for one end (`plain`: its piece; `e`: its frame, a held one's wider), its kind to 8 units of room and 4 of cut */

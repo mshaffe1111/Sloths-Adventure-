@@ -31,7 +31,7 @@ import { frameFoot } from './art/inventory.ts';
 import { assignRockLooks, isPaintedRock, KIT_BOULDER, rockFramesOf, rockSheet, ROCK_SEAT, type RockLook } from './rockLooks.ts';
 import { PROTO2_FRAMES } from './proto2AtlasData.ts';
 import { PROTO3_FRAMES } from './proto3AtlasData.ts';
-import { DEPTH_DARK, DEPTH_STRIP, END_TURF, lipShadeRows, endPieceIn, drawEnd, drawLip, drawSoil, drawUnderside as drawHungUnderside, shadeLip, endFace, warmGround, soilTopAt, SOIL_TUCK, offSquare, setPaintBox, type DepthAt, warmEnd } from './groundPaint.ts';
+import { DEPTH_DARK, DEPTH_STRIP, END_TURF, lipShadeRows, endPieceIn, drawEnd, drawLip, drawSoil, drawUnderside as drawHungUnderside, shadeLip, endFace, warmGround, soilTopAt, SOIL_TUCK, offSquare, setPaintBox, type DepthAt, warmEnd, earthBack } from './groundPaint.ts';
 import { drawLipShelf } from './lipShelf.ts';
 import { GROUND_FRAMES } from './groundAtlasData.ts';
 import { canvasLost } from './canvasLost.ts';
@@ -1149,6 +1149,8 @@ export interface BankOpen {
   footL?: number; footR?: number;
   /** open space under the bank down to a lower bank (soilHangs): its soil stops at its own bottom, over a painted underside (R-165.441) */
   underside?: boolean;
+  /** a higher bank stands against this side (GAPS_MENDED's worlds): the lip's band goes over into the earth there (groundPaint.ts earthBack) */
+  wallL?: boolean; wallR?: boolean;
 }
 
 /** room for him under a bank: his collider's height (engine.ts, 48) */
@@ -1456,6 +1458,11 @@ export function drawBankArt(
     if (own) ctx.restore();
   };
   if (open.bare) return true;
+  // (under the end pieces: their turf lies over it, and their rock's own soft side keeps clear of the wall)
+  for (const right of [false, true]) {
+    if (!(right ? open.wallR : open.wallL)) continue;
+    earthBack(ctx, w, right ? p.x + p.width : p.x, right ? -1 : 1, p.y, (right ? open.left : open.right) ? p.width * 0.45 : p.width / 2, sy + DEPTH_BELOW * depthView, sy - DEPTH_ABOVE * depthView, groundDepth ?? undefined);
+  }
   if (open.right) end(true, open.rightStep);
   if (open.left) end(false, open.leftStep);
   // (a World 7 high ledge's corner over a drop: the lip rounds over it, the painted end cut just under the lip, over the soil wrap)
@@ -2292,6 +2299,10 @@ export function bankOpen(p: Platform, banks: readonly Platform[], sig = bankSig(
   const overHollow = (side: 'l' | 'r') => sideOverHollow(p, banks, side);
   const lips = p.pit === 'hurt' ? banks.filter((q) => q !== p && q.y < p.y && (Math.abs(q.x + q.width - p.x) < 2 || Math.abs(p.x + p.width - q.x) < 2)).map((q) => q.y) : [];
   const open: BankOpen = { left: !touches('l') && !wallish && !overHollow('l'), right: !touches('r') && !overHollow('r'), leftStep: lower('l'), rightStep: lower('r'), bare: !!p.soil || isPocket(p, banks), lipless: p.pit === 'hurt', shadeFrom: lips.length ? Math.max(...lips) : undefined, footL: underFoot(p, banks, false, sig, cs), footR: underFoot(p, banks, true, sig, cs) };
+  if (GAPS_MENDED.has(kitWorld)) {
+    if (!open.left && banks.some((q) => q !== p && q.y < p.y - 2 && Math.abs(q.x + q.width - p.x) < 2)) open.wallL = true;
+    if (!open.right && banks.some((q) => q !== p && q.y < p.y - 2 && Math.abs(p.x + p.width - q.x) < 2)) open.wallR = true;
+  }
   // (the lip runs further than LIP_UNDER only with earth behind it)
   open.underL = Math.min(lipUnder(p, banks, false), open.footL === undefined ? LIP_UNDER : Infinity);
   open.underR = Math.min(lipUnder(p, banks, true), open.footR === undefined ? LIP_UNDER : Infinity);
