@@ -15,7 +15,9 @@ const OVER = 320;
 export function basketSeconds(rows: readonly LunchRow[] | undefined, walk: number, quick = false, easy = false): number {
   let sum = 0;
   for (const r of rows ?? []) {
-    const px = Math.max(0, Math.min(r.breaks ?? r.x1, r.x1) - r.x0 - OVER * (r.at.length - 1)), t = lookTimes(r, easy), moves = px / (PHYS.maxRun * BASKET.speed);
+    // (a line that is drawn on toward its far end carries him: that much of it he does not shuffle)
+    const t = lookTimes(r, easy), far = r.queue?.eats ? r.queue : null, speed = PHYS.maxRun * BASKET.speed, lift = far ? ((far.x1 - far.x0) * far.pitch) / ((t.free + (quick ? t.ears : 0)) * speed + far.pitch) : 0;
+    const px = Math.max(0, Math.min(r.breaks ?? r.x1, r.x1) - r.x0 - OVER * (r.at.length - 1)), moves = Math.max(0, px - lift) / speed;
     const go = t.free + (quick ? t.ears : 0), first = t.first + (quick ? t.ears : 0), looks = moves > first ? Math.ceil((moves - first) / go) : 0;
     sum += Math.max(0, moves + looks * (t.look + (quick ? 0 : t.ears)) - px / walk);
   }

@@ -9,11 +9,12 @@
 import type { DirectLayout, Floor, Setting } from './lay.ts';
 import { BASKET_CAUGHT, BASKET_IN, BASKET_LOOKED, SITTER_SEEN } from '../basketRow.ts';
 
-export const LUNCH_TOY = '6-77', QUEUE_TOY = '6-78';
+export const LUNCH_TOY = '6-77', QUEUE_TOY = '6-78', CRUX_TOY = '6-85';
 /** STAND-INS (the words are the lead's) */
 export const BASKET_WORDS = {
   basket: { name: 'Two In One Basket', description: 'Be lunch. Be very still.' },
   queue: { name: 'The Lunch Line', description: 'Shuffle back before the spear!' },
+  crux: { name: 'The Front One', description: 'It eats the one ahead. Go up!' },
   into: 'Into the basket! Quick!', walk: 'Shuffle along. Flick up to hop out.', still: 'My cheeks puff? Be STILL!', phew: 'He thinks we are lunch.', caught: 'He put us back. Wait till I puff!',
   out: 'Nobody looking? Hop out, over, and in again!', sat: 'He is sitting on your stump.', off: "This one's off.", line: 'It eats the front one. Shuffle along the line!',
 } as const;
@@ -80,4 +81,22 @@ export function queueToyLayout(setting: Setting): DirectLayout {
     ],
   };
 }
-export const LUNCH_TOYS: Array<readonly [string, (s: Setting) => DirectLayout]> = [[LUNCH_TOY, lunchToyLayout], [QUEUE_TOY, queueToyLayout]];
+/** the crux of 6-5 (DIRECT-65, the lead): the spear takes the front basket, the one ahead, and the line carries him to it; the way on is up, over a bough */
+export const cruxRow = (_setting: Setting) => {
+  const dock = 900, pitch = 130, n = 8, q = { x0: dock, x1: dock + n * pitch, pitch, floor: LAND + 22, eats: 'far' as const };
+  const bough = { x0: q.x0 + 4.4 * pitch, x1: q.x1 - 160, up: 146 };
+  return { q, bough, basket: dock - 110, over: Math.round(bough.x0) + 90, next: q.x1 + 110, breaks: q.x1 + 420, x1: q.x1 + 560, width: q.x1 + 1400 };
+};
+export function cruxToyLayout(setting: Setting): DirectLayout {
+  const T = cruxRow(setting), low = T.q.floor;
+  return {
+    width: T.width, height: 1400, spawn: { x: 170, floor: LAND }, exit: { x: T.width - 340, floor: low },
+    beats: [{
+      name: 'the front one', x0: 0, x1: T.width, flags: [{ x: 420, floor: LAND }],
+      floors: [{ x0: 0, x1: T.q.x0, y: LAND }, { x0: T.q.x1, x1: T.width, y: low }, { x0: T.bough.x0, x1: T.bough.x1, y: low - T.bough.up, thin: 26, style: 'branch', hung: 'board' }],
+      water: [{ kind: 'gray', x0: T.q.x0, x1: T.q.x1, y: TOP, bed: BED }],
+      lunch: [{ x0: T.q.x0 - 10, x1: T.x1, floor: low, at: [[T.basket, LAND], [T.over, low - T.bough.up], [T.next, low]], queue: T.q, breaks: T.breaks, otters: [...[1.2, 3.9, 6.7].map((k) => ({ x: Math.round(T.q.x0 + k * T.q.pitch), post: 62 })), { x: T.q.x1 + 170 }, { x: T.q.x1 + 440 }] }],
+    }],
+  };
+}
+export const LUNCH_TOYS: Array<readonly [string, (s: Setting) => DirectLayout]> = [[LUNCH_TOY, lunchToyLayout], [QUEUE_TOY, queueToyLayout], [CRUX_TOY, cruxToyLayout]];

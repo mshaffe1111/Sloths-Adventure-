@@ -12,7 +12,7 @@ import { PHYS } from '../physics.ts';
 import { drawAfter, drawRiser, drawWarning, warmRings } from '../ringsArt.ts';
 import { grayAt, ringsAt, RISERS } from '../ringsUp.ts';
 import {
-  BASKET, BASKET_BROKE, BASKET_CAUGHT, BASKET_IN, BASKET_LOOKED, COMES, SAID, feetOf, floorUnder, LEAVES, LOOK, lookAt, lookTimes, NEAR, placeOf, pullAt, QUEUE, SIT, sitAt, sitArc,
+  BASKET, BASKET_BROKE, BASKET_CAUGHT, BASKET_IN, BASKET_LOOKED, COMES, SAID, feetOf, floorUnder, frontOf, LEAVES, LOOK, lookAt, lookTimes, NEAR, placeOf, pullAt, QUEUE, SIT, sitAt, sitArc,
   SITTER_SEEN, spearTimes, STILL, type LunchRow, type LookPhase, type LookTimes, type OtterAt, type SitPhase, type SitRow,
 } from '../basketRow.ts';
 import { BASKET_FRAMES, LAMP, put, putLantern, putLeaper, putOtter, putPost, warmBaskets } from '../basketArt.ts';
@@ -235,21 +235,21 @@ export class BasketPiece implements StagePiece {
   }
 
   private stepQueue(r: RowNow, was: LookPhase, host: PieceHost) {
-    const q = r.row.queue!, p = host.player, pull = r.since < 0 ? 0 : pullAt(r.since, this.easy), d = (pull - r.pull) * q.pitch;
-    if (d > 0 && p.grounded && p.x > q.x0 && p.x < q.x1 && Math.abs(p.y - q.floor) < 4) p.x = Math.max(q.x0 + 14, p.x - d);
+    const q = r.row.queue!, p = host.player, pull = r.since < 0 ? 0 : pullAt(r.since, this.easy), d = (pull - r.pull) * q.pitch, f = frontOf(q), drawn = (x: number) => (f.way < 0 ? Math.max(q.x0 + 14, x - d) : Math.min(q.x1 - 14, x + d));
+    if (d > 0 && p.grounded && p.x > q.x0 && p.x < q.x1 && Math.abs(p.y - q.floor) < 4) p.x = drawn(p.x);
     // (a basket he left on the line goes with it)
-    if (d > 0) for (const b of this.baskets) if (b !== this.worn && !b.gone && b.x > q.x0 && b.x < q.x1 && Math.abs(b.y - q.floor) < 4) b.x = Math.max(q.x0 + 14, b.x - d);
+    if (d > 0) for (const b of this.baskets) if (b !== this.worn && !b.gone && b.x > q.x0 && b.x < q.x1 && Math.abs(b.y - q.floor) < 4) b.x = drawn(b.x);
     // (upright the view shows little behind him: while the front raft is near enough to matter, he, it and the spear are one picture)
-    if (p.x > q.x0 - 40 && p.x < q.x0 + QUEUE.near) host.frame({ x0: q.x0 - 8, y0: q.floor - 190, x1: p.x + 70, y1: q.floor + 60 });
+    if (f.way < 0 ? p.x > q.x0 - 40 && p.x < q.x0 + QUEUE.near : p.x < q.x1 + 40 && p.x > q.x1 - QUEUE.near) host.frame({ x0: f.way < 0 ? q.x0 - 8 : p.x - 70, y0: q.floor - 190, x1: f.way < 0 ? p.x + 70 : q.x1 + 8, y1: q.floor + 60 });
     if (r.phase === 'ears' && was === 'free' && r.pull === 1) {
       r.bites++;
       // (it has eaten one with him on the line, and he is past the front: he has it)
-      if (this.worn && p.x > q.x0 + q.pitch) host.did?.('line');
+      if (this.worn && (f.way < 0 ? p.x > q.x0 + q.pitch : p.x > q.x0 && p.x < q.x1 - q.pitch)) host.did?.('line');
     }
     r.pull = pull;
     const s = this.spear(r), then = this.spearWas;
     this.spearWas = s.phase;
-    if (s.phase !== then && Math.abs(q.x0 - p.x) < 520) { if (s.phase === 'rings') sound.playSplash(2); else if (s.phase === 'rise') { sound.playSplash(0); host.shake(0.08); } }
+    if (s.phase !== then && Math.abs(f.x - p.x) < 590) { if (s.phase === 'rings') sound.playSplash(2); else if (s.phase === 'rise') { sound.playSplash(0); host.shake(0.08); } }
   }
   private spearWas = 'quiet';
   /** the queue's spear now, by the free time since the look ended */
@@ -261,7 +261,7 @@ export class BasketPiece implements StagePiece {
     for (const r of this.rows) {
       const q = r.row.queue;
       if (!q || r.since < 0 || r.done) continue;
-      const x = q.x0 + q.pitch / 2, s = this.spear(r);
+      const x = frontOf(q).x, s = this.spear(r);
       // (what gray costs, once: the spear comes out of it; back to the ground he boarded from)
       if (s.top > 30 && Math.abs(p.x - x) < QUEUE.half && p.y <= q.floor + 6 && p.y > q.floor - s.top + 10) return { amount: 1, fromX: x, toRoot: true };
     }
@@ -383,7 +383,7 @@ export class BasketPiece implements StagePiece {
       if (Number.isNaN(r.clock) || r.done) continue;
       r.row.otters.forEach((o) => { if (Math.abs(o.x - this.px) < 420) { const y = feetOf(o, r.row.floor); out.push({ x0: o.x - 34, y0: y - 122, x1: o.x + 34, y1: y }); } });
       const q = r.row.queue;
-      if (q && Math.abs(q.x0 - this.px) < 560) out.push({ x0: q.x0 + q.pitch / 2 - 44, y0: q.floor - 150, x1: q.x0 + q.pitch / 2 + 44, y1: q.floor + 40 });
+      if (q && Math.abs(frontOf(q).x - this.px) < 620) out.push({ x0: frontOf(q).x - 44, y0: q.floor - 150, x1: frontOf(q).x + 44, y1: q.floor + 40 });
     }
     // (the basket he is, whose cheeks are the warning)
     if (this.worn) out.push({ x0: this.px - 56, y0: this.py - 128, x1: this.px + 56, y1: this.py });
@@ -404,8 +404,8 @@ export class BasketPiece implements StagePiece {
     }
     for (const r of this.rows) {
       const q = r.row.queue;
-      if (!q || r.done || r.since < 0 || !on(q.x0)) continue;
-      const x = q.x0 + q.pitch / 2, y = q.floor + BASKET_FRAMES.raft.h, s = this.spear(r), t = spearTimes(this.easy);
+      if (!q || r.done || r.since < 0 || !on(frontOf(q).x)) continue;
+      const x = frontOf(q).x, y = q.floor + BASKET_FRAMES.raft.h, s = this.spear(r), t = spearTimes(this.easy);
       if (s.phase === 'rings') drawWarning(ctx, x, y, s.u, r.since, q.pitch / 2 + 6);
       else if (s.phase !== 'quiet') {
         drawRiser(ctx, 'spear', x, y, s.top + BASKET_FRAMES.raft.h, s.phase, s.u);
@@ -468,13 +468,13 @@ export class BasketPiece implements StagePiece {
 
   /** the queue: raft by raft from the front, each with its basket, the whole line sliding up as the front one goes under */
   private drawLine(ctx: CanvasRenderingContext2D, r: RowNow, t: number) {
-    const q = r.row.queue!, n = Math.round((q.x1 - q.x0) / q.pitch), s = this.spear(r), off = r.pull * q.pitch, sx = q.pitch / BASKET_FRAMES.raft.w;
+    const q = r.row.queue!, n = Math.round((q.x1 - q.x0) / q.pitch), s = this.spear(r), off = r.pull * q.pitch, sx = q.pitch / BASKET_FRAMES.raft.w, f = frontOf(q);
     const taken = r.since >= 0 && s.phase !== 'rings' && !r.done;
     for (let i = 0; i <= n; i++) {
-      // (the front one goes under as the line comes up; a new one comes up out of the water at the far end)
+      // (counted from the front, whichever end that is: it goes under as the line comes up; a new one comes up out of the water at the other end)
       const sink = i === 0 ? r.pull : i === n ? 1 - r.pull : 0;
       if (i === n && r.pull <= 0) continue;
-      const x = i === n ? q.x1 - q.pitch / 2 : q.x0 + q.pitch * (i + 0.5) - (i === 0 ? 0 : off), y = q.floor + sink * 46, bob = Math.sin(t * 1.7 + (i + r.bites) * 1.9) * 0.9;
+      const x = f.x - f.way * (i === n ? (n - 1) * q.pitch : q.pitch * i - (i === 0 ? 0 : off)), y = q.floor + sink * 46, bob = Math.sin(t * 1.7 + (i + r.bites) * 1.9) * 0.9;
       if (sink < 1) {
         if (!(i === 0 && taken)) { put(ctx, 'basket', 2, x, y + 3 + bob, 0.78, 0.78, 1 - sink); put(ctx, 'lid', 1, x, y - 45 + bob, 0.78, 0.78, 1 - sink); }
         put(ctx, 'raft', 0, x, y + BASKET_FRAMES.raft.h, sx, 1, 1 - sink);
