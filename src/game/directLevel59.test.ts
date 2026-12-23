@@ -35,7 +35,7 @@ const WORDS = {
   emptyOut: "That's the hardest one.", post: "No post, no door. It's back to the first one.", dust: "It's been waiting a while.", crowd: 'Look at them all. Look at you.', door: "Don't sit. Don't eat. Hands off. No tea.", doorOn: "And don't stop.",
 } as const;
 type Word = keyof typeof WORDS;
-const ROOMS = ['seating', 'cakes', 'tune', 'answer', 'cloth', 'thirsty', 'view1', 'empty', 'round', 'same', 'view2', 'last', 'answered'];
+const ROOMS = ['seating', 'cakes', 'tune', 'answer', 'cloth', 'thirsty', 'view1', 'empty', 'round', 'same', 'view2', 'last', 'answered', 'breath'];
 
 test('the registry: 5-9 is its hand-made file on both settings, the same stage on every build, and no rolled stage; its row, journal and clue as the lead gave them', () => {
   assert.equal(isGen2Stage(cfg()), false);
@@ -60,22 +60,24 @@ test('the words, verbatim, each held in one place and each laid once: the menu o
   for (const s of SETTINGS) {
     assert.deepEqual(all(s, 'tables').map((t) => t.card), [WORDS.menu, NAME_CARD], s);
     assert.equal(L(s).beats.find((b) => b.crowd)?.crowd?.say, WORDS.crowd);
+    // (his own line is said as he sits down in his chair)
+    assert.equal(L(s).beats.find((b) => b.crowd)?.crowd?.sits, WORDS.dust);
     const says = all(s, 'says');
-    assert.deepEqual(says.map((q) => [q.text, q.story ?? 'must']), [[WORDS.trees, 'Dot'], [WORDS.leap, 'must'], [WORDS.empty, 'Dot'], [WORDS.emptyOut, 'Pokey'], [WORDS.post, 'Dot'], [WORDS.dust, 'Pokey'], [WORDS.door, 'Pokey'], [WORDS.doorOn, 'Pokey']], s);
+    assert.deepEqual(says.map((q) => [q.text, q.story ?? 'must']), [[WORDS.trees, 'Dot'], [WORDS.leap, 'must'], [WORDS.empty, 'Dot'], [WORDS.emptyOut, 'Pokey'], [WORDS.post, 'Dot'], [WORDS.door, 'Pokey'], [WORDS.doorOn, 'Pokey']], s);
     // (the stairwell passes over itself: a line with no height would be said on the wrong storey)
     for (const q of says) assert.ok(q.band && q.band[1] - q.band[0] <= 80, `${s}: '${q.text}' has no height of its own`);
   }
-  // (the same card in the empty room, in the same room and on the last table: the joke)
-  for (const s of SETTINGS) assert.deepEqual(all(s, 'tagPots').map((p) => p.tag), [NAME_CARD, NAME_CARD]);
+  // (the same card in the empty room, in the same room, on the last room's ledge that has no place for a chair, and on the last table: the joke)
+  for (const s of SETTINGS) assert.deepEqual(all(s, 'tagPots').map((p) => p.tag), [NAME_CARD, NAME_CARD, NAME_CARD]);
 });
 
-test('thirteen rooms in their order, each on one screen, one door out of each reach of the last; a flag right before the last two and between them', () => {
+test('fourteen rooms in their order, each on one screen, one door out of each reach of the last; a flag right before each of the last three', () => {
   for (const s of SETTINGS) {
     const rooms = all(s, 'rooms');
     assert.deepEqual(rooms.map((r) => r.id), ROOMS, s);
     for (const r of rooms) assert.ok(r.x1 - r.x0 <= ROOM.w && r.bottom - r.top <= ROOM.h, `${s}: room ${r.id}`);
     const by = (id: string) => rooms.find((r) => r.id === id)!, flags = all(s, 'flags');
-    for (const id of ['last', 'answered']) assert.ok(flags.some((f) => f.floor === by(id).door.floor && by(id).door.x - f.x > 0 && by(id).door.x - f.x < 285 * 2), `${s}: no flag within 2 s before ${id}`);
+    for (const id of ['last', 'answered', 'breath']) assert.ok(flags.some((f) => f.floor === by(id).door.floor && by(id).door.x - f.x > 0 && by(id).door.x - f.x < 285 * 2), `${s}: no flag within 2 s before ${id}`);
     // (the empty room and the one that is not: the chair and the card stand at the same places in both)
     const place = (id: string) => { const r = by(id), c = all(s, 'chairs').find((q) => q.id === id)!, p = all(s, 'tagPots').find((q) => q.x > r.x0 && q.x < r.x1 && q.floor === r.door.floor)!; return [c.at[0] - r.x0, c.lane, p.x - r.x0]; };
     assert.deepEqual(place('empty'), place('same'), s);
@@ -95,14 +97,14 @@ test('his way never goes through the ground of a floor over it, nor past the wal
 });
 
 /** a moment that makes it in each room, in the middle of its window on both settings (tools/engine/d59fly.ts; logs/fly-all-rooms.txt) */
-const GOOD: Record<string, number> = { cloth: 3.3, round: 0.8, answer: 0.8, view1: 4.3, last: 4.3, answered: 0.8 };
-test('each timed room can be done by hand from a good moment, and none of 4, 7 and 10 without its piece (Normal: nor 13)', () => {
+const GOOD: Record<string, number> = { cloth: 3.3, round: 0.8, answer: 0.8, view1: 4.3, last: 4.3, answered: 0.8, breath: 0.8 };
+test('each timed room can be done by hand from a good moment, and none of 4, 7 and 10 without its piece (Normal: nor 13 and 14)', () => {
   for (const s of SETTINGS) played(s, () => {
     for (const [room, wait] of Object.entries(GOOD)) {
       const P = PLANS_59[room](s);
       assert.equal(fly59(s, room, P.right, wait, 0.05, 0.3), 'MADE', `${s} ${room}`);
-      if (s === 'easy' && room === 'answered') continue;
-      for (const [name, plan] of Object.entries(P.skips)) if (name !== 'by the long leap') for (const w of [0.3, 2.3, 4.3, 6.3]) assert.notEqual(fly59(s, room, plan, w, 0, 0.3), 'MADE', `${s} ${room}: ${name}, setting off at ${w}`);
+      if (s === 'easy' && (room === 'answered' || room === 'breath')) continue;
+      for (const [name, plan] of Object.entries(P.skips)) if (!name.startsWith('by the long leap')) for (const w of [0.3, 2.3, 4.3, 6.3]) assert.notEqual(fly59(s, room, plan, w, 0, 0.3), 'MADE', `${s} ${room}: ${name}, setting off at ${w}`);
     }
   });
 });
@@ -119,4 +121,28 @@ test('Easy is never harder: no gap wider, no door higher; and every petal is kep
   const leap = (s: Setting) => { /* (the floors either side of the hollow, whichever beat holds them: touching floors are laid as one) */ const b = L(s).beats.find((q) => q.name === 'the leap, learned')!, f = L(s).beats.flatMap((q) => q.floors ?? []), at = (x: number, y: number) => f.find((q) => x > q.x0 && x < q.x1 && Math.abs(q.y - y) < 1)!; const far = L(s).beats.find((q) => q.name === '9 the empty room')!.rooms![0].door; return at(far.x, far.floor).x0 - at(b.flags![0].x, b.flags![0].floor).x1; };
   assert.ok(leap('easy') < leap('normal'));
   for (const s of SETTINGS) assert.deepEqual(pickupCheck(withGoals(generateStage(cfg(), s))), [], s);
+});
+
+/** the deepest he may drop outside a room before a floor has him (px): under one upright screen; the look again of 12-23: off the climb before the last room he fell
+ *  the height of the level, five seconds of mist and a heart */
+const DROP = 800;
+test('nobody falls far: off the end of any floor outside the rooms, a run\'s jump out or straight down, there is a floor within a screen, or a room, whose miss is its door', () => {
+  for (const s of SETTINGS) {
+    const floors = all(s, 'floors'), rooms = all(s, 'rooms'), W = L(s).width, out: string[] = [];
+    const inRoom = (x: number, y: number) => rooms.some((r) => x >= r.x0 && x < r.x1 && y > r.top - 90 && y <= r.bottom + ROOM.clear);
+    const wall = (q: { thin?: number }) => q.thin === undefined || q.thin >= 100;
+    // (from a floor in a room he is still in the room: its sides hold him; and on a cliff's top he never stands)
+    for (const f of floors) if (!inRoom((f.x0 + f.x1) / 2, f.y) && !((f.thin ?? 0) > 300)) for (const dir of [-1, 1]) for (let d = 20; d <= 220; d += 10) {
+      const x = dir > 0 ? f.x1 + d : f.x0 - d;
+      if (x < 20 || x > W - 20) continue;
+      // (a wall that stands up beside him stops him)
+      if (floors.some((q) => q !== f && wall(q) && q.y < f.y - 5 && q.y + (q.thin ?? Infinity) > f.y - 10 && q.x0 < x + 1 && q.x1 > x - 1)) break;
+      const under = Math.min(...floors.filter((q) => q.x0 - 12 <= x && q.x1 + 12 >= x && q.y >= f.y - 110).map((q) => q.y));
+      if (under - f.y <= DROP) continue;
+      let y = f.y - 100, met = false;
+      for (; y < Math.min(under, f.y + DROP) && !met; y += 20) met = inRoom(x, y);
+      if (!met) { out.push(`${Math.round(x)} off the floor at ${f.x0}..${f.x1}, ${f.y}: ${Math.round(under - f.y)} px`); break; }
+    }
+    assert.deepEqual(out, [], `${s}: ${out.length}`);
+  }
 });

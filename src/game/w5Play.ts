@@ -25,7 +25,7 @@ import { W5Moon } from './w5Moon.ts';
 import { drawMoonBack, drawMoonFront, drawMoonHeart, drawMoonPosts, warmMoonArt } from './w5MoonLook.ts';
 import { W5Rooms, type MissWhy, type RoomBox, type RoomPiece } from './w5Rooms.ts';
 import { setSilkCeiling } from './hungSilk.ts';
-import { drawCrowd, drawHolds, drawRoomsBack, drawRoomsFront } from './w5RoomsLook.ts';
+import { drawCrowd, drawHolds, drawMemory, drawOwnChair, OWN_CHAIR, drawRoomsBack, drawRoomsFront } from './w5RoomsLook.ts';
 // ── /ENG-W5H ──
 import { carvingsForPokey } from './meecaCarved.ts';
 import { FLICKER_CLIPS } from './flickerClips.ts';
@@ -80,7 +80,7 @@ export interface W5Host {
   swing: number;
   /** a Dot line, once per stage (`key` remembers it) */
   /** (`at`: the thing it is about: a lesson is not said once that has gone by, dotGuide.ts GuideLine.place) */
-  tip(key: string, text: string, seconds: number, who?: 'Dot' | 'Pokey', at?: LessonPlace): void; // (`who`: a laid line, w5ChairsPlay.ts, ENG-W5C)
+  tip(key: string, text: string, seconds: number, who?: 'Dot' | 'Pokey', at?: LessonPlace, /** a rule for every room after it: a door does not take it away */ stays?: true): void; // (`who`: a laid line, w5ChairsPlay.ts, ENG-W5C)
   /** (ENG-W5D) a story line for this very moment, by its speaker, once per stage; `again`: till Dot has shown it (w5Feast.ts FeastHost) */
   say?(key: string, text: string, who: 'Dot' | 'Pokey', seconds: number, again?: true): boolean | void;
   /** the warning on screen has had its moment (the wrap came): take it down, so the next line need not wait behind it */
@@ -110,7 +110,7 @@ export interface W5Host {
   /** set him on his feet here with nothing lost, everything a try leaves behind gone; `cut`: the view goes there at once */
   place?(x: number, y: number, o: { cut?: boolean; facing: 1 | -1 }): void;
   /** a line of the level's own (Dot's, as the crowd runs) */
-  roomSay?(text: string): void;
+  roomSay?(text: string, who?: 'Pokey'): void;
   /** a piece is about to cost him something: true when he is in a one-screen room and the room takes it as a miss (then the piece does
    *  nothing more: he is back at the door); false outside one (the contract, ENG-W5H REPORT "What a piece must offer") */
   miss?(why: string): boolean;
@@ -144,6 +144,8 @@ const NEXT_STEPS = 440, STARE_ROOM = 322;
 type W5Box = { x0: number; y0: number; x1: number; y1: number };
 /** a table's card is held out to him on its floor, and up to this far over it (px: a jump beside it keeps it up); never while he is under it */
 const CARD_LEVEL = 240;
+/** a table's card is up in full this near it (px), and once it is it stays this long at least (s) */
+const CARD_FULL = 200, CARD_READ = 3.2;
 /** the table card is drawn at least as large on the screen as at this zoom (upright at 320 x 782, where it reads), up to this scale */
 export const CARD_READ_ZOOM = 0.87;
 const CARD_MAX_SCALE = 1.8;
@@ -388,7 +390,7 @@ export class W5Play {
         on: (b: RoomBox, secs: number) => { for (const q of this.roomPieces) q.roomOn?.(b, secs); },
         rest: (x, floor) => h.rest?.(x, floor) ?? true, // [ENG-W5F]
         spent: (x, floor) => h.spent?.(x, floor) ?? false,
-        say: (text) => h.roomSay?.(text),
+        say: (text, who) => h.roomSay?.(text, who),
         sfx: (k) => h.sfx(k),
       });
       if (rooms.at >= 0) h.tip(said(W5_TEACH.room), W5_TEACH.room, 3.6);
@@ -396,7 +398,14 @@ export class W5Play {
     if (!moon) return;
     moon.step(dt * (rooms?.rate ?? 1), { player: p, easy: !!h.easy, steer: h.steer, standing: h.standing, sfx: (k) => h.sfx(k), moment: (id) => h.moment?.(id),
       note: (k) => h.notes?.([{ g: h.t, kind: 'soft', step: PADS.ladder[Math.min(k + 2, PADS.ladder.length - 1)], dur: 1.1 }]) });
-    if (!this.moonTold && moon.moons.some((m) => !m.dark && !m.follow && Math.abs(m.steps[0].x - p.x) < 620 && onHisLevel(p.y, m.y))) {
+    // (on a level of rooms it is said in the first room that has one, to everyone, and no door takes it away: who ran on through never heard it, the cold read of 12-23)
+    if (rooms) {
+      const r = rooms.row.rooms[rooms.at];
+      if (!this.moonTold && r && !rooms.playing && moon.moons.some((m) => m.x >= r.x0 && m.x < r.x1 && m.y > r.top && m.y <= r.bottom)) {
+        this.moonTold = true;
+        h.tip(said(W5_TEACH.moon), W5_TEACH.moon, 4, 'Dot', undefined, true);
+      }
+    } else if (!this.moonTold && moon.moons.some((m) => !m.dark && !m.follow && Math.abs(m.steps[0].x - p.x) < 620 && onHisLevel(p.y, m.y))) {
       this.moonTold = true;
       h.tip(said(W5_TEACH.moon), W5_TEACH.moon, 4);
     }
@@ -480,11 +489,14 @@ export class W5Play {
     return this.onSoftNow;
   }
   private onSoftNow = false;
+  /** when each table's card was first up (by its x) */
+  private readonly cardAt = new Map<number, number>();
   /** he stands or sits on a trolley's seat this frame */
   private onTrolleySeat = false;
   /** how far down to DRAW him this frame (px; never his body): on a trolley's seat he is drawn into the cushion (w5Kit.ts TROLLEY.seatSink,
    *  the lead 12-21: he floated over it). engine.ts adds it to his drawing's shift with the wobble */
   get drawSink(): number {
+    if (this.rooms?.seated) return -OWN_CHAIR.up; // (ENG-W5H: up on his own chair's cushion)
     if (this.chairs?.sitting && this.soft.phase !== 'pop') return SEAT_SINK * this.silk - this.chairs.lift; // ENG-W5C: down into the cushion as he sinks
     if (this.onTrolleySeat && !!this.player?.grounded) return TROLLEY.seatSink + this.trayDip; // (ENG-W5G: and down with the silk on a rail)
     // (sat on any other soft ground, a moss bed, a bolster, a rug: down into it as it takes him; ENG-W5C)
@@ -769,6 +781,8 @@ export class W5Play {
     const nightNow = this.lightView;
     if (nightNow) drawBoughMoss(ctx, this.platformsRef, nightNow, view);
     if (this.feast) { const v = viewRect(ctx, feastView, 4); drawFeastGround(ctx, this.feast, v); drawFeastBack(ctx, this.feast, v); } // (ENG-W5D)
+    // (where a level has leaves and flowers, the leaves' threads go behind the flowers' steps: one ran down over 5-9's hanging stump, the cold read of 12-23)
+    if (this.moon && this.web) drawPadsBack(ctx, this.web, t, view, this.goldNow());
     if (this.moon) drawMoonBack(ctx, this.moon, t, this.viewH(view), w5.light); // ENG-W5H
     for (const v of this.heldClimbs) if (vis(v.x)) drawHolds(ctx, v, t);
     if (this.rooms) drawRoomsBack(ctx, this.rooms, t, this.viewH(view)); // ENG-W5H
@@ -778,7 +792,7 @@ export class W5Play {
     });
     this.drawShy(ctx, vis);
     // (ENG-W5E: its lace turns rose with the gold light, where white would be lost on the cream sky)
-    if (this.web) drawPadsBack(ctx, this.web, t, view, this.goldNow());
+    if (this.web && !this.moon) drawPadsBack(ctx, this.web, t, view, this.goldNow());
     // (ENG-LIGHT: the lamps, lanterns and candles themselves; their light is laid over the world in drawLight)
     for (const q of w5.lights ?? []) if (vis(q.x, 100)) drawW5(ctx, LIGHT_KIND[q.kind].piece, q.x, q.y + 2, w5Width(LIGHT_KIND[q.kind].piece, LIGHT_KIND[q.kind].h));
     // (the hop props and the soft beds, painted at their own size (w5-props2.webp); a soft piece sunk SOFT_SINK into the ground line)
@@ -797,7 +811,8 @@ export class W5Play {
     });
     for (const f of w5.figures ?? []) if (vis(f.x, 200)) drawFigure(ctx, f, t); // ENG-W5T: scenery, behind him
     for (const tb of w5.tables ?? []) if (vis(tb.x)) drawTeaTable(ctx, tb.x, tb.y, t);
-    if (this.rooms?.crowd) drawCrowd(ctx, this.rooms, t); // ENG-W5H
+    if (this.rooms) drawOwnChair(ctx, this.rooms, false); // ENG-W5H
+    if (this.rooms?.crowd) drawCrowd(ctx, this.rooms, t);
   }
   /** ENG-W5H: the view with its height (drawBack is given only its sides: the last height drawFront had) */
   private viewY = { y0: -1e6, y1: 1e6 };
@@ -813,7 +828,11 @@ export class W5Play {
     // ── ENG-W5H ──
     this.viewY = { y0: view.y0 - 60, y1: view.y1 + 60 };
     if (this.moon && p) drawMoonFront(ctx, this.moon, t, view, p);
-    if (this.rooms) drawRoomsFront(ctx, this.rooms, t);
+    if (this.rooms) {
+      drawRoomsFront(ctx, this.rooms, t);
+      if (this.rooms.seated) drawOwnChair(ctx, this.rooms, true);
+      if (this.rooms.crowd) drawMemory(ctx, this.rooms, view);
+    }
     // ── /ENG-W5H ──
     if (this.feast) drawFeastFront(ctx, this.feast, p); // (ENG-W5D)
     // SAT ON SOFT (the lead's ruling 12-22, ENG-W5C; it replaced the silk wrap that hid him): he is SEEN, sunk in, his face clear; the Queen's
@@ -829,14 +848,20 @@ export class W5Play {
       for (const tb of [...(w5.tables ?? []), ...(this.chairs?.cards(p) ?? [])]) { // (ENG-W5C: and a card a chair holds out)
         // (only on its own floor: 5-9's last table held its card out over the room two floors under it, and hid that room's way out)
         // (p.y IS his feet: read from a body's height under them, every card went out as he stood at its table, 5-1 to 5-3, 12-23)
-        if (p.y > tb.y + 40 || p.y < tb.y - CARD_LEVEL) continue;
-        const d = Math.abs(p.x - tb.x);
+        // (once up it stays until it can have been read, wherever he has run to by then, inside the view: he ran by 5-9's menu in a second, the cold read of 12-23)
+        // (and his own table's plate goes as he takes his chair, and is back once his line has been read: the two stood stacked over the table)
+        const seat = this.rooms?.row.crowd, own = !!seat && Math.abs(seat.floor - tb.y) < 4 && (!!this.rooms!.rest || (this.rooms!.satAt < Infinity && t - this.rooms!.satAt < CARD_READ + 1));
+        const near = p.y <= tb.y + 40 && p.y >= tb.y - CARD_LEVEL && !this.rooms?.playing && !own, d = near ? Math.abs(p.x - tb.x) : Infinity;
+        if (d < CARD_FULL && !this.cardAt.has(tb.x)) this.cardAt.set(tb.x, t);
+        const age = t - (this.cardAt.get(tb.x) ?? -Infinity), hold = age < CARD_READ && !this.rooms?.playing && !own ? Math.min(1, (CARD_READ - age) / 0.3) : 0;
+        if (d >= 320 && !hold) continue;
         // (as large on the screen as upright at 320 x 782 shows it, where it reads: sideways and short the view is zoomed out, and at
         // 782 x 288 its words were too small to read; QA 5-1, 2026-10-26)
         const s = cardScale(view.zoom ?? CARD_READ_ZOOM);
         // (on a short landscape screen there is no room for it between the HUD and the table: it pops up in the ground under the table)
         const room = { top: view.hud ?? view.y0, below: tb.y + 40, bottom: view.y1 };
-        if (d < 320) card = drawCard(ctx, tb.x, tb.y - 170, tb.card, Math.min(1, (320 - d) / 120), s, room) ?? card;
+        const half = 92 * s + 8, cx = view.x1 - view.x0 > 2 * half ? Math.max(view.x0 + half, Math.min(view.x1 - half, tb.x)) : tb.x;
+        card = drawCard(ctx, cx, tb.y - 170, tb.card, Math.max(hold, Math.min(1, (320 - d) / 120)), s, room) ?? card;
       }
     }
     this.cardBox = card;

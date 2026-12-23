@@ -580,7 +580,7 @@ const WARN_LINE = { warn: true } as const;
 /** what a guiding line is, as the engine knows it (onGuide): the stage's own teach line, or the locked exit's line (`lock`: Dot says it
  *  at once, whatever its words, R-165.241), or a stage's own story moment said by the speaker its data names (`who`: a race's end,
  *  sayRaceEnd; dotLines.ts engineGuideLine makes it a story line, on the story switch like the wayside's beats) */
-export interface GuideOpts { teach?: true; lock?: true; who?: SayWho; /** a stage's warning (StageHint.warn): a must on every setting */ warn?: true; /** `who`'s line is one the stage's data lays at a place (StageHint.story): GuideLine.laid */ laid?: true; /** where the thing the tip is about stands (world x): behind him, it is old news (GuideLine.pastX, ENG-DQ) */ pastX?: number; /** Dot's help when he is lost (lostWatch.ts, ENG-37B): its rung's key and, at rung 2, where she flies to (world px) */ lost?: LostLine; /** the wants (ids) the line is about: done when one is calmed (GuideLine.about) */ about?: readonly string[]; /** this want (id) is calmed: every line about it is done at once, and this line (when it has words) is said at once (GuideQueue.closeAbout) */ closes?: string; /** the thing the line teaches (StageHint.thing, a kit's tip: a dotTips.ts FIRST_OF thing): Tips says a thing once per save, whichever line comes first (dotLines.ts engineGuideLine) */ thing?: string; /** ENG-CARDLIFE job 4: the gust lane (zone index) the line is about: a lane's chime tip going up drops its gust line waiting (GuideLine.gustLane) */ gustLane?: number; /** the moment of play the line waited on, and where that was (GuideLine.moment) */ moment?: LineMoment; /** a lesson's thing (GuideLine.place) */ place?: LessonPlace; /** the room the line is said for (GuideLine.room; set by `guide` where the level has rooms) */ room?: number; /** he is through this room's door: its lines are over (GuideQueue.leaveRoom) */ leaves?: number }
+export interface GuideOpts { /** on a level of rooms it belongs to none: a door does not take it away (ENG-W5H: a rule for every room after it) */ stays?: true; teach?: true; lock?: true; who?: SayWho; /** a stage's warning (StageHint.warn): a must on every setting */ warn?: true; /** `who`'s line is one the stage's data lays at a place (StageHint.story): GuideLine.laid */ laid?: true; /** where the thing the tip is about stands (world x): behind him, it is old news (GuideLine.pastX, ENG-DQ) */ pastX?: number; /** Dot's help when he is lost (lostWatch.ts, ENG-37B): its rung's key and, at rung 2, where she flies to (world px) */ lost?: LostLine; /** the wants (ids) the line is about: done when one is calmed (GuideLine.about) */ about?: readonly string[]; /** this want (id) is calmed: every line about it is done at once, and this line (when it has words) is said at once (GuideQueue.closeAbout) */ closes?: string; /** the thing the line teaches (StageHint.thing, a kit's tip: a dotTips.ts FIRST_OF thing): Tips says a thing once per save, whichever line comes first (dotLines.ts engineGuideLine) */ thing?: string; /** ENG-CARDLIFE job 4: the gust lane (zone index) the line is about: a lane's chime tip going up drops its gust line waiting (GuideLine.gustLane) */ gustLane?: number; /** the moment of play the line waited on, and where that was (GuideLine.moment) */ moment?: LineMoment; /** a lesson's thing (GuideLine.place) */ place?: LessonPlace; /** the room the line is said for (GuideLine.room; set by `guide` where the level has rooms) */ room?: number; /** he is through this room's door: its lines are over (GuideQueue.leaveRoom) */ leaves?: number }
 /** a lost rung as the guide gets it (lostWatch.ts LostRung): the queue's key, and where she flies to at rung 2 */
 export interface LostLine { key: string; at?: { x: number; y: number } }
 
@@ -4427,7 +4427,8 @@ export class GameEngine {
       exitItem.isLocked = !isExitUnlocked;
       // (its call waits till he stands on its own floor: a hop there keeps it, a climb up to it does not start it)
       if (this.doorStand.of !== exitItem) this.doorStand = { of: exitItem, floor: doorFloor(this.platforms, exitItem.x, exitItem.y) };
-      if (p.grounded) exitItem.here = onDoorFloor(this.doorStand.floor, p.x, p.y);
+      // (nor before he has sat at his own table, World 5's last room: it waits till he is free to walk)
+      if (p.grounded) exitItem.here = onDoorFloor(this.doorStand.floor, p.x, p.y) && (this.w5?.rooms?.free ?? true);
       // a sealed door shows how many are still missing
       exitItem.missing = isQuotaType ? Math.max(0, this.currentStage.config.targetCount - currentProgress) : undefined;
     }
@@ -4602,13 +4603,15 @@ export class GameEngine {
 
     // Calculate progress ratio across the level (a climbing stage counts how high he has got, not how far along: its door is at the top)
     // (the travel mode's: a climb's best height, a way down's lowest ledge stood on, a run's x; stageModes.ts)
-    if (p.grounded || this.mode.air) {
+    // (while World 5's picture of his tries runs he is not there: the bar holds still)
+    const shown = !!this.w5?.rooms?.crowd;
+    if (!shown && (p.grounded || this.mode.air)) {
       const b = this.mode.best(this.bestAt, p);
       this.bestAt.x = b.x;
       this.bestAt.y = b.y;
     }
     // (a stage of legs: along its route, where he stands or climbs, never back; routeBar.ts)
-    if (this.routeBar && (p.grounded || p.climbing)) this.routeBar.stood(p);
+    if (this.routeBar && !shown && (p.grounded || p.climbing)) this.routeBar.stood(p);
     const distanceRatio = this.mc ? this.mc.ratio() : this.routeBar ? this.routeBar.ratio() : this.mode.progress(this.startAt, this.exitAt, this.bestAt);
 
     // Notify HUD
@@ -12456,12 +12459,13 @@ export class GameEngine {
       enemies: this.enemies,
       punch: p.punching && (p.attackU ?? 1) < 0.6 ? { x: p.x + p.facing * 40, y: p.y - 40 } : null,
       swing: this.swingId,
-      tip: (key, text, seconds, who, at) => {
+      tip: (key, text, seconds, who, at, stays) => {
         // (none while he glides in: it waits for his landing, ENG-W5B)
         if (this.w5!.rooms?.lineRoom(at) === null) return; // (its thing is in another room)
         if (this.arriving || tipHeard(id, key) || this.w5!.known.has(text)) return; // (`known`: the level takes the lesson as known, ENG-W5D)
         markTipHeard(id, key);
-        if (who) this.sayLaid(text, seconds, who); // (a piece's own line from its row, by its speaker: shown on Tips too, ENG-W5C)
+        if (stays) this.guide(text, seconds, { who: who ?? 'Dot', laid: true, stays });
+        else if (who) this.sayLaid(text, seconds, who); // (a piece's own line from its row, by its speaker: shown on Tips too, ENG-W5C)
         // (a lesson with its thing's place: never said once the thing has gone by, GuideLine.place, where the stage is laid so)
         else this.guide(text, seconds, at && this.currentStage.lessonsInTime ? { place: { ...at, key } } : undefined);
       },
@@ -12496,7 +12500,7 @@ export class GameEngine {
       standing: this.standingOnId,
       frame: (b) => this.pieceHost.frame(b),
       place: (x, y, o) => this.roomPlace(x, y, o),
-      roomSay: (text) => this.guide(text, 3.6, { who: 'Dot', laid: true }),
+      roomSay: (text, who) => this.guide(text, who ? 2.6 : 3.6, { who: who ?? 'Dot', laid: true }),
       miss: (why) => this.w5!.miss(why),
       rest: (rx, floor) => this.dare?.rest(rx, floor, this.pieceHost) ?? true, // [ENG-W5F]
       spent: (rx, floor) => this.dare?.spent(rx, floor) ?? false,
@@ -12720,7 +12724,7 @@ export class GameEngine {
     this.bossGuideUp = false;
     this.guideN++;
     // (on a level made of rooms it belongs to one, and goes with it; the locked exit's never does)
-    const room = o?.lock ? undefined : this.w5?.rooms?.lineRoom(o?.place) ?? undefined;
+    const room = o?.lock || o?.stays ? undefined : this.w5?.rooms?.lineRoom(o?.place) ?? undefined;
     this.callbacks.onGuide?.(text, seconds, undefined, room === undefined ? o : { ...o, room });
   }
 

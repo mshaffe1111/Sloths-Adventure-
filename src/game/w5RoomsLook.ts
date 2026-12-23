@@ -8,9 +8,9 @@ import { drawFx } from './bossFx.ts';
 import { drawPetal } from './petalSprites.ts';
 import { stdStill, RUN_CYCLE, CLIMB_CYCLE } from './heroStandard.ts';
 import { stdSheet } from './heroSprite.ts';
-import { drawW5, type W5Piece } from './w5Art.ts';
+import { drawW5, w5Height, type W5Piece } from './w5Art.ts';
 import { putWarm } from './w5MoonLook.ts';
-import { CROWD, DOING, tryAt, type Try, type W5Rooms } from './w5Rooms.ts';
+import { CROWD, DOING, TRY, tryAt, type Try, type W5Rooms } from './w5Rooms.ts';
 
 /** the painted door: which piece, how wide, how far its foot is drawn into the floor (px) */
 export const ROOM_ART: Readonly<Record<'in' | 'out', { piece: W5Piece; w: number; sink: number }>> = {
@@ -120,18 +120,82 @@ export function drawRoomsFront(ctx: Ctx, run: W5Rooms, t: number): void {
   }
 }
 
+/** HIS OWN CHAIR, at the last table (lay.ts CrowdRow.seat): lilac, where every chair that wanted him was rose; how wide, and how far up its cushion he sits (px).
+ *  `front`: its near arm and the cushion's edge again, over his feet */
+export const OWN_CHAIR = { w: 92, up: 26, arm: 0.5 } as const;
+export function drawOwnChair(ctx: Ctx, run: W5Rooms, front: boolean): void {
+  const c = run.row.crowd;
+  if (!c) return;
+  if (!front) { drawW5(ctx, 'armchairLilac', c.seat, c.floor + 4, OWN_CHAIR.w); return; }
+  const h = w5Height('armchairLilac', OWN_CHAIR.w);
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(c.seat - OWN_CHAIR.w, c.floor + 4 - h * (1 - OWN_CHAIR.arm), OWN_CHAIR.w * 2, h);
+  ctx.clip();
+  drawW5(ctx, 'armchairLilac', c.seat, c.floor + 4, OWN_CHAIR.w);
+  ctx.restore();
+}
+
+/** the others are clearly not there: seen through */
+const SEEN_THROUGH = 0.42;
+/** a miss falls on and fades for this long (s) */
+const GONE = 1.1;
+/** IT READS AS A MEMORY (the lead, 12-23): the picture dims to its edges, with her lace in its corners, while the room of his tries is shown */
+export function drawMemory(ctx: Ctx, run: W5Rooms, view: View): void {
+  const c = run.crowd;
+  if (!c) return;
+  const k = Math.min(1, c.t / 0.35), w = view.x1 - view.x0, h = view.y1 - view.y0, x = (view.x0 + view.x1) / 2, y = (view.y0 + view.y1) / 2;
+  ctx.save();
+  const g = ctx.createRadialGradient(0, 0, 0.36, 0, 0, 1.18);
+  g.addColorStop(0, 'rgba(58,34,84,0)');
+  g.addColorStop(0.55, 'rgba(58,34,84,0.42)');
+  g.addColorStop(1, 'rgba(46,26,70,0.86)');
+  ctx.globalAlpha *= k;
+  ctx.translate(x, y);
+  ctx.save();
+  ctx.scale(w / 2, h / 2);
+  ctx.fillStyle = g;
+  ctx.fillRect(-1.1, -1.1, 2.2, 2.2);
+  ctx.restore();
+  const d = Math.min(w, h) * 0.62;
+  for (const sx of [-1, 1]) for (const sy of [-1, 1]) drawW5(ctx, 'doily', (sx * w) / 2, (sy * h) / 2 + d / 2, d, { alpha: 0.4 });
+  ctx.restore();
+}
+
+/** at least this many of him run beside him */
+const THEM = 6;
+/** the places of a try at which he is on his way (moving, or in the air) */
+const moving = new WeakMap<Try, number[]>();
+function movesOf(q: Try): number[] {
+  let on = moving.get(q);
+  if (!on) {
+    on = Array.from({ length: q.doing.length - 1 }, (_, k) => k).filter((k) => q.doing[k] === DOING.air || Math.hypot(q.xy[2 * k + 2] - q.xy[2 * k], q.xy[2 * k + 3] - q.xy[2 * k + 1]) > 6);
+    if (!on.length) on = [Math.max(0, q.doing.length - 2)];
+    moving.set(q, on);
+  }
+  return on;
+}
+
 /** the crowd: every try beside him, faint, the lost ones tumbling away or nodding off (he himself, in full colour, is the engine's) */
 export function drawCrowd(ctx: Ctx, run: W5Rooms, t: number): void {
   const c = run.crowd;
   if (!c) return;
   const r = run.row.rooms[c.room];
-  c.others.slice(0, CROWD.most).forEach((q, k) => ghost(ctx, q, c.t * c.rate, c.rate, r.x0, r.top, t, k));
+  // (LOOK AT THEM ALL: each lost try runs over and over, his waiting left out, and every one of him at another point of it, so all of them are in the air at once: run
+  //  once, together, they fell one after another and were gone. A child misses his hardest room one to three times: each try is then seen at several of its moments, till
+  //  there are THEM of him: the lead, 12-23)
+  const n = Math.min(CROWD.most, c.others.length), each = n ? Math.max(1, Math.ceil(THEM / n)) : 0;
+  for (let k = 0; k < n * each; k++) {
+    const q = c.others[k % n], on = movesOf(q), run = on.length / TRY.rate, span = run + GONE * c.rate;
+    const u = (c.t * c.rate + span * ((Math.floor(k / n) + ((k % n) * 0.618) % 1) / each)) % span, f = u * TRY.rate, m = Math.min(on.length - 1, Math.floor(f));
+    ghost(ctx, q, u < run ? (on[m] + f - m) / TRY.rate : q.secs + u - run, c.rate, r.x0, r.top, t, k, Math.min(1, u / (0.25 * c.rate)));
+  }
 }
 
-function ghost(ctx: Ctx, q: Try, at: number, rate: number, x0: number, y0: number, t: number, k: number): void {
+function ghost(ctx: Ctx, q: Try, at: number, rate: number, x0: number, y0: number, t: number, k: number, there: number): void {
   const a = tryAt(q, at);
   // (each a hair off the next, so two that ran alike are seen as two)
-  let x = x0 + a.x + ((k * 7) % 5) - 2, y = y0 + a.y, rot = 0, alpha = 0.62, name: string;
+  let x = x0 + a.x + ((k * 7) % 5) - 2, y = y0 + a.y, rot = 0, alpha = SEEN_THROUGH * there, name: string;
   const over = a.over / Math.max(0.5, rate);
   if (a.over > 0 && q.end !== 'sit') {
     // (a miss: he goes on over, turning, arms and legs out, and fades)
@@ -139,7 +203,7 @@ function ghost(ctx: Ctx, q: Try, at: number, rate: number, x0: number, y0: numbe
     x += vx * over * 3;
     y += -150 * over + 620 * over * over;
     rot = over * 7 * (vx < 0 ? -1 : 1);
-    alpha *= Math.max(0, 1 - over / 1.1);
+    alpha *= Math.max(0, 1 - over / GONE);
     name = 'tumble';
   } else if (a.over > 0 || a.doing === DOING.sat) {
     // (sat: he nods, and stays)

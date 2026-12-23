@@ -6,6 +6,7 @@
  * skipflight.ts); the chair's ledges on Easy are the one exception, the lead's ruling.
  */
 import type { Beat, Floor, Setting } from './lay.ts';
+import type { Turn } from '../w5Moon.ts';
 import { ROOM } from '../w5Rooms.ts';
 
 /** a place in a room: `dx` px from its left side, `up` px over its door's floor */
@@ -22,6 +23,18 @@ export const shelf = (a: At, x0: number, x1: number, up: number): Floor => ({ ..
 /** `only`: just these rooms (a room played on its own while the level is being built) */
 
 const easy = (s: Setting) => s === 'easy';
+
+/** THE FLOWERS' TURN IN THESE ROOMS (s): what he needs is there within a second of the door and for most of the breath, and gone for the short part of it, so who
+ *  watches a whole turn first stands about 7 s and no longer (the lead, 12-23; the valley's own breath is 8.4 s, 11 on Easy). `dark`: a flower whose step is there in the
+ *  dark, `light`: one with petals, `both`: one that has a step of each */
+export const TURNS: Record<'dark' | 'light' | 'longDark' | 'longLight' | 'both', Record<Setting, Turn>> = {
+  dark: { normal: { light: 1.6, shade: 2.0, over: 1.1 }, easy: { light: 1.4, shade: 2.6, over: 1.4 } },
+  light: { normal: { light: 2.6, shade: 1.0, over: 1.1 }, easy: { light: 3.0, shade: 1.0, over: 1.4 } },
+  // (12's and 13's: the long leap and the hop off it are one move there, so the step stays longer still)
+  longDark: { normal: { light: 0.6, shade: 3.0, over: 1.3 }, easy: { light: 1.2, shade: 3.0, over: 1.4 } },
+  longLight: { normal: { light: 2.5, shade: 0.6, over: 1.4 }, easy: { light: 3.2, shade: 0.8, over: 1.4 } },
+  both: { normal: { light: 2.2, shade: 1.2, over: 1.2 }, easy: { light: 1.4, shade: 2.6, over: 1.4 } },
+};
 
 /** three leaves of one tune, each a hop up from the last: their middles, 50 px apart in height, the third 50 under the bark after it */
 const LEAF = { right: [138, 226, 314], left: [302, 214, 126], up: 50, notes: [0, 1, 2] } as const;
@@ -57,11 +70,11 @@ const tune: MakeRoom = (a) => ({
 });
 /** 4 WHEN THE LIGHT GOES: over the way he came, going left. The one step between him and the door is there only in the dark: he waits for the light to go, a
  *  long hop out to it, and off it by two jumps to a door high over it before the light is back (room 7 is the other way about) */
-const dark: MakeRoom = (a) => ({
+const dark: MakeRoom = (a, s) => ({
   name: '4 when the light goes', rise: 226, way: [[190, 60]], top: 331, low: 60, door: 420, left: true,
   beat: {
     floors: [shelf(a, 338, 440, 0), shelf(a, 0, 70, 226)],
-    moons: [{ x: a.x(362), floor: a.y(0), pool: { x0: a.x(0), x1: a.x(300) }, steps: [{ x: a.x(194), y: a.y(60), w: 72, only: 'shade' as const }] }],
+    moons: [{ x: a.x(362), floor: a.y(0), turn: TURNS.dark[s], pool: { x0: a.x(0), x1: a.x(300) }, steps: [{ x: a.x(194), y: a.y(60), w: 72, only: 'shade' as const }] }],
   },
 });
 /** 5 UNDER THE CLOTH, two butlers over it: on the table it is soft and they pour true, so who stops there, or runs over without looking, sits down in
@@ -101,12 +114,12 @@ const LATE = 0.5;
 export const HOLLOW = 190;
 const VIEW = { door: 226, floor: 102, up: [56, 112, 168], x: [148, 238, 328], w: 76 } as const;
 type Petals = { up: readonly number[]; x: readonly number[]; w: number; floor: number };
-const view = (name: string, flowers: ReadonlyArray<{ x: number; up: number; phase?: number; petals: readonly number[]; pool: [number, number]}>, P: Petals = VIEW, /** firm ledges between the petals, [middle, up]: where he may stand and watch the light */ firm: ReadonlyArray<readonly [number, number]> = [], /** bark under every petal: as the light goes it sets him down there, and never lets him fall (Easy) */ bark = false) => (a: At, _s?: Setting, near = true): Made => ({
+const view = (name: string, flowers: ReadonlyArray<{ x: number; up: number; phase?: number; petals: readonly number[]; pool: [number, number]}>, P: Petals = VIEW, /** firm ledges between the petals, [middle, up]: where he may stand and watch the light */ firm: ReadonlyArray<readonly [number, number]> = [], /** bark under every petal: as the light goes it sets him down there, and never lets him fall (Easy) */ bark = false) => (a: At, s: Setting, near = true): Made => ({
   name, rise: VIEW.door, way: P.x.map((x, i) => [x, P.up[i]] as const), top: VIEW.door + 105, low: 60,
   beat: {
     floors: [...(near ? [shelf(a, 0, P.floor, 0)] : []), shelf(a, 372, ROOM.w, VIEW.door), ...firm.map(([x, up]) => shelf(a, x - 38, x + 38, up))],
     moons: flowers.map((f) => ({
-      x: a.x(f.x), floor: a.y(f.up), ...(f.phase ? { phase: f.phase } : {}), pool: { x0: a.x(f.pool[0]), x1: a.x(f.pool[1]) },
+      x: a.x(f.x), floor: a.y(f.up), turn: TURNS.light[s], ...(f.phase ? { phase: f.phase } : {}), pool: { x0: a.x(f.pool[0]), x1: a.x(f.pool[1]) },
       steps: f.petals.map((k) => ({ x: a.x(P.x[k]), y: a.y(P.up[k]), w: P.w, ...(bark ? {} : { only: 'light' as const }) })),
     })),
   },
@@ -176,7 +189,7 @@ const last: MakeRoom = (a, s) => ({
     floors: [ground(a, -60, 95, 0), ground(a, 95, ROOM.w, -60), shelf(a, 364, 446, 36), shelf(a, 0, 90, 232), shelf(a, 364, 440, 352), ...(easy(s) ? [shelf(a, 196, 276, 290)] : [])],
     cookies: [{ x0: a.x(150), y: a.y(0), n: 1 }],
     pads: [{ id: 'last', at: leaves(a, LEAF.right.slice().reverse(), 36, [2, 4, 5]) }],
-    ...(easy(s) ? {} : { moons: [{ x: a.x(22), floor: a.y(232), pool: { x0: a.x(120), x1: a.x(ROOM.w) }, steps: [{ x: a.x(236), y: a.y(292), w: 72, only: 'light' as const }] }] }),
+    ...(easy(s) ? {} : { moons: [{ x: a.x(22), floor: a.y(232), turn: TURNS.longLight[s], pool: { x0: a.x(120), x1: a.x(ROOM.w) }, steps: [{ x: a.x(236), y: a.y(292), w: 72, only: 'light' as const }] }] }),
   },
 });
 /** Easy's ledge in the crux: its height over the room's door (px) */
@@ -188,7 +201,7 @@ const MID = 232;
  *  would not do: it stands 30 over its place, so the climb is lower than it is checked for; higher up, the leaves' own hop was gone. Easy: a firm ledge half
  *  way, so the leap is two hops, and he watches the light from right beside the step or goes on to the door without it) */
 const answered: MakeRoom = (a, s) => {
-  const e = easy(s), px = e ? 131 : 128, up = e ? 258 : 195, w = e ? 70 : 72, door = e ? 280 : 361;
+  const e = easy(s), px = e ? 131 : 136, up = e ? 258 : 208, w = e ? 70 : 84, door = e ? 280 : 361;
   return {
     name: '13 and the leap', rise: door, way: [[138, 50], [226, 100], [314, 150], [405, 200], ...(e ? [[224, MID] as const] : [[240, up + 60] as const]), [px, up]], top: door + 97, low: 2, door: 45, left: true,
     beat: {
@@ -196,13 +209,38 @@ const answered: MakeRoom = (a, s) => {
       // (the leap, the petal and the two jumps are one move: Dot flies over it to the door ahead of him from the far bark, and a petal waits at the door's lip. No petal on the
       //  flight itself: the pickup check reads the drop from the door back to the bark as a jump he must make, and every place on the leap hangs under that)
       shows: [{ x: a.x(400), floor: a.y(200), to: { x: a.x(40), floor: a.y(door) } }], petals: [{ x: a.x(52), floor: a.y(door), n: 1 }],
-      pads: [{ id: 'mirror', echo: 'last', at: LEAF.right.map((x, i) => ({ x: a.x(x), y: a.y(LEAF.up * (i + 1)) })) }],
-      moons: [{ x: a.x(432), floor: a.y(200), pool: { x0: a.x(0), x1: a.x(px + 60) }, steps: [{ x: a.x(px), y: a.y(up), w, only: 'shade' as const }] }],
+      // (its own row, not an echo: an echo's far leaf opens first, and the one he needs came 3.3 s in, of a round of 9 to 11 s; he stood 12 to 15 s at this door)
+      pads: [{ id: 'mirror', at: leaves(a, LEAF.right, 0, [2, 4, 5]) }],
+      moons: [{ x: a.x(432), floor: a.y(200), turn: TURNS.longDark[s], pool: { x0: a.x(0), x1: a.x(px + 60) }, steps: [{ x: a.x(px), y: a.y(up), w, only: 'shade' as const }] }],
+    },
+  };
+};
+/**
+ * 14 THE WHOLE BREATH, THE CRUX (the lead, 12-23: one more, made of what the rooms have taught): one flower does both. In the dark its step low between the banks is
+ * there, as in 4 and 13; the light that takes it away brings its petal high on the left, as in 7, 8 and 12. So he crosses as it goes dark, turns on the far ledge, and
+ * leaps back over his own head as it opens, and from the petal once more, the long leap to the door over that same ledge. Each leg is the only way: the ledge is past any
+ * flight from the door he came by, the petal and the flower's perch are 200 px and more over that floor, and the door is 200 over the ledge (skipflight.ts: Normal
+ * never carries him that high). (Easy: the steps are there in either light, a ledge half way back, and a lower door)
+ */
+export const BREATH = {
+  normal: { step: 42, at: 226, far: 161, petal: { x: 116, up: 248, w: 84 }, perch: 40, perchUp: 226, lip: 344 },
+  easy: { step: 30, at: 200, far: 110, mid: 145, perch: 150, perchUp: 242, lip: 356 },
+} as const;
+const breath: MakeRoom = (a, s) => {
+  const e = easy(s), B = BREATH[s], P = BREATH.normal.petal, door = 361;
+  return {
+    name: '14 the whole breath', rise: door, way: [[B.at, B.step], [404, B.far], e ? [276, BREATH.easy.mid] : [P.x, P.up], ...(e ? [[116, B.perchUp] as const] : [])], top: door + 97, low: 2, door: 20,
+    beat: {
+      floors: [shelf(a, 0, 90, 0), shelf(a, 376, 446, B.far), shelf(a, 0, B.perch, B.perchUp), shelf(a, B.lip, 440, door), ...(e ? [shelf(a, 238, 314, BREATH.easy.mid)] : [])],
+      moons: [{ x: a.x(20), floor: a.y(B.perchUp), turn: TURNS.both[s], pool: { x0: a.x(60), x1: a.x(300) }, steps: [
+        { x: a.x(B.at), y: a.y(B.step), w: e ? 74 : 84, only: 'shade' as const }, ...(e ? [] : [{ x: a.x(P.x), y: a.y(P.up), w: P.w, only: 'light' as const }])] }],
+      // (his card on the ledge half way, and for once no room beside it for a chair)
+      tagPots: [{ x: a.x(411), floor: a.y(B.far), tag: NAME_CARD }],
     },
   };
 };
 /** every room by its id */
-export const ROOMS_59: Record<string, MakeRoom> = { seating, cakes, tune, answer: dark, cloth, thirsty, view1: oneLeap, view2: twoFlowers, empty, round, same, last, answered };
+export const ROOMS_59: Record<string, MakeRoom> = { seating, cakes, tune, answer: dark, cloth, thirsty, view1: oneLeap, view2: twoFlowers, empty, round, same, last, answered, breath };
 
 /** THE GOLDEN POST'S TEETH (ENG-W5F; the lead's ruling): he picks the orchid, and the three rooms after it have one door between them, room 11's. The crux, 13, keeps its own (12-23: it is missed 1 time in 3, and a miss there cost four rooms). The rows for the
  *  beat 'the golden post'; its line hangs on 'orchid:taken' */
