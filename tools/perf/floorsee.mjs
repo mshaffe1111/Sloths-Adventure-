@@ -150,7 +150,7 @@ async function one(stage, shape, setting) {
   for (let i = 0; i < 400 && (await now()) < START - 1e-6; i++) await page.clock.runFor(16);
   const at = await now();
   if (Math.abs(at - START) > 0.02) console.log('LATE', stage, shape, setting, `judged at ${at.toFixed(2)} s of the stage, not ${START}`);
-  await page.evaluate(async () => { window.__restFrame = (await import('/src/game/cameraFollow.ts')).restFrame; });
+  await page.evaluate(async () => { window.__restFrame = (await import('/src/game/cameraFollow.ts')).restFrame; window.__StillTiles = (await import('/src/game/stillTiles.ts')).StillTiles; });
   await page.addScriptTag({ path: path.join(here, 'floorsee.page.js') });
   if (process.argv.includes('--false')) { await falseOnes(page, stage, shape, setting); await ctx.close(); return; }
   let list = await page.evaluate(() => window.__floorsee.list());
