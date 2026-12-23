@@ -62,7 +62,7 @@ const SAY_BAND = 110;
 export type Seg = readonly [number, number, number, 'c'?];
 /** a LIMB as the level writes it: [along the storey, height over its line, how thick]. `root`: its middle line from the wood it grows out of;
  *  `walk`: what he walks, by its TOP (none: it only holds something up). `foot`: heights are over the storey under it instead */
-export interface Wood { root: Array<readonly [number, number, number]>; walk?: Array<readonly [number, number, number]>; foot?: true; /** a net hangs from it, its two sides */ net?: readonly [number, number, number?]; /** it stands on the ground */ sink?: false; /** in front of the other limbs */ front?: true; /** two limbs out of one place, each way */ join?: true; /** how many of `walk`'s last points are only its thinning tip */ tip?: number }
+export interface Wood { root: Array<readonly [number, number, number]>; walk?: Array<readonly [number, number, number]>; foot?: true; /** a net hangs from it, its two sides */ net?: readonly [number, number, number?]; /** it stands on the ground */ sink?: false; /** in front of the other limbs */ front?: true; /** it holds a dead bough */ twig?: true; /** two limbs out of one place, each way */ join?: true; /** how many of `walk`'s last points are only its thinning tip */ tip?: number }
 /** THE WAYS UP: each measured inward from the ways' outer edge (under 0: outside it) and up from their foot */
 export interface WaysRow { rise: number; /** Easy: nets where Normal has its vines (no letting go to think about, and slower) */ easyNets?: Array<readonly [number, number, number, number?]>; /** the storey's road starts here */ from: number; /** the boughs grown straight up out of the storey under (or the ground), that the small ones are side boughs of: where each stands, how high it goes (up into the road, unless it says) from how high, and how far over its foot stands */ posts?: ReadonlyArray<readonly [number, number?, number?, number?]>; nets?: Array<readonly [number, number, number, number?]>; vines?: Array<readonly [number, number, number]>; boughs?: Seg[] }
 const NET_OVER = 70;
@@ -151,9 +151,9 @@ function grow(rows: readonly Seg[], [t0, t1]: readonly [number, number], thin = 
 function twigs(rows: readonly Seg[], wood: readonly Wood[], [t0, t1]: readonly [number, number]): Wood[] {
   return rows.filter((q) => q[3]).map(([a, b, h]) => {
     const u = (a + b) / 2, under = wood.map((g) => midAt(g, u)).filter((q): q is number => q !== null && q < h - 45 && q > h - 260).sort((p, q) => q - p)[0], way = u > (t0 + t1) / 2 ? 1 : -1;
-    if (under !== undefined) return { root: [[u - way * 26, under, 22], [u - way * 12, (under + h) / 2 - 12, 17], [u, h - 26, 13]] };
+    if (under !== undefined) return { twig: true, root: [[u - way * 40, under, 30], [u - way * 16, (under + h) / 2 - 12, 23], [u, h - 21, 18]] };
     const edge = way > 0 ? t1 : t0, d = (u - edge) * way;
-    return d > 60 ? { root: [[edge - way * SUNK, h - 120 - d * 0.3, 44], [edge + way * d * 0.5, h - 90 - d * 0.16, 32], [u, h - 26, 14]] } : { root: [[u - way * 60, h - 120, 34], [u - way * 14, h - 74, 24], [u, h - 26, 14]] };
+    return d > 60 ? { root: [[edge - way * SUNK, h - 120 - d * 0.3, 44], [edge + way * d * 0.5, h - 90 - d * 0.16, 34], [u, h - 21, 18]], twig: true } : { root: [[u - way * 74, h - 116, 38], [u - way * 26, h - 76, 28], [u, h - 21, 18]], twig: true };
   });
 }
 /** side boughs off a bough that grows straight up (`post`, its middle line, heights over the storey under) */
@@ -163,7 +163,7 @@ function steps(boughs: readonly Seg[], post: Wood): Wood[] {
     const p = at(h - 60), right = Math.abs(b - p) >= Math.abs(a - p), near = right ? a : b, far = right ? b : a, off = Math.abs(near - p), low = 66 + off * 0.35, q = at(h - low);
     // (across the upright: a bough to each side of it)
     if (!c && p - a > 30 && b - p > 30) return ([1, -1] as const).map((way) => ({ foot: true, join: true as const, root: [[p, h - 74, 18], [p - way * 4, h - 40, 20]], walk: [[p - way * 7, h, 25], [way > 0 ? b : a, h, 13]] }));
-    if (c) return [{ foot: true, root: [[q, h - low - 14, 18], [q + ((a + b) / 2 - q) * 0.6, h - 52, 15], [(a + b) / 2, h - 26, 12]] }];
+    if (c) return [{ foot: true, twig: true, root: [[q, h - low - 14, 24], [q + ((a + b) / 2 - q) * 0.6, h - 54, 20], [(a + b) / 2, h - 21, 16]] }];
     return [{ foot: true, root: [[q, h - low - 12, 18], [q + (near - q) * (off > 30 ? 0.62 : 0.1), h - 36 - off * 0.12, 22]], walk: [[near, h, 27], [far, h, 13]] }];
   });
 }
@@ -229,7 +229,7 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
     })();
     const limbs: Limb[] = [...all, ...more].map(finish).map((g) => ({
       ...(g.sink === false || (g.foot && foot0 === T.ground && g.root[0][1] < 10) ? { sink: false as const } : {}),
-      ...(g.join ? { join: true as const } : {}), ...(g.front ? { front: true as const } : {}),
+      ...(g.join ? { join: true as const } : {}), ...(g.twig ? { twig: true as const } : {}), ...(g.front ? { front: true as const } : {}),
       ...(g.net ? { loops: [g.net[0], g.net[1]].map((u) => [x(u), (g.foot ? foot0 : line) - (g.foot ? g.root[0][1] + 18 : 0) - (g.net![2] ?? NET_OVER)] as const) } : {}),
       pts: [...g.root.map(([u, h, t]) => [x(u), (g.foot ? foot0 : line) - h, t] as const), ...(g.walk ?? []).map(([u, h, t]) => [x(u), (g.foot ? foot0 : line) - h + t / 2, t] as const)],
       ...(g.walk ? { walk: [g.root.length, g.root.length + g.walk.length - 1 - (g.tip ?? 0)] as const } : {}),
