@@ -8,7 +8,7 @@ Six plays without pictures: kid and child on Normal, kid on Easy, two each. All 
 2. The plain purple column at about x2394 y3640, both shapes. ENG-LIGHT's 9f67f7f8e cures it (../light-9f67f7f8e/base-and-cure.jpg). The base does not have it.
 
 ## Weighed, not a find
-- Near the end the screen closes to black and he is back in an earlier room, with pale copies of himself, for about 6 s: "Look at them all. Look at you." At first I took it for being sent back. The line helps, but it stays up while there is only one pale copy to see. the-look-back-at-the-end.jpg
+- Near the end the screen closes to black and he is back in an earlier room, with pale copies of himself, for about 6 s: "Look at them all. Look at you." At first I took it for being sent back. The line helps, but in this play there were only one or two pale copies to look at. the-look-back-at-the-end.jpg
 - Stops of 5 s or more: kid 73 s of 202, child 62 s of 243. Most are at webs and flowers.
 - No bot lost a heart, so the bots say nothing about how hard it is on a child.
 
