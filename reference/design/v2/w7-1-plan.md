@@ -74,7 +74,7 @@ S under an hour, M two to three hours: guesses.
 **Order:** beat 9 in gray first, with beat 8 before it as its lesson. If stepping BACK is not fun there, nothing else matters. Then beat 1. Then the row.
 
 ## Changed from the brief, for the lead to rule
-1. **A crack holds 1.1 s, not a breath of 2.0.** Recommended: it is how long every crumbling floor holds today, and with 2.0 a tile, its fall and the gate make 4.9 s; with 1.1 it is 4.0, and he is moving for most of it. The price: "late" has two lengths. The voice's kind is slow; a crack is only tired.
+1. **A crack holds 1.1 s, not a breath of 2.0.** Recommended: it is how long a crumbling floor holds today unless its level says otherwise, and with 2.0 a tile, its fall and the gate make 4.9 s; with 1.1 it is 4.0, and he is moving for most of it. The price: "late" has two lengths. The voice's kind is slow; a crack is only tired.
 2. **The first door does not open its eyes at once,** as every other face does. It is asleep. One eye, after the breath.
 3. **In beat 6 he chooses the order;** the brief had only the greed. The petal is still behind the near gate.
 4. **"A road or a weight, never both" becomes ON or BACK.** The same law, but in his feet.
