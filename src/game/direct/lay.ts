@@ -40,6 +40,7 @@ import type { LostPlace } from '../lostWatch.ts';
 import { railEnds, railFaults, railY } from '../predators/rail.ts';
 import { HUSH, hushFaults, lanternPost, type Border, type Lantern, type LeafStrip } from '../hush.ts';
 import { FIND_BY_ID } from '../finds.ts';
+import { dugBlocks, dugCols, dugFaults, BAY as DUG_BAY, topOf as dugTop, type DugHall } from '../dugHall.ts'; // (ENG-W6LIGHTS)
 import { PLAIN_FINDS } from '../plainFindArt.ts'; // (ENG-W6LIGHTS)
 import { lampFaults } from '../lampCheck.ts';
 import { panelFaults, type PanelSpot } from '../stagePanel.ts';
@@ -481,6 +482,9 @@ export interface Beat extends Omit<FeastBeat, 'cloths'>, Omit<RudeBeat, 'cloths'
   /** THE V (theV.ts, ENG-W6A): somebody strolling along under him in a stretch of gray, poking a spear up; fruit to feed him, mud he cannot get into.
    *  Checked (vFaults): bark wet or dry, room to step aside, a hang that is an inch out of reach or clear of it, never two warnings on one water */
   theV?: VRow[];
+  /** THE HALL HE DUG (World 7, dugHall.ts, ENG-W6LIGHTS): a picture dug square by square, out in the hall at its true size, a square 320 by 140. `y` is the hall's
+   *  floor (the top of row 1); its solid blocks are laid here, a bank at each side of it is the level's own. One on a level. Checked (dugFaults) */
+  dug?: DugHall;
   // [ENG-W6MUD]
   /** SOFT MUD he digs through (softMud.ts): a wall or a mound he walks into, a plug in a floor he stands on and holds down. Three lumps, then open for good. Checked (mudFaults) */
   digs?: DigRow[];
@@ -1118,6 +1122,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const fireflies: FirefliesLaid[] = []; // (ENG-W6LIGHTS)
   const lunch: LunchRow[] = [], sitters: SitRow[] = []; // (ENG-W6BASKET)
   const theV: VRow[] = []; // (ENG-W6A)
+  let dug: DugHall | undefined; // (ENG-W6LIGHTS)
   const digs: Dig[] = [], dotRows: DotRow[] = [], jacks: JackRow[] = [], bells: BellRow[] = [], prints: PrintRow[] = []; // (ENG-W6MUD)
   const tides: TideLaid[] = [], wheels: WheelLaid[] = [], buckets: BucketLaid[] = [], lookAlong: LookAlongRow[] = [], thorns: ThornRow[] = []; // [ENG-W6TIDE]
   const roofs: RoofLeaf[] = [], inDark: InDark[] = []; // (ENG-W6LEAF)
@@ -1502,6 +1507,14 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     // (ENG-SWIM: open water, and the petals along a swim, laid where the row puts them)
     rings.push(...(b.rings ?? [])); // (ENG-W6A)
     // [ENG-W6LIGHTS]
+    if (b.dug) {
+      const h = b.dug, bad = dugFaults(h);
+      if (dug) bad.push('two dug halls: one on a level');
+      for (const [x, side] of [[h.x0 - 1, 'left'], [h.x0 + dugCols(h) * DUG_BAY.w + 1, 'right']] as const) if (!platforms.some((p) => p.type === 'solid' && x > p.x && x < p.x + p.width && Math.abs(p.y - h.y) < 1 && p.y + p.height >= dugTop(h, h.rows.length))) bad.push(`the dug hall: no bank at its ${side}, level with its floor (${h.y}) and as deep as the picture`);
+      if (bad.length) throw new Error(`direct level ${config.id}: beat '${b.name}': ${bad.join('; ')}`);
+      dug = h;
+      for (const q of [...dugBlocks(h), { x: h.x0, y: dugTop(h, h.rows.length), w: dugCols(h) * DUG_BAY.w, h: 400 }]) platforms.push({ id: pid++, x: q.x, y: q.y, width: q.w, height: q.h, type: 'solid', style: 'moss_stone', art: 'hidden' } as Platform);
+    }
     if ((b.nights?.length ?? 0) > 1) throw new Error(`direct level ${config.id}: beat '${b.name}' has ${b.nights!.length} nights: one`);
     if (b.fireflies || b.nights?.length) fireflies.push({ ...b.fireflies, ...b.nights?.[0], x0: b.x0, x1: b.x1 });
     // [/ENG-W6LIGHTS]
@@ -2000,6 +2013,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     ...(water.length ? { openWater: water } : {}), // (ENG-SWIM)
     ...(rings.length ? { ringsUp: rings } : {}), // (ENG-W6A)
     ...(fireflies.length ? { fireflies } : {}), // (ENG-W6LIGHTS)
+    ...(dug ? { dug } : {}), // (ENG-W6LIGHTS)
     ...(L.dotAway ? { dotAway: true as const } : {}), // (ENG-W6LIGHTS)
     ...(lunch.length ? { lunch } : {}), ...(sitters.length ? { sitters } : {}), // (ENG-W6BASKET)
     ...(theV.length ? { theV } : {}), // (ENG-W6A)

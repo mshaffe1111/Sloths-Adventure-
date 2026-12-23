@@ -187,7 +187,7 @@ export function build66(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
     const q = b.water!.at(-1)!; b.water![b.water!.length - 1] = { ...q, lights: [{ ...q.lights![0], to: a + w - 170, secs: (w - 340) / 98 }] };
     pod(a + 170, 'boat', [a - 130, a - 12], WATER - 66);
     b.flags!.push({ x: a + 1760, floor: WATER - ROOT });
-    for (const [at, y] of easy ? [[640, HIGH], [1080, LOW], [2300, HIGH], [2900, LOW]] : [[620, HIGH], [980, LOW], [1340, HIGH], [2130, LOW], [2480, HIGH], [2800, LOW], [3120, HIGH]]) (b.fireflies!.bunches as unknown[]).push({ x: a + at, y, dims: 'boat' }), marks.bunches.push(a + at);
+    for (const [at, y] of easy ? [[640, LOW], [960, HIGH], [1300, LOW], [2200, LOW], [2560, HIGH], [2900, LOW]] : [[600, LOW], [900, HIGH], [1180, LOW], [1490, LOW], [2050, LOW], [2340, LOW], [2620, HIGH], [2900, LOW], [3190, LOW]]) (b.fireflies!.bunches as unknown[]).push({ x: a + at, y, dims: 'boat' }), marks.bunches.push(a + at);
   }
 
   if (on(9)) {

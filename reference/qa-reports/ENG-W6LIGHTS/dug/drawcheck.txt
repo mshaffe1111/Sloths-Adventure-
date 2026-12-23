@@ -1,0 +1,56 @@
+draw check: 7-82, 6-79 at q0, upright and sideways, 4 spots each
+[land 17:55:36] 7-82 land 60s 4 spots, 32 counted frames, 76 sites 
+[port 17:55:37] 7-82 port 60s 4 spots, 32 counted frames, 76 sites 
+[land 17:56:38] 6-79 land 62s 4 spots, 32 counted frames, 108 sites 
+[port 17:56:39] 6-79 port 63s 4 spots, 32 counted frames, 95 sites 
+
+✓ 7-82 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 3.90 (limit 7.5)
+    drawImageCalls 65.00 (limit 400)
+    fillStrokeCalls 230.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 6-79 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.62 (limit 7.5)
+    drawImageCalls 46.00 (limit 400)
+    fillStrokeCalls 235.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 0.75 (limit 32)
+  note shrunkOver2_5x 0.75 at spot 2 (x 6316) (reported; fails over 32)
+      src/game/firefliesArt.ts:107 (stampBug) 0.31/frame  | ctx.drawImage(c, x - f.w * f.ax * k, y - f.h * f.ay * k * long, f.w * k, f.h * k * long);
+✓ 7-82 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.56 (limit 7.5)
+    drawImageCalls 79.00 (limit 400)
+    fillStrokeCalls 252.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 5.00 (limit 32)
+  note shrunkOver2_5x 5.00 at spot 0 (x 450) (reported; fails over 32)
+      src/game/sheetBake.ts:126 (drawSheet) 2.91/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.50/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+✓ 6-79 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.57 (limit 7.5)
+    drawImageCalls 111.00 (limit 400)
+    fillStrokeCalls 236.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 3.25 (limit 32)
+  note shrunkOver2_5x 3.25 at spot 1 (x 3730) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.00/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/firefliesArt.ts:107 (stampBug) 0.84/frame  | ctx.drawImage(c, x - f.w * f.ax * k, y - f.h * f.ay * k * long, f.w * k, f.h * k * long);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.25/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+
+played 4 of 4 asked (scenario x orientation)
+
+PASS (160 s; raw results in /tmp/drawcheck-HOgMh0)
+EXIT 0

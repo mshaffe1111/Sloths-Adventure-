@@ -133,6 +133,7 @@ import { swimPush } from './softMud.ts'; // (ENG-W6MUD)
 import { drawCalmRing, drawCalmWaterBack, drawCalmWaterFront, drawCalmWaterOver, drawCalmWaterPlain } from './calmWaterArt.ts';
 import { swimHeadY } from './heroSwim.ts';
 import { WADE, WATER_SHAKE } from './openWater.ts'; // (ENG-SWIM)
+import { DUG, dugGrab, dugStep, type DugHall, type DugHold } from './dugHall.ts'; // (ENG-W6LIGHTS)
 import { CLAW, clawCatch, clawStep, clawUnder, isTop, type ClawRoot, type ClawState } from './clawRoot.ts'; // (ENG-W6CLAW)
 import type { OpenWaterPiece } from './pieces/openWaterPiece.ts'; // (ENG-SWIM)
 import { startTravel, stepTravel, travelEye, type Travel, type TravelRow } from './lookAlong.ts'; // [ENG-W6TIDE]
@@ -626,6 +627,12 @@ export class GameEngine {
   private ropes: Rope[];
   /** THE CLAW (clawRoot.ts, ENG-W6CLAW): the marked roots, how he holds one now, how long his thumb has been down on one, and the one just let go */
   private clawRoots: readonly ClawRoot[] = [];
+  /** THE HALL HE DUG (dugHall.ts, ENG-W6LIGHTS): it, how he holds it now, the thumb's time down on a floor of it, where he was, and what he let go of */
+  private dug: DugHall | null = null;
+  private dugHold: DugHold | null = null;
+  private dugDown = 0;
+  private dugFrom: { x: number; y: number } | null = null;
+  private dugOff = 0;
   private claw: ClawState | null = null;
   private clawHeld = 0;
   private clawOff = { root: -1, t: 0 };
@@ -1518,6 +1525,8 @@ export class GameEngine {
     swingSetup(this.vines);
     this.ropes = this.currentStage.ropes ?? [];
     this.clawRoots = this.currentStage.clawRoots ?? [];
+    this.dug = this.currentStage.dug ?? null; // (ENG-W6LIGHTS)
+    this.dugHold = this.dugFrom = null;
     this.claw = null;
     this.clawFrom = null;
     this.clawHeld = 0;
@@ -2970,7 +2979,7 @@ export class GameEngine {
       const movingToward = toward !== 0 && p.vx * toward > 20;
       wantGrab = p.grounded ? !aimedAway : movingToward || !aimedAway;
     }
-    const onRope = (this.clawRoots.length > 0 && this.clawMove(dt)) || this.updateRope(dt);
+    const onRope = (this.dug && this.dugMove(dt, this.input.state.up || this.upIntent > 0)) || (this.clawRoots.length > 0 && this.clawMove(dt)) || this.updateRope(dt);
     this.updateRopeLoad(dt);
     // (on a net the vine's climb below is skipped: updateNet has done all the moving, net.ts)
     const onNet = !onRope && this.updateNet(dt, wantGrab);
@@ -6860,6 +6869,59 @@ export class GameEngine {
       return true;
     }
     return true;
+  }
+
+  /**
+   * THE HAND HOLDS WHAT HE DUG (dugHall.ts, ENG-W6LIGHTS): true while he holds a side of the hall he dug (and this has done all his moving for the frame).
+   * Under a roof he is `hanging`, as on a rope; on a wall he is `climbing`, as on a trunk: so the thumb, the view and every "holding" check read him so.
+   */
+  private dugMove(dt: number, up: boolean): boolean {
+    const p = this.player, inp = this.input.state, h = this.dug!, from = this.dugFrom ?? { x: p.x, y: p.y };
+    this.dugFrom = { x: p.x, y: p.y };
+    // (let go by something else: a hurt, a respawn, the stage's own moves)
+    if (this.dugHold && (!(p.hanging || p.climbing) || Math.hypot(p.x - from.x, p.y - from.y) > 60)) this.dugHold = null;
+    if (p.grounded) this.dugOff = 0; else this.dugOff = Math.max(0, this.dugOff - dt);
+    if (!this.dugHold) p.dugHold = undefined;
+    const dir = ((inp.right ? 1 : 0) - (inp.left ? 1 : 0)) as -1 | 0 | 1;
+    if (!this.dugHold) {
+      if (p.hanging || p.climbing || p.isVineSwinging || p.swim || this.kit?.holding || this.knocked > 0 || this.isGameOver) { this.dugDown = 0; return false; }
+      this.dugDown = p.grounded && inp.down && !dir && !this.inputGrace ? this.dugDown + dt : 0;
+      if (this.dugOff > 0) return false;
+      this.dugHold = dugGrab(h, p.x, p.y, from, { x: dir, up, down: this.dugDown, grounded: p.grounded });
+      if (!this.dugHold) return false;
+      this.dugDown = 0;
+      Object.assign(p, { isVineSwinging: false, ducking: false, grounded: false, vx: 0, vy: 0, jumpsLeft: 1, isDoubleJumping: false, somersaultAngle: 0 });
+      this.standingOnId = -1;
+      this.glide = newGlide();
+      this.hands = null;
+      this.ropeGrace = 0.25; // (the press that brought him must not also take him off it)
+      this.jumpBufferTimer = this.upIntent = 0;
+      sound.playVineGrab();
+    }
+    const s = this.dugHold;
+    this.ropeGrace = Math.max(0, this.ropeGrace - dt);
+    const jump = inp.jumpPressed && this.ropeGrace <= 0, lean = (jump ? (this.input.source === 'keys' ? dir : inp.jumpSlant) || 0 : 0) as -1 | 0 | 1;
+    inp.jumpPressed = false;
+    const q = dugStep(h, s, { x: dir, y: ((inp.down ? 1 : 0) - (inp.up ? 1 : 0)) as -1 | 0 | 1, jump, lean }, dt);
+    // (going round a corner he turns to the side he is coming to early on, so a hand of his is always on the rock)
+    const n = s.turn && s.turn.u > 0.1 ? s.turn : null, wall = (n ? n.then !== 'roof' : s.on === 'wall');
+    if (wall) p.facing = n ? n.d : s.d; else if (dir) p.facing = dir;
+    p.walkCycle += Math.abs(q.vx || q.vy) * dt * 0.08;
+    Object.assign(p, { x: q.x, y: q.y, vx: q.vx, vy: 0, grounded: false, climbing: wall, hanging: !wall });
+    p.dugHold = s;
+    this.dugFrom = { x: p.x, y: p.y };
+    if (!q.off) return true;
+    this.dugHold = null;
+    p.dugHold = undefined;
+    p.climbing = p.hanging = false;
+    if (q.off === 'floor') { Object.assign(p, { vx: 0, jumpsLeft: 2, y: q.y - 1 }); return false; }
+    this.dugOff = CLAW.again; // (it does not take him straight back; a wall he steers into on the way down may have him after that)
+    if (q.off === 'drop') { p.vy = 60; return false; }
+    const jd = (lean || (s.on === 'wall' ? -s.d : p.facing)) as -1 | 1;
+    Object.assign(p, { facing: jd, vx: jd * 230, vy: -PHYS.jumpV * 0.82, squashX: 0.8, squashY: 1.25 });
+    this.launched = true;
+    sound.playJump();
+    return false;
   }
 
   /**

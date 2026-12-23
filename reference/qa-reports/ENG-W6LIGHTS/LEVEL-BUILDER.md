@@ -49,3 +49,8 @@ The water's lights are ENG-W6A's (`reference/qa-reports/ENG-W6A/LEVEL-BUILDER.md
 
 `finds: [{ id: 'w6_pocket', x, floor, plain: true }]`: it lies in plain sight as the thing it is, a soft light round it, `floor` its foot, and a swimmer takes it at a touch. Without `plain` it hides under a fern
 and wants a crouch, which nobody can do in the water. Only a find with a picture of its own may lie so (plainFindArt.ts PLAIN_FINDS: today Dot's feather); another throws and says so.
+
+## Wait for me (nothing to lay)
+
+He who swims on ahead of a floating lantern, out of its circle, and is put back three times in a row is shown what to do, by picture alone: Flicker's light goes out while he is ahead and still going, and he
+shines, sparks round him, when Pokey waits or falls back beside him. It ends the first time he keeps in the circle 3 s. The boat goes as ever. Numbers: fireflies.ts RUSH.
