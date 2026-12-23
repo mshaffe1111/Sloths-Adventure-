@@ -30,6 +30,8 @@ export const LAND = 770, WATER = LAND + 14, BED = WATER + 260, HEIGHT = 1400;
 export const CHEST = LAND - 58, HEAD = LAND - 150, KNEE = LAND - 52, OVER = WATER - 104, LOW = WATER - 34, HIGH = WATER - 140, POD = LAND - 140;
 /** a root in the gray stands this far over it */
 const ROOT = 22;
+/** he keeps his feet with this much of him past an edge (px, half his width and a hair) */
+const TOES = 24;
 
 type Row = { x: number; floor: number; n: number };
 type Water = NonNullable<Beat['water']>[number];
@@ -48,11 +50,12 @@ export function build66(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
   const flag = (px: number, up = 0) => { b.flags!.push({ x: px, floor: LAND - up }); if (easy) b.hearts!.push({ x: px + 80, floor: LAND - up }); };
   const stump = (px: number, w: number, up: number) => b.floors!.push({ x0: px, x1: px + w, y: LAND - up, thin: 18, style: 'branch' });
   const bunch = (px: number, y: number, o: { light?: string } = {}) => { (b.fireflies!.bunches as unknown[]).push({ x: px, y, ...o }); marks.bunches.push(px); };
+  /** (`stand`: to the lip and TOES past it: he can stand with half of him over the edge, and there too the light comes) */
   const pod = (px: number, light: string, stand: readonly [number, number], y = POD) => { (b.fireflies!.lanterns as unknown[]).push({ x: px, y, light, stand }); marks.pods[light] = { x: px, stand }; };
   /** gray from here, `w` px wide, its circles and roots by where they are in it */
-  const gray = (name: string, w: number, lights: ReadonlyArray<readonly [id: string, at: number, r: number]>, roots: ReadonlyArray<readonly [name: string, at: number, w: number]> = [], dress?: Water['dress']) => {
+  const gray = (name: string, w: number, lights: ReadonlyArray<readonly [id: string, at: number, r: number]>, roots: ReadonlyArray<readonly [name: string, at: number, w: number, up?: number]> = [], dress?: Water['dress']) => {
     const x0 = x, ls: Light[] = lights.map(([id, at, r]) => ({ id, x: x0 + at, r, from: 'none' }));
-    b.water!.push({ kind: 'gray', x0, x1: x0 + w, y: WATER, bed: BED, lights: ls, ...(roots.length ? { roots: roots.map(([, at, rw]) => ({ x0: x0 + at, x1: x0 + at + rw, up: ROOT })) } : {}), ...(dress ? { dress } : {}) });
+    b.water!.push({ kind: 'gray', x0, x1: x0 + w, y: WATER, bed: BED, lights: ls, ...(roots.length ? { roots: roots.map(([, at, rw, up]) => ({ x0: x0 + at, x1: x0 + at + rw, up: up ?? ROOT })) } : {}), ...(dress ? { dress } : {}) });
     b.floors!.push({ x0, x1: x0 + w, y: BED });
     for (const [n, at, rw] of roots) marks.roots[n] = [x0 + at, x0 + at + rw];
     marks.pools[name] = [x0, x0 + w]; x += w;
@@ -96,26 +99,29 @@ export function build66(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
     const f = bank(250); flag(f[0] + 90);
     // (each pool clear in its bunch's glow. The first bunch hangs over him: he drops in and swims beneath. The second sits on the water: he dives. THE THIRD GOES TO AND FRO,
     //  the first light that does: he stands on the root till it comes by, gets in under it and keeps step. Its way is short: upright too he never loses sight of it)
-    const [c] = gray('fly', 2080, [['w1', 300, 330], ['w2', 1030, 340], ['w3', 1585, easy ? 166 : 200]], [['fly1', 600, 120], ['fly2', 1310, 150]]);
-    bunch(c + 320, OVER, { light: 'w1' }); bunch(c + 1040, LOW, { light: 'w2' }); bunch(c + 1585, OVER, { light: 'w3' }); drift('w3', 245); b.flags!.push({ x: c + 1350, floor: WATER - ROOT });
+    const [c] = gray('fly', 2080, [['w1', 300, 330], ['w2', 1030, 340], ['w3', 1585, easy ? 166 : 200]], [['fly1', 600, 90], ['fly2', 1310, 150, 50]]);
+    bunch(c + 320, OVER, { light: 'w1' }); bunch(c + 1040, LOW, { light: 'w2' }); bunch(c + 1585, OVER, { light: 'w3' }); drift('w3', 245); b.flags!.push({ x: c + 1350, floor: WATER - 50 });
     const w = b.water!.at(-1)!; b.water![b.water!.length - 1] = { ...w, petals: [[c + 210, WATER + 40], [c + 320, WATER + 64], [c + 430, WATER + 40], [c + 900, WATER + 60], [c + 1040, WATER + 130], [c + 1180, WATER + 60]] };
   }
 
   if (on(4)) {
     beat('4 he goes and sits in it', 0.34);
-    const f = bank(640); flag(f[0] + 80);
+    // (its lip stands high out of the water: he has to jump out)
+    const f = bank(230, 52); flag(f[0] + 80, 52); bank(360);
     // A POD AT THE LIP: gray stops him, and there he stands. Flicker sits down in it; its water clears
-    const [c, c1] = gray('one', 820, [['one', 410, easy ? 380 : 440]]); pod(c + 32, 'one', [c - 200, c - 4], WATER - 110);
+    const [c, c1] = gray('one', 820, [['one', 410, easy ? 380 : 440]]); pod(c + 32, 'one', [c - 200, c + TOES], WATER - 110);
     petal(c1 - 130, 40);
-    const g = bank(780); flag(g[0] + 110);
-    b.floors!.push({ x0: g[0] + 300, x1: g[0] + 440, y: LAND - 62, thin: 18, style: 'branch' }); petal(g[0] + 370, 62);
+    // (an old hump between the two waters, up and over)
+    bank(100); const hump = bank(210, 70); flag(hump[0] + 50, 70); petal(hump[0] + 170, 70); bank(170);
     // ONE POOL IN TWO HALVES: at its lip he stops himself, and the first half clears. On the root between he stops himself again: Flicker comes, the second
     // half clears, and the water he just swam goes gray behind him. There is only one of him
-    const [e] = gray('halves', 1460, [['h1', 315, easy ? 300 : 340], ['h2', 1145, easy ? 300 : 340]], [['between', 630, 200]]);
-    pod(e + 32, 'h1', [e - 160, e - 4], WATER - 110); pod(e + 770, 'h2', [e + 650, e + 826], WATER - 140);
+    const [e] = gray('halves', 1460, [['h1', 315, easy ? 300 : 340], ['h2', 1145, easy ? 300 : 340]], [['between', 660, 150, 56]]);
+    // (and in the second half one hangs low: down under it. His light goes all the way to the bank there: whoever comes up late comes up in it)
+    bunch(e + 1150, LOW);
+    pod(e + 32, 'h1', [e - 340, e + TOES], WATER - 110); pod(e + 760, 'h2', [e + 664, e + 806], WATER - 170);
     // THE THIRD, FROM ABOVE: a pale root goes up and out over the gray, and its pod hangs past the end of it. He stops up there, and sees the water he asked for
     // open under him. (From the lip beneath it works as well: nobody who stops is refused)
-    const h = bank(600); flag(h[0] + 110); for (const d of [250, 350]) petal(h[0] + d, 0);
+    const h = bank(180); flag(h[0] + 60); const st = bank(170, 70); petal(st[0] + 85, 70); bank(210);
     const [d] = gray('two', 1000, [['two', 500, easy ? 440 : 520]]);
     b.clawRoots!.push({ x0: d - 130, x1: d + 190, y: LAND - 140, roll: true, from: 'left' }); petal(d + 40, 140); marks.roots.high = [d - 130, d + 190];
     pod(d + 236, 'two', [d - 110, d + 186], LAND - 250);
@@ -123,16 +129,17 @@ export function build66(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
 
   if (on(5)) {
     beat('5 two pools, one Flicker', 0.36);
-    const f = bank(460); flag(f[0] + 100); petal(f[0] + 230, 0);
+    const f = bank(76, 54); petal(f[0] + 38, 54); const k = bank(150); flag(k[0] + 50); const m = bank(130, -56); petal(m[0] + 65, -56); bank(130);
     // ONE COMES TOWARD HIM: Flicker lights the way to a root and no more; past it there is a light of its own that goes to and fro, its bunch low on the water. He waits
     // on the root till it comes, gets into the front of it, and goes down under the bunch that rides behind
-    const [a] = gray('a', 1300, [['a', 270, easy ? 252 : 302], ['near', 1050, easy ? 166 : 200], ['far', 1204, easy ? 110 : 132]], [['wait', 536, 124]]); pod(a + 32, 'a', [a - 200, a - 4], WATER - 110);
-    bunch(a + 1160, LOW, { light: 'near' }); drift('near', -265);
+    const [a] = gray('a', 1300, [['a', 270, easy ? 252 : 302], ['near', 960, easy ? 166 : 200], ['far', 1204, easy ? 110 : 132]], [['wait', 536, 124]]); pod(a + 32, 'a', [a - 256, a + TOES], WATER - 110);
+    bunch(a + 1070, LOW, { light: 'near' }); drift('near', -175);
     // (the first low one that moves: whoever dives while it is still going comes up past its light, and there is a still pool by the bank to come up in. It costs him a way, not a try)
     bunch(a + 1234, HIGH, { light: 'far' });
-    const g = bank(440); flag(g[0] + 110); petal(g[0] + 270, 0);
+    // (off its lip, and over a hump)
+    const g = bank(76, 54); petal(g[0] + 38, 54); const at5 = bank(200); flag(at5[0] + 50); const st = bank(150, 72); petal(st[0] + 75, 72); bank(130);
     // LEAVE HIM OR BRING HIM: four pale roots go on over the dark (quicker; a miss is a heart), and there is a pod (stop, then swim). Both ways are a way
-    const [c] = gray('b', 1330, [['b', 600, easy ? 538 : 645]], [['isle', 980, 220]]); pod(c - 40, 'b', [c - 150, c - 4]);
+    const [c] = gray('b', 1330, [['b', 600, easy ? 538 : 645]], [['isle', 990, 170]]); pod(c - 40, 'b', [c - 276, c + TOES]);
     for (const [at, w, up] of [[140, 120, 124], [370, 110, 156], [600, 110, 156], [830, 110, 124]]) pale(c + at, w, up);
     // (the brave way, for one who brought him: under the isle and out into the dark. His light ends a stroke short of the feather)
     b.finds = [{ id: 'w6_pocket', x: c + 1292, floor: WATER + 170, plain: true }];
@@ -145,9 +152,10 @@ export function build66(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
     // (first A LEAP: off a high root into a light that passes under it, in front of its bunch and not on it. From the end of the root he sees all of its way; it never
     //  comes to the lip beneath, so nobody walks in. A root like the one the last pod of beat 4 hung from)
     const f = bank(330); flag(f[0] + 90);
-    const [o] = gray('pass', 730, [['by', 310, easy ? 150 : 176]]); bunch(o + 385, LOW, { light: 'by' }); drift('by', 230);
+    const [o] = gray('pass', 710, [['by', 270, easy ? 150 : 176], ['shore', 630, easy ? 100 : 110]]); bunch(o + 345, LOW, { light: 'by' }); drift('by', 120); bunch(o + 645, HIGH, { light: 'shore' });
+    // (its way is short: where the root's end lets him down it is light at any time, so nobody pays for WHEN he came; and a still pool by the bank to come up in)
     pale(o - 130, 280, 140); marks.roots.leap = [o - 130, o + 150];
-    const n = bank(470); flag(n[0] + 60); const wall = x; marks.roots.bars = [wall, wall + 40];
+    const n = bank(140); flag(n[0] + 60); const dip = bank(90, -58); petal(dip[0] + 45, -58); bank(300); const wall = x; marks.roots.bars = [wall, wall + 40];
     b.floors!.push({ x0: wall, x1: wall + 40, y: LAND - 256 }); b.fireflies!.bars = [{ x0: wall, x1: wall + 40 }]; x += 40; bank(20);
     const [c] = gray('go', 980, [['c', 640, 262]]); pod(wall + 100, 'c', [wall - 296, wall - 4]);
     const limb = (n: string, x0: number, x1: number, up: number, from: 'left' | 'right' = 'left') => { b.clawRoots!.push({ x0, x1, y: LAND - up, roll: true, from }); marks.roots[n] = [x0, x1]; };
@@ -161,21 +169,23 @@ export function build66(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
 
   if (on(7)) {
     beat('7 the edge of the light', 0.4);
-    // FOUR CROSSINGS, a bunch drifting to and fro over each, its water with it; the V paces outside and never comes in. He gets in as it comes by and keeps step. Easy: shorter ways
-    const f = bank(270); flag(f[0] + 110);
-    const W = easy ? 710 : 780, R = 130, r = easy ? 146 : 176, l: Array<readonly [string, number, number]> = [], roots: Array<readonly [string, number, number]> = [];
-    const a0 = x, w = 4 * W + 3 * R, way = W - 2 * r + 20;
-    // (in the last two the first bunch is low and rides ahead of him: its way is shorter, so it rests a dive and a breath short of the root, and he comes up before it)
-    const goes = (i: number): number => (i < 4 ? way : way - 150);
-    for (let i = 0; i < 4; i++) { const u = i * (W + R); l.push([`v${i}a`, u + r - 10, r], [`v${i}b`, u + W - r + 10, r]); if (i < 3) roots.push([`v${i}`, u + W, R]); }
-    gray('edge', w, l, roots);
-    const q = b.water!.at(-1)!; b.water![b.water!.length - 1] = { ...q, lights: q.lights!.map((k, i) => ({ ...k, to: i % 2 ? k.x - goes(i) : k.x + goes(i), secs: goes(i) / 98, wait: 0.8 })) };
-    for (let i = 0; i < 4; i++) { const u = a0 + i * (W + R); bunch(u + r - 10 + (i >= 2 ? 84 : 0), i >= 2 ? LOW : OVER, { light: `v${i}a` }); bunch(u + W - r + 10, OVER, { light: `v${i}b` }); }
+    // FOUR CROSSINGS, two bunches going to and fro over each, against one another, their water with them; the V paces outside and never comes in. ALL OF THEM KEEP ONE TIME, and it is
+    // as long as his swim over: when he is set down at a root the next one is just coming in at its far side. The first root stands high (he jumps out), the second has the flag. Between the third and
+    // the fourth he need not rest at all: the lights meet at an old narrow root, and he goes down under it, out of the one and up in the other (who cannot, climbs out on it)
+    bank(76, 54); const f = bank(200); flag(f[0] + 50);
+    const W = easy ? 560 : 600, R = 130, r = easy ? 146 : 176, way = W - 2 * r + 20, a0 = x;
+    const from = [r - 10, W + R + r - 10, 2 * (W + R) + r - 10]; from.push(from[2] + way + 370);
+    // (a low bunch rests a dive and a breath short of the bank, and he comes up before it)
+    const w = from[3] + way + r + 140, roots = [['v0', W, R, 56], ['v1', 2 * W + R, R], ['v2', from[2] + way + 130, 110]] as const;
+    gray('edge', w, from.flatMap((u, i) => [[`v${i}a`, u, r], [`v${i}b`, u + way, r]] as const), roots);
+    const q = b.water!.at(-1)!; b.water![b.water!.length - 1] = { ...q, lights: q.lights!.map((k, i) => ({ ...k, to: i % 2 ? k.x - way : k.x + way, secs: way / 98, wait: 0.5 })) };
+    // (over the third it rides ahead of him; over the last it is low, too)
+    from.forEach((u, i) => { bunch(a0 + u + (i === 2 ? 84 : 0), OVER, { light: `v${i}a` }); bunch(a0 + u + way + (i === 3 ? 84 : 0), i === 3 ? LOW : OVER, { light: `v${i}b` }); });
     b.flags!.push({ x: a0 + 2 * W + 1.5 * R, floor: WATER - ROOT });
-    b.theV = [{ x0: a0 + 20, x1: a0 + w - 20, reach: 40, mud: roots.map(([, at]) => ({ x0: a0 + at + 20, x1: a0 + at + R - 20 })) }];
+    b.theV = [{ x0: a0 + 20, x1: a0 + w - 20, reach: 40, mud: roots.map(([, at, rw]) => ({ x0: a0 + at + 20, x1: a0 + at + rw - 20 })) }];
     // (nothing to do for a long root's length: he looks to his shoulder. The ground itself is quiet)
-    for (const i of [0, 2]) petal(a0 + W + i * (W + R) + R / 2, 8);
-    const g = bank(330); flag(g[0] + 90); const k = bank(300, -50); for (const d of [80, 150, 220]) petal(k[0] + d, -50);
+    petal(a0 + W + R / 2, 42);
+    bank(76, 54); const g = bank(230); flag(g[0] + 60); const k = bank(300, -50); for (const d of [80, 150, 220]) petal(k[0] + d, -50);
 
     // AND THEN HE GOES FIRST, root by root, as she did: he sits down on the next one and waits. What he has lit stays lit. The darkest water of the level
     b.x1 = x; beat('7 he goes first, as she did', 0.5);
@@ -193,11 +203,11 @@ export function build66(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
     beat('8 the crux', 0.44);
     // ONE CIRCLE, and it goes only with him in it. The low bunches come in pairs, a stroke to come up in between two, a longer one under a high bunch between pairs: down for both,
     // or up in the middle? A root half way with a flag, where it waits for him (far enough on that he has come up again). Three bumps at once are all of it. Easy: fewer
-    const f = bank(330); flag(f[0] + 90);
+    const f = bank(130); flag(f[0] + 20); const st = bank(110, 60); petal(st[0] + 55, 60); bank(150);
     const r = 190, w = 3640, mid = [1780, 1900] as const;
     const [a] = gray('wide', w, [['boat', 170, r]], [['half', mid[0], mid[1] - mid[0]]]);
     const q = b.water!.at(-1)!; b.water![b.water!.length - 1] = { ...q, lights: [{ ...q.lights![0], to: a + w - 170, secs: (w - 340) / 98 }] };
-    pod(a + 170, 'boat', [a - 130, a - 12], WATER - 66);
+    pod(a + 170, 'boat', [a - 130, a + TOES], WATER - 66);
     b.flags!.push({ x: a + 1840, floor: WATER - ROOT });
     for (const [at, y] of easy ? [[640, LOW], [960, HIGH], [1300, LOW], [2230, LOW], [2580, HIGH], [2920, LOW]] : [[480, LOW], [750, LOW], [935, HIGH], [1120, LOW], [1390, LOW], [2120, LOW], [2380, LOW], [2570, HIGH], [2760, LOW], [3020, LOW], [3280, LOW]]) (b.fireflies!.bunches as unknown[]).push({ x: a + at, y, dims: 'boat' }), marks.bunches.push(a + at);
   }

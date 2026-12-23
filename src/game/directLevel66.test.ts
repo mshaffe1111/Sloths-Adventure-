@@ -84,14 +84,24 @@ test('nothing that teaches is flown over: a pool or a half with one pod is wider
   }
 });
 
-test('a low bunch that rides with its light comes to rest with room to dive under it and come up again before the next root', () => {
+test('every low bunch he dives under on his way to a root or a bank (one that rides with its light, where it rests; one that hangs still) leaves room to come up again before it', () => {
   for (const s of SETTINGS) {
-    const w = all(s, 'water').find((q) => q.x0 === MARKS_66[s].pools.edge[0])!, easy = s === 'easy', low = L(s).beats.flatMap((b) => b.fireflies?.bunches ?? []).filter((b) => b.light?.startsWith('v') && b.y > WATER - 52);
-    assert.equal(low.length, 2);
+    const easy = s === 'easy', low = L(s).beats.flatMap((b) => b.fireflies?.bunches ?? []).filter((b) => !b.dims && b.y > WATER - 52), rides = low.filter((b) => lights(s).find((q) => q.id === b.light)?.to !== undefined);
+    // (still: beat 3's second pool, the second of the two halves. Riding: the first that moves, the leap's, the last crossing of the edge)
+    assert.deepEqual([low.length - rides.length, rides.length], [2, 3], s);
     for (const b of low) {
-      const l = w.lights!.find((q) => q.id === b.light)!, end = b.x + (l.to! - l.x), next = Math.min(...[...w.roots!.map((r) => r.x0), w.x1].filter((x) => x > end));
-      assert.ok(next - end - (easy ? 42 : 52) >= 140, `${s}: '${b.light}' rests ${Math.round(next - end)} px short of the root at ${next}`);
+      const l = lights(s).find((q) => q.id === b.light), w = all(s, 'water').find((q) => b.x > q.x0 && b.x < q.x1)!, end = b.x + (l?.to !== undefined ? Math.max(0, l.to - l.x) : 0), next = Math.min(...[...(w.roots ?? []).map((r) => r.x0), w.x1].filter((x) => x > end));
+      assert.ok(next - end - (easy ? 42 : 52) >= 140, `${s}: '${b.light ?? 'no light'}' at x ${b.x} rests ${Math.round(next - end)} px short of the root at ${next}`);
+      // (one that holds no light: a dive carries him some 500 px on. Under a root he would come up past it in the dark: so what is next is a bank, and it is light all the way there)
+      if (!b.light) { assert.equal(next, w.x1, `${s}: a root comes after the still one at x ${b.x}`); assert.ok((w.lights ?? []).some((q) => q.to === undefined && q.x - q.r <= b.x - 100 && q.x + q.r * (easy ? 1.2 : 1) >= next), `${s}: dark between the still one at x ${b.x} and the bank`); }
     }
+  }
+});
+
+test('the leap costs nobody for WHEN he came: where the root lets him down (its end and a run-off jump past it) it is light at any time', () => {
+  for (const s of SETTINGS) {
+    const [, end] = MARKS_66[s].roots.leap, l = lights(s).find((q) => q.id === 'by')!, r = l.r * (s === 'easy' ? 1.2 : 1), always = [Math.max(l.x, l.to!) - r, Math.min(l.x, l.to!) + r];
+    assert.ok(always[0] <= end + 70 && always[1] >= end + 290, `${s}: always light from ${Math.round(always[0] - end)} to ${Math.round(always[1] - end)} px past its end`);
   }
 });
 
@@ -118,7 +128,9 @@ test('a swimmer who brought Flicker takes the feather under the isle, and is bac
     // (from the last flag before the pool: he walks to its lip, stands till Flicker has lit it, and goes)
     const flag = Math.max(...all(s, 'flags').map((q) => q.x).filter((x) => x < c));
     g.stand(flag, 770);
-    for (let i = 0; i < 200 && g.p.x < c - 60; i++) g.frame({ right: true });
+    // (there is a hump between the two: up and over it)
+    for (let i = 0, was = 0; i < 260 && g.p.x < c - 60; i++) { const stuck = Math.abs(g.p.x - was) < 0.5 && g.p.grounded; was = g.p.x; g.frame({ right: true, ...(stuck ? { jump: true, press: true } : !g.p.grounded ? { jump: true } : {}) }); }
+    assert.ok(g.p.x >= c - 60 && g.p.grounded, `${s}: he stands at the lip`);
     for (let i = 0; i < 130; i++) g.frame({});
     const hp = g.p.hp; let got = false;
     for (let i = 0; i < 500 && !(got && g.p.x < c + 1180); i++) {
