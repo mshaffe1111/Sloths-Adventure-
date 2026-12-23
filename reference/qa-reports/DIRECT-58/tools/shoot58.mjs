@@ -18,7 +18,7 @@ const port = Number(portArg || 5483);
 const setting = which === 'easy' ? 'easy' : 'normal';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 fs.mkdirSync(outDir, { recursive: true });
-const toyId = '5-8';
+const toyId = process.env.STAGE || '5-8';
 
 const vite = spawn('npx', ['vite', '--port', String(port), '--host', '127.0.0.1', '--strictPort'], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
 let vout = '';
@@ -31,6 +31,17 @@ let shots = 0;
 
 /** every beat of 5-8, in order: he is stood a little before it and walks on, so what moves is moving; places read from the level's own layout */
 const SCENES = {
+  /** any stage's moon posts (STAGE=5-9 ... posts): beside the first post of each flower, its bark there */
+  async posts(h) {
+    const at = await h.read(() => { const e = window.__engine(); return (e.w5?.moon?.moons ?? []).filter((m) => m.steps.length).map((m) => { const q = m.steps[0], f = e.platforms.filter((p) => !p.soft && p.width > 100 && p.type === 'solid' && p.y > q.y - 260 && p.y < q.y + 420).map((p) => ({ x: Math.max(p.x + 40, Math.min(p.x + p.width - 40, q.x - 90)), y: p.y })).sort((a, b) => Math.hypot(a.x - q.x, a.y - q.y) - Math.hypot(b.x - q.x, b.y - q.y))[0]; return { q: [q.x, q.y], f, phase: m.phase }; }); });
+    for (const [i, m] of at.entries()) {
+      if (!m.f || (process.env.ONLY && !process.env.ONLY.split(',').includes(String(i)))) continue;
+      await h.stand(m.f.x, m.f.y, 300);
+      await h.read((ph) => { const w = window.__engine().w5.moon; w.t = 0.5 + (1 - (ph % 1)) * (w.moons.length ? 8.4 : 0); }, m.phase);
+      await h.step(300);
+      await h.shot(`posts-${i}`);
+    }
+  },
   async level(h) {
     const M = await h.read(async (s) => (await import('/src/game/direct/level58.ts')).MARKS_58[s], setting);
     const D = 400, B = M.beats;

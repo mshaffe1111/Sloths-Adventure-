@@ -431,7 +431,7 @@ test('a piece in a room starts again the same: restartRoom puts the breath at it
   });
 });
 
-test("a step's post takes the light of its place, as the carved trunks do (DIRECT-58, 12-22: daylight beige under the moon): the whole of it down its body, less on the cut top he stands on; in daylight, and with no light row, as painted", () => {
+test("a step's post takes the light of its place, as the carved trunks do (DIRECT-58, 12-22: daylight beige under the moon): in its own colour, but half as deep, body and cut top: it stands forward of the blue trees behind it (the lead, 12-23: with the whole of it the two were one blue); in daylight, and with no light row, as painted", () => {
   const alpha = (c: string) => Number(c.match(/([\d.]+)\)$/)![1]), rgb = (c: string) => c.replace(/,[^,]*$/, '');
   let lit = 0;
   for (const mood of Object.keys(MOOD_LOOK) as Array<keyof typeof MOOD_LOOK>) {
@@ -440,7 +440,7 @@ test("a step's post takes the light of its place, as the carved trunks do (DIREC
     lit++;
     const [top, body] = [stops[0][1], stops[stops.length - 1][1]];
     assert.ok(rgb(top) === rgb(bark) && rgb(body) === rgb(bark), `${mood}: the trunks' own colour`);
-    assert.ok(Math.abs(alpha(body) - alpha(bark)) < 1e-6 && Math.abs(alpha(top) - alpha(bark) / 2) < 2e-3, `${mood}: ${top} over ${body}`);
+    assert.ok(Math.abs(alpha(body) - alpha(bark) / 2) < 2e-3 && Math.abs(alpha(top) - alpha(bark) / 2) < 2e-3, `${mood}: ${top} over ${body}`);
   }
   assert.ok(lit >= 5 && barkAt([{ x: 0, mood: 'gold' }], 500) === null);
   assert.deepEqual(barkStops(barkAt(undefined, 500), 0.5), []);

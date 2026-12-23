@@ -206,14 +206,17 @@ const intoDark = (c: Ctx, w: number, h: number, from: number, to: number) => {
   c.fillRect(0, from, w, h - from);
   c.globalCompositeOperation = 'source-over';
 };
-/** the colour of the light its place stands in, laid on the bark as on the carved trunks (w5LightLook.ts barkAt): the whole of it down its body, `top`
- *  of it on its cut top, which stays the lighter: that is what he stands on. In daylight, and with no light row, as painted */
-export function barkStops(bark: string | null, top: number, body = 1): Array<[at: number, colour: string]> {
+/** a post stands FORWARD of the trees behind it (the lead, 12-23: they were the same blue, and what he stands on must read first): its body keeps this
+ *  share of the night's blue, so its bark is brown as the banks and logs are */
+const FORWARD = 0.5;
+/** the colour of the light its place stands in, laid on the bark as on the carved trunks (w5LightLook.ts barkAt): `body` of it down its body, `top`
+ *  of it on its cut top: that is what he stands on. In daylight, and with no light row, as painted */
+export function barkStops(bark: string | null, top: number, body = FORWARD): Array<[at: number, colour: string]> {
   if (!bark) return [];
   const at = (k: number) => bark.replace(/[\d.]+\)$/, (a) => `${(parseFloat(a) * k).toFixed(3)})`);
   return [[0, at(top)], [0.45, at(top)], [0.62, at(body)], [1, at(body)]];
 }
-const inLight = (c: Ctx, w: number, h: number, bark: string | null, top: number, body = 1) => {
+const inLight = (c: Ctx, w: number, h: number, bark: string | null, top: number, body?: number) => {
   if (!bark) return;
   const g = c.createLinearGradient(0, 0, 0, 60);
   for (const [t, colour] of barkStops(bark, top, body)) g.addColorStop(t, colour);
@@ -246,7 +249,7 @@ export const MOON_ART = {
   barkDeep: { w: 104, h: 1100, ax: 52, ay: 14, ready: () => w5ArtReady(), make: (c, w, h, bark) => { trunkLong(c, w, h); inLight(c, w, h, bark, 0.5); intoDark(c, w, h, 130, 560); } },
   /** the same where another room lies under the drop: a whole stump with its own foot, hung on two threads (post) */
   barkHung: { w: 124, h: 190, ax: 60, ay: 14, ready: () => w5ArtReady(), make: (c, w, h, bark) => { drawW5(c, 'trunkB', w / 2, h, w); inLight(c, w, h, bark, 0.5); } },
-  barkLit: { w: 104, h: 120, ax: 52, ay: 14, ready: () => w5ArtReady(), make: (c, w, h, bark) => { trunkTop(c, w, h); inLight(c, w, h, bark, 0.3, 0.7); tone(c, w, h, 'rgba(190, 206, 255, 0.12)'); footFade(c, w, h, h * 0.22); } },
+  barkLit: { w: 104, h: 120, ax: 52, ay: 14, ready: () => w5ArtReady(), make: (c, w, h, bark) => { trunkTop(c, w, h); inLight(c, w, h, bark, 0.3); tone(c, w, h, 'rgba(190, 206, 255, 0.12)'); footFade(c, w, h, h * 0.22); } },
   /** where she stood: World 5's own soil showing through the moss, trodden pale, its edge soft (from the ground's painted sheet) */
   worn: { w: 210, h: 34, ax: 105, ay: 13, ready: () => warmGround(5) && !!groundSheetImage(5), make: (c, w, h) => {
     // (a stretch of the first soil tile with no stone in it: 145 px in and 122 down of its SOIL_TILE square)
