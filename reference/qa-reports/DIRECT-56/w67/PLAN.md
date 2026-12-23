@@ -133,3 +133,18 @@ Still owed: 12 seeds, both hands, for the broken order, on the newer base.
 
 ## The third row (1:15 PM): laid on ENG-W6TIDE's d36ab3b58c67541071a8c7b4a0f752bc5aad07cd, both settings. NOT PLAYED yet
 `plan67-gray-toy-3.ts.txt`. It answers the lead's look at the stills: no floor 50 to 89 px thick any more (those were the black boxes); six uneven ledges up to the high wheel, not eight even ones; five steps in the well, not seven. The mill goes along: the raft in its tank, a channel in the air (under one, over one, under one), three boards over gray, one bucket, the door. Owed: played in all orders, stills, a light at each wheel, what the steps are fastened to.
+
+## The third row, played (2:41 PM). CHECKED, on ENG-W6TIDE's a4f387a3b34cd5b3f487a6607dc666c7e0d41cac, which holds the fourth push
+72 plays, touch: six orders, grown-up and child, seeds 1 to 3, both settings. **All 72 reach the door. 35 without a lift, no play with more than 2.** (The second row had one of 48 not home, and up to 42.) The bots play with my scratch patches (`scratch-tools.patch`): without them they do worse, see below.
+
+| hub to wheel, middle one, seconds | hard | easy |
+|---|---|---|
+| cellar, grown-up / child | 34 / 52 | **6 / 8** |
+| high, grown-up / child | 32 / 42 | 20 / 15 |
+| reeds, grown-up / child | 21 / 35 | 9 / 10 |
+
+**Too short now:** the quickest grown-up is home in 75 s on Easy, 87 on Normal. Our floor is 2:05. The mill, the crux, takes a grown-up 16 s. It gets the time.
+**What cured the children:** the window's sill level with the wheel's ledge, no slots, one wide opening, the high shelf's end right over it.
+**The well has seven steps again, not five:** a plain hop each. At 116 px each, bots and child hung there. The ledges up to the high wheel stay six.
+**What was the bots' and not the level's** (patched here, for the engine line): World 5's small steps skill called him back on the marked roots; a leg with a dive and a swing in it was laid straight through a wall; in a channel that is no tide he did not dive.
+**Stills:** `row3-sideways.jpg`, `row3-upright.jpg`, of the draft just before this one (ledges a little wider, no flag before the swing). "Which one first?" stands in many of them because my camera jumps; not proved yet.
