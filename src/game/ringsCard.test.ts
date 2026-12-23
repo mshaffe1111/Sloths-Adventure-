@@ -12,6 +12,7 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { setDifficulty } from './difficulty.ts';
 import { RINGS_TOY, ringsRow, ringsToyLayout } from './direct/ringsHarness.ts';
+import { LIGHT_TOY, lightRow, lightToyLayout } from './direct/waterLightHarness.ts';
 import { twoRow, TWO_WATERS_TOY, twoWatersToyLayout } from './direct/swimHarness.ts';
 import type { DirectLayout, Setting } from './direct/lay.ts';
 import { emptyGuideView, toScreenX, toScreenY, type GuideView } from './dotGuideView.ts';
@@ -83,6 +84,27 @@ test('put back on his root: his feet and the next gap are clear of any card, bot
       const c = put(v, x, y - 90 / v.zoom);
       assert.ok(!over(v, c, sim.p.x, sim.p.y - 2) && !over(v, c, gap, 784), `${name}: a card put down leaves them clear`);
     }
+  });
+});
+
+test('waiting on the bank for a light: the water it falls on is clear of any card, open or shut, and so are his feet, both shapes', () => {
+  onToy(LIGHT_TOY, lightToyLayout, () => {
+    const T = lightRow('normal'), sim = new RealPlay(LIGHT_TOY, 1), light = T.d.lights[0], w = (sim.e as unknown as { openW: OpenWaterPiece }).openW as unknown as { lit: Array<Array<{ k: number }>> };
+    drop(sim, T.d.x0 - 40, 765);
+    let open = 0, shut = 0;
+    for (let i = 0; i < 240; i++) {
+      sim.frame({});
+      if (!sim.p.grounded || i % 10) continue;
+      const k = w.lit[w.lit.length - 1][0].k;
+      if (k > 0.9) open++; else if (k < 0.1) shut++;
+      for (const shape of SHAPES) {
+        const v = seen(sim, shape), name = `${shape[0]}x${shape[1]}, step ${i}, open ${k.toFixed(1)}`, x = light - 60;
+        assert.ok(cardOnWant(v, toScreenX(v, x) - width(shape[0]) / 2, toScreenY(v, 800) - H / 2, width(shape[0]), H), `${name}: a card on the light's water is seen, and moved`);
+        const c = put(v, sim.p.x + 60, sim.p.y - 150);
+        assert.ok(!over(v, c, x, 800) && !over(v, c, sim.p.x, sim.p.y - 2) && !over(v, c, sim.p.x, sim.p.y - 50), `${name}: a card put down leaves the water and him clear`);
+      }
+    }
+    assert.ok(open > 3 && shut > 1, `seen open ${open} and shut ${shut}`);
   });
 });
 

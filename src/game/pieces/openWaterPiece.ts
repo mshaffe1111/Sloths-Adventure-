@@ -197,6 +197,13 @@ export class OpenWaterPiece implements StagePiece {
       out.push({ x0: g.x0 - 14, x1: g.x1 + 14, y0: g.y - 50, y1: g.y + 40 });
       by = true;
     }
+    // (and where a light falls on the water, shut or open: he waits for it on the bank and must see it come)
+    this.rows.forEach((r, i) => r.lights?.forEach((l, k) => {
+      const x = this.lit[i][k].x, w = Math.min(LIGHT_CLEAR, l.r);
+      if (Math.abs(this.py - r.y) > 160 || this.px < x - l.r - 260 || this.px > x + l.r + 120) return;
+      out.push({ x0: x - w, x1: x + w, y0: r.y - 50, y1: r.y + 90 });
+      by = true;
+    }));
     if (by) out.push({ x0: this.px - 34, x1: this.px + 34, y0: this.py - 40, y1: this.py + 12 });
   }
   /** out of the light: the rings round him are a warning like any other */
@@ -554,6 +561,8 @@ export class OpenWaterPiece implements StagePiece {
   }
 }
 
+/** half the width of a light's water that Dot's card keeps off (px): its middle, so a card still finds room beside it on an upright phone */
+const LIGHT_CLEAR = 110;
 /** how far in under a bank's face that leans back the bed's sand runs (px), thinning out to nothing */
 const UNDER_FACE = 84;
 /** a wall this low (px) has no lean to run in under */
