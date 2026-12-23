@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
 5-9's own evening, "candles" (ENG-LIGHT, 12-23; the lead: 5-6 and 5-9 were one grey-violet picture, their flowers washed out). A wash laid over the twilight set greyed
-all of it alike. Here its own pictures (w5twi2) are painted over by what each thing is: the wood and the hills down into deep violet, the orchids pink, and the
-last light a thin gold along the hills.
+all of it alike. Here its own pictures (w5twi2) are painted over by what each thing is: the wood and the hills down into deep violet, the orchids pink, and a
+pale dawn low on the hills.
 
   tools/art/w5/candles.py       writes src/assets/backdrops/w5candles-far, -sky, -mid, -near .webp      (needs numpy, pillow, opencv); then tools/art/w5/seams.py
 """
@@ -39,7 +39,7 @@ def save(part, rgb, a):
 
 
 # (the flowers on the trees a shade under those close by: what he picks and what bites stands out from them)
-for part, petal in (('mid', PETAL * 0.9), ('near', PETAL)):
+for part, petal in (('mid', PETAL * 0.74), ('near', PETAL * 0.86)):
     rgb, a, _ = paint(part, petal=petal)
     save(part, rgb, a)
 # the far country: its pale trees are leaves, not petals; only the flowers close by are pink, and the last light stands low over the hills
@@ -51,9 +51,14 @@ Y = np.linspace(0, 1, H)[:, None]
 low = step(Y, 0.56, 0.66)[..., None]
 near = np.clip(cv2.GaussianBlur(step(src.min(axis=2), 165, 205), (0, 0), 1), 0, 1)[..., None]
 rgb = rgb * (1 - low * np.maximum(near, pinks)) + src * PETAL * low * np.maximum(near, pinks)
-warm = step(src[..., 0] - src[..., 2], -28, 26) * step(src.mean(axis=2), 150, 190) * (1 - step(Y, 0.40, 0.46))
-warm = cv2.GaussianBlur(warm.astype(np.float32), (0, 0), 5)[..., None]
-rgb = rgb * (1 - warm) + (src * np.array([0.98, 0.66, 0.44])) * warm
+# DAWN, low on the hills (the lead, 12-23: it comes after 5-8's moon, and the Queen's garden is lilac and rose): thin gold on the ridge, rose over it, gone into the violet
+# (the sky there is the picture's only rose: its trees and hills are all bluer)
+warm = step(src[..., 0] - src[..., 2], -34, 14) * step(src.mean(axis=2), 150, 185) * (1 - step(Y, 0.41, 0.46))
+warm = cv2.GaussianBlur(warm.astype(np.float32), (0, 0), 2.5)[..., None]
+gold = step(Y, 0.30, 0.40)[..., None]
+dawn = (np.array([204, 128, 184.0]) * (1 - gold) + np.array([246, 200, 176.0]) * gold) * (src.mean(axis=2, keepdims=True) / 208)
+k = warm * (0.62 + 0.24 * gold)
+rgb = rgb * (1 - k) + dawn * k
 save('far', rgb, a)
 rgb, a, _ = paint('sky', petals=False, deep=np.array([0.52, 0.40, 0.78]))
 save('sky', rgb, a)

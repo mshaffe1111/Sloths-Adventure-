@@ -54,11 +54,11 @@ export const MOOD_LOOK: Record<LightMood, MoodLook> = {
   // the last orange going, plum below it, the lamps already lit
   lamps: { wash: [[255, 140, 90, 0.1], [130, 60, 120, 0.09], [70, 30, 100, 0.18]], sun: 0, base: 'dusk', grade: 'rgba(60, 20, 70, 0.22)', bark: 'rgba(80, 28, 108, 0.6)', wood: 'rgba(90, 40, 70, 0.45)', mist: [112, 70, 114], deep: [26, 11, 22], lights: 1 },
   // the tea hour: amber low between the trees, lamps on white cloths
-  hall: { wash: [[255, 186, 104, 0.1], [255, 160, 100, 0.03], [80, 30, 50, 0.1]], sun: 0, base: 'dusk', grade: 'rgba(74, 26, 50, 0.3)', bark: 'rgba(50, 34, 84, 0.6)', wood: 'rgba(96, 56, 44, 0.42)', mist: [158, 112, 122], deep: [38, 22, 32], lights: 1 },
+  hall: { wash: [[255, 186, 104, 0.1], [255, 160, 100, 0.03], [80, 30, 50, 0.1]], sun: 0, base: 'dusk', grade: 'rgba(74, 24, 56, 0.25)', bark: 'rgba(50, 34, 84, 0.6)', wood: 'rgba(96, 56, 44, 0.42)', mist: [158, 112, 122], deep: [38, 22, 32], lights: 1 },
   // the blue hour
   evening: { wash: [[90, 120, 220, 0.1], [50, 74, 180, 0.1], [22, 32, 100, 0.28]], sun: 0, base: 'twilight', grade: 'rgba(16, 32, 98, 0.62)', bark: 'rgba(20, 35, 110, 0.55)', wood: 'rgba(0, 14, 58, 0.45)', rim: 0.85, edgeLight: 0.2, mist: [92, 102, 176], deep: [16, 18, 42], lights: 1 },
   moon: { wash: [[190, 210, 255, 0.08], [110, 130, 220, 0.08], [26, 34, 104, 0.3]], sun: 0, base: 'night', grade: 'rgba(26, 36, 96, 0.12)', bark: 'rgba(20, 40, 150, 0.55)', wood: 'rgba(0, 26, 104, 0.45)', rim: 0.8, edgeLight: 0.85, mist: [58, 82, 130], deep: [11, 16, 36], lights: 1, shafts: 1, snow: 1 },
-  // the last light: deep violet, pink flowers, candle gold at the doors
+  // the end of the night: deep violet, pink flowers, candle gold at the doors, a pale dawn low on the hills
   candles: { wash: [[255, 190, 120, 0.05], [120, 60, 170, 0.06], [36, 12, 74, 0.18]], sun: 0, base: 'twilight', grade: 'rgba(30, 10, 70, 0.08)', bark: 'rgba(52, 24, 104, 0.55)', wood: 'rgba(44, 20, 84, 0.45)', mist: [112, 74, 158], deep: [20, 9, 34], lights: 1 },
 };
 

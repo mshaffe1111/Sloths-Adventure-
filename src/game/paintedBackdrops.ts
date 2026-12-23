@@ -55,13 +55,13 @@ const now = (): number => (typeof performance !== 'undefined' ? performance.now(
 type Part = keyof PaintedSet;
 const PARTS: Part[] = ['far', 'mid', 'near', 'sky', 'midup'];
 
-/** (ENG-LIGHT) a climb's sets (w5LightRow.ts RISE) have their own far country and sky, and stand in these sets' trees at its foot */
-export const TREES_OF: Partial<Record<string, string>> = { w5high1: 'w5twi1', w5high2: 'w5night' };
+/** (ENG-LIGHT) sets with a far country and a sky of their own, and the trees and near strip of these: a climb's (w5LightRow.ts RISE), and 5-6's tea hour */
+export const TREES_OF: Partial<Record<string, string>> = { w5high1: 'w5twi1', w5high2: 'w5night', w5tea: 'w5dusk2' };
 
 function urlFor(stem: string, part: Part): string | null {
   const own = FILES[`../assets/backdrops/${stem}-${part}.webp`];
+  if (!own && part !== 'far' && part !== 'sky' && TREES_OF[stem]) return FILES[`../assets/backdrops/${TREES_OF[stem]}-${part}.webp`] ?? null;
   if (own || part === 'sky' || part === 'midup') return own ?? null; // (the sky goes with its own far strip, the trunks' tops with their middle one: never borrowed)
-  if (part !== 'far' && TREES_OF[stem]) return FILES[`../assets/backdrops/${TREES_OF[stem]}-${part}.webp`] ?? null;
   // a far-only set (Worlds 1-4 and 6-10 through the day, stageBackdrops.ts) uses its own middle and near strips where it has them
   // (<stem>-mid / -near: hf-backdrops 2026-10-31, painted in that set's light) and borrows its world's for any it has not
   if (part !== 'far' && FAR_ONLY.includes(stem)) return FILES[`../assets/backdrops/w${worldOf(stem)}-${part}.webp`] ?? null;
