@@ -1,46 +1,38 @@
-# DIRECT-64: 6-4 "Low Tide". State, 12-23, 11:54 AM
+# DIRECT-64: 6-4 "Low Tide". State, 12-23, 12:12 PM
 
-**State.** The real level is written (`level64.ts.txt`, `level64-rows.diff.txt`) and is played out and home by every bot, in a throwaway copy. **It is not in the game's files on this branch yet**: it needs ENG-W6TIDE's 62730b9ee and ENG-W6MUD's
-ac59ce5cc in the base (this branch stands on c820d7ff4, where the row is refused).
-**Exact next step:** when that base is announced, merge it, put the two files in, and run the bar.
+**State.** The level is in the game's files (`src/game/direct/level64.ts`, its words, goal line, clue, journal) on World 6's base 5a02e1901. Bots play it out and home. Not finished: no test of its own yet, the tests that pin the old 6-4 not yet
+re-found, the bar not run.
+**Exact next step:** take the next base (jump through mud, mast, footprints, spoon, camera, fish), lay mast, prints and fish, write `directLevel64.test.ts`, start the whole unit suite, then the bar.
 
-The copy: ENG-W6TIDE 12e25dd5e, ENG-W6MUD 5ea10d014 and its for-tide.patch, joined by me. For the pictures only: ART-W6's copper strips, my water tint, my stand-in light.
-
-## Counted (real level, bots, `touch`)
-| Bot | Runs | Home | Lifted | Time |
+## How hard, measured (the shared hand 1.1, 120 crossings each; about)
+A sweep of gap and rise (`leaps-by-gap-and-rise.ts.txt`): a flat or a very high leap catches nobody. **150 px across and about 77 px up** catches a child about 3 times in 10 and a grown-up 3 to 5 in 100: he can't decide between one jump and two.
+| Puddle | x | Child misses in 100 | Ordinary hand | Easy, child |
 |---|---|---|---|---|
-| adult | Normal 1 to 3 | 3 of 3 | 0 | 2:11 |
-| kid | Easy 1 to 3 | 3 of 3 | 0 | 2:10 |
-| expert | Normal 1, 2 | 2 of 2 | 0 | 2:22 to 2:24 |
-| child (slow) | both, 1 | 2 of 2 | 0 | 3:09 to 3:22 |
-Just before the ribs were widened: 24 of 24 home, 0 lifted (kid on Normal too, seeds 1 to 7, 2:11 to 2:13).
-- **The first whole run was 1:52.** Under 2:00, so the way home got one new place: the ribs of a great wreck (x 9700 to 11,700). Out he climbs the hill between them; home he dives under one, over the hill, under the other.
-- **The door past the mast:** 0 of 2592 leaps from the water reached it at 1030; 0 of 90 from the barrel or the landing on today's stair.
-- **The stair to the door** is now barrel, crossbar, nest, door, each beside the last and a plain hop up. Three earlier shapes made the bots fall back; each fell the way a child would.
+| 1 | 3695 | 31 | 5 | 0 |
+| 2 | 4185 | 30 | 5 | not run |
+| 3 | 5575 | 27 | 3 | not run |
+| long one, two roots | 5870 | 33 | 5 | 0 |
+| long two, two roots | 6700 | 26 | 4 | 0 |
+| last but one | 13,590 | 31 | 5 | not run |
+| last | 14,230 | 32 | 5 | not run |
+**Added up: a child loses about 3.0 tries on the way out, a grown-up about 0.35.** On the layout just before (gaps of 165) Easy was 0 at all seven. The fish (27 and 38 in 100 for one who never looks) are not in yet.
+The planks over the bilge: 0 of 150, they catch nobody. The keel, the dives and the gray: NOT measured, the hand cannot swim.
 
-## How hard: MEASURED, and too easy
-By the shared hand (version 1.1, t-direct-58; 150 crossings each; about, not exact). I checked that it sees the gray water: my copy counts each time the water puts him back.
-| Where | Child misses in 100 | Ordinary hand | Easy, child |
-|---|---|---|---|
-| nine single puddles, 130 to 165 px, as first laid | 0 to 3 | 0 to 3 | not run |
-| **long puddle one**, x 5870 to 6535, on two narrow roots (new) | 9 | 0 | 0 |
-| **long puddle two**, x 6700 to 7330, on two narrow roots (new) | 19 | 0 | 0 |
-| crossbar to nest | 13 come down on the landing | 17 | not run |
-- Added up, the flats cost a child about 0.4 tries. My plan aimed for 1.5 there and 5 over the whole level. **Not there yet.**
-- The gray in the crux now starts 570 px behind him and comes at 115 px/s (the piece allows 118). Whether it catches a child I can't measure: the hand cannot swim. No bot was caught on this layout.
-- **A fish in each of the last two puddles** (the lead's yes), rings first. Somebody who hops without looking is caught 27 and 38 times in 100 (55 leaps each, spread over the fish's beat), for one heart. Bots read it and pass. A child who half looks lies somewhere under that; not measured.
-- With the long puddles: 6 of 6 runs home on Normal (adult, kid, expert, seeds 1 and 2), 2:13 to 2:29, nobody lifted; three of them were put back by a puddle, four times in all. The stills and the table above are from just before.
+## The crux
+It took a bot 8.7 s; now 12.9 s. The gray wakes once he is past the table, so it swallows the table behind him. It keeps about 560 px behind a steady swimmer: about 5 s of standing still and it has him. The keel stands 130 px out of the water with a
+shelf before it. The bots go through the cabins instead, the wreck's other road.
 
-## The lead's six, from the stills (`first-puddles-stair.jpg`: 8 places, both shapes)
-1. **The black slab: FOUND AND GONE.** Wood 50 to 89 px deep is taken for earth and painted down to the bottom of the picture (`terrain.ts` terrainLook, `protoArt.ts` bankPainted from 90 up). Three ledges of mine were that deep, one at the wreck's bow too.
-   Now 90 and more, and the level file refuses anything between.
-2. **Floating stumps:** the landing, the top step and the door's ledge are one root stair out of the bank now; the step by the two walls stands on the ground, the next is a lip of the rock. **One stump is left: the mast's place**, until ENG-W6TIDE's mast is in.
-3. **Sand cut off straight:** the tide's drawing, where a floor goes under wood or a step (x 2090, 9800, 12,200). Told ENG-W6TIDE. The square light at the last wall was my stand-in; ENG-W6MUD's real light replaces it.
-4. **The green-brown block at the right edge of 21** is the front of the gray behind him. The base says muddied water runs to the bank now; I look again there.
-5. **"It's awake. Swim!"** is said once and stays 5.9 s, both shapes, timed in the page. The five places were my own camera jumping on every second.
-6. **The blue-gray puddles:** ENG-W6A's base e777cf925 lights gray by the hour; not seen on my level yet.
+## Bots on this layout (with my patch to the route tool, `tideWay-shut-mud.patch.txt`, ENG-W6TIDE's to take)
+6 of 7 home with nobody lifted: adult and kid, Normal, seeds 1 and 2, and kid, Easy, 1: 2:15 to 2:21; expert 1: 2:34. **Expert 2 was lifted on: he had jumped through the stern's undug mud on the way out** and met it shut on the way home.
 
-## Rough, named
-3. No mast, table, chair, Dot on the door or footprints yet: their builders have them. One gray stump stands where the mast's nest will be. Four rocks and a boat hang in the air (ART-W6 has it).
-4. The digging line stays up past the first wall: the cure (`dug:first`) is in ENG-W6MUD's new hash.
-5. In the pictures I set him down from place to place, so some lines show where he would not hear them ("One chair" on the way home). The lines get their own trace.
+## Open faults, told to their builders
+1. **He jumps into or through undug mud**, 30 to 52 of 80 tries at all seven walls (`jump-into-undug-mud.ts.txt`). ENG-W6MUD, urgent.
+2. The route tool plans through a wall he left shut. ENG-W6TIDE, with a patch.
+3. A fish inside the sea's stretch is refused. ENG-W6TIDE and ENG-W6A. The row waits in the level as a comment.
+
+## Rough, named (`crux-and-dives.jpg`)
+1. The gray's front is an upright olive wall with a soft edge, not gray and not of this evening.
+2. Dark straight-edged strips under hanging wood (ENG-W6TIDE is on them).
+3. **Dot says "The water's watching. Don't give it anything to talk about." when he is hurt.** She sits on the door, 5000 px away. It is World 6's general line for a hurt, levels 1 to 5 (wayside.ts). The lead's to rule.
+4. One gray stump where the mast's nest will be. No table, chair, prints or spoon yet.
+5. In the stills I set him down from place to place, so "You dig" and "That's mud" show on the way home. The lines get their own trace.
