@@ -223,7 +223,7 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
     const live = (rows: readonly Seg[]): Seg[] => (easy ? rows.map(([a, b, h]) => [a, b, h] as const) : [...rows]);
     const own = wood(edges), hang = [...(w.nets ?? []), ...((easy && w.easyNets) || [])];
     const all: Wood[] = own.length ? own : (() => {
-      const main = grow(live(roads), edges, false, low), top = grow(live(high.filter((q) => q[0] >= 0)), edges, true), posts: Wood[] = (w.posts ?? []).map(([u, to, low0 = foot0 === T.ground ? 4 : -12, lean = 0]) => { const z = to ?? w.rise - 26, at = (k: number) => low0 + (z - low0) * k; return { foot: true, root: [[u + lean, at(0), 40], [u - 9 + lean * 0.4, at(0.33), 34], [u + 7, at(0.68), 28], [u, at(1), to === undefined ? 21 : 9]] }; });
+      const main = grow(live(roads).filter((q) => !more.some((g) => g.walk?.[0][0] === q[0])), edges, false, low), top = grow(live(high.filter((q) => q[0] >= 0)), edges, true), posts: Wood[] = (w.posts ?? []).map(([u, to, low0 = foot0 === T.ground ? 4 : -12, lean = 0]) => { const z = to ?? w.rise - 26, at = (k: number) => low0 + (z - low0) * k; return { foot: true, root: [[u + lean, at(0), 40], [u - 9 + lean * 0.4, at(0.33), 34], [u + 7, at(0.68), 28], [u, at(1), to === undefined ? 21 : 9]] }; });
       const near = (q: Seg) => { const m = (q[0] + q[1]) / 2; return posts.reduce((p, n) => (Math.abs(n.root[0][0] - m) < Math.abs(p.root[0][0] - m) ? n : p)); };
       // (a small bough far from every upright grows out of the trunk itself)
       const lone = (q: Seg) => !posts.length || Math.abs(near(q).root[0][0] - (q[0] + q[1]) / 2) > 190, small = live(w.boughs ?? []), bare = small.filter(lone).map(([a, b, h, c]) => (c ? [a, b, h - w.rise, c] : [a, b, h - w.rise]) as Seg), face = grow(bare, edges, true);
@@ -403,7 +403,11 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
       petals: [{ x: q.x(1424), floor: q.y(TOP.high) - 60, n: 1 }, { x: q.x(TOP.leaves[0][0]), floor: q.y(TOP.leaves[0][1]) - 60, n: 1 }, { x: q.x(TOP.leaves[1][0]), floor: q.y(TOP.leaves[1][1]) - 60, n: 1 }],
       pads: [{ id: 'crux', at: ([[378, 385, 1], [554, 430, 3], [730, 475, 5]] as const).map(([u, h, n]) => ({ x: q.x(u), y: q.y(h - 850), n })) }, { id: 'moon', at: TOP.leaves.map(([u, h, n]) => ({ x: q.x(u), y: q.y(h), n })) }],
       says: [q.say(TOP.door + 30, TOP.up, 'Dot', 'top')], lights: [{ kind: 'lantern', x: q.x(1050), floor: q.y(60) }, { kind: 'lamp', x: q.x(TOP.road - 28), floor: q.y(-190) }], flags: q.flag(470, 1180) }; },
-    undefined, easy ? [{ ...hangs(TOP.road - 60, TOP.bough[0] - EASY_REACH - 2, TOP.high), net: [TOP.road - 60, TOP.bough[0] - EASY_REACH - 2, TOP.high + NET_OVER] }] : []);
+    undefined, [
+      // (the door's limb goes out low, behind the bough under it all, and comes up only past the leaves: rising behind them it looked like a ramp to walk)
+      { root: [[1090, -380, 112], [1420, -352, 96], [1760, -300, 84], [1980, -150, 78], [2042, 60, 72], [2026, 250, 66]], walk: [[TOP.door, TOP.up, 60], [2640, TOP.up, 21]] },
+      ...(easy ? [{ ...hangs(TOP.road - 60, TOP.bough[0] - EASY_REACH - 2, TOP.high), net: [TOP.road - 60, TOP.bough[0] - EASY_REACH - 2, TOP.high + NET_OVER] as const }] : []),
+    ]);
 
   return { marks, layout: { width: T.width, height: T.height, spawn: f(T.left + 60, T.ground), exit: f(marks.exit.x, marks.exit.y), flagsMet: true,
       // (the light goes by how high he is, ENG-LIGHT's row, the lead's yes 12-22: warm at the foot, night in the middle, the moon at the door)
