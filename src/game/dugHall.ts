@@ -1,0 +1,248 @@
+/**
+ * THE HAND HOLDS WHAT HE DUG (World 7; reference/design/v2/w7-carvings/README.md, "The hall falls where he dug", rule 3 HOLD). He dug a picture square by square, and
+ * the real hall is solid where he did not. In it he walks the floors, climbs the walls, goes round the corners and creeps under the roofs, on any side of any
+ * dug square. Pure rules, on World 6's Claw's numbers (clawRoot.ts): the engine feeds them once a frame and applies what they say.
+ *
+ * ONE IDEA: his HAND is a point on the EDGE, the line where rock meets the air he dug, and it runs along that line. A corner of the edge depends only on the four
+ * squares that meet there, so there are few kinds of corner (dugHall.test.ts plays each one, both ways round).
+ */
+import { CLAW } from './clawRoot.ts';
+import { HANG_DROP, HAND_REACH } from './rope.ts';
+
+/** a square of the picture out in the hall (px) */
+export const BAY = { w: 320, h: 140 } as const;
+export const DUG = {
+  /** his body's middle this far out from a wall he holds (px) */
+  body: 26,
+  /** climbing a wall, up and down (px/s) */
+  climb: 150,
+  /** round a corner of rock: onto a wall, under a roof, up on a floor (s) */
+  turn: 0.3,
+  /** on a floor, a wall this near his middle can be taken (px); in the air, this near */
+  near: 40,
+  reach: 34,
+  /** thumb down this near a floor's end takes him over it, onto the wall below (px) */
+  lip: 44,
+  /** his hand this far under the top of a wall: up he goes, onto it (px) */
+  top: 14,
+} as const;
+
+/** a dig laid as a hall: `x0` its left side, `y` its floor (the top of row 1), rows of '.' dug and '#' rock. Row 0 is the hall's own air, all of it open */
+export interface DugHall { x0: number; y: number; rows: readonly string[] }
+export const dugCols = (h: DugHall): number => h.rows[0].length;
+/** is square (c, r) rock? Over row 0 all is air; round the picture, at its sides and under it, all is rock */
+export const rockAt = (h: DugHall, c: number, r: number): boolean => r <= 0 ? false : r >= h.rows.length || c < 0 || c >= dugCols(h) || h.rows[r][c] !== '.';
+export const leftOf = (h: DugHall, c: number): number => h.x0 + c * BAY.w;
+export const topOf = (h: DugHall, r: number): number => h.y + (r - 1) * BAY.h;
+export const colAt = (h: DugHall, x: number): number => Math.floor((x - h.x0) / BAY.w);
+export const rowAt = (h: DugHall, y: number): number => Math.floor((y - h.y) / BAY.h) + 1;
+
+/** the squares he dug, in his order ([column, row]), as rows */
+export function hallOf(squares: ReadonlyArray<readonly [number, number]>, cols: number, rows: number): string[] {
+  const g = Array.from({ length: rows }, (_, r) => Array.from({ length: cols }, () => (r === 0 ? '.' : '#')));
+  for (const [c, r] of squares) if (r >= 0 && r < rows && c >= 0 && c < cols) g[r][c] = '.';
+  return g.map((q) => q.join(''));
+}
+/** what is wrong with a hall, in words: [] is good */
+export function dugFaults(h: DugHall): string[] {
+  const out: string[] = [], n = h.rows[0]?.length ?? 0;
+  if (h.rows.length < 2 || n < 1) return ['the dug hall: a row of air and one of rock at the least'];
+  if (h.rows.some((q) => q.length !== n || /[^.#]/.test(q))) out.push("the dug hall: rows of the same length, '.' dug and '#' rock");
+  if (h.rows[0].includes('#')) out.push("the dug hall: row 0 is the hall's own air, all of it open");
+  // (he digs from the hall in: a hollow nobody could have dug is a mistake in the row)
+  const seen = airFrom(h);
+  h.rows.forEach((q, r) => [...q].forEach((s, c) => { if (s === '.' && !seen.has(r * n + c)) out.push(`the dug hall: the hollow at column ${c}, row ${r} is joined to nothing he dug from`); }));
+  return out;
+}
+/** every dug square joined to the hall, side to side */
+export function airFrom(h: DugHall): Set<number> {
+  const n = dugCols(h), seen = new Set<number>(Array.from({ length: n }, (_, c) => c)), todo = [...seen];
+  while (todo.length) { const q = todo.pop()!, c = q % n, r = (q - c) / n; for (const [a, b] of [[c + 1, r], [c - 1, r], [c, r + 1], [c, r - 1]] as const) if (a >= 0 && a < n && b >= 0 && b < h.rows.length && !rockAt(h, a, b) && !seen.has(b * n + a)) { seen.add(b * n + a); todo.push(b * n + a); } }
+  return seen;
+}
+/** its rock as solid blocks: runs of a row, joined down where the row under has the same, so no wall and no floor has a seam in it */
+export function dugBlocks(h: DugHall): Array<{ x: number; y: number; w: number; h: number }> {
+  const out: Array<{ c0: number; c1: number; r0: number; r1: number }> = [], n = dugCols(h);
+  for (let r = 1; r < h.rows.length; r++) for (let c = 0; c < n; c++) {
+    if (!rockAt(h, c, r)) continue;
+    let e = c; while (e + 1 < n && rockAt(h, e + 1, r)) e++;
+    const over = out.find((q) => q.r1 === r - 1 && q.c0 === c && q.c1 === e);
+    if (over) over.r1 = r; else out.push({ c0: c, c1: e, r0: r, r1: r });
+    c = e;
+  }
+  return out.map((q) => ({ x: leftOf(h, q.c0), y: topOf(h, q.r0), w: (q.c1 - q.c0 + 1) * BAY.w, h: (q.r1 - q.r0 + 1) * BAY.h }));
+}
+
+/** how he holds it: under a roof, or a wall on his side `d`. `hx`, `hy`: his hand, on the edge. `turn`: going round a corner of rock, u of the way */
+export interface DugHold {
+  on: 'roof' | 'wall'; d: -1 | 1; hx: number; hy: number;
+  turn?: { u: number; from: { x: number; y: number }; to: { x: number; y: number }; bow: { x: number; y: number }; then: 'roof' | 'wall' | 'floor'; d: -1 | 1; hx: number; hy: number };
+  /** the thumb that brought him has been off it (a roof is let go of by a fresh one) */
+  fresh: boolean;
+}
+export interface DugPad { x: -1 | 0 | 1; y: -1 | 0 | 1; jump: boolean; lean: -1 | 0 | 1 }
+/** where his feet are; `off`: what let him go: up on a floor (or down on one), let go, a leap */
+export interface DugPlace { x: number; y: number; vx: number; vy: number; off: null | 'floor' | 'drop' | 'leap' }
+
+const feet = (q: Pick<DugHold, 'on' | 'd' | 'hx' | 'hy'>) => ({ x: q.on === 'roof' ? q.hx : q.hx - q.d * DUG.body, y: q.hy + HANG_DROP });
+/** the wall's face at column c's side d */
+const face = (h: DugHall, c: number, d: -1 | 1): number => leftOf(h, d > 0 ? c + 1 : c);
+
+/** he goes round a corner: `bow`: how far out of the straight way his body swings */
+function round(s: DugHold, then: 'roof' | 'wall' | 'floor', d: -1 | 1, hx: number, hy: number, to: { x: number; y: number }, bow: { x: number; y: number }) { s.turn = { u: 0, from: feet(s), to, bow, then, d, hx, hy }; }
+
+/**
+ * can he take hold from here? His feet at (x, y), were at `from`. `up`: the thumb asks for a hold (a flick up, or held up); on a floor by a wall he
+ * takes the wall; at a floor's end, thumb down, he goes over it. In the air a wall he steers into takes him, and a roof his hands come up to
+ */
+export function dugGrab(h: DugHall, x: number, y: number, from: { x: number; y: number }, pad: { x: -1 | 0 | 1; up: boolean; down: number; grounded: boolean }): DugHold | null {
+  const c = colAt(h, x);
+  if (x < leftOf(h, 0) - DUG.near || x > leftOf(h, dugCols(h)) + DUG.near) return null;
+  if (pad.grounded) {
+    const r = rowAt(h, y - 2);
+    // (over the end of the floor he stands on, onto its side)
+    // (his middle may be past it already: he stands on it by his heels)
+    if (pad.down >= CLAW.press) for (const d of [-1, 1] as const) {
+      const f = [c, c - d].find((k) => rockAt(h, k, r + 1) && !rockAt(h, k, r) && Math.abs(face(h, k, d) - x) <= DUG.lip);
+      if (f === undefined || rockAt(h, f + d, r + 1) || rockAt(h, f + d, r)) continue;
+      const s: DugHold = { on: 'wall', d: -d as -1 | 1, hx: face(h, f, d), hy: topOf(h, r + 1) + DUG.top + 4, fresh: false };
+      s.turn = { u: 0, from: { x, y }, to: feet(s), bow: { x: d * CLAW.out, y: 0 }, then: 'wall', d: s.d, hx: s.hx, hy: s.hy };
+      return s;
+    }
+    if (!pad.up) return null;
+    for (const d of [-1, 1] as const) if (rockAt(h, c + d, r) && Math.abs(face(h, c, d) - x) <= DUG.near && pad.x !== -d) {
+      return { on: 'wall', d, hx: face(h, c, d), hy: Math.max(topOf(h, r), y - HANG_DROP - 6), fresh: true };
+    }
+    return null;
+  }
+  const hy = y - HANG_DROP, hr = rowAt(h, y - HAND_REACH);
+  for (const d of [-1, 1] as const) if (pad.x === d && rockAt(h, c + d, hr) && !rockAt(h, c, hr) && Math.abs(face(h, c, d) - x) <= DUG.reach) {
+    // (his hands under the rock's foot or over its head are brought onto it)
+    const lo = topOf(h, hr), hand = Math.max(lo + (rockAt(h, c + d, hr - 1) || rockAt(h, c, hr - 1) ? 0 : DUG.top + 2), Math.min(lo + BAY.h, hy));
+    if (!rockAt(h, c, rowAt(h, hand + HANG_DROP - 2))) return { on: 'wall', d, hx: face(h, c, d), hy: hand, fresh: true };
+  }
+  // (a roof: his hands came up to it, and the thumb is up)
+  if (pad.up) {
+    const a = from.y - HAND_REACH, b = y - HAND_REACH, r = rowAt(h, y - 20), roof = topOf(h, r);
+    if (rockAt(h, c, r - 1) && !rockAt(h, c, r) && Math.min(a, b) <= roof + CLAW.under && Math.max(a, b) >= roof - CLAW.over) return { on: 'roof', d: 1, hx: clampRoof(h, c, r, x), hy: roof, fresh: true };
+  }
+  return null;
+}
+/** on a roof in square (c, r): his hand no nearer to a wall beside it than his body's room */
+const clampRoof = (h: DugHall, c: number, r: number, x: number): number =>
+  Math.max(leftOf(h, c) + (rockAt(h, c - 1, r) ? DUG.body : 0), Math.min(leftOf(h, c + 1) - (rockAt(h, c + 1, r) ? DUG.body : 0), x));
+
+/** one frame of holding on: changes `s`, says where his feet are and whether he left it */
+export function dugStep(h: DugHall, s: DugHold, pad: DugPad, dt: number): DugPlace {
+  if (pad.y !== 1) s.fresh = true;
+  const was = s.turn ? null : feet(s), at = (off: DugPlace['off'] = null): DugPlace => { const p = feet(s); return { ...p, vx: was ? (p.x - was.x) / dt : 0, vy: was ? (p.y - was.y) / dt : 0, off }; };
+  if (s.turn) {
+    const q = s.turn;
+    q.u = Math.min(1, q.u + dt / DUG.turn);
+    const k = q.u * q.u * (3 - 2 * q.u), b = Math.sin(q.u * Math.PI);
+    if (q.u < 1) return { x: q.from.x + (q.to.x - q.from.x) * k + q.bow.x * b, y: q.from.y + (q.to.y - q.from.y) * k + q.bow.y * b, vx: 0, vy: 0, off: null };
+    s.turn = undefined;
+    if (q.then === 'floor') return { ...q.to, vx: 0, vy: 0, off: 'floor' };
+    Object.assign(s, { on: q.then, d: q.d, hx: q.hx, hy: q.hy });
+    return at();
+  }
+  if (s.on === 'roof') {
+    const r = rowAt(h, s.hy + 1);
+    if (pad.y === 1 && s.fresh) return at('drop');
+    if (pad.jump && pad.lean !== 0) return at('leap');
+    if (!pad.x) return at();
+    const c = colAt(h, s.hx - pad.x * 0.01), X = face(h, c, pad.x), nx = s.hx + pad.x * CLAW.speed * dt;
+    if (rockAt(h, c + pad.x, r)) {
+      // INNER corner: roof into wall. His hand comes to the corner, and the wall is his
+      if ((X - pad.x * DUG.body - nx) * pad.x <= 0) Object.assign(s, { on: 'wall', d: pad.x, hx: X, hy: s.hy });
+      else s.hx = nx;
+      return at();
+    }
+    if ((X - nx) * pad.x > 0 || rockAt(h, c + pad.x, r - 1)) { s.hx = nx; return at(); }
+    // OUTER corner: the roof's rock ends: round it, onto its side
+    s.hx = X;
+    const d = -pad.x as -1 | 1, hy = s.hy - 4;
+    round(s, 'wall', d, X, hy, { x: X - d * DUG.body, y: hy + HANG_DROP }, { x: pad.x * CLAW.out, y: 0 });
+    return at();
+  }
+  const c = colAt(h, s.hx - s.d), wall = rowAt(h, s.hy + 0.01);
+  if (pad.jump && pad.lean !== s.d) return at('leap');
+  // (at a wall's top under a roof, the thumb away from the wall: on along the roof)
+  if (pad.x === -s.d && !pad.y && rockAt(h, c, wall - 1) && s.hy - topOf(h, wall) <= 6) {
+    Object.assign(s, { on: 'roof', hx: s.hx - s.d * DUG.body, hy: topOf(h, wall) });
+    return at();
+  }
+  if (!pad.y) return at();
+  const ny = s.hy + pad.y * DUG.climb * dt;
+  if (pad.y < 0) {
+    const top = topOf(h, wall);
+    if (rockAt(h, c, wall - 1)) { s.hy = Math.max(top, ny); return at(); } // INNER: a roof over him
+    if (rockAt(h, c + s.d, wall - 1)) { s.hy = ny; return at(); } // (the wall goes on)
+    s.hy = ny;
+    if (ny > top + DUG.top) return at();
+    // OUTER: the wall's head: up on it
+    round(s, 'floor', s.d, s.hx, top, { x: s.hx + s.d * (DUG.body - 4), y: top }, { x: 0, y: -10 });
+    return at();
+  }
+  // (down: a floor under his feet)
+  const under = rowAt(h, ny + HANG_DROP - 0.01), row = rowAt(h, ny + 0.01);
+  if (rockAt(h, c, under)) { s.hy = topOf(h, under) - HANG_DROP; return at('floor'); }
+  if (rockAt(h, c + s.d, row)) { s.hy = ny; return at(); }
+  // OUTER: the wall's foot: round it, under its rock
+  const roof = topOf(h, row), hx = s.hx + s.d * 6;
+  s.hy = roof;
+  round(s, 'roof', s.d, hx, roof, { x: hx, y: roof + HANG_DROP }, { x: 0, y: 10 });
+  return at();
+}
+
+// ───────────── the edge as a map, and the check that a dig leaves a road
+/** a side of a dug square he can be on: its floor, a wall of it, its roof */
+export type DugSide = 'F' | 'L' | 'R' | 'C';
+export interface DugNode { c: number; r: number; s: DugSide }
+/** what the hand may do, for a check of the check: all of it, unless said */
+export interface DugCan { wall: boolean; roof: boolean; inner: boolean; outer: boolean }
+const ALL: DugCan = { wall: true, roof: true, inner: true, outer: true };
+export const nodeKey = (q: DugNode): string => `${q.c},${q.r},${q.s}`;
+/** (in the hall's own row the banks at its two sides count: up out of a shaft at the picture's edge he stands on one) */
+const open = (h: DugHall, c: number, r: number) => r === 0 ? c >= -1 && c <= dugCols(h) : c >= 0 && c < dugCols(h) && r > 0 && !rockAt(h, c, r);
+/** the sides of square (c, r) he can be on */
+export function sidesOf(h: DugHall, c: number, r: number, can: DugCan = ALL): DugNode[] {
+  const out: DugNode[] = [];
+  if (!open(h, c, r)) return out;
+  if (rockAt(h, c, r + 1)) out.push({ c, r, s: 'F' });
+  if (r > 0 && can.wall) { if (rockAt(h, c - 1, r)) out.push({ c, r, s: 'L' }); if (rockAt(h, c + 1, r)) out.push({ c, r, s: 'R' }); }
+  if (r > 0 && can.roof && rockAt(h, c, r - 1)) out.push({ c, r, s: 'C' });
+  return out;
+}
+/** along the edge from one side to the next, by hand and foot: never a drop */
+export function alongFrom(h: DugHall, q: DugNode, can: DugCan = ALL): DugNode[] {
+  const out: DugNode[] = [], has = (c: number, r: number, s: DugSide) => { const n = sidesOf(h, c, r, can).find((k) => k.s === s); if (n) out.push(n); };
+  const { c, r, s } = q, level = s === 'F' || s === 'C';
+  if (can.inner) for (const t of (level ? ['L', 'R'] : ['F', 'C']) as DugSide[]) has(c, r, t);
+  if (level) for (const d of [-1, 1]) { if (!open(h, c + d, r)) continue; const v = r + (s === 'F' ? 1 : -1); if (rockAt(h, c + d, v)) has(c + d, r, s); else if (can.outer) has(c + d, v, d > 0 ? 'L' : 'R'); }
+  else for (const d of [-1, 1]) { if (!open(h, c, r + d)) continue; const w = c + (s === 'L' ? -1 : 1); if (rockAt(h, w, r + d)) has(c, r + d, s); else if (can.outer) has(w, r + d, d < 0 ? 'F' : 'C'); }
+  return out;
+}
+/** where he lands if he lets go there */
+export function dropFrom(h: DugHall, q: DugNode): DugNode | null { let r = q.r; while (!rockAt(h, q.c, r + 1)) r++; return q.s === 'F' ? null : { c: q.c, r, s: 'F' }; }
+/** everywhere he can get to from there */
+export function reachFrom(h: DugHall, from: DugNode, can: DugCan = ALL): Map<string, DugNode> {
+  const seen = new Map([[nodeKey(from), from]]), todo = [from];
+  while (todo.length) { const q = todo.pop()!, d = dropFrom(h, q); for (const n of [...alongFrom(h, q, can), ...(d ? [d] : [])]) if (!seen.has(nodeKey(n))) { seen.set(nodeKey(n), n); todo.push(n); } }
+  return seen;
+}
+/** DOES THIS DIG LEAVE A ROAD: from every side of every square he can ever be on, can he get back to the hall, and to the door's square? '' yes; else from where not. For
+ *  his own dig, the moment he steps out */
+export function dugRoad(h: DugHall, door?: { c: number; r: number }, can: DugCan = ALL): string {
+  // (every place is asked by asking the other way round: who can reach the hall, who can reach the door)
+  const all: DugNode[] = [], back = new Map<string, DugNode[]>(), n = dugCols(h);
+  for (let r = 0; r < h.rows.length; r++) for (let c = -1; c <= n; c++) all.push(...sidesOf(h, c, r, can));
+  for (const q of all) { const d = dropFrom(h, q); for (const t of [...alongFrom(h, q, can), ...(d ? [d] : [])]) (back.get(nodeKey(t)) ?? back.set(nodeKey(t), []).get(nodeKey(t))!).push(q); }
+  const who = (goal: DugNode[]) => { const seen = new Set(goal.map(nodeKey)), todo = [...goal]; while (todo.length) for (const q of back.get(nodeKey(todo.pop()!)) ?? []) if (!seen.has(nodeKey(q))) { seen.add(nodeKey(q)); todo.push(q); } return seen; };
+  const hall = who(all.filter((q) => q.r === 0)), out = door && !rockAt(h, door.c, door.r) ? who(all.filter((q) => q.c === door.c && q.r === door.r)) : null;
+  for (const q of all) {
+    if (!hall.has(nodeKey(q))) return `no way back to the hall from ${nodeKey(q)}`;
+    if (out && !out.has(nodeKey(q))) return `no way to the door from ${nodeKey(q)}`;
+  }
+  return '';
+}
