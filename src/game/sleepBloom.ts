@@ -12,7 +12,8 @@
  *            only after a finger has been down again: whoever comes back to him has not let go of anything.
  *
  * THE CHILD WHO NEVER LETS GO: a finger that has not moved him for SLEEP.rests is resting, and from there a ladder runs (SLEEP.ladder): a ring
- * under each finger lifts away, over and over; his eyes go once; the row's line, once; and he falls asleep all the same. The setting "rest a
+ * under each finger lifts away, over and over; his eyes go once; the first bloom (the one with a line) bows to him once, low, and a thumb's print
+ * fades off each side of the picture, no words; then its line, once; and he falls asleep all the same. The setting "rest a
  * thumb to sleep" lets a resting finger count as off.
  */
 import { STILLNESS } from './stillness.ts';
@@ -44,8 +45,10 @@ export const SLEEP = {
   join: 2.0, wake: 1.0, spread: 0.6, up: 0.5,
   /** one breath of his, in and out: the lights and the warm place where he lies swell with it (s) */
   breath: 4.2,
-  /** a finger that has not moved him for this long is resting (s), and the ladder from there: his eyes once, the line, asleep */
-  rests: 1.0, ladder: { eyes: 5, line: 9, asleep: 14 },
+  /** a finger that has not moved him for this long is resting (s), and the ladder from there: his eyes once, the bow, the line, asleep */
+  rests: 1.0, ladder: { eyes: 5, bow: 6, line: 9, asleep: 14 },
+  /** the bow and the two prints take this long (s) */
+  bow: 2.0,
   /** his eyes stay half shut this long on the ladder (s) */
   blink: 0.9,
   /** the bloom calls (opens and shuts once) from this many falls on, over this long (s) */
@@ -99,7 +102,7 @@ export interface Glass {
 }
 export interface SleepIn { near: boolean; vx: number; grounded: boolean; glass: Glass }
 export type SleepPhase = 'awake' | 'asleep' | 'joining' | 'done';
-export type SleepEvent = 'near' | 'open' | 'touched' | 'eyes' | 'line' | 'asleep' | 'start' | 'light' | 'awake' | 'call';
+export type SleepEvent = 'near' | 'open' | 'touched' | 'eyes' | 'bow' | 'line' | 'asleep' | 'start' | 'light' | 'awake' | 'call';
 
 export interface SleepRun {
   phase: SleepPhase;
@@ -120,15 +123,21 @@ export interface SleepRun {
   lit: number;
   /** the line has been said; falls since he was last ready here; a call under way (s left) */
   said: boolean;
+  bowed: boolean;
   falls: number;
   calling: number;
   /** by which way he slept: letting go, or the ladder's last step */
   by: 'off' | 'rest' | null;
   was: { begun: number; moves: number; breaks: number };
 }
-export const newSleep = (g?: Glass): SleepRun => ({ phase: 'awake', ready: false, count: 0, rest: 0, armed: true, t: 0, open: 0, dark: 0, eyes: 0, lit: 0, said: false, falls: 0, calling: 0, by: null,
+export const newSleep = (g?: Glass): SleepRun => ({ phase: 'awake', ready: false, count: 0, rest: 0, armed: true, t: 0, open: 0, dark: 0, eyes: 0, lit: 0, said: false, bowed: false, falls: 0, calling: 0, by: null,
   was: { begun: g?.begun ?? 0, moves: g?.moves ?? 0, breaks: g?.breaks ?? 0 } });
 
+/** the bow at its time on the ladder, 0..1 through it, or null: only while the finger rests on */
+export const bowAt = (r: SleepRun): number | null => {
+  const u = (ladderAt(r) - SLEEP.ladder.bow) / SLEEP.bow;
+  return r.bowed && r.phase === 'awake' && !(r.count > 0) && u >= 0 && u < 1 ? u : null;
+};
 /** a piece of him is still asleep: his thumbs do not reach him */
 export const holds = (r: SleepRun): boolean => r.phase === 'asleep' || r.phase === 'joining' || (r.phase === 'done' && r.t < SLEEP.up);
 /** his breath at t s into the dark, 0..1: full and out again */
@@ -198,6 +207,7 @@ export function stepSleep(r: SleepRun, dt: number, i: SleepIn, seconds: number, 
   const e = SLEEP.ladder.eyes;
   if (L >= e && L - dt < e) out.push('eyes');
   r.eyes = L >= e && L < e + SLEEP.blink ? 1 : 0;
+  if (hasLine && !r.bowed && L >= SLEEP.ladder.bow) { r.bowed = true; out.push('bow'); }
   if (hasLine && !r.said && L >= SLEEP.ladder.line) { r.said = true; out.push('line'); }
   return out;
 }

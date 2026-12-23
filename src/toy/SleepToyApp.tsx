@@ -2,7 +2,7 @@
  * THE SLEEP TOY AS ONE PAGE (ENG-W8SLEEP): the three night blooms (direct/sleepHarness.ts) and nothing else: no menu, no HUD, no Dot, no save.
  * In place of App.tsx in the toy's own build only (python3 tools/testlink/build.py --toy sleep; vite.testlink.config.ts); never in the game.
  * A small switch, top left, holds the four lengths, the two settings and "rest a thumb to sleep"; the play log (sleepWatch.ts) is behind it,
- * so whoever plays is told nothing.
+ * so whoever plays is told nothing but where to go (START): never what to do with his thumbs, which is what the toy asks.
  */
 import React from 'react';
 import { GameEngine } from '../game/engine.ts';
@@ -25,6 +25,8 @@ interface Pick { setting: Setting; seconds: number; rest: boolean }
 interface Kept { when: string; pick: Pick; sound: boolean; lines: string[] }
 interface Inside { player: PlayerState; pieces: Array<{ kind: string }>; gameTime: number }
 const KEY = 'sleep-toy-plays';
+/** the one short line at the very start, gone once he has walked a moment */
+const START = 'Walk him to the light.';
 const load = (): Kept[] => { try { return JSON.parse(localStorage.getItem(KEY) ?? '[]') as Kept[]; } catch { return []; } };
 const text = (k: Kept, i: number) => `PLAY ${i + 1}, ${k.when}, ${k.pick.setting === 'easy' ? 'Easy' : 'Normal'}, asleep after ${k.pick.seconds} s${k.pick.rest ? ', a resting thumb counts' : ''}, sound ${k.sound ? 'on' : 'off'}\n${k.lines.join('\n')}`;
 
@@ -62,7 +64,7 @@ export default function App() {
     keep();
     engine.current?.stop();
     now.current = p;
-    setPick(p); setOpen(false); setDone(false); setLog(false); setLine('');
+    setPick(p); setOpen(false); setDone(false); setLog(false); setLine(START);
     setDifficulty(p.setting);
     trySleep(p.setting, p.seconds);
     setRestToSleep(p.rest);
@@ -92,6 +94,7 @@ export default function App() {
       const e = engine.current as unknown as Inside | null, f = e?.pieces.find((q) => q.kind === 'sleep') as unknown as SleepPiece | undefined;
       if (!e || !f || e.gameTime === seen) return;
       seen = e.gameTime;
+      if (watch.current.began !== null && e.gameTime - watch.current.began > 1.2) setLine((t) => (t === START ? '' : t));
       watch.current.step(f, { fingers: input.touchesDown }, e.gameTime, Math.abs(e.player.vx) > 20);
     };
     raf = requestAnimationFrame(look);
@@ -104,7 +107,7 @@ export default function App() {
     <div className="ft">
       <canvas ref={canvas} className="ft-canvas" />
       {!done && <ControlSwitch inputEngine={input} world={8} />}
-      <button type="button" className="ft-chip" aria-expanded={open} onClick={() => setOpen(!open)}>{pick.seconds.toFixed(1)}</button>
+      <button type="button" className="ft-chip" aria-label="Switch" aria-expanded={open} onClick={() => setOpen(!open)}>•••</button>
       {line && !done && !log && <p className="ft-line">{line}</p>}
       {open && (
         <div className="ft-card ft-pick" role="dialog" aria-label="How long until he is asleep">

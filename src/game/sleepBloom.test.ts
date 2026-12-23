@@ -8,7 +8,7 @@ import { layDirect, type Setting } from './direct/lay.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { InputEngine } from './inputEngine.ts';
 import { SleepWatch } from './sleepWatch.ts';
-import { answerOrder, bloomFaults, breathAt, setRestToSleep, SLEEP, SLEEP_START, SLEEP_TRY, trySleep, type SleepRun } from './sleepBloom.ts';
+import { answerOrder, bloomFaults, bowAt, breathAt, setRestToSleep, SLEEP, SLEEP_START, SLEEP_TRY, trySleep, type SleepRun } from './sleepBloom.ts';
 import type { SleepPiece } from './pieces/sleepPiece.ts';
 import { sound } from './audio.ts';
 import { play } from '../../tools/difficulty/sleepHand.ts';
@@ -227,6 +227,9 @@ test('the child who never lets go: his eyes once at 5 s, the words once at 9 s a
   const t0 = t.sim.t, clock = () => t.sim.t - t0 - SLEEP.rests;
   until(t, () => t.r.eyes === 1, 8); assert.ok(near(clock(), 5, DT * 3), `eyes at ${clock().toFixed(2)}`);
   until(t, () => t.r.eyes === 0, 2);
+  until(t, () => said(t).includes('bow'), 2); assert.ok(near(clock(), 6, DT * 3), `it bows at ${clock().toFixed(2)}`);
+  assert.equal(spoke.length, 0, 'the bow has no words');
+  until(t, () => bowAt(t.r) === null, 3); assert.ok(near(clock(), 8, DT * 3));
   until(t, () => spoke.length > 0, 8); assert.ok(near(clock(), 9, DT * 3), `the words at ${clock().toFixed(2)}`);
   until(t, () => t.r.phase === 'asleep', 8); assert.ok(near(clock(), 14, DT * 3), `asleep at ${clock().toFixed(2)}`);
   assert.equal(t.r.by, 'rest');
@@ -239,6 +242,7 @@ test('the child who never lets go: his eyes once at 5 s, the words once at 9 s a
   t.stand(T.two - 40);
   until(t, () => t.piece.runs[1].phase === 'asleep', 16);
   assert.equal(spoke.length, 1);
+  assert.ok(said(t).filter((w) => w === 'bow').length === 1 && !said(t, 1).includes('bow'), 'once, at the first bloom');
 });
 
 test('a finger that moves him starts the ladder again', () => {

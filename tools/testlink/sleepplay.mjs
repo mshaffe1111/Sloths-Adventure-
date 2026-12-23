@@ -52,7 +52,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([na
   const flick = async (ms = 140) => { await down(2, bx, ay); for (let k = 1; k <= 2; k++) await move(2, bx, ay - 50 * k); await page.waitForTimeout(ms); await lift(2); };
   try {
     await page.waitForFunction(() => window.__toy?.engine?.()?.player?.grounded, null, { timeout: 90000 });
-    await page.waitForTimeout(400);
+    await page.waitForTimeout(400); await shot('0-start');
     await page.tap('.ft-chip'); await page.waitForTimeout(150); await shot('0-switch');
     if (rest) { await page.getByText('Rest a thumb to sleep').tap(); await page.waitForTimeout(300); await page.tap('.ft-chip'); await page.waitForTimeout(150); }
     await page.locator('.ft-row', { hasText: setting === 'easy' ? 'Easy' : 'Normal' }).getByText(Number(seconds).toFixed(1), { exact: true }).tap();
@@ -65,7 +65,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([na
       await steer(0);
       await until((q) => q.r[n].ready, 4);
       if (never || rest) {
-        if (n === 0 && never) { await until((q) => q.r[0].rest > 10.3, 14); await shot(`${n + 1}-the-words`); }
+        if (n === 0 && never) { for (const [a, b] of [[7.35, 'bow-a'], [8, 'bow-b'], [8.5, 'bow-c']]) { await until((q) => q.r[0].rest > a, 14); await shot(`1-${b}`); } await until((q) => q.r[0].rest > 10.3, 14); await shot(`${n + 1}-the-words`); }
         await until((q) => q.r[n].phase === 'asleep', 18);
         await page.waitForTimeout(500);
         // (the finger that never left moves)

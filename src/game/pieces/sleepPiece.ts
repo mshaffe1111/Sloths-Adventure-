@@ -8,7 +8,7 @@
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { Platform } from '../types.ts';
 import { sound } from '../audio.ts';
-import { answerOrder, BOUGH, breathAt, callsHim, fellPast, holds, ladderAt, newSleep, SLEEP, sleepTime, stepSleep, type BloomLaid, type Glass, type SleepEvent, type SleepRun } from '../sleepBloom.ts';
+import { answerOrder, BOUGH, bowAt, breathAt, callsHim, fellPast, holds, ladderAt, newSleep, SLEEP, sleepTime, stepSleep, type BloomLaid, type Glass, type SleepEvent, type SleepRun } from '../sleepBloom.ts';
 
 const NONE: Glass & { spots: ReadonlyArray<{ x: number; y: number }> } = { fingers: 0, begun: 0, held: false, moves: 0, breaks: 0, away: false, spots: [] };
 /** the look (world px): the stem's height, a petal's length, the glow; the ring under a finger: its size, how far it lifts and how long one takes */
@@ -104,7 +104,7 @@ export class SleepPiece implements StagePiece {
   respawn(host: PieceHost) {
     const g = host.glass?.();
     // (what he has woken to stays: only a sleep under way is ended)
-    this.runs.forEach((r, i) => { if (r.phase !== 'done') this.runs[i] = { ...newSleep(g), falls: r.falls, said: r.said }; });
+    this.runs.forEach((r, i) => { if (r.phase !== 'done') this.runs[i] = { ...newSleep(g), falls: r.falls, said: r.said, bowed: r.bowed }; });
     this.yawnAt = null;
   }
 
@@ -121,7 +121,7 @@ export class SleepPiece implements StagePiece {
       if (l.walker && l.walker.x1 > x0 && l.walker.x0 < x1) this.walker(ctx, l.walker, l.floor, host.t);
       if (r.phase === 'awake') l.wakes.forEach((w, k) => { if (w.x > x0 && w.x < x1) this.flies(ctx, w.x, w.y, k, host); });
       if (r.phase === 'done' && r.t >= SLEEP.spread) for (const w of l.wakes) if (w.x > x0 && w.x < x1) this.bough(ctx, w.x, w.y, w.w ?? BOUGH.w);
-      if (l.x > x0 && l.x < x1) this.bloom(ctx, l, r, this.lean[i], host.t);
+      if (l.x > x0 && l.x < x1) this.bloom(ctx, l, r, this.lean[i], host.t, l.line ? bowAt(r) : null);
     });
   }
 
@@ -174,15 +174,15 @@ export class SleepPiece implements StagePiece {
   }
 
   /** shut, a bud on a stem that leans to him; open, white petals and their light */
-  private bloom(ctx: CanvasRenderingContext2D, l: BloomLaid, r: SleepRun, lean: number, t: number) {
-    const open = r.phase === 'awake' ? r.open : 1, hx = l.x + lean * 24, hy = l.floor - LOOK.stem + Math.abs(lean) * 8;
+  private bloom(ctx: CanvasRenderingContext2D, l: BloomLaid, r: SleepRun, lean: number, t: number, bow: number | null) {
+    const open = r.phase === 'awake' ? r.open : 1, low = bow === null ? 0 : Math.sin(Math.PI * bow) ** 0.7, side = lean < 0 ? -1 : 1, hx = l.x + lean * 24 + side * low * 20, hy = l.floor - LOOK.stem + Math.abs(lean) * 8 + low * 30;
     if (open > 0) this.glow(ctx, hx, hy - 8, LOOK.glow, LOOK.pale, 0.6 * open);
     ctx.save();
     ctx.lineCap = 'round';
     ctx.strokeStyle = '#7d8f86'; ctx.lineWidth = 6;
     ctx.beginPath(); ctx.moveTo(l.x, l.floor); ctx.quadraticCurveTo(l.x, l.floor - LOOK.stem * 0.6, hx, hy); ctx.stroke();
     ctx.translate(hx, hy);
-    ctx.rotate(lean * 0.45);
+    ctx.rotate(lean * 0.45 + side * low * 1.1);
     const n = 7, spread = 0.16 + 1.15 * open, len = LOOK.petal * (0.9 + 0.35 * open);
     for (const back of [true, false]) for (let k = 0; k < n; k++) {
       if ((k % 2 === 0) !== back) continue;
@@ -248,9 +248,29 @@ export class SleepPiece implements StagePiece {
     this.rings(ctx, host);
   }
 
+  /** a thumb's print by each side of the picture, low, where thumbs lie: there at once, then off to its side and gone */
+  private prints(ctx: CanvasRenderingContext2D, host: PieceHost, u: number) {
+    const { w, h } = host.view, a = Math.min(1, u * 10) * (1 - Math.max(0, (u - 0.25) / 0.75)) ** 1.2, off = Math.max(0, u - 0.25) ** 2 * 60;
+    for (const side of [-1, 1]) {
+      ctx.save();
+      ctx.translate(side < 0 ? w * 0.12 - off : w * 0.88 + off, h * 0.84 + off * 0.3);
+      ctx.rotate(side * -0.35);
+      ctx.globalAlpha = 0.9 * a;
+      ctx.strokeStyle = `rgb(${LOOK.pale})`; ctx.lineWidth = 3.4; ctx.lineCap = 'round';
+      // (the ridges: arches one inside another, open at the foot)
+      for (let k = 0; k < 4; k++) {
+        const rx = 27 - k * 7, ry = 35 - k * 8.5;
+        ctx.beginPath(); ctx.ellipse(0, k * 2.5, Math.max(3, rx), Math.max(5, ry), 0, Math.PI * (0.8 - k * 0.02), Math.PI * (2.2 + k * 0.02)); ctx.stroke();
+      }
+      for (const [y, half] of [[31, 15], [40, 9]]) { ctx.beginPath(); ctx.moveTo(-half, y); ctx.quadraticCurveTo(0, y + 5, half, y); ctx.stroke(); }
+      ctx.restore();
+    }
+  }
+
   private rings(ctx: CanvasRenderingContext2D, host: PieceHost) {
     const i = this.at, r = this.runs[i];
     if (!r || r.phase !== 'awake' || ladderAt(r) < 0 || r.count > 0) return;
+    if (this.rows[i].line && bowAt(r) !== null) return this.prints(ctx, host, bowAt(r)!);
     const v = host.view, p = host.player, l = this.rows[i], u = (ladderAt(r) % LOOK.every) / LOOK.every;
     for (const s of host.glass?.().spots ?? []) {
       const y = s.y - LOOK.lift * u * u;
