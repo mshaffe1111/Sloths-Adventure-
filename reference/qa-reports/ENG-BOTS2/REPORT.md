@@ -1,3 +1,13 @@
+# ENG-BOTS2, 12-23 morning: Dot's view with two flights at once (written 8:03 AM ET)
+
+`w5/j8/2-dots-view.patch`, cut on the join's 0aaf516d3 (engine: pieces/showPiece.ts, and dotShow.test.ts). When he runs on to the next spot while Dot is still out from the last, she flew the new flight and the view framed the old one's landing. The two were picked apart; now the flight she flies gives the view its landing. Found by DIRECT-55.
+- Test (dotShow 5, 5-5's own two spots): red without it ("the view 18040 to 18216 leaves out 18813"), green with it; the file 5 of 5.
+- Who else has it: 4-2 has one flight, 5-9 two that lie 1,476 px and a storey apart. No two at once in any play (kid, adult, expert, seed 1, both settings, both shapes), and the camera is the same on every frame with and without the change. So no stills of them.
+- 5-5 (15c44b3ac): two at once for 21 to 31 frames a play; there the camera moves, as meant. Stills of it: DIRECT-55's to make, not seen by me.
+- Lock (lockall, 2 layouts, both settings): 102 of 102 stages unchanged.
+
+---
+
 # ENG-BOTS2, 12-23 morning: the leap he never made (written 7:56 AM ET; stopped again)
 
 `w5/j8/1-old-leap.patch`, cut on the join's 7ab7c5bbf: one line in leapPad and its test. A leap he meant and never made (the breaking bough went first) was kept, and at the next lip he steered for the old far side, turned back in the air and fell. Found and cured by DIRECT-55; tested here.
