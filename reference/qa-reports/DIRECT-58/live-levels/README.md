@@ -4,7 +4,8 @@
 
 - Tools: `../tools/liveshoot.mjs` (draws one build's levels; the clock stopped, the engine stepped by hand, chance seeded) and `../tools/livecmp.py` (a dot counts only where
   the new build's whole range over the three moments lies outside live's, so what drifts or breathes drops out). About 8 minutes a build on 4 cores, both side by side.
-- Control: live against itself, 5-1, 5-2 and 5-4 whole: 15 stops of 292 with something, all of them grass tufts' colours, silk strands or specks of that size. Those are chance.
+- Control: live against itself, 5-1, 5-2 and 5-4 whole: 15 stops of 292 with something, all of them grass tufts' colours, silk strands or specks of that size. Those are chance. 4-9 whole: 0 of 170, so his other resting poses there are NOT chance; they begin where the first moved petal stood
+  (x 27,130): he takes it at another moment and rests from then. Read, not proven.
 - The commit of each is read from the code and the picture, not found by building commit by commit.
 - What it cannot see: cards, the HUD and anything else drawn over the canvas; what moves only as he plays; Easy; sound.
 
@@ -103,15 +104,15 @@
 | 4-9 | 27,130 | upright | petal49 | 8,045 | a petal moved to lead over the glide (84b487c76); at x 27,860 also his resting pose |
 | 4-9 | 27,860 | sideways | flag18 | 14,595 | a petal moved to lead over the glide (84b487c76); at x 27,860 also his resting pose |
 | 4-9 | 27,860 | upright | flag18 | 15,990 | a petal moved to lead over the glide (84b487c76); at x 27,860 also his resting pose |
-| 4-9 | 29,240 | sideways | flag19 | 3,897 | his resting pose only: another moment of it (not traced) |
-| 4-9 | 29,240 | upright | flag19 | 5,852 | his resting pose only: another moment of it (not traced) |
-| 4-9 | 30,300 | sideways | flag20 | 9,086 | his resting pose only: another moment of it (not traced) |
-| 4-9 | 30,300 | upright | flag20 | 8,044 | his resting pose only: another moment of it (not traced) |
-| 4-9 | 32,430 | sideways | petal56 | 4,383 | his resting pose only: another moment of it (not traced) |
-| 4-9 | 32,430 | upright | petal56 | 6,671 | his resting pose only: another moment of it (not traced) |
-| 4-9 | 33,100 | sideways | petal59 | 4,646 | his resting pose only: another moment of it (not traced) |
-| 4-9 | 33,100 | upright | petal59 | 6,957 | his resting pose only: another moment of it (not traced) |
-| 4-9 | 33,835 | sideways | petal60 | 1,957 | his resting pose only: another moment of it (not traced) |
-| 4-9 | 33,835 | upright | petal60 | 2,966 | his resting pose only: another moment of it (not traced) |
-| 4-9 | 34,798 | sideways | petal61 | 506 | his resting pose only: another moment of it (not traced) |
-| 4-9 | 34,798 | upright | petal61 | 759 | his resting pose only: another moment of it (not traced) |
+| 4-9 | 29,240 | sideways | flag19 | 3,897 | his resting pose only: another moment of it, from the first moved petal on |
+| 4-9 | 29,240 | upright | flag19 | 5,852 | his resting pose only: another moment of it, from the first moved petal on |
+| 4-9 | 30,300 | sideways | flag20 | 9,086 | his resting pose only: another moment of it, from the first moved petal on |
+| 4-9 | 30,300 | upright | flag20 | 8,044 | his resting pose only: another moment of it, from the first moved petal on |
+| 4-9 | 32,430 | sideways | petal56 | 4,383 | his resting pose only: another moment of it, from the first moved petal on |
+| 4-9 | 32,430 | upright | petal56 | 6,671 | his resting pose only: another moment of it, from the first moved petal on |
+| 4-9 | 33,100 | sideways | petal59 | 4,646 | his resting pose only: another moment of it, from the first moved petal on |
+| 4-9 | 33,100 | upright | petal59 | 6,957 | his resting pose only: another moment of it, from the first moved petal on |
+| 4-9 | 33,835 | sideways | petal60 | 1,957 | his resting pose only: another moment of it, from the first moved petal on |
+| 4-9 | 33,835 | upright | petal60 | 2,966 | his resting pose only: another moment of it, from the first moved petal on |
+| 4-9 | 34,798 | sideways | petal61 | 506 | his resting pose only: another moment of it, from the first moved petal on |
+| 4-9 | 34,798 | upright | petal61 | 759 | his resting pose only: another moment of it, from the first moved petal on |
