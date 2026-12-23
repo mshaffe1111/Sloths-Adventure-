@@ -31,7 +31,7 @@ import { frameFoot } from './art/inventory.ts';
 import { assignRockLooks, isPaintedRock, KIT_BOULDER, rockFramesOf, rockSheet, ROCK_SEAT, type RockLook } from './rockLooks.ts';
 import { PROTO2_FRAMES } from './proto2AtlasData.ts';
 import { PROTO3_FRAMES } from './proto3AtlasData.ts';
-import { DEPTH_DARK, DEPTH_STRIP, END_TURF, lipShadeRows, endPieceIn, drawEnd, drawLip, drawSoil, drawUnderside as drawHungUnderside, shadeLip, endFace, warmGround, soilTopAt, SOIL_TUCK, offSquare, setPaintBox, type DepthAt } from './groundPaint.ts';
+import { DEPTH_DARK, DEPTH_STRIP, END_TURF, lipShadeRows, endPieceIn, drawEnd, drawLip, drawSoil, drawUnderside as drawHungUnderside, shadeLip, endFace, warmGround, soilTopAt, SOIL_TUCK, offSquare, setPaintBox, type DepthAt, warmEnd } from './groundPaint.ts';
 import { drawLipShelf } from './lipShelf.ts';
 import { GROUND_FRAMES } from './groundAtlasData.ts';
 import { canvasLost } from './canvasLost.ts';
@@ -1181,6 +1181,30 @@ export function pillarHold(w: number, p: Platform, open: { left: boolean; right:
 }
 
 /**
+ * How far in from bank p's open end its rock may go over into the earth (drawEnd's `room`; undefined: as painted, no soft side). A pillar's two
+ * rocks meet and stay as they are, but over a low step on its other side the bank is earth all the way across. GAPS_MENDED's worlds only.
+ */
+function endRoom(w: number, p: Platform, open: BankOpen, right: boolean, hold: number | undefined): number | undefined {
+  const other = right ? open.leftStep : open.rightStep;
+  if (!GAPS_MENDED.has(w) || !(hold === undefined || (other !== undefined && other - p.y < SOFT_STEP))) return undefined;
+  return (right ? open.left : open.right) ? Infinity : p.width;
+}
+/** the soft sides of a stage's bank ends made ahead, under its title card (stageReady.ts): up to 4 ms a kind, some 30 in 5-1 */
+export function warmEnds(platforms: readonly Platform[]) {
+  if (!GAPS_MENDED.has(kitWorld) || !protoArtReady() || !warmGround(kitWorld)) return;
+  const banks = platforms.filter((p) => (p.height >= 50 || p.soil) && bankPainted(p));
+  for (const p of banks) {
+    const open = bankOpen(p, banks)?.open;
+    if (!open || open.bare) continue;
+    for (const right of [false, true]) {
+      if (!(right ? open.right : open.left)) continue;
+      const hold = pillarHold(kitWorld, p, open), room = endRoom(kitWorld, p, open, right, hold), step = right ? open.rightStep : open.leftStep;
+      if (room !== undefined) warmEnd(kitWorld, right ? p.x + p.width : p.x, room, step !== undefined && step - p.y < SHORT_STEP ? step - p.y : Infinity, hold);
+    }
+  }
+}
+
+/**
  * The outline drawBankArt cuts a bank's soil to, as one closed path (its top under the lip, each side, its bottom), and the soil's x range.
  * The soil runs down to `viewBottom` (out of sight), or, with `open.underside`, stops at the bank's own bottom: there the sides stop where
  * the underside meets them (an open end's face rounding into it) and the underside runs between them with a soft wobble (R-165.441).
@@ -1406,9 +1430,7 @@ export function drawBankArt(
     //  it takes the bank's whole width, or the soil showed between them as a thin line)
     const own = GAPS_MENDED.has(w) && open.left && open.right && p.width < endPieceIn(w, x), hold = pillarHold(w, p, open);
     // (and a wide bank's rock goes over into the earth in clods, on a bank against a higher one no further in than its own back)
-    //  (a pillar's two rocks meet and stay as they are, but over a low step on its other side the bank is earth all the way across)
-    const other = right ? open.leftStep : open.rightStep, wide = hold === undefined || (other !== undefined && other - p.y < SOFT_STEP);
-    const room = !GAPS_MENDED.has(w) || !wide ? undefined : (right ? open.left : open.right) ? Infinity : p.width;
+    const room = endRoom(w, p, open, right, hold);
     if (own) {
       ctx.save();
       ctx.beginPath();

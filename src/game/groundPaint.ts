@@ -938,7 +938,9 @@ export function endFaded(img: HTMLImageElement, e: GroundSheet['end'], w: number
 }
 
 /** the scratch canvases, one for each frame width (a held piece's is wider: one between them was made again at every turn, 5-1 x 13000) */
-const shades = new Map<number, HTMLCanvasElement>();
+const shades = new Map<number, HTMLCanvasElement[]>();
+/** how many of each: the ends that share a square, or stand on the squares next painted */
+const SHADES = 4;
 /** what each scratch canvas holds: an end lies on two to six squares, painted one after another, and was shaded afresh for each */
 const shadeHolds = new WeakMap<HTMLCanvasElement, { pic: CanvasImageSource; soft: HTMLCanvasElement | null; key: string }>();
 /**
@@ -955,12 +957,15 @@ function shadeEnd(
   at?: { w: number; x: number; y: number; right: boolean; left: number; ew: number }, soft?: HTMLCanvasElement | null,
 ): CanvasImageSource {
   try {
-    let shaded = shades.get(fw);
-    if (!shaded || canvasLost(shaded, 'bank end shade')) shades.set(fw, (shaded = document.createElement('canvas')));
-    if (shaded.width !== fw || shaded.height !== fh) { shaded.width = fw; shaded.height = fh; }
-    const key = `${fh}|${top}|${depth[0]}|${depth[1]}|${deep.join()}|${at ? `${at.w}|${at.x}|${at.y}|${at.right}|${at.left}|${at.ew}|${!!lipShadeRows(at.w, at.y)}|${!!blobField()}` : ''}`, has = shadeHolds.get(shaded);
-    if (has && has.pic === pic && has.soft === (soft ?? null) && has.key === key) return shaded;
+    const key = `${fh}|${top}|${depth[0]}|${depth[1]}|${deep.join()}|${at ? `${at.w}|${at.x}|${at.y}|${at.right}|${at.left}|${at.ew}|${!!lipShadeRows(at.w, at.y)}|${!!blobField()}` : ''}`, kept = shades.get(fw) ?? [];
+    shades.set(fw, kept);
+    const at0 = kept.findIndex((c) => { const has = shadeHolds.get(c); return !!has && has.pic === pic && has.soft === (soft ?? null) && has.key === key && !canvasLost(c, 'bank end shade'); });
+    // (the one used longest ago is painted over)
+    const shaded = at0 >= 0 ? kept.splice(at0, 1)[0] : kept.length < SHADES ? document.createElement('canvas') : kept.shift()!;
+    kept.push(shaded);
+    if (at0 >= 0) return shaded;
     shadeHolds.delete(shaded);
+    if (shaded.width !== fw || shaded.height !== fh) { shaded.width = fw; shaded.height = fh; }
     const g = shaded.getContext('2d')!;
     g.globalCompositeOperation = 'copy';
     g.drawImage(pic, 0, 0, fw, fh);
@@ -1049,6 +1054,21 @@ function softMask(e: GroundSheet['end'], key: string, room: number, cut: number,
   return mask;
 }
 
+/** the mask for one end (`plain`: its piece; `e`: its frame, a held one's wider), its kind to 8 units of room and 4 of cut */
+function softFor(w: number, plain: GroundSheet['end'], e: GroundSheet['end'], room: number, cut: number, hold?: number): HTMLCanvasElement | null {
+  const near = room > 170 ? Infinity : Math.round(room / 8) * 8, low = Math.round(cut / 4) * 4;
+  return softMask(e, `${w}|${e.x},${e.y}|${near}|${hold ?? ''}|${low}`, near, low, (d) => paintedBack(w, plain, d), hold);
+}
+/** a held piece's frame: its room outside it too */
+const heldFrame = (e: GroundSheet['end']): GroundSheet['end'] => ({ ...e, w: e.w + HELD_ROOM, cx: (e.cx * e.w) / (e.w + HELD_ROOM) });
+/** an end's mask made ahead, for a stage getting ready (protoArt.ts warmEnds) */
+export function warmEnd(w: number, x: number, room: number, cut: number, hold?: number) {
+  const s = sheet(w);
+  if (!s) return;
+  const e = endFrame(s.g, x);
+  softFor(w, e, hold === undefined ? e : heldFrame(e), room, cut, hold);
+}
+
 /**
  * the bank end piece at a right (or, mirrored, left) end x with the walking line at y; `cutAt`: faded out by that height (a step) over
  * `fade` px (0: cut clean, a short step); `depth`: the bank's view (the top and bottom shadeSoil darkens its soil by), and the rock is
@@ -1060,7 +1080,7 @@ export function drawEnd(ctx: C, w: number, x: number, y: number, right: boolean,
   let e = endFrame(s.g, x);
   const k = END_H / e.h;
   let ew = e.w * k;
-  const top = y - e.surf * END_H, plain = e, face = (d: number) => paintedBack(w, plain, d);
+  const top = y - e.surf * END_H, plain = e;
   // (its frame, a held one's room outside it too)
   const dir = right ? 1 : -1, xi = x - dir * e.cx * ew, xo = x + dir * ((1 - e.cx) * ew + (hold === undefined ? 0 : HELD_ROOM * k));
   if (offSquare(Math.min(xi, xo), top, Math.max(xi, xo), top + END_H)) return true;
@@ -1071,15 +1091,11 @@ export function drawEnd(ctx: C, w: number, x: number, y: number, right: boolean,
     const held = heldEnd(own ?? s.img, !!own, w, e, `${w}|${e.x},${e.y}|${hold}|${cutAt === undefined ? '' : Math.round((cutAt - top) / 8)}|${fade ?? ''}`, hold);
     if (held) {
       own = held;
-      e = { ...e, w: e.w + HELD_ROOM, cx: (e.cx * e.w) / (e.w + HELD_ROOM) };
+      e = heldFrame(e);
       ew = e.w * k;
     }
   }
-  let soft: HTMLCanvasElement | null = null;
-  if (room !== undefined && own && depth) {
-    const near = room > 170 ? Infinity : Math.round(room / 8) * 8, low = fade === 0 && cutAt !== undefined ? Math.round((cutAt - y) / 4) * 4 : Infinity;
-    soft = softMask(e, `${w}|${e.x},${e.y}|${near}|${hold ?? ''}|${low}`, near, low, face, hold);
-  }
+  const soft = room !== undefined && own && depth ? softFor(w, plain, e, room, fade === 0 && cutAt !== undefined ? cutAt - y : Infinity, hold) : null;
   const pic = own && depth ? shadeEnd(own, e.w, e.h, top, s.g.deep, depth, { w, x, y, right, left: -e.cx * ew, ew }, soft) : own;
   ctx.save();
   ctx.translate(x, 0);
