@@ -118,6 +118,12 @@ export const rowOf = (r: TideRow): OpenWaterRow => ({
 /** a float's deck with the water's top at y */
 export const deckAt = (f: TideFloat, y: number): number => Math.min(f.on - FLOATS[f.kind].h, y - FLOATS[f.kind].free);
 
+/** A PUDDLE in a tide's own stretch: gray, all of it inside. It costs while the water is out; once the water's top is over it, it is gone. The top and a mark lie this far apart (px) */
+export const PUDDLE = 40;
+export const isPuddle = (q: Pick<OpenWaterRow, 'kind' | 'x0' | 'x1'>, r: Pick<TideRow, 'x0' | 'x1'>): boolean => q.kind === 'gray' && q.x0 >= r.x0 && q.x1 <= r.x1;
+/** mud that starts in the middle of a water starts this far behind the point that wakes it (px): out of the picture, whichever way the phone is held */
+export const MUD_BEHIND = 560;
+
 /** how a tide stands once its first `n` moves are done */
 export interface TideMark { y: number; gray: boolean; /** clear down to here */ clear: number; mud?: MudRow }
 export function markAfter(r: TideRow, n: number): TideMark {
@@ -133,15 +139,21 @@ export function markAfter(r: TideRow, n: number): TideMark {
 export const speedOf = (m: TideMove, d: number): number => Math.min(TIDE.most, Math.max(m.speed ?? TIDE.speed, d / (TIDE.longest - TIDE.ease)));
 
 /** the stage as it stands after some moments (`had`): each tide's water at its mark, its floats on it. For the check, the bots and the tests */
-export function stageAt<S extends Pick<GeneratedStage, 'platforms' | 'openWater' | 'tides'>>(stage: S, had: (name: string) => boolean): S {
-  if (!stage.tides?.length) return stage;
+export function stageAt<S extends Pick<GeneratedStage, 'platforms' | 'openWater' | 'tides' | 'thorns'>>(stage: S, had: (name: string) => boolean): S {
+  if (!stage.tides?.length && !stage.thorns?.length) return stage;
   const water: OpenWaterRow[] = [], floats = new Map<number, number>(), gone: Array<{ x0: number; x1: number; y: number }> = [], dry: TideLaid[] = [];
-  stage.openWater!.forEach((w, i) => {
-    const t = stage.tides!.find((q) => q.water === i);
-    if (!t) { water.push(w); return; }
-    let n = 0;
-    while (n < t.moves.length && whenDone(t.id, n, t.moves[n].when, had)) n++;
-    const s = markAfter(t, n), row = rowOf(t);
+  const now = (t: TideLaid): TideMark => { let n = 0; while (n < t.moves.length && whenDone(t.id, n, t.moves[n].when, had)) n++; return markAfter(t, n); };
+  stage.openWater?.forEach((w, i) => {
+    const t = stage.tides?.find((q) => q.water === i);
+    if (!t) {
+      // (a puddle under a tide's top is gone; one that lies there is no floor to walk on)
+      const over = stage.tides?.find((q) => isPuddle(w, q));
+      if (over && now(over).y <= w.y) return;
+      if (over) gone.push({ x0: w.x0, x1: w.x1, y: w.y });
+      water.push(w);
+      return;
+    }
+    const s = now(t), row = rowOf(t);
     t.floats?.forEach((f, k) => floats.set(t.floatIds[k], deckAt(f, s.y)));
     if (s.y === DRY) { dry.push(t); return; }
     if (s.gray) gone.push({ x0: t.x0, x1: t.x1, y: s.y });
@@ -149,7 +161,7 @@ export function stageAt<S extends Pick<GeneratedStage, 'platforms' | 'openWater'
   });
   return {
     ...stage, openWater: water, tides: undefined,
-    platforms: stage.platforms.filter((p) => !gone.some((g) => p.y > g.y && p.x >= g.x0 - 1 && p.x + p.width <= g.x1 + 1)).map((p) => {
+    platforms: stage.platforms.filter((p) => !stage.thorns?.some((h) => Math.abs(p.y - h.floor) < 2 && p.x < h.x1 && p.x + p.width > h.x0)).filter((p) => !gone.some((g) => p.y > g.y && p.x >= g.x0 - 1 && p.x + p.width <= g.x1 + 1)).map((p) => {
       const y = floats.get(p.id);
       if (y !== undefined) return { ...p, y };
       return p.bed && dry.some((t) => p.x < t.x1 && p.x + p.width > t.x0) ? { ...p, bed: undefined } : p;
@@ -195,7 +207,8 @@ const hops = (a: Platform, b: Platform): boolean => a.y - b.y <= HOP.up && Math.
 /** what is wrong with a stage's tides, in words (direct/lay.ts throws them); [] when they are right. `platforms`: all laid, the floats too */
 export function tideFaults(rows: readonly TideLaid[], platforms: readonly Platform[], flags: ReadonlyArray<{ x: number; y: number }>, wheels: readonly string[], easy: boolean, waters: readonly OpenWaterRow[] = [], world: { width: number; height: number } = { width: Infinity, height: Infinity }): string[] {
   const bad: string[] = [];
-  const mine = new Set(rows.flatMap((r) => r.floatIds)), still = platforms.filter((p) => !mine.has(p.id) && p.type === 'solid' && !p.broken);
+  // (soft mud holds nothing and shuts nothing: he digs it away)
+  const mine = new Set(rows.flatMap((r) => r.floatIds)), still = platforms.filter((p) => !mine.has(p.id) && p.type === 'solid' && !p.broken && !p.mud);
   for (const [i, r] of rows.entries()) {
     const name = `tide '${r.id}'`;
     if (rows.findIndex((q) => q.id === r.id) !== i) bad.push(`${name}: its id is used twice`);
@@ -203,7 +216,15 @@ export function tideFaults(rows: readonly TideLaid[], platforms: readonly Platfo
     if (typeof r.from === 'number' && r.from >= r.bed) bad.push(`${name} starts at ${r.from}, under its bed ${r.bed}: say 'dry'`);
     if (r.x0 < 0 || r.x1 > world.width || r.bed > world.height) bad.push(`${name} runs out of the world`);
     if (!(r.x1 - r.x0 >= 240)) bad.push(`${name} is ${r.x1 - r.x0} px wide: 240 or more`);
-    waters.forEach((q, j) => { if (j !== r.water && q.x0 <= r.x1 && q.x1 >= r.x0) bad.push(`${name} meets the water at x ${q.x0}-${q.x1}: a bank between them, for its top moves and theirs does not`); });
+    waters.forEach((q, j) => {
+      if (j === r.water || q.x0 > r.x1 || q.x1 < r.x0) return;
+      if (isPuddle(q, r)) {
+        for (let n = 0; n <= r.moves.length; n++) { const s = markAfter(r, n); if (s.y !== DRY && Math.abs(s.y - q.y) < PUDDLE) bad.push(`${name} at its mark ${s.y} stands ${Math.round(Math.abs(s.y - q.y))} px from the top of the puddle at x ${q.x0}-${q.x1}: ${PUDDLE} or more over it, or under it, so it is plain which it is`); }
+        if (r.gray) bad.push(`${name} is gray and has a puddle of gray in it at x ${q.x0}-${q.x1}: nobody could tell them apart`);
+        return;
+      }
+      bad.push(`${name} meets the water at x ${q.x0}-${q.x1}: a bank between them, for its top moves and theirs does not (a gray puddle lying wholly in its stretch may stay: gone once the water is over it)`);
+    });
     for (const [end, x] of [['left', r.x0 - 6], ['right', r.x1 + 6]] as const) if (x > 0 && x < world.width && !still.some((p) => p.x <= x && p.x + p.width >= x && p.y < topMark(r) && p.y + p.height > r.bed - 2)) bad.push(`${name} has nothing to hold it at its ${end} end, from its highest mark to its bed`);
     for (let x = r.x0 + 30; x < r.x1 - 30; x += 60) if (!still.some((p) => p.x <= x && p.x + p.width >= x && p.y <= r.bed + 1 && p.y > topMark(r) && p.y + p.height > r.bed)) { bad.push(`${name} has no bed at x ${x}`); break; }
     // ── what he does
@@ -287,6 +308,11 @@ export function tideFaults(rows: readonly TideLaid[], platforms: readonly Platfo
         const v = s.mud.speed ?? 85, swim = (OPEN_FEEL.base + OPEN_FEEL.top) / 2, dir = s.mud.from === 'left' ? 1 : -1;
         if (v > swim * MUD_MAX) bad.push(`${at}: its mud comes at ${v} px/s, over ${Math.round(swim * MUD_MAX)}`);
         if (s.mud.at < r.x0 || s.mud.at > r.x1) bad.push(`${at}: its mud's point ${s.mud.at} is not in it`);
+        if (s.mud.start !== undefined) {
+          const back = (s.mud.at - s.mud.start) * dir;
+          if (s.mud.start < r.x0 || s.mud.start > r.x1) bad.push(`${at}: its mud starts at x ${s.mud.start}, which is not in it`);
+          else if (back < MUD_BEHIND) bad.push(`${at}: its mud starts ${Math.round(back)} px behind its point: ${MUD_BEHIND} or more, or he sees it come from nowhere`);
+        }
         for (let x = s.mud.at; x > r.x0 && x < r.x1; x += dir * 40) {
           const d = Math.min(...outs.map((p) => (dir > 0 ? (p.x + p.width < x ? Infinity : Math.max(0, p.x - x)) : p.x > x ? Infinity : Math.max(0, x - p.x - p.width))));
           if (d > WAY_OUT) { bad.push(`${at}: at x ${Math.round(x)} the next way out ahead of the mud is ${Math.round(d)} px off, over ${WAY_OUT}`); break; }

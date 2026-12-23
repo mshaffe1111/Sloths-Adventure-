@@ -84,7 +84,7 @@ export function vToyLayout(setting: Setting): DirectLayout {
       },
       {
         name: 'E he won\'t come in', x0: T.d[1], x1: T.width, floors: [ground(T.d[1], T.e[0]), bed(T.e[0], T.e[1]), ground(T.e[1], T.width)], flags: [{ x: T.d[1] + 180, floor: LAND }],
-        water: [{ ...gray(T.e, [T.eOn, T.eOff]), lights: [{ x: T.light, r: T.lightR }] }], theV: [{ x0: T.e[0], x1: T.e[1], reach, gives: { x: T.e[1] + 34, floor: LAND } }],
+        water: [{ ...gray(T.e, [T.eOn, T.eOff]), lights: [{ x: T.light, r: T.lightR }] }], theV: [{ x0: T.e[0], x1: T.e[1], reach, gives: { x: T.e[1] + 34, floor: LAND, ahead: 150 } }],
         says: [{ x: T.eOn[0], text: V_WORDS.light, teach: true, on: V_MOMENTS.lit, passX: T.e[1] + 10 }, { x: T.eOff[0], text: V_WORDS.gives, teach: true, on: V_MOMENTS.gives, passX: T.width - 400 }],
       },
     ],

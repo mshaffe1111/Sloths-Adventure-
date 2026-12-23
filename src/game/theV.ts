@@ -35,8 +35,9 @@ export const V = {
   eat: 6, easyEat: 1.4, burp: 0.9,
   /** a prod at somebody else: its rings (s) and how high (px) */
   prodRings: 0.6, prodHigh: 30, prods: 2,
-  /** the fruit he gives back: up, held out, down again (s), its point this high over the ground Pokey stands on (px: his ear), and how near he must stand (px) */
-  give: { up: 1.7, hold: 1.6, down: 1.5, ear: 66, near: 60 },
+  /** the fruit he gives back: up, held out, down again (s), its point this high over the ground Pokey stands on (px: his ear), and how near he must stand (px).
+   *  `ahead`: once Pokey is this near the place (px) he leaves whatever he is at and goes to wait there: come too late, he gave it to nobody (DIRECT-62) */
+  give: { up: 1, hold: 1.6, down: 1.5, ear: 66, near: 60, ahead: 900 },
   /** walking along with him for this long (s), then both of them stopped this long: he noticed; and then he leaves him this long before the first poke */
   along: 0.4, both: 0.3, after: 1.8,
   /** the first poke of all waits for that this long (s), for one who only stands there */
@@ -70,9 +71,11 @@ export interface VRow {
   prods?: { name: string; x: number; from: number; times?: number };
   /** once, on dry ground by the water's edge at x (its top at `floor`): the spear rises slowly beside Pokey's ear with a fruit on it, waits, and sinks. It
    *  never hurts. Then he is gone */
-  gives?: { x: number; floor: number };
+  gives?: { x: number; floor: number; ahead?: number };
 }
 /** the moments a line may wait on (direct/lay.ts Say.on) */
+/** Dot's help when his spear has had Pokey a few times as he hung there: it is an inch short of one who hangs still (elsewhere: RINGS_HELP) */
+export const V_HELP = "Hang still. He's an inch short.";
 export const V_MOMENTS = { seen: 'v:seen', dry: 'v:dry', mud: 'v:mud', eats: 'v:eats', burp: 'v:burp', short: 'v:short', lit: 'v:lit', gone: 'v:gone', stops: 'v:stops', gives: 'v:gives' } as const;
 
 /** a poke's times on this setting (ringsUp.ts ringsAt reads them); `every` is not used: he pokes when he is ready */
@@ -106,7 +109,7 @@ export function vFaults(rows: readonly VRow[], water: readonly OpenWaterRow[], p
     if (!w) { bad.push(`${name}: it is not all in one gray water`); return; }
     if (!(r.reach >= REACH_LEAST && r.reach <= REACH_MOST)) bad.push(`${name}: his spear reaches ${r.reach} px over the water: ${REACH_LEAST} to ${REACH_MOST}`);
     for (const q of rows.slice(i + 1)) if (q.x0 < r.x1 && q.x1 > r.x0) bad.push(`${name} is on the V at x ${q.x0}-${q.x1}: there is one of him`);
-    for (const q of rings) { const at = q.at === 'him' ? [q.x0!, q.x1!] : typeof q.at === 'number' ? [q.at, q.at] : [Math.min(...q.at), Math.max(...q.at)]; if (at[0] < r.x1 + 60 && at[1] > r.x0 - 60) bad.push(`${name}: rings at x ${at[0]} too: two warnings on beats of their own on one water`); }
+    for (const q of rings) { const at = typeof q.at === 'string' ? [q.x0!, q.x1!] : typeof q.at === 'number' ? [q.at, q.at] : [Math.min(...q.at), Math.max(...q.at)]; if (at[0] < r.x1 + 60 && at[1] > r.x0 - 60) bad.push(`${name}: rings at x ${at[0]} too: two warnings on beats of their own on one water`); }
     if (r.eat !== undefined && !(r.eat >= 3 && r.eat <= 14)) bad.push(`${name}: he eats for ${r.eat} s: 3 to 14`);
     if (r.cross && !(r.cross[0] >= r.x0 && r.cross[1] <= r.x1 && r.cross[1] - r.cross[0] >= 60)) bad.push(`${name}: cross from x ${r.cross[0]} to ${r.cross[1]}, not 60 px or more of his stretch`);
     const mud = r.mud ?? [];

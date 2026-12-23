@@ -4,6 +4,7 @@
  * thin bare end where he cannot. It always comes from somewhere: it arches down into the ground or the water, or hangs from a trunk. The engine does the moving (engine.ts clawMove); this only draws.
  */
 import { canvasLost } from '../canvasLost.ts';
+import { layHour, skyHour } from '../skyHours.ts'; // (ENG-W6A)
 import { CLAW, roundsAt, TREE_TALL, TREE_TOP, type ClawRoot, type StiltRoot } from '../clawRoot.ts';
 import { drawRopeTuck } from '../heroRope.ts';
 import { drawHeroSprite } from '../heroSprite.ts';
@@ -28,6 +29,8 @@ function sheet(x0: number, y0: number, x1: number, y1: number, draw: (c: CanvasR
   const c = cv.getContext('2d')!;
   c.scale(K, K); c.translate(-x0, -y0); c.lineCap = c.lineJoin = 'round';
   draw(c);
+  const hour = skyHour();
+  if (hour) layHour(c, hour.wood, x0, y0, x1 - x0, y1 - y0);
   return { cv, x: x0, y: y0, w: cv.width / K, h: cv.height / K };
 }
 /** a tapering root along points: its two sides, lit from above, its contour lines running with it */
@@ -284,6 +287,21 @@ function upright(r: ClawRoot, q: Upright, y0: number, y1: number, kind: 'stump' 
 /** he has hung still this long (s) before his toes come up, and they take this long */
 const TUCK = { after: 0.12, over: 0.16 } as const;
 
+/** a picture at (x, y), only what lies between world y `a` and `b` of it; in ink on a stage that begins so (ENG-W6STROKE), which takes whole pictures alone: there a part is clipped */
+function stamp(ctx: CanvasRenderingContext2D, host: PieceHost | null, cv: HTMLCanvasElement, x: number, y: number, w: number, h: number, a = -Infinity, b = Infinity) {
+  const from = Math.max(a, y), to = Math.min(b, y + h);
+  if (to - from <= 0.5) return;
+  if (from === y && to === y + h) { if (!host?.inked?.(ctx, cv, x, y, w, h)) ctx.drawImage(cv, x, y, w, h); return; }
+  if (host?.inked) {
+    ctx.save(); ctx.beginPath(); ctx.rect(x, from, w, to - from); ctx.clip();
+    const done = host.inked(ctx, cv, x, y, w, h);
+    ctx.restore();
+    if (done) return;
+  }
+  const k = cv.height / h;
+  ctx.drawImage(cv, 0, (from - y) * k, cv.width, (to - from) * k, x, from, w, to - from);
+}
+
 class ClawRootPiece implements StagePiece {
   readonly kind = 'clawRoot';
   readonly layers: readonly PieceLayer[] = ['back', 'world'];
@@ -312,29 +330,26 @@ class ClawRootPiece implements StagePiece {
   step() { /* the engine moves him (engine.ts clawMove) */ }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = host.view, x0 = v.x - 60, x1 = v.x + v.w / v.zoom + 60, y0 = v.y - 60, y1 = v.y + v.h / v.zoom + 60;
-    if (layer === 'back') for (const q of this.stilts) this.drawStilt(ctx, q, x0, x1, y0, y1);
+    if (layer === 'back') for (const q of this.stilts) this.drawStilt(ctx, host, q, x0, x1, y0, y1);
     for (const q of this.rows) {
       if (!!q.behind !== (layer === 'back') || q.x1 < x0 || q.x0 > x1 || q.y1 < y0 || q.y0 > y1) continue;
       if (canvasLost(q.pic?.cv, 'clawRoot')) q.pic = null;
       const { cv, x, y, w, h } = (q.pic ??= q.make());
-      if (q.wet) { this.wet(ctx, q.pic, 0, 0, q.wet); continue; }
-      if (q.run === undefined) { ctx.drawImage(cv, x, y, w, h); continue; }
+      if (q.wet) { this.wet(ctx, host, q.pic, 0, 0, q.wet); continue; }
       // (a tree that ends in a storey over it stops there: only that much of its last length)
-      for (let b = q.run; b > Math.max(y0, q.y0); b -= RUN) if (b - RUN < y1) {
-        const cut = Math.max(0, q.y0 - (b - RUN)), k = cv.height / h;
-        if (cut) ctx.drawImage(cv, 0, cut * k, cv.width, cv.height - cut * k, x, b - RUN + cut, w, h - cut); else ctx.drawImage(cv, x, b - RUN, w, h);
-      }
+      if (q.run === undefined) stamp(ctx, host, cv, x, y, w, h);
+      else for (let b = q.run; b > Math.max(y0, q.y0); b -= RUN) if (b - RUN < y1) stamp(ctx, host, cv, x, b - RUN, w, h, q.y0);
     }
   }
   private readonly fades = new WeakMap<Pic, { cv: HTMLCanvasElement; key: number }>();
   /** a picture standing in water, as the water stands NOW: whole over its top; under it paler and down to the foot in clear water, and lost a hand under the top in gray */
-  private wet(ctx: CanvasRenderingContext2D, p: Pic, x: number, y: number, water: StiltRoot['water'], cut = 0) {
+  private wet(ctx: CanvasRenderingContext2D, host: PieceHost, p: Pic, x: number, y: number, water: StiltRoot['water'], cut = 0) {
     const live = water?.tide !== undefined ? this.waters[water.tide] : undefined, W = live?.y ?? water?.y ?? Infinity, clear = live ? live.kind === 'clear' : water?.clear;
     const a = y + p.y + cut, b = y + p.y + p.h, was = ctx.globalAlpha;
-    const strip = (from: number, to: number) => { const u = (from - y - p.y) / p.h, l = (to - from) / p.h; if (to - from > 0.5) ctx.drawImage(p.cv, 0, u * p.cv.height, p.cv.width, l * p.cv.height, x + p.x, from, p.w, to - from); };
+    const strip = (from: number, to: number, how: PieceHost | null = host) => stamp(ctx, how, p.cv, x + p.x, y + p.y, p.w, p.h, from, to);
     strip(a, Math.min(b, W));
     if (b <= W) return;
-    if (clear) { ctx.globalAlpha = was * 0.5; strip(Math.max(a, W), b); ctx.globalAlpha = was; return; }
+    if (clear) { ctx.globalAlpha = was * 0.5; strip(Math.max(a, W), b, null); ctx.globalAlpha = was; return; } // (the ink's stamp sets the alpha itself)
     // (its last hand's breadth, faded, is a small picture of its own: made again only as the water moves)
     const deep = 60, k = p.cv.width / p.w, from = W - y - p.y, key = Math.round(from * 2);
     let f = this.fades.get(p);
@@ -347,14 +362,14 @@ class ClawRootPiece implements StagePiece {
     }
     ctx.drawImage(f.cv, x + p.x, W, p.w, f.cv.height / k);
   }
-  private drawStilt(ctx: CanvasRenderingContext2D, q: ClawRootPiece['stilts'][number], x0: number, x1: number, y0: number, y1: number) {
+  private drawStilt(ctx: CanvasRenderingContext2D, host: PieceHost, q: ClawRootPiece['stilts'][number], x0: number, x1: number, y0: number, y1: number) {
     const { s } = q, join = s.foot - FOOT, tip = s.top, out = s.w + 110;
     if (s.x + out < x0 || s.x - out > x1 || s.top > y1 || s.foot < y0) return;
     const put = (part: 'foot' | 'body', y: number, cut = 0) => {
       if (canvasLost(q[part]?.cv, 'clawRoot')) q[part] = null;
       const p = (q[part] ??= stilt(s, part));
       // (a top that runs into a floor stops there)
-      this.wet(ctx, p, s.x, y, s.water, cut);
+      this.wet(ctx, host, p, s.x, y, s.water, cut);
     };
     for (let y = join; y > tip; y -= STEP) if (y - STEP < y1 && y > y0) put('body', y, Math.max(0, tip - (y - STEP)));
     if (s.foot + 20 > y0 && join < y1) put('foot', join);

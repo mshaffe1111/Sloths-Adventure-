@@ -8,13 +8,13 @@
  */
 import type { DirectLayout, Floor, Setting } from './lay.ts';
 import { NEAR } from '../dotPlace.ts';
-import { mudFound, mudOpen } from '../softMud.ts';
+import { mudDigging, mudFound, mudOpen } from '../softMud.ts';
 
 export const SOFT_MUD_TOY = '6-90';
 /** STAND-INS (the words are the lead's) */
 export const SOFT_MUD_WORDS = {
   mud: { name: 'Soft Mud', description: 'Round and wet? Push!' },
-  push: 'Round and wet. Push it, and keep pushing!',
+  push: "That's mud, not a wall. Dig!",
   down: 'Soft under you. Hold down and dig!',
   crab: 'Somebody was in there.',
   lunch: 'Somebody hid their lunch!',
@@ -39,7 +39,7 @@ export function softMudToyLayout(_setting: Setting): DirectLayout {
         name: 'A the wall', x0: 0, x1: 1200, floors: [{ x0: 0, x1: 2200, y: LAND }, rock(720, 1000, 330, T.first.top)], flags: [{ x: 420, floor: LAND }],
         dot: [{ x0: 0, x1: 1200, near: NEAR.feet }],
         digs: [{ id: 'first', kind: 'wall', ...pick(T.first), floor: LAND, holds: 'petal' }],
-        says: [{ x: T.first.x0 - 480, beforeX: T.first.x0, passX: T.first.x1 + 30, text: SOFT_MUD_WORDS.push, teach: true, warn: true, unless: mudOpen('first') }],
+        says: [{ x: T.first.x0 - 480, beforeX: T.first.x0, passX: T.first.x1 + 30, text: SOFT_MUD_WORDS.push, teach: true, warn: true, unless: mudDigging('first') }],
       },
       {
         name: 'B the mound', x0: 1200, x1: 2000, floors: [],
@@ -51,7 +51,7 @@ export function softMudToyLayout(_setting: Setting): DirectLayout {
         floors: [rock(2200, T.plug.x0, LAND, T.plug.under), rock(T.plug.x1, 2900, LAND, T.plug.under), rock(2900, 3120, 380, T.plug.under), { x0: 2200, x1: T.gray.x0, y: LOW }],
         flags: [{ x: 2100, floor: LAND }],
         digs: [{ id: 'floor', kind: 'plug', x0: T.plug.x0, x1: T.plug.x1, top: LAND, floor: T.plug.under }],
-        says: [{ x: T.plug.x0 - 420, beforeX: T.plug.x1, passX: T.plug.x1 + 160, text: SOFT_MUD_WORDS.down, teach: true, warn: true, unless: mudOpen('floor') }],
+        says: [{ x: T.plug.x0 - 420, beforeX: T.plug.x1, passX: T.plug.x1 + 160, text: SOFT_MUD_WORDS.down, teach: true, warn: true, unless: mudDigging('floor') }],
       },
       {
         name: 'D the lunch', x0: 3200, x1: 3800, floors: [rock(3440, 3680, 700, T.lunch.top)],

@@ -53,6 +53,8 @@ export interface MudRow {
   at: number;
   /** its speed (px/s), MUD.speed unset; never over MUD_MAX of his swim */
   speed?: number;
+  /** [ENG-W6TIDE] in a long water: where its front starts, instead of that end; all behind it is gray at once, so it lies well behind him, out of the picture (tide.ts tideFaults) */
+  start?: number;
 }
 export interface OpenWaterRow {
   kind: 'clear' | 'gray';
@@ -209,7 +211,7 @@ export function swimView<S extends { openWater?: OpenWaterRow[]; platforms: Plat
 }
 
 /** where the mud's front starts: the x where full gray ends (its soft edge goes on MUD.edge px ahead of it), just outside the water's end */
-export const mudStart = (r: OpenWaterRow): number => (r.mud!.from === 'left' ? r.x0 - MUD.edge : r.x1 + MUD.edge);
+export const mudStart = (r: OpenWaterRow): number => r.mud!.start ?? (r.mud!.from === 'left' ? r.x0 - MUD.edge : r.x1 + MUD.edge); // (`start`: ENG-W6TIDE)
 /** the mud's front a step later, him at x */
 export function mudStep(r: OpenWaterRow, front: number, x: number, dt: number, easy: boolean): number {
   const dir = r.mud!.from === 'left' ? 1 : -1, end = dir > 0 ? r.x1 : r.x0;

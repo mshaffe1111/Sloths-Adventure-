@@ -62,3 +62,5 @@ A tall stump's wood now goes as high as its picture: into the first floor over i
 - Off a swinging liana to a root (lianaRoots; the bots' `swing` in clawSkill.ts). 216 of 216 home on 6-67 and 6-68, 206 cleanly; skill off, 25 of 72.
 - Stilts over a tide stood on its highest mark, so 6-8's ended in the air (DIRECT-68 saw it): now they ask the water where it stands.
 - A tree that goes up into a storey is drawn behind it: stills/tree-into-a-storey-both.jpg (laid for the picture; no toy has it).
+- On the brushstroke every part of the Claw is in ink where he has not been, stilts too: stills/stilt-in-ink-both.jpg (a stilt, a tree and a tide laid on toy 6-83 for the picture only).
+  Rough: the last hand's breadth of a stilt in gray water, and a leg in clear water, stay in colour.
