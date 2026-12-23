@@ -8,6 +8,8 @@ import fs from 'node:fs'; import http from 'node:http'; import path from 'node:p
 const { chromium } = createRequire(import.meta.url)('playwright');
 const here = path.dirname(fileURLToPath(import.meta.url)), dist = path.join(here, 'dist-toy-sentry'), out = process.argv[2], arg = (k, d) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? process.argv[i + 1] : d; };
 fs.mkdirSync(out, { recursive: true });
+// (the toy build empties the pictures a toy does not keep: his must be in it, or he is a shadow and an arm)
+if (fs.readdirSync(path.join(dist, 'assets')).filter((f) => /^sentry-anim-.*webp$/.test(f) && fs.statSync(path.join(dist, 'assets', f)).size > 50000).length !== 2) { console.log('the sentry\'s two sheets are not in the page'); process.exit(1); }
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.webm': 'audio/webm' };
 const srv = http.createServer((q, r) => { const f = path.join(dist, decodeURIComponent(q.url.split('?')[0]).replace(/^\/$/, '/index.html')); if (!f.startsWith(dist) || !fs.existsSync(f)) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'content-type': TYPES[path.extname(f)] ?? 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
 await new Promise((r) => srv.listen(0, '127.0.0.1', r));
