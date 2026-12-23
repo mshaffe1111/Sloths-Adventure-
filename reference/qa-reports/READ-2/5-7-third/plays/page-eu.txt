@@ -1,0 +1,19 @@
+{"stage":"5-7","bot":"child","setting":"easy","orient":"upright","wall":344,"end":"shrine","g":220.7,"x":3320,"exitX":3360,"lost":[],"hits":0,"rescues":0,"taps":10,"cardTaps":9,"pageErrors":0,"consoleErrors":0,"err":"","plats":[252,252],"endText":"STAGE CLEARED! Stage 5-7 · Just for a Minute Easy NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 3:40 SCORE 3,200 BEST New! PETALS 24/5"}
+  SAID 3.9s x480: DotThree ways up. They all meet.Tap here when you've read it. I'll wait!
+  SAID 14s x1607: DotHow polite. Flick up and hop over it.Skip tips
+  SAID 30.2s x1874: DotHe sat. Just for a minute, probably.
+  SAID 31.6s x1493: Dot+1He sat. Just for a minute, probably.
+  SAID 35.2s x973: DotHe sat. Just for a minute, probably.
+  SAID 36.6s x766: PokeyThere's a pink bell up there.
+  SAID 39.6s x873: DotStand by the ribbon. I'll do it.
+  SAID 52.1s x1838: DotA sparkle on bare bark. Stand by it a moment.
+  SAID 107.1s x1495: DotJust checking it's still there, it's there, it's there, I'll check again.
+  SAID 142.8s x1801: PokeyDot? You've gone quiet.
+  SAID 142.8s x1801: FIND CARD closed
+  SAID 146.4s x1621: DotI'm fine. Keep climbing.
+  SAID 150s x928: Dot+1I'm fine. Keep climbing.
+  SAID 151.1s x749: DotWarm steam! Open your leaf and ride it.
+  SAID 153.7s x1014: DotWatch first. They go in order.
+  SAID 154.5s x943: Dot+1Watch first. They go in order.
+  SAID 157.9s x962: DotWarm steam! Open your leaf and ride it.
+  SAID 219.4s x3092: DotThat's where she was going.
