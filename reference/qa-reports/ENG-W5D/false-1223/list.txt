@@ -14,3 +14,10 @@ before the cure: 5-5 1a3873977a44647a3e27bda229ec33879168634e, 5-6 2c7cd7ddecc66
 5-9-upright-normal 1 RED [] LOOK [2302]
 5-8-sideways-normal 46 RED [] LOOK []
 5-8-upright-normal 46 RED [] LOOK []
+
+CURED: ENG-LIGHT d3fd49ac08533d78ceb275bf8f0ecd5e201dcb47 joined in a scratch copy with the builders' newest (5-5 b7d05511162b65437d86fa2b5b311a5ac27969ab, 5-6 14546592a21fdf84f5eeb979f276a1193934370e), Normal
+5-5-sideways-normal 15 RED [] LOOK []
+5-5-upright-normal 15 RED [(6360, 0.3, 0.48, 159, 99, 2096)] LOOK []
+5-6-sideways-normal 9 RED [] LOOK []
+5-6-upright-normal 9 RED [] LOOK []
+(5-5 upright 6360: looked at, flowers over the mist)
