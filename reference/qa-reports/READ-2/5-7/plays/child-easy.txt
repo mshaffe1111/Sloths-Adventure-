@@ -1,0 +1,18 @@
+5-7 child easy seed 1: shrine 192.5s x3328 rescues 0 [] 
+   last scene: no; 
+   harms: 
+   still>5s: x921 y1910 128s for 8.9s | x1034 y1175 162s for 8.9s | x2561 y413 180s for 7.6s
+   stuck: 
+   s per 1000px: 0:33 1:78 2:77 3:4
+5-7 child easy seed 2: shrine 167s x3320 rescues 0 [] 
+   last scene: no; 
+   harms: 
+   still>5s: x1032 y1175 135s for 8.9s | x2560 y413 155s for 7.6s
+   stuck: 
+   s per 1000px: 0:17 1:75 2:72 3:2
+5-7 child easy seed 3: shrine 173.2s x3320 rescues 0 [] 
+   last scene: no; 
+   harms: 
+   still>5s: x1033 y1175 140s for 8.9s | x2561 y413 161s for 7.6s
+   stuck: 
+   s per 1000px: 0:19 1:74 2:77 3:3
