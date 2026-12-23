@@ -6,10 +6,11 @@
  */
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
-import type { PlayerState } from '../types.ts';
+import type { OpenWaterRow } from '../openWater.ts';
+import type { Platform, PlayerState, Vine } from '../types.ts';
 import { drawHeroSloth } from '../vectorArt.ts';
-import { LOOK_BACK, lookBackSecs, PaperGrid, STROKE, StrokeLine, wideAt, type StrokeRow } from '../stroke.ts';
-import { Brush, drawBlot, drawInk, freeInk, hueAt, INK, inkBytes, inkPieces, PaperSheet, Picture, warmBlots, warmInk, type Dab, type InkPiece } from '../strokeArt.ts';
+import { LOOK_BACK, lookBackSecs, PaperGrid, STROKE, StrokeLine, wideAt, type InkSun, type StrokeRow } from '../stroke.ts';
+import { Brush, drawBlot, drawInk, drawInkLiana, freeInk, hueAt, INK, inkBytes, inkPieces, PaperSheet, Picture, stampInked, warmBlots, warmInk, warmLiana, type Seen, type Dab, type InkPiece } from '../strokeArt.ts';
 
 /** for a draw check alone (direct/strokeHarness.ts): this road (his feet) is behind him already as the stage starts, so a check that sets him down
  *  anywhere sees the coloured picture, the dearest there is */
@@ -21,7 +22,7 @@ const ease = (u: number) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
 
 export class StrokePiece implements StagePiece {
   readonly kind = 'stroke';
-  readonly layers: readonly PieceLayer[] = ['far', 'back', 'world', 'glow'];
+  readonly layers: readonly PieceLayer[] = ['far', 'under', 'back', 'world', 'glow'];
   readonly line = new StrokeLine();
   readonly grid: PaperGrid;
   readonly pieces: InkPiece[];
@@ -41,7 +42,7 @@ export class StrokePiece implements StagePiece {
   /** the brush now: how wide, how long he has been in the air (s) */
   private readonly tip = { x: 0, y: 0, wide: STROKE.slow as number };
   private air = 0;
-  private inked = false;
+  private baked = false;
   /** seconds into the look back, NaN: not yet */
   back = NaN;
   private from = { x: 0, y: 0 };
@@ -49,13 +50,22 @@ export class StrokePiece implements StagePiece {
   /** him, small, running up his own line in it */
   private him: PlayerState | null = null;
 
-  constructor(readonly row: StrokeRow, world: { width: number; height: number }) {
+  /** the stage's own lianas (their swing is the engine's), its waters, and every picture another piece has shown in ink */
+  private readonly seen = new Map<string, Seen>();
+  private hung = false;
+  readonly sun: InkSun;
+
+  constructor(readonly row: StrokeRow, world: { width: number; height: number }, private readonly lianas: readonly Vine[] = [], private readonly water: readonly OpenWaterRow[] = [], floors: readonly Platform[] = [], door = { x: 0, y: 0 }) {
+    // (unset, it stands low behind the crown, on the side the door is not)
+    const w = row.x1 - row.x0, r = Math.round(w * 0.15);
+    this.sun = row.sun ?? { x: Math.round(door.x < (row.x0 + row.x1) / 2 ? row.x1 - w * 0.2 : row.x0 + w * 0.2), y: Math.round(row.top + (row.foot - row.top) * 0.2), r };
     this.grid = new PaperGrid(world.width, world.height);
     this.pieces = inkPieces(row.roots ?? [], row.climbs ?? []);
+    for (const q of this.pieces) if (q.name === 'creak') q.floor = floors.find((p) => p.type === 'fragile' && p.y === q.my && p.x <= q.mx0 && p.x + p.width >= q.mx1);
     this.brush = new Brush(this.line, row);
     this.sheet = new PaperSheet(world.width, world.height, row);
     warmBlots();
-    this.inked = warmInk(this.pieces);
+    this.baked = warmInk(this.pieces);
     if (WALKED.road) this.walk(WALKED.road);
   }
   /** over bare paper hang no leaves, no fireflies and no dark edge: the engine's overlay is left undrawn */
@@ -69,14 +79,19 @@ export class StrokePiece implements StagePiece {
     return this.grid.box(v.x0, v.x1, v.y0, v.y1);
   }
   /** how much colour there is at (x, y), 0 ink .. 1 painted: for another piece's own two pictures */
-  colourAt(x: number, y: number): number {
-    const C = STROKE.cell, i = Math.floor(x / C), j = Math.floor(y / C);
-    return i < 0 || j < 0 || i >= this.grid.cols || j >= this.grid.rows ? 0 : this.grid.touched[j * this.grid.cols + i];
+  readonly colourAt = (x: number, y: number): number => this.grid.colour(x, y);
+  /** another piece's picture, in ink or painted; kept (where it is, not its pixels) for the look back */
+  inked(ctx: CanvasRenderingContext2D, pic: HTMLCanvasElement, x: number, y: number, w: number, h: number): boolean {
+    const key = `${x}:${y}:${w}`;
+    if (!this.seen.has(key)) this.seen.set(key, { pic, x, y, w, h });
+    stampInked(ctx, pic, x, y, w, h, this.colourAt);
+    return true;
   }
 
   step(dt: number, host: PieceHost) {
     const p = host.player;
-    if (this.back >= 0) { this.back += dt; return; }
+    // (the picture is made a part a step, under the climb still on the screen; then the look back begins)
+    if (this.back >= 0) { if (this.picture && !this.picture.done) this.picture.grow(); else this.back += dt; return; }
     const x = p.x, y = p.y - STROKE.up;
     if (!Number.isNaN(this.px) && Math.hypot(x - this.px, y - this.py) > STROKE.put) { this.line.add(this.px, this.py); this.line.blot(this.px, this.py + STROKE.up * 0.6); this.line.up(); this.high = NaN; }
     if (p.grounded || p.climbing || p.hanging || p.isVineSwinging || p.swim) {
@@ -91,6 +106,7 @@ export class StrokePiece implements StagePiece {
     this.line.add(x, y, this.tip.wide, this.air > STROKE.dry && dy > 0, landed);
     if (v < 20) this.line.pool(STROKE.land, dt);
     if (Math.hypot(x - this.lastDab.x, y - this.lastDab.y) >= STROKE.dab) this.dab(x, y);
+    for (const d of this.dabs) this.grid.soak(d.x, d.y, STROKE.round, Math.min(1, (d.age + dt) / STROKE.soak));
     for (let i = this.dabs.length - 1; i >= 0; i--) if ((this.dabs[i].age += dt) > STROKE.soak + 0.2) this.dabs.splice(i, 1);
     // (a root takes its colour over the time a dab soaks)
     for (const q of this.pieces) if (q.on && q.k < 1) q.k = Math.min(1, q.k + dt / STROKE.soak);
@@ -98,7 +114,7 @@ export class StrokePiece implements StagePiece {
   private walk(way: ReadonlyArray<readonly [number, number]>) {
     for (const [x, y] of way) {
       this.line.add(x, y - STROKE.up);
-      if (Math.hypot(x - this.lastDab.x, y - STROKE.up - this.lastDab.y) >= STROKE.dab) { this.dab(x, y - STROKE.up); this.sheet.press(this.dabs[0], 1, this.dabN); this.dabs.length = 0; }
+      if (Math.hypot(x - this.lastDab.x, y - STROKE.up - this.lastDab.y) >= STROKE.dab) { this.dab(x, y - STROKE.up); this.sheet.press(this.dabs[0], 1, this.dabN); this.grid.soak(x, y - STROKE.up, STROKE.round, 1); this.dabs.length = 0; }
       }
     for (const q of this.pieces) if (q.on) q.k = 1;
     this.line.up();
@@ -119,8 +135,10 @@ export class StrokePiece implements StagePiece {
     this.back = 0;
     this.him = { ...host.player, vx: 0, vy: 0, grounded: true, climbing: false, facing: 1 };
     this.from = { x: v.x, y: v.y };
-    while (this.dabs.length) this.sheet.press(this.dabs.pop()!, 1, this.dabN);
-    this.picture = new Picture(this.row, this.sheet.paper, this.pieces);
+    while (this.dabs.length) { const d = this.dabs.pop()!; this.sheet.press(d, 1, this.dabN); this.grid.soak(d.x, d.y, STROKE.round, 1); }
+    const low = this.row.foot - (this.row.foot - this.row.top) * 0.14;
+    this.picture = new Picture({ row: this.row, sun: this.sun, paper: this.sheet.paper, pieces: this.pieces, seen: [...this.seen.values()], colour: this.colourAt,
+      lianas: this.lianas.map((v) => ({ x: v.x, top: v.topY, bottom: v.bottomY })), water: this.water.filter((r) => r.y > low && r.y < this.row.foot) });
     this.again = new Brush(this.line, this.row, LOOK_BACK.fat);
   }
   skip() { if (this.back >= 0) this.back = Math.max(this.back, lookBackSecs); }
@@ -129,16 +147,22 @@ export class StrokePiece implements StagePiece {
   // ───────────── drawing
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = host.view, vw = v.w, vh = v.h;
-    if (layer === 'glow') { if (this.back >= 0) this.drawBack(ctx, host); return; }
+    if (layer === 'glow') { if (this.back > 0) this.drawBack(ctx, host); return; }
     if (this.back > LOOK_BACK.in) return;
     if (layer === 'far') {
-      if (!this.inked) this.inked = warmInk(this.pieces, 1);
+      if (!this.inked) this.baked = warmInk(this.pieces, 1);
       this.dabs.forEach((d, i) => this.sheet.press(d, Math.min(1, d.age / STROKE.soak), this.dabN - this.dabs.length + i));
       this.sheet.draw(ctx, v.x, v.y, vw, vh);
       return;
     }
     const box = { x0: v.x - 20, x1: v.x + vw + 20, y0: v.y - 20, y1: v.y + vh + 20 };
-    if (layer === 'back') { drawInk(ctx, this.pieces, box); return; }
+    if (layer === 'under') { for (const r of this.water) this.sheet.water(ctx, r, box, host.t, this.colourAt); return; }
+    if (layer === 'back') {
+      drawInk(ctx, this.pieces, box, host.t);
+      if (!this.lianas.length || !(this.hung ||= warmLiana())) return;
+      for (const v of this.lianas) { const n = v.bottomY - v.topY; if (v.x > box.x0 - n && v.x < box.x1 + n && v.topY < box.y1 && v.bottomY + 60 > box.y0) drawInkLiana(ctx, v.x, v.topY, n, v.swingAngle ?? 0, this.colourAt); }
+      return;
+    }
     this.line.blots.forEach((b, i) => { if (b.x > box.x0 - 80 && b.x < box.x1 + 80 && b.y > box.y0 - 80 && b.y < box.y1 + 80) drawBlot(ctx, i, b.x, b.y, hueAt((this.row.foot - b.y) / (this.row.foot - this.row.top))); });
     this.tip.x = host.player.x; this.tip.y = host.player.y - STROKE.up;
     this.brush.draw(ctx, box, this.tip);
@@ -208,6 +232,6 @@ export const STROKE_PIECE: PieceKind = {
   start(stage: GeneratedStage) {
     // (one play's pictures at a time: the last one's are let go now)
     last?.free();
-    return (last = stage.stroke ? new StrokePiece(stage.stroke, { width: stage.config.levelWidth, height: stage.config.levelHeight }) : null);
+    return (last = stage.stroke ? new StrokePiece(stage.stroke, { width: stage.config.levelWidth, height: stage.config.levelHeight }, stage.vines.filter((v) => v.vineType === 'swing_liana' && !v.line), stage.openWater ?? [], stage.platforms, { x: stage.exitTotemX, y: stage.exitTotemY }) : null);
   },
 };

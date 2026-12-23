@@ -3,12 +3,14 @@
  * the shipped game has none of it. A toy HARNESS (generalitycheck.ts exempts *Harness.ts): it names its ids. On 6-1's own look, w6dawn.
  *
  *   6-83 'stroke'  nine storeys of ink roots wound from side to side, a gap or two to hop on each, a root to climb at its end. A miss is a drop to
- *                  the storey under it: a blot, and the line goes on.
+ *                  the storey under it: a blot, and the line goes on. Gray
+ *                  water lies under the first; on the way a claw root, a creaking branch and two lianas.
  *                  VITE_STROKE_WALKED (a dev server's own) opens it with the whole road behind him, for the draw check.
  */
 import type { DirectLayout, Setting } from './lay.ts';
 import { WALKED } from '../pieces/strokePiece.ts';
-import type { InkClimb, InkRoot } from '../stroke.ts';
+import type { ClawRootRow } from '../clawRoot.ts';
+import type { InkClimb, InkLiana, InkRoot } from '../stroke.ts';
 
 export const STROKE_TOY = '6-83';
 /** STAND-INS (the words are the lead's) */
@@ -17,6 +19,7 @@ const W = 2300, RISE = 410, STOREYS = 9, TOP = 700, FOOT = TOP + RISE * (STOREYS
 
 export const strokeRoad = (setting: Setting) => {
   const roots: InkRoot[] = [], climbs: InkClimb[] = [], petals: Array<{ x: number; floor: number; n: number }> = [], flags: Array<{ x: number; floor: number }> = [];
+  const claws: ClawRootRow[] = [], lianas: InkLiana[] = [];
   const hop = setting === 'easy' ? 90 : 120, looks = ['shelf', 'arch', 'shelf', 'plank'] as const;
   for (let k = 0; k < STOREYS; k++) {
     const y = FOOT - k * RISE, right = k % 2 === 0, last = k === STOREYS - 1;
@@ -24,12 +27,17 @@ export const strokeRoad = (setting: Setting) => {
     const x0 = k === 0 ? 60 : right ? 60 + IN + 84 : 60, x1 = k === 0 ? W - 60 : right ? W - 60 : W - 60 - IN - 84;
     // (the first storey is whole: there is nothing under it)
     const gaps = k === 0 ? [] : k % 3 === 2 ? [0.36, 0.66] : [0.5], cuts = [x0, ...gaps.flatMap((u) => { const m = Math.round(x0 + (x1 - x0) * u); return [m - hop / 2, m + hop / 2]; }), x1];
-    for (let i = 0; i < cuts.length; i += 2) roots.push({ x0: cuts[i], x1: cuts[i + 1], y, look: looks[(k + i) % 4] });
+    for (let i = 0; i < cuts.length; i += 2) {
+      // (what else he climbs on in 6-8, one of each, to see it in ink: a claw root, a creaking branch, lianas over two gaps)
+      if (k === 2 && i === 2) claws.push({ x0: cuts[i], x1: cuts[i + 1], y, roll: true, catch: true, from: 'both' });
+      else roots.push({ x0: cuts[i], x1: cuts[i + 1], y, look: looks[(k + i) % 4], ...(k === 4 && i === 2 ? { creak: setting === 'easy' ? 5 : 4 } : {}) });
+    }
+    if (k === 5) for (const u of gaps) lianas.push({ x: Math.round(x0 + (x1 - x0) * u), top: y - 395, bottom: y - 215 });
     if (!last) climbs.push({ x: right ? W - 60 - IN - 60 : 60 + IN + 60, top: y - RISE, bottom: y });
     petals.push({ x: Math.round((x0 + x1) / 2) - 500, floor: y, n: 3 });
     if (k && k % 3 === 0) flags.push({ x: right ? x0 + 220 : x1 - 220, floor: y });
   }
-  return { roots, climbs, petals, flags };
+  return { roots, climbs, petals, flags, claws, lianas };
 };
 /** the way up it, a place every 9 px: along each storey and up the climb at its end */
 const road = (R: { roots: InkRoot[]; climbs: InkClimb[] }): Array<[number, number]> => {
@@ -44,7 +52,7 @@ export function strokeToyLayout(setting: Setting): DirectLayout {
   WALKED.road = import.meta.env?.VITE_STROKE_WALKED ? road(R) : null;
   return {
     width: W, height: FOOT + 260, spawn: { x: 200, floor: FOOT }, exit: { x: W - 240, floor: TOP },
-    stroke: { x0: 0, x1: W, top: TOP - 420, foot: FOOT + 180, roots: R.roots, climbs: R.climbs },
-    beats: [{ name: 'the climb', x0: 0, x1: W, flags: R.flags, petals: R.petals, says: [{ x: 420, text: STROKE_WORDS.first, story: 'Pokey', band: [FOOT - 200, FOOT + 20] }] }],
+    stroke: { x0: 0, x1: W, top: TOP - 420, foot: FOOT + 180, roots: R.roots, climbs: R.climbs, lianas: R.lianas },
+    beats: [{ name: 'the climb', x0: 0, x1: W, flags: R.flags, petals: R.petals, clawRoots: R.claws, floors: [{ x0: 0, x1: 44, y: FOOT + 40 }, { x0: W - 44, x1: W, y: FOOT + 40 }], water: [{ kind: 'gray', x0: 44, x1: W - 44, y: FOOT + 64, bed: FOOT + 210 }], says: [{ x: 420, text: STROKE_WORDS.first, story: 'Pokey', band: [FOOT - 200, FOOT + 20] }] }],
   };
 }

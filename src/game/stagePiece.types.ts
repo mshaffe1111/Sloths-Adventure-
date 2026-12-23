@@ -114,6 +114,9 @@ export interface PieceHost {
   waterHushed?(x: number): boolean;
   /** the root standing in the water at x shivers this step, `k` 0..1: something is under it (pieces/openWaterPiece.ts draws its roots). Unset: none does */
   waterShiver?(x: number, k: number): void;
+  /** draws a piece's own baked picture over the world box (x, y, w, h) as a stage that begins as ink shows it: in ink where he has not passed, painted where he
+   *  has, and in the look back at the door too; true when it drew it. Unset, or false: a stage in colour, the piece draws it as ever (ENG-W6STROKE) */
+  inked?(ctx: CanvasRenderingContext2D, pic: HTMLCanvasElement, x: number, y: number, w: number, h: number): boolean;
   /** how much colour there is at (x, y) on a stage that begins as ink (pieces/strokePiece.ts, ENG-W6STROKE): 0 ink, 1 painted. A piece on such a stage draws its
    *  ink picture under 1 (strokeArt.ts inkOf makes one from its paint). Unset, or always 1: a stage in colour */
   colourAt?(x: number, y: number): number;

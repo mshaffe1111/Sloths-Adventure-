@@ -7,6 +7,7 @@
  * dabs OUT of it: the forest is never drawn twice, and not at all where the paper is still solid (stroke.ts PaperGrid, backdropOpen.ts).
  */
 import { trackAtlas } from './atlasLoader.ts';
+import { drawSwingLianaArt } from './protoArt.ts';
 import { STROKE, type InkClimb, type InkRoot, type StrokeLine } from './stroke.ts';
 
 type Ctx = CanvasRenderingContext2D;
@@ -46,6 +47,7 @@ export const INK_FRAMES = {
   shelf: { sheet: 'set', x: 0, y: 0, w: 600, h: 200, top: 12.2, over: 1.12, fade: [0, 0.42], what: 'a mossy root shelf, its own roots running on below' },
   plank: { sheet: 'set', x: 0, y: 770, w: 600, h: 200, top: 51.3, over: 1.0, fade: [0, 0.34], what: 'a wedged branch' },
   arch: { sheet: 'd', x: 0, y: 0, w: 469, h: 305, top: 8, over: 1.06, fade: [0, 0.3], what: 'a root arch' },
+  creak: { sheet: 'set', x: 0, y: 770, w: 600, h: 200, top: 51.3, over: 1.0, fade: [0, 0.34], what: 'the creaking branch: the wedged branch, cracked through' },
   climb: { sheet: 'set', x: 54, y: 631, w: 62, h: 120, top: 0, over: 1, fade: [0, 0], what: 'a climbing root, laid again and again' },
   climbHead: { sheet: 'set', x: 54, y: 631, w: 62, h: 120, top: 0, over: 1, fade: [0.45, 0], what: 'its top end' },
   climbFoot: { sheet: 'set', x: 54, y: 631, w: 62, h: 120, top: 0, over: 1, fade: [0, 0.6], what: 'its foot' },
@@ -113,6 +115,17 @@ function makePair(name: InkFrame, w: number): Pair | null {
     a.fillStyle = g;
     a.fillRect(0, y, paint.width, h);
   });
+  // (a kid has to see it will break)
+  if (name === 'creak') {
+    a.globalCompositeOperation = 'source-atop';
+    a.strokeStyle = '#15110f'; a.lineCap = a.lineJoin = 'round';
+    for (const [m, big] of [[0.36, 0.7], [0.5, 1], [0.63, 0.75]] as const) {
+      a.beginPath();
+      for (let i = 0; i <= 6; i++) { const x = paint.width * (m + (i % 2 ? 0.014 : -0.014) * big), y = paint.height * (0.22 + 0.075 * i * big); if (i) a.lineTo(x, y); else a.moveTo(x, y); }
+      a.lineWidth = 5.5 * big; a.stroke();
+    }
+    a.globalCompositeOperation = 'source-over';
+  }
   if (!inkOf(paint, b)) return null;
   const p = { ink, paint, w, h: f.h * k, top: f.top * k };
   pairs.set(key, p);
@@ -121,11 +134,12 @@ function makePair(name: InkFrame, w: number): Pair | null {
 export function freeInk(): void {
   for (const p of pairs.values()) p.ink.width = p.paint.width = 0;
   pairs.clear();
+  if (liana) { liana.ink.width = liana.paint.width = 0; liana = null; }
 }
-export const inkBytes = (): number => [...pairs.values()].reduce((n, p) => n + p.ink.width * p.ink.height * 8, 0);
+export const inkBytes = (): number => [...pairs.values()].reduce((n, p) => n + p.ink.width * p.ink.height * 8, liana ? liana.ink.width * liana.ink.height * 8 : 0);
 
 /** one laid piece of root: what it is, where, and how much colour it has (0 ink, 1 painted). `mid` is where his line has to come near */
-export interface InkPiece { name: InkFrame; x: number; y: number; w: number; h: number; pic: number; key: string; k: number; on: boolean; mx0: number; mx1: number; my: number; put?: true }
+export interface InkPiece { name: InkFrame; x: number; y: number; w: number; h: number; pic: number; key: string; k: number; on: boolean; mx0: number; mx1: number; my: number; /** the creaking branch's own floor: gone while it is broken */ floor?: { broken?: boolean; fragileTimer?: number } }
 /** a row's roots as pieces: a long root is several pictures side by side, a climb one picture a length */
 export function inkPieces(roots: readonly InkRoot[], climbs: readonly InkClimb[]): InkPiece[] {
   const out: InkPiece[] = [];
@@ -137,7 +151,7 @@ export function inkPieces(roots: readonly InkRoot[], climbs: readonly InkClimb[]
     }
   }
   for (const r of roots) {
-    const name = r.look ?? 'shelf', f = INK_FRAMES[name], w = r.x1 - r.x0, n = Math.max(1, Math.round(w / 330)), one = w / n, pic = Math.ceil((one * f.over) / 40) * 40;
+    const name: InkFrame = r.creak ? 'creak' : (r.look ?? 'shelf'), f = INK_FRAMES[name], w = r.x1 - r.x0, n = Math.max(1, Math.round(w / 330)), one = w / n, pic = Math.ceil((one * f.over) / 40) * 40;
     for (let i = 0; i < n; i++) {
       const m = r.x0 + (i + 0.5) * one, k = pic / f.w;
       out.push({ name, x: m - pic / 2, y: r.y - f.top * k, w: pic, h: f.h * k, pic, key: keyOf(name, pic), k: 0, on: false, mx0: r.x0 + i * one, mx1: r.x0 + (i + 1) * one, my: r.y });
@@ -147,19 +161,23 @@ export function inkPieces(roots: readonly InkRoot[], climbs: readonly InkClimb[]
 }
 type View = { x0: number; x1: number; y0: number; y1: number };
 /** the pieces in view; ink, painted, or for a moment one coming in over the other */
-export function drawInk(ctx: Ctx, all: readonly InkPiece[], v: View): void {
+export function drawInk(ctx: Ctx, all: readonly InkPiece[], v: View, time: number): void {
   const q = ctx.imageSmoothingQuality;
   ctx.imageSmoothingQuality = 'low';
   for (const p of all) {
     if (p.x > v.x1 || p.x + p.w < v.x0 || p.y > v.y1 || p.y + p.h < v.y0) continue;
-    const pic = pairs.get(p.key);
-    if (!pic) continue;
+    const pic = pairs.get(p.key), fl = p.floor;
+    if (!pic || fl?.broken) continue;
+    // (it shivers and gives a little once he is on it)
+    const shake = fl?.fragileTimer !== undefined ? 1 : 0, dx = shake * Math.sin(time * 58) * 2.2, dy = shake * (2 + Math.sin(time * 41) * 1.2);
+    if (shake) ctx.translate(dx, dy);
     if (p.k < 1) ctx.drawImage(pic.ink, p.x, p.y, p.w, p.h);
     if (p.k > 0) {
       if (p.k < 1) ctx.globalAlpha = p.k;
       ctx.drawImage(pic.paint, p.x, p.y, p.w, p.h);
       ctx.globalAlpha = 1;
     }
+    if (shake) ctx.translate(-dx, -dy);
   }
   ctx.imageSmoothingQuality = q;
 }
@@ -168,6 +186,74 @@ export function warmInk(all: readonly InkPiece[], n = Infinity): boolean {
   if (!inkReady()) return false;
   for (const p of all) if (!pairs.has(p.key)) { if (n-- <= 0) return false; makePair(p.name, p.pic); }
   return true;
+}
+
+// ───────────── any other piece's picture
+/** how much colour there is at a world place, 0..1 */
+export type Colour = (x: number, y: number) => number;
+/** the ink of a picture another piece has baked, made on the card with no pixel read (it may be made in play): gray, then dark, in its own shape */
+const twins = new WeakMap<HTMLCanvasElement, HTMLCanvasElement>();
+export function inkTwin(pic: HTMLCanvasElement): HTMLCanvasElement {
+  const had = twins.get(pic);
+  if (had) return had;
+  const c = canvas(pic.width * 0.62, pic.height * 0.62)!, g = c.getContext('2d')!, all = (how: GlobalCompositeOperation, col: string) => { g.globalCompositeOperation = how; g.fillStyle = col; g.fillRect(0, 0, c.width, c.height); };
+  g.drawImage(pic, 0, 0, c.width, c.height);
+  all('saturation', '#808080');
+  all('multiply', '#6e6b78');
+  g.globalCompositeOperation = 'destination-in';
+  g.drawImage(pic, 0, 0, c.width, c.height);
+  twins.set(pic, c);
+  return c;
+}
+const TILE = 56, MIX = 6;
+/** a picture over the world box (x, y, w, h), ink where there is no colour yet, painted where there is: in one piece where it is all the one, else in
+ *  squares, each run of alike ones together */
+export function stampInked(ctx: Ctx, pic: HTMLCanvasElement, x: number, y: number, w: number, h: number, k: Colour): void {
+  const nx = Math.max(1, Math.ceil(w / TILE)), ny = Math.max(1, Math.ceil(h / TILE)), tw = w / nx, th = h / ny, q = (i: number, j: number) => Math.round(k(x + (i + 0.5) * tw, y + (j + 0.5) * th) * MIX);
+  const first = q(0, 0);
+  let one = true;
+  for (let j = 0; j < ny && one; j++) for (let i = 0; i < nx && one; i++) one = q(i, j) === first;
+  const lay = (a: number, b: number, c: number, d: number, m: number) => {
+    const X = a * tw, Y = c * th, W = Math.min(w - X, (b - a) * tw + 0.4), H = Math.min(h - Y, (d - c) * th + 0.4), put = (p: HTMLCanvasElement) => { const sx = p.width / w, sy = p.height / h; ctx.drawImage(p, X * sx, Y * sy, W * sx, H * sy, x + X, y + Y, W, H); };
+    if (m < MIX) put(inkTwin(pic));
+    if (m > 0) { ctx.globalAlpha = m / MIX; put(pic); ctx.globalAlpha = 1; }
+  };
+  if (one) { lay(0, nx, 0, ny, first); return; }
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx;) { const m = q(i, j); let e = i + 1; while (e < nx && q(e, j) === m) e++; lay(i, e, j, j + 1, m); i = e; }
+}
+
+// ───────────── lianas
+/** one hanging liana of the world's own, baked once in ink and in colour: its leafy head, a middle that is laid again and again, its end */
+const LIANA = { w: 210, up: 56, len: 380, head: 150, mid: 90, foot: 100 } as const;
+let liana: { ink: HTMLCanvasElement; paint: HTMLCanvasElement } | null = null;
+export function warmLiana(): boolean {
+  if (liana) return true;
+  const paint = canvas(LIANA.w * DENSE, (LIANA.up + LIANA.len + 40) * DENSE), ink = canvas(LIANA.w * DENSE, (LIANA.up + LIANA.len + 40) * DENSE), a = paint?.getContext('2d'), b = ink?.getContext('2d');
+  if (!paint || !ink || !a || !b) return false;
+  a.scale(DENSE, DENSE);
+  if (!drawSwingLianaArt(a, { x: LIANA.w / 2, topY: LIANA.up, bottomY: LIANA.up + LIANA.len, id: 2 }, 0) || !inkOf(paint, b)) return false;
+  liana = { ink, paint };
+  return true;
+}
+/** a liana from (x, top), `len` long, hung over by `ang` */
+export function drawInkLiana(ctx: Ctx, x: number, top: number, len: number, ang: number, k: Colour): void {
+  if (!liana) return;
+  const L = LIANA, sin = Math.sin(ang), cos = Math.cos(ang);
+  ctx.save();
+  ctx.translate(x, top);
+  ctx.rotate(-ang);
+  // (from `a` to `b` of the baked one, laid at `at` down this one)
+  const lay = (a: number, b: number, at: number, h: number) => {
+    const m = Math.round(k(x + sin * (at + h / 2), top + cos * (at + h / 2)) * MIX) / MIX, put = (p: HTMLCanvasElement) => ctx.drawImage(p, 0, (L.up + a) * DENSE, p.width, (b - a) * DENSE, -L.w / 2, at, L.w, h + 0.5);
+    if (m < 1) put(liana!.ink);
+    if (m > 0) { ctx.globalAlpha = m; put(liana!.paint); ctx.globalAlpha = 1; }
+  };
+  const head = Math.min(L.head, len * 0.5), foot = Math.min(L.foot, len * 0.4), n = Math.max(1, Math.round((len - head - foot) / L.mid)), h = (len - head - foot) / n;
+  lay(-L.up, 0, -L.up, L.up);
+  lay(0, head, 0, head);
+  for (let i = 0; i < n; i++) lay(L.head, L.head + L.mid, head + i * h, h);
+  lay(L.len - L.foot, L.len + 38, len - foot, foot + 38);
+  ctx.restore();
 }
 
 // ───────────── the paper
@@ -254,6 +340,31 @@ export class PaperSheet {
     g.clearRect(x0, y0, rw, rh);
     g.drawImage(wash, 0, y0, 1, rh, x0, y0, rw, rh);
     g.drawImage(paper, x0, y0, rw, rh, x0, y0, rw, rh);
+  }
+  /** THE WATER in ink: thin paper over it but for the holes (world px), and a brushed line along its top where there is no colour yet */
+  water(ctx: Ctx, r: { x0: number; x1: number; y: number; bed: number }, v: View, time: number, k: Colour) {
+    const x0 = Math.max(r.x0, v.x0, 0), x1 = Math.min(r.x1, v.x1), y0 = Math.max(r.y, v.y0, 0), y1 = Math.min(r.bed, v.y1), cv = this.paper;
+    if (!cv || x1 <= x0 || y1 <= y0) return;
+    const q = ctx.imageSmoothingQuality;
+    ctx.imageSmoothingQuality = 'low';
+    ctx.globalAlpha = 0.74;
+    ctx.drawImage(cv, x0 / SHEET, y0 / SHEET, (x1 - x0) / SHEET, (y1 - y0) / SHEET, x0, y0, x1 - x0, y1 - y0);
+    ctx.globalAlpha = 1;
+    ctx.imageSmoothingQuality = q;
+    if (r.y < v.y0 - 30) return;
+    ctx.strokeStyle = INK.ink;
+    ctx.lineCap = 'round';
+    for (const [dy, w, gap] of [[0, 3.2, 0], [15, 1.8, 0.45], [31, 1.4, 0.62]] as const) {
+      ctx.lineWidth = w;
+      ctx.beginPath();
+      for (let x = Math.floor(x0 / 24) * 24, on = false; x < x1; x += 24) {
+        const want = k(x, r.y) < 0.5 && rnd((Math.floor(x / 72) + dy * 7)) >= gap, y = r.y + dy + Math.sin(x * 0.021 + time * 1.1 + dy) * 2.4;
+        if (want && on) ctx.lineTo(x, y); else if (want) ctx.moveTo(x, y);
+        on = want;
+      }
+      ctx.stroke();
+    }
+    ctx.lineCap = 'butt';
   }
   /** the paper over the view (view px): its texels spread smooth */
   draw(ctx: Ctx, x: number, y: number, vw: number, vh: number) {
@@ -434,32 +545,90 @@ export function drawBlot(ctx: Ctx, i: number, x: number, y: number, hue: string,
 }
 
 // ───────────── the look back
+/** a picture another piece showed him, and where it stands (world px) */
+export interface Seen { pic: HTMLCanvasElement; x: number; y: number; w: number; h: number }
+export interface PictureOf {
+  row: { x0: number; x1: number; top: number; foot: number };
+  sun: { x: number; y: number; r: number };
+  paper: HTMLCanvasElement | null;
+  pieces: readonly InkPiece[];
+  seen: readonly Seen[];
+  lianas: ReadonlyArray<{ x: number; top: number; bottom: number }>;
+  /** water that lies at the foot of it (its top) */
+  water: ReadonlyArray<{ x0: number; x1: number; y: number }>;
+  colour: Colour;
+}
 /**
- * THE WHOLE CLIMB, small: made at the door, in one go, from what is kept anyway: the climb's hours, the paper with the very holes he made laid over
- * them, a ragged edge all round, and every root as it stands. Nothing is held until then
+ * THE WHOLE CLIMB, small: made at the door from what is kept anyway, a part a step so no frame waits for it (`grow`): the climb's hours; the paper with the
+ * very holes he made laid over them, and on that paper, behind what he painted, the sun; a ragged edge all round; every root, liana and other thing
+ * as it stands, ink or painted. Nothing is held until then
  */
 export class Picture {
   readonly cv: HTMLCanvasElement | null;
   /** picture px to a world px */
   readonly k: number;
-  constructor(private readonly row: { x0: number; x1: number; top: number; foot: number }, paper: HTMLCanvasElement | null, pieces: readonly InkPiece[]) {
-    const w = row.x1 - row.x0, h = row.foot - row.top, k = (this.k = Math.min(780 / w, 1700 / h));
-    this.cv = canvas(w * k, h * k);
-    const g = this.cv?.getContext('2d'), cv = this.cv, wash = hours(256, { top: 0, foot: h }, h, () => 1, 0.42);
-    if (!g || !cv) return;
+  /** all of it is there */
+  done = false;
+  private at = 0;
+  private readonly row: PictureOf['row'];
+  constructor(private readonly of: PictureOf) {
+    const { row } = of, w = row.x1 - row.x0, h = row.foot - row.top;
+    this.row = row;
+    this.k = Math.min(780 / w, 1700 / h);
+    this.cv = canvas(w * this.k, h * this.k);
+  }
+  /** the next part of it */
+  grow(): void {
+    const g = this.cv?.getContext('2d'), n = this.at++, { of } = this, PART = 45;
+    if (!g || !this.cv) { this.done = true; return; }
+    if (n === 0) { this.ground(g, this.cv); return; }
+    if (n === 1) { this.edge(g, this.cv); return; }
+    const a = (n - 2) * PART;
+    if (a < of.pieces.length) { this.onto((c) => { for (const q of of.pieces.slice(a, a + PART)) { const p = pairs.get(q.key); if (p) c.drawImage(q.on ? p.paint : p.ink, q.x, q.y, q.w, q.h); } }); return; }
+    this.onto((c) => {
+      for (const q of of.seen) stampInked(c, q.pic, q.x, q.y, q.w, q.h, of.colour);
+      for (const l of of.lianas) drawInkLiana(c, l.x, l.top, l.bottom - l.top, 0, of.colour);
+    });
+    this.done = true;
+  }
+  private ground(g: Ctx, cv: HTMLCanvasElement) {
+    const { row, paper, sun, water } = this.of, w = row.x1 - row.x0, h = row.foot - row.top, k = this.k, wash = hours(256, { top: 0, foot: h }, h, () => 1, 0.42);
     g.imageSmoothingQuality = 'high';
     if (wash) g.drawImage(wash, 0, 0, cv.width, cv.height);
-    if (paper) g.drawImage(paper, row.x0 / SHEET, row.top / SHEET, w / SHEET, h / SHEET, 0, 0, cv.width, cv.height);
-    // (the picture has no cut edge: paper runs in over it, further here and less there)
-    const r = 30, edge = [0, 1, 2].map((i) => print(r, 900 + i * 50, INK.paper)), round = 2 * (cv.width + cv.height);
+    if (!paper) return;
+    // (the sun is painted on the bare paper alone: what he painted stands before it. On a small sheet of its own, let go at once)
+    const c = canvas(w / SHEET * 2, h / SHEET * 2), p = c?.getContext('2d');
+    if (!c || !p) return;
+    const K = c.width / w, x = (sun.x - row.x0) * K, y = (sun.y - row.top) * K, R = sun.r * K;
+    p.drawImage(paper, row.x0 / SHEET, row.top / SHEET, w / SHEET, h / SHEET, 0, 0, c.width, c.height);
+    p.globalCompositeOperation = 'source-atop';
+    const glow = p.createRadialGradient(x, y, R * 0.7, x, y, R * 2.3);
+    glow.addColorStop(0, 'rgba(255, 214, 96, 0.62)'); glow.addColorStop(0.4, 'rgba(255, 222, 130, 0.26)'); glow.addColorStop(1, 'rgba(255, 230, 160, 0)');
+    p.fillStyle = glow;
+    p.fillRect(0, 0, c.width, c.height);
+    // (laid on as a wash is: a print of the same brush, its rim uneven, twice)
+    const disc = print(R, 77, 'rgb(255, 209, 84)'), heart = print(R * 0.72, 131, 'rgb(255, 224, 128)');
+    if (disc) { p.globalAlpha = 0.95; p.drawImage(disc, x - disc.width / 2, y - disc.height / 2); }
+    if (heart) { p.globalAlpha = 0.6; p.drawImage(heart, x - heart.width / 2, y - heart.height / 2); }
+    // (the water it began over: a thin gray wash that runs out below)
+    for (const q of water) {
+      const a = (q.x0 - row.x0) * K, b = (q.x1 - row.x0) * K, t = (q.y - row.top) * K, d = 230 * K, s = p.createLinearGradient(0, t, 0, t + d);
+      s.addColorStop(0, 'rgba(92, 100, 118, 0.5)'); s.addColorStop(1, 'rgba(92, 100, 118, 0)');
+      p.globalAlpha = 1; p.fillStyle = s; p.fillRect(a, t, b - a, d);
+    }
+    g.drawImage(c, 0, 0, cv.width, cv.height);
+    c.width = c.height = 0;
+    g.strokeStyle = INK.ink; g.globalAlpha = 0.55; g.lineWidth = 2;
+    for (const q of water) { g.beginPath(); for (let X = Math.max(row.x0, q.x0); X <= Math.min(row.x1, q.x1); X += 30) g.lineTo((X - row.x0) * k, (q.y - row.top) * k + wander(X * 0.013) * 2.2); g.stroke(); }
+    g.globalAlpha = 1;
+  }
+  /** the picture has no cut edge: paper runs in over it, further here and less there */
+  private edge(g: Ctx, cv: HTMLCanvasElement) {
+    const r = 30, prints = [0, 1, 2].map((i) => print(r, 900 + i * 50, INK.paper)), round = 2 * (cv.width + cv.height);
     for (let at = 0, i = 0; at < round; at += r * 0.55, i++) {
       const side = at < cv.width ? 0 : at < cv.width + cv.height ? 1 : at < 2 * cv.width + cv.height ? 2 : 3, along = side === 0 ? at : side === 1 ? at - cv.width : side === 2 ? at - cv.width - cv.height : at - 2 * cv.width - cv.height;
-      const e = edge[i % 3], out = r * (0.62 - 0.5 * (0.5 + 0.5 * wander(i * 0.31))), x = side === 0 || side === 2 ? along : side === 1 ? cv.width + out : -out, y = side === 1 || side === 3 ? along : side === 2 ? cv.height + out : -out;
+      const e = prints[i % 3], out = r * (0.62 - 0.5 * (0.5 + 0.5 * wander(i * 0.31))), x = side === 0 || side === 2 ? along : side === 1 ? cv.width + out : -out, y = side === 1 || side === 3 ? along : side === 2 ? cv.height + out : -out;
       if (e) g.drawImage(e, x - e.width / 2, y - e.height / 2);
-    }
-    for (const q of pieces) {
-      const p = pairs.get(q.key);
-      if (p) g.drawImage(q.on ? p.paint : p.ink, (q.x - row.x0) * k, (q.y - row.top) * k, q.w * k, q.h * k);
     }
   }
   /** paints on it in world px */

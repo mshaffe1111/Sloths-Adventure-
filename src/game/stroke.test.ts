@@ -28,6 +28,7 @@ test('a good row is laid, and each bad one is refused in words', () => {
     [{ x0: 100, x1: 1500 }, { exit: { x: 900, floor: 700 } }, /times as tall as it is wide/], [{ top: 2600 }, { exit: { x: 2060, floor: 2700 } }, /this is for a climb/],
     [{ x0: 300 }, {}, /the start \(200, 3980\) is outside/], [{ top: 800, foot: 4160 }, {}, /the door \(2060, 700\) is outside/], [{}, { exit: { x: 2060, floor: 3990 } }, /no higher than the start/],
     [{ roots: [{ x0: 10, x1: 60, y: 900 }] }, {}, /under 90 px wide/], [{ roots: [{ x0: 10, x1: 400, y: 90 }] }, {}, /ink root .* outside the picture/],
+    [{ roots: [{ x0: 100, x1: 400, y: 900, creak: 0.4 }] }, {}, /creaking branch .* under 0.8/], [{ lianas: [{ x: 500, top: 900, bottom: 1000 }] }, {}, /ink liana at x 500/], [{ sun: { x: 2250, y: 900, r: 200 } }, {}, /its sun/],
     [{ climbs: [{ x: 90, top: 900, bottom: 960 }] }, {}, /under 120 px tall/], [{ climbs: [{ x: 90, top: 100, bottom: 960 }] }, {}, /ink climb .* outside the picture/],
   ];
   for (const [r, w, say] of bad) assert.match(strokeFaults({ ...ROW, ...r }, { ...WORLD, ...w }).join('; '), say);
@@ -39,7 +40,7 @@ test('a good row is laid, and each bad one is refused in words', () => {
 test('the toy: every ink root is a floor and every ink climb a climb, on both settings; Easy hops are never wider', () => {
   for (const s of ['normal', 'easy'] as const) {
     const st = layDirect(threadFixtureLevel(STROKE_TOY), strokeToyLayout(s), s), R = strokeRoad(s);
-    for (const q of R.roots) assert.ok(st.platforms.some((p) => p.x === q.x0 && p.y === q.y && p.width === q.x1 - q.x0 && p.type === 'solid'), `${q.x0},${q.y}`);
+    for (const q of R.roots) assert.ok(st.platforms.some((p) => p.x === q.x0 && p.y === q.y && p.width === q.x1 - q.x0 && p.type === (q.creak ? 'fragile' : 'solid') && (!q.creak || p.hold === q.creak)), `${q.x0},${q.y}`);
     for (const c of R.climbs) assert.ok(st.vines.some((v) => v.x === c.x && v.topY === c.top && v.vineType === 'tree_climb'), `${c.x}`);
     assert.ok(inkPieces(R.roots, R.climbs).length < 200);
   }
@@ -152,7 +153,7 @@ test('the look back: the card waits for it, under 8 s, and a tap ends it at once
     q.exit(h);
     let n = 0;
     while (q.exitHolds() && n < 999) { q.step(DT, h); if (tap && ++n === 20) q.skip(); else if (!tap) n++; }
-    assert.ok(tap ? n === 20 : Math.abs(n * DT - lookBackSecs) < 0.1, `${n}`);
+    assert.ok(tap ? n === 20 : n * DT >= lookBackSecs - 0.05 && n * DT < lookBackSecs + 0.3, `${n}`); // (the picture is made a part a step first)
   }
 });
 test('what it holds: the paper under 2 MB, his line 21 KB, the picture nothing until the door', () => {
@@ -178,4 +179,30 @@ test('the brush: thin when he is fast, thick when he is slow, thickest where he 
   assert.ok(end > 120, `slow, then still: ${end}`);
   const dry = [...q.line.dry.subarray(0, q.line.n)].flatMap((d, i) => (d ? [x(i)] : []));
   assert.ok(dry.length >= 1 && dry.every((v) => v > 980 && v < 1110), `dry at ${dry}`);
+});
+test('any piece asks one question and is drawn in ink or in colour, and stands in the look back; the picture is made a part a step', () => {
+  const p = hero(200, 3980), h = host(p), q = new StrokePiece(ROW, WORLD), pic = document.createElement('canvas');
+  for (let i = 0; i < 100; i++) { p.x += 9; q.step(DT, h); }
+  assert.equal(q.colourAt(600, 3940), 1, 'where he has been a while');
+  assert.equal(q.colourAt(600, 3000), 0);
+  const rim = [...Array(12)].map((_, i) => q.colourAt(600, 3940 - 30 * i));
+  assert.ok(rim.every((v, i) => !i || v <= rim[i - 1]) && rim.some((v) => v > 0.05 && v < 0.95), `soft at its rim: ${rim.map((v) => v.toFixed(2))}`);
+  pic.width = 100; pic.height = 60;
+  const asked: number[] = [], ctx = new Proxy({}, { get: (_t, k) => (k === 'drawImage' ? (...a: unknown[]) => void asked.push(a.length) : k === 'globalAlpha' ? 1 : () => {}), set: () => true }) as unknown as CanvasRenderingContext2D;
+  assert.equal(q.inked(ctx, pic, 500, 3900, 200, 60), true);
+  assert.equal(asked.length, 1, 'all painted: one picture');
+  asked.length = 0;
+  q.inked(ctx, pic, 700, 3500, 400, 400);
+  assert.ok(asked.length > 2 && asked.length < 60, `across the rim: ${asked.length}`);
+  assert.equal((q as unknown as { seen: Map<string, unknown> }).seen.size, 2);
+  q.exit(h);
+  let n = 0;
+  while (q.back === 0 && n < 50) { q.step(DT, h); n++; }
+  assert.ok(n >= 3 && n <= 10, `${n} steps`);
+});
+test('the sun: the row\'s, or low behind the crown on the side the door is not', () => {
+  const at = (x: number) => new StrokePiece(ROW, WORLD, [], [], [], { x, y: 700 }).sun;
+  assert.ok(at(2060).x < 1150 && at(300).x > 1150);
+  assert.deepEqual(new StrokePiece({ ...ROW, sun: { x: 900, y: 900, r: 100 } }, WORLD).sun, { x: 900, y: 900, r: 100 });
+  for (const s of [at(2060), at(300)]) assert.deepEqual(strokeFaults({ ...ROW, sun: s }, WORLD), []);
 });
