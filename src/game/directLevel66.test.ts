@@ -87,13 +87,13 @@ test('nothing that teaches is flown over: a pool or a half with one pod is wider
 test('every low bunch he dives under on his way to a root or a bank (one that rides with its light, where it rests; one that hangs still) leaves room to come up again before it', () => {
   for (const s of SETTINGS) {
     const easy = s === 'easy', low = L(s).beats.flatMap((b) => b.fireflies?.bunches ?? []).filter((b) => !b.dims && b.y > WATER - 52), rides = low.filter((b) => lights(s).find((q) => q.id === b.light)?.to !== undefined);
-    // (still: beat 3's second pool, the second of the two halves. Riding: the first that moves, the leap's, the last crossing of the edge)
-    assert.deepEqual([low.length - rides.length, rides.length], [2, 3], s);
+    // (still: beat 3's second pool, the second of the two halves, the pool with the isle. Riding: the first that moves, the leap's, the last crossing of the edge)
+    assert.deepEqual([low.length - rides.length, rides.length], [3, 3], s);
     for (const b of low) {
       const l = lights(s).find((q) => q.id === b.light), w = all(s, 'water').find((q) => b.x > q.x0 && b.x < q.x1)!, end = b.x + (l?.to !== undefined ? Math.max(0, l.to - l.x) : 0), next = Math.min(...[...(w.roots ?? []).map((r) => r.x0), w.x1].filter((x) => x > end));
       assert.ok(next - end - (easy ? 42 : 52) >= 140, `${s}: '${b.light ?? 'no light'}' at x ${b.x} rests ${Math.round(next - end)} px short of the root at ${next}`);
-      // (one that holds no light: a dive carries him some 500 px on. Under a root he would come up past it in the dark: so what is next is a bank, and it is light all the way there)
-      if (!b.light) { assert.equal(next, w.x1, `${s}: a root comes after the still one at x ${b.x}`); assert.ok((w.lights ?? []).some((q) => q.to === undefined && q.x - q.r <= b.x - 100 && q.x + q.r * (easy ? 1.2 : 1) >= next), `${s}: dark between the still one at x ${b.x} and the bank`); }
+      // (one that holds no light: a dive carries him some 500 px on, and under a root he comes up past it. So it is light from the bunch on: to the bank, or to well past the root)
+      if (!b.light) { const root = (w.roots ?? []).find((r) => r.x0 === next), end = root ? root.x1 + 60 : w.x1; assert.ok((w.lights ?? []).some((q) => q.to === undefined && q.x - q.r <= b.x - 100 && q.x + q.r * (easy ? 1.2 : 1) >= end), `${s}: dark somewhere from the still one at x ${b.x} to x ${end}`); }
     }
   }
 });

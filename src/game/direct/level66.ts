@@ -121,7 +121,7 @@ export function build66(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
     // THE THIRD, FROM ABOVE: a pale root goes up and out over the gray, and its pod hangs past the end of it. He stops up there, and sees the water he asked for
     // open under him. (From the lip beneath it works as well: nobody who stops is refused)
     bank(76, 54); const h = bank(150); flag(h[0] + 30); const st = bank(170, 70); petal(st[0] + 85, 70); bank(160);
-    const [d] = gray('two', 1000, [['two', 500, easy ? 440 : 520]]);
+    const [d] = gray('two', 800, [['two', 400, easy ? 350 : 420]]);
     b.clawRoots!.push({ x0: d - 130, x1: d + 120, y: LAND - 140, roll: true, from: 'left' }); petal(d + 40, 140); marks.roots.high = [d - 130, d + 120];
     pod(d + 166, 'two', [d - 110, d + 116], LAND - 250);
   }
@@ -140,6 +140,8 @@ export function build66(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
     // LEAVE HIM OR BRING HIM: four pale roots go on over the dark (quicker; a miss is a heart), and there is a pod (stop, then swim). Both ways are a way
     const [c] = gray('b', 1330, [['b', 600, easy ? 538 : 645]], [['isle', 990, 170]]); pod(c - 40, 'b', [c - 276, c + TOES]);
     for (const [at, w, up] of [[140, 120, 124], [370, 110, 156], [600, 110, 156], [830, 110, 124]]) pale(c + at, w, up);
+    // (over his way in the water one hangs low: down under it, and up in his light, which goes on past the isle)
+    bunch(c + 640, LOW);
     // (the brave way, for one who brought him: under the isle and out into the dark. His light ends a stroke short of the feather)
     b.finds = [{ id: 'w6_pocket', x: c + 1292, floor: WATER + 170, plain: true }];
   }
