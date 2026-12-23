@@ -316,6 +316,33 @@ test('he stopped when Pokey stopped: noticed once, before his first poke, with t
   });
 });
 
+test('a fruit in the arc of a leap, `bump`: his body flying into it knocks it in, on the same fall as a punch, and he goes to eat it; without the word it only hangs there', () => {
+  for (const s of BOTH) for (const bump of [true, undefined] as const) {
+    setDifficulty(s);
+    let x = 0, edge = 0;
+    const layout = (q: Setting): DirectLayout => {
+      const L = vToyLayout(q), T = vRow(q);
+      // (the road's root: the fruit stands over the water just past its end, where a leap off it goes)
+      edge = T.road[1]; x = edge + T.g / 2;
+      const b = L.beats.find((k) => k.theV?.some((v) => v.x0 < x && v.x1 > x))!;
+      b.theV = b.theV!.map((v) => (v.x0 < x && v.x1 > x ? { ...v, fruit: [{ x, up: 190, ...(bump ? { bump } : {}) }] } : v));
+      return L;
+    };
+    if (!bump) { assert.throws(() => onToy(() => at(0, 0), layout), /no root near it to knock it down from/, 'a hand cannot reach it: only a leap'); continue; }
+    onToy(() => {
+      const r = at(edge - 60, LOW), w = piece(r), q = w.now.find((k) => k.fruit.length)!, f = q.fruit[0];
+      run(r, 20, {});
+      assert.equal(f.state, 'hang');
+      // (a jump, held, and on: no fist in it)
+      r.frame({ press: true, jump: true, right: true });
+      const n = until(r, 60, { jump: true, right: true }, () => f.state !== 'hang');
+      assert.ok(n > 0 && !r.p.punching && Math.abs(r.p.x - f.x) <= 34, `${s}: knocked in by him at ${Math.round(r.p.x - f.x)} px after ${n} frames`);
+      assert.ok(until(r, 40, {}, () => f.state === 'in') >= 0, 'in the water');
+      assert.ok(until(r, 400, {}, () => { r.p.x = edge - 40; r.p.y = Math.min(r.p.y, LOW); return q.mode === 'eat'; }) >= 0, `${s}: he goes to it`);
+    }, layout);
+  }
+});
+
 test('he gives the last fruit back: on the bank, once, slowly, beside his ear, with none of the warning; it never hurts; then he is gone', () => {
   for (const s of BOTH) {
     setDifficulty(s);
