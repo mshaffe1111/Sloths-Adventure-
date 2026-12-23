@@ -1,6 +1,6 @@
 # DIRECT-68, plan (a): 6-8 "Stilt Climb", his climb paints the picture
 
-State: waiting for the lead's GO. Written on 2776760d (t-eng-w6a). Nothing is laid or played: every time, reach and try below is ARITHMETIC. Counted: lengths, heights, flags
+State: waiting for the lead's GO. Written on 2776760d; the base 393b8e977 (t-eng-w6a) is merged since, and need 2 is read again on it. Nothing is laid or played: every time, reach and try below is ARITHMETIC. Counted: lengths, heights, flags
 and flat share (from the drawn row), and what I read in the code.
 `plan-row.jpg`: the climb to scale (black = root he stands on, brown = climb, green = liana, dashed = glide, yellow = claw root, orange = creaking branch, blue = the water carries him).
 Heights are px over the foot. The road is 16,900 px long, 4,040 tall; the picture 2,300 x 4,530.
