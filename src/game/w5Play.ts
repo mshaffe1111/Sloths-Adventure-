@@ -22,7 +22,7 @@ import { drawFigure, warmFigure } from './figuresLook.ts'; // ENG-W5T
 import { WALL_H } from './physics.ts';
 // ── ENG-W5H ──
 import { W5Moon } from './w5Moon.ts';
-import { drawMoonBack, drawMoonFront, putWarm, warmMoonArt } from './w5MoonLook.ts';
+import { drawMoonBack, drawMoonFront, warmMoonArt } from './w5MoonLook.ts';
 import { W5Rooms, type MissWhy, type RoomBox, type RoomPiece } from './w5Rooms.ts';
 import { setSilkCeiling } from './hungSilk.ts';
 import { drawCrowd, drawHolds, drawRoomsBack, drawRoomsFront } from './w5RoomsLook.ts';
@@ -1362,8 +1362,12 @@ export class W5Play {
   /** a checkpoint as the painted lace pennant (its pole's foot at the flag's spot); false leaves the engine's plain flag */
   drawFlag(ctx: CanvasRenderingContext2D, cp: { x: number; y: number; reached: boolean }, t: number, world: number): boolean {
     if (!w5ArtReady()) return false;
-    // (its light is warm all through: the aura of a thing to take is dark in the middle, for a petal to lie on, and a pennant's thin pole left it a black hole)
-    if (!cp.reached) putWarm(ctx, cp.x + 20, cp.y - 52, 0.7 + 0.2 * Math.sin(t * 2.4 + cp.x), 1.1, 1.35);
+    if (!cp.reached) {
+      ctx.save();
+      ctx.translate(cp.x + 20, cp.y - 52);
+      drawAura(ctx, 'take', world, 30, 40, t, cp.x * 0.01, 1, false); // (the gold rim alone, as every world's flag: the dark pool read as a hole in it)
+      ctx.restore();
+    }
     return drawPennant(ctx, cp.x, cp.y, cp.reached, t);
   }
 
