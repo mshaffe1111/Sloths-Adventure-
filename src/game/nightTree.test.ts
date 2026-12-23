@@ -56,10 +56,10 @@ test('bumped from under it one goes over; a little further off it starts and tur
   assert.deepEqual(bump(o, 2, o.beasts[0].x - L), ['bump', 'over0']);
   const h = tree([{ kind: 'harpy', up: 2, x: 300 }]); for (let i = 0; i < 90 && h.beasts[0].hop < 0; i++) h.step(DT, FAR); assert.deepEqual(bump(h, 2, h.beasts[0].x - L), ['bump'], 'in the air it does not reach her'); for (let i = 0; i < 90 && h.beasts[0].hop >= 0; i++) h.step(DT, FAR); assert.deepEqual(bump(h, 2, h.beasts[0].x - L), ['bump', 'over0']);
 });
-test('it lies there so long, then it is up, cross and quicker, twice and no more; on Easy longer, and never quicker', () => {
+test('it lies there so long, a second longer each time, for it is late; then it is up, cross and quicker, twice and no more; on Easy longer, and never quicker', () => {
   for (const easy of [false, true]) {
     const t = tree([{ kind: 'tayra', up: 2, x: 400 }], [], easy), b = t.beasts[0], v: number[] = [];
-    for (let k = 0; k < 4; k++) { bump(t, 2, b.x - L); let s = 0; for (; s < 15 && !has(run(t, DT), 'up'); s += DT); assert.ok(Math.abs(s - BEASTS.tayra.lies[t.set]) < 0.3, `${s}`); run(t, 1); const x = b.x; run(t, 0.2); v.push(Math.round(Math.abs(b.x - x) / 0.2)); Object.assign(b, { x: L + 400, up: 2, y: boughY(R, 2), vy: 0 }); }
+    for (let k = 0; k < 4; k++) { bump(t, 2, b.x - L); let s = 0; for (; s < 15 && !has(run(t, DT), 'up'); s += DT); assert.ok(Math.abs(s - BEASTS.tayra.lies[t.set] - k * TREE.late) < 0.3, `the ${k + 1}. time ${s} s: each time one longer`); run(t, 1); const x = b.x; run(t, 0.2); v.push(Math.round(Math.abs(b.x - x) / 0.2)); Object.assign(b, { x: L + 400, up: 2, y: boughY(R, 2), vy: 0 }); }
     assert.deepEqual(v, easy ? [90, 90, 90, 90] : [117, 144, 144, 144]);
   }
 });
@@ -166,6 +166,7 @@ test('a tree that cannot be is refused in words', () => {
   const bad = (q: Partial<NightTreeRow>) => treeFaults({ ...R, ...q }).join('; ');
   assert.match(bad({ w: 700 }), /700 wide: upright he would be under/); assert.match(bad({ boughs: R.boughs.filter((b) => b.up !== 2) }), /no bough on storey 2/); assert.match(bad({ boughs: [...R.boughs, { up: 4, x0: 0, x1: 560 }] }), /a bough on storey 4/);
   assert.match(bad({ boughs: R.boughs.map((b) => (b.up === 1 && b.x0 ? { ...b, x0: 400 } : b)) }), /no gap of 100/); assert.match(bad({ hollows: R.hollows.filter((h) => h.up) }), /no hollow at the foot.*one each, and one for him/); assert.match(bad({ hollows: [...R.hollows.slice(1), R.hollows[1]] }), /two hollows at one end/);
+  assert.match(bad({}), /the bough at the left end of storey 2 is 80 long and has a hollow: 150/);
   assert.match(bad({ log: { x: 420, w: 84, over: 96, bumps: 1 } }), /hangs from nothing/); assert.match(bad({ log: { x: 180, w: 84, over: 60, bumps: 1 } }), /he walks under it/); assert.match(bad({ boughs: R.boughs.map((b) => (b.up === 3 && !b.x0 ? { ...b, x0: 40 } : b)) }), /does not reach both ends/);
   assert.throws(() => { const l = nightTreeLayout('two'); l.beats.push({ ...l.beats[0], name: 'again', floors: [] }); layDirect(threadFixtureLevel(NIGHT_TREE_TOY), l, 'normal'); }, /a second night tree/);
 });
