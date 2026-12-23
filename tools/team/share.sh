@@ -41,6 +41,12 @@ one() { # one file: its output, then its line in results (written last and whole
   printf '%s\t%s\t%s\t%s\t%s\n' "$f" "$r" "${p:-0}" "${q:-0}" "$(awk "BEGIN{printf \"%.1f\", ($SECONDS-$t0)/60}")" >"$OUT/$k.part" && mv "$OUT/$k.part" "$OUT/$k.tsv"
   [ "$r" = PASS ] || echo "$r $f"
 }
+why() { # under a red: each case that failed, and the first three lines of what it says
+  awk '/^not ok/{print "    " substr($0,1,220); n=0; next}
+       /^  error: \|-/{n=3; next}
+       /^  error: /{print "        " substr($0,10,220); next}
+       n>0 && NF{sub(/^ +/,""); print "        " substr($0,1,220); n--}' "$1"
+}
 END=$((SECONDS + START_MIN * 60))
 for f in "${FILES[@]}"; do
   [ -f "$OUT/${f//\//_}.tsv" ] && continue
@@ -53,7 +59,7 @@ RES=$BASE/$(basename "$LIST" .txt).results.tsv
 { printf '# %s\t%s\n' "$HASH" "$(basename "$LIST")"; for f in "${FILES[@]}"; do cat "$OUT/${f//\//_}.tsv" 2>/dev/null; done; } >"$RES"
 DONE=$(grep -vc '^#' "$RES"); BAD=$(grep -v '^#' "$RES" | awk -F'\t' '$2!="PASS"' | wc -l)
 echo "== $(basename "$LIST") on $HASH, node $(node -v), $JOBS side by side: $DONE of $N files run, $((DONE - BAD)) passed, $BAD not"
-grep -v '^#' "$RES" | awk -F'\t' '$2!="PASS"{print $2, $1}' | while read -r r f; do echo "$r $f"; o="$OUT/${f//\//_}.out"; grep -E '^not ok' "$o" | cut -c1-220 | sed 's/^/    /'; [ "$r" = TIMEOUT ] && echo "    over the limit of $((FILE_SEC / 60)) minutes; its last line: $(tail -1 "$o" | cut -c1-200)"; done
+grep -v '^#' "$RES" | awk -F'\t' '$2!="PASS"{print $2, $1}' | while read -r r f; do echo "$r $f"; o="$OUT/${f//\//_}.out"; why "$o"; [ "$r" = TIMEOUT ] && echo "    over the limit of $((FILE_SEC / 60)) minutes; its last line: $(tail -1 "$o" | cut -c1-200)"; done
 if [ "$DONE" != "$N" ]; then
   echo "NOT THROUGH, $((N - DONE)) not run:"; for f in "${FILES[@]}"; do [ -f "$OUT/${f//\//_}.tsv" ] || echo "    $f"; done
   echo "run the same command again: it goes on from here"; exit 3
