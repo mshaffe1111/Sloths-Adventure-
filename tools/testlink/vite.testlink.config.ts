@@ -5,6 +5,8 @@ import { execSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import type { Plugin } from 'vite';
+// @ts-ignore (a plain .mjs tool, the live build's own plan: vite.config.ts)
+import { chunkOf, LAYERS } from '../perf/chunkplan.mjs';
 
 // The test-link build: the same game as the GitHub Pages deploy, but with relative paths and no service worker, so it runs as
 // Matt's private Claude artifact (https://claude.ai/artifact/EnK5hmtGubQeKhKEdgignb). Run it from the repo root with
@@ -47,6 +49,26 @@ export function artAsImports(code: string, id: string): string | null {
   });
   return imports.length ? `${imports.join('\n')}\n${out}` : null;
 }
+/** THE GAME'S CODE IN THREE FILES (REL-51, 12-23: with World 6 on, index.js came to 6.58 MB, and build.test.ts holds every code file under 6). The live build's
+ *  own layers (tools/perf/chunkplan.mjs: each imports only the ones before it), but in two packs where the live build makes a file of each: this link may
+ *  hold 440 files and stood at 437. The packs are whole runs of layers in their order, so no file ever needs one that comes after it: a loop would change
+ *  the order the game's code runs in (build.test.ts reads the built files for one). */
+export const CODE_CUT = 'oldgen';
+type Info = (id: string) => { importedIds?: readonly string[] } | null;
+const PICTURE = /\.(webp|png)(\?|$)/, TABLE = /[\\/]src[\\/].*(\.json|Data\.ts)(\?|$)/;
+/** a table that needs nothing but pictures and other such tables: it sits under all of the code (a *Data.ts that calls the game's code goes with the code) */
+export const plainTable = (id: string, info: Info, open: ReadonlySet<string> = new Set()): boolean =>
+  TABLE.test(id) && (info(id)?.importedIds ?? []).every((d) => PICTURE.test(d) || open.has(d) || plainTable(d, info, new Set([...open, id])));
+/** the file a module goes in; null: where the bundler puts it (the main script, or a late file of its own) */
+export function packOf(id: string, info: Info): string | null {
+  if (PICTURE.test(id)) return 'artpack';
+  if (plainTable(id, info)) return 'datapack';
+  const layer = chunkOf(id, info) as string | undefined;
+  if (!layer) return null;
+  const at = (name: string) => LAYERS.findIndex(([n]: [string]) => n === name);
+  // (react and the loader's helper are no layer: they import nothing of the game, so they sit in the first)
+  return at(layer) < at(CODE_CUT) ? 'codepack-a' : 'codepack-b';
+}
 const artImports: Plugin = {
   name: 'testlink-art-imports',
   enforce: 'pre',
@@ -74,10 +96,10 @@ export default defineConfig({
     emptyOutDir: true,
     // (fonts stay files: index.html preloads them by path, and an inlined one left its preload pointing at nothing)
     assetsInlineLimit: (file: string, content: Buffer) => !/\.woff2?$/.test(file) && content.length < INLINE_KB * 1024,
-    // (and the data tables, the .json and the *Data.ts frame lists, in packs of their own: index.js had come to 6.03 MB on code and tables alone, and
-    // build.test.ts holds it under 6; 5.2 MB now, 12-23)
+    // (and the data tables, the .json and the *Data.ts frame lists, in packs of their own: index.js had come to 6.03 MB on code and tables alone, 12-23;
+    // and since the same day the code in two packs of its own: packOf)
     // (a picture module is `export default "<url>"`, its id the file with any ?url query; the packs load with index.js, as the inlined
     // pictures did inside it)
-    rollupOptions: { output: { codeSplitting: { groups: [{ name: 'artpack', test: /\.(webp|png)(\?|$)/, maxSize: ART_PACK }, { name: 'datapack', test: /[\\/]src[\\/].*(\.json|Data\.ts)(\?|$)/, maxSize: ART_PACK }] } } },
+    rollupOptions: { output: { codeSplitting: { includeDependenciesRecursively: false, groups: [{ name: (id: string, ctx: { getModuleInfo: Info }) => packOf(id, (m) => ctx.getModuleInfo(m)), maxSize: ART_PACK }] } } },
   },
 });
