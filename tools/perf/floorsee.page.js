@@ -26,7 +26,7 @@
       const cut = () => {
         if (run.length * 8 >= 24) {
           const a = run[0] - 4, b = run[run.length - 1] + 4, n = Math.max(1, Math.round((b - a) / STRETCH));
-          for (let k = 0; k < n; k++) out.push({ i, id: p.id, x0: a + ((b - a) * k) / n, x1: a + ((b - a) * (k + 1)) / n, y: p.y, w: p.width, h: p.height, type: p.type, style: p.style, art: p.art, tag: p.tag, soft: !!p.soft, listed: own.has(p.id), shut: !!p.broken });
+          for (let k = 0; k < n; k++) out.push({ i, id: p.id, x0: a + ((b - a) * k) / n, x1: a + ((b - a) * (k + 1)) / n, y: p.y, px: p.x, w: p.width, h: p.height, type: p.type, style: p.style, art: p.art, tag: p.tag, soft: !!p.soft, listed: own.has(p.id), shut: !!p.broken });
         }
         run = [];
       };
@@ -216,8 +216,9 @@
     if (walk) g.player.hp = g.player.maxHp;
     else if (at) Object.assign(g.player, { x: Math.max(at.x0 + 12, Math.min(at.x1 - 12, x)), y: at.y, vx: 0, vy: 0, facing: x >= g.player.x ? 1 : -1, grounded: true, climbing: false, hanging: false, hp: g.player.maxHp });
     const now = new Map(g.platforms.map((q) => [q.id, q]));
-    // (where it stands now: a moon's petal rises to him)
-    return all.filter((q) => { const z = now.get(q.id); return z && !gone(z) && Math.abs((q.x0 + q.x1) / 2 - x) < 700 && Math.abs(q.y - s.y) < 500; }).map((q) => ({ ...q, shut: false, y: now.get(q.id).y }));
+    // (where it stands now: a moon's petal rises to him, a polite chair has hopped on)
+    const x1 = (q) => now.get(q.id).x - q.px;
+    return all.filter((q) => { const z = now.get(q.id); return z && !gone(z) && Math.abs((q.x0 + q.x1) / 2 + x1(q) - x) < 700 && Math.abs(q.y - s.y) < 500; }).map((q) => ({ ...q, shut: false, was: q.x0, x0: q.x0 + x1(q), x1: q.x1 + x1(q), px: now.get(q.id).x, y: now.get(q.id).y }));
   }
 
   /** `opened`: it has just opened, and is judged at the stage's own moment, not at the one all the others are */
