@@ -43,7 +43,7 @@ export const LINES_55 = Object.fromEntries(Object.entries(LINE_IDS_55).map(([k, 
 export const TEMPO_55: TempoSpec = { beats: 4, bar: 2.85, easyStretch: 3.3 / 2.85, lock: 0, silent: true };
 /** the pots hold their breath this long (s): the first one's is shorter (he is learning it), and the crux's two shorter still (from the
  *  tree's foot to its last leap is never a long way back; they are out of step, and that is the ask) */
-const REST = 2.2, CRUX = 1;
+const REST = 1.2, CRUX = 1;
 /** the last leap of the level (px): off the breaking bough at the last dare */
 const LAST = 440;
 /** a petal floats this far over its floor (lay.ts PETAL_UP) */
@@ -144,14 +144,14 @@ export function build55(s: Setting): DirectLayout {
     says: [{ x: 4180, text: LINES_55.rattle, story: 'Dot' }], petals: [petal(4130, Y.second)],
   });
   beat('3b the first breath', 4600, 5080, {
-    floors: [bark(4600, 5080, Y.second + 170), bough(X.nook[0], X.nook[1], lowTop + 64)],
-    steam: [{ x: X.breath, floor: Y.second + 170, top: lowTop, high: highTop, breath: { rest: 1.6 } }],
+    floors: [bark(4600, 4980, Y.second + 170), bough(X.nook[0], X.nook[1], lowTop + 64)],
+    steam: [{ x: X.breath, floor: Y.second + 170, top: lowTop, high: highTop, breath: { rest: 1 } }],
     finds: [{ x: X.keepsake, floor: lowTop + 64, id: 'w5_keepsake' }], petals: [petal(X.breath, 2300, 0), petal(X.breath + 60, 2130, 0)],
   });
   // 3c THE SAME POT OVER NOTHING. The brave way is the bough: off its end, both jumps and the whole leaf, over the pit without the steam
   // (its bank runs on under the lip: whoever holds the leaf off the high bough flies over the pot, and is down on the moss beside it, not in the valley)
   beat('3c the breath over nothing', 5080, 6500, {
-    floors: [bark(5080, 5600, Y.low), bough(5075, 5400, up), bark(X.real - 145, 6120, Y.low + 170), bough(6080, 6360, Y.lip)],
+    floors: [bark(4980, 5600, Y.low), bough(5075, 5400, up), bark(X.real - 145, 6120, Y.low + 170), bough(6080, 6360, Y.lip)],
     steam: [{ x: X.real, floor: Y.low + 170, top: Y.lip - 170, breath: { rest: REST, offset: 2 } }], flags: [at(F.lip, Y.lip)],
     petals: [petal(5180, up), petal(5340, up, 50), petal(5500, up, 70), petal(X.real - 40, 2160, 0), petal(X.real + 40, 2030, 0), petal(5330, Y.low), petal(6230, Y.lip)],
   });
@@ -160,7 +160,8 @@ export function build55(s: Setting): DirectLayout {
   const perch = 6930 - more(200);
   beat('4a the full leap', 6500, 7080, { floors: [bough(perch, 7080, Y.perch)], flags: [at(F.perch, Y.perch)], petals: [...leapLine(6360, Y.lip, 570)] });
   beat('4b three notes', 7080, 7540, {
-    pads: [{ id: 'three', at: [{ x: 7156, y: Y.perch - 51, n: 0 }, { x: 7306, y: Y.perch - 86, n: 2 }, { x: 7456, y: Y.perch - 121, n: 4 }] }],
+    // (the tune starts as he lands, not while he is still in the air: he came down just too late for the first leaf and stood 4.7 s)
+    pads: [{ id: 'three', wake: 200, at: [{ x: 7156, y: Y.perch - 51, n: 0 }, { x: 7306, y: Y.perch - 86, n: 2 }, { x: 7456, y: Y.perch - 121, n: 4 }] }],
     petals: [petal(7231, Y.perch - 68, 110), petal(7381, Y.perch - 103, 110)],
   });
   beat('4c soft', 7540, 7930, { floors: [bark(7540, 7930, Y.soft)], softBeds: [{ kind: 'mossBed', x: 7750, floor: Y.soft, take: 'A' }], petals: [petal(7750, Y.soft, 74)] });
@@ -220,7 +221,7 @@ export function build55(s: Setting): DirectLayout {
   //   plain flag), and up two bare vines, nothing on them. In sight from the lookout sideways, from the foot upright
   beat('6a the lift', wall, wall + 740, {
     flags: [at(wall + 120, Y.stair)], floors: [bark(wall, wall + 320, Y.stair), bark(wall + 320, wall + 740, Y.stair + 180)],
-    steam: [{ x: wall + 530, floor: Y.stair + 180, top: Y.look - 150, breath: { rest: REST, offset: 1 } }], petals: ride(wall + 530, Y.look - 150),
+    steam: [{ x: wall + 490, floor: Y.stair + 180, top: Y.look - 150, breath: { rest: CRUX, offset: 1 } }], petals: ride(wall + 490, Y.look - 150),
   });
   const look = wall + 740, w = X.wilted[0], foot = Y.foot;
   // (one petal off its lip, on the way down to the tree's foot. The tree itself stays bare: nothing grows there till he gives the orchid back)

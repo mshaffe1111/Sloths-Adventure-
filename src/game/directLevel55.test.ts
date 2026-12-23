@@ -309,3 +309,12 @@ test('a breaking bough is fair: it holds at least the time a run along the whole
     }
   }
 });
+
+test('nobody who does the right thing waits long: a breathing pot rests 1.2 s at most, and the first leaves start their tune as he lands, not while he is in the air', () => {
+  for (const s of SETTINGS) {
+    // (flown in the engine at every moment of each pot's round, 12-23: with these rests the longest stretch with no ride that works is 4.8 s; with 2.2 it was 6.3)
+    for (const q of all(s, 'steam').filter((r) => r.breath)) assert.ok(q.breath!.rest <= 1.2, `${s}: the pot at ${q.x} rests ${q.breath!.rest} s`);
+    const first = all(s, 'pads')[0], perch = all(s, 'flags').find((f) => f.x === X.flags.perch)!;
+    assert.ok(first.wake !== undefined && first.at[0].x - first.wake > perch.x - 110, `${s}: the tune starts at ${first.at[0].x - (first.wake ?? 620)}`);
+  }
+});
