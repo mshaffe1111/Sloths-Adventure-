@@ -39,7 +39,7 @@ export interface SpireSpec {
   /** HER LEDGE at the top (4-9; the painting src/assets/w4-49/her-ledge.webp): its floor's two ends and its walking line (y). It is drawn
    *  round from the painting in slices (spireArt.ts drawHerLedge), not as a stone ledge */
   herLedge?: { x0: number; x1: number; y: number };
-  /** what is set in its wall (spireArt.ts drawFaces; the art, spireFacesData.ts): its middle round the spire (turn space, 0..C) and its
+  /** what is set in its wall (spireArt.ts bakeSkin; the art, spireFacesData.ts): its middle round the spire (turn space, 0..C) and its
    *  middle's y. To look at only: over his head, never by a way up or a door */
   faces?: SpireFace[];
 }

@@ -61,6 +61,9 @@ export const spireClimbs = (vines: readonly Vine[]): Vine[] => vines.filter((v) 
 /** every climb in view (y0..y1, world px), in flat world px */
 export function drawSpireClimbs(ctx: CanvasRenderingContext2D, vines: readonly Vine[], view: { y0: number; y1: number }): void {
   warmSpireClimb();
+  // (baked at near its own size: the cheap smoothing, PERFORMANCE-RULES §2.8)
+  const was = ctx.imageSmoothingQuality;
+  ctx.imageSmoothingQuality = 'low';
   for (const v of vines) {
     if (v.vineType !== 'tree_climb' || v.off) continue;
     const top = v.topY - LADDER.over, bottom = (v.bottomY ?? v.topY + 300) + LADDER.under;
@@ -68,4 +71,5 @@ export function drawSpireClimbs(ctx: CanvasRenderingContext2D, vines: readonly V
     const p = ladder(bottom - top);
     if (p) ctx.drawImage(p, v.x - LADDER.w / 2, top, LADDER.w, bottom - top);
   }
+  ctx.imageSmoothingQuality = was;
 }

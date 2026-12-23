@@ -1,4 +1,4 @@
-# plants for spireWays / spireMoves: each fault put into a copy of the game, the test must go red. python3 plants.py <repo> <copy dir> > plants.txt
+# plants for spireWays / spireFoot / spireMoves: each fault put into a copy of the game, the test must go red. python3 plants.py <repo> <copy dir> > plants.txt
 import subprocess, sys, os, shutil
 R, C = sys.argv[1], sys.argv[2]
 A, B, X = 'src/game/spire/spireArt.ts', 'src/game/engine.ts', 'src/game/spire/spireCtx.ts'
@@ -19,13 +19,24 @@ P = [
  ("the backdrop's foot bare", B, "    drawFarCloud(ctx, this.camera.x", "    if (vh < 0) drawFarCloud(ctx, this.camera.x", 'spireWays'),
  ('the look down a bare tower', B, 'look: !!this.panelLook }', 'look: false }', 'spireWays'),
  ('the climbed rings drawn in play', B, 'look: !!this.panelLook }', 'look: true }', 'spireWays'),
- ('the faces not drawn', A, "  if (b?.faces && s.faces) drawFaces(ctx, s, v, b.faces);\n", "", 'spireWays'),
- ('the faces over the ledges', A, "  if (b?.ledgeEnd) drawLedgeEnds(ctx, s, v, b.ledgeEnd, drawn);\n", "  if (b?.faces && s.faces) drawFaces(ctx, s, v, b.faces);\n  if (b?.ledgeEnd) drawLedgeEnds(ctx, s, v, b.ledgeEnd, drawn);\n", 'spireWays'),
+ ('the faces not in the skin', A, "      if (sheet) for (const f of s.faces) {", "      if (sheet && s.r < 0) for (const f of s.faces) {", 'spireWays'),
+ ('a face 6 px off its place', A, "x = Math.round((f.u / c) * W - sw / 2),", "x = Math.round((f.u / c) * W - sw / 2) + 6,", 'spireWays'),
+ ('the wall and its faces over the ledges', A, "  if (b?.ledgeEnd) drawLedgeEnds(ctx, s, v, b.ledgeEnd, drawn);\n", "  if (b && yB > yA) drawWall(ctx, s, v, b, Math.round((v.axis - s.r) * k), Math.round((v.axis + s.r) * k), yB);\n  if (b?.ledgeEnd) drawLedgeEnds(ctx, s, v, b.ledgeEnd, drawn);\n", 'spireWays'),
  ('a window across a door', V, "['windowTwin', 337, 134]", "['windowTwin', 420, 134]", 'spireWays'),
  ('one banner on two rings', V, "['bannerTorn', 512, 114]", "['nestHole', 512, 126]", 'spireWays'),
  ('the old wall of eight courses', A, 'WALL_H = 16 * COURSE;', 'WALL_H = 6 * COURSE;', 'spireWays'),
  ("a ledge's side by a gap at the front", A, 'shows: [0.95, 1.2]', 'shows: [0, 0.01]', 'spireWays'),
  ('a ledge whose end stone begins too soon', A, "out.u = (LIP.cap + LIP.mid + LIP.cap - (w - d)) * TS;", "out.u = (LIP.cap + LIP.mid + LIP.cap - (w - d) - 12) * TS;", 'spireWays'),
+ ('the wall a px off its line', A, "on + (y0 - s.ringY) * per - p0, per);", "on + (y0 - s.ringY) * per - p0 + 1, per);", 'spireFoot'),
+ ('the wall between two px (it crawls)', A, "at: Math.round((line - camY) * k),", "at: (line - camY) * k,", 'spireFoot'),
+ ('a part of the skin not run on under the next', A, "more = Math.min(ROCK_BAND.over / TS, y1 - y - tall);", "more = 0;", 'spireFoot'),
+ ('rows laid that nobody sees', A, "s.ringY + p1 / per + lift + 2,", "s.ringY + p1 / per + lift + 200,", 'spireFoot'),
+ ('the shade laid twice', A, "  ctx.drawImage(shadeRow('rock', w), 0, 0, w, 1, L, S0, w, end - S0);\n", "  for (let i = 0; i < 2; i++) ctx.drawImage(shadeRow('rock', w), 0, 0, w, 1, L, S0, w, end - S0);\n", 'spireFoot'),
+ ('a slice a px out past the rock', A, "    if (!wide(a0, a1)) { a0 = a1; continue; }\n", "", 'spireFoot'),
+ ('he stops and the wall jumps 1 px', A, "ctx.drawImage(q.cv, 0, -ring - q.y, w, end, L, 0, w, end);", "ctx.drawImage(q.cv, 0, -ring - q.y, w, end, L, 1, w, end);", 'spireFoot'),
+ ('the sheet of the last place he stood', A, "q.of !== b.skin || q.centre !== v.centre ||", "q.of !== b.skin ||", 'spireFoot'),
+ ("the rock stopped at the spec's foot", A, "yB = Math.min(v.camY + v.vh + lift, solidY(s));", "yB = Math.min(v.camY + v.vh + lift, s.foot);", 'spireFoot'),
+ ("no stone behind the crown's foot", A, "    layRows(g, s, roundView, b.skin, s.top - up, s.top + 2, at - up * k, k, CROWN.limb);\n", "", 'spireFoot'),
  ('a wide picture placed whole', X, "    if (this.round(img, a)) return;\n", "", 'spireMoves'),
  ('a picture lifted 1.5 px at the rim alone', X, "Y = (q: number) => (m[5] - v.camY - R * (1 - Math.cos(q)) * TILT_SIN) * k;", "Y = (q: number) => (m[5] - v.camY - R * (1 - Math.cos(q)) * TILT_SIN) * k - (q > 1.17 ? 1.5 : 0);", 'spireMoves'),
  ('the slices laid flat (no lift)', X, "Y = (q: number) => (m[5] - v.camY - R * (1 - Math.cos(q)) * TILT_SIN) * k;", "Y = (q: number) => (m[5] - v.camY + 0 * q) * k;", 'spireMoves'),
@@ -47,7 +58,7 @@ def work(i):
         open(f'{COPIES[i]}/{f}', 'w').write(src.replace(old, new)); bad, err = run(COPIES[i], t); open(f'{COPIES[i]}/{f}', 'w').write(src)
         out.append(f"{'RED ' if bad else 'GREEN (THE TEST MISSED IT)'} {name}: {len(bad)} of {t} | {err[0] if err else ''}")
     return out
-for t in ('spireWays', 'spireMoves'): print(f'unplanted {t}:', run(COPIES[0], t)[0] or 'green', flush=True)
+for t in ('spireWays', 'spireFoot', 'spireMoves'): print(f'unplanted {t}:', run(COPIES[0], t)[0] or 'green', flush=True)
 from concurrent.futures import ThreadPoolExecutor
 with ThreadPoolExecutor(3) as ex:
     for o in ex.map(work, range(3)): print('\n'.join(o), flush=True)

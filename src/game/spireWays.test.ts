@@ -250,9 +250,10 @@ test("what is built into the wall is in the tower's skin, each whole and once at
     assert.equal(at.filter((q) => q.to[2] === sw && q.to[3] === sh).length, 1, `${f.art}: ${at.length} at its place (${px.toFixed(0)}, ${py.toFixed(0)}); it is at ${JSON.stringify(set.map((q) => q.to))}`);
     // (and no wall is laid over it in the skin)
     assert.ok(here.im!.log.every((q) => q.of.includes('w4-49/faces') || q.at < at[0].at), `${f.art}: the wall is laid over it`);
+    const walls = laid.filter((l) => l.of.includes('spire-wall') && !l.of.includes('crown-band'));
     const over = laid.filter((l) => l.of.includes('ledge-lip') || l.of.includes('climb-ladder') || l.of.includes('buttress')), Z = (a: number) => (VW / 2 + s.r * Math.sin(a)) * K;
     fronts += over.length;
-    assert.ok(over.every((l) => l.at > Math.max(...mine.map((q) => q.at)) || l.x1 <= Z(-Math.PI / 2) + 1 || l.x0 >= Z(Math.PI / 2) - 1), `${f.art}: drawn over a ledge, a wall or a ladder`);
+    assert.ok(over.every((l) => l.at > Math.max(...walls.map((q) => q.at)) || l.x1 <= Z(-Math.PI / 2) + 1 || l.x0 >= Z(Math.PI / 2) - 1), `${f.art}: drawn over a ledge, a wall or a ladder`);
   }
   assert.ok(fronts > 50, `${fronts} ledges, walls and ladders looked at`);
 });

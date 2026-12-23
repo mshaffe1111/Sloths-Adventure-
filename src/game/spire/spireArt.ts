@@ -39,11 +39,11 @@ export interface SpireLedge { x: number; y: number; width: number; height?: numb
 /** a crumbling ledge's shake while it goes (world px at its worst) and the engine's hold when it names none (s; engine.ts) */
 const CRUMBLE = { shake: 1.6, hold: CRUMBLE_HOLD } as const;
 
-interface Baked { of: SpireSpec; skin: Skin; shade: Pic; crown: Pic | null; ledges: Pic[] | null; lipShade: Pic; ledgeEnd: Pic | null; column: ColumnPics | null }
+interface Baked { of: SpireSpec; skin: Skin; crown: Pic | null; ledges: Pic[] | null; ledgeEnd: Pic | null; column: ColumnPics | null }
 let baked: Baked | null = null;
 
 /** the painted pictures (the lead's re-cut 12-19, reference/art/hf48v/cut/README-49.md; src/assets/w4-49), at TS (2x):
- *  - the WALL, 718 x 720, seamless both ways, eight courses of 90 (COURSE world px each): repeated round C, its width scaled so a whole
+ *  - the WALL, 718 x 1440, seamless both ways, sixteen courses of 90 (COURSE world px each): repeated round C, its width scaled so a whole
  *    number of tiles goes round (no seam at the turn), and down from the ring line (it starts on a mortar line, so every ring's floor is one);
  *  - the CROWN, 1424 x 427 keyed, seamless left-right: the spire's broken top, laid with its foot `foot` world px down over the wall's top
  *    (it ends on a whole course), never faded into the wall; repeated `tiles` times round C;
@@ -57,7 +57,7 @@ export const SPIRE_PAINT = {
   buttress: new URL('../../assets/w4-49/buttress.webp', import.meta.url).href,
   faces: new URL('../../assets/w4-49/faces.webp', import.meta.url).href,
 } as const;
-/** a stone course (world px) and the wall tile's height (world px: eight courses) */
+/** a stone course (world px) and the wall painting's height (world px: sixteen courses) */
 export const COURSE = 45, WALL_H = 16 * COURSE;
 /** the crown: its foot this far down over the wall's top (world px; README-49: 22 px at 2x), and how many of it go round C (2: its stones
  *  0.7x as wide as painted; one would stretch them 1.4x, the nearer to the wall's 0.93x) */
@@ -97,7 +97,7 @@ function darkAt(u: number): number {
 }
 
 /** the round shading over the rock, `n` columns of it across the front half */
-function bakeShade(n = 256): HTMLCanvasElement {
+function bakeShade(n: number): HTMLCanvasElement {
   const cv = canvas(n, 1), g = cv.getContext('2d')!;
   for (let i = 0; i < n; i++) {
     g.fillStyle = `rgba(6, 10, 14, ${darkAt(((i + 0.5) / n) * 2 - 1).toFixed(3)})`;
@@ -189,8 +189,8 @@ function dimmed(im: HTMLCanvasElement, dark: number): HTMLCanvasElement {
   return cv;
 }
 /** the ledges' shade, one strip across the front half: at each column the dark its angle has (it was a step a slice, bars down every ledge) */
-function bakeLipShade(): HTMLCanvasElement {
-  const n = 256, cv = canvas(n, 1), g = cv.getContext('2d')!;
+function bakeLipShade(n: number): HTMLCanvasElement {
+  const cv = canvas(n, 1), g = cv.getContext('2d')!;
   for (let i = 0; i < n; i++) {
     g.fillStyle = `rgba(6, 10, 14, ${(LEDGE_DARK * Math.min(1, Math.abs(Math.asin(((i + 0.5) / n) * 2 - 1)) / (Math.PI / 2))).toFixed(3)})`;
     g.fillRect(i, 0, 1, 1);
@@ -217,7 +217,7 @@ function bake(s: SpireSpec): Baked | null {
     const skin = bakeSkin(s);
     if (!skin) return null;
     spireArtRelease();
-    baked = { of: s, skin, shade: pic(bakeShade()), crown: null, ledges: null, lipShade: pic(bakeLipShade()), ledgeEnd: null, column: null };
+    baked = { of: s, skin, crown: null, ledges: null, ledgeEnd: null, column: null };
   }
   if (!baked.crown) {
     const cr = bakeCrown(circ(s));
@@ -239,17 +239,31 @@ function bake(s: SpireSpec): Baked | null {
  */
 const WASH: ReadonlyArray<readonly [number, string]> = [[0, 'rgba(20, 74, 46, 0.3)'], [0.3, 'rgba(34, 84, 58, 0.13)'], [0.5, 'rgba(120, 130, 100, 0)'], [0.7, 'rgba(226, 176, 128, 0.12)'], [0.84, 'rgba(240, 184, 128, 0.18)'], [1, 'rgba(240, 184, 128, 0)']];
 
+/** the two shades (the rock's, the ledges') a column a device px for a thing `w` px wide, so a frame only copies them down (stretched across it
+ *  every frame each cost four times as much). Worked out once, fine; set to that width again, one small copy, only when it changes (a zoom) */
+interface ShadeRow { of: HTMLCanvasElement; cv: HTMLCanvasElement }
+const shadeRows: { rock: ShadeRow | null; lip: ShadeRow | null } = { rock: null, lip: null };
+function shadeRow(of: 'rock' | 'lip', w: number): HTMLCanvasElement {
+  const had = (shadeRows[of] ??= { of: of === 'rock' ? bakeShade(SHADE_COLUMNS) : bakeLipShade(SHADE_COLUMNS), cv: canvas(1, 1) });
+  if (had.cv.width !== w) {
+    had.cv.width = w;
+    had.cv.getContext('2d')!.drawImage(had.of, 0, 0, SHADE_COLUMNS, 1, 0, 0, w, 1);
+  }
+  return had.cv;
+}
+const SHADE_COLUMNS = 1024;
+
 /** let the baked pictures go (the stage is left) */
 export function spireArtRelease(): void {
-  for (const p of baked ? [...baked.skin.parts.map((p) => p.pic), baked.shade, baked.lipShade, ...(baked.column ? Object.values(baked.column) as Pic[] : []), ...(baked.crown ? [baked.crown] : []), ...(baked.ledgeEnd ? [baked.ledgeEnd] : []), ...(baked.ledges ?? [])] : []) drop(p);
+  for (const p of baked ? [...baked.skin.parts.map((p) => p.pic), ...(baked.column ? Object.values(baked.column) as Pic[] : []), ...(baked.crown ? [baked.crown] : []), ...(baked.ledgeEnd ? [baked.ledgeEnd] : []), ...(baked.ledges ?? [])] : []) drop(p);
   baked = null;
   if (crownTile) crownTile.cv.width = crownTile.cv.height = 0;
   crownTile = null;
   if (still) still.cv.width = still.cv.height = 0;
   still = null;
   turnWas.centre = NaN;
-  if (shadeRow) drop(shadeRow);
-  shadeRow = null;
+  for (const p of [shadeRows.rock, shadeRows.lip]) if (p) p.of.width = p.of.height = p.cv.width = p.cv.height = 0;
+  shadeRows.rock = shadeRows.lip = null;
   for (const q of sheets) q.cv.width = q.cv.height = 0;
   sheets.length = 0;
   ringsOf = columnsOf = null;
@@ -526,7 +540,7 @@ function drawLedges(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, b
     let q = sheets.find((t) => !t.used && t.y === pl.y) ?? sheets.find((t) => !t.used);
     if (!q) { const cv = canvas(w, h); sheets.push(q = { cv, g: cv.getContext('2d')!, y: NaN, centre: NaN, k: 0, axis: 0, list: null, whole: -1, used: false }); }
     q.used = true;
-    // (its floor at the front on a whole px, as the wall's copies are)
+    // (its floor at the front on a whole px, as the wall's line is)
     let moving = false, whole = 0;
     for (const o of ledges) if (o.y === pl.y && seen(o)) { whole++; if (o.fragileTimer !== undefined) moving = true; }
     if (moving || q.y !== pl.y || q.centre !== v.centre || q.k !== k || q.axis !== v.axis || q.list !== ledges || q.whole !== whole || q.cv.width !== w || q.cv.height !== h) {
@@ -542,7 +556,9 @@ function drawLedges(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, b
         stampLedge(q.g, s, v, lips[go > 0 ? 1 : 0], o, false, lim, go > 0 ? Math.sin((v.t ?? 0) * 83) * CRUMBLE.shake * go * k : 0, L, (pl.y - v.camY) * k - over);
       }
       q.g.globalCompositeOperation = 'source-atop';
-      q.g.drawImage(b.lipShade, 0, 0, b.lipShade.width, 1, 1, 0, w - 2, h);
+      q.g.imageSmoothingEnabled = false;
+      q.g.drawImage(shadeRow('lip', w - 2), 0, 0, w - 2, 1, 1, 0, w - 2, h);
+      q.g.imageSmoothingEnabled = true;
       q.g.globalCompositeOperation = 'source-over';
     }
     ctx.imageSmoothingEnabled = false;
@@ -612,13 +628,6 @@ function layRows(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, skin
   }
 }
 
-/** the round's shade for a rock `w` device px wide: made again only when that changes (a zoom) */
-let shadeRow: Pic | null = null;
-function wallShade(w: number): Pic {
-  if (shadeRow?.width === w) return shadeRow;
-  if (shadeRow) drop(shadeRow);
-  return (shadeRow = pic(bakeShade(w)));
-}
 /** the wall's rows as they lay on the view, kept while the tower stands still (he stands, climbs, hops: only the view's height moves): `y` is
  *  its top row, device px from the wall's line at `ringY`; `more` px kept past the view each way, for the view's own small moves */
 interface StillWall { cv: HTMLCanvasElement; g: CanvasRenderingContext2D; of: Skin | null; centre: number; k: number; axis: number; y: number }
@@ -664,9 +673,8 @@ function drawWall(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, b: 
     ctx.imageSmoothingEnabled = true;
   }
   const S0 = topPx > 0 ? Math.round(topPx - lift * k) : 0;
-  // (a column of it a device px, so it is only copied down: stretched across every frame it cost four times as much)
   ctx.imageSmoothingEnabled = false;
-  ctx.drawImage(wallShade(w), 0, 0, w, 1, L, S0, w, end - S0);
+  ctx.drawImage(shadeRow('rock', w), 0, 0, w, 1, L, S0, w, end - S0);
   ctx.imageSmoothingEnabled = true;
 }
 
@@ -698,10 +706,12 @@ function drawCrown(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, b:
     layRows(g, s, roundView, b.skin, s.top - up, s.top + 2, at - up * k, k, CROWN.limb);
     stampRound(g, s, roundView, crown, at - (ch - CROWN.foot) * k, ch * k, 0, crown.height, CROWN.limb);
     g.globalCompositeOperation = 'source-atop';
-    g.drawImage(b.shade, 0, 0, b.shade.width, 1, 0, 0, w, h);
+    g.imageSmoothingEnabled = false;
+    g.drawImage(shadeRow('rock', w), 0, 0, w, 1, 0, 0, w, h);
+    g.imageSmoothingEnabled = true;
     g.globalCompositeOperation = 'source-over';
   }
-  // (on whole px, one to one, as the wall's copies are)
+  // (on whole px, one to one, as the wall's sheet is)
   ctx.imageSmoothingEnabled = false;
   ctx.drawImage(t.cv, L, Math.round((s.top - v.camY) * k) - at);
   ctx.imageSmoothingEnabled = true;

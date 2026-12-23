@@ -147,17 +147,21 @@ export function drawSpireFoot(ctx: CanvasRenderingContext2D, s: SpireSpec, camX:
 export function drawFarCloud(ctx: CanvasRenderingContext2D, camX: number, vw: number, vh: number, t: number, k: number, foot: number, rock: readonly [number, number] | null = null): void {
   const b = theBank(), A = FOOT_MIST.far, w = W * A.size, h = FOOT_MIST.h * A.size;
   if (!b) return;
+  // (near its own size and soft: the cheap smoothing, PERFORMANCE-RULES §2.8)
+  const was = ctx.imageSmoothingQuality;
+  ctx.imageSmoothingQuality = 'low';
   const top0 = Math.round((foot - A.over - b.solid * A.size) * k) / k, u = b.far.width / w;
   for (let n = 0; n < 6; n++) {
     // (each lower bank its own place along, so no puff stands under itself)
     const top = top0 + n * A.again, tall = Math.min(h, vh - top), off = Math.round((((camX * A.turn + t * FOOT_MIST.drift * 0.5 + n * 0.37 * w) % w) + w) % w * k) / k;
-    if (tall <= 0) return;
+    if (tall <= 0) break;
     for (let x = -off; x < vw; x += w) {
       for (let side = 0; side < (rock ? 2 : 1); side++) {
         const x0 = Math.max(rock && side ? rock[1] : 0, x), x1 = Math.min(rock && !side ? rock[0] : vw, x + w);
         if (x1 > x0) ctx.drawImage(b.far, (x0 - x) * u, 0, (x1 - x0) * u, (tall / h) * b.far.height, x0, top, x1 - x0, tall);
       }
     }
-    if (top + h >= vh) return;
+    if (top + h >= vh) break;
   }
+  ctx.imageSmoothingQuality = was;
 }

@@ -51,6 +51,7 @@ export function drawSpireFern(ctx: CanvasRenderingContext2D, x: number, w: numbe
   if (!p) return false;
   const u = Math.min(1, Math.max(0.12, since / F.unroll)), show = all * u, top = y - F.deck / F.px, h = F.h / F.px;
   ctx.save();
+  ctx.imageSmoothingQuality = 'low'; // (at near its own size: PERFORMANCE-RULES §2.8)
   if (d < 0) { ctx.translate(2 * x + w, 0); ctx.scale(-1, 1); }
   ctx.drawImage(p, 0, 0, p.width * u, p.height, x - F.rest, top, show, h);
   ctx.restore();
