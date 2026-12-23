@@ -46,7 +46,7 @@ function sloth(ctx: CanvasRenderingContext2D, g: DigGame, C: Material) {
   }, C);
 }
 
-function beasts(ctx: CanvasRenderingContext2D, g: DigGame, C: Material) {
+function beasts(ctx: CanvasRenderingContext2D, g: DigGame, C: Material, wide: number) {
   for (const b of g.beasts) {
     if (b.state === 'gone') continue;
     const sx = Math.sign(g.him.x - b.x) || 1;
@@ -56,7 +56,7 @@ function beasts(ctx: CanvasRenderingContext2D, g: DigGame, C: Material) {
       continue;
     }
     ctx.save();
-    ctx.translate(b.x, b.y);
+    ctx.translate(b.x, b.y); ctx.scale(1 / wide, 1);
     const asleep = b.state === 'sleep', yawn = b.state === 'yawn' ? Math.min(1, (b.until - g.t) / g.spec.yawn) : 0;
     if (b.under >= 0) ctx.scale(1.25, 0.4);
     // (asleep it lies low and breathes; woken, it stretches up and yawns before it comes)
@@ -84,11 +84,11 @@ function beasts(ctx: CanvasRenderingContext2D, g: DigGame, C: Material) {
   }
 }
 
-function stones(ctx: CanvasRenderingContext2D, g: DigGame, C: Material) {
+function stones(ctx: CanvasRenderingContext2D, g: DigGame, C: Material, wide: number) {
   for (const s of g.stones) {
     if (s.state === 'gone') continue;
     ctx.save();
-    ctx.translate(s.x, s.y);
+    ctx.translate(s.x, s.y); ctx.scale(1 / wide, 1);
     if (s === g.holding) { ctx.translate(Math.sin(g.t * 41) * tremble(s.hold), 0); ctx.rotate(Math.sin(g.t * 37) * tremble(s.hold)); }
     if (s === g.shrug.s && g.t - g.shrug.at < DIG.shrug) ctx.rotate(Math.sin((g.t - g.shrug.at) * 50) * 0.1);
     if (s.state === 'wobble') { ctx.translate(Math.sin(s.t * 34) * 0.06, 0); ctx.rotate(Math.sin(s.t * 34) * 0.12); }
@@ -113,12 +113,12 @@ export function drawStand(ctx: CanvasRenderingContext2D, what: 'petal' | 'heart'
 }
 
 /** the face in the wall, asleep; when the picture is done its eyes open and so does its mouth: the way on */
-function face(ctx: CanvasRenderingContext2D, g: DigGame, C: Material) {
+function face(ctx: CanvasRenderingContext2D, g: DigGame, C: Material, wide: number) {
   if (!g.face) return;
   // (pushed at, it opens one eye: at whoever is still up, else at him)
   const wake = g.done, peek = !wake && g.t - g.asked < DIG.answer, on = g.beasts.find((b) => b.state !== 'gone') ?? g.him, far = Math.hypot(on.x - g.face.x, on.y - g.face.y) || 1, br = Math.sin(g.t * 1.6) * 0.012;
   ctx.save();
-  ctx.translate(g.face.x, g.face.y);
+  ctx.translate(g.face.x, g.face.y); ctx.scale(1 / wide, 1);
   ctx.fillStyle = C.hard; ctx.beginPath(); ctx.roundRect(-0.47, -0.47, 0.94, 0.94, 0.22); ctx.fill();
   ctx.fillStyle = C.loose; ctx.beginPath(); ctx.roundRect(-0.42, -0.42 - br, 0.84, 0.84 + br, 0.19); ctx.fill();
   ctx.strokeStyle = C.looseEdge; ctx.lineWidth = 0.055;
@@ -139,6 +139,7 @@ function face(ctx: CanvasRenderingContext2D, g: DigGame, C: Material) {
 }
 
 export function drawDig(ctx: CanvasRenderingContext2D, g: DigGame, cell: number, C: Material, show?: PictureShow) {
+  const wide = show?.wide ?? 1;
   ctx.save();
   ctx.scale(cell, cell);
   ctx.fillStyle = C.ground;
@@ -161,17 +162,19 @@ export function drawDig(ctx: CanvasRenderingContext2D, g: DigGame, cell: number,
   for (const s of g.stands) {
     const loose = s.fell >= 0, t = loose && show ? Math.max(0, show.since(s.x)) : 0, was = ctx.globalAlpha;
     if (t > STAND_FALL) continue;
-    ctx.save(); ctx.translate(s.x, g.start.y + 0.2 + 5 * t * t + (loose ? 0.05 : 0));
+    ctx.save(); ctx.translate(s.x, g.start.y + 0.2 + 5 * t * t + (loose ? 0.05 : 0)); ctx.scale(1 / wide, 1);
     if (loose) ctx.rotate(0.4 + Math.sin((g.t + t) * 13) * 0.09);
     ctx.globalAlpha = was * (1 - t / STAND_FALL); drawStand(ctx, s.what, 0, 0, 0.2, C); ctx.restore();
   }
   for (const s of g.seeds) if (!s.got) {
+    ctx.save(); ctx.translate(s.x, s.y); ctx.scale(1 / wide, 1);
     const b = Math.sin(g.t * 3 + s.x) * 0.03;
-    ctx.fillStyle = C.ink; ctx.beginPath(); ctx.ellipse(s.x, s.y + 0.03, 0.2, 0.27, 0.5, 0, TAU); ctx.fill();
-    ctx.fillStyle = C.pick; ctx.beginPath(); ctx.ellipse(s.x, s.y + 0.03, 0.14 + b, 0.21 + b, 0.5, 0, TAU); ctx.fill();
+    ctx.fillStyle = C.ink; ctx.beginPath(); ctx.ellipse(0, 0.03, 0.2, 0.27, 0.5, 0, TAU); ctx.fill();
+    ctx.fillStyle = C.pick; ctx.beginPath(); ctx.ellipse(0, 0.03, 0.14 + b, 0.21 + b, 0.5, 0, TAU); ctx.fill();
+    ctx.restore();
   }
-  face(ctx, g, C);
-  stones(ctx, g, C); beasts(ctx, g, C);
+  face(ctx, g, C, wide);
+  stones(ctx, g, C, wide); beasts(ctx, g, C, wide);
   if (!show) sloth(ctx, g, C);
   ctx.restore();
 }

@@ -18,7 +18,7 @@ export interface Square { x: number; y: number }
 export const BOARD = 9;
 
 /** a picture that falls in on the stage (pieces/dugHallPiece.ts): he is not in it, `since`: how long a column has been gone (s), under 0 while it stands */
-export interface PictureShow { since(x: number): number }
+export interface PictureShow { since(x: number): number; /** how much wider than high a square of it is drawn: what stands in it keeps its own shape */ wide: number }
 export interface PictureGame<E extends string = string> {
   readonly cols: number;
   readonly rows: number;

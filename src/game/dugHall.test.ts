@@ -7,7 +7,7 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { DUG_ROW, DUG_TOY, dugLayout, FALLEN_TOY, fallLayout, FIRST_FALLS } from './direct/dugHarness.ts';
 import type { DugHallPiece } from './pieces/dugHallPiece.ts';
-import { DUG, dugFaults, dugRoad, fallen, FALLS, hallOf, SILL, thinOf, wholeHall, without, type DugFalls, leftOf, nodeKey, topOf, type DugHall, type DugHold, type DugNode } from './dugHall.ts';
+import { dugStep, HEAP, holeFaults, DUG, dugFaults, dugRoad, fallen, FALLS, hallOf, rockAt, SILL, thinOf, wholeHall, without, type DugFalls, leftOf, nodeKey, topOf, type DugHall, type DugHold, type DugNode } from './dugHall.ts';
 import { HANG_DROP } from './rope.ts';
 import { setDifficulty } from './difficulty.ts';
 import { playStep, roadTo, whereNow } from '../../tools/inspect/dugPlay.ts';
@@ -183,10 +183,14 @@ test('a thin bay: whole till he treads on it; a breath after, it goes, blocks an
   // (what stands on a bay he hollowed is lost as it falls; one he left alone is not)
   falling({ ...thinFalls, squares: [...thinFalls.squares!, { x: 2, y: 1 }] }, (r, w) => { stepOut(r, w); const t = things0(r).filter((q) => q.type === 'flower' || q.type === 'heart').map((q) => [Math.floor((q.x - w.hall.x0) / 320), q.collected]); assert.deepEqual(t, [[2, true], [3, false], [5, false]]); });
 });
-test('a fall of more than three rows costs a heart on Normal and nothing on Easy; three rows cost nothing; the rock that goes from under his hand lets him go', () => {
+test('a fall of more than three rows costs a heart on Normal and nothing on Easy, nor where he could not see to its end; three rows cost nothing; the rock that goes from under his hand lets him go', () => {
   const deep: DugFalls = { squares: xy([[1, 1], [1, 2], [1, 3], [1, 4], [1, 5], [1, 6], [2, 6], [3, 1], [3, 2], [3, 3], [2, 3]]), door: { c: 2, r: 6 } };
-  for (const set of ['normal', 'easy'] as const) for (const [c, costs] of [[1, set === 'normal' ? 1 : 0], [3, 0]] as const) falling(deep, (r, w) => {
+  for (const set of ['normal', 'easy'] as const) for (const [c, costs, sees] of [[1, set === 'normal' ? 1 : 0, true], [3, 0, true], [1, 0, false]] as const) falling(deep, (r, w) => {
     stepOut(r, w);
+    // (what he can't see as he leaps costs nothing: the law of the hole)
+    const cam = (r.e as unknown as { camera: { y: number; viewportHeight: number } }).camera;
+    cam.y = w.hall.y - 400; cam.viewportHeight = sees ? 2000 : 700;
+    r.frame({});
     r.safe = false; r.p.invincibleTimer = 0;
     const hp = r.p.hp;
     Object.assign(r.p, { x: leftOf(w.hall, c) + 160, y: w.hall.y - 40, vx: 0, vy: 0, grounded: false }); // (off a hop)
@@ -254,4 +258,53 @@ test('he comes out of the picture standing still on the sill: handed the list th
     for (let i = 0; i < 300 && mode(w) !== 'open'; i++) r.frame({});
     assert.equal(mode(w), 'open');
   });
+});
+
+test('the law of the hole: nothing of a level may lie under the hall\'s floor but what he can pick up, whatever kind it is; what stands on it, beside it and far under it may', () => {
+  const h: DugHall = { x0: 900, y: 1000, rows: wholeHall(9, 8), falls: { door: { c: 7, r: 6 } }, blocks: [7] }, inHole = { x: 1500, y: 1500 };
+  const bad = (stage: object) => holeFaults(h, stage).length;
+  for (const [what, stage] of Object.entries({
+    enemy: { enemies: [{ id: 1, ...inHole, width: 40, height: 40 }] }, thorn: { platforms: [{ id: 3, type: 'fragile', ...inHole, width: 90, height: 20 }] }, box: { zones: [{ x0: 1400, x1: 1600, y0: 1200, y1: 1400 }] },
+    'by its floor': { somethingNew: [{ x: 1500, floor: 1700 }] }, 'far inside a row': { proto: { w9: { rows: [{ at: { x: 1500, y: 1200 } }] } } }, 'reaches in from over it': { hang: [{ x: 1500, y: 700, h: 600 }] }, water: { waterY: 1900 },
+  })) assert.equal(bad(stage), 1, what);
+  assert.equal(bad({ collectibles: [inHole], enemies: [{ x: 1500, y: 990 }, { x: 800, y: 1500 }, { x: 5000, y: 1500 }, { x: 1500, y: 2400 }], platforms: [{ id: 7, ...inHole, width: 320, height: 140 }], waterY: 2600 }), 0);
+  // (and a level that breaks it is not laid at all)
+  const lay = fallLayout(FIRST_FALLS), broken = { ...lay, beats: lay.beats.map((b) => ({ ...b, floors: [...b.floors!, { x0: 1500, x1: 1600, y: 1400, thin: 20, style: 'moss_stone' as const }] })) };
+  DIRECT_LEVELS[FALLEN_TOY] = { id: FALLEN_TOY, layouts: [{ normal: broken, easy: broken }] };
+  try { assert.throws(() => withFixtureConfig(threadFixtureLevel(FALLEN_TOY), () => new RealPlay(FALLEN_TOY, 1)), /nothing may stand under its floor/); } finally { delete DIRECT_LEVELS[FALLEN_TOY]; }
+});
+
+test('there is always a floor: a hall dug out to its last square, he lands in every column of it, and is not hurt', () => {
+  const all: DugFalls = { squares: xy(Array.from({ length: 72 }, (_, i) => [i % 9, 1 + Math.floor(i / 9)] as const)), door: { c: 7, r: 6 } };
+  falling(all, (r, w) => {
+    stepOut(r, w); r.safe = false;
+    const cam = (r.e as unknown as { camera: { y: number; viewportHeight: number } }).camera; cam.y = w.hall.y - 400; cam.viewportHeight = 700; r.frame({});
+    for (let c = 1; c < 9; c++) {
+      const hp = r.p.hp;
+      Object.assign(r.p, { x: leftOf(w.hall, c) + 160, y: w.hall.y - 40, vx: 0, vy: 0, grounded: false, invincibleTimer: 0 });
+      for (let i = 0; i < 100; i++) r.frame({});
+      assert.ok(r.p.grounded && r.p.y <= topOf(w.hall, 9) + 1 && r.p.y > w.hall.y + 200, `column ${c}: ${r.p.y - w.hall.y}`);
+      assert.equal(r.p.hp, hp);
+    }
+  });
+});
+
+test('who digs everything gets steps: what fell lies in a heap at the foot of his great rooms, no higher than leaves him room, never in the way out, and every road is still there; shafts and tunnels stay his', () => {
+  const at = (rows: string[], door = { c: 7, r: 2 }) => fallen({ x0: 0, y: 0, rows: wholeHall(9, 8), falls: { squares: xy(rows.flatMap((q, r) => [...q].flatMap((s, c) => (s === '.' ? [[c, r + 1] as const] : [])))), door } }).hall;
+  const room = at(['#.....###', '#........', '#.....###', '#.....###', '#.....###', '#.....###', '#.....###', '#########']), n = (room.rubble ?? []).length;
+  assert.ok(n >= 6, `${n} stones`);
+  const high = [1, 2, 3, 4, 5].map((c) => room.rubble!.filter((q) => q.x === c).length);
+  assert.ok(high[2] > high[0] && high[2] > high[4] && high[2] <= HEAP.most, `a heap: ${high}`);
+  for (const q of room.rubble!) assert.ok(rockAt(room, q.x, q.y) && rockAt(room, q.x, q.y + 1), 'rock, and it lies on something');
+  assert.equal(dugRoad(room, { c: 9, r: 2 }), '');
+  const more = at(['#.......#', '#........', '#.......#', '#.......#', '#.......#', '#.......#', '#.......#', '#########']);
+  assert.ok(more.rubble!.length > n, 'more dug, more steps');
+  for (const own of [['#.#######', '#........', '#.#######', '#.#######', '#.#######', '#.#######', '#########', '#########'], ['#..######', '#........', '#..######', '#..######', '#..######', '#..######', '#########', '#########']]) assert.equal(at(own).rubble, undefined);
+});
+
+test('round the foot of a wall by steering toward the rock, as by thumb down; higher up on it the same thumb does nothing', () => {
+  const h: DugHall = { x0: 0, y: 0, rows: ['....', '#.##', '#.##', '#..#', '####'] }, at = (hy: number): DugHold => ({ on: 'wall', d: 1, hx: leftOf(h, 2), hy, fresh: true });
+  const go = (s: DugHold, x: -1 | 0 | 1) => { for (let i = 0; i < 40; i++) dugStep(h, s, { x, y: 0, jump: false, lean: 0 }, 1 / 30); return s; };
+  assert.equal(go(at(topOf(h, 3) - 20), 1).on, 'roof', 'round it, under the rock');
+  assert.equal(go(at(topOf(h, 3) - 90), 1).on, 'wall'); assert.equal(go(at(topOf(h, 3) - 20), 0).on, 'wall'); assert.equal(go(at(topOf(h, 3) - 20), -1).on, 'wall');
 });

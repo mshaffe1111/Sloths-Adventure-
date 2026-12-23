@@ -40,7 +40,7 @@ import type { LostPlace } from '../lostWatch.ts';
 import { railEnds, railFaults, railY } from '../predators/rail.ts';
 import { HUSH, hushFaults, lanternPost, type Border, type Lantern, type LeafStrip } from '../hush.ts';
 import { FIND_BY_ID } from '../finds.ts';
-import { dugBlocks, dugCols, dugFaults, BAY as DUG_BAY, topOf as dugTop, type DugHall } from '../dugHall.ts'; // (ENG-W6LIGHTS)
+import { dugBlocks, dugCols, dugFaults, holeFaults, BAY as DUG_BAY, topOf as dugTop, type DugHall } from '../dugHall.ts'; // (ENG-W6LIGHTS)
 import { PLAIN_FINDS } from '../plainFindArt.ts'; // (ENG-W6LIGHTS)
 import { lampFaults } from '../lampCheck.ts';
 import { panelFaults, type PanelSpot } from '../stagePanel.ts';
@@ -1140,7 +1140,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const fireflies: FirefliesLaid[] = []; // (ENG-W6LIGHTS)
   const lunch: LunchRow[] = [], sitters: SitRow[] = []; // (ENG-W6BASKET)
   const theV: VRow[] = []; // (ENG-W6A)
-  let dug: DugHall | undefined; // (ENG-W6LIGHTS)
+  let dug: DugHall | undefined, dugOwn: number[] = []; // (ENG-W6LIGHTS)
   const digs: Dig[] = [], dotRows: DotRow[] = [], jacks: JackRow[] = [], bells: BellRow[] = [], prints: PrintRow[] = []; // (ENG-W6MUD)
   const tides: TideLaid[] = [], wheels: WheelLaid[] = [], buckets: BucketLaid[] = [], lookAlong: LookAlongRow[] = [], thorns: ThornRow[] = []; // [ENG-W6TIDE]
   const roofs: RoofLeaf[] = [], inDark: InDark[] = []; // (ENG-W6LEAF)
@@ -1559,6 +1559,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
         h.falls.stands?.forEach((what, c) => { if (what) pick(what === 'heart' ? { type: 'heart', x: h.x0 + (c + 0.5) * DUG_BAY.w, y: h.y - 34 } : { type: 'flower', botanicalVariant: 'orchid', x: h.x0 + (c + 0.5) * DUG_BAY.w, y: h.y - 34 }); });
       }
       dug = { ...h, ...(h.falls ? { blocks: ids } : {}) };
+      dugOwn = ids;
     }
     if ((b.nights?.length ?? 0) > 1) throw new Error(`direct level ${config.id}: beat '${b.name}' has ${b.nights!.length} nights: one`);
     if (b.fireflies || b.nights?.length) fireflies.push({ ...b.fireflies, ...b.nights?.[0], x0: b.x0, x1: b.x1 });
@@ -2038,7 +2039,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const helpAt = L.helpAt ?? WORLD_HELP_AT[config.worldIndex] ?? (grays.length ? HEART_HELP_AT : undefined);
   if (helpAt !== undefined && !(Number.isInteger(helpAt) && helpAt >= 1)) throw new Error(`direct level ${config.id}: helpAt ${helpAt}: a whole number of put-backs, 1 or more`);
   const fallPrice: FallPrices | null = fallAll !== undefined || fallAt.length ? { all: fallAll ?? 'life', ...(fallAt.length ? { at: fallAt } : {}) } : null;
-  return {
+  const made = {
     // (a goal the design sets (LevelConfig.countSet) is asked on Easy as the game asks it, round(goal x 0.6) (goals.ts heldEasyGoal,
     //  R-165.336): the Easy build writes Easy's own goal, as it writes every other Easy number, since easyMode.ts leaves a direct level whole)
     config: { ...config, levelWidth: L.width, levelHeight: L.height, ...(setting === 'easy' && config.countSet ? { targetCount: heldEasyGoal(config.targetCount) } : {}) }, trees: [], platforms, vines, ropes, enemies, boss: null, collectibles,
@@ -2073,6 +2074,10 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     ...(helpAt !== undefined ? { helpAt } : {}),
     direct: true, ...(config.worldIndex === 5 ? { lessonsInTime: true } : {}), proto,
   } as GeneratedStage;
+  // (asked of the whole stage as laid: whatever any row put under the hall's floor)
+  const hole = dug ? holeFaults(dug, made, dugOwn) : [];
+  if (hole.length) throw new Error(`direct level ${config.id}: ${hole.join('; ')}`);
+  return made;
 }
 
 /**

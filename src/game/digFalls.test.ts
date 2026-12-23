@@ -33,7 +33,7 @@ function dug(kind: string, who: 'sure' | 'ordinary' | 'child', seed: number, set
   return { sim, W, H, g, until };
 }
 
-test('he digs, and it falls: every square he hollowed is air out there, every other is rock; it falls without a step from him, and there is a road out', () => {
+test('he digs, and it falls: every square he hollowed is air out there but where what fell lies, every other is rock; it falls without a step from him, and there is a road out', () => {
   for (const [kind, way] of [['dig', 'short'], ['dig-second', 'short'], ['dig-deep', 'short'], ['dig-deep', 'greedy']] as const) for (const setting of ['normal', 'easy'] as const) {
     const { sim, H, g, until } = dug(kind, 'ordinary', 3, setting, way);
     assert.ok(H.mode === 'whole' || H.mode === 'breath');
@@ -41,7 +41,7 @@ test('he digs, and it falls: every square he hollowed is air out there, every ot
     assert.ok(sim.p.grounded && Math.abs(sim.p.y - DUG_ROW.y) < 4, 'he stands on the hall\'s floor');
     assert.ok(!H.opened, 'the road is his own');
     const his = new Set(g.squares.map((q) => `${q.x},${q.y}`)), door = H.hall.falls!.door;
-    for (let y = 1; y < 9; y++) for (let c = 0; c < 9; c++) { const way0 = y === door.r && c > door.c; if (!way0) assert.equal(rockAt(H.hall, c, y), !his.has(`${c},${y}`), `${kind}: ${c},${y}`); }
+    for (let y = 1; y < 9; y++) for (let c = 0; c < 9; c++) { const way0 = y === door.r && c > door.c; const lies = !!H.hall.rubble?.some((q) => q.x === c && q.y === y); if (!way0) assert.equal(rockAt(H.hall, c, y), lies || !his.has(`${c},${y}`), `${kind}: ${c},${y}`); }
     assert.equal(dugRoad(H.hall, { c: 9, r: door.r }), '');
   }
 });
@@ -160,6 +160,10 @@ test('no leap is blind: beside his shaft the view sinks till where he would land
     assert.ok(foot() - DUG_ROW.y > rows * BAY.h, `${w}: ${((foot() - DUG_ROW.y) / BAY.h).toFixed(1)} rows`);
     assert.ok(low > rows * BAY.h - 160, 'and nearly so the moment it opens');
     assert.ok(cam.y < sim.p.y - 125, 'his head is in it');
+    // (and as he hangs over it on his own wall)
+    for (let i = 0; i < 90; i++) sim.frame({ right: i < 40 });
+    assert.ok((sim.e as unknown as { dugHold: unknown }).dugHold && foot() - DUG_ROW.y > rows * BAY.h, `${w}, hanging: ${((foot() - DUG_ROW.y) / BAY.h).toFixed(1)} rows`);
+    for (let i = 0; i < 40; i++) sim.frame({ up: true });
     for (let i = 0; i < 60; i++) sim.frame({ left: true });
     for (let i = 0; i < 90; i++) sim.frame({});
     assert.ok(foot() - DUG_ROW.y < low - 100, `it comes back (${foot() - DUG_ROW.y} of ${low})`);
@@ -181,6 +185,47 @@ test('his thumb still held right as the hall falls takes him to the edge of his 
   }
 });
 
+test('wherever he was let in, the hall falls when he is done: at the carving\'s left edge as at its right', () => {
+  for (const x of [DUG_ROW.x0 + 42, DUG_ROW.x0 + 270]) {
+    const sim = chairToy(DIG_TOY, (s) => digHallLayout(s, 'dig', 3), 'normal'), W = piece<PicturePiece>(sim, 'picture'), H = piece<DugHallPiece>(sim, 'dugHall');
+    Object.assign(sim.p, { x, y: DUG_ROW.y, vx: 0, vy: 0, grounded: true });
+    for (let i = 0; i < 60 && !W.run?.full; i++) sim.frame({});
+    assert.ok(W.run?.full && Math.abs(sim.p.x - x) < 2, `let in at ${x - DUG_ROW.x0}`);
+    const g = (W.run.game as unknown as { game: DigGame }).game;
+    g.squares.push(...[[3, 1], [3, 2], [4, 2], [5, 2], [5, 3], [5, 4], [5, 5], [5, 6], [6, 6], [7, 6]].map(([a, b]) => ({ x: a, y: b })));
+    for (const b of g.beasts) b.state = 'gone';
+    for (let i = 0; i < 180 && H.mode !== 'open'; i++) sim.frame({});
+    assert.equal(H.mode, 'open', `in at ${x - DUG_ROW.x0}`);
+  }
+});
+
+test('walked off a deep edge he dug, he turns and holds his own wall: no heart, whichever way; off a low one he only steps down; a leap is a leap', () => {
+  const { sim, W, H } = set('normal'), g = (W.run!.game as unknown as { game: DigGame }).game, hold = () => (sim.e as unknown as { dugHold: { on: string; d: number } | null }).dugHold;
+  g.squares.push(...[3, 4, 5, 6, 7].map((y) => ({ x: 3, y })), { x: 7, y: 1 });
+  for (let i = 0; i < 300 && H.mode !== 'open'; i++) sim.frame({});
+  sim.useRealInput(); sim.safe = false;
+  const hp = sim.p.hp, edge = DUG_ROW.x0 + 3 * BAY.w;
+  sim.frame({});
+  for (let i = 0; i < 60 && !hold(); i++) sim.frame({ right: true });
+  assert.deepEqual([hold()?.on, hold()?.d], ['wall', -1], 'his hands on the wall he came over');
+  for (let i = 0; i < 60; i++) sim.frame({ right: true });
+  assert.ok(hold() && Math.abs(sim.p.x - edge) < 60 && sim.p.y < DUG_ROW.y + 200, 'and he hangs on, thumb held or not');
+  for (let i = 0; i < 40; i++) sim.frame({}); assert.equal(sim.p.hp, hp);
+  // (standing with his toes over it, no thumb down: he stands)
+  Object.assign(sim.p, { x: edge + 10, y: DUG_ROW.y - 2, vx: 0, vy: 0, grounded: false, climbing: false, hanging: false }); (sim.e as unknown as { dugHold: unknown }).dugHold = null;
+  for (let i = 0; i < 40; i++) sim.frame({});
+  assert.ok(sim.p.grounded && !hold(), 'toes over the edge, he stands');
+  // (a leap from the same edge)
+  Object.assign(sim.p, { x: edge - 60, y: DUG_ROW.y - 2, vx: 0, vy: 0, grounded: false, climbing: false, hanging: false }); (sim.e as unknown as { dugHold: unknown }).dugHold = null;
+  for (let i = 0; i < 10; i++) sim.frame({});
+  for (let i = 0; i < 14; i++) sim.frame({ right: true, jump: true, press: i === 0 });
+  assert.ok(!hold() && sim.p.x > edge + 40, 'over it, free');
+  // (column 7: one row)
+  Object.assign(sim.p, { x: DUG_ROW.x0 + 7 * BAY.w - 60, y: DUG_ROW.y - 2, vx: 0, vy: 0, grounded: false, climbing: false, hanging: false }); (sim.e as unknown as { dugHold: unknown }).dugHold = null;
+  for (let i = 0; i < 10; i++) sim.frame({});
+  for (let i = 0; i < 25; i++) { sim.frame({ right: true }); assert.ok(!hold(), 'one row down: he steps'); }
+});
+
 test('he rides it down: a floor with his own tunnel over it and under it is cracked, goes a breath after his tread, sets him down on the next row whole, and is there again when he is put back; the deep one has none', () => {
   let rides = 0;
   for (const [kind, seed] of [['dig', 1], ['dig', 4], ['dig-second', 1], ['dig-second', 2]] as const) {
@@ -193,7 +238,13 @@ test('he rides it down: a floor with his own tunnel over it and under it is crac
         Object.assign(sim.p, { x: DUG_ROW.x0 + (c + 0.5) * BAY.w, y: y - 2, vx: 0, vy: 0, grounded: false, invincibleTimer: 0 });
         for (let i = 0; i < 30; i++) sim.frame({});
         assert.ok(sim.p.grounded && Math.abs(sim.p.y - y) < 3 && !q.gone, 'it holds a breath');
-        for (let i = 0; i < 75; i++) sim.frame({});
+        // (with it, his feet on it all the way, till it lands)
+        for (let i = 0; i < 60 && !q.gone; i++) sim.frame({});
+        const D = (H as unknown as { drops: Array<{ y: number; at: number; land: number }> }).drops.at(-1)!;
+        let with_ = 0;
+        for (let i = 0; i < 16; i++) { sim.frame({}); const slab = Math.min(D.land, D.y + 750 * (sim.e.gameTime - D.at) ** 2); assert.ok(sim.p.grounded && Math.abs(sim.p.y - slab) < 14, `${kind} ${seed}, frame ${i}: he at ${sim.p.y - y}, the slab at ${slab - y}`); with_++; }
+        assert.equal(with_, 16);
+        for (let i = 0; i < 60; i++) sim.frame({});
         assert.ok(q.gone && sim.p.grounded && Math.abs(sim.p.y - y - 2 * BAY.h) < 4, `${kind} ${seed}: down one row with it (${sim.p.y - y})`);
         assert.equal(sim.p.hp, hp, 'and it costs him nothing');
         rides++;

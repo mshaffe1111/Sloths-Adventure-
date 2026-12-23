@@ -10,12 +10,12 @@ Walk to the big carving, stand still, and he is in. Thumb anywhere. The "••�
 
 ## Worst first
 1. **Whether any of it is fun is unknown.** Practice hands say it can be done, not that anybody wants to.
-2. **Sideways his first step into a deep shaft is still half blind:** he sees nearly four rows down, a shaft can be seven, and more than three rows costs
-   a heart on Normal. Upright he sees all seven. Later edges sideways: about two rows.
-3. **Nobody has played this version by a real finger.** The tests play it on the engine; DIRECT-52 played the version before by touch, and its list is in.
+2. **Sideways he still can't see the foot of a deep shaft:** nearly four rows, a shaft can be seven. So nothing down there can hurt: a level that lays anything in the hole
+   but things to pick up is refused, a leap he couldn't see to its end costs nothing, and walking off a deep edge he turns and holds his own wall.
+3. **Nobody has played this last version by a real finger.** DIRECT-52 played bdf553392 by touch and its three faults are mended here; the tests play them on the engine.
 4. **"A lot goes" is mostly what he can ride down, not what drops by itself:** a typical first dig by a practice hand opens 2 of 9 bays, and leaves 6 cracked bays and
    3 cracked floors between his tunnels (none between tunnels in 3 of 60; in 12 of 60 for the child's hand).
-5. **Sideways he is small** while the view is drawn back for that first look. In the zoom the petals on the top line stretch wide for a fifth of a second.
+5. **Sideways he is small** while the view is drawn back for that first look.
 6. **Dig 2 no longer catches a careful player much** (ordinary hand 0.03 times a play): those under a held stone let him be now. A child's hand 1.2 times.
 7. **The hearts and the picture have not been seen together** sideways, where they should sit beside it.
 8. **Not in:** a tap as a tickle, the giants looking away while he sits in the eleventh chair, level bots that can play a picture, anything for World 8's list.
@@ -28,7 +28,9 @@ the picture opens on him. The last of that shaft still goes down beside him.
 - **From his last square to his thumb:** 3.0 s the first time since the game was opened, 2.0 s after; Easy 4.5 and 3.0. No thumb makes it shorter.
 - He stands 100 px from that edge, on a bay that never cracks. A thumb that came down while it fell stops him at the edge; pressed anew, or a jump, he goes over.
 - The hole is dark and darker going down; his landing is in view (see 2 above); the slabs carry their piece of his tunnel.
-- **Floors between two of his tunnels crack too** and he rides them down a row, for nothing: on in digs 1 and 2, off in 3 (`falls.cracks`). In 600 digs no mix of them gone lost him his road.
+- **What fell lies at the foot of his great rooms**, three bays wide and four rows high and up, as a heap to climb: more dug, more steps. In 60 first digs 16 have one (the child's hand 34).
+  Each stone lies there only if no road is lost by it. Light falls down each shaft and lies on the landing. `fall-dig-all-upright.jpg`.
+- **Floors between two of his tunnels crack too** and he rides the slab down, for nothing: on in digs 1 and 2, off in 3 (`falls.cracks`). In 600 digs no mix of them gone lost him his road.
 - **Dig 3's hall has its petals and heart**, and the picture's top line shows them: hollowed under, a petal shivers over the hole and goes down with the rest, once.
 
 Sheets, a still each fifth of a second from 0.4 s after his last square, from the page: `fall-dig-upright.jpg`, `fall-dig-sideways.jpg`, the same for `dig-second` and `dig-deep`.
@@ -47,6 +49,10 @@ with every cracked floor gone.
 | Mercy takes the first on the list | the one that caught him stays away |
 | Not let in at the carving's left edge | the whole frame lets him in |
 | Down on a stone: no answer | it shrugs, with a sound |
+| **Let in at the carving's left edge, he digs it, wins, and the hall never falls** | it falls because he is done, wherever he stood |
+| The first step off his edge costs a heart | off a drop of three rows and more he turns and holds his own wall |
+| He falls through the floor he should ride | he rides the slab till it lands, then it breaks up |
+| At a wall's lower corner steering toward the tunnel does nothing | it takes him round, as thumb down does |
 
 | Practice hands, 150 plays, before / after | ordinary: caught, typical | child: caught, typical |
 |---|---|---|
@@ -127,10 +133,10 @@ enough for the wall to take him again. A level's row names the rule and the mate
 One switch by which a mode owns both thumbs: `InputEngine.takeThumbs(reader)` (src/game/thumbs.ts). With no owner the touch layer is as it was.
 
 ## Checks
-- `pictureDig.test.ts` 27 pass, `pictureCross.test.ts` 14, `digFalls.test.ts` 12, ENG-W6LIGHTS's `dugHall.test.ts` 10 and `chairWall.test.ts` 10.
-- Planted faults: 61 in the pictures and 7 in the join, before; since then 32 in the fall, the cracks and DIRECT-52's list. Five were green because my tests had holes, closed
+- `pictureDig.test.ts` 27 pass, `pictureCross.test.ts` 14, `digFalls.test.ts` 14, ENG-W6LIGHTS's `dugHall.test.ts` 14 and `chairWall.test.ts` 10.
+- Planted faults: 61 in the pictures and 7 in the join, before; since then 43 in the fall, the cracks, the law, the heap and DIRECT-52's list. Six were green because my tests had holes, closed
   and seen red; two change nothing anybody could see.
-- **The lock: 100 of 100 stages unchanged**, on 86afd5cc8 with World 6's base in (against 967e46e5's); since then only the pictures' own files and the hall's piece changed.
+- **The lock: 100 of 100 stages unchanged**, on 86afd5cc8 with World 6's base in (against 967e46e5's); since then the pictures' own files, the hall's, and the check in lay.ts changed: it runs once more at the end.
 - **The game build and its size check pass** on 86afd5cc8. tsc and generalitycheck clean. `dugCarved.ts`, 90 halls dug and walked: 0 red.
 - The drawing check has NOT been run since the merge.
 - The wide tests (1,186 files) are running on f272bbfcc as this is written. An earlier run, on f76bfaaf9, before this fall: over 3,200 passed, 1 failed, stopped before its end when the code moved on.
