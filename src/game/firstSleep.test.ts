@@ -59,10 +59,11 @@ test('one who flicks himself off it falls soft, is led back, catches it again an
   assert.deepEqual(t.said, []);
 });
 
-test('at the second Dot has one word for whoever jumped at it, once, and none for one who missed a hole on its road', () => {
+test('at the second Dot tells whoever jumped at it, once, and none for one who missed a hole on its road', () => {
   const t = toy(), into = () => { t.piece.gripped = null; t.sim.p.grips = undefined; Object.assign(t.sim.p, { x: K.edge2 + 500, y: 1100, vx: 0, vy: 0, grounded: false }); t.until(() => t.sim.p.grounded && t.sim.p.y > 1200, 3); for (let i = 0; i < 6; i++) t.sim.frame({}); };
   t.down(); into(); into();
-  assert.deepEqual(t.said, ["Dot: They won't sit for anybody who's awake. I've tried."]);
+  for (let i = 0; i < 300; i++) t.sim.frame({});
+  assert.deepEqual(t.said, ["Dot: They only sit on you when you're still.", "Dot: You're the only person I know who can walk and be still."], 'the one law of the fireflies (w8-journey.md, ruled 12-23, 4:16 PM)');
   const u = toy(); u.second(); u.until(() => u.piece.walks[1]?.marks === true, 16); u.e.input.touchesBegun++;
   u.until(() => u.piece.walkLog.some((q) => q.what === 'down'), 12); for (let i = 0; i < 60; i++) u.sim.frame({});
   assert.deepEqual(u.said, []);

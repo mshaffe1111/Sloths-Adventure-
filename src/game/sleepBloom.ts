@@ -89,8 +89,8 @@ export interface BloomRow {
   friend?: RoundRow;
   /** it does not answer before the level has gone on this long (s): one he starts beside, with nobody's thumb down yet, had him asleep while the start card was still opening */
   after?: number;
-  /** what Dot says the first time he lands in the gap under it, awake, having jumped at it (never after a miss on its road) */
-  fell?: string;
+  /** what Dot says the first time he lands in the gap under it, awake, having jumped at it (never after a miss on its road): a line or two, one after another */
+  fell?: readonly string[];
   /** something that walks to and fro on its floor between these, and never minds him */
   walker?: { x0: number; x1: number };
 }

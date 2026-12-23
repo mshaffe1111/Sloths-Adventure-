@@ -65,7 +65,7 @@ export function firstToyLayout(_s: Setting): DirectLayout {
       {
         name: '3 he lets go himself', x0: K.two - 200, x1: K.width, floors: [...under(K.edge2, K.far2), solid(K.far2, K.width, F)],
         nightBlooms: [{
-          x: K.two, floor: F, grip: true, gap: [K.edge2, K.far2], light: { x: K.far2 + 22, y: F - 96 }, fell: "They won't sit for anybody who's awake. I've tried.",
+          x: K.two, floor: F, grip: true, gap: [K.edge2, K.far2], light: { x: K.far2 + 22, y: F - 96 }, fell: ["They only sit on you when you're still.", "You're the only person I know who can walk and be still."],
           walk: { soft: F + K.soft, waits: 1, storeys: [{ x0: K.two + 56, x1: K.far2 + 60, y: F, holes: K.holes.map(([x, w]) => ({ x, w })) }] },
         }],
       },

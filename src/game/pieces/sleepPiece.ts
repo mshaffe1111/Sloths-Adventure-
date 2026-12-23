@@ -57,6 +57,7 @@ export class SleepPiece implements StagePiece {
   private downFor = 0;
   /** the rows whose word about jumping at it has been said (BloomRow.fell) */
   private toldFell = new Set<number>();
+  private telling: { lines: readonly string[]; n: number; at: number } | null = null;
   /** the walk under way, by row; what happened on it, and when */
   walks: Array<WalkRun | null>;
   readonly walkLog: Array<{ t: number; row: number; what: WalkEvent; s: number }> = [];
@@ -311,7 +312,13 @@ export class SleepPiece implements StagePiece {
   private guide(dt: number, host: PieceHost) {
     const p = host.player, row = this.rows.findIndex((l) => inGap(l, p.x, p.y));
     this.downFor = row >= 0 && (p.grounded || this.downFor > 0) ? this.downFor + dt : 0;
-    if (row >= 0 && p.grounded && this.missed[row] === null && this.rows[row].fell && !this.toldFell.has(row) && this.runs[row].phase === 'awake') { this.toldFell.add(row); host.say?.(this.rows[row].fell!, 'Dot'); }
+    if (row >= 0 && p.grounded && this.missed[row] === null && this.rows[row].fell && !this.toldFell.has(row) && this.runs[row].phase === 'awake') { this.toldFell.add(row); this.telling = { lines: this.rows[row].fell!, n: 0, at: host.t }; }
+    const told = this.telling;
+    if (told && host.t >= told.at + told.n * WALK.close.line) {
+      // (the one before goes by itself; and none is begun over his sleep)
+      if (told.n) host.passTip?.(told.lines[told.n - 1]);
+      if (told.n < told.lines.length && !this.runs.some((r) => r.phase !== 'awake')) host.say?.(told.lines[told.n++], 'Dot'); else this.telling = null;
+    }
     if (row >= 0 && this.downFor >= (this.missed[row] !== null ? SLEEP.after : SLEEP.down) && this.guides?.row !== row) {
       const w = this.rows[row].wakes, k = w.reduce((b, q, i) => (Math.abs(q.x - p.x) < Math.abs(w[b].x - p.x) ? i : b), 0);
       this.guides = { row, k, fade: 0, at: Array.from({ length: SLEEP.guides }, (_, j) => { const [dx, dy] = loose(k, j, host.t); return { x: w[k].x + dx, y: w[k].y + dy }; }) };
