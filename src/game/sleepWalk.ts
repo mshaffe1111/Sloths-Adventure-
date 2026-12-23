@@ -14,7 +14,7 @@ export interface WalkRow {
   storeys: Storey[];
   /** the soft floor under all of it (its top): where a miss sets him */
   soft: number;
-  /** holes he marks time at on Normal, from the first */
+  /** holes he marks time at on Normal, from the first (and at every one up to one he has missed: nobody sleeps the same road three times for one hole) */
   waits?: number;
   /** GRAY STAND-IN for what it winds round: a trunk this wide, to this top; and two who talk on a limb by it (their feet) */
   round?: { x: number; w: number; top: number };

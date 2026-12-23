@@ -37,3 +37,38 @@ export function walkToyLayout(_s: Setting): DirectLayout {
     }],
   };
 }
+
+/**
+ * THE FIRST SLEEP AND THE FIRST LETTING GO (8-1's beats 1 to 3; w8-1-plan.md), gray: `?fixture=first`, and in World 8's paint `?fixture=firstsky`. What it is to
+ * find out: a level opens with nobody's thumb on the glass, so the first bloom has him asleep before he has done anything, and he is over the first gap. Was that a
+ * film, or has he learned it? At the second bloom he must let go by himself, with no word; three holes on the way ask a thumb.
+ */
+export const FIRST_TOY = '1-93', FIRST_SKIES_TOY = '8-93';
+export const FIRST = { width: 4700, height: 1700, floor: F, spawn: 545, one: 600, edge1: 660, far1: 1560, two: 2520, edge2: 2580, far2: 3980, soft: 250, step: 75, exit: 4420, holes: [[3190, 50], [3440, 60], [3690, 70]] } as const;
+const K = FIRST;
+/** the way down under a road: three steps back up on his side, then the soft floor */
+const under = (x0: number, x1: number): Floor[] => [1, 2, 3].map((k) => solid(x0 + (k - 1) * K.step, k < 3 ? x0 + k * K.step : x1, F + Math.round((K.soft * k) / 3)));
+export function firstToyLayout(_s: Setting): DirectLayout {
+  return {
+    width: K.width, height: K.height, spawn: { x: K.spawn, floor: F }, exit: { x: K.exit, floor: F }, gray: 'night',
+    beats: [
+      {
+        name: '1 it happens to him', x0: 0, x1: K.far1, floors: [solid(0, K.edge1, F), ...under(K.edge1, K.far1)],
+        nightBlooms: [{ x: K.one, floor: F, after: 2.5, gap: [K.edge1, K.far1], light: { x: K.far1 + 22, y: F - 96 }, walk: { soft: F + K.soft, storeys: [{ x0: K.one + 30, x1: K.far1 + 60, y: F }] } }],
+      },
+      {
+        name: '2 as he always has', x0: K.far1, x1: K.two - 200,
+        floors: [solid(K.far1, K.edge2, F), { x0: 1840, x1: 2000, y: F - 90, thin: 26, style: 'moss_stone' }, { x0: 2090, x1: 2250, y: F - 170, thin: 26, style: 'moss_stone' }],
+        petals: [{ x: 1700, floor: F, n: 1 }, { x: 1920, floor: F - 90, n: 1 }, { x: 2170, floor: F - 170, n: 1 }],
+      },
+      {
+        name: '3 he lets go himself', x0: K.two - 200, x1: K.width, floors: [...under(K.edge2, K.far2), solid(K.far2, K.width, F)],
+        nightBlooms: [{
+          x: K.two, floor: F, gap: [K.edge2, K.far2], light: { x: K.far2 + 22, y: F - 96 }, fell: "They won't sit for anybody who's awake. I've tried.",
+          walk: { soft: F + K.soft, waits: 1, storeys: [{ x0: K.two + 30, x1: K.far2 + 60, y: F, holes: K.holes.map(([x, w]) => ({ x, w })) }] },
+        }],
+      },
+    ],
+  };
+}
+export const firstSkiesToyLayout = (s: Setting): DirectLayout => { const { gray: _g, ...L } = firstToyLayout(s); return { ...L, skies: ['w8sunset', 'w8night'] }; };
