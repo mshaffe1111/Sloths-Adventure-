@@ -307,3 +307,12 @@ export function loneChairFaults(r: ChairRow, floors: ReadonlyArray<{ x0: number;
   if (!floors.some((q) => q.y > r.y && r.x > q.x0 && r.x < q.x1)) bad.push(`${at}: nothing under it: when it goes he falls on to a floor`);
   return bad;
 }
+
+/** the stage as the level check and the bots' route read it: every chair out, in one order he might make (each next one a hop from the last), and the one alone in its place. In the stage they are not
+ *  there till he has made them; without them there is no way up at all */
+export function chairView<P extends { id: number; x: number; y: number; width: number; broken?: boolean }, S extends { platforms: P[]; chairWalls?: ReadonlyArray<{ row: ChairWallRow; seats: readonly number[] }> }>(stage: S): S {
+  if (!stage.chairWalls?.length) return stage;
+  const out = new Map<number, number>();
+  for (const w of stage.chairWalls) w.seats.forEach((id, i) => out.set(id, seatAt(w.row, i, [2, 1, 3, 0, 4][i % CHAIR.cols]).x - CHAIR.w / 2));
+  return { ...stage, platforms: stage.platforms.map((q) => (out.has(q.id) ? { ...q, x: out.get(q.id)!, broken: false } : q)) };
+}

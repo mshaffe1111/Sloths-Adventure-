@@ -13,10 +13,13 @@ import { PALM } from '../../src/game/direct/palmHarness.ts';
 import type { Setting } from '../../src/game/direct/lay.ts';
 import type { CrackPiece } from '../../src/game/pieces/crackPiece.ts';
 import { pictureHand } from './pictureHand.ts';
-import type { Who } from './hand.ts';
+import type { FacePiece } from '../../src/game/pieces/facePiece.ts';
+import type { PicturePiece } from '../../src/game/pieces/picturePiece.ts';
+import { CRACK } from '../../src/game/crackTile.ts';
+import { HABITS, HANDS, type Who } from './hand.ts';
 
-export interface Whole76 { out: boolean; s: number; real: number; lost: number; beats: Array<{ name: string; s: number; real: number }>; at: string; petals: number; /** where he was, every fifth of a second (asked for by `from`) */ trace?: string[] }
-export function play76(set: Setting, who: Who, seed: number, cap = 300, /** begin at this beat (from 0) instead of the start */ from?: number): Whole76 {
+export interface Whole76 { out: boolean; s: number; real: number; lost: number; beats: Array<{ name: string; s: number; real: number }>; at: string; petals: number; /** caught in a dig (rubbed out and drawn again at its edge, his tunnels kept, no heart), by dig; hearts lost (Easy: put back), by beat */ caught: number[]; tries: Record<number, number>; /** where he was, every fifth of a second (asked for by `from`) */ trace?: string[] }
+export function play76(set: Setting, who: Who, seed: number, cap = 400, /** how he plays the last floor: his leaf at the end or not, and whether he runs straight on the first time, not knowing */ { leaf = true, first = 'knows' }: { leaf?: boolean; first?: 'knows' | 'runs' } = {}, /** begin at this beat (from 0) instead of the start */ from?: number): Whole76 {
   const r = chairToy(LEVEL_76, level76Layout, set), hand = pictureHand(r, who, seed, { through: true }), e = r.e as unknown as { pieces: Array<{ kind: string }>; exitOn: boolean; isGameOver: boolean; standingOnId: number; statHeartsLost: number }, M = MARKS_76[set], d = PALM[set], P = M.palm;
   const tiles = (e.pieces.find((q) => q.kind === 'crack') as unknown as CrackPiece).rows.map((c) => c.tile);
   // (the engine's own losing of a life, which the headless play stands in for: without it his last heart falls on for ever)
@@ -26,6 +29,9 @@ export function play76(set: Setting, who: Who, seed: number, cap = 300, /** begi
   const trace: string[] = [];
   if (from !== undefined) r.stand(M.beats[from].x0 + 60, M.beats[from].y);
   const edge = (x: number) => { const on = solid.find((q) => !q.broken && x >= q.x && x <= q.x + q.width); return on ? on.x + on.width - x : 999; };
+  const pics = e.pieces.find((q) => q.kind === 'picture') as unknown as PicturePiece, late = HANDS[who].late, face = e.pieces.find((q) => q.kind === 'face') as unknown as FacePiece, palm = r.platforms.find((q) => q.id === face.rows[0].stone)!, tries: Record<number, number> = {};
+  let rs = seed * 7919 + 13; const rnd = () => (rs = (Math.imul(rs, 1664525) + 1013904223) >>> 0) / 4294967296;
+  let misses = 0, on76 = -1, go = 0, over = 0, jumps = 0, flick = 0, dare = 0, trod = NaN, lag = 0, wait = -1, second = true;
   let floorIn = 0, up = -99, hold = 0, since = 0, tile = -1, stuck = 0, lx = 0, f = 0;
   for (; f < cap * 30 && !e.exitOn && !e.isGameOver; f++) {
     const p = r.p;
@@ -35,14 +41,24 @@ export function play76(set: Setting, who: Who, seed: number, cap = 300, /** begi
       pad = { right: true };
       if (k >= 0 && k !== tile) { tile = k; since = r.t; }
       if (p.x > P.a - 40) {
-        const last = n === d.tiles - 1;
-        if (n >= 0) pad = last && r.t - since > 0.9 ? { press: true, jump: true } : { right: (r.t - since > 0.85 && !last) || p.x < Math.min(P.b + (n + 0.5) * d.tile, P.end - 24) };
-        else if (!p.grounded && p.x < P.a + 60 && p.y < P.F) pad = { right: p.x < P.a + 40 };
-        else if (!p.grounded && p.x > P.b) pad = { jump: true, right: p.x < P.end - 24 };
+        // THE LAST FLOOR, as palmHand.ts plays it (its `spend`, and with `leaf` its `both`): he leaves each tile as late as he dares, his thumb late by a random bit, stopping and going
+        const last = n === d.tiles - 1, runs = first === 'runs' && misses === 0;
+        if (n >= 0 && n !== on76) { on76 = n; go = CRACK.hold * 0.62 + rnd() * late; over = rnd() * late * 0.5 * 285; jumps = 0; flick = 0; dare = CRACK.hold - 0.3 + rnd() * late; }
+        if (e.standingOnId === palm.id || p.x > P.end || p.y < P.F - 400) pad = { right: true };
+        else if (p.x < P.a + 60 && n < 0) { pad = { right: p.x < P.a + 41 || (e.standingOnId === face.rows[0].ask && r.t - trod > 0.1 + lag) }; if (e.standingOnId === face.rows[0].ask) { if (Number.isNaN(trod)) { trod = r.t; lag = rnd() * late * 0.5; } } else { trod = NaN; on76 = -1; } }
+        else if (n >= 0 || p.y < P.F + 200) pad = { right: runs ? p.x < P.end - 24 : (n >= 0 && r.t - since > go && !last) || p.x < Math.min(P.end - 24, P.b + (Math.max(0, on76) + 0.5) * d.tile + over - 14) };
+        if (leaf && !runs && on76 === d.tiles - 1 && p.y > P.F - 230 && palm.y > P.F - 40) {
+          flick += 1 / 30;
+          if (jumps === 0 && r.t - since > dare) { pad.press = pad.jump = true; jumps = 1; flick = 0; } else if (jumps === 1 && flick > 0.3) { pad.press = pad.jump = true; jumps = 2; flick = 0; } else if (jumps) pad.jump = true;
+        }
       }
       // (over the tiles: a hop at each edge, let go of early, for the roof is low; under the cracked stone: up at it, aside while it comes down, on to it and up through the hole)
-      if (p.x > O.a - 60 && p.x < O.c && p.grounded && edge(p.x) < 26) hold = 16, pad.press = true;
-      else if (p.x > O.a && p.x < O.c && !p.grounded && hold === 8) pad.press = true;
+      // (crackHand.ts Hand.hop: near the edge he hops, late by a random bit, and stops at the very lip till he does; the second as he sees he comes short)
+      if (!p.grounded || edge(p.x) > 60) wait = -1;
+      if (p.x > O.a - 60 && p.x < O.c && p.grounded && edge(p.x) < HABITS.edge) {
+        if (wait < 0) wait = rnd() * late * HABITS.flick;
+        if ((wait -= 1 / 30) < 0) { hold = 9; pad.press = true; wait = -1; second = false; } else if (edge(p.x) < 14) pad.right = false;
+      } else if (p.x > O.a && p.x < O.c + 30 && !p.grounded && !second && p.y > M.beats[3].y - 8 && p.vy > -60) { second = true; pad.press = true; hold = 9; }
       else if (p.x > O.k0 + 20 && p.x < O.k1 && p.y > M.beats[3].y - 250) {
         // (which storey he is in, and its cracked stone)
         const k = p.y > floorIn + 100 || p.y > M.beats[3].y - 100 ? 0 : 1, c = O.k0 + (k ? 2.5 : 0.5) * CEIL.w, st = ceil.rows[k].stones[k ? 2 : 0], away = k ? -1 : 1;
@@ -55,12 +71,14 @@ export function play76(set: Setting, who: Who, seed: number, cap = 300, /** begi
       if (stuck > 6 && p.grounded && p.x < P.a - 900) { pad.press = true; hold = 9; stuck = 0; }
       if (hold-- > 0) pad.jump = true;
     }
+    const hp = e.statHeartsLost, x0 = r.p.x;
     r.frame(pad);
+    if (e.statHeartsLost > hp || (set === 'easy' && x0 > O.a - 60 && r.p.x < x0 - 40)) { const w = M.beats.findLastIndex((q) => x0 >= q.x0 - 95) + 1; tries[w] = (tries[w] ?? 0) + 1; if (x0 > P.a - 40) misses++; }
     if (from !== undefined && f % 6 === 0) trace.push(`${(f / 30).toFixed(1)} x ${(p.x - M.beats[from].x0).toFixed(0)} up ${(M.beats[from].y - p.y).toFixed(0)} hp ${p.hp} on ${e.standingOnId} ${JSON.stringify(pad)}`);
     const at = M.beats.findLastIndex((q) => r.p.x >= q.x0 - 95);
     if (at >= beats.length) beats.push({ name: M.beats[at].name, s: r.t, real: f / 30 });
   }
-  return { out: e.exitOn, s: r.t, real: f / 30, lost: e.statHeartsLost, beats, at: `${r.p.x.toFixed(0)}, ${r.p.y.toFixed(0)}`, petals: (r.e as unknown as { currentStage: { collectibles: Array<{ type: string; collected: boolean }> } }).currentStage.collectibles.filter((q) => q.type === 'flower' && q.collected).length, ...(from === undefined ? {} : { trace }) };
+  return { out: e.exitOn, s: r.t, real: f / 30, lost: e.statHeartsLost, beats, at: `${r.p.x.toFixed(0)}, ${r.p.y.toFixed(0)}`, petals: (r.e as unknown as { currentStage: { collectibles: Array<{ type: string; collected: boolean }> } }).currentStage.collectibles.filter((q) => q.type === 'flower' && q.collected).length, caught: pics.walls.map((w) => (w.game as unknown as { game?: { rubs?: number } } | null)?.game?.rubs ?? 0), tries, ...(from === undefined ? {} : { trace }) };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
