@@ -412,7 +412,7 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
   // 10 THE CRUX, and no words: small boughs, every other one crumbling, straight after a flag; storey 9's road lies right under all of it, by the way up. Then the
   //    bough is broken off past a chest: Dot, who would not at the camp, gives the ribbon its tug without being asked twice; or a hop
   //    (three high leaps, each higher than the last; a bough hangs close under them all)
-  storey('10 on up again', 2070, [[60, 300, 0], [428, 530, 74], [658, 750, 166], [878, 972, 258], [1040, 1290, 0], [1370, 2070 + OUT, 0]], [[270, 850, -106], [1287, 1430, 210]],
+  storey('10 on up again', 2070, [[60, 300, 0], [428, 530, 74], [658, 750, 166], [878, 972, 258], [1040, 1290, 0], [1370, 2070 + OUT, 0]], [[270, 850, -106], [1287, 1370, 210]],
     (q) => ({ tugs: [{ kind: 'drawer', x: q.x(1090), floor: q.y(0), side: q.on, id: 'again' }], petals: [{ x: q.x(364), floor: q.y(74) - 60, n: 1 }, { x: q.x(594), floor: q.y(166) - 60, n: 1 }, { x: q.x(814), floor: q.y(258) - 60, n: 1 }, ...q.pet([1390], 100)], lights: [{ kind: 'lamp', x: q.x(1905), floor: q.y(0) }], flags: q.flag(288, 1820) }));
   // 11 THE TOP BOUGH: it lifts out over the valley, and on Normal it is broken three times: leaps on the open leaf, one after the other, straight
   //    after a flag. Under them hangs a bough with a vine straight back up. Easy walks it. She speaks once he is over
