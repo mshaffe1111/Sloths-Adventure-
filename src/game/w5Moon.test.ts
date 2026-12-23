@@ -18,7 +18,7 @@ import { DT, RealPlay, withFixtureConfig, type Pad } from './realPlay.ts';
 import { difficulty, setDifficulty } from './difficulty.ts';
 import { buildThreadFixtureStage, threadFixtureLevel } from './threadFixtureStage.ts';
 import { MOON_ROW, MOON_TOY, moonToyLayout, WALKON_ROW, WALKON_TOY, walkOnToyLayout, WAVE_TOY, waveToyLayout } from './direct/moonHarness.ts';
-import { flickerGone, MOON_MOMENT, MOON5_SIZE, breathAt, breathOf, DARK5, FOLLOW5, layMoons, MOON5, MOON5_CHILD, moonFaults, moonHolds, MOON5_STEP, stepThere, W5Moon, type Moon, type MoonRow } from './w5Moon.ts';
+import { flickerGone, MOON_MOMENT, MOON5_SIZE, breathAt, breathOf, DARK5, FOLLOW5, layMoons, MOON5, MOON5_CHILD, moonFaults, moonHolds, MAY_GO, MOON5_STEP, stepThere, W5Moon, type Moon, type MoonRow } from './w5Moon.ts';
 import { SOFT, W5_TEACH } from './w5Kit.ts';
 import type { W5Play } from './w5Play.ts';
 import { barkAt, MOOD_LOOK } from './w5LightLook.ts';
@@ -586,4 +586,40 @@ test('5-8: while he waits by a flower the steps he is to take next stay in a sid
       t.diagnostic(`${s}: ${asked} places, the least ${Math.round(worst)} px over the view's foot`);
     } finally { setDifficulty(was); }
   }
+});
+
+test('HE MAY GO: one who has stood by a flower through a whole breath is shown a petal hopping on over his next steps as they come; one who walks, or has waited less, never is; it is over the steps and never past them (5-8, both settings; READ-1, 12-23)', (t) => {
+  for (const s of BOTH) on58(s, (sim, w5) => {
+    const m = w5.moon!, own = new Set(m.moons.flatMap((q) => q.steps.flatMap((st) => [st.petal, st.bark])));
+    let shown = 0, first = Infinity;
+    for (const q of m.moons) {
+      if (q.dark || q.follow) continue;
+      const f = q.steps[0], bank = sim.platforms.filter((p) => !own.has(p.id) && p.type === 'solid' && !p.broken && !p.soft && p.width > 90 && p.x < f.x && f.x - (p.x + p.width) < 170 && Math.abs(f.y - p.y) < 130).sort((a, b) => b.x + b.width - a.x - a.width)[0];
+      if (!bank) continue;
+      const x = Math.min(bank.x + bank.width, f.x) - 40;
+      sim.stand(x, bank.y);
+      sim.p.facing = 1;
+      m.sign = null;
+      (m as unknown as { stood: object }).stood = { m: null, t: 0, was: '' };
+      let at = -1, secs = 0;
+      run(sim, 2.2 * breathOf(s), () => ({}), () => {
+        secs += DT;
+        if (!m.sign || at >= 0) return;
+        at = secs;
+        const st = m.sign.way.slice(1);
+        assert.ok(st.every((w) => m.moons.some((o) => o.steps.some((z) => z.x === w.x && z.y - w.y === MAY_GO.over))), `${s} x ${Math.round(x)}: over the steps`);
+      });
+      if (sim.died || Math.abs(sim.p.x - x) > 60 || at < 0) continue;
+      shown++;
+      first = Math.min(first, at);
+    }
+    assert.ok(shown >= 6, `${s}: shown at ${shown} banks`);
+    assert.ok(first >= breathOf(s) - 0.1, `${s}: never before a whole breath, the soonest after ${first.toFixed(1)} s`);
+    // (he walks to and fro by the first flower: never)
+    const q = m.moons.find((o) => !o.dark && !o.follow)!;
+    sim.stand(q.steps[0].x - 150, q.y);
+    m.sign = null;
+    run(sim, 2.2 * breathOf(s), (u) => (u % 2 < 1 ? { left: true } : { right: true }), () => assert.equal(m.sign, null));
+    t.diagnostic(`${s}: shown at ${shown} banks, the soonest after ${first.toFixed(1)} s`);
+  });
 });
