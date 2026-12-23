@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>He does what I did</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#2b2f38;color:#f1eee4;font:18px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2{line-height:1.1;margin:0;font-weight:700;text-wrap:balance}h1{font-size:clamp(34px,7vw,52px)}h2{font-size:clamp(25px,4vw,36px)}
+p{margin:14px 0 0;max-width:56ch}
+canvas{display:block;width:100%;height:clamp(300px,72svh,640px);touch-action:none;cursor:pointer;outline-offset:-4px}canvas:focus:not(:focus-visible){outline:none}
+.how{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:12px max(16px,4vw);background:#20242b;font-size:16px}
+button{margin-left:auto;font:700 16px/1 system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid #ffd98a;background:none;color:#ffd98a}
+.in{max-width:980px;margin:0 auto;padding:clamp(26px,5vw,52px) max(16px,4vw)}
+section .in{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,5vw,56px);align-items:center}
+section:nth-of-type(odd){background:#363c47}figure{margin:0}img{display:block;width:100%;height:auto;border-radius:16px}
+#ask{background:#efe9da;color:#23262d}#ask .in{display:block}
+@media(max-width:700px){section .in{grid-template-columns:minmax(0,1fr)}img{max-width:300px;margin:0 auto}}
+</style></head><body>
+<canvas id="c" tabindex="0" role="img" aria-label="A small playable picture. Drag to walk, flick up to hop, tap to punch. A giant stone hand does what you did, a breath later."></canvas>
+<div class="how"><span><b>Drag</b> to walk</span><span><b>Flick up</b> to hop</span><span><b>Tap</b> to punch</span><button id="b" type="button">Easy: off</button></div>
+<div class="in"><h1>He does what I did</h1>
+<p>At the end of World 7 the old stone giant has been waiting a thousand years for some company. Now he has some, and he wants to do everything Pokey does. He is just late.</p>
+<p>Play with him first. Nothing up there can hurt you until you make a crack in the big stone ring. Then find out how to get it open.</p>
+<p>This is a sketch in gray shapes, not the game&rsquo;s art. Nothing is built, and nothing gets built until you say so.</p></div>
+<section><div class="in"><figure><img alt="Pokey stands under a whole piece of floor while the giant fist comes down through a hole and hits the ring." src="@floor"></figure><div><h2>The floor is not very good</h2>
+<p>Where Pokey hops, the giant&rsquo;s hand hops, and that piece of the floor is gone. That is how you get down to the second ring, and how his fist gets down there too.</p>
+<p>But every piece of floor you break is a piece of roof you don&rsquo;t have any more. Which ones do you keep?</p></div></div></section>
+<section><div class="in"><figure><img alt="Pokey stands still on a plain stone while the giant hand walks a dotted road high over him, past three numbered places." src="@sentence"></figure><div><h2>Let him finish</h2>
+<p>Now he waits until you stand still. Then he does everything you did, in order, without stopping. So you lay out a road for him, punch in three places, and stand where the road doesn&rsquo;t go.</p>
+<p>And then you don&rsquo;t move. Not for long, about five seconds, but everything is coming down around you. Move, and he loses his place, the poor thing, and starts again.</p></div></div></section>
+<section><div class="in"><figure><img alt="Pokey stands on the giant's open palm, lifted to a hole in the wall with something wrapped in cloth inside it." src="@end"></figure><div><h2>Nobody got hurt</h2>
+<p>The ring is broken. The hand opens, palm up, and lifts Pokey to what was behind it: the photograph. From there the story goes on just as it does now, word for word.</p></div></div></section>
+<section id="ask"><div class="in"><h2>Three things you should know</h2>
+<p>You still punch in this one. Pokey punches the ring himself, and the giant finishes it. Nobody punches the giant.</p>
+<p>Your idea list has &ldquo;time loop with your past self&rdquo; marked OUT, because it would have needed a whole recording system for one level. This is a small cousin of it: he only remembers four things, walk, hop, punch and climb.</p>
+<p>The old game in it is Zelda II, number 10 on your list of a hundred. The last one you meet in it is your own shadow.</p></div></section>
+<script>{
+@game
+const b=document.getElementById('b');b.onclick=()=>{B=B===2?2.5:2;b.textContent='Easy: '+(B===2?'off':'on');reset(1)};
+}</script></body></html>

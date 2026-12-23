@@ -1,0 +1,28 @@
+const {chromium}=require('playwright'),fs=require('fs');const D='/home/user/Sloths-Adventure-/reference/design/v2/w7-boss-page/',S='/tmp/claude-0/s/801783104108/scratchpad/';
+(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:390,height:560}});p.on('pageerror',e=>console.log('ERR',e.message));
+const src=fs.readFileSync(D+'game.js','utf8').replace('requestAnimationFrame(loop);\n','');
+fs.writeFileSync(S+'b.html',fs.readFileSync(S+'shell.html','utf8')+src+'</script></body></html>');
+const run=(name,breath)=>p.evaluate(([name,breath])=>{
+  // each player: a small script on the world, 60 steps a second
+  reset(1);let spot=0,ev=[],hurtAt=[],mode='',wait=0,rnd=1;const rand=()=>(rnd=(rnd*16807)%2147483647)/2147483647;let lag=0,plan=0,tot=0,resets=0,h0=hearts,late=[];
+  const oh=copy;const go=a=>{dir=Math.abs(P.x-a)<6?0:Math.sign(a-P.x)};
+  const react={sure:.15,ordinary:.3,child:.5}[name.split(' ')[0]]||.3;
+  for(let i=0;i<60*150;i++){tot+=1/60;const before=hearts,c0=count.copied,n0=todo[0]&&todo[0].t;
+    if(won>0)return {name,hurtAt,won:Math.round(t),hits:count.hits,resets,hops:count.hops,late:Math.max(0,...late).toFixed(3)};
+    wait-=1/60;
+    if(name==='never acts'){go(220+150*Math.sin(t*.8))}
+    else if(name==='stands and punches'){go(371);if(P.x>366&&wait<0){dir=0;P.f=1;punch();wait=.6}}
+    else if(name==='stands and hops'){dir=0;if(wait<0){hop();wait=.9}}
+    else if(wait<0){ // reads: punch the rune, get away, deal with the wave, come back
+      if(mode===''){go(371);if(P.x>=364){dir=0;P.f=1;punch();mode='away';wait=react}}
+      else if(mode==='away'){const g=block>0?100:200;go(g);if(block>0?ground()>0&&Math.abs(P.x-100)<14:Math.abs(P.x-200)<8){dir=0;mode='wave';plan=t}}
+      else if(mode==='wave'){dir=0;const w=waves.find(w=>w.d<0&&w.x>P.x&&w.x-P.x<(name.startsWith('child')?80+rand()*50:95+rand()*20)&&w.h>14);if(block<=0&&w&&P.y<1){hop();mode='air';wait=react}else if(!waves.length&&t-plan>B+.6)mode=''}
+      else if(mode==='air'){if(!P.air){spot=P.x;mode='aside';wait=react}}
+      else if(mode==='aside'){go(spot<220?spot+110:spot-110);if(!todo.length&&!waves.length)mode=''}
+    }
+    step(1/60);if(count.copied>c0&&n0)late.push(Math.abs(t-n0));if(hearts<before)hurtAt.push([t.toFixed(2),P.x|0,P.y|0,mode,said].join(' '));if(hearts<=0){resets++;mode='';}
+  }
+  return {name,won:'no',hits:count.hits,resets,crack,hops:count.hops,play,late:Math.max(0,...late).toFixed(3)}},[name,breath]);
+await p.goto('file://'+S+'b.html');
+for(const n of['never acts','stands and punches','stands and hops','sure','ordinary','child'])console.log(JSON.stringify(await run(n)));
+await b.close()})();
