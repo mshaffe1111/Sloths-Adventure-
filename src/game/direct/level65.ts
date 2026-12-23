@@ -184,7 +184,7 @@ function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
     const w = (b.water ?? beats.find((q) => q.water)!.water!)[0] as { dress?: readonly Pic[] };
     w.dress = [...(w.dress ?? []), ...[0.2, 0.8].map((k, i): Pic => {
       const x = Math.round(f.x0 + (f.x1 - f.x0) * k), under = every.filter((q) => !q.thin && q.y > f.y + 24 && x > q.x0 - 10 && x < q.x1 + 10).map((q) => q.y);
-      return { n: 'stilt', x, b: f.y + 14, w: 16, foot: under.length ? Math.min(...under) + 6 : SEA + 26, v: i as 0 | 1 };
+      return { n: 'stilt', x, b: f.y + 14, w: 28, foot: under.length ? Math.min(...under) + 6 : SEA + 26, v: i as 0 | 1 };
     })];
   }
   // (the door is a walk past her, out of the picture held either way: the last root is hers)
