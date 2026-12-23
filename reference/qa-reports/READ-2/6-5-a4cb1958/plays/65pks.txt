@@ -1,0 +1,7 @@
+{"stage":"6-5","bot":"kid","setting":"normal","orient":"sideways","wall":194,"end":"shrine","g":155.2,"x":21153,"exitX":21192,"lost":[],"hits":0,"rescues":0,"taps":4,"cardTaps":3,"pageErrors":0,"consoleErrors":0,"err":"","plats":[72,72],"endText":"WORLD 6 · THE LAST NOTE SKIP SCENE WORLD 6 The Last Note TAP TO CONTINUE"}
+  SAID 12.3s x2366: DotWhen my cheeks puff, be STILL!
+  SAID 16.5s x2549: PokeyHe thinks we are lunch.
+  SAID 25.6s x3725: FIND CARD closed
+  SAID 26.9s x3963: DotI'm saving a joke for halfway. A real one. Remind me.Tap here when you've read it. I'll wait!
+  SAID 37.2s x5265: DotNobody looking? Hop over!
+  SAID 65.6s x8850: DotI can't look. You look.
