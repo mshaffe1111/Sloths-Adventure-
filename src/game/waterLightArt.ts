@@ -4,6 +4,7 @@
  * its murk: openWaterArt.ts drawDeep, drawCones. No frame makes a gradient, a filter or a clip (PERFORMANCE-RULES §2).
  * Told apart by SHAPE first: lit water has a scalloped top, sand and fish at the bottom of it, and a shaft standing on it; the gray has a ruler's line.
  */
+import { drawBands } from './openWaterArt.ts';
 
 export const LIGHT_FRAMES = {
   shaft: { w: 200, h: 256, what: 'a shaft of light: narrow at the top, wide where it falls, soft at both sides' },
@@ -41,11 +42,13 @@ const leaf = (g: G, x: number, y: number, w: number, h: number, a: number, col: 
   for (let k = 1; k < 6; k++) { const u = (k / 6) * w; g.moveTo(u, 0); g.lineTo(u + w * 0.1, -h * 0.34 * (1 - Math.abs(k - 3) / 5)); g.moveTo(u, 0); g.lineTo(u + w * 0.1, h * 0.34 * (1 - Math.abs(k - 3) / 5)); }
   g.stroke(); g.restore();
 };
+/** how wide the shaft is `u` of the way down, a share of its width at the water */
+const shaftAt = (u: number) => 0.34 + 0.66 * u;
 const PAINT: Record<LightFrame, (g: G, w: number, h: number) => void> = {
   shaft(g, w, h) {
     // (built of thin upright slices, each fading toward its side; widening from a third of its width to all of it)
     for (let y = 0; y < h; y += 2) {
-      const half = (w / 2) * (0.34 + 0.66 * (y / h)), s = g.createLinearGradient(w / 2 - half, 0, w / 2 + half, 0), a = (0.5 - 0.16 * (y / h)) * Math.min(1, y / (h * 0.3));
+      const half = (w / 2) * shaftAt(y / h), s = g.createLinearGradient(w / 2 - half, 0, w / 2 + half, 0), a = (0.5 - 0.16 * (y / h)) * Math.min(1, y / (h * 0.3));
       s.addColorStop(0, 'rgba(255, 244, 196, 0)'); s.addColorStop(0.22, `rgba(255, 244, 196, ${(a * 0.75).toFixed(3)})`); s.addColorStop(0.5, `rgba(255, 250, 220, ${a.toFixed(3)})`); s.addColorStop(0.78, `rgba(255, 244, 196, ${(a * 0.75).toFixed(3)})`); s.addColorStop(1, 'rgba(255, 244, 196, 0)');
       g.fillStyle = s; g.fillRect(w / 2 - half, y, half * 2, 2);
     }
@@ -74,7 +77,7 @@ export function drawLight(ctx: G, from: 'leaf' | 'firefly', x: number, y: number
   const s = pic('shaft');
   if (s && half > 4) {
     ctx.globalAlpha = g * (0.35 + 0.5 * k) * (from === 'firefly' ? 0.75 : 1);
-    ctx.drawImage(s, x - half * 1.12, top, half * 2.24, up + 4);
+    drawBands(ctx, s, x, half * 1.12, top, up + 4, shaftAt);
     ctx.globalAlpha = g;
   }
   if (from === 'firefly') {
