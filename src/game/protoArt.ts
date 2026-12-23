@@ -720,8 +720,7 @@ export function drawSwingLianaArt(ctx: CanvasRenderingContext2D, v: { x: number;
   ctx.restore();
   // the leafy clump it hangs from (the painted bush, hung upside down from the canopy)
   load2();
-  // (none in World 5: its vine goes on up, and the clump sat on it like an umbrella; two broad leaves at the turn, where it bends)
-  if (kitWorld === 5 && lianaTops) for (const [dx, rot, flip] of [[-19, -0.5, true], [19, 0.42, false]] as const) drawLeafPiece(ctx, 'big_B05_0', v.x + dx, v.topY + 5, 52, 0, { rot, flip });
+  // (none in World 5: its vine goes on up, and the clump sat on it like an umbrella)
   const bush = ready2 && lianaTops && kitWorld !== 5 ? img2 : null;
   if (bush) {
     const b = PROTO2_FRAMES.bushWide;
