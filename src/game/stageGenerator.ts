@@ -175,6 +175,10 @@ export interface GeneratedStage {
   ringsUp?: import('./ringsUp.ts').RingsRow[];
   /** FIREFLIES AND THE POD-LANTERNS (fireflies.ts; pieces/firefliesPiece.ts; direct/lay.ts Beat.fireflies; ENG-W6LIGHTS) */
   fireflies?: import('./fireflies.ts').FirefliesLaid[];
+  /** THE HAND THAT DOES WHAT HE DID (copyHand.ts; pieces/copyHandPiece.ts; direct/lay.ts Beat.copies; ENG-W7DIG) */
+  copies?: import('./copyHand.ts').CopyRow;
+  /** the stage is one room: the view never leaves it sideways (cameraFollow.ts roomXRange; direct/lay.ts DirectLayout.room) */
+  room?: { x0: number; x1: number };
   /** THE HALL HE DUG (dugHall.ts; pieces/dugHallPiece.ts; direct/lay.ts Beat.dug; ENG-W6LIGHTS): he holds any side of any square of it */
   dug?: import('./dugHall.ts').DugHall;
   /** Dot is away for the whole level (direct/lay.ts DirectLayout.dotAway; ENG-W6LIGHTS): the engine says none of its own lines */

@@ -770,6 +770,11 @@ export function camXRange(levelW: number, vw: number, walls: { minX: number; max
   const lo = Math.min(0, walls.minX - WALL_SEE);
   return [lo, Math.max(lo, hi, walls.maxX + WALL_SEE - vw)];
 }
+/** the camera's range on a stage that is one room (GeneratedStage.room): never past its sides, and in its middle where the view is as wide */
+export function roomXRange(room: { x0: number; x1: number }, vw: number): [number, number] {
+  const mid = (room.x0 + room.x1 - vw) / 2;
+  return room.x1 - room.x0 <= vw ? [mid, mid] : [room.x0, room.x1 - vw];
+}
 /** the camera's left edge, moved just enough to keep his middle (at px) HERO_KEEP px inside a view `vw` wide (or centred, if narrower) */
 export function keepHeroX(camX: number, px: number, vw: number): number {
   const keep = Math.min(HERO_KEEP, vw / 2);

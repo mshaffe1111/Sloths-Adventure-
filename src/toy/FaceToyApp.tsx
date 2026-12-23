@@ -13,10 +13,10 @@ import { setDifficulty } from '../game/difficulty.ts';
 import { DIRECT_LEVELS } from '../game/direct/registry.ts';
 import { FACE_TOY, faceToyLayout } from '../game/direct/faceHarness.ts';
 import { threadFixtureLevel } from '../game/threadFixtureStage.ts';
+import { FacePiece } from '../game/pieces/facePiece.ts';
 import { BREATH_START, BREATH_TRY, tryBreath } from '../game/faceStone.ts';
 import { FaceWatch } from '../game/faceWatch.ts';
 import { sound } from '../game/audio.ts';
-import type { FacePiece } from '../game/pieces/facePiece.ts';
 import type { Platform, PlayerState } from '../game/types.ts';
 
 type Setting = 'normal' | 'easy';
@@ -43,6 +43,8 @@ export default function App() {
   const [log, setLog] = React.useState(false);
   const [plays, setPlays] = React.useState<Kept[]>(load);
   const [muted, setMuted] = React.useState(sound.isMuted);
+  // (its breath heard or not: ENG-W6MUD)
+  const [breathes, setBreathes] = React.useState(FacePiece.breathes);
 
   /** write this play down (one with no ask in it is no play) */
   const keep = React.useCallback(() => {
@@ -118,6 +120,7 @@ export default function App() {
             <button type="button" className="wide" onClick={() => { sound.toggleMute(); setMuted(sound.isMuted); }}>{muted ? 'Sound is off' : 'Sound is on'}</button>
             <button type="button" className="wide" onClick={() => { setLog(true); setOpen(false); }}>Plays: {plays.length}</button>
           </div>
+          <button type="button" className={breathes ? 'on' : ''} onClick={() => { FacePiece.breathes = !FacePiece.breathes; sound.cutBreath(); setBreathes(FacePiece.breathes); }}>{breathes ? 'You hear it breathe' : 'Its breath is silent'}</button>
         </div>
       )}
       {done && !log && (

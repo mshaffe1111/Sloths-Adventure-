@@ -182,6 +182,8 @@ export interface PieceHost {
   setDown?(x: number, y: number, facing: 1 | -1): void;
   /** has this been shown him before, since the game was opened? From now on, yes */
   shownBefore?(what: string): boolean;
+  /** how many times he has swung a fist or a foot on this stage run (pieces/copyHandPiece.ts) */
+  readonly swings?: number;
   /** he is thrown up at `up` px/s, and across at `vx` (unset: as he goes): a launch, never cut short as a tapped jump is */
   toss?(up: number, vx?: number): void;
   // [/ENG-W6HERD]

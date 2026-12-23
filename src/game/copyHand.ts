@@ -1,0 +1,159 @@
+/**
+ * copyHand — HE DOES WHAT I DID (7-10, the Golem; SCOUT-W7, w7-10-minute.txt; ENG-W7DIG): one gray hand does what Pokey did, in the same place, exactly one breath later.
+ * It never aims: all it knows is where he was. He walks, it walks there; he hops, it hops there and the hall shakes; he punches, it punches there; he climbs, it climbs beside him.
+ * It walks no nearer to him than ROOM.beside, and steps over him if he is in its way; only a hop and a punch land. The clock is the game's: a pause holds it.
+ * Pure of drawing and of sound (pieces/copyHandPiece.ts does both).
+ */
+export const COPY = {
+  /** it stops this far beside him (px) */
+  beside: 74,
+  /** it hurries no faster than this (px/s) */
+  pace: 430,
+  /** this long before it lands it leaves off keeping its distance and goes to the place itself (s) */
+  goes: 0.42,
+  /** stepping over him: this high, this fast up and down (px, px/s) */
+  over: 128, lift: 1100,
+  /** a landing takes in whoever is this near, either side and up or down (px) */
+  hits: 46, tall: 60,
+  /** he rolls over, and is up again (s); then nothing rolls him again for so long */
+  roll: 0.7, safe: 0.5,
+  /** the hand turns over and stands up on two fingers this long before the first thing it does (s) */
+  wakes: 0.85,
+  /** a fall of this much, and no jump, is a hop too (px) */
+  drop: 30,
+  /** his fist is this far before him (px) */
+  fist: 28,
+} as const;
+/** the row a level lays: the room, its floor, where the hand lies at first; the vine's x, and how high it is */
+export interface CopyRow { x0: number; x1: number; floor: number; lies: number; vine?: { x: number; high: number } }
+export interface CopyHim { x: number; y: number; facing: 1 | -1; grounded: boolean; climbing: boolean; vy: number; /** how many times he has swung, ever */ swings: number }
+export type Deed = 'hop' | 'punch';
+interface Todo { k: Deed; x: number; y: number; f: 1 | -1; /** done, and due (s) */ t: number; at: number }
+interface Was { t: number; x: number; y: number; f: 1 | -1; air: boolean; climb: boolean }
+export type CopyEvent = { what: 'heard'; k: Deed } | { what: 'landed'; k: Deed; x: number; y: number; f: 1 | -1; hit: boolean; more: boolean } | { what: 'wakes' };
+
+export class CopyHand {
+  t = 0;
+  private readonly log: Was[] = [];
+  readonly todo: Todo[] = [];
+  /** his prints: on the floor from the moment he did it, burnt down as the hand is there */
+  readonly prints: Todo[] = [];
+  /** the hand: the middle of it and its foot; `act` and how far through it; how high over what it stands on it steps */
+  readonly hand: { x: number; y: number; f: 1 | -1; up: number; act: Deed | 'climb' | 'walk' | 'lies'; k: number; walk: number };
+  /** palm up on the floor (0), turning over (0..1), up (1) */
+  awake = 0;
+  private wakeAt = Infinity;
+  /** since he last did something, since the hand last did (s) */
+  finger = 9;
+  landedAt = -9;
+  private safe = 0;
+  /** he is on his back: since when (s), and which way */
+  rolled = 0;
+  readonly count = { hops: 0, punches: 0, copied: 0, oofs: 0 };
+  /** his flight: it began with a jump, how high he was */
+  private air: { jumped: boolean; top: number; x: number; y: number; f: 1 | -1; mine: boolean } | null = null;
+  private swings = -1;
+
+  /** `breath` (s); `ground`: the height of what one stands on at x (px, down); `off`: a hop is remembered where he took off (the sheet's open question), not where he landed */
+  constructor(readonly row: CopyRow, readonly breath: number, private readonly ground: (x: number) => number, public off = false) {
+    this.hand = { x: row.lies, y: ground(row.lies), f: -1, up: 0, act: 'lies', k: 0, walk: 0 };
+  }
+  /** where he was a breath ago */
+  then(): Was { const L = this.log, at = this.t - this.breath + 1e-6; let i = 0; while (i + 1 < L.length && L[i + 1].t <= at) i++; return L[i]; }
+
+  private remember(k: Deed, x: number, y: number, f: 1 | -1, out: CopyEvent[]) {
+    const q = { k, x, y, f, t: this.t, at: this.t + this.breath };
+    this.todo.push(q);
+    this.prints.push(q);
+    this.finger = 0;
+    if (!this.awake && this.wakeAt === Infinity) this.wakeAt = q.at - COPY.wakes;
+    if (k === 'hop') this.count.hops++; else this.count.punches++;
+    out.push({ what: 'heard', k });
+  }
+  /** one step of the game. What happened in it, in order */
+  step(dt: number, him: CopyHim): CopyEvent[] {
+    const out: CopyEvent[] = [];
+    this.t += dt;
+    this.finger += dt;
+    this.safe = Math.max(0, this.safe - dt);
+    const rolling = this.rolled > 0;
+    this.rolled = Math.max(0, this.rolled - dt);
+    this.log.push({ t: this.t, x: him.x, y: him.y, f: him.facing, air: !him.grounded && !him.climbing, climb: him.climbing });
+    while (this.log.length > 2 && this.log[1].t < this.t - this.breath - 0.2) this.log.shift();
+    // what he did (thrown on his back is not his doing)
+    const flies = !him.grounded && !him.climbing;
+    if (flies && !this.air) {
+      this.air = { jumped: him.vy < 0, top: him.y, x: this.log.at(-2)?.x ?? him.x, y: this.log.at(-2)?.y ?? him.y, f: him.facing, mine: !rolling };
+      if (this.off && this.air.jumped && this.air.mine) this.remember('hop', this.air.x, this.air.y, this.air.f, out);
+    }
+    if (this.air) {
+      this.air.top = Math.min(this.air.top, him.y);
+      if (flies) this.air.jumped ||= him.vy < 0; else {
+        const a = this.air;
+        this.air = null;
+        if (him.grounded && a.mine && !this.off && (a.jumped || him.y - a.top >= COPY.drop)) this.remember('hop', him.x, him.y, him.facing, out);
+      }
+    }
+    if (this.swings < 0) this.swings = him.swings;
+    for (; this.swings < him.swings; this.swings++) if (!rolling) this.remember('punch', him.x, him.y, him.facing, out);
+    while (this.prints.length && this.t >= this.prints[0].at - 1e-6) this.prints.shift();
+
+    if (!this.awake) { if (this.t < this.wakeAt) return out; this.awake = 1e-6; out.push({ what: 'wakes' }); }
+    this.awake = Math.min(1, this.awake + dt / (COPY.wakes - COPY.goes));
+    this.move(dt, him);
+    // what is due lands now, each in its turn
+    while (this.todo.length && this.t >= this.todo[0].at - 1e-6) {
+      const q = this.todo.shift()!, x = q.k === 'punch' ? q.x + q.f * COPY.fist : q.x, H = this.hand;
+      Object.assign(H, { x, y: q.y, up: 0, f: q.f, act: q.k, k: 1 });
+      this.landedAt = this.t;
+      this.count.copied++;
+      const hit = !rolling && this.rolled <= 0 && this.safe <= 0 && !him.climbing && Math.abs(him.x - q.x) < COPY.hits && Math.abs(him.y - q.y) < COPY.tall;
+      if (hit) { this.rolled = COPY.roll; this.safe = COPY.roll + COPY.safe; this.count.oofs++; }
+      out.push({ what: 'landed', k: q.k, x, y: q.y, f: q.f, hit, more: this.todo.length > 0 });
+    }
+    return out;
+  }
+  private move(dt: number, him: CopyHim) {
+    // (how high he was off the floor then)
+    const high = this.then().air ? Math.max(0, this.ground(this.then().x) - this.then().y) : 0;
+    const H = this.hand, R = this.row, m = this.then(), q = this.todo[0], left = q ? q.at - this.t : Infinity, by = (v: number, to: number, most: number) => v + Math.max(-most, Math.min(most, to - v));
+    // it goes to the place itself, whoever stands there: as he came to it
+    if (left < COPY.goes) {
+      const x = q.k === 'punch' ? q.x + q.f * COPY.fist : q.x, share = dt / (left + dt);
+      H.x += (x - H.x) * share;
+      H.f = q.f;
+      H.act = q.k;
+      H.k = 1 - Math.max(0, left) / COPY.goes;
+      // (a hop: as high as he was himself)
+      H.y += (q.y - H.y) * share;
+      H.up = q.k === 'hop' ? Math.max(high, by(H.up, this.off ? Math.sin(Math.PI * Math.min(1, H.k)) * 110 : 0, COPY.lift * dt)) : by(H.up, 0, COPY.lift * dt);
+      return;
+    }
+    // (a moment with its fist or its fingers where they landed)
+    if (this.t - this.landedAt < 0.3) return;
+    H.f = m.f;
+    if (m.climb && R.vine) {
+      // hand over hand beside him
+      H.act = 'climb';
+      H.x = by(H.x, R.vine.x - COPY.beside, COPY.pace * dt);
+      const was = H.y;
+      H.y = by(H.y, m.y, COPY.pace * dt); H.up = by(H.up, 0, COPY.lift * dt);
+      H.walk += Math.abs(H.y - was) * 0.06;
+      return;
+    }
+    H.act = 'walk'; H.k = 0;
+    // beside him, on the side it is on; with no room there, on the other, over his head
+    const lo = R.x0 + 34, hi = R.x1 - 34, side = H.x < him.x ? -1 : 1;
+    let to = m.x;
+    if (Math.abs(to - him.x) < COPY.beside) { to = him.x + side * COPY.beside; if (to < lo || to > hi) to = him.x - side * COPY.beside; }
+    to = Math.max(lo, Math.min(hi, to));
+    const over = (to - him.x) * (H.x - him.x) < 0 || Math.abs(H.x - him.x) < COPY.beside - 6;
+    H.up = by(H.up, Math.max(over ? COPY.over : 0, high), COPY.lift * dt);
+    // (it does not go through him: up first)
+    const next = by(H.x, to, COPY.pace * dt);
+    if (!over || H.up > COPY.over * 0.8 || Math.abs(next - him.x) >= COPY.beside - 1 || Math.abs(next - him.x) > Math.abs(H.x - him.x)) { H.walk += Math.abs(next - H.x) * 0.045; H.x = next; }
+    H.y = by(H.y, this.ground(H.x), 600 * dt);
+  }
+  /** how much of its breath is left on the next thing it does (0..1), or null */
+  get print(): number | null { const q = this.todo[0]; return q ? Math.max(0, (q.at - this.t) / this.breath) : null; }
+}

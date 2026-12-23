@@ -1,0 +1,184 @@
+/**
+ * pieces/copyHandPiece — THE GIANT WHOSE HAND DOES WHAT HE DID (copyHand.ts; SCOUT-W7's w7-10-minute.txt; ENG-W7DIG), only the minute before the fight: it hurts nobody, nothing is won and
+ * nothing lost. Its breath is seen three ways on the frame he does something: one finger goes up, the eyes go wide, his print glows on the floor and burns down in exactly one breath; and it
+ * is heard (audio/stoneBreath.ts, ENG-W6MUD's): one breath in, however many things he does in it, out as the last of them lands. NAMED STAND-INS, code-drawn, for a gray toy.
+ */
+import { sound } from '../audio.ts';
+import { breathNow } from '../faceStone.ts';
+import { COPY, CopyHand, type CopyRow } from '../copyHand.ts';
+import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
+
+const C = { hall: '#2b2f38', post: '#323742', far: '#525966', body: '#5d6470', brow: '#6d7582', ink: '#3a3f49', dark: '#23262d', eye: '#ffd98a', glint: '#fff6dc', floor: '#777f8c', edge: '#9aa2ae', slab: '#a0a8b4', hand: '#8b93a0', arm: '#737c89', arm2: '#5c6470', moss: '#6f8069', dust: '#c3c9d2', vine: '#7f9468', leaf: '#94ab78' } as const;
+/** one voice, whatever he does in it */
+const VOICE = 'golem';
+interface Dust { x: number; y: number; vx: number; vy: number; t: number; r: number }
+/** a small random of its own: the same dust every time */
+const some = (n: number) => { const q = Math.sin(n * 91.7) * 43758.5; return q - Math.floor(q); };
+
+export class CopyHandPiece implements StagePiece {
+  readonly kind = 'copyHand';
+  readonly layers: readonly PieceLayer[] = ['world', 'front'];
+  /** its breath is heard (the toy's switch) */
+  static breathes = true;
+  /** the sheet's open question, for the toy: a hop is remembered where he took off */
+  static off = false;
+  readonly it: CopyHand;
+  /** eyes wide (0..1), the hall shaking (px), the word over his head (s) */
+  private wide = 0;
+  private jolt = 0;
+  private oof = 0;
+  private roll = { vx: 0, up: false };
+  private dust: Dust[] = [];
+  private seed = 1;
+  /** what was done and what came of it, for the play log: [s, what] */
+  readonly told: Array<{ t: number; what: string }> = [];
+
+  constructor(private readonly row: CopyRow, easy: boolean, host: PieceHost) {
+    // (what one stands on in the room: its floor, and whatever low thing lies on it)
+    const low = host.platforms.filter((q) => q.type === 'solid' && !q.broken && q.y > row.floor - 60 && q.y <= row.floor && q.x + q.width > row.x0 && q.x < row.x1).map((q) => ({ x0: q.x, x1: q.x + q.width, y: q.y }));
+    this.it = new CopyHand(row, breathNow(easy), (x) => low.reduce((a, q) => (x >= q.x0 && x <= q.x1 ? Math.min(a, q.y) : a), row.floor), CopyHandPiece.off);
+  }
+
+  step(dt: number, host: PieceHost) {
+    const p = host.player, it = this.it, ev = it.step(dt, { x: p.x, y: p.y, facing: p.facing, grounded: p.grounded, climbing: !!p.climbing, vy: p.vy, swings: host.swings ?? 0 });
+    this.wide = Math.max(0, this.wide - dt * 0.8);
+    this.jolt = Math.max(0, this.jolt - dt * 22);
+    this.oof = Math.max(0, this.oof - dt);
+    for (const e of ev) {
+      if (e.what === 'heard') { this.wide = 1; this.told.push({ t: it.t, what: e.k }); }
+      else if (e.what === 'landed') this.lands(e, host);
+    }
+    // THE BREATH: in, on its clock, till a tenth of a second before the next thing lands; done two things close together, it goes on and never begins over
+    const q = it.todo[0];
+    if (q && CopyHandPiece.breathes) sound.breathIn(VOICE, 1 - (q.at - it.t) / it.breath, q.at - it.t, 0);
+    // (on his back he goes where he was sent, and his thumb does nothing)
+    if (it.rolled > 0) {
+      if (this.roll.up) { this.roll.up = false; host.toss?.(430, this.roll.vx); p.isDoubleJumping = true; p.somersaultAngle = 0; }
+      p.vx = p.grounded && it.rolled < COPY.roll - 0.15 ? 0 : this.roll.vx;
+      if (p.grounded && it.rolled < COPY.roll - 0.15) p.ducking = true;
+    }
+    for (const d of this.dust) { d.t -= dt; d.x += d.vx * dt; d.vy += 700 * dt; d.y += d.vy * dt; if (d.y > this.row.floor - 3) { d.y = this.row.floor - 3; d.vy *= -0.2; d.vx *= 0.5; } }
+    if (this.dust.length) this.dust = this.dust.filter((d) => d.t > 0);
+  }
+  private lands(e: { k: 'hop' | 'punch'; x: number; y: number; f: 1 | -1; hit: boolean; more: boolean }, host: PieceHost) {
+    const R = this.row, hop = e.k === 'hop', p = host.player;
+    this.told.push({ t: this.it.t, what: `the hand ${hop ? 'hops' : 'punches'}` });
+    if (CopyHandPiece.breathes && !e.more) sound.breathOut(VOICE, 0);
+    // (a hop shakes all of the hall, and it comes down out of the roof: more than anything he can do)
+    host.shake(hop ? 0.75 : 0.3);
+    this.jolt = hop ? 13 : 5;
+    sound.playRock();
+    if (hop) { sound.playLand(1); sound.playCrumble(); } else sound.playHitImpact(true);
+    const puff = (n: number, make: (k: number) => Dust) => { for (let k = 0; k < n; k++) this.dust.push(make(k)); };
+    if (hop) {
+      puff(10, (k) => ({ x: e.x + (k - 4.5) * 11, y: e.y - 5, vx: (k - 4.5) * 46, vy: -90 - 60 * (k % 3), t: 0.8, r: 5 }));
+      puff(22, () => { const s = this.seed++; return { x: R.x0 + some(s) * (R.x1 - R.x0), y: R.floor - 620 + some(s + 0.4) * 260, vx: 0, vy: 40 + some(s + 0.7) * 160, t: 1.5, r: 2.5 + some(s + 0.2) * 4 }; });
+    } else puff(6, (k) => ({ x: e.x + e.f * 34, y: e.y - 44, vx: e.f * (40 + 24 * k), vy: -70 + 34 * k, t: 0.5, r: 4 }));
+    if (e.hit) {
+      const away = p.x < e.x || e.x > R.x1 - 100 ? -1 : 1, to = p.x + away * 110 < R.x0 + 30 ? 1 : p.x + away * 110 > R.x1 - 30 ? -1 : away;
+      this.roll = { vx: to * 200, up: true };
+      this.oof = 1.2;
+      sound.playHitImpact(false);
+      this.told.push({ t: this.it.t, what: 'Oof!' });
+    }
+  }
+  respawn() { sound.cutBreath(); }
+  exit() { sound.cutBreath(); }
+
+  draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
+    ctx.save();
+    ctx.lineCap = ctx.lineJoin = 'round';
+    if (layer === 'world') this.drawHall(ctx, host); else { this.drawHand(ctx); this.drawFront(ctx, host); }
+    ctx.restore();
+  }
+  private drawHall(ctx: CanvasRenderingContext2D, host: PieceHost) {
+    const R = this.row, F = R.floor, v = host.view, x0 = v.x - 60, w = v.w / Math.min(1, v.zoom) + 160, y0 = v.y - 60, h = v.h / Math.min(1, v.zoom) + 160, mid = (R.x0 + R.x1) / 2, it = this.it, t = it.t;
+    ctx.fillStyle = C.hall; ctx.fillRect(x0, y0, w, h);
+    ctx.fillStyle = C.post; for (let k = -6; k < 12; k++) ctx.fillRect(R.x0 + k * 110 - 30, y0, 34, F - y0);
+    // the giant, all of him that there is room for: shaken with the hall
+    ctx.save();
+    ctx.translate(mid + Math.sin(t * 90) * this.jolt * 0.5, F + Math.cos(t * 70) * this.jolt * 0.4);
+    const round = (x: number, y: number, ww: number, hh: number, r: number, f: string, o?: string) => { ctx.fillStyle = f; ctx.beginPath(); ctx.roundRect(x, y, ww, hh, r); ctx.fill(); if (o) { ctx.strokeStyle = o; ctx.lineWidth = 2; ctx.stroke(); } };
+    round(-200, -180, 400, 180, 50, C.far, C.ink);
+    round(-158, -480, 316, 330, 46, C.body, C.ink);
+    round(-136, -412, 272, 40, 16, C.brow);
+    // (his eyes go with his hand, and wide the moment he has seen something)
+    const wide = Math.max(this.wide, 0.35), look = Math.max(-1, Math.min(1, (it.hand.x - mid) / 170)), shut = it.awake > 0 || it.todo.length ? 1 : 0.55;
+    for (const s of [-1, 1]) {
+      ctx.fillStyle = C.dark; ctx.beginPath(); ctx.ellipse(s * 70, -330, 40, (17 + wide * 13) * shut, 0, 0, 7); ctx.fill();
+      ctx.fillStyle = C.eye; ctx.beginPath(); ctx.ellipse(s * 70 + look * 13, -330 + (1 - wide) * 3, 13 + wide * 3, (13 + wide * 3) * shut, 0, 0, 7); ctx.fill();
+      ctx.fillStyle = C.glint; ctx.beginPath(); ctx.arc(s * 70 + look * 13, -331, 4.5, 0, 7); ctx.fill();
+    }
+    ctx.fillStyle = C.brow; ctx.beginPath(); ctx.moveTo(-17, -318); ctx.lineTo(17, -318); ctx.lineTo(30, -252); ctx.lineTo(-30, -252); ctx.fill();
+    // (his smile: a little wider each time)
+    const m = Math.min(1, 0.15 + it.count.copied * 0.09);
+    ctx.strokeStyle = C.dark; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(-52 - m * 22, -222 - m * 12); ctx.quadraticCurveTo(0, -214 + m * 26, 52 + m * 22, -222 - m * 12); ctx.stroke();
+    ctx.fillStyle = C.moss; ctx.beginPath(); ctx.ellipse(-90, -414, 40, 8, 0, 0, 7); ctx.ellipse(70, -476, 60, 9, 0, 0, 7); ctx.fill();
+    ctx.restore();
+    // the room: its floor, what lies on it, the vine on its wall
+    ctx.fillStyle = C.floor; ctx.fillRect(x0, F, w, h);
+    ctx.fillStyle = C.edge; ctx.fillRect(x0, F, w, 5);
+    for (const q of host.platforms) if (q.type === 'solid' && !q.broken && q.y < F && q.x < R.x1 && q.x + q.width > R.x0) { ctx.fillStyle = C.slab; ctx.beginPath(); ctx.moveTo(q.x - 10, q.y + q.height); ctx.lineTo(q.x + 3, q.y); ctx.lineTo(q.x + q.width - 3, q.y); ctx.lineTo(q.x + q.width + 10, q.y + q.height); ctx.fill(); }
+    ctx.fillStyle = C.post; ctx.fillRect(x0, y0, R.x0 - x0, F - y0 + 5); ctx.fillRect(R.x1, y0, x0 + w - R.x1, F - y0 + 5);
+    ctx.fillStyle = C.ink; ctx.fillRect(R.x0 - 6, y0, 6, F - y0); ctx.fillRect(R.x1, y0, 6, F - y0);
+    if (R.vine) {
+      const { x, high } = R.vine;
+      ctx.strokeStyle = C.vine; ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(x, F); for (let y = 0; y <= high; y += 20) ctx.lineTo(x + Math.sin(y * 0.06) * 4, F - y); ctx.stroke();
+      ctx.fillStyle = C.leaf; for (let y = 18; y < high; y += 30) for (const s of [-1, 1]) { ctx.beginPath(); ctx.ellipse(x + s * 12, F - y - (s > 0 ? 12 : 0), 10, 5, s * 0.5, 0, 7); ctx.fill(); }
+    }
+    // HIS PRINTS: each burns down for exactly one breath, and when it is out the hand is there
+    for (const q of it.prints) {
+      const k = Math.max(0, (q.at - it.t) / it.breath), px = q.k === 'punch' ? q.x + q.f * COPY.fist : q.x;
+      ctx.strokeStyle = C.eye; ctx.lineWidth = 5; ctx.globalAlpha = 0.95; ctx.beginPath(); ctx.ellipse(px, q.y + 8, 9 + 36 * k, 3 + 8 * k, 0, 0, 7); ctx.stroke();
+      ctx.globalAlpha = 0.35; ctx.fillStyle = C.eye; ctx.beginPath(); ctx.ellipse(px, q.y + 8, 9 + 36 * k, 3 + 8 * k, 0, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
+    }
+  }
+  private drawHand(ctx: CanvasRenderingContext2D) {
+    const it = this.it, H = it.hand, R = this.row, F = R.floor, mid = (R.x0 + R.x1) / 2, a = H.x, b = H.y - H.up, f = H.f;
+    const line = (p: ReadonlyArray<readonly [number, number]>, w: number, c: string) => { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); p.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.stroke(); };
+    const both = (p: ReadonlyArray<readonly [number, number]>, w: number, c: string) => { line(p, w + 4, C.ink); line(p, w, c); };
+    const round = (x: number, y: number, w: number, h: number, r: number) => { ctx.fillStyle = C.hand; ctx.strokeStyle = C.ink; ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.fill(); ctx.stroke(); };
+    const l = a < mid ? -1 : 1, sh = [mid + l * 190, F - 158 + (b - F) * 0.2] as const;
+    if (it.awake <= 0) {
+      // palm up on the floor, as it lay in 7-6: four fingers loosely open
+      both([[a + 34, b - 16], [a + 104, b - 40], sh], 34, C.arm);
+      round(a - 40, b - 26, 80, 24, 11);
+      for (let k = 0; k < 4; k++) both([[a - 34 + k * 5, b - 14], [a - 66 + k * 4, b - 20 - k * 4], [a - 78 + k * 7, b - 36 - k * 5]], 10, C.hand);
+      both([[a + 14, b - 22], [a - 6, b - 40]], 12, C.hand);
+      return;
+    }
+    // (turning over and up: it comes up out of that)
+    const rise = it.awake * it.awake * (3 - 2 * it.awake), up = 92 * rise + 16 * (1 - rise);
+    both([[a, b - up], [a + l * 34, (b + F) / 2 - 146 + (F - b) * 0.1], sh], 38, C.arm); line([[a + l * 34, (b + F) / 2 - 146 + (F - b) * 0.1], sh], 34, C.arm2); line([[a, b - up], [a + l * 34, (b + F) / 2 - 146 + (F - b) * 0.1]], 34, C.arm);
+    if (H.act === 'punch' && H.k > 0) {
+      const back = (1 - H.k) * 62, p = a - f * back, y = b - 44 - (1 - H.k) * 34;
+      round(p - 38, y - 35, 76, 68, 20);
+      for (let k = 0; k < 3; k++) line([[p + f * 12, y - 16 + k * 18], [p + f * 34, y - 16 + k * 18]], 3, C.ink);
+      return;
+    }
+    if (H.act === 'climb') {
+      // (hand over hand: two fingers on the vine's side, one after the other)
+      const s = Math.sin(H.walk) * 14, to = R.vine ? R.vine.x - a - 12 : 60;
+      for (const [k, d] of [[0, s], [1, -s]] as const) both([[a + 16, b - 66 + k * 16], [a + to * 0.6, b - 84 + k * 30 + d], [a + to, b - 74 + k * 30 + d]], 14, C.hand);
+      round(a - 34, b - 100, 66, 58, 19);
+    } else {
+      const w = Math.sin(H.walk) * 13;
+      for (const [q, h] of [[a - 9 + w, -9], [a + 11 - w, 11]] as const) both([[a + h, b - 58 * rise], [q, b - 28 * rise], [q + f * 3, b - 6]], 15, C.hand);
+      round(a - 33, b - 50 * rise - 52, 66, 52, 19);
+    }
+    // ONE FINGER UP: it will remember that
+    if (it.finger < 0.7) both([[a + f * 26, b - 84], [a + f * 33, b - 134]], 14, '#b3bac5'); else both([[a + f * 24, b - 72], [a + f * 42, b - 62]], 13, C.hand);
+  }
+  private drawFront(ctx: CanvasRenderingContext2D, host: PieceHost) {
+    ctx.fillStyle = C.dust;
+    for (const d of this.dust) { ctx.globalAlpha = Math.min(1, d.t * 2); ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, 7); ctx.fill(); }
+    ctx.globalAlpha = 1;
+    if (this.oof > 0) {
+      const p = host.player, x = Math.max(this.row.x0 + 50, Math.min(this.row.x1 - 50, p.x)), y = p.y - 128;
+      ctx.fillStyle = '#fffdf2'; ctx.beginPath(); ctx.roundRect(x - 36, y - 30, 72, 34, 14); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(x - 8, y + 2); ctx.lineTo(x + 8, y + 2); ctx.lineTo(x, y + 13); ctx.fill();
+      ctx.fillStyle = C.dark; ctx.font = "700 20px 'Outfit', sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText('Oof!', x, y - 6);
+    }
+  }
+}
+export const COPY_HAND_PIECE: PieceKind = { id: 'copyHand', start: (stage, host) => (stage.copies ? new CopyHandPiece(stage.copies, host.easy, host) : null) };
