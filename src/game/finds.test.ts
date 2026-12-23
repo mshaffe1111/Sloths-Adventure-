@@ -6,6 +6,7 @@ import type { PatienceSpot } from './patience.ts';
 import { generateAllLevels } from './worldsData.ts';
 import { generateStage, setLayoutVariant } from './stageGenerator.ts';
 import { validateStage } from './levelCheck.ts';
+import { plainFindFaults, type PlainStage } from './plainFindRule.ts';
 
 const levels = generateAllLevels();
 
@@ -63,6 +64,16 @@ test('each find sits in its own stage, on ground the player can reach, clear of 
       continue;
     }
     const c = f.c!;
+    if ((c as { plain?: true }).plain) {
+      // (A RULE ADDED FOR ONE FIND, the lead's design ruling, 12-23: 6-6's feather lies in plain sight, for there the danger hides it and not a fern. It proves more
+      //  than a ferned one, on both settings: plainFindRule.ts. That it is fetched from the flag and brought to the light is played in directLevel66.test.ts)
+      for (const s of ['normal', 'easy'] as const) {
+        const st = generateStage(l, s), own = stageFinds(st)[0].c!;
+        assert.equal(own.hidden, false, `${l.id} ${s}: no fern, and none said`);
+        assert.deepEqual(plainFindFaults(st as unknown as PlainStage, own, s === 'easy'), [], `${l.id} ${s}`);
+      }
+      continue;
+    }
     assert.equal(c.hidden, expected.kind !== 'note' && expected.kind !== 'snail', `${l.id}: a fern hides it, unless it is a note or the snail`);
     const plat = stage.platforms.find((p) => p.type === 'solid' && c.x >= p.x && c.x <= p.x + p.width && Math.abs(p.y - (c.y + 26)) < 1);
     assert.ok(plat, `${l.id}: the find stands on a solid platform`);
@@ -115,4 +126,29 @@ test('the bonus token opens only when all 30 are found, and is never stored or h
   assert.deepEqual(withFind([], BONUS_FIND.id), [], 'it is never added to the found list');
   assert.deepEqual(parseFinds(JSON.stringify({ v: 1, found: [BONUS_FIND.id, 'w1_note'] })), ['w1_note']);
   for (let w = 1; w <= 10; w++) for (let m = 1; m <= 10; m++) assert.notEqual(findForStage(w, m)?.id, BONUS_FIND.id);
+});
+
+test('exactly one find in the whole game lies in plain sight by the mark: 6-6\'s feather. The next one needs a ruling of its own', () => {
+  for (const s of ['normal', 'easy'] as const) {
+    const marked = levels.flatMap((l) => stageFinds(generateStage(l, s)).filter((f) => (f.c as { plain?: true } | undefined)?.plain).map((f) => `${l.id} ${f.findId}`));
+    assert.deepEqual(marked, ['6-6 w6_pocket'], s);
+  }
+});
+
+test('planted: the mark on a find on dry ground, in lit water, too far from the light, out of sight, or by the door is refused, each for its own reason', () => {
+  for (const s of ['normal', 'easy'] as const) {
+    const easy = s === 'easy', st = generateStage(levels.find((l) => l.id === '6-6' && !l.secret)!, s) as unknown as PlainStage, c = stageFinds(st as never)[0].c! as unknown as { x: number; y: number };
+    const w = st.openWater!.find((q) => c.x > q.x0 && c.x < q.x1)!, faults = (at: { x: number; y: number }, on: PlainStage = st) => plainFindFaults(on, at, easy);
+    assert.deepEqual(faults(c), [], s);
+    const one = (bad: string[], why: RegExp, what: string) => { assert.ok(bad.some((q) => why.test(q)), `${s}: ${what}: ${bad.join('; ') || 'nothing said'}`); };
+    one(faults({ x: c.x, y: w.y - 40 }), /not under water/, 'over the water');
+    one(faults({ x: st.spawnX + 600, y: 740 }), /not under water/, 'on dry ground');
+    one(faults({ x: w.lights![0].x, y: c.y }), /nothing endangers him/, 'in the light');
+    one(faults(c, { ...st, openWater: st.openWater!.map((q) => (q === w ? { ...q, kind: 'clear' as const, lights: undefined } : q)) }), /nothing endangers him/, 'in clear water');
+    one(faults(c, { ...st, openWater: st.openWater!.map((q) => (q === w ? { ...q, lights: [{ ...q.lights![0], r: 200 }] } : q)) }), /from the light and back/, 'far from the light');
+    one(faults(c, { ...st, openWater: st.openWater!.map((q) => (q === w ? { ...q, lights: [] } : q)) }), /for ever/, 'with no light at all');
+    one(faults(c, { ...st, platforms: [] }), /does not see it/, 'with nowhere to see it from');
+    one(faults({ x: c.x, y: w.bed - 4 }), /does not see it/, 'on the bed');
+    one(faults(c, { ...st, exitTotemX: c.x + 200 }), /start or the exit/, 'by the door');
+  }
 });

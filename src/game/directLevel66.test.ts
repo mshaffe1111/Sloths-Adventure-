@@ -115,7 +115,10 @@ test('a swimmer who brought Flicker takes the feather under the isle, and is bac
   for (const s of SETTINGS) played(s, () => {
     const c = MARKS_66[s].pools.b[0], f = all(s, 'finds')[0];
     const g = new RealPlay('6-6', 1), find = () => (g.e as unknown as { collectibles?: Array<{ findId?: string; collected?: boolean }> }).collectibles?.find((q) => q.findId === 'w6_pocket') ?? (g as unknown as { collectibles?: Array<{ findId?: string; collected?: boolean }> }).collectibles?.find((q) => q.findId === 'w6_pocket');
-    g.stand(c - 100, 770);
+    // (from the last flag before the pool: he walks to its lip, stands till Flicker has lit it, and goes)
+    const flag = Math.max(...all(s, 'flags').map((q) => q.x).filter((x) => x < c));
+    g.stand(flag, 770);
+    for (let i = 0; i < 200 && g.p.x < c - 60; i++) g.frame({ right: true });
     for (let i = 0; i < 130; i++) g.frame({});
     const hp = g.p.hp; let got = false;
     for (let i = 0; i < 500 && !(got && g.p.x < c + 1180); i++) {
