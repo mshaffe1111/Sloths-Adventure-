@@ -1,8 +1,0 @@
-none 6-83 upright {"frames":2090,"W":2300,"H":4240,"tall":true,"canvas":[780,1688]}
-patch 6-83 upright {"frames":2090,"W":2300,"H":4240,"tall":true,"canvas":[780,1688]}
-storey 6-83 upright {"frames":2090,"W":2300,"H":4240,"tall":true,"canvas":[780,1688]}
-band 6-83 upright {"frames":2090,"W":2300,"H":4240,"tall":true,"canvas":[780,1688]}
-upright none 6-83 x1: middle 21.3 p95 37.8 worst 80.9 ms (2100 frames, every one drawn at 780x1688@q0) | over 33.4: 165 | over 50: 22 | over 85: 0 | to none: 1.000x middle, 1.000x p95
-upright patch 6-83 x1: middle 19.8 p95 33.8 worst 57.2 ms (2100 frames, every one drawn at 780x1688@q0) | over 33.4: 109 | over 50: 8 | over 85: 0 | to none: 0.930x middle, 0.894x p95
-upright storey 6-83 x1: middle 16.7 p95 31.5 worst 64 ms (2100 frames, every one drawn at 780x1688@q0) | over 33.4: 74 | over 50: 6 | over 85: 0 | to none: 0.784x middle, 0.833x p95
-upright band 6-83 x1: middle 15.7 p95 27.8 worst 55.1 ms (2100 frames, every one drawn at 780x1688@q0) | over 33.4: 31 | over 50: 1 | over 85: 0 | to none: 0.737x middle, 0.735x p95

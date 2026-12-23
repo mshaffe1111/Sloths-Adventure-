@@ -1,7 +1,0 @@
-on c51139a609e9804fa3fd803723f5944271e0f701
-clean: 0 red; 
-a wet hold never lets go: 2 red;   error: |-     The expression evaluated to a falsy value: 
-an arm goes across the other: 2 red;   error: |-     The expression evaluated to a falsy value: 
-the pull reaches no further: 3 red;   error: |-     small upright ordinary 
-the pull is not needed: 2 red;   error: 'the second does'   code: 'ERR_ASSERTION' 
-a wall nobody gets up is laid: 1 red;   error: 'Missing expected exception.'   code: 'ERR_ASSERTION' 
