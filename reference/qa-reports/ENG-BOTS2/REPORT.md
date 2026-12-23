@@ -1,3 +1,23 @@
+# ENG-BOTS2, 12-23: is Easy harder than Normal anywhere in World 5? Read by the shared hand (written 9:28 AM ET)
+
+The lead's reading job after DIRECT-59's find. Nothing built. Tables and the scripts (way, job, trace, rooms59): `easy-by-hand/`. The hand's habits are guesses; layout 1; the ways the grown-up bot took, not every side road.
+
+| level | read on | Easy harder than Normal | child over 20 in 100 on Easy |
+|---|---|---|---|
+| 5-1 to 5-4 | live ba83039a1 | nowhere the hand can read | none over 20 (5-1, x 5,802 to 6,056: 20, Normal 29) |
+| 5-5 | DIRECT-55's | not read here | |
+| 5-6 | d5b222095 | nowhere | none |
+| 5-7 | join 59bb735ce, camp exit 82696be27 | ordinary hand only, x 2,420 to 2,230 (12 against 0) | x 1,637 to 1,842: 27 (47). Camp exit x 820: ordinary 25, child 19 (41, 23) |
+| 5-8 | join 59bb735ce | nowhere | x 13,650: 35 (58); x 17,933: 22 (40) |
+| 5-9 | 076c47cbd | ordinary hand only, room 8 (11 against 2) | rooms 12: 35 (50), 7: 28 (46), 8: 24 (40), all by the lit petal |
+
+Found on the way: 158e9af52 did not build 5-9 on Easy; cured by DIRECT-59 in 076c47cbd (CHECKED).
+
+NOT READ, so not proved fair on Easy: chairs and soft seats (5-1, 5-2, 5-9), butlers, pours, creeps and trolley rides (5-6, 5-9), climbs, nets, steam and lianas (5-1 to 5-4, 5-7, 5-9), 5-4's sung leaves, 5-8's dark flower and great flower.
+Open, the lead's to rule: on Easy, firm or longer-lit petals in 5-9's rooms 7, 8 and 12.
+
+---
+
 # ENG-BOTS2, 12-23 morning: Dot's view with two flights at once (written 8:03 AM ET)
 
 `w5/j8/2-dots-view.patch`, cut on the join's 0aaf516d3 (engine: pieces/showPiece.ts, and dotShow.test.ts). When he runs on to the next spot while Dot is still out from the last, she flew the new flight and the view framed the old one's landing. The two were picked apart; now the flight she flies gives the view its landing. Found by DIRECT-55.

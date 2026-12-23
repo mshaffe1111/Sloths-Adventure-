@@ -1,0 +1,145 @@
+Live main ba83039a1, hand version 1, layout 1: sure / ordinary (150 goes) / child (300). f-l-x = the child's falls, comes down lower, got nowhere. 'way s' = the same two floors on both settings.
+5-1 N way n 5080,1125>6065,1040 5 | 0 0 29 | f-l-x 0 86 0 {'leap 5': 86} 
+5-1 E way e 5089,1125>6056,1040 5 | 0 0 20 | f-l-x 0 61 0 {'leap 5': 61} 
+5-1 E way e 12460,630>13670,915 3 | 0 0 0 | f-l-x 0 0 0 {} 
+5-1 E way s 12460,630>13072,663 1 | 0 0 30 | f-l-x 91 0 0 {'leap 1': 91} 
+5-1 N way n 12460,630>13310,915 3 | 0 14 47 | f-l-x 140 0 0 {'leap 1': 140} 
+5-1 N way s 12460,630>13072,663 1 | 0 17 48 | f-l-x 143 0 0 {'leap 1': 143} 
+5-1 E way e 16390,1050>16820,1010 1 | 0 0 5 | f-l-x 15 0 0 {'leap 1': 15} 
+5-1 N way n 16390,1050>16820,1010 1 | 0 17 17 | f-l-x 50 0 0 {'leap 1': 50} 
+5-1 E way e 17730,1010>18100,915 1 | 0 4 9 | f-l-x 27 0 0 {'leap 1': 27} 
+5-1 N way n 17730,1010>18100,915 1 | 0 11 18 | f-l-x 55 0 0 {'leap 1': 55} 
+5-1 E way e 24784,620>25089,650 2 | 0 35 24 | f-l-x 0 0 71 {'leap 2': 71} 
+5-1 N way n 24784,620>25098,650 3 | 0 0 0 | f-l-x 0 0 0 {} 
+5-2 E way e 7810,664>8823,664 5 | 0 20 42 | f-l-x 0 0 127 {'leap 5': 68, 'leap 3': 59} 
+5-2 N way n 7810,664>9125,660 7 | 0 17 39 | f-l-x 0 0 118 {'leap 5': 68, 'leap 3': 50} 
+5-2 E way e 9400,604>10955,920 5 | 6 23 41 | f-l-x 0 0 123 {'leap 2': 102, 'leap 4': 21} 
+5-2 N way n 9850,660>10955,920 5 | 0 0 0 | f-l-x 0 0 0 {} 
+5-2 E way e 14228,1106>14390,1020 1 | 100 100 100 | f-l-x 0 300 0 {'leap 1': 300} 
+5-2 E way e 17125,984>17970,1060 5 | 0 0 0 | f-l-x 0 0 0 {} 
+5-2 E way e 19025,1060>19535,1190 2 | 60 65 61 | f-l-x 0 0 184 {'leap 1': 184} 
+5-2 N way n 19057,1060>20304,1190 4 | 59 59 61 | f-l-x 0 0 183 {'leap 1': 183} 
+5-2 E way e 20603,1106>20765,1030 2 | 0 1 3 | f-l-x 0 0 8 {'leap 1': 8} 
+5-2 N way n 20782,1190>20832,980 3 | 0 0 12 | f-l-x 0 37 0 {'leap 2': 37} 
+5-3 N way n 9729,843>10438,853 2 | 0 0 0 | f-l-x 0 0 0 {} 
+5-3 N way n 9729,845>10757,830 4 | 100 5 9 | f-l-x 0 0 27 {'leap 2': 27} 
+5-3 N way n 10412,853>10093,908 1 | 0 0 0 | f-l-x 0 0 0 {} 
+5-3 E way e 22995,785>23501,731 3 | 67 67 65 | f-l-x 0 0 196 {'leap 1': 66, 'leap 2': 130} 
+5-3 N way n 22995,785>23501,731 3 | 0 0 0 | f-l-x 0 0 0 {} 
+5-3 E way e 26157,429>27841,323 13 | 11 0 0 | f-l-x 0 0 0 {} 
+5-3 N way n 26157,429>27841,323 8 | 0 0 21 | f-l-x 64 0 0 {'leap 7': 54, 'leap 8': 10} 
+5-3 E way s 27432,583>27652,441 1 | 0 0 0 | f-l-x 0 0 0 {} 
+5-3 N way s 27432,583>27652,441 1 | 0 0 20 | f-l-x 61 0 0 {'leap 1': 61} 
+5-4 E way e 2640,915>3250,1000 1 | 59 37 19 | f-l-x 0 0 56 {'leap 1': 56} 
+5-4 E way s 2640,915>3250,1000 1 | 59 37 19 | f-l-x 0 0 56 {'leap 1': 56} 
+5-4 N way n 2640,915>3250,1000 1 | 24 13 7 | f-l-x 0 0 22 {'leap 1': 22} 
+5-4 N way s 2640,915>3250,1000 1 | 24 13 7 | f-l-x 0 0 22 {'leap 1': 22} 
+5-4 E way e 3560,795>4163,710 4 | 0 0 2 | f-l-x 0 5 0 {'leap 2': 3, 'leap 3': 2} 
+5-4 N way n 3560,795>4163,710 4 | 0 0 13 | f-l-x 0 38 0 {'leap 3': 29, 'leap 2': 8, 'leap 4': 1} 
+5-4 E way e 8933,690>9536,605 4 | 3 7 11 | f-l-x 0 32 0 {'leap 1': 27, 'leap 3': 5} 
+5-4 N way n 8933,690>9536,605 4 | 3 7 14 | f-l-x 42 0 0 {'leap 1': 23, 'leap 3': 16, 'leap 2': 1, 'leap 4': 2} 
+5-4 E way e 10649,662>11338,1200 6 | 100 100 100 | f-l-x 0 300 0 {'leap 1': 300} 
+5-4 N way n 10649,662>11338,1200 6 | 100 100 100 | f-l-x 300 0 0 {'leap 1': 300} 
+5-4 E way e 11858,745>11993,590 1 | 0 0 7 | f-l-x 0 21 0 {'leap 1': 21} 
+5-4 E way e 11858,745>12198,1310 2 | 100 100 94 | f-l-x 0 0 283 {'leap 2': 283} 
+5-4 N way n 11858,745>11993,590 1 | 0 1 11 | f-l-x 0 34 0 {'leap 1': 34} 
+5-4 E way e 12188,1310>12138,1200 1 | 0 0 29 | f-l-x 0 0 88 {'leap 1': 88} 
+5-4 E way e 12202,526>12508,578 3 | 100 100 100 | f-l-x 0 300 0 {'leap 1': 300} 
+5-4 N way n 12202,526>12614,604 4 | 100 100 100 | f-l-x 0 300 0 {'leap 1': 300} 
+5-4 E way e 12262,1136>12800,1115 5 | 100 100 100 | f-l-x 0 300 0 {'leap 1': 300} 
+5-4 N way n 12262,1136>12800,1115 5 | 100 100 100 | f-l-x 300 0 0 {'leap 1': 300} 
+5-4 E way e 12676,861>12138,840 5 | 100 100 100 | f-l-x 0 300 0 {'leap 1': 300} 
+5-4 N way n 12676,861>12138,840 5 | 100 100 100 | f-l-x 300 0 0 {'leap 1': 300} 
+5-4 N way n 14075,587>14285,632 1 | 0 0 0 | f-l-x 0 0 0 {} 
+5-4 E way e 14615,417>14775,752 1 | 0 0 0 | f-l-x 0 0 0 {} 
+5-4 N way n 14725,632>16631,512 7 | 100 100 100 | f-l-x 245 0 54 {'leap 1': 289, 'leap 2': 7, 'leap 6': 1, 'leap 5': 1, 'leap 3': 1} 
+5-4 E way e 14925,752>16631,512 9 | 0 4 37 | f-l-x 0 112 0 {'leap 9': 6, 'leap 6': 101, 'leap 3': 2, 'leap 2': 3} 
+
+The quick pass, child, 100 goes, only what missed 3 or more:
+5-1 N 5080,1125>6065,1040 5 leaps c 31% f0 l31 x0 {'leap 5': 31}
+5-1 N 12460,630>13310,915 3 leaps c 50% f50 l0 x0 {'leap 1': 50}
+5-1 N 16390,1050>16820,1010 1 leaps c 17% f17 l0 x0 {'leap 1': 17}
+5-1 N 17730,1010>18100,915 1 leaps c 14% f14 l0 x0 {'leap 1': 14}
+5-1 E 5089,1125>6056,1040 5 leaps c 20% f0 l20 x0 {'leap 5': 20}
+5-1 E 16390,1050>16820,1010 1 leaps c 3% f3 l0 x0 {'leap 1': 3}
+5-1 E 17730,1010>18100,915 1 leaps c 12% f12 l0 x0 {'leap 1': 12}
+5-1 E 24784,620>25089,650 2 leaps c 26% f0 l0 x26 {'leap 2': 26}
+5-2 N 7810,664>9125,660 7 leaps c 42% f0 l0 x42 {'leap 5': 24, 'leap 3': 18}
+5-2 N 14370,1190>14420,970 2 leaps c 98% f0 l4 x94 {'leap 1': 94, 'leap 2': 4}
+5-2 N 17155,984>17285,1040 3 leaps c 100% f0 l0 x100 {'leap 3': 76, 'leap 2': 24}
+5-2 N 17690,1040>18547,1060 3 leaps c 6% f6 l0 x0 {'leap 3': 6}
+5-2 N 19057,1060>20304,1190 4 leaps c 60% f0 l0 x60 {'leap 1': 60}
+5-2 N 20782,1190>20832,980 3 leaps c 14% f0 l14 x0 {'leap 2': 14}
+5-2 N 21932,980>22314,752 2 leaps c 100% f0 l0 x100 {'leap 1': 100}
+5-2 E 7810,664>8823,664 5 leaps c 49% f0 l0 x49 {'leap 5': 29, 'leap 3': 20}
+5-2 E 9400,604>10955,920 5 leaps c 42% f0 l0 x42 {'leap 2': 36, 'leap 4': 6}
+5-2 E 14228,1106>14390,1020 1 leaps c 100% f0 l100 x0 {'leap 1': 100}
+5-2 E 19025,1060>19535,1190 2 leaps c 62% f0 l0 x62 {'leap 1': 62}
+5-3 N 9729,845>10757,830 4 leaps c 5% f0 l0 x5 {'leap 2': 5}
+5-3 N 15580,941>16176,849 2 leaps c 4% f4 l0 x0 {'leap 1': 4}
+5-3 N 17262,771>17497,771 1 leaps c 5% f5 l0 x0 {'leap 1': 5}
+5-3 N 21594,675>22020,765 2 leaps c 5% f5 l0 x0 {'leap 1': 5}
+5-3 N 26157,429>27841,323 8 leaps c 24% f24 l0 x0 {'leap 7': 22, 'leap 8': 2}
+5-3 E 10103,908>10757,830 4 leaps c 100% f0 l0 x100 {'leap 3': 100}
+5-3 E 22995,785>23501,731 3 leaps c 66% f0 l0 x66 {'leap 1': 23, 'leap 2': 43}
+5-4 N 2640,915>3250,1000 1 leaps c 7% f0 l0 x7 {'leap 1': 7}
+5-4 N 3560,795>4163,710 4 leaps c 15% f0 l15 x0 {'leap 3': 11, 'leap 2': 4}
+5-4 N 4733,800>5985,690 7 leaps c 10% f0 l10 x0 {'leap 3': 10}
+5-4 N 6573,690>7223,605 7 leaps c 6% f5 l1 x0 {'leap 3': 1, 'leap 6': 1, 'leap 2': 4}
+5-4 N 8933,690>9536,605 4 leaps c 12% f12 l0 x0 {'leap 1': 7, 'leap 3': 4, 'leap 2': 1}
+5-4 N 10649,662>11338,1200 6 leaps c 100% f100 l0 x0 {'leap 1': 100}
+5-4 N 12262,1136>12800,1115 5 leaps c 100% f100 l0 x0 {'leap 1': 100}
+5-4 N 12676,861>12138,840 5 leaps c 100% f100 l0 x0 {'leap 1': 100}
+5-4 N 11858,745>11993,590 1 leaps c 12% f0 l12 x0 {'leap 1': 12}
+5-4 N 12202,526>12614,604 4 leaps c 100% f0 l100 x0 {'leap 1': 100}
+5-4 N 14725,632>16631,512 7 leaps c 99% f80 l0 x19 {'leap 1': 98, 'leap 2': 1}
+5-4 E 2640,915>3250,1000 1 leaps c 14% f0 l0 x14 {'leap 1': 14}
+5-4 E 6573,690>7223,605 7 leaps c 3% f0 l3 x0 {'leap 3': 1, 'leap 5': 1, 'leap 6': 1}
+5-4 E 8933,690>9536,605 4 leaps c 12% f0 l12 x0 {'leap 1': 11, 'leap 3': 1}
+5-4 E 10649,662>11338,1200 6 leaps c 100% f0 l100 x0 {'leap 1': 100}
+5-4 E 12262,1136>12800,1115 5 leaps c 100% f0 l100 x0 {'leap 1': 100}
+5-4 E 12676,861>12138,840 5 leaps c 100% f0 l100 x0 {'leap 1': 100}
+5-4 E 11858,745>12198,1310 2 leaps c 90% f0 l0 x90 {'leap 2': 90}
+5-4 E 12188,1310>12138,1200 1 leaps c 32% f0 l0 x32 {'leap 1': 32}
+5-4 E 11858,745>11993,590 1 leaps c 5% f0 l5 x0 {'leap 1': 5}
+5-4 E 12202,526>12508,578 3 leaps c 100% f0 l100 x0 {'leap 1': 100}
+5-4 E 13865,557>14415,417 5 leaps c 100% f0 l0 x100 {'leap 1': 100}
+5-4 E 14925,752>16631,512 9 leaps c 36% f0 l36 x0 {'leap 9': 1, 'leap 6': 33, 'leap 3': 2}
+
+Leaps found on one setting's way only, tried on the other:
+5-1 (12460, 630, 13072, 663) his way on normal 50% of 100 | same floors on easy 32% f32 l0 x0
+5-1 (25156, 619, 25098, 650) his way on normal 0% of 100 | same floors on easy 23% f0 l0 x23
+5-1 (6227, 1040, 6475, 1040) his way on easy 0% of 100 | same floors on normal 5% f0 l5 x0
+5-1 (6818, 1040, 7040, 1007) his way on easy 0% of 100 | same floors on normal 7% f0 l0 x7
+5-2 (14370, 1190, 14263, 1106) his way on normal 94% of 100 | same floors on easy 86% f0 l0 x86
+5-2 (16890, 1040, 16992, 984) his way on normal 0% of 100 | same floors on easy 5% f0 l0 x5
+5-2 (17458, 956, 17285, 1040) his way on normal 100% of 76 | same floors on easy 100% f0 l0 x100
+5-2 (17690, 1040, 17635, 956) his way on normal 0% of 100 | same floors on easy 6% f0 l0 x6
+5-2 (17935, 954, 18547, 1060) his way on normal 6% of 100 | same floors on easy 0% f0 l0 x0
+5-2 (20782, 1190, 20675, 1106) his way on normal 0% of 100 | same floors on easy 100% f0 l0 x100
+5-2 (21932, 980, 22118, 866) his way on normal 100% of 100 | same floors on easy no floor at 22118,866
+5-2 (22118, 866, 22314, 752) his way on normal ? | same floors on easy no floor at 22118,866
+5-2 (9452, 626, 9593, 548) his way on easy 36% of 100 | same floors on normal 15% f0 l0 x15
+5-2 (9780, 576, 10182, 576) his way on easy 9% of 64 | same floors on normal 0% f0 l0 x0
+5-3 (10250, 880, 10438, 918) his way on normal 5% of 100 | same floors on easy 100% f0 l0 x100
+5-3 (27432, 583, 27652, 441) his way on normal 22% of 100 | same floors on easy 0% f0 l0 x0
+5-3 (10425, 854, 10560, 894) his way on easy 100% of 100 | same floors on normal 100% f0 l0 x100
+5-3 (22995, 785, 23085, 901) his way on easy 23% of 100 | same floors on normal no floor at 23085,901
+5-3 (23085, 901, 23307, 731) his way on easy 56% of 77 | same floors on normal no floor at 23085,901
+5-3 (26212, 504, 26282, 578) his way on easy 0% of 100 | same floors on normal no floor at 26282,578
+5-3 (26282, 578, 26352, 653) his way on easy 0% of 100 | same floors on normal no floor at 26282,578
+5-3 (27466, 571, 27520, 488) his way on easy 0% of 100 | same floors on normal no floor at 27520,488
+5-3 (27520, 488, 27728, 406) his way on easy 0% of 100 | same floors on normal no floor at 27520,488
+5-4 (12508, 578, 12614, 604) his way on normal ? | same floors on easy 100% f0 l100 x0
+5-4 (14725, 632, 15035, 688) his way on normal 98% of 100 | same floors on easy 19% f0 l0 x19
+5-4 (11914, 648, 12198, 1310) his way on easy 90% of 100 | same floors on normal no floor at 12198,1310
+5-4 (12188, 1310, 12138, 1200) his way on easy 32% of 100 | same floors on normal no floor at 12188,1310
+5-4 (13865, 557, 13951, 517) his way on easy 100% of 100 | same floors on normal 100% f0 l0 x100
+5-4 (13951, 517, 14073, 471) his way on easy ? | same floors on normal 100% f0 l0 x100
+5-4 (14073, 471, 14195, 425) his way on easy ? | same floors on normal 100% f0 l100 x0
+5-4 (14195, 425, 14317, 379) his way on easy ? | same floors on normal 100% f100 l0 x0
+5-4 (14317, 379, 14415, 417) his way on easy ? | same floors on normal 100% f0 l100 x0
+5-4 (15493, 657, 15645, 586) his way on easy 0% of 98 | same floors on normal 24% f24 l0 x0
+5-4 (15645, 586, 15699, 515) his way on easy 34% of 98 | same floors on normal 0% f0 l0 x0
+5-4 (15860, 456, 16171, 507) his way on easy 0% of 65 | same floors on normal no floor at 16171,507
+5-4 (16171, 507, 16631, 512) his way on easy 2% of 65 | same floors on normal no floor at 16171,507
