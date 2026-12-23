@@ -26,7 +26,7 @@ test('the breath is one number a setting, changed while it runs, and Easy is nev
   setBreath(null);
 });
 
-for (const [s, b] of ALL) test(`stone 1, ${s}, a breath of ${b} s: heard on the next frame, one breath, up ${FACE_ROW.one.rise}, 2 s at the top, back, shut; asked again it answers again`, () => {
+for (const [s, b] of ALL) test(`stone 1, ${s}, a breath of ${b} s: heard on the next frame, one breath, up ${FACE_ROW.rise}, 2 s at the top, back, shut; asked again it answers again`, () => {
   const { sim, piece } = toy(s, b), r = piece.runs[0], slab = sim.platforms.find((q) => q.id === piece.rows[0].ask)!;
   run(sim, { right: true }, () => sim.e.standingOnId === slab.id);
   assert.equal(r.phase, 'shut');
@@ -42,11 +42,11 @@ for (const [s, b] of ALL) test(`stone 1, ${s}, a breath of ${b} s: heard on the 
   assert.ok(Math.abs(sim.t - heard - b) <= DT * 1.5, `it moved ${(sim.t - heard).toFixed(3)} s after it heard him`);
   assert.equal(faceLook(r).light, 1, 'the light has arrived');
   const up = run(sim, {}, () => r.phase === 'rest');
-  assert.ok(Math.abs(up - FACE_ROW.one.rise / FACE.speed) < 0.1, `up in ${up.toFixed(2)} s`);
+  assert.ok(Math.abs(up - FACE_ROW.rise / FACE.speed) < 0.1, `up in ${up.toFixed(2)} s`);
   assert.equal(sim.e.standingOnId, slab.id, 'he rode it');
-  assert.ok(Math.abs(sim.p.y - (FACE_ROW.floor - FACE_ROW.one.rise)) < 1);
-  run(sim, { right: true }, () => sim.p.x > FACE_ROW.one.x + 160);
-  assert.ok(Math.abs(sim.p.y - (FACE_ROW.floor - FACE_ROW.one.rise)) < 1, 'on the ledge');
+  assert.ok(Math.abs(sim.p.y - (FACE_ROW.floor - FACE_ROW.rise)) < 1);
+  run(sim, { right: true }, () => sim.p.x > FACE_ROW.one + 160);
+  assert.ok(Math.abs(sim.p.y - (FACE_ROW.floor - FACE_ROW.rise)) < 1, 'on the ledge');
   run(sim, {}, () => r.phase === 'shut');
   assert.equal(slab.y, FACE_ROW.floor);
   assert.equal(faceLook(r).open, 0);
@@ -74,11 +74,11 @@ test('trodden on again while it thinks it blinks once and the breath does not st
 
 test('the double jump does not reach the ledge without the stone', () => {
   const { sim } = toy('normal', 2);
-  sim.stand(FACE_ROW.one.x + 30, FACE_ROW.floor);
+  sim.stand(FACE_ROW.one + 30, FACE_ROW.floor);
   let top = 0;
   sim.frame({ press: true, jump: true });
   for (let i = 0; i < 40; i++) { sim.frame({ right: true, jump: true, press: i === 9 }); top = Math.max(top, FACE_ROW.floor - sim.p.y); }
-  assert.ok(top > 150 && top < FACE_ROW.one.rise, `he rose ${Math.round(top)}`);
+  assert.ok(top > 150 && top < FACE_ROW.rise, `he rose ${Math.round(top)}`);
 });
 
 test('a stone coming up beside him moves him aside: he is never in it', () => {
@@ -94,5 +94,5 @@ test('a stone coming up beside him moves him aside: he is never in it', () => {
 });
 
 test('the toy lays on both settings', () => {
-  for (const s of ['normal', 'easy'] as const) assert.equal(buildThreadFixtureStage(threadFixtureLevel(FACE_TOY), s).faces?.length, 1);
+  for (const s of ['normal', 'easy'] as const) assert.equal(buildThreadFixtureStage(threadFixtureLevel(FACE_TOY), s).faces?.length, 4);
 });

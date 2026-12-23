@@ -1,6 +1,6 @@
 /**
  * Stills of THE STONES WITH A FACE (ENG-W7FACE; direct/faceHarness.ts) on the real page at phone size, upright 390x844 and sideways 844x390, 2x:
- *   node tools/engine/faceshoot.mjs <out dir> <scene: one|two|three> [port] [easy]
+ *   node tools/engine/faceshoot.mjs <out dir> <scene: one|two|three|peek> [port] [easy]
  * (w5hshoot.mjs's harness.) Each shot's line: his place and every stone's state.
  */
 import { spawn } from 'node:child_process';
@@ -44,7 +44,7 @@ const till = async (h, i, phase, t = 0, cap = 8000) => {
 const SCENES = {
   async one(h) {
     const st = state(h);
-    await h.stand(470, 900, 1500);
+    await h.stand(470, 1000, 1500);
     await h.shot('1a-shut', st);
     await h.page.keyboard.down('ArrowRight');
     await till(h, 0, 'breath');
@@ -64,6 +64,69 @@ const SCENES = {
     await h.page.keyboard.up('ArrowRight');
     await till(h, 0, 'back', 0.6);
     await h.shot('1g-going-back', st);
+  },
+  async two(h) {
+    const st = state(h), kb = h.page.keyboard, on = () => h.read(() => window.__engine().standingOnId === window.__engine().pieces.find((q) => q.kind === 'face').rows[1].stone);
+    await h.stand(1360, 1000, 1500);
+    await h.shot('2a-shut', st);
+    await kb.down('ArrowRight');
+    await till(h, 1, 'breath');
+    await kb.up('ArrowRight');
+    await h.step(34);
+    await h.shot('2b-heard-both', st);
+    await kb.down('ArrowRight');
+    await h.step(120);
+    await kb.down('ArrowUp');
+    await h.step(200);
+    await kb.up('ArrowUp');
+    await till(h, 1, 'breath', 0.8);
+    await h.shot('2c-breath-hopping', st);
+    for (let i = 0; i < 60 && !(await on()); i++) await h.step(34);
+    await kb.up('ArrowRight');
+    await till(h, 1, 'move', 0.5);
+    await h.shot('2d-moving', st);
+    await till(h, 1, 'rest', 0.3);
+    await h.shot('2e-rest', st);
+    // trodden on without asking: it looks back at the one he should ask
+    await till(h, 1, 'shut', 0, 20000);
+    await h.stand(1800, 1000, 100);
+    await h.stand(1720, 1000, 200);
+    await kb.down('ArrowRight');
+    for (let i = 0; i < 60 && !(await h.read(() => window.__engine().pieces.find((q) => q.kind === 'face').runs[1].peek > 0)); i++) await h.step(34);
+    await kb.up('ArrowRight');
+    await h.step(350);
+    await h.shot('2f-peek-back', st);
+  },
+  async three(h) {
+    const st = state(h), kb = h.page.keyboard;
+    await h.stand(2480, 1000, 1500);
+    await h.shot('3a-shut', st);
+    await kb.down('ArrowRight');
+    await till(h, 2, 'breath');
+    await h.step(34);
+    await h.shot('3b-A-heard', st);
+    await kb.down('ArrowUp');
+    await h.step(200);
+    for (let i = 0; i < 30 && (await h.read(() => window.__engine().player.x)) < 2745; i++) await h.step(34);
+    await kb.up('ArrowUp');
+    await kb.up('ArrowRight');
+    await till(h, 3, 'breath');
+    await h.step(34);
+    await h.shot('3c-B-heard', st);
+    await kb.down('ArrowRight');
+    for (let i = 0; i < 40 && (await h.read(() => window.__engine().player.x)) < 2905; i++) await h.step(34);
+    await kb.up('ArrowRight');
+    await till(h, 2, 'move', 0.7);
+    await h.shot('3d-A-moving', st);
+    await till(h, 2, 'rest', 0.05);
+    await h.shot('3e-A-up-B-coming', st);
+    for (let i = 0; i < 60 && (await h.read(() => window.__engine().pieces.find((q) => q.kind === 'face').runs[3].up)) < 200; i++) await h.step(34);
+    await h.shot('3f-B-level', st);
+    await kb.down('ArrowRight');
+    for (let i = 0; i < 40 && (await h.read(() => window.__engine().player.x)) < 3060; i++) await h.step(34);
+    await kb.up('ArrowRight');
+    await till(h, 3, 'rest', 0.3);
+    await h.shot('3g-B-up', st);
   },
 };
 

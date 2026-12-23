@@ -7,10 +7,10 @@ import { FACE, type FaceLook } from './faceStone.ts';
 
 const INK = '#26262b', EDGE = '#5b5b63', BODY = '#9a9aa2', TOP = '#c9c9cf', RAISED = '#b4b4bc', LIGHT = '#fffbe8';
 /** the face's parts from the block's top middle (px): its eyes (their middle, their radius: an open eye is 2r wide), brow, cheeks, mouth */
-export const FACE_PARTS = { eyeX: 27, eyeY: 42, eyeR: 12, browY: 22, cheekX: 38, cheekY: 63, mouthY: 74 } as const;
+export const FACE_PARTS = { eyeX: 27, eyeY: 43, eyeR: 16, browY: 17, cheekX: 38, cheekY: 67, mouthY: 75 } as const;
 
-function eye(ctx: CanvasRenderingContext2D, x: number, y: number, open: number) {
-  const r = FACE_PARTS.eyeR;
+function eye(ctx: CanvasRenderingContext2D, x: number, y: number, open: number, start: number, gx: number, gy: number) {
+  const r = FACE_PARTS.eyeR + 3 * start;
   if (open <= 0.02) {
     // (shut: a line)
     ctx.strokeStyle = INK;
@@ -29,6 +29,11 @@ function eye(ctx: CanvasRenderingContext2D, x: number, y: number, open: number) 
   ctx.beginPath();
   ctx.arc(x, y, r - 4, 0, Math.PI * 2);
   ctx.fill();
+  // (the pupil: it looks AT him)
+  ctx.fillStyle = INK;
+  ctx.beginPath();
+  ctx.arc(x + gx * 6, y + gy * 6, 5, 0, Math.PI * 2);
+  ctx.fill();
   if (open < 0.98) {
     // (the lids: a stone lid down from the brow and a smaller one up from the cheek)
     const gap = 2 * r * open, over = (2 * r - gap) * 0.65, under = 2 * r - gap - over;
@@ -40,9 +45,11 @@ function eye(ctx: CanvasRenderingContext2D, x: number, y: number, open: number) 
   }
 }
 
-/** a stone with a face: its top's left at (x, y), `w` wide, its pillar drawn down to `foot` (the floor it stands out of, or its own foot) */
-export function drawFaceStone(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, foot: number, look: FaceLook) {
+/** a stone with a face: its top's left at (x, y), `w` wide, its pillar drawn down to `foot` (the floor it stands out of, or its own foot);
+ *  `at`: what its eyes look at (him, or for a peek the stone he should ask) */
+export function drawFaceStone(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, foot: number, look: FaceLook, at: { x: number; y: number }) {
   const h = Math.max(FACE.h, foot - y), mid = x + w / 2, P = FACE_PARTS, s = look.swell;
+  const ax = at.x - mid, ay = at.y - (y + P.eyeY), far = Math.max(1, Math.hypot(ax, ay)), gx = ax / far, gy = ay / far;
   ctx.fillStyle = EDGE;
   ctx.fillRect(x, y, w, h);
   ctx.fillStyle = BODY;
@@ -59,9 +66,9 @@ export function drawFaceStone(ctx: CanvasRenderingContext2D, x: number, y: numbe
     ctx.ellipse(mid + d * (P.cheekX + 2 * s), y + P.cheekY, 11 + 5 * s, 8 + 5 * s, 0, 0, Math.PI * 2);
     ctx.fill();
   }
-  const by = y + P.browY - 3 * s + 5 * look.strain, bh = 9 + 4 * s;
+  const by = y + P.browY - 3 * s - 5 * look.start + 7 * look.strain, bh = 9 + 4 * s;
   ctx.fillStyle = EDGE;
-  ctx.fillRect(mid - 46, by + bh - 1, 92, 3);
+  ctx.fillRect(mid - 48, by + bh - 1, 92, 3);
   ctx.fillStyle = TOP;
   ctx.fillRect(mid - 46 - 2 * s, by, 92 + 4 * s, bh);
   // the nose
@@ -72,8 +79,8 @@ export function drawFaceStone(ctx: CanvasRenderingContext2D, x: number, y: numbe
   ctx.lineTo(mid + 10, y + 64);
   ctx.lineTo(mid - 10, y + 64);
   ctx.fill();
-  eye(ctx, mid - P.eyeX, y + P.eyeY, look.open);
-  eye(ctx, mid + P.eyeX, y + P.eyeY, look.open);
+  eye(ctx, mid - P.eyeX, y + P.eyeY, look.open, look.start, gx, gy);
+  eye(ctx, mid + P.eyeX, y + P.eyeY, look.open, look.start, gx, gy);
   // the mouth: a line at rest, a small round one as it breathes in, tight as it strains
   ctx.fillStyle = INK;
   ctx.beginPath();
