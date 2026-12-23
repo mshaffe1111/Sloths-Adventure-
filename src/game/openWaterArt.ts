@@ -653,14 +653,28 @@ export function drawClearFront(ctx: CanvasRenderingContext2D, r: OpenWaterRow, b
   const a = Math.max(v.x0, r.x0), b = Math.min(v.x1, r.x1);
   if (b <= a) return;
   // (down to each bed's sand: the earth under a shelf is not under water)
-  ctx.fillStyle = 'rgba(58, 150, 150, 0.2)';
+  ctx.fillStyle = veilNow();
   for (const q of beds) {
     const l = Math.max(a, q.w0), e = Math.min(b, q.w1);
     const top = Math.max(q.top ?? 0, r.y + 4);
     if (e > l) ctx.fillRect(l, top, e - l, Math.min(v.y1, q.y + 8) - top);
   }
-  const bob = Math.sin(time * 1.1) * 1.4;
-  tile(ctx, 'clearTop', a, b, r.y - 9 + bob, WATER_FRAMES.clearTop.h, Math.sin(time * 0.45) * 22 + time * 6);
+  clearTop(ctx, r, a, b, time);
+}
+/** the water's own thin colour over what is in it: by day, or the hour's (skyHours.ts) */
+const veilNow = (): string => { const h = skyHour(); return h ? thin(h.clear[2], 0.2) : 'rgba(58, 150, 150, 0.2)'; };
+const clearTop = (ctx: CanvasRenderingContext2D, r: OpenWaterRow, a: number, b: number, time: number) => tile(ctx, 'clearTop', a, b, r.y - 9 + Math.sin(time * 1.1) * 1.4, WATER_FRAMES.clearTop.h, Math.sin(time * 0.45) * 22 + time * 6);
+/** behind the ground, on from where it ends over him: the same veil and the same top in under a bank whose face leans back from its lip (`l`, `r`: which ends lie at
+ *  one). Without them both stopped in an upright line a hand short of the earth (DIRECT-63) */
+export function drawClearEnds(ctx: CanvasRenderingContext2D, r: OpenWaterRow, beds: readonly Bed[], time: number, v: WaterView, at: { l: boolean; r: boolean }) {
+  for (const [on, x0, x1, q] of [[at.l, r.x0 - UNDER_BANK, r.x0, beds.find((b) => b.w0 <= r.x0 + 1)], [at.r, r.x1, r.x1 + UNDER_BANK, beds.findLast((b) => b.w1 >= r.x1 - 1)]] as const) {
+    const a = Math.max(v.x0, x0), b = Math.min(v.x1, x1);
+    if (!on || b <= a) continue;
+    ctx.fillStyle = veilNow();
+    const foot = Math.min(v.y1, (q?.y ?? r.bed) + 8);
+    if (foot > r.y + 4) ctx.fillRect(a, r.y + 4, b - a, foot - r.y - 4);
+    clearTop(ctx, r, a, b, time);
+  }
 }
 
 /** over everything in it: gray water, or the gray part of a muddied one, from a to b */
