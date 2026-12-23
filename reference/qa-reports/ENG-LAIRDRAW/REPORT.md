@@ -3,6 +3,8 @@
 **State, 12-22, evening: 5-8's frame is DONE. Hash `e73124f92e969a2ac867d4e959b82315a185a767`** (one commit of mine on J6.1 `d314d640e` with ENG-LIGHT's `953fa9228` merged in, whose stamp it uses). Given to ENG-W5JOIN.
 This branch's tip only carries that commit and this report: **do not merge the tip**, the files of line A in it are J6.1's.
 
+**12-23: one more commit, `f6bf2c2d0182904b4e9f50101f382a6046c6fe21`, on the join's `7d381621b`, for J7.1.** The Seamstress's small knitting sheet (f307c9e29) had no name the stages knew, so it stayed for the rest of World 5 and animalsGo.test b was rightly red. It has a name now (`creatureAnim.ts` makeCreatureAnim `key`), and goes two stages after her. The test asks about that sheet, and is red again with the name taken away.
+
 **FIRST THING TO WATCH AT THE JOIN: memory.** 5-8 upright, coming from 5-6 and 5-7, holds 594 MB of the 650 ceiling (578 without my commit). Whatever else is joined, measure 5-8 upright again after it (`held.mjs`, 5-6,5-7,5-8, sharpness 2; my two runs are `logs/frame/held-before.txt` and `held-after.txt`). If it must come down: the flowers' three kept pools of light are the 16 MB (`w5MoonLook.ts` POOLS).
 
 **State of the hash (the lead, 12-22):** it waits for release B, with two notes: ENG-LIGHT's 953fa9228 is inside it, and the eight red 5-5 test files are J6.1's own.
@@ -46,6 +48,7 @@ Middle place against 4-3, sideways / upright: 5-5 1.14 / 1.06, 5-6 1.06 / 0.83, 
 6. Named, not to start: 1-10's picture count, shrunk sheets of 3-10 and 4-10, 7-10's debris.
 
 ## Found, not mine
+- World 8's fruitbat-fly, w8roost (both) and w8c sheets have no such name either (`batArt.ts`): by the code they stay until the world changes. READ, not measured.
 `engine.ts:1387` and App.tsx both set `window.__engine`; `w5Backdrop.ts` names 5-4's set by its number; stageSheets loads every genFoe for an unknown stage.
 
 ## Learned
