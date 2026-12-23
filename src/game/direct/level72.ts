@@ -9,13 +9,13 @@
  *   THE SECOND WALL storeys 7 to 16, harder by looking and never by finer thumbs: the sides changed, stones that cross the water, the noses on 12 and 15; on 15 the stone has to be asked first
  *   THE TOP         the great bird
  *
- * NOT REGISTERED YET (registry.ts): played as the toy 7-92 (`?fixture=climb`, `window.__play('7-92')`; as a page `build.py --toy climb`) till the great bird is in.
+ * NOT REGISTERED YET (registry.ts): played as the toy 7-52 (`?fixture=climb`, `window.__play('7-52')`; as a page `build.py --toy climb`) till the great bird is in.
  */
 import type { Beat, DirectLayout, DirectLevel, Floor, Setting } from './lay.ts';
 import type { ClimbRow, StonePlace } from '../climbStones.ts';
 
 /** its toy, till it is registered */
-export const WALL_TOY_72 = '7-92';
+export const WALL_TOY_72 = '7-52';
 export const WORDS_72 = { goal: "Climb the old wall. Don't get comfortable.", bless: 'Bless you.' } as const;
 /** a wall's parts (px): the shaft; the wall behind it; the plank at the end of a stair, the foothold half way up each rise, a doorway; how thick a floor and a beam are; the sleepy stone's time in the wall (s) */
 export const WALL_72 = { shaft: 420, wall: 26, plank: 72, peg: 44, door: 132, floor: 20, beam: 16, sleepy: 0.8, face: 140, petal: 48 } as const;
@@ -24,8 +24,9 @@ export const WALL_72 = { shaft: 420, wall: 26, plank: 72, peg: 44, door: 132, fl
 type At = readonly [number, number];
 /** a storey: how high; its stones in their one order [middle from the shaft's left side, px over its floor]; the beams of its stair (odd: in at the far end, out at the near one); over which stones a petal
  *  hangs; on which beams a bird sleeps at the far end; a nose: its middle, how high its ledge is, how high it throws him over the floor, and the petals over it */
-export interface Storey { h: number; stones: readonly At[]; beams: number; petals?: readonly number[]; birds?: readonly number[]; nose?: { x: number; over: number; up: number; small?: number; petals: readonly At[] }; flag?: true; heart?: true }
+export interface Storey { h: number; stones: readonly At[]; beams: number; petals?: readonly number[]; birds?: readonly number[]; nose?: { x: number; over: number; up: number; small?: number; petals: readonly At[] }; flag?: true; heart?: true; /** how wide the stair's room is (px; ROOM_72): as narrow as it can be with the stair still a third longer than the stones for the quickest thumb there is (water/cheat.mjs, 12-23) */ room?: number }
 const RIGHT: readonly At[] = [[285, 82], [378, 165], [285, 248]], FIVE: readonly At[] = [...RIGHT, [378, 330], [285, 412]], left = (l: readonly At[]): At[] => l.map(([x, h]) => [WALL_72.shaft - x, h]);
+export const ROOM_72 = 540;
 export const FIRST_WALL: readonly Storey[] = [
   { h: 330, stones: RIGHT, beams: 1 },
   { h: 330, stones: [[378, 82], [285, 165], [378, 248]], beams: 1, petals: [1], birds: [0] },
@@ -36,26 +37,27 @@ export const FIRST_WALL: readonly Storey[] = [
   { h: 420, stones: [], beams: 0, nose: { x: 210, over: 70, up: 490, petals: [[170, 70], [210, 280], [210, 350]] } },
 ];
 export const SECOND_WALL: readonly Storey[] = [
-  { h: 330, stones: left(RIGHT), beams: 1, petals: [1] },
-  { h: 660, stones: [[378, 82], [255, 165], [130, 248], [45, 330], [165, 412], [290, 495], [378, 577]], beams: 3, petals: [2, 4], birds: [1] },
-  { h: 495, stones: left(FIVE), beams: 3, petals: [2, 4], birds: [0] },
+  { h: 330, stones: left(RIGHT), beams: 1, room: 395, petals: [1] },
+  { h: 660, stones: [[378, 82], [255, 165], [130, 248], [45, 330], [165, 412], [290, 495], [378, 577]], beams: 3, room: 640, petals: [2, 4], birds: [1] },
+  { h: 495, stones: left(FIVE), beams: 3, room: 530, petals: [2, 4], birds: [0] },
   // (six stones, so nobody's turn above it changes: it came in when the engine counted the level at 1:53 without the bird, 12-23)
-  { h: 577, stones: [[50, 82], [170, 165], [290, 248], [378, 330], [265, 412], [140, 495]], beams: 3, petals: [3, 5], birds: [1] },
-  { h: 495, stones: FIVE, beams: 3, petals: [1, 4], birds: [0, 2], flag: true },
-  { h: 600, stones: [], beams: 3, birds: [1], nose: { x: 290, over: 70, up: 670, small: 0.72, petals: [[260, 300], [260, 400], [260, 500]] }, heart: true },
-  { h: 495, stones: [[378, 82], [265, 165], [140, 248], [265, 330], [378, 412]], beams: 3, petals: [2, 4], birds: [2] },
-  { h: 495, stones: [[50, 82], [170, 165], [290, 248], [378, 330], [265, 412]], beams: 3, petals: [1, 3], birds: [1], flag: true },
+  { h: 577, stones: [[50, 82], [170, 165], [290, 248], [378, 330], [265, 412], [140, 495]], beams: 3, room: 590, petals: [3, 5], birds: [1] },
+  { h: 495, stones: FIVE, beams: 3, room: 400, petals: [1, 4], birds: [0, 2], flag: true },
+  { h: 600, stones: [], beams: 3, room: 380, birds: [1], nose: { x: 290, over: 70, up: 670, small: 0.72, petals: [[260, 300], [260, 400], [260, 500]] }, heart: true },
+  { h: 495, stones: [[378, 82], [265, 165], [140, 248], [265, 330], [378, 412]], beams: 3, room: 465, petals: [2, 4], birds: [2] },
+  { h: 495, stones: [[50, 82], [170, 165], [290, 248], [378, 330], [265, 412]], beams: 3, room: 530, petals: [1, 3], birds: [1], flag: true },
   // THE CRUX: the stone at 82 is the one that comes out at 430, and only once he has trodden on it. The sneeze takes him to 490, 22 short of the stone at 512: at 530 one lean took him past the whole question
-  { h: 677, stones: [[378, 82], [378, 512], [285, 595], [295, 430]], beams: 3, petals: [1, 3], birds: [0], nose: { x: 260, over: 70, up: 490, small: 0.7, petals: [] }, heart: true },
-  { h: 825, stones: [[50, 82], [170, 165], [290, 248], [378, 330], [265, 412], [140, 495], [265, 577], [378, 660], [265, 742]], beams: 5, petals: [1, 3, 5, 7], birds: [0, 3], flag: true },
+  { h: 677, stones: [[378, 82], [378, 512], [285, 595], [295, 430]], beams: 3, room: 600, petals: [1, 3], birds: [0], nose: { x: 260, over: 70, up: 490, small: 0.7, petals: [] }, heart: true },
+  { h: 825, stones: [[50, 82], [170, 165], [290, 248], [378, 330], [265, 412], [140, 495], [265, 577], [378, 660], [265, 742]], beams: 5, room: 650, petals: [1, 3, 5, 7], birds: [0, 3], flag: true },
 ];
 
-export interface WallAt { /** the stair room's far side, the wall behind the shaft, the shaft's two sides */ stair: number; wall: number; x0: number; x1: number; /** the floors, lowest first; the last is the top */ ys: number[]; places: StonePlace[]; beams: Array<{ k: number; i: number; x0: number; x1: number; y: number }>; pegs: Array<{ k: number; x: number; y: number }>; /** where a small bird sleeps */ birds: Array<{ x: number; y: number; x0: number; x1: number }> }
-/** where everything of a wall stands: its shaft's left side at x0, its foot at `base`, its stair's room so wide */
-export function wallAt(storeys: readonly Storey[], x0: number, base: number, room: number): WallAt {
-  const T = WALL_72, wall = x0 - T.wall, stair = wall - room, W: WallAt = { stair, wall, x0, x1: x0 + T.shaft, ys: [base], places: [], beams: [], pegs: [], birds: [] };
+export interface WallAt { /** the far side of its widest stair room, the wall behind the shaft, the shaft's two sides */ far: number; wall: number; x0: number; x1: number; /** the floors, lowest first; the last is the top */ ys: number[]; places: StonePlace[]; beams: Array<{ k: number; i: number; x0: number; x1: number; y: number }>; pegs: Array<{ k: number; x: number; y: number }>; /** where a small bird sleeps */ birds: Array<{ x: number; y: number; x0: number; x1: number }> }
+export const widest = (l: readonly Storey[]): number => Math.max(...l.map((q) => (q.beams ? q.room ?? ROOM_72 : 0)));
+/** where everything of a wall stands: its shaft's left side at x0, its foot at `base` */
+export function wallAt(storeys: readonly Storey[], x0: number, base: number): WallAt {
+  const T = WALL_72, wall = x0 - T.wall, W: WallAt = { far: wall - widest(storeys), wall, x0, x1: x0 + T.shaft, ys: [base], places: [], beams: [], pegs: [], birds: [] };
   storeys.forEach((s, k) => {
-    const y = W.ys[k], n = s.beams;
+    const y = W.ys[k], n = s.beams, stair = wall - (s.room ?? ROOM_72);
     W.places.push(...s.stones.map(([x, h]) => ({ x: x0 + x, y: y - h })));
     // (each beam leaves a gap at one end, by turns: he walks the whole width for every rise. In every gap, half way, a foothold)
     for (let i = 0; i < n; i++) {
@@ -75,10 +77,16 @@ function layWall(storeys: readonly Storey[], W: WallAt, turn: number): Laid {
   const T = WALL_72, out: Laid = { floors: [], beams: [], petals: [], flags: [], hearts: [], climbStones: [], noses: [], birds: [] };
   let n = 0;
   storeys.forEach((s, k) => {
-    const y = W.ys[k], up = W.ys[k + 1];
+    const y = W.ys[k], up = W.ys[k + 1], stair = W.wall - (s.room ?? ROOM_72);
     // the floor over it: before the wall a thin one, he comes up through it; over the stair it holds his head, but for the plank at the near end
     out.floors.push(slab(W.x0, W.x1, up, T.floor));
-    if (s.beams) { out.beams.push({ x0: W.stair, x1: W.wall - T.plank, y: up, thick: T.beam }); out.floors.push(slab(W.wall - T.plank, W.wall, up, T.floor)); }
+    if (s.beams) { out.beams.push({ x0: stair, x1: W.wall - T.plank, y: up, thick: T.beam }); out.floors.push(slab(W.wall - T.plank, W.wall, up, T.floor)); }
+    // (a room narrower than the widest: old wall beyond it. The lowest leaves the way in open under it)
+    if (s.beams && stair > W.far) {
+      const deep = s.h - (k ? 0 : T.door + 24);
+      out.floors.push(slab(W.far, stair, up, deep));
+      if (!k) out.beams.push({ x0: W.far, x1: stair, y: up + deep, thick: 24 });
+    }
     // the wall: a door at every floor, and whole over it (an open window behind the last foothold took him out of it and down the storey)
     if (s.beams || storeys[k - 1]?.beams) out.beams.push({ x0: W.wall, x1: W.x0, y: up, thick: s.h - T.door });
     for (const i of s.petals ?? []) out.petals.push({ x: W.places[n + i].x, floor: W.places[n + i].y, n: 1 });
@@ -97,16 +105,16 @@ function layWall(storeys: readonly Storey[], W: WallAt, turn: number): Laid {
   return out;
 }
 
-/** the foot and the garden (px). `path`: how far he walks before the wall; `under`: how far the path lies under the first wall's own floor; `landing`: the plain stone before and after the sills */
-export const GROUND_72 = { path: 1500, note: 520, bird: 960, under: 150, step: 75, landing: 230, garden: 400, sills: [-16, 8, -20, 12, -14, 6], rooms: [540, 650], over: 620, below: 240, perch: 236, row: 300 } as const;
+/** the foot and the garden (px). `path`: how far he walks before the wall; `under`: how far the path lies under the first wall's own floor; `landing`: the plain stone before and after the sills (before them so broad that from inside the first shaft no garden soil shows beside it) */
+export const GROUND_72 = { path: 1500, note: 520, bird: 960, under: 150, step: 75, landing: [430, 230], garden: 400, sills: [-16, 8, -20, 12, -14, 6], over: 620, below: 240, perch: 236, row: 300 } as const;
 /** the sills: how wide, and the air between two (px). 228 is a line: at 222 with sills of 74 a child lost two hearts here (counted, 12-23) */
 export const SILLS_72 = { normal: { w: 80, gap: 229 }, easy: { w: 115, gap: 185 } } as const;
 
 export function places72(s: Setting) {
   const G = GROUND_72, T = WALL_72, tall = (l: readonly Storey[]) => l.reduce((a, q) => a + q.h, 0), S = SILLS_72[s];
-  const base = G.over + tall(SECOND_WALL) + tall(FIRST_WALL), A = wallAt(FIRST_WALL, G.path + T.face + G.rooms[0] + T.wall, base, G.rooms[0]);
-  const yA = A.ys[A.ys.length - 1], out = A.x1 + G.landing, sills = G.sills.map((dy, i) => { const x0 = out + S.gap + i * (S.w + S.gap); return { x0, x1: x0 + S.w, y: yA + dy }; });
-  const inB = sills[sills.length - 1].x1 + S.gap, B = wallAt(SECOND_WALL, inB + G.landing + G.rooms[1] + T.wall, yA, G.rooms[1]);
+  const base = G.over + tall(SECOND_WALL) + tall(FIRST_WALL), A = wallAt(FIRST_WALL, G.path + T.face + widest(FIRST_WALL) + T.wall, base);
+  const yA = A.ys[A.ys.length - 1], out = A.x1 + G.landing[0], sills = G.sills.map((dy, i) => { const x0 = out + S.gap + i * (S.w + S.gap); return { x0, x1: x0 + S.w, y: yA + dy }; });
+  const inB = sills[sills.length - 1].x1 + S.gap, B = wallAt(SECOND_WALL, inB + G.landing[1] + widest(SECOND_WALL) + T.wall, yA);
   return { base, path: base + G.under, A, yA, out, sills, inB, B, top: B.ys[B.ys.length - 1], width: B.x1 + 620, height: base + G.under + G.below };
 }
 
@@ -114,7 +122,7 @@ export function places72(s: Setting) {
 export const STARTS_72 = ['foot', 'nose', 'garden', 'second', 'crux', 'last'] as const;
 export type Start72 = (typeof STARTS_72)[number];
 export function layout72(s: Setting, from: Start72 = 'foot'): DirectLayout {
-  const G = GROUND_72, T = WALL_72, P = places72(s), { A, B, yA, base, path, top } = P, first = layWall(FIRST_WALL, A, 0), last = layWall(SECOND_WALL, B, A.places.length % 3), mouth = A.stair - T.face;
+  const G = GROUND_72, T = WALL_72, P = places72(s), { A, B, yA, base, path, top } = P, first = layWall(FIRST_WALL, A, 0), last = layWall(SECOND_WALL, B, A.places.length % 3), mouth = A.far - T.face;
   const water = (W: WallAt, top: number, foot: number, stone: number) => ({ x0: W.x0 + 182, x1: W.x0 + 238, top, bottom: foot, foot: 'pool' as const, stone: [182 + T.wall + stone, 182] as [number, number] });
   const crux = SECOND_WALL.length - 2, starts: Record<Start72, { x: number; floor: number }> = {
     foot: { x: 120, floor: path }, nose: { x: A.x0 + 60, floor: A.ys[FIRST_WALL.length - 1] }, garden: { x: A.x1 + 60, floor: yA }, second: { x: P.inB + 60, floor: yA }, crux: { x: B.x0 + 60, floor: B.ys[crux] }, last: { x: B.x0 + 60, floor: B.ys[crux + 1] },
@@ -132,30 +140,34 @@ export function layout72(s: Setting, from: Start72 = 'foot'): DirectLayout {
         floors: [
           ...first.floors,
           // its face, from the top down to the mouth he goes in by; under the stair he walks in, and comes up into the shaft from below, by one step and a plank
-          slab(mouth, A.stair, yA - 260, base - yA + 260), slab(A.x0 + 95, A.x0 + 150, path - G.step), slab(A.x0, A.x0 + 150, base, T.floor), slab(A.x0 + 150, A.x1, base),
+          slab(mouth, A.far, yA - 260, base - yA + 260), slab(A.x0 + 95, A.x0 + 150, path - G.step), slab(A.x0, A.x0 + 150, base, T.floor), slab(A.x0 + 150, A.x1, base),
           slab(A.x1, P.out, yA),
         ],
         beams: [...first.beams, { x0: mouth, x1: A.x0, y: base, thick: 30 }],
         flags: [{ x: A.x0 + 330, floor: base }, ...first.flags, { x: A.x1 + 110, floor: yA }],
-        wallWater: [water(A, A.ys[FIRST_WALL.length - 1] - 40, base, G.rooms[0] + T.face)],
+        wallWater: [water(A, A.ys[FIRST_WALL.length - 1] - 40, base, widest(FIRST_WALL) + T.face)],
         says: [{ x: A.x0 + 60, text: WORDS_72.bless, story: 'Pokey', band: [yA - 260, yA + 30] }],
       },
       {
         name: 'outside', x0: P.out, x1: P.inB,
-        floors: [slab(P.out, P.inB, yA + G.garden), slab(P.inB - 300, P.inB + G.landing - T.face, yA - G.row, 20), ...P.sills.map((q) => slab(q.x0, q.x1, q.y, 26))],
+        floors: [slab(P.out, P.inB, yA + G.garden), slab(P.inB - 300, P.inB + G.landing[1] - T.face, yA - G.row, 20), ...P.sills.map((q) => slab(q.x0, q.x1, q.y, 26))],
         climbs: [{ x: P.inB - 34, top: yA - 30, bottom: yA + G.garden - 30 }],
-        // one asleep on each; afterwards they sit in a row over the second wall's door and look down at him
-        birds: P.sills.map((q, i) => ({ x: q.x1 - 32, y: q.y, on: { x0: q.x0, x1: q.x1, y: q.y }, sits: { x: P.inB - 262 + i * 64, y: yA - G.row } })),
+        // (the garden's own way: two asleep in the grass, who fly on ahead of him and wait at the top of the vine)
+        // one asleep on each sill; afterwards they sit in a row over the second wall's door and look down at him
+        birds: [
+          ...P.sills.map((q, i) => ({ x: q.x1 - 32, y: q.y, on: { x0: q.x0, x1: q.x1, y: q.y }, sits: { x: P.inB - 262 + i * 64, y: yA - G.row } })),
+          ...[0.38, 0.72].map((u, i) => { const x = Math.round(P.out + (P.inB - P.out) * u), y = yA + G.garden; return { x, y, on: { x0: x - 420, x1: x + 120, y }, sits: { x: P.inB + 24 + i * 66, y: yA } }; }),
+        ],
       },
       {
         name: 'the second wall', x0: P.inB, x1: P.width, ...last,
         // (from here on a miss costs a heart: down on a storey's floor from over 200 px. Never on Easy, never out of a sneeze: the lead, 12-23)
         missFloors: B.ys.slice(0, -1).map((y) => ({ x0: B.x0, x1: B.x1, y })),
-        floors: [...last.floors, slab(P.inB, B.x1, yA), slab(B.stair - T.face, B.stair, top - 260, yA - T.door - 24 - top + 260), slab(B.x1, P.width, top)],
-        beams: [...last.beams, { x0: B.stair - T.face, x1: B.stair, y: yA - T.door - 24, thick: 24 }],
+        floors: [...last.floors, slab(P.inB, B.x1, yA), slab(B.far - T.face, B.far, top - 260, yA - T.door - 24 - top + 260), slab(B.x1, P.width, top)],
+        beams: [...last.beams, { x0: B.far - T.face, x1: B.far, y: yA - T.door - 24, thick: 24 }],
         flags: [{ x: P.inB + 60, floor: yA }, ...last.flags],
         // (it comes from the great water of the last storey, the one time it is wide)
-        wallWater: [water(B, B.ys[crux + 1], yA, G.rooms[1] + T.face), { ...water(B, top, B.ys[crux + 1], G.rooms[1] + T.face), x0: B.x0 + 78, x1: B.x0 + 342, stone: [78 + T.wall + G.rooms[1] + T.face, 78] }],
+        wallWater: [water(B, B.ys[crux + 1], yA, widest(SECOND_WALL) + T.face), { ...water(B, top, B.ys[crux + 1], widest(SECOND_WALL) + T.face), x0: B.x0 + 78, x1: B.x0 + 342, stone: [78 + T.wall + widest(SECOND_WALL) + T.face, 78] }],
       },
     ],
   };
