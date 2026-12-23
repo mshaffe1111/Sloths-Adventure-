@@ -1,0 +1,64 @@
+// three pictures his road could draw, laid by one routine, shown with the piece's own look back (StrokePiece.exit)
+import { StrokePiece, WALKED } from './src/game/pieces/strokePiece.ts';
+import { LOOK_BACK, lookBackSecs, strokeFaults, type InkRoot, type InkClimb } from './src/game/stroke.ts';
+import { inkReady, warmInk } from './src/game/strokeArt.ts';
+type P = [number, number]; // x, height over the foot
+const W = 2300, FOOT = 4430, H = 4700;
+// w: on roots, c: up a climb, l: lianas, g: glide and claws, s: the water carries him
+type Seg = [string, ...P[]];
+export const PICS: Record<string, { segs: any[]; sun: any }> = {"tree": {"sun": [1960, 4000, 620], "segs": [["w", [640, 0], [980, 0], [1060, 24], [1300, 24], [1370, 50], [1560, 50]], ["c", [1600, 310]], ["w", [1430, 320], [1340, 350], [1080, 350]], ["c", [1010, 640]], ["w", [1100, 650], [1240, 650]], ["c", [1290, 960]], ["w", [1200, 970], [1070, 970]], ["c", [1010, 1270]], ["w", [1150, 1290]], ["l", [1400, 1370], [1650, 1450]], ["w", [1790, 1540], [1900, 1550]], ["c", [1950, 1850]], ["w", [1820, 1860]], ["l", [1570, 1920], [1300, 1960]], ["w", [1130, 1950], [980, 1950]], ["l", [730, 2010]], ["w", [540, 2030], [400, 2030]], ["c", [330, 2290]], ["w", [480, 2290], [570, 2330], [860, 2330], [970, 2300], [1260, 2300], [1370, 2340], [1600, 2340], [1740, 2330], [1860, 2290], [2010, 2290]], ["c", [2070, 2560]], ["w", [1940, 2570]], ["g", [1820, 2570], [1760, 2446], [1390, 2446], [1330, 2570]], ["l", [1080, 2620], [820, 2650]], ["g", [620, 2570], [400, 2570], [340, 2680]], ["c", [250, 2870]], ["w", [390, 2880]], ["g", [610, 2940], [830, 2800], [1130, 2800], [1190, 2920], [1360, 2970], [1560, 2830], [1840, 2830], [1900, 2950]], ["w", [2010, 2900]], ["c", [2060, 3160]], ["w", [1940, 3170], [1750, 3170]], ["l", [1530, 3260]], ["g", [1290, 3280], [1050, 3200], [800, 3200], [740, 3320]], ["l", [560, 3380]], ["g", [440, 3400]], ["w", [360, 3370]], ["g", [290, 3450]], ["s", [360, 3520], [620, 3620], [1000, 3710], [1400, 3770]], ["w", [1560, 3790]], ["c", [1620, 3930]], ["w", [1480, 3960], [1400, 4000], [1180, 4040], [1090, 4030], [800, 3990]]]}, "dot": {"sun": [2010, 3830, 340], "segs": [["w", [230, 40], [520, 90]], ["l", [780, 240], [1000, 420]], ["w", [760, 400], [430, 360], [180, 350]], ["c", [170, 560]], ["w", [460, 620], [780, 700]], ["l", [1000, 820]], ["w", [820, 980], [1120, 967], [1420, 980]], ["l", [1570, 1125], [1720, 1260]], ["w", [1720, 1270], [1347, 1248], [973, 1248], [600, 1270]], ["c", [550, 1550]], ["w", [500, 1560], [835, 1539], [1170, 1530], [1505, 1539], [1840, 1560]], ["c", [1855, 1840]], ["w", [1870, 1850], [1522, 1828], [1175, 1819], [828, 1828], [480, 1850]], ["c", [520, 2130]], ["w", [560, 2140], [870, 2121], [1180, 2112], [1490, 2121], [1800, 2140]], ["l", [1840, 2420]], ["w", [1500, 2440], [1100, 2450]], ["l", [760, 2600], [430, 2850], [190, 3150]], ["w", [480, 2960], [800, 2780], [1130, 2720]], ["l", [1220, 2950]], ["c", [1240, 3260]], ["l", [1400, 3500], [1660, 3520]], ["g", [1830, 3340], [1960, 3240]], ["w", [2200, 3230]]]}, "heart": {"sun": [1150, 3640, 560], "segs": [["w", [1130, 0], [1210, 0]], ["c", [1245, 240]], ["w", [1280, 250], [1020, 250]], ["c", [860, 510]], ["w", [860, 520], [1150, 510], [1440, 520]], ["c", [1590, 790]], ["w", [1590, 800], [1297, 787], [1003, 787], [710, 800]], ["c", [570, 1080]], ["w", [570, 1090], [860, 1076], [1150, 1071], [1440, 1076], [1730, 1090]], ["c", [1790, 1370]], ["w", [1850, 1380], [1500, 1364], [1150, 1357], [800, 1364], [450, 1380]], ["c", [400, 1660]], ["w", [350, 1670], [670, 1654], [990, 1645], [1310, 1645], [1630, 1654], [1950, 1670]], ["c", [1985, 1950]], ["w", [2020, 1960], [1672, 1943], [1324, 1932], [976, 1932], [628, 1943], [280, 1960]], ["c", [265, 2240]], ["w", [250, 2250], [610, 2232], [970, 2221], [1330, 2221], [1690, 2232], [2050, 2250]], ["c", [2050, 2540]], ["w", [2050, 2550], [1690, 2532], [1330, 2521], [970, 2521], [610, 2532], [250, 2550]], ["c", [260, 2840]], ["w", [270, 2850], [622, 2833], [974, 2822], [1326, 2822], [1678, 2833], [2030, 2850]], ["c", [2030, 3130]], ["l", [1890, 3380], [1630, 3480]], ["w", [1380, 3340], [1150, 3150], [920, 3340]], ["l", [670, 3480], [410, 3380]], ["g", [310, 3180]]]}};
+/** the road as he goes it: a place every 9 px, arcs for hops, sags for lianas; and the ink floors under it */
+export function lay(name: string) {
+  const out: Array<[number, number]> = [], roots: InkRoot[] = [], climbs: InkClimb[] = [], thin: Array<{ kind: string; x: number; y: number }> = [];
+  const Y = (h: number) => FOOT - h, looks = ['shelf', 'arch', 'shelf', 'plank'] as const;
+  let at: P | null = null, k = 0; const time: Record<string, number> = {};
+  const V: Record<string, number> = { w: 250, c: 220, l: 110, g: 150, s: 180 };
+  const push = (x: number, h: number) => out.push([x, Y(h)]);
+  // one smooth way through every place (rounded corners: Catmull-Rom), hops laid on it
+  const all: Array<{ p: P; t: string }> = PICS[name].segs.flatMap(([t, ...ps]) => (ps as P[]).map((p) => ({ p, t })));
+  const g = (i: number) => all[Math.max(0, Math.min(all.length - 1, i))].p;
+  for (let i = 0; i < all.length; i++) {
+    const b = all[i].p, t = all[i].t; if (!i) { push(b[0], b[1]); at = b; continue; }
+    const a = at!, z = g(i - 2), n = g(i + 1), d = Math.hypot(b[0] - a[0], b[1] - a[1]), m = Math.max(2, Math.round(d / 9)), tn = t === 'c' ? 0.35 : 0.8;
+    for (let j = 1; j <= m; j++) {
+      const u = j / m, u2 = u * u, u3 = u2 * u, f = (q: 0 | 1) => { const m1 = ((b[q] - z[q]) / 2) * tn, m2 = ((n[q] - a[q]) / 2) * tn; return (2 * u3 - 3 * u2 + 1) * a[q] + (u3 - 2 * u2 + u) * m1 + (-2 * u3 + 3 * u2) * b[q] + (u3 - u2) * m2; };
+      const hop = t === 'w' && d > 200 ? Math.max(0, 1 - Math.abs(u - 0.5) * 5) * 50 : 0;
+      push(f(0), f(1) + hop);
+    }
+    time[t] = (time[t] ?? 0) + d;
+    if (t === 'w') { const x0 = Math.min(a[0], b[0]), x1 = Math.max(a[0], b[0]), w = x1 - x0; if (w > 110) { const c = d > 200 ? 24 : 6; const mid = (x0 + x1) / 2, lo = a[0] < b[0] ? a[1] : b[1], hi = a[0] < b[0] ? b[1] : a[1];
+      if (w > 250) { roots.push({ x0: x0 - 20, x1: mid - 40, y: Y(lo), look: looks[k++ % 4] }, { x0: mid + 40, x1: x1 + 20, y: Y(hi), look: looks[k++ % 4] }); } else roots.push({ x0: x0 - c / 2, x1: x1 + c / 2, y: Y((lo + hi) / 2), look: looks[k++ % 4] }); } }
+    if (t === 'c') climbs.push({ x: (a[0] + b[0]) / 2, top: Y(b[1]), bottom: Y(a[1]) });
+    if (t === 'l') thin.push({ kind: 'liana', x: b[0], y: Y(b[1]) });
+    if (t === 'g') thin.push({ kind: 'claw', x: b[0], y: Y(b[1]) });
+    at = b;
+  }
+  const secs = Object.entries(time).reduce((n, [t, d]) => n + d / V[t], 0);
+  return { road: out, roots, climbs: climbs.filter((c) => c.bottom - c.top >= 120), thin, px: Object.values(time).reduce((a, b) => a + b, 0), time, secs, sun: PICS[name].sun, W, H, FOOT };
+}
+declare const document: any, window: any;
+export async function show(name: string, wide: boolean, share = 1, roots = true) {
+  const L = lay(name), row = { x0: 0, x1: W, top: 40, foot: FOOT + 160, roots: roots ? L.roots : [], climbs: roots ? L.climbs : [] };
+  const last = L.road[L.road.length - 1], bad = strokeFaults(row, { width: W, height: H, spawn: { x: L.road[0][0], floor: L.road[0][1] }, exit: { x: last[0], floor: last[1] } });
+  WALKED.road = L.road;
+  while (!inkReady()) await new Promise((r) => setTimeout(r, 30));
+  const s = new StrokePiece(row, { width: W, height: H });
+  for (let i = 0; i < 400; i++) if (warmInk(s.pieces)) break;
+  const cw = wide ? 844 : 390, ch = wide ? 390 : 844, k = wide ? 390 / 540 : 390 / 440, view = { x: 0, y: 0, w: cw / k, h: ch / k };
+  const host: any = { player: { x: last[0], y: last[1], vx: 0, vy: 0, grounded: true, facing: 1, width: 38, height: 56, animTimer: 0 }, view, t: 1 };
+  s.exit(host);
+  const pic = (s as any).picture, [sx, sh, r] = L.sun, S = [sx, FOOT - sh], old = pic.cv, c = document.createElement('canvas');
+  // MOCK, not in the piece: the sun behind the picture's roots, only where there is colour
+  c.width = old.width; c.height = old.height;
+  { const q = c.getContext('2d'), K = pic.k, x = S[0] * K, y = (S[1] - row.top) * K, R = r * K;
+    const gr = q.createRadialGradient(x, y, R * 0.5, x, y, R * 1.25); gr.addColorStop(0, 'rgba(255,214,110,.75)'); gr.addColorStop(1, 'rgba(255,226,150,0)'); q.fillStyle = gr; q.fillRect(0, 0, c.width, c.height);
+    q.fillStyle = '#ffd465'; q.beginPath(); q.arc(x, y, R * 0.62, 0, 7); q.fill();
+    q.globalCompositeOperation = 'destination-in'; q.drawImage((s as any).sheet.paper, 0, row.top / 8, W / 8, (row.foot - row.top) / 8, 0, 0, c.width, c.height);
+    old.getContext('2d').drawImage(c, 0, 0); }
+  s.back = LOOK_BACK.in + (wide ? 0 : LOOK_BACK.back) + LOOK_BACK.line * share + (wide && share >= 1 ? LOOK_BACK.back : 0);
+  const cv = document.createElement('canvas'); cv.width = cw * 2; cv.height = ch * 2; const g = cv.getContext('2d'); g.scale(2 * k, 2 * k);
+  for (let i = 0; i < 60; i++) (s as any).draw(g, 'glow', host);
+  document.body.innerHTML = ''; document.body.style.margin = '0'; cv.style.width = cw + 'px'; document.body.append(cv);
+  return { bad, px: Math.round(L.px), secs: Math.round(L.secs), time: Object.fromEntries(Object.entries(L.time).map(([a, b]) => [a, Math.round(b)])), line: s.line.n };
+}
+window.show = show; window.lay = lay;

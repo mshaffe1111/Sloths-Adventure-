@@ -1,0 +1,67 @@
+import json,math
+# (kind, x, height over the foot, note). kinds: w root, h hop gap to, c climb to, l liana, g glide to, k claw (creep under / round), b creaking branch, s swim
+B=[
+('1 ink',[('w',640,0),('w',980,0),('h',1060,24),('w',1300,24),('h',1370,50),('w',1560,50)]),
+('2 the line',[('c',1600,310),('w',1430,320),('h',1340,350),('w',1080,350)]),
+('3 violet, herons',[('c',1010,640),('w',1100,650),('w',1240,650),('c',1290,960),('w',1200,970),('w',1070,970),('c',1010,1270),('w',1150,1290)]),
+('4 lianas',[('l',1400,1370),('l',1650,1450),('w',1790,1540),('w',1900,1550),('c',1950,1850),('w',1820,1860),('l',1570,1920),('l',1300,1960),('w',1130,1950),('w',980,1950),('l',730,2010),('w',540,2030),('w',400,2030)]),
+('5 behind the roots',[('c',330,2290),('w',480,2290),('h',570,2330),('w',860,2330),('h',970,2300),('w',1260,2300),('h',1370,2340),('w',1600,2340),('b',1740,2330),('w',1860,2290),('w',2010,2290),
+   ('c',2070,2560),('w',1940,2570),('k',1820,2570),('k',1760,2446),('k',1390,2446),('k',1330,2570),('l',1080,2620),('l',820,2650),('k',620,2570),('k',400,2570),('k',340,2680)]),
+('6 the mist sheet',[('c',250,2870),('w',390,2880),('g',610,2940),('g',830,2800),('k',1130,2800),('k',1190,2920),('g',1360,2970),('g',1560,2830),('k',1840,2830),('k',1900,2950),('w',2010,2900)]),
+('7 the shelf',[('c',2060,3160),('w',1940,3170),('w',1750,3170)]),
+('8 THE CRUX',[('l',1530,3260),('g',1290,3280),('g',1050,3200),('k',800,3200),('k',740,3320),('l',560,3380),('g',440,3400),('b',360,3370),('k',290,3450)]),
+('9 it carries him',[('s',360,3520),('s',620,3620),('s',1000,3710),('s',1400,3770),('w',1560,3790)]),
+('10 the ruins',[('c',1620,3930),('w',1480,3960),('h',1400,4000),('w',1180,4040),('h',1090,4030),('w',800,3990)]),
+]
+V={'w':270,'h':270,'c':220,'k':120,'g':200,'b':270,'s':170}
+def road(B):
+    return [(k,x,h,n) for n,m in B for k,x,h in m]
+def report():
+    prev=None;tot=0;T=0;rows=[]
+    for n,ms in B:
+        d=0;t=0;nl=0
+        for k,x,h in ms:
+            if prev:
+                q=math.hypot(x-prev[0],h-prev[1]);d+=q
+                if k=='l': t+=2.4; nl+=1
+                else: t+=q/V[k]
+                if k in'hb': t+=.25
+            prev=(x,h)
+        rows.append((n,round(d),round(t,1)));tot+=d;T+=t
+    return rows,round(tot),round(T)
+if __name__=='__main__':
+    r=report()
+    for a in r[0]: print(a)
+    print(r[1:]);
+    segs=[]
+    for k,x,h,n in road(B):
+        kk={'h':'w','b':'w','k':'g'}.get(k,k)
+        if segs and segs[-1][0]==kk: segs[-1].append([x,h])
+        else: segs.append([kk,[x,h]])
+    s=open('pics.ts').read(); a=s.index('export const PICS'); b=s.index('\n',a)
+    P=json.loads(s[s.index('= {',a)+2:b].rstrip(';')); P['tree']={'sun':[1960,4000,620],'segs':segs}
+    s=s[:a]+"export const PICS: Record<string, { segs: any[]; sun: any }> = "+json.dumps(P)+";"+s[b:]
+    s=s.replace('FOOT = 4180, H = 4460','FOOT = 4430, H = 4700')
+    open('pics.ts','w').write(s)
+
+    # flat single road, flags along the road
+    prev=None;tot=0;run=0;runs=[];cum=[]
+    for k,x,h,n in road(B):
+        if prev:
+            d=math.hypot(x-prev[0],h-prev[1]);tot+=d
+            if k in'whb' and abs(h-prev[1])<=12: run+=d
+            else:
+                if run: runs.append(round(run))
+                run=0
+        prev=(x,h);cum.append((round(tot),x,h))
+    runs.append(round(run)); print('flat',sum(runs),round(100*sum(runs)/tot),'% longest',max(runs))
+    F=[(1230,24),(1220,650),(1120,1290),(1870,1550),(1020,1950),(450,2290),(1960,2290),(1980,2570),(350,2880),(2010,2900),(1860,3170),(1560,3790)]
+    def at(f): return min(cum2,key=lambda c:math.hypot(c[1]-f[0],c[2]-f[1]))[0]
+    cum2=[];p=None;t=0
+    for k,x,h,n in road(B):
+        if p:
+            d=math.hypot(x-p[0],h-p[1])
+            for i in range(1,21): cum2.append((round(t+d*i/20),p[0]+(x-p[0])*i/20,p[1]+(h-p[1])*i/20))
+            t+=d
+        p=(x,h)
+    fs=[at(f) for f in F]; print('flags at',fs,'gaps',[b-a for a,b in zip([0]+fs,fs+[round(t)])])
