@@ -81,7 +81,7 @@ export const SKY_HOURS: Readonly<Record<string, SkyHour>> = {
     flag: 0.85,
     earth: [78, 92, 120, 0.4], edge: [200, 214, 236, 0.44], wood: [124, 138, 166, 0.4], pool: { col: '#e2ecf8', a: 0.28 },
     clear: ['#dfe8f0', '#a6c8dc', '#5a90ac', '#2a5a78'], top: [[190, 226, 236, 0.5], [234, 248, 252, 0.8]], gray: ['#5a6168', '#4b5258', '#33393e'],
-    sand: ['#dcdfe0', '#c0c6cc', '#98a2ae', '#707a88'],
+    sand: ['#a9a298', '#8e887f', '#6f6c69', '#525254'],
   },
   w6ink: {
     sun: '#fffcf2',

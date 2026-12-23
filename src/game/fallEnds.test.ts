@@ -10,11 +10,11 @@
  *  BY THE GRAY (World 6: openWater.ts, a row of kind 'gray'): gray water is no floor to land on, it is an end of its own: he is let go over every stretch of
  *    it between two dry tops and within 10 s stands on dry ground outside it. Clear water, and gray while a light is on it, is an end he swims in: 10 s on he is
  *    afloat in it, or back on dry ground. The bed under it is no floor of the level: he never gets there. Gray that
- *    only a tide brings (tide.ts) is not there as he goes out, and is asked by the tide's own check.
+ *    only a tide brings (tide.ts) is not there as he goes out, and is asked by the tide's own check; gray that lies there from the start is asked here, though a tide owns it.
  *  BY GRAY THAT FOLLOWS HIM UP (tide.ts `follows`, 6-8): it stands where it would as he has just come up to that floor, no higher, with the last flag under him in his hand. A dry
  *    floor under the edge has him, as ever; where the gray lies over that floor, the gray is the end: he is back on dry ground, on a floor with a way on.
  *  A HOLD IS NO END (a marked root he takes hold of on his way down): he lets go of it, and comes down where he should. One he cannot leave is red.
- *  AND OUT AGAIN: a floor that alone keeps a hole shut has a way on from it (the level check's own walk, levelCheck.ts CheckGraph, to the door or to what brings the tide; or warm air that lifts him off it, flown): a dry bed with no
+ *  AND OUT AGAIN: a floor that alone keeps a hole shut has a way on from it (the level check's own walk, levelCheck.ts CheckGraph, to the door or to what brings the tide, a bell, a mark or a wheel; or warm air that lifts him off it, flown): a dry bed with no
  *    way out is no end of a fall, he sits there for good.
  *  A NARROW GAP (under 120 px): he is let go over it and within 10 s stands somewhere.
  *  A LEVEL WITH NO HOLE TO SHUT (5-7: boughs all over one ground): off both ends of every floor that has a floor under its edge, he comes down on
@@ -46,8 +46,9 @@ function gapsOf(floors: readonly Platform[]): Array<[number, number]> {
   return out;
 }
 type Planted = 'no put-back' | 'a floor taken out' | 'a dry bed with no way out' | 'the gray keeps him' | 'a hold he cannot leave';
-/** water that lies there from the start: gray, with light on it or none (waterLight.ts), and clear water he swims in, the kind a gray front comes into later too */
-const waterOf = (st: GeneratedStage) => (st.openWater ?? []).filter((w, i) => !st.tides?.some((t) => t.water === i));
+/** water that lies there from the start: gray, with light on it or none (waterLight.ts), and clear water he swims in, the kind a gray front comes into later too. A tide's own water
+ *  too where it lies there gray as he goes out, whatever clears it later (6-7's pool, three wheels; DIRECT-56); not one that is still to come, nor one that follows him up (asked below) */
+const waterOf = (st: GeneratedStage) => (st.openWater ?? []).filter((w, i) => { const t = st.tides?.find((q) => q.water === i); return !t || (!!t.gray && t.from !== 'dry' && !t.follows); });
 const grayOf = (st: GeneratedStage) => waterOf(st).filter((w) => w.kind === 'gray');
 /** what is left of a floor's top once the gray over it is taken out: only what he can stand on */
 function dryOf(p: Platform, gray: ReturnType<typeof grayOf>): Platform[] {
@@ -97,7 +98,9 @@ function fallFaults(id: string, planted?: Planted): string[] {
       const risen = (st.tides ?? []).some((t) => t.follows);
       if (keeps.length || risen) validateStage(bed ? { ...laid, platforms: [...laid.platforms, bed] } : laid, { rooms: false, slots: false, inspect: (g) => { graph = g; } });
       const getsOut = (p: Platform): boolean => {
-        const g = graph!, ends = [{ x: st.exitTotemX }, ...(st.tides ?? []).flatMap((t) => t.moves.flatMap((m) => ('at' in m.when && m.when.at ? [m.when.at] : [])))];
+        const g = graph!, ends = [{ x: st.exitTotemX }, ...(st.tides ?? []).flatMap((t) => t.moves.flatMap((m) => ('at' in m.when && m.when.at ? [m.when.at] : [])))
+          // (and the wheels that move one: he turns it where it stands, wheels.ts)
+          , ...(st.wheels ?? []).filter((w) => st.tides?.some((t) => t.moves.some((m) => ('wheel' in m.when && m.when.wheel === w.id) || ('wheels' in m.when && m.when.wheels.includes(w.id)))))];
         const exit = g.plats.filter((q) => ends.some((e) => q.x <= e.x && q.x + q.width >= e.x && (!('floor' in e) || Math.abs(q.y - e.floor) < 4))).map(g.key), todo = g.plats.filter((q) => q.id === p.id).map(g.key), seen = new Set(todo);
         if (!todo.length) return true; // (the walk knows it by another name: water over it that carries him, a rock in it)
         while (todo.length) { const k = todo.pop()!; if (exit.includes(k)) return true; for (const n of g.adj.get(k) ?? []) if (!seen.has(n)) { seen.add(n); todo.push(n); } }

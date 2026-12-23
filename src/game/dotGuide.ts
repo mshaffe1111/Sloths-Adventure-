@@ -323,6 +323,11 @@ export interface Showing {
   landedAt?: number;
   /** ENG-CARDLIFE: his x when it landed (onScreen; the last tick's env.px): a card read in full leaves once he has moved LATE.px past it */
   landedX?: number;
+  /** (ENG-W5T) his y when it landed */
+  landedY?: number;
+  /** (ENG-W5T; storyOver) a story card he has read and moved on from: OFF THE SCREEN (DotGuide.tsx takes it down), while the queue goes on as if it were up,
+   *  so every line after it comes when it always did. (Ended outright, the next lines moved up into it: 1-4's flag tip was lost, 3-9's cut at 2.8 s) */
+  away?: true;
   /** the tap's lesson rides on this card (TAP_HINT): its words are read too */
   hint?: string;
   /** its reading time already had before a thing's first lesson cut it (Waiting.had) */
@@ -376,6 +381,10 @@ export interface TickEnv {
   hush?(l: GuideLine): boolean;
   /** his world x now: a laid line or an aside more than LATE.px from where it was queued is past its moment (ENG-QUEUE ruling 2) */
   px?: number;
+  /** his feet's world y now */
+  py?: number;
+  /** what he does now needs his eyes: he is on a vine or a rope, or over a drop (dotGuideWatch.ts needsEyes) */
+  eyes?: boolean;
   /** ENG-DOTQ (the lead's ruling 12-19 12:19 PM): a line the level lays naming this line's thing stands just ahead of him (dotTips.ts
    *  laidAhead): this general line does not start; it waits behind the level's line, and once that has shown the thing is taught */
   laidAhead?(l: GuideLine): boolean;
@@ -455,6 +464,13 @@ const teaches = (l: GuideLine): boolean => firstTime(l) || !!l.move || !!l.stage
 const rank = (l: GuideLine): number => (l.laid ? PRIORITY.teach + 0.25 : PRIORITY[l.kind] + (l.stageTeach ? 0.5 : 0));
 /** ENG-CARDLIFE: he has moved on from the card up: more than LATE.px (the line's moment) from his x where it landed */
 const movedOn = (s: Showing, env: TickEnv): boolean => s.landedX !== undefined && env.px !== undefined && Math.abs(env.px - s.landedX) > LATE.px;
+/** (ENG-W5T; the lead, 12-23) a story card he has read leaves the screen once he is this far up or down from where it landed (px, about two of him): a climb is
+ *  not sideways, and 6-8's last line, read in 7 s, stood 14 s over the last climb and beside the door */
+export const STORY_UP = 160;
+/** a story line asks nothing of him: read, it is over once he has climbed or dropped STORY_UP, is at something that needs his eyes, or near the door. A tip
+ *  he has not followed stays for all of these */
+const storyOver = (s: Showing, env: TickEnv): boolean =>
+  s.line.kind === 'story' && ((s.landedY !== undefined && env.py !== undefined && Math.abs(env.py - s.landedY) > STORY_UP) || !!env.eyes || !!env.nearGoal?.());
 /** how far his x is from the thing a lesson is about (px) */
 const placeOff = (at: LessonPlace, px: number): number => Math.max(0, at.x0 - px, px - at.x1);
 const heldBack = (l: GuideLine, env?: TickEnv): boolean => (!!env?.offFeet && !!l.stands) || (!!env?.swinging && l.topic === 'gap' && l.move === 'jump') || (!!env?.laidAhead && general(l) && env.laidAhead(l));
@@ -551,7 +567,7 @@ export class GuideQueue {
    */
   tap(now: number): boolean {
     const c = this.cur;
-    if (!c || now - c.startedAt < TAP_MIN_MS) return false;
+    if (!c || c.away || now - c.startedAt < TAP_MIN_MS) return false;
     this.events.push({ type: 'end', show: c, why: 'tapped' });
     this.cur = null;
     this.clearCur = false;
@@ -831,6 +847,18 @@ export class GuideQueue {
     }
   }
 
+  /** (WayPlace) he has left the place this line belongs to: it goes, up or waiting. True when it had not been read whole (it may be said again) */
+  leave(key: string, now: number): boolean {
+    const unread = this.unread(key, now);
+    this.clear((l) => l.key === key, now, true);
+    return unread;
+  }
+  /** it waits its turn, or is up and has not had its reading time */
+  unread(key: string, now: number): boolean {
+    const c = this.cur?.line.key === key ? this.cur : null;
+    return c ? now - c.startedAt < readMs(c.line.text) || (this.seesScreen && !c.onScreen) : this.waiting.some((w) => w.line.key === key);
+  }
+
   /**
    * A want is calmed (engine.ts GuideOpts `closes`): every line about it (GuideLine.about), up or waiting, a card that waits to be
    * tapped too, is done at once, and its calmed line (`line`, when it has one) is said AT ONCE, while the animal is in view. A line up
@@ -853,7 +881,8 @@ export class GuideQueue {
       //  Job 7a: 3-9's "Slide your thumb down to climb down." came back 1,373 px past the vine: he left the bough on the cub's walk,
       //  never climbing down, so its lesson never went stale)
       const back = cur.line.pastX === undefined && at !== undefined && Number.isFinite(at) ? { ...cur.line, pastX: at } : cur.line;
-      this.waiting.push({ line: back, until: now + Math.max(this.readDone ? GUIDE.backReadMs : GUIDE.backMs, waitFor(cur.line)), seq: -++this.seq, base: cur.line.move ? cur.base : undefined, again: true });
+      // (one he has read and left, Showing.away, does not)
+      if (!cur.away) this.waiting.push({ line: back, until: now + Math.max(this.readDone ? GUIDE.backReadMs : GUIDE.backMs, waitFor(cur.line)), seq: -++this.seq, base: cur.line.move ? cur.base : undefined, again: true });
       this.cur = null;
     }
     this.begin(line, now, 0);
@@ -1192,7 +1221,10 @@ export class GuideQueue {
         const b = this.best(now, env);
         if (b?.line.thing && b.line.kind === 'teach') why = 'yield';
       }
-      if (!why) return cur;
+      if (!why) {
+        if (!cur.away && this.fadeK > 1 && age >= Math.max(GUIDE.minShowMs, readMs(cur.hint ? `${l.text} ${cur.hint}` : l.text)) && storyOver(cur, env)) cur.away = true;
+        return cur;
+      }
       this.events.push({ type: 'end', show: cur, why });
       this.cur = null;
       this.clearCur = false;
@@ -1287,6 +1319,7 @@ export class GuideQueue {
     c.onScreen = true;
     c.landedAt = now;
     if (this.lastEnv?.px !== undefined) c.landedX = this.lastEnv.px;
+    if (this.lastEnv?.py !== undefined) c.landedY = this.lastEnv.py;
     // (on the phone, R-165.175: from the moment it is on screen, however long her flight; 1-2 measured 3.7 s on screen of a 5 s line)
     if (now > c.startedAt) c.startedAt = this.readDone ? now : Math.min(now, c.startedAt + 1500);
   }

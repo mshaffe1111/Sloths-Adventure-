@@ -82,6 +82,8 @@ export interface OpenWaterRow {
   lights?: readonly WaterLight[];
   /** its fish: how many small ones live in it (clear only; default by its width) */
   fish?: number;
+  /** it lies in a channel of planks (trough.ts): its picture ends in the walls, and there is no sand */
+  trough?: true;
 }
 
 /** a clear water as the pool he swims in */

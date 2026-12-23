@@ -204,6 +204,8 @@ export interface GeneratedStage {
   tanks?: import('./tank.ts').TankLaid[];
   /** steps of old boards and what holds each up (boards.ts; pieces/boardsPiece.ts; direct/lay.ts Floor.boards), ENG-W6TIDE */
   boards?: import('./boards.ts').BoardsLaid;
+  /** channels in the air: planks round clear water, and their posts (trough.ts; pieces/troughPiece.ts; direct/lay.ts Beat.troughs), ENG-W6A */
+  troughs?: { rows: import('./trough.ts').TroughRow[]; posts: import('./w6StiltArt.ts').StiltDecor[] };
   /** the wrecks: solid pieces drawn as a ship's side (hull.ts; pieces/hullPiece.ts; direct/lay.ts Floor.hull), ENG-W6TIDE */
   hulls?: import('./hull.ts').Hull[];
   /** THORNS on the bottom of a gap (thornBed.ts; pieces/turnPiece.ts; direct/lay.ts Beat.thorns), ENG-W6TIDE */

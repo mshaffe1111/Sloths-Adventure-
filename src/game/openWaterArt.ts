@@ -679,9 +679,12 @@ export const UNDER_BANK = 70;
 
 /** the water behind the ground goes on this far under its bed: past where the ground's own soil is whole (protoArt.ts COVER.top), so no strip between the two is open */
 export const UNDER_BED = 44;
+/** how far that body goes on past the water's ends and under its bed: in a channel of planks no further than into the wood (trough.ts) */
+export const bodyPast = (r: Pick<OpenWaterRow, 'trough'>): number => (r.trough ? 14 : UNDER_BANK);
+export const bodyUnder = (r: Pick<OpenWaterRow, 'trough'>): number => (r.trough ? 14 : UNDER_BED);
 /** behind the ground: a clear water's body */
 export function drawClearBody(ctx: CanvasRenderingContext2D, r: OpenWaterRow, v: WaterView) {
-  tile(ctx, 'clearBody', Math.max(v.x0, r.x0 - UNDER_BANK), Math.min(v.x1, r.x1 + UNDER_BANK), r.y, r.bed + UNDER_BED - r.y);
+  tile(ctx, 'clearBody', Math.max(v.x0, r.x0 - bodyPast(r)), Math.min(v.x1, r.x1 + bodyPast(r)), r.y, r.bed + bodyUnder(r) - r.y);
 }
 
 /** the sand's picture starts this far over the bed it lies on (px) */
