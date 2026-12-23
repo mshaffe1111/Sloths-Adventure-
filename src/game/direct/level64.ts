@@ -18,7 +18,7 @@
  * Going home he goes LEFT, so the flags are in the order he meets them (flagsMet). From the water the door cannot be reached by a leap: only by the
  * nest (flown, DIRECT-64: 0 of 2592). Every tall wall stands over his highest leap: down through the hole he dug is the way.
  * Easy (never harder in any number): the same asks; every puddle narrower by EASY_64, a miss costs nothing there (the water's own rule); planks
- * hold longer; the gray wakes later and further off, and comes slower; a wider nest; a heart by every flag on the way out.
+ * hold longer; the gray wakes later and further off, and comes slower; a wider nest; a heart by every flag.
  */
 import type { Beat, DirectLayout, DirectLevel, Floor, Setting } from './lay.ts';
 import { DOT_LINES } from '../dotLinesData.ts';
@@ -101,21 +101,22 @@ export function build64(s: Setting): DirectLayout {
   const beats: Beat[] = [
     {
       name: '1 the whole level, out and home', x0: 0, x1: Y64.width, floors: [
-        ...floors, over(360, 480, 940, DOOR_64.up), over(480, 670, 860, 950), over(easy ? 755 : 770, easy ? 895 : 880, 834, 860), over(360, 720, 675, 765),
+        ...floors, over(360, 480, 940, DOOR_64.up), over(480, 670, 860, 950), over(360, 720, 675, 765),
         wall(WALLS_64.first),
         over(2150, 2260, 380, 470), over(2150, 2470, 440, 580), over(2150, 2200, 580, 700), over(2470, 2570, 440, 770), over(2375, 2470, 580, 680), over(KEEL_64.x0, KEEL_64.x1, 100, KEEL_64.top), step, ...(easy ? [over(PLANKS_64[0][0] - 10, KEEL_64.x0, 100, PLANKS_64[0][2])] : []), wall(WALLS_64.stern), ...PLANKS_64.slice(easy ? 1 : 0).map(([x0, x1, up]) => plank(x0, x1, up)),
         over(3890, 4030, 560, 770), over(5860, 6000, 520, 770), over(7210, 7360, 480, 770), wall(WALLS_64.root), over(9360, 10160, 440, 590), over(9460, 9620, 590, 770), over(RIBS_64.near[0], RIBS_64.near[1], 340, TOP), over(RIBS_64.far[0], RIBS_64.far[1], 300, TOP), over(11110, 11250, 670, 770),
         over(14590, 14730, 520, 770), over(12840, 12960, 262, 352), over(12960, 13560, 300, 430), over(13200, 13420, 560, 780), over(15880, 16060, 330, 780),
       ],
       flags: [...outFlags, ...homeFlags], water,
-      hearts: easy ? outFlags.map((q) => ({ x: q.x - 60, floor: q.floor })) : [f(6325, 277), f(10060, 170)],
-      dot: [{ x0: 0, x1: Y64.width, sits: { x: DOOR_64.x + 95, floor: y(DOOR_64.up) }, sleeps: tideMoves('sea', 0), wakes: 170 }],
+      hearts: easy ? [...outFlags.map((q) => ({ x: q.x - 60, floor: q.floor })), ...homeFlags.map((q) => ({ x: q.x + 40, floor: q.floor }))] : [f(6325, 277), f(10060, 170)],
+      dot: [{ x0: 0, x1: Y64.width, sits: { x: DOOR_64.x + 95, floor: y(DOOR_64.up) }, sleeps: tideMoves('sea', 0), wakes: 400 }],
       lookAlong: [{ ...{ at: DOOR_64.spawn, floor: y(DOOR_64.start) }, path: [[400, y(1130)]], sideways: true }],
-      // (OWED: a fish in each of the last two puddles, the lead's yes of 12-23: rings: [{ at: 14220, up: 'fish' }, { at: 14865, up: 'fish', every: 3 }].
-      //  ringsUp.ts refuses it inside a tide, every floor there being a bed, dry or not; told to ENG-W6TIDE and ENG-W6A. And he wants a darker fish)
+      // (OWED: a fish in each of the last two puddles, the lead's yes of 12-23, once its picture is a dark one: rings: [{ at: 14220, up: 'fish' }, { at: 14865, up: 'fish', every: 3 }])
+      // (his own way, out: seen again from over it, going home. Not on the wreck's wood)
+      prints: [{ x0: 360, x1: 2150, y0: y(560), y1: y(150) }, { x0: 3700, x1: 16060, y0: y(560), y1: y(150) }],
       digs: [
         { id: 'first', kind: 'wall', x0: 1460, x1: 1560, top: y(560), floor: y(430), holds: 'petal', light: 'right' },
-        { id: 'spoon', kind: 'mound', x0: 1790, x1: 1890, top: y(430), floor: y(340), holds: 'spoon' },
+        { id: 'spoon', kind: 'mound', x0: 1790, x1: 1890, top: y(430), floor: y(340), holds: 'spoon', lies: { x: 5360, floor: y(430), top: 90 } },
         { id: 'crab', kind: 'wall', x0: 2160, x1: 2250, top: y(380), floor: y(250), holds: 'crab' },
         { id: 'stern', kind: 'wall', x0: 3510, x1: 3610, top: y(380), floor: y(250), light: 'right' },
         { id: 'root', kind: 'wall', x0: 8140, x1: 8250, top: y(435), floor: y(305), holds: 'petal', light: 'right' },
@@ -130,16 +131,18 @@ export function build64(s: Setting): DirectLayout {
           mud: { from: 'right', at: CRUX_64.at - (easy ? 300 : 0), start: CRUX_64.at + (easy ? 400 : 570), speed: easy ? 70 : 115 },
         }],
         floats: [{ kind: 'barrel', x: 985, w: 90, on: y(430) }, { kind: 'barrel', x: 1160, w: 90, on: y(430) }, { kind: 'raft', x: 1945, w: 110, on: y(340) }, { kind: 'raft', x: 4618, w: 110, on: y(222) }, { kind: 'canoe', x: 15310, w: 170, on: y(170) }],
+        // (the mast he walks over first, foot by the door's bank: the sea stands it up, and its nest is the way to the door)
+        masts: [{ x: 825, floor: y(550), long: 310, lies: 1, w: easy ? 140 : 110, wakes: y(440) }],
         petals: HOME.map(([x, up]) => [x, y(up)] as const),
       }],
       says: [
-        { x: DOOR_64.spawn, text: LINES_64.door, story: 'Dot', beforeX: 840 },
+        { x: DOOR_64.spawn, text: LINES_64.door, story: 'Dot', beforeX: 840, passX: 970 },
         { x: 980, text: LINES_64.dig, teach: true, warn: true, unless: 'dug:first', beforeX: 1460, passX: 1600 },
         { x: 2100, text: LINES_64.crab, story: 'Pokey', on: mudOpen('crab') },
-        { x: 5260, text: LINES_64.chair, story: 'Pokey', band: [y(560), y(400)], beforeX: 5640 },
+        { x: 5260, text: LINES_64.chair, story: 'Pokey', band: [y(480), y(350)], beforeX: 5640 },
         { x: 9560, text: LINES_64.sea, story: 'Pokey', on: tideMoves('sea', 0) },
-        // (gone when he is up on the crux's flag rock: over the band)
-        { x: 1600, text: LINES_64.mud, story: 'Pokey', on: tideRests('sea', 0), beforeX: CRUX_64.at, band: [y(762), y(0)] },
+        // (a band is read 48 px under his feet: this one is gone when he stands on the crux's flag rock)
+        { x: 1600, text: LINES_64.mud, story: 'Pokey', on: tideRests('sea', 0), beforeX: CRUX_64.at, band: [y(710), y(0)] },
         { x: 0, text: LINES_64.stay, story: 'Dot', on: 'dot:wakes', beforeX: 700 },
         { x: 0, text: LINES_64.she, story: 'Pokey', on: 'dot:wakes', beforeX: DOOR_64.x + 130 },
       ],
