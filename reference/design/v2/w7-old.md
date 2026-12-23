@@ -79,6 +79,7 @@ as a toy on t-eng-w7face (`faceStone.ts`), breath 2.0 s on Normal and 2.5 on Eas
 - Needs: bounce HAVE; the late second bounce NEW S. Honest worry: a trick, not a level.
 
 ## 7-2 Brown Vines: knock upward
+*(RULED 12-23, 2:06 PM: the holes never stand over each other. He knocks one, runs for the petals in the far corner while it thinks, and comes back to an open hole. "Knock the next ceiling before he has left this one", below, can't be done.)*
 **Early morning, gold on the wall.** Tries, child / grown-up on Normal, a target: 5 / 2.
 **Moment.** An old wall as tall as a kapok, one stone floor above another and no stairs. There are faces in the ceilings. Somebody has been keeping this place tidy.
 **A child says:** "I knock on the ceiling, and then I wait, and then it opens!"
@@ -294,6 +295,7 @@ round rooms. He puts his paw on it.
 - Needs: S on the carving. I would add its idea to the star: petals or sleepers, either opens the wall.
 
 ## 7-7 Heavy Sleeper: you can push, you can't pull
+*(RULED 12-23, 2:06 PM: everything that can be pushed has a face, fast asleep. Plain stone never budges. And a stone thinks once, before the first push of a row; while he keeps his shoulder to it, it rolls on.)*
 **Late gold.** Tries, child / grown-up on Normal, a target: 4 / 1 to 2 (the breath).
 **Moment.** In the rubble something round is asleep. It is stone, it has a face, and it is about the size of a coconut. Not far off sits a very large statue with its
 arms curved round nothing.
@@ -379,6 +381,7 @@ arms curved round nothing.
 - Needs: one-screen rooms HAVE (`w5Rooms.ts`); searching NEW S; heads with habits NEW S-M.
 
 ## 7-9 The Golem's Hall: walk the length of him
+*(RULED 12-23, 2:06 PM: here the sentries are on his side. They fall in behind him, a breath late, and a long piece goes down only when all four are on it. No ladders: the Golem's own pieces are the way up and down. Where he remembers a thumb, read the toe: the doorstep in 7-1. A gray toy comes first. Read "fetched off it" and "always on the next ladder" below as the old version.)*
 **Blue dusk, rune light.** Tries, child / grown-up on Normal, a target: 8 to 9 / 3 to 4.
 **Moment.** A great dark hall, four floors, ladders between. Something enormous lies about in it in pieces, laid across the floors like bridges. That long one is an
 arm. He knows that hand: he stepped on its thumb this morning.

@@ -1,0 +1,30 @@
+7-1 "THE OPEN DOOR": THE BRIEF FOR ITS PLAN. Written by SCOUT-W7, 12-23. For one planner. PAPER ONLY: nothing is laid before Matt has picked World 7. Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8.
+
+READ, on t-w7-scout: the 7-1 part of reference/design/v2/w7-old.md; w7-cold-read.md; the 7-1 row and faults 4, 6 and 11 of w7-journey.md. For how a plan looks: briefs-1223/direct-73-76.txt.
+You deliver: the level beat by beat, x and seconds, upright and sideways, one page and one gray sketch. Every number is a plan until somebody has run it.
+
+WHAT 7-1 IS FOR. The other eight lean on it. A child leaves it knowing three things, and nobody has told him: A FACE ANSWERS, late. A CRACK GIVES, late. PLAIN STONE NEVER MOVES.
+Dawn. Pokey and Flicker; Dot is gone, and nobody says so. Two minutes at the very least. Tries lost on Normal, child 4, grown-up 1. Easy 0 to 1.
+
+ASK THIS OF EVERY STONE IN THE LEVEL, and write the answer beside it: WHAT DOES HE DO WITH THESE TWO SECONDS? (2.0 s, Easy 2.5.) LATE IS FUNNY, SLOW ISN'T. If the answer is "nothing", move something.
+He runs 285 px a second: something 240 px away can be fetched, there and back, in under two.
+
+ THE FIRST STONE teaches: it heard me.   The temple door is a great face, asleep with its mouth a little open. He treads on the doorstep, which is its toe. NOTHING HAPPENS. That is the lesson, so let it.
+   His two seconds: a petal lies a few steps back the way he came. He gives up and goes for it. Behind him one eye opens. He must be able to SEE it from the petal: door and petal in one upright picture.
+   Nothing can hurt him here, and treading again does no harm. If he only stands there, the door opens just the same.
+ THE FIRST WAIT teaches: ask, then go.   A face here, its door there, three small hops between. It opens a breath after he asks, and then slowly shuts, for it is tired.
+   His two seconds: the three hops. If he sets off at once he is there as it opens, and walks through. If he stands and watches, he sees it shut, laughs, and asks again. No heart.
+   A child must have at least a second and a half to spare; Easy, three. The door has to be in view from its stone: upright he sees 308 px ahead, so 300 is the most, unless the groove of light in the floor leads him on.
+ THE FIRST CRACK teaches: it gives, late, and not because it is angry.   One cracked tile over a floor a small step down. It shivers as he lands, and drops a breath later. The line, once, his: "Cracked tiles. Don't stand still." (the lead's, moved here from 7-6)
+   His two seconds: get off it. If he doesn't, he goes down one small step, and up again. The next one is over something. By then he knows.
+   Right beside it lies plain stone, the same size and no crack. It holds him as long as he likes. Without that neighbour the third law isn't taught.
+ THEN THE TURN, which he must do BY ACCIDENT first: a cracked tile in his way hangs over a face. He crosses it, it drops, it lands on the face and stays. The door stays open. After that he needs it on purpose: every loose tile is a bit of road or a weight, never both.
+
+THE HARD PLACE: four loose tiles, three gaps, two faces, all in view from the flag. One tile too many spent as road, and none is left to hold the door. The tiles are whole again when he comes back. No room may be left without a way out.
+THE END: at the last exit the great voice, far inside, one word, cut over the door and lit: MIND. Then a window: far below, small, a ring of chairs, and one lying on its back.
+
+HAVE: the face and its stone (faceStone.ts, t-eng-w7face), a gate (puzzleKit.ts), tiles that give and grow back (regrow.ts, 'ruin').
+NEW, S: a gate that opens late and closes slowly. NEW, S to M: a tile that lands, stays, and weighs something. Say in the plan which beat first needs each; a level never starts before its pieces are proven.
+SOUND: the breath in and out (w7-breath.md), if it passes its test. On this morning you'd take it for wind. The level must be just as clear with the sound off.
+DON'T: no spikes, no clock on the screen, nobody chasing him. No second new thing for the thumb. No other words but the two lines above. Finds, petals and the clue stay the lead's.
+WHAT WOULD PROVE THE PLAN WRONG: a child who treads on the first stone and stays standing on it, waiting, all the way to the third door. Then the two seconds have nothing in them.

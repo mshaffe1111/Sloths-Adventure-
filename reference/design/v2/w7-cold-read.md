@@ -1,5 +1,7 @@
 # World 7's nine, read cold (SCOUT-W7, Wed 12-23)
 
+**RULED by the lead, 2:06 PM, all of it: YES.** 7-1 and 7-5 are planned first, on paper only: nothing is laid before Matt has picked. In 7-9 the sentries fall in behind him: **in 7-5 you run from them, in 7-9 you wait for them.** The cures for 7-2 and 7-7 as below. And in every World 7 plan: **WHAT DOES HE DO WITH THESE TWO SECONDS? Late is funny, slow isn't.** The brief for 7-1's plan: `briefs-1223/plan-71.txt`.
+
 **I wrote these nine, so I am not a stranger.** I read them as if somebody else had, against the rules as they stand today: the law, the breath of 2.0 s, two minutes at least, the first time is taught, the thumb. **Read, not played.** Matt has not picked; a plan is only paper until he has.
 
 ## The nine, one line each
