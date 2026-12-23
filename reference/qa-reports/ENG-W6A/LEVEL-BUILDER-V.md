@@ -1,0 +1,40 @@
+# The V: how a level lays him (one page)
+
+Somebody strolls along under Pokey in the gray. Nobody ever sees him. Rules: `src/game/theV.ts`. Play it: `#fixture=the-v` (toy 6-70, `theVHarness.ts`).
+
+## One row in a beat
+```ts
+theV: [{ x0, x1, reach: 52 }]                          // he strolls here; his spear comes 52 px over the water
+theV: [{ x0, x1, reach: 52,
+  mud:   [{ x0: 1554, x1: 1714 }],                     // thick mud: he cannot get in there
+  fruit: [{ x: 2237, up: 62 }], eat: 6,                // knock it in and he is busy for 6 s, then he burps
+  cross: [4966, 5864],                                 // two in a row in here (never on Easy)
+  prods: { name: 'manatee', x: 900, from: 840 } }]     // once Pokey is past 840 he prods her twice, gives up and goes
+```
+The stretch lies in one gray water. There is one of him, and no `rings` rows on his water.
+
+## What he can reach (reach 52)
+| Pokey is | Over the water | What happens | What shows it |
+|---|---|---|---|
+| on a low root | under 52 | rings where he stands, a second, then the spear | barnacles, drips |
+| on a high root | 66 to 70 | the spear stops under it. He may stand there for ever | dry grass |
+| over the mud | any | it comes up at the empty end nearest | a brown bank |
+| hanging | the root 142 | still: an inch short. Creeping on: it has him | his toes tuck up |
+| hanging | the root 164 or more | clear of it | |
+| in the light | | he paces the edge and never comes in | |
+
+- The numbers move with `reach`: a high root is `reach + 14` or more, a root to hang from is `reach + 90`. The check says so in words when one is wrong.
+- A wet root is 90 px wide or more, so there is room for a step aside, or has 60 px of mud under it.
+- On a root the spear comes up where it rang: step aside. Under a root the rings walk along with him: stop.
+- He pokes about every 3 to 4 s. A run leaves him behind; he comes up again.
+- Being had costs what the gray costs: a heart and the last root (Easy: only the way back).
+
+## Lines may wait on
+`V_MOMENTS`: `seen`, `dry` (it stopped under his root), `mud`, `eats`, `burp`, `short` (an inch), `lit`, `gone`.
+
+## For other pieces
+- `theVPiece.prodAt('manatee', x)`: where she is now, if she moves.
+- A fruit comes back when Pokey is put back or at his flag. So no crossing may need it: the fruit makes a road easy, never possible.
+
+## The bots
+`npx tsx tools/inspect/swimBots.ts --toy 6-70 --seeds 1-12 --input touch`. `--nov` turns their skill for him off.
