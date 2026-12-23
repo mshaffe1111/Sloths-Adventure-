@@ -114,7 +114,7 @@ export function build68(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
   // (THE FIRST HOLD: whoever leaps off the ledge has the pale root over the gap. He creeps along under it and lets go over the next ledge. The foot of the tree is under him: nothing is lost)
   root(1250, 1560 - ASIDE, 320); claw({ x0: 950, x1: 1212, up: 480, roll: true, catch: true, grows: 'left' }); stilt(938, STILT); petal(1080, 356, 0);
   // (a gap to hop on each of these storeys: something to do, and nothing lost under it but the way back up)
-  root(690, 930, 345, 'plank'); arc(620, 690, 350); root(450, 620, 345); root(110, 380, 345);
+  root(690, 990, 345, 'plank'); /* (it reaches in under the root's end: let go anywhere there, he stands. With 20 px between them he fell every time: ENG-BOTS2, 12-23) */ arc(620, 690, 350); root(450, 620, 345); root(110, 380, 345);
   climb(200, 345, 750); // (no climb without a flag at its foot is over 410 px: the gray follows him 440 under, and would lie over the ledge he is put back to)
 
   beat('3 violet, herons');
@@ -122,7 +122,7 @@ export function build68(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
   root(200 + ASIDE, 560, 750); arc(560, 630, 760); root(630, 830, 750); root(900, 1120, 750); arc(1120, 1190, 760); root(1190, 1480, 750); flag(1230, 750);
   // (the second hold, the first one's shape, over two storeys of nothing)
   claw({ x0: 1518, x1: 1778, up: 900, roll: true, catch: true, grows: 'right' }); stilt(1790, STILT); petal(1650, 776, 0);
-  root(1800, 2190, 765, 'plank');
+  root(1740, 2190, 765, 'plank'); // (in under its end, as the first)
   climb(2100, 765, 1140);
   // PAPER BIRDS, still as paper; each gets up and away a breath after he stands on it. The first two have a floor under them that catches him; the third (beat 5) is over
   // the gray, now that he knows. Who misses is put back, and the bird sits there again
