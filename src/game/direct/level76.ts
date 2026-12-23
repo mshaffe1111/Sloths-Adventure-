@@ -22,14 +22,14 @@ export const S76 = {
   /** the empty hall: 3 s of nothing (285 px/s), then the first carving's sill */
   hall: 1000,
   /** the rock over each way out, and the road from there to the next hall's sill */
-  over: 200, road: [640, 420, 420],
+  over: 200, road: [300, 220, 220],
   /**
    * 4: ground `a`; a wall over a doorway, so nobody goes over the top; a real drop under a low roof (`room` px): three tiles with gaps, no room for a high hop. Then ground and THE ROOF HE KNOCKS ON,
-   * three stones, the first two cracked, a petal on the first; the way on is over it (`up`), `b` along and down again
+   * two storeys of it (`up` each): in the first the near stone is cracked, in the second the far one, a petal on each; he goes up through what he brought down, twice, then `b` along and down again
    */
-  once: { a: 260, gap: 150, tile: 92, n: 3, room: 141, land: 120, stones: 'ccp', up: 135, b: 260, after: 200 },
+  once: { a: 150, gap: 150, tile: 92, n: 3, room: 141, land: 120, stones: ['cpp', 'ppc'], up: 135, b: 200, after: 120 },
   /** 5: the shaft of light: three tiles a row over the floor, and the step up to them */
-  rest: { a: 200, step: 90, tile: 100, n: 3, up: 140, b: 260 },
+  rest: { a: 120, step: 90, tile: 100, n: 3, up: 140, b: 180 },
 } as const;
 const HALL_WIDE = 9 * BAY.w;
 
@@ -62,13 +62,13 @@ export function level76Layout(s: Setting): DirectLayout {
   dig('2 the first dig, hall 1, down', 'dig-short', 0);
   dig('3 the second dig, hall 2, through', 'dig-second', 1);
 
-  { const O = T.once, a = x + O.a, c = a + O.gap + O.n * (O.tile + O.gap), k0 = c + O.land, k1 = k0 + O.stones.length * CEIL.w, end = k1 + O.b + O.after; drops.push([a, c]);
+  { const O = T.once, a = x + O.a, c = a + O.gap + O.n * (O.tile + O.gap), k0 = c + O.land, k1 = k0 + O.stones[0].length * CEIL.w, end = k1 + O.b + O.after; drops.push([a, c]);
     beat('4 everything at once', end, {
-      floors: [rock(x, a, y), rock(c, end, y), rock(k1, k1 + O.b, y - O.up, O.up)],
-      beams: [{ x0: a - 26, x1: a, y: y - 760, thick: 760 - O.room }, { x0: a, x1: k0, y: y - O.room - 24, thick: 24 }],
+      floors: [rock(x, a, y), rock(c, end, y), rock(k1, k1 + O.b, y - 2 * O.up, 2 * O.up)],
+      beams: [{ x0: a - 26, x1: a, y: y - 760, thick: 760 - O.room }, { x0: a, x1: k0 - 26, y: y - O.room - 24, thick: 24 }, { x0: k0 - 26, x1: k0, y: y - 760, thick: 760 - O.room }],
       cracks: Array.from({ length: O.n }, (_, k) => ({ x0: a + O.gap + k * (O.tile + O.gap), x1: a + (k + 1) * (O.gap + O.tile), y, lands: NaN })),
       petals: Array.from({ length: O.n }, (_, k) => ({ x: a + O.gap + k * (O.tile + O.gap) + O.tile / 2, floor: y, n: 1 })),
-      ceilings: [{ x: k0, y: y - O.up, stones: O.stones, petals: [0] }],
+      ceilings: O.stones.map((stones, k) => ({ x: k0, y: y - (k + 1) * O.up, stones, petals: [stones.indexOf('c')] })),
     });
     marks.once = { a, c, k0, k1 }; }
 

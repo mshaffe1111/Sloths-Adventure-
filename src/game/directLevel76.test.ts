@@ -23,13 +23,15 @@ test('it lays on both settings: three digs, each with its own hall, each hall un
 
 test('a miss on the three tiles is a heart and the ledge he left (Easy: only the ledge)', () => {
   for (const s of BOTH) {
-    const r = chairToy(LEVEL_76, level76Layout, s), b = MARKS_76[s].beats.find((q) => q.name.startsWith('4'))!, hp = r.p.hp;
-    r.stand(b.x0 + 200, b.y);
-    for (let k = 0; k < 30 && r.p.x < b.x0 + 320; k++) r.frame({ right: true });
+    const r = chairToy(LEVEL_76, level76Layout, s), b = MARKS_76[s].beats.find((q) => q.name.startsWith('4'))!, O = MARKS_76[s].once, hp = r.p.hp, tile = r.platforms.find((q) => q.type === 'fragile' && q.x > O.a && q.x < O.c)!;
+    // (from the ground on to the first tile: a hop, and a second in the air; there he stays)
+    r.stand(O.a - 60, b.y);
+    for (let k = 0, j = 0; k < 60 && !(r.p.grounded && r.p.x > tile.x); k++) { if (r.p.x > O.a - 14) j++; r.frame({ right: r.p.x < tile.x + 40, jump: j > 0 && j < 18, press: j === 1 || j === 9 }); }
+    assert.equal(r.e.standingOnId, tile.id);
     let fell = false;
     for (let k = 0; k < 150; k++) { r.frame({}); fell ||= r.p.y > b.y + 300; }
     assert.ok(fell, 'the tile went from under him');
-    assert.deepEqual([r.p.y, r.p.x < b.x0 + 260, r.p.hp], [b.y, true, hp - (s === 'normal' ? 1 : 0)]);
+    assert.deepEqual([r.p.y, r.p.x < O.a, r.p.hp], [b.y, true, hp - (s === 'normal' ? 1 : 0)]);
   }
 });
 

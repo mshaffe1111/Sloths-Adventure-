@@ -26,7 +26,7 @@ export function play76(set: Setting, who: Who, seed: number, cap = 300, /** begi
   const trace: string[] = [];
   if (from !== undefined) r.stand(M.beats[from].x0 + 60, M.beats[from].y);
   const edge = (x: number) => { const on = solid.find((q) => !q.broken && x >= q.x && x <= q.x + q.width); return on ? on.x + on.width - x : 999; };
-  let up = -99, hold = 0, since = 0, tile = -1, stuck = 0, lx = 0, f = 0;
+  let floorIn = 0, up = -99, hold = 0, since = 0, tile = -1, stuck = 0, lx = 0, f = 0;
   for (; f < cap * 30 && !e.exitOn && !e.isGameOver; f++) {
     const p = r.p;
     let pad: Pad | null = hand.pad();
@@ -43,11 +43,13 @@ export function play76(set: Setting, who: Who, seed: number, cap = 300, /** begi
       // (over the tiles: a hop at each edge, let go of early, for the roof is low; under the cracked stone: up at it, aside while it comes down, on to it and up through the hole)
       if (p.x > O.a - 60 && p.x < O.c && p.grounded && edge(p.x) < 26) hold = 16, pad.press = true;
       else if (p.x > O.a && p.x < O.c && !p.grounded && hold === 8) pad.press = true;
-      else if (p.x > O.k0 + 20 && p.x < O.k1 && p.y > M.beats[3].y - 100) {
-        const c = O.k0 + CEIL.w / 2, st = ceil.rows[0].stones[0];
+      else if (p.x > O.k0 + 20 && p.x < O.k1 && p.y > M.beats[3].y - 250) {
+        // (which storey he is in, and its cracked stone)
+        const k = p.y > floorIn + 100 || p.y > M.beats[3].y - 100 ? 0 : 1, c = O.k0 + (k ? 2.5 : 0.5) * CEIL.w, st = ceil.rows[k].stones[k ? 2 : 0], away = k ? -1 : 1;
         if (st.phase === 'shut') pad = p.grounded && Math.abs(p.x - c) < 14 ? { press: true, jump: true } : p.grounded ? { right: p.x < c - 10, left: p.x > c + 10 } : { jump: true };
-        else if (st.phase === 'breath') pad = p.x > c - CEIL.w ? { left: p.x > c - CEIL.w + 8 } : {};
-        else { pad = { right: p.x < c + 2, left: false }; if (p.grounded && Math.abs(p.x - c) < 24) up = f; if (f - up < 22) pad = { press: f === up || f === up + 11, jump: true, right: f - up > 10 }; }
+        else if (st.phase === 'breath') pad = Math.abs(p.x - c) < CEIL.w - 8 ? { right: away > 0, left: away < 0 } : {};
+        else { pad = { right: p.x < c - 2, left: p.x > c + 2 }; if (p.grounded && Math.abs(p.x - c) < 24 && f - up > 40) up = f; if (f - up < 24) pad = { press: f === up || f === up + 11, jump: true, right: f - up > 12 }; }
+        if (p.grounded) floorIn = M.beats[3].y - 135 * k;
       }
       stuck = Math.abs(p.x - lx) < 1 ? stuck + 1 : 0; lx = p.x;
       if (stuck > 6 && p.grounded && p.x < P.a - 900) { pad.press = true; hold = 9; stuck = 0; }
