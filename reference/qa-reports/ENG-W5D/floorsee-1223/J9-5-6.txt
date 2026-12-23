@@ -1,8 +1,14 @@
-floorsee.mjs 5-6 on J9 852382d716, tool 3046c14e84 (5-6 has no picture of stillTiles.ts under any floor), 12-23
+floorsee.mjs 5-6 on J9 852382d716, tool 3046c14e84 (three floors a run, x 21,000 to 23,600, are drawn through stillTiles.ts; read again apart with tool 3de1587bee, below), 12-23
 LOOK 5-6 upright easy x 1480 to 1704, y 1010, moss_stone solid #7 with 0.54, under its top: protoArt.ts drawBranchArt 100%
 5-6 upright easy 170 stretches of 117 solids, 24 shut and not judged, 1043 s
 LOOK 5-6 upright normal x 1480 to 1704, y 1010, moss_stone solid #7 with 0.54, under its top: protoArt.ts drawBranchArt 100%
 5-6 upright normal 178 stretches of 117 solids, 25 shut and not judged, 1053 s
 5-6 sideways easy 170 stretches of 117 solids, 24 shut and not judged, 1156 s
 5-6 sideways normal 178 stretches of 117 solids, 25 shut and not judged, 1165 s
+PASS
+
+5-6 upright normal 10 stretches of 3 solids, 0 shut and not judged, 56 s
+5-6 sideways normal 10 stretches of 3 solids, 0 shut and not judged, 64 s
+5-6 upright easy 11 stretches of 7 solids, 1 shut and not judged, 74 s
+5-6 sideways easy 11 stretches of 7 solids, 1 shut and not judged, 81 s
 PASS
