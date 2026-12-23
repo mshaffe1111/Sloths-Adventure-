@@ -142,9 +142,9 @@ const empty: MakeRoom = (a) => ({
 /** (its ledge and the landing after it are ONE floor: laid as two, the rock of the one was cut off dead straight at the soil of the other) */
 const REST = 240;
 const round: MakeRoom = (a, s, near) => ({
-  name: '10 his round', rise: 236, way: [[240, 0], [326, easy(s) ? 96 : 70]], top: 341, low: 40, door: 26, over: REST,
+  name: '10 his round', rise: 236, way: [[240, 0], [326, easy(s) ? 96 : 120]], top: 341, low: 40, door: 26, over: REST,
   beat: {
-    floors: [...(near ? [slab(a, 0, ON, 0, 260)] : []), easy(s) ? shelf(a, 286, 362, 96) : { ...shelf(a, 290, 362, 70), crumble: true }, ground(a, 390, ROOM.w + REST, 236)],
+    floors: [...(near ? [slab(a, 0, ON, 0, 260)] : []), easy(s) ? shelf(a, 286, 362, 96) : { ...shelf(a, 290, 362, 120), crumble: true }, ground(a, 390, ROOM.w + REST, 236)],
     butlers2: [{ kind: 'pour', x0: a.x(90), x1: a.x(212), floor: a.y(0), perch: a.y(200), stands: 'left', id: 'round' }],
     // (from the bough the ledge is two jumps up: a petal at the top of the first, one at the top of the second)
     petals: [[348, 150], [372, 236]].map(([x, up]) => ({ x: a.x(x), floor: a.y(up), n: 1 })),
@@ -175,16 +175,18 @@ const last: MakeRoom = (a) => ({
     moons: [{ x: a.x(418), floor: a.y(352), pool: { x0: a.x(120), x1: a.x(ROOM.w) }, steps: [{ x: a.x(236), y: a.y(292), w: 72, only: 'light' as const }] }],
   },
 });
+/** Easy's ledge in the crux: its height over the room's door (px) */
+const MID = 232;
 /** 13 ITS ANSWER, THE CRUX (the lead, 12-23): the same tune mirrored, back over his own head; from its far bark the long leap he has learned, 204 px across, onto a
  *  petal that is there only in the light; and off it by two jumps to a door as high over it as in 4 and 7, before the light goes. He may stand on the far
- *  bark and watch the light as long as he likes (Easy: the petal nearer, wide, and a low door, but past his reach from the third leaf: nearer still, he stood
- *  on that leaf for the light until it folded under him) */
+ *  bark and watch the light as long as he likes (Easy: a firm ledge half way, so the leap is two hops, and he
+ *  watches the light from right beside the petal, which is wide, the door low over it: a child's hand missed the leap 6 times in 10 there) */
 const answered: MakeRoom = (a, s) => {
-  const e = easy(s), px = e ? 140 : 124, up = e ? 240 : 195, w = e ? 96 : 72, door = e ? 300 : 361;
+  const e = easy(s), px = e ? 116 : 124, up = e ? 258 : 195, w = e ? 112 : 72, door = e ? 280 : 335;
   return {
-    name: '13 and the leap', rise: door, way: [[138, 50], [226, 100], [314, 150], [405, 200], [240, up + 60], [px, up]], top: door + 97, low: 2, door: 45, left: true,
+    name: '13 and the leap', rise: door, way: [[138, 50], [226, 100], [314, 150], [405, 200], ...(e ? [[224, MID] as const] : [[240, up + 60] as const]), [px, up]], top: door + 97, low: 2, door: 45, left: true,
     beat: {
-      floors: [shelf(a, 0, 90, 0), shelf(a, 364, 446, 200), shelf(a, 0, 58, door)],
+      floors: [shelf(a, 0, 90, 0), shelf(a, 364, 446, 200), shelf(a, 0, 58, door), ...(e ? [shelf(a, 186, 262, MID)] : [])],
       // (the leap, the petal and the two jumps are one move: Dot flies over it to the door ahead of him from the far bark, and a petal waits at the door's lip. No petal on the
       //  flight itself: the pickup check reads the drop from the door back to the bark as a jump he must make, and every place on the leap hangs under that)
       shows: [{ x: a.x(400), floor: a.y(200), to: { x: a.x(40), floor: a.y(door) } }], petals: [{ x: a.x(52), floor: a.y(door), n: 1 }],
