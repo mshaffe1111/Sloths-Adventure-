@@ -14,7 +14,7 @@ Everything before 11 AM today, with every hash and ruling: `reference/archive/st
 
 ## WAITING FOR MATT
 1. **"yes, take the eight unused props out"**, typed in the chat "ENG-W5JOIN: one base for World 5's levels" (asked 10:49; needed ~12:45; artUse is red without it).
-2. After that: his tap for World 6's painting run 1 (43 pictures, $2.98 to $4.35, 95 min limit; READY at t-art-w6 b540a9d4a, ART-W6 makes the call in its own chat when he is at the screen; the manatee alone first, he sees her before the rest). `reference/art/w6/PLAN.md` on t-art-w6. Nothing spent.
+2. After that: his tap for World 6's painting run 1 (44 pictures, $3.02 to $4.35, 95 min limit; READY at t-art-w6 09a424e79 (never b540a9d4a), ART-W6 makes the call in its own chat when he is at the screen; the manatee alone first, he sees her before the rest). `reference/art/w6/PLAN.md` on t-art-w6. Nothing spent.
 3. World 7's three-games page: https://claude.ai/artifact/PoJadqHYGSj5thsfNpe3np; picks go to `reference/design/v2/w7-choice/matt-picks.txt`, then three pitchers.
 4. Later: "yes, you can push to t-eng-linkpack" in REL-52's chat; any objection to World 6's skies; should late World 5 falls cost a life.
 
