@@ -9,7 +9,7 @@
  *   earth   laid over the banks' paint: their dark stays dark, their colour goes the hour's way
  *   edge    the light along the top he walks on, the clearest line in the picture
  *   clear   clear water top to foot, at 0, 0.1, 0.45 and 1; always the friendliest thing in the picture
- *   gray    gray water top to foot, at 0, 0.45 and 1; flat, never any light in it, and GRAY at every hour, only a breath of the hour in it; darker than the clear by GAP at every hour (skyHours.test.ts)
+ *   gray    gray water top to foot, at 0, 0.45 and 1; flat, never any light in it, and GRAY at every hour, only a breath of the hour in it; darker than the clear by GAP at every hour, and never so dark that it reads as the earth beside it (skyHours.test.ts)
  */
 export type Rgba = readonly [number, number, number, number];
 export interface SkyHour {
@@ -56,21 +56,21 @@ export const SKY_HOURS: Readonly<Record<string, SkyHour>> = {
   w6copper: {
     sun: '#ffd08c',
     earth: [142, 78, 46, 0.34], edge: [255, 160, 96, 0.52], wood: [190, 118, 82, 0.4], pool: { col: '#ffe0b8', a: 0.3 },
-    clear: ['#eab68c', '#c08d72', '#3f6f74', '#143c48'], top: [[255, 206, 160, 0.5], [255, 232, 204, 0.75]], gray: ['#4a494b', '#3b3b3c', '#272729'],
+    clear: ['#eab68c', '#c08d72', '#3f6f74', '#143c48'], top: [[255, 206, 160, 0.5], [255, 232, 204, 0.75]], gray: ['#5c5b5d', '#4c4c4e', '#38383a'],
     sand: ['#e0955c', '#d4864a', '#bc723b', '#97582d'],
   },
   w6plum: {
     sun: '#ffd3a4',
     flag: 0.8,
     flies: true, earth: [92, 62, 102, 0.4], edge: [236, 170, 216, 0.38], wood: [134, 102, 150, 0.4], pool: { col: '#ffd6ec', a: 0.24 },
-    clear: ['#ecb8e6', '#a8a6e4', '#5a78c2', '#2e4a8c'], top: [[226, 186, 244, 0.5], [246, 226, 255, 0.78]], gray: ['#4e5058', '#3c3e46', '#25282f'],
+    clear: ['#ecb8e6', '#a8a6e4', '#5a78c2', '#2e4a8c'], top: [[226, 186, 244, 0.5], [246, 226, 255, 0.78]], gray: ['#5e6068', '#4d4f57', '#383a42'],
     sand: ['#e6c2d8', '#cfa0c0', '#a87aa0', '#7c567c'],
   },
   w6night: {
     sun: '#dce9ff',
     earth: [40, 58, 92, 0.46], edge: [138, 178, 226, 0.4], wood: [76, 100, 138, 0.46], pool: { col: '#9cc0f0', a: 0.22 },
     flag: 0.62,
-    clear: ['#8ed4e2', '#46acc2', '#227892', '#124560'], top: [[128, 206, 226, 0.5], [204, 240, 250, 0.78]], gray: ['#373f45', '#2b3237', '#191f24'],
+    clear: ['#8ed4e2', '#46acc2', '#227892', '#124560'], top: [[128, 206, 226, 0.5], [204, 240, 250, 0.78]], gray: ['#5c656d', '#4d565e', '#394249'],
     sand: ['#a6bcd8', '#8aa2c4', '#677fa2', '#475a7a'],
   },
   w6predawn: {
@@ -89,14 +89,14 @@ export const SKY_HOURS: Readonly<Record<string, SkyHour>> = {
   w6gold: {
     sun: '#ffedb8',
     earth: [156, 94, 58, 0.24], edge: [255, 216, 140, 0.55], wood: [222, 162, 110, 0.32], pool: { col: '#fff0cc', a: 0.32 },
-    clear: ['#ffeabc', '#bce8c8', '#5fbaaa', '#2c8884'], top: [[255, 236, 186, 0.5], [255, 250, 226, 0.8]], gray: ['#83858a', '#6e6f75', '#4d4e54'],
+    clear: ['#ffe2a0', '#f3b596', '#94688e', '#2f3560'], top: [[255, 226, 158, 0.5], [255, 248, 220, 0.82]], gray: ['#83858a', '#6e6f75', '#4d4e54'],
     sand: ['#ffeab8', '#f4d08e', '#d6aa6a', '#a9824e'],
   },
   w6roof: {
     sun: '#fff8d2',
     flag: 0.62,
     flies: true, earth: [36, 74, 54, 0.44], edge: [134, 214, 160, 0.36], wood: [74, 110, 86, 0.44], pool: { col: '#a8ecc4', a: 0.22 },
-    clear: ['#a8f4d0', '#58c8a0', '#2c9074', '#14584a'], top: [[150, 240, 200, 0.5], [216, 255, 236, 0.78]], gray: ['#384142', '#2b3435', '#192022'],
+    clear: ['#a8f4d0', '#58c8a0', '#2c9074', '#14584a'], top: [[150, 240, 200, 0.5], [216, 255, 236, 0.78]], gray: ['#5a6365', '#4b5456', '#374042'],
     sand: ['#b6d0ac', '#94b48e', '#6c8c6c', '#4a664c'],
   },
 };

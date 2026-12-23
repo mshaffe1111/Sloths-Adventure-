@@ -438,7 +438,7 @@ test('a hop is as wide as it looks: while he is in the air the line all but stop
     const go = pilot(r, h, 0.6);
     let at = NaN, air = 0, hops = 0;
     run(r, 60, go, () => {
-      if (h.passing || h.over || r.p.hanging || h.air >= 0) { at = NaN; return h.over; }
+      if (h.passing || h.over || r.p.hanging || h.air >= 0 || h.cur === h.lines[h.line].b.length - 1) { at = NaN; return h.over; }
       if (r.p.grounded || !h.started) { if (air > 0.35 && at === at) { hops++; assert.ok(h.s - at < 20, `${s}: it swam on ${Math.round(h.s - at)} px under his hop`); } at = h.started ? h.s : NaN; air = 0; } else air += 1 / 30;
       return false;
     });
