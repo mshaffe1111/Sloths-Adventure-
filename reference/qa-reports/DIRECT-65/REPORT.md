@@ -1,6 +1,6 @@
 # DIRECT-65: 6-5 "The Spear", two in one basket
 
-**State, 12-23, 1 PM:** the lead played it start to door on 86d7ca210 and ACCEPTED it as a play. Of his six points, five are laid; the sixth waits for a piece.
+**State, 12-23, 12:54 PM:** the lead played it start to door on 86d7ca210 and ACCEPTED it as a play. Of his six points, five are laid; the sixth waits for a piece.
 **Next step:** when ENG-W6BASKET's `eats: 'far'` is in the base: turn the crux's line round, a bough over it with a basket on it (underside 130 over the rafts, top 154), then the whole bar on one head.
 
 ## The lead's six points
@@ -9,7 +9,7 @@
 | 1 | Matt's shorter joke | in |
 | 2 | "When my cheeks puff, be STILL!", "Nobody looking? Hop over!" | in |
 | 3 | The last spear takes the front basket, coming at him, faster | ENG-W6BASKET builds it |
-| 4 | No two otters side by side in one pose | fewer otters: 11 where 17 stood in 4, 5 and the crux's bank |
+| 4 | No two otters side by side in one pose | fewer otters: 10 where 15 stood in 4, 5 and the crux's bank |
 | 5 | Less gray upright | the world ends 255 px under the water's top; eight places: `view-eight-places-*.webp` |
 | 6 | One surprise in the long run of baskets | the second root of "one breath" has no basket: out in the open, over and gone |
 
