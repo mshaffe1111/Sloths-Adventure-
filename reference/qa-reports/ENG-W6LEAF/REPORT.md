@@ -5,22 +5,23 @@ Everything below was CHECKED by me unless it says otherwise; the head it ran on 
 Play it: `#fixture=roofleaf` (6-81), `#fixture=pulltogether` (6-82).
 
 ## Since then, 12-23 in the afternoon: for 6-8 and 6-9
-**World 6's head is now 920c0676595e0ea1ebc7e4d545156dbea55ac596** (not this branch's tip, which carries World 10's hands: `HANDS.md`). In it:
+**World 6's head is now c0eee56be9849caf63430f7630c34e7a0a6f93da** (not this branch's tip, which carries World 10's hands: `HANDS.md`). In it:
 - **A vine is attached.** It goes up through the leaves and out of the picture at every zoom, the leaf's stalk wound round it. A test refuses any bare top.
 - **The leaves cut the light**, thin ones lit through, green, fading below.
 - **All but one** (`kind: 'shut'`), two otters in the dark, the step back at the bell.
 - **Seen on 6-9's own page:** the earth brown and warm at noon; the shut leaf's shade soft and behind its leaves; "I'm helping." readable while they pull (one play: 6.4 s of the 4 it needs);
   moss with a light on every root in the dark.
 - **An exemption, by the lead's leave:** a dark that roof leaves set is let off levelCheck's rule of a light on every gap, as the fireflies' nights are. 6-9 went from 20 errors (Normal) and 21 (Easy) to none.
-- **Shared, more than World 6:** what is said about a hurt now waits till he stands, in every world. Not in 9 s: not said that time.
+- **Shared, more than World 6:** what is said about a hurt now waits till he stands, in every world. Talk that finds him off his feet for 9 s falls away; a lesson never. All 32 hurt lines of today are talk.
 
 | Check | On | Result |
 |---|---|---|
-| Lock, 102 live stages | a953091e9 | 102 unchanged. Not run on 920c06765 by itself; the branch's head, which holds the same, is in `HANDS.md` |
-| My tests | the branch | 18 of 18 |
-| Planted faults | 2509364f5 | 8 of 8 red (`planted-2509364f5.txt`); for the hurt line 2 of 2 |
+| Lock, 102 live stages | a953091e9 | 102 unchanged. Not run on c0eee56be by itself; the branch's head, which holds the same, is in `HANDS.md` |
+| My tests | the branch | 19 of 19 |
+| Planted faults | 2509364f5 | 8 of 8 red (`planted-2509364f5.txt`); for the hurt line 3 of 3 |
 | Bots, 6-82, seeds 1-6 | a953091e9 | 54 of 54 reach the door |
-| Drawcheck, 6-82 | just before 63d920977 | 6.05 of 7.5 screens. **Not measured at noon with the earth's light and the moss** |
+| Drawcheck, 6-9's real page | c0eee56be merged with t-w6-scout 525c84d17 | At noon, every leaf open: 6.94 of 7.5 screens upright, 6.10 sideways; 219 and 344 of 400 pictures. **It failed first, at 513:** the dark draws six fireflies in every light it is told of, and I told it of the whole level's. Now only of those in the picture |
+| The 89 test files that name the guide | a8b392894 | 777 of 777 pass with the hurt rule made to throw wherever it is used: none uses it, **none changed its timing** (`guide-tests.txt`) |
 
 Open: nobody has played it with a thumb. Two bots on Normal stop at 6-9's x 21669, a hop of 160 px and 54 up (not this piece; SCOUT-W6 has it). DIRECT-58's place on 6-6 is not replayed by me.
 

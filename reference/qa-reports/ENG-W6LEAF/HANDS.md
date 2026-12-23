@@ -63,7 +63,6 @@ The thumb switch is ENG-W7FACE's 9a26b5470, their five files unchanged. Marked l
 | Drawcheck, both walls, both shapes | c51139a60 | 4.5 to 5.1 of 7.5 screens |
 | Lock, 102 live stages | c8787cc33 | 102 unchanged |
 | Lock, 102 live stages, the second wall in | c51139a60 | 102 unchanged. After it came the hurt line, the moss and papers |
-| Test files that touch the guide (for the hurt line) | the branch | GUIDE |
 
 Stills: `hands-upright`, `hands-sideways`, `hands-thunder-upright` (that one from before the glow was cut to one hold), `hands-second-wall-upright`, `hands-second-wall-sideways`. More: `node tools/engine/handshoot.mjs <folder> 5461 10-83`.
 
