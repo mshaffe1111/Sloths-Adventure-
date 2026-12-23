@@ -114,7 +114,7 @@ function watch(t: Toy, note: string) {
     if (p.grounded) assert.ok(Math.abs(t.y() - way) < 8, `${at}: he stands at ${t.y().toFixed(0)}, their floor is at ${way.toFixed(0)}, x ${t.x().toFixed(0)}`);
     assert.ok(t.y() < way + 8, `${at}: he is under their floor, ${t.y().toFixed(0)}`);
     // (brought in from its very end in a few steps)
-    if (s.ride && (s.ride.ph !== 'down' && s.ride.ph !== 'up' || s.ride.t > 0.2)) assert.ok(t.x() >= left(s.ride.q.c) + HALL.rim - 0.01 && t.x() <= left(s.ride.q.c) + HALL.piece - HALL.rim + 0.01, `${at}: he is off the piece that rides, at ${t.x().toFixed(0)}`);
+    if (s.ride && (s.ride.ph === 'feel' || s.ride.ph === 'home' || s.ride.t > 0.2)) assert.ok(t.x() >= left(s.ride.q.c) + HALL.rim - 0.01 && t.x() <= left(s.ride.q.c) + HALL.piece - HALL.rim + 0.01, `${at}: he is off the piece that rides, at ${t.x().toFixed(0)}`);
     // (the engine's own landing help between two flush floors is up to 21 px in a step; nothing of the hall's moves him then)
     if (!s.ride && !fresh && t.h.log[t.h.log.length - 1]?.what !== 'missed') assert.ok(Math.abs(t.x() - hx) <= 24, `${at}: he was moved from ${hx.toFixed(0)} to ${t.x().toFixed(0)}`);
     hx = t.x();
@@ -338,7 +338,10 @@ test('all seven, one after the other: through every door into the next with the 
   while (!isOut(t) && t.sim.t < 240) {
     const pad = good(t); t.sim.frame(pad); see();
     stood = t.sim.p.grounded && !Object.values(pad).some(Boolean) ? stood + 1 / 30 : 0; most = Math.max(most, stood);
-    if (t.h.now !== now) { at.push(`${(t.sim.t - from).toFixed(1)}`); from = t.sim.t; now = t.h.now; }
+    if (t.h.now !== now) {
+      // (he comes out facing the hall, not a wall, room before him, and nothing goes by itself)
+      const n = t.r, d = n.in[0], x = t.x(); assert.equal(t.sim.p.facing, -d); assert.ok(wayAt(n, t.s(), x - d * 30) !== null, `hall ${t.h.now}: a wall or a hole before him`); assert.ok(!t.s().ride);
+      at.push(`${(t.sim.t - from).toFixed(1)}`); from = t.sim.t; now = t.h.now; }
   }
   assert.ok(isOut(t), `hall ${t.h.now}, x ${t.x().toFixed(0)}, floor ${t.s().g}, ${t.sim.t.toFixed(0)} s`);
   assert.equal(t.h.now, 6);
@@ -358,6 +361,18 @@ test("the petal that floats by on a ride, down or up, is caught by one hop at an
     }
     assert.equal(t.h.caught, was + 1, `hall ${hall}, ride ${ride + 1}, a hop at ${at} s`);
   }
+});
+
+test('hall 1: they stand till he has passed the last of them; then their moss, then they fall in; and the door holds him till all four are there', () => {
+  const t = toy('normal', 1), W = wide(HALL1), stood = t.s().three.map((q) => q.x);
+  while (t.x() < 460) { t.sim.frame({ right: true }); if (t.x() < 468) { assert.deepEqual(t.s().three.map((q) => q.x), stood); assert.equal(t.h.log.length, 0, `at ${t.x().toFixed(0)}`); } }
+  // (he stands beside them, not past them: they wait)
+  for (let i = 0; i < 60; i++) t.sim.frame({});
+  assert.equal(t.h.log.length, 0);
+  let held = 0;
+  while (!isOut(t) && t.sim.t < 25) { t.sim.frame({ right: true }); const all = t.s().three.every((q) => q.x > W - 260) && t.s().met === Infinity; if (!all) { assert.ok(t.x() < W, `through at ${t.x().toFixed(0)} without them`); if (t.x() > W - 40) held++; } }
+  assert.ok(isOut(t) && held > 20, `${held}`);
+  assert.deepEqual(t.h.log.filter((q) => q.what === 'moss' || q.what === 'in line').map((q) => q.what), ['moss', 'in line']);
 });
 
 test('a hall written wrong says so', () => {
