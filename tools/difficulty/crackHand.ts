@@ -13,6 +13,7 @@ import type { DirectLayout, Setting } from '../../src/game/direct/lay.ts';
 import type { FacePiece } from '../../src/game/pieces/facePiece.ts';
 import type { CrackPiece } from '../../src/game/pieces/crackPiece.ts';
 import type { Platform } from '../../src/game/types.ts';
+import { breathNow, GATE } from '../../src/game/faceStone.ts';
 import { HANDS, HABITS, type Who } from './hand.ts';
 
 export interface Seen { sim: RealPlay; face: FacePiece; crack: CrackPiece }
@@ -129,6 +130,19 @@ export function playEight(setting: Setting, who: Who, seed: number, eye?: (s: Se
   return { late, through, seconds: sim.t - t0, hurt: h.hurt };
 }
 
+/** the quickest there is: asks the face running, straight up these ledges without a look, and along: how late he is at the gate (s; under 0: through). NaN: he does not get up that way */
+export function fastEight(setting: Setting, ledges: readonly number[], seed: number): number {
+  const s = crackSim(setting), h = new Hand(s, 0.05 * (seed % 4), seed), { sim, face } = s, run = face.runs[0], E = EIGHT, F = E.floor, up = (k: number) => F - E.step * k;
+  const row = [floorAt(sim, 20, F), ...ledges.map((k) => floorAt(sim, E.ledges[k - 1] + 10, up(k))), floorAt(sim, E.way.x0 + 10, up(7))];
+  sim.stand(E.face + 110, F);
+  while (run.phase === 'shut') h.frame({ left: true });
+  const asked = sim.t;
+  if (!h.climb(row, 20)) return NaN;
+  for (let k = 0; k < 300 && sim.p.x < E.gate - 42; k++) h.frame({ right: true });
+  const easy = setting === 'easy';
+  return sim.t - asked - (breathNow(easy) + GATE.opens + GATE.rest[setting] + GATE.sags);
+}
+
 export interface Nine { out: boolean; /** where it ended when it did not go: the step, and his place in the room */ at: string; seconds: number; hurt: number }
 /** the room's floors by name: S the flag's floor, D the middle road, R behind gate A, W the upper road, and the tiles */
 export function nineFloors(sim: RealPlay) {
@@ -183,6 +197,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const all = Array.from({ length: n }, (_, k) => playNine(setting, who, k + 1)), sec = all.map((q) => q.seconds).sort((a, b) => a - b), no: Record<string, number> = {};
     for (const q of all) if (!q.out) { const w = q.at.split(', at')[0]; no[w] = (no[w] ?? 0) + 1; }
     console.log(`beat 9, ${setting}, a ${who} hand who knows the way, ${n} plays: ${all.filter((q) => q.out).length} go out at the first try, ${sec[n >> 1].toFixed(0)} s in the middle; the others end at ${JSON.stringify(no)}; hurt ${all.reduce((m, q) => m + q.hurt, 0)}`);
+  }
+  for (const setting of ['normal', 'easy'] as const) for (const [name, ks] of [['every ledge', [1, 2, 3, 4, 5, 6]], ['two at a time', [2, 4, 6]], ['two at a time from the first', [1, 3, 5]]] as const) {
+    const late = Array.from({ length: n }, (_, k) => fastEight(setting, ks, k + 1)).filter((x) => !Number.isNaN(x)).sort((a, b) => a - b);
+    console.log(`beat 8, ${setting}, the quickest runner, ${name}: ${late.length ? `${late[0].toFixed(1)} s late at the best of ${n}` : `does not get up that way in ${n}`}`);
   }
   for (const setting of ['normal', 'easy'] as const) for (const which of ['A', 'B'] as const) {
     const late = Array.from({ length: n }, (_, k) => runNine(setting, 'sure', k + 1, which)).sort((a, b) => a - b);

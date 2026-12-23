@@ -5,6 +5,7 @@
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { Platform } from '../types.ts';
 import { sound } from '../audio.ts';
+import { FACE } from '../faceStone.ts';
 import { CRACK, newCrackRun, stepCrack, type CrackEvent, type CrackLaid, type CrackRun } from '../crackTile.ts';
 import { drawCrack, drawCrackDust } from '../crackArt.ts';
 
@@ -43,6 +44,7 @@ export class CrackPiece implements StagePiece {
       this.trod[i] = on;
       const home = !!l.home && p.grounded && Math.abs(p.x - l.home.x) <= CRACK.near && Math.abs(p.y - l.home.y) < 6;
       const ev = stepCrack(l, r, dt, !!tile.broken, home);
+      this.shows(r, tile, slab, host);
       if (!ev) return;
       this.log.push({ t: host.t, row: i, what: ev });
       if (ev === 'home') { tile.broken = false; tile.fragileTimer = undefined; slab.broken = true; }
@@ -54,6 +56,15 @@ export class CrackPiece implements StagePiece {
         sound.playRock();
       }
     });
+  }
+
+  /** a tile over a face: from his first foot on it till a moment after it has landed, the view holds him, the tile and the face. What it lands on is the whole point,
+   *  and it was under the view's foot, or off its side as he stepped back */
+  private shows(r: CrackRun, tile: Platform, slab: Platform, host: PieceHost) {
+    const p = host.player;
+    if (slab.weighs === undefined || !(r.phase === 'fall' || (r.phase === 'down' && r.t < CRACK.seen) || (r.phase === 'whole' && tile.fragileTimer !== undefined))) return;
+    if (p.x < tile.x - 260 || p.x > tile.x + tile.width + 260 || p.y > slab.y + CRACK.h + 60 || p.y < tile.y - 260) return;
+    host.frame({ x0: Math.min(p.x - 50, tile.x - 10), x1: Math.max(p.x + 50, tile.x + tile.width + 10), y0: Math.min(p.y, tile.y) - 100, y1: slab.y + CRACK.h + FACE.h });
   }
 
   respawn(host: PieceHost) {

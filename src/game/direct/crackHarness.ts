@@ -2,7 +2,7 @@
  * 7-1's TWO HARDEST BEATS IN GRAY on one toy row (ENG-STEPFOOT; DIRECT-62's plan, reference/design/v2/w7-1-plan.md): `window.__play('7-86')`, DEV only; in no
  * world's list. A toy HARNESS (generalitycheck.ts exempts *Harness.ts). World 7's own config, flat gray; no words, no fall, nothing that hurts.
  *
- *   8 'the gate nobody reaches'   a face on the floor, its gate seven ledges up and 500 on. Asked with his own foot he is 2.5 s late (Easy 1.1). A cracked tile hangs
+ *   8 'the gate nobody reaches'   a face on the floor, its gate seven ledges up and 500 on. Asked with his own foot he is always late (crackHand.ts fastEight). A cracked tile hangs
  *                                 over the face, off the way up: stepped on and BACK it falls on the face, and the gate stays open
  *   9 'the hard place'            one room, 620 wide and 640 tall, whole in view: four tiles, two rises of 250, two faces, two gates (room.mjs has the states). The way:
  *                                 T1 ON, T2 BACK, over its hole and through A, T4 BACK, back, T3 ON, out through B, on the left. Below, the way leads round to the flag,
@@ -13,10 +13,11 @@ import type { FaceRow } from '../faceStone.ts';
 import type { CrackRow } from '../crackTile.ts';
 
 export const CRACK_TOY = '7-86';
-/** beat 8: the floor, the ledges' step up, the face, the tile over it, the way along and its gate */
+/** beat 8: a step is 112 up, so two at once (224) are over what he gets up on either setting (194, Easy 214): at 92 a quick thumb on Easy took them two at a time and
+ *  was at the gate 2.2 s before it shut. A plain hop is 98: each ledge is a double jump. The floor, the ledges' step up, the face, the tile over it, the way along and its gate */
 export const EIGHT = {
-  floor: 1400, spawn: 90, flag: 160, step: 92, w: 128,
-  face: 610, tile: { x0: 545, x1: 675, up: 276 },
+  floor: 1560, spawn: 90, flag: 160, step: 112, w: 128,
+  face: 610, tile: { x0: 545, x1: 675, up: 336 },
   /** the seven ledges' left ends, from the floor up: up the left side, the third one's right end by the tile */
   ledges: [330, 190, 417, 250, 110, 250, 390],
   /** the way along at the seventh's height, and its gate */

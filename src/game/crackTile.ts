@@ -15,6 +15,8 @@ export const CRACK = {
   g: 1700, most: 1000,
   /** it flies home in this long (s), in the picture only */
   back: 0.5,
+  /** the view stays on it this long after it has landed on a face (s): its eyes open */
+  seen: 1.1,
   /** he stands this near the row's `home` (px) */
   near: 44,
 } as const;

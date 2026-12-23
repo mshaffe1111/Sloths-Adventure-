@@ -9,7 +9,7 @@ import { wholeFaults } from './pieces/wholePiece.ts';
 import { EIGHT, NINE } from './direct/crackHarness.ts';
 import type { Setting } from './direct/lay.ts';
 import type { Platform } from './types.ts';
-import { crackSim, floorAt, Hand, nineFloors, playEight, playNine, runNine, type Seen } from '../../tools/difficulty/crackHand.ts';
+import { crackSim, fastEight, floorAt, Hand, nineFloors, playEight, playNine, runNine, type Seen } from '../../tools/difficulty/crackHand.ts';
 
 const DT = 1 / 30, BOTH = ['normal', 'easy'] as const, near = (a: number, b: number, by: number, say: string) => assert.ok(Math.abs(a - b) <= by, `${say}: ${a.toFixed(2)}, not ${b}`);
 const Y = EIGHT.floor - 7 * EIGHT.step, X = (x: number) => NINE.x + x, KEYS = ['T1', 'T2', 'T3', 'T4'] as const;
@@ -139,8 +139,27 @@ test('come up to a shut gate, it opens its eyes, looks at the stone he should as
   assert.deepEqual(face.log.map((l) => l.what), ['peek']);
 });
 
+test('from his first foot on a tile over a face till its eyes have opened, the view is asked to hold him, the tile and the face; a tile over plain floor asks nothing', () => {
+  const s = crackSim('normal'), h = new Hand(s, 0, 1), { sim, crack } = s, E = EIGHT, tile = plat(s, crack.rows[0].tile);
+  sim.stand(E.tile.x0 - 30, tile.y);
+  h.wait(0.2);
+  const host = (sim.e as unknown as { pieceHost: { frame(b: object): void } }).pieceHost, asked: Array<{ x0: number; x1: number; y0: number; y1: number }> = [], real = host.frame;
+  host.frame = (b) => { asked.push(b as never); real(b as never); };
+  while (h.on() !== tile.id) h.frame({ right: true });
+  h.walk(E.tile.x0 - 40, 10, 3);
+  while (crack.runs[0].phase !== 'down') { const n = asked.length; h.frame({}); if (asked.length === n) assert.fail(`nothing asked, ${crack.runs[0].phase}`); }
+  h.wait(CRACK.seen - 0.1);
+  const b = asked.at(-1)!;
+  assert.ok(b.x0 < sim.p.x && b.x1 > E.tile.x1 && b.y0 < tile.y - 80 && b.y1 >= E.floor + FACE.h, JSON.stringify(b));
+  h.wait(0.3);
+  const n = asked.length;
+  h.wait(1);
+  assert.equal(asked.length, n, 'and then it lets go');
+});
+
 test('beat 8: whoever asks with his own foot and runs finds it shut; the tile dropped on the face opens it for good; nobody is hurt', () => {
   for (const set of BOTH) for (const who of ['sure', 'child'] as const) for (const seed of [1, 2, 3]) {
+    if (who === 'sure') for (const ks of [[1, 2, 3, 4, 5, 6], [2, 4, 6], [1, 3, 5]]) { const late = fastEight(set, ks, seed); assert.ok(Number.isNaN(late) || late > 1, `${set}: the quickest runner by ledges ${ks}: ${late.toFixed(1)} s late`); }
     const q = playEight(set, who, seed);
     assert.ok(q.late > 0, `${set}, ${who} ${seed}: ${q.late.toFixed(1)} s late`);
     assert.deepEqual([q.through, q.hurt], [true, 0], `${set}, ${who} ${seed}`);
