@@ -57,3 +57,10 @@ sideways six 5-6 x1: middle 27.4 p95 41.4 worst 76 ms (1512 frames, every one dr
 sideways nine 5-9 x1: middle 24.9 p95 46.5 worst 83.1 ms (1512 frames, every one drawn at 1688x780@q0) | over 33.4: 332 | over 50: 40 | over 85: 0 | to six: 0.909x middle, 1.123x p95
 sideways of43 4-3 x1: middle 26.7 p95 42.3 worst 73.3 ms (1512 frames, every one drawn at 1688x780@q0) | over 33.4: 259 | over 50: 9 | over 85: 0 | to six: 0.974x middle, 1.022x p95
 PWDONE
+== upright 11:59
+upright five 5-5 x1: middle 19.9 p95 37.2 worst 98.6 ms (2004 frames, every one drawn at 780x1688@q0) | over 33.4: 165 | over 50: 6 | over 85: 1 at x14436,y1600 98.6 | to five: 1.000x middle, 1.000x p95
+upright of43 4-3 x1: middle 18.3 p95 32.4 worst 47.3 ms (2004 frames, every one drawn at 780x1688@q0) | over 33.4: 58 | over 50: 0 | over 85: 0 | to five: 0.920x middle, 0.871x p95
+== sideways 12:01
+sideways five 5-5 x1: middle 24.2 p95 40.1 worst 84 ms (2004 frames, every one drawn at 1688x780@q0) | over 33.4: 246 | over 50: 15 | over 85: 0 | to five: 1.000x middle, 1.000x p95
+sideways of43 4-3 x1: middle 24.6 p95 32.5 worst 48.8 ms (2004 frames, every one drawn at 1688x780@q0) | over 33.4: 62 | over 50: 0 | over 85: 0 | to five: 1.017x middle, 0.810x p95
+PWDONE 12:03
