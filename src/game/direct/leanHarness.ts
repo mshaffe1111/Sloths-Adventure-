@@ -6,6 +6,7 @@
  *   row 1  the little one, along the level and off a small ledge, on to its bed. It does not wake
  *   row 2  the room (a gap in the floor, all in view): he hops over it to the big one, and leans that into the gap: a roller can be a floor
  *   row 3  the little one, over the big one's back, to its hollow (a fourth row, if he lets go on the way). The wall goes down
+ *   The rows are long (4 to 5 s) so that he rolls a stone about twice as long as he leans on it asleep: a breath a row is only worth a long row.
  *   and the first mistake: the little one leaned on first bumps into the big one, or falls in the gap. It wakes, laughs, and trundles back to its bed
  */
 import type { DirectLayout, Setting } from './lay.ts';
@@ -13,12 +14,12 @@ import type { DirectLayout, Setting } from './lay.ts';
 export const LEAN_TOY = '7-85';
 const F = 1000;
 export const LEAN_ROW = {
-  width: 1860, height: 1400, spawn: 160, floor: F,
+  width: 2560, height: 1400, spawn: 160, floor: F,
   /** the level he starts on: how high over the room, and where it ends */
-  ledge: 60, edge: 700,
+  ledge: 60, edge: 1130,
   /** its bed is 135 px off the ledge: running off it he lands BEHIND it (at 62 he went out over its head, and hardly ever got behind it) */
-  little: { x: 340, size: 52, bed: 835 }, big: { x: 955, size: 80 },
-  gap: { x0: 1096, x1: 1180 }, hollow: 1420, gate: { x: 1510, w: 26, h: 290 }, exit: 1690,
+  little: { x: 340, size: 52, bed: 1265 }, big: { x: 1385, size: 80 },
+  gap: { x0: 1526, x1: 1610 }, hollow: 2110, gate: { x: 2200, w: 26, h: 290 }, exit: 2390,
 } as const;
 
 export function leanToyLayout(_s: Setting): DirectLayout {

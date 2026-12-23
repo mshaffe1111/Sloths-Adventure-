@@ -1,7 +1,7 @@
 /**
  * THE LEAN TOY AS ONE PAGE (ENG-W6HERD): one gray room (direct/leanHarness.ts) and nothing else: no menu, no HUD, no Dot, no save, no word about the rule. In
  * place of App.tsx in the toy's own build only (python3 tools/testlink/build.py --toy lean; vite.testlink.config.ts); never in the game. A small switch, top
- * left, holds the three breaths on both settings; the play log (leanWatch.ts) is behind it.
+ * left, holds the two settings; the play log (leanWatch.ts) is behind it.
  */
 import React from 'react';
 import { GameEngine } from '../game/engine.ts';
@@ -13,14 +13,13 @@ import { setDifficulty } from '../game/difficulty.ts';
 import { DIRECT_LEVELS } from '../game/direct/registry.ts';
 import { LEAN_TOY, leanToyLayout } from '../game/direct/leanHarness.ts';
 import { threadFixtureLevel } from '../game/threadFixtureStage.ts';
-import { LEAN_TRY, tryLean } from '../game/roller.ts';
+import { leanBreath } from '../game/roller.ts';
 import { sayLean } from '../game/leanWatch.ts';
 import { sound } from '../game/audio.ts';
 import type { RollerPiece } from '../game/pieces/rollerPiece.ts';
 import { CSS } from './FaceToyApp.tsx';
 
 type Setting = 'normal' | 'easy';
-interface Pick { setting: Setting; i: number }
 interface Inside { pieces: Array<{ kind: string }>; gameTime: number }
 const KEY = 'lean-toy-plays';
 const load = (): string[] => { try { return JSON.parse(localStorage.getItem(KEY) ?? '[]') as string[]; } catch { return []; } };
@@ -31,7 +30,7 @@ export default function App() {
   const canvas = React.useRef<HTMLCanvasElement>(null);
   const [input] = React.useState(() => new InputEngine());
   const engine = React.useRef<GameEngine | null>(null);
-  const [pick, setPick] = React.useState<Pick>({ setting: 'normal', i: 0 });
+  const [pick, setPick] = React.useState<Setting>('normal');
   const now = React.useRef(pick);
   const [open, setOpen] = React.useState(false);
   const [done, setDone] = React.useState(false);
@@ -46,7 +45,7 @@ export default function App() {
     const w = piece();
     if (kept.current || !w?.log.length) return;
     kept.current = true;
-    const p = now.current, head = `${new Date().toLocaleString()}, ${p.setting === 'easy' ? 'Easy' : 'Normal'}, a breath of ${LEAN_TRY[p.setting][p.i]} s, sound ${sound.isMuted ? 'off' : 'on'}`;
+    const p = now.current, head = `${new Date().toLocaleString()}, ${p === 'easy' ? 'Easy' : 'Normal'}, a breath of ${leanBreath(p === 'easy', 0)} s, then ${leanBreath(p === 'easy', 1)}, sound ${sound.isMuted ? 'off' : 'on'}`;
     setPlays((was) => {
       const next = [...was, `${head}\n${sayLean(w, ended).lines.join('\n')}`].slice(-60);
       try { localStorage.setItem(KEY, JSON.stringify(next)); } catch { /* storage blocked: kept while the page is open */ }
@@ -54,14 +53,13 @@ export default function App() {
     });
   }, []);
 
-  const start = React.useCallback((p: Pick) => {
+  const start = React.useCallback((p: Setting) => {
     if (!canvas.current) return;
     keep(null);
     engine.current?.stop();
     now.current = p;
     setPick(p); setOpen(false); setDone(false); setLog(false);
-    setDifficulty(p.setting);
-    tryLean(p.i);
+    setDifficulty(p);
     input.clearAll();
     const none = () => {};
     const e = new GameEngine(canvas.current, { ...threadFixtureLevel(LEAN_TOY), unlocked: true }, input, {
@@ -85,17 +83,12 @@ export default function App() {
     <div className="ft">
       <canvas ref={canvas} className="ft-canvas" />
       {!done && <ControlSwitch inputEngine={input} world={7} />}
-      <button type="button" className="ft-chip" aria-expanded={open} onClick={() => setOpen(!open)}>{LEAN_TRY[pick.setting][pick.i].toFixed(1)}</button>
+      <button type="button" className="ft-chip" aria-expanded={open} onClick={() => setOpen(!open)}>{pick === 'easy' ? 'Easy' : 'Normal'}</button>
       {open && (
-        <div className="ft-card ft-pick" role="dialog" aria-label="The breath">
-          {(['normal', 'easy'] as const).map((s) => (
-            <div key={s} className="ft-row">
-              <span>{s === 'easy' ? 'Easy' : 'Normal'}</span>
-              {LEAN_TRY[s].map((b, i) => (
-                <button type="button" key={b} className={pick.setting === s && pick.i === i ? 'on' : ''} onClick={() => start({ setting: s, i })}>{b.toFixed(1)}</button>
-              ))}
-            </div>
-          ))}
+        <div className="ft-card ft-pick" role="dialog" aria-label="The setting">
+          <div className="ft-row">
+            {(['normal', 'easy'] as const).map((s) => <button type="button" key={s} className={`wide${pick === s ? ' on' : ''}`} onClick={() => start(s)}>{s === 'easy' ? 'Easy' : 'Normal'}</button>)}
+          </div>
           <div className="ft-row">
             <button type="button" className="wide" onClick={() => { sound.toggleMute(); setMuted(sound.isMuted); }}>{muted ? 'Sound is off' : 'Sound is on'}</button>
             <button type="button" className="wide" onClick={() => { setLog(true); setOpen(false); }}>Plays: {plays.length}</button>

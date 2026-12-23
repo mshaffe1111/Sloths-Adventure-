@@ -6,7 +6,7 @@
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { Platform } from '../types.ts';
 import { sound } from '../audio.ts';
-import { givesNow, LEAN, leanBreath, newRollerRun, rollerLook, solidNow, stepRoller, type Around, type RollerEvent, type RollerLaid, type RollerRun, type RollerStone } from '../roller.ts';
+import { givesNow, LEAN, leanBreath, leanFace, newRollerRun, rollerLook, solidNow, stepRoller, type Around, type RollerEvent, type RollerLaid, type RollerRun, type RollerStone } from '../roller.ts';
 import { drawGate, drawHollow, drawRoller, drawSlip } from '../rollerArt.ts';
 
 /** half his body, as the walls hold him (engine.ts) */
@@ -18,10 +18,11 @@ export class RollerPiece implements StagePiece {
   readonly layers: readonly PieceLayer[] = ['world'];
   readonly stones: Live[];
   readonly log: Array<{ t: number; id: string; what: Exclude<RollerEvent, null>; /** how long he had leaned (let, go) */ s?: number }> = [];
-  /** seconds he has leaned with nothing rolling, and with it rolling */
+  /** seconds he has leaned through its breaths, and with it rolling */
   readonly lean = { still: 0, rolling: 0 };
   readonly open: number[];
   private readonly his = { x: 0, y: 0 };
+  private readonly at = { x: 0, y: 0 };
   constructor(readonly rows: readonly RollerLaid[]) {
     this.stones = rows.flatMap((l, row) => l.stones.map((s) => ({ s, r: newRollerRun(s), face: 0, was: 0, quarter: 0, row, gives: 0 })));
     this.open = rows.map(() => 0);
@@ -58,10 +59,11 @@ export class RollerPiece implements StagePiece {
       const push = plat.lean?.push ?? 0, x = r.x, was = r.phase, t = r.t;
       if (plat.lean) plat.lean.push = 0;
       const clear = Math.abs(p.x - r.home.x - s.size / 2) > s.size / 2 + HALF + 2 || p.y <= r.home.floor - s.size + 2;
-      const ev = stepRoller(this.rows[q.row], s, r, dt, push, leanBreath(host.easy), this.around(host, q), clear, p.x);
+      const ev = stepRoller(this.rows[q.row], s, r, dt, push, leanBreath(host.easy, r.met), this.around(host, q), clear, p.x, leanFace(r.met, this.stones.filter((z) => z !== q && z.row === q.row && z.r.met).length));
       // (home, and he stands in its bed: it eases him out by the side he is nearer, it never waits on him)
       if (r.phase === 'home' && !clear && r.x === r.home.x) { const mid = r.x + s.size / 2, d = p.x < mid ? -1 : 1, to = mid + d * (s.size / 2 + HALF + 3); p.x += Math.sign(to - p.x) * Math.min(Math.abs(to - p.x), 260 * dt); }
-      if (push) this.lean[r.phase === 'roll' || r.phase === 'fall' ? 'rolling' : 'still'] += dt;
+      if (push && r.phase === 'think') this.lean.still += dt;
+      else if (push && (r.phase === 'roll' || r.phase === 'fall')) this.lean.rolling += dt;
       const gives = givesNow(r), more = gives - q.gives;
       q.gives = gives;
       if (push && more) p.x += more;
@@ -114,7 +116,9 @@ export class RollerPiece implements StagePiece {
         const n = Math.max(1, Math.round(r.breath / 0.55)), k = (r.t / r.breath) * n;
         drawSlip(ctx, p.x - r.dir * 22, r.y + s.size, -r.dir as 1 | -1, k % 1);
       }
-      drawRoller(ctx, r.x + q.gives, r.y + sunk, s.size, !!s.little, look, flat, q.face, -r.dir as 1 | -1, this.his);
+      const beside = look.other ? this.stones.find((z) => z !== q && z.row === q.row) : undefined;
+      this.at.x = beside ? beside.r.x + beside.s.size / 2 : this.his.x; this.at.y = beside ? beside.r.y + beside.s.size / 2 : this.his.y;
+      drawRoller(ctx, r.x + q.gives, r.y + sunk, s.size, !!s.little, look, flat, q.face, -r.dir as 1 | -1, this.at);
     }
   }
 }

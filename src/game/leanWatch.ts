@@ -19,6 +19,6 @@ export function sayLean(w: RollerPiece, ended: number | null): LeanSay {
     else if (e.what === 'in') lines.push(`${at(e.t)}  the ${e.id} one lies where it belongs`);
     if (['settle', 'drop', 'in', 'wake', 'no'].includes(e.what) && went.has(e.id)) { lines[lines.length - (e.what === 'settle' || e.what === 'drop' || e.what === 'wake' ? 0 : 1)] = `${at(e.t)}  rolled for ${(e.t - went.get(e.id)!).toFixed(1)} s${e.what === 'in' ? ', and lies where it belongs' : e.what === 'drop' ? ', and drops' : e.what === 'wake' ? ', and is stuck' : ''}`; went.delete(e.id); }
   }
-  lines.push(`rows ${rows}, let go too soon ${lets}, laughed at ${laughs}`, `his shoulder to a stone that stood still: ${w.lean.still.toFixed(1)} s; to one that rolled: ${w.lean.rolling.toFixed(1)} s`, ended === null ? 'not finished' : `${at(ended)}  at the way out`);
+  lines.push(`rows ${rows}, let go too soon ${lets}, laughed at ${laughs}`, `leaning through its breaths: ${w.lean.still.toFixed(1)} s; rolling it: ${w.lean.rolling.toFixed(1)} s`, ended === null ? 'not finished' : `${at(ended)}  at the way out`);
   return { rows, let: lets, laughs, still: w.lean.still, rolling: w.lean.rolling, lines };
 }

@@ -54,21 +54,21 @@ const SCENES = {
     await till(h, 0, 'roll', 0.8); await h.shot('a9-rolls', st);
     await h.page.keyboard.up('ArrowRight');
   },
-  /** the room: the first mistake and its laugh, the big one into the gap, the little one over its back and home */
+  /** the room: the first mistake and its laugh, the big one into the gap, the little one over its back and home; and its other faces */
   async room(h) {
     const st = state(h), kb = h.page.keyboard, right = async (i, phase, t) => { await kb.down('ArrowRight'); await till(h, i, phase, t); };
     await h.stand(300, 940, 300);
     await right(0, 'fall', 0.1); await h.shot('b1-off-the-ledge', st);
-    await right(0, 'think', 1); await h.shot('b2-leans-on-the-little-one', st);
+    await right(0, 'think', 0.6); await h.shot('b2-yawns', st);
     await till(h, 0, 'wake', 0.25); await kb.up('ArrowRight'); await h.shot('b3-wakes', st);
     await till(h, 0, 'laugh', 0.4); await h.shot('b4-laughs', st);
     await till(h, 0, 'home', 0.12); await h.shot('b5-trundles-home', st);
     await till(h, 0, 'sleep', 0.5);
-    await h.stand(925, 1000, 300);
-    await right(1, 'think', 1.2); await h.shot('b6-leans-on-the-big-one', st);
+    await h.stand(1355, 1000, 300);
+    await right(1, 'think', 1.2); await h.shot('b6-the-big-one-looks-at-the-little-one', st);
     await right(1, 'roll', 0.35); await h.shot('b7-tumbles', st);
     await right(1, 'in', 0.3); await kb.up('ArrowRight'); await h.shot('b8-a-floor', st);
-    await h.stand(790, 1000, 300);
+    await h.stand(1220, 1000, 300);
     await right(0, 'roll', 1.75); await h.shot('b9-over-its-back', st);
     await right(0, 'in', 0.3); await kb.up('ArrowRight'); await h.step(900); await h.shot('b10-home', st);
   },

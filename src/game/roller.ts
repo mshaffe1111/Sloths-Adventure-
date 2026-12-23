@@ -5,7 +5,9 @@
  * drawn by rollerArt.ts.
  *
  *   sleep   its eyes are lines
- *   think   his shoulder is to it: it rocks under him, further with every shove, and one eye opens and looks at him. Leave it (LEAN.slack s) and it settles back
+ *   think   his shoulder is to it: it rocks under him, further with every shove. THE FIRST TIME he leans on a stone it takes the world's whole breath, and one eye
+ *           opens (three looks, in turn: at him, at the other stone, or shut all the harder). After that it is only half asleep: a shorter breath, and a yawn
+ *           (the lead, 12-23). Leave it (LEAN.slack s) and it settles back
  *   roll    it goes, and goes on while he leans. Off a ledge it falls, and does not wake
  *   no      something stands in its way: it says so at once, it never thinks first and then does nothing
  *   in      it lies where it was wanted (its hole, or the hollow): for good
@@ -16,6 +18,8 @@ import { breathNow } from './faceStone.ts';
 export const LEAN = {
   /** his shoulder may come off it this long and the row goes on (s): a slipping thumb is no new row, or every slip costs a breath */
   slack: 0.5,
+  /** the breath of a stone he has woken before (s); the first one is the world's own */
+  again: { normal: 1.2, easy: 1.5 },
   /** rolling: how fast (px/s), how quickly it gets there and how quickly it stops when he lets go (px/s²) */
   speed: 175, up: 420, stop: 620,
   gravity: 1700,
@@ -35,12 +39,13 @@ export const LEAN = {
   hollow: 12, opens: 0.5,
 } as const;
 
-/** the breaths the toy tries, on Normal and on Easy (s): the world's own, a shorter one, a yawn */
-export const LEAN_TRY = { normal: [2, 1.2, 0.6], easy: [2.5, 1.5, 0.8] } as const;
-let tried: { normal: number; easy: number } | null = null;
-/** the breath of a row: the world's one breath (faceStone.ts), unless the toy tries another */
-export const leanBreath = (easy: boolean): number => (tried ? (easy ? tried.easy : tried.normal) : breathNow(easy));
-export function tryLean(i: number | null): void { tried = i === null ? null : { normal: LEAN_TRY.normal[i], easy: LEAN_TRY.easy[i] }; }
+/** the breath of a row (s): the world's one breath (faceStone.ts) the first time he leans on a stone, `again` once he has woken it */
+export const leanBreath = (easy: boolean, met: number): number => (met ? LEAN.again[easy ? 'easy' : 'normal'] : breathNow(easy));
+/** what its face does in the breath: the first time, `him`, `other` (it looks at the stone beside it) and `hard` (a peep, and shut all the harder) in turn; after that a yawn, and now and then `hard` */
+export type LeanFace = 'him' | 'other' | 'hard' | 'yawn';
+const FIRST: readonly LeanFace[] = ['him', 'other', 'hard'], AGAIN: readonly LeanFace[] = ['yawn', 'yawn', 'hard'];
+/** `met`: how often he has woken this one, `turn`: how many of the room he had woken for the first time before it */
+export const leanFace = (met: number, turn: number): LeanFace => (met ? AGAIN[(met - 1) % AGAIN.length] : FIRST[turn % FIRST.length]);
 
 /** one stone: its left side's x, the floor it lies on, how wide and high it is (over 50: lower is no wall to him). `little`: the one he brings home */
 export interface RollerStone { id: string; x: number; floor: number; size: number; little?: true; /** its bed further on: once it has fallen on to this floor it lies here, and this is its home from then */ bed?: { x: number; floor: number } }
@@ -66,6 +71,9 @@ export interface RollerRun {
   slack: number;
   /** the breath this row takes (s), and how much of it he has leaned */
   breath: number;
+  /** how often he has woken it, and what its face does in this breath */
+  met: number;
+  face: LeanFace;
   /** how far it has rolled (px, + right): what turns it */
   rolled: number;
   home: { x: number; floor: number };
@@ -76,7 +84,7 @@ export interface RollerRun {
 }
 export type RollerEvent = 'lean' | 'go' | 'let' | 'settle' | 'no' | 'drop' | 'land' | 'in' | 'wake' | 'laugh' | 'home' | null;
 
-export const newRollerRun = (s: RollerStone): RollerRun => ({ phase: 'sleep', t: 0, x: s.x, y: s.floor - s.size, v: 0, vy: 0, dir: 1, slack: 0, breath: 0, rolled: 0, home: { x: s.x, floor: s.floor }, from: { x: s.x, y: 0 }, over: false });
+export const newRollerRun = (s: RollerStone): RollerRun => ({ phase: 'sleep', t: 0, x: s.x, y: s.floor - s.size, v: 0, vy: 0, dir: 1, slack: 0, breath: 0, met: 0, face: 'him', rolled: 0, home: { x: s.x, floor: s.floor }, from: { x: s.x, y: 0 }, over: false });
 /** is it there to lean on, stand on and bump into */
 export const solidNow = (r: RollerRun): boolean => r.phase !== 'home';
 
@@ -99,7 +107,7 @@ export function stuck(row: RollerRow, s: RollerStone, r: RollerRun, a: Around): 
 }
 
 /** one fixed step. `push`: the way his shoulder is to it now, 0 not at all. `clear`: nobody stands where it would lie down again at home; `his`: his x */
-export function stepRoller(row: RollerRow, s: RollerStone, r: RollerRun, dt: number, push: -1 | 0 | 1, breath: number, a: Around, clear: boolean, his = NaN): RollerEvent {
+export function stepRoller(row: RollerRow, s: RollerStone, r: RollerRun, dt: number, push: -1 | 0 | 1, breath: number, a: Around, clear: boolean, his = NaN, face: LeanFace = 'him'): RollerEvent {
   let ev: RollerEvent = null;
   const go = (phase: RollerPhase, e: RollerEvent = null) => { r.phase = phase; r.t = 0; if (e) ev = e; };
   const side = (d: 1 | -1) => (d > 0 ? r.x + s.size : r.x), space = (d: 1 | -1) => (a.wall(side(d), d, r.y, r.y + s.size, true) - side(d)) * d;
@@ -112,13 +120,14 @@ export function stepRoller(row: RollerRow, s: RollerStone, r: RollerRun, dt: num
     if (!push) return null;
     r.dir = push; r.slack = 0;
     if (space(push) < 1) go('no', 'no');
-    else { r.breath = breath; go('think', 'lean'); }
+    else { r.breath = breath; r.face = face; go('think', 'lean'); }
   } else if (r.phase === 'no') {
     // (it has said no: it says it again only to a new shove)
     if (r.t >= LEAN.no && r.slack > 0.1) go('sleep');
   } else if (r.phase === 'think') {
-    if (r.slack > LEAN.slack || push === -r.dir) go('sleep', 'let');
-    else if (r.t >= r.breath - dt * 0.01) { r.v = 0; go('roll', 'go'); }
+    // (let go in the first half of its breath he has not woken it yet)
+    if (r.slack > LEAN.slack || push === -r.dir) { if (r.t > r.breath / 2) r.met++; go('sleep', 'let'); }
+    else if (r.t >= r.breath - dt * 0.01) { r.v = 0; r.met++; go('roll', 'go'); }
   } else if (r.phase === 'roll') {
     r.v = push === r.dir ? Math.min(LEAN.speed, r.v + LEAN.up * dt) : Math.max(0, r.v - LEAN.stop * dt);
     const d = Math.min(r.v * dt, Math.max(0, space(r.dir))), hollow = row.hollow.of === s.id ? row.hollow.x - s.size / 2 : NaN, was = r.x;
@@ -162,19 +171,22 @@ export function stepRoller(row: RollerRow, s: RollerStone, r: RollerRun, dt: num
 
 /** how it looks now: each eye's lid (0 a line .. 1 a round hole: the near one, on his side, and the far one), where it looks (at him 1, up and away 0),
  *  how far it rocks (radians, + the way he leans), how hard it laughs (0..1), and its breath in (0..1) */
-export interface RollerLook { near: number; far: number; at: number; rock: number; laugh: number; swell: number }
+export interface RollerLook { near: number; far: number; at: number; rock: number; laugh: number; swell: number; /** it looks at the stone beside it, not at him */ other: boolean; /** eyes screwed shut, and a yawn (0..1) */ squeeze: number; yawn: number }
 const ease = (u: number): number => { const v = Math.max(0, Math.min(1, u)); return v * v * (3 - 2 * v); };
 export function rollerLook(r: RollerRun): RollerLook {
-  const o: RollerLook = { near: 0, far: 0, at: 1, rock: 0, laugh: 0, swell: 0.5 - 0.5 * Math.cos(r.t * 1.6) };
+  const o: RollerLook = { near: 0, far: 0, at: 1, rock: 0, laugh: 0, swell: 0.5 - 0.5 * Math.cos(r.t * 1.6), other: false, squeeze: 0, yawn: 0 };
   if (r.phase === 'think') {
     const u = Math.min(1, r.t / r.breath);
     // (each shove rocks it a little further over, and it comes back a little less: he feels it start to give. The last one takes it)
     const shove = Math.max(1, Math.round(r.breath / 0.55)), k = u * shove, w = Math.sin((k % 1) * Math.PI);
     o.rock = r.dir * (0.03 * u + (0.05 + 0.13 * u) * w);
-    // one eye opens and looks at him; it thinks; it thinks better of it
-    o.near = u < 0.72 ? ease(r.t / 0.12) : 1 - ease((u - 0.72) / 0.2);
-    o.at = u < 0.5 ? 1 : 1 - ease((u - 0.5) / 0.12);
     o.swell = ease(u);
+    // (whatever its face does, something on it moves on the very next frame: it has felt him)
+    const opens = ease(r.t / 0.12);
+    if (r.face === 'yawn') { o.yawn = ease(r.t / 0.18) * (0.35 + 0.65 * ease((u - 0.1) / 0.35)) * (1 - ease((u - 0.7) / 0.25)); o.squeeze = o.yawn * 0.6; o.swell = o.yawn; }
+    else if (r.face === 'hard') { o.near = u < 0.3 ? opens : 1 - ease((u - 0.3) / 0.08); o.squeeze = ease((u - 0.36) / 0.1) * (1 - ease((u - 0.92) / 0.08)); }
+    // (one eye opens and looks at him, or at him and then a long look at the one beside it: it thinks; it thinks better of it)
+    else { o.near = u < 0.72 ? opens : 1 - ease((u - 0.72) / 0.2); o.other = r.face === 'other' && u > 0.22; o.at = o.other || u < 0.5 ? 1 : 1 - ease((u - 0.5) / 0.12); }
   } else if (r.phase === 'no') { const u = Math.min(1, r.t / LEAN.no); o.near = o.far = u < 1 ? 0.55 : 0; o.rock = 0.09 * Math.sin(u * Math.PI * 4) * (1 - u); }
   else if (r.phase === 'wake') { o.near = o.far = ease(r.t / 0.15); o.swell = 1; }
   else if (r.phase === 'laugh') { o.laugh = 1; o.rock = 0.12 * Math.sin(r.t * 22); }

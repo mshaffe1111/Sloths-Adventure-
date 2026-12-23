@@ -1,6 +1,6 @@
 /**
  * THE LEAN TOY PLAYED TO ITS END by a human hand (ENG-W6HERD; direct/leanHarness.ts): the shared hand's three (hand.ts HANDS: each thing he does comes late by a
- * random bit, and his thumb slips off now and then), on the real engine, at each breath the toy tries.
+ * random bit, and his thumb slips off now and then), on the real engine.
  *   npx tsx tools/difficulty/leanHand.ts [--n 30] [--say]
  * It knows the way, so it proves the toy FAIR. Whether a breath a row feels like leaning is for a person to say.
  */
@@ -9,21 +9,19 @@ import { pathToFileURL } from 'node:url';
 import { DT, type Pad, type RealPlay } from '../../src/game/realPlay.ts';
 import { chairToy } from '../../src/game/direct/chairsToy.ts';
 import { LEAN_ROW as T, LEAN_TOY, leanToyLayout } from '../../src/game/direct/leanHarness.ts';
-import { LEAN_TRY, tryLean } from '../../src/game/roller.ts';
 import { sayLean, type LeanSay } from '../../src/game/leanWatch.ts';
 import type { RollerPiece } from '../../src/game/pieces/rollerPiece.ts';
 import { HANDS, HABITS, type Who } from './hand.ts';
 
 type Setting = 'normal' | 'easy';
 export interface LeanPlay { done: boolean; seconds: number; say: LeanSay; /** frames his body was inside a stone he should bump into */ inStone: number }
-export function leanSim(setting: Setting, i: number): { sim: RealPlay; piece: RollerPiece } {
-  tryLean(i);
+export function leanSim(setting: Setting): { sim: RealPlay; piece: RollerPiece } {
   const sim = chairToy(LEAN_TOY, leanToyLayout, setting);
   return { sim, piece: (sim.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'roller') as unknown as RollerPiece };
 }
 /** `wrong`: he leans on the little one first, in the room */
-export function playLean(setting: Setting, i: number, who: Who, seed: number, wrong: boolean, eye?: (sim: RealPlay, w: RollerPiece) => void): LeanPlay {
-  const { sim, piece } = leanSim(setting, i), H = HANDS[who], [little, big] = piece.stones, t0 = sim.t, cap = 240;
+export function playLean(setting: Setting, who: Who, seed: number, wrong: boolean, eye?: (sim: RealPlay, w: RollerPiece) => void): LeanPlay {
+  const { sim, piece } = leanSim(setting), H = HANDS[who], [little, big] = piece.stones, t0 = sim.t, cap = 240;
   let r = seed * 7919 + 13, inStone = 0, slip = 0;
   const rnd = () => (r = (Math.imul(r, 1664525) + 1013904223) >>> 0) / 4294967296, out = () => sim.t - t0 > cap;
   const frame = (pad: Pad) => {
@@ -85,10 +83,10 @@ async function main() {
   const at = process.argv.indexOf('--n'), n = at > 0 ? Number(process.argv[at + 1]) : 30, say = process.argv.includes('--say');
   let bad = 0, all = 0;
   const mean = (v: number[]) => (v.length ? v.reduce((x, y) => x + y, 0) / v.length : NaN);
-  for (const s of ['normal', 'easy'] as const) for (const i of [0, 1, 2]) for (const who of ['sure', 'ordinary', 'child'] as const) {
-    const plays = Array.from({ length: n }, (_, k) => playLean(s, i, who, k + 1, k % 2 === 1)), ok = plays.filter((q) => q.done);
+  for (const s of ['normal', 'easy'] as const) for (const who of ['sure', 'ordinary', 'child'] as const) {
+    const plays = Array.from({ length: n }, (_, k) => playLean(s, who, k + 1, k % 2 === 1)), ok = plays.filter((q) => q.done);
     all += n; bad += n - ok.length;
-    console.log(`${s.padEnd(6)} ${LEAN_TRY[s][i].toFixed(1)} s  ${who.padEnd(8)} to the end ${ok.length} of ${n}; ${mean(ok.map((q) => q.seconds)).toFixed(0)} s; rows ${mean(ok.map((q) => q.say.rows)).toFixed(1)}; let go too soon ${mean(ok.map((q) => q.say.let)).toFixed(1)}; shoulder to a still stone ${mean(ok.map((q) => q.say.still)).toFixed(1)} s, to a rolling one ${mean(ok.map((q) => q.say.rolling)).toFixed(1)} s; laughed at ${plays.filter((q) => q.say.laughs).length}; inside a stone ${plays.reduce((x, q) => x + q.inStone, 0)} frames`);
+    console.log(`${s.padEnd(6)} ${who.padEnd(8)} to the end ${ok.length} of ${n}; ${mean(ok.map((q) => q.seconds)).toFixed(0)} s; rows ${mean(ok.map((q) => q.say.rows)).toFixed(1)}; let go too soon ${mean(ok.map((q) => q.say.let)).toFixed(1)}; leaning through breaths ${mean(ok.map((q) => q.say.still)).toFixed(1)} s, rolling ${mean(ok.map((q) => q.say.rolling)).toFixed(1)} s, 1 to ${(mean(ok.map((q) => q.say.rolling)) / mean(ok.map((q) => q.say.still))).toFixed(1)}; laughed at ${plays.filter((q) => q.say.laughs).length}; inside a stone ${plays.reduce((x, q) => x + q.inStone, 0)} frames`);
     if (say) console.log(plays[0].say.lines.map((l) => `    ${l}`).join('\n'));
     for (const q of plays.filter((z) => !z.done).slice(0, 1)) console.log(`    NOT DONE:\n      ${q.say.lines.join('\n      ')}`);
   }

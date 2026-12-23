@@ -7,8 +7,14 @@ import type { RollerLook } from './roller.ts';
 
 const INK = '#26262b', EDGE = '#5b5b63', BODY = '#a6a6ae', TOP = '#c9c9cf', RAISED = '#bcbcc4', LIGHT = '#fffbe8';
 
-function eye(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, open: number, gx: number, gy: number, laugh: number) {
+function eye(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, open: number, gx: number, gy: number, laugh: number, squeeze: number, d: 1 | -1) {
   ctx.strokeStyle = INK; ctx.lineWidth = Math.max(2.5, r * 0.3); ctx.lineCap = 'round';
+  if (squeeze > 0.3 && laugh <= 0.8) {
+    // (screwed shut: two short lines that meet toward the nose)
+    const q = r * (0.5 + 0.5 * squeeze);
+    ctx.beginPath(); ctx.moveTo(x + d * r, y - q * 0.75); ctx.lineTo(x - d * r * 0.75, y); ctx.lineTo(x + d * r, y + q * 0.75); ctx.stroke();
+    return;
+  }
   if (laugh > 0.8 || open <= 0.04) {
     // (asleep, a line that hangs; laughing, one that lifts)
     ctx.beginPath(); ctx.moveTo(x - r, y); ctx.quadraticCurveTo(x, y + (laugh > 0.8 ? -r * 1.1 : r * 0.55), x + r, y); ctx.stroke();
@@ -65,12 +71,12 @@ export function drawRoller(ctx: CanvasRenderingContext2D, x: number, y: number, 
   const gx0 = him.x - cx, gy0 = him.y - (y + half), far = Math.max(1, Math.hypot(gx0, gy0)), gx = (gx0 / far) * look.at + side * -0.5 * (1 - look.at), gy = (gy0 / far) * look.at - 0.9 * (1 - look.at);
   for (const d of [-1, 1] as const) {
     const open = d === side ? look.near : look.far;
-    ctx.fillStyle = TOP; ctx.fillRect(d * ex - r - 2 * k, ey - r - (6 + 4 * open + 2 * s) * k, 2 * r + 4 * k, 4 * k);
-    eye(ctx, d * ex, ey, r, open, gx, gy, look.laugh);
+    ctx.fillStyle = TOP; ctx.fillRect(d * ex - r - 2 * k, ey - r - (6 + 4 * open + 2 * s + 5 * look.yawn - 4 * look.squeeze * (1 - look.yawn)) * k, 2 * r + 4 * k, 4 * k);
+    eye(ctx, d * ex, ey, r, open, gx, gy, look.laugh, look.squeeze, d);
   }
   ctx.fillStyle = INK; ctx.strokeStyle = INK; ctx.lineWidth = 3 * k;
   if (look.laugh > 0) { ctx.beginPath(); ctx.arc(0, 14 * k, 9 * k, 0, Math.PI); ctx.closePath(); ctx.fill(); }
-  else { ctx.beginPath(); ctx.ellipse(0, 18 * k, (7 - 2.5 * s) * k, (1.4 + 1.8 * s) * k, 0, 0, Math.PI * 2); ctx.fill(); }
+  else { ctx.beginPath(); ctx.ellipse(0, (18 + 3 * look.yawn) * k, (7 - 2.5 * s + 6 * look.yawn) * k, (1.4 + 1.8 * s + 10 * look.yawn) * k, 0, 0, Math.PI * 2); ctx.fill(); }
   ctx.restore();
 }
 
