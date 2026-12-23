@@ -4,7 +4,7 @@
  * wheel; here the quickest bot plays the level on the engine, as the game plays it, and every step of his run is asked: is he doing anything?
  *
  *   doing    off the ground, climbing, hanging, swinging, holding on; a press, a tap, a slide up or down, a turn; in the water only a change of the thumb; pushing at a thing that gives; an animal or a
- *            zone that can cost him close by; a watch that asks him to hold still (watched); a moment of the level (a plug open, a wheel round, a tide)
+ *            zone that can cost him close by; standing still while something on the clock shows itself in his picture, 4 s of it at the most (Watch); a moment of the level (a plug open, a wheel round, a tide)
  *   nothing  walking or swimming one way, or standing, with none of that. Petals and words do not count: he walks on through both
  *
  *   npx tsx tools/inspect/wayPace.ts --stage 6-4 [--setting easy] [--seed 1]
@@ -14,23 +14,20 @@ import { firstTimer } from './firsttimer.ts';
 import { CAST_BOTS } from './castBots.ts';
 import type { RealPlay } from '../../src/game/realPlay.ts';
 
-export const PACE = { /** a quick player's shortest, and the longest he may have nothing to do (s): eraRoll.ts RULES */ least: 120, quiet: 4, /** the most of a level that may be such stretches, and how long one is before it counts for that (s; analyze.ts NORMAL_GAP, EASY_GAP) */ share: 0.2, gap: { normal: 2, easy: 3 }, /** an animal is close (px) */ foe: { x: 260, y: 200 }, /** what comes up out of the water counts this near (px): the gap before him, from the middle of his stump; never the one after */ rings: 170 } as const;
+export const PACE = { /** a quick player's shortest, and the longest he may have nothing to do (s): eraRoll.ts RULES */ least: 120, quiet: 4, /** the most of a level that may be such stretches, and how long one is before it counts for that (s; analyze.ts NORMAL_GAP, EASY_GAP) */ share: 0.2, gap: { normal: 2, easy: 3 }, /** an animal is close (px) */ foe: { x: 260, y: 200 } } as const;
 export interface Quiet { x0: number; x1: number; y: number; t0: number; s: number }
 export interface Pace { bot: string; end: string; rescues: number; time: number; /** the longest first */ quiet: Quiet[] }
 
-interface Live { moments: readonly string[]; pieces: readonly { kind: string }[]; enemies?: ReadonlyArray<{ x: number; y: number; hp?: number; dead?: boolean; defeated?: boolean }>; currentStage: { zones?: ReadonlyArray<{ kind: string; x0: number; x1: number; top: number; bottom: number }> }; input: { state: { left: boolean; right: boolean; up: boolean; down: boolean } } }
+interface Live { gameTime: number; camera: { x: number; y: number; viewportWidth: number; viewportHeight: number }; moments: readonly string[]; pieces: readonly { kind: string }[]; enemies?: ReadonlyArray<{ x: number; y: number; hp?: number; dead?: boolean; defeated?: boolean }>; currentStage: { zones?: ReadonlyArray<{ kind: string; x0: number; x1: number; top: number; bottom: number }> }; input: { state: { left: boolean; right: boolean; up: boolean; down: boolean } } }
+/** a box of the world (px) */
+interface Box { x0: number; y0: number; x1: number; y1: number }
+type Piece = { kind: string; guideDangers?(out: Box[]): void };
 /**
  * THE DEED IS TO HOLD STILL, or to read a light and time his run: a piece that asks it now, where he stands (DIRECT-65, on ENG-W6BASKET's rows: from the ears
- * going up to the end of the look; a light that goes one way, while its clock runs). The walk before and the free time after are nothing, and stay so.
- * And WHAT COMES UP OUT OF THE WATER BESIDE HIM (DIRECT-61, 6-1's otters): an animal that can cost him close by, as any foe is (PACE.foe), only that it is a piece and no foe on
- * the stage's list. Less than a foe's: it counts from its first ring till it is down again, never while the water is still
+ * going up to the end of the look; a light that goes one way, while its clock runs). The walk before and the free time after are nothing, and stay so
  */
-export function watched(pieces: readonly { kind: string }[], x: number, y: number): boolean {
+export function watched(pieces: readonly { kind: string }[], x: number): boolean {
   for (const q of pieces) {
-    if (q.kind === 'rings') {
-      if ((q as unknown as { now?: ReadonlyArray<{ x: number; y: number; phase: string }> }).now?.some((r) => r.phase !== 'quiet' && Math.abs(r.x - x) < PACE.rings && Math.abs(r.y - y) < PACE.foe.y)) return true;
-      continue;
-    }
     if (q.kind !== 'basket') continue;
     for (const r of (q as unknown as { rows?: ReadonlyArray<{ row: { x0: number; x1: number; sweep?: unknown }; phase: string; clock: number }> }).rows ?? []) {
       if (x < r.row.x0 || x > r.row.x1) continue;
@@ -39,9 +36,45 @@ export function watched(pieces: readonly { kind: string }[], x: number, y: numbe
   }
   return false;
 }
+/**
+ * HE STANDS, WATCHES AND PICKS HIS MOMENT (the lead, 12-23, on 6-1's otters): waiting is something to do while a thing on the clock shows itself in his picture, and for no more than the
+ * 4 s a thumb may rest; longer is idle as ever. No list of things: every piece tells Dot what it has live now that may cost him, and its warning (StagePiece.guideDangers), and
+ * that is asked here. A thing counts from the moment it shows itself, so one that is always there (the basket on his own head) soon counts for nothing; and between two real
+ * deeds he is given 4 s in all, however many things take turns.
+ *
+ * What it cannot see: a piece that tells Dot of no danger. A back about to sink, a tide or a wheel on its way, boards that creak, a light about to go: waiting for those is idle still
+ */
+export class Watch {
+  private seen: Array<{ piece: number; x: number; y: number; since: number }> = [];
+  private spent = 0;
+  private readonly out: Box[] = [];
+  /** a real deed: he may rest again */
+  deed(): void { this.spent = 0; }
+  /** is this step of waiting something to do? Asked every step, `still` or not: `t` now, `view` his picture (world px) */
+  step(pieces: readonly Piece[], x: number, t: number, dt: number, still: boolean, view: Box): boolean {
+    const now: typeof this.seen = [];
+    let on = watched(pieces, x);
+    pieces.forEach((q, piece) => {
+      if (!q.guideDangers) return;
+      this.out.length = 0;
+      q.guideDangers(this.out);
+      for (const b of this.out) {
+        if (!(b.x1 > view.x0 && b.x0 < view.x1 && b.y1 > view.y0 && b.y0 < view.y1)) continue;
+        const cx = (b.x0 + b.x1) / 2, cy = (b.y0 + b.y1) / 2, had = this.seen.find((k) => k.piece === piece && Math.abs(k.x - cx) < 60 && Math.abs(k.y - cy) < 60), since = had?.since ?? t;
+        now.push({ piece, x: cx, y: cy, since });
+        if (t - since < PACE.quiet) on = true;
+      }
+    });
+    this.seen = now;
+    if (!on || !still || this.spent + dt > PACE.quiet + 1e-6) return false;
+    this.spent += dt;
+    return true;
+  }
+}
 /** is he doing anything this step? `was`: the step before */
 export class Doing {
-  private way = 0; private moments = 0; private deep = 0; private was = { x: 0, y: 0 };
+  private way = 0; private moments = 0; private deep = 0; private was = { x: 0, y: 0 }; private t = NaN;
+  private readonly watch = new Watch();
   step(p: RealPlay['p'], e: Live): boolean {
     const pad = e.input.state, dir = pad.left && !pad.right ? -1 : pad.right && !pad.left ? 1 : 0, wet = !!p.swim?.open, moved = Math.hypot(p.x - this.was.x, p.y - this.was.y);
     let on = (!wet && (pad.up || pad.down)) || p.punching || p.kicking || p.climbing || !!p.hanging || !!p.isVineSwinging || !!(p as { dugHold?: unknown }).dugHold || !!p.sliding || (!wet && !p.grounded);
@@ -53,9 +86,12 @@ export class Doing {
     // (he pushes, and it holds him: mud, a wheel, a log)
     if (dir && moved < 1.5) on = true;
     if (e.moments.length !== this.moments) { this.moments = e.moments.length; on = true; }
-    if (watched(e.pieces, p.x, p.y)) on = true;
     if (e.enemies?.some((q) => !q.dead && !q.defeated && Math.abs(q.x - p.x) < PACE.foe.x && Math.abs(q.y - p.y) < PACE.foe.y)) on = true;
     if (e.currentStage.zones?.some((z) => z.kind !== 'dark' && p.x > z.x0 - 120 && p.x < z.x1 + 120 && p.y > z.top - 60 && p.y - 80 < z.bottom)) on = true;
+    const c = e.camera, dt = Number.isNaN(this.t) ? 0 : e.gameTime - this.t;
+    if (on) this.watch.deed();
+    if (this.watch.step(e.pieces, p.x, e.gameTime, dt, moved < 1.5, { x0: c.x, y0: c.y, x1: c.x + c.viewportWidth, y1: c.y + c.viewportHeight }) && !on) on = true;
+    this.t = e.gameTime;
     this.was = { x: p.x, y: p.y };
     return on;
   }
@@ -72,7 +108,7 @@ export function quietOf(steps: ReadonlyArray<{ t: number; x: number; y: number; 
 /** the quick player's run: the expert, on Easy with Easy's rules (he has no Easy self of his own) */
 export function paceOf(stage: string, setting: 'normal' | 'easy', seed = 1): Pace {
   const who = { ...CAST_BOTS.expert.normal!, setting }, d = new Doing(), steps: Array<{ t: number; x: number; y: number; on: boolean }> = [];
-  const r = firstTimer(stage, seed, who, { cap: 1200, dotSetting: true, realInput: true, taps: true, onFrame: (sim) => { const e = sim.e as unknown as Live & { gameTime: number }; steps.push({ t: e.gameTime, x: sim.p.x, y: sim.p.y, on: d.step(sim.p, e) }); } });
+  const r = firstTimer(stage, seed, who, { cap: 1200, dotSetting: true, realInput: true, taps: true, onFrame: (sim) => { const e = sim.e as unknown as Live; steps.push({ t: e.gameTime, x: sim.p.x, y: sim.p.y, on: d.step(sim.p, e) }); } });
   return { bot: 'expert', end: r.end, rescues: r.rescues, time: r.time, quiet: quietOf(steps) };
 }
 /** what is wrong, in words */
