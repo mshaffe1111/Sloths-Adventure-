@@ -128,6 +128,15 @@ test('the whole room is seen upright, its walls with it, and the camera keeps to
   assert.deepEqual(roomXRange({ x0: 0, x1: 1000 }, 500), [-ROOM_SEE, 500 + ROOM_SEE]);
 });
 
+test('up the vine the hand has the wall behind it, never his face, upright and sideways', () => {
+  // (his head is 316 px wide and its chin 150 over the floor, before it is drawn bigger, higher and aside: copyHandPiece.ts drawHall)
+  const mid = (R.x0 + R.x1) / 2, left = R.vine.x - COPY.beside - 34;
+  for (const h of [540, 1082]) {
+    const q = CopyHandPiece.size({ view: { h } } as never), side = mid - q.aside + 158 * q.k, chin = 150 * q.k + q.lift;
+    assert.ok(left >= side || R.vine.high + 100 <= chin, `view ${h}: the hand from ${left}, up to ${R.vine.high + 100}; his cheek at ${side.toFixed(0)}, his chin ${chin.toFixed(0)} up`);
+  }
+});
+
 test('it is drawn in every state without a broken number, and the canvas is left as it was', () => {
   for (const [w, h] of [[500, 1082], [1170, 540]]) {
     const { r, H, p } = open(); let depth = 0, calls = 0;

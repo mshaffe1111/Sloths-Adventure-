@@ -108,10 +108,10 @@ export class CopyHandPiece implements StagePiece {
     ctx.save();
     ctx.translate(mid + Math.sin(t * 90) * this.jolt * 0.5, F + Math.cos(t * 70) * this.jolt * 0.4);
     // (as big as the view has room for: upright he goes up and up)
-    const { k: big, lift } = CopyHandPiece.size(host);
+    const { k: big, lift, aside } = CopyHandPiece.size(host);
     const round = (x: number, y: number, ww: number, hh: number, r: number, f: string, o?: string) => { ctx.fillStyle = f; ctx.beginPath(); ctx.roundRect(x, y, ww, hh, r); ctx.fill(); if (o) { ctx.strokeStyle = o; ctx.lineWidth = 2; ctx.stroke(); } };
     round(-200 * big, -180 * big - lift, 400 * big, 180 * big + lift, 50, C.far, C.ink);
-    ctx.translate(0, -lift); ctx.scale(big, big);
+    ctx.translate(-aside, -lift); ctx.scale(big, big);
     round(-158, -480, 316, 330, 46, C.body, C.ink);
     round(-136, -412, 272, 40, 16, C.brow);
     // (his eyes go with his hand, and wide the moment he has seen something)
@@ -145,8 +145,8 @@ export class CopyHandPiece implements StagePiece {
       ctx.globalAlpha = 0.35; ctx.fillStyle = C.eye; ctx.beginPath(); ctx.ellipse(px, q.y + 8, 9 + 36 * k, 3 + 8 * k, 0, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
     }
   }
-  /** how much bigger than in a sideways view he is, and how much higher his head (px) */
-  private static size(host: PieceHost) { const k = Math.max(0, Math.min(1, (host.view.h - 560) / 400)); return { k: 1 + 0.4 * k, lift: 90 * k }; }
+  /** how much bigger than in a sideways view he is, how much higher his head, and how far it is to the left (px): the hand going up the vine has the wall behind it, not his face (the lead, 12-23) */
+  static size(host: PieceHost) { const k = Math.max(0, Math.min(1, (host.view.h - 560) / 400)); return { k: 1 + 0.4 * k, lift: 200 * k, aside: 80 * (1 - k) }; }
   /** his arm, from the shoulder on the hand's side */
   private drawArm(ctx: CanvasRenderingContext2D, host: PieceHost) {
     const it = this.it, H = it.hand, R = this.row, F = R.floor, mid = (R.x0 + R.x1) / 2, a = H.x, b = H.y - H.up, l = a < mid ? -1 : 1, { k, lift } = CopyHandPiece.size(host), sh = [mid + l * 190, F - 158 * k - lift * 0.6 + (b - F) * 0.2] as const;
