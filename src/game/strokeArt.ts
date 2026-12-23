@@ -12,6 +12,8 @@ import { drawPaperBird, type PaperBird } from './strokeBirds.ts';
 import { STROKE, type InkClimb, type InkRoot, type StrokeLine } from './stroke.ts';
 
 type Ctx = CanvasRenderingContext2D;
+/** clear water over bare paper (thinWater): how far under its top it begins, and how much of the paper comes through */
+const THIN = { under: 10, paper: 0.34 } as const;
 export const INK = { paper: '#e4e1da', blotch: ['#d9d5cc', '#eeece6'], ink: '#24222b', water: 'rgba(46, 48, 62, 0.13)' } as const;
 type Hues = ReadonlyArray<readonly [number, number, number]>;
 /** THE HOUR's colours from the foot of the climb to its top, and HIS LINE's: always the light that comes next, so it stands out from its own wash */
@@ -468,6 +470,18 @@ export class PaperSheet {
     }
     ctx.lineCap = 'butt';
     ctx.globalAlpha = 1;
+  }
+  /** CLEAR water where he has painted nothing yet: the hour's own colours laid thin, the paper warm in them, thinner the further from his colour. No line, no gray wash:
+   *  those are the gray's, and it costs him a heart (water, above) */
+  thinWater(ctx: Ctx, r: { x0: number; x1: number; y: number }, v: View, a = 1) {
+    const cv = this.paper, x0 = Math.max(r.x0, v.x0, 0), x1 = Math.min(r.x1, v.x1), top = r.y + THIN.under, y0 = Math.max(top, v.y0, 0), y1 = Math.min(v.y1, (cv?.height ?? 0) * SHEET);
+    if (!cv || x1 <= x0 || y1 <= y0) return;
+    const q = ctx.imageSmoothingQuality, g = ctx.globalAlpha;
+    ctx.imageSmoothingQuality = 'low';
+    ctx.globalAlpha = g * a * THIN.paper;
+    ctx.drawImage(cv, x0 / SHEET, y0 / SHEET, (x1 - x0) / SHEET, (y1 - y0) / SHEET, x0, y0, x1 - x0, y1 - y0);
+    ctx.globalAlpha = g;
+    ctx.imageSmoothingQuality = q;
   }
   /** the paper over the view (view px): its texels spread smooth */
   draw(ctx: Ctx, x: number, y: number, vw: number, vh: number) {
