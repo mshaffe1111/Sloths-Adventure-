@@ -674,9 +674,11 @@ export function stamp(ctx: CanvasRenderingContext2D, name: WaterFrame, i: number
 /** a bank's painted face leans back under its top: the water behind the ground runs on this far under it (px) */
 export const UNDER_BANK = 70;
 
+/** the water behind the ground goes on this far under its bed: past where the ground's own soil is whole (protoArt.ts COVER.top), so no strip between the two is open */
+export const UNDER_BED = 44;
 /** behind the ground: a clear water's body */
 export function drawClearBody(ctx: CanvasRenderingContext2D, r: OpenWaterRow, v: WaterView) {
-  tile(ctx, 'clearBody', Math.max(v.x0, r.x0 - UNDER_BANK), Math.min(v.x1, r.x1 + UNDER_BANK), r.y, r.bed + 20 - r.y);
+  tile(ctx, 'clearBody', Math.max(v.x0, r.x0 - UNDER_BANK), Math.min(v.x1, r.x1 + UNDER_BANK), r.y, r.bed + UNDER_BED - r.y);
 }
 
 /** the sand's picture starts this far over the bed it lies on (px) */
