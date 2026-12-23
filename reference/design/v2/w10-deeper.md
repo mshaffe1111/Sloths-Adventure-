@@ -92,10 +92,10 @@ World 9 ends at 9 to 10 / 4, and the General wants 10 to 12 / 5. **Harder by hol
 - **A child says:** "Get in the door! He's coming back!"
 - **Rule:** lifts, and red doors. Each guard is under orders to stop him, and each is looking at the ceiling. "We are not allowed to say that we hope you win" *(built)*. One holds the lift.
 - **Grows:** one lift; two that pass each other; a corridor.
-- **Turns:** in the corridor somebody is walking. We see only the lamplight move and hear the feet. **Eleven steps there. Eleven back.** Under a door at the far end there is a line of light. Meeca has counted those steps every night *(built, told only at the end)*. Pokey goes from door to door in the time they take. Behind each one, a guard moves over.
+- **Turns:** in the corridor somebody is walking. We see only the lamplight move and hear the feet. **Eleven steps there. Eleven back.** Pokey goes from door to door in the time they take. Behind each one, a guard moves over.
 - **Crux:** four doors, eleven steps each way, two lifts.
-- **Ends:** the steps stop. A long time. "One." "Two." They go away down the stairs. A guard lets out his breath. Dot, for once, says nothing.
-- **He mustn't know whose door it is,** or he would knock. The singing has stopped by then, and he is led on by the lift. **The lead should look hard at this one:** it gives away a little of "I KNEW it was you."
+- **Ends:** the steps go away down the stairs. A guard lets out his breath. Dot, for once, says nothing.
+- **Ruled (the lead, 12-23): a man who can't sleep, and that is enough.** No light under a door, no counting out loud. "I KNEW it was you" stays untouched for the end.
 - **He hums here** *(built: "About a third of it's right")*, and one collar, out on the wall, goes dark.
 
 ### 10-8 The Last Steps: he just keeps coming (PICTURE)
@@ -157,7 +157,7 @@ Checked today against `storyIntro`, `storyMemories`, `storyWorlds`, `storyBosses
 | 8 | "Next branch" | "Next step", said back to Dot | PAID |
 | 8 | The seam, sewn badly on orders | The hole beside 10-8's wall; Dot through it, into the flour | PAID |
 | 8 | Holding on is the kind thing to do (8-9) | 10-4, then the ending asks for the opposite | NEW |
-| 9 | "Do you think he sleeps?" | 10-7's eleven steps | NEW, and **OPEN**: does it tell too much? |
+| 9 | "Do you think he sleeps?" | 10-7's eleven steps | NEW |
 | 9 | "Bring tea. Two cups" | The weeks after | PAID |
 | 9 | The sewn Dot | On his head from the gate on; Pell's sign | NEW |
 | 10's own | "I'm afraid of thunder" | "Pokey was holding a teacup in one hand. He went on holding it in one hand" | PAID, and it is the best line in the ending |
@@ -192,12 +192,11 @@ Checked today against `storyIntro`, `storyMemories`, `storyWorlds`, `storyBosses
 **The second is one guardian.** Gray Fang, a collar that goes dark, a knot to climb. *It is wrong if* anybody thinks he has beaten him.
 
 ## Where I would push back on myself
-- **10-9 has ten turns in it.** At fifteen to twenty seconds each that is about three minutes, and every one is a drawing. If it must shrink, lose the three guardians' pictures first, then the Queen's doily. **Never the snake, the Prowler or the empty table.**
+- **10-9 has ten turns in it.** At fifteen to twenty seconds each that is about three minutes, and every one is a drawing. If it must shrink, lose the three guardians' pictures first, then the Queen's doily. **Never the snake, the Prowler or the empty table** *(the lead: the Prowler's ledge and the cleared table stay whatever else goes)*.
 - **Humming at 10-9 could steal from her song.** It is badly hummed, it lasts one breath, and it never breaks anything. If it feels like he has found the answer, he stops humming, and they help him because the General's mind is elsewhere.
-- **10-7 and 10-5 both tell a secret early.** I would keep 10-5 and give way on 10-7: with no line under the door, it is only a man who can't sleep, and that is enough.
 - **Two hands is hard on a small child.** 10-4 is the only level that needs it for long, one thumb is always allowed, and the ending asks for nothing but down, and up.
 - **The storm is on for nine levels.** Rain gets dull. 10-3, 10-5 and 10-7 are out of it, and 10-6 has the hole in the cloud. Don't lose that hole.
-- **Lightning flashes.** One soft white at a time, never a flicker, and when the phone is set to reduce motion it must be a slow glow instead. (The game reads that phone setting on a few menus and cards; I did not find it read in play.) That is a rule for every level here, not a wish.
+- **Lightning flashes.** One soft white at a time, never a flicker, and when the phone is set to reduce motion it must be a slow glow instead. (The game reads that phone setting on a few menus and cards; I did not find it read in play.) **Ruled: a rule for all of World 10,** and it goes into the brief for the thunder clock.
 
 ## Two answers I need from Matt, through the lead
 1. **10-5:** may we play the night Dot was late, if it shows the ones she caught?
