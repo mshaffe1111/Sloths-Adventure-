@@ -1,0 +1,22 @@
+/**
+ * THE HAND'S EYE ON THE BOTS (ENG-BOTS2, a CANDIDATE, a part of the hand's next version): the bot's way and body, but he acts on a warning as late as the shared hand does
+ * (tools/difficulty/hand.ts: HABITS.see and 0 to HANDS.late more, a new draw for every warning), and one warning in HANDS.early he does not see at all.
+ * `blind`: he sees none of them. Off unless HAND_EYE names a hand, or `own` with the bot's own hand (expert: sure, adult: ordinary, child: child; the kid keeps his own eye).
+ */
+const HANDS = { sure: { late: 0.15, early: 40 }, ordinary: { late: 0.35, early: 20 }, child: { late: 0.6, early: 12 } } as const, SEE = 0.2;
+type Who = keyof typeof HANDS;
+const OWN: Record<string, Who> = { expert: 'sure', adult: 'ordinary', child: 'child' };
+const mem = new WeakMap<object, { r: number; by: Map<string, { since: number; seen: number }> }>();
+export const EYE = { bot: '', seed: 1, count: { warned: 0, missed: 0 } };
+/** how long after its rings begin he acts on this warning (s); `was`: what the bot has without a hand's eye */
+export function seenAfter(bot: object, key: string, since: number, was: number): number {
+  const env = process.env.HAND_EYE; if (env === 'blind') return Infinity; const who = env === 'own' ? OWN[EYE.bot] : (env as Who | undefined);
+  if (!who || !HANDS[who]) return was;
+  let m = mem.get(bot);
+  if (!m) mem.set(bot, (m = { r: (EYE.seed * 7919 + 58) >>> 0, by: new Map() }));
+  const rnd = () => (m!.r = (Math.imul(m!.r, 1664525) + 1013904223) >>> 0) / 4294967296;
+  let k = m.by.get(key);
+  if (!k || since < k.since) { EYE.count.warned++; const blind = rnd() < 1 / HANDS[who].early; if (blind) EYE.count.missed++; k = { since, seen: blind ? Infinity : SEE + rnd() * HANDS[who].late }; m.by.set(key, k); }
+  k.since = since;
+  return k.seen;
+}

@@ -1,0 +1,74 @@
+diff --git a/tools/difficulty/levelcost.ts b/tools/difficulty/levelcost.ts
+index d48c64dce4..6a5e6c134a 100644
+--- a/tools/difficulty/levelcost.ts
++++ b/tools/difficulty/levelcost.ts
+@@ -16,6 +16,7 @@
+  *   3. THE CRUX: the 600 px (or the room) where the most tries are lost, how far through the level it is, and the seconds from the flag (or the put-back) to it.
+  * Read-only: nothing in src/ imports it. No level is named here but in TARGET, the lead's table.
+  */
++import { EYE } from '../inspect/handEye.ts';
+ import path from 'node:path';
+ import fs from 'node:fs';
+ import { spawn } from 'node:child_process';
+@@ -158,6 +159,7 @@ function watch(bot: string, setting: 'normal' | 'easy', stage: string, seed: num
+     lost.push({ t: +t.toFixed(1), x: Math.round(x), y: Math.round(y), why, since: +(t - safe).toFixed(1), ...(room !== undefined ? { room } : {}) });
+   };
+   const id = unlisted ? TOY : stage, route = routeOf(setting);
++  EYE.bot = bot; EYE.seed = seed; EYE.count.warned = 0;
+   const play = () => firstTimer(id, seed, CAST_BOTS[bot][setting]!, { ...(route ? { route } : {}), ...knowsOf(stage, setting), ...(realInputOf(INPUT) !== undefined ? { realInput: realInputOf(INPUT) } : {}), cap: 1200, dotSetting: true, onFrame: (sim: RealPlay, bot: Any) => {
+     const e = sim.e as Any, p = e.player, t = sim.t, plats = sim.platforms as unknown as P[];
+     time = t;
+@@ -226,7 +228,7 @@ function watch(bot: string, setting: 'normal' | 'easy', stage: string, seed: num
+   const r = unlisted ? withFixtureConfig(threadFixtureLevel(id), play) : play();
+   close(px, py, time, 'the end');
+   const goal = !r.goal || r.goal.got >= r.goal.need;
+-  return { bot, setting, seed, end: r.end, pass: r.end === 'shrine' && goal && !r.rescues, time: r.time, rescues: r.rescues, lost, straight, asks, way };
++  return { warned: EYE.count.warned, bot, setting, seed, end: r.end, pass: r.end === 'shrine' && goal && !r.rescues, time: r.time, rescues: r.rescues, lost, straight, asks, way };
+ }
+ 
+ const arg = (k: string, d?: string): string | undefined => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
+diff --git a/tools/inspect/ringsSkill.ts b/tools/inspect/ringsSkill.ts
+index 6640985a81..26c1f754e1 100644
+--- a/tools/inspect/ringsSkill.ts
++++ b/tools/inspect/ringsSkill.ts
+@@ -5,6 +5,7 @@
+  *   aside  rings where he stands: as soon as he has seen them he steps off that spot, on his way if there is room, else back; and waits it out
+  */
+ import { HIM, RISERS } from '../../src/game/ringsUp.ts';
++import { seenAfter } from './handEye.ts';
+ import type { RingsNow, RingsPiece } from '../../src/game/pieces/ringsPiece.ts';
+ import type { Pad } from '../../src/game/realPlay.ts';
+ import type { Platform, PlayerState } from '../../src/game/types.ts';
+@@ -47,7 +48,7 @@ export function ringsBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
+   const seen = Math.min(0.45, b.who.stopReact);
+   // under him: off that spot
+   for (const q of piece.now) {
+-    if (q.row.at !== 'him' || q.phase === 'quiet' || q.since < seen || Math.abs(q.x - p.x) >= reach(q)) continue;
++    if (q.row.at !== 'him' || q.phase === 'quiet' || q.since < seenAfter(b, `r ${q.row.x0 ?? 0}`, q.since, seen) || Math.abs(q.x - p.x) >= reach(q)) continue;
+     const room = (d: number) => (d > 0 ? here.x + here.width - 16 - (q.x + reach(q)) : q.x - reach(q) - (here.x + 16));
+     const d = room(dir) >= 0 ? dir : room(-dir) >= 0 ? -dir : dir;
+     return { pad: on(d) };
+diff --git a/tools/inspect/vSkill.ts b/tools/inspect/vSkill.ts
+index ba125364dc..629302c806 100644
+--- a/tools/inspect/vSkill.ts
++++ b/tools/inspect/vSkill.ts
+@@ -6,6 +6,7 @@
+  *   feed   a fruit in reach of his fist: he turns to it and knocks it in
+  */
+ import { HIM, RISERS } from '../../src/game/ringsUp.ts';
++import { seenAfter } from './handEye.ts';
+ import type { TheVPiece } from '../../src/game/pieces/theVPiece.ts';
+ import type { Pad } from '../../src/game/realPlay.ts';
+ import type { Platform, PlayerState } from '../../src/game/types.ts';
+@@ -28,9 +29,10 @@ export function vBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
+   if (!V_SKILL.on || !(b.sim.stage as { theV?: unknown[] }).theV?.length) return null;
+   const p = b.sim.p, piece = b.e.pieces?.find((q) => q.kind === 'theV') as TheVPiece | undefined;
+   if (!piece || p.swim || p.climbing) return null;
+-  const seen = Math.min(0.45, b.who.stopReact);
++  const own = Math.min(0.45, b.who.stopReact);
+   for (const q of piece.now) {
+     if (p.x < q.row.x0 - 60 || p.x > q.row.x1 + 60) continue;
++    const seen = q.since >= 0 ? seenAfter(b, `v ${q.row.x0}`, q.since, own) : own;
+     if (p.hanging) { if (q.since >= seen && q.phase !== 'quiet' && Math.abs(q.px - p.x) < 70) return { pad: {}, wait: true }; continue; }
+     if (!p.grounded) continue;
+     const here = b.sim.platforms.find((k) => k.id === b.e.standingOnId);
