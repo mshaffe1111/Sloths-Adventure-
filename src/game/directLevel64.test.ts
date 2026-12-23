@@ -12,6 +12,7 @@ import { stageSpec } from './stagePlan.ts';
 import { STAGE_LINES } from './pokeyJournal.ts';
 import { STAGE_CLUES } from '../components/stageClue.ts';
 import { DOT_LINES } from './dotLinesData.ts';
+import { DIRECT_LEVELS } from './direct/registry.ts';
 import { layDirect, type Beat, type DirectLayout, type Setting } from './direct/lay.ts';
 import { CRUX_64, DOOR_64, KEEL_64, LEVEL_64, LINE_IDS_64, LINES_64, PLANKS_64, WALLS_64, Y64 } from './direct/level64.ts';
 import { DOT_WAKES } from './dotPlace.ts';
@@ -52,7 +53,10 @@ test('the registry: 6-4 is its hand-made file on both settings; its row, journal
 
 test('the words, verbatim, each held in one place, by whom and on what', () => {
   for (const k of Object.keys(WORDS) as Word[]) {
-    assert.deepEqual(DOT_LINES.filter((r) => r[4] === WORDS[k] || r[5] === WORDS[k]).map((r) => [r[0], r[1], r[5]]), [[LINE_IDS_64[k], '6-4', WORDS[k]]], `'${WORDS[k]}'`);
+    // ("She's waiting." is 6-4's AND 6-8's, the same answer to the same temptation (the lead, 12-23): there it stands in these two places, once each, and nowhere
+    //  else. 6-8's row is asked for as soon as 6-8 is a level of this kind)
+    const also = k === 'she' && DIRECT_LEVELS['6-8'] ? [['say.6-8.she', '6-8', WORDS[k]]] : [];
+    assert.deepEqual(DOT_LINES.filter((r) => r[4] === WORDS[k] || r[5] === WORDS[k]).map((r) => [r[0], r[1], r[5]]).sort((p, q) => (p[1]! < q[1]! ? -1 : 1)), [[LINE_IDS_64[k], '6-4', WORDS[k]], ...also], `'${WORDS[k]}'`);
     assert.equal(LINES_64[k], WORDS[k]);
   }
   for (const s of SETTINGS) {
