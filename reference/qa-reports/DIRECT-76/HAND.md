@@ -27,3 +27,19 @@ Five of six finished (dig 2 upright I left after four catches). Dig 1: 41 s upri
 - **The fall seen whole** (new in b97e9e35d): his own dig, dropping out shaft by shaft. It is the picture a child tells. Whether it goes smoothly on a phone I can't say from here.
 - Corners without lifting: they went where I meant in all but a few, and those were my timing.
 - The deep picture reads at one look, on both shapes.
+
+# Second time (Wed 12-23, 3 PM): bdf553392
+
+Played the same way: dig 1 and dig 2 upright, dig 2 and dig 3 sideways, each with its fall and the first steps in the hall.
+**Mended, seen in play:** those under the stone look up and are caught, with the first one right behind me (`hand/6`). One Pokey, and the view goes into his own small shaft, which becomes the big hole (`hand/7`): I knew at once
+where I was, on both shapes. The petal over his hole goes once. The hole is dark. **Not tried again:** the face pushed from beside it, the late lift, the mercy, the stone's shrug.
+
+1. **New, and it stops the level: come in at the left edge, and the hall never falls.** The picture lets him in from x 938 now; the hall begins only past 960 (`dugHallPiece.ts:123`). In between he digs it, wins, and stands there: nothing
+   in 12 s, till he takes a step. CHECKED on the engine too (`ride76.mts`: in at 940, no; in at 1030, yes). It should begin because he has finished, not because of where he stands.
+2. **The first step still costs a heart** (`hand/8`). The stop at the edge is only for a thumb that was down while it fell. Mine came down after, as most will: right, over, 980 px, hurt, on both shapes.
+   The cure is there already: within a step of the edge, thumb down, he turns round and holds his own wall, and it looks lovely. **Let that happen when he walks off.** Then the first thing his hall teaches him is that he can hold it.
+   Farther than a step from the edge (I was 45 px off) thumb down only ducks him.
+3. **He does not ride the floor, he falls through it.** After 0.27 s he is 125 px down and the stone 53. He should stand on it till it lands. (He comes down 280 px, two rows: the stone's own and the tunnel's.)
+4. Small: at a wall's lower corner, thumb toward the tunnel does nothing; only thumb down, held, takes him round. Both should.
+
+**By hand it is a joy** (`hand/9`): off his own wall, a leap across the shaft, a grip on the far side, down, round the corner, hanging from the next stone. I was afraid this climb would be the dull part of 7-6. It isn't.
