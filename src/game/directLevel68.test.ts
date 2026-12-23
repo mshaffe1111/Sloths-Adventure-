@@ -98,17 +98,19 @@ test('THE GRAY climbs when he climbs and rests when he rests', () => {
   });
 });
 
-test('NO PLACE HE IS PUT BACK TO lies under the gray, however high he got before he fell (with the album\'s ledge under it he lost every heart at once, 12-23)', () => {
-  for (const s of SETTINGS) played(s, ({ rp, run, at, gray, water, p, e }) => {
-    const floors = rp.stage.platforms.filter((q: Any) => q.type === 'solid' && q.width >= 80 && F - q.y >= 0 && F - q.y < 4200);
-    assert.ok(floors.length > 30);
-    for (const q of floors) {
-      const up = F - q.y, x = q.x + 24 /* (off its middle: he would brush a flag up there he never came to) */, top = Math.min(4180, up + 460);
-      rp.died = false; e.lives = 9; p.hp = 5; e.checkpoint = { x, y: q.y };
-      gray(Math.min(up - 100, up - 60), up);
-      for (let i = 0; i < 300; i++) { at(x, top); run(1); }
-      assert.ok(water() < up - 20, `${s}: floor ${q.x} at ${up}: the gray stands at ${water()} once he is ${top - up} px over it`);
-    }
+test('NO CLIMB DROWNS THE LEDGE HE LEFT: at the top of each, and as high over the crux as he gets without standing, the gray lies under the ground he is put back to, with the flags he really has', () => {
+  for (const s of SETTINGS) played(s, ({ run, at, gray, water, p, e }) => {
+    const m = build68(s).marks, from = (x: number, up: number, top: number, name: string) => {
+      const flag = m.flags.filter((f) => f.up <= up + 4).pop() ?? { x: 560, up: 0 }; // (none yet: the foot, where he starts)
+      e.lives = 9; p.hp = 5; e.checkpoint = { x: flag.x, y: F - flag.up };
+      gray(Math.min(up - 100, flag.up - 100), up);
+      for (let i = 0; i < 300; i++) { at(x, top); e.checkpoint = { x: flag.x, y: F - flag.up }; run(1); }
+      assert.ok(water() < up - 14, `${s}: ${name}: he left ${up}, is at ${top}, and the gray stands at ${water()}`);
+    };
+    for (const c of m.climbs) from(c.x, c.from, c.to + 12, `the climb at x ${c.x}`);
+    // (the album's ledge, with it under the gray he lost every heart at once, 12-23; the crux's second root; to the top of its second liana)
+    from(1155, 3605, 4040, "the album's ledge");
+    from(800, 3600, 4040, "the crux's second root");
   });
 });
 

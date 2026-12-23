@@ -156,7 +156,8 @@ export function seaBotWait(bot: unknown): { pad: Pad; wait: true } | null {
   if (!TIDE_SKILL.on || !p.grounded || !(b.sim.stage as GeneratedStage).tides?.length) return null;
   const tide = b.e.pieces.find((q) => q.kind === 'tide') as unknown as TidePiece | undefined;
   const comes = tide?.tides.some((q) => q.move && q.move.to < p.y - 30 && p.x > q.row.x0 && p.x < q.row.x1);
-  return comes && b.prog.pts.slice(b.prog.cur, b.prog.cur + 60).some((q) => q.swim) ? { pad: {}, wait: true } : null;
+  // (his way goes into the water from this very floor: with a leap still before him he goes on)
+  return comes && b.prog.pts.slice(b.prog.cur, b.prog.cur + 14).some((q) => q.swim) ? { pad: {}, wait: true } : null;
 }
 
 export function tideBotStep(bot: unknown): { pad: Pad; wait?: true } | null {

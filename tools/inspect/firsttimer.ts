@@ -961,12 +961,15 @@ export class Progress {
     return Math.abs(q.x - p.x) + Math.abs(q.y - p.y) * 0.7;
   }
   /** follow him: true when he got further than he has been since he came back */
-  step(p: Pt & { hanging?: boolean }): boolean {
+  step(p: Pt & { hanging?: boolean; grounded?: boolean; swim?: unknown }): boolean {
     if (!this.pts.length) return false;
     let bi = this.cur, bd = this.d(this.cur, p);
     const lo = Math.max(this.floor, this.pinFloor, this.cur - 25), hi = this.cap(Math.min(this.pts.length - 1, this.cur + 40));
     for (let i = lo; i <= hi; i++) {
       if (this.pts[i].rope && !p.hanging && i !== this.cur) continue;
+      // (nor the way through a water, for him who is in the air: the top of his leap to 6-8's last branch lay by the swim that starts from it, and he turned back, DIRECT-68)
+      const wet = this.pts as ReadonlyArray<{ swim?: unknown }>;
+      if (wet[i].swim && !wet[this.cur].swim && p.grounded === false && !p.swim) continue;
       const d = this.d(i, p);
       if (d < bd - 1e-6 || (Math.abs(d - bd) < 1e-6 && i > bi)) {
         bd = d;
