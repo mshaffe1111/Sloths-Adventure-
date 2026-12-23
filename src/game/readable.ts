@@ -56,11 +56,47 @@ function ringPic(kind: AuraKind): HTMLCanvasElement {
   });
 }
 
+/** one soft light, whole in the middle and gone by its edge: 'yours to take' round a thing that is no blob, a flag on its pole. The ring lay half beside it, with
+ *  the picture's own dark in its middle, and whatever stood over an end of it bit a piece out (the lead, 12-23: a broken plate) */
+export function drawSoftAura(ctx: CanvasRenderingContext2D, rx: number, ry: number, time: number, phase = 0): void {
+  const pic = make('soft|take', (g, n) => {
+    const gr = g.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n / 2);
+    for (const [at, a] of [[0, 0.62], [0.3, 0.5], [0.6, 0.22], [0.82, 0.06], [1, 0]] as const) gr.addColorStop(at, `rgba(${RIM.take},${a})`);
+    g.fillStyle = gr;
+    g.fillRect(0, 0, n, n);
+  });
+  const prev = ctx.globalAlpha;
+  ctx.globalAlpha = prev * (0.8 + 0.2 * (0.5 + 0.5 * Math.sin(time * 3.1 + phase)));
+  ctx.drawImage(pic, -rx, -ry, rx * 2, ry * 2);
+  ctx.globalAlpha = prev;
+}
+
 /** how deep the dark pool should be on this world: a light backdrop needs more of it, a dark one barely any */
 export function poolDepth(world: number): number {
   const L = BACKDROP_L[Math.max(0, Math.min(BACKDROP_L.length - 1, world - 1))];
   const t = Math.max(0, Math.min(1, (L - 34) / 42));
   return 0.2 + 0.34 * t;
+}
+
+/** the worlds whose unlit flag, and whose door, stand in one soft light and no ring (World 5's lace flag asks for its own: w5Play.ts) */
+const FLAG_SOFT: Readonly<Record<number, true>> = { 6: true };
+/** an unlit flag's light, centred on it: the gold rim, or in a world of FLAG_SOFT the one soft light, `k` of it (its hour's: skyHours.ts `flag`) */
+export function drawFlagAura(ctx: CanvasRenderingContext2D, world: number, time: number, phase: number, k: number): void {
+  if (!FLAG_SOFT[world]) return drawAura(ctx, 'take', world, 30, 40, time, phase, 1, false);
+  const was = ctx.globalAlpha;
+  ctx.globalAlpha = was * k;
+  drawSoftAura(ctx, 58, 76, time, phase);
+  ctx.globalAlpha = was;
+}
+
+/** a level's door's light, centred on it: the tall rim on its pool, or in a world of FLAG_SOFT one soft light that reaches out past its posts (the rim stood out beside them as two
+ *  hard halves of an oval, 6-6: the lead, 12-23); `k`: how strong (locked, less) */
+export function drawGateAura(ctx: CanvasRenderingContext2D, world: number, time: number, k: number): void {
+  if (!FLAG_SOFT[world]) return drawAura(ctx, 'take', world, 64, 84, time, 0, k);
+  const was = ctx.globalAlpha;
+  ctx.globalAlpha = was * k;
+  drawSoftAura(ctx, 150, 158, time);
+  ctx.globalAlpha = was;
 }
 
 /** the aura's rim picture is drawn this many times the half-size it is given, each way (drawAura; a camera frame reads its reach) */

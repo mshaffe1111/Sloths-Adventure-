@@ -14,6 +14,7 @@ export const MUD_FRAMES = {
   bubble: { w: 26, h: 26, n: 1, what: 'a mud bubble swelling before it pops' },
   crab: { w: 88, h: 75, n: 11, what: 'a very cross crab: 7 of its walk, 4 snapping at him (Matt\'s own)' },
   spoon: { w: 22, h: 64, n: 1, what: 'a big wooden soup spoon, muddy' },
+  cloud: { w: 96, h: 80, n: 1, what: 'a slow brown cloud of mud in clear water, soft all round, denser low in its middle' },
   print: { w: 27, h: 13, n: 1, what: 'his small footprint pressed in wet mud, from low beside it: a pad and three claw marks ahead of it, walking right; dark and wet inside, a lit rim at its near edge' },
   lunch: { w: 52, h: 46, n: 1, what: 'a packed lunch tied up in a checked cloth, its two ears up' },
 } as const;
@@ -67,10 +68,17 @@ export function warmMud(holds: Iterable<DigHolds | undefined>): void {
 }
 
 const INK = '#2e2119', CLAY = '#6f543f', WET = '#faf2e4';
-const PAINT: Record<'bubble' | 'print' | 'spoon' | 'lunch', (g: G, w: number, h: number) => void> = {
+const PAINT: Record<'bubble' | 'cloud' | 'print' | 'spoon' | 'lunch', (g: G, w: number, h: number) => void> = {
   bubble(g, w, h) {
     g.beginPath(); g.arc(w / 2, h / 2, w / 2 - 2, 0, 7); g.fillStyle = CLAY; g.fill(); g.strokeStyle = INK; g.lineWidth = 2.2; g.stroke();
     g.strokeStyle = WET; g.lineWidth = 2.4; g.lineCap = 'round'; g.beginPath(); g.arc(w / 2, h / 2, w / 2 - 6, 3.5, 4.7); g.stroke();
+  },
+  cloud(g, w, h) {
+    for (const [x, y, r, a] of [[0.5, 0.56, 0.36, 0.8], [0.3, 0.52, 0.24, 0.55], [0.7, 0.48, 0.26, 0.55], [0.48, 0.32, 0.24, 0.48]] as const) {
+      const q = g.createRadialGradient(x * w, y * h, 0, x * w, y * h, r * w);
+      q.addColorStop(0, `rgba(104, 74, 50, ${a})`); q.addColorStop(0.55, `rgba(112, 82, 56, ${0.55 * a})`); q.addColorStop(1, 'rgba(112, 82, 56, 0)');
+      g.fillStyle = q; g.fillRect(0, 0, w, h);
+    }
   },
   print(g, w, h) {
     // (pressed in: the lit rim first, a hair lower, and the dark of the print over it)
@@ -79,7 +87,7 @@ const PAINT: Record<'bubble' | 'print' | 'spoon' | 'lunch', (g: G, w: number, h:
       g.beginPath(); g.ellipse(8, h / 2 + dy, 6.6, 3.9, 0, 0, 7); g.fill();
       for (const [y, x, lw] of [[-4, 21, 2.3], [0, 24.4, 2.6], [4, 21, 2.3]] as const) { g.lineWidth = lw; g.beginPath(); g.moveTo(16, h / 2 + dy + y * 0.72); g.lineTo(x, h / 2 + dy + y); g.stroke(); }
     };
-    foot(1.5, 'rgba(255, 240, 214, 0.62)'); foot(0, 'rgba(64, 40, 26, 0.86)');
+    foot(1.5, 'rgba(255, 240, 214, 0.42)'); foot(0, 'rgba(64, 40, 26, 0.86)');
   },
   spoon(g, w, h) {
     const m = w / 2;
@@ -138,40 +146,44 @@ export function stampLump(ctx: G, i: number, x: number, y: number, k: number, tu
   ctx.restore();
 }
 
-/** THE LIGHT IN A DUG HOLE (DigRow.light): round light that fills the hole, two layers of it, and a soft shaft up out of it. Baked once, soft, at half size; laid with
- *  'screen'. From the hole's middle: how far it reaches (px), the shaft to the right */
-export const HOLE_LIGHT = { x0: -260, x1: 640, y0: -390, y1: 110, rgb: ['255, 206, 140', '255, 176, 108', '255, 150, 90'], scale: 0.5 } as const;
-let hole: HTMLCanvasElement | null = null;
-function holePic(): HTMLCanvasElement | null {
-  if (hole || typeof document === 'undefined') return hole;
+/** THE LIGHT IN A DUG HOLE (DigRow.light): round light that fills the hole, two layers of it, and a soft shaft up out of it. Two pictures, baked once, soft, at half
+ *  size, laid with 'screen': as one it was a rectangle half a screen big, most of it empty. From the hole's middle (px), the shaft to the right */
+export const HOLE_LIGHT = { x1: 640, rgb: ['255, 206, 140', '255, 176, 108', '255, 150, 90'], scale: 0.5, glow: { x0: -170, x1: 300, y0: -110, y1: 110 }, shaft: { x: 250, y: -110, rx: 380, ry: 78, turn: -0.55 } } as const;
+let glow: HTMLCanvasElement | null = null, shaft: HTMLCanvasElement | null = null;
+/** soft ellipses on a canvas of its own, (x, y) of its middle: how long, how wide, its turn, how strong */
+function soft(w: number, h: number, ox: number, oy: number, list: ReadonlyArray<readonly [number, number, number, number, number, number]>): HTMLCanvasElement | null {
   const L = HOLE_LIGHT, c = document.createElement('canvas');
-  c.width = (L.x1 - L.x0) * L.scale; c.height = (L.y1 - L.y0) * L.scale;
+  c.width = w * L.scale; c.height = h * L.scale;
   const g = c.getContext('2d');
   if (!g) return null;
-  g.setTransform(L.scale, 0, 0, L.scale, -L.x0 * L.scale, -L.y0 * L.scale);
+  g.setTransform(L.scale, 0, 0, L.scale, ox * L.scale, oy * L.scale);
   g.globalCompositeOperation = 'screen';
-  // (x, y, how long, how wide, its turn, how strong)
-  for (const [x, y, rx, ry, turn, a] of [[0, 0, 170, 100, 0, 1], [0, 0, 110, 74, 0, 1], [110, 0, 190, 90, -0.3, 0.9], [250, -110, 380, 78, -0.55, 1]] as const) {
+  for (const [x, y, rx, ry, turn, a] of list) {
     g.save(); g.translate(x, y); g.rotate(turn); g.scale(rx / 100, ry / 100);
     const q = g.createRadialGradient(0, 0, 0, 0, 0, 100);
     q.addColorStop(0, `rgba(${L.rgb[0]}, ${a})`); q.addColorStop(0.4, `rgba(${L.rgb[1]}, ${0.45 * a})`); q.addColorStop(1, `rgba(${L.rgb[2]}, 0)`);
     g.fillStyle = q; g.fillRect(-100, -100, 200, 200); g.restore();
   }
-  return (hole = c);
+  return c;
 }
-export const warmHole = (): void => { holePic(); };
-/** the light, its hole's middle at (x, y), between the water's top and the hole's floor, and only what the picture (x0 to x1) shows of it */
-export function stampHoleLight(ctx: G, x: number, y: number, side: -1 | 1, top: number, floor: number, x0: number, x1: number, a: number): void {
-  const c = holePic(), L = HOLE_LIGHT;
-  if (!c || a <= 0) return;
-  // (in its own px from the middle, the shaft to the right; the left one is its mirror)
-  const l = Math.max(L.x0, side > 0 ? x0 - x : x - x1), r = Math.min(L.x1, side > 0 ? x1 - x : x - x0), t = Math.max(L.y0, top - y), b = Math.min(L.y1, floor - y);
-  if (r - l < 1 || b - t < 1) return;
-  const was = ctx.globalAlpha, mode = ctx.globalCompositeOperation;
-  ctx.save(); ctx.globalAlpha = was * a; ctx.globalCompositeOperation = 'screen';
+export function warmHole(): void {
+  if (glow || typeof document === 'undefined') return;
+  const G0 = HOLE_LIGHT.glow, F = HOLE_LIGHT.shaft;
+  glow = soft(G0.x1 - G0.x0, G0.y1 - G0.y0, -G0.x0, -G0.y0, [[0, 0, 170, 100, 0, 1], [0, 0, 110, 74, 0, 1], [110, 0, 190, 90, -0.3, 0.9]]);
+  shaft = soft(2 * F.rx, 2 * F.ry, F.rx, F.ry, [[0, 0, F.rx, F.ry, 0, 1]]);
+}
+/** the light, its hole's middle at (x, y), between the water's top and the hole's floor */
+export function stampHoleLight(ctx: G, x: number, y: number, side: -1 | 1, top: number, floor: number, a: number): void {
+  warmHole();
+  if (!glow || !shaft || a <= 0) return;
+  const L = HOLE_LIGHT, B = L.glow, F = L.shaft, t = Math.max(B.y0, top - y), b = Math.min(B.y1, floor - y);
+  ctx.save(); ctx.globalAlpha *= a; ctx.globalCompositeOperation = 'screen';
   ctx.translate(x, y); if (side < 0) ctx.scale(-1, 1);
-  ctx.drawImage(c, (l - L.x0) * L.scale, (t - L.y0) * L.scale, (r - l) * L.scale, (b - t) * L.scale, l, t, r - l, b - t);
-  ctx.restore(); ctx.globalAlpha = was; ctx.globalCompositeOperation = mode;
+  if (b - t > 1) ctx.drawImage(glow, 0, (t - B.y0) * L.scale, glow.width, (b - t) * L.scale, B.x0, t, B.x1 - B.x0, b - t);
+  ctx.beginPath(); ctx.rect(-L.x1, top - y, 2 * L.x1, floor - top); ctx.clip();
+  ctx.translate(F.x, F.y); ctx.rotate(F.turn);
+  ctx.drawImage(shaft, -F.rx, -F.ry, 2 * F.rx, 2 * F.ry);
+  ctx.restore();
 }
 
 /** how far a body is drawn past its hard box: to its sides, over it (up onto the rock it hangs from), under a plug (px) */

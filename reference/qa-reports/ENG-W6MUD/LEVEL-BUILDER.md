@@ -14,6 +14,11 @@ Every bad row throws as the level is laid and says what is wrong. Examples: `src
 - 50 px of level floor on both sides; 60 px between two of them; never on a flag, the start or the way out.
 - `holds`: `'petal'` (a pickup, shows in it), `'spoon'`, `'lunch'` (hops out, he takes it), `'crab'` (cross, walks off, harmless).
 - Moments: `dug:<id>` at the first scoop, `open:<id>` when he is through, and `found:<id>` for a spoon or a lunch. A line waits on one with `on`; water waits with ENG-W6TIDE's row.
+- A spoon or a lunch flies to him even when he runs on. `lies: { x, floor, top? }` with `holds: 'spoon'`: as he comes within 120 px of that place with the spoon, it hops over and lies
+  there for good, `top` px (0 to 130) over that floor. He never dug it: the place stays empty.
+- **He digs under water too**, swimming against it (a plug: down onto it): the same scoops and moments, brown clouds. `stays: true`: once the sea is over it, it bulges, bubbles
+  and holds. On foot he digs it as any.
+- Shut mud is a wall to every move. Under a rock it is shut all the way up through that rock, so the rock must cover it from edge to edge (checked: a roof, or 223 px high).
 - `light: 'left' | 'right'` on a wall: once dug and wholly under CLEAR water, the evening's last light falls through its hole, a shaft leaning up out of it to that side.
   Put it on the walls the way home leads through. 60 px of water over the hole before it is full. Pokey crosses it as a dark shape.
 - **Two moves, two lines.** Teach the push at the first wall and hold-down at the first plug.

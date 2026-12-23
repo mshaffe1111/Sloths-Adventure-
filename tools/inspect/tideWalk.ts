@@ -6,7 +6,7 @@
  */
 import type { Platform } from '../../src/game/types.ts';
 
-export interface WalkPt { x: number; y: number; ride?: string; rope?: true; swim?: true; /** he hops here: where he comes down, and whether it takes the second jump */ hop?: { x: number; y: number; two?: true } }
+export interface WalkPt { x: number; y: number; ride?: string; rope?: true; swim?: true; /** he hops here: where he comes down, and whether it takes the second jump */ hop?: { x: number; y: number; two?: true; /** he only walks off here, and comes down there */ off?: true } }
 export interface Chain { id: string; x: number; w: number; bottom: number; top: number }
 /** a plain hop and a double jump: up, and across (px) */
 const HOP = { up: 98, gap: 112 }, DBL = { up: 150, gap: 205, flat: 50 }, BODY = 89, HALF = 20, THIN = 50, OVER = 84;
@@ -43,7 +43,7 @@ export function walker(platforms: readonly Platform[], chains: readonly Chain[] 
       for (const [x, z] of [[q.x - HALF - 6, q.x + HALF + 6], [qx1 + HALF + 6, qx1 - HALF - 6]] as const) if (x > p.x + 2 && x < px1 - 2 && (up <= HOP.up || dbl) && clear(Math.min(x, z) - HALF, Math.max(x, z) + HALF, q.y - BODY, q.y - 2, [q]) && clear(x - HALF + 2, x + HALF - 2, q.y - BODY, p.y - 2, [p, q])) link(p, x, q, z, [{ x, y: p.y, hop: { x: z, y: q.y, ...(up > HOP.up ? { two: true as const } : {}) } }, { x: z, y: q.y }], up > HOP.up ? 120 : 20);
     }
     // (off its end, straight down)
-    if (up < 0) for (const [x, z] of [[p.x + 8, p.x - HALF - 8], [px1 - 8, px1 + HALF + 8]] as const) if (z > q.x + 2 && z < qx1 - 2 && clear(z - HALF + 3, z + HALF - 3, p.y - BODY, q.y - 2, [q]) && clear(z - HALF + 3, z + HALF - 3, p.y + 2, q.y - 2, [q, p], true)) link(p, x, q, z, [{ x, y: p.y }, { x: z, y: p.y + 8 }, { x: z, y: q.y }], 20);
+    if (up < 0) for (const [x, z] of [[p.x + 8, p.x - HALF - 8], [px1 - 8, px1 + HALF + 8]] as const) if (z > q.x + 2 && z < qx1 - 2 && clear(z - HALF + 3, z + HALF - 3, p.y - BODY, q.y - 2, [q]) && clear(z - HALF + 3, z + HALF - 3, p.y + 2, q.y - 2, [q, p], true)) link(p, x, q, z, [{ x, y: p.y, hop: { x: z, y: q.y, off: true } }, { x: z, y: p.y + 8 }, { x: z, y: q.y }], 20);
     // (on across, where two floors of one height meet)
     if (Math.abs(up) < 2 && gap > -4 && gap <= 2) { const d = q.x >= px1 - 4 ? 1 : -1, e = d > 0 ? px1 : p.x; link(p, e - d * 8, q, e + d * 8, [{ x: e - d * 8, y: p.y }, { x: e + d * 8, y: q.y }], 0); }
     // (over a gap)

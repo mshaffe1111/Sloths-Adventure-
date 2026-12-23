@@ -6,12 +6,13 @@
  *   - every root and ledge a let-go or a hop from its two ends or its middle comes down on.
  * A wall stops him there and he falls on down it, and a roof over his head ends the flight: never credit what he cannot do. Where everyone has the second
  * jump it is flown too, off a ledge and off a root (the engine leaves him one after a let-go), and only counts where it does at two moments a tenth of a second apart.
+ * And from a swinging liana he holds: a press of its swing, his way and the leaf held (lianaRoots).
  * No stage id, world number, seed or x of its own.
  */
 import { clawCatch, clawSpan, isTop, type ClawRoot } from './clawRoot.ts';
 import { glideBrake, glideStep, newGlide } from './glide.ts';
 import { LINE_HOP } from './lineReach.ts';
-import { PHYS, airStep, secondJumpV } from './physics.ts';
+import { PHYS, airStep, pressLaunches, secondJumpV, type SwingVine } from './physics.ts';
 import { HANG_DROP } from './rope.ts';
 import type { Platform } from './types.ts';
 
@@ -90,6 +91,23 @@ export function clawLinks(roots: readonly ClawRoot[], plats: readonly Ledge[], l
     }
   }
   return [...out.values()];
+}
+
+/** the marked roots a let-go of liana `v` toward `dir` puts his claws in, his way and the leaf held till they have it: for each, in how many frames of one swing a press does
+ *  (the engine's own press, from the foot or a little up, the better of the two). To the left the liana is flown in a mirror. */
+export function lianaRoots(v: SwingVine, dir: -1 | 1, roots: readonly ClawRoot[], plats: readonly Ledge[], leaf: boolean): Map<string, number> {
+  const out = new Map<string, number>(), near = roots.filter((r) => r.catch && Math.min(Math.abs(r.x0 - v.x), Math.abs(r.x1 - v.x)) < 900);
+  if (!near.length) return out;
+  const flown = dir > 0 ? v : { ...v, x: -v.x, swingPhase: ((v.swingPhase ?? 0) + 0.5) % 1 }, floor = Math.max(v.bottomY, ...near.map((r) => r.y + r.thick)) + 200;
+  for (const grip of [0.7, 0.95]) {
+    const n = new Map<string, number>();
+    for (const l of pressLaunches(flown, grip)) {
+      const hit = clawFlight({ x: l.x * dir, y: l.y, vx: l.vx * dir, vy: l.vy }, { dir, hold: leaf ? FLIGHT_MAX : 0.2, leaf }, near, plats, floor);
+      if (hit?.startsWith('c')) n.set(hit, (n.get(hit) ?? 0) + 1);
+    }
+    for (const [c, k] of n) out.set(c, Math.max(k, out.get(c) ?? 0));
+  }
+  return out;
 }
 
 /** the ledges a way through the Claw joins, one to another (platform ids): on through undersides alone, however many. A root's own top is one of them */
