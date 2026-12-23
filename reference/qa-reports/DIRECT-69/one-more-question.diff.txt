@@ -1,7 +1,0 @@
-172a173,178
->   { const [a, c] = ground([130, 66], [150, 112], [76, 66]); flag(a[0] + 60, 66, 40); petal(c[0] + 75, 112); open();
->     // THE LITTLE LIGHT: the big one takes him to the root, and shuts; then there is only Flicker's pod, slow, and he keeps beside it
->     x += 560; shut(0); const [r] = ground([150, 24]); leaf('part', a[1] + 188, 158, c[1] + 76, r[0] + 20, 'heavy', { last: r[0] - 60, shuts: 2.8 });
->     open(); const w0 = x, way = gap(760), l0 = w0 + 60, l1 = w0 + way - 80;
->     shut(760, { lights: [{ x: l0, r: 120, to: l1, secs: Math.round((l1 - l0) / 9.8) / 10, wait: 1, id: 'pod', from: 'none' as const }] });
->     b.fireflies = { lanterns: [{ x: l0, y: Y(96), light: 'pod', stand: [r[0] + 20, r[1]] }] }; }
