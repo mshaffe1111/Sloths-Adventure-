@@ -69,7 +69,15 @@ const LOOKED = [
   { stage: '5-5', shape: 'upright', x: 7930, y: 2140, was: 'the foot of the far trees' },
   { stage: '5-5', shape: 'upright', x: 6360, y: 2100, was: 'flowers over the mist' },
   { stage: '5-5', shape: 'upright', x: 18373, y: 842, was: 'the edge of the far hill' },
+  { stage: '5-5', shape: 'upright', x: 18463, y: 842, was: 'the edge of the far hill' },
 ];
+/** SHEETS looked at by the lead on ENG-LIGHT's 14fa1d833 with the join's 8d5a191f1 (12-23, 12:05 PM ET): mist with the dark under it, no line a child would land on. Each only as it
+ *  was then: at that place, and no evener than it was (`even`); worse, it is RED again */
+const SHEETS = [
+  { stage: '5-5', shape: 'sideways', x: 17587, even: 5.0 }, { stage: '5-5', shape: 'upright', x: 6360, even: 4.7 }, { stage: '5-5', shape: 'upright', x: 20695, even: 2.9 },
+  { stage: '5-5', shape: 'upright', x: 20803, even: 4.1 }, { stage: '5-5', shape: 'upright', x: 3430, even: 5.1 },
+];
+const passed = (stage, shape, x, w) => SHEETS.some((k) => k.stage === stage && k.shape === shape && Math.abs(k.x - x) < 20 && w.even >= k.even - 0.15);
 const from = (at) => (at === 0 ? 'from its near end' : at === 1 ? 'from its far end' : at === 2 ? 'gliding on past the foothold it begins at' : `in the air, ${at} of the way`);
 async function falseOnes(page, stage, shape, setting) {
   const rows = [], restless = [];
@@ -80,7 +88,8 @@ async function falseOnes(page, stage, shape, setting) {
     let worst = r.looks.filter((l) => l.false).map((l) => ({ ...l.false, at: l.at, share: l.real ? l.false.force / l.real : 0, real: l.real })).sort((p, z) => ground(z) - ground(p) || z.run - p.run)[0];
     const flat = r.looks.map((l) => ({ ...l.sheet, at: l.at })).filter((w) => w.even !== undefined && sheetRed(w)).sort((p, z) => p.even - z.even)[0];
     if (flat && arg('--shots', '')) { const z = await page.evaluate(([v, at]) => window.__floorsee.stillFalse(v, at), [q, flat.at]); fs.writeFileSync(path.join(out, `sheet-${stage}-${shape}-${setting}-gap-${Math.round(q.x0)}.jpg`), Buffer.from(z.u.split(',')[1], 'base64')); }
-    if (flat) { reds++; console.log('RED', stage, shape, setting, `gap ${Math.round(q.x0)} to ${Math.round(q.x1)}: an even, light sheet by x ${flat.x}, y ${flat.y} (its colour moves ${flat.even.toFixed(1)}, light ${Math.round(flat.light)}), seen ${from(flat.at)}`); }
+    const ok = flat && passed(stage, shape, q.x0, flat);
+    if (flat) { if (!ok) reds++; console.log(ok ? 'known, looked at by the lead:' : 'RED', stage, shape, setting, `gap ${Math.round(q.x0)} to ${Math.round(q.x1)}: an even, light sheet by x ${flat.x}, y ${flat.y} (its colour moves ${flat.even.toFixed(1)}, light ${Math.round(flat.light)}), seen ${from(flat.at)}`); }
     // (a hop too short for a floor to show in it, and no part of a longer crossing: nothing to mistake, and not counted)
     if (!worst) continue;
     // (one a leap over his feet may be a ledge he tries for or a far tree's crown: LOOK, never RED)
@@ -89,7 +98,7 @@ async function falseOnes(page, stage, shape, setting) {
     const v = ['ok', 'LOOK', 'RED'][worst.over ? 1 : ground(worst)];
     const seen = v === 'RED' && LOOKED.find((k) => k.stage === stage && k.shape === shape && Math.abs(k.x - q.x0) < 20 && Math.abs(k.y - worst.y) < 30);
     if (v === 'RED' && !seen) reds++;
-    rows.push({ stage, shape, setting, ...r, worst, verdict: v, ...(flat ? { flat } : {}), ...(seen ? { known: seen.was } : {}) });
+    rows.push({ stage, shape, setting, ...r, worst, verdict: v, ...(flat && !ok ? { flat } : {}), ...(seen ? { known: seen.was } : {}) });
     if (v !== 'ok') console.log(seen ? `known, looked at (${seen.was}):` : v, stage, shape, setting, `gap ${Math.round(q.x0)} to ${Math.round(q.x1)}, floors at ${Math.round(q.ya)} and ${Math.round(q.yb)}:`, `${worst.over ? 'a ledge painted over his feet' : 'false ground'} at ${worst.y} on ${worst.part.toFixed(2)} of it, ${worst.run} px unbroken, force ${worst.force.toFixed(0)} (a floor here ${worst.real.toFixed(0)}), seen ${from(worst.at)}`);
     if (arg('--shots', '') ) { const z = await page.evaluate(([v, at]) => window.__floorsee.stillFalse(v, at), [q, worst.at]); fs.writeFileSync(path.join(out, `false-${stage}-${shape}-${setting}-${Math.round(q.x0)}.jpg`), Buffer.from(z.u.split(',')[1], 'base64')); }
   }
@@ -105,8 +114,8 @@ async function falseOnes(page, stage, shape, setting) {
   fs.writeFileSync(path.join(out, `sheet-${stage}-${shape}-${setting}.json`), down.map((r) => JSON.stringify(r)).join('\n') + '\n');
   const fields = [];
   for (const d of down.filter((r) => sheetRed(r.sheet)).sort((a, b) => a.sheet.even - b.sheet.even)) if (!fields.some((f) => Math.abs(f.sheet.x - d.sheet.x) < 500 && Math.abs(f.sheet.y - d.sheet.y) < 300)) fields.push(d);
-  reds += fields.length;
-  for (const d of fields.sort((a, b) => a.from - b.from)) console.log('RED', stage, shape, setting, `from x ${d.from}, y ${Math.round(d.y)}: an even, light sheet under him by x ${d.sheet.x}, y ${d.sheet.y} (its colour moves ${d.sheet.even.toFixed(1)}, light ${Math.round(d.sheet.light)})`);
+  reds += fields.filter((d) => !passed(stage, shape, d.from, d.sheet)).length;
+  for (const d of fields.sort((a, b) => a.from - b.from)) console.log(passed(stage, shape, d.from, d.sheet) ? 'known, looked at by the lead:' : 'RED', stage, shape, setting, `from x ${d.from}, y ${Math.round(d.y)}: an even, light sheet under him by x ${d.sheet.x}, y ${d.sheet.y} (its colour moves ${d.sheet.even.toFixed(1)}, light ${Math.round(d.sheet.light)})`);
   // (a picture that never came to rest is no reading: on a busy machine 5-6's field read 8 for its 3, 12-23)
   if (restless.length) { reds++; console.log('RED', stage, shape, setting, `NOT READ, the picture never came to rest: x ${restless.join(', ')}`); }
   console.log(stage, shape, setting, `${rows.length} gaps that kill, ${rows.filter((r) => (r.verdict === 'RED' && !r.known) || r.flat).length} RED`);
