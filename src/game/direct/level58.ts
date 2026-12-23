@@ -50,8 +50,9 @@ export const PACE = 218;
 /** a run: its steps this far apart, middle to middle, the first one's edge this far off the lip; FULL: a gap that asks a full running jump
  *  (108 px edge to edge; the maker's fair most is 110) */
 const APART = 170, CHAIN = 190, FULL = 204, OFF = 74, W = MOON5_STEP.w;
-/** how long after the one before it each flower of the wave opens (s, Normal): he may set off in a fifth of a breath or a little more */
-const WAVE = 1.35;
+/** how long after the one before it each flower of the wave opens (s): near his own pace, for a petal is soft, and one he stops on for long sits him
+ *  down. Measured with a hand that is late by a random bit each hop (12-22, look-again/hand.ts.txt): at 1.35 the surest was sat down half the time */
+const WAVE = 1.2;
 /** an islet's width: a flower's foot and room for him beside it */
 const ISLE = 90;
 /** a petal floats this far over its floor (lay.ts PETAL_UP) */
@@ -107,9 +108,12 @@ export function build58(s: Setting): { layout: DirectLayout; marks: Marks58 } {
     b.petals!.length = before; st.forEach((q, i) => { if (i % 2 === 0 && i < 4) petal(q.x, ys[i], 120); });
     const lit = (k: number) => (((-later * k) / breathOf(s)) % 1 + 1) % 1;
     flower(near, y0, st.slice(0, 2), { ...o, pool: { x0: near - 80, x1: st[1].x + 85 } });
+    // (Easy: a low road under it all, the flowers standing on it, and steps up out of it: a miss is a walk, never a fall)
+    const low = Math.max(y0, farY) + 110, up = Math.ceil((low - farY) / 82) - 1;
+    if (easy) { const x0 = near + ISLE / 2, x1 = x - up * 60; floor(x0, x1, low); for (let i = 0; i < up; i++) floor(x1 + i * 60, x1 + i * 60 + 60, Math.round(low - ((i + 1) * (low - farY)) / (up + 1))); }
     for (let k = 2; k < st.length - 1; k++) {
-      const foot = st[k].x + apart / 2, y = ys[k] + 150;
-      floor(foot - 40, foot + 40, y);
+      const foot = st[k].x + apart / 2 - (easy ? 20 : 0), y = easy ? low : ys[k] + 150;
+      if (!easy) floor(foot - 40, foot + 40, y);
       flower(foot, y, [st[k]], { ...o, phase: lit(k - 1), pool: { x0: st[k].x - 85, x1: foot + 85 } });
     }
     // (Easy's hops are shorter: its far bank begins sooner, and ends where Normal's does)
