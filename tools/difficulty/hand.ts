@@ -19,7 +19,7 @@
  * a vine, his thumb goes on with the flick till he has seen it (that throws him back off a vine at a leap's edge); then he jumps on from it.
  * WHAT IT COUNTS, as misses: `fell`, with nothing under him; `low`, he came down on a floor under the crossing (a road back, or a storey to climb again:
  * look which); `lost`, he got nowhere in 60 s.
- * WHAT IT CANNOT DO: crossings by liana, climb, steam, rope or lift (the level's list leaves them out and says so), animals, and anything that needs punching.
+ * WHAT IT CANNOT DO: crossings by liana, climb, steam, rope or lift, or by steps a flower opens for him (the level's list leaves them out and says so), animals, and anything that needs punching.
  */
 import '../../src/game/headlessDom.ts';
 import fs from 'node:fs';
@@ -59,9 +59,11 @@ function floorsAt(sim: RealPlay, s: Spot): Platform[] {
   // (a step that is a petal by light and bark by shade is two platforms at one place: he uses whichever is there)
   return c.filter((q) => Math.abs(q.x + q.width / 2 - best.x - best.width / 2) < 4 && Math.abs(q.width - best.width) < 8 && Math.abs(q.y - best.y) < 40);
 }
+type W5 = { moon?: { t: number; moons: ReadonlyArray<{ phase: number; dark?: true; follow?: true; steps: ReadonlyArray<{ petal?: number; bark?: number }> }> }; web?: { groups: ReadonlyArray<{ pads: ReadonlyArray<{ plat: number }> }>; at(i: number, k: number): { phase: string } } };
+const w5Of = (sim: RealPlay): W5 | undefined => (sim.e as unknown as { w5?: W5 }).w5;
 /** is one of a hold's platforms going away as he looks at it: a moon petal whose light goes out, a step of the shade as the light comes, a leaf that folds */
 function goingOf(sim: RealPlay, setting: Setting): (q: Platform) => boolean {
-  const w5 = (sim.e as unknown as { w5?: { moon?: { t: number; moons: ReadonlyArray<{ phase: number; dark?: true; follow?: true; steps: ReadonlyArray<{ petal?: number; bark?: number }> }> }; web?: { groups: ReadonlyArray<{ pads: ReadonlyArray<{ plat: number }> }>; at(i: number, k: number): { phase: string } } } }).w5;
+  const w5 = w5Of(sim);
   const petal = new Map<number, number>(), bark = new Map<number, number>(), pad = new Map<number, [number, number]>();
   // (a step with bark under its petal never leaves him)
   for (const m of w5?.moon?.moons ?? []) if (!m.dark && !m.follow) for (const s of m.steps) {
@@ -93,7 +95,8 @@ export function cross(sim: RealPlay, spots: readonly Spot[], who: Who, setting: 
     sim.died = false;
     sim.stand(from0, first.y);
     sim.wait(1 + rnd() * 8);
-    for (let k = 0; k < 40 && holds.some((h) => h.every((q) => q.broken && q.type === 'fragile')); k++) sim.wait(0.5);
+    // (what crumbled under the last one is whole again, as it is when he comes back in the game)
+    for (const q of sim.platforms) if (q.type === 'fragile' && q.fragileTimer !== undefined) { q.broken = false; q.fragileTimer = undefined; q.regrowAt = undefined; }
     sim.stand(from0, first.y);
     const t0 = sim.t;
     let k = 0, wait = -1, late = rnd() * H.late, blind = rnd() < 1 / H.early, went = false, off = 0, hold = 0, press = 0, flick = 0, stood = 0, still = 0, wig = 0, lastX = sim.p.x, sat = false, hung = -1, slow = 0, snagged = false, end = '';
@@ -192,6 +195,7 @@ export async function crossings(stage: string, setting: Setting, seed = 1): Prom
       const q = sim.platforms.find((z) => z.id === e.standingOnId);
       if (!q || q.id === lastId) return;
       if (['moving', 'drift'].includes(q.type)) by ||= 'a floor that moves';
+      if (w5Of(sim)?.moon?.moons.some((m) => (m.dark || m.follow) && m.steps.some((s) => s.bark === (q.id as unknown as number) || s.petal === (q.id as unknown as number)))) by ||= 'steps that open by what he does (a dark flower woken, a great flower walked from)';
       way.push({ q: { ...q }, x: p.x, deep, by });
       lastId = q.id; deep = false; by = '';
     },
