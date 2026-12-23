@@ -47,5 +47,4 @@ New: `grows` on a root and `stiltRoots` in a beat (LEVEL-BUILDER.md). 26 of 26 C
 Stills looked at: mid-climb-glide-*, mid-climb-storeys-*, and stilt-foot-water-and-wall-sideways (a stilt on ground, in clear, in gray, and a root out of a cliff: laid for
 the picture only, on no toy).
 Rough: code-drawn, like the rest of the Claw. A stilt's foot spreads about 80 px each way: near a bank's edge its toes hang over.
-
 Found, not mine: toy 6-63, the kid bot, Easy, seed 7 fails here and on 86f9e3bbf alike (one rescue, at x 4179).
