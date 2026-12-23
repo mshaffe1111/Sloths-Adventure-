@@ -24,7 +24,7 @@ import {
 } from './wayside.ts';
 import { DOT_LINES } from './dotLinesData.ts';
 import { swapLine } from './dotLines.ts';
-import { FADE_K, GuideQueue, TIPS_GAP_MS } from './dotGuide.ts';
+import { FADE_K, GuideQueue, TIPS_GAP_MS, type GuideLine } from './dotGuide.ts';
 import { lessonDotLine } from './lessons.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { layDirect } from './direct/lay.ts';
@@ -48,7 +48,9 @@ test('every world has lines, in the right places and the right lengths', () => {
     const way = WAYSIDE[w];
     assert.ok(way, `world ${w} has lines`);
     const minis = Object.keys(way.stages).map(Number);
-    assert.ok(minis.length >= 4, `world ${w} has at least four stage lines`);
+    // (a level laid by hand may speak for itself, its story in its own lines and none here: say.6-2.jack)
+    const selves = new Set(DOT_LINES.filter((r) => r[1].startsWith(`${w}-`) && r[0].startsWith(`say.${r[1]}.`) && r[3] === 'story' && !minis.includes(Number(r[1].split('-')[1]))).map((r) => r[1]));
+    assert.ok(minis.length + selves.size >= 4, `world ${w} has at least four stage lines`);
     for (const m of minis) assert.ok(m >= 2 && m <= 9, `world ${w} stage ${m} is a playable stage after the first`);
     assert.ok(way.hurt.length >= 3, `world ${w} has a pool of fall lines`);
     for (const s of Object.values(way.stages)) {
@@ -205,6 +207,21 @@ test('a line about a hurt waits till he stands: not in the air, nor in the water
   for (const f of ['L', 'F'] as const) assert.equal(wayCard(f).stands, undefined, f);
 });
 
+test('held till he stands, talk falls away and A LESSON NEVER: it is there however long he hangs, and comes as he is up', () => {
+  const env = (offFeet: boolean) => ({ danger: false, moveCount: () => 0, offFeet });
+  const after = (l: Partial<GuideLine>, secs: number) => {
+    const q = new GuideQueue(), up = () => q.cur?.line.key ?? null;
+    let t = 0;
+    q.push({ key: 'k', text: 'Hold on with both.', kind: 'story', who: 'Pokey', source: 'story', stands: true, waitMs: 9000, ...l } as GuideLine, 0);
+    for (; t < secs * 1000; t += 33) { q.tick(t, env(true)); assert.equal(up(), null, 'not off his feet'); }
+    for (const end = t + 4000; t < end; t += 33) { q.tick(t, env(false)); if (up()) return up(); }
+    return null;
+  };
+  assert.equal(after({}, 6), 'k', 'talk, inside its time');
+  assert.equal(after({}, 20), null, 'talk, too late');
+  for (const l of [{ kind: 'teach' }, { source: 'lesson' }, { stageTeach: true }, { kind: 'must' }] as Array<Partial<GuideLine>>) assert.equal(after(l, 40), 'k', JSON.stringify(l));
+});
+
 test('the same stage always says the same thing', () => {
   for (let w = 1; w <= 10; w++) for (let m = 1; m <= 9; m++) assert.deepEqual(hurtLine(w, m), hurtLine(w, m));
 });
@@ -251,15 +268,15 @@ test('a saved game carries what was heard, but the switch stays on the device', 
 });
 
 // ---- the Hush Fern hint ----
-import { dotPresent, fernFind, fernLine } from './wayside.ts';
+import { dotPresent, fernFind, fernLine, wayBox } from './wayside.ts';
 import { RealPlay } from './realPlay.ts';
 import { emptyGuideView } from './dotGuideView.ts';
 import { setDifficulty } from './difficulty.ts';
 import { findForStage } from './finds.ts';
 
 type LaidRow = { type: string; findId?: string; hidden?: boolean; plain?: true };
-/** the hint a stage gives at its start, with nothing found yet, by what the engine tells the guide */
-const hintOf = (world: number, mini: number, fern: string | undefined) => { const d = dueLine({ world, mini, ratio: 0, playedMs: START_AFTER_MS, shownL: true, shownH: false, shownF: false, fernOpen: !!fern }); return d?.flag === 'F' ? d.line : undefined; };
+/** the hint a stage gives, with nothing found yet, by what the engine tells the guide: at its start, or, where its line belongs to a place (wayBox: 6-8's shelf), as he stands there */
+const hintOf = (world: number, mini: number, fern: string | undefined) => { const at = wayBox(world, mini), d = dueLine({ world, mini, ...(at ? { px: (at.x0 + at.x1) / 2, py: at.y1 } : {}), ratio: 0, playedMs: START_AFTER_MS, shownL: true, shownH: false, shownF: false, fernOpen: !!fern }); return d?.flag === 'F' ? d.line : undefined; };
 /** a hint and no fern, or a fern and no hint: what is wrong, in words */
 const hintFaults = (id: string, laid: readonly LaidRow[], line: { text: string } | undefined): string[] => {
   const fern = laid.some((c) => c.type === 'find' && c.hidden);

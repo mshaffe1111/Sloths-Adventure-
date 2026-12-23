@@ -133,6 +133,29 @@ test('under him: it rings where he stood, it does not follow his step, and a ste
   }
 });
 
+test('the one that follows him: hit once where he stands, he is left alone there for as long as he stands still; a step, and it rings under him again', () => {
+  for (const s of BOTH) {
+    setDifficulty(s);
+    onToy(() => {
+      const root = ringsRow(s).c.row.roots![0], r = at((root.x0 + root.x1) / 2), w = piece(r), q = w.now.find((n) => n.row.at === 'him')!, life = () => r.p.hp + 100 * (r.e as unknown as { lives: number }).lives;
+      const was = life();
+      let n = 0;
+      while (r.p.invincibleTimer <= 0.5 && n++ < 400) r.frame({});
+      assert.ok(n < 400, `${s}: it had him`);
+      run(r, 60, {});
+      const now = life();
+      assert.equal(now, was - 1, `${s}: one heart`);
+      let rang = 0;
+      run(r, 1000, {}, () => { if (q.phase === 'rise' || q.phase === 'hang') rang++; });
+      assert.ok(life() === now && rang === 0, `${s}: 33 s and nothing more (${rang} frames of it, ${now - life()} lost)`);
+      run(r, 8, { right: true });
+      n = 0;
+      while (q.phase !== 'rings' && n++ < 300) r.frame({});
+      assert.ok(n < 300, `${s}: he has moved: it rings again`);
+    });
+  }
+});
+
 test('the rows: every bad row throws, in words; the toy is right on both settings', () => {
   const base = (easy: boolean): { L: DirectLayout; r: { -readonly [K in keyof RingsRow]: RingsRow[K] }; rows: RingsRow[] } => {
     const r: RingsRow = { at: 645, up: 'otter' }, rows = [r];

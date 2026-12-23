@@ -335,7 +335,7 @@ test('A VINE IS ATTACHED: no roof vine\'s top is ever seen, on either way of hol
       const look = (at: string) => q.leaves.forEach((L, i) => {
         const v = r.stage.vines.find((o) => o.id === L.vineId)!;
         for (const [w, h] of [[390, 844], [844, 390], [360, 640], [932, 430]]) for (const zoom of [1.1, 0.89, 0.68, 0.45]) for (const up of [0.3, 0.6, 0.9]) {
-          const view = { x: L.vine.x - w / zoom / 2, y: v.bottomY - (h / zoom) * up, w, h, zoom }, into: Drawn[] = [], here = `${id} ${s} ${at}, leaf ${i}, ${w}x${h} at ${zoom}`;
+          const view = { /* (as the engine gives it: engine.ts PieceHost.view, world px) */ x: L.vine.x - w / zoom / 2, y: v.bottomY - (h / zoom) * up, w: w / zoom, h: h / zoom, zoom }, into: Drawn[] = [], here = `${id} ${s} ${at}, leaf ${i}, ${w}x${h} at ${zoom}`;
           q.draw(pencil(into), 'world', { ...e.pieceHost, player: r.p, view } as unknown as PieceHost);
           const cuts = into.filter((c) => c.of === vine && c.x0 < L.vine.x && c.x1 > L.vine.x).sort((a, b) => a.y0 - b.y0);
           assert.ok(cuts.length > 0, `${here}: its vine is drawn`);
@@ -436,6 +436,14 @@ test('on his feet is on his feet: standing, and not on a vine, in the air or at 
     for (let i = 0; i < 90 && !r.p.swim; i++) r.frame({ right: true });
     assert.ok(r.p.swim); run(r, 0.6);
     assert.ok(see().grounded && !v.onFeet, 'in the water');
+  });
+});
+test('only the lights in the picture, or by it, are told to the dark, however many leaves stand open: it draws six fireflies in each', () => {
+  toy(PULL_TOY, 'normal', (t) => {
+    const { e, q } = t, told = (x: number) => { const out: Array<{ x: number; r: number }> = []; q.veil({ ...e.pieceHost, view: { x, y: 200, w: 438, h: 948, zoom: 0.89 } } as unknown as PieceHost, out as never); return out; };
+    q.now.forEach((s) => { s.k = 1; s.touched = true; });
+    for (const L of q.leaves) { const at = L.light.x - 219, on = told(at); assert.ok(on.some((l) => Math.abs(l.x - L.light.x) < 2), 'its own light'); assert.ok(on.every((l) => l.x + l.r > at - 700 && l.x - l.r < at + 438 + 700)); assert.ok(on.length <= 13, `${on.length} at the most`); }
+    assert.equal(told(9e5).length, 0);
   });
 });
 test('noon lies on the ground too, warm, and only on the ground: under his feet, never on open water, and not before noon', () => {

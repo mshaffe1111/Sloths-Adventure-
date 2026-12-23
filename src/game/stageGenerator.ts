@@ -179,11 +179,14 @@ export interface GeneratedStage {
   dug?: import('./dugHall.ts').DugHall;
   /** Dot is away for the whole level (direct/lay.ts DirectLayout.dotAway; ENG-W6LIGHTS): the engine says none of its own lines */
   dotAway?: true;
+  /** the shrine says nothing as he steps in (lay.ts) */
+  shrineQuiet?: true;
   /** or far off from here to here (dotAway.ts) */
   dotFar?: ReadonlyArray<import('./dotAway.ts').DotFar>;
   /** TWO IN ONE BASKET, the otters who look, and the one who sits on a stump (basketRow.ts; pieces/basketPiece.ts; ENG-W6BASKET; direct/lay.ts Beat.lunch, Beat.sits) */
   lunch?: import('./basketRow.ts').LunchRow[];
   sitters?: import('./basketRow.ts').SitRow[];
+  naps?: import('./basketRow.ts').NapRow[];
   /** THE V (theV.ts; pieces/theVPiece.ts runs and draws it; direct/lay.ts Beat.theV): who strolls under him in its gray water */
   theV?: import('./theV.ts').VRow[];
   // [ENG-W6MUD] soft mud he digs (softMud.ts, pieces/mudPiece.ts; Beat.digs); Dot's place (dotPlace.ts, pieces/dotPlacePiece.ts; Beat.dot); the jackfruit (jackfruit.ts, pieces/jackfruitPiece.ts)
@@ -203,6 +206,8 @@ export interface GeneratedStage {
   tanks?: import('./tank.ts').TankLaid[];
   /** steps of old boards and what holds each up (boards.ts; pieces/boardsPiece.ts; direct/lay.ts Floor.boards), ENG-W6TIDE */
   boards?: import('./boards.ts').BoardsLaid;
+  /** channels in the air: planks round clear water, and their posts (trough.ts; pieces/troughPiece.ts; direct/lay.ts Beat.troughs), ENG-W6A */
+  troughs?: { rows: import('./trough.ts').TroughRow[]; posts: import('./w6StiltArt.ts').StiltDecor[] };
   /** the wrecks: solid pieces drawn as a ship's side (hull.ts; pieces/hullPiece.ts; direct/lay.ts Floor.hull), ENG-W6TIDE */
   hulls?: import('./hull.ts').Hull[];
   /** THORNS on the bottom of a gap (thornBed.ts; pieces/turnPiece.ts; direct/lay.ts Beat.thorns), ENG-W6TIDE */

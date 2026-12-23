@@ -1,6 +1,6 @@
 # ENG-W9STEPS: five steps, and the sixth melts the first (12-23)
 
-Base 31411435f5ad76118acb572e8ff7cad025532cb1. **World 9's commit: @W9@**, carried in `w9steps.bundle` (this session may push one branch only). CHECKED by me unless it says REPORTED.
+Base 31411435f5ad76118acb572e8ff7cad025532cb1. **World 9's commit: 72686d3c9e9fe2ed8674b17f2abd4ed51a4db93e**, carried in `w9steps.bundle` (this session may push one branch only). CHECKED by me unless it says REPORTED.
 
 **Play it:** `git fetch reference/qa-reports/ENG-W9STEPS/w9steps.bundle local-w9steps`, check it out in a folder of its own, `python3 tools/testlink/build.py --toy steps`, serve `tools/testlink/dist-toy-steps/`. Built only, not put anywhere. In dev: `?fixture=steps`.
 
@@ -11,6 +11,13 @@ Base 31411435f5ad76118acb572e8ff7cad025532cb1. **World 9's commit: @W9@**, carri
 4. **The sounds are borrowed and I have not heard them**: the water's splash, a rock's warning for the melt, the crumble for a knock.
 5. **The level bots cannot pour.** Only the test's own hands can. No level can be built on it until they learn it.
 6. **He can still press too late**, running at the lava's very edge. He misses, hops back, and with the thumb still down pours on. It costs nothing.
+
+7. **Upright, the lava under the steps is one flat orange down to the bottom of the screen.** That is for the paint.
+
+## After the lead's play (accepted, 1:41 PM)
+- **A step two high is ONE column** that got taller: its new top glows as it grows, and no seam is left (`stair.webp`). With two there and one about to go, the red edge is on its top half alone.
+- **The page** opens on place 1 and carries no game's name: not in its tab, its shared card or its splash. That holds for every `--toy` page built on this line, the faces and the dig too.
+- **A miss counts as a fall** for the General's count, once World 6's `fell` is joined (e204c0c81 on `t-eng-w6basket`); until then the line does nothing.
 
 ## Flown against the brief's sums
 | Brief | Flown |
@@ -43,12 +50,12 @@ Base 31411435f5ad76118acb572e8ff7cad025532cb1. **World 9's commit: @W9@**, carri
 ## Proof
 | Bar | Result |
 |---|---|
-| Its own tests | 12 of 12 |
+| Its own tests | 13 of 13 |
 | Never stuck, every state | 3 places, 5 steps: 65; 8 places with 5, 6, 7: 22,054, 115,210, 430,330 states. 0 stuck |
 | Nobody crosses without pouring | 276 tries a setting, off banks and steps, both ways: 126 px at the furthest, two places are 200 |
 | The built page by touch events, both shapes | hold, tap by tap, fast taps, turn round: all home, no miss, no knock (one tap-by-tap run stopped at my script's own limit, and went home alone) |
-| Planted faults | @PLANTS@ |
-| The lock against the base | @LOCK@ |
+| Planted faults | 18 of 18 red (`planted.txt`), on 6bfec4501. Two were green at first, water growing a step under him in the air and a step growing for ever: both tests were weak, and are mended |
+| The lock against the base | 3,264 of 3,264 builds, 102 of 102 stages the same (`lock.txt`), on c9860f2d6; what came after is tests, the drawing of a tall step, the page's name and one line for the falls |
 | Types, generality | clean |
 | Draw check | not run on the toy: it is gray and in no world's list |
 

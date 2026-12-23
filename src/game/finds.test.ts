@@ -7,6 +7,9 @@ import { generateAllLevels } from './worldsData.ts';
 import { generateStage, setLayoutVariant } from './stageGenerator.ts';
 import { validateStage } from './levelCheck.ts';
 import { plainFindFaults, type PlainStage } from './plainFindRule.ts';
+import { mudDug } from './softMud.ts';
+import { swimsTo } from './swimsTo.ts';
+import { stageAt } from './tide.ts';
 
 const levels = generateAllLevels();
 
@@ -77,7 +80,10 @@ test('each find sits in its own stage, on ground the player can reach, clear of 
     assert.equal(c.hidden, expected.kind !== 'note' && expected.kind !== 'snail', `${l.id}: a fern hides it, unless it is a note or the snail`);
     const plat = stage.platforms.find((p) => p.type === 'solid' && c.x >= p.x && c.x <= p.x + p.width && Math.abs(p.y - (c.y + 26)) < 1);
     assert.ok(plat, `${l.id}: the find stands on a solid platform`);
-    assert.ok(res.reachableIds.includes(plat!.id), `${l.id}: the platform is reachable`);
+    // (or he swims to it, once all that opens its water is done: 6-7's letter lies at the bottom of the mill's pool, and direct/level67.test.ts has him fetch it. The check's floors are
+    //  those he stands on, never a bed)
+    const swum = plat!.bed && swimsTo(stageAt(mudDug(stage), () => true))(c.x, c.y);
+    assert.ok(res.reachableIds.includes(plat!.id) || swum, `${l.id}: the platform is reachable`);
     assert.ok(Math.abs(c.x - stage.spawnX) > 320 && Math.abs(c.x - stage.exitTotemX) > 320, `${l.id}: away from the start and the exit`);
   }
 });
