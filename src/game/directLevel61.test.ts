@@ -103,11 +103,13 @@ test('flown: every thumb ends in the clear water, those that run back from the c
   });
 });
 
-test('the crux: a flag right before it, six stumps, one otter past the second and one past the fifth, turn about; each read from the stump before it upright; time to hop 5 and be gone', () => {
+test('the crux: a flag right before it, six stumps, two otters turn about past the second, past the fifth and past the third, never two up at once; each read from the stump before it upright; time to hop 5 and be gone', () => {
   for (const s of SETTINGS) {
     const C = MARKS_61[s].crux, row = all(s, 'rings').at(-1)!, places = [row.at].flat() as number[];
     assert.equal(C.roots.length, 6);
-    assert.deepEqual(places, s === 'easy' ? [C.gaps[2]] : [C.gaps[2], C.gaps[5]]);
+    // (after a wide gap a wide stump: two jumps carry him 270 px or more)
+    C.roots.forEach((q, i) => { const gap = q.x0 - (i ? C.roots[i - 1].x1 : q.x0); if (gap >= 110) assert.ok(gap + q.x1 - q.x0 >= 250, `${s}: stump ${i + 1}: ${gap} px of water and ${q.x1 - q.x0} of wood`); });
+    assert.deepEqual(places, s === 'easy' ? [C.gaps[2]] : [C.gaps[2], C.gaps[5], C.gaps[3]]);
     assert.ok(all(s, 'flags').some((f) => f.x === C.flag && C.roots[0].x0 - f.x < 285 * 2), 'under two seconds from the flag');
     assert.ok(C.flag / L(s).width > 0.66, 'in the last third');
     if (s === 'normal') {
@@ -115,6 +117,7 @@ test('the crux: a flag right before it, six stumps, one otter past the second an
       // (at rest an upright phone shows 0.7 of its width ahead of him: cameraFollow.ts FRAME.back)
       assert.ok(C.gaps[5] + 20 - stand < PORTRAIT_VIEW_W * 0.7, `from 4 he sees the water past 5 (${C.gaps[5] - stand} px)`);
       assert.ok(t.every - t.up > hop / 285 + 0.6, `from the moment it is gone he has ${(t.every - t.up).toFixed(1)} s for a way of ${(hop / 285).toFixed(1)} s`);
+      assert.ok(t.turn >= t.up - 1e-6, 'one at a time');
       assert.ok((row.from ?? SEE) > C.gaps[2] - C.flag + 60, 'and both are going round already as he stands at the flag');
     }
   }
@@ -134,7 +137,7 @@ test('nothing hangs in the air: every high bough stands on stilts that reach the
 
 test('Easy is never harder in any number: narrower gaps, wider stumps, no more otters, a heart by every flag; nothing removed that tells the idea', () => {
   const [n, e] = [EASE.normal, EASE.easy];
-  assert.ok(e.g < n.g && e.stump > n.stump && e.crux.g.every((g, i) => g < n.crux.g[i]) && e.crux.w > n.crux.w && e.mud < n.mud);
+  assert.ok(e.g < n.g && e.stump > n.stump && e.crux.g.every((g, i) => g < n.crux.g[i]) && e.crux.w.every((w, i) => w >= n.crux.w[i]) && e.mud < n.mud);
   assert.deepEqual(L('easy').beats.map((b) => b.name), L('normal').beats.map((b) => b.name));
   assert.equal(all('easy', 'rings').length, all('normal', 'rings').length);
   assert.ok(all('easy', 'hearts').length >= all('easy', 'flags').length);
