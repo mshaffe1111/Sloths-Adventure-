@@ -3,8 +3,9 @@
  */
 import './headlessDom.ts';
 import { test } from 'node:test';
+import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
-import { deepTone, drawGapMist, dropFloor, GAP_MIST, gapLight, LOW, mistAt, mistDark, mistEdge, mistLine, openDrops } from './w5GapMist.ts';
+import { wayLies, BOUGHS, boughWays, deepTone, drawGapMist, dropFloor, dropSpans, bankShape, HAZE_BANK, GAP_MIST, gapLight, LOW, mistAt, mistDark, mistEdge, mistLine, openDrops } from './w5GapMist.ts';
 import { MOOD_LOOK } from './w5LightLook.ts';
 import { layDirect } from './direct/lay.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
@@ -80,16 +81,15 @@ test('it lies level with the lip on his side, settles to the other as he crosses
   // (level between the slants: the longest stretch's height)
   assert.deepEqual([400, 1000, 1400, 1800, 2500].map((x) => { const l = mistLine(g, x); return l.slice(1).map((q, i) => [q[0] - l[i][0], q[1], l[i][1]]).filter((q) => q[1] === q[2]).sort((a, b) => b[0] - a[0])[0][1]; }), [800, 800, 865, 930, 930]);
   assert.deepEqual(mistLine({ ...g, yr: 800 }, 1400), [[1000, 800], [1800, 800]]);
-  assert.deepEqual(mistLine(g, 900), [[1000, 800], [1800 - 130 / GAP_MIST.steep, 800], [1800, 930]]);
-  assert.deepEqual(mistLine(g, 1400), [[1000, 800], [1000 + 65 / GAP_MIST.steep, 865], [1800 - 65 / GAP_MIST.steep, 865], [1800, 930]]);
-  assert.deepEqual(mistLine(g, 1900), [[1000, 800], [1000 + 130 / GAP_MIST.steep, 930], [1800, 930]]);
+  assert.deepEqual(mistLine(g, 900), [[1000, 800], [1670, 800], [1800, 930]]);
+  assert.deepEqual(mistLine(g, 1400), [[1000, 800], [1120, 865], [1680, 865], [1800, 930]]);
+  assert.deepEqual(mistLine(g, 1900), [[1000, 800], [1130, 930], [1800, 930]]);
   assert.deepEqual(mistLine({ x0: 1000, x1: 1100, yl: 800, yr: 860 }, 900), [[1000, 800], [1100, 860]], 'a narrow gap: aslant all the way');
-  assert.deepEqual(mistLine({ x0: 1000, x1: 1150, yl: 800, yr: 1030 }, 900), [[1000, 970], [1150, 1030]], 'a high lip over a low one: it stops short of the high one, no shaft of light across it');
-  assert.deepEqual(mistLine({ x0: 0, x1: 400, yl: 200, yr: 1200 }, 0), [[0, 1120], [400 - 80 / GAP_MIST.steep, 1120], [400, 1200]], 'a cliff over a low bank: no wall of mist');
-  assert.equal(mistLine({ x0: 0, x1: 1000, yl: 600, yr: 1200 }, 0)[0][1], 1200 - GAP_MIST.over * 1000, 'nor on a wide gap under a high one');
-  assert.deepEqual(mistLine({ x0: 5190, x1: 5700, yl: 900, yr: 674 }, 5700), [[5190, 900], [5190 + 102 / GAP_MIST.steep, 798], [5700, 798]], "5-9's doors: never a wedge all the way up from a low bank to a high one");
-  // (never steeper than about 20 degrees, wherever he stands, but in a gap he hops over)
-  for (let dy = 0; dy <= 400; dy += 20) for (const wide of [80, 150, 300, 700]) for (const x of [0, 40, 100, 400]) { const l = mistLine({ x0: 0, x1: wide, yl: 800, yr: 800 + dy }, x); for (let i = 1; i < l.length; i++) assert.ok(Math.abs(l[i][1] - l[i - 1][1]) <= (wide < 300 ? 1.01 : GAP_MIST.steep + 0.001) * (l[i][0] - l[i - 1][0]), `${dy} over ${wide}, he at ${x}`); }
+  assert.deepEqual(mistLine({ x0: 1000, x1: 1150, yl: 800, yr: 1030 }, 900), [[1000, 1030], [1150, 1030]], 'a steep one: level with the lower lip, no shaft of light across it');
+  assert.deepEqual(mistLine({ x0: 0, x1: 400, yl: 200, yr: 1200 }, 0), [[0, 1200], [400, 1200]], 'a cliff over a low bank: no wall of mist');
+  assert.equal(mistLine({ x0: 0, x1: 1000, yl: 600, yr: 1200 }, 0)[0][1], 1200 - GAP_MIST.rise, 'nor on a wide gap under a high one');
+  // (never steeper than it is wide, wherever he stands)
+  for (let dy = 0; dy <= 400; dy += 20) for (const wide of [80, 150, 300, 700]) for (const x of [0, 40, 100, 400]) { const l = mistLine({ x0: 0, x1: wide, yl: 800, yr: 800 + dy }, x); for (let i = 1; i < l.length; i++) assert.ok(Math.abs(l[i][1] - l[i - 1][1]) <= 1.01 * (l[i][0] - l[i - 1][0]), `${dy} over ${wide}, he at ${x}`); }
   assert.equal(mistAt(GAP_MIST.from), 0);
   assert.ok(GAP_MIST.full <= 70 && mistAt(90) >= 0.95, 'the painted bank, about 90 px under the lip, is gone');
   assert.equal(mistAt(GAP_MIST.full), GAP_MIST.a);
@@ -137,7 +137,7 @@ test('from lip to lip it is one sheet: no step in its line and no seam in its bi
   for (const [yl, yr] of [[800, 800], [800, 930], [930, 800], [800, 1050]]) for (const t of [0, 7.3, 41]) for (const his of [900, 1001, 1300, 1700, 1900]) {
     const q = laid([bank(0, 1000, yl), bank(1800, 900, yr)], t, undefined, his);
     assert.ok(q.length >= 2 && q[0][0] < 1000 && q[q.length - 1][2] > 1800);
-    assert.deepEqual([q[0][1], q[q.length - 1][3]], [yl, yr].map((y) => Math.max(y, Math.max(yl, yr) - 800 * GAP_MIST.over)), 'at each lip, that lip\'s height, or as near a high one as it climbs');
+    assert.deepEqual([q[0][1], q[q.length - 1][3]], [yl, yr], 'at each lip, that lip\'s height');
     for (let i = 1; i < q.length; i++) {
       assert.ok(Math.abs(q[i][0] - q[i - 1][2]) < 0.01 && Math.abs(q[i][1] - q[i - 1][3]) < 0.01, `${yl}/${yr} at ${t} s: a step at x ${q[i][0]}`);
       const d = Math.abs(q[i][4] - q[i - 1][5]) % 192;
@@ -188,4 +188,70 @@ test("whose light: the row's; a direct level with none, its number's; a live sta
   assert.deepEqual([at('5-3', true)!.a, at('5-5', true)!.a, at('5-8', true)!.a], ['gold', 'dusk', 'evening']);
   assert.equal(at('5-3'), null);
   assert.equal(at('4-8', true), null);
+});
+
+// ── boughs high over a drop (the lead and DIRECT-55, 12-23, 5-5: the painted bank ran on behind them at the height of their tops, like ground) ──
+test('over a way of boughs the mist lies in one level line, at the lowest of those in the view; a level asks for it', () => {
+  const thin = (x: number, w: number, y: number, extra: Partial<Platform> = {}): Platform => bank(x, w, y, { height: 24, ...extra });
+  const all = [bank(0, 1000, 1180), thin(1000, 210, 908), thin(1650, 240, 908, { type: 'fragile' }), thin(2350, 340, 948), bank(2800, 600, 1118)];
+  const [g] = openDrops(all, 1400), ways = boughWays(g, all);
+  assert.equal(ways.length, 1);
+  const [w] = ways;
+  assert.deepEqual([w.x0, w.x1, w.fl, w.fr], [1000, 2800, true, true], 'it thins out inside the drop beside a lower lip: never over the ground he walks');
+  assert.deepEqual([[1200, 1900], [1200, 2500], [1900, 2200]].map(([x0, x1]) => wayLies(w, { x0, x1 })), [908, 948, 908], 'never over the feet of any bough in the view');
+  assert.deepEqual([[900, 1900], [2400, 3000]].map(([x0, x1]) => wayLies(w, { x0, x1 })), [1180 - BOUGHS.by, 1118 - BOUGHS.by], 'and low beside a lower lip in the view: no dark block at its side');
+  assert.equal(wayLies(w, { x0: 900, x1: 1900 }, 1180), 1180, 'nor over his own floor, on the earth beside it');
+  // (a higher lip hides its end; one bough alone far up is no way over this drop)
+  const high = [bank(0, 1000, 880), thin(1100, 200, 908), ...all.slice(2)];
+  assert.deepEqual([boughWays(openDrops(high, 1400)[0], high)[0].fl, boughWays(openDrops(high, 1400)[0], high)[0].x0 < 1000], [false, true]);
+  assert.deepEqual(boughWays(g, [all[0], thin(1300, 200, 500), all[4]]), []);
+  // (under a web's leaves it lies a little lower: clear air round each)
+  const web = [all[0], thin(1300, 96, 900, { height: 16 }), thin(1450, 96, 870, { height: 16 }), all[4]], [air] = boughWays(openDrops(web, 1400)[0], web, [{ x0: 1348, x1: 1498 }]);
+  assert.equal(wayLies(air, { x0: 1200, x1: 2000 }), 900 + BOUGHS.air);
+  // (drawn: over every gap between two boughs something lies from just under their tops; without the level's word, only down at the lips)
+  const tops = (on: boolean) => {
+    const got: number[][] = [];
+    const ctx = { imageSmoothingQuality: 'high', globalAlpha: 1, save() {}, restore() {}, transform() {}, getTransform: () => ({ a: 1, e: 0 }), drawImage: (pic: { width: number }, ...n: number[]) => { if (pic.width === 192) got.push([n[4], n[5], n[4] + n[6]]); } } as unknown as CanvasRenderingContext2D;
+    drawGapMist(ctx, all.map((q) => ({ ...q })), 1400, { x0: 900, x1: 2900, y0: 500, y1: 1500 }, { a: 'dusk', b: 'dusk', k: 0 }, 1100, 0, undefined, on ? 908 : undefined);
+    return (x: number) => Math.min(...got.filter((q) => q[0] <= x && q[2] >= x).map((q) => q[1]));
+  };
+  assert.equal(tops(true)(1400), 1180 - BOUGHS.by);
+  assert.ok(tops(false)(1400) >= 1100);
+});
+
+test('the live levels keep their mist to the number: every drop of 5-1 to 5-4, both settings, wherever he is (as live, ba83039a1)', () => {
+  // (the lead, 12-23: a rule made for a new level had changed 5-3. A new level asks for BOUGHS; this line is not tuned. A level laid anew takes a new print, on purpose)
+  const out: unknown[] = [];
+  for (const id of ['5-1', '5-2', '5-3', '5-4']) for (const s of ['normal', 'easy'] as const) for (const L of DIRECT_LEVELS[id].layouts) {
+    assert.ok(!L[s].boughMist, `${id} asks for nothing new`);
+    const st = layDirect(allLevels().find((c) => c.id === id)!, L[s], s);
+    for (const g of openDrops(st.platforms, dropFloor(st))) for (const u of [-0.5, 0, 0.25, 0.5, 0.75, 1, 1.5]) out.push([id, s, ...mistLine(g, g.x0 + u * (g.x1 - g.x0)).flat().map((v) => Math.round(v * 100) / 100)]);
+  }
+  assert.deepEqual([out.length, createHash('sha256').update(JSON.stringify(out)).digest('hex').slice(0, 16)], [1001, '8c01a49d842a0fcd']);
+});
+
+test('a narrow ledge at the foot of higher ground is the drop\'s too: the painted bank ends behind the higher earth, not over the ledge in the open', () => {
+  // (5-6 sideways, 80 s: it ended there as a black smudge)
+  const ledge = [bank(0, 900, 100), bank(900, 275, 260), bank(1900, 700, 260)];
+  assert.deepEqual(dropSpans(ledge, 700), [[900, 1900]]);
+  assert.deepEqual(dropSpans([bank(0, 900, 100), bank(900, 275, 150), bank(1900, 700, 150)], 700), [[1175, 1900]], 'a low step is no such ledge');
+  assert.deepEqual(dropSpans([bank(0, 900, 100), bank(900, 400, 260), bank(1900, 700, 260)], 700), [[1300, 1900]], 'nor is wide ground');
+  assert.deepEqual(dropSpans([bank(0, 700, 260), bank(1500, 200, 260), bank(1700, 700, 100)], 700), [[700, 1700]], 'on the far side as on the near');
+});
+
+test('the haze by the great trees lies in uneven banks that go down into the dark: never one flat colour, never a level top, and it meets itself', () => {
+  // (5-5 x 5150 to 6800: one flat lilac, the trees' feet on one level line; it read as a floor or water: the lead and READ-1, 12-23)
+  const q = bankShape(), at = (x: number, y: number) => y * q.w + x, full = Math.ceil(HAZE_BANK.full * (q.h - 1));
+  const tops = Array.from({ length: q.w }, (_, x) => { let y = 0; while (q.a[at(x, y)] < 128) y++; return y; });
+  assert.ok(Math.max(...tops) - Math.min(...tops) >= q.h * 0.08, `its top wanders ${Math.max(...tops) - Math.min(...tops)} rows of ${q.h}`);
+  for (let x = 0; x < q.w; x++) {
+    assert.equal(q.a[at(x, 0)], 0, 'it begins from nothing');
+    for (let y = full; y < q.h; y++) assert.ok(q.a[at(x, y)] >= 254, `it hides all behind it from its full row on (${x}, ${y})`);
+    assert.ok(Math.abs(q.d[at(x, q.h - 1)] - HAZE_BANK.deep) < 0.01, 'its foot is one colour, and the fill under it is the same');
+  }
+  const mean = (y: number) => Array.from({ length: q.w }, (_, x) => q.d[at(x, y)]).reduce((a, b) => a + b, 0) / q.w;
+  assert.ok(mean(full) < 0.2 && mean(Math.round(q.h * 0.6)) > mean(full) + 0.15, 'darker the deeper');
+  const row = Array.from({ length: q.w }, (_, x) => q.d[at(x, Math.round(q.h * 0.4))]);
+  assert.ok(Math.max(...row) - Math.min(...row) > 0.12, 'with banks in it');
+  for (let y = 0; y < q.h; y++) assert.ok(Math.abs(q.a[at(0, y)] - q.a[at(q.w - 1, y)]) < 30 && Math.abs(q.d[at(0, y)] - q.d[at(q.w - 1, y)]) < 0.04, `its two ends meet at row ${y}`);
 });
