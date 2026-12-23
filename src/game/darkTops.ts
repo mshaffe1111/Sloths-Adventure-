@@ -72,7 +72,8 @@ export function drawDarkTops(ctx: CanvasRenderingContext2D, tops: readonly DarkT
   if (a <= 0.01) return;
   const c = rimStrip();
   if (!c) return;
-  const was = ctx.globalAlpha, { step, end } = DARK_TOPS;
+  const was = ctx.globalAlpha, q0 = ctx.imageSmoothingQuality, { step, end } = DARK_TOPS;
+  ctx.imageSmoothingQuality = 'low';
   for (const p of tops) {
     if (ownLight && p.height < DARK_TOPS.earth) continue;
     if (p.y < v.y - RIM.h || p.y > v.y + v.h + RIM.h || p.x > v.x + v.w || p.x + p.width < v.x) continue;
@@ -99,4 +100,5 @@ export function drawDarkTops(ctx: CanvasRenderingContext2D, tops: readonly DarkT
     }
   }
   ctx.globalAlpha = was;
+  ctx.imageSmoothingQuality = q0;
 }
