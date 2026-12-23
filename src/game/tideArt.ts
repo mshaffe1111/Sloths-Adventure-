@@ -7,7 +7,8 @@ import { trackAtlas } from './atlasLoader.ts';
 import type { FloatKind } from './tide.ts';
 import { DRY } from './tide.ts';
 import type { OpenWaterRow } from './openWater.ts';
-import { drawClearFront, drawSand, WATER_FRAMES, type Bed, type WaterView } from './openWaterArt.ts';
+import { skyHourKey } from './skyHours.ts';
+import { clearFoot, drawClearFront, drawSand, grayFoot, WATER_FRAMES, type Bed, type WaterView } from './openWaterArt.ts';
 
 /** the floats' pictures: where on the sheet, how far down the picture its deck lies (a share of its height), how much wider than its floor it is drawn */
 export const FLOAT_URL = new URL('../assets/w6/tide-floats.webp', import.meta.url).href;
@@ -36,11 +37,9 @@ export type TideFrame = keyof typeof TIDE_FRAMES;
 const DENSITY = 2;
 const baked = new Map<TideFrame, HTMLCanvasElement>();
 type G = CanvasRenderingContext2D;
-/** the gray's own colour far down (openWaterArt.ts grayWash's foot) */
-const GRAY = [90, 101, 105] as const;
 const PAINT: Record<TideFrame, (g: G, w: number, h: number) => void> = {
   murk(g, w, h) {
-    const s = g.createLinearGradient(0, 0, 0, h), c = GRAY.join(', ');
+    const s = g.createLinearGradient(0, 0, 0, h), c = grayFoot().join(', ');
     for (let k = 0; k <= 8; k++) { const u = k / 8; s.addColorStop(u, `rgba(${c}, ${(0.97 * u * u * (3 - 2 * u)).toFixed(3)})`); }
     g.fillStyle = s;
     g.fillRect(0, 0, w, h);
@@ -65,7 +64,10 @@ const PAINT: Record<TideFrame, (g: G, w: number, h: number) => void> = {
     g.fillStyle = 'rgba(170, 220, 208, 0.8)'; g.fillRect(8, h - 7, w - 16, 5);
   },
 };
+let madeIn = '';
 function pic(n: TideFrame): HTMLCanvasElement | null {
+  // (another stage's hour makes them again, skyHours.ts)
+  if (madeIn !== skyHourKey()) { madeIn = skyHourKey(); baked.clear(); }
   const had = baked.get(n);
   if (had) return had;
   if (typeof document === 'undefined') return null;
@@ -90,7 +92,7 @@ export function drawDeepWater(ctx: G, r: OpenWaterRow, bed: number, v: WaterView
   if (r.kind !== 'clear' || r.y >= DRY || foot >= bed + 20) return;
   const x0 = Math.max(v.x0, r.x0 - 70), x1 = Math.min(v.x1, r.x1 + 70), y0 = Math.max(v.y0, foot), y1 = Math.min(v.y1, bed + 20);
   if (x1 <= x0 || y1 <= y0) return;
-  ctx.fillStyle = '#2a7078';
+  ctx.fillStyle = clearFoot();
   ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
 }
 /** behind the ground: its top and its veil run on in under a bank's face that leans back, as its body does (a tall one's shows that strip as the water rises) */
@@ -114,7 +116,7 @@ export function drawMurk(ctx: G, r: { x0: number; x1: number }, y: number, bed: 
   if (top + f.h > v.y0) ctx.drawImage(c, 0, 0, c.width, c.height, x0, top, x1 - x0, f.h);
   const y0 = Math.max(v.y0, top + f.h - 0.5), y1 = Math.min(v.y1, bed + 24);
   if (y1 <= y0) return;
-  ctx.fillStyle = `rgba(${GRAY.join(', ')}, 0.97)`;
+  ctx.fillStyle = `rgba(${grayFoot().join(', ')}, 0.97)`;
   ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
 }
 /** it pours in at (g.x, g.y), the way g.dir, down to `y`; `k` 0..1 as it starts and stops */

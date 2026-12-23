@@ -24,6 +24,7 @@ import { warmFloraArt, sceneryFlowers, paintShrub } from './paintedScenery.ts';
 import { isRich } from './rainforest.ts';
 import { drawHigh, dropHigh, highOf, highReady, type Climb } from './highBackdrop.ts';
 import { backdropStage, canopyFor, paintedFor, peekPainted, onPaintedReady, hasPainted, keepOnly, onSetGone, setFailed, setIn, fetchSets, setNamed, showNamed, FADE_IN_MS, type PaintedSet } from './paintedBackdrops.ts';
+import { skyHour } from './skyHours.ts'; // (ENG-W6A)
 import { w5Mood, type W5Mood } from './w5Backdrop.ts';
 import { passPart, risePart, seamAt, type LightMood } from './w5LightRow.ts';
 import { W5_SEAMS } from './w5SeamData.ts';
@@ -1446,6 +1447,9 @@ const POOL: Record<number, { light: boolean; a: number }> = {
 /** keyed weakly: every run rolls a fresh Look, and a strong Map here kept each old one (and its palette) alive for the whole session */
 const poolCache = new WeakMap<Look, { col: string; a: number }>();
 export function poolFor(look: Look, world: number): { col: string; a: number } {
+  // (a stage in an hour of its own: the hour's, skyHours.ts)
+  const hour = skyHour();
+  if (hour) return hour.pool;
   let p = poolCache.get(look);
   if (p) return p;
   const cfg = POOL[world] ?? POOL[1];

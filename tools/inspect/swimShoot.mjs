@@ -1,6 +1,6 @@
 /**
  * OPEN WATER in the real page (ENG-SWIM): the toy played by a script one engine step at a time, a still at each named moment.
- *   node tools/inspect/swimShoot.mjs <toy id> <out dir> <script.json> [normal|easy]      ONLY=upright|sideways  DPR=1|2  PORT=n
+ *   node tools/inspect/swimShoot.mjs <toy id> <out dir> <script.json> [normal|easy]      ONLY=upright|sideways  DPR=1|2  PORT=n  HOUR=w6copper
  * The script is a list of steps: { s: seconds, right, left, down, flick, punch, shot: 'name', every: n (a still every n frames), set: { x, y } }.
  * `until`: a test on the engine (`e`, `p` him, `piece(kind)`) that ends the step early, `s` the most it may take: { s: 9, until: "piece('theV').now[0].phase === 'hang'", shot: 'up' }
  * A server already on PORT is used (npx vite --port n); else one is started and stopped.
@@ -33,6 +33,8 @@ await Promise.all([{ id: 'upright', viewport: { width: 390, height: 844 } }, { i
   await page.goto(`http://127.0.0.1:${port}/?lessons=off`, { timeout: 300000 });
   await page.waitForFunction(() => typeof window.__play === 'function', null, { timeout: 300000 });
   await page.waitForTimeout(1500);
+  // (HOUR=w6copper: a toy in one of the painted hours, its sky and all: skyHours.ts)
+  if (process.env.HOUR) await page.evaluate(async ([s, h]) => { const m = await import('/src/game/stageBackdrops.ts'), [w, n] = s.split('-').map(Number); (m.FAR_BY_STAGE[w] ??= {})[n] = h; }, [stage, process.env.HOUR]);
   let ok = false;
   for (let i = 0; i < 20 && !ok; i++) {
     await page.evaluate((s) => window.__play?.(s, 1), stage).catch(() => {});

@@ -5,6 +5,7 @@
  */
 import { canvasLost } from '../canvasLost.ts';
 import { CLAW, roundsAt, type ClawRoot } from '../clawRoot.ts';
+import { layHour, skyHour } from '../skyHours.ts'; // (ENG-W6A)
 import { drawRopeTuck } from '../heroRope.ts';
 import { drawHeroSprite } from '../heroSprite.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
@@ -28,6 +29,8 @@ function sheet(x0: number, y0: number, x1: number, y1: number, draw: (c: CanvasR
   const c = cv.getContext('2d')!;
   c.scale(K, K); c.translate(-x0, -y0); c.lineCap = c.lineJoin = 'round';
   draw(c);
+  const hour = skyHour();
+  if (hour) layHour(c, hour.wood, x0, y0, x1 - x0, y1 - y0);
   return { cv, x: x0, y: y0, w: cv.width / K, h: cv.height / K };
 }
 /** a tapering root along points: its two sides, lit from above, its contour lines running with it */
