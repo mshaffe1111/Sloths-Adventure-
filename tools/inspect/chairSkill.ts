@@ -16,8 +16,10 @@ import { drawQ, type FirstTimer } from './firsttimer.ts';
 
 export const CHAIR_SKILL = { on: true };
 interface Bot { sim: RealPlay; seed: number; who: FirstTimer; e: { pieces?: ReadonlyArray<{ kind: string }> }; prog: { relocate(p: { x: number; y: number }, level?: boolean): void } }
-/** how many steps each looks before he hops, and how likely he knows who sat down next */
-const HAND: Readonly<Record<string, { react: number; knows: number }>> = { EXPERT: { react: 3, knows: 1 }, MIDDLE: { react: 7, knows: 0.8 }, ADULT: { react: 7, knows: 0.8 }, CHILD: { react: 13, knows: 0.5 }, KID: { react: 13, knows: 0.5 } };
+/** how likely he knows who sat down next (mine, not measured). How long he looks before he hops is the bot's own stopReact */
+const KNOWS: Readonly<Record<string, number>> = { EXPERT: 1, MIDDLE: 0.8, ADULT: 0.8, CHILD: 0.5, KID: 0.5 };
+/** in one place on the chairs longer than this he is stuck: the thumb is the run's again, and its rescue clock runs (s) */
+const STUCK = 20;
 /**
  * HIS THUMBS, between what he means (Hop) and the glass: every turn and press as late as this bot's thumb is, the steer let go some frames late, a press held as long as his testers held theirs, never
  * under what the touch layer makes of a flick. All of it the bot's own numbers (firsttimer.ts FirstTimer), so he misses as they do, and nothing here is tuned. Seeded of its own
@@ -113,6 +115,7 @@ class Climber {
 /** CHAIR_TRACE=15: where he is and what he is after, every 15 steps */
 const seen = new WeakMap<object, number>();
 const had = new WeakSet<object>();
+const place = new WeakMap<object, { x: number; y: number; n: number }>();
 const minds = new WeakMap<object, Climber | null>();
 let last: ChairPlay = { climbs: 0, falls: 0, wrong: 0, fell: [] };
 /** what came of the last run's walls (for a runner's row) */
@@ -121,7 +124,7 @@ export function chairBotStep(bot: unknown): { pad: Pad; wait: true } | null {
   const b = bot as Bot;
   if (!CHAIR_SKILL.on) return null;
   if (!minds.has(b)) {
-    const C = b.e.pieces?.find((q) => q.kind === 'chairWall') as unknown as ChairWallPiece | undefined, h = HAND[b.who.name] ?? HAND.ADULT, m = C ? new Climber(b.sim, C, h.react, h.knows, b.seed, new Thumbs(b.who, b.seed)) : null;
+    const C = b.e.pieces?.find((q) => q.kind === 'chairWall') as unknown as ChairWallPiece | undefined, m = C ? new Climber(b.sim, C, Math.round(b.who.stopReact * 30), KNOWS[b.who.name] ?? 0.8, b.seed, new Thumbs(b.who, b.seed)) : null;
     minds.set(b, m); last = m?.play ?? { climbs: 0, falls: 0, wrong: 0, fell: [] };
   }
   const pad = minds.get(b)?.step();
@@ -129,5 +132,9 @@ export function chairBotStep(bot: unknown): { pad: Pad; wait: true } | null {
   // (the thumb is the run's again: he is where he is, not where his way last knew him)
   if (!pad && had.has(b) && b.sim.p.grounded) { had.delete(b); b.prog.relocate(b.sim.p, true); }
   if (pad) had.add(b);
-  return pad ? { pad, wait: true } : null;
+  if (!pad) return null;
+  const p = b.sim.p, at = place.get(b) ?? { x: p.x, y: p.y, n: 0 }; at.n++;
+  if (Math.hypot(p.x - at.x, p.y - at.y) > 60) { at.x = p.x; at.y = p.y; at.n = 0; }
+  place.set(b, at);
+  return at.n < STUCK * 30 ? { pad, wait: true } : null;
 }

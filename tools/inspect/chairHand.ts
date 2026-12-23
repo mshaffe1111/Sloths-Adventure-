@@ -75,7 +75,7 @@ export class AskHand {
     if (wrong && this.take === 'right' && this.hop) return this.hop.pad(p);
     if (wrong && this.goal !== 'wrong') { this.wrong++; if (this.learns) this.known.add(this.at); this.goal = 'wrong'; this.asked = ''; this.hop = null; }
     if (wrong) return {};
-    const place = i >= 0 ? `${i}` : p.y > r.floor - 4 ? 'ground' : Math.abs(p.y - sillY) < 4 ? 'sill' : Math.abs(p.y - b.y) < 4 ? 'eleventh' : 'top';
+    const place = i >= 0 ? `${i}` : p.y > r.floor - 60 ? 'ground' : Math.abs(p.y - sillY) < 4 ? 'sill' : Math.abs(p.y - b.y) < 4 ? 'eleventh' : 'top';
     if (i >= 0 && i === this.at - 1 && this.fell >= 0) { this.back = Math.max(this.back, this.t - this.fell); this.fell = -1; }
     if ((place === 'ground' || place === 'sill') && this.at > 0 && this.fell < 0 && this.goal === 'wrong') this.fell = this.t;
     let to: { x: number; y: number } | null = null; const mid = (q: { x: number; y: number; width: number }) => ({ x: q.x + q.width / 2, y: q.y });
