@@ -183,7 +183,9 @@ export class RealPlay {
     // (World 5's spiders crouch only in full view on the screen, w5Kit SPIDER5.edge: there the camera is play, not paint, and runs.
     //  So on a stage with a walking giant: it hears him only while some of it is in his view, and ahead of him it stands for him while
     //  none of it is, gait.ts KEEP_IN)
-    for (const m of COSMETIC) if (!(m === 'updateCamera' && (e.w5 || e.mc || !!e.currentStage?.gaits?.length))) e[m] = noop;
+    // (nor on one with a speaker of a piece's, Flicker: he speaks only on the screen; ENG-W6LIGHTS)
+    const voice = (e as unknown as { pieces?: ReadonlyArray<{ guideThings?: unknown }> }).pieces?.some((q) => q.guideThings);
+    for (const m of COSMETIC) if (!(m === 'updateCamera' && (voice || e.w5 || e.mc || !!e.currentStage?.gaits?.length))) e[m] = noop;
     const guide = e.guide.bind(e);
     e.guide = (text: string, seconds: number, o?: GuideOpts) => {
       this.said.push({ text, x: e.player.x, y: e.player.y, t: e.gameTime, s: seconds, ...(o ? { o } : {}) });

@@ -12,7 +12,7 @@ import { isPetalStage, relicArt, stageLooks } from './stagePlan.ts';
 import { drawOne, MARK_RISE, markPatch } from './dressArt.ts';
 import { drawPlantSprite, plantsPainted } from './plantSprites.ts';
 import { rng, tone } from './artKit.ts';
-import { drawAura } from './readable.ts';
+import { drawAura, drawGateAura } from './readable.ts';
 import { drawPickupArt, drawThornGateArt } from './stageArt.ts';
 import { drawHushFern, drawKeepersBell, drawSearchHint, drawSnail } from './findArt.ts';
 import { drawThingFern } from './w3Art.ts';
@@ -1074,7 +1074,7 @@ export function drawCollectible(
     //  two bars)
     ctx.save();
     ctx.translate(0, -bobY - 86);
-    drawAura(ctx, 'take', world, 64, 84, time, 0, item.isLocked ? 0.45 : 1);
+    drawGateAura(ctx, world, time, item.isLocked ? 0.45 : 1);
     ctx.restore();
   }
 
