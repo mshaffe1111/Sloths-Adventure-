@@ -17,7 +17,7 @@ const READS = 560;
 export interface RingsNow { /** [ENG-W6TIDE] its water; and how long it has been looking up at him from under a sea that has covered it (s; NaN: not yet) */ w?: OpenWaterRow; look: number; row: RingsRow; x: number; y: number; since: number; phase: RingsPhase; u: number; top: number; /** its rings' room, a side (px) */ room: number; t: RingsTimes; /** this turn of it is called off (a light fell there while it rang), and its own clock, called off or not */ held: boolean; raw: number }
 
 /** [ENG-W6TIDE] what lives in a puddle the sea has covered: he is this near (px) and it looks up at him, so long, and is so long about going (s) */
-const LOOKS = { near: 260, up: 1.4, off: 0.5 } as const;
+const LOOKS = { near: 260, /** and this much of its hollow is in his picture (px) */ seen: 70, up: 1.4, off: 0.5 } as const;
 /** a fall this near what comes up (px, past its own side and his) is its doing: he hurried by it, or shied from it */
 const HELP = 60;
 export class RingsPiece implements StagePiece {
@@ -52,7 +52,7 @@ export class RingsPiece implements StagePiece {
     const p = host.player;
     this.px = p.x; this.py = p.y;
     // (the last of it: as he comes by over it, it looks up at him once, and is off)
-    for (const q of this.now) if (this.under(q)) { if (!Number.isNaN(q.look)) q.look += dt; else if (Math.abs(q.x - p.x) < LOOKS.near) q.look = 0; }
+    for (const q of this.now) if (this.under(q)) { if (!Number.isNaN(q.look)) q.look += dt; else if (Math.abs(q.x - p.x) < LOOKS.near && q.y + LOOKS.seen < host.view.y + host.view.h / host.view.zoom) q.look = 0; }
     this.rows.forEach((row, i) => {
       const all = this.mine[i];
       if (row.at === 'him') { this.follow(row, i, all[0], dt, host); return; }
@@ -154,7 +154,7 @@ export class RingsPiece implements StagePiece {
     for (const q of this.now) {
       if (q.look < LOOKS.up + LOOKS.off && RISERS[q.row.up].half >= 14 && q.x > x0 && q.x < x1) { // [ENG-W6TIDE] (whole, in the hollow it lives in, its nose up; then down and gone)
         const u = q.look / LOOKS.up, o = Math.max(0, (q.look - LOOKS.up) / LOOKS.off), g = ctx.globalAlpha, tall = RISERS[q.row.up].tall;
-        ctx.globalAlpha = g * Math.min(1, u * 4) * (1 - o);
+        ctx.globalAlpha = g * 0.82 * Math.min(1, u * 4) * (1 - o);
         drawRiser(ctx, q.row.up, q.x, q.y + tall - 18 + 26 * (1 - Math.min(1, u * 2)) + 70 * o * o + 3 * Math.sin(q.look * 4), tall, 'rise', 1);
         ctx.globalAlpha = g;
       }
