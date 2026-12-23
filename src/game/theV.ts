@@ -35,8 +35,9 @@ export const V = {
   eat: 6, easyEat: 1.4, burp: 0.9,
   /** a prod at somebody else: its rings (s) and how high (px) */
   prodRings: 0.6, prodHigh: 30, prods: 2,
-  /** the fruit he gives back: up, held out, down again (s), its point this high over the ground Pokey stands on (px: his ear), and how near he must stand (px) */
-  give: { up: 1.7, hold: 1.6, down: 1.5, ear: 66, near: 60 },
+  /** the fruit he gives back: up, held out, down again (s), its point this high over the ground Pokey stands on (px: his ear), and how near he must stand (px).
+   *  `ahead`: once Pokey is this near the place (px) he leaves whatever he is at and goes to wait there: come too late, he gave it to nobody (DIRECT-62) */
+  give: { up: 1, hold: 1.6, down: 1.5, ear: 66, near: 60, ahead: 900 },
   /** walking along with him for this long (s), then both of them stopped this long: he noticed; and then he leaves him this long before the first poke */
   along: 0.4, both: 0.3, after: 1.8,
   /** the first poke of all waits for that this long (s), for one who only stands there */
@@ -70,7 +71,7 @@ export interface VRow {
   prods?: { name: string; x: number; from: number; times?: number };
   /** once, on dry ground by the water's edge at x (its top at `floor`): the spear rises slowly beside Pokey's ear with a fruit on it, waits, and sinks. It
    *  never hurts. Then he is gone */
-  gives?: { x: number; floor: number };
+  gives?: { x: number; floor: number; ahead?: number };
 }
 /** the moments a line may wait on (direct/lay.ts Say.on) */
 export const V_MOMENTS = { seen: 'v:seen', dry: 'v:dry', mud: 'v:mud', eats: 'v:eats', burp: 'v:burp', short: 'v:short', lit: 'v:lit', gone: 'v:gone', stops: 'v:stops', gives: 'v:gives' } as const;

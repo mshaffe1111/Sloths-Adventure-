@@ -163,6 +163,15 @@ export class TheVPiece implements StagePiece {
     if (q.mode === 'prod') { this.prod(q, dt, host); return; }
     if (q.mode === 'give') { this.give(q, dt, host); return; }
     if (r.gives && !q.given && p.grounded && Math.abs(p.x - r.gives.x) < V.give.near && Math.abs(p.y - r.gives.floor) < 8) { q.mode = 'give'; q.t = 0; q.since = -1; q.given = true; return; }
+    // (Pokey nears the place he gives it back: he leaves whatever he is at and waits there)
+    if (r.gives && !q.given && Math.abs(p.x - r.gives.x) < (r.gives.ahead ?? V.give.ahead)) {
+      if (q.mode !== 'stroll') this.done(q, V.first);
+      q.second = false;
+      const x = Math.max(r.x0 + 14, Math.min(r.x1 - 14, r.gives.x));
+      this.walk(q, x, V.hurry, dt, host);
+      if (Math.abs(q.v) < 5 && Math.abs(q.x - x) < THERE + 2) q.dir = p.x > q.x ? 1 : -1;
+      return;
+    }
     if (q.mode === 'eat') {
       if (q.t < (r.eat ?? V.eat) * (this.easy ? V.easyEat : 1)) return;
       if (q.meal >= 0) q.fruit[q.meal].state = 'eaten';
@@ -249,7 +258,7 @@ export class TheVPiece implements StagePiece {
     q.since = -1; q.phase = 'quiet'; q.top = 0;
     if (++q.prodded >= (q.row.prods!.times ?? V.prods)) { q.mode = 'gone'; host.moment?.(V_MOMENTS.gone); }
   }
-  /** he comes to the bank, and up beside Pokey's ear comes the spear, slowly, a fruit on its point; it waits, it sinks, a cough; he is gone */
+  /** he is at the bank, and up beside Pokey's ear comes the spear, slowly, a fruit on its point; it waits, it sinks, a cough; he is gone */
   private give(q: VNow, dt: number, host: PieceHost) {
     const g = q.row.gives!, G = V.give, x = Math.max(q.row.x0 + 14, Math.min(q.row.x1 - 14, g.x));
     if (q.since < 0) {
@@ -263,7 +272,9 @@ export class TheVPiece implements StagePiece {
     q.u = 0.5;
     q.top = q.high * (q.phase === 'rise' ? ease(s / G.up) : q.phase === 'hang' ? 1 : q.phase === 'drop' ? 1 - ease((s - G.up - G.hold) / G.down) : 0);
     if (was !== 'rise' && q.phase === 'rise') sound.playSplash(2);
-    if (was === 'hang' && q.phase === 'drop') { host.moment?.(V_MOMENTS.gives); sound.playPot(0); }
+    // (the line while the fruit is still held out to him)
+    if (was === 'rise' && q.phase === 'hang') host.moment?.(V_MOMENTS.gives);
+    if (was === 'hang' && q.phase === 'drop') sound.playPot(0);
     if (q.phase === 'quiet') { q.since = -1; q.top = 0; q.mode = 'gone'; }
   }
   private phase(q: VNow, host: PieceHost, rings = this.t.rings) {

@@ -337,6 +337,27 @@ test('he gives the last fruit back: on the bank, once, slowly, beside his ear, w
   }
 });
 
+test('he is there to give it: from a good way short of the bank he leaves his fruit and goes to wait; up in a second, the line while it is held out', () => {
+  for (const s of BOTH) {
+    setDifficulty(s);
+    // (no light in his way, and the row's own distance)
+    const layout = (q: Setting): DirectLayout => { const L = vToyLayout(q), T = vRow(q), b = L.beats[L.beats.length - 1]; b.water = b.water!.map((w) => ({ ...w, lights: undefined })); b.theV = [{ ...b.theV![0], fruit: undefined, gives: { x: T.e[1] + 34, floor: 770 } }]; return L; };
+    onToy(() => {
+      const T = vRow(s), r = at(T.e[0] - 60, 765), q = piece(r).now[4];
+      run(r, 30, {});
+      Object.assign(q, { mode: 'eat', t: 0, meal: -1, there: 1, x: T.e[0] + 40 });
+      put(r, T.e[1] - 500, 700);
+      // (carried along at a run, over his water)
+      let pokes = 0;
+      for (let i = 0; i < 135; i++) { put(r, Math.min(T.e[1] - 40, T.e[1] - 500 + i * 4), 700); r.frame({}); if (q.since >= 0) pokes++; }
+      assert.ok(Math.abs(q.x - (T.e[1] - 14)) < 24 && pokes === 0, `${s}: he waits at ${Math.round(q.x)}, the bank at ${T.e[1]}`);
+      put(r, T.e[1] + 34, 765);
+      const n = until(r, 90, {}, () => moments(r).includes(V_MOMENTS.gives));
+      assert.ok(n >= 0 && n / 30 < 1.5 && q.phase === 'hang', `${s}: the line after ${n / 30} s, the fruit held out`);
+    }, layout);
+  }
+});
+
 test('light: he never comes into it, wherever Pokey swims in it; he paces its edge', () => {
   setDifficulty('normal');
   onToy(() => {
