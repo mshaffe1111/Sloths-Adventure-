@@ -1,0 +1,35 @@
+up 8/8  read whole 0/8  (3.1 to 3.6 s)  x 350 | Be rude. I'm not very good at that.
+up 8/8  read whole 0/8  (3.9 to 4.2 s)  x 1790 | Slide down and creep under the cloth.
+up 5/8  read whole 4/8  (0 to 4 s)  x 3737 | I am.
+      kid easy upright new: dropped after 3.8 s at x 4355, up then: Stand still. He'll take the hint.
+      kid normal sideways new: dropped after 3.0 s at x 4348, up then: Stand still. He'll take the hint.
+      adult normal upright new: dropped after 3.2 s at x 4349, up then: Stand still. He'll take the hint.
+up 4/4  read whole 4/4  (5 to 5 s)  x 5332 | He pours, then he rests. Go then.
+up 8/8  read whole 8/8  (4.5 to 7.3 s)  x 6942 | Tea, sir? It is always warm.
+up 8/8  read whole 8/8  (4 to 4 s)  x 7252 | It smells lovely.
+up 4/4  read whole 4/4  (8.2 to 8.6 s)  x 8342 on rude:whip | Sorry! Not sorry. Sorry!
+up 4/4  read whole 0/4  (2.4 to 2.5 s)  x 11574 | EXCUSE ME! He's BUSY!
+up 4/4  read whole 4/4  (10.3 to 14.7 s)  x 12149 | Steaming tea burns! Wait under the table.
+up 4/4  read whole 4/4  (6.8 to 8.5 s)  x 14299 | That one looks thirsty.
+up 4/4  read whole 0/4  (3.5 to 3.7 s)  x 14359 | He pours wherever you are, Pokey.
+up 4/4  read whole 4/4  (4.5 to 4.5 s)  x 24448 | It has my name on it.
+up 4/4  read whole 4/4  (4 to 4 s)  x 25478 | No tea. Thank you.
+up 0/4  read whole 0/4  (0 to 0 s)  x 25768 | That was the rudest thing you've ever said.
+      adult normal sideways played: dropped after 2.2 s at x 26381, up then: nothing
+      kid normal upright played: dropped after 2.2 s at x 26378, up then: nothing
+      kid normal sideways new: dropped after 2.2 s at x 26378, up then: nothing
+      adult normal upright new: dropped after 2.2 s at x 26381, up then: nothing
+up 4/4  read whole 4/4  (5 to 5 s)  x 5442 | He pours, then he rests. Go then.
+up 4/4  read whole 4/4  (8.2 to 8.6 s)  x 8242 on rude:whip | Sorry! Not sorry. Sorry!
+up 4/4  read whole 0/4  (2.3 to 2.4 s)  x 11394 | EXCUSE ME! He's BUSY!
+up 4/4  read whole 4/4  (8.2 to 15 s)  x 11949 | Steaming tea burns! Wait under the table.
+up 4/4  read whole 4/4  (6.9 to 8.4 s)  x 13999 | That one looks thirsty.
+up 4/4  read whole 2/4  (2.9 to 5.6 s)  x 14059 | He pours wherever you are, Pokey.
+up 4/4  read whole 4/4  (4.5 to 4.5 s)  x 23738 | It has my name on it.
+up 4/4  read whole 4/4  (4 to 4 s)  x 24768 | No tea. Thank you.
+up 0/4  read whole 0/4  (0 to 0 s)  x 25058 | That was the rudest thing you've ever said.
+      kid easy upright new: dropped after 2.2 s at x 25671, up then: nothing
+      adult easy sideways new: dropped after 2.2 s at x 25675, up then: nothing
+      kid easy sideways played: dropped after 2.2 s at x 25671, up then: nothing
+      adult easy upright played: dropped after 2.2 s at x 25675, up then: nothing
+EXIT 0

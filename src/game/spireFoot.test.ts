@@ -5,6 +5,7 @@
  *   - the rock goes on down to where the bank of cloud in front of it is solid in every column (read from its own pixels), and the bank, laid
  *     after it, runs from there to the view's foot, the whole view wide with no gap between two copies, wherever he is round the spire: no
  *     line, no corner, no backdrop under it (tools/corners.mjs looks at both corners on the real painting, a full turn);
+ *   - the far bank behind the tower: no row of the backdrop it hides is painted, and none that can show is left out;
  *   - no two rows of the bank have a puff at the same place along;
  *   - with the foot off screen, not one call of it is made;
  *   - until the cloud's picture is in, the rock runs on down out of the view.
@@ -81,7 +82,7 @@ const isShade = (c: Call) => c.what === 'draw' && c.img instanceof Cv && c.img.h
 const s = spire49(), K = 2, C = 2 * Math.PI * s.r;
 const SHAPES = [[440, 952], [1169, 540]] as const;
 const { drawSpire, clipOutsideRock, wallLine, COURSE, CROWN, ROCK_BAND, SPIRE_TILT, WALL_H } = await import('./spire/spireArt.ts');
-const { solidY, solidRow, FOOT_MIST } = await import('./spire/spireFoot.ts');
+const { solidY, solidRow, drawFarCloud, farCloudShows, FOOT_MIST } = await import('./spire/spireFoot.ts');
 const TILT_SIN = Math.sin(SPIRE_TILT), rise = (r: number, a: number) => r * (1 - Math.cos(a)) * TILT_SIN;
 const draw = (centre: number, camY: number, vw: number, vh: number, t = 0) => {
   const sh = sheet();
@@ -138,6 +139,39 @@ test('with the foot off the screen the cloud costs nothing: not one call; and th
     const low = Math.max(...sh.clip.map(([, y, , h]) => y + h)), side = sh.clip.filter(([, , w, h]) => w > 0 && h > 0);
     assert.ok(Math.abs(low - (solidY(s) - camY)) <= 1.01, `${vw}x${vh}: the backdrop is drawn down to ${low}`);
     assert.ok(side.some(([x]) => x === 0) && side.some(([x, , w]) => x + w === vw), `${vw}x${vh}: both sides of the rock`);
+  }
+});
+
+test('what the far bank hides is not painted, and nothing that can show is left out: every row cut is solid in one copy of the bank as it is drawn', () => {
+  let cut = 0, views = 0;
+  for (const [vw, vh] of SHAPES) for (const k of [1.7727, 2]) for (let foot = 40; foot <= vh + 80; foot += 13.3) {
+    const shows = farCloudShows(foot, vh), sh = sheet(), where = `${vw}x${vh} at ${k}, the strips' foot at ${foot.toFixed(1)}`;
+    drawFarCloud(sh.ctx, 1234.5, vw, vh, 77, k, foot);
+    // (each copy down the view: its top, the first row of it no px lets anything through, its foot; the fake bank is clear down to its row CLEAR)
+    const copies = [...new Map(sh.calls.map((c) => [c.y0, c])).values()].map((c) => ({ solid: c.y0 + ((c.y1 - c.y0) * CLEAR) / c.sh!, foot: c.y1 }));
+    const hidden = (y: number) => copies.some((c) => y > c.solid && y < c.foot);
+    views++;
+    let last = 0;
+    for (const [a, b] of shows) { assert.ok(a >= last && b > a && b <= vh, `${where}: ${JSON.stringify(shows)}`); last = b; }
+    for (let y = 0.5; y < vh; y++) {
+      if (shows.some(([a, b]) => y > a && y < b)) continue;
+      cut++;
+      assert.ok(hidden(y - 1.5) && hidden(Math.min(vh - 0.5, y + 1.5)), `${where}: row ${y} is not painted and shows`);
+    }
+    // (and it is worth it: of what is hidden no more is painted than the 3 px kept at each edge of a copy and the edge's own rounding to a whole px)
+    const over = Array.from({ length: Math.floor(vh) }, (_, y) => y + 0.5).filter((y) => hidden(y) && shows.some(([a, b]) => y > a && y < b)).length;
+    assert.ok(over <= 2 * (3 + 1) * copies.length, `${where}: ${over} hidden rows are painted: ${JSON.stringify(shows)} by ${JSON.stringify(copies)}`);
+  }
+  assert.ok(views > 200 && cut > 30000, `${views} views, ${cut} rows cut`);
+  // (the clip itself: the backdrop's rects are inside the stretches, each stretch covered on both sides of the rock, above its top whole)
+  for (const [vw, vh] of SHAPES) for (const camY of [s.top - 300, s.top - 40, 900, 1500]) {
+    const shows = [[0, 200], [310.5, 330]] as const, sh = sheet(), r = s.r;
+    clipOutsideRock(sh.ctx, s, vw / 2, camY, vw, vh, shows);
+    const at = (x: number, y: number) => sh.clip.filter(([X, Y, W, H]) => x > X && x < X + W && y > Y && y < Y + H).length;
+    for (let y = 0.25; y < Math.min(vh, 400); y += 3) for (const x of [2, vw / 2 - r - 2, vw / 2, vw / 2 + r + 2, vw - 2]) {
+      const want = shows.some(([a, b]) => y > a && y < b) && y < solidY(s) - camY + 1 && (Math.abs(x - vw / 2) > r || y < s.top - camY + 1) ? 1 : 0;
+      assert.equal(at(x, y), want, `${vw}x${vh}, camera ${camY}: ${x}, ${y}`);
+    }
   }
 });
 
