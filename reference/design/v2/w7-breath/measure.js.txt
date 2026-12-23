@@ -1,0 +1,14 @@
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch(),p=await b.newPage();await p.goto('about:blank');
+const bed=fs.readFileSync('/home/user/Sloths-Adventure-/src/assets/sfxrec/bed7_0.mp3').toString('base64');
+const r=await p.evaluate(async bed=>{const SR=44100;
+ const pink=(ctx,s)=>{const n=SR*s|0,u=ctx.createBuffer(1,n,SR),d=u.getChannelData(0);let b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;for(let i=0;i<n;i++){const w=Math.random()*2-1;b0=.99886*b0+w*.0555179;b1=.99332*b1+w*.0750759;b2=.969*b2+w*.153852;b3=.8665*b3+w*.3104856;b4=.55*b4+w*.5329522;b5=-.7616*b5-w*.016898;d[i]=(b0+b1+b2+b3+b4+b5+b6+w*.5362)*.11;b6=w*.115926}return u};
+ const nz=(ctx,o)=>{const s=ctx.createBufferSource();s.buffer=pink(ctx,o.at+o.dec+.1);const f=ctx.createBiquadFilter();f.type='bandpass';f.frequency.setValueAtTime(o.f0,o.t);f.frequency.exponentialRampToValueAtTime(o.f1,o.t+o.at+o.dec);f.Q.value=o.q;const g=ctx.createGain();g.gain.setValueAtTime(1e-4,o.t);g.gain.linearRampToValueAtTime(o.peak,o.t+o.at);g.gain.exponentialRampToValueAtTime(1e-4,o.t+o.at+o.dec);s.connect(f);f.connect(g);g.connect(ctx.destination);s.start(o.t)};
+ const db=v=>+(10*Math.log10(v+1e-12)).toFixed(1);
+ const an=async(buf)=>{const d=buf.getChannelData(0),out=[];for(let t=0;t<buf.duration-.1;t+=.25){let e=0;const a=t*SR|0,z=Math.min(d.length,a+SR*.25|0);for(let i=a;i<z;i++)e+=d[i]*d[i];out.push(db(e/(z-a)))}return out};
+ const filt=async(buf,hz)=>{const c=new OfflineAudioContext(1,buf.length,SR),s=c.createBufferSource();s.buffer=buf;let n=s;for(let i=0;i<2;i++){const f=c.createBiquadFilter();f.type='highpass';f.frequency.value=hz;n.connect(f);n=f}n.connect(c.destination);s.start();return c.startRendering()};
+ const E=b=>{const d=b.getChannelData(0);let e=0;for(const v of d)e+=v*v;return e/d.length};
+ const mk=async(list,len=3.6)=>{const c=new OfflineAudioContext(1,SR*len|0,SR);for(const o of list)nz(c,o);return c.startRendering()};
+ const R={};const hush=await mk([{t:0,at:1.8,dec:.1,f0:420,f1:1300,q:.8,peak:1},{t:2,at:.08,dec:1.2,f0:1100,f1:380,q:.8,peak:1.4}]);const rum=await mk([{t:0,at:1.8,dec:.1,f0:90,f1:140,q:.8,peak:1},{t:2,at:.08,dec:1.2,f0:140,f1:80,q:.8,peak:1.4}]);
+ R.hush=(await an(hush)).join(' ');R.hushKept=db(E(await filt(hush,400))/E(hush));R.rumbleKept=db(E(await filt(rum,400))/E(rum));
+ try{const a=Uint8Array.from(atob(bed),c=>c.charCodeAt(0)).buffer,c=new OfflineAudioContext(1,SR,SR),q=await c.decodeAudioData(a);R.bed='rms '+db(E(q))+' dB; over 400 Hz it keeps '+db(E(await filt(q,400))/E(q))+', mid band (400-1500) follows';const hi=await filt(q,400);R.bedLen=q.duration}catch(e){R.bed='not decoded: '+e.message}
+ return R},bed);console.log(r);await b.close()})()
