@@ -192,7 +192,7 @@ export class RudePlay {
       h.sfx('sink');
     };
 
-    for (const c of w.cloths ?? []) if (ahead(c.x0, c.y)) say(RUDE_LINES.cloth, 4, { x0: c.x0, x1: c.x1, y: c.y });
+    for (const c of w.cloths ?? []) if (!c.told && ahead(c.x0, c.y)) say(RUDE_LINES.cloth, 4, { x0: c.x0, x1: c.x1, y: c.y });
 
     // the pouring butlers, and where each pour that began this frame falls
     const pours: Array<{ x: number; y: number }> = [];

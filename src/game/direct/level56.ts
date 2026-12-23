@@ -129,7 +129,7 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
   // 1 THE CARVING (story rest 1): read from the step over it; then the first hop, over a dip
   road('1 the way in', 320, 905);
   road('1 where he reads it', 250, 860, (at, y) => { m.read = { x: at(220), y }; return { says: [{ x: at(30), text: LINES_56.tree, story: 'Pokey' }], petals: [petal(at(90), y)] }; });
-  road('1 the carving', 250, 950, (at, y) => { m.tree = { x: at(125), y }; return { /* (she answers him at once, by the carving) */ says: [{ x: at(130), text: LINES_56.treeDot, story: 'Dot' }], carvings: [{ x: at(125), floor: y, warn: 'tea' }], petals: [petal(at(215), y)] }; });
+  road('1 the carving', 250, 950, (at, y) => { m.tree = { x: at(125), y }; return { /* (she answers him at once: this far on, his own card is just going; nearer, hers waits behind it over 600 px and is dropped) */ says: [{ x: at(480), text: LINES_56.treeDot, story: 'Dot' }], carvings: [{ x: at(125), floor: y, warn: 'tea' }], petals: [petal(at(215), y)] }; });
   road('1 the missing step', 560, 1005, (at, y) => (m.gaps.push([at(0), at(170)]), {
     floors: [ground(at(0), at(170), y + 80), ground(at(170), at(560), y)],
     flags: [f(at(290), y)], petals: [petal(at(85), y, 60), petal(at(220), y), petal(at(430), y)],
@@ -142,7 +142,7 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
     return { floors: [ground(at(0), at(910), low), bough(at(100), at(330), y), bough(at(450), at(640), y - 25), bough(at(780), at(930), y), ground(at(910), at(1010), 1080)], props: [prop('cup', at(480), low)], petals: [petal(at(215), y), petal(at(390), y, 85), petal(at(545), y - 25), petal(at(710), y, 85), petal(at(300), low)] };
   });
   // 2b THE FIRST CLOTH, nothing over it; its lesson said well before it
-  road('2b the first cloth', 860, 1055, (at, y) => ({ says: [{ x: at(10), text: RUDE_LINES.cloth, warn: true }], flags: [f(at(40), y)], cloths: [cloth(at(290), at(730), y, 'one')], petals: [petal(at(170), y), petal(at(430), y, TOP), petal(at(600), y, TOP), petal(at(810), y)] }));
+  road('2b the first cloth', 860, 1055, (at, y) => ({ says: [{ x: at(10), text: RUDE_LINES.cloth, warn: true }], flags: [f(at(40), y)], cloths: [{ ...cloth(at(290), at(730), y, 'one'), told: true }], petals: [petal(at(170), y), petal(at(430), y, TOP), petal(at(600), y, TOP), petal(at(810), y)] }));
   // 4 DOT'S FIRST TUG
   const drawer = (name: string, y: number, id: string, more: Partial<Beat> = {}) => road(name, 477, y, (at) => { m.drawers.push({ x: at(280), y }); return { ...more, tugs: [{ kind: 'drawer', x: at(280), floor: y, id }], petals: [petal(at(180), y), petal(at(360), y, 130), petal(at(445), y, 215)] }; });
   // ("Be rude. I'm not very good at that." at the carving; she answers when she is: the drawer is out, which is the only way up to the ledge it is laid on. By place, not by
@@ -193,7 +193,7 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
   // (under the first cloth, where he waits a pour out: "It smells lovely.")
   // (the butler who pours offers it, over the table Pokey waits under, and Pokey answers him. Not at the cup butler, where his lesson and the pour's follow each other, nor over
   //  the first cloth: he is off and running as the pour's lesson ends, and no butler is on the screen to say it)
-  dash('5b the first dash', easy ? 500 : 560, easy ? 300 : 380, 240, ['pair', 'pair2'], { says: [{ x: c.x + 225 - 15, text: LINES_56.tea, story: 'Butler' }, { x: c.x + 225 + 240, text: LINES_56.teaPokey, story: 'Pokey' }] }, {}, undefined, 'bridge', 225);
+  dash('5b the first dash', easy ? 500 : 560, easy ? 300 : 380, 240, ['pair', 'pair2'], { says: [{ x: c.x + 225 - 15, text: LINES_56.tea, story: 'Butler' }, { x: c.x + 225 + 600, text: LINES_56.teaPokey, story: 'Pokey' }] }, {}, undefined, 'bridge', 225);
   // 6 THE CLOTH WHIPPED OFF; and from here a miss costs
   /** a table whose cloth Dot whips off, the step up to the ledge past it; room before it to come down from the last step and stand still by the ribbon */
   const table = (name: string, y: number, w: number, id: string, tug: string, more: Partial<Beat> = {}, IN: number = TABLE.in) => road(name, IN + w + TABLE.out, y, (at) => ({
