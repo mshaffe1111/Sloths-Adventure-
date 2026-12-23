@@ -114,7 +114,7 @@ export function build69(s: Setting): { layout: DirectLayout; marks: Marks69 } {
     b.rings!.push({ at: v2 + 250, up: 'piranha', from: easy ? 620 : 400 });
     petal((v1 + v2) / 2, 190, 60); petal((v2 + v3) / 2, 124, 60);
     x = w!.x0 + 60; const o = root(60, 150, 24, true); sits('otter', o[0] + 75, 24);
-    x = v3 + 60; const m = root(90, 150, 24, true); sits('manatee', m[0] + 60, 24, true); shut(120); { const [k] = ground([150, 24]); flag(k[0] + 60, 24, 40); } open();
+    x = v3 + 60; const m = root(90, 150, 24, true); sits('manatee', m[0] + 60, -46, true); /* (IN the water, the root before him, as deep as he lies at the great leaf: READ-2 saw him hang in the air over it) */ shut(120); { const [k] = ground([150, 24]); flag(k[0] + 60, 24, 40); } open();
     const q1 = root(110, 130, 40), q2 = root(130, 130, 24); b.rings!.push({ at: (q1[1] + q2[0]) / 2, up: 'spear' }); shut(LEAP_69.across); } // (the spear he reads from the root; then the leap)
   { const [a] = ground([120, HI], [90, 84]); petal(a[0] + 80, HI); }
 

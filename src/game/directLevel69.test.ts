@@ -187,6 +187,13 @@ test('no line is taken down before it can be read: from where it is said he may 
   for (const s of SETTINGS) for (const q of L(s).beats.flatMap((b) => b.says ?? [])) assert.ok(q.passX! - q.x >= 285 * (0.7 + readMs(q.text) / 1000), `${s} '${q.text}': ${q.passX! - q.x} px`);
 });
 
+test('the old manatee lies in the water: his foot 46 under the top of it, as at the great leaf (roofLeafPiece.ts); whoever has legs or a shell sits on wood', () => {
+  for (const s of SETTINGS) for (const b of L(s).beats) for (const q of b.inDark ?? []) {
+    const w = b.water!.find((k) => q.x > k.x0 && q.x < k.x1)!, root = (w.roots ?? []).some((r) => q.x > r.x0 && q.x < r.x1 && w.y - r.up === q.y);
+    if (q.who === 'manatee' || q.who === 'calf') assert.equal(q.y - w.y, 46, `${s} ${q.who} ${q.x}`); else assert.ok(root, `${s} ${q.who} ${q.x} at ${q.y}`);
+  }
+});
+
 test('flags never more than 2300 px apart, one just before the crux and three inside it; 90 to 130 petals', () => {
   for (const s of SETTINGS) {
     const f = [L(s).spawn.x, ...all(s, 'flags').map((q) => q.x), L(s).exit.x], c = MARKS_69[s].crux;
