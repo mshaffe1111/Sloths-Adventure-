@@ -1,0 +1,31 @@
+7-5 "STONE SENTRIES": THE BRIEF FOR ITS PLAN. Written by SCOUT-W7, 12-23. For one planner. PAPER ONLY: nothing is laid before Matt has picked World 7. Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8.
+
+READ, on t-w7-scout: the 7-5 part of reference/design/v2/w7-old.md; w7-cold-read.md; the 7-5 row and faults 3, 7 and 8 of w7-journey.md; and play w7-four-page/index.html: it is 7-9, the same three, four levels on.
+You deliver: the halls beat by beat, x and seconds, one page and one gray sketch. DRAW THE UPRIGHT PICTURE FIRST. Every number is a plan until somebody has run it.
+
+WHAT 7-5 IS FOR. HERE YOU RUN FROM THEM, so that 7-9 can be the one where you wait for them. The same three, and a child must know them again: very upright, tall hats, in step, late.
+Noon, stripes of light. Pokey and Flicker, no Dot. The spike of the first half: tries lost on Normal, child 7, grown-up 3. Easy 0 to 1. Two minutes at the very least.
+
+THE ONE RULE: some floor stones have a face. He knocks on the one in front of him (a tap, which is his punch everywhere), and a breath later it opens. Whoever walks there then sinks in up to his hat, and lifts it. Pokey runs across the hat.
+SO HE ASKS WHERE SOMEBODY IS GOING TO BE. A sentry who walks 110 px a second is 220 px away when the stone is asked (Normal 2.0 s; Easy 2.5, so 275). Those two must be seen together.
+ASK IT OF EVERY STONE: WHAT DOES HE DO WITH THESE TWO SECONDS? LATE IS FUNNY, SLOW ISN'T. Here the answer is good: HE IS THE BAIT. They come because he is there. If he leaves the floor, they turn, and the stone opens for nobody.
+
+ THE FIRST SENTRY teaches: he follows, late.   One hall, one floor, nothing to fall into. He turns to look a moment after Pokey has gone by, and sets off. He is slower than Pokey, always. A child should laugh and run up and down.
+ THE FIRST FACE teaches: the floor opens late.   Before a sentry can reach it, a face in the floor with a petal under it. He knocks, it thinks, it opens, there is the petal. The hole is waist-deep. He can always hop out.
+ THE FIRST HAT teaches: both together.   One sentry, one face between them, plenty of room. Too early and it has closed again: no harm, once more. Then across the hat, for there is no other way over.
+ TWO OF THEM, one from each end. Now it matters which one first, and which floor he will still need to stand on.
+ THE TURN: something he needs lies over a gap with no face near it. A sentry is carrying it. So Pokey has to be FOLLOWED, on purpose, all the way round the hall, to the one stone that will open.
+ THE HARD PLACE: three sentries, four things to gather, two faces. All of it in view from the flag, for he has to think before he runs.
+ THE END: the last one gathered, a ladder comes down. Behind him all three are up to their hats, being patient. The great voice, one word over the way out: FLOOR.
+
+THE UPRIGHT PICTURE. The 7-9 toy says it fits: a hall 560 px wide, four floors 200 apart, whole on a phone of 390 by 844, and Pokey about 60 px tall there. On 320 by 640 it is small but whole. Sideways, two floors show and the view goes with him: so nothing may depend on what happens three floors away.
+IF THEY CATCH HIM: nobody is hurt. They take him politely by the elbows and walk him back to the flag. A heart; Easy, none. What he has gathered stays gathered.
+STUCK IS WORSE THAN HARD. Holes close by themselves, everybody is lifted out, and at every moment there must be a way to win from where he stands. That needs a bot that thinks; say in the plan what it must be able to do.
+
+A PROPOSAL FOR THE LEAD, not ruled (draft): the four things are the pieces of one stone tablet: THEIR ORDERS. Put together it is a picture, no words: a guest, a hat being lifted, a ladder. They were never chasing him. They have been trying to show him the way up. He sees it as the ladder comes down. Then the built scene: "Excuse me. Do you know the way up?" The statue says nothing. And it is why they fall in behind him in 7-9.
+
+HAVE: the sentry painted (sentrySprite.ts), the face and its breath (faceStone.ts, t-eng-w7face), one-screen halls (w5Rooms.ts, says w7-old.md; look before you count on it).
+NEW, S to M: a floor that opens late and heals. NEW, M: sentries who find their way by ladders. NEW, S and art: one of them waist-deep, hat up. NEW, M: the bot. Say which beat first needs each.
+DON'T: the word "dig", or claws: that is 7-6. The sentries never speak. No fourth kind of anything. Nobody is chased off, and the goal in the code ("Clear the guards out of the halls.") must go with the old level.
+SOUND: three sentries marching in step; when one is in, two, and a gap where the third should be. The level is just as clear with the sound off.
+WHAT WOULD PROVE THE PLAN WRONG: a child who only ever runs, and never once waits for a sentry to come nearer. Then it is a chase, and the late floor is only in the way.
