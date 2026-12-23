@@ -1,5 +1,5 @@
 /**
- * THE GOLEM'S MINUTE BY A FINGER (7-10's first toy): node tools/testlink/golemshoot.mjs <out dir> [every ms | film] [off]
+ * THE GOLEM'S MINUTE BY A FINGER (7-10's first toy): node tools/testlink/golemshoot.mjs <out dir> [every ms | film] [off] [scratch]
  * On the built page (build.py --toy golem), both ways up, real touch events: he walks, hops, punches, climbs, stands where he was. A sheet of stills, and what the page wrote down.
  * `film`: the same play as golem-<way up>.mp4, the game's picture with the finger on it and the game's own sound, one way up after the other. `off`: a hop comes back where he took off.
  */
@@ -10,7 +10,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 const { chromium } = createRequire(import.meta.url)('playwright');
-const dist = path.join(path.dirname(fileURLToPath(import.meta.url)), 'dist-toy-golem'), out = process.argv[2], film = process.argv[3] === 'film', every = Number(process.argv[3] ?? 500), off = process.argv.includes('off');
+const dist = path.join(path.dirname(fileURLToPath(import.meta.url)), 'dist-toy-golem'), out = process.argv[2], film = process.argv[3] === 'film', every = Number(process.argv[3] ?? 500), off = process.argv.includes('off'), scratch = process.argv.includes('scratch'), end = `${off ? '-off' : ''}${scratch ? '-scratch' : ''}`;
 fs.mkdirSync(out, { recursive: true });
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg' };
 const srv = http.createServer((q, r) => { const f = path.join(dist, decodeURIComponent(q.url.split('?')[0]).replace(/^\/$/, '/index.html')); if (!f.startsWith(dist) || !fs.existsSync(f)) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'content-type': TYPES[path.extname(f)] ?? 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
@@ -54,6 +54,11 @@ const shoot = async ([name, width, height]) => {
   const t0 = Date.now(), stills = []; let on = true;
   if (film) { await tap0(); console.log(`${name}: sound on the tape ${await page.evaluate(() => window.__roll())}`); }
   const frames = film ? null : (async () => { for (let k = 0; on; k++) { await wait(Math.max(0, k * every - (Date.now() - t0))); if (on) stills.push({ t: Date.now() - t0, b: (await page.screenshot({ type: 'jpeg', quality: 80 })).toString('base64') }); } })();
+  // `scratch`: he punches, goes off, and stands: he scratches his belly, and the hand the giant's; then again, and he hops in the middle of it; left, right, left, and it turns after him
+  if (scratch) {
+    await wait(600); await tap(); await wait(300); await walk(-60, 500); await wait(6800); await walk(60, 700); await wait(4200); await hop(); await wait(2600);
+    for (const d of [-60, 60, -60]) { await walk(d, 90); await wait(160); } await wait(2600);
+  } else {
   // (he looks at it; hops, goes off, watches; two hops; lets it land on him; punches, one way and the other; a hop on the slab; up the vine and down; hops all along and looks back)
   await wait(1200); await hop(); await wait(900); await walk(-60, 450); await wait(2300);
   await hop(); await wait(600); await hop(40); await wait(500); await walk(60, 550); await wait(2600);
@@ -62,9 +67,10 @@ const shoot = async ([name, width, height]) => {
   await walk(70, 1500); await wait(200); await down(); await move(0, -60); await wait(700); await up(); await wait(900); await down(); await move(0, 60); await wait(900); await up(); await wait(900); await walk(-70, 450); await wait(2400);
   for (let k = 0; k < 3; k++) { await hop(-60); await wait(620); }
   await walk(60, 700); await wait(1500); await tap(); await wait(420); await tap(); await wait(420); await tap(); await wait(3400);
+  }
   on = false; await frames;
   if (film) {
-    const b = path.join(out, `golem-${name}${off ? '-off' : ''}`);
+    const b = path.join(out, `golem-${name}${end}`);
     fs.writeFileSync(`${b}.webm`, Buffer.from(await page.evaluate(() => window.__cut()), 'base64'));
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', `${b}.webm`, '-r', '30', '-c:v', 'libx264', '-crf', '23', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', `${b}.mp4`]);
     fs.unlinkSync(`${b}.webm`);
@@ -75,7 +81,7 @@ const shoot = async ([name, width, height]) => {
   const w = name === 'upright' ? 195 : 422, h = name === 'upright' ? 422 : 195, cols = name === 'upright' ? 9 : 4, sheet = await browser.newPage({ viewport: { width: cols * (w + 6), height: Math.ceil(stills.length / cols) * (h + 24) } });
   await sheet.setContent(`<body style="margin:0;font:13px sans-serif;display:flex;flex-wrap:wrap;gap:6px 6px">${stills.map((s) => `<div style="width:${w}px"><img width=${w} height=${h} src="data:image/jpeg;base64,${s.b}"><br>${(s.t / 1000).toFixed(1)} s</div>`).join('')}</body>`);
   await sheet.waitForTimeout(200);
-  await sheet.screenshot({ path: path.join(out, `golem-${name}${off ? '-off' : ''}.jpg`), type: 'jpeg', quality: 85 });
+  await sheet.screenshot({ path: path.join(out, `golem-${name}${end}.jpg`), type: 'jpeg', quality: 85 });
 };
 const both = [['upright', 390, 844], ['sideways', 844, 390]];
 if (film) for (const k of both) await shoot(k); else await Promise.all(both.map(shoot));
