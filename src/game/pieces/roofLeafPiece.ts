@@ -9,13 +9,15 @@ import type { VeilLight } from '../lightField.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { Vine } from '../types.ts';
 import { MANGROVE_DARK } from '../mangroveDark.ts';
-import { drawCanopy, drawDeep, drawNoon, drawRoof, drawRoofVine, drawShade, drawStays, drawTail, drawTie, drawWarmth, stampLean, stampRoof, stampWho, warmRoof } from '../roofLeafArt.ts';
+import { drawCanopy, drawDeep, drawEarth, drawNoon, drawRoof, drawRoofVine, drawShade, drawStays, drawTail, drawTie, drawWarmth, stampLean, stampRoof, stampWho, warmRoof } from '../roofLeafArt.ts';
 import { goesAt, HAUL_ROOM, holds, holdsFor, jerk, leafBack, leafLight, leafNew, leafStep, PULL, pullAt, ROOF, ROOF_MOMENTS, sunk, tug, type InDark, type LeafNow, type RoofLeaf, type Who } from '../roofLeaf.ts';
 import { LIGHT } from '../waterLight.ts';
 import { BELL_RANG } from '../lunchBell.ts';
 
 /** how near a leaf is one he can see shut (px), and how long somebody takes to come (s) */
 const SEES = 700, COMES = 0.6;
+/** a line laid on the moment it sticks is up and read in this long (s) */
+const SAID = 5.2;
 /** how far up the roof draws at noon (px) */
 const LIFT = 520;
 /** no vine further than this is one he goes to from here (px; the hand: over 540 nobody has it, tools/difficulty/leafHand.ts --sweep) */
@@ -25,7 +27,7 @@ const STAYS = { shakes: 1.7, again: 7 };
 export class RoofLeafPiece implements StagePiece {
   readonly kind = 'roofLeaf';
   readonly ownDark = true;
-  readonly layers: readonly PieceLayer[] = ['under', 'world', 'front', 'glow'];
+  readonly layers: readonly PieceLayer[] = ['under', 'back', 'world', 'front', 'glow'];
   readonly leaves: readonly RoofLeaf[];
   readonly sits: readonly InDark[];
   readonly now: LeafNow[];
@@ -47,6 +49,8 @@ export class RoofLeafPiece implements StagePiece {
   private back = 0;
   private shook = 99;
   private shown = false;
+  /** the ground noon falls on, floors side by side at one height as one; `left`, `right`: an end that is a bank's, no more ground beside it */
+  private readonly grounds: Array<{ a: number; b: number; y: number; foot: number; left: boolean; right: boolean }> = [];
   /** the water each one's light falls on */
   private readonly pools: ReadonlyArray<{ x0: number; x1: number; y: number; bed: number } | undefined>;
   private readonly wood: number[];
@@ -55,6 +59,8 @@ export class RoofLeafPiece implements StagePiece {
   private readonly says: ReadonlyArray<{ x: number; text: string }>;
   /** the leaf he hangs on, and the one that keeps a flick for him till it is open (-1: none) */
   private hung = -1;
+  /** since the last one stuck, he on it (s) */
+  private stuckFor = 0;
   private kept = -1;
 
   constructor(stage: GeneratedStage, host: PieceHost) {
@@ -64,6 +70,19 @@ export class RoofLeafPiece implements StagePiece {
     this.now = this.leaves.map(leafNew);
     this.vines = this.leaves.map((r) => stage.vines.find((v) => v.id === r.vineId)!);
     this.pools = this.leaves.map((r) => stage.openWater?.find((w) => r.light.x > w.x0 && r.light.x < w.x1));
+    for (const p of stage.platforms.filter((q) => q.type === 'solid' && q.height > 60).sort((a, b) => a.x - b.x)) {
+      const g = this.grounds.find((q) => Math.abs(q.b - p.x) < 3 && Math.abs(q.y - p.y) < 2);
+      if (g) { g.b = p.x + p.width; g.foot = Math.max(g.foot, p.y + p.height); } else this.grounds.push({ a: p.x, b: p.x + p.width, y: p.y, foot: p.y + p.height, left: true, right: true });
+    }
+    // (beside it more ground at about its height: one earth, no soft end; a bank's own foot goes on soft, and the bed beside it comes under that. None on the bed of the one that stays shut)
+    for (const g of this.grounds) {
+      const by = (x: number) => this.grounds.find((q) => q !== g && q.foot > g.y + 60 && x >= q.a - 3 && x <= q.b + 3), l = by(g.a), r = by(g.b), far = (q?: { y: number }) => (q ? q.y - g.y : 999);
+      g.left = Math.abs(far(l)) > 90; g.right = Math.abs(far(r)) > 90;
+      // (and a bank's side is ragged: the warmth ends inside it, never on the water)
+      g.a += far(l) < -90 ? -28 : far(l) > 90 ? 22 : 0;
+      g.b -= far(r) < -90 ? -28 : far(r) > 90 ? 22 : 0;
+    }
+    this.leaves.forEach((q, i) => { const w = this.pools[i]; if (q.kind === 'shut' && w) this.grounds.splice(0, this.grounds.length, ...this.grounds.filter((g) => !(g.y > w.y + 40 && g.a > w.x0 - 60 && g.b < w.x1 + 60))); });
     this.lit = this.sits.map(() => 0);
     this.litAt = this.sits.map(() => -9);
     warmRoof([...this.sits.map((s) => s.who), ...this.leaves.flatMap((r) => r.pull ?? [])], this.leaves.some((r) => r.pull), this.leaves.some((r) => r.kind === 'shut'));
@@ -127,7 +146,9 @@ export class RoofLeafPiece implements StagePiece {
       if (held) {
         // (each one who comes is heard)
         pullers.forEach((who, n) => { if (t0 < pullAt(n) && s.pullT >= pullAt(n)) { if (who === 'firefly') sound.playVineGrab(); else sound.playSplash(who === 'manatee' ? 0 : 2); } });
-        host.show();
+        // (it is a show once a line laid on its sticking, Flicker's, has had its time on the screen: a show takes every card down)
+        this.stuckFor += dt;
+        if (this.stuckFor > SAID) host.show();
         if (s.done) host.shake(0.2);
       }
       // (all of them in the picture, either way he holds the phone, till they are up again and looking)
@@ -202,6 +223,11 @@ export class RoofLeafPiece implements StagePiece {
     const seen = (x: number, w: number, top: number, foot: number) => x + w > x0 && x - w < x1 && foot > y0 && top < y1;
     // (noon's warmth lies on what is behind the ground, never on the earth, on him or on anybody: the earth stays brown)
     if (layer === 'under') { if (this.warm > 0.01) drawWarmth(ctx, v.x - 40, v.y - 40, v.w + 80, v.h + 80, this.warm); return; }
+    // (and on the earth its own: brown and warm, light along its edge; none under the one that stays shut)
+    if (layer === 'back') {
+      if (this.warm > 0.01) for (const q of this.grounds) if (seen((q.a + q.b) / 2, (q.b - q.a) / 2, q.y, q.foot)) drawEarth(ctx, Math.max(q.a, x0 - 60), Math.min(q.b, x1 + 60), q.y + 2, Math.min(q.foot, y1), this.warm, q.left && q.a > x0 - 60, q.right && q.b < x1 + 60);
+      return;
+    }
     if (layer === 'world') {
       // (noon: the whole roof draws up out of the way)
       const lift = LIFT * this.warm * this.warm * (3 - 2 * this.warm);
