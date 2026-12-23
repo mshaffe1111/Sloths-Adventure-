@@ -99,7 +99,7 @@ difficulty meter's by ten beats whose pieces are gone), and a report.
 | the same: 5-8 | `8b650b26` | DIRECT-58 | 360 of 360 alone (REPORTED) |
 | the same: 5-9 | `93a2cdec8` | DIRECT-59 | 358 of 360 alone, none under two minutes (REPORTED) |
 | test players, 12 seeds: 5-5 | its last | DIRECT-55 | 108 of 108, two lives lost, quickest 2:11 (REPORTED) |
-| start to door on the page, both ways up, a kid on Normal | 5-5 and 5-6 `8d5a191f1`; 5-7 `6c4083996`; 5-8 `75b5c4ec7`; 5-9 `209f1759e` | the lead | door reached each time, no drift: 5-5 182 s, 5-6 196 s, 5-7 180 s, 5-9 197 s, 5-8 270 s and no heart lost |
+| start to door on the page, upright and sideways, a child's thumb on Normal, every sheet of pictures opened | `d9f4d8650` | the lead | ten plays, ten doors, no lives lost, no drift: 5-5 190.6 s, 0 hearts; 5-6 195.7 s, 3 hearts; 5-7 180.2 s, 0; 5-8 247.3 s, 0; 5-9 196.8 s, 0 |
 | the time model on 5-9's rooms | `93a2cdec8` | REL-52 | 1.6 s a room; twelve plays, quickest 140.9 s, the model 139.6 (CHECKED) |
 | the test page | `852382d71` | ENG-W5JOIN | 417 files of 480, the largest 9.0 MB of 13; opened in a browser on 5-9, no errors |
 | drawcheck, clipcheck, kbdcheck | `852382d71` | DIRECT-58 | 58 of 58; PASS (83 known); PASS (REPORTED) |
@@ -116,7 +116,7 @@ difficulty meter's by ten beats whose pieces are gone), and a report.
 | 3, 4 | Nothing sent off the phone, nothing loaded from the web | the store build's check, above. In the diff to live: no new address and no wake line; one new fetch, `stripAside.ts`, of the game's own backdrop strips |
 | 5 | Sound stops in the background | `src/audio` untouched |
 | 6 | Leaving, coming back and rotating keep the place | on the page, `d9f4d8650`, 5-5 to 5-9, each at a flag with three petals taken: turned sideways, turned back, sent to the background, brought back. Same place, flag, lives, score and petals each time; it pauses when it is left; no page error (CHECKED, REL-52) |
-| 7 | No dead ends | the lead's plays, above; what changed in the five after them: 5-5's haze, 5-7's far limbs, one petal in 5-9, and the light's cure in 5-6 and 5-7 [FILL: the lead plays all five on `d9f4d8650` now] |
+| 7 | No dead ends | the lead's ten plays on the head that ships, above: every door reached |
 | 8 | Saves survive | a finished save with every find, medal and memory of live 0.10.20, opened on the store build of `d9f4d8650`: nothing gone, nothing changed; World 5 reads 10 of 11 cleared with its 30 stars; every medal shown is still won (CHECKED, REL-52). The one new count, flowers from the shy orchids, starts at nothing beside the old one. A run cut off at a flag of an old 5-5 to 5-9 starts the new stage at its beginning (read in the code, `startAtFlag`) |
 
 The APK's build inputs (`android/`, `capacitor.config.ts`, `public/`, `scripts/`) are untouched; only package.json's version number moves.
