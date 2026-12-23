@@ -11,14 +11,14 @@ import { PLAIN_FINDS, PLAIN_FRAMES } from './plainFindArt.ts';
 import { FIND_BY_ID } from './finds.ts';
 import { setDifficulty } from './difficulty.ts';
 
-/** the first pool's toy with a find in its water, `down` px under its top */
-const withFind = (id: string, down: number, plain?: true) => (s: 'normal' | 'easy') => { const L = glowToyLayout(s), top = L.beats[1].water![0].y; return { ...L, beats: L.beats.map((b, i) => (i === 1 ? { ...b, finds: [{ id, x: GLOW_ROW.one.light, floor: top + down, ...(plain ? { plain } : {}) }] } : b)) }; };
+/** the first pool's toy, its light always open, with a find in its water, `down` px under its top */
+const withFind = (id: string, down: number, plain?: true) => (s: 'normal' | 'easy') => { const L = glowToyLayout(s), top = L.beats[1].water![0].y; return { ...L, beats: L.beats.map((b, i) => (i === 1 ? { ...b, fireflies: undefined, water: b.water!.map((w) => ({ ...w, lights: w.lights!.map((l) => ({ x: l.x, r: l.r })) })), finds: [{ id, x: GLOW_ROW.one.light, floor: top + down, ...(plain ? { plain } : {}) }] } : b)) }; };
 function swim(lay: ReturnType<typeof withFind>, s: 'normal' | 'easy') {
   setDifficulty(s);
   DIRECT_LEVELS[GLOW_TOY] = { id: GLOW_TOY, layouts: [{ normal: lay('normal'), easy: lay('easy') }] };
   try {
     return withFixtureConfig(threadFixtureLevel(GLOW_TOY), () => {
-      const r = new RealPlay(GLOW_TOY, 1), e = r.e as unknown as { collectibles: Array<{ type: string; collected: boolean; x: number; y: number }>; driveLight?: unknown }, c = e.collectibles.find((q) => q.type === 'find')!;
+      const r = new RealPlay(GLOW_TOY, 1), e = r.e as unknown as { collectibles: Array<{ type: string; collected: boolean; x: number; y: number }>}, c = e.collectibles.find((q) => q.type === 'find')!;
       r.safe = true;
       // (let down over it, and the thumb held down: he swims to it as a child does)
       r.p.x = c.x; r.p.y = c.y - 150; r.p.vx = r.p.vy = 0; r.p.grounded = false;
