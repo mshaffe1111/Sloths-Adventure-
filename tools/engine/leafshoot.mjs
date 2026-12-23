@@ -29,7 +29,8 @@ const SHOTS = [
   ['6-81', 'glide', async (g) => { await g.hang(1); await g.step(1500); await g.shot('4-next-vine-in-view'); await g.leap(520); await g.shot('5-gliding-over'); }],
   ['6-81', 'heavy', async (g) => { await g.hang(4); await g.step(1400); await g.shot('6-heavy-open'); await g.leap(900); await g.shot('7-heavy-going'); await g.step(900); await g.shot('8-heavy-last-of-the-light'); }],
   ['6-82', 'chain', async (g) => { await g.stand(0, -160, true); await g.shot('9-chain-from-the-flag'); await g.hang(1); await g.step(1300); await g.shot('10-chain-second'); await g.leap(500); await g.shot('11-chain-leap'); }],
-  ['6-82', 'pull', async (g) => { await g.hang(4); await g.step(1300); await g.shot('12-stuck-flicker'); await g.step(1700); await g.shot('13-three-of-them'); await g.step(1500); await g.shot('14-she-has-it'); await g.step(2400); await g.shot('15-noon'); }],
+  ['6-82', 'view', async (g) => { for (const i of [0, 1, 2]) { await g.hang(i); for (const s of [1, 2, 4]) { await g.step(s === 4 ? 2000 : 1000); await g.shot(`view-${i}-${s}s`); } } }],
+  ['6-82', 'pull', async (g) => { await g.hang(4); await g.step(1300); await g.shot('12-stuck-flicker'); await g.step(1700); await g.shot('13-three-of-them'); await g.step(1500); await g.shot('14-she-has-it'); await g.step(4200); await g.shot('15-noon'); }],
 ];
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
 const errors = [];
@@ -54,12 +55,14 @@ async function shape(id, viewport, only) {
     stand: async (i, dx, top) => { const L = await leaf(i); await page.evaluate(([x, up]) => { const e = window.__engine(); const f = e.platforms.filter((q) => q.type === 'solid' && x > q.x && x < q.x + q.width).sort((a, b) => a.y - b.y)[0]; Object.assign(e.player, { x, y: f.y, vx: 0, vy: 0, grounded: true, climbing: false, isVineSwinging: false, facing: 1, swim: undefined, invincibleTimer: 0 }); void up; }, [L.vine.x + dx, !!top]); await step(1500); },
     hang: async (i) => { const L = await leaf(i); await g.stand(i, -90); await page.evaluate((L) => { const e = window.__engine(); e.vineCooldownTimer = 0; e.swungOff = undefined; Object.assign(e.player, { x: L.vine.x - 24, y: L.vine.foot + 6, vx: 120, vy: -20, grounded: false, facing: 1, swim: undefined }); }, L); await step(100); const c = await page.evaluate(() => window.__engine().player.isVineSwinging); if (!c) errors.push(`${id}: vine ${i} not caught`); },
     leap: async (ms) => { await page.keyboard.down('ArrowRight'); await page.keyboard.down('Space'); await step(ms); await page.keyboard.up('Space'); await page.keyboard.up('ArrowRight'); },
-    shot: async (name) => { await page.screenshot({ path: path.join(outDir, `${name}-${id}.png`) }); shots++; console.log(name, id, JSON.stringify(await page.evaluate(() => { const e = window.__engine(), p = e.player, q = e.pieces.find((r) => r.kind === 'roofLeaf'); return { x: Math.round(p.x), y: Math.round(p.y), on: !!p.isVineSwinging, k: q.now.map((s) => +s.k.toFixed(2)), zoom: +e.zoom.toFixed(2) }; }))); },
+    shot: async (name) => { await page.screenshot({ path: path.join(outDir, `${name}-${id}.png`) }); shots++; console.log(name, id, JSON.stringify(await page.evaluate(() => { const e = window.__engine(), p = e.player, q = e.pieces.find((r) => r.kind === 'roofLeaf'); return { x: Math.round(p.x), y: Math.round(p.y), on: !!p.isVineSwinging, k: q.now.map((s) => +s.k.toFixed(2)), zoom: +e.zoom.toFixed(2), ahead: Math.round(e.camera.x + e.camera.viewportWidth - p.x), up: Math.round(p.y - e.camera.y), down: Math.round(e.camera.y + e.camera.viewportHeight - p.y) }; }))); },
   };
   for (const [toy, name, run] of SHOTS) {
     if (toy !== only || (want && !want.includes(name))) continue;
     if (on !== toy) {
-      for (let tries = 0; tries < 3; tries++) { await page.evaluate((t) => window.__play(t), toy); for (let i = 0; i < 12; i++) { await page.clock.runFor(250); await sleep(120); } if (await page.evaluate((t) => window.__engine?.()?.currentStage.config.id === t, toy)) break; }
+      const there = () => page.evaluate((t) => { const e = typeof window.__engine === 'function' ? window.__engine() : null; return !!e && e.currentStage.config.id === t && e.pieces.some((q) => q.kind === 'roofLeaf'); }, toy);
+      for (let tries = 0; tries < 6 && !(await there()); tries++) { await page.evaluate((t) => window.__play(t), toy); for (let i = 0; i < 40 && !(await there()); i++) { await page.clock.runFor(250); await sleep(150); } }
+      if (!(await there())) throw new Error(`${id}: ${toy} did not open`);
       await step(5500);
       on = toy;
     }

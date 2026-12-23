@@ -1639,7 +1639,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   // (ENG-W6LEAF: each roof leaf's vine, and its light on the gray row under it, before the water is checked)
   for (const r of L.beats.flatMap((b) => b.roofLeaves ?? [])) {
     const i = water.findIndex((w) => w.kind === 'gray' && r.light.x > w.x0 && r.light.x < w.x1), id = vines.reduce((m, v) => Math.max(m, v.id), 0) + 1;
-    const q: RoofLeaf = { ...r, vineId: id, lightId: `roof:${roofs.length}`, last: lastOf(r), waterY: water[i]?.y ?? r.vine.foot };
+    const q: RoofLeaf = { ...r, vineId: id, lightId: `roof:${roofs.length}`, last: lastOf(r, water[i]), waterY: water[i]?.y ?? r.vine.foot };
     vines.push(vineOf(r, id));
     roofs.push(q);
     if (i >= 0) water[i] = { ...water[i], lights: [...(water[i].lights ?? []), lightOf(q)] };

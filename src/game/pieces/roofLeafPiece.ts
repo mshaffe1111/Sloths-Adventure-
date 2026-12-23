@@ -9,12 +9,14 @@ import type { VeilLight } from '../lightField.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { Vine } from '../types.ts';
 import { MANGROVE_DARK } from '../mangroveDark.ts';
-import { drawNoon, drawRoof, drawRoofVine, stampRoof, warmRoof, type RoofFrame } from '../roofLeafArt.ts';
+import { drawNoon, drawWarmth, drawRoof, drawRoofVine, stampRoof, warmRoof, type RoofFrame } from '../roofLeafArt.ts';
 import { holds, holdsFor, jerk, leafBack, leafLight, leafNew, leafStep, PULL, pullAt, ROOF, ROOF_MOMENTS, sunk, tug, type InDark, type LeafNow, type RoofLeaf, type Who } from '../roofLeaf.ts';
 import { LIGHT } from '../waterLight.ts';
 
 /** how near a leaf is one he can see shut (px), and how long somebody takes to come (s) */
 const SEES = 700, COMES = 0.6;
+/** no vine further than this is one he goes to from here (px; the hand: over 540 nobody has it, tools/difficulty/leafHand.ts --sweep) */
+const GLIDE_MOST = 540;
 /** where each one who pulls has hold, from the vine's foot: across and up (px); in the water, `up` is from its top */
 const AT: Record<Who, { dx: number; up: number; from: 'foot' | 'water'; dir: 1 | -1; in: [number, number] }> = {
   firefly: { dx: 0, up: 176, from: 'foot', dir: 1, in: [160, -120] },
@@ -42,6 +44,7 @@ export class RoofLeafPiece implements StagePiece {
   private readonly to: Array<{ x: number; k: number; later: (s: number) => { x: number; k: number } }>;
   /** how much of noon is in the place he is in, 0 to 1: the dark thins with it (eased); and the whole roof is open */
   private noon = 0;
+  private warm = 0;
   /** the leaf he hangs on, and the one that keeps a flick for him till it is open (-1: none) */
   private hung = -1;
   private kept = -1;
@@ -94,16 +97,26 @@ export class RoofLeafPiece implements StagePiece {
         host.frame({ x0: Math.min(p.x - 190, r.vine.x - 230), x1: Math.max(p.x + 190, r.vine.x + 190), y0: p.y - 190, y1: r.waterY + 40 });
         if (s.done) host.shake(0.2);
       }
+      // (the vine he is going to is in the picture before he lets go, however he holds the phone)
+      if (hung && !holds(s)) { const to = this.next(r); if (to) host.frame({ x0: Math.min(p.x, to.vine.x) - 80, x1: Math.max(p.x, to.vine.x) + 80, y0: p.y - 150, y1: p.y + 90 }); }
       this.hang(i, host);
     });
     let noon = 0;
     this.leaves.forEach((r, i) => { const s = this.now[i], d = Math.abs(p.x - r.light.x) - r.light.r; if (s.done) noon = 1; else noon = Math.max(noon, 0.5 * s.k * Math.max(0, Math.min(1, 1 - (d - 60) / 260))); });
+    this.warm += Math.max(-dt, Math.min(dt / 1.2, (this.now.some((s) => s.done) ? 1 : 0) - this.warm));
     this.noon += Math.max(-dt / 1.6, Math.min(dt / 0.9, noon - this.noon));
     this.sits.forEach((q, i) => {
       const on = this.isLit(q.x, host), was = this.lit[i];
       this.lit[i] = Math.max(0, Math.min(1, was + (on ? dt / 0.35 : -dt / 0.8)));
       if (on && was === 0) this.litAt[i] = host.t;
     });
+  }
+  /** the vine he goes to from leaf r's: the nearest on the side its light lies, within a glide */
+  private next(r: RoofLeaf): RoofLeaf | undefined {
+    const dir = r.light.x < r.vine.x ? -1 : 1;
+    let best: RoofLeaf | undefined;
+    for (const q of this.leaves) { const d = (q.vine.x - r.vine.x) * dir; if (d > 0 && d < GLIDE_MOST && (!best || d < (best.vine.x - r.vine.x) * dir)) best = q; }
+    return best;
   }
   /** does a light fall at x now: one of these, or any other on the water */
   private isLit(x: number, host: PieceHost): boolean {
@@ -180,6 +193,7 @@ export class RoofLeafPiece implements StagePiece {
         ctx.globalAlpha = g;
         this.drawCrowd(ctx, i, t);
       });
+      if (this.warm > 0.01) drawWarmth(ctx, v.x - 40, v.y - 40, v.w / v.zoom + 80, v.h / v.zoom + 80, this.warm);
       return;
     }
     // (over the dark: their eyes, slow and sleepy, never a scare; and Flicker's own glow)

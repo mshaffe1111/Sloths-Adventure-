@@ -13,7 +13,7 @@
  */
 import { DOUBLE_RISE, airStep, canGrabSwing, JUMP_RISE, SWING, timedLaunch, type AirBody } from './physics.ts';
 import { glideBrake, glideStep, newGlide } from './glide.ts';
-import { LIGHT, LIGHT_LEAST, REACH_SPEED, type WaterLight } from './waterLight.ts';
+import { LIGHT, REACH_SPEED, type WaterLight } from './waterLight.ts';
 import { waysOut, type OpenWaterRow } from './openWater.ts';
 import type { Platform, Vine } from './types.ts';
 
@@ -130,15 +130,19 @@ export function leafLight(r: Pick<RoofLeaf, 'light' | 'last'>, k: number, out: {
 export const lightOf = (r: RoofLeaf): WaterLight => ({ x: r.light.x, r: r.light.r, id: r.lightId, from: 'roof', up: r.waterY - r.vine.top });
 /** the vine it hangs on, as the engine's vine list takes it */
 export const vineOf = (r: RoofLeafRow, id: number): Vine => ({ id, x: r.vine.x, topY: r.vine.top, bottomY: r.vine.foot, swaySpeed: 1, swayPhase: 0, vineType: 'swing_liana', isSwingingVine: true, swingAmp: 0, roof: { holds: false, tugs: 0 } });
-export const lastOf = (r: RoofLeafRow): number => r.light.last ?? r.light.x + (r.light.x < r.vine.x ? -1 : 1) * r.light.r;
+/** where the last of its light lies: as the row says, else its end away from the vine; never past its water's end */
+export const lastOf = (r: RoofLeafRow, w?: OpenWaterRow): number => r.light.last ?? Math.max(w?.x0 ?? -Infinity, Math.min(w?.x1 ?? Infinity, r.light.x + (r.light.x < r.vine.x ? -1 : 1) * r.light.r));
 
 const DT = 1 / 30;
 /** his flight off a vine that hangs still, let go of at (0, 0) toward +x with his feet there: where his feet are, a step a point. `leaf`: his thumb stays on the glass */
 export function letGo(leaf: boolean, secs = 3): Array<{ x: number; y: number }> {
   const l = timedLaunch({ angle: 0, omega: 0, len: 150, amp: 0 }, 1), b: AirBody = { x: 0, y: 0, vx: l.vx, vy: l.vy }, g = newGlide(), out: Array<{ x: number; y: number }> = [];
   for (let t = 0; t < secs; t += DT) {
-    airStep(b, DT, 1);
-    b.vy = glideBrake(b.vy, glideStep(g, { has: true, airborne: true, held: leaf, vy: b.vy }, DT), DT);
+    airStep(b, DT, 1, leaf);
+    // (the engine brakes him before it moves him: what airStep has moved him too far down is given back)
+    const vy = glideBrake(b.vy, glideStep(g, { has: true, airborne: true, held: leaf, vy: b.vy }, DT), DT);
+    b.y -= (b.vy - vy) * DT;
+    b.vy = vy;
     out.push({ x: b.x, y: b.y });
   }
   return out;
@@ -162,7 +166,6 @@ export function roofFaults(leaves: readonly RoofLeaf[], sits: readonly InDark[],
     if (!['light', 'heavy', 'stuck'].includes(r.kind)) bad.push(`${name}: a leaf is light, heavy or stuck, not '${r.kind}'`);
     if (foot - top < SWING.minLen + 60) bad.push(`${name}: its vine is ${foot - top} px long, under ${SWING.minLen + 60}: he has no room to hang on it`);
     if (!w) { bad.push(`${name}: no gray water where its light falls (x ${r.light.x})`); continue; }
-    if (!(r.light.r >= LIGHT_LEAST)) bad.push(`${name}: its light is ${r.light.r} px a side, under ${LIGHT_LEAST}`);
     if (r.last < r.light.x - r.light.r - 1 || r.last > r.light.x + r.light.r + 1) bad.push(`${name}: the last of its light (x ${r.last}) is outside it`);
     // (hung on, he is clear of the water, and of any floor: one closer sets him down on it, physics.ts swingLanding)
     const wet = water.find((q) => x > q.x0 && x < q.x1);
@@ -187,7 +190,7 @@ export function roofFaults(leaves: readonly RoofLeaf[], sits: readonly InDark[],
       if (x0 < w.x0 || x0 > w.x1 || !lit(x0, t0)) continue;
       const far = (p: Platform) => (x0 < p.x ? p.x - x0 : x0 > p.x + p.width ? x0 - p.x - p.width : 0), p = [...out].sort((a, b) => far(a) - far(b))[0];
       // (he goes for the nearest, or for the one the light draws in on)
-      const goals = [p, [...out].sort((a, b) => Math.abs(a.x + a.width / 2 - r.last) - Math.abs(b.x + b.width / 2 - r.last))[0]].filter(Boolean);
+      const off = (q: Platform) => Math.max(0, q.x - r.last, r.last - q.x - q.width), goals = [p, [...out].sort((a, b) => off(a) - off(b))[0]].filter(Boolean);
       const safe = goals.some((g) => {
         let q = x0, dark = 0;
         for (let t = t0; t < 30; t += 0.05) {

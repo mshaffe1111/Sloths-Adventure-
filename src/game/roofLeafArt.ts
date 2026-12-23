@@ -85,7 +85,7 @@ const PAINT: Record<RoofFrame, (g: G, w: number, h: number, i: number) => void> 
     leaf(g, m + 2, foot - 8, 13, 9, 0.5, '#7fae57', '#b9d68a', 1.4);
   },
   beam(g, w, h) {
-    for (let y = 0; y < h; y += 2) { const u = y / h, m = w * (0.34 + 0.24 * u), q = w * (0.2 + 0.2 * u), a = 0.5 * Math.min(1, u / 0.12) * (1 - 0.55 * u), s = g.createLinearGradient(m - q, 0, m + q, 0); s.addColorStop(0, 'rgba(255, 240, 180, 0)'); s.addColorStop(0.5, `rgba(255, 246, 206, ${a.toFixed(3)})`); s.addColorStop(1, 'rgba(255, 240, 180, 0)'); g.fillStyle = s; g.fillRect(m - q, y, q * 2, 2); }
+    for (let y = 0; y < h; y += 2) { const u = y / h, m = w * (0.34 + 0.24 * u), q = w * (0.2 + 0.2 * u), a = 0.8 * Math.min(1, u / 0.12) * (1 - 0.6 * u), s = g.createLinearGradient(m - q, 0, m + q, 0); s.addColorStop(0, 'rgba(255, 240, 180, 0)'); s.addColorStop(0.5, `rgba(255, 246, 206, ${a.toFixed(3)})`); s.addColorStop(1, 'rgba(255, 240, 180, 0)'); g.fillStyle = s; g.fillRect(m - q, y, q * 2, 2); }
   },
   bit(g, w, h) { leaf(g, 1, h / 2, w - 2, h * 0.8, 0, '#8db35f', '#c3da92', 1.4); },
   eyes(g, w, h, i) {
@@ -172,6 +172,16 @@ export function drawNoon(ctx: G, x: number, y: number, foot: number, k: number):
     ctx.globalAlpha = g * k * 0.8;
     ctx.drawImage(beam, x + dx - w * 0.4, y, w, foot - y);
   }
+  ctx.globalAlpha = g;
+}
+/** noon's warmth over the whole picture, `k` how far it has come: one plain fill that only ever adds light */
+export function drawWarmth(ctx: G, x: number, y: number, w: number, h: number, k: number): void {
+  const g = ctx.globalAlpha, o = ctx.globalCompositeOperation;
+  ctx.globalAlpha = g * k;
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.fillStyle = 'rgb(50, 42, 18)';
+  ctx.fillRect(x, y, w, h);
+  ctx.globalCompositeOperation = o;
   ctx.globalAlpha = g;
 }
 /** the vine from the roof (`top`) to its foot, as it hangs now */

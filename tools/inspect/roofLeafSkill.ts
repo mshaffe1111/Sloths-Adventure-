@@ -64,5 +64,16 @@ export function roofBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
     if (at) return { pad: { ...side(dir), up: true, press: true, jump: true } };
     return { pad: side(d * dir) };
   }
-  return null;
+  return backUp(b, piece, here, m);
+}
+/** down on a low bank by gray that no light falls on, its vine out of reach over him: back up to the floor he takes it from, a jump a step, as he came */
+function backUp(b: Bot, piece: RoofLeafPiece, here: Platform, m: Mind): { pad: Pad } | null {
+  const p = b.sim.p;
+  const i = piece.leaves.findIndex((r) => Math.abs(r.vine.x - p.x) < 260 && r.vine.foot < here.y - 130 && piece.now[piece.leaves.indexOf(r)].k < 1);
+  if (i < 0 || !(b.sim.stage as { openWater?: Array<{ x0: number; x1: number }> }).openWater?.some((w) => Math.abs(here.x + here.width - w.x0) < 6 || Math.abs(here.x - w.x1) < 6 || Math.abs(here.x + here.width + 74 - w.x0) < 6)) return null;
+  const L = piece.leaves[i], up = b.sim.platforms.filter((q) => q.type === 'solid' && !q.broken && q.y - L.vine.foot > 20 && q.y - L.vine.foot <= 130 && Math.abs(Math.max(q.x - L.vine.x, L.vine.x - q.x - q.width)) < 260)[0];
+  if (!up || up === here) return null;
+  const d = up.x + up.width / 2 > p.x ? 1 : -1, step = b.sim.platforms.some((q) => q !== here && q.type === 'solid' && q.y < here.y - 8 && q.y > here.y - 110 && (d > 0 ? q.x - p.x : p.x - q.x - q.width) < 60 && (d > 0 ? q.x + q.width > p.x : q.x < p.x));
+  if (step && b.t > m.look + 0.5) { m.look = b.t; m.at = p.x + d * 90; return { pad: { ...side(d), press: true, jump: true } }; }
+  return { pad: side(d) };
 }
