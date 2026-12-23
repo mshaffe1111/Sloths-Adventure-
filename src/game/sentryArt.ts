@@ -1,106 +1,81 @@
-/** sentryArt — a stone sentry, gray and code-drawn, as DIRECT-63's picture has him (w7-5-upright.png): body, head, a tall hat; and the light in stripes. Flat fills only. */
-import type { SentryNow } from './sentryWalk.ts';
-import { SENTRY } from './sentryWalk.ts';
+/**
+ * sentryArt — the stone sentry of World 7 as he is painted (sentrySprite.ts's sheet), in what he does now (sentryMan.ts): asleep, awake, walking, his spear always up; the
+ * painted attack is never used. STAND-INS until they are painted: his bald head and the arm that holds the moss, dust at his feet, the present, the flower. What is made
+ * from his picture is made once, as his sheet comes in, never in a frame.
+ */
+import { canvasLost } from './canvasLost.ts';
+import { SENTRY_FRAMES, SENTRY_SEQ, type SentryFrame } from './sentryAnimData.ts';
+import { SENTRY_H, sentryReady, sentrySheet } from './sentrySprite.ts';
+import type { Gift, Man } from './sentryMan.ts';
 
 type G = CanvasRenderingContext2D;
-const BODY = '#46515d', LIGHT = '#5d6a77', HEAD = '#808b96', DARK = '#2c333b', SUN = '#f3e7b4';
-/** he is this tall with his hat on (px), and his hat this much of it */
-export const TALL = { all: 128, crown: 30, brim: 7, head: 22 } as const;
+const F: Record<string, SentryFrame> = SENTRY_FRAMES, K = SENTRY_H / 381, CYCLE = 105;
+/** his pictures: awake, asleep (he blinks in his clip), and where his head and his moss are in them (the clip's px, from the picture's left top) */
+const AWAKE = 'idle_16', ASLEEP = 'idle_07', HEAD = { x: 4, y: 84, w: 146, moss: 30 } as const;
+interface Made { asleep: HTMLCanvasElement; bald: HTMLCanvasElement; moss: HTMLCanvasElement }
+let made: Made | null = null;
+const cv = (w: number, h: number) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+function make(): Made | null {
+  if (made && !canvasLost(made.asleep, 'sentry') && !canvasLost(made.bald, 'sentry') && !canvasLost(made.moss, 'sentry')) return made;
+  if (!sentryReady() || typeof document === 'undefined') return null;
+  const cut = (name: string, edit: (d: Uint8ClampedArray, w: number, h: number) => void) => {
+    const f = F[name], a = cv(f.w, f.h), g = a.getContext('2d', { willReadFrequently: true }); if (!g) return null;
+    g.drawImage(sentrySheet(f.s)!, f.x, f.y, f.w, f.h, 0, 0, f.w, f.h);
+    const im = g.getImageData(0, 0, f.w, f.h); edit(im.data, f.w, f.h); g.putImageData(im, 0, 0);
+    const b = cv(f.w, f.h); b.getContext('2d')!.drawImage(a, 0, 0); a.width = a.height = 0; return b;
+  };
+  /** moss: green over its blue and red, near the top of his head */
+  const green = (d: Uint8ClampedArray, i: number) => d[i + 1] > d[i + 2] * 1.25 && d[i + 1] > d[i] * 0.98 && d[i + 3] > 40;
+  // asleep: the light in his belly out, his stone a shade darker
+  const asleep = cut(ASLEEP, (d) => { for (let i = 0; i < d.length; i += 4) { const lit = d[i + 2] > d[i] + 34 && d[i + 1] > d[i] + 28; if (lit) { const v = (d[i] + d[i + 1] + d[i + 2]) / 3 * 0.42; d[i] = v; d[i + 1] = v * 1.03; d[i + 2] = v * 1.05; } else { d[i] *= 0.9; d[i + 1] *= 0.9; d[i + 2] *= 0.94; } } });
+  // the moss alone, off the top of his head; and he without it
+  const top = (y: number, x: number) => y >= HEAD.y - 8 && y < HEAD.y + HEAD.moss && x >= 0 && x < HEAD.x + HEAD.w;
+  const moss = cut(AWAKE, (d, w, h) => { for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = (y * w + x) * 4; if (!top(y, x) || !(green(d, i) || y < HEAD.y + 8)) d[i + 3] = 0; } });
+  const bald = cut(AWAKE, (d, w) => { for (let y = 0; y < HEAD.y + HEAD.moss; y++) for (let x = 0; x < HEAD.x + HEAD.w; x++) if (top(y, x)) d[(y * w + x) * 4 + 3] = 0; });
+  if (!asleep || !moss || !bald) return null;
+  // (his bald crown: round, smooth, and a little shiny)
+  const g = bald.getContext('2d')!, x0 = HEAD.x + 3, x1 = HEAD.x + HEAD.w - 14, y1 = HEAD.y + HEAD.moss + 1;
+  g.beginPath(); g.moveTo(x0, y1); g.bezierCurveTo(x0 + 2, HEAD.y - 14, x1 - 2, HEAD.y - 14, x1, y1); g.closePath(); g.fillStyle = '#6f706a'; g.fill();
+  g.beginPath(); g.moveTo(x0, y1); g.bezierCurveTo(x0 + 2, HEAD.y - 14, x1 - 2, HEAD.y - 14, x1, y1); g.lineWidth = 7; g.strokeStyle = '#14120f'; g.stroke();
+  g.beginPath(); g.ellipse(x0 + 40, HEAD.y + 10, 20, 6, -0.25, 0, 7); g.fillStyle = 'rgba(235, 238, 226, 0.75)'; g.fill();
+  return (made = { asleep, moss, bald });
+}
+export function warmSentries(): void { make(); }
 
-const block = (g: G, x: number, y: number, w: number, h: number, r: number) => { g.beginPath(); g.roundRect(x, y, w, h, r); g.fill(); };
-/** the hat, the foot of its brim at (0, 0); `press` how far a foot has pushed it down (0..1); `chip`: the first one's */
-function hat(g: G, press: number, chip: boolean) {
-  const h = TALL.crown * (1 - 0.6 * press), w = 32 + 8 * press;
-  g.fillStyle = DARK; block(g, -27, -TALL.brim, 54, TALL.brim, 3);
-  g.fillStyle = BODY; block(g, -w / 2, -TALL.brim - h, w, h + 2, 3);
-  g.fillStyle = LIGHT; g.fillRect(-w / 2, -TALL.brim - 8 * (1 - 0.6 * press), w, 4);
-  // (a chip out of its top corner: he is known by it)
-  if (chip) { g.fillStyle = '#d9d9de'; g.beginPath(); g.moveTo(-w / 2 - 1, -TALL.brim - h - 1); g.lineTo(-w / 2 + 13, -TALL.brim - h - 1); g.lineTo(-w / 2 + 6, -TALL.brim - h + 6); g.lineTo(-w / 2 - 1, -TALL.brim - h + 11); g.fill(); }
+/** a small white flower, its middle at (x, y) */
+function flower(g: G, x: number, y: number) { g.strokeStyle = '#4c6b2f'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(x, y + 6); g.lineTo(x, y); g.stroke(); g.fillStyle = '#fffdf2'; for (let i = 0; i < 5; i++) { const a = i * 1.257 - 1.57; g.beginPath(); g.arc(x + Math.cos(a) * 2.9, y - 1 + Math.sin(a) * 2.9, 2.3, 0, 7); g.fill(); } g.fillStyle = '#f0b93a'; g.beginPath(); g.arc(x, y - 1, 1.7, 0, 7); g.fill(); }
+/** dust at his feet, 1 to 3 deep; `k` how much of it is still on him as he shivers */
+function dust(g: G, deep: number) {
+  if (!deep) return;
+  const w = 24 + 5 * deep, h = 3 + 5 * deep; g.fillStyle = '#c9bfa6'; g.beginPath(); g.moveTo(-w, 1); g.bezierCurveTo(-w * 0.6, -h * 1.1, -4, -h * 0.7, 2, -h); g.bezierCurveTo(w * 0.4, -h * 1.2, w * 0.7, -h * 0.4, w, 1); g.closePath(); g.fill();
+  g.fillStyle = '#e4dcc6'; g.beginPath(); g.ellipse(-w * 0.32, -h * 0.55, w * 0.3, h * 0.24, -0.1, 0, 7); g.fill(); g.beginPath(); g.ellipse(w * 0.36, -h * 0.6, w * 0.24, h * 0.2, 0.1, 0, 7); g.fill();
 }
 
-/** him, his feet at (x, y); what is under the floor is not drawn (`floor`: its top); `lift` how far his hat is up (0..1); `arms`: he has somebody by the elbows */
-export function drawSentry(g: G, s: SentryNow, floor: number, chip: boolean, t: number, press = 0, lift = 0, arms = false) {
-  const going = s.phase === 'walks' || s.phase === 'climbs', step = Math.sin((s.gone / 27.5) * Math.PI), rock = going ? step * 0.05 : 0, down = s.sunk * (TALL.all - TALL.crown - TALL.brim), thinks = s.phase === 'thinks';
-  g.save();
-  if (s.sunk > 0) { g.beginPath(); g.rect(s.x - 70, floor - 260, 140, 260); g.clip(); }
-  g.translate(s.x, s.y + down); g.rotate(rock);
-  if (s.sunk < 0.98) {
-    // feet, body, a stone's courses over it
-    g.fillStyle = DARK; for (const d of [-1, 1]) block(g, d * 11 - 8, -8 - (going ? Math.max(0, d * step) * 5 : 0), 16, 8, 2);
-    g.fillStyle = BODY; block(g, -20, -72, 40, 67, 8);
-    g.fillStyle = LIGHT; g.fillRect(-16, -50, 32, 3); g.fillRect(-16, -28, 32, 3);
-    // the head turns before the rest of him does
-    const f = s.head, nod = thinks ? 2 * Math.sin(t * 5) : 0;
-    g.fillStyle = HEAD; block(g, -14 + f * 2, -72 - TALL.head + nod, 28, TALL.head + 2, 6);
-    g.fillStyle = DARK; for (const e of [2, 11]) { g.beginPath(); g.arc(f * e + (f < 0 ? -1 : 1), -72 - TALL.head + 11 + nod, 2.6, 0, 7); g.fill(); }
-    // the arms: down; one up with the hat; or out, with somebody in them
-    g.strokeStyle = LIGHT; g.lineWidth = 8; g.lineCap = 'round'; g.lineJoin = 'round';
-    const up = 34 * lift;
-    g.beginPath();
-    if (arms) { g.moveTo(f * 12, -60); g.lineTo(f * 40, -62); g.moveTo(f * 8, -46); g.lineTo(f * 40, -50); }
-    else { if (lift > 0) { g.moveTo(f * 16, -62); g.lineTo(f * 34, -76 - up * 0.5); g.lineTo(f * 26, -72 - TALL.head - 2 - up); } g.moveTo(-f * 16, -62); g.lineTo(-f * 21, -36 + (going ? 4 * step : 0)); if (lift <= 0) { g.moveTo(f * 16, -62); g.lineTo(f * 21, -36 - (going ? 4 * step : 0)); } }
-    g.stroke();
-    g.translate(f * 2, -72 - TALL.head + 3 + nod - up); g.rotate(lift * f * 0.12);
-  } else g.translate(0, -72 - TALL.head + 3);
-  hat(g, press, chip);
-  g.restore();
-}
-
-/** his eyes, down in the hole, following Pokey as he goes over; now and then a blink */
-export function drawEyes(g: G, x: number, y: number, at: number, t: number) {
-  const f = Math.max(-1, Math.min(1, (at - x) / 60)), shut = t % 2.6 < 0.12;
-  g.fillStyle = '#c9d6df';
-  for (const d of [-7, 7]) if (shut) g.fillRect(x + d + f * 4 - 4, y - 1, 8, 2); else { g.beginPath(); g.arc(x + d + f * 4, y, 4.2, 0, 7); g.fill(); }
-  if (!shut) { g.fillStyle = '#26262b'; for (const d of [-7, 7]) { g.beginPath(); g.arc(x + d + f * 5.6, y - 1, 1.9, 0, 7); g.fill(); } }
-}
-
-/** NOON IN STRIPES: one a second of his walk. On the wall behind them all, and bright where each lies on the floor */
-export function drawStripes(g: G, x0: number, x1: number, top: number, floor: number, a: number, b: number) {
-  for (let x = x0 + SENTRY.stripe / 2; x < x1 - 8; x += SENTRY.stripe) {
-    if (x < a - 60 || x > b + 60) continue;
-    const w = 34, lean = 16, l = Math.max(x0, x - w / 2), r = Math.min(x1, x + w / 2);
-    g.fillStyle = SUN; g.globalAlpha = 0.75;
-    g.beginPath(); g.moveTo(l + lean, top); g.lineTo(r + lean, top); g.lineTo(r, floor); g.lineTo(l, floor); g.closePath(); g.fill();
-    g.globalAlpha = 1; g.fillRect(l, floor, r - l, 8);
+/** him: his feet at (m.x, m.y); `t` the game's time */
+export function drawSentryMan(g: G, m: Man, t: number): void {
+  const pic = make(); if (!pic) { g.fillStyle = '#6f706a'; g.fillRect(m.x - 17, m.y - 74, 34, 74); return; }
+  const shiver = m.phase === 'shivers' ? Math.sin(m.t * 70) * 1.5 * (1 - m.t / 0.7) : m.phase === 'hears' && m.t < 0.18 ? Math.sin(m.t * 60) * 0.8 : 0;
+  g.save(); g.translate(m.x + shiver, m.y);
+  g.fillStyle = 'rgba(0, 0, 0, 0.22)'; g.beginPath(); g.ellipse(0, 1, 26, 4.5, 0, 0, 7); g.fill();
+  g.scale(m.face, 1);
+  const awake = m.eyes > 0.5, name = !awake ? ASLEEP : m.goes ? SENTRY_SEQ.walk[Math.floor((((m.gone / CYCLE) % 1) + 1) % 1 * SENTRY_SEQ.walk.length)] : t % 3.4 < 0.13 ? 'idle_05' : AWAKE, f = F[name];
+  if (!awake) g.rotate(0.035 + 0.008 * Math.sin(t * 1.5)); else if (m.down > 0.02) g.rotate(0.07 * m.down);
+  const lifted = m.moss > 0.02 && awake, x0 = -f.ax * K, y0 = -f.ay * K, src = !awake ? pic.asleep : lifted ? pic.bald : null;
+  if (src) g.drawImage(src, x0, y0, f.w * K, f.h * K); else g.drawImage(sentrySheet(f.s)!, f.x, f.y, f.w, f.h, x0, y0, f.w * K, f.h * K);
+  let my = 0;
+  if (lifted) {
+    // his free arm, up with the moss
+    my = -17 * m.moss; const hx = x0 + (HEAD.x + 12) * K, hy = y0 + (HEAD.y + 16) * K + my;
+    g.lineCap = 'round'; for (const [c, w] of [['#14120f', 8], ['#6b6d64', 5]] as const) { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.moveTo(-11, -34); g.quadraticCurveTo(-23, -44, hx - 3, hy); g.stroke(); }
+    g.save(); g.translate(x0 + (HEAD.x + HEAD.w / 2) * K, y0 + (HEAD.y + 14) * K + my); g.rotate(-0.16 * m.moss); g.drawImage(pic.moss, -(HEAD.x + HEAD.w / 2) * K, -(HEAD.y + 14) * K, f.w * K, f.h * K); g.restore();
+    g.fillStyle = '#6b6d64'; g.strokeStyle = '#14120f'; g.lineWidth = 1.5; g.beginPath(); g.arc(hx, hy, 4, 0, 7); g.fill(); g.stroke();
   }
-}
-
-/** a ladder from its foot up past the floor's edge */
-export function drawLadderAt(g: G, x: number, top: number, foot: number) {
-  g.fillStyle = '#5b5b52'; g.fillRect(x - 16, top - 22, 5, foot - top + 22); g.fillRect(x + 11, top - 22, 5, foot - top + 22);
-  for (let q = foot - 14; q > top - 20; q -= 18) g.fillRect(x - 16, q, 32, 4);
-}
-/** one piece of the picture, its middle at (x, y) */
-export function drawPiece(g: G, x: number, y: number, turn: number, k: number) {
-  g.save(); g.translate(x, y); g.rotate(turn); g.scale(k, k);
-  g.fillStyle = '#7d4a12'; g.fillRect(-11, -9, 22, 18); g.fillStyle = '#e08a24'; g.fillRect(-9, -7, 18, 14); g.fillStyle = '#f6c069'; g.fillRect(-9, -7, 18, 4);
+  if (m.row.flower) flower(g, x0 + 62 * K, y0 + (HEAD.y - 6) * K + my);
   g.restore();
+  if (m.dust) { g.save(); g.translate(m.x, m.y); dust(g, m.dust); if (m.phase === 'shivers') { g.fillStyle = '#d9cfb8'; for (let i = 0; i < 9; i++) { const u = (m.t * 1.7 + i * 0.13) % 1; g.globalAlpha = 1 - u; g.fillRect(-20 + ((i * 17) % 41), -70 + 68 * u, 3, 3); } } g.restore(); }
 }
-/** THE FRAME ON THE WALL, its middle at (x, y): `shows` of its four pieces, always in the same order: a tall body; a head, and an arm going up; somebody small below that arm;
- *  the hand that holds a hat, and a ladder. `whole` (s): it has just been filled */
-export const FRAME = { w: 150, h: 108 } as const;
-export function drawFrame(g: G, x: number, y: number, shows: number, whole: number) {
-  const { w, h } = FRAME, l = x - w / 2, t = y - h / 2, m = 6, cw = w / 2 - m, ch = h / 2 - m;
-  if (whole >= 0 && whole < 2.4) { g.globalAlpha = 0.6 * Math.max(0, 1 - whole / 2.4); g.fillStyle = SUN; g.fillRect(l - 16, t - 16, w + 32, h + 32); g.globalAlpha = 1; }
-  g.fillStyle = '#8f867a'; g.fillRect(l - 5, t - 5, w + 10, h + 10);
-  const at = [[0, 1], [0, 0], [1, 1], [1, 0]] as const;
-  at.forEach(([cx, cy], i) => {
-    const px = l + m / 2 + cx * (cw + m), py = t + m / 2 + cy * (ch + m), on = i < shows;
-    g.fillStyle = on ? '#efe8d6' : '#c4bcae'; g.fillRect(px, py, cw, ch);
-    if (!on) return;
-    g.save(); g.beginPath(); g.rect(px, py, cw, ch); g.clip(); g.fillStyle = BODY; g.strokeStyle = BODY; g.lineWidth = 9; g.lineCap = 'butt';
-    if (i === 0) { g.fillRect(px + 22, py, 22, ch); g.beginPath(); g.moveTo(px + 40, py + 8); g.lineTo(px + cw + 4, py - 12); g.stroke(); }
-    if (i === 1) { g.fillRect(px + 22, py + ch - 11, 22, 11); g.fillStyle = HEAD; g.fillRect(px + 24, py + ch - 29, 18, 17); g.beginPath(); g.moveTo(px + 40, py + ch - 2); g.lineTo(px + cw + 4, py + ch - 22); g.stroke(); }
-    if (i === 2) { g.fillStyle = '#9b6236'; g.beginPath(); g.ellipse(px + 30, py + ch - 14, 12, 17, 0, 0, 7); g.fill(); g.fillStyle = '#b67b48'; g.beginPath(); g.arc(px + 30, py + ch - 31, 9.5, 0, 7); g.fill(); }
-    if (i === 3) { g.beginPath(); g.moveTo(px - 4, py + ch - 14); g.lineTo(px + 18, py + ch - 26); g.stroke(); g.fillRect(px + 8, py + ch - 34, 28, 5); g.fillRect(px + 13, py + ch - 46, 18, 13); g.fillStyle = '#5b5b52'; g.fillRect(px + 46, py, 3.5, ch - 6); g.fillRect(px + 60, py, 3.5, ch - 6); for (let q = 4; q < ch - 8; q += 7) g.fillRect(px + 46, py + q, 17, 2.4); }
-    g.restore();
-  });
-}
-/** one who comes and is not in the picture: his hat at its edge, a point on it the way he is */
-export function drawHatMark(g: G, x: number, y: number, dx: number, dy: number, chip: boolean, k: number) {
-  g.save(); g.translate(x, y); g.scale(k, k);
-  g.globalAlpha = 0.92; g.fillStyle = '#fffbe8'; g.beginPath(); g.arc(0, -8, 26, 0, 7); g.fill();
-  g.beginPath(); if (dx) { g.moveTo(dx * 36, -8); g.lineTo(dx * 22, -20); g.lineTo(dx * 22, 4); } else { g.moveTo(0, -8 + dy * 36); g.lineTo(-12, -8 + dy * 22); g.lineTo(12, -8 + dy * 22); } g.fill();
-  g.globalAlpha = 1; g.scale(0.7, 0.7); g.translate(0, 8); hat(g, 0, chip);
-  g.restore();
+/** a present out of his arm: a small parcel, a knot of vine round it */
+export function drawGift(g: G, q: Gift): void {
+  if (q.got) return;
+  g.save(); g.translate(q.x, q.y); g.rotate(((q.x * 0.11) % 6.28) * Math.min(1, Math.abs(q.to - q.x) / 20)); g.fillStyle = '#2b2019'; g.fillRect(-10, -9, 20, 18); g.fillStyle = '#d98a4a'; g.fillRect(-8, -7, 16, 14); g.fillStyle = '#5f8a3a'; g.fillRect(-2, -7, 4, 14); g.fillRect(-8, -2, 16, 4); g.restore();
 }

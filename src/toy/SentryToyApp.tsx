@@ -1,7 +1,6 @@
 /**
- * THE SENTRY TOY AS ONE PAGE (ENG-W7SENTRY): one lane, one stone sentry, one face in the floor (direct/sentryHarness.ts) and nothing else: no menu, no HUD, no Dot, no save.
+ * THE SENTRY TOY AS ONE PAGE (ENG-W7SENTRY): one hall with the stone sentries (direct/sentryHarness.ts) and nothing else: no menu, no HUD, no Dot, no save.
  * In place of App.tsx in the toy's own build only (python3 tools/testlink/build.py --toy sentry; vite.testlink.config.ts); never in the game.
- * A small switch, top left, holds the setting and WHEN HE COMES (always, or only while Pokey stands: the toy's question); the play log (sentryWatch.ts) is behind it.
  */
 import React from 'react';
 import { GameEngine } from '../game/engine.ts';
@@ -13,19 +12,22 @@ import { setDifficulty } from '../game/difficulty.ts';
 import { DIRECT_LEVELS } from '../game/direct/registry.ts';
 import { SENTRY_TOY, sentryToyLayout } from '../game/direct/sentryHarness.ts';
 import { threadFixtureLevel } from '../game/threadFixtureStage.ts';
-import { SentryWatch } from '../game/sentryWatch.ts';
-import type { Comes } from '../game/sentryWalk.ts';
 import { sound } from '../game/audio.ts';
-import { SENTRIES_COME, type SentryPiece } from '../game/pieces/sentryPiece.ts';
+import type { SentryPiece } from '../game/pieces/sentryPiece.ts';
 import type { PlayerState } from '../game/types.ts';
 
-interface Pick { setting: 'normal' | 'easy'; comes: Comes }
-const COMES: Record<Comes, string> = { always: 'He comes', still: 'When I stand' };
+interface Pick { setting: 'normal' | 'easy' }
 interface Kept { when: string; pick: Pick; sound: boolean; lines: string[] }
 interface Inside { player: PlayerState; pieces: Array<{ kind: string }>; gameTime: number }
 const KEY = 'sentry-toy-plays';
 const load = (): Kept[] => { try { return JSON.parse(localStorage.getItem(KEY) ?? '[]') as Kept[]; } catch { return []; } };
-const text = (k: Kept, i: number) => `PLAY ${i + 1}, ${k.when}, ${k.pick.setting === 'easy' ? 'Easy' : 'Normal'}, ${k.pick.comes === 'always' ? 'he always comes' : 'he comes while Pokey stands'}, sound ${k.sound ? 'on' : 'off'}\n${k.lines.join('\n')}`;
+const text = (k: Kept, i: number) => `PLAY ${i + 1}, ${k.when}, ${k.pick.setting === 'easy' ? 'Easy' : 'Normal'}, sound ${k.sound ? 'on' : 'off'}\n${k.lines.join('\n')}`;
+
+/** a play in words */
+function lines(f: SentryPiece): string[] {
+  const n = (w: string) => f.log.filter((q) => q.what === w).length, t0 = f.log[0].t, end = f.log[f.log.length - 1].t;
+  return [`${(end - t0).toFixed(1)} s from the first knock; knocks ${n('knock')}, presents ${n('got')} of ${n('gift')}, woken ${n('opens')}, thanked ${n('thanked')}, goodbye ${n('goodbye') ? 'yes' : 'no'}`];
+}
 
 export default function App() {
   const canvas = React.useRef<HTMLCanvasElement>(null);
@@ -33,8 +35,7 @@ export default function App() {
   const engine = React.useRef<GameEngine | null>(null);
   const piece = React.useRef<SentryPiece | null>(null);
   const written = React.useRef<SentryPiece | null>(null);
-  const watch = React.useRef(new SentryWatch());
-  const [pick, setPick] = React.useState<Pick>({ setting: 'normal', comes: 'always' });
+  const [pick, setPick] = React.useState<Pick>({ setting: 'normal' });
   const now = React.useRef(pick);
   const [open, setOpen] = React.useState(false);
   const [done, setDone] = React.useState(false);
@@ -45,11 +46,10 @@ export default function App() {
 
   /** write this play down (one with no ask in it is no play) */
   const keep = React.useCallback(() => {
-    const w = watch.current, f = piece.current;
+    const f = piece.current;
     if (!f?.log.length || f === written.current) return; // (a finished play is written once, not again as the next one starts)
     written.current = f;
-    const k: Kept = { when: new Date().toLocaleString(), pick: now.current, sound: !sound.isMuted, lines: w.say(f) };
-    watch.current = new SentryWatch();
+    const k: Kept = { when: new Date().toLocaleString(), pick: now.current, sound: !sound.isMuted, lines: lines(f) };
     setPlays((was) => {
       const next = [...was, k].slice(-60);
       try { localStorage.setItem(KEY, JSON.stringify(next)); } catch { /* storage blocked: kept while the page is open */ }
@@ -64,15 +64,12 @@ export default function App() {
     now.current = p;
     setPick(p); setOpen(false); setDone(false); setLog(false); setTold(true);
     setDifficulty(p.setting);
-    SENTRIES_COME.now = p.comes;
     DIRECT_LEVELS[SENTRY_TOY] = { id: SENTRY_TOY, layouts: [{ normal: sentryToyLayout('normal'), easy: sentryToyLayout('easy') }] };
-    watch.current = new SentryWatch();
     input.clearAll();
     const none = () => {};
     const e = new GameEngine(canvas.current, { ...threadFixtureLevel(SENTRY_TOY), unlocked: true }, input, {
       onProgressUpdate: none, onDefeat: () => start(now.current), onGuide: none, onFatal: none,
       onVictory: () => {
-        watch.current.ended = (e as unknown as Inside).gameTime;
         keep();
         setDone(true);
       },
@@ -84,19 +81,16 @@ export default function App() {
   React.useEffect(() => {
     bootDone();
     start(now.current);
-    let raf = 0, seen = -1;
+    let raf = 0;
     const look = () => {
       raf = requestAnimationFrame(look);
       const e = engine.current as unknown as Inside | null, f = e?.pieces.find((q) => q.kind === 'sentry') as unknown as SentryPiece | undefined;
-      if (!e || !f || e.gameTime === seen) return;
-      const dt = seen < 0 || e.gameTime < seen ? 0 : Math.min(0.1, e.gameTime - seen);
-      seen = e.gameTime;
+      if (!e || !f) return;
       piece.current = f;
-      watch.current.step(f, e.player, e.gameTime, dt);
-      if (f.log.some((q) => q.what === 'knock')) setTold(false);
+      if (f.log.some((q) => q.what === 'opens')) setTold(false);
     };
     raf = requestAnimationFrame(look);
-    (window as unknown as { __toy?: unknown }).__toy = { engine: () => engine.current, watch: () => watch.current };
+    (window as unknown as { __toy?: unknown }).__toy = { engine: () => engine.current };
     return () => { cancelAnimationFrame(raf); engine.current?.stop(); };
   }, [start]);
 
@@ -105,18 +99,13 @@ export default function App() {
     <div className="ft">
       <canvas ref={canvas} className="ft-canvas" />
       {!done && <ControlSwitch inputEngine={input} world={7} />}
-      <button type="button" className="ft-chip" aria-expanded={open} onClick={() => setOpen(!open)}>{pick.comes === 'always' ? '1' : '2'}</button>
-      {told && !done && !log && <p className="ft-line">Tap beside a face in the floor to knock.</p>}
+      <button type="button" className="ft-chip" aria-expanded={open} onClick={() => setOpen(!open)}>{pick.setting === 'easy' ? 'Easy' : 'Normal'}</button>
+      {told && !done && !log && <p className="ft-line">Tap beside a sentry to knock. Look at his feet.</p>}
       {open && (
-        <div className="ft-card ft-pick" role="dialog" aria-label="When he comes">
-          {(['normal', 'easy'] as const).map((s) => (
-            <div key={s} className="ft-row">
-              <span>{s === 'easy' ? 'Easy' : 'Normal'}</span>
-              {(['always', 'still'] as const).map((b, i) => (
-                <button type="button" key={b} className={pick.setting === s && pick.comes === b ? 'on' : ''} onClick={() => start({ setting: s, comes: b })}>{i + 1}: {COMES[b]}</button>
-              ))}
-            </div>
-          ))}
+        <div className="ft-card ft-pick" role="dialog" aria-label="Normal or Easy">
+          <div className="ft-row">
+            {(['normal', 'easy'] as const).map((s) => <button type="button" key={s} className={pick.setting === s ? 'on wide' : 'wide'} onClick={() => start({ setting: s })}>{s === 'easy' ? 'Easy' : 'Normal'}</button>)}
+          </div>
           <div className="ft-row">
             <button type="button" className="wide" onClick={() => { sound.toggleMute(); setMuted(sound.isMuted); }}>{muted ? 'Sound is off' : 'Sound is on'}</button>
             <button type="button" className="wide" onClick={() => { setLog(true); setOpen(false); }}>Plays: {plays.length}</button>
