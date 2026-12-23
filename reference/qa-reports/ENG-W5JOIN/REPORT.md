@@ -2,7 +2,7 @@
 
 **STATE (12-23, 1:30 AM ET, STOPPED for the night): J7.1 IS OUT: `1e98c9f6942d09bb6448e080625ad0e476ec8283`** (code; later commits on the branch are reports). Release 0.10.20 with 5-5 to 5-9 looked at again. NOT a
 release, nothing goes to main. What is proven, red and not in it: "J7.1" below. NEXT WORK DAY, when Matt says so (the lead's order): 1. release 0.10.20's candidate into this tip
-(it holds World 5's flag glow, 4f2bc1710), 2. ENG-W5D's b89e3d260 (floorsee, farSky), 3. heroMidRead 5 and 7, each with one line on why its read is safe; then the reds there; the seven test files and the code no stage lays (OLD-PIECES.md); clipcheck, kbdcheck and
+(it holds World 5's flag glow, 4f2bc1710), 2. ENG-W5D's b89e3d260 (floorsee, farSky), then DIRECT-57's eb2dc1b1fef39239895dedb1c43a79aff0d2a6f4 (REPORTED: w5RealReachEasy 7 cured, level57.ts only), 3. heroMidRead 5 and 7, each with one line on why its read is safe; then the reds there; the seven test files and the code no stage lays (OLD-PIECES.md); clipcheck, kbdcheck and
 paintcheck; the whole suite on one head; then "To finish release B". A pushed join is never rewritten.
 
 ## For the level builder: what is new in J1 (rows on a `DirectLayout` beat, `src/game/direct/lay.ts`; the maker throws on a fault)
