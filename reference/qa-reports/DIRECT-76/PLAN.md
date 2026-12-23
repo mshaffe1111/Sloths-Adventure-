@@ -19,10 +19,10 @@ Picture: `three-halls.png` (real digs). CHECKED = I ran it today on t-eng-w7face
 - **B. One verb a hall.** 1 DOWN: by hand, everything holds. 2 THROUGH: a floor with his tunnel above it and below it is cracked, and he rides it down a row. That is the world's own law, a crack gives, on every row instead of only the top one. CHECKED: 4 or 5 such floors in 5 of 6 second digs, none in the sixth. They lie beside the shortest road, so a petal on each must call him. 3 UP: save what you can, then climb out.
 - **C. Hall 2 starts somewhere else:** B1 to B3 rock in the second picture, so the first shaft is C or later. SCOUT-W7 must run the picture's check again.
 - **D. The wait is his (hall 3).** In the breath before it falls he may run: petals stand on B, C, D. Two seconds are 570 px, one bay and most of the next. He saves one, two if he is brave, and goes down with the floor. That first ride never costs a heart.
-- **E. A new end.** The brief ends beside a cheek. Below.
+- **E. A new end.** (Ruled 12-23, 4:16 PM: the palm stays FLAT and only rises, a breath late. Closing belongs to 7-7's arms, holding to the big hand in 10-3.) The brief ends beside a cheek. Below.
 
 ## The last 20 seconds: THE LAST FLOOR
-Up out of H2 he is on the last piece of the old hall, and it is cracked from end to end: six tiles over his own hole, each gone 1.1 s after he treads, as every crack in the world, three of them with a petal. The seventh thing is not a tile. **It is his hand, buried, palm up** (ruled by the lead, 12-23; his face is kept for 7-9). He lands in it. **2.0 s:** the tiles go down behind him one by one, and the last petal with them; back for it, or not? Then it closes a little round him. There is no floor left, so the hand lifts him, up through the dust, petals on the way, out into gold light. The voice says IS as it rises. 7-7 begins in that light (it also mends the journey page's fault 10). He is moving, or being moved, to the last second. A hand has no face, and "plain stone never moves": so the fingers must be plain to see before he jumps, or it breaks the law.
+Up out of H2 he is on the last piece of the old hall, and it is cracked from end to end: six tiles over his own hole, each gone 1.1 s after he treads, as every crack in the world, three of them with a petal. The seventh thing is not a tile. **It is his hand, buried, palm up** (ruled by the lead, 12-23; his face is kept for 7-9). He lands in it. **2.0 s:** the tiles go down behind him one by one, and the last petal with them; back for it, or not? There is no floor left, so the hand, flat, lifts him, up through the dust, petals on the way, out into gold light. The voice says IS as it rises. 7-7 begins in that light (it also mends the journey page's fault 10). He is moving, or being moved, to the last second. A hand has no face, and "plain stone never moves": so the fingers must be plain to see before he jumps, or it breaks the law.
 
 ## The beats
 s = quick hand / child. Digs and hall 1 CHECKED (typical), the rest guesses; halls 2 and 3 as they stand today are about 32 with the wait. Tries = lost on Normal, child / grown-up, guesses.
@@ -36,12 +36,12 @@ s = quick hand / child. Digs and hall 1 CHECKED (typical), the rest guesses; hal
 | 6 | 5580 | 13/36 | 0.5/0.2 | FLAG. Second dig: one stone for two | holds it about a second, till the second one is under |
 | 7 | 5580-8460 | 24/26 | 0.7/0.3 | **HALL 2, THROUGH.** Three to five of his floors ride down a row | out to the petal at the far end, back, ride. A bay is 1.1 s to cross |
 | 8 | 8460-9360 | 14/22 | 1.5/0.7 | EVERYTHING AT ONCE: three tiles, a roof, a creep, let go on to a shivering tile, jump | no rest in it: each wait is the next move |
-| 9 | 9360-9660 | 5/6 | - | Rest, 5 s: the shaft of light, Flicker's line. FLAG | - |
+| 9 | 9360-9660 | 7/7 | - | Rest, 7 s, as long as Flicker's line: the shaft of light, Flicker's line. FLAG | - |
 | 10 | 9660 | 8/30 | 1/0.7 | **THE CRUX.** The deep dig, the lock. The top line shows what stands on the hall | under the lock: aside, and it takes who followed |
 | 11 | 9660-12540 | 27/30 | 0.7/0.4 | **HALL 3, SAVE, THEN UP** the rise to H2, hand over hand | runs for the petals, then rides |
 | 12 | 12540-13300 | 20/22 | 0.5/0.2 | **THE LAST FLOOR,** the hand, up and out | back for the last petal |
 
-**In all** 2:54 for a quick hand, 4:36 for a child, before tries. **Tries 6.4 / 2.8** (brief: 6 / 2 to 3).
+**In all** 2:56 for a quick hand, 4:37 for a child, before tries. **Tries 6.4 / 2.8** (brief: 6 / 2 to 3).
 
 ## Height line (px under the first hall's floor; the same level both ways up)
 ```

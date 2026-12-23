@@ -17,7 +17,7 @@ Matt has picked the game, not yet the idea (`w7-ideas.md`, t-w7-scout: Lean for 
 | **The hall** | 6* | The sign: THE WAY UP. Under it a carving, worn: a round cheerful doorkeeper, arms up, somebody very small on his hat, reaching for the sky. **It is the whole level, told before it starts,** and nobody says so. The floor gives way |
 | **His slide** | 113 | Whole, as he made it, with its own lines. One thing added at the very end: the light he slides toward blinks. **It is an eye** |
 | **He lands on it** | 8* | On top of something round. FLAG, a heart. It opens the other eye, and shuts it again: **it sleeps until he leans** (ruled). The only rest in three minutes, and as long as he likes. He leans; its eyes go there at once; nothing happens; a breath; it goes, and he has to trot |
-| **Ride 1** | 22 | 8 floors. Lamps. One bar that hangs so that the head goes under it and he doesn't: he hops |
+| **Ride 1** | 22 | 8 floors. Lamps. The first four without a bar, so that there is room for his one line. Then a bar that hangs so that the head goes under it and he doesn't: he hops |
 | **Ride 2** | 22 | what the idea brings. FLAG |
 | **Ride 3, HARD** | 17* | what the idea brings, two things at once: the lean for down there, the hop for here |
 | **The doorkeeper** | 18* | below |
