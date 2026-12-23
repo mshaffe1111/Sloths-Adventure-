@@ -52,7 +52,7 @@ const each = (f: (st: Played, at: string, id: string, easy: boolean) => void) =>
 };
 
 test('World 6 ships 16 rolls of each stage, curated on the kit the game builds with', () => {
-  assert.deepEqual(STAGES.sort(), ['6-1', '6-2', '6-3', '6-4', '6-5', '6-6', '6-7', '6-9']);
+  assert.deepEqual(STAGES.sort(), ['6-1', '6-2', '6-3', '6-4', '6-5', '6-7', '6-9']);
   for (const id of STAGES) {
     assert.equal(GEN2_SEEDS[id]?.seeds.length, 16, id);
     assert.equal(GEN2_SEEDS[id].kit, GEN2_STAGES[id].kitName, id);

@@ -129,7 +129,7 @@ export function build66(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
     const [c] = gray('b', 1330, [['b', 600, easy ? 538 : 645]], [['isle', 980, 220]]); pod(c - 40, 'b', [c - 150, c - 4]);
     for (const [at, w, up] of [[140, 120, 124], [370, 110, 156], [600, 110, 156], [830, 110, 124]]) pale(c + at, w, up);
     // (the brave way, for one who brought him: under the isle and out into the dark. His light ends a stroke short of the feather)
-    b.finds = [{ id: 'w6_pocket', x: c + 1292, floor: WATER + 170 }];
+    b.finds = [{ id: 'w6_pocket', x: c + 1292, floor: WATER + 170, plain: true }];
   }
 
   if (on(6)) {

@@ -109,7 +109,7 @@ export const STAGE_LINES: Record<string, string> = {
   '6-3': 'Swung root to root all morning. Every time I looked down, the water was already looking up.',
   '6-4': 'Crossed the mudflats before the tide came back. Me, racing the sea. The sea was being generous.',
   '6-5': "Chased the Reaver's hunters out of the mangrove. They had spears. I had manners, and claws.",
-  '6-6': 'Dark in the roots, and no Dot. Then a firefly lit the next step for me. I thanked him twice.',
+  '6-6': 'Dark in the roots, and no Dot. But when I stood still, a firefly came and lit the water for me. I thanked him twice.',
   '6-7': 'Raised the water, lowered it, and found a note Dot left me by accident. On purpose. She is terrible at accidents.',
   '6-8': "The tide came in under me the whole climb, fast and dirty. I didn't look down. I didn't have time.",
   '6-9': "Caimans that look like roots, and frogs you mustn't touch. I touched nothing. Nothing is my best event.",

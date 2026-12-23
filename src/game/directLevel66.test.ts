@@ -1,0 +1,128 @@
+/**
+ * 6-6 "Lights in the Roots" (direct/level66.ts): the level as laid. The lead's words verbatim, each in one place; the nine beats in order; no word before
+ * the first pod; one pool in two halves, lit one at a time; whoever stops at a lip is heard; nothing that matters is crossed by the leaf alone; no light is
+ * a step; flags; the feather past the light; Easy never harder; the game's own checks.
+ */
+import './headlessDom.ts';
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { generateStage } from './stageGenerator.ts';
+import { generateAllLevels } from './worldsData.ts';
+import { stageLine } from './wayside.ts';
+import { layDirect, type Beat, type DirectLayout, type Setting } from './direct/lay.ts';
+import { build66, LEVEL_66, LINES_66, MARKS_66, WATER } from './direct/level66.ts';
+import { FIREFLIES_MOMENTS } from './fireflies.ts';
+import { lightReach } from './waterLight.ts';
+import { validateStage } from './levelCheck.ts';
+import { pickupCheck } from './petalPass.ts';
+import { setDifficulty } from './difficulty.ts';
+import { DOT_LINES } from './dotLinesData.ts';
+
+const SETTINGS: Setting[] = ['normal', 'easy'];
+const cfg = () => ({ ...generateAllLevels().find((l) => l.id === '6-6' && !l.secret)!, unlocked: true });
+const L = (s: Setting): DirectLayout => LEVEL_66.layouts[0][s];
+const all = <K extends keyof Beat>(s: Setting, k: K) => L(s).beats.flatMap((b) => (b[k] as unknown[] | undefined) ?? []) as NonNullable<Beat[K]> extends Array<infer T> ? T[] : never;
+const played = <T>(s: Setting, f: () => T): T => { setDifficulty(s); try { return f(); } finally { setDifficulty('normal'); } };
+const lights = (s: Setting) => all(s, 'water').flatMap((w) => w.lights ?? []), lanterns = (s: Setting) => L(s).beats.flatMap((b) => b.fireflies?.lanterns ?? []);
+/** a double jump and the leaf carry him this far from a bank, and this far from a high root (px, measured on the engine: w66/PLAN.md) */
+const LEAF = { bank: 500, high: 600 };
+
+/** the lead's words for 6-6, verbatim (reference/handoffs/briefs-1223/direct-66.txt and his rulings, 12-23): the one place a test holds them */
+const FIRST = "Don't look at me. Look where I'm lighting.", SLOW = "You're slow. I like it.";
+
+test("6-6 is its hand-made file on both settings; Flicker's two lines as the lead gave them, each once, each on its moment; Dot is away", () => {
+  for (const s of SETTINGS) {
+    const st = generateStage(cfg(), s);
+    assert.equal(st.direct, true, `${s}: 6-6 is not the direct level`);
+    assert.equal(JSON.stringify(st), JSON.stringify(layDirect(cfg(), L(s), s)), `${s}: the loader changed what the file placed`);
+    assert.equal(L(s).dotAway, true);
+    assert.deepEqual(all(s, 'says').map((q) => [q.text, q.story, q.on]), [[SLOW, 'Flicker', FIREFLIES_MOMENTS.gap]], `${s}: nothing else is said on the way`);
+  }
+  assert.deepEqual(LINES_66, { slow: SLOW });
+  const way = stageLine(6, 6)!;
+  assert.deepEqual([way.who, way.text, way.at, way.on], ['Flicker', FIRST, 'on', FIREFLIES_MOMENTS.called]);
+  for (const text of [FIRST, SLOW]) assert.equal(DOT_LINES.filter((q) => q[5] === text).length, 1, `'${text}' is held in one place`);
+});
+
+test('nine beats in order; no flat road longer than 500 px before the first water; a flag every 2300 px at most', () => {
+  for (const s of SETTINGS) {
+    const n = L(s).beats.map((b) => parseInt(b.name, 10));
+    assert.deepEqual([...new Set(n)], [1, 2, 3, 4, 5, 6, 7, 8, 9]);
+    assert.deepEqual(n, [...n].sort((a, b) => a - b));
+    const [first] = MARKS_66[s].pools.fly, road = all(s, 'floors').filter((f) => !f.thin && f.x1 <= first).sort((a, b) => a.x0 - b.x0);
+    let run = 0; road.forEach((f, i) => { run = i && road[i - 1].y === f.y ? run + f.x1 - f.x0 : f.x1 - f.x0; assert.ok(run <= 500, `${s}: ${run} px of flat road to x ${f.x1}`); });
+    const f = [L(s).spawn.x, ...all(s, 'flags').map((q) => q.x), L(s).exit.x].sort((a, b) => a - b);
+    f.slice(1).forEach((x, i) => assert.ok(x - f[i] <= 2300, `${s}: ${Math.round(x - f[i])} px from ${Math.round(f[i])} to the next flag`));
+  }
+});
+
+test('beat 4: one pool in two halves, a pod to each, and neither light touches the other or carries past the root between', () => {
+  for (const s of SETTINGS) {
+    const [a, b] = ['h1', 'h2'].map((id) => lights(s).find((l) => l.id === id)!), easy = s === 'easy', [r0, r1] = MARKS_66[s].roots.between;
+    assert.ok(lightReach(a, easy)[1] < r1 && lightReach(b, easy)[0] > r0, `${s}: each half ends at the root`);
+    const [p, q] = ['h1', 'h2'].map((id) => MARKS_66[s].pods[id]);
+    assert.ok(p.stand[1] >= MARKS_66[s].pools.halves[0] - 10 && q.stand[0] >= r0 && q.stand[1] <= r1, `${s}: he calls the one from the lip, the other from the root`);
+  }
+});
+
+test('whoever stops at the lip of a dark pool is heard: the place to stand runs to it', () => {
+  for (const s of SETTINGS) for (const [id, pool] of [['one', 'one'], ['h1', 'halves'], ['a', 'a'], ['b', 'b'], ['two', 'two']] as const) {
+    const [x0] = MARKS_66[s].pools[pool], { stand } = MARKS_66[s].pods[id];
+    assert.ok(stand[0] <= x0 - 100 && stand[1] >= x0 - 12, `${s}: '${id}' is heard from ${stand}, the lip is at ${x0}`);
+  }
+});
+
+test('nothing that teaches is flown over: a pool or a half with one pod is wider than his leaf carries; the living tree stands in the way of the last drop', () => {
+  for (const s of SETTINGS) {
+    const M = MARKS_66[s], wide = (k: string) => M.pools[k][1] - M.pools[k][0];
+    assert.ok(wide('one') > LEAF.high && wide('a') > LEAF.high);
+    for (const [w] of [[M.roots.between[0] - M.pools.halves[0]], [M.pools.halves[1] - M.roots.between[1]]]) assert.ok(w > LEAF.bank, `${s}: a half is ${w} px`);
+    assert.ok(M.pools.two[1] - M.roots.high[1] > LEAF.high);
+    const tree = all(s, 'clawRoots').find((r) => r.trunk && r.x0 > M.pools.go[0])!;
+    assert.ok(tree.trunk!.x0 > M.roots.last[1] && tree.trunk!.x1 < M.pools.go[1], `${s}: the trunk is between the last root and the bank`);
+  }
+});
+
+test('no light is a step, and every light on the water has somebody who holds it', () => {
+  for (const s of SETTINGS) {
+    const held = new Set([...L(s).beats.flatMap((b) => b.fireflies?.bunches ?? []).map((b) => b.light), ...lanterns(s).map((l) => l.light), ...L(s).beats.flatMap((b) => b.fireflies?.guides ?? []).flatMap((g) => g.stops.map((q) => q.light))]);
+    for (const l of lights(s)) assert.ok(held.has(l.id), `${s}: '${l.id}'`);
+    assert.equal(all(s, 'moons').length, 0);
+  }
+});
+
+test("Dot's feather lies in plain sight in the dark of beat 5, past the light and near enough to it to come back", () => {
+  for (const s of SETTINGS) {
+    const f = all(s, 'finds'); assert.deepEqual(f.map((q) => [q.id, (q as { plain?: true }).plain]), [['w6_pocket', true]]);
+    const [, edge] = lightReach(lights(s).find((l) => l.id === 'b')!, s === 'easy');
+    assert.ok(f[0].x - edge >= 30 && f[0].x - edge <= 90 && f[0].floor > WATER, `${s}: ${Math.round(f[0].x - edge)} px past the light`);
+  }
+});
+
+test('Easy is never harder: no water wider, as many flags, a heart by every flag on dry ground, fewer bunches on the crux', () => {
+  const wide = (s: Setting) => all(s, 'water').map((w) => w.x1 - w.x0);
+  wide('easy').forEach((w, i) => assert.ok(w <= wide('normal')[i], `water ${i}`));
+  assert.equal(all('easy', 'flags').length, all('normal', 'flags').length);
+  assert.ok(all('easy', 'hearts').length > all('normal', 'hearts').length + 9);
+  const crux = (s: Setting) => L(s).beats.flatMap((b) => b.fireflies?.bunches ?? []).filter((b) => b.dims).length;
+  assert.ok(crux('easy') < crux('normal'));
+});
+
+test("the game's own checks pass on both settings, and every petal can be picked", () => {
+  for (const s of SETTINGS) played(s, () => {
+    const st = generateStage(cfg(), s);
+    assert.deepEqual(validateStage(st).errors, [], s);
+    assert.deepEqual(pickupCheck(st), [], s);
+  });
+});
+
+test('planted: a bunch between over and under, and a pod too far back, are refused; a part of the level stands alone', () => {
+  const r = build66('normal', 4).layout;
+  assert.doesNotThrow(() => layDirect(cfg(), r, 'normal'));
+  const bunch = structuredClone(r) as DirectLayout, b = bunch.beats.flatMap((q) => (q.fireflies?.bunches ?? []) as Array<{ x: number; y: number; light?: string }>).find((q) => q.light === 'w1')!;
+  b.y = WATER - 60;
+  assert.throws(() => layDirect(cfg(), bunch, 'normal'), /nobody can tell/);
+  const back = structuredClone(r) as DirectLayout, l = back.beats.flatMap((q) => (q.fireflies?.lanterns ?? []) as Array<{ x: number; light?: string }>).find((q) => q.light === 'one')!;
+  l.x -= 200;
+  assert.throws(() => layDirect(cfg(), back, 'normal'), /back from the lip/);
+});
