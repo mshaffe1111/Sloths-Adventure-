@@ -1,0 +1,59 @@
+== 6-1 29a32c2b247e8bf26e8b4a1625443912816f929a
+{"stage":"6-1","bot":"child","setting":"normal","orient":"upright","wall":300,"end":"shrine","g":226.2,"x":28011,"exitX":28050,"lost":[],"hits":[],"rescues":0,"taps":22,"cardTaps":6,"pageErrors":0,"consoleErrors":0,"err":"","plats":[119,119],"endText":"STAGE CLEARED! Stage 6-1 · The Root Maze Normal NEW MEDALS Slow and steady! The sloth way, and it works. TIME 3:46 SCORE 4,850 BEST New! PETALS 39/86 HITS TAKEN"}
+  SAID STORY (Next): The roots of the Deep Mangrove stood up out of the water in a maze, and the sun only got in where they let it.
+  SAID STORY (Next): The water between them lay flat and gray. Rivers are kind when the Heartbloom is open. This one wasn't.
+  SAID STORY (Next): Water that flat has something under it.
+  SAID STORY (Next): Out of the gray, a spear rose, slowly. It turned to look at them. Then it sank again.
+  SAID STORY (Next): Did the water just look at us?
+  SAID STORY (Next): Somebody's holding it.
+  SAID STORY (Next): That's worse, that's so much worse, I'm fine, I've backed up about nine feet, I'm going to stay over here and be fine from a distance!
+  SAID STORY (Next): "Pokey, the Reaver eats lunch at noon. Do NOT meet him at noon." That's all it says. There's no second line. There's a stain.
+  SAID STORY (Next): What time is it?
+  SAID STORY (Next): Noon. It's noon. I can see the sun, right there, straight down through the roots. Pokey, it is directly overhead.
+  SAID 4.6s x401: DotThat's a lunch bell. Why is that a lunch bell.Tap here when you've read it. I'll wait!
+  SAID 38.7s x3725: DotCan't see the bottom? Somebody's in it.
+  SAID 46.2s x5132: DotRings first. Then otter. Rings first. I'm learning.
+  SAID 75s x9335: PokeyOh. I'm good at this.
+  SAID 92.8s x12129: DotUp, up, before the mangrove gets ideas.
+  SAID 109.1s x14067: DotHe's embarrassed. Don't look at him.
+  SAID 164.5s x19965: DotI could see the bottom. I can't see the bottom. Out! Out!
+  SAID 223.3s x27671: DotStill nine feet. They're just closer feet now.
+== 6-2 80c5ec50684956e3639b1d7cbc1ee186ee035fdb
+{"stage":"6-2","bot":"child","setting":"normal","orient":"upright","wall":256,"end":"shrine","g":223.4,"x":20354,"exitX":20392,"lost":[],"hits":[],"rescues":0,"taps":10,"cardTaps":10,"pageErrors":0,"consoleErrors":0,"err":"","plats":[110,110],"endText":"STAGE CLEARED! Stage 6-2 · Flat Water Normal NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 3:43 SCORE 9,650 BEST New! PETALS 60/90 HIT"}
+  SAID 2.8s x310: DotHold down on a pale root. Roll under!
+  SAID 10.1s x799: DotFlick up. Back on top.Tap here when you've read it. I'll wait!
+  SAID 18s x1526: DotKeep going. All the way around the end.Skip tips
+  SAID 29.6s x2571: DotWas that ours? It didn't come down.
+  SAID 45.4s x4546: DotHe's just walking. Under us. In step with us.
+  SAID 58.5s x6301: DotHe's hungry. Knock it in.
+  SAID 73.3s x7724: PokeyThat was close to my good foot.
+  SAID 79s x8438: DotHang still. He tucks his feet up.
+  SAID 99.7s x10044: DotThe gray doesn't scare me.
+  SAID 132.9s x13122: DotHe ate the last one. He wants another.
+  SAID 208.3s x19073: DotHe said excuse me. Why is that worse?
+== 6-3 b9025cfc4e1f1ca6f4102be4f27d071f5a9d7b67
+{"stage":"6-3","bot":"child","setting":"normal","orient":"upright","wall":203,"end":"shrine","g":171.5,"x":24489,"exitX":24454,"lost":[],"hits":[],"rescues":0,"taps":7,"cardTaps":7,"pageErrors":0,"consoleErrors":0,"err":"","plats":[115,115],"endText":"STAGE CLEARED! Stage 6-3 · Root to Root Normal NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 2:51 SCORE 8,700 BEST New! PETALS 44/74 H"}
+  SAID 6.9s x1067: PokeyThat rock yawned at me.
+  SAID 17.7s x2144: DotI'm not tired. I'm... haaah. Stop that!
+  SAID 25.7s x3486: DotHe'll hold you. He won't hold you long.
+  SAID 39s x5088: DotDown for the fish. Up to swallow.
+  SAID 50.7s x7257: DotNot the end with the teeth.Tap here when you've read it. I'll wait!
+  SAID 90.1s x13230: DotLow branch! Up and hang!Skip tips
+  SAID 120.6s x16397: DotIs that... are they RUNNING?
+  SAID 160s x22889: DotShe breathes in...
+  SAID 170s x24229: DotThere's always one who's late.
+== 6-4 76808c2f38c081c56db458822534d280a3199e29
+{"stage":"6-4","bot":"child","setting":"normal","orient":"upright","wall":232,"end":"shrine","g":194.6,"x":327,"exitX":290,"lost":[],"hits":[],"rescues":0,"taps":2,"cardTaps":2,"pageErrors":0,"consoleErrors":0,"err":"","plats":[115,115],"endText":"STAGE CLEARED! Stage 6-4 · Low Tide Normal NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 3:14 SCORE 4,900 BEST New! PETALS 36/80 HITS "}
+  SAID 3.4s x849: DotYou dig. I'll sit on this door. It's a very important door.Tap here when you've read it. I'll wait!
+  SAID 6.3s x1024: DotThat's mud, not a wall. Dig!
+  SAID 18s x2237: PokeySorry! Was this your wall?
+  SAID 125.3s x15286: PokeyI think I let the sea in.
+  SAID 163.2s x5302: PokeyIt's awake. Swim!
+  SAID 185.5s x539: DotLet's stay till it's dark.
+  SAID 194.6s x327: PokeyShe's waiting.
+== hearts, no pictures
+6-1 child normal 1 hearts lost 3 13289/1578@105 15410/1576@125 21770/1540@180
+6-2 child normal 1 shrine t 221 hearts lost 0 
+6-2 child normal 2 shrine t 204 hearts lost 0 
+6-3 child normal 1 shrine t 191 hearts lost 0 
+6-3 child normal 2 shrine t 203 hearts lost 0 
