@@ -15,6 +15,7 @@ import { RINGS_SKILL } from './ringsSkill.ts';
 import { LIGHT_SKILL } from './lightSkill.ts';
 import { LIGHT_TOYS } from '../../src/game/direct/waterLightHarness.ts';
 import { RINGS_TOYS } from '../../src/game/direct/ringsHarness.ts'; // (ENG-W6A)
+import { HERD_TOYS } from '../../src/game/direct/herdHarness.ts'; // (ENG-W6HERD)
 
 const arg = (k: string) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : undefined; };
 const [a, b] = (arg('--seeds') ?? '1-12').split('-').map(Number);
@@ -24,7 +25,7 @@ const input = (arg('--input') ?? 'fake') as CastInput, quiet = process.argv.incl
 if (process.argv.includes('--norings')) RINGS_SKILL.on = false;
 if (process.argv.includes('--nolight')) LIGHT_SKILL.on = false;
 let lines = 0, passes = 0, clean = 0, backs = 0;
-for (const [id, lay] of [...SWIM_TOYS, ...RINGS_TOYS, ...LIGHT_TOYS]) {
+for (const [id, lay] of [...SWIM_TOYS, ...RINGS_TOYS, ...LIGHT_TOYS, ...HERD_TOYS /* (ENG-W6HERD) */]) {
   if (only && !only.includes(id)) continue;
   DIRECT_LEVELS[id] = { id, layouts: [{ normal: lay('normal'), easy: lay('easy') }] };
   const sum: Record<string, { runs: number; pass: number; clean: number; times: number[] }> = {};

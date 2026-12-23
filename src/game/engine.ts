@@ -6890,7 +6890,7 @@ export class GameEngine {
       return false;
     }
     // (a soldiers' line has no ledge under its end: he holds on there, hanging is his rest; only a jump or Down lets go, 4-4)
-    if (atEnd && dir !== 0 && rope.look !== 'line' && ((dir < 0 && p.x <= rope.x0) || (dir > 0 && p.x >= rope.x1))) {
+    if (atEnd && dir !== 0 && rope.look !== 'line' && !rope.held /* (ENG-W6HERD) */ && ((dir < 0 && p.x <= rope.x0) || (dir > 0 && p.x >= rope.x1))) {
       // walked off the end: he lets go over the ledge and lands on it
       off(dir * 90, 0, 0.3);
       p.jumpsLeft = 2;

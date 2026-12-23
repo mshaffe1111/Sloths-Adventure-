@@ -1,0 +1,151 @@
+/**
+ * THE NEIGHBOURS' STAND-INS (ENG-W6HERD): one sheet, one frame list, until ART-W6 paints them. The turtle, the caiman and the heron are cut from
+ * Matt's own painted atlases already in the game; the manatee and her calf, which nobody has painted yet, are drawn here.
+ *   node tools/art/neighbours/standins.mjs   writes src/assets/w6/neighbours.webp and src/game/neighboursAtlasData.ts
+ * A painted frame drops in by its name: the same name, its own rect, `w` its width in the game (px, Pokey stands 89), (ax, ay) the point of it (game px)
+ * that lies on the middle of the back's floor.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+const { chromium } = createRequire(import.meta.url)('playwright');
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
+const url = (f) => `data:image/webp;base64,${fs.readFileSync(path.join(root, f)).toString('base64')}`;
+const src = { turtle: url('src/assets/enemies/turtle-atlas.webp'), caiman: url('src/assets/enemies/caiman-atlas.webp'), w2: url('src/assets/props/w2-props.webp') };
+const browser = await chromium.launch();
+const page = await browser.newPage();
+const out = await page.evaluate(async (src) => {
+  const D = 2, TAU = Math.PI * 2, img = {};
+  for (const k of Object.keys(src)) { const i = new Image(); i.src = src[k]; await i.decode(); img[k] = i; }
+  const INK = '#2a2620';
+  /** a sea cow, facing right; `s` her size, `baby`: a big head and big eyes on a small body. `face`: calm, blink, half, wide, chew */
+  const cow = (g, face, baby) => {
+    const skin = baby ? '#a9b0ad' : '#8d9896', dark = baby ? '#87908e' : '#6c7775', pale = baby ? '#cfd3cd' : '#b9c0ba';
+    const body = () => {
+      g.beginPath(); g.moveTo(34, 122); g.bezierCurveTo(48, 84, 66, 44, 108, 41); g.lineTo(238, 40); g.bezierCurveTo(262, 42, 276, 58, 282, 84); g.bezierCurveTo(286, 122, 258, 150, 204, 156); g.bezierCurveTo(140, 162, 82, 152, 34, 134); g.closePath();
+    };
+    g.lineJoin = g.lineCap = 'round';
+    // the tail: one broad paddle
+    g.beginPath(); g.moveTo(44, 124); g.bezierCurveTo(26, 104, 4, 104, 3, 122); g.bezierCurveTo(2, 142, 26, 146, 46, 134); g.closePath(); g.fillStyle = dark; g.fill(); g.strokeStyle = INK; g.lineWidth = 3; g.stroke();
+    body(); g.fillStyle = skin; g.fill();
+    g.save(); body(); g.clip();
+    const sh = g.createLinearGradient(0, 40, 0, 158); sh.addColorStop(0, 'rgba(255,255,255,0.22)'); sh.addColorStop(0.3, 'rgba(255,255,255,0)'); sh.addColorStop(1, 'rgba(30,40,46,0.42)'); g.fillStyle = sh; g.fillRect(0, 0, 340, 200);
+    // soft folds
+    g.strokeStyle = 'rgba(40,46,46,0.32)'; g.lineWidth = 2; for (const [x, a] of [[96, 0], [148, 4], [204, 2], [246, -4]]) { g.beginPath(); g.moveTo(x, 78 + a); g.quadraticCurveTo(x - 9, 100, x - 3, 126); g.stroke(); }
+    g.fillStyle = 'rgba(255,255,255,0.16)'; for (const [x, y, r] of [[128, 92, 7], [182, 108, 9], [222, 86, 6], [88, 116, 6]]) { g.beginPath(); g.ellipse(x, y, r * 1.5, r, 0, 0, TAU); g.fill(); }
+    g.restore();
+    body(); g.strokeStyle = INK; g.lineWidth = 3.2; g.stroke();
+    // the moss on her back: where he stands
+    const moss = () => {
+      g.beginPath(); g.moveTo(84, 54);
+      const n = 15; for (let i = 0; i <= n; i++) { const x = 88 + (i / n) * 162, y = (i % 2 ? 35 : 39) + (i === 0 || i === n ? 5 : 0); g.quadraticCurveTo(x - 6, y - 3, x, y); }
+      g.quadraticCurveTo(258, 48, 250, 54); g.quadraticCurveTo(240, 64, 228, 54); g.quadraticCurveTo(212, 68, 196, 53); g.quadraticCurveTo(176, 63, 160, 53); g.quadraticCurveTo(140, 68, 124, 53); g.quadraticCurveTo(104, 64, 84, 54); g.closePath();
+    };
+    moss(); g.fillStyle = '#6f9a45'; g.fill(); g.strokeStyle = INK; g.lineWidth = 2.6; g.stroke();
+    g.save(); moss(); g.clip(); g.fillStyle = '#93bb58'; g.fillRect(80, 30, 180, 13); g.fillStyle = 'rgba(40,66,28,0.35)'; for (let i = 0; i < 9; i++) { g.beginPath(); g.ellipse(98 + i * 18, 55, 7, 4, 0, 0, TAU); g.fill(); } g.restore();
+    // the flipper
+    g.beginPath(); g.moveTo(214, 118); g.bezierCurveTo(228, 132, 236, 150, 226, 166); g.bezierCurveTo(212, 172, 198, 152, 194, 128); g.closePath(); g.fillStyle = dark; g.fill(); g.lineWidth = 2.8; g.stroke();
+    // the head
+    const hs = baby ? 1.28 : 1, hx = baby ? 276 : 280, hy = baby ? 56 : 60;
+    g.save(); g.translate(hx, hy); g.scale(hs, hs);
+    const wide = face === 'wide' ? 1 : face === 'half' ? 0.5 : 0, up = -10 * wide;
+    const head = () => { g.beginPath(); g.moveTo(-30, 18); g.bezierCurveTo(-34, -18, -14, -36 + up, 8, -34 + up); g.bezierCurveTo(26, -32 + up, 34, -18 + up, 42, -6 + up); g.bezierCurveTo(50, 8 + up, 46, 20 + up * 0.4, 34, 24); g.bezierCurveTo(14, 34 + 14 * wide, -16, 38, -30, 18); g.closePath(); };
+    head(); g.fillStyle = skin; g.fill();
+    g.save(); head(); g.clip(); const hg = g.createLinearGradient(0, -36, 0, 36); hg.addColorStop(0, 'rgba(255,255,255,0.28)'); hg.addColorStop(0.45, 'rgba(255,255,255,0)'); hg.addColorStop(1, 'rgba(30,40,46,0.35)'); g.fillStyle = hg; g.fillRect(-60, -60, 130, 120); g.restore();
+    head(); g.strokeStyle = INK; g.lineWidth = 3.2 / hs; g.stroke();
+    // (no seam where the head meets the neck)
+    g.fillStyle = skin; g.beginPath(); g.ellipse(-24, 6, 12, 18, 0.2, 0, TAU); g.fill();
+    // the muzzle: two soft jowls, whiskers
+    if (wide) {
+      g.beginPath(); g.ellipse(27, 8 - 2 * wide, 13 + 4 * wide, 8 + 15 * wide, -0.25, 0, TAU); g.fillStyle = '#5a2b33'; g.fill(); g.lineWidth = 2.8 / hs; g.stroke();
+      g.save(); g.beginPath(); g.ellipse(27, 8 - 2 * wide, 12 + 4 * wide, 7 + 15 * wide, -0.25, 0, TAU); g.clip(); g.fillStyle = '#d9808a'; g.beginPath(); g.ellipse(24, 20 + 6 * wide, 12, 9, -0.2, 0, TAU); g.fill(); g.restore();
+      g.beginPath(); g.ellipse(33, -12 - 9 * wide, 14, 8, 0.3, 0, TAU); g.fillStyle = pale; g.fill(); g.lineWidth = 2.6 / hs; g.stroke();
+    } else {
+      const drop = face === 'chew' ? 3 : 0;
+      g.beginPath(); g.ellipse(27, 15 + drop, 15, 9, 0.1, 0, TAU); g.fillStyle = dark; g.fill(); g.lineWidth = 2.4 / hs; g.stroke();
+      g.beginPath(); g.ellipse(31, 5, 18, 13, 0.16, 0, TAU); g.fillStyle = pale; g.fill(); g.lineWidth = 2.8 / hs; g.stroke();
+      g.beginPath(); g.moveTo(14, 13); g.quadraticCurveTo(8, 15, 5, 9); g.stroke();
+    }
+    g.fillStyle = INK; for (const [x, y] of [[41, -3], [34, -5]]) { g.beginPath(); g.ellipse(x, y + up * 1.1, 2.4, 1.6, 0.4, 0, TAU); g.fill(); }
+    if (!wide) { g.fillStyle = 'rgba(42,38,32,0.7)'; for (const [x, y] of [[24, 8], [30, 11], [37, 10], [28, 4]]) { g.beginPath(); g.arc(x, y, 1.1, 0, TAU); g.fill(); } }
+    // the eye: small, and kind
+    const ex = 6, ey = -9 + up * 0.7, er = baby ? 5.6 : 4.4;
+    if (face === 'calm' || face === 'chew') { g.fillStyle = '#1d1712'; g.beginPath(); g.arc(ex, ey, er, 0, TAU); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(ex + 1.6, ey - 1.7, er * 0.38, 0, TAU); g.fill(); g.strokeStyle = INK; g.lineWidth = 2; g.beginPath(); g.moveTo(ex - 7, ey - 6); g.quadraticCurveTo(ex, ey - 10, ex + 6, ey - 7); g.stroke(); }
+    else { g.strokeStyle = INK; g.lineWidth = 2.6; g.beginPath(); g.arc(ex, ey - 2, er + 1, 0.25, Math.PI - 0.25); g.stroke(); }
+    g.fillStyle = 'rgba(224,140,130,0.4)'; g.beginPath(); g.ellipse(ex - 6, ey + 13, 7, 4.5, 0, 0, TAU); g.fill();
+    g.restore();
+  };
+  const cut = (g, sheet, f, k, dx = 0, dy = 0) => g.drawImage(img[sheet], f[0], f[1], f[2], f[3], dx, dy, f[2] * k, f[3] * k);
+  const poly = (g, pts) => { g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); };
+  // a turtle: Matt's snapper, asleep in the sun (its cross eye shut), and its open mouth as a yawn
+  const TK = 0.68;
+  const turtle = (yawn) => (g) => {
+    if (yawn) { cut(g, 'turtle', [507, 190, 265, 218], TK); return; }
+    cut(g, 'turtle', [288, 412, 234, 161], TK);
+    g.fillStyle = '#6f8070'; g.beginPath(); g.ellipse(174 * TK, 92 * TK, 12, 8.5, 0.15, 0, TAU); g.fill();
+    g.strokeStyle = INK; g.lineWidth = 2.4; g.lineCap = 'round'; g.beginPath(); g.arc(174 * TK, 88 * TK, 7, 0.3, Math.PI - 0.3); g.stroke();
+  };
+  // a caiman: Matt's, asleep; basking, its mouth a little open; and wide, the same head with its upper jaw swung up
+  const CK = 1.12, REST = [0, 395, 230, 56], BASK = [655, 188, 225, 61];
+  const lid = (g, x, y) => { g.fillStyle = '#7f7d38'; g.beginPath(); g.ellipse(x, y, 6.2, 5.6, 0, 0, TAU); g.fill(); g.strokeStyle = INK; g.lineWidth = 2; g.lineCap = 'round'; g.beginPath(); g.arc(x, y - 1.5, 5, 0.3, Math.PI - 0.3); g.stroke(); };
+  const caiman = (open) => (g) => {
+    if (!open) { g.save(); g.translate(0, 30); cut(g, 'caiman', REST, CK); g.restore(); return; }
+    g.save(); g.translate(0, 26); g.scale(CK, CK);
+    const jaw = [[161, 3], [168, -2], [180, -2], [227, -2], [227, 12], [206, 23], [190, 24], [174, 25], [163, 17]], hinge = [168, 22];
+    g.save(); g.beginPath(); g.rect(-5, -30, 260, 120); jaw.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.clip('evenodd'); g.drawImage(img.caiman, ...BASK, 0, 0, 225, 61); g.restore();
+    const a = open === 2 ? -0.62 : -0.1;
+    // the inside of the mouth between the jaws
+    if (open === 2) { g.fillStyle = '#7d2f38'; g.strokeStyle = INK; g.lineWidth = 1.6; g.beginPath(); g.moveTo(168, 14); g.quadraticCurveTo(180, 2, 204, -6); g.quadraticCurveTo(194, 14, 208, 36); g.lineTo(176, 33); g.closePath(); g.fill(); g.stroke(); g.fillStyle = '#d6838a'; g.beginPath(); g.ellipse(188, 31, 13, 4.5, 0.15, 0, TAU); g.fill(); }
+    g.save(); g.translate(...hinge); g.rotate(a); g.translate(-hinge[0], -hinge[1]); poly(g, jaw); g.clip(); g.drawImage(img.caiman, ...BASK, 0, 0, 225, 61); g.restore();
+    const e = [176, 13], r = [hinge[0] + Math.cos(a) * (e[0] - hinge[0]) - Math.sin(a) * (e[1] - hinge[1]), hinge[1] + Math.sin(a) * (e[0] - hinge[0]) + Math.cos(a) * (e[1] - hinge[1])];
+    lid(g, ...r);
+    g.restore();
+  };
+  // a heron: Matt's, its body on its leg, and its head alone; the neck between them is drawn as it bends (neighboursArt.ts)
+  const HK = 0.66, LOOK = [1099, 2170, 242, 422];
+  const heronBody = (g) => {
+    g.save(); g.translate(-70 * HK, -128 * HK);
+    // the leg goes on down into the water
+    g.strokeStyle = INK; g.lineWidth = 8; g.lineCap = 'round'; for (const x of [150, 170]) { g.beginPath(); g.moveTo(x * HK, 280 * HK); g.lineTo((x - 5) * HK, 430 * HK); g.stroke(); } g.strokeStyle = '#d8c078'; g.lineWidth = 4.6; for (const x of [150, 170]) { g.beginPath(); g.moveTo(x * HK, 280 * HK); g.lineTo((x - 5) * HK, 430 * HK); g.stroke(); }
+    g.save(); g.scale(HK, HK); poly(g, [[78, 158], [92, 140], [112, 138], [132, 138], [222, 220], [222, 312], [168, 268], [120, 274], [92, 226]]); g.clip(); g.drawImage(img.w2, ...LOOK, 0, 0, 242, 422); g.restore();
+    g.restore();
+  };
+  const heronHead = (open) => (g) => {
+    g.save(); g.scale(HK, HK); g.translate(0, 12);
+    const head = [[-4, 16], [44, 6], [62, 6], [74, -4], [126, -4], [126, 42], [104, 34], [104, 46], [82, 46], [80, 34], [66, 33], [-4, 33]];
+    if (open) { g.fillStyle = '#7d2f38'; g.strokeStyle = INK; g.lineWidth = 2; g.beginPath(); g.moveTo(66, 26); g.lineTo(18, 24); g.lineTo(26, 44); g.lineTo(64, 34); g.closePath(); g.fill(); g.fillStyle = '#e0a34a'; g.beginPath(); g.moveTo(68, 32); g.lineTo(18, 50); g.lineTo(62, 40); g.closePath(); g.fill(); g.stroke(); }
+    g.save(); if (open) { g.translate(70, 24); g.rotate(0.22); g.translate(-70, -24); } poly(g, head); g.clip(); g.drawImage(img.w2, ...LOOK, 0, 0, 242, 422); g.restore();
+    g.restore();
+  };
+  const F = {};
+  const add = (name, w, h, ax, ay, paint, what) => { F[name] = { w, h, ax, ay, paint, what }; };
+  const faces = { calm: 'awake, kind', blink: 'eyes shut (a blink, asleep, going under)', half: 'the yawn beginning', wide: 'the yawn, wide', chew: 'chewing' };
+  for (const [f, what] of Object.entries(faces)) add(`manatee-${f}`, 336, 176, 168, 40, (g) => cow(g, f, false), what);
+  const CS = 0.64;
+  for (const [f, what] of Object.entries(faces)) if (f !== 'chew') add(`calf-${f}`, Math.ceil(344 * CS), Math.ceil(176 * CS), 168 * CS, 40 * CS, (g) => { g.scale(CS, CS); cow(g, f, true); }, what);
+  add('turtle-calm', 160, 110, 80, 10, turtle(false), 'asleep in the sun, its shell flat enough to stand on');
+  add('turtle-wide', 181, 149, 72, 31, turtle(true), 'the yawn, wide');
+  add('caiman-calm', 258, 94, 120, 44, caiman(0), 'asleep, its mouth shut: all of it is a floor');
+  add('caiman-half', 262, 96, 120, 40, caiman(1), 'its mouth opening');
+  add('caiman-wide', 262, 96, 120, 40, caiman(2), 'the yawn: its upper jaw straight up, nothing there to stand on');
+  add('heron-body', 104, 200, 14, 14, heronBody, 'its body and legs, no neck: (ax, ay) is where the neck begins');
+  add('heron-calm', 86, 40, 42, 8, heronHead(false), 'its head and bill, seen from the side, looking left; the crown is the floor');
+  add('heron-wide', 86, 46, 42, 8, heronHead(true), 'its yawn');
+  // packed in rows
+  const W = 2048, P = 4, pos = {}; let x = 0, y = 0, row = 0;
+  for (const [n, f] of Object.entries(F).sort((a, b) => b[1].h - a[1].h)) { const w = Math.ceil(f.w * D), h = Math.ceil(f.h * D); if (x + w > W) { x = 0; y += row + P; row = 0; } pos[n] = { x, y, w, h }; x += w + P; row = Math.max(row, h); }
+  const c = document.createElement('canvas'); c.width = W; c.height = y + row; const g = c.getContext('2d'); g.imageSmoothingQuality = 'high';
+  const data = {};
+  for (const [n, f] of Object.entries(F)) { const p = pos[n]; g.save(); g.translate(p.x, p.y); g.beginPath(); g.rect(0, 0, p.w, p.h); g.clip(); g.scale(D, D); f.paint(g); g.restore(); data[n] = { x: p.x, y: p.y, w: p.w, h: p.h, gw: f.w, ax: +f.ax.toFixed(1), ay: +f.ay.toFixed(1), what: f.what }; }
+  return { png: c.toDataURL('image/png'), data, size: [c.width, c.height] };
+}, src);
+await browser.close();
+const png = path.join(process.env.TMPDIR || '/tmp', `neighbours-${process.pid}.png`), webp = path.join(root, 'src/assets/w6/neighbours.webp');
+fs.writeFileSync(png, Buffer.from(out.png.split(',')[1], 'base64'));
+execFileSync('python3', ['-c', 'import sys; from PIL import Image; Image.open(sys.argv[1]).save(sys.argv[2], quality=88, method=6)', png, webp]);
+fs.unlinkSync(png);
+const rows = Object.entries(out.data).map(([n, f]) => `  '${n}': ${JSON.stringify(f).replace(/"([a-z]+)":/g, '$1: ').replace(/"/g, "'").replace(/,(?=[a-z])/g, ', ')},`).join('\n');
+fs.writeFileSync(path.join(root, 'src/game/neighboursAtlasData.ts'), `/** STAND-INS, made by tools/art/neighbours/standins.mjs (ENG-W6HERD): the neighbours' one sheet. Everybody looks right but the heron, who looks left.\n *  x, y, w, h: the frame on the sheet; gw: how wide it is drawn (game px, Pokey stands 89); (ax, ay): the point of it, in game px, on the middle of the back's floor */\nexport const NEIGHBOUR_FRAMES = {\n${rows}\n} as const;\nexport type NeighbourFrame = keyof typeof NEIGHBOUR_FRAMES;\n`);
+console.log(out.size, fs.statSync(webp).size);
