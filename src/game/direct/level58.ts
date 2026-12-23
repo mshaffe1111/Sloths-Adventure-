@@ -312,7 +312,7 @@ export function build58(s: Setting): { layout: DirectLayout; marks: Marks58 } {
   const top = GREAT - up * (n - 1);
   // (a broad bank, a screen of it past the door: the door stands in the middle of the picture, clear of the corner's button)
   road(260, top, 90); petal(x - 240, top); // (it stands a step down in the lantern light: he comes to it from above, so its flower is clear of the bar at the top, held sideways)
-  road(280, top - 50); const door = x + 60, doorY = top + 10; road(740, doorY);
+  road(280, top - 50); const door = x + 95, doorY = top + 10; road(740, doorY);
 
   // (Easy: a heart by every flag, on the side of it no petal floats)
   const petals = beats.flatMap((q) => q.petals ?? []) as Row[];
