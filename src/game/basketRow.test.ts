@@ -8,19 +8,20 @@ import { RealPlay, withFixtureConfig, type Pad } from './realPlay.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { layDirect, type DirectLayout } from './direct/lay.ts';
 import { threadFixtureConfig, threadFixtureFor, threadFixtureLevel } from './threadFixtureStage.ts';
-import { basketRow, lunchToyLayout, LUNCH_TOY, QUEUE_TOY, queueRow, queueToyLayout } from './direct/basketHarness.ts';
-import { BASKET, BASKET_BROKE, BASKET_CAUGHT, BASKET_IN, BASKET_LOOKED, feetOf, LOOK, lookTimes, NEAR, queueNeeds, SITTER_SEEN, spearTimes, type LunchRow } from './basketRow.ts';
+import { basketRow, CRUX_TOY, cruxRow, cruxToyLayout, lunchToyLayout, LUNCH_TOY, QUEUE_TOY, queueRow, queueToyLayout } from './direct/basketHarness.ts';
+import { BASKET, BASKET_BROKE, BASKET_CAUGHT, BASKET_IN, BASKET_LOOKED, feetOf, floorUnder, LOOK, lookTimes, NEAR, queueNeeds, shuffleEnd, SITTER_SEEN, spearTimes, type LunchRow } from './basketRow.ts';
 import { BASKET_FRAMES, paintBasket, type BasketFrame } from './basketArt.ts';
 import { APART } from './ringsUp.ts';
 import { PHYS } from './physics.ts';
 import { setDifficulty } from './difficulty.ts';
 import { validateStage } from './levelCheck.ts';
 import type { BasketPiece } from './pieces/basketPiece.ts';
+import type { PieceHost } from './stagePiece.types.ts';
 import { castRun } from '../../tools/inspect/castBots.ts';
 import { BASKET_SKILL } from '../../tools/inspect/basketSkill.ts';
 
 type Setting = 'normal' | 'easy';
-const BOTH = ['normal', 'easy'] as const, LAYS = { [LUNCH_TOY]: lunchToyLayout, [QUEUE_TOY]: queueToyLayout } as Record<string, (s: Setting) => DirectLayout>;
+const BOTH = ['normal', 'easy'] as const, LAYS = { [LUNCH_TOY]: lunchToyLayout, [QUEUE_TOY]: queueToyLayout, [CRUX_TOY]: cruxToyLayout } as Record<string, (s: Setting) => DirectLayout>;
 function onToy<T>(id: string, fn: () => T): T {
   DIRECT_LEVELS[id] = { id, layouts: [{ normal: LAYS[id]('normal'), easy: LAYS[id]('easy') }] };
   try { return withFixtureConfig(threadFixtureLevel(id), fn); } finally { delete DIRECT_LEVELS[id]; }
@@ -314,6 +315,139 @@ test('past the line his basket comes to bits: he is out, nobody looks again, and
   });
 });
 
+test('NOBODY COMES BACK WHERE HE CANNOT WIN: anywhere inside a watched stretch he has a basket on, no look starts until he has moved, and he plays on from there', () => {
+  for (const s of BOTH) for (const id of [LUNCH_TOY, QUEUE_TOY, CRUX_TOY]) {
+    setDifficulty(s);
+    onToy(id, () => {
+      const rows = piece(new RealPlay(id, 1)).rows.map((q) => q.row);
+      for (const [i, w] of rows.entries()) for (let x = w.x0; x < (w.breaks ?? w.x1) - 20; x += 97) {
+        const at = floorUnder(layDirect(threadFixtureLevel(id), LAYS[id](s), s).platforms, x, w.floor - 60, 200);
+        if (!at || w.queue && x < w.queue.x1) continue;
+        const r = new RealPlay(id, 1), k = piece(r), n = k.rows[i], hp = r.p.hp;
+        r.safe = false;
+        // (as any set-back does it: he is moved, then every piece is told)
+        put(r, x, at.y); r.p.grounded = true; k.respawn((r.e as unknown as { pieceHost: PieceHost }).pieceHost);
+        assert.ok(k.worn, `${id} ${s} x ${x}: a basket on`);
+        run(r, 12);
+        assert.ok(k.worn && !k.caught && Number.isNaN(n.clock) && r.p.hp === hp, `${id} ${s} x ${x}: he may stand there as long as he likes`);
+        const from = r.p.x; let caught = false;
+        for (let i = 0; i < 12 * 30 && r.p.x < w.x1; i++) { r.frame(n.phase === 'free' ? { right: true } : {}); caught ||= !!k.caught; }
+        assert.ok(!caught && (r.p.x > from + 60 || n.done || r.p.x >= shuffleEnd(r.platforms, r.p.x, r.p.y, 1, w.x1).x - 12), `${id} ${s} x ${x}: and shuffles on, or is at the lip he hops from (${Math.round(r.p.x - from)} px)`);
+      }
+    });
+  }
+});
+
+test('a lid that has broken stays broken for him who falls in just past it (gray puts him back inside the stretch); from before the row it is whole again', () => {
+  for (const s of BOTH) {
+    setDifficulty(s);
+    onToy(QUEUE_TOY, () => {
+      const T = queueRow(s), r = worn(QUEUE_TOY, T.basket), k = piece(r), n = k.rows[0], host = (r.e as unknown as { pieceHost: PieceHost }).pieceHost;
+      till(r, () => r.p.x > T.q.x0 - 40, { right: true });
+      put(r, T.breaks - 60, T.q.floor - 6);
+      till(r, () => n.done, { right: true });
+      put(r, T.breaks + 40, T.q.floor); r.p.grounded = true; k.respawn(host);
+      assert.ok(n.done && !k.worn && k.baskets.filter((b) => b.row === 0 && b.gone).length === 1, s);
+      run(r, 1, { left: true }); run(r, 12);
+      assert.ok(!k.caught && n.phase === 'free', `${s}: nobody looks at him again`);
+      put(r, T.basket - 300, 764); r.p.grounded = true; k.respawn(host);
+      assert.ok(!n.done && k.baskets.every((b) => !b.gone && b.x === b.home.x), `${s}: back before it, all there to be played`);
+    });
+  }
+});
+
+test('whose line it is (story Otter): nobody before the first ears; then the one whose ears are up, and he still after his look; one face, on him; the sitter on his stump', () => {
+  setDifficulty('normal');
+  onToy(LUNCH_TOY, () => {
+    const T = basketRow('normal'), r = worn(LUNCH_TOY, T.b.basket), k = piece(r), n = k.rows[1], saw = new Set<number>();
+    assert.equal(k.guideThings.length, 0);
+    const see = () => {
+      if (n.who < 0) return void assert.equal(k.guideThings.length, 0);
+      const o = n.row.otters[n.who], [f] = k.guideThings; saw.add(n.who);
+      assert.ok(k.guideThings.length === 1 && f.kind === 'otter' && f.x === o.x && f.y < feetOf(o, o.floor ?? n.row.floor) - 40);
+    };
+    for (let i = 0; i < 540; i++) { r.frame(n.phase === 'free' ? { right: true } : {}); see(); }
+    assert.ok(saw.size > 1, 'by turns');
+    put(r, T.b.x1 + 700, T.c.low); run(r, 0.5);
+    assert.equal(k.guideThings.length, 0, 'far on, nobody of theirs speaks');
+  });
+  onToy(QUEUE_TOY, () => {
+    const T = queueRow('normal'), r = new RealPlay(QUEUE_TOY, 1), k = piece(r); r.safe = false; put(r, T.roots[0].x1 - 60, 770);
+    let sat = 0; run(r, 8, {}, () => { const on = k.sitters[0].phase === 'sit'; assert.equal(k.guideThings.length, on ? 1 : 0); if (on) sat++; });
+    assert.ok(sat > 10);
+  });
+});
+
+test('caughtSay: the otter who catches him says it, the first time on the level, once a play, whichever stretch that is', () => {
+  setDifficulty('normal');
+  const text = "This one's off.", lay = (s: Setting): DirectLayout => { const L = lunchToyLayout(s); return { ...L, beats: L.beats.map((b) => ({ ...b, lunch: b.lunch?.map((w) => ({ ...w, caughtSay: text })) })) }; };
+  const was = LAYS[LUNCH_TOY]; LAYS[LUNCH_TOY] = lay;
+  try {
+    for (const first of [1, 2]) onToy(LUNCH_TOY, () => {
+      const r = new RealPlay(LUNCH_TOY, 1), k = piece(r), his = () => r.said.filter((l) => l.text === text);
+      r.safe = false;
+      for (const i of [first, first, first === 1 ? 2 : 1]) {
+        const w = k.rows[i].row, before = his().length, y = w.floor;
+        put(r, w.x0 + 60, y - 4); r.p.invincibleTimer = 0;
+        till(r, () => !!k.caught, {}, 20);
+        const o = w.otters[k.caught!.who];
+        assert.ok(k.guideThings.length === 1 && k.guideThings[0].x === o.x, 'he is the one who speaks');
+        run(r, 2.5);
+        assert.equal(his().length, before === 0 ? 1 : before, `stretch ${i}, first ${first}`);
+      }
+      assert.deepEqual(his().map((l) => l.o?.who), ['Otter']);
+    });
+    // (not read, as when Dot's card is up over his: it goes with the put-back, and is his to say at the next catch, twice in all, and the catch is long no more)
+    onToy(LUNCH_TOY, () => {
+      const r = new RealPlay(LUNCH_TOY, 1), k = piece(r), w = k.rows[1].row, long: number[] = [];
+      r.safe = false; k.heard = () => {};
+      for (let n = 1; n <= 3; n++) {
+        put(r, w.x0 + 60, w.floor - 4); till(r, () => !!k.caught, {}, 20);
+        let t = 0; till(r, () => { t += 1 / 30; return !k.caught; }, {}, 5); long.push(t);
+        assert.equal(r.passed.filter((q) => q.text === text).length, Math.min(n, 2), 'his card goes as he is put back');
+      }
+      assert.equal(r.said.filter((l) => l.text === text).length, 2);
+      assert.ok(Math.abs(long[0] - 2.6) < 0.15 && Math.abs(long[1] - 2.6) < 0.15 && Math.abs(long[2] - 1) < 0.15, long.join(' '));
+    });
+    onToy(LUNCH_TOY, () => { const r = new RealPlay(LUNCH_TOY, 1); run(r, 6, { right: true }); assert.ok(!piece(r).caught); assert.equal(r.said.filter((l) => l.text === text).length, 0, 'not caught: never said'); });
+  } finally { LAYS[LUNCH_TOY] = was; }
+});
+
+test("eats 'far' (6-5's crux): the spear is at the end ahead, each bite draws the line and him one raft toward it, and it takes him there if he only stands", () => {
+  for (const s of BOTH) {
+    setDifficulty(s);
+    onToy(CRUX_TOY, () => {
+      const T = cruxRow(s), r = worn(CRUX_TOY, T.basket), k = piece(r), n = k.rows[0], hp = r.p.hp, at: number[] = [];
+      till(r, () => r.p.x > T.q.x0 + 30, { right: true });
+      let bites = n.bites, hit = NaN;
+      for (let i = 0; i < 30 * 60 && Number.isNaN(hit); i++) { const was = r.p.x; r.frame({}); if (n.bites !== bites) { bites = n.bites; at.push(r.p.x); } if (r.p.hp < hp || r.p.x < T.q.x0) hit = was; }
+      for (const [i, x] of at.entries()) if (i && x < T.q.x1 - 15) assert.ok(Math.abs(x - at[i - 1] - 130) < 1.5, `${s}: bite ${i} took him ${x - at[i - 1]} px on`);
+      assert.ok(at.length >= 5 && hit > T.q.x1 - 130 - 10 && hit < T.q.x1, `${s}: speared at x ${hit}, the front raft ${T.q.x1 - 130}-${T.q.x1}, after ${at.length} bites`);
+      run(r, 2);
+      assert.ok(r.p.x < T.q.x0 && r.p.hp === (s === 'easy' ? hp : hp - 1), `${s}: back on the ground he boarded from`);
+    });
+    onToy(CRUX_TOY, () => {
+      // (one raft short of the front as it bites: untouched, and from there he can go back along the line)
+      const T = cruxRow(s), r = worn(CRUX_TOY, T.basket), k = piece(r), n = k.rows[0], hp = r.p.hp;
+      till(r, () => r.p.x > T.q.x0 + 30, { right: true }); put(r, T.q.x1 - 200, T.q.floor); r.p.grounded = true;
+      till(r, () => k.spear(n).phase === 'rise' || k.spear(n).phase === 'hang'); run(r, 0.5);
+      assert.equal(r.p.hp, hp, s);
+      const from = r.p.x; let far = from;
+      for (let i = 0; i < 14 * 30; i++) { r.frame(n.phase === 'free' ? { left: true } : {}); far = Math.min(far, r.p.x); }
+      assert.ok(far < from - 260 && r.p.hp === hp, `${s}: he can always go back (${Math.round(from - far)} px)`);
+    });
+  }
+});
+test("eats 'far': the rows that cannot be got through throw, in words", () => {
+  const T = cruxRow('normal'), bad = (f: (L: DirectLayout) => void, say: RegExp) => { const L = structuredClone(cruxToyLayout('normal')); f(L); assert.throws(() => layDirect(threadFixtureLevel(CRUX_TOY), L, 'normal'), say); };
+  const bough = (L: DirectLayout) => L.beats[0].floors!.find((q) => q.thin)!;
+  bad((L) => { L.beats[0].floors = L.beats[0].floors!.filter((q) => !q.thin); L.beats[0].lunch![0].at = [L.beats[0].lunch![0].at[0], L.beats[0].lunch![0].at[2]]; }, /no floor 130 to 175 px over it to get up onto/);
+  bad((L) => { Object.assign(bough(L), { thin: 60, hung: undefined }); }, /leaves 86 px under it: 104, or his basket does not pass/);
+  bad((L) => { bough(L).x1 = T.q.x1 - 60; }, /over the spear: at most x/);
+  bad((L) => { bough(L).x1 = T.q.x1 - 230; }, /is 230 px: 170 at most, or he comes down where the spear does/);
+  bad((L) => { L.beats[0].lunch![0].at = [L.beats[0].lunch![0].at[0], L.beats[0].lunch![0].at[2]]; }, /no basket on the floor over it/);
+});
+
 test('the otter who sits: rings first, up and onto the stump, once; he hurts nobody, and goes at once if somebody lands beside him', () => {
   for (const s of BOTH) {
     setDifficulty(s);
@@ -380,7 +514,7 @@ test('the rows: each bad one throws, in words', () => {
 });
 
 test('the toys: checked as any stage; in no shipped game; every stand-in paints, at its size', () => {
-  for (const id of [LUNCH_TOY, QUEUE_TOY]) for (const s of BOTH) { const v = validateStage(layDirect(threadFixtureLevel(id), LAYS[id](s), s)); assert.deepEqual(v.errors ?? [], [], `${id} ${s}`); }
+  for (const id of [LUNCH_TOY, QUEUE_TOY, CRUX_TOY]) for (const s of BOTH) { const v = validateStage(layDirect(threadFixtureLevel(id), LAYS[id](s), s)); assert.deepEqual(v.errors ?? [], [], `${id} ${s}`); }
   const env = process.env.NODE_ENV;
   try { process.env.NODE_ENV = 'production'; assert.equal(threadFixtureConfig('lunch'), null); assert.equal(threadFixtureFor(QUEUE_TOY), null); } finally { process.env.NODE_ENV = env; }
   const calls: string[] = [], g = new Proxy({}, { get: (_, k) => (k === 'createRadialGradient' || k === 'createLinearGradient' ? () => ({ addColorStop() {} }) : (...a: unknown[]) => { calls.push(`${String(k)}${a.length}`); }), set: () => true }) as unknown as CanvasRenderingContext2D;

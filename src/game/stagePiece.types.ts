@@ -124,6 +124,8 @@ export interface PieceHost {
   /** how much colour there is at (x, y) on a stage that begins as ink (pieces/strokePiece.ts, ENG-W6STROKE): 0 ink, 1 painted. A piece on such a stage draws its
    *  ink picture under 1 (strokeArt.ts inkOf makes one from its paint). Unset, or always 1: a stage in colour */
   colourAt?(x: number, y: number): number;
+  /** this line now, by a speaker who stands in the stage (speaker.ts): the level's own words for what has just happened (ENG-W6BASKET). Unset: no guide */
+  says?(text: string, who: import('./speaker.ts').SayWho): void;
   /** he has just done what a laid line teaches (Say.does): it goes if it is up, and is never said if it was still to come (ENG-W6BASKET). Unset: no guide */
   did?(what: NonNullable<import('./protoStage.ts').StageHint['does']>): void;
   /** the puzzle kit's glowing things this step (puzzlePlay.ts lights(): a bead set down, landed or flying, a lit cradle; a carried bead
@@ -167,6 +169,10 @@ export interface PieceHost {
   travel?(row: import('./lookAlong.ts').TravelRow): void;
   // [/ENG-W6TIDE]
   // [ENG-W6HERD: pieces/neighboursPiece.ts]
+  /** where the neighbour of this name is now, and whether he stands on her; null: none of that name */
+  neighbourAt?(id: string): { x: number; carries: boolean } | null;
+  /** the middle of the water between the last two backs of herd `k` as they stroll, while both hold; else null */
+  herdGap?(k: number): number | null;
   /** he is thrown up at `up` px/s, and across at `vx` (unset: as he goes): a launch, never cut short as a tapped jump is */
   toss?(up: number, vx?: number): void;
   // [/ENG-W6HERD]
@@ -225,6 +231,8 @@ export interface StagePiece {
   readonly veilLook?: { ink?: string; heroR?: number; fireflies?: boolean };
   /** [ENG-W6LIGHTS] who of this piece's may speak, and where he is now (GuideView.w5, speaker.ts): one list, kept up to date in place */
   readonly guideThings?: readonly import('./dotGuideView.ts').GuideW5[];
+  /** (ENG-W6A) under the title card, once every sheet the stage asked for is in: what it draws from is made now, so nothing is baked in play */
+  settle?(): void;
   /** [ENG-W6LIGHTS] every piece of the stage has started, before its first picture */
   placed?(host: PieceHost): void;
   /** [ENG-W6LIGHTS] a priced drop at x puts him back here, not on the last ledge he left (Flicker's lantern); null: the ledge, as ever */

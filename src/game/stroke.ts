@@ -7,8 +7,10 @@
  * Drawn by strokeArt.ts, run by pieces/strokePiece.ts, laid by direct/lay.ts (DirectLayout.stroke). No engine, no canvas, no stage.
  */
 
+import { birdFaults } from './strokeBirds.ts';
+
 /** a root he stands on, ink until his line has passed it: its walkable top at `y` (the pictures: strokeArt.ts INK_FRAMES) */
-export interface InkRoot { x0: number; x1: number; y: number; look?: 'shelf' | 'plank' | 'arch'; /** a CREAKING BRANCH: it holds him this long once he is on it (s), then breaks; whole again when he comes back to life */ creak?: number }
+export interface InkRoot { x0: number; x1: number; y: number; look?: 'shelf' | 'plank' | 'arch' | /** a paper bird that gets up and flies (strokeBirds.ts): it needs its `creak` */ 'heron'; /** a CREAKING BRANCH: it holds him this long once he is on it (s), then breaks; whole again when he comes back to life */ creak?: number }
 /** a root he climbs, ink until his line has run up it */
 export interface InkClimb { x: number; top: number; bottom: number }
 /** a liana that swings by itself (one on the stage's bar is laid as ever, Beat.lianas: any liana of the level is drawn in ink) */
@@ -65,7 +67,8 @@ export function strokeFaults(r: StrokeRow, world: { width: number; height: numbe
     if (!(q.x1 - q.x0 >= 90)) out.push(`the ink root at x ${q.x0}..${q.x1} is under 90 px wide`);
     if (q.x0 < r.x0 || q.x1 > r.x1 || q.y < r.top || q.y > r.foot) out.push(`the ink root at x ${q.x0}..${q.x1}, y ${q.y} is outside the picture`);
   }
-  for (const q of r.roots ?? []) if (q.creak !== undefined && !(q.creak >= 0.8)) out.push(`the creaking branch at x ${q.x0}..${q.x1} holds ${q.creak} s, under 0.8`);
+  for (const q of r.roots ?? []) if (q.look === 'heron') out.push(...birdFaults(q));
+  for (const q of r.roots ?? []) if (q.look !== 'heron' && q.creak !== undefined && !(q.creak >= 0.8)) out.push(`the creaking branch at x ${q.x0}..${q.x1} holds ${q.creak} s, under 0.8`);
   for (const l of r.lianas ?? []) if (!(l.bottom - l.top >= 160) || l.x < r.x0 || l.x > r.x1 || l.top < r.top || l.bottom > r.foot) out.push(`the ink liana at x ${l.x}: 160 px long or more, inside the picture`);
   if (r.sun && (!(r.sun.r >= 80) || r.sun.x - r.sun.r < r.x0 || r.sun.x + r.sun.r > r.x1 || r.sun.y - r.sun.r < r.top || r.sun.y + r.sun.r > r.foot)) out.push(`its sun (${r.sun.x}, ${r.sun.y}, ${r.sun.r} px round): 80 or more, all of it inside the picture`);
   for (const c of r.climbs ?? []) {
@@ -185,8 +188,8 @@ export class PaperGrid {
     }
   }
   /** how much colour there is at (x, y), 0..1 */
-  colour(x: number, y: number): number {
-    const i = Math.max(0, Math.min(this.fc - 1.001, x / FIELD)), j = Math.max(0, Math.min(this.fr - 1.001, y / FIELD)), a = Math.floor(i), b = Math.floor(j), u = i - a, v = j - b, f = this.field, k = b * this.fc + a;
+  colour(x: number, y: number, f = this.field): number {
+    const i = Math.max(0, Math.min(this.fc - 1.001, x / FIELD)), j = Math.max(0, Math.min(this.fr - 1.001, y / FIELD)), a = Math.floor(i), b = Math.floor(j), u = i - a, v = j - b, k = b * this.fc + a;
     return ((f[k] * (1 - u) + f[k + 1] * u) * (1 - v) + (f[k + this.fc] * (1 - u) + f[k + this.fc + 1] * u) * v) / 255;
   }
   /** the largest box of whole squares in the view with no dab in it (world px), or none. Worked out again only when the squares in view, or they, change */

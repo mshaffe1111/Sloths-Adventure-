@@ -420,6 +420,22 @@ test('he prods somebody else, twice, and gives up and goes; a piece may move the
   }, layout);
 });
 
+test('a neighbour of that name: he prods her where she is, and never while she carries Pokey', () => {
+  setDifficulty('normal');
+  const layout = (s: Setting): DirectLayout => { const L = vToyLayout(s), T = vRow(s), b = L.beats[0]; b.theV = [{ ...b.theV![0], mud: undefined, prods: { name: 'mum', x: T.dry[0] + 100, from: T.dry[0] + 60 } }]; return L; };
+  onToy(() => {
+    const T = vRow('normal'), r = at(T.dry[0] + 120, DRY), w = piece(r), q = w.now[0], her = { x: T.dry[0] + 200, carries: true };
+    const host = (r.e as unknown as { pieceHost: { neighbourAt(id: string): typeof her | null } }).pieceHost;
+    assert.equal(host.neighbourAt('mum'), null, 'none of that name on this row');
+    host.neighbourAt = (id) => (assert.equal(id, 'mum'), her);
+    run(r, 200, {}, () => { assert.ok(q.mode !== 'prod', 'she carries him: he keeps his spear to himself'); });
+    her.carries = false;
+    let n = 0, was = 'quiet';
+    until(r, 700, {}, () => { her.x += 0.3; if (q.phase === 'rise' && was !== 'rise') { n++; assert.ok(Math.abs(q.px - her.x) < 40, `at ${Math.round(q.px)}, she is at ${Math.round(her.x)}`); } was = q.phase; return q.mode === 'gone'; });
+    assert.equal(n, V.prods);
+  }, layout);
+});
+
 test('the rows: every bad row throws, in words; the toy is right on both settings', () => {
   type Q = { L: DirectLayout; r: { -readonly [K in keyof VRow]: VRow[K] }; rows: VRow[] };
   const base = (): Q => {

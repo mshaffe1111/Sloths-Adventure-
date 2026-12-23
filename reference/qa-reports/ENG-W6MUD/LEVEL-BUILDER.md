@@ -14,6 +14,11 @@ Every bad row throws as the level is laid and says what is wrong. Examples: `src
 - 50 px of level floor on both sides; 60 px between two of them; never on a flag, the start or the way out.
 - `holds`: `'petal'` (a pickup, shows in it), `'spoon'`, `'lunch'` (hops out, he takes it), `'crab'` (cross, walks off, harmless).
 - Moments: `dug:<id>` at the first scoop, `open:<id>` when he is through, and `found:<id>` for a spoon or a lunch. A line waits on one with `on`; water waits with ENG-W6TIDE's row.
+- A spoon or a lunch flies to him even when he runs on. `lies: { x, floor, top? }` with `holds: 'spoon'`: as he comes within 120 px of that place with the spoon, it hops over and lies
+  there for good, `top` px (0 to 130) over that floor. He never dug it: the place stays empty.
+- **He digs under water too**, swimming against it (a plug: down onto it): the same scoops and moments, brown clouds. `stays: true`: once the sea is over it, it bulges, bubbles
+  and holds. On foot he digs it as any.
+- Shut mud is a wall to every move. Under a rock it is shut all the way up through that rock, so the rock must cover it from edge to edge (checked: a roof, or 223 px high).
 - `light: 'left' | 'right'` on a wall: once dug and wholly under CLEAR water, the evening's last light falls through its hole, a shaft leaning up out of it to that side.
   Put it on the walls the way home leads through. 60 px of water over the hole before it is full. Pokey crosses it as a dark shape.
 - **Two moves, two lines.** Teach the push at the first wall and hold-down at the first plug.
@@ -26,6 +31,11 @@ Every bad row throws as the level is laid and says what is wrong. Examples: `src
 - And its place: `beforeX` (not said past it) and `passX` (goes once he stands on the ground past it). A place alone is not enough: hanging or riding he is never "past".
 - `deeds: true` in the layout refuses a teaching line without them, by name. Lay the line about 480 px before its thing: her flight and his run take a second and a half.
 - How long a card really stands: `node tools/inspect/cardTime.mjs <port> <toy> <plan.json>`, at the game's own speed.
+
+## His footprints: `prints: [{ x0, x1, y0?, y1? }]`
+- On every firm floor in the stretch (its top between `y0` and `y1`, if given) each step leaves a small claw print, 36 px apart, where he really stepped. None in the air.
+- The first print on a spot stays: they point the way he first went, OUT. A fall leaves them; a new start of the level is smooth. They show through clear water, on the sand too.
+- One row over the whole way out is enough; keep dry wood and stone out of it with `y0`/`y1` or separate rows. They read best on sand; on dark earth they are faint.
 
 ## Dot's place: `dot: [{ x0, x1, y0?, y1?, near }]`, or `first: [{ x, floor }, ...]`, or `sits: { x, floor }` in place of `near`
 - `near`: px from him, 56 to 320: `NEAR.ear` 62, `NEAR.feet` 216 (nine feet; upright she is back AND up, or she would be off the picture). `'gone'`: no Dot at all.
