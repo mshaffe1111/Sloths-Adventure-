@@ -19,12 +19,14 @@ export const STROKE = {
   up: 34, wide: 17,
   /** a place is kept where the way bends (`bend` px off the way it was going), at the least `step` from the last (px); on a straight run every `far` */
   step: 26, far: 130, bend: 3,
-  /** the most places kept: past it every other one goes, so the line is never cut short (6 bytes each) */
+  /** the most places kept: past it every other one goes, so the line is never cut short (7 bytes each) */
   most: 3000,
   /** moved further than this in one step (px), he was put there: a blot where he was, and the brush lifts */
   put: 60,
   /** a drop this deep (px) that ends on his feet leaves a blot too */
   drop: 260,
+  /** THE BRUSH by how he moves: this wide standing, at a run and flying (shares of `wide`), and where he comes down; dry after this long in the air on the way down (s) */
+  slow: 1.55, run: 0.78, fly: 0.5, land: 1.9, dry: 0.3,
   /** the most blots kept */
   blots: 60,
   /** colour comes in this far round the line (px), a dab every so many px, over this long (s) */
@@ -38,11 +40,11 @@ export const STROKE = {
  * draws back first (`back`) and the whole climb stands there as the line goes up it; on a sideways one it is a long scroll that rolls up with the
  * line, near enough to read, and only then draws back to the whole of it
  */
-export const LOOK_BACK = { in: 0.35, back: 1.3, line: 4.4, rest: 1.4, /** sideways: the scroll is this share of the view wide as it rolls */ wide: 0.6 } as const;
+export const LOOK_BACK = { in: 0.35, back: 1.3, line: 4.4, rest: 1.4, /** sideways: the scroll is this share of the view wide as it rolls */ wide: 0.6, /** his line is this many times as wide in it */ fat: 2.4 } as const;
 export const lookBackSecs = LOOK_BACK.in + LOOK_BACK.back + LOOK_BACK.line + LOOK_BACK.rest;
 
 /** the picture may be this many times as tall as it is wide: past it Pokey's line is a thread down the middle of a sideways screen */
-export const PICTURE = { tallest: 2.2, shortest: 0.8, least: 900, /** it is begun when he is this far up the climb (a share) */ from: 0.72 } as const;
+export const PICTURE = { tallest: 2.2, shortest: 0.8, least: 900 } as const;
 
 /** what is wrong with a row, in words (none: it may be laid) */
 export function strokeFaults(r: StrokeRow, world: { width: number; height: number; exit: { x: number; floor: number }; spawn: { x: number; floor: number } }): string[] {
@@ -70,6 +72,9 @@ export function strokeFaults(r: StrokeRow, world: { width: number; height: numbe
 export class StrokeLine {
   readonly xy = new Int16Array(STROKE.most * 2);
   readonly start = new Uint8Array(STROKE.most);
+  /** how wide the brush was at each place (a hundredth of STROKE.wide), and 1 where its bristles were dry */
+  readonly wet = new Uint8Array(STROKE.most);
+  readonly dry = new Uint8Array(STROKE.most);
   n = 0;
   /** how many times it was thinned (each time the least distance between places doubles) */
   thinned = 0;
@@ -80,15 +85,21 @@ export class StrokeLine {
   private lift = true;
   private lx = 0;
   private ly = 0;
+  private w = 100;
+  private d: 0 | 1 = 0;
+  /** he stands: the paint pools where the line ends (never further than `to`) */
+  pool(to: number, by: number) { const i = this.n - 1; if (i >= 0) this.wet[i] = Math.min(Math.max(this.wet[i], to * 100), this.wet[i] + by * 100); }
 
-  get bytes(): number { return this.xy.byteLength + this.start.byteLength; }
+  get bytes(): number { return this.xy.byteLength + this.start.byteLength * 3; }
   /** the brush lifts: the next place starts a new run */
   up() { this.lift = true; this.ang = NaN; }
-  /** he is at (x, y): true when the place is kept */
-  add(x: number, y: number): boolean {
+  /** he is at (x, y), the brush `wide` (1 its usual) and `dry` or not: true when a place is kept. `now`: keep it whatever the way does (he landed) */
+  add(x: number, y: number, wide = 1, dry = false, now = false): boolean {
+    this.w = Math.round(Math.max(20, Math.min(250, wide * 100))); this.d = dry ? 1 : 0;
     if (this.lift) { this.keep(x, y, 1); this.lift = false; this.lx = x; this.ly = y; return true; }
     const i = (this.n - 1) * 2, dx = x - this.xy[i], dy = y - this.xy[i + 1], d = Math.hypot(dx, dy), wx = this.lx, wy = this.ly, was = Math.hypot(wx - this.xy[i], wy - this.xy[i + 1]), step = STROKE.step * 2 ** this.thinned;
     this.lx = x; this.ly = y;
+    if (now && d > 8) { this.keep(x, y, 0); this.ang = NaN; return true; }
     if (d < step && was < step) return false;
     // (it bends when he is this far off the way it was going: the place kept is the last one before the bend, so no corner is cut)
     const aside = Number.isNaN(this.ang) ? 0 : Math.abs(dx * Math.sin(this.ang) - dy * Math.cos(this.ang)), on = Number.isNaN(this.ang) || dx * Math.cos(this.ang) + dy * Math.sin(this.ang) > 0;
@@ -103,7 +114,7 @@ export class StrokeLine {
   }
   private keep(x: number, y: number, s: 0 | 1) {
     if (this.n >= STROKE.most) this.thin();
-    this.xy[this.n * 2] = Math.round(x); this.xy[this.n * 2 + 1] = Math.round(y); this.start[this.n] = s;
+    this.xy[this.n * 2] = Math.round(x); this.xy[this.n * 2 + 1] = Math.round(y); this.start[this.n] = s; this.wet[this.n] = this.w; this.dry[this.n] = this.d;
     this.n++;
   }
   /** every other place goes, never the first or last of a run */
@@ -115,12 +126,12 @@ export class StrokeLine {
       const end = this.start[i] || i === this.n - 1 || this.start[i + 1];
       odd = !odd;
       if (!end && odd) continue;
-      this.xy[k * 2] = this.xy[i * 2]; this.xy[k * 2 + 1] = this.xy[i * 2 + 1]; this.start[k] = this.start[i];
+      this.xy[k * 2] = this.xy[i * 2]; this.xy[k * 2 + 1] = this.xy[i * 2 + 1]; this.start[k] = this.start[i]; this.wet[k] = this.wet[i]; this.dry[k] = this.dry[i];
       k++;
     }
     moved[this.n] = k;
     // (runs of two all the way down: nothing left to thin but the oldest)
-    if (k >= STROKE.most) { const cut = STROKE.most >> 2; this.xy.copyWithin(0, cut * 2); this.start.copyWithin(0, cut); k -= cut; this.start[0] = 1; for (let i = 0; i < moved.length; i++) moved[i] = Math.max(0, moved[i] - cut); }
+    if (k >= STROKE.most) { const cut = STROKE.most >> 2; this.xy.copyWithin(0, cut * 2); this.start.copyWithin(0, cut); this.wet.copyWithin(0, cut); this.dry.copyWithin(0, cut); k -= cut; this.start[0] = 1; for (let i = 0; i < moved.length; i++) moved[i] = Math.max(0, moved[i] - cut); }
     for (const b of this.blots) b.at = moved[Math.min(b.at, this.n)];
     this.n = k;
     this.thinned++;
@@ -170,4 +181,10 @@ export class PaperGrid {
     }
     return this.last;
   }
+}
+
+/** how wide the brush is at `v` px/s (a share of STROKE.wide): thick and wet where he is slow, thin where he is fast */
+export function wideAt(v: number): number {
+  const S = STROKE;
+  return v < 285 ? S.slow + (S.run - S.slow) * Math.sqrt(v / 285) : S.run + (S.fly - S.run) * Math.min(1, (v - 285) / 350);
 }

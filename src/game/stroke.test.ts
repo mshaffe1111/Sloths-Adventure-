@@ -5,7 +5,7 @@
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { LOOK_BACK, lookBackSecs, PaperGrid, PICTURE, STROKE, StrokeLine, strokeFaults, type StrokeRow } from './stroke.ts';
+import { LOOK_BACK, lookBackSecs, PaperGrid, STROKE, StrokeLine, strokeFaults, wideAt, type StrokeRow } from './stroke.ts';
 import { StrokePiece } from './pieces/strokePiece.ts';
 import { inkPieces } from './strokeArt.ts';
 import { strokeRoad, strokeToyLayout, STROKE_TOY } from './direct/strokeHarness.ts';
@@ -90,7 +90,7 @@ test('it is never cut: an hour of climbing thins it, both ends stay, the runs st
   assert.deepEqual([l.xy[0], l.xy[1]], [5700, 4000], 'the first claw');
   assert.ok(Math.hypot(l.xy[l.n * 2 - 2] - last[0], l.xy[l.n * 2 - 1] - last[1]) < STROKE.far * 2 ** l.thinned);
   assert.equal(l.start.subarray(0, l.n).reduce((a, b) => a + b, 0), 12);
-  assert.ok(l.bytes <= 16000, `${l.bytes} bytes`);
+  assert.ok(l.bytes <= 22000, `${l.bytes} bytes`);
 });
 
 test('a put-back leaves a blot and lifts the brush; a deep fall leaves one; a hop does not', () => {
@@ -153,12 +153,27 @@ test('the look back: the card waits for it, under 8 s, and a tap ends it at once
     assert.ok(tap ? n === 20 : Math.abs(n * DT - lookBackSecs) < 0.1, `${n}`);
   }
 });
-test('what it holds: the paper under 1 MB; the picture nothing until he nears the top', () => {
+test('what it holds: the paper under 2 MB, his line 21 KB, the picture nothing until the door', () => {
   const p = hero(200, 3980), h = host(p), q = new StrokePiece(ROW, WORLD);
-  q.step(DT, h);
+  for (let i = 0; i < 400; i++) { p.y -= 8; q.step(DT, h); }
   assert.equal(q.memory().picture, 0);
-  for (let i = 0; i < 420; i++) { p.y -= 8; q.step(DT, h); }
+  q.exit(h);
   const m = q.memory();
-  assert.ok(m.picture > 1e6 && m.picture < 5.5e6 && m.paper < 1e6 && m.line < 17000, JSON.stringify(m));
-  assert.ok(PICTURE.from < 0.9);
+  assert.ok(m.picture > 1e6 && m.picture < 5.5e6 && m.paper < 2e6 && m.line <= 21000, JSON.stringify(m));
+});
+test('the brush: thin when he is fast, thick when he is slow, thickest where he comes down, dry at the end of a leap', () => {
+  assert.ok(wideAt(0) > wideAt(100) && wideAt(100) > wideAt(285) && wideAt(285) > wideAt(600) && wideAt(600) >= wideAt(2000));
+  const p = hero(300, 3000), h = host(p), q = new StrokePiece(ROW, WORLD), at = (f: (i: number) => boolean) => [...q.line.wet.subarray(0, q.line.n)].filter((_, i) => f(i)), x = (i: number) => q.line.xy[i * 2];
+  const run = (n: number, dx: number, dy: (i: number) => number, g: boolean) => { for (let i = 0; i < n; i++) { p.x += dx; p.y += dy(i); p.grounded = g; q.step(DT, h); } };
+  run(60, 9.5, () => 0, true); // to 870
+  run(24, 9.5, (i) => -14 + i * (28 / 23), false); // a leap to 1098
+  run(40, 9.5, () => 0, true); // to 1478
+  run(40, 2, () => 0, true); // slow
+  run(30, 0, () => 0, true); // still
+  const runs = at((i) => x(i) > 600 && x(i) < 860), end = q.line.wet[q.line.n - 1];
+  assert.ok(runs.length && runs.every((w) => w < 90), `at a run ${runs}`);
+  assert.ok(Math.max(...at((i) => x(i) > 1080 && x(i) < 1130)) >= 100 * STROKE.land - 1, 'where he came down');
+  assert.ok(end > 120, `slow, then still: ${end}`);
+  const dry = [...q.line.dry.subarray(0, q.line.n)].flatMap((d, i) => (d ? [x(i)] : []));
+  assert.ok(dry.length >= 1 && dry.every((v) => v > 980 && v < 1110), `dry at ${dry}`);
 });

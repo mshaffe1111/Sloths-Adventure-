@@ -25,7 +25,7 @@ export const FAR_BY_STAGE: Record<number, Record<number, string>> = {
   2: { 1: 'w2mist', 3: 'w2mist', 4: 'w2rapids', 6: 'w2rapids', 7: 'w2evening', 8: 'w2rapids', 9: 'w2evening' },
   3: { 2: 'w3crystal', 4: 'w3sinkhole', 5: 'w3crystal', 6: 'w3sinkhole', 7: 'w3cavern', 8: 'w3crystal', 9: 'w3cavern' },
   4: { 1: 'w4terraces', 2: 'w4storm', 3: 'w4terraces', 5: 'w4storm', 7: 'w4mist', 8: 'w4storm', 9: 'w4mist' },
-  6: { 1: 'w6dawn', 3: 'w6dawn', 4: 'w6moon', 6: 'w6moon', 7: 'w6dusk', 8: 'w6moon', 9: 'w6dusk' },
+  6: { 1: 'w6dawn', 3: 'w6dawn', 4: 'w6moon', 6: 'w6moon', 7: 'w6dusk', 8: 'w6moon', 9: 'w6dusk', /* (ENG-W6STROKE's toy) */ 83: 'w6gold' },
   7: { 1: 'w7dawn', 2: 'w7court', 3: 'w7dawn', 5: 'w7court', 7: 'w7dusk', 8: 'w7court', 9: 'w7dusk' },
   8: { 1: 'w8dawn', 2: 'w8sunset', 3: 'w8dawn', 5: 'w8sunset', 7: 'w8night', 8: 'w8dawn', 9: 'w8night' },
   9: { 1: 'w9dawn', 2: 'w9ash', 3: 'w9dawn', 5: 'w9ash', 7: 'w9night', 8: 'w9ash', 9: 'w9night' },

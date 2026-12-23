@@ -10,17 +10,14 @@ import { trackAtlas } from './atlasLoader.ts';
 import { STROKE, type InkClimb, type InkRoot, type StrokeLine } from './stroke.ts';
 
 type Ctx = CanvasRenderingContext2D;
-export const INK = { paper: '#e4e1da', blotch: ['#d9d5cc', '#eeece6'], ink: '#24222b', streak: 'rgba(255, 250, 235, 0.5)' } as const;
+export const INK = { paper: '#e4e1da', blotch: ['#d9d5cc', '#eeece6'], ink: '#24222b' } as const;
 /** his line's colour from the foot of the climb to its top */
-export const HUES: ReadonlyArray<readonly [number, number, number]> = [[96, 78, 158], [150, 74, 140], [206, 92, 98], [232, 142, 72], [244, 196, 82]];
+export const HUES: ReadonlyArray<readonly [number, number, number]> = [[104, 62, 196], [186, 58, 170], [236, 74, 106], [250, 126, 58], [255, 190, 48]];
 export const HUE_STEPS = 60;
 const hueNames = Array.from({ length: HUE_STEPS + 1 }, (_, i) => {
   const u = (i / HUE_STEPS) * (HUES.length - 1), k = Math.min(HUES.length - 2, Math.floor(u)), f = u - k, a = HUES[k], b = HUES[k + 1];
   return `rgb(${a.map((v, j) => Math.round(v + (b[j] - v) * f)).join(', ')})`;
 });
-/** the same hues, deep: his line over its own wash, in the look back */
-export const deepAt = (u: number): string => deepNames[Math.max(0, Math.min(HUE_STEPS, Math.round(u * HUE_STEPS)))];
-const deepNames = hueNames.map((c) => `rgb(${c.slice(4, -1).split(', ').map((v) => Math.round(+v * 0.52)).join(', ')})`);
 /** the hue `u` (0 the foot, 1 the top) of the climb */
 export const hueAt = (u: number): string => hueNames[Math.max(0, Math.min(HUE_STEPS, Math.round(u * HUE_STEPS)))];
 
@@ -175,17 +172,44 @@ function print(r: number, seed: number, col?: string): HTMLCanvasElement | null 
 const PRINTS = 4;
 export interface Dab { x: number; y: number; age: number }
 
-/** THE SHEET: one small picture of the paper for the whole climb, dabs pressed out of it */
+/** THE HOUR, washed over the forest where the paper is gone: how strong at the foot, half way and the top of the climb (his own line's hues: it gets
+ *  morning because of him; at the top the painted sky is gold by itself) */
+const HOUR = [0.66, 0.5, 0.1] as const;
+/** the climb's hues from its top down to its foot, one texel wide; `a`: how strong at a height (0 the foot) */
+function hours(h: number, row: { top: number; foot: number }, all: number, a: (u: number) => number, pale = 0): HTMLCanvasElement | null {
+  const c = canvas(1, h), g = c?.getContext('2d');
+  if (!c || !g) return null;
+  for (let y = 0; y < c.height; y++) {
+    const u = Math.max(0, Math.min(1, (row.foot - (y / h) * all) / (row.foot - row.top)));
+    g.globalAlpha = 1;
+    g.fillStyle = hueAt(u);
+    g.globalAlpha = a(u);
+    g.fillRect(0, y, 1, 1);
+    if (pale) { g.globalAlpha = pale; g.fillStyle = INK.paper; g.fillRect(0, y, 1, 1); }
+  }
+  return c;
+}
+/**
+ * THE SHEET: one small picture for the whole climb: the paper with dabs pressed out of it, and in the holes the hour's own thin wash. So the hour
+ * costs a frame nothing: it is in the one picture stretched over the view
+ */
 export class PaperSheet {
+  /** what is drawn, and the bare paper with its holes */
   readonly cv: HTMLCanvasElement | null;
+  readonly paper: HTMLCanvasElement | null;
   private readonly g: Ctx | null;
+  private readonly m: Ctx | null;
+  private readonly wash: HTMLCanvasElement | null;
   private readonly prints: Array<HTMLCanvasElement | null>;
-  constructor(w: number, h: number) {
+  constructor(w: number, h: number, row: { top: number; foot: number }) {
     this.cv = canvas(w / SHEET + 1, h / SHEET + 1);
+    this.paper = canvas(w / SHEET + 1, h / SHEET + 1);
     this.g = this.cv?.getContext('2d') ?? null;
+    this.m = this.paper?.getContext('2d') ?? null;
     this.prints = Array.from({ length: PRINTS }, (_, i) => print(STROKE.round / SHEET, i * 200));
-    const g = this.g, cv = this.cv;
-    if (!g || !cv) return;
+    this.wash = hours(this.cv?.height ?? 1, row, h, (u) => (u < 0.5 ? HOUR[0] + (HOUR[1] - HOUR[0]) * u * 2 : HOUR[1] + (HOUR[2] - HOUR[1]) * (u * 2 - 1)));
+    const g = this.m, cv = this.paper;
+    if (!g || !cv || !this.g) return;
     g.fillStyle = INK.paper;
     g.fillRect(0, 0, cv.width, cv.height);
     // (the paper's own unevenness: broad and faint)
@@ -195,18 +219,23 @@ export class PaperSheet {
       g.fillStyle = b;
       g.fillRect(x - s, y - s, s * 2, s * 2);
     }
+    this.g.drawImage(cv, 0, 0);
   }
-  get bytes(): number { return this.cv ? this.cv.width * this.cv.height * 4 : 0; }
+  get bytes(): number { return this.cv ? this.cv.width * this.cv.height * 8 : 0; }
   /** a dab soaks in: `u` 0..1 through it, asked once a frame while it does */
   press(d: Dab, u: number, i: number) {
-    const g = this.g;
-    if (!g) return;
-    const pic = this.prints[i % PRINTS], w = pic ? pic.width * (0.45 + 0.55 * u * (2 - u)) : 0;
-    if (!pic) return;
-    g.globalCompositeOperation = 'destination-out';
-    g.globalAlpha = u >= 1 ? 1 : 0.16;
-    g.drawImage(pic, d.x / SHEET - w / 2, d.y / SHEET - w / 2, w, w);
-    g.globalAlpha = 1;
+    const pic = this.prints[i % PRINTS], { g, m, cv, paper, wash } = this;
+    if (!g || !m || !cv || !paper || !pic || !wash) return;
+    const w = pic.width * (0.45 + 0.55 * u * (2 - u)), x = d.x / SHEET - w / 2, y = d.y / SHEET - w / 2;
+    m.globalCompositeOperation = 'destination-out';
+    m.globalAlpha = u >= 1 ? 1 : 0.16;
+    m.drawImage(pic, x, y, w, w);
+    // (that part of the sheet again: the wash, and what paper is left over it)
+    const x0 = Math.max(0, Math.floor(x)), y0 = Math.max(0, Math.floor(y)), rw = Math.min(cv.width, Math.ceil(x + w)) - x0, rh = Math.min(cv.height, Math.ceil(y + w)) - y0;
+    if (rw <= 0 || rh <= 0) return;
+    g.clearRect(x0, y0, rw, rh);
+    g.drawImage(wash, 0, y0, 1, rh, x0, y0, rw, rh);
+    g.drawImage(paper, x0, y0, rw, rh, x0, y0, rw, rh);
   }
   /** the paper over the view (view px): its texels spread smooth */
   draw(ctx: Ctx, x: number, y: number, vw: number, vh: number) {
@@ -217,74 +246,84 @@ export class PaperSheet {
     ctx.drawImage(cv, sx, sy, sw, sh, sx * SHEET - x, sy * SHEET - y, sw * SHEET, sh * SHEET);
     ctx.imageSmoothingQuality = q;
   }
-  free() { if (this.cv) this.cv.width = this.cv.height = 0; }
+  free() { for (const c of [this.cv, this.paper]) if (c) c.width = c.height = 0; }
 }
 
 // ───────────── the brush
-const PER = 6, CHUNK = 20;
-interface Chunk { from: number; to: number; body: Path2D; dry: Path2D; hue: string; x0: number; x1: number; y0: number; y1: number }
-/** how wide the brush is at place `i` + `f`: it presses and lifts a little, the same every time */
-const wideAt = (i: number, f: number): number => { const a = rnd(i), b = rnd(i + 1); return STROKE.wide * (0.74 + 0.42 * (a + (b - a) * f)); };
+const PER = 8, CHUNK = 14, SAMPLES = (CHUNK + 4) * PER;
+interface Chunk { from: number; to: number; body: Path2D; hue: string; x0: number; x1: number; y0: number; y1: number }
+/** the strands a dry brush parts into, across its width */
+const STRANDS: ReadonlyArray<readonly [number, number]> = [[0, 0.13], [0.24, 0.4], [0.5, 0.6], [0.72, 0.8], [0.9, 1]];
+/** a smooth wander, -1..1, along `x` */
+const wander = (x: number): number => { const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f), a = rnd(i), b = rnd(i + 1); return (a + (b - a) * u) * 2 - 1; };
 
-/** HIS LINE, drawn: short fixed lengths, each shape made once and filled once a frame; the last length and the way to where he is now made as he goes */
+/**
+ * HIS LINE, drawn as one brush would (`fat`: how many times its width): thin where he was fast, thick and wet where he was slow or came down, parted
+ * into its bristles at the end of a leap, its two edges never alike, round in every turn. In short lengths, each one shape, made once and filled
+ * once a frame; only the last length and the way to where he is now are made as he goes
+ */
 export class Brush {
   private chunks: Chunk[] = [];
   private version = 0;
   private done = 0;
-  // (one length's points, both edges: filled again and again, never made in a frame)
-  private readonly lx = new Float32Array((CHUNK + 3) * PER * 2);
-  private readonly ly = new Float32Array((CHUNK + 3) * PER * 2);
-  constructor(private readonly line: StrokeLine, private readonly row: { top: number; foot: number }) {}
+  // (one length's points, both edges, and how dry: filled again and again, never made in a frame)
+  private readonly lx = new Float32Array(SAMPLES);
+  private readonly ly = new Float32Array(SAMPLES);
+  private readonly rx = new Float32Array(SAMPLES);
+  private readonly ry = new Float32Array(SAMPLES);
+  private readonly dr = new Uint8Array(SAMPLES);
+  private count = 0;
+  private readonly box = { x0: 0, x1: 0, y0: 0, y1: 0 };
+  constructor(private readonly line: StrokeLine, private readonly row: { top: number; foot: number }, private readonly fat = 1) {}
   get lengths(): number { return this.chunks.length; }
 
-  /** the outline of places a..b (and on to `him`) onto `p` */
-  private trace(p: Ctx | Path2D, a: number, b: number, him: { x: number; y: number } | null): { x0: number; x1: number; y0: number; y1: number } | null {
-    const { xy, start } = this.line, last = him ? b + 1 : b, X = (i: number) => (him && i > b ? him.x : xy[i * 2]), Y = (i: number) => (him && i > b ? him.y : xy[i * 2 + 1]);
-    if (last <= a) return null;
-    let n = 0, x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
-    const lx = this.lx, ly = this.ly, half = lx.length / 2;
+  /** the brush over places a..b and, `him`, on to where he is; `end`: the run ends at b. The places pull the brush, it cuts no corner square */
+  private trace(p: Ctx | Path2D, a: number, b: number, him: { x: number; y: number; wide: number } | null, end: boolean): boolean {
+    const { xy, start, wet, dry } = this.line, last = him ? b + 2 : end ? b + 1 : b, stop = him || end ? b : Infinity;
+    const X = (i: number) => (i > stop ? (him ? him.x : xy[b * 2]) : xy[i * 2]), Y = (i: number) => (i > stop ? (him ? him.y : xy[b * 2 + 1]) : xy[i * 2 + 1]), W = (i: number) => (i > stop ? (him ? him.wide : 0.3) : wet[i] / 100);
+    const { lx, ly, rx, ry, dr, box } = this;
+    let n = 0;
+    box.x0 = box.y0 = Infinity; box.x1 = box.y1 = -Infinity;
     for (let i = a; i < last; i++) {
-      // (the places before and after this stretch, in the same run: the bend is the same whichever length it is drawn in)
-      const i0 = i > 0 && !start[i] ? i - 1 : i, i3 = him ? Math.min(i + 2, last) : i + 2 < this.line.n && !start[i + 2] ? i + 2 : i + 1;
-      const ax = X(i0), ay = Y(i0), bx = X(i), by = Y(i), cx = X(i + 1), cy = Y(i + 1), dx = X(i3), dy = Y(i3);
-      for (let s = i === a ? 0 : 1; s <= PER; s++) {
-        const f = s / PER, f2 = f * f, f3 = f2 * f;
-        const px = 0.5 * (2 * bx + (cx - ax) * f + (2 * ax - 5 * bx + 4 * cx - dx) * f2 + (3 * bx - ax - 3 * cx + dx) * f3), py = 0.5 * (2 * by + (cy - ay) * f + (2 * ay - 5 * by + 4 * cy - dy) * f2 + (3 * by - ay - 3 * cy + dy) * f3);
-        let tx = 0.5 * (cx - ax + 2 * (2 * ax - 5 * bx + 4 * cx - dx) * f + 3 * (3 * bx - ax - 3 * cx + dx) * f2), ty = 0.5 * (cy - ay + 2 * (2 * ay - 5 * by + 4 * cy - dy) * f + 3 * (3 * by - ay - 3 * cy + dy) * f2);
-        const d = Math.hypot(tx, ty) || 1;
-        tx /= d; ty /= d;
-        const w = (wideAt(i, f) / 2) * (start[i] && i === a ? Math.min(1, 0.35 + f * 2) : 1);
-        lx[n] = px - ty * w; ly[n] = py + tx * w; lx[half + n] = px + ty * w; ly[half + n] = py - tx * w;
+      const o = i > 0 && (i > stop || !start[i]) ? i - 1 : i, ax = X(o), ay = Y(o), bx = X(i), by = Y(i), cx = X(i + 1), cy = Y(i + 1), dx = X(i + 2), dy = Y(i + 2), w0 = W(i), w1 = W(i + 1), parted = dry[Math.min(i, b)] && i < b ? 1 : 0;
+      for (let s = n ? 1 : 0; s <= PER && n < SAMPLES; s++) {
+        const f = s / PER, g = 1 - f, f2 = f * f, k0 = (g * g * g) / 6, k1 = (3 * f2 * f - 6 * f2 + 4) / 6, k2 = (-3 * f2 * f + 3 * f2 + 3 * f + 1) / 6, k3 = (f2 * f) / 6;
+        const x = ax * k0 + bx * k1 + cx * k2 + dx * k3, y = ay * k0 + by * k1 + cy * k2 + dy * k3;
+        let tx = -g * g * ax + (3 * f2 - 4 * f) * bx + (-3 * f2 + 2 * f + 1) * cx + f2 * dx, ty = -g * g * ay + (3 * f2 - 4 * f) * by + (-3 * f2 + 2 * f + 1) * cy + f2 * dy;
+        const d = Math.hypot(tx, ty), u = f2 * (3 - 2 * f), first = start[i] && i <= b ? Math.min(1, 0.3 + f * 1.4) : 1, half = (STROKE.wide / 2) * this.fat * (w0 + (w1 - w0) * u) * first, at = (i + f) * 2.6;
+        if (d < 1e-3) { if (!n) { tx = 1; ty = 0; } else continue; } else { tx /= d; ty /= d; }
+        const l = half * (1 + 0.3 * wander(at)), r = half * (1 + 0.3 * wander(at * 1.3 + 500));
+        lx[n] = x - ty * l; ly[n] = y + tx * l; rx[n] = x + ty * r; ry[n] = y - tx * r; dr[n] = parted;
         n++;
-        if (px < x0) x0 = px; if (px > x1) x1 = px; if (py < y0) y0 = py; if (py > y1) y1 = py;
+        if (x < box.x0) box.x0 = x; if (x > box.x1) box.x1 = x; if (y < box.y0) box.y0 = y; if (y > box.y1) box.y1 = y;
       }
     }
-    p.moveTo(lx[0], ly[0]);
-    for (let i = 1; i < n; i++) p.lineTo(lx[i], ly[i]);
-    for (let i = n - 1; i >= 0; i--) p.lineTo(lx[half + i], ly[half + i]);
-    p.closePath();
     this.count = n;
-    return { x0: x0 - STROKE.wide, x1: x1 + STROKE.wide, y0: y0 - STROKE.wide, y1: y1 + STROKE.wide };
-  }
-  private count = 0;
-  /** where the bristles ran dry: short pale scratches along the length last traced */
-  private dry(p: Ctx | Path2D, seed: number) {
-    const lx = this.lx, ly = this.ly, half = lx.length / 2, n = this.count;
-    for (let k = 0; k < 3; k++) {
-      const u = 0.26 + 0.24 * k;
-      for (let i = 0, on = false; i < n; i++) {
-        const want = rnd(seed * 31 + k * 97 + (i >> 2)) > 0.55, x = lx[i] + (lx[half + i] - lx[i]) * u, y = ly[i] + (ly[half + i] - ly[i]) * u;
-        if (want && on) p.lineTo(x, y); else if (want) p.moveTo(x, y);
-        on = want;
-      }
+    if (n < 2) return false;
+    const m = STROKE.wide * this.fat * 2;
+    box.x0 -= m; box.x1 += m; box.y0 -= m; box.y1 += m;
+    for (let i = 0; i < n - 1;) {
+      let j = i;
+      while (j < n - 1 && dr[j] === dr[i]) j++;
+      if (dr[i]) for (let k = 0; k < STRANDS.length; k++) this.strand(p, i + Math.floor(rnd(a * 7 + k) * 3), Math.min(n - 1, j - Math.floor(rnd(a * 11 + k) * 5)), STRANDS[k][0], STRANDS[k][1]);
+      else this.strand(p, i, j, 0, 1);
+      i = j;
     }
+    return true;
+  }
+  /** the part of the brush from `u` to `v` across it, over samples i..j */
+  private strand(p: Ctx | Path2D, i: number, j: number, u: number, v: number) {
+    if (j <= i) return;
+    const { lx, ly, rx, ry } = this;
+    for (let k = i; k <= j; k++) { const x = lx[k] + (rx[k] - lx[k]) * u, y = ly[k] + (ry[k] - ly[k]) * u; if (k === i) p.moveTo(x, y); else p.lineTo(x, y); }
+    for (let k = j; k >= i; k--) p.lineTo(lx[k] + (rx[k] - lx[k]) * v, ly[k] + (ry[k] - ly[k]) * v);
+    p.closePath();
   }
   private hue(y: number): string { return hueAt((this.row.foot - y) / (this.row.foot - this.row.top)); }
 
-  /** lengths that are whole now get their shape: at most three a frame */
-  build() {
+  /** lengths that are whole now get their shape: at most `most` */
+  build(most = 3) {
     if (typeof Path2D === 'undefined') return;
-    let most = 3;
     // (the line was thinned: every length again, this once)
     if (this.version !== this.line.version) { this.version = this.line.version; this.chunks = []; this.done = 0; most = STROKE.most; }
     for (let k = 0; k < most; k++) {
@@ -298,32 +337,32 @@ export class Brush {
       // (one place more must be known, or the bend into the next length would change)
       if (!run && !((full || to - this.done === CHUNK) && to < n - 1)) return;
       if (to > this.done) {
-        const body = new Path2D(), dry = new Path2D(), box = this.trace(body, this.done, to, null)!;
-        this.dry(dry, this.done);
-        this.chunks.push({ from: this.done, to, body, dry, hue: this.hue(this.line.xy[this.done * 2 + 1]), ...box });
+        const body = new Path2D();
+        if (this.trace(body, this.done, to, null, run)) this.chunks.push({ from: this.done, to, body, hue: this.hue(y0), ...this.box });
       }
       this.done = run ? to + 1 : to;
     }
   }
-  draw(ctx: Ctx, v: View, him: { x: number; y: number } | null) {
+  /** the line in view, on to `him`, its tip. `n`: only its first n places (the look back); `rim`: a paper edge round it, this wide */
+  draw(ctx: Ctx, v: View, him: { x: number; y: number; wide: number } | null, n = Infinity, rim = 0) {
     this.build();
-    ctx.lineWidth = 1.3;
-    ctx.strokeStyle = INK.streak;
-    for (const c of this.chunks) {
-      if (c.x0 > v.x1 || c.x1 < v.x0 || c.y0 > v.y1 || c.y1 < v.y0) continue;
-      ctx.fillStyle = c.hue;
-      ctx.fill(c.body);
-      ctx.stroke(c.dry);
+    if (rim) { ctx.strokeStyle = INK.paper; ctx.lineWidth = rim; ctx.lineJoin = 'round'; }
+    for (let pass = rim ? 0 : 1; pass < 2; pass++) {
+      let next = 0;
+      for (const c of this.chunks) {
+        if (c.to >= n) break;
+        next = c.to;
+        if (c.x0 > v.x1 || c.x1 < v.x0 || c.y0 > v.y1 || c.y1 < v.y0) continue;
+        if (pass) { ctx.fillStyle = c.hue; ctx.fill(c.body); } else ctx.stroke(c.body);
+      }
+      // (the last length, on to its tip)
+      const all = n >= this.line.n, from = all ? this.done : this.line.start[next + 1] ? next + 1 : next, b = all ? this.line.n - 1 : Math.min(n - 1, from + CHUNK);
+      if (b < from) continue;
+      ctx.beginPath();
+      if (!this.trace(ctx, from, b, him, false)) continue;
+      if (pass) { ctx.fillStyle = this.hue(this.line.xy[from * 2 + 1]); ctx.fill(); } else ctx.stroke();
     }
-    const b = this.line.n - 1;
-    if (b < this.done) return;
-    ctx.beginPath();
-    if (!this.trace(ctx, this.done, b, him)) return;
-    ctx.fillStyle = this.hue(this.line.xy[this.done * 2 + 1]);
-    ctx.fill();
-    ctx.beginPath();
-    this.dry(ctx, this.done);
-    ctx.stroke();
+    if (rim) ctx.lineJoin = 'miter';
   }
 }
 
@@ -357,51 +396,33 @@ export function drawBlot(ctx: Ctx, i: number, x: number, y: number, hue: string,
 
 // ───────────── the look back
 /**
- * THE WHOLE CLIMB, small: made only as he nears the top (PICTURE.from), a few strokes a frame behind the last of the climb (`paint`), from what is
- * kept anyway: a wash every so far along his line, then every root as it stands. It holds nothing until then
+ * THE WHOLE CLIMB, small: made at the door, in one go, from what is kept anyway: the climb's hours, the paper with the very holes he made laid over
+ * them, a ragged edge all round, and every root as it stands. Nothing is held until then
  */
 export class Picture {
   readonly cv: HTMLCanvasElement | null;
-  private readonly g: Ctx | null;
   /** picture px to a world px */
   readonly k: number;
-  private readonly washes: Array<HTMLCanvasElement | null>;
-  private at = 0;
-  private lx = -1e9;
-  private ly = -1e9;
-  private roots = 0;
-  constructor(private readonly row: { x0: number; x1: number; top: number; foot: number }) {
-    const w = row.x1 - row.x0, h = row.foot - row.top;
-    this.k = Math.min(780 / w, 1700 / h);
-    this.cv = canvas(w * this.k, h * this.k);
-    this.g = this.cv?.getContext('2d') ?? null;
-    this.washes = Array.from({ length: 6 }, (_, j) => print(Math.round(STROKE.round * this.k), j * 37, hueAt(j / 5)));
-    if (this.g && this.cv) { this.g.fillStyle = INK.paper; this.g.fillRect(0, 0, this.cv.width, this.cv.height); }
+  constructor(row: { x0: number; x1: number; top: number; foot: number }, paper: HTMLCanvasElement | null, pieces: readonly InkPiece[]) {
+    const w = row.x1 - row.x0, h = row.foot - row.top, k = (this.k = Math.min(780 / w, 1700 / h));
+    this.cv = canvas(w * k, h * k);
+    const g = this.cv?.getContext('2d'), cv = this.cv, wash = hours(256, { top: 0, foot: h }, h, () => 1, 0.42);
+    if (!g || !cv) return;
+    g.imageSmoothingQuality = 'high';
+    if (wash) g.drawImage(wash, 0, 0, cv.width, cv.height);
+    if (paper) g.drawImage(paper, row.x0 / SHEET, row.top / SHEET, w / SHEET, h / SHEET, 0, 0, cv.width, cv.height);
+    // (the picture has no cut edge: paper runs in over it, further here and less there)
+    const r = 30, edge = [0, 1, 2].map((i) => print(r, 900 + i * 50, INK.paper)), round = 2 * (cv.width + cv.height);
+    for (let at = 0, i = 0; at < round; at += r * 0.55, i++) {
+      const side = at < cv.width ? 0 : at < cv.width + cv.height ? 1 : at < 2 * cv.width + cv.height ? 2 : 3, along = side === 0 ? at : side === 1 ? at - cv.width : side === 2 ? at - cv.width - cv.height : at - 2 * cv.width - cv.height;
+      const e = edge[i % 3], out = r * (0.62 - 0.5 * (0.5 + 0.5 * wander(i * 0.31))), x = side === 0 || side === 2 ? along : side === 1 ? cv.width + out : -out, y = side === 1 || side === 3 ? along : side === 2 ? cv.height + out : -out;
+      if (e) g.drawImage(e, x - e.width / 2, y - e.height / 2);
+    }
+    for (const q of pieces) {
+      const p = pairs.get(q.key);
+      if (p) g.drawImage(q.on ? p.paint : p.ink, (q.x - row.x0) * k, (q.y - row.top) * k, q.w * k, q.h * k);
+    }
   }
   get bytes(): number { return this.cv ? this.cv.width * this.cv.height * 4 : 0; }
-  /** goes on with it, `n` pictures at the most; true when it is up to where he is (`all`: and every root is in, at the door) */
-  paint(line: StrokeLine, pieces: readonly InkPiece[], n: number, all: boolean): boolean {
-    const g = this.g;
-    if (!g) return true;
-    if (this.at > line.n) this.at = line.n;
-    // (washes first, all of them; then the roots over them)
-    for (; n > 0 && this.at < line.n;) {
-      const x = line.xy[this.at * 2], y = line.xy[this.at * 2 + 1], d = Math.hypot(x - this.lx, y - this.ly), near = d <= WASH_EVERY || line.start[this.at];
-      if (near) this.at++;
-      if (d < WASH_EVERY && !line.start[this.at - 1]) continue;
-      if (near) { this.lx = x; this.ly = y; } else { this.lx += ((x - this.lx) / d) * WASH_EVERY; this.ly += ((y - this.ly) / d) * WASH_EVERY; }
-      const p = this.washes[Math.max(0, Math.min(5, Math.round(((this.row.foot - this.ly) / (this.row.foot - this.row.top)) * 5)))];
-      if (p) { g.globalAlpha = 0.2; g.drawImage(p, (this.lx - this.row.x0) * this.k - p.width / 2, (this.ly - this.row.top) * this.k - p.height / 2); g.globalAlpha = 1; }
-      n--;
-    }
-    if (!all) return this.at >= line.n;
-    for (; n > 0 && this.roots < pieces.length; n--) {
-      const q = pieces[this.roots++], p = pairs.get(q.key);
-      if (p) g.drawImage(q.on ? p.paint : p.ink, (q.x - this.row.x0) * this.k, (q.y - this.row.top) * this.k, q.w * this.k, q.h * this.k);
-    }
-    return this.roots >= pieces.length;
-  }
   free() { if (this.cv) this.cv.width = this.cv.height = 0; }
 }
-/** a wash is laid every so many px along his line */
-const WASH_EVERY = 95;

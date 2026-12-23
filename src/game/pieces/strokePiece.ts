@@ -8,8 +8,8 @@ import type { GeneratedStage } from '../stageGenerator.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { PlayerState } from '../types.ts';
 import { drawHeroSloth } from '../vectorArt.ts';
-import { LOOK_BACK, lookBackSecs, PaperGrid, PICTURE, STROKE, StrokeLine, type StrokeRow } from '../stroke.ts';
-import { Brush, drawBlot, drawInk, deepAt, freeInk, hueAt, INK, inkBytes, inkPieces, PaperSheet, Picture, warmBlots, warmInk, type Dab, type InkPiece } from '../strokeArt.ts';
+import { LOOK_BACK, lookBackSecs, PaperGrid, STROKE, StrokeLine, wideAt, type StrokeRow } from '../stroke.ts';
+import { Brush, drawBlot, drawInk, freeInk, hueAt, INK, inkBytes, inkPieces, PaperSheet, Picture, warmBlots, warmInk, type Dab, type InkPiece } from '../strokeArt.ts';
 
 /** for a draw check alone (direct/strokeHarness.ts): this road (his feet) is behind him already as the stage starts, so a check that sets him down
  *  anywhere sees the coloured picture, the dearest there is */
@@ -27,8 +27,9 @@ export class StrokePiece implements StagePiece {
   readonly pieces: InkPiece[];
   private readonly brush: Brush;
   private readonly sheet: PaperSheet;
-  /** the whole climb, small: none until he nears the top */
+  /** the whole climb, small, and the brush that goes up it again: none until the door */
   private picture: Picture | null = null;
+  private again: Brush | null = null;
   /** dabs still soaking in, and how many there have been */
   readonly dabs: Dab[] = [];
   dabN = 0;
@@ -37,6 +38,9 @@ export class StrokePiece implements StagePiece {
   private py = NaN;
   /** how high he was when he left his footing (the least y since) */
   private high = NaN;
+  /** the brush now: how wide, how long he has been in the air (s) */
+  private readonly tip = { x: 0, y: 0, wide: STROKE.slow as number };
+  private air = 0;
   private inked = false;
   /** seconds into the look back, NaN: not yet */
   back = NaN;
@@ -49,7 +53,7 @@ export class StrokePiece implements StagePiece {
     this.grid = new PaperGrid(world.width, world.height);
     this.pieces = inkPieces(row.roots ?? [], row.climbs ?? []);
     this.brush = new Brush(this.line, row);
-    this.sheet = new PaperSheet(world.width, world.height);
+    this.sheet = new PaperSheet(world.width, world.height, row);
     warmBlots();
     this.inked = warmInk(this.pieces);
     if (WALKED.road) this.walk(WALKED.road);
@@ -79,11 +83,15 @@ export class StrokePiece implements StagePiece {
       if (p.grounded && y - this.high > STROKE.drop) this.line.blot(x, p.y - 6);
       this.high = y;
     } else this.high = Number.isNaN(this.high) ? y : Math.min(this.high, y);
+    // (the brush by how he moves: it follows, a moment behind; he comes down, and it is pressed flat)
+    const dy = Number.isNaN(this.py) ? 0 : y - this.py, v = Number.isNaN(this.px) ? 0 : Math.hypot(x - this.px, dy) / dt, held = p.grounded || p.climbing || p.hanging || !!p.isVineSwinging, landed = held && this.air > 0.2;
+    this.tip.wide = landed ? STROKE.land : this.tip.wide + (wideAt(v) - this.tip.wide) * Math.min(1, dt * 7);
+    this.air = held ? 0 : this.air + dt;
     this.px = x; this.py = y;
-    this.line.add(x, y);
+    this.line.add(x, y, this.tip.wide, this.air > STROKE.dry && dy > 0, landed);
+    if (v < 20) this.line.pool(STROKE.land, dt);
     if (Math.hypot(x - this.lastDab.x, y - this.lastDab.y) >= STROKE.dab) this.dab(x, y);
     for (let i = this.dabs.length - 1; i >= 0; i--) if ((this.dabs[i].age += dt) > STROKE.soak + 0.2) this.dabs.splice(i, 1);
-    if (!this.picture && y < this.row.foot - (this.row.foot - this.row.top) * PICTURE.from) this.picture = new Picture(this.row);
     // (a root takes its colour over the time a dab soaks)
     for (const q of this.pieces) if (q.on && q.k < 1) q.k = Math.min(1, q.k + dt / STROKE.soak);
   }
@@ -111,7 +119,9 @@ export class StrokePiece implements StagePiece {
     this.back = 0;
     this.him = { ...host.player, vx: 0, vy: 0, grounded: true, climbing: false, facing: 1 };
     this.from = { x: v.x, y: v.y };
-    this.picture ??= new Picture(this.row);
+    while (this.dabs.length) this.sheet.press(this.dabs.pop()!, 1, this.dabN);
+    this.picture = new Picture(this.row, this.sheet.paper, this.pieces);
+    this.again = new Brush(this.line, this.row, LOOK_BACK.fat);
   }
   skip() { if (this.back >= 0) this.back = Math.max(this.back, lookBackSecs); }
   exitHolds(): boolean { return this.back >= 0 && this.back < lookBackSecs; }
@@ -123,7 +133,6 @@ export class StrokePiece implements StagePiece {
     if (this.back > LOOK_BACK.in) return;
     if (layer === 'far') {
       if (!this.inked) this.inked = warmInk(this.pieces, 1);
-      this.picture?.paint(this.line, this.pieces, 3, false);
       this.dabs.forEach((d, i) => this.sheet.press(d, Math.min(1, d.age / STROKE.soak), this.dabN - this.dabs.length + i));
       this.sheet.draw(ctx, v.x, v.y, vw, vh);
       return;
@@ -131,11 +140,12 @@ export class StrokePiece implements StagePiece {
     const box = { x0: v.x - 20, x1: v.x + vw + 20, y0: v.y - 20, y1: v.y + vh + 20 };
     if (layer === 'back') { drawInk(ctx, this.pieces, box); return; }
     this.line.blots.forEach((b, i) => { if (b.x > box.x0 - 80 && b.x < box.x1 + 80 && b.y > box.y0 - 80 && b.y < box.y1 + 80) drawBlot(ctx, i, b.x, b.y, hueAt((this.row.foot - b.y) / (this.row.foot - this.row.top))); });
-    this.brush.draw(ctx, box, { x: host.player.x, y: host.player.y - STROKE.up });
+    this.tip.x = host.player.x; this.tip.y = host.player.y - STROKE.up;
+    this.brush.draw(ctx, box, this.tip);
   }
   private drawBack(ctx: CanvasRenderingContext2D, host: PieceHost) {
     const v = host.view, vw = v.w, vh = v.h, r = this.row, L = LOOK_BACK;
-    this.picture?.paint(this.line, this.pieces, 12, true);
+    this.again?.build(8);
     const pic = this.picture?.cv;
     if (!pic) return;
     // (in view px. `fit`: all of it in the view, under the hearts)
@@ -162,20 +172,14 @@ export class StrokePiece implements StagePiece {
     if (py1 > py0) ctx.drawImage(pic, 0, py0 * k0, pic.width, (py1 - py0) * k0, x, y + py0 * s, w * s, (py1 - py0) * s);
     ctx.globalAlpha = 1;
     if (n < 2) return;
-    // (one path a hue, only places a pixel or two apart: his line thin as it is there would vanish, so it is never under 3 px of the screen)
-    const { xy, start } = this.line, k = s, ox = x - r.x0 * s, oy = y - r.top * s;
-    ctx.lineWidth = Math.max(3 / v.zoom, STROKE.wide * s);
-    ctx.lineCap = ctx.lineJoin = 'round';
-    let hue = '', lx = 0, ly = 0;
-    for (let i = 0; i < n; i++) {
-      const X = xy[i * 2] * k + ox, Y = xy[i * 2 + 1] * k + oy, c = deepAt((r.foot - xy[i * 2 + 1]) / h);
-      if (i && !start[i] && c === hue && Math.hypot(X - lx, Y - ly) < 2 && i < n - 1) continue;
-      if (c !== hue) { if (hue) { if (!start[i]) ctx.lineTo(X, Y); ctx.stroke(); } hue = c; ctx.strokeStyle = c; ctx.beginPath(); ctx.moveTo(X, Y); } else if (start[i]) ctx.moveTo(X, Y); else ctx.lineTo(X, Y);
-      lx = X; ly = Y;
-    }
-    ctx.stroke();
-    this.line.blots.forEach((b, i) => { if (b.at <= n) drawBlot(ctx, i, b.x * k + ox, b.y * k + oy, deepAt((r.foot - b.y) / h), Math.max(0.2, s * 1.6) * (1 + 0.8 * Math.max(0, 1 - (n - b.at) / 6))); });
-    ctx.lineCap = 'butt'; ctx.lineJoin = 'miter';
+    // (the same brush in its own colours, in world px, fatter, a rim of bare paper round it: the brightest thing in the picture)
+    const { xy } = this.line, k = s, ox = x - r.x0 * s, oy = y - r.top * s;
+    ctx.save();
+    ctx.translate(ox, oy);
+    ctx.scale(k, k);
+    this.again?.draw(ctx, { x0: r.x0, x1: r.x1, y0: -oy / k, y1: (vh - oy) / k }, null, n, 14);
+    this.line.blots.forEach((b, i) => { if (b.at <= n) drawBlot(ctx, i, b.x, b.y, hueAt((r.foot - b.y) / h), 1.7 * (1 + 0.9 * Math.max(0, 1 - (n - b.at) / 6))); });
+    ctx.restore();
     this.drawHim(ctx, host, n - 1, k, ox, oy);
   }
   /** at the tip of the line, bigger than he would be (a true one is a speck): he goes the way he went */
