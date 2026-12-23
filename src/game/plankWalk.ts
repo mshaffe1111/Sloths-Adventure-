@@ -97,7 +97,9 @@ export const BOARD = { dip: 9, stay: 4, lean: 0.03, settle: 0.7, back: 0.25 } as
 export const dipAt = (s: number): number => BOARD.stay + (Math.min(1, s / 0.08) - 1) * BOARD.stay + (s < BOARD.settle ? (BOARD.dip - BOARD.stay) * Math.sin(Math.min(1, s / BOARD.settle) * Math.PI * 3) * (1 - s / BOARD.settle) : 0);
 
 /** what is wrong with a `planks` floor or a hung board, in words (direct/lay.ts throws it), or null */
-export function plankFault(f: { x0: number; x1: number; crumble?: boolean; thin?: number; planks?: true; hung?: true | 'board' }): string | null {
+export function plankFault(f: { x0: number; x1: number; y?: number; crumble?: boolean; thin?: number; planks?: true; hung?: true | 'board'; ropes?: true | number }): string | null {
+  if (f.ropes !== undefined && !f.planks && f.hung !== 'board') return 'ropes on a floor that hangs on none: they are for `planks` and a hung board';
+  if (typeof f.ropes === 'number' && f.y !== undefined && f.ropes > f.y - 60) return `its ropes are tied at y ${f.ropes}, no way over it (y ${f.y}): 60 px or more`;
   if (f.hung === 'board') {
     const w = f.x1 - f.x0, [a, b] = PLANKS.board;
     if (f.crumble || f.planks) return 'a hung board that breaks: a floor that breaks is `planks`, a hung board always holds him';
