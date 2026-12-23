@@ -5,9 +5,9 @@ import './headlessDom.ts';
 import { DT } from './realPlay.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { DIG_ROW, DIG_TOY, digToyLayout } from './direct/digHarness.ts';
-import { DIG, DigGame, type DigEvent } from './pictures/dig.ts';
-import { WAYS, type Way } from './pictures/picture.ts';
-import { FRAME, PictureRun, pictureRect } from './pictures/pictureRun.ts';
+import { DIG, DIG_BIG, DIG_SMALL, DigGame, type DigEvent, type DigSpec } from './pictures/dig.ts';
+import { BOARD, WAYS, type Way } from './pictures/picture.ts';
+import { FRAME, pictureRect } from './pictures/pictureRun.ts';
 import { PICTURE_KINDS } from './pictures/kinds.ts';
 import { WALL, type PicturePiece } from './pieces/picturePiece.ts';
 import { TouchGestures } from './touchGestures.ts';
@@ -17,10 +17,11 @@ import { play } from '../../tools/difficulty/digHand.ts';
 
 const run = (g: DigGame, way: Way | null, s: number): DigEvent[] => { const out: DigEvent[] = []; for (let i = 0; i < Math.round(s / DT); i++) out.push(...g.step(DT, way)); return out; };
 /** a picture of a test's own */
-const own = (rows: string[], end: 'either' | 'beasts' | 'seeds' = 'beasts') => new DigGame('tall', 1, end, rows);
+const own = (rows: string[], end: DigSpec['end'] = 'beasts') => new DigGame({ rows, end, keep: 2 }, 1);
+const dugIn = (p: PicturePiece) => (p.run as unknown as { game: { game: DigGame } }).game.game;
 
-for (const shape of ['tall', 'wide'] as const) test(`${shape}: the first ten seconds teach themselves: he digs under the first stone, and it comes down once he has gone by, never on him`, () => {
-  const g = new DigGame(shape, 5);
+test('the second carving: its only way in runs under the first stone, and it comes down once he has gone by, never on him', () => {
+  const g = new DigGame(DIG_BIG, 5);
   let wobbled = 0, fell = 0;
   for (let i = 0; i < 300; i++) for (const e of g.step(DT, i < 40 ? 'right' : null)) {
     if (e === 'wobble' && !wobbled) { wobbled = i; assert.ok(g.him.x >= 2.97, `it wobbles with him at ${g.him.x}`); }
@@ -31,7 +32,7 @@ for (const shape of ['tall', 'wide'] as const) test(`${shape}: the first ten sec
   assert.equal(g.rubs, 0);
   assert.equal(g.seeds.filter((s) => s.got).length, 1, 'and he has the first seed');
   // (and there is no other way in: hard rock over it and under it)
-  const f = new DigGame(shape, 5);
+  const f = new DigGame(DIG_BIG, 5);
   assert.deepEqual(WAYS.filter((w) => f.free(f.start.x, f.start.y, w)), ['right']);
 });
 
@@ -85,15 +86,14 @@ test('touched he is rubbed out and drawn again at the edge, his tunnels kept; th
   assert.ok(g.done, 'both gone, or stayed away: done');
 });
 
-test('a way out is always there: pushed on out of the edge for a moment he leaves; a slip does not; no stone and no rock ever shuts him in', () => {
-  const g = new DigGame('tall', 2);
-  run(g, 'left', DIG.leave - 0.1);
-  assert.ok(!g.leaving);
-  run(g, null, 0.1); run(g, 'left', DIG.leave + 0.05);
-  assert.ok(g.leaving);
-  // (a wild thumb, five minutes a seed: he is never where no way is free)
-  for (const shape of ['tall', 'wide'] as const) for (let seed = 1; seed <= 6; seed++) {
-    const d = new DigGame(shape, seed, 'seeds');
+test('a way out is always there: pushed on out of the edge for a moment he asks to leave; a slip does not; no stone and no rock ever shuts him in', () => {
+  const g = new DigGame(DIG_BIG, 2);
+  assert.ok(!run(g, 'left', DIG.leave - 0.1).includes('leave'));
+  run(g, null, 0.1);
+  assert.equal(run(g, 'left', DIG.leave + 0.05).filter((e) => e === 'leave').length, 1);
+  // (a wild thumb, five minutes a seed: he is never where no way is free, whatever has been dug)
+  for (const spec of [DIG_SMALL, DIG_BIG]) for (let seed = 1; seed <= 6; seed++) {
+    const d = new DigGame({ ...spec, end: spec === DIG_BIG ? 'seeds' : 'beasts' }, seed);
     let r = seed; const rnd = () => (r = (Math.imul(r, 1664525) + 1013904223) >>> 0) / 4294967296;
     let way: Way = 'right', shut = 0;
     for (let i = 0; i < 9000 && !d.done; i++) {
@@ -103,28 +103,40 @@ test('a way out is always there: pushed on out of the edge for a moment he leave
       assert.ok(d.inside(Math.round(h.x), Math.round(h.y)) && Number.isFinite(h.x + h.y));
       assert.ok(h.state !== 'in' || !d.rock[d.at(Math.round(h.x), Math.round(h.y))], 'never in rock');
       shut = h.state === 'in' && WAYS.every((w) => !d.free(Math.round(h.x), Math.round(h.y), w)) ? shut + 1 : 0;
-      assert.ok(shut * DT < 3, `${shape} ${seed}: shut in at ${h.x},${h.y}`);
+      assert.ok(shut * DT < 3, `${seed}: shut in at ${h.x},${h.y}`);
       for (const b of d.beasts) if (b.state === 'walk' && b.under < 0) assert.ok(d.dug[d.at(Math.round(b.x), Math.round(b.y))], 'a beast walks only in tunnels');
     }
   }
 });
 
-test('the phone turned: the picture starts again in its other shape, and what he has finished stays finished', () => {
-  const p = new PictureRun(PICTURE_KINDS['dig-seeds'], 1, 'tall', undefined, () => {});
-  for (let i = 0; i < 80; i++) p.step(DT, 'right', 'tall');
-  const had = p.game.keep() as { seeds: boolean[] };
-  assert.equal(had.seeds.filter(Boolean).length, 1);
-  p.step(DT, null, 'wide');
-  assert.ok(p.game.cols > p.game.rows);
-  assert.deepEqual((p.game.keep() as { seeds: boolean[] }).seeds, had.seeds);
+test('every picture is the one square board, and hands back one thing: the squares he dug, in order, each once', () => {
+  for (const [id, k] of Object.entries(PICTURE_KINDS)) { const g = k.make(1); assert.deepEqual([g.cols, g.rows, g.squares.length], [BOARD, BOARD, 0], id); }
+  const g = new DigGame(DIG_SMALL, 1), was = [...g.dug];
+  road(g, [[3, 0], [3, 2], [1, 2], [3, 2], [3, 4]], 0);
+  assert.deepEqual(g.squares.map((q) => `${q.x},${q.y}`), ['3,1', '3,2', '2,2', '1,2', '3,3', '3,4']);
+  assert.deepEqual([...g.dug].flatMap((d, i) => (d && !was[i] ? [i] : [])).sort(), g.squares.map((q) => g.at(q.x, q.y)).sort());
 });
 
-test('a cell is a thumb wide on every phone, both ways up, clear of the edges', () => {
-  for (const [w, h] of [[320, 782], [390, 844], [412, 915], [844, 390], [782, 288]]) for (const hud of [false, true]) {
-    const g = new DigGame(h > w ? 'tall' : 'wide'), r = pictureRect(g.cols, g.rows, w, h, hud);
-    assert.ok(r.x >= 0 && r.y >= 0 && r.x + r.w <= w && r.y + r.h <= h, `${w}x${h}`);
-    assert.ok(r.cell >= (h < 300 ? 24 : 34), `${w}x${h}${hud ? ' with the HUD' : ''}: a cell is ${r.cell}`);
+test('a flick says a turn once: let go in the middle of a square he takes it at the next, one square; the way he was going, let go, is only let go', () => {
+  const g = new DigGame(DIG_SMALL, 1);
+  run(g, 'right', 0.1); g.step(DT, 'down'); run(g, null, 1.5);
+  assert.deepEqual([g.him.x, g.him.y], [1, 1]);
+  run(g, 'right', 0.1); run(g, null, 1.5);
+  assert.deepEqual([g.him.x, g.him.y], [2, 1]);
+});
+
+test('the picture on every phone: upright under the hearts with the foot of the screen free, sideways with both sides free; turned, only its place moves', () => {
+  // (SCOUT-W7's table, w7-carvings/: [screen], a square, free for the thumb)
+  for (const [w, h, cell, free] of [[390, 844, 42, 330], [320, 782, 34, 340], [412, 915, 44, 380], [844, 390, 41, 230], [782, 288, 30, 250]]) {
+    const r = pictureRect(BOARD, BOARD, w, h, true);
+    assert.equal(r.cell, cell, `${w}x${h}`);
+    assert.ok(r.x >= 0 && r.y >= 0 && r.x + r.w <= w && r.y + r.h <= h);
+    if (h > w) assert.ok(r.y >= FRAME.tall.hud && h - r.y - r.h >= free, `${w}x${h}: ${h - r.y - r.h} px under it`);
+    else assert.ok(r.x >= free && w - r.x - r.w >= free, `${w}x${h}: ${r.x} px beside it`);
   }
+  // (a short old phone gives a little of the foot up before the squares go under 28 px)
+  const old = pictureRect(BOARD, BOARD, 320, 568, false);
+  assert.ok(old.cell >= 28 && 568 - old.y - old.h >= 160, `${old.cell}`);
 });
 
 const fingers = (owner: ThumbReader | null) => {
@@ -143,6 +155,13 @@ test('the thumb has four ways: every corner is said without lifting, right, up, 
   assert.equal(four.way, null, 'lifted, he stops');
   f.down(); f.slide(20, -60, 5); assert.equal(four.way, 'up'); f.up();
   assert.deepEqual(f.said, [], 'and the usual slides, flicks and taps say nothing');
+  // (wherever the last look left off, straight back or aside is said within a step and a bit of travel; a slanted slide stays one way)
+  for (let far = 24; far < 80; far += 3) for (const [dx, dy, w] of [[-1, 0, 'left'], [0, 1, 'down'], [0, -1, 'up']] as const) {
+    f.down(); f.slide(far, 0, far); assert.equal(four.way, 'right');
+    f.slide(dx * 28, dy * 28, 28); assert.equal(four.way, w, `${far} px right, then 28 ${w}`);
+    f.up();
+  }
+  f.down(); f.slide(300, 120, 60, () => { if (four.way) assert.equal(four.way, 'right'); }); f.up();
 });
 test('the thumbs owned: any reader gets every finger, two at once; with no owner the touch layer is as it was; a finger the owner had is dead till it lifts', () => {
   const got: string[] = [], both: ThumbReader = { down: (id) => got.push(`down ${id}`), move: (id) => { if (got.at(-1) !== `move ${id}`) got.push(`move ${id}`); }, up: (id) => got.push(`up ${id}`), reset: () => {} };
@@ -168,6 +187,9 @@ test('the keys have the same four ways, the newest one held first; the thumb goe
   four.down(1, 0, 0); four.move(1, 0, 40); assert.equal(e.pictureWay(four), 'down');
   e.clearAll();
   assert.deepEqual([e.pictureWay(four), four.way, e.thumbs === four], [null, null, true]);
+  // (a flick over before anybody looked is said once)
+  four.down(1, 0, 0); four.move(1, 30, 0); four.up(1);
+  assert.deepEqual([four.way, e.pictureWay(four), e.pictureWay(four)], [null, 'right', null]);
   e.takeThumbs(null);
   assert.equal(e.thumbs, null);
 });
@@ -180,17 +202,23 @@ test('on the engine: he stands at the wall and is in it, the stage holds still, 
   assert.equal(W.run, null);
   until(() => sim.p.x < T.wall + 20, () => ({ left: true }));
   until(() => !!W.run);
-  const held = { t: sim.e.gameTime, x: sim.p.x };
+  const held = { t: sim.e.gameTime, x: sim.p.x }, first = dugIn(W);
+  sim.wait(0.6);
+  until(() => first.him.x > 1.9, () => ({ right: true }));
+  const dug = first.squares.length;
+  assert.ok(dug >= 1);
   // (his thumb is the picture's now; left out of the edge he is out again, where he stood)
   until(() => W.run === null, () => ({ left: true }));
   assert.ok(Math.abs(sim.p.x - held.x) < 12 && sim.e.gameTime - held.t < 0.2, 'the stage stood still');
+  assert.equal(first.squares.length, dug);
   assert.ok(!W.walls[0].done && W.walls[0].stone === 'up');
   sim.wait(2);
   assert.equal(W.run, null, 'and it does not take him again till he has gone away from it');
   until(() => sim.p.x < T.wall - 170, () => ({ left: true }));
   until(() => sim.p.x > T.wall - 20, () => ({ right: true }));
   until(() => !!W.run);
-  const g = (W.run as unknown as { game: { game: DigGame } }).game.game;
+  const g = dugIn(W);
+  assert.equal(g, first, 'the same picture, as he left it');
   for (const s of g.seeds) s.got = true;
   until(() => W.run === null, () => ({}), 4);
   assert.ok(W.walls[0].done);
@@ -209,7 +237,70 @@ test('on the engine: he stands at the wall and is in it, the stage holds still, 
   assert.equal(W.run, null, 'done with, it is only a wall');
 });
 
-test('a human hand finishes it by the seeds, both shapes; by the beasts, mostly, and never stuck where no way is free', () => {
-  for (const shape of ['tall', 'wide'] as const) for (const who of ['sure', 'ordinary', 'child'] as const) for (let s = 1; s <= 5; s++) assert.ok(play(shape, 'seeds', 'seeds', who, s).done, `${shape} ${who} ${s}`);
-  assert.ok(FRAME.grow < 0.6);
+/** the way to a place in line with him; let go in the last cell, so he stops in its middle */
+const toPlace = (g: DigGame, x: number, y: number): Way | null => {
+  const dx = x - g.him.x, dy = y - g.him.y;
+  if (g.him.way && Math.abs(dx) + Math.abs(dy) < 0.97) return null;
+  return dx > 1e-6 ? 'right' : dx < -1e-6 ? 'left' : dy > 0 ? 'down' : 'up';
+};
+/** he walks a road of places (each in line with the last), waiting `slow` s at each and `under` s at the last but two; what happened on it */
+const road = (g: DigGame, places: Array<[number, number]>, slow: number, under = slow) => {
+  const out: DigEvent[] = [];
+  places.forEach(([x, y], k) => {
+    for (let i = 0; i < 90 && g.him.state === 'in' && !g.done && (Math.abs(g.him.x - x) > 1e-6 || Math.abs(g.him.y - y) > 1e-6); i++) out.push(...g.step(DT, toPlace(g, x, y)));
+    out.push(...run(g, null, k === places.length - 3 ? under : slow));
+  });
+  return out;
+};
+const small = (seed: number) => new DigGame(DIG_SMALL, seed);
+
+test('the small carving: they sleep till their room is opened, yawn, then come; asleep or yawning they never touch him', () => {
+  const g = small(1);
+  run(g, null, 20);
+  assert.deepEqual(g.beasts.map((b) => b.state), ['sleep', 'sleep']);
+  assert.ok(road(g, [[3, 0], [3, 6]], 0).every((e) => e !== 'wake'), 'digging by it wakes nobody');
+  assert.deepEqual(road(g, [[2, 6]], 0).filter((e) => e === 'wake'), ['wake'], 'the room opened: that one, only once');
+  assert.deepEqual(g.beasts.map((b) => b.state), ['yawn', 'sleep']);
+  run(g, null, DIG.yawn - 0.3);
+  assert.equal(g.beasts[0].state, 'yawn');
+  assert.equal(g.rubs, 0, 'he stood on it all that time');
+  run(g, null, 0.6);
+  assert.equal(g.beasts[0].state, 'walk');
+});
+
+test('the small carving: the road it teaches, by a quick thumb and a slow one, brings the stone down on one of them or both', () => {
+  // (each corner `slow` s late, `under` s under the stone before he steps out)
+  let two = 0, none = 0, rubs = 0, n = 0;
+  for (const [slow, under] of [[0, 1], [0, 2], [0.15, 0.5], [0.15, 1.5], [0.3, 0], [0.3, 0.5]]) for (let s = 1; s <= 25; s++, n++) {
+    const g = small(s);
+    // (down, the left room, along the bottom, the right room, back and up under the stone, out sideways, and he waits)
+    road(g, [[3, 0], [3, 6], [2, 6], [3, 6], [3, 7], [5, 7], [5, 6], [6, 6], [5, 6], [4, 6], [4, 4], [5, 4], [5, 2]], slow, under);
+    rubs += +(g.rubs > 0);
+    run(g, null, 4);
+    two += +(g.pairs > 0); none += +(g.sent === 0);
+  }
+  console.log(`# the small carving's road, ${n} plays: both ${two}, one ${n - two - none}, none ${none}; touched on the way in ${rubs}`);
+  assert.ok(none <= n * 0.15, `${none} of ${n} catch nobody`);
+  assert.ok(two >= n * 0.25, `${two} of ${n} catch both`);
+  assert.ok(rubs <= n * 0.1);
+});
+
+test('dug hollow, a picture still ends: a stone is carved with no whole earth but under it, and with none at all they go home', () => {
+  // (all open but one cell with whole earth under it; he stays where they cannot come)
+  const rows = ['P.=======', '.########', '=========', '=========', '==B===B==', '=========', '=========', '.........', '.........'];
+  const g = own(rows);
+  run(g, null, DIG.recarve + 4);
+  assert.ok(g.stones.length > 0, 'one is carved in the tunnel');
+  const none = own(['P.=======', '.########', '=========', '==B===B==', '=========', '=========']);
+  const ev = run(none, null, DIG.together + DIG.alone + 5);
+  assert.equal(none.stones.length, 0);
+  assert.ok(none.done);
+  assert.equal(ev.filter((e) => e === 'away').length, 2);
+});
+
+test('a human hand finishes every one of them, by the beasts and by the seeds', () => {
+  for (const [spec, plan] of [[DIG_SMALL, 'stones'], [DIG_BIG, 'stones'], [{ ...DIG_BIG, end: 'seeds' }, 'seeds']] as Array<[DigSpec, 'stones' | 'seeds']>) for (const who of ['sure', 'ordinary', 'child'] as const) for (let k = 1; k <= 12; k++) {
+    const p = play(spec, plan, who, k);
+    assert.ok(p.done, `${plan} ${spec.end} ${who} ${k}`);
+  }
 });

@@ -19,29 +19,40 @@ export interface ThumbReader {
 
 export type FourWayDir = 'left' | 'right' | 'up' | 'down';
 export const FOUR_WAY = {
-  /** the thumb goes this far (px) before it says a way, or a new one */
-  step: 12,
+  /** the thumb goes this far (px) before it says a way, or a new one (Matt's lead and SCOUT-W7, 12-23) */
+  step: 24,
 } as const;
 
 /**
  * ONE THUMB, FOUR WAYS: every FOUR_WAY.step px the thumb has gone since the last look, the way it mostly went is the way. Held still it
- * goes on that way; lifted it stops. (A net's slide would not do: it holds across AND up at a corner, so right, up, right again said nothing
+ * goes on that way; lifted it stops, and a flick over before anybody looked is still said once (`read`). (A net's slide would not do: it holds across AND up at a corner, so right, up, right again said nothing
  * at the last turn, the first right never having been let go.) The newest finger is the thumb.
  */
 export class FourWay implements ThumbReader {
   way: FourWayDir | null = null;
   private id: number | null = null;
+  /** said, and nobody has looked yet */
+  private unread: FourWayDir | null = null;
   private x = 0;
   private y = 0;
-  down(id: number, x: number, y: number) { this.id = id; this.x = x; this.y = y; }
+  /** the furthest it has got on its way since the last look */
+  private tip = 0;
+  down(id: number, x: number, y: number) { this.id = id; this.x = x; this.y = y; this.tip = 0; }
   move(id: number, x: number, y: number) {
     if (id !== this.id) return;
-    const mx = x - this.x, my = y - this.y;
+    let mx = x - this.x, my = y - this.y;
+    // (back the way it came is measured from the furthest it got, or a straight turn back would take nearly twice the travel)
+    const w = this.way, on = w === 'right' ? mx : w === 'left' ? -mx : w === 'down' ? my : w === 'up' ? -my : 0;
+    this.tip = Math.max(this.tip, on);
+    if (on < this.tip) { if (w === 'left' || w === 'right') mx -= w === 'right' ? this.tip : -this.tip; else my -= w === 'down' ? this.tip : -this.tip; }
     if (Math.max(Math.abs(mx), Math.abs(my)) < FOUR_WAY.step) return;
     this.x = x;
     this.y = y;
-    this.way = Math.abs(mx) >= Math.abs(my) ? (mx > 0 ? 'right' : 'left') : my > 0 ? 'down' : 'up';
+    this.tip = 0;
+    this.unread = this.way = Math.abs(mx) >= Math.abs(my) ? (mx > 0 ? 'right' : 'left') : my > 0 ? 'down' : 'up';
   }
-  up(id: number) { if (id === this.id) this.reset(); }
-  reset() { this.id = this.way = null; }
+  up(id: number) { if (id === this.id) this.id = this.way = null; }
+  reset() { this.id = this.way = this.unread = null; }
+  /** the way now, asked once a step */
+  read(): FourWayDir | null { const w = this.way ?? this.unread; this.unread = null; return w; }
 }

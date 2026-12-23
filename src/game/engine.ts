@@ -943,7 +943,7 @@ export class GameEngine {
     inp.takeThumbs(thumb);
     inp.onVine = inp.onNet = true;
     inp.update(dt);
-    run.step(dt, inp.pictureWay(thumb), this.viewCssH > this.viewCssW ? 'tall' : 'wide');
+    run.step(dt, inp.pictureWay(thumb));
     if (run.phase !== 'over') return;
     this.picture = null;
     inp.onVine = inp.onNet = false;

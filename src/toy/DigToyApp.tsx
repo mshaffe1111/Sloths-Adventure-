@@ -15,34 +15,37 @@ import { threadFixtureLevel } from '../game/threadFixtureStage.ts';
 import { sound } from '../game/audio.ts';
 import type { PicturePiece } from '../game/pieces/picturePiece.ts';
 import type { PictureRun } from '../game/pictures/pictureRun.ts';
-import type { DigKept } from '../game/pictures/dig.ts';
+import type { MaterialId } from '../game/pictures/materials.ts';
+import type { DigGame } from '../game/pictures/dig.ts';
 
-const ENDS = [['dig', 'The beasts'], ['dig-seeds', 'The seeds'], ['dig-either', 'Either']] as const;
+const PICS = [['dig-small', 'The first: two sleepers'], ['dig', 'The second: till the beasts are gone'], ['dig-seeds', 'The second: till he has the seeds'], ['dig-either', 'The second: either']] as const;
+const LOOKS = [['stone', 'Stone'], ['fireflies', 'Fireflies']] as const;
 interface Kept { when: string; end: string; sound: boolean; lines: string[] }
 interface Inside { pieces: Array<{ kind: string }>; gameTime: number }
 const KEY = 'dig-toy-plays';
 const load = (): Kept[] => { try { return JSON.parse(localStorage.getItem(KEY) ?? '[]') as Kept[]; } catch { return []; } };
-const text = (k: Kept, i: number) => `PLAY ${i + 1}, ${k.when}, done by: ${k.end}, sound ${k.sound ? 'on' : 'off'}\n${k.lines.join('\n')}`;
+const text = (k: Kept, i: number) => `PLAY ${i + 1}, ${k.when}, ${k.end}, sound ${k.sound ? 'on' : 'off'}\n${k.lines.join('\n')}`;
 
+const dug = (r: PictureRun) => (r.game as unknown as { game: DigGame }).game;
 /** one time in the picture, written down as it goes: what happened and when */
 class Watch {
   lines: string[] = [];
   private run: PictureRun | null = null;
   private seen = 0;
-  private was: DigKept = { seeds: [], beasts: [], sent: 0, pairs: 0, rubs: 0 };
+  private rubs = 0;
   look(run: PictureRun | null) {
-    if (run && run !== this.run) { this.run = run; this.seen = 0; this.lines.push('went in'); this.was = run.game.keep() as DigKept; }
+    if (run && run !== this.run) { this.run = run; this.seen = 0; this.lines.push('went in'); this.rubs = dug(run).rubs; }
     const r = this.run;
     if (!r) return;
     const at = `${r.played.toFixed(1).padStart(6)} s  `;
     for (; this.seen < r.log.length; this.seen++) {
       const { t, what } = r.log[this.seen];
-      const say = { seed: 'a seed', fall: 'a stone falls', one: 'A BEAST SENT OFF', two: 'TWO BEASTS AT ONCE', rub: 'rubbed out', away: 'a beast stays away (kindness)', carve: 'a new stone', done: 'DONE' }[what];
+      const say = { seed: 'a seed', fall: 'a stone falls', one: 'A BEAST SENT OFF', two: 'TWO BEASTS AT ONCE', rub: 'rubbed out', away: 'a beast stays away (kindness)', wake: 'a sleeper wakes', carve: 'a new stone', done: 'DONE' }[what];
       if (say) this.lines.push(`${t.toFixed(1).padStart(6)} s  ${say}`);
     }
     if (!run) {
-      const k = r.game.keep() as DigKept;
-      this.lines.push(`${at}came out ${r.game.done ? 'with it done' : 'BEFORE IT WAS DONE'}: ${k.sent} sent off by a stone, ${k.seeds.filter(Boolean).length} of 4 seeds, rubbed out ${k.rubs - this.was.rubs}${r.turns ? `, phone turned ${r.turns}x` : ''}`);
+      const k = dug(r);
+      this.lines.push(`${at}came out ${r.game.done ? 'with it done' : 'BEFORE IT WAS DONE'}: ${k.sent} sent off by a stone, ${k.seeds.length ? `${k.seeds.filter((q) => q.got).length} of ${k.seeds.length} seeds, ` : ''}rubbed out ${k.rubs - this.rubs}, dug ${k.squares.length} squares`);
       this.run = null;
     }
   }
@@ -53,9 +56,11 @@ export default function App() {
   const [input] = React.useState(() => new InputEngine());
   const engine = React.useRef<GameEngine | null>(null);
   const watch = React.useRef(new Watch());
-  const [end, setEnd] = React.useState<string>(ENDS[0][0]);
+  const [end, setEnd] = React.useState<string>(PICS[0][0]);
   const now = React.useRef(end);
   const seed = React.useRef(1);
+  const [look, setLook] = React.useState<MaterialId>('stone');
+  const lookNow = React.useRef<MaterialId>('stone');
   const [open, setOpen] = React.useState(false);
   const [done, setDone] = React.useState(false);
   const [told, setTold] = React.useState(true);
@@ -66,7 +71,7 @@ export default function App() {
   const keep = React.useCallback(() => {
     const w = watch.current;
     if (!w.lines.length) return;
-    const k: Kept = { when: new Date().toLocaleString(), end: ENDS.find((e) => e[0] === now.current)![1], sound: !sound.isMuted, lines: w.lines };
+    const k: Kept = { when: new Date().toLocaleString(), end: PICS.find((e) => e[0] === now.current)![1], sound: !sound.isMuted, lines: w.lines };
     watch.current = new Watch();
     setPlays((was) => {
       const next = [...was, k].slice(-60);
@@ -83,7 +88,7 @@ export default function App() {
     setEnd(kind); setOpen(false); setDone(false); setLog(false); setTold(true);
     // (another roll of the beasts' ways each time)
     const n = seed.current++;
-    DIRECT_LEVELS[DIG_TOY] = { id: DIG_TOY, layouts: [{ normal: digToyLayout('normal', kind, n), easy: digToyLayout('easy', kind, n) }] };
+    DIRECT_LEVELS[DIG_TOY] = { id: DIG_TOY, layouts: [{ normal: digToyLayout('normal', kind, n, lookNow.current), easy: digToyLayout('easy', kind, n, lookNow.current) }] };
     watch.current = new Watch();
     input.clearAll();
     const none = () => {};
@@ -119,10 +124,10 @@ export default function App() {
       <button type="button" className="ft-chip" aria-label="Switch" aria-expanded={open} onClick={() => setOpen(!open)}>•••</button>
       {told && !done && !log && !open && <p className="ft-line">Stand still at the big carving.</p>}
       {open && (
-        <div className="ft-card ft-pick" role="dialog" aria-label="What ends it">
-          <div>What finishes the carving:</div>
+        <div className="ft-card ft-pick" role="dialog" aria-label="The picture">
+          {PICS.map(([k, name]) => <button type="button" key={k} className={end === k ? 'on' : ''} onClick={() => start(k)}>{name}</button>)}
           <div className="ft-row">
-            {ENDS.map(([k, name]) => <button type="button" key={k} className={end === k ? 'on' : ''} onClick={() => start(k)}>{name}</button>)}
+            {LOOKS.map(([k, name]) => <button type="button" key={k} className={`wide ${look === k ? 'on' : ''}`} onClick={() => { lookNow.current = k; setLook(k); start(now.current); }}>{name}</button>)}
           </div>
           <div className="ft-row">
             <button type="button" className="wide" onClick={() => { sound.toggleMute(); setMuted(sound.isMuted); }}>{muted ? 'Sound is off' : 'Sound is on'}</button>

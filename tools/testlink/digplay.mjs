@@ -1,5 +1,5 @@
 /**
- * THE DUG CARVING'S PAGE, PLAYED BY A FINGER on the built page in real time, both ways up (ENG-W7DIG): node tools/testlink/digplay.mjs <out dir> [kind: dig|dig-seeds|dig-either]
+ * THE DUG CARVING'S PAGE, PLAYED BY A FINGER on the built page in real time, both ways up (ENG-W7DIG): node tools/testlink/digplay.mjs <out dir> [kind: dig-small|dig|dig-seeds|dig-either] [fireflies]
  * One finger (real touch events, never lifted at a corner) steers to the four seeds, or under a stone and aside; stills of each moment, how long each
  * turn took from the finger to the picture, what was written down, any page error.
  */
@@ -29,7 +29,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([na
   const lift = async () => { if (fing.down) { fing.down = false; await send('touchEnd'); } fing.x = width / 2; fing.y = height * 0.72; };
   const V = { left: [-36, 0], right: [36, 0], up: [0, -36], down: [0, 36] }, turns = [];
   /** a corner without lifting: the finger bends, and the time till the picture has him going that way */
-  const go = async (way, till, s) => { const t = Date.now(); if (fing.x < 60 || fing.x > width - 60 || fing.y < 60 || fing.y > height - 40) await lift(); await slide(...V[way]); await until((q) => !q.g || q.g.way === way || till(q), 3).catch(() => {}); turns.push(Date.now() - t); return until((q) => !q.g || q.g.done || till(q), s); };
+  const go = async (way, till, s) => { const t = Date.now(); if (fing.x < 60 || fing.x > width - 60 || fing.y < 60 || fing.y > height - 60) await lift(); await slide(...V[way]); await until((q) => !q.g || q.g.way === way || till(q), 3).catch(() => {}); turns.push(Date.now() - t); return until((q) => !q.g || q.g.done || till(q), s); };
   const to = async (x, y) => { for (let k = 0; k < 40; k++) { const { g } = await S(); if (!g || g.done || (Math.abs(g.x - x) < 0.35 && Math.abs(g.y - y) < 0.35)) return; if (g.state !== 'in') { await lift(); await page.waitForTimeout(200); continue; } const solid = (cx, cy) => g.rock[cy * g.cols + cx] || g.stones.some((s) => s.state !== 'gone' && Math.round(s.x) === cx && Math.round(s.y) === cy); const cx = Math.round(g.x), cy = Math.round(g.y), h = Math.abs(x - g.x) > 0.35 && !solid(cx + Math.sign(x - cx), cy); if (h) { const w = x > g.x ? 'right' : 'left'; await go(w, (q) => q.g.state !== 'in' || (w === 'right' ? q.g.x >= x - 0.3 : q.g.x <= x + 0.3) || solid(Math.round(q.g.x) + Math.sign(x - q.g.x), Math.round(q.g.y)), 6); } else { const w = y > g.y ? 'down' : 'up'; await go(w, (q) => q.g.state !== 'in' || (w === 'down' ? q.g.y >= y - 0.3 : q.g.y <= y + 0.3) || solid(Math.round(q.g.x), Math.round(q.g.y) + Math.sign(y - q.g.y)), 6); } } };
   try {
     await page.goto(`http://127.0.0.1:${srv.address().port}/`);
@@ -37,7 +37,10 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([na
     await page.waitForTimeout(400);
     await shot('1-hall');
     await page.tap('.ft-chip');
-    await page.locator('.ft-row').first().locator('button').nth(['dig', 'dig-seeds', 'dig-either'].indexOf(kind)).tap();
+    await page.waitForTimeout(150);
+    await shot('0-switch');
+    if (process.argv[4] === 'fireflies') { await page.getByText('Fireflies').tap(); await page.waitForTimeout(400); await page.tap('.ft-chip'); }
+    await page.locator('.ft-pick > button').nth(['dig-small', 'dig', 'dig-seeds', 'dig-either'].indexOf(kind)).tap();
     await page.waitForTimeout(500);
     await slide(60, 0, 8);
     await until((q) => q.x > 385);
@@ -47,13 +50,16 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([na
     await shot('2-going-in');
     await until((q) => q.phase === 'play');
     await shot('3-in');
+    if (kind === 'dig-small') { await to(3, 0); await to(3, 3); await page.waitForTimeout(300); await shot('4-small'); await to(3, 6); await to(2, 6); await shot('5-small-a-room'); for (const [x, y] of [[3, 6], [3, 7], [5, 7], [5, 6], [6, 6], [5, 6], [4, 6], [4, 4]]) await to(x, y); await shot('6-small-up-under-it'); await to(5, 4); await to(5, 2); await lift(); await page.waitForTimeout(900); await shot('7-small-it-falls'); await page.waitForTimeout(1500); const q = await S(); console.log(`${name}: the small carving's road by a finger: beasts ${q.g ? q.g.beasts.join(' ') : 'gone'}, rubbed out ${q.g?.rubs}`); }
+    else {
     await go('right', (q) => q.g.x >= 3.2, 5);
     await shot('4-under-the-first-stone');
     await to(5, 1);
     await page.waitForTimeout(700);
     await shot('5-it-has-fallen');
     for (let k = 0; k < 40; k++) { const { g } = await S(); if (!g || g.done) break; const s = g.seeds.filter((q) => !q.got).sort((a, b) => Math.hypot(a.x - g.x, a.y - g.y) - Math.hypot(b.x - g.x, b.y - g.y))[0]; if (!s) break; if (g.state !== 'in') { await lift(); await page.waitForTimeout(150); continue; } await to(s.x, s.y); if (k === 1) await shot('6-digging'); }
-    if (kind !== 'dig') {
+    }
+    if (kind === 'dig-seeds' || kind === 'dig-either') {
       await until((q) => q.phase === 'hold' || q.phase === null, 20);
       await shot('7-done');
       await until((q) => q.phase === null && q.stone === 'wobble');

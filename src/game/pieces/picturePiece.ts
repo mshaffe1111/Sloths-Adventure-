@@ -5,9 +5,10 @@
  */
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { Platform } from '../types.ts';
+import { MATERIALS, type MaterialId } from '../pictures/materials.ts';
 import { PICTURE_KINDS } from '../pictures/kinds.ts';
 import { PictureRun, type Rect } from '../pictures/pictureRun.ts';
-import type { PictureGame, PictureKind, Shape } from '../pictures/picture.ts';
+import type { PictureGame } from '../pictures/picture.ts';
 import { sound } from '../audio.ts';
 
 export const WALL = {
@@ -18,7 +19,7 @@ export const WALL = {
   /** the real stone: its size (px), its wobble (s) and its fall (px/s²) */
   stone: 120, wobble: 1.2, g: 1800,
 } as const;
-export interface PictureRow { x: number; floor: number; /** pictures/kinds.ts */ kind: string; seed?: number; /** the real stone: its middle, the floor it lands on, how high over it its foot hangs */ stone: { x: number; floor: number; up: number } }
+export interface PictureRow { x: number; floor: number; /** its rule and layout (pictures/kinds.ts) */ kind: string; /** what it is made of (pictures/materials.ts); stone when unset */ material?: MaterialId; seed?: number; /** the real stone: its middle, the floor it lands on, how high over it its foot hangs */ stone: { x: number; floor: number; up: number } }
 export interface PictureLaid extends PictureRow { plat: number }
 
 export function layPicture(r: PictureRow, put: (p: { x: number; y: number; width: number; height: number; type: 'solid'; art: 'kit' }) => { id: number }): PictureLaid {
@@ -27,7 +28,7 @@ export function layPicture(r: PictureRow, put: (p: { x: number; y: number; width
   return { ...r, plat: put({ x: r.stone.x - s / 2, y: r.stone.floor - r.stone.up - s, width: s, height: s, type: 'solid', art: 'kit' }).id };
 }
 
-interface Wall { row: PictureLaid; kind: PictureKind; game: PictureGame; kept: unknown; done: boolean; paw: number; armed: boolean; stone: 'up' | 'wobble' | 'fall' | 'down'; t: number; vy: number }
+interface Wall { row: PictureLaid; game: PictureGame; done: boolean; paw: number; armed: boolean; stone: 'up' | 'wobble' | 'fall' | 'down'; t: number; vy: number }
 
 export class PicturePiece implements StagePiece {
   readonly kind = 'picture';
@@ -38,7 +39,7 @@ export class PicturePiece implements StagePiece {
   readonly runs: Array<{ wall: number; run: PictureRun }> = [];
 
   constructor(rows: readonly PictureLaid[]) {
-    this.walls = rows.map((row) => { const kind = PICTURE_KINDS[row.kind]; return { row, kind, game: kind.make('tall', row.seed ?? 1), kept: undefined, done: false, paw: 0, armed: true, stone: 'up', t: 0, vy: 0 }; });
+    this.walls = rows.map((row) => ({ row, game: PICTURE_KINDS[row.kind].make(row.seed ?? 1), done: false, paw: 0, armed: true, stone: 'up', t: 0, vy: 0 }));
   }
 
   /** the picture's place on its wall (world px) */
@@ -48,24 +49,22 @@ export class PicturePiece implements StagePiece {
   }
 
   step(dt: number, host: PieceHost) {
-    const p = host.player, shape: Shape = host.view.h > host.view.w ? 'tall' : 'wide';
+    const p = host.player;
     this.walls.forEach((w, i) => {
-      if (!this.run && w.game.cols > w.game.rows !== (shape === 'wide')) w.game = w.kind.make(shape, w.row.seed ?? 1, w.game.keep());
       const off = Math.abs(p.x - w.row.x), at = !w.done && p.grounded && Math.abs(p.y - w.row.floor) < 4 && off < WALL.near && Math.abs(p.vx) < WALL.still;
       if (off > WALL.away) w.armed = true;
       w.paw = at && w.armed ? w.paw + dt : 0;
       if (w.paw >= WALL.paw && host.openPicture) {
         w.paw = 0;
         w.armed = false;
-        const run = new PictureRun(w.kind, w.row.seed ?? 1, shape, w.kept, (done, kept) => {
-          w.done = done; w.kept = kept; w.game = run.game;
-          if (done) { w.stone = 'wobble'; w.t = 0; sound.playRockWarn(); }
+        const run = new PictureRun(w.game, MATERIALS[w.row.material ?? 'stone'], () => {
+          if ((w.done = w.game.done)) { w.stone = 'wobble'; w.t = 0; sound.playRockWarn(); }
           this.run = null;
         });
         this.run = run;
         this.runs.push({ wall: i, run });
         sound.playStoneHears();
-        host.openPicture(run, () => PicturePiece.rect({ row: w.row, game: run.game }));
+        host.openPicture(run, () => PicturePiece.rect(w));
       }
       this.fall(w, dt, host);
     });
@@ -98,7 +97,7 @@ export class PicturePiece implements StagePiece {
       if (w.paw > 0) { const u = w.paw / WALL.paw; ctx.fillStyle = '#fffbe8'; ctx.fillRect(r.x - m + 4, r.y + r.h + m - 4 - (r.h + 2 * m - 8) * u, r.w + 2 * m - 8, (r.h + 2 * m - 8) * u); }
       ctx.save();
       ctx.translate(r.x, r.y);
-      w.game.draw(ctx, r.w / w.game.cols);
+      w.game.draw(ctx, r.w / w.game.cols, MATERIALS[w.row.material ?? 'stone']);
       ctx.restore();
       const q = host.platforms.find((k) => k.id === w.row.plat);
       if (!q) continue;
