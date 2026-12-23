@@ -20,8 +20,6 @@ export const HANDS_FRAMES = {
   pad: { w: 132, h: 132, n: 4, what: 'the thumb\'s place on the glass: up, a thin ring and a paw in it, amber; down, filled; the same two, green' },
   thumb: { w: 74, h: 132, n: 1, what: 'a thumb, pale, to show how: comes up from below' },
   close: { w: 200, h: 200, n: 1, what: 'the ring that shuts on both his hands while the thunder comes' },
-  rain: { w: 160, h: 320, n: 1, what: 'rain, slanting, repeating' },
-  bolt: { w: 220, h: 420, n: 1, what: 'far lightning' },
   dust: { w: 20, h: 14, n: 1, what: 'a puff of grit as he takes hold' },
 } as const;
 export type HandsFrame = keyof typeof HANDS_FRAMES;
@@ -34,7 +32,7 @@ export function pic(name: HandsFrame, i = 0): HTMLCanvasElement | null {
   const key = `${name}${i}`, had = baked.get(key);
   if (had) return had;
   if (typeof document === 'undefined') return null;
-  const f = HANDS_FRAMES[name], c = document.createElement('canvas'), d = name === 'bolt' ? 1 : DENSITY;
+  const f = HANDS_FRAMES[name], c = document.createElement('canvas'), d = DENSITY;
   c.width = f.w * d; c.height = f.h * d;
   const g = c.getContext('2d');
   if (!g) return null;
@@ -130,8 +128,6 @@ const PAINT: Record<HandsFrame, (g: G, w: number, h: number, i: number) => void 
     g.beginPath(); g.moveTo(m - 14, 30); g.quadraticCurveTo(m - 13, 11, m, 11); g.quadraticCurveTo(m + 13, 11, m + 14, 30); g.stroke();
   },
   close(g, w) { const m = w / 2; g.strokeStyle = 'rgba(20, 26, 40, 0.5)'; g.lineWidth = 12; g.beginPath(); g.arc(m, m, 88, 0, 7); g.stroke(); g.strokeStyle = '#f4f8ff'; g.lineWidth = 7; g.stroke(); },
-  rain(g, w, h) { const r = seeded(5); g.strokeStyle = 'rgba(206, 222, 236, 0.34)'; g.lineWidth = 1.5; for (let k = 0; k < 34; k++) { const x = r() * w, y = r() * h, l = 18 + r() * 22; for (const dx of [-w, 0, w]) for (const dy of [-h, 0]) { g.beginPath(); g.moveTo(x + dx, y + dy); g.lineTo(x + dx - l * 0.28, y + dy + l); g.stroke(); } } },
-  bolt(g, w, h) { const pts: Array<[number, number]> = [[w * 0.6, 0], [w * 0.44, h * 0.2], [w * 0.58, h * 0.24], [w * 0.36, h * 0.5], [w * 0.52, h * 0.54], [w * 0.28, h * 0.98]]; for (const [col, lw] of [['rgba(190, 214, 255, 0.35)', 20], ['rgba(226, 238, 255, 0.8)', 8], ['#ffffff', 3.5]] as const) { g.strokeStyle = col; g.lineWidth = lw; g.lineJoin = 'miter'; g.beginPath(); pts.forEach(([x, y], k) => (k ? g.lineTo(x, y) : g.moveTo(x, y))); g.moveTo(w * 0.36, h * 0.5); g.lineTo(w * 0.12, h * 0.7); g.stroke(); } },
   dust(g, w, h) { g.fillStyle = 'rgba(214, 220, 222, 0.8)'; for (const [x, y, q] of [[6, 8, 4.5], [12, 6, 5], [15, 9, 3.6]] as const) { g.beginPath(); g.arc(x, y, q, 0, 7); g.fill(); } void w; void h; },
 };
 /** a picture, its middle at (x, y) */
@@ -171,8 +167,8 @@ function drawArm(ctx: G, sx: number, sy: number, hx: number, hy: number, side: S
 export function drawPokeyOn(ctx: G, w: HandsWall, t: number): boolean {
   const body = pic('body'), fb = HANDS_FRAMES.body;
   if (!body || !pic('head', 0)) return false;
-  const [l, r] = w.hands, out = l.does === 'out' || l.does === 'go' ? 0 : r.does === 'out' || r.does === 'go' ? 1 : -1, tilt = Math.max(-0.3, Math.min(0.3, -w.vx * 0.0011)), squeeze = !Number.isNaN(w.flash) || w.boomed < 0.5;
-  const shaking = w.boomed < 0.5 ? Math.sin(t * 70) * 3 * (1 - w.boomed / 0.5) : 0, x = w.x + shaking, y = w.y;
+  const [l, r] = w.hands, out = l.does === 'out' || l.does === 'go' ? 0 : r.does === 'out' || r.does === 'go' ? 1 : -1, tilt = Math.max(-0.3, Math.min(0.3, -w.vx * 0.0011)), squeeze = !Number.isNaN(w.flash) || w.rolls || w.boomed < 0.3;
+  const shaking = w.rolls ? Math.sin(t * 70) * 3 : 0, x = w.x + shaking, y = w.y;
   const arm = (h: Hand, s: Side) => drawArm(ctx, x + (s ? 1 : -1) * HANDS.shoulder.x, y + HANDS.shoulder.y, h.x, h.y, s);
   // (an arm hanging by his side is before his belly, one over his head behind his head)
   ctx.save(); ctx.translate(x, y - 24); ctx.rotate(tilt); ctx.drawImage(body, -fb.w / 2, -6, fb.w, fb.h - 4); ctx.restore();

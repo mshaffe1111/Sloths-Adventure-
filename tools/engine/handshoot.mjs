@@ -41,14 +41,31 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([na
   await go(0, -4, -42, '4-left-lifts', '5-left-has-it');
   await go(1, 2, -62, '6-right-lifts', '7-right-has-it');
   await go(0, 10, -56); await go(1, 4, -58); await go(0, -12, -48);
-  await go(1, -10, -56);
-  await up(0);
-  for (let i = 0; i < 40 && !((await S()).flash >= 0 && (await S()).flash !== null); i++) await step(66);
-  await step(300); await shot('8-flash-one-hand-out');
+  // (the first flash came as his right hand took that one; both down till it is over)
+  for (let i = 0; i < 60 && ((await S()).flash ?? -1) >= 0; i++) await step(66);
+  await step(600);
+  await go(1, -10, -52); await go(0, 6, -58);
+  await up(1); await step(200); await shot('7b-high-up'); await down(1, 10, -52); await step(400);
+  for (let i = 0; i < 30 && !(((await S()).flash ?? -1) >= 0); i++) await step(66);
+  await up(0); await step(260); await shot('8-flash-one-hand-out');
   await down(0, 0, 0); await step(500); await shot('9-both-down-the-count');
-  await step(1100); await shot('10-boom');
-  await step(500); await up(0); await up(1); await step(620); await shot('11-both-off');
-  await step(2500); await shot('12-down-on-the-ledge');
+  for (let i = 0; i < 40 && !(await page.evaluate(() => window.__engine().pieces.find((r) => r.kind === 'hands').wall.rolls)); i++) await step(66);
+  await step(132); await shot('10-it-rolls');
+  await step(1300);
+  // (on to the top by what is lit for the free hand, both down while it thunders)
+  const lit = (s) => page.evaluate((s) => { const q = window.__engine().pieces.find((r) => r.kind === 'hands'), W = q.wall, h = W.hands[s], n = W.offers(s)[0], z = window.__engine().zoom; return n && h.from ? { dx: ((n.x - h.from.x) * z) / 2.1, dy: ((n.y - h.from.y) * z) / 2.1 } : null; }, s);
+  for (let k = 0; k < 12; k++) {
+    const q = await page.evaluate(() => { const r = window.__engine().pieces.find((r) => r.kind === 'hands'), W = r.wall; return { on: r.on, state: W.state, busy: !Number.isNaN(W.flash) || W.rolls, low: W.hands[0].y >= W.hands[1].y ? 0 : 1 }; });
+    if (!q.on || q.state === 'climbs') break;
+    if (q.busy) { await step(200); k--; continue; }
+    await up(q.low); await step(200); const d = await lit(q.low); await down(q.low, d?.dx ?? 0, d?.dy ?? 0); await step(300); if ((await S()).state === 'climbs') break; await pull(q.low, 200);
+  }
+  await step(240); await shot('11-over-the-top'); await up(0); await up(1); await step(1100); await shot('12-on-top');
+  // (and again from the foot: both let go, high up)
+  await page.evaluate(() => { const e = window.__engine(), q = e.pieces.find((r) => r.kind === 'hands'); q.wall.ledge = q.row.foot; q.wall.again(); q.away = false; Object.assign(e.player, { x: q.row.x, y: q.row.foot, vx: 0, vy: 0, grounded: true }); });
+  at[0] = { ...rest[0] }; at[1] = { ...rest[1] };
+  await step(1500); await down(0); await down(1); await step(700); await go(0, -4, -42); await go(1, 2, -62); await go(0, 10, -56);
+  await up(0); await up(1); await step(620); await shot('13-both-off');
   await ctx.close();
 }));
 await browser.close();

@@ -8,7 +8,8 @@ import type { GeneratedStage } from '../stageGenerator.ts';
 import { sound } from '../audio.ts';
 import { vibrate } from '../haptics.ts';
 import { HANDS, HandsWall, HandThumbs, type HandsGlass, type HandsSay, type Side, type StageHands } from '../hands.ts';
-import { drawPokeyOn, drawWall, pic, put, warmHands } from '../handsArt.ts';
+import { drawFx } from '../bossFx.ts';
+import { drawPokeyOn, drawWall, put, warmHands } from '../handsArt.ts';
 
 /** this near its middle, at its foot, he is at the wall (px) */
 const NEAR = 46, WIDE = 170;
@@ -61,6 +62,7 @@ export class HandsPiece implements StagePiece {
     w.hands.forEach((h, i) => { if (h.hold && had[i] !== h.hold && h.from) this.moved[i]++; });
     for (const s of w.says) this.say(s, host);
     w.says.length = 0;
+    if (w.rolls) host.shake(0.09);
     for (const b of this.bits) b.t += dt;
     while (this.bits.length && this.bits[0].t > 0.45) this.bits.shift();
     this.white = Math.max(0, this.white - dt * 2.6); this.bolt = Math.max(0, this.bolt - dt * 2.2);
@@ -91,11 +93,10 @@ export class HandsPiece implements StagePiece {
     const v = host.view, w = this.wall, row = this.row, t = host.t;
     if (layer === 'back') { drawWall(ctx, row.x - WIDE, row.x + WIDE, row.top, row.foot, v.y - 20, v.y + v.h + 20, row.ledges ?? []); return; }
     if (layer === 'world') {
-      const free = this.on ? w.hands.map((h, i) => ((h.does === 'out' || (w.state === 'stands' && !h.hold && h.does !== 'go')) ? i as Side : -1)) : [];
+      // (a hold a free hand would do well to have now is lit in that hand's colour)
+      if (this.on) for (const s of [0, 1] as const) w.offers(s).forEach((h, k) => put(ctx, 'glow', s, h.x, h.y, (k ? 0.86 : 1) + 0.06 * Math.sin(t * 6), k ? 0.45 : 0.95));
       for (const h of w.holds) {
         if (h.y < v.y - 40 || h.y > v.y + v.h + 40) continue;
-        // (a hold a free hand can have now is lit in that hand's colour)
-        for (const s of free) if (s >= 0 && w.reaches(s as Side, h) && h !== w.hands[s as Side].from && (w.state !== 'stands' || (h.x - row.x) * (s ? 1 : -1) > 0)) put(ctx, 'glow', s, h.x, h.y, 1 + 0.06 * Math.sin(t * 6), 0.85);
         const left = h.life !== undefined && h.held > 0 ? 1 - h.held / h.life : 1;
         put(ctx, 'hold', h.lip ? 1 : 0, h.x + (left < 0.5 ? Math.sin(t * 60) * 2 : 0), h.y + 4);
       }
@@ -108,9 +109,7 @@ export class HandsPiece implements StagePiece {
   /** each thumb's place on the glass, and the storm over all of it */
   private drawGlass(ctx: CanvasRenderingContext2D, t: number) {
     const g = this.glass, w = this.wall, tall = g.h > g.w, at = tall ? REST.upright : REST.sideways, was = ctx.globalAlpha;
-    const rain = pic('rain');
-    if (rain) for (let x = 0; x < g.w; x += 160) for (let y = -320 + ((t * 620) % 320); y < g.h; y += 320) ctx.drawImage(rain, x, y, 160, 320);
-    if (this.bolt > 0) put(ctx, 'bolt', 0, g.w * (w.shakes % 2 ? 0.2 : 0.8), g.h * 0.24, 0.8, this.bolt);
+    if (this.bolt > 0) drawFx(ctx, 'bolt', g.w * (w.shakes % 2 ? 0.16 : 0.84), 0, (g.h * 0.55 * 140) / 572, { h: g.h * 0.55, ax: 0.5, ay: 0, alpha: Math.min(1, this.bolt * 1.4) });
     if (this.white > 0) { ctx.globalAlpha = was * this.white * 0.62; ctx.fillStyle = '#f2f7ff'; ctx.fillRect(0, 0, g.w, g.h); ctx.globalAlpha = was; }
     const count = w.count, k = tall ? 1 : 0.92;
     ([0, 1] as const).forEach((s) => {
@@ -120,6 +119,7 @@ export class HandsPiece implements StagePiece {
       put(ctx, 'pad', s * 2 + (down ? 1 : 0), x, y, k * (down ? 1 + 0.14 * Math.max(0, 1 - h.took / 0.2) : 1 + 0.03 * Math.sin(t * 5)), down ? 0.95 : 0.9);
       // (the count: a ring shuts on it)
       if (!Number.isNaN(count)) put(ctx, 'close', 0, x, y, (1.5 - 0.86 * count) * k, down ? 0.9 : 0.6 + 0.4 * Math.sin(t * 24));
+      else if (w.rolls) put(ctx, 'close', 0, x + Math.sin(t * 80 + s) * 4, y, 0.64 * k, 0.95);
       this.ghost(ctx, s, { x, y }, t);
     });
   }

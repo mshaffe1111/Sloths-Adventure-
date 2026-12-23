@@ -4,7 +4,7 @@
  *   put down again   where the thumb went, the hand goes: higher on the glass, higher on the wall. Put back where it was, it takes its old hold again
  *   slid while down  his weight: pulled down, he pulls himself up; aside, he leans
  *   both up          a breath, then he slides down the wall; a thumb down on the way catches hold
- *   the thunder      a flash, a count, the boom: both hands on something good, or he is shaken down to the last ledge. BOTH THUMBS DOWN IS ALWAYS SAFE
+ *   the thunder      a flash, a count, the boom, and it rolls: both hands on something good till it is over, or he is shaken down to the last ledge. BOTH THUMBS DOWN IS ALWAYS SAFE
  * THE HOLDS ARE A LIVE LIST: one may be put in the wall (`add`) and taken from it (`drop`) while he hangs there, and a hand looks for its hold as it GETS there,
  * never as it sets out (10-8: a fork that sticks is a hold). `aimOf` says where a hand that is out is going to be, and how long it has been out.
  * All in world px and seconds; it knows no glass, no thumb and no picture (HandThumbs below turns fingers into hands). No stage id, world number or x of its own.
@@ -49,6 +49,8 @@ export const HANDS = {
   pull: 62, sag: 16, lean: 26,
   /** the thunder: a hand that gets hold this soon after the boom was in time (s); how much longer Easy counts; the least rest between two (s) */
   grace: 0.16, easy: 1.4, rest: 3.2,
+  /** and it ROLLS this long, the wall shaking: he holds on till it is over (s; Easy). A boom that was only a moment, a hand that never minded it came through 97 times in 100 */
+  roll: 0.75, easyRoll: 0.4,
   /** shaken off, he is down on his ledge in this long at the most (s) */
   drop: 0.55,
   /** and stands this long before a thumb still down takes hold again (s) */
@@ -129,8 +131,14 @@ export class HandsWall {
   }
   /** how far he has pulled himself up now (px) */
   private pulled(): number { const on = this.hands.filter((h) => h.hold); return on.length ? on.reduce((a, h) => a + h.py, 0) / on.length : 0; }
-  /** the hold a hand pointed like this means: THE ONE PLACE THAT SAYS SO */
+  /** the hold a hand pointed like this means: THE ONE PLACE THAT SAYS SO. None that way and its own gone: the nearest it can have, so a thumb that is down always ends on something */
   meant(s: Side, h: Pick<Hand, 'from' | 'ax' | 'ay' | 'dx' | 'dy'>): Hold | null {
+    const m = this.pointed(s, h);
+    if (m || this.state === 'stands') return m;
+    const at = h.from ?? this.shoulder(s);
+    return this.holds.filter((q) => this.reaches(s, q)).sort((a, b) => Math.hypot(a.x - at.x, a.y - at.y) - Math.hypot(b.x - at.x, b.y - at.y))[0] ?? null;
+  }
+  private pointed(s: Side, h: Pick<Hand, 'from' | 'ax' | 'ay' | 'dx' | 'dy'>): Hold | null {
     const { from, dx, dy } = h, can = this.holds.filter((q) => this.reaches(s, q)), back = from && this.holds.includes(from) && this.reaches(s, from) ? from : null;
     const far = Math.hypot(dx, dy);
     if (from && !Number.isNaN(far)) {
@@ -195,6 +203,14 @@ export class HandsWall {
     const f = h.from ?? { x: h.sx, y: h.sy };
     return { x: f.x, y: f.y - HANDS.out, out: h.t };
   }
+  /** the holds worth showing to hand s while it is free: from his feet, its first; on the wall, the nearest two over the one it left (its own side before the other) */
+  offers(s: Side): Hold[] {
+    const h = this.hands[s];
+    if (h.hold || h.does === 'go' || this.state === 'falls' || this.state === 'climbs' || this.state === 'over') return [];
+    if (this.state === 'stands' || !h.from) { const f = this.first(s); return f ? [f] : []; }
+    const f = h.from, o = this.hands[1 - s].hold, far = (q: Hold) => Math.hypot(q.x - f.x, q.y - f.y) + (o && (q.x - o.x) * (s ? 1 : -1) < -8 ? 120 : 0);
+    return this.holds.filter((q) => q !== f && q.y < f.y - 12 && this.reaches(s, q)).sort((a, b) => far(a) - far(b)).slice(0, 2);
+  }
   /** the first hold for a hand that comes from nowhere (he stands, or slides): the nearest one it can reach, on its own side first */
   private first(s: Side): Hold | null {
     const at = this.state === 'stands' ? { x: this.x + (s ? 1 : -1) * 46, y: this.ledge - 158 } : this.shoulder(s);
@@ -210,7 +226,8 @@ export class HandsWall {
     // (the thunder over this ledge comes again, the thunder under it does not)
     this.struck = (this.row.strikes ?? []).filter((q) => q.over > this.ledge - 170).length;
   }
-  get safe(): boolean { return this.hands.every((h) => h.hold && h.does === 'hold'); }
+  /** BOTH THUMBS DOWN IS ALWAYS SAFE (the lead's law for World 10): the hand that has hold keeps him while the other is on its way */
+  get safe(): boolean { return this.hands.every((h) => h.down) && this.hands.some((h) => h.hold); }
 
   step(dt: number): void {
     const [l, r] = this.hands;
@@ -293,8 +310,8 @@ export class HandsWall {
     if (!Number.isNaN(this.due)) {
       // (just in time is in time)
       this.due += dt;
-      if (this.safe) { this.due = NaN; this.says.push('held'); }
-      else if (this.due > HANDS.grace) { this.due = NaN; if (this.state === 'hangs' || this.state === 'slides') this.shake(); }
+      if (!this.safe && this.due > HANDS.grace) { this.due = NaN; if (this.state === 'hangs' || this.state === 'slides') this.shake(); }
+      else if (this.due >= (this.easy ? HANDS.easyRoll : HANDS.roll)) { this.due = NaN; this.says.push('held'); }
       return;
     }
     if (!Number.isNaN(this.flash)) {
@@ -304,6 +321,8 @@ export class HandsWall {
     }
     if (s && this.state === 'hangs' && this.boomed > HANDS.rest && Math.min(...this.hands.map((h) => (h.hold ? h.y : Infinity))) < s.over) { this.struck++; this.flash = 0; this.boom = s.after * (this.easy ? HANDS.easy : 1); this.says.push('flash'); }
   }
+  /** the thunder is rolling now */
+  get rolls(): boolean { return !Number.isNaN(this.due); }
   /** since the flash as a share of the count, 0 to 1; NaN: no thunder on its way */
   get count(): number { return this.flash / this.boom; }
   private shake() {

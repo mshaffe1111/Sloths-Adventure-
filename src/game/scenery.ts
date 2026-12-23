@@ -3116,6 +3116,12 @@ export function setWeatherFloor(fn: ((x: number) => number) | null) {
   weatherFloor = fn;
 }
 
+/** a stage whose thunder is part of its play (hands.ts, ENG-W6LEAF): the sky's own flashes, which mean nothing, stay away, so a flash is always THE flash */
+let thunderOwned = false;
+export function setThunderOwned(on: boolean) {
+  thunderOwned = on;
+}
+
 function renderWeather(ctx: CanvasRenderingContext2D, look: Look, world: number, camX: number, vw: number, vh: number, time: number, lite = false, underVignette = false) {
   const wrap01 = (v: number) => ((v % 1) + 1) % 1;
   const count = Math.max(0, Math.round((WEATHER_COUNT[world] ?? 10) * (lite ? 0.5 : 1)));
@@ -3145,6 +3151,7 @@ function renderWeather(ctx: CanvasRenderingContext2D, look: Look, world: number,
         ctx.drawImage(streak, -2 - mid, 0, 4 + mid * 2, len);
       }
       ctx.restore();
+      if (heavy && thunderOwned) return; // (ENG-W6LEAF)
       if (heavy) {
         // lightning: two quick flashes every ~7s, with the painted bolt (bossFx.ts) forking down from the top
         const ph = time % 7.3;
