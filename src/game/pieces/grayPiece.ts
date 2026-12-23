@@ -10,7 +10,7 @@ const GRAY = { back: '#d9d9de', upright: '#cdcdd3', stone: '#74747c', edge: '#55
 class GrayPiece implements StagePiece {
   readonly kind = 'gray';
   readonly layers: readonly PieceLayer[] = ['world'];
-  constructor(private readonly out: { x: number; y: number }, private readonly flags: ReadonlyArray<{ x: number; y: number; reached?: boolean }>) {}
+  constructor(private readonly out: { x: number; y: number }, private readonly flags: ReadonlyArray<{ x: number; y: number; reached?: boolean }>, private readonly finds: ReadonlyArray<{ x: number; y: number; type: string; collected?: boolean }>) {}
   step() {}
   draw(ctx: CanvasRenderingContext2D, _layer: PieceLayer, host: PieceHost) {
     const v = host.view, w = v.w / v.zoom + 80, h = v.h / v.zoom + 80, x0 = v.x - 40, y0 = v.y - 40;
@@ -42,6 +42,16 @@ class GrayPiece implements StagePiece {
       ctx.strokeStyle = GRAY.edge;
       ctx.stroke();
     }
+    // a petal (or whatever else he picks up): five round leaves and a heart of light, still
+    for (const c of this.finds) {
+      if (c.collected || c.x > x0 + w || c.x < x0 || c.y > y0 + h) continue;
+      ctx.fillStyle = GRAY.edge;
+      ctx.beginPath();
+      for (let k = 0; k < 5; k++) { const a = k * Math.PI * 0.4 - Math.PI / 2, x = c.x + Math.cos(a) * 11, y = c.y + Math.sin(a) * 11; ctx.moveTo(x + 8, y); ctx.arc(x, y, 8, 0, Math.PI * 2); }
+      ctx.fill();
+      ctx.fillStyle = '#fffbe8';
+      ctx.beginPath(); ctx.arc(c.x, c.y, 6, 0, Math.PI * 2); ctx.fill();
+    }
     // the way out: a plain arch
     const e = this.out;
     ctx.fillStyle = GRAY.edge;
@@ -54,6 +64,6 @@ class GrayPiece implements StagePiece {
 export const GRAY_PIECE: PieceKind = {
   id: 'gray',
   start(stage) {
-    return stage.gray ? new GrayPiece({ x: stage.exitTotemX, y: stage.exitTotemY }, stage.checkpoints ?? []) : null;
+    return stage.gray ? new GrayPiece({ x: stage.exitTotemX, y: stage.exitTotemY }, stage.checkpoints ?? [], stage.collectibles ?? []) : null;
   },
 };

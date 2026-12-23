@@ -215,7 +215,7 @@ export function faceLook(r: FaceRun, gate?: { rest: number }): FaceLook {
 export const stoneLook = (r: FaceRun, gate?: { rest: number }): FaceLook => (r.phase === 'shut' && r.peek > 0 ? { open: 1, swell: 0, strain: 0, start: Math.max(0, 1 - (FACE.peek - r.peek) / FACE.start), light: 0 } : faceLook(r, gate));
 
 /** what is wrong with a row, in words (none: it may be laid) */
-export function faceFaults(f: FaceRow, floors: ReadonlyArray<{ x0: number; x1: number; y: number }>, height: number): string[] {
+export function faceFaults(f: FaceRow, floors: ReadonlyArray<{ x0: number; x1: number; y: number; thin?: number; roof?: true }>, height: number): string[] {
   const out: string[] = [];
   const at = `the face at x ${f.x}`, w = f.w ?? FACE.w;
   const ground = (x: number, y: number, half: number) => floors.some((q) => Math.abs(q.y - y) < 1 && x - half >= q.x0 - 1 && x + half <= q.x1 + 1);
@@ -228,7 +228,11 @@ export function faceFaults(f: FaceRow, floors: ReadonlyArray<{ x0: number; x1: n
     if (!ground(a.x, a.floor, aw / 2)) out.push(`${at}: no floor laid at y ${a.floor} under the whole of its answer at x ${a.x}`);
     const near = Math.abs(a.x - f.x) - aw / 2;
     if (near < w / 2 && a.gate === undefined) out.push(`${at}: its answer at x ${a.x} stands in it`);
-    if (a.gate !== undefined) { if (!(f.rise >= GATE.fits + 6 && f.rise <= a.gate)) out.push(`${at}: its gate, ${a.gate} px tall, rises ${f.rise}: he fits under ${GATE.fits}, and it goes no higher than itself`); }
+    if (a.gate !== undefined) { if (!(f.rise >= GATE.fits + 6 && f.rise <= a.gate)) out.push(`${at}: its gate, ${a.gate} px tall, rises ${f.rise}: he fits under ${GATE.fits}, and it goes no higher than itself`);
+      // (a plain block is no roof: tucked in against the gate under its edge he goes up through it, over the gate: 7-1's gate 2, flown)
+      const top = a.floor - a.gate, g0 = a.x - (a.w ?? GATE.w) / 2, g1 = g0 + (a.w ?? GATE.w);
+      const over = floors.find((q) => !q.roof && q.y < top - 1 && q.y + (q.thin ?? Infinity) > top - 24 && q.x0 < g1 && q.x1 > g0 && (q.x0 < g0 - 1 || q.x1 > g1 + 1));
+      if (over) out.push(`${at}: the stone over its gate, x ${over.x0}..${over.x1}, stands out past it (${g0}..${g1}): he gets up behind its edge; flush with the gate, or a roof`); }
     else if (near + aw > FACE.ahead) out.push(`${at}: the far edge of its answer is ${Math.round(near + aw)} px from where he asks, out of an upright view (${FACE.ahead})`);
   } else if (f.up) out.push(`${at}: a stone that lifts him itself lies flush with the floor`);
   return out;
