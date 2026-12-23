@@ -118,6 +118,7 @@ import { deedFaults } from '../teachLines.ts'; // (ENG-W6MUD)
 import { alongFaults, type LookAlongRow } from '../lookAlong.ts'; // [ENG-W6TIDE]
 import { BUCKET, bucketCount, bucketFaults, bucketY, WHEEL, wheelFaults, type BucketLaid, type BucketRow, type WheelLaid, type WheelRow } from '../wheels.ts'; // [ENG-W6TIDE]
 import { deckAt, FLOATS, lowMark, mastFloors, rowOf, tideFaults, tideMomentNames, topMark, wheelTurned, type TideLaid, type TideRow } from '../tide.ts'; // [ENG-W6TIDE]
+import type { StageHands } from '../hands.ts'; // (ENG-W6LEAF)
 import { lastOf, lightOf, roofFaults, roofMomentNames, vineOf, type InDark, type RoofLeaf, type RoofLeafRow } from '../roofLeaf.ts'; // (ENG-W6LEAF)
 import { layNeighbours, neighbourMoments, type HerdRow, type NeighbourRow } from '../neighbours.ts'; // (ENG-W6HERD)
 // (ENG-W5D: the feast at bug size)
@@ -510,6 +511,8 @@ export interface Beat extends Omit<FeastBeat, 'cloths'>, Omit<RudeBeat, 'cloths'
   /** THE ROOF LEAF (roofLeaf.ts, ENG-W6LEAF): a vine that folds a leaf in the roof open; its noon clears the gray under it. And WHO SITS IN THE DARK, seen when
    *  a light falls there. Checked (roofFaults): gray under it, his feet clear of water and floor, a vine he can take, a way out before a heavy one is shut */
   roofLeaves?: RoofLeafRow[];
+  /** HIS TWO HANDS (hands.ts, ENG-W6LEAF): a wall he goes up by both thumbs, each one of his hands; one a stage */
+  hands?: StageHands;
   inDark?: InDark[];
   // [ENG-W6HERD: neighbours.ts; run by pieces/neighboursPiece.ts]
   /** THE NEIGHBOURS: a manatee, her calf, turtles, a heron, caimans in this level's open water, whose backs he stands on: still, there and back, or a
@@ -2021,7 +2024,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     ...(clawRoots.length ? { clawRoots } : {}), ...(stiltRoots.length ? { stiltRoots } : {}), // (ENG-W6CLAW)
     ...(digs.length ? { softMud: digs } : {}), ...(dotRows.length ? { dotPlaces: dotRows } : {}), ...(jacks.length ? { jackfruit: jacks } : {}), ...(bells.length ? { bells } : {}), ...(prints.length ? { footprints: prints } : {}), // (ENG-W6MUD)
     ...(tides.length ? { tides } : {}), ...(wheels.length ? { wheels } : {}), ...(buckets.length ? { buckets } : {}), ...(tanks.length ? { tanks } : {}), ...(lookAlong.length ? { lookAlong } : {}), ...(thorns.length ? { thorns } : {}), // [ENG-W6TIDE]
-    ...(roofs.length ? { roofLeaves: roofs } : {}), ...(inDark.length ? { inDark } : {}), // (ENG-W6LEAF)
+    ...(L.beats.some((b) => b.hands) ? { hands: L.beats.find((b) => b.hands)!.hands } : {}), ...(roofs.length ? { roofLeaves: roofs } : {}), ...(inDark.length ? { inDark } : {}), // (ENG-W6LEAF)
     ...(L.stroke ? { stroke: L.stroke } : {}), // (ENG-W6STROKE)
     ...(neighbours ? { neighbours } : {}), // (ENG-W6HERD)
     ...(dare ? { dare, ...(dare.steams.length ? { updrafts: [...updrafts, ...dives.map(wakeDraft), ...dare.steams.map(steamDraft)] } : {}) } : {}), // [ENG-W5F]

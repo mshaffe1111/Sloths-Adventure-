@@ -1,0 +1,56 @@
+/**
+ * HIS TWO HANDS played by two real fingers on the real page (ENG-W6LEAF; src/game/hands.ts), 390x844 and 844x390 at 2x, both shapes at once:
+ *   node tools/engine/handshoot.mjs <out dir> [port] [10-81|10-82]      (a server already on the port is used)
+ * Real touch events, two at a time; every move is a thumb's: down, lifted, down again further up. The game's clock is stepped, so a still is the same each time.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+const { chromium } = createRequire(import.meta.url)('playwright');
+const [out, port = '5461', toy = '10-81'] = process.argv.slice(2), url = `http://127.0.0.1:${port}/`, sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+if (!out) throw new Error('handshoot.mjs <out dir> [port] [toy]');
+fs.mkdirSync(out, { recursive: true });
+const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] }), errors = [];
+await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([name, w, h]) => {
+  const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }), page = await ctx.newPage();
+  await ctx.route(/script\.google\.com/, (r) => r.abort());
+  page.on('pageerror', (e) => errors.push(`${name}: ${e.message.slice(0, 200)}`));
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(`${name} console: ${m.text().slice(0, 200)}`); });
+  const T0 = Date.UTC(2026, 11, 23, 17);
+  await page.clock.install({ time: T0 }); await page.clock.pauseAt(T0 + 1000);
+  await page.goto(`${url}?layout=1&lessons=off`, { timeout: 120000 });
+  const step = async (ms) => { for (let t = 0; t < ms; t += 66) { await page.clock.runFor(Math.min(66, ms - t)); await sleep(5); } };
+  const there = () => page.evaluate((t) => { const e = typeof window.__engine === 'function' ? window.__engine() : null; return !!e && e.currentStage.config.id === t && e.pieces.some((q) => q.kind === 'hands'); }, toy);
+  for (let t0 = Date.now(); Date.now() - t0 < 120000; ) { await page.clock.runFor(200); if (await page.evaluate(() => typeof window.__play === 'function')) break; await sleep(300); }
+  for (let k = 0; k < 6 && !(await there()); k++) { await page.evaluate((t) => window.__play(t), toy); for (let i = 0; i < 40 && !(await there()); i++) { await page.clock.runFor(250); await sleep(120); } }
+  await step(5000);
+  const cdp = await ctx.newCDPSession(page), f = [null, null], rest = [0, 1].map((s) => (h > w ? { x: w * (s ? 0.76 : 0.24), y: h * 0.8 } : { x: w * (s ? 0.87 : 0.13), y: h * 0.66 })), at = rest.map((q) => ({ ...q }));
+  const send = (type) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: f.flatMap((q, id) => (q ? [{ x: q.x, y: q.y, id }] : [])) });
+  const down = async (s, dx = 0, dy = 0) => { at[s].x += dx; at[s].y += dy; f[s] = { ...at[s] }; await send('touchStart'); };
+  // (Chrome lifts the fingers it is given, the others stay)
+  const up = async (s) => { const q = f[s]; f[s] = null; await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: q ? [{ x: q.x, y: q.y, id: s }] : [] }); };
+  const pull = async (s, ms = 260) => { for (let i = 0; i < 4; i++) { at[s].y += (rest[s].y - at[s].y) * 0.5; at[s].x += (rest[s].x - at[s].x) * 0.5; f[s] = { ...at[s] }; await send('touchMove'); await step(ms / 4); } };
+  const S = () => page.evaluate(() => { const e = window.__engine(), q = e.pieces.find((r) => r.kind === 'hands'), W = q.wall; return { on: q.on, state: W.state, x: Math.round(W.x), y: Math.round(W.row.foot - W.y), hands: W.hands.map((k) => `${k.does}:${k.hold?.id ?? '-'}`).join(' '), zoom: +e.zoom.toFixed(2), sy: Math.round((W.y - e.camera.y) * e.zoom), sx: Math.round((W.x - e.camera.x) * e.zoom), flash: W.flash, at: q.thumbs.at.map((k) => [Math.round(k.x), Math.round(k.y)]).join(' '), px: Math.round(e.player.x), py: Math.round(e.player.y), g: e.player.grounded }; });
+  const shot = async (n) => { await page.screenshot({ path: path.join(out, `${n}-${name}.png`) }); console.log(n, name, JSON.stringify(await S())); };
+  await page.evaluate(() => { const e = window.__engine(), q = e.pieces.find((r) => r.kind === 'hands'); Object.assign(e.player, { x: q.row.x, y: q.row.foot, vx: 0, vy: 0, grounded: true }); });
+  await step(2200); await shot('1-at-the-wall');
+  await down(0); await step(700); await shot('2-one-hand');
+  await down(1); await step(1700); await shot('3-both-and-how');
+  const S1 = async (n) => console.log(n, name, (await S()).state, (await S()).hands, (await S()).y);
+  const go = async (s, dx, dy, name1, name2) => { await up(s); await step(260); if (name1) await shot(name1); await down(s, dx, dy); await step(330); if (name2) await shot(name2); await pull(s); await S1(`go ${s}`); };
+  await go(0, -4, -42, '4-left-lifts', '5-left-has-it');
+  await go(1, 2, -62, '6-right-lifts', '7-right-has-it');
+  await go(0, 10, -56); await go(1, 4, -58); await go(0, -12, -48);
+  await go(1, -10, -56);
+  await up(0);
+  for (let i = 0; i < 40 && !((await S()).flash >= 0 && (await S()).flash !== null); i++) await step(66);
+  await step(300); await shot('8-flash-one-hand-out');
+  await down(0, 0, 0); await step(500); await shot('9-both-down-the-count');
+  await step(1100); await shot('10-boom');
+  await step(500); await up(0); await up(1); await step(620); await shot('11-both-off');
+  await step(2500); await shot('12-down-on-the-ledge');
+  await ctx.close();
+}));
+await browser.close();
+console.log(errors.length ? `page errors: ${[...new Set(errors)].join(' | ')}` : 'no page errors');
+process.exit(errors.length ? 1 : 0);

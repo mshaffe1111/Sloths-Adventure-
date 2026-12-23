@@ -60,6 +60,7 @@ import { PLANK_PIECE } from './plankPiece.ts'; // (ENG-W6BASKET)
 import { THE_V_PIECE } from './theVPiece.ts'; // (ENG-W6A)
 import { CLAW_ROOT_PIECE } from './clawRootPiece.ts'; // (ENG-W6CLAW)
 import { ROOF_LEAF_PIECE } from './roofLeafPiece.ts'; // (ENG-W6LEAF: before the open water, whose lights it drives)
+import { HANDS_PIECE } from './handsPiece.ts'; // (ENG-W6LEAF)
 import { STROKE_PIECE } from './strokePiece.ts'; // (ENG-W6STROKE)
 import { NEIGHBOURS_PIECE } from './neighboursPiece.ts'; // (ENG-W6HERD)
 import { DARE_PIECE } from './darePiece.ts'; // [ENG-W5F]
@@ -78,7 +79,7 @@ import { LOOK_DOWN_PIECE } from './lookDownPiece.ts';
  *  the thread and the frog line read this step's footfall, and a beat script on another name steps beside it. The ledges' glow comes after
  *  the thread, which marks each score shown that step; the backdrops, the river door and the glints only draw; Dot's lamp after them: it
  *  reads where he ended the step; the hum and the lost watch last, reading where he ended it too: they only hear and speak) */
-export const PIECE_KINDS: PieceKind[] = [RIDE_PIECE, PAD_PIECE, VINE_SNAKE_PIECE, RUNNER_LIANA_PIECE, CHASE_PIECE, ROLLING_PIECE, WHEEL_PIECE, PACER_PIECE, POST_PIECE, COLUMN_DRESS_PIECE, GAIT_PIECE, BEAT_SCRIPT_PIECE, THREAD_PIECE, LET_DOWN_PIECE, FROG_LINE_PIECE, EYES_PIECE, PARADE_PIECE, FRIENDS_PIECE, LEDGE_PIECE, BACKDROP_PIECE, GORGE_PIECE, FALLS_PIECE, MOSS_PIECE, EDGE_EXIT_PIECE, FEATHER_PIECE, DIVE_PIECE, NOOK_PIECE, RIVER_DOOR_PIECE, GLINT_PIECE, LAMP_PIECE, CLAW_PIECE, SHOW_PIECE, HORN_PIECE, WINCH_PIECE, NOTCH_PIECE, VIEW_PIECE, GATE_PIECE, HUNG_PIECE, LINE_PIECE, HUM_PIECE, LOST_PIECE, ROOF_LEAF_PIECE /* (ENG-W6LEAF: before the open water, whose lights it drives) */, OPEN_WATER_PIECE, NEIGHBOURS_PIECE, FIREFLIES_PIECE, RINGS_PIECE, BASKET_PIECE, PLANK_PIECE, CLAW_ROOT_PIECE, THE_V_PIECE, LOOK_DOWN_PIECE, DARE_PIECE];
+export const PIECE_KINDS: PieceKind[] = [RIDE_PIECE, PAD_PIECE, VINE_SNAKE_PIECE, RUNNER_LIANA_PIECE, CHASE_PIECE, ROLLING_PIECE, WHEEL_PIECE, PACER_PIECE, POST_PIECE, COLUMN_DRESS_PIECE, GAIT_PIECE, BEAT_SCRIPT_PIECE, THREAD_PIECE, LET_DOWN_PIECE, FROG_LINE_PIECE, EYES_PIECE, PARADE_PIECE, FRIENDS_PIECE, LEDGE_PIECE, BACKDROP_PIECE, GORGE_PIECE, FALLS_PIECE, MOSS_PIECE, EDGE_EXIT_PIECE, FEATHER_PIECE, DIVE_PIECE, NOOK_PIECE, RIVER_DOOR_PIECE, GLINT_PIECE, LAMP_PIECE, CLAW_PIECE, SHOW_PIECE, HORN_PIECE, WINCH_PIECE, NOTCH_PIECE, VIEW_PIECE, GATE_PIECE, HUNG_PIECE, LINE_PIECE, HUM_PIECE, LOST_PIECE, ROOF_LEAF_PIECE, HANDS_PIECE /* (ENG-W6LEAF: before the open water, whose lights it drives) */, OPEN_WATER_PIECE, NEIGHBOURS_PIECE, FIREFLIES_PIECE, RINGS_PIECE, BASKET_PIECE, PLANK_PIECE, CLAW_ROOT_PIECE, THE_V_PIECE, LOOK_DOWN_PIECE, DARE_PIECE];
 PIECE_KINDS.push(STROKE_PIECE); // (ENG-W6STROKE)
 PIECE_KINDS.push(LOOK_ALONG_PIECE, TURN_PIECE, TANK_PIECE, TIDE_PIECE); // [ENG-W6TIDE] (after the open water, which the tide moves)
 PIECE_KINDS.push(FOOTPRINTS_PIECE, MUD_PIECE, DOT_PLACE_PIECE, JACKFRUIT_PIECE, BELL_PIECE); // (ENG-W6MUD: Dot after what he digs and what is a danger this step)
