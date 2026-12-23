@@ -6,6 +6,7 @@ import io, json, os, sys, time, urllib.request
 import torch
 from PIL import Image
 from huggingface_hub import hf_hub_download
+from turns import turns  # (ART-W6: her yes, stop, extra; the rest is 12-17's proven painter)
 
 SPEC, OUT = json.load(open(sys.argv[1])), sys.argv[2]
 MODE = sys.argv[3] if len(sys.argv) > 3 else 'all'
@@ -63,8 +64,8 @@ def gens(items):
     print('GEN LOADED', round(time.time() - t0), flush=True)
     add_lora(pipe, 'mshaffe111/slothadv-style-lora', 'slothadv_style_v1.safetensors', 'style')
     pipe.set_adapters(['style'], adapter_weights=[0.8])
-    for it in items:
-        for s in it['seeds']:
+    for it, s in turns(items, False):
+        if True:
             t1 = time.time()
             try:
                 img = pipe(prompt=it['prompt'], negative_prompt=it['neg'], width=it['w'], height=it['h'], num_inference_steps=30,
@@ -88,13 +89,13 @@ def edits(items):
             add_lora(pipe, 'mshaffe111/pokey-qwen-lora', 'pokey_qwen_v1.safetensors', 'pokey'); have = True
         except Exception as e:
             print('LORA failed:', str(e)[:300], flush=True)
-    for it in items:
+    for it, s in turns(items, True):
         sc = it.get('lora') or 0
         if have:
             pipe.set_adapters(['pokey'], adapter_weights=[sc])
         img = prep(it)
         img.save(os.path.join(OUT, f"src-{it['name']}.png"))
-        for s in it['seeds']:
+        if True:
             t1 = time.time()
             try:
                 with torch.inference_mode():

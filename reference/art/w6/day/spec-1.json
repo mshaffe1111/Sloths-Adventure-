@@ -144,6 +144,17 @@
    ]
   },
   {
+   "name": "raft",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, muted mossy mangrove swamp colours, one low flat log raft in exact side view, one straight level pale plank deck edge running along the whole top, below it a row of round tied log ends and rope lashings, plain square left and right ends, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, water, waves, slant, seen from above, sail, mast, oar, people, broken deck",
+   "w": 1536,
+   "h": 512,
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
    "name": "cheeks",
    "src": "file:refs/dot-face.png",
    "prompt": "The same painted hummingbird as in the picture, exactly: the same face from the front, feathers, colours, outline, place and size, on the same flat plain grey background. Change only this: she is holding her breath so as not to laugh: her beak is tightly SHUT, small and pointed, in the middle, and one round cheek is blown up on each side of it like two soft plump balloons in the magenta and green of her own feathers, the whole head with its cheeks only a little wider than it is high; both her eyes stay wide open, round and clearly visible ABOVE the cheeks, looking straight at you",

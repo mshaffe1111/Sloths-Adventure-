@@ -1,12 +1,12 @@
 # World 6's art: what we own, the nine skies, the paint list and its price (ART-W6, Wed 12-23)
 
-**In short.** The nine skies cost nothing and are done. The list is short: 70 pictures in three runs, in the order of worth. **Nothing is spent. Every run is Matt's own tap.**
+**In short.** The nine skies cost nothing and are done. The list is short: 71 pictures in three runs, in the order of worth. **Nothing is spent. Every run is Matt's own tap.**
 
 | | Buys | Price | With one repair run |
 |---|---|---|---|
-| **The least** | Run 1: World 6 looks finished. No stand-in is left in a place a player looks at | **$2.98 to $4.35** | up to $5.95 |
-| **The middle** | Runs 1 and 2: the in-between faces, the kind turtle, Dot's three feathers, the mill, the painted river bed | **$4.66 to $6.87** | up to $8.47 |
-| **All of it** | Runs 1, 2 and 3: the giant asleep under 6-9, the painted water, breakfast, three more otters | **$5.49 to $8.48** | up to $10.08 |
+| **The least** | Run 1: World 6 looks finished. No stand-in is left in a place a player looks at | **$3.02 to $4.35** | up to $5.95 |
+| **The middle** | Runs 1 and 2: the in-between faces, the kind turtle, Dot's three feathers, the mill, the painted river bed | **$4.69 to $6.87** | up to $8.47 |
+| **All of it** | Runs 1, 2 and 3: the giant asleep under 6-9, the painted water, breakfast, three more otters | **$5.52 to $8.48** | up to $10.08 |
 
 The high figure is each run's whole time limit, which is what we have charged since 12-17. **Count on the repair run ($1.60 at most):** nearly every past job needed one.
 My advice: run 1, then look at the levels, then decide run 2 from what still bothers us.
@@ -46,7 +46,7 @@ clearness at each level's own places. I shot one place, on a toy level.
 Sizes come from the engine lanes' own stand-ins (herd, basket, leaf, lights, mud, tide, stroke, claw), read from their branches this morning. A painted piece drops in by its name.
 Edits start from a picture picked in the same run, or from one we own, so an animal stays the same animal.
 
-### Run 1: the least: 43 pictures, 111 tries
+### Run 1: the least: 44 pictures, 113 tries
 | Picture | Kind | Size in the game, px | First level | Does he stand on it? | Tries |
 |---|---|---|---|---|---|
 | manatee | new | 336x176 | 6-3 | yes: 156 px of flat back, 26 over the water | 4 |
@@ -61,6 +61,7 @@ Edits start from a picture picked in the same run, or from one we own, so an ani
 | shutroof | new | 520x120 | 6-9 | no | 3 |
 | basket | new | 104x76 | 6-5 | he is in it | 3 |
 | lid | new | 112x30 | 6-5 | no | 2 |
+| raft | new | 140x40, seven in a row | 6-5 | yes | 2 |
 | cheeks | edit | her head 60x50, its foot at the rim | 6-5 | no | 3 |
 | cheekshalf | edit | her head 60x50, its foot at the rim | 6-5 | no | 2 |
 | spear | new | 30x165 | 6-2 | no: it hurts | 3 |
@@ -136,9 +137,13 @@ Folder `day/`: `mkspec.py` (every prompt), `spec-1, -2, -3.json`, `run.sh`, `she
 - **Create:** the exact arguments are in `caps.json` ("1", "2", "3"). No bucket (it is refused).
 - **In it:** `mkdir -p /sbx/home/w && cd /sbx/home/w && curl -fsSO https://raw.githubusercontent.com/mshaffe1111/Sloths-Adventure-/<commit>/reference/art/w6/day/fetch.sh && sh fetch.sh <commit>`,
   then `nohup sh run.sh 1 > run.log 2>&1 &`.
-- **Matt sees the first picture:** sheet 0 is the manatee alone, four tries, some minutes after the machine has loaded. If she is wrong, stop there: everything in 6-3 hangs on her.
-- **While it paints:** each sheet comes as soon as its three pictures are whole (`cat sheet-<k>.jpg.b64`). Write the picks for manatee, calf, fish, mudwall and mudmound in `picks.txt` before
-  the edits begin; with no line it takes try 23.
+- **Matt sees the manatee first:** her four tries are painted before anything else. As soon as sheet 0 is whole, fetch it, push it to this branch and show him.
+  - **He likes her:** write her line in `picks.txt` ("manatee 37"). That line is his yes. Only then are her calf, her yawns and the calf's painted.
+  - **He wants her different:** put new words in `extra.json` (the spec's own form, new seeds). She is painted again next, on the same machine.
+  - **He says stop:** `touch stop`. Nothing more is painted after the try in hand. Then end the machine, or it is charged to its limit.
+  - **No answer yet:** everything that does not hang on her goes on. What does waits to the end, five minutes more, and is then left out.
+- **While it paints:** each other sheet comes as soon as its pictures are whole (`cat sheet-<k>.jpg.b64`). Picks for calf, fish, mudwall and mudmound go in `picks.txt` too; with no
+  line it takes try 23.
 - **Bring back:** `python grab.py <tag> <take> ...`, then cat its parts and check the md5. Fetch as they land, never at the end: twice a run was lost that way.
 - **Run 2 needs run 1's picks** pushed first as `day/refs/pick-manatee.png`, `pick-calf.png`, `pick-heron.png`.
 - **Tries:** three a new picture, four for the manatee, two an edit, three for Dot.
@@ -148,7 +153,7 @@ about 33 s; edits 62 s on 12-21, about 70 s on 11-14. So 22 to 30 s a new pictur
 
 | Run | Pictures | Tries: new, edits | Minutes | Limit | Price |
 |---|---|---|---|---|---|
-| 1 | 43 | 82, 29 | 65 to 90 | 95 | $2.98 to $4.35 |
+| 1 | 44 | 84, 29 | 66 to 91 | 95 | $3.02 to $4.35 |
 | 2 | 18 | 18, 24 | 37 to 52 | 55 | $1.68 to $2.52 |
 | 3 | 9 | 11, 8 | 18 to 29 | 35 | $0.83 to $1.60 |
 
@@ -166,7 +171,7 @@ read from the bill. World 5's painting day, if it is still to come, takes up to 
 3. **The bright pink behind green things** can leave a pink rim. The cutter handles it, but the leaves will need a look.
 4. **The manatee must be kind and also flat enough to stand on.** That is the hardest single picture. Hence four tries and first place.
 5. **Two things in one picture** (lunch and spoon; clods; three weeds; three fish) sometimes run together. They are cheap to paint again alone.
-6. **6-4's hull, stern, keel, ribs, mast, arch and second boat** (19 tries) have DIRECT-64's sizes, but its layout has no GO yet. If it moves, some of them are wrong.
+6. **6-4's seven pictures** are at DIRECT-64's sizes, final since the lead's GO at 11:04.
 8. **Upright, plum and night are darker than I like,** and copper is mostly plain sky above the wreck. The level's own walls should help.
 9. **6-8's gold and 6-5's lanterns** were seen at one place only.
 
