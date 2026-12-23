@@ -1,0 +1,7 @@
+normal sure     to the top 100 of 100; misses a play 0.07, at most 1, by hole 0 2 3 1 1; 19 s, the longest 37
+normal ordinary to the top 100 of 100; misses a play 0.15, at most 3, by hole 0 3 6 5 1; 20 s, the longest 62
+normal child    to the top 100 of 100; misses a play 0.47, at most 3, by hole 0 13 11 13 10; 25 s, the longest 69
+easy   sure     to the top 100 of 100; misses a play 0.00, at most 0, by hole 0 0 0 0 0; 18 s, the longest 19
+easy   ordinary to the top 100 of 100; misses a play 0.00, at most 0, by hole 0 0 0 0 0; 19 s, the longest 19
+easy   child    to the top 100 of 100; misses a play 0.00, at most 0, by hole 0 0 0 0 0; 19 s, the longest 20
+walkHand: 600 plays, 0 not to the top

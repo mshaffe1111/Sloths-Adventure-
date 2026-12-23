@@ -10,6 +10,7 @@ import { SLEEP_TOY, sleepToyLayout } from './direct/sleepHarness.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { generateAllLevels } from './worldsData.ts';
 import type { SleepPiece } from './pieces/sleepPiece.ts';
+import { play } from '../../tools/difficulty/walkHand.ts';
 import { layRoad, newWalk, onRoad, stepWalk, WALK, walkFaults, type WalkRow } from './sleepWalk.ts';
 import { HUD_BAND } from './cameraFollow.ts';
 import { frameWide, GIANT_FRAME } from './bossCamera.ts';
@@ -157,4 +158,12 @@ test('no level but one that says so can end by itself, and one that says so must
   for (let i = 0; i < 30; i++) sim.frame({});
   assert.equal(e.exitTotemReached, false);
   for (const l of generateAllLevels()) assert.ok(!DIRECT_LEVELS[l.id] || DIRECT_LEVELS[l.id].layouts.every((q) => !q.normal.endsSelf && !q.easy.endsSelf), `${l.id} has its door`);
+});
+
+test('late hands get to the top on both settings, and a child\'s does not miss more than once a play on the whole (tools/difficulty/walkHand.ts)', () => {
+  for (const s of ['normal', 'easy'] as const) for (const who of ['sure', 'child'] as const) {
+    const q = Array.from({ length: 12 }, (_, k) => play(s, who, k + 1));
+    assert.ok(q.every((z) => z.done), `${s} ${who}`);
+    assert.ok(q.reduce((x, z) => x + z.misses, 0) / 12 <= (s === 'easy' ? 0 : 1), `${s} ${who}: ${q.map((z) => z.misses).join(' ')}`);
+  }
 });

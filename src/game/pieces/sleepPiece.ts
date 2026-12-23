@@ -102,7 +102,8 @@ export class SleepPiece implements StagePiece {
         if (r.phase === 'walk') this.follow(l, host); else this.hold(l, host);
       }
     });
-    if (!mine && p.idleBy) { p.idleBy = undefined; p.sleepy = undefined; }
+    // (at the end he stands and looks: no yawn, no wave)
+    if (this.closing) { p.idleBy = { clip: null, at: 0 }; p.sleepy = undefined; } else if (!mine && p.idleBy) { p.idleBy = undefined; p.sleepy = undefined; }
     this.guide(dt, host);
     // (he ran past one that has not slept yet, and fell)
     const past = this.rows.findIndex((l, i) => this.runs[i].phase === 'awake' && p.y > l.floor + FELL && Math.abs(p.x - l.x) < 520);
