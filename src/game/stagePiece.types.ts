@@ -182,6 +182,10 @@ export interface PieceHost {
   neighbourAt?(id: string): { x: number; carries: boolean } | null;
   /** the middle of the water between the last two backs of herd `k` as they stroll, while both hold; else null */
   herdGap?(k: number): number | null;
+  /** set down here with nothing lost, the view on him at once: for a moment when nothing of the stage is seen (pieces/dugHallPiece.ts) */
+  setDown?(x: number, y: number, facing: 1 | -1): void;
+  /** has this been shown him before, since the game was opened? From now on, yes */
+  shownBefore?(what: string): boolean;
   /** he is thrown up at `up` px/s, and across at `vx` (unset: as he goes): a launch, never cut short as a tapped jump is */
   toss?(up: number, vx?: number): void;
   // [/ENG-W6HERD]
@@ -227,6 +231,8 @@ export interface StagePiece {
   readonly kind: string;
   /** the layers it draws on; it is asked to draw only on these */
   readonly layers: readonly PieceLayer[];
+  /** (ENG-W7HEAD) he may duck now with one thumb while the other steers (as in cover, or in open water) */
+  ducks?(): boolean;
   /** one fixed step (dt s) */
   step(dt: number, host: PieceHost): void;
   /** draw on one of its layers (ctx is in world px for 'back', 'world' and 'front', screen px for 'screen') */

@@ -8,7 +8,7 @@ import type { Platform } from '../types.ts';
 import { MATERIALS, type MaterialId } from '../pictures/materials.ts';
 import { PICTURE_KINDS } from '../pictures/kinds.ts';
 import { PictureRun, type Rect } from '../pictures/pictureRun.ts';
-import type { PictureGame } from '../pictures/picture.ts';
+import type { PictureGame, Stand } from '../pictures/picture.ts';
 import { sound } from '../audio.ts';
 
 export const WALL = {
@@ -19,7 +19,7 @@ export const WALL = {
   /** the real stone: its size (px), its wobble (s) and its fall (px/s²) */
   stone: 120, wobble: 1.2, g: 1800,
 } as const;
-export interface PictureRow { x: number; floor: number; /** its rule and layout (pictures/kinds.ts) */ kind: string; /** what it is made of (pictures/materials.ts); stone when unset */ material?: MaterialId; seed?: number; /** what answers him outside. The real stone: its middle, the floor it lands on, how high over it its foot hangs; unset, whatever takes his squares does (PieceHost.handOut) */ stone?: { x: number; floor: number; up: number } }
+export interface PictureRow { x: number; floor: number; /** its rule and layout (pictures/kinds.ts) */ kind: string; /** what it is made of (pictures/materials.ts); stone when unset */ material?: MaterialId; seed?: number; /** what stands on each bay of the hall it is a picture of (the same list as the hall's own): it is on the picture's top line */ stands?: readonly Stand[]; /** what answers him outside. The real stone: its middle, the floor it lands on, how high over it its foot hangs; unset, whatever takes his squares does (PieceHost.handOut) */ stone?: { x: number; floor: number; up: number } }
 export interface PictureLaid extends PictureRow { /** the stone's block, -1: none */ plat: number }
 
 export function layPicture(r: PictureRow, put: (p: { x: number; y: number; width: number; height: number; type: 'solid'; art: 'kit' }) => { id: number }): PictureLaid {
@@ -40,7 +40,7 @@ export class PicturePiece implements StagePiece {
   readonly runs: Array<{ wall: number; run: PictureRun }> = [];
 
   constructor(rows: readonly PictureLaid[]) {
-    this.walls = rows.map((row) => ({ row, game: PICTURE_KINDS[row.kind].make(row.seed ?? 1), done: false, paw: 0, stood: null, stone: 'up', t: 0, vy: 0 }));
+    this.walls = rows.map((row) => ({ row, game: PICTURE_KINDS[row.kind].make(row.seed ?? 1, row.stands), done: false, paw: 0, stood: null, stone: 'up', t: 0, vy: 0 }));
   }
 
   /** the picture's place on its wall (world px) */

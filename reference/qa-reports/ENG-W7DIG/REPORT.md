@@ -13,16 +13,24 @@ Walk to the big carving, stand still, and he is in. Thumb anywhere. The "••�
 2. **On the first dig my scripted finger does badly:** one beast under a stone, then caught three times, and kindness takes the other. The practice
    hands do far better. Watch where Matt goes after the first stone.
 3. **On the second dig most practice hands go round the pair** and never settle them (ordinary and child settle two or more in 25 and 21 of 150). Allowed.
-4. **The picture growing on to the hall runs off the screen**, upright most of all: he sees a corner lie down, not the whole. The brief asks for the view to be
-   pulled back for those two seconds; the engine can't yet.
-5. **After the fall, standing still, he sees almost nothing changed**, sideways nothing: the first shaft is off the screen.
+4. **Upright, the whole hall is a band across the phone** (97% of the width, a sixth of the height, all below it plain stone in this toy): that is
+   as big as all of it can be on a screen that narrow. Sideways it fills the screen.
+5. **While the view is out he and his carving are small**, and sideways the "•••" chip sits over the carving's corner. The chip is the toy's, not the game's.
 6. **The hearts and the picture have not been seen together** sideways, where they should sit beside it.
 7. **Not in:** the petals and the heart on dig 3's hall and on its picture's top line, a tap as a tickle, the giants looking away while he sits in the eleventh
    chair, level bots that can play a picture, anything for World 8's list. **Nobody has played dig 3 or the fall.**
 
 ## He digs, and it falls (7-6; joined with ENG-W6LIGHTS's hall, 2:00 PM)
-The carving hangs over the sill of the hall. Done, it does not go back into its wall: it holds a moment and grows till every square lies on its bay, and the hall
-falls where he dug. The picture hands its squares to every piece on the stage (`PieceHost.handOut`, `StagePiece.takeSquares`); the court's wall can take the same.
+The carving hangs over the sill of the hall. Done, it does not go back into its wall. **The view draws back** as the picture goes down on the hall, all of
+it on the screen from the first moment until the last shaft has fallen, both ways up, 4.3 s: down in a second, there white for most of another, then it
+settles into the stone and the shafts fall one after another from the first he dug, each leaving the white shape he dug. Only then in to him (0.8 s); a
+press brings it home sooner. A den he never opened is not on it: the hall has rock there. Sheets, a still each third of a second, from the page:
+`fall-dig-upright.jpg`, `fall-dig-sideways.jpg`, the same for `dig-second` and `dig-deep`.
+The picture hands its squares to every piece on the stage (`PieceHost.handOut`, `StagePiece.takeSquares`); the court's wall can take the same.
+CHECKED for the view, both ways up: never a corner off the screen and never a frame without it until the last shaft is down; it starts where the picture stood,
+lies square on bay, lets go within half a px of where the stage is framed, and leaves the canvas as it found it. Ten faults planted in it: nine red at once, the
+tenth (it went home before the last shaft was down) found nothing watching; now it does. My first test of it gave the piece a screen the engine never gives,
+so it was green while the view was drawn a fifth too small; the test now hands over what the engine does.
 CHECKED on the engine (`src/game/digFalls.test.ts`), all three digs played by a hand, Normal and Easy: every square he hollowed is air, every other rock; it falls
 without a step from him; a road out of every dig tried; out by thumb at all three doors; not one frame without his picture; left unfinished, the hall stands.
 By a finger on the page: all three dug, and down into the hall, both ways up. It walks and drops; the claw by real touch is ENG-W6LIGHTS's to look over.
@@ -114,4 +122,4 @@ Before the merge:
 
 Pictures: `first-stone-upright.jpg`, `first-fireflies-upright.jpg`, `first-stone-sideways.jpg`, `second-upright.jpg`, `second-sideways.jpg`,
 `crossing-upright.jpg`, `crossing-sideways.jpg`, `water-upright.jpg`, `water-sideways.jpg`, `third-upright.jpg`,
-`third-sideways.jpg`, `hall-round-it.jpg`, `it-falls-upright.jpg`, `it-falls-sideways.jpg`.
+`third-sideways.jpg`, `hall-round-it.jpg`, the six `fall-*.jpg`.
