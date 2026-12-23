@@ -211,9 +211,8 @@ export function build55(s: Setting): DirectLayout {
     petals: [petal(11775, Y.lamps, 70), petal(11955, Y.lamps, 60)],
   });
 
-  // 5e THE FULL LEAP again, off the lamps, landing level with him (no drop forgives a second jump that comes late), lip and landing in one upright view: the bough he lands on crumbles, solid wood right behind it, the stump's secret there and a flag. On Easy it holds
+  // 5e THE FULL LEAP again, off the lamps, landing level with him (no drop forgives a second jump that comes late), lip and landing in one upright view: the bough he lands on crumbles, solid wood right behind it and a flag. On Easy it holds
   beat('5e the full leap', 12235, 13035, {
-    stumps: [{ x: 12895, floor: Y.swing, id: 'lamps' }],
     floors: [{ ...bough(12675 - more(200), 12825, Y.swing), ...(easy ? {} : { crumble: true as const }) }, bough(12825, 13035, Y.swing)], flags: [at(12983, Y.swing)], petals: [...leapLine(12235, Y.lamps, 440, 0)],
   });
 
@@ -233,7 +232,9 @@ export function build55(s: Setting): DirectLayout {
   });
   const look = wall + 740, w = X.wilted[0], foot = Y.foot;
   // (one petal off its lip, on the way down to the tree's foot. The tree itself stays bare: nothing grows there till he gives the orchid back)
-  beat('6b the lookout', look, X.lookLip, { floors: [bark(look, X.lookLip, Y.look)], petals: [petal(X.lookLip + 90, Y.look, 110)] });
+  // (the stump's secret stands here, where nothing asks anything: at the lamps and at the leap's landing its card pushed Dot's line for the leap aside, and
+  //  that one came back on the vine)
+  beat('6b the lookout', look, X.lookLip, { stumps: [{ x: look + 230, floor: Y.look, id: 'lamps' }], floors: [bark(look, X.lookLip, Y.look)], petals: [petal(X.lookLip + 90, Y.look, 110)] });
   beat('6c the bare tree', X.lookLip, w - 80, {
     // (ONE TREE, its foot in the ground, a branch half way: its upper trunk used to stand on nothing. The lead, 12-22)
     floors: [bark(X.lookLip, w - 80, foot), branch(w - 320, w - 128, foot - 190)], flags: [at(F.foot, foot)],

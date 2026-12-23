@@ -347,3 +347,25 @@ test('that card is done once no golden orchid is in his sight: picked, or walked
   card((r) => r.stand(1700, Y.first));
   card((r) => { (r.e as unknown as { pieces: DarePiece[] }).pieces.find((q) => q.kind === 'dare')!.posts[0].phase = 'bare'; });
 });
+
+test('the golden orchid\'s card stays through a hop, and comes once more at a later post for whoever has picked none; never for one who has', () => {
+  const run = (pick: boolean) => {
+    const r = new RealPlay('5-5', 1), e = r.e as unknown as { guide: (t: string, ...a: unknown[]) => void; callbacks: { onGuide?: (t: string, s: number, passed?: boolean) => void } }, said: number[] = [], done: number[] = [];
+    const g = e.guide.bind(e), was = e.callbacks.onGuide;
+    e.guide = (t, ...a) => { if (t === DARE_TEACH.post) said.push(r.t); g(t, ...a); };
+    e.callbacks.onGuide = (t, n, passed) => { if (passed && t === DARE_TEACH.post) done.push(r.t); was?.(t, n, passed); };
+    r.stand(X.gold[0] - 200, Y.first); r.wait(0.5);
+    for (let i = 0; i < 24; i++) r.frame({ jump: i < 8, press: i === 0 });
+    assert.equal(done.length, 0, 'a hop in front of it is no walking by');
+    if (pick) {
+      r.stand(X.gold[0], Y.first); r.wait(0.7);
+      for (let i = 0; i < 33; i++) r.frame({ down: true });
+      assert.equal((r.e as unknown as { pieces: DarePiece[] }).pieces.find((q) => q.kind === 'dare')!.count.picked, 1);
+    }
+    r.stand(2500, Y.high); r.wait(46);
+    r.stand(X.gold[2] - 60, Y.third); r.wait(1);
+    return said.length;
+  };
+  assert.equal(run(false), 2);
+  assert.equal(run(true), 1);
+});
