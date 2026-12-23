@@ -124,7 +124,26 @@ test('the crux: five heavy leaves, swim, run across, hang still, keep beside the
     assert.deepEqual(pods.map((w) => [w.lights!.length, w.x1 - w.x0 >= 700, w.lights![0].to! > w.lights![0].x]), [[1, true, true]]);
     assert.deepEqual(L(s).beats.filter((b) => b.fireflies?.lanterns?.length).map((b) => [b.name, b.fireflies!.lanterns!.map((l) => l.light)]), [['8 the crux', ['pod']]]);
     assert.deepEqual(L(s).beats.filter((b) => b.theV?.length).map((b) => b.name), ['8 the crux']);
-    assert.ok(all(s, 'theV').every((q) => q.x0 <= r[2].light.x && q.x1 >= r[2].light.x));
+    // (he waits past the light, on Pokey's way; and there is no way over the top of the tree's root but its last bit)
+    const tree = C.clawRoots![0], V = all(s, 'theV')[0];
+    assert.ok(V.x0 > r[2].light.x && V.x0 < r[2].light.x + r[2].light.r && V.x1 >= tree.x1);
+    assert.ok(tree.x1 - tree.trunk!.x1 <= 140 && tree.trunk!.x1 - tree.trunk!.x0 >= 340, 'he could walk over the V');
+  }
+});
+
+test('something comes up under two flights from vine to vine: past the light, near enough to be read from the vine before, met once before the crux; never in a gap he climbs out of', () => {
+  for (const s of SETTINGS) {
+    const v = MARKS_69[s].vines, up = all(s, 'rings').filter((q) => q.up === 'piranha');
+    assert.equal(up.length, 2);
+    for (const [q, a, b] of [[up[0], 'nobody', 'light3'], [up[1], 'fly', 'last']] as const) {
+      const x = q.at as number, l = all(s, 'roofLeaves').find((r) => r.id === a)!.light;
+      assert.ok(x > v[a] + 200 && x < v[b] && x - (l.x + l.r) >= 50 && q.from! >= x - v[a], `${s}: ${a}`);
+    }
+    for (const q of all(s, 'rings')) for (const x of Array.isArray(q.at) ? q.at : [q.at as number]) {
+      const f = all(s, 'floors').filter((g) => g.y < SEA).map((g) => [g.x0, g.x1, SEA - g.y]).concat(all(s, 'water').flatMap((w) => (w.roots ?? []).map((r) => [r.x0, r.x1, r.up])));
+      const from = f.filter((g) => g[1] <= x).sort((a, b) => b[1] - a[1])[0], to = f.filter((g) => g[0] >= x).sort((a, b) => a[0] - b[0])[0];
+      if (to[0] - from[1] <= 170) assert.ok(to[2] - from[2] < 40, `${s}: a spear in a gap ${to[2] - from[2]} px up, at x ${x}: the climb is longer than the quiet`);
+    }
   }
 });
 
