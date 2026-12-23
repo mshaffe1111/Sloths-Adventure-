@@ -12,8 +12,7 @@
  */
 import { layHour, skyHour, skyHourKey } from './skyHours.ts'; // (ENG-W6A)
 import { trackAtlas } from './atlasLoader.ts';
-import { drawRopeAlong } from './ropeArt.ts';
-import { drawStilt, type Stilt, type StiltWater } from './w6Stilt.ts';
+import { drawOldRope, drawStilt, type Stilt, type StiltWater } from './w6Stilt.ts';
 
 type Frame = { x: number; y: number; w: number; h: number };
 const SHEETS = {
@@ -259,9 +258,12 @@ function drawBrace(ctx: CanvasRenderingContext2D, x: number, y: number, tx: numb
   drawPost(ctx, 0, 0, len, w, { x0: -1e9, x1: 1e9, y0: -1e9, y1: 1e9 }, flip);
   ctx.restore();
 }
-/** a lashed rope from the ledge over it at top down to its ledge at b: the game's painted rope (ropeArt.ts), hung straight */
-function drawRope(ctx: CanvasRenderingContext2D, x: number, top: number, b: number) {
-  drawRopeAlong(ctx, [[x, top], [x, b]]);
+/** no rope is drawn thinner (px): it would be a hair */
+const ROPE_LEAST = 6;
+/** the old rope (w6Stilt.ts), from `top` down to b: `loose`, its end hangs there */
+export function drawRope(ctx: CanvasRenderingContext2D, x: number, top: number, b: number, w: number, loose: boolean) {
+  const img = imgs.get('set');
+  if (img && ready.has('set')) drawOldRope(ctx, img, x, top, b, w, loose);
 }
 /** a stilt post from b down to foot, `w` wide: the cap, then the shaft laid down to the foot (the last one cut short) */
 function drawPost(ctx: CanvasRenderingContext2D, x: number, b: number, foot: number, w: number, view: View, flip = false) {
@@ -291,7 +293,7 @@ export function drawStiltDecor(ctx: CanvasRenderingContext2D, items: readonly St
       continue;
     }
     if (d.n === 'rope' && d.top !== undefined) {
-      if (seen(d.x - 20, d.x + 20, d.top, d.b, view)) drawRope(ctx, d.x, d.top, d.b);
+      if (seen(d.x - 20, d.x + 20, d.top, d.b, view)) drawRope(ctx, d.x, d.top, d.b, Math.max(ROPE_LEAST, d.w), true);
       continue;
     }
     if (d.n === 'stilt') {
