@@ -1,0 +1,88 @@
+diff --git a/tools/inspect/tideSkill.ts b/tools/inspect/tideSkill.ts
+index 5fd0a487f4..d8a56dc6a9 100644
+--- a/tools/inspect/tideSkill.ts
++++ b/tools/inspect/tideSkill.ts
+@@ -42,7 +42,18 @@ function swimPad(b: Bot): Pad | null {
+   for (let i = Math.max(0, b.prog.cur - 4); i < Math.min(P.length, b.prog.cur + 60); i++) if (P[i].swim) { const d = Math.hypot(P[i].x - p.x, P[i].y - p.y); if (d < bd) { bd = d; k = i; } }
+   const top = p.swim.surfaceY + SWIM.float;
+   let to = P[Math.min(P.length - 1, k + 4)];
+-  if (!P[k].swim || bd > 420) to = b.prog.target(p, 120) ?? to;
++  // (wood right over him in the water, and his way goes on over it: the water rose with him under it. He sees its ends and swims out by the one his way climbs out by, or, of a short
++  //  piece, the nearer. Held along the way over it he lay under it till he was lifted: 6-8's last branches and its ruins, ENG-BOTS2)
++  const lid = b.sim.platforms.find((q) => !q.broken && q.type === 'solid' && !q.bed && q.x < p.x + SWIM.half && q.x + q.width > p.x - SWIM.half && q.y < p.y - 20 && q.y + q.height > p.y - 96), c = b.prog.cur;
++  if (lid && P[c].y <= lid.y + (P[c].swim ? -20 : 6)) {
++    let out = c; while (out > 0 && !P[out].swim && c - out < 40) out--;
++    // (by the place he climbs out at, he is on his way: the thumb below knows it. This is for one who is well past it, or under wood that has gone under altogether)
++    if (!P[out].swim || Math.abs(P[out].x - p.x) > 125 || lid.y > p.swim.surfaceY + 60) {
++      const by = P[out].swim && lid.width > 260 ? P[out].x : p.x, r = st.tides!.find((t) => p.x >= t.x0 && p.x < t.x1)!;
++      const end = [lid.x - SWIM.half - 8, lid.x + lid.width + SWIM.half + 8].filter((x) => x > r.x0 + 4 && x < r.x1 - 4 && !b.sim.platforms.some((q) => q !== lid && q.type === 'solid' && !q.bed && q.x < x && q.x + q.width > x && q.y < p.y && q.y + q.height > p.y - 60)).sort((q, w) => Math.abs(q - by) - Math.abs(w - by))[0];
++      if (end !== undefined) return on(end - p.x);
++    }
++  }
+   const dx = to.x - p.x, dy = Math.max(top, to.y) - p.y, dir = Math.abs(dx) > 10 ? Math.sign(dx) : 0, under = p.y - top > 30;
+   // (wood in his way, a hand's breadth on: the way goes under it or over it, so he lets go of the side first. Held toward it he is taken up it)
+   const wood = dir !== 0 && b.sim.platforms.some((q) => !q.broken && q.type === 'solid' && (dir > 0 ? q.x < p.x + 120 && q.x > p.x : q.x + q.width > p.x - 120 && q.x + q.width < p.x) && q.y < p.y - 8 && q.y + q.height > p.y - 50);
+@@ -96,6 +107,9 @@ function hopPad(b: Bot): Pad | null {
+     // (come down short, on something between: his way goes on lower, just past its end: off it)
+     const here = b.sim.platforms.find((q) => q.id === b.e.standingOnId), low = here && P.slice(Math.max(from, b.prog.cur - 1), to).find((q) => !q.swim && !q.ride && q.y > p.y + 30 && Math.abs(q.x - p.x) < 90);
+     if (!low || (low.x >= here!.x && low.x <= here!.x + here!.width)) return null;
++    // (not where that lower point lies BEHIND him: his way comes up from it onto the very floor he stands on. 6-8's top step: he came down on it, went back off its end, and hopped up again,
++    //  over and over. ENG-BOTS2)
++    if (P.slice(P.indexOf(low) + 1, to + 4).some((q) => !q.swim && Math.abs(q.y - here!.y) < 6 && q.x >= here!.x && q.x <= here!.x + here!.width)) return null;
+     // (and on down clear of that end, or he steers back onto it in the air, over and over)
+     const way = low.x < here!.x ? -1 : 1;
+     HOPS.set(b, { x: way < 0 ? here!.x - 28 : here!.x + here!.width + 28, y: low.y, off: true, at: b.t, y0: p.y, way });
+@@ -155,7 +169,7 @@ export function tideBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
+   if (b.prog.pts[b.prog.cur]?.own && !b.sim.p.swim) return null;
+   const p = b.sim.p, turn = b.e.pieces.find((q) => q.kind === 'turn') as unknown as TurnPiece | undefined, tide = b.e.pieces.find((q) => q.kind === 'tide') as unknown as TidePiece | undefined;
+   // (a wheel that is turned is behind him, wherever he stood to turn it: the way on past it counts from now)
+-  const g = b.prog as unknown as { pin: number; pinFloor: number }, did = stopsOf(st).filter((s) => s.wheel || s.dig), turned = did.filter((s) => b.e.moments.includes(s.name)).length;
++  const g = b.prog as unknown as { pin: number; pinFloor: number }, did = stopsOf(st).filter((s) => s.wheel || s.dig || s.stand), turned = did.filter((s) => b.e.moments.includes(s.name)).length;
+   if (g.pin < turned && b.prog.pins.length >= turned) { g.pin = turned; b.prog.cur = g.pinFloor = b.prog.pins[turned - 1]; }
+   // (and one he has only come near is not: he stood by it a moment and went back the way the water would have taken him)
+   if (g.pin > turned && turned < b.prog.pins.length) { g.pin = turned; b.prog.cur = Math.min(b.prog.cur, b.prog.pins[turned]); g.pinFloor = turned ? b.prog.pins[turned - 1] : 0; }
+diff --git a/tools/inspect/tideWay.ts b/tools/inspect/tideWay.ts
+index 8f631bf72a..a5abc7e22a 100644
+--- a/tools/inspect/tideWay.ts
++++ b/tools/inspect/tideWay.ts
+@@ -18,7 +18,7 @@ import { sampleRoute } from './beats.ts';
+ import { asIfThere } from '../../src/game/comesAndGoes.ts';
+ 
+ export interface TidePt { x: number; y: number; rope?: true; swim?: true; /** he hops here (tideWalk.ts) */ hop?: { x: number; y: number; two?: true; off?: true }; /** up in a bucket of this chain */ ride?: string; /** laid by the bots' own route-finder: they go it by themselves */ own?: true }
+-export interface TideStop { name: string; x: number; y: number; /** the wheel he pushes there, by its id */ wheel?: string; /** the mud he digs there, by its id: where it lies */ dig?: { id: string; x: number } }
++export interface TideStop { name: string; x: number; y: number; /** a floor he must stand on up there (a tide that moves once he has climbed so high) */ stand?: true; /** the wheel he pushes there, by its id */ wheel?: string; /** the mud he digs there, by its id: where it lies */ dig?: { id: string; x: number } }
+ export interface TideWay { pts: TidePt[]; /** which points he must stand at: the wheels and the mud that moves a water, in order */ pins: number[]; stops: TideStop[]; bad: string[]; /** the pieces of the legs the bots' own route-finder laid */ segs?: Seg[] }
+ 
+ /** what there is to do, in the level's order; `order`: the wheels in another one */
+@@ -33,7 +33,12 @@ export function tideStops(stage: GeneratedStage, order?: readonly string[]): Tid
+     if ('wheel' in w) wheel(w.wheel);
+     else if ('wheels' in w) w.wheels.forEach(wheel);
+     else if ('open' in w) { const d = stage.softMud?.find((q) => q.id === w.open); out.push({ name: isOpen(w.open), x: w.at.x, y: w.at.floor, ...(d ? { dig: { id: d.id, x: (d.x0 + d.x1) / 2 } } : {}) }); }
+-    else out.push({ name: climbedName(t.id, k), x: (w.x0 + w.x1) / 2, y: w.above });
++    else {
++      // (he stands ON something up there: the lowest floor that is high enough, the middle of what the place holds of it. The bare line in the air led the route to the floor UNDER the
++      //  branch, and on from there: 6-8's bots turned back a hop short of it. ENG-BOTS2)
++      const f = stage.platforms.filter((q) => q.type === 'solid' && !q.bed && q.y <= w.above && q.y > w.above - 160 && Math.min(q.x + q.width, w.x1) - Math.max(q.x, w.x0) > 40).sort((p, q) => q.y - p.y)[0];
++      out.push(f ? { name: climbedName(t.id, k), x: (Math.max(f.x, w.x0) + Math.min(f.x + f.width, w.x1)) / 2, y: f.y, stand: true } : { name: climbedName(t.id, k), x: (w.x0 + w.x1) / 2, y: w.above });
++    }
+   });
+   return out;
+ }
+@@ -182,7 +187,7 @@ export function tideWay(stage: GeneratedStage, order?: readonly string[], opts:
+   if (had) return had;
+   const stops = tideStops(stage, order), done = new Set<string>(), dug = new Set<string>(), out: TideWay = { pts: [], pins: [], stops, bad: [] };
+   let at = { x: stage.spawnX, y: stage.spawnY };
+-  const legs: Array<{ x: number; y: number; name: string; wheel?: string; dig?: { id: string } }> = [...stops, { name: 'the door', x: stage.exitTotemX, y: stage.exitTotemY ?? 0 }];
++  const legs: Array<{ x: number; y: number; name: string; wheel?: string; dig?: { id: string }; stand?: true }> = [...stops, { name: 'the door', x: stage.exitTotemX, y: stage.exitTotemY ?? 0 }];
+   for (const s of legs) {
+     const view = viewOf(stage, done);
+     // (a wheel is pushed from the side he comes from: he stands beside its post)
+@@ -193,7 +198,7 @@ export function tideWay(stage: GeneratedStage, order?: readonly string[], opts:
+       out.pts.push(...p);
+       for (const id of mudOnWay(stage.softMud ?? [], p)) dug.add(id);
+       if (s.dig) dug.add(s.dig.id);
+-      if (w || s.dig) out.pins.push(out.pts.length - 1);
++      if (w || s.dig || s.stand) out.pins.push(out.pts.length - 1);
+       const e = p[p.length - 1];
+       at = { x: e.x, y: e.y };
+     }

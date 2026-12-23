@@ -1,0 +1,22 @@
+6-4 at 244f457653407692458889a3527f4c2755f8f871 (the wreck's other half and the door on the way home; the table hill higher), Normal, layout 1, written 3:54 PM ET. With bots-w6/1-tide-stands.patch. The rest of the level: 6-4-1c47764d5.txt.
+HOME, x 6,420 to 5,420: 0 / 0 / 0 tries, 120 late plays, nobody ever lost there. OUT, the table hill x 5,830 to 7,290: the table below.
+x 5830-7290 y 1240 (8)    0 (0/0) |   8 (8/0) |  37 (37/0)   x6868>7124:111
+x 10126-10976 y 1390 (6)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+
+64p-own {'expert': 12, 'adult': 12, 'kid': 12, 'child': 12} tries {'expert': 0.08, 'adult': 0.0, 'kid': 0.0, 'child': 0.25} warnings {'expert': 0.0, 'adult': 0.0, 'kid': 0.0, 'child': 0.0} put past {'expert': 0, 'adult': 0, 'kid': 0, 'child': 0}
+   (1000, 'soft fall, set back') [0.08, 0.0, 0.0, 0.0]
+   (1500, 'soft fall, set back') [0.0, 0.0, 0.0, 0.25]
+64p-eye {'expert': 40, 'adult': 40, 'child': 40} tries {'expert': 0.07, 'adult': 0.4, 'child': 0.8} warnings {'expert': 2.0, 'adult': 2.0, 'child': 2.0} put past {'expert': 2, 'adult': 8, 'child': 8}
+   (1000, 'soft fall, set back') [0.03, 0.0, 0.0]
+   (1500, 'fall (water)') [0.0, 0.0, 0.03]
+   (1500, 'soft fall, set back') [0.0, 0.05, 0.15]
+   (2500, 'soft fall, set back') [0.0, 0.0, 0.03]
+   (3000, 'soft fall, set back') [0.0, 0.07, 0.2]
+   (3500, 'soft fall, set back') [0.0, 0.05, 0.07]
+   (4000, 'soft fall, set back') [0.0, 0.03, 0.07]
+   (4000, 'soft fall, set back, PUT PAST: the bot c') [0.0, 0.03, 0.0]
+   (12500, 'PUT PAST: the bot could not do it') [0.03, 0.05, 0.03]
+   (14000, 'soft fall, set back') [0.0, 0.0, 0.03]
+   (14500, 'PUT PAST: the bot could not do it') [0.0, 0.07, 0.05]
+   (14500, 'soft fall, set back') [0.0, 0.0, 0.03]
+   (15000, 'PUT PAST: the bot could not do it') [0.03, 0.05, 0.12]
