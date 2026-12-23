@@ -110,7 +110,7 @@ test('NO CLIMB DROWNS THE LEDGE HE LEFT: at the top of each, and as high over th
     for (const c of m.climbs) from(c.x, c.from, c.to + 12, `the climb at x ${c.x}`);
     // (the album's ledge, with it under the gray he lost every heart at once, 12-23; the crux's second root; to the top of its second liana)
     from(1155, 3605, 4040, "the album's ledge");
-    from(800, 3600, 4040, "the crux's second root");
+    from(800, 3476, 4040, "his feet under the crux's second root");
   });
 });
 

@@ -49,7 +49,7 @@ const LIFT = 130;
 const HIGH = 220;
 
 /** the crux's last holds: the bough its second liana hangs from; the branch that holds one breath, and the last root: from, to, how high */
-export const CRUX = { bough: 3850, branch: [225, 505, 3625], last: [110, 420, 3832] };
+export const CRUX = { bough: 3850, branch: [225, 505, 3625], last: [110, 420, 3832], /** the pale root he drops to */ second: 3380 };
 
 /** the water that carries him rises to here (px over the foot, before HIGH) */
 export const CARRY = { high: 4110 } as const;
@@ -65,7 +65,9 @@ const STILT = 36;
 export const BRAVE = { x0: 1295, x1: 1555, up: 3450, ledge: 3385 };
 /** the hardest storey's three holds, and the last branch, where the water fetches him (px over the foot, before HIGH) */
 const SHY_TOP = 3940;
-export const SHY = [[900, 1020, 3900], [1140, 1250, SHY_TOP], [1370, 1470, SHY_TOP]] as const, LAST = { x0: 1575, x1: 1880, up: SHY_TOP } as const;
+export const SHY = [[900, 1020, 3900], [1140, 1250, SHY_TOP], [1370, 1470, SHY_TOP]] as const, LAST = { x0: 1575, x1: 1730, up: SHY_TOP } as const;
+/** a twig off the last branch, a hop higher, with a petal on it: something to do while the water comes up; it goes under a moment after the branch (the lead, 12-23) */
+export const TWIG = { x0: 1785, x1: 1885, up: SHY_TOP + 55 } as const;
 const BIRD_W = 120;
 
 /** how far a glide carries him from one root to the next (px; the claw's builder measured 420 and 380 as the most) */
@@ -198,9 +200,10 @@ export function build68(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
     // (its bough hangs right under the last branch, where nobody falls onto it: under the last leap he stood on it, could not get back up, and paid a heart for each try; and it is too low to
     //  climb on from. A miss at the last leap is one heart, and he stands on the hold he left)
     root(1600, 1720, 3740, 'plank'); liana(1655, 3714, 3510);
-    claw({ x0: 1010, x1: 1215, up: 3520, roll: true, catch: true, grows: 'right' }); stilt(1227, STILT);
+    // (a broken tree on its far end, as on beat 6's first: with none, whoever landed on top walked over it and flew past the letting go, 12-23)
+    claw({ x0: 1010, x1: 1215, up: 3520, roll: true, catch: true, grows: 'right', stumps: [{ x0: 1018, x1: 1100, up: 200 }] }); stilt(1227, STILT);
     // (THE THIRD LETTING GO, the shape of the other two, 30 px on and 140 lower, and this one over nothing: the lead, 12-23)
-    claw({ x0: 770, x1: 1010 - DROP[s], up: 3380, roll: true, catch: true, round: 'left', grows: 'right', stumps: [{ x0: 905 - DROP[s] + 30, x1: 1004 - DROP[s], up: 150 }] });
+    claw({ x0: 770, x1: 1010 - DROP[s], up: CRUX.second, roll: true, catch: true, round: 'left', grows: 'right', stumps: [{ x0: 905 - DROP[s] + 30, x1: 1004 - DROP[s], up: 150 }] });
     // THE BRAVE WAY, off the shelf's lip and out over open air, under the liana: a pale root with a broken tree on its near end (no landing on it: catch it, as beat 7 taught him), round its
     // curl, a small ledge with THE ALBUM (he crouches for it: never on a pale root, there down rolls him under), and a leap up onto the crux's own root. It joins the road there, so nobody
     // walks back; and the ledge is a hold for him who misses that root
@@ -221,12 +224,12 @@ export function build68(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
     //  them: a miss costs him the way back up, never a heart. No floor nearer: from the second liana he flew to it, past the last root. Their ink is drawn only as he leaps
     //  for them: SHY, ENG-W6STROKE's next hash; plain roots until then. Then the last branch, broad: he can wait there)
     for (const [x0, x1, up] of SHY) { root(x0, x1, up, 'plank'); petal((x0 + x1) / 2, up, 70); }
-    root(LAST.x0, LAST.x1, LAST.up, 'plank');
+    root(LAST.x0, LAST.x1, LAST.up, 'plank'); root(TWIG.x0, TWIG.x1, TWIG.up, 'shelf'); petal(1835, TWIG.up);
     beat('11 it carries him');
     // (he stands on the last branch: the sun, the gray goes clear from the top down and rises, all in one, over the branch and up to the steps; it carries him while he steers.
     //  Too early it is still gray under him: that costs a heart. Late costs nothing.
     //  His petals hang where the clear water comes to, over the branch: none of them asks him to let go early)
-    say(LAST.x1 - 590, LAST.up, LINES_68.sun, { on: tideMoves('gray', 0), band: undefined });
+    say(1290, LAST.up, LINES_68.sun, { on: tideMoves('gray', 0), band: undefined });
     // (as he swims for the steps, the water risen under him; the next one on the last step before the door)
     say(480, CARRY.high, LINES_68.sleep, { on: tideMoves('gray', 0), band: [Y(CARRY.high + 40), Y(LAST.up + 60)] });
     for (const [x, up] of [[1420, 4080], [1150, 4105]] as const) petal(x, up, 0);
@@ -242,7 +245,7 @@ export function build68(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
 
   marks.way.push([560, 0], [830, 14], [1100, 28], [1350, 14], [1560, 0], [1560, 310], [1460, 320], [1260, 320], [1190, 356], [960, 356], [910, 345], [700, 345], [655, 415], [600, 345], [460, 345], [415, 415], [370, 345], [200, 345], [200, 740], [300, 750], [550, 750], [595, 820], [640, 750], [820, 750], [865, 820], [910, 750], [1100, 750], [1155, 820], [1210, 750], [1470, 750], [1530, 776], [1770, 776], [1820, 765], [2100, 765], [2100, 1130], [2000, 1140], [1810, 1140], [1765, 1210], [1720, 1140], [1460, 1140], [1415, 1210], [1370, 1140], [1040, 1140], [930, 1200], [866, 1146], [800, 1200], [716, 1140], [716, 1510], [800, 1520], [960, 1520], [1020, 1580], [1132, 1526], [1184, 1580], [1220, 1520], [1300, 1520], [1390, 1600], [1460, 1590], [1560, 1620], [1660, 1568], [1940, 1568], [1940, 1890], [1840, 1900], [1690, 1900], [1635, 1970], [1580, 1900], [1400, 1900], [1265, 1960], [1115, 2020], [965, 2000], [810, 2070],
     [650, 2040], [500, 2110], [345, 2080], [230, 2130], [170, 2064], [130, 2064], [130, 2340], [250, 2350], [430, 2350], [475, 2420], [520, 2350], [660, 2350], [700, 2410], [790, 2366], [900, 2410], [980, 2350], [1290, 2350], [1350, 2420], [1450, 2342], [1580, 2342], [1630, 2400], [1600, 2466], [1700, 2500], [1825, 2352], [1890, 2420], [1970, 2350], [2214, 2350], [2214, 2790], [2110, 2790], [1860, 2810], [1700, 2836], [1640, 2712], [1450, 2712], [1380, 2712], [1010, 2712], [960, 2572], [650, 2572], [620, 2630], [640, 2696], [535, 2750], [440, 2710], [335, 2770], [230, 2740], [130, 2740], [130, 3240], [230, 3240], [550, 3240], [680, 3330], [940, 3196], [1220, 3196], [1290, 3056], [1470, 3056], [1530, 3120], [1490, 3180], [1620, 3270], [1880, 3136], [2070, 3136], [2130, 3200], [2160, 3260], [2220, 3260], [2220, 3440], [2130, 3450], [2055, 3450], [1985, 3506], [1850, 3506], [1800, 3570], [1840, 3630], [1870, 3630], [1880, 3720], [1960, 3720],
-    [2040, 3720], [1820, 3720], [1655, 3760], [1500, 3800], [1205, 3616], [1020, 3616], [965, 3476], [800, 3476], [745, 3540], [770, 3600], [740, 3790], [600, 3900], [480, 3845], [330, 3845], [240, 3928], [400, 3928], [450, 3990], [420, 4052], [500, 4150], [610, 4070], [770, 4070], [840, 4190], [910, 4120], [1010, 4120], [1080, 4220], [1150, 4160], [1240, 4160], [1310, 4250], [1380, 4160], [1460, 4160], [1525, 4240], [1600, 4160], [1730, 4160],
+    [2040, 3720], [1820, 3720], [1655, 3760], [1500, 3800], [1205, 3616], [1020, 3616], [965, 3476], [800, 3476], [745, 3540], [770, 3600], [740, 3790], [600, 3900], [480, 3845], [330, 3845], [240, 3928], [400, 3928], [450, 3990], [420, 4052], [500, 4150], [610, 4070], [770, 4070], [840, 4190], [910, 4120], [1010, 4120], [1080, 4220], [1150, 4160], [1240, 4160], [1310, 4250], [1380, 4160], [1460, 4160], [1525, 4240], [1600, 4160], [1700, 4160], [1757, 4240], [1835, 4215],
     [1500, 4300], [1300, 4330], [860, 4338], [740, 4338], [700, 4440], [680, 4422], [540, 4422], [500, 4520], [490, 4506], [360, 4506], [330, 4570], [300, 4550], [170, 4550]);
   // PETALS ALL ALONG HIS ROAD: one about every 190 px of it where the beats laid none by hand, never two nearer than 150 nor a seventh on one screen (petals.ts PER_SCREEN: his road is
   // folded, so that decides how many there are). None from the last branch to the ruins but those the clear
@@ -266,9 +269,9 @@ export function build68(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
   const top = to >= 9 ? marks.flags.at(-2)! : marks.flags.at(-1)!, last = to >= 9 ? { x: 170, up: CARRY.high + 220 + HIGH } : to >= 8 ? { x: 46, up: CRUX.last[2] + HIGH } : to >= 7 ? { x: 1990, up: 3180 + HIGH } : to >= 6 ? { x: 160, up: 2610 + LIFT } : to >= 5 ? { x: 1960, up: 2350 } : { x: 300, up: 2030 };
   // FLICKER on the strap of his bag the whole way (an empty row: no bunches, no lanterns); Dot is away
   beats[0].fireflies = {};
-  // THE GRAY under all of it: it climbs when he climbs, rests when he rests, and is never near his flag, nor over the album's ledge (he would be put back into it)
+  // THE GRAY under all of it: it climbs when he climbs, rests when he rests, and is never near his flag, nor over the album's ledge, nor over his feet as he hangs under the crux's second root (he fell back there from the last storey, and each letting go was into the gray, 12-23)
   beats[0].floors!.push({ x0: 0, x1: TREE68.width, y: TREE68.bed });
-  beats[0].tides = [{ id: 'gray', x0: 0, x1: TREE68.width, bed: TREE68.bed, from: TREE68.foot + GRAY.from, gray: true, follows: { gap: GRAY.gap, top: Math.max(Y(top.up) + GRAY.flag, to >= 8 ? Y(BRAVE.ledge + HIGH) + 50 : 0) }, fish: 0, moves: to >= 9 ? [
+  beats[0].tides = [{ id: 'gray', x0: 0, x1: TREE68.width, bed: TREE68.bed, from: TREE68.foot + GRAY.from, gray: true, follows: { gap: GRAY.gap, top: Math.max(Y(top.up) + GRAY.flag, to >= 8 ? Y(CRUX.second + HIGH) + 124 + 30 : 0) }, fish: 0, moves: to >= 9 ? [
     // (as he takes the third hold: his last leap is made with the sea coming up, clear, under him, and nobody stands long on the last branch)
     { when: { above: Y(SHY[2][2] - 3 + HIGH), x0: SHY[2][0] - 10, x1: 2090 }, to: Y(CARRY.high + HIGH), speed: 205, clear: 'bed', back: { x: 780, floor: Y(CARRY.high + 8 + HIGH) } },
   ] : [] }];
