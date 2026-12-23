@@ -2,7 +2,10 @@
  * THE GOLEM'S HALL, DRAWN GRAY (hall.ts; pieces/hallPiece.ts): SCOUT-W7's figures from the gray page (design/v2/w7-halls-page, b87c687f1), in the hall's own px. Stand-ins: the
  * sentries' looks and the golem's stone come painted from the world's art. A piece that can go has a gold rim, so it is told from plain floor (the lead, 12-23).
  */
-import { HALL, footOf, left, wide, would, type HallLaid, type HallRun, type Piece, type Sentry } from './hall.ts';
+import { drawSentryMan } from './sentryArt.ts';
+import type { Man, SentryRow } from './sentryMan.ts';
+import { sentryReady } from './sentrySprite.ts';
+import { HALL, footOf, hopOf, left, wide, would, type HallLaid, type HallRun, type Piece, type Sentry } from './hall.ts';
 
 const INK = '#343943', STONE = ['#6b7484', '#7b8596', '#737d8e'], TOP = '#a9b1bd', LIGHT = '#8f99a9', GOLD = '#ffd98a';
 const { piece: PW, thick: TH, floor: FH } = HALL;
@@ -98,8 +101,15 @@ export function drawHall(c: Ctx, r: HallLaid, s: HallRun, here = 4) {
 }
 const OVER = 200;
 
-/** a stone sentry, 75 px: a moss cap, a spear on its back shoulder; it looks ahead, down over the edge, or at Pokey */
+/** THE STONE SENTRY as he is painted (sentryArt.ts, 75 px to the top of his head), as the three need him: his walk goes by the ground he covers, he looks down over an edge, his moss goes
+ *  up, the first in line wears the flower */
+const man = (q: Sentry, y: number): Man => ({
+  row: { x: 0, floor: 0, ...(q.i === 0 ? { flower: true as const } : {}) } as SentryRow, x: q.x, y, face: q.f, phase: 'awake', t: 9, eyes: 1, moss: Math.max(0, Math.min(1, (0.9 - q.moss) * 5, q.moss * 5)) * (q.moss > 0 ? 1 : 0),
+  down: q.look === 1 ? 1 : 0, looksDown: q.look === 1, goes: q.goes, gone: q.x * q.f, dust: 0, gift: null, given: true, stands: true, blocked: false, brushed: false, ears: 0, sandy: false, sneeze: 0, peeks: 0, snores: false, stir: 0, up: hopOf(q),
+});
+/** (till his picture is in, SCOUT-W7's gray figure) a stone sentry, 75 px: a moss cap, a spear on its back shoulder; it looks ahead, down over the edge, or at Pokey */
 export function drawSentry(c: Ctx, q: Sentry, y: number, t: number) {
+  if (sentryReady()) return drawSentryMan(c, man(q, y), t + q.i * 1.1);
   const st = '#939ba8', ed = '#2c313a', w = q.goes ? Math.sin(t * 9) * 7 : 0;
   c.save(); c.translate(q.x, y - (q.goes ? Math.abs(Math.cos(t * 9)) * 2 : 0));
   line(c, [[-q.f * 15, -4], [-q.f * 15, -90]], 4, '#6b5a45'); line(c, [[-q.f * 15, -84], [-q.f * 15, -95]], 7, '#b9c0cb');
@@ -119,12 +129,15 @@ export function drawSentry(c: Ctx, q: Sentry, y: number, t: number) {
 
 /** a petal of the hall's own: on the piece it floats over (null: free in the hall), at x, y in the world; got: since it was caught (s) */
 export interface Petal { q: Piece | null; /** it lies on the piece, so far from its middle, so high (px); unset: it floats or hangs at a hop's height */ at?: number; up?: number; t: number; from: 1 | -1; hangs: boolean; x: number; y: number; got: number }
+/** Two looks, so a thumb knows which it is: one that LIES on the floor is small and flat with its shadow under it (run over it); the one that HANGS a hop high is a whole flower, bigger, turning, in a light of its own */
 export function drawPetal(c: Ctx, q: Petal) {
-  // (one that lies there pops up)
-  const pop = q.at === undefined ? 1 : Math.min(1, q.t * 6);
-  const y = q.got ? q.y - q.got * 60 : q.y;
-  c.globalAlpha = q.got ? Math.max(0, 1 - q.got * 2) : 1;
-  for (let i = 0; i < 5; i++) dot(c, q.x + Math.cos(i * 1.257 + q.t) * 7 * pop, y + Math.sin(i * 1.257 + q.t) * 7 * pop, 5.4 * pop, 5.4 * pop, '#ff9ec4');
-  dot(c, q.x, y, 4 * pop, 4 * pop, '#ffe9a0');
+  const lies = q.at !== undefined && (q.up ?? 0) < 60, pop = q.at === undefined ? 1 : Math.min(1, q.t * 6), k = (lies ? 0.8 : 1.3) * pop, flat = lies ? 0.5 : 1;
+  const y = q.got ? q.y - q.got * 60 : q.y, a = q.got ? Math.max(0, 1 - q.got * 2) : 1;
+  if (!lies && !q.got) { c.globalAlpha = 0.16; dot(c, q.x, y, 27, 27, '#fff3c4'); c.globalAlpha = 0.22; dot(c, q.x, y, 19, 19, '#fff3c4'); }
+  if (lies && !q.got) { c.globalAlpha = 0.28; dot(c, q.x, y + 9, 13 * pop, 3, '#14161c'); }
+  c.globalAlpha = a;
+  const turn = lies ? 0.4 : q.t;
+  for (let i = 0; i < 5; i++) dot(c, q.x + Math.cos(i * 1.257 + turn) * 7.5 * k, y + Math.sin(i * 1.257 + turn) * 7.5 * k * flat, 5.6 * k, 5.6 * k * (lies ? 0.7 : 1), '#ff9ec4');
+  dot(c, q.x, y, 4 * k, 4 * k * (lies ? 0.7 : 1), '#ffe9a0');
   c.globalAlpha = 1;
 }

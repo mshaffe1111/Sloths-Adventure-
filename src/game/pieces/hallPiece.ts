@@ -16,10 +16,10 @@ const fresh = (r: HallLaid): HallLaid => ({ ...r, solid: [...r.solid] });
 const DOOR = { dark: 0.28, still: 0.12, light: 0.35 }, UP = { dark: 0.35, still: 0.1, light: 0.35 };
 /** a petal: this high over the piece (a hop), across it in this long, this far to each side of its middle; caught this near his middle (px, s) */
 export const HALL_PETAL = { up: 134, across: 1.9, side: 62, near: [27, 50], his: 42 } as const;
-/** THUMBS HAVE SOMETHING TO DO (the lead, 6:39 PM: he watched for six seconds in ten). On a ride petals lie on the moving floor, one at a time, at one end and then at the other, so many a ride;
+/** THUMBS HAVE SOMETHING TO DO (the lead, 6:39 PM: he watched for six seconds in ten). On a ride petals lie on the moving floor, one at a time, at one end and then at the other, two a ride (the lead, 6:53 PM: a find, not a carpet);
  *  and while the three are still coming one lies at the far end of the piece he has stepped on (it draws him in, and there is room for them), then one over it, a hop high. So far from the piece's
  *  middle, so high over it (px). They are gone when the floor is */
-export const TRAIL = { ride: 3, end: 50, up: 44, far: 62, over: 40 } as const;
+export const TRAIL = { ride: 2, end: 50, up: 13, far: 62, over: 40 } as const;
 /** the view holds the hall whole from here on (px outside its doors), and this much air over its top floor */
 const NEAR = 150, OVER = 150, SIDE = 24, HOP = 190;
 /** through a hole he is let fall this far (px); sideways, at rest this long, the view draws back for this long (s) */

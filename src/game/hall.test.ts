@@ -95,6 +95,7 @@ function watch(t: Toy, note: string) {
     if (fresh > 0) { fresh--; first = true; }
     const s = t.s(), at = `${note}, ${t.sim.t.toFixed(2)} s`, p = t.sim.p;
     assert.ok(p.hp === hp, `${at}: he lost a heart`);
+    assert.ok(t.h.petals.filter((q) => !q.got && q.t > 0).length <= 6, `${at}: more than six petals to see`);
     s.three.forEach((q, i) => {
       assert.ok(wayAt(r, s, q.x) !== null, `${at}: sentry ${i} stands over nothing at ${q.x.toFixed(0)}`);
       assert.ok(q.x > -door(-1, s.g) && q.x < W + door(1, s.g), `${at}: sentry ${i} is in a wall at ${q.x.toFixed(0)}`);
@@ -417,6 +418,7 @@ test('on a ride petals lie on the moving floor, at one end and then at the other
       if (on && lies && ends[ends.length - 1] !== lies.at) ends.push(lies.at!);
       if (on && t.h.caught > was) got++;
     }
+    assert.equal(ends.length, 2, 'two lie there on a ride');
     assert.ok(got >= 2, `hall ${hall}, ride ${ride + 1}: ${got}`);
     assert.ok(ends.every((v, i) => !i || Math.sign(v) !== Math.sign(ends[i - 1])), `${ends}`);
     assert.ok(!t.h.petals.some((q) => q.at !== undefined && !q.got), 'one is left lying there');
