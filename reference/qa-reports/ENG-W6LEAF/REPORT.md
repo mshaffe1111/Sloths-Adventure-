@@ -5,7 +5,8 @@ Everything below was CHECKED by me unless it says otherwise; the head it ran on 
 Play it: `#fixture=roofleaf` (6-81), `#fixture=pulltogether` (6-82).
 
 ## Worst first
-- **STILL RUNNING: the 415 test files that import a file I touched.** The five gen2 bot files (darkBots, lureBots, moonBots, rootBots, sporeBots) are left to the join.
+- **393 of the 420 test files that import a file I touched were NOT RUN by me.** 27 ran, all green. Stopped on the lead's word: ENG-W6A's join runs the whole suite once with this code in it.
+  Every file by name: `logs/tests-8a6381ee0.txt`.
 - **No thumb on glass has played it.** The bots say it can be crossed; the shared hand says how often a guessed thumb misses. Whether it is fun is Matt's to say.
 - **Every animal is my rough drawing.** ENG-W6HERD has its own manatee, calf, heron and turtle on t-eng-w6herd (32ecfacc5). When the base has them, they go in through `roofLeafArt.ts` `pic()`,
   so there is one manatee in the game. The poses below marked * are ones a standing neighbour does not have.
@@ -44,7 +45,7 @@ The catch is today's (`canGrabSwing`), untouched. ENG-STEPFOOT agreed: vines are
 | tsc; generality | clean; PASS | |
 | Lock against the base, 102 stages, 16 layouts, both settings | **102 of 102 stages unchanged** (34063300b) | `lock-34063300b.txt` |
 | My tests | 11 of 11 on the code head | `own-tests.txt` |
-| Test files that import a file I touched | STILL RUNNING | `tests-8a6381ee0.txt` |
+| Test files that import a file I touched | **27 run, all green; 393 not run**, left to ENG-W6A's join | `tests-8a6381ee0.txt` |
 | Planted faults, one at a time | 28 of 28 red (427e88158) | `planted-427e88158.txt` |
 | Bots, touch, seeds 1-12, both settings | **216 of 216 reach the door** (711be9d51). 6-81 clean 108 of 108; 6-82 clean 97 of 108, its 13 put-backs all the plain hop to the first root | `bots-711be9d51.txt` |
 | The same with the skill off | 0 of 36 reach the door | `bots-711be9d51.txt` holds the runs with it on; counts from the same run |
@@ -86,4 +87,4 @@ between the roof's leaves; the pull together after it. More: `node tools/engine/
 - Fly the model beside the engine before any number leaves the lane.
 
 ## Hours
-10:08 AM to (still running) ET. The session tool shows me no cost.
+10:08 AM to 11:30 AM ET. The session tool shows me no cost.
