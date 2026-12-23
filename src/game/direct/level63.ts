@@ -40,7 +40,7 @@ export const EASY_GAP = 0.82;
 /** the least a lifted-to bank stands over the back that lifts him (px): two jumps clear 192 on Normal and 210 on Easy (ENG-W6HERD flew them, 12-23) */
 export const DOUBLE = 215;
 /** how far over the water a heron's head goes, and the ledge she lifts him to; the great breath and its bank */
-export const HIGH = { heron: 226, ledge: 240, breath: 316, bank: 246 } as const;
+export const HIGH = { heron: 226, ledge: 240, breath: 316, bank: 246, /** the shelf the door stands on */ door: 506 } as const;
 /** her own body stands between her head and the bank (px) */
 const BODY = 120;
 /** the bar she stands on, and the one at the foot of a high bank (px): over DOUBLE under any ledge she lifts him to */
@@ -48,11 +48,15 @@ const BAR = { w: 100, up: 24 } as const;
 /** a petal floats this far over its floor (lay.ts PETAL_UP) */
 const PETAL = 34;
 /**
- * the stampede: s each back holds him, px between two (Normal; Easy its own share, neighbours.ts HERD), and who runs in each line. Small backs between big ones.
- * The bots, 12-23: four backs at 3.4 s and 96 px cost a child nothing, five at 3 s and 104 px about one try
+ * the stampede: s each back holds him, px between two (Normal; Easy its own share, neighbours.ts HERD), and who runs in each line, some with a way of their own
  */
 export const CRUX = {
-  normal: { hold: 3, gap: 104, lines: [{ backs: ['manatee', 'turtle', 'manatee', 'calf', 'manatee'], by: 440 }, { backs: ['turtle', 'calf', 'manatee', 'calf', 'manatee'], by: 440 }] },
+  // (the lead, 12-23: harder by decisions, not speed. Line 1: a turtle that dives early under him, and the back after it only just coming up: stay, and look; then a calf
+  //  one long leap off: run on. Line 2: a calf nearly gone as he lands: go at once; one that comes late: wait on the big one; and the long leap last)
+  normal: { hold: 3.2, gap: 100, lines: [
+    { backs: ['manatee', { who: 'turtle', hold: 2.4 }, { who: 'manatee', late: 0.7 }, { who: 'calf', gap: 140 }, 'manatee'], by: 440 },
+    { backs: ['turtle', { who: 'calf', hold: 2.3 }, 'manatee', { who: 'calf', late: 1.2, hold: 2.4 }, { who: 'manatee', gap: 136 }], by: 440 },
+  ] },
   // (a stroll: longer on each, nearer together, and one small one fewer in each line)
   easy: { hold: 4.4, gap: 84, lines: [{ backs: ['manatee', 'turtle', 'manatee', 'manatee'], by: 440 }, { backs: ['manatee', 'calf', 'manatee', 'manatee'], by: 440 }] },
 } as const satisfies Record<Setting, Omit<HerdRow, 'x'>>;
@@ -80,9 +84,9 @@ export interface Marks63 {
 function lay63(s: Setting): { layout: DirectLayout; marks: Marks63 } {
   const easy = s === 'easy', E = (n: number) => (easy ? Math.round(n * EASY_GAP) : n);
   const beats: Beat[] = [], banks: Span[] = [], herons: Marks63['herons'] = [];
-  let x = 0, b!: Required<Pick<Beat, 'floors' | 'flags' | 'hearts' | 'petals' | 'says' | 'neighbours' | 'herds'>> & { name: string; x0: number; x1: number; water: OpenWaterRow[] };
+  let x = 0, b!: Required<Pick<Beat, 'floors' | 'flags' | 'hearts' | 'petals' | 'says' | 'neighbours' | 'herds' | 'rings'>> & { name: string; x0: number; x1: number; water: OpenWaterRow[] };
   let w!: { -readonly [K in keyof OpenWaterRow]: OpenWaterRow[K] };
-  const beat = (name: string) => { if (b) b.x1 = x; b = { name, x0: x, x1: x, floors: [], flags: [], hearts: [], petals: [], says: [], neighbours: [], herds: [], water: [] }; beats.push(b); };
+  const beat = (name: string) => { if (b) b.x1 = x; b = { name, x0: x, x1: x, floors: [], flags: [], hearts: [], petals: [], says: [], neighbours: [], herds: [], rings: [], water: [] }; beats.push(b); };
   /** a bank he walks; a flag `flag` px along it (Easy: a heart by it), petals at each of `p` */
   const bank = (width: number, up: number, o: { flag?: number; heart?: number; p?: number[] } = {}): Span => {
     const q = { x0: x, x1: x + width, up };
@@ -121,6 +125,7 @@ function lay63(s: Setting): { layout: DirectLayout; marks: Marks63 } {
     const ledge = bank(width, up, o);
     herons.push({ row, ledge });
   };
+  const otter = (at: number) => { b.rings.push({ at: Math.round(at), up: 'otter' }); };
   const herd = (r: Omit<HerdRow, 'x'>): { row: HerdRow; plan: HerdPlan } => {
     const row: HerdRow = { ...r, x }, plan = herdPlan(row, easy);
     b.herds.push(row);
@@ -136,11 +141,12 @@ function lay63(s: Setting): { layout: DirectLayout; marks: Marks63 } {
   bank(640, 100, { flag: 470, p: [596] });
   bank(250, 62, { p: [120] });
   water('clear');
-  const [first] = backs({ who: 'manatee', g: 70, by: 430, ride: true, speed: 80 });
+  const [first] = backs({ who: 'manatee', g: 70, by: 460, ride: true, speed: 70 });
   x += E(76); shore();
   // (it goes as he steps off her)
   say(first.x, LINES_63.rock, { story: 'Pokey', on: YAWNED, passX: x });
-  say(x + 30, LINES_63.yawn, { on: YAWNED, passX: x + 760 });
+  // (a must: a story line waits 8 s after the last one, and his was just said: linesSaid.ts, 12-23)
+  say(x + 30, LINES_63.yawn, { on: YAWNED, story: undefined, warn: true, passX: x + 480 });
   bank(270, 64, { p: [60, 150] }); bank(210, 112, { p: [100] });
 
   // 2 TURTLES, wet: each holds him a little less, each hop is a little wider
@@ -193,13 +199,16 @@ function lay63(s: Setting): { layout: DirectLayout; marks: Marks63 } {
   water('gray');
   backs({ who: 'turtle', g: 64, hold: 2.8 }, { who: 'caiman', g: 62, face: 'left', yawns: 'near' }, { who: 'turtle', g: 96, hold: 2.5 });
   root(88, 150, 70);
+  // (RINGS MEAN UP: an otter late for lunch, in the gap past each dry root. He stands and reads it, then goes: the turtle past it will not wait for a second look)
+  otter(x + E(104) / 2);
   backs({ who: 'turtle', g: 104, hold: 2.4 });
   heron(86, HIGH.heron, 310, HIGH.ledge, { flag: 110, heart: 220 });
   bank(180, 104, { p: [90] });
   water('gray');
   backs({ who: 'caiman', g: 78, yawns: 'on' }, { who: 'turtle', g: 44, hold: 2.6 }, { who: 'calf', g: 60, by: 64 });
   root(76, 150, 70);
-  backs({ who: 'caiman', g: 66, face: 'left', yawns: 'near' }, { who: 'turtle', g: 110, hold: 2.3 }, { who: 'turtle', g: 98, hold: 2.3 });
+  otter(x + E(108) / 2);
+  backs({ who: 'turtle', g: 108, hold: 2.3 }, { who: 'caiman', g: 64, face: 'left', yawns: 'near' }, { who: 'turtle', g: 98, hold: 2.3 });
   x += E(88); shore();
   bank(230, 62, { flag: 90, heart: 170 }); bank(190, 116, { p: [100] });
 
@@ -207,7 +216,7 @@ function lay63(s: Setting): { layout: DirectLayout; marks: Marks63 } {
   beat('6 the low arches');
   bank(210, 66, { p: [90] });
   water('clear');
-  const low = herd({ lines: [{ backs: ['manatee'], by: 330 }, { backs: ['manatee', 'calf'], by: 260 }, { backs: ['manatee'], by: 300 }] });
+  const low = herd({ calm: true, lines: [{ backs: ['manatee'], by: 330 }, { backs: ['manatee', 'calf'], by: 260 }, { backs: ['manatee'], by: 300 }] });
   shore();
   say(low.plan.lines[0].at[0] - 60, LINES_63.arch, { story: undefined, teach: true, passX: Math.round(low.plan.arches[0].x1), unless: 'on:arch' });
   for (const c of low.plan.arches) b.petals.push(petal(c.x1 - 24, 0, 96));
@@ -245,13 +254,16 @@ function lay63(s: Setting): { layout: DirectLayout; marks: Marks63 } {
 
   // 9 FIVE YAWNS, and the calf, late
   beat('9 five yawns');
-  const over = bank(440, HIGH.bank, { flag: 200, p: [330] });
+  // (the way to the door turns him back over the water, twice, in sight of them: whoever ran straight on was at the door before the calf had yawned, 12-23)
+  const over = bank(480, HIGH.bank, { flag: 90 });
+  const back1 = bough(over.x0 + 350, over.x0 + 460, 330), back2 = bough(over.x0 + 150, over.x0 + 290, 416);
+  b.petals.push(petal(over.x0 + 320, 416, 60), petal((back1.x0 + back1.x1) / 2, back1.up), petal((back2.x0 + back2.x1) / 2, back2.up), petal(over.x0 + 390, HIGH.door, 60));
   say(over.x0, LINES_63.calf, { on: HERD_YAWNED });
-  bank(220, 292, { p: [110] }); bank(400, HIGH.bank);
+  bank(420, HIGH.door);
   b.x1 = x;
   const exit = x - 170;
   return {
-    layout: { width: x, height: 2300, spawn: at(400, 100), exit: at(exit, HIGH.bank), beats: beats.map((q) => ({ ...q, finds: q === beats[0] ? [{ ...snail, id: 'w6_snail' }] : undefined })) },
+    layout: { width: x, height: 2300, spawn: at(400, 100), exit: at(exit, HIGH.door), beats: beats.map((q) => ({ ...q, finds: q === beats[0] ? [{ ...snail, id: 'w6_snail' }] : undefined })) },
     marks: { crux: { flag: at(lipBank.x0 + 80, 68), lip, plan: crux.plan, row: crux.row, bank: over }, herons, arches: low.plan, ride, brave: hi, snail, exit, banks },
   };
 }

@@ -27,6 +27,7 @@ const SCENES = [
   { toy: '6-3', name: '4b-yawns', at: { row: 15, dx: 0 }, s: 3, shots: [2.4] },
   { toy: '6-3', name: '5a-gray', at: { row: 17, dx: 0 }, s: 3, shots: [1.2] },
   { toy: '6-3', name: '5b-heron', at: { row: 21, dx: 0 }, s: 4, shots: [2.6] },
+  { toy: '6-3', name: '5d-otter', at: { row: 20, dx: -190, high: 70 }, s: 6, shots: [2.0, 2.9, 3.3] },
   { toy: '6-3', name: '5c-order', at: { row: 23, dx: 0 }, s: 3, shots: [1] },
   { toy: '6-3', name: '6a-arches', at: { herd: 0 }, s: 14, pilot: true, shots: [0.6, 3.2, 5.5, 8] },
   { toy: '6-3', name: '6b-ride', at: { row: 28, dx: 0 }, s: 6, shots: [1, 3.4, 5.4] },
