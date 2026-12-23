@@ -1,7 +1,7 @@
 # DIRECT-65: 6-5 "The Spear", two in one basket
 
-**State, 12-23, 1:17 PM:** the lead played it to the door on 86d7ca210 and ACCEPTED it as a play. His six points are laid, and his harder crux after them (4c37d7bdb).
-**Next step:** ENG-W6A's fourth push (2:30 PM): merge it, look at the post stands (seams, square feet) and the light otter in this level, then the long bars ONCE on that head: the whole suite, 40 seeds both settings, lock, drawcheck, frame time against 4-3, the hand.
+**State now: ROUND 2, below. Round 1's state, 12-23, 1:17 PM:** the lead played it to the door on 86d7ca210 and ACCEPTED it as a play. His six points are laid, and his harder crux after them (4c37d7bdb).
+**Next step of round 1, overtaken by round 2:** ENG-W6A's fourth push (2:30 PM): merge it, look at the post stands (seams, square feet) and the light otter in this level, then the long bars ONCE on that head: the whole suite, 40 seeds both settings, lock, drawcheck, frame time against 4-3, the hand.
 **The first line of rafts (the lead, 1:16 PM):** four, not five, and the spear ahead is met there first, kindly. **How hard, settled:** ENG-BOTS2 read 4c37d7bdb as 0.3 / 0.7 / 2.4 tries (sure, ordinary, child); the lead ACCEPTED it, no harder.
 
 ## ROUND 2, after READ-2 and the lead's ruling (12-23, 2:49 PM ET, code 4f70d4572). What is below this part is round 1
@@ -15,7 +15,7 @@
 | adult / child, Normal | 170 / 230 s | 182 / 252 s |
 | kid / child, Easy | not read then | 178 / 222 s |
 
-CHECKED on this code: lays and passes the level check on both settings, petals and hearts reached; the level's 13 tests; dotLines and basketRow tests; seed 1 (adult, kid, child, middle) and seed 2 (all five bots), all home, no catch.
+CHECKED on this code: lays and passes the level check on both settings, petals and hearts reached; the level's 13 tests; dotLines and basketRow tests; the bots: seed 1 (adult on Normal, kid and child on both, middle on Easy) and seed 2 (all five on Normal; adult, kid, child, middle on Easy), all home, no catch. The bots ran just before one picture-only basket was moved 52 px.
 Waits over 3 s: the lunch in the basket 4.4 s (a show, he must hold still); Easy's one breath 3.4 to 3.6 s, its other lips 3.0 to 3.4 s.
 
 NOT RUN on round 2: 40 seeds, the lock, the draw check, frame time, the thumb simulation, the whole unit suite, the lines trace. Every number for them below is round 1's.
