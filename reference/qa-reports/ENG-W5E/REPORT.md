@@ -11,6 +11,8 @@ Matt rejected 4-9 as thrown together; the lead sent 5-4 back with five faults. S
 - **Nothing hangs on nothing**: every bough of 5-4 hangs by silk (`Floor.hung`), two mossy stumps for the lump of earth (`Floor.stumps`), the vines come down from over the screen.
 - **The climbs, every World 5 stage**: World 5's own painted trunk (`w5Art.ts` drawW5Trunk), its light by `barkAt`. Looked at in 5-1, 5-2, 5-3 upright.
 - **The pit's dark** is ENG-LIGHT's (`w5GapMist.ts` LOW), told where the webs hang (`W5Play.webSpans`).
+- **The painted bank under a web** lies in a dusky shade (`w5PadsLook.ts` bankVeils), on both settings, behind any real floor; the real moss is lit (`Platform.lit`). **The web he is at**, not the first that fits, is framed and lit (`W5Pads.frame`).
+- **FOR THE JOIN, A CHECK CHANGED** (`tools/art/artuse.mjs`, `leafuse.mjs`): it called leaves of the leaf sheet unused because the title's and the map's falling leaves are picked by number, not by name. Now it runs that very pick (`leafPick.ts`, moved out of `leafSprites.ts` unchanged) over every number the title can make, and credits only what comes back, only while `TitleScene.tsx` draws by it; World 7 is credited nothing by number. Plants: the big set out of the mix, and a title that draws no painted leaves: each RED. The unused list lost 8 names and gained none; no picture changed (208 recorded leaves of Worlds 1 and 7 the same before and after).
 - Method: a play's still every 3 s, laid beside the same second of the old one, shows what a single still hides (the camera jumping at 52 s, the mark behind him at 57 s).
 
 ## For the level builder (read first): each piece, one row, its limits, what must never be set
