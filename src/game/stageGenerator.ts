@@ -318,8 +318,12 @@ export interface GeneratedStage {
   rollers?: import('./roller.ts').RollerLaid[];
   /** the laid carved walls he can go into (pieces/picturePiece.ts; direct/lay.ts Beat.pictures) */
   pictures?: import('./pieces/picturePiece.ts').PictureLaid[];
+  /** the great face after the last of them (brow.ts): it ends the level by itself */
+  golemBrow?: import('./brow.ts').BrowLaid;
   /** a gray toy: drawn flat, with no paint (pieces/grayPiece.ts) */
   gray?: true | 'night';
+  /** it has no door: a piece of it says when it is over (StagePiece.ends); its exit is only the place the way leads to */
+  endsSelf?: true;
   /** the laid amber eye pairs (eyes.ts; scenery far back, run by pieces/eyesPiece.ts) */
   eyes?: import('./eyes.ts').EyePair[];
   /** the laid frog lines (frogLine.ts; scenery that hops on a walker's footfalls, run by pieces/frogLinePiece.ts) and the scripted

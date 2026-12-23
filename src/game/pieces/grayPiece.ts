@@ -62,6 +62,6 @@ class GrayPiece implements StagePiece {
 export const GRAY_PIECE: PieceKind = {
   id: 'gray',
   start(stage) {
-    return stage.gray ? new GrayPiece(stage.golemHalls ? null : { x: stage.exitTotemX, y: stage.exitTotemY }, stage.gray === 'night' ? NIGHT : DAY, stage.checkpoints ?? [], stage.collectibles.filter((q) => q.type === 'flower' && !q.arc)) : null;
+    return stage.gray ? new GrayPiece(stage.endsSelf || stage.golemHalls ? null : { x: stage.exitTotemX, y: stage.exitTotemY }, stage.gray === 'night' ? NIGHT : DAY, stage.checkpoints ?? [], stage.collectibles.filter((q) => q.type === 'flower' && !q.arc)) : null;
   },
 };

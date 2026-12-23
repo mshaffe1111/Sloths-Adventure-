@@ -205,8 +205,8 @@ export interface FocusBox {
   y1: number;
   /** (ENG-W6HERD) `frame` only, upright: the box's foot (y1) stands at least this far down the view (0..1): what is under it is empty (cameraFollow.ts Box.foot) */
   foot?: number;
-  /** (frame, with a foot) upright the view stands still on the box while he moves up and down in it (a hall whose floors ride) */
-  still?: true;
+  /** (frame, with a foot) upright the view stands still on the box while he moves up and down in it (a hall whose floors ride); 'both': sideways too */
+  still?: true | 'both';
   /** (ENG-W6BASKET) `frame` only: the view may open this wide for it (times the usual), where the plain cap (bossCamera.ts GIANT_FRAME.max) would cut off the place he has to reach */
   wide?: number;
 }
@@ -286,6 +286,8 @@ export interface StagePiece {
   guideDangers?(out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void;
   /** what Dot reads of the light this frame (3-4's hum, dotLight.ts): a piece that makes her light writes `out` (on: true); others leave it */
   dotLight?(host: PieceHost, out: import('./dotLight.ts').DotLight): void;
+  /** on a stage that ends by itself (GeneratedStage.endsSelf): it ends now, where he stands. The engine then does all that a touched door does */
+  ends?(): boolean;
   /** he has reached the open exit (the door's own moment begins): a piece's exit moment starts here */
   exit?(host: PieceHost): void;
   /** a tap during the exit's moment: a piece's exit moment ends now, at its end state */
@@ -312,6 +314,8 @@ export interface StagePiece {
    * draws him wins
    */
   drawHero?(ctx: CanvasRenderingContext2D, host: PieceHost): boolean;
+  /** he is held where he is this step: no thumb of his moves him (the engine takes what is held for the frame, and gives it back) */
+  holdsHim?(): boolean;
   /** what this piece adds to the stage's report as it ends (badges.ts StageStats), or nothing */
   stats?(): Partial<StageStats> | undefined;
 }

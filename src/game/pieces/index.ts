@@ -210,6 +210,12 @@ export function piecesDrawHero(pieces: readonly StagePiece[], ctx: CanvasRenderi
   return false;
 }
 
+/** some piece holds him where he is (StagePiece.holdsHim) */
+export function piecesHoldHim(pieces: readonly StagePiece[]): boolean {
+  for (const piece of pieces) if (piece.holdsHim?.()) return true;
+  return false;
+}
+
 /** some piece's exit moment is still playing (StagePiece.exitHolds): the clear card waits */
 export function piecesHold(pieces: readonly StagePiece[]): boolean {
   for (const piece of pieces) if (piece.exitHolds?.()) return true;

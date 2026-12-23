@@ -195,7 +195,7 @@ import { HUSH, edgeGlow, lastLantern, leafStep, newLeaves, pastBorder, stepHush 
 import { drawBorder, drawCurtain, drawEdgeGlow, drawHush, drawLantern, drawLeaves, drawNoiseRing, drawTangle, warmHushArt } from './hushArt.ts';
 import type { PictureRun } from './pictures/pictureRun.ts';
 import { FourWay } from './thumbs.ts';
-import { carryPieces, placePieces, piecesDrawHero, drawPieces, exitPieces, piecesGuideDangers, piecesGuideWants, piecesHold, piecesHurt, piecesLift, piecesLight, piecesStats, piecesVeil, respawnPieces, skipPieces, startPieces, stepPieces } from './pieces/index.ts';
+import { carryPieces, placePieces, piecesDrawHero, drawPieces, exitPieces, piecesGuideDangers, piecesGuideWants, piecesHoldHim, piecesHold, piecesHurt, piecesLift, piecesLight, piecesStats, piecesVeil, respawnPieces, skipPieces, startPieces, stepPieces } from './pieces/index.ts';
 import { heroLight, lightAt as veilLightAt, type VeilLight, type VeilShade } from './lightField.ts';
 import { isFalseLiana } from './vineSnake.ts';
 import type { PieceHost, StagePiece } from './stagePiece.types.ts';
@@ -1039,7 +1039,7 @@ export class GameEngine {
       e.camFocus = { x0: b.x0, x1: b.x1, y0: b.y0, y1: b.y1 };
     },
     frame: (b) => {
-      e.camFrame = { x0: b.x0, x1: b.x1, y0: b.y0, y1: b.y1, ...(b.foot ? { foot: b.foot } : {}), ...(b.wide ? { wide: b.wide } : {}), ...(b.still ? { still: true } : {}) }; // (ENG-W6HERD: `foot`)
+      e.camFrame = { x0: b.x0, x1: b.x1, y0: b.y0, y1: b.y1, ...(b.foot ? { foot: b.foot } : {}), ...(b.wide ? { wide: b.wide } : {}), ...(b.still ? { still: b.still } : {}) }; // (ENG-W6HERD: `foot`)
     },
     // (the guide reads it as any reveal, guideView `reveal`: held a moment past the step that asked, so a frame between two steps
     //  does not let an aside up)
@@ -2645,8 +2645,10 @@ export class GameEngine {
     if (this.arriving) this.stepArrive();
     if (!this.arriving) this.lessonTick();
     // the puzzle kit reads the intents again (puzzlePlay.ts control): a tap by a piece uses it, and carrying, the jump and kick throw
-    if (this.kit || this.w5) {
+    const asleep = this.pieces.length > 0 && piecesHoldHim(this.pieces);
+    if (this.kit || this.w5 || asleep) {
       const held = this.heldMask();
+      if (asleep) this.stillThumbs();
       if (this.kit) this.kitControls();
       if (this.w5) this.w5Controls();
       this.takeThumb(held); // (given back as the frame ends: giveBackThumb)
@@ -4646,7 +4648,7 @@ export class GameEngine {
     }
 
     // Update Exit Totem locked visual in collectibles list
-    const exitItem = this.collectibles.find((c) => c.type === 'exit_totem');
+    const exitItem = this.currentStage.endsSelf ? undefined : this.collectibles.find((c) => c.type === 'exit_totem');
     this.exitItemRef = exitItem;
     if (exitItem) {
       exitItem.isLocked = !isExitUnlocked;
@@ -4669,33 +4671,17 @@ export class GameEngine {
       }
     }
     // Interactive Exit Totem / Sacred Portal Encounter
-    if (!this.exitTotemReached && this.currentStage.exitTotemX > 0) {
+    // (a level that ends by itself has no door to touch: its own piece says when, StagePiece.ends)
+    if (this.currentStage.endsSelf) {
+      if (!this.exitTotemReached && isExitUnlocked && this.pieces.some((q) => q.ends?.())) this.reachExit(false);
+    } else if (!this.exitTotemReached && this.currentStage.exitTotemX > 0) {
       // the door only counts when his body is really at it (rules.atExitDoor): level with it on the screen, past it, or
       // on another floor does not win. A sealed door stops him at its near side.
       const doorX = this.currentStage.exitTotemX;
       const doorY = this.currentStage.exitTotemY;
       if (isExitUnlocked ? atExitDoor(p, doorX, doorY) : atSealedDoor(p, doorX, doorY)) {
         if (isExitUnlocked) {
-          this.exitTotemReached = true;
-          // (he is in the door: its "Touch the door!" is done, sanctuaryDoor.ts doorCallShown; ENG-34L)
-          if (this.exitItemRef) this.exitItemRef.touched = true;
-          // (a short chime here; the full victory sting plays when the Stage Cleared card lands, StatusModals.tsx, SN-5)
-          sound.playExitChime();
-          buzz('clear');
-          // (a piece's exit moment starts here: 3-4's replay of his song, ENG-34D; a fresh input from now is a tap that ends it)
-          if (this.pieces.length) {
-            exitPieces(this.pieces, this.pieceHost);
-            this.exitOn = true;
-            this.exitTap = this.exitTapDown();
-          }
-          // (a tap still down from the run in does not end the wait for the level's closing lines: only a new one, ENG-DQ)
-          this.linesTap = this.exitTapDown();
-          this.spawnSparkBurst(this.currentStage.exitTotemX, p.y - 30, '#34d399');
-          if (!this.currentStage.shrineQuiet) {
-            this.addFloatingText(SHRINE_LINE[this.currentStage.config.worldIndex] ?? 'Onward.', p.x, p.y - 60, '#34d399');
-            // (beside the door, never over it or over him in it: drawPopups)
-            { const ft = this.floatingTexts[this.floatingTexts.length - 1], half = gateWidth(this.currentStage.config.worldIndex) / 2 + 8; if (ft) ft.off = { x0: this.currentStage.exitTotemX - half, x1: this.currentStage.exitTotemX + half, top: p.y - GATE_H }; }
-          }
+          this.reachExit(true);
         } else {
           // Push player back gently from sealed barrier and show clear reminder
           p.x = this.currentStage.exitTotemX - 35;
@@ -4729,7 +4715,8 @@ export class GameEngine {
 
     // with the new clips on (heroClips.ts, test), reaching the exit plays his cheer before the stage clears
     let cheering = false;
-    if (isWin && !this.isGameOver && this.exitTotemReached && heroClipsEnabled() && hasClip('cheer')) {
+    // (not where the level ends by itself: that ending is its piece's own, and quiet)
+    if (isWin && !this.isGameOver && this.exitTotemReached && !this.currentStage.endsSelf && heroClipsEnabled() && hasClip('cheer')) {
       if (p.cheerAt === undefined) {
         p.cheerAt = this.gameTime;
         this.cheerX = p.x;
@@ -6463,6 +6450,32 @@ export class GameEngine {
   private filed: StageStats | null = null;
 
   /** the run ended (a win, the last life, or the stage left with the run under way: `left`): tell the app */
+  /** THE LEVEL IS DONE: the one flag everything after a door hangs on (the record, the stars, the card, the next level). `door`: he touched it */
+  private reachExit(door: boolean) {
+    const p = this.player;
+    this.exitTotemReached = true;
+    // (he is in the door: its "Touch the door!" is done, sanctuaryDoor.ts doorCallShown; ENG-34L)
+    if (this.exitItemRef) this.exitItemRef.touched = true;
+    // (a short chime here; the full victory sting plays when the Stage Cleared card lands, StatusModals.tsx, SN-5)
+    if (door) sound.playExitChime();
+    buzz('clear');
+    // (a piece's exit moment starts here: 3-4's replay of his song, ENG-34D; a fresh input from now is a tap that ends it)
+    if (this.pieces.length) {
+      exitPieces(this.pieces, this.pieceHost);
+      this.exitOn = true;
+      this.exitTap = this.exitTapDown();
+    }
+    // (a tap still down from the run in does not end the wait for the level's closing lines: only a new one, ENG-DQ)
+    this.linesTap = this.exitTapDown();
+    if (!door) return;
+    this.spawnSparkBurst(this.currentStage.exitTotemX, p.y - 30, '#34d399');
+    if (!this.currentStage.shrineQuiet) {
+      this.addFloatingText(SHRINE_LINE[this.currentStage.config.worldIndex] ?? 'Onward.', p.x, p.y - 60, '#34d399');
+      // (beside the door, never over it or over him in it: drawPopups)
+      { const ft = this.floatingTexts[this.floatingTexts.length - 1], half = gateWidth(this.currentStage.config.worldIndex) / 2 + 8; if (ft) ft.off = { x0: this.currentStage.exitTotemX - half, x1: this.currentStage.exitTotemX + half, top: p.y - GATE_H }; }
+    }
+  }
+
   private report(win: boolean, stars: number, left = false) {
     // a stage won is over: no flag to come back to, even if the phone closes the app under the stage-cleared card
     if (win) clearFlag();
@@ -8836,7 +8849,7 @@ export class GameEngine {
     const fb = this.camFocus ?? this.camFrame;
     if (fb) this.camera.targetY = focusY(this.camera.targetY, fb, focusHero(p.x, p.y), vh, band);
     // (a frame that says where its foot stands, upright: a web of leaves over a drop, w5Pads.ts PADS.foot)
-    if (this.camFrame?.foot && this.viewCssH > this.viewCssW) { const y = this.camFrame.y1 - vh * this.camFrame.foot; this.camera.targetY = this.camFrame.still ? y : Math.min(this.camera.targetY, y); }
+    if (this.camFrame?.foot && (this.viewCssH > this.viewCssW || this.camFrame.still === 'both')) { const y = this.camFrame.y1 - vh * this.camFrame.foot; this.camera.targetY = this.camFrame.still ? y : Math.min(this.camera.targetY, y); }
     if (this.camFrame) {
       // (a box wider than the view can show, at its cap or while it is still easing out: HIS end of it is kept, and as much of
       //  the rest as fits. Left unplaced, the view stayed where it was and showed neither end's far side)
@@ -8848,7 +8861,7 @@ export class GameEngine {
       this.camera.targetX = keepInView(this.camera.targetX, vw, fx0, fx1, GIANT_FRAME.padX);
       // (a still one that fits without the room at its sides: its middle in the view's)
       const f = this.camFrame;
-      if (f.still && this.viewCssH > this.viewCssW && f.x1 - f.x0 <= vw) this.camera.targetX = (f.x0 + f.x1 - vw) / 2;
+      if (f.still && (this.viewCssH > this.viewCssW || f.still === 'both') && f.x1 - f.x0 <= vw) this.camera.targetX = (f.x0 + f.x1 - vw) / 2;
     }
     // sideways, a woken glowworm sky: the view looks up at its roof (his feet kept well inside the view's foot), eased as the pull-out is
     if (this.skyLookPull > 0 && this.skyLookAt) this.camera.targetY = skyLook(this.camera.targetY, this.skyLookAt, p.y, vh, this.skyLookPull);
@@ -8883,7 +8896,7 @@ export class GameEngine {
     }
     this.camHeroXWas = p.x;
     // (standing, never even for a moment while the view eases)
-    if (p.grounded) this.camera.y = Math.min(this.camera.y, underHud(p.y, band));
+    if (p.grounded) { if (this.camFrame?.still !== 'both') this.camera.y = Math.min(this.camera.y, underHud(p.y, band)); }
     // (and rising past a plain jump's height, toward the same hold, but never more than CAM_RISE_STEP a frame: the eased view trailed a
     // bounce by 50 px and more, and a hold applied at once moved the view 44-72 px in one frame, a snap (the Critic, INT-1-1); the old
     // worst step was 10.8. It acts only once he is a jump's rise over the height he left, where refY is that height)
@@ -8900,7 +8913,8 @@ export class GameEngine {
     if (this.camFocused) {
       const held = Math.max(y0 - CAM_RISE_STEP, Math.min(y0 + CAM_RISE_STEP, this.camera.y));
       const me = focusHero(p.x, p.y);
-      this.camera.y = Math.max(me.y1 - vh * AHEAD.heroPad.b, Math.min(me.y0 - band, held));
+      // (a view that stands still by its own box, sideways too: he has only to be whole in it)
+      this.camera.y = Math.max(me.y1 - vh * AHEAD.heroPad.b, Math.min(me.y0 - (this.camFrame?.still === 'both' ? 0 : band), held));
       if (!fb && Math.abs(this.camera.y - this.camera.targetY) < 1) this.camFocused = false;
     }
 
@@ -11102,6 +11116,7 @@ export class GameEngine {
   private drawCollectibles(ctx: CanvasRenderingContext2D, exit?: boolean) {
     this.collectibles.forEach((item) => {
       if (exit !== undefined && exit !== (item.type === 'exit_totem')) return;
+      if (item.type === 'exit_totem' && this.currentStage.endsSelf) return;
       if (!this.onScreen(item.x, item.y, 260)) return;
       // (a thing in a search fern: the fern draws it, fernArt.ts)
       if (item.searchFern) return;
@@ -12967,6 +12982,17 @@ export class GameEngine {
    * World 5's soft seats (w5Play.ts, w5Kit.ts SOFT): the wiggle is read from his thumb first; while a seat holds him (sinking in, held,
    * popping off) his steering, jumping and attacks are not his, as in the puzzle kit's trap chair (kitControls)
    */
+  /** a piece holds him (StagePiece.holdsHim): nothing his thumbs do reaches him this step */
+  private stillThumbs() {
+    const inp = this.input.state;
+    Object.assign(inp, { left: false, right: false, up: false, down: false, jumpPressed: false, jumpHeld: false, punchPressed: false, kickPressed: false, megaPunchPressed: false });
+    this.jumpBufferTimer = 0;
+    this.upIntent = 0;
+    this.climbAssist = 0;
+    this.atkQueue = null;
+    this.player.vx = 0;
+  }
+
   private w5Controls() {
     const inp = this.input.state;
     this.w5Steer = inp.left && !inp.right ? -1 : inp.right && !inp.left ? 1 : 0;

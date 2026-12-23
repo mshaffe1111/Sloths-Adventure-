@@ -309,6 +309,13 @@ export const SFX: Record<string, Fx> = {
     noise(core, { t: t + 0.02, type: 'bandpass', f0: f * 2, q: 6, peak: 0.03 + 0.008 * i, dec: 0.16, attack: 0.03, dst: d });
   },
 
+  /** a step on the road he walks asleep (sleepWalk.ts): one soft note (`arg`: its semitones over middle C) */
+  roadStep(core, _k, arg = 0) {
+    const t = core.ctx.currentTime, d = out(core, 0.7), f = 261.6 * 2 ** (arg / 12);
+    tone(core, { t, f0: f, dec: 0.8, attack: 0.012, peak: 0.13, dst: d });
+    tone(core, { t, f0: f * 2, dec: 0.4, attack: 0.012, peak: 0.04, dst: d });
+  },
+
   /** a stone with a face hears him (pieces/facePiece.ts): one low note from inside the stone, at once, with a knock of grit on its front */
   stoneHears(core) {
     const t = core.ctx.currentTime, d = out(core, 0.8);
