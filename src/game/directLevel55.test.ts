@@ -32,7 +32,7 @@ const all = <K extends keyof Beat>(s: Setting, k: K) => L(s).beats.flatMap((b) =
 const played = <T>(s: Setting, f: () => T): T => { setDifficulty(s); try { return f(); } finally { setDifficulty('normal'); } };
 const dare = (sim: RealPlay) => (sim.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'dare') as unknown as DarePiece;
 
-const WORDS = { keep: 'Sensible. I like sensible.', take: 'Brave. I hate brave.', gift: "They're for somebody.", rested: 'Good thing you rested here.', rattle: 'The lid rattles first. Then whoosh.', top: 'Jump. Wait for the top. Then jump again!' } as const;
+const WORDS = { keep: 'Sensible. I like sensible.', take: 'Brave. I hate brave. Now find a sleeping stump.', gift: "They're for somebody.", rested: 'Good thing you rested here.', rattle: 'The lid rattles first. Then whoosh.', aunt: 'My aunt nested in a teapot once. Very warm.', top: 'Jump. Wait for the top. Then jump again!' } as const;
 
 test('its row, journal and clue as the lead gave them; the words verbatim, each held in one place', () => {
   assert.deepEqual([stageSpec(5, 5)?.type, stageSpec(5, 5)?.name, stageSpec(5, 5)?.desc], ['sprint', 'The Golden Dare', 'Gold orchids on the resting places. Take one if you dare.']);
@@ -44,7 +44,7 @@ test('its row, journal and clue as the lead gave them; the words verbatim, each 
   }
   for (const s of SETTINGS) {
     assert.deepEqual(all(s, 'says').map((q) => [q.text, q.story ?? null, q.on ?? null]), [
-      [WORDS.rested, 'Dot', DARE_MOMENTS.rested], [WORDS.keep, 'Dot', DARE_MOMENTS.kept], [WORDS.take, 'Dot', DARE_MOMENTS.taken], [DARE_TEACH.warmSteam, null, null], [WORDS.rattle, 'Dot', null], [WORDS.top, 'Dot', null], [WORDS.gift, 'Pokey', DARE_MOMENTS.carried]]);
+      [WORDS.rested, 'Dot', DARE_MOMENTS.rested], [WORDS.keep, 'Dot', DARE_MOMENTS.kept], [WORDS.take, 'Dot', DARE_MOMENTS.taken], [DARE_TEACH.warmSteam, null, null], [WORDS.rattle, 'Dot', null], [WORDS.aunt, 'Dot', null], [WORDS.top, 'Dot', null], [WORDS.gift, 'Pokey', DARE_MOMENTS.carried]]);
     assert.equal(JSON.stringify(generateStage(cfg(), s)), JSON.stringify(layDirect(cfg(), L(s), s)), `${s}: the loader changed what the file placed`);
   }
 });
@@ -53,7 +53,7 @@ test("three golden posts, two wilted ones, the first before the last crossing, t
   for (const s of SETTINGS) {
     const posts = all(s, 'posts');
     assert.deepEqual(posts.map((p) => !!p.wilted), [false, false, false, true, true, false]);
-    const pots = all(s, 'steam').filter((q) => q.breath).map((q) => q.x).slice(-3);
+    const pots = all(s, 'steam').map((q) => q.x).filter((x) => x > X.lip && x < X.gold[3] + 500);
     const leap = L(s).beats.find((b) => b.name.startsWith('7d'))!.x0;
     assert.ok(posts[3].x < pots[0] && pots[0] < posts[4].x && posts[4].x < pots[1], `${s}: the second between the pots`);
     assert.ok(all(s, 'flags').some((f) => f.x > pots[1] && leap - f.x > 70 && leap - f.x < 200 && f.floor === Y.mid), `${s}: a flag on the crux's lip`);
@@ -319,4 +319,31 @@ test('nobody who does the right thing waits long: a breathing pot rests 1.2 s at
     const first = all(s, 'pads')[0], perch = all(s, 'flags').find((f) => f.x === X.flags.perch)!;
     assert.ok(first.wake !== undefined && first.at[0].x - first.wake > perch.x - 110, `${s}: the tune starts at ${first.at[0].x - (first.wake ?? 620)}`);
   }
+});
+
+test('nothing floats: every thin bough hangs on silk, or is grown out of the bare tree (Matt)', () => {
+  for (const s of SETTINGS) {
+    const thin = all(s, 'floors').filter((f) => f.thin), trunk = all(s, 'climbs').map((c) => c.x);
+    assert.ok(thin.length > 15, s);
+    for (const f of thin) assert.ok(f.hung || trunk.some((x) => x - f.x1 >= 0 && x - f.x1 <= 30), `${s}: the bough at ${f.x0}..${f.x1}, y ${f.y}, lies on air`);
+  }
+});
+
+test('the golden orchid\'s card: how, what he gets, then the price; and the line as he has picked it points ahead', () => {
+  assert.equal(DARE_TEACH.post, 'Duck to pick it. It wakes a sleeping stump! But this rest goes.');
+  assert.equal(LINES_55.take, 'Brave. I hate brave. Now find a sleeping stump.');
+});
+
+test('that card is done once no golden orchid is in his sight: picked, or walked by, the word goes to Dot again and again for a while, so nothing brings it back', () => {
+  const card = (go: (r: RealPlay) => void) => {
+    const r = new RealPlay('5-5', 1), host = (r.e as unknown as { callbacks: { onGuide?: (t: string, s: number, passed?: boolean) => void } }).callbacks, was = host.onGuide, done: number[] = [];
+    host.onGuide = (t, n, passed) => { if (passed && t === DARE_TEACH.post) done.push(r.t); was?.(t, n, passed); };
+    r.stand(X.gold[0] - 60, Y.first); r.wait(1);
+    assert.equal(done.length, 0, 'in front of it, it stays');
+    go(r);
+    const t0 = r.t; r.wait(12);
+    assert.ok(done.some((t) => t - t0 > 8), `still said done 8 s on (${done.map((t) => (t - t0).toFixed(1)).join(', ')})`);
+  };
+  card((r) => r.stand(1700, Y.first));
+  card((r) => { (r.e as unknown as { pieces: DarePiece[] }).pieces.find((q) => q.kind === 'dare')!.posts[0].phase = 'bare'; });
 });

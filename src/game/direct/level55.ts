@@ -31,7 +31,7 @@ import { BASKET, DARE_MOMENTS, DARE_TEACH, leafArc } from '../w5Dare.ts';
 import { DOT_LINES } from '../dotLinesData.ts';
 
 /** the level's lines by their dotLinesData id (the lead's words, 12-22: a change is a text edit in that one row) */
-export const LINE_IDS_55 = { keep: 'say.5-5.keep', take: 'say.5-5.take', gift: 'say.5-5.gift', rested: 'say.5-5.rested', rattle: 'say.5-5.rattle', top: 'say.5-5.top' } as const;
+export const LINE_IDS_55 = { keep: 'say.5-5.keep', take: 'say.5-5.take', gift: 'say.5-5.gift', rested: 'say.5-5.rested', rattle: 'say.5-5.rattle', top: 'say.5-5.top', aunt: 'say.5-5.aunt' } as const;
 const line = (id: string): string => {
   const r = DOT_LINES.find((q) => q[0] === id);
   if (!r?.[5]) throw new Error(`5-5: no line '${id}' in dotLinesData.ts`);
@@ -44,6 +44,10 @@ export const TEMPO_55: TempoSpec = { beats: 4, bar: 2.85, easyStretch: 3.3 / 2.8
 /** the pots hold their breath this long (s): the first one's is shorter (he is learning it), and the crux's two shorter still (from the
  *  tree's foot to its last leap is never a long way back; they are out of step, and that is the ask) */
 const REST = 1.2, CRUX = 1;
+type Breath = { breath?: { rest: number; offset?: number } };
+/** ONLY WHERE IT IS THE ASK does a pot breathe (nobody stands and waits: Matt; the lead, 12-23): on Normal the first, the one over nothing, the two before
+ *  the crux and the last dare's; the third and the lift pour steadily. On Easy only the first, which teaches it */
+const breathes = (easy: boolean, rest: number, offset?: number): Breath => (easy ? {} : { breath: { rest, ...(offset ? { offset } : {}) } });
 /** the last leap of the level (px): off the breaking bough at the last dare */
 const LAST = 440;
 /** a petal floats this far over its floor (lay.ts PETAL_UP) */
@@ -53,7 +57,10 @@ type Row = { x: number; floor: number; n: number; apart?: number };
 type Pt = { x: number; floor: number };
 const at = (x: number, floor: number): Pt => ({ x, floor });
 const bark = (x0: number, x1: number, y: number): Floor => ({ x0, x1, y, style: 'moss_stone' });
-const bough = (x0: number, x1: number, y: number): Floor => ({ x0, x1, y, style: 'moss_stone', thin: 24 });
+/** a bough hung on silk from over the screen (nothing floats: Matt's rule; the lead, 12-23) */
+const bough = (x0: number, x1: number, y: number): Floor => ({ x0, x1, y, style: 'moss_stone', thin: 24, hung: true });
+/** a branch grown out of the bare tree's trunk */
+const branch = (x0: number, x1: number, y: number): Floor => ({ x0, x1, y, style: 'moss_stone', thin: 24 });
 /** a bough that breaks under him (1.1 s) */
 const breaking = (x0: number, x1: number, y: number): Floor => ({ ...bough(x0, x1, y), crumble: true });
 /** one petal, its middle `up` px over the floor */
@@ -141,7 +148,7 @@ export function build55(s: Setting): DirectLayout {
   const lowTop = Y.second - 300, highTop = up - 120;
   beat('3a the second post', 4000, 4600, {
     floors: [bark(4000, 4600, Y.second)], posts: [at(X.gold[1], Y.second)],
-    says: [{ x: 4180, text: LINES_55.rattle, story: 'Dot' }], petals: [petal(4130, Y.second)],
+    says: [{ x: 4180, passX: 5090, text: LINES_55.rattle, story: 'Dot' }], petals: [petal(4130, Y.second)],
   });
   beat('3b the first breath', 4600, 5080, {
     floors: [bark(4600, 4980, Y.second + 170), bough(X.nook[0], X.nook[1], lowTop + 64)],
@@ -152,7 +159,7 @@ export function build55(s: Setting): DirectLayout {
   // (its bank runs on under the lip: whoever holds the leaf off the high bough flies over the pot, and is down on the moss beside it, not in the valley)
   beat('3c the breath over nothing', 5080, 6500, {
     floors: [bark(4980, 5600, Y.low), bough(5075, 5400, up), bark(X.real - 145, 6120, Y.low + 170), bough(6080, 6360, Y.lip)],
-    steam: [{ x: X.real, floor: Y.low + 170, top: Y.lip - 170, breath: { rest: REST, offset: 2 } }], flags: [at(F.lip, Y.lip)],
+    steam: [{ x: X.real, floor: Y.low + 170, top: Y.lip - 170, ...breathes(easy, REST, 2) }], flags: [at(F.lip, Y.lip)],
     petals: [petal(5180, up), petal(5340, up, 50), petal(5500, up, 70), petal(X.real - 40, 2160, 0), petal(X.real + 40, 2030, 0), petal(5330, Y.low), petal(6230, Y.lip)],
   });
 
@@ -177,11 +184,13 @@ export function build55(s: Setting): DirectLayout {
   beat('5a the third post', 9085, p, { floors: [bough(9085, p, Y.third)], posts: [at(X.gold[2], Y.third)] });
   // (whoever picks the third one leaps with no rest behind him: the full leap, onto the pot's own bank. Easy: the bank reaches out to him)
   beat('5b glide, steam, two notes', p, 11600 + D, {
-    // (Easy: this one pot pours steadily, so the glide off the post runs straight up it; breathing, it held a child 30 s at one place)
+    // (beside the teapot he waits by, or not at all: it came by the first leaves, no pot in sight. READ-1, 12-23)
+    says: [{ x: 10680 + D, band: [Y.third + 164, Y.third + 176], passX: X.third + 330, text: LINES_55.aunt, story: 'Dot' }],
+    // (this pot pours steadily, so the glide off the post runs straight up it; breathing, it held a child 30 s at one place)
     // (a missed note: down onto the pot's own bark, back to the pot, and ride again. No vine out of there: hung by the bank it was caught in
     //  the air with both leaves shut, hung by the perch it was a way round the pot. The bank past the notes stands out of any flight)
     floors: [bark(10650 + D - more(200), 11600 + D, Y.third + 170), bough(10884 + D, 11270 + D, Y.third - 130)],
-    steam: [{ x: X.third, floor: Y.third + 170, top: Y.third - 310, ...(easy ? {} : { breath: { rest: REST, offset: 2 } }) }],
+    steam: [{ x: X.third, floor: Y.third + 170, top: Y.third - 310 }],
     pads: [{ id: 'high', at: [{ x: 11336 + D, y: Y.third - 194, n: 1 }, { x: 11480 + D, y: Y.third - 258, n: 3 }] }],
     petals: [...leapLine(p, Y.third, 585), ...ride(X.third, Y.third - 310), petal(11408 + D, Y.third - 226, 110)],
   });
@@ -196,7 +205,7 @@ export function build55(s: Setting): DirectLayout {
   const dusk = 12180 + D;
   beat('5d the lamps', dusk, 12235, {
     // (Dot, once, before the first leap that lands level with him: the lead's words, 12-23)
-    says: [{ x: 11640, band: [Y.lamps - 6, Y.lamps + 6], text: LINES_55.top, story: 'Dot' }],
+    says: [{ x: 11640, band: [Y.lamps - 6, Y.lamps + 6], passX: 12690, text: LINES_55.top, story: 'Dot' }],
     // (and she flies it: upright a whole leap is wider than the view, and the view opens as far as she goes)
     shows: [{ x: 12120, floor: Y.lamps, to: { x: 12710, floor: Y.swing } }],
     floors: [bough(dusk, 12235, Y.lamps)],
@@ -217,31 +226,31 @@ export function build55(s: Setting): DirectLayout {
     climbs: [{ x: wall - 24, top: Y.stair, bottom: Y.swing }], petals: [petal(v + 142, Y.swing, 130), petal(v2 + 142, Y.swing, 130), petal(wall - 24, Y.swing - 200, 0)],
   });
 
-  // 6 THE TURN. A breathing pot lifts him to the LOOKOUT, level with the bare tree: over there, up it, a grey post. Down to its foot (the
+  // 6 THE TURN. A pot lifts him to the LOOKOUT, level with the bare tree: over there, up it, a grey post. Down to its foot (the
   //   plain flag), and up two bare vines, nothing on them. In sight from the lookout sideways, from the foot upright
   beat('6a the lift', wall, wall + 740, {
     flags: [at(wall + 120, Y.stair)], floors: [bark(wall, wall + 320, Y.stair), bark(wall + 320, wall + 740, Y.stair + 180)],
-    steam: [{ x: wall + 490, floor: Y.stair + 180, top: Y.look - 150, breath: { rest: CRUX, offset: 1 } }], petals: ride(wall + 490, Y.look - 150),
+    steam: [{ x: wall + 490, floor: Y.stair + 180, top: Y.look - 150 }], petals: ride(wall + 490, Y.look - 150),
   });
   const look = wall + 740, w = X.wilted[0], foot = Y.foot;
   // (one petal off its lip, on the way down to the tree's foot. The tree itself stays bare: nothing grows there till he gives the orchid back)
   beat('6b the lookout', look, X.lookLip, { floors: [bark(look, X.lookLip, Y.look)], petals: [petal(X.lookLip + 90, Y.look, 110)] });
   beat('6c the bare tree', X.lookLip, w - 80, {
     // (ONE TREE, its foot in the ground, a branch half way: its upper trunk used to stand on nothing. The lead, 12-22)
-    floors: [bark(X.lookLip, w - 80, foot), bough(w - 320, w - 128, foot - 190)], flags: [at(F.foot, foot)],
+    floors: [bark(X.lookLip, w - 80, foot), branch(w - 320, w - 128, foot - 190)], flags: [at(F.foot, foot)],
     climbs: [{ x: w - 104, top: Y.wilted, bottom: foot }],
   });
-  beat('6d the wilted post', w - 320, X.lip, { floors: [bough(w - 320, w - 128, Y.wilted), bark(w - 80, X.lip, Y.wilted)], posts: [{ ...at(w, Y.wilted), wilted: true }] });
+  beat('6d the wilted post', w - 320, X.lip, { floors: [branch(w - 320, w - 128, Y.wilted), bark(w - 80, X.lip, Y.wilted)], posts: [{ ...at(w, Y.wilted), wilted: true }] });
 
   // 7 THE CRUX, THE LAMPLIT RISE: a pot, the second wilted post on a trunk (a bough there was flown under, from the first pot's lip to the second's bark; a
   //   narrower islet was flown over, the second lid never read), a pot out of step with it, and the plain flag at the leaps' own lip: a fall
   //   there never goes back behind the pots (the lead, 12-23). Each bank is wide enough to catch whoever leaves a pot from its top
   const wide = more(20), rest = X.lip + 480, m = rest + 680;
-  beat('7a the first pot', X.lip, rest, { floors: [bark(X.one - 145 - wide, X.one + 145 + wide, Y.wilted + 170)], steam: [{ x: X.one, floor: Y.wilted + 170, top: Y.wilted - 260, breath: { rest: CRUX } }], petals: ride(X.one, Y.wilted - 260) });
+  beat('7a the first pot', X.lip, rest, { floors: [bark(X.one - 145 - wide, X.one + 145 + wide, Y.wilted + 170)], steam: [{ x: X.one, floor: Y.wilted + 170, top: Y.wilted - 260, ...breathes(easy, CRUX) }], petals: ride(X.one, Y.wilted - 260) });
   beat('7b the second wilted post', rest, rest + 200, { floors: [bark(rest, rest + 200, Y.islet)], posts: [{ ...at(X.wilted[1], Y.islet), wilted: true }] });
   beat('7c the second pot, the crux\'s flag', rest + 200, m + 210, {
     floors: [bark(X.two - 145 - wide, X.two + 145 + wide, Y.islet + 168), bough(m, m + 210, Y.mid)], flags: [at(F.crux, Y.mid)],
-    steam: [{ x: X.two, floor: Y.islet + 168, top: Y.mid - 168, breath: { rest: CRUX, offset: 3.8 } }], petals: ride(X.two, Y.mid - 168),
+    steam: [{ x: X.two, floor: Y.islet + 168, top: Y.mid - 168, ...breathes(easy, CRUX, 3.8) }], petals: ride(X.two, Y.mid - 168),
   });
   // 7d TWO FULL LEAPS IN A ROW, and between them a BREAKING BOUGH that will not hold long enough to stand and think (the lead, 12-23): 240 px of it, a run
   //   of 0.9 s from its near end, and it holds 1.4: whoever lands and goes is always off it in time, whoever stops half a second too long goes down
@@ -265,7 +274,7 @@ export function build55(s: Setting): DirectLayout {
   });
   beat('7e the last dare', E, k, {
     floors: [bark(xc - 145 - wide, xc + 145 + wide, drop + 170), easy ? bough(last0, last1, S + 166) : { ...breaking(last0, last1, S + 166), crumbleAfter: 1.9 }],
-    steam: [{ x: xc, floor: drop + 170, top: S, breath: { rest: REST, offset: 1 } }], shows: [{ x: P, floor: drop, to: { x: last0 + 40, floor: S + 166 } }, { x: last0 + 190, floor: S + 166, to: { x: k + 40, floor: Y.top } }],
+    steam: [{ x: xc, floor: drop + 170, top: S, ...breathes(easy, REST, 1) }], shows: [{ x: P, floor: drop, to: { x: last0 + 40, floor: S + 166 } }, { x: last0 + 190, floor: S + 166, to: { x: k + 40, floor: Y.top } }],
     petals: [petal(xc, S + 100, 0), petal(last0 + 130, S + 166), ...leapLine(last1, S + 166, LAST, 0)],
   });
 
