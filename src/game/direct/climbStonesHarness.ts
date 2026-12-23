@@ -5,7 +5,7 @@
  * over each storey. Place n belongs to stone n % 3, counted through the whole wall, so each stone's next place is three up. The third stone is sleepy.
  *   `window.__play('7-88')` or `?fixture=climb-stones`   one storey
  *   `window.__play('7-89')` or `?fixture=climb-three`    three storeys
- *   `window.__play('7-91')` or `?fixture=climb-fourteen` their fourteenth storey: the stone with three teeth at 82, a nose at 70 that throws him to 530, that
+ *   `window.__play('7-91')` or `?fixture=climb-fourteen` their fourteenth storey: the stone with three teeth at 82, a nose at 70 that throws him to 490 (at 530 he flew over the stone at 512 too, and could leave out the one that is meant to catch him: DIRECT-52, 4:46 PM), that
  *                            stone's next place at 430, two stones over it, the floor at 677. Held sideways the view opens till it holds both its places
  */
 import type { DirectLayout, Floor, Setting } from './lay.ts';
@@ -54,7 +54,7 @@ export const fourteenLayout = (_s?: Setting): DirectLayout => ({
   beats: [{
     name: 'the fourteenth', x0: 0, x1: 1120,
     floors: [{ x0: 0, x1: 240, y: 0, style: 'moss_stone' }, { x0: 240, x1: 660, y: FOURTEEN, style: 'moss_stone' }, { x0: 660, x1: 1120, y: FOURTEEN - 677, style: 'moss_stone' }, { x0: 240, x1: 660, y: FOURTEEN - 677, style: 'moss_stone', thin: 30 }],
-    noses: [{ x: 500, y: FOURTEEN - 70, rise: 460, small: 0.7 }],
+    noses: [{ x: 500, y: FOURTEEN - 70, rise: 420, small: 0.7 }],
     climbStones: [{ x0: 240, x1: 660, stones: [{ places: [{ x: 540, y: FOURTEEN - 595 }], sleepy: 0.8 }, { places: [{ x: 618, y: FOURTEEN - 512 }] }, { places: [{ x: 618, y: FOURTEEN - 82 }, { x: 540, y: FOURTEEN - 430 }, { x: 400, y: FOURTEEN - 800 }] }] }],
   }],
 });

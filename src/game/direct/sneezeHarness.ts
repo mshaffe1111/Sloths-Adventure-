@@ -8,7 +8,7 @@ import type { DirectLayout, Floor, Setting } from './lay.ts';
 import type { NoseRow } from '../sneeze.ts';
 
 export const SNEEZE_TOY = '7-90';
-export const SNEEZE_ROW = { left: 240, wide: 420, over: 70, storeys: [{ h: 420, up: 490, x: 210 }, { h: 600, up: 670, x: 290, small: 0.72 }, { h: 677, up: 530, x: 260, small: 0.72, ledges: [[300, 430], [170, 512], [300, 595]] }] } as const;
+export const SNEEZE_ROW = { left: 240, wide: 420, over: 70, storeys: [{ h: 420, up: 490, x: 210 }, { h: 600, up: 670, x: 290, small: 0.72 }, { h: 677, up: 490, x: 260, small: 0.72, ledges: [[300, 430], [170, 512], [300, 595]] }] } as const;
 /** the floors, lowest first (the last is the top), and the noses */
 export function sneezePlaces(): { floors: number[]; noses: NoseRow[]; ledges: Array<{ x: number; y: number }> } {
   const T = SNEEZE_ROW, floors: number[] = [T.storeys.reduce((a, s) => a + s.h, 0) + 420], noses: NoseRow[] = [], ledges: Array<{ x: number; y: number }> = [];

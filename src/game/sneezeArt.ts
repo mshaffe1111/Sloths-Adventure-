@@ -4,6 +4,7 @@
  */
 import { NOSE, noseLook, type NoseRow, type NoseRun } from './sneeze.ts';
 import { canvasLost } from './canvasLost.ts';
+import { drawPaint, loadPaint, painted } from './paintSockets.ts';
 
 type G = CanvasRenderingContext2D;
 export const NOSE_FRAMES = {
@@ -63,11 +64,20 @@ const PAINT: Record<NoseFrame, (g: G) => void> = {
   },
   drop(g) { g.beginPath(); g.moveTo(7, 1); g.quadraticCurveTo(14, 11, 7, 17); g.quadraticCurveTo(0, 11, 7, 1); g.fillStyle = '#cdeed6'; g.fill(); g.strokeStyle = '#3f6b57'; g.lineWidth = 1.6; g.stroke(); },
 };
-export function warmNose(): void { for (const n of Object.keys(NOSE_FRAMES) as NoseFrame[]) nosePic(n); }
+export function warmNose(): void { loadPaint('nose'); loadPaint('noseSmall'); for (const n of Object.keys(NOSE_FRAMES) as NoseFrame[]) nosePic(n); }
 
 const put = (ctx: G, n: NoseFrame, x: number, y: number, k = 1, h = k) => { const p = nosePic(n), f = NOSE_FRAMES[n]; if (p) ctx.drawImage(p, x - (f.w * Math.abs(k)) / 2, y - (f.h * h) / 2, f.w * k, f.h * h); };
+/** which of its four paintings: asleep, just woken, drawing its breath, the sneeze */
+export const paintOf = (r: NoseRun): 'noseface' | 'noseopen' | 'nosebreath' | 'nosesneeze' => { const q = noseLook(r); return r.phase === 'rest' ? 'noseface' : r.phase === 'puff' || q.tickle > 0.6 ? 'nosesneeze' : r.t < r.breath * 0.4 ? 'noseopen' : 'nosebreath'; };
+function drip(ctx: G, l: NoseRow, r: NoseRun, x: number): void {
+  const c = nosePic('cold'), look = noseLook(r), long = r.phase === 'puff' ? 0 : r.phase === 'breath' ? 1 - 0.75 * look.swell : 0.85 + 0.15 * Math.sin(r.t * 1.7);
+  if (c && long > 0) ctx.drawImage(c, x + 34 * ((l.w ?? NOSE.w) / NOSE.w) - 11, l.y + 28, 22, 40 * long);
+}
 /** the face and its nose, looking at him */
 export function drawNose(ctx: G, l: NoseRow, r: NoseRun, him: { x: number; y: number }): void {
+  // (THE PAINT, when it is in: one of its four pictures, swelling a little about the nose's tip, which stays where he stands; the drop is the engine's)
+  const set = l.small ? 'noseSmall' : 'nose';
+  if (painted(set)) { const q = noseLook(r); if (drawPaint(ctx, set, paintOf(r) + (l.small ? 'small' : ''), l.x + q.tickle * 2.4 * Math.sin(r.t * 70), l.y, 1 + 0.025 * q.swell, 1 + 0.02 * q.swell)) { drip(ctx, l, r, l.x); return; } }
   const look = noseLook(r), k = l.small ?? 1, shake = look.tickle * 2.4 * Math.sin(r.t * 70), x = l.x + shake, eyeY = l.y - 98 - 6 * look.swell;
   put(ctx, 'face', l.x, l.y - NOSE.face.top + NOSE.face.h / 2, k, 1);
   for (const s of [-1, 1]) {
@@ -80,8 +90,7 @@ export function drawNose(ctx: G, l: NoseRow, r: NoseRun, him: { x: number; y: nu
   const w = (l.w ?? NOSE.w) / NOSE.w, p = nosePic('nose'), wide = 1 + 0.05 * look.swell;
   if (p) ctx.drawImage(p, x - 78 * w * wide, l.y - 127, 156 * w * wide, 172);
   // (it hangs from one nostril, is sniffed up a little with every breath of its sleep, and goes with the sneeze)
-  const c = nosePic('cold'), drip = r.phase === 'puff' ? 0 : r.phase === 'breath' ? 1 - 0.75 * look.swell : 0.85 + 0.15 * Math.sin(r.t * 1.7);
-  if (c && drip > 0) ctx.drawImage(c, x + 34 * w - 11, l.y + 28, 22, 40 * drip);
+  drip(ctx, l, r, x);
   for (const s of [-1, 1]) put(ctx, 'nostril', x + s * 34 * w, l.y + 24, 0.72 + 0.42 * look.swell, 0.7 + 0.5 * look.swell);
 }
 /** the sneeze: its water up from the nostrils, and what falls from it */
