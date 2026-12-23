@@ -1,6 +1,6 @@
 # DIRECT-63: 6-3 "Root to Root", the slow stampede
 
-**State, Wed 12-23, 12:20 PM:** all nine beats laid and playable, start to door. On World 6's base 5a02e1901 (its own lock and bots were still running when it was announced).
+**State, Wed 12-23, 12:14 PM:** all nine beats laid and playable, start to door. On World 6's base 5a02e1901 (its own lock and bots were still running when it was announced).
 **Next step:** the lead's word on how hard; then the shared hand where it can read, drawcheck, castBots 1 to 40, the lock, the unit suite, on one final head.
 
 ## Counted on this branch, no repairs
