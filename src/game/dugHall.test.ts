@@ -268,6 +268,7 @@ test('he digs it, and it falls: the three real carvings by thumb on the engine; 
         const r = new RealPlay(JOIN_TOY, 1), g = digThen(r, plan), w = pieceOf<DugHallPiece>(r, 'dugHall'), h = w.hall, f = h.falls!;
         assert.equal(g.why, '', `${name}, ${set}`);
         assert.ok(g.held < 5, `${name}, ${set}: ${g.held.toFixed(1)} s from his last square till he may go`);
+        assert.ok(g.held > FALLS.breath[set] + FALLS.near + FALLS.go + FALLS.hold + FALLS.back - 0.15, `${name}, ${set}: ${g.held.toFixed(1)} s: a whole breath and the whole fall, his picture grown onto the hall`);
         assert.equal(w.opened, false);
         const his = new Set(g.game.squares.map((q) => `${q.x},${q.y}`));
         for (let c = 0; c < 9; c++) for (let k = 1; k < 9; k++) if (!(k === f.door.r && c > f.door.c)) assert.equal(h.rows[k][c] === '.', his.has(`${c},${k}`) && !(c === SILL && k === 1), `${name}: square ${c}, ${k}`);
