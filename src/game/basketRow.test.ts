@@ -287,7 +287,7 @@ test("SOMEBODY'S LUNCH: his look sat out he comes over, hides it, looks round, a
       { const { r, k, n } = fresh(), most = r.p.maxHp; r.p.hp = 2;
         till(r, () => n.gift!.t >= 0); assert.equal(n.who, 0); let t = 0, heart = NaN; while (!n.gift!.done && t < 6) { r.frame(); t += 1 / 30; if (Number.isNaN(heart) && r.p.hp === 3) heart = t; assert.ok((n.phase === 'look' || n.gift!.done) && !k.caught, `${t} ${n.phase} ${!!k.caught}`); }
         assert.ok(t > 2 && t < 4 && heart > 0.9 && heart < t && eng(r).moments.includes(BASKET_GIFT), `${s}: ${t.toFixed(1)} s, the heart at ${heart.toFixed(1)}`);
-        run(r, 26); assert.ok(r.p.hp === 3 && most >= 3 && !k.caught, 'once'); }
+        run(r, 26, {}, () => assert.ok(n.gift!.t < 0 || n.gift!.t > 1, 'he does not come over again')); assert.ok(r.p.hp === 3 && most >= 3 && !k.caught, 'once'); }
       { const { r, k, n } = fresh(); r.p.hp = 3; till(r, () => n.gift!.t > 0.5); till(r, () => !!k.caught, { right: true }, 1.2); assert.ok(n.gift!.t < 0 && !n.gift!.done); till(r, () => !k.caught); run(r, 0.2); const hp = r.p.hp; assert.equal(hp, s === 'easy' ? 3 : 2); run(r, 0.2, { right: true });
         till(r, () => !!n.gift!.done, {}, 16); assert.equal(r.p.hp, hp + 1, 'he tries again'); }
       { const { r, n } = fresh(); till(r, () => !!n.gift!.done, {}, 16); assert.equal(r.p.hp, r.p.maxHp, 'whole already: whole he stays'); }
