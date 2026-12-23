@@ -1,0 +1,60 @@
+1 red free too short: move, then freeze at once
+0 red the ears come with no warning time
+3 red the clock runs before he comes
+2 red Easy looks longer than Normal
+5 red the one who looks may be off the screen
+4 red the same otter every time
+6 red still in it he is seen all the same
+7 red moving in it is not seen
+9 red no moment to stop in
+8 red out of it is not seen
+10 red the sleepy one catches him the first time
+11 GREEN put back with no basket on
+13 red a basket at a run
+12 red fish without end
+14 red a basket jumps with him in it
+15 red a basket goes over the lip
+17 red the line does not carry him
+16 red the engine never asks the basket
+18 red the spear hurts nobody
+19 GREEN the spear has the whole raft
+21 red the lid never breaks
+20 red the spear comes with no rings after a look
+22 red the sitter comes again and again
+23 red the sitter stays put when he lands there
+25 red the rafts are a ledge he is put back on
+24 red the maker's check is not asked
+26 red the caught line is never told
+RED   the ears come with no warning time  <- 11: the looks: ears first, then the turn, then free; "freeze" and "move" n
+RED   free too short: move, then freeze at once  <- 10: the looks: ears first, then the turn, then free; "freeze" and "move" n
+RED   Easy looks longer than Normal  <- 1: the looks: ears first, then the turn, then free; "freeze" and "move" n
+RED   the clock runs before he comes  <- 4: the looks: ears first, then the turn, then free; "freeze" and "move" n
+RED   the same otter every time  <- 1: who looks is on an upright phone with him, and they take turns
+RED   the one who looks may be off the screen  <- 2: who looks is on an upright phone with him, and they take turns
+RED   still in it he is seen all the same  <- 6: the looks: ears first, then the turn, then free; "freeze" and "move" n
+RED   moving in it is not seen  <- 3: caught: moving in a look, or out of a basket in one: tipped out, no he
+RED   out of it is not seen  <- 1: caught: moving in a look, or out of a basket in one: tipped out, no he
+RED   no moment to stop in  <- 1: caught: moving in a look, or out of a basket in one: tipped out, no he
+RED   the sleepy one catches him the first time  <- 1: the sleepy one cannot catch him the first time, whatever he does; afte
+GREEN put back with no basket on  <- 0: 
+RED   fish without end  <- 1: still in the basket he is never caught; the fish pile up on the lid, t
+RED   a basket at a run  <- 2: caught: moving in a look, or out of a basket in one: tipped out, no he
+RED   a basket jumps with him in it  <- 2: caught: moving in a look, or out of a basket in one: tipped out, no he
+RED   a basket goes over the lip  <- 1: he is a basket: he shuffles, bumps down a ledge, stops at a lip over w
+RED   the engine never asks the basket  <- 4: caught: moving in a look, or out of a basket in one: tipped out, no he
+RED   the line does not carry him  <- 2: the queue: rings the moment a look ends, one bite a round, the line up
+RED   the spear hurts nobody  <- 1: standing still brings him to the spear: a heart (Easy none) and back t
+GREEN the spear has the whole raft  <- 0: 
+RED   the spear comes with no rings after a look  <- 3: the queue: rings the moment a look ends, one bite a round, the line up
+RED   the lid never breaks  <- 1: past the line his basket comes to bits: he is out, nobody looks again,
+RED   the sitter comes again and again  <- 1: the otter who sits: rings first, up and onto the stump, once; he hurts
+RED   the sitter stays put when he lands there  <- 1: the otter who sits: rings first, up and onto the stump, once; he hurts
+RED   the maker's check is not asked  <- 1: the rows: each bad one throws, in words
+RED   the rafts are a ledge he is put back on  <- 1: standing still brings him to the spear: a heart (Easy none) and back t
+RED   the caught line is never told  <- 1: caught: moving in a look, or out of a basket in one: tipped out, no he
+COUNT 25 of 27 plants red
+EXIT 0
+
+The two green ones, after the test was mended (its width no longer read from the constant) and plant 11 made a real one:
+RED   caught, nothing is put back: his basket stays where he was caught
+RED   the spear has the whole raft

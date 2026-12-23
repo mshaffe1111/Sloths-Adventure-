@@ -17,7 +17,7 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 import { layDirect, type DirectLayout } from './direct/lay.ts';
 import { threadFixtureConfig, threadFixtureFor, threadFixtureLevel } from './threadFixtureStage.ts';
 import { SOFT_MUD_ROW, SOFT_MUD_TOY, softMudToyLayout } from './direct/softMudHarness.ts';
-import { DIG, mudFound, mudOpen, MOUND_UNDER, WALL_OVER, type DigRow } from './softMud.ts';
+import { DIG, mudDug, mudLeft, mudOnWay, mudDigging, mudFound, mudOpen, MOUND_UNDER, WALL_OVER, type DigRow } from './softMud.ts';
 import { validateStage } from './levelCheck.ts';
 import { setDifficulty } from './difficulty.ts';
 import { CRAB, type MudNow, type MudPiece } from './pieces/mudPiece.ts';
@@ -58,7 +58,7 @@ test('pushed and kept at: three lumps, one a scoop, then open, from either side;
         assert.equal(each.length, 3, `${s} from ${x}: ${each.length} lumps`);
         for (const n of each) assert.ok(Math.abs(n / 30 - want) < 0.08, `${s}: a scoop took ${n / 30} s`);
         assert.ok(m.plat.broken && w0 === T.first.x1 - T.first.x0, 'open: its platform is no wall any more');
-        assert.ok(eng(r).moments.includes(mudOpen('first')), 'and it says so');
+        assert.ok(eng(r).moments.includes(mudOpen('first')) && eng(r).moments.filter((q) => q === mudDigging('first')).length === 1, 'and it says so, at the first scoop and at the last');
         run(r, 40, pad);
         assert.ok(pad.right ? r.p.x > T.first.x1 : r.p.x < T.first.x0, `he is through (${Math.round(r.p.x)})`);
         assert.equal(r.p.hp, hp);
@@ -202,7 +202,7 @@ test('a bad row is refused as the level is laid, in words', () => {
     [/of room under it/, (_r, L) => { const b = L.beats[2]; b.floors = b.floors!.map((q) => (q.y === T.low ? { ...q, y: T.plug.under + 90 } : q)); }],
     [/is on a flag/, (_r, L) => { L.beats[1].flags = [{ x: T.mound.x0 + 40, floor: T.land }]; }],
     // (its lines: each teaching one says when he has done it, and where; teachLines.ts)
-    [/'Round and wet.*teaches, and does not say when he has done it: add unless/, (_r, L) => { L.beats[0].says = L.beats[0].says!.map(({ unless: _u, ...s }) => s); }],
+    [/'That's mud.*teaches, and does not say when he has done it: add unless/, (_r, L) => { L.beats[0].says = L.beats[0].says!.map(({ unless: _u, ...s }) => s); }],
     [/'Soft under you.*does not say where its thing ends: add beforeX or passX/, (_r, L) => { L.beats[2].says = L.beats[2].says!.map(({ beforeX: _b, passX: _p, ...s }) => s); }],
     [/waits on 'open:nobody'/, (_r, L) => { L.beats[1].says![0].on = mudOpen('nobody'); }],
   ];
@@ -218,6 +218,18 @@ test('a bad row is refused as the level is laid, in words', () => {
 
 test('the level check has nothing against the toy, on either setting', () => {
   for (const s of BOTH) { setDifficulty(s); assert.deepEqual(validateStage(layDirect(threadFixtureLevel(SOFT_MUD_TOY), softMudToyLayout(s), s)).errors, [], s); }
+});
+
+test('a way laid in legs: on foot he digs what he comes to; in the water he goes only through what he has dug', () => {
+  const rows: DigRow[] = [{ id: 'wall', kind: 'wall', x0: 100, x1: 200, top: 600, floor: 770 }, { id: 'heap', kind: 'mound', x0: 400, x1: 500, top: 690, floor: 770 }, { id: 'plug', kind: 'plug', x0: 700, x1: 800, top: 770, floor: 840 }];
+  assert.deepEqual(mudOnWay(rows, [{ x: 0, y: 770 }, { x: 300, y: 770 }]), ['wall']);
+  assert.deepEqual(mudOnWay(rows, [{ x: 300, y: 770 }, { x: 390, y: 680 }, { x: 510, y: 680 }, { x: 900, y: 770 }]), [], 'over the heap, and over the plug: neither dug');
+  assert.deepEqual(mudOnWay(rows, [{ x: 750, y: 770 }, { x: 750, y: 1100 }]), ['plug']);
+  onToy(() => {
+    const st = layDirect(threadFixtureLevel(SOFT_MUD_TOY), softMudToyLayout('normal'), 'normal'), n = st.platforms.filter((p) => p.mud).length;
+    assert.equal(mudLeft(st, new Set(['first', 'floor'])).platforms.filter((p) => p.mud).length, n - 2);
+    assert.equal(mudDug(st).platforms.filter((p) => p.mud).length, 0);
+  });
 });
 
 test('the bots reach the door by touch; with the skill for mud off, none does', () => {

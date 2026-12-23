@@ -3,6 +3,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { CLAW, clawCatch, clawStep, clawUnder, type ClawPad, type ClawRoot, type ClawState } from './clawRoot.ts';
 import { HAND_REACH, HANG_DROP } from './rope.ts';
+import { jumpEdges } from './stageMetrics.ts';
+import type { GeneratedStage } from './stageGenerator.ts';
+import type { Platform } from './types.ts';
 
 const DT = 1 / 30;
 const R: ClawRoot = { id: 1, x0: 1000, x1: 1400, y: 500, thick: 40, roll: true, catch: true, round: 'right' };
@@ -71,4 +74,13 @@ test('caught out past an end he slides onto it, never a jump', () => {
   const p = play(R, s, 10, () => pad());
   assert.equal(p.at(-1)!.x, R.x1);
   assert.ok(p.every((q, i) => Math.abs(q.x - (i ? p[i - 1].x : 1430)) <= 14.1));
+});
+
+test('two floors of one marked root, a tree between them, are no gap to leap: jumpEdges leaves the pair out, and nothing else (DIRECT-62)', () => {
+  const top = (id: number, x: number, w: number) => ({ id, x, y: 600, width: w, height: 38, type: 'solid' }) as unknown as Platform;
+  const a = top(1, 0, 200), b = top(2, 290, 200), c = top(3, 640, 200);
+  const stage = (roots: unknown[]) => ({ platforms: [a, b, c], clawRoots: roots }) as unknown as GeneratedStage;
+  const pairs = (s: GeneratedStage) => jumpEdges(s).map((j) => `${j.from.id}-${j.to.id}`).join(' ');
+  assert.equal(pairs(stage([])), '1-2 2-3');
+  assert.equal(pairs(stage([{ id: 1, tops: [{ id: 1, x0: 0, x1: 200 }, { id: 2, x0: 290, x1: 490 }] }])), '2-3');
 });

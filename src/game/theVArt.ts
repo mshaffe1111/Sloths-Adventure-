@@ -2,12 +2,12 @@
  * theVArt — THE V drawn (theV.ts, ENG-W6A). He is never seen out of the water: a wake, a hump, a dark shape under the skin of it with two eyes, his arm
  * up with the spear, bubbles, bones, the bark he can reach. Every picture is a
  * NAMED STAND-IN (V_FRAMES), baked once and stamped: no gradient, filter, clip or path made in a frame (PERFORMANCE-RULES §2).
- * Read by SHAPE and MOTION: the wake is an arrowhead that points where he goes and closes up when he stops, never round as the warning's rings are;
+ * Read by SHAPE and MOTION: the wake is one soft V that points where he goes and closes up when he stops, never round as the warning's rings are;
  * a root to hang from has barnacles and drips under it where he can reach, straw where he cannot; high bark has tufts of dry grass; the mud is a brown bank that stands out of the water.
  */
 type G = CanvasRenderingContext2D;
 export const V_FRAMES = {
-  wake: { w: 112, h: 56, n: 1, what: 'the V: ripples like arrowheads one behind another, pointing where he goes, wider and thinner the further back; a light line in a dark one' },
+  wake: { w: 112, h: 56, n: 1, what: 'the V: two soft bent lines from one point, spreading and fading behind him, pointing where he goes' },
   nose: { w: 46, h: 20, n: 1, what: 'the water pushed up over his head, a light rim' },
   lurk: { w: 150, h: 104, n: 3, what: 'the Marsh Reaver under the water: a great dark otter\'s head and shoulders, two small round ears, two green eyes looking up; the same, blinking; and with his arm up beside his head, the spear\'s shaft in his paw at the picture\'s middle' },
   bubble: { w: 14, h: 14, n: 1, what: 'one bubble on the water' },
@@ -55,10 +55,15 @@ const mudFill = (g: G, h: number) => { const s = g.createLinearGradient(0, 4, 0,
 const PAINT: Record<VFrame, (g: G, w: number, h: number, i: number) => void> = {
   // (its point at the right: four ripples like arrowheads one behind another, each wider and thinner than the one before it, the near arm the longer)
   wake(g, w) {
-    const m = WAKE_MID, heads = [0, 1, 2, 3].map((k) => ({ x: w - 9 - k * 25, back: 17 + 7 * k, up: 6 + 3 * k, down: 11 + 6.5 * k, thick: 4.4 - 0.7 * k }));
-    const line = (q: (typeof heads)[number]) => { g.beginPath(); g.moveTo(q.x - q.back, m - q.up); g.quadraticCurveTo(q.x - 4, m - q.up * 0.55, q.x, m); g.quadraticCurveTo(q.x - 5, m + q.down * 0.45, q.x - q.back - 4, m + q.down); };
-    g.lineCap = g.lineJoin = 'round';
-    for (const q of heads) { line(q); g.strokeStyle = 'rgba(28, 36, 40, 0.9)'; g.lineWidth = q.thick + 3.6; g.stroke(); line(q); g.strokeStyle = PALE; g.lineWidth = q.thick; g.stroke(); }
+    // (ONE soft V: two bent lines from the point he moves with, wider apart and fainter the further behind. Four arrowheads in a row read as a road sign: the lead)
+    const m = WAKE_MID, x0 = w - 9, far = w - 14, n = 30;
+    g.lineCap = 'butt';
+    for (const [dark, more] of [[true, 3], [false, 0]] as const) for (const [side, wide] of [[-1, 13], [1, 27]] as const) for (let k = 0; k < n; k++) {
+      const at = (u: number) => [x0 - far * u, m + side * wide * Math.pow(u, 0.62)] as const, [a, b] = at(k / n), [c, d] = at((k + 1) / n), u = (k + 0.5) / n;
+      g.strokeStyle = dark ? `rgba(28, 36, 40, ${(0.6 * (1 - u)).toFixed(3)})` : `rgba(243, 248, 246, ${(1 - 0.92 * u * u).toFixed(3)})`;
+      g.lineWidth = 5 - 3 * u + more;
+      g.beginPath(); g.moveTo(a, b); g.lineTo(c, d); g.stroke();
+    }
   },
   nose(g, w, h) {
     const top = () => { g.beginPath(); g.moveTo(1, h - 1); g.bezierCurveTo(w * 0.24, h - 2, w * 0.24, 3, w / 2, 3); g.bezierCurveTo(w * 0.76, 3, w * 0.76, h - 2, w - 1, h - 1); };
