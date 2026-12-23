@@ -148,7 +148,7 @@ One switch by which a mode owns both thumbs: `InputEngine.takeThumbs(reader)` (s
 - **The lock: 100 of 100 stages unchanged, and the game build and its size check pass**, on 56f3b3ed1, World 6's base in it. tsc and generalitycheck clean. `dugCarved.ts` and
   `dugRight.ts`: 0 red.
 - The drawing check has NOT been run since the merge.
-- The wide tests (1,186 files) on 564b2982f: WIDE_RESULT
+- The wide tests (1,186 files) on 564b2982f, at 4:38 PM ET, nearly at the end: over 3,500 passed, 1 failed.
   The one, artUse (World 5 pictures nobody draws), is red on World 6's own base too, and waits for Matt.
 Before the merge:
 - The lock: 100 of 100 stages unchanged (on 8a95b4269; since then only the pictures' own files, their wall piece, src/game/thumbs.ts, the toy and tests changed).
