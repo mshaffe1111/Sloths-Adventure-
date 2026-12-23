@@ -42,6 +42,10 @@ tries over ten seeds (target 4), the crux ten put-backs and beat 7 nine; two of 
 The shared hand 1.2 (200 goes a hop): every hop it can read has 0 misses, except the child on Normal, about 18 in 100 on beat 4's narrow dry stub. Six places a setting, all by a root or a
 rope, are NOT MEASURED: it cannot read hanging yet. It decides (logs/hand-1.2-*).
 
+**The whole level, read by ENG-BOTS2 with a candidate tool (3ea44cc52, Normal; their numbers, not run by me):** who KNOWS what rings mean loses 0.2 (sure), 0.5 (ordinary), about 1.1 (child)
+tries a run; hanging is an estimate from the claw's toy. Bots that never react lose 23 to 49 and must be helped. The lead's aim is child 2 to 3, grown-up about 1: under it for one who
+knows, and nobody has measured one who is still learning (about 3 is my guess). His call.
+
 ## His score
 The petal combo pays 50 x the count with no top (src/game/engine.ts:4368), and petals 2.5 s apart keep it alive: 21 petals in beats 2 to 5 make one chain, 13,600 points in 16 s on a bot's
 run. The lead: change nothing.
