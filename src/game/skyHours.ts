@@ -22,6 +22,8 @@ export interface SkyHour {
   flies?: true;
   /** behind Pokey, soft (scenery.ts lanePool): light at every hour, so he is the dark shape on it and never stands in a smudge */
   pool: { col: string; a: number };
+  /** how much of its soft light an unlit flag has (readable.ts drawFlagAura; unset: all): in the dark it is a place to go, never the brightest thing there */
+  flag?: number;
   clear: readonly [string, string, string, string];
   /** the clear water's surface, its wide band and its narrow one, under the white line */
   top: readonly [Rgba, Rgba];
@@ -53,16 +55,19 @@ export const SKY_HOURS: Readonly<Record<string, SkyHour>> = {
   },
   w6plum: {
     flies: true, earth: [92, 62, 102, 0.4], edge: [236, 170, 216, 0.38], wood: [134, 102, 150, 0.4], pool: { col: '#ffd6ec', a: 0.24 },
+    flag: 0.8,
     clear: ['#ecb8e6', '#a8a6e4', '#5a78c2', '#2e4a8c'], top: [[226, 186, 244, 0.5], [246, 226, 255, 0.78]], gray: ['#4e5058', '#3c3e46', '#25282f'],
     sand: ['#e6c2d8', '#cfa0c0', '#a87aa0', '#7c567c'],
   },
   w6night: {
     earth: [40, 58, 92, 0.46], edge: [138, 178, 226, 0.4], wood: [76, 100, 138, 0.46], pool: { col: '#9cc0f0', a: 0.22 },
+    flag: 0.62,
     clear: ['#8ed4e2', '#46acc2', '#227892', '#124560'], top: [[128, 206, 226, 0.5], [204, 240, 250, 0.78]], gray: ['#373f45', '#2b3237', '#191f24'],
     sand: ['#a6bcd8', '#8aa2c4', '#677fa2', '#475a7a'],
   },
   w6predawn: {
     earth: [78, 92, 120, 0.4], edge: [200, 214, 236, 0.44], wood: [124, 138, 166, 0.4], pool: { col: '#e2ecf8', a: 0.28 },
+    flag: 0.85,
     clear: ['#dfe8f0', '#a6c8dc', '#5a90ac', '#2a5a78'], top: [[190, 226, 236, 0.5], [234, 248, 252, 0.8]], gray: ['#5a6168', '#4b5258', '#33393e'],
     sand: ['#dcdfe0', '#c0c6cc', '#98a2ae', '#707a88'],
   },
@@ -78,6 +83,7 @@ export const SKY_HOURS: Readonly<Record<string, SkyHour>> = {
   },
   w6roof: {
     flies: true, earth: [36, 74, 54, 0.44], edge: [134, 214, 160, 0.36], wood: [74, 110, 86, 0.44], pool: { col: '#a8ecc4', a: 0.22 },
+    flag: 0.62,
     clear: ['#a8f4d0', '#58c8a0', '#2c9074', '#14584a'], top: [[150, 240, 200, 0.5], [216, 255, 236, 0.78]], gray: ['#384142', '#2b3435', '#192022'],
     sand: ['#b6d0ac', '#94b48e', '#6c8c6c', '#4a664c'],
   },
