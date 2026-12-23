@@ -167,9 +167,13 @@ async function one(stage, shape, setting) {
   const shot = async (q, name) => { if (arg('--shots', '')) { const z = await page.evaluate((v) => window.__floorsee.still(v), q); fs.writeFileSync(path.join(out, `${stage}-${shape}-${setting}-${Math.round(q.x0)}-${q.id}-${name}.jpg`), Buffer.from(z.u.split(',')[1], 'base64')); } };
   const been = new Map();
   /** a tenth of a second of the stage; nothing is drawn but what is judged */
+  let stood = 0, clock = -1;
   const tick = async (s, walk) => {
     await page.evaluate(() => window.__floorsee.blind(true));
     await page.clock.runFor(100);
+    // (the stage's clock must move, or this never ends: 5-7 on 12-23 stood 50 minutes behind a pop-up and said nothing)
+    const c = await now(); stood = c === clock ? stood + 1 : 0; clock = c;
+    if (stood > 50) throw new Error(`the stage's clock stands still at ${c.toFixed(1)} s, by the shut floor at x ${Math.round(s.x0)}`);
     const open = await page.evaluate(([q, all, w]) => window.__floorsee.wait(q, all, w), [s, left, walk]);
     await page.evaluate(() => window.__floorsee.blind(false));
     const n = new Map(open.map((q) => [key(q), (been.get(key(q)) ?? 0) + 1]));
