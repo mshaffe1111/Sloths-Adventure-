@@ -96,7 +96,7 @@ function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
     petals: over.map(([a, b, u]) => petal(x + (a + b) / 2, u)), ...more,
   }); };
   let x = 3040;
-  leaps('2b over', x, x + 860, [[110, 230, 40], [360, 480, 64], [610, 730, 68]], [], [[40, 140, 152], [290, 390, 218], [540, 640, 234]], [295, 545],
+  leaps('2b over', x, x + 860, [[110, 230, 40], [360, 480, 64], [610, 730, 68]], [], [[40, 140, 152], [290, 390, 218], [540, 640, 234]], [295],
     // (the wooden rattle behind its fern, up on the second road: nobody has a basket on there)
     { finds: [{ ...at(x + 590, 234), id: 'w6_keepsake' }], petals: [petal(x + 90, 152), petal(x + 340, 218)] });
   // HIDE 2, THE STEP DOWN: the look finds him half down the stair
@@ -161,16 +161,17 @@ function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
   // HIDE 9, ONE BREATH: a basket on the first little root and none on the four after it: over them all and gone, half a second to spare (the lead and ENG-BOTS2, 12-23, 3:30 PM).
   // (Easy: the same road with all the time the piece gives it, 3.3 s and a longer warning)
   beat('10 one breath', x, x + 1790, {
-    floors: [ground(x + 120, x + 420, 90, true, true), ground(x + 1350, x + 1790, 90, true, true)], flags: [at(x + 160, 90)],
+    // (the flag right past the watch: from his basket he sees where he is safe, and no otter stands there)
+    floors: [ground(x + 120, x + 420, 90, true, true), ground(x + 1350, x + 1790, 90, true, true)], flags: [at(x + 160, 90), at(x + 1470, 90)],
     water: [gray(x, x + 120), gray(x + 420, x + 1350, [[x + 530, x + 690, 48], [x + 790, x + 880, 68], [x + 975, x + 1068, 46], [x + 1164, x + 1254, 70]])],
-    lunch: [{ x0: x + 520, x1: x + (easy ? 1290 : 1432), floor: up(60), at: [[x + 270, up(90)], [x + 566, up(48)]], otters: [{ x: x + 475, floor: up(28), post: 62 }, { x: x + 740, floor: up(28), post: 62 }, { x: x + 1116, floor: up(28), post: 62 }, { x: x + 1400, floor: up(90) }], ...(easy ? {} : { free: SHORT, dash: true }) }],
+    lunch: [{ x0: x + 520, x1: x + (easy ? 1290 : 1432), floor: up(60), at: [[x + 270, up(90)], [x + 566, up(48)]], otters: [{ x: x + 475, floor: up(28), post: 62 }, { x: x + 740, floor: up(28), post: 62 }, { x: x + 1116, floor: up(28), post: 62 }, { x: x + 1302, floor: up(28), post: 62 }], ...(easy ? {} : { free: SHORT, dash: true }) }],
     petals: [...arc(x + 420, x + 530, 90, 48), petal(x + 835, 68), petal(x + 1021, 46, 60), petal(x + 1209, 70)],
   });
   x += 1790;
   // HIDE 10, TWO LIGHTS CROSS: number 4 from both sides, on pillars of two heights; through as they part
   const c1 = x + 266, c2 = c1 + 350;
   beat('11 two lights', x, c2 + 276, {
-    floors: [bough(c1 - 200, c1 - 112, 132), bough(c1 - 56, c1 + 56, 96), bough(c1 + 128, c1 + 222, 142), bough(c2 - 56, c2 + 56, 96), bough(c2 + 116, c2 + 204, 132)], flags: [at(x - 140, 90)], water: [gray(x, c2 + 276)],
+    floors: [bough(c1 - 200, c1 - 112, 132), bough(c1 - 56, c1 + 56, 96), bough(c1 + 128, c1 + 222, 142), bough(c2 - 56, c2 + 56, 96), bough(c2 + 116, c2 + 204, 132)], water: [gray(x, c2 + 276)],
     lunch: [{ x0: c1 - 290, x1: c2 + 266, floor: up(96), at: [], otters: [{ x: c1 }, { x: c2 }], sweep: { reach: 260, hold: 1.5, first: [-1, 1], late: [0, 0.5] } }],
     petals: [petal(c1 - 156, 132), petal(c1 + 175, 142), petal(c2 + 160, 132)],
   });
@@ -193,7 +194,7 @@ function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
   beat('13 the lid', E + 420, R + 930, {
     floors: [ground(E + 380, E + 770, 28, true, true), ground(E + 890, E + 1100, 28, true, true), ground(E + 1320, R, 28, true, true), pier(R + 385, R + 520, 104), pier(R + 648, R + 783, 166)], flags: [at(E + 425, 28), at(R - 45, 28)],
     water: [gray(E + 770, E + 890), gray(E + 1100, E + 1320, [[E + 1164, E + 1256, 50]]), gray(R, R + 930, [[R + 110, R + 250, 40]])], rings: [{ at: [R + 55, R + 318], up: 'spear' }],
-    lunch: [{ x0: E + (easy ? 618 : 640), x1: R - 70, floor: up(28), at: [[E + 500, up(28)], [E + (easy ? 1380 : 1520), up(28)]], otters: [{ x: E + (easy ? 812 : 830), floor: up(28), post: 62 }, { x: E + (easy ? 1210 : 1235), floor: up(50) }, { x: E + (easy ? 1606 : 1634) }], breaks, ...(easy ? {} : { free: SHORT, dash: true }) }],
+    lunch: [{ x0: E + (easy ? 618 : 640), x1: R - 70, floor: up(28), at: [[E + 500, up(28)], [E + (easy ? 1380 : 1512), up(28)]], otters: [{ x: E + (easy ? 812 : 830), floor: up(28), post: 62 }, { x: E + (easy ? 1210 : 1235), floor: up(50) }, { x: E + (easy ? 1606 : 1634) }], breaks, ...(easy ? {} : { free: SHORT, dash: true }) }],
     petals: [petal(E + 640, 28), ...arc(E + 770, E + 890, 28, 28), petal(E + 1050, 28), petal(R + 180, 40), petal(R + 452, 104), petal(R + 584, 166, 84), petal(R + 715, 166)],
   });
   // 9 SHE STAYS. No card, no petal, no flag past the first hop
