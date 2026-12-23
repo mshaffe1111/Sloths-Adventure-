@@ -161,11 +161,11 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     const f = bank(300, 66); flag(f[0] + 90, 66); petal(f[0] + 200, 66);
     open(); marks.fruit.push(x + gap(82) / 2);
     b.says!.push({ x: f[1] - 150, text: LINES_62.fruit, teach: true, unless: V_MOMENTS.eats, passX: f[1] + 260 });
-    const over = x + 150, low = root(82, 560, WET, 'low', true);
+    const over = x + 420, low = root(82, 560, WET, 'low', true);
     for (const dx of [130, 330]) petal(low[0] + dx, WET);
     root(82, 260, WET); petal(x - 130, WET); root(96, 220, 26, undefined, true); petal(x - 110, 26); root(82, 230, 30, undefined, true); petal(x - 115, 30); root(82, 130, DRY, undefined, true);
-    // (the high road, laid over the low one)
-    const keep = x; x = over; claw(0, 1420, kind, { from: 'right', stumps: [[150, 270], [820, 900], [1060, 1150]], trunk: [550, 780], name: 'high', bare: true }); petal(over + 410, kind); petal(over + 980, kind); petal(over + 1270, kind); x = keep;
+    // (the high road, laid over the low one; it begins well past the first hop, so he comes down on the low one and sees who is eating)
+    const keep = x; x = over; claw(0, 1150, kind, { from: 'right', stumps: [[550, 630], [790, 880]], trunk: [200, 430], name: 'high', bare: true }); petal(over + 90, kind); petal(over + 710, kind); petal(over + 1000, kind); x = keep;
     gray!.v = { fruit: [{ x: marks.fruit[0], up: FRUIT_ARC, bump: true }], eat: 6 };
     shut(82, 66);
   }
@@ -221,7 +221,7 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     const post = (px: number, w: number, down: number, flip = false) => ({ n: 'mooring-post' as const, x: px, b: WATER + down, w, ...(flip ? { flip: true } : {}) });
     const board = (px: number, up: number, tx: number, down: number) => ({ n: 'brace' as const, x: px, b: Y(up), to: [tx, WATER + down] as [number, number], w: 17 });
     // (and the lantern flower that stands on mud wherever there is mud: beats 4, 7 and 8)
-    dress([{ n: 'lantern-flower', x: m[1] - 40, b: Y(14), w: 62 }, post(a[0] - 58, 62, 40), post(a[1] + 14, 58, 44), board(a[1] + 12, 50, a[1] + 88, 20), post(a[1] + 86, 52, 52, true), post(m[0] - 74, 56, 46), board(m[0] - 6, 44, m[0] - 66, 24), post(m[0] - 10, 60, 40, true), { n: 'moss-arch', x: d[0] + 85, b: WATER + 40, w: 500 }]);
+    dress([{ n: 'lantern-flower', x: m[1] - 58, b: Y(14), w: 62 }, post(a[0] - 58, 62, 40), post(a[1] + 14, 58, 44), board(a[1] + 12, 50, a[1] + 88, 20), post(a[1] + 86, 52, 52, true), post(m[0] - 74, 56, 46), board(m[0] - 6, 44, m[0] - 66, 24), post(m[0] - 10, 60, 40, true), { n: 'moss-arch', x: d[0] + 155, b: WATER + 40, w: 420 }]);
     // (the arch: a gate over the flag, so this hang is told from the others from far off)
   }
 
