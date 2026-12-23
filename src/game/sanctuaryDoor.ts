@@ -1,4 +1,4 @@
-import { safeLabelX } from './labelSafe.ts';
+import { halfOnScreen, safeLabelX } from './labelSafe.ts';
 import { FONT_UI } from './fonts.ts';
 /**
  * The way out at the end of a stage: each world's own painted gate (stageArt.ts drawGateArt, hf-art-stage 2026-10-29, VI-10), shut while
@@ -8,7 +8,7 @@ import { FONT_UI } from './fonts.ts';
  * The origin of the call is the old door's origin (its ground 24 below it), so the stage generator, the door-reach test (rules.ts) and
  * the camera are unchanged.
  */
-import { drawGateArt, GATE_H } from './stageArt.ts';
+import { drawGateArt, GATE_H, gateWidth } from './stageArt.ts';
 
 /** where the gate's ground-centre lands relative to the call's origin */
 const BASE_Y = 24;
@@ -82,6 +82,9 @@ export function drawSanctuaryDoor(ctx: CanvasRenderingContext2D, time: number, l
     // of the screen.
     return;
   }
+  // (the words come with the door: labelSafe.ts halfOnScreen)
+  const half = gateWidth(world) / 2;
+  if (!halfOnScreen(ctx, -half, BASE_Y - GATE_H, half, BASE_Y)) return;
   const bounce = Math.sin(time * 5) * 4;
   ctx.save();
   ctx.font = `bold 15px ${FONT_UI}`;

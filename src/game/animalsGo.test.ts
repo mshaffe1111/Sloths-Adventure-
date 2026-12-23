@@ -75,17 +75,21 @@ test('a. a stage keeps its own animals and the last one\'s, and lets the others 
 
 test('b. one the stage asked for as it was made stays, though its data never names it', async () => {
   releaseWorldArt();
-  await up('5-5', ['foe:spider'], warmW5Seamstress);
-  assert.ok(creatureAnimsReady(['seamstress']));
+  // (what a stage of hers asks for is the small sheet she knits from: seamKnit.test.ts)
+  const knit = ['seamstress-knit'], first = await up('5-5', ['foe:spider'], warmW5Seamstress);
+  assert.ok(first.fetched.includes('seamstress-knit.webp') && !first.fetched.includes('seamstress-anim.webp'), first.fetched.join());
+  assert.ok(creatureAnimsReady(knit));
   const next = await up('5-6', ['foe:spider'], warmW5Seamstress);
-  assert.ok(!next.fetched.includes('seamstress-anim.webp'), next.fetched.join());
-  assert.ok(creatureAnimsReady(['seamstress']));
+  assert.ok(!next.fetched.includes('seamstress-knit.webp'), next.fetched.join());
+  assert.ok(creatureAnimsReady(knit));
   await up('5-7', ['foe:spider']);
-  assert.ok(creatureAnimsReady(['seamstress']));
+  assert.ok(creatureAnimsReady(knit));
   // (creatureAnimsReady is itself an asking: the next stage is one after that)
   await up('5-9', ['foe:spider']);
   await up('5-3', ['foe:spider']);
-  assert.ok(!creatureAnimsReady(['seamstress']), 'and goes once two stages have had none');
+  assert.ok(!creatureAnimsReady(knit), 'and goes once two stages have had none');
+  await settle();
+  assert.ok(fetched.includes('seamstress-knit.webp'), 'asked for again, it is fetched again');
 });
 
 test('c. an animal that first came late in a stage is the last stage\'s too', async () => {

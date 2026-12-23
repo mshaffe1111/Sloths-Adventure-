@@ -42,7 +42,7 @@ import { FIND_BY_ID, allFound, loadFinds, saveFinds, withFind } from './game/fin
 import { THORNBARK_LEVEL, gateFound, hasThornHeart, markGateFound, markThornHeart, maxHearts } from './game/secret.ts';
 import { warmHeroAtlas } from './game/heroSprite.ts';
 import { BADGES, award, evaluate, type BadgeDef, type BadgeStore, type StageStats, recordStage } from './game/badges.ts';
-import { anyCakeEaten } from './game/w5Kit.ts';
+import { anyCakeEaten, forgetCakes } from './game/w5Kit.ts';
 import { loadBadgeStore, saveBadgeStore, loadCosmetic, saveCosmetic, type CosmeticChoice } from './game/badgeStore.ts';
 import { Satchel, type SatchelTab } from './components/Satchel.tsx';
 import { scenePanels, type SceneEntry } from './game/sceneList.ts';
@@ -402,6 +402,8 @@ export default function App() {
     // (a stage left with its run under way is filed on the screen it was left for)
     if (stats && !stats.left && screen !== 'victory' && screen !== 'game_over' && screen !== 'boss_defeat') return;
     pendingStats.current = null;
+    // (World 5 cleared with no treat taken: that stage is off the record Not One Crumb reads)
+    if (stats?.win && stats.id && stats.tookTreat === false) forgetCakes(stats.id);
     const base = stats ? recordStage(badgeStore, stats) : badgeStore;
     const r = award(base, { levels: allLevels, gateFound: secretFound, thornHeart, finds: foundIds, stage: stats ?? undefined, cakeFree: !anyCakeEaten() }, Date.now());
     const changed = !!stats || r.fresh.length > 0;

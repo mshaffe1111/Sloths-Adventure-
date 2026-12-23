@@ -8,4 +8,6 @@ export const W5_SEAMS: Record<string, { mid: StripSeam; near: StripSeam }> = {
   w5night: { mid: { from: 0.9075, cover: 0.1100, up: [0.3326, 0.5783] }, near: { from: 0.8400, cover: 0.0800, low: [0.2300, 0.9250] } },
   w5twi1: { mid: { from: 0.9075, cover: 0.0925, up: [0.2381, 0.5760] }, near: { from: 0.8400, cover: 0.0800, low: [0.2300, 0.9250] } },
   w5twi2: { mid: { from: 0.8825, cover: 0.1025, up: [0.3917, 0.6283] }, near: { from: 0.8150, cover: 0.0350, low: [0.1925, 0.9175] } },
+  w5high1: { mid: { from: 0.9075, cover: 0.0925, up: [0.2381, 0.5760] }, near: { from: 0.8400, cover: 0.0800, low: [0.2300, 0.9250] } },
+  w5high2: { mid: { from: 0.9075, cover: 0.1100, up: [0.3326, 0.5783] }, near: { from: 0.8400, cover: 0.0800, low: [0.2300, 0.9250] } },
 };

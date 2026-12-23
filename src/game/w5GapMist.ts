@@ -26,8 +26,12 @@ export const GAP_MIST = {
   dark: 250,
   /** how much of what is behind it a full mist hides */
   a: 0.97,
-  /** the least width it takes to come down to a lower lip; a longer way down takes as wide as it is deep, where the gap has the room */
-  slope: 120, steep: 0.7,
+  /** the least width it takes to come down to a lower lip, and the most it ever falls for its way (about 20 degrees: at 45 it stood as a dark wedge
+   *  with a straight side, 5-9's doors) */
+  slope: 120, steep: 0.36,
+  /** how far over the lower lip it may come, a share of the gap's width: up a high bank's side it stops there, and lies level. Lips less than `step`
+   *  apart meet whatever the gap's width, but for one narrower than that (`near` of it) */
+  over: 0.2, step: 60, near: 0.7,
   /** never begun more than this over the lower lip (a cliff's foot is not a lip he steps off) */
   rise: 300,
   /** a gap narrower than this is a crack */
@@ -104,14 +108,15 @@ export function openDrops(platforms: readonly Platform[], foot: number): Drop[] 
 }
 
 /** its line over a gap with him at `x`: [x, y] from lip to lip. At each lip it lies at that lip's height; between them level with the lip on HIS side, on
- *  toward the other's as he crosses (never GAP_MIST.rise over the lower), and it comes to that aslant. Where one lip drops steeper than GAP_MIST.steep
- *  of the gap's width, it lies level with the lower: aslant there it stood as a pale shaft of light across the drop (5-1 upright, 57 s) */
+ *  toward the other's as he crosses (never GAP_MIST.rise over the lower), and it comes to that aslant, gently. A lip high over
+ *  the other it never climbs to (GAP_MIST.over): all that way aslant it stood as a pale shaft of light (5-1 upright, 57 s) or a dark wedge (5-9's
+ *  doors), and level with the low lip it left the painted moss bare under the high one, like a floor */
 export function mistLine(g: Pick<Drop, 'x0' | 'x1' | 'yl' | 'yr'>, x: number): Array<[number, number]> {
-  const cap = Math.max(g.yl, g.yr) - GAP_MIST.rise, yl = Math.max(g.yl, cap), yr = Math.max(g.yr, cap), wide = g.x1 - g.x0;
+  const wide = g.x1 - g.x0, over = Math.min(GAP_MIST.rise, Math.max(Math.min(GAP_MIST.step, GAP_MIST.near * wide), GAP_MIST.over * wide));
+  const cap = Math.max(g.yl, g.yr) - over, yl = Math.max(g.yl, cap), yr = Math.max(g.yr, cap);
   const mid = yl + (yr - yl) * Math.min(1, Math.max(0, (x - g.x0) / wide));
-  const run = (y: number) => (Math.abs(mid - y) < 0.01 ? 0 : Math.max(GAP_MIST.slope, Math.abs(mid - y)));
+  const run = (y: number) => (Math.abs(mid - y) < 0.01 ? 0 : Math.max(GAP_MIST.slope, Math.abs(mid - y) / GAP_MIST.steep));
   const l = run(yl), r = run(yr), fit = Math.min(1, wide / (l + r || 1)), a = g.x0 + l * fit, b = g.x1 - r * fit;
-  if (Math.abs(g.yl - g.yr) > GAP_MIST.steep * wide) return [[g.x0, Math.max(g.yl, g.yr)], [g.x1, Math.max(g.yl, g.yr)]];
   const line: Array<[number, number]> = [[g.x0, yl]];
   if (l && a < g.x1 - 0.5) line.push([a, mid]);
   if (r && b > g.x0 + 0.5 && b - line[line.length - 1][0] > 0.5) line.push([b, mid]);

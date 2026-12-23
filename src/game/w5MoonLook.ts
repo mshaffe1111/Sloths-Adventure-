@@ -14,6 +14,7 @@ import { NIGHT_ART } from './meecaNightData.ts';
 import { trackAtlas } from './atlasLoader.ts';
 import { w5ArtReady, drawW5, drawW5Box } from './w5Art.ts';
 import { fillTile, groundSheetImage, SOIL_TILE, warmGround } from './groundPaint.ts';
+import { drawHungSilk } from './hungSilk.ts';
 import { barkAt } from './w5LightLook.ts';
 import type { LightStop } from './w5LightRow.ts';
 import { FOLLOW5, followDir, MOON5, MOON5_STEP, type Moon, type MoonStep, type W5Moon } from './w5Moon.ts';
@@ -243,6 +244,8 @@ export const MOON_ART = {
   bark: { w: 104, h: 300, ax: 52, ay: 14, ready: () => w5ArtReady(), make: (c, w, h, bark) => { trunkLong(c, w, h); inLight(c, w, h, bark, 0.5); } },
   /** the same over a drop: it never ends in mid-air (ENG-W5JOIN's note, 12-22), it goes down past the screen's bottom, into the pit's dark */
   barkDeep: { w: 104, h: 1100, ax: 52, ay: 14, ready: () => w5ArtReady(), make: (c, w, h, bark) => { trunkLong(c, w, h); inLight(c, w, h, bark, 0.5); intoDark(c, w, h, 130, 560); } },
+  /** the same where another room lies under the drop: a whole stump with its own foot, hung on two threads (post) */
+  barkHung: { w: 124, h: 190, ax: 60, ay: 14, ready: () => w5ArtReady(), make: (c, w, h, bark) => { drawW5(c, 'trunkB', w / 2, h, w); inLight(c, w, h, bark, 0.5); } },
   barkLit: { w: 104, h: 120, ax: 52, ay: 14, ready: () => w5ArtReady(), make: (c, w, h, bark) => { trunkTop(c, w, h); inLight(c, w, h, bark, 0.3, 0.7); tone(c, w, h, 'rgba(190, 206, 255, 0.12)'); footFade(c, w, h, h * 0.22); } },
   /** where she stood: World 5's own soil showing through the moss, trodden pale, its edge soft (from the ground's painted sheet) */
   worn: { w: 210, h: 34, ax: 105, ay: 13, ready: () => warmGround(5) && !!groundSheetImage(5), make: (c, w, h) => {
@@ -366,16 +369,26 @@ function stepOrder(m: Moon): number[] {
   }
   return o;
 }
-/** a step's post: rooted on the ground under it, or, with none, down into the dark */
+/** a step's post: rooted on the ground under it; with none, hung on silk where rooms lie one over another, and else down into the dark */
 function post(ctx: Ctx, run: W5Moon, q: MoonStep, a: number, kx: number, bark: string | null): void {
-  const foot = run.ground.get(q);
-  if (foot === undefined) return put(ctx, 'barkDeep', q.x, q.y, a, kx, 1, undefined, bark);
-  const cv = a > 0.01 ? rooted(Math.round(foot + 5 - q.y), bark) : null, was = ctx.globalAlpha;
+  const foot = run.ground.get(q), was = ctx.globalAlpha;
+  if (foot === undefined) {
+    const n = hungOrDeep(run);
+    put(ctx, n, q.x, q.y, a, kx, 1, undefined, bark);
+    if (n !== 'barkHung' || a <= 0.01) return;
+    ctx.save();
+    ctx.globalAlpha *= Math.min(1, a);
+    drawHungSilk(ctx, { x: q.x - 41, y: q.y + 44, width: 82, height: 20 }, q.y - 900);
+    ctx.restore();
+    return;
+  }
+  const cv = a > 0.01 ? rooted(Math.round(foot + 5 - q.y), bark) : null;
   if (!cv) return;
   ctx.globalAlpha = was * Math.min(1, a);
   ctx.drawImage(cv, q.x - (POST.pic / 2) * kx, q.y - MOON_ART.bark.ay, POST.pic * kx, cv.height / 2);
   ctx.globalAlpha = was;
 }
+const hungOrDeep = (run: W5Moon): MoonArt => (run.stacked ? 'barkHung' : 'barkDeep');
 /** every post made in its light, and drawn once (its upload too), with the first frame drawn once the bark is in: that one is under the loading card
  *  (stageReady.ts), so none is made in play */
 const warmed = new WeakSet<W5Moon>();
@@ -385,7 +398,7 @@ function warmPosts(ctx: Ctx, run: W5Moon, light: readonly LightStop[] | undefine
   const done = new Set<string>();
   for (const m of run.moons) for (const q of m.steps) {
     if (q.bark === undefined) continue;
-    const n = m.follow ? 'barkLit' : 'barkDeep', bark = barkAt(light, q.x), foot = m.follow ? undefined : run.ground.get(q), h = foot === undefined ? 0 : Math.round(foot + 5 - q.y), key = `${foot === undefined ? n : h}|${bark}`;
+    const n = m.follow ? 'barkLit' : hungOrDeep(run), bark = barkAt(light, q.x), foot = m.follow ? undefined : run.ground.get(q), h = foot === undefined ? 0 : Math.round(foot + 5 - q.y), key = `${foot === undefined ? n : h}|${bark}`;
     if (done.has(key)) continue;
     done.add(key);
     const cv = foot === undefined ? art(n, bark) : rooted(h, bark);
