@@ -1,0 +1,68 @@
+# ENG-W8WALK: the sleepwalk, the end without a door, and the two skies (12-23)
+
+Built by DIRECT-59 on t-direct-59, game code at 996b0e2b3b2be95fdd0542ff65f4168b11603f4d. No level yet: a toy row, gray (`?fixture=walk`, and a page of
+its own) and in World 8's paint (`?fixture=skies`). The lead has played the page and accepted the walk and the end. CHECKED = I ran it or looked at it.
+
+**Play it:** `python3 tools/testlink/build.py --toy walk`, serve `tools/testlink/dist-toy-walk/`. In paint: the dev server, `/?fixture=skies`.
+
+## Worst first
+1. **No child has played it.** Whether one sees that a thumb hops him is open. My late hands miss 0.47 times a play on Normal (child), 0 on Easy; their
+   habits are guesses.
+2. **The level bots cannot walk the road.** Their rule is written: `bots-rule.md`.
+3. **The slow phone is a slowed-down container,** a quarter of its speed, not a phone. It is good for comparing one frame with its neighbours, not for
+   absolute times.
+4. **The card stays up 1 to 2 s longer on that phone** (about 5 s before, 6 to 7 s now): it waits for the night as well. A phone whose line is so slow that
+   the night is not in after that wait still pays for it as he falls asleep, up to 1 s of standing still in the dark. Not cured.
+5. **The sounds are not heard by me;** his walk with shut eyes, the tree and the two on the limb are stand-ins. In the paint, tree and Dot's double are still flat.
+6. A new player's card says "Tap here when you've read it. I'll wait!" and at the end hers goes by itself after 4 s. By 8-1 he has learned the tap, so he
+   should not see that line there. Seen only on an empty save.
+
+## The two skies
+| | CHECKED |
+|---|---|
+| What | awake `w8sunset`, asleep `w8night`; they change places in one frame while the picture is dark, both ways; at the top the night stays |
+| The frame of the change, 1x | 2 to 19 ms of drawing, as the frames before it; no frame dropped |
+| The same at a quarter of the speed | 6 to 57 ms, as the frames before it. The frame AFTER it took longer twice (36 beside 6 upright, 27 beside 10 sideways) |
+| Memory, the cut strips | upright 98 MB for both, sideways 56. One sky upright is 49 |
+| Never a third set | a late one of the same world is let go at once |
+
+**What the slow phone found.** The first time he fell asleep the game stood still for 1.0 to 1.1 s, and the night came in late, in the light. World 8's own set, asked
+for by the general preload, landed last and pushed the night out with all its strips, since only two sets of a world are kept. **I first blamed something else** (that I had
+cut the night at one size only, to save 22 MB), wrote it into the code, and the next measurement showed the same stand-still. The false comment is out. `slow-phone.txt`
+holds before and after.
+
+**For whoever lays 8-1:** its row in `stageBackdrops.ts` says `w8dawn`; it must say `w8sunset`, or a third set is loaded and thrown away at every start.
+
+## The lead's four, 2:31 PM
+| Asked | Done |
+|---|---|
+| "I walked." must be his | CHECKED in the whole game: his own card, orange, his name. Her question goes by itself after 4 s; before that the answer would have come after the end |
+| Next level and petals, seen | CHECKED with the row standing in for 8-1 on the page only: petals 2/2, "Next stage 8-2", tapped, 8-2 opens, both ways up (`card-petals-and-next.jpg`) |
+| The bots' rule in ten lines | `bots-rule.md` |
+| Sideways the whole tree as he wakes | CHECKED, and upright too |
+
+## The engine lines for ENG-W6A to read, one commit each
+| Commit | What |
+|---|---|
+| 7a67921631110cf6094f0b3f29a01fc6b7af5d4f | a level may end by itself |
+| 78c0f854a33d25732e0d0204f080516b11a0e316 | a piece's line may be Pokey's |
+| 3a7379ea89637a61df221404416a727b49d08075 | a framed box may say where its foot stands upright |
+| 093a612fca677950d5e77d831c7de8ac97fe8b47 | the two skies (engine, scenery, backdrops, the card's wait) |
+| in c163e23f772e92a35b1308e889b21994d26f6fdc | a piece may place him, and says he dreams. Not yet a commit of its own: I cut it out at the join |
+
+## Checks
+| Check | Result |
+|---|---|
+| Own tests | 64 of 64: the walk 16, the skies 5, the bloom 43 |
+| Planted faults | 33 of 33 red (18 on the walk, `planted.txt`; 15 on the skies and the end, `planted-skies.txt`) |
+| The lock against 9c81fa891c | 816 of 816 builds, 102 of 102 stages unchanged, on 996b0e2b3b |
+| Hands | 600 of 600 plays to the top (`hand.txt`), run before the skies; the walk itself has not changed since |
+| The built page by real touches | to the end both ways up, Normal, one miss at the third hole, no page error; on 996b0e2b3b |
+| tsc, generality | PASS |
+| The whole test set | running as this is written; the result goes to the lead |
+| NOT RUN | drawcheck, paintcheck, clipcheck: no live level changed. They belong to the join |
+
+## Learned
+- **Measure on the slow phone before leaning on it.** At full speed the skies looked perfect; the fault showed only at a quarter of the speed.
+- **A cause is a guess until the cure moves the number.** Say which number it should move before writing it down.
+- **Look at the end in the whole game, not on the toy's page.** The page has no Dot: the answer that never came was invisible there.
