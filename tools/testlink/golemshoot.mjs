@@ -61,10 +61,10 @@ const shoot = async ([name, width, height]) => {
   await tap(); await wait(450); await tap(); await wait(400); await walk(-60, 380); await wait(200); await tap(); await wait(2900);
   await walk(70, 1500); await wait(200); await down(); await move(0, -60); await wait(700); await up(); await wait(900); await down(); await move(0, 60); await wait(900); await up(); await wait(900); await walk(-70, 450); await wait(2400);
   for (let k = 0; k < 3; k++) { await hop(-60); await wait(620); }
-  await walk(60, 700); await wait(3600);
+  await walk(60, 700); await wait(1500); await tap(); await wait(420); await tap(); await wait(420); await tap(); await wait(3400);
   on = false; await frames;
   if (film) {
-    const b = path.join(out, `golem-${name}`);
+    const b = path.join(out, `golem-${name}${off ? '-off' : ''}`);
     fs.writeFileSync(`${b}.webm`, Buffer.from(await page.evaluate(() => window.__cut()), 'base64'));
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', `${b}.webm`, '-r', '30', '-c:v', 'libx264', '-crf', '23', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', `${b}.mp4`]);
     fs.unlinkSync(`${b}.webm`);
