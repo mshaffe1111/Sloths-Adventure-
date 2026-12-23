@@ -77,7 +77,8 @@ function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
   // 3 BE STILL: the dock, the sleepy one, and one who is awake
   beat('3 be still', 1990, 3040, {
     floors: [ground(2050, 2680, 110), ground(2680, 3040, 50, false, true)],
-    lunch: [{ x0: 2380, x1: 2960, floor: up(110), at: [2270], otters: [{ x: 2490, sleepy: true }, { x: 2800, floor: up(50) }] }],
+    // (the sleepy one well past where he is at the first look: his own basket must not hide him from an upright phone)
+    lunch: [{ x0: 2410, x1: 2960, floor: up(110), at: [2270], otters: [{ x: 2610, sleepy: true }, { x: 2800, floor: up(50) }] }],
     says: [
       { x: 2210, text: LINES_65.still, teach: true, warn: true, does: 'still', on: BASKET_IN, passX: 4980 },
       { x: 2210, text: LINES_65.lunch, story: 'Pokey', on: BASKET_LOOKED, passX: 4980 },
@@ -169,9 +170,9 @@ function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
   // THE PLACES: mooring posts and reeds along the dock and the line, braided roots behind the hops; nothing in them touches him
   const braid = (x: number, w: number, flip = false): Pic => ({ n: 'root-arch', x, b: up(-26), w, flip }), reeds = (x: number, w: number, flip = false): Pic => ({ n: 'cattails', x, b: up(-8), w, flip }), mooring = (x: number, u: number): Pic => ({ n: 'mooring-post', x, b: up(u), w: 74 });
   const put = (name: string, ...pics: Pic[]) => { const w = beats.find((b) => b.name.startsWith(name))!.water![0] as { dress?: readonly Pic[] }; w.dress = [...(w.dress ?? []), ...pics]; };
-  put('1', reeds(640, 100), braid(980, 520), reeds(1300, 110, true), braid(1530, 560, true));
-  put('3b', braid(3340, 560), reeds(3600, 100, true)); put('4b', braid(5310, 600, true)); put('5', reeds(6240, 100), reeds(7100, 100, true), mooring(5790, 90)); put('6b', braid(9690, 480));
-  put('7 ', mooring(10220, 60), reeds(10990, 110)); put('7b', braid(11520, 460, true)); put('8', mooring(B + 460, 60), reeds(E + 320, 90));
+  put('1', reeds(640, 100), braid(980, 520), reeds(1300, 110, true));
+  put('3b', reeds(3110, 90), reeds(3600, 100, true)); put('4b', reeds(5060, 90)); put('5', reeds(6240, 100), reeds(7100, 100, true), mooring(5790, 90));
+  put('7 ', mooring(10220, 60), reeds(10990, 110)); put('8', mooring(B + 460, 60), reeds(E + 320, 90));
   // (the boughs grow: stilts from each one's underside down to what stands under it)
   const every = beats.flatMap((b) => b.floors ?? []);
   for (const b of beats) for (const f of (b.floors ?? []).filter((q) => q.thin)) {

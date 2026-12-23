@@ -76,7 +76,7 @@ test('the crux: in the last third, a flag right before it, the line, a gap, the 
 
 test('ONE BREATH: two otters, both on an upright screen, the shortest time between looks a row may have; from each basket the next one is a single hop', () => {
   for (const s of SETTINGS) {
-    const w = all(s, 'lunch')[4];
+    const w = all(s, 'lunch')[5];
     assert.equal(w.otters.length, 2);
     assert.ok(w.otters[1].x - w.otters[0].x < PORTRAIT_VIEW_W * 0.7, 'both in view');
     if (s === 'normal') assert.equal(w.free, Math.min(...all(s, 'lunch').map((q) => q.free ?? 9)), 'nowhere shorter');
