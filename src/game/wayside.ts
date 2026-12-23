@@ -33,10 +33,10 @@ export type WayFlag = 'L' | 'H' | 'I' | 'J' | 'K' | 'M' | 'N' | 'P' | 'F';
 export type HurtThing = 'tea';
 /** a thing a line may name where the level lays it (HurtWay.where), read from the level's own pieces */
 export type LaidThing = 'web' | 'cake';
-export function laidThings(w5: { web?: unknown; sheets?: readonly unknown[]; cocoons?: readonly unknown[]; cakes?: readonly unknown[]; feast?: unknown } | undefined): LaidThing[] {
+export function laidThings(w5: { web?: unknown; feast?: unknown } | undefined): LaidThing[] {
   const out: LaidThing[] = [];
-  if (w5?.web || w5?.sheets?.length || w5?.cocoons?.length) out.push('web');
-  if (w5?.cakes?.length || w5?.feast) out.push('cake');
+  if (w5?.web) out.push('web');
+  if (w5?.feast) out.push('cake');
   return out;
 }
 /** the asides after a fall: a world's pool in its order (WorldWay.each); one a stage: H */

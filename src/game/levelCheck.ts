@@ -1652,9 +1652,7 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
   const count = (f: (t: string) => boolean) => stage.collectibles.filter((c) => f(c.type)).length;
   const need = cfg.targetCount;
   if (cfg.objectiveType === 'harvest' && count((t) => t === 'flower' || t === 'leaf') < need) errors.push('not enough flowers/leaves for the quota');
-  // (5-5: a creature wrapped in a cocoon counts as one to free, w5Play.ts; its stage test checks each hangs where a standing punch lands)
-  const cocoons = (stage as { proto?: { w5?: { cocoons?: unknown[] } } }).proto?.w5?.cocoons?.length ?? 0;
-  if (cfg.objectiveType === 'rescue' && count((t) => t === 'cage') + cocoons < need) errors.push('not enough cages for the quota');
+  if (cfg.objectiveType === 'rescue' && count((t) => t === 'cage') < need) errors.push('not enough cages for the quota');
   if (cfg.objectiveType === 'relic_hunt' && count((t) => t === 'relic') < need) errors.push('not enough relics for the quota');
   // (a purge or gauntlet whose goal counts petals (goals.ts goalCountsPetals: 1-9) holds the animals its sockets lay: its goal is her
   //  petals, never a count of animals beaten; BUILD-19)
@@ -1725,6 +1723,7 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
     return (hopsMemo = h);
   };
   const windRead: WindLaneRead[] = [];
+  const carriesLight = !!(stage as { proto?: { lantern?: unknown } }).proto?.lantern;
 
   // zones (Worlds 3 and 4): a rhythm that can always be waited out, a hop that is possible in either state, nothing hostile or
   // risky standing inside one
@@ -1755,6 +1754,8 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
         const y = (lip.y + solids[i].y) / 2;
         if (solids[i].x + solids[i].width > reach) { reach = solids[i].x + solids[i].width; lip = solids[i]; }
         if (gap <= 24) continue;
+        // (a stage with a carried light, the jar of the lantern run (protoStage.ts ProtoExtras.lantern): the light is where he is)
+        if (carriesLight) continue;
         if ((z.lights ?? []).some((l) => Math.abs(l.x - mid) <= 120 && l.r >= 150)) continue;
         if (beadRooms().some((b) => mid >= b.box.x0 && mid <= b.box.x1 && y >= b.box.y0 && y <= b.box.y1 && b.lights(mid, y))) continue;
         errors.push(`${at}: a ${Math.round(gap)}px gap at x=${Math.round(mid)} has no light on it`);
@@ -1788,7 +1789,8 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
     for (const e of keepsClear(z) ? stage.enemies : []) {
       if (e.x > z.x0 - 30 && e.x < z.x1 + 30 && e.y > (isDamaging(z) ? z.baseY - 150 : z.top) && e.y < z.bottom + 60) errors.push(`enemy #${e.id} stands inside the ${at}`);
     }
-    for (const c of keepsClear(z) ? stage.checkpoints ?? [] : []) {
+    // (a flag in the dark cannot be seen, but on a stage with a carried light: it is lit as he comes to it)
+    for (const c of keepsClear(z) && !(z.kind === 'dark' && carriesLight) ? stage.checkpoints ?? [] : []) {
       if (c.x > z.x0 && c.x < z.x1 && c.y > z.top && c.y < z.bottom) errors.push(`a checkpoint flag stands inside the ${at}`);
     }
     // every gap the zone covers: a plain jump must cross it, and a headwind must still leave the double jump a way over

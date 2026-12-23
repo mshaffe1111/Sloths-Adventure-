@@ -56,9 +56,9 @@ test('stripInk: every shipped strip has its row, measured on the picture as it i
   assert.deepEqual(old, [], 'changed since they were measured');
 });
 
-test("stripInk: a set's strips are made ready one at a time, a frame of play between each, and never measured in play", () => {
+test("stripInk: strips to be unpacked where they load are made ready one at a time, a frame of play between each; none is measured in play", () => {
   const src = fs.readFileSync(new URL('./paintedBackdrops.ts', import.meta.url), 'utf8');
   assert.equal(src.match(/readyInTurn\(/g)?.length, 4, 'its one maker, and the sets, the canopies and the reveals');
   assert.ok(!/measureInk/.test(src), 'no strip is measured where it loads');
-  assert.match(src, /if \(i\) await new Promise<void>\(\(r\) => \{ setTimeout\(r, STRIP_TURN_MS\); \}\);/);
+  assert.match(src, /if \(!aside && !first\) await new Promise<void>\(\(r\) => \{ setTimeout\(r, STRIP_TURN_MS\); \}\);/);
 });

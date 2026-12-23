@@ -1,5 +1,5 @@
 // A hurt floor any world can lay (packet E12 item 2, D43): a place marked `hurt`; WHAT the floor is comes from the world's manifest row
-// `hurtFloor`. Proven on a STUB kit that is not World 1's (World 5's kit with its own row, another lesson name and depth, every pit place
+// `hurtFloor`. Proven on a STUB kit that is not World 1's (7-9's kit with its own row, another lesson name and depth, every pit place
 // marked `hurt`): the roll lays the floor at that depth with no climb-out, the real engine takes a heart on Normal and none on Easy, the
 // drop is typed as a heart fall with its own look, and the same kit with the row removed fails by name. Nothing shipped lays one yet.
 //   npx tsx --test src/game/gen2/hurtFloor.test.ts
@@ -12,24 +12,24 @@ import { dropVerdicts, judgeRoll } from './verdicts.ts';
 import type { Judged11 } from './verdicts.ts';
 import { PROMISES_11 } from './promises11.ts';
 import { GEN2_STAGES } from './game.ts';
-import { w5Kit } from './worlds/w5.ts';
+import { generateAllLevels } from '../worldsData.ts';
 import { w1World } from './worlds/w1.ts';
-import { GARDEN, GARDEN_CONFIG, plantGarden } from '../../../tools/inspect/gardenToy.ts';
 import { validateStage } from '../levelCheck.ts';
 import { RealPlay } from '../realPlay.ts';
 import { setDifficulty } from '../difficulty.ts';
 import type { Gen2Stage, WorldKit } from './types.ts';
 import type { Drop } from './verdicts.types.ts';
 
-// (5-7, then 5-9, until each went direct, 12-22: any stage World 5's kit builds will do, so the garden toy)
-const STAGE = GARDEN;
-plantGarden();
+// (5-7, 5-9, then a toy of World 5's old kit, until that kit went, 12-23: any rolled stage with soft pits will do)
+const STAGE = '7-9';
 const ROW = { lesson: 'spikes', art: 'stub-spike', depth: [120, 130] as [number, number], clearStart: 900 };
-const cfg = GARDEN_CONFIG;
+const cfg = generateAllLevels().find((c) => c.id === STAGE)!;
+/** the stage's own kit, as the game builds it */
+const ownKit = GEN2_STAGES[STAGE].kit;
 
-/** World 5's kit with every `pit` place marked `hurt`, and (unless `row` is false) its own hurtFloor row */
+/** the stage's kit with every `pit` place marked `hurt`, and (unless `row` is false) its own hurtFloor row */
 function stubKit(row = true): WorldKit {
-  const k = w5Kit(7);
+  const k = ownKit('normal');
   const sections = k.manifest.sections.map((s) => ({ ...s, pieces: s.pieces.map((p) => (p.place.kind === 'pit' ? { ...p, place: { ...p.place, hurt: true } } : p)) }));
   return { ...k, manifest: { ...k.manifest, sections, ...(row ? { hurtFloor: ROW } : {}) } };
 }
@@ -71,7 +71,7 @@ for (const setting of ['normal', 'easy'] as const) {
 }
 
 test('without the mark the same kit lays its pits as today (a floor and steps out, no hurt line); with the mark and NO row the roll fails by name', () => {
-  const base = buildGen2Stage({ config: cfg, kit: w5Kit(7), seed: SEED, difficulty: 'normal' });
+  const base = buildGen2Stage({ config: cfg, kit: ownKit('normal'), seed: SEED, difficulty: 'normal' });
   assert.equal(hollows(base).length, 0);
   assert.ok(!base.platforms.some((p) => p.pit === 'hurt'));
   assert.throws(() => build('normal', stubKit(false)), /lays a hurt place and the world's manifest has no hurtFloor row/);
@@ -154,13 +154,16 @@ test("hazard.untaught reads the world's own lesson name off the built stage: the
   assert.match(lines[0], /before the 'spikes' lesson has shown it \(no showing piece is laid\)/);
   // (the same kit, each section that holds a hurt place now teaching the lesson, its take-off bank keyed `show`)
   const k = stubKit();
-  const teach = (s: (typeof k.manifest.sections)[number]) => (s.pieces.some((p) => (p.place as { hurt?: boolean }).hurt) ? { ...(JSON.parse(JSON.stringify(s).replaceAll('"near"', '"show"')) as typeof s), teaches: ROW.lesson } : s);
+  const teach = (s: (typeof k.manifest.sections)[number]) => {
+    const place = s.pieces.map((p) => p.place as { hurt?: boolean; after?: string }).find((p) => p.hurt);
+    return place ? { ...(JSON.parse(JSON.stringify(s).replaceAll(`"${place.after}"`, '"show"')) as typeof s), teaches: ROW.lesson } : s;
+  };
   const taught = build('normal', { ...k, manifest: { ...k.manifest, sections: k.manifest.sections.map(teach) } });
   const first = hollows(taught)[0];
   assert.equal(taught.gen2.hurt?.shown, first.x0, "the showing piece ends where the lesson's own hollow begins");
   const after = PROMISES_11.find((p) => p.id === 'hazard.untaught')!.judge({ stageId: STAGE, setting: 'normal', policy: 'per-gap', drops: dropsOf(taught), asks: [], built: taught } as never);
   assert.deepEqual(after.map((v) => v.line).filter((l) => /lesson/.test(l)), [], 'taught: no hollow comes before its showing piece');
-  assert.equal(build('normal', w5Kit(7)).gen2.hurt, undefined, 'a stage with no hurt floor carries nothing');
+  assert.equal(build('normal', ownKit('normal')).gen2.hurt, undefined, 'a stage with no hurt floor carries nothing');
 });
 
 test('the level check never stands him on a hurt floor: a hollow too wide to jump is not crossed by way of its floor (planted)', () => {
@@ -351,7 +354,7 @@ test('the put-back: on a ledge with a mushroom he is put back short of the mushr
 
 test("the pit painter is the world's data (INT-E): World 1's kit carries it, so dropsOf draws its thorn bed and pits; a world with none paints nothing", () => {
   assert.equal(w1World().manifest.pitPainter, 'w1Pits', 'w1World() copies its manifest field by field: the painter must be among them');
-  assert.equal(w5Kit(7).manifest.pitPainter, undefined);
+  assert.equal(ownKit('normal').manifest.pitPainter, undefined);
 });
 
 test('general by data: no engine line says what the floor IS (the grep, counted against the base)', () => {

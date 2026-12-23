@@ -1,5 +1,49 @@
 # DIRECT-57: 5-7 "Just for a Minute"
 
+**State, 12-23, 1:21 AM ET: stopped for the night at a clean point.** 5-7 is one great tree now, all eleven storeys; the lead accepted the look at `ee1fd22d4`. The version to take is `eb2dc1b1fef39239895dedb1c43a79aff0d2a6f4` (J7 and ENG-LIGHT's height inside). J7.1 has `3f1e67360`, which is red on Easy's reach test; `eb2dc1b1f` cures that. Everything under "Before the tree" is older.
+
+## What is left, worst first
+1. **The vine at the last leaps is a trap for a real hand.** It ends right at the take-off edge of the top bough (x 2114), so a flick up to jump catches the vine and throws him back. My human hand (300 crossings each): an ordinary hand falls **52%**, a child **68%**, a sure hand 0%. The bots never showed it.
+   With the vine 80 px back from the edge, an ordinary hand falls **0%** and a child about **15%**. But the vine had also been helping the bots over that leap: without it, on seeds 1-12, one kid play did not get home and three plays were put past a spot. So the change is NOT in the level. It is `top-vine.patch`, ready to apply, with a wider first landing and a lamp at the vine's foot.
+2. **Normal is too easy.** Median tries lost: kid 1, adult 0; the lead wants 3 to 5, and 1 to 2. An ordinary hand loses nothing on either row of singing leaves (0 of 300 and 1 of 300; a child 1% and 2%).
+   **Proposal, one place: the three last leaps under the moon.** Apply the patch first, then make the middle bough something that moves: one singing leaf that opens and shuts, on the crux's own beat. Aim: an ordinary hand falls 35 to 50% of crossings (about one try), a child about 70% (two to three). The rest bough under it and its vine bring him back. These are aims, not measurements.
+3. **The grown-up stays over 15 s at one place in 3 of 12 Normal plays** (worst 17 s, x 2351, storey 9's end).
+4. **Frame time upright is 1.25x 4-3's middle frame; the bar is 1.2x.** Sideways 0.84x. Measured on a shortened road (1,000 frames, before the last two commits): the full walk did not finish in 9 minutes.
+5. **The far trees behind the start are flat black** (stills `normal-side-00111`, `normal-up-00113`). They are painted so in `w5twi1-far.webp`: a fifth of that picture is near black. Not this level's: the light row or the picture.
+6. **Not run:** seeds 13 to 40, the lock, clipcheck, the build check. The whole suite ran out of time after 1,728 passes; its one failure, `animalsGo.test.ts` b, is the same on J7 without this level.
+7. **Not checked place by place:** that upright, from every resting place, the next foothold is in view.
+
+## The tree (12-22 night)
+| What | Where |
+|---|---|
+| the limbs: bark laid along a line, thick at the root, thin at the tip, moss where he walks | `src/game/limbArt.ts` |
+| the rows and their check: a limb grows from trunk, limb or ground; moss always has a floor; a limb floor always has a limb | `src/game/limbLine.ts`, `limbLine.test.ts` |
+| the paint, 27 KB, cut from the great tree's own bark and the painted log's moss (no new paint, no Hugging Face) | `src/assets/w5tree/w5-limbkit.webp`, `tools/art/w5/limbkit.py` |
+| how the tree grows: one rule makes every storey's limbs from its floors | `level57.ts` (`grow`, `twigs`, `steps`, `hangs`) |
+| Easy's 8.4 s run gone: the trolley again on storey 9; storey 5's first road shorter; a lamp at every turn | `level57.ts` |
+
+| Checked on `eb2dc1b1f` | Result |
+|---|---|
+| adult Normal and kid Easy on the built page, both shapes | door reached, 0 hearts, 0 drift, all four |
+| level tests and limb tests; types; level check; reach tests for 5-7 | 15 of 15; clean; true on both settings; 2 of 2 |
+| bots, seeds 1-12, all tiers (`logs/bots-1223.txt`, ENG-WATCH3's counter) | all home, nobody put past; crux at 82%, 1.8 s after its flag; Easy passes every bar |
+
+| Checked a few commits earlier | Result |
+|---|---|
+| drawcheck on 5-7 (`3f1e67360`) | PASS, both shapes |
+| memory held by the limbs, at 12 places | at most 25.6 MB; 63 MB if every one were held |
+| what the limbs add to a frame, standing still | about 3 to 17 ms in the headless renderer; it was 13 to 102 before they were smoothed 'low' |
+
+Stills: `look/before/`, `look/storey2/` (the first storey, before and after), `look/after/` (whole plays at `9c97e74e4`, before the plainer twigs; and `whole-tree-map.jpg`, a drawing aid).
+
+## Learned
+- Floors as loose logs can never look like a tree. Grow the thing first, by one rule, and let the check refuse a floor with nothing under it.
+- One storey shown and accepted before the other ten: the other ten then took about 40 minutes.
+- Bots do not find a vine that catches a hand at an edge. Proposed rule: no climb's top within 60 px of a take-off edge. A scan of 5-7 shows this is the only one on the way across a leap; storey 8's high road has one 24 px from its end.
+- A drawing cost is measured with the piece on and off at a standstill. That found the smoothing in minutes; the walk alone did not.
+
+# Before the tree
+
 **State, 12-22, 6:03 PM ET: paused at the lead's word, at a safe point.** This commit is IN WORK, not for a release: 5-7 on J6.1 (`d314d640e`) with the crux moved into the last third. The version accepted for J6.1 is `a6a60c8f63f16fc12b48096461544df7413732ee`.
 
 ## The crux in the last third (the lead, 5:40 PM)
