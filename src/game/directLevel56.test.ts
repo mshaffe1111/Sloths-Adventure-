@@ -164,6 +164,29 @@ test("a ledge that needs Dot or the flower: with the drawer in, the cloth gone o
   });
 });
 
+test('no ledge can be leapt from a tablecloth: from the TOP of the cloth before it (72 px up), every take-off, second jump and leaf, both settings; and the flower stands close enough to its ledge to throw him up it (LOOK-AGAIN, 12-22: every second grown-up skipped it)', () => {
+  for (const s of SETTINGS) {
+    const M = MARKS_56[s], ground = all(s, 'floors').filter((q) => !q.thin);
+    played(s, () => {
+      const tried: string[] = [];
+      for (const c of M.cloths) {
+        const led = ground.filter((q) => q.x0 > c.x1 && q.x0 - c.x1 < 700 && q.y < c.y - 200).sort((a, b) => a.x0 - b.x0)[0];
+        if (!led || ground.some((q) => q.x0 >= c.x1 && q.x0 < led.x0 && q.y < c.y)) continue;
+        tried.push(c.id);
+        for (const off of [90, 50, 25, 10, 3]) for (let gap = 6; gap <= 24; gap += 3) {
+          const at = leap(new RealPlay('5-6', 1), { x: Math.max(c.x0 + 20, c.x1 - off - 190), y: c.y - 72 }, c.x1 - off, gap, 170);
+          assert.ok(!(at.x > led.x0 - 25 && at.y < c.y - 180), `${s}: from the cloth ${c.id}, ${off} px before its end, the second jump ${gap} frames on: up on the ledge at ${led.x0}`);
+        }
+      }
+      assert.ok(['flowercloth', 'flower2cloth', 'long2'].every((q) => tried.includes(q)), `${s}: tried ${tried}`);
+      for (const f of M.flowers) {
+        const led = ground.filter((q) => q.x0 > f.x).sort((a, b) => a.x0 - b.x0)[0];
+        assert.ok(led.x0 - f.x <= 115, `${s}: the flower at ${f.x} stands ${led.x0 - f.x} px from its ledge`);
+      }
+    });
+  }
+});
+
 test("a ride IS the way (the lead, 12-22): with the trolley away, his best double jump with the leaf from the lip never lands on the far bank, both settings", () => {
   for (const s of SETTINGS) played(s, () => {
     for (const [n, g] of MARKS_56[s].rides.entries()) {
