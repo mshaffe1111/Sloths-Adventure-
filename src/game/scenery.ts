@@ -24,6 +24,7 @@ import { warmFloraArt, sceneryFlowers, paintShrub } from './paintedScenery.ts';
 import { isRich } from './rainforest.ts';
 import { drawHigh, dropHigh, highOf, highReady, type Climb } from './highBackdrop.ts';
 import { backdropStage, canopyFor, paintedFor, peekPainted, onPaintedReady, hasPainted, keepOnly, onSetGone, setFailed, setIn, fetchSets, setNamed, showNamed, FADE_IN_MS, type PaintedSet } from './paintedBackdrops.ts';
+import { skyHour } from './skyHours.ts'; // (ENG-W6A)
 import { w5Mood, type W5Mood } from './w5Backdrop.ts';
 import { passPart, risePart, seamAt, type LightMood } from './w5LightRow.ts';
 import { W5_SEAMS } from './w5SeamData.ts';
@@ -1446,6 +1447,9 @@ const POOL: Record<number, { light: boolean; a: number }> = {
 /** keyed weakly: every run rolls a fresh Look, and a strong Map here kept each old one (and its palette) alive for the whole session */
 const poolCache = new WeakMap<Look, { col: string; a: number }>();
 export function poolFor(look: Look, world: number): { col: string; a: number } {
+  // (a stage in an hour of its own: the hour's, skyHours.ts)
+  const hour = skyHour();
+  if (hour) return hour.pool;
   let p = poolCache.get(look);
   if (p) return p;
   const cfg = POOL[world] ?? POOL[1];
@@ -2154,8 +2158,11 @@ function sinkInDark(c: CanvasRenderingContext2D, cv: HTMLCanvasElement, bw: numb
   g.imageSmoothingQuality = 'high';
   g.drawImage(cv, 0, cv.height - n, bw, n, 0, 0, 1, 1);
   g.drawImage(t, 0, 0, 1, 1, 0, 0, 96, 32);
-  g.fillStyle = 'rgba(8, 5, 12, 0.72)';
+  const hour = skyHour();
+  g.fillStyle = hour ? hour.gray[2] : 'rgba(8, 5, 12, 0.72)';
+  g.globalAlpha = hour ? 0.8 : 1;
   g.fillRect(0, 0, 96, 32);
+  g.globalAlpha = 1;
   g.globalCompositeOperation = 'destination-in';
   g.drawImage(deepMask, 0, 0);
   c.globalCompositeOperation = 'source-atop';
@@ -2701,7 +2708,10 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
         stripUp = of ? upOf(of, setNamed(of)!) : null;
         drawStrip(ctx, set.mid, 'mid', 0.2, camX, vw, vh, ps, yo * 0.8);
         stripUp = null;
+        // (in an hour of its own the near strip goes down into the hour's dark water: high up, its last rows stood under it as a smeared bar, skyHours.ts)
+        stripDeep = !!skyHour();
         if (set.near) drawStrip(ctx, set.near, 'near', 0.42, camX, vw, vh, grown(world, 'near', ps), yo);
+        stripDeep = false;
         ctx.globalAlpha = 1;
       }
       if (cano && k > 0.01 && rk < 0.99) {
@@ -3153,6 +3163,7 @@ function renderWeather(ctx: CanvasRenderingContext2D, look: Look, world: number,
     }
     case 'fireflies':
     case 'spores': {
+      if (look.weather === 'fireflies' && skyHour() && !skyHour()!.flies) break;
       const list = getMotes(world, count);
       // (each mote from the copy of its glow nearest its size on the screen: PERFORMANCE-RULES.md §8.1, glow.ts)
       const copies = glowCopies(look.glow ?? '#fff6a0'), k = devScale(ctx);
