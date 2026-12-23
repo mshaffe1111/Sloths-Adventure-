@@ -54,10 +54,10 @@ export const SLEEP = {
   blink: 0.9,
   /** the bloom calls (opens and shuts once) from this many falls on, over this long (s) */
   calls: 3, call: 1.1,
-  /** down in the gap a row is for this long (s), and a few of its lights go back toward the bloom, slowly: this many, this fast while he stands
+  /** down in the gap a row is for this long (s; `after` a miss on its road), and a few of its lights go back toward the bloom, slowly: this many, this fast while he stands
    *  and while he comes along (px/s), never further ahead of him than `lead` while he stands and `ahead` while
    *  he walks (px, so an upright view holds them), and they stop at its rim */
-  down: 3, guides: 3, drift: 100, along: 400, lead: 72, ahead: 150,
+  down: 3, after: 1, guides: 3, drift: 100, along: 400, lead: 72, ahead: 150,
 } as const;
 
 /** one place the lights become: its middle and its top (world px) */

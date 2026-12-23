@@ -70,13 +70,17 @@ for (let hole = 1; hole < 5; hole++) test(`a miss at hole ${hole + 1}: set down 
   t.walking(); t.until(() => t.piece.walks[0]?.phase === 'sink', 30, hopper(t, 30, hole));
   let fast = 0, y = t.sim.p.y;
   t.until(() => !t.piece.walks[0], 5, () => { fast = Math.max(fast, (t.sim.p.y - y) / DT); y = t.sim.p.y; assert.ok(t.piece.dreams(), 'the picture holds all the way down'); });
-  assert.ok(fast < WALK.sink + 25, `${fast.toFixed(0)} px/s`);
+  assert.ok(fast > 100 && fast < 260, `${fast.toFixed(0)} px/s`);
   t.go(0.6);
   assert.equal(t.piece.dreams(), false, 'his eyes are open');
   assert.ok(t.sim.p.grounded && Math.abs(t.sim.p.y - 1000 - T.soft) < 2 || Math.abs(t.sim.p.y - 1000) < 80, `down at ${t.sim.p.y}`);
   assert.equal(t.sim.p.hp, hp);
+  // (the way back is never searched for: the bloom stands lit from the moment his eyes open, and three lights lead there within 2 s)
+  assert.ok(t.piece.beacon(0) > 0.3, 'the bloom is lit');
+  if (t.sim.p.y > 1040) { t.go(1.6); assert.equal(t.piece.guides?.at.length, 3, 'and lights go with him'); }
   Object.assign(t.sim.p, { x: T.bloom - 50, y: 1000, vx: 0, vy: 0 });
   t.go(4); assert.equal(t.piece.runs[0].phase, 'awake', 'not by himself');
+  assert.equal(t.piece.beacon(0), 0, 'and only till he is by it');
   t.hands.touchesDown = 1; t.tap(); t.go(0.2); t.hands.touchesDown = 0;
   t.walking();
 });
@@ -100,7 +104,7 @@ test('between two holes there is time to land and hop again', () => {
 });
 
 test('the whole road fits an upright picture and a sideways one', () => {
-  const t = toy(), xs = t.road.pts.map((q) => q.x), ys = t.road.pts.map((q) => q.y), box = { x0: Math.min(...xs) - 34, x1: 1030 + 58, y0: Math.min(...ys) - 100, y1: Math.max(...ys) + 40 };
+  const t = toy(), xs = t.road.pts.map((q) => q.x), ys = t.road.pts.map((q) => q.y), talk = t.piece.rows[0].walk!.talk!.x, box = { x0: Math.min(...xs) - 34, x1: Math.max(...xs, talk + 24) + 34, y0: Math.min(...ys) - 100, y1: Math.max(...ys) + 40 };
   // (and he is still a good size in it: never wider than half as much again as the usual view)
   const up = frameWide(440, 952, HUD_BAND.port, FOOT, box), side = frameWide(1168, 540, HUD_BAND.land, FOOT, box);
   assert.ok(Math.max(up, side) < Math.min(1.5, GIANT_FRAME.max), `upright ${up.toFixed(2)}, sideways ${side.toFixed(2)}`);

@@ -1,5 +1,5 @@
 /** the road he walks asleep (sleepWalk.ts), drawn: fireflies shoulder to shoulder, none where a hole is, sinking a little under his feet; GRAY STAND-IN */
-import { onRoad, type Road, type WalkRow, type WalkRun } from '../sleepWalk.ts';
+import { onRoad, WALK, type Road, type WalkRow, type WalkRun } from '../sleepWalk.ts';
 
 /** what the road winds round, always BEHIND it, its crown running out of the top of the picture; and the two on their limb. GRAY STAND-IN */
 export function drawRound(ctx: CanvasRenderingContext2D, l: WalkRow, dream: boolean, t: number) {
@@ -32,6 +32,8 @@ export function drawRound(ctx: CanvasRenderingContext2D, l: WalkRow, dream: bool
 const EVERY = 17;
 export function drawRoad(ctx: CanvasRenderingContext2D, r: Road, w: WalkRun, t: number, form: number, view: { x: number; w: number }) {
   const me = onRoad(r, w.s), sinking = w.phase === 'sink' || w.phase === 'down';
+  // (the hole he comes to next: the last light before it blinks, slowly, so the hole is seen by more than what is missing)
+  const next = w.phase === 'walk' || w.phase === 'look' ? r.holes.find((h) => w.s < (w.air >= 0 ? h.a : h.b - WALK.foot)) : undefined, last = next ? Math.floor((next.a - 0.01) / EVERY) * EVERY : -1, wink = 0.5 + 0.5 * Math.sin(t * 5.2);
   for (let s = 0; s <= r.len; s += EVERY) {
     if (r.holes.some((h) => s > h.a && s < h.b)) continue;
     const q = onRoad(r, s);
@@ -40,10 +42,11 @@ export function drawRoad(ctx: CanvasRenderingContext2D, r: Road, w: WalkRun, t: 
     const f = Math.max(0, Math.min(1, form * 2.2 - (s / r.len) * 1.2)), e = 1 - (1 - f) ** 3, far = 1 - e, a = s * 0.37;
     const near = w.air < 0 && !sinking && Math.abs(s - w.s) < 40 ? 1 - Math.abs(s - w.s) / 40 : 0;
     const x = q.x + far * 70 * Math.sin(a * 3.1), y = q.y + 5 + 2 * Math.sin(t * 1.9 + a) + near * 5 - far * (30 + 50 * Math.abs(Math.cos(a * 2.3)));
-    ctx.fillStyle = `rgba(255, 214, 120, ${(0.16 + 0.16 * near) * (0.4 + 0.6 * e)})`;
-    ctx.beginPath(); ctx.arc(x, y, 15 + 5 * near, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = `rgba(255, 248, 210, ${0.5 + 0.5 * e})`;
-    ctx.beginPath(); ctx.arc(x, y, 5.6, 0, Math.PI * 2); ctx.fill();
+    const mark = s === last && f >= 1;
+    ctx.fillStyle = mark ? `rgba(255, 170, 84, ${0.12 + 0.4 * wink})` : `rgba(255, 214, 120, ${(0.16 + 0.16 * near) * (0.4 + 0.6 * e)})`;
+    ctx.beginPath(); ctx.arc(x, y, mark ? 15 + 15 * wink : 15 + 5 * near, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = mark ? `rgba(255, 236, 196, ${0.35 + 0.65 * wink})` : `rgba(255, 248, 210, ${0.5 + 0.5 * e})`;
+    ctx.beginPath(); ctx.arc(x, y, mark ? 5 + 4.5 * wink : 5.6, 0, Math.PI * 2); ctx.fill();
   }
   // (a miss: a handful of them under him, all the way down)
   if (sinking) for (let k = -3; k <= 3; k++) {
