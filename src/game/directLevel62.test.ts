@@ -92,8 +92,9 @@ test('beat 8, which side is dry: three times he drops on to wet bark that is dry
     assert.ok(drop(c3) > d[0] + 20 && drop(c3) < dm.x0 - 20 && dm.x0 - drop(c3) < 90 && d[1] - dm.x1 >= 60, `${s}: the third one step on, and wet again past it`);
     for (const m of v.mud!) assert.ok(flowers.some((q) => q.x > m.x0 && q.x < m.x1), `${s}: a flower on the mud at x ${m.x0}`);
   }
-  // (and the words: gone before he hangs again)
-  for (const s of SETTINGS) assert.ok(all(s, 'says').find((q) => q.text === WORDS.black)!.passX! < at(s, 'over').x1 - 60);
+  // (and the words: gone before he hangs again, which is under the next root, 'round': the page takes a story line down as he stands past passX, and
+  //  any nearer cut it off after 3.4 of its 4 s)
+  for (const s of SETTINGS) assert.ok(all(s, 'says').find((q) => q.text === WORDS.black)!.passX! < at(s, 'round').x0);
 });
 
 test('beat 9, both lessons at once: wet bark under the end he drops from, the next root out of reach from over it, and somebody still under him there', () => {

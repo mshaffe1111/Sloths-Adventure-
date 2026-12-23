@@ -124,7 +124,7 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     beat('2 the jackfruit');
     const a = bank(370, 66); petal(a[0] + 50, 66); petal(a[0] + 300, 66, 90);
     b.jackfruit = [{ x: a[0] + 150, floor: Y(66), way: 'up' }];
-    b.says!.push({ x: a[0], text: LINES_62.jack, story: 'Dot', on: JACK_UP, passX: a[0] + 1130 });
+    b.says!.push({ x: a[0], text: LINES_62.jack, story: 'Dot', on: JACK_UP, passX: a[0] + 1400 });
     // (up, and two hollows to hop or to drop into: her line has its time, and his feet have something to do. It was a plain walk: 13 s for a child)
     const c = bank(170, 126); petal(c[0] + 90, 126, 90);
     const h = bank(128, 20); petal(h[0] + 64, 126, 100); const e = bank(120, 106);
@@ -138,7 +138,7 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     const a = root(66, 380, DRY, 'stroll', true); petal(a[0] + 80, DRY); petal(a[0] + 200, DRY);
     // (no petals from here on, nor from beat 4's last root to the fruit: every petal within 2.5 s of the last pays 50 more, and beats 2 to 5 were one chain of 22 worth 13,600; and there is
     //  somebody to look at)
-    // ("just walking" comes on beat 4's dry root, with him under it: from the place, so everybody hears it, and gone before the fruit's lesson)
+    // ("just walking" comes on beat 4's first bank: from the place, so everybody hears it, and read before the fruit's lesson)
     const c = root(82, 250, DRY, undefined, true);
     // (two roots and a wide hop to the bank, no more: fifteen seconds of low hops in one color were too many, DIRECT-57's reading)
     shut(118, 66, true);
@@ -151,7 +151,8 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     const half = root(82, 360, 20, 'half'); petal(half[0] + 70, 20); petal(half[0] + 290, 20);
     const bare = root(82, 250, 26, 'bare');
     const stub = root(88, 110, DRY);
-    b.says!.push({ x: stub[0] + 10, text: LINES_62.stroll, story: 'Dot', passX: stub[0] + 780 });
+    // (begun on the bank, a step before he sees him at it again: six seconds to read, and the fruit's lesson takes its place at the next)
+    b.says!.push({ x: f[0] + 20, text: LINES_62.stroll, story: 'Dot', passX: stub[0] + 780 });
     // (the third: mud under its last strides only, so he crosses the wet part between two pokes)
     const last = root(82, 270, 20, 'last'); petal(bare[0] + 125, 26);
     gray!.v = { mud: [{ x0: half[0] + 180, x1: half[1] }, { x0: last[1] - 80, x1: last[1] }] };
@@ -186,7 +187,7 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     open(); const dry = root(72, 100, DRY); petal(dry[0] + 50, DRY);
     const one = claw(40, 390, CLEAR, { trunk: [110, 290], name: 'first', bare: true });
     // (the rule, once, a step before the first hang that cannot cost, so there is time to read it: the lead, 12-23. To everybody, lucky before or not: a warning, so only its place ends it)
-    b.says!.push({ x: one[0] - 110, text: LINES_62.still, warn: true, passX: one[1] + 60 });
+    b.says!.push({ x: one[0] - 480, text: LINES_62.still, warn: true, passX: one[1] + 60 });
     claw(90, 680, SHORT, { trunk: [130, 330], stumps: [[540, 634]], knob: true, name: 'inch', bare: true });
     root(60, 150, 24); shut(82, 66);
   }
@@ -197,7 +198,7 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     const f = bank(280, 124); flag(f[0] + 210, 124);
     // (said here, just after the inch: at the first gray it stood in the way of "just walking", once the low hops were cut.
     //  It begins on the root before this bank and is gone before he hangs again: it stood over a whole hang, the lead, 12-23)
-    b.says!.push({ x: f[0] - 290, text: LINES_62.black, story: 'Dot', passX: f[0] + 600 });
+    b.says!.push({ x: f[0] - 290, text: LINES_62.black, story: 'Dot', passX: f[0] + 770 });
     petal(f[0] + 60, 124); petal(f[0] + 140, 124, 90);
     open();
     const over = claw(70, 350, SHORT, { from: 'left', name: 'over' }); petal(over[0] + 70, SHORT); petal(over[0] + 200, SHORT); petal(over[0] + 334, SHORT);
@@ -221,7 +222,6 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     // CROSS: two in a row, so one step aside is not enough. Then beneath a root in short stretches, a gap between them to come up in; twice in a row there too, at the first tree only
     beat('8 he is cross');
     const f = bank(330, 66); flag(f[0] + 60, 66); petal(f[0] + 292, 66);
-    b.says!.push({ x: f[0] + 80, text: LINES_62.cross, story: 'Dot', passX: f[1] + 120 });
     open(); const c0 = x;
     const a = root(82, 220, 20); petal(a[0] + 110, 20); root(96, 210, 26); petal(x - 60, 26); 
     const m = root(88, 240, 20); const d = root(82, 170, DRY); flag(d[0] + 90, DRY);
@@ -230,6 +230,8 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     //  him; up beneath a second one; and down on to a root whose mud is right WHERE HE LANDS. The lantern flower says which, as it has since beat 4)
     const c = claw(50, 420, kind, { trunk: [90, 250], stumps: [[280, 420]], name: 'cross' });
     petal(c[0] + 50, kind);
+    // (up while he crosses on foot, gone as he comes to the tree)
+    b.says!.push({ x: f[0] + 80, text: LINES_62.cross, story: 'Dot', passX: c[0] + 60 });
     const r1 = root(-80, 250, 24, 'ahead', true); const c2 = claw(20, 380, kind, { trunk: [0, 160], stumps: [[190, 380]], name: 'cross2', bare: true });
     const r2 = root(-80, 270, 26, 'here', true);
     //  And a third, dry in its MIDDLE only: one step to it, and one good leap from it
@@ -274,7 +276,8 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     const f = bank(230, 66); flag(f[0] + 105, 66);
     if (on(9)) b.says!.push({ x: f[0], text: LINES_62.sorry, story: 'Dot', on: V_MOMENTS.gives });
     // (the bank goes up in three great steps right there: he is climbing beside it while the spear comes up, and nobody has to be told to wait)
-    const u1 = bank(150, 156); petal(u1[0] + 90, 156); const u2 = bank(150, 246); petal(u2[0] + 90, 246);
+    // (the first of them high enough that a long leap off the last root ends against it: 2 of 13 slow plays on Easy flew on to it and past the ending)
+    const u1 = bank(150, 196); petal(u1[0] + 90, 196); const u2 = bank(150, 246); petal(u2[0] + 90, 246);
     petal(f[0] + 180, 66);
     const n = bank(440, TOP_BANK); petal(n[0] + 110, TOP_BANK); petal(n[0] + 390, TOP_BANK, 90);
     const z = bank(840, TOP_BANK + 40); for (const dx of [90, 260, 420]) petal(z[0] + dx, TOP_BANK + 40, dx === 260 ? 90 : PETAL);
