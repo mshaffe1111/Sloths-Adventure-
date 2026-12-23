@@ -1,0 +1,7 @@
+5-9 kid easy seed 1: shrine 193.2s x10162 rescues 0 [] 
+   last scene: room 3 at 185s, 4.4s, 1 beside him; tries [1,1,1,2,1,1,1,1,1,1,1,1,1,1]
+   again 5.4s softFalls 0 stops 4/0 lives 0 hits 0 tries 36
+   harms: 
+   still>5s: x2255 y5186 17s for 9.1s | x2632 y4756 42s for 7.0s | x3753 y3569 82s for 5.1s | x7469 y2629 113s for 9.1s | x7715 y2325 129s for 9.6s | x7923 y2093 144s for 7.1s | x9187 y1455 165s for 7.1s
+   stuck: 
+   s per 1000px: 0:4 1:23 2:47 3:18 4:10 5:8 6:6 7:45 8:8 9:23 10:1

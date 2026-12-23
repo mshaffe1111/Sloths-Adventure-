@@ -1,0 +1,7 @@
+5-9 kid normal seed 1: shrine 240.9s x10162 rescues 1 [8477] fell into this pit 3 times (its far wall 179 px up)
+   last scene: room 8 at 233s, 4.4s, 2 beside him; tries [1,1,1,1,2,1,1,1,3,1,1,2,2,2]
+   again 13.4s softFalls 0 stops 4/0 lives 0 hits 0 tries 33
+   harms: 
+   still>5s: x2255 y5136 16s for 6.5s | x2604 y4706 39s for 6.1s | x2250 y3805 69s for 6.6s | x5117 y3007 105s for 6.8s | x7134 y2278 128s for 7.2s | x7743 y2209 138s for 6.9s | x9222 y1258 211s for 6.1s
+   stuck: {"x":8477,"y":1692,"t":207.2,"dur":0,"what":"fell into this pit 3 times (its far wall 179 px up)","step":null,"dip":null,"puzzle":false,"rescued":true}
+   s per 1000px: 0:4 1:22 2:44 3:24 4:13 5:13 6:6 7:61 8:28 9:25 10:1

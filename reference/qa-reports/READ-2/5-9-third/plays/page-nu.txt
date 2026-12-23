@@ -1,0 +1,22 @@
+{"stage":"5-9","bot":"kid","setting":"normal","orient":"upright","wall":303,"end":"shrine","g":260.9,"x":10162,"exitX":10200,"lost":[],"hits":0,"rescues":2,"rescueWhy":[{"t":215.2,"x":8478,"y":1692,"stuck":"{\"x\":8478,\"y\":1692,\"t\":215.2,\"dur\":0,\"what\":\"fell into this pit 3 times (its far wall 179 px up)\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}","lives":0},{"t":235.2,"x":8598,"y":1478,"stuck":"{\"x\":8598,\"y\":1478,\"t\":215.2,\"dur\":20,\"what\":\"nothing in the way the bot can see\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0}],"taps":3,"cardTaps":3,"pageErrors":0,"consoleErrors":0,"err":"","plats":[107,107],"endText":"×3 Pokey +1 Don't sit. Don't eat. Hands off. No tea."}
+  SAID 2.8s x389: DotHer trees stop here. It's just us.Tap here when you've read it. I'll wait!
+  SAID 6.2s x1221: DotMiss one and it's back to its door.Skip tips
+  SAID 8.3s x1347: DotIt moved! Look at it and it stops.
+  SAID 9s x1347: Dot+1It moved! Look at it and it stops.
+  SAID 13.2s x1569: DotCookies crack. Don't stand about.
+  SAID 17.4s x2281: DotWatch first. They go in order.
+  SAID 39.1s x2597: DotThe flower's breathing. Walk with it.
+  SAID 49.7s x2130: DotSlide down and creep under the cloth.
+  SAID 50.3s x2109: Dot+1Slide down and creep under the cloth.
+  SAID 51.3s x1924: Dot+2Slide down and creep under the cloth.
+  SAID 51.7s x1814: Dot+1Slide down and creep under the cloth.
+  SAID 53.6s x1490: DotSoft makes you sleepy, Pokey. Don't stop on it.
+  SAID 59.3s x2035: DotHe pours, then he rests. Go then.
+  SAID 75.6s x2692: DotJump, jump, then hold the leaf.
+  SAID 78.6s x3412: DotThe wooden back is safe. The seat isn't.
+  SAID 79.4s x3481: Dot+1The wooden back is safe. The seat isn't.
+  SAID 80.5s x3755: Dot+2The wooden back is safe. The seat isn't.
+  SAID 250.3s x9730: PokeyIt's been waiting a while.
+  SAID 253.8s x3840: DotLook at them all. Look at you.
+  SAID 260.4s x10033: PokeyDon't sit. Don't eat. Hands off. No tea.
+  SAID 260.7s x10116: Pokey+1Don't sit. Don't eat. Hands off. No tea.
