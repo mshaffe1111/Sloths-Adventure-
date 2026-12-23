@@ -646,7 +646,7 @@ export function stamp(ctx: CanvasRenderingContext2D, name: WaterFrame, i: number
 }
 
 /** a bank's painted face leans back under its top: the water behind the ground runs on this far under it (px) */
-const UNDER_BANK = 70;
+export const UNDER_BANK = 70;
 
 /** behind the ground: a clear water's body */
 export function drawClearBody(ctx: CanvasRenderingContext2D, r: OpenWaterRow, v: WaterView) {

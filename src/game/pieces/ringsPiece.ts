@@ -8,7 +8,7 @@ import { sound } from '../audio.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { OpenWaterRow } from '../openWater.ts';
 import { drawAfter, drawRiser, drawWarning, warmRings } from '../ringsArt.ts';
-import { follows, GONE, grayAt, highOf, HIM, placesOf, RINGS, RINGS_HELP, RINGS_SEEN, RISERS, ringsAt, ringsHit, ringsTimes, rootOf, SEE, type RingsPhase, type RingsRow, type RingsTimes } from '../ringsUp.ts';
+import { follows, GONE, grayAt, highOf, HIM, MOVED, placesOf, RINGS, RINGS_HELP, RINGS_SEEN, RISERS, ringsAt, ringsHit, ringsTimes, rootOf, SEE, type RingsPhase, type RingsRow, type RingsTimes } from '../ringsUp.ts';
 
 /** how far off a warning is his to read, and no card's to cover (px) */
 const READS = 560;
@@ -51,6 +51,8 @@ export class RingsPiece implements StagePiece {
   step(dt: number, host: PieceHost) {
     const p = host.player;
     this.px = p.x; this.py = p.y;
+    // (the jolt it gives him is no jump of his)
+    if (Math.abs(p.x - this.spared) > MOVED || (!p.grounded && p.vy < 0 && p.invincibleTimer <= 0)) this.spared = NaN;
     // (the last of it: as he comes by over it, it looks up at him once, and is off)
     for (const q of this.now) if (this.under(q)) { if (!Number.isNaN(q.look)) q.look += dt; else if (Math.abs(q.x - p.x) < LOOKS.near && q.y + LOOKS.seen < host.view.y + host.view.h / host.view.zoom) q.look = 0; }
     this.rows.forEach((row, i) => {
@@ -76,7 +78,7 @@ export class RingsPiece implements StagePiece {
       this.clock[i] = NaN;
       this.set(q, -1, host);
     }
-    if (!p.grounded || p.x < row.x0! || p.x > row.x1! || p.invincibleTimer > 0) return;
+    if (!p.grounded || p.x < row.x0! || p.x > row.x1! || p.invincibleTimer > 0 || !Number.isNaN(this.spared)) return;
     const w = grayAt(this.water, p.x, 0);
     if (!w || !rootOf(w, p.x) || Math.abs(p.y - (w.y - rootOf(w, p.x)!.up)) > 6) return;
     q.x = Math.max(w.x0 + RISERS[row.up].half, Math.min(w.x1 - RISERS[row.up].half, p.x));
@@ -102,7 +104,8 @@ export class RingsPiece implements StagePiece {
     //  one rings as ever: never up with its rings not seen)
     if (since < q.raw) q.held = false;
     q.raw = since;
-    if (since >= 0 && since < q.t.rings && host.waterHushed?.(q.x)) q.held = true;
+    // (nor where he stands since it had him, or since he was put back there: not till he has moved, MOVED)
+    if (since >= 0 && since < q.t.rings && (host.waterHushed?.(q.x) || (!Number.isNaN(this.spared) && Math.abs(q.x - this.spared) < RISERS[q.row.up].half + HIM.half + MOVED))) q.held = true;
     if (q.held) since = -1;
     const was = q.phase, s = ringsAt(since, q.t, highOf(q.row));
     if (q.row.at === 'him' && (s.phase === 'rings' || s.phase === 'rise')) host.waterShiver?.(q.x, s.phase === 'rise' ? 1 : 0.35 + 0.65 * s.u); // (it comes up THROUGH that root)
@@ -113,6 +116,8 @@ export class RingsPiece implements StagePiece {
     else if (was === 'drop') sound.playSplash(1);
   }
 
+  /** where it had him or he was put back, till he has moved; NaN: he has */
+  private spared = NaN;
   hurts(host: PieceHost): PieceHurt | null {
     const p = host.player;
     if (p.invincibleTimer > 0) return null;
@@ -120,12 +125,14 @@ export class RingsPiece implements StagePiece {
       // (never in the light, however it came there: what is lit is safe)
       if (q.top <= 0 || !ringsHit(q.row.up, q.x, q.y, q.top, p.x, p.y) || (p.swim && host.waterHushed?.(q.x))) continue;
       // (in the air it would be the hit and then the water: it is the water's price, once; on his feet he stays where he stands)
+      this.spared = p.x;
       return p.grounded ? { amount: 1, fromX: q.x, hold: true } : { amount: 1, fromX: q.x, toRoot: true };
     }
     return null;
   }
   /** put back or at his flag: every clock waits for him */
-  respawn() {
+  respawn(host: PieceHost) {
+    this.spared = host.player.x;
     this.clock.fill(NaN);
     for (const q of this.now) { q.since = -1; q.phase = 'quiet'; q.u = 0; q.top = 0; q.held = false; q.raw = -1; }
   }

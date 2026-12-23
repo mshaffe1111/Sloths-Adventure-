@@ -33,6 +33,41 @@ what is wrong. Examples that work: `src/game/direct/basketHarness.ts`. To open t
 - Upright, the view holds the front raft with him while he is within 330 px of it. Nothing else may ask for the view there.
 - It takes the middle 76 px of the front raft. Seven rafts take about 27 s (Easy 23).
 
+## Caught: what it costs, and when she cannot look
+- **A catch costs one heart on Normal, only the put-back on Easy** (the lead, 12-23). Everywhere, no switch. His last heart is a life, as any last heart. It is one fall for the General's count either way.
+- **`blind: true | <x> | '<moment>'`** on any one `lunch` row: Dot has her wings over her eyes, and her cheeks tell nothing any more, in the basket or out of it. From that row on, once he is past that x, or once
+  that moment has come (`basket:in`, `looked`, `caught`, `broke`, `sat`). For good, through every put-back. The otter's ears, turn and look stay, so from there on he must be able to SEE the otter.
+
+## The light that shines one way: `sweep: { reach, hold, first?, late? }` on a `lunch` row, `at: []` (toy 6-86, `#fixture=tricks`)
+- **Good numbers: `reach: 260, hold: 1.5`.** Two otters 300 to 400 px apart: also `first: [-1, 1], late: [0, 0.5]`. Both lighting the same side at once has no way through, and the check says so.
+- `x0` is 20 to 260 px before the first light's reach (he is put back 30 px before it), `x1` past the last light's reach. `floor` under each otter; no post, queue, breaking lid or passer on such a row.
+- Dark for good: 34 px each side of an otter's feet, and beyond every reach. The check walks it from every moment he may come: nobody who does right stands over 3 s in one place (Easy 3.6).
+- His ears go up 0.7 s before the light goes over (Easy 1 s). Dot's cheeks swell if it is about to come over onto Pokey. The view holds him and the otters ahead of him, up to 640 px.
+- 72 of 72 bot plays clean.
+
+## The raft that drifts: `drift: { x0, x1, floor }` on a `lunch` row (toy 6-86, its third part)
+- `x0` its left edge at the near bank, `x1` its right edge at the far bank: 530 to 1,040 px apart (3 to 6.6 s; 950 px is 6 s). It is 140 px wide, and I lay it: no floor in the water. Banks level with it, within 6 px.
+  Gray water under all of its way, its top 14 to 40 px over the water.
+- Its basket is mine and stands on it. `at: []`, or baskets further on, past the far bank.
+- **The row's own `x0`-`x1` is where the otters watch, and may be a part of the way**: from `drift.x0 - 12` to `drift.x1 + 300`. As in any row, every x of it within 200 px of an otter: with two otters 310 px apart, from 200 px
+  before the first to 200 px past the second. Otters on posts (`post: 62`).
+- It goes once he is in the basket and still for a third of a second. Moving in a look is caught as anywhere: back on it at the near bank, and it goes again. Out of it into the gray costs what gray costs, and it is back.
+  Left on the bank, it comes home to him.
+- The light follows him as he drifts by, and the otter who looks is chosen by where he will be.
+
+## The roll: `roll: { from, to, otter }` on a `lunch` row (toy 6-86, its fourth part)
+- `from` the lip, `to` where it stops, `otter` whose nose that is under. Lay STEPS: level or down all the way, 70 px a step at the most, 100 to 420 px down in all, `to - from` 420 to 1,200, and 60 px of level past the stop.
+  Its basket within 300 px before the lip, that otter 90 to 190 px past the stop.
+- His thumb does nothing on the way and nobody looks. About 2 to 3.5 s. It stops, `basket:rolled` is said, 0.45 s of dizzy, and that otter's ears. Caught there, he is put back there; only a fall back before the lip lets him roll again.
+
+## Into the basket: `gift: <index>` on a `lunch` row (its fifth part)
+- That otter has the look whenever Pokey is in a basket within 340 px of him, until his lunch is given. The look sat out, he comes over, lifts the lid, hides his lunch, looks round three times, and goes: 2 to 4 s, still all
+  through it. Moving is caught, and he tries again at his next look. A heart, once a play; whole already, whole he stays.
+- On the basket's own floor, never on a post, 66 px or more from where the basket stands.
+
+## Two floors that do not quite meet
+A crack of up to 3 px each side between two floors at one height is one floor to a basket. A gap or a step is not.
+
 ## The one who sits: `sits: [{ from, stump }]`
 - Rings at `from` in gray, and he lands on the stump at x `stump`, 50 to 230 px off. Once; `every: 6` for again and again. He hurts nobody, and goes at once if Pokey lands
   beside him.
