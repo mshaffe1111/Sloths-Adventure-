@@ -31,7 +31,7 @@ const under = (up: number) => up - CLAW_THICK;
 /** the lead's words for 6-2, verbatim (reference/handoffs/briefs-1223/direct-62.txt and his GO, 12-23): the one place a test holds them */
 const WORDS: Record<keyof typeof LINE_IDS_62, string> = {
   under: 'Hold down on a pale root. Roll under!', up: 'Flick up. Back on top.', round: 'Keep going. All the way around the end.',
-  black: 'Not afraid of black water. Just what lives in it, with opinions.', jack: "Was that ours? It didn't come down.", stroll: "He's just walking. Under us. In step with us.", fruit: "He's hungry. Knock it in.", inch: 'That was close to my good foot.',
+  black: 'Not afraid of black water. Just what lives in it, with opinions.', jack: "Was that ours? It didn't come down.", stroll: "He's just walking. Under us. In step with us.", fruit: "He's hungry. Knock it in.", still: 'Hang still. He tucks his feet up.', inch: 'That was close to my good foot.',
   cross: 'He ate the last one. He wants another.', catch: 'Hop. Grab it from underneath.', sorry: 'He said excuse me. Why is that worse?',
 };
 
@@ -61,7 +61,7 @@ test('beat 6: the first root cannot cost, the second is an inch short; nothing e
     const B = L(s).beats.find((q) => q.name.startsWith('6 '))!, quiet = (x: number) => x > a.x0 - 20 && x < b.x1 + 20;
     assert.equal((B.theV ?? []).some((q) => q.fruit || q.cross || q.mud), false, `${s}: he is only himself there`);
     assert.deepEqual((B.petals ?? []).filter((q) => quiet(q.x) && WATER - q.floor < b.up - 60), [], `${s}: no petal beneath`);
-    assert.deepEqual((B.says ?? []).map((q) => q.text), [WORDS.inch], `${s}: one line, his own`);
+    assert.deepEqual((B.says ?? []).map((q) => q.text), [WORDS.still, WORDS.inch], `${s}: the rule once, where it cannot cost, and his own line`);
   }
 });
 
@@ -86,6 +86,14 @@ test('beat 9, both lessons at once: wet bark under the end he drops from, the ne
   }
   const v = all('normal', 'theV').at(-1)!;
   assert.ok(v.cross![0] < MARKS_62.normal.roots.wet[0] && v.cross![1] >= MARKS_62.normal.roots.out[1]);
+});
+
+test('beat 1: he can come up past the first root\'s tree and hop on, so he meets the second root\'s end; its card is never said to somebody swimming', () => {
+  for (const s of SETTINGS) {
+    const r = at(s, 'one').r, say = all(s, 'says').find((q) => q.text === WORDS.round)!;
+    assert.ok(r.x1 - r.trunk!.x1 >= 150, `${s}: ${r.x1 - r.trunk!.x1} px of bare top past the tree`);
+    assert.ok(say.band![1] < WATER, `${s}: only over the water`);
+  }
 });
 
 test('Easy is never harder: no gap wider, no root shorter, never cross, a fruit more and a heart by every flag', () => {
