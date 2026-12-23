@@ -172,7 +172,7 @@ export function build69(s: Setting): { layout: DirectLayout; marks: Marks69 } {
   { const [a] = ground([170, 66], [170, 136], [56, 66]); flag(a[0] + 60, 66, 30); petal(a[0] + 130, 66); open();
     // HANG STILL: under the tree, and the light goes, and somebody comes. An inch short
     const c0 = x + 90, c1 = c0 + 640; leaf('still', x + 22, 226, x, c0 + 330, 'heavy', { last: x + 30, shuts: 2.6 }); b.clawRoots!.push({ x0: c0, x1: c1, y: Y(172), roll: true, catch: true, trunk: { x0: c0 + 150, x1: c1 - 140 } });
-    petal(c0 + 70, 172 - 124, 46); x = c1; shut(52); b.theV!.push({ x0: c0 + 250, x1: x, reach: 52, cross: [c0 + 420, c1 - 20] }); }
+    petal(c0 + 70, 172 - 124, 46); x = c1; shut(52); b.theV!.push({ x0: c0 + 250, x1: x, reach: 52, cross: [c0 + 420, c1 - 20], known: true }); }
   { const [a, c] = ground([130, 66], [150, 112], [76, 66]); flag(a[0] + 60, 66, 40); petal(c[0] + 75, 112); open();
     // THE LITTLE LIGHT: the big one takes him to a root, and shuts; then there is only Flicker's pod, slow, and he keeps beside it (the lead: hurrying is wrong)
     x += 560; shut(0); const [r] = ground([150, 24]); leaf('part', c[1] + 38, 158, c[1] + 76, r[0] + 20, 'heavy', { last: r[0] - 60, shuts: 2.8 });

@@ -27,7 +27,7 @@ const all = <K extends keyof Beat>(s: Setting, k: K) => L(s).beats.flatMap((b) =
 
 /** the lead's words for 6-9, verbatim (his rulings on the plan, 12-23 1:20 PM and 2:20 PM: DIRECT-69/PLAN.md): the one place a test holds them */
 const WORDS = {
-  name: "Nobody here but me and the gray. I'm very brave with nobody.", first: "I'll go first. Don't watch me do it.",
+  name: "Nobody here. I'm very brave with nobody.", first: "I'll go first. Don't watch me do it.",
   shaft: "You can't see me in this. I'm still here.", help: "I'm helping.", fruit: 'There it is.',
 } as const;
 
