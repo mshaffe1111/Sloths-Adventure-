@@ -115,7 +115,7 @@ const uneven = (y: number, x: number): number => (Math.sin(y * 0.1 + x * 0.7) * 
  *  lower corner is worn round in the floor's earth */
 function cutAtRock(g: CanvasRenderingContext2D, w: number, h: number, dir: 1 | -1, off: number, face: Face, heap: boolean): void {
   // (the rock's edge, top to foot, in the picture; where there is none near, past its end)
-  const pts = face.at.map((a, i) => { const y = i * FACE_STEP; return [Math.min(w + 40, (Number.isFinite(a) ? a : 999) + off + (heap ? uneven(y, face.from) - (face.murk ? 3 : 0) - (face.murk ? 0 : 13) * Math.max(0, (y - SAND_UP - 4) / 34) ** 1.7 : 0)), y] as const; });
+  const pts = face.at.map((a, i) => { const y = i * FACE_STEP; return [Math.min(w + 40, (Number.isFinite(a) ? a : 999) + off + (heap ? uneven(y, face.from) - (face.murk ? 1.5 : 0) - (face.murk ? 0 : 13) * Math.max(0, (y - SAND_UP - 4) / 34) ** 1.7 : 0)), y] as const; });
   const X = (a: number) => (dir === 1 ? a : w - a);
   const edge = () => { g.beginPath(); g.moveTo(X(pts[0][0]), -20); for (const [a, y] of pts) g.lineTo(X(a), y); g.lineTo(X(pts[pts.length - 1][0]), h + 20); };
   g.lineJoin = 'round';
@@ -1100,6 +1100,11 @@ function murkEnd(depth: number, dir: 1 | -1, face: Face): HTMLCanvasElement | nu
     for (let y = 0; y < 16; y += 2) { g.globalAlpha = y / 24; g.fillRect(0, MURK.up + 26 + y, W, 2); }
     g.globalAlpha = 1;
     g.fillRect(0, MURK.up + 42, W, H);
+    // (and at its top it comes in soft, as `end` does: over the gray that is behind the ground there, or a square corner of it stood on the rock)
+    const t = g.createLinearGradient(0, MURK.up - 40, 0, MURK.up - 26);
+    t.addColorStop(0, 'rgba(0, 0, 0, 1)'); t.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    g.fillStyle = t;
+    g.fillRect(0, 0, W, MURK.up - 26);
   }
   cutAtRock(g, W, H, dir, 0, face, false);
   baked.set(key, c);
