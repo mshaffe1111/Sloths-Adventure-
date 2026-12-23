@@ -36,7 +36,6 @@ const rude = (sim: RealPlay) => (sim.e as unknown as { w5: { rude: RudePlay } })
 /** the lead's words for 5-6, verbatim (reference/handoffs/briefs-1222/direct-56.txt): the one place a test holds them */
 const WORDS = {
   tree: "Be rude. I'm not very good at that.",
-  treeDot: 'I am.',
   tea: 'Tea, sir? It is always warm.',
   teaPokey: 'It smells lovely.',
   pull: 'Sorry! Not sorry. Sorry!',
@@ -48,7 +47,7 @@ const WORDS = {
   noDot: "That was the rudest thing you've ever said.",
 } as const;
 type Word = keyof typeof WORDS;
-const WHO: Record<Word, string> = { tree: 'Pokey', treeDot: 'Dot', tea: 'Butler', teaPokey: 'Pokey', teaDot: 'Dot', pull: 'Dot', flower: 'Pokey', flowerDot: 'Dot', tag: 'Pokey', no: 'Pokey', noDot: 'Dot' };
+const WHO: Record<Word, string> = { tree: 'Pokey', tea: 'Butler', teaPokey: 'Pokey', teaDot: 'Dot', pull: 'Dot', flower: 'Pokey', flowerDot: 'Dot', tag: 'Pokey', no: 'Pokey', noDot: 'Dot' };
 
 test('the registry: 5-6 is its hand-made file on both settings, the same stage on every build; its row, journal, clue and hint as the lead gave them', () => {
   for (const s of SETTINGS) {
@@ -86,8 +85,8 @@ test("the words, verbatim, each held in one place, laid in road order by their s
     // (the lead, 12-23: "Slide down and creep under the cloth" only on the cloth's own floor, the cloth in view: said over the dip before it, "slide down" read as "drop into the hole")
     const tell = x(RUDE_LINES.cloth)[0], own = LEVEL_56.layouts[0][s].beats.flatMap((b) => b.floors ?? []).filter((q) => q.y === M.cloths[0].y && q.x0 <= M.cloths[0].x0 && q.x1 >= M.cloths[0].x1);
     assert.ok(own.length === 1 && tell >= own[0].x0 && M.cloths[0].x0 - tell >= 280 && M.cloths[0].x0 - tell <= 500, `${s}: the cloth's lesson at ${tell}, its floor from ${own[0]?.x0}, the cloth from ${M.cloths[0].x0}`);
-    // (the lead, 12-23: her answer comes at once, not a drawer later: a running Pokey is 1000 to 1100 px on when his own card has been read, and a line waits at most 600 px; and the pour's word as he comes out to the first flower)
-    assert.ok(x(WORDS.treeDot)[0] - x(WORDS.tree)[0] <= 1050 && Math.abs(M.flowers[0].x - x(WORDS.flowerDot)[0]) <= 260, `${s}: an answer that comes too late`);
+    // (the lead, 12-23: the pour's word as he comes out to the first flower, not 9 s later. And "I am." is out: it answered a line said 12 to 27 s before)
+    assert.ok(Math.abs(M.flowers[0].x - x(WORDS.flowerDot)[0]) <= 260, `${s}: the flower's word comes too late`);
     const steam = all(s, 'says').filter((q) => q.text === STEAM), burns = Math.min(...all(s, 'butlers2').flatMap((b) => ('hot' in b && b.hot ? ['x0' in b ? b.x0 : b.x] : [])));
     const table = M.cloths.find((q) => q.x1 > burns)!;
     assert.deepEqual(steam.map((q) => q.warn), [true], s);
