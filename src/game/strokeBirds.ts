@@ -116,6 +116,10 @@ export function drawPaperBird(ctx: Ctx, b: PaperBird, t: number, still = false):
   facet(DEEP, [-34, 13], [36, 13], [12, 29], [-14, 26]);
   facet(FOLD, [-60, 0], [-84, 13], [-34, 14]);
   facet(WHITE, [-60, 0], [48, 0], [36, 14], [-34, 14]);
+  // (the brush once more along its belly and under its tail, heavier: white on bare paper, it has to be found at a glance. The lead, 12-23)
+  ctx.lineWidth = 5.5;
+  ctx.beginPath(); ctx.moveTo(-83, 14); ctx.lineTo(-36, 15.5); ctx.lineTo(-14, 27.5); ctx.lineTo(12, 30.5); ctx.lineTo(37, 14.5); ctx.stroke();
+  ctx.lineWidth = 2;
   // its neck, its head: down between its shoulders at rest, up when it wakes, and back at him as it goes
   const back = air && flown < BIRD.looks ? -1 : 1, m = mix([74, -8], [60, -30], head), h = mix([60, -30], [66, -72], head), r = (u: number) => u * back;
   facet(FOLD, [34, 0], [50, 7], [m[0] + 6, m[1] + 3], [m[0] - 5, m[1] - 3]);
