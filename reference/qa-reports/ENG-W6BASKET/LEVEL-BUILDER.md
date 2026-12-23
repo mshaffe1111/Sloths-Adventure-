@@ -1,0 +1,78 @@
+# Two in one basket, for the level builder (ENG-W6BASKET, pieces 9 and 10)
+
+What the child learns, in this order: **a basket hides you. Her cheeks puff, or ears go up: be still. The look ends: go.** Every bad row throws as the level is laid and says
+what is wrong. Examples that work: `src/game/direct/basketHarness.ts`. To open them: `#fixture=lunch` (6-77), `#fixture=queue` (6-78).
+
+## The stretch: `lunch: [{ x0, x1, floor, otters, at }]` on a beat
+| Field | What | Limits |
+|---|---|---|
+| `x0`, `x1`, `floor` | what the otters watch. Each watcher has his own lantern, set beside him by the piece; it is lit only while he is the one who looks | 200 px or longer; two stretches 320 px apart |
+| `otters` | `{ x }`, `{ x, floor }`, or `{ x, post: 62 }`: on a post in the water, over the line's baskets | one within 200 px of every place in the stretch |
+| `sleepy: true` | on one otter: his is the first look, and it catches nobody | within 240 px of `x0` |
+| `at` | the open baskets: an x, or `[x, floor]` | the first stands before `x0`, within 300 px of it |
+| `free` | seconds between two looks (Normal; Easy is longer by itself) | 2.2 to 5; unset 2.8 |
+| `breaks` | past this x his basket falls to bits for good, and nobody on this row looks again | in the stretch |
+| `passer` | `[from, to]`: another basket shuffles by, a glow in it, and stops when he should. A picture only | a floor under it |
+
+| Seconds | Ears and cheeks | Look | Free |
+|---|---|---|---|
+| Normal | 1.0 | 1.2 | 2.8 |
+| Easy | 1.5 | 1.0 | 3.3 |
+
+- **In a basket** he goes 131 px a second, does not jump, bumps down a ledge of up to 130 px, and stops by himself at the lip of anything deeper. He cannot climb a step.
+- **A flick up** is his ordinary jump out of it. Straight up lands him back in it.
+- **Out and in again:** where the basket stops, the next one must stand within what he runs in one free time (487 px on Normal). The check works it out.
+- **Caught:** tipped out, no heart. He is back in his basket where he last sat out a look, stepped in or got out, on this stretch. The view holds that otter with him.
+- **The put-back never goes behind this stretch.** You need no flag for it, and a flag inside a stretch throws: he would come back watched, with nothing on.
+
+## The queue: `queue: { x0, x1, floor, pitch }` on the row
+- `x0` is the end the spear eats, and where he boards. **The way on is away from it, toward `x1`.** Each bite pulls the line, and him, one raft back.
+- `pitch` 120 to 200 (140 is good), four rafts or more, all of it inside `x0`-`x1` of the stretch, over gray water, tops 14 to 40 px over it.
+- Lay no floor there: the rafts are the floor. The far bank level with them or lower. A basket on the dock within 260 px of `x0`.
+- The rings start the moment a look ends, so "you may move" and "it is coming" are one signal. The spear costs what gray costs.
+- Upright, the view holds the front raft with him while he is within 330 px of it. Nothing else may ask for the view there.
+- It takes the middle 76 px of the front raft. Seven rafts take about 27 s (Easy 23).
+
+## The one who sits: `sits: [{ from, stump }]`
+- Rings at `from` in gray, and he lands on the stump at x `stump`, 50 to 230 px off. Once; `every: 6` for again and again. He hurts nobody, and goes at once if Pokey lands
+  beside him.
+- Never on a spot a `rings` row uses.
+
+## Every teaching line goes once he has done it: `does`
+Put it on the line (`says: [{ x, text, teach: true, does: 'still' }]`). It goes if it is up, and is never said if he did it before.
+| `does` | Done when |
+|---|---|
+| `'hide'` | he has stepped into a basket |
+| `'still'` | he has sat out one look |
+| `'over'` | he has got out of one basket and into another |
+| `'line'` | the spear has eaten one with him on the line, past the front raft |
+
+## Lines may wait on
+`basket:in`, `basket:looked` (the first look is over), `basket:caught`, `basket:broke`, `basket:sat`.
+
+## Never
+- Never a `rings` row on or beside the queue: the check refuses it. Never a second danger in a watched stretch: he is told to stand still there.
+- Never a stretch's first basket out of reach of the first look, never petals that need a jump in the middle of one.
+- "This one's off." has no speaker yet: an otter who talks needs a row in `speaker.ts`. That is the lead's.
+
+## Bots
+`npx tsx tools/inspect/basketBots.ts --toy 6-77 --seeds 1-12`. `--noskill` turns the skill off: then nobody gets through clean. Of 72 such runs 53 fail; 19 blunder
+through after being caught 3 to 38 times, most of them the child, who now and then stops for no reason.
+
+## For another piece that teaches: two ways, agreed with ENG-W6MUD (12-23)
+- **`does: '<move>'`** for a move of HIS OWN that is the same in every level. Add the word to `does` in `protoStage.ts` StageHint and `direct/lay.ts` Say, and call
+  `host.did?.('<move>')` the moment he has done it.
+- **`unless: '<moment>'`** for a NAMED THING in this level that is done or changed (mud dug, a tide moved), by `host.moment`. It costs nothing shared. ENG-W6MUD's page has it.
+
+Both do the same to a card: it goes as he does it, and is never said once done. Test it as `basketRow.test.ts` "each line goes once he has done what it says" does.
+
+## THE FLOOR THAT BREAKS and THE HUNG BOARD (toy 6-84, `#fixture=planks`)
+
+Both are one word on a floor row. Looks and sound only: his solid, the 1.1 s and the rule are the engine's own (a test holds them the same frame for frame).
+
+- **`planks: true`** on a floor that already has `crumble: true` and `thin` (40 or less), 140 px or longer. One plank to each 76 px: 740 px is ten, 150 px is two. Lay nothing else for it.
+  - Its two ropes are tied to whatever stands beside each end within 50 px, at its height. With nothing there, that end hangs from a liana out of the picture. You choose nothing.
+  - Water under it (a `water` row on the beat): splashes, rings, and three planks float (one, on a walk of six or fewer). Ground under it: they land and fade.
+  - His face shows only if he is standing or nearly so (60 px/s or slower). Running, his legs come first and he looks up at us as he drops.
+- **`hung: 'board'`** on a thin floor, 100 to 420 px, never with `crumble` or `planks`. It always holds him. Two lianas run up out of the picture, or end at the first floor over them. `hung: true` is still World 5's silk.
+  - It dips 9 px as he lands and rests 4 px down, in the picture only: his feet are where the solid is.

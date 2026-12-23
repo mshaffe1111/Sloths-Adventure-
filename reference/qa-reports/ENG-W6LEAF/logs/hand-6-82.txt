@@ -1,0 +1,34 @@
+THE HAND ON THE ROOF LEAVES OF 6-82, normal, 300 leaps a hand (habits: hand.ts version 1.1, 2026-12-23). Rough: guesses
+leaf 0 at x 940 (heavy) sure     on 99, stood 0, swam 1, gray 0; 2.1 s
+leaf 0 at x 940 (heavy) ordinary on 98, stood 0, swam 2, gray 0; 2.2 s
+leaf 0 at x 940 (heavy) child    on 88, stood 0, swam 11, gray 1; 2.5 s
+leaf 1 at x 1240 (heavy) sure     on 99, stood 0, swam 1, gray 0; 2.1 s
+leaf 1 at x 1240 (heavy) ordinary on 98, stood 0, swam 2, gray 0; 2.3 s
+leaf 1 at x 1240 (heavy) child    on 89, stood 0, swam 6, gray 5; 2.5 s
+leaf 2 at x 1540 (heavy) sure     on 99, stood 0, swam 1, gray 0; 2.1 s
+leaf 2 at x 1540 (heavy) ordinary on 99, stood 0, swam 1, gray 0; 2.3 s
+leaf 2 at x 1540 (heavy) child    on 89, stood 0, swam 9, gray 2; 2.5 s
+leaf 3 at x 1840 (heavy) sure     on 0, stood 1, swam 99, gray 0; 2.8 s
+leaf 3 at x 1840 (heavy) ordinary on 0, stood 4, swam 96, gray 0; 2.9 s
+leaf 3 at x 1840 (heavy) child    on 0, stood 3, swam 97, gray 0; 3.0 s
+THE HAND ON THE ROOF LEAVES OF 6-82, easy, 300 leaps a hand (habits: hand.ts version 1.1, 2026-12-23). Rough: guesses
+leaf 0 at x 940 (heavy) sure     on 99, stood 0, swam 1, gray 0; 2.0 s
+leaf 0 at x 940 (heavy) ordinary on 98, stood 0, swam 2, gray 0; 2.1 s
+leaf 0 at x 940 (heavy) child    on 88, stood 0, swam 12, gray 0; 2.4 s
+leaf 1 at x 1215 (heavy) sure     on 99, stood 0, swam 1, gray 0; 2.0 s
+leaf 1 at x 1215 (heavy) ordinary on 98, stood 0, swam 2, gray 0; 2.1 s
+leaf 1 at x 1215 (heavy) child    on 89, stood 0, swam 11, gray 0; 2.4 s
+leaf 2 at x 1490 (heavy) sure     on 99, stood 0, swam 1, gray 0; 2.0 s
+leaf 2 at x 1490 (heavy) ordinary on 99, stood 0, swam 1, gray 0; 2.1 s
+leaf 2 at x 1490 (heavy) child    on 89, stood 0, swam 11, gray 0; 2.4 s
+leaf 3 at x 1765 (heavy) sure     on 0, stood 99, swam 1, gray 0; 2.4 s
+leaf 3 at x 1765 (heavy) ordinary on 0, stood 89, swam 11, gray 0; 2.5 s
+leaf 3 at x 1765 (heavy) child    on 0, stood 71, swam 29, gray 0; 2.7 s
+THE HAND ON THE ROOF LEAVES OF 6-82, normal, 300 chains a hand (habits: hand.ts version 1.1, 2026-12-23). Rough: guesses
+chain from leaf 0 sure     over 100 in 100, back on the near bank 0; the gray had him 0.00 times a crossing; 9.4 s
+chain from leaf 0 ordinary over 97 in 100, back on the near bank 3; the gray had him 0.00 times a crossing; 9.7 s
+chain from leaf 0 child    over 90 in 100, back on the near bank 10; the gray had him 0.05 times a crossing; 10.1 s
+THE HAND ON THE ROOF LEAVES OF 6-82, easy, 300 chains a hand (habits: hand.ts version 1.1, 2026-12-23). Rough: guesses
+chain from leaf 0 sure     over 99 in 100, back on the near bank 1; the gray had him 0.00 times a crossing; 9.2 s
+chain from leaf 0 ordinary over 98 in 100, back on the near bank 2; the gray had him 0.00 times a crossing; 9.7 s
+chain from leaf 0 child    over 88 in 100, back on the near bank 12; the gray had him 0.00 times a crossing; 9.6 s
