@@ -32,7 +32,7 @@ export function build66(s: Setting, to = 6): { layout: DirectLayout; marks: Mark
   const easy = s === 'easy', beats: Beat[] = [];
   const marks: Marks66 = { beats: [], pools: {}, pods: {}, bunches: [], roots: {} };
   let x = 0, b: Beat = null!;
-  const beat = (name: string, night: number) => { if (b) b.x1 = x; b = { name, x0: x, x1: x, floors: [], petals: [], flags: [], hearts: [], water: [], clawRoots: [], fireflies: { night, bunches: [], lanterns: [] } }; beats.push(b); marks.beats[parseInt(name, 10) - 1] ??= x; };
+  const beat = (name: string, night: number) => { if (b) b.x1 = x; b = { name, x0: x, x1: x, floors: [], petals: [], flags: [], hearts: [], water: [], clawRoots: [], nights: [{ night }], fireflies: { bunches: [], lanterns: [] } }; beats.push(b); marks.beats[parseInt(name, 10) - 1] ??= x; };
   const petal = (px: number, up: number) => (b.petals as Row[]).push({ x: Math.round(px), floor: Math.round(LAND - up), n: 1 });
   /** ground, `w` px on, `up` over the level's own (under it: a dip he walks through, and steps out of) */
   const bank = (w: number, up = 0): readonly [number, number] => { const x0 = x; x += w; b.floors!.push({ x0, x1: x, y: LAND - up }); return [x0, x]; };
@@ -115,12 +115,12 @@ export function build66(s: Setting, to = 6): { layout: DirectLayout; marks: Mark
     beat('5 two pools, one Flicker', 0.36);
     const f = bank(460); flag(f[0] + 100);
     const [a] = gray('a', 820, [['a', 410, easy ? 380 : 440]]); pod(a + 32, 'a', [a - 200, a - 4], WATER - 110);
-    const g = bank(440); flag(g[0] + 110); petal(g[0] + 220, 0);
+    const g = bank(440); flag(g[0] + 110); petal(g[0] + 270, 0);
     // LEAVE HIM OR BRING HIM: four pale roots go on over the dark (quicker; a miss is a heart), and there is a pod (stop, then swim). Both ways are a way
-    const [c] = gray('b', 1340, [['b', 600, easy ? 538 : 645]], [['isle', 980, 220]]); pod(c - 40, 'b', [c - 150, c - 4]);
+    const [c] = gray('b', 1330, [['b', 600, easy ? 538 : 645]], [['isle', 980, 220]]); pod(c - 40, 'b', [c - 150, c - 4]);
     for (const [at, w, up] of [[140, 120, 124], [370, 110, 156], [600, 110, 156], [830, 110, 124]]) pale(c + at, w, up);
     // (the brave way, for one who brought him: under the isle and out into the dark. His light ends a stroke short of the feather)
-    b.finds = [{ id: 'w6_pocket', x: c + 1296, floor: WATER + 170 }];
+    b.finds = [{ id: 'w6_pocket', x: c + 1292, floor: WATER + 170 }];
   }
 
   if (on(6)) {
@@ -130,20 +130,22 @@ export function build66(s: Setting, to = 6): { layout: DirectLayout; marks: Mark
     const f = bank(290); flag(f[0] + 90);
     const d = bank(230, -64); bunch(d[0] + 115, LAND - 104); petal(d[0] + 115, -64);
     bank(420); const wall = x; marks.roots.bars = [wall, wall + 40];
-    b.floors!.push({ x0: wall, x1: wall + 40, y: LAND - 296 }); b.fireflies!.bars = [{ x0: wall, x1: wall + 40 }]; x += 40; bank(20);
-    const [c] = gray('go', 1090, [['c', 780, 262]]); pod(wall + 250, 'c', [wall - 146, wall - 4]);
+    b.floors!.push({ x0: wall, x1: wall + 40, y: LAND - 256 }); b.fireflies!.bars = [{ x0: wall, x1: wall + 40 }]; x += 40; bank(20);
+    const [c] = gray('go', 980, [['c', 640, 262]]); pod(wall + 100, 'c', [wall - 296, wall - 4]);
     const limb = (n: string, x0: number, x1: number, up: number, from: 'left' | 'right' = 'left') => { b.clawRoots!.push({ x0, x1, y: LAND - up, roll: true, from }); marks.roots[n] = [x0, x1]; };
-    limb('back', wall - 330, wall - 180, 150); limb('over', wall - 150, wall - 24, 290); limb('hop', wall + 90, c + 250, 330, 'right'); limb('last', c + 470, c + 660, 330);
-    petal(c + 160, 330); petal(c + 560, 330);
+    // (the climb is AT the bars, and only by it is the first root in reach: nobody goes up before he has been stopped)
+    b.climbs = [{ x: wall - 40, top: LAND - 200, bottom: LAND }];
+    limb('back', wall - 380, wall - 58, 200); limb('over', wall - 238, wall - 20, 330); limb('hop', c + 90, c + 210, 344, 'right'); limb('last', c + 390, c + 540, 344);
+    petal(wall - 330, 198); petal(c + 150, 344); petal(c + 450, 344);
     // (a living tree stands in the pool, its trunk up out of the picture: the leaf does not carry him past the drop; he swims through beneath it)
-    b.clawRoots!.push({ x0: c + 870, x1: c + 1020, y: LAND - 120, roll: true, trunk: { x0: c + 900, x1: c + 990 } });
+    b.clawRoots!.push({ x0: c + 750, x1: c + 900, y: LAND - 120, roll: true, trunk: { x0: c + 780, x1: c + 870 } });
   }
 
   if (to < 9) { const z = bank(900); b.x1 = x; void z; }
   b.x1 = x;
   for (const q of beats) {
     for (const k of ['petals', 'flags', 'hearts', 'water', 'clawRoots', 'floors'] as const) if (!q[k]!.length) delete q[k];
-    const f = q.fireflies!; q.fireflies = { night: f.night, ...(f.bunches!.length ? { bunches: f.bunches } : {}), ...(f.lanterns!.length ? { lanterns: f.lanterns } : {}) };
+    const f = q.fireflies!; if (!f.bunches!.length) delete f.bunches; if (!f.lanterns!.length) delete f.lanterns; if (!Object.keys(f).length) delete q.fireflies;
   }
   return { layout: { width: x, height: HEIGHT, spawn: { x: 170, floor: LAND }, exit: { x: x - 220, floor: LAND }, dotAway: true, beats }, marks };
 }
