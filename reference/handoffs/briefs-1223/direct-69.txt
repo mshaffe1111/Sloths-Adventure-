@@ -1,0 +1,37 @@
+DIRECT-69: 6-9 "BLACKWATER", EVERYBODY WAS THERE. A hand-made level of World 6. Role level, Opus 5.6 high. Branch t-direct-69, yours alone; push nowhere else.
+Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (mcp send_message). Messages reach you only through ReadNotifications: call it between jobs. Every time from `TZ=America/New_York date '+%-I:%M %p'`;
+every hash pasted from git; every commit [skip ci]; push within 30 minutes. The start hook's "THE LAWS", lead.md, PM.md and roles are retired: skip them.
+YOUR CHECKOUT is t-eng-w6a, WORLD 6's BASE, held by ENG-W6A (session_01FhBbYKgYEvETc1MMjMgmgv): merge it when they announce a new one, never a piece's branch by yourself, never rebase.
+YOUR PIECES: THE ROOF LEAF (his weight folds it open; the heavy one shuts when he lets go) and THE PULL TOGETHER are ENG-W6LEAF's (session_01FhBbYLzDPaivHZKKvmteWC, branch t-eng-w6leaf, its toys and builders' page); turtles, heron, calf, manatee are ENG-W6HERD's
+(session_01FhBbYNiSRcUF5EA8m6sZVn, t-eng-w6herd); the claw's marked roots ENG-STEPFOOT's (session_01FhBbYNLr9hCrjvymVezNSJ, t-eng-stepfoot); Flicker ENG-W6LIGHTS's (session_01FhBbYKfcRN8gpEwf9CBeS6, t-eng-w6lights); the V, rings, light that clears gray are in
+the base; the jackfruit ENG-W6MUD's. They are playable and not frozen: open their toys, plan on their rows, report faults to their builders, patch nothing.
+
+
+READ, in this order:
+1. `git fetch origin ccr-30301e37-pzupmq`: reference/RULES.md, reference/cards/level.md.
+2. `git fetch origin claude/practical-hopper-ddpvwh`: reference/design/v2/w6-plan.md (the rulings, 6-9 whole, the last beat before it and the first after it); reference/design/v2/w6-pitch-2.md, 6-9 (Matt CHOSE this one), and pitches 1 and 3 for 6-9;
+   reference/handoffs/briefs-1222/COMMON.txt, LEVEL-COMMON.txt (its World 5 names are yours to read as World 6's; its keepsake list is not yours) and HARDER.txt.
+3. Good plans (a) to measure yours by: reference/design/v2/w6-plans/6-3.md and 6-4.md on origin/claude/practical-hopper-ddpvwh (both found faults in the pieces BEFORE laying a stone). Do the same: lay your row as real data in a
+   throwaway copy, never pushed, and let bots walk it.
+
+MATT'S BAR, his words on our 4-9: "4-9 is just thrown together... Dont know where to climb... Bridges that atltent drawn right. Even the final stage door looks bad... dont ever half ass a level like this again."
+WHAT A CHILD SAYS: "It was all dark and I hung on the leaf and the SUN came in, and they were ALL THERE!"
+THE LEVEL is the plan's 6-9, ten beats, in that order: the world's last level and its exam. He opens the light himself, with his weight, and every shaft shows somebody who was there in the dark. The end is a crowd pulling one leaf together, and noon.
+Never cut: the crowd.
+THE THREE THINGS THAT CAN GO WRONG: 1. A glide into black where he cannot see where he goes. Every leap has its landing or its light in the picture before he lets go, upright too (READ-2 found exactly that fault in 5-5 today). 2. The leaf itself is kind; the DANGER is the
+level's: what is under it, how far the next vine is, how long he has. 3. The crux must be the best thing in the world so far: four heavy leaves in a chain, 25 s, in view from the flag.
+HOW HARD, Normal: child 6 to 7 tries lost, grown-up 3; Easy 0 to 1, heavy leaves close at half the speed. Nearly noon, indoors: black green, hard white gold, bright lime (ART-W6's sky, t-art-w6).
+WORDS (verbatim, one place each, pinned):
+ s69name | Pokey | Blackwater. Dot would have a name for it. | the start
+ s69first | Flicker | I'll go first. Don't watch me do it. | the stretch with no leaf
+ s69shaft | Flicker | You can't see me in this. I'm still here. | the brightest shaft
+ s69help | Flicker | I'm helping. | the great leaf sticks, he lands on the vine, nothing happens
+ s69fruit | Pokey | Dot would've liked that. | the jackfruit lands
+ Dot is NOT here. No teaching card may be hers: the first leaf teaches itself, over solid ground.
+ALWAYS: the way on is the lightest thing in the picture, both shapes. Nobody who does right waits over 5 s. No run under 2:00, aim 2:20 or more, made of things to do. A bot that is stuck and lifted on is a fault you report by number.
+A hard place that can be skipped by a double jump is not there: test it. Lost tries are counted over the WHOLE level by the shared hand (branch t-direct-58, tools/difficulty/hand.ts); where it cannot read a move, say so.
+WHAT MAY FLOAT (Matt, STAGE-RULES line 593): a platform may; skinny things (branch, rope, vine, root) are attached; rocks, stumps, doors, signs, decoration never stand on air. No flat sheet behind a gap that reads as floor.
+A card says a thing when he can use it, and never lies on him or his next step. Easy is never harder in anything. Hearts and petals hang clear of doors, flags and cards.
+Today's 6-9 lines, keepsake, medals and first lessons: list them in (a) with what you suggest; the lead rules each.
+FIRST, 30 minutes: plan (a) as LEVEL-COMMON says (drawn row, height line, what the old level carried, Easy's changes, tries aimed for a beat, what you need from whom). Say what is counted and what is arithmetic. WAIT FOR MY GO.
+Then I read it, and you build when the roof leaf, the herd and the claw are in World 6's base (about 2 PM).
