@@ -1,6 +1,6 @@
 # THE STONE SENTRY (ENG-W7SENTRY): one man for 7-5, 7-8 and 7-9
 
-World 7 is a local branch: `git fetch reference/qa-reports/ENG-W7HEAD/w7head.bundle local-w7head`, on top of 97c33f3a0 (one bundle with the head). Toy 7-88 (`?fixture=sentry`); page: `python3 tools/testlink/build.py --toy sentry`. Picture: `the-stone-sentry.webp`.
+World 7 is a local branch: `git fetch reference/qa-reports/ENG-W7HEAD/w7head.bundle local-w7head`, on top of 97c33f3a0 (one bundle with the head). Toy 7-75, it was 7-88 (`?fixture=sentry`); page: `python3 tools/testlink/build.py --toy sentry`. Picture: `the-stone-sentry.webp`.
 
 **Worst first**
 - **Stand-ins, drawn in code, to be painted:** his bald head, the arm that lifts the moss, the dust, the present, the flower. He himself is the painted sheet.
@@ -29,9 +29,10 @@ SCOUT-W7's hall (`w7-toys.md`, part 2) with the lead's ONE AT A TIME (5:49 PM). 
 
 **Worst first**
 - **Nobody has played it with a thumb.** The times are bots' and a scripted touch.
-- **Running is still as quick as minding them:** 23 s against 26 by my bots, 28 against 31 by scripted touch, because nobody may wait at the door over 4 s. What it costs is said at the end: "28 s, 2 down in the sand" or "nobody in the sand". That line is mine.
-- **31 s for a sure scripted hand,** the order was 35 to 45. A person who looks and reads will be slower; I have not measured one.
-- **At the door:** the last friend is on the plate within 4 s, then the face takes its breath (2 s, Easy 2.5). So a thumb may still rest about 6 s there. Two petals to hop for (SCOUT-W7's idea) did not draw in the toy's page; I took them out.
+- **31 s for a sure scripted hand** (26 for one who runs). A person who looks and reads will be slower; I have not measured one.
+- **Running costs no time, by the lead's ruling (6:14 PM). What minding them brings is a petal from each friend who comes clean;** one with sand in his ears sneezes and has none. There are two friends, so two petals.
+- **The waiting friend is brought nearer out of the picture, and hurries at 300 px/s instead of 190,** only while Pokey stands at the door. Without that nobody could be there in time.
+- **On Easy the door may take 4.5 s** in the worst case I tried (both in the sand of the last tile); on Normal 4.3 s, mostly 4.0.
 - **The last row has three tiles, not two:** with two it was over in 24 s.
 - Everything but the sentry himself is gray, drawn in code.
 
@@ -40,8 +41,10 @@ SCOUT-W7's hall (`w7-toys.md`, part 2) with the lead's ONE AT A TIME (5:49 PM). 
 | He stops on each step: never two on a tile, nobody down, he waits under 3.2 s a step | CHECKED, both settings |
 | He runs: both down, 90 px, out on the left, along again by themselves one by one | CHECKED |
 | One friend alone never goes down; a tile Pokey trod on goes 1.1 s later, as everywhere in World 7 | CHECKED |
-| At the door: from any tile, in the sand or not, the last is on the plate in under 4.4 s by a test that starts them there; who is out of the picture is brought nearer, never in it | CHECKED |
+| From five tiles, in the sand or not: the door is open 4.35 s after he stands there at the latest (Easy 4.6); who is out of the picture is brought nearer, never in it | CHECKED |
+| The face takes its breath from the first friend on the plate; it opens when both are there | CHECKED |
+| A clean friend's petal comes down to him; a sandy one sneezes; once each | CHECKED |
 | Too few at the door: 3 s, "It wants two of them.", and the window shows who still sleeps | CHECKED |
-| Pokey alone: both eyes shut. One: one eye. Both: a breath, the mouth opens. He stops and looks back, two mosses, the flower first | CHECKED |
+| Pokey alone: both eyes shut. One: one eye. Both: the mouth opens. He stops and looks back, two mosses, the flower first | CHECKED |
 | Never stuck: 16 random thumbs for 40 s, then a player finishes; 30 bot plays, all out, nobody hurt | CHECKED |
 | The built page by real touch: Normal stopping, Easy running, both ways up | CHECKED |
