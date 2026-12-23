@@ -31,12 +31,12 @@ NEW: the face (a plate whose output comes a breath late, holds, then lets go), i
 
 WHAT WOULD PROVE THE RULE WRONG (agreed before anyone plays; the numbers are my judgment)
   Who plays: the lead first, then Matt; a child if Matt has one to hand. Three plays each at least, told nothing, sound off once. Bots can prove it fair. They cannot prove it is understood, so no bot counts here.
-  a. HE THINKS IT IS BROKEN: he treads again, taps, or walks off during the breath on stone 2, in more than 1 play in 3. Cure the eyes once. If it still happens, the rule is wrong.
-  b. HE JUST STANDS THERE: at stone 3 he spends more than half the breath standing still, in most plays, second play onward. Then the wait is a dull wait, and the rule is wrong. This is the one that matters.
+  a. HE THINKS IT IS BROKEN: on stone 2 he treads again, taps at it, or turns back the way he came during the breath, in more than 1 play in 3. (Going on toward the lift is right.) Cure the eyes once. If it still happens, the rule is wrong.
+  b. HE JUST STANDS THERE: at stone 3 he is still standing where he asked when half the breath has gone, in most plays, second play onward. (Waiting at the lift is not this.) Then the wait is a dull wait, and the rule is wrong. This is the one that matters.
   c. HE LOOKS IN THE WRONG PLACE: asked "which stone will move?" during the breath, he cannot point to it, upright.
   d. NO LENGTH IS RIGHT: the breath long enough to use is already long enough to bore. Say it plainly; rule 2 or 3 on the scout page is next.
   RIGHT looks like this: by stone 3 he is moving before the light arrives, and he says some form of "it's just slow".
 
 PROOF: the toy plays to its end at all six lengths, both shapes, with the shared hand (sure, ordinary, child); planted faults go red (eyes one breath late; a second tread restarts the breath; a lift comes down on him; an ask with its answer
-out of view upright); a log per play of when he asked, when he moved, how much of each breath he stood still; stills of heard, breath and moving in both shapes, looked at by you; the lock (no live stage moves); tsc; generality.
+out of view upright); a log per play of when he asked, when he moved, how long he stayed where he asked, and how long he waited at the lift; stills of heard, breath and moving in both shapes, looked at by you; the lock (no live stage moves); tsc; generality.
 REPORT: reference/qa-reports/ENG-W7FACE/REPORT.md, worst first, CHECKED or REPORTED. CLOCK: stone 1 playable in 45 minutes, sent to the lead before 2 and 3 are built; all three in two hours. Every commit [skip ci].
