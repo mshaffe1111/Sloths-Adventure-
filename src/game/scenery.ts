@@ -165,7 +165,9 @@ export const LOOKS: Record<number, Look> = {
     trunk: ['#5a4a34', '#1a120a'], crowns: ['#4a7a3a', '#6a9a44', '#34603a', '#8ab048'],
     trees: ['willow', 'jungle', 'willow', 'umbrella'],
     leaves: ['#3f7a34', '#2a6030', '#6a9a3a', '#1f4a30'], flora: ['#ffd23a', '#ff8a3a', '#e8e08a', '#c85a7a'],
-    rays: '#d8e0a0', rayA: 0.12, weather: 'fireflies', glow: '#d8ff7a', grade: ['#3a5a2a', 0.12],
+    rays: '#d8e0a0', rayA: 0.12, weather: 'fireflies', glow: '#d8ff7a',
+    // (no tint of its own: its nine hours are in their paintings)
+    grade: ['#3a5a2a', 0],
     ground: { cap: '#6e8a57', capHi: '#adc489', capDark: '#384a2f', dirt: '#4a3e30', dirtDark: '#1a1208', stone: '#8a8a70', outline: '#14100a', kind: 'moss' },
     // "the water between them lay flat and gray" (the story, and the painted swamp)
     water: { top: '#4a4e4c', bottom: '#0e1010', foam: '#b8bcb4' },
