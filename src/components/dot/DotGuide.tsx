@@ -50,7 +50,7 @@ import {
   flyLift,
   offHim,
   KEEP_ROOM,
-  nextFoothold,
+  nextFootholds,
   nudgeClear,
   cardOnDanger,
   cardOnWant,
@@ -524,19 +524,6 @@ function thingUnder(v: GuideView, t: Target): GuidePlatform | null {
 /** room kept clear round Pokey when her bubble is placed (px): it sat a hair over his head, upright at 2-1's river (the rework's
  *  Polish check); "on him" for moving it away is still his own outline (pokeyRect 4) */
 const POKEY_ROOM = 24;
-
-/** the half of the screen away from Pokey (sideways: the other side; upright: the other end), within the safe area */
-function awayHalf(v: GuideView, safe: SafeArea, pr: Rect): SafeArea {
-  const r = { ...safe.rect };
-  const cx = (pr.x0 + pr.x1) / 2;
-  const cy = (pr.y0 + pr.y1) / 2;
-  if (v.cssW >= v.cssH) {
-    if (cx < v.cssW / 2) r.x0 = Math.max(r.x0, v.cssW / 2);
-    else r.x1 = Math.min(r.x1, v.cssW / 2);
-  } else if (cy > v.cssH / 2) r.y1 = Math.min(r.y1, v.cssH / 2);
-  else r.y0 = Math.max(r.y0, v.cssH / 2);
-  return { rect: r, keepOut: safe.keepOut };
-}
 
 /** a line where she points at the thing after struggle (she goes right by it; nothing is drawn on it) */
 const pointing = (l: GuideLine) => l.kind === 'struggle' || l.step === 'nudge' || l.step === 'move';
@@ -1629,8 +1616,8 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         const gKey = run.glideN * 8 + MODE_KEY[p.mode], gox = perchCard ? run.dsx : 0, goy = perchCard ? run.dsy : 0;
         const safe = safeNow().rect;
         const keeps = cardKeeps(v, run.keeps);
-        const foot = nextFoothold(v);
-        if (foot) keeps.push(foot);
+        const solid = keeps.length;
+        nextFootholds(v, keeps);
         let bx = 0, by = 0, hopped = false;
         const showCard = (ms: number) => {
           const x = perchCard ? p.bubDx : p.bub!.x, y = perchCard ? p.bubDy : p.bub!.y;
@@ -1643,8 +1630,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         };
         showCard(dt);
         // never on Pokey (the lead, 2026-10-29: a story box sat on him at 6-8's crown): if he has come under it, or the camera has
-        // carried him there, it moves to the half of the screen away from him, in that same frame
-        const pr = pokeyRect(v, 4);
+        // carried him there, it moves to the nearest place clear of him, in that same frame
         // (and never on a want's animal or the answer she points at (job 9a): placed clear, a view that then moves (job 7b's frame,
         //  his run) can carry one under it: it is placed again, over the whole safe area, the want boxes in its law)
         const onWant = cardOnWant(v, bx, by, run.bw, run.bh);
@@ -1652,7 +1638,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         // (nor on what is live: World 5's butlers walk their boughs, and one walked in under a card already up)
         const onDanger = cardOnDanger(v, bx, by, run.bw, run.bh);
         // (nor on his next foothold: it gives way before it; put elsewhere for it only when it has been read a while where it is)
-        const onFoot = !!foot && boxOn([foot], bx, by, run.bw, run.bh);
+        const onFoot = boxOn(keeps, bx, by, run.bw, run.bh) && !boxOn(keeps, bx, by, run.bw, run.bh, solid);
         // (job 10: a card whose want has left the view never moves: it is over, so it ends instead (the moves seen sideways were it being
         //  placed again off him as the view came back to him after the bat's frame))
         const subjectGone = !!cur.line.about?.length && cur.line.about.every((id) => !(latest.current.engine()?.wantInView(id) ?? true));
@@ -1670,16 +1656,12 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
             hardNow(p);
             // (with room round him and what is live: it is not under him again at his next jump)
             for (const k of keeps) run.law.push({ x0: k.x0 - KEEP_ROOM, y0: k.y0 - KEEP_ROOM, x1: k.x1 + KEEP_ROOM, y1: k.y1 + KEEP_ROOM });
-            const put = (far: SafeArea) => placeBubble((far.rect.x0 + far.rect.x1) / 2, (far.rect.y0 + far.rect.y1) / 2, run.bw, run.bh, far, [], ['above', 'below', 'left', 'right'], 0, run.hard, 0, pokeyRect(v, POKEY_ROOM), run.law, run.soft, run.pick, run.must);
-            nb = put(onWant || onDanger ? safeNow() : awayHalf(v, safeNow(), pr));
-            // (that half has no place clear of the law: the whole screen, the earth under him too)
-            if ((nb.cost ?? 0) >= 1e6 && !onWant && !onDanger) {
-              const all = put(safeNow());
-              if ((all.cost ?? 0) < (nb.cost ?? 0)) nb = all;
-            }
+            // (to the nearest place clear of all that, on the ground behind him or the earth under him as well as over the way ahead: a place at
+            //  the other end of the screen was under the next thing within a few frames, and it went to and fro)
+            nb = placeBubble(bx + run.bw / 2, by + run.bh / 2, run.bw, run.bh, safeNow(), [], ['above', 'below', 'left', 'right'], 0, run.hard, 0, pokeyRect(v, POKEY_ROOM), run.law, run.soft, run.pick, run.must);
           }
           if (nb) {
-            run.awayStuck = boxOn(keeps, nb.x, nb.y, run.bw, run.bh, foot);
+            run.awayStuck = boxOn(keeps, nb.x, nb.y, run.bw, run.bh, solid);
             if (p.mode === 'perch') {
               p.bubDx = nb.x - run.dsx;
               p.bubDy = nb.y - run.dsy;
@@ -1687,8 +1669,9 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
           }
           showCard(0);
         } else if (!onDanger && !onWant && !onHimNow && !onFoot) run.awayStuck = false;
+        // (put past something again at once, as he runs by one thing after another: it stays out of sight a moment and comes in where it stays)
+        if (hopped && !bubOut) bub.animate?.([{ opacity: 0, scale: '.94' }, { opacity: 1, scale: '1' }], { duration: HOP_MS, delay: run.clock - run.hopAt < 900 ? 400 : 0, fill: 'backwards', easing: 'ease-out' });
         if (hopped) run.hopAt = run.clock;
-        if (hopped && !bubOut) bub.animate?.([{ opacity: 0, scale: '.94' }, { opacity: 1, scale: '1' }], { duration: HOP_MS, easing: 'ease-out' });
         bub.style.transform = `translate3d(${bx.toFixed(1)}px, ${by.toFixed(1)}px, 0)`;
         run.lastBx = bx;
         run.lastBy = by;

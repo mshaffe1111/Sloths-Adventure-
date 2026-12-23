@@ -7,7 +7,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { glideCard, hopPast, newCardGlide, wayCrosses, type KeepBox } from './dotRoomEase.ts';
-import { BUBBLE_TAG_H, besideSpot, cardKeeps, cardOnDanger, cardOnHim, DOT_HALF, dotOnHim, easeAside, fallbackSafeArea, flyLift, hoverSpot, lawRects, nextFoothold, nudgeClear, offHim, placeBubble, pokeyRect, type Rect } from './dotGuidePerch.ts';
+import { BUBBLE_TAG_H, besideSpot, cardKeeps, cardOnDanger, cardOnHim, DOT_HALF, dotOnHim, easeAside, fallbackSafeArea, flyLift, hoverSpot, lawRects, nextFootholds, nudgeClear, offHim, placeBubble, pokeyRect, type Rect } from './dotGuidePerch.ts';
+import { layMoons, W5Moon } from './w5Moon.ts';
+import type { Platform } from './types.ts';
 import { emptyGuideView, toScreenX, type GuideView } from './dotGuideView.ts';
 
 const SHAPES = [[390, 844], [844, 390], [320, 640], [915, 412]] as const;
@@ -133,14 +135,15 @@ test('he comes against a card that is up: it gives way by as little as clears hi
 });
 
 test('his next foothold is the nearest ledge ahead he can land on, and a card is kept off it', () => {
-  const v = view(844, 390, 200, 250, { platforms: [{ x: 100, y: 250, width: 160 }, { x: 330, y: 220, width: 300 }, { x: 700, y: 200, width: 100 }] as unknown as GuideView['platforms'] });
-  const f = nextFoothold(v)!;
+  const v = view(844, 390, 200, 250, { platforms: [{ x: 100, y: 250, width: 160 }, { x: 330, y: 220, width: 300 }, { x: 640, y: 200, width: 100 }] as unknown as GuideView['platforms'] });
+  const [f, g] = nextFootholds(v, []);
+  assert.deepEqual([g.x0, g.x1], [640, 740], 'and the one after it');
   assert.deepEqual([f.x0, f.x1], [330, 450]);
   assert.ok(f.y0 < 220 && f.y1 > 220);
   // (a drop of 220 px; and in the air, the floor he is over, however far back it begins)
-  const drop = nextFoothold(view(844, 390, 200, 150, { platforms: [{ x: 100, y: 150, width: 140 }, { x: 300, y: 370, width: 300 }] as unknown as GuideView['platforms'] }))!;
+  const drop = nextFootholds(view(844, 390, 200, 150, { platforms: [{ x: 100, y: 150, width: 140 }, { x: 300, y: 370, width: 300 }] as unknown as GuideView['platforms'] }), [])[0];
   assert.ok(drop && drop.x0 === 300 && drop.y1 > 370);
-  const fall = nextFoothold(view(844, 390, 400, 150, { grounded: false, platforms: [{ x: 0, y: 240, width: 800 }] as unknown as GuideView['platforms'] }))!;
+  const fall = nextFootholds(view(844, 390, 400, 150, { grounded: false, platforms: [{ x: 0, y: 240, width: 800 }] as unknown as GuideView['platforms'] }), [])[0];
   assert.ok(fall && fall.x0 > 380 && fall.x1 <= 545 && fall.y1 > 240);
   const n = nudgeClear(250, 150, 90, 50, [f], { x0: 16, y0: 60, x1: 828, y1: 380 })!;
   assert.ok(n && (n.y + 50 <= f.y0 || n.x + 90 <= f.x0));
@@ -153,6 +156,24 @@ test('high on the screen, with no room over his head under the HUD, she keeps to
     for (let i = 0; i < 20; i++) easeAside(v, at, besideSpot(v, at.x, at.y), DT);
     assert.ok(!dotOnHim(v, at.x, at.y, 5) && at.y >= fallbackSafeArea(w, h).rect.y0 + 19, `${w}x${h}: ${at.x}, ${at.y}`);
   }
+});
+
+test("a moonflower's head, open or shut, and the lilies before him are kept clear of; with the way ahead full, the card goes over the ground behind him (5-8 sideways)", () => {
+  const platforms: Platform[] = [], moons = layMoons([{ x: 8560, floor: 1560, steps: [{ x: 8320, y: 1385 }, { x: 8530, y: 1385 }, { x: 8700, y: 1385, only: 'light' }] }], platforms, () => platforms.length + 1, 'normal');
+  const moon = new W5Moon(moons, platforms), live: Array<{ x0: number; x1: number; y0: number; y1: number }> = [];
+  moon.guideLive({ x: 8317, y: 1385 }, live);
+  assert.equal(live.length, 3, 'the head, and the two steps he is not on');
+  for (let t = 0; t < 9; t += 0.5) {
+    moon.t = t;
+    const now: typeof live = [];
+    moon.guideLive({ x: 8317, y: 1385 }, now);
+    assert.deepEqual(now, live, 'the same whether it is open or shut');
+  }
+  // (as the page had it: 844 x 390, zoom 0.722, he on the post at 378, 221)
+  const v = view(844, 390, 8317, 1385, { zoom: 0.722, camX: 8317 - 378 / 0.722, camY: 1385 - 221 / 0.722, dangers: live });
+  assert.ok(cardOnDanger(v, 462, 144, 336, 70), 'where the card was: on the lily and the flower');
+  const at = placeBubble(422, 195, 336, 70, fallbackSafeArea(844, 390), [], ['above', 'below', 'left', 'right'], 0, [pokeyRect(v)], 0, pokeyRect(v), lawRects(v, []), [], [], []);
+  assert.ok(!cardOnDanger(v, at.x, at.y, 336, 70) && !cardOnHim(v, at.x, at.y, 336, 70) && at.x + 336 < 378 + 60, `${at.x}, ${at.y}`);
 });
 
 test('DotGuide.tsx runs both: the card is never slid without hopPast, and she is moved aside', () => {
