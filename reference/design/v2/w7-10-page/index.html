@@ -7,6 +7,7 @@ canvas{display:block;width:100%;flex:1 1 0;min-height:0;touch-action:none;user-s
 .how{padding:8px 12px calc(10px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:7px;align-items:center}
 #w{flex:1 0 100%;margin:0;min-height:1.4em;color:#ffd98a;font-weight:700;font-size:18px}.k{flex:1 0 100%;font-size:15px;display:flex;flex-wrap:wrap;gap:2px 16px}
 button{font:700 15px/1 system-ui,sans-serif;min-height:44px;min-width:44px;padding:0 10px;border-radius:12px;border:2px solid #7b8698;background:none;color:#f1eee4}button[aria-pressed=true]{border-color:#ffd98a;color:#ffd98a}#b{border-color:#ffd98a;color:#ffd98a;margin-left:auto}
+@media (max-width:360px){#w{font-size:15px}.k{font-size:13px;gap:0 10px}button{padding:0 7px;font-size:14px}.how{gap:5px;padding:6px 8px 8px}}
 @media (orientation:landscape) and (max-height:500px){body{flex-direction:row}.how{width:168px;align-content:flex-start;flex:none;padding:10px}.k{display:none}button{flex:1 1 auto;padding:0 8px}#b{margin:0}}
 </style></head><body>
 <canvas id="c" tabindex="0" role="img" aria-label="A playable picture. Drag to walk, flick up to hop, tap to knock. A giant stone hand does what you did, a breath later."></canvas>
@@ -112,11 +113,13 @@ function drawWords(y,v){const W=[['MIND','THE','STEP.','THE','FLOOR'],['IS','NOT
 //   drawPrint(x, y, q)                      q 1..0: burns down for one breath
 //   drawHand({ x, y, act, k, f, finger, up })   x, y = what it stands or lands on. act: 'stand' | 'hop' (k 0..1 over its arc) | 'tock' (knocks on a shut slab from above, k 0..1) |
 //                                           'elbow' (it is in the hole up to the elbow, x = the hole, k = seconds it has been feeling about) | 'reach' (through hole x to the place at to, k 0..1) | 'pat' (k 0..1, on what stands at to)
+//   THE ENGINE HAS THE ROOM THE OTHER WAY ROUND (the ring on the left): the whole page draws mirrored and sets FLIP = -1. Whatever has to be read goes through upright(x, () => ...): words, numbers, runes
+let FLIP=1;const upright=(a,f)=>{if(FLIP>0)return f();x.save();x.translate(a,0);x.scale(-1,1);x.translate(-a,0);f();x.restore()};
 const HW=440,LOW=274,TH=34,mid=i=>68+76*i,ST2='#5a6474',ST3='#6a7585';
 function drawBack(o){x.save();x.translate(220,0);rr(-190,-190,380,196,60,'#3d4552',GD);if(o.rings===undefined){x.strokeStyle='#2f6f6b';x.lineWidth=7;x.beginPath();x.arc(0,-92,30,.6,5.7);x.stroke();ln([[0,-92],[0,-62]],7,'#2f6f6b')}else drawRings(0,-92,o.rings,o.crack||0);if(o.up)rr(-46,-190-o.up,92,o.up+30,20,'#3d4552',GD);x.scale(.8,.8);x.translate(0,-486-(o.up||0)/.8);
   drawFace({x:0,y:0,open:Math.max(.2,.62+.38*(o.wide||0)-.36*(o.lids||0)),look:o.look||0});x.restore()}
 // the rune in three rings, the outermost goes first. crack 0..3: knocks in the ring that is next
-function drawRings(a,b,n,crack=0,sx=1){x.save();x.translate(a,b);x.scale(sx,1);[46,31,16].forEach((r,i)=>{const on=i>=3-n;x.strokeStyle=on?GL:'#2a313c';x.lineWidth=on?8:6;if(on){x.shadowColor=GL;x.shadowBlur=10}x.beginPath();x.arc(0,0,r,.55,5.75);x.stroke();x.shadowBlur=0;
+function drawRings(a,b,n,crack=0,sx=1){x.save();x.translate(a,b);x.scale(sx*FLIP,1);[46,31,16].forEach((r,i)=>{const on=i>=3-n;x.strokeStyle=on?GL:'#2a313c';x.lineWidth=on?8:6;if(on){x.shadowColor=GL;x.shadowBlur=10}x.beginPath();x.arc(0,0,r,.55,5.75);x.stroke();x.shadowBlur=0;
   if(on&&i===3-n)for(let k=0;k<crack;k++){const g=[2.6,4.2,1.4][k];ln([[Math.cos(g)*(r-9),Math.sin(g)*(r-9)],[Math.cos(g+.16)*r,Math.sin(g+.16)*r],[Math.cos(g-.05)*(r+10),Math.sin(g-.05)*(r+10)]],4,GOLD)}});if(n>0)ln([[0,2],[0,15]],7,GL);x.restore()}
 function drawHall(gone){
   // below: dark, and lit where he can reach
@@ -129,7 +132,7 @@ function drawHall(gone){
 function drawSlab(i,o={}){const a=mid(i)-38,s=(o.shake||0)*Math.sin(T0*70);x.save();x.translate(s,o.y||0);rr(a+1,0,74,TH,4,'#7d8696',GD);x.fillStyle='#a3adba';x.fillRect(a+3,1,70,5);
   // cracked from the start: a crack gives. In its last breath they light up
   const c=o.crack||0,g=c>0?GOLD:'#39404c';for(const p of[[[12,0],[20,12],[14,22],[24,34]],[[44,0],[38,10],[50,20],[46,34]],[[62,6],[56,16],[64,26]]])ln(p.map(q=>[a+q[0],q[1]]),2.2+2.4*c,g);x.restore()}
-function drawPlace(i,st){const a=mid(i),b=LOW-58,l=st==='lit',c=st==='cracked',d=st==='done';x.save();if(st==='dark')x.globalAlpha=.4;el(a,b,27,27,d?'#20252f':'#2b323f',GD);
+function drawPlace(i,st){const a=mid(i),b=LOW-58,l=st==='lit',c=st==='cracked',d=st==='done';x.save();if(FLIP<0){x.translate(a,0);x.scale(-1,1);x.translate(-a,0)}if(st==='dark')x.globalAlpha=.4;el(a,b,27,27,d?'#20252f':'#2b323f',GD);
   if(!d)for(const r of[20,12]){x.strokeStyle=c?GOLD:l?GL:'#4c7f7c';x.lineWidth=5;x.beginPath();x.arc(a,b,r,.5,5.8);x.stroke()}
   if(c)for(const p of[[[-20,-14],[-6,-4],[-10,8]],[[18,-12],[6,2],[12,16]]])ln(p.map(q=>[a+q[0],b+q[1]]),3,'#fff6dc');
   if(d)for(const p of[[[-16,-10],[-2,0],[-8,16]],[[14,-14],[4,0],[14,12]]])ln(p.map(q=>[a+q[0],b+q[1]]),3,'#4a5464');x.restore()}
@@ -173,14 +176,14 @@ function drawSlope(a,b,h){x.save();x.lineJoin='round';x.beginPath();[[a-4,0],[a+
 function drawWave(a,h,d,v=1){x.save();x.globalAlpha=cl(v);x.fillStyle='#e8ecf2';x.beginPath();x.moveTo(a-d*26,0);x.quadraticCurveTo(a-d*4,-h*.5,a+d*3,-h*1.05);x.quadraticCurveTo(a+d*18,-h*.9,a+d*13,-h*.35);x.quadraticCurveTo(a+d*12,-2,a+d*18,0);x.fill();for(let i=0;i<4;i++)el(a-d*(8+i*8),-h*.5-Math.abs(Math.sin(T0*14+i*2))*h*.7,2.6,2.6,'#aeb8c6');x.restore()}
 
 // 7-10, ROUND 3, "let him finish": the drawing for DIRECT-54's rule (SCOUT-W7, 12-23). It decides nothing. World px, 440 wide, y DOWN, the floor 0. Needs films.js, brow.js, hand.js.
-//   drawRoom3()                       the floor, the two steps up each wall, the ledge in the middle, the plain stone. ROOM3 has the measures (y up), from w7-boss3-page
+//   drawRoom3()                       the floor, the two steps up each wall, the ledge in the middle, the plain stone. ROOM3 has the measures (y up), from w7-boss3-page; the stairs as DIRECT-54 turned them, 6:41 PM: they rise toward the middle
 //                                     THE MIDDLE LEDGE IS HIS OTHER HAND, held out flat for Pokey, palm up. He sits up straight: drawBack({ up: ROOM3.up }). The view: from 560 over the floor to 110 under it
 //   drawEar(k)                        his hand goes up behind his ear, k 0..1. After drawBack, before drawRoom3. At 1 it cups the ear and moves a little by itself
 //   drawScratch(k)                    he scratches his chest, slowly; k = seconds, for as long as you call it. drawBack({ lids: 1, smile: 1 }) with it
 //   pokeyScratch(p, k)                Pokey, his hand on his belly, two strokes a second; p as for pokey()
 //   drawSpot(x, y, state, n)          a place to knock on: 'dark', 'lit', 'laid' (n = its number), 'done'. x, y = its middle
 //   drawRoad(points, o)               points [[x, y], ...]; o.run 0..1: how far his light has come (left out: no light); o.pale: a road that no longer counts; o.hit [x, y]: where he met Pokey
-const ROOM3={stone:[168,272,26],steps:[[84,142,86],[22,96,172],[298,356,86],[344,418,172]],ledge:[132,308,258],spots:[[24,62],[220,326],[416,62]],up:130,start:[220,26]};
+const ROOM3={stone:[168,272,26],steps:[[84,146,172],[294,356,172],[50,104,86],[336,390,86]],ledge:[132,308,258],spots:[[24,62],[220,326],[416,62]],up:130,start:[220,26]};
 function drawBlock3(a,b,h,t=22){rr(a,-h,b-a,t,6,'#7d8696',GD);x.fillStyle='#a3adba';x.fillRect(a+3,-h+1,b-a-6,5)}
 function drawRoom3(){rr(-900,0,2200,900,0,'#3b4350');rr(-900,0,2200,TH,0,'#566071');x.fillStyle='#8390a3';x.fillRect(-900,0,2200,5);
   for(let i=0;i<5;i++)for(const d of[1,2])if(i)ln([[30+76*i,7],[30+76*i,TH-2]],2.4,'#454e5c'); // he has put the slabs back, one beside the other, tidily
@@ -199,7 +202,7 @@ function drawScratch(k){const w=Math.sin(k*3.6),up=ez(cl(k/.5)),a=mix(350,312,up
   x.save();x.translate(a,b);x.rotate(-1.75+w*.1);x.scale(.92,.92);paw(0,-34,0,[.5+w*.5,.4+w*.5,.3+w*.5,.2+w*.5]);x.restore();
   if(up>=1)for(const d of[-1,0,1]){const q=(k*1.15+d*.33)%1;al(.8*(1-q),()=>el(a-38+d*9,b+8+q*88,3,3,'#aeb8c6'))}} // a little dust comes off him
 function pokeyScratch(p,k){const f=p.f||1,q=Math.sin(k*12.57);pokey({...p,go:0,air:0},{f});x.save();x.translate(p.x,p.y);ln([[f*13,-46],[f*20,-33],[f*4+q*5,-27+Math.abs(q)*3]],13,'#5f3c20');ln([[f*13,-46],[f*20,-33],[f*4+q*5,-27+Math.abs(q)*3]],9.5,'#8a5a34');for(const s of[-6,6]){el(f*3+s,-63,6,4.6,'#8a5f3c');ln([[f*4+s-4,-62],[f*4+s,-60],[f*4+s+4,-62]],2.2,'#120b06')}x.restore()}
-function drawSpot(a,b,st,n){x.save();x.translate(a-mid(0),b-(LOW-58));drawPlace(0,st==='laid'?'lit':st);x.restore();if(st==='laid'){x.save();el(a,b,23,23,'#2b2413');x.strokeStyle=GOLD;x.lineWidth=5;x.shadowColor=GOLD;x.shadowBlur=12;x.beginPath();x.arc(a,b,23,0,7);x.stroke();x.shadowBlur=0;x.fillStyle='#fff1b8';x.font='800 28px system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(n,a,b+1.5);x.restore()}}
+function drawSpot(a,b,st,n){x.save();x.translate(a-mid(0),b-(LOW-58));drawPlace(0,st==='laid'?'lit':st);x.restore();if(st==='laid'){x.save();el(a,b,23,23,'#2b2413');x.strokeStyle=GOLD;x.lineWidth=5;x.shadowColor=GOLD;x.shadowBlur=12;x.beginPath();x.arc(a,b,23,0,7);x.stroke();x.shadowBlur=0;x.fillStyle='#fff1b8';x.font='800 28px system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';upright(a,()=>x.fillText(n,a,b+1.5));x.restore()}}
 function drawRoad(pts,o={}){if(pts.length<2)return;x.save();x.lineCap=x.lineJoin='round';const path=()=>{x.beginPath();pts.forEach((q,i)=>i?x.lineTo(q[0],q[1]-6):x.moveTo(q[0],q[1]-6))};x.strokeStyle=o.pale?'rgba(174,184,198,.16)':'rgba(255,217,138,.2)';x.lineWidth=13;path();x.stroke();x.strokeStyle=o.pale?'#8d98a8':GOLD;x.lineWidth=4.5;x.setLineDash([1,11]);path();x.stroke();x.setLineDash([]);
   if(o.run!==undefined){const L=[0];for(let i=1;i<pts.length;i++)L.push(L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));const v=cl(o.run)*L[L.length-1];let i=1;while(i<L.length-1&&L[i]<v)i++;const q=(v-L[i-1])/((L[i]-L[i-1])||1),a=mix(pts[i-1][0],pts[i][0],q),b=mix(pts[i-1][1],pts[i][1],q)-6;
     x.strokeStyle='#fff1b8';x.lineWidth=5;x.beginPath();pts.slice(0,i).forEach((z,j)=>j?x.lineTo(z[0],z[1]-6):x.moveTo(z[0],z[1]-6));x.lineTo(a,b);x.stroke();x.shadowColor=GOLD;x.shadowBlur=18;el(a,b,7.5,7.5,'#fffbe8')}
@@ -356,8 +359,8 @@ const $=i=>document.getElementById(i),c=$('c');x=c.getContext('2d');
 const PARTS=[PART1,PART2,PART3,PARTEND].filter(Boolean);let W=0,H=0,D=1,easy=false,at=0,st,last=0,veil=0,nextAt=-1,plays={t:0,lost:[]};const I={dir:0,hop:0,punch:0};
 const size=()=>{D=Math.min(2,devicePixelRatio||1);W=c.clientWidth;H=c.clientHeight;c.width=W*D;c.height=H*D};new ResizeObserver(size).observe(c);
 function start(i){at=i;st=PARTS[i].make(easy);I.hop=I.punch=0;for(const b of document.querySelectorAll('[data-p]'))b.setAttribute('aria-pressed',+b.dataset.p===i)}
-function tick(dt){const P=PARTS[at];if(nextAt>=0){veil=Math.min(1,veil+dt*2.6);if(veil>=1){start(nextAt);nextAt=-1;return}P.step(st,dt,{dir:0,hop:0,punch:0});return}veil=Math.max(0,veil-dt*2.2);P.step(st,dt,I);I.hop=I.punch=0;if(P.won(st)&&at<PARTS.length-1)nextAt=at+1}
-function draw(){const P=PARTS[at];x.setTransform(D,0,0,D,0,0);x.globalAlpha=1;P.draw(st,W,H);x.setTransform(D,0,0,D,0,0);x.globalAlpha=1;
+function tick(dt){const P=PARTS[at];if(nextAt>=0){veil=Math.min(1,veil+dt*2.6);if(veil>=1){start(nextAt);nextAt=-1;return}P.step(st,dt,{dir:0,hop:0,punch:0});return}veil=Math.max(0,veil-dt*2.2);P.step(st,dt,{dir:I.dir*FLIP,hop:I.hop,punch:I.punch});I.hop=I.punch=0;if(P.won(st)&&at<PARTS.length-1)nextAt=at+1}
+function draw(){const P=PARTS[at];x.setTransform(D,0,0,D,0,0);x.globalAlpha=1;x.save();if(FLIP<0){x.translate(W,0);x.scale(-1,1)}P.draw(st,W,H);x.restore();x.setTransform(D,0,0,D,0,0);x.globalAlpha=1;
   const h=P.hearts(st);if(h!==null)for(let i=0;i<5;i++){x.globalAlpha=i<h?1:.25;x.fillStyle='#d9534f';x.beginPath();x.arc(20+i*24,22,8,0,7);x.fill()}x.globalAlpha=1;
   if(veil>0){x.globalAlpha=veil;x.fillStyle='#0f1218';x.fillRect(0,0,W,H);x.globalAlpha=1}const l=P.line?P.line(st):'';if($('w').textContent!==l)$('w').textContent=l;$('b').textContent=P.end&&P.end(st)?'Again?':'Again'}
 // his thumb: drag along to walk, flick up to hop, tap to knock
@@ -367,6 +370,7 @@ c.addEventListener('pointerup',()=>{if(q&&!q.m&&performance.now()-q.t<350)I.punc
 const K={},go=()=>{I.dir=(K.ArrowRight||0)-(K.ArrowLeft||0)};c.addEventListener('keydown',e=>{const k=e.key;if(!['ArrowLeft','ArrowRight','ArrowUp',' '].includes(k))return;e.preventDefault();if(e.repeat)return;K[k]=1;if(k==='ArrowUp')I.hop=1;if(k===' ')I.punch=1;go()});c.addEventListener('keyup',e=>{K[e.key]=0;go()});c.addEventListener('blur',()=>{for(const k in K)K[k]=0;I.dir=0});
 $('b').onclick=()=>{start(0);c.focus({preventScroll:true})};$('e').onclick=()=>{easy=!easy;$('e').textContent=easy?'Easy: on':'Easy: off';start(at);c.focus({preventScroll:true})};for(const b of document.querySelectorAll('[data-p]'))b.onclick=()=>{start(+b.dataset.p);c.focus({preventScroll:true})};
 function loop(m){let dt=Math.min(.1,(m-last)/1000||0);last=m;while(dt>0){tick(Math.min(1/60,dt));dt-=1/60}draw();requestAnimationFrame(loop)}
+FLIP=-1; // one way round for all of 7-10, the engine's (the lead, 6:34 PM): the ring left, the slab right. The parts keep their own numbers, the picture and the thumb are turned
 size();start(0);window.__g=()=>({at,st,PARTS});window.__start=start;requestAnimationFrame(loop);
 
 }</script></body></html>

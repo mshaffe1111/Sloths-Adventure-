@@ -7,6 +7,7 @@ canvas{display:block;width:100%;flex:1 1 0;min-height:0;touch-action:none;user-s
 .how{padding:8px 12px calc(10px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:7px;align-items:center}
 #w{flex:1 0 100%;margin:0;min-height:1.4em;color:#ffd98a;font-weight:700;font-size:18px}.k{flex:1 0 100%;font-size:15px;display:flex;flex-wrap:wrap;gap:2px 16px}
 button{font:700 15px/1 system-ui,sans-serif;min-height:44px;min-width:44px;padding:0 10px;border-radius:12px;border:2px solid #7b8698;background:none;color:#f1eee4}button[aria-pressed=true]{border-color:#ffd98a;color:#ffd98a}#b{border-color:#ffd98a;color:#ffd98a;margin-left:auto}
+@media (max-width:360px){#w{font-size:15px}.k{font-size:13px;gap:0 10px}button{padding:0 7px;font-size:14px}.how{gap:5px;padding:6px 8px 8px}}
 @media (orientation:landscape) and (max-height:500px){body{flex-direction:row}.how{width:168px;align-content:flex-start;flex:none;padding:10px}.k{display:none}button{flex:1 1 auto;padding:0 8px}#b{margin:0}}
 </style></head><body>
 <canvas id="c" tabindex="0" role="img" aria-label="A playable picture. Drag to walk, flick up to hop, tap to knock. A giant stone hand does what you did, a breath later."></canvas>

@@ -69,6 +69,7 @@ For DIRECT-52 (7-2, 7-4, 7-6), DIRECT-54 (7-3, 7-7, 7-8, 7-9), DIRECT-63 (7-5), 
 | | round 3, he has moved | the Golem | Where... was I... | 4 | NEW |
 | | round 3, he was walked into | Pokey | I was standing on his road. | 4.5 | NEW, once |
 | | round 3, he can't find it | Pokey | He wants to finish. I'll stand still. | 5 | NEW. The first "still" in the world |
+| | the ring has fallen, he has scratched himself because Pokey did, 1.0 s of nothing | the Golem | **I have had that itch for a thousand years.** | 6 | **ACCEPTED by the lead, 6:34 PM.** His first whole sentence, the only one without a single "...". After it he is slow again. **In no level before this one may anybody say "itch" or "a thousand years"** |
 | | *the scenes after, whole* | | *"In... under... an hour." … "I... always... do." The photograph* | | BUILT |
 
 **When he is hurt,** one of these, 7-1 to 7-8 (7-7 and 7-9 have no hearts):
