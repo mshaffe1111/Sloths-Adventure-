@@ -11,7 +11,7 @@ import type { Platform, PlayerState, Vine } from '../types.ts';
 import { drawHeroSloth } from '../vectorArt.ts';
 import { LOOK_BACK, lookBackSecs, PaperGrid, STROKE, StrokeLine, wideAt, type InkSun, type StrokeRow } from '../stroke.ts';
 import { drawPaperBird, PaperBirds } from '../strokeBirds.ts';
-import { Brush, Inked, drawBlot, drawInk, drawInkLiana, freeInk, hueAt, INK, inkBytes, inkPieces, PaperSheet, Picture, warmBlots, warmInk, warmLiana, type Dab, type InkPiece } from '../strokeArt.ts';
+import { Brush, Inked, drawBlot, drawInk, drawInkLiana, drawName, freeInk, hueAt, INK, inkBytes, inkPieces, NAME_BOX, PaperSheet, Picture, warmBlots, warmInk, warmLiana, type Dab, type InkPiece } from '../strokeArt.ts';
 
 /** for a draw check alone (direct/strokeHarness.ts): this road (his feet) is behind him already as the stage starts, so a check that sets him down
  *  anywhere sees the coloured picture, the dearest there is */
@@ -193,7 +193,7 @@ export class StrokePiece implements StagePiece {
     const pic = this.picture?.cv;
     if (!pic) return;
     // (in view px. `fit`: all of it in the view, which is its own: the hearts and the bar are away)
-    const w = r.x1 - r.x0, h = r.foot - r.top, wide = vw > vh, fit = Math.min((vw * 0.94) / w, (vh * TALL) / h), X1 = (vw - w * fit) / 2, Y1 = (vh - h * fit) / 2;
+    const w = r.x1 - r.x0, h = r.foot - r.top, wide = vw > vh, fit = Math.min((vw * 0.94) / w, (vh * (wide ? TALL : TALL - 0.03)) / h), X1 = (vw - w * fit) / 2, Y1 = (vh - h * fit) * (wide ? 0.5 : 0.3);
     const t0 = L.in + (wide ? 0 : L.back), go = Math.min(1, Math.max(0, (this.back - t0) / L.line)), n = Math.round(this.line.n * go);
     if (this.picture) this.again?.lay(n, this.picture.onto);
     let s = fit, x = X1, y = Y1;
@@ -229,6 +229,9 @@ export class StrokePiece implements StagePiece {
     this.line.blots.forEach((b, i) => { if (b.at <= n) drawBlot(ctx, i, b.x, b.y, hueAt((r.foot - b.y) / h), 1.7 * (1 + 0.9 * Math.max(0, 1 - (n - b.at) / 6))); });
     ctx.restore();
     this.drawHim(ctx, host, n - 1, k, ox, oy);
+    // (and at the last, the picture whole, he signs it: as tall as he stands there, at the foot of the sheet; the lead, 12-23)
+    const T = (60 * Math.max(fit, HIM)) / (NAME_BOX.up + NAME_BOX.down), end = X1 + w * fit;
+    drawName(ctx, wide ? end + vw * 0.025 : Math.min(end, vw * 0.97) - NAME_BOX.w * T, wide ? Y1 + h * fit - NAME_BOX.down * T : (Y1 + h * fit + vh) / 2 + (NAME_BOX.up - NAME_BOX.down) * T * 0.5, T, (this.back - lookBackSecs + L.rest - 0.15) / L.sign);
   }
   /** at the tip of the line, bigger than he would be (a true one is a speck): he goes the way he went */
   private drawHim(ctx: CanvasRenderingContext2D, host: PieceHost, i: number, k: number, ox: number, oy: number) {
