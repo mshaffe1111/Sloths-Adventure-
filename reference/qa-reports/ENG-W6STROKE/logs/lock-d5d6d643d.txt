@@ -1,8 +1,0 @@
-part 2 EXIT 0: lock: 13/13 stages unchanged
-part 0 EXIT 0: lock: 12/12 stages unchanged
-part 1 EXIT 0: lock: 13/13 stages unchanged
-part 4 EXIT 0: lock: 13/13 stages unchanged
-part 3 EXIT 0: lock: 13/13 stages unchanged
-part 5 EXIT 0: lock: 13/13 stages unchanged
-part 7 EXIT 0: lock: 12/12 stages unchanged
-part 6 EXIT 0: lock: 13/13 stages unchanged
