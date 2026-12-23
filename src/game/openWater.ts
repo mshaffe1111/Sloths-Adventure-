@@ -2,7 +2,8 @@
  * openWater — OPEN WATER on a stage (World 6's foundation piece, ENG-SWIM): water he meets in the open, in two kinds told apart at a glance.
  *   clear   you can see the bottom: he wades where it is shallow and swims where it is deep (swim.ts, in this row's own numbers, OPEN_FEEL)
  *   gray    flat, still, shows nothing, mirrors the trees: somebody is in it. It costs a heart and puts him back on the last root he
- *           stood on; on Easy he is only put back (GRAY_PRICE, World 5's own rule for a drop: fallPrice.ts)
+ *           stood on; on Easy he is only put back (GRAY_PRICE, World 5's own rule for a drop: fallPrice.ts). Where a light falls on it, it is clear
+ *           (waterLight.ts)
  * and `mud`: a clear water that goes gray from one end to the other, slowly, once he is past a point, a way out always in reach; clear again
  * when he is back at his flag. A level lays rows (direct/lay.ts Beat.water); the floors and roots in the water are the level's own floors.
  * Rules here, drawing in openWaterArt.ts, the running piece in pieces/openWaterPiece.ts. No stage id, world number or x of its own.
@@ -11,6 +12,7 @@ import type { FallPrice } from './fallPrice.ts';
 import { PHYS } from './physics.ts';
 import { depthAt, SWIM, type CalmPool, type SwimFeel } from './swim.ts';
 import type { Platform } from './types.ts';
+import { lightFaults, lightReach, meets, swimsGray, type WaterLight } from './waterLight.ts';
 import type { StiltDecor } from './w6StiltArt.ts';
 
 /** how open water swims: about his run (285) with a push at each stroke, a glide between, a real dive (ENG-SWIM's numbers; 6-7's well keeps SWIM's) */
@@ -68,6 +70,8 @@ export interface OpenWaterRow {
   roots?: ReadonlyArray<{ x0: number; x1: number; up: number }>;
   /** pictures standing in it, behind him: World 6's root arches, cattails, posts (w6StiltArt.ts StiltDecor); nothing in them touches him */
   dress?: readonly StiltDecor[];
+  /** gray only: LIGHT THAT FALLS ON IT (waterLight.ts, ENG-W6A): there it is clear, and safe to swim. Then it needs a bed and ways out as clear water does */
+  lights?: readonly WaterLight[];
   /** its fish: how many small ones live in it (clear only; default by its width) */
   fish?: number;
 }
@@ -89,7 +93,7 @@ export function waysOut(r: OpenWaterRow, platforms: readonly Platform[]): Platfo
 }
 
 /** what is wrong with a stage's water, in words (direct/lay.ts throws them); [] when it is right */
-export function waterFaults(rows: readonly OpenWaterRow[], platforms: readonly Platform[], world: { width: number; height: number }): string[] {
+export function waterFaults(rows: readonly OpenWaterRow[], platforms: readonly Platform[], world: { width: number; height: number }, easy = false): string[] {
   const bad: string[] = [];
   const solid = platforms.filter((p) => p.type === 'solid');
   rows.forEach((r, i) => {
@@ -110,22 +114,26 @@ export function waterFaults(rows: readonly OpenWaterRow[], platforms: readonly P
     }
     if (r.kind === 'gray') {
       if (r.mud) bad.push(`${name}: mud is a clear water's`);
-      if (r.petals?.some(([, y]) => y > r.y)) bad.push(`${name}: a petal under gray water, where nothing can be fetched`);
-      // (gray meeting clear with nothing between is refused: a thumb held right would swim from a gift into a lost life)
+      const lit = (x: number) => (r.lights ?? []).some((l) => { const [a, b] = lightReach(l, easy); return x > a + 20 && x < b - 20; });
+      if (r.petals?.some(([x, y]) => y > r.y && !lit(x))) bad.push(`${name}: a petal under gray water, where nothing can be fetched`);
       // (ENG-W6A: low roots standing in it, to hop along)
       for (const q of r.roots ?? []) {
         if (q.x0 < r.x0 + 40 || q.x1 > r.x1 - 40) bad.push(`${name}: its root at x ${q.x0} is not in it, 40 px or more from its ends`);
         if (!(q.up >= GRAY_LOW && q.up <= SWIM.climbOut)) bad.push(`${name}: its root at x ${q.x0} is ${q.up} px over the water: ${GRAY_LOW} to ${SWIM.climbOut}`);
         if (q.x1 - q.x0 < 90) bad.push(`${name}: its root at x ${q.x0} is under 90 px wide`);
       }
-      for (const q of rows) if (q.kind === 'clear' && (Math.abs(q.x1 - r.x0) < 1 || Math.abs(q.x0 - r.x1) < 1)) bad.push(`${name} meets clear water with no root between them`);
-      return;
-    }
+      if (!swimsGray(r, rows)) return;
+      // (gray he can swim in, lit or meeting clear water: a swimmer has a second of rings before it has him, so a thumb held on out of a gift is
+      //  warned, never robbed (waterLight.ts). It has a bed and ways out as clear water has)
+      bad.push(...lightFaults(r, rows, waysOut(r, platforms), easy));
+      for (const q of rows) if (meets(r, q) && q.y !== r.y) bad.push(`${name} meets the water at x ${q.x0}-${q.x1}, whose top is not level with it`);
+    } else if (r.lights?.length) bad.push(`${name}: a light on clear water does nothing`);
     if (r.bed - r.y < SWIM.minDepth) bad.push(`${name} is ${r.bed - r.y} px deep: under ${SWIM.minDepth} it is a wade, not a swim`);
     const outs = waysOut(r, platforms);
     // a way out at each end: a bank he climbs by swimming into it, never a wall
-    if (!outs.some((p) => p.x <= r.x0 + 1 || p.x + p.width <= r.x0 + SWIM.touch)) bad.push(`${name}: its left bank is too high to climb out onto (over ${SWIM.climbOut} px)`);
-    if (!outs.some((p) => p.x + p.width >= r.x1 - 1)) bad.push(`${name}: its right bank is too high to climb out onto (over ${SWIM.climbOut} px)`);
+    const open = (x: number) => rows.some((q) => q !== r && meets(q, r) && (Math.abs(q.x0 - x) < 1 || Math.abs(q.x1 - x) < 1));
+    if (!open(r.x0) && !outs.some((p) => p.x <= r.x0 + 1 || p.x + p.width <= r.x0 + SWIM.touch)) bad.push(`${name}: its left bank is too high to climb out onto (over ${SWIM.climbOut} px)`);
+    if (!open(r.x1) && !outs.some((p) => p.x + p.width >= r.x1 - 1)) bad.push(`${name}: its right bank is too high to climb out onto (over ${SWIM.climbOut} px)`);
     // a floor all along its bed
     for (let x = r.x0 + 30; x < r.x1 - 30; x += 60) if (!solid.some((p) => p.x <= x && p.x + p.width >= x && p.y >= r.y && p.y <= r.bed + 1)) { bad.push(`${name} has no bed at x ${x}`); break; }
     // room to swim: a root in the water leaves a way under it or is climbed over
@@ -133,7 +141,7 @@ export function waterFaults(rows: readonly OpenWaterRow[], platforms: readonly P
       if (p.x + p.width <= r.x0 || p.x >= r.x1 || p.y + p.height <= r.y || p.y > r.y || p.y + p.height >= r.bed) continue;
       if (p.y < r.y - SWIM.climbOut && r.bed - (p.y + p.height) < 90) bad.push(`${name}: the root at x ${p.x} can be neither climbed over nor swum under`);
     }
-    for (const q of r.roots ?? []) {
+    if (r.kind === 'clear') for (const q of r.roots ?? []) {
       if (q.x0 < r.x0 || q.x1 > r.x1) bad.push(`${name}: its root at x ${q.x0} is not in it`);
       if (!(q.up >= 4 && q.up <= SWIM.climbOut)) bad.push(`${name}: its root at x ${q.x0} is ${q.up} px over the water: 4 to ${SWIM.climbOut}, or he cannot climb out onto it`);
       if (q.x1 - q.x0 < 90) bad.push(`${name}: its root at x ${q.x0} is under 90 px wide`);
@@ -162,12 +170,12 @@ export function waterFaults(rows: readonly OpenWaterRow[], platforms: readonly P
  * a stage as the level check and the route read it (levelCheck.ts validateStage, tools/inspect/route.ts): clear water deep enough to swim is a
  * FLOOR lying at its top, for he goes anywhere in it, climbs out of it onto any bank or root, and leaps from it; its bed is no floor, and a
  * petal in it is fetched from its top. The floor lies where a plain jump off it tops out as his leap does (DECK under the water, the leap
- * flown: 79 px over the water). The stage itself, untouched, where it lays no clear water
+ * flown: 79 px over the water). Gray a light falls on is one too, as far as its light ever reaches. The stage itself, untouched, where it lays no clear water
  */
 export const DECK = 29;
 const DECK_ID = 900000;
 export function swimView<S extends { openWater?: OpenWaterRow[]; platforms: Platform[]; collectibles: Array<{ x: number; y: number }> }>(stage: S): S {
-  const clear = stage.openWater?.filter((r) => r.kind === 'clear') ?? [];
+  const rows = stage.openWater ?? [], clear = rows.filter((r) => r.kind === 'clear' || swimsGray(r, rows));
   if (!clear.length) return stage;
   let id = DECK_ID;
   const decks: Platform[] = [], beds = new Set<Platform>();
@@ -178,7 +186,9 @@ export function swimView<S extends { openWater?: OpenWaterRow[]; platforms: Plat
     for (let x = r.x0; x < r.x1; x += 5) {
       // (a root over the water parts it: he climbs onto it from either side, or swims under)
       const dry = stage.platforms.some((p) => p.type === 'solid' && p.y <= r.y && p.y + p.height > r.y && x > p.x - 5 && x < p.x + p.width + 5);
-      if (!dry && depthAt(w, x, stage.platforms) >= SWIM.minDepth) from ??= x; else end(x);
+      // (lit gray: a floor wherever a light ever falls. When it does is the player's to watch, as with any piece that comes and goes)
+      const lit = r.kind === 'clear' || !!r.lights?.some((l) => { const [a, b] = lightReach(l, false); return x >= a && x <= b; });
+      if (lit && !dry && depthAt(w, x, stage.platforms) >= SWIM.minDepth) from ??= x; else end(x);
     }
     end(r.x1);
     for (const p of stage.platforms) if (p.bed && p.y - r.y >= SWIM.minDepth && p.x < r.x1 && p.x + p.width > r.x0) beds.add(p);

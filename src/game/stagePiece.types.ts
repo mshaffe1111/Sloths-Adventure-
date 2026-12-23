@@ -110,6 +110,8 @@ export interface PieceHost {
    * frame last drawn: read in a 'glow' draw it is this frame's; in a step, the last frame's. 1 before any frame is drawn (and headless)
    */
   lightAt(x: number, y: number): number;
+  /** no thing may come up out of the water at x now: a light clears it there, or he is being warned there already (waterLight.ts, ENG-W6A). Unset: never so */
+  waterHushed?(x: number): boolean;
   /** the puzzle kit's glowing things this step (puzzlePlay.ts lights(): a bead set down, landed or flying, a lit cradle; a carried bead
    *  is dim and gives none): world middle and radius. Unlike lightAt it is the rooms' own state, the same headless. Unset: none */
   kitLights?(): ReadonlyArray<{ x: number; y: number; r: number }>;

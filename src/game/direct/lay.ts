@@ -97,6 +97,7 @@ import { lipFaults } from '../mossReach.ts';
 import { skillGuaranteedAt } from '../skills.ts';
 import { LIGHT_KIND, lightFaults, lightMoment, lightSourceFaults, type LightBy, type LightKind, type LightMoment, type LightStop } from '../w5LightRow.ts'; // (ENG-LIGHT)
 import { GRAY_PRICE, ROOT_UNDER, WATER_SHAKE, waterFaults, type OpenWaterRow } from '../openWater.ts'; // (ENG-SWIM)
+import { swimsGray } from '../waterLight.ts'; // (ENG-W6A)
 import { RINGS_SEEN, ringsFaults, type RingsRow } from '../ringsUp.ts'; // (ENG-W6A)
 // (ENG-W5D: the feast at bug size)
 import { W5_TEACH } from '../w5Kit.ts'; // (ENG-W5D: DirectLayout.known)
@@ -1629,8 +1630,8 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   for (const q of lipRocks(floorPlats, gorge.lips)) q.art = 'lipRock';
   // (ENG-SWIM: the builder's check on the open water, once every floor and root in it is laid)
   if (water.length) {
-    for (const p of platforms) if (p.height >= 50 && water.some((w) => w.kind === 'clear' && p.y > w.y && p.x < w.x1 && p.x + p.width > w.x0)) p.bed = true;
-    const bad = waterFaults(water, platforms, L);
+    for (const p of platforms) if (p.height >= 50 && water.some((w) => (w.kind === 'clear' || swimsGray(w, water)) && p.y > w.y && p.x < w.x1 && p.x + p.width > w.x0)) p.bed = true;
+    const bad = waterFaults(water, platforms, L, setting === 'easy');
     if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`);
   }
   if (rings.length) {

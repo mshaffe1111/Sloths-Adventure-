@@ -259,7 +259,8 @@ test('the rows: every bad placement throws, in words', () => {
     [/under 480 px wide/, ({ L, w }) => { w.x1 = 800; L.beats[0].floors![1].x1 = 800; L.beats[0].floors![2].x0 = 800; }],
     [/bank stands 8 px over it, under 14/, ({ L }) => { L.beats[0].floors![2] = { x0: 1600, x1: 1900, y: 770 }; L.beats[0].floors!.push({ x0: 2000, x1: 2400, y: 776 }); L.beats[0].water!.push({ kind: 'gray', x0: 1900, x1: 2000, y: 784, bed: 1050 }); }],
     [/overlaps the water/, ({ L }) => L.beats[0].water!.push({ kind: 'gray', x0: 1500, x1: 1580, y: 784, bed: 1050 })],
-    [/meets clear water with no root/, ({ L, w }) => { w.x1 = 1500; L.beats[0].water!.push({ kind: 'gray', x0: 1500, x1: 1600, y: 784, bed: 1050 }); }],
+    // (gray may meet clear where he can swim in both, waterLight.ts: with a bed, and level)
+    [/gray water at x 1500-1600 has no bed at x/, ({ L, w }) => { w.x1 = 1500; L.beats[0].floors![1].x1 = 1500; L.beats[0].water!.push({ kind: 'gray', x0: 1500, x1: 1600, y: 784, bed: 1050 }); }],
     [/cannot climb out onto it/, ({ w }) => (w.roots = [{ x0: 900, x1: 1100, up: 90 }])],
     [/under 90 px wide/, ({ w }) => (w.roots = [{ x0: 900, x1: 960, up: 20 }])],
     [/its mud comes at 200/, ({ w }) => (w.mud = { from: 'left', at: 800, speed: 200 })],

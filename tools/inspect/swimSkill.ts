@@ -2,10 +2,12 @@
  * THE BOTS' SWIM (ENG-SWIM; openWater.ts): what a first-timer does in clear water, on the game's own gestures and nothing else: the thumb held
  * the way on, and now and then a slide down (a dive), a flick up (a leap, a kick up from under), or the thumb off the glass for a moment. A
  * bot never needs a trick to get out: the thumb held toward a bank or a root climbs him out. With mud behind him nobody plays: he goes.
- * On land, the water's top is a floor he can walk off onto (waterDeck), gray water never is. Its own random stream, so a stage with no open
+ * On gray water a light falls on, lightSkill.ts. On land, the water's top is a floor he can walk off onto (waterDeck), gray water never is. Its own random stream, so a stage with no open
  * water draws not one number more.
  */
 import { DECK, graySwum, swimView } from '../../src/game/openWater.ts';
+import { swimsGray } from '../../src/game/waterLight.ts'; // (ENG-W6A)
+import { lightSwim } from './lightSkill.ts'; // (ENG-W6A)
 import type { GeneratedStage } from '../../src/game/stageGenerator.ts';
 import type { Pad } from '../../src/game/realPlay.ts';
 import type { OpenWaterPiece } from '../../src/game/pieces/openWaterPiece.ts';
@@ -27,6 +29,8 @@ export function waterDeck(stage: GeneratedStage, piece: OpenWaterPiece | null | 
   for (const q of waterDecks(stage)) {
     if (x < q.x || x > q.x + q.width || q.y < y - 6 || q.y > y + Math.max(down, DECK + 40)) continue;
     const i = stage.openWater!.findIndex((r) => x > r.x0 && x < r.x1);
+    // (gray a light falls on is a floor to him while it is lit: waterLight.ts, ENG-W6A)
+    if (i >= 0 && swimsGray(stage.openWater![i], stage.openWater!)) { if (piece?.litAt(x)) return q; continue; }
     if (i >= 0 && piece && graySwum(stage.openWater![i], x + (stage.openWater![i].mud?.from === 'right' ? 200 : -200), piece.front(i))) continue;
     return q;
   }
@@ -45,6 +49,8 @@ export class SwimThumb {
     if (!p.swim?.open) { this.act = 'swim'; this.until = t + 0.6; return null; }
     if (!SWIM_SKILL.on) return {};
     this.did.swum += dt;
+    const lit = lightSwim(p, dir, stage.openWater!, stage.platforms, piece); // (ENG-W6A)
+    if (lit) { this.act = 'swim'; this.until = t + 0.6; return lit; }
     const i = stage.openWater!.findIndex((r) => p.x > r.x0 && p.x < r.x1), r = stage.openWater![i];
     const mud = !!r?.mud && piece?.front(i) !== undefined;
     const left = r ? (dir > 0 ? r.x1 - p.x : p.x - r.x0) : 0;

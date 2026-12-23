@@ -11,7 +11,7 @@ import { drawAfter, drawRiser, drawWarning, warmRings } from '../ringsArt.ts';
 import { GONE, grayAt, highOf, placesOf, RINGS, RINGS_SEEN, RISERS, ringsAt, ringsHit, ringsTimes, rootOf, SEE, type RingsPhase, type RingsRow, type RingsTimes } from '../ringsUp.ts';
 
 /** one place now: where, the water's top there, how long since its rings began (s; under 0: it has not), what it does */
-export interface RingsNow { row: RingsRow; x: number; y: number; since: number; phase: RingsPhase; u: number; top: number; /** its rings' room, a side (px) */ room: number; /** the rings before these (s ago), for the last ring after it */ t: RingsTimes }
+export interface RingsNow { row: RingsRow; x: number; y: number; since: number; phase: RingsPhase; u: number; top: number; /** its rings' room, a side (px) */ room: number; t: RingsTimes; /** this turn of it is called off (a light fell there while it rang), and its own clock, called off or not */ held: boolean; raw: number }
 
 export class RingsPiece implements StagePiece {
   readonly kind = 'rings';
@@ -31,7 +31,7 @@ export class RingsPiece implements StagePiece {
     this.clock = this.rows.map(() => NaN);
     this.mine = this.rows.map((row) => {
       const t = ringsTimes(row, easy), half = RISERS[row.up].half;
-      const at = (x: number): RingsNow => { const w = grayAt(this.water, x, half); return { row, x, y: w?.y ?? 0, since: -1, phase: 'quiet', u: 0, top: 0, room: w ? Math.max(26, Math.min(x - w.x0, w.x1 - x) - 2) : 60, t }; };
+      const at = (x: number): RingsNow => { const w = grayAt(this.water, x, half); return { row, x, y: w?.y ?? 0, since: -1, phase: 'quiet', u: 0, top: 0, room: w ? Math.max(26, Math.min(x - w.x0, w.x1 - x) - 2) : 60, t, held: false, raw: -1 }; };
       const all = row.at === 'him' ? [{ ...at(row.x0!), x: NaN }] : placesOf(row).map(at);
       this.now.push(...all);
       return all;
@@ -73,6 +73,12 @@ export class RingsPiece implements StagePiece {
     this.set(q, 0, host);
   }
   private set(q: RingsNow, since: number, host: PieceHost) {
+    // (a light on the water there, or he is being warned there already (PieceHost.waterHushed): this turn of it is called off, all of it, and the next
+    //  one rings as ever: never up with its rings not seen)
+    if (since < q.raw) q.held = false;
+    q.raw = since;
+    if (since >= 0 && since < q.t.rings && host.waterHushed?.(q.x)) q.held = true;
+    if (q.held) since = -1;
     const was = q.phase, s = ringsAt(since, q.t, highOf(q.row));
     q.since = since; q.phase = s.phase; q.u = s.u; q.top = s.top;
     if (was === s.phase || Math.abs(q.x - host.player.x) > 420) return;
@@ -85,7 +91,8 @@ export class RingsPiece implements StagePiece {
     const p = host.player;
     if (p.invincibleTimer > 0) return null;
     for (const q of this.now) {
-      if (q.top <= 0 || !ringsHit(q.row.up, q.x, q.y, q.top, p.x, p.y)) continue;
+      // (never in the light, however it came there: what is lit is safe)
+      if (q.top <= 0 || !ringsHit(q.row.up, q.x, q.y, q.top, p.x, p.y) || (p.swim && host.waterHushed?.(q.x))) continue;
       // (in the air it would be the hit and then the water: it is the water's price, once; on his feet he stays where he stands)
       return p.grounded ? { amount: 1, fromX: q.x, hold: true } : { amount: 1, fromX: q.x, toRoot: true };
     }
@@ -94,7 +101,7 @@ export class RingsPiece implements StagePiece {
   /** put back or at his flag: every clock waits for him */
   respawn() {
     this.clock.fill(NaN);
-    for (const q of this.now) { q.since = -1; q.phase = 'quiet'; q.u = 0; q.top = 0; }
+    for (const q of this.now) { q.since = -1; q.phase = 'quiet'; q.u = 0; q.top = 0; q.held = false; q.raw = -1; }
   }
   /** Dot's card keeps off the rings near him and all the way up to where a thing will hang, before it comes: a card is slower to move than a spear */
   guideWants(out: Array<{ x0: number; y0: number; x1: number; y1: number }>) {

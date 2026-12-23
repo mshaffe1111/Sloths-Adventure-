@@ -991,6 +991,7 @@ export class GameEngine {
       e.camera.trauma = Math.min(1, e.camera.trauma + n);
     },
     lightAt: (x, y) => e.lightAt(x, y),
+    waterHushed: (x) => !!e.openW?.hushed(x), // (ENG-W6A)
     kitLights: () => e.kit?.lights() ?? [],
     wantOut: (id) => !!e.wants?.output(id),
     addRope: (r) => {
@@ -3722,7 +3723,7 @@ export class GameEngine {
       }
       if (this.splashedIn && (p.grounded || p.climbing || p.y < this.splashedIn.y - 30)) this.splashedIn = null;
       // (ENG-SWIM, ENG-W6A: gray water, or a clear one the mud has turned: a drop with a price like any other, openWater.ts GRAY_PRICE)
-      const gray = this.isGameOver ? undefined : this.openW?.costs(p.x, p.y);
+      const gray = this.isGameOver ? undefined : this.openW?.costs(p.x, p.y, !!p.swim);
       if (gray) {
         this.spawnWaterSplash(p.x, gray.y);
         sound.playSplash(0);
@@ -9221,7 +9222,7 @@ export class GameEngine {
   private openW: OpenWaterPiece | null = null;
   /** the calm water at x he may swim in: a puzzle room's (6-7's well), or the stage's own open water */
   private swimWater(x: number): CalmPool | undefined {
-    return poolAt(this.calmPools(), x) ?? this.openW?.pool(x);
+    return poolAt(this.calmPools(), x) ?? this.openW?.pool(x, !!this.player.swim || this.player.leapt !== undefined); // (ENG-W6A: a swimmer, or one who leapt out of it, swims in gray too, for the second it gives him)
   }
   /** the calm water of this stage (swim.ts): today, the water a puzzle room's raft floats in (6-7's well) */
   private calmPools(): CalmPool[] {

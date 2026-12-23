@@ -75,8 +75,10 @@ const wrapX = (g: CanvasRenderingContext2D, w: number, draw: () => void) => {
   for (const d of [-w, 0, w]) { g.save(); g.translate(d, 0); draw(); g.restore(); }
 };
 
+/** the gray body's last line, for what is filled on down under it */
+const GRAY_FOOT = '#5a6569';
 /** the gray's own colour, top to bottom: pale where the sky lies in it, darker down */
-function grayWash(g: CanvasRenderingContext2D, w: number, h: number) {
+export function grayWash(g: CanvasRenderingContext2D, w: number, h: number) {
   const s = g.createLinearGradient(0, 0, 0, h);
   s.addColorStop(0, '#929c9c');
   s.addColorStop(0.45, '#7b8587');
@@ -525,14 +527,16 @@ export function paintWater(name: WaterFrame, i: number, g: CanvasRenderingContex
 export interface WaterView { x0: number; x1: number; y0: number; y1: number }
 
 /** `name` repeated from a to b (world px), its top at y, `h` px of it drawn, slid `shift`, laid from the world's own origin so it never swims with the view */
-function tile(ctx: CanvasRenderingContext2D, name: WaterFrame, a: number, b: number, y: number, h: number, shift = 0) {
+function tile(ctx: CanvasRenderingContext2D, name: WaterFrame, a: number, b: number, y: number, h: number, shift = 0, from = 0) {
   const c = pic(name);
-  if (!c || b <= a || h <= 0) return;
+  // (`from`: only from this far down the picture)
+  if (!c || b <= a || h <= from) return;
   const W = WATER_FRAMES[name].w, H = Math.min(h, WATER_FRAMES[name].h);
+  if (H <= from) return;
   for (let x = Math.floor((a - shift) / W) * W + shift; x < b; x += W) {
     // (cut to a..b by the source box: no clip)
     const l = Math.max(a, x), q = Math.min(b, x + W);
-    if (q - l > 0.01) ctx.drawImage(c, (l - x) * DENSITY, 0, (q - l) * DENSITY, H * DENSITY, l, y, q - l, H);
+    if (q - l > 0.01) ctx.drawImage(c, (l - x) * DENSITY, from * DENSITY, (q - l) * DENSITY, (H - from) * DENSITY, l, y + from, q - l, H - from);
   }
 }
 
@@ -632,7 +636,7 @@ export function drawBankToes(ctx: CanvasRenderingContext2D, beds: readonly Bed[]
 }
 
 /** over him: the clear veil from the waterline down and the scalloped top */
-export function drawClearFront(ctx: CanvasRenderingContext2D, r: OpenWaterRow, beds: readonly Bed[], time: number, v: WaterView) {
+export function drawClearFront(ctx: CanvasRenderingContext2D, r: OpenWaterRow, beds: readonly Bed[], time: number, v: WaterView, top = true) {
   const a = Math.max(v.x0, r.x0), b = Math.min(v.x1, r.x1);
   if (b <= a) return;
   // (down to each bed's sand: the earth under a shelf is not under water)
@@ -641,6 +645,7 @@ export function drawClearFront(ctx: CanvasRenderingContext2D, r: OpenWaterRow, b
     const l = Math.max(a, q.w0), e = Math.min(b, q.w1);
     if (e > l) ctx.fillRect(l, r.y + 4, e - l, Math.min(v.y1, q.y + 8) - r.y - 4);
   }
+  if (!top) return;
   const bob = Math.sin(time * 1.1) * 1.4;
   tile(ctx, 'clearTop', a, b, r.y - 9 + bob, WATER_FRAMES.clearTop.h, Math.sin(time * 0.45) * 22 + time * 6);
 }
@@ -654,9 +659,50 @@ export function drawGrayBody(ctx: CanvasRenderingContext2D, r: OpenWaterRow, v: 
   const x0 = Math.max(v.x0, a <= r.x0 ? r.x0 - UNDER_BANK : a), x1 = Math.min(v.x1, b >= r.x1 ? r.x1 + UNDER_BANK : b), H = WATER_FRAMES.grayBody.h;
   tile(ctx, 'grayBody', x0, x1, r.y, H);
   if (r.kind === 'gray' && x1 > x0 && v.y1 > r.y + H) {
-    ctx.fillStyle = '#525c60';
+    ctx.fillStyle = GRAY_FOOT;
     ctx.fillRect(x0, r.y + H - 1, x1 - x0, v.y1 - r.y - H + 1);
   }
+}
+// (slices and patches lie side by side: each side on a whole pixel of the canvas, or every joint between two shows as a hair)
+let snapS = 0, snapE = 0, snapF = 0;
+/** read where the world lies on this canvas, once a layer, before a lit gray is drawn */
+export function snapWater(ctx: CanvasRenderingContext2D) { const m = ctx.getTransform?.(); snapS = m?.a || 0; snapE = m?.e || 0; snapF = m?.f || 0; }
+const snap = (x: number) => (snapS > 0 ? (Math.round(x * snapS + snapE) - snapE) / snapS : x);
+/** gray he can swim in (waterLight.ts): its dark part from a to b, over the ground of its bed, so no bottom shows; and down past the view's foot.
+ *  `from`: only what is this far under its top */
+export function drawGrayOver(ctx: CanvasRenderingContext2D, r: OpenWaterRow, v: WaterView, a: number, b: number, from = 0) {
+  const x0 = snap(Math.max(v.x0, a)), x1 = snap(Math.min(v.x1, b)), end = r.y + Math.max(from, WATER_FRAMES.grayBody.h - 2), y = snapS > 0 ? (Math.round(end * snapS + snapF) - snapF) / snapS : end;
+  if (x1 <= x0) return;
+  tile(ctx, 'grayBody', x0, x1, r.y, y - r.y, 0, from);
+  if (v.y1 > y) { ctx.fillStyle = GRAY_FOOT; ctx.fillRect(x0, y, x1 - x0, v.y1 - y); }
+}
+/** how many slices the gray thickens in, over its soft edge */
+const EDGE_SLICES = 13;
+/** the gray coming in over a lit patch's end at x, thickening the way `dir` goes over `w` px: the gray's own picture, slice by slice, so its trees run on */
+export function drawGrayEdge(ctx: CanvasRenderingContext2D, r: OpenWaterRow, x: number, dir: 1 | -1, w: number, v: WaterView, from = 0, most = 1) {
+  if (dir > 0 ? x > v.x1 || x + w < v.x0 : x < v.x0 || x - w > v.x1) return;
+  // (over the ground of its bed, pale on dark, thinner ones)
+  const g = ctx.globalAlpha, n = from > 0 ? EDGE_SLICES * 2 : EDGE_SLICES, one = w / n;
+  for (let k = 0; k < n; k++) {
+    const u = (k + 0.5) / n, a = x + dir * one * k, b = a + dir * one;
+    ctx.globalAlpha = g * most * u * u * (3 - 2 * u);
+    drawGrayOver(ctx, r, v, Math.min(a, b), Math.max(a, b), from);
+  }
+  ctx.globalAlpha = g;
+}
+/** a lit patch's top from a to b, thinning out over `w` px at each end that is soft */
+export function drawPatchTop(ctx: CanvasRenderingContext2D, r: OpenWaterRow, a: number, b: number, softL: boolean, softR: boolean, w: number, time: number, v: WaterView) {
+  const y = r.y - 9 + Math.sin(time * 1.1) * 1.4, shift = Math.sin(time * 0.45) * 22 + time * 6, h = WATER_FRAMES.clearTop.h, g = ctx.globalAlpha, one = w / EDGE_SLICES;
+  tile(ctx, 'clearTop', snap(Math.max(v.x0, a)), snap(Math.min(v.x1, b)), y, h, shift);
+  for (const [on, x, dir] of [[softL, a, -1], [softR, b, 1]] as const) {
+    if (!on || x + w < v.x0 || x - w > v.x1) continue;
+    for (let k = 0; k < EDGE_SLICES; k++) {
+      const u = 1 - (k + 0.5) / EDGE_SLICES, p = x + dir * one * k, q = p + dir * one;
+      ctx.globalAlpha = g * u;
+      tile(ctx, 'clearTop', snap(Math.min(p, q)), snap(Math.max(p, q)), y, h, shift);
+    }
+  }
+  ctx.globalAlpha = g;
 }
 /** the mud over what is in it: its body up to `front`, its edge MUD.edge px on the way it goes (`dir`), and billows rolling up off the sand
  *  along it; under the waves, short of the sand */
