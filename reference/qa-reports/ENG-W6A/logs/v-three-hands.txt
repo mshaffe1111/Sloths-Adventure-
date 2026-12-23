@@ -1,3 +1,0 @@
-expert: 40 runs, 40 got over; spears up in D: 35 first, 6 second; had by the first 0, by the second 0; plain falls there 8; had by him elsewhere on the toy 3
-middle: 40 runs, 40 got over; spears up in D: 41 first, 9 second; had by the first 1, by the second 1; plain falls there 9; had by him elsewhere on the toy 3
-child: 40 runs, 40 got over; spears up in D: 50 first, 27 second; had by the first 1, by the second 0; plain falls there 3; had by him elsewhere on the toy 5

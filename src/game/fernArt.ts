@@ -16,7 +16,6 @@ import { drawSearchHint } from './findArt.ts';
 import { glowPic } from './glow.ts';
 import { dewShow, foundShow, MUSHROOM, puffShow, THINGS, type FernRun, type Hollow, type SearchFern, type ThingId } from './fernPiece.ts';
 import type { Collectible } from './types.ts';
-import { layHour, skyHour, skyHourKey } from './skyHours.ts';
 import { thingUrl } from './thingArt.ts';
 
 type Pic = HTMLCanvasElement;
@@ -98,28 +97,9 @@ export function warmFernArt(): void {
 }
 export const fernArtReady = (k: FernPiece): boolean => !!baked[k];
 
-/** THE HOUR on a fern and its leaves (skyHours.ts): laid lighter than on the wood it grows on, so a fern to search still stands out; one copy, made once an hour */
-const FERN_HOUR = 0.9, houred = new Map<FernPiece, Pic>();
-let houredFor = '';
-function inHour(k: FernPiece): Pic | undefined {
-  const p = baked[k], hour = skyHour();
-  if (!p || !hour) return p ?? undefined;
-  if (houredFor !== skyHourKey()) { houredFor = skyHourKey(); houred.clear(); }
-  const had = houred.get(k);
-  if (had) return had;
-  const c = document.createElement('canvas'), g = ((c.width = p.width), (c.height = p.height), c.getContext('2d')), [r, gr, b, a] = hour.wood;
-  if (!g) return p;
-  g.drawImage(p, 0, 0);
-  layHour(g, [r, gr, b, a * FERN_HOUR], 0, 0, c.width, c.height);
-  houred.set(k, c);
-  return c;
-}
-/** under the title card: a stage's fern in its hour, so none is made in play */
-export function settleFerns(): void { for (const k of ['fern', 'puff', 'puffWarm'] as const) inHour(k); }
-
 /** a piece drawn at its world size (x `scale`), centred on x, its foot at `foot` */
 function blit(ctx: CanvasRenderingContext2D, k: FernPiece, x: number, foot: number, scale = 1): boolean {
-  const p = k === 'puff' || k === 'puffWarm' ? inHour(k) : baked[k];
+  const p = baked[k];
   if (!p) return false;
   const h = (p.height / 2) * scale, w = (p.width / 2) * scale;
   ctx.drawImage(p, x - w / 2, foot - h, w, h);
@@ -136,7 +116,7 @@ const hint = { search: 0, near: false } as unknown as Collectible;
 
 /** one search fern: its picture (parted once a found door), its puff, its glint or dew, and the search hint (`search`/`near`: the relic's) */
 export function drawSearchFern(ctx: CanvasRenderingContext2D, f: SearchFern, r: FernRun, search: number, near: boolean, t: number): void {
-  const p = inHour('fern');
+  const p = baked.fern;
   if (!p) return;
   const h = p.height / 2, w = p.width / 2;
   const puff = puffShow(r, t);
