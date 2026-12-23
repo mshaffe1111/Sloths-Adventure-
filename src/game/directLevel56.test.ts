@@ -195,6 +195,23 @@ test('no ledge can be leapt from a tablecloth: from the TOP of the cloth before 
   }
 });
 
+test("a table with Dot's ribbon is never leapt onto from the floor before it: every take-off, second jump and leaf (12-23: off the raised bridge everybody landed on its cloth, and she never pulled)", () => {
+  for (const s of SETTINGS) {
+    const M = MARKS_56[s], floors = all(s, 'floors').filter((q) => !q.thin || q.limb);
+    played(s, () => {
+      const tied = all(s, 'tugs').flatMap((g) => (g.kind === 'cloth' ? [M.cloths.find((c) => c.id === g.cloth)!] : []));
+      assert.equal(tied.length, 2);
+      for (const c of tied) {
+        const from = floors.filter((q) => q.x1 <= c.x0 && q.y < c.y).sort((a, b) => b.x1 - a.x1)[0];
+        for (const off of [60, 25, 3]) for (let gap = 6; gap <= 30; gap += 3) {
+          const at = leap(new RealPlay('5-6', 1), { x: Math.max(from.x0 + 20, from.x1 - off - 190), y: from.y }, from.x1 - off, gap, 170);
+          assert.ok(!(at.x > c.x0 - 20 && at.y < c.y - 50), `${s}: ${off} px before the end of the floor at ${from.x1}, the second jump ${gap} frames on: on the cloth ${c.id} at ${Math.round(at.x)}`);
+        }
+      }
+    });
+  }
+});
+
 test("a ride IS the way (the lead, 12-22): with the trolley away, his best double jump with the leaf from the lip never lands on the far bank, both settings", () => {
   for (const s of SETTINGS) played(s, () => {
     for (const [n, g] of MARKS_56[s].rides.entries()) {
