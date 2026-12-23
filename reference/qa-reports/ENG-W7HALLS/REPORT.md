@@ -1,4 +1,27 @@
-# 7-9's halls on the engine (DIRECT-59, 12-23)
+# 7-9 in gray on the engine, from the first step to the open eyes (DIRECT-59, 12-23)
+
+**6:40 PM: the whole level plays.** Seven halls (1, 2, 3, 4, 6, 7, 8), each through its door into the next, and the brow; it ends by itself. By real touches in Chromium, both ways up: **139 s**, 6 petals, no page error,
+thumb off 3.9 s at the longest (`touch.txt`). `python3 tools/testlink/build.py --toy hall3`, serve `tools/testlink/dist-toy-hall3`: the whole level first (toy 7-60), each room alone under the three dots (7-61 to 7-69). Not published.
+Stills: `level-upright.jpg`, `level-sideways.jpg`.
+
+**The brow** (`src/game/brow.ts`, `pieces/browRoom.ts`, `brow.test.ts`). The rule is DIRECT-54's (012d6c0999), the drawing and the nine words SCOUT-W7's (4a1b4cea5).
+- Held against twelve plays of their rule.cjs: tilt, height, parts, falls and the three, every half second.
+- Their hands on the real engine, 40 plays each (tipped over, seconds with the walk in): Normal sure 0.8, 30 s; **ordinary 1.3, 34 s** (the lead's aim 1.5); child 3.9, 52 s. Easy 0.0, 0.1, 1.6. Theirs without an
+  engine: 0.3, 1.2, 3.3 and 0.0, 0.1, 1.2. The sure hand and the child tip it over a little more often here: Pokey takes a moment to get up to speed and to stop. That is my reading, not measured.
+- Nobody stands where nothing comes: 3,800 places, something happens after 3.0 s at the most, it sinks or goes over after 8.3 s at the most (still.cjs's test).
+- The end: his eyes, 2.0 s of nothing else, GOOD. with the moss, the other eight words. His thumb is held till the eyes are open.
+
+**The lead's three notes of 6:18:** (1) Going round counts from when HE stands: hall 4 from under 4 s with his toes on the edge, a test holds it. (2) Upright a hall fills the width and stands right under the HUD; the free
+part is below, for his thumbs and for the dim body, which is not drawn yet. (3) Hall 1: the middle sentry lifts his moss too early and alone, the other two look at him; when all three should, he is late. MY joke, to be ruled.
+
+**Engine:** `FocusBox.still` may be 'both': a view that stands still sideways too, and may stand under the HUD band.
+
+**NOT DONE:** a person's thumb, a child, a real phone. No paint; sentries, golem and sounds are stand-ins. Not yet a level of the registry (7-59). The last hall lets him out on the right and the brow takes him in from the left: the dark
+door joins them. drawcheck, paintcheck, clipcheck not run: no live level changed.
+
+---
+
+# The halls, as reported at 6:00 PM
 
 **6:00 PM: ALL SEVEN HALLS STAND, gray, one after the other** (1, 2, 3, 4, 6, 7, 8), through each door into the next. By real touches both ways up: **108 s from the first step to the last door**, 6 petals, the longest stand
 with the thumb off 3.8 s. A headless hand that never waits: 94 s (6, 9, 6, 18, 19, 14, 20 a hall). The brow (hall 9) is not built. Stills: `hall1-and-doors.jpg`, `halls-2-and-4.jpg`, `halls-7-and-8.jpg`.
