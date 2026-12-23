@@ -15,3 +15,8 @@ floor, runs along it UNDER the last step (x 8455) to the hill and stops; goes ba
 **I do not think a child would.** Stood where he stands, both shapes, the step is in plain sight over the floor, one hop up, and the hill and flag above it (stills 2). At the climb the
 trunk is right beside him. But the release's bots may go red on it. Cure, cheap for both: move the step (x 8455 to 8558) about 80 px left, clear of the floor's end, so he meets it
 before he is under it; or a petal on it.
+
+## Mended at 93a2cdec (11:46 AM)
+
+The ways past room 13 are rebuilt: a road under the boughs and steps in the hill at its end. 8 plays without pictures (kid Normal 4, child Normal 2, kid Easy 2): no lift, no heart, no
+long fall. Stopped at four places, both shapes, the next step is in sight each time (stills 4).
