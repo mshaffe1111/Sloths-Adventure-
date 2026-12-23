@@ -1,5 +1,5 @@
 /**
- * 7-6's LAST FLOOR AS ONE PAGE (DIRECT-58; direct/palmHarness.ts): the finger, four tiles, the flat palm; no menu, no HUD, no Dot, no save, and not a word: whether it is
+ * 7-6's LAST FLOOR AS ONE PAGE (DIRECT-58; direct/palmHarness.ts), and on the switch the whole level in gray (direct/level76.ts): the finger, four tiles, the flat palm; no menu, no HUD, no Dot, no save, and not a word: whether it is
  * understood without one is what the page is for. In place of App.tsx in the toy's own build only (python3 tools/testlink/build.py --toy palm); never in the game. The small
  * switch, top left, holds the setting and the play log.
  */
@@ -12,13 +12,14 @@ import { bootDone } from '../game/boot.ts';
 import { setDifficulty } from '../game/difficulty.ts';
 import { DIRECT_LEVELS } from '../game/direct/registry.ts';
 import { PALM_TOY, palmToyLayout } from '../game/direct/palmHarness.ts';
+import { LEVEL_76, level76Layout } from '../game/direct/level76.ts';
 import { threadFixtureLevel } from '../game/threadFixtureStage.ts';
 import { sound } from '../game/audio.ts';
 import type { FacePiece } from '../game/pieces/facePiece.ts';
 import type { CrackPiece } from '../game/pieces/crackPiece.ts';
 
 type Setting = 'normal' | 'easy';
-interface Pick { setting: Setting }
+interface Pick { setting: Setting; whole: boolean }
 interface Kept { when: string; pick: Pick; lines: string[] }
 interface Inside { pieces: Array<{ kind: string }>; gameTime: number }
 const FACE_SAYS: Record<string, string> = { heard: 'his foot on the finger', move: 'the palm sets off', rest: 'the palm is up' };
@@ -40,7 +41,7 @@ export default function App() {
   const canvas = React.useRef<HTMLCanvasElement>(null);
   const [input] = React.useState(() => new InputEngine());
   const engine = React.useRef<GameEngine | null>(null);
-  const [pick, setPick] = React.useState<Pick>({ setting: 'normal' });
+  const [pick, setPick] = React.useState<Pick>({ setting: 'normal', whole: false });
   const now = React.useRef(pick);
   const [open, setOpen] = React.useState(false);
   const [done, setDone] = React.useState(false);
@@ -66,10 +67,11 @@ export default function App() {
     now.current = p;
     setPick(p); setOpen(false); setDone(false); setLog(false);
     setDifficulty(p.setting);
-    DIRECT_LEVELS[PALM_TOY] = { id: PALM_TOY, layouts: [{ normal: palmToyLayout('normal'), easy: palmToyLayout('easy') }] };
+    const id = p.whole ? LEVEL_76 : PALM_TOY, lay = p.whole ? level76Layout : (q: Setting) => palmToyLayout(q);
+    DIRECT_LEVELS[id] = { id, layouts: [{ normal: lay('normal'), easy: lay('easy') }] };
     input.clearAll();
     const none = () => {};
-    const e = new GameEngine(canvas.current, { ...threadFixtureLevel(PALM_TOY), unlocked: true }, input, {
+    const e = new GameEngine(canvas.current, { ...threadFixtureLevel(id), unlocked: true }, input, {
       onProgressUpdate: none, onDefeat: () => start(now.current), onGuide: none, onFatal: none,
       onVictory: () => { keep(true); setDone(true); },
     } as unknown as ConstructorParameters<typeof GameEngine>[3]);
@@ -92,11 +94,14 @@ export default function App() {
       <button type="button" className="ft-chip" aria-expanded={open} onClick={() => setOpen(!open)}>{pick.setting === 'easy' ? 'Easy' : 'Normal'}</button>
       {open && (
         <div className="ft-card ft-pick" role="dialog" aria-label="The toy">
-          <div className="ft-row">
-            {(['normal', 'easy'] as const).map((q) => (
-              <button type="button" key={q} className={pick.setting === q ? 'on' : ''} onClick={() => start({ setting: q })}>{q === 'easy' ? 'Easy' : 'Normal'}</button>
-            ))}
-          </div>
+          {([[false, 'Last floor'], [true, 'Whole level']] as const).map(([whole, name]) => (
+            <div key={name} className="ft-row">
+              <span className="ft-wide">{name}</span>
+              {(['normal', 'easy'] as const).map((q) => (
+                <button type="button" key={q} className={pick.setting === q && pick.whole === whole ? 'on' : ''} onClick={() => start({ setting: q, whole })}>{q === 'easy' ? 'Easy' : 'Normal'}</button>
+              ))}
+            </div>
+          ))}
           <div className="ft-row">
             <button type="button" className="wide" onClick={() => { sound.toggleMute(); setMuted(sound.isMuted); }}>{muted ? 'Sound is off' : 'Sound is on'}</button>
             <button type="button" className="wide" onClick={() => { setLog(true); setOpen(false); }}>Plays: {plays.length}</button>
@@ -137,6 +142,7 @@ const CSS = `
 .ft-card { background: #fff; border-radius: 14px; padding: 12px; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25); }
 .ft-pick { position: absolute; z-index: 80; left: calc(env(safe-area-inset-left, 0px) + 10px); top: calc(env(safe-area-inset-top, 0px) + 62px); display: grid; gap: 8px; }
 .ft-row { display: flex; gap: 8px; align-items: center; }
+.ft-row > span { width: 104px; }
 .ft-over { position: absolute; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; padding: 64px 12px 16px; background: rgba(217, 217, 222, 0.6); }
 .ft .ft-again { margin-top: 38vh; width: 104px; height: 104px; border-radius: 56px; display: grid; place-items: center; background: #fffbe8; }
 .ft-log { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 640px; max-height: 100%; }
