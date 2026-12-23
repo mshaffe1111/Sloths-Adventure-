@@ -49,7 +49,7 @@ No new painting and no Hugging Face call: $0. Originals I re-cut are kept in `re
 | Plants | 35 faults put in, one at a time: 35 red; unplanted green | logs/plants.txt |
 | Frames, STRICT (1 px readback inside the timer), p95 against 4-3, bar 1.2x | the standard walk. 9c0cb181a, one round: upright 53.3 / 64.0 = 0.83x, sideways 47.3 / 65.7 = 0.72x. 3b3bbad0d, two rounds: 0.92x, 0.93x; 0.83x, 0.76x. PASS. It walks only the first stretch: read "The cost" too | logs/framepass-*.txt |
 | drawcheck 4-9 | PASS on 1f3853b1c: upright 5.73 screens (limit 7.5), 142.1 calls (400); sideways 4.71, 131.3. Before this cut: 6.10 and 230.5; 4.84 and 171.3 | logs/drawcheck-4-9-1f3853b1c.txt |
-| Spire, 4-9 and inventory tests, after the cut | 128 pass, 0 fail (14 files) | logs/tests/spire-and-art-1f3853b1c.txt |
+| The 120 test files, after the cut | 877 pass, 0 fail, on 70ed2e19a | logs/tests/full-120-files-70ed2e19a.txt |
 | Touched tests | 120 files on 9c0cb181a: 877 pass, 0 fail, counting spireWays as run again after its fix. On the first run its tests 5 and 12 were red: they asked for cloud half a px inside the stretch the rock covers; corrected by 1 px, and its plant (the foot bare) is red | logs/tests/ |
 | tsc; generalitycheck | clean; 26 literals, 26 known, PASS | - |
 
