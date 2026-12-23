@@ -41,7 +41,7 @@ for (const [bot, s, seed, lose] of PLAYS) {
             assert.ok(stood >= 0.35, `it starts ${stood.toFixed(2)} s after he lands`);
             assert.ok(Math.abs(c.home.y - spot.floor) < 6 && c.home.x >= spot.x, 'he stands on the last floor');
             assert.ok(worthSeeing(c.made), `the try shown: ${c.made.secs.toFixed(1)} s`);
-            assert.ok(c.from <= setsOff(c.made) + 0.01 || Math.abs(c.secs - CROWD.long) < 0.01, 'whole, from where he first goes');
+            assert.ok(c.from <= setsOff(c.made) + 0.01 || c.rate > CROWD.pace - 0.01 || Math.abs(c.secs - CROWD.secs) < 0.01, 'whole, from where he first goes, or its last part at the quickest');
             assert.equal(r.count[c.room], Math.max(...r.count.filter((_, i) => r.tries[i].some(worthSeeing))), 'the room that took him the most');
             assert.equal(c.others.length > 0, r.tries[c.room].some((q) => q.end !== 'made'));
             r.tries.forEach((list, i) => assert.ok(list.every((q) => q.end !== 'made' || q.secs > 0.5), `room ${i + 1}: a made try of ${Math.min(...list.map((q) => q.secs)).toFixed(1)} s`));

@@ -49,12 +49,13 @@ export const TRY = {
 } as const;
 
 export const CROWD = {
-  /** how long the run takes (s), a room he cleared first time, and the look at him at the far door after */
-  secs: 5.2, alone: 3.2, end: 0.8,
-  /** a long try that made it takes this long at most (s), so that it is seen whole wherever it can be */
-  long: 9,
-  /** it begins once he has stood on the floor of its spot this long (s): never as he lands */
-  stood: 0.4,
+  /** how long the run takes at most, and the look at him at the far door after (s): 5 s in all, no more (the lead, 12-23) */
+  secs: 4.4, end: 0.6,
+  /** he takes his chair once he has stood on the floor of its spot this long (s): never as he lands */
+  stood: 0.2,
+  /** HIS OWN CHAIR FIRST (the lead, 12-23, after the cold read: "I got to the top and it put me back"): the hop into it, the sit in which his line is read before the
+   *  picture goes back, and the sit after the picture, or with none (s) */
+  hop: 0.45, read: 2.8, rest: 1.2,
   /** what is shown is a try he travels in: this long (s), and this far across or up in all (px) */
   least: 1.7, far: 160,
   /** it begins this long before he first goes anywhere (s, `go` px from the door): his wait at the door is not the run */
@@ -96,7 +97,8 @@ export interface RoomRow {
 }
 /** where every try plays at once (lay.ts Beat.crowd): when he first reaches x on its floor; `say` Dot's words as they run (never said
  *  when he cleared every room the first time) */
-export interface CrowdRow { x: number; floor: number; say?: string }
+/** `seat`: his own chair's middle, on the same floor; `sits`: what he says as he sits down in it */
+export interface CrowdRow { x: number; floor: number; seat: number; sits?: string; say?: string }
 /** [ENG-W5F] ONE DOOR FOR SEVERAL ROOMS (lay.ts Beat.sharedDoor): the golden orchid post standing before them (w5Dare.ts), and the rooms by
  *  id, in the order he comes to them. While that post is a rest each keeps its own door; once he has picked its orchid a miss in any of
  *  them sets him at the first one's door, every one of them started again. (Easy: the picked post's bud keeps his door for one miss more) */
@@ -173,6 +175,7 @@ export function roomFaults(row: RoomsRow, st: { platforms: readonly Floorish[]; 
     if (!row.rooms.length) out.push('the crowd: no rooms to remember');
     if (!hard(row.crowd.x, row.crowd.floor)) out.push(`the crowd: its spot (${row.crowd.x}) is on no hard floor`);
     if (row.rooms.some((r) => inside(r, row.crowd!.x, row.crowd!.floor))) out.push('the crowd: its spot is inside a room');
+    if (!hard(row.crowd.seat, row.crowd.floor) || row.rooms.some((r) => inside(r, row.crowd!.seat, row.crowd!.floor))) out.push(`the crowd: his own chair (${row.crowd.seat}) is on no hard floor, or inside a room`);
   }
   return out;
 }
@@ -227,7 +230,7 @@ export interface RoomsHost {
   rest?(x: number, floor: number): boolean;
   /** has that post given its orchid and its rest (only asks) */
   spent?(x: number, floor: number): boolean;
-  say(text: string): void;
+  say(text: string, who?: 'Pokey'): void;
   sfx(kind: 'pop' | 'ring' | 'free'): void;
 }
 
@@ -255,7 +258,13 @@ export class W5Rooms {
   private wasHeld = false;
   private pendingMiss: MissWhy | null = null;
   /** every try at once, while it runs */
-  crowd: { room: number; t: number; rate: number; made: Try; others: Try[]; secs: number; /** where in the try that made it he begins (s) */ from: number; home: { x: number; y: number; facing: 1 | -1 }; alone: boolean } | null = null;
+  crowd: { room: number; t: number; rate: number; made: Try; others: Try[]; secs: number; /** where in the try that made it he begins (s) */ from: number; home: { x: number; y: number; facing: 1 | -1 } } | null = null;
+  /** he takes his own chair: how long since (s), where from, and whether the picture of his tries comes next */
+  rest: { t: number; x: number; y: number; next: boolean; said: boolean } | null = null;
+  /** he sits in it */
+  get seated(): boolean {
+    return !!this.rest && this.rest.t >= CROWD.hop;
+  }
   private crowdDone = false;
   /** how long he has stood on the floor of the crowd's spot (s) */
   private stood = 0;
@@ -301,7 +310,7 @@ export class W5Rooms {
 
   /** the crowd is on: his thumb is not his (engine.ts w5Controls) */
   get playing(): boolean {
-    return !!this.crowd;
+    return !!this.crowd || !!this.rest;
   }
   /** the pace the room's pieces run at (1, or the crowd's own) */
   get rate(): number {
@@ -385,6 +394,7 @@ export class W5Rooms {
 
   step(dt: number, h: RoomsHost): void {
     if (this.crowd) return this.stepCrowd(dt, h);
+    if (this.rest) return this.stepRest(dt, h);
     const p = h.player, rooms = this.row.rooms, mine = rooms[this.at];
     this.golden = this.goldenDoor(h);
     // (flung at a side faster than the side is deep, he was through it in one frame, out of the room and falling: he is held first. Set down far off, by a life
@@ -421,7 +431,7 @@ export class W5Rooms {
       this.wasHeld = h.held;
       const c = this.row.crowd;
       this.stood = c && p.grounded && p.x >= c.x && Math.abs(p.y - c.floor) < 6 ? this.stood + dt : 0;
-      if (!this.crowdDone && this.stood > CROWD.stood) this.startCrowd(h);
+      if (!this.crowdDone && this.stood > CROWD.stood) { this.crowdDone = true; this.rest = { t: 0, x: p.x, y: p.y, next: this.misses > 0 && this.crowdRoom() >= 0, said: false }; }
       return;
     }
     const r = rooms[this.at];
@@ -483,27 +493,48 @@ export class W5Rooms {
     return best;
   }
 
+  /** into his chair, his line, and then the picture; or, nothing missed, the door is his (a tap ends any sit) */
+  private stepRest(dt: number, h: RoomsHost): void {
+    const s = this.rest!, c = this.row.crowd!, p = h.player;
+    s.t += dt;
+    const u = Math.min(1, s.t / CROWD.hop);
+    if (u < 1) {
+      Object.assign(p, { x: s.x + (c.seat - s.x) * u, y: s.y - 52 * Math.sin(Math.PI * u), vx: 0, vy: u < 0.5 ? -60 : 60, grounded: false, facing: c.seat < s.x - 8 ? -1 : 1 });
+      return;
+    }
+    Object.assign(p, { x: c.seat, y: c.floor, vx: 0, vy: 0, grounded: true, ducking: true, facing: 1 });
+    if (!s.said) {
+      s.said = true;
+      h.sfx('pop');
+      if (c.sits) h.say(c.sits, 'Pokey');
+    }
+    if (s.t < CROWD.hop + (s.next ? CROWD.read : CROWD.rest) && !(h.poke && s.t > CROWD.hop + CROWD.tap)) return;
+    this.rest = null;
+    p.ducking = false;
+    if (s.next) this.startCrowd(h);
+  }
+
   private startCrowd(h: RoomsHost): void {
-    this.crowdDone = true;
     const i = this.crowdRoom();
-    if (i < 0) return;
     const list = this.tries[i];
     const made = list[list.map(worthSeeing).lastIndexOf(true)];
     const lost = list.filter((t) => t.end !== 'made');
     // (over the most drawn: spread over all he kept, the first and the last among them)
     const others = lost.length <= CROWD.most ? lost : Array.from({ length: CROWD.most }, (_, k) => lost[Math.round((k * (lost.length - 1)) / (CROWD.most - 1))]);
-    const alone = this.misses === 0;
     // (the try that made it, whole from where he first goes, in as long as that takes; a very long one its last part)
     const p = h.player, r = this.row.rooms[i], long = made.secs - setsOff(made);
     // (a short one no longer than it and the lost ones take at the slowest: he stood at the far door for two seconds after)
     const most = Math.max(long, ...others.map((q) => q.secs)) / CROWD.slow;
-    const secs = Math.min(CROWD.long, Math.max(Math.min(most, alone ? CROWD.alone : CROWD.secs), long / CROWD.pace));
+    const secs = Math.min(CROWD.secs, most);
     const rate = Math.min(CROWD.pace, Math.max(CROWD.slow, long / secs)), from = Math.max(0, made.secs - rate * secs);
-    this.crowd = { room: i, t: 0, rate, made, others, secs, from, home: { x: p.x, y: p.y, facing: p.facing < 0 ? -1 : 1 }, alone };
+    this.crowd = { room: i, t: 0, rate, made, others, secs, from, home: { x: p.x, y: p.y, facing: 1 } };
     this.restart(i, h);
     if (from > 0) h.on?.(boxOf(r), from);
     h.place(r.door.x, r.door.floor, { cut: true, facing: r.out.x >= r.door.x ? 1 : -1 });
-    if (this.row.crowd?.say && !alone) h.say(this.row.crowd.say);
+    // (his own line goes with the room he sat in: hers is up as the picture starts)
+    this.gone = this.here;
+    this.here = -++this.halls;
+    if (this.row.crowd?.say) h.say(this.row.crowd.say);
   }
 
   private stepCrowd(dt: number, h: RoomsHost): void {
@@ -514,6 +545,8 @@ export class W5Rooms {
       this.restart(c.room, h);
       h.place(c.home.x, c.home.y, { cut: true, facing: c.home.facing });
       this.at = this.roomAt(c.home.x, c.home.y);
+      // (and he is back in his chair)
+      this.rest = { t: CROWD.hop, x: c.home.x, y: c.home.y, next: false, said: true };
       return;
     }
     h.frame(this.frames[c.room]);

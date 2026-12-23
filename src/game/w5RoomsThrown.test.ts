@@ -14,7 +14,7 @@ for (const s of ['normal', 'easy'] as Setting[]) {
   test(`${s}: thrown left, right and under, he is back at the door of the room he was in`, (t) => {
     setDifficulty(s);
     try {
-      const N = 13;
+      const N = 14;
       let back = 0, on = 0;
       for (let i = 0; i < N; i++) for (const [how, vx] of [['left', -900], ['right', 900], ['under', 0]] as const) {
         const sim = new RealPlay('5-9', 1), rooms = (sim.e as unknown as { w5: W5Play }).w5.rooms!, r = rooms.row.rooms[i], where = `${s} ${r.id}, thrown ${how}`;

@@ -25,7 +25,7 @@ import { W5Moon } from './w5Moon.ts';
 import { drawMoonBack, drawMoonFront, drawMoonPosts, warmMoonArt } from './w5MoonLook.ts';
 import { W5Rooms, type MissWhy, type RoomBox, type RoomPiece } from './w5Rooms.ts';
 import { setSilkCeiling } from './hungSilk.ts';
-import { drawCrowd, drawHolds, drawRoomsBack, drawRoomsFront } from './w5RoomsLook.ts';
+import { drawCrowd, drawHolds, drawMemory, drawOwnChair, OWN_CHAIR, drawRoomsBack, drawRoomsFront } from './w5RoomsLook.ts';
 // ── /ENG-W5H ──
 import { carvingsForPokey } from './meecaCarved.ts';
 import { FLICKER_CLIPS } from './flickerClips.ts';
@@ -110,7 +110,7 @@ export interface W5Host {
   /** set him on his feet here with nothing lost, everything a try leaves behind gone; `cut`: the view goes there at once */
   place?(x: number, y: number, o: { cut?: boolean; facing: 1 | -1 }): void;
   /** a line of the level's own (Dot's, as the crowd runs) */
-  roomSay?(text: string): void;
+  roomSay?(text: string, who?: 'Pokey'): void;
   /** a piece is about to cost him something: true when he is in a one-screen room and the room takes it as a miss (then the piece does
    *  nothing more: he is back at the door); false outside one (the contract, ENG-W5H REPORT "What a piece must offer") */
   miss?(why: string): boolean;
@@ -386,7 +386,7 @@ export class W5Play {
         on: (b: RoomBox, secs: number) => { for (const q of this.roomPieces) q.roomOn?.(b, secs); },
         rest: (x, floor) => h.rest?.(x, floor) ?? true, // [ENG-W5F]
         spent: (x, floor) => h.spent?.(x, floor) ?? false,
-        say: (text) => h.roomSay?.(text),
+        say: (text, who) => h.roomSay?.(text, who),
         sfx: (k) => h.sfx(k),
       });
       if (rooms.at >= 0) h.tip(said(W5_TEACH.room), W5_TEACH.room, 3.6);
@@ -481,6 +481,7 @@ export class W5Play {
   /** how far down to DRAW him this frame (px; never his body): on a trolley's seat he is drawn into the cushion (w5Kit.ts TROLLEY.seatSink,
    *  the lead 12-21: he floated over it). engine.ts adds it to his drawing's shift with the wobble */
   get drawSink(): number {
+    if (this.rooms?.seated) return -OWN_CHAIR.up; // (ENG-W5H: up on his own chair's cushion)
     if (this.chairs?.sitting && this.soft.phase !== 'pop') return SEAT_SINK * this.silk - this.chairs.lift; // ENG-W5C: down into the cushion as he sinks
     if (this.onTrolleySeat && !!this.player?.grounded) return TROLLEY.seatSink + this.trayDip; // (ENG-W5G: and down with the silk on a rail)
     // (sat on any other soft ground, a moss bed, a bolster, a rug: down into it as it takes him; ENG-W5C)
@@ -791,7 +792,8 @@ export class W5Play {
     });
     for (const f of w5.figures ?? []) if (vis(f.x, 200)) drawFigure(ctx, f, t); // ENG-W5T: scenery, behind him
     for (const tb of w5.tables ?? []) if (vis(tb.x)) drawTeaTable(ctx, tb.x, tb.y, t);
-    if (this.rooms?.crowd) drawCrowd(ctx, this.rooms, t); // ENG-W5H
+    if (this.rooms) drawOwnChair(ctx, this.rooms, false); // ENG-W5H
+    if (this.rooms?.crowd) drawCrowd(ctx, this.rooms, t);
   }
   /** ENG-W5H: the view with its height (drawBack is given only its sides: the last height drawFront had) */
   private viewY = { y0: -1e6, y1: 1e6 };
@@ -807,7 +809,11 @@ export class W5Play {
     // ── ENG-W5H ──
     this.viewY = { y0: view.y0 - 60, y1: view.y1 + 60 };
     if (this.moon && p) drawMoonFront(ctx, this.moon, t, view, p);
-    if (this.rooms) drawRoomsFront(ctx, this.rooms, t);
+    if (this.rooms) {
+      drawRoomsFront(ctx, this.rooms, t);
+      if (this.rooms.seated) drawOwnChair(ctx, this.rooms, true);
+      if (this.rooms.crowd) drawMemory(ctx, this.rooms, view);
+    }
     // ── /ENG-W5H ──
     if (this.feast) drawFeastFront(ctx, this.feast, p); // (ENG-W5D)
     // SAT ON SOFT (the lead's ruling 12-22, ENG-W5C; it replaced the silk wrap that hid him): he is SEEN, sunk in, his face clear; the Queen's

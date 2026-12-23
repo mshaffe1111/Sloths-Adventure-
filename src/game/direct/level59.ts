@@ -35,12 +35,12 @@ export const LINES_59 = Object.fromEntries(Object.entries(LINE_IDS_59).map(([k, 
  *  landing, back left over his own head, up the vine, out through a ceiling, on right to the last rooms, and turns once more: the last table stands over them */
 export const WELL = {
   /** what each such room's door meets (its height over the foot, as the stretch after it is written) */
-  next: { seating: 325, answer: 1160, round: 2121, same: 2381, answered: 3309 } as Partial<Record<string, number>>,
+  next: { seating: 325, answer: 1160, round: 2121, same: 2381, answered: 3309, breath: 3840 } as Partial<Record<string, number>>,
   /** the golden orchid post before the last three rooms: its x, and its height over the foot */
   post: [4520, 2161],
   /** (the foot far enough down that the last table has a whole screen of sky over it: the view stops at the world's top) */
-  foot: 4776, height: 5076, width: 7030, spawn: 160, exit: 6790,
-  seating: [1000, 105], cakes: [1440, 325], tune: [2200, 640], answer: [2200, 960], cloth: [1760, 1160], thirsty: [1760, 1500], view1: [2200, 1835], empty: [3290, 2121], round: [3730, 2121], same: [4650, 2161], view2: [5090, 2381], last: [5700, 2607], answered: [6310, 2959],
+  foot: 5136, height: 5436, width: 7890, spawn: 160, exit: 7650,
+  seating: [1000, 105], cakes: [1440, 325], tune: [2200, 640], answer: [2200, 960], cloth: [1760, 1160], thirsty: [1760, 1500], view1: [2200, 1835], empty: [3290, 2121], round: [3730, 2121], same: [4650, 2161], view2: [5090, 2381], last: [5700, 2607], answered: [6310, 2959], breath: [6640, 3479],
 } as const;
 type RoomId = Exclude<keyof typeof WELL, 'next' | 'post' | 'foot' | 'height' | 'width' | 'spawn' | 'exit'>;
 
@@ -193,22 +193,30 @@ export function build59(s: Setting, only?: readonly string[], joined = true): Bu
   beats.push({ name: 'the last landing', x0: 6140, x1: 6310, floors: [t(6140, 6310, 2959)], flags: [flag(6200, 2959)], petals: petal([6304, 2959]), lights: [candle(6262, 2959)] });
   by([6225, 2959]);
   at('answered');
-  // (he comes out leftward, up a climb, and over one last gap to the table's floor, the landing he came from 170 px under it: a miss is the climb again. The table runs back right, over the last room. The shrine stands past everything he must reach:
-  //  the level's end stops him 35 px past it, at every height)
+  // (he comes out leftward, up a climb, and over a gap to the landing before the last room, the one he came from 170 px under it: a miss is the climb again.
   // (nothing stops him at the left end: a wall there hung in the air. The floor runs on 210 past the climb, and who runs off it lands on a shelf 140 under)
   beats.push({
-    name: 'the last table', x0: 5720, x1: W.width,
-    floors: [t(5900, 6310, 3309), t(5720, 5870, 3309 - 140), t(6030, 6200, 3479), t(6200 + gap, W.width, 3479)], climbs: [{ x: 6110, top: y(3479), bottom: y(3309), holds: true }], flags: [flag(6240, 3309)],
-    // (every try at once over the room that took him the most, then the last table, set for one, and the door's own two lines)
-    crowd: { x: 6335, floor: y(3479), say: LINES_59.crowd }, tables: [{ x: 6420, floor: y(3479), card: NAME_CARD }],
-    says: [say(6490, 3479, LINES_59.dust, 'Pokey'), say(6600, 3479, LINES_59.door, 'Pokey'), say(6680, 3479, LINES_59.doorOn, 'Pokey')], lights: [candle(6175, 3479), candle(6500, 3479), candle(6960, 3479)],
-    // (and one more chair, behind his own table, that would so like to come along: walked by, it only bows; who stops with his back to it is asked to sit)
-    petals: petal([6255, 3550], [6710, 3479]),
-    chairs: [{ x0: 6525, x1: 6645, floor: y(3479), at: [6585], id: 'one-more' }],
+    name: 'the last climb', x0: 5720, x1: 6640,
+    floors: [t(5900, 6310, 3309), t(5720, 5870, 3309 - 140), t(6030, 6200, 3479), t(6200 + gap, 6640, 3479)], climbs: [{ x: 6110, top: y(3479), bottom: y(3309), holds: true }], flags: [flag(6240, 3309), flag(6520, 3479)],
+    lights: [candle(6175, 3479), candle(6592, 3479)], petals: petal([6255, 3550], [6440, 3479]),
   });
   by([6270, 3309], [6110, 3309]);
   way.push({ x: 6110, y: y(3479), rope: true });
-  by([6180, 3479], [6330, 3479], [W.exit, 3479]);
+  by([6180, 3479], [6330, 3479], [6520, 3479]);
+  at('breath');
+  // (the last table, up out of the last room. The shrine stands past everything he must reach: the level's end stops him 35 px past it, at every height)
+  const T = 7080;
+  beats.push({
+    name: 'the last table', x0: T, x1: W.width, floors: [t(T, W.width, 3840)],
+    // (HIS OWN CHAIR beside the last table, set for one: he sits down in it, and only then, if he missed at all, every try at once over the room that took him the most;
+    //  then the door's own two lines)
+    crowd: { x: T + 25, floor: y(3840), seat: T + 100, sits: LINES_59.dust, say: LINES_59.crowd }, tables: [{ x: T + 204, floor: y(3840), card: NAME_CARD }],
+    says: [say(T + 380, 3840, LINES_59.door, 'Pokey'), say(T + 460, 3840, LINES_59.doorOn, 'Pokey')], lights: [candle(T + 290, 3840), candle(T + 740, 3840)],
+    // (and one more chair, behind his own table, that would so like to come along: walked by, it only bows; who stops with his back to it is asked to sit)
+    petals: petal([T + 490, 3840]),
+    chairs: [{ x0: T + 305, x1: T + 425, floor: y(3840), at: [T + 365], id: 'one-more' }],
+  });
+  by([T + 20, 3840], [W.exit, 3840]);
   // (`joined` false: every room's floors its own, as the rooms lay them: w5ReachPieces.test.ts plants the rooms' lesson on that)
   if (joined) oneFloor(beats);
   // (Easy: a heart at every flag, 12-22: the golden post is a flag too, one heart between the two. On the flag's clear side: never on a door, whose arch stands on
@@ -224,6 +232,6 @@ export function build59(s: Setting, only?: readonly string[], joined = true): Bu
       return dx === undefined ? { x: q.x + (door < q.x ? 14 : -14), floor: q.floor - 78 } : { x: q.x + dx, floor: q.floor };
     });
   }
-  return { layout: { width: W.width, height: W.height, spawn: { x: W.spawn, floor: W.foot }, exit: { x: W.exit, floor: y(3479) }, light: [{ x: 0, mood: 'candles' }], beats }, rooms, way };
+  return { layout: { width: W.width, height: W.height, spawn: { x: W.spawn, floor: W.foot }, exit: { x: W.exit, floor: y(3840) }, light: [{ x: 0, mood: 'candles' }], beats }, rooms, way };
 }
 export const LEVEL_59: DirectLevel = { id: '5-9', layouts: [{ normal: build59('normal').layout, easy: build59('easy').layout }] };

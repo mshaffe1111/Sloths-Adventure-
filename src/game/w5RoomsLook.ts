@@ -8,7 +8,7 @@ import { drawFx } from './bossFx.ts';
 import { drawPetal } from './petalSprites.ts';
 import { stdStill, RUN_CYCLE, CLIMB_CYCLE } from './heroStandard.ts';
 import { stdSheet } from './heroSprite.ts';
-import { drawW5, type W5Piece } from './w5Art.ts';
+import { drawW5, w5Height, type W5Piece } from './w5Art.ts';
 import { putWarm } from './w5MoonLook.ts';
 import { CROWD, DOING, tryAt, type Try, type W5Rooms } from './w5Rooms.ts';
 
@@ -120,6 +120,46 @@ export function drawRoomsFront(ctx: Ctx, run: W5Rooms, t: number): void {
   }
 }
 
+/** HIS OWN CHAIR, at the last table (lay.ts CrowdRow.seat): lilac, where every chair that wanted him was rose; how wide, and how far up its cushion he sits (px).
+ *  `front`: its near arm and the cushion's edge again, over his feet */
+export const OWN_CHAIR = { w: 92, up: 26, arm: 0.5 } as const;
+export function drawOwnChair(ctx: Ctx, run: W5Rooms, front: boolean): void {
+  const c = run.row.crowd;
+  if (!c) return;
+  if (!front) { drawW5(ctx, 'armchairLilac', c.seat, c.floor + 4, OWN_CHAIR.w); return; }
+  const h = w5Height('armchairLilac', OWN_CHAIR.w);
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(c.seat - OWN_CHAIR.w, c.floor + 4 - h * (1 - OWN_CHAIR.arm), OWN_CHAIR.w * 2, h);
+  ctx.clip();
+  drawW5(ctx, 'armchairLilac', c.seat, c.floor + 4, OWN_CHAIR.w);
+  ctx.restore();
+}
+
+/** the others are clearly not there: seen through */
+const SEEN_THROUGH = 0.34;
+/** IT READS AS A MEMORY (the lead, 12-23): the picture dims to its edges, with her lace in its corners, while the room of his tries is shown */
+export function drawMemory(ctx: Ctx, run: W5Rooms, view: View): void {
+  const c = run.crowd;
+  if (!c) return;
+  const k = Math.min(1, c.t / 0.35), w = view.x1 - view.x0, h = view.y1 - view.y0, x = (view.x0 + view.x1) / 2, y = (view.y0 + view.y1) / 2;
+  ctx.save();
+  const g = ctx.createRadialGradient(0, 0, 0.36, 0, 0, 1.18);
+  g.addColorStop(0, 'rgba(58,34,84,0)');
+  g.addColorStop(0.55, 'rgba(58,34,84,0.42)');
+  g.addColorStop(1, 'rgba(46,26,70,0.86)');
+  ctx.globalAlpha *= k;
+  ctx.translate(x, y);
+  ctx.save();
+  ctx.scale(w / 2, h / 2);
+  ctx.fillStyle = g;
+  ctx.fillRect(-1.1, -1.1, 2.2, 2.2);
+  ctx.restore();
+  const d = Math.min(w, h) * 0.62;
+  for (const sx of [-1, 1]) for (const sy of [-1, 1]) drawW5(ctx, 'doily', (sx * w) / 2, (sy * h) / 2 + d / 2, d, { alpha: 0.4 });
+  ctx.restore();
+}
+
 /** the crowd: every try beside him, faint, the lost ones tumbling away or nodding off (he himself, in full colour, is the engine's) */
 export function drawCrowd(ctx: Ctx, run: W5Rooms, t: number): void {
   const c = run.crowd;
@@ -131,7 +171,7 @@ export function drawCrowd(ctx: Ctx, run: W5Rooms, t: number): void {
 function ghost(ctx: Ctx, q: Try, at: number, rate: number, x0: number, y0: number, t: number, k: number): void {
   const a = tryAt(q, at);
   // (each a hair off the next, so two that ran alike are seen as two)
-  let x = x0 + a.x + ((k * 7) % 5) - 2, y = y0 + a.y, rot = 0, alpha = 0.62, name: string;
+  let x = x0 + a.x + ((k * 7) % 5) - 2, y = y0 + a.y, rot = 0, alpha = SEEN_THROUGH, name: string;
   const over = a.over / Math.max(0.5, rate);
   if (a.over > 0 && q.end !== 'sit') {
     // (a miss: he goes on over, turning, arms and legs out, and fades)
