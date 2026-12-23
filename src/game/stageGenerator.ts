@@ -92,6 +92,8 @@ export interface GeneratedStage {
   limbs?: import('./limbLine.ts').Limb[];
   /** (ENG-W5C) up in the crown: where the forest floor behind fades to the view from the trees (direct/lay.ts DirectLayout.crown) */
   crown?: { from: number; over: number };
+  /** (ENG-LIGHT) the mist in its drops lies as high as the boughs over them (direct/lay.ts, w5GapMist.ts BOUGHS) */
+  boughMist?: boolean;
   /** a direct level's HUM COMPASS point (humPoint.ts; pieces/humPiece.ts): a low hum there, louder as he nears it. Read by nothing else */
   humPoint?: { x: number; y: number; reach?: number };
   /** a direct level's PLACES in the order he meets them, with its words for each (lostWatch.ts; pieces/lostPiece.ts): Dot names the next

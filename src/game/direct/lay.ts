@@ -362,9 +362,6 @@ export interface Beat extends Omit<FeastBeat, 'cloths'>, Omit<RudeBeat, 'cloths'
   /** MEECA'S CARVING on a trunk (World 5, ENG-W5B; w5Kit.ts Carving): `warn` names which warning (meecaLines.ts MEECA_WARNINGS id); its
    *  letters are the ones the player cut (meecaCarved.ts), read as the stage starts */
   carvings?: Array<{ x: number; floor: number; warn: string; size?: number }>;
-  /** THE BUTLER WITH HIS TRAY (World 5; w5Kit.ts Butler/stepButler, the live stages' own): he stands on `floor` at x and holds it out `dir` (toward
-   *  the spawn unless said). ENG-W5T */
-  trayButlers?: Array<{ x: number; floor: number; dir?: 'left' | 'right' }>;
   /** A FIGURE IN THE SCENE (figures.ts, ENG-W5T): somebody painted, standing on `floor` at x, scenery only: nothing to touch, behind Pokey */
   figures?: FigureRow[];
   /** THE SET TABLE with its card (World 5, ENG-W5B; w5Kit.ts TeaTable): the card says this row's line when he comes near (w5Play.ts) */
@@ -713,6 +710,9 @@ export interface DirectLayout {
   /** UP IN THE CROWN (ENG-W5C; 5-7): from `from` px over the spawn's floor the forest floor behind fades to the view from up in the trees over
    *  the next `over` px (the world's crown strips, paintedBackdrops.ts w<world>crown-mid/near). Unset: as the stage's type has it */
   crown?: { from: number; over: number };
+  /** (ENG-LIGHT) the mist in this level's drops lies as high as the tops of the boughs that hang over them, not down at the earth: where the way over a drop hangs far
+   *  over its lips, the painted bank ran on behind the boughs like ground (w5GapMist.ts BOUGHS) */
+  boughMist?: true;
   /** LESSONS TAKEN AS KNOWN (World 5; w5Kit.ts W5_TEACH's names: `known: ['soft']`): Dot never says them on this level, the piece itself is
    *  as ever (5-8: "Soft makes you sleepy" came in the middle of a joke; ENG-W5D) */
   known?: Array<keyof typeof W5_TEACH>;
@@ -1035,7 +1035,6 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const props: Array<HopProp & { id: number }> = [];
   const beds: Array<SoftBed & { id: number; w: number }> = [];
   const shy: ShyOrchid[] = [];
-  const trayButlers: Array<{ x: number; y: number; dir: 1 | -1 }> = [];
   const figures: Figure[] = [];
   const carved: Carving[] = [], tables: TeaTable[] = [];
   const bloomPlats: Platform[] = [];
@@ -1270,7 +1269,6 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
       platforms.push({ id: tr.seatId, x: hx - TROLLEY.seatOut, y: r.floor - TROLLEY.seatUp, width: TROLLEY.seatW, height: Math.max(L.height - (r.floor - TROLLEY.seatUp), GROUND_MIN), type: 'solid', style: 'log', art: 'kit', soft: true, broken: true } as Platform);
       trolleys.push(tr);
     }
-    for (const o of b.trayButlers ?? []) trayButlers.push({ x: o.x, y: o.floor, dir: o.dir ? (o.dir === 'left' ? -1 : 1) : L.spawn.x <= o.x ? -1 : 1 });
     for (const f of b.figures ?? []) figures.push({ name: f.name, x: f.x, y: f.floor, dir: f.facing ?? (L.spawn.x <= f.x ? -1 : 1), size: f.size ?? FIGURE_H[f.name] });
     for (const o of b.shyOrchids ?? []) shy.push({ x: o.x, y: o.floor, w: o.w ?? SHY.w, ...(o.opens !== undefined ? { opens: o.opens } : {}) });
     for (const c of b.carvings ?? []) {
@@ -1692,13 +1690,10 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const strange = (L.known ?? []).filter((k) => !(k in W5_TEACH));
   if (strange.length) throw new Error(`direct level ${config.id}: known: no such lesson as ${strange.join(', ')} (w5Kit.ts W5_TEACH)`);
   const w5Rows = { ...(moons.length ? { moons } : {}), ...(rooms ? { rooms } : {}), ...(Object.keys(rude).length ? { rude: { ...rude, way: (L.exit.x < L.spawn.x ? -1 : 1) as -1 | 1 } } : {}), ...(feastEmpty(feast) ? {} : { feast }), ...(L.light ? { light: L.light.map((q) => ({ ...q })), ...(L.lightBy ? { lightFoot: L.spawn.floor } : {}) } : {}), ...(lightRows.length ? { lights: lightRows.map(({ floor: _f, ...q }) => q) } : {}), ...(web ? { web } : {}), ...(stumps.length ? { stumps } : {}), ...(trolleys.length ? { trolleys } : {}), ...(props.length ? { props: props.map(({ id: _i, ...p }) => p) } : {}), ...(beds.length ? { beds: beds.map(({ id: _i, w: _w, ...d }) => d) } : {}), ...(shy.length ? { shy } : {}), ...(carved.length ? { carvings: carved } : {}), ...(tables.length ? { tables } : {}), ...(firefly ? { firefly } : {}), ...(followers.length ? { followers } : {}), ...(dining.length ? { dining } : {}), ...(cushions.length ? { cushions } : {}), ...(bloomPlats.length ? { blooms: bloomPlats.filter((q) => q.art !== 'kit').map((q) => ({ x: q.x + q.width / 2, y: q.y, wet: overWater(q, platforms, L.waterY) })) } : {}) };
-  // (ENG-W5T: the Butler with his tray stands on a floor; and a line laid as a stage speaker's (the Butler's) has him near enough to be on the screen)
-  if (trayButlers.length) Object.assign(w5Rows, { butlers: trayButlers });
+  // (ENG-W5T: a line laid as a stage speaker's (the Butler's) has him near enough to be on the screen: below)
   const faultsG = figureFaults(figures, platforms);
   if (faultsG.length) throw new Error(`direct level ${config.id}: figures: ${faultsG.join('; ')}`);
   if (figures.length) Object.assign(w5Rows, { figures });
-  const offFloor = trayButlers.filter((o) => !platforms.some((q) => !q.broken && q.type === 'solid' && Math.abs(q.y - o.y) < 1 && o.x >= q.x + 30 && o.x <= q.x + q.width - 30));
-  if (offFloor.length) throw new Error(`direct level ${config.id}: tray butlers: ${offFloor.map((o) => `the butler at ${o.x} has no floor under him`).join('; ')}`);
   for (const h of hints) {
     const bad = speakerFault(h, butlerFaces(w5Rows as Parameters<typeof butlerFaces>[0]));
     if (bad) throw new Error(`direct level ${config.id}: line '${h.text}': ${bad}`);
@@ -1724,7 +1719,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     spawnX: L.spawn.x, spawnY: L.spawn.floor, exitTotemX: L.exit.x, exitTotemY: L.exit.floor, checkpoints: L.flagsMet ? checkpoints : checkpoints.sort((a, b) => a.x - b.x),
     ...(quiet.length ? { quiet } : {}), ...(zones.length ? { zones } : {}), ...(lamp.length ? { lamp } : {}), ...(panels.length ? { panels } : {}), ...(claw.stretches.length ? { claw } : {}), ...(horns.length ? { horns: horns.sort((a, b) => a - b) } : {}), ...(winches.length ? { winches } : {}), ...(notches.length ? { notches } : {}), ...(views.length ? { views } : {}), ...(winchGates.length ? { winchGates } : {}), ...(L.sky ? { sky: L.sky } : {}), ...(hungRows.length ? { hung: hungRows.map((h) => ({ x0: h.x0, x1: h.x1, y: h.y, line: h.line })) } : {}), ...(gorge.faces.length || gorge.lips.length || gorge.mists.length ? { gorge } : {}), ...(cascades.length ? { cascades } : {}), ...(shows.length ? { shows } : {}), ...(feathers.length ? { feathers } : {}), ...(sprays.length ? { sprays } : {}), ...(sprays.length || dives.length ? { updrafts: dives.length ? [...updrafts, ...dives.map(wakeDraft)] : updrafts } : {}), ...(dives.length ? { dives } : {}), ...(moss.length ? { moss } : {}), ...(slideRocks.length ? { slideRocks } : {}), ...(edgeExit ? { edgeExit } : {}), ...(gaits.length ? { gaits } : {}), ...(L.waterY !== undefined ? { waterY: L.waterY } : {}), ...(safeWater.length ? { safeWater } : {}), ...(looks.length ? { looks } : {}),
     ...(L.clocks?.length ? { clocks: L.clocks } : {}), ...(threads.length ? { threads } : {}), ...(fuses.length ? { fuses } : {}), ...(eyes.length ? { eyes } : {}), ...(parades.length ? { parades } : {}), ...(halls.length ? { halls } : {}), ...(friends.length ? { friends } : {}), ...(frogLines.length ? { frogLines } : {}), ...(walkers.length ? { walkers } : {}),
-    ...(L.crown ? { crown: { ...L.crown } } : {}), ...(L.tempo ? { tempo: L.tempo } : {}), ...(pods.length ? { pods } : {}), ...(ledges.length ? { ledges } : {}), ...(limbs.length ? { limbs } : {}), ...(backdrops.length ? { backdrops } : {}),
+    ...(L.crown ? { crown: { ...L.crown } } : {}), ...(L.boughMist ? { boughMist: true as const } : {}), ...(L.tempo ? { tempo: L.tempo } : {}), ...(pods.length ? { pods } : {}), ...(ledges.length ? { ledges } : {}), ...(limbs.length ? { limbs } : {}), ...(backdrops.length ? { backdrops } : {}),
     ...(lanterns.length || leaves.length || border ? { hush: { lanterns, leaves, ...(border ? { border } : {}) } } : {}),
     ...(kit ? { kit } : {}),
     ...(searchFerns.length ? { searchFerns: searchFerns.map(({ beat: _b, doorRow: _d, ...f }) => f) } : {}),
