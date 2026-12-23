@@ -144,6 +144,7 @@ function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
   // THE SECOND CROSSING: up through rings comes an otter, misses, and sits on the very stump he needs; and a spear past him
   // (whoever leaps over him instead, from the first root, comes down on the boards past him: they stand near and low. 3 bots of 360 fell there, three times running)
   leaps('7b sitter', x, x + 820, [[110, 230, 44], [352, 452, 62]], [[528, 668, 58]], [], [easy ? 748 : 742], { sits: [{ from: x + 291, stump: x + 402, every: 7, near: 560, stay: 2.4 }], petals: [petal(x + 170, 44), petal(x + 598, 58), petal(x + 742, 100, 90)] }, easy ? 150 : 185);
+  // (RULED, the lead, 12-23, 5:36 PM: his 4.4 s in the basket here stays. He watches somebody hide his lunch; it is no idle wait. Every other stand on this level is under 4 s)
   // HIDE 7, INTO THE BASKET: one otter, close, alone. He looks long, comes over, lifts the lid, puts his fruit in, and looks round to see that nobody saw where he hid it
   x += 820;
   beat('8 into the basket', x, x + 880, {

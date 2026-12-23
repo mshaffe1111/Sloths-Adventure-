@@ -126,6 +126,32 @@ test('played: how late a thumb may set out at the two long runs on Normal: 0.4 s
     assert.equal(res, home ? 'home' : 'caught', `${which ? 'the lid' : 'one breath'}, ${late} s late`);
   }
 }));
+// (12-23: a put-back started their clock afresh, 0.8 s short of what a look leaves: everybody was caught again, each time, a hair from the end)
+test('played: set back at a long run, once or twice, he runs again at once and gets there, both settings', () => {
+  for (const set of SETTINGS) played(set, () => {
+    for (const which of [0, 1]) for (const lost of [1, 2]) for (const wait of [0, 0.6]) {
+      const sim = new RealPlay('6-5', 1), p = sim.p, all0 = sim.platforms, name = `${set}, ${which ? 'the lid' : 'one breath'}, set back ${lost}, off ${wait} s after`;
+      sim.safe = false;
+      const w = (sim.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'basket') as unknown as import('./pieces/basketPiece.ts').BasketPiece;
+      const r = [w.rows.find((q) => q.row.otters.length === 4)!, w.rows.at(-1)!][which], mine = w.baskets.filter((q) => w.rows[q.row] === r), b = mine[which ? 0 : 1], next = which ? mine[1] : undefined;
+      const f = all0.find((q) => q.type === 'solid' && q.y === b.home.y && b.home.x > q.x && b.home.x < q.x + q.width)!, end = next?.home.x ?? r.row.x1;
+      p.x = b.x = f.x + f.width - 25; p.y = b.home.y; p.grounded = true; w.worn = b; w.wornT = 1; r.clock = r.t.first + r.t.ears + r.t.look - 0.02;
+      // (he is lost by letting go of everything past the first gap, with nothing on: seen, or in the gray; then back at the lip, and off)
+      let res = '', times = 0, out = false, since = 0;
+      for (let k = 0; k < 1500 && !res; k++) {
+        if (out && !w.caught && w.worn && p.grounded) { out = false; since = 0; } else since += 1 / 30;
+        const to = all0.filter((q) => q.type === 'solid' && !q.broken && !q.bed && q.x + q.width > p.x + 8 && q.x < p.x + 300 && q.y > p.y - 190 && q.y < p.y + 200).sort((a, c) => a.x - c.x)[0];
+        const lip = w.worn || !all0.some((q) => q.type === 'solid' && !q.bed && p.x + 22 >= q.x && p.x + 22 <= q.x + q.width && q.y >= p.y - 5 && q.y <= p.y + 60) || all0.some((q) => q.type === 'solid' && q.x > p.x && q.x < p.x + 44 && q.y < p.y - 6 && q.y > p.y - 120);
+        const go = !out && since >= wait && !(times < lost && !w.worn && p.x > f.x + f.width + 60);
+        sim.frame(!go ? {} : p.grounded ? (lip ? { right: true, jump: true, press: true } : { right: true }) : { right: true, jump: true, press: !!to && p.vy > 0 && p.y > to.y - 12 && p.x < to.x - 4 });
+        if (!out && (w.caught || p.y > SEA + 2)) { out = true; if (++times > lost) res = w.caught ? 'caught again' : 'gray'; }
+        else if (!out && ((next && w.worn === next) || p.x > end + 4)) res = 'home';
+      }
+      assert.equal(res, 'home', `${name}: lost ${times} times, at x ${Math.round(p.x)}`);
+      assert.equal(times, lost, `${name}: the test loses him ${lost} times first`);
+    }
+  });
+});
 
 test('SHE STAYS: every hop of hers shorter than the last, and past the last one no petal, no flag, no card, and the door out of the picture', () => {
   for (const s of SETTINGS) {
