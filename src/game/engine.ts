@@ -175,7 +175,7 @@ import { HUSH, edgeGlow, lastLantern, leafStep, newLeaves, pastBorder, stepHush 
 import { drawBorder, drawCurtain, drawEdgeGlow, drawHush, drawLantern, drawLeaves, drawNoiseRing, drawTangle, warmHushArt } from './hushArt.ts';
 import type { PictureRun } from './pictures/pictureRun.ts';
 import { FourWay } from './thumbs.ts';
-import { carryPieces, piecesHoldHim, piecesDrawHero, drawPieces, exitPieces, piecesGuideWants, piecesHold, piecesHurt, piecesLift, piecesLight, piecesStats, piecesVeil, respawnPieces, skipPieces, startPieces, stepPieces } from './pieces/index.ts';
+import { carryPieces, placePieces, piecesDream, piecesHoldHim, piecesDrawHero, drawPieces, exitPieces, piecesGuideWants, piecesHold, piecesHurt, piecesLift, piecesLight, piecesStats, piecesVeil, respawnPieces, skipPieces, startPieces, stepPieces } from './pieces/index.ts';
 import { heroLight, lightAt as veilLightAt, type VeilLight, type VeilShade } from './lightField.ts';
 import { isFalseLiana } from './vineSnake.ts';
 import type { PieceHost, StagePiece } from './stagePiece.types.ts';
@@ -1024,6 +1024,7 @@ export class GameEngine {
       return { fingers: i.touchesDown, begun: i.touchesBegun, held: s.left || s.right || s.up || s.down || s.jumpHeld || s.punchPressed || s.kickPressed, moves: i.moves, breaks: i.breaks, away: i.away,
         spots: i.touchSpots.map((q) => ({ x: (q.x - e.viewCssX) / z, y: (q.y - e.viewCssY) / z })) };
     },
+    get dream() { return piecesDream(e.pieces); },
     lightAt: (x, y) => e.lightAt(x, y),
     kitLights: () => e.kit?.lights() ?? [],
     wantOut: (id) => !!e.wants?.output(id),
@@ -4630,7 +4631,8 @@ export class GameEngine {
     }
 
     // (a piece's played ending places him after the engine's own step: 4-7's last lip, pieces/edgeExitPiece.ts)
-    this.heroCarried = this.exitOn && this.pieces.length > 0 && carryPieces(this.pieces, this.pieceHost);
+    // (or a piece walks him, asleep: pieces/sleepPiece.ts)
+    this.heroCarried = this.pieces.length > 0 && ((this.exitOn && carryPieces(this.pieces, this.pieceHost)) || placePieces(this.pieces, this.pieceHost));
     // --- Camera Tracking ---
     this.bossFrame(dt);
     if (this.mc) {

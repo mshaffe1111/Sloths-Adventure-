@@ -152,6 +152,15 @@ export function piecesDrawHero(pieces: readonly StagePiece[], ctx: CanvasRenderi
   return false;
 }
 
+/** a piece places him this step, in play (StagePiece.places) */
+export function placePieces(pieces: readonly StagePiece[], host: PieceHost): boolean {
+  let any = false;
+  for (const piece of pieces) if (piece.places?.(host)) any = true;
+  return any;
+}
+/** what he sees asleep is shown (StagePiece.dreams) */
+export const piecesDream = (pieces: readonly StagePiece[]): boolean => pieces.some((q) => !!q.dreams?.());
+
 /** some piece holds him where he is (StagePiece.holdsHim) */
 export function piecesHoldHim(pieces: readonly StagePiece[]): boolean {
   for (const piece of pieces) if (piece.holdsHim?.()) return true;

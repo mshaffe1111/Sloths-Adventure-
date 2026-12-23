@@ -60,7 +60,7 @@ const artImports: Plugin = {
 
 // a TOY's own page (build.py --toy faces): the same build with the toy in place of the whole app, into a folder of its own
 const TOY = process.env.TOY ?? '';
-const TOY_APP: Record<string, string> = { faces: 'src/toy/FaceToyApp.tsx', dig: 'src/toy/DigToyApp.tsx', sleep: 'src/toy/SleepToyApp.tsx' };
+const TOY_APP: Record<string, string> = { faces: 'src/toy/FaceToyApp.tsx', dig: 'src/toy/DigToyApp.tsx', sleep: 'src/toy/SleepToyApp.tsx', walk: 'src/toy/WalkToyApp.tsx' };
 if (TOY && !TOY_APP[TOY]) throw new Error(`no toy '${TOY}' (${Object.keys(TOY_APP).join(', ')})`);
 const TOY_KEEPS = /\/src\/assets\/(hero|sfx|sfxrec|fonts)\/|\/title\/slab\.webp$/;
 const CLEAR_PIXEL = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGBgAAAABQABpfZFQAAAAABJRU5ErkJggg==';

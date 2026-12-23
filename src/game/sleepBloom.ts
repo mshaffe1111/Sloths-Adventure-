@@ -17,6 +17,7 @@
  * thumb to sleep" lets a resting finger count as off.
  */
 import { STILLNESS } from './stillness.ts';
+import { layRoad, onRoad, WALK, walkFaults, type Road, type WalkRow } from './sleepWalk.ts';
 import type { Platform } from './types.ts';
 
 type Setting = 'normal' | 'easy';
@@ -65,7 +66,12 @@ export interface Bough { x: number; y: number; w?: number }
 export interface BloomRow {
   x: number;
   floor: number;
-  wakes: Bough[];
+  /** (a row with a road names none: its lights hang along the road) */
+  wakes?: Bough[];
+  /** he does not wake to a bridge: he goes on, asleep, along a road of lights (sleepWalk.ts) */
+  walk?: WalkRow;
+  /** where the way down under it lies (world x), if not between its stem and its light */
+  gap?: readonly [number, number];
   /** one pale light where the way goes on (world px): the view opens to hold it while he stands by the bloom */
   light?: { x: number; y: number };
   /** the line on the ladder, said once */
@@ -73,20 +79,26 @@ export interface BloomRow {
   /** something that walks to and fro on its floor between these, and never minds him */
   walker?: { x0: number; x1: number };
 }
-export interface BloomLaid extends BloomRow { boughs: number[] }
+export interface BloomLaid extends BloomRow { wakes: Bough[]; boughs: number[]; road?: Road }
 /** a bough is this wide unless its row says, and this deep (px) */
 export const BOUGH = { w: 84, thin: 20 } as const;
 
 export function bloomFaults(r: BloomRow, floors: ReadonlyArray<{ x0: number; x1: number; y: number }>): string[] {
   const out: string[] = [], at = `the bloom at x ${r.x}`;
   if (!floors.some((f) => Math.abs(f.y - r.floor) < 1 && r.x >= f.x0 + 10 && r.x <= f.x1 - 10)) out.push(`${at}: no floor at ${r.floor} under its stem`);
-  if (!r.wakes.length) out.push(`${at}: it wakes to nothing`);
-  for (const w of r.wakes) if (floors.some((f) => w.x > f.x0 && w.x < f.x1 && Math.abs(f.y - w.y) < 12)) out.push(`${at}: its light at ${w.x},${w.y} lies in a floor`);
+  if (r.walk) return [...out, ...walkFaults(r.walk, at)];
+  if (!r.wakes?.length) out.push(`${at}: it wakes to nothing`);
+  for (const w of r.wakes ?? []) if (floors.some((f) => w.x > f.x0 && w.x < f.x1 && Math.abs(f.y - w.y) < 12)) out.push(`${at}: its light at ${w.x},${w.y} lies in a floor`);
   return out;
 }
 /** lay a row: its boughs are not there until he has slept */
 export function layBloom(r: BloomRow, add: (q: Omit<Platform, 'id'>) => Platform): BloomLaid {
-  return { ...r, boughs: r.wakes.map((b) => { const w = b.w ?? BOUGH.w; return add({ x: b.x - w / 2, y: b.y, width: w, height: BOUGH.thin, type: 'solid', style: 'log', art: 'kit', broken: true } as Omit<Platform, 'id'>).id; }) };
+  if (r.walk) {
+    // (its loose lights hang along the road, five at least)
+    const road = layRoad(r.walk), n = Math.max(5, Math.round(road.len / 260));
+    return { ...r, road, boughs: [], wakes: Array.from({ length: n }, (_, k) => { const q = onRoad(road, (road.len * (k + 0.5)) / n); return { x: q.x, y: q.y }; }) };
+  }
+  return { ...r, wakes: r.wakes ?? [], boughs: (r.wakes ?? []).map((b) => { const w = b.w ?? BOUGH.w; return add({ x: b.x - w / 2, y: b.y, width: w, height: BOUGH.thin, type: 'solid', style: 'log', art: 'kit', broken: true } as Omit<Platform, 'id'>).id; }) };
 }
 
 // ───────────────────────────── the state ─────────────────────────────
@@ -104,9 +116,9 @@ export interface Glass {
   breaks: number;
   away: boolean;
 }
-export interface SleepIn { near: boolean; vx: number; grounded: boolean; glass: Glass }
-export type SleepPhase = 'awake' | 'asleep' | 'joining' | 'done';
-export type SleepEvent = 'near' | 'open' | 'touched' | 'eyes' | 'bow' | 'line' | 'asleep' | 'start' | 'light' | 'awake' | 'call' | 'guide';
+export interface SleepIn { near: boolean; vx: number; grounded: boolean; glass: Glass; /** the row has a road: he goes by himself */ road?: boolean }
+export type SleepPhase = 'awake' | 'asleep' | 'walk' | 'joining' | 'done';
+export type SleepEvent = 'near' | 'open' | 'touched' | 'eyes' | 'bow' | 'line' | 'asleep' | 'start' | 'light' | 'awake' | 'call' | 'guide' | 'walk';
 
 export interface SleepRun {
   phase: SleepPhase;
@@ -127,6 +139,8 @@ export interface SleepRun {
   lit: number;
   /** the line has been said; falls since he was last ready here; a call under way (s left) */
   said: boolean;
+  /** roads he has walked to their end from here */
+  slept: number;
   bowed: boolean;
   falls: number;
   calling: number;
@@ -134,7 +148,7 @@ export interface SleepRun {
   by: 'off' | 'rest' | null;
   was: { begun: number; moves: number; breaks: number };
 }
-export const newSleep = (g?: Glass): SleepRun => ({ phase: 'awake', ready: false, count: 0, rest: 0, armed: true, t: 0, open: 0, dark: 0, eyes: 0, lit: 0, said: false, bowed: false, falls: 0, calling: 0, by: null,
+export const newSleep = (g?: Glass): SleepRun => ({ phase: 'awake', ready: false, count: 0, rest: 0, armed: true, t: 0, open: 0, dark: 0, eyes: 0, lit: 0, said: false, slept: 0, bowed: false, falls: 0, calling: 0, by: null,
   was: { begun: g?.begun ?? 0, moves: g?.moves ?? 0, breaks: g?.breaks ?? 0 } });
 
 /** the bow at its time on the ladder, 0..1 through it, or null: only while the finger rests on */
@@ -143,7 +157,7 @@ export const bowAt = (r: SleepRun): number | null => {
   return r.bowed && r.phase === 'awake' && !(r.count > 0) && u >= 0 && u < 1 ? u : null;
 };
 /** a piece of him is still asleep: his thumbs do not reach him */
-export const holds = (r: SleepRun): boolean => r.phase === 'asleep' || r.phase === 'joining' || (r.phase === 'done' && r.t < SLEEP.up);
+export const holds = (r: SleepRun): boolean => r.phase === 'asleep' || r.phase === 'joining' || r.phase === 'walk' || (r.phase === 'done' && r.t < SLEEP.up);
 /** his breath at t s into the dark, 0..1: full and out again */
 export const breathAt = (t: number): number => 0.5 - 0.5 * Math.cos((2 * Math.PI * t) / SLEEP.breath);
 /** the order the lights answer in: the one nearest the finger first, then outward from it */
@@ -152,7 +166,7 @@ export function answerOrder(at: ReadonlyArray<{ x: number; y: number }>, finger?
   return at.map((_, i) => i).sort((a, b) => Math.abs(a - k) - Math.abs(b - k) || a - b);
 }
 /** he is down in the gap a row is for: under its floor, between its stem and its light */
-export const inGap = (l: BloomRow, x: number, y: number): boolean => !!l.light && y > l.floor + 40 && (x - l.x) * (x - l.light.x) < 0;
+export const inGap = (l: BloomRow, x: number, y: number): boolean => y > l.floor + 40 && (l.gap ? x > l.gap[0] && x < l.gap[1] : !!l.light && (x - l.x) * (x - l.light.x) < 0);
 /** where on the ladder a resting finger is (s), under 0 before it rests */
 export const ladderAt = (r: SleepRun): number => r.rest - SLEEP.rests;
 const toward = (v: number, to: number, d: number): number => (v < to ? Math.min(to, v + d) : Math.max(to, v - d));
@@ -166,6 +180,11 @@ export function stepSleep(r: SleepRun, dt: number, i: SleepIn, seconds: number, 
   r.t += dt;
   r.calling = Math.max(0, r.calling - dt);
 
+  if (r.phase === 'asleep' && i.road) {
+    if (r.t >= WALK.black) { r.phase = 'walk'; r.t = 0; out.push('walk'); }
+    return out;
+  }
+  if (r.phase === 'walk') { r.dark = Math.max(0, 1 - r.t / WALK.clear); r.eyes = 1; return out; }
   if (r.phase === 'asleep') {
     // (nothing moves until a finger comes down; the one that never left, when it moves)
     if (!broke && (touched || moved)) { Object.assign(r, { phase: 'joining', t: 0, lit: Math.min(1, boughs) }); out.push('start'); if (boughs) out.push('light'); }

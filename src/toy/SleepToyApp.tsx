@@ -30,9 +30,11 @@ const START = 'Walk him to the light.';
 const load = (): Kept[] => { try { return JSON.parse(localStorage.getItem(KEY) ?? '[]') as Kept[]; } catch { return []; } };
 const text = (k: Kept, i: number) => `PLAY ${i + 1}, ${k.when}, ${k.pick.setting === 'easy' ? 'Easy' : 'Normal'}, asleep after ${k.pick.seconds} s${k.pick.rest ? ', a resting thumb counts' : ''}, sound ${k.sound ? 'on' : 'off'}\n${k.lines.join('\n')}`;
 
-DIRECT_LEVELS[SLEEP_TOY] = { id: SLEEP_TOY, layouts: [{ normal: sleepToyLayout('normal'), easy: sleepToyLayout('easy') }] };
+/** which row the page plays, and what it says at the start (toy/WalkToyApp.tsx plays the sleepwalk's) */
+export interface Row { id: string; lay: typeof sleepToyLayout; start: string }
+export default function App() { return <SleepPage row={{ id: SLEEP_TOY, lay: sleepToyLayout, start: START }} />; }
 
-export default function App() {
+export function SleepPage({ row }: { row: Row }) {
   const canvas = React.useRef<HTMLCanvasElement>(null);
   const [input] = React.useState(() => new InputEngine());
   const engine = React.useRef<GameEngine | null>(null);
@@ -64,14 +66,15 @@ export default function App() {
     keep();
     engine.current?.stop();
     now.current = p;
-    setPick(p); setOpen(false); setDone(false); setLog(false); setLine(START);
+    setPick(p); setOpen(false); setDone(false); setLog(false); setLine(row.start);
+    DIRECT_LEVELS[row.id] ??= { id: row.id, layouts: [{ normal: row.lay('normal'), easy: row.lay('easy') }] };
     setDifficulty(p.setting);
     trySleep(p.setting, p.seconds);
     setRestToSleep(p.rest);
     watch.current = new SleepWatch();
     input.clearAll();
     const none = () => {};
-    const e = new GameEngine(canvas.current, { ...threadFixtureLevel(SLEEP_TOY), unlocked: true }, input, {
+    const e = new GameEngine(canvas.current, { ...threadFixtureLevel(row.id), unlocked: true }, input, {
       onProgressUpdate: none, onDefeat: () => start(now.current), onFatal: none,
       // (the stand-in for Dot: her line, plain, for as long as it is up)
       onGuide: (text: string, seconds: number) => { if (!text) return; setLine(text); window.setTimeout(() => setLine((t) => (t === text ? '' : t)), seconds * 1000); },
@@ -83,7 +86,7 @@ export default function App() {
     } as unknown as ConstructorParameters<typeof GameEngine>[3]);
     engine.current = e;
     startLoaded(e, false);
-  }, [input, keep]);
+  }, [input, keep, row]);
 
   React.useEffect(() => {
     bootDone();
@@ -94,13 +97,13 @@ export default function App() {
       const e = engine.current as unknown as Inside | null, f = e?.pieces.find((q) => q.kind === 'sleep') as unknown as SleepPiece | undefined;
       if (!e || !f || e.gameTime === seen) return;
       seen = e.gameTime;
-      if (watch.current.began !== null && e.gameTime - watch.current.began > 1.2) setLine((t) => (t === START ? '' : t));
+      if (watch.current.began !== null && e.gameTime - watch.current.began > 1.2) setLine((t) => (t === row.start ? '' : t));
       watch.current.step(f, { fingers: input.touchesDown }, e.gameTime, Math.abs(e.player.vx) > 20);
     };
     raf = requestAnimationFrame(look);
     (window as unknown as { __toy?: unknown }).__toy = { engine: () => engine.current, watch: () => watch.current };
     return () => { cancelAnimationFrame(raf); engine.current?.stop(); };
-  }, [start, input]);
+  }, [start, input, row]);
 
   const all = plays.map(text).join('\n\n');
   return (

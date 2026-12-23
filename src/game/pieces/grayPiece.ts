@@ -8,6 +8,8 @@ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece
 const DAY = { back: '#d9d9de', upright: '#cdcdd3', stone: '#74747c', edge: '#55555c', top: '#8e8e97' };
 /** (a night toy: dark enough that a light is a light) */
 const NIGHT: typeof DAY = { back: '#34343c', upright: '#3b3b44', stone: '#5c5c66', edge: '#46464e', top: '#7c7c88' };
+/** (what he sees asleep: the same place in moonlight) */
+const DREAM: typeof DAY = { back: '#1f3a63', upright: '#264674', stone: '#3f5f8c', edge: '#2d4a74', top: '#6f93c4' };
 const EVERY = 240;
 
 class GrayPiece implements StagePiece {
@@ -16,7 +18,7 @@ class GrayPiece implements StagePiece {
   constructor(private readonly out: { x: number; y: number }, private readonly look: typeof DAY) {}
   step() {}
   draw(ctx: CanvasRenderingContext2D, _layer: PieceLayer, host: PieceHost) {
-    const GRAY = this.look, v = host.view, w = v.w / v.zoom + 80, h = v.h / v.zoom + 80, x0 = v.x - 40, y0 = v.y - 40;
+    const GRAY = host.dream ? DREAM : this.look, v = host.view, w = v.w / v.zoom + 80, h = v.h / v.zoom + 80, x0 = v.x - 40, y0 = v.y - 40;
     ctx.fillStyle = GRAY.back;
     ctx.fillRect(x0, y0, w, h);
     ctx.fillStyle = GRAY.upright;

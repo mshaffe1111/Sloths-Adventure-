@@ -321,6 +321,12 @@ export const SFX: Record<string, Fx> = {
     tone(core, { t, f0: f, dec: 0.55, attack: 0.015, peak: 0.14, dst: d });
     tone(core, { t, f0: f * 2, dec: 0.3, attack: 0.015, peak: 0.04, dst: d });
   },
+  /** a step on the road he walks asleep (sleepWalk.ts): one soft note (`arg`: its semitones over middle C) */
+  roadStep(core, _k, arg = 0) {
+    const t = core.ctx.currentTime, d = out(core, 0.7), f = 261.6 * 2 ** (arg / 12);
+    tone(core, { t, f0: f, dec: 0.8, attack: 0.012, peak: 0.13, dst: d });
+    tone(core, { t, f0: f * 2, dec: 0.4, attack: 0.012, peak: 0.04, dst: d });
+  },
   /** his breath, asleep in the dark (pieces/sleepPiece.ts): in, and out a little lower and longer */
   sleepBreath(core) {
     const t = core.ctx.currentTime, d = out(core, 0.8);
