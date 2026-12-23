@@ -1,6 +1,7 @@
 World 8, pick your old games (SCOUT-W7, 12-23, for the lead to show Matt after World 7). python3 build.py makes index.html from page.html, game.js and ../films.js. Not published.
 First choices: SCOUT-W6's nine, accepted (w8-journey.md). 8-4 is built and has no picks; 8-10 has no old game. Second and third choices are mine: his list of 100 first
  (Super Mario Bros. 3, Mega Man, Metroid, Super Mario World, Super Mario Bros.), then other games of 1978 to 1990. 8-3's spare, the seesaw branch, is SCOUT-W6's.
+CUT at the lead's word (3:42 PM): two old games a level, three only in 8-5 and 8-7. Taken out: Super Mario Bros. 3 (8-1), Clu Clu Land (8-2), Mega Man (8-3), Pilotwings (8-6), Mappy (8-8), Metal Gear (8-9). They are in game.js at 28f0cc401 if one is wanted back.
 LOOKED UP today, search summaries only, none of the pages opened: Clu Clu Land, Little Nemo, Haunted House, Mappy, Super Mario Bros. 2's mask, Rainbow Islands, Choplifter, Paperboy, Circus Atari, Metroid's frozen steps.
 FROM MEMORY: Super Mario Bros. 3's airships, Mega Man's coming and going blocks, the cape of Super Mario World, Pilotwings, Metal Gear, the vine in Super Mario Bros., Mappy's bouncing, and all first choices but where SCOUT-W6 looked them up.
 Nothing on it repeats a card he has already seen on World 7's page, except that Super Mario Bros. was there with another moment.

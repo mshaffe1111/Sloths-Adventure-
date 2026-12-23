@@ -6,6 +6,18 @@ SCOUT-W7, Wed 12-23. **Nothing is built until Matt has said yes,** and he sees i
 **Play round 1 first:** `w7-boss-page/index.html`, one plain file (`game.js` is all of it, 75 lines; `build.py` puts it together). Gray shapes, no engine. px below are sums or that sketch's own numbers, never flown in the engine. Tries are aims.
 Today's fight and why it goes: `reference/qa-reports/W7-SCOUT/boss/`. It is the only stone in World 7 that doesn't answer late.
 
+## After Matt's picks (SCOUT-W7, 12-23, 3:50 PM). Proposals for the lead, except where it says ruled
+**The rule and the three rounds stand.** What does not hold any more:
+1. **The roof in round 2 has lost its lesson.** Ice Climber was where a child learned to look at a ceiling. Now only 7-6 has one. So round 2 is the riskiest part: floor, then roof, then "my hop broke my roof", all new. Cut first there: the waves on the lower floor go, choosing the slabs stays.
+2. **The late playmate is no surprise any more.** In 7-8 somebody does his part a breath after a knock *(if Matt picks that card)*, in 7-9 three walk where Pokey was. That helps: the rule needs no teaching. But the minute of copying must then be BIGGER, not only the same thing once more: the whole hall shakes when the hand hops.
+3. **The hand is an old friend.** It lifted him in 7-6 and held on in 7-9. The page brings it in as something new. It may come palm up first, as in 7-6, and only then stand up on two fingers.
+4. **The three sentries have nowhere to be.** They ride down with him in 7-9, and this page has him alone. They stand along the wall, out of play, and lift their hats when a ring breaks, a breath late. Then the photograph without them: they turn round to the wall.
+5. **The breath has a sound now,** and this page only shows it. In 7-9 it stops. **Here it starts again, and it is him:** in from the moment Pokey does something, out when the hand lands. It is never needed to win.
+6. **The doorkeeper of 7-4 is another stone** (ruled), so nothing of his face may look like the Golem's.
+7. **Hardness holds,** 7 / 2.5. But 7-7 and 7-9 cost no hearts now, so round 1 is the first place since 7-8 where he can lose one. The slab in round 1 stays on Normal too.
+**First toy, in the engine: only the minute before round 1.** One room, 440 wide. The real Pokey with walk, hop, punch and climb; one gray hand; the breath seen and heard; no hearts, no ring. Right if a child, inside a minute, makes the hand do something silly on purpose. The gray page has this already, but with a stand-in Pokey and without the sound.
+**Beside it, on paper money: round 3 as a gray page.** Nobody has tried it, and it is the one part that could turn out to be guessing.
+
 ## The one rule, all the way through
 **His hand does what Pokey did, in the same place, one breath later.** So: do it, and be gone. Nothing else is ever asked, only in harder places.
 - **One breath is 2.0 s on Normal and 2.5 s on Easy,** the breath of the whole world, the same every time. (In the sketch it is on time to a sixtieth of a second.)
