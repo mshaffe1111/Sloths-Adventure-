@@ -59,10 +59,10 @@ A level builder should count from the highest thing he can stand on near a stone
 | The built page, both shapes, six lengths | to the way out and the play written down at all six, no page errors; stone 1 also by touch | toyplay.mjs |
 | The rule, on the real engine | faceStone.test.ts: 28 pass, 0 fail | |
 | Planted faults | 10 of 10 red on 89f666320, the brief's four among them; and on this one, B's stone at another speed than A's | planted.txt |
-| The lock | first version (79ea67406): 100 of 100 stages unchanged, 16 layouts, both settings. 89f666320: still running (after it, only stone 3's speed changed) | lock.txt |
+| The lock | 100 of 100 stages unchanged on 89f666320, 16 layouts, both settings (after it, only the toy's stone 3 speed changed) | lock.txt |
 | 279 test files that touch what I changed | first version: 2,742 pass, 1 fail, and that one is red on the base too (below) | |
 | Types, generality, chunk size | tsc and generality clean on this version; chunkcheck PASS on the first | |
-| Draw limits (drawcheck) | not run yet; it has to run alone, after the lock | |
+| Draw limits (drawcheck) | running, alone, on 59139d166 | |
 
 - The page's player failed twice while other work was running (Normal 1.0 and 2.0, sideways): its keys came late. Alone, both passed.
 - The hand needed teaching three times (to go back for a missed B, to go straight home to A, to keep trying). It proves the toy can be done, not that
