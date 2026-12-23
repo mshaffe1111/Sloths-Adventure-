@@ -1807,7 +1807,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     const q: RoofLeaf = { ...r, vineId: id, lightId: `roof:${roofs.length}`, last: lastOf(r, water[i]), waterY: water[i]?.y ?? r.vine.foot };
     vines.push(vineOf(r, id));
     roofs.push(q);
-    if (i >= 0) water[i] = { ...water[i], lights: [...(water[i].lights ?? []), lightOf(q)] };
+    if (i >= 0 && r.kind !== 'shut') water[i] = { ...water[i], lights: [...(water[i].lights ?? []), lightOf(q)] }; // (one that stays shut lays none)
   }
   // (ENG-SWIM: the builder's check on the open water, once every floor and root in it is laid)
   for (const t of tides) t.water = water.push(rowOf(t)) - 1; // [ENG-W6TIDE] (after every other water: a puddle in its own stretch is found first while it is out)
