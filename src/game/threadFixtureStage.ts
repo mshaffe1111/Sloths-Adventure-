@@ -104,6 +104,7 @@ import { RINGS_TOY, ringsToyLayout, RINGS_WORDS } from './direct/ringsHarness.ts
 import { V_TOY, vToyLayout, V_WORDS } from './direct/theVHarness.ts'; // (ENG-W6A)
 import { CLAW_CLIMB_TOY, CLAW_CLIMB_WORDS, clawClimbLayout, CLAW_ROOT_TOY, CLAW_ROOT_WORDS, clawRootToyLayout } from './direct/clawRootHarness.ts'; // (ENG-W6CLAW)
 import { STROKE_TOY, STROKE_WORDS, strokeToyLayout } from './direct/strokeHarness.ts'; // (ENG-W6STROKE)
+import { HERD_TOY, HERD_WORDS, herdToyLayout, NEIGHBOURS_TOY, neighboursToyLayout } from './direct/herdHarness.ts'; // (ENG-W6HERD)
 import { LIGHT_TOY, lightToyLayout, LIGHT_WORDS } from './direct/waterLightHarness.ts'; // (ENG-W6A)
 import { PLANK_TOY, PLANK_WORDS, plankToyLayout } from './direct/plankHarness.ts'; // (ENG-W6BASKET)
 import { LUNCH_TOY, BASKET_WORDS, lunchToyLayout, QUEUE_TOY, queueToyLayout } from './direct/basketHarness.ts'; // (ENG-W6BASKET)
@@ -435,6 +436,10 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   fireflies: { id: GLOW_TOY, layout: glowToyLayout, from: '6-6', cfg: { asides: false, miniIndex: 6, objectiveType: 'sprint', ...GLOW_WORDS.gray }, qa: true }, // (ENG-W6LIGHTS)
   'fireflies-rest': { id: REST_TOY, layout: restToyLayout, from: '6-6', cfg: { asides: false, miniIndex: 6, objectiveType: 'sprint', ...GLOW_WORDS.rest }, qa: true }, // (ENG-W6LIGHTS)
   stroke: { id: STROKE_TOY, layout: (s) => strokeToyLayout(s), from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...STROKE_WORDS.stroke }, qa: true }, // (ENG-W6STROKE)
+  // [ENG-W6HERD]
+  neighbours: { id: NEIGHBOURS_TOY, layout: neighboursToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...HERD_WORDS.neighbours }, qa: true },
+  herd: { id: HERD_TOY, layout: herdToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...HERD_WORDS.herd }, qa: true },
+  // [/ENG-W6HERD]
   mud: { id: MUD_TOY, layout: mudToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...SWIM_WORDS.mud }, qa: true },
   // (World 5's soft ground, ENG-W5A: on 5-1's config, its world's look)
   soft: { id: SOFT_TOY, layout: softToyLayout, from: '5-1', cfg: { asides: false } },

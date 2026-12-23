@@ -163,6 +163,10 @@ export interface PieceHost {
   /** the picture leaves him, goes this way and comes back; the world is held meanwhile, and any press ends it (lookAlong.ts) */
   travel?(row: import('./lookAlong.ts').TravelRow): void;
   // [/ENG-W6TIDE]
+  // [ENG-W6HERD: pieces/neighboursPiece.ts]
+  /** he is thrown up at `up` px/s, and across at `vx` (unset: as he goes): a launch, never cut short as a tapped jump is */
+  toss?(up: number, vx?: number): void;
+  // [/ENG-W6HERD]
   /** the view: its left and top in world px and its size in screen px, and the zoom (a 'screen' piece maps world to screen by it) */
   readonly view: { readonly x: number; readonly y: number; readonly w: number; readonly h: number; readonly zoom: number };
 }
@@ -173,6 +177,8 @@ export interface FocusBox {
   y0: number;
   x1: number;
   y1: number;
+  /** (ENG-W6HERD) `frame` only, upright: the box's foot (y1) stands at least this far down the view (0..1): what is under it is empty (cameraFollow.ts Box.foot) */
+  foot?: number;
 }
 
 /**

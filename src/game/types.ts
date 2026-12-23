@@ -621,6 +621,10 @@ export interface Rope {
    *  post picture's mist puff) sinks under that grass line and is clipped there (lineArt.ts drawTautLine); a post over the white keeps it */
   stand0?: number;
   stand1?: number;
+  /** (ENG-W6HERD) there is no ledge under its ends: he holds on there, as on a soldiers' line; only a jump or Down lets go (a herd's arch, neighbours.ts) */
+  held?: true;
+  /** (ENG-W6HERD) not to be caught now: he has let go of it onto the back that waited, and is on his way (pieces/neighboursPiece.ts) */
+  shut?: boolean;
 }
 
 export interface Collectible {

@@ -202,6 +202,8 @@ export interface GeneratedStage {
   inDark?: import('./roofLeaf.ts').InDark[];
   /** HIS CLIMB PAINTS THE PICTURE (stroke.ts; pieces/strokePiece.ts runs and draws it; direct/lay.ts DirectLayout.stroke, ENG-W6STROKE) */
   stroke?: import('./stroke.ts').StrokeRow;
+  /** THE NEIGHBOURS and THE HERD (neighbours.ts; pieces/neighboursPiece.ts runs them; direct/lay.ts Beat.neighbours, Beat.herds): backs he stands on (ENG-W6HERD) */
+  neighbours?: import('./neighbours.ts').Neighbours;
   /** ROCKS ACROSS A SLOPE (slideRocks.ts; the moss piece runs them; direct/lay.ts Beat.slideRocks): set off by him, over a moss run */
   slideRocks?: import('./slideRocks.ts').SlideRock[];
   /** THE LAST LIP (pieces/edgeExitPiece.ts; direct/lay.ts Beat.edgeExit): the shrine at a sheer edge, and the played ending off it */
