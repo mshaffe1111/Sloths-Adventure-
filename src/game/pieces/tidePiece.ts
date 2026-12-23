@@ -265,7 +265,7 @@ export class TidePiece implements StagePiece {
       const row = q.water;
       if (layer === 'under') {
         drawDeepWater(ctx, row, r.bed, v);
-        if (row.kind === 'clear' && q.y < DRY) drawUnderBanks(ctx, row, host.t, v);
+        if (row.kind === 'clear' && q.y < DRY) drawUnderBanks(ctx, row, this.open?.front(r.water), host.t, v);
         // (behind the bank it comes out of)
         const m = q.move, g = m && r.moves[m.k].gush;
         if (g && m.to < m.from) drawGush(ctx, g, Math.min(q.y, r.bed), host.t, Math.min(1, m.at / 0.3) * Math.min(1, (m.secs - m.at) / 0.4) * Math.max(0, Math.min(1, (q.y - g.y + 20) / 40)), v);

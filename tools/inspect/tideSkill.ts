@@ -14,12 +14,13 @@ import type { Pad } from '../../src/game/realPlay.ts';
 import type { Platform, PlayerState } from '../../src/game/types.ts';
 import type { TidePiece } from '../../src/game/pieces/tidePiece.ts';
 import type { TurnPiece } from '../../src/game/pieces/turnPiece.ts';
-import type { TidePt } from './tideWay.ts';
+import { tideStops, type TidePt } from './tideWay.ts';
+import { MUD_SKILL } from './mudSkill.ts';
 
 export const TIDE_SKILL = { on: true, /** the wheels in another order than the level's (6-7's six): the way is laid by it */ order: undefined as readonly string[] | undefined };
 
 interface Bot {
-  e: { pieces: Array<{ kind: string }>; standingOnId: number };
+  e: { pieces: Array<{ kind: string }>; standingOnId: number; moments: string[] };
   sim: { p: PlayerState; platforms: Platform[]; stage: unknown };
   t: number;
   seed: number;
@@ -102,7 +103,7 @@ export function tideBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
   if (!TIDE_SKILL.on || !(st.tides?.length || st.wheels?.length)) return null;
   const p = b.sim.p, turn = b.e.pieces.find((q) => q.kind === 'turn') as unknown as TurnPiece | undefined, tide = b.e.pieces.find((q) => q.kind === 'tide') as unknown as TidePiece | undefined;
   // (a wheel that is turned is behind him, wherever he stood to turn it: the way on past it counts from now)
-  const g = b.prog as unknown as { pin: number; pinFloor: number }, turned = turn?.wheels.filter((w) => w.done).length ?? 0;
+  const g = b.prog as unknown as { pin: number; pinFloor: number }, did = tideStops(st, TIDE_SKILL.order).filter((s) => s.wheel || s.dig), turned = did.filter((s) => b.e.moments.includes(s.name)).length;
   if (g.pin < turned && b.prog.pins.length >= turned) { g.pin = turned; b.prog.cur = g.pinFloor = b.prog.pins[turned - 1]; }
   // (and one he has only come near is not: he stood by it a moment and went back the way the water would have taken him)
   if (g.pin > turned && turned < b.prog.pins.length) { g.pin = turned; b.prog.cur = Math.min(b.prog.cur, b.prog.pins[turned]); g.pinFloor = turned ? b.prog.pins[turned - 1] : 0; }
@@ -122,6 +123,8 @@ export function tideBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
     if (Math.abs(d) > WHEEL.w / 2 + 130 || !next || Math.abs(next.x - w.row.x) > 60) continue;
     return { pad: on(d) };
   }
+  // (and the mud that lets a water in or out, come to and still shut: on against it)
+  if (MUD_SKILL.on) for (const s of did) if (s.dig && !b.e.moments.includes(s.name) && Math.abs(p.y - s.y) < 6 && next && Math.abs(next.x - s.x) < 60 && Math.abs(s.dig.x - p.x) < 200) return { pad: on(s.dig.x - p.x) };
   const wade = wadePad(b, tide);
   if (wade) return { pad: wade, wait: Object.keys(wade).length ? undefined : true };
   // (a pit by his feet that is filling or emptying: he looks on till it rests)

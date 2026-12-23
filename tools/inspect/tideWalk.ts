@@ -44,6 +44,8 @@ export function walker(platforms: readonly Platform[], chains: readonly Chain[] 
     }
     // (off its end, straight down)
     if (up < 0) for (const [x, z] of [[p.x + 8, p.x - HALF - 8], [px1 - 8, px1 + HALF + 8]] as const) if (z > q.x + 2 && z < qx1 - 2 && clear(z - HALF + 3, z + HALF - 3, p.y - BODY, q.y - 2, [q]) && clear(z - HALF + 3, z + HALF - 3, p.y + 2, q.y - 2, [q, p], true)) link(p, x, q, z, [{ x, y: p.y }, { x: z, y: p.y + 8 }, { x: z, y: q.y }], 20);
+    // (on across, where two floors of one height meet)
+    if (Math.abs(up) < 2 && gap > -4 && gap <= 2) { const d = q.x >= px1 - 4 ? 1 : -1, e = d > 0 ? px1 : p.x; link(p, e - d * 8, q, e + d * 8, [{ x: e - d * 8, y: p.y }, { x: e + d * 8, y: q.y }], 0); }
     // (over a gap)
     if (gap > 0) {
       const right = q.x >= px1, x = right ? px1 - 8 : p.x + 8, z = right ? q.x + HALF : qx1 - HALF, l = Math.min(x, z), r = Math.max(x, z);
