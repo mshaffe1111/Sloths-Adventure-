@@ -26,7 +26,7 @@ test('its foot: plainest at the top of the water, fainter all the way down, and 
 const plat = (x: number, y: number, width: number, height: number) => ({ id: `${x}:${y}`, x, y, width, height, type: 'solid' });
 const laid = (dress: object[]) => (new OpenWaterPiece({
   openWater: [{ kind: 'gray', x0: 0, x1: 1000, y: 1600, bed: 1800, dress }], platforms: [plat(100, 1400, 100, 24), plat(90, 1500, 120, 24), plat(1000, 1560, 400, 300)],
-} as unknown as GeneratedStage) as unknown as { stilts: Array<{ post: Stilt; wet: number }>; dress: Array<Array<{ n: string }>> });
+} as unknown as GeneratedStage) as unknown as { stilts: Array<{ post: Stilt; wet: number; edge: boolean }>; dress: Array<Array<{ n: string }>> });
 test('lashed under the planks it holds, wherever behind them the level laid it from; one that holds none begins where it was laid', () => {
   const s = laid([{ n: 'stilt', x: 120, b: 1414, w: 28, foot: 1626 }, { n: 'stilt', x: 180, b: 1400, w: 28, foot: 1626 }, { n: 'stilt', x: 600, b: 1300, w: 28, foot: 1626 }, { n: 'cattails', x: 300, b: 1600, w: 90 }]);
   const top = (x: number) => s.stilts.find((q) => q.post.x === x)!.post.top;
@@ -36,4 +36,10 @@ test('lashed under the planks it holds, wherever behind them the level laid it f
 test('a taller stand\'s posts are drawn before a lower one\'s, however the level lists them', () => {
   const s = laid([{ n: 'stilt', x: 125, b: 1514, w: 28, foot: 1626 }, { n: 'stilt', x: 120, b: 1414, w: 28, foot: 1626 }]);
   assert.deepEqual(s.stilts.map((q) => q.post.x), [120, 125]);
+});
+test('on the ground its foot goes on into the earth in front of it; at the very end of a bank, on down behind it into the water', () => {
+  const s = laid([{ n: 'stilt', x: 1200, b: 1300, w: 28, foot: 1566 }, { n: 'stilt', x: 1004, b: 1300, w: 28, foot: 1566 }]);
+  const at = (x: number) => s.stilts.find((q) => q.post.x === x)!;
+  assert.ok(at(1200).post.foot > 1590 && !at(1200).edge);
+  assert.ok(at(1004).edge && at(1004).wet === 0 && at(1004).post.foot > 1600);
 });

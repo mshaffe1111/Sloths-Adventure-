@@ -31,6 +31,8 @@ export const SCHOOL = { see: 420, from: 110, after: 0.45, first: 8, each: 5, top
 export const SHAKE = { still: 0.25, lasts: 0.85, within: 8 } as const;
 /** from a deck's top to the underside of its planks (px) */
 const PLANKS = Math.floor((DECK.h - DECK.top) / DECK.k) - 1;
+/** a bank's end rounds off over this much of it (px) */
+const EDGE = 34;
 const TRAIL = 72, RINGS = 28, DROPS = 64, /** a crown's life (s) */ CROWN = 0.55;
 
 interface Fish { row: number; kind: number; hx: number; hy: number; x: number; y: number; dir: 1 | -1; join: number; rot: number; out: boolean; ph: number }
@@ -56,9 +58,9 @@ export class OpenWaterPiece implements StagePiece {
   private readonly platforms: readonly Platform[];
   /** each row's roots, as World 6's painted root shelves */
   private readonly roots: StiltLedge[][];
-  /** what each row is dressed in, its stilts left out: those are `stilts`, behind the ground and the decks they hold; `wet`: the row each one's foot may stand in */
+  /** what each row is dressed in, its stilts left out: those are `stilts`, behind the ground and the decks they hold; `wet`: the row each one's foot may stand in, `edge`: behind the edge of a bank */
   private readonly dress: ReadonlyArray<readonly StiltDecor[] | undefined>;
-  private readonly stilts: ReadonlyArray<{ post: Stilt; wet: number }>;
+  private readonly stilts: ReadonlyArray<{ post: Stilt; wet: number; edge: boolean }>;
   /** each water's top as it was laid: one that has moved since is a tide's (tidePiece.ts) */
   private readonly laidAt: readonly number[];
   /** where each row's mud is (its front: the x where full gray ends), NaN: it has not started */
@@ -101,7 +103,16 @@ export class OpenWaterPiece implements StagePiece {
     this.stilts = this.rows.flatMap((r) => (r.dress ?? []).filter((d) => d.n === 'stilt')).map((d) => {
       // (lashed right under the planks it holds, wherever behind them it was laid from)
       const deck = this.platforms.find((p) => p.art !== 'hidden' && p.height < 60 && d.x > p.x - 4 && d.x < p.x + p.width + 4 && d.b >= p.y - 6 && d.b <= p.y + PLANKS);
-      return { post: { x: d.x, top: deck ? deck.y + PLANKS - 1 : d.b, foot: d.foot ?? d.b, w: d.w, v: d.v ?? 0, flip: d.flip }, wet: this.rows.findIndex((q) => d.x > q.x0 && d.x < q.x1) };
+      const foot = d.foot ?? d.b, half = d.w / 2;
+      let wet = this.rows.findIndex((q) => d.x > q.x0 && d.x < q.x1), to = foot, edge = false;
+      const ground = this.platforms.find((p) => p.height >= 60 && Math.abs(p.y + 6 - foot) <= 8 && d.x > p.x - half && d.x < p.x + p.width + half);
+      if (ground) {
+        // (the earth in front hides its foot: a little way into it. Where the bank rounds off there is none in front: there it goes on down behind it, into the water beside)
+        const by = this.rows.findIndex((q) => q.y > ground.y && d.x + half > q.x0 && d.x - half < q.x1);
+        edge = by >= 0 && (d.x - half < ground.x + EDGE || d.x + half > ground.x + ground.width - EDGE);
+        if (edge) { wet = by; to = this.rows[by].y + 26; } else to = foot + Math.min(54, ground.height - 14);
+      }
+      return { post: { x: d.x, top: deck ? deck.y + PLANKS - 1 : d.b, foot: to, w: d.w, v: d.v ?? 0, flip: d.flip }, wet, edge };
       // (a taller stand is behind a lower one: its posts first)
     }).sort((a, b) => a.post.top - b.post.top);
     this.mudAt = this.rows.map(() => NaN);
@@ -468,9 +479,9 @@ export class OpenWaterPiece implements StagePiece {
   }
   /** THE STILTS, behind every deck: one that stands on the ground behind the ground too, one in the water over the water's own picture */
   private drawStilts(ctx: CanvasRenderingContext2D, layer: 'under' | 'back', v: { x0: number; x1: number; y0: number; y1: number }) {
-    for (const { post, wet } of this.stilts) {
+    for (const { post, wet, edge } of this.stilts) {
       const r = this.rows[wet], stands = !!r && post.foot > r.y;
-      if (stands !== (layer === 'back')) continue;
+      if ((stands && !edge) !== (layer === 'back')) continue;
       drawLashed(ctx, post, v, stands ? { y: r.y, deep: r.kind === 'gray' ? FOOT.gray : Math.max(FOOT.gray, r.bed - r.y + 4), gray: r.kind === 'gray', moves: r.y !== this.laidAt[wet] } : undefined);
     }
   }
