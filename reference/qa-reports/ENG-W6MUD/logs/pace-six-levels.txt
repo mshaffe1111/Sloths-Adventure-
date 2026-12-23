@@ -1,0 +1,30 @@
+6-1 easy s1 NEW | shrine 144 s | idle 17.4 s = 12% | longest 4@10886 3.5@7215 3.5@8956 3.3@422 | whole
+6-1 easy s1 OLD | shrine 144 s | idle 20.5 s = 14% | longest 4@10886 3.5@7215 3.5@8956 3.3@422 | whole
+6-1 normal s1 NEW | shrine 162 s | idle 27.6 s = 17% | longest 3.5@7511 3.3@422 3.1@6363 3@10708 | whole
+6-1 normal s1 OLD | shrine 162 s | idle 39.8 s = 25% | longest 3.5@7511 3.3@422 3.1@6363 3@10708 | RED: 40 of its 162 s with nothing to do: a fifth at the most
+6-2 easy s1 NEW | shrine 154 s | idle 0.0 s = 0% | longest 2@6661 1.9@2350 1.9@10821 1.5@2828 | whole
+6-2 easy s1 OLD | shrine 154 s | idle 0.0 s = 0% | longest 2@6661 1.9@2350 1.9@10821 1.8@13938 | whole
+6-2 normal s1 NEW | shrine 158 s | idle 0.0 s = 0% | longest 1.9@2350 1.7@6627 1.6@10755 1.5@2828 | whole
+6-2 normal s1 OLD | shrine 158 s | idle 0.0 s = 0% | longest 1.9@2350 1.7@6627 1.6@10755 1.5@2828 | whole
+6-3 easy s1 NEW | shrine 145 s | idle 10.7 s = 7% | longest 3.9@1055 3.6@13438 3.2@18827 3@17175 | whole
+6-3 easy s1 OLD | shrine 145 s | idle 10.7 s = 7% | longest 3.9@1055 3.6@13438 3.2@18827 3@17175 | whole
+6-3 normal s1 NEW | shrine 155 s | idle 15.3 s = 10% | longest 3.9@1067 3.5@20120 3@13995 2.7@1333 | whole
+6-3 normal s1 OLD | shrine 155 s | idle 17.4 s = 11% | longest 3.9@1067 3.5@20120 3@13995 2.7@1333 | whole
+6-4 easy s1 NEW | shrine 150 s | idle 13.6 s = 9% | longest 3.9@11338 3.3@9454 3.3@1676 3.1@6463 | whole
+6-4 easy s1 OLD | shrine 150 s | idle 13.6 s = 9% | longest 3.9@11338 3.3@9454 3.3@1676 3.1@6463 | whole
+6-4 normal s1 NEW | shrine 151 s | idle 22.7 s = 15% | longest 3.9@11338 3.3@9454 3.3@1676 3.1@6463 | whole
+6-4 normal s1 OLD | shrine 151 s | idle 22.7 s = 15% | longest 3.9@11338 3.3@9454 3.3@1676 3.1@6463 | whole
+6-5 easy s1 NEW | shrine 205 s | idle 4.4 s = 2% | longest 4.4@11405 2.8@19817 2.7@7811 2.7@10256 | RED: the quick player's run ends shrine, lifted on 1 times: nothing can be read off it
+6-5 easy s1 OLD | shrine 205 s | idle 3.2 s = 2% | longest 3.2@11203 2.8@19817 2.7@7811 2.7@10256 | RED: the quick player's run ends shrine, lifted on 1 times: nothing can be read off it
+6-5 normal s1 NEW | shrine 197 s | idle 27.4 s = 14% | longest 4.4@11403 3.1@8855 2.9@19822 2.8@6953 | RED: the quick player's run ends shrine, lifted on 1 times: nothing can be read off it
+6-5 normal s1 OLD | shrine 197 s | idle 30.9 s = 16% | longest 3.5@6932 3.1@8855 3.1@11118 2.9@19822 | RED: the quick player's run ends shrine, lifted on 1 times: nothing can be read off it
+6-8 easy s1 NEW | shrine 135 s | idle 3.8 s = 3% | longest 3.8@563 2.8@1615 2.7@1097 2.5@1219 | whole
+6-8 easy s1 OLD | shrine 135 s | idle 3.8 s = 3% | longest 3.8@563 2.8@1615 2.7@1097 2.5@1219 | whole
+6-8 normal s1 NEW | shrine 136 s | idle 12.4 s = 9% | longest 3.8@563 3.7@1193 2.5@1675 2.4@1497 | whole
+6-8 normal s1 OLD | shrine 136 s | idle 12.4 s = 9% | longest 3.8@563 3.7@1193 2.5@1675 2.4@1497 | whole
+head 61 4c35331aa4
+head 62 9db5a19ae7
+head 63 0e97a1bed0
+head 64 1529479764
+head 65 d96a13ba62
+head 68 2fb790a697

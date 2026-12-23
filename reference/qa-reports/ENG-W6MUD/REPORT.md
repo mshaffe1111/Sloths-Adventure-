@@ -1,8 +1,8 @@
 # ENG-W6MUD: soft mud, Dot's place, the jackfruit, and what grew out of them (World 6)
 
-**State (3:20 PM):** the first half (mud, Dot, jackfruit, light) is in World 6's base. The second half, below, is done and handed over; one small thing is in work: bubbles on the gray (DIRECT-63's wish).
-**Next step:** the bubbles; read the wide run (`logs/wide.txt`); ART-W6's pictures go in by name.
-**The second half, newest first:** one gray clay for all of World 6's mud (`mud-one-look.jpg`) · World 7's breath (`src/audio/stoneBreath.ts`, in the face-stone toy; nobody has heard it yet) · the court's wall for 7-3 (`COURT-WALL.md`; its last rule went into ENG-W6LIGHTS's chairs as a patch, `handover/`) · the pace test: a hand-made level asks no less than a rolled one (`handMadePace.test.ts`, `tools/inspect/wayPace.ts`) · the tide walked twice (`src/game/tideCheck.ts`) and the rolled lists (`ROLLED-TO-HAND.md`).
+**State (4:10 PM):** the first half (mud, Dot, jackfruit, light) is in World 6's base. The second half, below, is done; its last five commits (7c91b5370, 80aa15aeb, c14df0c22, af6a181c9, 533797803) are with ENG-W6A for the 6 PM base.
+**Next step:** read the wide run's last 52 files (`logs/wide.txt`); ART-W6's pictures go in by name.
+**The second half, newest first:** how waiting counts in the pace test · the bubbles over a floor that is none (`gray-shallows-6-1.jpg`) · the V's mud bank (`mud-bank-6-2.jpg`) · one gray clay for all of World 6's mud (`mud-one-look.jpg`) · World 7's breath (`src/audio/stoneBreath.ts`, in the face-stone toy; nobody has heard it yet) · the court's wall for 7-3 (`COURT-WALL.md`; its last rule went into ENG-W6LIGHTS's chairs as a patch, `handover/`) · the pace test: a hand-made level asks no less than a rolled one (`handMadePace.test.ts`, `tools/inspect/wayPace.ts`) · the tide walked twice (`src/game/tideCheck.ts`) and the rolled lists (`ROLLED-TO-HAND.md`).
 **The branch:** t-eng-w6mud holds World 7 from dc8f7f8af on. World 6 takes single commits from it, never a merge.
 **For a level builder:** `LEVEL-BUILDER.md`, beside this file. Toys: 6-90 (`#fixture=softmud`), 6-91 (`#fixture=dotplace`).
 
@@ -52,7 +52,7 @@ All in one lookup, `mudPic` in `mudArt.ts` (MUD_FRAMES), but the jackfruit (JACK
 | spoon / lunch | 22 x 64 / 52 x 46 | 1 each |
 | cloud (mud under water) | 96 x 80 | 1 |
 | print (his footprint) | 27 x 13 | 1, walking right |
-| mudBank | 80 to 230 wide at the water, 36 over it and 122 under | drawn to the row's width |
+| mudBank | 80 to 230 wide at the water and 72 more to each side under it, 36 over the water and 214 under; its foot fades out | drawn to the row's width, before the roots' legs |
 | the bodies: mudwall, mudbite1, mudbite2, mudplug, and the mound with two bites | the row's own | baked in `bakeBody`; ART-W6 paints them by these names |
 
 ## Owed
@@ -74,9 +74,10 @@ All in one lookup, `mudPic` in `mudArt.ts` (MUD_FRAMES), but the jackfruit (JACK
 | The court's wall | all 120 orders; 3,240 climbs by three hands, every one up | a0cb357cd |
 | The next but one, in ENG-W6LIGHTS's chairs | their tests 11 of 11; 24 rows of 120 climbs, no fall; the last climb without looking 12.2 s, 8.7 before | on 8a22561d9 |
 | World 7's breath in the game's own mix | the bed -28 to -37 dB, footsteps -17 to -25, the breath in -40 to -21, out from -22 | e2a757786 |
-| Gray with a floor close under it (6-1's turning pool): slow bubbles in every gap over it, before he steps in (picture: gray-shallows-6-1.jpg) | 4 tests; seen on the page in both shapes. Of the hand-made 6-1 to 6-5 and 6-8, only that pool has them. His ankles are ENG-W6A's (3e7f62785) | 80aa15aeb |
-| The V's mud bank (picture: mud-bank-6-2.jpg) | one solid gray heap before the roots' legs; its test is red on the old paint; seen upright at all four places in 6-2 | 7c91b5370 |
-| "Nothing past the shrine", for a level that comes home (6-4, DIRECT-64's find) | asked against the engine's own walls; green with 6-4 laid by hand | this push |
+| Gray with a floor close under it (6-1's turning pool): slow bubbles in every gap over it, before he steps in (picture: gray-shallows-6-1.jpg) | 4 tests; seen on the page in both shapes. Of the hand-made 6-1 to 6-5 and 6-8, only that pool has them. His ankles are ENG-W6A's (3e7f62785) | af6a181c9 |
+| The V's mud bank (picture: mud-bank-6-2.jpg) | one solid gray heap before the roots' legs; its test is red on the old paint; seen upright at all four places in 6-2, sideways at two | 7c91b5370 |
+| The pace tool's waiting, as the lead ruled (3:57 PM): he stands still while something on the clock shows itself in his picture, 4 s at the most between two deeds. Asked of every piece by what it tells Dot (guideDangers). It cannot see a piece that tells Dot nothing: a back about to sink, a tide or a wheel on its way, creaking boards, a light about to go | Six levels read both ways on the same runs (logs/pace-six-levels.txt): only 6-1 Normal changed colour, 25% idle to 17%. 6-5 is red before and after: its bot is lifted out once | 533797803 |
+| "Nothing past the shrine", for a level that comes home (6-4, DIRECT-64's find) | asked against the engine's own walls; green with 6-4 laid by hand | c14df0c22 |
 
 ## Found, not mine
 - Water's tint stops at the top of a hanging rock: a straight-edged strip under it. ENG-W6TIDE has it.
@@ -99,6 +100,7 @@ All in one lookup, `mudPic` in `mudArt.ts` (MUD_FRAMES), but the jackfruit (JACK
 - **e969c814e did not do what it says.** It was to turn the V's mud bank gray and changed one word in another file; the bank stayed brown, and I had handed it out as done. After a commit, read what it changed (`git show --stat`), and look at the thing itself, not at its neighbour. The bank has a test for its colours now.
 - 7c91b5370 was pushed before its tests had run: I gave my own script a pattern that matched no test. They ran after it, 185 green, before anybody had the hash.
 - **Look in World 6's base before a wish that came from a level.** ENG-W6A had built half of the bubbles for DIRECT-61 while I built the same half.
+- A long run in the background has a time limit. Mine was cut off at two hours and I had said it was running. Look at the run before you say so.
 
 ## Hours
 Start 10:04 AM, this page 12:49 PM. Work for this lane alone; no Hugging Face job, no money spent.
