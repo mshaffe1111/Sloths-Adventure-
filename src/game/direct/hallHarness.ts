@@ -16,7 +16,7 @@ export const PLACE = { x: 700, y: 760, before: 230, pass: [560, 420] } as const;
 const P = PLACE;
 export function hallToy(row: HallRow): DirectLayout {
   const place: HallPlace = { ...row, x: P.x, y: P.y, pass: P.pass }, W = wide(row), door = ([d, f]: readonly [number, number], far: number) => ({ x: d < 0 ? P.x - far : P.x + W + far, floor: P.y + f * 200 });
-  return { width: P.x + W + 700, height: P.y + row.floors * 200 + 400, spawn: door(row.in, P.before), exit: door(row.out, 260), gray: 'night', beats: [{ name: 'the hall', x0: 0, x1: P.x + W + 700, floors: [], golemHalls: [place] }] };
+  return { width: P.x + W + 700, height: P.y + row.floors * 200 + 400, spawn: door(row.in, P.before), exit: door(row.out, 30), gray: 'night', beats: [{ name: 'the hall', x0: 0, x1: P.x + W + 700, floors: [], golemHalls: [place] }] };
 }
 export const hall3ToyLayout = (_s: Setting): DirectLayout => hallToy(HALL3);
 export const hall6ToyLayout = (_s: Setting): DirectLayout => hallToy(HALL6);

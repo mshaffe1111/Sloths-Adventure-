@@ -32,7 +32,7 @@ class GrayPiece implements StagePiece {
       ctx.fillStyle = GRAY.edge;
       ctx.fillRect(q.x, q.y + 8, q.width, 3);
     }
-    // the way out: a plain arch
+    // the way out: a plain arch (a hall lights its own, hallArt.ts)
     const e = this.out;
     if (!e) return;
     ctx.fillStyle = GRAY.edge;
@@ -45,6 +45,6 @@ class GrayPiece implements StagePiece {
 export const GRAY_PIECE: PieceKind = {
   id: 'gray',
   start(stage) {
-    return stage.gray ? new GrayPiece(stage.endsSelf ? null : { x: stage.exitTotemX, y: stage.exitTotemY }, stage.gray === 'night' ? NIGHT : DAY) : null;
+    return stage.gray ? new GrayPiece(stage.endsSelf || stage.golemHalls ? null : { x: stage.exitTotemX, y: stage.exitTotemY }, stage.gray === 'night' ? NIGHT : DAY) : null;
   },
 };

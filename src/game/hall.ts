@@ -83,8 +83,8 @@ export function wayAt(r: HallRow, s: HallRun, x: number): number | null {
   return q ? q.g * FH + q.y : isSolid(r, k, s.g) ? s.g * FH : null;
 }
 
-/** the floor under HIS feet at x: a foot past an edge still stands (11 px, as the engine has it) */
-export const hisWay = (r: HallRow, s: HallRun, x: number): number | null => (s.ride ? s.ride.q.g * FH + s.ride.q.y : wayAt(r, s, x) ?? wayAt(r, s, x - 11) ?? wayAt(r, s, x + 11));
+/** the floor under HIS feet at x: a foot past an edge still stands (11 px in the engine, a few more with Easy's landing help) */
+export const hisWay = (r: HallRow, s: HallRun, x: number): number | null => (s.ride ? s.ride.q.g * FH + s.ride.q.y : wayAt(r, s, x) ?? wayAt(r, s, x - 18) ?? wayAt(r, s, x + 18));
 /** how high he can be over their floor at x (px): under a floor his head stops at it */
 export function headroom(r: HallRow, s: HallRun, x: number): number {
   if (s.g === 0) return Infinity;
@@ -201,7 +201,8 @@ function walkThree(r: HallRow, s: HallRun, dt: number, i: HallIn, seen: number) 
       const m = edge + side * gap - q.x;
       // (an edge he can't cross: he looks at Pokey)
       if (!s.ride && Math.abs(i.x - q.x) > 70 && (wayAt(r, s, q.x - side * 18) === null || wayAt(r, s, q.x - side * (LW + 20)) === null)) q.look = 2;
-      if (Math.abs(m) > (gap < HALL.gap ? 1 : 4) && Math.sign(m) === -side) {
+      // (one step a step: not one who has just stepped in)
+      if (!q.goes && Math.abs(m) > (gap < HALL.gap ? 1 : 4) && Math.sign(m) === -side) {
         let n = q.x - side * Math.min(HALL.march * dt, Math.abs(m));
         if (s.ride) { const [a, b] = theirEnds(s.ride.q.c); n = Math.max(Math.min(a, q.x), Math.min(Math.max(b, q.x), n)); }
         q.f = -side as -1 | 1;

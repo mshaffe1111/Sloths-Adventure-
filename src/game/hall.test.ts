@@ -254,14 +254,19 @@ for (const setting of ['normal', 'easy'] as const) test(`hall 6, ${setting}: the
   assert.equal(t.s().rides.length, 0); assert.ok(!t.s().ride);
   assert.equal(t.h.petals.length, 1);
   while (!isOut(t) && t.sim.t < 60) {
-    const pad = good(t);
+    const pad = good(t), n = t.s().rides.length;
     t.sim.frame(pad); see();
+    if (t.s().rides.length > n) {
+      const q = t.s().rides[n].c, g = t.s().g, hangs = t.h.petals.filter((o) => o.hangs && !o.got).length;
+      assert.equal(hangs, HALL6.again!.some((a) => a[0] === q && a[1] === g) ? 1 : 0, `after ride ${n + 1}, column ${q}, floor ${g}`);
+    }
     if (t.sim.p.grounded && !Object.values(pad).some(Boolean)) stood[stood.length - 1] += 1 / 30; else if (stood[stood.length - 1]) stood.push(0);
   }
   assert.ok(isOut(t), `${t.sim.t}`);
   assert.deepEqual(t.s().rides.map((q) => `${q.c}${q.kind}`), ['0down', '1up', '2down', '2down', '2down'].slice(0, t.s().rides.length));
   console.log(`  ${setting}: rides ${t.s().rides.map((q) => `${'ABC'[q.c]} ${q.kind}`)}, out at ${t.sim.t.toFixed(1)} s, longest standing ${Math.max(...stood).toFixed(1)} s, petals ${t.h.caught}`);
   assert.ok(Math.max(...stood) < 4);
+  assert.equal(t.h.caught, 3);
 });
 
 test('a hall written wrong says so', () => {
