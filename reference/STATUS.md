@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Wed 12-23, 8:43 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Wed 12-23, 9:14 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead's branch is `claude/practical-hopper-ddpvwh` (this session can push only there). Helpers read RULES.md, the cards and the methods from
@@ -88,6 +88,13 @@ has gone through it at phone size, start to finish, both shapes, AND Matt has se
   5-9, THE RISK: cold read (t-direct-58 f82137df9), five finds, all stand. The last replay is EMPTY in 4 of 8 runs: does not ship until cured with a test. The lead's yes to 27 in 100 is WITHDRAWN: hand v1 read the stage's clock in rooms; room 13's leap is
   4/9/49, about 14 with the tune; crux to be made harder (35 to 50 ordinary, child at most 70, Easy child at most 25). HAND 1.1 allowed: two lines in goingOf, levels without rooms the same to the digit. Word from DIRECT-59 by 10:45 whether 11:30 holds.
   5-5: 91bcb94e1 plays clean; upright 1.16/1.18x (was 1.02) from the mist cure: ENG-LIGHT told to make it cheaper, second cure no dearer. REL-51: strips + soft lights as one hash before 10:00 (at most 7 of 255 off; REPORTED). 5-7: nothing new since 82696be27 (8:11), asked.
+- **9:14 AM, lane look 5.** JOIN TIP 848a662a7: hand 1.1 (3816c9b69) and the butlers' silk (aef955759, ddcdf57c0, both ACCEPTED); lock running. 5-3 and 5-4 LIVE hang silk by the same file: DIRECT-58 sends pairs by 9:45. darkBots alone, no limit. artUse waits for Matt's yes in ENG-W5JOIN's chat (that session was refused; not handed on).
+  8-4: the check used to read an OLD 8-4; the live one is red (flags 3,295 px apart, rule 2,300; listed out of order). Named with its number, back in the check; World 8's rebuild list.
+  ENG-LIGHT b032afd7c: no painted ground over any drop. LOOK ACCEPTED (pairs opened: 5-5 and 5-6 sideways, 5-5 upright, 5-8, 5-9), but 5-5 upright x 6,330 (a brown lump of mist up to his bough) goes back; not timed yet; hash 10:15.
+  5-6: bots by touch 360 of 360; tries lost child (fitted to the testers) 3.6, adult 1.6, Easy 0: ACCEPTED as laid. Left: rose cloth's hue (reads as red to w5HotTea), lock, drawcheck, frame time, play.
+  5-9: the replay cured (cause traced; nine plays red then green), the crux is room 12's answer in the DARK (13 / 34 / 52), whole level child 5 to 6, grown-up about 2: ACCEPTED by numbers. Newest that builds: 67dbf8582. The lead plays it now; stills of the dark step and the replay owed.
+  5-7: sky's edge cured; short bough cured; ENG-BOTS2 read the camp's first bough 49 / 41 / 23 against DIRECT-57's 0 / 22 / 32: being settled; bots' totals asked. ENG-BOTS2: Easy is not harder than Normal for a child anywhere it can read in 5-6 to 5-8.
+  ENG-STEPFOOT: only the RAIL trolley (5-6) gets the leading view, 33% across, no swing; floor trolleys of 5-1 and 5-7 and World 2's logs stay as live (36 plays, 186,546 frames, 0 differ, on an earlier build of the cut). ENG-W6A fb381b8af: light-shaped water ACCEPTED; proof running, then it rests till Matt's mains.
 
 ## Lanes (all on Opus 5.6; all running from 6:26 AM 12-23 but the resting ones)
 DIRECT-55 session_01FhBbYMTA8EL4Qp4ya7AH7K | DIRECT-56 session_01FhBbYKFw9T7FoCtTwYtyMt | DIRECT-57 session_01FhBbYNQ57hHgAAczi5PGfS | DIRECT-58 session_01FhBbYM5cpzCauXkxtV3aSX |
