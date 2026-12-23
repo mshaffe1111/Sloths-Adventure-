@@ -7,7 +7,7 @@
  *   on      an end he can neither go round nor come up at: he lets go with a slide down, his way held, and the next root takes him
  *   leap    a marked root over a gap, its near end walled on top: off the lip at a run, the leaf held open till his claws have it
  */
-import { roundsAt, type ClawRoot } from '../../src/game/clawRoot.ts';
+import { clawSpan, roundsAt, type ClawRoot } from '../../src/game/clawRoot.ts';
 import { clawRoom } from '../../src/game/clawReach.ts';
 import type { Pad } from '../../src/game/realPlay.ts';
 import type { Platform, PlayerState } from '../../src/game/types.ts';
@@ -46,7 +46,7 @@ export function clawBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
     m.leap = undefined;
     const y = p.y - 86, r = roots.find((q) => p.x >= q.x0 - 41 && p.x <= q.x1 + 41 && Math.abs(q.y + q.thick - y) < 2);
     if (!r) return null;
-    const end = dir > 0 ? r.x1 : r.x0, left = (end - p.x) * dir;
+    const end = clawSpan(r)[dir > 0 ? 1 : 0], left = (end - p.x) * dir;
     const stumpAhead = walls(r).some((q) => (dir > 0 ? q.x1 : -q.x0) > p.x * dir - 24);
     if (r.roll && !stumpAhead && clawRoom(r, p.x, b.sim.platforms) && left > 24) return ready('up') ? { pad: { jump: true, press: true } } : { pad: {}, wait: true };
     if (left > 1 || roundsAt(r, dir)) return { pad: on(dir) };
