@@ -91,6 +91,8 @@ import { revealSet, setBackdropStage } from './paintedBackdrops.ts';
 import { stageBackdropStem } from './stageBackdrops.ts'; // (ENG-W6A)
 import type { NeighboursPiece } from './pieces/neighboursPiece.ts'; // (ENG-W6HERD)
 import { setSkyHour, skyHour } from './skyHours.ts'; // (ENG-W6A)
+import type { WaterCover } from './protoArt.ts';
+import { drawDarkTops } from './darkTops.ts'; // (ENG-LIGHT)
 import { lightBackdrop, MOOD_LOOK } from './w5LightLook.ts'; // (ENG-LIGHT)
 import { lightByOf, lightStem } from './w5LightRow.ts';
 import { deepTone, drawGapMist, dropFloor, gapLight } from './w5GapMist.ts';
@@ -282,7 +284,7 @@ import { releaseDecorPics } from './envKit.ts';
 import { trunkHides } from './greatTreeArt.ts'; // ENG-W5G
 import { setBackdropHidden, type Hidden } from './backdropOpen.ts';
 import { backdropBox } from './backdrop.ts';
-import { bushHeight, drawBranchArt, drawBushArt, drawEarthWall, earthWallCovers, setLianaTops, drawCurtainArt, drawHollowArt, drawProtoScene, drawSeedArt, groundCoverTop, hasKit, releaseGroundChunks, paintedKitEnabled, setDecoTrunks, setDepthView, setGroundPaint, setKitWorld, setRockLooks, setGroundLook, setBoughJoins, paintedPlatforms, protoArtReady, type ProtoSceneState , setGroundStacks, riverLid, riverUnderside, drawKitColumn, setClimbFeet, stackViewFloor } from './protoArt.ts';
+import { bushHeight, drawBranchArt, drawBushArt, drawEarthWall, earthWallCovers, setLianaTops, drawCurtainArt, drawHollowArt, drawProtoScene, drawSeedArt, groundCoverTop, hasKit, releaseGroundChunks, paintedKitEnabled, setDecoTrunks, setDepthView, setGroundPaint, setKitWorld, setOpenWaterBanks, setRockLooks, setGroundLook, setBoughJoins, paintedPlatforms, protoArtReady, type ProtoSceneState , setGroundStacks, riverLid, riverUnderside, drawKitColumn, setClimbFeet, stackViewFloor } from './protoArt.ts';
 import { dressFeet } from './columnDress.ts';
 import { drawPorchPosts, porchPosts, type PorchPost } from './porchPosts.ts';
 import { drawFx, fxFrame, PARTICLE_TINTS } from './bossFx.ts';
@@ -980,7 +982,7 @@ export class GameEngine {
       e.camFocus = { x0: b.x0, x1: b.x1, y0: b.y0, y1: b.y1 };
     },
     frame: (b) => {
-      e.camFrame = { x0: b.x0, x1: b.x1, y0: b.y0, y1: b.y1, ...(b.foot ? { foot: b.foot } : {}) }; // (ENG-W6HERD: `foot`)
+      e.camFrame = { x0: b.x0, x1: b.x1, y0: b.y0, y1: b.y1, ...(b.foot ? { foot: b.foot } : {}), ...(b.wide ? { wide: b.wide } : {}) }; // (ENG-W6HERD: `foot`)
     },
     // (the guide reads it as any reveal, guideView `reveal`: held a moment past the step that asked, so a frame between two steps
     //  does not let an aside up)
@@ -1700,6 +1702,8 @@ export class GameEngine {
     setRockLooks(this.platforms);
     // (the ground's look from the stage's world data: The Long Branch's bough, ENG-LOOK2; what its banks join: every solid, its chase's too)
     setGroundLook(this.currentStage.groundLook);
+    // (and whether its banks stand in open water: a narrow one is a pillar there, protoArt.ts pillarHold)
+    setOpenWaterBanks(!!this.currentStage.openWater?.length);
     setBoughJoins(this.currentStage.groundLook ? this.platforms.filter((pl) => pl.type === 'solid') : []);
     // (the mixer's stages: the kapok trunks its boughs grow from, scenery only)
     setDecoTrunks(this.proto?.trunks, this.proto?.leaves, this.platforms, this.proto?.water);
@@ -4145,7 +4149,7 @@ export class GameEngine {
     // --- Collectibles Magnet Attraction (when Nectar Magnet power-up is active) ---
     if (p.activePowerUp === 'magnet') {
       for (const c of this.collectibles) {
-        if (c.collected || c.type === 'cage' || c.type === 'exit_totem' || c.type === 'thorn_gate' || c.type === 'find' || c.hidden) continue;
+        if (c.collected || c.type === 'cage' || c.type === 'exit_totem' || c.type === 'thorn_gate' || c.type === 'find' || c.hidden || c.held) continue;
         // (a heart he cannot take yet is not dragged along after him)
         if (c.type === 'heart' && p.hp >= p.maxHp) continue;
         const dist = distance2D(p.x, p.y - 20, c.x, c.y);
@@ -4259,6 +4263,8 @@ export class GameEngine {
       if (c.collected) continue;
       // a petal in a shut orchid (World 5) waits for it to open
       if (this.w5?.shut(c)) continue;
+      // (a piece has hold of it: types.ts Collectible.held)
+      if (c.held) continue;
       // (a petal riding a log under a bank is hidden with it: never picked up through the bank)
       if (c.rides && this.riderHidden(c)) continue;
 
@@ -4572,9 +4578,11 @@ export class GameEngine {
           // (a tap still down from the run in does not end the wait for the level's closing lines: only a new one, ENG-DQ)
           this.linesTap = this.exitTapDown();
           this.spawnSparkBurst(this.currentStage.exitTotemX, p.y - 30, '#34d399');
-          this.addFloatingText(SHRINE_LINE[this.currentStage.config.worldIndex] ?? 'Onward.', p.x, p.y - 60, '#34d399');
-          // (beside the door, never over it or over him in it: drawPopups)
-          { const ft = this.floatingTexts[this.floatingTexts.length - 1], half = gateWidth(this.currentStage.config.worldIndex) / 2 + 8; if (ft) ft.off = { x0: this.currentStage.exitTotemX - half, x1: this.currentStage.exitTotemX + half, top: p.y - GATE_H }; }
+          if (!this.currentStage.shrineQuiet) {
+            this.addFloatingText(SHRINE_LINE[this.currentStage.config.worldIndex] ?? 'Onward.', p.x, p.y - 60, '#34d399');
+            // (beside the door, never over it or over him in it: drawPopups)
+            { const ft = this.floatingTexts[this.floatingTexts.length - 1], half = gateWidth(this.currentStage.config.worldIndex) / 2 + 8; if (ft) ft.off = { x0: this.currentStage.exitTotemX - half, x1: this.currentStage.exitTotemX + half, top: p.y - GATE_H }; }
+          }
         } else {
           // Push player back gently from sealed barrier and show clear reminder
           p.x = this.currentStage.exitTotemX - 35;
@@ -9494,6 +9502,14 @@ export class GameEngine {
   /** ENG-SWIM: the view's y of the ground or the water at a view x (scenery.ts setWeatherFloor; made once, never a closure a frame) */
   private readonly openAirTop = (x: number): number => (this.nightPiece ? -Infinity : this.openW ? this.openW.airTop(this.camera.x + x) - this.camera.y : Infinity);
   /** ENG-W6LIGHTS: the stage's fireflies are its own (pieces/firefliesPiece.ts): none of the weather's float about among them */
+  /** what the pieces paint over the backdrop, whole and solid (StagePiece.covers), this frame */
+  private solidWater(): WaterCover[] {
+    this.waterCovers.length = 0;
+    for (const q of this.pieces) q.covers?.(this.pieceHost, this.waterCovers);
+    return this.waterCovers;
+  }
+  private readonly waterCovers: WaterCover[] = [];
+  private readonly litAt = (x: number, y: number): number => this.lightAt(x, y);
   private get nightPiece(): boolean { return this.pieces.some((q) => q.veilLook?.fireflies === false); }
   /** ENG-SWIM: the stage's open water (openWater.ts, its running piece), or none */
   private openW: OpenWaterPiece | null = null;
@@ -10106,7 +10122,7 @@ export class GameEngine {
       //  snap given as slack (the world moves against the view by under a device pixel). Not while the view shakes: the ground's squares
       //  are drawn for the view unshaken (drawGroundChunks), so a shaken frame shows the backdrop in a strip at its edge, 4-5 x 11210)
       const still = shakeX === 0 && shakeY === 0;
-      setBackdropStop(still && this.paintKit && protoArtReady() ? groundCoverTop(this.platforms, this.camera.x - 2, this.camera.x + vw + 2) - this.camera.y + 1 : Infinity);
+      setBackdropStop(still && this.paintKit && protoArtReady() ? groundCoverTop(this.platforms, this.camera.x - 2, this.camera.x + vw + 2, this.solidWater(), this.camera.y + vh + 2) - this.camera.y + 1 : Infinity);
       // (ENG-LIGHT: the backdrops the light is between, by his x)
       const lit = this.w5?.lightView;
       if (lit) {
@@ -10729,6 +10745,8 @@ export class GameEngine {
       const cy0 = this.camera.y;
       const { lights, dark } = this.veilDraw;
       drawDarkness(ctx, this.camera.viewportWidth, this.camera.viewportHeight, this.darkShow, { x: this.player.x - cx0, y: this.player.y - 30 - cy0 }, lights!, this.gameTime, veilVignette ? { ...dark, under: veilVignette } : dark);
+      // (in an hour of its own: where it glows he can stand, darkTops.ts, ENG-LIGHT)
+      if (skyHour()) drawDarkTops(ctx, this.platforms, { x: cx0, y: cy0, w: this.camera.viewportWidth, h: this.camera.viewportHeight }, this.litAt, this.darkShow, this.nightPiece, this.openW?.rows);
       if (this.lanternRun) {
         this.lanternRun.drawOver(ctx, cx0, cy0, this.gameTime);
         // (the jar gauge under the lives, in screen px)

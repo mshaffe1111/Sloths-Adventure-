@@ -9,7 +9,8 @@ import { sound } from '../audio.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { OpenWaterPiece } from './openWaterPiece.ts';
 import { drawDeepWater, drawFloat, drawGush, drawMast, drawMurk, murkBehind, murkShut, drawUnderBanks, drawWetFloor, warmTide } from '../tideArt.ts';
-import { drawClearBehind, warmOpenWater, type Bed } from '../openWaterArt.ts';
+import type { WaterCover } from '../protoArt.ts';
+import { UNDER_BANK, UNDER_BED, drawClearBehind, warmOpenWater, type Bed } from '../openWaterArt.ts';
 import type { OpenWaterRow } from '../openWater.ts';
 import { depthAt, SWIM, SWIM_BODY, type CalmPool } from '../swim.ts';
 import { climbedName, TIDE_LOOK, deckAt, DRY, FLOATS, isPuddle, markAfter, mastUp, speedOf, TIDE, tideMoves, tideRests, whenDone, type MastRow, type TideLaid, type TideMark } from '../tide.ts';
@@ -281,7 +282,7 @@ export class TidePiece implements StagePiece {
     for (const q of this.tides) this.wet(q);
     // (no sand is seen through the murk: that piece draws its beds only down to where it shuts)
     for (const q of this.tides) if (this.open) { if (this.murky(q)) this.open.shut.set(q.row.water, murkShut(q.clear)); else this.open.shut.delete(q.row.water); }
-    const h = host.view, v = { x0: h.x - 8, y0: h.y - 8, x1: h.x + h.w / h.zoom + 8, y1: h.y + h.h / h.zoom + 8 };
+    const h = host.view, v = { x0: h.x - 8, y0: h.y - 8, x1: h.x + h.w + 8, y1: h.y + h.h + 8 };
     for (const q of this.tides) {
       const r = q.row;
       if (r.x1 + 80 < v.x0 || r.x0 - 80 > v.x1 || r.bed + 80 < v.y0) continue;
@@ -307,6 +308,10 @@ export class TidePiece implements StagePiece {
         if (this.murky(q)) drawMurk(ctx, r, q.clear, r.bed, host.t, v);
       }
     }
+  }
+  /** a tide's water down to its bed: the water's own picture and the deep under it (tideArt.ts drawDeepWater) are solid together, deeper than that picture alone */
+  covers(_host: PieceHost, out: WaterCover[]) {
+    for (const q of this.tides) if (q.water.kind === 'clear' && q.water.y < DRY) out.push({ x0: q.water.x0 - UNDER_BANK, x1: q.water.x1 + UNDER_BANK, top: q.water.y + 2, foot: q.row.bed + UNDER_BED });
   }
   /** for the tests and the bots: where a tide's top is now */
   top(id: string): number { return this.tides.find((q) => q.row.id === id)!.y; }
