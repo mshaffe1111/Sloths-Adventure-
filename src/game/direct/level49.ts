@@ -41,7 +41,7 @@
  * wall (spireCtx.ts), the doors (spireDoor.ts), the look down (pieces/lookDownPiece.ts), her ledge and door, the feather.
  */
 import type { Beat, DirectLayout, DirectLevel, Floor, Setting } from './lay.ts';
-import { circ, stripU, type SpireSpec } from '../spire/spire.ts';
+import { circ, stripU, type SpireSpec, type SpireFace } from '../spire/spire.ts';
 import { COURSE, LEDGE_FACE } from '../spire/spireArt.ts';
 import type { SpireDoor } from '../spire/spireDoor.ts';
 import { DOT_LINES } from '../dotLinesData.ts';
@@ -192,8 +192,24 @@ export function spire49(): SpireSpec {
     far: { at: stripU({ r: SPIRE.r, x0: SPIRE.x0 } as SpireSpec, d[DOOR.first].to!) },
     exitDoor: { x: exitX(), y: top },
     herLedge: { x0: Math.round(START[7] + MOVES.top.ledge[0]), x1: Math.round(START[7] + MOVES.top.ledge[1]), y: top },
+    faces: FACES_49.flatMap((row, k) => row.map(([art, u]) => ({ art, u, y: ringY(k) - FACE_UP }))),
   };
 }
+
+/** EACH RING'S OWN FACE (the lead, 12-22): three things set in the wall over each ring's floor, its middle FACE_UP over it, over his head and
+ *  under the next ring's slab; where round the tower (turn space), clear of that ring's ways up, doors and buttresses. The story of the climb:
+ *  the jungle has hold of it; what flowers on it; it is coming down; somebody carved it, for somebody like him; the wind has it; barred and
+ *  chained, the light behind; and then it is hers */
+const FACE_UP = 156;
+const FACES_49: ReadonlyArray<ReadonlyArray<readonly [SpireFace['art'], number]>> = [
+  [['mossCurtain', 230], ['rootCurtain', 405], ['fernFall', 750]],
+  [['bellFlowers', 325], ['bigLeaves', 560], ['fernBank', 990]],
+  [['gapDark', 265], ['friezeFallen', 515], ['gapSky', 895]],
+  [['slothStone', 212], ['glyphs', 470], ['frieze', 868]],
+  [['bannerPale', 265], ['bells', 505], ['bannerTorn', 868]],
+  [['chainRing', 250], ['windowBarred', 440], ['windowTwin', 868]],
+  [['claws', 345], ['nestHole', 480], ['featherFan', 868]],
+];
 
 function layout(setting: Setting): DirectLayout {
   const M = MOVES, s = spire49(), W = width(), easy = setting === 'easy';
