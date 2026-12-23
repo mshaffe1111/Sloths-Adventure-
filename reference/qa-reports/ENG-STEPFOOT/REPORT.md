@@ -1,6 +1,9 @@
 # ENG-STEPFOOT: the square hole at the foot of a step, then the black slabs at a bank's end
 
-STATE: two hashes on `t-eng-stepfoot`, base main db5991b365c2410e8af774c5fe2ec930d96f5807. Drawing only.
+STATE, 12-22 evening: the pace cure is done (sections 8 and 9). For live main take **5881719cb0a7f4ebf9a8906677d94d52b683d898** (main 88d80496
+plus 11 commits, only mine); for the World 5 join take 11395e2b55359f670850524040b2dddb2cb87625. OPEN: 5-1 upright on main is not proven under 1.2x.
+
+Earlier: two hashes on `t-eng-stepfoot`, base main db5991b365c2410e8af774c5fe2ec930d96f5807. Drawing only.
 1. **5eca5adf1be1e3cb27a590ae0b99ba7c8df823b7**: the step feet. FINAL, taken for 0.10.18 and J3.
 2. **44e8265f7ffc69e8063dd9db368138a2d8b3f624**: the black slabs, on top of 1. For the release after. FINAL.
 3. **e29fd49decad96cd799ad046015921423869acb6**: World 5's looks and 5-9's slits (section 3), on J3 d5867ccb with 2 merged in. FINAL.
@@ -186,8 +189,35 @@ to the machine, but p95 here moves by a fifth from pass to pass, so read it as "
   seconds, while the camera eases, they may be stretched by up to an eighth.
 The mossy or stone block in the stills changes at every load, on the old build too: not this change.
 
+## 9. The pace commits alone on live main (the lead's order of 7:25 PM)
+**5881719cb0a7f4ebf9a8906677d94d52b683d898** = main 88d80496dd59e30cd42f8ec00318cedcddba80fa + my 11 commits. The lines added and removed are the
+same as on the join; nothing of 5-5 to 5-9 and no commit of another lane's is in it. One conflict, in w5LightOnce.test.ts: another lane's test
+is not on main and stays out.
+
+| check | result |
+|---|---|
+| tsc; generalitycheck | clean; PASS |
+| test files of what I touched | 81 of 81 green. logs/tests-5881719cb.txt |
+| lock against main, 16 layouts, both settings | 102 stages, 3264 builds, 0 differ |
+| drawcheck, a level of each world and 5-2, alone | PASS (550 s) |
+
+**The time, main and the cut in turn, ONE pass each** (strict flushed timer, against 4-3 on the same build; logs/pace-main-cut-5881719cb.txt).
+The last column is another single pass of the cut alone, half an hour before.
+
+| | main: typical, p95 | the cut: typical, p95 | the cut, the other pass |
+|---|---|---|---|
+| 5-1 upright | 1.21x, 1.35x | **1.27x, 1.22x RED** | 1.12x, 1.03x |
+| 5-1 sideways | 1.11x, 1.24x | 1.06x, 0.89x | 1.10x, 1.13x |
+| 5-2 upright | 0.99x, 1.38x | 0.91x, 0.95x | 1.05x, 1.12x |
+| 5-2 sideways | 0.98x, 1.01x | 0.95x, 0.71x | 0.99x, 0.89x |
+
+Frames over 85 ms on 5-1 and 5-2, all four runs: 43 on main, 3 on the cut (88 and 90 ms on 5-1 upright, 98 ms on 5-2 upright).
+**5-1 upright on main is NOT proven under the bar**: one pass under, one over, and its typical frame is no better than before (41.4 to 42.5 ms).
+Main's 5-1 is another level than the join's, so the join's 0.79x does not carry over. What its ordinary frame spends is not looked into.
+"Main" here timed no 0.10.19 phone build: both are the dev server on this machine.
+
 ## Open jobs, in the lead's order
-1. Done: section 8.
+1. Done: sections 8 and 9. Left over: 5-1 upright on main, its ordinary frame.
 2. **The rock's softer edge** (the lead's yes, World 5 only, release B): banks of 240 and wider keep a pale band with a visible inner edge and a
    blunt foot (5-9 room 10). Same rock, same outline, no mud in the gold levels, no frame time. A sheet to the lead FIRST: one wide bank
    each of 5-1, 5-4, 5-6 and 5-9, both ways up, before and after. The pillars' slow foot is drawEnd's cut and fade (246, 95).
