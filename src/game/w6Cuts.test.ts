@@ -2,7 +2,7 @@
 import './headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { barkOf, W6_TRUNK } from './w6TrunkArt.ts';
+import { barkOf, marksOf, W6_MARKS, W6_TRUNK } from './w6TrunkArt.ts';
 import { sandClear, UNDER_FROM, WATER_FRAMES } from './openWaterArt.ts';
 import { bedsOf, fitBeds } from './pieces/openWaterPiece.ts';
 
@@ -12,6 +12,16 @@ test('the trunk\'s bark: an odd number of lengths at any height, so the last mee
     const { n, h } = barkOf(room, one);
     assert.equal(n % 2, 1, `${n} lengths over ${room}`);
     assert.ok(Math.abs(n * h - room) < 1e-6 && h > one * 0.49 && h < one * 2.01, `${n} x ${h} over ${room}`);
+  }
+});
+
+test('the claw marks: up the whole climb, never far apart, none in the break or the roots, and the same trunk always wears the same ones', () => {
+  for (const under of [false, true]) for (let tall = 200; tall < 2400; tall += 37) {
+    const top = 500, bottom = top + tall, m = marksOf(1050, top, bottom, under), ys = m.map((q) => q.y).sort((a, b) => a - b);
+    assert.deepEqual(marksOf(1050, top, bottom, under), m);
+    assert.ok(ys[0] - top <= 90 && bottom - ys[ys.length - 1] <= 90, `${tall} tall: from ${ys[0] - top} under its top to ${bottom - ys[ys.length - 1]} over its foot`);
+    assert.ok(ys[0] - W6_MARKS.h / 2 > top && ys[ys.length - 1] + W6_MARKS.h / 2 < bottom - 40);
+    for (let i = 1; i < ys.length; i++) assert.ok(ys[i] - ys[i - 1] > W6_MARKS.h && ys[i] - ys[i - 1] < 150, `${tall} tall: ${ys[i] - ys[i - 1]} apart`);
   }
 });
 
