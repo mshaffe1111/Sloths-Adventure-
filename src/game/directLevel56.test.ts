@@ -16,14 +16,14 @@ import { DOT_HINTS, findStage } from './finds.ts';
 import { DOT_LINES } from './dotLinesData.ts';
 import { W5_DOT_LINES } from './w5Lines.ts';
 import { layDirect, type Beat, type DirectLayout, type Setting } from './direct/lay.ts';
-import { LEVEL_56, LINE_IDS_56, LINES_56, MARKS_56, NEED, Y56 } from './direct/level56.ts';
+import { DRY, LEVEL_56, LINE_IDS_56, LINES_56, MARKS_56, NEED, Y56 } from './direct/level56.ts';
 import { validateStage } from './levelCheck.ts';
 import { withGoals } from './goals.ts';
 import { easyStage } from './easyMode.ts';
 import { pickupCheck } from './petalPass.ts';
 import { setDifficulty } from './difficulty.ts';
 import { RealPlay } from './realPlay.ts';
-import { RUDE_LINES, THIRST } from './w5Rude.ts';
+import { HALF, POUR, RUDE_LINES, THIRST } from './w5Rude.ts';
 import type { RudePlay } from './w5RudePlay.ts';
 
 const SETTINGS: Setting[] = ['normal', 'easy'];
@@ -82,7 +82,12 @@ test("the words, verbatim, each held in one place, laid in road order by their s
     // (the two lessons the level is about are its own lines, so they are never crowded out; each well before its thing)
     const M = MARKS_56[s], x = (t: string) => all(s, 'says').filter((q) => q.text === t).map((q) => q.x);
     assert.equal(x(RUDE_LINES.cloth).length, 1); assert.equal(x(RUDE_LINES.pour).length, 1);
-    assert.ok(M.cloths[0].x0 - x(RUDE_LINES.cloth)[0] >= 800 && M.pourers[0].x0 - x(RUDE_LINES.pour)[0] >= 450, `${s}: a lesson too close to its thing`);
+    assert.ok(M.pourers[0].x0 - x(RUDE_LINES.pour)[0] >= 450, `${s}: a lesson too close to its thing`);
+    // (the lead, 12-23: "Slide down and creep under the cloth" only on the cloth's own floor, the cloth in view: said over the dip before it, "slide down" read as "drop into the hole")
+    const tell = x(RUDE_LINES.cloth)[0], own = LEVEL_56.layouts[0][s].beats.flatMap((b) => b.floors ?? []).filter((q) => q.y === M.cloths[0].y && q.x0 <= M.cloths[0].x0 && q.x1 >= M.cloths[0].x1);
+    assert.ok(own.length === 1 && tell >= own[0].x0 && M.cloths[0].x0 - tell >= 280 && M.cloths[0].x0 - tell <= 500, `${s}: the cloth's lesson at ${tell}, its floor from ${own[0]?.x0}, the cloth from ${M.cloths[0].x0}`);
+    // (the lead, 12-23: her answer comes at once, not a drawer later; and the pour's word as he comes out to the first flower)
+    assert.ok(x(WORDS.treeDot)[0] - x(WORDS.tree)[0] <= 500 && Math.abs(M.flowers[0].x - x(WORDS.flowerDot)[0]) <= 260, `${s}: an answer that comes too late`);
     const steam = all(s, 'says').filter((q) => q.text === STEAM), burns = Math.min(...all(s, 'butlers2').flatMap((b) => ('hot' in b && b.hot ? ['x0' in b ? b.x0 : b.x] : [])));
     const table = M.cloths.find((q) => q.x1 > burns)!;
     assert.deepEqual(steam.map((q) => q.warn), [true], s);
@@ -251,6 +256,21 @@ test('the turn, played as he finds it: he stands by the flower till the butler t
     assert.deepEqual([peeks, dozed], [THIRST.need[s === 'easy' ? 1 : 0], 0], `${s}: peeks, frames poured on`);
     assert.ok(hid > 10, `${s}: he was never under the cloth (${hid} frames)`);
   });
+});
+
+test('between two butlers there is a place to stand (the lead, 12-23): their spouts never come nearer to each other than DRY, so he and a step fit between, and a pour from either never reaches him there; both settings', () => {
+  for (const s of SETTINGS) {
+    let pairs = 0;
+    for (const b of LEVEL_56.layouts[0][s].beats) {
+      const p = (b.butlers2 ?? []).flatMap((q) => (q.kind === 'pour' ? [q] : [])).sort((a, c) => a.x0 - c.x0);
+      for (let i = 1; i < p.length; i++) {
+        pairs++;
+        const dry = p[i].x0 - p[i - 1].x1 - 2 * (POUR.half + POUR.body);
+        assert.ok(p[i].x0 - p[i - 1].x1 >= DRY && dry >= 2 * HALF + 30, `${s} ${b.name}: ${dry} px dry between ${p[i - 1].x1} and ${p[i].x0}`);
+      }
+    }
+    assert.ok(pairs >= 4, `${s}: ${pairs} pairs read`);
+  }
 });
 
 test('Easy is never harder: no cloth, dash, gap or pour longer, a heart by every flag, the same beats in the same order', () => {
