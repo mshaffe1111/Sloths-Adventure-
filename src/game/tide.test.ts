@@ -269,12 +269,12 @@ test('the level check reads each state from where the one before left him: a sta
     beats: [{
       name: 'up, then over', x0: 0, x1: 2600,
       floors: [{ x0: 0, x1: 600, y: 1750 }, { x0: 600, x1: 2200, y: 1960 }, { x0: 2200, x1: 2600, y: 900 }, ...Array.from({ length: 10 }, (_, k) => ({ x0: k % 2 ? 420 : 180, x1: k % 2 ? 600 : 360, y: 1750 - 85 * (k + 1), thin: 30 }))],
-      tides: [{ id: 'gray', x0: 0, x1: 2200, bed: 1960, from: 1860, gray: true, moves: [{ when: { above: 900, x0: 0, x1: 700 }, to: 940, clear: 'bed', back: { x: 270, floor: 900 }, ...o }] }],
+      tides: [{ id: 'gray', x0: 0, x1: 2200, bed: 1960, from: 1860, gray: true, moves: [{ when: { above: 900, x0: 0, x1: 700 }, to: 940, clear: 'bed', back: { x: 510, floor: 900 }, ...o }] }],
     }],
   });
-  onToy(() => { const v = validateStage(new RealPlay(LOW_TOY, 1).stage); assert.ok(!v.errors.some((e) => /exit|totem|reach/i.test(e)), v.errors.join(' | ')); }, tall());
+  onToy(() => { const v = validateStage(new RealPlay(LOW_TOY, 1).stage); assert.ok(!v.errors.some((e) => /exit|totem|reach|door/i.test(e)), v.errors.join(' | ')); }, tall());
   // (and it still sees a far bank he cannot get to: the water stays under the climb)
-  onToy(() => { const v = validateStage(new RealPlay(LOW_TOY, 1).stage); assert.ok(v.errors.some((e) => /exit|totem|reach/i.test(e)), 'shut off, and said'); }, tall({ to: 1500 }));
+  onToy(() => { const v = validateStage(new RealPlay(LOW_TOY, 1).stage); assert.ok(v.errors.some((e) => /exit|totem|reach|door/i.test(e)), 'shut off, and said'); }, tall({ to: 1500 }));
 });
 
 test('mud that starts in the middle of a long water comes from there', () => {

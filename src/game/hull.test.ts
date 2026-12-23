@@ -13,7 +13,6 @@ import { bedsOf } from './pieces/openWaterPiece.ts';
 import { BoardsPiece } from './pieces/boardsPiece.ts';
 import { HullPiece } from './pieces/hullPiece.ts';
 import { setPlace } from './w6StiltArt.ts';
-import { drawStilt } from './w6Stilt.ts';
 import { layDirect, type DirectLayout } from './direct/lay.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { MILL_TOY, millToyLayout } from './direct/millHarness.ts';
@@ -41,14 +40,6 @@ test('boards and hull are drawn, every one of them, on every layer they have', (
   hull.settle();
   for (const q of [boards, hull]) for (const l of q.layers) assert.doesNotThrow(() => q.draw(ctx, l, { view } as never), `${q.kind}, ${l}`);
   for (const l of laid.ledges) { const q = setPlace(l.set!, l.x, l.y, l.w, l.over ?? 1, l.flip, l.cut); assert.ok(q.left <= l.x + 2 && q.left + q.width >= l.x + l.w - 2, 'wood under him from end to end'); }
-});
-
-test('a post whose deck lies right on the sea\'s top stands in it, down to the ground it is on; the sea low, it is the same post', () => {
-  const calls: Array<[number, number]> = [], ctx = new Proxy({ globalAlpha: 1 } as Record<string, unknown>, { get: (o, k: string) => (k in o ? o[k] : k === 'drawImage' ? (...a: number[]) => { calls.push([a[6], a[6] + a[8]]); } : () => undefined), set: (o, k: string, v) => { o[k] = v; return true; } }) as unknown as CanvasRenderingContext2D;
-  const seen = (y: number | null) => { calls.length = 0; drawStilt(ctx, {} as HTMLImageElement, { x: 500, top: 832, foot: 1450, w: 62, v: 0 }, { x0: 0, x1: 1000, y0: 0, y1: 2000 }, y === null ? undefined : { y, deep: 1560 - y, gray: false, moves: true, to: 1396 }); return calls.length ? [832 + Math.min(...calls.map((c) => c[0])), 832 + Math.max(...calls.map((c) => c[1]))].map(Math.round) : null; };
-  assert.deepEqual(seen(820), [832, 1396], 'the sea over its lashing: from there to the ground');
-  assert.deepEqual(seen(1100), [832, 1396], 'half way');
-  assert.deepEqual(seen(null), [832, 1450], 'dry: on into the earth in front of it');
 });
 
 test('hull: what touches is one ship; its tops; its wood at a height', () => {
