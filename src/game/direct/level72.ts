@@ -6,7 +6,7 @@
  *   THE FIRST WALL  storeys 1 to 6. In front the three stones (climbStones.ts), quick; behind the wall a stair of heavy beams, long and safe, in by a door on every floor. On the sixth a great
  *                   face: he must stop, and is sneezed up into daylight
  *   OUTSIDE         one row of six sills over the garden, on each a stone bird asleep on its petal; under them the garden's own way, longer, up by the one brown vine that still holds
- *   THE SECOND WALL storeys 7 to 15, harder by looking and never by finer thumbs: the sides changed, stones that cross the water, the noses on 11 and 14; on 14 the stone has to be asked first
+ *   THE SECOND WALL storeys 7 to 16, harder by looking and never by finer thumbs: the sides changed, stones that cross the water, the noses on 12 and 15; on 15 the stone has to be asked first
  *   THE TOP         the great bird
  *
  * NOT REGISTERED YET (registry.ts): played as the toy 7-92 (`?fixture=climb`, `window.__play('7-92')`; as a page `build.py --toy climb`) till the birds, the price of a fall and the great bird are in.
@@ -39,6 +39,8 @@ export const SECOND_WALL: readonly Storey[] = [
   { h: 330, stones: left(RIGHT), beams: 1, petals: [1] },
   { h: 660, stones: [[378, 82], [255, 165], [130, 248], [45, 330], [165, 412], [290, 495], [378, 577]], beams: 3, petals: [2, 4], birds: [1] },
   { h: 495, stones: left(FIVE), beams: 3, petals: [2, 4], birds: [0] },
+  // (six stones, so nobody's turn above it changes: it came in when the engine counted the level at 1:53 without the bird, 12-23)
+  { h: 577, stones: [[50, 82], [170, 165], [290, 248], [378, 330], [265, 412], [140, 495]], beams: 3, petals: [3, 5], birds: [1] },
   { h: 495, stones: FIVE, beams: 3, petals: [1, 4], birds: [0, 2], flag: true },
   { h: 600, stones: [], beams: 3, birds: [1], nose: { x: 290, over: 70, up: 670, small: 0.72, petals: [[260, 300], [260, 400], [260, 500]] }, heart: true },
   { h: 495, stones: [[378, 82], [265, 165], [140, 248], [265, 330], [378, 412]], beams: 3, petals: [2, 4], birds: [2] },
@@ -47,8 +49,6 @@ export const SECOND_WALL: readonly Storey[] = [
   { h: 677, stones: [[378, 82], [378, 512], [285, 595], [295, 430]], beams: 3, petals: [1, 3], birds: [0], nose: { x: 260, over: 70, up: 490, small: 0.7, petals: [] }, heart: true },
   { h: 825, stones: [[50, 82], [170, 165], [290, 248], [378, 330], [265, 412], [140, 495], [265, 577], [378, 660], [265, 742]], beams: 5, petals: [1, 3, 5, 7], birds: [0, 3], flag: true },
 ];
-/** one more storey after the ninth, if the engine counts the level under two minutes: six stones, so nobody's turn above it changes */
-export const SPARE_STOREY: Storey = { h: 577, stones: [[50, 82], [170, 165], [290, 248], [378, 330], [265, 412], [140, 495]], beams: 3, petals: [3, 5], birds: [1] };
 
 export interface WallAt { /** the stair room's far side, the wall behind the shaft, the shaft's two sides */ stair: number; wall: number; x0: number; x1: number; /** the floors, lowest first; the last is the top */ ys: number[]; places: StonePlace[]; beams: Array<{ k: number; i: number; x0: number; x1: number; y: number }>; pegs: Array<{ k: number; x: number; y: number }>; /** where a small bird sleeps */ birds: Array<{ x: number; y: number; x0: number; x1: number }> }
 /** where everything of a wall stands: its shaft's left side at x0, its foot at `base`, its stair's room so wide */
@@ -103,21 +103,21 @@ export const GROUND_72 = { path: 1500, note: 520, bird: 960, under: 150, step: 7
 /** the sills: how wide, and the air between two (px). 228 is a line: at 222 with sills of 74 a child lost two hearts here (counted, 12-23) */
 export const SILLS_72 = { normal: { w: 80, gap: 229 }, easy: { w: 115, gap: 185 } } as const;
 
-export function places72(s: Setting, second: readonly Storey[] = SECOND_WALL) {
+export function places72(s: Setting) {
   const G = GROUND_72, T = WALL_72, tall = (l: readonly Storey[]) => l.reduce((a, q) => a + q.h, 0), S = SILLS_72[s];
-  const base = G.over + tall(second) + tall(FIRST_WALL), A = wallAt(FIRST_WALL, G.path + T.face + G.rooms[0] + T.wall, base, G.rooms[0]);
+  const base = G.over + tall(SECOND_WALL) + tall(FIRST_WALL), A = wallAt(FIRST_WALL, G.path + T.face + G.rooms[0] + T.wall, base, G.rooms[0]);
   const yA = A.ys[A.ys.length - 1], out = A.x1 + G.landing, sills = G.sills.map((dy, i) => { const x0 = out + S.gap + i * (S.w + S.gap); return { x0, x1: x0 + S.w, y: yA + dy }; });
-  const inB = sills[sills.length - 1].x1 + S.gap, B = wallAt(second, inB + G.landing + G.rooms[1] + T.wall, yA, G.rooms[1]);
+  const inB = sills[sills.length - 1].x1 + S.gap, B = wallAt(SECOND_WALL, inB + G.landing + G.rooms[1] + T.wall, yA, G.rooms[1]);
   return { base, path: base + G.under, A, yA, out, sills, inB, B, top: B.ys[B.ys.length - 1], width: B.x1 + 620, height: base + G.under + G.below };
 }
 
 /** where a play may start (the toy's page): the foot, before the first nose, the garden, the foot of the second wall, the crux, the last storey */
 export const STARTS_72 = ['foot', 'nose', 'garden', 'second', 'crux', 'last'] as const;
 export type Start72 = (typeof STARTS_72)[number];
-export function layout72(s: Setting, from: Start72 = 'foot', second: readonly Storey[] = SECOND_WALL): DirectLayout {
-  const G = GROUND_72, T = WALL_72, P = places72(s, second), { A, B, yA, base, path, top } = P, first = layWall(FIRST_WALL, A, 0), last = layWall(second, B, A.places.length % 3), mouth = A.stair - T.face;
+export function layout72(s: Setting, from: Start72 = 'foot'): DirectLayout {
+  const G = GROUND_72, T = WALL_72, P = places72(s), { A, B, yA, base, path, top } = P, first = layWall(FIRST_WALL, A, 0), last = layWall(SECOND_WALL, B, A.places.length % 3), mouth = A.stair - T.face;
   const water = (W: WallAt, top: number, foot: number, stone: number) => ({ x0: W.x0 + 182, x1: W.x0 + 238, top, bottom: foot, foot: 'pool' as const, stone: [182 + T.wall + stone, 182] as [number, number] });
-  const crux = second.length - 2, starts: Record<Start72, { x: number; floor: number }> = {
+  const crux = SECOND_WALL.length - 2, starts: Record<Start72, { x: number; floor: number }> = {
     foot: { x: 120, floor: path }, nose: { x: A.x0 + 60, floor: A.ys[FIRST_WALL.length - 1] }, garden: { x: A.x1 + 60, floor: yA }, second: { x: P.inB + 60, floor: yA }, crux: { x: B.x0 + 60, floor: B.ys[crux] }, last: { x: B.x0 + 60, floor: B.ys[crux + 1] },
   };
   return {

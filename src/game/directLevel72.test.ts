@@ -1,7 +1,7 @@
 /** 7-2 "Brown Vines" (DIRECT-52; direct/level72.ts): it lays on both settings; both ways up every storey; each hop is one he can do; the crux cannot be skipped; and Easy asks no more than Normal */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { FIRST_WALL, GROUND_72, layout72, places72, SECOND_WALL, SILLS_72, SPARE_STOREY, STARTS_72, WALL_72, WALL_TOY_72, type Storey, type WallAt } from './direct/level72.ts';
+import { FIRST_WALL, GROUND_72, layout72, places72, SECOND_WALL, SILLS_72, STARTS_72, WALL_72, WALL_TOY_72, type Storey, type WallAt } from './direct/level72.ts';
 import { STONE } from './climbStones.ts';
 import { layDirect } from './direct/lay.ts';
 import { buildThreadFixtureStage, threadFixtureLevel } from './threadFixtureStage.ts';
@@ -12,14 +12,13 @@ const EASY_HOP = 85, GLIDE = 132, TOE = 11, BODY = 19;
 const walls = (s: 'normal' | 'easy'): Array<[string, readonly Storey[], WallAt]> => { const P = places72(s); return [['first', FIRST_WALL, P.A], ['second', SECOND_WALL, P.B]]; };
 const BOTH = ['normal', 'easy'] as const;
 
-test('it lays on both settings, from every start, and with the spare storey: every place of every stone, three noses, nothing refused', () => {
+test('it lays on both settings, from every start: every place of every stone, three noses, nothing refused', () => {
   const places = [...FIRST_WALL, ...SECOND_WALL].reduce((a, q) => a + q.stones.length, 0);
   for (const s of BOTH) {
     const st = buildThreadFixtureStage(threadFixtureLevel(WALL_TOY_72), s);
     assert.equal(st.climbStones!.flatMap((c) => c.stones).reduce((a, q) => a + q.places.length, 0), places);
     assert.equal(st.noses!.length, 3);
     for (const from of STARTS_72) layDirect(threadFixtureLevel(WALL_TOY_72), layout72(s, from), s);
-    layDirect(threadFixtureLevel(WALL_TOY_72), layout72(s, 'foot', [...SECOND_WALL.slice(0, 3), SPARE_STOREY, ...SECOND_WALL.slice(3)]), s);
   }
 });
 

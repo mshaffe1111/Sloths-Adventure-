@@ -5,7 +5,7 @@ import { ToyPage, type Toy } from './ToyPage.tsx';
 
 const TOY: Toy = {
   id: WALL_TOY_72,
-  ways: [['foot', 'From the start'], ['nose', 'The first nose'], ['garden', 'The garden'], ['second', 'The second wall'], ['crux', 'Storey 14'], ['last', 'The last storey']],
+  ways: [['foot', 'From the start'], ['nose', 'The first nose'], ['garden', 'The garden'], ['second', 'The second wall'], ['crux', 'The gap over the nose'], ['last', 'The last storey']],
   lay: (way, setting) => layout72(setting, way as Start72),
   line: 'The way is up.',
   gone: (pieces) => !!(pieces.find((q) => q.kind === 'climbStones') as unknown as ClimbStonesPiece | undefined)?.log.length,
