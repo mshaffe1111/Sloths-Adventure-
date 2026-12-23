@@ -34,7 +34,10 @@ Not the bar's own measure: that is a walk side by side. 4-3 alone read 21.6, 23.
 | 5-1 upright | 6 | 19.4 | 18.3 |
 | 4-42 sideways (the old rule's own stage) | 1 | 38.1 | 36.6 |
 
-Stills, the worst place of each: `w67/worlds-1-5-3-whole-cut-difference.jpg`. All of this on this machine's software drawing; **on a real graphics chip I measured nothing.**
+Stills, the worst place of each: `w67/worlds-1-5-3-whole-cut-difference.jpg`. That is this machine's software drawing.
+
+**On Chrome's graphics path (REL-51's comparison, REPORTED, 5:51 PM):** 14 levels of Worlds 1 to 5, about 790 frames, no paint missing, no seam. The worst single pixels: 14 of 255 (1-6 sideways, x 21,791, y 769), 12 (4-2 sideways), 11 (5-1 sideways); grain inside one square, not to be seen five times enlarged. At the finest smoothing the chip reads two pixels past each side, and at a cut there is nothing past it. The lead's word of 5:56: take it; 14 on single pixels with no seam is the mark there, the tests keep 9, where 9 holds. A look on a real phone is still to come.
+**Draw check, the gate's whole list, on 30063e323: PASS,** 58 of 58 runs (29 stages, both ways up), read 6:00 PM.
 
 CHECKED: 80 tests of both, types, generality. Lock on ec5fd2a77: 102 of 102 live stages unchanged. Draw check on it with 6-7 in: 6-7, 4-3 and 4-42 pass. NOT run: a phone.
 Tools: `w67/mill.mjs.txt` (every drawing timed, and what of it is seen), `w67/cut.mjs.txt` (old against new).
