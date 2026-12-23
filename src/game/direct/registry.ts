@@ -30,6 +30,7 @@ import { LEVEL_55 } from './level55.ts';
 import { LEVEL_57 } from './level57.ts';
 import { LEVEL_58 } from './level58.ts';
 import { LEVEL_59 } from './level59.ts';
+import { LAID } from './laidLevel.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { LevelConfig } from '../types.ts';
 
@@ -76,3 +77,4 @@ export function directStage(config: LevelConfig, setting: Setting, levels: Recor
   const toyed = level.w4 ? withToyW4(patient, level.w4) : patient;
   return level.w4Extras ? withW4Extras(toyed, level.w4Extras()) : toyed;
 }
+LAID.stage = (config, setting) => directStage(config, setting);
