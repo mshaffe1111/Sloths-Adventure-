@@ -139,7 +139,7 @@ export function paintLimb(g: G, w: number): boolean {
   for (const [x, dy, lw, s] of twigs) {
     const y0 = dy > 0 ? T + deep(x) - 4 : T + 3, y1 = y0 + dy, x1 = x + s * 24;
     for (const [col, q] of [[LINE, lw + 2.6], ['#8d5a37', lw]] as const) stroke(g, col, q, () => { g.moveTo(x, y0); g.quadraticCurveTo(x + s * 8, y1, x1, y1); });
-    const K = ['green_A01_3', 'green_A02_3', 'green_A03_0'];
+    const K = ['green_A01_3', 'green_A02_3', 'green_A09_0'];
     for (const [i, [dx, up, r]] of ([[0, 0, 0.5], [-9 * s, dy > 0 ? 5 : -5, -0.5], [7 * s, dy > 0 ? -3 : 4, 1.1]] as const).entries()) ok = drawLeafPiece(g, K[(i + Math.round(x)) % 3], x1 + dx, y1 + up, 17, 0, { rot: s * r + (dy > 0 ? Math.PI : 0) }) && ok;
   }
   const path = () => {

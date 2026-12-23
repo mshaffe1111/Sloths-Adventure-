@@ -388,7 +388,7 @@ function vine(): HTMLCanvasElement | null {
   if (!q) return null;
   lianaStrand(q.c, VINE.w / 2, 0, VINE.h, 0.42);
   let ok = true;
-  for (const [key, dx, y, w, rot] of [['green_A01_3', -8, 34, 17, 0.8], ['green_A02_3', 8, 78, 16, -0.7], ['green_A03_0', -7, 132, 15, 0.5], ['green_A01_3', 8, 171, 17, -0.9], ['green_A02_3', -8, 226, 16, 0.6]] as const) ok = drawLeafPiece(q.c, key, VINE.w / 2 + dx, y, w, 0, { rot }) && ok;
+  for (const [key, dx, y, w, rot] of [['green_A01_3', -8, 34, 17, 0.8], ['green_A02_3', 8, 78, 16, -0.7], ['green_A09_0', -7, 132, 15, 0.5], ['green_A01_3', 8, 171, 17, -0.9], ['green_A02_3', -8, 226, 16, 0.6]] as const) ok = drawLeafPiece(q.c, key, VINE.w / 2 + dx, y, w, 0, { rot }) && ok;
   return ok ? (vinePic = q.cv) : null;
 }
 /** the limb from x0 with his feet at y, hung on its vines, up past the view's top `y0` */
