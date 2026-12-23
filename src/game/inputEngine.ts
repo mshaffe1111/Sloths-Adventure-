@@ -83,7 +83,7 @@ export class InputEngine {
     FOUR_WAYS.forEach((w, i) => { if (on[w]) { mask |= 1 << i; if (!(this.keyWas & (1 << i))) this.keyWay = w; } });
     this.keyWas = mask;
     if (this.keyWay && !on[this.keyWay]) this.keyWay = FOUR_WAYS.find((w) => on[w]) ?? null;
-    return thumb.way ?? this.keyWay;
+    return thumb.read() ?? this.keyWay;
   }
   private jumpBufferTimer = 0;
   private punchBufferTimer = 0;

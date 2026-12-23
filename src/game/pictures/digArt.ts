@@ -1,0 +1,180 @@
+/** digArt — the look of the dug carving (dig.ts): flat gray and code-drawn, the toy's look until its paint. Drawn in cells (one cell is one
+ *  unit). Every thing is told by its shape: a stone is round, a beast has ears and teeth, a pair of eyes is only that. */
+import { DIG, type DigGame } from './dig.ts';
+import type { PictureShow, Square } from './picture.ts';
+import type { Material } from './materials.ts';
+import { TAU, dot, drawHim, tremble } from './himArt.ts';
+
+function tunnels(ctx: CanvasRenderingContext2D, g: DigGame) {
+  ctx.beginPath();
+  for (let y = 0; y < g.rows; y++) for (let x = 0; x < g.cols; x++) {
+    const i = g.at(x, y);
+    if (!g.dug[i]) continue;
+    ctx.moveTo(x, y); ctx.lineTo(x + 0.001, y);
+    if (g.right[i] && g.dug[i + 1]) { ctx.moveTo(x, y); ctx.lineTo(x + 1, y); }
+    if (g.down[i] && g.dug[i + g.cols]) { ctx.moveTo(x, y); ctx.lineTo(x, y + 1); }
+  }
+}
+
+/** how long it is seen falling (s) */
+const STAND_FALL = 0.6;
+
+/** one square broken out of it, one px: the ground, and his tunnel across it, gone gray */
+export function drawDigPiece(ctx: CanvasRenderingContext2D, g: DigGame, q: Square, C: Material) {
+  const i = g.at(q.x, q.y);
+  ctx.save();
+  ctx.fillStyle = C.ground; ctx.fillRect(0, 0, 1, 1);
+  ctx.beginPath(); ctx.rect(0, 0, 1, 1); ctx.clip();
+  ctx.translate(0.5, 0.5);
+  ctx.lineCap = 'butt'; ctx.lineJoin = 'round';
+  ctx.beginPath();
+  ctx.moveTo(-0.001, 0); ctx.lineTo(0.001, 0);
+  if (g.right[i]) { ctx.moveTo(0, 0); ctx.lineTo(0.6, 0); }
+  if (q.x && g.right[i - 1]) { ctx.moveTo(0, 0); ctx.lineTo(-0.6, 0); }
+  if (g.down[i]) { ctx.moveTo(0, 0); ctx.lineTo(0, 0.6); }
+  if (q.y && g.down[i - g.cols]) { ctx.moveTo(0, 0); ctx.lineTo(0, -0.6); }
+  ctx.lineCap = 'round';
+  ctx.strokeStyle = C.edge; ctx.lineWidth = 0.6; ctx.stroke();
+  ctx.strokeStyle = C.loose; ctx.lineWidth = 0.46; ctx.stroke();
+  ctx.restore();
+}
+function sloth(ctx: CanvasRenderingContext2D, g: DigGame, C: Material) {
+  const h = g.him;
+  drawHim(ctx, {
+    x: h.x, y: h.y, facing: h.facing, moving: !!h.way, t: g.t, hold: g.holding?.hold, faint: h.state === 'in' && h.safe > 0 && Math.floor(h.safe * 8) % 2 === 1,
+    whole: h.state === 'in' ? 1 : h.state === 'rub' ? 1 - h.t / DIG.rub : h.t / DIG.drawn, rubbing: h.state === 'rub',
+  }, C);
+}
+
+function beasts(ctx: CanvasRenderingContext2D, g: DigGame, C: Material, wide: number) {
+  for (const b of g.beasts) {
+    if (b.state === 'gone') continue;
+    const sx = Math.sign(g.him.x - b.x) || 1;
+    if (b.state === 'eyes' || b.state === 'home') {
+      const blink = (g.t * 0.7 + b.fromX) % 1 < 0.06;
+      if (!blink) for (const d of [-0.15, 0.15]) { dot(ctx, b.x + d, b.y, 0.13, C.ink); dot(ctx, b.x + d, b.y, 0.1, C.light); dot(ctx, b.x + d + 0.04 * sx, b.y, 0.045, C.ink); }
+      continue;
+    }
+    ctx.save();
+    ctx.translate(b.x, b.y); ctx.scale(1 / wide, 1);
+    const asleep = b.state === 'sleep', yawn = b.state === 'yawn' ? Math.min(1, (b.until - g.t) / g.spec.yawn) : 0;
+    if (b.under >= 0) ctx.scale(1.25, 0.4);
+    // (asleep it lies low and breathes; woken, it stretches up and yawns before it comes)
+    else if (asleep) { const br = Math.sin(g.t * 2.2 + b.fromX) * 0.05; ctx.translate(0, 0.12 - br * 0.3); ctx.scale(1.08, 0.78 + br); }
+    else if (yawn) ctx.scale(1, 1 + Math.sin((1 - yawn) * Math.PI) * 0.18);
+    ctx.fillStyle = C.beast;
+    ctx.beginPath(); ctx.moveTo(-0.34, -0.1); ctx.lineTo(-0.3, -0.46); ctx.lineTo(-0.08, -0.26); ctx.lineTo(0.08, -0.26); ctx.lineTo(0.3, -0.46); ctx.lineTo(0.34, -0.1); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(0, 0.02, 0.38, 0.32, 0, 0, TAU); ctx.fill();
+    const step = b.way ? Math.sin(g.t * 12 + b.fromX) * 0.05 : 0;
+    dot(ctx, -0.2, 0.32 + step, 0.1, C.beast); dot(ctx, 0.2, 0.32 - step, 0.1, C.beast);
+    if (asleep || yawn > 0.35) {
+      // (its eyes shut)
+      ctx.strokeStyle = C.mark; ctx.lineWidth = 0.055;
+      for (const d of [-0.14, 0.14]) { ctx.beginPath(); ctx.arc(d, -0.08, 0.08, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke(); }
+      if (yawn) { const o = Math.sin(((1 - yawn) / 0.65) * Math.PI); ctx.fillStyle = C.mark; ctx.beginPath(); ctx.ellipse(0, 0.15, 0.13, 0.03 + 0.13 * o, 0, 0, TAU); ctx.fill(); ctx.fillStyle = C.ink; ctx.beginPath(); ctx.ellipse(0, 0.15, 0.09, 0.01 + 0.1 * o, 0, 0, TAU); ctx.fill(); }
+      ctx.restore();
+      continue;
+    }
+    // (its eyes on him, or up at the stone that shivers over it, and wide)
+    if (b.look) for (const d of [-0.15, 0.15]) { dot(ctx, d, -0.1, 0.13, C.light); dot(ctx, d, -0.17, 0.055, C.ink); }
+    else for (const d of [-0.13, 0.15]) { dot(ctx, d, -0.05, 0.09, C.light); dot(ctx, d + 0.03 * sx, -0.05, 0.04, C.ink); }
+    ctx.fillStyle = C.mark;
+    for (const d of [-0.16, -0.02, 0.12]) { ctx.beginPath(); ctx.moveTo(d, 0.13); ctx.lineTo(d + 0.12, 0.13); ctx.lineTo(d + 0.06, 0.24); ctx.fill(); }
+    ctx.restore();
+  }
+}
+
+function stones(ctx: CanvasRenderingContext2D, g: DigGame, C: Material, wide: number) {
+  for (const s of g.stones) {
+    if (s.state === 'gone') continue;
+    ctx.save();
+    ctx.translate(s.x, s.y); ctx.scale(1 / wide, 1);
+    if (s === g.holding) { ctx.translate(Math.sin(g.t * 41) * tremble(s.hold), 0); ctx.rotate(Math.sin(g.t * 37) * tremble(s.hold)); }
+    if (s === g.shrug.s && g.t - g.shrug.at < DIG.shrug) ctx.rotate(Math.sin((g.t - g.shrug.at) * 50) * 0.1);
+    if (s.state === 'wobble') { ctx.translate(Math.sin(s.t * 34) * 0.06, 0); ctx.rotate(Math.sin(s.t * 34) * 0.12); }
+    if (s.state === 'lie') ctx.globalAlpha = Math.min(1, (DIG.lie - s.t) / 0.35);
+    dot(ctx, 0, 0, 0.45, C.looseEdge); dot(ctx, 0, 0, 0.4, C.loose);
+    ctx.strokeStyle = C.edge; ctx.lineWidth = 0.07;
+    ctx.beginPath(); ctx.arc(0, 0, 0.23, 0.4, 5.2); ctx.stroke();
+    ctx.restore();
+  }
+}
+
+/** a petal flower or a heart, `r` from its middle to its rim: on the picture's top line, and on the hall seen from far off */
+export function drawStand(ctx: CanvasRenderingContext2D, what: 'petal' | 'heart', x: number, y: number, r: number, C: Material) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(r, r);
+  ctx.lineJoin = 'round'; ctx.lineWidth = 0.36; ctx.strokeStyle = C.ink; ctx.fillStyle = what === 'heart' ? C.heart : C.petal;
+  ctx.beginPath();
+  if (what === 'heart') { ctx.moveTo(0, 0.9); ctx.bezierCurveTo(-1.5, -0.1, -0.9, -1.1, 0, -0.4); ctx.bezierCurveTo(0.9, -1.1, 1.5, -0.1, 0, 0.9); }
+  else for (let k = 0; k < 5; k++) { const a = (k / 5) * TAU - TAU / 4, px = Math.cos(a) * 0.55, py = Math.sin(a) * 0.55; ctx.moveTo(px + 0.42, py); ctx.arc(px, py, 0.42, 0, TAU); }
+  ctx.stroke(); ctx.fill();
+  if (what === 'petal') dot(ctx, 0, 0, 0.26, C.pick);
+  ctx.restore();
+}
+
+/** the face in the wall, asleep; when the picture is done its eyes open and so does its mouth: the way on */
+function face(ctx: CanvasRenderingContext2D, g: DigGame, C: Material, wide: number) {
+  if (!g.face) return;
+  // (pushed at, it opens one eye: at whoever is still up, else at him)
+  const wake = g.done, peek = !wake && g.t - g.asked < DIG.answer, on = g.beasts.find((b) => b.state !== 'gone') ?? g.him, far = Math.hypot(on.x - g.face.x, on.y - g.face.y) || 1, br = Math.sin(g.t * 1.6) * 0.012;
+  ctx.save();
+  ctx.translate(g.face.x, g.face.y); ctx.scale(1 / wide, 1);
+  ctx.fillStyle = C.hard; ctx.beginPath(); ctx.roundRect(-0.47, -0.47, 0.94, 0.94, 0.22); ctx.fill();
+  ctx.fillStyle = C.loose; ctx.beginPath(); ctx.roundRect(-0.42, -0.42 - br, 0.84, 0.84 + br, 0.19); ctx.fill();
+  ctx.strokeStyle = C.looseEdge; ctx.lineWidth = 0.055;
+  // (its brow and its long flat nose: a face of stone, not a beast's)
+  ctx.beginPath();
+  if (wake) for (const d of [-1, 1]) { ctx.moveTo(0.33 * d, -0.22); ctx.quadraticCurveTo(0.2 * d, -0.37, 0.07 * d, -0.25); }
+  else { ctx.moveTo(-0.32, -0.23); ctx.lineTo(-0.06, -0.2); ctx.moveTo(0.06, -0.2); ctx.lineTo(0.32, -0.23); }
+  ctx.moveTo(-0.06, -0.2); ctx.lineTo(-0.06, 0.05); ctx.lineTo(0.06, 0.05); ctx.lineTo(0.06, -0.2); ctx.stroke();
+  for (const d of [-0.2, 0.2]) {
+    if (wake) { dot(ctx, d, -0.07, 0.1, C.looseEdge); dot(ctx, d, -0.07, 0.078, C.light); dot(ctx, d - 0.02, -0.06, 0.038, C.ink); }
+    else if (peek && d < 0) { dot(ctx, d, -0.07, 0.115, C.looseEdge); dot(ctx, d, -0.07, 0.092, C.light); dot(ctx, d + ((on.x - g.face.x) / far) * 0.045, -0.07 + ((on.y - g.face.y) / far) * 0.045, 0.042, C.ink); }
+    else { ctx.beginPath(); ctx.arc(d, -0.1, 0.085, 0.12 * Math.PI, 0.88 * Math.PI); ctx.stroke(); }
+  }
+  // (awake it smiles, and its smile is lit from inside)
+  if (wake) { ctx.fillStyle = C.light; ctx.beginPath(); ctx.moveTo(-0.24, 0.14); ctx.quadraticCurveTo(0, 0.21, 0.24, 0.14); ctx.quadraticCurveTo(0.17, 0.38, 0, 0.38); ctx.quadraticCurveTo(-0.17, 0.38, -0.24, 0.14); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+  else { ctx.beginPath(); ctx.moveTo(-0.14, 0.24); ctx.lineTo(0.14, 0.24); ctx.stroke(); }
+  ctx.restore();
+}
+
+export function drawDig(ctx: CanvasRenderingContext2D, g: DigGame, cell: number, C: Material, show?: PictureShow) {
+  const wide = show?.wide ?? 1;
+  ctx.save();
+  ctx.scale(cell, cell);
+  ctx.fillStyle = C.ground;
+  ctx.fillRect(0, 0, g.cols, g.rows);
+  ctx.translate(0.5, 0.5);
+  ctx.fillStyle = C.fleck;
+  for (let i = 0; i < g.cols * g.rows; i += 2) { const x = i % g.cols, y = Math.floor(i / g.cols); ctx.fillRect(x - 0.3 + ((i * 7) % 5) * 0.12, y - 0.25 + ((i * 3) % 4) * 0.14, 0.13, 0.06); }
+  for (let i = 0; i < g.rock.length; i++) if (g.rock[i] && !(g.face && i === g.at(g.face.x, g.face.y))) {
+    const x = i % g.cols, y = Math.floor(i / g.cols);
+    ctx.fillStyle = C.hard; ctx.fillRect(x - 0.5, y - 0.5, 1, 1);
+    ctx.fillStyle = C.hardTop; ctx.fillRect(x - 0.42, y - 0.42, 0.84, 0.1);
+  }
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  tunnels(ctx, g);
+  ctx.strokeStyle = C.edge; ctx.lineWidth = 0.92; ctx.stroke();
+  ctx.strokeStyle = C.open; ctx.lineWidth = 0.8; ctx.stroke();
+  // the edge he came in at, open: the way out
+  ctx.fillStyle = C.light; ctx.fillRect(g.start.x - 0.5, g.start.y - 0.34, 0.16, 0.68);
+  // (what stands on the hall, small on the floor of the top line; hollowed under, it hangs on over the hole and shivers, and goes down with the rest as the hall falls)
+  for (const s of g.stands) {
+    const loose = s.fell >= 0, t = loose && show ? Math.max(0, show.since(s.x)) : 0, was = ctx.globalAlpha;
+    if (t > STAND_FALL) continue;
+    ctx.save(); ctx.translate(s.x, g.start.y + 0.2 + 5 * t * t + (loose ? 0.05 : 0)); ctx.scale(1 / wide, 1);
+    if (loose) ctx.rotate(0.4 + Math.sin((g.t + t) * 13) * 0.09);
+    ctx.globalAlpha = was * (1 - t / STAND_FALL); drawStand(ctx, s.what, 0, 0, 0.2, C); ctx.restore();
+  }
+  for (const s of g.seeds) if (!s.got) {
+    ctx.save(); ctx.translate(s.x, s.y); ctx.scale(1 / wide, 1);
+    const b = Math.sin(g.t * 3 + s.x) * 0.03;
+    ctx.fillStyle = C.ink; ctx.beginPath(); ctx.ellipse(0, 0.03, 0.2, 0.27, 0.5, 0, TAU); ctx.fill();
+    ctx.fillStyle = C.pick; ctx.beginPath(); ctx.ellipse(0, 0.03, 0.14 + b, 0.21 + b, 0.5, 0, TAU); ctx.fill();
+    ctx.restore();
+  }
+  face(ctx, g, C, wide);
+  stones(ctx, g, C, wide); beasts(ctx, g, C, wide);
+  if (!show) sloth(ctx, g, C);
+  ctx.restore();
+}

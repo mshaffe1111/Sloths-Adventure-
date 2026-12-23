@@ -1,0 +1,2 @@
+node tools/engine/lockdiff.mjs, base 59bb735ce against 5b0aa066b (engine code; what came after touches only where the card and Dot are drawn)
+COUNTS builds 3264 (head 3264) stages 102 unchanged 102/102 moved 0 stages moved [] parts []
