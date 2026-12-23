@@ -147,8 +147,8 @@ export interface PieceHost {
   forgetGround?(): void;
   /** the way his thumb is held now (pieces/turnPiece.ts: pushing on against a wheel), 0 for neither */
   readonly steer?: -1 | 0 | 1;
-  /** the picture leaves him, follows this wheel's pipe to what it changes and comes back; the world is held meanwhile (wheels.ts FlowLook) */
-  flow?(w: import('./wheels.ts').WheelRow): void;
+  /** the picture leaves him, goes this way and comes back; the world is held meanwhile, and any press ends it (lookAlong.ts) */
+  travel?(row: import('./lookAlong.ts').TravelRow): void;
   // [/ENG-W6TIDE]
   /** the view: its left and top in world px and its size in screen px, and the zoom (a 'screen' piece maps world to screen by it) */
   readonly view: { readonly x: number; readonly y: number; readonly w: number; readonly h: number; readonly zoom: number };

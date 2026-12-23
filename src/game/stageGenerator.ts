@@ -171,6 +171,8 @@ export interface GeneratedStage {
   ringsUp?: import('./ringsUp.ts').RingsRow[];
   /** WATER TO A MARK (tide.ts; pieces/tidePiece.ts moves it; direct/lay.ts Beat.tides): which of its open waters rise and sink because he did something, ENG-W6TIDE */
   tides?: import('./tide.ts').TideLaid[];
+  /** ONE SLOW LOOK ALONG IT (lookAlong.ts; pieces/lookAlongPiece.ts; direct/lay.ts Beat.lookAlong): the picture travels a stretch once as he stands at its flag, ENG-W6TIDE */
+  lookAlong?: import('./lookAlong.ts').LookAlongRow[];
   /** WHEELS HE TURNS, and the bucket chains they set going (wheels.ts; pieces/turnPiece.ts; direct/lay.ts Beat.wheels, Beat.buckets), ENG-W6TIDE */
   wheels?: import('./wheels.ts').WheelLaid[];
   buckets?: import('./wheels.ts').BucketLaid[];

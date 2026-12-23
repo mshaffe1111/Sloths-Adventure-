@@ -234,6 +234,9 @@ export function tideFaults(rows: readonly TideLaid[], platforms: readonly Platfo
       const first = r.moves.findIndex((m) => m.clear !== undefined);
       if (r.moves.some((m, k) => m.to !== undefined && (first < 0 || k < first))) bad.push(`${name} follows him and has a mark while it is gray: one or the other`);
       for (const q of still) if (typeof r.from === 'number' && q.height < 60 && q.x < r.x1 && q.x + q.width > r.x0 && q.y > r.from - TIDE.flag / 2 && q.y < r.from) bad.push(`${name} starts ${Math.round(r.from - q.y)} px under the ledge at x ${Math.round(q.x)}: ${TIDE.flag / 2} or more`);
+      // (it never comes over the flag he goes back to: so what it can reach is up to the flags on his way up)
+      const high = Math.min(...flags.filter((q) => q.x > r.x0 && q.x < r.x1).map((q) => q.y), Infinity);
+      if (high !== Infinity && high + TIDE.flag > f.top + 1) bad.push(`${name} follows him to ${f.top}, but it stays ${TIDE.flag} px under his last flag, and the highest in it stands at ${high}: a flag higher up, or \`top\` ${high + TIDE.flag}`);
       if (gap > 700) bad.push(`${name} follows ${gap} px under him: over 700 a phone never shows it`);
     }
     // ── what floats

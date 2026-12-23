@@ -129,7 +129,7 @@ import { drawCalmRing, drawCalmWaterBack, drawCalmWaterFront, drawCalmWaterOver,
 import { swimHeadY } from './heroSwim.ts';
 import { WADE, WATER_SHAKE } from './openWater.ts'; // (ENG-SWIM)
 import type { OpenWaterPiece } from './pieces/openWaterPiece.ts'; // (ENG-SWIM)
-import { flowEye, startFlow, stepFlow, type FlowLook, type WheelRow } from './wheels.ts'; // [ENG-W6TIDE]
+import { startTravel, stepTravel, travelEye, type Travel, type TravelRow } from './lookAlong.ts'; // [ENG-W6TIDE]
 import { carry as carrySettle } from './vineFeel.ts'; // (ENG-SWIM)
 import { depthAt } from './swim.ts'; // (ENG-SWIM)
 import { CLUE_NAME, clearOfHollowLogs, drawHollowLog, drawW1Clue, drawW1Dress, insideHollow } from './w1NewArt.ts';
@@ -940,7 +940,7 @@ export class GameEngine {
   private raceEndOf: StagePiece | null = null;
   /** what a piece may read of the engine (stagePiece.types.ts PieceHost): made once, it reads the engine live */
   private readonly pieceHost: PieceHost = ((e: GameEngine): PieceHost => ({
-    get t() { return e.gameTime; },
+    get t() { return e.gameTime + (e.travelLook?.runs ? e.travelLook.t : 0); }, // ([ENG-W6TIDE] a wheel's look: its water goes on running, all else is held)
     get easy() { return e.easy; },
     get player() { return e.player; },
     get standingOnId() { return e.standingOnId; },
@@ -1001,7 +1001,7 @@ export class GameEngine {
     flagAt: (x, y) => { e.checkpoint = { x, y }; },
     forgetGround: () => e.ledges?.forget(),
     get steer(): -1 | 0 | 1 { return e.inputGrace > 0 ? 0 : e.input.state.left ? -1 : e.input.state.right ? 1 : 0; },
-    flow: (w) => e.startFlow(w),
+    travel: (row) => e.startTravel(row),
     // [/ENG-W6TIDE]
     kitLights: () => e.kit?.lights() ?? [],
     wantOut: (id) => !!e.wants?.output(id),
@@ -1543,7 +1543,7 @@ export class GameEngine {
     this.skyWoke.clear();
     this.skyZ = 1;
     this.panelLook = null;
-    this.flowLook = null; // [ENG-W6TIDE]
+    this.travelLook = null; // [ENG-W6TIDE]
     this.frameWide = 1;
     this.camFrame = null;
     this.lookFrame = null;
@@ -2337,9 +2337,9 @@ export class GameEngine {
       this.humStep();
       return;
     }
-    // [ENG-W6TIDE] (the picture follows a wheel's water to what it changed: the world held, the water alone runs: wheels.ts)
-    if (this.flowLook) {
-      this.stepFlow(dt);
+    // [ENG-W6TIDE] (the picture goes along a stretch and comes back, the world held: lookAlong.ts)
+    if (this.travelLook) {
+      this.stepTravel(dt);
       this.drumStep();
       this.humStep();
       return;
@@ -8742,28 +8742,26 @@ export class GameEngine {
     this.input.dropPresses();
   }
 
-  // [ENG-W6TIDE] the picture along a wheel's pipe (wheels.ts FlowLook), under way: and what was held down the step before
-  private flowLook: (FlowLook & { held: number }) | null = null;
-  private startFlow(w: WheelRow) {
-    const c = this.camera, l = startFlow(w, { x: c.x + c.viewportWidth / 2, y: c.y + c.viewportHeight / 2 }, stillMarks());
-    if (l) this.flowLook = { ...l, held: heldBits(this.input.state) };
+  // [ENG-W6TIDE] the picture's way along a stretch (lookAlong.ts Travel), under way: and what was held down the step before
+  private travelLook: (Travel & { held: number }) | null = null;
+  private startTravel(row: TravelRow) {
+    const c = this.camera, l = this.travelLook ? null : startTravel(row, { x: c.x + c.viewportWidth / 2, y: c.y + c.viewportHeight / 2 }, stillMarks());
+    if (l) this.travelLook = { ...l, held: heldBits(this.input.state) };
   }
-  private stepFlow(dt: number) {
-    const l = this.flowLook!, c = this.camera, cfg = this.currentStage.config;
+  private stepTravel(dt: number) {
+    const l = this.travelLook!, c = this.camera, cfg = this.currentStage.config;
     this.input.update(dt);
+    // (a press is a bit that was not down the step before: a thumb held since before it began is none)
     const now = heldBits(this.input.state), press = (now & ~l.held) !== 0;
     l.held = now;
-    this.gameTime += dt;
-    for (const q of this.pieces) if (q.kind === 'tide' || q.kind === 'turn') q.step(dt, this.pieceHost);
+    if (l.runs) for (const q of this.pieces) if (q.kind === 'tide' || q.kind === 'turn') q.step(dt, this.pieceHost);
     this.pieceHost.show();
-    const on = stepFlow(l, press, dt), at = flowEye(l);
-    const inX = (x: number) => Math.max(0, Math.min(Math.max(0, cfg.levelWidth - c.viewportWidth), x)), inY = (y: number) => Math.max(0, Math.min(Math.max(0, cfg.levelHeight - c.viewportHeight), y));
-    c.x = inX(at.x - c.viewportWidth / 2);
-    c.y = inY(at.y - c.viewportHeight / 2);
+    const on = stepTravel(l, press, dt), at = on ? travelEye(l) : l.from;
+    c.x = Math.max(0, Math.min(Math.max(0, cfg.levelWidth - c.viewportWidth), at.x - c.viewportWidth / 2));
+    c.y = Math.max(0, Math.min(Math.max(0, cfg.levelHeight - c.viewportHeight), at.y - c.viewportHeight / 2));
     if (on) return;
-    this.flowLook = null;
-    c.x = inX(l.from.x - c.viewportWidth / 2);
-    c.y = inY(l.from.y - c.viewportHeight / 2);
+    this.travelLook = null;
+    // (the press that ended it is spent; a direction still held walks him on)
     this.input.dropPresses();
   }
   // [/ENG-W6TIDE]
@@ -9074,7 +9072,7 @@ export class GameEngine {
     if (this.pieces.length) piecesGuideDangers(this.pieces, this.guideDangers); // (ENG-W6A: rings on the water, and what comes up in them)
     out.dangers = this.guideDangers;
     // (a story panel holding play: her tips wait, and a card up steps aside until it closes: DotGuide.tsx; job 15)
-    out.storyPanel = !!this.panelHolding || !!this.w5?.quiet; // (ENG-W5H: and while he walks on behind the great flower's light)
+    out.storyPanel = !!this.panelHolding || !!this.travelLook /* [ENG-W6TIDE] */ || !!this.w5?.quiet; // (ENG-W5H: and while he walks on behind the great flower's light)
     out.hushAll = !!this.w5?.hushAll; // (ENG-W5H: and there every card, up or waiting, is let go)
     out.kit = this.kit?.guideThings ?? NO_W5_THINGS;
     out.moments = this.moments;
@@ -9085,7 +9083,7 @@ export class GameEngine {
     // (a story panel holding play: the guide's Dot is not drawn while its card is up, so she is never over the card, whatever side it
     //  takes or wherever she was. She is in the card's own picture, as the chapter drew her: ENG-42A P11, 4-84 'fall', where she flew
     //  ahead of him and the card came up over her. Her words come from her place, and she says none in a hold)
-    if (this.panelHolding) { out.light.on = true; out.light.held = true; }
+    if (this.panelHolding || this.travelLook /* [ENG-W6TIDE] */) { out.light.on = true; out.light.held = true; }
     // (ENG-W5D: while she tugs him off a cake the feast draws her at his back, w5FeastLook.ts: no second Dot)
     const sniff = this.w5?.feast?.sniffing;
     if (sniff && sniff.t > 0.2) Object.assign(out.light, { on: true, held: true, x: this.player.x - sniff.dir * SNIFF.at, y: this.player.y - 58 });
@@ -11092,6 +11090,7 @@ export class GameEngine {
    * already drawn this frame goes up above it (2026-10-26, QA: fast hits piled their pop-ups on top of each other).
    */
   private drawPopups(ctx: CanvasRenderingContext2D) {
+    if (this.travelLook) return; // [ENG-W6TIDE] (his flag's word clung to the picture's edge all along the look)
     // (the shut door's "N more" plate: words in play, over Pokey as the door holds him at it, R-165.241; sanctuaryDoor.ts)
     const door = this.exitItemRef, vc = this.camera;
     if (door && door.isLocked && door.missing && !door.collected && door.x > vc.x - 120 && door.x < vc.x + vc.viewportWidth + 120 && door.y > vc.y - 80 && door.y < vc.y + vc.viewportHeight + 220) drawDoorPlate(ctx, door.x, door.y, door.missing);

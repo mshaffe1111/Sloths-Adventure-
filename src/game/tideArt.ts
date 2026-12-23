@@ -7,7 +7,7 @@ import { trackAtlas } from './atlasLoader.ts';
 import type { FloatKind } from './tide.ts';
 import { DRY } from './tide.ts';
 import type { OpenWaterRow } from './openWater.ts';
-import { drawSand, WATER_FRAMES, type Bed, type WaterView } from './openWaterArt.ts';
+import { drawClearFront, drawSand, WATER_FRAMES, type Bed, type WaterView } from './openWaterArt.ts';
 
 /** the floats' pictures: where on the sheet, how far down the picture its deck lies (a share of its height), how much wider than its floor it is drawn */
 export const FLOAT_URL = new URL('../assets/w6/tide-floats.webp', import.meta.url).href;
@@ -93,6 +93,10 @@ export function drawDeepWater(ctx: G, r: OpenWaterRow, bed: number, v: WaterView
   ctx.fillStyle = '#2a7078';
   ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
 }
+/** behind the ground: its top and its veil run on in under a bank's face that leans back, as its body does (a tall one's shows that strip as the water rises) */
+export function drawUnderBanks(ctx: G, r: OpenWaterRow, time: number, v: WaterView): void {
+  for (const [a, b] of [[r.x0 - 70, r.x0], [r.x1, r.x1 + 70]] as const) if (b > v.x0 && a < v.x1) drawClearFront(ctx, { ...r, x0: a, x1: b }, [{ x0: a, x1: b, w0: a, w1: b, y: r.bed }], time, v);
+}
 /** the water is out: its sand lies there wet, a puddle here and there (the same sand as under water, so nothing changes under his feet as it comes) */
 export function drawWetFloor(ctx: G, r: { x0: number; x1: number; bed: number }, beds: readonly Bed[], time: number, v: WaterView): void {
   drawSand(ctx, { kind: 'clear', x0: r.x0, x1: r.x1, y: r.bed - 40, bed: r.bed }, beds, time, v, []);
@@ -117,10 +121,11 @@ export function drawMurk(ctx: G, r: { x0: number; x1: number }, y: number, bed: 
 export function drawGush(ctx: G, g: { x: number; y: number; dir: -1 | 1 }, y: number, time: number, k: number, v: WaterView): void {
   const c = pic('gush'), m = pic('foam'), f = TIDE_FRAMES.gush, F = TIDE_FRAMES.foam;
   if (!c || !m || k <= 0 || g.x < v.x0 - 220 || g.x > v.x1 + 220) return;
-  const h = Math.max(26, Math.min(f.h * 2.2, y - g.y + 23)), w = f.w * (0.8 + 0.2 * k) + Math.sin(time * 19) * 4, a = ctx.globalAlpha;
+  // (from in under the bank's painted face, which leans back)
+  const h = Math.max(26, Math.min(f.h * 2.2, y - g.y + 23)), w = f.w * (0.8 + 0.2 * k) + Math.sin(time * 19) * 4 + 110, a = ctx.globalAlpha;
   ctx.save();
   ctx.globalAlpha = a * k;
-  ctx.translate(g.x, g.y - 23);
+  ctx.translate(g.x - g.dir * 110, g.y - 23);
   ctx.scale(g.dir, 1);
   ctx.drawImage(c, 0, 0, w, h + 8);
   ctx.drawImage(m, w - 100 + Math.sin(time * 13) * 5, h - F.h + 12, F.w, F.h * (0.9 + 0.2 * Math.sin(time * 23)));

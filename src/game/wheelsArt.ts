@@ -7,7 +7,8 @@ import { trackAtlas } from './atlasLoader.ts';
 import type { WaterView } from './openWaterArt.ts';
 import { drawFloat } from './tideArt.ts';
 import { W6_WATER_FRAMES, W6_WATER_URL } from './w6PropsData.ts';
-import { alongPipe, BUCKET, type WheelRow } from './wheels.ts';
+import { along } from './lookAlong.ts';
+import { BUCKET, type WheelRow } from './wheels.ts';
 
 type G = CanvasRenderingContext2D;
 /** how tall it is drawn (px: over one and a half Pokeys, as w6WheelArt.ts has it), and its disc on its picture: middle, half its width and height (px) */
@@ -64,7 +65,7 @@ export function drawPipe(ctx: G, w: WheelRow, at: readonly number[], wet: number
     ctx.beginPath();
     for (let i = 0; i + 1 < P.length && at[i] < to; i++) {
       if (!seen(i)) { pen = false; continue; }
-      const e = at[i + 1] <= to ? P[i + 1] : alongPipe({ pts: P, at: at as number[], len }, to);
+      const e = at[i + 1] <= to ? P[i + 1] : along({ pts: P as Array<readonly [number, number]>, at: at as number[] }, to);
       if (!pen) ctx.moveTo(P[i][0], P[i][1]);
       ctx.lineTo(e[0], e[1]);
       any = pen = true;
@@ -77,7 +78,7 @@ export function drawPipe(ctx: G, w: WheelRow, at: readonly number[], wet: number
   if (wet > 0) {
     for (const [c, t] of [['#58b8b0', 9], ['#c9f4e6', 4]] as const) { ctx.strokeStyle = c; ctx.lineWidth = t; if (line(wet)) ctx.stroke(); }
     if (wet < len) {
-      const [x, y] = alongPipe({ pts: P, at: at as number[], len }, wet);
+      const [x, y] = along({ pts: P as Array<readonly [number, number]>, at: at as number[] }, wet);
       ctx.fillStyle = 'rgba(214, 252, 240, 0.9)';
       ctx.beginPath(); ctx.arc(x, y, 13 + Math.sin(time * 30) * 2, 0, 7); ctx.fill();
     }

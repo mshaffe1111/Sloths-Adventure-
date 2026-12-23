@@ -57,13 +57,14 @@ import { RINGS_PIECE } from './ringsPiece.ts'; // (ENG-W6A)
 import { DARE_PIECE } from './darePiece.ts'; // [ENG-W5F]
 import { TIDE_PIECE } from './tidePiece.ts'; // [ENG-W6TIDE]
 import { TURN_PIECE } from './turnPiece.ts'; // [ENG-W6TIDE]
+import { LOOK_ALONG_PIECE } from './lookAlongPiece.ts'; // [ENG-W6TIDE]
 import { LOOK_DOWN_PIECE } from './lookDownPiece.ts';
 
 /** every kind of runtime piece, in the order they step and draw. (The walking giant stands before everything that moves on its beat:
  *  the thread and the frog line read this step's footfall, and a beat script on another name steps beside it. The ledges' glow comes after
  *  the thread, which marks each score shown that step; the backdrops, the river door and the glints only draw; Dot's lamp after them: it
  *  reads where he ended the step; the hum and the lost watch last, reading where he ended it too: they only hear and speak) */
-export const PIECE_KINDS: PieceKind[] = [RIDE_PIECE, PAD_PIECE, VINE_SNAKE_PIECE, RUNNER_LIANA_PIECE, CHASE_PIECE, ROLLING_PIECE, WHEEL_PIECE, PACER_PIECE, POST_PIECE, COLUMN_DRESS_PIECE, GAIT_PIECE, BEAT_SCRIPT_PIECE, THREAD_PIECE, LET_DOWN_PIECE, FROG_LINE_PIECE, EYES_PIECE, PARADE_PIECE, FRIENDS_PIECE, LEDGE_PIECE, BACKDROP_PIECE, GORGE_PIECE, FALLS_PIECE, MOSS_PIECE, EDGE_EXIT_PIECE, FEATHER_PIECE, DIVE_PIECE, NOOK_PIECE, RIVER_DOOR_PIECE, GLINT_PIECE, LAMP_PIECE, CLAW_PIECE, SHOW_PIECE, HORN_PIECE, WINCH_PIECE, NOTCH_PIECE, VIEW_PIECE, GATE_PIECE, HUNG_PIECE, LINE_PIECE, HUM_PIECE, LOST_PIECE, OPEN_WATER_PIECE, RINGS_PIECE, LOOK_DOWN_PIECE, DARE_PIECE, TURN_PIECE, TIDE_PIECE /* [ENG-W6TIDE] after the open water, which it moves */];
+export const PIECE_KINDS: PieceKind[] = [RIDE_PIECE, PAD_PIECE, VINE_SNAKE_PIECE, RUNNER_LIANA_PIECE, CHASE_PIECE, ROLLING_PIECE, WHEEL_PIECE, PACER_PIECE, POST_PIECE, COLUMN_DRESS_PIECE, GAIT_PIECE, BEAT_SCRIPT_PIECE, THREAD_PIECE, LET_DOWN_PIECE, FROG_LINE_PIECE, EYES_PIECE, PARADE_PIECE, FRIENDS_PIECE, LEDGE_PIECE, BACKDROP_PIECE, GORGE_PIECE, FALLS_PIECE, MOSS_PIECE, EDGE_EXIT_PIECE, FEATHER_PIECE, DIVE_PIECE, NOOK_PIECE, RIVER_DOOR_PIECE, GLINT_PIECE, LAMP_PIECE, CLAW_PIECE, SHOW_PIECE, HORN_PIECE, WINCH_PIECE, NOTCH_PIECE, VIEW_PIECE, GATE_PIECE, HUNG_PIECE, LINE_PIECE, HUM_PIECE, LOST_PIECE, OPEN_WATER_PIECE, RINGS_PIECE, LOOK_DOWN_PIECE, DARE_PIECE, LOOK_ALONG_PIECE, TURN_PIECE, TIDE_PIECE /* [ENG-W6TIDE] after the open water, which it moves */];
 
 /** the stage's pieces: each kind its data lays, in the registry's order */
 export function startPieces(stage: GeneratedStage, host: PieceHost): StagePiece[] {

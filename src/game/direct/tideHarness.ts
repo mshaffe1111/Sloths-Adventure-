@@ -60,36 +60,36 @@ export const MARKS = { width: 4700, height: 2000, low: 1340, shaft: 1060, shaftB
 export const marksSteps = (setting: Setting): Floor[] => Array.from({ length: 8 }, (_, i) => { const w = setting === 'easy' ? 210 : 180, x = i % 2 ? 750 : 500; return { x0: x, x1: x + w, y: MARKS.low - 84 * (i + 1), thin: 30 }; });
 export function marksToyLayout(setting: Setting): DirectLayout {
   const T = MARKS, [p0, p1] = T.pit, [q0, q1] = T.pool, land = (x0: number, x1: number, y: number = T.land): Floor => ({ x0, x1, y });
-  const steps = marksSteps(setting), last = steps[steps.length - 1], stair = (x: number, w: number, y: number, bed: number): Floor => ({ x0: Math.min(x, x + w), x1: Math.max(x, x + w), y, thin: bed - y });
+  const steps = marksSteps(setting), last = steps[steps.length - 1], stair = (x: number, w: number, y: number): Floor => ({ x0: Math.min(x, x + w), x1: Math.max(x, x + w), y });
   return {
     width: T.width, height: T.height, spawn: { x: 150, floor: T.low }, exit: { x: T.width - 240, floor: T.land },
     beats: [
       {
         name: 'A it climbs when he climbs', x0: 0, x1: T.shaft,
-        floors: [{ x0: 0, x1: 700, y: T.low, thin: T.shaftBed - T.low }, land(0, T.shaft, T.shaftBed), ...steps],
+        floors: [land(0, 700, T.low), land(700, T.shaft, T.shaftBed), ...steps], flags: [{ x: (steps[3].x0 + steps[3].x1) / 2, floor: steps[3].y }],
         tides: [{
-          id: 'sky', x0: 0, x1: T.shaft, bed: T.shaftBed, from: T.low + 110, gray: true, follows: { gap: 300, top: last.y + 120 }, fish: 5,
+          id: 'sky', x0: 0, x1: T.shaft, bed: T.shaftBed, from: T.low + 110, gray: true, follows: { gap: 300, top: steps[3].y + 90 }, fish: 5,
           moves: [{ when: { above: last.y + 2, x0: last.x0, x1: last.x1 }, to: T.land + 16, clear: 'bed', back: { x: T.shaft + 150, floor: T.land } }],
         }],
         says: [{ x: 330, text: TIDE_WORDS.gray, teach: true, warn: true }, { x: 0, text: TIDE_WORDS.clears, teach: true, on: tideMoves('sky', 0), passX: T.shaft + 20 }],
       },
       {
         name: 'B the pit and the raft', x0: T.shaft, x1: p1,
-        floors: [land(T.shaft, p0), land(p0, p1, T.pitBed), stair(p0, 100, T.land + 92, T.pitBed), stair(p0 + 100, 100, T.land + 184, T.pitBed), stair(p0 + 200, 90, T.land + 270, T.pitBed)],
+        floors: [land(T.shaft, p0), land(p0 + 290, p1, T.pitBed), stair(p0, 100, T.land + 92), stair(p0 + 100, 100, T.land + 184), stair(p0 + 200, 90, T.land + 270)],
         flags: [{ x: T.shaft + 260, floor: T.land }],
-        wheels: [{ id: 'pit', x: 1620, floor: T.land, pipe: [[1640, T.land + 60], [p0 + 14, T.land + 60], [p0 + 14, T.land + 150]], shows: { x: (p0 + p1) / 2, y: T.land + 60 } }],
+        wheels: [{ id: 'pit', x: 1620, floor: T.land, pipe: [[1620, T.land + 40], [1620, T.pitBed + 90], [p1 + 90, T.pitBed + 90], [p1 + 90, T.land + 120], [p1 + 20, T.land + 120]], shows: { x: (p0 + p1) / 2 + 60, y: T.land + 80 } }],
         tides: [{
           id: 'pit', x0: p0, x1: p1, bed: T.pitBed, from: 'dry', fish: 3,
-          moves: [{ when: { wheel: 'pit' }, to: T.land + 16, gush: { x: p0, y: T.land + 150, dir: 1 } }],
+          moves: [{ when: { wheel: 'pit' }, to: T.land + 16, gush: { x: p1, y: T.land + 120, dir: -1 } }],
           floats: [{ kind: 'raft', x: p0 + 320, w: 140, on: T.pitBed }, { kind: 'barrel', x: p0 + 530, w: 72, on: T.pitBed }],
         }],
         says: [{ x: T.shaft + 280, text: TIDE_WORDS.push, teach: true, warn: true, unless: tideMoves('pit', 0) }, { x: 1500, text: TIDE_WORDS.raft, teach: true, on: tideRests('pit', 0), passX: p1 + 40 }],
       },
       {
         name: 'C it sinks', x0: p1, x1: T.width,
-        floors: [land(p1, q0), land(q0, q1, T.poolBed), { x0: 3430, x1: 3500, y: T.land - 190, thin: T.poolBed - 130 - (T.land - 190) }, land(q1, T.width),
-          ...[0, 1, 2].flatMap((i) => [stair(q0 + i * 100, 100, T.land + 92 * (i + 1), T.poolBed), stair(q1 - i * 100, -100, T.land + 92 * (i + 1), T.poolBed)])],
-        flags: [{ x: p1 + 200, floor: T.land }],
+        floors: [land(p1, q0), land(q0 + 300, q1 - 300, T.poolBed), { x0: 3430, x1: 3500, y: T.land - 190, thin: T.poolBed - 130 - (T.land - 190) }, land(q1, T.width),
+          ...[0, 1, 2].flatMap((i) => [stair(q0 + i * 100, 100, T.land + 92 * (i + 1)), stair(q1 - i * 100, -100, T.land + 92 * (i + 1))])],
+        flags: [{ x: p1 + 200, floor: T.land }], lookAlong: [{ at: p1 + 200, floor: T.land, path: [[q0, T.land - 60], [(q0 + q1) / 2, T.land + 100], [q1, T.land - 60]] }],
         wheels: [{ id: 'pool', x: q0 - 130, floor: T.land, pipe: [[q0 - 110, T.land + 60], [q0 - 40, T.land + 60], [q0 - 40, T.poolBed - 30]], shows: { x: (q0 + q1) / 2, y: T.land + 200 } }],
         tides: [{ id: 'pool', x0: q0, x1: q1, bed: T.poolBed, from: T.land + 16, moves: [{ when: { wheel: 'pool' }, to: 'dry' }], fish: 4 }],
         says: [{ x: q0 - 320, text: TIDE_WORDS.sinks, teach: true, on: tideMoves('pool', 0), passX: 3520 }],

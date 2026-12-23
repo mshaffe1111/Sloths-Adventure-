@@ -5,6 +5,7 @@
  *   no wheel turns back, and a wheel turned already spins when it is pushed, for the fun of it
  * Rules here, drawing in wheelsArt.ts, run by pieces/turnPiece.ts. No stage id, world number or x of its own.
  */
+import type { TravelRow } from './lookAlong.ts';
 import type { Platform } from './types.ts';
 
 export interface WheelRow {
@@ -21,57 +22,25 @@ export interface WheelLaid extends WheelRow { /** its post's floor id: what he p
 
 export const WHEEL = {
   /** its post: what stands in his way (px). Low enough to hop over */
-  w: 34, h: 84,
+  w: 34, h: 78,
   /** he is at it within this much of its side (px), and pushes this long to turn it (s; Easy less) */
   near: 10, push: 0.7, easyPush: 0.5,
   /** let go, it holds what he has turned; turned, it spins on this long (s) */
   spin: 1.6,
 } as const;
-/** the picture's run (s): along the pipe at `speed` px/s between `least` and `far`, on what changed, and home; a press after `free` s takes it home in `quick` */
-export const LOOK = { speed: 1500, least: 0.7, far: 1.35, hold: 0.95, back: 0.6, quick: 0.3, free: 0.25, most: 3 } as const;
-
-export interface FlowLook {
-  /** the pipe's points, how far along it each is, and its length (px) */
-  pts: ReadonlyArray<readonly [number, number]>; at: number[]; len: number;
-  /** how long the way there takes (s), how long it has run, and once a press ended it: when, and where the picture was */
-  go: number; t: number; cut: { t: number; x: number; y: number } | null;
-  /** where it started from, and where it rests (the view's middle) */
-  from: { x: number; y: number }; rest: { x: number; y: number };
-  /** with less motion asked for (the phone's setting): it cuts there and cuts back */
-  still: boolean;
+/** the picture's run (s) along the pipe: at `speed` px/s, between `least` and `far`; on what changed; home. Never over `most` in all */
+export const LOOK = { speed: 1500, least: 0.8, far: 1.4, hold: 0.95, back: 0.6, most: 3 } as const;
+/** how long a wheel's water and its picture take along its pipe (s) */
+export function pipeTime(w: WheelRow): number {
+  let len = 0;
+  const p = w.pipe ?? [];
+  for (let i = 1; i < p.length; i++) len += Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]);
+  return Math.max(LOOK.least, Math.min(LOOK.far, len / LOOK.speed));
 }
-export function startFlow(w: WheelRow, from: { x: number; y: number }, still: boolean): FlowLook | null {
+/** the look a wheel's turning gives: along its pipe to what it changed (lookAlong.ts); null: it has no pipe */
+export function wheelLook(w: WheelRow): TravelRow | null {
   if (!w.pipe?.length) return null;
-  const at = [0];
-  for (let i = 1; i < w.pipe.length; i++) at.push(at[i - 1] + Math.hypot(w.pipe[i][0] - w.pipe[i - 1][0], w.pipe[i][1] - w.pipe[i - 1][1]));
-  const len = at[at.length - 1], end = w.pipe[w.pipe.length - 1];
-  return { pts: w.pipe, at, len, go: Math.max(LOOK.least, Math.min(LOOK.far, len / LOOK.speed)), t: 0, cut: null, from, rest: w.shows ?? { x: end[0], y: end[1] }, still };
-}
-const ease = (u: number) => { const q = Math.max(0, Math.min(1, u)); return q * q * (3 - 2 * q); };
-/** the pipe `d` px along */
-export function alongPipe(l: Pick<FlowLook, 'pts' | 'at' | 'len'>, d: number): [number, number] {
-  let i = 1;
-  while (i < l.pts.length - 1 && l.at[i] < d) i++;
-  const [a, b] = [l.pts[i - 1], l.pts[i]], u = l.at[i] > l.at[i - 1] ? Math.max(0, Math.min(1, (d - l.at[i - 1]) / (l.at[i] - l.at[i - 1]))) : 1;
-  return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u];
-}
-export const flowTime = (l: FlowLook): number => l.go + LOOK.hold + LOOK.back;
-/** the view's middle now */
-export function flowEye(l: FlowLook): { x: number; y: number } {
-  if (l.cut) { const u = ease((l.t - l.cut.t) / LOOK.quick); return { x: l.cut.x + (l.from.x - l.cut.x) * u, y: l.cut.y + (l.from.y - l.cut.y) * u }; }
-  if (l.still) return l.t < flowTime(l) - 0.02 ? l.rest : l.from;
-  if (l.t >= l.go + LOOK.hold) { const u = ease((l.t - l.go - LOOK.hold) / LOOK.back); return { x: l.rest.x + (l.from.x - l.rest.x) * u, y: l.rest.y + (l.from.y - l.rest.y) * u }; }
-  // (out of his own picture onto the pipe, along it with the water, and off it onto what it changes)
-  const u = ease(l.t / l.go), [x, y] = alongPipe(l, u * l.len), a = Math.min(1, u / 0.2), b = Math.max(0, (u - 0.75) / 0.25);
-  const px = l.from.x + (x - l.from.x) * ease(a), py = l.from.y + (y - l.from.y) * ease(a);
-  return { x: px + (l.rest.x - px) * ease(b), y: py + (l.rest.y - py) * ease(b) };
-}
-/** one step, `press`: a new press came; false once the picture is back on him */
-export function stepFlow(l: FlowLook, press: boolean, dt: number): boolean {
-  const all = flowTime(l);
-  l.t += dt;
-  if (press && !l.cut && l.t > LOOK.free && l.t < all - LOOK.quick) l.cut = l.still ? { t: l.t - LOOK.quick, ...l.from } : { t: l.t, ...flowEye(l) };
-  return l.cut ? l.t < l.cut.t + LOOK.quick - 1e-6 : l.t < all - 1e-6;
+  return { path: [...w.pipe, ...(w.shows ? [[w.shows.x, w.shows.y] as const] : [])], go: pipeTime(w), hold: LOOK.hold, back: LOOK.back, runs: true };
 }
 
 /** what is wrong with a stage's wheels, in words (direct/lay.ts throws them); `used`: the wheels a tide or a line waits on */

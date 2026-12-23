@@ -1,6 +1,6 @@
 /**
  * pieces/turnPiece — A WHEEL HE TURNS running on a stage (wheels.ts, ENG-W6TIDE; direct/lay.ts Beat.wheels, Beat.buckets): he pushes on against its post
- * and it goes round, for good; it says so (`wheel:<id>`), its water runs along its pipe, and the picture follows it once (PieceHost.flow: the engine holds
+ * and it goes round, for good; it says so (`wheel:<id>`), its water runs along its pipe, and the picture follows it once (PieceHost.travel: the engine holds
  * the world meanwhile). A bucket chain waits on its wheel here too. All of it from the stage's rows; no stage id, world number or x of its own.
  */
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
@@ -9,7 +9,7 @@ import type { GeneratedStage } from '../stageGenerator.ts';
 import { wheelTurned } from '../tide.ts';
 import { warmTide } from '../tideArt.ts';
 import type { Platform } from '../types.ts';
-import { BUCKET, bucketY, LOOK, WHEEL, type BucketLaid, type WheelLaid } from '../wheels.ts';
+import { BUCKET, bucketY, pipeTime, WHEEL, wheelLook, type BucketLaid, type WheelLaid } from '../wheels.ts';
 import { drawBucket, drawPipe, drawRope, drawTurnWheel, warmWheels } from '../wheelsArt.ts';
 
 export interface WheelNow { row: WheelLaid; /** how far he has turned it (0..1), and it is turned */ u: number; done: boolean; /** its picture's angle (rad), how fast (rad/s) */ a: number; v: number; /** how far its water has run along the pipe (px), each point's place along it */ wet: number; at: number[] }
@@ -51,7 +51,7 @@ export class TurnPiece implements StagePiece {
       w.v *= Math.exp(-dt * (w.done ? 3 / WHEEL.spin : 9));
       if (Math.abs(w.v) < 0.05) w.v = 0;
       const len = w.at[w.at.length - 1];
-      if (w.done && w.wet < len) w.wet = Math.min(len, w.wet + (len / Math.max(LOOK.least, Math.min(LOOK.far, len / LOOK.speed))) * dt);
+      if (w.done && w.wet < len) w.wet = Math.min(len, w.wet + (len / pipeTime(w.row)) * dt);
     }
     for (const c of this.chains) this.run(c, dt, host);
   }
@@ -61,7 +61,8 @@ export class TurnPiece implements StagePiece {
     host.shake(0.2);
     sound.playRock();
     host.moment?.(wheelTurned(w.row.id));
-    host.flow?.(w.row);
+    const look = wheelLook(w.row);
+    if (look) host.travel?.(look);
   }
   private run(c: ChainNow, dt: number, host: PieceHost) {
     if (!host.had?.(wheelTurned(c.row.wheel))) return;
