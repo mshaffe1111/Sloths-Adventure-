@@ -11,6 +11,8 @@ import { sound } from '../audio.ts';
 import { drawGift, drawSentryMan, drawWindow, warmSentries } from '../sentryArt.ts';
 import { SENTRY, Sentries, type Man, type SentryEvent, type SentryRow } from '../sentryMan.ts';
 
+/** at the door: by then the last of them stands on the plate (s) */
+const DOOR = 3.8;
 export class SentryPiece implements StagePiece {
   readonly kind = 'sentry';
   readonly layers: readonly PieceLayer[] = ['world', 'front', 'screen'];
@@ -22,12 +24,12 @@ export class SentryPiece implements StagePiece {
   /** the hall they come along in, if there is one: its tiles, its plate, its door; what is said in it now, and until when */
   hall?: HeavyHall;
   line: { text: string; until: number } | null = null;
-  private readonly told = new Set<string>(); private sunk = 0; private atDoor = 0; private wasAt = false; private bits: Array<{ x: number; y: number; vx: number; vy: number; t: number }> = [];
+  private readonly told = new Set<string>(); /** he has stood at the door this long (s) */ private doorT = 0; private bits: Array<{ x: number; y: number; vx: number; vy: number; t: number }> = [];
   constructor(readonly rows: readonly SentryRow[], private readonly easy: boolean, private readonly laid?: HeavyLaid, private readonly floors: readonly Platform[] = []) { this.men = new Sentries(rows, easy); this.enter(); warmSentries(); }
   private enter() {
     const h = this.laid; if (!h) return;
     this.hall = new HeavyHall(h, this.floors, this.men.breath);
-    this.men.plate = { ...h.plate, dents: [h.plate.x0 + HEAVY.dents[0], h.plate.x0 + HEAVY.dents[1]] }; this.men.byeFrom = h.door + HEAVY.past;
+    this.men.plate = { ...h.plate, dents: [h.plate.x0 + HEAVY.dents[0], h.plate.x0 + HEAVY.dents[1]] }; this.men.byeFrom = h.door + HEAVY.past; this.men.tiles = this.hall.tiles; this.doorT = 0;
   }
   settle() { warmSentries(); }
   /** he is through the door they hold: he stops and looks back, till their mosses are down */
@@ -45,7 +47,7 @@ export class SentryPiece implements StagePiece {
       else if (e.what === 'thanked') { if (id) host.moment?.(`sentry:thanked:${id}`); }
       else if (e.what === 'shivers') sound.playCrumble();
       else if (e.what === 'taps') sound.playStoneHears();
-      else if (e.what === 'sinks') { sound.playLand(0.8); this.sunk++; }
+      else if (e.what === 'sinks') { sound.playLand(0.8); }
       else if (e.what === 'moss' && this.laid?.words) this.says(this.laid.words.moss, host);
       else if (e.what === 'gift') sound.playLand(0.3);
     }
@@ -69,9 +71,14 @@ export class SentryPiece implements StagePiece {
       else if (e.what === 'opens') { sound.playRock(); host.shake(0.2); }
     }
     for (const b of this.bits) { b.t += dt; b.vy += 900 * dt; b.x += b.vx * dt; b.y += b.vy * dt; } while (this.bits.length && this.bits[0].t > 0.8) this.bits.shift();
-    const w = h.row.words, q = h.row.plate, at = p.grounded && p.x > q.x0 - 60 && !h.open;
-    if (at && !this.wasAt && h.count === 1) this.atDoor++; if (p.x < q.x0 - 200) this.wasAt = false; else if (at) this.wasAt = true;
-    if (w) { if (this.sunk >= 2) this.says(w.keep, host); if (this.atDoor >= 2) this.says(w.two, host); }
+    const w = h.row.words, q = h.row.plate, at = p.grounded && p.x > q.x0 - 60 && !h.open && Math.abs(p.vx) < 20;
+    this.doorT = at ? this.doorT + dt : p.x < q.x0 - 60 || h.open ? 0 : this.doorT;
+    const come = this.men.men.filter((m) => m.row.comes && m.phase !== 'asleep' && m.phase !== 'hears').length;
+    if (w && this.doorT > 3 && h.count < 2 && come < 2) this.says(w.two, host);
+    // (nobody stands with a still thumb: who is waited for at the door hurries; and whoever is still out of the picture as it gets late has come nearer meanwhile, whatever he was
+    //  doing. The lead, 12-23: at four seconds he is on the plate)
+    this.men.haste = this.doorT > 0.3;
+    if (at) { const v = host.view, edge = (v.x <= p.x && p.x <= v.x + v.w / v.zoom ? v.x : p.x - 465) - 30; /* (no picture drawn yet, a test: the most a sideways phone shows behind him) */ this.men.men.forEach((m, i) => { if (!m.row.comes || m.stands || m.x > edge || !(m.phase === 'awake' || m.pit)) return; const from = Math.min(edge, q.x0 - 100), need = (q.x0 + HEAVY.dents[1] - from) / SENTRY.walk; if (m.x < from - 20 && this.doorT > DOOR - need) this.men.bring(i, from - (this.men.men.some((o) => o !== m && Math.abs(o.x - from) < SENTRY.gap) ? SENTRY.gap : 0)); }); }
     // (a friend down in the sand, or on his way after him, is in the picture as long as it can hold them both)
     let far = p.x; for (const m of this.men.men) if (m.pit && Math.abs(m.x - p.x) < 520 && Math.abs(m.x - p.x) > Math.abs(far - p.x)) far = m.x;
     if (far !== p.x) host.frame({ x0: Math.min(p.x, far) - 50, x1: Math.max(p.x, far) + 50, y0: p.y - 130, y1: p.y + 60 });
@@ -80,15 +87,16 @@ export class SentryPiece implements StagePiece {
   }
   respawn() { const was = this.men; this.men = new Sentries(this.rows, this.easy); this.enter(); was.men.forEach((m, i) => { if (m.gift?.got) { const n = this.men.men[i]; n.given = true; } }); this.looks = 0; }
 
-  /** who of those who come along is out of the picture, and on which side: a small round window at that edge shows him there, in the sand up to his chin while he is down in it */
+  /** who is out of the picture and wanted, and on which side: a small round window at that edge shows him: down in the sand; walking on, while he is waited for at the door; and, when
+   *  Pokey has stood there three seconds, the one who still sleeps */
   behind(v: PieceHost['view']): Array<{ m: Man; side: -1 | 1 }> {
     const a = v.x - 8, b = v.x + v.w / v.zoom + 8;
-    return this.men.men.filter((m) => m.row.comes && (m.phase === 'awake' || !!m.pit) && !m.stands && (m.x < a || m.x > b)).map((m) => ({ m, side: m.x < a ? -1 : 1 }));
+    return this.men.men.filter((m) => m.row.comes && !m.stands && (!!m.pit || (this.men.haste && m.phase === 'awake') || (this.doorT > 3 && m.phase === 'asleep')) && (m.x < a || m.x > b)).map((m) => ({ m, side: m.x < a ? -1 : 1 }));
   }
   private drawLeft(ctx: CanvasRenderingContext2D, host: PieceHost) {
     const v = host.view, seen = { [-1]: 0, [1]: 0 };
     for (const { m, side } of this.behind(v)) {
-      const y = Math.max(150, Math.min(v.h - 120, (this.hall!.row.plate.floor - v.y) * v.zoom - 44 - 62 * seen[side]++)), x = side < 0 ? 40 : v.w - 40; drawWindow(ctx, m, x, y, side, host.t);
+      const y = Math.max(150, Math.min(v.h - 120, (this.hall!.row.plate.floor - v.y) * v.zoom - 74)), n = 40 + 60 * seen[side]++, x = side < 0 ? n : v.w - n; drawWindow(ctx, m, x, y, side, host.t);
     }
   }
   /** (as he opens his eyes and lifts his moss he is drawn over Pokey: that is the second to see him in) */

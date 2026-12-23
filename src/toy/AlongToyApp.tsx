@@ -45,6 +45,7 @@ export default function App() {
   const seen = React.useRef<Seen>({ from: NaN, still: 0, most: 0, mostAt: 0, back: 0, was: 0 });
   const [line, setLine] = React.useState('');
   const [time, setTime] = React.useState(0);
+  const [down, setDown] = React.useState(0);
   const [pick, setPick] = React.useState<Pick>({ setting: 'normal' });
   const now = React.useRef(pick);
   const [open, setOpen] = React.useState(false);
@@ -105,7 +106,7 @@ export default function App() {
       }
       if (f.log.some((z) => z.what === 'knock')) setTold(false);
       setLine(f.line && e.gameTime < f.line.until ? f.line.text : '');
-      if (end && e.gameTime > end.t + 1.9 && f !== written.current) { keep(); setTime((f.log.find((z) => z.what === 'through')?.t ?? end.t) - q.from); setDone(true); }
+      if (end && e.gameTime > end.t + 1.9 && f !== written.current) { keep(); setTime((f.log.find((z) => z.what === 'through')?.t ?? end.t) - q.from); setDown(f.log.filter((z) => z.what === 'sinks').length); setDone(true); }
     };
     raf = requestAnimationFrame(look);
     (window as unknown as { __toy?: unknown }).__toy = { engine: () => engine.current };
@@ -132,7 +133,7 @@ export default function App() {
       )}
       {done && !log && (
         <div className="ft-over">
-          <p className="ft-end">They held the door for you.<br /><b>{time.toFixed(0)} s</b></p>
+          <p className="ft-end">They held the door for you.<br /><b>{time.toFixed(0)} s</b>{down ? `, ${down} down in the sand` : ', nobody in the sand'}</p>
           <button type="button" className="ft-again" aria-label="Play again" onClick={() => start(now.current)}>
             <svg viewBox="0 0 60 60" width="60" height="60" aria-hidden="true"><path d="M46 22 A19 19 0 1 0 49 34" fill="none" stroke="#26262b" strokeWidth="6" strokeLinecap="round" /><path d="M34 22 H48 V8 Z" fill="#26262b" /></svg>
           </button>
