@@ -86,3 +86,11 @@ A: yes, the fall happens in the carving first, and the last loose piece still go
 Played by touch since: `HAND.md`.
 
 **First grey blocks:** beats 3 and 4 with A, then 6 and 7 with B, side by side. If a child can't say the sentence after 3 and 4, or says "again?" at 7, stop there.
+
+## Looking up, once, plainly (asked by the lead, 3:44 PM; for round 2 of the boss). PROPOSED, 3:56 PM
+The boss's hard thought is "the floor I stood on is my roof, and my hop broke it". He should have had it once, in peace. **THE ROOF HE KNOCKS ON** takes the place of the clawed roof in beat 8, right where hall 2 lets everybody out. It is laid, not dug, so everybody gets the same.
+1. A low tunnel, 135 high. Over him a roof of cracked slabs, and **on the first one lies a petal;** he sees it through the crack. He does what everybody does: he hops at it.
+2. His head meets the slab: a thud, dust on his head, the crack runs. **1.1 s later it comes down,** the petal riding on it, and sets down beside him. It never hurts (the law of the hole); if he stands under it, it pushes him aside.
+3. The way out is up. So he does it again, now because he wants to: he knocks, steps aside, the slab lies there as a step, and he goes up through the hole he made.
+**Why this one:** his own hop does it, as in the boss; a crack gives, which is the law; the petal makes him look up, no word needed; and he learns the half that matters down there, *step aside*. What it does not teach is that a whole slab shelters him. That stays the boss's own.
+**Cost:** about 6 s, for the 6 s of clawed roof it replaces (guess). The stone that stops his head and hears the knock is finished: ENG-W6LIGHTS, 71392b261 (`ceilingStone.ts`, built for the old 7-2). New is a third kind, cracked: it comes down instead of swinging up. S, I think; theirs to say.

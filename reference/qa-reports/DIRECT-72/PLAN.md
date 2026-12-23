@@ -10,7 +10,7 @@ The heart is SCOUT-W7's first idea, "the same stones, over and over"; the turn i
 - **On one side, plain ledges:** small hops, many. They never move. **On the other, three stones with faces,** big hops, few, and the petals.
 - **The three stones** each look different. He lands: its eyes open, and two eyes open in the wall where it will come out. A breath later (2.0 s) it goes in, a quarter second later it is out there, three places up. **The stone he just left is the one he needs next.** The third is sleepy: 0.8 s.
 - **One rule for all the rest:** each stone waits at its own first place over his head. So they come with him whichever side he climbs, they come back for him when he falls, and he may change sides on any row.
-- **Every storey has a whole floor under it.** He sees both ways from there. A fall costs that storey, 330 to 677 px, and he always sees where he lands.
+- **Every storey has a whole floor under it.** He sees both ways from there. A fall costs that storey, 330 to 825 px, and he always sees where he lands.
 
 ## It grows three times, and once it turns
 | Storeys | What | |
@@ -21,33 +21,33 @@ The heart is SCOUT-W7's first idea, "the same stones, over and over"; the turn i
 | outside | one row: six sills, a bird asleep on each, the whole garden under him | from the old plan |
 | 7-9 | **2nd: the sides are changed,** so "right is quick" is no longer true, he has to look. The way crosses twice. The plain side begins to crack (1.1 s) | |
 | 10-11 | the long way is all cracks. A face again: now the nose is the short way, and he may choose | |
-| 12-13 | **3rd: both sides go away under him,** crossing | |
+| 12-13 | **3rd: one of the three comes out on the OTHER side of the water** (SCOUT-W7's: harder by looking, never by finer thumbs). The eyes in the wall say so a whole breath before; whoever only follows the beat hops into air. And the long way is all cracks | |
 | **14** | **THE CRUX: over the nose the ladder has a gap.** He must first tread on the round stone, then get to the nose, be sneezed up, and the round stone comes out just where he flies. Or climb nine cracked ledges | |
-| 15 | the longest: seven stones, no floor between | a real climb between the last sneeze and the bird |
+| 15 | the longest: nine stones, no floor between, two of them across the water | a real climb between the last sneeze and the bird |
 | top | the great bird. He takes its feet, one breath, and it goes up. THE | |
 
 ## Measured, 40 climbs each (`water/hands.txt`): 840 climbs, 840 at the top, Easy with them
 | Normal, whole wall | Time | Falls | Longest anybody stood |
 |---|---|---|---|
-| quick, short way / long way | 69 s / 80 s | 0 / 0 | 2.0 s (the nose) |
-| ordinary, short / long | 78 / 109 | 0 / 0.1 | 3.2 |
-| child who knows it, short / long | 99 / 177 | 0 / 2.8 | 3.7 |
-| **child, first time, short / long** | 193 / 289 | **6.5 / 4.8** (your aim: 8 / 4) | 4.3 / **5.4** |
+| quick, short way / long way | 71 s / 82 s | 0 / 0 | 2.0 s (the nose) |
+| ordinary, short / long | 80 / 111 | 0 / 0 | 2.7 |
+| child who knows it, short / long | 103 / 176 | 0 / 2.4 | 3.6 |
+| **child, first time, short / long** | 201 / 293 | **6.9 / 3.9** (your aim: 8 / 4) | 4.2 / **5.0** |
 
-- **Two sides, two prices:** the first-time child falls more on the short way in the first half and more on the cracks in the second. On Easy he falls 0.9 times in all.
+- **Two sides, two prices:** the first-time child falls more on the short way in the first half and more on the cracks in the second. On Easy he falls 1.4 times in all, mixing both.
 - **Still thumb:** all but the gaping child stay under 4 s; that one stands because he gapes (that is how I made him).
-- **For a grown-up it is too easy as it stands:** 0 falls, where SCOUT-W7 hopes for 3. My hands never mistake one stone for another, people will; so I would let Matt climb it before anybody makes it harder. If needed: narrower stones from storey 12.
+- **For a grown-up it is too easy as it stands:** 0 falls, where SCOUT-W7 hopes for 3. My hands never mistake one stone for another, people will; so the stones that cross in 12 and 15 cost my hands nothing and may well cost a person something. I would let Matt climb it before anybody makes it harder.
 - **The page found four faults that sums had not:** with 0.5 s in the wall a quick hand waited 0.65 s at every other stone (now 0.45, an ordinary one 0.3: a half-beat); a stone he hopped past stayed behind and shut the way for good; after a missed sneeze the three were out of reach; ledges lay on top of stones in three storeys (`water/clash.mjs` checks that now).
 
-**In all:** foot 16*, wall 69, outside 16* (9.5 of it counted on the engine for the old plan), bird 18*: **1:59 for the quickest hand, 2:08 for an ordinary one.** * = a sum. **Thin again.** I call it 2:00 only when it is counted on the engine; if it falls short, one more storey after 9, there is room for it.
+**In all:** foot 16*, wall 71, outside 16* (9.5 of it counted on the engine for the old plan), bird 18*: **2:01 for the quickest hand, 2:10 for an ordinary one.** * = a sum, 40 s of them. **Thin.** I call it 2:00 only when it is counted on the engine; if it falls short, storey 15 can grow.
 
 ## Kept from the old plan, and not
 Kept: the small birds; the row of six sills; the great bird; her note, at the foot, in plain sight on the path. Not kept: ceilings, corks, beetles, the lifting stone, the rolled vine (parked by you).
-**The name:** "Brown Vines" has no vine in it now. The words are yours; I only say it.
+**The name:** "Brown Vines" has no vine in it now. SCOUT-W7: hang dead brown ones on the plain side, thin and broken off, clearly nothing to hold; they say it was green once, and the water says it still is, inside. If they could be taken for a way up, leave them out. The words are yours.
 
 ## Please rule
 1. **What does a fall cost?** I propose: nothing in storeys 1 to 6, one heart from 7 on (your ruling for the old second wall), never on Easy, and never after a sneeze: the water sets him down.
-2. **Water out of a nose, green.** Every child will say it aloud. I think it is the best joke in the level, and we need not say a word. Is it all right for Matt?
+2. **Water out of a nose, green.** Every child will say it aloud. I think it is the best joke in the level, and we need not say a word. Is it all right for Matt? (SCOUT-W7: ask him with the picture, not in words. In words it is a joke about snot; in the picture it is a very big face that is sorry.)
 3. Sideways the shaft is a narrow strip with dark on both sides. More wall, or a look out into the garden? For the art, not for the page.
 
 ## Pieces (ENG-W6LEAF has the list and has said none is too big)
