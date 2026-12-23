@@ -229,7 +229,7 @@ function stilts(r: ClawRoot): Pic {
 
 /** upright wood growing out of the root, x0 to x1: `kind` a stump broken off at y0; a trunk's foot; or a length of trunk that follows on itself */
 const RUN = 340;
-interface Upright { x0: number; x1: number; up: number }
+interface Upright { x0: number; x1: number; up: number; broken?: true }
 const uprights = (r: ClawRoot): Upright[] => [...(r.trunk ? [{ ...r.trunk, up: Infinity }] : []), ...(r.stumps ?? [])];
 /** how far its foot runs out into the root on side d: about its own width, short of the root's end, and of the next tree's foot */
 const reach = (r: ClawRoot, q: Upright, d: -1 | 1): number => {
@@ -318,7 +318,7 @@ class ClawRootPiece implements StagePiece {
         { x0: r.x0 - 130, x1: r.x1 + 130, y0: r.y - (r.grown?.length ? 120 : 0), y1: low + (r.grown?.length ? 110 : 0), make: () => paint(r), pic: null },
         ...uprights(r).flatMap((q, n) => {
           const L = reach(r, q, -1) + PAD, R = reach(r, q, 1) + PAD;
-          if (q.up <= TREE_TALL) return [{ x0: q.x0 - L, x1: q.x1 + R, y0: r.y - q.up - PAD, y1: r.y + r.thick + 16, make: () => upright(r, q, r.y - q.up, r.y, 'stump', n), pic: null }];
+          if (q.up <= TREE_TALL || q.broken) return [{ x0: q.x0 - L, x1: q.x1 + R, y0: r.y - q.up - PAD, y1: r.y + r.thick + 16, make: () => upright(r, q, r.y - q.up, r.y, 'stump', n), pic: null }];
           return [
             { x0: q.x0, x1: q.x1, y0: r.y - q.up > TREE_TOP ? r.y - q.up - 12 : -Infinity, y1: foot, run: foot, behind: r.y - q.up > TREE_TOP, make: () => upright(r, q, foot - RUN, foot, 'run', n), pic: null },
             { x0: q.x0 - L, x1: q.x1 + R, y0: foot, y1: r.y + r.thick + 16, make: () => upright(r, q, foot, r.y, 'foot', n), pic: null },
