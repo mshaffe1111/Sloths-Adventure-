@@ -88,6 +88,7 @@ import { wantMomentNames, type WantLaid } from '../wantPlay.ts';
 import type { PatienceSpot } from '../patience.ts';
 import { paradeFaults, type HallRow, type ParadeRow } from '../parade.ts';
 import { friendPlatforms, friendsFaults, type FriendsLaid, type FriendsRow } from '../friends.ts';
+import { courtFaults, courtMoments, layCourt, type CourtLaid, type CourtRow } from '../courtWall.ts'; // (ENG-W6MUD)
 import { layPicture, type PictureLaid, type PictureRow } from '../pieces/picturePiece.ts';
 import { faceFaults, layFace, type FaceLaid, type FaceRow } from '../faceStone.ts';
 import type { Pool, Waterfall } from '../waterfalls.ts';
@@ -330,6 +331,7 @@ export interface GiantNext extends Pick<GaitDef, 'from' | 'to' | 'far' | 'band' 
  * here: its own function, from its own file. (The wants' names come from the level's want rows, beside these.)
  */
 const MOMENT_NAMERS: ReadonlyArray<(beats: readonly Beat[]) => readonly string[]> = [
+  (beats) => courtMoments(beats.flatMap((b) => b.courts ?? [])), // a court's chairs are all out: 'court:<id>:out' (courtWall.ts, ENG-W6MUD)
   (beats) => rudeMomentNames(beats.map(longCloths)), // a pulled tug, a cup put away, a flower standing up, the note (w5RudeLay.ts, ENG-W5G)
   webMomentNames, // the musical web: 'pads:<id>:heard', 'pads:<id>:crossed', 'silk:<id>', 'bell', 'bow' (w5Pads.ts)
   (beats) => knotMomentNames(beats), // Dot's knots
@@ -760,6 +762,9 @@ export interface Beat extends Omit<FeastBeat, 'cloths'>, Omit<RudeBeat, 'cloths'
   /** CARVED WALLS he goes into and plays (pieces/picturePiece.ts PictureRow): one row is a wall, its picture (pictures/kinds.ts) and the real
    *  stone that falls when it is done */
   pictures?: PictureRow[];
+  /** THE COURT'S WALL (courtWall.ts, ENG-W6MUD): five by five blocks behind him, and the chairs he filled in a carving slide out of it as a stair, in his order.
+   *  Its doorstep and what its last sill leads to are the beat's own floors; its seats and sills are laid here. Checked: courtFaults */
+  courts?: CourtRow[];
   /** CLIMBABLE NETS (net.ts, ENG-45A; 4-5): a surface held anywhere and climbed any way (direct/netLay.ts withNets) */
   nets?: import('./netLay.ts').NetRow[];
   /** DOT'S KNOTS that free a net of this beat tied up out of reach (w4Kit.ts DotKnot; netLay.ts KnotRow) */
@@ -1116,7 +1121,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const kinds = new Set<string>();
   const wantRows: Array<WantLaid & { beat: string }> = [];
   const parades: ParadeRow[] = [], halls: HallRow[] = [];
-  const friendRows: Array<FriendsRow & { beat: string }> = [], friends: FriendsLaid[] = [], pictures: PictureLaid[] = [], faces: FaceLaid[] = [], faceIds = new Map<string, number>();
+  const friendRows: Array<FriendsRow & { beat: string }> = [], friends: FriendsLaid[] = [], pictures: PictureLaid[] = [], courts: CourtLaid[] = [] /* (ENG-W6MUD) */, faces: FaceLaid[] = [], faceIds = new Map<string, number>();
   const threads: Thread[] = [], fuses: Fuse[] = [], eyes: EyePair[] = [];
   const frogLines: FrogLine[] = [], walkers: BeatScript[] = [];
   const lianas: Vine[] = [], pods: PodColumn[] = [], caps: Platform[] = [], ledges: ListeningLedge[] = [], checked: CheckedLedge[] = [];
@@ -1533,6 +1538,11 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     // (ENG-SWIM: open water, and the petals along a swim, laid where the row puts them)
     rings.push(...(b.rings ?? [])); // (ENG-W6A)
     // [ENG-W6LIGHTS]
+    for (const q of b.courts ?? []) { // (ENG-W6MUD)
+      const bad = courtFaults(q, platforms.filter((p) => p.type === 'solid' && !p.broken), L.beats.flatMap((k) => k.courts ?? []));
+      if (bad.length) throw new Error(`direct level ${config.id}: beat '${b.name}': ${bad.join('; ')}`);
+      courts.push(layCourt(q, (p) => { const pl = { id: pid++, ...p } as Platform; platforms.push(pl); return pl; }));
+    }
     if (b.dug) {
       const h = b.dug, bad = dugFaults(h);
       if (dug) bad.push('two dug halls: one on a level');
@@ -2060,6 +2070,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     ...(rings.length ? { ringsUp: rings } : {}), // (ENG-W6A)
     ...(fireflies.length ? { fireflies } : {}), // (ENG-W6LIGHTS)
     ...(dug ? { dug } : {}), // (ENG-W6LIGHTS)
+    ...(courts.length ? { courts } : {}), // (ENG-W6MUD)
     ...(L.dotAway ? { dotAway: true as const } : {}), // (ENG-W6LIGHTS)
     ...(lunch.length ? { lunch } : {}), ...(sitters.length ? { sitters } : {}), // (ENG-W6BASKET)
     ...(theV.length ? { theV } : {}), // (ENG-W6A)

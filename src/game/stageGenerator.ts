@@ -261,6 +261,8 @@ export interface GeneratedStage {
   faces?: import('./faceStone.ts').FaceLaid[];
   /** the laid carved walls he can go into (pieces/picturePiece.ts; direct/lay.ts Beat.pictures) */
   pictures?: import('./pieces/picturePiece.ts').PictureLaid[];
+  /** the court's walls: chairs that slide out in the order he filled them (courtWall.ts; direct/lay.ts Beat.courts; pieces/courtPiece.ts; ENG-W6MUD) */
+  courts?: import('./courtWall.ts').CourtLaid[];
   /** a gray toy: drawn flat, with no paint (pieces/grayPiece.ts) */
   gray?: true;
   /** the laid amber eye pairs (eyes.ts; scenery far back, run by pieces/eyesPiece.ts) */

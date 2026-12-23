@@ -17,7 +17,7 @@ import { generateAllLevels } from './worldsData.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { withFixtureConfig } from './realPlay.ts';
 import { TIDE_TOYS } from './direct/tideHarness.ts';
-import { PACE, paceFaults, paceOf, quietOf, type Pace } from '../../tools/inspect/wayPace.ts';
+import { PACE, paceFaults, paceOf, quietOf, watched, type Pace } from '../../tools/inspect/wayPace.ts';
 
 const ALL = generateAllLevels().filter((l) => !l.secret), MINE = ALL.filter((l) => l.worldIndex >= 6 && DIRECT_LEVELS[l.id]), SETTINGS = ['normal', 'easy'] as const;
 
@@ -66,4 +66,9 @@ test('planted: what is counted: 4.1 s of nothing is red and 3.9 is not; many sho
   assert.deepEqual([paceFaults(pace(Array(9).fill(3)), 'normal').length, paceFaults(pace(Array(8).fill(3)), 'normal').length], [1, 0]);
   assert.equal(paceFaults(pace([], { end: 'cap' }), 'normal').length, 1);
   assert.equal(paceFaults(pace([], { time: PACE.least - 1 }), 'normal').length, 1);
+});
+
+test('planted: holding still while the ears are up is doing; the walk before them, the free time after and another place are not', () => {
+  const at = (phase: string, x: number, more: object = {}, clock = NaN) => watched([{ kind: 'basket', rows: [{ row: { x0: 100, x1: 900, ...more }, phase, clock }] } as never], x);
+  assert.deepEqual([at('ears', 500), at('look', 500), at('free', 500), at('look', 950), at('free', 500, { sweep: {} }, 1), at('free', 500, { sweep: {} })], [true, true, false, false, true, false]);
 });

@@ -77,6 +77,7 @@ import { LOOK_DOWN_PIECE } from './lookDownPiece.ts';
 import { FACE_PIECE } from './facePiece.ts';
 import { GRAY_PIECE } from './grayPiece.ts';
 import { PICTURE_PIECE } from './picturePiece.ts';
+import { COURT_PIECE } from './courtPiece.ts'; // (ENG-W6MUD)
 
 /** every kind of runtime piece, in the order they step and draw. (The walking giant stands before everything that moves on its beat:
  *  the thread and the frog line read this step's footfall, and a beat script on another name steps beside it. The ledges' glow comes after
@@ -87,6 +88,7 @@ PIECE_KINDS.push(STROKE_PIECE); // (ENG-W6STROKE)
 PIECE_KINDS.push(LOOK_ALONG_PIECE, TURN_PIECE, TANK_PIECE, TIDE_PIECE); // [ENG-W6TIDE] (after the open water, which the tide moves)
 PIECE_KINDS.push(FOOTPRINTS_PIECE, MUD_PIECE, DOT_PLACE_PIECE, JACKFRUIT_PIECE, BELL_PIECE); // (ENG-W6MUD: Dot after what he digs and what is a danger this step)
 PIECE_KINDS.unshift(GRAY_PIECE); // (a gray toy's backdrop lies under every other piece: ENG-W7FACE)
+PIECE_KINDS.push(COURT_PIECE); // (behind the carving that hangs beside it: ENG-W6MUD)
 PIECE_KINDS.push(FACE_PIECE, PICTURE_PIECE); // (World 7: ENG-W7FACE)
 
 /** the stage's pieces: each kind its data lays, in the registry's order */
