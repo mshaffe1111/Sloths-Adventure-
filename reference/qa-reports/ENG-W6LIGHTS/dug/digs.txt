@@ -1,4 +1,10 @@
+a dug hall held by hand, 849e086e2:
 dugDigs 1-600: 600 halls played, 1494 roads, 12855 steps of the edge, 678 let go; 0 RED; longest there and back 65 s of play
 dugDigs 1201-1800: 600 halls played, 1488 roads, 12689 steps of the edge, 686 let go; 0 RED; longest there and back 60 s of play
 dugDigs 1801-2400: 600 halls played, 1546 roads, 12984 steps of the edge, 741 let go; 0 RED; longest there and back 59 s of play
 dugDigs 601-1200: 600 halls played, 1490 roads, 13241 steps of the edge, 743 let go; 0 RED; longest there and back 62 s of play
+a hall that falls, both settings, touch:
+dugDigs 1-75 falling: 150 halls, 0 RED; 54 thin bays gone under him, 154 plans, 0 refused (no road to that door), 11 hearts, longest to the door 30 s
+dugDigs 151-225 falling: 150 halls, 0 RED; 164 thin bays gone under him, 150 plans, 0 refused (no road to that door), 15 hearts, longest to the door 65 s
+dugDigs 226-300 falling: 150 halls, 0 RED; 42 thin bays gone under him, 152 plans, 0 refused (no road to that door), 7 hearts, longest to the door 57 s
+dugDigs 76-150 falling: 150 halls, 0 RED; 90 thin bays gone under him, 154 plans, 0 refused (no road to that door), 14 hearts, longest to the door 33 s

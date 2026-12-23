@@ -28,13 +28,14 @@ export const DUG = {
 } as const;
 
 /** a dig laid as a hall: `x0` its left side, `y` its floor (the top of row 1), rows of '.' dug and '#' rock. Row 0 is the hall's own air, all of it open */
-export interface DugHall { x0: number; y: number; rows: readonly string[]; falls?: DugFalls; /** a hall that falls: the stage's blocks it may use, by id (laid with it) */ blocks?: readonly number[] }
+export interface DugHall { x0: number; y: number; rows: readonly string[]; falls?: DugFalls; /** a hall that falls: the stage's blocks it may use, by id (laid with it) */ blocks?: readonly number[]; /** the row whose way out is open through its right side (DugFalls.door), once it has fallen */ out?: number }
 /** a hall that still stands, `cols` across and `deep` rows under its air */
 export const wholeHall = (cols: number, deep: number): string[] => ['.'.repeat(cols), ...Array.from({ length: deep }, () => '#'.repeat(cols))];
 /**
  * THE HALL THAT FALLS WHERE HE DUG (7-6, the same page): it stands whole till he steps out on the sill; then all holds still for a breath, and every square he dug falls out at
  * once. `squares`, [column, row] in his order; `rock`, what the picture would not let him dig. A floor square of plain earth with a hollow right under it is THIN: it cracks,
- * and goes a breath after he treads on it; what `stands` on a bay goes with it. The floor under the sill is rock always. `door`: the square whose wall has the way on
+ * and goes a breath after he treads on it; what `stands` on a bay goes with it. The floor under the sill is rock always. `door`: the square the way on begins in: as the hall falls a low
+ * way opens from it through whatever is left of the hall to its right, and out at that height
  */
 export interface DugFalls { squares: ReadonlyArray<readonly [number, number]>; rock?: ReadonlyArray<readonly [number, number]>; door: { c: number; r: number }; stands?: ReadonlyArray<DugStand | null> }
 export type DugStand = 'petal' | 'heart';
@@ -47,24 +48,28 @@ export const FALLS = {
   go: 2, hold: 0.35, back: 0.5,
   /** a square's fall, till it is gone (s) */
   drop: 0.95,
-  /** he falls further than this in the hall (px, three rows): a heart, on Normal */
-  most: 3 * 140,
+  /** he falls further than this in the hall: a heart, on Normal (px: three rows, and half a row of room, for the step or the hop he went off with) */
+  most: 3.5 * 140,
 } as const;
-/** the floor squares that are thin in this hall: earth, a hollow right under, not the sill, not rock */
-export const thinOf = (h: DugHall): number[] => Array.from({ length: dugCols(h) }, (_, c) => c).filter((c) => c !== SILL && rockAt(h, c, 1) && !rockAt(h, c, 2) && !(h.falls?.rock ?? []).some(([a, b]) => a === c && b === 1));
+/** the floor squares that are thin in this hall: earth, a hollow right under, not the sill, not rock, not over the way out (its own stone holds that up) */
+export const thinOf = (h: DugHall): number[] => Array.from({ length: dugCols(h) }, (_, c) => c).filter((c) => c !== SILL && rockAt(h, c, 1) && !rockAt(h, c, 2) && !(h.out === 2 && c > h.falls!.door.c) && !(h.falls?.rock ?? []).some(([a, b]) => a === c && b === 1));
 /** the same hall with these floor squares gone */
 export const without = (h: DugHall, cols: readonly number[]): DugHall => ({ ...h, rows: h.rows.map((q, r) => (r === 1 ? [...q].map((s, c) => (cols.includes(c) ? '.' : s)).join('') : q)) });
 /** the hall as his dig leaves it, all that joins the hall; and never without a road: if there is none, the door's own column is opened down to it, and `opened` says so */
 export function fallen(h: DugHall): { hall: DugHall; opened: boolean; why: string } {
   const f = h.falls!, n = dugCols(h), make = (sq: ReadonlyArray<readonly [number, number]>) => { const g: DugHall = { ...h, rows: hallOf(sq.filter(([c, r]) => !(c === SILL && r === 1)), n, h.rows.length) }, seen = airFrom(g); return { ...g, rows: g.rows.map((q, r) => [...q].map((s, c) => (s === '.' && !seen.has(r * n + c) ? '#' : s)).join('')) }; };
-  const ok = (g: DugHall) => (rockAt(g, f.door.c, f.door.r) ? 'the door is not in his dig' : dugRoad(g, f.door) || dugRoad(without(g, thinOf(g)), f.door));
+  // (the way on: plain, not his)
+  const way = (g: DugHall): DugHall => ({ ...g, out: f.door.r, rows: g.rows.map((q, r) => (r === f.door.r ? q.slice(0, f.door.c + 1) + '.'.repeat(n - f.door.c - 1) : q)) });
+  // (what he must get to is the way OUT, before the thin floor goes and after. Not the door's own square: with thin bays gone at both sides of it, it can hang in a lump that
+  //  stands free, the way still open to him from its other end)
+  const ok = (g: DugHall) => { if (rockAt(g, f.door.c, f.door.r)) return 'the door is not in his dig'; const w = way(g), end = { c: n, r: f.door.r }; return dugRoad(w, end) || dugRoad(without(w, thinOf(w)), end); };
   const hall = make(f.squares), why = ok(hall);
-  if (!why) return { hall, opened: false, why };
-  return { hall: make([...f.squares, ...Array.from({ length: f.door.r }, (_, r) => [f.door.c, r + 1] as const)]), opened: true, why };
+  if (!why) return { hall: way(hall), opened: false, why };
+  return { hall: way(make([...f.squares, ...Array.from({ length: f.door.r }, (_, r) => [f.door.c, r + 1] as const)])), opened: true, why };
 }
 export const dugCols = (h: DugHall): number => h.rows[0].length;
 /** is square (c, r) rock? Over row 0 all is air; round the picture, at its sides and under it, all is rock */
-export const rockAt = (h: DugHall, c: number, r: number): boolean => r <= 0 ? false : r >= h.rows.length || c < 0 || c >= dugCols(h) || h.rows[r][c] !== '.';
+export const rockAt = (h: DugHall, c: number, r: number): boolean => r <= 0 ? false : r >= h.rows.length || c < 0 || (c >= dugCols(h) ? r !== h.out : h.rows[r][c] !== '.');
 export const leftOf = (h: DugHall, c: number): number => h.x0 + c * BAY.w;
 export const topOf = (h: DugHall, r: number): number => h.y + (r - 1) * BAY.h;
 export const colAt = (h: DugHall, x: number): number => Math.floor((x - h.x0) / BAY.w);
@@ -249,8 +254,8 @@ export interface DugNode { c: number; r: number; s: DugSide }
 export interface DugCan { wall: boolean; roof: boolean; inner: boolean; outer: boolean }
 const ALL: DugCan = { wall: true, roof: true, inner: true, outer: true };
 export const nodeKey = (q: DugNode): string => `${q.c},${q.r},${q.s}`;
-/** (in the hall's own row the banks at its two sides count: up out of a shaft at the picture's edge he stands on one) */
-const open = (h: DugHall, c: number, r: number) => r === 0 ? c >= -1 && c <= dugCols(h) : c >= 0 && c < dugCols(h) && r > 0 && !rockAt(h, c, r);
+/** (in the hall's own row the banks at its two sides count: up out of a shaft at the picture's edge he stands on one; so does the first of the way out) */
+const open = (h: DugHall, c: number, r: number) => r === 0 ? c >= -1 && c <= dugCols(h) : c >= 0 && c < dugCols(h) + (r === h.out ? 1 : 0) && r > 0 && !rockAt(h, c, r);
 /** the sides of square (c, r) he can be on */
 export function sidesOf(h: DugHall, c: number, r: number, can: DugCan = ALL): DugNode[] {
   const out: DugNode[] = [];

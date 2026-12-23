@@ -1510,7 +1510,11 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     if (b.dug) {
       const h = b.dug, bad = dugFaults(h);
       if (dug) bad.push('two dug halls: one on a level');
-      for (const [x, side] of [[h.x0 - 1, 'left'], [h.x0 + dugCols(h) * DUG_BAY.w + 1, 'right']] as const) if (!platforms.some((p) => p.type === 'solid' && x > p.x && x < p.x + p.width && Math.abs(p.y - h.y) < 1 && p.y + p.height >= dugTop(h, h.rows.length))) bad.push(`the dug hall: no bank at its ${side}, level with its floor (${h.y}) and as deep as the picture`);
+      // (a bank at its left; at its right one too, or, of one that falls, a floor where its way out comes through)
+      const bank = (x: number, y: number) => platforms.some((p) => p.type === 'solid' && x > p.x && x < p.x + p.width && Math.abs(p.y - y) < 1 && p.y + p.height >= dugTop(h, h.rows.length)), right = h.x0 + dugCols(h) * DUG_BAY.w + 1, foot = h.falls ? dugTop(h, h.falls.door.r + 1) : h.y;
+      if (!bank(h.x0 - 1, h.y)) bad.push(`the dug hall: no bank at its left, level with its floor (${h.y}) and as deep as the picture`);
+      if (!bank(right, foot)) bad.push(`the dug hall: no ${h.falls ? "floor at its right where the door's way comes out" : 'bank at its right, level with its floor'} (${foot}) and as deep as the picture`);
+      if (h.falls && !platforms.some((p) => p.type === 'solid' && right > p.x && right < p.x + p.width && Math.abs(p.y - h.y) < 1 && Math.abs(p.y + p.height - dugTop(h, h.falls!.door.r)) < 1)) bad.push(`the dug hall: no rock at its right over the door's way (from ${h.y} down to ${dugTop(h, h.falls.door.r)}): he would look out into the open`);
       if (bad.length) throw new Error(`direct level ${config.id}: beat '${b.name}': ${bad.join('; ')}`);
       const lays = (q: { x: number; y: number; w: number; h: number }, off?: true) => { platforms.push({ id: pid++, x: q.x, y: q.y, width: q.w, height: q.h, type: 'solid', style: 'moss_stone', art: 'hidden', ...(off ? { broken: true } : {}) } as Platform); return pid - 1; };
       lays({ x: h.x0, y: dugTop(h, h.rows.length), w: dugCols(h) * DUG_BAY.w, h: 400 });

@@ -63,7 +63,7 @@ export class DugHallPiece implements StagePiece {
     const own = ids.map((id) => this.stage.platforms.find((q) => q.id === id) as Platform);
     own.forEach((q, k) => { const b = this.blocks[k]; if (b) Object.assign(q, { x: b.x, y: b.y, width: b.w, height: b.h, broken: false }); else q.broken = true; });
   }
-  private set(rows: readonly string[]) { this.hall.rows = rows; this.lay(); }
+  private set(rows: readonly string[], out = this.hall.out) { this.hall.rows = rows; this.hall.out = out; this.lay(); }
   /** the squares that were rock and are not: they fall as pictures, each column from `when` on; and what stood on its floor with it, lost: the price of greed */
   private letFall(from: readonly string[], to: readonly string[], when: (c: number) => number) {
     from.forEach((q, r) => [...q].forEach((s, c) => { if (s === '#' && to[r][c] === '.') this.drops.push({ c, x: leftOf(this.hall, c), y: topOf(this.hall, r), at: when(c) }); }));
@@ -96,7 +96,7 @@ export class DugHallPiece implements StagePiece {
       // (each column goes as the view comes to it, and any past the door's as it stands there)
       this.letFall(h.rows, g.hall.rows, (c) => now + FALLS.go * Math.max(0.12, Math.min(1, (leftOf(h, c) - x0) / Math.max(1, x1 - x0))));
       this.his = g.hall;
-      this.set(g.hall.rows);
+      this.set(g.hall.rows, g.hall.out);
       for (const c of thinOf(this.hall)) this.thin.set(c, { t: -1, gone: false });
       this.mode = 'fall';
       host.shake(0.4); sound.playCrumble();
@@ -163,7 +163,8 @@ export class DugHallPiece implements StagePiece {
       if (rockAt(h, c, r + 1)) { ctx.moveTo(X, Y + BAY.h); ctx.lineTo(X + BAY.w, Y + BAY.h); }
       if (r > 0) { if (rockAt(h, c, r - 1)) { ctx.moveTo(X, Y); ctx.lineTo(X + BAY.w, Y); } if (rockAt(h, c - 1, r)) { ctx.moveTo(X, Y); ctx.lineTo(X, Y + BAY.h); } if (rockAt(h, c + 1, r)) { ctx.moveTo(X + BAY.w, Y); ctx.lineTo(X + BAY.w, Y + BAY.h); } }
       ctx.stroke();
-      if (r === 0) continue;
+      // (his marks, on what he dug; the way out is not his)
+      if (r === 0 || (r === h.out && c > h.falls!.door.c)) continue;
       ctx.strokeStyle = GRAY.mark; ctx.lineWidth = 3; ctx.beginPath();
       if (rockAt(h, c, r - 1)) for (let k = 0; k < 4; k++) for (let i = -1; i < 2; i++) { const x = X + 44 + k * 78 + i * 8; ctx.moveTo(x, Y - 6); ctx.lineTo(x + 5, Y - 24 - (i ? 0 : 5)); }
       for (const d of [-1, 1]) if (rockAt(h, c + d, r)) { const x = d < 0 ? X : X + BAY.w; for (let k = 0; k < 2; k++) for (let i = -1; i < 2; i++) { const y = Y + 38 + k * 64 + i * 8; ctx.moveTo(x + d * 6, y); ctx.lineTo(x + d * (24 + (i ? 0 : 5)), y + 5); } }
@@ -211,13 +212,13 @@ export class DugHallPiece implements StagePiece {
       ctx.stroke();
     }
   }
-  /** the low door, in the wall of its square: seen once the hall has fallen */
+  /** the low way out, from the door's square on: a stone lintel where it begins, seen once the hall has fallen */
   private drawDoor(ctx: CanvasRenderingContext2D) {
     const h = this.hall, d = h.falls?.door;
-    if (!d || rockAt(h, d.c, d.r)) return;
-    const x = leftOf(h, d.c) + BAY.w - 92, y = topOf(h, d.r + 1);
-    ctx.fillStyle = GRAY.line; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y - 66); ctx.quadraticCurveTo(x + 36, y - 118, x + 72, y - 66); ctx.lineTo(x + 72, y); ctx.fill();
-    ctx.fillStyle = GRAY.door; ctx.beginPath(); ctx.moveTo(x + 8, y); ctx.lineTo(x + 8, y - 62); ctx.quadraticCurveTo(x + 36, y - 104, x + 64, y - 62); ctx.lineTo(x + 64, y); ctx.fill();
+    if (!d || h.out === undefined || this.drops.some((q) => q.c >= d.c && q.at > this.now)) return;
+    const x = leftOf(h, d.c + 1), y = topOf(h, d.r), n = leftOf(h, dugCols(h));
+    if (n > x) { ctx.fillStyle = GRAY.door; ctx.fillRect(x, y, n - x, BAY.h); }
+    ctx.fillStyle = GRAY.line; ctx.fillRect(x - 30, y, 60, 18); ctx.fillRect(x - 20, y + 18, 40, 8); // (its lintel alone: a post stood in it like a gate that is shut)
   }
 }
 export const DUG_HALL_PIECE: PieceKind = { id: 'dugHall', start: (stage: GeneratedStage, host) => (stage.dug ? new DugHallPiece(stage, host.easy) : null) };
