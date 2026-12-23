@@ -9748,7 +9748,7 @@ export class GameEngine {
     // (ENG-LIGHT: on World 5's direct levels, what is painted behind an open drop sinks into mist)
     const lightNow = gapLight(this.currentStage, this.w5?.lightDrawn);
     setWaterSinks(lightNow && this.w5?.lightView ? deepTone(lightNow) : null);
-    if (lightNow) drawGapMist(ctx, this.platforms, dropFloor(this.currentStage), { x0: this.camera.x - 20, x1: this.camera.x + vw + 20, y0: this.camera.y, y1: this.camera.y + vh + 20 }, lightNow, heroMid(this.player), this.gameTime, this.w5?.webSpans);
+    if (lightNow) drawGapMist(ctx, this.platforms, dropFloor(this.currentStage), { x0: this.camera.x - 20, x1: this.camera.x + vw + 20, y0: this.camera.y, y1: this.camera.y + vh + 20 }, lightNow, heroMid(this.player), this.gameTime, this.w5?.webSpans, this.currentStage.boughMist);
     this.drawWaterAndFlags(ctx, world);
     // 6-8: the root wall and the hides and arches behind the climb
     if (this.proto?.stilt) drawStiltDecor(ctx, this.proto.stilt, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth, y0: this.camera.y, y1: this.camera.y + this.camera.viewportHeight });

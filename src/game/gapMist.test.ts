@@ -4,7 +4,7 @@
 import './headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { deepTone, drawGapMist, dropFloor, GAP_MIST, gapLight, LOW, mistAt, mistDark, mistEdge, mistLine, openDrops } from './w5GapMist.ts';
+import { BOUGHS, boughWays, deepTone, drawGapMist, dropFloor, GAP_MIST, gapLight, LOW, mistAt, mistDark, mistEdge, mistLine, openDrops } from './w5GapMist.ts';
 import { MOOD_LOOK } from './w5LightLook.ts';
 import { layDirect } from './direct/lay.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
@@ -188,4 +188,29 @@ test("whose light: the row's; a direct level with none, its number's; a live sta
   assert.deepEqual([at('5-3', true)!.a, at('5-5', true)!.a, at('5-8', true)!.a], ['gold', 'dusk', 'evening']);
   assert.equal(at('5-3'), null);
   assert.equal(at('4-8', true), null);
+});
+
+// ── boughs high over a drop (the lead and DIRECT-55, 12-23, 5-5: the painted bank ran on behind them at the height of their tops, like ground) ──
+test('where the way over a drop hangs high over its lips, the mist lies at the boughs from the first to the last; a level asks for it', () => {
+  const thin = (x: number, w: number, y: number, extra: Partial<Platform> = {}): Platform => bank(x, w, y, { height: 24, ...extra });
+  const all = [bank(0, 1000, 1180), thin(1000, 210, 908), thin(1650, 240, 908, { type: 'fragile' }), thin(2350, 340, 948), bank(2800, 600, 1118)];
+  const [g] = openDrops(all, 1400), ways = boughWays(g, all);
+  assert.equal(ways.length, 1);
+  const { line, fl, fr } = ways[0];
+  for (const [x, y] of [[1000, 908], [1210, 908], [1650, 908], [1890, 908], [2350, 948], [2690, 948]]) assert.ok(line.some((q) => q[0] === x && q[1] === y), `at the bough's top, ${x}`);
+  assert.ok(line[line.length - 1][0] === 2800 + BOUGHS.fade && fl && fr, 'on over the last hop, and thin before it is over the pot');
+  // (a higher lip hides its end; boughs about level with the lips, or under a web, or one alone far up, change nothing)
+  assert.equal(boughWays(openDrops([bank(0, 1000, 880), ...all.slice(1)], 1400)[0], [bank(0, 1000, 880), thin(1100, 200, 908), ...all.slice(2)])[0].fl, false);
+  assert.deepEqual(boughWays(g, [all[0], thin(1300, 200, 1140), all[4]]), []);
+  assert.deepEqual(boughWays(g, all, [{ x0: 900, x1: 2900 }]), []);
+  assert.deepEqual(boughWays(g, [all[0], thin(1300, 200, 500), all[4]]), []);
+  // (drawn: over every gap between two boughs something lies from just under their tops; without the level's word, only down at the lips)
+  const tops = (on: boolean) => {
+    const got: number[][] = [];
+    const ctx = { imageSmoothingQuality: 'high', globalAlpha: 1, save() {}, restore() {}, transform() {}, getTransform: () => ({ a: 1, e: 0 }), drawImage: (pic: { width: number }, ...n: number[]) => { if (pic.width === 192) got.push([n[4], n[5], n[4] + n[6]]); } } as unknown as CanvasRenderingContext2D;
+    drawGapMist(ctx, all.map((q) => ({ ...q })), 1400, { x0: 900, x1: 2900, y0: 500, y1: 1500 }, { a: 'dusk', b: 'dusk', k: 0 }, 1100, 0, undefined, on);
+    return (x: number) => Math.min(...got.filter((q) => q[0] <= x && q[2] >= x).map((q) => q[1]));
+  };
+  assert.equal(tops(true)(1400), 908);
+  assert.ok(tops(false)(1400) >= 1100);
 });
