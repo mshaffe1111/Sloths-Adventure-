@@ -111,7 +111,7 @@ export function pairLayout(gap: number, drop: number): DirectLayout {
   const v = x0 + 60, root = v + gap + 60;
   return { width: x1 + 900, height: 1400, spawn: { x: 170, floor: LAND }, exit: { x: x1 + 500, floor: LAND }, beats: [{ name: 'a pair', x0: 0, x1: x1 + 900,
     floors: [{ x0: 0, x1: x0 - 120, y: LAND }, { x0: x0 - 120, x1: x0, y: 720 }, { x0, x1, y: TOP + 260 }, { x0: x1, x1: x1 + 900, y: LAND }], flags: [{ x: 400, floor: LAND }],
-    water: [{ kind: 'gray', x0, x1, y: TOP, bed: TOP + 260, roots: [{ x0: root, x1: root + 160, up: 22 }] }], roofLeaves: [leaf(v, foot, Math.min(root + 80, v + gap / 2 + r)), leaf(v + gap, foot + drop, root + 80)] }] };
+    water: [{ kind: 'gray', x0, x1, y: TOP, bed: TOP + 260, roots: [{ x0: root, x1: root + 160, up: 22 }] }], roofLeaves: [leaf(v, foot, Math.min(root + 80, v + gap / 2 + r)), { ...leaf(v + gap, foot + drop, root + 80), fresh: true }] }] };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

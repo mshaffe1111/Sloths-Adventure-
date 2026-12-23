@@ -260,7 +260,7 @@ test('hanging, the vine he goes to next is asked into the picture; as he first f
 });
 
 test('the rows: every bad one throws, in words; the toys are right on both settings', () => {
-  type R = { vine: { x: number; top: number; foot: number }; light: { x: number; r: number; last?: number }; kind: RoofLeafRow['kind']; id?: string; shuts?: number; pull?: RoofLeafRow['pull'] };
+  type R = { vine: { x: number; top: number; foot: number }; light: { x: number; r: number; last?: number }; kind: RoofLeafRow['kind']; id?: string; fresh?: true; shuts?: number; pull?: RoofLeafRow['pull'] };
   const build = (f: (r: R, L: DirectLayout, d: InDark[]) => void, s: Setting = 'normal') => {
     const r: R = { vine: { x: 560, top: 400, foot: 680 }, light: { x: 860, r: 240 }, kind: 'heavy' }, d: InDark[] = [];
     const L: DirectLayout = { width: 3000, height: 1300, spawn: { x: 100, floor: 770 }, exit: { x: 2800, floor: 770 }, beats: [{ name: 'a', x0: 0, x1: 3000, floors: [{ x0: 0, x1: 640, y: 770 }, { x0: 640, x1: 1240, y: 1050 }, { x0: 1240, x1: 3000, y: 770 }], water: [{ kind: 'gray', x0: 640, x1: 1240, y: 784, bed: 1050 }], roofLeaves: [r], inDark: d }] };
@@ -288,6 +288,7 @@ test('the rows: every bad one throws, in words; the toys are right on both setti
     [/nobody is called 'whale'/, (r) => { r.kind = 'stuck'; r.pull = ['heron', 'whale' as never]; }],
     [/they who pull have nowhere to stand: a root or a bank behind its vine, from x 540 to 704/, (r) => { r.kind = 'stuck'; r.vine.x = 760; r.vine.foot = 690; r.pull = ['heron', 'turtle']; }],
     [/cannot swim out of the gray in time/, (r, L) => { wide(L); r.vine.x = 700; r.light.x = 760; r.light.r = 700; r.light.last = 1400; }],
+    [/he cannot fly to its vine from the one before it, at x 700: 500 px apart and its foot 10 px lower/, (r, L) => { wide(L); L.beats[0].water![0] = { ...L.beats[0].water![0], roots: [{ x0: 1130, x1: 1290, up: 22 }] }; r.vine.x = 700; r.light = { x: 900, r: 260, last: 1160 }; L.beats[0].roofLeaves!.push({ kind: 'light', vine: { x: 1200, top: 400, foot: 690 }, light: { x: 1250, r: 200 } }); }],
     [/their vines are under 150 px apart/, (r, L) => L.beats[0].roofLeaves!.push({ ...r, vine: { ...r.vine, x: 640 } })],
     [/two roof leaves are called 'a'/, (r, L) => { r.id = 'a'; L.beats[0].roofLeaves!.push({ ...r, vine: { ...r.vine, x: 300 } }); }],
     [/it is not said once 'roof:flew:b' has come/, (r, L) => { r.id = 'a'; L.beats[0].says = [{ x: 100, text: 'Flick!', unless: 'roof:flew:b' }]; }],
@@ -296,6 +297,8 @@ test('the rows: every bad one throws, in words; the toys are right on both setti
     [/somebody in the dark at x 860: nobody is called 'whale'/, (_r, _L, d) => d.push({ who: 'whale' as never, x: 860, y: 770 })],
   ];
   for (const [words, f] of bad) assert.throws(build(f), words);
+  // (the same two, the far one taken from its own root: the level says so, and it is laid)
+  assert.doesNotThrow(build((r, L) => { wide(L); L.beats[0].water![0] = { ...L.beats[0].water![0], roots: [{ x0: 1130, x1: 1290, up: 22 }] }; r.vine.x = 700; r.light = { x: 900, r: 260, last: 1160 }; L.beats[0].roofLeaves!.push({ kind: 'light', fresh: true, vine: { x: 1200, top: 400, foot: 690 }, light: { x: 1250, r: 200 } }); }));
   for (const [id, lay] of [[ROOF_TOY, roofToyLayout], [PULL_TOY, pullToyLayout]] as const) for (const s of BOTH) { setDifficulty(s); assert.deepEqual(validateStage(layDirect(threadFixtureLevel(id), lay(s), s)).errors, [], `${id} ${s}`); }
   assert.ok(Object.values(LEAF_WORDS).length);
 });

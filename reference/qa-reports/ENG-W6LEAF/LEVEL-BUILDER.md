@@ -14,6 +14,8 @@ inDark: [{ who: 'turtle', x: 4600, y: 762 }],
 | `light` | on gray water: its middle, half its width; `last`, where the last of it lies | `r` 100 or more; a way out within 147 px of its edge |
 | `kind` | `'light'` stays open. `'heavy'` shuts once he lets go. `'stuck'` is the pull together, one a level | |
 | `shuts` | heavy only, seconds to shut | 2.4 to 6; unset 3.2. Easy takes 1.4 times as long by itself |
+| `id` | a name, for a line about this one leaf | |
+| `fresh` | `true`: he takes it from the wood under it, never from the vine before it | |
 | `pull` | stuck only: who comes, in order; the last one pulls it open | 2 to 6 of `firefly`, `heron`, `turtle`, `calf`, `manatee` |
 
 - **You do not write the light on the water row.** The leaf lays it there itself. The gray needs a bed and banks or roots he can climb, as any lit gray does.
@@ -37,7 +39,7 @@ How far apart two vines may hang, by how much lower the next one's foot is (Norm
 - Inside that, in 100: a sure hand 99, an ordinary one 93 to 97, a child 81 to 93. Past it, 1 to 3, 8 to 17, 10 to 18. **A cliff, not a slope**, 40 px wide. Easy reaches 15 to 20 px further.
 - Rough: read by the shared hand (1.1) in the real engine, 100 leaps a cell; its habits are guesses. A blank was not reached.
 - So 6-9's wide gap at 440 px needs the next foot 80 px lower. 480 px at 60 lower is refused.
-- **The refusal stands only where nothing else takes him there.** With a root under the next vine the row is let through, for he can jump up from the root.
+- **Refused even with a root under the next vine**: he sees a vine and flies for it. If he is meant to take it from the root, say so on its row: `fresh: true`. Then nothing may lead him to fly there.
 - The next vine is always in the picture before he lets go: the view eases wider for it. Two on: only held sideways.
 - To read your own: `npx tsx tools/difficulty/leafHand.ts <toy> [--setting easy] [--chain]`, or `--sweep` for the table.
 
@@ -55,7 +57,7 @@ Lay the row that exists already: `dark: [{ x0, x1, floor }]`. The leaf sets how 
 
 ## Lines
 - A line laid within 700 px before a vine goes as he first flies off that vine.
-- One may wait on `on: 'roof:open'`, `'roof:shut'`, `'roof:stuck'` or `'roof:noon'`: each comes once.
+- One may wait on `on: 'roof:open'`, `'roof:flew'`, `'roof:shut'`, `'roof:stuck'` or `'roof:noon'`, or be over with it: `unless: 'roof:flew'`. Each comes once a play. Of one leaf by its `id`: `'roof:flew:first'`.
 
 ## Never
 - A light on the water row with an id beginning `roof:`.

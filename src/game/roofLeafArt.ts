@@ -70,7 +70,9 @@ const HOLE_Y = 130;
 const PAINT: Record<RoofFrame, (g: G, w: number, h: number, i: number) => void> = {
   bigLeaf(g, w, h) { leaf(g, 6, h / 2, w - 12, h * 0.8, 0, '#3b6b3c', '#86ac62', 4); },
   canopy(g, w, h) {
-    g.fillStyle = '#12241a'; g.fillRect(0, 0, w, h - 170);
+    g.fillStyle = '#12241a'; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, h - 126); // (no sky between the leaves; its foot in soft bumps, the same at both sides)
+    for (let k = 0; k < 10; k++) g.quadraticCurveTo(((k + 0.5) / 10) * w, h - (k % 2 ? 66 : 84), ((k + 1) / 10) * w, h - 126);
+    g.lineTo(w, 0); g.closePath(); g.fill();
     // (leaf over leaf, each drawn again one width to either side so that it repeats with no join; the lowest hang ragged)
     const cols = ['#15291d', '#1a3222', '#1f3b28', '#183021', '#234430'];
     let r = 7; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647;

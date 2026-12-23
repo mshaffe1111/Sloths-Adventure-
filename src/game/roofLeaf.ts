@@ -32,6 +32,8 @@ export interface RoofLeafRow {
   kind: LeafKind;
   /** its name, for a line about this one leaf (ROOF_MOMENTS) */
   id?: string;
+  /** he does not come to it from the vine before it, but from the wood under it: that leap is then not checked, and nobody may be led to try it */
+  fresh?: true;
   /** heavy: how long it takes to shut (s, Normal; Easy ROOF.easy times that). Unset: ROOF.shuts */
   shuts?: number;
   /** stuck: who comes to pull, in order. The last one pulls it open */
@@ -189,6 +191,9 @@ export function roofFaults(leaves: readonly RoofLeaf[], sits: readonly InDark[],
     // (somewhere to take it from: a floor a jump under its foot, or the vine before it)
     const from = solid.some((p) => { const d = Math.max(0, p.x - x, x - p.x - p.width); return d < 190 && p.y - foot - 30 < (d < 60 ? DOUBLE_RISE : JUMP_RISE) - 12 && p.y > top; });
     if (!from && !line.some((a) => a !== r && catches(a, r, true))) bad.push(`${name}: he can take its vine from no floor and from no other leaf's vine`);
+    // (the vine before it over the same water, its light toward this one: he will fly from that to this, whatever wood lies under it)
+    const way = (a: RoofLeafRow) => (a.light.x < a.vine.x ? -1 : 1), before = r.fresh ? undefined : leaves.filter((a) => a !== r && a.light.x > w.x0 && a.light.x < w.x1 && (x - a.vine.x) * way(a) > 0).sort((a, b) => Math.abs(x - a.vine.x) - Math.abs(x - b.vine.x))[0];
+    if (before && !catches(before, r, true)) bad.push(`${name}: he cannot fly to its vine from the one before it, at x ${before.vine.x}: ${Math.abs(x - before.vine.x)} px apart and its foot ${foot - before.vine.foot} px lower. Nearer, or lower (LEVEL-BUILDER.md, the table); or fresh: true, if he takes it from the wood under it`);
     if (r.kind !== 'stuck' && r.pull) bad.push(`${name}: only a leaf that sticks has anybody to pull it`);
     if (r.kind === 'stuck' && !(r.pull && r.pull.length >= 2 && r.pull.length <= 6)) bad.push(`${name}: a leaf that sticks needs 2 to 6 to pull it: with one it is no help, with more he waits too long`);
     for (const who of r.pull ?? []) if (!WHO.includes(who)) bad.push(`${name}: nobody is called '${who}' (${WHO.join(', ')})`);
