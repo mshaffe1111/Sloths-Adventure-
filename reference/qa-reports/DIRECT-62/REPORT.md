@@ -17,7 +17,7 @@ c866a7f2f8212178107e264b5309133e03984d7b, on World 6's third push 9c329d67d plus
 And he gave it only to one who landed within 60 px of the lip: 30 plays of 36, now all (`gives.near`, ENG-W6A's).
 
 ## What it is
-`src/game/direct/level62.ts`, ten beats, about 20,300 px, heights written as px over the water. Test: `src/game/directLevel62.test.ts`. Stills: `tools/engine/d62shoot.mjs` (stands him
+`src/game/direct/level62.ts`, ten beats, 20,068 px, heights written as px over the water. Test: `src/game/directLevel62.test.ts`. Stills: `tools/engine/d62shoot.mjs` (stands him
 anywhere, waits for the V to ring, reach or give). Words: `dotLinesData.ts`, `say.6-2.*`, one row each. Its goal is a sprint now, no longer stealth. The letter (`w6_note`) lies on the last
 bank until 6-7 ships.
 
