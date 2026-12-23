@@ -321,16 +321,16 @@ test('nobody who does the right thing waits long: a breathing pot rests 1.2 s at
   }
 });
 
-test('nothing floats: every thin bough hangs on silk, or is grown out of the bare tree (Matt)', () => {
+test('every thin bough hangs on silk, as in 5-4 and 5-8, or is grown out of the bare tree', () => {
   for (const s of SETTINGS) {
     const thin = all(s, 'floors').filter((f) => f.thin), trunk = all(s, 'climbs').map((c) => c.x);
     assert.ok(thin.length > 15, s);
-    for (const f of thin) assert.ok(f.hung || trunk.some((x) => x - f.x1 >= 0 && x - f.x1 <= 30), `${s}: the bough at ${f.x0}..${f.x1}, y ${f.y}, lies on air`);
+    for (const f of thin) assert.ok(f.hung || trunk.some((x) => x - f.x1 >= 0 && x - f.x1 <= 30), `${s}: the bough at ${f.x0}..${f.x1}, y ${f.y}, hangs on nothing`);
   }
 });
 
 test('the golden orchid\'s card: how, what he gets, then the price; and the line as he has picked it points ahead', () => {
-  assert.equal(DARE_TEACH.post, 'Duck to pick it. It wakes a sleeping stump! But this rest goes.');
+  assert.equal(DARE_TEACH.post, 'Duck to pick it. It wakes sleeping stumps! But this rest goes.');
   assert.equal(LINES_55.take, 'Brave. I hate brave. Now find a sleeping stump.');
 });
 

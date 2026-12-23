@@ -57,7 +57,7 @@ type Row = { x: number; floor: number; n: number; apart?: number };
 type Pt = { x: number; floor: number };
 const at = (x: number, floor: number): Pt => ({ x, floor });
 const bark = (x0: number, x1: number, y: number): Floor => ({ x0, x1, y, style: 'moss_stone' });
-/** a bough hung on silk from over the screen (nothing floats: Matt's rule; the lead, 12-23) */
+/** a bough hung on silk from over the screen, as 5-4's and 5-8's are */
 const bough = (x0: number, x1: number, y: number): Floor => ({ x0, x1, y, style: 'moss_stone', thin: 24, hung: true });
 /** a branch grown out of the bare tree's trunk */
 const branch = (x0: number, x1: number, y: number): Floor => ({ x0, x1, y, style: 'moss_stone', thin: 24 });
