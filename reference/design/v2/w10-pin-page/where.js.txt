@@ -1,0 +1,7 @@
+// every place on each square: where does the swing leave him? run the page's own code with a fake clock
+const {chromium}=require('playwright'),fs=require('fs');const D='/home/user/Sloths-Adventure-/reference/design/v2/w10-pin-page/',S='/tmp/claude-0/s/801783104108/scratchpad/';
+(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:390,height:844}});p.on('pageerror',e=>console.log('ERR',e.message));
+fs.writeFileSync(S+'pin.html',fs.readFileSync(D+'index.html','utf8').replace('<script>{','<script>').replace(/}<\/script>/,'</script>').replace('requestAnimationFrame(loop);\n','').replace(/draw\(\);requestAnimationFrame\(loop\)/,'draw()'));
+await p.goto('file://'+S+'pin.html');
+for(let i=0;i<3;i++){const r=await p.evaluate(i=>{const out=[];for(let v=0;v<=320;v+=40){let row='';for(let u=-320;u<=0;u+=40){reset();n=i;P.m='net';P.u=u;P.v=v;P.told=1;K[' ']=1;let s=0;while(P.m!=='swing'&&s<200){tick(1/60);s++}let k=0;while(P.m==='swing'&&k<400){tick(1/60);k++}row+=P.m==='walk'?'O':'.'}out.push(row)}K[' ']=0;return out},i);console.log('square',i+1,'(top left is the pin she pulls)\n'+r.join('\n'),(r.join('').split('O').length-1)+' of 81')}
+await b.close()})()

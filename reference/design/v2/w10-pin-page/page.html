@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hold on, she's got the pin</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#1b1f29;color:#f1eee4;font:18px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1{line-height:1.1;margin:0;font-weight:700;text-wrap:balance;font-size:clamp(32px,7vw,50px)}
+p{margin:14px 0 0;max-width:58ch}
+canvas{display:block;width:100%;height:clamp(300px,74svh,680px);touch-action:none;-webkit-user-select:none;user-select:none;cursor:pointer;outline-offset:-4px}canvas:focus:not(:focus-visible){outline:none}
+.how{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:12px max(16px,4vw);background:#12151d;font-size:16px}
+.how .go{flex:1 0 100%;margin:0;max-width:none;font-size:20px;color:#ffd98a;font-weight:700}
+button{margin-left:auto;font:700 16px/1 system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid #ffd98a;background:none;color:#ffd98a}
+.in{max-width:980px;margin:0 auto;padding:clamp(26px,5vw,52px) max(16px,4vw)}
+</style></head><body>
+<canvas id="c" tabindex="0" role="img" aria-label="A small playable picture. Pokey climbs about on a square iron net that hangs on two pins. With both thumbs down he holds on, Dot pulls one pin, and the square swings out over the drop with him on it."></canvas>
+<div class="how"><p class="go">Get to the other side.</p><span><b>One thumb:</b> drag to walk and climb</span><span><b>Both thumbs down:</b> hold on tight</span><button id="b" type="button">One thumb only: off</button></div>
+<div class="in"><h1>Hold on, she&rsquo;s got the pin</h1>
+<p>The General&rsquo;s iron net hangs in big squares, each on two pins. Dot was caught in it once. Now she takes it apart, one pin at a time, and all Pokey has to do is hold on.</p>
+<p>This is a sketch in gray shapes, not the game&rsquo;s art. Nothing is built.</p>
+<p>With a mouse, keep the button down and hold still: that is both thumbs. On the keys, the arrows climb and the space bar holds on.</p></div>
+<script>{
+@game
+const b=document.getElementById('b');b.onclick=()=>{one=one?0:1;b.textContent='One thumb only: '+(one?'on':'off');c.focus({preventScroll:true})};
+}</script></body></html>

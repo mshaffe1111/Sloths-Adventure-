@@ -1,5 +1,9 @@
 # 10-6 and 10-8 again: three ideas each (SCOUT-W7, Wed 12-23)
 
+**RULED by the lead, 1:47 PM: both stars, YES.** The two towers stay on the shelf, 10-8's as second choice. In 10-8 the General says one number, very low, once: **"Nine hundred and ninety-eight."** Dot at 10-6's first pin: **"I know this net."** 10-4's hands come first (ENG-W6LEAF has the note on forks as holds).
+
+**The swinging square can be played:** `w10-pin-page/index.html`, gray, three squares. **It changed one thing on this page.** I had the loose corner catch on the next post. Once it has caught, he can climb to wherever he likes, and then where he held on no longer matters. So nothing catches: **the square swings out and comes home, and he steps off at the far end if there is something there.** Read "click" below as the corner coming home.
+
 **Ideas, on paper.** Nobody has played any of them. One thing is worked out in numbers (the swinging net, `w10-two/pin.py`). None is a board. In all six his thumbs are his hands, his feet or his weight. The law holds in all six: **both thumbs down is always safe.** Lines marked *(draft)* are for the lead.
 
 **First, your question. Yes, Worlds 7 to 10 have used both.** Mario Bros. is 8-8, whole. Tower Toppler is 7-8, **and it is already built and live as 4-9.** So neither has to come first here, and I would build neither here. Each is worked out below anyway, as a second choice, so that you can overrule me.
@@ -20,7 +24,7 @@
 |---|---|---|
 | low, under the pin she pulls | **about 600 px across** | 1.1 s |
 | low, under the pin that stays | 260 px across **and 130 px up.** The square doesn't get all the way round, so step off at the top or be swung back | 1.1 s |
-| in the middle | 320 px across, level | 1.1 s |
+| in the middle | 320 px across, level: short, in the page's three squares | 1.1 s |
 | high, by the pin she pulls | down, nearly the height of the net | 0.8 s |
 
 - **Grows:** one square, over a wide ledge. Then over the drop. Then a ledge that only the low corner reaches, and one that only the other corner does. Then the two soldiers are standing on the net he needs. They hold on too, with their eyes shut.

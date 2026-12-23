@@ -22,7 +22,7 @@ code on this branch. For 10-10 I propose something else in round 1, as the lead 
 - **The law** below, yes. **The lightning ruling stays on top of every brief.** Skies as in fault 3. All four goal drafts. "It says for visitors. I'll bring it back.": yes.
 - **The falls counter** counts hearts and put-backs, and goes in before World 6 ships. The lead gives it to an engine builder.
 - **Too many boards,** agreed: 10-5 whole; 10-3 one minute and the big hand; 10-9 only the cleared table.
-- **10-6 and 10-8 are not good enough as they are below.** Three new ideas each: **`w10-two.md`** (rulings awaited).
+- **10-6 and 10-8 are not good enough as they are below.** **Replaced, ruled 1:47 PM** (`w10-two.md`): 10-6 is **Hold on, she's got the pin**, 10-8 is **He throws you a ladder**, with one number at the end, very low, once. Where the tables below say Amidar or Space Invaders for these two, that page wins.
 
 **THE LAW OF WORLD 10 (RULED by the lead, 12-23): holding on is always safe.** Both hands down, and nothing on this mountain can hurt him. The player must believe it completely, because the last minute of the game asks him to let go.
 
