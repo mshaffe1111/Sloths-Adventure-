@@ -54,11 +54,11 @@ export const MOOD_LOOK: Record<LightMood, MoodLook> = {
   // the last orange going, plum below it, the lamps already lit
   lamps: { wash: [[255, 140, 90, 0.1], [130, 60, 120, 0.09], [70, 30, 100, 0.18]], sun: 0, base: 'dusk', grade: 'rgba(60, 20, 70, 0.22)', bark: 'rgba(80, 28, 108, 0.6)', wood: 'rgba(90, 40, 70, 0.45)', mist: [112, 70, 114], deep: [26, 11, 22], lights: 1 },
   // the tea hour: amber low between the trees, lamps on white cloths
-  hall: { wash: [[255, 186, 104, 0.1], [255, 160, 100, 0.03], [80, 30, 50, 0.1]], sun: 0, base: 'dusk', grade: 'rgba(74, 26, 50, 0.3)', bark: 'rgba(50, 34, 84, 0.6)', wood: 'rgba(96, 56, 44, 0.42)', mist: [158, 112, 122], deep: [38, 22, 32], lights: 1 },
+  hall: { wash: [[255, 186, 104, 0.1], [255, 160, 100, 0.03], [80, 30, 50, 0.1]], sun: 0, base: 'dusk', grade: 'rgba(74, 24, 56, 0.25)', bark: 'rgba(50, 34, 84, 0.6)', wood: 'rgba(96, 56, 44, 0.42)', mist: [158, 112, 122], deep: [38, 22, 32], lights: 1 },
   // the blue hour
   evening: { wash: [[90, 120, 220, 0.1], [50, 74, 180, 0.1], [22, 32, 100, 0.28]], sun: 0, base: 'twilight', grade: 'rgba(16, 32, 98, 0.62)', bark: 'rgba(20, 35, 110, 0.55)', wood: 'rgba(0, 14, 58, 0.45)', rim: 0.85, edgeLight: 0.2, mist: [92, 102, 176], deep: [16, 18, 42], lights: 1 },
   moon: { wash: [[190, 210, 255, 0.08], [110, 130, 220, 0.08], [26, 34, 104, 0.3]], sun: 0, base: 'night', grade: 'rgba(26, 36, 96, 0.12)', bark: 'rgba(20, 40, 150, 0.55)', wood: 'rgba(0, 26, 104, 0.45)', rim: 0.8, edgeLight: 0.85, mist: [58, 82, 130], deep: [11, 16, 36], lights: 1, shafts: 1, snow: 1 },
-  // the last light: deep violet, pink flowers, candle gold at the doors
+  // the end of the night: deep violet, pink flowers, candle gold at the doors, a pale dawn low on the hills
   candles: { wash: [[255, 190, 120, 0.05], [120, 60, 170, 0.06], [36, 12, 74, 0.18]], sun: 0, base: 'twilight', grade: 'rgba(30, 10, 70, 0.08)', bark: 'rgba(52, 24, 104, 0.55)', wood: 'rgba(44, 20, 84, 0.45)', mist: [112, 74, 158], deep: [20, 9, 34], lights: 1 },
 };
 
@@ -109,6 +109,37 @@ function washOver(under: Under, mix: Mix, vw: number, vh: number): HTMLCanvasEle
   g.scale(w / vw, h / vh);
   layWash(g, mix, vw, vh);
   over = { cv, key };
+  return cv;
+}
+
+/**
+ * The two laid at the screen's own size, once: stretched from its small canvas over the whole screen it was the dearest picture of a World 5 frame
+ * (a fifth of 5-4's), and it hardly ever changes. Made only when the same light has been asked for WASH_STILL frames running, so a light that
+ * is passing over, or a view easing wider, stretches as before. Null: stretch it
+ */
+const WASH_STILL = 4;
+/** (a whole number of the screen's own pixels) */
+const whole = (v: number) => Math.abs(v - Math.round(v)) < 0.01;
+/** the view's scale when it lies square on the screen from its very corner (never while it shakes), else null */
+function square(ctx: CanvasRenderingContext2D): { x: number; y: number } | null {
+  const T = typeof ctx.getTransform === 'function' ? ctx.getTransform() : null;
+  return T && !T.b && !T.c && !T.e && !T.f ? { x: T.a, y: T.d } : null;
+}
+let full: { cv: HTMLCanvasElement; key: string } | null = null;
+let asked = { key: '', n: 0 };
+function washFull(both: HTMLCanvasElement, key: string, w: number, h: number): HTMLCanvasElement | null {
+  const k = `${key}|${w}x${h}`;
+  if (full && full.key === k && !canvasLost(full.cv, 'wash at full size')) return full.cv;
+  asked = asked.key === k ? { key: k, n: asked.n + 1 } : { key: k, n: 1 };
+  if (asked.n < WASH_STILL) return null;
+  const cv = full && !canvasLost(full.cv, 'wash at full size') ? full.cv : document.createElement('canvas');
+  cv.width = w;
+  cv.height = h;
+  const g = cv.getContext('2d');
+  if (!g) return null;
+  g.imageSmoothingQuality = 'low';
+  g.drawImage(both, 0, 0, both.width, both.height, 0, 0, w, h);
+  full = { cv, key: k };
   return cv;
 }
 
@@ -240,8 +271,21 @@ function paintSky(g: CanvasRenderingContext2D, which: 'sun' | 'moon', vw: number
  */
 export function drawLightRow(ctx: CanvasRenderingContext2D, vw: number, vh: number, mix: Mix, t: number, sources: readonly LightSource[] = [], cam = { x: 0, y: 0 }, under: Under | null = null): void {
   const both = under && washOver(under, mix, vw, vh);
-  if (both) stampSoft(ctx, 'wash', over!.key, both, 0, 0, vw, vh);
-  else layWash(ctx, mix, vw, vh);
+  if (both) {
+    const sq = square(ctx), W = sq ? vw * sq.x : 0, H = sq ? vh * sq.y : 0;
+    const own = sq && whole(W) && whole(H) ? washFull(both, over!.key, Math.round(W), Math.round(H)) : null;
+    if (own) {
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.drawImage(own, 0, 0);
+      ctx.restore();
+    } else {
+      const q = ctx.imageSmoothingQuality;
+      ctx.imageSmoothingQuality = 'low';
+      ctx.drawImage(both, 0, 0, both.width, both.height, 0, 0, vw, vh);
+      ctx.imageSmoothingQuality = q;
+    }
+  } else layWash(ctx, mix, vw, vh);
   const lit = mixed(mix, 'lights');
   if (!sources.length || lit <= 0.01) return;
   ctx.save();
