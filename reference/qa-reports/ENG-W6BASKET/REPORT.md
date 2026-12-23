@@ -84,3 +84,10 @@ A jump left out of the script made all 40 of 40 tries at the gap miss, so its ze
 - The long run's picture holds the far basket whole, or 75 px past the end. CHECKED on 6-5 itself (49c3e092f), both ways up. Upright the view may open to 1.98 (was 1.94).
 - CHECKED: 38 of 38 tests; bots 54 of 54 home on 6-86 and 6-87; 102 of 102 other stages laid the same (3264 of 3264); draw check passes on 6-77, 6-78 and 6-84 to 6-87, both ways up. On 6-5 itself (49c3e092f with this in it), five bots, both settings, seeds 1 and 2, touch: 18 of 18 home, no hit, no life.
 - The lesson: ask what a set-back costs with nobody's thumb on the glass. My bots move at once, so they never stood where the light came.
+
+## A card slid over Pokey (6-1 sideways, DIRECT-61's find)
+- **It was Dot's line, not the otter's** ("He's embarrassed. Don't look at him."), and her "Flick up to hop" as well. Her cards did keep off him, but only once one lay on him, and then it glided straight across him.
+- Now: it goes 0.3 s before he is under it; it takes a place on its own side of him if one is free; and where it must pass over him it is faint till it is off him. This holds for every card in the game.
+- CHECKED in the page, sideways 844 by 390, eight plays past the otter at different starts: a readable card over him for 13 frames in all, before 121. Upright: none in the two plays, before and after.
+- CHECKED: 482 of 483 tests of Dot, her cards, the components and the basket. The red one is not mine: `level67.test.ts` is run by no workflow, red on ecee4be36 too. 4 planted faults red.
+- NOT run: the clip check of menus and pop-ups, the draw check, other levels by eye.
