@@ -208,7 +208,7 @@ import { DotLog } from './dotRecord.ts';
 import { FALLS } from './waterfalls.ts';
 import { drawCheckpointArt, GATE_H, setWaterSinks } from './stageArt.ts';
 import { drawW4Bush } from './w4Art.ts';
-import { camAnchor, hurtFocus, shelterFrame, shelterRoof, camLook, camRun, CAM, FRAME, framing, RUN, runOffset, snapCam, HUD_BAND, landingAhead, landingBox, REST_LAND, restFrame, showBoth, swingWideTarget, swingWideEase, SWING_CAM, swingHeroBox, AHEAD, underHud, keepHeroX, HERO_KEEP, travelFeet, newRepick, repick, markCam, HERO_HEAD, focusY, focusHero, nearAcross, WORLD_VIEW_H, PORTRAIT_VIEW_W, usualZoom, chaseBack, chaseSpan, TIP_VIEW, camXRange, type Box } from './cameraFollow.ts';
+import { camAnchor, newRideCam, RIDE_CAM, crossing, rideLanding, rideStep, rideView, hurtFocus, shelterFrame, shelterRoof, camLook, camRun, CAM, FRAME, framing, RUN, runOffset, snapCam, HUD_BAND, landingAhead, landingBox, REST_LAND, restFrame, showBoth, swingWideTarget, swingWideEase, SWING_CAM, swingHeroBox, AHEAD, underHud, keepHeroX, HERO_KEEP, travelFeet, newRepick, repick, markCam, HERO_HEAD, focusY, focusHero, nearAcross, WORLD_VIEW_H, PORTRAIT_VIEW_W, usualZoom, chaseBack, chaseSpan, TIP_VIEW, camXRange, type Box } from './cameraFollow.ts';
 import { ArrivalWarm, warmStageSheets } from './sheetWarm.ts';
 import { drawZoneBases, drawZoneEffects, drawDrowsyVeil, drawCrumbleTiles, drawDarkness, VEIL_SHADE_EDGE } from './zoneArt.ts';
 import {
@@ -1671,6 +1671,9 @@ export class GameEngine {
     this.checkpoint = { x: this.currentStage.spawnX, y: this.currentStage.spawnY };
     if (this.proto?.slide) this.startSlide(this.proto.slide);
     this.camLedge = null;
+    this.camRide = newRideCam();
+    this.rideOn = null;
+    this.rideDir = this.rideV = this.rideCame = 0;
     this.camLand = null;
     this.travelStart();
 
@@ -8291,8 +8294,20 @@ export class GameEngine {
     let landShown: Box | null = null;
     let landX = 0;
     let landY = 0;
+    const carried = this.carriedDir(dt);
     if (!look && !kf && !this.currentStage.arena && !atTip) {
-      const land = this.landingToShow(dt);
+      let land = this.landingToShow(dt);
+      let dir = span && mid >= span.x0 && mid <= span.x1 ? 0 : carried;
+      if (dir && this.rideOn && p.grounded) {
+        // (he hops over it, he does not ride: nor in the air after it)
+        if (crossing(dir, this.rideCame, p.facing)) dir = this.rideDir = 0;
+        else {
+          this.camLand = land = rideLanding(land, this.rideOn, dir, p.facing);
+          this.camLandRest = false;
+        }
+      }
+      rideStep(this.camRide, dir, dt);
+      this.camera.targetX = rideView(this.camRide, this.camera.targetX, p.x, this.rideV, vw, dt);
       landShown = land;
       if (land) {
         // (on a swing, upright, ALL of his drawn swing pose beside the landing: it trails 91 px behind his swing point, SWING_CAM.body)
@@ -8301,6 +8316,8 @@ export class GameEngine {
         landY = v.y - this.camera.targetY;
       }
     } else {
+      rideStep(this.camRide, 0, dt);
+      this.camera.targetX = rideView(this.camRide, this.camera.targetX, p.x, this.rideV, vw, dt);
       // (no landing look here: no at-rest frame either, and the dwell starts again when it is back)
       this.camLandRest = false;
       this.camStill = 0;
@@ -8490,6 +8507,45 @@ export class GameEngine {
   /** 4-7: the height the mist under the ledges starts at (eased after the ledge he stands on) */
   private abyssLip = NaN;
   private camLedge: Platform | null = null;
+  /** carried along (cameraFollow.ts RIDE_CAM): the glide, what is under him, where it was last frame and how fast it goes, which way
+   *  he was heading as he came on to it, and the way it carries him (0: nowhere) */
+  private camRide = newRideCam();
+  private rideOn: Platform | null = null;
+  private rideCame = 0;
+  private rideX = NaN;
+  private rideV = 0;
+  private rideDir = 0;
+  /** it has moved with him on it */
+  private rideMoved = false;
+  /** the way what is under him carries him this frame (-1, 1; 0: nowhere), read off the thing itself as it moves, whatever moves it */
+  private carriedDir(dt: number): number {
+    const p = this.player;
+    if (p.climbing || p.hanging || p.isVineSwinging || p.swim) { this.rideOn = null; return (this.rideDir = 0); }
+    // (in the air, off it or on to the next: as it was)
+    if (!p.grounded) return this.rideDir;
+    if (this.rideOn?.id !== this.standingOnId) {
+      const from = this.rideOn;
+      this.rideOn = this.standingOnId >= 0 ? this.platforms.find((q) => q.id === this.standingOnId) ?? null : null;
+      this.rideCame = from && this.rideOn ? Math.sign(this.rideOn.x + this.rideOn.width / 2 - from.x - from.width / 2) : 0;
+      this.rideX = this.rideOn?.x ?? NaN;
+      this.rideV = 0;
+      this.rideMoved = false;
+      if (!this.rideOn) this.rideDir = 0;
+      return this.rideDir;
+    }
+    const q = this.rideOn;
+    if (!q) return (this.rideDir = 0);
+    const d = q.x - this.rideX;
+    this.rideX = q.x;
+    // (a log back at its river's start, a ledge that only sways and a wheel's bucket carry him nowhere)
+    const along = !q.wheel && !(q.type === 'moving' && 2 * (q.moveRange ?? 0) < RIDE_CAM.sway) && Math.abs(d) <= q.width * 2;
+    this.rideV = along && dt > 0 ? d / dt : 0;
+    if (Math.abs(this.rideV) >= RIDE_CAM.least) {
+      this.rideDir = Math.sign(this.rideV);
+      this.rideMoved = true;
+    } else if (!this.rideMoved) this.rideDir = 0; // (still ground. A cart that has carried him and stands is his ride till he is off it)
+    return this.rideDir;
+  }
   private camLand: Box | null = null;
   /** the landing shown is the at-rest one (REST_LAND): upright, him and its near part are framed (restFrame) */
   private camLandRest = false;
