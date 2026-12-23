@@ -109,7 +109,7 @@ function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
   x += 980;
   // HIDE 3, OUT, OVER, IN: two gaps, an otter on a post in each, and he goes over his head. THE BRAVE WAY: from the first lip over the middle basket and out of the watch in one free time
   beat('4 out and over', x, x + 1340, {
-    floors: [ground(x, x + 170, 110, true), ground(x + 170, x + 580, 90, false, true), isle(x + 700, x + 1000, 50), ground(x + 1126, x + 1340, 84, true, true)], flags: [at(x + 60, 110)],
+    floors: [ground(x, x + 170, 110, true), ground(x + 170, x + 580, 90, false, true), isle(x + 700, x + 1000, 50), ground(x + 1126, x + 1486, 84, true, true)], flags: [at(x + 60, 110)],
     water: [gray(x + 580, x + 700), gray(x + 1000, x + 1126)],
     lunch: [{ x0: x + (easy ? 420 : 440), x1: x + 1130, floor: up(80), ...(easy ? {} : { free: FREE }), at: [[x + 370, up(90)], [x + (easy ? 750 : 805), up(50)]], otters: [{ x: x + 722, floor: up(50) }, { x: x + (easy ? 615 : 640), floor: up(28), post: 62 }, { x: x + 1063, floor: up(28), post: 62 }] }],
     says: [{ x: x + 375, text: LINES_65.hop, teach: true, warn: true, does: 'over', passX: x + 1330 }],
@@ -119,7 +119,7 @@ function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
   // HIDE 4, BEHIND THE LIGHT: no basket at all. His lamp stands on the pillars over the gray and lights one side of him at a time: behind his back it is dark
   const c4 = x + 412;
   beat('5 behind the light', x, c4 + 270, {
-    floors: [ground(x - 40, x + 146, 84, false, true), bough(c4 - 212, c4 - 112, 84), bough(c4 - 60, c4 + 60, 84), bough(c4 + 112, c4 + 212, 84)], flags: [at(x + 30, 84)], water: [gray(x + 146, c4 + 270)],
+    floors: [bough(c4 - 212, c4 - 112, 84), bough(c4 - 60, c4 + 60, 84), bough(c4 + 112, c4 + 212, 84)], flags: [at(x + 30, 84)], water: [gray(x + 146, c4 + 270)],
     lunch: [{ x0: c4 - 290, x1: c4 + 266, floor: up(84), at: [], otters: [{ x: c4 }], sweep: { reach: 260, hold: 1.5, first: [-1], late: [0] } }],
     petals: [petal(c4 - 162, 84), petal(c4 + 162, 84)],
   });
