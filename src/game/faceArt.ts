@@ -88,6 +88,27 @@ export function drawFaceStone(ctx: CanvasRenderingContext2D, x: number, y: numbe
   ctx.fill();
 }
 
+/** a gate with a face on its foot: it hangs from `top` (what is over it) down to `foot`; `sags`: seconds it has been coming down, it shivers */
+export function drawGate(ctx: CanvasRenderingContext2D, x: number, top: number, w: number, foot: number, look: FaceLook, at: { x: number; y: number }, sags: number) {
+  const h = foot - top, dx = sags > 0 ? Math.sin(sags * 60) * 1.2 : 0, mid = x + w / 2 + dx, ey = foot - 15;
+  if (h <= 0) return;
+  ctx.fillStyle = EDGE; ctx.fillRect(x + dx, top, w, h);
+  ctx.fillStyle = BODY; ctx.fillRect(x + dx + 3, top, w - 6, h - 3);
+  ctx.fillStyle = EDGE;
+  for (let y = foot - 34; y > top + 4; y -= 46) ctx.fillRect(x + dx + 3, y, w - 6, 3);
+  // (its brow, and two small eyes: shut they are lines, open they are round and look at him)
+  ctx.fillStyle = TOP; ctx.fillRect(x + dx + 2, ey - 13 - 3 * look.swell - 3 * look.start + 3 * look.strain, w - 4, 4);
+  const ax = at.x - mid, ay = at.y - ey, far = Math.max(1, Math.hypot(ax, ay));
+  for (const d of [-1, 1]) {
+    const ex = mid + d * (w / 4 - 0.5), r = 6 + look.start;
+    if (look.open <= 0.02) { ctx.strokeStyle = INK; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(ex - 5, ey); ctx.quadraticCurveTo(ex, ey + 3, ex + 5, ey); ctx.stroke(); continue; }
+    ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(ex, ey, r, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = LIGHT; ctx.beginPath(); ctx.arc(ex, ey, r - 1.8, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(ex + (ax / far) * 2.2, ey + (ay / far) * 2.2, 2.2, 0, Math.PI * 2); ctx.fill();
+    if (look.open < 0.98) { const lid = 2 * r * (1 - look.open); ctx.fillStyle = RAISED; ctx.fillRect(ex - r - 0.5, ey - r - 0.5, 2 * r + 1, lid); ctx.fillStyle = INK; ctx.fillRect(ex - r - 0.5, ey - r + lid - 1.5, 2 * r + 1, 2); }
+  }
+}
+
 const LINE_W = 7;
 /** the carved groove between two stones, and the light that has run `light` of the way along it */
 export function drawGroove(ctx: CanvasRenderingContext2D, pts: ReadonlyArray<{ x: number; y: number }>, light: number) {

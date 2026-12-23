@@ -257,6 +257,10 @@ export interface GeneratedStage {
   friends?: import('./friends.ts').FriendsLaid[];
   /** the laid stones with a face (faceStone.ts; direct/lay.ts Beat.faces, run by pieces/facePiece.ts) */
   faces?: import('./faceStone.ts').FaceLaid[];
+  /** the laid cracked tiles (crackTile.ts; direct/lay.ts Beat.cracks, run by pieces/crackPiece.ts) */
+  cracks?: import('./crackTile.ts').CrackLaid[];
+  /** rooms seen whole while he is in them (direct/lay.ts Beat.whole, run by pieces/wholePiece.ts) */
+  wholes?: import('./pieces/wholePiece.ts').WholeRoom[];
   /** the walls of chairs, and chairs alone (chairWall.ts; direct/lay.ts Beat.chairWalls, Beat.loneChairs; pieces/chairWallPiece.ts) (ENG-W6LIGHTS) */
   chairWalls?: import('./pieces/chairWallPiece.ts').ChairWallLaid[];
   loneChairs?: import('./pieces/chairWallPiece.ts').ChairLaid[];

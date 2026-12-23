@@ -6,8 +6,8 @@
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { Platform } from '../types.ts';
 import { sound } from '../audio.ts';
-import { FACE, breathNow, faceLook, stoneLook, newFaceRun, stepFace, drowse, type FaceEvent, type FaceLaid, type FaceRun } from '../faceStone.ts';
-import { drawDust, drawFaceStone, drawGroove, drawOwnGroove } from '../faceArt.ts';
+import { FACE, GATE, breathNow, faceLook, stoneLook, newFaceRun, stepFace, drowse, type FaceEvent, type FaceLaid, type FaceRun } from '../faceStone.ts';
+import { drawDust, drawFaceStone, drawGate, drawGroove, drawOwnGroove } from '../faceArt.ts';
 import { liftOver } from '../puzzlePlay.ts';
 
 /** half his body, as the walls hold him (engine.ts): a stone coming up beside him moves him aside, never through him */
@@ -23,6 +23,8 @@ export class FacePiece implements StagePiece {
   private readonly his = { x: 0, y: 0 };
   private ask: Array<Platform | undefined> = [];
   private stone: Array<Platform | undefined> = [];
+  /** the tiles that may come to lie on each asking stone (crackTile.ts) */
+  private weights: Platform[][] = [];
 
   constructor(readonly rows: readonly FaceLaid[]) {
     this.runs = rows.map(newFaceRun);
@@ -33,6 +35,7 @@ export class FacePiece implements StagePiece {
     const by = (id: number) => host.platforms.find((q) => q.id === id);
     this.ask = this.rows.map((l) => by(l.ask));
     this.stone = this.rows.map((l) => by(l.stone));
+    this.weights = this.rows.map((l) => host.platforms.filter((q) => q.weighs === l.ask));
   }
 
   step(dt: number, host: PieceHost) {
@@ -43,10 +46,12 @@ export class FacePiece implements StagePiece {
       if (!s) return;
       if (l.after !== undefined) drowse(r, this.runs[l.after]);
       const rides = p.grounded && host.standingOnId === l.stone;
-      const held = !rides && r.phase === 'back' && liftOver(s, l.baseY, p.x, p.y) && p.x + HALF > s.x + 1 && p.x - HALF < s.x + s.width - 1;
-      const ev = stepFace(l, r, dt, p.grounded && host.standingOnId === l.ask, held, breathNow(host.easy), l.ask !== l.stone && rides);
+      const across = p.x + HALF > s.x + 1 && p.x - HALF < s.x + s.width - 1;
+      // (a gate waits for whoever is under it)
+      const held = l.gate ? r.phase === 'back' && r.up <= GATE.fits && across && p.y > s.y + s.height && p.y - GATE.fits < l.baseY + l.gate.h : !rides && r.phase === 'back' && liftOver(s, l.baseY, p.x, p.y) && across;
+      const ev = stepFace(l, r, dt, p.grounded && host.standingOnId === l.ask, held, breathNow(host.easy), l.gate ? this.atGate(l, s, p) : l.ask !== l.stone && rides, this.weights[i].some((q) => !q.broken));
       const y = l.baseY - r.up, dy = y - s.y;
-      if (dy) this.move(s, l, y, dy, rides, host);
+      if (dy) { if (l.gate) s.y = y; else this.move(s, l, y, dy, rides, host); }
       if (ev) {
         this.log.push({ t: host.t, row: i, what: ev });
         if (ev === 'heard' || ev === 'peek') sound.playStoneHears();
@@ -54,6 +59,11 @@ export class FacePiece implements StagePiece {
         else if (ev === 'top' || ev === 'shut') sound.playRock();
       }
     });
+  }
+
+  /** he has come up to a gate: shut, it opens its eyes, looks at the stone he should ask, and shuts them (as an answering stone trodden on does) */
+  private atGate(l: FaceLaid, s: Platform, p: PieceHost['player']): boolean {
+    return p.grounded && Math.abs(p.y - (l.baseY + l.gate!.h)) < 8 && Math.abs(p.x - s.x - s.width / 2) < GATE.near;
   }
 
   /** the stone's top to `y`, its body down to the ground it stands in, and him with it, or out of its way */
@@ -83,7 +93,7 @@ export class FacePiece implements StagePiece {
     this.rows.forEach((l, i) => {
       this.runs[i] = newFaceRun();
       const s = this.stone[i];
-      if (s) { s.y = l.baseY; s.height = FACE.h; }
+      if (s) { s.y = l.baseY; s.height = l.gate?.h ?? FACE.h; }
     });
   }
 
@@ -96,10 +106,11 @@ export class FacePiece implements StagePiece {
       const look = faceLook(r), his = this.his;
       his.x = host.player.x; his.y = host.player.y - 50;
       drawGroove(ctx, l.groove, look.light);
-      if (r.phase === 'move' || (r.phase === 'back' && r.up < l.rise)) drawDust(ctx, s.x, s.width, l.baseY, r.t);
+      if (!l.gate && (r.phase === 'move' || (r.phase === 'back' && r.up < l.rise))) drawDust(ctx, s.x, s.width, l.baseY, r.t);
       if (a !== s) drawFaceStone(ctx, a.x, a.y, a.width, a.y + FACE.h, look, his);
       const peeks = a !== s && r.phase === 'shut' && r.peek > 0;
       if (peeks) { his.x = a.x + a.width / 2; his.y = a.y; }
+      if (l.gate) { drawGate(ctx, s.x, l.baseY, s.width, s.y + l.gate.h, stoneLook(r), his, r.phase === 'back' ? r.t : 0); return; }
       drawFaceStone(ctx, s.x, s.y, s.width, l.baseY + FACE.h, a === s ? look : stoneLook(r), his);
       if (a === s) drawOwnGroove(ctx, s.x, s.y, s.width, look.light);
     });
