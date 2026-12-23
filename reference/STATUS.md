@@ -1,10 +1,10 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Tue 12-22, rewritten 7:30 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Tue 12-22, rewritten 7:26 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead's branch is `claude/practical-hopper-ddpvwh` (this session can push only there). Helpers read RULES.md, the cards and the methods from
 `ccr-30301e37-pzupmq` (5c0951528). Monday in full: `reference/archive/status/2026-12-21-to-1041pm.md`. Earlier days in the same folder.
 
-## START HERE (written 7:30 PM ET, Tue 12-22)
+## START HERE (written 7:26 PM ET, Tue 12-22)
 Matt 5:39 PM: "Why did we stop .. have 10 percent left". 5:56 PM, on the live 4-9, with three stills: "4-9 is just thrown together. This is just AI alop. Dont know where to climb...
 Bridges that atltent drawn right. Even the final stage door looks bad. Unexceptionable dont ever half ass a level like this again". 5:57 PM: "going forward, I expect higher quality. So I hope when I
 play the 1.1 through 1.4, they are much better than this, or we're going to have some big issues." (read as 5-1 to 5-4). The lead had passed 4-9 and all four: the faults were in the lead's own stills.
@@ -14,7 +14,7 @@ play the 1.1 through 1.4, they are much better than this, or we're going to have
 2. **THE CURES, for 0.10.20** (cut on main 88d80496d; nothing joined yet; "ACCEPTED" = the lead opened the stills):
    - 4-9, ENG-SPIREFOOT (session_01FhBbYMSTTVcW5aD5rKzJ3f, t-eng-spirefoot 6603533b8c): LOOK ACCEPTED 7:18 PM: ladder, ledges, doors, buttresses, cloud sea, falls, and each of the six rings its own face, built into the wall, catalog art only.
      OPEN: the last walk and finish, three whole plays, bots, lock, frames, drawcheck, REPORT with one hash.
-   - 5-4, ENG-W5E (session_01FhBbYNm2hMdC3ukXFvWg9s, t-eng-w5e 4de20b86ba): LOOK ACCEPTED 7:28 PM, the bank under the webs too. OPEN: paintcheck in full, clipcheck, suite, build, 40 places sideways (p95 1.25x on a short run). Its tree holds five of ENG-LIGHT's commits.
+   - 5-4, ENG-W5E (session_01FhBbYNm2hMdC3ukXFvWg9s, t-eng-w5e 4de20b86ba): LOOK ACCEPTED 7:25 PM, the bank under the webs too. OPEN: paintcheck in full, clipcheck, suite, build, 40 places sideways (p95 1.25x on a short run). Its tree holds five of ENG-LIGHT's commits.
      It ran the lock and drawcheck before the lead's hold reached it; results set aside unseen, NOT COUNTED, until Matt answers.
    - 5-3, ENG-W5D (session_01FhBbYN5E3qL8hAgHtpMXJk, t-eng-w5d e002553b75): table, plates, cloths, ribbon ACCEPTED. OPEN: stills of the new cookies, jellies and cake crumb; suite.
    - 5-1, 5-2, ENG-LIGHT (session_01FhBbYNWETZhoKvYo8WhYSz, efa83d06173283d47ad972ffaa88a77922bc8dd1, by hash, not the tip): sky, pits, late evening ACCEPTED. OPEN: the join on every trunk (ghost petal, cut orchid, hard grey edge); stills proving the sky's square corner gone; whole plays.
