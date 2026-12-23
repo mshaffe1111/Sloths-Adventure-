@@ -95,13 +95,13 @@ export function build64(s: Setting): DirectLayout {
   // ── the way home, as petals lie along it: [x, up]
   const HOME: Array<[number, number]> = [
     [14976, 690], [14426, 650], [14176, 700], [14026, 840], [13876, 700], [13176, 640], [12926, 700], [12676, 850], [12426, 700], [12126, 680], [11626, 790], [11426, 640], [11326, 330], [11156, 250], [10991, 330], [10776, 640], [10546, 840], [10326, 640], [10106, 330], [9936, 270], [9771, 350], [9626, 700], [9056, 700], [8906, 840], [8756, 700], [8226, 720],
-    [7826, 480], [7746, 360], [7561, 355], [7376, 380], [7260, 640], [7460, 740], [7285, 840], [7060, 700], [6080, 700], [5930, 840], [5780, 690], [5600, 620], [5400, 590], [5180, 620], [4660, 700], [4210, 740], [3960, 840],
-    [3810, 600], [3750, 320], [3570, 310], [3340, 420], [3200, 690], [2960, 940], [2300, 700], [1900, 640], [1700, 500], [1515, 480], [1370, 560], [1205, 830], [1030, 850], [830, 920], [625, 1010], [450, 1090],
+    [7826, 480], [7746, 360], [7640, 360], [7376, 380], [7260, 640], [7285, 840], [7060, 700], [6080, 700], [5930, 840], [5780, 690], [5600, 620], [5400, 590], [5180, 620], [4660, 700], [4210, 740], [3960, 840],
+    [3810, 600], [3750, 320], [3570, 310], [3340, 420], [3200, 690], [3095, 950], [2300, 700], [1900, 640], [1700, 500], [1600, 485], [1370, 560], [1205, 830], [1030, 850], [830, 920], [625, 1010], [450, 1090],
     // (over the drop from the keel: a line down to the floor; under the door: the way is right, up by the nest)
     [3215, 800], [3215, 560], [3215, 420], [560, 815], [690, 840],
   ];
   // ── and the petals he walks by on the way out, on the dry floor: [x, up]
-  const OUT: Array<[number, number]> = [[1270, 430], [1650, 430], [2340, 250], [2960, 250], [3200, 250], [3440, 250], [3730, 220], [4210, 220], [4450, 297], [4940, 299], [5220, 430], [5460, 430], [5700, 320], [6040, 200], [7710, 305], [7950, 370], [8190, 400], [8440, 250], [8680, 250], [9000, 160], [9280, 170], [9520, 170], [9760, 170], [10000, 170], [10290, 350], [10650, 440], [10890, 260], [11130, 170], [12210, 170], [12820, 170], [13060, 170], [13380, 190], [14350, 247], [14590, 170], [14870, 170]];
+  const OUT: Array<[number, number]> = [[1270, 430], [1650, 430], [2340, 250], [3200, 250], [3440, 250], [3730, 220], [4210, 220], [4450, 297], [4940, 299], [5220, 430], [5410, 430], [5700, 320], [6040, 200], [7710, 305], [7950, 370], [8190, 400], [8440, 250], [8680, 250], [9000, 160], [9280, 170], [9520, 170], [9760, 170], [10000, 170], [10290, 350], [10650, 440], [10890, 260], [11130, 170], [12210, 170], [12820, 170], [13060, 170], [13380, 190], [14350, 247], [14590, 170], [14870, 170]];
   const outFlags = [f(1740, 340), f(KEEL_64.x0 + 120, KEEL_64.top), f(4120, 220), f(5550, 430), f(7130, 288), f(7356, 305), f(9166, 240), f(10421, 440), f(11421, 200), f(13286, 260)];
   const homeFlags = [f(14026, 763), f(12676, 780), f(10546, 763), f(8906, 770), f(7285, 763), f(5930, 763), f(CRUX_64.flag, 763)];
   const beats: Beat[] = [
@@ -109,12 +109,12 @@ export function build64(s: Setting): DirectLayout {
       name: '1 the whole level, out and home', x0: 0, x1: Y64.width, floors: [
         ...floors, over(360, 480, 940, DOOR_64.up), over(480, 670, 860, 950), over(360, 720, 675, 765),
         wall(WALLS_64.first),
-        over(2150, 2260, 380, 470), over(2150, 2470, 440, 580), over(2150, 2200, 580, 700), over(2470, 2570, 440, 770), over(2375, 2470, 580, 680), over(KEEL_64.x0, KEEL_64.x1, 100, KEEL_64.top), step, ...(easy ? [over(PLANKS_64[0][0] - 10, KEEL_64.x0, 100, PLANKS_64[0][2])] : []), wall(WALLS_64.stern), ...PLANKS_64.slice(easy ? 1 : 0).map(([x0, x1, up]) => plank(x0, x1, up)),
+        over(2150, 2260, 380, 470), over(2150, 2470, 440, 580), over(2150, 2200, 580, 700), over(2470, 2570, 440, 770), over(2375, 2470, 580, 680), over(KEEL_64.x0 - 2, KEEL_64.x1, 100, KEEL_64.top), step, ...(easy ? [over(PLANKS_64[0][0] - 10, KEEL_64.x0, 100, PLANKS_64[0][2])] : []), wall(WALLS_64.stern), ...PLANKS_64.slice(easy ? 1 : 0).map(([x0, x1, up]) => plank(x0, x1, up)),
         board(3890, 4030), board(5860, 6000), board(7210, 7360), wall(WALLS_64.root), over(8726, 9526, 440, 590), over(8826, 8986, 590, 770), over(RIBS_64.near[0], RIBS_64.near[1], 340, TOP), over(RIBS_64.far[0], RIBS_64.far[1], 300, TOP), board(10476, 10616),
         board(13956, 14096), over(12206, 12326, 262, 352), over(12326, 12926, 300, 430), over(12566, 12786, 560, 780), over(15246, 15426, 330, 780),
       ],
       flags: [...outFlags, ...homeFlags], water, petals: OUT.map(([x, up]) => ({ ...f(x, up), n: 1 })),
-      hearts: easy ? [...outFlags.map((q) => ({ x: q.x - 60, floor: q.floor })), ...homeFlags.map((q) => ({ x: q.x + 40, floor: q.floor }))] : [f(6325, 277), f(9426, 170)],
+      hearts: easy ? [...outFlags.map((q) => ({ x: q.x === 1740 ? 1722 : q.x - 60, floor: q.floor })), ...homeFlags.map((q) => ({ x: q.x + 40, floor: q.floor }))] : [f(6325, 277), f(9426, 170)],
       dot: [{ x0: 0, x1: Y64.width, sits: { x: DOOR_64.x + 95, floor: y(DOOR_64.up) }, sleeps: tideMoves('sea', 0), wakes: 400 }],
       lookAlong: [{ ...{ at: DOOR_64.spawn, floor: y(DOOR_64.start) }, path: [[400, y(1130)]], sideways: true },
         // (and from the keel down to the sand: it is a drop, not a hole)
@@ -164,7 +164,12 @@ export function build64(s: Setting): DirectLayout {
     const x = Math.round(q.x0 + (q.x1 - q.x0) * k), under = Math.min(...every.filter((g) => g !== q && g.y > q.y + 40 && x > g.x0 && x < g.x1 && !g.crumble).map((g) => g.y));
     return { n: 'stilt' as const, x, b: q.y + 14, w: 18, foot: under + 6, v: (i % 2) as 0 | 1 };
   }));
-  water[0] = { ...water[0], dress: posts };
+  // (and the timbers the wreck lies on: the boat over his head, the deck's far end; he walks between them)
+  const props = [8760, 9010, 9260, 9492, 2494, 2546].map((x, i) => {
+    const under = Math.max(...every.filter((g) => g.thin === undefined && x > g.x0 && x < g.x1).map((g) => Y64.bed - g.y));
+    return { n: 'stilt' as const, x, b: y(440), w: 24, foot: y(under) + 6, v: (i % 2) as 0 | 1 };
+  });
+  water[0] = { ...water[0], dress: [...posts, ...props] };
   return { width: Y64.width, height: Y64.height, spawn: { x: DOOR_64.spawn, floor: y(DOOR_64.start) }, exit: { x: DOOR_64.x, floor: y(DOOR_64.up) }, flagsMet: true, beats };
 }
 export const LEVEL_64: DirectLevel = { id: '6-4', layouts: [{ normal: build64('normal'), easy: build64('easy') }] };
