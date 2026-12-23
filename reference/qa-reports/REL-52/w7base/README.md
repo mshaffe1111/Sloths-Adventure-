@@ -9,7 +9,11 @@ A new version gets a new file here; the newest is at the top of the list.
 
 Then merge the hash you want (FETCH_HEAD), or start a new branch on it. (Version 1: the file w7base-1.bundle and the name w7base.)
 
+In a shallow checkout the bundle asks for commits you do not have. Fetch those first by hash, depth 40 (DIRECT-62 did it this way): `git fetch --depth 40 origin 97c33f3a0092058166cd09bb65b25f05787cc81d 112f92b07621b408034e413fc99729cd1a5a10b4 1b9e187dba2ffe2537bffdef2d8b91734662ccb1 f8fbbb03eaa159820e20592ffee12421b231032e 26674c9a3595ab7fb53a334948befadf3eef0240 ebd018f1b7931111ae9b632a60427b7b7639fdf5 d6268bde1048b06a1181129c7ed65e967cf42cce b921f72f092e71bea84f90bba5bac9d1ffd6b551 53b14502d2c1d5989b251aab23b460e74d7f9e83 794061cda8a5bef017dff135cfeb41c68220c91c`.
+
 ## Versions
+
+**For 7-7 on version 2: merge ENG-W6HERD's ea1fa741b16218d5a6ac8a993767d834fa28013e on top** (two faults of 794061cda cured). Version 3 has it.
 
 ### 2 (written 6:19 PM ET, 12-23): build on this one
 
@@ -49,8 +53,10 @@ NOT RUN: the whole suite, paintcheck, drawcheck, clipcheck.
 
 ## Toy numbers (the lead's yes, 12-23)
 
+**A whole level that is not in the registry yet is 7-5N, N being the level** (7-2 is 7-52, 7-6 is 7-56).
+
 7-61 to 7-69 the halls (3, 6, 7, 8 are in as 7-63, 7-66, 7-67, 7-68). 7-70 the lean, 7-71 shove and catch, 7-72 the lean with edges.
-7-73 fist vine, 7-74 green water, 7-75 the stone sentries. 7-80 faces, 7-81 the dig, 7-82 to 7-84 the hall he dug, 7-85 wall of chairs,
+7-73 fist vine, 7-74 green water, 7-75 the stone sentries, 7-77 the stone with a letter. 7-80 faces, 7-81 the dig, 7-82 to 7-84 the hall he dug, 7-85 wall of chairs,
 7-86 cracked tile, 7-87 the minute before the Golem, 7-88, 7-89 and 7-91 climbing stones, 7-90 noses, 7-92 the third, 7-93 ceiling,
 7-94 the head, 7-95 whoever wakes comes along, 7-96 two ways, 7-97 the small stone bird. A new toy: ask REL-52 for a number first.
 
