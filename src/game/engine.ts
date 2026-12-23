@@ -12967,12 +12967,13 @@ export class GameEngine {
 
   /** World 5's own things to point at, or the pieces' (ENG-W6LIGHTS: Flicker, an otter) */
   private speakers(): readonly GuideW5[] {
-    if (this.w5) return this.w5.guideThings;
-    // (one piece's own list as it is; of several, one list filled again, never a new one a frame)
-    let one: readonly GuideW5[] | null = null, all = false;
+    // (World 5's kit runs on any level with creaking wood, 6-8's too: its things AND the pieces', or Flicker is mute there. DIRECT-68)
+    // (one list as it is; of several, one list filled again, never a new one a frame)
+    let one: readonly GuideW5[] | null = this.w5?.guideThings.length ? this.w5.guideThings : null, all = false;
     for (const q of this.pieces) if (q.guideThings) { if (one) all = true; one ??= q.guideThings; }
     if (!all) return one ?? NO_W5_THINGS;
     this.voices.length = 0;
+    if (this.w5) this.voices.push(...this.w5.guideThings);
     for (const q of this.pieces) if (q.guideThings) this.voices.push(...q.guideThings);
     return this.voices;
   }
