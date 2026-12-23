@@ -2,6 +2,7 @@
 export interface StripSeam { from: number; cover: number; low?: [number, number]; up?: [number, number]; rise?: number }
 export const W5_SEAMS: Record<string, { mid: StripSeam; near: StripSeam }> = {
   w5: { mid: { from: 0.9000, cover: 0.2425 }, near: { from: 0.8375, cover: 0.1325, low: [0.2800, 0.9200] } },
+  w5candles: { mid: { from: 0.8825, cover: 0.1025, up: [0.3894, 0.6283] }, near: { from: 0.8150, cover: 0.0350, low: [0.1925, 0.9175] } },
   w5dusk1: { mid: { from: 0.9000, cover: 0.0400, up: [0.3210, 0.6382], rise: 0.3210 }, near: { from: 0.7925, cover: 0.0875, low: [0.2700, 0.9050] } },
   w5dusk2: { mid: { from: 0.9000, cover: 0.0800, up: [0.1912, 0.3932], rise: 0.3000 }, near: { from: 0.9100, cover: 0.0375, low: [0.2375, 0.7925] } },
   w5gold2: { mid: { from: 0.9350, cover: 0.0575 }, near: { from: 0.8425, cover: 0.0950, low: [0.3125, 0.8675] } },
@@ -10,4 +11,5 @@ export const W5_SEAMS: Record<string, { mid: StripSeam; near: StripSeam }> = {
   w5twi2: { mid: { from: 0.8825, cover: 0.1025, up: [0.3917, 0.6283] }, near: { from: 0.8150, cover: 0.0350, low: [0.1925, 0.9175] } },
   w5high1: { mid: { from: 0.9075, cover: 0.0925, up: [0.2381, 0.5760] }, near: { from: 0.8400, cover: 0.0800, low: [0.2300, 0.9250] } },
   w5high2: { mid: { from: 0.9075, cover: 0.1100, up: [0.3326, 0.5783] }, near: { from: 0.8400, cover: 0.0800, low: [0.2300, 0.9250] } },
+  w5tea: { mid: { from: 0.9000, cover: 0.0800, up: [0.1912, 0.3932], rise: 0.3000 }, near: { from: 0.9100, cover: 0.0375, low: [0.2375, 0.7925] } },
 };

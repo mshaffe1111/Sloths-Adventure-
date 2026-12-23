@@ -17,7 +17,7 @@
 //   checkpoint     flag, flag2 (the lace pennant)
 //
 // The helpers (w5Art.ts): drawW5 (a piece by its bottom middle), drawW5Box (stretched to a box: a silk span, a doily ledge),
-// drawW5Orchid (the closing orchid at any openness), steamPuff (the teapot's sleepy steam), drawCarving and drawScratch (Meeca's
+// steamPuff (the teapot's sleepy steam), drawCarving and drawScratch (Meeca's
 // letters), drawW5Arena (the council's garden behind 5-10 and the tea). Which backdrop each stage plays in: w5Backdrop.ts.
 export interface W5Frame { x: number; y: number; w: number; h: number }
 export const W5_FRAMES = {
