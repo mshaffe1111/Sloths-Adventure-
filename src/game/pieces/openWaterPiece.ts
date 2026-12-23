@@ -96,7 +96,7 @@ export class OpenWaterPiece implements StagePiece {
     this.platforms = stage.platforms;
     this.beds = this.rows.map((r) => (r.kind === 'clear' || swimsGray(r, stage.openWater!) ? bedsOf(r, stage.platforms) : []));
     this.stands = this.rows.map((r) => (r.kind === 'clear' ? standsOf(r, stage.platforms) : []));
-    this.roots = this.rows.map((r) => (r.roots ?? []).flatMap((q, k) => rootLook(q.x0, q.x1, r.y - q.up, k)));
+    this.roots = this.rows.map((r) => (r.roots ?? []).flatMap((q, k) => rootLook(q.x0, q.x1, r.y - q.up, k, q.up)));
     if (this.rows.some((r) => r.roots?.length || r.dress?.length)) stiltArtReady();
     this.laidAt = this.rows.map((r) => r.y);
     this.dress = this.rows.map((r) => r.dress?.filter((d) => d.n !== 'stilt'));
@@ -727,8 +727,9 @@ function fitBeds(r: OpenWaterRow, all: Bed[], platforms: readonly Platform[]): v
 const ROOT_OVER = 1.38;
 /** the root shelves' pictures over one solid top: its long one, its perch on a narrow one, two or three side by side on a wide one, so there is wood
  *  under him from end to end; turned about so two never look alike */
-export function rootLook(x0: number, x1: number, y: number, k: number): StiltLedge[] {
-  const n = Math.max(1, Math.round((x1 - x0) / 270)), w = (x1 - x0) / n, set = w >= 150 ? 'root-shelf-ledge-tall' : 'root-shelf-perch-tall';
+export function rootLook(x0: number, x1: number, y: number, k: number, up = 0): StiltLedge[] {
+  // (one that stands higher than he climbs out is all narrow ones, whose legs are long enough to go down into the water)
+  const high = up > SWIM.climbOut, n = high ? Math.max(1, Math.round((x1 - x0) / 130)) : Math.max(1, Math.round((x1 - x0) / 270)), w = (x1 - x0) / n, set = w >= 150 && !high ? 'root-shelf-ledge-tall' : 'root-shelf-perch-tall';
   if (!SET_FRAMES[set]) throw new Error(`no picture ${set}`);
   return Array.from({ length: n }, (_, i) => ({ id: k * 10 + i, look: 'root-shelf', set, x: x0 + i * w, y, w, n: 1, over: ROOT_OVER, flip: (k + i) % 2 === 1 }));
 }
