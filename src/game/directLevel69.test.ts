@@ -1,0 +1,157 @@
+/**
+ * 6-9 "Everybody Was There" (direct/level69.ts): the level as laid. The lead's words verbatim, each in one place; the beats in the plan's order;
+ * NO LEAF IS SKIPPED: every leaf in his way has water behind it he cannot swim round it by; no two leaves in a row show the same kind of thing and one shows
+ * nobody; the crux's four moves, a flag between; all but one; Easy never harder; the game's own checks; and a first-timer's play from the start to the
+ * shrine on both settings (its plant: one who does not know the leaf gets no further than the first water in the crux).
+ */
+import './headlessDom.ts';
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { generateStage } from './stageGenerator.ts';
+import { generateAllLevels } from './worldsData.ts';
+import { stageSpec } from './stagePlan.ts';
+import { STAGE_LINES } from './pokeyJournal.ts';
+import { DOT_LINES } from './dotLinesData.ts';
+import { stageLine } from './wayside.ts';
+import { layDirect, type Beat, type DirectLayout, type Setting } from './direct/lay.ts';
+import { LEVEL_69, LINE_IDS_69, LINES_69, MARKS_69, SEA } from './direct/level69.ts';
+import { validateAsJudged } from './levelCheck.ts';
+import { pickupCheck } from './petalPass.ts';
+import { withGoals } from './goals.ts';
+import { firstTimer, FT_KID } from '../../tools/inspect/firsttimer.ts';
+
+const SETTINGS: Setting[] = ['normal', 'easy'];
+const cfg = () => ({ ...generateAllLevels().find((l) => l.id === '6-9' && !l.secret)!, unlocked: true });
+const L = (s: Setting): DirectLayout => LEVEL_69.layouts[0][s];
+const all = <K extends keyof Beat>(s: Setting, k: K) => L(s).beats.flatMap((b) => (b[k] as unknown[] | undefined) ?? []) as NonNullable<Beat[K]> extends Array<infer T> ? T[] : never;
+
+/** the lead's words for 6-9, verbatim (his rulings on the plan, 12-23 1:20 PM and 2:20 PM: DIRECT-69/PLAN.md): the one place a test holds them */
+const WORDS = {
+  name: "Nobody here but me and the gray. I'm very brave with nobody.", first: "I'll go first. Don't watch me do it.",
+  shaft: "You can't see me in this. I'm still here.", help: "I'm helping.", fruit: 'There it is.',
+} as const;
+
+test('the registry: 6-9 is its hand-made file on both settings, the same stage on every build; its goal and journal as the lead gave them; Dot is away', () => {
+  for (const s of SETTINGS) {
+    const st = generateStage(cfg(), s);
+    assert.equal(st.direct, true, `${s}: 6-9 is not the direct level`);
+    assert.equal(JSON.stringify(st), JSON.stringify(layDirect(cfg(), L(s), s)), `${s}: the loader changed what the file placed`);
+    assert.equal(withGoals(st).config.targetCount, 1, s);
+    assert.equal(L(s).dotAway, true);
+  }
+  assert.deepEqual([stageSpec(6, 9)?.type, stageSpec(6, 9)?.name, stageSpec(6, 9)?.desc], ['sprint', 'Everybody Was There', 'Hang on. Let the light in.']);
+  assert.equal(STAGE_LINES['6-9'], 'I thought I was alone in there. I was only in the dark. Everybody helped with the last one.');
+});
+
+test('the words, verbatim, each held in one place and laid once, twelve words at most; none is Dot\'s; the old aside is gone', () => {
+  for (const k of Object.keys(WORDS) as Array<keyof typeof WORDS>) {
+    assert.deepEqual(DOT_LINES.filter((r) => r[4] === WORDS[k] || r[5] === WORDS[k]).map((r) => [r[0], r[1], r[5]]), [[LINE_IDS_69[k], '6-9', WORDS[k]]], `'${WORDS[k]}'`);
+    assert.equal(LINES_69[k], WORDS[k]);
+    assert.ok(WORDS[k].split(' ').length <= 12, `'${WORDS[k]}' is ${WORDS[k].split(' ').length} words`);
+  }
+  assert.deepEqual(DOT_LINES.filter((r) => r[1] === '6-9').map((r) => r[0]).sort(), Object.values(LINE_IDS_69).sort());
+  for (const s of SETTINGS) {
+    const q = all(s, 'says');
+    assert.deepEqual(q.map((r) => r.text).sort(), Object.values(WORDS).sort(), s);
+    for (const r of q) assert.ok(r.story === 'Pokey' || r.story === 'Flicker', `'${r.text}' is said by ${r.story}`);
+  }
+  assert.equal(stageLine(6, 9), undefined, 'an aside still plays on 6-9');
+});
+
+test("the twelve beats, in the plan's order, end to end with no hole", () => {
+  for (const s of SETTINGS) {
+    const B = L(s).beats;
+    assert.deepEqual(B.map((b) => b.name), ['1 under the lid', '2 the first leaf', '3 light to light', '4 the long glide', '5 it shuts behind you', '6 no leaf at all', '6b old friends', '7 the brightest shaft',
+      '7b under the tree', '8 the crux', '9 everybody', '10 the bell']);
+    B.forEach((b, i) => assert.equal(b.x0, i ? B[i - 1].x1 : 0, `${s}: a hole before ${b.name}`));
+    assert.equal(B[B.length - 1].x1, L(s).width);
+  }
+});
+
+/** the leaves he must hang on, in his order */
+const ids = (s: Setting) => all(s, 'roofLeaves').map((r) => r.id);
+test('fifteen leaves to hang on, then one that never opens: the first over solid ground, the first heavy one from a bank too; one sticks', () => {
+  for (const s of SETTINGS) {
+    const r = all(s, 'roofLeaves'), dry = (x: number) => all(s, 'floors').some((f) => f.y < SEA && x > f.x0 + 20 && x < f.x1 - 20);
+    assert.deepEqual(ids(s), ['first', 'light1', 'nobody', 'light3', 'high', 'far', 'heavy', 'backs', 'bright', 'tree', 'swim', 'run', 'still', 'fly', 'last', 'great', 'reaver']);
+    assert.deepEqual(r.filter((q) => q.kind === 'stuck').map((q) => q.id), ['great']);
+    assert.deepEqual(r.filter((q) => q.kind === 'shut').map((q) => q.id), ['reaver']);
+    assert.ok(dry(r[0].vine.x) && r[0].kind === 'light');
+    const h = r.find((q) => q.kind === 'heavy')!;
+    assert.ok(h.id === 'heavy' && dry(h.vine.x));
+    assert.ok(r[r.length - 1].vine.x > L(s).exit.x, 'the one that stays shut is past the door');
+  }
+});
+
+test('NOBODY SWIMS PAST A LEAF: after a heavy leaf he swims under, the next vine is over ground to the bed, never a root he could go beneath', () => {
+  for (const s of SETTINGS) for (const [a, b] of [['heavy', 'backs'], ['swim', 'run']] as const) {
+    const m = MARKS_69[s].vines, w = all(s, 'water').filter((q) => q.x1 > m[a] && q.x0 < m[b] + 60);
+    assert.equal(w.length, 2, `${s}: one water runs from under '${a}' to past '${b}'`);
+    assert.ok(w[0].x1 < m[b] && w[1].x0 > m[b], `${s}: the vine '${b}' is not over the bank between them`);
+  }
+});
+
+test('each light shows another: no two in a row the same kind of thing, and one shows nobody, only his own shadow on the water', () => {
+  for (const s of SETTINGS) {
+    const seen = all(s, 'roofLeaves').filter((r) => r.kind !== 'shut' && r.kind !== 'stuck').map((r) => {
+      const a = r.light.x - r.light.r, c = r.light.x + r.light.r, who = [...all(s, 'inDark'), ...all(s, 'neighbours')].filter((q) => q.x > a && q.x < c).map((q) => q.who);
+      return { id: r.id, who: [...new Set(who)].join('+') };
+    });
+    assert.equal(seen.find((q) => q.id === 'nobody')!.who, '');
+    for (let i = 1; i < seen.length; i++) if (seen[i].who) assert.notEqual(seen[i].who, seen[i - 1].who, `${s}: '${seen[i - 1].id}' and '${seen[i].id}' both show ${seen[i].who}`);
+    assert.ok(new Set(seen.flatMap((q) => q.who.split('+'))).size >= 6, `${s}: ${seen.map((q) => q.who).join(', ')}`);
+  }
+});
+
+test('the crux: four heavy leaves, swim, run across, hang still, fly; four backs, the light on the first only; the V under the tree and nowhere else', () => {
+  for (const s of SETTINGS) {
+    const C = L(s).beats.find((b) => b.name === '8 the crux')!, r = C.roofLeaves!;
+    assert.deepEqual(r.map((q) => [q.id, q.kind]), [['swim', 'heavy'], ['run', 'heavy'], ['still', 'heavy'], ['fly', 'heavy'], ['last', 'light']]);
+    const backs = C.neighbours!, run = r[1];
+    assert.deepEqual(backs.map((q) => q.who), ['turtle', 'turtle', 'manatee', 'calf']);
+    assert.deepEqual(backs.map((q) => Math.abs(q.x - run.light.x) < run.light.r), [true, false, false, false], `${s}: whose back is lit`);
+    for (const q of backs) assert.ok(q.hold! >= 2.2, 'the lead: never under 2.2 s');
+    assert.deepEqual(L(s).beats.filter((b) => b.theV?.length).map((b) => b.name), ['8 the crux']);
+    assert.ok(all(s, 'theV').every((q) => q.x0 <= r[2].light.x && q.x1 >= r[2].light.x));
+  }
+});
+
+test('flags never more than 2300 px apart, one just before the crux and two inside it; 90 to 130 petals', () => {
+  for (const s of SETTINGS) {
+    const f = [L(s).spawn.x, ...all(s, 'flags').map((q) => q.x), L(s).exit.x], c = MARKS_69[s].crux;
+    f.slice(1).forEach((x, i) => assert.ok(x - f[i] <= 2300, `${s}: ${x - f[i]} px from ${f[i]} to ${x}`));
+    assert.ok(c.x0 - c.flag <= 100);
+    assert.equal(f.filter((x) => x > c.x0 && x < c.x1).length, 2);
+    const n = all(s, 'petals').reduce((k, q) => k + ((q as { n?: number }).n ?? 1), 0) + all(s, 'water').reduce((k, w) => k + (w.petals?.length ?? 0), 0);
+    assert.ok(n >= 90 && n <= 130, `${s}: ${n} petals`);
+  }
+});
+
+test('Easy is never harder: the same rows in the same order, every water narrower, no hold or shutting time shorter, a heart by every flag', () => {
+  const N = L('normal'), E = L('easy'), wide = (s: Setting) => all(s, 'water').map((w) => w.x1 - w.x0);
+  assert.ok(E.width < N.width);
+  assert.deepEqual(ids('easy'), ids('normal'));
+  // (a root is wider on Easy, so a water with many may be as wide: its gaps are what he crosses)
+  const gaps = (s: Setting) => all(s, 'water').flatMap((w) => { const e = [w.x0, ...(w.roots ?? []).flatMap((r) => [r.x0, r.x1]), w.x1]; return e.filter((_, i) => i % 2 === 0).map((a, i) => e[i * 2 + 1] - a); });
+  assert.equal(wide('easy').length, wide('normal').length);
+  gaps('easy').forEach((g, i) => assert.ok(g <= gaps('normal')[i], `gap ${i}: Easy ${g}, Normal ${gaps('normal')[i]}`));
+  all('easy', 'neighbours').forEach((q, i) => assert.deepEqual([q.who, q.hold], [all('normal', 'neighbours')[i].who, all('normal', 'neighbours')[i].hold]));
+  all('easy', 'roofLeaves').forEach((q, i) => assert.equal(q.shuts, all('normal', 'roofLeaves')[i].shuts));
+  assert.equal(all('easy', 'hearts').length, all('easy', 'flags').length);
+});
+
+test("the game's own check passes on both settings, all of it reached; its petals keep every petal rule", () => {
+  for (const s of SETTINGS) {
+    const st = generateStage(cfg(), s);
+    assert.deepEqual(validateAsJudged(st).errors, [], s);
+    assert.deepEqual(pickupCheck(st), [], s);
+  }
+});
+
+test('a first-timer plays it from the start to the shrine, both settings, never lifted on, never under 2:00', () => {
+  for (const s of SETTINGS) {
+    const r = firstTimer('6-9', 1, { ...FT_KID, setting: s }, { cap: 400, dotSetting: true, realInput: true, taps: true });
+    assert.deepEqual([r.end, r.rescues], ['shrine', 0], `${s}: ${r.end} at ${Math.round(r.time)} s`);
+    assert.ok(r.time >= 120, `${s}: ${Math.round(r.time)} s`);
+  }
+});
