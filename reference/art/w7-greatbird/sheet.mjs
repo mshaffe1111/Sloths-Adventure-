@@ -1,0 +1,14 @@
+// The great stone bird's sheet: node reference/art/w7-greatbird/sheet.mjs <out.png>
+import { createRequire } from 'node:module'; import { readFileSync } from 'node:fs'; import { dirname, join } from 'node:path'; import { fileURLToPath } from 'node:url';
+const here = dirname(fileURLToPath(import.meta.url)), root = join(here, '../../..'); const { transformSync } = createRequire(join(root, 'package.json'))('esbuild'); const { chromium } = createRequire(import.meta.url)('playwright');
+const js = transformSync(readFileSync(join(here, 'greatStoneBirdArt.ts'), 'utf8'), { loader: 'ts', format: 'iife', globalName: 'B' }).code, W = 2000, H = 2390;
+const b = await chromium.launch(), p = await b.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 }); p.on('pageerror', (e) => console.log(String(e)));
+await p.setContent(`<body style="margin:0"><canvas id=c width=${W} height=${H}></canvas>`); await p.addScriptTag({ content: js });
+const uri = (f) => 'data:image/jpeg;base64,' + readFileSync(join(here, f)).toString('base64');
+await p.evaluate(async (scene) => { const g = document.getElementById('c').getContext('2d'); g.fillStyle = '#75807a'; g.fillRect(0, 0, 2000, 2390); const say = (t, x, y) => { g.fillStyle = '#fff'; g.font = '600 20px DejaVu Sans, sans-serif'; g.fillText(t, x, y); };
+  const q = (x, y, k, o, t, dir, side) => { g.save(); g.translate(x, y); g.scale(k, k); B.drawGreatStoneBird(g, 0, 0, { open: 1, wings: 1, beat: 0, lean: 0, phase: 'fly', ...o }, t, dir, side); g.restore(); }, gate = (x, y, k) => { g.save(); g.translate(x, y); g.scale(k, k); B.drawGreatGate(g, 0, 122); g.restore(); };
+  const k = 1.3; say('ASLEEP on the gate', 60, 34); gate(270, 500, k); q(270, 500, k, { open: 0, wings: 0, phase: 'asleep' }, 0); say('WAKES', 560, 34); gate(720, 500, k); q(720, 500, k, { wings: 0, phase: 'leap' }, 0); say('BREATH, wings out', 1000, 34); gate(1230, 500, k); q(1230, 500, k, { phase: 'breath' }, 0); say('GLIDES', 1600, 34); q(1760, 500, k, {}, 0.2);
+  say('one beat of her wings, 0.67 s', 60, 700); for (let i = 0; i < 6; i++) q(190 + i * 330, 1060, 0.95, { beat: 1 }, i / 9); say('DIVE, wings half shut', 60, 1130); q(260, 1480, 0.95, { wings: 0.55, lean: 0.22 }, 0.2); say('she turns as she sets off', 560, 1130); [0, 0.3, 0.7, 1].forEach((s, i) => q(700 + i * 330, 1480, 0.9, {}, 0.2, 1, s));
+  say('in the game, 7-4\'s place, at the game\'s size beside Pokey (put in by hand)', 60, 1535); const im = new Image(); im.src = scene; await im.decode(); const put = (x, f) => { g.save(); g.beginPath(); g.rect(x, 1555, 980, 824); g.clip(); g.drawImage(im, x - 380, 1555); g.translate(x, 1555); f(); g.restore(); }, z = 1.37;
+  put(10, () => { gate(620, 565 - 122 * z, z); q(620, 565 - 122 * z, z, { open: 0, wings: 0, phase: 'asleep' }, 0); }); put(1010, () => q(600, 520, z, { beat: 1, lean: 0.12 }, 0.07)); }, uri('scene.jpg'));
+await p.screenshot({ path: process.argv[2] }); await b.close();
