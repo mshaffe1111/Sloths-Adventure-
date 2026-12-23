@@ -68,7 +68,7 @@ export const GLIDE = { normal: 400, easy: 370 } as const;
 
 export interface Marks68 { roots: Array<{ x0: number; x1: number; up: number; beat: number }>; climbs: Array<{ x: number; from: number; to: number }>; lianas: Array<{ x: number; top: number; foot: number }>; flags: Array<{ x: number; up: number }>; claws: Array<{ x0: number; x1: number; up: number }>; /** the way he goes, place by place (x, px over the foot): what draws the picture before anybody has played it */ way: Array<[number, number]> }
 
-export function build68(s: Setting, to = 8): { layout: DirectLayout; marks: Marks68 } {
+export function build68(s: Setting, to = 9): { layout: DirectLayout; marks: Marks68 } {
   const easy = s === 'easy', beats: Beat[] = [], roots: InkRoot[] = [], climbs: InkClimb[] = [], marks: Marks68 = { roots: [], climbs: [], lianas: [], flags: [], claws: [], way: [] };
   let b: Beat = null!, n = 0, lift = 0;
   const Y = (up: number): number => TREE68.foot - up - lift;
@@ -191,12 +191,12 @@ export function build68(s: Setting, to = 8): { layout: DirectLayout; marks: Mark
     beat('10 it carries him');
     // (he holds the last root: the sun, the gray goes clear and comes up under his toes; he lets go, and as he swims for the middle it lifts him)
     // (a low bank by the last root: from it he can get out of the water while it stands at his toes)
-    root(0, 92, CARRY.toes + 16, 'plank');
+    root(0, 92, CARRY.toes + 8, 'plank');
     say(60, CRUX.last[2] - 124, LINES_68.sun, { on: tideMoves('gray', 0), band: undefined });
     for (const [x, up] of [[420, 3690], [560, 3690], [720, 3690], [900, 3700], [1080, 3710], [1260, 3790], [1380, 3890], [1480, 3990]] as const) petal(x, up, 0);
     beat('11 the ruins');
-    root(1540, 1860, CARRY.high + 22, 'shelf'); flag(1620, CARRY.high + 22);
-    climb(1776, CARRY.high + 22, 4190);
+    root(1540, 1860, CARRY.high + 8, 'shelf'); flag(1620, CARRY.high + 8);
+    climb(1776, CARRY.high + 8, 4190);
     root(1400, 1776 - ASIDE, 4190); arc(1320, 1400, 4210);
     root(1040, 1320, 4240, 'arch'); arc(960, 1040, 4230);
     root(560, 960, 4210, 'shelf');
@@ -213,7 +213,7 @@ export function build68(s: Setting, to = 8): { layout: DirectLayout; marks: Mark
   // THE GRAY under all of it: it climbs when he climbs, rests when he rests, and is never near his flag
   beats[0].floors!.push({ x0: 0, x1: TREE68.width, y: TREE68.bed });
   beats[0].tides = [{ id: 'gray', x0: 0, x1: TREE68.width, bed: TREE68.bed, from: TREE68.foot + GRAY.from, gray: true, follows: { gap: GRAY.gap, top: Y(top.up) + GRAY.flag }, fish: 0, moves: to >= 9 ? [
-    { when: { above: Y(CRUX.last[2] - 130 + HIGH), x0: CRUX.last[0] - 30, x1: CRUX.last[1] }, to: Y(CARRY.toes + HIGH), clear: 'bed', back: { x: 1620, floor: Y(CARRY.high + 22 + HIGH) } },
+    { when: { above: Y(CRUX.last[2] - 130 + HIGH), x0: CRUX.last[0] - 30, x1: CRUX.last[1] }, to: Y(CARRY.toes + HIGH), clear: 'bed', back: { x: 1620, floor: Y(CARRY.high + 8 + HIGH) } },
     { when: { above: Y(CARRY.toes - 90 + HIGH), x0: 1150, x1: 1400 }, to: Y(CARRY.high + HIGH) },
   ] : [] }];
   for (const q of beats) for (const k of ['floors', 'lianas', 'flags', 'petals', 'says', 'hearts'] as const) if (!q[k]?.length) delete q[k];
