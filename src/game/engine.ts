@@ -1004,6 +1004,7 @@ export class GameEngine {
     lightAt: (x, y) => e.lightAt(x, y),
     waterHushed: (x) => !!e.openW?.hushed(x), // (ENG-W6A)
     waterShiver: (x, k) => e.openW?.shiver(x, k),
+    dangers: (out) => { e.w5?.guideDangers(out); piecesGuideDangers(e.pieces, out); }, // (ENG-W6MUD)
     kitLights: () => e.kit?.lights() ?? [],
     wantOut: (id) => !!e.wants?.output(id),
     addRope: (r) => {
@@ -2021,6 +2022,7 @@ export class GameEngine {
     // the stage ended the normal way (cleared, restarted, left): nothing to come back to
     clearFlag();
     if (this.quietPlaces) sound.quietPlace(false);
+    if (this.currentStage.bells) sound.cutFarBell(); // (ENG-W6MUD)
     // (the help ladder's counts and its grown steps go with the stage)
     if (this.grown.length) {
       const gone = (q: Platform) => !this.grown.includes(q);
@@ -3552,6 +3554,8 @@ export class GameEngine {
             p.vx = dir * Math.min(Math.abs(p.vx), PUSH_SPEED);
             continue;
           }
+          // (soft mud: his feet down and his thumb into it, he digs; softMud.ts, pieces/mudPiece.ts, ENG-W6MUD)
+          if (plat.mud && p.grounded && thumb === (fromLeft ? 1 : -1)) { p.pushing = true; plat.mud.push = thumb; }
           p.x = fromLeft ? plat.x - half : plat.x + plat.width + half;
           if (fromLeft && p.vx > 0) p.vx = 0;
           if (fromRight && p.vx < 0) p.vx = 0;
@@ -3723,7 +3727,7 @@ export class GameEngine {
         // back: from there the way on can be out of reach, and he walked straight off it again, the red team's F10 on gen2 1-1 Roll A Easy)
         const prev = this.softAt;
         const fellOnto = !!prev && g && g.y > prev.y + 100 && g.width < 400 && !(prev.x >= g.x && prev.x <= g.x + g.width);
-        if (g && g.type === 'solid' && !g.broken && !g.push && !g.chase && g.width >= 60 && !fellOnto && g.pit !== 'hurt') {
+        if (g && g.type === 'solid' && !g.broken && !g.push && !g.chase && !g.mud && g.width >= 60 && !fellOnto && g.pit !== 'hurt') {
           // (a stage with hurt floors: a pillar, a piece with a mushroom on it and hurt floor on both sides, is never the put-back spot, and
           // on a ledge with a mushroom he is put back short of it, never inside the cap, which would throw him at once)
           const hs = this.currentStage.heartFalls, r = g.x + g.width;

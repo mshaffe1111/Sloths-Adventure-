@@ -134,6 +134,10 @@ export interface PieceHost {
    *  he claims it where he stands, as any flag), or still does ('same'): the app's kept flag is written again each time with what he holds */
   savePlace?(x: number, y: number, how: 'shut' | 'open' | 'same'): void;
   // [/ENG-W5F]
+  // [ENG-W6MUD]
+  /** what may cost him now, and its warning (StagePiece.guideDangers, all of them, and the cast's of World 5): pushed onto `out`. Dot keeps off them (dotPlace.ts) */
+  dangers?(out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void;
+  // [/ENG-W6MUD]
   /** the view: its left and top in world px and its size in screen px, and the zoom (a 'screen' piece maps world to screen by it) */
   readonly view: { readonly x: number; readonly y: number; readonly w: number; readonly h: number; readonly zoom: number };
 }
