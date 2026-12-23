@@ -188,6 +188,8 @@ import { DOT_LIGHT, offLight, placeOf, type DotLight, type LitThing } from './do
 import { HUSH, edgeGlow, lastLantern, leafStep, newLeaves, pastBorder, stepHush } from './hush.ts';
 import { drawBorder, drawCurtain, drawEdgeGlow, drawHush, drawLantern, drawLeaves, drawNoiseRing, drawTangle, warmHushArt } from './hushArt.ts';
 import { carryPieces, piecesDrawHero, drawPieces, exitPieces, piecesGuideDangers, piecesGuideWants, piecesHold, piecesHurt, piecesLift, piecesLight, piecesStats, piecesVeil, respawnPieces, skipPieces, startPieces, stepPieces } from './pieces/index.ts';
+import type { PictureRun } from './pictures/pictureRun.ts';
+import { FourWay } from './thumbs.ts';
 import { heroLight, lightAt as veilLightAt, type VeilLight, type VeilShade } from './lightField.ts';
 import { isFalseLiana } from './vineSnake.ts';
 import type { PieceHost, StagePiece } from './stagePiece.types.ts';
@@ -961,6 +963,28 @@ export class GameEngine {
   private quietWas = false;
   /** the game time the sweepers were last drawn at (their easing's step) */
   private sweepT = 0;
+  /** the carved picture he is in (pictures/pictureRun.ts), or none: while it is open the stage holds and it is all that steps */
+  private picture: { run: PictureRun; thumb: FourWay; wall: () => { x: number; y: number; w: number; h: number } } | null = null;
+  /** one step of the open picture: his thumb is its, one way at a time; done with, the stage goes on where it stood */
+  private stepPicture(dt: number) {
+    const { run, thumb } = this.picture!, inp = this.input;
+    // (said every step: his thumbs are the picture's, and Up on the keys or a stick is only up, the vine rule)
+    inp.takeThumbs(thumb);
+    inp.onVine = inp.onNet = true;
+    inp.update(dt);
+    run.step(dt, inp.pictureWay(thumb));
+    if (run.phase !== 'over') return;
+    this.picture = null;
+    inp.onVine = inp.onNet = false;
+    inp.takeThumbs(null);
+  }
+  private drawPicture(ctx: CanvasRenderingContext2D) {
+    const { run, wall } = this.picture!, z = this.zoom, w = wall();
+    ctx.save();
+    ctx.scale(1 / z, 1 / z);
+    run.draw(ctx, this.viewCssW, this.viewCssH, { x: (w.x - this.camera.x) * z, y: (w.y - this.camera.y) * z, w: w.w * z, h: w.h * z }, !this.currentStage.gray);
+    ctx.restore();
+  }
   /** the stage's runtime pieces on the one hook (pieces/index.ts): every registered kind its data lays, started at the stage's start */
   private pieces: StagePiece[] = [];
   /** the race (its pacer piece) whose end line has been said: once a race. A respawn keeps the piece and its verdict, so a finish crossed
@@ -1019,12 +1043,17 @@ export class GameEngine {
     shake: (n) => {
       e.camera.trauma = Math.min(1, e.camera.trauma + n);
     },
+    dugOut: (run) => e.dugP?.take(run), // [ENG-W6LIGHTS]
+    openPicture: (run, wall) => {
+      e.picture = { run, wall, thumb: new FourWay() };
+      e.player.vx = 0;
+    },
     lightAt: (x, y) => e.lightAt(x, y),
     waterHushed: (x) => !!e.openW?.hushed(x), // (ENG-W6A)
     waterShiver: (x, k) => e.openW?.shiver(x, k),
     did: (what) => e.waterDid(what), // (ENG-W6BASKET)
     says: (text, who) => e.saysAs(text, who), // (ENG-W6BASKET)
-    dangers: (out) => { e.w5?.guideDangers(out); piecesGuideDangers(e.pieces, out); }, // (ENG-W6MUD)
+    dangers: (out) => { e.w5?.guideDangers(out, e.player); piecesGuideDangers(e.pieces, out); }, // (ENG-W6MUD)
     // [ENG-W6TIDE]
     had: (name) => e.moments.includes(name),
     openWater: () => e.openW,
@@ -2063,6 +2092,8 @@ export class GameEngine {
   private graceMoves = -1;
 
   public stop() {
+    // (left with a picture open: its thumbs go back)
+    if (this.picture) { this.picture = null; this.input.takeThumbs(null); }
     // left with the run under way (the pause menu's exits, Restart; also in the last life's beat, before its Game Over report): what
     // it did is filed, so a medal that popped in play is kept. A run that already ended was filed then; a stopped engine is not again.
     if (this.isRunning && (!this.isGameOver || this.down?.last)) this.report(false, 0, true);
@@ -2377,6 +2408,13 @@ export class GameEngine {
     // a life lost: the world holds for the beat (AN-1; in update, so the bots that play the engine directly have it too)
     if (this.down) {
       this.stepDown(dt);
+      this.drumStep();
+      this.humStep();
+      return;
+    }
+    // (a carved picture: the world holds while he plays it: pictures/pictureRun.ts)
+    if (this.picture) {
+      this.stepPicture(dt);
       this.drumStep();
       this.humStep();
       return;
@@ -9313,6 +9351,7 @@ export class GameEngine {
     out.fernHelp = this.fernHelp;
     out.w5 = this.speakers();
     out.roomDoor = !!this.w5?.rooms?.atDoor(p);
+    out.door = this.exitTotemReached ? this.currentStage.exitTotemX : undefined;
     out.room = this.w5?.rooms?.here;
     // (the want kit's boxes her card keeps clear of: each wanting animal and the answer she points at, wantArt.ts wantKeepOuts)
     const wantsOut = this.wants ? wantKeepOuts(this.wants, this.gameTime, this.guideWants) : NO_W5_THINGS;
@@ -9332,7 +9371,7 @@ export class GameEngine {
     } else out.wants = wantsOut;
     // (World 5's butlers, their tea, the chairs that hop: what is live never stands under a card, w5Play.ts guideDangers)
     this.guideDangers.length = 0;
-    this.w5?.guideDangers(this.guideDangers);
+    this.w5?.guideDangers(this.guideDangers, p);
     if (this.pieces.length) piecesGuideDangers(this.pieces, this.guideDangers); // (ENG-W6A: rings on the water, and what comes up in them)
     out.dangers = this.guideDangers;
     // (a story panel holding play: her tips wait, and a card up steps aside until it closes: DotGuide.tsx; job 15)
@@ -10083,6 +10122,11 @@ export class GameEngine {
 
     // Clean viewport clearing to prevent any screen flicker or ghosting
     ctx.clearRect(0, 0, this.camera.viewportWidth, this.camera.viewportHeight);
+    if (this.picture?.run.full) {
+      this.drawPicture(ctx);
+      ctx.restore();
+      return;
+    }
     if (this.dotRun) {
       this.renderDot(ctx, dpr);
       ctx.restore();
@@ -10739,7 +10783,8 @@ export class GameEngine {
       // (World 5's light, a row's or the older one, is laid straight over it: the light's pictures carry it)
       else if (!bloom && (this.w5?.lightView || this.w5?.oldLight)) washVignette = takeVignetteUnder(world.id, this.camera.viewportWidth, this.camera.viewportHeight);
       if (this.openW) setWeatherFloor(this.openAirTop); // (ENG-SWIM: no firefly under the ground or the water)
-      if (!this.stroke?.bareAir) renderOverlay(ctx, world.id, this.camera.x, this.camera.viewportWidth, this.camera.viewportHeight, this.gameTime, this.quality > 0, ownScene, false);
+      // (a gray toy has none of the world's hanging vines, leaves or shade in front of it either: pieces/grayPiece.ts)
+      if (!this.stroke?.bareAir && !this.currentStage.gray) renderOverlay(ctx, world.id, this.camera.x, this.camera.viewportWidth, this.camera.viewportHeight, this.gameTime, this.quality > 0, ownScene, false);
       if (this.openW) setWeatherFloor(null);
     }
     if (bloom) drawBloom(ctx, rig, this.camera.viewportWidth, this.camera.viewportHeight);
@@ -10769,6 +10814,8 @@ export class GameEngine {
     }
     // (the stage's runtime pieces that glow in the dark and light nothing, over the veil: layer 'glow')
     if (this.pieces.length) drawPieces(this.pieces, ctx, 'glow', this.pieceHost);
+    // (a carved picture growing out of its wall, or going back into it: over the stage, which stands still)
+    if (this.picture) this.drawPicture(ctx);
     // a roof-rail hunter over the veil: its open eyes, and off screen and near, the jagged pulse on that edge (railArt.ts)
     if (this.cast?.railers.length) {
       const cam = { x: this.camera.x, y: this.camera.y, w: this.camera.viewportWidth, h: this.camera.viewportHeight };

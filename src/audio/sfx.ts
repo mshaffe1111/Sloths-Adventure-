@@ -317,6 +317,15 @@ export const SFX: Record<string, Fx> = {
     noise(core, { t, type: 'bandpass', f0: up ? 1300 : 3600, f1: up ? 4200 : 1100, q: 3, peak: up ? 0.03 : 0.05, attack: up ? 0.05 : secs * 0.96, dec: up ? secs : 0.05, dst: d });
   },
 
+  /** a stone with a face hears him (pieces/facePiece.ts): one low note from inside the stone, at once, with a knock of grit on its front */
+  stoneHears(core) {
+    const t = core.ctx.currentTime, d = out(core, 0.8);
+    tone(core, { t, f0: 110, f1: 104, dec: 0.75, attack: 0.012, peak: 0.34, dst: d });
+    tone(core, { t, f0: 220, f1: 209, dec: 0.45, attack: 0.012, peak: 0.13, dst: d });
+    tone(core, { t, f0: 331, dec: 0.22, peak: 0.05, dst: d });
+    noise(core, { t, type: 'bandpass', f0: 420, f1: 260, q: 2, peak: 0.12, dec: 0.09, dst: d, pink: true });
+  },
+
   /**
    * THE HORN FAR ABOVE (ENG-41A P4; World 4: the first sound of the General, no words): a war horn a long way off, heard from the bottom
    * of a gorge. A low brass call (a held note, then a step up a fourth, held and let die) through a dark filter, quiet and soaked in the

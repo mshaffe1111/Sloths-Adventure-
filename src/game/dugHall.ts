@@ -287,7 +287,7 @@ export function reachFrom(h: DugHall, from: DugNode, can: DugCan = ALL): Map<str
   while (todo.length) { const q = todo.pop()!, d = dropFrom(h, q); for (const n of [...alongFrom(h, q, can), ...(d ? [d] : [])]) if (!seen.has(nodeKey(n))) { seen.set(nodeKey(n), n); todo.push(n); } }
   return seen;
 }
-/** DOES THIS DIG LEAVE A ROAD: from every side of every square he can ever be on, can he get back to the hall, and to the door's square? '' yes; else from where not. For
+/** DOES THIS DIG LEAVE A ROAD: from every side of every square he can ever be on, can he get back to the sill, where his carving hangs, and to the door's square? '' yes; else from where not. For
  *  his own dig, the moment he steps out */
 export function dugRoad(h: DugHall, door?: { c: number; r: number }, can: DugCan = ALL): string {
   // (every place is asked by asking the other way round: who can reach the hall, who can reach the door)
@@ -295,9 +295,9 @@ export function dugRoad(h: DugHall, door?: { c: number; r: number }, can: DugCan
   for (let r = 0; r < h.rows.length; r++) for (let c = -1; c <= n; c++) all.push(...sidesOf(h, c, r, can));
   for (const q of all) { const d = dropFrom(h, q); for (const t of [...alongFrom(h, q, can), ...(d ? [d] : [])]) (back.get(nodeKey(t)) ?? back.set(nodeKey(t), []).get(nodeKey(t))!).push(q); }
   const who = (goal: DugNode[]) => { const seen = new Set(goal.map(nodeKey)), todo = [...goal]; while (todo.length) for (const q of back.get(nodeKey(todo.pop()!)) ?? []) if (!seen.has(nodeKey(q))) { seen.add(nodeKey(q)); todo.push(q); } return seen; };
-  const hall = who(all.filter((q) => q.r === 0)), out = door && !rockAt(h, door.c, door.r) ? who(all.filter((q) => q.c === door.c && q.r === door.r)) : null;
+  const hall = who(all.filter((q) => q.r === 0 && q.c === SILL)), out = door && !rockAt(h, door.c, door.r) ? who(all.filter((q) => q.c === door.c && q.r === door.r)) : null;
   for (const q of all) {
-    if (!hall.has(nodeKey(q))) return `no way back to the hall from ${nodeKey(q)}`;
+    if (!hall.has(nodeKey(q))) return `no way back to the sill from ${nodeKey(q)}`;
     if (out && !out.has(nodeKey(q))) return `no way to the door from ${nodeKey(q)}`;
   }
   return '';

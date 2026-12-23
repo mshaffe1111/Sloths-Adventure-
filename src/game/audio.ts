@@ -305,6 +305,8 @@ class SoundEngine {
   /** the lunch bell, far off, once, and the birds go quiet with it; and both cut now (pieces/bellPiece.ts) [ENG-W6MUD] */
   playFarBell(side: -1 | 0 | 1, birds: boolean) { this.c.farBell(side, birds); }
   cutFarBell() { this.c.cutFarBell(); }
+  /** a stone with a face hears him: one low stone note (pieces/facePiece.ts) */
+  playStoneHears() { this.c.fx('stoneHears'); }
   /** a war horn far above (World 4: the General's, no words; pieces/hornPiece.ts) */
   playHorn() { this.c.fx('horn'); }
   /** World 3's thorn vines lashing (they used to whoosh) */

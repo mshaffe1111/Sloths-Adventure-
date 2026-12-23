@@ -1,0 +1,43 @@
+/**
+ * picture — A CARVED PICTURE THAT PLAYS (ENG-W7DIG): one screen with its own small rules, which he goes into through a wall. This is what
+ * every such game is to the frame that runs it: a grid, one way at a time from the thumb, a step and a drawing. A game knows nothing of
+ * him, the stage, the engine or a world; the frame knows nothing of a game's rules.
+ */
+import type { Material } from './materials.ts';
+
+export type Way = 'left' | 'right' | 'up' | 'down';
+export const WAYS: readonly Way[] = ['left', 'right', 'up', 'down'];
+export const DX: Readonly<Record<Way, number>> = { left: -1, right: 1, up: 0, down: 0 };
+export const DY: Readonly<Record<Way, number>> = { left: 0, right: 0, up: -1, down: 1 };
+export const BACK: Readonly<Record<Way, Way>> = { left: 'right', right: 'left', up: 'down', down: 'up' };
+
+/** a square of a picture's grid */
+export interface Square { x: number; y: number }
+
+/** every picture is one square board, the same however the phone is held: turned, only its frame moves */
+export const BOARD = 9;
+
+export interface PictureGame<E extends string = string> {
+  readonly cols: number;
+  readonly rows: number;
+  /** the picture is finished */
+  readonly done: boolean;
+  /** what it hands to the stage outside, the same for every rule: the squares, in order (a dig: each one he dug) */
+  readonly squares: readonly Square[];
+  /** one fixed step: `way` is where the thumb says to go now (null: nowhere). What happened, for the sounds and the log; 'leave' is his
+   *  asking to go out by the edge he came in at. Gone back into, it goes on from where he left it */
+  step(dt: number, way: Way | null): readonly E[];
+  /** draw it whole, a cell `cell` px a side, its top left at 0, 0, in its material */
+  draw(ctx: CanvasRenderingContext2D, cell: number, m: Material): void;
+}
+/** a kind of picture: a rule with its layout */
+export interface PictureKind {
+  readonly id: string;
+  make(seed: number): PictureGame;
+}
+
+/** a small random of its own, so a picture plays the same from the same seed */
+export function dice(seed: number): () => number {
+  let r = (seed * 7919 + 17) >>> 0;
+  return () => (r = (Math.imul(r, 1664525) + 1013904223) >>> 0) / 4294967296;
+}

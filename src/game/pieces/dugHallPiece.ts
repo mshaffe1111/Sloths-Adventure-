@@ -7,6 +7,7 @@ import { sound } from '../audio.ts';
 import type { PieceHost, PieceHurt, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { Collectible, Platform, PlayerState } from '../types.ts';
+import { FRAME, pictureRect, type PictureRun } from '../pictures/pictureRun.ts';
 import { BAY, dugBlocks, dugCols, fallen, FALLS, leftOf, rockAt, rowAt, SILL, thinOf, topOf, without, type Dug, type DugHall } from '../dugHall.ts';
 
 const GRAY = { rock: '#6d7278', deep: '#565b61', line: '#2b2f33', back: '#a9afb3', mark: 'rgba(214, 220, 222, 0.75)', door: '#e8d59a' } as const;
@@ -51,6 +52,15 @@ export class DugHallPiece implements StagePiece {
   private get dug(): readonly Dug[] { return this.hall.falls?.squares ?? []; }
   /** his picture is done and this is what he hollowed: from now it falls when he steps out on the sill. A list that comes after it has fallen changes nothing */
   give(squares: readonly Dug[]) { if (this.mode === 'whole' && this.hall.falls) this.hall.falls = { ...this.hall.falls, squares: squares.map((q) => ({ x: q.x, y: q.y })) }; }
+  /** the picture he played in here, as he left it on the screen: it is what grows onto the hall */
+  private pic: PictureRun | null = null;
+  /** he is done with it, on the sill: his squares, and the breath goes on from the moment his picture stood still */
+  take(run: PictureRun) {
+    if (this.mode !== 'whole' || !this.hall.falls) return;
+    this.give(run.game.squares);
+    this.pic = run; this.mode = 'breath'; this.t = FRAME.hold; this.said = false;
+  }
+  private said = true;
   private get breath(): number { return this.easy ? FALLS.breath.easy : FALLS.breath.normal; }
   /** all holds still, and he with it */
   get holds(): boolean { return this.mode === 'breath' || this.mode === 'fall'; }
@@ -94,14 +104,15 @@ export class DugHallPiece implements StagePiece {
       return;
     }
     if (this.mode === 'breath') {
+      if (!this.said) { this.said = true; host.moment?.(DUG_MOMENTS.breath); }
       host.show();
       if (this.t < this.breath) return;
       const g = fallen(h), x0 = p.x, door = f.door, x1 = leftOf(h, door.c) + BAY.w / 2, now = host.t;
       this.opened = g.opened;
       if (g.opened) host.moment?.(DUG_MOMENTS.opened);
       // (what is next to him first, then each column a little before the view stands on it, any past the door's as it stands there; and of what is next to him the highest square last, as the view is home)
-      const next = [...g.hall.rows].flatMap((q, r) => [...q].flatMap((v, c) => (c <= SILL + 1 && v === '.' && h.rows[r][c] === '#' ? [{ c, r }] : []))), last = next.length > 1 ? next[0] : null, F = FALLS;
-      this.letFall(h.rows, g.hall.rows, (c, r) => now + (last && last.c === c && (last.r === r || r === 0) ? F.near + F.go + F.hold + F.back * 0.6 : c <= SILL + 1 ? 0 : Math.max(F.near, F.near + F.go * Math.min(1, (leftOf(h, c) - x0) / Math.max(1, x1 - x0)) - F.ahead)));
+      const all = [...g.hall.rows].flatMap((q, r) => [...q].flatMap((v, c) => (v === '.' && h.rows[r][c] === '#' ? [{ c, r }] : []))), by = Math.max(SILL + 1, Math.min(...all.map((q) => q.c))), next = all.filter((q) => q.c <= by), last = next.length > 1 ? next[0] : null, F = FALLS;
+      this.letFall(h.rows, g.hall.rows, (c, r) => now + (last && last.c === c && (last.r === r || r === 0) ? F.near + F.go + F.hold + F.back * 0.6 : c <= by ? 0 : Math.max(F.near, F.near + F.go * Math.min(1, (leftOf(h, c) - x0) / Math.max(1, x1 - x0)) - F.ahead)));
       this.his = g.hall;
       this.set(g.hall.rows, g.hall.out);
       for (const c of thinOf(this.hall)) this.thin.set(c, { t: -1, gone: false });
@@ -156,11 +167,12 @@ export class DugHallPiece implements StagePiece {
     const h = this.hall, v = host.view, x0 = v.x - 20, x1 = v.x + v.w / v.zoom + 20, y0 = v.y - 20, y1 = v.y + v.h / v.zoom + 20, n = dugCols(h), foot = topOf(h, h.rows.length), right = leftOf(h, n);
     if (layer === 'screen') { this.drawPicture(ctx, host); return; }
     if (x1 < h.x0 || x0 > right) return;
-    if (layer === 'back') {
+    // (a gray toy's flat ground is drawn over the far layer: there the hall's own back is drawn with its rock)
+    if ((layer === 'back') === !this.stage.gray) {
       ctx.fillStyle = GRAY.back; ctx.fillRect(Math.max(h.x0, x0), Math.max(h.y, y0), Math.min(right, x1) - Math.max(h.x0, x0), Math.max(0, Math.min(foot, y1) - Math.max(h.y, y0)));
       this.drawDoor(ctx);
-      return;
     }
+    if (layer === 'back') return;
     ctx.fillStyle = GRAY.rock;
     for (const b of this.blocks) if (b.x < x1 && b.x + b.w > x0 && b.y < y1 && b.y + b.h > y0) ctx.fillRect(b.x, b.y - (b.y > h.y ? 1 : 0), b.w, b.h + 1);
     ctx.fillStyle = GRAY.deep;
@@ -185,6 +197,8 @@ export class DugHallPiece implements StagePiece {
       ctx.stroke();
     }
     this.drawCracks(ctx);
+    // (a gray toy has no painted petal or heart: their stand-ins)
+    if (this.stage.gray) for (const q of this.things) if (!q.it.collected) { ctx.fillStyle = q.it.type === 'heart' ? '#d8323c' : '#d9688c'; ctx.strokeStyle = GRAY.line; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(q.it.x, q.it.y, 14, 0, 7); ctx.fill(); ctx.stroke(); }
     if (host.t !== this.now) this.falling(host.t);
     for (const d of this.drops) {
       const t = Math.max(0, this.now - d.at), a = Math.max(0, 1 - Math.max(0, t - 0.3) / (FALLS.drop - 0.3)), at = d.y + 750 * t * t + (t ? 0 : Math.max(0, 1 - (d.at - this.now) / 0.25) * Math.sin(this.now * 70 + d.y) * 2);
@@ -198,26 +212,29 @@ export class DugHallPiece implements StagePiece {
   /** THE PICTURE AND THE PLACE ARE ONE: his picture as he left it, at the size he dug it, square by square; then it grows till every square of it lies on its bay */
   private drawPicture(ctx: CanvasRenderingContext2D, host: PieceHost) {
     if (this.mode !== 'breath') return;
-    const h = this.hall, v = host.view, n = dugCols(h), rows = h.rows.length, tall = v.h > v.w, s = tall ? Math.min((v.w * 0.97) / n, 46) : (v.h * 0.945) / rows;
+    const h = this.hall, v = host.view, n = dugCols(h), rows = h.rows.length, tall = v.h > v.w, run = this.pic, at = run && pictureRect(n, rows, v.w, v.h, !this.stage.gray), s = at ? at.cell : tall ? Math.min((v.w * 0.97) / n, 46) : (v.h * 0.945) / rows;
     // (ONE THING GROWING: its size goes up by the same share each moment, about one point that stays where it is, so no side of it runs ahead; and what is its own alone, the frame, the air
     //  over it, goes out along the way: at the end his squares lie on the rock as lines, and fall from there)
-    const G = FALLS.grow, e = Math.max(0, Math.min(1, (this.t / this.breath - G.from) / G.over)), k = e * e * (3 - 2 * e), W = BAY.w * v.zoom, D = BAY.h * v.zoom, w = s * (W / s) ** k, d = s * (D / s) ** k;
+    const G = FALLS.grow, from = run ? FRAME.hold / this.breath : G.from, e = Math.max(0, Math.min(1, (this.t / this.breath - from) / (G.from + G.over - from))), k = e * e * (3 - 2 * e), W = BAY.w * v.zoom, D = BAY.h * v.zoom, w = s * (W / s) ** k, d = s * (D / s) ** k;
     const part = (a: number, b: number, now: number, from: number, to: number) => a + (b - a) * (Math.abs(to - from) < 1 ? k : (now - from) / (to - from));
-    const x = part((v.w - s * n) / 2, (h.x0 - v.x) * v.zoom, w, s, W), y = part(tall ? v.h * 0.156 : (v.h - s * rows) / 2, (topOf(h, 0) - v.y) * v.zoom, d, s, D), was = ctx.globalAlpha, a = was * Math.min(1, this.t / 0.15);
+    const x = part(at ? at.x : (v.w - s * n) / 2, (h.x0 - v.x) * v.zoom, w, s, W), y = part(at ? at.y : tall ? v.h * 0.156 : (v.h - s * rows) / 2, (topOf(h, 0) - v.y) * v.zoom, d, s, D), was = ctx.globalAlpha, a = was * Math.min(1, this.t / 0.15);
     const air = a * Math.max(0, 1 - k * 1.6), lie = a * Math.min(1, (1 - k) * 3);
+    if (run) { ctx.globalAlpha = was * Math.max(0, 1 - k * 1.6); ctx.fillStyle = run.material.round; ctx.fillRect(0, 0, v.w, v.h); }
     const dug = new Set(this.dug.map((q) => q.y * n + q.x));
     for (let r = 0; r < rows; r++) for (let c = 0; c < n; c++) {
       const open = r === 0 || dug.has(r * n + c);
-      if (r === 0) { ctx.globalAlpha = air; ctx.fillStyle = GRAY.back; ctx.fillRect(x + c * w, y, w + 0.6, d + 0.6); continue; }
+      if (r === 0) { if (run) continue; ctx.globalAlpha = air; ctx.fillStyle = GRAY.back; ctx.fillRect(x + c * w, y, w + 0.6, d + 0.6); continue; }
       ctx.globalAlpha = a; ctx.fillStyle = GRAY.rock; ctx.fillRect(x + c * w, y + r * d, w + 0.6, d + 0.6);
       if (!open) continue;
-      ctx.globalAlpha = lie; ctx.fillStyle = GRAY.back; ctx.fillRect(x + c * w, y + r * d, w + 0.6, d + 0.6);
+      if (!run) { ctx.globalAlpha = lie; ctx.fillStyle = GRAY.back; ctx.fillRect(x + c * w, y + r * d, w + 0.6, d + 0.6); }
       ctx.globalAlpha = a; ctx.strokeStyle = GRAY.line; ctx.lineWidth = 2 + 2 * k * v.zoom; ctx.strokeRect(x + c * w + 1.5, y + r * d + 1.5, w - 3, d - 3);
     }
+    // (the air over it goes out first: he and the wall it hung on are there behind it; what he dug lies on till it is the rock's)
+    if (run) for (const [alpha, from, tall] of [[air, 0, d], [lie, d, d * (rows - 1)]] as const) if (alpha > 0) { ctx.save(); ctx.beginPath(); ctx.rect(x - w, y + from, w * (n + 2), tall); ctx.clip(); ctx.globalAlpha = alpha; ctx.translate(x, y); ctx.scale(w / s, d / s); run.game.draw(ctx, s, run.material); ctx.restore(); }
     // (what stands on the hall stands on its top line, and grows with it to where it is)
-    ctx.globalAlpha = a;
+    ctx.globalAlpha = run ? a * Math.min(1, k * 4) : a;
     h.falls!.stands?.forEach((what, c) => { if (what) { ctx.fillStyle = what === 'heart' ? '#d8323c' : '#d9688c'; ctx.beginPath(); ctx.arc(x + (c + 0.5) * w, y + d * (0.6 + 0.157 * k), s * 0.2 + (14 * v.zoom - s * 0.2) * k, 0, 7); ctx.fill(); ctx.strokeStyle = GRAY.line; ctx.lineWidth = 2; ctx.stroke(); } });
-    ctx.globalAlpha = air; ctx.strokeStyle = GRAY.line; ctx.lineWidth = 3; ctx.strokeRect(x, y, w * n, d * rows);
+    ctx.globalAlpha = run ? air * Math.min(1, k * 4) : air; ctx.strokeStyle = GRAY.line; ctx.lineWidth = 3; ctx.strokeRect(x, y, w * n, d * rows);
     ctx.globalAlpha = was;
   }
   /** the thin bays: a crack across each, wider and shaking once he has trodden on it */

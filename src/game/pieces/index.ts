@@ -73,6 +73,9 @@ import { TIDE_PIECE } from './tidePiece.ts'; // [ENG-W6TIDE]
 import { TURN_PIECE } from './turnPiece.ts'; // [ENG-W6TIDE]
 import { LOOK_ALONG_PIECE } from './lookAlongPiece.ts'; // [ENG-W6TIDE]
 import { LOOK_DOWN_PIECE } from './lookDownPiece.ts';
+import { FACE_PIECE } from './facePiece.ts';
+import { GRAY_PIECE } from './grayPiece.ts';
+import { PICTURE_PIECE } from './picturePiece.ts';
 
 /** every kind of runtime piece, in the order they step and draw. (The walking giant stands before everything that moves on its beat:
  *  the thread and the frog line read this step's footfall, and a beat script on another name steps beside it. The ledges' glow comes after
@@ -82,6 +85,8 @@ export const PIECE_KINDS: PieceKind[] = [RIDE_PIECE, PAD_PIECE, VINE_SNAKE_PIECE
 PIECE_KINDS.push(STROKE_PIECE); // (ENG-W6STROKE)
 PIECE_KINDS.push(LOOK_ALONG_PIECE, TURN_PIECE, TIDE_PIECE); // [ENG-W6TIDE] (after the open water, which the tide moves)
 PIECE_KINDS.push(FOOTPRINTS_PIECE, MUD_PIECE, DOT_PLACE_PIECE, JACKFRUIT_PIECE, BELL_PIECE); // (ENG-W6MUD: Dot after what he digs and what is a danger this step)
+PIECE_KINDS.push(FACE_PIECE, PICTURE_PIECE); // (ENG-W7FACE, ENG-W7DIG)
+PIECE_KINDS.unshift(GRAY_PIECE); // (it draws over all there is: what a gray toy asks about comes after it)
 
 /** the stage's pieces: each kind its data lays, in the registry's order */
 export function startPieces(stage: GeneratedStage, host: PieceHost): StagePiece[] {
