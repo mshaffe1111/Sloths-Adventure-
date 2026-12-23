@@ -68,6 +68,7 @@ const EVEN = 5.5, LIGHT = 100, sheetRed = (w) => !!w && w.even < EVEN && w.light
 const LOOKED = [
   { stage: '5-5', shape: 'upright', x: 7930, y: 2140, was: 'the foot of the far trees' },
   { stage: '5-5', shape: 'upright', x: 6360, y: 2100, was: 'flowers over the mist' },
+  { stage: '5-5', shape: 'upright', x: 6120, y: 2384, was: 'flowers over the mist, the lead on b3ffceed29' },
   { stage: '5-5', shape: 'upright', x: 18373, y: 842, was: 'the edge of the far hill' },
   { stage: '5-5', shape: 'upright', x: 18463, y: 842, was: 'the edge of the far hill' },
 ];
@@ -76,6 +77,8 @@ const LOOKED = [
 const SHEETS = [
   { stage: '5-5', shape: 'sideways', x: 17587, even: 5.0 }, { stage: '5-5', shape: 'upright', x: 6360, even: 4.7 }, { stage: '5-5', shape: 'upright', x: 20695, even: 2.9 },
   { stage: '5-5', shape: 'upright', x: 20803, even: 4.1 }, { stage: '5-5', shape: 'upright', x: 3430, even: 5.1 },
+  // (and on the join's 1a956c44b, Easy, 12:32 PM ET)
+  { stage: '5-5', shape: 'upright', x: 17587, even: 3.6 }, { stage: '5-5', shape: 'upright', x: 22021, even: 1.9 },
 ];
 const passed = (stage, shape, x, w) => SHEETS.some((k) => k.stage === stage && k.shape === shape && Math.abs(k.x - x) < 20 && w.even >= k.even - 0.15);
 const from = (at) => (at === 0 ? 'from its near end' : at === 1 ? 'from its far end' : at === 2 ? 'gliding on past the foothold it begins at' : `in the air, ${at} of the way`);
