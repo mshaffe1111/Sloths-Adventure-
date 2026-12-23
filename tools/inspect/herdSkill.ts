@@ -50,6 +50,9 @@ function breathStep(p: PlayerState, b: Back, high: number, air: number, easy: bo
 }
 
 function herdStep(b: Bot, w: NeighboursPiece, h: HerdRun, d: number): Step {
+  // (off the bank, at the first of them)
+  const lip = h.h.row.x, one = h.lines[0].b[0];
+  if (!h.started && !h.over && b.sim.p.grounded && d > 0 && b.sim.p.x < lip + 8 && b.sim.p.x > lip - 120 && one.phase === 'up') return hopTo(b, b.sim.p, lip, d, { x: one.x, near: 20 });
   const p = b.sim.p, plan = h.h.plan, l = h.lines[h.line].b, under = h.lines[h.line].plat.findIndex((q) => q.id === b.e.standingOnId), cur = p.grounded && under >= 0 ? under : h.cur, last = cur === l.length - 1;
   if (!h.started || h.over) return null;
   if (h.h.row.breath !== undefined && !Number.isNaN(h.air)) { const s = breathStep(p, h.breather, h.h.row.breath, h.air, b.e.easy, b.sim.platforms); if (s) return s; }
@@ -71,7 +74,13 @@ function herdStep(b: Bot, w: NeighboursPiece, h: HerdRun, d: number): Step {
     return still(p, here.x, 24);
   }
   if (last) return h.h.row.breath !== undefined ? still(p, here.x, 24) : h.s < h.by - 24 ? atLip(p, here, d) : null;
-  return nextStep(p, here, l[cur + 1], d, b);
+  const next = l[cur + 1], after = l[cur + 2];
+  // (a tired one ahead: over her, once there is not time enough left on her for him; else quickly on and off, as any small one)
+  if (next === h.tiring && after?.phase === 'up' && leftOf(next) < 0.6 + 2 * Math.max(0.3, b.who.stopReact)) return hopTo(b, p, here.x + (d * here.w) / 2, d, { x: after.x - d * 30, near: 24, two: true });
+  const s = nextStep(p, here, next, d, b);
+  // (she is small, or the one past her is not up: he sees that, and hops at HER, no further; the route has a herd as one long floor. DIRECT-63's find)
+  if (!s && next.phase === 'up' && (next.w < 120 || (after && after.phase !== 'up'))) return hopTo(b, p, here.x + (d * here.w) / 2, d, { x: next.x, near: 14 });
+  return s;
 }
 interface Floor { x: number; w: number }
 /** all of it that is a floor: a caiman that never yawns, its shut nose too */
@@ -79,6 +88,8 @@ const floorOf = (q: Neighbour): Floor => { const h = q.row.who === 'caiman' && !
 /** on `here`, the next to hop to is `next`: is it there */
 function nextStep(p: PlayerState, here: Back, next: Back, d: number, b: Bot, floors: { here: Floor; next: Floor } = { here, next }): Step {
   const gap = (floors.next.x - floors.here.x) * d - (floors.next.w + floors.here.w) / 2, there = next.phase === 'up' && gap < FAR + 30 && leftOf(next) > 1.2;
+  // (at HER, by his own thumb: the route has a row of them as one long floor, and he sailed past her; DIRECT-63's find)
+  if (there && p.grounded) return hopTo(b, p, floors.here.x + (d * floors.here.w) / 2, d, { x: floors.next.x, near: 20 });
   if (there || shiverOf(here, b.e.easy) > Math.min(0.5, b.who.stopReact)) return null;
   return atLip(p, floors.here, d);
 }
@@ -87,8 +98,8 @@ function nextStep(p: PlayerState, here: Back, next: Back, d: number, b: Bot, flo
  * ON AND OFF THE HERON, his own hops: its head is no stone to the bots' eye (it is low, and then it is as high as the bank past it), so they leapt over it
  * at the bank. From the lip, one jump at the head, and he steers to come down on it; and from up there, over to the ledge
  */
-const flying = new WeakMap<object, { x: number; near: number; t: number; from: number }>();
-function hopTo(bot: object, p: PlayerState, lip: number, d: number, to: { x: number; near: number }): Step {
+const flying = new WeakMap<object, { x: number; near: number; t: number; from: number; two?: true }>();
+function hopTo(bot: object, p: PlayerState, lip: number, d: number, to: { x: number; near: number; two?: true }): Step {
   if ((lip - p.x) * d > 20) return { pad: on(d) };
   flying.set(bot, { ...to, t: 0, from: (bot as Bot).e.standingOnId });
   return { pad: { ...on(d), press: true, jump: true } };
@@ -98,7 +109,9 @@ function flight(bot: object, p: PlayerState): Step {
   if (!f) return null;
   // (his thumb's press is a few steps on its way to the glass: still on what he left)
   if ((p.grounded && (f.t > 14 || (bot as Bot).e.standingOnId !== f.from)) || p.swim || p.hanging || p.climbing || ++f.t > 150) { flying.delete(bot); return null; }
-  return { pad: { ...(Math.abs(f.x - p.x) > f.near ? on(f.x - p.x) : {}), ...(p.vy < 0 ? { jump: true } : {}) } };
+  // (right over a tired one: the second jump near the top of the first)
+  const again = f.two && f.t > 6 && p.vy > -90 && p.jumpsLeft > 0 && !p.isDoubleJumping;
+  return { pad: { ...(Math.abs(f.x - p.x) > f.near ? on(f.x - p.x) : {}), ...(p.vy < 0 || again ? { jump: true } : {}), ...(again ? { press: true } : {}) } };
 }
 
 /** the neighbour he would come to next, `d` of x */
@@ -107,6 +120,12 @@ function ahead(w: NeighboursPiece, x: number, d: number, but?: Neighbour): Neigh
   for (const q of w.rows) if (q !== but && (q.b.x - x) * d > 0 && (!best || (best.b.x - q.b.x) * d > 0)) best = q;
   return best;
 }
+/** is there ground to stand on between two edges (px), about as high as he stands: then that is his next hop, not the back past it (DIRECT-63's find: he stood
+ *  for good on a back, waiting for one that lay past a pillar of earth) */
+const groundBetween = (platforms: readonly Platform[], from: number, to: number, y: number): boolean => {
+  const a = Math.min(from, to) + 8, z = Math.max(from, to) - 8;
+  return platforms.some((q) => q.type === 'solid' && !q.broken && !q.bed && q.art !== 'kit' && q.x < z && q.x + q.width > a && q.y > y - 130 && q.y < y + 110);
+};
 export function herdBotStep(bot: unknown): Step {
   const b = bot as Bot;
   if (!HERD_SKILL.on || !(b.sim.stage as { neighbours?: unknown }).neighbours) return null;
@@ -135,6 +154,7 @@ export function herdBotStep(bot: unknown): Step {
     if (here.row.yawns && faceOf(here.row) === d && here.gapeT > seen && here.gape < 0.97) return atLip(p, here.b, d);
     const next = ahead(w, p.x, d, here);
     const hf = floorOf(here), nf = next && floorOf(next), gap = nf ? (nf.x - hf.x) * d - (nf.w + hf.w) / 2 : Infinity;
+    if (nf && gap > 16 && groundBetween(b.sim.platforms, hf.x + (d * hf.w) / 2, nf.x - (d * nf.w) / 2, p.y)) return null;
     if (next?.row.who === 'heron' && gap < 200) return next.lift > 0.15 || Math.abs(p.vx) > 330 ? atLip(p, here.b, d) : hopTo(b, p, here.b.x + (d * here.b.w) / 2, d, { x: next.b.x, near: 12 });
     if (next && gap < 330) return mouthStep(p, here.b, next, d, seen) ?? nextStep(p, here.b, next.b, d, b, { here: floorOf(here), next: floorOf(next) });
     return null;
@@ -147,7 +167,7 @@ export function herdBotStep(bot: unknown): Step {
   if (b.sim.platforms.some((q) => q !== floor && q.type === 'solid' && !q.broken && !q.bed && q.art !== 'kit' && q.x < lip + d * 24 && q.x + q.width > lip + d * 24 && q.y < floor.y + 200)) return null;
   if (gap < 0 || gap > 300 || (lip - p.x) * d > 120) return null;
   // (a ride: at her where she lies now, never at a place she only swims to later, as the route's one long floor has it; DIRECT-63's find)
-  if (next.row.ride && next.b.phase === 'up' && next.s < 0.02 && gap <= FAR + 30) return hopTo(b, p, lip, d, { x: next.b.x, near: 20 });
+  if (next.b.phase === 'up' && (!next.row.ride || next.s < 0.02) && gap <= FAR + 30 && !next.row.yawns) return hopTo(b, p, lip, d, { x: next.b.x, near: 20 });
   return mouthStep(p, me, next, d, seen) ?? (next.b.phase !== 'up' || gap > FAR + 30 ? atLip(p, me, d) : null);
 }
 /** a mouth toward him that will open, or is opening: he waits till it is wide and it is plain where it ends */

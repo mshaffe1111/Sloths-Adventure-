@@ -6,8 +6,10 @@
  */
 import type { Platform } from '../../src/game/types.ts';
 
-export interface WalkPt { x: number; y: number; ride?: string; rope?: true; swim?: true; /** he hops here: where he comes down, and whether it takes the second jump */ hop?: { x: number; y: number; two?: true } }
+export interface WalkPt { x: number; y: number; ride?: string; rope?: true; swim?: true; /** he hops here: where he comes down, and whether it takes the second jump */ hop?: { x: number; y: number; two?: true; /** he only walks off here, and comes down there */ off?: true } }
 export interface Chain { id: string; x: number; w: number; bottom: number; top: number }
+/** a raft in a tank (tank.ts): from the landing at its foot, by the door's side, to a floor level with its rim */
+export interface Lift { id: string; x: number; w: number; low: number; high: number; door: -1 | 1 }
 /** a plain hop and a double jump: up, and across (px) */
 const HOP = { up: 98, gap: 112 }, DBL = { up: 150, gap: 205, flat: 50 }, BODY = 89, HALF = 20, THIN = 50, OVER = 84;
 
@@ -16,7 +18,7 @@ interface Edge { to: number; pts: WalkPt[]; cost: number }
 
 type Pt = { x: number; y: number };
 /** the ways on foot over these floors, worked out once: from a point to each of some others, null where there is none */
-export function walker(platforms: readonly Platform[], chains: readonly Chain[] = [], dbl = true): (a: Pt, to: readonly Pt[]) => Array<{ pts: WalkPt[]; cost: number } | null> {
+export function walker(platforms: readonly Platform[], chains: readonly Chain[] = [], lifts: readonly Lift[] = [], dbl = true): (a: Pt, to: readonly Pt[]) => Array<{ pts: WalkPt[]; cost: number } | null> {
   const P = platforms.filter((p) => !p.broken && p.type !== 'bouncy');
   const under = (x: number, y: number) => P.filter((p) => x >= p.x - 2 && x <= p.x + p.width + 2 && Math.abs(p.y - y) < 4)[0];
   /** is this box clear of wood? (thin shelves are jumped through from under: `thin` counts them too) */
@@ -43,7 +45,7 @@ export function walker(platforms: readonly Platform[], chains: readonly Chain[] 
       for (const [x, z] of [[q.x - HALF - 6, q.x + HALF + 6], [qx1 + HALF + 6, qx1 - HALF - 6]] as const) if (x > p.x + 2 && x < px1 - 2 && (up <= HOP.up || dbl) && clear(Math.min(x, z) - HALF, Math.max(x, z) + HALF, q.y - BODY, q.y - 2, [q]) && clear(x - HALF + 2, x + HALF - 2, q.y - BODY, p.y - 2, [p, q])) link(p, x, q, z, [{ x, y: p.y, hop: { x: z, y: q.y, ...(up > HOP.up ? { two: true as const } : {}) } }, { x: z, y: q.y }], up > HOP.up ? 120 : 20);
     }
     // (off its end, straight down)
-    if (up < 0) for (const [x, z] of [[p.x + 8, p.x - HALF - 8], [px1 - 8, px1 + HALF + 8]] as const) if (z > q.x + 2 && z < qx1 - 2 && clear(z - HALF + 3, z + HALF - 3, p.y - BODY, q.y - 2, [q]) && clear(z - HALF + 3, z + HALF - 3, p.y + 2, q.y - 2, [q, p], true)) link(p, x, q, z, [{ x, y: p.y }, { x: z, y: p.y + 8 }, { x: z, y: q.y }], 20);
+    if (up < 0) for (const [x, z] of [[p.x + 8, p.x - HALF - 8], [px1 - 8, px1 + HALF + 8]] as const) if (z > q.x + 2 && z < qx1 - 2 && clear(z - HALF + 3, z + HALF - 3, p.y - BODY, q.y - 2, [q]) && clear(z - HALF + 3, z + HALF - 3, p.y + 2, q.y - 2, [q, p], true)) link(p, x, q, z, [{ x, y: p.y, hop: { x: z, y: q.y, off: true } }, { x: z, y: p.y + 8 }, { x: z, y: q.y }], 20);
     // (on across, where two floors of one height meet)
     if (Math.abs(up) < 2 && gap > -4 && gap <= 2) { const d = q.x >= px1 - 4 ? 1 : -1, e = d > 0 ? px1 : p.x; link(p, e - d * 8, q, e + d * 8, [{ x: e - d * 8, y: p.y }, { x: e + d * 8, y: q.y }], 0); }
     // (over a gap)
@@ -57,6 +59,13 @@ export function walker(platforms: readonly Platform[], chains: readonly Chain[] 
   for (const c of chains) {
     const near = P.filter((p) => { const g = Math.max(p.x - c.x - c.w / 2, c.x - c.w / 2 - p.x - p.width); return g > -1 && g <= 90 && p.y <= c.bottom - 10 && p.y >= c.top + 90; });
     for (const p of near) for (const q of near) if (p.y - q.y > 60) { const s = p.x > c.x ? 1 : -1, d = q.x > c.x ? 1 : -1, x = c.x + s * (c.w / 2 + 34), z = c.x + d * (c.w / 2 + 34); if (x > p.x && x < p.x + p.width && z > q.x && z < q.x + q.width) link(p, x, q, z, [{ x, y: p.y }, ...Array.from({ length: Math.ceil((p.y - q.y) / 24) }, (_, i) => ({ x: c.x, y: p.y - i * 24, ride: c.id })), { x: z, y: q.y }], -0.7 * (p.y - q.y)); }
+  }
+  for (const l of lifts) {
+    const edge = l.x + l.door * (l.w / 2 + 46);
+    for (const p of P) if (Math.abs(p.y - l.low) < 3 && edge > p.x && edge < p.x + p.width) for (const d of [-1, 1]) for (const q of P) {
+      const z = l.x + d * (l.w / 2 + 60);
+      if (Math.abs(q.y - l.high) < 3 && z > q.x && z < q.x + q.width) link(p, edge, q, z, [{ x: edge, y: p.y }, ...Array.from({ length: Math.ceil((l.low - l.high) / 24) + 1 }, (_, i) => ({ x: l.x, y: Math.max(l.high, l.low - i * 24), ride: l.id })), { x: z, y: q.y }], 0.5 * (l.low - l.high));
+    }
   }
   return (a, to) => {
     const fixed = nodes.length, mine: Array<[Platform, number]> = [], A = under(a.x, a.y);

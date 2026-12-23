@@ -479,8 +479,20 @@ export function placeSpeaker(v: GuideView, by: { x: number; y: number; kind?: st
     const x0 = Math.max(r.x0, Math.min(r.x1 - w, x - w / 2)), box = { x0, y0: yy - BUBBLE_TAG_H, x1: x0 + w, y1: yy + h };
     if (![safe.keepOut, safe.never ?? [], avoid, hard, law, soft, pick, must].some((l) => l.some((k) => overlap(box, k) > 0))) return { x: x0, y: yy, tail: 't', at: Math.max(18, Math.min(w - 30, x - x0 - 8)), cost: b.cost };
   }
+  // (an otter is small, one of several, and Pokey stands close by him: a card far off reads as another's. So it goes under his feet or over his head, slid
+  //  along till it is clear of everything, before it goes far; what a double jump might pass gives way first. ENG-W6LIGHTS)
+  if (by.kind === 'otter' && Math.max(b.x - x, x - b.x - w, b.y - BUBBLE_TAG_H - y, y - b.y - h) > OTTER_FAR) {
+    const all = [safe.keepOut, safe.never ?? [], avoid, hard, law, pick, must], up = y - upR * z - 12 - h, dn = y + down * z + 12 + BUBBLE_TAG_H;
+    for (const lists of [[...all, soft], all]) for (let d = 0; d <= w / 2 - 18; d += 6) for (const [y0, tail] of [[dn, 't'], [up, 'b']] as const) for (const s of [-1, 1]) for (let k = 0; k <= 24; k += 6) {
+      const x0 = Math.max(r.x0, Math.min(r.x1 - w, x - w / 2 + s * d)), yy = y0 + (tail === 't' ? k : -k), box = { x0, y0: yy - BUBBLE_TAG_H, x1: x0 + w, y1: yy + h };
+      if (box.y0 < r.y0 || box.y1 > r.y1 || lists.some((l) => l.some((q) => overlap(box, q) > 0))) continue;
+      return { x: x0, y: yy, tail, at: Math.max(18, Math.min(w - 30, x - x0 - 8)), cost: b.cost };
+    }
+  }
   return b;
 }
+/** an otter's card this far from his face or nearer reads as his (screen px) */
+const OTTER_FAR = 72;
 
 /**
  * Has Pokey come under a card that is already up (at bx, by, size bw x bh, screen px)? Then it moves to the half of the screen away from

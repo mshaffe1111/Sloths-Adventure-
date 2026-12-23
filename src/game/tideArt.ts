@@ -5,10 +5,11 @@
  */
 import { trackAtlas } from './atlasLoader.ts';
 import type { FloatKind, MastRow } from './tide.ts';
-import { DRY, MAST, mastTurn } from './tide.ts';
+import { DRY, FLOATS, MAST, mastTurn } from './tide.ts';
+import { TANK, type TankRow } from './tank.ts';
 import type { OpenWaterRow } from './openWater.ts';
 import { skyHour, skyHourKey, thin } from './skyHours.ts';
-import { clearFoot, drawClearFront, drawMud, drawSand, grayFoot, WATER_FRAMES, type Bed, type WaterView } from './openWaterArt.ts';
+import { clearFoot, drawBankToes, drawClearBody, drawClearFront, drawMud, drawSand, grayFoot, WATER_FRAMES, type Bed, type WaterView } from './openWaterArt.ts';
 
 /** the floats' pictures: where on the sheet, how far down the picture its deck lies (a share of its height), how much wider than its floor it is drawn */
 export const FLOAT_URL = new URL('../assets/w6/tide-floats.webp', import.meta.url).href;
@@ -17,7 +18,7 @@ export const FLOAT_FRAMES: Record<FloatKind | 'mast', { x: number; y: number; w:
   canoe: { x: 0, y: 105, w: 400, h: 167, deck: 0.44, over: 1.12, what: 'an old canoe, side on, a board across it to stand on' },
   barrel: { x: 0, y: 276, w: 129, h: 132, deck: 0.03, over: 1.04, what: 'a barrel standing on its end, afloat to its middle' },
   boat: { x: 0, y: 412, w: 369, h: 158, deck: 0.1, over: 1.04, what: 'a flat fishing boat, side on, decked over' },
-  mast: { x: 0, y: 574, w: 760, h: 84, deck: 0.28, over: 1, what: 'a ship\'s mast, lying: its foot at the left, 34 px thick to walk on, any length to 520 px; it stands up on that foot. Its nest is the barrel for now' },
+  mast: { x: 0, y: 574, w: 760, h: 84, deck: 0.28, over: 1, what: "a ship's mast, lying: its foot at the left, 34 px thick to walk on, any length to 520 px; it stands up on that foot. Its nest, bands and rope: TIDE_FRAMES" },
 };
 let sheet: HTMLImageElement | null = null, sheetOk = false;
 function floatsReady(): boolean {
@@ -30,6 +31,10 @@ function floatsReady(): boolean {
 
 export const TIDE_FRAMES = {
   murk: { w: 64, h: 110, what: 'the gray that is still there under clear water: its soft top, from nothing to solid; repeats across' },
+  deepFade: { w: 64, h: 170, what: 'clear water\'s foot, coming in over its picture: its far roots go into the deep instead of ending on a line; repeats across' },
+  nest: { w: 190, h: 190, what: 'a crow\'s nest seen from the side, for a floor 100 px across (its deck 112 px down the picture): a tub of planks with two iron hoops, a rail behind him broken on one side, a rag of flag on its own stick' },
+  band: { w: 46, h: 13, what: 'an iron band round the mast, a bolt in it' },
+  rope: { w: 34, h: 110, what: 'a rope cut through, hanging from the mast\'s head, its end frayed' },
   puddle: { w: 170, h: 16, what: 'a puddle left on the wet sand' },
   gush: { w: 150, h: 140, what: 'water bursting from a hole in a wall, to the right, falling as it goes (mirrored for the left)' },
   foam: { w: 150, h: 44, what: 'the foam where it comes down' },
@@ -44,6 +49,61 @@ const PAINT: Record<TideFrame, (g: G, w: number, h: number) => void> = {
     for (let k = 0; k <= 8; k++) { const u = k / 8; s.addColorStop(u, `rgba(${c}, ${(0.97 * u * u * (3 - 2 * u)).toFixed(3)})`); }
     g.fillStyle = s;
     g.fillRect(0, 0, w, h);
+  },
+  deepFade(g, w, h) {
+    g.fillStyle = clearFoot();
+    g.fillRect(0, 0, w, h);
+    const s = g.createLinearGradient(0, 0, 0, h);
+    for (let k = 0; k <= 8; k++) { const u = k / 8; s.addColorStop(u, `rgba(0, 0, 0, ${(u * u * (3 - 2 * u)).toFixed(3)})`); }
+    g.globalCompositeOperation = 'destination-in';
+    g.fillStyle = s;
+    g.fillRect(0, 0, w, h);
+    g.globalCompositeOperation = 'source-over';
+  },
+  nest(g) {
+    const INK = '#1d1510', D = 112, C = 95, line = (pts: ReadonlyArray<readonly [number, number]>, close = false) => { g.beginPath(); pts.forEach(([x, y], k) => (k ? g.lineTo(x, y) : g.moveTo(x, y))); if (close) g.closePath(); };
+    g.lineJoin = g.lineCap = 'round';
+    /** a stick from a to b, `t` thick, inked round */
+    const stick = (x0: number, y0: number, x1: number, y1: number, t: number, wood: string) => { line([[x0, y0], [x1, y1]]); g.strokeStyle = INK; g.lineWidth = t + 5; g.stroke(); g.strokeStyle = wood; g.lineWidth = t; g.stroke(); g.strokeStyle = 'rgba(214, 182, 140, 0.35)'; g.lineWidth = 1.6; line([[x0 - t * 0.25, y0], [x1 - t * 0.25, y1]]); g.stroke(); };
+    // the flag's stick and its rag, torn along its free edge
+    stick(C + 40, D - 6, C + 46, D - 104, 5, '#77583c');
+    line([[C + 46, D - 102], [C + 22, D - 98], [C - 2, D - 104], [C - 26, D - 97], [C - 18, D - 88], [C - 30, D - 82], [C - 12, D - 76], [C - 22, D - 66], [C + 2, D - 68], [C + 24, D - 64], [C + 44, D - 68]], true);
+    g.fillStyle = '#8c3f38'; g.fill();
+    g.save(); g.clip(); g.fillStyle = 'rgba(40, 14, 16, 0.28)'; for (const x of [C + 30, C + 6, C - 16]) { g.beginPath(); g.ellipse(x, D - 80, 6, 26, 0.2, 0, 7); g.fill(); } g.fillStyle = 'rgba(29, 21, 16, 0.85)'; g.beginPath(); g.ellipse(C + 14, D - 84, 5, 4, 0.4, 0, 7); g.fill(); g.restore();
+    g.strokeStyle = INK; g.lineWidth = 3; g.stroke();
+    // the rail behind him: whole on the right, on the left one post stands and one is snapped, its top rail hanging
+    for (const [x, up] of [[C + 48, 40], [C + 18, 42], [C - 14, 42]] as const) stick(x, D, x, D - up, 7, '#6d5139');
+    stick(C - 46, D, C - 47, D - 17, 7, '#6d5139');
+    line([[C - 51, D - 17], [C - 48, D - 25], [C - 46, D - 18], [C - 43, D - 23], [C - 42, D - 15]]); g.strokeStyle = INK; g.lineWidth = 2.6; g.stroke();
+    stick(C + 54, D - 40, C - 18, D - 42, 7, '#80613f');
+    stick(C - 18, D - 41, C - 44, D - 27, 6, '#80613f');
+    // the tub: planks, narrower at its foot, two hoops
+    line([[C - 56, D], [C + 56, D], [C + 44, D + 62], [C - 44, D + 62]], true);
+    g.fillStyle = '#6f5238'; g.fill();
+    g.save(); g.clip();
+    g.fillStyle = 'rgba(214, 178, 132, 0.2)'; g.fillRect(C - 56, D, 44, 62);
+    g.fillStyle = 'rgba(24, 14, 8, 0.32)'; g.fillRect(C + 22, D, 40, 62); g.fillRect(C - 60, D + 46, 120, 18);
+    g.strokeStyle = 'rgba(29, 21, 16, 0.75)'; g.lineWidth = 2;
+    for (const u of [-0.66, -0.33, 0, 0.33, 0.66]) { line([[C + 56 * u, D], [C + 44 * u, D + 62]]); g.stroke(); }
+    for (const [y, t] of [[D + 14, 8], [D + 43, 8]] as const) { g.fillStyle = '#3b3a3d'; g.fillRect(C - 60, y, 120, t); g.fillStyle = 'rgba(190, 196, 200, 0.35)'; g.fillRect(C - 60, y + 1, 70, 2); g.fillStyle = 'rgba(29, 21, 16, 0.9)'; g.fillRect(C - 60, y - 1.4, 120, 1.4); g.fillRect(C - 60, y + t, 120, 1.4); }
+    g.restore();
+    line([[C - 56, D], [C + 56, D], [C + 44, D + 62], [C - 44, D + 62]], true); g.strokeStyle = INK; g.lineWidth = 3.4; g.stroke();
+    // its rim: the board he stands on
+    stick(C - 57, D + 3, C + 57, D + 3, 6, '#93714c');
+  },
+  band(g, w, h) {
+    g.fillStyle = '#1d1510'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#434246'; g.fillRect(1.5, 2, w - 3, h - 4);
+    g.fillStyle = 'rgba(200, 206, 210, 0.4)'; g.fillRect(3, 3, w * 0.5, 2);
+    g.fillStyle = '#1d1510'; g.beginPath(); g.arc(w * 0.62, h / 2, 2.4, 0, 7); g.fill();
+  },
+  rope(g, w, h) {
+    const path = () => { g.beginPath(); g.moveTo(w * 0.6, 0); g.bezierCurveTo(w * 0.15, h * 0.3, w * 0.95, h * 0.55, w * 0.45, h * 0.84); };
+    g.lineCap = 'round';
+    path(); g.strokeStyle = '#1d1510'; g.lineWidth = 9; g.stroke();
+    path(); g.strokeStyle = '#a98c5c'; g.lineWidth = 5; g.stroke();
+    path(); g.setLineDash([3, 5]); g.strokeStyle = 'rgba(70, 48, 26, 0.8)'; g.lineWidth = 5; g.stroke(); g.setLineDash([]);
+    for (const [x, y] of [[-7, 13], [-2, 16], [3, 14], [8, 11]] as const) { g.beginPath(); g.moveTo(w * 0.45, h * 0.83); g.lineTo(w * 0.45 + x, h * 0.83 + y); g.strokeStyle = '#1d1510'; g.lineWidth = 4; g.stroke(); g.strokeStyle = '#a98c5c'; g.lineWidth = 1.8; g.stroke(); }
   },
   puddle(g, w, h) {
     const s = g.createRadialGradient(0, 0, 4, 0, 0, w / 2);
@@ -94,7 +154,10 @@ export function drawDeepWater(ctx: G, r: OpenWaterRow, bed: number, v: WaterView
   const foot = r.y + WATER_FRAMES.clearBody.h - 1;
   if (r.kind !== 'clear' || r.y >= DRY || foot >= bed + 20) return;
   const x0 = Math.max(v.x0, r.x0 - 70), x1 = Math.min(v.x1, r.x1 + 70), y0 = Math.max(v.y0, foot), y1 = Math.min(v.y1, bed + 20);
-  if (x1 <= x0 || y1 <= y0) return;
+  if (x1 <= x0) return;
+  const c = pic('deepFade'), f = TIDE_FRAMES.deepFade;
+  if (c && foot > v.y0 && foot - f.h < v.y1) ctx.drawImage(c, 0, 0, c.width, c.height, x0, foot - f.h + 1, x1 - x0, f.h);
+  if (y1 <= y0) return;
   ctx.fillStyle = clearFoot();
   ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
 }
@@ -110,6 +173,7 @@ export function drawUnderBanks(ctx: G, r: OpenWaterRow, front: number | undefine
 /** the water is out: its sand lies there wet, a puddle here and there (the same sand as under water, so nothing changes under his feet as it comes) */
 export function drawWetFloor(ctx: G, r: { x0: number; x1: number; bed: number }, beds: readonly Bed[], time: number, v: WaterView): void {
   drawSand(ctx, { kind: 'clear', x0: r.x0, x1: r.x1, y: r.bed - 40, bed: r.bed }, beds, time, v, []);
+  drawBankToes(ctx, beds, v);
   const c = pic('puddle'), f = TIDE_FRAMES.puddle;
   if (!c) return;
   for (const b of beds) for (let k = Math.ceil(Math.max(v.x0 - 170, b.w0 + 110) / 430); k * 430 < Math.min(v.x1 + 170, b.w1 - 110); k++) {
@@ -132,10 +196,10 @@ export function drawGush(ctx: G, g: { x: number; y: number; dir: -1 | 1 }, y: nu
   const c = pic('gush'), m = pic('foam'), f = TIDE_FRAMES.gush, F = TIDE_FRAMES.foam;
   if (!c || !m || k <= 0 || g.x < v.x0 - 220 || g.x > v.x1 + 220) return;
   // (from in under the bank's painted face, which leans back)
-  const h = Math.max(26, Math.min(f.h * 2.2, y - g.y + 23)), w = f.w * (0.8 + 0.2 * k) + Math.sin(time * 19) * 4 + 110, a = ctx.globalAlpha;
+  const h = Math.max(26, Math.min(f.h * 2.2, y - g.y + 23)), w = f.w * (0.8 + 0.2 * k) + Math.sin(time * 19) * 4 + 136, a = ctx.globalAlpha;
   ctx.save();
   ctx.globalAlpha = a * k;
-  ctx.translate(g.x - g.dir * 110, g.y - 23);
+  ctx.translate(g.x - g.dir * 136, g.y - 23);
   ctx.scale(g.dir, 1);
   ctx.drawImage(c, 0, 0, w, h + 8);
   ctx.drawImage(m, w - 100 + Math.sin(time * 13) * 5, h - F.h + 12, F.w, F.h * (0.9 + 0.2 * Math.sin(time * 23)));
@@ -155,7 +219,7 @@ export function drawFloat(ctx: G, kind: FloatKind, x: number, y: number, w: numb
 /** a mast on its foot, `up` 0 (it lies) to 1 (it stands), swinging heavily; its nest at its head */
 export function drawMast(ctx: G, m: MastRow, up: number, time: number, v: WaterView): void {
   if (m.x + m.long + 80 < v.x0 || m.x - m.long - 80 > v.x1 || !floatsReady()) return;
-  const f = FLOAT_FRAMES.mast, b = FLOAT_FRAMES.barrel, h = MAST.thick / (1 - f.deck), mid = MAST.thick / 2, turn = mastTurn(up), u = turn / (Math.PI / 2), w = m.w * b.over, bh = w * 0.74;
+  const f = FLOAT_FRAMES.mast, h = MAST.thick / (1 - f.deck), mid = MAST.thick / 2, turn = mastTurn(up), u = turn / (Math.PI / 2);
   ctx.save();
   // (standing, the middle of its wood is over its foot; afloat round its foot it never stands quite still)
   ctx.translate(m.x, m.floor);
@@ -163,8 +227,50 @@ export function drawMast(ctx: G, m: MastRow, up: number, time: number, v: WaterV
   ctx.translate(mid * u, 0);
   ctx.rotate(-turn + (up > 0 && up < 1 ? Math.sin(time * 5) * 0.012 : 0));
   ctx.drawImage(sheet!, f.x, f.y, f.w, f.h, 0, -h, m.long - 6, h);
+  // (iron bands round it, a third and two thirds up)
+  const band = pic('band'), B = TIDE_FRAMES.band;
+  if (band) for (const k of [0.22, 0.52, 0.78]) { ctx.save(); ctx.translate(m.long * k, -mid); ctx.rotate(Math.PI / 2); ctx.drawImage(band, -B.w / 2, -B.h / 2, B.w, B.h); ctx.restore(); }
   ctx.translate(m.long, -mid);
+  // (the cut rope: down from its head, whichever way that lies)
+  const rope = pic('rope'), R = TIDE_FRAMES.rope;
+  if (rope) { ctx.save(); ctx.translate(-30, 10); ctx.rotate(turn + Math.sin(time * 0.9) * 0.05); ctx.drawImage(rope, -R.w * 0.6 + 26 * u, 0, R.w, R.h); ctx.restore(); }
   ctx.rotate(Math.PI / 2);
-  ctx.drawImage(sheet!, b.x, b.y, b.w, b.h, -w / 2, -bh * b.deck, w, bh);
+  const nest = pic('nest'), N = TIDE_FRAMES.nest, s = m.w / 108;
+  if (nest) ctx.drawImage(nest, -N.w / 2 * s, -112 * s, N.w * s, N.h * s);
   ctx.restore();
+}
+/** THE TANK (tank.ts): behind him its water and its far boards, then its raft, then its walls and gate and the water's shine. Its wood is the mast's for now */
+export function drawTank(ctx: G, t: TankRow, y: number, shut: number, speed: number, layer: 'back' | 'world' | 'front', time: number, v: WaterView): void {
+  const W = TANK.wall, foot = t.low + TANK.pit;
+  if (t.x1 + W < v.x0 || t.x0 - W > v.x1 || foot + TANK.floor < v.y0 || t.high - 60 > v.y1 || !floatsReady()) return;
+  const top = y + FLOATS.raft.free, water = { kind: 'clear' as const, x0: t.x0, x1: t.x1, y: top, bed: foot };
+  if (layer === 'back') {
+    ctx.fillStyle = 'rgba(38, 30, 24, 0.55)';
+    ctx.fillRect(t.x0, t.high, t.x1 - t.x0, foot - t.high);
+    ctx.strokeStyle = 'rgba(24, 18, 14, 0.5)'; ctx.lineWidth = 2;
+    ctx.beginPath();
+    for (let k = 1; k < 4; k++) { const x = t.x0 + ((t.x1 - t.x0) * k) / 4; ctx.moveTo(x, t.high + 6); ctx.lineTo(x, foot); }
+    ctx.stroke();
+    // (its body runs 70 px on under a bank by itself: here it ends at the walls)
+    drawClearBody(ctx, { ...water, x0: t.x0 + 70, x1: t.x1 - 70 }, v);
+    return;
+  }
+  if (layer === 'world') { drawFloat(ctx, 'raft', t.x0 + 3, y, t.x1 - t.x0 - 6, speed > 4 ? Math.sin(time * 5) : Math.sin(time * 1.1), 0, v); return; }
+  drawClearFront(ctx, water, [{ x0: t.x0, x1: t.x1, w0: t.x0, w1: t.x1, y: foot }], time, v);
+  const f = FLOAT_FRAMES.mast, wood = (x: number, y0: number, len: number) => {
+    if (len <= 0) return;
+    ctx.save();
+    ctx.translate(x, y0 + len);
+    ctx.rotate(-Math.PI / 2);
+    // (a post: the trunk's own piece of it, never squeezed; its bark's width over the wall's by a hair)
+    const s = (W + 6) / (f.h * (1 - f.deck)), w = Math.min(f.w, len / s);
+    for (let at = 0; at < len; at += w * s) { const l = Math.min(w, (len - at) / s); ctx.drawImage(sheet!, f.x + 8, f.y + f.h * f.deck, l - 0.5, f.h * (1 - f.deck), at, -3, l * s + 0.5, W + 6); }
+    ctx.restore();
+  };
+  const L = t.x0 - W, R = t.x1, d = t.door < 0 ? L : R, o = t.door < 0 ? R : L, gate = TANK.gate;
+  wood(d, t.high, t.low - gate - t.high);
+  wood(d, t.low, foot + TANK.floor - t.low);
+  wood(o, t.high, foot + TANK.floor - t.high);
+  // (the gate comes up out of the wall's foot)
+  if (shut > 0.02) wood(d, t.low - gate * shut, gate * shut);
 }

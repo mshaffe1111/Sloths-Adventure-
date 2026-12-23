@@ -583,7 +583,7 @@ export class BasketPiece implements StagePiece {
       for (const r of this.rows) if (r.row.x1 > x0 && r.row.x0 < x1) this.drawRow(ctx, r, host, on);
       for (const b of this.baskets) if (b !== this.worn && !b.gone && on(b.x) && !(this.caught?.was === b)) this.drawOpen(ctx, b);
       for (const q of this.sitters) if (on(q.row.from) || on(q.row.stump)) this.drawSitter(ctx, q);
-      for (const n of this.naps) if (on(n.row.x)) if (n.row.floor !== undefined) { const u = (n.off - NAP.rub[0]) / NAP.rub[1]; putSleeper(ctx, n.row.x, n.y, n.row.face ?? -1, host.t + n.row.x * 0.013, NAP.breath, u > 0 && u < 1 ? u : -1); } else putNapper(ctx, n.row.x, n.y, n.row.face ?? -1, host.t + n.row.x * 0.013, NAP.breath);
+      for (const n of this.naps) if (on(n.row.x)) if (n.row.floor !== undefined) { const part = (q: readonly [number, number]) => { const u = (n.off - q[0]) / q[1]; return u > 0 && u < 1 ? u : -1; }, t = host.t + n.row.x * 0.013, f = n.row.face ?? -1; putSleeper(ctx, n.row.x, n.y, f, t, NAP.breath, breathUp(t), part(NAP.eye), Math.max(-1, Math.min(1, (this.px - n.row.x - f * 45) / 70)), part(NAP.rub)); } else putNapper(ctx, n.row.x, n.y, n.row.face ?? -1, host.t + n.row.x * 0.013, NAP.breath);
       return;
     }
     for (const r of this.rows) {
@@ -640,12 +640,12 @@ export class BasketPiece implements StagePiece {
         const k = Math.min(1, r.s / 0.14), hop = 9 * Math.sin(Math.min(1, r.s / 0.28) * Math.PI);
         const up = asleep ? 0.55 + 0.45 * Math.min(1, r.s / 0.5) : 1;
         put(ctx, 'ears', 0, o.x + away * 6, y - hop - 75 * up, 1, (0.3 + 0.7 * k) * (1 + 0.08 * Math.sin(r.s * 30)));
-        putOtter(ctx, 'ears', o.x, y - hop, away, up);
+        putOtter(ctx, 'ears', o.x, y - hop, away, up, out);
         put(ctx, 'start', 0, o.x + away * 3, y - hop - 104, 1, 1, 1 - r.u);
       } else if (mine && r.phase === 'look') {
         this.drawBeam(ctx, o.x + r.side * 40, y - 68, r.side, r.mild ? 0.35 : Math.min(1, r.s * 8), r.raft ? Math.max(0.12, Math.min(1, Math.abs(this.px - o.x) / 110)) : 1);
-        put(ctx, 'ears', 0, o.x + r.side * 33, y - 66, 0.88);
-        putOtter(ctx, 'look', o.x, y, away);
+        put(ctx, 'ears', 0, o.x + r.side * 38, y - 66, 0.88);
+        putOtter(ctx, 'look', o.x, y, away, 1, out);
       } else if (asleep) {
         putOtter(ctx, 'sleep', o.x, y, away, 1 + 0.03 * Math.sin(t * 2.2));
       } else putOtter(ctx, 'idle', o.x, y, away, 1 + 0.012 * Math.sin(t * 2.6 + i));

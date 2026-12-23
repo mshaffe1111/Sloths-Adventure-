@@ -22,14 +22,14 @@ export const MUD_TOY = '6-62';
 export const SWIM_WORDS = {
   gift: { name: 'The Gift', description: 'Swim to the far bank.' },
   two: { name: 'Two Waters', description: 'Swim the clear. Hop the gray.' },
-  mud: { name: 'Mud Coming', description: 'Swim ahead of the gray.' },
+  mud: { name: 'Gray Coming', description: 'Swim ahead of the gray.' },
   swim: 'Hold your thumb the way you want to swim.',
   dive: 'Slide down to dive. Let go and you float up.',
   leap: 'Flick up to leap right out!',
   clear: 'I can see the bottom. I can swim!',
   gray: "Can't see the bottom. Somebody's in it. Hop over!",
   shaken: 'Hey! I was dry!',
-  muddy: 'The mud is coming! Swim, or climb out on a root.',
+  muddy: 'The gray is coming! Swim, or climb out on a root.',
 } as const;
 
 const LAND = 770;

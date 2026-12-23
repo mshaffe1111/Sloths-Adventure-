@@ -25,7 +25,7 @@ Read your own place: `npx tsx tools/difficulty/clawHand.ts` (it plays the toy's 
   or `grows: 'left' | 'right' | 'both'` (it grows out of a stilt or a big root's side there). THIS IS THE ONE FOR A ROOT IN MID-CLIMB: see below.
 - `stumps: [{ x0, x1, up }]` wood standing on it, solid. Up to 200 px it is drawn broken off, pale wood on top. Over 200 he can never jump
   onto it (his best rise is 167 px Normal, 186 Easy) and it is a tree: wood and picture both
-  go on up into the first floor over it, or out of the picture, whatever `up` says.
+  go on up into the first floor over it, or out of the picture, whatever `up` says. Under another marked root it stops at its `up`, broken off, so he can hang over it.
 
 ## A root in mid-climb, high among storeys
 `trunk` is solid from the root up out of the picture and cuts every storey over it; `from` wants ground or water within 420 px. High in the air use `grows`:
@@ -41,6 +41,11 @@ Read your own place: `npx tsx tools/difficulty/clawHand.ts` (it plays the toy's 
 - Refused by name: grown out of nothing; one end both grown and round, or grown and arched.
 - GLIDE TO IT: the root's top 80 px above the lip he leaves; 400 px Normal, 370 Easy (the toy's; 420 and 380 are the most I measured). Out of a glide he takes its near
   end, creeps, goes round the far end on one thumb and stands on top, ready for the next glide.
+
+- OFF A LIANA: a root with `catch` whose near end is 500 px on from the liana, its top level with the liana's foot (6-8's crux; toys 6-67 to the right, 6-68 to the left).
+  He lets go at the far end of the swing and keeps his way and the leaf held. A press works for about a second of every swing. The level check and the bots know it.
+- OVER A TIDE a stilt and a trunk's legs go down to the water wherever it stands. An end that arches down (`from`) is laid to the tide's LOWEST mark: within 420 px, or refused.
+- The level check flies the second jump to and from an underside, and a chain of lianas on a hand-made stage, both ways.
 
 ## Room
 - Hanging, his feet are 124 px under the root's top. No floor closer than 130 px under its top.

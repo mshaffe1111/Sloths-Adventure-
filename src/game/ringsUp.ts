@@ -17,6 +17,8 @@ export const RISERS = {
   spear: { half: 8, tall: 200, high: 165, pole: true },
   otter: { half: 20, tall: 104, high: 178, pole: false },
   fish: { half: 32, tall: 112, high: 196, pole: false },
+  /** in the fish's place, on its times: dark, long, its mouth open */
+  piranha: { half: 26, tall: 114, high: 196, pole: false },
 } as const;
 export type Riser = keyof typeof RISERS;
 
@@ -142,7 +144,7 @@ export function ringsFaults(rows: readonly RingsRow[], water: readonly OpenWater
       // a dry place to read it from
       const top = w.y - high - 8, foot = w.y + 16, side = Math.max(k.half, 40);
       const ok = platforms.some((p) => {
-        if (p.type !== 'solid' || p.broken || p.bed || p.width < 60 || p.y >= w.y || p.y + p.height <= w.y - 200) return false;
+        if (p.type !== 'solid' || p.broken || (p.bed && p.tide !== 'out') /* (the sea is out: its floors are dry ground to read it from; ENG-W6TIDE) */ || p.width < 60 || p.y >= w.y || p.y + p.height <= w.y - 200) return false;
         for (let sx = p.x + 24; sx <= p.x + p.width - 24; sx += 8) {
           if (dangers.some((q) => Math.abs(q.x - sx) < q.half)) continue;
           if (Math.max(sx + 30, x + side) - Math.min(sx - 30, x - side) > READ_BOX.w) continue;

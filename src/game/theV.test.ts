@@ -21,7 +21,8 @@ import { threadFixtureConfig, threadFixtureFor, threadFixtureLevel } from './thr
 import { V_AT, V_TOY, vRow, vToyLayout } from './direct/theVHarness.ts';
 import { hangOf, inMud, MUD_OFF, pokeTimes, standFor, TOES, V, V_HELP, V_MOMENTS, type VRow } from './theV.ts';
 import { RINGS_HELP } from './ringsUp.ts';
-import { paintV, V_FRAMES, type VFrame } from './theVArt.ts';
+import { paintV, V_FRAMES, WAKE_LONG, type VFrame } from './theVArt.ts';
+import type { PieceHost } from './stagePiece.types.ts';
 import { ROPE_FRAMES } from './heroRopeData.ts';
 import { ROPE_K } from './heroRope.ts';
 import { validateStage } from './levelCheck.ts';
@@ -315,6 +316,33 @@ test('he stopped when Pokey stopped: noticed once, before his first poke, with t
   });
 });
 
+test('a fruit in the arc of a leap, `bump`: his body flying into it knocks it in, on the same fall as a punch, and he goes to eat it; without the word it only hangs there', () => {
+  for (const s of BOTH) for (const bump of [true, undefined] as const) {
+    setDifficulty(s);
+    let x = 0, edge = 0;
+    const layout = (q: Setting): DirectLayout => {
+      const L = vToyLayout(q), T = vRow(q);
+      // (the road's root: the fruit stands over the water just past its end, where a leap off it goes)
+      edge = T.road[1]; x = edge + T.g / 2;
+      const b = L.beats.find((k) => k.theV?.some((v) => v.x0 < x && v.x1 > x))!;
+      b.theV = b.theV!.map((v) => (v.x0 < x && v.x1 > x ? { ...v, fruit: [{ x, up: 190, ...(bump ? { bump } : {}) }] } : v));
+      return L;
+    };
+    if (!bump) { assert.throws(() => onToy(() => at(0, 0), layout), /no root near it to knock it down from/, 'a hand cannot reach it: only a leap'); continue; }
+    onToy(() => {
+      const r = at(edge - 60, LOW), w = piece(r), q = w.now.find((k) => k.fruit.length)!, f = q.fruit[0];
+      run(r, 20, {});
+      assert.equal(f.state, 'hang');
+      // (a jump, held, and on: no fist in it)
+      r.frame({ press: true, jump: true, right: true });
+      const n = until(r, 60, { jump: true, right: true }, () => f.state !== 'hang');
+      assert.ok(n > 0 && !r.p.punching && Math.abs(r.p.x - f.x) <= 34, `${s}: knocked in by him at ${Math.round(r.p.x - f.x)} px after ${n} frames`);
+      assert.ok(until(r, 40, {}, () => f.state === 'in') >= 0, 'in the water');
+      assert.ok(until(r, 400, {}, () => { r.p.x = edge - 40; r.p.y = Math.min(r.p.y, LOW); return q.mode === 'eat'; }) >= 0, `${s}: he goes to it`);
+    }, layout);
+  }
+});
+
 test('he gives the last fruit back: on the bank, once, slowly, beside his ear, with none of the warning; it never hurts; then he is gone', () => {
   for (const s of BOTH) {
     setDifficulty(s);
@@ -355,6 +383,19 @@ test('he is there to give it: from a good way short of the bank he leaves his fr
       put(r, T.e[1] + 34, 765);
       const n = until(r, 90, {}, () => moments(r).includes(V_MOMENTS.gives));
       assert.ok(n >= 0 && n / 30 < 1.5 && q.phase === 'hang', `${s}: the line after ${n / 30} s, the fruit held out`);
+    }, layout);
+  }
+});
+
+test('one who lands well in on the bank is given it too, where the row says how far (`near`): on the land side alone; unset, only by the place', () => {
+  for (const s of BOTH) for (const near of [180, undefined]) {
+    setDifficulty(s);
+    const layout = (q: Setting): DirectLayout => { const L = vToyLayout(q), T = vRow(q), b = L.beats[L.beats.length - 1]; b.water = b.water!.map((w) => ({ ...w, lights: undefined })); b.theV = [{ ...b.theV![0], fruit: undefined, gives: { x: T.e[1] + 34, floor: 770, ...(near ? { near } : {}) } }]; return L; };
+    onToy(() => {
+      const T = vRow(s), g = T.e[1] + 34, given = (x: number) => { const r = at(x, 765), q = piece(r).now[4]; until(r, 60, {}, () => q.given); return q.given; };
+      assert.equal(given(g + 166), !!near, `${s}, near ${near}: landed 166 px in`);
+      assert.equal(given(g + 200), false, 'further in than the row says');
+      assert.ok(given(g + 40), 'by the place, as ever');
     }, layout);
   }
 });
@@ -463,6 +504,7 @@ test('the rows: every bad row throws, in words; the toy is right on both setting
     [/the fruit at x 645 hangs 160 px over the water: no root near it to knock it down from/, ({ r }) => (r.fruit = [{ x: 645, up: 160 }])],
     [/the fruit at x 1450 would fall on the mud/, ({ r }) => { r.mud = [{ x0: 1420, x1: 1490 }]; r.fruit = [{ x: 1450, up: 62 }]; }],
     [/he gives the fruit back at x 1400, not on the bank within 60 px of his stretch/, ({ r }) => (r.gives = { x: 1400, floor: 714 })],
+    [/he gives the fruit back at x 1530, to one who stands up to 400 px from it: 60 to 200/, ({ r }) => (r.gives = { x: 1530, floor: 714, near: 400 })],
     [/he gives the fruit back at x 1530, where no ground lies at y 700/, ({ r }) => (r.gives = { x: 1530, floor: 700 })],
     [/he prods 'calf' at x 2000, not in his stretch/, ({ r }) => (r.prods = { name: 'calf', x: 2000, from: 700 })],
   ];
@@ -479,4 +521,35 @@ test('every picture paints, no frame makes a gradient, a filter or a clip, and t
   for (const n of Object.keys(V_FRAMES) as VFrame[]) for (let i = 0; i < V_FRAMES[n].n; i++) assert.doesNotThrow(() => paintV(n, i, g as CanvasRenderingContext2D), n);
   assert.equal(threadFixtureConfig('the-v'), null);
   assert.equal(threadFixtureFor(V_TOY), null);
+});
+
+test('his wake ends clear of the light, whichever way he whips round; by night his eyes show where he rests, by day never', () => {
+  setDifficulty('normal');
+  onToy(() => {
+    const T = vRow('normal'), r = at(T.eOn[1] - 40, LOW), q = piece(r).now[4], w = r.e as unknown as { openW: { hushed(x: number): boolean } };
+    run(r, 60, {});
+    // (a light that goes to and fro past him, as fast as one may, with room for him at both its sides)
+    let f = 0, seen = 0, whips = 0, was = q.dir, tail = q.tail;
+    const mid = (T.e[0] + T.e[1]) / 2, half = (T.e[1] - T.e[0]) / 2 - 90, light = () => mid + Math.sin((f / 30) * (140 / half)) * half;
+    w.openW.hushed = (x) => Math.abs(x - light()) < 60;
+    run(r, 900, {}, () => {
+      if (q.dir !== was && Math.abs(q.v) > 60) { whips++; assert.ok(q.tail < 0.15, `frame ${f}: a wake ${q.tail} long at once`); }
+      was = q.dir; tail = q.tail;
+      if (q.there > 0 && tail > 0.08 && Math.abs(q.v) > 5) { seen++; for (let d = 0; d <= tail * WAKE_LONG + 30; d += 3) assert.ok(!w.openW.hushed(q.x - q.dir * d), `frame ${f}: lit ${d} px behind him, his wake ${Math.round(tail * WAKE_LONG)} px`); }
+      f++;
+    });
+    assert.ok(seen > 60 && whips > 0, `his wake was there to see ${seen} frames, ${whips} whips round`);
+    // his eyes: on the layer over the dark, at night alone
+    const v = piece(r) as unknown as { nights: Array<{ x0: number; x1: number; top: number; bottom: number }>; nightAt(x: number, y: number): number; draw: TheVPiece['draw'] };
+    const drawn = (x: number, since = -1) => { let n = 0; const ctx = new Proxy({}, { get: (_t, k) => (k === 'drawImage' ? () => { n++; } : k === 'globalAlpha' ? 1 : () => {}), set: () => true }) as unknown as CanvasRenderingContext2D; Object.assign(q, { x, there: 1, since, mode: 'stroll' }); v.draw(ctx, 'glow', (r.e as unknown as { pieceHost: PieceHost }).pieceHost); return n; };
+    const open = T.light, under = (T.eOn[0] + T.eOn[1]) / 2;
+    r.e.camera.x = open - 200;
+    assert.equal(drawn(open) + drawn(under), 0, 'by day nothing');
+    v.nights = [{ x0: T.e[0] - 400, x1: T.e[1] + 400, top: -400, bottom: 4000 }];
+    assert.equal(v.nightAt(q.x, q.w.y), 1);
+    assert.equal(drawn(open), 2, 'by night his head, and the ring it makes on the water');
+    r.e.camera.x = under - 200;
+    assert.equal(drawn(under), 1, 'under a root his eyes alone');
+    assert.equal(drawn(under, 0.2), 0, 'and not while he pokes: he is seen by that');
+  });
 });

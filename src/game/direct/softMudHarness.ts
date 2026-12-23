@@ -24,8 +24,8 @@ const LAND = 770, LOW = 1120, HIGH = 1500;
 /** the toy's places: what the tests and the stills stand him at */
 export const SOFT_MUD_ROW = {
   land: LAND, low: LOW, width: 5400,
-  first: { x0: 800, x1: 900, top: 610 }, mound: { x0: 1420, x1: 1540, top: 684 }, plug: { x0: 2470, x1: 2590, under: 840 },
-  lunch: { x0: 3500, x1: 3590, top: 960 }, spoon: { x0: 4120, x1: 4210, top: 960 }, gray: { x0: 4560, x1: 4624 }, table: { x: 4380, floor: LOW },
+  first: { x0: 800, x1: 900, top: 610 }, mound: { x0: 1420, x1: 1540, top: 684 }, plug: { x0: 2470, x1: 2590, under: 860 },
+  lunch: { x0: 3500, x1: 3590, top: 960 }, spoon: { x0: 4120, x1: 4210, top: 960 }, gray: { x0: 4560, x1: 4624 }, table: { x: 4420, floor: LOW, top: 0 },
 } as const;
 /** a rock over a way: its foot is the roof of the hole */
 const rock = (x0: number, x1: number, y: number, foot: number): Floor => ({ x0, x1, y, thin: foot - y });

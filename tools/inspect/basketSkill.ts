@@ -8,7 +8,7 @@
  *   lights  by a light that shines one way he stands where it is always dark, and runs to the next such place when nobody's light is on the way
  *   line    in the queue he shuffles down the line whenever he is free, and off a raft that rings
  */
-import { BASKET, floorUnder, OVERLINE, shuffleEnd } from '../../src/game/basketRow.ts';
+import { BASKET, floorUnder, noseOf, OVERLINE, shuffleEnd } from '../../src/game/basketRow.ts';
 import { clearRun, darkAt } from '../../src/game/basketLight.ts';
 import type { BasketPiece, RowNow } from '../../src/game/pieces/basketPiece.ts';
 import type { Pad } from '../../src/game/realPlay.ts';
@@ -46,6 +46,8 @@ export function basketBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
   const p = b.sim.p, piece = b.e.pieces?.find((q) => q.kind === 'basket') as BasketPiece | undefined;
   if (!piece) return null;
   const right: Pad = { right: true }, left: Pad = { left: true };
+  // (a petal on a sleeper's nose: a hop by him has it off, as anybody would who sees it there)
+  if (!piece.worn && !piece.caught && p.grounded && piece.naps.some((q) => q.petal && q.off < 0 && q.row.floor !== undefined && Math.abs(q.y - p.y) < 6 && noseOf(q.row).x - p.x < 44 && noseOf(q.row).x - p.x > -30)) return { pad: { right: true, jump: true, press: true } };
   const row = piece.rows.find((r) => !r.done && p.x > r.row.x0 - 300 && p.x < r.row.x1 + 4 && Math.abs(p.y - r.row.floor) < 320);
   if (!row) return null;
   // (out of a basket, on over whatever there is: over each gap and up each step as on any road)

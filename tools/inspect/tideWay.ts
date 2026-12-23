@@ -13,10 +13,13 @@ import type { Platform } from '../../src/game/types.ts';
 import { mudDug, mudLeft, mudOnWay } from '../../src/game/softMud.ts';
 import { BUCKET, WHEEL } from '../../src/game/wheels.ts';
 import { walker } from './tideWalk.ts';
+import { findRoute, type Seg } from './route.ts';
+import { sampleRoute } from './beats.ts';
+import { asIfThere } from '../../src/game/comesAndGoes.ts';
 
-export interface TidePt { x: number; y: number; rope?: true; swim?: true; /** he hops here (tideWalk.ts) */ hop?: { x: number; y: number; two?: true }; /** up in a bucket of this chain */ ride?: string }
+export interface TidePt { x: number; y: number; rope?: true; swim?: true; /** he hops here (tideWalk.ts) */ hop?: { x: number; y: number; two?: true; off?: true }; /** up in a bucket of this chain */ ride?: string; /** laid by the bots' own route-finder: they go it by themselves */ own?: true }
 export interface TideStop { name: string; x: number; y: number; /** the wheel he pushes there, by its id */ wheel?: string; /** the mud he digs there, by its id: where it lies */ dig?: { id: string; x: number } }
-export interface TideWay { pts: TidePt[]; /** which points he must stand at: the wheels and the mud that moves a water, in order */ pins: number[]; stops: TideStop[]; bad: string[] }
+export interface TideWay { pts: TidePt[]; /** which points he must stand at: the wheels and the mud that moves a water, in order */ pins: number[]; stops: TideStop[]; bad: string[]; /** the pieces of the legs the bots' own route-finder laid */ segs?: Seg[] }
 
 /** what there is to do, in the level's order; `order`: the wheels in another one */
 export function tideStops(stage: GeneratedStage, order?: readonly string[]): TideStop[] {
@@ -90,17 +93,18 @@ export function swimPaths(r: OpenWaterRow, platforms: readonly Platform[], a: { 
 }
 type At = { x: number; y: number };
 /** the water he is in at a point, on the stage as it stands: under its top, deep enough to swim */
-const waterAt = (view: GeneratedStage, p: At): OpenWaterRow | undefined => (view.openWater ?? []).find((r) => r.kind === 'clear' && p.x >= r.x0 && p.x < r.x1 && p.y > r.y + SWIM.minDepth - 4);
+const waterAt = (view: GeneratedStage, p: At): OpenWaterRow | undefined => (view.openWater ?? []).find((r) => r.kind === 'clear' && p.x >= r.x0 && p.x < r.x1 && p.y > r.y + SWIM.minDepth - 4 && p.y <= r.bed + 6);
 const long = (pts: readonly TidePt[]): number => pts.reduce((a, q, i) => a + (i ? Math.hypot(q.x - pts[i - 1].x, q.y - pts[i - 1].y) : 0), 0);
 
 /** the ways on foot on the stage as it stands: clear water a floor at its top (openWater.ts swimView), the buckets that run a ride */
 function footOf(view: GeneratedStage): ReturnType<typeof walker> {
-  const seats = new Set((view.buckets ?? []).flatMap((c) => c.ids)), runs = (view as { runs?: ReadonlySet<string> }).runs;
+  const seats = new Set([...(view.buckets ?? []).flatMap((c) => c.ids), ...(view.tanks ?? []).flatMap((t) => [t.raft, t.gate])]), runs = (view as { runs?: ReadonlySet<string> }).runs;
   const chains = (view.buckets ?? []).filter((c) => runs?.has(c.id)).map((c) => ({ id: c.id, x: c.x, w: c.w ?? BUCKET.w, bottom: c.bottom, top: c.top }));
-  return walker(swimView(view as never as { openWater?: OpenWaterRow[]; platforms: Platform[]; collectibles: Array<{ x: number; y: number }> }).platforms.filter((p) => !seats.has(p.id)), chains);
+  const lifts = (view.tanks ?? []).filter((t) => t.wheel === undefined || runs?.has(t.id)).map((t) => ({ id: t.id, x: (t.x0 + t.x1) / 2, w: t.x1 - t.x0, low: t.low, high: t.high, door: t.door }));
+  return walker(swimView(view as never as { openWater?: OpenWaterRow[]; platforms: Platform[]; collectibles: Array<{ x: number; y: number }> }).platforms.filter((p) => !seats.has(p.id)), chains, lifts);
 }
 /** the stage once these moments have come, and which bucket chains run then */
-const viewOf = (stage: GeneratedStage, done: ReadonlySet<string>): GeneratedStage => ({ ...(stageAt(stage as never, (n) => done.has(n)) as GeneratedStage), runs: new Set((stage.buckets ?? []).filter((c) => done.has(wheelTurned(c.wheel))).map((c) => c.id)) } as GeneratedStage);
+const viewOf = (stage: GeneratedStage, done: ReadonlySet<string>): GeneratedStage => ({ ...(stageAt(stage as never, (n) => done.has(n)) as GeneratedStage), runs: new Set([...(stage.buckets ?? []), ...(stage.tanks ?? [])].filter((c) => c.wheel === undefined || done.has(wheelTurned(c.wheel))).map((c) => c.id)) } as GeneratedStage);
 
 /**
  * WHERE HE COULD BE STUCK (a level check, in words): in every state the wheels and the rest can bring, in any order, every dry floor inside a tide's basin,
@@ -161,10 +165,19 @@ export function tideLeg(view: GeneratedStage, a: At, b: At, /** the mud he has d
   return legs.flat();
 }
 
+/** a leg this planner knows no way for, by the bots' own (route.ts: lianas, climbs, marked roots, whatever the level check allows), on the stage as the water stands then */
+function routeLeg(view: GeneratedStage, a: At, b: At, segs: Seg[], opts: RouteOpts): TidePt[] | null {
+  const r = findRoute(asIfThere({ ...view, tides: undefined, spawnX: a.x, spawnY: a.y, exitTotemX: b.x, exitTotemY: b.y } as GeneratedStage) as never, [], opts);
+  if (r.traced === 'failed') return null;
+  segs.push(...r.segs);
+  return sampleRoute(r).map((s) => ({ x: s.x, y: s.y, own: true as const, ...(s.seg.kind === 'rope' ? { rope: true as const } : {}) }));
+}
+
+type RouteOpts = NonNullable<Parameters<typeof findRoute>[2]>;
 const cache = new Map<string, TideWay>();
 /** the whole way, and every leg that has none, in words */
-export function tideWay(stage: GeneratedStage, order?: readonly string[]): TideWay {
-  const key = JSON.stringify([stage.config.id, stage.tides, stage.wheels, stage.buckets, stage.spawnX, stage.exitTotemX, stage.platforms.length, order]);
+export function tideWay(stage: GeneratedStage, order?: readonly string[], opts: RouteOpts = {}): TideWay {
+  const key = JSON.stringify([stage.config.id, stage.tides, stage.wheels, stage.buckets, stage.tanks, stage.spawnX, stage.exitTotemX, stage.platforms.map((p) => [p.x, p.y, p.width]), order, opts]);
   const had = cache.get(key);
   if (had) return had;
   const stops = tideStops(stage, order), done = new Set<string>(), dug = new Set<string>(), out: TideWay = { pts: [], pins: [], stops, bad: [] };
@@ -174,7 +187,7 @@ export function tideWay(stage: GeneratedStage, order?: readonly string[]): TideW
     const view = viewOf(stage, done);
     // (a wheel is pushed from the side he comes from: he stands beside its post)
     const w = s.wheel ? stage.wheels!.find((q) => q.id === s.wheel)! : null, side = w ? (at.x <= w.x ? -1 : 1) : 0, to = w ? { x: w.x + side * (WHEEL.w / 2 + 22), y: s.y } : { x: s.x, y: s.y };
-    const p = tideLeg(view, at, to, dug) ?? (w ? tideLeg(view, at, { x: w.x - side * (WHEEL.w / 2 + 22), y: s.y }, dug) : null);
+    const p = tideLeg(view, at, to, dug) ?? (w ? tideLeg(view, at, { x: w.x - side * (WHEEL.w / 2 + 22), y: s.y }, dug) : null) ?? routeLeg(view, at, to, (out.segs ??= []), opts);
     if (!p) out.bad.push(`no way from x ${Math.round(at.x)}, y ${Math.round(at.y)} to ${s.name} (x ${Math.round(to.x)}, y ${Math.round(to.y)})${done.size ? `, with ${[...done].join(', ')} done` : ''}`);
     else {
       out.pts.push(...p);

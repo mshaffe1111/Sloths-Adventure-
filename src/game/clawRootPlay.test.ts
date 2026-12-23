@@ -8,11 +8,11 @@ import { layDirect, type DirectLayout } from './direct/lay.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { validateStage } from './levelCheck.ts';
 import { setDifficulty } from './difficulty.ts';
-import { CLAW_CLIMB_TOY, CLAW_ROOT_TOY, CLAW_ROOT_WORDS, clawClimbLayout, clawClimbRow, clawRow, clawRootToyLayout } from './direct/clawRootHarness.ts';
+import { CLAW_CLIMB_TOY, CLAW_LIANA_TOYS, clawLianaLayout, clawLianaRow, CLAW_ROOT_TOY, CLAW_ROOT_WORDS, clawClimbLayout, clawClimbRow, clawRow, clawRootToyLayout } from './direct/clawRootHarness.ts';
 import { CLAW, clawSpan } from './clawRoot.ts';
 import { HANG_DROP } from './rope.ts';
-import { clawLinks } from './clawReach.ts';
-import { PHYS } from './physics.ts';
+import { clawLinks, lianaRoots } from './clawReach.ts';
+import { TIMED, vineAngle, vineOmega } from './physics.ts';
 
 function onToy<T>(fn: () => T): T {
   DIRECT_LEVELS[CLAW_ROOT_TOY] = { id: CLAW_ROOT_TOY, layouts: [{ normal: clawRootToyLayout('normal'), easy: clawRootToyLayout('easy') }] };
@@ -72,6 +72,28 @@ test('3. THE CATCH: out of a glide he takes the root by its end, his leaf shut; 
   assert.equal((r.e as unknown as { glide: { on: boolean } }).glide.on, false, 'the leaf is shut');
   assert.ok(hold(r, { right: true }, () => r.p.x > T.c.x0 + 60, 60) > 0);
   for (const no of [{ down: true }, { left: true, jump: true }] as Pad[]) assert.equal(glideToC(new RealPlay(CLAW_ROOT_TOY, 1), T, no), false, `${s} ${k}: never against his wish`);
+}));
+test('from below: hopped up to from lower footing it is `claw-below` as well as a catch; fallen or glided on to it is a catch alone (6-2)', () => each((s, k, T, r) => {
+  const did = (q: RealPlay): string[] => { const e = q.e as unknown as { waterDid(w: string): void }, was = e.waterDid.bind(q.e), out: string[] = []; e.waterDid = (w) => { out.push(w); was(w); }; return out; };
+  const saw = (b: string[]) => b.filter((w) => w === 'claw-catch' || w === 'claw-below');
+  // (run off a ledge higher than its underside, falling on to its end: from some way off he takes it)
+  const above = [90, 120, 150, 180, 210].map((off) => {
+    const c = off === 90 ? r : new RealPlay(CLAW_ROOT_TOY, 1), b = did(c);
+    c.platforms.push({ ...c.platforms[0], id: 9998, x: T.c.x0 - off - 160, y: T.c.y, width: 160, height: 24 });
+    c.stand(T.c.x0 - off - 90, T.c.y);
+    hold(c, { right: true }, () => hangs(c) || c.p.y > T.c.y + 240, 90);
+    return hangs(c) ? saw(b) : null;
+  }).filter((q) => q !== null);
+  assert.ok(above.length > 0, `${s} ${k}: caught in a fall`);
+  for (const q of above) assert.deepEqual(q, ['claw-catch']);
+  // (a floor under the same root, a hop beneath it)
+  const q = new RealPlay(CLAW_ROOT_TOY, 1), b = did(q), root = (q.e as unknown as { clawRoots: Array<{ x0: number; y: number; thick: number }> }).clawRoots.find((c) => c.x0 === T.c.x0)!, y = root.y + root.thick + 170;
+  q.platforms.push({ ...q.platforms[0], id: 9999, x: T.c.x0 + 90, y, width: 140, height: 24 });
+  q.stand(T.c.x0 + 160, y);
+  hold(q, {}, () => q.p.grounded, 20);
+  flickUp(q);
+  assert.ok(hold(q, { jump: true }, () => hangs(q), 60) > 0, 'he takes hold');
+  assert.deepEqual(saw(b), ['claw-catch', 'claw-below']);
 }));
 test('4. UNDER TO UNDER: a fresh slide down lets go, the thumb lifted: the same root never takes him back, the one below does', () => each((s, k, T, r) => {
   glideToC(r, T, { right: true, jump: true }); hold(r, { right: true }, () => r.p.x >= clawSpan({ ...T.c, id: 0, thick: 38 })[1] - 1, 200); r.frame({});
@@ -234,4 +256,47 @@ test('a tall stump is a tree: solid as high as it is drawn, to the first storey 
     assert.equal(st.clawRoots!.at(-1)!.stumps![0].up, 60 - top, 'the picture is told');
   }
   assert.equal(row.stumps[0].up, 300, 'the row he wrote is left alone');
+});
+test('over a tide a stilt, a trunk\'s legs and an arching end go down to the water at its LOWEST, never to where its highest mark is', () => {
+  const T = clawClimbRow('normal'), L = clawClimbLayout('normal'), low = 1500, high = 900;
+  const tide = { id: 'gray', x0: T.lip, x1: T.far, bed: T.water + 260, from: low, gray: true as const, follows: { gap: 300, top: high }, moves: [] };
+  const st = layDirect(threadFixtureLevel(CLAW_CLIMB_TOY), { ...L, beats: L.beats.map((b) => (b.water ? { ...b, water: undefined, tides: [tide], floors: [{ ...T.over, thin: 34 }, { x0: T.lip, x1: T.far, y: T.water + 260 }], clawRoots: [...b.clawRoots!, { x0: 1560, x1: 1700, y: 1240, roll: true as const, from: 'left' as const, trunk: { x0: 1600, x1: 1680 } }] } : b)) }, 'normal');
+  const at = st.tides![0].water;
+  assert.equal(st.openWater![at].y, high, 'the stage lays it at its highest');
+  for (const s of st.stiltRoots!) assert.deepEqual([s.water!.y, s.water!.tide], [low, at]);
+  const r = st.clawRoots!.at(-1)!;
+  assert.deepEqual(r.feet!.map((q) => q.y), [low]); assert.ok(r.stilts!.every((q) => q.water!.y === low && q.water!.tide === at));
+});
+test('off a swinging liana to a root 500 px on, the leaf held, to the right and to the left: the engine does it, the level check credits it, and without the root or its catch the way is shut', () => {
+  CLAW_LIANA_TOYS.forEach((id, i) => {
+    const dir = i ? -1 : 1 as const, cfg = threadFixtureLevel(id);
+    DIRECT_LEVELS[id] = { id, layouts: [{ normal: clawLianaLayout('normal', dir), easy: clawLianaLayout('easy', dir) }] };
+    try {
+      withFixtureConfig(cfg, () => {
+        for (const s of ['normal', 'easy'] as const) {
+          setDifficulty(s);
+          const q = new RealPlay(id, 1), v = q.vines[0], st = q.stage, root = st.clawRoots![0], T = clawLianaRow(dir);
+          assert.deepEqual(validateStage(st).errors, []);
+          for (const without of [layDirect(cfg, clawLianaLayout(s, dir, true), s), { ...st, clawRoots: [{ ...root, catch: undefined }] }]) assert.ok(validateStage(without).errors.some((e) => /not reachable/.test(e)), `${id} ${s}`);
+          let made = 0;
+          for (let k = 0; k < Math.round(TIMED.period * 30); k++) {
+            const r = new RealPlay(id, 1), t = k / 30, on: Pad = dir > 0 ? { right: true } : { left: true }; r.vineClock = t;
+            r.swing(v, { angle: vineAngle(v, t), omega: vineOmega(v, t), len: (v.bottomY - v.topY) * 0.95, t }); r.frame({ ...on, jump: true, press: true });
+            for (let n = 0; n < 150 && !hangs(r) && !r.p.grounded && r.p.y < T.water; n++) r.frame({ ...on, jump: true });
+            if (hangs(r)) made++;
+          }
+          const lines = lianaRoots(v, dir, st.clawRoots!, st.platforms, true).get(`c${root.id}`) ?? 0;
+          assert.ok(lines >= 6 && lines <= made, `${id} ${s}: the check says ${lines} frames of a swing, the engine ${made}`);
+        }
+      });
+    } finally { delete DIRECT_LEVELS[id]; }
+  });
+});
+test('a tall stump under another marked root stops as it was laid, broken off: the way he hangs over it stays open', () => {
+  const T = clawClimbRow('normal'), L = clawClimbLayout('normal');
+  const lay = (up: number) => layDirect(threadFixtureLevel(CLAW_CLIMB_TOY), { ...L, beats: [...L.beats, { name: 'two more', x0: 0, x1: T.width, stiltRoots: [{ x: 1080 }], clawRoots: [
+    { x0: 1100, x1: 1500, y: 60, roll: true, grows: 'left', stumps: [{ x0: 1200, x1: 1300, up }] }, { x0: 1100, x1: 1500, y: -290, roll: true, catch: true, grows: 'left' }] }] }, 'normal');
+  const st = lay(210), q = st.clawRoots!.at(-2)!.stumps![0], wood = st.platforms.find((p) => p.art === 'claw' && p.x === 1200 && p.y < 60)!;
+  assert.deepEqual([q.up, q.broken, wood.y, wood.y + wood.height], [210, true, -150, 98]);
+  assert.throws(() => lay(280), /no room to hang/, 'laid too high it is still refused');
 });

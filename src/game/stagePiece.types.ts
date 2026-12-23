@@ -122,7 +122,7 @@ export interface PieceHost {
   driveLight?(id: string, to: { x?: number; k?: number; later?: (s: number) => { x: number; k: number } } | null): void;
   /** draws a piece's own baked picture over the world box (x, y, w, h) as a stage that begins as ink shows it: in ink where he has not passed, painted where he
    *  has, and in the look back at the door too; true when it drew it. Unset, or false: a stage in colour, the piece draws it as ever (ENG-W6STROKE) */
-  inked?(ctx: CanvasRenderingContext2D, pic: HTMLCanvasElement, x: number, y: number, w: number, h: number, /** only the part of it between these (world y) */ from?: number, to?: number): boolean;
+  inked?(ctx: CanvasRenderingContext2D, pic: HTMLCanvasElement, x: number, y: number, w: number, h: number): boolean;
   /** how much colour there is at (x, y) on a stage that begins as ink (pieces/strokePiece.ts, ENG-W6STROKE): 0 ink, 1 painted. A piece on such a stage draws its
    *  ink picture under 1 (strokeArt.ts inkOf makes one from its paint). Unset, or always 1: a stage in colour */
   colourAt?(x: number, y: number): number;
@@ -144,6 +144,8 @@ export interface PieceHost {
   tip?(key: string, text: string, seconds: number): void;
   /** this line's moment has passed (he has done what it says): off the screen, up or still waiting */
   passTip?(text: string): void;
+  /** no line now: what is up or waiting goes (an ending that is to be looked at) */
+  hush?(): void;
   /** a moment a laid line may wait on (StageHint.on): it has come, or (`on` false) it no longer holds */
   moment?(name: string, on?: boolean): void;
   /** the rest that stands at (x, y) saves him no more ('shut': he comes back to the one before it), can save him again from now ('open':
@@ -233,6 +235,8 @@ export interface StagePiece {
   readonly veilLook?: { ink?: string; heroR?: number; fireflies?: boolean };
   /** [ENG-W6LIGHTS] who of this piece's may speak, and where he is now (GuideView.w5, speaker.ts): one list, kept up to date in place */
   readonly guideThings?: readonly import('./dotGuideView.ts').GuideW5[];
+  /** (ENG-W6A) under the title card, once every sheet the stage asked for is in: what it draws from is made now, so nothing is baked in play */
+  settle?(): void;
   /** [ENG-W6LIGHTS] every piece of the stage has started, before its first picture */
   placed?(host: PieceHost): void;
   /** [ENG-W6LIGHTS] a priced drop at x puts him back here, not on the last ledge he left (Flicker's lantern); null: the ledge, as ever */

@@ -8,6 +8,7 @@
  */
 import { trackAtlas } from './atlasLoader.ts';
 import { drawSwingLianaArt } from './protoArt.ts';
+import { drawPaperBird, type PaperBird } from './strokeBirds.ts';
 import { STROKE, type InkClimb, type InkRoot, type StrokeLine } from './stroke.ts';
 
 type Ctx = CanvasRenderingContext2D;
@@ -136,6 +137,8 @@ function makePair(name: InkFrame, w: number): Pair | null {
   return p;
 }
 export function freeInk(): void {
+  for (const c of [cut, inkCut]) if (c) c.width = c.height = 0;
+  cut = inkCut = null;
   for (const p of pairs.values()) p.ink.width = p.paint.width = 0;
   pairs.clear();
   if (liana) { liana.ink.width = liana.paint.width = 0; liana = null; }
@@ -157,6 +160,8 @@ export function inkPieces(roots: readonly InkRoot[], climbs: readonly InkClimb[]
     }
   }
   for (const r of roots) {
+    // (a paper bird is drawn by its own hand, never in colour: strokeBirds.ts)
+    if (r.look === 'heron') continue;
     const name: InkFrame = r.creak ? 'creak' : (r.look ?? 'shelf'), f = INK_FRAMES[name], w = r.x1 - r.x0, n = Math.max(1, Math.round(w / 330)), one = w / n, pic = Math.ceil((one * f.over) / 40) * 40;
     for (let i = 0; i < n; i++) {
       const m = r.x0 + (i + 0.5) * one, k = pic / f.w;
@@ -211,23 +216,108 @@ export function inkTwin(pic: HTMLCanvasElement): HTMLCanvasElement {
   twins.set(pic, c);
   return c;
 }
-const TILE = 40, MIX = 10;
-/** a picture over the world box (x, y, w, h), ink where there is no colour yet, painted where there is: in one piece where it is all the one, else in
- *  squares, each run of alike ones together */
-export function stampInked(ctx: Ctx, pic: HTMLCanvasElement, x: number, y: number, w: number, h: number, k: Colour, from = y, to = y + h): void {
-  // (the tests' page has no real canvas: it answers every question with itself, headlessDom.ts)
-  const was = typeof ctx.globalAlpha === 'number' ? ctx.globalAlpha : 1, nx = Math.max(1, Math.ceil(w / TILE)), ny = Math.max(1, Math.ceil(h / TILE)), tw = w / nx, th = h / ny, q = (i: number, j: number) => Math.round(k(x + (i + 0.5) * tw, y + (j + 0.5) * th) * MIX);
-  const first = q(0, Math.max(0, Math.floor((from - y) / th)));
-  let one = true;
-  const j0 = Math.max(0, Math.floor((from - y) / th)), j1 = Math.min(ny, Math.ceil((to - y) / th)), up = from - y, low = to - y;
-  for (let j = j0; j < j1 && one; j++) for (let i = 0; i < nx && one; i++) one = q(i, j) === first;
-  const lay = (a: number, b: number, c: number, d: number, m: number) => {
-    const X = a * tw, Y = Math.max(up, c * th), W = Math.min(w - X, (b - a) * tw + 0.4), H = Math.min(low - Y, d * th - Y + 0.4), put = (p: HTMLCanvasElement) => { const sx = p.width / w, sy = p.height / h; ctx.drawImage(p, X * sx, Y * sy, W * sx, H * sy, x + X, y + Y, W, H); };
-    if (m < MIX) put(inkTwin(pic));
-    if (m > 0) { ctx.globalAlpha = (was * m) / MIX; put(pic); ctx.globalAlpha = was; }
-  };
-  if (one) { lay(0, nx, j0, j1, first); return; }
-  for (let j = j0; j < j1; j++) for (let i = 0; i < nx;) { const m = q(i, j); let e = i + 1; while (e < nx && q(e, j) === m) e++; lay(i, e, j, j + 1, m); i = e; }
+const MIX = 10, /** how far apart a picture's colour is asked (px) */ ROW = 40, /** a half inked picture's size, a share of the painted one's */ FINE = 0.62;
+/** two scratches: the paper over a picture, a texel a sheet's, and its ink under that paper alone */
+let cut: HTMLCanvasElement | null = null, inkCut: HTMLCanvasElement | null = null;
+const room = (c: HTMLCanvasElement | null, w: number, h: number): HTMLCanvasElement | null => { const q = c ?? canvas(8, 8); if (q && (q.width < w || q.height < h)) { q.width = Math.max(q.width, w); q.height = Math.max(q.height, h); } return q; };
+/** THE PICTURE HALF INKED, soft as the paper's own holes: the paper lying over it says how much is ink, the rest is paint (added, never one over the other, or
+ *  paint shows through ink that is thin itself). Kept in `into` where there is one */
+function soaked(q: Seen, paper: HTMLCanvasElement, into?: HTMLCanvasElement | null): HTMLCanvasElement | null {
+  const twin = inkTwin(q.pic), w = Math.ceil(q.w / SHEET) + 1, h = Math.ceil(q.h / SHEET) + 1, W = Math.ceil(q.pic.width * FINE), H = Math.ceil(q.pic.height * FINE);
+  cut = room(cut, w, h); inkCut = room(inkCut, W, H);
+  const mix = into?.width ? into : canvas(W, H), g = mix?.getContext('2d'), c = cut?.getContext('2d'), k = inkCut?.getContext('2d');
+  if (!mix || !cut || !inkCut || !g || !c || !k) return null;
+  // (out of the world there is no sheet: ink)
+  const x = q.x / SHEET, y = q.y / SHEET, over = (to: Ctx) => to.drawImage(cut!, 0, 0, q.w / SHEET, q.h / SHEET, 0, 0, W, H);
+  c.fillStyle = '#000';
+  c.fillRect(0, 0, w, h);
+  c.clearRect(-x, -y, paper.width, paper.height);
+  c.drawImage(paper, -x, -y);
+  k.globalCompositeOperation = 'copy';
+  k.drawImage(twin, 0, 0, W, H);
+  k.globalCompositeOperation = 'destination-in';
+  over(k);
+  g.globalCompositeOperation = 'copy';
+  g.drawImage(q.pic, 0, 0, W, H);
+  g.globalCompositeOperation = 'destination-out';
+  over(g);
+  g.globalCompositeOperation = 'lighter';
+  g.drawImage(inkCut, 0, 0, W, H, 0, 0, W, H);
+  return mix;
+}
+/** let its half inked pictures go (they are made again from the paper when they are next needed) */
+export function dropMix(q: Seen): void { for (const c of [q.mix, q.mix2]) if (c) c.width = 0; q.mix = q.mix2 = undefined; q.kind = q.turn = undefined; }
+/**
+ * ANOTHER PIECE'S PICTURES ON THE PAPER, each in one draw: all ink, all painted, or half and half with a soft edge. To make one half and half takes a few
+ * draws, so the paper is LOOKED AT (a copy, a texel a sheet's), one picture a frame is made from that look, and when all in the view are made they are
+ * shown together: made each at its own moment, two that meet would show a line where they do
+ */
+export class Inked {
+  readonly all = new Map<string, Seen>();
+  private readonly look: Array<{ cv: HTMLCanvasElement | null; field: Uint8Array }>;
+  private turn = 0;
+  private busy = false;
+  /** the paper has changed since the last look */
+  private due = true;
+  private clock = 0;
+  constructor(private readonly paper: HTMLCanvasElement | null, private readonly grid: { field: Uint8Array; colour(x: number, y: number, f?: Uint8Array): number }) {
+    this.look = [0, 1].map(() => ({ cv: paper && canvas(paper.width, paper.height), field: new Uint8Array(grid.field.length) }));
+    this.see(0);
+  }
+  /** a look at the paper as it is now */
+  private see(n: number) {
+    const { cv, field } = this.look[n], g = cv?.getContext('2d');
+    field.set(this.grid.field);
+    if (g && this.paper) { g.globalCompositeOperation = 'copy'; g.drawImage(this.paper, 0, 0); }
+  }
+  private judge(q: Seen, f: Uint8Array): readonly [number, number] {
+    const nx = Math.max(1, Math.ceil(q.w / ROW)), ny = Math.max(1, Math.ceil(q.h / ROW));
+    let lo = 1, hi = 0, sum = 0;
+    for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) { const m = this.grid.colour(q.x + (i * q.w) / nx, q.y + (j * q.h) / ny, f); if (m < lo) lo = m; if (m > hi) hi = m; sum += m; }
+    return [hi < 0.02 ? 0 : lo > 0.98 ? 1 : 2, sum];
+  }
+  draw(ctx: Ctx, pic: HTMLCanvasElement, x: number, y: number, w: number, h: number) {
+    const key = `${x}:${y}:${w}`;
+    let q = this.all.get(key);
+    if (!q) this.all.set(key, (q = { pic, x, y, w, h }));
+    q.asked = this.clock;
+    if (q.kind === undefined) { const { cv, field } = this.look[0]; [q.kind, q.sum] = this.judge(q, field); if (q.kind === 2 && cv) q.mix = soaked(q, cv, q.mix); }
+    ctx.drawImage((q.kind === 2 && q.mix) || (q.kind ? pic : inkTwin(pic)), x, y, w, h);
+  }
+  /** a frame: `wet`, colour is coming in somewhere */
+  step(dt: number, wet: boolean) {
+    this.clock += dt;
+    this.due ||= wet;
+    if (!this.busy) { if (!this.due) { this.rest(); return; } this.due = false; this.busy = true; this.turn++; this.see(1); }
+    const [now, next] = this.look;
+    for (const q of this.all.values()) {
+      if (q.kind === undefined) continue;
+      if (this.clock - q.asked! > 0.25) { dropMix(q); continue; }
+      if (q.turn === this.turn) continue;
+      q.turn = this.turn;
+      [q.kind2, q.sum2] = this.judge(q, next.field);
+      if (q.kind2 !== 2 || !next.cv) continue;
+      // (as good as it was: it is kept)
+      if (q.kind === 2 && q.sum2 - q.sum! < 0.3) { q.kind2 = undefined; continue; }
+      q.mix2 = soaked(q, next.cv, q.mix2);
+      return;
+    }
+    // (all of them are made: they are shown, and the look is the one a picture new in the view is made from)
+    for (const q of this.all.values()) {
+      if (q.turn !== this.turn || q.kind2 === undefined) continue;
+      q.kind = q.kind2; q.sum = q.sum2;
+      if (q.kind === 2) [q.mix, q.mix2] = [q.mix2, q.mix];
+      else { for (const c of [q.mix, q.mix2]) if (c) c.width = 0; q.mix = q.mix2 = undefined; }
+    }
+    this.look[0] = next; this.look[1] = now;
+    this.busy = false;
+  }
+  /** no colour is coming in: the second pictures go */
+  private rest() { for (const q of this.all.values()) if (q.mix2) { q.mix2.width = 0; q.mix2 = undefined; } }
+  /** all of it as it is this moment: for the look back, a few at a time */
+  onto(ctx: Ctx, some: readonly Seen[]) { for (const q of some) { dropMix(q); const [kind] = this.judge(q, this.grid.field), mix = kind === 2 && this.paper ? soaked(q, this.paper) : null; ctx.drawImage(mix ?? (kind ? q.pic : inkTwin(q.pic)), q.x, q.y, q.w, q.h); if (mix) mix.width = 0; } }
+  get bytes(): number { let n = 0; for (const q of this.all.values()) for (const c of [q.mix, q.mix2]) if (c) n += c.width * c.height * 4; return n; }
+  free() { for (const q of this.all.values()) dropMix(q); for (const l of this.look) if (l.cv) l.cv.width = 0; }
 }
 
 // ───────────── lianas
@@ -351,17 +441,19 @@ export class PaperSheet {
     g.drawImage(paper, x0, y0, rw, rh, x0, y0, rw, rh);
   }
   /** THE WATER in ink: paper over it but for the holes (world px), a thin gray wash, and a brushed line along its top where there is no colour yet.
+   *  `a`: how much of all that there is. CLEAR water has none of it: it is never to be taken for gray.
    *  Straight and still, as gray water is everywhere (openWaterArt.ts): only the brush is heavier here and lighter there */
-  water(ctx: Ctx, r: { x0: number; x1: number; y: number }, v: View, k: Colour) {
+  water(ctx: Ctx, r: { x0: number; x1: number; y: number }, v: View, k: Colour, a = 1) {
     const cv = this.paper, x0 = Math.max(r.x0, v.x0, 0), x1 = Math.min(r.x1, v.x1), y0 = Math.max(r.y, v.y0, 0), y1 = Math.min(v.y1, (cv?.height ?? 0) * SHEET);
     if (!cv || x1 <= x0 || y1 <= y0) return;
     const q = ctx.imageSmoothingQuality;
     ctx.imageSmoothingQuality = 'low';
+    ctx.globalAlpha = a;
     ctx.drawImage(cv, x0 / SHEET, y0 / SHEET, (x1 - x0) / SHEET, (y1 - y0) / SHEET, x0, y0, x1 - x0, y1 - y0);
     ctx.fillStyle = INK.water;
     ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
     ctx.imageSmoothingQuality = q;
-    if (r.y < v.y0 - 30) return;
+    if (r.y < v.y0 - 30) { ctx.globalAlpha = 1; return; }
     ctx.strokeStyle = INK.ink;
     ctx.lineCap = 'round';
     for (const [dy, w, gap] of [[0, 3.6, 0], [17, 2.4, 0.4], [36, 1.8, 0.58]] as const) {
@@ -375,6 +467,7 @@ export class PaperSheet {
       ctx.stroke();
     }
     ctx.lineCap = 'butt';
+    ctx.globalAlpha = 1;
   }
   /** the paper over the view (view px): its texels spread smooth */
   draw(ctx: Ctx, x: number, y: number, vw: number, vh: number) {
@@ -386,6 +479,36 @@ export class PaperSheet {
     ctx.imageSmoothingQuality = q;
   }
   free() { for (const c of [this.cv, this.paper]) if (c) c.width = c.height = 0; }
+}
+
+// ───────────── his name
+/** 'Pokey', written with a brush nearly dry: its strokes in order, a capital 20 tall, the line at y 0 */
+const NAME: ReadonlyArray<readonly number[]> = [
+  [2, 1, 2, -10, 4, -20], [-2, -16, 13, -26, 14, -15, 13, -7, 3, -8], [25, -9, 17, -9, 17, -3, 19, 2, 24, 0, 29, -5, 24, -9], [34, 1, 34, -10, 37, -21], [44, -10, 39, -6, 35, -5, 39, -3, 45, 1],
+  [49, -4, 58, -5, 56, -9, 52, -11, 49, -6, 48, 1, 53, 1, 57, 0, 60, -3], [64, -9, 63, -1, 68, -2, 73, -4, 74, -10], [74, -10, 74, 3, 67, 9, 61, 12, 60, 6],
+];
+export const NAME_BOX = { w: 78, up: 22, down: 11 } as const;
+/** his name with its left end at (x, y) on the line, `k` px a unit, `u` (0..1) of it written */
+export function drawName(ctx: Ctx, x: number, y: number, k: number, u: number): void {
+  if (u <= 0) return;
+  const at = u * NAME.length;
+  ctx.save();
+  ctx.translate(x, y); ctx.rotate(-0.06); ctx.scale(k, k);
+  ctx.strokeStyle = INK.ink; ctx.lineCap = ctx.lineJoin = 'round';
+  // (the body of the brush, and two hairs beside it that skip on the paper)
+  for (const [dx, dy, w, a, dash] of [[0, 0, 2.3, 0.88, null], [0.9, 1.1, 0.9, 0.6, [7, 1.6, 3, 2.2]], [-1, -0.8, 0.7, 0.5, [4, 2.4, 9, 1.8]]] as const) {
+    ctx.lineWidth = w; ctx.globalAlpha = a; ctx.setLineDash(dash ? [...dash] : []);
+    ctx.beginPath();
+    NAME.forEach((p, i) => {
+      if (i >= at) return;
+      ctx.moveTo(p[0] + dx, p[1] + dy);
+      let j = 2;
+      for (; j + 3 < p.length; j += 2) { const last = j + 5 >= p.length, ex = last ? p[j + 2] : (p[j] + p[j + 2]) / 2, ey = last ? p[j + 3] : (p[j + 1] + p[j + 3]) / 2; ctx.quadraticCurveTo(p[j] + dx, p[j + 1] + dy, ex + dx, ey + dy); }
+    });
+    ctx.stroke();
+  }
+  ctx.setLineDash([]);
+  ctx.restore();
 }
 
 // ───────────── the brush
@@ -556,13 +679,23 @@ export function drawBlot(ctx: Ctx, i: number, x: number, y: number, hue: string,
 
 // ───────────── the look back
 /** a picture another piece showed him, and where it stands (world px) */
-export interface Seen { pic: HTMLCanvasElement; x: number; y: number; w: number; h: number }
+export interface Seen {
+  pic: HTMLCanvasElement; x: number; y: number; w: number; h: number;
+  /** what it is now (0 all ink, 1 all painted, 2 half and half; none: not asked yet), how much colour lay on it then, and its half inked picture */
+  kind?: number; sum?: number; mix?: HTMLCanvasElement | null;
+  /** the same as it will be when the next look at the paper is shown (`turn`: which look) */
+  turn?: number; kind2?: number; sum2?: number; mix2?: HTMLCanvasElement | null;
+  /** when it was last drawn (s) */
+  asked?: number;
+}
 export interface PictureOf {
   row: { x0: number; x1: number; top: number; foot: number };
   sun: { x: number; y: number; r: number };
   paper: HTMLCanvasElement | null;
   pieces: readonly InkPiece[];
   seen: readonly Seen[];
+  inked: Inked;
+  birds: readonly PaperBird[];
   lianas: ReadonlyArray<{ x: number; top: number; bottom: number }>;
   /** water that lies at the foot of it (its top) */
   water: ReadonlyArray<{ x0: number; x1: number; y: number }>;
@@ -584,7 +717,8 @@ export class Picture {
   constructor(private readonly of: PictureOf) {
     const { row } = of, w = row.x1 - row.x0, h = row.foot - row.top;
     this.row = row;
-    this.k = Math.min(780 / w, 1700 / h);
+    // (sharp enough for the sideways look, which goes along the line at three quarters of the view's width)
+    this.k = Math.min(880 / w, 1900 / h);
     this.cv = canvas(w * this.k, h * this.k);
   }
   /** the next part of it */
@@ -595,8 +729,14 @@ export class Picture {
     if (n === 1) { this.edge(g, this.cv); return; }
     const a = (n - 2) * PART;
     if (a < of.pieces.length) { this.onto((c) => { for (const q of of.pieces.slice(a, a + PART)) { const p = pairs.get(q.key); if (p) c.drawImage(q.on ? p.paint : p.ink, q.x, q.y, q.w, q.h); } }); return; }
+    // (a few a step: each is cut to its own ink, and that is let go at once)
+    const SOME = 10, b = (n - 2 - Math.ceil(of.pieces.length / PART)) * SOME;
+    if (b < of.seen.length) {
+      this.onto((c) => of.inked.onto(c, of.seen.slice(b, b + SOME)));
+      return;
+    }
     this.onto((c) => {
-      for (const q of of.seen) stampInked(c, q.pic, q.x, q.y, q.w, q.h, of.colour);
+      for (const b of of.birds) drawPaperBird(c, b, 0, true);
       for (const l of of.lianas) drawInkLiana(c, l.x, l.top, l.bottom - l.top, 0, of.colour);
     });
     this.done = true;
@@ -634,10 +774,11 @@ export class Picture {
   }
   /** the picture has no cut edge: paper runs in over it, further here and less there */
   private edge(g: Ctx, cv: HTMLCanvasElement) {
-    const r = 30, prints = [0, 1, 2].map((i) => print(r, 900 + i * 50, INK.paper)), round = 2 * (cv.width + cv.height);
-    for (let at = 0, i = 0; at < round; at += r * 0.55, i++) {
+    // (deep and uneven: held sideways it is drawn twice as big while it rolls, and a shallow edge was a ruled one there)
+    const r = 58, prints = [0, 1, 2].map((i) => print(r, 900 + i * 50, INK.paper)), round = 2 * (cv.width + cv.height);
+    for (let at = 0, i = 0; at < round; at += r * 0.4, i++) {
       const side = at < cv.width ? 0 : at < cv.width + cv.height ? 1 : at < 2 * cv.width + cv.height ? 2 : 3, along = side === 0 ? at : side === 1 ? at - cv.width : side === 2 ? at - cv.width - cv.height : at - 2 * cv.width - cv.height;
-      const e = prints[i % 3], out = r * (0.62 - 0.5 * (0.5 + 0.5 * wander(i * 0.31))), x = side === 0 || side === 2 ? along : side === 1 ? cv.width + out : -out, y = side === 1 || side === 3 ? along : side === 2 ? cv.height + out : -out;
+      const e = prints[i % 3], out = r * (0.78 - 0.74 * (0.5 + 0.5 * wander(i * 0.37))), x = side === 0 || side === 2 ? along : side === 1 ? cv.width + out : -out, y = side === 1 || side === 3 ? along : side === 2 ? cv.height + out : -out;
       if (e) g.drawImage(e, x - e.width / 2, y - e.height / 2);
     }
   }

@@ -13,6 +13,7 @@ import type { GeneratedStage } from '../../src/game/stageGenerator.ts';
 import type { Pad } from '../../src/game/realPlay.ts';
 import type { Platform, PlayerState } from '../../src/game/types.ts';
 import type { TidePiece } from '../../src/game/pieces/tidePiece.ts';
+import type { TankPiece } from '../../src/game/pieces/tankPiece.ts';
 import type { TurnPiece } from '../../src/game/pieces/turnPiece.ts';
 import { tideStops, type TidePt, type TideStop } from './tideWay.ts';
 import { MUD_SKILL } from './mudSkill.ts';
@@ -59,7 +60,7 @@ function swimPad(b: Bot): Pad | null {
 }
 /** on his feet in a tide's own ground (its bed as it comes in, a float, a root), his way going on in the water: he lets it lift him, or gets in */
 function wadePad(b: Bot, tide: TidePiece | undefined): Pad | null {
-  const p = b.sim.p, P = b.prog.pts, q = tide?.tides.find((t) => p.x >= t.row.x0 - 30 && p.x <= t.row.x1 + 30);
+  const p = b.sim.p, P = b.prog.pts, q = tide?.tides.find((t) => p.x >= t.row.x0 - 140 && p.x <= t.row.x1 + 140);
   if (!q || q.gray || q.y >= DRY) return null;
   let k = -1, bd = Infinity;
   for (let i = Math.max(0, b.prog.cur - 2); i < Math.min(P.length, b.prog.cur + 40); i++) { const d = Math.hypot(P[i].x - p.x, P[i].y - p.y); if (d < bd) { bd = d; k = i; } }
@@ -71,37 +72,38 @@ function wadePad(b: Bot, tide: TidePiece | undefined): Pad | null {
   return on(d);
 }
 
-/** his way goes down off the end he stands at: he walks off it, and on, never a hop over it */
-function dropPad(b: Bot): Pad | null {
-  const p = b.sim.p, P = b.prog.pts;
-  // (hopped clean over the hole he was to go down: his way lies a storey under him now, so he looks back for where it went down)
-  const over = (P[b.prog.cur]?.y ?? 0) > p.y + 100;
-  let k = -1, bd = over ? 130 : 70;
-  for (let i = Math.max(0, b.prog.cur - (over ? 24 : 6)); i < Math.min(P.length, b.prog.cur + 14); i++) { const d = Math.hypot(P[i].x - p.x, P[i].y - p.y); if (d < bd) { bd = d; k = i; } }
-  if (k < 0) return null;
-  const on2 = P.slice(k, k + 5), low = on2.find((q) => q.y > p.y + 30 && !q.ride && !q.swim);
-  if (!low || Math.abs(low.x - p.x) > (over ? 140 : 60) || on2.some((q) => q.y < p.y - 6)) return null;
-  const here = b.sim.platforms.find((q) => q.id === b.e.standingOnId);
-  if (!here || (low.x > here.x - 4 && low.x < here.x + here.width + 4)) return null;
-  return on(low.x < here.x ? -1 : 1);
-}
 /** where his way hops (tideWalk.ts): to the place, a hop toward where he comes down, the second jump near the top of the first if it takes one. He holds on till he is down */
-interface Hop { x: number; y: number; two?: true; at: number; y0: number; second?: true }
+interface Hop { x: number; y: number; two?: true; off?: true; at: number; y0: number; way?: number; second?: true }
 const HOPS = new WeakMap<object, Hop>();
 function hopPad(b: Bot): Pad | null {
   const p = b.sim.p, P = b.prog.pts, was = HOPS.get(b);
   if (was && !p.grounded) {
-    if (b.t - was.at > 1.8 || p.y > was.y0 + 90) { HOPS.delete(b); return null; }
-    const dx = was.x - p.x, side: Pad = Math.abs(dx) > 14 ? on(dx) : {};
+    if (b.t - was.at > 1.8 || (p.y > was.y0 + 90 && !was.off)) { HOPS.delete(b); return null; }
+    // (his thumb off the side as he will coast to the place; and over it he lets go of the jump, or the leaf holds him up and he drifts off its far end: 6-8's door)
+    const dx = was.x - p.x, coast = dx - p.vx * 0.1, side: Pad = Math.abs(dx) > 14 && coast * dx > 0 ? on(dx) : {};
+    // (down off an end: clear of it and of what sticks out under it, never drifting back in)
+    if (was.off) { const out = -dx * was.way!; return out < -2 ? on(was.way!) : out > 60 ? on(-was.way!) : {}; }
     if (was.two && !was.second && p.vy > -90) { was.second = true; return { ...side, press: true, jump: true }; }
-    return { ...side, jump: true };
+    return { ...side, ...(p.vy < 0 || Math.abs(dx) > 40 ? { jump: true } : {}) };
   }
   if (was && b.t - was.at > 0.12) HOPS.delete(b);
   if (!p.grounded) return null;
   let at: TidePt | null = null, bd = 90;
-  for (let i = Math.max(0, b.prog.cur - 4); i < Math.min(P.length, b.prog.cur + 6); i++) { const q = P[i]; if (q.swim) continue; const d = Math.abs(q.x - p.x); if (q.hop && Math.abs(q.y - p.y) < 8 && d < bd) { bd = d; at = q; } }
-  if (!at) return null;
+  // (never one from before the last thing he did: that way is behind him)
+  // (nor one past the next: that is the way back from it)
+  const g = b.prog as unknown as { pin: number; pinFloor?: number }, from = Math.max(0, b.prog.cur - 4, g.pinFloor ?? 0), to = Math.min(P.length, b.prog.cur + 6, (b.prog.pins[g.pin] ?? P.length) + 1);
+  for (let i = from; i < to; i++) { const q = P[i]; if (q.swim) continue; const d = Math.abs(q.x - p.x); if (q.hop && Math.abs(q.y - p.y) < 8 && d < bd) { bd = d; at = q; } }
+  if (!at) {
+    // (come down short, on something between: his way goes on lower, just past its end: off it)
+    const here = b.sim.platforms.find((q) => q.id === b.e.standingOnId), low = here && P.slice(Math.max(from, b.prog.cur - 1), to).find((q) => !q.swim && !q.ride && q.y > p.y + 30 && Math.abs(q.x - p.x) < 90);
+    if (!low || (low.x >= here!.x && low.x <= here!.x + here!.width)) return null;
+    // (and on down clear of that end, or he steers back onto it in the air, over and over)
+    const way = low.x < here!.x ? -1 : 1;
+    HOPS.set(b, { x: way < 0 ? here!.x - 28 : here!.x + here!.width + 28, y: low.y, off: true, at: b.t, y0: p.y, way });
+    return on(way);
+  }
   const h = at.hop!, way = Math.sign(h.x - at.x), off = at.x - p.x;
+  if (h.off) { HOPS.set(b, { ...h, at: b.t, y0: p.y, way }); return on(h.x - p.x); }
   // (straight up through a thin one from under it; else he may be a little past the place, never short of it by more than a foot)
   if (way ? off * way < 16 && off * way > -40 : Math.abs(off) < 14) { HOPS.set(b, { ...h, at: b.t, y0: p.y }); return { ...(way ? on(way) : {}), press: true, jump: true }; }
   return on(off);
@@ -129,9 +131,29 @@ function ridePad(b: Bot, turn: TurnPiece | undefined): Pad | null {
   return comes && off < 60 ? on(d) : off > 34 ? on(d) : off < 14 ? on(-d) : {};
 }
 
+/** the raft in a tank: on to its middle, still while it lifts him, off at the rim; while it is up, or on its way down, he waits by the gate */
+function tankPad(b: Bot, tank: TankPiece | undefined): Pad | null {
+  const p = b.sim.p, P = b.prog.pts;
+  for (const t of tank?.tanks ?? []) {
+    const mid = (t.row.x0 + t.row.x1) / 2, on_ = b.e.standingOnId === t.raft.id;
+    let k = -1;
+    for (let i = Math.max(0, b.prog.cur - 14); i < Math.min(P.length, b.prog.cur + 60); i++) if (P[i].ride === t.row.id) k = i;
+    if (k < 0 || Math.abs(p.x - mid) > 260) continue;
+    const out = P[Math.min(P.length - 1, k + 6)];
+    if (on_) return t.raft.y <= t.row.high + 1 ? on(out.x - p.x) : Math.abs(mid - p.x) > 16 ? on(mid - p.x) : {};
+    if (Math.abs(p.y - t.row.low) > 6 || (p.x - mid) * t.row.door < 0) continue;
+    if (t.raft.y >= t.row.low - 1) return on(mid - p.x);
+    const off = Math.abs(p.x - mid) - (t.row.x1 - t.row.x0) / 2;
+    return off > 90 ? on(mid - p.x) : off < 50 ? on(p.x - mid) : {};
+  }
+  return null;
+}
+
 export function tideBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
   const b = bot as Bot, st = b.sim.stage as GeneratedStage;
   if (!TIDE_SKILL.on || !stopsOf(st).length) return null;
+  // (a stretch their own route-finder laid: theirs, but for the water he is in)
+  if (b.prog.pts[b.prog.cur]?.own && !b.sim.p.swim) return null;
   const p = b.sim.p, turn = b.e.pieces.find((q) => q.kind === 'turn') as unknown as TurnPiece | undefined, tide = b.e.pieces.find((q) => q.kind === 'tide') as unknown as TidePiece | undefined;
   // (a wheel that is turned is behind him, wherever he stood to turn it: the way on past it counts from now)
   const g = b.prog as unknown as { pin: number; pinFloor: number }, did = stopsOf(st).filter((s) => s.wheel || s.dig), turned = did.filter((s) => b.e.moments.includes(s.name)).length;
@@ -140,12 +162,14 @@ export function tideBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
   if (g.pin > turned && turned < b.prog.pins.length) { g.pin = turned; b.prog.cur = Math.min(b.prog.cur, b.prog.pins[turned]); g.pinFloor = turned ? b.prog.pins[turned - 1] : 0; }
   const swim = st.tides?.length ? swimPad(b) : null;
   if (swim) return { pad: swim };
+  const lift = p.swim ? null : tankPad(b, b.e.pieces.find((q) => q.kind === 'tank') as unknown as TankPiece | undefined);
+  if (p.grounded && lift) return { pad: lift, wait: Object.keys(lift).length ? undefined : true };
   if (!p.grounded) { const air = p.swim ? null : hopPad(b); return air ? { pad: air } : null; }
   // (out of the water, on what he climbed onto: the swim is behind him, and his way goes on from here)
-  const c = b.prog.cur, P = b.prog.pts, out = P[c]?.swim ? P.findIndex((q, i) => i > c && i < c + 8 && !q.swim && Math.abs(q.y - p.y) < 6 && Math.abs(q.x - p.x) < 60) : -1;
+  // (or he came out onto its floor further along than his way does: on that floor, all of the swim before it is done)
+  const c = b.prog.cur, P = b.prog.pts, here = b.sim.platforms.find((q) => q.id === b.e.standingOnId), last = b.prog.pins[g.pin] ?? P.length;
+  const out = P[c]?.swim ? P.findIndex((q, i) => i > c && i <= last && !q.swim && Math.abs(q.y - p.y) < 6 && ((i < c + 8 && Math.abs(q.x - p.x) < 60) || (i < c + 40 && !!here && q.x >= here.x && q.x <= here.x + here.width))) : -1;
   if (out > 0) b.prog.cur = out;
-  const drop = dropPad(b);
-  if (drop) return { pad: drop };
   // (a bucket: on as one comes level, still while it takes him up, off beside the ledge)
   const ride = ridePad(b, turn);
   if (ride) return { pad: ride, wait: Object.keys(ride).length ? undefined : true };

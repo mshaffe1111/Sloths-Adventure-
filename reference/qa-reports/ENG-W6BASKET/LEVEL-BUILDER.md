@@ -84,7 +84,8 @@ A crack of up to 3 px each side between two floors at one height is one floor to
 
 `x` is his middle; his nose, and the petal, are 39 px to the left of it (`face: 1`: to the right). The petal is laid by the row itself: do not lay one there too.
 - It lifts 12 px as he breathes out. Somebody walking by, standing, sliding or punching there only makes it flutter. A HOP within 62 px of his nose has it off: it flies to
-  him who hopped, and counts like any other petal. The otter rubs his nose and sleeps on. No light, no look, nobody caught.
+  him who hopped, and counts like any other petal. One eye opens, looks at him, and shuts; the otter rubs his nose and
+  snores on, a bubble at his nose as he breathes out. No light, no look, nobody caught. He lies in the evening's warm light.
 - The moment, once: `nap:petal` (`NAP_PETAL`), for a line or the pace tool.
 - Refused, in words: no dry floor 132 px wide at `floor`; anything standing on him, or less than 200 px over him (nobody could hop there); a petal on one who sleeps on water.
 - Without `petal` he just sleeps there.

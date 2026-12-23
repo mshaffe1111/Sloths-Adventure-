@@ -31,8 +31,8 @@ export const CLAW = {
   again: 0.4,
 } as const;
 
-/** what a line may teach of it (Say.does): under it, back up on top, round its end, taken from the air, let go of one to the next */
-export type ClawMove = 'claw-under' | 'claw-up' | 'claw-round' | 'claw-catch' | 'claw-next';
+/** what a line may teach of it (Say.does): under it, back up on top, round its end, taken from the air (`claw-below`: and he had hopped up to it, from footing lower than its underside), let go of one to the next */
+export type ClawMove = 'claw-under' | 'claw-up' | 'claw-round' | 'claw-catch' | 'claw-below' | 'claw-next';
 
 /** one marked root, as the level's row lays it */
 export interface ClawRoot {
@@ -51,8 +51,8 @@ export interface ClawRoot {
   /** the ends he can go round */
   round?: 'left' | 'right' | 'both';
   speed?: number;
-  /** old stumps standing on it, x0 to x1 and this high (px): solid, so his way on is underneath */
-  stumps?: ReadonlyArray<{ x0: number; x1: number; up: number }>;
+  /** old stumps standing on it, x0 to x1 and this high (px): solid, so his way on is underneath. `broken` (worked out, treeUp): a tall one with a marked root over it */
+  stumps?: ReadonlyArray<{ x0: number; x1: number; up: number; broken?: true }>;
   /** what holds it up, always one of these (nothing floats): it arches down at an end into the ground or the water there, or hangs from a living
    *  trunk that goes up out of the picture (solid too: no way past on top). `from` and `trunk` may both be given */
   from?: 'left' | 'right' | 'both';
@@ -66,7 +66,7 @@ export interface ClawRoot {
   feet?: ReadonlyArray<{ end: -1 | 1; x: number; y: number; wet: boolean }>;
   /** its trunk's stilt roots (worked out too, clawStilts): how far along the trunk's foot each leaves it (0..1), where it stands, and the top of the water
    *  it goes down through (`clear`: seen on to the bottom). Drawn behind him; nothing to touch */
-  stilts?: ReadonlyArray<{ u: number; x: number; y: number; water?: { y: number; clear: boolean } }>;
+  stilts?: ReadonlyArray<{ u: number; x: number; y: number; water?: { y: number; clear: boolean; tide?: number } }>;
 }
 
 /** what a level writes: a root and what he may do on it */
@@ -76,14 +76,17 @@ export const CLAW_THICK = 38;
 /** what a level writes for A STILT: one of the great upright roots of the mangrove, drawn behind him, solid nowhere. `x` its middle, `w` how thick (64 px). It runs on up out of
  *  the picture, or into a floor: then `top` is anywhere in that floor. A bare end in the open sky is refused (the lead, 11:36 AM, 12-23) */
 export interface StiltRow { x: number; top?: number; w?: number }
-/** as laid: `foot`, the lowest ground or water's bed under it (`water` it goes down through first), or on down out of the world; `bare`: its top is in the open */
-export interface StiltRoot { x: number; w: number; top: number; foot: number; onto: boolean; water?: { y: number; clear: boolean }; bare: boolean }
+/** as laid: `foot`, the lowest ground or water's bed under it (`water` it goes down through first), or on down out of the world; `bare`: its top is in the open. `tide`: that water
+ *  moves (tide.ts): it is this one of the stage's open waters, and the picture asks it where it stands (DIRECT-68, 12-23: laid at the highest mark, 6-8's stilts ended in the air) */
+export interface StiltRoot { x: number; w: number; top: number; foot: number; onto: boolean; water?: { y: number; clear: boolean; tide?: number }; bare: boolean }
 const OUT_OF_SIGHT = -900;
-export function layStilts(rows: readonly StiltRow[], platforms: readonly StiltBox[], water: ReadonlyArray<{ kind?: string; x0: number; x1: number; y: number; bed?: number }>, bottom: number): StiltRoot[] {
+/** a stage's water as its roots stand in it: one that moves (`tide`, its place in the stage's open waters) is given at its LOWEST mark, so nothing hangs in the air when it is out */
+export interface ClawWater { kind?: string; x0: number; x1: number; y: number; bed?: number; tide?: number }
+export function layStilts(rows: readonly StiltRow[], platforms: readonly StiltBox[], water: ReadonlyArray<ClawWater>, bottom: number): StiltRoot[] {
   return rows.map(({ x, top = OUT_OF_SIGHT, w = 64 }) => {
     const at = platforms.filter((q) => q.art !== 'claw' && x >= q.x && x <= q.x + q.width), pool = water.find((q) => x > q.x0 && x < q.x1 && q.y > top);
     const low = Math.max(-Infinity, pool?.bed ?? -Infinity, ...at.filter((q) => q.y > top + 40).map((q) => q.y)), onto = low > -Infinity;
-    return { x, w, top, foot: onto ? low : bottom + 80, onto, ...(pool ? { water: { y: pool.y, clear: pool.kind === 'clear' } } : {}), bare: top > OUT_OF_SIGHT && !at.some((q) => q.y <= top && q.y + q.height >= top - 6) };
+    return { x, w, top, foot: onto ? low : bottom + 80, onto, ...(pool ? { water: { y: pool.y, clear: pool.kind === 'clear', ...(pool.tide !== undefined ? { tide: pool.tide } : {}) } } : {}), bare: top > OUT_OF_SIGHT && !at.some((q) => q.y <= top && q.y + q.height >= top - 6) };
   });
 }
 type StiltBox = Box & { type?: string; art?: string };
@@ -104,10 +107,12 @@ export function clawGrown(r: ClawRoot, stilts: readonly StiltRoot[], platforms: 
 /** a stump taller than this is a tree to him (his best jump rises 186 px, Easy): wood and picture both go on up, into the first storey over it, or out of the picture
  *  as a trunk does (the lead, 11:58 AM, 12-23: a fall from above never lands inside a tree) */
 export const TREE_TALL = 200, TREE_TOP = -600;
-export function treeUp(r: Pick<ClawRoot, 'y'>, q: { x0: number; x1: number; up: number }, platforms: readonly StiltBox[]): number {
-  if (q.up <= TREE_TALL) return q.up;
-  const over = platforms.filter((p) => p.type === 'solid' && p.x < q.x1 && p.x + p.width > q.x0 && p.y + p.height <= r.y - TREE_TALL).map((p) => p.y + p.height);
-  return r.y - Math.max(TREE_TOP, ...over);
+export function treeUp(r: Pick<ClawRoot, 'y'>, q: { x0: number; x1: number; up: number }, platforms: readonly StiltBox[]): { up: number; broken?: true } {
+  if (q.up <= TREE_TALL) return { up: q.up };
+  const over = platforms.filter((p) => p.type === 'solid' && p.x < q.x1 && p.x + p.width > q.x0 && p.y + p.height <= r.y - TREE_TALL).sort((a, b) => b.y + b.height - a.y - a.height)[0];
+  // (under another marked root it would stand where he hangs: there it is broken off as high as it was laid, and his way over it stays open; 6-8, DIRECT-68)
+  if (over?.art === 'claw') return { up: q.up, broken: true };
+  return { up: r.y - Math.max(TREE_TOP, over ? over.y + over.height : TREE_TOP) };
 }
 /** a stilt no root should hang from, in words */
 export const stiltFaults = (rows: readonly StiltRoot[]): string[] => rows.flatMap((s) => [
@@ -147,14 +152,14 @@ export function clawFeet(r: ClawRoot, platforms: readonly Box[], water: Readonly
 }
 
 /** the trunk's stilt roots: one out at each side, the rest between, each down to the first ground under it, through any water; no ground: on down out of sight */
-export function clawStilts(r: ClawRoot, platforms: readonly Box[], water: ReadonlyArray<{ kind?: string; x0: number; x1: number; y: number; bed?: number }>): NonNullable<ClawRoot['stilts']> {
+export function clawStilts(r: ClawRoot, platforms: readonly Box[], water: ReadonlyArray<ClawWater>): NonNullable<ClawRoot['stilts']> {
   if (!r.trunk) return [];
   const { x0, x1 } = r.trunk, w = x1 - x0, n = w > 150 ? 5 : 4, low = r.y + r.thick;
   return Array.from({ length: n }, (_, i) => {
     const u = i / (n - 1), x = Math.round(x0 - 62 + u * (w + 124) + (i % 2 ? 9 : -7));
     const pool = water.find((q) => x > q.x0 && x < q.x1 && q.y > r.y);
     const y = Math.min(low + 900, pool?.bed ?? Infinity, ...platforms.filter((q) => !isTop(r, q.id) && x >= q.x && x <= q.x + q.width && q.y > low).map((q) => q.y));
-    return { u, x, y, ...(pool && y > pool.y ? { water: { y: pool.y, clear: pool.kind === 'clear' } } : {}) };
+    return { u, x, y, ...(pool && y > pool.y ? { water: { y: pool.y, clear: pool.kind === 'clear', ...(pool.tide !== undefined ? { tide: pool.tide } : {}) } } : {}) };
   });
 }
 

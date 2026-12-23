@@ -123,10 +123,10 @@ export interface SitRow {
 
 /** ASLEEP ON HIS BACK: afloat on clear water, a clam on his chest that goes up and down as he breathes; or, with a `floor`, on dry ground. He never wakes. A
  *  picture: he hurts nobody, and is no floor. A PETAL may lie on a dry one's nose: it lifts as he breathes out, it flutters as somebody goes by, and a HOP near
- *  him lifts it off: it flies to him who hopped, a petal like any other. He rubs his nose, and sleeps on */
+ *  him lifts it off: it flies to him who hopped, a petal like any other. One eye opens, looks at him, and shuts; he rubs his nose, and snores on */
 export interface NapRow { /** his middle */ x: number; /** which way his head is; unset -1, left */ face?: 1 | -1; /** the dry ground he lies on */ floor?: number; petal?: true }
-/** (px, s) `nose`: the petal, this far out from his middle to the side his head is, and up. `reach`: a hop this near it, his feet `over` this high, takes it. `lift`: his breath under it. `rub`: from so long after, for so long */
-export const NAP = { half: 66, breath: 3.2, nose: { x: 39, y: 60 }, lift: 12, reach: 62, over: 34, room: 200, rub: [0.45, 1.7] } as const;
+/** (px, s) `nose`: the petal, this far out from his middle to the side his head is, and up. `reach`: a hop this near it, his feet `over` this high, takes it. `lift`: his breath under it. `eye`, `rub`: from so long after, for so long */
+export const NAP = { half: 66, breath: 3.2, nose: { x: 39, y: 60 }, lift: 12, reach: 62, over: 34, room: 200, eye: [0.25, 1.5], rub: [2, 1.6] } as const;
 /** the petal is off his nose: the moment a line may wait for */
 export const NAP_PETAL = 'nap:petal';
 export const noseOf = (q: NapRow): { x: number; y: number } => ({ x: q.x + (q.face ?? -1) * NAP.nose.x, y: q.floor! - NAP.nose.y });
