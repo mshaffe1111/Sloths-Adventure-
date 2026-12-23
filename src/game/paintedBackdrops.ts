@@ -29,7 +29,12 @@ try {
   FILES = {};
 }
 
-import { FAR_ONLY, stageBackdropStem } from './stageBackdrops.ts';
+/** (TEST: the strips' files, which only the bundler knows) */
+export function setStripFiles(f: Record<string, string>): void {
+  FILES = f;
+}
+
+import { FAR_ONLY, openingStem } from './stageBackdrops.ts';
 import { readyStrip } from './stripInk.ts';
 import { hasAside, unpackAside } from './stripAside.ts';
 
@@ -71,7 +76,7 @@ function urlFor(stem: string, part: Part): string | null {
 
 /** the strip set a stage plays in: its world's own (w<N>), or the stage's own light (World 5's moods, Worlds 1-4 through the day) */
 export function backdropStem(world: number, stageId: string | null): string {
-  const own = stageId ? stageBackdropStem(stageId) : null;
+  const own = stageId ? openingStem(stageId) : null;
   return own && worldOf(own) === world && urlFor(own, 'far') && urlFor(own, 'mid') ? own : `w${world}`;
 }
 
@@ -196,22 +201,49 @@ function loadSet(stem: string) {
   fetched.delete(stem);
   // (the trunks' tops are waited for with the rest, so an upright play never opens without them; not coming, they leave the set its strips)
   let topless = false;
+  const stand = () => {
+    if (coming.get(stem)?.stand !== stand) return; // (it stands already: standNow)
+    coming.delete(stem);
+    const at = (p: Part) => imgs[parts.indexOf(p)] ?? null;
+    ready.set(stem, { far: at('far')!, mid: at('mid')!, near: at('near'), sky: at('sky'), midup: topless ? null : at('midup'), at: now() });
+    listeners.forEach((fn) => fn(world));
+    trim(stem);
+  };
+  coming.set(stem, { imgs, stand });
   Promise.all(imgs.map((im, i) => (parts[i] === 'midup' ? comes(im).catch(() => { topless = true; }) : comes(im))))
     .then(() => readyInTurn(topless ? imgs.filter((_, i) => parts[i] !== 'midup') : imgs))
-    .then(() => {
-      const at = (p: Part) => imgs[parts.indexOf(p)] ?? null;
-      ready.set(stem, { far: at('far')!, mid: at('mid')!, near: at('near'), sky: at('sky'), midup: topless ? null : at('midup'), at: now() });
-      listeners.forEach((fn) => fn(world));
-      trim(stem);
-    })
+    .then(stand)
     .catch(() => {
       // a strip that will not load leaves the drawn layers in place for good
       failed.add(stem);
     })
     .finally(() => {
       loading.delete(stem);
+      coming.delete(stem);
       settle(stem);
     });
+}
+/** the sets on their way: their pictures, and what makes them stand */
+const coming = new Map<string, { imgs: readonly HTMLImageElement[]; stand: () => void }>();
+/**
+ * This set stands from now on if its files are all in hand, unpacked or not: what is not is unpacked by the first draw that needs it, as every strip was before
+ * stripAside.ts. For the end of the start card's wait: the forest a moment dearer, never an empty sky. False: a file is still on its way.
+ */
+export function standNow(stem: string): boolean {
+  const c = coming.get(stem);
+  if (c?.imgs.every((im) => im.complete && im.naturalWidth > 0)) c.stand();
+  return ready.has(stem);
+}
+/** the first view's set stands (or never will), waited for up to `ms` more; false: its files did not come */
+export async function firstViewStands(stem: string, ms: number): Promise<boolean> {
+  if (typeof Image === 'undefined') return true;
+  const until = now() + ms;
+  loadSet(stem);
+  while (!standNow(stem) && !setFailed(stem)) {
+    if (now() >= until) return false;
+    await new Promise<void>((r) => { setTimeout(r, 50); });
+  }
+  return true;
 }
 
 /**
