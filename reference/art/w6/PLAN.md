@@ -1,12 +1,12 @@
 # World 6's art: what we own, the nine skies, the paint list and its price (ART-W6, Wed 12-23)
 
-**In short.** The nine skies cost nothing and are done. The list is short: 66 pictures in three runs, in the order of worth. **Nothing is spent. Every run is Matt's own tap.**
+**In short.** The nine skies cost nothing and are done. The list is short: 70 pictures in three runs, in the order of worth. **Nothing is spent. Every run is Matt's own tap.**
 
 | | Buys | Price | With one repair run |
 |---|---|---|---|
-| **The least** | Run 1: World 6 looks finished. No stand-in is left in a place a player looks at | **$2.80 to $4.12** | up to $5.72 |
-| **The middle** | Runs 1 and 2: the in-between faces, the kind turtle, Dot's three feathers, the mill, the painted river bed | **$4.47 to $6.65** | up to $8.25 |
-| **All of it** | Runs 1, 2 and 3: the giant asleep under 6-9, the painted water, breakfast, three more otters | **$5.30 to $8.25** | up to $9.85 |
+| **The least** | Run 1: World 6 looks finished. No stand-in is left in a place a player looks at | **$2.98 to $4.35** | up to $5.95 |
+| **The middle** | Runs 1 and 2: the in-between faces, the kind turtle, Dot's three feathers, the mill, the painted river bed | **$4.66 to $6.87** | up to $8.47 |
+| **All of it** | Runs 1, 2 and 3: the giant asleep under 6-9, the painted water, breakfast, three more otters | **$5.49 to $8.48** | up to $10.08 |
 
 The high figure is each run's whole time limit, which is what we have charged since 12-17. **Count on the repair run ($1.60 at most):** nearly every past job needed one.
 My advice: run 1, then look at the levels, then decide run 2 from what still bothers us.
@@ -46,7 +46,7 @@ clearness at each level's own places. I shot one place, on a toy level.
 Sizes come from the engine lanes' own stand-ins (herd, basket, leaf, lights, mud, tide, stroke, claw), read from their branches this morning. A painted piece drops in by its name.
 Edits start from a picture picked in the same run, or from one we own, so an animal stays the same animal.
 
-### Run 1: the least: 39 pictures, 100 tries
+### Run 1: the least: 43 pictures, 111 tries
 | Picture | Kind | Size in the game, px | First level | Does he stand on it? | Tries |
 |---|---|---|---|---|---|
 | manatee | new | 336x176 | 6-3 | yes: 156 px of flat back, 26 over the water | 4 |
@@ -65,8 +65,12 @@ Edits start from a picture picked in the same run, or from one we own, so an ani
 | cheekshalf | edit | her head 60x50, its foot at the rim | 6-5 | no | 2 |
 | spear | new | 30x165 | 6-2 | no: it hurts | 3 |
 | fish | new | 104x112 | 6-1 | no: he comes up through rings | 3 |
-| wreck | new | 700x330 | 6-4 | yes: its upper side is a floor | 3 |
-| mast | new | 120x520 | 6-4 | yes: the crow's nest | 3 |
+| wreck | new | 650 to 700 x 330 | 6-4 | he goes through it, and swims over it | 3 |
+| stern | new | 130x860, a hole at its foot | 6-4 | he digs through its foot, and dives through it | 3 |
+| keel | new | 120x220 | 6-4 | yes: its top | 2 |
+| mast | new | 150x520, pole 30, nest floor 380 up | 6-4 | yes: the nest standing, the pole lying | 3 |
+| tallarch | new | 150x560 | 6-4 | yes: a flag stands on it | 3 |
+| boat2 | new | 800x150, its wheelhouse 160x180 | 6-4 | yes, on the way home | 3 |
 | ribs | new | 512x300, repeats | 6-4 | no: behind him | 2 |
 | table | new | 300x150 | 6-4 | no: behind him | 3 |
 | pipe | new | 400x90, repeats | 6-7 | no: he runs along beside it | 3 |
@@ -144,7 +148,7 @@ about 33 s; edits 62 s on 12-21, about 70 s on 11-14. So 22 to 30 s a new pictur
 
 | Run | Pictures | Tries: new, edits | Minutes | Limit | Price |
 |---|---|---|---|---|---|
-| 1 | 39 | 71, 29 | 61 to 84 | 90 | $2.80 to $4.12 |
+| 1 | 43 | 82, 29 | 65 to 90 | 95 | $2.98 to $4.35 |
 | 2 | 18 | 18, 24 | 37 to 52 | 55 | $1.68 to $2.52 |
 | 3 | 9 | 11, 8 | 18 to 29 | 35 | $0.83 to $1.60 |
 
@@ -162,8 +166,7 @@ read from the bill. World 5's painting day, if it is still to come, takes up to 
 3. **The bright pink behind green things** can leave a pink rim. The cutter handles it, but the leaves will need a look.
 4. **The manatee must be kind and also flat enough to stand on.** That is the hardest single picture. Hence four tries and first place.
 5. **Two things in one picture** (lunch and spoon; clods; three weeds; three fish) sometimes run together. They are cheap to paint again alone.
-6. **The wreck, its ribs and the mast** are sized by me from 6-4's plan. No engine lane has asked for them yet. Ask 6-4's builder before the tap.
-7. **Mud** has eight of run 1's pictures, sized by ENG-W6MUD. Its bites must stay on the whole wall's canvas: check that before the pick.
+6. **6-4's hull, stern, keel, ribs, mast, arch and second boat** (19 tries) have DIRECT-64's sizes, but its layout has no GO yet. If it moves, some of them are wrong.
 8. **Upright, plum and night are darker than I like,** and copper is mostly plain sky above the wreck. The level's own walls should help.
 9. **6-8's gold and 6-5's lanterns** were seen at one place only.
 

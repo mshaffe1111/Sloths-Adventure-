@@ -206,8 +206,8 @@
   },
   {
    "name": "wreck",
-   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, muted mossy mangrove swamp colours, the wreck of one old wooden fishing boat lying on its side in exact side view, a long curved hull of dark grey-brown planks, a broken gap in the middle showing dark ribs, barnacles and dried weed, a level upper edge to walk on, sad and beautiful, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
-   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, sea, waves, sails, mast, people, name, anchor, steam ship, toy",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, muted mossy mangrove swamp colours, the wreck of one old wooden fishing boat lying on its side in exact side view, bow at the left, one long curved hull of dark grey-brown planks, snapped off at the right end with torn plank ends and dark ribs showing, barnacles and dried weed, a level upper edge all along, sad and beautiful, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, sea, waves, sails, mast, people, name, anchor, steam ship, toy, gap in the middle",
    "w": 1536,
    "h": 832,
    "seeds": [
@@ -217,11 +217,58 @@
    ]
   },
   {
-   "name": "mast",
-   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, muted mossy mangrove swamp colours, one tall straight old wooden ship's mast standing vertically by itself, near its top a round barrel-shaped wooden lookout basket like a crow's nest with a flat rim, two frayed ropes hanging, no sail, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
-   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, sea, ship, hull, sail, flag, people, bird",
-   "w": 576,
+   "name": "stern",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, muted mossy mangrove swamp colours, the broken-off stern of an old wooden boat standing straight up on its end like a tall narrow tower, dark grey-brown planks running upward, torn plank ends at the top, a rounded dark hole broken through its foot, barnacles and dried weed, a rusty rudder hinge, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, sea, waves, sail, mast, people, name, window, door, lighthouse, house, chimney",
+   "w": 512,
    "h": 1536,
+   "seeds": [
+    11,
+    23,
+    37
+   ]
+  },
+  {
+   "name": "keel",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, muted mossy mangrove swamp colours, one short thick upright piece of a boat's wooden keel, a heavy dark timber post, wide at the foot with a few broken planks round it, a flat worn pale top broad enough to stand on, barnacles, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, sea, boat, sail, people, tree, stump rings, rope, hole",
+   "w": 768,
+   "h": 1344,
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "mast",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, muted mossy mangrove swamp colours, one tall straight old wooden ship's mast standing vertically by itself, a thick solid round pole with one faded red painted stripe, about three quarters of the way up a wide round barrel-shaped wooden lookout basket like a crow's nest with a flat rim, one torn red rag tied at the very top, soft even light from both sides, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, sea, ship, hull, sail, flag on a pole, people, bird, ropes, ladder, strong shadow",
+   "w": 640,
+   "h": 1536,
+   "seeds": [
+    11,
+    23,
+    37
+   ]
+  },
+  {
+   "name": "tallarch",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, muted mossy mangrove swamp colours, one very tall narrow arch of old mangrove root, a small flat level mossy top like a little table, and two long strong legs of twisted roots running a long way straight down, slowly spreading and dividing into thin root feet at the bottom, dark brown bark, an open gap between the legs, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, leaves, tree crown, stone, gate, door, water, ground, cut wood, rings",
+   "w": 512,
+   "h": 1536,
+   "seeds": [
+    11,
+    23,
+    37
+   ]
+  },
+  {
+   "name": "boat2",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, muted mossy mangrove swamp colours, one long low old wooden river boat in exact side view, a shallow dark plank hull with a level deck, one small square wheelhouse with a flat roof and an empty window standing on the deck right of the middle, weathered grey-brown, dried weed hanging from its bottom, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, sea, water, waves, sail, mast, people, name, anchor, chimney, smoke, toy, new paint",
+   "w": 1664,
+   "h": 704,
    "seeds": [
     11,
     23,
