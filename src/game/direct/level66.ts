@@ -196,8 +196,8 @@ export function build66(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
     // (dry land. They settle all over him, but for a place beside his head; Flicker sits in it)
     const f = bank(420); flag(f[0] + 120); petal(f[0] + 300, 0); const e = bank(300, 46); for (const d of [90, 170, 250]) petal(e[0] + d, 46);
     // (the door is close by: him, Flicker and the door in one picture, upright too)
-    const g = bank(650); b.fireflies!.settle = { x0: g[0] + 130, x1: g[0] + 350 };
-    b.says = [{ x: g[0] + 130, text: LINES_66.slow, story: 'Flicker', on: FIREFLIES_MOMENTS.gap }];
+    const g = bank(650); b.fireflies!.settle = { x0: g[0] + 170, x1: g[0] + 380 };
+    b.says = [{ x: g[0] + 170, text: LINES_66.slow, story: 'Flicker', on: FIREFLIES_MOMENTS.gap }];
   }
 
   if (to < 9) bank(900);
