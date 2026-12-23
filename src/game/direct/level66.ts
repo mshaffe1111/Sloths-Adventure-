@@ -58,6 +58,8 @@ export function build66(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
     marks.pools[name] = [x0, x0 + w]; x += w;
     return [x0, x0 + w] as const;
   };
+  /** the last water's light `id` goes to and fro, `way` px on and back, its bunch with it (a hand slower than the boat; a breath at each end) */
+  const drift = (id: string, way: number) => { const q = b.water!.at(-1)!; b.water![b.water!.length - 1] = { ...q, lights: q.lights!.map((l) => (l.id === id ? { ...l, to: l.x + way, secs: Math.abs(way) / 98, wait: 0.8 } : l)) }; };
   /** a pale claw-worn root over dry ground, held at its left end; he walks over it, or upright under it */
   const pale = (at: number, w: number, up: number) => { b.clawRoots!.push({ x0: at, x1: at + w, y: LAND - up, roll: true, from: 'left' }); petal(at + w - 50, up); };
   const on = (n: number): boolean => n <= to;
@@ -92,12 +94,11 @@ export function build66(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
   if (on(3)) {
     beat('3 under, and under the water', 0.32);
     const f = bank(250); flag(f[0] + 90);
-    // (each pool clear in its bunch's glow. The first bunch hangs over him: he drops in and swims beneath. The second sits on the water: he dives. The third
-    //  rests just off the end of a high root, where he would jump: he drops in short of it, and dives)
-    const [c] = gray('fly', 2060, [['w1', 300, 330], ['w2', 1030, 340], ['w3', 1760, 330]], [['fly1', 600, 120], ['fly2', 1310, 150]]);
-    bunch(c + 320, OVER, { light: 'w1' }); bunch(c + 1040, LOW, { light: 'w2' }); bunch(c + 1770, LOW, { light: 'w3' });
-    pale(c + 1472, 150, 130);
-    const w = b.water!.at(-1)!; b.water![b.water!.length - 1] = { ...w, petals: [[c + 210, WATER + 40], [c + 320, WATER + 64], [c + 430, WATER + 40], [c + 900, WATER + 60], [c + 1040, WATER + 130], [c + 1180, WATER + 60], [c + 1660, WATER + 90], [c + 1770, WATER + 136], [c + 1880, WATER + 60]] };
+    // (each pool clear in its bunch's glow. The first bunch hangs over him: he drops in and swims beneath. The second sits on the water: he dives. THE THIRD GOES TO AND FRO,
+    //  the first light that does: he stands on the root till it comes by, gets in under it and keeps step. Nothing else is new there)
+    const [c] = gray('fly', 2280, [['w1', 300, 330], ['w2', 1030, 340], ['w3', 1650, easy ? 150 : 180]], [['fly1', 600, 120], ['fly2', 1310, 150]]);
+    bunch(c + 320, OVER, { light: 'w1' }); bunch(c + 1040, LOW, { light: 'w2' }); bunch(c + 1650, OVER, { light: 'w3' }); drift('w3', 440);
+    const w = b.water!.at(-1)!; b.water![b.water!.length - 1] = { ...w, petals: [[c + 210, WATER + 40], [c + 320, WATER + 64], [c + 430, WATER + 40], [c + 900, WATER + 60], [c + 1040, WATER + 130], [c + 1180, WATER + 60]] };
   }
 
   if (on(4)) {
@@ -123,7 +124,10 @@ export function build66(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
   if (on(5)) {
     beat('5 two pools, one Flicker', 0.36);
     const f = bank(460); flag(f[0] + 100); petal(f[0] + 230, 0);
-    const [a] = gray('a', 820, [['a', 410, easy ? 380 : 440]]); pod(a + 32, 'a', [a - 200, a - 4], WATER - 110);
+    // ONE COMES TOWARD HIM: Flicker lights the near half and no more; the far half has a light of its own that goes to and fro, its bunch low on the water. He waits
+    // in Flicker's circle till it comes, and goes down under it
+    const [a] = gray('a', 1160, [['a', 290, easy ? 268 : 320], ['near', 970, easy ? 150 : 176]]); pod(a + 32, 'a', [a - 200, a - 4], WATER - 110);
+    bunch(a + 970, LOW, { light: 'near' }); drift('near', -320);
     const g = bank(440); flag(g[0] + 110); petal(g[0] + 270, 0);
     // LEAVE HIM OR BRING HIM: four pale roots go on over the dark (quicker; a miss is a heart), and there is a pod (stop, then swim). Both ways are a way
     const [c] = gray('b', 1330, [['b', 600, easy ? 538 : 645]], [['isle', 980, 220]]); pod(c - 40, 'b', [c - 150, c - 4]);
@@ -136,9 +140,11 @@ export function build66(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
     beat('6 let go', 0.42);
     // BARS a firefly fits through and a sloth does not, his pod just past them. He stops AT the bars, and the way round is there: back, up a root, up the next,
     // two hops in the dark without him; and from the last root, down there, one small warm circle
-    const f = bank(290); flag(f[0] + 90);
-    const d = bank(230, -64); bunch(d[0] + 115, LAND - 104); petal(d[0] + 115, -64);
-    bank(420); const wall = x; marks.roots.bars = [wall, wall + 40];
+    // (first A LEAP: off a high root into a light that passes under it, beside its bunch and not on it. From the end of the root he sees all of its way)
+    const f = bank(330); flag(f[0] + 90);
+    const [o] = gray('pass', 790, [['by', 330, easy ? 150 : 176]]); bunch(o + 330, LOW, { light: 'by' }); drift('by', 240);
+    pale(o - 130, 280, 140); marks.roots.leap = [o - 130, o + 150];
+    bank(470); const wall = x; marks.roots.bars = [wall, wall + 40];
     b.floors!.push({ x0: wall, x1: wall + 40, y: LAND - 256 }); b.fireflies!.bars = [{ x0: wall, x1: wall + 40 }]; x += 40; bank(20);
     const [c] = gray('go', 980, [['c', 640, 262]]); pod(wall + 100, 'c', [wall - 296, wall - 4]);
     const limb = (n: string, x0: number, x1: number, up: number, from: 'left' | 'right' = 'left') => { b.clawRoots!.push({ x0, x1, y: LAND - up, roll: true, from }); marks.roots[n] = [x0, x1]; };
