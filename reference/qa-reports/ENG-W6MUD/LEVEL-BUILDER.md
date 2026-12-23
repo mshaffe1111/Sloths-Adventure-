@@ -27,6 +27,11 @@ Every bad row throws as the level is laid and says what is wrong. Examples: `src
 - `deeds: true` in the layout refuses a teaching line without them, by name. Lay the line about 480 px before its thing: her flight and his run take a second and a half.
 - How long a card really stands: `node tools/inspect/cardTime.mjs <port> <toy> <plan.json>`, at the game's own speed.
 
+## His footprints: `prints: [{ x0, x1, y0?, y1? }]`
+- On every firm floor in the stretch (its top between `y0` and `y1`, if given) each step leaves a small claw print, 36 px apart, where he really stepped. None in the air.
+- The first print on a spot stays: they point the way he first went, OUT. A fall leaves them; a new start of the level is smooth. They show through clear water, on the sand too.
+- One row over the whole way out is enough; keep dry wood and stone out of it with `y0`/`y1` or separate rows. They read best on sand; on dark earth they are faint.
+
 ## Dot's place: `dot: [{ x0, x1, y0?, y1?, near }]`, or `first: [{ x, floor }, ...]`, or `sits: { x, floor }` in place of `near`
 - `near`: px from him, 56 to 320: `NEAR.ear` 62, `NEAR.feet` 216 (nine feet; upright she is back AND up, or she would be off the picture). `'gone'`: no Dot at all.
 - `first`: two places or more, each on firm floor 20 px or more in from its ends, at most 290 px on and 260 up or down from the last. She lands, waits for ever, flies on
