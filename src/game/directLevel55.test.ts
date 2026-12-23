@@ -30,7 +30,7 @@ const all = <K extends keyof Beat>(s: Setting, k: K) => L(s).beats.flatMap((b) =
 const played = <T>(s: Setting, f: () => T): T => { setDifficulty(s); try { return f(); } finally { setDifficulty('normal'); } };
 const dare = (sim: RealPlay) => (sim.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'dare') as unknown as DarePiece;
 
-const WORDS = { keep: 'Sensible. I like sensible.', take: 'Brave. I hate brave.', gift: "They're for somebody.", rested: 'Good thing you rested here.', rattle: 'The lid rattles first. Then whoosh.' } as const;
+const WORDS = { keep: 'Sensible. I like sensible.', take: 'Brave. I hate brave.', gift: "They're for somebody.", rested: 'Good thing you rested here.', rattle: 'The lid rattles first. Then whoosh.', top: 'Jump. Wait for the top. Then jump again!' } as const;
 
 test('its row, journal and clue as the lead gave them; the words verbatim, each held in one place', () => {
   assert.deepEqual([stageSpec(5, 5)?.type, stageSpec(5, 5)?.name, stageSpec(5, 5)?.desc], ['sprint', 'The Golden Dare', 'Gold orchids on the resting places. Take one if you dare.']);
@@ -42,19 +42,19 @@ test('its row, journal and clue as the lead gave them; the words verbatim, each 
   }
   for (const s of SETTINGS) {
     assert.deepEqual(all(s, 'says').map((q) => [q.text, q.story ?? null, q.on ?? null]), [
-      [WORDS.rested, 'Dot', DARE_MOMENTS.rested], [WORDS.keep, 'Dot', DARE_MOMENTS.kept], [WORDS.take, 'Dot', DARE_MOMENTS.taken], [DARE_TEACH.warmSteam, null, null], [WORDS.rattle, 'Dot', null], [WORDS.gift, 'Pokey', DARE_MOMENTS.carried]]);
+      [WORDS.rested, 'Dot', DARE_MOMENTS.rested], [WORDS.keep, 'Dot', DARE_MOMENTS.kept], [WORDS.take, 'Dot', DARE_MOMENTS.taken], [DARE_TEACH.warmSteam, null, null], [WORDS.rattle, 'Dot', null], [WORDS.top, 'Dot', null], [WORDS.gift, 'Pokey', DARE_MOMENTS.carried]]);
     assert.equal(JSON.stringify(generateStage(cfg(), s)), JSON.stringify(layDirect(cfg(), L(s), s)), `${s}: the loader changed what the file placed`);
   }
 });
 
-test('three golden posts, two wilted ones, the first before the last crossing, the second at the lip of the crux, a plain flag between the pots (a rest within 10 s of it), then the last golden one right after the crux, with no bare post past it', () => {
+test("three golden posts, two wilted ones, the first before the last crossing, the second on the islet between the pots, a plain flag on the crux's own lip (the lead, 12-23: a fall there never goes back behind the pots), then the last golden one right after the crux, with no bare post past it", () => {
   for (const s of SETTINGS) {
     const posts = all(s, 'posts');
     assert.deepEqual(posts.map((p) => !!p.wilted), [false, false, false, true, true, false]);
     const pots = all(s, 'steam').filter((q) => q.breath).map((q) => q.x).slice(-3);
     const leap = L(s).beats.find((b) => b.name.startsWith('7d'))!.x0;
-    assert.ok(posts[3].x < pots[0] && pots[1] < posts[4].x && leap - posts[4].x > 70 && leap - posts[4].x < 200, `${s}: the second at the crux's lip`);
-    assert.ok(all(s, 'flags').some((f) => f.x > pots[0] && f.x < pots[1]), `${s}: a flag between the pots`);
+    assert.ok(posts[3].x < pots[0] && pots[0] < posts[4].x && posts[4].x < pots[1], `${s}: the second between the pots`);
+    assert.ok(all(s, 'flags').some((f) => f.x > pots[1] && leap - f.x > 70 && leap - f.x < 200 && f.floor === Y.mid), `${s}: a flag on the crux's lip`);
     const land = L(s).beats.find((b) => b.name.startsWith('7e'))!.x0;
     assert.ok(posts[5].x > leap && land - posts[5].x <= 120 && pots[2] > land, `${s}: the last golden post where the crux lands him, its pot past it`);
   }
@@ -164,12 +164,12 @@ test('the last dare: Dot shows the breaking bough from the post without a word; 
   }
 });
 
-test('a first fall at the crux costs little: the breaking bough gone and he with it, he is back at the flag between the pots, one leap away, and the bough is whole again', () => {
+test('a first fall at the crux costs little: the breaking bough gone and he with it, he is back at the flag on its lip, and the bough is whole again', () => {
   played('normal', () => {
-    const sim = new RealPlay('5-5', 1), flag = X.flags.between, b = L('normal').beats.find((q) => q.name.startsWith('7d'))!.floors![0];
+    const sim = new RealPlay('5-5', 1), flag = X.flags.crux, b = L('normal').beats.find((q) => q.name.startsWith('7d'))!.floors![0];
     sim.safe = false;
     const plank = () => sim.platforms.find((p) => p.x === b.x0 && p.y === b.y)!;
-    sim.stand(flag, Y.islet); for (let i = 0; i < 20; i++) sim.frame({});
+    sim.stand(flag, Y.mid); for (let i = 0; i < 20; i++) sim.frame({});
     sim.stand((b.x0 + b.x1) / 2, b.y);
     for (let i = 0; i < 60; i++) sim.frame({});
     assert.ok(plank().broken, 'the bough breaks');
@@ -216,7 +216,7 @@ test('nothing that rests or shuts can be skipped: with the pots at rest, the lea
     const B = (n: string) => L(s).beats.find((b) => b.name.startsWith(n))!;
     const gaps: Array<[string, number, number, number]> = [
       ['the pot over nothing', 5600, Y.low, 6080], ['the three notes', B('4b').x0, Y.perch, B('4c').x0], ['the third pot', B('5b').x0, Y.third, 10475], ['the two notes', 10685, Y.third - 130, 11015], ['the baskets over nothing', B('4d').x0, Y.soft, B('4d').x1],
-      ['the first pot', B('7a').x0, Y.wilted, B('7a').x1], ['the second pot', B('7c').x0, Y.islet, B('7c').x0 + 480], ['the two leaps', B('7d').x0, Y.mid, B('7d').x1 - 170], ['the last baskets', B('7e').x0, Y.mid + 292, B('7e').x1], ['the tune come back', B('8a').x0 + 420, Y.top, B('8b').x0 - 300],
+      ['the first pot', B('7a').x0, Y.wilted, B('7a').x1], ['the second pot', B('7c').x0, Y.islet, B('7c').x0 + 480], ['the two leaps', B('7d').x0, Y.mid, B('7d').x1 - 170], ['the last dare', B('7e').x0, B('7d').floors![1].y, B('7e').x1], ['the tune come back', B('8a').x0 + 420, Y.top, B('8b').x0 - 300],
     ];
     for (const [name, lip, floor, far] of gaps) { const x = flownOver(s, lip, floor); console.log(`${s}: ${name}: furthest ${Math.round(x)}, far side ${far}`); assert.ok(x < far - 20, `${s}: ${name} is flown over from ${lip}: down at ${Math.round(x)}, its far side ${far}`); }
   });
