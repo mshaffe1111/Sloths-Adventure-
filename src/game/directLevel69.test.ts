@@ -194,6 +194,13 @@ test('the old manatee lies in the water: his foot 46 under the top of it, as at 
   }
 });
 
+test('no step under 10 px between two grounds: the higher one is drawn as a block with a straight edge (READ-2, Easy, 6 px)', () => {
+  for (const s of SETTINGS) {
+    const f = L(s).beats.flatMap((b) => b.floors ?? []).filter((q) => q.y < SEA).sort((a, b) => a.x0 - b.x0);
+    for (let i = 1; i < f.length; i++) { const up = Math.abs(f[i].y - f[i - 1].y); assert.ok(f[i].x0 - f[i - 1].x1 > 1 || up === 0 || up >= 10, `${s} x ${f[i].x0}: ${up} px`); }
+  }
+});
+
 test('flags never more than 2300 px apart, one just before the crux and three inside it; 90 to 130 petals', () => {
   for (const s of SETTINGS) {
     const f = [L(s).spawn.x, ...all(s, 'flags').map((q) => q.x), L(s).exit.x], c = MARKS_69[s].crux;
