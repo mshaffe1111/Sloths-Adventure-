@@ -188,6 +188,15 @@ test("Easy's second jump reaches no floor over them, from anywhere under it: he 
   }
 });
 
+test("a second jump begun while the piece still feels for a hand reaches no floor either: he comes down with the three", () => {
+  for (const dir of ['left', 'right']) for (const at of [0.05, 0.12, 0.2, 0.3, 0.4]) {
+    const t = toy('easy', 6);
+    while (!(t.s().ride?.ph === 'feel' && t.s().ride!.t >= at) && t.sim.t < 30) t.sim.frame(good(t));
+    assert.ok(t.s().ride);
+    for (let i = 0; i < 80; i++) { t.sim.frame({ press: i === 0 || i === 5, jump: true, [dir]: true }); assert.ok(!t.sim.p.grounded || t.y() > 190, `${dir}, ${at}: he stands at ${t.y().toFixed(0)}`); }
+  }
+});
+
 test('the three are never in his way: till the first ride he is, step for step, where he would be without them', () => {
   for (let k = 0; k < 60; k++) {
     const a = toy(), b = toy(), hands = [anyThumb(cycle(900 + k)), anyThumb(cycle(900 + k))];

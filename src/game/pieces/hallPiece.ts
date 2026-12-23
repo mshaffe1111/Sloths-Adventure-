@@ -55,9 +55,10 @@ export class HallPiece implements StagePiece {
     // the pieces to where they are now, and him with the one he rides, on his feet or in a hop
     s.pieces.forEach((q, i) => { this.plats[k][i].y = r.y + q.g * HALL.floor + q.y; });
     if (on) p.y += on.g * HALL.floor + on.y - was;
-    else if (p.vy < 0) {
-      // (a floor over them: his head stops at it, and he never climbs on to it without the three. Easy's second jump reached its lip)
-      const top = r.y + s.g * HALL.floor - headroom(r, s, x);
+    if (p.vy < 0) {
+      // (a floor over them: his head stops at it, and he never climbs on to it without the three. Easy's second jump reached its lip; and one begun on a piece still feeling for a
+      //  hand reached the floor it came from)
+      const top = r.y + (s.ride ? s.ride.q.g * HALL.floor + s.ride.q.y - HALL.hop : s.g * HALL.floor - headroom(r, s, x));
       if (p.y < top) { p.vy = 0; if (top - p.y < 14) p.y = top; }
     }
     if (s.ride) this.bring(dt, r, s, host);
