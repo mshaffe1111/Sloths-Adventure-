@@ -210,7 +210,7 @@ export function basketFaults(rows: readonly LunchRow[], sits: readonly SitRow[],
     if (!far) bad.push(`${line}: no floor level with it, or a bump down, past its far end: a basket cannot climb`);
     if (!near) bad.push(`${line}: nothing to board it from`);
     if (!at.some((b) => b.x < q.x0 && b.x > q.x0 - 260)) bad.push(`${line}: no basket to board it in within 260 px of the spear, where he can read it from`);
-    for (const g of rings) for (const x of g.at === 'him' ? [g.x0!, g.x1!] : placesOf(g)) if (x > q.x0 - 60 && x < q.x1 + 60) bad.push(`${line} comes on the spot of the rings at x ${x} (${g.up}): two warnings on one spot, on clocks of their own`);
+    for (const g of rings) for (const x of typeof g.at === 'string' ? [g.x0!, g.x1!] : placesOf(g)) if (x > q.x0 - 60 && x < q.x1 + 60) bad.push(`${line} comes on the spot of the rings at x ${x} (${g.up}): two warnings on one spot, on clocks of their own`);
   });
   sits.forEach((q, i) => {
     const name = `the otter who sits (rings at x ${q.from}, stump at x ${q.stump})`, w = grayAt(water, q.from, 30);
@@ -227,7 +227,7 @@ export function basketFaults(rows: readonly LunchRow[], sits: readonly SitRow[],
     const least = LOOK.look.normal + RINGS.rings * RINGS.easy + SIT.leap + SIT.sit + SIT.flop;
     if (q.every !== undefined && q.every < least) bad.push(`${name}: every ${q.every} s: ${least.toFixed(1)} or more, or there is no time to cross`);
     const lo = Math.min(q.from, q.stump) - SIT.half - HIM.half - 30, hi = Math.max(q.from, q.stump) + SIT.half + HIM.half + 30;
-    for (const g of rings) for (const x of g.at === 'him' ? [g.x0!, g.x1!] : placesOf(g)) if (x > lo && x < hi) bad.push(`${name} comes on the spot of the rings at x ${x} (${g.up}): two warnings on one spot, on clocks of their own`);
+    for (const g of rings) for (const x of typeof g.at === 'string' ? [g.x0!, g.x1!] : placesOf(g)) if (x > lo && x < hi) bad.push(`${name} comes on the spot of the rings at x ${x} (${g.up}): two warnings on one spot, on clocks of their own`);
     for (const o of sits.slice(i + 1)) if (Math.max(o.from, o.stump) > lo && Math.min(o.from, o.stump) < hi) bad.push(`${name} comes on the spot of the one at x ${o.from}`);
   });
   return bad;
