@@ -6,7 +6,8 @@ Matt picked Zelda II (3:21 PM). Which of the three main ideas, he has not said (
 **Every knock, whatever he picks:** look, choose, knock, and one breath later (2.0 s, Easy 2.5) you know.
 
 ## The sentry, as he is painted (looked at, `sentry-anim-0.webp`)
-Square head with a flat cap of moss, a spear in one hand, a rune on his belly, a cross face. 96 px, a head taller than Pokey.
+Square head with a flat cap of moss, a spear in one hand, a rune on his belly, a cross face.
+**MEASURED on his sheet: 75 px to the top of his head, 96 to the tip of his spear, 56 wide with it. So today he is SHORTER than Pokey (84 to 89),** though `sentrySprite.ts` says a head taller: its 96 counts the spear. *(Proposal: leave him small. Small, cross and polite is funnier than big, and three of them fit on a piece in 7-9.)*
 - **RULED: he has no hat. He lifts his MOSS, politely, and is bald under it.** A breath late, like everything.
 - **Asleep:** eyes shut, rune dark. The clip has shut eyes already, he blinks in it.
 - **The spear:** it points up, always. He leans on it asleep, and its foot goes *tock* when he walks. With that foot he knocks. It is never lowered at anybody, so the painted attack is not used. **He looks cross, and he is polite: that is the joke, and nobody explains it.**
@@ -53,4 +54,4 @@ Never by chance: the same ones wake every time, on every try. Never by color alo
 **Kept:** the wayside line, the journal ("The stone sentries don't talk either. I'm starting to miss being interrupted."), the clue "Quiet Halls". **Gone:** the goal "Clear the guards out of the halls." *(Draft: "Find out who is awake.")* The bear to 7-7 (ruled). The hole in the floor, the orders and their picture, the ladder.
 **Pieces he needs in any case:** the sentry asleep, awake and with his moss up (ENG-W6BASKET); dust in three depths, and prints; the hall with stripes; a test player who reads feet, and one who knocks on everybody.
 
-**To rule:** the flower for the chip; the spear, always up; whoever only knocks on everybody stops at the second third.
+**To rule:** his size, 75 px as painted or bigger; the flower for the chip; the spear, always up; whoever only knocks on everybody stops at the second third.
