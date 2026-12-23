@@ -62,7 +62,7 @@ export const CRUX = {
     { backs: ['turtle', 'manatee', { who: 'calf', tired: 1.8, gap: 66 }, { who: 'manatee', gap: 66 }, { who: 'manatee', gap: 126 }], by: 310 },
   ] },
   // (a stroll: longer on each, nearer together, and one small one fewer in each line)
-  easy: { hold: 4.4, gap: 84, lines: [{ backs: ['manatee', 'turtle', 'manatee', 'manatee'], by: 440 }, { backs: ['manatee', 'calf', 'manatee', 'manatee'], by: 440 }] },
+  easy: { hold: 4.4, gap: 84, lines: [{ backs: ['manatee', 'turtle', 'manatee', 'manatee'], by: 310 }, { backs: ['manatee', 'calf', 'manatee', 'manatee'], by: 310 }] },
 } as const satisfies Record<Setting, Omit<HerdRow, 'x'>>;
 /** the third line, past the mud bank with the flag: nothing new in it, everything at once (the lead, 12-23): the late calf, the long leap, the tired calf, the otter, and the last of them breathes in */
 export const THIRD = {
