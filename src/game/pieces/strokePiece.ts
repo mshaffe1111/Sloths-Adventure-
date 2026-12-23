@@ -17,6 +17,8 @@ import { Brush, Inked, drawBlot, drawInk, drawInkLiana, freeInk, hueAt, INK, ink
  *  anywhere sees the coloured picture, the dearest there is */
 export const WALKED: { road: ReadonlyArray<readonly [number, number]> | null } = { road: null };
 
+/** how much of the view's height the whole picture takes at the end */
+const TALL = 0.93;
 /** he is never drawn smaller than this in the look back (a share of his size) */
 const HIM = 0.5;
 const ease = (u: number) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
@@ -190,15 +192,15 @@ export class StrokePiece implements StagePiece {
     const v = host.view, vw = v.w, vh = v.h, r = this.row, L = LOOK_BACK;
     const pic = this.picture?.cv;
     if (!pic) return;
-    // (in view px. `fit`: all of it in the view, under the hearts)
-    const w = r.x1 - r.x0, h = r.foot - r.top, wide = vw > vh, fit = Math.min((vw * 0.94) / w, (vh * (wide ? 0.84 : 0.8)) / h), X1 = (vw - w * fit) / 2, Y1 = vh * (wide ? 0.13 : 0.15) + (vh * (wide ? 0.84 : 0.8) - h * fit) / 2;
+    // (in view px. `fit`: all of it in the view, which is its own: the hearts and the bar are away)
+    const w = r.x1 - r.x0, h = r.foot - r.top, wide = vw > vh, fit = Math.min((vw * 0.94) / w, (vh * TALL) / h), X1 = (vw - w * fit) / 2, Y1 = (vh - h * fit) / 2;
     const t0 = L.in + (wide ? 0 : L.back), go = Math.min(1, Math.max(0, (this.back - t0) / L.line)), n = Math.round(this.line.n * go);
     if (this.picture) this.again?.lay(n, this.picture.onto);
     let s = fit, x = X1, y = Y1;
     if (wide) {
       // the scroll rolls up with the tip of the line, never past its own ends, and draws back at the last
       const S = (vw * L.wide) / w, tip = this.line.xy[Math.max(0, n - 1) * 2 + 1], want = vh * 0.55 - (tip - r.top) * S, u = ease((this.back - t0 - L.line) / L.back);
-      const low = vh * 0.97 - h * S, y0 = Math.max(low, Math.min(vh * 0.13, want));
+      const low = vh * 0.97 - h * S, y0 = Math.max(low, Math.min(vh * 0.05, want));
       this.roll = Number.isNaN(this.roll) ? y0 : this.roll + (y0 - this.roll) * 0.14;
       s = Math.exp(Math.log(S) + (Math.log(fit) - Math.log(S)) * u);
       const a = (s - fit) / Math.max(1e-6, S - fit);
