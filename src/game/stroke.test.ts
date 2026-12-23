@@ -58,6 +58,9 @@ test('clear water never has the gray\'s ink over it: gone within half a second o
 test('a paper bird: refused without its breath or too wide; it holds always the same long, flies up and away, and is never in colour', () => {
   const cfg = threadFixtureLevel(STROKE_TOY), lay = strokeToyLayout('normal'), bad = (q: object) => () => layDirect(cfg, { ...lay, stroke: { ...lay.stroke!, roots: [...lay.stroke!.roots!, { x0: 1000, x1: 1120, y: 3000, look: 'heron', ...q }] as never } }, 'normal');
   assert.throws(bad({}), /holds for ever/); assert.throws(bad({ creak: 1.2, x1: 1300 }), /300 px wide/); assert.doesNotThrow(bad({ creak: 1.2 }));
+  // (a line may wait on the first one getting up, and only where there is one)
+  const says = (roots: unknown) => () => layDirect(cfg, { ...lay, stroke: { ...lay.stroke!, roots: roots as never }, beats: lay.beats.map((b) => ({ ...b, says: [{ x: 420, text: 'It flew off.', on: BIRD_UP }] })) } as never, 'normal');
+  assert.doesNotThrow(says(lay.stroke!.roots)); assert.throws(says(lay.stroke!.roots!.filter((r) => r.look !== 'heron')), /heron:up/);
   const f = { id: 7, hold: 1.2, fragileTimer: undefined, broken: false } as never as Platform;
   assert.equal(birdNow(f, 5).breath, 0);
   f.fragileTimer = 0.6; assert.ok(Math.abs(birdNow(f, 5).breath - 0.5) < 1e-9 && Number.isNaN(birdNow(f, 5).flown));
