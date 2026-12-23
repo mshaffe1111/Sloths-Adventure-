@@ -1,0 +1,65 @@
+Planted one at a time in a side copy at 4b74261ba5; each line: the fault, then what src/game/sleepBloom.test.ts said (40 tests, 0 fail without it)
+== the bloom opens 0.1 s late
+✖ normal, 1.5 s: open on the next frame, eyes at 0.6, the yawn at 1.0, asleep at 1.5; nothing moves until a finger; awake on the lights
+✖ normal, 2 s: open on the next frame, eyes at 0.6, the yawn at 1.0, asleep at 2; nothing moves until a finger; awake on the lights
+✖ normal, 2.5 s: open on the next frame, eyes at 0.6, the yawn at 1.0, asleep at 2.5; nothing moves until a finger; awake on the lights
+✖ normal, 3 s: open on the next frame, eyes at 0.6, the yawn at 1.0, asleep at 3; nothing moves until a finger; awake on the lights
+✖ easy, 1.5 s: open on the next frame, eyes at 0.6, the yawn at 1.0, asleep at 1.5; nothing moves until a finger; awake on the lights
+== the count kept through a touch
+✖ a thumb down before it is over: a blink, all of it back in 0.2 s, and the count starts from nothing
+✖ a thumb lifted for under a second and put back: the bloom opens and shuts, no more
+✖ keys and a pad: nothing held is off; a key held is a finger
+ℹ fail 3
+== asleep away from a bloom
+✖ MUST NOT, away from a bloom: thumbs off for 10 s and he is awake
+ℹ fail 1
+== asleep behind the pause menu
+✖ MUST NOT, the pause menu: back awake, the count at nothing, until a finger has been down again
+✖ MUST NOT, the phone turned: back awake, the count at nothing, until a finger has been down again
+✖ the browser's own events, through the real input: touches, a hidden page, a blur, a call that takes the touch, a turn
+ℹ fail 3
+== the gap can be leapt (a perch at 540)
+✖ normal: the gaps need the bloom, with the leaf, off every place he can stand; and the wall
+✖ easy: the gaps need the bloom, with the leaf, off every place he can stand; and the wall
+✖ normal: a miss in any gap can be walked back out of
+✖ easy: a miss in any gap can be walked back out of
+ℹ fail 4
+== a hidden page is not told
+✖ the browser's own events, through the real input: touches, a hidden page, a blur, a call that takes the touch, a turn
+ℹ fail 1
+== a touch the phone takes is a lift
+✖ the browser's own events, through the real input: touches, a hidden page, a blur, a call that takes the touch, a turn
+ℹ fail 1
+== a turn is not told
+✖ the browser's own events, through the real input: touches, a hidden page, a blur, a call that takes the touch, a turn
+ℹ fail 1
+== the dream starts by itself
+✖ normal, 1.5 s: open on the next frame, eyes at 0.6, the yawn at 1.0, asleep at 1.5; nothing moves until a finger; awake on the lights
+✖ normal, 2 s: open on the next frame, eyes at 0.6, the yawn at 1.0, asleep at 2; nothing moves until a finger; awake on the lights
+✖ normal, 2.5 s: open on the next frame, eyes at 0.6, the yawn at 1.0, asleep at 2.5; nothing moves until a finger; awake on the lights
+✖ normal, 3 s: open on the next frame, eyes at 0.6, the yawn at 1.0, asleep at 3; nothing moves until a finger; awake on the lights
+✖ easy, 1.5 s: open on the next frame, eyes at 0.6, the yawn at 1.0, asleep at 1.5; nothing moves until a finger; awake on the lights
+== his thumbs reach him asleep
+✖ normal, 1.5 s: open on the next frame, eyes at 0.6, the yawn at 1.0, asleep at 1.5; nothing moves until a finger; awake on the lights
+✖ normal, 2 s: open on the next frame, eyes at 0.6, the yawn at 1.0, asleep at 2; nothing moves until a finger; awake on the lights
+✖ normal, 2.5 s: open on the next frame, eyes at 0.6, the yawn at 1.0, asleep at 2.5; nothing moves until a finger; awake on the lights
+✖ normal, 3 s: open on the next frame, eyes at 0.6, the yawn at 1.0, asleep at 3; nothing moves until a finger; awake on the lights
+✖ easy, 1.5 s: open on the next frame, eyes at 0.6, the yawn at 1.0, asleep at 1.5; nothing moves until a finger; awake on the lights
+== the words at every bloom
+✖ the child who never lets go: his eyes once at 5 s, the words once at 9 s at the first bloom only, asleep at 14 s all the same
+ℹ fail 1
+== the first light answers, not the one under the finger
+✖ the light under the finger answers first, on the next frame, and the rest go outward from it
+ℹ fail 1
+== no breath till a second in
+✖ in the black the lights breathe from the first frame, and his breath is heard
+ℹ fail 1
+== the lights are late to their places
+✖ he is held until he is up, and the lights are in their places before he can be on them
+ℹ fail 1
+== the bow at every bloom
+✖ the child who never lets go: his eyes once at 5 s, the words once at 9 s at the first bloom only, asleep at 14 s all the same
+ℹ fail 1
+== the bow with the words
+✖ the child who never lets go: his eyes once at 5 s, the words once at 9 s at the first bloom only, asleep at 14 s all the same
+ℹ fail 1
