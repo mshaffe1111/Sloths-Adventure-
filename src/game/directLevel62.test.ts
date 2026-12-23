@@ -89,6 +89,13 @@ test('beat 9, both lessons at once: wet bark under the end he drops from, the ne
   assert.ok(v.cross![0] < MARKS_62.normal.roots.wet[0] && v.cross![1] >= MARKS_62.normal.roots.out[1]);
 });
 
+test('nobody stands in the gray: every floor and root of a gray water is over it, and the hollows of beat 2 are on dry land', () => {
+  for (const s of SETTINGS) for (const w of all(s, 'water').filter((q) => q.kind === 'gray')) {
+    for (const q of w.roots!) assert.ok(q.up >= 20, `${s}: the root at x ${q.x0} is ${q.up} px over the gray`);
+    for (const f of all(s, 'floors').filter((q) => q.x0 < w.x1 && q.x1 > w.x0)) assert.ok(f.y <= WATER - 20, `${s}: the floor at x ${f.x0} lies in the gray`);
+  }
+});
+
 test('beat 1: he can come up past the first root\'s tree and hop on, so he meets the second root\'s end; its card is never said to somebody swimming', () => {
   for (const s of SETTINGS) {
     const r = at(s, 'one').r, say = all(s, 'says').find((q) => q.text === WORDS.round)!;

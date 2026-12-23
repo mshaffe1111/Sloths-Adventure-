@@ -1,22 +1,22 @@
 # DIRECT-62: 6-2 "Flat Water", the report
 
-**State (3:30 PM ET, Wed 12-23):** accepted by the lead (c866a7f2f, played whole). On World 6's 769c4a856. READ-2 read cc9ce3f88 cold: eight finds, below; the five that are the level's are in at code head
-e81117e21774bf67e7882e091aef0c99f0897884.
-**Exact next step:** ENG-W6A's hash at 5:00 with the V's put-back; hold the lead's law with a test; then the last gates on that head, and READ-2 looks again.
+**State (3:36 PM ET, Wed 12-23):** accepted by the lead (c866a7f2f, played whole). On World 6's 769c4a856 plus ENG-W6A's 916b9c396 (the V's put-back). READ-2's finds that are the level's are in, and the lead's
+law of the put-back is held by a test; code head 0d3970eedcb43483b2921ac74640d7dbff8f3ac7. READ-2 looks again.
+**Exact next step:** the 5:00 hash: merge, look, then what touches the level once more on that head. The lead then plays it whole.
 
 ## READ-2's eight finds
 | # | Find | Now |
 |---|---|---|
-| 1 | hit again where he is put back, x 7,680 | WITH ENG-W6A. The lead's law: standing still at any put-back place costs nothing, however long |
+| 1 | hit again where he is put back, x 7,680 | CURED (916b9c396): put back on the last ground the spear does not reach, and nobody hunts until he moves. The level's test holds the lead's law on every wet root, both settings: had, or fallen in, then 40 s with nobody at the glass. The same test is red without the cure |
 | 2 | nobody says "hang still" | the lead's line, a step before the first hang that cannot cost |
 | 3 | the round-the-end lesson was met by nobody | 17 of 17 traced plays fell in at the first root's tip: only 40 px of bare top past its tree. Now 170; 6 of 6 go round the end, and the card is up in 8 of 8, never to a swimmer |
 | 4 | a plain walk, x 2,150 to 3,500 | shorter, a step up and two hollows. The slow child still takes about 13 s there, five of them standing and reading |
 | 5 | reeds on nothing | gone |
 | 6 | the mud reads as a stain | WITH ENG-W6MUD |
 | 7 | the arch in the stump | gone |
-| 8 | the great trunks are bare pipes upright | WITH ENG-W6A |
+| 8 | the great trunks are bare pipes upright | WITH ENG-STEPFOOT |
 
-Stills: stills/read2-fixes-e81117e21.jpg. Bots 1-12, all, both settings: 108 of 108, 0 helped on, quickest 129 s (logs/bots-1-12-e81117e21.txt). Lock on bd8516277, before these: only 6-2 moved.
+Stills: stills/read2-fixes-e81117e21.jpg. Bots 1-12, all, both settings: 108 of 108, 0 helped on, quickest 129 s (logs/bots-1-12-e81117e21.txt); again on 0d3970eed, 72 of 72. Lock on bd8516277, before these: only 6-2 moved.
 
 ## Quick gates on cc9ce3f88, BEFORE READ-2's finds
 | Check | Result |
