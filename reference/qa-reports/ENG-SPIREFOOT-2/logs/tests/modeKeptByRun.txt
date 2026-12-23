@@ -1,0 +1,23 @@
+TAP version 13
+# Subtest: (a) the weak point's closing flicker follows the opening the run is played on, not the menu
+ok 1 - (a) the weak point's closing flicker follows the opening the run is played on, not the menu
+  ---
+  duration_ms: 148.787945
+  type: 'test'
+  ...
+# Subtest: (b) the jump buffer is the run's, set by the engine as it builds the stage
+ok 2 - (b) the jump buffer is the run's, set by the engine as it builds the stage
+  ---
+  duration_ms: 573.956159
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2769.763188
+EXIT 0

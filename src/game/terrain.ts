@@ -24,7 +24,7 @@ import { drawBounce } from './bounceArt.ts';
 import { crumbleArtReady, drawCrumbleTile } from './crumbleArt.ts';
 import './shelfArt.ts';
 import './worldLedges.ts';
-import { drawGroundBody, drawGroundCap } from './groundArt.ts';
+import { drawGroundBody, drawGroundCap, warmTreat } from './groundArt.ts';
 import { bankPainted, drawSwingLianaArt, hasKit, paintedKitEnabled, paintedPlatforms, rockPainted, setKitWorld } from './protoArt.ts';
 import { drawSilkStrand } from './w5Look.ts';
 import { drawStep, drawPillar } from './columnArt.ts';
@@ -1326,6 +1326,25 @@ function i3(id: number) {
 
 // ───────────────────────────── public ─────────────────────────────
 
+/** the platforms of the last world pass (warmGroundKinds) */
+let lastDrawn: { platforms: Platform[]; worldId: number } | null = null;
+/**
+ * The earth pictures the blocks of the stage last drawn will be filled from, one step a kind, for a stage getting ready under its title card
+ * (stageReady.ts): each was painted whole on the frame its first block came into view, one stop of 100 to 169 ms in the middle of a run (5-2's
+ * first block, ENG-STEPFOOT, 12-22).
+ */
+export function warmGroundKinds(ctx: CanvasRenderingContext2D): Array<() => void> {
+  if (!lastDrawn) return [];
+  const { platforms, worldId } = lastDrawn, look = lookFor(worldId), plan = stagePlan(platforms, worldId), rig = polishEnabled() && polishTier() < 2;
+  const kinds = new Set<Parameters<typeof warmTreat>[3]>();
+  for (const p of platforms) {
+    const tl = terrainLook(p, plan, look, rig);
+    if (tl === 'ground') for (const g of plan.ground.get(p)?.regions ?? []) kinds.add(g.treat);
+    else if (tl === 'earth' || tl === 'island-earth') kinds.add('layered');
+  }
+  return [...kinds].map((k) => () => warmTreat(ctx, look, worldId, k));
+}
+
 export function renderWorldObjects(
   ctx: CanvasRenderingContext2D,
   worldId: number,
@@ -1359,6 +1378,7 @@ export function renderWorldObjects(
     drawGameVine(ctx, v, look, time);
   }
 
+  if (platforms.length) lastDrawn = { platforms, worldId };
   // what every platform is drawn as is planned once per stage (platformPlan): looks and variants, ground treatments, steps, pillars
   const plan = stagePlan(platforms, worldId);
   const bounceBottom = cam.y + cam.viewportHeight + 60;

@@ -10,6 +10,9 @@ import { bakeScaleFor } from './sheetBake.ts';
 export interface FramePart { img: CanvasImageSource; x: number; y: number; w: number; h: number }
 /** copied only where it is drawn shrunk more than this (device px a picture px): nearer its own size the sheet is as cheap */
 const COPY_UNDER = 0.5;
+/** a copy's own frame, for a test that traces what is drawn to its sheet */
+const OF = new WeakMap<object, { img: CanvasImageSource; f: { x: number; y: number; w: number; h: number } }>();
+export const frameOfCopy = (cv: object) => OF.get(cv);
 const COPIES = new WeakMap<object, Map<string, HTMLCanvasElement>>();
 
 /** how many device px one world px covers here */
@@ -37,6 +40,7 @@ export function frameCopy(img: CanvasImageSource, f: { x: number; y: number; w: 
     g.imageSmoothingQuality = 'high';
     g.drawImage(img, f.x, f.y, f.w, f.h, 0, 0, cv.width, cv.height);
     of.set(key, cv);
+    OF.set(cv, { img, f: { x: f.x, y: f.y, w: f.w, h: f.h } });
   }
   return { img: cv, x: 0, y: 0, w: cv.width, h: cv.height };
 }

@@ -1,0 +1,12 @@
+{
+ "sloth_lvl_5-1": "{\"completed\":true,\"stars\":2,\"score\":1000,\"time\":136}",
+ "sloth_lvl_5-2": "{\"completed\":true,\"stars\":2,\"score\":1000,\"time\":255}",
+ "sloth_lvl_5-3": "{\"completed\":true,\"stars\":2,\"score\":1000,\"time\":213}",
+ "sloth_lvl_5-4": "{\"completed\":true,\"stars\":2,\"score\":1000,\"time\":270}",
+ "sloth_lvl_5-5": "{\"completed\":true,\"stars\":2,\"score\":1000,\"time\":198}",
+ "sloth_lvl_5-6": "{\"completed\":true,\"stars\":2,\"score\":1000,\"time\":142}",
+ "sloth_lvl_5-7": "{\"completed\":true,\"stars\":2,\"score\":1000,\"time\":167}",
+ "sloth_lvl_5-8": "{\"completed\":true,\"stars\":2,\"score\":1000,\"time\":175}",
+ "sloth_dot_seen": "[\"mech:stump\",\"mech:bloom\",\"mech:trolley\",\"mech:chair\",\"mech:dozing\",\"mech:spider\",\"mech:thread\",\"mech:hum\",\"mech:cake\",\"mech:butler\",\"move:double\",\"mech:soft\",\"mech:orchid\",\"mech:pot\",\"mech:silk\",\"mech:cocoon\",\"mech:hushFern\",\"mech:web\"]",
+ "sloth_dot_moves": "[\"walk\",\"jump\",\"double\",\"glide\",\"climb\",\"swing\",\"crouch\"]"
+}
