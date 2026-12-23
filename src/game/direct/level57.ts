@@ -92,7 +92,7 @@ export const WAYS: readonly WaysRow[] = [
   // 9 THE SECOND POT, out of the camp: it breathes; or a stair that crumbles, with higher leaps beside it (this high: no jump off the camp's
   //   high boughs reaches its road)
   //   (the middle of its first bough is over the one he comes up from: a short hop lands where he stood, never down in the hollow)
-  { rise: 560, from: 265, posts: [[372, undefined, -225], [478, 462, -318]], boughs: [[180, 300, 85], [370, 465, 170, 'c'], [280, 360, 255, 'c'], [385, 465, 340, 'c'], [280, 360, 420, 'c'], [490, 570, 215], [490, 570, 345], [385, 465, 474]] },
+  { rise: 560, from: 265, posts: [[372, undefined, -225], [478, 462, -318]], boughs: [[180, 300, 138], [370, 465, 195, 'c'], [280, 360, 270, 'c'], [385, 465, 340, 'c'], [280, 360, 420, 'c'], [490, 570, 215], [490, 570, 345], [385, 465, 474]] },
   // 10 the same choice, narrower
   { rise: 390, from: 60, posts: [[152, undefined, 40]], vines: [[240, 60, 390]], boughs: [[60, 140, 140], [165, 212, 222, 'c'], [70, 150, 304]] },
   // 11 THE CRUX, up by the trunk: everything the tree has done, one after another, two perches to stand on. Small boughs that crumble; three
