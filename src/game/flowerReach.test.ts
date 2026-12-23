@@ -13,7 +13,8 @@ import { MOSS_ROW, mossToyRun } from './direct/mossHarness.ts';
 import type { GeneratedStage } from './stageGenerator.ts';
 import { mudDug } from './softMud.ts';
 import { stageAt, swimRooms } from './tide.ts';
-import { swimView } from './openWater.ts';
+import { swimView, type OpenWaterRow } from './openWater.ts';
+import { lightReach } from './waterLight.ts';
 
 const plat = (id: number, x: number, y: number, width: number, height = 26): Platform => ({ id, x, y, width, height, type: 'solid' });
 const flower = (id: number, x: number, y: number): Collectible => ({ id, type: 'flower', x, y, collected: false, bobPhase: 0 });
@@ -77,24 +78,26 @@ test('a petal over a moss run he comes onto is his; one out of his reach above i
 /**
  * A stage's pickups out of his reach, as he meets the stage: soft mud is dug (softMud.ts), a tide is out before he brings it and in after (tide.ts), and
  * clear water is swum (openWater.ts): a pickup in it is his where his body fits beside it, in a room of the water that is open to its top. So one in the
- * earth, in a rock, or in a chamber nothing leads into stays out of reach; gray gives nothing.
+ * earth, in a rock, or in a chamber nothing leads into stays out of reach; gray gives nothing, but where a light ever falls on it (waterLight.ts) it is
+ * swum like clear water, there and no wider (SCOUT-W6, 6-9; asked at Normal's narrower light on both settings).
  */
 function outOfReach(st: GeneratedStage, glide: boolean): Collectible[] {
   // (as the level check walks it: clear water is a floor at its top, and its bed none, openWater.ts swimView)
   const world = (q: GeneratedStage) => ({ platforms: swimView(q).platforms, vines: q.vines, ropes: q.ropes, claws: q.clawRoots, waterY: q.waterY, glide, moss: q.moss });
   const met = mudDug(st), out = stageAt(met, () => false);
-  // (under gray nothing is his, however near its bed: it puts him back before he is down. Where a light opens it, waterLight.ts, it is not asked here)
-  const gray = (q: GeneratedStage, c: Collectible) => !!q.openWater?.some((w) => w.kind === 'gray' && !w.lights?.length && c.x > w.x0 && c.x < w.x1 && c.y > w.y + 14 && c.y < w.bed);
+  // (under gray nothing is his, however near its bed: it puts him back before he is down)
+  const lit = (w: OpenWaterRow, x: number) => !!w.lights?.some((l) => { const [a, b] = lightReach(l, false); return x >= a && x <= b; });
+  const gray = (q: GeneratedStage, c: Collectible) => !!q.openWater?.some((w) => w.kind === 'gray' && !lit(w, c.x) && c.x > w.x0 && c.x < w.x1 && c.y > w.y + 14 && c.y < w.bed);
   const off = (q: GeneratedStage, list: Collectible[]) => { const b = new Set(badPickups(world(q), list)); return list.filter((c) => b.has(c) || gray(q, c)); };
   let bad = off(out, met.collectibles.filter((c) => c.type === 'flower' || c.type === 'fruit' || c.type === 'leaf'));
-  if (!bad.length || !met.openWater?.some((w) => w.kind === 'clear' || met.tides?.length)) return bad;
-  const inn = stageAt(met, () => true), waters = (inn.openWater ?? []).filter((w) => w.kind === 'clear').map((w) => {
+  if (!bad.length || !met.openWater?.some((w) => w.kind === 'clear' || w.lights?.length || met.tides?.length)) return bad;
+  const inn = stageAt(met, () => true), waters = (inn.openWater ?? []).filter((w) => w.kind === 'clear' || w.lights?.length).map((w) => {
     const g = swimRooms(w, w.y, w.bed, inn.platforms), open = new Set<number>();
     for (let c = 0; c < g.cols; c++) for (const k of [0, 1, 2]) if (k < g.rows && g.room[c * g.rows + k] > 0) open.add(g.room[c * g.rows + k]);
     return { w, g, open };
   });
   const swum = (x: number, y: number) => waters.some(({ w, g, open }) => {
-    if (x < w.x0 || x > w.x1 || y < w.y - 40 || y > w.bed) return false;
+    if (x < w.x0 || x > w.x1 || y < w.y - 40 || y > w.bed || (w.kind === 'gray' && !lit(w, x))) return false;
     for (let c = 0; c < g.cols; c++) for (let k = 0; k < g.rows; k++) { const [a, b] = g.at(c, k); if (Math.abs(a - x) < 34 && Math.hypot(a - x, b - y) < 34 && open.has(g.room[c * g.rows + k])) return true; }
     return false;
   });
@@ -113,6 +116,11 @@ test('mud is dug and clear water is swum: a petal in the way he digs or swims is
   assert.equal(red(700, 1300), false, 'deep in open clear water');
   assert.equal(red(1000, 1330), false, 'under the hanging rock');
   assert.equal(red(700, 1300, { openWater: [{ ...pool, kind: 'gray' }] }), true, 'the same, in gray');
+  const lamp = { openWater: [{ ...pool, kind: 'gray', lights: [{ x: 700, r: 140 }] }] };
+  assert.equal(red(700, 1300, lamp), false, 'the same, in gray a light falls on');
+  assert.equal(red(820, 1300, lamp), false, 'by the edge of the light');
+  assert.equal(red(1300, 1300, lamp), true, 'in the dark part of the same water');
+  assert.equal(red(700, 1620, lamp), true, 'in the light, in the earth under the bed');
   assert.equal(red(1000, 950), true, 'inside the hanging rock');
   assert.equal(red(700, 1620), true, 'in the earth under the bed');
   assert.equal(red(250, 1200), true, 'in the bank');
