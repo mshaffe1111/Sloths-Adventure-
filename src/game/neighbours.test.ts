@@ -391,7 +391,7 @@ test('a back of a line with a way of its own: one dives early, the next comes up
   each(HERD_TOY, (s) => {
     const easy = s === 'easy', T = herdRow(s), r = fresh(HERD_TOY), h = herdOf(r), [, , t, m] = h.lines[0].b, two = T.plan.lines[1];
     assert.ok(Math.abs(t.hold - 2.8 * (easy ? HOLD.easy : 1)) < 1e-9, 'the turtle: her own time');
-    assert.equal(Math.round(two.at[1] - two.at[0] - (WHO.manatee.w + WHO.calf.w) / 2), easy ? 102 : 130, 'the calf: her own water');
+    assert.equal(Math.round(two.at[1] - two.at[0] - (WHO.manatee.w + WHO.calf.w) / 2), easy ? T.plan.gap : 130, 'the calf: her own water, and none on Easy');
     put(r, T.h0 - 100, 766);
     const go = pilot(r, h, 0.3);
     run(r, 40, go, () => h.cur === 2);
@@ -405,6 +405,21 @@ test('a back of a line with a way of its own: one dives early, the next comes up
     put(q, T.l0 - 100, 766);
     run(q, 40, pilot(q, w, 0.3), () => w.over);
     assert.ok(w.over && Number.isNaN(w.birds) && Number.isNaN(w.coming) && !moments(q).some((n) => n.startsWith('herd:')), `quiet: ${moments(q).join(' ')}`);
+  });
+});
+
+test('a hop is as wide as it looks: while he is in the air the line all but stops, and it strolls on with him', () => {
+  each(HERD_TOY, (s) => {
+    const T = herdRow(s), r = fresh(HERD_TOY), h = herdOf(r);
+    put(r, T.h0 - 100, 766);
+    const go = pilot(r, h, 0.6);
+    let at = NaN, air = 0, hops = 0;
+    run(r, 60, go, () => {
+      if (h.passing || h.over || r.p.hanging || h.air >= 0) { at = NaN; return h.over; }
+      if (r.p.grounded || !h.started) { if (air > 0.35 && at === at) { hops++; assert.ok(h.s - at < 20, `${s}: it swam on ${Math.round(h.s - at)} px under his hop`); } at = h.started ? h.s : NaN; air = 0; } else air += 1 / 30;
+      return false;
+    });
+    assert.ok(h.over && hops >= 3, `${s}: ${hops} hops`);
   });
 });
 

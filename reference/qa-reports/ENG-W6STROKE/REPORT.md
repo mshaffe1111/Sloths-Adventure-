@@ -1,6 +1,6 @@
 # ENG-W6STROKE: his climb paints the picture (World 6, piece 15; toy 6-83)
 
-STATE: @STATE@
+STATE: built, accepted by the lead (10:52 AM), proven but for the last tests. NEXT STEP: read the counts of the tests that import a file I touched; tell ENG-W6A the hash.
 
 ## What it is
 The level starts as ink on bare paper. Paper lies over the forest, and his line takes it away: the forest shows in soft holes round the way he took, in the
@@ -27,11 +27,24 @@ read one against another, never the ms alone. Three ways were measured; the lead
 | B soft holes, first look | 18.7 / 33.9 | 17.7 / 31.8 | 4.57 |
 | A by storeys | 15.8 / 29.2 | 15.8 / 30.9 | 3.85 |
 | C a band of wash, no forest (first run, its own no paper 21.3 and 21.2) | 15.7 / 27.8 | 13.6 / 25.9 | 2.52 |
-@FINAL@
+| **B, the finished look** (its own no paper 18.8 / 30.4 and 18.8 / 31.4) | **18.0 / 29.8, 0.96x** | **17.4 / 29.1, 0.93x** | 4.46 |
+
+The look back (each frame timed alone): middle 17 ms upright, 15 sideways; its first 20 frames, fading in over the climb, 31 and 26, the worst single one 53 and 67
+(the frame that makes the picture, once, with other work on the machine).
 Why it is no dearer: over paper the screen's own leaves, fireflies and dark edge are left out. Without those the climb with no paper is 12.9 and 12.6.
 MEMORY: paper 1.2 MB, ink and paint of the roots 8.5, his line 21 KB (an hour of climbing cannot make it bigger), the look back's picture 4.1, made at the door.
 
-@PROOF@
+## Proof (code c31655fd1b681a0b07799c7677772f99184e7e9e; logs in `logs/`)
+| What | Counts |
+|---|---|
+| Bots, touch, seeds 1 to 12, both settings | 108 of 108 at the door (`bots-c31655fd1.txt`) |
+| A skill turned off | none exists: the piece asks nothing of him, and makes no new move for the shared hand |
+| Planted faults | 21 of 21 turn a test red (`planted.txt`; one was missed at first and its test made stricter) |
+| Lock against 9f774e55a, 16 layouts, both settings | 102 of 102 stages unchanged (`lock.txt`, on add45427f; after it only the drawing and a test changed) |
+| Own tests | 12 of 12 |
+| tsc, generality, artcheck | clean, 24 literals of 24 known, PASS |
+| drawcheck 6-83, both shapes, bare and coloured | PASS, PASS (4.46 screens at the worst, limit 7.5) |
+| Tests that import a file I touched | 261 files, running; the counts go here |
 
 ## Stand-ins for ART-W6 (one lookup: `strokeArt.ts` INK_FRAMES; painted in colour only, the ink is made from the paint at load)
 shelf 280 to 370 wide; arch the same, about 220 tall; plank the same, about 110 tall; climb 44 wide, an 85 px length that repeats. Paper and blots stay in code.

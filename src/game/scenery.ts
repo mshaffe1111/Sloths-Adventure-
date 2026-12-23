@@ -3163,6 +3163,7 @@ function renderWeather(ctx: CanvasRenderingContext2D, look: Look, world: number,
     }
     case 'fireflies':
     case 'spores': {
+      if (look.weather === 'fireflies' && skyHour() && !skyHour()!.flies) break;
       const list = getMotes(world, count);
       // (each mote from the copy of its glow nearest its size on the screen: PERFORMANCE-RULES.md §8.1, glow.ts)
       const copies = glowCopies(look.glow ?? '#fff6a0'), k = devScale(ctx);
