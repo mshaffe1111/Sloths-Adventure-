@@ -76,6 +76,8 @@ import { POD, fallSeconds } from '../../src/game/podfall.ts';
 import { PATIENCE, spotY, type PatienceSpot, type PatienceState } from '../../src/game/patience.ts';
 import { CAP, awayLeft, looking, type CapState, type Capuchin } from '../../src/game/capuchin.ts';
 import { inFall, type Waterfall } from '../../src/game/waterfalls.ts';
+import { SwimThumb, waterDeck } from './swimSkill.ts'; // (ENG-SWIM)
+import type { OpenWaterPiece } from '../../src/game/pieces/openWaterPiece.ts'; // (ENG-SWIM)
 import type { FruitTree } from '../../src/game/w4Play.ts';
 import { airStep, ASSIST, blockBeside, canGrabSwing, lipHasRoom, WALL_H, DOUBLE_RISE, FORGIVE, secondJumpV, JUMP_RISE, PHYS, SWING, reachJump, reachJumpHeld, TIMED, pressLaunches, groundStep, takeOffStep, vineAmp, vinePeriod, LAND_HALF } from '../../src/game/physics.ts';
 import { GLIDE, glideBrake } from '../../src/game/glide.ts';
@@ -3250,9 +3252,10 @@ export class FirstTimerRun {
       if (!this.solid(q)) continue;
       const river = rivers?.length ? riverAt(rivers, x, q.y) : undefined;
       if (river && q.type !== 'drift' && q.y > river.surfaceY) continue;
-      if (x >= q.x && x <= q.x + q.width && q.y >= y - 6 && q.y <= y + down) return q;
+      if (x >= q.x && x <= q.x + q.width && q.y >= y - 6 && q.y <= y + down && !q.bed) return q;
     }
-    return null;
+    // (ENG-SWIM: clear water is a floor to him, gray never)
+    return this.sim.stage.openWater ? waterDeck(this.sim.stage as never, this.openPiece(), x, y, down) : null;
   }
   /** the face just in front of him (its height over his feet), or null */
   faceAhead(dir: -1 | 1, reach = 40): number | null {
@@ -4516,6 +4519,11 @@ export class FirstTimerRun {
   // ── one frame ──
 
   /** what he means to do this frame (before the thumb's own fumbles) */
+  /** ENG-SWIM: his thumb in open water, and the stage's running water (none on any other stage) */
+  private swimThumb: SwimThumb | null = null;
+  private openPiece(): OpenWaterPiece | null {
+    return (this.e as unknown as { openW: OpenWaterPiece | null }).openW;
+  }
   private intend(): Pad {
     const sim = this.sim, p = sim.p, e = this.e, t = this.t, who = this.who;
     // (the moss: a rock coming while he is still in the air, mossAirRock)
@@ -4526,6 +4534,12 @@ export class FirstTimerRun {
       const on = p.grounded ? sim.platforms.find((q) => q.id === e.standingOnId) : undefined;
       this.aim.onLog = on && on.type === 'drift' ? on.id : null;
       this.aim.react = SKILLS.reAim && who.reAim ? who.stopReact : 0;
+    }
+    // (ENG-SWIM: in clear water, the swim: swimSkill.ts)
+    if (p.swim?.open) {
+      const to = this.prog.target(p, 200), sdir = to && Math.abs(to.x - p.x) > 16 ? (to.x > p.x ? 1 : -1) : this.way || 1;
+      const swim = (this.swimThumb ??= new SwimThumb(rng(this.seed * 6151 + salt(who, 7, 11)))).step(p, t, DT, sdir as 1 | -1, sim.stage as never, this.openPiece());
+      if (swim) return swim;
     }
     // (4-6's dive: out of her told line, wait one out ahead, wait at the lip for her wake and go as it blows, DIVE_SKILL)
     const dive = this.diveStep(p);
