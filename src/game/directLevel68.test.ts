@@ -65,7 +65,8 @@ test("the words, verbatim, each held in one place and laid once, by its speaker;
     assert.deepEqual(DOT_LINES.filter((r) => r[0] === LINE_IDS_68[k]).map((r) => [r[1], r[5]]), [['6-8', WORDS[k][0]]], k);
     for (const s of SETTINGS) assert.deepEqual(all(s, 'says').filter((q) => q.text === WORDS[k][0]).map((q) => q.story), [WORDS[k][1]], `${s} ${k}`);
   }
-  for (const s of SETTINGS) { assert.equal(all(s, 'says').length, 5, s); assert.equal(L(s).dotAway, true, s); }
+  // (and the door says nothing of its own: "She's waiting." is the last word; the lead, 12-23)
+  for (const s of SETTINGS) { assert.equal(all(s, 'says').length, 5, s); assert.equal(L(s).dotAway, true, s); assert.equal(L(s).shrineQuiet, true, s); }
   assert.match(JSON.stringify(stageLine(6, 8)), /He saves Dot's spot\. Flicker takes it\. Roomy, for a firefly\./);
 });
 

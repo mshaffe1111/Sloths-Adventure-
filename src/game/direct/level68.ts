@@ -278,7 +278,7 @@ export function build68(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
   for (const q of beats) for (const k of ['floors', 'lianas', 'flags', 'petals', 'says', 'hearts'] as const) if (!q[k]?.length) delete q[k];
   return {
     layout: {
-      width: TREE68.width, height: TREE68.height, spawn: { x: 560, floor: Y(0) }, exit: { x: last.x, floor: Y(last.up) }, tempo: TEMPO, fall: 'heart', flagsMet: true, storeys: true, dotAway: true,
+      width: TREE68.width, height: TREE68.height, spawn: { x: 560, floor: Y(0) }, exit: { x: last.x, floor: Y(last.up) }, tempo: TEMPO, fall: 'heart', flagsMet: true, storeys: true, dotAway: true, shrineQuiet: true,
       stroke: { x0: 0, x1: TREE68.width, top: Math.max(TREE68.foot + 160 - 4850, Y(last.up) - 700), foot: TREE68.foot + 160, roots, climbs, ...(to > 8 ? { sun: { x: 300, y: Y(4430), r: 260 } } : {}) }, beats,
     }, marks,
   };
