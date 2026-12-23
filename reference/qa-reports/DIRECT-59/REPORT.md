@@ -26,7 +26,7 @@
 | The lock against the join's 648eeb399, 4 layouts | only 5-9 moved, 101 of 102 stages unchanged |
 | drawcheck 5-9 | PASS both shapes. The last scene's picture itself is NOT among its spots |
 | level check, tsc, generality, what-holds-it-up | 0 errors on both settings, clean, PASS, PASS |
-| Tests | On 93a2cdec8: 530 green and 2 red when I stopped the run (67 files asked; the last few had not reported). On the merge with the join's 1a956c44b: the World 5 files (5-7 to 5-9, w5*, moon*, rooms, doors): 388 green, 1 red, the run not at its end when this was written. The reds: fallEnds, 5-7's edges at x 0 (red on the join's own tip too), and w5Dare's post line (red on the join's 648eeb399, green since 1a956c44b) |
+| Tests | On 93a2cdec8: 530 green and 2 red when I stopped the run (67 files asked; the last few had not reported). On the merge with the join's 1a956c44b: the World 5 files (5-7 to 5-9, w5*, moon*, rooms, doors): 568 green, 2 red. One was mine: w5TableCard (a card held up for 3.2 s was still up when he had dropped under its table), cured right after and green. The others: fallEnds, 5-7's edges at x 0 (red on the join's own tip too), and w5Dare's post line (red on the join's 648eeb399, green since 1a956c44b) |
 
 **What is not as asked, or weak**
 1. Room 14 takes a sure player 6.7 s, not the 12 to 16 asked: in 440 x 460 px more could only be had by waiting or repeating. The two minutes come from the ways between.

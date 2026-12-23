@@ -848,12 +848,13 @@ export class W5Play {
       for (const tb of [...(w5.tables ?? []), ...(this.chairs?.cards(p) ?? [])]) { // (ENG-W5C: and a card a chair holds out)
         // (only on its own floor: 5-9's last table held its card out over the room two floors under it, and hid that room's way out)
         // (p.y IS his feet: read from a body's height under them, every card went out as he stood at its table, 5-1 to 5-3, 12-23)
-        // (once up it stays until it can have been read, wherever he has run to by then, inside the view: he ran by 5-9's menu in a second, the cold read of 12-23)
+        // (once up it stays until it can have been read, however far along its floor he has run by then, inside the view: he ran by 5-9's menu in a second, the cold read of
+        //  12-23. Never from under it: who drops off its floor leaves it behind)
         // (and his own table's plate goes as he takes his chair, and is back once his line has been read: the two stood stacked over the table)
         const seat = this.rooms?.row.crowd, own = !!seat && Math.abs(seat.floor - tb.y) < 4 && (!!this.rooms!.rest || (this.rooms!.satAt < Infinity && t - this.rooms!.satAt < CARD_READ + 1));
         const near = p.y <= tb.y + 40 && p.y >= tb.y - CARD_LEVEL && !this.rooms?.playing && !own, d = near ? Math.abs(p.x - tb.x) : Infinity;
         if (d < CARD_FULL && !this.cardAt.has(tb.x)) this.cardAt.set(tb.x, t);
-        const age = t - (this.cardAt.get(tb.x) ?? -Infinity), hold = age < CARD_READ && !this.rooms?.playing && !own ? Math.min(1, (CARD_READ - age) / 0.3) : 0;
+        const age = t - (this.cardAt.get(tb.x) ?? -Infinity), hold = age < CARD_READ && near ? Math.min(1, (CARD_READ - age) / 0.3) : 0;
         if (d >= 320 && !hold) continue;
         // (as large on the screen as upright at 320 x 782 shows it, where it reads: sideways and short the view is zoomed out, and at
         // 782 x 288 its words were too small to read; QA 5-1, 2026-10-26)
