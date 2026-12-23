@@ -286,11 +286,11 @@ test("each full leap's three petals lie on the leap itself: both jumps and the w
   });
 });
 
-test('the four full leaps of the lamps, the crux and the last dare: Dot flies each one ahead of him, from where he runs up to the wood he lands on, so upright its landing comes into view', () => {
+test('the five full leaps of the lamps, the crux, the last dare and the way home: Dot flies each one ahead of him, from where he runs up to the wood he lands on, so upright its landing comes into view', () => {
   for (const s of SETTINGS) {
     const floors = all(s, 'floors').filter((f) => f.thin), shows = all(s, 'shows');
     const leaps = shows.filter((q) => q.x !== all(s, 'posts')[5].x);
-    assert.equal(leaps.length, 4, s);
+    assert.equal(leaps.length, 5, s);
     for (const q of leaps) {
       const from = floors.find((f) => f.y === q.floor && q.x >= f.x0 && q.x <= f.x1)!, to = floors.find((f) => f.y === q.to.floor && q.to.x >= f.x0 && q.to.x <= f.x1)!;
       assert.ok(from && to && from !== to, `${s}: ${q.x} is no flight from wood to wood`);

@@ -11,9 +11,9 @@
  *                         a breath, and the full leap onto a breaking bough
  *   6 THE TURN            a pot lifts him to a lookout: the wilted post is over there, up the bare tree. Down, up two bare vines, to it
  *   7 THE LAST CROSSING   a pot, A SECOND WILTED POST, a pot out of step with it, the crux's flag, then TWO FULL LEAPS in a row with a breaking bough
- *                         between them (the crux), two baskets, the tune come back, one long glide home over the last steam
+ *                         between them (the crux)
  *   8 THE LAST DARE       a fourth golden post right after the crux, and an orchid with no bare post left to go to: he carries it out. A pot's
- *                         breath between two flights, a breaking bough
+ *                         breath between two flights, a breaking bough. The tune come back, one full leap more, one long glide home over the last steam
  *   9 THE ORCHID ROWS     they stand
  *
  * WHAT A POST COSTS (the rests behind it, by design): the first nothing; the second the baskets again; the third the notes, the soft
@@ -255,6 +255,8 @@ export function build55(s: Setting): DirectLayout {
   //   All of it but the far wood is in one upright view from the post (the view widens to 570 px at most: why it stands so close)
   const P = X.gold[3], E = P + 75, xc = E + 250, S = drop - 200, last0 = xc + (easy ? 135 : 112), last1 = xc + (easy ? 470 : 445);
   const k = xc + 445 + LAST, q = k + 420, z = q + 460;
+  // (the tune's far wood is short, and one full leap more is the way home. Easy: the last wood reaches out to him)
+  const G = 150, HOME = 436, last = z + G + HOME;
   beat('7d the two leaps', edge, E, {
     // (Dot flies each leap ahead of him, no word: upright a whole leap is wider than the view, and it opens as far as she goes)
     shows: [{ x: edge - 24, floor: Y.mid, to: { x: mid + 60, floor: Y.mid } }, { x: mid + 80, floor: Y.mid, to: { x: far2 + 40, floor: drop } }],
@@ -267,17 +269,20 @@ export function build55(s: Setting): DirectLayout {
     petals: [petal(xc, S + 100, 0), petal(last0 + 130, S + 166), ...leapLine(last1, S + 166, LAST, 0)],
   });
 
-  // 8 THE EASY WAY OUT. The tune comes back at the top of it all: 5-5's own three notes, the far leaf opening first (the pads' own echo)
-  beat('8a the tune comes back', k, z + 300, {
-    floors: [bough(k - more(200), q, Y.top), bough(z, z + 300, Y.last)], flags: [at(k + 60, Y.top)],
+  // 8 THE TUNE COMES BACK at the top of it all: 5-5's own three notes, the far leaf opening first (the pads' own echo). They are not the way out yet
+  //   (the lead, 12-23: "it asks too little"): they set him down on a short bough with nothing on it, and one full leap more, level with him, is the way to
+  //   the last wood and its flag. The flag before stands right at the leaves; Dot flies the leap
+  beat('8a the tune comes back', k, last + 300, {
+    floors: [bough(k - more(200), q, Y.top), bough(z, z + G, Y.last), bough(last - more(200), last + 300, Y.last)], flags: [at(k + 60, Y.top), at(last + 90, Y.last)],
+    shows: [{ x: z + 50, floor: Y.last, to: { x: last + 40, floor: Y.last } }],
     // (over there, and he still has one with him: said when he is safe on the far side, never in the air. The lead, 12-22)
     says: [{ x: k + 30, band: [Y.top - 6, Y.top + 6], text: LINES_55.gift, story: 'Pokey', on: DARE_MOMENTS.carried }],
     pads: [{ id: 'back', echo: 'three', at: [{ x: q + 76, y: Y.top - 5 }, { x: q + 226, y: Y.top - 40 }, { x: q + 376, y: Y.top - 75 }] }],
-    petals: [petal(q + 151, Y.top - 22, 110), petal(q + 301, Y.top - 57, 110)],
+    petals: [petal(q + 151, Y.top - 22, 110), petal(q + 301, Y.top - 57, 110), ...leapLine(z + G, Y.last, HOME, 0)],
   });
   // 8b THE LONG GLIDE HOME: off the last lip into the steam, up it, and down the light: one unbroken line of petals. Its bank runs on under
   //   the first bough of home: the way out is easy, and whoever glides past the steam is only down on the moss
-  const lip = z + 300, sun = lip + 500, top = Y.last + 20, home = lip + 760, H = Y.last + 290;
+  const lip = last + 300, sun = lip + 500, top = Y.last + 20, home = lip + 760, H = Y.last + 290;
   beat('8b the long glide home', lip, home, {
     floors: [bark(sun - 150, home + 60, Y.last + 420)], steam: [{ x: sun, floor: Y.last + 420, top }],
     petals: [petal(lip + 110, Y.last, 90), petal(lip + 240, Y.last, -28), petal(lip + 360, Y.last, -86), petal(sun - 20, Y.last + 170, 0), petal(sun + 20, Y.last + 60, 0), petal(sun + 70, top + 14, 0)],
