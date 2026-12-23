@@ -5,7 +5,7 @@
  *   1 THE NEXT ROOT IS JUST LIKE HERS   pale roots, each like the ones she landed on. Not a word
  *   2 A BRUSH THROUGH THEM              fireflies chest high on his road: up they go, a step darker; he stops, they come home. Then under, over, under
  *   3 UNDER, AND UNDER THE WATER        three pools lit by three bunches: swim under one, dive under two
- *   4 HE GOES AND SITS IN IT            a pod at the lip; ONE POOL IN TWO HALVES (he stops by himself, twice, and there is only one of him); a pod back from the lip
+ *   4 HE GOES AND SITS IN IT            a pod at the lip; ONE POOL IN TWO HALVES (he stops by himself, twice, and there is only one of him); a pod off the end of a high root
  *
  * (Beats 5 to 9 are laid after the lead has read beat 4.) Heights are px OVER THE GROUND (`up`). The fireflies, the pods and the water are frozen pieces;
  * a bad row throws. Every step is wood: no light is ever a step. Easy: the same places in the same order; smaller balls, wider circles, shorter ways, a heart by every flag.
@@ -83,14 +83,18 @@ export function build66(s: Setting, to = 4): { layout: DirectLayout; marks: Mark
     // A POD AT THE LIP: gray stops him, and there he stands. Flicker sits down in it; its water clears
     const [c, c1] = gray('one', 820, [['one', 410, easy ? 380 : 440]]); pod(c + 32, 'one', [c - 200, c - 4], WATER - 110);
     petal(c1 - 130, 40);
-    const g = bank(520); flag(g[0] + 110);
+    const g = bank(780); flag(g[0] + 110);
+    b.floors!.push({ x0: g[0] + 300, x1: g[0] + 440, y: LAND - 62, thin: 18, style: 'branch' }); petal(g[0] + 370, 62);
     // ONE POOL IN TWO HALVES: at its lip he stops himself, and the first half clears. On the root between he stops himself again: Flicker comes, the second
     // half clears, and the water he just swam goes gray behind him. There is only one of him
     const [e] = gray('halves', 1460, [['h1', 315, easy ? 300 : 340], ['h2', 1145, easy ? 300 : 340]], [['between', 630, 200]]);
     pod(e + 32, 'h1', [e - 160, e - 4], WATER - 110); pod(e + 770, 'h2', [e + 650, e + 826], WATER - 140);
-    // THE THIRD: a stride back from the lip, so he has to choose to stop by it
+    // THE THIRD, FROM ABOVE: a pale root goes up and out over the gray, and its pod hangs past the end of it. He stops up there, and sees the water he asked for
+    // open under him. (From the lip beneath it works as well: nobody who stops is refused)
     const h = bank(600); flag(h[0] + 110); petal(h[0] + 260, 0);
-    const [d] = gray('two', 800, [['two', 400, easy ? 370 : 430]]); pod(d - 126, 'two', [d - 236, d - 66]);
+    const [d] = gray('two', 1000, [['two', 500, easy ? 440 : 520]]);
+    b.clawRoots!.push({ x0: d - 130, x1: d + 190, y: LAND - 140, roll: true, from: 'left' }); petal(d + 40, 140); marks.roots.high = [d - 130, d + 190];
+    pod(d + 236, 'two', [d - 110, d + 186], LAND - 250);
   }
 
   if (to < 9) { const z = bank(900); b.x1 = x; void z; }
