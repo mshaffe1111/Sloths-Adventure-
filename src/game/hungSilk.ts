@@ -3,7 +3,7 @@
  * sight, tied round it. One drawing for 5-4's boughs and 5-3's cookies.
  */
 /**
- * WHERE A THREAD ENDS on a stage whose rooms stand over one another (5-9): at the first floor over it, however far; with none, it runs on up out of the
+ * WHERE A THREAD ENDS on a stage whose rooms or storeys stand over one another (5-9, 5-7): at the first floor over it, however far; with none, it runs on up out of the
  * picture like any other. (It used to thin out into the air at its own room's top, and the thing hung on nothing: the lead, 12-23.) Each thread asks for
  * itself, so none is drawn through a floor that lies over half of the thing. No rooms: nothing is over it, and it runs on up
  */

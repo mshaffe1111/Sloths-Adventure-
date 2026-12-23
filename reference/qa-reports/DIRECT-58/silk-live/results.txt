@@ -1,0 +1,18 @@
+side 5-2 normal stops 4 size 1688x780 | silk pieces 3 | new twice differs 0 | new/live differs 0 | silk off differs 3 of 3 with silk
+up 5-2 normal stops 4 size 780x1688 | silk pieces 3 | new twice differs 0 | new/live differs 0 | silk off differs 3 of 3 with silk
+side 5-3 normal stops 17 size 1688x780 | silk pieces 19 | new twice differs 0 | new/live differs 0 | silk off differs 17 of 17 with silk
+up 5-3 normal stops 17 size 780x1688 | silk pieces 18 | new twice differs 0 | new/live differs 0 | silk off differs 15 of 17 with silk
+side 5-4 normal stops 50 size 1688x780 | silk pieces 59 | new twice differs 0 | new/live differs 0 | silk off differs 35 of 50 with silk
+up 5-4 normal stops 50 size 780x1688 | silk pieces 59 | new twice differs 0 | new/live differs 0 | silk off differs 40 of 50 with silk
+side 5-1 normal stops 25 size 1688x780 | silk pieces 0 | new twice differs 0 | new/live differs 0 | silk off differs 0 of 0 with silk
+up 5-1 normal stops 25 size 780x1688 | silk pieces 0 | new twice differs 0 | new/live differs 0 | silk off differs 0 of 0 with silk
+side 4-9 normal stops 23 size 1688x780 | silk pieces 0 | new twice differs 0 | new/live differs 0 | silk off differs 0 of 0 with silk
+up 4-9 normal stops 23 size 780x1688 | silk pieces 0 | new twice differs 0 | new/live differs 0 | silk off differs 0 of 0 with silk
+done 238 no page errors
+side 5-2 easy stops 4 size 1688x780 | silk pieces 3 | new twice differs 0 | new/live differs 1 | silk off differs 3 of 3 with silk
+up 5-2 easy stops 4 size 780x1688 | silk pieces 3 | new twice differs 0 | new/live differs 1 | silk off differs 3 of 3 with silk
+side 5-3 easy stops 17 size 1688x780 | silk pieces 19 | new twice differs 0 | new/live differs 0 | silk off differs 17 of 17 with silk
+up 5-3 easy stops 17 size 780x1688 | silk pieces 19 | new twice differs 0 | new/live differs 0 | silk off differs 17 of 17 with silk
+side 5-4 easy stops 50 size 1688x780 | silk pieces 59 | new twice differs 0 | new/live differs 0 | silk off differs 45 of 50 with silk
+up 5-4 easy stops 50 size 780x1688 | silk pieces 59 | new twice differs 0 | new/live differs 0 | silk off differs 42 of 50 with silk
+done 142 no page errors
