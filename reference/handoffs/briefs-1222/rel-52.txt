@@ -1,0 +1,33 @@
+REL-52: THE JOIN AND THE CANDIDATE FOR 0.10.20: "THE LEVELS LOOK RIGHT" (4-9 rebuilt; 5-1 to 5-4 repaired). Role integration, xhigh.
+Branch release-0.10.20, cut on live main 88d80496dd59e30cd42f8ec00318cedcddba80fa. Card: reference/cards/release.md.
+WHY: Matt played the live 4-9 and said "thrown together". Every part below was opened and accepted by the lead at full size. Your join must not cost
+one of them its look. No new level, no design change, no rule changed.
+READ ONLY: COMMON.txt and this file here (branch claude/practical-hopper-ddpvwh, reference/handoffs/briefs-1222/); RULES.md and your card as COMMON says
+(INHERITED now means red on 88d80496d); on main reference/qa-reports/REL-51/REPORT.md and PR-BODY.md: your model for freezes, runs and words.
+WE HAVE ABOUT 7% OF THE WEEK'S USAGE FOR EVERY LANE TOGETHER: read little, slice machine time, short messages. BUDGET 2.5 h.
+
+M1, NOW, each a merge commit named by lane and hash, in this order:
+ 1. ENG-W5E   f0c7c1936af189a595b405e5384be6ddd3c9670f  (main + ENG-LIGHT's light and mist for 5-1 and 5-2 + 5-4). By hash: never the tip of t-eng-w5e.
+ 2. ENG-SPIREFOOT aac81adbc6ee79581d049d29a62e3939037aa78f (4-9). One clash, engine.ts: ENG-W5E is writing in its REPORT.md how it resolves; both kept.
+ 3. ENG-STEPFOOT 5881719cb0a7f4ebf9a8906677d94d52b683d898 (the pace of fresh ground).
+ 4. ENG-W5D  2e2493dc2e on t-eng-w5d (5-3's feast; 5-2's dining room). Then: protoArt.ts imports drawHungSilk from hungSilk.ts and drops its own copy.
+M2, WHEN I GIVE THE HASHES: ENG-STEPFOOT's soft rock (built on 5881719cb); ENG-W5D's last 5-2 hash if it moves; ENG-LIGHT's tool and report if any.
+After each merge: `git diff --stat 88d80496d HEAD`; a file nobody above owns is a fault: tell me. Known lists may only shrink.
+
+AFTER M1 IS PUSHED (a release branch starts candidate.yml by itself, unless the head commit says [skip ci]: use [skip ci] until the freeze):
+ A. FIRST a build for me to play: `vite build` of M1 served from your tree is not reachable from mine, so just give me M1's hash the minute tsc is clean.
+ B. tsc; generalitycheck; knowncheck; artcheck and the art-use tools; paintcheck; clipcheck; roadmapcheck and timecheck (they need a full clone: `git fetch
+    --unshallow`); build and chunkcheck; registrycheck, replayAir and buildcheck for 4-9 and 5-1 to 5-4; the test files of every file the merges touched.
+ C. THE LOCK, 16 layouts, against 88d80496d: only 4-9 (platforms, spire) and 5-4 (platforms) may move. Any other stage: stop, tell me.
+    drawcheck: 4-9, 4-3, 1-1, 5-1 to 5-4, both shapes. Matt allowed the lock and drawcheck on the 5-1, 5-2 and 5-4 work at 8:39 PM ("Sure.").
+    If Claude Code refuses a command, do not try it another way: send me its words.
+ D. TIME: these machines drift, so compare two builds side by side, frame against frame, in turns (ENG-LIGHT's tool, tools/perf on t-eng-light): 5-1, 5-2,
+    5-3, 5-4 and 4-9 against 4-3 on the same build, upright and sideways; and frames over 85 ms while he is moved over the whole of 5-1 and 5-2 (bar: none).
+E. WORDS: package.json 0.10.20; whatsNew.ts, title 'Her tower, and the orchids, done properly', items:
+   'Her tower is round now, and the ledges go all the way around it.' / 'On her tower I can see where to climb next.' /
+   '5-1: the drops go down into mist, and the evening comes in slowly.' / '5-2: the chairs are proper carved chairs. Still creepy.' /
+   '5-3: jellies, cookies and cake, all baked again.' / "5-4: my next leaf glows gold." / 'World 5 runs smoother.'
+   Check each against the game's length and line rules, and that it is true on your head. Change a line only by telling me.
+FREEZE only on my word, after I have played M2 at phone size: then ONE commit without [skip ci] starts the full candidate run. NEVER dispatch deploy.yml.
+The PR is the lead's, and only after Matt himself says "push". Write PR-BODY.md: what a player gets, what else changed, what is known and left.
+CHECKPOINTS: start; M1's hash with tsc; B to D's table; M2's hash; the frozen head and its run.
