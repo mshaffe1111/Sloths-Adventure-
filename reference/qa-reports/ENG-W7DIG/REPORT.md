@@ -1,21 +1,24 @@
-# ENG-W7DIG: carved pictures that play: the three digs and the crossing (12-23)
+# ENG-W7DIG: carved pictures that play: the three digs and the two crossings (12-23)
 
 Branch t-eng-w7face, base 967e46e5. The lead has played the first two digs and put them on Matt's private page. They have played the first
 crossing too, and their three notes are in. **Matt has not played yet.** CHECKED = I ran it or looked at it.
 
 **Play it:** `python3 tools/testlink/build.py --toy dig`, then serve `tools/testlink/dist-toy-dig/` (74 files, 20 MB). Built only, not put anywhere.
+A page that opens on the crossing, for Matt: `--toy dig --first cross`, in `dist-toy-dig-cross/` (the water is not on that one).
 Walk to the big carving, stand still, and he is in. Thumb anywhere. The "•••" chip holds the pictures, stone or fireflies, sound, and the plays written down.
 
 ## Worst first
 1. **Whether any of it is fun is unknown.** Practice hands say it can be done, not that anybody wants to.
-2. **The crossing's third chip costs nothing yet.** It puts him out of the wall and his chairs stay filled. The heart it should cost is not taken: no
-   carving takes a heart, and this page has none to show.
+2. **The two crossings together are dearer than the lead wants.** The aim is about one heart for a child; by practice hands a child is put out by a third
+   chip 0.5 times on the first and 1.4 on the water. Counting the three chips for each animal he carries, not for the whole carving, makes it about
+   1.1 and slows nothing. Asked; the lead rules. No carving takes a heart yet: that belongs with the level.
 3. **On the first dig my scripted finger does badly:** one beast under a stone, then caught three times, and kindness takes the other. The practice
    hands do far better. Watch where Matt goes after the first stone.
 4. **On the second dig most practice hands go round the pair** and never settle them (ordinary and child settle two or more in 25 and 21 of 150). Allowed.
 5. **The hearts and the picture have not been seen together** sideways, where they should sit beside it.
 6. **Under the picture, upright, is a dark empty half of the screen.** Fine for the toy; the lead wants the temple's own floor and wall there.
-7. **Not in:** the crossing over water, the polite one, a tap as a tickle, level bots that can play a picture, anything for World 8's list.
+7. **Nobody has played the water crossing or the third dig.**
+8. **Not in:** a tap as a tickle, the giants looking away while he sits in the eleventh chair, level bots that can play a picture, anything for World 8's list.
 
 ## The crossing (7-3, first carving), SCOUT-W7's page square by square
 He carries one small animal at a time under four rows of giants' feet into five chairs. Feet go by whole squares; the shadow falls 0.5 s before
@@ -37,6 +40,21 @@ both ways up, 0 to 2 chips in seven of eight plays; in the eighth the third chip
 **It hands back the chairs in the order he filled them** (`squares`, the same list the digs hand back). ENG-W6MUD has the shape.
 **Mine, not the scout's:** a foot that is standing there only blocks him. It is a chip only when it comes down on him.
 
+## The crossing over the water (7-3, second carving), SCOUT-W7's page square by square
+Two rows of giants, a bank, then slabs of four, slabs of three and turtles in pairs. They carry him a square on their beat, with a ripple first. A turtle he stands
+on for 2.4 s goes under with its pair. A chip puts him back on the last bank he stood on. He stands still on a bank for 1.2 s and the giants before him stop,
+once a row for each animal. The corner chair keeps its back to him till the other four are filled. The eleventh chair is only a chair: he sits, everything
+stands still, he hops out.
+
+| Practice hands, 200 plays | sure | ordinary | child | child, Easy |
+|---|---|---|---|---|
+| typical play | 41 s | 53 s | 83 s | 83 s |
+| chips a play (at the tenth chair) | 0.6 (0.5) | 1.9 (0.8) | 5.4 (2.9) | 2.5 (1.1) |
+| put out by the third chip, a play | 0.07 | 0.34 | 1.40 | 0.52 |
+
+The scout's model said 56, 80 and 91 s and 0.2, 1.8 and 3.7 chips. Three child plays of 200 were not done in four minutes; given ten, 25 of 25 were.
+By a finger on the real page: all five, both ways up, 0 or 1 chips when it was done; one earlier play was put out once.
+
 ## The three digs, all SCOUT-W7's
 | Practice hands, 150 plays | sure | ordinary | child |
 |---|---|---|---|
@@ -56,18 +74,19 @@ on a busy machine. It answers. Whether it feels good only a hand can say.
 
 ## The frame
 One 9 by 9 board both ways up; turned mid-dig on the page, nothing restarts. He may leave and come back to a picture as he left it, and one step away is
-enough for the wall to take him again. A level's row names the rule and the material. Two rules are in (dig, cross), five pictures.
+enough for the wall to take him again. A level's row names the rule and the material. Two rules are in (dig, cross), five pictures and Easy's two.
 One switch by which a mode owns both thumbs: `InputEngine.takeThumbs(reader)` (src/game/thumbs.ts). With no owner the touch layer is as it was.
 
 ## Checks
-- `pictureDig.test.ts` 22 pass, `pictureCross.test.ts` 8 pass. Planted faults: 45. Four stayed green at first; those holes are closed and all 45 go red.
-- The lock: 100 of 100 stages unchanged (on 8a95b4269; since then only the pictures' own files, their wall piece, the toy and tests changed).
-- The 64 touch and input test files: 637 pass, 0 fail (on 31411435f; the touch files have not changed since).
-- 256 wider related files: 2,416 pass, 1 fail (on 86ff92f05): LINK-ROOM, red before I started. tsc and generalitycheck clean.
-- The game build and its size check pass (2d175afcf). The drawing check is running as this is written.
+- `pictureDig.test.ts` 22 pass, `pictureCross.test.ts` 14 pass. Planted faults: 60. Five stayed green at first: four were holes in my tests, now closed,
+  and one a line that did nothing, now gone. All go red.
+- The lock: 100 of 100 stages unchanged (on 8a95b4269; since then only the pictures' own files, their wall piece, src/game/thumbs.ts, the toy and tests changed).
+- The drawing check: PASS (on a65561712, before the crossings; no level has a carving, so it does not measure one).
+- The wider files, on 86ff92f05: 2,416 pass, 1 fail (LINK-ROOM, red before I started). All 321 related files are running again on 39fbf3fbb as this is written.
+- tsc and generalitycheck clean. The game build and its size check passed on 2d175afcf.
 
 ## Time
-11:56 AM to 1:15 PM ET. Cost is not something I can see from here.
+11:56 AM to 1:35 PM ET. Cost is not something I can see from here.
 
 Pictures: `first-stone-upright.jpg`, `first-fireflies-upright.jpg`, `first-stone-sideways.jpg`, `second-upright.jpg`, `second-sideways.jpg`,
-`crossing-upright.jpg`, `crossing-sideways.jpg`.
+`crossing-upright.jpg`, `crossing-sideways.jpg`, `water-upright.jpg`, `water-sideways.jpg`.
