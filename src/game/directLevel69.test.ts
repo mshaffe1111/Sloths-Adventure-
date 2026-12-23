@@ -14,6 +14,7 @@ import { STAGE_LINES } from './pokeyJournal.ts';
 import { DOT_LINES } from './dotLinesData.ts';
 import { stageLine } from './wayside.ts';
 import { layDirect, type Beat, type DirectLayout, type Setting } from './direct/lay.ts';
+import { readMs } from './dotGuide.ts';
 import { LEAP_69, LET_GO_69, LEVEL_69, LINE_IDS_69, LINES_69, MARKS_69, SEA } from './direct/level69.ts';
 import { validateAsJudged } from './levelCheck.ts';
 import { pickupCheck } from './petalPass.ts';
@@ -180,6 +181,10 @@ test("the letting go, 6-8's: from a blunt end to a lower hold over the gray, in 
     assert.ok(SEA - ledge.y === LET_GO_69.high && B.flags!.some((f) => f.x > ledge.x0 && f.x < ledge.x1), 'a miss puts him back on the ledge, a flag on it');
   }
   assert.ok(LET_GO_69.on.easy < LET_GO_69.on.normal);
+});
+
+test('no line is taken down before it can be read: from where it is said he may run on, at his 285 a second, for the flight and its reading time', () => {
+  for (const s of SETTINGS) for (const q of L(s).beats.flatMap((b) => b.says ?? [])) assert.ok(q.passX! - q.x >= 285 * (0.7 + readMs(q.text) / 1000), `${s} '${q.text}': ${q.passX! - q.x} px`);
 });
 
 test('flags never more than 2300 px apart, one just before the crux and three inside it; 90 to 130 petals', () => {

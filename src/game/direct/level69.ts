@@ -31,6 +31,8 @@ const line = (id: string): string => {
   if (!r?.[5]) throw new Error(`6-9: no line '${id}' in dotLinesData.ts`);
   return r[5];
 };
+/** how far he may run on before a line of eight words is taken down (px): 0.7 s for it to come, 6 s to read it, at his 285 a second (linesSaid.ts: at 900 two of three were cut) */
+const READ = 2000;
 export const LINES_69 = Object.fromEntries(Object.entries(LINE_IDS_69).map(([k, id]) => [k, line(id)])) as Record<keyof typeof LINE_IDS_69, string>;
 
 /** the water's top, its bed, the world's height */
@@ -93,7 +95,7 @@ export function build69(s: Setting): { layout: DirectLayout; marks: Marks69 } {
   // 1 UNDER THE LID: out of 6-8's sun and down, under the dark lid he saw from up there. This pool is clear already: he did that, two levels ago
   beat('1 under the lid');
   { const [a, c, d, e] = ground([330, 330], [210, 236], [200, 150], [190, 66]); petal(a[1] - 60, 330); petal(c[1] - 50, 236); petal(d[1] - 40, 150); petal(e[0] + 90, 66); }
-  b.says!.push({ x: 380, text: LINES_69.name, story: 'Pokey', passX: 1500 });
+  b.says!.push({ x: 380, text: LINES_69.name, story: 'Pokey', passX: 380 + READ });
   open('clear'); swim(x + 20, x + 520, 6, 90); root(150, 150, 24, true); shut(260);
   { const [a, c, d] = ground([200, 66], [150, 112], [160, 66]); flag(a[0] + 90, 66); petal((c[0] + c[1]) / 2, 112); petal(d[0] + 80, 66); }
 
@@ -138,7 +140,7 @@ export function build69(s: Setting): { layout: DirectLayout; marks: Marks69 } {
 
   // 6 NO LEAF AT ALL: the shy one goes first, as she did
   beat('6 no leaf at all');
-  { const [a] = ground([200, 66]); petal(a[0] + 80, 66); b.says!.push({ x: a[0] + 40, text: LINES_69.first, story: 'Flicker', passX: a[0] + 900 }); open();
+  { const [a] = ground([200, 66]); petal(a[0] + 80, 66); b.says!.push({ x: a[0] + 40, text: LINES_69.first, story: 'Flicker', passX: a[0] + 40 + READ }); open();
     const rs = [root(96, 150, 16), root(160, 120, 70), root(118, 140, 16), root(160, 120, 70), root(110, 150, 16), root(160, 120, 70)];
     const mid = (r: [number, number]) => (r[0] + r[1]) / 2, at = (r: [number, number], q: [number, number]) => (r[1] + q[0]) / 2;
     // (the spears in the gaps DOWN from a high root: he stands there and reads them. In a gap up it cannot be read: the climb is longer than the quiet)
@@ -156,7 +158,7 @@ export function build69(s: Setting): { layout: DirectLayout; marks: Marks69 } {
   // 7 THE BRIGHTEST SHAFT: the rest
   beat('7 the brightest shaft');
   { const [a] = ground([240, 66]); petal(a[0] + 60, 66); open(); const r = root(210, 170, 24, true); leaf('bright', a[1] - 80, 158, a[1] - 20, r[1] + 260, 'light'); sits('heron', r[0] + 90, 24, true); swim(a[1] + 60, r[1] + 170, 5, 170); shut(200);
-    b.says!.push({ x: a[1] - 60, text: LINES_69.shaft, story: 'Flicker', on: 'roof:open:bright', passX: x + 200 }); }
+    b.says!.push({ x: a[1] - 60, text: LINES_69.shaft, story: 'Flicker', on: 'roof:open:bright', passX: a[1] + READ }); }
   { const [a, c] = ground([190, 66], [110, 98]); flag(a[0] + 90, 66); petal(a[0] + 40, 66); petal(c[0] + 50, 98); }
 
   // 7b UNDER THE TREE: a heavy leaf, and the only way is beneath; nobody comes yet
@@ -208,9 +210,9 @@ export function build69(s: Setting): { layout: DirectLayout; marks: Marks69 } {
   beat('9 everybody');
   { const [a, c] = ground([120, 84], [180, 66]); petal(a[0] + 60, 84); open(); const p0 = x; root(84, 214, 22, true);
     leaf('great', p0 + 346, 106, p0 - 60, p0 + 930, 'stuck', { last: p0 + 150, pull: ['firefly', 'heron', 'turtle', 'calf', 'manatee'] });
-    b.says!.push({ x: p0 + 340, text: LINES_69.help, story: 'Flicker', on: 'roof:stuck', passX: p0 + 900 });
+    b.says!.push({ x: p0 + 340, text: LINES_69.help, story: 'Flicker', on: 'roof:stuck', passX: p0 + 340 + READ });
     x = p0 + 850; shut(0); }
-  { const [a] = ground([420, 66]); flag(a[0] + 100, 66); petal(a[0] + 40, 66); b.jackfruit = [{ x: a[0] + 214, floor: Y(66), way: 'down' }]; b.says!.push({ x: a[0] + 214, text: LINES_69.fruit, story: 'Pokey', on: 'jackfruit:down', passX: a[0] + 1000 }); }
+  { const [a] = ground([420, 66]); flag(a[0] + 100, 66); petal(a[0] + 40, 66); b.jackfruit = [{ x: a[0] + 214, floor: Y(66), way: 'down' }]; b.says!.push({ x: a[0] + 214, text: LINES_69.fruit, story: 'Pokey', on: 'jackfruit:down', passX: a[0] + 214 + READ }); }
 
   // 10 THE BELL: the walk to somebody's table, flat on purpose
   beat('10 the bell');
