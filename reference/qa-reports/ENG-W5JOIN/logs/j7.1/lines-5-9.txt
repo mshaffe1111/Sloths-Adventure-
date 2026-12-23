@@ -1,0 +1,27 @@
+up 8/8  read whole 2/8  (1.5 to 6.4 s)  x 330 | Her trees stop here. It's just us.
+up 8/8  read whole 8/8  (4.5 to 4.5 s)  x 2665 | Jump, jump, then hold the leaf.
+up 6/8  read whole 6/8  (0 to 4.5 s)  x 3370 | That's it? It's just a chair?
+      adult normal sideways played: dropped after 3.1 s at x 3974, up then: nothing
+      adult normal upright new: dropped after 3.1 s at x 3974, up then: nothing
+up 8/8  read whole 8/8  (4 to 6.8 s)  x 3685 | That's the hardest one.
+up 0/8  read whole 0/8  (0 to 0 s)  x 4430 on orchid:taken | No post, no door. It's back to the first one.
+      adult normal sideways played: the engine never said it
+      kid easy upright new: the engine never said it
+      kid normal upright played: the engine never said it
+      adult easy sideways new: the engine never said it
+      kid normal sideways new: the engine never said it
+      adult normal upright new: the engine never said it
+      kid easy sideways played: the engine never said it
+      adult easy upright played: the engine never said it
+up 8/8  read whole 8/8  (4 to 4 s)  x 6300 | It's been waiting a while.
+up 8/8  read whole 8/8  (5.5 to 5.5 s)  x 6600 | Don't sit. Don't eat. Hands off. No tea.
+up 0/8  read whole 0/8  (0 to 0 s)  x 6680 | And don't stop.
+      adult normal sideways played: dropped after 8.0 s at x 6750, up then: Don't sit. Don't eat. Hands off. No tea.
+      kid easy upright new: dropped after 8.0 s at x 6758, up then: Don't sit. Don't eat. Hands off. No tea.
+      kid normal upright played: dropped after 8.0 s at x 6758, up then: Don't sit. Don't eat. Hands off. No tea.
+      adult easy sideways new: dropped after 8.0 s at x 6759, up then: Don't sit. Don't eat. Hands off. No tea.
+      kid normal sideways new: dropped after 8.0 s at x 6758, up then: Don't sit. Don't eat. Hands off. No tea.
+      adult normal upright new: dropped after 8.0 s at x 6750, up then: Don't sit. Don't eat. Hands off. No tea.
+      kid easy sideways played: dropped after 8.0 s at x 6758, up then: Don't sit. Don't eat. Hands off. No tea.
+      adult easy upright played: dropped after 8.0 s at x 6759, up then: Don't sit. Don't eat. Hands off. No tea.
+EXIT 0

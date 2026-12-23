@@ -1,0 +1,32 @@
+up 0/8  read whole 0/8  (0 to 0 s)  x 40 on orchid:rested | Good thing you rested here.
+      adult normal sideways played: the engine never said it
+      kid easy upright new: the engine never said it
+      kid normal upright played: the engine never said it
+      adult easy sideways new: the engine never said it
+      kid normal sideways new: the engine never said it
+      adult normal upright new: the engine never said it
+      kid easy sideways played: the engine never said it
+      adult easy upright played: the engine never said it
+up 8/8  read whole 4/8  (3.7 to 6.2 s)  x 620 on orchid:kept | Sensible. I like sensible.
+up 0/8  read whole 0/8  (0 to 0 s)  x 620 on orchid:taken | Brave. I hate brave.
+      adult normal sideways played: the engine never said it
+      kid easy upright new: the engine never said it
+      kid normal upright played: the engine never said it
+      adult easy sideways new: the engine never said it
+      kid normal sideways new: the engine never said it
+      adult normal upright new: the engine never said it
+      kid easy sideways played: the engine never said it
+      adult easy upright played: the engine never said it
+up 8/8  read whole 0/8  (2 to 2.1 s)  x 1640 thing warmSteam | Warm steam! Open your leaf and ride it.
+up 8/8  read whole 8/8  (4.5 to 14.1 s)  x 4180 | The lid rattles first. Then whoosh.
+up 0/8  read whole 0/8  (0 to 0 s)  x 20588 on orchid:carried | They're for somebody.
+      adult normal sideways played: the engine never said it
+      kid easy upright new: the engine never said it
+      kid normal upright played: the engine never said it
+      adult easy sideways new: the engine never said it
+      kid normal sideways new: the engine never said it
+      adult normal upright new: the engine never said it
+      kid easy sideways played: the engine never said it
+      adult easy upright played: the engine never said it
+up 8/8  read whole 8/8  (6 to 15.9 s)  aside L | My aunt nested in a teapot once. Very warm.
+EXIT 0
