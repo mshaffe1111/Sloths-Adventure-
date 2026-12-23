@@ -2,7 +2,7 @@
  * OPEN WATER (openWater.ts, swim.ts SwimFeel, pieces/openWaterPiece.ts; ENG-SWIM), on the real engine and its three toys:
  *   the feel        quick, a long glide, leaps that grow, his speed kept through the splash, the same on both settings
  *   the way out     pushing at a bank always takes him up it, even with the thumb slipped down; under a root with no thumb he comes out
- *   gray and mud    gray costs a life, clear never; the mud comes slower than he swims, costs only in full gray, and is clear again after
+ *   gray and mud    gray costs a heart and the way back to his last root (Easy: only that), clear nothing; a late jump is still one; the mud comes slower than he swims, costs only in full gray, and is clear again after
  *   the fish        they follow him and leap where he leapt
  *   the leaf        never opens over a leap by itself, folded when he is wet
  *   the rows        waterFaults throws on each bad placement; the level check passes each toy, and fails one with its way out taken
@@ -22,7 +22,8 @@ import { SWIM, swimStep, type CalmPool, type SwimState } from './swim.ts';
 import { validateStage } from './levelCheck.ts';
 import { paintWater, WATER_FRAMES, type WaterFrame } from './openWaterArt.ts';
 import { setDifficulty } from './difficulty.ts';
-import { PHYS } from './physics.ts';
+import { FORGIVE, PHYS } from './physics.ts';
+import { LedgeMemory } from './fallPrice.ts';
 import type { OpenWaterPiece } from './pieces/openWaterPiece.ts';
 import { castRun } from '../../tools/inspect/castBots.ts';
 import { SWIM_SKILL } from '../../tools/inspect/swimSkill.ts';
@@ -107,32 +108,88 @@ test('the way out: pushed at a bank from the bed, thumb slipped down, he comes u
   });
 });
 
-test('gray costs a life as deadly water does, clear never; the mud costs only in full gray, and is clear again when he is back', () => {
+test('gray costs one heart and puts him back on the last root he stood on; on Easy nothing is lost; his last heart is a life; clear never costs', () => {
+  for (const setting of ['normal', 'easy'] as const) {
+    setDifficulty(setting);
+    onToy(TWO_WATERS_TOY, () => {
+      const T = twoRow(setting), r = new RealPlay(TWO_WATERS_TOY, 1), e = r.e as unknown as { lives: number };
+      // (he stands on the root past the first gray, far past the flag he would come back to with a life lost)
+      const root = T.rootB;
+      r.p.x = root[1] - 60; r.p.y = 770 - 1; r.p.grounded = false; r.p.vx = r.p.vy = 0;
+      run(r, 10, {});
+      assert.ok(r.p.grounded, `${setting}: he stands on the root`);
+      const hp = r.p.hp, lives = e.lives, sink = () => {
+        r.p.x = (T.grayA[0] + T.grayA[1]) / 2; r.p.y = TOP - 30; r.p.vx = r.p.vy = 0; r.p.grounded = false;
+        let deepest = 0, n = 0;
+        while (r.p.y > TOP - 40 && n++ < 40) { deepest = Math.max(deepest, r.p.y - TOP); r.frame({}); if (r.p.grounded || r.died) break; }
+        return deepest;
+      };
+      const deepest = sink();
+      assert.ok(deepest > 0 && deepest <= GRAY_UNDER + 32, `${setting}: it had him ${deepest} px under`);
+      assert.ok(!r.died && e.lives === lives, `${setting}: no life`);
+      assert.equal(r.p.hp, setting === 'easy' ? hp : hp - 1, `${setting}: its price`);
+      run(r, 6, {});
+      assert.ok(r.p.grounded && r.p.x > root[0] && r.p.x < root[1] && Math.abs(r.p.y - 770) < 2, `${setting}: back on the root, at ${Math.round(r.p.x)},${Math.round(r.p.y)}`);
+      if (setting === 'normal') { r.p.hp = 1; sink(); assert.ok(r.died, 'his last heart is a life'); }
+      const c = afloat(TWO_WATERS_TOY, T.first[0] + 300), was = c.p.hp;
+      run(c, 120, { down: true });
+      run(c, 60, {});
+      assert.ok(!c.died && c.p.hp === was, 'the bed of a clear water costs nothing');
+    });
+  }
+});
+
+test('the mud costs only in full gray, the same price; he is back on the last root he stood on, never on a shelf under water, and it is clear again', () => {
   setDifficulty('normal');
-  onToy(TWO_WATERS_TOY, () => {
-    const T = twoRow('normal'), r = new RealPlay(TWO_WATERS_TOY, 1);
-    r.p.x = (T.grayA[0] + T.grayA[1]) / 2; r.p.y = TOP - 60; r.p.grounded = false;
-    let deepest = 0;
-    for (let i = 0; i < 60 && !r.died; i++) { r.frame({}); deepest = r.p.y - TOP; }
-    assert.ok(r.died, 'gray costs a life');
-    assert.ok(deepest <= GRAY_UNDER + 30, `by ${deepest} px under`);
-    const c = afloat(TWO_WATERS_TOY, T.first[0] + 300);
-    run(c, 120, { down: true });
-    run(c, 60, {});
-    assert.ok(!c.died, 'the bed of a clear water costs nothing');
-  });
   onToy(MUD_TOY, () => {
-    const r = afloat(MUD_TOY, 900), w = water(r);
+    const r = afloat(MUD_TOY, 900), w = water(r), hp = r.p.hp;
     assert.equal(w.front(0), undefined, 'clear before its point');
     run(r, 20, { right: true });
     assert.ok(w.front(0) !== undefined, 'it starts as he passes it');
     // (he floats: the soft edge washes over him first, then full gray, and only that costs)
-    let washed = false, n = 0;
-    while (!r.died && n++ < 600) { r.frame({}); if (!r.died && w.front(0)! + MUD.edge > r.p.x + 30) washed = true; }
-    assert.ok(washed && r.died, 'the edge first, then the gray');
-    assert.ok(r.p.x < w.front(0)! - MUD.grace + 1, 'well inside the full gray');
-    w.respawn();
+    let washed = false, n = 0, x = 0, front = 0;
+    while (r.p.hp === hp && !r.died && n++ < 600) { x = r.p.x; front = w.front(0)!; r.frame({}); if (r.p.hp === hp && front + MUD.edge > r.p.x + 30) washed = true; }
+    assert.ok(washed && r.p.hp === hp - 1 && !r.died, 'the edge first, then the gray, one heart');
+    assert.ok(x < front - MUD.grace + 6, 'well inside the full gray');
     assert.equal(w.front(0), undefined, 'clear again');
+    assert.ok(r.p.y < TOP, `on dry wood, at ${Math.round(r.p.x)},${Math.round(r.p.y)}`);
+  });
+  // (a shelf he waded on under the water, and no other ground since: his last rest, not the shelf)
+  const st = layDirect(threadFixtureLevel(SWIM_TOY), lay(SWIM_TOY)('normal'), 'normal'), shelf = st.platforms.find((p) => p.bed)!;
+  const mem = new LedgeMemory(st.platforms);
+  mem.stand(shelf, shelf.x + 80);
+  assert.equal(mem.back(st.platforms, [], shelf.x + 200), null);
+});
+
+test('a jump a moment late is still a jump over gray: the latest one the game allows, from the lowest bank it may have, on both settings', () => {
+  for (const setting of ['normal', 'easy'] as const) {
+    setDifficulty(setting);
+    onToy(TWO_WATERS_TOY, () => {
+      const T = twoRow(setting), r = new RealPlay(TWO_WATERS_TOY, 1), hp = r.p.hp, last = Math.floor(FORGIVE[setting].coyote * 30);
+      r.p.x = T.rootD[1] - 150; r.p.y = 769; r.p.vx = r.p.vy = 0; r.p.grounded = false;
+      run(r, 8, {});
+      let off = 0;
+      for (let i = 0; i < 90 && off <= last; i++) { if (!r.p.grounded) off++; if (off < last) r.frame({ right: true }); else { r.frame({ right: true, press: true, jump: true }); break; } }
+      run(r, 8, { right: true, jump: true });
+      run(r, 30, { right: true });
+      assert.ok(r.p.hp === hp && r.p.x > T.grayC[1] - 20, `${setting}: pressed ${last} frames after the lip: hp ${r.p.hp} of ${hp}, at ${Math.round(r.p.x)}, the far root from ${T.grayC[1]}`);
+    });
+  }
+});
+
+test('6-61, a child who watches crosses it: the first-timers never once put back; the first gray is crossed by only running on', () => {
+  onToy(TWO_WATERS_TOY, () => {
+    for (const bot of ['kid', 'adult'] as const) for (const s of ['normal', 'easy'] as const) for (const seed of [1, 2, 3]) {
+      const c = castRun(bot, s, TWO_WATERS_TOY, seed, 'touch');
+      assert.ok(c.pass && !c.lives && !c.putBacks?.length, `${bot} ${s} ${seed}: ${c.end}, put back at ${c.putBacks}`);
+    }
+    for (const s of ['normal', 'easy'] as const) {
+      setDifficulty(s);
+      const T = twoRow(s), r = new RealPlay(TWO_WATERS_TOY, 1), hp = r.p.hp;
+      r.p.x = T.rootA[0] + 60; r.p.y = 729; r.p.vx = r.p.vy = 0; r.p.grounded = false;
+      for (let i = 0; i < 90 && r.p.x < T.rootB[0] + 60; i++) r.frame({ right: true });
+      assert.ok(r.p.grounded && r.p.x >= T.rootB[0] + 60 && r.p.hp === hp, `${s}: at ${Math.round(r.p.x)}, hp ${r.p.hp}`);
+    }
   });
 });
 
@@ -200,6 +257,7 @@ test('the rows: every bad placement throws, in words', () => {
     [/a wade, not a swim/, ({ L, w }) => { L.beats[0].floors![1].y = 824; w.bed = 824; }],
     [/has no bed at x/, ({ L }) => (L.beats[0].floors![1].x1 = 1200)],
     [/under 480 px wide/, ({ L, w }) => { w.x1 = 800; L.beats[0].floors![1].x1 = 800; L.beats[0].floors![2].x0 = 800; }],
+    [/bank stands 8 px over it, under 14/, ({ L }) => { L.beats[0].floors![2] = { x0: 1600, x1: 1900, y: 770 }; L.beats[0].floors!.push({ x0: 2000, x1: 2400, y: 776 }); L.beats[0].water!.push({ kind: 'gray', x0: 1900, x1: 2000, y: 784, bed: 1050 }); }],
     [/overlaps the water/, ({ L }) => L.beats[0].water!.push({ kind: 'gray', x0: 1500, x1: 1580, y: 784, bed: 1050 })],
     [/meets clear water with no root/, ({ L, w }) => { w.x1 = 1500; L.beats[0].water!.push({ kind: 'gray', x0: 1500, x1: 1600, y: 784, bed: 1050 }); }],
     [/cannot climb out onto it/, ({ w }) => (w.roots = [{ x0: 900, x1: 1100, up: 90 }])],
@@ -234,6 +292,15 @@ test('the bots pass by swimming: a child, a kid and an expert do; with the skill
     }
     SWIM_SKILL.on = false;
     try { assert.ok(!castRun('expert', 'normal', SWIM_TOY, 1).pass, 'passed with no swimming'); } finally { SWIM_SKILL.on = true; }
+  });
+});
+
+test('the bots swim on ahead of the mud after a full leap has come down in it (it hung there steering for the leap\'s end: the join, 6-62)', () => {
+  onToy(MUD_TOY, () => {
+    for (const [bot, seed] of [['kid', 1], ['kid', 2], ['expert', 1]] as const) {
+      const r = castRun(bot, 'normal', MUD_TOY, seed);
+      assert.ok(r.pass && !r.lives && !r.hits && !r.putBacks?.length, `${bot} ${seed}: ${r.end}, rescues ${r.rescues}, put back at ${r.putBacks}`);
+    }
   });
 });
 

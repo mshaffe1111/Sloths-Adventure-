@@ -25,13 +25,13 @@ water: [{ kind: 'clear', x0: 640, x1: 5400, y: TOP, bed: BED, fish: 9,
 ```ts
 water: [{ kind: 'gray', x0: 1500, x1: 1606, y: TOP, bed: BED }]
 ```
-Costs a life, as bad water does today. At least 60 px wide. The toy uses 100 to 112 px on Normal and 84 to 92 on Easy, and bots still fall in: **go no wider without the bots**. No petals under it. It may never touch clear water: put a root or ground between.
+Costs one heart and puts him back on the last root he stood on; on Easy only puts him back (ENG-W6A). You write nothing for it; `fall: 'rest'` or `'life'` on a beat changes it there. At least 60 px wide, its banks 14 px or more over it. **The first gray of a level: 62 to 66 px, a root 40 px lower on its far side** (running on lands past it), then wider, a level hop last; the toy ends at 92 px (Easy 76). Over that, run the bots with `--input touch`. No petals under it. It may never touch clear water: put a root or ground between.
 
 ## Mud
 ```ts
 mud: { from: 'left', at: 980 }   // on a clear row
 ```
-A clear pool that turns gray from one end once he passes `at`. It costs a life only where it has fully turned.
+A clear pool that turns gray from one end once he passes `at`. It costs what gray costs, only where it has fully turned.
 
 | Limit | Number |
 |---|---|
@@ -41,7 +41,7 @@ A clear pool that turns gray from one end once he passes `at`. It costs a life o
 | roots past `at` | no gap between two over 240 px, so once it is gray he can hop home |
 
 ## Lines
-`says: [{ x, text, teach: true, does: 'swim' | 'dive' | 'leap', gone: 2100 }]`: the line goes when he has done it, is never said if he already has, and goes past `gone` either way. Three are plenty.
+`says: [{ x, text, teach: true, does: 'swim' | 'dive' | 'leap', passX: 2100 }]`: the line goes when he has done it, is never said if he already has, and goes past `passX` either way. Three are plenty.
 
 ## Never
 - Never lay clear water where a child must not go in: it is always safe, and always a way on.
@@ -51,4 +51,4 @@ A clear pool that turns gray from one end once he passes `at`. It costs a life o
 - Never leave `swim` and `w6-stilt` out of `stageSheets.ts` for a real level.
 
 ## Bots
-`npx tsx tools/inspect/swimBots.ts --toy 6-60 --seeds 1-12` and `poorThumb.ts`. Both read `SWIM_TOYS`: add your layout there to run it. The level check and the route treat clear water as a floor, so a stage needs nothing more to pass them.
+`npx tsx tools/inspect/swimBots.ts --toy 6-60 --seeds 1-12 --input touch` (the phone's own thumb: `fake` makes hops no phone can) and `poorThumb.ts`. Both read `SWIM_TOYS`: add your layout there to run it. The level check and the route treat clear water as a floor, so a stage needs nothing more to pass them.

@@ -1,11 +1,13 @@
 /**
  * openWater — OPEN WATER on a stage (World 6's foundation piece, ENG-SWIM): water he meets in the open, in two kinds told apart at a glance.
  *   clear   you can see the bottom: he wades where it is shallow and swims where it is deep (swim.ts, in this row's own numbers, OPEN_FEEL)
- *   gray    flat, still, shows nothing, mirrors the trees: somebody is in it. It costs a life, as deadly water always has
+ *   gray    flat, still, shows nothing, mirrors the trees: somebody is in it. It costs a heart and puts him back on the last root he
+ *           stood on; on Easy he is only put back (GRAY_PRICE, World 5's own rule for a drop: fallPrice.ts)
  * and `mud`: a clear water that goes gray from one end to the other, slowly, once he is past a point, a way out always in reach; clear again
  * when he is back at his flag. A level lays rows (direct/lay.ts Beat.water); the floors and roots in the water are the level's own floors.
  * Rules here, drawing in openWaterArt.ts, the running piece in pieces/openWaterPiece.ts. No stage id, world number or x of its own.
  */
+import type { FallPrice } from './fallPrice.ts';
 import { PHYS } from './physics.ts';
 import { depthAt, SWIM, type CalmPool, type SwimFeel } from './swim.ts';
 import type { Platform } from './types.ts';
@@ -23,8 +25,16 @@ export const OPEN_FEEL: SwimFeel = {
 export const WATER_SHAKE = 'water:shake';
 /** wading (feet in it, too shallow to swim): his speed, a share of a run. Slow on his feet, quick in the water: that is the joke */
 export const WADE = 0.66;
-/** gray water costs what deadly water costs today, this far under its top (engine.ts: the stage's waterY + 20) */
-export const GRAY_UNDER = 20;
+/** what gray water costs where neither the level, its beat nor its world names a price for a drop (the lead, 12-23; ENG-W6A) */
+export const GRAY_PRICE: FallPrice = 'heart';
+/**
+ * gray water has him this far under its top. From a bank GRAY_LOW over it that is a fall longer than the latest press that is still a jump
+ * (physics.ts FORGIVE easy.coyote): at 20, as deadly water has it, a bank 14 px up drowned him 0.165 s after the lip, before the 0.167 s the
+ * game promises him was out (ENG-W6A: 6-61). Under a swimmer (SWIM.float, 46), so mud still has him
+ */
+export const GRAY_UNDER = 36;
+/** the least a bank stands over gray water (px) */
+export const GRAY_LOW = 14;
 
 /**
  * the mud: how it comes (px/s; Easy's share), how wide its soft edge is, and how far into full gray he is before it costs (px). Further
@@ -92,7 +102,11 @@ export function waterFaults(rows: readonly OpenWaterRow[], platforms: readonly P
     // its two banks: solid ground at each end, from its top down
     for (const [end, x] of [['left', r.x0 - 6], ['right', r.x1 + 6]] as const) {
       const met = rows.some((q) => q !== r && (end === 'left' ? Math.abs(q.x1 - r.x0) < 1 : Math.abs(q.x0 - r.x1) < 1));
-      if (!met && !solid.some((p) => p.x <= x && p.x + p.width >= x && p.y < r.y && p.y + p.height > r.y)) bad.push(`${name} has no bank at its ${end} end`);
+      const bank = solid.filter((p) => p.x <= x && p.x + p.width >= x && p.y < r.y && p.y + p.height > r.y);
+      if (!met && !bank.length) bad.push(`${name} has no bank at its ${end} end`);
+      // (ENG-W6A: a bank nearer the gray than this and a thumb a moment late has no time to jump)
+      const low = r.kind === 'gray' && bank.length ? r.y - Math.min(...bank.map((p) => p.y)) : GRAY_LOW;
+      if (low < GRAY_LOW) bad.push(`${name}: its ${end} bank stands ${low} px over it, under ${GRAY_LOW}: a jump a moment late would drown before it is one`);
     }
     if (r.kind === 'gray') {
       if (r.mud) bad.push(`${name}: mud is a clear water's`);
@@ -187,7 +201,7 @@ export function mudStep(r: OpenWaterRow, front: number, x: number, dt: number, e
   const v = (r.mud!.speed ?? MUD.speed) * (easy ? MUD.easy : 1) * (behind > MUD.far ? MUD.rush : 1);
   return dir > 0 ? Math.min(end, front + v * dt) : Math.max(end, front - v * dt);
 }
-/** does the water at x cost a life: gray, or full mud past its grace */
+/** does the water at x have him: gray, or full mud past its grace */
 export function graySwum(r: OpenWaterRow, x: number, front: number | undefined): boolean {
   if (r.kind === 'gray') return true;
   if (front === undefined || !r.mud) return false;

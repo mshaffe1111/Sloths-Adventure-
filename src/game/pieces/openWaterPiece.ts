@@ -2,7 +2,7 @@
  * pieces/openWaterPiece — OPEN WATER running on a stage (openWater.ts, ENG-SWIM; direct/lay.ts Beat.water): the water's pictures
  * (openWaterArt.ts), the mud as it comes, the rings behind each stroke, his bubbles, the drops he shakes off on the bank, how he is drawn
  * swimming (heroSwim.ts drawOpenSwim), and THE FISH: small ones that school up behind him as he swims, where he has just been, so when he
- * leaps they leap after him, one by one. The engine asks it three things: the pool at an x, whether the water there costs a life, and
+ * leaps they leap after him, one by one. The engine asks it three things: the pool at an x, whether the water there has him (gray), and
  * whether he is wading. All of it from the stage's rows; no stage id, world number or x of its own.
  */
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
@@ -92,7 +92,7 @@ export class OpenWaterPiece implements StagePiece {
     }
     return undefined;
   }
-  /** the water at x that costs a life his feet are this far down in, or none */
+  /** the gray water at x that has him, his feet this far down in it, or none (its price: engine.ts pricedFall) */
   costs(x: number, feet: number): OpenWaterRow | undefined {
     for (let i = 0; i < this.rows.length; i++) {
       const r = this.rows[i];

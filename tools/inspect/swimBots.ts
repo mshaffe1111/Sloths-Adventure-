@@ -1,7 +1,7 @@
 /**
  * THE BOTS IN OPEN WATER (ENG-SWIM: 6-60 the gift, 6-61 two waters, 6-62 mud; direct/swimHarness.ts): castBots' tier bots and first-timers
  * on the real engine, both settings, each toy found by id while the run lasts. A run PASSES when it reaches the shrine with no rescue; CLEAN
- * when it passes with no life or heart lost. One JSON line a run, a summary a bot and setting, the counts.
+ * when it passes with no life or heart lost and was never put back (gray water puts him back on his root: a drop's price, not a life). One JSON line a run, a summary a bot and setting, the counts.
  *   npx tsx tools/inspect/swimBots.ts [--seeds 1-12] [--toy 6-60] [--bots kid,adult,child,middle,expert] [--input fake|touch|pad] [--quiet]
  */
 import '../../src/game/headlessDom.ts';
@@ -16,7 +16,7 @@ const [a, b] = (arg('--seeds') ?? '1-12').split('-').map(Number);
 const seeds = Array.from({ length: (b ?? a) - a + 1 }, (_, i) => a + i);
 const only = arg('--toy')?.split(','), bots = (arg('--bots') ?? Object.keys(CAST_BOTS).join(',')).split(',');
 const input = (arg('--input') ?? 'fake') as CastInput, quiet = process.argv.includes('--quiet');
-let lines = 0, passes = 0, clean = 0;
+let lines = 0, passes = 0, clean = 0, backs = 0;
 for (const [id, lay] of SWIM_TOYS) {
   if (only && !only.includes(id)) continue;
   DIRECT_LEVELS[id] = { id, layouts: [{ normal: lay('normal'), easy: lay('easy') }] };
@@ -25,9 +25,9 @@ for (const [id, lay] of SWIM_TOYS) {
     for (const bot of bots) for (const setting of ['normal', 'easy'] as const) {
       if (!CAST_BOTS[bot]?.[setting]) continue;
       for (const seed of seeds) {
-        const r = castRun(bot, setting, id, seed, input), ok = r.pass && r.hits === 0 && r.lives === 0;
-        if (!quiet || !ok) console.log(JSON.stringify({ toy: id, bot, setting, seed, end: r.end, time: Math.round(r.time), goal: r.goal, rescues: r.rescues, turnBacks: r.turnBacks, lives: r.lives, hits: r.hits, hitBy: r.hitBy, stuck: r.stuck.slice(0, 4), at: r.rescueXs, verdict: ok ? 'CLEAN' : r.pass ? 'PASS' : 'FAIL' }));
-        lines++; if (r.pass) passes++; if (ok) clean++;
+        const r = castRun(bot, setting, id, seed, input), back = r.putBacks?.length ?? 0, ok = r.pass && r.hits === 0 && r.lives === 0 && back === 0;
+        if (!quiet || !ok) console.log(JSON.stringify({ toy: id, bot, setting, seed, end: r.end, time: Math.round(r.time), goal: r.goal, rescues: r.rescues, turnBacks: r.turnBacks, lives: r.lives, hits: r.hits, hitBy: r.hitBy, putBacks: r.putBacks ?? [], stuck: r.stuck.slice(0, 4), at: r.rescueXs, verdict: ok ? 'CLEAN' : r.pass ? 'PASS' : 'FAIL' }));
+        lines++; backs += back; if (r.pass) passes++; if (ok) clean++;
         const s = (sum[`${id} ${bot} ${setting}`] ??= { runs: 0, pass: 0, clean: 0, times: [] });
         s.runs++; if (r.pass) s.pass++; if (ok) s.clean++; s.times.push(Math.round(r.time));
       }
@@ -36,5 +36,5 @@ for (const [id, lay] of SWIM_TOYS) {
   delete DIRECT_LEVELS[id];
   for (const [k, s] of Object.entries(sum)) console.log(`${k}: ${s.pass}/${s.runs} PASS, ${s.clean}/${s.runs} CLEAN, times ${s.times.join(',')} s`);
 }
-console.log(`swimBots ${input} input, seeds ${seeds[0]}-${seeds[seeds.length - 1]}: ${passes}/${lines} PASS, ${clean}/${lines} CLEAN`);
+console.log(`swimBots ${input} input, seeds ${seeds[0]}-${seeds[seeds.length - 1]}: ${passes}/${lines} PASS, ${clean}/${lines} CLEAN, ${backs} put-backs`);
 console.log(`EXIT ${passes === lines ? 0 : 1}`);

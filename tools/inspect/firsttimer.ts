@@ -3224,8 +3224,11 @@ export class FirstTimerRun {
     return this.sim.platforms.some((q) => q.type === 'drift' && !q.broken && hopLandsOn(q, floatAt(rivers, q), p.x, p.y, dir, this.who.hold[0], this.t, this.sim.p.vx));
   }
 
-  /** water (a river or a pond, safe or not) anywhere between two x: FIX-21's read of a gap over a creek, and SKILLS.fromTakeoff's */
+  /** water (a river or a pond, safe or not) anywhere between two x: FIX-21's read of a gap over a creek, and SKILLS.fromTakeoff's.
+   *  (ENG-W6A: and gray water, open: he looked clean over a 60-112 px strip onto the root past it and walked in, the expert more often the
+   *  narrower it was; 6-61's 79 lives) */
   private wetBetween(x0: number, x1: number): boolean {
+    if (this.sim.stage.openWater?.some((w) => w.kind === 'gray' && w.x1 > Math.min(x0, x1) && w.x0 < Math.max(x0, x1))) return true;
     return ((this.sim.stage as { rivers?: Array<{ x0: number; x1: number }> }).rivers ?? []).some((rv) => rv.x1 > Math.min(x0, x1) && rv.x0 < Math.max(x0, x1));
   }
 
@@ -9222,7 +9225,8 @@ export class FirstTimerRun {
     if (!this.leaps.length) return null;
     const p = this.sim.p, L = this.leap;
     // (the leaf is his by now, taught worlds ago: no line on this stage need name it first, as leafKnown asks)
-    if (p.climbing || p.hanging || p.isVineSwinging || !this.e.skills?.has('glide')) { this.leap = null; return null; }
+    // (nor in open water: he has come down in it, and it is never `grounded`; he hung there steering for the leap's end till the mud had him, 6-62, ENG-W6A)
+    if (p.climbing || p.hanging || p.isVineSwinging || p.swim || !this.e.skills?.has('glide')) { this.leap = null; return null; }
     const on = (d: -1 | 1): Pad => (d > 0 ? { right: true } : { left: true });
     if (!p.grounded) {
       if (!L || L.at < 0) return null;

@@ -99,10 +99,15 @@ export function swimToyLayout(_setting: Setting): DirectLayout {
   };
 }
 
-/** clear, gray, clear, gray, gray. (Gray is met for the first time here: strips a short hop clears, narrower on Easy, and a wide root before
- *  each, so popping out of a swim he has room to see it) */
+/** how far the roots before the first two strips stand over the ones past them (px): a hop DOWN, so a thumb a moment late, or one that only runs on, still lands */
+const STEP_DOWN = 40;
+/**
+ * clear, gray, clear, gray, gray. GRAY IS MET FOR THE FIRST TIME HERE, one thing at a time (ENG-W6A; the first laying's 100 to 112 px level gaps
+ * cost the bots 79 lives in 108 runs): a wide root before each, room to stop, see it and hop from rest; the first strip so narrow, and down a
+ * step, that running straight on lands past it; the second wider, still down a step; the last a level hop. Narrower on Easy
+ */
 export const twoRow = (setting: Setting) => {
-  const g = setting === 'easy' ? [84, 88, 92] : [100, 106, 112];
+  const g = setting === 'easy' ? [62, 70, 76] : [66, 82, 92];
   const at = [600, 760, 290, g[0], 270, 880, 270, g[1], 260, g[2]];
   const x: number[] = [];
   at.reduce((a, w) => (x.push(a), a + w), 0);
@@ -111,16 +116,17 @@ export const twoRow = (setting: Setting) => {
 };
 export function twoWatersToyLayout(setting: Setting): DirectLayout {
   const T = twoRow(setting);
+  const high = LAND - STEP_DOWN;
   const clear = ([a, b]: readonly [number, number], fish: number, petals: Array<[number, number]>) => ({ kind: 'clear' as const, x0: a, x1: b, y: TOP, bed: T.bed, fish, petals });
   const gray = ([a, b]: readonly [number, number]) => ({ kind: 'gray' as const, x0: a, x1: b, y: TOP, bed: T.bed });
-  const ground = ([a, b]: readonly [number, number]): Floor => ({ x0: a, x1: b, y: LAND });
+  const ground = ([a, b]: readonly [number, number], y: number = LAND): Floor => ({ x0: a, x1: b, y });
   const bed = ([a, b]: readonly [number, number]): Floor => ({ x0: a, x1: b, y: T.bed });
   return {
     width: T.width, height: T.height, spawn: { x: 170, floor: LAND }, exit: { x: T.exit, floor: LAND },
     beats: [
-      { name: 'A clear', x0: 0, x1: T.rootA[1], says: [{ x: T.first[0] - 110, text: SWIM_WORDS.clear, story: 'Pokey' }], floors: [ground([0, T.first[0]]), bed(T.first), ground(T.rootA)], water: [clear(T.first, 4, curve(760, 4, 150, (u) => 6 + 110 * Math.sin(u * Math.PI)))], flags: [{ x: T.rootA[0] + 90, floor: LAND }] },
+      { name: 'A clear', x0: 0, x1: T.rootA[1], says: [{ x: T.first[0] - 110, text: SWIM_WORDS.clear, story: 'Pokey' }], floors: [ground([0, T.first[0]]), bed(T.first), ground(T.rootA, high)], water: [clear(T.first, 4, curve(760, 4, 150, (u) => 6 + 110 * Math.sin(u * Math.PI)))], flags: [{ x: T.rootA[0] + 90, floor: high }] },
       { name: 'B gray', x0: T.rootA[1], x1: T.rootB[1], says: [{ x: T.rootA[0] + 30, text: SWIM_WORDS.gray, teach: true, warn: true }], floors: [ground(T.rootB)], water: [gray(T.grayA)] },
-      { name: 'C clear again', x0: T.second[0], x1: T.rootC[1], floors: [bed(T.second), ground(T.rootC)], water: [clear(T.second, 4, curve(T.second[0] + 130, 4, 160, (u) => 20 - 150 * Math.sin(u * Math.PI)))], flags: [{ x: T.rootC[0] + 80, floor: LAND }] },
+      { name: 'C clear again', x0: T.second[0], x1: T.rootC[1], floors: [bed(T.second), ground(T.rootC, high)], water: [clear(T.second, 4, curve(T.second[0] + 130, 4, 160, (u) => 20 - 150 * Math.sin(u * Math.PI)))], flags: [{ x: T.rootC[0] + 80, floor: high }] },
       { name: 'D gray, twice', x0: T.rootC[1], x1: T.width, floors: [ground(T.rootD), ground([T.grayC[1], T.width])], water: [gray(T.grayB), gray(T.grayC)] },
     ],
   };

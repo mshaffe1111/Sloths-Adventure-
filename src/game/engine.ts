@@ -3721,13 +3721,13 @@ export class GameEngine {
         sound.playSplash(1);
       }
       if (this.splashedIn && (p.grounded || p.climbing || p.y < this.splashedIn.y - 30)) this.splashedIn = null;
-      // (ENG-SWIM: gray water, or a clear one the mud has turned: what deadly water costs)
+      // (ENG-SWIM, ENG-W6A: gray water, or a clear one the mud has turned: a drop with a price like any other, openWater.ts GRAY_PRICE)
       const gray = this.isGameOver ? undefined : this.openW?.costs(p.x, p.y);
       if (gray) {
         this.spawnWaterSplash(p.x, gray.y);
         sound.playSplash(0);
         this.addFloatingText('SPLASH!', p.x, gray.y - 40, '#7dd3fc');
-        this.loseLife('water');
+        if (!this.pricedFall('water')) this.loseLife('water');
       }
       // Pits and water: falling below the surface costs a life (Mario-style)
       const waterY = this.currentStage.waterY;
