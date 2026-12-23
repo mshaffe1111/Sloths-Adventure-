@@ -91,7 +91,7 @@ export class SleepPiece implements StagePiece {
     this.missed = rows.map(() => null);
     this.learnt = rows.map(() => 0);
     this.rounds = rows.map((l) => (l.friend ? newRound(l.friend) : null));
-    if (rows.some((l) => l.friend)) warmDot();
+    if (rows.some((l) => l.friend || l.walk?.talk)) warmDot();
     const open = rows.findIndex((l) => l.opens);
     if (open >= 0) this.gripped = { row: open, t: 0, bend: 0 };
   }
@@ -133,7 +133,10 @@ export class SleepPiece implements StagePiece {
     });
     // (at the end he stands and looks: no yawn, no wave)
     if (this.closing) { p.idleBy = { clip: null, at: 0 }; p.sleepy = undefined; } else if (!mine && p.idleBy) { p.idleBy = undefined; p.sleepy = undefined; }
-    this.rows.forEach((l, i) => { if (this.rounds[i]) this.friend(i, dt, host); });
+    this.rows.forEach((l, i) => {
+      if (Math.abs(p.x - l.x) < 500 && Math.abs(p.y - l.floor) < 400) this.met[i] = true;
+      if (this.rounds[i] && this.met[i]) this.friend(i, dt, host);
+    });
     // (no shadow on lights, nor under one who hangs over a drop)
     const lit = !!this.gripped || this.walks.some(Boolean);
     if (lit !== this.shadeless) { this.shadeless = lit; p.noShadow = lit || undefined; }
@@ -162,8 +165,6 @@ export class SleepPiece implements StagePiece {
   /** Dot on her round: she comes, and wakes him if he sleeps where she can see him */
   private friend(i: number, dt: number, host: PieceHost) {
     const l = this.rows[i], q = this.rounds[i]!, r = this.runs[i], w = this.walks[i], p = host.player, d = this.dropSide(l), far = l.gap ? (d > 0 ? Math.max(...l.gap) : Math.min(...l.gap)) : l.light!.x;
-    if (Math.abs(p.x - l.x) < 500 && Math.abs(p.y - l.floor) < 400) this.met[i] = true;
-    if (!this.met[i]) return;
     const events = stepRound(q, l.friend!, dt, {
       easy: host.easy, holds: this.gripped?.row === i && r.phase === 'awake' ? this.gripped.t : -1, nods: (r.phase === 'awake' && r.count > SLEEP.eyes) || r.phase === 'asleep',
       walks: w && (w.phase === 'walk' || w.phase === 'look') && w.air < 0 ? w.s / l.road!.len : -1, over: r.phase === 'awake' && !w && p.grounded && (p.x - far) * d > 0, far, x: p.x, y: p.y,
@@ -292,7 +293,8 @@ export class SleepPiece implements StagePiece {
   }
   dotOut(): boolean {
     // (from the moment he comes to that flower until he is over: before and after she is with him as ever)
-    return this.rounds.some((q, i) => !!q && q.phase !== 'done' && this.runs[i].slept === 0 && this.met[i]);
+    // (and where she sits on a limb by a road, listening for him: until he wakes at its end)
+    return this.rounds.some((q, i) => !!q && q.phase !== 'done' && this.runs[i].slept === 0 && this.met[i]) || this.rows.some((l, i) => !!l.walk?.talk && this.met[i] && this.runs[i].slept === 0);
   }
   private whole(l: BloomLaid): boolean {
     const xs = l.road!.pts.map((q) => q.x);

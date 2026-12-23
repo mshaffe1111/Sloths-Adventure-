@@ -1,10 +1,45 @@
 /** the road he walks asleep (sleepWalk.ts), drawn: fireflies that make room for his feet, none where a hole is; GRAY STAND-IN */
+import { drawDotFrame } from '../dotSprite.ts';
 import { onRoad, sagAt, WALK, type Road, type WalkRow, type WalkRun } from '../sleepWalk.ts';
 
+/** the tall tree in the colours of the two skies, drawn once for each and stamped: STILL A STAND-IN (its painting is on the lead's list) */
+const trees = new Map<string, HTMLCanvasElement>();
+function paintedTree(ctx: CanvasRenderingContext2D, r: NonNullable<WalkRow['round']>, foot: number, dream: boolean) {
+  const W = 760, up = 300, H = foot - r.top + up, key = `${dream} ${r.w} ${H}`, K = 1.5;
+  let cv = trees.get(key);
+  if (!cv) {
+    cv = document.createElement('canvas');
+    cv.width = W * K; cv.height = H * K;
+    const c = cv.getContext('2d')!, X = W / 2, w = r.w, T = up, [dark, mid, lit, deep, leaf, rim] = dream ? ['#122441', '#1c3558', '#2a4d78', '#14294a', '#1e3d63', '#2f5a84'] : ['#2a1c38', '#46304f', '#6d4660', '#2b2140', '#3b2c50', '#6a4866'];
+    c.scale(K, K);
+    const g = c.createLinearGradient(X - w / 2, 0, X + w / 2, 0);
+    g.addColorStop(0, dark); g.addColorStop(0.5, mid); g.addColorStop(0.82, lit); g.addColorStop(1, mid);
+    c.fillStyle = g;
+    c.beginPath(); c.moveTo(X - w * 0.95, H); c.quadraticCurveTo(X - w * 0.5, H - 60, X - w * 0.47, H - 220); c.bezierCurveTo(X - w * 0.36, H - 420, X - w * 0.46, T + 120, X - w * 0.5, T - 20);
+    c.lineTo(X + w * 0.5, T - 20); c.bezierCurveTo(X + w * 0.4, T + 140, X + w * 0.42, H - 400, X + w * 0.47, H - 220); c.quadraticCurveTo(X + w * 0.52, H - 70, X + w * 0.95, H); c.fill();
+    // (the bark: long uneven furrows, and roots at its foot)
+    c.lineCap = 'round';
+    for (let k = 0; k < 26; k++) {
+      const u = own(k, 21) - 0.5, y0 = T + own(k, 22) * (H - T - 160), len = 60 + own(k, 23) * 170;
+      c.strokeStyle = own(k, 24) > 0.4 ? dark : lit; c.globalAlpha = 0.28 + 0.3 * own(k, 25); c.lineWidth = 1.5 + 3 * own(k, 26);
+      c.beginPath(); c.moveTo(X + u * w * 0.82, y0); c.quadraticCurveTo(X + u * w * 0.7 + 8, y0 + len / 2, X + u * w * 0.84, y0 + len); c.stroke();
+    }
+    c.globalAlpha = 1;
+    // (the crown: clumps, the ones behind dark, each lit from the side the light is on)
+    for (const [n, tone, off] of [[26, deep, 0], [30, leaf, 14], [16, rim, 26]] as const) for (let k = 0; k < n; k++) {
+      const a = own(k + n, 31) * Math.PI * 2, d = Math.sqrt(own(k + n, 32)), x = X + Math.cos(a) * d * 285, y = T - 92 + Math.sin(a) * d * 128 - off * 1.6, s = (42 + 44 * own(k + n, 33)) * (off ? 0.8 : 1.1) * (off > 20 ? 0.55 : 1);
+      c.fillStyle = tone; c.globalAlpha = off > 20 ? 0.5 : 0.96;
+      c.beginPath(); for (let j = 0; j < 9; j++) { const b = (j / 9) * Math.PI * 2; c.moveTo(x + Math.cos(b) * s * 0.72 + s * 0.4, y + Math.sin(b) * s * 0.46); c.arc(x + Math.cos(b) * s * 0.72, y + Math.sin(b) * s * 0.46, s * 0.4, 0, Math.PI * 2); } c.rect(x - s * 0.55, y - s * 0.35, s * 1.1, s * 0.7); c.fill();
+    }
+    trees.set(key, cv);
+  }
+  ctx.drawImage(cv, r.x - W / 2, r.top - up, W, H);
+}
 /** what the road winds round, always BEHIND it, its crown running out of the top of the picture; and the two on their limb. GRAY STAND-IN */
 export function drawRound(ctx: CanvasRenderingContext2D, l: WalkRow, dream: boolean, t: number) {
-  const r = l.round, bark = dream ? '#2c4f7e' : '#43434d', edge = dream ? '#234168' : '#3a3a43', leaf = dream ? '#28527f' : '#3e3e48';
-  if (r) {
+  const r = l.round, bark = dream ? '#2c4f7e' : '#43434d', edge = dream ? '#234168' : r?.paint ? '#38274a' : '#3a3a43', leaf = dream ? '#28527f' : '#3e3e48';
+  if (r?.paint) paintedTree(ctx, r, l.soft + 10, dream);
+  else if (r) {
     const foot = l.soft + 10;
     ctx.fillStyle = bark;
     ctx.beginPath(); ctx.moveTo(r.x - r.w * 0.8, foot); ctx.quadraticCurveTo(r.x - r.w / 2, foot - 90, r.x - r.w / 2, foot - 220); ctx.lineTo(r.x - r.w * 0.42, r.top); ctx.lineTo(r.x + r.w * 0.42, r.top);
@@ -18,13 +53,17 @@ export function drawRound(ctx: CanvasRenderingContext2D, l: WalkRow, dream: bool
   if (!q) return;
   ctx.fillStyle = edge;
   ctx.beginPath(); ctx.roundRect(q.x - 26, q.y, 170, 11, 5); ctx.fill();
-  ctx.save(); ctx.translate(q.x * 2, 0); ctx.scale(-1, 1); // (she looks at the road)
+  // (Dot herself, wings folded, looking at the road; a small round bird until her picture is in)
+  const she = drawDotFrame(ctx, 'perch', q.x, q.y - 21, 0.5, -1);
+  if (!she) {
+  ctx.save(); ctx.translate(q.x * 2, 0); ctx.scale(-1, 1);
   // (a small round bird, and one light beside her)
   ctx.fillStyle = '#7fb59a'; ctx.beginPath(); ctx.ellipse(q.x, q.y - 13, 12, 14, 0, 0, Math.PI * 2); ctx.fill();
   ctx.beginPath(); ctx.arc(q.x + 6, q.y - 28 + Math.sin(t * 9) * 0.8, 8, 0, Math.PI * 2); ctx.fill();
   ctx.strokeStyle = '#33483f'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(q.x + 13, q.y - 28); ctx.lineTo(q.x + 25, q.y - 30); ctx.stroke();
   ctx.fillStyle = '#1b2420'; ctx.beginPath(); ctx.arc(q.x + 8, q.y - 30, 1.8, 0, Math.PI * 2); ctx.fill();
   ctx.restore();
+  }
   ctx.fillStyle = 'rgba(255, 226, 130, 0.25)'; ctx.beginPath(); ctx.arc(q.x + 44, q.y - 16, 15, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = '#ffeaa0'; ctx.beginPath(); ctx.arc(q.x + 44, q.y - 16, 4.5, 0, Math.PI * 2); ctx.fill();
 }

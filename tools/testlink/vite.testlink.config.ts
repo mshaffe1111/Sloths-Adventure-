@@ -60,9 +60,11 @@ const artImports: Plugin = {
 
 // a TOY's own page (build.py --toy faces): the same build with the toy in place of the whole app, into a folder of its own
 const TOY = process.env.TOY ?? '';
-const TOY_APP: Record<string, string> = { faces: 'src/toy/FaceToyApp.tsx', dig: 'src/toy/DigToyApp.tsx', sleep: 'src/toy/SleepToyApp.tsx', walk: 'src/toy/WalkToyApp.tsx', first: 'src/toy/FirstToyApp.tsx' };
+const TOY_APP: Record<string, string> = { faces: 'src/toy/FaceToyApp.tsx', dig: 'src/toy/DigToyApp.tsx', sleep: 'src/toy/SleepToyApp.tsx', walk: 'src/toy/WalkToyApp.tsx', first: 'src/toy/FirstToyApp.tsx', evening: 'src/toy/EveningToyApp.tsx' };
 if (TOY && !TOY_APP[TOY]) throw new Error(`no toy '${TOY}' (${Object.keys(TOY_APP).join(', ')})`);
 const TOY_KEEPS = /\/src\/assets\/(hero|sfx|sfxrec|fonts)\/|\/title\/slab\.webp$/;
+/** a toy in its world's paint keeps that world's pictures too */
+const TOY_PAINT: Record<string, RegExp> = { evening: /\/src\/assets\/(backdrops\/w8|kits\/w8|ground\/w8|characters\/dot-|flora\/|proto\/|pickups\/|bosses\/boss-fx|props\/(dress|stage-art|w8|gates\/w8))/ };
 const CLEAR_PIXEL = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGBgAAAABQABpfZFQAAAAABJRU5ErkJggg==';
 const toyApp: Plugin = {
   name: 'testlink-toy',
@@ -74,7 +76,7 @@ const toyApp: Plugin = {
   //  sound empty, so the page is a small download on a phone and not the whole game's 187 MB)
   load(id) {
     const f = id.split('?')[0];
-    if (!TOY || !f.includes('/src/assets/') || TOY_KEEPS.test(f)) return null;
+    if (!TOY || !f.includes('/src/assets/') || TOY_KEEPS.test(f) || TOY_PAINT[TOY]?.test(f)) return null;
     if (/\.(webp|png)$/.test(f)) return `export default ${JSON.stringify(CLEAR_PIXEL)};`;
     return /\.(mp3|webm)$/.test(f) ? 'export default "data:audio/mpeg;base64,";' : null;
   },

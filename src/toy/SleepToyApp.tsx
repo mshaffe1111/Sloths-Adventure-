@@ -17,6 +17,7 @@ import { threadFixtureLevel } from '../game/threadFixtureStage.ts';
 import { SLEEP_START, SLEEP_TRY, setRestToSleep, trySleep } from '../game/sleepBloom.ts';
 import { SleepWatch } from '../game/sleepWatch.ts';
 import { sound } from '../game/audio.ts';
+import { READY_MS, readyBuiltStage } from '../game/stageReady.ts';
 import type { SleepPiece } from '../game/pieces/sleepPiece.ts';
 import type { PlayerState } from '../game/types.ts';
 
@@ -31,7 +32,7 @@ const load = (): Kept[] => { try { return JSON.parse(localStorage.getItem(KEY) ?
 const text = (k: Kept, i: number) => `PLAY ${i + 1}, ${k.when}, ${k.pick.setting === 'easy' ? 'Easy' : 'Normal'}, asleep after ${k.pick.seconds} s${k.pick.rest ? ', a resting thumb counts' : ''}, sound ${k.sound ? 'on' : 'off'}\n${k.lines.join('\n')}`;
 
 /** which row the page plays, and what it says at the start (toy/WalkToyApp.tsx plays the sleepwalk's) */
-export interface Row { id: string; lay: typeof sleepToyLayout; start: string }
+export interface Row { id: string; lay: typeof sleepToyLayout; start: string; /** in its world's paint (its pictures are waited for) */ paint?: true }
 export default function App() { return <SleepPage row={{ id: SLEEP_TOY, lay: sleepToyLayout, start: START }} />; }
 
 export function SleepPage({ row }: { row: Row }) {
@@ -43,6 +44,7 @@ export function SleepPage({ row }: { row: Row }) {
   const now = React.useRef(pick);
   const [open, setOpen] = React.useState(false);
   const [done, setDone] = React.useState(false);
+  const [cover, setCover] = React.useState(false);
   const [line, setLine] = React.useState('');
   const [log, setLog] = React.useState(false);
   const [plays, setPlays] = React.useState<Kept[]>(load);
@@ -85,7 +87,11 @@ export function SleepPage({ row }: { row: Row }) {
       },
     } as unknown as ConstructorParameters<typeof GameEngine>[3]);
     engine.current = e;
-    startLoaded(e, false);
+    if (!row.paint) return startLoaded(e, false);
+    // (in its world's paint: its pictures in and cut under a dark cover first, as a stage is under its card in the game)
+    setCover(true);
+    const go = () => { if (engine.current !== e) return; setCover(false); startLoaded(e, false); };
+    void readyBuiltStage(threadFixtureLevel(row.id), e, canvas.current, () => engine.current !== e, performance.now() + READY_MS).then(go, go);
   }, [input, keep, row]);
 
   React.useEffect(() => {
@@ -111,6 +117,7 @@ export function SleepPage({ row }: { row: Row }) {
       <canvas ref={canvas} className="ft-canvas" />
       {!done && <ControlSwitch inputEngine={input} world={8} />}
       <button type="button" className="ft-chip" aria-label="Switch" aria-expanded={open} onClick={() => setOpen(!open)}>•••</button>
+      {cover && <div style={{ position: 'fixed', inset: 0, background: '#0b0d1a' }} aria-label="Getting ready" />}
       {line && !done && !log && <p className="ft-line">{line}</p>}
       {open && (
         <div className="ft-card ft-pick" role="dialog" aria-label="How long until he is asleep">

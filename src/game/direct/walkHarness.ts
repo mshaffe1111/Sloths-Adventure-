@@ -95,3 +95,37 @@ export function roundToyLayout(_s: Setting): DirectLayout {
   };
 }
 export const roundSkiesToyLayout = (s: Setting): DirectLayout => { const { gray: _g, ...L } = roundToyLayout(s); return { ...L, skies: ['w8sunset', 'w8night'] }; };
+
+/**
+ * THE EVENING: the four sleeps of 8-1 one after another, to be played straight through (`?fixture=evening`, in World 8's paint, and the page of build.py --toy evening): it happens to him, he
+ * lets go himself, Dot's round, the tall tree and the end. Between them only floor: the level's own beats 2, 4 and 6 are not here.
+ */
+export const EVENING_TOY = '8-91';
+const E = { gap3: 5000, far3: 5850, tree: 6060, width: 7560 } as const;
+export function eveningToyLayout(s: Setting): DirectLayout {
+  const first = firstToyLayout(s), round = roundToyLayout(s).beats[0].nightBlooms![0], tree = walkToyLayout(s), t = tree.beats[0], by = E.gap3 - Q.edge, D = E.tree;
+  const row = t.nightBlooms![0], walk = row.walk!, on = (x: number) => x + D;
+  return {
+    width: E.width, height: 1700, spawn: first.spawn, exit: { x: on(T.x1), floor: F }, endsSelf: true, skies: ['w8sunset', 'w8night'],
+    beats: [
+      first.beats[0],
+      { ...first.beats[1] },
+      { ...first.beats[2], x1: K.far2, floors: under(K.edge2, K.far2) },
+      {
+        name: "Dot's round", x0: K.far2, x1: E.far3, floors: [solid(K.far2, E.gap3, F), ...under(E.gap3, E.far3), { x0: Q.perch[0] + by, x1: Q.perch[1] + by, y: F - Q.up, thin: 20, style: 'moss_stone' }],
+        nightBlooms: [{
+          ...round, x: round.x + by, gap: [E.gap3, E.far3], light: { x: E.far3 + 22, y: F - 96 }, friend: { ...round.friend!, perch: { x: round.friend!.perch.x + by, y: round.friend!.perch.y }, out: { x: round.friend!.out.x + by, y: round.friend!.out.y } },
+          walk: { soft: F + K.soft, storeys: [{ x0: E.gap3 + 36, x1: E.far3 + 60, y: F }] },
+        }],
+      },
+      {
+        name: 'the tall tree', x0: E.far3, x1: E.width,
+        floors: [solid(E.far3, on(T.edge), F), ...t.floors!.slice(1).map((f) => ({ ...f, x0: on(f.x0), x1: f.x1 === T.width ? E.width : on(f.x1) }))],
+        nightBlooms: [{
+          ...row, x: on(T.edge - 20), grip: true, gap: [on(T.edge), on(T.far)], light: { x: on(row.light!.x), y: row.light!.y },
+          walk: { ...walk, round: { ...walk.round!, x: on(walk.round!.x), paint: true }, talk: { x: on(walk.talk!.x), y: walk.talk!.y }, storeys: walk.storeys.map((q, k) => ({ ...q, x0: k ? on(q.x0) : on(T.edge + 36), x1: on(q.x1), holes: q.holes?.map((h) => ({ ...h, x: on(h.x) })) })) },
+        }],
+      },
+    ],
+  };
+}

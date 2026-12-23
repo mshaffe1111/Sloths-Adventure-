@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { chairToy } from './direct/chairsToy.ts';
 import { layDirect, type DirectLayout, type Setting } from './direct/lay.ts';
-import { ROUND_ROW as Q, ROUND_TOY, roundToyLayout } from './direct/walkHarness.ts';
+import { EVENING_TOY, eveningToyLayout, ROUND_ROW as Q, ROUND_TOY, roundToyLayout } from './direct/walkHarness.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { ROUND } from './dotRound.ts';
 import { emptyGuideView, type GuideView } from './dotGuideView.ts';
@@ -89,4 +89,13 @@ test('a round nobody could make is not laid', () => {
   const L = (gone: number): DirectLayout => { const q = roundToyLayout('normal'); q.beats[0].nightBlooms![0].friend!.gone = gone; return q; };
   assert.throws(() => layDirect(threadFixtureLevel(ROUND_TOY), L(13), 'normal'), /she is gone 12\.7 s and he needs 1\d\.\d: 0\.\d to spare, under 3/);
   assert.doesNotThrow(() => layDirect(threadFixtureLevel(ROUND_TOY), L(17), 'normal'));
+});
+
+test('the evening, the four sleeps one after another: every flower and every road stands, on both settings, and it ends by itself', () => {
+  for (const s of ['normal', 'easy'] as const) {
+    const L = eveningToyLayout(s), rows = layDirect(threadFixtureLevel(EVENING_TOY), L, s).nightBlooms!;
+    assert.equal(rows.length, 4); assert.ok(rows.every((q) => q.grip && q.road)); assert.deepEqual(rows.map((q) => q.road!.holes.length), [0, 3, 0, 5]);
+    for (const [i, q] of rows.entries()) { const [a, z] = [Math.min(...q.gap!), Math.max(...q.gap!)]; assert.ok(q.road!.pts[0].x > a && q.x < a, `row ${i} begins over its gap`); if (i < 3) assert.ok(q.road!.pts.at(-1)!.x > z + 20, `row ${i} ends on the far side`); }
+    assert.ok(L.endsSelf && rows[3].walk!.stays);
+  }
 });

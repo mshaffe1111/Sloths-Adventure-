@@ -17,7 +17,7 @@ export interface WalkRow {
   /** holes he marks time at on Normal, from the first (and at every one up to one he has missed: nobody sleeps the same road three times for one hole) */
   waits?: number;
   /** GRAY STAND-IN for what it winds round: a trunk this wide, to this top; and two who talk on a limb by it (their feet) */
-  round?: { x: number; w: number; top: number };
+  round?: { x: number; w: number; top: number; /** in the evening's and the night's colours, for a row in paint */ paint?: true };
   talk?: { x: number; y: number };
   /** he wakes and what he saw asleep stays (the night has come) */
   stays?: true;
