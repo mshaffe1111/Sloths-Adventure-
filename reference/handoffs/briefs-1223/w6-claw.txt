@@ -1,0 +1,18 @@
+WORLD 6, PIECE 4: THE CLAW. Engine line, Opus 5.6 high, tag engine. Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Your own branch, new, t-eng-w6claw; push nowhere else.
+Every time from `TZ=America/New_York date '+%-I:%M %p'`; every hash pasted; every commit [skip ci]. ReadNotifications between jobs. Push within 30 minutes.
+BASE: ENG-W5JOIN's newest join (t-eng-w5join) with t-eng-w6a's code head 04b98392941d6fff53b78882af209c56d79bb786 merged on top. If they do not merge clean, stop and say so.
+READ: reference/design/v2/w6-plan.md on claude/practical-hopper-ddpvwh (rulings 2 to 6; 6-2, 6-8 and 6-9 whole; the piece table). reference/RULES.md and cards/engine.md on ccr-30301e37-pzupmq.
+
+WHAT IT IS. A sloth is as happy under a branch as on it. Four moves, on roots a level MARKS in its data (never on every floor):
+  1. ROLL UNDER: standing on a marked root, hold down: he goes round to its underside and hangs. ROLL UP: flick up, he is back on top, at the same x.
+  2. ROUND: a round root or a root's end: creeping past the end takes him up or down its side and on, one move, no gap in it.
+  3. CATCH: falling or gliding past a marked root's underside, or its end, he takes hold. A glide closes its leaf. Never against his wish: a player who holds away is not caught.
+  4. UNDER TO UNDER: letting go of one and catching the next.
+Straight up or down on a vine always climbs (STAGE-RULES): nothing here may change that, nor any gesture of a live level. Say in your first message which touch gestures exist now for hang, creep and drop, and what "hold down" does today on a floor:
+if it clashes, propose, do not choose.
+HAVE, read first: direct/lay.ts Root (hang and creep), rope.ts, engine.ts updateRope and the catch out of a glide (about lines 2219 and 2610; P2 and P3 read it, nobody tried it), physics.ts canGrabSwing.
+WHAT A LEVEL WRITES: one row on a root: may he roll, may he catch, round at which end. The marked root LOOKS different from bare wood by shape: claw-worn, pale (ruling 5). Code-drawn stand-in.
+PROOF: a toy stage with all four over clear water, then over gray; bots that must use each; the shared hand (3816c9b69) with its misses for a sure, an ordinary and a child hand on each move; planted faults that go red;
+stills in both shapes you looked at; upright, he and the next hold are both in view; drawcheck; the lock (no live stage moves); tsc; generality. Slow runs split, never fewer checks.
+REPORT: reference/qa-reports/ENG-W6CLAW/REPORT.md, worst first, CHECKED or REPORTED. A message to me at the end of each move: hash, still, what a level writes.
+CLOCK: the gestures' message in 25 minutes; moves 1 and 2 in two hours. YOU ALSO HOLD NOTHING ELSE of World 6. A real red of release B goes before this.

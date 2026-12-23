@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Wed 12-23, 9:50 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Wed 12-23, 10:02 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead's branch is `claude/practical-hopper-ddpvwh` (this session can push only there). Helpers read RULES.md, the cards and the methods from
@@ -107,6 +107,8 @@ has gone through it at phone size, start to finish, both shapes, AND Matt has se
   5-9 de5b7e9df: Easy's petals hold (child 12 / 14 / 4 in 100), crux keeps its own door, thrown-out test on every room: REPORTED. THE LEAD PLAYED IT 9:50 (Normal 125 s, Easy 173 s, both shapes, no heart lost): accepted by eye; back: Easy's hearts hang on the doors, Easy stands 11 to 13 s in the last room (part of it the bots' habit). ENG-W5T: 5-8's card off the lily and the flower, 10:45.
   NEW CHECK: DIRECT-58 compares live 5-1 to 5-4 and 4-9 with the join, every difference listed; the lead reads the list before release. ENG-W5D cd03e2753: the false-ground tool now looks from play's own view; next also from the air and the vine. World 5's floors are being re-read; the old zeros stay UNPROVEN.
   AFTER THIS RELEASE: 5-4 may have two false banks (x 13,230 and 15,749, live, being read).
+- **9:56 AM: MATT GAVE HIS WORLD 6 MAINS** (`design/v2/w6-choice/matt-picks.txt`). THE PLAN IS WRITTEN: `design/v2/w6-plan.md` (main + best of the other two, rulings, 16 pieces in order, 3 of them BUILT). First pieces out: THE V (ENG-W6A, briefs-1223/w6-v.txt), THE CLAW (ENG-STEPFOOT, w6-claw.txt). 6-1 can start first.
+  10:02: 5-6's cold read (ENG-STEPFOOT, stills opened): the last two butlers catch him from behind: DIRECT-56 cures it before its hash, with three of Dot's lines; the bank cut at x 9,590 to ENG-LIGHT. 5-5's pots now under 5 s for a sure hand (c3e4c9b4d). 5-8's card cured (ENG-W5T 5b4055b93, ACCEPTED). w5MoonStamp red explained: the old "three pools" test.
 
 ## Lanes (all on Opus 5.6; all running from 6:26 AM 12-23 but the resting ones)
 DIRECT-55 session_01FhBbYMTA8EL4Qp4ya7AH7K | DIRECT-56 session_01FhBbYKFw9T7FoCtTwYtyMt | DIRECT-57 session_01FhBbYNQ57hHgAAczi5PGfS | DIRECT-58 session_01FhBbYM5cpzCauXkxtV3aSX |

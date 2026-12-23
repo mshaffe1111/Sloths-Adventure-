@@ -1,0 +1,18 @@
+WORLD 6, PIECE 5: THE V (the Marsh Reaver under the water). Engine line, Opus 5.6 high, tag engine. Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Branch t-eng-w6a goes on; push nowhere else.
+READ: reference/design/v2/w6-plan.md on claude/practical-hopper-ddpvwh: rulings 1 to 6; 6-2 whole; the V's lines in 6-3, 6-6 and 6-9; the piece table. It is Matt's own choice for 6-2: "Feed him or hang".
+
+WHAT IT IS. Somebody big strolls along under the gray, and is very polite about it. You never see him: a V on the water, a cough, bubbles, a spear.
+  1. STROLL: the V keeps step under Pokey inside a stretch the level gives; stops when he stops; a beat behind, slow to turn. It can be led.
+  2. POKE: where he stands or hangs within reach: rings a second (your own ringsUp), then the spear straight up, down again, a pause. Reach is one height over the water, the same for the whole stretch, and the bark shows it (wet and
+     barnacled below, dry above; stand-in drawing). One poke at a time; "cross" (a level's word) makes it two in a row, 1.2 s apart (Easy: never cross).
+  3. THICK or DRY under his feet: over a mud half, the spear comes up at the empty end nearest him, and cannot reach him.
+  4. FEED: a fruit knocked into the gray (w4Play.ts FruitTree) and the V hurries to it, eats (bubbles, fish bones, a burp) for a time the level gives, then comes back. The burp is the sign.
+  5. AN INCH SHORT: hanging and STILL, his toes tuck up and the spear stops just under them. Creeping, it reaches him. This is the level's best joke and its rule: it must read at a glance, both shapes.
+  6. LIGHT: he never enters lit water; he paces its edge.
+  Also, small, for 6-3: he may poke a named thing that is not Pokey, and give up.
+A hit costs what gray costs. It is never a clock: Pokey may stand on dry bark for ever.
+WHAT A LEVEL WRITES: one row: the stretch, reach, eating time, cross from where to where. Words, coughs and pictures by name.
+PROOF: a toy stage with 1 to 6 in 6-2's order (safe root first); bots that must read him (skill off, they fail); the shared hand's misses; planted faults red; stills both shapes, him and the rings and the safe place in one 440 by 450
+box; drawcheck; lock; tsc; generality. When this is home, piece 7 of the table (water to a mark) is next: brief follows.
+The catch, roll-under and round-root moves are another lane's (THE CLAW, t-eng-w6claw). Use today's hang and creep (direct/lay.ts Root) for the toy, and say in your report what must change when the claw joins.
+CLOCK: share 3 of release B's full set goes before this when ENG-W5JOIN calls (about 12:10 PM ET). 1 to 3 before that; the rest after.
