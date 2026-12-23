@@ -103,4 +103,4 @@ type check, with every import of what went. The Queen's own spiders and chairs (
 **Kept:** every picture. Eleven are marked "not used" in the art catalog: armchairLilac2, cakeTier, cocoonHanging, cocoonHangingTorn, orchidHalf, orchidHalf2, orchidSprout, wrappedArmchair2, wrappedChair,
 wrappedChair2 and the w5-sway sheet. The cake record in the save, the badge ids and the counts behind them.
 **Words nothing says any more** (W5_TEACH and their lines), left for the lead to rule on: silkline, chair, cake, ate, butler, pot, steam, thread, hummed, orchid, sway, cocoon, silk, spider.
-**Found on the way, no fault of the cut:** 5-2, the settee at x 8,650: sat against its far arm (x 8,808), one straight flick up carries him over the arm and into the gap after it, a life on Normal.
+**Found on the way, no fault of the cut:** 5-2, the settee at x 8,650: sat against its far arm (x 8,808), one straight flick up, right against the arm, carries him over it into the gap: a heart on Normal, none on Easy (20 px off the arm he lands back on the seat).
