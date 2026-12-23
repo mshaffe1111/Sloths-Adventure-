@@ -1,0 +1,51 @@
+floorsee --false, 12-23 (the bars: tools/perf/floorsee.mjs head). x0 x1: the gap; ya yb: its floors; y: the false edge; part of the gap; longest run px; strength; view
+== 5-5 on 1a3873977a44647a3e27bda229ec33879168634e
+== 5-6 on a7af745b585843d02c15cc904c71de5cb81cdd6c
+== 5-7 on 82696be2799002baf9dd67c390d230f062b02410
+== 5-8 on 6bd22bcf2dfa91b450bd1516d41a34f889abaa10
+== 5-9 on c8b769f1007b5c1823cc0b110e5144c3c118206d
+5-5 sideways easy gaps 24 RED 3 LOOK 7 too small 6
+5-5 sideways normal gaps 23 RED 6 LOOK 3 too small 6
+5-5 upright easy gaps 24 RED 0 LOOK 1 too small 6
+5-5 upright normal gaps 23 RED 1 LOOK 0 too small 6
+5-6 sideways easy gaps 18 RED 0 LOOK 0 too small 11
+5-6 sideways normal gaps 18 RED 0 LOOK 1 too small 6
+5-6 upright easy gaps 18 RED 0 LOOK 0 too small 11
+5-6 upright normal gaps 18 RED 0 LOOK 0 too small 6
+5-7 sideways easy gaps 1 RED 0 LOOK 0 too small 1
+5-7 sideways normal gaps 3 RED 0 LOOK 0 too small 3
+5-7 upright easy gaps 1 RED 0 LOOK 0 too small 1
+5-7 upright normal gaps 3 RED 0 LOOK 0 too small 3
+5-8 sideways easy gaps 33 RED 0 LOOK 1 too small 23
+5-8 sideways normal gaps 56 RED 0 LOOK 1 too small 45
+5-8 upright easy gaps 33 RED 0 LOOK 0 too small 23
+5-8 upright normal gaps 56 RED 0 LOOK 0 too small 45
+5-9 sideways easy gaps 7 RED 0 LOOK 0 too small 2
+5-9 sideways normal gaps 7 RED 0 LOOK 1 too small 1
+5-9 upright easy gaps 7 RED 0 LOOK 0 too small 2
+5-9 upright normal gaps 7 RED 0 LOOK 0 too small 1
+LOOK 5-5 sideways easy 6120 6730 2420 2292 2272 0.6 319 71 2
+LOOK 5-5 sideways easy 6360 6730 2146 2292 2242 0.73 335 63 1
+RED 5-5 sideways easy 7080 7540 2292 2176 2243 0.63 265 76 1
+RED 5-5 sideways easy 7930 8245 2176 2246 2244 0.85 281 117 1
+LOOK 5-5 sideways easy 8615 8830 2271 2361 2338 0.97 178 145 1
+LOOK 5-5 sideways easy 9480 9865 2366 2536 2424 0.63 340 65 0
+LOOK 5-5 sideways easy 12235 12475 2010 2010 2005 0.68 205 70 1
+LOOK 5-5 sideways easy 17693 17883 908 908 948 0.97 157 118 1
+LOOK 5-5 sideways easy 19878 20093 914 914 953 0.79 173 115 1
+RED 5-5 sideways easy 20713 21173 914 798 840 0.75 367 116 2
+LOOK 5-5 sideways normal 6360 6930 2146 2292 2219 0.56 281 105 1
+RED 5-5 sideways normal 7080 7540 2292 2176 2243 0.63 265 76 1
+RED 5-5 sideways normal 7930 8260 2176 2246 2249 0.87 297 121 1
+RED 5-5 sideways normal 8600 8845 2271 2361 2338 0.92 200 144 1
+LOOK 5-5 sideways normal 9480 10065 2366 2536 2433 0.6 270 62 1
+RED 5-5 sideways normal 17693 18133 908 908 949 0.87 238 116 1
+RED 5-5 sideways normal 18373 18813 908 948 983 0.76 216 95 2
+LOOK 5-5 sideways normal 19853 20293 914 914 952 0.71 200 64 1
+RED 5-5 sideways normal 20713 21173 914 798 840 0.75 367 116 2
+LOOK 5-5 upright easy 19878 20093 914 914 954 0.72 163 70 2
+RED 5-5 upright normal 17693 18133 908 908 949 0.85 247 108 1
+LOOK 5-6 sideways normal 16765 16955 1085 1065 1119 0.9 157 97 0
+LOOK 5-8 sideways easy 20495 21079 1290 1204 1265 0.51 227 75 2
+LOOK 5-8 sideways normal 20495 21079 1290 1204 1265 0.51 227 75 2
+LOOK 5-9 sideways normal 2302 2815 2805 2659 2852 0.55 178 85 0
