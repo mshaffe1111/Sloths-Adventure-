@@ -18,7 +18,6 @@ export const ROOF_FRAMES = {
   shade: { w: 128, h: 128, n: 1, what: 'the dark still under it when all the rest is noon, behind its leaves: soft at both sides, coming in from nothing at its top and gone at its foot' },
   deep: { w: 96, h: 96, n: 1, what: 'and its water: the darkest on the screen, darker the deeper; soft at both sides, where the bank\'s ragged edge is' },
   earth: { w: 96, h: 200, n: 1, what: 'noon on the ground: a warm edge of light along its top, then brown, less the deeper; soft at both sides, where a bank is ragged' },
-  moss: { w: 160, h: 34, n: 1, what: 'a root he may stand on in the dark: moss along its top that gives a little light, a pale rim, soft at both ends' },
   tie: { w: 112, h: 46, n: 1, what: 'the big leaf\'s own stalk, wound three times round the vine and knotted: what pulls the leaf open' },
   vine: { w: 30, h: 640, n: 1, what: 'the vine, pale worn bark, claw marks low on it, a curled foot; as long as it hangs, taken from its foot up' },
   beam: { w: 150, h: 256, n: 1, what: 'one beam of noon, slanting, soft at both sides and gone to nothing at its foot: it may fall on ground of any height' },
@@ -58,7 +57,7 @@ export function pic(name: RoofFrame, i = 0): HTMLCanvasElement | null {
 /** bake what a stage needs as it starts, never in play */
 export function warmRoof(who: Iterable<Who>, pull = false, stays = false): void {
   if ([...who].some((n) => !(n in ROOF_FRAMES))) { warmBaskets(); pic('cheek'); }
-  for (const n of ['canopy', 'bigLeaf', 'bigHole', 'dark', 'shutRoof', 'vine', 'tie', 'moss', ...(pull ? ['earth'] : []), ...(stays ? ['stays', 'shade', 'deep'] : []), 'beam', 'bit', 'eyes', ...new Set([...who].filter((n) => n in ROOF_FRAMES)), ...(pull ? ['heronPull', 'turtlePull'] : [])] as RoofFrame[]) for (let i = 0; i < ROOF_FRAMES[n].n; i++) pic(n, i);
+  for (const n of ['canopy', 'bigLeaf', 'bigHole', 'dark', 'shutRoof', 'vine', 'tie', ...(pull ? ['earth'] : []), ...(stays ? ['stays', 'shade', 'deep'] : []), 'beam', 'bit', 'eyes', ...new Set([...who].filter((n) => n in ROOF_FRAMES)), ...(pull ? ['heronPull', 'turtlePull'] : [])] as RoofFrame[]) for (let i = 0; i < ROOF_FRAMES[n].n; i++) pic(n, i);
 }
 export function paintRoof(name: RoofFrame, i: number, g: CanvasRenderingContext2D): void { PAINT[name](g, ROOF_FRAMES[name].w, ROOF_FRAMES[name].h, i); }
 
@@ -152,14 +151,6 @@ const PAINT: Record<RoofFrame, (g: G, w: number, h: number, i: number) => void> 
   },
   deep(g, w, h) { for (let x = 0; x < w; x += 1) { const a = Math.min(1, (x + 0.5) / 32, (w - x - 0.5) / 32), s = g.createLinearGradient(0, 0, 0, h); s.addColorStop(0, `rgba(8, 16, 18, ${(0.62 * a).toFixed(3)})`); s.addColorStop(1, `rgba(6, 12, 14, ${(0.8 * a).toFixed(3)})`); g.fillStyle = s; g.fillRect(x, 0, 1, h); } },
   earth(g, w, h) { for (let x = 0; x < w; x += 1) { const a = Math.min(1, (x + 0.5) / 32, (w - x - 0.5) / 32), s = g.createLinearGradient(0, 0, 0, h), c = (q: string, v: number) => `rgba(${q}, ${(v * a).toFixed(3)})`; s.addColorStop(0, c('255, 220, 140', 0.3)); s.addColorStop(0.05, c('236, 170, 96', 0.36)); s.addColorStop(0.12, c('178, 104, 56', 0.4)); s.addColorStop(0.5, c('140, 80, 44', 0.36)); s.addColorStop(1, c('112, 64, 38', 0.28)); g.fillStyle = s; g.fillRect(x, 0, 1, h); } },
-  moss(g, w, h) {
-    const y = 16, s = g.createRadialGradient(0, 0, 0, 0, 0, 1); s.addColorStop(0, 'rgba(176, 236, 140, 0.34)'); s.addColorStop(0.55, 'rgba(140, 214, 130, 0.13)'); s.addColorStop(1, 'rgba(140, 214, 130, 0)');
-    g.save(); g.translate(w / 2, y); g.scale(w / 2, h / 2); g.fillStyle = s; g.fillRect(-1, -1, 2, 2); g.restore();
-    let r = 5; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647;
-    for (let x = 9; x < w - 8; x += 5) { const e = Math.min(1, (x - 4) / 20, (w - 4 - x) / 20), up = 2 + rnd() * 5; g.strokeStyle = `rgba(206, 246, 150, ${(0.85 * e).toFixed(3)})`; g.lineWidth = 2; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, y + 1); g.lineTo(x + (rnd() - 0.5) * 5, y - up); g.stroke(); }
-    const line = g.createLinearGradient(0, 0, w, 0); line.addColorStop(0, 'rgba(214, 250, 160, 0)'); line.addColorStop(0.12, 'rgba(214, 250, 160, 0.9)'); line.addColorStop(0.88, 'rgba(214, 250, 160, 0.9)'); line.addColorStop(1, 'rgba(214, 250, 160, 0)');
-    g.strokeStyle = line; g.lineWidth = 2.6; g.beginPath(); g.moveTo(3, y + 1.5); g.lineTo(w - 3, y + 1.5); g.stroke();
-  },
   tie(g, w, h) {
     // (the stalk comes from the left; the vine goes down through it at TIE_AT)
     const y = h / 2, at = TIE_AT, line = (col: string, lw: number, path: () => void) => { g.strokeStyle = col; g.lineWidth = lw; g.lineCap = g.lineJoin = 'round'; g.beginPath(); path(); g.stroke(); };
@@ -356,12 +347,6 @@ export function drawStays(ctx: G, x: number, y: number, up: number): void {
   const tops: number[] = [];
   for (let top = y + 64 - f.h; ; top -= 380) { tops.push(top); if (top <= up) break; }
   for (const top of tops.reverse()) ctx.drawImage(c, x - f.w / 2, top, f.w, f.h);
-}
-/** the moss on a root in the dark, from `x0` to `x1`, its top at `y`, `k` how much of its light is wanted */
-export function drawMoss(ctx: G, x0: number, x1: number, y: number, k: number): void {
-  const c = pic('moss'), f = ROOF_FRAMES.moss, g = ctx.globalAlpha;
-  if (!c || k <= 0.01) return;
-  ctx.globalAlpha = g * k; ctx.drawImage(c, x0 - 4, y - 16, x1 - x0 + 8, f.h); ctx.globalAlpha = g;
 }
 /** noon on the ground, from `x0` to `x1`, its top at `y`, down to `foot`; soft at an end that is a bank's, not where more ground goes on */
 export function drawEarth(ctx: G, x0: number, x1: number, y: number, foot: number, k: number, left = true, right = true): void {
