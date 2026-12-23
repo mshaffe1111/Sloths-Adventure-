@@ -72,7 +72,7 @@ Upright he sees about 460 x 990 px: the drop he is in, seven rows, but one bay a
 | A: the fall inside the picture, then it opens; the still time down from 4.9 s | M |
 | B: cracked floors on every row, a switch a hall; the road check run with them gone | M |
 | D: he may move in the breath; petals and heart on bays (the hall can hold them), and on the picture's top line | S-M |
-| E: the hand that waits, closes a little and lifts him, and the exit at its top | M |
+| E: the hand that waits, flat, and lifts him, and the exit at its top | M |
 | Tiles over his own hole (cracked tiles: HAVE) | S |
 | The sleeper in its niche, picture only | S |
 | A tap calls a sleeper | S |
