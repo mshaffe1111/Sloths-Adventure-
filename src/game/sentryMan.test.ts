@@ -32,7 +32,7 @@ test('A KNOCK, A BREATH LATER: the clean one opens his eyes, lifts his moss and 
     const q = play(), hp = q.r.p.hp; q.go(1); assert.ok(q.piece.men.men.every((m) => m.phase === 'asleep' && m.eyes === 0 && m.moss === 0), 'all asleep, eyes shut');
     q.knock(FIRST); assert.equal(q.did('heard', FIRST), 1); let t = 0.1; while (!q.did('opens') && t < 4) { q.r.frame(t > 0.5 && t < 0.6 ? { punch: true } : {}); t += 1 / 30; }
     assert.ok(Math.abs(t - BREATH_START[s]) < 0.12, `${s}: he answers after ${t.toFixed(2)} s, the breath is ${BREATH_START[s]}`); assert.equal(q.man(FIRST).face, -1, 'he turns to him');
-    let up = 0; q.go(1.8, {}, () => { up = Math.max(up, q.man(FIRST).moss); }); assert.ok(up > 0.95 && q.did('moss', FIRST) === 1 && q.did('thanked', FIRST) === 1, `${s}: the moss went ${up} of the way up`); assert.ok(q.had('sentry:awake:first') && q.had('sentry:thanked:first'));
+    let n = 0; while (!q.did('moss') && n++ < 60) q.r.frame({}); assert.ok(Math.abs(n / 30 - 0.8) < 0.1, `${s}: the moss goes up ${(n / 30).toFixed(2)} s after his eyes open`); let up = 0; q.go(1.2, {}, () => { up = Math.max(up, q.man(FIRST).moss); }); assert.ok(up > 0.95 && q.did('moss', FIRST) === 1 && q.did('thanked', FIRST) === 1, `${s}: the moss went ${up} of the way up`); assert.ok(q.had('sentry:awake:first') && q.had('sentry:thanked:first'));
     // (gone by the time he answers: he lifts it all the same, and nobody is thanked)
     const z = play(); z.knock(FIRST); z.put(HALL.first - 400); z.go(4); assert.ok(z.did('moss', FIRST) === 1 && z.did('thanked') === 0 && !z.had('sentry:thanked:first'), `${s}: nobody there`);
     q.put(HALL.third + 200); assert.equal(q.man(THIRD).face, 1); q.knock(THIRD); q.go(BREATH_START[s] + 0.3); assert.equal(q.man(THIRD).face, -1, 'he looked the other way, and turns to him');
@@ -76,12 +76,16 @@ test('WHO COMES ALONG goes where he WAS, at 190 px/s and never faster, one behin
   });
 });
 
-test('THE GOODBYE: over the edge he stops and looks back; a breath, and their mosses go up, the one with the flower first; never at his back', () => {
+test('THE GOODBYE: a breath after he has crossed the sill their mosses go up to him who looks back at them, the one with the flower first; never at his back; once', () => {
   for (const s of BOTH) onToy(s, () => {
-    const q = play(); for (const i of [FIRST, SECOND, THIRD]) q.wake(i); q.put(HALL.sill - 60); q.go(8); q.put(HALL.over + 40, 1); q.go(6); assert.ok(q.did('goodbye') === 0 && !q.had('sentry:goodbye'), 'he does not look back');
-    q.put(HALL.over + 40, -1); let t = 0; while (!q.did('goodbye') && t < 5) { q.r.frame({}); t += 1 / 30; } assert.ok(Math.abs(t - BREATH_START[s]) < 0.25, `${s}: ${t.toFixed(2)} s`); assert.ok(q.had('sentry:goodbye'));
-    const up: number[] = []; q.go(2, {}, () => { for (const i of [FIRST, SECOND, THIRD]) if (q.man(i).moss > 0.3 && !up.includes(i)) up.push(i); }); assert.equal(up.length, 3); assert.equal(up[0], FIRST, 'the flower first'); q.go(6); assert.equal(q.did('goodbye'), 1, 'one goodbye');
+    const all = [FIRST, SECOND, THIRD], q = play(); for (const i of all) q.wake(i); q.put(HALL.sill - 60); q.go(8);
+    q.put(HALL.over + 40, 1); q.go(6); assert.ok(q.did('goodbye') === 0 && !q.had('sentry:goodbye'), 'never at his back'); q.put(HALL.over + 40, -1); q.go(0.2); assert.equal(q.did('goodbye'), 1, 'and at once as he turns round so late');
+    const up: number[] = []; q.go(2, {}, () => { for (const i of all) if (q.man(i).moss > 0.3 && !up.includes(i)) up.push(i); }); assert.equal(up.length, 3); assert.equal(up[0], FIRST, 'the flower first'); q.go(6); assert.equal(q.did('goodbye'), 1, 'one goodbye');
+    // (he looks back at once: a breath from the sill)
+    q.put(HALL.sill - 60); q.go(4); q.put(HALL.over + 40, -1); let t = 0.1; while (q.did('goodbye') < 2 && t < 5) { q.r.frame({}); t += 1 / 30; } assert.ok(Math.abs(t - BREATH_START[s]) < 0.25, `${s}: ${t.toFixed(2)} s`);
   });
+  // (from the stairs over them, 240 px up)
+  const m = up([{ x: 500, floor: 800 }]), P = [floor(1, 0, 600, 800)]; run(m, 1, { x: 560, y: 800 }, P); assert.equal(m.left({ x: 700, y: 560 }).length, 1); assert.equal(m.left({ x: 700, y: 440 }).length, 0);
 });
 
 const floor = (id: number, x0: number, x1: number, y: number) => ({ id, x: x0, y, width: x1 - x0, height: 60, type: 'solid' }) as Platform;
@@ -113,6 +117,8 @@ test('They look down, look up, and lift their mosses for a piece that found no h
 test('a bad row throws, in words', () => {
   const bad = (f: (r: SentryRow[]) => void, say: RegExp) => { const L = structuredClone(sentryToyLayout('normal')); f(L.beats[0].sentries!); assert.throws(() => layDirect(threadFixtureLevel(SENTRY_TOY), L, 'normal'), say); };
   for (const s of BOTH) assert.doesNotThrow(() => layDirect(threadFixtureLevel(SENTRY_TOY), sentryToyLayout(s), s));
+  onToy('normal', () => { const L = sentryToyLayout('normal'); L.beats[0].sentries![0].rolls = 50; const m = new Sentries(L.beats[0].sentries!, false); m.knock(0); for (let i = 0; i < 150; i++) m.step(1 / 30, { x: 100, y: 800 }, []); assert.equal(Math.round(m.men[0].gift!.x - m.men[0].x), 50, 'one step beside him'); });
+  bad((r) => { r[0].rolls = 300; }, /his present rolls 300 px: 40 to 200/);
   bad((r) => { r[0].floor -= 30; }, /no floor under both his feet/); bad((r) => { r[2].dust = 1; }, /he wakes: who wakes has none/); bad((r) => { r[4].gift = 1; }, /a present, and no dust/); bad((r) => { r[0].x = 2200; }, /rolls 140 px and off the floor/);
   bad((r) => { r[1].x = r[2].x - 40; }, /under 60 px from him/); bad((r) => { r[4].id = 'first'; }, /two of them are called/); bad((r) => { r[4].flower = true; }, /two sentries with a flower/);
 });

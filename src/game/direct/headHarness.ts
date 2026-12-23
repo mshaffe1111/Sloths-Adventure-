@@ -1,12 +1,12 @@
 /**
- * THE HEAD, 7-4's heart as a gray toy (ENG-W7HEAD; headRoll.ts, pieces/headPiece.ts, direct/lay.ts Beat.heads): `window.__play('7-89')` or `?fixture=head`, DEV only; in no
+ * THE HEAD, 7-4's heart as a gray toy (ENG-W7HEAD; headRoll.ts, pieces/headPiece.ts, direct/lay.ts Beat.heads): `window.__play('7-94')` or `?fixture=head`, DEV only; in no
  * world's list. A toy HARNESS (generalitycheck.ts exempts *Harness.ts): it names its id. What all three ideas for 7-4 share: he lands on it asleep, eleven floors down, four
  * bars to hop, lamps along each open way. (The door stands further right than the ride ever swings: the engine ends the run just past it.)
  */
 import type { DirectLayout, Floor, Setting } from './lay.ts';
 import { HEAD, type HeadFloor, type HeadRow } from '../headRoll.ts';
 
-export const HEAD_TOY = '7-89';
+export const HEAD_TOY = '7-94';
 const Y0 = 620, X0 = 1000, H = 345;
 /** which end of each floor is open, and where a bar hangs (DIRECT-52's page, its first ones) */
 const WAYS: ReadonlyArray<readonly [1 | -1, number?]> = [[1], [1], [-1], [-1], [1, 170], [-1], [1], [1, 150], [-1, 180], [-1], [1, 160]];

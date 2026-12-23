@@ -1,4 +1,4 @@
-/** THE HEAD (headRoll.ts, pieces/headPiece.ts; ENG-W7HEAD), on the real engine at 30 frames and its toy (7-89). The first proof (DIRECT-52, the lead): his feet never leave it by themselves. */
+/** THE HEAD (headRoll.ts, pieces/headPiece.ts; ENG-W7HEAD), on the real engine at 30 frames and its toy (7-94). The first proof (DIRECT-52, the lead): his feet never leave it by themselves. */
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';

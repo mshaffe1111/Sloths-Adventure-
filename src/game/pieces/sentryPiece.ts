@@ -10,7 +10,7 @@ import { Sentries, type SentryEvent, type SentryRow } from '../sentryMan.ts';
 
 export class SentryPiece implements StagePiece {
   readonly kind = 'sentry';
-  readonly layers: readonly PieceLayer[] = ['world'];
+  readonly layers: readonly PieceLayer[] = ['world', 'front'];
   men: Sentries;
   readonly log: Array<{ t: number; what: SentryEvent['what'] | 'knock' | 'goodbye' | 'got'; who: number }> = [];
   private hit = false; private looks = 0; private bye = false; private tock = 0;
@@ -35,15 +35,16 @@ export class SentryPiece implements StagePiece {
     this.men.men.forEach((m, i) => { if (m.gift?.got && !had[i]) { say('got', i); sound.playFlowerPickup(1); if (m.row.id) host.moment?.(`sentry:gift:${m.row.id}`); } });
     // (the foot of a spear on the floor as they walk, one for all of them)
     if (this.men.men.some((m) => m.goes)) { this.tock -= dt; if (this.tock <= 0) { this.tock = 0.42; sound.playLand(0.1); } } else this.tock = 0.1;
-    // he is over an edge they stop at, and looks back
-    const left = this.men.left(p), back = left.length > 0 && p.grounded && Math.abs(p.vx) < 20 && left.every((m) => (m.x - p.x) * p.facing > 0);
-    if (back) { this.looks += dt; if (this.looks >= this.men.breath && !this.bye) { this.bye = true; this.men.hats(); say('goodbye', -1); host.moment?.('sentry:goodbye'); } } else { this.looks = 0; if (!left.length) this.bye = false; }
+    // he is over an edge they stop at: a breath from there, or as soon after it as he looks back at them (ruled 12-23)
+    const left = this.men.left(p), back = p.grounded && left.every((m) => (m.x - p.x) * p.facing > 0);
+    if (left.length) { this.looks += dt; if (back && this.looks >= this.men.breath && !this.bye) { this.bye = true; this.men.hats(); say('goodbye', -1); host.moment?.('sentry:goodbye'); } } else { this.looks = 0; if (!left.length) this.bye = false; }
   }
   respawn() { const was = this.men; this.men = new Sentries(this.rows, this.easy); was.men.forEach((m, i) => { if (m.gift?.got) { const n = this.men.men[i]; n.given = true; } }); this.looks = 0; }
 
-  draw(ctx: CanvasRenderingContext2D, _layer: PieceLayer, host: PieceHost) {
+  /** (as he opens his eyes and lifts his moss he is drawn over Pokey: that is the second to see him in) */
+  draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = host.view, a = v.x - 80, b = v.x + v.w / v.zoom + 80;
-    for (const m of this.men.men) { if (m.x > a && m.x < b) drawSentryMan(ctx, m, host.t + m.row.x * 0.013); if (m.gift && m.gift.x > a && m.gift.x < b) drawGift(ctx, m.gift); }
+    for (const m of this.men.men) { if (m.x > a && m.x < b && (layer === 'front') === (m.phase === 'opens' || m.phase === 'moss')) drawSentryMan(ctx, m, host.t + m.row.x * 0.013); if (layer === 'world' && m.gift && m.gift.x > a && m.gift.x < b) drawGift(ctx, m.gift); }
   }
 }
 export const SENTRY_PIECE: PieceKind = { id: 'sentry', start: (stage, host) => (stage.sentries?.length ? new SentryPiece(stage.sentries, host.easy) : null) };

@@ -1,5 +1,5 @@
 /**
- * WHO RIDES THE HEAD HOW WELL (ENG-W7HEAD; headRoll.ts, toy 7-89): plain riders on the real engine, by the pad. Everybody must get down, and nobody's feet leave it by themselves.
+ * WHO RIDES THE HEAD HOW WELL (ENG-W7HEAD; headRoll.ts, toy 7-94): plain riders on the real engine, by the pad. Everybody must get down, and nobody's feet leave it by themselves.
  *   sure   reads the next floor's lamps as it lands and leans for it
  *   late   leans for it only in the last half second before the drop
  *   child  leans the way of the floor he is ON, a moment after he sees it (what a first-time hand does), and for the next one now and then

@@ -12,12 +12,14 @@ export const SENTRY = {
   walk: 190, late: 0.5, gap: 32, tight: 22, room: [66, 96],
   /** a knock is for the nearest this near, on the side Pokey faces (px) */
   knock: 70,
-  /** the moss goes up and down (s); the eyes open this long before it (s); a dusty one shivers (s); he nods off (s) */
-  moss: 1.1, eyes: 0.35, shiver: 0.7, nods: 0.8,
+  /** the moss goes up and down (s); it goes up this long after the eyes open (s, ruled); a dusty one shivers (s); he nods off (s) */
+  moss: 1.1, eyes: 0.8, shiver: 0.7, nods: 0.8,
   /** Pokey still this near as the moss goes up: he is thanked (px) */
   thanks: 130,
   /** a present: out of his arm, and away along the floor (px), so quickly (px/s) */
   gift: { from: 34, far: 140, v: 190 },
+  /** they lift their mosses to him who has left them, up to this high over them (px: the stairs of 7-5's end) */
+  over: 300,
   /** he stands on what is this near under or over his feet, a step no higher (px); an edge is this near his middle (px) */
   step: 14, edge: 10,
 } as const;
@@ -30,8 +32,8 @@ export interface SentryRow {
   looks?: 1 | -1;
   /** the first one: a small white flower in his moss */
   flower?: true;
-  /** a dusty one's present rolls off this way */
-  gift?: 1 | -1;
+  /** a dusty one's present rolls off this way; so far (px; unset SENTRY.gift.far, one step is 50) */
+  gift?: 1 | -1; rolls?: number;
   /** awake, he comes along behind Pokey */
   comes?: true;
   /** awake from the start */
@@ -77,7 +79,7 @@ export class Sentries {
   }
   knock(i: number): boolean { const m = this.men[i]; if (m.phase !== 'asleep') return false; m.phase = 'hears'; m.t = 0; return true; }
   /** those who come along and stand at an edge he has crossed */
-  left(him: { x: number; y: number }): Man[] { return this.men.filter((m) => (m.phase === 'awake' || m.phase === 'moss') && m.row.comes && !m.goes && Math.abs(m.x - him.x) > 90 && Math.abs(m.x - him.x) < 460 && Math.abs(m.y - him.y) < 120); }
+  left(him: { x: number; y: number }): Man[] { return this.men.filter((m) => (m.phase === 'awake' || m.phase === 'moss') && m.row.comes && !m.goes && Math.abs(m.x - him.x) > 90 && Math.abs(m.x - him.x) < 460 && m.y - him.y > -120 && m.y - him.y < SENTRY.over); }
   /** everybody awake lifts his moss, the one with the flower first (a piece that found no hand; the goodbye); looks down; nods off, standing */
   hats() { let k = 0; for (const m of [...this.men].sort((a, b) => Number(!!b.row.flower) - Number(!!a.row.flower))) if (m.phase === 'awake') { m.phase = 'moss'; m.t = -0.22 * k++; m.goes = false; } }
   lookDown(on: boolean) { for (const m of this.men) m.looksDown = on; }
@@ -98,11 +100,11 @@ export class Sentries {
   private one(m: Man, i: number, dt: number, him: { x: number; y: number }, say: (w: number, e: SentryEvent['what']) => void) {
     const go = (p: SentryPhase) => { m.phase = p; m.t = 0; }, was = m.t;
     m.t += dt;
-    const eyes = m.phase === 'opens' ? Math.min(1, m.t / SENTRY.eyes) : m.phase === 'moss' || m.phase === 'awake' ? 1 : m.phase === 'nods' ? 1 - Math.min(1, m.t / SENTRY.nods) : 0;
+    const eyes = m.phase === 'opens' ? Math.min(1, m.t / 0.35) : m.phase === 'moss' || m.phase === 'awake' ? 1 : m.phase === 'nods' ? 1 - Math.min(1, m.t / SENTRY.nods) : 0;
     m.eyes = eyes; m.down += ((m.looksDown && m.eyes > 0.5 ? 1 : 0) - m.down) * Math.min(1, dt * 9);
     m.moss = m.phase === 'moss' ? Math.sin(Math.max(0, Math.min(1, m.t / SENTRY.moss)) * Math.PI) ** 0.6 : 0;
     if (m.phase === 'hears') { if (was === 0) say(i, 'heard'); if (m.t >= this.breath) { if (m.dust) { go('shivers'); say(i, 'shivers'); } else { go('opens'); say(i, 'opens'); m.face = him.x < m.x ? -1 : 1; } } }
-    else if (m.phase === 'shivers') { if (!m.given && m.row.gift && m.t > SENTRY.shiver * 0.5) { m.given = true; m.gift = { x: m.x + m.row.gift * 16, y: m.y - SENTRY.gift.from, v: 0, to: m.x + m.row.gift * SENTRY.gift.far, t: 0, got: false }; say(i, 'gift'); } if (m.t >= SENTRY.shiver) go('asleep'); }
+    else if (m.phase === 'shivers') { if (!m.given && m.row.gift && m.t > SENTRY.shiver * 0.5) { m.given = true; m.gift = { x: m.x + m.row.gift * 16, y: m.y - SENTRY.gift.from, v: 0, to: m.x + m.row.gift * (m.row.rolls ?? SENTRY.gift.far), t: 0, got: false }; say(i, 'gift'); } if (m.t >= SENTRY.shiver) go('asleep'); }
     else if (m.phase === 'opens') { if (m.t >= SENTRY.eyes) { go('moss'); say(i, 'moss'); if (Math.abs(him.x - m.x) < SENTRY.thanks && Math.abs(him.y - m.y) < 60) say(i, 'thanked'); } }
     else if (m.phase === 'moss') { if (m.t >= SENTRY.moss) go('awake'); }
     else if (m.phase === 'nods' && m.t >= SENTRY.nods) { go('asleep'); say(i, 'nods off'); }
@@ -138,7 +140,8 @@ export function sentryFaults(rows: readonly SentryRow[], floors: ReadonlyArray<{
     if (!floors.some((q) => Math.abs(q.y - r.floor) < 1 && q.x0 <= r.x - 24 && q.x1 >= r.x + 24)) bad.push(`${name}: no floor under both his feet at y ${r.floor}`);
     if (r.dust && (r.comes || r.awake)) bad.push(`${name}: there is dust on his feet, and he wakes: who wakes has none`);
     if (r.gift && !r.dust) bad.push(`${name}: a present, and no dust: only a sleeper has one in his arm`);
-    if (r.gift && !floors.some((q) => Math.abs(q.y - r.floor) < 1 && q.x0 <= r.x + r.gift! * SENTRY.gift.far && q.x1 >= r.x + r.gift! * SENTRY.gift.far)) bad.push(`${name}: his present rolls ${SENTRY.gift.far} px and off the floor`);
+    if (r.gift && !floors.some((q) => Math.abs(q.y - r.floor) < 1 && q.x0 <= r.x + r.gift! * (r.rolls ?? SENTRY.gift.far) && q.x1 >= r.x + r.gift! * (r.rolls ?? SENTRY.gift.far))) bad.push(`${name}: his present rolls ${r.rolls ?? SENTRY.gift.far} px and off the floor`);
+    if (r.rolls !== undefined && !(r.rolls >= 40 && r.rolls <= 200)) bad.push(`${name}: his present rolls ${r.rolls} px: 40 to 200`);
     if (rows.slice(i + 1).some((q) => Math.abs(q.x - r.x) < 60 && Math.abs(q.floor - r.floor) < 60)) bad.push(`${name}: another stands under 60 px from him: whom does he knock on`);
     if (r.id !== undefined && rows.slice(i + 1).some((q) => q.id === r.id)) bad.push(`${name}: two of them are called '${r.id}'`);
   });
