@@ -1,13 +1,28 @@
 # DIRECT-62: 6-2 "Flat Water", the report
 
-**State (3:07 PM ET, Wed 12-23):** accepted by the lead (c866a7f2f, played whole). Now on World 6's fourth push, 70fc7b877, at code head cc9ce3f88e23045dc4d0ca4e429988f358213bda. READ-2 reads that one cold.
-**Exact next step:** ENG-W6A's next hash (five small commits, before 5 PM): merge, look again, then the FULL test suite, the lock, frame time and held-up once on that head.
+**State (3:30 PM ET, Wed 12-23):** accepted by the lead (c866a7f2f, played whole). On World 6's 769c4a856. READ-2 read cc9ce3f88 cold: eight finds, below; the five that are the level's are in at code head
+e81117e21774bf67e7882e091aef0c99f0897884.
+**Exact next step:** ENG-W6A's hash at 5:00 with the V's put-back; hold the lead's law with a test; then the last gates on that head, and READ-2 looks again.
 
-## Quick gates on cc9ce3f88
+## READ-2's eight finds
+| # | Find | Now |
+|---|---|---|
+| 1 | hit again where he is put back, x 7,680 | WITH ENG-W6A. The lead's law: standing still at any put-back place costs nothing, however long |
+| 2 | nobody says "hang still" | the lead's line, a step before the first hang that cannot cost |
+| 3 | the round-the-end lesson was met by nobody | 17 of 17 traced plays fell in at the first root's tip: only 40 px of bare top past its tree. Now 170; 6 of 6 go round the end, and the card is up in 8 of 8, never to a swimmer |
+| 4 | a plain walk, x 2,150 to 3,500 | shorter, a step up and two hollows. The slow child still takes about 13 s there, five of them standing and reading |
+| 5 | reeds on nothing | gone |
+| 6 | the mud reads as a stain | WITH ENG-W6MUD |
+| 7 | the arch in the stump | gone |
+| 8 | the great trunks are bare pipes upright | WITH ENG-W6A |
+
+Stills: stills/read2-fixes-e81117e21.jpg. Bots 1-12, all, both settings: 108 of 108, 0 helped on, quickest 129 s (logs/bots-1-12-e81117e21.txt). Lock on bd8516277, before these: only 6-2 moved.
+
+## Quick gates on cc9ce3f88, BEFORE READ-2's finds
 | Check | Result |
 |---|---|
 | types; the level's test; data and pickups on both settings | clean; 7 of 7; clean, 90 petals |
-| castBots 1-8, touch, all bots and settings | 72 of 72, 0 helped on, quickest 123 s (logs/bots-1-8-cc9ce3f88.txt) |
+| castBots 1-8, touch, all bots and settings | 72 of 72, 0 helped on, quickest 123 s |
 | fed, and the fruit given back | 13 of 13 (child Normal, kid Easy) |
 | drawcheck, 6-2 alone, both shapes | PASS (logs/drawcheck-cc9ce3f88.txt) |
 | generality, registry | PASS |
