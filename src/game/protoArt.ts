@@ -7,6 +7,7 @@
  */
 import { drawLeafPiece } from './leafSprites.ts';
 import { drawW5, drawW5Trunk } from './w5Art.ts';
+import { drawHungSilk } from './hungSilk.ts';
 import { capBox, drawW3Cap } from './w3CapsArt.ts';
 import { drawPickup, pickupReady } from './pickupSprites.ts';
 import { stageLooks } from './stagePlan.ts';
@@ -742,25 +743,6 @@ function lianaStrand(ctx: CanvasRenderingContext2D, x: number, y0: number, y1: n
   const fit = (own ? LIANA_FIT[kitWorld] : LIANA_FIT[1]) ?? LIANA_DEFAULT, s = (LIANA_THICK / (fit.strand * f.w)) * k;
   const sy = f.y + f.h * fit.capT, sh = f.h * (1 - fit.capT - fit.capB), n = Math.max(1, Math.round((y1 - y0) / (sh * s))), h = (y1 - y0) / n;
   for (let i = 0; i < n; i++) ctx.drawImage(img, f.x, sy, f.w, sh, x - fit.ax * f.w * s, y0 + i * h - 0.5, f.w * s, h + 1);
-}
-
-/** a bough in a drop hangs by silk from the web over it (Platform.hung): a thread at each end, on up out of sight, tied round the bark */
-function drawHungSilk(ctx: CanvasRenderingContext2D, p: Platform, up: number) {
-  ctx.save();
-  ctx.lineCap = 'round';
-  for (const [col, lw] of [['rgba(58, 44, 84, 0.42)', 3.6], ['rgba(250, 246, 255, 0.8)', 1.9]] as const) {
-    ctx.strokeStyle = col;
-    ctx.lineWidth = lw;
-    ctx.beginPath();
-    for (const x of [p.x + 13, p.x + p.width - 13]) {
-      ctx.moveTo(x, up);
-      ctx.lineTo(x, p.y + 2);
-      // (three turns round the bark)
-      for (const d of [-4, 0, 4]) { ctx.moveTo(x + d - 1, p.y); ctx.lineTo(x + d + 1, p.y + p.height); }
-    }
-    ctx.stroke();
-  }
-  ctx.restore();
 }
 
 /** the leaves on a World 5 climb's vine, at its top and (`low`) its foot: the leaf, where (px from the strand's end), its width, its turn */
