@@ -1,0 +1,110 @@
+5-6 at c328157ac86249d019f222cbdd0e34a76884a00c, Normal, layout 1. Leaps: hand 1.1 (3816c9b69), 200/200/300 goes. Butlers: handRoad.ts, a CANDIDATE, 200 goes a hand.
+The boughs x 16743 to 17803 stand twice: past the middle bough (as the adult bot goes on seed 4) and over it. The sums I sent count them once, over the middle bough. x 21600 is not read (the hand sticks under a table's end).
+5-6 crossing by crossing: misses in 100 (fell / came down lower; "got nowhere" left out); sure | ordinary | child; then where a child misses
+x 550-1020 y 860 (2)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 1360-1510 y 1005 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 1690-2420 y 1010 (3)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 3707-3757 y 1105 (2)    0 (0/0) |   0 (0/0) |  18 (0/18)   x3610>3757:55
+x 3937-4252 y 888 (2)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 4417-4587 y 800 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 4992-5615 y 800 (3)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 8926-9398 y 888 (4)    0 (0/0) |   6 (0/6) |  13 (0/13)   x8926>9133:40
+x 10618-11638 y 1110 (4)    0 (0/0) |   0 (0/0) |  18 (18/0)   x10838>11198:53
+x 11888-12053 y 1110 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 14163-14443 y 1050 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 16743-17803 y 1110 (3)    0 (0/0) |   6 (6/0) |  37 (37/0)   x16953>17533:110
+x 19293-19343 y 890 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 21600-21650 y 1000 (2)    0 (0/0, lost 97) |   0 (0/0, lost 96) |  11 (0/11, lost 94)   x21600>21503:281 x21503>21650:2
+x 22040-22180 y 933 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 24400-24582 y 1008 (1)    0 (0/0) |   4 (0/4) |  12 (0/12)   x24400>24582:37
+x 26692-26742 y 685 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 27112-27162 y 730 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 16743-17803 y 1110 (4)    0 (0/0) |   0 (0/0) |  18 (18/0)   x16953>17263:55
+sure expected tries lost a run where the hand can read: {'all': 0.0, 'fell': 0, 'low': 0}
+ordinary expected tries lost a run where the hand can read: {'all': 0.16, 'fell': 0.06, 'low': 0.1}
+child expected tries lost a run where the hand can read: {'all': 1.65, 'fell': 1.02, 'low': 0.64}
+ordinary hardest leaps: ['x 21600,1000 > 21503,922: 2757', 'x 16953,1085 > 17533,1095: 6', 'x 8926,888 > 9133,788: 6', 'x 24400,1008 > 24582,908: 4']
+child hardest leaps: ['x 21600,1000 > 21503,922: 1479', 'x 16953,1085 > 17533,1095: 37', 'x 16953,1085 > 17263,1065: 18', 'x 3610,1027 > 3757,888: 18', 'x 10838,1090 > 11198,1070: 18', 'x 8926,888 > 9133,788: 13', 'x 24400,1008 > 24582,908: 12']
+
+5-6: what | leaps | sure / ordinary / child, misses in 100 (fall) | bots, tries lost a play: expert adult kid child
+x 550 to 1020             2 leaps |   0 (0) /   0 (0) /   0 (0) | 0.00 0.00 0.00 0.00
+x 1360 to 1510            1 leaps |   0 (0) /   0 (0) /   0 (0) | 0.00 0.00 0.00 0.00
+x 1690 to 2420            3 leaps |   0 (0) /   0 (0) /   0 (0) | 0.00 0.00 0.00 0.00
+x 3707 to 3757            2 leaps |   0 (0) /   0 (0) /  18 (0) | 0.00 0.00 0.00 0.00
+x 3937 to 4252            2 leaps |   0 (0) /   0 (0) /   0 (0) | 0.00 0.00 0.00 0.00
+x 4417 to 4587            1 leaps |   0 (0) /   0 (0) /   0 (0) | 0.00 0.00 0.00 0.00
+x 4992 to 5615            3 leaps |   0 (0) /   0 (0) /   0 (0) | 0.00 0.00 0.00 0.00
+x 8926 to 9398            4 leaps |   0 (0) /   6 (0) /  13 (0) | 0.00 0.00 0.00 0.00
+x 10618 to 11638          4 leaps |   0 (0) /   0 (0) /  18 (18) | 0.00 0.00 0.00 0.00
+x 11888 to 12053          1 leaps |   0 (0) /   0 (0) /   0 (0) | 0.00 0.00 0.00 0.00
+x 14163 to 14443          1 leaps |   0 (0) /   0 (0) /   0 (0) | 0.00 0.00 0.00 0.00
+x 14838 to 15378         thrown   | not read | 0.00 0.00 0.00 0.00
+x 16743 to 17803          3 leaps |   0 (0) /   6 (6) /  37 (37) | 0.08 0.08 0.00 0.00
+x 16743 to 17803          4 leaps |   0 (0) /   0 (0) /  18 (18) | 0.00 0.00 0.00 0.00
+x 18578 to 19198         thrown   | not read | 0.58 0.33 0.17 0.92
+x 19293 to 19343          1 leaps |   0 (0) /   0 (0) /   0 (0) | 0.00 0.00 0.00 0.00
+x 21600 to 21650         hand stuck| not read | 0.00 0.00 0.00 0.00
+x 22040 to 22180          1 leaps |   0 (0) /   0 (0) /   0 (0) | 0.00 0.00 0.00 0.00
+x 24400 to 24582          1 leaps |   0 (0) /   4 (0) /  12 (0) | 0.00 0.00 0.00 0.00
+x 26692 to 26742          1 leaps |   0 (0) /   0 (0) /   0 (0) | 0.00 0.00 0.00 0.00
+x 27112 to 27162          1 leaps |   0 (0) /   0 (0) /   0 (0) | 0.00 0.00 0.00 0.00
+elsewhere, bots: {'expert': 1.0, 'adult': 0.83, 'kid': 1.0, 'child': 1.25} plays {'expert': 12, 'adult': 12, 'kid': 12, 'child': 12}
+HAND SUM (tries lost a run, of them falls): {'sure': (0.0, 0.0), 'ordinary': (0.2, 0.1), 'child': (1.5, 1.0)}
+BOTS where the hand cannot read: {'expert': 0.58, 'adult': 0.33, 'kid': 0.17, 'child': 0.92}
+TOTAL {'sure': 0.6, 'ordinary': 0.5, 'child': 2.5}
+
+THE BUTLERS' ROADS, the candidate hand
+x 5715 to 6155, y 914: 1 pours, 1 cloths
+  child      0 in 100 lose a try or do not get over; hearts 0.00 a go, sat down 0.37; 6.8 s
+x 6788 to 7968, y 940: 1 pours, 2 cloths
+  child      0 in 100 lose a try or do not get over; hearts 0.00 a go, sat down 0.80; 15.1 s
+x 12643 to 13283, y 1150, HOT: 1 pours, 1 cloths
+  child      2 in 100 lose a try or do not get over; hearts 0.01 a go, sat down 0.00; 8.1 s; x 13050: 3
+x 13443 to 14033, y 1050, HOT: 1 pours, 1 cloths
+  child      1 in 100 lose a try or do not get over; hearts 0.01 a go, sat down 0.00; 7.2 s; x 13450: 2
+x 14673 to 15195, y 1150: 1 pours, 1 cloths
+  child      0 in 100 lose a try or do not get over; hearts 0.00 a go, sat down 2.44; 15.5 s
+x 18313 to 19015, y 1110, HOT: 2 pours, 1 cloths
+  child     82 in 100 lose a try or do not get over; hearts 1.20 a go, sat down 1.36; 17.5 s; x 18950: 222, x 18900: 17
+x 19633 to 20193, y 1150, HOT: 1 pours, 1 cloths
+  child      0 in 100 lose a try or do not get over; hearts 0.00 a go, sat down 0.40; 8.4 s
+x 20643 to 21353, y 1000, HOT: 2 pours, 1 cloths
+  child      2 in 100 lose a try or do not get over; hearts 0.01 a go, sat down 1.25; 11.3 s; x 21150: 3
+x 22310 to 23420, y 1080, HOT: 2 pours, 2 cloths
+  child      4 in 100 lose a try or do not get over; hearts 0.04 a go, sat down 1.21; 15.5 s; x 22900: 6, x 22950: 1
+x 5715 to 6155, y 914: 1 pours, 1 cloths
+  ordinary   0 in 100 lose a try or do not get over; hearts 0.00 a go, sat down 0.33; 6.7 s
+x 6788 to 7968, y 940: 1 pours, 2 cloths
+  ordinary   0 in 100 lose a try or do not get over; hearts 0.00 a go, sat down 0.86; 15.3 s
+x 12643 to 13283, y 1150, HOT: 1 pours, 1 cloths
+  ordinary   1 in 100 lose a try or do not get over; hearts 0.01 a go, sat down 0.00; 8.1 s; x 13050: 2
+x 13443 to 14033, y 1050, HOT: 1 pours, 1 cloths
+  ordinary   0 in 100 lose a try or do not get over; hearts 0.00 a go, sat down 0.00; 7.2 s
+x 14673 to 15195, y 1150: 1 pours, 1 cloths
+  ordinary   0 in 100 lose a try or do not get over; hearts 0.00 a go, sat down 1.83; 14.2 s
+x 18313 to 19015, y 1110, HOT: 2 pours, 1 cloths
+  ordinary  53 in 100 lose a try or do not get over; hearts 0.62 a go, sat down 1.34; 17.3 s; x 18950: 107, x 18900: 17
+x 19633 to 20193, y 1150, HOT: 1 pours, 1 cloths
+  ordinary   0 in 100 lose a try or do not get over; hearts 0.00 a go, sat down 0.40; 8.4 s
+x 20643 to 21353, y 1000, HOT: 2 pours, 1 cloths
+  ordinary   1 in 100 lose a try or do not get over; hearts 0.01 a go, sat down 1.28; 11.1 s; x 21150: 1, x 21200: 1
+x 22310 to 23420, y 1080, HOT: 2 pours, 2 cloths
+  ordinary   1 in 100 lose a try or do not get over; hearts 0.01 a go, sat down 1.29; 15.7 s; x 22900: 2
+x 5715 to 6155, y 914: 1 pours, 1 cloths
+  sure       0 in 100 lose a try or do not get over; hearts 0.00 a go, sat down 0.28; 6.9 s
+x 6788 to 7968, y 940: 1 pours, 2 cloths
+  sure       0 in 100 lose a try or do not get over; hearts 0.00 a go, sat down 0.88; 15.5 s
+x 12643 to 13283, y 1150, HOT: 1 pours, 1 cloths
+  sure       1 in 100 lose a try or do not get over; hearts 0.01 a go, sat down 0.00; 8.3 s; x 13050: 1
+x 13443 to 14033, y 1050, HOT: 1 pours, 1 cloths
+  sure       0 in 100 lose a try or do not get over; hearts 0.00 a go, sat down 0.00; 7.3 s
+x 14673 to 15195, y 1150: 1 pours, 1 cloths
+  sure       0 in 100 lose a try or do not get over; hearts 0.00 a go, sat down 1.22; 14.3 s
+x 18313 to 19015, y 1110, HOT: 2 pours, 1 cloths
+  sure      10 in 100 lose a try or do not get over; hearts 0.10 a go, sat down 1.43; 17.6 s; x 18900: 19
+x 19633 to 20193, y 1150, HOT: 1 pours, 1 cloths
+  sure       0 in 100 lose a try or do not get over; hearts 0.00 a go, sat down 0.32; 8.5 s
+x 20643 to 21353, y 1000, HOT: 2 pours, 1 cloths
+  sure       1 in 100 lose a try or do not get over; hearts 0.01 a go, sat down 1.30; 11.2 s; x 21150: 1
+x 22310 to 23420, y 1080, HOT: 2 pours, 2 cloths
+  sure       1 in 100 lose a try or do not get over; hearts 0.01 a go, sat down 1.37; 16.1 s; x 22900: 2
