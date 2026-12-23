@@ -42,6 +42,7 @@ import {
   perchPoseFor,
   placeBubble,
   besideSpot,
+  boxOn,
   cardKeeps,
   cardOnHim,
   dotOnHim,
@@ -1651,7 +1652,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         // (nor on what is live: World 5's butlers walk their boughs, and one walked in under a card already up)
         const onDanger = cardOnDanger(v, bx, by, run.bw, run.bh);
         // (nor on his next foothold: it gives way before it; put elsewhere for it only when it has been read a while where it is)
-        const onFoot = !!foot && bx < foot.x1 && bx + run.bw > foot.x0 && by - BUBBLE_TAG_H < foot.y1 && by + run.bh > foot.y0;
+        const onFoot = !!foot && boxOn([foot], bx, by, run.bw, run.bh);
         // (job 10: a card whose want has left the view never moves: it is over, so it ends instead (the moves seen sideways were it being
         //  placed again off him as the view came back to him after the bat's frame))
         const subjectGone = !!cur.line.about?.length && cur.line.about.every((id) => !(latest.current.engine()?.wantInView(id) ?? true));
@@ -1678,7 +1679,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
             }
           }
           if (nb) {
-            run.awayStuck = keeps.some((k) => k !== foot && nb!.x < k.x1 && nb!.x + run.bw > k.x0 && nb!.y - BUBBLE_TAG_H < k.y1 && nb!.y + run.bh > k.y0);
+            run.awayStuck = boxOn(keeps, nb.x, nb.y, run.bw, run.bh, foot);
             if (p.mode === 'perch') {
               p.bubDx = nb.x - run.dsx;
               p.bubDy = nb.y - run.dsy;
@@ -1764,7 +1765,8 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
           }
           tail.style.display = p.mode === 'pokey' && !p.by ? 'none' : '';
         }
-      } else if (bub && bubIn && !cur && now < run.fadeUntil) {
+      } else if (bub && bubIn && !cur && now < run.fadeUntil && !boxOn(cardKeeps(v, run.keeps), run.lastBx, run.lastBy, run.bw, run.bh)) {
+        // (its line is over, so it moves off nobody: fading, it is gone at once if he, or what is live, comes under it, ENG-W5T)
         bubOut = toggle(bub, 'out', true, bubOut);
         // (still on screen while it fades where it last stood: a finger aimed at it is its, not a punch; dotCardHit.ts)
         cardTrail.note(run.lastBx, run.lastBy, run.bw, run.bh, now, run.trailN);
