@@ -7,7 +7,7 @@
  *   4 BY TURNS         the otters look by turns; the basket bumps down onto the rafts
  *   5 OUT, OVER, IN    three gaps, each to another height
  *   6 BACK AND UP      another basket goes by, a glow in it, and nobody says a word; then his basket meets a wall no double jump clears: out, back onto the crate over his shoulder, up and in again
- *   7 ONLY TASTING     five rafts: the spear takes the front basket, and the line moves up with him on it
+ *   7 ONLY TASTING     four rafts, the spear AHEAD: each bite draws the line, and him, toward it; up onto a hung board and over it
  *   7c ONE BREATH      two otters, turn about, over two little roots: 2.2 s between their looks, and one hop is what fits in it
  *   8 THE CRUX         seven rafts, and the spear AHEAD, the line drawn to it; up over a hung board and over its head; then 2.2 s looks, a gap, the lid breaks, up the roots
  *   9 SHE STAYS        her hops get shorter; on the last root she does not fly on. Nothing else is there, and nobody says why
@@ -129,12 +129,14 @@ function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
   });
   /** the otters over a line of rafts, on posts */
   const posts = (x: number, n: number, pitch: number) => Array.from({ length: Math.ceil(n / 2) }, (_, i) => ({ x: Math.round(x + (0.9 + i * 2.1) * pitch), post: 62 })).filter((o) => o.x < x + n * pitch - 30);
-  // 7 ONLY TASTING
-  const q1 = { x0: 10260, x1: 10260 + 5 * 140, pitch: 140, floor: up(RAFT_UP) };
+  // 7 ONLY TASTING: the spear AHEAD, seen here for the first time and kindly: four rafts, the board hangs just past the dock, and he comes down out of everybody's sight. (DIRECT-57 was
+  // bored by five rafts of the spear behind him; the crux asks the same in full: the lead, 12-23)
+  const q1 = { x0: 10260, x1: 10260 + 4 * 140, pitch: 140, floor: up(RAFT_UP), eats: 'far' as const }, T = q1.x1, hang: Root = [T - 418, T - 156, RAFT_UP + 154];
   beat('7 only tasting', 9870, 11360, {
-    floors: [ground(9870, 10260, 60, true, true), ground(10960, 11360, 28, true, true)], flags: [at(9930, 60)], water: [gray(q1.x0, q1.x1)].map((w) => ({ ...w, x0: q1.x0, x1: q1.x1 })),
-    lunch: [{ x0: 10250, x1: 11160, floor: q1.floor, at: [[10150, up(60)]], otters: [...posts(q1.x0, 5, 140), { x: 11060 }], queue: q1 }],
-    petals: [petal(10040, 60), ...trail(10480, RAFT_UP, 4, 130), petal(11240, 28)],
+    floors: [ground(9870, 10260, 60, true, true), ground(T, 11360, 28, true, true), { x0: hang[0], x1: hang[1], y: up(hang[2]), thin: 24, style: 'branch', hung: 'board' }], flags: [at(9930, 60)], water: [{ ...gray(q1.x0, q1.x1), x0: q1.x0, x1: q1.x1 }],
+    lunch: [{ x0: easy ? 10190 : 10250, x1: T + 40, floor: q1.floor, at: [[easy ? 10080 : 10150, up(60)], [hang[0] + (easy ? 138 : 70), up(hang[2])]], otters: [{ x: 10236, floor: up(60) }, { x: hang[1] - 34, floor: up(hang[2]) }, { x: T + 30 }], queue: q1 }],
+    lookAlong: [{ at: 9930, floor: up(60), path: [[T - 110, up(100)]], speed: 700 }],
+    petals: [petal(10040, 60), petal(hang[0] + 175, hang[2]), petal(T - 70, hang[2], 40), petal(T + 280, 28), petal(T + 430, 28)],
   });
   beat('7b up', 11360, 11700, {
     floors: [pier(11456, 11590, 96), bough(11300, 11385, 128), bough(11500, 11590, 226), bough(11705, 11790, 216)], water: [gray(11360, 11700)], rings: [{ at: [11424, 11646], up: 'spear', high: 190, turn: 1.2 }],
@@ -156,7 +158,7 @@ function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
     floors: [{ x0: board[0], x1: board[1], y: up(board[2]), thin: 24, style: 'branch', hung: 'board' }, ground(B, B + 260, 90, true), ground(B + 260, B + 500, 60), ground(E, E + 260, 28, false, true)],
     flags: [at(flag, 90)], water: [{ ...gray(q2.x0, q2.x1), x0: q2.x0, x1: q2.x1 }, gray(E + 260, E + 380)],
     // (none under the board, his lantern would stand up through it: one is ON it)
-    lunch: [{ x0: q2.x0 - 10, x1: E + 240, floor: q2.floor, at: [[B + 390, up(60)], [board[0] + (easy ? 50 : 90), up(board[2])], [E + 110, up(28)]], queue: q2,
+    lunch: [{ x0: q2.x0 - (easy ? 60 : 10), x1: E + 240, floor: q2.floor, at: [[B + 390, up(60)], [board[0] + (easy ? 50 : 90), up(board[2])], [E + 110, up(28)]], queue: q2,
       otters: [{ x: q2.x0 + 110, post: 62 }, { x: q2.x0 + 345, post: 62 }, { x: board[1] - 34, floor: up(board[2]) }, { x: E + 160 }] }],
     // (upright the picture goes along the line to its front once and back, before he sets off: the spear is there)
     lookAlong: [{ at: flag, floor: up(90), path: [[E - 130, up(110)]], speed: 760 }],
@@ -188,7 +190,7 @@ function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
   const put = (name: string, ...pics: Pic[]) => { const w = beats.find((b) => b.name.startsWith(name))!.water![0] as { dress?: readonly Pic[] }; w.dress = [...(w.dress ?? []), ...pics]; };
   put('1', reeds(640, 100), braid(980, 520), reeds(1300, 110, true));
   put('3b', reeds(3110, 90), reeds(3600, 100, true)); put('4b', reeds(5060, 90)); put('5', reeds(6240, 100), reeds(7100, 100, true), mooring(5790, 90));
-  put('7 ', mooring(10220, 60), reeds(10990, 110)); put('8', mooring(B + 460, 60), reeds(E + 320, 90));
+  put('7 ', mooring(10200, 60), reeds(11000, 100)); put('8', mooring(B + 460, 60), reeds(E + 320, 90));
   // (the boughs grow: stilts from each one's underside down to what stands under it)
   const every = beats.flatMap((b) => b.floors ?? []);
   for (const b of beats) for (const f of (b.floors ?? []).filter((q) => q.thin && !q.hung)) {

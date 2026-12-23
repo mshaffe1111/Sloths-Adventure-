@@ -75,6 +75,16 @@ test('the crux: in the last third, a flag right before it, the line, a gap, the 
   }
 });
 
+test('the spear AHEAD twice, kindly first: a shorter line, out of sight as he lands; then the crux, longer, in the watch to the end; shown from the flag both times', () => {
+  for (const s of SETTINGS) {
+    const lines = all(s, 'lunch').filter((w) => w.queue), [a, b] = lines.map((w) => w.queue!);
+    assert.equal(lines.length, 2);
+    assert.ok([a, b].every((q) => q.eats === 'far') && b.x1 - b.x0 > a.x1 - a.x0 + 200, `${s}: ${a.x1 - a.x0} and ${b.x1 - b.x0} px`);
+    assert.ok(lines[0].x1 - a.x1 < 60 && lines[1].x1 - b.x1 > 200, `${s}: the first landing is free`);
+    assert.equal(all(s, 'lookAlong').length, 2);
+  }
+});
+
 test('ONE BREATH: two otters, both on an upright screen, the shortest time between looks a row may have; one hop to the next basket, and then none: out in the open, near enough to be gone before the ears', () => {
   for (const s of SETTINGS) {
     const w = all(s, 'lunch')[5];
