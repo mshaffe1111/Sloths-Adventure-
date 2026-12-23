@@ -51,8 +51,8 @@ export interface ClawRoot {
   /** the ends he can go round */
   round?: 'left' | 'right' | 'both';
   speed?: number;
-  /** old stumps standing on it, x0 to x1 and this high (px): solid, so his way on is underneath */
-  stumps?: ReadonlyArray<{ x0: number; x1: number; up: number }>;
+  /** old stumps standing on it, x0 to x1 and this high (px): solid, so his way on is underneath. `broken` (worked out, treeUp): a tall one with a marked root over it */
+  stumps?: ReadonlyArray<{ x0: number; x1: number; up: number; broken?: true }>;
   /** what holds it up, always one of these (nothing floats): it arches down at an end into the ground or the water there, or hangs from a living
    *  trunk that goes up out of the picture (solid too: no way past on top). `from` and `trunk` may both be given */
   from?: 'left' | 'right' | 'both';
@@ -107,10 +107,12 @@ export function clawGrown(r: ClawRoot, stilts: readonly StiltRoot[], platforms: 
 /** a stump taller than this is a tree to him (his best jump rises 186 px, Easy): wood and picture both go on up, into the first storey over it, or out of the picture
  *  as a trunk does (the lead, 11:58 AM, 12-23: a fall from above never lands inside a tree) */
 export const TREE_TALL = 200, TREE_TOP = -600;
-export function treeUp(r: Pick<ClawRoot, 'y'>, q: { x0: number; x1: number; up: number }, platforms: readonly StiltBox[]): number {
-  if (q.up <= TREE_TALL) return q.up;
-  const over = platforms.filter((p) => p.type === 'solid' && p.x < q.x1 && p.x + p.width > q.x0 && p.y + p.height <= r.y - TREE_TALL).map((p) => p.y + p.height);
-  return r.y - Math.max(TREE_TOP, ...over);
+export function treeUp(r: Pick<ClawRoot, 'y'>, q: { x0: number; x1: number; up: number }, platforms: readonly StiltBox[]): { up: number; broken?: true } {
+  if (q.up <= TREE_TALL) return { up: q.up };
+  const over = platforms.filter((p) => p.type === 'solid' && p.x < q.x1 && p.x + p.width > q.x0 && p.y + p.height <= r.y - TREE_TALL).sort((a, b) => b.y + b.height - a.y - a.height)[0];
+  // (under another marked root it would stand where he hangs: there it is broken off as high as it was laid, and his way over it stays open; 6-8, DIRECT-68)
+  if (over?.art === 'claw') return { up: q.up, broken: true };
+  return { up: r.y - Math.max(TREE_TOP, over ? over.y + over.height : TREE_TOP) };
 }
 /** a stilt no root should hang from, in words */
 export const stiltFaults = (rows: readonly StiltRoot[]): string[] => rows.flatMap((s) => [

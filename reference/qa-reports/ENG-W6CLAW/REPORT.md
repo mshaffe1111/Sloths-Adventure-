@@ -72,3 +72,8 @@ A tall stump's wood now goes as high as its picture: into the first floor over i
   toys give the same lines on e87fa94c0 without this work. The Claw's four: 432 of 432.
 FOUND, NOT MINE: the ink stamp's flat 40 px squares show as hard bands on tall wood (stills/ink-hard-bands-for-stroke-upright.jpg; strokeArt.ts stampInked).
 FOUND, NOT MINE: World 6's thin plank looks sawn along its underside. It is the kit's picture of a whole stump standing on the ground (assets/kits/w6.webp), squashed into a shelf.
+
+## AFTER THAT ROUND (12-23)
+- The bots' let-go from a liana: a press that did not take him off was never made again, and the thumb left on Jump climbed him to the liana's top for 20 s (6-8, adult and kid). Now it is
+  made again after 0.4 s. On 6-8 itself (899f54320, TIDE_SKILL off): 32 of 32 to the door, nobody lifted on: 26 Normal, 6 Easy. No test of its own: my small copy of the row never showed it.
+- A tall stump under another marked root is broken off as high as it was laid: grown into that root it stood where he hangs.
