@@ -1,0 +1,180 @@
+From e554fd7e2b1f6343685dedc242a470838c042197 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 11:38:43 +0000
+Subject: [PATCH 1/2] The test page packed: 438 files to 371, 109 free of its
+ 480. The seed lists are one file, the phone shell's plugins one, the borrowed
+ libraries one (index.js had outgrown its 6 MB), pictures under 112 KB go in
+ the packs; the game's build and the store build are byte for byte the same
+ [skip ci]
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01FhBbYNkzDVWVCfHCwa76yD
+---
+ tools/testlink/build.py                |  2 +-
+ tools/testlink/build.test.ts           | 14 ++++++++++++++
+ tools/testlink/vite.testlink.config.ts | 23 +++++++++++++++++------
+ 3 files changed, 32 insertions(+), 7 deletions(-)
+
+diff --git a/tools/testlink/build.py b/tools/testlink/build.py
+index 9c5475cf2..c7f199ec4 100644
+--- a/tools/testlink/build.py
++++ b/tools/testlink/build.py
+@@ -128,7 +128,7 @@ def finish(here: Path, note: str, max_files: int = MAX_FILES) -> int:
+     if bad:
+         for b in bad:
+             print(f'test link: FAIL: {b}')
+-        print('test link: no map written. Inline more small pictures or pack them (INLINE_KB and ART_PACK in vite.testlink.config.ts) '
++        print('test link: no map written. Inline more small pictures or pack them (INLINE_KB, JOINED and ART_PACK in vite.testlink.config.ts) '
+               'before publishing.')
+         return 1
+     print(f'test link: {n} files (limit {max_files}, {max_files - n} free; largest file {largest_mb(dist):.1f} MB, limit {MAX_FILE_MB})')
+diff --git a/tools/testlink/build.test.ts b/tools/testlink/build.test.ts
+index 36b6634d2..c552f4c09 100644
+--- a/tools/testlink/build.test.ts
++++ b/tools/testlink/build.test.ts
+@@ -105,6 +105,12 @@ print(json.dumps({'n': build.count_files(d), 'mb': build.largest_mb(d), 'bad': b
+   assert.equal(idx.length, 1);
+   assert.ok(fs.statSync(path.join(out, 'assets', idx[0])).size < 6e6, 'index.js is code, not pictures');
+   assert.ok(fs.readdirSync(path.join(out, 'assets')).some((f) => f.startsWith('artpack-')), 'the art packs are built');
++  // (LINK-PACK 12-23: the 18 seed lists are one file, the phone shell's plugins another, and neither is asked for as the page opens but the shell's)
++  const js = fs.readdirSync(path.join(out, 'assets')).filter((f) => f.endsWith('.js'));
++  assert.equal(js.filter((f) => /^seeds-/.test(f)).length, 0, 'no seed list is a file of its own');
++  assert.equal(js.filter((f) => /^seedlists-/.test(f)).length, 1);
++  assert.equal(js.filter((f) => /^phoneshell-/.test(f)).length, 1);
++  assert.doesNotMatch(fs.readFileSync(path.join(out, 'index.html'), 'utf8'), /seedlists-/, 'the seed lists wait until a listed stage asks');
+ });
+ 
+ test('R-165.252: the map is against the last PUBLISHED build, not a pre-build that was never published (D72)', () => {
+@@ -144,6 +150,14 @@ test('R-165.252 (LINK-ROOM): the test link names each new URL(picture) as a ?url
+   assert.equal(artAsImports("// new URL('../../assets/none.webp', import.meta.url)\nnew URL(`../../assets/hud/${n}.webp`, import.meta.url);\nnew URL('../../assets/x.mp3', import.meta.url);", id), null);
+ });
+ 
++test('LINK-PACK: what goes into the scripts: a picture under 112 KB, any other file under 96 (a recorded sound keeps its audio pack), a font never', async () => {
++  const { inlined } = await import('./vite.testlink.config.ts');
++  const kb = (n: number) => n * 1024;
++  for (const f of ['a.webp', 'a.png']) { assert.equal(inlined(f, kb(112) - 1), true, f); assert.equal(inlined(f, kb(112)), false, f); }
++  for (const f of ['a.mp3', 'a.webm']) { assert.equal(inlined(f, kb(96) - 1), true, f); assert.equal(inlined(f, kb(96)), false, `${f}: over 96 KB it stays a file, for pack_audio`); }
++  assert.equal(inlined('a.woff2', 10), false);
++});
++
+ // D174 (CI #121, R-165.660): a test link is built only from a tree that holds main's last release. The World 3 line (t-eng-w3) was cut
+ // from release 0.10.2 and ran three releases behind main; a 3-1 preview nearly went over Matt's release-6 link without 2-6..2-9.
+ // A git repo of the test's own: main's release B after the line forked at A; the line's tip C lacks B until main is merged into it.
+diff --git a/tools/testlink/vite.testlink.config.ts b/tools/testlink/vite.testlink.config.ts
+index 85139cc0f..915eeed3f 100644
+--- a/tools/testlink/vite.testlink.config.ts
++++ b/tools/testlink/vite.testlink.config.ts
+@@ -30,10 +30,21 @@ function gitCommit(): string {
+ // script that names it (most of them into index.js, which reached 14.6 MB of the artifact's 16 MB a file). Here, test link only, each
+ // such literal becomes an import of 'x.webp?url' (the same url, or the same data: url once inlined), so the picture is a module of its
+ // own and goes in the art packs below with every other one. (Template-literal names already go through import.meta.glob ?url.)
+-/** pictures under this many KB are inlined (test link only) */
+-export const INLINE_KB = 96;
++/** pictures under this many KB are inlined (test link only); anything else (a recorded sound) under OTHER_KB: sounds have packs of their own, build.py */
++export const INLINE_KB = 112;
++export const OTHER_KB = 96;
++/** whether a file goes into the script that names it: a font never (index.html preloads them by path, and an inlined one left its preload pointing at nothing) */
++export const inlined = (file: string, bytes: number) => !/\.woff2?$/.test(file) && bytes < (/\.(webp|png)$/.test(file) ? INLINE_KB : OTHER_KB) * 1024;
+ /** an art pack's most bytes: the artifact takes 16 MB a file, and LINK-ROOM's goal keeps every file under 13 MB (build.py MAX_FILE_MB) */
+ export const ART_PACK = 11_000_000;
++/** small scripts of one kind, joined (test link only): each was a file of its own under the artifact's 511. The proven seed lists (18, 0.4 MB in
++ *  all, asked for as a listed stage starts) and the phone shell's plugins (7, 22 KB). The real game keeps them apart: a phone there fetches one list */
++export const JOINED = [
++  { name: 'seedlists', test: /[\\/]gen2[\\/]proven[\\/]seeds-[^\\/]+\.ts$/ },
++  { name: 'phoneshell', test: /[\\/]node_modules[\\/]@capacitor[\\/]/ },
++  // (React and the rest of the borrowed code out of index.js, as the real game has it (tools/perf/chunkplan.mjs): index.js had grown to 6.04 MB of code)
++  { name: 'vendor', test: /[\\/]node_modules[\\/](?!@capacitor[\\/])/ },
++];
+ export const NEW_URL_ART = /new URL\(\s*(['"])([^'"`$\n]+?\.(?:webp|png))\1\s*,\s*import\.meta\.url\s*\)/g;
+ export function artAsImports(code: string, id: string): string | null {
+   const imports: string[] = [];
+@@ -63,7 +74,8 @@ export default defineConfig({
+   // (a QA build: the control test, #ctest, opens here and not in the shipped game: src/game/playRecorder.ts qaBuild, UI-15)
+   define: { __GIT_COMMIT__: JSON.stringify(gitCommit()), __BUILD_TIME__: JSON.stringify(t), 'import.meta.env.VITE_QA_BUILD': JSON.stringify('1') },
+   plugins: [artImports, react(), tailwindcss()],
+-  // (small pictures, under 96 KB since 11-20 LINK-ROOM (R-165.252: 479 files at 64 KB, one under build.py's 480 cap, with index.js at
++  // (12-23 LINK-PACK: 112 KB for pictures, and the seed lists and the phone's plugins joined (JOINED): 438 files to 371, 109 free; the packs and
++  // so the first load grow by about 7 MB. Before: small pictures, under 96 KB since 11-20 LINK-ROOM (R-165.252: 479 files at 64 KB, one under build.py's 480 cap, with index.js at
+   // 14.6 MB of the artifact's 16 MB a file), are inlined as data: urls, and every picture module goes in the art packs (artpack-*.js,
+   // each at most ART_PACK bytes) instead of the script that imports it: 408 files, index.js 4.6 MB, the largest pack about 10 MB.
+   // Before: 64 KB since 11-15 link #5 (inlined into index.js, so 64 KB was its ceiling), 48 KB 11-14, 32 KB 10-30 when the recorded music
+@@ -71,10 +83,9 @@ export default defineConfig({
+   build: {
+     outDir: 'tools/testlink/dist',
+     emptyOutDir: true,
+-    // (fonts stay files: index.html preloads them by path, and an inlined one left its preload pointing at nothing)
+-    assetsInlineLimit: (file: string, content: Buffer) => !/\.woff2?$/.test(file) && content.length < INLINE_KB * 1024,
++    assetsInlineLimit: (file: string, content: Buffer) => inlined(file, content.length),
+     // (a picture module is `export default "<url>"`, its id the file with any ?url query; the packs load with index.js, as the inlined
+     // pictures did inside it)
+-    rollupOptions: { output: { codeSplitting: { groups: [{ name: 'artpack', test: /\.(webp|png)(\?|$)/, maxSize: ART_PACK }] } } },
++    rollupOptions: { output: { codeSplitting: { groups: [{ name: 'artpack', test: /\.(webp|png)(\?|$)/, maxSize: ART_PACK }, ...JOINED] } } },
+   },
+ });
+-- 
+2.43.0
+
+
+From e43091e2e47a37ace5b7cbdf62c5c67a79ced9c9 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 11:46:20 +0000
+Subject: [PATCH 2/2] LINK-PACK: the report, tapeTrack's blind spot as an
+ engine item, and What's New 0.10.21 as a draft [skip ci]
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01FhBbYNkzDVWVCfHCwa76yD
+---
+ reference/qa-reports/LINKPACK/REPORT.md       | 20 +++++++++++++++++++
+ .../LINKPACK/whatsnew-0.10.21-draft.json      | 13 ++++++++++++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 reference/qa-reports/LINKPACK/REPORT.md
+ create mode 100644 reference/qa-reports/LINKPACK/whatsnew-0.10.21-draft.json
+
+diff --git a/reference/qa-reports/LINKPACK/REPORT.md b/reference/qa-reports/LINKPACK/REPORT.md
+new file mode 100644
+index 000000000..c69387718
+--- /dev/null
++++ b/reference/qa-reports/LINKPACK/REPORT.md
+@@ -0,0 +1,20 @@
++# LINK-PACK: room in the test page for release B (12-23)
++
++**STATE:** done and tested on J7.1 (1e98c9f69) and put on J8 (2aefee463). NOT PUSHED: it waits for Matt's word in REL-52's session.
++**Next step:** main's merge commit ba83039a1 into the line that builds the link, then `python3 tools/testlink/build.py`.
++
++| | before | after |
++|---|---|---|
++| files (limit 480) | 438 | 371, on J7.1 and on J8 with main |
++| first load, 20 Mbit line, middle of 3 | 11.5 s, 44.5 MB | 13.6 s, 49.6 MB |
++
++The seed lists, the phone shell's plugins and the borrowed libraries are one file each; pictures up to 112 KB (was 96) go in the packs. INLINE_KB is the dial.
++The game's build and the store build: byte for byte the same (1,318 and 1,314 files). smoke.mjs OK; 5-1 played to the door on the packed page, both shapes, 0 px drift.
++
++**What build.py checks (D174):** that main's TIP, the merge commit itself, is in the line: `merge-base(HEAD, origin/main) == origin/main`. J8 holds the 0.10.20 candidate
++4f2bc1710, whose game is main's to the byte, and is refused all the same, because ba83039a1 is not in it. A trial merge of main into J8 has no conflict and passes: 371 files.
++
++## For the engine line, found here, not mine
++- **tapeTrack.ts cannot record 1-1 (layouts 1 and 2: "none found") or 1-4 (layout 1: "found, not followed").** The same on 0.10.19's main. So tapeplay.mjs cannot play those
++  listed rolls on the built page. botTape.ts records the hand-made levels; it was not tried on listed ones.
++- DIRECT-59's tape for 5-9 Normal (tapes/kid-normal-2) drifts 231.6 px at frame 2,070, packed page or not: it is for an older layout.
+diff --git a/reference/qa-reports/LINKPACK/whatsnew-0.10.21-draft.json b/reference/qa-reports/LINKPACK/whatsnew-0.10.21-draft.json
+new file mode 100644
+index 000000000..5a962c1a8
+--- /dev/null
++++ b/reference/qa-reports/LINKPACK/whatsnew-0.10.21-draft.json
+@@ -0,0 +1,13 @@
++{
++  "version": "0.10.21",
++  "date": "2026-12-23",
++  "title": "All the way up to her parlour",
++  "items": [
++    "World 5 goes on: five new stages, all the way up to her parlour.",
++    "5-5: golden orchids! If I pick one, that resting place is gone. Do I dare?",
++    "5-6: I creep under the tablecloths. Dot does the rude bits.",
++    "5-7: a whole tree of hiding places. Everyone in it sat down for just a minute.",
++    "5-8: the moonflowers breathe. I walk when they do, and I don't stop to stare.",
++    "5-9: tiny rooms up the stairs, one rule in each. If I miss, I start that room again."
++  ]
++}
+-- 
+2.43.0
+
