@@ -159,7 +159,8 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
     S('sprint', 'Lights in the Roots', 'The roots go dark. Let the firefly light the way.'),
     S('vine_runner', 'Through the Roots', 'Raise the water, lower the water, and find what Dot left you.'),
     S('ascent', 'Stilt Climb', 'Climb the stilt roots up out of the swamp.'),
-    S('gauntlet', 'Blackwater', 'Fight through the blackwater and reach the shrine.'),
+    // (6-9 is a direct level (direct/level69.ts): the shrine alone opens its exit)
+    S('sprint', 'Everybody Was There', 'Hang on. Let the light in.'),
   ],
   7: [
     S('sprint', 'The Open Door', 'The temple door stands open. Go in.'),
