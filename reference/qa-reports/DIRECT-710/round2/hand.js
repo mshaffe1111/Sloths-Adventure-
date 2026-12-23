@@ -1,0 +1,49 @@
+// 7-10, ROUND 2: the drawing for DIRECT-54's rule (SCOUT-W7, 12-23). It only draws, it decides nothing. Needs ../films.js and ../w7-brow-page/brow.js (his face, the same one as in 7-9's hall 9).
+// World px, 440 wide, y DOWN: the slabs' top is y 0, the floor below is y LOW. Slab i (0 to 4) lies from 30+76i to 106+76i.
+//   drawBack({ look, wide, smile })         him behind the hall. look -1..1, wide 0..1 (he has remembered something), smile 0..1
+//   drawHall(gone)                          both storeys; gone = [bool x5]: the light falls through every hole on that column and one to each side
+//   drawSlab(i, { y, crack, shake })        y = its top (0 in its place, LOW-34 when it lies below), crack 0..1 (its last breath), shake px
+//   drawPlace(i, state)                     a place to knock on, under slab i: 'dark', 'lit', 'cracked' (Pokey's knock, waiting for his), 'done', 'covered'
+//   drawPrint(x, y, q)                      q 1..0: burns down for one breath
+//   drawHand({ x, y, act, k, f, finger, up })   x, y = what it stands or lands on. act: 'stand' | 'hop' (k 0..1 over its arc) | 'tock' (knocks on a shut slab from above, k 0..1) |
+//                                           'elbow' (it is in the hole up to the elbow, x = the hole, k = seconds it has been feeling about) | 'reach' (through hole x to the place at to, k 0..1) | 'pat' (k 0..1, on what stands at to)
+const HW=440,LOW=274,TH=34,mid=i=>68+76*i,ST2='#5a6474',ST3='#6a7585';
+function drawBack(o){x.save();x.translate(220,0);rr(-190,-190,380,196,60,'#3d4552',GD);x.strokeStyle='#2f6f6b';x.lineWidth=7;x.beginPath();x.arc(0,-92,30,.6,5.7);x.stroke();ln([[0,-92],[0,-62]],7,'#2f6f6b');x.scale(.8,.8);x.translate(0,-486);
+  drawFace({x:0,y:0,open:.62+.38*(o.wide||0),look:o.look||0});x.restore()}
+function drawHall(gone){
+  // below: dark, and lit where he can reach
+  x.fillStyle='#12151c';x.fillRect(0,0,HW,LOW);for(let r=0;r<3;r++)for(let i=0;i<6;i++)rr(-40+i*84+(r%2)*42,40+r*80,82,78,4,'#171b24');
+  const lit=[0,1,2,3,4].map(i=>gone[i]||gone[i-1]||gone[i+1]);
+  gone.forEach((g,i)=>{if(!g)return;const a=mid(i)-38,L=x.createLinearGradient(0,0,0,LOW);L.addColorStop(0,'rgba(255,217,138,.42)');L.addColorStop(1,'rgba(255,217,138,.13)');x.fillStyle=L;x.beginPath();x.moveTo(a,TH);x.lineTo(a+76,TH);x.lineTo(a+152,LOW);x.lineTo(a-76,LOW);x.fill()});
+  rr(-60,LOW,HW+120,500,0,'#3b4350');lit.forEach((l,i)=>{x.fillStyle=l?'#ffd98a':'#566071';x.fillRect(mid(i)-38,LOW,76,l?6:4)});x.fillStyle='#566071';x.fillRect(-60,LOW,90,4);x.fillRect(410,LOW,90,4);
+  // the sills that hold the slabs
+  rr(-60,0,90,TH,0,'#566071');rr(410,0,90,TH,0,'#566071');x.fillStyle='#8390a3';x.fillRect(-60,0,90,5);x.fillRect(410,0,90,5);rr(-60,TH,72,LOW-TH,0,'#2b323f');rr(428,TH,72,LOW-TH,0,'#2b323f')}
+function drawSlab(i,o={}){const a=mid(i)-38,s=(o.shake||0)*Math.sin(T0*70);x.save();x.translate(s,o.y||0);rr(a+1,0,74,TH,4,'#7d8696',GD);x.fillStyle='#a3adba';x.fillRect(a+3,1,70,5);
+  // cracked from the start: a crack gives. In its last breath they light up
+  const c=o.crack||0,g=c>0?GOLD:'#39404c';for(const p of[[[12,0],[20,12],[14,22],[24,34]],[[44,0],[38,10],[50,20],[46,34]],[[62,6],[56,16],[64,26]]])ln(p.map(q=>[a+q[0],q[1]]),2.2+2.4*c,g);x.restore()}
+function drawPlace(i,st){const a=mid(i),b=LOW-58,l=st==='lit',c=st==='cracked',d=st==='done';x.save();if(st==='dark')x.globalAlpha=.4;el(a,b,27,27,d?'#20252f':'#2b323f',GD);
+  if(!d)for(const r of[20,12]){x.strokeStyle=c?GOLD:l?GL:'#4c7f7c';x.lineWidth=5;x.beginPath();x.arc(a,b,r,.5,5.8);x.stroke()}
+  if(c)for(const p of[[[-20,-14],[-6,-4],[-10,8]],[[18,-12],[6,2],[12,16]]])ln(p.map(q=>[a+q[0],b+q[1]]),3,'#fff6dc');
+  if(d)for(const p of[[[-16,-10],[-2,0],[-8,16]],[[14,-14],[4,0],[14,12]]])ln(p.map(q=>[a+q[0],b+q[1]]),3,'#4a5464');x.restore()}
+const drawPrint=(a,b,q)=>{if(q<=0)return;x.save();x.strokeStyle=GOLD;x.lineWidth=4;x.globalAlpha=.95;x.beginPath();x.ellipse(a,b-2,10+30*q,3+7*q,0,0,7);x.stroke();x.globalAlpha=.3;el(a,b-2,10,3.5,GOLD);x.restore()};
+// an arm in two thick pieces, the joint a ball
+const limb=(p,w=36)=>{ln(p,w+6,GD);ln(p,w,ST2);for(const q of p.slice(1,-1))el(q[0],q[1],w*.62,w*.62,ST3,GD)};
+// the hand itself, wrist at 0,0, fingers down: spread, four fingers, bent by the list b
+function paw(a,b,rot,bend,o={}){x.save();x.translate(a,b);x.rotate(rot);rr(-34,-8,68,46,18,ST2,GD);for(let i=0;i<4;i++){const q=-25+i*16.6,e=bend[i]||0;ln([[q,30],[q+(i-1.5)*3,50],[q+(i-1.5)*3+e*13,68-Math.abs(e)*7]],17,GD);ln([[q,30],[q+(i-1.5)*3,50],[q+(i-1.5)*3+e*13,68-Math.abs(e)*7]],12.5,ST3)}
+  if(!o.fist)ln([[-34,10],[-50,24]],17,GD),ln([[-34,10],[-50,24]],12.5,ST3);x.restore()}
+function drawHand(o){const k=o.k||0,a=o.x,b=o.y||0,f=o.f||1,side=a<220?-1:1,sh=[220+side*176,-150];
+  if(o.act==='elbow'||o.act==='reach'){const to=o.to??a;let ha,hb,rot,bend;
+    if(o.act==='elbow'){ha=a+Math.sin(k*2.1)*34;hb=o.found?mix(150,(o.foundY??LOW-90)-62,ez(cl(k))):128+Math.sin(k*3.3)*16;rot=-Math.sin(k*2.1)*.32;bend=[0,1,2,3].map(i=>Math.sin(k*7+i*1.3)*.9)}
+    else{const v=ez(cl(k));ha=mix(a,to,v);hb=mix(90,LOW-106,v);rot=0;bend=[-.2,-.1,.1,.2]}
+    // the arm above, lying in the hole at the elbow; then the forearm inside it
+    limb([sh,[a+side*46,-66],[a,14]],38);limb([[a,14],[ha,hb]],32);paw(ha,hb,rot,bend);
+    // the edge of the hole lies over the arm
+    return}
+  if(o.act==='pat'){const v=Math.sin(cl(k)*Math.PI*2)**2,ha=o.to??a,hb=(o.toY??LOW-90)-74+10*v;limb([sh,[a+side*46,-66],[a,14]],38);limb([[a,14],[ha,hb]],32);paw(ha,hb,0,[.1,0,0,-.1]);return}
+  if(o.act==='tock'){const q=Math.abs(Math.sin(cl(k)*Math.PI*2)),hb=b-66-q*34;const e=a<130?58:a>310?-58:side*70;limb([sh,[a+e,hb-78],[a,hb]],38);x.save();x.translate(a,hb);rr(-32,-10,64,52,18,ST2,GD);for(let i=0;i<4;i++)rr(-31+i*16,24,15,26,7,ST3,GD);x.restore();return}
+  // on two fingers, as in the minute before the fight
+  const up=o.act==='hop'?Math.sin(Math.PI*cl(k))*120:o.up||0,y=b-up,w=o.act==='stand'&&o.walk?Math.sin(o.walk)*13:0;limb([sh,[a+side*64,y-160],[a,y-98]],38);
+  for(const[q,d]of[[-12,-9+w],[12,11-w]]){ln([[a+q,y-58],[a+d,y-28],[a+d+f*3,y-7]],19,GD);ln([[a+q,y-58],[a+d,y-28],[a+d+f*3,y-7]],14,ST3)}rr(a-34,y-104,68,52,19,ST2,GD);
+  if(o.finger){ln([[a+f*24,y-84],[a+f*32,y-134]],18,GD);ln([[a+f*24,y-84],[a+f*32,y-134]],13,'#aeb8c6')}else{ln([[a+f*26,y-76],[a+f*42,y-64]],18,GD);ln([[a+f*26,y-76],[a+f*42,y-64]],13,ST3)}}
+// what lies in front of an arm in a hole: draw it after drawHand. The lip of the slabs beside it
+function drawLip(i){x.fillStyle='#a3adba';for(const d of[-1,1]){const a=mid(i)+d*38;ln([[a,2],[a+d*10,2]],6,'#a3adba')}}
