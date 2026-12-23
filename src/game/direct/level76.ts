@@ -17,19 +17,19 @@ import { BAY, topOf, type DugHall } from '../dugHall.ts';
 
 export const LEVEL_76 = '7-56';
 export const WORDS_76 = { name: 'Falling Floors', description: 'Dig your way down. The floors are old.' } as const;
-const S76 = {
+export const S76 = {
   top: 1000, spawn: 160,
   /** the empty hall: 3 s of nothing (285 px/s), then the first carving's sill */
   hall: 1000,
   /** the rock over each way out, and the road from there to the next hall's sill */
-  over: 200, road: [640, 420, 420],
+  over: 200, road: [300, 220, 220],
   /**
    * 4: ground `a`; a wall over a doorway, so nobody goes over the top; a real drop under a low roof (`room` px): three tiles with gaps, no room for a high hop. Then ground and THE ROOF HE KNOCKS ON,
-   * three stones, the first two cracked, a petal on the first; the way on is over it (`up`), `b` along and down again
+   * two storeys of it (`up` each): in the first the near stone is cracked, in the second the far one, a petal on each; he goes up through what he brought down, twice, then `b` along and down again
    */
-  once: { a: 260, gap: 84, tile: 92, n: 3, room: 141, land: 120, stones: 'ccp', up: 135, b: 260, after: 200 },
+  once: { a: 150, gap: 150, tile: 92, n: 3, room: 141, land: 120, stones: ['cpp', 'ppc'], up: 135, b: 200, after: 120 },
   /** 5: the shaft of light: three tiles a row over the floor, and the step up to them */
-  rest: { a: 200, step: 90, tile: 100, n: 3, up: 140, b: 260 },
+  rest: { a: 120, step: 90, tile: 100, n: 3, up: 140, b: 180 },
 } as const;
 const HALL_WIDE = 9 * BAY.w;
 
@@ -47,7 +47,8 @@ export function level76Layout(s: Setting): DirectLayout {
   const beat = (name: string, x1: number, b: Omit<Beat, 'name' | 'x0' | 'x1'>) => { marks.beats.push({ name, x0: x, y }); beats.push({ name, x0: x, x1, ...b } as Beat); x = x1; };
   /** a dig and the hall it breaks: its flag on the sill, the hall, the rock over its way out and the road on */
   const dig = (name: string, kind: string, k: number) => {
-    const b = digHallLayout(s, kind, 1).beats[0], h: DugHall = { ...b.dug!, x0: x, y }, x0 = x, y0 = y, x1 = x0 + HALL_WIDE, r = h.falls!.door.r, out = topOf(h, r + 1), next = x1 + T.road[k];
+    // (petals in the rock of the first hall too: what he digs pays from the first time on)
+    const b = digHallLayout(s, kind, 1).beats[0], h: DugHall = { ...b.dug!, x0: x, y, falls: { ...b.dug!.falls!, ...(k === 0 ? { finds: 3 } : {}) } }, x0 = x, y0 = y, x1 = x0 + HALL_WIDE, r = h.falls!.door.r, out = topOf(h, r + 1), next = x1 + T.road[k];
     foot = Math.max(foot, topOf(h, h.rows.length));
     marks.halls.push({ x0, y: y0, out });
     beat(name, next, {
@@ -61,12 +62,13 @@ export function level76Layout(s: Setting): DirectLayout {
   dig('2 the first dig, hall 1, down', 'dig-short', 0);
   dig('3 the second dig, hall 2, through', 'dig-second', 1);
 
-  { const O = T.once, a = x + O.a, c = a + O.gap + O.n * (O.tile + O.gap), k0 = c + O.land, k1 = k0 + O.stones.length * CEIL.w, end = k1 + O.b + O.after; drops.push([a, c]);
+  { const O = T.once, a = x + O.a, c = a + O.gap + O.n * (O.tile + O.gap), k0 = c + O.land, k1 = k0 + O.stones[0].length * CEIL.w, end = k1 + O.b + O.after; drops.push([a, c]);
     beat('4 everything at once', end, {
-      floors: [rock(x, a, y), rock(c, end, y), rock(k1, k1 + O.b, y - O.up, O.up)],
-      beams: [{ x0: a - 26, x1: a, y: y - 760, thick: 760 - O.room }, { x0: a, x1: k0, y: y - O.room - 24, thick: 24 }],
+      floors: [rock(x, a, y), rock(c, end, y), rock(k1, k1 + O.b, y - 2 * O.up, 2 * O.up)],
+      beams: [{ x0: a - 26, x1: a, y: y - 760, thick: 760 - O.room }, { x0: a, x1: k0 - 26, y: y - O.room - 24, thick: 24 }, { x0: k0 - 26, x1: k0, y: y - 760, thick: 760 - O.room }],
       cracks: Array.from({ length: O.n }, (_, k) => ({ x0: a + O.gap + k * (O.tile + O.gap), x1: a + (k + 1) * (O.gap + O.tile), y, lands: NaN })),
-      ceilings: [{ x: k0, y: y - O.up, stones: O.stones, petals: [0] }],
+      petals: Array.from({ length: O.n }, (_, k) => ({ x: a + O.gap + k * (O.tile + O.gap) + O.tile / 2, floor: y, n: 1 })),
+      ceilings: O.stones.map((stones, k) => ({ x: k0, y: y - (k + 1) * O.up, stones, petals: [stones.indexOf('c')] })),
     });
     marks.once = { a, c, k0, k1 }; }
 
@@ -74,6 +76,7 @@ export function level76Layout(s: Setting): DirectLayout {
     beat('5 the rest, in the light', end, {
       floors: [rock(x, end, y), rock(a, t, y - R.up / 2, R.up / 2)],
       cracks: Array.from({ length: R.n }, (_, k) => ({ x0: t + k * R.tile + 2, x1: t + (k + 1) * R.tile - 2, y: up, lands: y })),
+      petals: Array.from({ length: R.n }, (_, k) => ({ x: t + (k + 0.5) * R.tile, floor: up, n: 1 })),
     }); }
 
   dig('6 the deep dig, hall 3, save, then up', 'dig-deep', 2);
