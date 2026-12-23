@@ -4,7 +4,7 @@
  *              BUG.shut s (then the water's own second, waterLight.ts). He stands still: they drift home, one, two, five. Swimming under one is no bump
  *   a lantern  a pod hanging empty. He stands still beside it and Flicker flies over and sits in it: its water clears. He stays there until he is
  *              called to the next, and a fall puts Pokey back where he called him (BACK_MOST px at the most; further, the last root). One whose light
- *              moves (WaterLight.to) floats: it leaves when he is in its light and waits when he falls behind; each bunch that `dims` it and is
+ *              moves (WaterLight.to) floats: it leaves when he is in its light, waits when he falls behind, and comes to whichever bank or root he stands on; each bunch that `dims` it and is
  *              scattered takes a step off its circle, BUMPS of them all of it
  *   a guide    Flicker goes first: always one stop ahead, every stop he has lit stays lit
  *   a settle   he stands still in it: fireflies settle all over him, but for a gap beside his head the size of a hummingbird. Flicker sits in it
@@ -88,7 +88,13 @@ export const LANTERN = {
 } as const;
 /** a floating one waits when he is this share of its circle behind its middle; a bump takes this much of its circle; this many are all of it */
 /** (`even`: a light's row counts its quickest at half as much again as its mean; a floating one goes evenly, just under that) */
-export const FLOAT = { even: 1.4, behind: 0.5, /** he is this share of its circle ahead of its middle: it hurries after him, this much faster */ ahead: 0.25, hurry: 1.6, bump: 0.25, bumps: 3 } as const;
+export const FLOAT = { even: 1.4, behind: 0.5, /** he is this share of its circle ahead of its middle: it hurries after him, this much faster */ ahead: 0.25, hurry: 1.6, /** and this much faster it comes to him on a bank or a root */ back: 2.6, bump: 0.25, bumps: 3 } as const;
+/** where a floating light goes to be of use to one who stands dry at `x` on a bank or root from `a` to `z`: just off its lip on the way on (`on`), so he drops
+ *  into it from there, never off its own way (`x0` to `to`) */
+export const comesTo = (a: number, z: number, r: number, x0: number, to: number): number => {
+  const on = Math.sign(to - x0), at = on > 0 ? z + r * 0.6 : a - r * 0.6;
+  return Math.max(Math.min(x0, to), Math.min(Math.max(x0, to), at));
+};
 /** a fall puts him back to Flicker from no further than this (px) */
 export const BACK_MOST = 900;
 /** the dark: the most a level may ask, what a scattered bunch adds, the most there ever is, Easy's share, how far round him bunches count (px) */

@@ -26,11 +26,12 @@ The water's lights are ENG-W6A's (`reference/qa-reports/ENG-W6A/LEVEL-BUILDER.md
 - Its light must reach 20 px past the lip he goes in from. Over dry land hang the pod 140 px up, so it clears his head; over water 96.
 - When Pokey is within 640 px of the next empty pod, Flicker comes along to lean at it. The pool he left stays clear until he is called.
 - A fall puts Pokey back where he called Flicker, from 900 px at the most; further, the last root.
-- **It floats** if its light has a `to`: the pod then hangs over the light's own `x`. Set `secs` to the way divided by 98. It leaves when he gets in, waits when he falls behind and hurries when he is ahead. It is not a step.
-- **Let go:** hang the pod past `bars`, its circle under a high shelf. While he stands on the shelf the view keeps him and the circle in it.
+- **It floats** if its light has a `to`: the pod then hangs over the light's own `x`. Set `secs` to the way divided by 98. It leaves when he gets in, waits when he falls behind and hurries when he is ahead. **It comes to whichever bank or root he stands on**, so a root with a flag may stand in its road. It is not a step.
+- **Let go:** hang the pod past `bars` (a floor block of yours, never a thin wall: the bots' map walks through those), its circle under a high shelf. A limb to be climbed to stands 200 px or more up, or he jumps to it and skips the climb. While he stands on the shelf the view keeps him and the circle in it.
 
 ## Lines
-`says: [{ x, text, on: 'fireflies:gap' }]` waits until Flicker sits down in the gap.
+- Moments to wait on, or to end a card with: `'fireflies:home'` (they came home because he stood still), `'fireflies:called'` (Flicker is in a pod), `'fireflies:gap'` (he sits in the gap).
+- **`dotAway: true`** on the level: Dot never flies in and the engine says none of its own lines. Only yours are said, each with its speaker (`story`); one without, or by Dot, throws. The locked exit still speaks.
 
 ## Never
 - Never a pool that can be crossed without its lantern when the lantern matters: 700 px or more of gray, or a root less than you think.

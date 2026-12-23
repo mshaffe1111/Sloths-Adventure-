@@ -9,7 +9,7 @@ import type { VeilLight } from '../lightField.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import { calm, isStill, newStill, stepStill, type StillSetting } from '../stillness.ts';
 import { LIGHT } from '../waterLight.ts';
-import { BACK_MOST, ballOf, brushes, BUG, bumped, type Bunch, FLOAT, FIREFLIES_MOMENTS, homeAt, LANTERN, lightNamed, nightNow, NIGHT, SETTLE, standOf, type FirefliesLaid, type Guide, type Lantern } from '../fireflies.ts';
+import { BACK_MOST, ballOf, brushes, BUG, bumped, comesTo, type Bunch, FLOAT, FIREFLIES_MOMENTS, homeAt, LANTERN, lightNamed, nightNow, NIGHT, SETTLE, standOf, type FirefliesLaid, type Guide, type Lantern } from '../fireflies.ts';
 import { drawFlicker, stampBug, warmFireflies } from '../firefliesArt.ts';
 
 export interface BunchNow {
@@ -43,6 +43,8 @@ export interface LanternNow {
   /** a floating one: its way */
   to?: number;
   r: number;
+  /** its circle's middle, and the top of the water it is on */
+  water?: { x: number; y: number };
 }
 /** `come`: Pokey is by an empty pod further on; he has come along to lean at it, an ember keeping the pool he left lit until he is called */
 type FlickerMode = 'strap' | 'fly' | 'sit' | 'come' | 'lead' | 'gap';
@@ -97,10 +99,10 @@ export class FirefliesPiece implements StagePiece {
     this.calmSet = { speed: 25, calmIn: easy ? BUG.still.easy : BUG.still.normal };
     this.bunches = this.rows.flatMap((r) => r.bunches ?? []).map((row) => ({ row, x: row.x, y: row.y, home: true, since: -1, k: 1, armed: true, fx: new Float32Array(BUG.n), fy: new Float32Array(BUG.n), u: new Float32Array(BUG.n).fill(1), at: 0 }));
     this.lanterns = this.rows.flatMap((r) => r.lanterns ?? []).map((row) => {
-      const l = row.light !== undefined ? lightNamed(water, row.light)?.l : undefined;
+      const at = row.light !== undefined ? lightNamed(water, row.light) : null, l = at?.l;
       // (never slower on Easy: its circle is wider, and it waits for him)
       const v = l?.to !== undefined ? (FLOAT.even * Math.abs(l.to - l.x)) / (l.secs ?? 4) : 0;
-      const run: FirefliesPiece['lanterns'][number] = { row, x: row.x, y: row.y, x0: row.x, lit: false, k: 0, r: (l?.r ?? 0) * size, v, ...(l?.to !== undefined ? { to: l.to } : {}), later: (s) => {
+      const run: FirefliesPiece['lanterns'][number] = { row, x: row.x, y: row.y, x0: row.x, lit: false, k: 0, r: (l?.r ?? 0) * size, v, ...(at ? { water: { x: at.l.x, y: at.w.y } } : {}), ...(l?.to !== undefined ? { to: l.to } : {}), later: (s) => {
         if (run.to === undefined) return { x: run.x, k: run.k };
         const on = Math.sign(run.to - run.x0);
         return { x: on > 0 ? Math.min(run.to, run.x + run.v * s) : Math.max(run.to, run.x - run.v * s), k: run.k };
@@ -303,16 +305,30 @@ export class FirefliesPiece implements StagePiece {
       const want = l.lit ? bumped(hit) : 0;
       l.k = want < l.k ? Math.max(want, l.k - dt / LANTERN.shut) : Math.min(want, l.k + dt / LANTERN.open);
       if (l.to !== undefined) {
-        const on = Math.sign(l.to - l.x0), r = l.r * Math.max(0.35, l.k);
-        // (it goes when he is in its light, in the water or on a root in it, and waits when he falls behind. He is back at its start without it: it comes back)
-        const [a, b] = standOf(l.row), home = p.grounded && p.x >= a && p.x <= b, off = (l.x - p.x) * on;
-        let v = 0;
-        if (l.lit && !home && l.k > 0.05 && off < r * FLOAT.behind && off > -r * 1.6) v = l.v * on * (off < -r * FLOAT.ahead ? FLOAT.hurry : 1);
-        else if (home && this.still && Math.abs(l.x - l.x0) > 1) v = -l.v * 2.4 * on;
-        l.x = on > 0 ? Math.max(l.x0, Math.min(l.to, l.x + v * dt)) : Math.min(l.x0, Math.max(l.to, l.x + v * dt));
+        const on = Math.sign(l.to - l.x0), r = l.r * Math.max(0.35, l.k), at = l.lit ? this.callPlace(host, l) : null, off = (l.x - p.x) * on;
+        // (empty, it goes home. He stands dry in its water, on a bank or a root: it comes to him there, and waits off the lip of it. In the water it goes when he is in its light
+        //  and waits when he falls behind)
+        const to = at ?? (l.lit ? null : l.x0);
+        if (to !== null) l.x += Math.sign(to - l.x) * Math.min(l.v * FLOAT.back * dt, Math.abs(to - l.x));
+        else {
+          let v = 0;
+          if (l.lit && (!!p.swim || !p.grounded) && l.k > 0.05 && off < r * FLOAT.behind && off > -r * 1.6) v = l.v * on * (off < -r * FLOAT.ahead ? FLOAT.hurry : 1);
+          l.x = on > 0 ? Math.max(l.x0, Math.min(l.to, l.x + v * dt)) : Math.min(l.x0, Math.max(l.to, l.x + v * dt));
+        }
       }
     });
     this.driveLights(host);
+  }
+  /** where a floating lantern is wanted by one who stands dry on a bank or a root of its water, null: he does not */
+  private callPlace(host: PieceHost, l: { row: Lantern; r: number; x0: number; to?: number }, dry = host.player.grounded): number | null { return this.waitsFor(host.player, host.platforms, l, dry); }
+  /** the same, for the bots: where that boat waits for him, null: it does not */
+  waitsFor(p: PieceHost['player'], platforms: PieceHost['platforms'], l: { row: Lantern; r: number; x0: number; to?: number }, dry = p.grounded): number | null {
+    const w = lightNamed(this.stage.openWater ?? [], l.row.light!)?.w;
+    if (!w || p.swim || p.x < w.x0 - 200 || p.x > w.x1 + 200) return null;
+    const q = platforms.find((f) => f.type === 'solid' && !f.broken && !f.bed && p.x >= f.x - 20 && p.x <= f.x + f.width + 20 && Math.abs(f.y - p.y) < 6);
+    // (its water's banks and what stands in it, no more than a climb over it)
+    if (!q || !dry || q.y > w.y || q.y < w.y - 90 || q.x > w.x1 + 20 || q.x + q.width < w.x0 - 20) return null;
+    return comesTo(q.x, q.x + q.width, l.r, l.x0, l.to!);
   }
   /** the lights on the gray water that are theirs, as they stand now */
   private driveLights(host: PieceHost) {
@@ -351,12 +367,15 @@ export class FirefliesPiece implements StagePiece {
 
   /** he falls into the gray: back beside Flicker, where he called him, from no further than BACK_MOST */
   fallBack(x: number): { x: number; y: number } | null {
+    // (one that floats comes to him instead: he is put back on the last root or bank he left, as at any gray)
+    if (this.lanterns[this.seat]?.to !== undefined) return null;
     return this.back && this.seat >= 0 && Math.abs(x - this.back.x) <= BACK_MOST ? this.back : null;
   }
   /** put back: every firefly home, his floating lantern where it was, the lights as they are for him there */
   respawn(host: PieceHost) {
     for (const b of this.bunches) { b.home = b.armed = true; b.since = -1; b.k = 1; b.u.fill(1); }
-    for (const l of this.lanterns) l.x = l.x0;
+    // (a floating one that Flicker sits in is at whatever he was put back on; any other at its start)
+    for (const l of this.lanterns) l.x = (l.to !== undefined && this.lanterns[this.ember] === l ? this.callPlace(host, l, true) : null) ?? l.x0;
     this.held.held = 0;
     this.settled = 0;
     if (this.guide >= 0) { this.stop = this.aheadOf(host.player, this.guide); this.litStops[this.guide] = Math.min(this.litStops[this.guide], this.stop); this.flyTo('lead', this.guides[this.guide].stops[this.stop].x, this.guides[this.guide].stops[this.stop].y); }
