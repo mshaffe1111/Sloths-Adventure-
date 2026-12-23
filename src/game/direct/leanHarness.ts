@@ -1,6 +1,6 @@
 /**
  * HE LEANS, AND THE ROW GOES (ENG-W6HERD for the lead, 12-23; roller.ts, pieces/rollerPiece.ts, direct/lay.ts Beat.rollers): 7-7's one question on one gray
- * toy: does a breath a row feel like leaning, or like waiting? `window.__play('7-85')` or `?fixture=lean`, DEV only; in no world's list. A toy HARNESS
+ * toy: does a breath a row feel like leaning, or like waiting? `window.__play('7-70')` or `?fixture=lean`, DEV only; in no world's list. A toy HARNESS
  * (generalitycheck.ts exempts *Harness.ts): it names its id. On World 7's own config, drawn flat gray. No words, no fall that costs him, no clock.
  *
  *   row 1  the little one, along the level and off a small ledge, on to its bed. It does not wake
@@ -12,7 +12,7 @@
 import type { RollerRow } from '../roller.ts';
 import type { DirectLayout, Setting } from './lay.ts';
 
-export const LEAN_TOY = '7-85';
+export const LEAN_TOY = '7-70';
 const F = 1000;
 export const LEAN_ROW = {
   width: 2560, height: 1400, spawn: 160, floor: F,
@@ -24,7 +24,7 @@ export const LEAN_ROW = {
 } as const;
 
 /**
- * SHOVE AND CATCH, `7-86`, `?fixture=catch`: rooms of SCOUT-W7's plan (reference/qa-reports/PLAN-77, on t-w7-scout) side by side, each with a wall that goes down when
+ * SHOVE AND CATCH, `7-71`, `?fixture=catch`: rooms of SCOUT-W7's plan (reference/qa-reports/PLAN-77, on t-w7-scout) side by side, each with a wall that goes down when
  * its little one sleeps in the hollow. x from the room's left end, `up` over F:
  *
  *   1  he rolls             one shove, he goes by himself, down a step, and a wall stops him: nobody has to catch him
@@ -33,7 +33,7 @@ export const LEAN_ROW = {
  *   7a two at once, small   moss: the little one is already on his way to an open hole; the big one asleep before it has to be in it first. A wall stops him (or he does)
  *   7  two at once          THE HEART: the same, and then run on and be there
  */
-export const CATCH_TOY = '7-86';
+export const CATCH_TOY = '7-71';
 interface Room { n: string; w: number; floors: ReadonlyArray<readonly [number, number, number]>; little: readonly [number, number]; big?: number; bigWay?: -1; hole?: readonly [number, number]; of?: string; hollow: readonly [number, number]; /** his place to catch it (none: a wall does) */ stand?: number; rest?: number; /** moss from the room's left end to here */ moss?: number; out: number }
 export const CATCH_ROOMS: readonly Room[] = [
   { n: '1', w: 640, floors: [[0, 240, 80], [240, 560, 0], [560, 640, 80]], little: [120, 80], hollow: [520, 0], out: 80 },

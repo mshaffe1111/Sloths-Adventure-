@@ -18,7 +18,7 @@ const port = Number(portArg || 5591);
 const setting = which === 'easy' ? 'easy' : 'normal';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 fs.mkdirSync(outDir, { recursive: true });
-const toyId = { catch: '7-86', brink: '7-87' }[toyName] ?? '7-85';
+const toyId = { catch: '7-71', brink: '7-72' }[toyName] ?? '7-70';
 
 const vite = spawn('npx', ['vite', '--port', String(port), '--host', '127.0.0.1', '--strictPort'], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
 let vout = '';
@@ -72,7 +72,7 @@ const SCENES = {
     await right(0, 'roll', 1.75); await h.shot('b9-over-its-back', st);
     await right(0, 'in', 0.3); await kb.up('ArrowRight'); await h.step(900); await h.shot('b10-home', st);
   },
-  /** shove and catch (toy 7-86): its rooms, one after another */
+  /** shove and catch (toy 7-71): its rooms, one after another */
   async catch(h) {
     const st = state(h), kb = h.page.keyboard, X = await h.read(() => window.__engine().pieces.find((q) => q.kind === 'roller').rows.map((l) => l.catch.bounds[0]));
     const shove = async (i, key = 'ArrowRight') => { await kb.down(key); await till(h, i, 'think'); await kb.up(key); };
@@ -91,7 +91,7 @@ const SCENES = {
     await h.stand(X[4] + 676, 1000, 200); await till(h, 7, 'in', 0.6); await h.shot('r7-filled-in-time', st);
     await till(h, 6, 'sleep', 0.3); await h.shot('r7-caught', st);
   },
-  /** the lean with edges (toy 7-87): 7-7's rooms as they start, and what happens in 1, 2, 3 and on the slope */
+  /** the lean with edges (toy 7-72): 7-7's rooms as they start, and what happens in 1, 2, 3 and on the slope */
   async brink(h) {
     const st = state(h), kb = h.page.keyboard, X = await h.read(() => window.__engine().pieces.find((q) => q.kind === 'roller').rows.map((l) => l.edges.bounds[0]));
     const no = await h.read(() => window.__engine().pieces.find((q) => q.kind === 'roller').stones.map((q) => `${q.row}:${q.s.id}`)), of = (row, id) => no.indexOf(`${row}:${id}`);
@@ -106,6 +106,7 @@ const SCENES = {
     L = of(1, 'little'); let B = of(1, 'big1');
     await lean(L, X[1] + 73, 240, 1, 'tip', 0.1); await h.shot('2a-over-the-edge', st); await off(); await till(h, L, 'sleep', 1); await h.shot('2b-that-was-no-good', st);
     await till(h, L, 'laugh', 0.4); await h.shot('2c-laughs', st); await till(h, L, 'home', 0.25); await h.shot('2d-that-row-back', st); await till(h, L, 'sleep', 0.2);
+    await lean(L, X[1] + 73, 240, 1, 'fall', 0); await off(); await till(h, L, 'laugh', 0); await till(h, L, 'sleep', 0.1); await h.step(400); await h.shot('2x-the-right-one-stirs', st);
     await push(B, X[1] + 501, 0, -1); await h.shot('2e-a-floor', st);
     // 3: on his back
     B = of(2, 'big1'); L = of(2, 'little');
