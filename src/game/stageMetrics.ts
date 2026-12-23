@@ -5,6 +5,7 @@
  * same code. Everything here reads a finished GeneratedStage (nothing is built or changed).
  */
 import type { GeneratedStage } from './stageGenerator.ts';
+import { isTop } from './clawRoot.ts';
 import type { Enemy, Platform } from './types.ts';
 
 /** distance from an enemy's origin to its feet (predatorAI.FEET; a frog and an eagle are added) */
@@ -50,6 +51,8 @@ export function jumpEdges(src: GeneratedStage | Platform[]): JumpEdge[] {
   // ground running on under a gap; a leap over a thorn pit is a real leap. The lead's ruling 11-12: a set-back floor, not footing)
   const plats = all.filter((p) => !p.broken && p.type !== 'drift' && p.type !== 'moving' && p.type !== 'bouncy' && p.pit !== 'hurt');
   const sorted = [...plats].sort((a, b) => a.x - b.x);
+  // (the floors of one marked root, laid either side of the tree or stump on it, are no two banks of a gap: he goes round under it, clawRoot.ts)
+  const roots = Array.isArray(src) ? [] : src.clawRoots ?? [];
   const out: JumpEdge[] = [];
   for (const a of sorted) {
     const a1 = a.x + a.width;
@@ -69,7 +72,7 @@ export function jumpEdges(src: GeneratedStage | Platform[]): JumpEdge[] {
       const covered = sorted.some((c) => c !== a && c !== b && c.x < b.x && c.x + c.width > a1 && Math.abs(c.y - a.y) < 40)
         // (or the ground runs on under the whole gap: a hop over solid ground is a step, not a leap over a pit)
         || sorted.some((c) => c !== a && c !== b && c.height >= 50 && c.x <= a1 + 6 && c.x + c.width >= b.x - 6 && c.y >= Math.min(a.y, b.y) - 6);
-      if (covered) continue;
+      if (covered || roots.some((r) => isTop(r, a.id) && isTop(r, b.id))) continue;
       if (!best || b.x < best.x) best = b;
     }
     if (best) out.push({ from: a, to: best, takeoffX: a1, landX: best.x, gap: best.x - a1, dir: 1 });

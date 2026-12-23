@@ -8,8 +8,8 @@ import type { GeneratedStage } from '../stageGenerator.ts';
 import type { OpenWaterRow } from '../openWater.ts';
 import { drawRopeTuck } from '../heroRope.ts';
 import { drawAfter, drawRiser, drawWarning, warmRings } from '../ringsArt.ts';
-import { GONE, HIM, RINGS, RISERS, ringsAt, ringsHit, SEE, type RingsPhase, type RingsTimes } from '../ringsUp.ts';
-import { barkOf, hangOf, inMud, pokeTimes, standFor, TOES, V, V_MOMENTS, type VRow } from '../theV.ts';
+import { GONE, HIM, RINGS, RINGS_HELP, RISERS, ringsAt, ringsHit, SEE, type RingsPhase, type RingsTimes } from '../ringsUp.ts';
+import { barkOf, hangOf, inMud, pokeTimes, standFor, TOES, V, V_HELP, V_MOMENTS, type VRow } from '../theV.ts';
 import { drawBark, drawBelly, drawBurp, drawFruit, drawGiven, drawLurk, drawMeal, drawMudBank, drawWake, warmV } from '../theVArt.ts';
 
 export type VMode = 'away' | 'stroll' | 'poke' | 'hurry' | 'eat' | 'burp' | 'prod' | 'give' | 'gone';
@@ -62,6 +62,8 @@ export class TheVPiece implements StagePiece {
   private quiet = 0;
   /** he has once been seen to stop when Pokey did, or it is too late for that: he has poked */
   private noticed = false;
+  /** the poke that had him last, till it has been asked about: whose, and did he hang there */
+  private had: { q: VNow; hung: boolean } | null = null;
 
   constructor(stage: GeneratedStage, private readonly easy: boolean) {
     this.t = pokeTimes(easy);
@@ -163,6 +165,15 @@ export class TheVPiece implements StagePiece {
     if (q.mode === 'prod') { this.prod(q, dt, host); return; }
     if (q.mode === 'give') { this.give(q, dt, host); return; }
     if (r.gives && !q.given && p.grounded && Math.abs(p.x - r.gives.x) < V.give.near && Math.abs(p.y - r.gives.floor) < 8) { q.mode = 'give'; q.t = 0; q.since = -1; q.given = true; return; }
+    // (Pokey nears the place he gives it back: he leaves whatever he is at and waits there)
+    if (r.gives && !q.given && Math.abs(p.x - r.gives.x) < (r.gives.ahead ?? V.give.ahead)) {
+      if (q.mode !== 'stroll') this.done(q, V.first);
+      q.second = false;
+      const x = Math.max(r.x0 + 14, Math.min(r.x1 - 14, r.gives.x));
+      this.walk(q, x, V.hurry, dt, host);
+      if (Math.abs(q.v) < 5 && Math.abs(q.x - x) < THERE + 2) q.dir = p.x > q.x ? 1 : -1;
+      return;
+    }
     if (q.mode === 'eat') {
       if (q.t < (r.eat ?? V.eat) * (this.easy ? V.easyEat : 1)) return;
       if (q.meal >= 0) q.fruit[q.meal].state = 'eaten';
@@ -249,7 +260,7 @@ export class TheVPiece implements StagePiece {
     q.since = -1; q.phase = 'quiet'; q.top = 0;
     if (++q.prodded >= (q.row.prods!.times ?? V.prods)) { q.mode = 'gone'; host.moment?.(V_MOMENTS.gone); }
   }
-  /** he comes to the bank, and up beside Pokey's ear comes the spear, slowly, a fruit on its point; it waits, it sinks, a cough; he is gone */
+  /** he is at the bank, and up beside Pokey's ear comes the spear, slowly, a fruit on its point; it waits, it sinks, a cough; he is gone */
   private give(q: VNow, dt: number, host: PieceHost) {
     const g = q.row.gives!, G = V.give, x = Math.max(q.row.x0 + 14, Math.min(q.row.x1 - 14, g.x));
     if (q.since < 0) {
@@ -263,7 +274,9 @@ export class TheVPiece implements StagePiece {
     q.u = 0.5;
     q.top = q.high * (q.phase === 'rise' ? ease(s / G.up) : q.phase === 'hang' ? 1 : q.phase === 'drop' ? 1 - ease((s - G.up - G.hold) / G.down) : 0);
     if (was !== 'rise' && q.phase === 'rise') sound.playSplash(2);
-    if (was === 'hang' && q.phase === 'drop') { host.moment?.(V_MOMENTS.gives); sound.playPot(0); }
+    // (the line while the fruit is still held out to him)
+    if (was === 'rise' && q.phase === 'hang') host.moment?.(V_MOMENTS.gives);
+    if (was === 'hang' && q.phase === 'drop') sound.playPot(0);
     if (q.phase === 'quiet') { q.since = -1; q.top = 0; q.mode = 'gone'; }
   }
   private phase(q: VNow, host: PieceHost, rings = this.t.rings) {
@@ -286,9 +299,17 @@ export class TheVPiece implements StagePiece {
     for (const q of this.now) {
       if (q.top < 14 || q.at === 'prod' || q.at === 'give') continue;
       const had = hangs(p) ? Math.abs(p.x - q.px) < RISERS.spear.half + HIM.half && this.toes(q) < q.top : ringsHit('spear', q.px, q.w.y, q.top, p.x, p.y);
-      if (had && !(p.swim && this.lit(q.px, host))) return { amount: 1, fromX: q.px, toRoot: true };
+      if (had && !(p.swim && this.lit(q.px, host))) { this.had = { q, hung: hangs(p) }; return { amount: 1, fromX: q.px, toRoot: true }; }
     }
     return null;
+  }
+  /** he had him, or his water did (the engine's help ladder asks, helpRung.ts): the line is about him */
+  helpFor(x: number): { k: string; text: string; past: number } | null {
+    const q = this.now.find((n) => x > n.row.x0 - 40 && x < n.row.x1 + 40);
+    if (!q) { this.had = null; return null; }
+    const hung = this.had?.q === q && this.had.hung;
+    this.had = null;
+    return { k: `v:${q.row.x0}`, text: hung ? V_HELP : RINGS_HELP, past: q.row.x1 + 1 };
   }
   /** put back or at his flag: he comes strolling up again, and what was eaten hangs there again */
   respawn() { for (const q of this.now) this.reset(q); this.still = 0; this.tuck = 0; }
