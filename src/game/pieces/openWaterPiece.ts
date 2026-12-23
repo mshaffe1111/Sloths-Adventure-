@@ -12,7 +12,7 @@ import { drawHeroSloth } from '../vectorArt.ts';
 import { GRAY_UNDER, graySwum, MUD, mudStart, mudStep, OPEN_FEEL, poolOf, swimView, type OpenWaterRow } from '../openWater.ts';
 import { drawFx } from '../bossFx.ts';
 import { skyHour } from '../skyHours.ts';
-import { drawBankToes, drawClearBed, drawClearBody, drawClearEnds, drawSand, drawClearFront, drawGray, drawCones, drawDeep, drawGrayBody, drawMud, drawMudEnds, drawPatchTop, snapWater, letMirrorGo, warmRow, stamp, warmOpenWater, type Bed, type LampOn } from '../openWaterArt.ts';
+import { drawBankToes, drawClearBed, drawClearBody, drawClearEnds, drawSand, drawClearFront, drawClearBehind, drawGray, drawCones, drawDeep, drawGrayBody, drawMud, drawMudEnds, drawPatchTop, snapWater, letMirrorGo, warmRow, stamp, warmOpenWater, type Bed, type LampOn, type Stand } from '../openWaterArt.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import { bankOpen, groundBanks, protoArtReady } from '../protoArt.ts';
 import { depthAt, SWIM, type CalmPool } from '../swim.ts';
@@ -43,8 +43,10 @@ export class OpenWaterPiece implements StagePiece {
   private readonly pools: Array<CalmPool | null>;
   /** each water's floors as beds (a piece that moves the water reads them: ENG-W6TIDE) */
   readonly beds: Bed[][];
-  /** each water as it is drawn over what is in it: no further than the face of a bank its row ends inside (ashore) */
-  private readonly shown: Shown[];
+  /** and what hangs in each and may stand out of it (ENG-W6TIDE) */
+  readonly stands: Stand[][];
+  /** the waters a tide draws the far side of itself, once its deep is in: a tall one's deep would cover it (ENG-W6TIDE) */
+  readonly late = new Set<number>();
   /** the beds' ends have been fitted to the banks' painted faces (once the ground's art is in) */
   fitted = false;
   private readonly platforms: readonly Platform[];
@@ -81,8 +83,8 @@ export class OpenWaterPiece implements StagePiece {
     if (this.swims.some(Boolean)) warmRings([]);
     this.pools = this.rows.map((r, i) => (r.kind === 'clear' || this.swims[i] ? poolOf(r) : null));
     this.platforms = stage.platforms;
-    this.shown = this.rows.map((r) => ashore(r, stage.platforms));
     this.beds = this.rows.map((r) => (r.kind === 'clear' || swimsGray(r, stage.openWater!) ? bedsOf(r, stage.platforms) : []));
+    this.stands = this.rows.map((r) => (r.kind === 'clear' ? standsOf(r, stage.platforms) : []));
     this.roots = this.rows.map((r) => (r.roots ?? []).flatMap((q, k) => rootLook(q.x0, q.x1, r.y - q.up, k)));
     if (this.rows.some((r) => r.roots?.length || r.dress?.length)) stiltArtReady();
     this.mudAt = this.rows.map(() => NaN);
@@ -416,7 +418,7 @@ export class OpenWaterPiece implements StagePiece {
       const out = f.y < r.y;
       if (out !== f.out) {
         f.out = out;
-        this.ring(f.x, r.y, t, 0.38);
+        if (this.beds[f.row].some((b) => f.x >= b.w0 && f.x <= b.w1 && b.y > r.y)) this.ring(f.x, r.y, t, 0.38);
         for (let i = 0; i < 2; i++) this.drop(f.x, r.y - 2, (i ? 1 : -1) * 45, -120, t, 0.4, false, r.y);
       }
     }
@@ -462,7 +464,7 @@ export class OpenWaterPiece implements StagePiece {
       }
       const front = this.front(i), left = r.mud?.from === 'left';
       if (layer === 'under') {
-        if (r.kind === 'clear') { drawClearBody(ctx, r, v); drawClearEnds(ctx, this.shown[i].row, this.beds[i], t, v, { l: !this.meets(r, r.x0), r: !this.meets(r, r.x1) }); if (front !== undefined) drawMudEnds(ctx, r, front, left ? 1 : -1, v); }
+        if (r.kind === 'clear') { drawClearBody(ctx, r, v); if (!this.late.has(i)) { drawClearEnds(ctx, r, this.beds[i], t, v, { l: !this.meets(r, r.x0), r: !this.meets(r, r.x1) }); drawClearBehind(ctx, r, this.stands[i], t, v); } if (front !== undefined) drawMudEnds(ctx, r, front, left ? 1 : -1, v); }
         if (r.kind === 'gray') {
           if (!this.swims[i]) drawGrayBody(ctx, r, v, r.x0, r.x1);
           else {
@@ -490,6 +492,8 @@ export class OpenWaterPiece implements StagePiece {
         });
         for (const f of this.fish) {
           if (f.row !== i || f.x < v.x0 - 30 || f.x > v.x1 + 30) continue;
+          // (none in the earth of a floor the water has not come over yet: ENG-W6TIDE)
+          if (r.kind === 'clear' && !this.beds[i].some((b) => f.x >= b.w0 && f.x <= b.w1 && b.y > f.y - 12)) continue;
           stamp(ctx, 'fish', f.kind * 2 + (Math.floor(t * (f.join ? 11 : 5) + f.ph) & 1), f.x, f.y, 1, f.dir, f.rot);
         }
       } else if (r.kind === 'gray') {
@@ -498,7 +502,7 @@ export class OpenWaterPiece implements StagePiece {
         if (this.swims[i]) this.drawPatchFronts(ctx, i, v, t, p);
         else if (p.y > r.y + 2 && p.x > r.x0 && p.x < r.x1) drawGray(ctx, r, v, Math.max(r.x0 + 26, p.x - 90), Math.min(r.x1 - 26, p.x + 90));
       } else {
-        drawClearFront(ctx, this.shown[i].row, this.beds[i], t, v, this.shown[i].under);
+        drawClearFront(ctx, r, this.beds[i], t, v, this.stands[i]);
         if (front !== undefined) drawMud(ctx, r, front, left ? 1 : -1, t, v);
         drawSand(ctx, r, this.beds[i], t, v);
         drawBankToes(ctx, this.beds[i], v);
@@ -655,6 +659,12 @@ function fitBeds(r: OpenWaterRow, all: Bed[], platforms: readonly Platform[]): v
     else if (q && q.w1 - q.w0 < UNDER_FACE * 2 && beds[i + 2]?.y === b.y) b.x1 = q.w1;
     else if ((q && upR > 0 && upR <= LOW_WALL && b.endL !== 'open') || (upR > LOW_WALL && leans(b.w1, 'left', b.y))) { b.endR = 'under'; b.x1 = b.w1 + UNDER_FACE; if (upR <= LOW_WALL) drifts.add(b); }
   });
+  // (the foot of a wall under what hangs on it, broken earth, protoArt.ts nooks: the sand thins out just inside it, or on a thin shelf meets it flush)
+  const nooked = (x: number, side: 'left' | 'right', y: number) => {
+    const p = banks.find((q) => Math.abs((side === 'left' ? q.x : q.x + q.width) - x) < 6 && q.y < y), o = p && bankOpen(p, banks)?.open;
+    return !!(side === 'left' ? o?.nookL : o?.nookR);
+  };
+  const NOOK = 26;
   // (one floor, some of it open and some under what hangs there: one run of sand from end to end, drawn once, with the ends of its two outer beds)
   const run = all.filter((b) => !b.bare).sort((a, b) => a.w0 - b.w0 || a.y - b.y), used = new Set<Bed>();
   for (const b of run) {
@@ -667,6 +677,8 @@ function fitBeds(r: OpenWaterRow, all: Bed[], platforms: readonly Platform[]): v
       if (b.endR === 'open' && drifts.has(b)) { b.endL = undefined; b.x0 = b.w0; }
       if (b.endL === 'open' && drifts.has(last)) { b.endR = undefined; b.x1 = last.w1; }
     }
+    if (!b.endL && b.endR !== 'open' && b.x0 === b.w0 && nooked(b.w0, 'right', b.y)) { b.endL = 'under'; b.x0 = b.w0 - NOOK; }
+    if (!b.endR && b.endL !== 'open' && b.x1 === last.w1 && nooked(last.w1, 'left', b.y)) { b.endR = 'under'; b.x1 = last.w1 + NOOK; }
   }
 }
 
@@ -680,30 +692,31 @@ export function rootLook(x0: number, x1: number, y: number, k: number): StiltLed
   return Array.from({ length: n }, (_, i) => ({ id: k * 10 + i, look: 'root-shelf', set, x: x0 + i * w, y, w, n: 1, over: ROOT_OVER, flip: (k + i) % 2 === 1 }));
 }
 
-/** a water as it is drawn over what is in it: `under`, the stretches that go on beneath a shore bank hung over it, each from its foot (y) down */
-export interface Shown { row: OpenWaterRow; under: Array<{ x0: number; x1: number; y: number }> }
-/** THE SHORE: the banks at a water's end that stand over it, one against the next, are land: its veil and its white top stop at the first one's face, and only go on under
- *  one that hangs. Over the whole row they lay on the shore's earth and stopped inside it in an upright line (6-4's sea). The row is read live: a tide moves its top */
-export function ashore(r: OpenWaterRow, platforms: readonly Platform[]): Shown {
-  const banks = platforms.filter((p) => p.type === 'solid' && !p.bed && !p.mud && !p.broken && p.height >= 90 && p.y < r.y);
-  const under: Shown['under'] = [];
-  const face = (end: number, d: 1 | -1): number => {
-    // (land first: a bank down to the bed, at the row's end or over it)
-    if (!banks.some((p) => p.y + p.height >= r.bed && end >= p.x - 2 && end <= p.x + p.width + 2)) return end;
-    let at = end;
-    for (let p = banks[0]; p; ) {
-      p = banks.find((q) => (d > 0 ? q.x < at - 2 && q.x + q.width >= at - 2 : q.x <= at + 2 && q.x + q.width > at + 2))!;
-      if (!p) break;
-      const to = d > 0 ? p.x : p.x + p.width, foot = p.y + p.height;
-      if (foot < r.bed) under.push({ x0: Math.min(at, to), x1: Math.max(at, to), y: foot });
-      at = to;
+/** what hangs in a water, stack by stack: its top and where the open water begins again under it (ENG-W6TIDE) */
+export function standsOf(r: OpenWaterRow, platforms: readonly Platform[]): Stand[] {
+  const hung = platforms.filter((p) => p.height > 80 && p.type === 'solid' && !p.mud && !p.broken && p.x < r.x1 && p.x + p.width > r.x0 && p.y + p.height < r.bed - 2).sort((a, b) => a.y - b.y);
+  // (two on one another are one, where both are)
+  const cuts = [...new Set([r.x0, r.x1, ...hung.flatMap((p) => [p.x, p.x + p.width])])].filter((x) => x >= r.x0 && x <= r.x1).sort((a, b) => a - b), out: Stand[] = [];
+  for (let k = 0; k + 1 < cuts.length; k++) {
+    const x0 = cuts[k], x1 = cuts[k + 1], here: Stand[] = [];
+    for (const p of hung) {
+      if (p.x > x0 + 0.5 || p.x + p.width < x1 - 0.5) continue;
+      const on = here.find((s) => p.y <= s.foot + 2);
+      if (on) on.foot = Math.max(on.foot, p.y + p.height);
+      else here.push({ x0, x1, top: p.y, foot: p.y + p.height });
     }
-    return at;
-  };
-  const x0 = face(r.x0, -1), x1 = face(r.x1, 1);
-  if ((x0 === r.x0 && x1 === r.x1) || x1 <= x0) return { row: r, under: [] };
-  return { row: Object.create(r, { x0: { value: x0, enumerable: true }, x1: { value: x1, enumerable: true } }) as OpenWaterRow, under };
+    for (const s of here) {
+      const last = out.find((q) => q.x1 === s.x0 && q.top === s.top && q.foot === s.foot);
+      if (last) last.x1 = s.x1; else out.push(s);
+    }
+  }
+  // (the land at the water's end it hangs on)
+  const land = (x: number, s: Stand) => platforms.some((p) => p.type === 'solid' && !p.bed && !p.mud && p.height >= 90 && p.y < s.foot && p.y + p.height >= r.bed - 2 && x >= p.x - 2 && x <= p.x + p.width + 2);
+  for (const s of out) { if (s.x0 <= r.x0 + 2 && land(r.x0, s)) s.l = true; if (s.x1 >= r.x1 - 2 && land(r.x1, s)) s.r = true; }
+  // (what stands on the ground to its foot is a bank of the ground, no hung thing)
+  return out.filter((s) => !platforms.some((p) => p.height > 80 && !p.mud && p.type === 'solid' && p.y > s.top && p.y <= s.foot + 2 && p.y + p.height >= r.bed - 2 && p.x < s.x1 && p.x + p.width > s.x0));
 }
+
 /** the floors under a clear water, as beds: each solid top in it, where nothing solid lies over it under the water */
 export function bedsOf(r: OpenWaterRow, platforms: readonly Platform[]): Bed[] {
   const out: Bed[] = [];

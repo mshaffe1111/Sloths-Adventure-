@@ -683,26 +683,51 @@ export function drawBankToes(ctx: CanvasRenderingContext2D, beds: readonly Bed[]
   }
 }
 
-/** over him: the clear veil from the waterline down and the scalloped top */
-export function drawClearFront(ctx: CanvasRenderingContext2D, r: OpenWaterRow, beds: readonly Bed[], time: number, v: WaterView, under: ReadonlyArray<{ x0: number; x1: number; y: number }> = []) {
-  // (under a shore bank that hangs over it: from the bank's foot down)
-  if (under.length) {
-    ctx.fillStyle = veilNow();
-    for (const u of under) for (const q of beds) {
-      const l = Math.max(v.x0, u.x0, q.w0), e = Math.min(v.x1, u.x1, q.w1), top = Math.max(q.top ?? 0, r.y + 4, u.y), foot = Math.min(v.y1, q.y + 8);
-      if (e > l && foot > top) ctx.fillRect(l, top, e - l, foot - top);
-    }
+/** [ENG-W6TIDE] what hangs into a water and may stand out of it: its top, and where the open water begins again under it; `l`, `r`: it hangs on the land at the water's
+ *  left or right end */
+export interface Stand { x0: number; x1: number; top: number; foot: number; l?: true; r?: true }
+const NONE: readonly Stand[] = [];
+/** THE SHORE: what stands out of the water with its top at y and is one with the land at its end, itself or by the next one, is land: the water goes behind it, no top across
+ *  its earth and no tint on it (both ended on an upright line inside the bank it hangs on). A pillar out in the water is none: its tint is what puts it IN the sea */
+export function shore(y: number, stands: readonly Stand[]): readonly Stand[] {
+  if (!stands.length) return NONE;
+  const up = stands.filter((s) => s.top < y - 4 && s.foot > y + 4), on = up.filter((s) => s.l || s.r);
+  for (let k = 0; k < on.length; k++) for (const s of up) if (!on.includes(s) && (Math.abs(s.x1 - on[k].x0) < 2 || Math.abs(s.x0 - on[k].x1) < 2)) on.push(s);
+  return on;
+}
+/** behind the ground: the water's top and tint where something stands out of it (its painted sides lean in under its top) */
+export function drawClearBehind(ctx: CanvasRenderingContext2D, r: OpenWaterRow, stands: readonly Stand[], time: number, v: WaterView) {
+  for (const s of shore(r.y, stands)) if (s.x1 > v.x0 && s.x0 < v.x1) drawClearFront(ctx, { ...r, x0: Math.max(r.x0, s.x0), x1: Math.min(r.x1, s.x1) }, [{ x0: s.x0, x1: s.x1, w0: s.x0, w1: s.x1, y: s.foot - 8 }], time, v);
+}
+/** the stretches of a..b where its top is seen: over a floor that lies under it, and not across what stands out of it */
+export function topRuns(r: OpenWaterRow, beds: readonly Bed[], out: readonly Stand[], a: number, b: number): Array<[number, number]> {
+  let runs: Array<[number, number]> = [];
+  for (const q of [...beds].sort((x, y) => x.w0 - y.w0)) {
+    const l = Math.max(a, q.w0), e = Math.min(b, q.w1), last = runs[runs.length - 1];
+    if (e <= l || q.y < r.y - 1) continue;
+    if (last && l <= last[1] + 0.5) last[1] = Math.max(last[1], e);
+    else runs.push([l, e]);
   }
+  for (const s of out) runs = runs.flatMap(([l, e]) => (s.x1 <= l || s.x0 >= e ? [[l, e] as [number, number]] : [[l, s.x0] as [number, number], [s.x1, e] as [number, number]].filter(([p, q]) => q > p)));
+  return runs;
+}
+
+/** over him: the clear veil from the waterline down and the scalloped top */
+export function drawClearFront(ctx: CanvasRenderingContext2D, r: OpenWaterRow, beds: readonly Bed[], time: number, v: WaterView, stands: readonly Stand[] = NONE) {
   const a = Math.max(v.x0, r.x0), b = Math.min(v.x1, r.x1);
   if (b <= a) return;
   // (down to each bed's sand: the earth under a shelf is not under water)
   ctx.fillStyle = veilNow();
+  const out = shore(r.y, stands);
   for (const q of beds) {
-    const l = Math.max(a, q.w0), e = Math.min(b, q.w1);
-    const top = Math.max(q.top ?? 0, r.y + 4);
-    if (e > l) ctx.fillRect(l, top, e - l, Math.min(v.y1, q.y + 8) - top);
+    const l = Math.max(a, q.w0), e = Math.min(b, q.w1), foot = Math.min(v.y1, q.y + 8);
+    const fill = (x0: number, x1: number, top: number) => { if (x1 > x0 && foot > top) ctx.fillRect(x0, top, x1 - x0, foot - top); };
+    const s = out.length ? out.filter((k) => k.x1 > l && k.x0 < e).sort((x, y) => x.x0 - y.x0) : NONE;
+    let x = l;
+    for (const k of s) { fill(x, k.x0, Math.max(q.top ?? 0, r.y + 4)); fill(Math.max(x, k.x0), Math.min(e, k.x1), k.foot); x = Math.max(x, Math.min(e, k.x1)); }
+    fill(x, e, Math.max(q.top ?? 0, r.y + 4));
   }
-  clearTop(ctx, r, a, b, time);
+  for (const [l, e] of topRuns(r, beds, out, a, b)) clearTop(ctx, r, l, e, time);
 }
 /** the water's own thin colour over what is in it: by day, or the hour's (skyHours.ts) */
 const veilNow = (): string => { const h = skyHour(); return h ? thin(h.clear[2], 0.2) : 'rgba(58, 150, 150, 0.2)'; };
