@@ -226,7 +226,7 @@ import { DotLog } from './dotRecord.ts';
 import { FALLS } from './waterfalls.ts';
 import { drawCheckpointArt, GATE_H, setWaterSinks } from './stageArt.ts';
 import { drawW4Bush } from './w4Art.ts';
-import { camAnchor, newRideCam, RIDE_CAM, rideLanding, rideStep, rideView, hurtFocus, shelterFrame, shelterRoof, camLook, camRun, CAM, FRAME, framing, RUN, runOffset, snapCam, HUD_BAND, landingAhead, landingBox, REST_LAND, restFrame, showBoth, swingWideTarget, swingWideEase, SWING_CAM, swingHeroBox, AHEAD, underHud, keepHeroX, HERO_KEEP, travelFeet, newRepick, repick, markCam, HERO_HEAD, focusY, focusHero, nearAcross, WORLD_VIEW_H, PORTRAIT_VIEW_W, usualZoom, chaseBack, chaseSpan, TIP_VIEW, camXRange, type Box } from './cameraFollow.ts';
+import { camAnchor, newRideCam, RIDE_CAM, rideLanding, rideStep, rideView, hurtFocus, shelterFrame, shelterRoof, camLook, camRun, roomXRange, ROOM_SEE, CAM, FRAME, framing, RUN, runOffset, snapCam, HUD_BAND, landingAhead, landingBox, REST_LAND, restFrame, showBoth, swingWideTarget, swingWideEase, SWING_CAM, swingHeroBox, AHEAD, underHud, keepHeroX, HERO_KEEP, travelFeet, newRepick, repick, markCam, HERO_HEAD, focusY, focusHero, nearAcross, WORLD_VIEW_H, PORTRAIT_VIEW_W, usualZoom, chaseBack, chaseSpan, TIP_VIEW, camXRange, type Box } from './cameraFollow.ts';
 import { ArrivalWarm, warmStageSheets } from './sheetWarm.ts';
 import { drawZoneBases, drawZoneEffects, drawDrowsyVeil, drawCrumbleTiles, drawDarkness, VEIL_SHADE_EDGE } from './zoneArt.ts';
 import {
@@ -1091,6 +1091,7 @@ export class GameEngine {
     // [ENG-W6HERD]
     neighbourAt: (id) => (e.pieces.find((q) => q.kind === 'neighbours') as NeighboursPiece | undefined)?.where(id) ?? null,
     herdGap: (k) => (e.pieces.find((q) => q.kind === 'neighbours') as NeighboursPiece | undefined)?.gapAt(k) ?? null,
+    get swings() { return e.swingId; },
     setDown: (x, y, facing) => {
       Object.assign(e.player, { x, y, facing, vx: 0, vy: 0, grounded: true });
       const fr = framing(e.viewCssW, e.viewCssH, e.camera.viewportWidth);
@@ -1952,7 +1953,9 @@ export class GameEngine {
     const levelH = this.currentStage?.config.levelHeight ?? 900;
     const portrait = h > w;
     // (a stage may show more of the world than usual: 4-7, where the next ledge is far across and far below)
-    const wide = this.proto?.view ?? this.proto?.w4?.view;
+    // (one room is seen from wall to wall: ENG-W7DIG)
+    const room = this.currentStage?.room;
+    const wide = room ? { port: room.x1 - room.x0 + 2 * ROOM_SEE } : this.proto?.view ?? this.proto?.w4?.view;
     const base = usualZoom(w, h, levelH, wide);
     const t = Math.min(1, this.introT / INTRO_ZOOM_SECS);
     const ease = 1 - Math.pow(1 - t, 3);
@@ -2134,6 +2137,7 @@ export class GameEngine {
     clearFlag();
     if (this.quietPlaces) sound.quietPlace(false);
     if (this.currentStage.bells) sound.cutFarBell(); // (ENG-W6MUD)
+    if (this.currentStage.faces) sound.cutBreath(); // (ENG-W6MUD)
     // (the help ladder's counts and its grown steps go with the stage)
     if (this.grown.length) {
       const gone = (q: Platform) => !this.grown.includes(q);
@@ -2520,7 +2524,13 @@ export class GameEngine {
     if (this.stepEntrance(dt)) return;
     this.input.update(dt);
     if (this.dotRun) return this.stepDot(dt);
-    const held0 = this.slideRun || this.mc ? this.heldMask() : 0;
+    const limp = !!this.currentStage.copies && this.pieces.some((q) => q.limp); // (ENG-W7DIG)
+    const held0 = this.slideRun || this.mc || limp ? this.heldMask() : 0;
+    if (limp) {
+      for (const k of HELD) this.input.state[k] = false;
+      this.input.state.punchPressed = this.input.state.kickPressed = this.input.state.jumpPressed = false;
+      this.dropPresses();
+    }
     if (this.slideRun?.sliding) {
       this.stepSlide(dt);
       this.takeThumb(held0);
@@ -8831,7 +8841,8 @@ export class GameEngine {
     // Clamp camera within stage bounds (on a stage laid as a tower, its climb or way down: to WALL_SEE past its wall lines, so he and the
     // trunk at a wall stay whole in the view, R-165.669 cameraFollow.ts camXRange; any other stage keeps the level's own sides)
     const towerWalls = (this.currentStage as { gen2?: { tower?: unknown } }).gen2?.tower ? this.walls : null;
-    const [camLo, camHi] = camXRange(this.currentStage.config.levelWidth, vw, towerWalls);
+    const room = this.currentStage.room; // (one room, and nothing beside it: ENG-W7DIG)
+    const [camLo, camHi] = room ? roomXRange(room, vw) : camXRange(this.currentStage.config.levelWidth, vw, towerWalls);
     this.camera.x = Math.max(camLo, Math.min(camHi, this.camera.x));
     // (on a turning spire the view's middle is always him: walking turns the spire, spire.ts spireCamX)
     if (this.spire) this.camera.x = spireCamX(this.doorRun ? doorFrame(this.doorRun).centre : p.x, vw);

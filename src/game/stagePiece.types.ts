@@ -182,6 +182,8 @@ export interface PieceHost {
   setDown?(x: number, y: number, facing: 1 | -1): void;
   /** has this been shown him before, since the game was opened? From now on, yes */
   shownBefore?(what: string): boolean;
+  /** how many times he has swung a fist or a foot on this stage run (pieces/copyHandPiece.ts) */
+  readonly swings?: number;
   /** he is thrown up at `up` px/s, and across at `vx` (unset: as he goes): a launch, never cut short as a tapped jump is */
   toss?(up: number, vx?: number): void;
   // [/ENG-W6HERD]
@@ -225,6 +227,8 @@ export interface StagePiece {
   readonly layers: readonly PieceLayer[];
   /** one fixed step (dt s) */
   step(dt: number, host: PieceHost): void;
+  /** it has him on his back: his thumb does nothing for this step, and what he holds is his again after (pieces/copyHandPiece.ts) */
+  readonly limp?: boolean;
   /** draw on one of its layers (ctx is in world px for 'back', 'world' and 'front', screen px for 'screen') */
   draw?(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost): void;
   /** he has respawned at a flag: put back what his run changed (a required piece is whole again, STAGE-RULES) */

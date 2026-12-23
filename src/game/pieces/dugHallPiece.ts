@@ -13,6 +13,7 @@ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { Collectible, Platform, PlayerState } from '../types.ts';
 import { BAY, colAt, dugBlocks, dugCols, fallen, FALLS, firstShaft, leftOf, rockAt, rowAt, SILL, thinAt, thinOf, topOf, without, type Dug, type DugHall } from '../dugHall.ts';
+import { drawCrust } from './crustArt.ts';
 
 /** the hall's rock is the picture's own (pictures/materials.ts) */
 const GRAY = { rock: MATERIALS.stone.ground, deep: '#6c6c75', line: MATERIALS.stone.edge, mark: 'rgba(240, 240, 243, 0.8)', door: '#e8d59a' } as const;
@@ -38,7 +39,7 @@ export class DugHallPiece implements StagePiece {
   private his: DugHall;
   readonly thin = new Map<number, { t: number; gone: boolean }>();
   /** what falls, as pictures: a square's left and top, since when */
-  private readonly drops: Array<{ c: number; x: number; y: number; at: number; /** its foot comes to lie on rock here (its top, px) */ land: number; /** he is on it: it stays whole */ held?: boolean }> = [];
+  private readonly drops: Array<{ c: number; x: number; y: number; at: number; /** its foot comes to lie on rock here (its top, px) */ land: number; /** he is on it: it stays whole */ held?: boolean; /** it is a crust of earth, no stone of his carving */ earth?: boolean }> = [];
   /** the clock the fall is seen by (PieceHost.t) */
   private now = 0;
   private readonly things: Array<{ c: number; it: Collectible; y0: number; at: number }> = [];
@@ -97,8 +98,8 @@ export class DugHallPiece implements StagePiece {
   }
   private set(rows: readonly string[], out = this.hall.out) { this.hall.rows = rows; this.hall.out = out; this.lay(); if (this.ride) this.ride.slab.broken = false; }
   /** the squares that were rock and are not: they fall as pictures, each from `when` on (null: unseen, gone at once); and what stood on the hall's floor with it, lost: the price of greed */
-  private letFall(from: readonly string[], to: readonly string[], when: (c: number, r: number) => number | null) {
-    from.forEach((q, r) => [...q].forEach((s, c) => { if (s !== '#' || to[r][c] !== '.') return; const at = when(c, r); if (at === null) return; let k = r + 1; while (k < to.length && to[k][c] === '.') k++; this.drops.push({ c, x: leftOf(this.hall, c), y: topOf(this.hall, r), at, land: topOf(this.hall, k - 1) }); }));
+  private letFall(from: readonly string[], to: readonly string[], when: (c: number, r: number) => number | null, earth = false) {
+    from.forEach((q, r) => [...q].forEach((s, c) => { if (s !== '#' || to[r][c] !== '.') return; const at = when(c, r); if (at === null) return; let k = r + 1; while (k < to.length && to[k][c] === '.') k++; this.drops.push({ c, x: leftOf(this.hall, c), y: topOf(this.hall, r), at, land: topOf(this.hall, k - 1), ...(earth ? { earth } : {}) }); }));
     for (const q of this.things) if (Number.isNaN(q.at) && !q.it.collected && to[1][q.c] === '.') if (this.holds) q.it.collected = true; else q.at = when(q.c, 1) ?? this.now;
   }
   /** what falls, where it is now */
@@ -168,7 +169,7 @@ export class DugHallPiece implements StagePiece {
       if ((q.t += dt) < this.breath) continue;
       q.gone = true;
       const next = without(this.hall, [k]).rows, on = p.grounded && Math.abs(p.y - topOf(h, r)) < 4 && colAt(h, p.x) === c;
-      this.letFall(this.hall.rows, next, () => host.t);
+      this.letFall(this.hall.rows, next, () => host.t, true);
       this.set(next);
       if (on) this.mount(c, r, host);
       host.shake(0.25); sound.playCrumble();
@@ -218,7 +219,7 @@ export class DugHallPiece implements StagePiece {
     this.mode = 'fall'; this.above = true;
     host.moment?.(DUG_MOMENTS.fell);
   }
-  /** put back: the hall stays as he dug it; its thin bays are whole again, and cracked */
+  /** put back: the hall stays as he dug it; its thin bays are whole again */
   respawn() {
     this.drops.length = 0;
     if (this.ride) { this.ride.slab.broken = true; this.ride = null; }
@@ -274,7 +275,7 @@ export class DugHallPiece implements StagePiece {
       ctx.stroke();
     }
     for (const q of h.rubble ?? []) this.drawRubble(ctx, q);
-    this.drawCracks(ctx);
+    this.drawThin(ctx, x0, y0, x1, y1);
     if (host.t !== this.now) this.falling(host.t);
     // (a gray toy's backdrop lies over the game's own pickups too)
     if (this.stage.gray) for (const { it } of this.things) if (!it.collected) drawStand(ctx, it.type === 'heart' ? 'heart' : 'petal', it.x, it.y, 24, MATERIALS.stone);
@@ -310,6 +311,7 @@ export class DugHallPiece implements StagePiece {
       const t = Math.max(0, this.now - d.at), a = d.held ? 1 : Math.max(0, 1 - Math.max(0, t - 0.3) / (FALLS.drop - 0.3)), at = Math.min(d.land, d.y + 750 * t * t) + (t ? 0 : Math.max(0, 1 - (d.at - this.now) / 0.25) * Math.sin(this.now * 70 + d.y) * 3);
       if (a <= 0 || d.x > x1 || d.x + BAY.w < x0 || at > y1 || at + BAY.h < y0) continue;
       const was = ctx.globalAlpha; ctx.globalAlpha = was * a;
+      if (d.earth) { drawCrust(ctx, d.x, at, BAY.w, BAY.h, 0.7, this.now); ctx.globalAlpha = was; continue; }
       const q = { x: d.c, y: rowAt(this.hall, d.y + 1) };
       if (this.piece && this.dug.some((k) => k.x === q.x && k.y === q.y)) this.piece(ctx, q, d.x, at, BAY.w, BAY.h + 1);
       else { ctx.fillStyle = GRAY.rock; ctx.fillRect(d.x, at, BAY.w, BAY.h + 1); }
@@ -391,15 +393,14 @@ export class DugHallPiece implements StagePiece {
     else if (back > 0.4) { ctx.translate(him.x, him.y); ctx.scale(him.s, him.s); look.him?.(ctx, { x: 0, y: 0 }, Math.min(1, (back - 0.4) / 0.6), back < 1); }
     ctx.restore();
   }
-  /** the thin squares: a crack across each, wider and shaking once he has trodden on it */
-  private drawCracks(ctx: CanvasRenderingContext2D) {
+  /** the thin squares: a crust of earth over a hollow, that sags and lets the light through once he has trodden on it (crustArt.ts) */
+  private drawThin(ctx: CanvasRenderingContext2D, x0: number, y0: number, x1: number, y1: number) {
     const h = this.hall;
     for (const [k, q] of this.thin) {
       if (q.gone) continue;
-      const { c, r } = thinAt(h, k), u = q.t < 0 ? 0 : Math.min(1, q.t / this.breath), X = leftOf(h, c) + (u ? Math.sin(q.t * 60) * 2 * (0.4 + u) : 0), Y = topOf(h, r);
-      ctx.strokeStyle = GRAY.line; ctx.lineWidth = 3 + 4 * u; ctx.lineJoin = 'round'; ctx.beginPath();
-      for (const [at, lean] of [[70, 1], [165, -1], [250, 1]] as const) { ctx.moveTo(X + at, Y); ctx.lineTo(X + at + 16 * lean, Y + 30); ctx.lineTo(X + at - 6 * lean, Y + 62); ctx.lineTo(X + at + 14 * lean, Y + 96 + 40 * u); }
-      ctx.stroke();
+      const { c, r } = thinAt(h, k), X = leftOf(h, c), Y = topOf(h, r);
+      if (X > x1 || X + BAY.w < x0 || Y > y1 || Y + BAY.h * 2 < y0) continue;
+      drawCrust(ctx, X, Y, BAY.w, BAY.h + 1, q.t < 0 ? 0 : Math.min(1, q.t / this.breath), Math.max(0, q.t), BAY.h);
     }
   }
   /** the low way out, from the door's square on: a stone lintel where it begins, seen once the hall has fallen */
