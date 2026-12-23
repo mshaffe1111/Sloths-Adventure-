@@ -282,9 +282,10 @@ function lay63(s: Setting): { layout: DirectLayout; marks: Marks63 } {
   beat('9 five yawns');
   // (the way to the door turns him back once, over the water, in sight of them: up the step by the wall, back to the hung board (out of any jump from the bank: DOUBLE), and up. Whoever ran straight on was
   //  at the door before the calf had yawned, 12-23)
-  // (the step narrow and 70 px off the board: from it he comes down on the board's near half. Nearer, he landed past its middle, ran off its far end and went round again, one run in 360; 12-23. 474 is no accident: at 482 a child on Easy no longer gets up onto it from the step)
-  const over = bank(430, HIGH.bank, { flag: 40 }), step = bank(60, 330), back = bough(over.x0 + 60, over.x0 + 360, 474);
-  b.petals.push(petal((back.x1 + step.x0) / 2, back.up, 60), petal((back.x1 + step.x1) / 2 + 20, HIGH.ridge, 50));
+  // (the step is wide and reaches in under the board's end: whoever misses the board, or steps off it, stands on the step again and not on the bank. Narrow, 60 px, a slow child walked off
+  //  it turning round and was carried on, one run in 360. The board at 474: at 482 a child on Easy no longer gets up onto it. Measured over 420 runs from the last flag, 12-23)
+  const over = bank(330, HIGH.bank, { flag: 40 }), step = bank(160, 330), back = bough(over.x0 + 60, over.x0 + 360, 474);
+  b.petals.push(petal(back.x1 + 35, back.up, 60), petal((back.x1 + step.x1) / 2 + 20, HIGH.ridge, 50));
   say(over.x0, LINES_63.calf, { on: HERD_YAWNED, passX: step.x1 + 120 }); // (gone by the ridge: never over the door)
   // (a ridge, down behind it, and the door on the last root of all, over clear water: never on a wall of earth; the lead, 12-23)
   bank(400, HIGH.ridge, { p: [300] }); b.petals.push(petal(x + 40, 400)); bank(220, 66);
