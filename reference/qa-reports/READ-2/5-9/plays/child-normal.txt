@@ -1,0 +1,15 @@
+5-9 child normal seed 1: shrine 262.7s x6752 rescues 0 [] 
+   harms: 
+   still>5s: x2255 y4136 24s for 6.4s | x2604 y3706 57s for 8.7s | x2131 y3480 72s for 5.2s | x2250 y2805 99s for 10.9s | x3762 y2519 126s for 5.3s | x4739 y2243 151s for 5.7s | x5117 y2007 162s for 14.4s | x6116 y1716 192s for 10.4s | x5769 y1498 207s for 10.5s | x6380 y1429 220s for 12.4s
+   stuck: 
+   s per 1000px: 0:6 1:33 2:65 3:38 4:26 5:44 6:51
+5-9 child normal seed 2: shrine 258.8s x6752 rescues 0 [] 
+   harms: 
+   still>5s: x2246 y4136 23s for 6.6s | x2604 y3706 57s for 8.7s | x2170 y3480 76s for 7.5s | x2250 y2805 104s for 10.5s | x3763 y2519 125s for 9.0s | x5117 y2007 153s for 13.9s | x5114 y2007 178s for 5.7s | x5767 y1497 209s for 9.0s | x6356 y1429 220s for 12.3s
+   stuck: 
+   s per 1000px: 0:7 1:30 2:66 3:34 4:29 5:59 6:34
+5-9 child normal seed 3: shrine 266.5s x6754 rescues 0 [] 
+   harms: 
+   still>5s: x1334 y4671 7s for 5.5s | x2279 y4136 18s for 6.4s | x2598 y3706 56s for 8.7s | x2131 y3480 77s for 5.4s | x2283 y2794 104s for 10.7s | x5117 y2007 163s for 10.3s | x5774 y1498 214s for 9.1s | x6383 y1429 225s for 12.3s
+   stuck: 
+   s per 1000px: 0:5 1:27 2:75 3:32 4:35 5:54 6:38

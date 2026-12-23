@@ -1,0 +1,12 @@
+5-9 kid easy seed 4: shrine 159.7s x6753 rescues 0 [] 
+   last scene: room 12 at 149s, 9.0s, 0 beside him; tries [1,1,1,1,1,1,1,1,1,1,1,1,1]
+   harms: 
+   still>5s: x1313 y4671 6s for 5.0s | x2255 y4186 17s for 9.3s | x2613 y3756 41s for 11.3s | x6389 y1545 114s for 14.4s | x6537 y1313 133s for 11.2s | x6542 y1313 152s for 5.1s
+   stuck: 
+   s per 1000px: 0:4 1:25 2:44 3:16 4:12 5:9 6:48
+5-9 kid easy seed 5: shrine 157.4s x6751 rescues 0 [] 
+   last scene: room 3 at 150s, 5.2s, 1 beside him; tries [1,1,1,2,1,1,1,1,1,1,1,1,1]
+   harms: 
+   still>5s: x1313 y4671 6s for 5.0s | x2255 y4186 17s for 9.5s | x2637 y3756 42s for 11.2s | x3736 y2569 85s for 5.1s | x6071 y1861 108s for 8.9s | x6356 y1545 123s for 15.0s
+   stuck: 
+   s per 1000px: 0:5 1:23 2:52 3:18 4:9 5:12 6:40

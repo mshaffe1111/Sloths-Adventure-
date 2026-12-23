@@ -1,0 +1,15 @@
+5-9 child easy seed 1: shrine 172.2s x6752 rescues 0 [] 
+   harms: 
+   still>5s: x1347 y4671 12s for 5.1s | x2246 y4186 23s for 9.0s | x2613 y3756 50s for 11.2s | x6380 y1545 140s for 15.0s
+   stuck: 
+   s per 1000px: 0:9 1:30 2:60 3:19 4:10 5:17 6:28
+5-9 child easy seed 2: shrine 211.9s x6757 rescues 0 [] 
+   harms: 
+   still>5s: x1323 y4671 12s for 5.2s | x2279 y4186 26s for 9.1s | x2613 y3756 65s for 11.3s | x3722 y2569 123s for 8.9s | x6365 y1545 167s for 14.9s | x6520 y1276 187s for 11.6s
+   stuck: 
+   s per 1000px: 0:6 1:30 2:65 3:39 4:18 5:14 6:41
+5-9 child easy seed 3: shrine 180.9s x6759 rescues 0 [] 
+   harms: 
+   still>5s: x2245 y4186 20s for 9.1s | x2613 y3756 52s for 11.3s | x6365 y1545 133s for 14.9s | x6537 y1313 153s for 11.3s | x6535 y1313 172s for 5.1s
+   stuck: 
+   s per 1000px: 0:7 1:25 2:50 3:25 4:13 5:12 6:51

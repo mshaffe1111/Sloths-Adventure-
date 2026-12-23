@@ -1,0 +1,12 @@
+5-9 kid normal seed 4: shrine 200.3s x6754 rescues 0 [] 
+   last scene: room 12 at 193s, 5.2s, 2 beside him; tries [1,1,1,3,2,1,2,1,2,1,2,1,3]
+   harms: 
+   still>5s: x1313 y4671 6s for 5.0s | x2255 y4136 16s for 6.7s | x2635 y3706 38s for 8.6s | x2250 y2805 78s for 10.7s | x5118 y2007 120s for 10.5s | x5768 y1498 145s for 8.9s | x6355 y1429 155s for 11.9s
+   stuck: 
+   s per 1000px: 0:4 1:22 2:63 3:17 4:10 5:36 6:47
+5-9 kid normal seed 5: shrine 192.1s x6757 rescues 0 [] 
+   last scene: room 6 at 185s, 5.2s, 2 beside him; tries [1,1,1,1,2,1,3,1,2,1,1,1,2]
+   harms: 
+   still>5s: x1313 y4671 6s for 5.0s | x2246 y4136 16s for 6.9s | x2598 y3706 39s for 8.6s | x2250 y2805 71s for 10.2s | x5117 y2007 116s for 11.0s | x5772 y1498 135s for 9.1s | x6380 y1429 146s for 12.3s
+   stuck: 
+   s per 1000px: 0:5 1:22 2:64 3:18 4:11 5:31 6:42

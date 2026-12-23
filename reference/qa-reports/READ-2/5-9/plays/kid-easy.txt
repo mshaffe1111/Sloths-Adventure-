@@ -1,0 +1,15 @@
+5-9 kid easy seed 1: shrine 159.5s x6759 rescues 0 [] 
+   harms: 
+   still>5s: x2255 y4186 17s for 9.1s | x2632 y3756 42s for 11.2s | x3753 y2569 86s for 5.1s | x6383 y1545 117s for 14.9s | x6535 y1313 137s for 11.2s
+   stuck: 
+   s per 1000px: 0:4 1:23 2:52 3:18 4:10 5:13 6:39
+5-9 kid easy seed 2: shrine 163.2s x6750 rescues 0 [] 
+   harms: 
+   still>5s: x1313 y4671 6s for 5.0s | x2279 y4186 17s for 9.2s | x2617 y3756 41s for 11.3s | x6356 y1545 115s for 14.9s | x6561 y1313 136s for 11.2s | x6553 y1313 156s for 5.1s
+   stuck: 
+   s per 1000px: 0:4 1:25 2:44 3:16 4:11 5:12 6:50
+5-9 kid easy seed 3: shrine 171.2s x6751 rescues 0 [] 
+   harms: 
+   still>5s: x2279 y4186 17s for 9.1s | x2598 y3756 42s for 11.3s | x6057 y1840 112s for 9.0s | x6380 y1545 129s for 14.8s | x6564 y1313 148s for 11.1s
+   stuck: 
+   s per 1000px: 0:4 1:23 2:56 3:17 4:10 5:12 6:48

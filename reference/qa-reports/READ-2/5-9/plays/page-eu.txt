@@ -1,0 +1,20 @@
+{"stage":"5-9","bot":"child","setting":"easy","orient":"upright","wall":253,"end":"shrine","g":192.6,"x":6754,"exitX":6790,"lost":[],"hits":0,"rescues":0,"taps":3,"cardTaps":3,"pageErrors":0,"consoleErrors":0,"err":"","plats":[89,89],"endText":"×3 Pokey +1 Don't sit. Don't eat. Hands off. No tea."}
+  SAID 2.8s x375: DotHer trees stop here. It's just us.Tap here when you've read it. I'll wait!
+  SAID 15.3s x1107: DotMiss one and it's back to its door.Skip tips
+  SAID 18.9s x1351: DotIt moved! Look at it and it stops.
+  SAID 19.4s x1351: Dot+1It moved! Look at it and it stops.
+  SAID 23.3s x1267: DotThe wooden back is safe. The seat isn't.
+  SAID 25.5s x1612: DotCookies crack. Don't stand about.
+  SAID 31.1s x2281: DotWatch first. They go in order.
+  SAID 59.8s x2970: DotThe flower's breathing. Walk with it.
+  SAID 77.8s x2115: DotSlide down and creep under the cloth.
+  SAID 78.8s x2109: Dot+1Slide down and creep under the cloth.
+  SAID 81.9s x2136: DotHe pours, then he rests. Go then.
+  SAID 86.9s x1475: DotSoft makes you sleepy, Pokey. Don't stop on it.
+  SAID 105.9s x2698: DotJump, jump, then hold the leaf.
+  SAID 109.5s x3412: DotThat's it? It's just a chair?
+  SAID 114s x3975: PokeyThat's the hardest one.
+  SAID 117.6s x4184: Pokey+1That's the hardest one.
+  SAID 184.3s x2162: DotLook at them all. Look at you.
+  SAID 191.4s x6653: Pokey+1It's been waiting a while.
+  SAID 192.6s x6754: Pokey+2It's been waiting a while.

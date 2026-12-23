@@ -1,0 +1,12 @@
+5-6 kid normal seed 1: shrine 210.1s x26901 rescues 0 [] 
+   last scene: no; 
+   harms: hit silk x13582 84.6s | hit silk x20031 160.3s | hit silk x22097 183.9s
+   still>5s: x6963 y1150 35s for 5.4s | x12544 y1150 73s for 6.7s | x14334 y1116 87s for 7.7s | x18157 y1150 126s for 7.9s | x18812 y1150 137s for 7.1s | x19480 y1150 146s for 7.4s | x21514 y1150 170s for 7.5s
+   stuck: 
+   s per 1000px: 0:4 1:4 2:5 3:7 4:6 5:5 6:10 7:4 8:7 9:8 10:7 11:5 12:10 13:5 14:15 15:12 16:7 17:5 18:19 19:11 20:12 21:12 22:9 23:8 24:4 25:7 26:3
+5-6 kid normal seed 2: shrine 213.5s x26904 rescues 0 [] 
+   last scene: no; 
+   harms: hit silk x13176 93.3s | hit silk x18723 143.5s | hit silk x20057 160.2s | hit silk x22100 180s
+   still>5s: 
+   stuck: 
+   s per 1000px: 0:5 1:4 2:7 3:8 4:6 5:6 6:7 7:9 8:8 9:8 10:6 11:6 12:7 13:12 14:12 15:13 16:7 17:5 18:15 19:8 20:11 21:7 22:9 23:8 24:8 25:7 26:3
