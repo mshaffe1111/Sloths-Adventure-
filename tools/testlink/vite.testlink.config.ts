@@ -2,7 +2,7 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vite';
 import { execSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import type { Plugin } from 'vite';
 
@@ -59,8 +59,11 @@ const artImports: Plugin = {
 
 // a TOY's own page (build.py --toy faces): the same build with the toy in place of the whole app, into a folder of its own
 const TOY = process.env.TOY ?? '';
+/** the one of a toy's pictures its page opens on (build.py --first), or '' for its own first */
+const TOY_FIRST = process.env.TOY_FIRST ?? '';
 const TOY_APP: Record<string, string> = { faces: 'src/toy/FaceToyApp.tsx', dig: 'src/toy/DigToyApp.tsx' };
 if (TOY && !TOY_APP[TOY]) throw new Error(`no toy '${TOY}' (${Object.keys(TOY_APP).join(', ')})`);
+if (TOY_FIRST && !(TOY && readFileSync(TOY_APP[TOY], 'utf8').includes(`['${TOY_FIRST}', '`))) throw new Error(`toy '${TOY}' has no picture '${TOY_FIRST}' to open on`);
 const TOY_KEEPS = /\/src\/assets\/(hero|sfx|sfxrec|fonts)\/|\/title\/slab\.webp$/;
 const CLEAR_PIXEL = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGBgAAAABQABpfZFQAAAAABJRU5ErkJggg==';
 const toyApp: Plugin = {
@@ -84,7 +87,7 @@ export default defineConfig({
   base: './',
   // the new HUD and Dot (beta) is on by default here, off on the real game (src/game/newLook.ts)
   // (a QA build: the control test, #ctest, opens here and not in the shipped game: src/game/playRecorder.ts qaBuild, UI-15)
-  define: { __GIT_COMMIT__: JSON.stringify(gitCommit()), __BUILD_TIME__: JSON.stringify(t), 'import.meta.env.VITE_QA_BUILD': JSON.stringify('1') },
+  define: { __TOY_FIRST__: JSON.stringify(TOY_FIRST), __GIT_COMMIT__: JSON.stringify(gitCommit()), __BUILD_TIME__: JSON.stringify(t), 'import.meta.env.VITE_QA_BUILD': JSON.stringify('1') },
   plugins: [...(TOY ? [toyApp] : []), artImports, react(), tailwindcss()],
   // (small pictures, under 96 KB since 11-20 LINK-ROOM (R-165.252: 479 files at 64 KB, one under build.py's 480 cap, with index.js at
   // 14.6 MB of the artifact's 16 MB a file), are inlined as data: urls, and every picture module goes in the art packs (artpack-*.js,
@@ -92,7 +95,7 @@ export default defineConfig({
   // Before: 64 KB since 11-15 link #5 (inlined into index.js, so 64 KB was its ceiling), 48 KB 11-14, 32 KB 10-30 when the recorded music
   // took the build to 527. The test link only; the GitHub Pages build keeps them as files.)
   build: {
-    outDir: TOY ? `tools/testlink/dist-toy-${TOY}` : 'tools/testlink/dist',
+    outDir: TOY ? `tools/testlink/dist-toy-${TOY}${TOY_FIRST && `-${TOY_FIRST}`}` : 'tools/testlink/dist',
     emptyOutDir: true,
     // (fonts stay files: index.html preloads them by path, and an inlined one left its preload pointing at nothing)
     assetsInlineLimit: (file: string, content: Buffer) => !/\.woff2?$/.test(file) && content.length < INLINE_KB * 1024,

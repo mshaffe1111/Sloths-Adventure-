@@ -5,7 +5,7 @@ import type { PictureGame, PictureKind, Way } from './picture.ts';
 import { DIG_DEEP, DIG_FIRST, DIG_SECOND, DigGame, type DigEvent, type DigSpec } from './dig.ts';
 import type { Material } from './materials.ts';
 import { drawDig } from './digArt.ts';
-import { CROSS_FIRST, CrossGame, easier, type CrossEvent, type CrossSpec } from './cross.ts';
+import { CROSS_FIRST, CROSS_WATER, CrossGame, easier, type CrossEvent, type CrossSpec } from './cross.ts';
 import { drawCross } from './crossArt.ts';
 
 const DIG_SOUND: Readonly<Record<DigEvent, () => void>> = {
@@ -25,7 +25,7 @@ class DigPicture implements PictureGame<DigEvent> {
 }
 
 const CROSS_SOUND: Readonly<Record<CrossEvent, () => void>> = {
-  hop: () => sound.playStep(), bump: () => {}, step: () => {}, chip: () => { sound.playPuzzle('reset'); }, drawn: () => sound.playRespawn(), seat: () => sound.playFlowerPickup(4), next: () => sound.playFruitPickup(),
+  hop: () => sound.playStep(), bump: () => {}, step: () => {}, splash: () => sound.playSplash(), sink: () => {}, polite: () => sound.playStoneHears(), turns: () => sound.playRockWarn(), chip: () => { sound.playPuzzle('reset'); }, drawn: () => sound.playRespawn(), seat: () => sound.playFlowerPickup(4), next: () => sound.playFruitPickup(),
   'put-out': () => sound.playWhoosh(), leave: () => {}, done: () => sound.playShrineUnlocked(),
 };
 class CrossPicture implements PictureGame<CrossEvent> {
@@ -44,5 +44,5 @@ const dig = (id: string, spec: DigSpec): PictureKind => ({ id, make: (seed) => n
 
 export const PICTURE_KINDS: Readonly<Record<string, PictureKind>> = Object.fromEntries([
   dig('dig', DIG_FIRST), dig('dig-second', DIG_SECOND), dig('dig-deep', DIG_DEEP),
-  cross('cross', CROSS_FIRST), cross('cross-easy', easier(CROSS_FIRST)),
+  cross('cross', CROSS_FIRST), cross('cross-easy', easier(CROSS_FIRST)), cross('cross-water', CROSS_WATER), cross('cross-water-easy', easier(CROSS_WATER)),
 ].map((k) => [k.id, k]));

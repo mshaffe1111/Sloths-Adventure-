@@ -19,7 +19,14 @@ import type { MaterialId } from '../game/pictures/materials.ts';
 import type { DigGame } from '../game/pictures/dig.ts';
 import { CrossGame } from '../game/pictures/cross.ts';
 
-const PICS = [['dig', 'Dig 1: two sleepers'], ['dig-second', 'Dig 2: two in one room'], ['dig-deep', 'Dig 3: the lock'], ['cross', 'Crossing: five chairs'], ['cross-easy', 'Crossing, Easy']] as const;
+const ALL = [['dig', 'Dig 1: two sleepers'], ['dig-second', 'Dig 2: two in one room'], ['dig-deep', 'Dig 3: the lock'], ['cross', 'Crossing: five chairs'], ['cross-easy', 'Crossing, Easy'], ['cross-water', 'Crossing 2: over the water'], ['cross-water-easy', 'Crossing 2, Easy']] as const;
+/** the picture the page opens on (build.py --first), its own kind at the top of the list and the others below it; the water waits for the lead's play */
+declare const __TOY_FIRST__: string;
+const FIRST = typeof __TOY_FIRST__ === 'string' && __TOY_FIRST__ ? __TOY_FIRST__ : '';
+const kin = (k: string) => k.split('-')[0] === FIRST.split('-')[0];
+const PICS = FIRST ? [...ALL.filter(([k]) => kin(k) && !k.includes('water')), ...ALL.filter(([k]) => !kin(k))] : [...ALL];
+/** what he is told in the hall, eight words at most */
+const LINE = (k: string) => (k.startsWith('cross') ? 'Stand at the carving. Flick to hop across.' : 'Stand still at the big carving.');
 const LOOKS = [['stone', 'Stone'], ['fireflies', 'Fireflies']] as const;
 interface Kept { when: string; end: string; sound: boolean; lines: string[] }
 interface Inside { pieces: Array<{ kind: string }>; gameTime: number }
@@ -46,7 +53,7 @@ class Watch {
     const at = `${r.played.toFixed(1).padStart(6)} s  `;
     for (; this.seen < r.log.length; this.seen++) {
       const { t, what } = r.log[this.seen];
-      const say = { seed: 'a seed', fall: 'a stone falls', one: 'A BEAST SENT OFF', two: 'TWO BEASTS AT ONCE', rub: 'rubbed out', away: 'a beast stays away (kindness)', wake: 'a sleeper wakes', chip: 'a foot came down on him', 'put-out': 'PUT OUT BY THE THIRD', seat: 'A CHAIR FILLED', carve: 'a new stone', done: 'DONE' }[what];
+      const say = { seed: 'a seed', fall: 'a stone falls', one: 'A BEAST SENT OFF', two: 'TWO BEASTS AT ONCE', rub: 'rubbed out', away: 'a beast stays away (kindness)', wake: 'a sleeper wakes', splash: 'in the water', polite: 'they stop for him', sink: 'a turtle goes under', chip: 'a chip', 'put-out': 'PUT OUT BY THE THIRD', seat: 'A CHAIR FILLED', carve: 'a new stone', done: 'DONE' }[what];
       if (say) this.lines.push(`${t.toFixed(1).padStart(6)} s  ${say}`);
     }
     if (!run) {
@@ -128,7 +135,7 @@ export default function App() {
       <canvas ref={canvas} className="ft-canvas" />
       {!done && <ControlSwitch inputEngine={input} world={7} />}
       <button type="button" className="ft-chip" aria-label="Switch" aria-expanded={open} onClick={() => setOpen(!open)}>•••</button>
-      {told && !done && !log && !open && <p className="ft-line">Stand still at the big carving.</p>}
+      {told && !done && !log && !open && <p className="ft-line">{LINE(end)}</p>}
       {open && (
         <div className="ft-card ft-pick" role="dialog" aria-label="The picture">
           {PICS.map(([k, name]) => <button type="button" key={k} className={end === k ? 'on' : ''} onClick={() => start(k)}>{name}</button>)}
@@ -172,9 +179,10 @@ const CSS = `
 .ft button:focus-visible { outline: 3px solid #26262b; outline-offset: 2px; }
 .ft button.wide { flex: 1; }
 .ft .ft-chip { position: absolute; z-index: 80; left: calc(env(safe-area-inset-left, 0px) + 10px); top: calc(env(safe-area-inset-top, 0px) + 10px); opacity: 0.75; }
-.ft-line { position: absolute; z-index: 60; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0px) + 12%); width: max-content; max-width: calc(100% - 32px); margin: 0; text-align: center; pointer-events: none; font-size: 19px; padding: 6px 14px; border-radius: 12px; background: rgba(255, 255, 255, 0.88); }
+.ft-line { position: absolute; z-index: 60; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0px) + 12%); width: max-content; max-width: calc(100% - 32px); margin: 0; text-align: center; text-wrap: balance; pointer-events: none; font-size: 19px; padding: 6px 14px; border-radius: 12px; background: rgba(255, 255, 255, 0.88); }
 .ft-card { background: #fff; border-radius: 14px; padding: 12px; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25); }
-.ft-pick { position: absolute; z-index: 80; left: calc(env(safe-area-inset-left, 0px) + 10px); top: calc(env(safe-area-inset-top, 0px) + 62px); display: grid; gap: 8px; }
+.ft-pick { position: absolute; z-index: 80; left: calc(env(safe-area-inset-left, 0px) + 10px); top: calc(env(safe-area-inset-top, 0px) + 62px); display: grid; gap: 8px; min-width: 236px; max-height: calc(100% - 72px); overflow: auto; }
+@media (orientation: landscape) { .ft-pick { grid-template-columns: 1fr 1fr; } }
 .ft-row { display: flex; gap: 8px; align-items: center; }
 .ft-row > span { width: 62px; }
 .ft-over { position: absolute; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; padding: 64px 12px 16px; background: rgba(217, 217, 222, 0.6); }

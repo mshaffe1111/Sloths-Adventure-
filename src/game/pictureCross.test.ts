@@ -5,7 +5,7 @@ import './headlessDom.ts';
 import { DT } from './realPlay.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { DIG_ROW, DIG_TOY, digToyLayout } from './direct/digHarness.ts';
-import { CROSS, CROSS_FIRST, CrossGame, easier, type CrossEvent, type CrossSpec } from './pictures/cross.ts';
+import { CROSS, CROSS_FIRST, CROSS_WATER, CrossGame, easier, type CrossEvent, type CrossSpec } from './pictures/cross.ts';
 import type { Way } from './pictures/picture.ts';
 import type { PicturePiece } from './pieces/picturePiece.ts';
 import { ACROSS, NEAREST, cross } from '../../tools/difficulty/crossHand.ts';
@@ -118,6 +118,106 @@ test('a human hand fills all five, nearest first or left to right, a child too, 
   assert.ok(child < 3 && easy < child / 2, `${child} ${easy}`);
   // (planted: a row with one gap that never comes to him is not crossed)
   assert.ok(!cross(quiet([{ y: 5, ring: 'fffffffffff.', way: 1, beat: 1e9, who: 'owl' }]), 'sure', 1, NEAREST, 30).done);
+});
+
+/** the water picture with only these rows */
+const wet = (lanes: CrossSpec['lanes'], more: Partial<CrossSpec> = {}): CrossSpec => ({ ...CROSS_WATER, lanes, ...more });
+/** him put on a square, standing */
+const put = (g: CrossGame, x: number, y: number) => { Object.assign(g.him, { x, y, fromX: x, fromY: y, hop: 1, state: 'in', t: 0 }); g.stood = 0; };
+const SLAB = { y: 3, ring: '...sss......', way: 1 as const, beat: 1, who: 'slab' as const };
+
+test('the crossing over the water is the scout\'s, square by square', () => {
+  const g = new CrossGame(CROSS_WATER, 1);
+  assert.deepEqual([1, 2, 3, 5, 7].map((y) => [...Array(9)].map((_, x) => (g.foot(g.lane(y)!, x) ? 'x' : '.')).join('')), ['xx..xx..x', 'xxx...xxx', 'xxxx..xxx', '.x.x..x.x', 'x.x..x.x.']);
+  assert.deepEqual(g.lanes.map((l) => [l.y, l.way, l.beat, l.water]), [[1, -1, 1.8, true], [2, 1, 1.4, true], [3, -1, 1.5, true], [5, -1, 1.2, false], [7, 1, 1.3, false]]);
+  for (let i = 0; i < 4; i++) g.squares.push({ x: i * 2, y: 0 });
+  assert.ok(Math.abs(g.beat(g.lanes[0]) - 1.8 * 0.95 ** 5) < 1e-9, 'for the tenth chair everybody a little quicker again');
+});
+
+test('a slab carries him a square a step; what he hops to goes on under him in the air; beside it he is in the water, and back on the last bank he stood on', () => {
+  const g = new CrossGame(wet([SLAB]), 1), l = g.lanes[0];
+  put(g, 4, 4); run(g, null, 0.2);
+  l.t = 0;
+  flick(g, 'up');
+  assert.deepEqual([g.him.x, g.him.y], [4, 3]);
+  const at = l.steps;
+  run(g, null, 2.1);
+  assert.deepEqual([g.him.x - 4, l.steps - at, g.hurt], [2, 2, 0]);
+  // (hopping as it steps: from the bank on to a slab about to go)
+  const h = new CrossGame(wet([SLAB]), 1), k = h.lanes[0];
+  put(h, 4, 4); run(h, null, 0.2);
+  k.t = h.beat(k) - 0.07;
+  flick(h, 'up');
+  assert.deepEqual([h.him.x, h.him.y, h.him.state, k.steps], [5, 3, 'in', 1]);
+  // (open water does not stop him: he goes in, and is back where he last stood)
+  const w = new CrossGame(wet([SLAB]), 1);
+  put(w, 1, 4); run(w, null, 0.2);
+  w.lanes[0].t = 0;
+  const ev = [...flick(w, 'up'), ...run(w, null, CROSS.rub + CROSS.drawn + 0.1)];
+  assert.ok(ev.includes('splash') && ev.includes('chip'));
+  assert.deepEqual([w.him.x, w.him.y, w.him.state, w.chips], [1, 4, 'in', 1]);
+  // (carried off the edge)
+  const e = new CrossGame(wet([{ ...SLAB, ring: '.......ss...' }]), 1);
+  put(e, 8, 3); e.lanes[0].t = 0;
+  assert.ok(run(e, null, 1.1).includes('splash'));
+});
+
+test('a turtle he stands on goes under with its pair, not before its time, and comes up again; the pair beside it does not', () => {
+  const g = new CrossGame(wet([{ y: 1, ring: 'tt..tt..tt..', way: -1, beat: 1e9, who: 'turtle' }]), 1), l = g.lanes[0];
+  put(g, 4, 1);
+  assert.ok(!run(g, null, CROSS.sink - 0.1).includes('sink'));
+  const ev = run(g, null, 0.3);
+  assert.ok(ev.includes('sink') && ev.includes('splash'));
+  assert.deepEqual([0, 1, 4, 5, 8].map((x) => g.holds(l, x)), [true, true, false, false, true]);
+  run(g, null, CROSS.down);
+  assert.ok(g.holds(l, 4) && g.holds(l, 5));
+  // (a hop to the other of the pair starts its time again)
+  const h = new CrossGame(wet([{ y: 1, ring: 'tt..tt..tt..', way: -1, beat: 1e9, who: 'turtle' }]), 1);
+  put(h, 4, 1); run(h, null, 2); flick(h, 'right');
+  assert.ok(!run(h, null, 1.5).includes('sink'));
+  assert.equal(h.hurt, 0);
+});
+
+test('the polite one: he stands still on a bank and the giants before him stop, once a row for each animal; hurrying, they do not; the water never does', () => {
+  const g = new CrossGame(CROSS_WATER, 1), l = g.lane(7)!;
+  const ev = run(g, null, CROSS.wait + 0.1);
+  assert.deepEqual(ev.filter((e) => e === 'polite'), ['polite']);
+  const at = l.steps, five = g.lane(5)!.steps;
+  run(g, null, CROSS.held - 0.3);
+  assert.equal(l.steps, at, 'they stand');
+  assert.ok(g.lane(5)!.steps > five, 'only the row before him');
+  assert.ok(!run(g, null, 8).includes('polite') && l.steps > at, 'once');
+  put(g, 4, 4);
+  assert.ok(!run(g, null, 3).includes('polite'));
+  // (the next animal: they may be asked again)
+  Object.assign(g.him, { state: 'sit', t: 0 });
+  assert.ok(run(g, null, CROSS.sit + CROSS.wait + 0.2).includes('polite'));
+});
+
+test('the corner chair keeps its back to him till the other four are filled; the eleventh is only a chair: he sits, everything stands still, he hops out', () => {
+  const g = new CrossGame(CROSS_WATER, 1);
+  for (const x of [0, 2, 4]) g.squares.push({ x, y: 0 });
+  assert.ok(g.turned(8) && !g.free(8, 0) && g.free(6, 0));
+  put(g, 6, 1); g.lane(1)!.steps = 2;
+  const ev = flick(g, 'up');
+  assert.ok(ev.includes('seat') && ev.includes('turns'));
+  assert.ok(!g.turned(8) && g.free(8, 0));
+  const e = new CrossGame(CROSS_WATER, 1);
+  put(e, 1, 4); flick(e, 'left');
+  assert.ok(e.still);
+  const was = e.lanes.map((l) => [l.steps, l.t]);
+  run(e, null, 20);
+  assert.deepEqual(e.lanes.map((l) => [l.steps, l.t]), was);
+  assert.deepEqual([e.hurt, e.squares.length], [0, 0]);
+  flick(e, 'right');
+  assert.ok(!e.still);
+  run(e, null, 2);
+  assert.notDeepEqual(e.lanes.map((l) => l.steps), was.map((w) => w[0]));
+});
+
+test('a human hand fills the last five, the corner last, and no water is crossed without something to stand on', () => {
+  for (const who of ['sure', 'ordinary', 'child'] as const) for (let s = 1; s <= 25; s++) { const p = cross(CROSS_WATER, who, s, NEAREST, 600); assert.ok(p.done, `${who} ${s}`); assert.equal(p.order[4], 8); }
+  assert.ok(!cross({ ...CROSS_WATER, lanes: CROSS_WATER.lanes.map((l) => (l.y === 2 ? { ...l, ring: '............' } : l)) }, 'sure', 1, NEAREST, 30).done);
 });
 
 test('on the engine: out by the third chip or by the foot of it, and in again, the chairs are as he left them; done, the wall holds the order', () => {

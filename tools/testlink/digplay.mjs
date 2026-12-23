@@ -1,5 +1,5 @@
 /**
- * THE DUG CARVING'S PAGE, PLAYED BY A FINGER on the built page in real time, both ways up (ENG-W7DIG): node tools/testlink/digplay.mjs <out dir> [kind: dig|dig-second|cross|cross-easy] [fireflies]
+ * THE DUG CARVING'S PAGE, PLAYED BY A FINGER on the built page in real time, both ways up (ENG-W7DIG): node tools/testlink/digplay.mjs <out dir> [kind: dig|dig-second|cross|cross-easy|cross-water|cross-water-easy] [fireflies]
  * One finger (real touch events, never lifted at a corner) goes up under a stone, holds it till a beast is close and steps aside; stills of each moment, how long each
  * turn took from the finger to the picture, what was written down, any page error.
  */
@@ -9,7 +9,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 const { chromium } = createRequire(import.meta.url)('playwright');
-const dist = path.join(path.dirname(fileURLToPath(import.meta.url)), 'dist-toy-dig'), out = process.argv[2], kind = process.argv[3] ?? 'dig';
+const dist = path.join(path.dirname(fileURLToPath(import.meta.url)), process.env.DIST ?? 'dist-toy-dig'), out = process.argv[2], kind = process.argv[3] ?? 'dig';
 fs.mkdirSync(out, { recursive: true });
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg' };
 const srv = http.createServer((q, r) => { const f = path.join(dist, decodeURIComponent(q.url.split('?')[0]).replace(/^\/$/, '/index.html')); if (!f.startsWith(dist) || !fs.existsSync(f)) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'content-type': TYPES[path.extname(f)] ?? 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
@@ -21,7 +21,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([na
   page.on('pageerror', (e) => errors.push(e.message.slice(0, 200)));
   page.on('console', (m) => { if (m.type() === 'error' && !/404/.test(m.text())) errors.push(m.text().slice(0, 200)); });
   const shot = (n) => page.screenshot({ path: path.join(out, `dig-${n}-${name}.jpg`), type: 'jpeg', quality: 86 });
-  const S = () => page.evaluate(() => { const e = window.__toy.engine(), f = e.pieces.find((q) => q.kind === 'picture'), g = f.run?.game.game; return { x: e.player.x, y: e.player.y, phase: f.run?.phase ?? null, stone: f.walls[0].stone, again: !!document.querySelector('.ft-again'), g: g && { x: g.him.x, y: g.him.y, way: g.him.way, state: g.him.state, cols: g.cols, seeds: g.seeds, done: g.done, ...(g.lanes ? { hop: g.him.hop, chips: g.hurt, order: g.squares.map((s) => s.x), dark: g.lanes.map((l) => [l.y, [0, 1, 2, 3, 4, 5, 6, 7, 8].map((x) => g.foot(l, x) || g.shadow(l, x))]) } : { beasts: g.beasts.map((b) => b.state), at: g.beasts.map((b) => ({ x: b.x, y: b.y, state: b.state })), sent: g.sent, stones: g.stones.map((s) => ({ x: s.x, y: s.y, state: s.state })), rubs: g.rubs, rock: [...g.rock] }) } }; });
+  const S = () => page.evaluate(() => { const e = window.__toy.engine(), f = e.pieces.find((q) => q.kind === 'picture'), g = f.run?.game.game; return { x: e.player.x, y: e.player.y, phase: f.run?.phase ?? null, stone: f.walls[0].stone, again: !!document.querySelector('.ft-again'), g: g && { x: g.him.x, y: g.him.y, way: g.him.way, state: g.him.state, cols: g.cols, seeds: g.seeds, done: g.done, ...(g.lanes ? { hop: g.him.hop, chips: g.hurt, order: g.squares.map((s) => s.x), stood: g.stood, still: g.still, water: g.lanes.filter((l) => l.water).map((l) => [l.y, l.way]), dark: g.lanes.map((l) => [l.y, [0, 1, 2, 3, 4, 5, 6, 7, 8].map((x) => (l.water ? !g.holds(l, x) || (l.t >= g.beat(l) - g.spec.shadow && !g.foot(l, x, 1)) : g.foot(l, x) || g.shadow(l, x)))]) } : { beasts: g.beasts.map((b) => b.state), at: g.beasts.map((b) => ({ x: b.x, y: b.y, state: b.state })), sent: g.sent, stones: g.stones.map((s) => ({ x: s.x, y: s.y, state: s.state })), rubs: g.rubs, rock: [...g.rock] }) } }; });
   const until = async (fn, s = 12) => { for (const end = Date.now() + s * 1000; Date.now() < end; await page.waitForTimeout(16)) { const q = await S(); if (fn(q)) return q; } throw new Error(`stuck: ${JSON.stringify(await S()).slice(0, 700)}`); };
   const cdp = await ctx.newCDPSession(page), fing = { x: width / 2, y: height * 0.72, down: false };
   const send = (type) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: fing.x, y: fing.y, id: 1 }] });
@@ -40,7 +40,9 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([na
     await page.waitForTimeout(150);
     await shot('0-switch');
     if (process.argv[4] === 'fireflies') { await page.getByText('Fireflies').tap(); await page.waitForTimeout(400); await page.tap('.ft-chip'); }
-    await page.locator('.ft-pick > button').nth(['dig', 'dig-second', 'dig-deep', 'cross', 'cross-easy'].indexOf(kind)).tap();
+    // (`--first`'s page is played as it opened, nothing chosen)
+    if (process.env.DIST) await page.tap('.ft-chip');
+    else await page.locator('.ft-pick > button').nth(['dig', 'dig-second', 'dig-deep', 'cross', 'cross-easy', 'cross-water', 'cross-water-easy'].indexOf(kind)).tap();
     await page.waitForTimeout(500);
     await slide(60, 0, 8);
     await until((q) => q.x > 385);
@@ -74,14 +76,20 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([na
       const seen = new Set(), late = [];
       for (const end = Date.now() + 100000; Date.now() < end;) {
         const { g, phase } = await S();
-        if (phase === null && !g?.done && (await S()).stone === 'up') { await slide(-50, 0, 6); await page.waitForTimeout(250); await lift(); await until((q) => q.phase === 'play', 8); console.log(`${name}: put out by the third chip, and in again a step later`); continue; }
+        if (phase === null && !g?.done && (await S()).stone === 'up') { await slide(-50, 0, 6); await until((q) => q.x < 375, 3); await lift(); await page.waitForTimeout(200); if ((await S()).x < 345) { await slide(50, 0, 6); await until((q) => q.x > 350, 3); await lift(); } await until((q) => q.phase === 'play', 8); console.log(`${name}: put out by the third chip, and in again a step later`); continue; }
         if (!g || g.done || phase !== 'play') { if (phase === 'out' || phase === 'in') { await page.waitForTimeout(50); continue; } break; }
         if (g.state !== 'in') { if (g.state === 'rub' && !seen.has('rub')) { seen.add('rub'); await shot('5-cross-a-chip'); } await page.waitForTimeout(40); continue; }
         if (g.hop < 1) { await page.waitForTimeout(16); continue; }
-        const chair = [4, 2, 6, 0, 8][g.order.length], dark = (x, y) => !!g.dark.find((l) => l[0] === y)?.[1][x];
-        const n = g.order.length; if (!seen.has(n) && g.y === 5) { seen.add(n); if (n === 0 || n === 3) await shot(`4-cross-${n}`); continue; }
+        const chair = [4, 2, 6, 0, 8][g.order.length], dark = (x, y) => x < 0 || x > 8 || !!g.dark.find((l) => l[0] === y)?.[1][x];
+        const n = g.order.length; if (!seen.has(n) && g.y === (g.water.length ? 2 : 5)) { seen.add(n); if (n === 0 || n === 3) await shot(`4-cross-${n}`); continue; }
         const side = g.x === chair ? null : chair > g.x ? 'right' : 'left', want = [];
-        if (g.y === 2 && side) want.push(side); else { if (g.y > 1 || !side) want.push('up'); if (side) want.push(side); if (dark(g.x, g.y)) want.push('down'); }
+        const w8 = (y) => g.water.find((l) => l[0] === y), W = w8(g.y), out_ = (q) => g.x + (q === 'right' ? 1 : q === 'left' ? -1 : 0);
+        if (g.still) want.push('right');
+        else if (W && g.y === 1) { if (!side) want.push('up'); else { want.push(side); if (g.stood > 0.9 || g.x < 1 || g.x > 7) want.push('down', side === 'left' ? 'right' : 'left'); } }
+        else if (W) { const edge = g.x + W[1] * 2 < 0 || g.x + W[1] * 2 > 8, against = W[1] > 0 ? 'left' : 'right'; want.push('up'); if (edge || (g.x - chair) * W[1] > 0) want.push(against); if (edge) want.push('down'); }
+        else if (w8(g.y - 1)) { if (Math.abs(chair - g.x) > 1 && !(g.y === 4 && out_(side) === 0)) want.push(side); want.push('up'); }
+        else if (g.water.length) { const aim = Math.max(1, chair), s2 = g.x === aim ? null : aim > g.x ? 'right' : 'left'; want.push('up'); if (s2) want.push(s2); if (dark(g.x, g.y)) want.push('down'); }
+        else if (g.y === 2 && side) want.push(side); else { if (g.y > 1 || !side) want.push('up'); if (side) want.push(side); if (dark(g.x, g.y)) want.push('down'); }
         const w = want.find((q) => !dark(g.x + (q === 'right' ? 1 : q === 'left' ? -1 : 0), g.y + (q === 'up' ? -1 : q === 'down' ? 1 : 0)));
         if (!w) { await page.waitForTimeout(16); continue; }
         const t = Date.now(); await slide(...V[w]); await lift();

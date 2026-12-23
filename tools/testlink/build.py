@@ -3,6 +3,7 @@
     python3 tools/testlink/build.py "what this build adds"     build, check the file count, write the map
     python3 tools/testlink/build.py --published                after the publish succeeded: keep this build as what is live
     python3 tools/testlink/build.py --toy faces                one toy as a page of its own, in tools/testlink/dist-toy-faces (never Matt's link: no map)
+    python3 tools/testlink/build.py --toy dig --first cross    the same, opening on that one of its pictures, in dist-toy-dig-cross
 
 0. REFUSES (exit 1, nothing built) a tree that lacks main's last release, and prints HEAD, main's tip and their merge-base either way
    (D174, CI #121: the World 3 line ran three releases behind main and a preview nearly went over Matt's link without 2-6..2-9).
@@ -164,12 +165,12 @@ def vite_build() -> None:
     subprocess.run(['npx', 'vite', 'build', '-c', 'tools/testlink/vite.testlink.config.ts'], cwd=REPO, check=True)
 
 
-def build_toy(toy: str, here: Path = HERE) -> int:
+def build_toy(toy: str, here: Path = HERE, first: str = '') -> int:
     """one toy as a page of its own: never the test link, so no map is written and nothing of the link's is touched"""
-    dist = here / f'dist-toy-{toy}'
+    dist = here / f'dist-toy-{toy}{first and "-" + first}'
     if dist.exists():
         shutil.rmtree(dist)
-    subprocess.run(['npx', 'vite', 'build', '-c', 'tools/testlink/vite.testlink.config.ts'], cwd=REPO, check=True, env={**os.environ, 'TOY': toy})
+    subprocess.run(['npx', 'vite', 'build', '-c', 'tools/testlink/vite.testlink.config.ts'], cwd=REPO, check=True, env={**os.environ, 'TOY': toy, 'TOY_FIRST': first})
     pack_audio(dist)
     bad = room_problems(dist)
     for b in bad:
@@ -214,7 +215,7 @@ def main(argv: list, here: Path = HERE, build=vite_build, guard=main_guard) -> i
         stale = guard()
         for s in stale:
             print(f'toy: FAIL: {s}')
-        return 1 if stale else build_toy(argv[argv.index('--toy') + 1], here)
+        return 1 if stale else build_toy(argv[argv.index('--toy') + 1], here, argv[argv.index('--first') + 1] if '--first' in argv else '')
     args = [a for a in argv[1:] if not a.startswith('--')]
     note = args[0] if args else 'test build'
     # (no map from an earlier build is left to publish if this one fails)

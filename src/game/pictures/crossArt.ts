@@ -13,6 +13,14 @@ function floor(ctx: CanvasRenderingContext2D, g: CrossGame, C: Material) {
   ctx.fillStyle = C.open;
   ctx.fillRect(-0.5, -0.5, g.cols, g.rows);
   for (const l of g.lanes) {
+    if (l.water) {
+      ctx.fillStyle = C.water; ctx.fillRect(-0.5, l.y - 0.5, g.cols, 1);
+      ctx.strokeStyle = C.ripple; ctx.lineWidth = 0.04;
+      ctx.beginPath();
+      for (let i = 0; i < 10; i++) { const x = ((i * 0.97 + g.t * 0.12 * l.way + 20) % 9.6) - 0.6, y = l.y - 0.3 + ((i * 3) % 5) * 0.15; ctx.moveTo(x, y); ctx.lineTo(x + 0.26, y); }
+      ctx.stroke();
+      continue;
+    }
     ctx.fillStyle = C.ground; ctx.fillRect(-0.5, l.y - 0.5, g.cols, 1);
     // (which way they walk, worn into the floor)
     ctx.strokeStyle = C.fleck; ctx.lineWidth = 0.06;
@@ -21,7 +29,7 @@ function floor(ctx: CanvasRenderingContext2D, g: CrossGame, C: Material) {
     ctx.stroke();
   }
   ctx.fillStyle = C.edge;
-  for (const l of g.lanes) { ctx.fillRect(-0.5, l.y - 0.53, g.cols, 0.05); ctx.fillRect(-0.5, l.y + 0.48, g.cols, 0.05); }
+  for (const l of g.lanes) if (!l.water) { ctx.fillRect(-0.5, l.y - 0.53, g.cols, 0.05); ctx.fillRect(-0.5, l.y + 0.48, g.cols, 0.05); }
 }
 
 /** the five small ones he carries, told apart by their ears: 0 round, 1 tall, 2 a crest, 3 none and a shell, 4 a beak. They look where they are told to; `arms`, 0 to 1:
@@ -53,12 +61,59 @@ function chairs(ctx: CanvasRenderingContext2D, g: CrossGame, C: Material) {
     }
     const at = g.squares.findIndex((q) => q.x === x);
     ctx.fillStyle = C.edge; ctx.fillRect(x - 0.5, -0.5, 1, 1);
+    if (g.turned(x)) {
+      // (its back to him: a bare slab with a ring cut in it, no seat to be seen)
+      ctx.fillStyle = C.looseEdge; ctx.beginPath(); ctx.roundRect(x - 0.42, -0.46, 0.84, 0.92, [0.2, 0.2, 0.05, 0.05]); ctx.fill();
+      ctx.fillStyle = C.fleck; ctx.beginPath(); ctx.roundRect(x - 0.36, -0.4, 0.72, 0.84, [0.16, 0.16, 0.03, 0.03]); ctx.fill();
+      ctx.strokeStyle = C.looseEdge; ctx.lineWidth = 0.07; ctx.beginPath(); ctx.arc(x, 0, 0.2, 0, TAU); ctx.stroke();
+      continue;
+    }
     // (a stone chair: its back, its arms, its seat; empty, the seat is worn pale)
     ctx.fillStyle = C.looseEdge; ctx.beginPath(); ctx.roundRect(x - 0.42, -0.46, 0.84, 0.92, [0.2, 0.2, 0.05, 0.05]); ctx.fill();
     ctx.fillStyle = C.loose; ctx.beginPath(); ctx.roundRect(x - 0.36, -0.4, 0.72, 0.84, [0.16, 0.16, 0.03, 0.03]); ctx.fill();
     ctx.fillStyle = at < 0 ? C.light : C.edge; ctx.beginPath(); ctx.roundRect(x - 0.22, -0.02, 0.44, 0.36, 0.06); ctx.fill();
     ctx.fillStyle = C.looseEdge; ctx.fillRect(x - 0.42, 0.02, 0.13, 0.42); ctx.fillRect(x + 0.29, 0.02, 0.13, 0.42);
     if (at >= 0) small(ctx, x, 0.02, at, 0.95, C);
+  }
+}
+
+/** how far a thing on the water still is from its square, just after its step (squares): it goes there in CROSS.land */
+const slide = (l: LaneNow) => (l.water && l.t < CROSS.land ? -l.way * (1 - l.t / CROSS.land) : 0);
+/** the eleventh chair: plain, nothing cut in it, no wall round it */
+function plain(ctx: CanvasRenderingContext2D, q: Square, C: Material) {
+  ctx.fillStyle = C.edge; ctx.beginPath(); ctx.roundRect(q.x - 0.36, q.y - 0.44, 0.72, 0.88, 0.08); ctx.fill();
+  ctx.fillStyle = C.loose; ctx.beginPath(); ctx.roundRect(q.x - 0.3, q.y - 0.38, 0.6, 0.4, 0.05); ctx.fill();
+  ctx.beginPath(); ctx.roundRect(q.x - 0.3, q.y + 0.06, 0.6, 0.3, 0.05); ctx.fill();
+}
+/** a row over water: the ripples where things are coming, then the slabs or the turtles themselves */
+function floats(ctx: CanvasRenderingContext2D, g: CrossGame, l: LaneNow, C: Material) {
+  const off = slide(l), h = g.him, on = h.state === 'in' && h.hop >= 1 && h.y === l.y ? g.pair(l, h.x) : -1;
+  for (let x = 0; x < g.cols; x++) if (g.shadow(l, x) && !g.foot(l, x)) {
+    const u = 1 - (g.beat(l) - l.t) / g.spec.shadow;
+    ctx.strokeStyle = C.ripple; ctx.lineWidth = 0.05; ctx.globalAlpha = 0.3 + 0.7 * u;
+    for (const r of [0.2, 0.36]) { ctx.beginPath(); ctx.ellipse(x, l.y + 0.04, r * (0.7 + 0.4 * u), r * 0.55 * (0.7 + 0.4 * u), 0, 0, TAU); ctx.stroke(); }
+    ctx.globalAlpha = 1;
+  }
+  // (one more square than the board at each side, so nothing pops in or out as it slides)
+  for (let x = -1; x <= g.cols; x++) {
+    if (!g.foot(l, x)) continue;
+    const X = x + off;
+    if (l.who === 'slab') {
+      const left = !g.foot(l, x - 1), right = !g.foot(l, x + 1);
+      ctx.fillStyle = C.looseEdge; ctx.fillRect(X - (left ? 0.45 : 0.505), l.y - 0.36, (left ? 0.45 : 0.505) + (right ? 0.45 : 0.505), 0.78);
+      ctx.fillStyle = C.loose; ctx.fillRect(X - (left ? 0.39 : 0.505), l.y - 0.34, (left ? 0.39 : 0.505) + (right ? 0.39 : 0.505), 0.6);
+      ctx.fillStyle = C.edge; if (!right) ctx.fillRect(X + 0.32, l.y - 0.34, 0.07, 0.6);
+      continue;
+    }
+    // (a turtle: its shell, its head out the way it swims; about to go down it pulls it in, and gone it is a shade under the water)
+    const under = l.under.get(g.pair(l, x)), going = under === undefined && g.pair(l, x) === on && g.stood > CROSS.sink - CROSS.warn, low = going ? 0.05 + Math.sin(g.t * 26) * 0.02 : 0;
+    ctx.globalAlpha = under === undefined ? 1 : under < 0.4 ? 1 - under * 1.8 : 0.28;
+    if (!going && under === undefined) { dot(ctx, X + 0.38 * l.way, l.y - 0.02, 0.13, C.beast); dot(ctx, X + 0.42 * l.way, l.y - 0.06, 0.035, C.mark); }
+    for (const d of [-0.24, 0.24]) if (!going) dot(ctx, X + d, l.y + 0.28, 0.1, C.beast);
+    ctx.fillStyle = C.beast; ctx.beginPath(); ctx.ellipse(X, l.y + low, 0.38, 0.32 - low, 0, 0, TAU); ctx.fill();
+    ctx.fillStyle = C.edge; ctx.beginPath(); ctx.ellipse(X, l.y - 0.03 + low, 0.29, 0.22 - low, 0, 0, TAU); ctx.fill();
+    ctx.strokeStyle = C.beast; ctx.lineWidth = 0.05; ctx.beginPath(); ctx.moveTo(X, l.y - 0.24 + low); ctx.lineTo(X, l.y + 0.18); ctx.moveTo(X - 0.27, l.y + low); ctx.lineTo(X + 0.27, l.y + low); ctx.stroke();
+    ctx.globalAlpha = 1;
   }
 }
 
@@ -96,34 +151,50 @@ export function drawCross(ctx: CanvasRenderingContext2D, g: CrossGame, cell: num
   floor(ctx, g, C);
   // (the way out, at his feet where he starts)
   ctx.fillStyle = C.light; ctx.fillRect(S.start.x - 0.34, S.start.y + 0.34, 0.68, 0.16);
+  for (const l of g.lanes) if (l.water) floats(ctx, g, l, C);
+  if (S.eleventh) plain(ctx, S.eleventh, C);
   // the shadow of the next foot, before it comes down
-  for (const l of g.lanes) for (let x = 0; x < g.cols; x++) if (g.shadow(l, x)) {
+  for (const l of g.lanes) if (!l.water) for (let x = 0; x < g.cols; x++) if (g.shadow(l, x)) {
     const u = 1 - (g.beat(l) - l.t) / S.shadow;
     ctx.globalAlpha = 0.25 + 0.45 * u; ctx.fillStyle = C.ink;
     ctx.beginPath(); ctx.ellipse(x, l.y + 0.18, 0.24 + 0.22 * u, 0.14 + 0.12 * u, 0, 0, TAU); ctx.fill();
     ctx.globalAlpha = 1;
   }
   const feet = (f: (l: LaneNow, x: number, lift: number) => void) => g.lanes.forEach((l, i) => {
+    if (l.water) return;
     for (let x = 0; x < g.cols; x++) if (g.foot(l, x)) {
       const land = l.t < CROSS.land ? (1 - l.t / CROSS.land) * 0.3 : 0, bow = g.bow && g.bow.lane === i ? Math.sin(Math.min(1, g.bow.t) * Math.PI) * 0.35 : 0;
-      f(l, x, Math.max(land, bow));
+      // (stopped for him: every other foot is held in the air)
+      const wait = l.held > 0 && x % 2 ? 0.26 : 0;
+      f(l, x, Math.max(land, bow, wait));
     }
   });
   // (every shin first, then the chairs, every foot, and everybody small last: no leg ever hides a chair, a small one or him)
   feet((l, x, lift) => shin(ctx, x, l.y, stick(l, x), lift, C));
   chairs(ctx, g, C);
-  feet((l, x, lift) => foot(ctx, x, l.y, l.who, stick(l, x), lift, C));
+  feet((l, x, lift) => foot(ctx, x, l.y, l.who as Walker, stick(l, x), lift, C));
   // (the small ones still waiting; the next one is the one on his back)
   const on = g.squares.length;
-  S.waiting.forEach((q: Square, i) => {
+  S.waiting.forEach((w, i) => {
     if (i < on) return;
+    // (one rides by on its slab, and round again)
+    const l = w.rides && g.lane(w.y), n = l ? l.ring.length : 1, q = l ? { x: ((((w.x + l.way * l.steps) % n) + n) % n) + slide(l), y: w.y } : w;
+    if (q.x > g.cols) return;
     // (they all watch him; the next one bounces and stretches both arms up to him)
     const dx = h.x - q.x, dy = h.y - q.y, far = Math.hypot(dx, dy) || 1, next = i === on, b = Math.abs(Math.sin(g.t * (next ? 5 : 2) + i));
     small(ctx, q.x, q.y - b * (next ? 0.1 : 0.03), i + 1, 0.95, C, { x: (dx / far) * 0.028, y: (dy / far) * 0.028 }, next ? 0.75 + 0.25 * b : 0);
   });
-  const u = h.hop, x = h.fromX + (h.x - h.fromX) * u, y = h.fromY + (h.y - h.fromY) * u - Math.sin(u * Math.PI) * 0.22;
+  // (carried, he slides with what he stands on)
+  const own = g.lane(h.y), along = own && h.state === 'in' && h.hop >= 1 ? slide(own) : 0;
+  const u = h.hop, x = h.fromX + (h.x - h.fromX) * u + along, y = h.fromY + (h.y - h.fromY) * u - Math.sin(u * Math.PI) * 0.22;
   if (h.state !== 'sit') {
     if (u < 1) { ctx.globalAlpha = 0.25; ctx.fillStyle = C.ink; ctx.beginPath(); ctx.ellipse(h.fromX + (h.x - h.fromX) * u, h.fromY + (h.y - h.fromY) * u + 0.34, 0.22, 0.09, 0, 0, TAU); ctx.fill(); ctx.globalAlpha = 1; }
+    if (h.state === 'rub' && g.lane(h.y)?.water) {
+      // (in the water: rings go out from where he went in)
+      ctx.strokeStyle = C.light; ctx.lineWidth = 0.06;
+      for (const k of [0, 0.35]) { const v = h.t / CROSS.rub - k; if (v > 0) { ctx.globalAlpha = Math.max(0, 1 - v); ctx.beginPath(); ctx.ellipse(h.x, h.y + 0.1, 0.3 + v * 0.7, 0.16 + v * 0.36, 0, 0, TAU); ctx.stroke(); } }
+      ctx.globalAlpha = 1;
+    }
     const whole = h.state === 'rub' ? 1 - h.t / CROSS.rub : h.state === 'drawn' ? h.t / CROSS.drawn : 1;
     if (whole > 0.6 && on < S.chairs.length) small(ctx, x - (h.facing === 'left' ? -0.2 : 0.2), y - 0.36, on, 0.62, C);
     drawHim(ctx, { x, y, facing: h.facing === 'up' || h.facing === 'down' ? 'right' : h.facing, moving: u < 1, t: g.t, faint: false, whole, rubbing: h.state === 'rub' }, C);
