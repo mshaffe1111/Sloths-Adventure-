@@ -44,6 +44,8 @@ const arc = (x0: number, x1: number, a: number, b: number) => (x1 - x0 < 106 ? [
 /** petals he walks through in his basket, a little wave of them */
 const trail = (x: number, u: number, n: number, apart = 90) => Array.from({ length: n }, (_, i) => petal(x + i * apart, u, PETAL + (i % 2) * 20));
 
+/** in 5 and 6 they look sooner again: seconds between two looks (Normal; everywhere else the piece's own 2.8) */
+export const FREE = 2.4;
 /** the queue: its rafts' tops over the water, and the wall he cannot jump: over the floor before it */
 export const RAFT_UP = 28;
 /** beat 9: from each of her places to the next, shorter every time */
@@ -91,8 +93,8 @@ function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
     petals: [petal(3850, 120), ...trail(4090, 120, 2, 130), ...trail(4450, 70, 2, 130), petal(4800, 30)],
   });
   beat('4b up', 4990, 5600, {
-    floors: [isle(5120, 5250, 80), isle(5370, 5480, 160), bough(5005, 5085, 132), bough(5205, 5290, 226), bough(5400, 5468, 275)], water: [gray(4990, 5120), gray(5250, 5370), gray(5480, 5600)],
-    petals: [petal(5045, 132), petal(5248, 226), petal(5434, 275), petal(5325, 160, 96)],
+    floors: [isle(5120, 5250, 80), isle(5370, 5480, 160), bough(5005, 5085, 132), bough(5205, 5290, 226)], water: [gray(4990, 5120), gray(5250, 5370), gray(5480, 5600)], rings: [{ at: [5315, 5540], up: 'spear', high: 225, turn: 1.2 }],
+    petals: [petal(5045, 132), petal(5248, 226), petal(5325, 160, 96)],
   });
   // 5 OUT, OVER, IN; and the other basket, going the other way
   // (Easy's looks last longer: its lips stand where he comes to them with time to go on, never to wait over 3 s)
@@ -100,7 +102,7 @@ function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
   beat('5 out and over', 5600, 7920, {
     floors: [ground(5600, 5770, 110, true), ground(5770, 6180, 90, false, true), isle(6300, 6600, 50), isle(6726, 7030 + k5, 84), ground(7160 + k5, 7470, 70, true), ground(7470, 7800, 30, false, true)], flags: [at(5660, 110), at(7720, 30)],
     water: [...c.map(([a, b]) => gray(a, b)), gray(7800, 7920)],
-    lunch: [{ x0: 5960, x1: 7560, floor: up(80), at: [[5830, up(90)], [6385, up(50)], [6830, up(84)], [7250 + k5, up(70)]], otters: [[6060, 90], [6150, 90], [6480, 50], [6570, 50], [6900, 84], [7005 + k5, 84], [7360, 70]].map(([x, u]) => ({ x, floor: up(u) })), passer: [7780, 7540] }],
+    lunch: [{ x0: 5960, x1: 7560, floor: up(80), ...(easy ? {} : { free: FREE }), at: [[5830, up(90)], [easy ? 6385 : 6430, up(50)], [easy ? 6830 : 6870, up(84)], [7250 + k5, up(70)]], otters: [[6060, 90], [6150, 90], [6480, 50], [6570, 50], [6900, 84], [7005 + k5, 84], [7360, 70]].map(([x, u]) => ({ x, floor: up(u) })), passer: [7780, 7540] }],
     says: [{ x: 5970, text: LINES_65.hop, teach: true, warn: true, does: 'over', passX: 7040 }],
     petals: [petal(6080, 90), ...arc(6180, 6300, 90, 50), ...arc(6600, 6726, 50, 84), ...arc(7030 + k5, 7160 + k5, 84, 70), petal(7340, 70), petal(7430, 70), petal(7640, 30)],
   });
@@ -108,11 +110,11 @@ function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
   const crate: Root = [8430, 8590, 168], WALL = 262;
   beat('6 back and up', 7920, 9500, {
     floors: [ground(7920, 8380, 100, true), ground(8380, 8700, 50), ground(8700, 9090, WALL), ground(9090, 9500, 200, false, true), { ...bough(crate[0], crate[1], crate[2]), thin: 26, style: 'log' }], flags: [at(9440, 200)],
-    lunch: [{ x0: easy ? 8165 : 8260, x1: 9220, floor: up(170), at: [[easy ? 8060 : 8170, up(100)], [8790, up(WALL)]], otters: [{ x: 8330, floor: up(100) }, { x: 8530, floor: up(50) }, { x: 8900, floor: up(WALL) }, { x: 9140, floor: up(200) }] }],
+    lunch: [{ x0: easy ? 8165 : 8260, x1: 9220, floor: up(170), ...(easy ? {} : { free: FREE }), at: [[easy ? 8060 : 8170, up(100)], [8790, up(WALL)]], otters: [{ x: 8330, floor: up(100) }, { x: 8530, floor: up(50) }, { x: 8900, floor: up(WALL) }, { x: 9140, floor: up(200) }] }],
     petals: [petal(8010, 100), petal(8510, 168), petal(8640, 168, 120), ...trail(8860, WALL, 2), ...trail(9130, 200, 2)],
   });
   beat('6b down', 9500, 9870, {
-    floors: [isle(9620, 9740, 180), bough(9565, 9660, 304), bough(9800, 9890, 262)], water: [gray(9500, 9620), gray(9740, 9870)],
+    floors: [isle(9620, 9740, 180), bough(9565, 9660, 304), bough(9800, 9890, 262)], water: [gray(9500, 9620), gray(9740, 9870)], rings: [{ at: 9772, up: 'spear', high: 235 }],
     petals: [petal(9612, 304), petal(9845, 262)],
   });
   /** the otters over a line of rafts, on posts */
@@ -125,7 +127,7 @@ function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
     petals: [petal(10040, 60), ...trail(10480, RAFT_UP, 4, 130), petal(11240, 28)],
   });
   beat('7b up', 11360, 11700, {
-    floors: [isle(11456, 11590, 96), bough(11300, 11385, 128), bough(11500, 11590, 226), bough(11705, 11790, 216)], water: [gray(11360, 11456), gray(11590, 11700)],
+    floors: [isle(11456, 11590, 96), bough(11300, 11385, 128), bough(11500, 11590, 226), bough(11705, 11790, 216)], water: [gray(11360, 11456), gray(11590, 11700)], rings: [{ at: [11424, 11646], up: 'spear', high: 190, turn: 1.2 }],
     petals: [petal(11342, 128), petal(11545, 226), petal(11747, 216), petal(11520, 96)],
   });
   // 8 THE CRUX
