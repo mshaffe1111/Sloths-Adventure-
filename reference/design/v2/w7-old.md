@@ -421,6 +421,7 @@ arm. He knows that hand: he stepped on its thumb this morning.
   none of that.
 
 ## 7-10 The Golem, with the old games in his hands
+**(OUT, 12-23, 1:03 PM: the lead chose another fight. It is `w7-boss.md`, "He does what I did", with round 1 to play in `w7-boss-page/`.)**
 Nothing changes in the fight on `w7-scout.md`: he answers late, he is lured on to the crack, and the floor is not very good. But now each of the three floors asks
 for one old thing. On the first he is lured the way a sentry is, and it opens a breath later (7-5). On the second the cracked stones are laid like loose tiles, and
 Pokey chooses which to spend (7-1). On the third there is a small carving on the wall: paw on it, one short dig, and the floor falls where he dug it (7-6), with the
