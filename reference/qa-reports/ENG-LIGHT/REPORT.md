@@ -1,5 +1,22 @@
 # ENG-LIGHT: the light of World 5 by his x (gold, dusk, lamps, evening, moon; hall and candles on stand-in backdrops)
 
+**WORLD 5 HOLDS ONLY WHAT A LEVEL SHOWS, 12-22, 3:28 PM ET: code head 19936a6e32f79f3739b37fdbd5dbcdb76575b94e, sent to ENG-W5JOIN for J6.1.**
+- **Why**: a level in the registry but not in `HAND_STAGES` was taken for a rolled one (`stageSheets.ts`), so 5-7 loaded the gold snake, eagle,
+  ocelot, tayra and boa and laid none. Its sleeping soldiers are one frame of a 45 MB sheet, held with a 34 MB copy.
+- **Cure**: the early list reads the registry; `creatureAnim.ts only()` keeps the frames a level names and frees the sheet (soldier, firefly);
+  by height the backdrop behind goes at the stop (`w5LightRow.ts holdRise`). By x nothing changed. A frame no level named brings the sheet back.
+- **Held, upright, the same road** (`logs/held-road-5-7.txt`): 5-7 599 to 630 MB, 687 with two backdrops; now 442 to 471, and 529. The old build's
+  last stretch was not read (its page failed to open). Two backdrops during the turn still cost about 85 MB. Beside it (`logs/held-not-shown.txt`):
+  5-1 547 to 534, 5-4 631 to 562 (with ENG-LAIRDRAW's Seamstress, a small sheet of her own).
+- **Laid against asked for**: 5-1 to 5-4, 5-6 and 5-8 were clean; 5-5 asked for a spider it does not lay; 5-9 on DIRECT-59's 1c2e2676d is clean.
+- **Same picture** (`pics-held/`): the sleeper at 12 breaths and three sizes, at most 15 of 255 apart. The firefly was NOT compared by eye.
+- **Loaded in play on 5-7**: the moon's backdrop (asked for ahead; twice on this road, he fell back) and the note's close button.
+- **A miss of mine**: my first word to the lead came from the lists alone and did not see 5-4's 631 MB; the page did. And `only()` first left the
+  sheet alive in the loader's own calls: only the page's reading showed it. Both have a test or a reading now.
+- **CHECKED**: 230 touched test files, 2274 pass, 0 fail (`logs/touched-19936a6e3.txt`); tsc 0; generality, build, chunkcheck PASS.
+  **NOT RUN by me**: the lock, seeds 1-12, drawcheck (ENG-W5JOIN's).
+- **Next, not asked for**: the turn's 85 MB could fall by about half if each strip came and went by itself (RISE_PASS); an estimate.
+
 **STATE, 12-22, 11:27 AM ET: built and pushed. Final code head a3bd321b89802ee379eb158e3dae2d797f0cced2 on t-eng-light** (later commits hold only
 stills, logs and this page).
 **EXACT NEXT STEP:** none from me. The lock, seeds 1-12 and drawcheck are NOT RUN on this head; they belong to the join's bar (the lead,
@@ -154,6 +171,12 @@ never drawn on a level with a light row (so **5-7's `crown` row shows nothing**)
 **In play** the next picture is asked for 5 s or more before its light begins (three bots' climbs); it needs about 1.5.
 **Cost** on 5-7 now: worst 7.02 upright, 7.04 sideways (x 1578, y 1520), limit 7.5. **Tests:** 199 files, pass 2045, fail 0; J4's three reds are
 gone. Build and chunkcheck PASS. Lock, seeds and drawcheck run in ENG-W5JOIN's J6 bar.
+
+## J6a merged in: World 5's light in two pictures, by height too (50f8f5cea)
+ENG-LAIRDRAW's two pictures (4334504db) hold as they are: height only moves the mix between two moods, which their key covers. The moon's light is
+made in 1/32 steps on a climb (it was composed on 52 of a passage's 300 frames, now 32 at most); `w5LightOnce.test.ts` 4 holds both.
+**Beside World 4, the same measure, upright** (`logs/held-5-7-beside-4-3-and-4-9.txt`): the most held is 4-3 387 MB, 4-9 425, **5-7 626**; away from
+the turn into the moon 5-7 holds 542 to 568. One run read 14 MB more throughout: runs differ by that much. Tests: 199 files, pass 2049, fail 0.
 
 ## Contrast, him against what is behind him (colour step, delta E, median; `lightshoot.mjs` contrast)
 Floors: him 18, a spider 21, soft 22, a hop prop 23, the bark's top 17. I set them under my own readings; bark was drafted at 18 and set to 17

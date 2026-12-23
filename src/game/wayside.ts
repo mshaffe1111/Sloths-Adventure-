@@ -33,10 +33,10 @@ export type WayFlag = 'L' | 'H' | 'I' | 'J' | 'K' | 'M' | 'N' | 'P' | 'F';
 export type HurtThing = 'tea';
 /** a thing a line may name where the level lays it (HurtWay.where), read from the level's own pieces */
 export type LaidThing = 'web' | 'cake';
-export function laidThings(w5: { web?: unknown; sheets?: readonly unknown[]; cocoons?: readonly unknown[]; cakes?: readonly unknown[]; feast?: unknown } | undefined): LaidThing[] {
+export function laidThings(w5: { web?: unknown; feast?: unknown } | undefined): LaidThing[] {
   const out: LaidThing[] = [];
-  if (w5?.web || w5?.sheets?.length || w5?.cocoons?.length) out.push('web');
-  if (w5?.cakes?.length || w5?.feast) out.push('cake');
+  if (w5?.web) out.push('web');
+  if (w5?.feast) out.push('cake');
   return out;
 }
 /** the asides after a fall: a world's pool in its order (WorldWay.each); one a stage: H */
@@ -187,7 +187,9 @@ export const WAYSIDE: Record<number, WorldWay> = {
       2: pokey('half', 'I keep thinking about that table, set for two. A trap only needs one cup.'),
       3: petal('half', 'Somebody baked all night for this. Nobody came.'),
       // (5-4: its story is the level's own lines, direct/level54.ts; the silk bridges' line went with them, 12-22)
-      // (5-5 is the golden orchid posts now, direct/level55.ts: no silk, no tally marks; the old stage's line went with it)
+      // (5-5 "The Golden Dare", direct/level55.ts: as the light has turned to dusk, on the bough after four teapots and before the web, a quiet stretch.
+      //  The lead's words, 12-22)
+      5: dotOn('light:dusk', 'My aunt nested in a teapot once. Very warm.'),
       // (5-6 is the tables and the butlers now, direct/level56.ts: its story is the level's own lines; the carved reply's line went with the old one)
       // (7: her pouch, the plant for the scene that explains it. It was 5-8's; 5-8 carries no aside now and 5-7's old one was about humming
       //  threads the new stage hasn't got, so it moved here word for word: the lead's ruling, 12-22)
@@ -402,7 +404,7 @@ export const HURT_WINDOW_MS = 9000;
 export const HURT_APART_MS = 60000;
 export const HURT_SHOW_MS = 3700;
 /** how long a story card may wait its turn, and stand (Dot's guide: GuideLine.waitMs, capMs, brief) */
-export const wayCard = (f: WayFlag): { waitMs: number; capMs?: number; brief?: true } => (isHurtFlag(f) ? { waitMs: 9000, capMs: HURT_SHOW_MS, brief: true } : { waitMs: 60000 });
+export const wayCard = (f: WayFlag): { waitMs: number; capMs?: number; brief?: true; stands?: true } => (isHurtFlag(f) ? { waitMs: 9000, capMs: HURT_SHOW_MS, brief: true, stands: true } : { waitMs: 60000 });
 
 export interface WayProbe {
   world: number;
@@ -413,6 +415,8 @@ export interface WayProbe {
   playedMs: number;
   /** a fall happened this many ms ago (undefined = none waiting) */
   hurtAgoMs?: number;
+  /** he is not on his feet: the line about it waits till he stands, as long as it is still news (HURT_WINDOW_MS) (ENG-W6LEAF) */
+  offFeet?: boolean;
   /** the hearts it took (unset: not told, one) */
   lost?: number;
   /** what took them, where a line names it */
@@ -443,7 +447,7 @@ export function dueLine(p: WayProbe): { flag: WayFlag; line: WayLine & { more?: 
     const line = fernLine(p.world, p.mini);
     if (line) return { flag: 'F', line };
   }
-  if (p.hurtAgoMs !== undefined && p.hurtAgoMs >= HURT_DELAY_MS && p.hurtAgoMs <= HURT_WINDOW_MS && (p.lastHurtMs ?? Infinity) >= HURT_APART_MS) {
+  if (!p.offFeet && p.hurtAgoMs !== undefined && p.hurtAgoMs >= HURT_DELAY_MS && p.hurtAgoMs <= HURT_WINDOW_MS && (p.lastHurtMs ?? Infinity) >= HURT_APART_MS) {
     const said: Partial<Record<WayFlag, boolean>> = { H: p.shownH, I: p.shownI, J: p.shownJ, K: p.shownK, M: p.shownM, N: p.shownN, P: p.shownP };
     const may = hurtLines(p.world, p.mini, p.things).filter((h) => !said[h.flag] && (!h.oneHeart || (p.lost ?? 1) === 1) && (!h.by || h.by === p.by));
     const h = may.find((q) => q.by) ?? may[0];

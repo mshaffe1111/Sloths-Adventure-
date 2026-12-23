@@ -164,3 +164,36 @@ test('a moth never takes the jar below the warning level (audit WIP-17)', () => 
     }
   }
 });
+
+test('8-4 in the real engine: dropped into every gap, on Normal and Easy, he is back on wood by a flower, no heart and no life lost', async () => {
+  await import('./headlessDom.ts');
+  const { RealPlay } = await import('./realPlay.ts'), { setDifficulty } = await import('./difficulty.ts');
+  try {
+    for (const s of ['normal', 'easy'] as const) {
+      setDifficulty(s);
+      const sim = new RealPlay('8-4', 1);
+      sim.safe = false;
+      const plan = (sim.stage as unknown as { proto: { lantern: { gaps: Array<{ x0: number; x1: number }>; flowers: Array<{ x: number; y: number }> } } }).proto.lantern;
+      assert.ok(plan.gaps.length >= 10, `${plan.gaps.length} gaps`);
+      const bad: string[] = [];
+      // (what is left open of each gap: Easy stands a log in the wide ones, and the 28 px either side of it are too narrow to fall into)
+      const holes = plan.gaps.flatMap((g) => {
+        const logs = sim.platforms.filter((q) => q.type === 'solid' && !q.broken && q.x > g.x0 + 4 && q.x + q.width < g.x1 - 4).sort((a, b) => a.x - b.x);
+        return [...logs.map((q, i) => ({ x0: i ? logs[i - 1].x + logs[i - 1].width : g.x0, x1: q.x })), { x0: logs.length ? logs[logs.length - 1].x + logs[logs.length - 1].width : g.x0, x1: g.x1 }];
+      }).filter((h) => h.x1 - h.x0 >= 40);
+      assert.ok(holes.length >= 10, `${s}: ${holes.length} holes to fall into`);
+      for (const g of holes) {
+        const from = sim.platforms.filter((q) => q.type === 'solid' && !q.broken && Math.abs(q.x + q.width - g.x0) < 4).sort((a, b) => a.y - b.y)[0];
+        if (!from) { bad.push(`no lip at ${Math.round(g.x0)}`); continue; }
+        const hp = sim.p.hp, lives = sim.e.lives as number;
+        sim.p.invincibleTimer = 0;
+        sim.fly((g.x0 + g.x1) / 2, from.y + 10, 0, 100, 0);
+        let k = 0;
+        for (; k < 30 * 12 && !(k > 5 && sim.p.grounded); k++) sim.frame();
+        const by = plan.flowers.some((f) => Math.abs(f.x - sim.p.x) < 160);
+        if (!sim.p.grounded || !by || sim.p.hp !== hp || sim.e.lives !== lives) bad.push(`${s}, the gap at ${Math.round(g.x0)}: after ${(k / 30).toFixed(1)} s at ${Math.round(sim.p.x)}, ${Math.round(sim.p.y)}, by a flower ${by}, hearts ${hp} to ${sim.p.hp}, lives ${lives} to ${sim.e.lives}`);
+      }
+      assert.deepEqual(bad, []);
+    }
+  } finally { setDifficulty('normal'); }
+});

@@ -1,0 +1,219 @@
+/**
+ * faceStone — A STONE WITH A FACE (ENG-W7FACE). "Plain stone never moves. A stone with a face hears him. It just answers late."
+ * He asks by treading on one; it opens its eyes at once, takes ONE BREATH, and then a stone moves: itself, or another one with a face,
+ * whose eyes opened on the same frame (that is how he knows where). A level lays one row (direct/lay.ts Beat.faces): this face, that
+ * answer. Pure: no canvas, no engine. Run by pieces/facePiece.ts, drawn by faceArt.ts.
+ *
+ *   shut    its eyes are lines. Trodden on, it hears him: `breath`, the same step
+ *   breath  eyes wide, brow and cheeks swell, a light runs along the carved groove and arrives as the breath ends. Trodden on again it
+ *           blinks once; the breath never starts over
+ *   move    the answering stone rises out of the ground at FACE.speed, eyes narrowed with the effort
+ *   rest    it rests at the top FACE.rest s
+ *   back    it goes down again and its eyes shut. He may ask again, for ever
+ *
+ * Trodden on without being asked for, an ANSWERING stone hears him too: its eyes open, look back at the stone he should ask, and shut
+ * (FACE.peek s). It does not move.
+ *
+ * The answering stone is a pillar: its body comes up out of the ground with it, so nobody is ever under it, and it never sinks onto
+ * someone who is in the way of it (puzzlePlay.ts liftOver, asked by the piece).
+ */
+
+/**
+ * THE BREATH (s): how late every stone answers. ONE length for each setting, in this one place; everything reads it through breathNow.
+ * Why 2 (the lead, 12-23, after playing it): a hop to an answering stone 240 px off, with a look first, takes 1.2 to 1.6 s. At 1.5 he had 0 to
+ * 0.2 s left there and never felt a breath; at 2 he has about half a second. Easy is never shorter than Normal (setBreath refuses it).
+ */
+export const BREATH_START = { normal: 2, easy: 2.5 } as const;
+/** the lengths the toy tries on each setting */
+export const BREATH_TRY = { normal: [1, 1.5, 2], easy: [1.5, 2, 2.5] } as const;
+let breath: { normal: number; easy: number } = { ...BREATH_START };
+export const breathNow = (easy: boolean): number => (easy ? breath.easy : breath.normal);
+/** change the breath now (the toy's switch, a test). A breath already being taken keeps the length it was asked at */
+export function setBreath(next: Partial<{ normal: number; easy: number }> | null): void {
+  const n = next ? { ...breath, ...next } : { ...BREATH_START };
+  if (!(n.normal > 0) || !(n.easy >= n.normal)) throw new Error(`the breath: Normal ${n.normal} s, Easy ${n.easy} s: Easy is never shorter than Normal`);
+  breath = n;
+}
+
+/** one of the toy's lengths on its setting, the other setting's kept no harder */
+export const tryBreath = (setting: 'normal' | 'easy', s: number): void => setBreath(setting === 'easy' ? { normal: Math.min(s, BREATH_START.normal), easy: s } : { normal: s, easy: Math.max(s, BREATH_START.easy) });
+
+export const FACE = {
+  /** the answering stone rises and sinks this fast (px/s) unless its row says, and rests this long at the top (s) */
+  speed: 160,
+  rest: 2,
+  /** the face's block (px): how deep the front it is carved on is, and a stone's usual width */
+  h: 92,
+  w: 120,
+  /** a blink (s) */
+  blink: 0.16,
+  /** hearing him, it starts: eyes over-wide and brow up for this long (s). An answering stone trodden on looks back at its asker this long (s) */
+  start: 0.3,
+  peek: 0.8,
+  /** its eyes begin to droop this long before it goes down (s) */
+  droop: 0.6,
+  /** standing still upright he sees 308 px ahead (measured on the page, 320 to 412 wide): the WHOLE answering stone is no further from where he asks */
+  ahead: 300,
+  /** an asking stone set up on a block is this deep to stand on: a shelf, so he may run on past in front of it, and treading on it is a choice */
+  shelf: 40,
+  /** the groove runs this far under the floor's top (px), and is this wide */
+  groove: 58,
+} as const;
+
+/** ONE ROW: this face, that answer. `x` is a stone's middle, `floor` the ground's y it is set in */
+export interface FaceRow {
+  /** the stone he asks by treading on. `up`: its top stands this far over the floor (0, or unset: flush with it) */
+  x: number;
+  floor: number;
+  w?: number;
+  up?: number;
+  /** how far the answering stone rises (px) */
+  rise: number;
+  /** how fast it rises and sinks (px/s), where he has to step from one moving stone to another (FACE.speed) */
+  speed?: number;
+  /** the stone that answers, when it is not the one he trod on */
+  answer?: { x: number; floor: number; w?: number };
+  /** a face with a name, and a face that SLEEPS till the one named here (laid before it) hears him: asleep it asks nothing; it wakes on the
+   *  frame that one hears, and sleeps again once that one's stone is up */
+  id?: string;
+  after?: string;
+  /** the groove's way, its first point on the asking stone and its last on the answering one, where the straight one (FACE.groove under
+   *  the floor) would run through another face */
+  groove?: ReadonlyArray<{ x: number; y: number }>;
+}
+
+/** a row as the stage holds it: its stones' platforms (`ask` is `stone` when it lifts him itself) */
+export interface FaceLaid {
+  ask: number;
+  stone: number;
+  /** the answering stone's top at rest, and how far it rises */
+  baseY: number;
+  rise: number;
+  speed?: number;
+  /** it sleeps till this row (its index in the stage's faces) hears him */
+  after?: number;
+  /** the groove the light runs along, from the asking stone to the answering one; empty when they are one stone (the light runs round
+   *  its face) */
+  groove: Array<{ x: number; y: number }>;
+}
+
+export type FacePhase = 'shut' | 'breath' | 'move' | 'rest' | 'back';
+export interface FaceRun {
+  phase: FacePhase;
+  /** seconds in this phase */
+  t: number;
+  /** the breath this ask is taking (s) */
+  breath: number;
+  /** how far the answering stone is up (px) */
+  up: number;
+  /** he stood on the asking stone last step */
+  on: boolean;
+  /** seconds left of a blink */
+  blink: number;
+  /** he stood on the answering stone last step, and seconds left of its look back at its asker */
+  onStone: boolean;
+  peek: number;
+  /** it sleeps (FaceRow.after), how long it has, and seconds left of its brow's twitch as he treads on it asleep */
+  asleep: boolean;
+  slept: number;
+  twitch: number;
+  /** awake because the face it waits for has heard him */
+  woken: boolean;
+}
+export const newFaceRun = (): FaceRun => ({ phase: 'shut', t: 0, breath: 0, up: 0, on: false, blink: 0, onStone: false, peek: 0, asleep: false, slept: 0, twitch: 0, woken: false });
+
+/** does a face that waits for another sleep now: awake from the step that one hears him till its stone is up */
+export function drowse(r: FaceRun, first: FaceRun): void {
+  r.woken = first.phase === 'breath' || first.phase === 'move';
+  r.asleep = !r.woken;
+}
+
+/** what a step made happen, for the sounds and the play log */
+export type FaceEvent = 'heard' | 'blink' | 'move' | 'top' | 'back' | 'shut' | 'peek' | null;
+
+/**
+ * one fixed step. `on`: he stands on the asking stone now. `held`: someone is where the stone would come down (it waits). `breathS`:
+ * the breath's length now (breathNow)
+ */
+export function stepFace(l: Pick<FaceLaid, 'rise' | 'speed'>, r: FaceRun, dt: number, on: boolean, held: boolean, breathS: number, onStone = false): FaceEvent {
+  const trod = on && !r.on, trodStone = onStone && !r.onStone;
+  r.on = on;
+  r.onStone = onStone;
+  r.peek = Math.max(0, r.peek - dt);
+  r.blink = Math.max(0, r.blink - dt);
+  let ev: FaceEvent = null;
+  const go = (phase: FacePhase, e: FaceEvent) => { r.phase = phase; r.t = 0; ev = e; };
+  r.twitch = Math.max(0, r.twitch - dt);
+  if (r.phase === 'shut') {
+    r.slept = r.asleep ? r.slept + dt : 0;
+    if (r.asleep) { if (trod) r.twitch = FACE.start; else if (trodStone) { r.peek = FACE.peek; ev = 'peek'; } }
+    else if (trod) { r.breath = breathS; r.peek = 0; go('breath', 'heard'); }
+    else if (trodStone) { r.peek = FACE.peek; ev = 'peek'; }
+    return ev;
+  }
+  r.t += dt;
+  const eps = dt * 0.01;
+  if (r.phase === 'breath') { if (r.t >= r.breath - eps) go('move', 'move'); }
+  else if (r.phase === 'move') { r.up = Math.min(l.rise, r.up + (l.speed ?? FACE.speed) * dt); if (r.up >= l.rise) go('rest', 'top'); }
+  else if (r.phase === 'rest') { if (r.t >= FACE.rest - eps) go('back', 'back'); }
+  else if (!held) { r.up = Math.max(0, r.up - (l.speed ?? FACE.speed) * dt); if (r.up <= 0) { go('shut', 'shut'); r.blink = 0; } }
+  // (asked again while it is busy: it heard him, one blink, and nothing starts over)
+  if (trod && ev === null) { r.blink = FACE.blink; ev = 'blink'; }
+  return ev;
+}
+
+/** how a face looks now: its lids (0 shut, a line; 1 a round hole), how far brow and cheeks swell (0..1), how hard it strains (0..1),
+ *  how much it starts at hearing him (0..1), and how far the light has run along the groove (0..1) */
+export interface FaceLook { open: number; swell: number; strain: number; start: number; light: number }
+const ease = (u: number): number => { const v = Math.max(0, Math.min(1, u)); return v * v * (3 - 2 * v); };
+export function faceLook(r: FaceRun): FaceLook {
+  const o: FaceLook = { open: 0, swell: 0, strain: 0, start: 0, light: 0 };
+  if (r.phase === 'shut') {
+    // (asleep: shut, breathing slowly, its brow twitching if he treads on it; woken and waiting for him: half open)
+    if (r.asleep) { o.swell = 0.5 - 0.5 * Math.cos(r.slept * 1.6); o.start = r.twitch / FACE.start; }
+    else if (r.woken) o.open = 0.6;
+    return o;
+  }
+  if (r.phase === 'breath') { const u = r.t / r.breath; o.open = 1; o.swell = ease(u); o.start = Math.max(0, 1 - r.t / FACE.start); o.light = Math.min(1, u); }
+  else if (r.phase === 'move') { o.open = 0.45; o.strain = 1; o.swell = 1 - ease(r.t / 0.5); o.light = 1; }
+  else if (r.phase === 'rest') { o.open = 1 - 0.55 * ease((r.t - (FACE.rest - FACE.droop)) / FACE.droop); o.light = 1; }
+  else { o.open = 0.45; o.strain = 0.4; o.light = 0; }
+  if (r.blink > 0) o.open = 0;
+  return o;
+}
+
+/** the ANSWERING stone's own look, when it is not the one he trod on: its peek back at its asker, else its row's */
+export const stoneLook = (r: FaceRun): FaceLook => (r.phase === 'shut' && r.peek > 0 ? { open: 1, swell: 0, strain: 0, start: Math.max(0, 1 - (FACE.peek - r.peek) / FACE.start), light: 0 } : faceLook(r));
+
+/** what is wrong with a row, in words (none: it may be laid) */
+export function faceFaults(f: FaceRow, floors: ReadonlyArray<{ x0: number; x1: number; y: number }>, height: number): string[] {
+  const out: string[] = [];
+  const at = `the face at x ${f.x}`, w = f.w ?? FACE.w;
+  const ground = (x: number, y: number, half: number) => floors.some((q) => Math.abs(q.y - y) < 1 && x - half >= q.x0 - 1 && x + half <= q.x1 + 1);
+  if (!ground(f.x, f.floor, w / 2)) out.push(`${at}: no floor laid at y ${f.floor} under the whole of it`);
+  if (f.floor + FACE.h > height) out.push(`${at}: its front (${FACE.h} px) runs out of the world's foot`);
+  if (!(f.rise > 0)) out.push(`${at}: its answer rises ${f.rise} px`);
+  const a = f.answer;
+  if (a) {
+    const aw = a.w ?? FACE.w;
+    if (!ground(a.x, a.floor, aw / 2)) out.push(`${at}: no floor laid at y ${a.floor} under the whole of its answer at x ${a.x}`);
+    const near = Math.abs(a.x - f.x) - aw / 2;
+    if (near < w / 2) out.push(`${at}: its answer at x ${a.x} stands in it`);
+    if (near + aw > FACE.ahead) out.push(`${at}: the far edge of its answer is ${Math.round(near + aw)} px from where he asks, out of an upright view (${FACE.ahead})`);
+  } else if (f.up) out.push(`${at}: a stone that lifts him itself lies flush with the floor`);
+  return out;
+}
+
+/** a row's platforms (pushed by the lay, drawn by the face's own art) and the row as the stage holds it */
+export function layFace<P>(f: FaceRow, put: (p: { x: number; y: number; width: number; height: number; type: 'solid'; art: 'kit'; rises: true }) => P & { id: number }, after?: number): FaceLaid {
+  const w = f.w ?? FACE.w, up = f.up ?? 0;
+  const stone = (x: number, y: number, width: number, height: number = FACE.h) => put({ x: x - width / 2, y, width, height, type: 'solid', art: 'kit', rises: true }).id;
+  const ask = stone(f.x, f.floor - up, w, up ? FACE.shelf : FACE.h);
+  const a = f.answer;
+  if (!a) return { ask, stone: ask, baseY: f.floor, rise: f.rise, ...(f.speed ? { speed: f.speed } : {}), groove: [], ...(after !== undefined ? { after } : {}) };
+  const dir = a.x > f.x ? 1 : -1, y = Math.max(f.floor, a.floor) + FACE.groove;
+  return {
+    ask, stone: stone(a.x, a.floor, a.w ?? FACE.w), baseY: a.floor, rise: f.rise, ...(f.speed ? { speed: f.speed } : {}), ...(after !== undefined ? { after } : {}),
+    groove: f.groove ? f.groove.map((q) => ({ ...q })) : [{ x: f.x + (dir * w) / 2, y }, { x: a.x - (dir * (a.w ?? FACE.w)) / 2, y }],
+  };
+}

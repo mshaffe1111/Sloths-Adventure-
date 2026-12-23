@@ -43,7 +43,8 @@ test('Worlds 1 to 4 know what they knew: their own world\'s lines, not one move 
   assert.equal(n, 41);
 });
 
-test('a piece\'s toy on World 5\'s numbers brings what World 5 says, and nothing of the worlds before', () => {
-  const said = withFixtureConfig({ ...threadFixtureLevel('5-58'), miniIndex: 0 }, () => taughtBefore('5-58', 'normal'));
-  assert.deepEqual(said, []);
+test('a piece\'s toy on World 5\'s numbers: the two jumps, whatever World 5\'s levels say', () => {
+  for (const id of ['5-58', '5-98']) for (const miniIndex of [0, 9, 98]) for (const s of ['normal', 'easy'] as const) {
+    assert.deepEqual(withFixtureConfig({ ...threadFixtureLevel(id), miniIndex }, () => taughtBefore(id, s)), ['double', 'jump'], `${id}, as number ${miniIndex}, ${s}`);
+  }
 });

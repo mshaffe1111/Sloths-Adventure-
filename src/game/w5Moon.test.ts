@@ -18,11 +18,11 @@ import { DT, RealPlay, withFixtureConfig, type Pad } from './realPlay.ts';
 import { setDifficulty } from './difficulty.ts';
 import { buildThreadFixtureStage, threadFixtureLevel } from './threadFixtureStage.ts';
 import { MOON_ROW, MOON_TOY, moonToyLayout, WALKON_ROW, WALKON_TOY, walkOnToyLayout, WAVE_TOY, waveToyLayout } from './direct/moonHarness.ts';
-import { flickerGone, MOON_MOMENT, MOON5_SIZE, breathAt, breathOf, DARK5, FOLLOW5, layMoons, MOON5, MOON5_CHILD, moonFaults, moonHolds, stepThere, type Moon, type MoonRow } from './w5Moon.ts';
+import { flickerGone, MOON_MOMENT, MOON5_SIZE, breathAt, breathOf, DARK5, FOLLOW5, layMoons, MOON5, MOON5_CHILD, moonFaults, moonHolds, stepThere, W5Moon, type Moon, type MoonRow } from './w5Moon.ts';
 import { SOFT, W5_TEACH } from './w5Kit.ts';
 import type { W5Play } from './w5Play.ts';
 import { barkAt, MOOD_LOOK } from './w5LightLook.ts';
-import { barkStops } from './w5MoonLook.ts';
+import { barkStops, poolSlot, waned } from './w5MoonLook.ts';
 import { GuideQueue, hushAll, type GuideLine } from './dotGuide.ts';
 import type { DirectLayout, Setting } from './direct/lay.ts';
 import type { Platform } from './types.ts';
@@ -133,6 +133,41 @@ for (const s of BOTH) {
     }
   });
 }
+
+test('a wave of light (`onward`, 5-8\'s, the lead 2026-12-22) is judged the way he goes, from the same 15% of a breath, and only with a flag on its far bank; planted: the flag gone, the word gone, the light too slow, RED', () => {
+  const P = breathOf('normal'), lay = (later: number, word: boolean, flags: Array<{ x: number; y: number }>) => {
+    let id = 1;
+    const bank = (x0: number, x1: number, y = 900) => ({ id: id++, x: x0, y, width: x1 - x0, height: 400, type: 'solid', style: 'moss_stone' }) as Platform;
+    // (six light steps, 190 px apart, over a drop, a flower for each but the first two; before it the first breath over solid ground)
+    const xs = Array.from({ length: 6 }, (_, i) => 1121 + i * 190), platforms = [bank(0, 1000), bank(2190, 3000), ...xs.slice(2, 5).map((x) => bank(x + 60, x + 130, 1050))];
+    const rows: MoonRow[] = [{ x: 200, floor: 900, steps: [{ x: 300, y: 842 }] }, ...[[0, 1], [2], [3], [4], [5]].map((of, k): MoonRow => ({
+      x: k === 0 ? 955 : k === 4 ? 2240 : xs[of[0]] + 95, floor: k === 0 || k === 4 ? 900 : 1050, phase: (((-later * k) / P) % 1 + 1) % 1, pool: { x0: 900, x1: 2400 },
+      steps: of.map((i) => ({ x: xs[i], y: 880, only: 'light' as const })), ...(word ? { onward: true as const } : {}),
+    }))];
+    return moonFaults(layMoons(rows, platforms, () => id++, 'normal'), platforms, { width: 3000 }, 'normal', undefined, undefined, flags).join('; ');
+  };
+  const flag = [{ x: 2400, y: 900 }];
+  assert.equal(lay(1.35, true, flag), '');
+  assert.match(lay(1.35, true, []), /its far bank carries no flag/);
+  assert.match(lay(1.35, true, [{ x: 500, y: 900 }]), /its far bank carries no flag/, 'the flag before it does not count');
+  assert.match(lay(1.35, false, flag), /he may set off to cross them in 0% of a breath/, 'without the word it is judged both ways, as every run is');
+  assert.match(lay(1.7, true, flag), /under 15%/, 'the 15% stays, the way he goes');
+});
+
+test("each flower of a wave is heard as it opens, a note higher than the one before it, and only from near; a flower that is no wave's never", () => {
+  let id = 1;
+  const F = 900, platforms = [{ id: id++, x: 0, y: F, width: 3000, height: 400, type: 'solid', style: 'log' } as Platform], P = breathOf('normal');
+  const rows = [0, 1, 2, 3].map((k): MoonRow => ({ x: 500 + 200 * k, floor: F, phase: (((-1.2 * k) / P) % 1 + 1) % 1, steps: [{ x: 600 + 200 * k, y: 842, only: 'light' }], ...(k < 3 ? { onward: true as const } : {}) }));
+  const listen = (x: number) => {
+    const moon = new W5Moon(layMoons(rows, platforms, () => id++, 'normal'), platforms), out: Array<[number, number]> = [];
+    for (let t = 0; t < P; t += 1 / 30) moon.step(1 / 30, { player: { x, y: F, grounded: true } as never, easy: false, steer: 0, sfx: () => {}, note: (k) => out.push([k, Math.round(moon.t * 10) / 10]) });
+    return out;
+  };
+  const near = listen(480), lit = MOON5.normal.shade;
+  assert.deepEqual(near.map((q) => q[0]), [0, 1, 2]);
+  near.forEach(([, at], k) => assert.ok(Math.abs(at - lit - 1.2 * k) < 0.15, `note ${k} at ${at} s`));
+  assert.deepEqual(listen(2900), []);
+});
 
 test('the maker refuses a bad row: each fault, planted', () => {
   const F = 900;
@@ -396,7 +431,7 @@ test('a piece in a room starts again the same: restartRoom puts the breath at it
   });
 });
 
-test("a step's post takes the light of its place, as the carved trunks do (DIRECT-58, 12-22: daylight beige under the moon): the whole of it down its body, less on the cut top he stands on; in daylight, and with no light row, as painted", () => {
+test("a step's post takes the light of its place, as the carved trunks do (DIRECT-58, 12-22: daylight beige under the moon): in its own colour, but half as deep, body and cut top: it stands forward of the blue trees behind it (the lead, 12-23: with the whole of it the two were one blue); in daylight, and with no light row, as painted", () => {
   const alpha = (c: string) => Number(c.match(/([\d.]+)\)$/)![1]), rgb = (c: string) => c.replace(/,[^,]*$/, '');
   let lit = 0;
   for (const mood of Object.keys(MOOD_LOOK) as Array<keyof typeof MOOD_LOOK>) {
@@ -405,7 +440,7 @@ test("a step's post takes the light of its place, as the carved trunks do (DIREC
     lit++;
     const [top, body] = [stops[0][1], stops[stops.length - 1][1]];
     assert.ok(rgb(top) === rgb(bark) && rgb(body) === rgb(bark), `${mood}: the trunks' own colour`);
-    assert.ok(Math.abs(alpha(body) - alpha(bark)) < 1e-6 && Math.abs(alpha(top) - alpha(bark) / 2) < 2e-3, `${mood}: ${top} over ${body}`);
+    assert.ok(Math.abs(alpha(body) - alpha(bark) / 2) < 2e-3 && Math.abs(alpha(top) - alpha(bark) / 2) < 2e-3, `${mood}: ${top} over ${body}`);
   }
   assert.ok(lit >= 5 && barkAt([{ x: 0, mood: 'gold' }], 500) === null);
   assert.deepEqual(barkStops(barkAt(undefined, 500), 0.5), []);
@@ -437,5 +472,25 @@ test("set back from a seat on a light-only petal, he is never left on one about 
     const C = MOON5_CHILD as { back: number }, was = C.back;
     C.back = 0;
     try { const red = sweep(s); assert.ok(red.dropped > 0, `${s}: planted: RED`); t.diagnostic(`${s}: ${now.asked} set-backs, none left on a folding one, ${now.furthest.toFixed(0)} px at the furthest; planted ${red.dropped}`); } finally { C.back = was; }
+  }
+});
+
+test("the flowers' pools share a few kept pictures and never fight over one: at 5-8's wave (DIRECT-58, 12-23) four widths in sight, frame after frame, keep each its own", () => {
+  const slots: Array<{ w: number; at: number }> = [], frame = () => [522, 265, 265, 265, 357, 799].map((w) => poolSlot(w, slots));
+  const first = frame();
+  for (let i = 0; i < 5; i++) assert.deepEqual(frame(), first);
+  assert.equal(new Set(first).size, 4);
+  // (a new width takes the one longest out of sight, and no fifth picture is ever kept)
+  frame(); poolSlot(265, slots); poolSlot(357, slots); poolSlot(799, slots);
+  assert.equal(poolSlot(1186, slots), first[0]);
+  assert.equal(slots.length, 4);
+});
+
+test("a flower shows how late in its light it is (the lead, 12-23: 'a timing he cannot see'): it stands open at first, folds without a step back over the rest, and is folded before anything goes", () => {
+  for (const s of ['normal', 'easy'] as const) {
+    const M = MOON5[s], from = M.shade + M.over, at = (k: number) => waned(breathAt(from + M.light * k, 0, s));
+    assert.ok(waned(breathAt(M.shade / 2, 0, s)) === 0 && waned(breathAt(M.shade + M.over / 2, 0, s)) === 0 && at(0.01) === 0 && at(0.25) === 0, s);
+    for (let k = 0; k < 0.98; k += 0.02) assert.ok(at(k + 0.02) >= at(k), `${s} ${k}`);
+    assert.ok(at(0.65) >= 0.45 && at(0.99) > 0.97 && waned(breathAt(from + M.light + 0.05, 0, s)) === 1, `${s}: ${at(0.65)}`);
   }
 });

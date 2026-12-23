@@ -46,16 +46,38 @@ type RoomId = Exclude<keyof typeof WELL, 'next' | 'post' | 'foot' | 'height' | '
  *  a flower has to make */
 export interface Built59 { layout: DirectLayout; rooms: Array<{ name: string; x0: number; x1: number }>; way: Array<{ x: number; y: number; rope?: true }> }
 
+/** two floors at one height that touch are laid as ONE: as two, each was painted to its own end, and there was a seam in the earth or a step in the wood under
+ *  every door. A climb's own ledge (up to 220 wide) stays its own: a longer one is no perch (protoArt.ts perchOver) */
+function oneFloor(beats: Beat[]): void {
+  const all = beats.flatMap((b) => (b.floors ?? []).map((f) => ({ b, f })));
+  const plain = (f: Floor) => Object.keys(f).every((k) => ['x0', 'x1', 'y', 'style', 'thin'].includes(k));
+  /** a door's own bit of shelf: it takes the depth of the floor it leads onto */
+  const stub = (f: Floor) => f.thin === 24 && f.x1 - f.x0 <= 100;
+  const perch = (f: Floor) => beats.some((b) => (b.climbs ?? []).some((c) => Math.abs(c.top - f.y) < 2 && c.x >= f.x0 && c.x <= f.x1));
+  for (let again = true; again; ) {
+    again = false;
+    for (const p of all) for (const q of all) {
+      if (p === q || !p.b.floors!.includes(p.f) || !q.b.floors!.includes(q.f)) continue;
+      if (Math.abs(p.f.x1 - q.f.x0) > 0.5 || Math.abs(p.f.y - q.f.y) > 0.5 || (p.f.thin !== q.f.thin && !stub(p.f) && !stub(q.f)) || p.f.style !== q.f.style || !plain(p.f) || !plain(q.f) || perch(p.f) || perch(q.f)) continue;
+      const deep = p.f.thin === q.f.thin || !stub(p.f) ? p.f.thin : q.f.thin, { thin: _, ...top } = p.f;
+      p.b.floors = p.b.floors!.map((f) => (f === p.f ? (p.f = { ...top, x1: q.f.x1, ...(deep === undefined ? {} : { thin: deep }) }) : f));
+      q.b.floors = q.b.floors!.filter((f) => f !== q.f);
+      again = true;
+    }
+  }
+}
+
 /** `only`: just these rooms, one after the other, between a plain foot and a plain top (how a room is played on its own) */
-export function build59(s: Setting, only?: readonly string[]): Built59 {
+export function build59(s: Setting, only?: readonly string[], joined = true): Built59 {
   const beats: Beat[] = [], rooms: Array<{ name: string; x0: number; x1: number }> = [];
   const W = WELL, way: Built59['way'] = [];
   /** the room before has laid this one's near floor */
-  let near = true;
+  let near = true, over = 0;
   const put = (id: string, x0: number, floorY: number) => {
     const make = ROOMS_59[id];
     const a: At = { x: (dx) => x0 + dx, y: (up) => floorY - up }, r = make(a, s, near), x1 = x0 + ROOM.w;
     near = !r.over;
+    over = r.over ?? 0;
     beats.push({
       name: r.name, x0, x1, ...r.beat,
       rooms: [{ id, x0, x1, top: a.y(r.top), bottom: a.y(-r.low), door: { x: a.x(r.door ?? 30), floor: floorY }, out: { x: r.left ? x0 + OUT : x1 - OUT, floor: a.y(r.rise), ...(r.up ? { up: true as const } : {}) }, ...(r.sit ? { sit: r.sit } : {}) }],
@@ -70,7 +92,7 @@ export function build59(s: Setting, only?: readonly string[]): Built59 {
     way.push({ x: 160, y: c.y });
     beats.push({ name: 'the foot', x0: 0, x1: c.x, floors: [{ x0: 0, x1: c.x, y: c.y, style: 'moss_stone' }], flags: [{ x: 500, floor: c.y }] });
     for (const id of only) c = put(id, c.x, c.y);
-    beats.push({ name: 'the top', x0: c.x, x1: c.x + 900, floors: [{ x0: near ? c.x : c.x + 100, x1: c.x + 900, y: c.y, style: 'moss_stone' }], flags: [{ x: c.x + 200, floor: c.y }] });
+    beats.push({ name: 'the top', x0: c.x, x1: c.x + 900, floors: [{ x0: c.x + over, x1: c.x + 900, y: c.y, style: 'moss_stone' }], flags: [{ x: c.x + 200, floor: c.y }] });
     return { layout: { width: c.x + 900, height: 1700, spawn: { x: 160, floor: 1400 }, exit: { x: c.x + 650, floor: c.y }, beats }, rooms, way: [...way, { x: c.x + 650, y: c.y }] };
   }
   /** a chair's ledge is lower on Easy, and room 10's and 11's doors stand at their own heights: everything after such a door moves with it */
@@ -79,9 +101,9 @@ export function build59(s: Setting, only?: readonly string[]): Built59 {
   const g = (x0: number, x1: number, up: number): Floor => ({ x0, x1, y: y(up), style: 'moss_stone' });
   /** a floor with a way under it: `thin` px deep */
   const t = (x0: number, x1: number, up: number, thin = 24): Floor => ({ ...g(x0, x1, up), thin });
-  /** a wall that only stops him: a bark post standing on the floor at `up` (narrowBank.ts paints one only where its foot is on a floor; hung beside it, it was
-   *  torn earth in the sky: the lead's play, 12-22) */
-  const post = (x0: number, up: number, tall: number): Floor => t(x0, x0 + 40, up + tall, tall);
+  /** a cliff of earth at the end of a floor `deep` px thick at `up`: it stops him, and the ledge over a climb leans on it. (It was a bark post beside the
+   *  climb: a great trunk wound with a vine, which is what a climb looks like; the climb itself stood behind it: the look again, 12-22) */
+  const cliff = (x0: number, x1: number, up: number, top: number, deep: number): Floor => t(x0, x1, top, top - up + deep);
   const by = (...q: Array<readonly [number, number]>) => { way.push(...q.map(([x, up]) => ({ x, y: y(up) }))); };
   /** a gap between two landings: one easy jump. A landing is where he breathes, the rooms are where it costs (the lead, 12-22 12:54 PM; 190 cost more than
    *  most rooms did) */
@@ -92,6 +114,8 @@ export function build59(s: Setting, only?: readonly string[]): Built59 {
   const flag = (x: number, up: number) => ({ x, floor: y(up) });
   /** a line at his height only: the stairwell passes over itself, and the same x is met two and three times */
   const say = (x: number, up: number, text: string, story: 'Dot' | 'Pokey'): Say => ({ x, text, story, band: [y(up) - 60, y(up) + 10] });
+  /** petals on the way between the rooms, one at a place: every landing pays him for coming up */
+  const petal = (...q: Array<readonly [number, number]>) => q.map(([x, up]) => ({ x, floor: y(up), n: 1 }));
   const candle = (x: number, up: number) => ({ kind: 'candle' as const, x, floor: y(up) });
   const at = (id: RoomId) => {
     const out = put(id, W[id][0], y(W[id][1])).y;
@@ -101,7 +125,7 @@ export function build59(s: Setting, only?: readonly string[]): Built59 {
   // (the stairs are broken twice: 125 px, then 145 px and higher, and a hollow under both. A fall is the climb back out, by a step at each gap's near side)
   beats.push({
     name: 'the broken stairs', x0: 0, x1: 1000,
-    floors: [g(0, 410, 0), g(410, 515, -80), g(515, 660, 45), g(660, 730, -30), g(730, 660 + step, -80), g(660 + step, 1000, 105)], flags: [flag(900, 105)],
+    floors: [g(0, 410, 0), g(410, 515, -80), g(515, 660, 45), g(660, 730, -30), g(730, 660 + step, -80), g(660 + step, 1000, 105)], flags: [flag(900, 105)], petals: petal([590, 45], [820, 105]),
     // (the menu: its card holds the words)
     tables: [{ x: 270, floor: y(0), card: LINES_59.menu }], says: [say(330, 0, LINES_59.trees, 'Dot')], lights: [candle(60, 0), candle(960, 105)],
   });
@@ -116,22 +140,24 @@ export function build59(s: Setting, only?: readonly string[]): Built59 {
   const out = { x0: 2640, x1: 3560, floors: [g(2640, 2750, 840), g(2750, 3090, 776), g(3090, 3320, 840), g(3320, 3400, 900), g(3400, 3480, 960), g(3480, 3560, 1020)], cookies: [{ x0: 2790, y: y(840), n: 2 }] };
   by([2700, 840], [2920, 840], [3200, 840], [3360, 900], [3440, 960], [3520, 1020]);
   less -= TURN;
-  beats.push({ name: 'the turn', ...out, floors: [...out.floors, g(3560, 3730, 960), t(3560 - gap - 110, 3560 - gap, 960), t(2640, 3450 - 2 * gap, 960)], x1: 3730, flags: [flag(3620, 960)] });
+  beats.push({ name: 'the turn', ...out, floors: [...out.floors, g(3560, 3730, 960), g(3730, 4120, 1290), t(3560 - gap - 110, 3560 - gap, 960), t(2640, 3450 - 2 * gap, 960)], x1: 3730, flags: [flag(3620, 960)],
+    // (he has run right into the cliff: Dot flies back left over his head to the ledge he goes to next, petals over the two gaps)
+    shows: [{ x: 3640, floor: y(960), to: { x: 3395, floor: y(960) } }], petals: petal([3240, 840], [3505, 1040], [3285, 1030], [2960, 960]) });
   by([3610, 960], [3505 - gap, 960], [2700, 960]);
   at('answer');
   at('cloth');
   // (the cloth of room 5 again, with no lid on it; the vine; and a gap at its top, over the way he came)
   beats.push({
     name: 'the vine, and he turns again', x0: 1160, x1: 1760,
-    floors: [t(1160, 1760, 1160, 120), post(1160, 1160, 640), t(1310, 1420, 1500), t(1420 + gap, 1760, 1500)],
-    cloths: [{ x0: 1400, x1: 1610, floor: y(1160), id: 'landing' }], climbs: [{ x: 1270, top: y(1500), bottom: y(1160) }], flags: [flag(1690, 1160)],
+    floors: [t(1180, 1760, 1160, 120), cliff(900, 1180, 1160, 1730, 120), t(1180, 1390, 1500), t(1390 + gap, 1760, 1500)],
+    cloths: [{ x0: 1400, x1: 1610, floor: y(1160), id: 'landing' }], climbs: [{ x: 1270, top: y(1500), bottom: y(1160), holds: true }], flags: [flag(1690, 1160)],
   });
   by([1640, 1160], [1270, 1160]);
   way.push({ x: 1270, y: y(1500), rope: true });
-  by([1390, 1500], [1450 + gap, 1500]);
+  by([1360, 1500], [1450 + gap, 1500]);
   at('thirsty');
-  // (over the whole of room 6, with a wall at its left end: turned the wrong way he meets it, never the drop back down)
-  beats.push({ name: 'the floor above', x0: 1720, x1: 2200, floors: [t(1760, 2200, 1835), post(1760, 1835, 260)] });
+  // (over the whole of room 6; turned the wrong way he is back on the landing before it)
+  beats.push({ name: 'the floor above', x0: 1760, x1: 2200, shows: [{ x: 2164, floor: y(1730), to: { x: 2110, floor: y(1835) } }], petals: petal([2168, 1930]), floors: [t(1760, 2200, 1835)] });
   by([2160, 1835]);
   at('view1');
   // (its far bank and room 9 are 260 deep, no more: the turn passes under them)
@@ -140,7 +166,7 @@ export function build59(s: Setting, only?: readonly string[]): Built59 {
   // by its near step. Its far wall is 220 up, over any jump, so the leap is the way on
   beats.push({
     name: 'the leap, learned', x0: 2640, x1: 3290,
-    floors: [t(2640, 2800 + near2, 2061, 160), t(2800 + near2, 2880 + near2, 1981, 230), t(2880 + near2, 3130, 1901, 150), t(3130, 3290, 2121, 260)], flags: [flag(2720, 2061)],
+    floors: [t(2640, 2800 + near2, 2061, 200), t(2800 + near2, 2880 + near2, 1981, 120), t(2880 + near2, 3130, 1901, 40), t(3130, 3290, 2121, 260)], flags: [flag(2720, 2061)],
     petals: (s === 'easy' ? [[2975, 2170], [3035, 2205], [3095, 2190]] : [[2870, 2180], [2945, 2215], [3020, 2215], [3090, 2190]]).map(([x, up]) => ({ x, floor: y(up), n: 1 })),
     // (only at this height: the first turn passes under this same x, 1,100 px below)
     says: [{ x: 2665, text: LINES_59.leap, warn: true, band: [y(2061) - 40, y(2061) + 10] }],
@@ -150,32 +176,39 @@ export function build59(s: Setting, only?: readonly string[]): Built59 {
   beats.push({ name: 'the empty room, said', x0: 3290, x1: 3730, says: [say(3370, 2121, LINES_59.empty, 'Dot'), say(3685, 2121, LINES_59.emptyOut, 'Pokey')] });
   at('round');
   // (a rest, and the golden post: 280 px on, two rests stand 260 apart at least)
-  beats.push({ name: 'the golden post', x0: 4170, x1: 4650, floors: [g(4170, 4410, 2121), g(4410, 4650, 2161)], flags: [flag(4240, 2121)], lights: [candle(4380, 2121), candle(4600, 2161)],
+  beats.push({ name: 'the golden post', x0: 4170, x1: 4650, floors: [g(4410, 4650, 2161)], flags: [flag(4240, 2121)], petals: petal([4310, 2121], [4450, 2161]), lights: [candle(4380, 2121), candle(4600, 2161)],
     ...POST_59({ x: W.post[0], floor: y(W.post[1]) }), says: [{ ...say(4430, 2161, LINES_59.post, 'Dot'), on: 'orchid:taken' }] });
   by([4290, 2121], [4520, 2161]);
   at('same');
   // (the hard one, late: two flowers, right before the last room)
   at('view2');
   // (a breath and a flag, right before the last two rooms)
-  beats.push({ name: 'before the last two', x0: 5530, x1: 5700, floors: [t(5530, 5700, 2607)], flags: [flag(5590, 2607)], lights: [candle(5655, 2607)] });
+  beats.push({ name: 'before the last two', x0: 5530, x1: 5700, floors: [t(5530, 5640, 2607)], flags: [flag(5590, 2607)], petals: petal([5680, 2607]), lights: [candle(5655, 2607)] });
   by([5615, 2607]);
   at('last');
   // (a breath, and the last one)
-  beats.push({ name: 'the last landing', x0: 6140, x1: 6310, floors: [t(6140, 6310, 2959)], flags: [flag(6200, 2959)], lights: [candle(6262, 2959)] });
+  beats.push({ name: 'the last landing', x0: 6140, x1: 6310, floors: [t(6140, 6310, 2959)], flags: [flag(6200, 2959)], petals: petal([6296, 2959]), lights: [candle(6262, 2959)] });
   by([6225, 2959]);
   at('answered');
   // (he comes out leftward, and up a vine: the table runs back right, over the last room. The shrine stands past everything he must reach:
   //  the level's end stops him 35 px past it, at every height)
   beats.push({
     name: 'the last table', x0: 6010, x1: W.width,
-    floors: [t(6010, 6310, 3309), post(6010, 3309, 400), t(6150, W.width, 3479)], climbs: [{ x: 6110, top: y(3479), bottom: y(3309) }], flags: [flag(6240, 3309)],
+    floors: [t(6030, 6310, 3309, 120), cliff(5750, 6030, 3309, 3709, 120), t(6030, 6240, 3479), t(6240, W.width, 3479)], climbs: [{ x: 6110, top: y(3479), bottom: y(3309), holds: true }], flags: [flag(6240, 3309)],
     // (every try at once over the room that took him the most, then the last table, set for one, and the door's own two lines)
     crowd: { x: 6230, floor: y(3479), say: LINES_59.crowd }, tables: [{ x: 6420, floor: y(3479), card: NAME_CARD }],
     says: [say(6300, 3479, LINES_59.dust, 'Pokey'), say(6600, 3479, LINES_59.door, 'Pokey'), say(6680, 3479, LINES_59.doorOn, 'Pokey')], lights: [candle(6170, 3479), candle(6500, 3479), candle(6960, 3479)],
+    // (and one more chair, behind his own table, that would so like to come along: walked by, it only bows; who stops with his back to it is asked to sit)
+    petals: petal([6280, 3479], [6710, 3479]),
+    chairs: [{ x0: 6525, x1: 6645, floor: y(3479), at: [6585], id: 'one-more' }],
   });
   by([6270, 3309], [6110, 3309]);
   way.push({ x: 6110, y: y(3479), rope: true });
   by([6190, 3479], [W.exit, 3479]);
+  // (`joined` false: every room's floors its own, as the rooms lay them: w5ReachPieces.test.ts plants the rooms' lesson on that)
+  if (joined) oneFloor(beats);
+  // (Easy: a heart at every flag, clear of any petal there: the lead, 12-22. The golden post is a flag too: one heart between the two)
+  if (s === 'easy') for (const b of beats) if (b.flags) b.hearts = b.posts ? [{ x: b.flags[0].x + 140, floor: b.flags[0].floor }] : b.flags.map((q) => ({ x: q.x + ([46, -46, 70, -70, 100].find((k) => beats.every((o) => !(o.petals ?? []).some((r) => Math.abs(r.x - q.x - k) < 60 && Math.abs(r.floor - q.floor) < 60)) && beats.some((o) => (o.floors ?? []).some((f) => Math.abs(f.y - q.floor) < 1 && q.x + k > f.x0 + 20 && q.x + k < f.x1 - 20))) ?? 46), floor: q.floor }));
   return { layout: { width: W.width, height: W.height, spawn: { x: W.spawn, floor: W.foot }, exit: { x: W.exit, floor: y(3479) }, light: [{ x: 0, mood: 'candles' }], beats }, rooms, way };
 }
 export const LEVEL_59: DirectLevel = { id: '5-9', layouts: [{ normal: build59('normal').layout, easy: build59('easy').layout }] };

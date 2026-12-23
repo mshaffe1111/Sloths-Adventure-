@@ -1,0 +1,27 @@
+{"stage":"4-9","bot":"adult","setting":"normal","orient":"sideways","wall":214,"end":"shrine","g":202.4,"x":36005,"exitX":36040,"lost":[],"hits":0,"rescues":0,"taps":11,"cardTaps":11,"pageErrors":0,"consoleErrors":0,"err":"","plats":[88,88],"endText":"STAGE CLEARED! Stage 4-9 · Nothing Climbs My Cliffs Normal NEW MEDALS Not a scratch! TIME 3:22 SCORE 10,350 BEST New! PETALS 59/61 FOES 0 HITS 0 Meeca's trail: "}
+  SAID 2.5s x978: DotWalk on. Her spire turns as you go!Tap here when you've read it. I'll wait!
+  SAID 5.2s x1720: Dot+1Walk on. Her spire turns as you go!Tap here when you've read it. I'll wait!
+  SAID 7.8s x2152: Dot+2Walk on. Her spire turns as you go!Tap here when you've read it. I'll wait!
+  SAID 8.3s x2290: Dot+1Walk on. Her spire turns as you go!Tap here when you've read it. I'll wait!
+  SAID 9.4s x2436: DotA fern! Stand still beside it, and it grows.Skip tips
+  SAID 11s x2436: Dot+1A fern! Stand still beside it, and it grows.Skip tips
+  SAID 16.3s x2436: DotFlick up to hop up or over.
+  SAID 17.3s x2436: Dot+1Flick up to hop up or over.
+  SAID 20s x2886: DotFlick up to hop up or over.
+  SAID 23.1s x3752: DotSlide your thumb down to climb down.
+  SAID 39.2s x6288: DotFlick up into the trunk to grab it.
+  SAID 42.5s x6888: DotSlide your thumb up to climb.
+  SAID 56.3s x9611: DotCracked ledges fall. Keep moving!
+  SAID 67.7s x12308: DotA door! Slide your thumb up to go through.
+  SAID 72.8s x13635: Dot+1A door! Slide your thumb up to go through.
+  SAID 76s x14229: DotFlick up by the post to grab on.
+  SAID 87.1s x15698: DotSlide your thumb to creep along.
+  SAID 112.1s x19851: DotChimes! Wind's coming.
+  SAID 112.8s x20040: Dot+1Chimes! Wind's coming.
+  SAID 114.9s x20324: Dot+2Chimes! Wind's coming.
+  SAID 117s x20929: DotGusts blow on a beat. Watch the leaves.
+  SAID 136.9s x26070: DotJump, jump, then hold the leaf.
+  SAID 138.6s x26391: Dot+1Jump, jump, then hold the leaf.
+  SAID 140.8s x26980: DotJump, jump, then hold the leaf.
+  SAID 172.3s x29170: DotA flag! Fall, and you start again here.
+  SAID 199.1s x35503: DotReach the shrine to finish the stage.

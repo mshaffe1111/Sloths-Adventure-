@@ -1,8 +1,8 @@
 /**
- * The gen2 hook-up (DESIGN.md B10 piece G, gen2/game.ts): 5-7 and 5-9 are built by the new generator through the game's own entry
+ * The gen2 hook-up (DESIGN.md B10 piece G, gen2/game.ts): Worlds 6 to 8's gen2 stages are built by the new generator through the game's own entry
  * (generateStage on the difficulty played, then withGoals and, on Easy, easyStage), one of the 16 curated rolls per layout number;
  * every shipped roll, on both difficulties, passes the stage checker and the Easy hold check as it is played; Easy is not softened
- * twice; the layout memory never deals the roll just played; the old generator has no 5-7 or 5-9 left.
+ * twice; the layout memory never deals the roll just played; the old generator has none of them left.
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -39,9 +39,9 @@ function played(id: string, variant: number, easy: boolean): Played {
   }
 }
 
-test('gen2 builds 5-9, World 6 but 6-8, World 7 but its ascents (7-2, 7-4, 7-8), and World 8 but 8-4, 8-7 and 8-10, each from the kit its 16 shipped rolls were curated on', () => {
-  assert.deepEqual(Object.keys(GEN2_STAGES).sort(), ['5-9', '6-1', '6-2', '6-3', '6-4', '6-5', '6-6', '6-7', '6-9', '7-1', '7-3', '7-5', '7-6', '7-7', '7-9', '8-1', '8-2', '8-3', '8-5', '8-6', '8-8', '8-9']);
-  for (const id of ['5-7', '5-8', '6-8', '7-2', '7-4', '7-8', '7-10', '8-4', '8-7']) assert.equal(isGen2Stage(lv(id)), false, id);
+test('gen2 builds World 6 but 6-8, World 7 but its ascents (7-2, 7-4, 7-8), and World 8 but 8-4, 8-7 and 8-10, each from the kit its 16 shipped rolls were curated on', () => {
+  assert.deepEqual(Object.keys(GEN2_STAGES).sort(), ['6-1', '6-2', '6-3', '6-4', '6-5', '6-6', '6-7', '6-9', '7-1', '7-3', '7-5', '7-6', '7-7', '7-9', '8-1', '8-2', '8-3', '8-5', '8-6', '8-8', '8-9']);
+  for (const id of ['5-7', '5-8', '5-9', '6-8', '7-2', '7-4', '7-8', '7-10', '8-4', '8-7']) assert.equal(isGen2Stage(lv(id)), false, id);
   for (const id of Object.keys(GEN2_STAGES)) {
     const e = GEN2_SEEDS[id];
     assert.ok(e, `${id}: no curated rolls in seeds.ts`);
@@ -142,11 +142,12 @@ test('the layout memory: a retry keeps the roll, and after a clear the next roll
   }
 });
 
-test("a gen2 stage loads World 5's sheets before it starts: the kit, its dressing, the spiders, and 5-9's puzzle pieces", () => {
+test("World 5 is all laid by hand now: 5-9, the last to leave gen2, asks for World 5's own sheets before it starts, and for no spider and no puzzle piece it does not have", () => {
   const on = { hand: true, paint: true, ctest: false };
-  assert.deepEqual(stageSheets(lv('5-9'), on), ['kit:1', 'kit:5', 'w5-props', 'dress', 'foe:spider', 'kit-pieces', 'dress:5', 'perch', 'stage-art', 'gate:5', 'pit-water:5']);
-  // (with or without the hand-built switch: gen2 is the only 5-9 there is; 5-7 was held here too until it went direct, 12-22)
-  assert.deepEqual(stageSheets(lv('5-9'), { ...on, hand: false }), stageSheets(lv('5-9'), on));
+  assert.deepEqual(Object.keys(GEN2_STAGES).filter((id) => id.startsWith('5-')), []);
+  const sheets = stageSheets(lv('5-9'), on);
+  assert.deepEqual(sheets, ['kit:1', 'kit:5', 'w5-props', 'dress', 'water-signs', 'dress:5', 'perch', 'stage-art', 'gate:5', 'pit-water:5']);
+  assert.deepEqual(sheets, stageSheets(lv('5-7'), on), 'the same as the direct level two stages before it');
 });
 
 test("a World 6 gen2 stage loads World 6's kit, the kit pieces for its room, and its water's signs and painted water", () => {

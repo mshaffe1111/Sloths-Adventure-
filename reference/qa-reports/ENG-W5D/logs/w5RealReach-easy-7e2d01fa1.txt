@@ -1,0 +1,126 @@
+the same test, unchanged but for setDifficulty('easy') before it (a scratch copy, not committed)
+TAP version 13
+# seed 1: flower \#990001 at (32900, 1126) is never picked up
+# seed 1: the level check reaches platform 148 (x 32600..33220, y 1160), the engine never does
+# Subtest: 5-1 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 1 - 5-1 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 14469.334783
+  type: 'test'
+  ...
+# Subtest: 5-1: a petal planted on the ground past the shrine is caught
+ok 2 - 5-1: a petal planted on the ground past the shrine is caught
+  ---
+  duration_ms: 14322.645142
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 30079.417613
+EXIT 0
+TAP version 13
+# seed 1: flower \#990001 at (32900, 1126) is never picked up
+# seed 1: the level check reaches platform 148 (x 32600..33220, y 1160), the engine never does
+# Subtest: 5-2 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 1 - 5-2 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 23357.473278
+  type: 'test'
+  ...
+# Subtest: 5-1: a petal planted on the ground past the shrine is caught
+ok 2 - 5-1: a petal planted on the ground past the shrine is caught
+  ---
+  duration_ms: 15682.829792
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 40295.66129
+EXIT 0
+TAP version 13
+# seed 1: flower \#990001 at (32900, 1126) is never picked up
+# seed 1: the level check reaches platform 148 (x 32600..33220, y 1160), the engine never does
+# Subtest: 5-3 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 1 - 5-3 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 25427.369546
+  type: 'test'
+  ...
+# Subtest: 5-1: a petal planted on the ground past the shrine is caught
+ok 2 - 5-1: a petal planted on the ground past the shrine is caught
+  ---
+  duration_ms: 15375.461715
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 42197.044357
+EXIT 0
+TAP version 13
+# seed 1: flower \#990001 at (32900, 1126) is never picked up
+# seed 1: the level check reaches platform 148 (x 32600..33220, y 1160), the engine never does
+# Subtest: 5-4 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 1 - 5-4 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 15372.08222
+  type: 'test'
+  ...
+# Subtest: 5-1: a petal planted on the ground past the shrine is caught
+ok 2 - 5-1: a petal planted on the ground past the shrine is caught
+  ---
+  duration_ms: 15918.694441
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 32559.235698
+EXIT 0
+TAP version 13
+# seed 1: flower \#990001 at (32900, 1126) is never picked up
+# seed 1: the level check reaches platform 148 (x 32600..33220, y 1160), the engine never does
+# Subtest: 5-5 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 1 - 5-5 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 4216.539389
+  type: 'test'
+  ...
+# Subtest: 5-1: a petal planted on the ground past the shrine is caught
+ok 2 - 5-1: a petal planted on the ground past the shrine is caught
+  ---
+  duration_ms: 14655.407061
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 20017.374945
+EXIT 0

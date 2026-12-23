@@ -86,3 +86,23 @@ test('and it is the only plant the engine puts there itself: every other one w5P
   assert.equal(calls.filter((l) => !/\bd\.x, d\.b, d\.w\b/.test(l)).length, 1, calls.join('\n'));
   assert.ok(calls.some((l) => l.includes('of TROLLEY_GRASS')));
 });
+
+/** the feast's far table behind the engine's own ground, and nothing laid over a hollow (ENG-W5D): the faults (none: it holds) */
+export function feastOrderFaults(engine: string, w5: string, look: string): string[] {
+  const out: string[] = [], r = body(engine, /\n {2}public render\(\) \{/);
+  const far = r.indexOf('this.w5?.drawDrift('), ground = r.indexOf('drawProtoScene(ctx, this.platforms'), back = r.indexOf('this.w5?.drawBack(');
+  if (!(far >= 0 && ground > far && back > ground)) out.push(`render(): the far things ${far}, the engine's own ground ${ground}, World 5's back layer ${back} (in that order)`);
+  if (!body(w5, /\n {2}drawDrift\(ctx[^)]*\) \{/).includes('drawFeastFar(')) out.push('the feast\'s far things are not drawn with the drift, before the ground');
+  // (the one plain fill: the dusk under a cloth's own foot)
+  for (const l of look.split('\n')) if (/fillRect\(/.test(l) && !/fillStyle = DUSK/.test(l)) out.push(`a plain box: ${l.trim()}`);
+  return out;
+}
+
+test('ENG-W5D: no box stands in a hollow any more (the lead, 12-22: flat brown see-through boxes behind the jellies), and the far table is behind the ground', () => {
+  const engine = read('./engine.ts'), w5 = read('./w5Play.ts'), look = read('./w5FeastLook.ts');
+  assert.deepEqual(feastOrderFaults(engine, w5, look), []);
+  // (planted: a shade laid over a hollow again)
+  const planted = look.replace(/(function layGround\([^)]*\): void \{\n)/, "$1  ctx.fillStyle = 'rgba(60, 30, 40, 0.5)'; ctx.fillRect(0, 0, 100, 100);\n");
+  assert.notEqual(planted, look);
+  assert.match(feastOrderFaults(engine, w5, planted).join(), /a plain box/);
+});

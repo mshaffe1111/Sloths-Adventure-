@@ -52,8 +52,8 @@ export interface GuideBush extends GuideThing {
 }
 /** one of World 5's pieces Dot can point at (w5Play.ts guideThings): a cocoon's middle, a closing orchid's cup, or the Seamstress */
 export interface GuideW5 extends GuideThing {
-  /** ('butler': a butler's FACE, where his own line's card points, speaker.ts) */
-  kind: 'cocoon' | 'orchid' | 'seamstress' | 'butler';
+  /** ('butler': a butler's FACE, where his own line's card points, speaker.ts; 'flicker', 'otter': him, where he is now) */
+  kind: 'cocoon' | 'orchid' | 'seamstress' | 'butler' | 'flicker' | 'otter';
   /** a cocoon already punched open: nothing to point at */
   done?: boolean;
 }
@@ -90,6 +90,8 @@ export interface GuideView {
   vy: number;
   facing: 1 | -1;
   grounded: boolean;
+  /** he STANDS: on a floor, not in water, not in the air, not hanging or climbing (`grounded` counts the open water as well) (ENG-W6LEAF) */
+  onFeet: boolean;
   climbing: boolean;
   swinging: boolean;
   hanging: boolean;
@@ -142,17 +144,26 @@ export interface GuideView {
   fernHelp: { x: number; y: number };
   /** World 5's cocoons and closing orchids (empty elsewhere) */
   w5: readonly GuideW5[];
+  /** on a level made of one-screen rooms: he is at the way out of the one he is in, so no card of it goes up now (w5Rooms.ts atDoor) */
+  roomDoor?: boolean;
+  /** ... and which of its places he is in now, as its lines name it (GuideLine.room) */
+  room?: number;
   /** in a puzzle room, the part of the puzzle that matters now (empty elsewhere) */
   kit: readonly GuideKit[];
   /** the moments of play this stage run has had (engine.ts `moments`, e.g. 'cast:punch'): a story line can wait on one */
   moments: readonly string[];
   /** the score pop-ups floating up ("+100 FLOWER!"): Dot keeps off them */
-  popups: readonly GuideThing[];
+  popups: readonly (GuideThing & { /** its words */ text?: string })[];
   /** the want kit (world px boxes): every wanting animal's drawn box, a bodyless one too, and the answer Dot points at while her ring
    *  shows (wantArt.ts wantKeepOuts): her card is about them, so it never covers them (dotGuidePerch.ts dangerRects). Empty elsewhere */
   wants: readonly { x0: number; x1: number; y0: number; y1: number }[];
+  /** what is LIVE and may cost him, where it is now (world px boxes; w5Play.ts guideDangers): no card lies on one, one that comes under a card moves it,
+   *  and a card is put with DANGER_ROOM to walk in beside it (dotGuidePerch.ts wantRects). Empty elsewhere */
+  dangers: readonly { x0: number; x1: number; y0: number; y1: number }[];
   /** 3-4's hum: the light he makes, which Dot keeps to (dotLight.ts; filled in place by the engine; `on` false on every other stage) */
   light?: DotLight;
+  /** (ENG-W5T) he has reached the way out: its middle (world x). Dot is beside him, on his free side of it (dotGuidePerch.ts besideSpot) */
+  door?: number;
   /** a story panel is holding play (stagePanel.ts, StagePanel.tsx): her tips WAIT while it is up, and a card up when it comes steps aside
    *  and comes back after it closes: never over the story's words (ENG-CAM39 job 15; 4-84's "A f... drifted down out of the mist") */
   storyPanel?: boolean;
@@ -190,6 +201,7 @@ export function emptyGuideView(): GuideView {
     vy: 0,
     facing: 1,
     grounded: true,
+    onFeet: true,
     climbing: false,
     swinging: false,
     hanging: false,
@@ -221,6 +233,7 @@ export function emptyGuideView(): GuideView {
     fernHelp: { x: NaN, y: NaN },
     kit: NONE,
     wants: NONE,
+    dangers: NONE,
     moments: NONE,
     w5: NONE,
     popups: NONE,

@@ -50,6 +50,7 @@ import { clearDress, ownPetals, placeSeed } from './mixer/post.ts';
 import { dressSize } from './dressArt.ts';
 import { inDoorBox } from './mixer/propSupport.ts';
 import { buildSinkhole, w3Pick } from './w3Sections.ts';
+import { LAID } from './direct/laidLevel.ts';
 import { addKitPlatforms, roomBox, type Anchor, type KitExtras, type RoomSpec, type RoomTips } from './puzzleKit.ts';
 
 /** every stage built the new way so far (behind the New stages switch): stage id -> its plan */
@@ -85,6 +86,9 @@ export const LOG = { w: 220, h: 100 } as const;
 /** `text` is for screen gestures (the default), `pad` and `keys` for the on-screen pad and a keyboard */
 export interface StageHint {
   x: number; text: string; pad: string; keys: string; shown?: boolean;
+  /** a water line (openWater.ts, ENG-SWIM): what it teaches. Once he has done it the line goes, and one still to come is never said */
+  does?: 'swim' | 'dive' | 'leap' | import('./clawRoot.ts').ClawMove | /* [ENG-W6BASKET] in a basket; sat out a look; out and into the next one; on down the line */ 'hide' | 'still' | 'over' | 'line';
+  done?: boolean;
   /** only when Pokey is this low or lower (fell to the floor) */
   belowY?: number;
   /** only when Pokey is this high or higher (a climbing stage: the hint waits for his height, not his x) */
@@ -391,7 +395,9 @@ export const STAGE_SECONDS: Record<string, number> = {
   '7-4': 141, // the slide (w7Slide.ts slideSeconds): the hall, the crumble, about 110 s down the chute, the chamber
   '5-5': 190, // caught in silk: the cocoons, the pouch scene at the rest branch, the silk line up to the high web
   '5-6': 185, // the direct level direct/level56.ts: a hushed hall, the tables and the butlers (castBots' quick median)
+  '5-7': 150, // just for a minute: the direct level direct/level57.ts (the adult bot's Normal median over 40 seeds, DIRECT-57)
   '5-8': 155, // where she stopped: the direct level direct/level58.ts (castBots' quick median)
+  '5-9': 145, // table for one: the direct level direct/level59.ts, thirteen rooms (castBots' quick median)
 };
 export const stageSeconds = (id: string): number => STAGE_SECONDS[id] ?? EXPERT_SECONDS;
 /** 4-8's length (STAGE_SECONDS: about three minutes for a quick player) */
@@ -409,7 +415,15 @@ export function buildProtoStage(config: LevelConfig, seed: number, plan: StagePl
   // water taught before it costs a life (LV-8), the petal trail (petalPass.ts): the pickups are final before the dressing sees them
   // (a stage that places its own petals, `proto.ownPetals` (the mixer's stages), gets none added by the petal pass: mixer/post.ts holds
   // them to the pass's rules itself, and petals.test.ts checks every stage)
-  const made = teachWater(buildPlan(config, seed, plan, easy));
+  const planned = buildPlan(config, seed, plan, easy);
+  // (no plan left here: the stage is a level laid by hand now, direct/registry.ts, and that is what is played. The game takes it before it asks this
+  //  table (stageGenerator.ts); a test that asks it was handed an EMPTY stage and passed on that: World 5, ENG-AIRREACH 12-22)
+  if (planned.platforms.length < 2) { // (the start's own floor and nothing after it is no stage)
+    const laid = LAID.stage?.(config, easy ? 'easy' : 'normal');
+    if (!laid) throw new Error(`${config.id}: no plan '${plan}' and no level laid by hand${LAID.stage ? '' : ' (direct/registry.ts is not loaded)'}: an empty stage`);
+    return laid as GeneratedStage & { proto: ProtoExtras };
+  }
+  const made = teachWater(planned);
   const st = made.proto.ownPetals ? made : petalPass(made);
   if (made.proto.ownPetals) ownPetals(st);
   // (a spec's secret golden seed over a mushroom, mixer/post.ts placeSeed)

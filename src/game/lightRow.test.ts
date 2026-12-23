@@ -154,6 +154,48 @@ test('f. a stage with no light row has none of it', () => {
 
 const TOYS = { [DUSK_TOY]: duskToyLayout, [LAMPS_TOY]: lampsToyLayout, [HALL_TOY]: hallToyLayout, [MOON_TOY]: moonToyLayout, [CANDLES_TOY]: candlesToyLayout };
 
+test('f. what is laid in the light takes the light the backdrop shows: never the evening over the afternoon\'s forest while the evening is on its way', () => {
+  const w5 = lit(play(DUSK_TOY, duskToyLayout, 'normal')) as unknown as { lightSt: unknown; lightSeen: unknown; lightView: { a: string; k: number }; lightDrawn: { a: string; b: string; k: number } | null };
+  w5.lightSt = newLight([{ x: 0, mood: 'gold' }, { x: D.dusk, mood: 'dusk' }], D.dusk + 10);
+  assert.equal(w5.lightView.a, 'dusk', 'his place is in the dusk');
+  assert.equal(w5.lightDrawn!.a, 'dusk', 'no picture in at all: his place\'s');
+  w5.lightSeen = { a: 'gold', b: 'dusk', k: 0.2 };
+  assert.deepEqual(w5.lightDrawn, { a: 'gold', b: 'dusk', k: 0.2 });
+  const none = lit(play(ROWS_TOY, rowsToyLayout, 'normal')) as unknown as typeof w5;
+  none.lightSeen = { a: 'gold', b: 'dusk', k: 0.2 };
+  assert.equal(none.lightDrawn, null, 'a stage with no light row has none');
+  const row: LightStop[] = [{ x: 0, mood: 'gold' }, { x: 5000, mood: 'dusk' }];
+  assert.deepEqual([lightBackdrop(row, 0, true, 0.5).moodA, lightBackdrop(row, 0, true, 0.5).moodB, lightBackdrop(row, 1, false, 1).moodB], ['gold', 'dusk', 'dusk']);
+});
+
+test('f. a drop on such a level has no water to see, and a fall into it no splash; without the light row both are as they were; the fall costs the same', () => {
+  const run = (lightOn: boolean) => {
+    const sim = play(DUSK_TOY, duskToyLayout, 'normal');
+    const e = sim.e as unknown as { currentStage: { waterY?: number; safeWater?: unknown }; player: { x: number; y: number; vy: number; grounded: boolean }; platforms: unknown[]; w5: Lit; spawnWaterSplash(...a: unknown[]): void; pricedFall(why: string): boolean; drawWaterAndFlags(c: unknown, w: unknown): void; camera: { x: number; y: number } };
+    if (!lightOn) Object.defineProperty(e.w5, 'lightView', { get: () => null, set() {} });
+    e.currentStage.waterY = 1400;
+    e.currentStage.safeWater = undefined;
+    let n = 0, splashes = 0;
+    const lost: string[] = [];
+    e.spawnWaterSplash = () => { splashes++; };
+    e.pricedFall = (why) => { lost.push(why); return true; };
+    const ctx = new Proxy({}, { get: (_t, k) => String(k).startsWith('create') ? () => ({ addColorStop() {} }) : k === 'canvas' ? { width: 800, height: 450 } : () => { n++; }, set: () => true });
+    e.currentStage.waterY = undefined;
+    e.drawWaterAndFlags(ctx, { id: 5 });
+    const none = n;
+    n = 0;
+    e.currentStage.waterY = 1400;
+    e.drawWaterAndFlags(ctx, { id: 5 });
+    const water = n > none;
+    e.platforms.length = 0;
+    Object.assign(e.player, { y: 1390, vy: 600, grounded: false });
+    for (let i = 0; i < 12 && !lost.length; i++) sim.frame();
+    return { water, splashes, lost: lost[0] };
+  };
+  assert.deepEqual(run(true), { water: false, splashes: 0, lost: 'water' });
+  assert.deepEqual(run(false), { water: true, splashes: 1, lost: 'water' });
+});
+
 test('h. every mood names a backdrop with a seam to begin at, and no wash over the world is heavy enough to hide him', () => {
   for (const [mood, look] of Object.entries(MOOD_LOOK)) {
     const seam = W5_SEAMS[LIGHT_STEM[mood as keyof typeof LIGHT_STEM]];
@@ -238,11 +280,13 @@ test('by height: the same row read by how far he has climbed; nothing of a level
   assert.equal(lightByOf({ light: UP }), undefined);
   assert.deepEqual([0, 1560, 3700, 5000].map((x) => lightAt(UP, x, 'height')), [0, 1, 1, 2]);
   assert.ok(lightAt(UP, 960, 'height') === 0.5, 'half way through a passage of RISE.over');
-  // (up and down again: the pair held goes on a little past a stop and back a little under it, with no flutter between)
+  // (up and down again: at a stop the painting before it goes, and it is asked for again only a little under it, with no flutter between)
   let st = newLight(UP, 0, undefined, 'height');
   const go = (x: number) => { for (let i = 0; i < 200; i++) st = stepLight(UP, st, x, 1 / 30, undefined, 'height'); return st.pair; };
-  assert.deepEqual([go(1560), go(1560 + RISE.turn), go(1600), go(1560)], [0, 1, 1, 0]);
-  assert.ok(RISE.turn < RISE.settle, 'the next painting is asked for before its passage begins');
+  const back = RISE.back * RISE.over;
+  assert.deepEqual([go(1559), go(1560), go(1560 - back), go(1559 - back), go(1559)], [0, 1, 1, 0, 0]);
+  assert.ok(back >= 150, 'more than a bough, so a hop down and up again there loads nothing');
+  assert.equal(risePart('near', 1 - RISE.back - 0.03), 1, 'under a stop the old painting is asked for before any strip of it shows');
 });
 
 test('by height every mood stands in the same trees, so one passes into the next without a ghost; one strip at a time', () => {
@@ -252,11 +296,11 @@ test('by height every mood stands in the same trees, so one passes into the next
   }
   for (let k = 0; k <= 1.0001; k += 0.02) assert.ok((['far', 'mid', 'near', 'shaft'] as const).filter((q) => risePart(q, k) > 0 && risePart(q, k) < 1).length <= 1, `at ${k.toFixed(2)}`);
   const up = lightBackdrop(UP, 1, true, 1.5, 'height');
-  assert.deepEqual([up.a, up.b, up.k, up.rise, up.xA, up.xB], ['w5twi1', 'w5night', 0.5, true, 1560, 5000]);
+  assert.deepEqual([up.a, up.b, up.k, up.rise, up.xA, up.xB], ['w5high1', 'w5high2', 0.5, true, 1560, 5000]);
   assert.equal(lightBackdrop([{ x: 0, mood: 'gold' }, { x: 9000, mood: 'dusk' }], 0, true, 0.5).rise, undefined);
   // (one painting in two grades: two stops, told apart by where they begin, one set to hold)
   const foot = lightBackdrop(UP, 0, true, 0.5, 'height'), alone = lightBackdrop(UP, 1, false, 1, 'height');
-  assert.deepEqual([foot.a, foot.b, foot.gradeA === foot.gradeB, alone.a, alone.b, alone.k, alone.xB], ['w5twi1', 'w5twi1', false, 'w5twi1', 'w5twi1', 0, null]);
+  assert.deepEqual([foot.a, foot.b, foot.gradeA === foot.gradeB, alone.a, alone.b, alone.k, alone.xB], ['w5high1', 'w5high1', false, 'w5high1', 'w5high1', 0, null]);
 });
 
 test('by height, one light is held away from a passage and two around it, asked for RISE.ahead px before it begins; all he can see is held, up and down', () => {
@@ -269,19 +313,21 @@ test('by height, one light is held away from a passage and two around it, asked 
       st = stepLight(UP, st, x, 1 / 30, undefined, 'height');
       if (`${st.pair}${st.two}` !== was) changes++;
       const held = st.two ? [st.pair, st.pair + 1] : [st.pair];
-      for (const n of new Set([Math.floor(st.s), Math.ceil(st.s)])) assert.ok(held.includes(n), `climbed ${x}: the light of stop ${n} shows, held ${held}`);
+      // (what of the passage is on the screen: with its last strip over, only the new painting is, though the shafts still come)
+      const i = Math.floor(st.s), k = st.s - i;
+      for (const n of [...(k < 1 && risePart('near', k) < 1 ? [i] : []), ...(k > 0 ? [i + 1] : [])]) assert.ok(held.includes(n), `climbed ${x}: the light of stop ${n} shows, held ${held}`);
       if (st.two) two.push(x);
     }
   };
   climb(0, 5290);
-  // (from RISE.ahead before each passage to RISE.turn past its stop, and HOLD.wait let run, 360 px at this pace: 60 to 2120, and 3500 to the top)
-  assert.ok(Math.abs(two.length * 4 - ((1560 + 200 + 360 - 60) + (5290 - 3500))) <= 12, `two held over ${two.length * 4} px of 5290`);
-  assert.ok(two.every((x) => x < 1560 + 200 + 400 || x >= 5000 - 1200 - 300 - 4), 'none between storey 5 and the last stretch');
+  // (from RISE.ahead before each passage to its stop, and not a step later: 60 to 1560, and 3500 to 5000)
+  assert.ok(Math.abs(two.length * 4 - (1500 + 1500)) <= 12, `two held over ${two.length * 4} px of 5290`);
+  assert.ok(two.every((x) => x < 1560 || x >= 5000 - 1200 - 300 - 4), 'none between storey 5 and the last stretch');
   assert.equal(two.find((x) => x > 2500), 3500, 'the moon is asked for 300 px before it begins to show');
-  assert.equal(changes, 3, 'up: the night in, the twilight out, the moon in, and it is held at the door');
+  assert.equal(changes, 4, 'up: the next in, the last out, twice; at the door only the moon is held');
   changes = 0;
   climb(5290, 0);
-  assert.equal(changes, 2, 'down: the moon out, the twilight in (the night is still inside its 3 s at the foot, at this pace)');
+  assert.equal(changes, 3, 'down: the evening asked for again, the moon out, the dusk in (the evening is still inside its 3 s at the foot, at this pace)');
   assert.deepEqual([st.pair, st.two], [0, true]);
 });
 

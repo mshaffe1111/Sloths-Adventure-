@@ -24,7 +24,7 @@ import {
 } from './wayside.ts';
 import { DOT_LINES } from './dotLinesData.ts';
 import { swapLine } from './dotLines.ts';
-import { FADE_K, GuideQueue, TIPS_GAP_MS } from './dotGuide.ts';
+import { FADE_K, GuideQueue, TIPS_GAP_MS, type GuideLine } from './dotGuide.ts';
 import { lessonDotLine } from './lessons.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { layDirect } from './direct/lay.ts';
@@ -103,8 +103,8 @@ test('the lines know which stage they are in: flowers, cages, sneaking', () => {
   assert.match(stageLine(1, 2)!.text, /petals/);
   assert.match(stageLine(1, 7)!.text, /bush/, '1-7 is A Very Good Bush');
   assert.match(stageLine(2, 3)!.text, /cage/, '2-3 is a rescue');
-  // (5-5 is the golden orchid posts now, direct/level55.ts: nobody caught in silk, and its own lines are the level's)
-  assert.ok(!stageLine(5, 5) || !/silk|threads/.test(stageLine(5, 5)!.text), '5-5 has no silk any more');
+  // (5-5 is the golden orchid posts and the teapots now, direct/level55.ts: nobody caught in silk)
+  assert.match(stageLine(5, 5)!.text, /teapot/, '5-5 rides the teapots\' steam');
   // (3-7 is the hidden door now, direct/level37.ts: its wayside line is the hum's, DIRECT-37; the bell line went with the old relic hunt)
   assert.match(stageLine(3, 7)!.text, /humming/, '3-7 is the hidden door: the hum past the dead end');
   assert.equal(hurtLine(6, 3)!.who, 'Dot');
@@ -185,6 +185,39 @@ test('a fall is answered a beat later, once, and before the scripted line', () =
   assert.equal(dueLine({ ...late, hurtAgoMs: HURT_DELAY_MS, shownH: true })?.flag, 'L');
   assert.equal(dueLine({ ...late, hurtAgoMs: HURT_DELAY_MS, shownH: true, shownL: true }), null);
   assert.equal(dueLine({ ...late, hurtAgoMs: HURT_WINDOW_MS + 1, shownL: true }), null, 'old news is dropped');
+});
+
+test('a line about a hurt waits till he stands: not in the air, nor in the water; still news, it comes as he is up; too late, it is dropped, and is not used up', () => {
+  const at = Object.keys(WAYSIDE).map(Number).flatMap((w) => Object.keys(WAYSIDE[w].stages).map((m) => ({ w, m: Number(m) }))).find(({ w, m }) => !!hurtLine(w, m))!;
+  const p = { world: at.w, mini: at.m, ratio: 0, playedMs: 1000, shownL: true, shownH: false };
+  assert.equal(dueLine({ ...p, hurtAgoMs: HURT_DELAY_MS + 500, offFeet: true }), null);
+  assert.equal(dueLine({ ...p, hurtAgoMs: HURT_WINDOW_MS - 1, offFeet: false })?.flag, 'H');
+  assert.equal(dueLine({ ...p, hurtAgoMs: HURT_WINDOW_MS + 1, offFeet: false }), null);
+  // (and one that waits in the queue behind another card does not come up over his jump)
+  const q = new GuideQueue(), up = () => q.cur?.line.key ?? null, env = (offFeet: boolean) => ({ danger: false, moveCount: () => 0, offFeet });
+  q.push({ key: 'story:H', text: 'Ouch.', kind: 'story', who: 'Pokey', source: 'story', ...wayCard('H') }, 0);
+  for (let t = 0; t < 4000; t += 33) q.tick(t, env(true));
+  assert.equal(up(), null, 'off his feet');
+  for (let t = 4000; t < 6000; t += 33) q.tick(t, env(false));
+  assert.equal(up(), 'story:H', 'on his feet');
+  // (every line about a hurt, and no other wayside card)
+  for (const f of ['H', 'I', 'J', 'K', 'M', 'N', 'P'] as const) assert.equal(wayCard(f).stands, true, f);
+  for (const f of ['L', 'F'] as const) assert.equal(wayCard(f).stands, undefined, f);
+});
+
+test('held till he stands, talk falls away and A LESSON NEVER: it is there however long he hangs, and comes as he is up', () => {
+  const env = (offFeet: boolean) => ({ danger: false, moveCount: () => 0, offFeet });
+  const after = (l: Partial<GuideLine>, secs: number) => {
+    const q = new GuideQueue(), up = () => q.cur?.line.key ?? null;
+    let t = 0;
+    q.push({ key: 'k', text: 'Hold on with both.', kind: 'story', who: 'Pokey', source: 'story', stands: true, waitMs: 9000, ...l } as GuideLine, 0);
+    for (; t < secs * 1000; t += 33) { q.tick(t, env(true)); assert.equal(up(), null, 'not off his feet'); }
+    for (const end = t + 4000; t < end; t += 33) { q.tick(t, env(false)); if (up()) return up(); }
+    return null;
+  };
+  assert.equal(after({}, 6), 'k', 'talk, inside its time');
+  assert.equal(after({}, 20), null, 'talk, too late');
+  for (const l of [{ kind: 'teach' }, { source: 'lesson' }, { stageTeach: true }, { kind: 'must' }] as Array<Partial<GuideLine>>) assert.equal(after(l, 40), 'k', JSON.stringify(l));
 });
 
 test('the same stage always says the same thing', () => {
@@ -325,7 +358,7 @@ test('World 5 after a fall: the lead\'s three lines, each once a stage, never tw
     }
     assert.deepEqual(said.sort(), [...WORDS, ...things.map((t) => LAID[t])].sort(), `5-${mini} ${things.join(' and ')}`);
   }
-  assert.deepEqual([laidThings({ web: {} }), laidThings({ feast: {} }), laidThings({ cakes: [1], cocoons: [1] }), laidThings({ cakes: [], sheets: [] }), laidThings(undefined)], [['web'], ['cake'], ['web', 'cake'], [], []]);
+  assert.deepEqual([laidThings({ web: {} }), laidThings({ feast: {} }), laidThings({ web: {}, feast: {} }), laidThings({}), laidThings(undefined)], [['web'], ['cake'], ['web', 'cake'], [], []]);
   // (the other worlds are as they were: one a stage)
   for (let w = 1; w <= 10; w++) if (w !== 5) for (let m = 1; m <= 9; m++) assert.equal(hurtLines(w, m).length, 1);
 });
@@ -358,11 +391,11 @@ test('World 5\'s first bounce is a flower, and its lesson says so; every other w
 
 // ── the lead, 12-22, from 5-6: he was hit by hot tea and Dot spoke of webs and cake, in a level with neither ──
 /** what a World 5 line may name, and the pieces that make it true in a level */
-type W5Of = { vines: Array<{ silk?: boolean }>; proto?: { hints?: Array<{ text: string }>; w5?: Record<string, unknown> & { feast?: { cakes?: unknown[]; bridges?: unknown[] }; rude?: { pourers?: unknown[]; cuppers?: unknown[] } } } };
+type W5Of = { vines: Array<{ silk?: boolean }>; dare?: { steams?: unknown[] }; proto?: { hints?: Array<{ text: string }>; w5?: Record<string, unknown> & { feast?: { cakes?: unknown[]; bridges?: unknown[] }; rude?: { pourers?: unknown[]; cuppers?: unknown[] } } } };
 const THINGS: ReadonlyArray<[name: string, words: RegExp, laid: (s: W5Of, w: NonNullable<NonNullable<W5Of['proto']>['w5']>) => boolean]> = [
   ['a web', /\b(webs?|silk)\b/i, (s, w) => !!(w.web || w.sheets || w.cocoons || w.threads) || s.vines.some((v) => v.silk)],
   ['cake', /\bcakes?\b/i, (_s, w) => !!(w.cakes || w.feast)],
-  ['tea', /\b(tea|teapots?|hot)\b/i, (_s, w) => !!(w.rude || w.pots || w.butlers || w.tables || w.trolleys)],
+  ['tea', /\b(tea|teapots?|hot)\b/i, (s, w) => !!(w.rude || w.pots || w.butlers || w.tables || w.trolleys || s.dare?.steams?.length)], // (5-5's steam pots are teapots)
   ['a humming thread', /\bthreads?\b.*\bhums?\b/i, (_s, w) => !!w.threads],
   ['a bridge', /\bbridges?\b/i, (_s, w) => !!w.feast?.bridges?.length],
   ['a chair', /\bchairs?\b/i, (_s, w) => !!(w.chairs || w.followers || w.dining || w.tables)],

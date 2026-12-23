@@ -1,0 +1,155 @@
+# ENG-W7DIG: carved pictures that play: the three digs and the two crossings (12-23)
+
+Branch t-eng-w7face, base 967e46e5, and since 88f121346 World 6's base too (t-eng-w6lights 76bcbeefd merged in). The lead has played the first two digs
+and both crossings and accepted them; Matt has the first two digs and the first crossing on private pages. **What Matt thinks is not known yet.** CHECKED = I ran it or looked at it.
+
+**Play it:** `python3 tools/testlink/build.py --toy dig`, then serve `tools/testlink/dist-toy-dig/` (74 files, 20 MB). Built only, not put anywhere.
+A page that opens on the crossing, for Matt: `--toy dig --first cross`, in `dist-toy-dig-cross/`: the feet, then straight on to
+the water. Matt's is built at 7062a1498.
+Walk to the big carving, stand still, and he is in. Thumb anywhere. The "•••" chip holds the pictures, stone or fireflies, sound, and the plays written down.
+
+## Worst first
+1. **Whether any of it is fun is unknown.** Practice hands say it can be done, not that anybody wants to.
+2. **Sideways he still can't see the foot of a deep shaft:** nearly four rows, a shaft can be seven. So nothing down there can hurt: a level that lays anything in the hole
+   but things to pick up is refused, a leap he couldn't see to its end costs nothing, and walking off a deep edge he turns and holds his own wall.
+3. **Nobody has played this last version by a real finger.** DIRECT-52 played bdf553392 by touch and its three faults are mended here; the tests play them on the engine.
+4. **"A lot goes" is mostly what he can ride down, not what drops by itself:** a typical first dig by a practice hand opens 2 of 9 bays, and leaves 6 cracked bays and
+   3 cracked floors between his tunnels (none between tunnels in 3 of 60; in 12 of 60 for the child's hand).
+5. **Sideways he is small** while the view is drawn back for that first look.
+6. **Dig 2 no longer catches a careful player much** (ordinary hand 0.03 times a play): those under a held stone let him be now. A child's hand 1.2 times.
+7. **The hearts and the picture have not been seen together** sideways, where they should sit beside it.
+8. **Not in:** a tap as a tickle, the giants looking away while he sits in the eleventh chair, level bots that can play a picture, anything for World 8's list.
+
+## He digs, and it falls (7-6; joined with ENG-W6LIGHTS's hall, 2:00 PM)
+The carving hangs over the sill of the hall. Done, it stays up. **It falls in the carving** (the lead's choice at 2:21 PM, DIRECT-52's idea; my pulled-back view is gone):
+at the size he dug it, all dark round it, his lines crack, shaft after shaft drops out in his order and leaves his white shape, and the way out lights yellow. He is rubbed
+out by the face and drawn again on the top line beside his first shaft; the view goes in there, the little shaft grows till it is the big one, square on bay, and
+the picture opens on him. The last of that shaft still goes down beside him.
+- **From his last square to his thumb:** 3.0 s the first time since the game was opened, 2.0 s after; Easy 4.5 and 3.0. No thumb makes it shorter.
+- He stands 100 px from that edge, on a bay that never cracks. A thumb that came down while it fell stops him at the edge; pressed anew, or a jump, he goes over.
+- The hole is dark and darker going down; his landing is in view (see 2 above); the slabs carry their piece of his tunnel.
+- **What fell lies at the foot of his great rooms**, three bays wide and four rows high and up, as a heap to climb: more dug, more steps. In 60 first digs 16 have one (the child's hand 34).
+  Each stone lies there only if no road is lost by it. Light falls down each shaft and lies on the landing. `fall-dig-all-upright.jpg`.
+- **Floors between two of his tunnels crack too** and he rides the slab down, for nothing: on in digs 1 and 2, off in 3 (`falls.cracks`). In 600 digs no mix of them gone lost him his road.
+- **Dig 3's hall has its petals and heart**, and the picture's top line shows them: hollowed under, a petal shivers over the hole and goes down with the rest, once.
+
+Sheets, a still each fifth of a second from 0.4 s after his last square, from the page: `fall-dig-upright.jpg`, `fall-dig-sideways.jpg`, the same for `dig-second` and `dig-deep`.
+The picture hands its squares to every piece on the stage (`PieceHost.handOut`, `StagePiece.takeSquares`).
+CHECKED on the engine (`src/game/digFalls.test.ts`), all three digs played by a hand, Normal and Easy: every square he hollowed is air, every other rock; it falls
+without a step from him; a road out of every dig tried; out by thumb at all three doors; not one frame without his picture; left unfinished, the hall stands. ENG-W6LIGHTS's walker (`tools/inspect/dugCarved.ts`) does each hall by the phone's own touch, there and back and out
+with every cracked floor gone.
+
+## What DIRECT-52 met by touch, and what was done
+| Met | Now |
+|---|---|
+| Dig 1's face does not answer | pushed at, from any side, it opens an eye at whoever is still up (`answers.jpg`) |
+| Caught in the last tenth, with three under the stone | those under a stone he held stop, draw in under it and look up; they can't touch him |
+| Walks off his own edge after the fall | see above |
+| Let go late, he slides on from under the stone | a lift up to 0.4 of a square late takes him back under it; a flick aside still takes him out |
+| Mercy takes the first on the list | the one that caught him stays away |
+| Not let in at the carving's left edge | the whole frame lets him in |
+| Down on a stone: no answer | it shrugs, with a sound |
+| **Let in at the carving's left edge, he digs it, wins, and the hall never falls** | it falls because he is done, wherever he stood |
+| The first step off his edge costs a heart | off a drop of three rows and more he turns and holds his own wall |
+| He falls through the floor he should ride | he rides the slab till it lands, then it breaks up |
+| At a wall's lower corner steering toward the tunnel does nothing | it takes him round, as thumb down does |
+
+| Practice hands, 150 plays, before / after | ordinary: caught, typical | child: caught, typical |
+|---|---|---|
+| Dig 1 | 0.29 / 0.09, 20 / 18 s | 1.43 / 0.80, 34 / 24 s |
+| Dig 2 | 1.36 / 0.03, 17 / 13 s | 2.05 / 1.20, 26 / 19 s |
+| Dig 3, the short way | 0.10 / 0, 8 / 8 s | 0.84 / 0.05, 11 / 9 s |
+
+## The crossing (7-3, first carving), SCOUT-W7's page square by square
+He carries one small animal at a time under four rows of giants' feet into five chairs. Feet go by whole squares; the shadow falls 0.5 s before
+the foot (Easy 0.75, everybody a quarter slower). One slide of the thumb is one square; held, he goes on after a rest. Three tries for each animal
+(ruled by the lead, 1:36 PM): three dots over the little one on his back, whole again with the next. The third chip with the same one: out of the wall.
+
+| Practice hands, 200 plays | sure | ordinary | child | child, Easy |
+|---|---|---|---|---|
+| typical play | 25 s | 34 s | 50 s | 44 s |
+| chips a play | 0.0 | 0.6 | 2.4 | 0.4 |
+| put out by a third chip, a play | 0 | 0.01 | 0.22 | 0 |
+
+**The lead's three notes (1:19 PM), in:** the last row before the chairs is a quarter faster, and from the third chair on every row is a tenth faster
+again (that cost a child's hand 0.3 chips more, nearly all at the fifth chair). The next one waiting stretches both arms up to him, and all of them watch
+him. And the flick: timed inside the page (`tools/testlink/flicktime.mjs`), finger down to the hop is 30 to 57 ms in the middle, slowest 68. It was 37 to 90;
+the 226 ms the lead saw was mostly the finger script's own slowness. A plain flick is now believed at 12 px. One flick is kept in hand while he hops.
+
+The scout's model said 25, 32 and 42 s and 0, 0.3 and 1.4 chips. Left to right costs no more than nearest first. By a finger on the real page: all five,
+both ways up, 0 to 2 chips in seven of eight plays; in the eighth the third chip put him out with four chairs filled, as it should.
+**It hands back the chairs in the order he filled them** (`squares`, the same list the digs hand back). ENG-W6MUD has the shape.
+**Mine, not the scout's:** a foot that is standing there only blocks him. It is a chip only when it comes down on him.
+
+## The crossing over the water (7-3, second carving), SCOUT-W7's page square by square
+Two rows of giants, a bank, then slabs of four, slabs of three and turtles in pairs. They carry him a square on their beat, with a ripple first. A turtle he stands
+on for 2.4 s goes under with its pair. A chip puts him back on the last bank he stood on. He stands still on a bank for 1.2 s and the giants before him stop,
+once a row for each animal. The corner chair keeps its back to him till the other four are filled. The eleventh chair is only a chair: he sits, everything
+stands still, he hops out.
+
+| Practice hands, 200 plays | sure | ordinary | child | child, Easy |
+|---|---|---|---|---|
+| typical play | 41 s | 53 s | 81 s | 77 s |
+| chips a play (at the tenth chair) | 0.6 (0.5) | 1.9 (0.8) | 5.2 (2.7) | 2.5 (1.1) |
+| put out by a third chip, a play | 0.07 | 0.14 | 0.69 | 0.23 |
+
+**Both crossings together: a child is put out 0.91 times.** The lead's aim is about one heart. (Counting three chips a carving it was 1.9.) No carving takes a
+heart yet: that belongs with the level.
+
+The scout's model said 56, 80 and 91 s and 0.2, 1.8 and 3.7 chips. Six child plays of 200 were not done in four minutes; given ten, 25 of 25 were.
+By a finger on the real page: all five, both ways up, 0 or 1 chips when it was done; one earlier play was put out once.
+
+## The three digs, all SCOUT-W7's
+| Practice hands, 150 plays | sure | ordinary | child |
+|---|---|---|---|
+| first: both beasts under a stone | 150 | 147 | 94 |
+| first: typical play | 17 s | 23 s | 38 s |
+| second: typical play | 12 s | 20 s | 27 s |
+
+- A beast always takes the shortest road he has dug. Before, it could not turn back on itself: that was the lead's "second beast" walking away.
+- Second: held about a second, the stone takes both of the pair at any thumb speed; let go at once, neither. A finger on the page settles all three.
+- Third, the lock: every hand finishes it in every way of playing, 1,350 of 1,350 (table below). A finger on the page: the lock down on both who followed him
+  in, up through where it was, the face awake, both ways up, never caught.
+
+| The lock, 150 plays each, yawn 1.5 s | sure | ordinary | child |
+|---|---|---|---|
+| short, straight to the lock: typical play, times caught | 7 s, 0 | 8 s, 0.1 | 11 s, 0.8 |
+| neat, a stone on each sleeper first | 13 s, 0.3 | 14 s, 0.5 | 21 s, 1.4 |
+| greedy, every seed first | 15 s, 0 | 13 s, 0.2 | 21 s, 1.2 |
+
+These hands know the picture; a person has to find it. The greedy ones get 4.7 to 5 of the 5 seeds. **The yawn hardly matters to them:** at 1 s a child is caught 1.0, 1.7
+and 1.2 times, about the same; at 0.5 s everybody is, 1 to 2 times. So the page's 1 s would do too, though a thumb that never reacts fails at 1.
+
+- A stone he comes up to from below falls 0.5 s after he steps out; one he only runs across under, 1.2 s.
+- Caught, the beasts go home and yawn. Only a new push from the edge leaves. A picture is never won while he is rubbed out.
+
+## The thumb
+CHECKED with a real touch on the built page: a corner without lifting takes about 0.14 s from the start of the bend till he goes that way, slowest 0.27 s
+on a busy machine. It answers. Whether it feels good only a hand can say.
+
+## The frame
+One 9 by 9 board both ways up; turned mid-dig on the page, nothing restarts. The hall he stands in lies round it, dimmed; upright he stands whole under it. He may leave and come back to a picture as he left it, and one step away is
+enough for the wall to take him again. A level's row names the rule and the material. Two rules are in (dig, cross), five pictures and Easy's two.
+One switch by which a mode owns both thumbs: `InputEngine.takeThumbs(reader)` (src/game/thumbs.ts). With no owner the touch layer is as it was.
+
+## Checks
+- `pictureDig.test.ts` 27 pass, `pictureCross.test.ts` 14, `digFalls.test.ts` 14, ENG-W6LIGHTS's `dugHall.test.ts` 14 and `chairWall.test.ts` 10.
+- Planted faults: 61 in the pictures and 7 in the join, before; since then 43 in the fall, the cracks, the law, the heap and DIRECT-52's list. Six were green because my tests had holes, closed
+  and seen red; two change nothing anybody could see.
+- **The lock: 100 of 100 stages unchanged**, on 86afd5cc8 with World 6's base in (against 967e46e5's); since then the pictures' own files, the hall's, and the check in lay.ts changed: it runs once more at the end.
+- **The game build and its size check pass** on 86afd5cc8. tsc and generalitycheck clean. `dugCarved.ts`, 90 halls dug and walked: 0 red.
+- The drawing check has NOT been run since the merge.
+- The wide tests (1,186 files) are running on f272bbfcc as this is written. An earlier run, on f76bfaaf9, before this fall: over 3,200 passed, 1 failed, stopped before its end when the code moved on.
+  The one, artUse (World 5 pictures nobody draws), is red on World 6's own base too, and waits for Matt.
+Before the merge:
+- The lock: 100 of 100 stages unchanged (on 8a95b4269; since then only the pictures' own files, their wall piece, src/game/thumbs.ts, the toy and tests changed).
+- The drawing check: PASS (on a65561712, before the crossings; no level has a carving, so it does not measure one).
+- The wider files, on 86ff92f05: 2,416 pass, 1 fail (LINK-ROOM, red before I started). 
+- tsc and generalitycheck clean. The game build and its size check passed on 2d175afcf.
+
+## Time
+11:56 AM to 3:05 PM ET. Cost is not something I can see from here.
+
+Pictures: `first-stone-upright.jpg`, `first-fireflies-upright.jpg`, `first-stone-sideways.jpg`, `second-upright.jpg`, `second-sideways.jpg`,
+`crossing-upright.jpg`, `crossing-sideways.jpg`, `water-upright.jpg`, `water-sideways.jpg`, `third-upright.jpg`,
+`third-sideways.jpg`, `hall-round-it.jpg`, the six `fall-*.jpg`, `answers.jpg`.

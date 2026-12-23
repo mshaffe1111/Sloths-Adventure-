@@ -817,7 +817,7 @@ function drawDot(ctx: CanvasRenderingContext2D, a: SceneActor, w: number, h: num
 const SOLDIER_H = 270;
 /** one of the General's soldiers: his painted clip (idle loops back and forth, a turn plays once and holds), feet on the ground line */
 function drawSoldierActor(ctx: CanvasRenderingContext2D, a: SceneActor, w: number, h: number, t: number, ground: number, scroll: number) {
-  if (!SOLDIER_CLIPS.ready()) return;
+  if (!SOLDIER_CLIPS.whole()) return;
   const clip = a.clip ?? 'idle_a';
   const seq = SOLDIER_SEQ[clip] ?? SOLDIER_SEQ.idle_a;
   const first = SOLDIER_ANIM[seq[0]];
@@ -874,7 +874,7 @@ function drawFlickerActor(ctx: CanvasRenderingContext2D, a: SceneActor, w: numbe
   ctx.save();
   ctx.globalAlpha *= 0.82 + 0.18 * lit;
   let drew = false;
-  if (FLICKER_CLIPS.ready()) {
+  if (FLICKER_CLIPS.whole()) {
     ctx.translate(x, y);
     // (his clips face right: mirrored to face left)
     ctx.scale(face, 1);

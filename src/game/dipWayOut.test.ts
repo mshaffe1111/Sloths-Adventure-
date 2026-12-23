@@ -3,6 +3,7 @@
  * posts' high banks went with its hand build, BUILD-23 11-20: the designed 2-3 has no high bank behind its post.) 5-8: no spot of the floor under its first stairs more than 300 px from a
  * way back up (a stair one jump up, or a climb trunk standing on the floor).
  */
+import './headlessDom.ts'; // (first: without a page the level list hands out stages nobody plays)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import type { GeneratedStage } from './stageGenerator.ts';

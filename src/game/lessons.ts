@@ -622,9 +622,11 @@ export const LESSON_DOT: Record<LessonId, { ids: string[]; topic: TopicId; pad?:
 
 /** the look the stage draws a lesson's thing in, where that look names its own tip (a line id): set by the engine for the stage
  *  (spire/spireArt.ts LEDGE_LOOK on a turning spire), read when the lesson's line is made. Unset: the lesson's own lines */
-const lookTips = new Map<LessonId, string>();
-export function setLessonLookTip(id: LessonId, tip: string | null): void {
-  if (tip) lookTips.set(id, tip);
+/** (`pad`, `keys`: its first line's words there, where the lesson has its own; what the lesson says after its first line stays) */
+export interface LookTip { tip: string; pad?: string; keys?: string }
+const lookTips = new Map<LessonId, LookTip>();
+export function setLessonLookTip(id: LessonId, tip: LookTip | string | null): void {
+  if (tip) lookTips.set(id, typeof tip === 'string' ? { tip } : tip);
   else lookTips.delete(id);
 }
 
@@ -635,7 +637,7 @@ function lessonStep(lesson: LessonId, ids: string[], i: number, mode: InputMode)
   if (!l || !l.text) return i + 1 < ids.length ? lessonStep(lesson, ids, i + 1, mode) : undefined;
   const topic = targetTopic(l.target) ?? d.topic;
   // (the first line of a lesson on a pad or keyboard: its own words, and nothing after it; the approved lines name touch gestures)
-  const own = mode === 'pad' ? d.pad : mode === 'keys' ? d.keys : undefined;
+  const look = lookTips.get(lesson), own = mode === 'pad' ? look?.pad ?? d.pad : mode === 'keys' ? look?.keys ?? d.keys : undefined;
   const move = l.kind === 'move' ? (/\.leap$/.test(l.id) ? 'leap' : gestureMove(l.gesture, topic)) : undefined;
   return {
     key: `lesson:${lesson}:${i}`,
@@ -675,7 +677,7 @@ export function lessonDotLine(id: LessonId, mode: InputMode = lessonInputMode(),
     if (own && l) return { ...l, text: own, next: undefined };
   }
   const tip = lookTips.get(id);
-  return lessonStep(id, tip ? [tip] : d.inWorld?.[world] ?? d.ids, 0, mode);
+  return lessonStep(id, tip ? [tip.tip, ...d.ids.slice(1)] : d.inWorld?.[world] ?? d.ids, 0, mode);
 }
 
 /**

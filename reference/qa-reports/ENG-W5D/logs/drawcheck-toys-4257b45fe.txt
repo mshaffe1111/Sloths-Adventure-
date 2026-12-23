@@ -1,0 +1,130 @@
+draw check: 5-65, 5-66, 5-67, 5-68, 5-69, 5-96 at q0, upright and sideways, 4 spots each
+[land 20:02:27] 5-65 land 41s 4 spots, 32 counted frames, 91 sites 
+[port 20:02:28] 5-65 port 41s 4 spots, 32 counted frames, 89 sites 
+[land 20:03:03] 5-66 land 37s 4 spots, 34 counted frames, 65 sites 
+[port 20:03:05] 5-66 port 37s 4 spots, 32 counted frames, 62 sites 
+[land 20:03:39] 5-67 land 36s 4 spots, 32 counted frames, 63 sites 
+[port 20:03:43] 5-67 port 39s 4 spots, 32 counted frames, 63 sites 
+[land 20:04:14] 5-68 land 35s 4 spots, 33 counted frames, 64 sites 
+[port 20:04:20] 5-68 port 37s 4 spots, 32 counted frames, 66 sites 
+[land 20:04:50] 5-69 land 35s 4 spots, 33 counted frames, 75 sites 
+[port 20:04:57] 5-69 port 37s 4 spots, 32 counted frames, 72 sites 
+[land 20:05:23] 5-96 land 34s 4 spots, 31 counted frames, 68 sites 
+[port 20:05:32] 5-96 port 36s 4 spots, 34 counted frames, 63 sites 
+
+✓ 5-65 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 3.54 (limit 7.5)
+    drawImageCalls 44.00 (limit 400)
+    fillStrokeCalls 370.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 5-66 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.48 (limit 7.5)
+    drawImageCalls 38.00 (limit 400)
+    fillStrokeCalls 4.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 5-67 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.66 (limit 7.5)
+    drawImageCalls 34.00 (limit 400)
+    fillStrokeCalls 4.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 5-68 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.24 (limit 7.5)
+    drawImageCalls 33.00 (limit 400)
+    fillStrokeCalls 4.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 5-69 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.97 (limit 7.5)
+    drawImageCalls 35.00 (limit 400)
+    fillStrokeCalls 4.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 5-96 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.66 (limit 7.5)
+    drawImageCalls 31.00 (limit 400)
+    fillStrokeCalls 4.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 5-65 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.24 (limit 7.5)
+    drawImageCalls 59.00 (limit 400)
+    fillStrokeCalls 552.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 6.00 (limit 32)
+  note shrunkOver2_5x 6.00 at spot 3 (x 2780) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 3.00/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.75/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+✓ 5-66 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.97 (limit 7.5)
+    drawImageCalls 47.00 (limit 400)
+    fillStrokeCalls 4.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 5-67 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.12 (limit 7.5)
+    drawImageCalls 49.00 (limit 400)
+    fillStrokeCalls 4.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 5-68 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.85 (limit 7.5)
+    drawImageCalls 45.00 (limit 400)
+    fillStrokeCalls 4.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 5-69 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.45 (limit 7.5)
+    drawImageCalls 53.00 (limit 400)
+    fillStrokeCalls 4.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 5-96 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.14 (limit 7.5)
+    drawImageCalls 44.00 (limit 400)
+    fillStrokeCalls 4.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+
+played 12 of 12 asked (scenario x orientation)
+
+PASS (255 s; raw results in /tmp/drawcheck-FWIu5U)
+EXIT 0
