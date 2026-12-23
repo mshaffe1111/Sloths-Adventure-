@@ -1,6 +1,6 @@
 /** READ-2: did he take the camp's note, and did Dot refuse the ribbon, on 5-7? npx tsx camp.ts <kid|child> <normal|easy> <seeds> */
 const [bot, setting, seeds] = process.argv.slice(2);
-const ft = await import('../../../tools/inspect/firsttimer.ts');
+const ft = await import('../../../../tools/inspect/firsttimer.ts');
 const W = { kid: { ...ft.FT_KID, setting }, child: setting === 'easy' ? ft.FT_CHILD_EASY : ft.FT_CHILD }[bot as 'kid' | 'child'] as typeof ft.FT_KID;
 for (const s of seeds.split(',').map(Number)) {
   let camp = '?', refused = false, trolleyRoad = false;

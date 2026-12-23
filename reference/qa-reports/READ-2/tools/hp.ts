@@ -1,7 +1,7 @@
 /** READ-2: every heart he loses, however it goes (hp and lives frame by frame), beside what the bot's own `harms` list says.
  *  npx tsx hp.ts <stage> <kid|child> <normal|easy> <seeds> */
 const [stage, bot, setting, seeds] = process.argv.slice(2);
-const ft = await import('../../../tools/inspect/firsttimer.ts');
+const ft = await import('../../../../tools/inspect/firsttimer.ts');
 const W = { kid: { ...ft.FT_KID, setting }, child: setting === 'easy' ? ft.FT_CHILD_EASY : ft.FT_CHILD }[bot as 'kid' | 'child'] as typeof ft.FT_KID;
 for (const s of seeds.split(',').map(Number)) {
   let hp = -1, lives = -1; const lost: string[] = [];
