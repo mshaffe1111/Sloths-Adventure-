@@ -1,0 +1,18 @@
+6-9 at 018ea04858b0f99adb0dd631b2b00e584790ebdf, beat 8b THE LETTING GO (claw x 25,808 to 26,108 onto x 26,138 to 26,378, 140 lower, gray under it), written 5:36 PM ET. The rest of the road: 6-9-bcb5be235.txt.
+THE LEVEL, one who knows it, Normal, tries a run, all hearts, sure / ordinary / child: 0.1 / 0.85 / 3.2 (it was 0.1 / 0.3 / 2.4; the letting go adds 0 / 0.54 / 0.75).
+Of 200 goes 116 steer only after they have let go: of those the ordinary hand misses 60 in 100, the child 74, the sure hand none; whoever steers as he lets go never misses.
+Normal:
+drop c117:c119 sure      misses   0 in 100 (fell 0, low 0); 3.8 s {}
+drop c117:c119 ordinary  misses  35 in 100 (fell 70, low 0); 3.9 s {"fell, steered late":70}
+drop c117:c119 child     misses  43 in 100 (fell 86, low 0); 4.0 s {"fell, steered late":86}
+Easy:
+drop c117:c119 sure      misses   0 in 100 (fell 0, low 0); 3.8 s {}
+drop c117:c119 ordinary  misses   0 in 100 (fell 0, low 0); 3.8 s {}
+drop c117:c119 child     misses   0 in 100 (fell 0, low 0); 4.0 s {}
+round the lower root's end to the next floor; onto the first root:
+round c119:f121 sure      misses   0 in 100 (fell 0, low 0); 3.3 s {}
+round c119:f121 ordinary  misses   0 in 100 (fell 0, low 0); 3.5 s {}
+round c119:f121 child     misses   0 in 100 (fell 0, low 0); 3.6 s {}
+glide f115:c117 child     misses   0 in 100 (fell 0, low 0); 1.2 s {}
+the steps before it and after it, on foot: 0 / 0 / 0
+BOTS, own thumb, touch, every bot, seeds 1 to 12: Normal 60 of 60 home unhelped, Easy 47 of 48, one helped at x 5,500; nothing lost in beat 8b.

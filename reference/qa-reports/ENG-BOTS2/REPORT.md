@@ -1,4 +1,4 @@
-# ENG-BOTS2, 12-23: WORLD 6 IN ONE LOOK, Normal, tries one run costs a player who KNOWS the level (last change 5:31 PM ET)
+# ENG-BOTS2, 12-23: WORLD 6 IN ONE LOOK, Normal, tries one run costs a player who KNOWS the level (last change 5:36 PM ET)
 
 What it costs him to learn a new rule the first time comes on top; no tool here knows that. sure / ordinary / child. Tables: `whole-levels/`. READ AS ROUGH: every habit of the hand is a guess.
 
@@ -12,7 +12,7 @@ What it costs him to learn a new rule the first time comes on top; no tool here 
 | 6-6 | e7cfd4dcd | 0.9 / 0.6 / 2.4 | nearly all | 1, 2 to 3 | the circle that goes with him: 0.35 / 0.5 / 1.4 tries |
 | 6-7 | 385789b73, THE CRUX ONLY | 0.02 / 0.1 / 0.4 | all | 1.5 to 2, 3 to 4: FAR UNDER | the leap to the first liana, x 7,550: 0 / 0 / 20 |
 | 6-8 | 1cd10dd0f | 0.5 / 2.3 / 3.7 | 0.1 / 0.3 / 0.9 | 0.5, 1.5 to 2, 4 | letting go of a blunt root, three times: 0 to 10 / 35 to 39 / 43 to 47, strolls |
-| 6-9 | bcb5be235 | 0.1 / 0.3 / 2.4 (about 1.2 / 1.7 / 2.0 more for one who does not look) | all | 0.5, 2.9 | its four leaps, each 0 / 2 to 4 / 31 to 34 |
+| 6-9 | 018ea0485 | 0.1 / 0.85 / 3.2 (about 1.2 / 1.7 / 2.0 more for one who does not look) | all | 0.5, 2.9 | the letting go, x 26,108: 0 / 35 / 43; its four leaps, each 0 / 2 to 4 / 31 to 34 |
 
 THE TOOLS, all but the first CANDIDATES on this branch only:
 - `hand-1.2/`: the shared hand, leaps; a fall into gray water is a fall. World 6's builders have it.
