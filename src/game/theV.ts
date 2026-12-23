@@ -8,11 +8,11 @@
  *   hang     hanging still, Pokey's toes tuck up and the spear stops an inch short of them; creeping, it reaches him
  *   light    he never comes into lit water (waterLight.ts): he paces its edge
  *   cross    where the level says he is cross, two spears one after the other (Easy: never)
- * Being had costs what the gray costs. Nothing here is a clock: out of his reach Pokey may stand for ever.
+ * Being had costs what the gray costs; put back, Pokey is left alone till he moves: nobody loses a second heart for standing still. Nothing here is a clock: out of his reach Pokey may stand for ever.
  * A level lays rows (direct/lay.ts Beat.theV). Rules here, the running piece in pieces/theVPiece.ts, pictures in theVArt.ts. No stage id, world number or x.
  */
 import type { OpenWaterRow } from './openWater.ts';
-import { HIM, RINGS, RISERS, type RingsRow, type RingsTimes } from './ringsUp.ts';
+import { HIM, MOVED, RINGS, RISERS, type RingsRow, type RingsTimes } from './ringsUp.ts';
 import type { ClawRoot } from './clawRoot.ts';
 import { HANG_DROP, ROPE_SAG } from './rope.ts';
 import type { Platform, Rope } from './types.ts';
@@ -27,6 +27,8 @@ export const V = {
   at: 24, first: 1.4,
   /** under one who creeps he aims this far ahead (s): the spear takes a moment to rise */
   lead: 0.3,
+  /** had and put back, Pokey is left alone till he has gone this far from there (px), or jumped */
+  moved: MOVED,
   /** the rest between two pokes (s), and where he can see it will not reach */
   pause: { normal: 1.1, easy: 1.9 }, dry: 3.2,
   /** cross: the second spear comes up this long after the first is gone (s) */
@@ -65,6 +67,9 @@ export interface VRow {
   fruit?: ReadonlyArray<{ x: number; up: number; bump?: true }>;
   /** how long one keeps him busy (s, Normal). Unset: V.eat */
   eat?: number;
+  /** Pokey has met him on a level before: he comes to his first poke after V.first, and never waits to be noticed first (V.notice, V.after: a short crossing was over
+   *  before it, 6-9). His rings are as ever */
+  known?: true;
   /** he is cross from here to here: two in a row */
   cross?: readonly [number, number];
   /** somebody else he prods, once Pokey is past `from`: twice (or `times`), and he gives up and goes. A piece that moves says where (TheVPiece.prodAt) */

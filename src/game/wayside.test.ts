@@ -24,7 +24,7 @@ import {
 } from './wayside.ts';
 import { DOT_LINES } from './dotLinesData.ts';
 import { swapLine } from './dotLines.ts';
-import { FADE_K, GuideQueue, TIPS_GAP_MS } from './dotGuide.ts';
+import { FADE_K, GuideQueue, TIPS_GAP_MS, type GuideLine } from './dotGuide.ts';
 import { lessonDotLine } from './lessons.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { layDirect } from './direct/lay.ts';
@@ -185,6 +185,39 @@ test('a fall is answered a beat later, once, and before the scripted line', () =
   assert.equal(dueLine({ ...late, hurtAgoMs: HURT_DELAY_MS, shownH: true })?.flag, 'L');
   assert.equal(dueLine({ ...late, hurtAgoMs: HURT_DELAY_MS, shownH: true, shownL: true }), null);
   assert.equal(dueLine({ ...late, hurtAgoMs: HURT_WINDOW_MS + 1, shownL: true }), null, 'old news is dropped');
+});
+
+test('a line about a hurt waits till he stands: not in the air, nor in the water; still news, it comes as he is up; too late, it is dropped, and is not used up', () => {
+  const at = Object.keys(WAYSIDE).map(Number).flatMap((w) => Object.keys(WAYSIDE[w].stages).map((m) => ({ w, m: Number(m) }))).find(({ w, m }) => !!hurtLine(w, m))!;
+  const p = { world: at.w, mini: at.m, ratio: 0, playedMs: 1000, shownL: true, shownH: false };
+  assert.equal(dueLine({ ...p, hurtAgoMs: HURT_DELAY_MS + 500, offFeet: true }), null);
+  assert.equal(dueLine({ ...p, hurtAgoMs: HURT_WINDOW_MS - 1, offFeet: false })?.flag, 'H');
+  assert.equal(dueLine({ ...p, hurtAgoMs: HURT_WINDOW_MS + 1, offFeet: false }), null);
+  // (and one that waits in the queue behind another card does not come up over his jump)
+  const q = new GuideQueue(), up = () => q.cur?.line.key ?? null, env = (offFeet: boolean) => ({ danger: false, moveCount: () => 0, offFeet });
+  q.push({ key: 'story:H', text: 'Ouch.', kind: 'story', who: 'Pokey', source: 'story', ...wayCard('H') }, 0);
+  for (let t = 0; t < 4000; t += 33) q.tick(t, env(true));
+  assert.equal(up(), null, 'off his feet');
+  for (let t = 4000; t < 6000; t += 33) q.tick(t, env(false));
+  assert.equal(up(), 'story:H', 'on his feet');
+  // (every line about a hurt, and no other wayside card)
+  for (const f of ['H', 'I', 'J', 'K', 'M', 'N', 'P'] as const) assert.equal(wayCard(f).stands, true, f);
+  for (const f of ['L', 'F'] as const) assert.equal(wayCard(f).stands, undefined, f);
+});
+
+test('held till he stands, talk falls away and A LESSON NEVER: it is there however long he hangs, and comes as he is up', () => {
+  const env = (offFeet: boolean) => ({ danger: false, moveCount: () => 0, offFeet });
+  const after = (l: Partial<GuideLine>, secs: number) => {
+    const q = new GuideQueue(), up = () => q.cur?.line.key ?? null;
+    let t = 0;
+    q.push({ key: 'k', text: 'Hold on with both.', kind: 'story', who: 'Pokey', source: 'story', stands: true, waitMs: 9000, ...l } as GuideLine, 0);
+    for (; t < secs * 1000; t += 33) { q.tick(t, env(true)); assert.equal(up(), null, 'not off his feet'); }
+    for (const end = t + 4000; t < end; t += 33) { q.tick(t, env(false)); if (up()) return up(); }
+    return null;
+  };
+  assert.equal(after({}, 6), 'k', 'talk, inside its time');
+  assert.equal(after({}, 20), null, 'talk, too late');
+  for (const l of [{ kind: 'teach' }, { source: 'lesson' }, { stageTeach: true }, { kind: 'must' }] as Array<Partial<GuideLine>>) assert.equal(after(l, 40), 'k', JSON.stringify(l));
 });
 
 test('the same stage always says the same thing', () => {
