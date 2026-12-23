@@ -16,7 +16,8 @@ import { fillTile, groundSheetImage, SOIL_TILE, warmGround } from './groundPaint
 import { drawHungSilk } from './hungSilk.ts';
 import { barkAt } from './w5LightLook.ts';
 import type { LightStop } from './w5LightRow.ts';
-import { type Breath, FOLLOW5, followDir, MOON5, MOON5_STEP, type Moon, type MoonStep, type W5Moon } from './w5Moon.ts';
+import { type Breath, FOLLOW5, followDir, MAY_GO, MOON5, MOON5_STEP, type Moon, type MoonStep, type W5Moon } from './w5Moon.ts';
+import { drawPetal } from './petalSprites.ts';
 
 const LOTUS_URL = new URL('../assets/w2-1115/w2-crown-open.webp', import.meta.url).href;
 let lotus: HTMLImageElement | null = null, lotusReady = false;
@@ -441,6 +442,21 @@ export function poolSlot(w: number, slots = pools): number {
   return i;
 }
 
+/** the loose petal that hops ahead over the steps for one who has waited a whole breath (w5Moon.ts MAY_GO), a soft glow round it so it is seen at night */
+function drawSign(ctx: Ctx, run: W5Moon): void {
+  const g = run.sign;
+  if (!g) return;
+  const n = g.way.length - 1, u = (run.t - g.at) / MAY_GO.hop;
+  const at = (w: number): [number, number] => { const k = Math.min(n - 1, Math.floor(w)), v = w - k, a = g.way[k], b = g.way[k + 1]; return [a.x + (b.x - a.x) * v, a.y + (b.y - a.y) * v - Math.sin(v * Math.PI) * MAY_GO.arc]; };
+  if (u < 0 || u >= n) return;
+  const alpha = Math.min(1, u * 5, (n - u) * 3), [x, y] = at(u);
+  // (three glimmers follow it on its way, so the way itself is seen)
+  for (let k = 3; k > 0; k--) if (u > k * 0.16) { const [tx, ty] = at(u - k * 0.16); put(ctx, 'light', tx, ty, alpha * (0.95 - 0.22 * k), 0.17 - 0.03 * k); }
+  put(ctx, 'light', x, y, alpha, 0.5);
+  // (never edge on: it rocks as it goes)
+  drawPetal(ctx, 0.17, x, y, 40, 0.5 * Math.sin(u * 4), 0.86 + 0.14 * Math.cos(u * 5), alpha);
+}
+
 /** behind him: the light, the flowers, the steps */
 export function drawMoonBack(ctx: Ctx, run: W5Moon, t: number, view: View, light?: readonly LightStop[]): void {
   warmPosts(ctx, run, light);
@@ -565,6 +581,7 @@ function nearestY(m: Moon, x: number): number {
 
 /** over him: the dark ahead of the great flower's light (he is always in the light: it starts past its edge), and the firefly */
 export function drawMoonFront(ctx: Ctx, run: W5Moon, t: number, view: View, him: { x: number; y: number; facing: number }): void {
+  drawSign(ctx, run);
   run.moons.forEach((m, i) => {
     if (m.follow) {
       const f = run.follow[i]!, dir = followDir(m), last = m.steps[dir > 0 ? m.steps.length - 1 : 0];

@@ -62,6 +62,10 @@ try {
           const M = await import('/src/game/w5GapMist.ts'), G = M.openDrops(S.platforms, M.dropFloor(S)), wide = o === 'up' ? 380 : 900;
           G.forEach((g, i) => { const n = Math.max(1, Math.ceil((g.x1 - g.x0) / wide)); for (let k = 0; k < n; k++) q.push({ n: `drop${String(i + 1).padStart(2, '0')}${n > 1 ? String.fromCharCode(97 + k) : ''}`, x: g.x0 + ((k + 0.5) * (g.x1 - g.x0)) / n, y: Math.min(g.yl, g.yr) }); });
         } else S.collectibles.filter((c) => c.type !== 'exit_totem').forEach((c, i) => q.push({ n: `petal${String(i + 1).padStart(2, '0')}`, x: c.x, y: c.y + 40 }));
+        // (and where there are WORDS: beside every table's card, carving, sign and find; the lead, 12-23: "words lost are worse than a colour moved")
+        const w = S.proto?.w5 ?? {}, words = [...(w.tables ?? []).map((c) => ['card', c.x - 90, c.y]), ...(w.carvings ?? []).map((c) => ['carving', c.x + (c.trunk?.w ?? 0) / 2 + 60, c.trunk?.ground ?? c.y]), ...[...(S.panels ?? []), ...(S.looks ?? [])].map((c) => ['panel', c.x ?? c.x0, c.floor ?? c.y]),
+          ...S.collectibles.filter((c) => !['exit_totem', 'flower', 'petal', 'heart'].includes(c.type)).map((c) => ['find', c.x - 110, c.y])];
+        words.forEach(([k, x, y], i) => q.push({ n: `${k}${String(i + 1).padStart(2, '0')}`, x, y: floor(x, y) }));
         // (the first still of a stage that takes him somewhere would change the rest: in order, left to right)
         window.__hold(S.spawnX, S.spawnY, 240);
         return q.sort((a, b) => a.x - b.x);

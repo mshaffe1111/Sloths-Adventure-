@@ -49,6 +49,15 @@ const SCENES = {
       for (let i = 0; i < 7; i++) { await h.step(1500); await h.shot(`wait-${x}-${i}`); }
     }
   },
+  /** he stands still at a place until the petal shows him he may go, then a still every 0.3 s: AT=x,y ... sign */
+  async sign(h) {
+    for (const at of process.env.AT.split(':')) {
+      const [x, y] = at.split(',').map(Number);
+      await h.stand(x, y, 600);
+      for (let i = 0; i < 300 && !(await h.read(() => !!window.__engine().w5.moon.sign)); i++) await h.step(100);
+      for (let i = 0; i < 6; i++) { await h.step(300); await h.shot(`sign-${x}-${i}`); }
+    }
+  },
   /** any stage's moon posts (STAGE=5-9 ... posts): beside the first post of each flower, its bark there */
   async posts(h) {
     const at = await h.read(() => { const e = window.__engine(); return (e.w5?.moon?.moons ?? []).filter((m) => m.steps.length).map((m) => { const q = m.steps[0], f = e.platforms.filter((p) => !p.soft && p.width > 100 && p.type === 'solid' && p.y > q.y - 260 && p.y < q.y + 420).map((p) => ({ x: Math.max(p.x + 40, Math.min(p.x + p.width - 40, q.x - 90)), y: p.y })).sort((a, b) => Math.hypot(a.x - q.x, a.y - q.y) - Math.hypot(b.x - q.x, b.y - q.y))[0]; return { q: [q.x, q.y], f, phase: m.phase }; }); });
