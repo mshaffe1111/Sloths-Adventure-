@@ -74,7 +74,7 @@ function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
   beat('1 follow dot', 0, 1990, {
     floors: [ground(0, 600, 60, false, true), ground(1832, 2050, 70, true)], flags: [at(300, 60), at(1960, 70)], water: [gray(600, 1832, r1)],
     dot: [{ x0: 460, x1: 1990, first: [at(570, 60), ...r1.map(([a, b, u]) => at((a + b) / 2, u)), at(1890, 70)] }],
-    says: [{ x: 230, text: LINES_65.joke, story: 'Dot', passX: 1900 }],
+    says: [{ x: 230, text: LINES_65.joke, story: 'Dot', passX: 1250 }],
     petals: [...arc(600, 666, 60, 20), ...r1.slice(1).flatMap(([a, , u], i) => arc(r1[i][1], a, r1[i][2], u)), ...arc(1742, 1832, 30, 70)],
   });
   // 3 BE STILL: the dock, the sleepy one, and one who is awake
