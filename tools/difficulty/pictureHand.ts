@@ -54,8 +54,8 @@ export function pictureHand(r: RealPlay, who: Who, seed: number, ways: HandWays 
     // (what he dug falls: he stands and looks)
     const h = halls.find((q) => q.holds || (q.mode === 'whole' && W.walls.some((w) => w.done && dugOver(q.hall, w.row))));
     if (h) return {};
-    // (in reach of a carving that is not done: he stands still, and it takes him in. Put out of it, or come out by himself, he takes a step away first)
-    const w = W.walls.find((q) => !q.done && p.grounded && Math.abs(p.y - q.row.floor) < 4 && Math.abs(p.x - q.row.x) < (q.stood === null ? WALL.near - 30 : WALL.near));
+    // (in reach of a carving that is not done: he stands still, and it takes him in. Put out of it, or come out by himself, he goes away first, till it would take him again)
+    const w = W.walls.find((q) => !q.done && p.grounded && Math.abs(p.y - q.row.floor) < 4 && Math.abs(p.x - q.row.x) < (q.stood === null ? WALL.near - 30 : WALL.near + WALL.away));
     if (w) return w.stood === null ? {} : p.x < w.row.x ? { left: true } : { right: true };
     if (!ways.through) return null;
     // (past its right side he is out of it, however he came there)

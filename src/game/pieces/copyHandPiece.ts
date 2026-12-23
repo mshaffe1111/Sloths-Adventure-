@@ -5,6 +5,7 @@
  */
 import { sound } from '../audio.ts';
 import { breathNow } from '../faceStone.ts';
+import { askIdle } from '../heroClips.ts';
 import { COPY, CopyHand, type CopyRow } from '../copyHand.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 
@@ -37,14 +38,22 @@ export class CopyHandPiece implements StagePiece {
   private oof = 0;
   private roll = { vx: 0, up: false };
   private dust: Dust[] = [];
+  /** the hand: where it was, which way its last stroke went, which way it faced and how long it is still turning (s) */
+  private was = 0;
+  private stroke = 0;
+  private faced: 1 | -1 = -1;
+  private turning = 0;
   private seed = 1;
   /** what was done and what came of it, for the play log: [s, what] */
   readonly told: Array<{ t: number; what: string }> = [];
 
+  /** what one stands on in the room besides its floor: whatever low thing lies on it, as long as it is whole */
+  private readonly low: PieceHost['platforms'];
+  private ground(x: number) { return this.low.reduce((a, q) => (!q.broken && x >= q.x && x <= q.x + q.width ? Math.min(a, q.y) : a), this.row.floor); }
+
   constructor(private readonly row: CopyRow, easy: boolean, host: PieceHost) {
-    // (what one stands on in the room: its floor, and whatever low thing lies on it)
-    const low = host.platforms.filter((q) => q.type === 'solid' && !q.broken && q.y > row.floor - 60 && q.y <= row.floor && q.x + q.width > row.x0 && q.x < row.x1).map((q) => ({ x0: q.x, x1: q.x + q.width, y: q.y }));
-    this.it = new CopyHand(row, breathNow(easy), (x) => low.reduce((a, q) => (x >= q.x0 && x <= q.x1 ? Math.min(a, q.y) : a), row.floor), CopyHandPiece.off);
+    this.low = host.platforms.filter((q) => q.type === 'solid' && q.y > row.floor - 60 && q.y < row.floor && q.x + q.width > row.x0 && q.x < row.x1);
+    this.it = new CopyHand(row, breathNow(easy), (x) => this.ground(x), CopyHandPiece.off);
   }
 
   step(dt: number, host: PieceHost) {
@@ -52,13 +61,23 @@ export class CopyHandPiece implements StagePiece {
     this.wide = Math.max(0, this.wide - dt * 0.8);
     this.jolt = Math.max(0, this.jolt - dt * 22);
     this.oof = Math.max(0, this.oof - dt);
+    // (the giant's belly, on the side Pokey is not: he would stand before it)
+    { const { k, lift } = CopyHandPiece.size(host), R = this.row, mid = (R.x0 + R.x1) / 2; it.belly.y = R.floor - 92 * k - lift * 0.45; if (it.hand.act !== 'scratch') it.belly.x = mid + (p.x < mid ? 1 : -1) * 78; }
     for (const e of ev) {
+      if (e.what === 'itches') { askIdle('belly-scratch', host.t); this.told.push({ t: it.t, what: 'he scratches' }); continue; }
+      if (e.what === 'scratches') { sound.playCrumble(); this.told.push({ t: it.t, what: 'the hand scratches' }); continue; }
       if (e.what === 'heard') { this.wide = 1; this.told.push({ t: it.t, what: e.k }); }
       else if (e.what === 'landed') this.lands(e, host);
     }
     // THE BREATH: in, on its clock, till a tenth of a second before the next thing lands; done two things close together, it goes on and never begins over
     const q = it.todo[0];
     if (q && CopyHandPiece.breathes) sound.breathIn(VOICE, 1 - (q.at - it.t) / it.breath, q.at - it.t, 0);
+    // (it scratches: dust comes down out of him at every stroke)
+    if (it.hand.act === 'scratch' && it.hand.k >= 1) { const way = Math.sign(it.hand.x - this.was); if (way && way !== this.stroke) { this.stroke = way; sound.playStep(); for (let k = 0; k < 5; k++) { const s = this.seed++; this.dust.push({ x: it.hand.x + (some(s) - 0.5) * 70, y: it.hand.y + 20 + some(s + 0.3) * 18, vx: way * -30 * some(s + 0.6), vy: 20 + 60 * some(s + 0.8), t: 0.9, r: 2.5 + some(s + 0.2) * 3 }); } } }
+    // (and it turns after him as he turned)
+    if (it.hand.f !== this.faced) { this.faced = it.hand.f; this.turning = 0.2; }
+    this.turning = Math.max(0, this.turning - dt);
+    this.was = it.hand.x;
     // (on his back he goes where he was sent, and his thumb does nothing)
     if (this.limp) {
       if (this.roll.up) { this.roll.up = false; host.toss?.(430, this.roll.vx); p.isDoubleJumping = true; p.somersaultAngle = 0; }
@@ -84,11 +103,23 @@ export class CopyHandPiece implements StagePiece {
     } else puff(6, (k) => ({ x: e.x + e.f * 34, y: e.y - 44, vx: e.f * (40 + 24 * k), vy: -70 + 34 * k, t: 0.5, r: 4 }));
     if (e.hit) {
       const away = p.x < e.x || e.x > R.x1 - 100 ? -1 : 1, to = p.x + away * 110 < R.x0 + 30 ? 1 : p.x + away * 110 > R.x1 - 30 ? -1 : away;
-      this.roll = { vx: to * 200, up: true };
-      this.oof = 1.2;
-      sound.playHitImpact(false);
+      this.tumble(to);
       this.told.push({ t: this.it.t, what: 'Oof!' });
     }
+  }
+  /** on his back, that way: under the hand, or by whatever a fight throws at him (DIRECT-65's wave). It costs nothing, and what he does meanwhile is no doing of his */
+  tumble(way: 1 | -1, vx = 200) {
+    this.it.throws();
+    this.roll = { vx: way * vx, up: true };
+    this.oof = 1.2;
+    sound.playHitImpact(false);
+  }
+  /** WHAT LIES ON THE FLOOR IS WALKED UP ON, not hopped on: low things let him through at their sides, so his feet are set on the one he walks into, and the engine's floors hold him there (DIRECT-65) */
+  rock(host: PieceHost) {
+    const p = host.player, F = this.row.floor;
+    if (p.climbing || p.vy < 0 || p.y <= F - 60 || p.y > F + 12) return;
+    const top = this.ground(p.x);
+    if (p.y > top && top < F) { p.y = top; p.vy = 0; }
   }
   respawn() { sound.cutBreath(); }
   exit() { sound.cutBreath(); }
@@ -97,7 +128,7 @@ export class CopyHandPiece implements StagePiece {
     ctx.save();
     ctx.lineCap = ctx.lineJoin = 'round';
     // (his arm is behind Pokey, and so is the hand while it lies: only what comes down on him is before him)
-    if (layer === 'world') { this.drawHall(ctx, host); this.drawArm(ctx, host); if (this.it.awake <= 0) this.drawHand(ctx); } else { if (this.it.awake > 0) this.drawHand(ctx); this.drawFront(ctx, host); }
+    if (layer === 'world') { this.drawHall(ctx, host); this.drawArm(ctx, host); if (this.it.awake <= 0 || this.it.hand.act === 'scratch') this.drawHand(ctx); } else { if (this.it.awake > 0 && this.it.hand.act !== 'scratch') this.drawHand(ctx); this.drawFront(ctx, host); }
     ctx.restore();
   }
   private drawHall(ctx: CanvasRenderingContext2D, host: PieceHost) {
@@ -153,7 +184,7 @@ export class CopyHandPiece implements StagePiece {
     const { line, both } = pens(ctx);
     if (it.awake <= 0) { both([[a + 34, b - 16], [a + 104, b - 40], sh], 34, C.arm); return; }
     // (turning over and up: it comes up out of that)
-    const rise = it.awake * it.awake * (3 - 2 * it.awake), up = 92 * rise + 16 * (1 - rise), elbow = [a + l * 34, (b + F) / 2 - 146 + (F - b) * 0.1 - lift * 0.3] as const, w = H.act === 'climb' ? 70 : up;
+    const rise = it.awake * it.awake * (3 - 2 * it.awake), up = 92 * rise + 16 * (1 - rise), elbow = [a + l * 34, (b + F) / 2 - 146 + (F - b) * 0.1 - lift * 0.3] as const, w = H.act === 'climb' ? 70 : H.act === 'scratch' ? 22 : up;
     both([[a, b - w], elbow, sh], 38, C.arm); line([elbow, sh], 34, C.arm2); line([[a, b - w], elbow], 34, C.arm);
   }
   private drawHand(ctx: CanvasRenderingContext2D) {
@@ -173,6 +204,14 @@ export class CopyHandPiece implements StagePiece {
       for (let k = 0; k < 3; k++) line([[p + f * 12, y - 16 + k * 18], [p + f * 34, y - 16 + k * 18]], 3, C.ink);
       return;
     }
+    if (H.act === 'scratch') {
+      // (flat on his belly, the back of it to us, its fingers a little bent, and they work)
+      const s = Math.sin(it.t * COPY.strokes * Math.PI * 4) * 3;
+      round(a - 30, b - 36, 60, 46, 18);
+      for (let k = 0; k < 4; k++) both([[a - 22 + k * 14.6, b + 4], [a - 24 + k * 15.6, b + 24 + (k === 1 || k === 2 ? 5 : 0)], [a - 23 + k * 15.4 + s, b + 36 + (k === 1 || k === 2 ? 6 : 0)]], 11, C.hand);
+      both([[a - 26, b - 16], [a - 44, b - 2]], 12, C.hand);
+      return;
+    }
     if (H.act === 'climb') {
       // (hand over hand: two fingers on the vine's side, one after the other)
       const s = Math.sin(H.walk) * 14, to = R.vine ? R.vine.x - a - 12 : 60;
@@ -180,6 +219,8 @@ export class CopyHandPiece implements StagePiece {
       round(a - 34, b - 100, 66, 58, 19);
     } else {
       const w = Math.sin(H.walk) * 13;
+      // (it turns round on its two fingers: narrow for a moment)
+      if (this.turning > 0) { ctx.translate(a, 0); ctx.scale(Math.max(0.3, Math.abs(Math.cos((this.turning / 0.2) * Math.PI))), 1); ctx.translate(-a, 0); }
       for (const [q, h] of [[a - 9 + w, -9], [a + 11 - w, 11]] as const) both([[a + h, b - 58 * rise], [q, b - 28 * rise], [q + f * 3, b - 6]], 15, C.hand);
       round(a - 33, b - 50 * rise - 52, 66, 52, 19);
     }
