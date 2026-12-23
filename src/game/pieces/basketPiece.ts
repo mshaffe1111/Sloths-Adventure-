@@ -441,7 +441,7 @@ export class BasketPiece implements StagePiece {
     const y = p.y - lift + 2, shiver = look ? Math.sin(t * 60) * 0.7 : k > 0 ? Math.sin(t * 46) * 1.6 * k : 0, tilt = step * 0.055;
     this.duck += ((look ? 1 : 0) - this.duck) * 0.45;
     const down = 17 * this.duck + (going ? 0 : 3) + (1 - drop) * 30, puffed = k >= 0.15, swell = puffed ? 0.35 + 0.8 * k + (k >= 1 ? 0.05 * Math.sin(t * 34) : 0) : 0;
-    if (going) for (const d of [-1, 1]) { ctx.fillStyle = '#6b4a31'; ctx.beginPath(); ctx.ellipse(p.x + d * 15 + step * d * 5, p.y - 2 - (d * step > 0 ? 3 : 0), 11, 5, 0, 0, 7); ctx.fill(); }
+    if (going) for (const d of [-1, 1]) put(ctx, 'foot', 0, p.x + d * 15 + step * d * 5, p.y + 3 - (d * step > 0 ? 3 : 0));
     ctx.save(); ctx.translate(p.x + shiver, y); ctx.rotate(tilt); ctx.scale(squash, 2 - squash);
     put(ctx, 'gap', 0, 0, -46, 0.94, Math.max(0.35, (52 - down) / 46));
     put(ctx, 'pokey', this.duck > 0.5 ? 2 : going ? 1 : 0, -19, -49 + down, 1);

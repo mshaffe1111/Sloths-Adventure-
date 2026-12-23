@@ -9,7 +9,7 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 import { layDirect, type DirectLayout } from './direct/lay.ts';
 import { threadFixtureConfig, threadFixtureFor, threadFixtureLevel } from './threadFixtureStage.ts';
 import { basketRow, lunchToyLayout, LUNCH_TOY, QUEUE_TOY, queueRow, queueToyLayout } from './direct/basketHarness.ts';
-import { BASKET, BASKET_BROKE, BASKET_CAUGHT, BASKET_IN, BASKET_LOOKED, feetOf, LOOK, lookTimes, NEAR, QUEUE, queueNeeds, SITTER_SEEN, spearTimes, type LunchRow } from './basketRow.ts';
+import { BASKET, BASKET_BROKE, BASKET_CAUGHT, BASKET_IN, BASKET_LOOKED, feetOf, LOOK, lookTimes, NEAR, queueNeeds, SITTER_SEEN, spearTimes, type LunchRow } from './basketRow.ts';
 import { BASKET_FRAMES, paintBasket, type BasketFrame } from './basketArt.ts';
 import { APART } from './ringsUp.ts';
 import { PHYS } from './physics.ts';
@@ -215,11 +215,11 @@ test('standing still brings him to the spear: a heart (Easy none) and back to th
       assert.ok(r.p.x < q.x0 && r.p.x > q.x0 - 260 && !r.died, `${s}: back on the dock, at ${Math.round(r.p.x)}`);
       assert.ok(w.baskets[0].x === w.baskets[0].home.x || w.worn, 'and there is a basket there for him');
       const p = worn(QUEUE_TOY, T.basket), v = piece(p), row = v.rows[0];
-      put(p, q.x0 + q.pitch / 2 + QUEUE.half + 6, q.floor - 6);
+      put(p, q.x0 + q.pitch / 2 + 46, q.floor - 6);
       till(p, () => row.phase === 'look');
       till(p, () => v.spear(row).phase === 'hang');
       run(p, 0.4);
-      assert.equal(p.p.hp, hp, `${s}: ${QUEUE.half + 6} px off its middle he is clear of it`);
+      assert.equal(p.p.hp, hp, `${s}: 46 px off its middle he is clear of it`);
     });
   }
 });

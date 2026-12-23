@@ -13,6 +13,7 @@ export const BASKET_FRAMES = {
   gap: { w: 100, h: 62, n: 1, what: 'the dark between the lid and the rim, behind their heads' },
   pokey: { w: 54, h: 46, n: 3, what: 'Pokey\'s head up out of it, seen from the front: looking at you; peering to the right as he goes; eyes squeezed shut' },
   cheeks: { w: 78, h: 40, n: 1, what: 'Dot\'s cheeks blown right up, her beak shut tight between them, laid over her face (her atlas\'s "surprise"): the warning, so it is as big as his head' },
+  foot: { w: 24, h: 12, n: 1, what: 'one of his feet, out from under it as he shuffles' },
   fish: { w: 40, h: 26, n: 2, what: 'one fish lying on the lid, two ways up' },
   raft: { w: 140, h: 40, n: 1, what: 'a raft of tied logs, its deck level, drawn at the queue\'s own width' },
   post: { w: 54, h: 150, n: 1, what: 'a thick mooring post an otter stands on, its foot down in the water' },
@@ -130,6 +131,7 @@ const PAINT: Record<Exclude<BasketFrame, 'otter'>, (g: G, w: number, h: number, 
     // her beak, shut tight, pointing at us
     g.beginPath(); g.moveTo(m - 7, h / 2 - 7); g.quadraticCurveTo(m, h / 2 - 13, m + 7, h / 2 - 7); g.lineTo(m, h / 2 + 12); g.closePath(); g.fillStyle = '#55474a'; g.fill(); g.lineWidth = 2.2; g.strokeStyle = INK; g.stroke();
   },
+  foot(g, w, h) { oval(g, w / 2, h / 2, w / 2 - 1.5, h / 2 - 1.5, '#8a5a34', 2); },
   fish(g, w, h, i) {
     g.save(); if (i) { g.translate(w, 0); g.scale(-1, 1); }
     g.lineJoin = 'round'; g.lineWidth = 2.2; g.strokeStyle = INK; g.fillStyle = i ? '#7fa9c4' : '#8fc0c9';
