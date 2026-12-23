@@ -26,16 +26,27 @@
 - **In every world** the ground just off the screen is painted a little at a time as he runs, and a stage's first earth is painted under its title card.
 
 ## Known, and left for later
-Frame times are a software renderer's, with no phone behind them: read one side against the other, never the milliseconds alone. Whole walks, full picture size, live and new in turns (`tools/perf/pairwalk.mjs`).
-- **Over our bar of 1.2 times 4-3's middle frame:** 5-4 at 1.52 upright and 1.29 sideways, 5-1 upright at 1.27, 5-3 upright at 1.22. Against 0.10.19: 5-1 is
-  3 to 4% faster at the middle, 5-3 is 3 to 6% slower and 5-4 is 3 to 9% slower; 5-1, 5-2 and 5-4 have a clearly lower p95, 5-3 the same.
-- **4-9 upright is over the bar and slower than 0.10.19's.** On the candidate (this lane's walk): 1.26 times 4-3's middle frame and 1.13 times its p95;
-  22.0 ms at the middle against 14.6 on 0.10.19; 204 of 3,689 frames over 33 ms (0.10.19: 29), 20 over 50 ms (3). ENG-SPIREFOOT's own walk of the same cut, REPORTED: 1.32 and 1.07 times 4-3;
-  29.8 ms against 19.0; 929 frames over 33 ms (40), 32 over 50 ms (2). Sideways it is 0.72 times 4-3, 1.15 times 0.10.19.
+**Frame times**, live 0.10.19 > this candidate, whole walks at his run, full picture size, each game in its own browser, taken in turns (REL-51's readings, `e3d276853`'s pairwalk; one walk
+each). A software renderer, not a phone; 4-3 read four times moved by a tenth either way, so a tenth is the machine. Our bar is 1.2 times 4-3's middle frame. (The first figures were
+read with all the games in one shared browser, which made long frames of its own; they were thrown away and replaced by these.)
+
+| | middle, ms | p95, ms | over 33 ms | over 50 ms | over 85 ms | against 4-3, middle / p95 |
+|---|---|---|---|---|---|---|
+| 5-1 upright | 26.8 > 21.2 | 55.4 > 34.1 | 17.3% > 5.6% | 5.9% > 0.3% | 34 > 0 | 1.08 / 0.97 |
+| 5-1 sideways | 28.8 > 23.6 | 52.6 > 36.6 | 19.2% > 7.5% | 5.4% > 0.4% | 31 > 0 | 0.98 / 1.03 |
+| 5-2 upright | 23.6 > 18.9 | 43.7 > 31.7 | 12.5% > 3.2% | 3.4% > 0.1% | 5 > 0 | 1.02 / 0.98 |
+| 5-2 sideways | 25.6 > 21.8 | 42.7 > 34.2 | 12.7% > 5.6% | 3.0% > 0.4% | 4 > 0 | 0.94 / 0.99 |
+| 5-3 | to come | | | | | |
+| 5-4 upright | 27.7 > 28.2 | 53.7 > 42.5 | 23.6% > 21.7% | 6.3% > 1.7% | 20 > 2 | **1.42** / 1.15 |
+| 5-4 sideways | 28.5 > 26.3 | 48.3 > 39.6 | 20.1% > 14.5% | 4.5% > 1.1% | 13 > 0 | 1.05 / 1.01 |
+| 4-9 upright | 16.8 > 24.9 | 28.5 > 38.8 | 1.5% > 11.9% | 0.0% > 0.7% | 0 > 0 | 1.19 / 1.01 |
+| 4-9 sideways | 15.7 > 18.2 | 25.7 > 30.2 | 1.0% > 2.8% | 0.0% > 0.1% | 0 > 0 | 0.70 / 0.68 |
+
+- **Open: 5-4 upright is over the bar**, 1.42 times 4-3's middle frame, and no faster than live there; its slow frames are fewer.
+- **4-9 is slower than 0.10.19's**, 1.48 times upright and 1.16 sideways: the tower has far more on it. Upright it stands just under the bar.
 - **4-9's far cloud:** nothing is drawn under its solid part any more; 12 of 241 million pixels differ, by 1 of 255, inside the cloud: no difference a person can see. (REPORTED by ENG-SPIREFOOT, accepted by the lead.)
 - **What 5-4 holds in memory**, at full quality, upright: canvases at most 217 MB (0.10.19: 189), decoded pictures at most 404 MB (0.10.19: 431), both together at most 621 MB (619).
   Our own rule asks for under about 300 MB of decoded pictures a stage: over it on 0.10.19 and here. The count takes every picture the page still holds, so it is a ceiling.
-- **Single slow frames, over 85 ms, are still there in 5-1 and 5-2**, one each at the same places as on 0.10.19: 5-1 upright near x 24,500 (the longest), 1,720 and 2,100, sideways at 1,355, 1,754 and 31,670; 5-2 at 2,152 upright and 1,753 sideways. Their cause is not found.
 
 ## Merged into this branch
 - ENG-W5E `f0c7c1936af189a595b405e5384be6ddd3c9670f` (with ENG-LIGHT's light and mist), ENG-SPIREFOOT `aac81adbc6ee79581d049d29a62e3939037aa78f` (one clash, an import line, both names kept),
