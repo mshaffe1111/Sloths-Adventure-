@@ -17,7 +17,7 @@ test('THE SUM IT ALL STANDS ON: two of them are over a tile before it goes, if h
   for (const s of BOTH) onAlong(s, () => {
     let spare = 9; const q: ReturnType<typeof goer> = goer(() => q?.k.hall!.tiles.forEach((c) => { if (!c.gone && c.t > 0 && q.k.men.men.some((m) => Math.abs(m.y - c.floor) < 5 && m.x + 14 > c.x0 && m.x - 14 < c.x1 && !(m.x < c.x0 + 2))) spare = Math.min(spare, HEAVY.holds - c.t); }));
     q.wait(() => q.r.p.grounded, 1); q.knock(ONE); q.knock(TWO); q.to(1950); q.wait(() => q.k.hall!.count === 2, 8);
-    assert.ok(q.k.hall!.count === 2 && did(q, 'sinks') === 0, `${s}: ${did(q, 'sinks')} went down`); assert.ok(spare > 0.08, `${s}: ${spare.toFixed(2)} s to spare`); console.log(`    ${s}: the last heel is off a tile ${spare.toFixed(2)} s before it goes`);
+    assert.ok(q.k.hall!.count === 2 && did(q, 'sinks') === 0, `${s}: ${did(q, 'sinks')} went down`); assert.equal(did(q, 'cracks'), 3, 'he hopped all three: it was their feet that started them'); const [a, b] = [ONE, TWO].map((i) => q.k.men.men[i].x - ALONG.plate[0]).sort((u, v) => u - v); assert.ok(Math.abs(a - HEAVY.dents[0]) < 2 && Math.abs(b - HEAVY.dents[1]) < 2, `each in his own dent: ${a.toFixed(0)}, ${b.toFixed(0)}`); assert.ok(spare > 0.08, `${s}: ${spare.toFixed(2)} s to spare`); console.log(`    ${s}: the last heel is off a tile ${spare.toFixed(2)} s before it goes`);
   });
 });
 
@@ -26,7 +26,7 @@ test('HE RUNS OVER IT, and it goes under his friend: down in the sand, out by th
     const q = goer(), hp = q.r.p.hp; q.wait(() => q.r.p.grounded, 1); q.knock(ONE); q.knock(TWO); const m = [q.k.men.men[ONE], q.k.men.men[TWO]];
     q.to(1520, () => false); q.wait(() => did(q, 'sinks') > 0, 4); assert.ok(did(q, 'sinks') > 0, `${s}: nobody went down`); const low = m.find((z) => z.pit)!; let deep = 0, x = 1e9; q.wait(() => { deep = Math.max(deep, low.y - ALONG.floor); x = Math.min(x, low.x); return !low.pit; }, 5);
     assert.ok(Math.abs(deep - HEAVY.deep) < 2 && low.phase === 'awake' && low.y === ALONG.floor && low.x < C[1][0] - 5, `${s}: ${deep.toFixed(0)} px down, out at x ${low.x.toFixed(0)}`);
-    const t0 = q.t; q.wait(() => !q.k.hall!.tiles[1].gone, 5); assert.ok(q.t - t0 < HEAVY.whole + 0.3, `${s}: whole after ${(q.t - t0).toFixed(1)} s`); q.wait(() => low.x > C[1][1] + 14, 5); assert.ok(low.x > C[1][1], 'he comes along'); assert.equal(q.r.p.hp, hp);
+    const t0 = q.t; q.wait(() => !q.k.hall!.tiles[1].gone, 5); assert.ok(Math.abs(q.t - t0 - 2.5) < 0.3, `${s}: whole after ${(q.t - t0).toFixed(1)} s`); q.wait(() => low.x > C[1][1] + 14, 5); assert.ok(low.x > C[1][1], 'he comes along'); assert.equal(q.r.p.hp, hp);
   });
 });
 
