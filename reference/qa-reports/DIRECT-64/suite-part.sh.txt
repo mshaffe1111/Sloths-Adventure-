@@ -1,0 +1,11 @@
+#!/bin/bash
+# One third of the unit suite, for 6-4's final head (DIRECT-64, 12-23). From the repository's root, on that head, node_modules in place:
+#   bash reference/qa-reports/DIRECT-64/suite-part.sh.txt <1|2|3> <out folder> [files at a time, 3]
+# Every third file of the whole list, so the slow ones are spread. Each file runs by itself; one line a file in <out>/part-N.txt: exit code, passes, fails, name.
+# The log of a file that did not pass stays in <out>/logs. Code 124: it ran past 30 minutes; run it once more alone before calling it red.
+part=$1; out=$2; at=${3:-3}; [ -n "$part" ] && [ -n "$out" ] || { echo "part and out folder, please"; exit 2; }
+mkdir -p "$out/logs"; out=$(cd "$out" && pwd); shopt -s globstar; export out part
+echo "head $(git rev-parse HEAD), part $part" > "$out/part-$part.txt"
+ls src/audio/*.test.ts src/game/*.test.ts src/components/**/*.test.ts src/game/gen2/*.test.ts src/game/gen2/worlds/*.test.ts src/game/art/*.test.ts | sort -u | awk -v p="$part" 'NR % 3 == p % 3' |
+  xargs -P "$at" -I{} bash -c 'f={}; l="$out/logs/$(echo $f | tr / _).txt"; timeout 1800 npx tsx --test $f > "$l" 2>&1; c=$?; echo "$c $(grep -m1 "^# pass" "$l") $(grep -m1 "^# fail" "$l") $f" >> "$out/part-$part.txt"; [ $c = 0 ] && rm "$l"; true'
+echo DONE >> "$out/part-$part.txt"
