@@ -10,11 +10,11 @@ export const GREAT_LOOK = { tall: 330, body: 200, span: 250, bar: 132, thin: 18 
 export interface GreatBirdPose { /** 0 asleep .. 1 awake */ open: number; /** 0 folded .. 1 spread; between them in the air: half shut, a dive */ wings: number; /** how hard she beats (0..1), 0 gliding */ beat: number; /** how she leans (rad) */ lean: number; phase: 'asleep' | 'leap' | 'breath' | 'fly' | 'top' }
 
 type C = CanvasRenderingContext2D;
-const INK = '#17191a', BASE = '#969a92', DARK = '#5f6563', DEEP = '#444a4a', LIGHT = '#c6c9bd', WING = '#a1a59b', OCHRE = '#c0964c', OCHRE_DARK = '#8a672f', MOSS = '#7b9633', MOSS_DARK = '#566d22', MOSS_LIT = '#adc255';
+export const INK = '#17191a', BASE = '#969a92', DARK = '#5f6563', DEEP = '#444a4a', LIGHT = '#c6c9bd', WING = '#a1a59b', OCHRE = '#c0964c', OCHRE_DARK = '#8a672f', MOSS = '#7b9633', MOSS_DARK = '#566d22', MOSS_LIT = '#adc255';
 const Q = 2;
-type Part = { c: HTMLCanvasElement; x: number; y: number; w: number; h: number };
+export type Part = { c: HTMLCanvasElement; x: number; y: number; w: number; h: number };
 const parts = new Map<string, Part>();
-function bake(name: string, x: number, y: number, w: number, h: number, draw: (g: C) => void): Part {
+export function bake(name: string, x: number, y: number, w: number, h: number, draw: (g: C) => void): Part {
   const had = parts.get(name);
   if (had) return had;
   const c = document.createElement('canvas');
@@ -26,12 +26,12 @@ function bake(name: string, x: number, y: number, w: number, h: number, draw: (g
   parts.set(name, p);
   return p;
 }
-const at = (ctx: C, p: Part, x: number, y: number, turn = 0, kx = 1, ky = 1) => { ctx.save(); ctx.translate(x, y); if (turn) ctx.rotate(turn); if (kx !== 1 || ky !== 1) ctx.scale(kx, ky); ctx.drawImage(p.c, p.x, p.y, p.w, p.h); ctx.restore(); };
-const rand = (seed: number) => () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-const line = (g: C, d: string, w: number, col: string) => { g.strokeStyle = col; g.lineWidth = w; g.stroke(new Path2D(d)); };
+export const at = (ctx: C, p: Part, x: number, y: number, turn = 0, kx = 1, ky = 1) => { ctx.save(); ctx.translate(x, y); if (turn) ctx.rotate(turn); if (kx !== 1 || ky !== 1) ctx.scale(kx, ky); ctx.drawImage(p.c, p.x, p.y, p.w, p.h); ctx.restore(); };
+export const rand = (seed: number) => () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+export const line = (g: C, d: string, w: number, col: string) => { g.strokeStyle = col; g.lineWidth = w; g.stroke(new Path2D(d)); };
 
 /** a piece of carved stone: its colour, light from the upper left, shade at its foot, blotches and pits of old stone, whatever is cut into it, its ink */
-function stone(g: C, d: string, box: readonly [number, number, number, number], o: { base?: string; ink?: number; seed?: number; more?: () => void; dim?: number; rough?: number } = {}) {
+export function stone(g: C, d: string, box: readonly [number, number, number, number], o: { base?: string; ink?: number; seed?: number; more?: () => void; dim?: number; rough?: number; /** how broad the darker line inside its edge is (a thin piece: less) */ edge?: number } = {}) {
   const p = new Path2D(d), [x0, y0, x1, y1] = box, w = x1 - x0, h = y1 - y0, r = rand(o.seed ?? 7);
   g.save(); g.clip(p);
   g.fillStyle = o.base ?? BASE; g.fillRect(x0, y0, w, h);
@@ -43,15 +43,15 @@ function stone(g: C, d: string, box: readonly [number, number, number, number], 
   o.more?.();
   for (let i = 0; i < n / 5; i++) { const x = x0 + r() * w, y = y0 + r() * h, s = 0.8 + r() * 1.5; g.fillStyle = 'rgba(45, 50, 50, 0.5)'; g.beginPath(); g.ellipse(x, y, s * 1.4, s, 0.4, 0, 7); g.fill(); g.fillStyle = 'rgba(228, 230, 216, 0.5)'; g.fillRect(x - s, y + s, s * 2, 0.8); }
   // (the edge that turns away from the light)
-  g.strokeStyle = 'rgba(40, 46, 46, 0.34)'; g.lineWidth = 12; g.save(); g.translate(-3, -4); g.stroke(p); g.restore();
+  g.strokeStyle = 'rgba(40, 46, 46, 0.34)'; const e = o.edge ?? 12; g.lineWidth = e; g.save(); g.translate(-e / 4, -e / 3); g.stroke(p); g.restore();
   if (o.dim) { g.fillStyle = `rgba(34, 40, 42, ${o.dim})`; g.fillRect(x0, y0, w, h); }
   g.restore();
   g.strokeStyle = INK; g.lineWidth = o.ink ?? 4.2; g.stroke(p);
 }
 /** a crack: ink, and the light on its lower lip */
-const crack = (g: C, d: string, w = 1.8) => { g.save(); g.translate(0.8, 1.2); line(g, d, w, 'rgba(226, 228, 214, 0.55)'); g.restore(); line(g, d, w, 'rgba(23, 25, 26, 0.85)'); };
+export const crack = (g: C, d: string, w = 1.8) => { g.save(); g.translate(0.8, 1.2); line(g, d, w, 'rgba(226, 228, 214, 0.55)'); g.restore(); line(g, d, w, 'rgba(23, 25, 26, 0.85)'); };
 /** a short breast feather, cut round */
-function scale(g: C, x: number, y: number, r: number) {
+export function scale(g: C, x: number, y: number, r: number) {
   g.beginPath(); g.moveTo(x - r, y - r * 0.5); g.quadraticCurveTo(x - r, y + r * 0.72, x, y + r * 0.86); g.quadraticCurveTo(x + r, y + r * 0.72, x + r, y - r * 0.5);
   const f = g.createLinearGradient(x, y - r * 0.6, x, y + r); f.addColorStop(0, 'rgba(52, 58, 58, 0)'); f.addColorStop(0.28, 'rgba(52, 58, 58, 0.26)'); f.addColorStop(0.6, 'rgba(160, 164, 154, 0)'); f.addColorStop(1, 'rgba(232, 234, 218, 0.4)');
   g.fillStyle = f; g.fill(); g.strokeStyle = 'rgba(23, 25, 26, 0.78)'; g.lineWidth = 1.9; g.stroke();
@@ -65,7 +65,7 @@ function quill(g: C, x: number, y: number, turn: number, len: number, w: number,
   g.restore();
 }
 /** moss that has grown over an edge: along the top line `p`, hanging `drop` at most */
-function moss(g: C, p: ReadonlyArray<readonly [number, number]>, drop: number, seed: number) {
+export function moss(g: C, p: ReadonlyArray<readonly [number, number]>, drop: number, seed: number) {
   const r = rand(seed), a = p[0], z = p[p.length - 1];
   let d = `M${a[0]} ${a[1]}`;
   for (const [x, y] of p.slice(1)) d += ` L${x} ${y}`;
