@@ -8,8 +8,9 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { cross, HANDS, misses, say, type Who } from './hand.ts';
+import { cross, goingOf, HANDS, misses, say, type Who } from './hand.ts';
 import { RealPlay } from '../../src/game/realPlay.ts';
+import type { W5Moon } from '../../src/game/w5Moon.ts';
 import type { Platform, Vine } from '../../src/game/types.ts';
 
 const N = 120, Y = 610;
@@ -41,6 +42,19 @@ test('no flip: up to a ledge 60 to 140 px over him, across 128 px, the misses ne
     at.slice(1).forEach((q, i) => assert.ok(Math.abs(q - at[i]) <= 0.15, `${who}, ${68 + 8 * i} px: ${at[i]} to ${q}`));
     assert.ok(Math.max(...at) <= 0.3, `${who}: ${at}`);
   }
+});
+
+test("in a room he reads a flower by its own clock (DIRECT-59: version 1 read the stage's, and saw a light going that had just come): on 5-9, its flowers started again at moments of their own", () => {
+  const sim = new RealPlay('5-9', 1), moon = (sim.e as unknown as { w5: { moon: W5Moon } }).w5.moon, going = goingOf(sim, 'normal');
+  const only = moon.moons.flatMap((m) => (m.dark || m.follow ? [] : m.steps.filter((s) => (s.petal === undefined) !== (s.bark === undefined)).map((s) => ({ m, s, q: sim.platforms.find((p) => p.id === (s.petal ?? s.bark))! }))));
+  assert.ok(only.length >= 3, `${only.length} steps that come and go`);
+  let seen = 0;
+  for (let k = 0; k < 60; k++) {
+    moon.t = k * 0.35;
+    if (k % 7 === 3) { const m = only[k % only.length].m; moon.restartRoom({ x0: Math.min(...m.steps.map((s) => s.x)) - 60, x1: Math.max(...m.steps.map((s) => s.x)) + 60, y0: -1e5, y1: 1e5 }); }
+    for (const { m, s, q } of only) { const want = moon.breath(m).phase === (s.petal === undefined ? 'coming' : 'going'); seen += +want; assert.equal(going(q), want, `${k} s ${s.x}`); }
+  }
+  assert.ok(seen > 5);
 });
 
 test('the same crossing and seed is the same number every time, a floor under it makes a miss a `low`, and a place with no floor is said so', () => {
