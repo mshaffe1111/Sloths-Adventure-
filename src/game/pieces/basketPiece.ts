@@ -323,7 +323,7 @@ export class BasketPiece implements StagePiece {
     const to = aboard ? (going || (this.worn && q.sat > DRIFT.still) ? end : f.x) : p.grounded && p.x < f.x - 4 && p.x < d.x0 + 20 ? d.x0 : f.x;
     const left = Math.abs(to - f.x), way = to < f.x ? -1 : 1, most = aboard ? DRIFT.v : DRIFT.v * DRIFT.home;
     // (it gathers way, and loses it as it comes in)
-    q.v = left < 0.5 ? 0 : Math.max(24, Math.min(most, q.v + (most / DRIFT.ease) * dt, Math.sqrt(2 * (DRIFT.v / DRIFT.ease) * left)));
+    q.v = left <= 0 ? 0 : Math.max(24, Math.min(most, q.v + (most / DRIFT.ease) * dt, Math.sqrt(2 * (DRIFT.v / DRIFT.ease) * left)));
     const dx = way * Math.min(left, q.v * dt);
     if (!dx) return;
     if (going === false && aboard && way > 0) sound.playSplash(2);

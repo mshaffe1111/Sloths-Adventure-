@@ -231,7 +231,9 @@ test('THE RAFT THAT DRIFTS: it goes once he is in its basket and still, never be
       { const { r, k, n, f } = fresh(); let t = 0, looks = 0, was = 'free';
         while (f.x < T.x1 - 141 && t < 9) { r.frame(); t += 1 / 30; if (n.phase === 'look' && was !== 'look') { looks++; const o = T.otters[n.who]; assert.ok((r.p.x - o) * n.side > 0 || Math.abs(r.p.x - o) < 40, `${s}: he looks away from him: otter ${o}, him ${Math.round(r.p.x)}, side ${n.side}`); } was = n.phase; assert.ok(Math.abs(r.p.x - f.x - 70) < 3, 'he stands where he stood'); }
         assert.ok(t > 4 && t < 6.7 && looks >= 1 && r.p.hp === hp0 && !!k.worn, `${s}: ${t.toFixed(1)} s, ${looks} looks`);
-        till(r, () => r.p.x > T.x1 + 40, { right: true }); assert.ok(r.p.grounded && k.worn, 'off it and onto the bank, in the basket'); run(r, 2); assert.equal(Math.round(f.x), T.x1 - 140, 'it stays there'); }
+        till(r, () => r.p.x > T.x1 + 40, { right: true }); assert.ok(r.p.grounded && k.worn, 'off it and onto the bank, in the basket'); run(r, 2); assert.equal(f.x, T.x1 - 140, 'it stays there, against the bank to the hair'); }
+      // (off it from any fraction of a pixel, his thumb held: nothing holds him)
+      for (let i = 0; i < 24; i++) { const { r, k, n, f } = fresh(); f.x = T.x1 - 140 - (i % 3) * 0.7; n.raft!.v = 0; r.p.x = f.x + 60 + i / 24; k.worn!.x = r.p.x; const was = f.x; r.frame(); let t = 0; while (r.p.x < T.x1 + 60 && t < 8) { f.x = was; r.frame(n.phase === 'free' ? { right: true } : {}); t += 1 / 30; } assert.ok(r.p.x >= T.x1 + 60 && k.worn, `${s}: held at ${r.p.x.toFixed(2)}, the raft ${(T.x1 - 140 - was).toFixed(1)} px short`); }
       // (moving in a look: caught, and back in the basket on it at the near bank, and it goes again)
       { const { r, k, n, f } = fresh(); till(r, () => n.phase === 'look'); let d = 1; till(r, () => { d = -d; return !!k.caught; }, { right: true }, 1.2); till(r, () => !k.caught); run(r, 0.1);
         assert.ok(k.worn === n.raft!.basket && f.x < T.x0 + 12 && Math.abs(r.p.x - f.x - 70) < 4 && r.p.hp === hp0 - (s === 'easy' ? 0 : 1), `${s}: him at ${Math.round(r.p.x)}, the raft at ${Math.round(f.x)}`);
