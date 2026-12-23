@@ -59,6 +59,9 @@ Put it on the line (`says: [{ x, text, teach: true, does: 'still' }]`). It goes 
 `npx tsx tools/inspect/basketBots.ts --toy 6-77 --seeds 1-12`. `--noskill` turns the skill off: then nobody gets through clean. Of 72 such runs 53 fail; 19 blunder
 through after being caught 3 to 38 times, most of them the child, who now and then stops for no reason.
 
-## For another piece that teaches (the lead, 12-23: the one way for World 6's cards)
-Add your word to `does` in `protoStage.ts` StageHint and `direct/lay.ts` Say, and call `host.did?.('yourword')` in your piece the moment he has done it (`stagePiece.types.ts`
-PieceHost.did). Calling it again does nothing. Test it as `basketRow.test.ts` "each line goes once he has done what it says" does: not done before, done after.
+## For another piece that teaches: two ways, agreed with ENG-W6MUD (12-23)
+- **`does: '<move>'`** for a move of HIS OWN that is the same in every level. Add the word to `does` in `protoStage.ts` StageHint and `direct/lay.ts` Say, and call
+  `host.did?.('<move>')` the moment he has done it.
+- **`unless: '<moment>'`** for a NAMED THING in this level that is done or changed (mud dug, a tide moved), by `host.moment`. It costs nothing shared. ENG-W6MUD's page has it.
+
+Both do the same to a card: it goes as he does it, and is never said once done. Test it as `basketRow.test.ts` "each line goes once he has done what it says" does.
