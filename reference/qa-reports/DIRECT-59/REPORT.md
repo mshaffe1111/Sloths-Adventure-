@@ -26,7 +26,7 @@
 | The lock against the join's 648eeb399, 4 layouts | only 5-9 moved, 101 of 102 stages unchanged |
 | drawcheck 5-9 | PASS both shapes. The last scene's picture itself is NOT among its spots |
 | level check, tsc, generality, what-holds-it-up | 0 errors on both settings, clean, PASS, PASS |
-| Tests | directLevel59, the rooms, the moon and the last scene are green. TESTLINE |
+| Tests | On 93a2cdec8: 530 green and 2 red when I stopped the run (67 files asked; the last few had not reported). On the merge with the join's 1a956c44b: the World 5 files (5-7 to 5-9, w5*, moon*, rooms, doors): 388 green, 1 red, the run not at its end when this was written. The reds: fallEnds, 5-7's edges at x 0 (red on the join's own tip too), and w5Dare's post line (red on the join's 648eeb399, green since 1a956c44b) |
 
 **What is not as asked, or weak**
 1. Room 14 takes a sure player 6.7 s, not the 12 to 16 asked: in 440 x 460 px more could only be had by waiting or repeating. The two minutes come from the ways between.
@@ -35,7 +35,7 @@
 4. In the last scene each lost try is drawn at several of its moments, so that there are at least six of him: a child misses his hardest room only one to three times.
 5. The stills of the last scene are staged with real tries out of six child plays, not filmed in one play.
 
-6. stageTimeRooms.test.ts case 1 is RED: the model says 157.8 s, the grown-up took 140.9. It is the model's one constant, TIME.roomSec 2.9 s a room, measured on this level when its flowers were slow; measured the same way now it is 1.69. Not changed by me; the lead has the numbers.
+6. stageTimeRooms.test.ts case 1 is RED: the model says 157.8 s, the grown-up took 140.9. It is the model's one constant, TIME.roomSec 2.9 s a room, measured on this level when its flowers were slow; measured the same way now it is 1.69. Not changed by me: the lead has REL-52 measure it again, and ENG-W5JOIN writes the line in the join.
 7. Not run: the whole suite, the frame time against 4-3 (pairwalk), clipcheck.
 
 **Shared files, for ENG-W5JOIN:** w5Moon.ts, w5MoonLook.ts, w5Rooms.ts, w5RoomsLook.ts, w5Play.ts, engine.ts, realReach.ts, tools/difficulty/hand.ts, tools/inspect/firsttimer.ts, tools/engine/heldUp.ts and heldcheck.ts (ENG-W5D's, taken as they are).
