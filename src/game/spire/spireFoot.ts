@@ -43,7 +43,7 @@ export const FOOT_MIST = {
 } as const;
 const W = GORGE_ART.mist.w * FOOT_MIST.scale, H = GORGE_ART.mist.h * FOOT_MIST.scale;
 
-interface Bank { pic: Pic; /** solid from this far under its top (world px) */ solid: number; /** its last row's colour */ foot: string; /** the far one, smaller and in the evening's haze */ far: Pic }
+interface Bank { pic: Pic; /** solid from this far under its top (world px) */ solid: number; /** its last row's colour */ foot: string; /** the far one, smaller and in the evening's haze */ far: Pic; /** and it lets nothing at all through from here down (a share of its height) */ farSolid: number }
 let bank: Bank | null = null;
 
 /** start loading the bank's picture (once) */
@@ -53,8 +53,8 @@ export function warmSpireFoot(): void {
 
 /** how far under its top the bank is solid in every column, from its pixels (rows of RGBA, `w` across): the row under the last one with a px
  *  that lets anything through */
-export function solidRow(px: Uint8ClampedArray, w: number, rows: number): number {
-  for (let y = rows - 1; y >= 0; y--) for (let x = 0; x < w; x++) if (px[(y * w + x) * 4 + 3] < 250) return y + 1;
+export function solidRow(px: Uint8ClampedArray, w: number, rows: number, least = 250): number {
+  for (let y = rows - 1; y >= 0; y--) for (let x = 0; x < w; x++) if (px[(y * w + x) * 4 + 3] < least) return y + 1;
   return 0;
 }
 
@@ -91,6 +91,8 @@ function theBank(): Bank | null {
   f.globalCompositeOperation = 'source-atop';
   f.fillStyle = haze;
   f.fillRect(0, 0, far.width, far.height);
+  // (its first row from which no px of it lets anything through, not one part in 255, a share of its height)
+  const farSolid = solidRow(f.getImageData(0, 0, far.width, far.height).data, far.width, far.height, 255) / far.height;
   const D = F.dusk, dusk = g.createLinearGradient(0, D.from * k, 0, h);
   dusk.addColorStop(0, `rgba(${D.rgb}, 0)`);
   dusk.addColorStop(1, `rgba(${D.rgb}, ${D.alpha})`);
@@ -102,7 +104,7 @@ function theBank(): Bank | null {
   for (let i = 0; i < last.length; i += 4) { R += last[i]; G += last[i + 1]; B += last[i + 2]; }
   const solid = solidRow(px, w, read) / k;
   const rgb = (c: number[]) => `rgb(${c.map(Math.round).join(', ')})`, near = [R / w, G / w, B / w];
-  bank = { pic: pic(cv), solid, foot: rgb(near), far: pic(far) };
+  bank = { pic: pic(cv), solid, foot: rgb(near), far: pic(far), farSolid };
   return bank;
 }
 
@@ -137,6 +139,27 @@ export function drawSpireFoot(ctx: CanvasRenderingContext2D, s: SpireSpec, camX:
   if (y1 < vh) { ctx.fillStyle = b.foot; ctx.fillRect(0, Math.max(0, y1), vw, vh - Math.max(0, y1)); }
 }
 
+/** the stretches of the view, top to bottom (CSS px), where anything behind the far bank below can show: over its first copy's solid rows, and
+ *  the thin strip between one copy's foot and where the next is solid. What is painted outside them, nobody sees: they are read from the bank's own
+ *  px (none lets anything through), FAR_CLEAR px kept each side for the drawing's own rounding. The whole view until its picture is in */
+export function farCloudShows(foot: number, vh: number): Array<readonly [number, number]> {
+  const b = theBank(), A = FOOT_MIST.far, h = FOOT_MIST.h * A.size;
+  if (!b) return [[0, vh]];
+  const out: Array<readonly [number, number]> = [];
+  let from = 0;
+  for (let n = 0; n < FAR_COPIES && from < vh; n++) {
+    const top = foot - A.over - b.solid * A.size + n * A.again;
+    if (top >= vh) break;
+    const solid = Math.ceil(top + b.farSolid * h) + FAR_CLEAR;
+    if (solid > from) out.push([from, Math.min(vh, solid)]);
+    from = top + h >= vh ? vh : Math.floor(top + h) - FAR_CLEAR;
+  }
+  if (from < vh) out.push([from, vh]);
+  return out;
+}
+/** the most copies of the far bank down one view */
+const FAR_COPIES = 6, FAR_CLEAR = 3;
+
 /**
  * The far bank of cloud, behind the tower, over the foot of the painted backdrop (ENG-SPIREFOOT 2; the lead, 12-22): the painted strips end a
  * little above the view's foot, where a flat stage has its ground, and round a spire they stopped in a dead straight line with flat dark under
@@ -151,7 +174,7 @@ export function drawFarCloud(ctx: CanvasRenderingContext2D, camX: number, vw: nu
   const was = ctx.imageSmoothingQuality;
   ctx.imageSmoothingQuality = 'low';
   const top0 = Math.round((foot - A.over - b.solid * A.size) * k) / k, u = b.far.width / w;
-  for (let n = 0; n < 6; n++) {
+  for (let n = 0; n < FAR_COPIES; n++) {
     // (each lower bank its own place along, so no puff stands under itself)
     const top = top0 + n * A.again, tall = Math.min(h, vh - top), off = Math.round((((camX * A.turn + t * FOOT_MIST.drift * 0.5 + n * 0.37 * w) % w) + w) % w * k) / k;
     if (tall <= 0) break;
