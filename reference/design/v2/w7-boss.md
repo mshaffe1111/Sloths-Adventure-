@@ -67,7 +67,7 @@ He has never finished a sentence in his life, because nobody ever waited. **Now 
 | **The rule, unchanged** | The hand goes where he went, all the way, by the same road. **So don't stand on your own road.** In the middle of the floor there is one plain stone. It has no face, and it never moves |
 | **The choice** | the order. Left, right, then up: the road runs along the floor, straight through the plain stone, and the hand walks him off it. Left, UP, right: the road goes over his head |
 | **Each place counts once** *(changed 12-23, after the gray page `w7-boss3-page/`)* | Knock on it again, and the old knock goes, with all that came before it. "At most four, a fifth puts out the first" let an old knock spoil the next try. The three lights show the order, and the road he has laid is drawn from the first step |
-| **How long he stands** | **Normal: 2.0 s of breath and 2.8 s of sentence, 4.8 in all. Easy: 2.5 and 2.3, also 4.8.** However long Pokey took to lay it, the sentence is played in that time. He may turn and look about him. A step is a step |
+| **How long he stands** | **2.0 s of breath and 2.0 s of sentence, 4.0 in all, both settings (ruled 4:17 PM; it was 4.8). On Easy being hit costs no heart.** However long Pokey took to lay it, the sentence is played in that time. He may turn and look about him. A step is a step |
 | **If he moves** | The hand stops in the air. "Where... was I..." *(draft)* It goes back, and he waits again. No heart lost, nothing laid is lost: stand still, and he starts from the beginning |
 | **What costs** | being on the road where a punch lands. Being walked into only costs the sentence |
 | **Tries lost** | child 2.5, grown-up 1 |

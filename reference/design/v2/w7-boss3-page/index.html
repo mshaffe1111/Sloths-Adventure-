@@ -24,13 +24,13 @@ section:nth-of-type(odd){background:#363c47}figure{margin:0}img{display:block;wi
 <script>{
 // 7-10, the Golem, ROUND 3: LET HIM FINISH, as a small picture (SCOUT-W7, 12-23). Gray shapes, no engine. World 440 wide, floor at y 0, up is plus.
 // Three places glow: low left, high middle, low right. Pokey knocks on them. Nothing happens until he stands still for one breath. Then the hand does all of it, by the road he took,
-// in SAY seconds, however long he needed. All three in one go, and the ring breaks. So: don't stand on your own road, and don't move.
+// in SAY seconds, however long he needed (2.0 of breath and 2.0 of sentence, both settings: never over 4.0 s of standing, the lead, 12-23, 4:17 PM). All three in one go, and the ring breaks. So: don't stand on your own road, and don't move.
 // The road is what he walked between his first knock and his last. Each place counts once: knock on it again, and the old knock goes, with all that came before it. So whatever went wrong
 // before, three knocks in a new order are always exactly the new sentence. (The page said "at most four, a fifth puts out the first": then an old knock spoiled the next try. check.cjs found it.)
 // check.cjs plays it without a picture.
 const c=document.getElementById('c'),x=c.getContext('2d'),WW=440,RUN=285,HOP=640,UP=1900,DN=2500;
 const STEP=[[84,142,86],[22,96,172],[132,308,258],[298,356,86],[344,418,172]],PLACE=[[24,62],[220,326],[416,62]];
-let B=2,SAY=2.8,W,H,S,X0,FY,t=0,last=0,P,hand,wide=0,finger=0,won=0,shake=0,dir=0,said='',saidT=0,dust=[],safe=0,play=0,hearts=5;
+let EASY=0,B=2,SAY=1.9,W,H,S,X0,FY,t=0,last=0,P,hand,wide=0,finger=0,won=0,shake=0,dir=0,said='',saidT=0,dust=[],safe=0,play=0,hearts=5;
 let K3=[],path=[],still=0,mode='ear',R=null,bad=null,lit=[0,0,0],hats=0,stat={hit:0,walked:0,moved:0,plays:0};
 const EAR=[352,392];
 function reset(){P={x:220,y:26,vy:0,f:1,punch:0,walk:0,tum:0};hand={x:EAR[0],y:EAR[1],f:-1,act:'',k:0,walk:0};K3=[];path=[];still=0;mode='ear';R=null;bad=null;lit=[0,0,0];won=0;hearts=5;safe=0;hats=0;dust=[];stat={hit:0,walked:0,moved:0,plays:0}}
@@ -47,7 +47,7 @@ function stir(){still=0;if(mode==='play'){mode='back';stat.moved++;R=null;say(''
 let mumble=0;const lost=()=>{mumble=1.6};
 function hurt(from){P.tum=.7;P.vy=260;P.y+=1;P.air=1;P.kick=P.x<=from?-170:170;safe=1.4}
 // the hand's plan: walk by the road, knock at each place. The time goes to the knocks first, the rest by how long the road is
-function plan(){const a=path.slice(0,K3[K3.length-1].i+1),L=[0];for(let i=1;i<a.length;i++)L.push(L[i-1]+Math.hypot(a[i][0]-a[i-1][0],a[i][1]-a[i-1][1]));const n=K3.length,kt=.34,walk=SAY-n*kt-.1,all=L[L.length-1]||1,ev=[];K3.forEach((k,i)=>ev.push({k,at:.1+walk*(K3.length>1?L[k.i]/all:0)+i*kt+kt*.62}));return{a,L,all,walk,kt,ev,done:0,t:0}}
+function plan(){const a=path.slice(0,K3[K3.length-1].i+1),L=[0];for(let i=1;i<a.length;i++)L.push(L[i-1]+Math.hypot(a[i][0]-a[i-1][0],a[i][1]-a[i-1][1]));const n=K3.length,kt=.28,walk=SAY-n*kt-.1,all=L[L.length-1]||1,ev=[];K3.forEach((k,i)=>ev.push({k,at:.1+walk*(K3.length>1?L[k.i]/all:0)+i*kt+kt*.62}));return{a,L,all,walk,kt,ev,done:0,t:0}}
 function where(r,s){let v=0,rest=s-.1,i=0;for(const e of r.ev){const arrive=r.walk*(r.L[e.k.i]/r.all)+i*r.kt;if(rest<arrive)break;v=r.L[e.k.i];if(rest<arrive+r.kt)return[v,e,(rest-arrive)/r.kt];i++}return[Math.max(0,Math.min(r.all,(rest-i*r.kt)/r.walk*r.all)),null,0]}
 const at=(r,v)=>{let i=1;while(i<r.L.length-1&&r.L[i]<v)i++;if(r.L.length<2)return r.a[0];const q=(v-r.L[i-1])/((r.L[i]-r.L[i-1])||1);return[r.a[i-1][0]+(r.a[i][0]-r.a[i-1][0])*q,r.a[i-1][1]+(r.a[i][1]-r.a[i-1][1])*q]};
 function step(dt){t+=dt;saidT-=dt;finger-=dt;mumble-=dt;wide=Math.max(0,wide-dt*.8);safe-=dt;shake=Math.max(0,shake-dt*14);P.punch=Math.max(0,P.punch-dt);dust=dust.filter(d=>(d.t-=dt)>0);for(const d of dust){d.x+=d.vx*dt;d.vy-=500*dt;d.y+=d.vy*dt}
@@ -62,7 +62,7 @@ function step(dt){t+=dt;saidT-=dt;finger-=dt;mumble-=dt;wide=Math.max(0,wide-dt*
     if(mode==='ear'&&!P.air&&!go&&P.tum<=0&&K3.length)still+=dt;else still=0;if(still>=B){R=plan();mode='play';still=0;stat.plays++;lit=[0,0,0];bad=null;wide=1}}
   else if(mode==='play'){R.t+=dt;const[v,e,k]=where(R,R.t),[a,b]=at(R,v);const f=a-hand.x;hand.x+=(a-hand.x)*Math.min(1,dt*30);hand.y+=(b-hand.y)*Math.min(1,dt*30);if(Math.abs(f)>1)hand.f=Math.sign(f);hand.walk+=dt*16;hand.act=e?'punch':'';hand.k=e?Math.min(1,k/.62):0;if(e)hand.f=e.k.q===1?1:e.k.f;
     const near=Math.abs(hand.x-P.x)<46&&Math.abs(b-P.y)<70;
-    const n=R.ev[R.done];if(n&&R.t>=n.at){R.done++;shake=6;lit[n.k.q]=1;for(let i=0;i<7;i++)dust.push({x:PLACE[n.k.q][0],y:PLACE[n.k.q][1],vx:(i-3)*50,vy:120,t:.6});if(Math.abs(n.k.x-P.x)<60&&Math.abs(n.k.y-P.y)<70){hearts--;stat.hit++;bad={x:P.x,y:P.y,k:1};hurt(n.k.x);mode='back';R=null;say('Ow! That is where I knocked.',2.6);return}}
+    const n=R.ev[R.done];if(n&&R.t>=n.at){R.done++;shake=6;lit[n.k.q]=1;for(let i=0;i<7;i++)dust.push({x:PLACE[n.k.q][0],y:PLACE[n.k.q][1],vx:(i-3)*50,vy:120,t:.6});if(Math.abs(n.k.x-P.x)<60&&Math.abs(n.k.y-P.y)<70){if(!EASY)hearts--;stat.hit++;bad={x:P.x,y:P.y,k:1};hurt(n.k.x);mode='back';R=null;say('Ow! That is where I knocked.',2.6);return}}
     // he is not hit by being walked into: he is moved out of the way, and the hand has lost its place
     if(R&&near&&!e&&R.t>.3){stat.walked++;bad={x:P.x,y:P.y,k:0};P.tum=.35;P.kick=(hand.f||1)*150;mode='back';R=null;lost();say('I was standing on his road.',2.6);return}
     if(R&&R.t>=SAY+.05){mode='back';R=null;if(lit[0]&&lit[1]&&lit[2]){won=.01;hand.act='';said=''}else ask=1.8}}
@@ -121,5 +121,5 @@ c.addEventListener('keyup',e=>{K[e.key]=0;dir=(K.ArrowRight||0)-(K.ArrowLeft||0)
 function loop(n){let dt=Math.min(.1,(n-last)/1000||0);last=n;while(dt>0){step(Math.min(1/60,dt));dt-=1/60}draw();requestAnimationFrame(loop)}
 reset();requestAnimationFrame(loop);
 
-const b=document.getElementById('b');b.onclick=()=>{const e=B===2;B=e?2.5:2;SAY=e?2.3:2.8;b.textContent='Easy: '+(e?'on':'off');reset();c.focus({preventScroll:true})};document.getElementById('r').onclick=()=>{reset();c.focus({preventScroll:true})};
+const b=document.getElementById('b');b.onclick=()=>{EASY=1-EASY;const e=EASY;b.textContent='Easy: '+(e?'on':'off');reset();c.focus({preventScroll:true})};document.getElementById('r').onclick=()=>{reset();c.focus({preventScroll:true})};
 }</script></body></html>

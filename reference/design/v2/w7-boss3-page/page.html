@@ -23,5 +23,5 @@ section:nth-of-type(odd){background:#363c47}figure{margin:0}img{display:block;wi
 <p>This is a sketch in gray shapes, not the game&rsquo;s art. Nothing is built. On the keys, the arrows walk and hop, and the space bar knocks.</p></div>
 <script>{
 @game
-const b=document.getElementById('b');b.onclick=()=>{const e=B===2;B=e?2.5:2;SAY=e?2.3:2.8;b.textContent='Easy: '+(e?'on':'off');reset();c.focus({preventScroll:true})};document.getElementById('r').onclick=()=>{reset();c.focus({preventScroll:true})};
+const b=document.getElementById('b');b.onclick=()=>{EASY=1-EASY;const e=EASY;b.textContent='Easy: '+(e?'on':'off');reset();c.focus({preventScroll:true})};document.getElementById('r').onclick=()=>{reset();c.focus({preventScroll:true})};
 }</script></body></html>
