@@ -14,6 +14,7 @@ export const BUG_FRAMES = {
   pod: { w: 72, h: 92, ax: 0.5, ay: 0.55, what: 'a seed pod hung open like a lantern, EMPTY: a cup with a little seat in it, dull' },
   podLit: { w: 72, h: 92, ax: 0.5, ay: 0.55, what: 'the same pod with a light in it: its walls glow' },
   cord: { w: 10, h: 150, ax: 0.5, ay: 1, what: 'the root it hangs by, running up out of the picture' },
+  rootBars: { w: 76, h: 280, ax: 0.5, ay: 1, what: 'mangrove roots standing close across the way, light between them: a firefly fits, a sloth does not. Solid 32 px wide in its middle' },
   boat: { w: 104, h: 34, ax: 0.5, ay: 0.4, what: 'a curled seed shell that floats, no bigger than a hat: it carries one lantern' },
 } as const;
 export type BugFrame = keyof typeof BUG_FRAMES;
@@ -49,6 +50,11 @@ const PAINT: Record<BugFrame, (g: G, w: number, h: number) => void> = {
     g.strokeStyle = '#1b1512'; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(w / 2, h); g.bezierCurveTo(w / 2 + 3, h * 0.66, w / 2 - 3, h * 0.33, w / 2, 0); g.stroke();
     g.strokeStyle = '#7d6650'; g.lineWidth = 3; g.stroke();
   },
+  rootBars(g, w, h) {
+    // (four roots from the ground up, leaning into one another; dark, pale-edged, as the root shelves are)
+    const root = (x0: number, x1: number, wide: number, bend: number) => { for (const [c, k] of [['#1b1512', wide + 4], ['#5b4634', wide], ['#8a7054', wide * 0.34]] as const) { g.strokeStyle = c; g.lineWidth = k; g.lineCap = 'butt'; g.beginPath(); g.moveTo(x0 - (k < wide ? wide * 0.2 : 0), h); g.bezierCurveTo(x0 + bend, h * 0.7, x1 - bend, h * 0.32, x1 - (k < wide ? wide * 0.2 : 0), 0); g.stroke(); } };
+    root(w * 0.12, w * 0.3, 8, 5); root(w * 0.38, w * 0.44, 10, -5); root(w * 0.64, w * 0.58, 9, 5); root(w * 0.9, w * 0.72, 8, -4);
+  },
   boat(g, w, h) {
     g.beginPath(); g.moveTo(3, h * 0.3); g.quadraticCurveTo(w * 0.5, h * 0.52, w - 3, h * 0.2); g.bezierCurveTo(w * 0.9, h * 1.02, w * 0.16, h * 1.06, 3, h * 0.3); g.closePath();
     g.fillStyle = '#6d4e33'; g.fill(); g.strokeStyle = '#1b1512'; g.lineWidth = 2.6; g.lineJoin = 'round'; g.stroke();
@@ -60,11 +66,11 @@ function pod(g: G, w: number, h: number, lit: boolean) {
   const m = w / 2;
   g.lineJoin = 'round';
   g.beginPath(); g.moveTo(m, 3); g.bezierCurveTo(m + 10, 14, w - 4, h * 0.34, w - 5, h * 0.62); g.bezierCurveTo(w - 7, h * 0.9, m + 14, h - 4, m, h - 3); g.bezierCurveTo(m - 14, h - 4, 7, h * 0.9, 5, h * 0.62); g.bezierCurveTo(4, h * 0.34, m - 10, 14, m, 3); g.closePath();
-  g.fillStyle = lit ? '#e8a94a' : '#6f7358'; g.fill(); g.strokeStyle = '#1b1512'; g.lineWidth = 3; g.stroke();
+  g.fillStyle = lit ? '#e8a94a' : '#8b8560'; g.fill(); g.strokeStyle = '#1b1512'; g.lineWidth = 3; g.stroke();
   g.strokeStyle = lit ? '#fbd98a' : '#8d917a'; g.lineWidth = 2;
   for (const d of [-1, 1]) { g.beginPath(); g.moveTo(m + d * 4, 12); g.bezierCurveTo(m + d * 14, 24, w / 2 + d * (m - 11), h * 0.4, w / 2 + d * (m - 12), h * 0.64); g.stroke(); }
-  g.beginPath(); g.ellipse(m, h * 0.57, 22, 25, 0, 0, 7); g.fillStyle = lit ? '#fff2bc' : '#23281f'; g.fill(); g.strokeStyle = lit ? '#8a5a1c' : '#1b1512'; g.lineWidth = 2.6; g.stroke();
-  g.strokeStyle = lit ? '#8a5a1c' : '#9b8a68'; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath(); g.moveTo(m - 17, h * 0.74); g.lineTo(m + 17, h * 0.74); g.stroke();
+  g.beginPath(); g.ellipse(m, h * 0.57, 22, 25, 0, 0, 7); g.fillStyle = lit ? '#fff2bc' : '#3d3524'; g.fill(); g.strokeStyle = '#1b1512'; g.lineWidth = 5.6; g.stroke(); g.strokeStyle = lit ? '#ffe39a' : '#c98a3c'; g.lineWidth = 2.6; g.stroke();
+  g.strokeStyle = lit ? '#8a5a1c' : '#e0a24a'; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath(); g.moveTo(m - 17, h * 0.74); g.lineTo(m + 17, h * 0.74); g.stroke();
 }
 
 const baked = new Map<BugFrame, HTMLCanvasElement>();

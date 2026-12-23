@@ -50,15 +50,18 @@ export interface FirefliesRow {
   bunches?: readonly Bunch[];
   lanterns?: readonly Lantern[];
   guides?: readonly Guide[];
+  /** ROOT BARS across his way, that a firefly fits through and a sloth does not: each names a floor block of the beat's own, by its two sides (wall and all,
+   *  its top over his reach); its picture is roots with light between them (firefliesArt.ts rootBars) */
+  bars?: ReadonlyArray<{ x0: number; x1: number }>;
   /** the dry stretch where they settle on him */
   settle?: { x0: number; x1: number };
 }
-/** a beat's row as the stage carries it */
-export interface FirefliesLaid extends FirefliesRow { x0: number; x1: number }
+/** a beat's row as the stage carries it (`barsAt`: its bars as they stand, set by layBars) */
+export interface FirefliesLaid extends FirefliesRow { x0: number; x1: number; barsAt?: Array<{ x: number; w: number; top: number; foot: number }> }
 
 export const BUG = {
-  /** a bunch: half its size, how many */
-  r: 52, n: 5,
+  /** a bunch: half its size (Easy: this share of it), how many */
+  r: 52, easyR: 0.8, n: 5,
   /** he has been still this long (s) when the first sets off home */
   still: { normal: 0.45, easy: 0.32 },
   /** when each sets off after that (s): one, two, five. And how long each is on its way */
@@ -72,8 +75,12 @@ export const LANTERN = {
   near: 110,
   /** he stands no further under or over it than this (px) */
   reach: 260,
-  /** Flicker leans toward an empty one from this far (px) */
-  see: 360,
+  /** Flicker leans toward an empty one from this far (px), and never further out from Pokey than this: he is the hint, so he stays in the picture */
+  see: 360, lean: 96,
+  /** and he comes along to it from the pod he sits in while Pokey is still this far off (px) */
+  come: 640,
+  /** where the water he lights is just past the lip, it hangs no further back from that lip than this (px): he stands there and sees it whole on an upright phone */
+  lip: 130,
   /** he flies this fast (px/s), never longer than `most` nor shorter than `least` s */
   speed: 620, least: 0.45, most: 1.1,
   /** its water clears over (s), and goes gray after he has left it over (s) */
@@ -81,15 +88,16 @@ export const LANTERN = {
 } as const;
 /** a floating one waits when he is this share of its circle behind its middle; a bump takes this much of its circle; this many are all of it */
 /** (`even`: a light's row counts its quickest at half as much again as its mean; a floating one goes evenly, just under that) */
-export const FLOAT = { even: 1.4, behind: 0.5, bump: 0.25, bumps: 3 } as const;
+export const FLOAT = { even: 1.4, behind: 0.5, /** he is this share of its circle ahead of its middle: it hurries after him, this much faster */ ahead: 0.25, hurry: 1.6, bump: 0.25, bumps: 3 } as const;
 /** a fall puts him back to Flicker from no further than this (px) */
 export const BACK_MOST = 900;
 /** the dark: the most a level may ask, what a scattered bunch adds, the most there ever is, Easy's share, how far round him bunches count (px) */
 export const NIGHT = { most: 0.55, step: 0.2, top: 0.78, easy: 0.8, round: 760 } as const;
 /** settled on him: how many, over how long (s); the gap is this wide (px) and Flicker is in it this long after */
-export const SETTLE = { n: 34, over: 1.5, gap: 44, then: 0.35 } as const;
-/** the moment Flicker sits down in the gap, for a line that waits on it (direct/lay.ts Say.on) */
-export const GAP_FILLED = 'fireflies:gap';
+export const SETTLE = { n: 24, over: 1.5, gap: 44, then: 0.35 } as const;
+/** what a line may wait on (direct/lay.ts Say.on, unless): a scattered bunch is home because he stood still; Flicker has sat down in a pod he was called
+ *  to; Flicker sits in the gap */
+export const FIREFLIES_MOMENTS = { home: 'fireflies:home', called: 'fireflies:called', gap: 'fireflies:gap' } as const;
 
 /** him as a bunch feels him: a box, upright or stretched out in the water (world px) */
 export function hisBox(p: { x: number; y: number; swim?: unknown }): { x0: number; x1: number; y0: number; y1: number } {
@@ -97,6 +105,8 @@ export function hisBox(p: { x: number; y: number; swim?: unknown }): { x0: numbe
 }
 /** a swimmer's back is this far over his feet; floating (46 under the top) it shows this far over the water */
 const SWIM_TOP = 62, BACK_OVER = 16;
+/** a bunch's size on this setting (px, half) */
+export const ballOf = (b: Pick<Bunch, 'r'>, easy: boolean): number => (b.r ?? BUG.r) * (easy ? BUG.easyR : 1);
 /** a ball he can jump has its top no higher over the ground than this, one he walks under its foot no lower (px) */
 const OVER_MOST = 140, UNDER_LEAST = 96;
 /** does he touch a ball at (x, y), `r` px */
@@ -125,7 +135,27 @@ export function lightNamed(water: readonly OpenWaterRow[], id: string): { l: Wat
 }
 /** each beat's dark, for the veil (zones.ts 'dark'): its box is the beat's, the whole height of the world */
 export const nightZones = (rows: readonly FirefliesLaid[], height: number): Zone[] =>
-  rows.filter((r) => r.night !== undefined).map((r) => ({ kind: 'dark', x0: r.x0, x1: r.x1, top: -400, bottom: height + 400, baseY: height, dir: 1, period: 1, warn: 0, active: 1, force: 0, offset: 0, glow: true, lights: [] }));
+  rows.filter((r) => r.night !== undefined).map((r) => ({ kind: 'dark', x0: r.x0, x1: r.x1, top: -400, bottom: height + 400, baseY: height, dir: 1, period: 1, warn: 0, active: 1, force: 0, offset: 0, glow: true, night: true, lights: [] }));
+
+/** he cannot jump a wall this high (px): over his two jumps */
+const BARS_LEAST = 230;
+/** the floor blocks the rows call root bars: their own picture from now, no bank of earth. What is wrong, in words */
+export function layBars(rows: readonly FirefliesLaid[], platforms: Platform[]): string[] {
+  const bad: string[] = [];
+  for (const r of rows) for (const b of r.bars ?? []) {
+    const name = `the root bars at x ${b.x0}-${b.x1}`, p = platforms.find((q) => q.type === 'solid' && Math.abs(q.x - b.x0) < 1 && Math.abs(q.x + q.width - b.x1) < 1);
+    if (!p) { bad.push(`${name}: no floor of the beat stands there with those two sides`); continue; }
+    const by = platforms.filter((q) => q !== p && q.type === 'solid' && q.height > 80 && (Math.abs(q.x + q.width - b.x0) < 1 || Math.abs(q.x - b.x1) < 1)).map((q) => q.y), foot = Math.max(...by);
+    if (!(b.x1 - b.x0 >= 24 && b.x1 - b.x0 <= 60)) bad.push(`${name} are ${b.x1 - b.x0} px thick: 24 to 60`);
+    if (!by.length || foot - p.y < BARS_LEAST) { bad.push(`${name} stand ${by.length ? Math.round(foot - p.y) : 0} px over the ground beside them: ${BARS_LEAST} or more, or he jumps them`); continue; }
+    p.art = 'stilt';
+    // (the earth runs on under them: the floor before them goes as far as they do)
+    const under = platforms.find((q) => q !== p && q.type === 'solid' && Math.abs(q.x + q.width - b.x0) < 1 && Math.abs(q.y - foot) < 1);
+    if (under) under.width += b.x1 - b.x0;
+    (r.barsAt ??= []).push({ x: (b.x0 + b.x1) / 2, w: b.x1 - b.x0, top: p.y, foot });
+  }
+  return bad;
+}
 
 /** what is wrong with a stage's fireflies, in words (direct/lay.ts throws them); [] when they are right. Judged on the setting it is laid for */
 export function firefliesFaults(rows: readonly FirefliesLaid[], water: readonly OpenWaterRow[], platforms: readonly Platform[], easy: boolean): string[] {
@@ -180,9 +210,11 @@ export function firefliesFaults(rows: readonly FirefliesLaid[], water: readonly 
       if (room < 60) bad.push(`${name}: nowhere dry to stand by it (x ${a}-${z}, within ${LANTERN.reach} px of its height)`);
       if (at && at.l.to !== undefined && Math.abs(l.x - at.l.x) > 1) bad.push(`${name} floats: it stands over its own light, at x ${at.l.x}`);
       // (the bank he calls from runs down to its water: the light must reach that lip, or he steps off into the dark beside it)
-      if (at && at.l.to === undefined) for (const [lip, d] of [[at.w.x0, 1], [at.w.x1, -1]] as const) {
+      if (at) for (const [lip, d] of [[at.w.x0, 1], [at.w.x1, -1]] as const) {
         const by = platforms.filter((p) => p.type === 'solid' && !p.broken && p.x <= lip - d * 6 && p.x + p.width >= lip - d * 6 && p.y < at.w.y && p.y + p.height > at.w.y - 100);
         if (!by.length || by.some((p) => p.y < at.w.y - 100) || !by.some((p) => z > p.x && a < p.x + p.width)) continue;
+        if ((lip - l.x) * d > LANTERN.lip) bad.push(`${name} hangs ${Math.round((lip - l.x) * d)} px back from the lip at x ${lip}: over ${LANTERN.lip}, and one who stands at that lip on an upright phone does not see all of it`);
+        if (at.l.to !== undefined) continue;
         const [e0, e1] = lightReach(at.l, easy), short = d > 0 ? e0 - lip : lip - e1;
         if (short > -20) bad.push(`${name}: its light ends ${Math.round(short)} px short of the lip at x ${lip}, where he goes in: 20 px past it or more`);
       }
@@ -191,6 +223,7 @@ export function firefliesFaults(rows: readonly FirefliesLaid[], water: readonly 
     for (const g of r.guides ?? []) {
       const name = `Flicker's way from x ${g.x0}`;
       if (!g.stops.length) bad.push(`${name}: no stop`);
+      else if (Math.abs(g.stops[0].x - g.x0) > 400) bad.push(`${name}: its first stop is ${Math.round(Math.abs(g.stops[0].x - g.x0))} px on, over 400: an upright phone does not show him go there`);
       g.stops.forEach((s, i) => {
         own(s.light, `${name}, stop ${i + 1}`);
         const q = g.stops[i - 1];

@@ -23,7 +23,7 @@ export const GLOW_ROW = {
   /** each pool: its ends, its light (middle, half), its pod, where he stands for it */
   one: { x0: 1900, x1: 2720, light: 2310, r: 440, pod: 1932, stand: [1690, 1896] as const },
   two: { x0: 3280, x1: 4180, light: 3730, r: 480, pod: 3312, stand: [3110, 3276] as const, root: [3660, 3800] as const },
-  three: { x0: 5080, x1: 5900, light: 5490, r: 440, pod: 4900, stand: [4810, 4990] as const },
+  three: { x0: 5080, x1: 5900, light: 5490, r: 440, pod: 4952, stand: [4830, 4996] as const },
   four: { x0: 6800, x1: 7370, light: 7040, r: 265, pod: 6860, stand: [6572, 6690] as const, bars: [6700, 6732] as const, shelf: [6440, 6880] as const, vine: 6420, high: LAND - 300, curtain: [7160, 7192] as const },
   width: 8250,
 } as const;
@@ -52,7 +52,7 @@ export function glowToyLayout(_setting: Setting): DirectLayout {
       {
         name: 'B3 the third, back from the lip', x0: T.two.x1 + 240, x1: T.three.x1 + 160, floors: [bed(T.three), land(T.three.x1, T.four.bars[0])], flags: [{ x: T.two.x1 + 260, floor: LAND }],
         water: [{ kind: 'gray', x0: T.three.x0, x1: T.three.x1, y: TOP, bed: BED, lights: [{ id: 'three', x: T.three.light, r: T.three.r, from: 'none' }] }],
-        fireflies: { night: 0.4, lanterns: [{ x: T.three.pod, y: POD, light: 'three', stand: T.three.stand }] },
+        fireflies: { night: 0.4, lanterns: [{ x: T.three.pod, y: LAND - 142, light: 'three', stand: T.three.stand }] },
       },
       {
         name: 'C let go', x0: T.three.x1 + 160, x1: T.width,
@@ -62,7 +62,7 @@ export function glowToyLayout(_setting: Setting): DirectLayout {
         ],
         climbs: [{ x: T.four.vine, top: T.four.high, bottom: LAND }], flags: [{ x: T.three.x1 + 90, floor: LAND }],
         water: [{ kind: 'gray', x0: T.four.x0, x1: T.four.x1, y: TOP, bed: BED, lights: [{ id: 'four', x: T.four.light, r: T.four.r, from: 'none' }] }],
-        fireflies: { night: 0.42, lanterns: [{ x: T.four.pod, y: POD, light: 'four', stand: T.four.stand }] },
+        fireflies: { night: 0.42, lanterns: [{ x: T.four.pod, y: POD, light: 'four', stand: T.four.stand }], bars: [{ x0: T.four.bars[0], x1: T.four.bars[1] }] },
       },
     ],
   };
@@ -97,7 +97,7 @@ export function restToyLayout(_setting: Setting): DirectLayout {
       {
         name: 'C Flicker first', x0: T.wide.x1 + 120, x1: T.roots.x1 + 60, floors: [land(T.roots.x1, T.width)], flags: [{ x: T.wide.x1 + 140, floor: LAND }],
         water: [{ kind: 'gray', x0: T.roots.x0, x1: T.roots.x1, y: TOP, bed: BED, roots }],
-        fireflies: { night: 0.5, guides: [{ x0: T.roots.x0 - 260, stops: [...roots.map((q) => ({ x: (q.x0 + q.x1) / 2, y: TOP - 26 - 104 })), { x: T.roots.x1 + 60, y: LAND - 110 }] }] },
+        fireflies: { night: 0.5, guides: [{ x0: T.roots.x0 - 120, stops: [...roots.map((q) => ({ x: (q.x0 + q.x1) / 2, y: TOP - 26 - 104 })), { x: T.roots.x1 + 60, y: LAND - 110 }] }] },
       },
       { name: 'D the gap', x0: T.roots.x1 + 60, x1: T.width, flags: [{ x: T.roots.x1 + 100, floor: LAND }], fireflies: { night: 0.42, settle: { x0: T.settle[0], x1: T.settle[1] } } },
     ],

@@ -186,6 +186,8 @@ export interface PieceHurt {
 
 /** one piece running on this stage */
 export interface StagePiece {
+  /** (ENG-W6LEAF) the stage's dark is this piece's: its own words teach it, never the zone's fallback ("So dark. Follow the fireflies.") */
+  readonly ownDark?: true;
   /** the kind's id (pieces/index.ts), for tests and the recorder */
   readonly kind: string;
   /** the layers it draws on; it is asked to draw only on these */
