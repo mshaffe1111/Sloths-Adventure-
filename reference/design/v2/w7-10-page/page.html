@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>He does what I did</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}html,body{height:100%}body{margin:0;background:#12151d;color:#f1eee4;font:17px/1.4 system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+canvas{display:block;width:100%;flex:1 1 0;min-height:0;touch-action:none;user-select:none;-webkit-user-select:none;outline-offset:-4px}canvas:focus:not(:focus-visible){outline:none}
+.how{padding:8px 12px calc(10px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+#w{flex:1 0 100%;margin:0;min-height:1.4em;color:#ffd98a;font-weight:700;font-size:18px}.k{flex:1 0 100%;font-size:15px;display:flex;flex-wrap:wrap;gap:2px 16px}
+button{font:700 15px/1 system-ui,sans-serif;min-height:44px;min-width:44px;padding:0 10px;border-radius:12px;border:2px solid #7b8698;background:none;color:#f1eee4}button[aria-pressed=true]{border-color:#ffd98a;color:#ffd98a}#b{border-color:#ffd98a;color:#ffd98a;margin-left:auto}
+@media (orientation:landscape) and (max-height:500px){body{flex-direction:row}.how{width:168px;align-content:flex-start;flex:none;padding:10px}.k{display:none}button{flex:1 1 auto;padding:0 8px}#b{margin:0}}
+</style></head><body>
+<canvas id="c" tabindex="0" role="img" aria-label="A playable picture. Drag to walk, flick up to hop, tap to knock. A giant stone hand does what you did, a breath later."></canvas>
+<div class="how"><p id="w" role="status"></p><div class="k"><span><b>Drag</b> to walk</span><span><b>Flick up</b> to hop</span><span><b>Tap</b> to knock</span></div>
+<button type="button" data-p="0" aria-label="From the start">1</button><button type="button" data-p="1" aria-label="From round 2">2</button><button type="button" data-p="2" aria-label="From round 3">3</button><button id="e" type="button">Easy: off</button><button id="b" type="button">Again</button></div>
+<script>{
+@game
+}</script></body></html>
