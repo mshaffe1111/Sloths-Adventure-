@@ -1,7 +1,7 @@
 /**
  * dig — THE CARVING THAT IS DUG (ENG-W7DIG): a cut through earth. He moves four ways and digs as he goes, and his tunnels stay. Round
- * stones sit in the earth: dig out what is under one and it wobbles for a breath, then falls down the tunnel. Two beasts walk the tunnels,
- * and now and then one goes straight through the earth as a pair of eyes, slowly. A stone that lands on a beast sends it off the picture.
+ * stones sit in the earth: dig out what is under one and it wobbles for a breath, then falls down the tunnel. Beasts follow him down the
+ * tunnels; one that no tunnel leads from to him comes straight through the earth as a pair of eyes, slowly. A stone that lands on a beast sends it off the picture.
  * Nobody is hurt: touched, he is rubbed out and drawn again at the edge, his tunnels kept. Pure rules (picture.ts); drawn by digArt.ts.
  *
  * Places are in cells, a cell's middle at whole numbers. Everyone walks from middle to middle and turns only there; a turn asked a little
@@ -14,45 +14,44 @@ export const DIG = {
   dig: 4, walk: 5, beast: 2.6, eyes: 1.1, fall: 9,
   /** a turn asked this far past a middle still takes it (cells) */
   late: 0.4,
-  /** a stone wobbles this long before it falls, and lies this long where it lands (s) */
-  wobble: 1.2, lie: 0.9,
+  /** he stands right under a stone and holds it up; held this long (s), it comes down `let` s after he steps out. One he only dug under and
+   *  ran past shivers for `wobble` first. It lies `lie` where it lands */
+  held: 0.3, let: 0.5, wobble: 1.2, lie: 0.9,
   /** while a beast is left there are always this many stones to use: a new one is carved this long after there are fewer (s) */
-  keep: 2, recarve: 2.5,
-  /** one asleep wakes when its room is opened, and yawns this long before it comes (s) */
-  yawn: 3,
-  /** a beast goes as eyes after this long in its tunnels (s, least and most) */
-  roam: [7, 13] as const,
+  keep: 2, recarve: 1.2,
+  /** a beast no tunnel leads from to him goes through the earth as eyes, after this long in its own (s, least and most) */
+  roam: [4, 7] as const,
   /** they touch closer than this (cells); rubbed out and drawn again take this long (s), and nothing touches him this long after */
   /** rubbed out this many times, a beast stays away (and the next after as many more) */
   mercy: 3,
   /** a beast awake goes home by itself when none has gone for this long, with one left and with more (s): a picture never goes on for ever */
   alone: 35, together: 75,
   /** a beast at a corner takes the shortest tunnel to him this often, else any but back */
-  follow: 0.8,
+  follow: 0.9,
   /** pushing on out of the edge he came in at this long takes him out of the picture (s) */
   leave: 0.45,
   touch: 0.6, rub: 0.7, drawn: 0.7, safe: 1.5,
 } as const;
 
 /** how a dug carving is laid: `.` earth, `#` hard rock (never dug), `=` a hollow, `B` a beast in one, `Z` one asleep there till its room is
- *  opened, `O` a stone, `s` a seed, `P` the edge he comes in at; what ends it; how many stones there always are to use */
-export interface DigSpec { rows: readonly string[]; end: DigEnd; keep: number }
+ *  opened, `@` a face asleep that opens its eyes when the picture is done, `O` a stone, `s` a seed, `P` the edge he comes in at; what ends it; how many stones there always are to use */
+export interface DigSpec { rows: readonly string[]; end: DigEnd; keep: number; /** a beast woken, or sent home, yawns this long before it comes (s) */ yawn: number }
 /** the first (SCOUT-W7, w7-carvings/): open air along the top, one stone, two sleepers in their little rooms. Down the side, open one room,
  *  along the bottom to the other, up under the stone and out sideways: they follow, and it comes down on them */
-export const DIG_SMALL: DigSpec = { end: 'beasts', keep: 1, rows: [
+export const DIG_SMALL: DigSpec = { end: 'beasts', keep: 1, yawn: 3, rows: [
   'P========',
   '.........',
   '.........',
   '....O....',
   '.........',
   '.........',
-  '.=Z...Z=.',
+  '.=Z...Z=@',
   '.........',
   '.........',
 ] };
 /** a harder one: two beasts awake, three stones, four seeds. The only way in runs right under the first stone to the first seed, and once he
  *  has gone by the stone comes down behind him into an empty hollow */
-export const DIG_BIG: DigSpec = { end: 'beasts', keep: 2, rows: [
+export const DIG_BIG: DigSpec = { end: 'beasts', keep: 2, yawn: 2, rows: [
   '##O##....',
   'P....s...',
   '##=##....',
@@ -67,8 +66,8 @@ export const DIG_BIG: DigSpec = { end: 'beasts', keep: 2, rows: [
 export type DigEvent = 'dig' | 'seed' | 'wobble' | 'fall' | 'land' | 'one' | 'two' | 'rub' | 'drawn' | 'eyes' | 'out' | 'wake' | 'carve' | 'away' | 'leave' | 'done';
 export type DigEnd = 'either' | 'beasts' | 'seeds';
 interface Mover { x: number; y: number; way: Way | null }
-export interface Beast extends Mover { state: 'sleep' | 'yawn' | 'walk' | 'eyes' | 'gone'; until: number; fromX: number; fromY: number; /** under a stone: which */ under: number }
-export interface Stone { x: number; y: number; state: 'still' | 'wobble' | 'fall' | 'lie' | 'gone'; t: number; hit: number }
+export interface Beast extends Mover { state: 'sleep' | 'yawn' | 'walk' | 'eyes' | 'home' | 'gone'; until: number; fromX: number; fromY: number; /** its own room */ readonly homeX: number; readonly homeY: number; /** under a stone: which */ under: number }
+export interface Stone { x: number; y: number; state: 'still' | 'wobble' | 'fall' | 'lie' | 'gone'; t: number; hit: number; /** how long he has held it up, and how long it shivers before it falls (s) */ hold: number; wait: number }
 export interface Seed { x: number; y: number; got: boolean }
 
 export class DigGame {
@@ -85,7 +84,13 @@ export class DigGame {
   readonly start: { x: number; y: number };
   done = false;
   readonly squares: Square[] = [];
-  private readonly keep: number;
+  readonly spec: DigSpec;
+  /** the sleeping face, if there is one */
+  face: Square | null = null;
+  /** he is out at the edge and not pushing: only a push begun here takes him out */
+  private fresh = false;
+  /** squares that are not his: the open air he starts in; and those already handed out */
+  private readonly given: Uint8Array;
   readonly end: DigEnd;
   /** the turn he asked for in the middle of a square, still to take at the next one */
   private next: Way | null = null;
@@ -108,7 +113,7 @@ export class DigGame {
   constructor(spec: DigSpec, seed = 1) {
     const layout = spec.rows;
     this.end = spec.end;
-    this.keep = spec.keep;
+    this.spec = spec;
     this.rnd = dice(seed);
     this.rows = layout.length;
     this.cols = layout[0].length;
@@ -120,17 +125,20 @@ export class DigGame {
     layout.forEach((line, y) => [...line].forEach((c, x) => {
       if (this.rows > BOARD || line.length !== this.cols || this.cols > BOARD) throw new Error(`dig: row ${y} is ${line.length} wide, not ${this.cols}`);
       if ('P=BZ'.includes(c)) this.dug[this.at(x, y)] = 1;
-      if (c === '#') this.rock[this.at(x, y)] = 1;
+      if (c === '#' || c === '@') this.rock[this.at(x, y)] = 1;
       if (c === 'P') start = { x, y };
-      if (c === 'O') this.stones.push({ x, y, state: 'still', t: 0, hit: 0 });
+      if (c === '@') this.face = { x, y };
+      if (c === 'O') this.stones.push({ x, y, state: 'still', t: 0, hit: 0, hold: 0, wait: 0 });
       if (c === 's') this.seeds.push({ x, y, got: false });
-      if (c === 'B' || c === 'Z') this.beasts.push({ x, y, way: null, state: c === 'Z' ? 'sleep' : 'walk', until: this.roam() + 5, fromX: x, fromY: y, under: -1 });
+      if (c === 'B' || c === 'Z') this.beasts.push({ x, y, way: null, state: c === 'Z' ? 'sleep' : 'walk', until: this.roam() + 5, fromX: x, fromY: y, homeX: x, homeY: y, under: -1 });
     }));
     // (cells laid open side by side are one tunnel)
     for (let y = 0; y < this.rows; y++) for (let x = 0; x + 1 < this.cols; x++) if (this.dug[this.at(x, y)] && this.dug[this.at(x + 1, y)]) this.right[this.at(x, y)] = 1;
     for (let y = 0; y + 1 < this.rows; y++) for (let x = 0; x < this.cols; x++) if (this.dug[this.at(x, y)] && this.dug[this.at(x, y + 1)]) this.down[this.at(x, y)] = 1;
     this.hollow = this.dug.slice();
     this.start = start;
+    this.given = new Uint8Array(this.rows * this.cols);
+    for (const q of this.room(start.x, start.y)) this.given[this.at(q.x, q.y)] = 1;
     this.him = { ...start, way: null, state: 'in', t: 0, safe: 0, facing: 'right' };
   }
 
@@ -150,8 +158,21 @@ export class DigGame {
     else if (w === 'left') this.right[this.at(nx, ny)] = 1;
     else if (w === 'down') this.down[this.at(x, y)] = 1;
     else this.down[this.at(nx, ny)] = 1;
-    if (fresh) { this.squares.push({ x: nx, y: ny }); this.out.push('dig'); }
+    // (a room he opens is his too, every square of it, in the order he would come to them)
+    for (const q of fresh ? [{ x: nx, y: ny }] : this.room(nx, ny)) if (!this.given[this.at(q.x, q.y)]) { this.given[this.at(q.x, q.y)] = 1; this.squares.push(q); }
+    if (fresh) this.out.push('dig');
   }
+  /** the squares joined to this one that were hollow as it was laid */
+  private room(x0: number, y0: number): Square[] {
+    const all: Square[] = [{ x: x0, y: y0 }];
+    for (let i = 0; i < all.length; i++) for (const w of WAYS) {
+      const x = all[i].x + DX[w], y = all[i].y + DY[w];
+      if (this.open(all[i].x, all[i].y, w) && this.hollow[this.at(x, y)] && !all.some((q) => q.x === x && q.y === y)) all.push({ x, y });
+    }
+    return all;
+  }
+  /** the stone he is holding up, standing still right under it */
+  get holding(): Stone | undefined { const h = this.him; return h.state === 'in' ? this.stones.find((s) => s.state === 'still' && Math.abs(h.x - s.x) < 0.2 && Math.abs(h.y - s.y - 1) < 0.2) : undefined; }
   /** a stone that is there to bump into, in this cell */
   stoneAt(x: number, y: number): Stone | undefined { return this.stones.find((s) => s.state !== 'gone' && s.x === x && Math.abs(s.y - y) < 0.6); }
   /** may he go this way from this cell: inside, and no hard rock, no stone in it */
@@ -175,7 +196,8 @@ export class DigGame {
     this.leftWas = left;
     if (this.lone > (left === 1 && this.beasts.length > 1 ? DIG.alone : DIG.together)) { up[0].state = 'gone'; this.out.push('away'); }
     const seeds = this.seeds.every((s) => s.got), beasts = this.left === 0;
-    if ((beasts && this.end !== 'seeds') || (seeds && this.end !== 'beasts')) { this.done = true; this.out.push('done'); }
+    // (never while he is rubbed out: caught is not how a picture is won)
+    if (this.him.state === 'in' && ((beasts && this.end !== 'seeds') || (seeds && this.end !== 'beasts'))) { this.done = true; this.out.push('done'); }
     return this.out;
   }
 
@@ -192,8 +214,11 @@ export class DigGame {
     }
     // (out by the edge he came in at: pushed on for a moment, so a slip of the thumb does not)
     const home = Math.abs(h.x - this.start.x) < 1e-6 && Math.abs(h.y - this.start.y) < 1e-6;
-    this.push = home && way && !this.inside(this.start.x + DX[way], this.start.y + DY[way]) ? this.push + dt : 0;
-    if (this.push >= DIG.leave) { this.push = 0; h.safe = DIG.safe; this.out.push('leave'); }
+    // (and only by a push begun there: a thumb still held from before, or from when he was rubbed out, is not one)
+    const outward = home && !!way && !this.inside(this.start.x + DX[way], this.start.y + DY[way]);
+    this.fresh = home && (this.fresh || !outward);
+    this.push = outward && this.fresh ? this.push + dt : 0;
+    if (this.push >= DIG.leave) { this.push = 0; this.fresh = false; h.safe = DIG.safe; this.out.push('leave'); }
     // (a turn said and over in the middle of a square is taken at the next; a way let go is only let go)
     if (way) this.next = way; else if (this.next === h.way) this.next = null;
     let left = dt;
@@ -242,8 +267,9 @@ export class DigGame {
       const under = (y: number) => this.inside(s.x, y + 1) && !!this.dug[this.at(s.x, y + 1)] && !this.stones.some((q) => q !== s && q.state !== 'gone' && q.x === s.x && Math.abs(q.y - y - 1) < 0.6);
       // (it waits while he is below it, or on his way in or out of the place under it: it never starts to go before he has gone by)
       const h = this.him, below = h.state === 'in' && ((Math.abs(h.x - s.x) < 0.75 && h.y > s.y) || Math.hypot(h.x - s.x, h.y - s.y - 1) < 0.98);
-      if (s.state === 'still' && under(s.y) && !below) { s.state = 'wobble'; s.t = 0; this.out.push('wobble'); }
-      else if (s.state === 'wobble' && s.t >= DIG.wobble) {
+      if (s === this.holding) s.hold += dt;
+      if (s.state === 'still' && under(s.y) && !below) { s.state = 'wobble'; s.t = 0; s.wait = s.hold >= DIG.held ? DIG.let : DIG.wobble; this.out.push('wobble'); }
+      else if (s.state === 'wobble' && s.t >= s.wait) {
         s.state = 'fall'; s.t = 0; s.hit = 0;
         this.dug[this.at(s.x, s.y)] = 1;
         this.down[this.at(s.x, s.y)] = 1;
@@ -265,18 +291,18 @@ export class DigGame {
       }
     }
     // (while a beast is left there are always stones to use: a new one is carved in whole earth, not near him)
-    if (this.left > 0 && this.stones.filter((s) => s.state !== 'gone').length < this.keep) {
+    if (this.left > 0 && this.stones.filter((s) => s.state !== 'gone').length < this.spec.keep) {
       if ((this.none += dt) >= DIG.recarve) {
         // (in whole earth over whole earth; when that has all been dug, in a tunnel with whole earth under it)
         const spots: Array<[number, number]> = [], poor: Array<[number, number]> = [];
         for (let y = 2; y < this.rows - 2; y++) for (let x = 1; x < this.cols - 1; x++) {
           if (this.dug[this.at(x, y + 1)] || this.rock[this.at(x, y)] || this.rock[this.at(x, y + 1)] || this.seeds.some((q) => !q.got && q.x === x && (q.y === y || q.y === y + 1)) || Math.abs(x - this.him.x) + Math.abs(y - this.him.y) <= 2) continue;
           if (!this.dug[this.at(x, y)]) spots.push([x, y]);
-          else if (!this.beasts.some((b) => b.state !== 'gone' && Math.hypot(b.x - x, b.y - y) < 1.5) && !this.stoneAt(x, y)) poor.push([x, y]);
+          else if (!this.beasts.some((b) => b.state !== 'gone' && (Math.hypot(b.x - x, b.y - y) < 1.5 || (b.homeX === x && b.homeY === y))) && !this.stoneAt(x, y)) poor.push([x, y]);
         }
         if (!spots.length) spots.push(...poor);
         this.none = 0;
-        if (spots.length) { const [x, y] = spots[Math.floor(this.rnd() * spots.length)]; this.stones.push({ x, y, state: 'still', t: 0, hit: 0 }); this.out.push('carve'); }
+        if (spots.length) { const [x, y] = spots[Math.floor(this.rnd() * spots.length)]; this.stones.push({ x, y, state: 'still', t: 0, hit: 0, hold: 0, wait: 0 }); this.out.push('carve'); }
       }
     } else this.none = 0;
   }
@@ -295,7 +321,14 @@ export class DigGame {
     const h = this.him;
     if (b.state === 'sleep') {
       // (his room is open when he has dug his way into any part of it)
-      if (this.opened(b)) { b.state = 'yawn'; b.until = this.t + DIG.yawn; this.out.push('wake'); }
+      if (this.opened(b)) { b.state = 'yawn'; b.until = this.t + this.spec.yawn; this.out.push('wake'); }
+      return;
+    }
+    if (b.state === 'home') {
+      // (he was rubbed out: back through the earth to its own room, there as he is drawn again, and it yawns once more)
+      const u = Math.max(0, (b.until - this.t) / (DIG.rub + DIG.drawn));
+      b.x = b.homeX + (b.fromX - b.homeX) * u; b.y = b.homeY + (b.fromY - b.homeY) * u;
+      if (u === 0) { b.state = 'yawn'; b.until = this.t + this.spec.yawn; }
       return;
     }
     if (b.state === 'yawn') {
@@ -318,7 +351,8 @@ export class DigGame {
       const cx = Math.round(b.x), cy = Math.round(b.y);
       if (Math.abs(b.x - cx) < 1e-6 && Math.abs(b.y - cy) < 1e-6) {
         b.x = cx; b.y = cy;
-        if (this.t >= b.until && h.state === 'in' && cy > 0) {
+        const far = this.reach();
+        if (this.t >= b.until && h.state === 'in' && far[this.at(cx, cy)] === 99) {
           b.state = 'eyes'; b.fromX = cx; b.fromY = cy; b.way = null;
           this.out.push('eyes');
           return;
@@ -327,7 +361,7 @@ export class DigGame {
         if (!ways.length) { b.way = null; return; }
         const on = ways.filter((w) => !b.way || w !== BACK[b.way]), pick = on.length ? on : ways;
         // (mostly after him down his own tunnels, not always: it can be led, and it can be lost)
-        const far = this.reach(), near = (w: Way) => { const nx = cx + DX[w], ny = cy + DY[w]; return far[this.at(nx, ny)] * 100 + Math.hypot(nx - this.tx, ny - this.ty); };
+        const near = (w: Way) => { const nx = cx + DX[w], ny = cy + DY[w]; return far[this.at(nx, ny)] * 100 + Math.hypot(nx - this.tx, ny - this.ty); };
         b.way = this.rnd() < DIG.follow ? pick.reduce((a, w) => (near(w) < near(a) ? w : a)) : pick[Math.floor(this.rnd() * pick.length)];
       }
       const w = b.way!, f = w === 'left' || w === 'right' ? b.x * DX[w] : b.y * DY[w], next = Math.floor(f + 1 + 1e-6), d = Math.min(go, next - f);
@@ -368,7 +402,7 @@ export class DigGame {
     const h = this.him;
     this.stones.forEach((s, i) => {
       if (s.state !== 'fall') return;
-      for (const b of this.beasts) if (b.state !== 'gone' && b.state !== 'eyes' && b.under < 0 && Math.abs(b.x - s.x) < 0.55 && b.y - s.y > -0.3 && b.y - s.y < 0.8) { b.under = i; s.hit++; }
+      for (const b of this.beasts) if (b.state !== 'gone' && b.state !== 'eyes' && b.state !== 'home' && b.under < 0 && Math.abs(b.x - s.x) < 0.55 && b.y - s.y > -0.3 && b.y - s.y < 0.8) { b.under = i; s.hit++; }
       if (h.state === 'in' && h.safe <= 0 && Math.abs(h.x - s.x) < 0.5 && h.y - s.y > -0.2 && h.y - s.y < 0.8) this.rubOut();
     });
     if (h.state !== 'in' || h.safe > 0) return;
@@ -379,6 +413,7 @@ export class DigGame {
     h.state = 'rub'; h.t = 0; h.way = null;
     this.rubs++;
     this.out.push('rub');
+    for (const b of this.beasts) if (b.under < 0 && (b.state === 'walk' || b.state === 'eyes' || b.state === 'yawn')) Object.assign(b, { state: 'home', way: null, fromX: b.x, fromY: b.y, until: this.t + DIG.rub + DIG.drawn });
     // (kind: every so many times one beast stays away)
     if (this.rubs % DIG.mercy === 0) {
       const b = this.beasts.find((q) => q.state !== 'gone' && q.under < 0);

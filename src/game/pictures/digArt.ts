@@ -19,6 +19,9 @@ function tunnels(ctx: CanvasRenderingContext2D, g: DigGame) {
   }
 }
 
+/** how far a held stone and he shake (cells): more the longer he holds it */
+const tremble = (hold: number) => 0.012 + 0.05 * Math.min(1, hold / 2.5);
+
 function sloth(ctx: CanvasRenderingContext2D, g: DigGame, C: Material) {
   const h = g.him;
   if (h.state === 'in' && h.safe > 0 && Math.floor(h.safe * 8) % 2) ctx.globalAlpha = 0.45;
@@ -29,15 +32,24 @@ function sloth(ctx: CanvasRenderingContext2D, g: DigGame, C: Material) {
     // (rubbed out: he goes from the top down behind a cloud of chalk; drawn again: he comes back the same way)
     ctx.beginPath(); ctx.rect(-0.6, 0.6 - 1.2 * u, 1.2, 1.2 * u); ctx.clip();
   }
-  const step = h.way ? Math.sin(g.t * 16) * 0.07 : 0, side = h.facing === 'left' ? -1 : 1;
+  const step = h.way ? Math.sin(g.t * 16) * 0.07 : 0, side = h.facing === 'left' ? -1 : 1, up = g.holding;
   ctx.scale(side, 1);
-  if (h.facing === 'up' || h.facing === 'down') ctx.rotate(h.facing === 'up' ? -0.35 : 0.35);
-  dot(ctx, -0.12, 0.3 + step, 0.12, H.dark); dot(ctx, 0.16, 0.3 - step, 0.12, H.dark);
+  if (up) {
+    // (he holds the stone up: both paws flat on it, his knees bent, and he shakes with it the longer he stands)
+    const k = tremble(up.hold);
+    ctx.translate(Math.sin(g.t * 41) * k * 0.6, 0.09);
+    ctx.strokeStyle = H.dark; ctx.lineWidth = 0.13; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-0.2, 0.02); ctx.lineTo(-0.33, -0.28); ctx.lineTo(-0.25, -0.57); ctx.moveTo(0.22, 0.02); ctx.lineTo(0.35, -0.28); ctx.lineTo(0.27, -0.57); ctx.stroke();
+    dot(ctx, -0.25, -0.59, 0.085, H.dark); dot(ctx, 0.27, -0.59, 0.085, H.dark);
+    dot(ctx, -0.24, 0.27, 0.12, H.dark); dot(ctx, 0.26, 0.27, 0.12, H.dark);
+    ctx.scale(1.06, 0.92);
+  } else if (h.facing === 'up' || h.facing === 'down') ctx.rotate(h.facing === 'up' ? -0.35 : 0.35);
+  if (!up) { dot(ctx, -0.12, 0.3 + step, 0.12, H.dark); dot(ctx, 0.16, 0.3 - step, 0.12, H.dark); }
   dot(ctx, 0, 0.1, 0.3, H.fur); dot(ctx, 0.08, 0.14, 0.17, H.cream);
   dot(ctx, 0.05, -0.16, 0.27, H.fur); dot(ctx, 0.12, -0.13, 0.19, H.cream);
   dot(ctx, 0.04, -0.14, 0.065, H.dark); dot(ctx, 0.22, -0.14, 0.065, H.dark); dot(ctx, 0.05, -0.15, 0.028, H.eye); dot(ctx, 0.23, -0.15, 0.028, H.eye);
   dot(ctx, 0.14, -0.06, 0.035, H.ink);
-  dot(ctx, 0.32 + step, 0.12, 0.08, H.dark);
+  if (!up) dot(ctx, 0.32 + step, 0.12, 0.08, H.dark);
   ctx.restore();
   ctx.globalAlpha = 1;
   if (h.state === 'rub') for (let i = 0; i < 6; i++) { ctx.globalAlpha = 0.7 * (1 - h.t / DIG.rub); dot(ctx, h.x + Math.cos(i * 2.1) * 0.5, h.y + 0.6 - 1.2 * u + Math.sin(i * 3.3) * 0.14, 0.13, C.light); }
@@ -48,14 +60,14 @@ function beasts(ctx: CanvasRenderingContext2D, g: DigGame, C: Material) {
   for (const b of g.beasts) {
     if (b.state === 'gone') continue;
     const sx = Math.sign(g.him.x - b.x) || 1;
-    if (b.state === 'eyes') {
+    if (b.state === 'eyes' || b.state === 'home') {
       const blink = (g.t * 0.7 + b.fromX) % 1 < 0.06;
       if (!blink) for (const d of [-0.15, 0.15]) { dot(ctx, b.x + d, b.y, 0.13, C.ink); dot(ctx, b.x + d, b.y, 0.1, C.light); dot(ctx, b.x + d + 0.04 * sx, b.y, 0.045, C.ink); }
       continue;
     }
     ctx.save();
     ctx.translate(b.x, b.y);
-    const asleep = b.state === 'sleep', yawn = b.state === 'yawn' ? Math.min(1, (b.until - g.t) / DIG.yawn) : 0;
+    const asleep = b.state === 'sleep', yawn = b.state === 'yawn' ? Math.min(1, (b.until - g.t) / g.spec.yawn) : 0;
     if (b.under >= 0) ctx.scale(1.25, 0.4);
     // (asleep it lies low and breathes; woken, it stretches up and yawns before it comes)
     else if (asleep) { const br = Math.sin(g.t * 2.2 + b.fromX) * 0.05; ctx.translate(0, 0.12 - br * 0.3); ctx.scale(1.08, 0.78 + br); }
@@ -85,6 +97,7 @@ function stones(ctx: CanvasRenderingContext2D, g: DigGame, C: Material) {
     if (s.state === 'gone') continue;
     ctx.save();
     ctx.translate(s.x, s.y);
+    if (s === g.holding) { ctx.translate(Math.sin(g.t * 41) * tremble(s.hold), 0); ctx.rotate(Math.sin(g.t * 37) * tremble(s.hold)); }
     if (s.state === 'wobble') { ctx.translate(Math.sin(s.t * 34) * 0.06, 0); ctx.rotate(Math.sin(s.t * 34) * 0.12); }
     if (s.state === 'lie') ctx.globalAlpha = Math.min(1, (DIG.lie - s.t) / 0.35);
     dot(ctx, 0, 0, 0.45, C.looseEdge); dot(ctx, 0, 0, 0.4, C.loose);
@@ -92,6 +105,30 @@ function stones(ctx: CanvasRenderingContext2D, g: DigGame, C: Material) {
     ctx.beginPath(); ctx.arc(0, 0, 0.23, 0.4, 5.2); ctx.stroke();
     ctx.restore();
   }
+}
+
+/** the face in the wall, asleep; when the picture is done its eyes open and so does its mouth: the way on */
+function face(ctx: CanvasRenderingContext2D, g: DigGame, C: Material) {
+  if (!g.face) return;
+  const wake = g.done, br = Math.sin(g.t * 1.6) * 0.012;
+  ctx.save();
+  ctx.translate(g.face.x, g.face.y);
+  ctx.fillStyle = C.hard; ctx.beginPath(); ctx.roundRect(-0.47, -0.47, 0.94, 0.94, 0.22); ctx.fill();
+  ctx.fillStyle = C.loose; ctx.beginPath(); ctx.roundRect(-0.42, -0.42 - br, 0.84, 0.84 + br, 0.19); ctx.fill();
+  ctx.strokeStyle = C.looseEdge; ctx.lineWidth = 0.055;
+  // (its brow and its long flat nose: a face of stone, not a beast's)
+  ctx.beginPath();
+  if (wake) for (const d of [-1, 1]) { ctx.moveTo(0.33 * d, -0.22); ctx.quadraticCurveTo(0.2 * d, -0.37, 0.07 * d, -0.25); }
+  else { ctx.moveTo(-0.32, -0.23); ctx.lineTo(-0.06, -0.2); ctx.moveTo(0.06, -0.2); ctx.lineTo(0.32, -0.23); }
+  ctx.moveTo(-0.06, -0.2); ctx.lineTo(-0.06, 0.05); ctx.lineTo(0.06, 0.05); ctx.lineTo(0.06, -0.2); ctx.stroke();
+  for (const d of [-0.2, 0.2]) {
+    if (wake) { dot(ctx, d, -0.07, 0.1, C.looseEdge); dot(ctx, d, -0.07, 0.078, C.light); dot(ctx, d - 0.02, -0.06, 0.038, C.ink); }
+    else { ctx.beginPath(); ctx.arc(d, -0.1, 0.085, 0.12 * Math.PI, 0.88 * Math.PI); ctx.stroke(); }
+  }
+  // (awake it smiles, and its smile is lit from inside)
+  if (wake) { ctx.fillStyle = C.light; ctx.beginPath(); ctx.moveTo(-0.24, 0.14); ctx.quadraticCurveTo(0, 0.21, 0.24, 0.14); ctx.quadraticCurveTo(0.17, 0.38, 0, 0.38); ctx.quadraticCurveTo(-0.17, 0.38, -0.24, 0.14); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+  else { ctx.beginPath(); ctx.moveTo(-0.14, 0.24); ctx.lineTo(0.14, 0.24); ctx.stroke(); }
+  ctx.restore();
 }
 
 export function drawDig(ctx: CanvasRenderingContext2D, g: DigGame, cell: number, C: Material) {
@@ -102,7 +139,7 @@ export function drawDig(ctx: CanvasRenderingContext2D, g: DigGame, cell: number,
   ctx.translate(0.5, 0.5);
   ctx.fillStyle = C.fleck;
   for (let i = 0; i < g.cols * g.rows; i += 2) { const x = i % g.cols, y = Math.floor(i / g.cols); ctx.fillRect(x - 0.3 + ((i * 7) % 5) * 0.12, y - 0.25 + ((i * 3) % 4) * 0.14, 0.13, 0.06); }
-  for (let i = 0; i < g.rock.length; i++) if (g.rock[i]) {
+  for (let i = 0; i < g.rock.length; i++) if (g.rock[i] && !(g.face && i === g.at(g.face.x, g.face.y))) {
     const x = i % g.cols, y = Math.floor(i / g.cols);
     ctx.fillStyle = C.hard; ctx.fillRect(x - 0.5, y - 0.5, 1, 1);
     ctx.fillStyle = C.hardTop; ctx.fillRect(x - 0.42, y - 0.42, 0.84, 0.1);
@@ -118,6 +155,7 @@ export function drawDig(ctx: CanvasRenderingContext2D, g: DigGame, cell: number,
     ctx.fillStyle = C.ink; ctx.beginPath(); ctx.ellipse(s.x, s.y + 0.03, 0.2, 0.27, 0.5, 0, TAU); ctx.fill();
     ctx.fillStyle = C.pick; ctx.beginPath(); ctx.ellipse(s.x, s.y + 0.03, 0.14 + b, 0.21 + b, 0.5, 0, TAU); ctx.fill();
   }
+  face(ctx, g, C);
   stones(ctx, g, C); beasts(ctx, g, C);
   sloth(ctx, g, C);
   ctx.restore();

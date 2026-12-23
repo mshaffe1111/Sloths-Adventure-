@@ -21,7 +21,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([na
   page.on('pageerror', (e) => errors.push(e.message.slice(0, 200)));
   page.on('console', (m) => { if (m.type() === 'error' && !/404/.test(m.text())) errors.push(m.text().slice(0, 200)); });
   const shot = (n) => page.screenshot({ path: path.join(out, `dig-${n}-${name}.jpg`), type: 'jpeg', quality: 86 });
-  const S = () => page.evaluate(() => { const e = window.__toy.engine(), f = e.pieces.find((q) => q.kind === 'picture'), g = f.run?.game.game; return { x: e.player.x, y: e.player.y, phase: f.run?.phase ?? null, stone: f.walls[0].stone, again: !!document.querySelector('.ft-again'), g: g && { x: g.him.x, y: g.him.y, way: g.him.way, state: g.him.state, cols: g.cols, seeds: g.seeds, beasts: g.beasts.map((b) => b.state), stones: g.stones.map((s) => ({ x: s.x, y: s.y, state: s.state })), rubs: g.rubs, done: g.done, rock: [...g.rock] } }; });
+  const S = () => page.evaluate(() => { const e = window.__toy.engine(), f = e.pieces.find((q) => q.kind === 'picture'), g = f.run?.game.game; return { x: e.player.x, y: e.player.y, phase: f.run?.phase ?? null, stone: f.walls[0].stone, again: !!document.querySelector('.ft-again'), g: g && { x: g.him.x, y: g.him.y, way: g.him.way, state: g.him.state, cols: g.cols, seeds: g.seeds, beasts: g.beasts.map((b) => b.state), at: g.beasts.map((b) => ({ x: b.x, y: b.y, state: b.state })), sent: g.sent, stones: g.stones.map((s) => ({ x: s.x, y: s.y, state: s.state })), rubs: g.rubs, done: g.done, rock: [...g.rock] } }; });
   const until = async (fn, s = 12) => { for (const end = Date.now() + s * 1000; Date.now() < end; await page.waitForTimeout(16)) { const q = await S(); if (fn(q)) return q; } throw new Error(`stuck: ${JSON.stringify(await S()).slice(0, 700)}`); };
   const cdp = await ctx.newCDPSession(page), fing = { x: width / 2, y: height * 0.72, down: false };
   const send = (type) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: fing.x, y: fing.y, id: 1 }] });
@@ -50,7 +50,25 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([na
     await shot('2-going-in');
     await until((q) => q.phase === 'play');
     await shot('3-in');
-    if (kind === 'dig-small') { await to(3, 0); await to(3, 3); await page.waitForTimeout(300); await shot('4-small'); await to(3, 6); await to(2, 6); await shot('5-small-a-room'); await lift(); await page.waitForTimeout(450); const had = await S(); await cdp.send('Emulation.setDeviceMetricsOverride', { width: height, height: width, deviceScaleFactor: 2, mobile: true }); await page.waitForTimeout(350); const now = await S(); { const { data } = await cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: 86 }); fs.writeFileSync(path.join(out, `dig-turned-from-${name}.jpg`), Buffer.from(data, 'base64')); } await cdp.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 2, mobile: true }); await page.waitForTimeout(250); console.log(`${name}: turned while he digs: ${now.g.x === had.g.x && now.g.y === had.g.y && now.phase === 'play' ? 'he stands where he stood, the picture goes on' : (bad++, `CHANGED ${JSON.stringify([had.g.x, had.g.y, now.g.x, now.g.y, now.phase])}`)}`); for (const [x, y] of [[3, 6], [3, 7], [5, 7], [5, 6], [6, 6], [5, 6], [4, 6], [4, 4]]) await to(x, y); await shot('6-small-up-under-it'); await to(5, 4); await to(5, 2); await lift(); await page.waitForTimeout(900); await shot('7-small-it-falls'); await page.waitForTimeout(1500); const q = await S(); console.log(`${name}: the small carving's road by a finger: beasts ${q.g ? q.g.beasts.join(' ') : 'gone'}, rubbed out ${q.g?.rubs}`); }
+    if (kind === 'dig-small') { await to(3, 0); await to(3, 3); await page.waitForTimeout(300); await shot('4-small'); await to(3, 6); await to(2, 6); await shot('5-small-a-room'); await lift(); await page.waitForTimeout(450); const had = await S(); await cdp.send('Emulation.setDeviceMetricsOverride', { width: height, height: width, deviceScaleFactor: 2, mobile: true }); await page.waitForTimeout(350); const now = await S(); { const { data } = await cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: 86 }); fs.writeFileSync(path.join(out, `dig-turned-from-${name}.jpg`), Buffer.from(data, 'base64')); } await cdp.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 2, mobile: true }); await page.waitForTimeout(250); console.log(`${name}: turned while he digs: ${now.g.x === had.g.x && now.g.y === had.g.y && now.phase === 'play' ? 'he stands where he stood, the picture goes on' : (bad++, `CHANGED ${JSON.stringify([had.g.x, had.g.y, now.g.x, now.g.y, now.phase])}`)}`); for (const [x, y] of [[3, 6], [3, 7], [5, 7], [5, 6], [6, 6], [5, 6], [4, 6], [4, 4]]) await to(x, y); await lift();
+      // (he holds the stone up till one is close, and steps out on the side they do not come from; then the next stone, till both are gone)
+      const near = (g) => Math.min(99, ...g.at.filter((b) => b.state === 'walk').map((b) => Math.hypot(b.x - g.x, b.y - g.y)));
+      let first = true;
+      for (const end = Date.now() + 60000; Date.now() < end;) {
+        const { g, phase } = await S();
+        if (!g || g.done || phase !== 'play') break;
+        const s = g.stones.find((q) => q.state === 'still' && Math.round(q.x) === Math.round(g.x) && Math.round(q.y) === Math.round(g.y) - 1);
+        if (!s) { const t = g.stones.find((q) => q.state === 'still'); if (!t || g.state !== 'in') { await lift(); await page.waitForTimeout(80); continue; } if (Math.round(g.y) !== t.y + 1) await to(Math.round(g.x), t.y + 1); await to(t.x, t.y + 1); await lift(); continue; }
+        if (near(g) > 2.4) { await page.waitForTimeout(16); continue; }
+        if (first) await shot('6-small-he-holds-it');
+        const side = g.x < 7 ? 'right' : 'left';
+        await slide(...V[side]); await page.waitForTimeout(260); await lift();
+        if (first) { await until((q) => !q.g || q.g.stones.every((t) => t.state !== 'wobble'), 3); await shot('7-small-it-falls'); first = false; }
+      }
+      const q = await S();
+      console.log(`${name}: the first picture by a finger: beasts ${q.g ? q.g.beasts.join(' ') : 'gone'}, sent off by a stone ${q.g?.sent}, rubbed out ${q.g?.rubs}, done ${q.g?.done}`);
+      if (q.phase === 'hold') await shot('8-small-the-face-wakes'); else if (!q.g?.done) throw new Error('the first picture not done in a minute');
+    }
     else {
     await go('right', (q) => q.g.x >= 3.2, 5);
     await shot('4-under-the-first-stone');

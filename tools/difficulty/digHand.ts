@@ -1,7 +1,7 @@
 /**
  * THE DUG CARVING PLAYED BY A HUMAN HAND (ENG-W7DIG): the shared hand's lateness (hand.ts HANDS) on dig.ts, two ways of playing:
  *   seeds   he digs to the nearest seed, keeping off a beast near him
- *   stones  he wakes any sleepers, goes under a stone, waits for a beast to follow, climbs up to the stone and steps aside
+ *   stones  he wakes any sleepers, goes up under the nearest stone, holds it till a beast is two squares off, and steps aside
  *   npx tsx tools/difficulty/digHand.ts [--n 60]
  * It says whether each ending can be done, how long it takes and how often he is rubbed out. It cannot say which is more fun.
  */
@@ -39,7 +39,9 @@ function toward(g: DigGame, goal: (x: number, y: number) => boolean, fear: numbe
 
 export function play(spec: DigSpec, plan: Plan, who: Who, seed: number, cap = 240): DigPlay {
   const g = new DigGame(spec, seed), r = dice(seed + 1000), H = HANDS[who];
-  let said: Way | null = null, want: Way | null = null, due = 0, stuck = 0, trap: { s: number; go: boolean; side: Way } | null = null, away = 0;
+  let said: Way | null = null, want: Way | null = null, due = 0, stuck = 0, trap: { s: number; side: Way } | null = null, away = 0;
+  /** how far from the nearest beast this step takes him */
+  const run = (w: Way) => Math.min(99, ...g.beasts.filter((b) => b.state === 'walk').map((b) => Math.hypot(b.x - Math.round(g.him.x) - DX[w], b.y - Math.round(g.him.y) - DY[w])));
   const think = (): Way | null => {
     const h = g.him;
     if (h.state !== 'in') return null;
@@ -48,24 +50,24 @@ export function play(spec: DigSpec, plan: Plan, who: Who, seed: number, cap = 24
     // (sleepers: he goes and opens their rooms first, the left one first, and only then to the stone)
     const z = g.beasts.find((b) => b.state === 'sleep');
     if (z) return toward(g, (x, y) => x === z.x && y === z.y, 8);
-    if (trap && (g.stones[trap.s].state !== 'still')) trap = null;
-    if (!trap) {
-      let k = -1;
-      g.stones.forEach((s, i) => { if (s.state === 'still' && s.y + 3 < g.rows && (k < 0 || Math.hypot(s.x - hx, s.y - hy) < Math.hypot(g.stones[k].x - hx, g.stones[k].y - hy))) k = i; });
-      if (k < 0) return toward(g, (x, y) => g.beasts.every((b) => b.state === 'gone' || Math.hypot(b.x - x, b.y - y) > 4), 8);
-      const s = g.stones[k];
-      trap = { s: k, go: false, side: g.free(s.x, s.y + 1, 'right') ? 'right' : 'left' };
+    const near = Math.min(99, ...g.beasts.filter((b) => b.state === 'walk').map((b) => Math.hypot(b.x - h.x, b.y - h.y)));
+    // (stepped aside: he stays there and watches it come down, and only runs if one is on him)
+    if (trap) {
+      const s = g.stones[trap.s];
+      if (s.state === 'still' && hx === s.x && hy === s.y + 1) return near < 2.2 ? trap.side : null;
+      if (s.state !== 'gone' && s.state !== 'lie' && near > 1.4) return hx === s.x ? trap.side : null;
+      if (s.state === 'gone' || s.state === 'lie') trap = null;
+      else return WAYS.filter((w) => g.free(hx, hy, w) && hx + DX[w] !== s.x).sort((a, b) => run(b) - run(a))[0] ?? null;
     }
-    const s = g.stones[trap.s], base = Math.min(s.y + 4, g.rows - 1);
-    if (!trap.go) {
-      if (hx === s.x && hy === base) {
-        // (he waits at the foot of it for one to come near, and then up)
-        if (g.beasts.some((b) => b.state === 'walk' && b.under < 0 && Math.hypot(b.x - h.x, b.y - h.y) < 3)) trap.go = true; else return null;
-      } else return toward(g, (x, y) => x === s.x && y === base, 6);
-    }
-    if (hx === s.x && hy > s.y + 1) return 'up';
-    if (hx === s.x) return trap.side;
-    return g.free(hx, hy, trap.side) ? trap.side : WAYS.find((w) => (w === 'left' || w === 'right' ? w === trap!.side : true) && g.free(hx, hy, w)) ?? null;
+    // (to the nearest stone, up under it, and he holds it till one is close; out on the side they do not come from)
+    let k = -1;
+    g.stones.forEach((s, i) => { if (s.state === 'still' && s.y + 1 < g.rows && !g.rock[g.at(s.x, s.y + 1)] && (k < 0 || Math.hypot(s.x - hx, s.y - hy) < Math.hypot(g.stones[k].x - hx, g.stones[k].y - hy))) k = i; });
+    if (k < 0) return near < 4 ? WAYS.filter((w) => g.free(hx, hy, w)).sort((a, b) => run(b) - run(a))[0] ?? null : null;
+    const s = g.stones[k];
+    if (hx !== s.x || hy !== s.y + 1) return toward(g, (x, y) => x === s.x && y === s.y + 1, 6);
+    const sides = (['right', 'left'] as const).filter((w) => g.free(hx, hy, w));
+    trap = { s: k, side: sides.find((w) => !g.open(hx, hy, w)) ?? sides[0] ?? 'down' };
+    return null;
   };
   let t = 0;
   for (; t < cap && !g.done; t += DT) {
@@ -82,9 +84,10 @@ export function play(spec: DigSpec, plan: Plan, who: Who, seed: number, cap = 24
 function main() {
   const i = process.argv.indexOf('--n'), n = i > 0 ? Number(process.argv[i + 1]) : 60;
   const mean = (v: number[]) => (v.length ? v.reduce((a, b) => a + b, 0) / v.length : NaN);
+  const mid = (v: number[]) => { const o = [...v].sort((a, b) => a - b); return `${o[o.length >> 2]?.toFixed(0)} to ${o[(o.length * 3) >> 2]?.toFixed(0)}`; };
   for (const [name, spec, plan] of [['small', DIG_SMALL, 'stones'], ['big, beasts', DIG_BIG, 'stones'], ['big, seeds ', { ...DIG_BIG, end: 'seeds' }, 'seeds']] as Array<[string, DigSpec, Plan]>) for (const who of ['sure', 'ordinary', 'child'] as const) {
     const q = Array.from({ length: n }, (_, k) => play(spec, plan, who, k + 1)), ok = q.filter((p) => p.done);
-    console.log(`${name} ${who.padEnd(8)} done ${ok.length} of ${n}, ${mean(ok.map((p) => p.seconds)).toFixed(0)} s (longest ${Math.max(0, ...ok.map((p) => p.seconds)).toFixed(0)}); rubbed out ${mean(q.map((p) => p.rubs)).toFixed(1)} a play, never ${q.filter((p) => !p.rubs).length}; beasts sent off by a stone ${mean(q.map((p) => p.sent)).toFixed(1)}, two at once in ${q.filter((p) => p.pairs).length}; stayed away ${mean(q.map((p) => p.away)).toFixed(1)}; pushed at something shut ${mean(q.map((p) => p.stuck)).toFixed(1)} s`);
+    console.log(`${name} ${who.padEnd(8)} done ${ok.length} of ${n}, ${mean(ok.map((p) => p.seconds)).toFixed(0)} s (middle half ${mid(ok.map((p) => p.seconds))}, longest ${Math.max(0, ...ok.map((p) => p.seconds)).toFixed(0)}); rubbed out ${mean(q.map((p) => p.rubs)).toFixed(1)} a play, never ${q.filter((p) => !p.rubs).length}; beasts sent off by a stone ${mean(q.map((p) => p.sent)).toFixed(1)}, both under a stone in ${q.filter((p) => p.sent >= 2).length}, at once in ${q.filter((p) => p.pairs).length}; stayed away ${mean(q.map((p) => p.away)).toFixed(1)}; pushed at something shut ${mean(q.map((p) => p.stuck)).toFixed(1)} s`);
   }
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();
