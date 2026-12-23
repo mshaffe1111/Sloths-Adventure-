@@ -4,8 +4,7 @@
  * thin bare end where he cannot. It always comes from somewhere: it arches down into the ground or the water, or hangs from a trunk. The engine does the moving (engine.ts clawMove); this only draws.
  */
 import { canvasLost } from '../canvasLost.ts';
-import type { ClawRoot } from '../clawRoot.ts';
-import { roundsAt } from '../clawRoot.ts';
+import { CLAW, roundsAt, type ClawRoot } from '../clawRoot.ts';
 import { drawRopeTuck } from '../heroRope.ts';
 import { drawHeroSprite } from '../heroSprite.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
@@ -70,8 +69,8 @@ function paint(r: ClawRoot): Pic {
       c.save(); c.globalCompositeOperation = 'destination-out'; c.fillStyle = g; c.fillRect(f.end < 0 ? r.x0 - wide : r.x1 - 90, f.y - 2, wide + 90, SINK + 4); c.restore();
     }
     c.translate(r.x0, r.y);
-    // (thickest at its heart, thinning to a bare end; swollen a little at each knuckle)
-    const thin = (t: number): number => Math.min(left || stands(-1) ? 1 : 0.42 + t * 2.6, right || stands(1) ? 1 : 0.42 + (1 - t) * 2.6, 1);
+    // (its whole thickness wherever his hands go, CLAW.tip in from a bare end, and to a point past that; swollen a little at each knuckle)
+    const thin = (t: number): number => Math.min(left || stands(-1) ? 1 : 0.3 + (0.7 * t * w) / CLAW.tip, right || stands(1) ? 1 : 0.3 + (0.7 * (1 - t) * w) / CLAW.tip, 1);
     const knuckle = (t: number): number => 4 * Math.max(0, Math.sin(t * w * 0.021 + at(r, 3) * 6)) ** 3;
     const top = (t: number) => bend(r, t) + (1 - thin(t)) * h * 0.16 - knuckle(t) * 0.25, low = (t: number) => h * (0.16 + 0.84 * thin(t)) + bend(r, t) * 1.6 + knuckle(t);
     const edge = (f: (t: number) => number, back: boolean) => { for (let i = 0; i <= n; i++) { const t = (back ? n - i : i) / n; c.lineTo(t * w, f(t)); } };
@@ -136,11 +135,22 @@ function paint(r: ClawRoot): Pic {
 const RUN = 340;
 function upright(r: ClawRoot, x0: number, x1: number, y0: number, y1: number, kind: 'stump' | 'foot' | 'run', n: number): Pic {
   const w = x1 - x0;
-  return sheet(x0 - PAD, y0 - (kind === 'stump' ? PAD : 0), x1 + PAD, y1 + (kind === 'run' ? 0 : 6), (c) => {
-    const flare = kind !== 'run';
-    const sides = () => { c.lineTo(x0 + 2, y1 - (flare ? 46 : 0)); if (flare) c.quadraticCurveTo(x0 + 2, y1 - 9, x0 - 14, y1 + 3); };
+  const flare = kind !== 'run', SPREAD = 92;
+  return sheet(x0 - (flare ? SPREAD + 12 : PAD), y0 - (kind === 'stump' ? PAD : 0), x1 + (flare ? SPREAD + 12 : PAD), y1 + (flare ? r.thick + 8 : 0), (c) => {
+    // (the root comes OUT of the tree: ridges run down off its foot and on along the root, both ways, the far ones first; its bark lies over the joint)
+    if (flare) for (const i of [2, 1, 0]) for (const d of [-1, 1] as const) {
+      const ex = d < 0 ? x0 : x1, far = Math.min(SPREAD - i * 26, d < 0 ? x0 - r.x0 - 4 : r.x1 - x1 - 4), a = at(r, n * 17 + i * 5 + d);
+      if (far < 12) continue;
+      limb(c, curve([ex - d * (10 + i * 0.13 * w), y1 - 96 + i * 16], [ex - d * (4 + i * 0.1 * w), y1 - 34 + i * 10], [ex + d * far * 0.25, y1 + 3 + i * 9], [ex + d * far, y1 + 7 + i * 10 + a * 3]), (u) => (24 - i * 3) * (1 - u) ** 0.75 + 3);
+    }
+    const sides = () => { c.lineTo(x0 + 2, y1 - (flare ? 74 : 0)); if (flare) c.quadraticCurveTo(x0 + 1, y1 - 22, x0 - 20, y1 + 4); };
     c.beginPath(); c.moveTo(x0 + 2, y0 + (kind === 'stump' ? 14 : 0)); sides();
-    if (flare) { c.lineTo(x1 + 14, y1 + 3); c.quadraticCurveTo(x1 - 2, y1 - 9, x1 - 2, y1 - 46); } else c.lineTo(x1 - 2, y1);
+    // (its foot ends in lobes over the root's face, never in a straight cut)
+    if (flare) {
+      const m = Math.max(3, Math.round(w / 30)), dx = (w + 40) / m;
+      for (let i = 0; i < m; i++) { const a = x0 - 20 + i * dx; c.quadraticCurveTo(a + dx * 0.5, y1 + 14 + r.thick * 0.55 * (0.5 + 0.5 * at(r, n * 13 + i)), a + dx, y1 + (i === m - 1 ? 4 : 7 + 5 * at(r, n * 11 + i))); }
+      c.quadraticCurveTo(x1 - 1, y1 - 22, x1 - 2, y1 - 74);
+    } else c.lineTo(x1 - 2, y1);
     c.lineTo(x1 - 2, y0 + (kind === 'stump' ? 14 : 0));
     if (kind === 'stump') { const m = Math.max(4, Math.round(w / 16)); for (let i = m; i >= 0; i--) c.lineTo(x0 + (i / m) * w, y0 + (i % 2 ? -9 * at(r, n * 31 + i) : 5 + 9 * at(r, n * 31 + i))); }
     c.closePath();
@@ -149,14 +159,16 @@ function upright(r: ClawRoot, x0: number, x1: number, y0: number, y1: number, ki
     c.fillStyle = g; c.fill();
     c.save(); c.clip();
     for (let i = 1, k = Math.round(w / 14); i < k; i++) {
-      const x = x0 + (i * w) / k, a = at(r, i * 7 + n), spread = (y: number) => (flare && y > y1 - 46 ? ((x - (x0 + x1) / 2) / w) * 26 * ((y - y1 + 46) / 46) ** 2 : 0);
-      c.beginPath(); for (let y = y0 - 10; y <= y1 + 8; y += 10) c.lineTo(x + spread(y) + Math.sin(((y - y0) / RUN) * Math.PI * 2 * (1 + (i % 3)) + a * 6) * 3, y);
+      const x = x0 + (i * w) / k, a = at(r, i * 7 + n), spread = (y: number) => (flare && y > y1 - 74 ? ((x - (x0 + x1) / 2) / w) * 40 * ((y - y1 + 74) / 74) ** 2 : 0);
+      c.beginPath(); for (let y = y0 - 10; y <= y1 + (flare ? 30 : 8); y += 10) c.lineTo(x + spread(y) + Math.sin(((y - y0) / RUN) * Math.PI * 2 * (1 + (i % 3)) + a * 6) * 3, y);
       c.strokeStyle = i % 3 ? 'rgba(25,20,17,0.6)' : 'rgba(170,162,146,0.35)'; c.lineWidth = i % 3 ? 1.8 : 1.3; c.stroke();
     }
     c.restore();
     c.strokeStyle = INK; c.lineWidth = 3;
     if (kind === 'stump') { c.stroke(); return; }
-    for (const [x, s] of [[x0 + 2, -1], [x1 - 2, 1]] as const) { c.beginPath(); c.moveTo(x, y0 - 4); c.lineTo(x, y1 - (flare ? 46 : -4)); if (flare) c.quadraticCurveTo(x, y1 - 9, x + s * 16, y1 + 3); c.stroke(); }
+    // (a trunk has no line across where it runs on)
+    for (const [x, s] of [[x0 + 2, -1], [x1 - 2, 1]] as const) { c.beginPath(); c.moveTo(x, y0 - 4); c.lineTo(x, y1 - (flare ? 74 : -4)); if (flare) c.quadraticCurveTo(x - s, y1 - 22, x + s * 18, y1 + 4); c.stroke(); }
+    if (flare) { const m = Math.max(3, Math.round(w / 30)), dx = (w + 40) / m; c.beginPath(); c.moveTo(x0 - 20, y1 + 4); for (let i = 0; i < m; i++) { const a = x0 - 20 + i * dx; c.quadraticCurveTo(a + dx * 0.5, y1 + 14 + r.thick * 0.55 * (0.5 + 0.5 * at(r, n * 13 + i)), a + dx, y1 + (i === m - 1 ? 4 : 7 + 5 * at(r, n * 11 + i))); } c.lineWidth = 2; c.stroke(); }
   });
 }
 
@@ -172,12 +184,12 @@ class ClawRootPiece implements StagePiece {
     this.rows = roots.flatMap((r) => {
       const t = r.trunk, foot = r.y - 160, low = Math.max(r.y + r.thick + PAD, ...(r.feet ?? []).map((f) => f.y + 50));
       return [
+        { x0: r.x0 - 130, x1: r.x1 + 130, y0: r.y, y1: low, make: () => paint(r), pic: null },
         ...(t ? [
           { x0: t.x0, x1: t.x1, y0: -Infinity, y1: foot, run: foot, make: () => upright(r, t.x0, t.x1, foot - RUN, foot, 'run', 5), pic: null },
-          { x0: t.x0, x1: t.x1, y0: foot, y1: r.y, make: () => upright(r, t.x0, t.x1, foot, r.y, 'foot', 5), pic: null },
+          { x0: t.x0 - 104, x1: t.x1 + 104, y0: foot, y1: r.y + r.thick, make: () => upright(r, t.x0, t.x1, foot, r.y, 'foot', 5), pic: null },
         ] : []),
-        ...(r.stumps ?? []).map((q, n) => ({ x0: q.x0, x1: q.x1, y0: r.y - q.up, y1: r.y, make: () => upright(r, q.x0, q.x1, r.y - q.up, r.y, 'stump', n), pic: null })),
-        { x0: r.x0 - 130, x1: r.x1 + 130, y0: r.y, y1: low, make: () => paint(r), pic: null },
+        ...(r.stumps ?? []).map((q, n) => ({ x0: q.x0 - 104, x1: q.x1 + 104, y0: r.y - q.up, y1: r.y + r.thick, make: () => upright(r, q.x0, q.x1, r.y - q.up, r.y, 'stump', n), pic: null })),
       ];
     });
   }

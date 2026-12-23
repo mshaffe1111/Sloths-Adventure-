@@ -21,6 +21,8 @@ export const CLAW = {
   near: 44,
   /** round an end his body swings out this far from the root's own end (px) */
   out: 20,
+  /** at an end that is not round he hangs no nearer to its tip than this (px): his hands are on wood, not beside it */
+  tip: 22,
   /** hands this far over / under the underside take hold (px), and out past an end this far */
   over: 12,
   under: 30,
@@ -132,6 +134,9 @@ const ease = (u: number): number => u * u * (3 - 2 * u);
 const underY = (r: ClawRoot): number => r.y + r.thick + HANG_DROP;
 export const roundsAt = (r: ClawRoot, end: -1 | 1): boolean => r.round === 'both' || r.round === (end < 0 ? 'left' : 'right');
 
+/** the reach of his hands along its underside: up to a round end, a little short of any other */
+export const clawSpan = (r: ClawRoot): readonly [number, number] => [r.x0 + (roundsAt(r, -1) ? 0 : CLAW.tip), r.x1 - (roundsAt(r, 1) ? 0 : CLAW.tip)];
+
 /** where his feet are, `u` of the way from the top (0) to the underside (1) of `r`: straight round at `x`, or round an `end` */
 export function clawPlace(r: ClawRoot, mode: ClawState['mode'], u: number, x: number, end: -1 | 1): { x: number; y: number } {
   if (mode === 'under') return { x, y: underY(r) };
@@ -185,14 +190,14 @@ export function clawStep(r: ClawRoot, s: ClawState, pad: ClawPad, dt: number, ro
     return place(null);
   }
   if (pad.down && s.fresh) return place('drop');
-  const v = pad.dir * (r.speed ?? CLAW.speed), was = s.x;
+  const v = pad.dir * (r.speed ?? CLAW.speed), was = s.x, [lo, hi] = clawSpan(r);
   s.x += v * dt;
   // (caught out past an end he comes onto it at a hand's slide, never a jump)
-  if (was < r.x0) s.x = Math.min(r.x0, was + ROPE_SLIDE * dt);
-  else if (was > r.x1) s.x = Math.max(r.x1, was - ROPE_SLIDE * dt);
-  else if (s.x <= r.x0 || s.x >= r.x1) {
-    const end: -1 | 1 = s.x <= r.x0 ? -1 : 1;
-    s.x = end < 0 ? r.x0 : r.x1;
+  if (was < lo) s.x = Math.min(lo, was + ROPE_SLIDE * dt);
+  else if (was > hi) s.x = Math.max(hi, was - ROPE_SLIDE * dt);
+  else if (s.x <= lo || s.x >= hi) {
+    const end: -1 | 1 = s.x <= lo ? -1 : 1;
+    s.x = end < 0 ? lo : hi;
     // (past a round end: up its side and on; any other end he holds on at)
     if (pad.dir === end && roundsAt(r, end) && room(s.x)) Object.assign(s, { mode: 'round', to: -1, u: 1, end });
   }
