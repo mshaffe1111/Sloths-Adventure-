@@ -132,3 +132,7 @@ difficulty meter's by ten beats whose pieces are gone), and a report.
 | 8 | Saves survive | a finished save with every find, medal and memory of live 0.10.20, opened on the store build of `d9f4d8650`: nothing gone, nothing changed; World 5 reads 10 of 11 cleared with its 30 stars; every medal shown is still won (CHECKED, REL-52). The one new count, flowers from the shy orchids, starts at nothing beside the old one. A run cut off at a flag of an old 5-5 to 5-9 starts the new stage at its beginning (read in the code, `startAtFlag`) |
 
 The APK's build inputs (`android/`, `capacitor.config.ts`, `public/`, `scripts/`) are untouched; only package.json's version number moves.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+https://claude.ai/code/session_01FhBbYNkzDVWVCfHCwa76yD
