@@ -13,7 +13,7 @@ import { drawAfter, drawRiser, drawWarning, warmRings } from '../ringsArt.ts';
 import { grayAt, ringsAt, RISERS } from '../ringsUp.ts';
 import {
   BASKET, BASKET_BROKE, DRIFT, driftMid, BASKET_CAUGHT, BASKET_IN, BASKET_GIFT, BASKET_LOOKED, BASKET_ROLLED, COMES, GIFT, ROLL, SAID, feetOf, floorUnder, frontOf, LEAVES, LOOK, lookAt, lookTimes, NEAR, placeOf, pullAt, QUEUE, SIT, sitAt, sitArc,
-  SITTER_SEEN, spearTimes, STILL, breathUp, NAP, NAP_PETAL, noseOf, type NapRow, type LunchRow, type LookPhase, type LookTimes, type OtterAt, type SitPhase, type SitRow,
+  SITTER_SEEN, spearTimes, STILL, breathUp, DASH, NAP, plainReach, runsOf, NAP_PETAL, noseOf, type NapRow, type LunchRow, type LookPhase, type LookTimes, type OtterAt, type SitPhase, type SitRow,
 } from '../basketRow.ts';
 import type { Collectible, Platform } from '../types.ts';
 import { inLight, LIGHT, lightAt, type LightNow, type LitSpan, litSpans } from '../basketLight.ts';
@@ -53,6 +53,8 @@ export interface RowNow {
   lights?: LightNow[];
   /** and what each one's light lies on, both sides of him, to its full reach */
   lies?: LitSpan[][];
+  /** its long runs (LunchRow.dash): each one's start, and the next safe place */
+  dashes?: Array<{ from: { x: number; y: number }; to: { x: number; y: number } }>;
   /** the roll (LunchRow.roll): not yet, on its way, dizzy at the bottom, or over; how far it has come (px), its way (px/s), since when (s); its foot, and how fast it falls */
   roll?: { at: 'before' | 'goes' | 'dizzy' | 'over'; s: number; v: number; t: number; y: number; vy: number };
   /** the lunch hidden in it (LunchRow.gift): done; the visit now: how long (s), and from where he came to where he stands */
@@ -104,7 +106,7 @@ export class BasketPiece implements StagePiece {
 
   constructor(stage: GeneratedStage, host: PieceHost) {
     const easy = (this.easy = host.easy), water = stage.openWater ?? [];
-    this.rows = (stage.lunch ?? []).map((row) => ({ row, t: lookTimes(row, easy), clock: NaN, phase: 'free', s: 0, u: 0, since: -1, who: -1, side: 1, mild: false, slept: false, seen: 0, done: false, pull: 0, bites: 0, ...(row.roll ? { roll: { at: 'before' as const, s: 0, v: 0, t: 0, y: 0, vy: 0 } } : {}), ...(row.gift !== undefined ? { gift: { done: false, t: -1, x: 0, to: 0 } } : {}), ...(row.sweep ? { lights: row.otters.map((_, i) => lightAt(row.sweep!, i, 0, easy)), lies: row.otters.map((o) => litSpans(stage.platforms, water, o.x, feetOf(o, row.floor), row.sweep!.reach)) } : {}) }));
+    this.rows = (stage.lunch ?? []).map((row) => ({ row, t: lookTimes(row, easy), clock: NaN, phase: 'free', s: 0, u: 0, since: -1, who: -1, side: 1, mild: false, slept: false, seen: 0, done: false, pull: 0, bites: 0, ...(row.roll ? { roll: { at: 'before' as const, s: 0, v: 0, t: 0, y: 0, vy: 0 } } : {}), ...(row.gift !== undefined ? { gift: { done: false, t: -1, x: 0, to: 0 } } : {}), ...(row.dash ? { dashes: runsOf(row, stage.platforms).filter((q) => q.to.x - q.from.x > plainReach(lookTimes(row, easy))) } : {}), ...(row.sweep ? { lights: row.otters.map((_, i) => lightAt(row.sweep!, i, 0, easy)), lies: row.otters.map((o) => litSpans(stage.platforms, water, o.x, feetOf(o, row.floor), row.sweep!.reach)) } : {}) }));
     this.rows.forEach((r, i) => { for (const p of r.row.at) { const h = placeOf(p, r.row.floor); this.baskets.push({ row: i, home: h, x: h.x, y: h.y, left: false, gone: false, fish: 0, fishT: 9 }); } });
     this.rows.forEach((r, i) => {
       const d = r.row.drift;
@@ -207,6 +209,8 @@ export class BasketPiece implements StagePiece {
       else if (p.grounded) { this.worn.x = p.x; this.worn.y = p.y; }
     } else this.stepIn(host);
     for (const r of this.rows) if (r.raft) this.stepRaft(r, dt, host);
+    // (he sits where a long run starts: the picture opens until the next safe place is in it)
+    if (this.worn && p.grounded) for (const r of this.rows) for (const { from, to } of r.done ? [] : r.dashes ?? []) if (p.x > from.x - DASH.near && p.x < from.x + 12 && Math.abs(p.y - from.y) < BASKET.bump) host.frame({ x0: p.x - BASKET.half, x1: to.x + BASKET.half, y0: Math.min(p.y, to.y) - 130, y1: Math.max(p.y, to.y) + 24, wide: DASH.wide });
     this.moved = !p.grounded || Math.abs(p.vx) > STILL || (this.strains && !!this.worn) ? this.moved + dt : 0;
     if (this.still !== null && (Math.abs(p.x - this.still) > MOVED || p.vy < -60)) this.still = null;
     if (this.still === null) for (const r of this.rows) if (!r.row.sweep) this.stepRow(r, dt, host);

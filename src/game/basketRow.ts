@@ -87,6 +87,9 @@ export interface LunchRow {
   at: readonly Place[];
   /** the free time between two looks (s, Normal; Easy is its share longer). Unset: LOOK.free */
   free?: number;
+  /** A LONG RUN: on Normal a run from where a basket stops to the next one, or to the row's end, may be as long as leaves him DASH.left s before somebody has seen him, his real
+   *  run reckoned (dashReach). While he sits at its start the view opens until the next safe place is in it. Easy keeps the plain rule: one more basket on the way */
+  dash?: true;
   queue?: QueueRow;
   /** past this x his basket comes to bits, for good, and nobody on this row looks again */
   breaks?: number;
@@ -162,6 +165,27 @@ export function lookTimes(row: Pick<LunchRow, 'free' | 'queue'>, easy: boolean):
   const s: On = easy ? 'easy' : 'normal', k = LOOK.free.easy / LOOK.free.normal;
   const free = Math.max(row.free !== undefined ? row.free * (easy ? k : 1) : LOOK.free[s], row.queue ? queueNeeds(easy) : 0);
   return { ears: LOOK.ears[s], look: LOOK.look[s], free, first: LOOK.first[s], grace: LOOK.grace[s] };
+}
+/** a long run (s): what must be left over, a late thumb, his start out of a stand; the share of a full run his hops leave him; the view's own cap (Pokey still 42 css px
+ *  tall on an upright phone), and how near its start he sits when it opens (px) */
+export const DASH = { left: 0.4, thumb: 0.2, start: 0.25, share: 0.96, wide: 1.88, near: 120 } as const;
+/** the free time is his, and the ears, and the grace: what is left of them after a run of so many px (s); and the longest run there may be (px) */
+export const dashSpare = (t: LookTimes, px: number): number => t.free + t.ears + t.grace - DASH.thumb - DASH.start - px / (PHYS.maxRun * DASH.share);
+export const dashReach = (t: LookTimes): number => Math.floor(dashSpare(t, DASH.left * PHYS.maxRun * DASH.share) * PHYS.maxRun * DASH.share);
+/** from where a basket stops, out and into the next one between two looks: a run, and half a second to see it is time */
+export const plainReach = (t: LookTimes): number => Math.round((t.free - 0.9) * PHYS.maxRun * 0.9);
+/** the runs out of cover on a row, in order: from where a basket stops to the next basket, or (`end`) to the end of the stretch */
+export function runsOf(r: LunchRow, platforms: readonly Platform[]): Array<{ from: { x: number; y: number }; to: { x: number; y: number }; end?: true }> {
+  const at = r.at.map((p) => placeOf(p, r.floor)).sort((a, b) => a.x - b.x), out: ReturnType<typeof runsOf> = [], last = r.breaks !== undefined ? Math.min(r.x1, r.breaks) : r.x1;
+  for (let b = at[0], k = 0; b && k < 40; k++) {
+    const from = shuffleEnd(platforms, b.x, b.y, 1, last);
+    if (from.x >= last - 12) break;
+    const next = at.find((q) => q.x > from.x + 6);
+    out.push({ from, to: next ?? { x: r.x1, y: floorUnder(platforms, r.x1, from.y - 200, 500)?.y ?? from.y }, ...(next ? {} : { end: true as const }) });
+    if (!next) break;
+    b = next;
+  }
+  return out;
 }
 /** the spear on the queue: the same rings as everywhere (ringsUp.ts) */
 export const spearTimes = (easy: boolean): RingsTimes => ringsTimes({ at: 0, up: 'spear' }, easy);
@@ -299,17 +323,9 @@ export function basketFaults(rows: readonly LunchRow[], sits: readonly SitRow[],
       if (!o || !(o.x - to >= ROLL.nose[0] && o.x - to <= ROLL.nose[1])) bad.push(`${roll}: its otter stands ${o ? `${o.x - to} px past the stop` : 'nowhere'}: ${ROLL.nose[0]} to ${ROLL.nose[1]}`);
       if (!(from >= r.x0 - 60 && to <= r.x1)) bad.push(`${roll} is not in the stretch they watch`);
     }
-    // (from where a basket stops, out and into the next one between two looks: a run, and half a second to see it is time)
-    const reach = Math.round((t.free - 0.9) * PHYS.maxRun * 0.9);
-    for (let x = at[0].x, y = at[0].y, k = 0; k < 40; k++) {
-      const end = shuffleEnd(platforms, x, y, 1, r.breaks !== undefined ? Math.min(r.x1, r.breaks) : r.x1);
-      if (end.x >= (r.breaks !== undefined ? Math.min(r.x1, r.breaks) : r.x1) - 12) break;
-      const next = at.find((b) => b.x > end.x + 6);
-      const to = next ? next.x : r.x1;
-      if (to - end.x > reach) { bad.push(`${name}: his basket stops at x ${Math.round(end.x)} and ${next ? `the next one is ${Math.round(to - end.x)} px on` : `the stretch ends ${Math.round(to - end.x)} px on`}: over ${reach}, further than he gets between two looks on ${on}`); break; }
-      if (!next) break;
-      x = next.x; y = next.y;
-    }
+    const long = !!r.dash && !easy, reach = long ? dashReach(t) : plainReach(t);
+    if (r.dash && (r.queue || r.roll)) bad.push(`${name}: a long run, and a queue or a roll: one thing at a time`);
+    for (const { from, to, end } of runsOf(r, platforms)) if (to.x - from.x > reach) { bad.push(`${name}: his basket stops at x ${Math.round(from.x)} and ${end ? `the stretch ends ${Math.round(to.x - from.x)} px on` : `the next one is ${Math.round(to.x - from.x)} px on`}: over ${reach}, ${long ? `which leaves him ${DASH.left} s` : 'further than he gets between two looks'} on ${on}`); break; }
     // (a flag in the stretch: he comes back watched, with nothing on)
     for (const f of flags) if (f.x > r.x0 && f.x < r.x1 && Math.abs(f.y - r.floor) < 320) bad.push(`${name}: a flag at x ${f.x} inside it: he would come back watched, with no basket on. Before the first basket, or past the end`);
     if (r.breaks !== undefined && !(r.breaks > r.x0 && r.breaks <= r.x1)) bad.push(`${name}: it breaks at x ${r.breaks}, not in the stretch`);
