@@ -81,6 +81,7 @@ import { ringsBotStep } from './ringsSkill.ts'; // (ENG-W6A)
 import { vBotStep } from './vSkill.ts'; // (ENG-W6A)
 import { roofBotStep } from './roofLeafSkill.ts'; // (ENG-W6LEAF)
 import { lightBotStep } from './lightSkill.ts'; // (ENG-W6A)
+import { basketBotStep } from './basketSkill.ts'; // (ENG-W6BASKET)
 import { clawBotStep } from './clawSkill.ts'; // (ENG-W6CLAW)
 import { mudBotStep } from './mudSkill.ts'; // (ENG-W6MUD)
 import { tideBotStep, TIDE_SKILL } from './tideSkill.ts'; // [ENG-W6TIDE]
@@ -9284,6 +9285,7 @@ export class FirstTimerRun {
     const claw = clawBotStep(this); if (claw) { if (claw.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(claw.pad); } // the Claw's marked roots (clawSkill.ts, ENG-W6CLAW)
     const roof = roofBotStep(this); if (roof) { if (roof.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(roof.pad); } // the roof leaf (roofLeafSkill.ts, ENG-W6LEAF)
     const light = notIn(this) ? null : lightBotStep(this); if (light) { if (light.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(light.pad); } // light on gray water (lightSkill.ts, ENG-W6A)
+    const lunch = basketBotStep(this); if (lunch) { if (lunch.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(lunch.pad); } // two in one basket (basketSkill.ts, ENG-W6BASKET)
     const mud = mudBotStep(this); if (mud) return this.thumbOn(mud); // soft mud (mudSkill.ts, ENG-W6MUD)
     const tide = tideBotStep(this); if (tide) { if (tide.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(tide.pad); } // water that moves, and the wheels that move it (tideSkill.ts, ENG-W6TIDE)
     const moon = this.moonPad(); // ENG-W5H

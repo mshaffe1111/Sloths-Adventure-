@@ -177,6 +177,9 @@ export interface GeneratedStage {
   fireflies?: import('./fireflies.ts').FirefliesLaid[];
   /** Dot is away for the whole level (direct/lay.ts DirectLayout.dotAway; ENG-W6LIGHTS): the engine says none of its own lines */
   dotAway?: true;
+  /** TWO IN ONE BASKET, the otters who look, and the one who sits on a stump (basketRow.ts; pieces/basketPiece.ts; ENG-W6BASKET; direct/lay.ts Beat.lunch, Beat.sits) */
+  lunch?: import('./basketRow.ts').LunchRow[];
+  sitters?: import('./basketRow.ts').SitRow[];
   /** THE V (theV.ts; pieces/theVPiece.ts runs and draws it; direct/lay.ts Beat.theV): who strolls under him in its gray water */
   theV?: import('./theV.ts').VRow[];
   // [ENG-W6MUD] soft mud he digs (softMud.ts, pieces/mudPiece.ts; Beat.digs); Dot's place (dotPlace.ts, pieces/dotPlacePiece.ts; Beat.dot); the jackfruit (jackfruit.ts, pieces/jackfruitPiece.ts)

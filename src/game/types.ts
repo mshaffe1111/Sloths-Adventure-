@@ -465,8 +465,11 @@ export interface Platform {
   ownLook?: boolean;
   /** (World 5) a floor low between two banks that is there to be landed on: no pit's shade is laid on it (protoArt.ts drawGround) */
   lit?: boolean;
-  /** (World 5) a thin bough that hangs by silk threads from over the screen (protoArt.ts): drawn only */
-  hung?: boolean;
+  /** (World 5) a thin bough that hangs by silk threads from over the screen (protoArt.ts): drawn only; 'board' (World 6): old boards
+   *  on two lianas from over the screen (pieces/plankPiece.ts draws it, and it gives a little, in the picture only) */
+  hung?: boolean | 'board';
+  /** THE FLOOR THAT BREAKS: old planks on two ropes (plankWalk.ts; pieces/plankPiece.ts draws and sounds it): a 'fragile' floor in every rule (draw only) */
+  planks?: true;
   /** the art director's cut World 1 piece it is drawn as (w1CutArt.ts W1_CUT; gen2 World 1's w1Finish picks it) */
   cut?: string;
 }
