@@ -62,7 +62,11 @@ test('beat 6: the first root cannot cost, the second is an inch short; nothing e
     const B = L(s).beats.find((q) => q.name.startsWith('6 '))!, quiet = (x: number) => x > a.x0 - 20 && x < b.x1 + 20;
     assert.equal((B.theV ?? []).some((q) => q.fruit || q.cross || q.mud), false, `${s}: he is only himself there`);
     assert.deepEqual((B.petals ?? []).filter((q) => quiet(q.x) && WATER - q.floor < b.up - 60), [], `${s}: no petal beneath`);
-    assert.deepEqual((B.says ?? []).map((q) => q.text), [WORDS.still, WORDS.inch], `${s}: the rule once, where it cannot cost, and his own line`);
+    assert.deepEqual((B.says ?? []).map((q) => q.text), [WORDS.still], `${s}: the rule, once, where it cannot cost`);
+    // (to everybody: no moment holds it back; and his own line waits from the first pale road over him on, so it is said at the poke)
+    const rule = B.says![0], own = all(s, 'says').find((q) => q.text === WORDS.inch)!;
+    assert.ok(rule.warn && rule.unless === undefined && rule.does === undefined && rule.x < a.x0, `${s}: everybody hears it, before the root`);
+    assert.ok(own.x <= at(s, 'high').x0 && own.passX! > b.x1, `${s}: his own line from the first pale road on`);
   }
 });
 

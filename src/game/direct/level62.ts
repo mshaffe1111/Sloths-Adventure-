@@ -165,13 +165,17 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     const f = bank(300, 66); flag(f[0] + 90, 66);
     open(); marks.fruit.push(x + gap(82) / 2);
     b.says!.push({ x: f[1] - 150, text: LINES_62.fruit, teach: true, unless: V_MOMENTS.eats, passX: f[1] + 260 });
+    // (his own line, the first time the spear stops under him, wherever that is from here on: it waits from the first place it can happen, so it is always said at
+    //  the poke and never long after)
+    b.says!.push({ x: f[1], text: LINES_62.inch, story: 'Pokey', on: V_MOMENTS.short, passX: f[1] + 4000 });
     const over = x + 420, low = root(82, 560, WET, 'low', true);
     for (const dx of [130, 330]) petal(low[0] + dx, WET);
-    root(82, 260, WET); petal(x - 130, WET); root(96, 220, 26, undefined, true); petal(x - 110, 26); root(82, 230, 30, undefined, true); petal(x - 115, 30); root(82, 130, DRY, undefined, true); petal(x - 65, DRY);
+    const mid = root(82, 260, WET, 'mid'); petal(x - 130, WET); root(96, 220, 26, undefined, true); petal(x - 110, 26); root(82, 230, 30, undefined, true); petal(x - 115, 30); root(82, 130, DRY, undefined, true); petal(x - 65, DRY);
     // (the high road, laid over the low one; it begins well past the first hop, so he comes down on the low one and sees who is eating)
     const keep = x; x = over; claw(0, 1150, kind, { from: 'right', stumps: [[550, 630], [760, 840], [970, 1050]], trunk: [180, 430], name: 'high', bare: true }); petal(over + 90, kind); petal(over + 695, kind); petal(over + 905, kind); x = keep;
-    gray!.v = { fruit: [{ x: marks.fruit[0], up: FRUIT_ARC, bump: true }], eat: 6 };
-    shut(82, 66);
+    gray!.v = { fruit: [{ x: marks.fruit[0], up: FRUIT_ARC, bump: true }], eat: 6, mud: [{ x0: mid[1] - 110, x1: mid[1] }] };
+    // (mud half way along the low road: who is had further on comes back to it, and not 1,560 px to the bank: the lead, 12-23)
+    shut(82, 66); dress([{ n: 'lantern-flower', x: mid[1] - 48, b: Y(16), w: 64 }]);
   }
 
   if (on(6)) {
@@ -181,9 +185,8 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     const f = bank(160, 66); flag(f[0] + 80, 66); const f2 = bank(140, 100); petal(f2[0] + 70, 100);
     open(); const dry = root(72, 100, DRY); petal(dry[0] + 50, DRY);
     const one = claw(40, 390, CLEAR, { trunk: [110, 290], name: 'first', bare: true });
-    // (the rule, once, a step before the first hang that cannot cost, so there is time to read it: the lead, 12-23. It goes as soon as he has hung still over him; then his own line)
-    b.says!.push({ x: one[0] - 110, text: LINES_62.still, teach: true, unless: V_MOMENTS.short, passX: one[1] + 60 });
-    b.says!.push({ x: one[0], text: LINES_62.inch, story: 'Pokey', on: V_MOMENTS.short, passX: one[1] + 700 });
+    // (the rule, once, a step before the first hang that cannot cost, so there is time to read it: the lead, 12-23. To everybody, lucky before or not: a warning, so only its place ends it)
+    b.says!.push({ x: one[0] - 110, text: LINES_62.still, warn: true, passX: one[1] + 60 });
     claw(90, 680, SHORT, { trunk: [130, 330], stumps: [[540, 634]], knob: true, name: 'inch', bare: true });
     root(60, 150, 24); shut(82, 66);
   }
