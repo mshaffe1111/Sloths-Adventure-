@@ -105,7 +105,7 @@ Edits start from a picture picked in the same run, or from one we own, so an ani
 | dustheavy | edit | 96 tall | 7-5 | no | 2 |
 | dustlight | edit | 96 tall | 7-5 | no | 2 |
 | ledges | new | three, 84 wide, 29 to 40 high | 7-2 | yes | 4 |
-| noseface | new | 370x270 and 265 wide; its nose 140 wide, 70 up | 7-2 | yes: on the flat top of its nose, two seconds | 4 |
+| noseface | new | 370x270 and 265 wide; its nose 140 wide, 70 up | 7-2 | yes: on the upper side of the tip of its nose, nostrils under his feet | 4 |
 | ledgesawake | edit | three, 84 wide | 7-2 | yes | 2 |
 | noseopen | edit | 370x270 | 7-2 | yes | 2 |
 | nosebreath | edit | 370x270 | 7-2 | yes | 2 |

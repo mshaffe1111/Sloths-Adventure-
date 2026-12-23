@@ -349,7 +349,7 @@
   {
    "name": "noseopen",
    "src": "file:out/pick-noseface.png",
-   "prompt": "The same great stone face as in the picture, exactly: the same stone, nose, moss eyebrows, outline, size and place, on the same flat plain background. Change only this: it has just woken up, surprised: both eyes are wide OPEN, big, round and warm amber, both looking at the top of its own nose; the moss eyebrows are pulled up",
+   "prompt": "The same great stone face as in the picture, exactly: the same stone, nose, moss eyebrows, outline, size and place, on the same flat plain background. Change only this: it has just woken up, surprised: both eyes are wide OPEN, big, round and warm amber, both looking at the tip of its own nose; the moss eyebrows are pulled up",
    "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, closed eyes, angry, blue light, water",
    "w": 1408,
    "h": 1024,
@@ -367,7 +367,7 @@
   {
    "name": "nosebreath",
    "src": "file:out/pick-noseface.png",
-   "prompt": "The same great stone face as in the picture, exactly: the same stone, nose, moss eyebrows, outline, size and place, on the same flat plain background. Change only this: it is just about to SNEEZE and draws a long breath: both eyes narrowed to thin slits, the moss eyebrows pulled up high, both nostrils blown up very wide and round, the mouth a little open; the flat top of its nose stays exactly where it is",
+   "prompt": "The same great stone face as in the picture, exactly: the same stone, nose, moss eyebrows, outline, size and place, on the same flat plain background. Change only this: it is just about to SNEEZE and draws a long breath: both eyes narrowed to thin slits, the moss eyebrows pulled up high, both nostrils blown up very wide and round, the mouth a little open; the flat upper side of its nose tip stays exactly where it is",
    "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, wide open eyes, angry, teeth, water, spray",
    "w": 1408,
    "h": 1024,
