@@ -62,6 +62,12 @@ has gone through it at phone size, start to finish, both shapes, AND Matt has se
   ENG-LIGHT fe0d0b5ba: 5-5 climbs out of the forest ACCEPTED; 5-9's forest must go one way only; 5-6 gets three stretches (forest, clearing, dusk), a brown trunk, cloth tints (till 11:00).
   DIRECT-56 2b9e417a8: foreground ACCEPTED, chest of drawers ACCEPTED; needs ENG-W5D's limb cure (first job there), then 5-2's settee arm (x 8,808, live: a straight flick over the arm costs a heart).
   DIRECT-58 c6fa9d191: flag added in the thirteen hops; child over 4 tries on Normal by version 1 = one step made whole (ruled). ENG-BOTS2 session_01FhBbYKV1CuNMchJiHNsqq3 woken for the leap skill's one line.
+- **8:00 AM.** Join tip 0aaf516d3 (lock clean; settee, limbs, clean-up in). IN OR NEARLY: 5-8 = 5e2931f05 (hand v1, Normal 0.5 / 1.0 / 4.0 tries a run; the flower folds as its light ends, ACCEPTED; waits for their lock and frame time);
+  5-7 = dfc130951 (last crossing 2/29/49, ACCEPTED; asked for one more hard place on storey 8 or 9 if the whole level is under 3 for the child); 5-5 = 15c44b3ac (crux 0/19/63, lamps 0/15/44, ACCEPTED; stills, lock, frame time to come).
+  WAYSEE (ENG-W5D 685196025): 4-9 LIVE has two glides into nothing, x 27,908 and 29,629 (stills opened by the lead, picture sent to Matt); DIRECT-58 lays two petals at each, after 5-8. waysee on all five by 10:30.
+  ENG-BOTS2: leap line, then showPiece.ts:68 (the view follows Dot's newest flight; 4-2 live, 5-5, 5-9) by 10:00. World 5's unlit flag = one soft light (the lead, 12-23, over the lead's 11-14 rim).
+  World 6: rings then up works (t-eng-w6a a35916eb1; stills opened; bolder rings asked), job 4 light clears gray running.
+  ENG-LIGHT's session may not run the lock, seeds or drawcheck; the join runs its whole list itself on J9.
 
 ## Lanes (all on Opus 5.6; all running from 6:26 AM 12-23 but the resting ones)
 DIRECT-55 session_01FhBbYMTA8EL4Qp4ya7AH7K | DIRECT-56 session_01FhBbYKFw9T7FoCtTwYtyMt | DIRECT-57 session_01FhBbYNQ57hHgAAczi5PGfS | DIRECT-58 session_01FhBbYM5cpzCauXkxtV3aSX |
