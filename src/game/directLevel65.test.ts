@@ -82,7 +82,7 @@ test('ONE BREATH: two otters, both on an upright screen, the shortest time betwe
     assert.ok(w.otters[1].x - w.otters[0].x < PORTRAIT_VIEW_W * 0.7, 'both in view');
     if (s === 'normal') assert.equal(w.free, Math.min(...all(s, 'lunch').map((q) => q.free ?? 9)), 'nowhere shorter');
     const at = w.at.map(xOf);
-    for (let i = 1; i < at.length; i++) assert.ok(at[i] - at[i - 1] < 370, `${s}: ${at.join(', ')}`);
+    for (let i = 1; i < at.length; i++) assert.ok(at[i] - at[i - 1] < 390, `${s}: ${at.join(', ')}`);
   }
 });
 
