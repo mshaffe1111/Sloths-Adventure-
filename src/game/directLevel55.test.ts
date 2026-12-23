@@ -18,6 +18,8 @@ import { validateStage } from './levelCheck.ts';
 import { withGoals } from './goals.ts';
 import { pickupCheck } from './petalPass.ts';
 import { setDifficulty } from './difficulty.ts';
+import { PHYS } from './physics.ts';
+import { CRUMBLE_HOLD } from './regrow.ts';
 import { levelConfig, RealPlay } from './realPlay.ts';
 import { BASKET, DARE_MOMENTS, DARE_TEACH, POST } from './w5Dare.ts';
 import { PORTRAIT_VIEW_W, WORLD_VIEW_H } from './cameraFollow.ts';
@@ -293,6 +295,17 @@ test('the four full leaps of the lamps, the crux and the last dare: Dot flies ea
       const from = floors.find((f) => f.y === q.floor && q.x >= f.x0 && q.x <= f.x1)!, to = floors.find((f) => f.y === q.to.floor && q.to.x >= f.x0 && q.to.x <= f.x1)!;
       assert.ok(from && to && from !== to, `${s}: ${q.x} is no flight from wood to wood`);
       assert.ok(to.x0 - from.x1 <= (s === 'easy' ? 260 : 440) && from.x1 - q.x <= 200, `${s}: from ${q.x} over ${to.x0 - from.x1}`);
+    }
+  }
+});
+
+test('a breaking bough is fair: it holds at least the time a run along the whole of it takes, and 0.3 s more, so whoever lands and goes always makes it (one of 390 px held 1.1 s for a morning: 1.37 s to run)', () => {
+  for (const s of SETTINGS) {
+    const boughs = all(s, 'floors').filter((f) => f.crumble);
+    assert.ok(boughs.length >= 2, s);
+    for (const f of boughs) {
+      const run = (f.x1 - f.x0) / PHYS.maxRun, hold = f.crumbleAfter ?? CRUMBLE_HOLD;
+      assert.ok(hold >= run + 0.3, `${s}: the bough at ${f.x0} holds ${hold} s, a run along it is ${run.toFixed(2)}`);
     }
   }
 });
