@@ -466,3 +466,11 @@ test('a shore bank hung over the water\'s end is land: the veil and the white to
   assert.deepEqual(top([hung], 1300), [[360, 16060]]);
   assert.deepEqual(top([hung], 1000), [[360, 15880]]);
 });
+
+test('a tree that stands in the water is no bed, however tall: the floor under it is one sand from bank to bank, and none lies on the tree (6-8, DIRECT-68)', () => {
+  const P = (id: number, x: number, y: number, width: number, height: number, more: Partial<Platform> = {}): Platform => ({ id, x, y, width, height, type: 'solid', ...more });
+  const pool = { kind: 'clear' as const, x0: 0, x1: 2300, y: 4700, bed: 5110 }, floor = P(1, 0, 5110, 2300, 400, { bed: true });
+  const stump = (more: Partial<Platform>) => bedsOf(pool, [floor, P(2, 890, 4900, 80, 210, more)]).map((b) => [b.w0, b.w1, b.y]);
+  assert.deepEqual(stump({ art: 'claw' }), [[0, 2300, 5110]]);
+  assert.ok(stump({}).length > 1, 'a rock of the same size has its own sand');
+});
