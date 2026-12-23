@@ -91,7 +91,7 @@ export interface GeneratedStage {
   /** the great tree's limbs (limbLine.ts; pieces/backdropPiece.ts draws them) */
   limbs?: import('./limbLine.ts').Limb[];
   /** (ENG-W5C) up in the crown: where the forest floor behind fades to the view from the trees (direct/lay.ts DirectLayout.crown) */
-  crown?: { from: number; over: number };
+  crown?: { from: number; over: number; trees?: boolean };
   /** (ENG-LIGHT) the mist in its drops lies as high as the boughs over them (direct/lay.ts, w5GapMist.ts BOUGHS) */
   boughMist?: boolean;
   /** a direct level's HUM COMPASS point (humPoint.ts; pieces/humPiece.ts): a low hum there, louder as he nears it. Read by nothing else */

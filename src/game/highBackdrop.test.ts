@@ -82,3 +82,17 @@ test('under a row there is no gap to the foot of the view: each goes on down in 
 test('its pictures are in the game, and small', () => {
   for (const n of ['back', 'front']) assert.ok(fs.statSync(new URL(`../assets/backdrops/w5high-${n}.webp`, import.meta.url)).size < 200_000);
 });
+
+test('a level may keep its great trees to the very top (the crown row\'s `trees`): 5-9 does, and their strip never ends over the tops they stand in', () => {
+  const asks = Object.values(DIRECT_LEVELS).filter((l) => /^[1-9]-\d$/.test(l.id) && l.layouts.some((q) => q.normal.crown?.trees || q.easy.crown?.trees));
+  assert.deepEqual(asks.map((l) => l.id), ['5-9']);
+  for (const q of asks[0].layouts) assert.ok(q.normal.crown!.trees && q.easy.crown!.trees, 'both settings');
+  for (const { vw, vh, ps } of VIEWS) {
+    assert.equal(highOf(C, cam(900, vh), vw, vh, ps)!.trees, false);
+    for (let up = 800; up <= C.rise; up += 50) {
+      const q = highOf({ ...C, trees: true }, cam(up, vh), vw, vh, ps)!, mid = stripTop('mid', vh, ps, 0), row = rowAt('back', q, vh, ps, 402);
+      assert.equal(q.trees, true);
+      if (q.k === 1) assert.ok(mid.top + mid.dh >= row.top + 108 * HIGH.back.size * ps, `${vw}x${vh}, ${up} up: the trees end at ${(mid.top + mid.dh).toFixed(0)}, over the tops at ${row.top.toFixed(0)}`);
+    }
+  }
+});
