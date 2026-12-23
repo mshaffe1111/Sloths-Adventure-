@@ -26,6 +26,17 @@ Where a test only needed *an example* of a rolled stage, `rolledSample.ts` gives
 
 **Two lines are weaker than before, and one has no shared test.** They are the lead's to rule: I can put the 2:00 and the 4 s into `handMade.test.ts`, asked of World 6 on, once two or three of its levels are in to try them on.
 
+| Its shipped seeds still build and pass; no soft floor under a bank's foot | seeds, gen2Pits | Still asked of what is rolled. A hand-made level plays none of its old seeds, whatever row the table still has; its floors are the level check's |
+
+## What a level's builder still adds by hand
+One row, as every hand-made level before it: `'6-4': 0` in `src/game/levelSeeds.ts` (levels.test: "missing seed for 6-4"). Its rows in `gen2/seeds.ts` may be deleted any time.
+
+## The tide, walked twice (`src/game/tideCheck.ts`)
+The level check walks a level with a tide from its start with the plug that brings the sea still whole; then again from where he stands as it opens, and from the flag he goes back to, with the sea in; and so on through every order he can do things in (three wheels: every order of the three). **After anything he can do he must still come to the door.** A flag or a petal is right when one of the walks comes to it; anything else wrong in any walk is wrong. It takes the place of ENG-W6TIDE's first cure in World 6's base, which called a level good when any one state reached the door.
+Planted, all red: a sea that comes in gray, so the road he came by is gone; a wall between his flag and the sea; a plug he can never get to; a petal nothing reaches; a petal in the earth; a petal on a petal, deep in the water; the mill with a raft that stops short, and with a wheel out of reach.
+**What it found in 6-4 as it stands (a7d54b647), told to DIRECT-64:** a petal inside the keel's wood (2960, 1276); on Easy the first heart in the earth (1680, 1174); two petals on one spot, twice (1510 and 8195); on Easy a petal and a heart touching (5460); a walk-under slot at 2920 he can never walk into, since the keel stands there. And the flags' own rule: 2380 px between the first two, 3670 from the last to the door (the rule is under 2300 and under 2000).
+**A mistake of the old check it cures:** a level that goes up has no wall at its door in the game, but the check said that whatever lay past the door was lost.
+
 ## Tried
 All nine levels of World 6 made hand-made at once (copies of 6-4, in a throwaway tree). Which files were run so, and what they said: `logs/nine.txt`.
 
