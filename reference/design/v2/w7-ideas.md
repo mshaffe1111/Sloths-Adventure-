@@ -1,0 +1,24 @@
+# World 7 after Matt's picks: twelve main ideas for four levels (SCOUT-W7, Wed 12-23, for the lead)
+
+The page for his phone: `w7-ideas-page/index.html` (tap, copy; not published). Matt's picks, about 3:21 PM: `w7-choice/matt-picks.txt` on the lead's branch. **Every line here is a proposal. Nothing is built or played.** The sketches are films, not toys: they show the idea, they don't prove it.
+6-9 is planned at 7 / 3 (tries lost, child / grown-up). So 7-2, 7-4 and 7-5 aim at 8 / 3 or more. All numbers are aims.
+
+| | Idea | The one rule | Why it is hard | New pieces (guess) | What could be wrong |
+|---|---|---|---|---|---|
+| **7-2** Contra, 8 / 3 | **★ The same stones** | a face goes in a breath after he lands, and comes out three places up, half a breath later | right: he sees where it will come out and must be there, not before, not after. Left: plain, twice as long. He can change sides, but not take the stones along | a ledge that goes in and out at a second place S-M | a child doesn't see that it is the SAME stone. Each needs its own look (a chip, a flower). This is the first toy to make |
+| | The water holds its breath | tongue, a breath, dry for 3 s | he climbs where he can't stay | a fall that stops: World 4 has one that pours, eases and goes quiet (`fallsHarness.ts`) S; the mouth, art | World 4 owns waterfalls (his card says so too). The nearest to something we have |
+| | The water comes up | a face falls a breath after he lands, the water rises a storey | the way back is gone, and with it the petals and the short cut | water that rises S-M; stones that fall HAVE | "He only floats": then what does it cost? A storey, by the long way |
+| **7-4** Super Mario Land, 8 / 3 | **★ Lean for the corner after this one** | he trots on top; the head goes where he leaned, a breath later | two things at once: the lean is for the next floor, the hop for this beam. Three drops in a row at the end, all in view | the head he rides M (it was M on `w7-scout.md`); the statue that stands up M, art | on true slopes it is L. So steps and drops |
+| | It goes where it looks | ear: it looks and goes. Crown: it bites | two orders in the air at once | as above, and a mouth S | slower. More clever than wild |
+| | Two heads, one sloth | what he leaves goes on as he last leaned it | he has to think for the one he isn't on | as the star, twice | too much at once for a seven-year-old? The hardest of the three |
+| **7-5** Zelda II, 8 / 3 to 4, THE SPIKE | **★ Whoever wakes comes along** | knock, a breath: a present, or a friend who walks with him, late and heavy | who to wake and how many: two hold a door, three break the bridge. And cracked floor goes a breath after THEY step on it | sentries who follow M (7-9 needs the same); dust S, art; a present HAVE | it leans toward 7-9. There he waits for them, here he chooses them: keep that line sharp |
+| | Stand as still as they do | he looks for what moves | long hall, few gaps between sleepers, and presents he has to fetch | one who comes after him S-M | standing still is 4-3's idea. And a hug that costs a try needs care |
+| | Pass it on | the knock goes down the row, one breath each | he races his own knock over a harder road; and the dusty ones break the chain, so he must choose which row | a row that passes it on S; no walking at all: the cheapest | the dust says the opposite of what a child expects first: dusty means NO |
+| **7-8** Castlevania III, 9 / 3 to 4 | **★ You go one way, he goes the other** | knock on the wall, a breath later he does his part inside (or outside) | he must want it a breath early, and he sees both ways at once. At each crossing: who takes the wind now? | a wall cut open HAVE (W5's rooms); a sentry who pushes and treads on a knock M | if nobody was thanked in 7-5, somebody must be at the door all the same: one sleeper there, to be knocked awake first |
+| | Let some light in | a face outside opens a shutter inside, a breath later, for good | what he opens now decides what he sees two crossings on | shutter and light S-M (World 6's lights clear gray) | near 6-6 and 6-8 |
+| | The tower breathes | two seconds wind outside, two seconds dark inside | he weaves through the windows in time | wind HAVE, lamps S | 9-7 breathes too. And it crosses more often than twice |
+
+**Thanking** (7-5, needed for 7-8 whichever idea wins there): the one who wakes lifts his hat, a breath late. If Pokey is still there to see it, he is thanked. No button.
+**Not 4-9:** no idea for 7-8 turns the tower or goes round it. It is a house cut open, seen from the side, both ways in one picture. If "The two ways" is 640 wide upright, each way is 300: that is the first thing to draw.
+**His slide** (10-29) stays whole as 7-4's way in, in all three. So the ride itself may be about 1:20 and the level still passes two minutes; that is a guess until somebody times the slide.
+**The stone bird** ends 7-2 in all three.
