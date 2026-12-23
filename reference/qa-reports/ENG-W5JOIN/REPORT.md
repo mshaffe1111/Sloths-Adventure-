@@ -292,6 +292,16 @@ With ENG-W5D; the test is not to be loosened.
 | 59bb735ce | DIRECT-58's 4-9 petals 84b487c76 | only 4-9, its petals |
 | 848a662a7 | DIRECT-58's 2f2e03e4e (5-8's light by the door), hand 1.1, the butlers' swings on silk aef955759 ddcdf57c0; five test files ask the played stages, 8-4 in them | nothing moved |
 | 8eed7c84d | ENG-STEPFOOT's cart camera ad5a78e43 | nothing moved |
+| 7d6e430a4, fe6c05859 | REL-51's strips f4dd3a127 and c6ec58682 | nothing moved |
+| 07239fcd2 | DIRECT-58's 8c578a044: four moonflower pools kept (the lead's yes) | nothing moved |
+| 77d355947 | DIRECT-58's d7c878a23: a leaf's thread stops at the first bough over it | only 5-7 |
+| 57b6ae384, 967e46e5e | DIRECT-58's table cards 0cd7967c8; ENG-W5T's cards 2e21d3815 | nothing moved |
+| 0e0e000c6 | DIRECT-58's 5-8 084647761 | only 5-8 Easy |
+| 7517b6fe0 | ENG-LIGHT's a2e1a2f98 (his soft light stands on World 5; the gold rim stays elsewhere); ENG-W5T's moonflower 8380ef675; ENG-W5D's test db7a6000f; the test link's data tables in packs | only the mist and light rows of 5-5, 5-8, 5-9 |
+| a7121fee4 | DIRECT-55's 5-5 c9cf80369 | only 5-5 |
+| 0b0f84985 | DIRECT-57's 5-7 84b0f6a83 (clash in engine.ts drawAir: ENG-LIGHT's condition and 5-7's height, both); DIRECT-58's 5-8 75b5c4ec7; DIRECT-56's 5-6 f84703d85; DIRECT-59's 5-9 e9d030ace (clash in level59.ts: 5-9's hearts, ENG-LIGHT's crown and mist) | only 5-6, 5-7, 5-9 |
+
+w3Tower.test.ts gave no verdict in 55 minutes in a trial share: slow, not stuck. Live main's own CI ran the same cases green on 12-23 in 34.5 minutes (run 51320866558, job "test (5)"). share.sh now gives a file started early what is left of the two hours.
 
 ## J7.1: `1e98c9f6942d09bb6448e080625ad0e476ec8283`
 **What is in it, on J7:** 5-5 0ea1d80d5, 5-6 507304ec2, 5-7 3f1e67360, 5-8 8b650b261, 5-9 8eefa1f70; ENG-W5D's df3418c8e (no card over a live danger) and 46afd8456 (the door's words); ENG-LIGHT's

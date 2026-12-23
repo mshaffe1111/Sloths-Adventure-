@@ -23,7 +23,8 @@ import { easyStage } from './easyMode.ts';
 import { pickupCheck } from './petalPass.ts';
 import { setDifficulty } from './difficulty.ts';
 import { RealPlay } from './realPlay.ts';
-import { HALF, POUR, RUDE_LINES, THIRST } from './w5Rude.ts';
+import { HALF, newPourer, POUR, RUDE_LINES, stepPourer, THIRST, type Pourer } from './w5Rude.ts';
+import { dueLine, laidThings, START_AFTER_MS } from './wayside.ts';
 import type { RudePlay } from './w5RudePlay.ts';
 
 const SETTINGS: Setting[] = ['normal', 'easy'];
@@ -270,6 +271,29 @@ test('between two butlers there is a place to stand (the lead, 12-23): their spo
     }
     assert.ok(pairs >= 4, `${s}: ${pairs} pairs read`);
   }
+});
+
+test('one who stands against a table\'s end is never poured on (the lead, 12-23: "Wait under the table", said Dot, and touching it was burnt): every table end in every butler\'s way, both settings, from any moment of his count; planted, without the ends: he is', () => {
+  for (const s of SETTINGS) {
+    setDifficulty(s);
+    const st = generateStage(generateAllLevels().find((q) => q.id === '5-6')!) as unknown as { proto: { w5: { rude: { pourers: Pourer[] } } } };
+    let ends = 0, planted = 0;
+    const stood = (b: Pourer, x: number, start: number) => { let q = newPourer({ ...b, start }), hits = 0; for (let t = 0; t < 12; t += 1 / 30) { const r = stepPourer(b, q, { x, feet: b.y, grounded: true, easy: s === 'easy' }, 1 / 30); q = r.s; hits += +r.hit; } return hits; };
+    for (const b of st.proto.w5.rude.pourers.filter((q) => !q.rail)) for (const [at, out] of b.ends ?? []) for (const off of [HALF, HALF + 8, HALF + 16]) for (const start of [0, 1, 2, 3]) {
+      ends++;
+      assert.equal(stood(b, at + out * off, start), 0, `${s}: the butler over ${b.x0}..${b.x1} pours on one ${off} px from the table's end at ${at}`);
+      planted += +(stood({ ...b, ends: undefined }, at + out * off, start) > 0);
+    }
+    assert.ok(ends >= 60 && planted >= 20, `${s}: ${ends} read, ${planted} poured on without the rule`);
+  }
+  setDifficulty('normal');
+});
+
+test('no word of a fern: the pin lies under a tablecloth (READ-2, 12-23)', () => {
+  const probe = { world: 5, mini: 6, ratio: 0, playedMs: START_AFTER_MS, shownL: false, shownH: false, fernOpen: true, shownF: false };
+  assert.equal(dueLine(probe)?.flag, 'F', 'planted: with no cloth laid it is said');
+  assert.deepEqual(laidThings({ rude: { cloths: [1] } }), ['cloth']);
+  assert.notEqual(dueLine({ ...probe, things: ['cloth'] })?.flag, 'F');
 });
 
 test('Easy is never harder: no cloth, dash, gap or pour longer, a heart by every flag, the same beats in the same order', () => {

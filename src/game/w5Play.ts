@@ -22,7 +22,7 @@ import { drawFigure, warmFigure } from './figuresLook.ts'; // ENG-W5T
 import { WALL_H } from './physics.ts';
 // ── ENG-W5H ──
 import { W5Moon } from './w5Moon.ts';
-import { drawMoonBack, drawMoonFront, drawMoonPosts, warmMoonArt } from './w5MoonLook.ts';
+import { drawMoonBack, drawMoonFront, drawMoonHeart, drawMoonPosts, warmMoonArt } from './w5MoonLook.ts';
 import { W5Rooms, type MissWhy, type RoomBox, type RoomPiece } from './w5Rooms.ts';
 import { setSilkCeiling } from './hungSilk.ts';
 import { drawCrowd, drawHolds, drawRoomsBack, drawRoomsFront } from './w5RoomsLook.ts';
@@ -898,6 +898,7 @@ export class W5Play {
     const row = this.lightDrawn;
     if (row) drawLightRow(ctx, vw, vh, row, t, this.w5.lights, cam, under);
     else if (this.w5.mood) drawW5Light(ctx, vw, vh, this.w5.mood, t, under);
+    if (this.moon && cam) drawMoonHeart(ctx, this.moon, t, cam, vw);
     // (the firefly's one pass, in the view's own space at its left edge: his painted glow clip, small; no touch, no cost)
     const u = this.fireflyAt < 0 ? 1 : (t - this.fireflyAt) / FIREFLY.life;
     if (u >= 0 && u < 1) {

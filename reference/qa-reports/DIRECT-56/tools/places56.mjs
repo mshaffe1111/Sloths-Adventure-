@@ -70,6 +70,9 @@ const SCENES = {
       ['08-log-dry', async (n) => { const P = M.pourers.filter((q) => q.y === cl('end').y && q.x0 > cl('end').x0), mid = (P[0].x1 + P[1].x0) / 2, k = M.pourers.indexOf(P[1]); await h.stand(mid, P[1].y, 300); await phase(k, 'pour'); await h.step(350); await h.shot(n); console.log('  dry', JSON.stringify(await h.read(() => ({ x: window.__engine().player.x, hp: window.__engine().player.health })))); }],
       ['06d-bank', (n) => go(n, beat('6d').x1 - 230, 0, 300)],
       ['06d-trees', (n) => go(n, beat('6d').floors[3].x0 + 30, 0, 300, true)],
+      // (standing against a table's end while the tea comes down: on the cloth beside him)
+      ['08-log-at-the-table', async (n) => { const c = cl('end2'), P = M.pourers.filter((q) => q.y === c.y && q.x0 > cl('end').x0), k = M.pourers.indexOf(P[1]); await h.stand(c.x0 - 20, c.y, 1500); await phase(k, 'rest'); await phase(k, 'pour'); await h.step(350); await h.shot(n); console.log('  hearts', await h.read(() => window.__engine().player.hp)); }],
+      ['07-flower-word', async (n) => { const f = M.flowers[0]; await h.stand(f.x - 420, f.y, 300); await h.key('ArrowRight', 900); await h.step(700); await h.shot(n); }],
       ['09-his-table', async (n) => { const x = cl('his').x0 - 420; await h.stand(x, at(x), 500); await h.page.keyboard.down('ArrowRight'); await h.step(700); await h.page.keyboard.up('ArrowRight'); await h.step(900); await h.shot(n); }],
       ['09-home', (n) => go(n, M.exit.x - 560, 0, 500)],
       ['08-log', (n) => go(n, cl('end').x0 - 110, 0, 600, true)],
