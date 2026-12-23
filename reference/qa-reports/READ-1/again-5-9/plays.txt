@@ -1,0 +1,50 @@
+# hearts lost, no pictures, 0b0f84985
+5-9 child normal 2 shrine t 259 hearts lost 0 
+5-9 child normal 3 shrine t 266 hearts lost 0 
+5-9 kid easy 2 shrine t 163 hearts lost 0 
+5-9 kid easy 3 shrine t 171 hearts lost 0 
+5-9 kid normal 2 shrine t 196 hearts lost 0 
+5-9 kid normal 3 shrine t 178 hearts lost 0 
+== child-normal-sideways
+{"stage":"5-9","bot":"child","setting":"normal","orient":"sideways","wall":267,"end":"shrine","g":242.6,"x":6758,"exitX":6790,"lost":[],"hits":[],"rescues":0,"taps":6,"cardTaps":6,"pageErrors":0,"consoleErrors":0,"err":"","plats":[83,83],"endText":"×3 Pokey +1 Don't sit. Don't eat. Hands off. No tea."}
+  SAID 2.8s x455: DotHer trees stop here. It's just us.Tap here when you've read it. I'll wait!
+  SAID 8.5s x1107: DotMiss one and it's back to its door.Skip tips
+  SAID 14.2s x1349: DotIt moved! Look at it and it stops.
+  SAID 14.6s x1349: Dot+1It moved! Look at it and it stops.
+  SAID 18.9s x1569: DotCookies crack. Don't stand about.
+  SAID 25.6s x2281: DotWatch first. They go in order.
+  SAID 44.1s x3439: DotThe flower's breathing. Walk with it.
+  SAID 76.1s x2121: DotSlide down and creep under the cloth.
+  SAID 76.6s x2109: Dot+1Slide down and creep under the cloth.
+  SAID 78.4s x1820: DotSlide down and creep under the cloth.
+  SAID 86s x1403: DotSoft makes you sleepy, Pokey. Don't stop on it.
+  SAID 92s x1972: DotHe pours, then he rests. Go then.
+  SAID 113.8s x2748: DotJump, jump, then hold the leaf.
+  SAID 117.8s x3347: DotThe wooden back is safe. The seat isn't.
+  SAID 118.6s x3390: Dot+1The wooden back is safe. The seat isn't.
+  SAID 233.5s x2612: DotLook at them all. Look at you.
+  SAID 240.6s x6550: PokeyIt's been waiting a while.
+  SAID 241s x6613: Pokey+1It's been waiting a while.
+  SAID 241.5s x6713: Pokey+2It's been waiting a while.
+== kid-normal-upright
+{"stage":"5-9","bot":"kid","setting":"normal","orient":"upright","wall":226,"end":"shrine","g":201.8,"x":6758,"exitX":6790,"lost":[],"hits":[],"rescues":0,"taps":3,"cardTaps":3,"pageErrors":0,"consoleErrors":0,"err":"","plats":[83,83],"endText":"×3 Pokey +1 Don't sit. Don't eat. Hands off. No tea."}
+  SAID 2.8s x579: DotHer trees stop here. It's just us.Tap here when you've read it. I'll wait!
+  SAID 5.2s x1276: DotMiss one and it's back to its door.Skip tips
+  SAID 7.2s x1347: DotIt moved! Look at it and it stops.
+  SAID 8s x1347: Dot+1It moved! Look at it and it stops.
+  SAID 11.9s x1522: DotCookies crack. Don't stand about.
+  SAID 16.2s x2281: DotWatch first. They go in order.
+  SAID 51s x2164: DotSlide down and creep under the cloth.
+  SAID 51.8s x2109: Dot+1Slide down and creep under the cloth.
+  SAID 52.6s x1961: Dot+2Slide down and creep under the cloth.
+  SAID 53.4s x1750: Dot+1Slide down and creep under the cloth.
+  SAID 55.2s x1435: DotSoft makes you sleepy, Pokey. Don't stop on it.
+  SAID 60.7s x2027: DotHe pours, then he rests. Go then.
+  SAID 81.5s x2757: DotJump, jump, then hold the leaf.
+  SAID 84.4s x3412: DotThe wooden back is safe. The seat isn't.
+  SAID 84.8s x3440: Dot+1The wooden back is safe. The seat isn't.
+  SAID 86s x3736: Dot+2The wooden back is safe. The seat isn't.
+  SAID 194.8s x3761: Pokey+1It's been waiting a while.
+  SAID 199.2s x4139: DotLook at them all. Look at you.
+  SAID 201.1s x6610: Dot+1Look at them all. Look at you.
+  SAID 201.5s x6711: Dot+2Look at them all. Look at you.
