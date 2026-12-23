@@ -43,8 +43,10 @@ export const SILL = 0;
 export const FALLS = {
   /** the temple's breath: from his step on the sill to the fall, and from his tread on a thin bay to its going (s) */
   breath: { normal: 2, easy: 2.5 },
-  /** the fall itself, he looks on (s) */
-  fall: 1.3,
+  /** the fall: the view goes along the hall, `go` s, each column falling as it comes by, stands `hold` s and comes home, `back` s; any press ends it (lookAlong.ts) */
+  go: 2, hold: 0.35, back: 0.5,
+  /** a square's fall, till it is gone (s) */
+  drop: 0.95,
   /** he falls further than this in the hall (px, three rows): a heart, on Normal */
   most: 3 * 140,
 } as const;

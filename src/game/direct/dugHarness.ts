@@ -42,7 +42,7 @@ export const FIRST_FALLS: DugFalls = {
   squares: [[3, 1], [3, 2], [3, 3], [3, 4], [3, 5], [3, 6], [2, 6], [1, 6], [4, 6], [5, 6], [6, 6], [7, 6], [4, 5], [4, 4], [4, 3], [5, 4], [5, 3], [5, 2], [5, 1]],
   rock: [[8, 6]], door: { c: 7, r: 6 },
 };
-/** its deep carving dug the greedy way (deep_check.py), with what stands on that hall: petals on B C D E G, a heart on F */
+/** its deep carving dug the neat way (deep_check.py, NEAT_DIG), with what stands on that hall: petals on B C D E G, a heart on F */
 export const DEEP_FALLS: DugFalls = {
   squares: NEAT_DIG.flatMap((q, r) => (r ? [...q].flatMap((s, c) => (s === '.' ? [[c, r] as const] : [])) : [])), rock: [[7, 1], [8, 1], [6, 2], [8, 2], [6, 3], [6, 4], [6, 5], [2, 6], [6, 6], [0, 8], [8, 8]], door: { c: 7, r: 2 },
   stands: [null, 'petal', 'petal', 'petal', 'petal', 'heart', 'petal', null, null],
@@ -53,3 +53,7 @@ export function fallLayout(falls: DugFalls): DirectLayout {
   return { ...L, exit: { x: h.x0 + (c + 1) * BAY.w - 56, floor: topOf(h, r + 1) }, beats: L.beats.map((b) => ({ ...b, flags: [{ x: DUG_ROW.x0 - 90, floor: DUG_ROW.y }], dug: h })) };
 }
 export const fallenToyLayout = (_s: Setting): DirectLayout => fallLayout(FIRST_FALLS);
+/** the third hall: the deep carving's, petals and a heart standing on it, the door up a rise */
+export const DEEP_TOY = '7-84';
+export const DEEP_WORDS = { name: 'What Stood On It', description: 'Dig under a petal, lose the petal.' } as const;
+export const deepToyLayout = (_s: Setting): DirectLayout => fallLayout(DEEP_FALLS);
