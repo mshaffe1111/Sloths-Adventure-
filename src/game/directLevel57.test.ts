@@ -19,6 +19,7 @@ import { layDirect, type Beat, type DirectLayout, type Setting } from './direct/
 import { LEVEL_57, LINE_IDS_57, LINES_57, MARKS_57, TAG_57, TREE57, WAYS } from './direct/level57.ts';
 import { validateStage } from './levelCheck.ts';
 import { DARE_TEACH } from './w5Dare.ts';
+import { W5_TEACH } from './w5Kit.ts';
 import { bankVeils } from './w5PadsLook.ts';
 import { easyStage } from './easyMode.ts';
 import { pickupCheck } from './petalPass.ts';
@@ -65,11 +66,12 @@ test('the words, verbatim, each held in one place and said on its own storey onl
   assert.ok(!rows.some((r) => /thread hums/i.test(`${r[4]} ${r[5]}`)), "the old 5-7's wayside line");
   for (const s of SETTINGS) {
     const says = all(s, 'says');
-    // (and one of the pieces' own lines, laid by the level so it comes before the vine: the steam's, word for word the piece's, once a save)
+    // (and two of the pieces' own lines, laid by the level so they come before the thing: the trolley's and the steam's, word for word the pieces', once a save)
     const row = (Object.keys(WORDS) as Array<keyof typeof WORDS>).map((k): [string, string | undefined] => [WORDS[k], WHO[k]]);
     row.splice(4, 0, [DARE_TEACH.warmSteam, undefined]);
+    row.splice(1, 0, [W5_TEACH.trolley, undefined]);
     assert.deepEqual(says.map((q) => [q.text, q.story]), row, `${s}: in the order he climbs`);
-    assert.deepEqual(says.filter((q) => !q.story).map((q) => [q.teach, q.thing]), [[true, 'warmSteam']]);
+    assert.deepEqual(says.filter((q) => !q.story).map((q) => [q.teach, q.thing]), [[true, 'trolley'], [true, 'warmSteam']]);
     // (the road folds back over the same x: a line is said only near its own storey's height)
     const lines = MARKS_57[s].storeys.map((q) => TREE57.ground - q.y);
     for (const q of says) {

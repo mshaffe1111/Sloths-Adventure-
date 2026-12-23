@@ -25,6 +25,7 @@ import type { NetRow } from './netLay.ts';
 import { trunkAt } from '../greatTreeArt.ts';
 import { DOT_LINES } from '../dotLinesData.ts';
 import { DARE_TEACH } from '../w5Dare.ts';
+import { W5_TEACH } from '../w5Kit.ts';
 
 /** the level's lines by their dotLinesData id (the lead's words, 12-22: a change is a text edit in that one row). Dot's "Not here. They'd
  *  wake." is the ribbon's own line (w5Rude.ts RUDE_LINES.refuse), never laid here */
@@ -275,6 +276,8 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
     [[1060, 1160, 150], [1250, 1340, 190], [1430, 1600, 190], [1710, 1800, 120], [-190, -80, -130]],
     (q) => ({
       trolleys: [{ ...span(q.x(1300), q.x(1590)), floor: q.y(-20), id: 'tree' }],
+      // (the trolley's own card, before he is at it, on the low road only, and gone once he is past: the piece said it when he was a bough above)
+      says: [{ x: q.x(900), beforeX: q.x(1300), passX: q.x(1590) + 20, text: W5_TEACH.trolley, teach: true, thing: 'trolley', band: [q.y(70) - 60, q.y(-20) + 60] }],
       tagPots: [{ x: q.x(-135), floor: q.y(-130), tag: TAG_57 }],
       petals: [{ x: q.x(-172), floor: q.y(-130) - 40, n: 1 }, { x: q.x(-98), floor: q.y(-130) - 40, n: 1 }, { x: q.x(48), floor: q.y(-190), n: 1 }, { x: q.x(378), floor: q.y(-170), n: 1 }, { x: q.x(48), floor: q.y(-40), n: 1 }, ...q.pet([460], 100), ...q.pet([775], 110), ...q.hi([1205], 110), ...q.hi([1520], 60), ...q.hi([1655], 90), ...q.pet([1825], 90)],
       lights: [{ kind: 'lamp', x: q.x(2255), floor: q.y(0) }], flags: q.flag(600, 2030),
@@ -344,21 +347,21 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
       sleepers: [{ x: q.x(1645), floor: q.y(-10), face: q.back }],
       steam: [{ x: q.x(2100), floor: q.y(0), top: q.y(680), ...(d < 0 ? { flip: true as const } : {}) }],
       petals: [...q.pet([380], 90), ...q.hi([790], 110), ...q.hi([1000], 100), ...q.hi([1215], 100), ...q.pet([1200], 100), ...q.pet([1780], 100), { x: q.x(2100), floor: q.y(260), n: 1 }],
-      // (the steam's own card, said as he lands on the last bough before the pot: the piece says it 130 px later, and it lay over him on the vine)
-      says: [{ x: q.x(1420), text: DARE_TEACH.warmSteam, teach: true, thing: 'warmSteam', band: [q.y(0) - SAY_BAND, q.y(0) + SAY_BAND] }],
+      // (the steam's own card, said where the pot and its steam have come into an upright view, and before the vine)
+      says: [{ x: q.x(1600), text: DARE_TEACH.warmSteam, teach: true, thing: 'warmSteam', band: [q.y(0) - SAY_BAND, q.y(0) + SAY_BAND] }],
       lights: [{ kind: 'lamp', x: q.x(1965), floor: q.y(0) }], flags: q.flag(215, 1480),
     }));
 
-  // 6 THE WATCH: boughs that crumble, or the stair to the lookout's perch, and the lookout on it, asleep at his post; and the HIGH LEAP, met here
-  //   first, with a bough close under it (the top bough asks it again, over nothing he likes)
+  // 6 THE WATCH: boughs that crumble, or the stair to the lookout's perch, and the lookout on it, asleep at his post; and past him the HIGH LEAP, met
+  //   here first and twice running, with a bough close under both (storey 10 and the top bough ask it again)
   storey('6 the watch', 2200,
-    [[250, 560, 0], [655, 745, -30, 'c'], [845, 935, -40, 'c'], [1040, 1330, -15], [1458, 1620, 85], [1700, 2840, 0]],
+    [[250, 560, 0], [655, 745, -30, 'c'], [845, 935, -40, 'c'], [1040, 1210, -15], [1338, 1440, 77], [1568, 1670, 169], [1780, 2840, 0]],
     // (and the bough hung close under the high leap: a miss lands on it, one hop from where he leapt)
-    [[640, 740, 75], [840, 930, 130], [1030, 1290, 175], [1290, 1510, -112]],
+    [[640, 740, 75], [840, 930, 130], [1010, 1170, 175], [1170, 1560, -112]],
     (q) => ({
-      sleepers: [{ x: q.x(1190), floor: q.y(175), face: q.on }],
-      petals: [...q.hi([790], 110), { x: q.x(1394), floor: q.y(85) - 60, n: 1 }],
-      lights: [{ kind: 'lamp', x: q.x(2020), floor: q.y(0) }], flags: q.flag(420, 1200, 1770),
+      sleepers: [{ x: q.x(1090), floor: q.y(175), face: q.on }],
+      petals: [...q.hi([790], 110), { x: q.x(1274), floor: q.y(77) - 60, n: 1 }, { x: q.x(1504), floor: q.y(169) - 60, n: 1 }],
+      lights: [{ kind: 'lamp', x: q.x(2020), floor: q.y(0) }], flags: q.flag(420, 1130, 1850),
     }));
 
   // 7 THE KNOT: over the knot in the trunk, or under it, where somebody hid to sit down
@@ -367,7 +370,7 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
     [[890, 1690, -158]],
     (q) => ({
       sleepers: [{ x: q.x(285), floor: q.y(235 - 480), face: q.back }, { x: q.x(1010), floor: q.y(-158), face: q.back }], stumps: [{ x: q.x(1420), floor: q.y(-158), id: 'hid' }],
-      petals: [...q.pet([508], 90), ...q.pet([880], 90), ...q.pet([1040], 100), ...q.pet([1200], 100), ...q.pet([1695], 90), ...q.pet([2100], 90)],
+      petals: [...q.pet([508], 90), ...q.pet([880], 90), ...q.pet([1200], 100), ...q.pet([1695], 90), ...q.pet([2100], 90)],
       lights: [{ kind: 'lamp', x: q.x(2330), floor: q.y(0) }], flags: q.flag(340, 2260),
     }));
 
@@ -408,8 +411,9 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
     (q) => ({ pads: [{ id: 'nine', at: ([[458, 42, 0], [634, 92, 2], [810, 142, 4]] as const).map(([u, h, n]) => ({ x: q.x(u), y: q.y(h), n })) }], petals: [...q.pet([1010], 60)], lights: [{ kind: 'lamp', x: q.x(2170), floor: q.y(60) }], flags: q.flag(310, 2100) }));
   // 10 THE CRUX, and no words: small boughs, every other one crumbling, straight after a flag; storey 9's road lies right under all of it, by the way up. Then the
   //    bough is broken off past a chest: Dot, who would not at the camp, gives the ribbon its tug without being asked twice; or a hop
-  storey('10 on up again', 2070, [[60, 300, 0], [364, 420, -20, 'c'], [482, 600, 0], [672, 732, -20, 'c'], [788, 880, 0], [955, 1230, 0], [1310, 2070 + OUT, 0]], [[1227, 1370, 210]],
-    (q) => ({ tugs: [{ kind: 'drawer', x: q.x(1030), floor: q.y(0), side: q.on, id: 'again' }], petals: [...q.pet([636], 100), ...q.pet([915], 100), ...q.pet([1330], 100)], lights: [{ kind: 'lamp', x: q.x(1905), floor: q.y(0) }], flags: q.flag(288, 1820) }));
+  //    (three high leaps, each higher than the last; a bough hangs close under them all)
+  storey('10 on up again', 2070, [[60, 300, 0], [428, 530, 74], [658, 750, 166], [878, 972, 258], [1040, 1290, 0], [1370, 2070 + OUT, 0]], [[270, 850, -106], [1287, 1430, 210]],
+    (q) => ({ tugs: [{ kind: 'drawer', x: q.x(1090), floor: q.y(0), side: q.on, id: 'again' }], petals: [{ x: q.x(364), floor: q.y(74) - 60, n: 1 }, { x: q.x(594), floor: q.y(166) - 60, n: 1 }, { x: q.x(814), floor: q.y(258) - 60, n: 1 }, ...q.pet([1390], 100)], lights: [{ kind: 'lamp', x: q.x(1905), floor: q.y(0) }], flags: q.flag(288, 1820) }));
   // 11 THE TOP BOUGH: it lifts out over the valley, and on Normal it is broken three times: leaps on the open leaf, one after the other, straight
   //    after a flag. Under them hangs a bough with a vine straight back up. Easy walks it. She speaks once he is over
   storey('11 the top bough', 2620, [[96, 560, 0], ...bend([560, 0], [900, 60]), [900, TOP.road, 60], [TOP.bough[0], TOP.bough[1], TOP.high], [TOP.next[0], TOP.next[1], TOP.over], [TOP.door, 2840, TOP.up]], [[TOP.road - 96, 2760, -190]],
