@@ -471,7 +471,12 @@ export class NeighboursPiece implements StagePiece {
     const one = (b: Back) => {
       if (b.x < x0 || b.x > x1 || b.up <= -70) return;
       L.gray = this.water.some((w) => w.kind === 'gray' && b.x > w.x0 && b.x < w.x1);
-      if (layer === 'world') drawNeighbour(ctx, b, L, host.t); else neighbourWaterline(ctx, b, L, host.t);
+      if (layer === 'front') { neighbourWaterline(ctx, b, L, host.t); return; }
+      // (in clear water one that goes under is lost to sight in the deep, never cut off)
+      const g = ctx.globalAlpha;
+      if (!L.gray && b.up < -34) ctx.globalAlpha = g * Math.max(0, (b.up + 72) / 38);
+      drawNeighbour(ctx, b, L, host.t);
+      ctx.globalAlpha = g;
     };
     L.peek = false;
     for (const q of this.rows) { L.shiver = shiverOf(q.b, this.easy); L.gape = q.gapeT >= 0 ? Math.max(q.gape, 0.001) : 0; L.lift = q.lift; L.high = highOf(q.row); L.spat = q.spat; L.pose = q.called?.there ? q.called.pose : null; air(q.air); one(q.b); if (layer === 'front' && q.row.breath !== undefined) drawBreath(ctx, q.b, q.row.breath, L.air, L.airU, host.t); }
