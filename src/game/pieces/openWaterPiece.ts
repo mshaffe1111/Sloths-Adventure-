@@ -496,8 +496,8 @@ export class OpenWaterPiece implements StagePiece {
         else if (p.y > r.y + 2 && p.x > r.x0 && p.x < r.x1) drawGray(ctx, r, v, Math.max(r.x0 + 26, p.x - 90), Math.min(r.x1 - 26, p.x + 90));
       } else {
         drawClearFront(ctx, r, this.beds[i], t, v);
-        if (front !== undefined) drawMud(ctx, r, front, left ? 1 : -1, t, v);
         drawSand(ctx, r, this.beds[i], t, v);
+        if (front !== undefined) drawMud(ctx, r, front, left ? 1 : -1, t, v);
         drawBankToes(ctx, this.beds[i], v);
       }
     }
