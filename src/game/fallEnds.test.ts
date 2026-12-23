@@ -40,8 +40,8 @@ function gapsOf(floors: readonly Platform[]): Array<[number, number]> {
   return out;
 }
 type Planted = 'no put-back' | 'a floor taken out' | 'a dry bed with no way out' | 'the gray keeps him';
-/** water that lies there from the start: gray, with light on it or none (waterLight.ts), and clear water he swims in */
-const waterOf = (st: GeneratedStage) => (st.openWater ?? []).filter((w, i) => !w.mud && !st.tides?.some((t) => t.water === i));
+/** water that lies there from the start: gray, with light on it or none (waterLight.ts), and clear water he swims in, the kind a gray front comes into later too */
+const waterOf = (st: GeneratedStage) => (st.openWater ?? []).filter((w, i) => !st.tides?.some((t) => t.water === i));
 const grayOf = (st: GeneratedStage) => waterOf(st).filter((w) => w.kind === 'gray');
 /** what is left of a floor's top once the gray over it is taken out: only what he can stand on */
 function dryOf(p: Platform, gray: ReturnType<typeof grayOf>): Platform[] {
@@ -58,7 +58,9 @@ function fallFaults(id: string, planted?: Planted): string[] {
       const sim = new RealPlay(id, 1), st = sim.stage as GeneratedStage;
       sim.safe = false;
       if (planted === 'no put-back') (sim.e as unknown as { pricedFall: () => boolean }).pricedFall = () => true;
-      if (planted === 'the gray keeps him') { const w = (sim.e as unknown as { openW: { costs(): undefined } | null }).openW; if (w) w.costs = () => undefined; }
+      if (planted === 'the gray keeps him') { const w = (sim.e as unknown as { openW: { costs(): undefined } | null }).openW; if (w) w.costs = () => undefined;
+        // (and the net under it: plain gray has no bed, and what falls through it is put back as out of any pit)
+        (sim.e as unknown as { pricedFall: () => boolean }).pricedFall = () => true; }
       let bed: Platform | undefined;
       if (planted === 'a dry bed with no way out') {
         // (laid across the first hole, far under both its lips)
@@ -169,7 +171,8 @@ function fallFaults(id: string, planted?: Planted): string[] {
             for (let k = 0; k < 300; k++) {
               sim.frame({});
               const at = gray.find((q) => sim.p.x > q.x0 && sim.p.x < q.x1 && sim.p.y > q.y + 2);
-              if (sim.p.grounded ? !at : sim.p.swim && at && (at.kind === 'clear' || sim.e.openW!.litAt(sim.p.x, 0))) good = k;
+              // (standing in clear water is an end as well: a shelf just under its top)
+              if (at?.kind === 'clear' ? sim.p.grounded || sim.p.swim : sim.p.grounded ? !at : sim.p.swim && at && sim.e.openW!.litAt(sim.p.x, 0)) good = k;
             }
             if (good < 300 - 75 || sim.e.lives !== lives) out.push(`${setting}: the ${w.kind === 'gray' ? 'gray' : 'water'} at x ${Math.round(a)}..${Math.round(b)}: he is at ${Math.round(sim.p.x)},${Math.round(sim.p.y)}, ${sim.e.lives !== lives ? 'it cost a life' : 'neither afloat where he can swim nor back on dry ground'}`);
             continue;
