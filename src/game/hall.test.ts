@@ -335,16 +335,19 @@ for (const [hall, want] of [[7, ['0down', '1up', '2up']], [8, ['2down', '1up', '
 test('all seven, one after the other: through every door into the next with the three at his heels, and out; how long it takes a hand that never hesitates', () => {
   const t = toy('normal', 0), see = watch(t, 'all'), at: string[] = [];
   let now = 0, from = 0, stood = 0, most = 0;
-  while (!isOut(t) && t.sim.t < 240) {
-    const pad = good(t); t.sim.frame(pad); see();
+  while (!t.h.inBrow && t.sim.t < 240) {
+    const pad = good(t); t.sim.frame(pad); if (t.h.inBrow) break; see();
     stood = t.sim.p.grounded && !Object.values(pad).some(Boolean) ? stood + 1 / 30 : 0; most = Math.max(most, stood);
     if (t.h.now !== now) {
       // (he comes out facing the hall, not a wall, room before him, and nothing goes by itself)
       const n = t.r, d = n.in[0], x = t.x(); assert.equal(t.sim.p.facing, -d); assert.ok(wayAt(n, t.s(), x - d * 30) !== null, `hall ${t.h.now}: a wall or a hole before him`); assert.ok(!t.s().ride);
       at.push(`${(t.sim.t - from).toFixed(1)}`); from = t.sim.t; now = t.h.now; }
   }
-  assert.ok(isOut(t), `hall ${t.h.now}, x ${t.x().toFixed(0)}, floor ${t.s().g}, ${t.sim.t.toFixed(0)} s`);
+  assert.ok(t.h.inBrow, `hall ${t.h.now}, x ${t.x().toFixed(0)}, floor ${t.s().g}, ${t.sim.t.toFixed(0)} s`);
   assert.equal(t.h.now, 6);
+  // (and through the last door on to the great face, the three behind him)
+  for (let i = 0; i < 20; i++) t.sim.frame({});
+  const b = t.h.brow!; assert.ok(t.sim.p.grounded && Math.abs(t.sim.p.x - b.at.x) < 20 && b.run.three.every((q) => Math.abs(q.x) < 120));
   console.log(`  all seven: ${at.join(', ')}, ${(t.sim.t - from).toFixed(1)}; in all ${t.sim.t.toFixed(0)} s, longest standing ${most.toFixed(1)} s, petals ${t.h.caught}`);
   assert.ok(most < 4, `${most}`);
 });

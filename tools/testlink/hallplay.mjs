@@ -1,6 +1,6 @@
 /**
  * A HALL'S PAGE (7-9; toy/HallToyApp.tsx), PLAYED WITH REAL TOUCHES by touch-sized Chromium in real time, both ways up:
- *   node tools/testlink/hallplay.mjs <out dir> [--hall 1|2|3|4|6|7|8|all [--wrong]] [--again] [--wild 40]
+ *   node tools/testlink/hallplay.mjs <out dir> [--hall 1|2|3|4|6|7|8|brow|all [--wrong]] [--again] [--wild 40]
  * It serves tools/testlink/dist-toy-hall3. A thumb pushes him in, lifts once he is well on the piece, and all four ride up; a tap for the petal on the way; then the thumb walks him out.
  * `--hall 6`: that hall, by the way the page says is next (`--wrong`: up and down with the first piece twice, till the right one lifts a finger). `--again`: up there he hops first (the piece goes down with them, finds no hand, comes back up: they look down, then at him). `--wild n`: n seconds of any touches first (pushes both
  * ways, flicks, taps, two thumbs), then the same hand walks him out from wherever that left him. Exit 1 when he did not get out or an error came.
@@ -34,14 +34,14 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([n,
   const off = async () => { if (held) { await send('touchEnd', [held]); held = null; } };
   const push = async (d) => { await off(); await send('touchStart', [L(0)]); for (let k = 8; k <= 56; k += 8) await send('touchMove', [(held = L(d * k))]); };
   const hop = async () => { const at = (d) => { const f = { ...R, y: R.y - d }; return held ? [held, f] : [f]; }; await send('touchStart', at(0)); await send('touchMove', at(25)); await send('touchMove', at(50)); await page.waitForTimeout(30); await send('touchEnd', [{ ...R, y: R.y - 50 }]); };
-  const st = () => page.evaluate(() => { const e = window.__toy.engine(), h = e.pieces.find((q) => q.kind === 'hall'), s = h.runs[h.now], r = h.rows[h.now]; return { t: e.gameTime, blinks: e.player.invincibleTimer > 0, hall: h.now, met: s.met === Infinity ? -1 : s.met, x: e.player.x - r.x, y: e.player.y - r.y, air: !e.player.grounded, g: s.g, ride: s.ride?.kind ?? '', ph: s.ride?.ph ?? '', u: s.ride?.t ?? 0, three: s.three.map((q) => Math.round(q.x)), looks: s.three.map((q) => q.look), stir: Math.max(...s.pieces.map((q) => q.stir)), rides: s.rides.map((q) => q.kind), petals: h.caught, over: !!document.querySelector('.ft-again'), zoom: h && e.view?.zoom }; });
+  const st = () => page.evaluate(() => { const e = window.__toy.engine(), h = e.pieces.find((q) => q.kind === 'hall'), r = h.rows[h.now] ?? { x: 0, y: 0 }, s = h.inBrow || !h.runs.length ? { met: Infinity, g: 0, three: h.brow.run.three, rides: h.runs.at(-1)?.rides ?? [], pieces: [{ stir: 0 }] } : h.runs[h.now]; return { brow: h.inBrow, t: e.gameTime, blinks: e.player.invincibleTimer > 0, hall: h.now, met: s.met === Infinity ? -1 : s.met, x: e.player.x - r.x, y: e.player.y - r.y, air: !e.player.grounded, g: s.g, ride: s.ride?.kind ?? '', ph: s.ride?.ph ?? '', u: s.ride?.t ?? 0, three: s.three.map((q) => Math.round(q.x)), looks: s.three.map((q) => q.look), stir: Math.max(...s.pieces.map((q) => q.stir)), rides: s.rides.map((q) => q.kind), petals: h.caught + (h.brow?.caught ?? 0), over: !!document.querySelector('.ft-again'), zoom: h && e.view?.zoom }; });
   const until = async (f, s, what) => { for (const end = Date.now() + s * 1000; Date.now() < end; await page.waitForTimeout(8)) { const q = await st(); if (f(q)) return q; } throw new Error(`${what}: ${JSON.stringify(await st())}`); };
   const shot = (k) => page.screenshot({ path: path.join(out, `${n}${six ? `-${six}` : ''}${again ? '-again' : wild ? '-wild' : ''}-${k}.jpg`), type: 'jpeg', quality: 84 });
   let said = '';
   try {
     await page.goto(url); await page.waitForFunction(() => window.__toy?.engine?.()?.pieces?.length, null, { timeout: 60000 });
     await until((q) => q.t > 1, 30, 'the start'); await shot('0-start');
-    { const hall = six || '3'; await page.locator('.ft-chip').tap(); await page.getByRole('button', { name: hall === 'all' ? 'All' : `Hall ${hall}`, exact: true }).tap(); await until((q) => q.t > 1 && q.t < 3, 20, 'the hall'); await shot('0-start'); }
+    { const hall = six || '3'; await page.locator('.ft-chip').tap(); await page.getByRole('button', { name: hall === 'all' ? 'All' : hall === 'brow' ? 'The brow' : `Hall ${hall}`, exact: true }).tap(); await until((q) => q.t > 1 && q.t < 3, 20, 'the hall'); await shot('0-start'); }
     const n0 = (await st()).t;
     for (let k = 0; wild && k < 4000 && (await st()).t - n0 < wild && !(await st()).over; k++) {
       const z = roll();
@@ -62,12 +62,26 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([n,
       const at = [];
       for (let w = arg('--wrong') > 0 ? 4 : 0, go = Date.now(); Date.now() - go < 260000 && !(await st()).over; ) {
         const m = await next();
+        if (m.brow) {
+          // the great face: to where it lies level, as the page says, a little late as a thumb is; a picture at each part and at the end
+          let dir = 0, seen = -1, lost = 0;
+          for (const go1 = Date.now(); Date.now() - go1 < 120000; await page.waitForTimeout(30)) {
+            const q = await next(); if (q.done) break;
+            if (q.lost > lost) { lost = q.lost; await shot(`6-tipped-${lost}`); }
+            if (q.n !== seen && q.t > q.w + 0.45) { seen = q.n; await shot(`6-part-${q.n + 1}`); } else if (q.n !== seen && q.t > 0.9 && q.t < 1) await shot(`6-tips-${q.n + 1}`);
+            const d = q.back > 0 || Math.abs(q.aim - q.x) < (dir ? 12 : 26) ? 0 : Math.sign(q.aim - q.x);
+            if (d !== dir) { if (d) await push(d); else await off(); dir = d; }
+          }
+          await off(); console.log(`${n}: on the brow, tipped over ${lost} times, petals there ${(await next()).caught}`);
+          for (const [t, name] of [[1.2, 'back'], [2.9, 'eyes'], [4.3, 'eyes-still'], [5.2, 'good'], [6.6, 'moss']]) { await page.waitForFunction((v) => window.__toy.next().done > v, t, { timeout: 15000 }); await shot(`7-${name}`); }
+          await until((q) => q.over, 12, 'over'); continue;
+        }
         if (m.c === null || m.stair) {
           // out by the door (into the next hall, where there is one), or up the stair
           await push(m.stair || m.out); await page.waitForTimeout(300);
           if ((await st()).met >= 0) { await until((q) => q.x > 200, 9, 'to the guards'); await shot('1-guards'); await until((q) => q.met > 0.6, 9, 'their moss'); await shot('1-moss'); await until((q) => q.x > 780, 9, 'the door'); await shot('1-the-door'); await page.waitForTimeout(700); await shot('1-they-come'); } await shot(`5-h${m.hall}-${m.stair ? 'stair' : 'out'}`);
-          await until((q) => q.over || q.hall !== m.hall || (m.stair && q.g === 0), 16, m.stair ? 'up the stair' : 'out'); await off();
-          const q = await st(); if (q.hall !== m.hall) { if (q.blinks) throw new Error(`he blinks as he comes into hall ${q.hall + 1}`); at.push(q.t.toFixed(0)); await page.waitForTimeout(520); await shot(`0-h${q.hall}-in`); } else if (m.stair) { await page.waitForTimeout(300); await shot(`5-h${m.hall}-up`); }
+          await until((q) => q.over || q.hall !== m.hall || q.brow || (m.stair && q.g === 0), 16, m.stair ? 'up the stair' : 'out'); await off();
+          const q = await st(); if (q.hall !== m.hall || q.brow) { if (q.blinks) throw new Error(`he blinks as he comes into hall ${q.hall + 1}`); at.push(q.t.toFixed(0)); await page.waitForTimeout(520); await shot(q.brow ? '0-brow-in' : `0-h${q.hall}-in`); } else if (m.stair) { await page.waitForTimeout(300); await shot(`5-h${m.hall}-up`); }
           continue;
         }
         // (to its far half, seen from the three; there he stands, and hops if it lies still)

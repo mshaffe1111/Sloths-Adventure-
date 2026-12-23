@@ -222,6 +222,8 @@ export interface GeneratedStage {
   nightBlooms?: import('./sleepBloom.ts').BloomLaid[];
   /** the laid halls of the golem (hall.ts; direct/lay.ts Beat.golemHalls, run by pieces/hallPiece.ts) */
   golemHalls?: import('./hall.ts').HallLaid[];
+  /** the great face after the last of them (brow.ts): it ends the level by itself */
+  golemBrow?: import('./brow.ts').BrowLaid;
   /** a gray toy: drawn flat, with no paint (pieces/grayPiece.ts) */
   gray?: true | 'night';
   /** it has no door: a piece of it says when it is over (StagePiece.ends); its exit is only the place the way leads to */

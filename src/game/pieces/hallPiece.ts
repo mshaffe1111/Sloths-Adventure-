@@ -5,6 +5,7 @@
  */
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { Platform } from '../types.ts';
+import { BrowRoom } from './browRoom.ts';
 import { sound } from '../audio.ts';
 import { atTheDoor, HALL, headroom, hisWay, left, newHall, rideEnds, stepHall, wayAt, wide, type HallEvent, type HallLaid, type HallRun } from '../hall.ts';
 import { drawHall, drawPetal, drawSentry, type Petal } from '../hallArt.ts';
@@ -39,11 +40,14 @@ export class HallPiece implements StagePiece {
   private came = false;
   /** the three are set at his heels as he first steps */
   private fresh = true;
+  /** he is in the last room of all */
+  inBrow = false;
 
   /** through a door into the next hall, or up the stair behind the wall: since when (s), and whether he is through */
   private way: { kind: 'door' | 'stair'; t: number; through: boolean } | null = null;
 
-  constructor(private readonly laid: readonly HallLaid[]) {
+  constructor(private readonly laid: readonly HallLaid[], /** the brow, after the last hall */ readonly brow: BrowRoom | null = null) {
+    this.inBrow = !!brow && !laid.length;
     this.rows = laid.map(fresh);
     const rows = laid;
     this.runs = rows.map((r) => newHall(r, r.in[0] < 0 ? -60 : wide(r) + 60));
@@ -56,6 +60,12 @@ export class HallPiece implements StagePiece {
   }
 
   step(dt: number, host: PieceHost) {
+    if (this.inBrow) {
+      if (this.fresh) { this.fresh = false; this.brow!.enter(host.easy, host.player.x - this.brow!.at.x); }
+      if (this.way) this.pass(dt, host);
+      this.brow!.step(dt, host);
+      return;
+    }
     this.find(host);
     const p = host.player, k = this.now, r = this.rows[k], x = p.x - r.x;
     if (this.fresh) { this.fresh = false; this.enter(k, x); }
@@ -98,7 +108,7 @@ export class HallPiece implements StagePiece {
 
   /** at the way out into the next hall, or in the passage of the stair: it goes dark, he is through, it is light again */
   private through(dt: number, r: HallLaid, s: HallRun, x: number, stands: boolean, host: PieceHost) {
-    const W = wide(r), p = host.player, last = this.now === this.rows.length - 1;
+    const W = wide(r), p = host.player, last = this.now === this.rows.length - 1 && !this.brow;
     if (!this.way) {
       if (s.ride || !stands) return;
       if (!last && s.g === r.out[1] && (r.out[0] < 0 ? x < -8 : x > W + 8) && this.opens(r, s, x)) this.way = { kind: 'door', t: 0, through: false };
@@ -106,12 +116,25 @@ export class HallPiece implements StagePiece {
       if (this.way) { this.log.push({ t: host.t, hall: this.now, what: this.way.kind }); sound.playStep(); }
       return;
     }
-    const w = this.way, T = w.kind === 'door' ? DOOR : UP;
+    this.pass(dt, host);
+  }
+  private pass(dt: number, host: PieceHost) {
+    const w = this.way!, T = w.kind === 'door' ? DOOR : UP, p = host.player, r = this.rows[this.now], s = this.runs[this.now], W = r ? wide(r) : 0;
     w.t += dt;
-    p.vx = 0;
+    if (w.t < T.dark + T.still) p.vx = 0;
     if (!w.through && w.t >= T.dark) {
       w.through = true;
-      if (w.kind === 'door') {
+      if (w.kind === 'door' && this.now === this.rows.length - 1) {
+        // (into the last room: on the great face, near its middle, looking at the wall where the first hand will come)
+        const b = this.brow!.at;
+        host.setBack(b.x, b.y);
+        host.respawnAt(b.x, b.y);
+        p.invincibleTimer = 0;
+        p.facing = 1;
+        this.petals = [];
+        this.inBrow = true;
+        this.brow!.enter(host.easy, 0);
+      } else if (w.kind === 'door') {
         const k = this.now + 1, n = this.laid[k], d = n.in[0], in0 = d < 0 ? 0 : wide(n), at = in0 - d * (n.big ? 56 : HALL.ledge + HALL.piece / 2 + 34);
         host.setBack(n.x + at, n.y + n.in[1] * HALL.floor);
         host.respawnAt(n.x + at, n.y + n.in[1] * HALL.floor);
@@ -132,7 +155,7 @@ export class HallPiece implements StagePiece {
   /** a door that wants all four opens only to all four */
   private opens = (r: HallLaid, s: HallRun, x: number): boolean => !r.four || atTheDoor(r, s, x) === 4;
   /** his thumb moves him again as soon as it grows light */
-  holdsHim() { const w = this.way; return !!w && w.t < (w.kind === 'door' ? DOOR.dark + DOOR.still : UP.dark + UP.still); }
+  holdsHim() { const w = this.way; return (this.inBrow && this.brow!.holdsHim()) || !!w && w.t < (w.kind === 'door' ? DOOR.dark + DOOR.still : UP.dark + UP.still); }
 
   /** he has dropped through a hole in their floor: nothing lost, he is back beside the nearest of the three */
   private missed(r: HallLaid, s: HallRun, host: PieceHost) {
@@ -166,6 +189,7 @@ export class HallPiece implements StagePiece {
   private edge = 0;
   /** after the engine's step: on a piece that rides he walks and hops as he likes, and is kept off its ends */
   places(host: PieceHost) {
+    if (this.inBrow) { this.brow!.places(host); return false; }
     const r = this.rows[this.now], e = rideEnds(this.runs[this.now]), p = host.player;
     if (!e) {
       // (a door that is not open yet is a wall)
@@ -218,13 +242,16 @@ export class HallPiece implements StagePiece {
     if (this.petals.some((q) => q.got > 0.5)) this.petals = this.petals.filter((q) => q.got <= 0.5);
   }
 
+  ends(): boolean { return this.inBrow && this.brow!.ends(); }
+
   /** he is back at a rest: the hall he is in is as he found it, with the three at his heels */
   respawn(host: PieceHost) {
+    this.way = null;
+    if (this.inBrow) { this.brow!.enter(host.easy, host.player.x - this.brow!.at.x); return; }
     this.find(host);
     const k = this.now, r = this.laid[k];
     this.enter(k, host.player.x - r.x);
     this.runs[k].pieces.forEach((q, i) => { this.plats[k][i].y = r.y + q.g * HALL.floor; });
-    this.way = null;
   }
 
   /** how dark it is on the way through (0..1) */
@@ -249,6 +276,12 @@ export class HallPiece implements StagePiece {
       return;
     }
     const x0 = v.x - 200, x1 = v.x + v.w / v.zoom + 200;
+    if (this.inBrow) {
+      this.brow!.draw(ctx, host);
+      const q = this.brow!.petalAt();
+      if (q) drawPetal(ctx, { q: null, from: 1, hangs: true, ...q });
+      return;
+    }
     this.rows.forEach((r, k) => {
       if (r.x + wide(r) + r.pass[0] + r.pass[1] < x0 || r.x - r.pass[0] - r.pass[1] > x1) return;
       const s = this.runs[k];
@@ -265,6 +298,6 @@ export class HallPiece implements StagePiece {
 export const HALL_PIECE: PieceKind = {
   id: 'hall',
   start(stage) {
-    return stage.golemHalls?.length ? new HallPiece(stage.golemHalls) : null;
+    return stage.golemHalls?.length || stage.golemBrow ? new HallPiece(stage.golemHalls ?? [], stage.golemBrow ? new BrowRoom(stage.golemBrow) : null) : null;
   },
 };

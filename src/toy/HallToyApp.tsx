@@ -11,6 +11,7 @@ import { startLoaded } from '../components/screenFlow.ts';
 import { bootDone } from '../game/boot.ts';
 import { DIRECT_LEVELS } from '../game/direct/registry.ts';
 import { HALL_TOYS } from '../game/direct/hallHarness.ts';
+import { breathOf, BROW, gripAt, levelAt, PARTS } from '../game/brow.ts';
 import { HALL, hisPiece, left, wayOut } from '../game/hall.ts';
 import { threadFixtureLevel } from '../game/threadFixtureStage.ts';
 import { TOY_CSS } from './SleepToyApp.tsx';
@@ -22,11 +23,17 @@ interface Kept { when: string; hall: string; lines: string[] }
 interface Inside { player: PlayerState; pieces: Array<{ kind: string }>; gameTime: number }
 const KEY = 'hall-toy-plays';
 const load = (): Kept[] => { try { return JSON.parse(localStorage.getItem(KEY) ?? '[]') as Kept[]; } catch { return []; } };
-const SAY: Record<string, string> = { goes: 'it goes down', legs: 'it stands up on its fingers', holds: 'a hand, and it stays', misses: 'no hand: they look down', looks: 'they look at him', home: 'back up', top: 'up, and it lies there', stuck: "it can't go", petal: 'a petal', door: 'THROUGH THE DOOR', stair: 'up the stair', moss: 'their moss goes up', missed: 'he fell through and is back beside them' };
+const SAY: Record<string, string> = { shoves: 'a part slides in', place: 'IN ITS PLACE', slides: 'TIPPED OVER', whole: 'WHOLE', goes: 'it goes down', legs: 'it stands up on its fingers', holds: 'a hand, and it stays', misses: 'no hand: they look down', looks: 'they look at him', home: 'back up', top: 'up, and it lies there', stuck: "it can't go", petal: 'a petal', door: 'THROUGH THE DOOR', stair: 'up the stair', moss: 'their moss goes up', missed: 'he fell through and is back beside them' };
 
 /** for the touch player (tools/testlink/hallplay.mjs): the piece that is next (its column; null: out), where its middle is, and whether it lies still till he hops */
 function next(this: { engine(): unknown }) {
-  const e = this.engine() as Inside, h = e.pieces.find((q) => q.kind === 'hall') as unknown as HallPiece, r = h.rows[h.now], s = h.runs[h.now], x = e.player.x - r.x, c = wayOut(r, s.pieces, s.g, x)?.next ?? null, on = hisPiece(r, s, x);
+  const e = this.engine() as Inside, h = e.pieces.find((q) => q.kind === 'hall') as unknown as HallPiece;
+  if (h.inBrow) {
+    // (on the great face: where to stand, as a hand sees it that knows the rule)
+    const b = h.brow!, q = b.run, x = e.player.x - b.at.x, side = q.three.reduce((a, z) => a + Math.sign(z.x - x), 0) > 0 ? 1 : -1, t = q.part?.t ?? 0, w = breathOf(q);
+    return { brow: true, x, n: q.n, tilt: q.tilt, back: q.back, done: q.done, lost: q.lost, caught: b.caught, t, w, aim: !q.part || t < w - 0.7 ? 0 : q.y > q.n * BROW.notch + 6 ? levelAt(q.n, side, gripAt(q)) : levelAt(q.n, -PARTS[q.n][1]) };
+  }
+  const r = h.rows[h.now], s = h.runs[h.now], x = e.player.x - r.x, c = wayOut(r, s.pieces, s.g, x)?.next ?? null, on = hisPiece(r, s, x);
   return { c, mid: c === null ? 0 : left(c) + HALL.piece / 2, on: on !== null && on.c === c, hop: on !== null && on.c === c && (!on.armed || s.first === c), out: r.out[0], stair: !!r.stair && s.g === r.floors - 1 && s.pieces.some((q) => q.g === 0) ? r.stair : 0, hall: h.now, halls: h.rows.length };
 }
 
@@ -36,6 +43,7 @@ class Watch {
   constructor(readonly name = '') {}
   off = 0; longest = 0; run = 0; hops = 0;
   private seen = 0;
+  private seenBrow = 0;
   private last = 0;
   private air = false;
   look(e: Inside, h: HallPiece, thumb: number) {
@@ -43,7 +51,8 @@ class Watch {
     this.last = e.gameTime;
     if (dt <= 0 || dt > 1) return;
     for (; this.seen < h.log.length; this.seen++) { const q = h.log[this.seen]; if (SAY[q.what]) this.lines.push(`${q.t.toFixed(1).padStart(6)} s  ${SAY[q.what]}`); }
-    if (!thumb && e.player.grounded && h.log.length) { this.off += dt; this.run += dt; this.longest = Math.max(this.longest, this.run); } else this.run = 0;
+    for (; this.seenBrow < (h.brow?.log.length ?? 0); this.seenBrow++) { const q = h.brow!.log[this.seenBrow]; if (SAY[q.what]) this.lines.push(`${q.t.toFixed(1).padStart(6)} s  ${SAY[q.what]}`); }
+    if (!thumb && e.player.grounded && (h.log.length || h.inBrow) && !h.brow?.run.done) { this.off += dt; this.run += dt; this.longest = Math.max(this.longest, this.run); } else this.run = 0;
     if (!e.player.grounded && !this.air) this.hops++;
     this.air = !e.player.grounded;
   }
