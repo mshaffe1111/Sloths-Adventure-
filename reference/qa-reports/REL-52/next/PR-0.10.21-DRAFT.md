@@ -47,8 +47,9 @@ Five new hand-made stages. They take the place of the old 5-5 to 5-9, which are 
   | 5-6 | 0 / 0.2 / 1.3, its leaps alone | grown-up 1.0, child 1.9 |
   | 5-7 | 0 / 1.5 / 3.8, on `4388f3e9b`; only 0.14 of it costs a heart | grown-up 0, child 0.2 |
   | 5-8 | 0.8 / 1.4 / 9.1 | none lost |
-  | 5-9 | [FILL: whole level; its last room, misses in 100: 0 / 7 / 55] | none lost a life |
+  | 5-9 | 1.0 / 2.1 / 11.1, none costs a heart: a miss goes back to the room's own door (ENG-BOTS2 `14d9fa0d2`, on `c8078d32a`) | none lost a life |
 
+- **5-9, room 6: the pot tips fast for a small child.** Left for after this release. (REPORTED by the lead)
 - **5-9, helped past once in a while:** 2 of 360 test plays needed a lift (one on Normal in room 4, one on Easy at x 1,629). The other 358 finished alone. (REPORTED, DIRECT-59, `93a2cdec8`)
 - **5-5 upright on Normal: two mist banks lie nearly level** at x 6,660 and x 8,582, just at our own check's bar. (REPORTED, ENG-LIGHT)
 - **5-9: no test notices a room that makes him stand and wait.** The time test asks only that the model never says longer than a real play. A second row comes after this release. (CHECKED, REL-52)
