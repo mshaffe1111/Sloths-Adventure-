@@ -898,11 +898,15 @@ function thinSteps(stage: GeneratedStage): WalkUnderSlot[] {
   const P = stage.platforms.filter((p) => !p.broken && (p.type === 'solid' || p.type === 'fragile'));
   const rooms = (stage as { proto?: { w5?: { rooms?: { rooms: readonly RoomRow[] } } } }).proto?.w5?.rooms?.rooms ?? [];
   const r = (v: number) => Math.round(v);
+  // [ENG-W6TIDE] (a bucket of a running chain goes by the ledge, and the next one comes up under him: no shelf he walks in under, wheels.ts)
+  const buckets = new Set((stage.buckets ?? []).flatMap((c) => c.ids));
   for (const a of P) {
     if (a.type === 'solid' && a.height >= WALL_H) continue;
+    if (buckets.has(a.id)) continue;
     for (const b of P) {
       const step = b.y - a.y;
-      if (b === a || !(step > STEP_WALK && step <= THIN_STEP.hop)) continue;
+      // [ENG-W6TIDE] (nor from the top of a water: he swims there, and comes up against the wood or under it, openWater.ts)
+      if (b === a || isDeck(b) || !(step > STEP_WALK && step <= THIN_STEP.hop)) continue;
       for (const dir of [1, -1] as const) {
         const joint = dir > 0 ? a.x : a.x + a.width;
         if (Math.abs((dir > 0 ? b.x + b.width : b.x) - joint) > SLOT.joint) continue;

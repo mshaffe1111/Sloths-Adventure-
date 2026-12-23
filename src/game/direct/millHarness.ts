@@ -36,7 +36,7 @@ export function millToyLayout(setting: Setting): DirectLayout {
   const posts = [3350, 3610, 3870], pw = easy ? 90 : 70;
   const stair = (x: number, k: number, d: number): Floor => ({ x0: x, x1: x + 100, y: H + d * (k + 1) });
   return {
-    width: T.width, height: T.height, spawn: { x: T.spawn, floor: H }, exit: { x: T.width - 200, floor: T.high },
+    deeds: true, width: T.width, height: T.height, spawn: { x: T.spawn, floor: H }, exit: { x: T.width - 200, floor: T.high },
     beats: [
       {
         name: 'A up the left', x0: 0, x1: 1500,
@@ -78,7 +78,7 @@ export function millToyLayout(setting: Setting): DirectLayout {
           id: 'pool', x0: P.x0, x1: P.x1, bed: P.bed, from: H + 16, gray: true, fish: 3,
           moves: [{ when: { wheels: [...MILL_WHEELS], n: 1 }, clear: H + 170 }, { when: { wheels: [...MILL_WHEELS], n: 2 }, clear: H + 320 }, { when: { wheels: [...MILL_WHEELS], n: 3 }, clear: 'bed' }],
         }],
-        says: [{ x: R.wheel + 60, text: MILL_WORDS.dive, teach: true, warn: true, on: 'tide:pool:2:rest', passX: P.x1 + 20 }],
+        says: [{ x: R.wheel + 60, text: MILL_WORDS.dive, teach: true, warn: true, does: 'dive', on: 'tide:pool:2:rest', passX: P.x1 + 20 }],
       },
       {
         name: 'E the raft in its tank', x0: 5300, x1: T.width,
