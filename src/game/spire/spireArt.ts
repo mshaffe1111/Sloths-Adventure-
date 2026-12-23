@@ -335,7 +335,7 @@ const lipOut = { u: 0, per: TS as number, end: 0 };
 /**
  * THE WALL'S BUTTRESSES (ENG-SPIREFOOT 2): a narrow block a level stands on the spire (a pillar where a ring starts, the two beside a door) is
  * solid rock down to the bed, and only its top was drawn: he stopped against nothing, and by a door a slab hung in the air. Each is drawn as
- * what blocks him: a buttress of her ledge's pale stone, never the tower's, standing ON the ledge he walks with its foot stone and its shadow
+ * what blocks him: a buttress of the tower's own stone, a step lighter and mossed, standing ON the ledge he walks with its foot stone and its shadow
  * there, its one side toward him dark, and a capstone at its top (free by a door; under the ledge it carries where a ring starts).
  */
 const COLUMN = { /** no wider than this (world px); taller than this */ wide: 100, tall: 120, /** its blocks stand a little past it each side (shares of its
