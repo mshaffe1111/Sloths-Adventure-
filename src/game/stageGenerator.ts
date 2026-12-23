@@ -178,6 +178,8 @@ export interface GeneratedStage {
   /** WHEELS HE TURNS, and the bucket chains they set going (wheels.ts; pieces/turnPiece.ts; direct/lay.ts Beat.wheels, Beat.buckets), ENG-W6TIDE */
   wheels?: import('./wheels.ts').WheelLaid[];
   buckets?: import('./wheels.ts').BucketLaid[];
+  /** RAFTS IN TANKS (tank.ts; pieces/tankPiece.ts; direct/lay.ts Beat.tanks), ENG-W6TIDE */
+  tanks?: import('./tank.ts').TankLaid[];
   /** THORNS on the bottom of a gap (thornBed.ts; pieces/turnPiece.ts; direct/lay.ts Beat.thorns), ENG-W6TIDE */
   thorns?: import('./thornBed.ts').ThornRow[];
   /** THE V (theV.ts; pieces/theVPiece.ts runs and draws it; direct/lay.ts Beat.theV): who strolls under him in its gray water */

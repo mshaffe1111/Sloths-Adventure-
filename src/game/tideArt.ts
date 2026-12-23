@@ -5,9 +5,10 @@
  */
 import { trackAtlas } from './atlasLoader.ts';
 import type { FloatKind, MastRow } from './tide.ts';
-import { DRY, MAST, mastTurn } from './tide.ts';
+import { DRY, FLOATS, MAST, mastTurn } from './tide.ts';
+import { TANK, type TankRow } from './tank.ts';
 import type { OpenWaterRow } from './openWater.ts';
-import { drawClearFront, drawMud, drawSand, WATER_FRAMES, type Bed, type WaterView } from './openWaterArt.ts';
+import { drawClearBody, drawClearFront, drawMud, drawSand, WATER_FRAMES, type Bed, type WaterView } from './openWaterArt.ts';
 
 /** the floats' pictures: where on the sheet, how far down the picture its deck lies (a share of its height), how much wider than its floor it is drawn */
 export const FLOAT_URL = new URL('../assets/w6/tide-floats.webp', import.meta.url).href;
@@ -163,4 +164,39 @@ export function drawMast(ctx: G, m: MastRow, up: number, time: number, v: WaterV
   ctx.rotate(Math.PI / 2);
   ctx.drawImage(sheet!, b.x, b.y, b.w, b.h, -w / 2, -bh * b.deck, w, bh);
   ctx.restore();
+}
+/** THE TANK (tank.ts): behind him its water and its far boards, then its raft, then its walls and gate and the water's shine. Its wood is the mast's for now */
+export function drawTank(ctx: G, t: TankRow, y: number, shut: number, speed: number, layer: 'back' | 'world' | 'front', time: number, v: WaterView): void {
+  const W = TANK.wall, foot = t.low + TANK.pit;
+  if (t.x1 + W < v.x0 || t.x0 - W > v.x1 || foot + TANK.floor < v.y0 || t.high - 60 > v.y1 || !floatsReady()) return;
+  const top = y + FLOATS.raft.free, water = { kind: 'clear' as const, x0: t.x0, x1: t.x1, y: top, bed: foot };
+  if (layer === 'back') {
+    ctx.fillStyle = 'rgba(38, 30, 24, 0.55)';
+    ctx.fillRect(t.x0, t.high, t.x1 - t.x0, foot - t.high);
+    ctx.strokeStyle = 'rgba(24, 18, 14, 0.5)'; ctx.lineWidth = 2;
+    ctx.beginPath();
+    for (let k = 1; k < 4; k++) { const x = t.x0 + ((t.x1 - t.x0) * k) / 4; ctx.moveTo(x, t.high + 6); ctx.lineTo(x, foot); }
+    ctx.stroke();
+    // (its body runs 70 px on under a bank by itself: here it ends at the walls)
+    drawClearBody(ctx, { ...water, x0: t.x0 + 70, x1: t.x1 - 70 }, v);
+    return;
+  }
+  if (layer === 'world') { drawFloat(ctx, 'raft', t.x0 + 3, y, t.x1 - t.x0 - 6, speed > 4 ? Math.sin(time * 5) : Math.sin(time * 1.1), 0, v); return; }
+  drawClearFront(ctx, water, [{ x0: t.x0, x1: t.x1, w0: t.x0, w1: t.x1, y: foot }], time, v);
+  const f = FLOAT_FRAMES.mast, wood = (x: number, y0: number, len: number) => {
+    if (len <= 0) return;
+    ctx.save();
+    ctx.translate(x, y0 + len);
+    ctx.rotate(-Math.PI / 2);
+    // (a post: the trunk's own piece of it, never squeezed; its bark's width over the wall's by a hair)
+    const s = (W + 6) / (f.h * (1 - f.deck)), w = Math.min(f.w, len / s);
+    for (let at = 0; at < len; at += w * s) { const l = Math.min(w, (len - at) / s); ctx.drawImage(sheet!, f.x + 8, f.y + f.h * f.deck, l - 0.5, f.h * (1 - f.deck), at, -3, l * s + 0.5, W + 6); }
+    ctx.restore();
+  };
+  const L = t.x0 - W, R = t.x1, d = t.door < 0 ? L : R, o = t.door < 0 ? R : L, gate = TANK.gate;
+  wood(d, t.high, t.low - gate - t.high);
+  wood(d, t.low, foot + TANK.floor - t.low);
+  wood(o, t.high, foot + TANK.floor - t.high);
+  // (the gate comes up out of the wall's foot)
+  if (shut > 0.02) wood(d, t.low - gate * shut, gate * shut);
 }

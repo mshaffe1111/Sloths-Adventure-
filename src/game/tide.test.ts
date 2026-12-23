@@ -5,6 +5,7 @@
  *   the mud        that starts in the middle of a long water comes from there, not from the far end
  *   no moves       a tide that has nothing to do changes no way: the bots go theirs, step for step
  *   the mast       lies, a floor; stands as the water comes, its nest a floor
+ *   the tank       a raft goes up because he is on it, down because he is off it, its gate shut between (tank.ts)
  *   the rows       tideFaults throws on each bad one, in words
  */
 import './headlessDom.ts';
@@ -16,6 +17,8 @@ import { layDirect, type DirectLayout, type Floor } from './direct/lay.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { LOW_TOY } from './direct/tideHarness.ts';
 import { MAST, mastUp, MUD_BEHIND, stageAt, tideRests, type MastRow, type TideRow } from './tide.ts';
+import type { TankRow } from './tank.ts';
+import type { TankPiece } from './pieces/tankPiece.ts';
 import { TidePiece, type TideNow } from './pieces/tidePiece.ts';
 import type { OpenWaterPiece } from './pieces/openWaterPiece.ts';
 import type { Bed } from './openWaterArt.ts';
@@ -314,6 +317,54 @@ test('a bad row is refused, in words', () => {
       assert.doesNotThrow(() => layDirect(threadFixtureLevel(LOW_TOY), flats(barrel(1180))(s), s), `a barrel under it, and it wakes in time, ${s}`);
       assert.doesNotThrow(() => layDirect(threadFixtureLevel(LOW_TOY), flats()(s), s), `the row itself, ${s}`);
       for (const [what, tweak, says] of cases) assert.throws(() => layDirect(threadFixtureLevel(LOW_TOY), flats(tweak)(s), s), says, `${what}, ${s}`);
+    }
+  });
+});
+
+test('the raft in its tank: up because he stands on it, the gate shut behind him; down once he is off; nobody walks in under it', () => {
+  const lock = (tweak?: (t: TankRow) => void) => (_s: Setting): DirectLayout => {
+    const t: TankRow = { id: 'lock', x0: 626, x1: 816, low: 1000, high: 460, door: -1 };
+    tweak?.(t);
+    return {
+      width: 1800, height: 1400, spawn: { x: 100, floor: 1000 }, exit: { x: 1650, floor: 460 },
+      beats: [{ name: 'the lock', x0: 0, x1: 1800, floors: [{ x0: 0, x1: 600, y: 1000 }, { x0: 600, x1: 842, y: 1100 }, { x0: 842, x1: 1800, y: 460 }], tanks: [t] }],
+    };
+  };
+  onToy(() => {
+    const r = new RealPlay(LOW_TOY, 1), q = piece<TankPiece>(r, 'tank').tanks[0], deck = (): number => q.y;
+    r.safe = false;
+    run(r, 90, {});
+    assert.ok(q.y === 1000 && q.gate.broken, 'nobody on it: it lies there, its gate open');
+    put(r, 560, 998);
+    while (r.p.x < 721) r.frame({ right: true });
+    let secs = 0;
+    while (deck() > 460 && secs < 9) { r.frame({}); secs += 1 / 30; if (q.y < 990) assert.ok(!q.gate.broken, 'shut while it is not at its foot'); }
+    assert.ok(deck() === 460 && r.p.grounded && Math.abs(r.p.y - 460) < 2, `up, and he on it: ${q.y}, ${Math.round(r.p.y)}`);
+    assert.ok(secs < 5.2, `in ${secs.toFixed(1)} s`);
+    run(r, 40, {});
+    assert.equal(q.y, 460, 'it waits while he stands there');
+    run(r, 40, { right: true });
+    assert.ok(r.p.grounded && r.p.x > 860 && Math.abs(r.p.y - 460) < 2, 'he walks off at the rim');
+    run(r, 30, {});
+    assert.ok(q.y > 480 && q.y < 1000, 'off it: it sinks');
+    put(r, 540, 998);
+    q.y = 700; q.v = 0;
+    for (let i = 0; i < 20; i++) { r.frame({ right: true }); assert.ok(q.y > 999 || r.p.x < 610, `not in under it: x ${Math.round(r.p.x)}, the raft at ${Math.round(q.y)}`); }
+    run(r, 150, {});
+    assert.ok(q.y === 1000 && q.gate.broken, 'down again, and open');
+  }, lock());
+  onToy(() => {
+    const cases: Array<[string, (t: TankRow) => void, RegExp]> = [
+      ['narrow', (t) => { t.x1 = 760; }, /is 134 px wide inside: 150 to 280/],
+      ['too high', (t) => { t.high = 60; }, /rises 940 px: 180 to 900/],
+      ['no landing at its door', (t) => { t.door = 1; }, /has no landing at y 1000 at its door, on its right/],
+      ['no floor at its rim', (t) => { t.high = 500; }, /has no floor level with its rim \(y 500\)/],
+      ['a wheel that is not there', (t) => { t.wheel = 'none'; }, /waits on wheel 'none', which this level does not lay/],
+      ['through the floor', (t) => { t.x0 = 560; }, /has something in it/],
+    ];
+    for (const s of ['normal', 'easy'] as const) {
+      assert.doesNotThrow(() => layDirect(threadFixtureLevel(LOW_TOY), lock()(s), s));
+      for (const [what, tweak, says] of cases) assert.throws(() => layDirect(threadFixtureLevel(LOW_TOY), lock(tweak)(s), s), says, `${what}, ${s}`);
     }
   });
 });

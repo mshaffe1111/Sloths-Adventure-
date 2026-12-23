@@ -21,11 +21,11 @@ export const MILL_WORDS = {
 } as const;
 export const MILL_WHEELS = ['high', 'cellar', 'reed'] as const;
 export const MILL = {
-  width: 5300, height: 2050, hub: 1200, spawn: 2150,
+  width: 6000, height: 2050, hub: 1200, spawn: 2150,
   slot: [1380, 1500], high: 620, highWheel: 1090,
   cellar: { x0: 1520, x1: 2860, floor: 1560, roof: 1350, bed: 1710, mark: 1380, wheel: 1592 },
   reeds: { x0: 3160, x1: 4060, bed: 1470, wheel: 4180 },
-  pool: { x0: 4320, x1: 4800, bed: 1680, wall: 4540 },
+  pool: { x0: 4320, x1: 4800, bed: 1680, wall: 4540 }, tank: [5326, 5516, 1300],
 } as const;
 export function millToyLayout(setting: Setting): DirectLayout {
   const T = MILL, C = T.cellar, R = T.reeds, P = T.pool, H = T.hub, easy = setting === 'easy', gap = easy ? 86 : 100;
@@ -36,7 +36,7 @@ export function millToyLayout(setting: Setting): DirectLayout {
   const posts = [3350, 3610, 3870], pw = easy ? 90 : 70;
   const stair = (x: number, k: number, d: number): Floor => ({ x0: x, x1: x + 100, y: H + d * (k + 1) });
   return {
-    width: T.width, height: T.height, spawn: { x: T.spawn, floor: H }, exit: { x: T.width - 200, floor: H },
+    width: T.width, height: T.height, spawn: { x: T.spawn, floor: H }, exit: { x: T.width - 200, floor: T.high },
     beats: [
       {
         name: 'A up the left', x0: 0, x1: 1500,
@@ -71,14 +71,20 @@ export function millToyLayout(setting: Setting): DirectLayout {
         }],
       },
       {
-        name: 'D the pool that clears by thirds', x0: P.x0, x1: T.width,
-        floors: [{ x0: P.x0, x1: P.x1, y: P.bed }, { x0: P.wall, x1: P.wall + 100, y: H - 200, thin: P.bed - 130 - (H - 200) }, { x0: P.x1, x1: T.width, y: H }],
+        name: 'D the pool that clears by thirds', x0: P.x0, x1: 5300,
+        floors: [{ x0: P.x0, x1: P.x1, y: P.bed }, { x0: P.wall, x1: P.wall + 100, y: H - 200, thin: P.bed - 130 - (H - 200) }, { x0: P.x1, x1: 5300, y: H }],
         flags: [{ x: R.x1 + 60, floor: H }],
         tides: [{
           id: 'pool', x0: P.x0, x1: P.x1, bed: P.bed, from: H + 16, gray: true, fish: 3,
           moves: [{ when: { wheels: [...MILL_WHEELS], n: 1 }, clear: H + 170 }, { when: { wheels: [...MILL_WHEELS], n: 2 }, clear: H + 320 }, { when: { wheels: [...MILL_WHEELS], n: 3 }, clear: 'bed' }],
         }],
         says: [{ x: R.wheel + 60, text: MILL_WORDS.dive, teach: true, warn: true, on: 'tide:pool:2:rest', passX: P.x1 + 20 }],
+      },
+      {
+        name: 'E the raft in its tank', x0: 5300, x1: T.width,
+        floors: [{ x0: 5300, x1: T.tank[1] + 26, y: T.tank[2] }, { x0: T.tank[1] + 26, x1: T.width, y: T.high }],
+        flags: [{ x: 5120, floor: H }],
+        tanks: [{ id: 'lock', wheel: 'reed', x0: T.tank[0], x1: T.tank[1], low: H, high: T.high, door: -1 }],
       },
     ],
   };

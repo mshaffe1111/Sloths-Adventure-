@@ -13,6 +13,7 @@ import type { GeneratedStage } from '../../src/game/stageGenerator.ts';
 import type { Pad } from '../../src/game/realPlay.ts';
 import type { Platform, PlayerState } from '../../src/game/types.ts';
 import type { TidePiece } from '../../src/game/pieces/tidePiece.ts';
+import type { TankPiece } from '../../src/game/pieces/tankPiece.ts';
 import type { TurnPiece } from '../../src/game/pieces/turnPiece.ts';
 import { tideStops, type TidePt, type TideStop } from './tideWay.ts';
 import { MUD_SKILL } from './mudSkill.ts';
@@ -129,6 +130,24 @@ function ridePad(b: Bot, turn: TurnPiece | undefined): Pad | null {
   return comes && off < 60 ? on(d) : off > 34 ? on(d) : off < 14 ? on(-d) : {};
 }
 
+/** the raft in a tank: on to its middle, still while it lifts him, off at the rim; while it is up, or on its way down, he waits by the gate */
+function tankPad(b: Bot, tank: TankPiece | undefined): Pad | null {
+  const p = b.sim.p, P = b.prog.pts;
+  for (const t of tank?.tanks ?? []) {
+    const mid = (t.row.x0 + t.row.x1) / 2, on_ = b.e.standingOnId === t.raft.id;
+    let k = -1;
+    for (let i = Math.max(0, b.prog.cur - 14); i < Math.min(P.length, b.prog.cur + 60); i++) if (P[i].ride === t.row.id) k = i;
+    if (k < 0 || Math.abs(p.x - mid) > 260) continue;
+    const out = P[Math.min(P.length - 1, k + 6)];
+    if (on_) return t.raft.y <= t.row.high + 1 ? on(out.x - p.x) : Math.abs(mid - p.x) > 16 ? on(mid - p.x) : {};
+    if (Math.abs(p.y - t.row.low) > 6 || (p.x - mid) * t.row.door < 0) continue;
+    if (t.raft.y >= t.row.low - 1) return on(mid - p.x);
+    const off = Math.abs(p.x - mid) - (t.row.x1 - t.row.x0) / 2;
+    return off > 90 ? on(mid - p.x) : off < 50 ? on(p.x - mid) : {};
+  }
+  return null;
+}
+
 export function tideBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
   const b = bot as Bot, st = b.sim.stage as GeneratedStage;
   if (!TIDE_SKILL.on || !stopsOf(st).length) return null;
@@ -140,6 +159,8 @@ export function tideBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
   if (g.pin > turned && turned < b.prog.pins.length) { g.pin = turned; b.prog.cur = Math.min(b.prog.cur, b.prog.pins[turned]); g.pinFloor = turned ? b.prog.pins[turned - 1] : 0; }
   const swim = st.tides?.length ? swimPad(b) : null;
   if (swim) return { pad: swim };
+  const lift = p.swim ? null : tankPad(b, b.e.pieces.find((q) => q.kind === 'tank') as unknown as TankPiece | undefined);
+  if (p.grounded && lift) return { pad: lift, wait: Object.keys(lift).length ? undefined : true };
   if (!p.grounded) { const air = p.swim ? null : hopPad(b); return air ? { pad: air } : null; }
   // (out of the water, on what he climbed onto: the swim is behind him, and his way goes on from here)
   const c = b.prog.cur, P = b.prog.pts, out = P[c]?.swim ? P.findIndex((q, i) => i > c && i < c + 8 && !q.swim && Math.abs(q.y - p.y) < 6 && Math.abs(q.x - p.x) < 60) : -1;
