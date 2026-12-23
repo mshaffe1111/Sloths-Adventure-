@@ -169,6 +169,8 @@ export interface GeneratedStage {
   openWater?: import('./openWater.ts').OpenWaterRow[];
   /** THE CLAW's marked roots (clawRoot.ts; direct/lay.ts Beat.clawRoots): he rolls under them, hangs, comes back on top, catches them (ENG-W6CLAW) */
   clawRoots?: import('./clawRoot.ts').ClawRoot[];
+  /** the mangrove's great upright roots, behind him, solid nowhere: what a claw root grows out of in mid-climb (clawRoot.ts layStilts) */
+  stiltRoots?: import('./clawRoot.ts').StiltRoot[];
   /** RINGS, THEN UP (ringsUp.ts; pieces/ringsPiece.ts runs and draws it; direct/lay.ts Beat.rings): what comes up out of its gray water, where and when */
   ringsUp?: import('./ringsUp.ts').RingsRow[];
   /** THE V (theV.ts; pieces/theVPiece.ts runs and draws it; direct/lay.ts Beat.theV): who strolls under him in its gray water */

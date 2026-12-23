@@ -22,7 +22,23 @@ Read your own place: `npx tsx tools/difficulty/clawHand.ts` (it plays the toy's 
 - `round: 'left' | 'right' | 'both'` creeping on takes him up round that end; it shows a curled knob.
 - WHAT HOLDS IT, one of these always: `from: 'left' | 'right' | 'both'` (it arches down at that end into ground or water, at most 420 px), or
   `trunk: { x0, x1 }` (a tree that goes up out of the picture and stands on stilt roots; solid, no way past it on top). An end cannot be both arched and round.
+  or `grows: 'left' | 'right' | 'both'` (it grows out of a stilt or a big root's side there). THIS IS THE ONE FOR A ROOT IN MID-CLIMB: see below.
 - `stumps: [{ x0, x1, up }]` broken wood on it, solid.
+
+## A root in mid-climb, high among storeys
+`trunk` is solid from the root up out of the picture and cuts every storey over it; `from` wants ground or water within 420 px. High in the air use `grows`:
+
+    stiltRoots: [{ x: 948, w: 72 }],
+    clawRoots: [{ x0: 970, x1: 1300, y: 700, roll: true, catch: true, round: 'right', grows: 'left' }]
+
+- `stiltRoots: [{ x, w?, top? }]` in a beat: great upright roots, drawn BEHIND everything, solid nowhere. `x` its middle, `w` 36 to 150 (64). It goes down to the
+  lowest ground, or into the water, or out of the picture; up out of the picture unless `top` lies in a floor. A bare top in the open is refused.
+- Its middle about 22 px outside the root's end (at most half its width + 16 px).
+- Or no stilt: the end touches a solid's side 90 px tall or more (a cliff, a big root), at most 24 px away.
+- The root adds its own top and nothing else: no solid over it, none under it. Its other end may be `round`, bare, or grown too.
+- Refused by name: grown out of nothing; one end both grown and round, or grown and arched.
+- GLIDE TO IT: the root's top 80 px above the lip he leaves; 400 px Normal, 370 Easy (the toy's; 420 and 380 are the most I measured). Out of a glide he takes its near
+  end, creeps, goes round the far end on one thumb and stands on top, ready for the next glide.
 
 ## Room
 - Hanging, his feet are 124 px under the root's top. No floor closer than 130 px under its top.
@@ -35,3 +51,4 @@ the line goes the moment he has done it, and is never said if he did it before.
 
 ## To see it
 `?fixture=claw-root` (toy 6-65), four roots over clear water, then the same four over gray.
+`?fixture=claw-climb` (toy 6-66), two glides between roots in mid-climb, a storey over them and one under.
