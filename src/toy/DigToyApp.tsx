@@ -20,13 +20,16 @@ import type { DigGame } from '../game/pictures/dig.ts';
 import { CrossGame } from '../game/pictures/cross.ts';
 
 const ALL = [['dig', 'Dig 1: two sleepers'], ['dig-second', 'Dig 2: two in one room'], ['dig-deep', 'Dig 3: the lock'], ['cross', 'Crossing: five chairs'], ['cross-easy', 'Crossing, Easy'], ['cross-water', 'Crossing 2: over the water'], ['cross-water-easy', 'Crossing 2, Easy']] as const;
-/** the picture the page opens on (build.py --first), its own kind at the top of the list and the others below it; the water waits for the lead's play */
+/** the picture the page opens on (build.py --first), its own kind at the top of the list and the others below it; its kind's pictures then come one after
+ *  the other, and `play again` is from the first of them */
 declare const __TOY_FIRST__: string;
 const FIRST = typeof __TOY_FIRST__ === 'string' && __TOY_FIRST__ ? __TOY_FIRST__ : '';
 const kin = (k: string) => k.split('-')[0] === FIRST.split('-')[0];
-const PICS = FIRST ? [...ALL.filter(([k]) => kin(k) && !k.includes('water')), ...ALL.filter(([k]) => !kin(k))] : [...ALL];
+const PICS = FIRST ? [...ALL.filter(([k]) => kin(k)), ...ALL.filter(([k]) => !kin(k))] : [...ALL];
 /** what he is told in the hall, eight words at most */
 const LINE = (k: string) => (k.startsWith('cross') ? 'Stand at the carving. Flick to hop across.' : 'Stand still at the big carving.');
+const NEXT: Readonly<Record<string, string>> = FIRST ? { cross: 'cross-water', 'cross-easy': 'cross-water-easy', dig: 'dig-second', 'dig-second': 'dig-deep' } : {};
+const BEGIN = (k: string) => { let b = k; for (let a = Object.keys(NEXT).find((q) => NEXT[q] === b); a; a = Object.keys(NEXT).find((q) => NEXT[q] === b)) b = a; return b; };
 const LOOKS = [['stone', 'Stone'], ['fireflies', 'Fireflies']] as const;
 interface Kept { when: string; end: string; sound: boolean; lines: string[] }
 interface Inside { pieces: Array<{ kind: string }>; gameTime: number }
@@ -107,7 +110,7 @@ export default function App() {
     const none = () => {};
     const e = new GameEngine(canvas.current, { ...threadFixtureLevel(DIG_TOY), unlocked: true }, input, {
       onProgressUpdate: none, onDefeat: () => start(now.current), onGuide: none, onFatal: none,
-      onVictory: () => { keep(); setDone(true); },
+      onVictory: () => { const on = NEXT[now.current]; if (on) start(on); else { keep(); setDone(true); } },
     } as unknown as ConstructorParameters<typeof GameEngine>[3]);
     engine.current = e;
     startLoaded(e, false);
@@ -150,7 +153,7 @@ export default function App() {
       )}
       {done && !log && (
         <div className="ft-over">
-          <button type="button" className="ft-again" aria-label="Play again" onClick={() => start(now.current)}>
+          <button type="button" className="ft-again" aria-label="Play again" onClick={() => start(BEGIN(now.current))}>
             <svg viewBox="0 0 60 60" width="60" height="60" aria-hidden="true"><path d="M46 22 A19 19 0 1 0 49 34" fill="none" stroke="#26262b" strokeWidth="6" strokeLinecap="round" /><path d="M34 22 H48 V8 Z" fill="#26262b" /></svg>
           </button>
         </div>

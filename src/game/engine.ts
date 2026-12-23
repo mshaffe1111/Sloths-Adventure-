@@ -935,7 +935,7 @@ export class GameEngine {
   /** the game time the sweepers were last drawn at (their easing's step) */
   private sweepT = 0;
   /** the carved picture he is in (pictures/pictureRun.ts), or none: while it is open the stage holds and it is all that steps */
-  private picture: { run: PictureRun; thumb: FourWay; wall: () => { x: number; y: number; w: number; h: number } } | null = null;
+  private picture: { run: PictureRun; thumb: FourWay; wall: () => { x: number; y: number; w: number; h: number }; /** the stage as it stood, kept at half size to lie dimmed under it: drawn once, and again when the phone is turned */ back: { cv: HTMLCanvasElement; w: number; h: number } | null } | null = null;
   /** one step of the open picture: his thumb is its, one way at a time; done with, the stage goes on where it stood */
   private stepPicture(dt: number) {
     const { run, thumb } = this.picture!, inp = this.input;
@@ -945,15 +945,29 @@ export class GameEngine {
     inp.update(dt);
     run.step(dt, inp.pictureWay(thumb));
     if (run.phase !== 'over') return;
-    this.picture = null;
+    this.closePicture();
     inp.onVine = inp.onNet = false;
     inp.takeThumbs(null);
+  }
+  private closePicture() {
+    // (its memory given back at once: a phone's browser counts it)
+    const b = this.picture?.back;
+    if (b) b.cv.width = b.cv.height = 0;
+    this.picture = null;
+  }
+  /** is the stage under the open picture kept, at this screen's size */
+  private get pictureBack(): boolean { const b = this.picture?.back; return !!b && b.w === this.viewCssW && b.h === this.viewCssH; }
+  private keepBack(ctx: CanvasRenderingContext2D) {
+    const p = this.picture!, w = this.viewCssW, h = this.viewCssH, cv = p.back?.cv ?? document.createElement('canvas');
+    cv.width = Math.max(1, Math.round(w / 2)); cv.height = Math.max(1, Math.round(h / 2));
+    if (ctx.canvas) cv.getContext('2d')?.drawImage(ctx.canvas, 0, 0, cv.width, cv.height);
+    p.back = { cv, w, h };
   }
   private drawPicture(ctx: CanvasRenderingContext2D) {
     const { run, wall } = this.picture!, z = this.zoom, w = wall();
     ctx.save();
     ctx.scale(1 / z, 1 / z);
-    run.draw(ctx, this.viewCssW, this.viewCssH, { x: (w.x - this.camera.x) * z, y: (w.y - this.camera.y) * z, w: w.w * z, h: w.h * z }, !this.currentStage.gray);
+    run.draw(ctx, this.viewCssW, this.viewCssH, { x: (w.x - this.camera.x) * z, y: (w.y - this.camera.y) * z, w: w.w * z, h: w.h * z }, !this.currentStage.gray, this.pictureBack ? { cv: this.picture!.back!.cv, feet: (this.player.y - this.camera.y) * z, z } : null);
     ctx.restore();
   }
   /** the stage's runtime pieces on the one hook (pieces/index.ts): every registered kind its data lays, started at the stage's start */
@@ -1015,7 +1029,7 @@ export class GameEngine {
       e.camera.trauma = Math.min(1, e.camera.trauma + n);
     },
     openPicture: (run, wall) => {
-      e.picture = { run, wall, thumb: new FourWay() };
+      e.picture = { run, wall, thumb: new FourWay(), back: null };
       e.player.vx = 0;
     },
     lightAt: (x, y) => e.lightAt(x, y),
@@ -2026,7 +2040,7 @@ export class GameEngine {
 
   public stop() {
     // (left with a picture open: its thumbs go back)
-    if (this.picture) { this.picture = null; this.input.takeThumbs(null); }
+    if (this.picture) { this.closePicture(); this.input.takeThumbs(null); }
     // left with the run under way (the pause menu's exits, Restart; also in the last life's beat, before its Game Over report): what
     // it did is filed, so a medal that popped in play is kept. A run that already ended was filed then; a stopped engine is not again.
     if (this.isRunning && (!this.isGameOver || this.down?.last)) this.report(false, 0, true);
@@ -9736,7 +9750,7 @@ export class GameEngine {
 
     // Clean viewport clearing to prevent any screen flicker or ghosting
     ctx.clearRect(0, 0, this.camera.viewportWidth, this.camera.viewportHeight);
-    if (this.picture?.run.full) {
+    if (this.picture?.run.full && this.pictureBack) {
       this.drawPicture(ctx);
       ctx.restore();
       return;
@@ -10427,7 +10441,7 @@ export class GameEngine {
     // (the stage's runtime pieces that glow in the dark and light nothing, over the veil: layer 'glow')
     if (this.pieces.length) drawPieces(this.pieces, ctx, 'glow', this.pieceHost);
     // (a carved picture growing out of its wall, or going back into it: over the stage, which stands still)
-    if (this.picture) this.drawPicture(ctx);
+    if (this.picture) { if (!this.pictureBack) this.keepBack(ctx); this.drawPicture(ctx); }
     // a roof-rail hunter over the veil: its open eyes, and off screen and near, the jagged pulse on that edge (railArt.ts)
     if (this.cast?.railers.length) {
       const cam = { x: this.camera.x, y: this.camera.y, w: this.camera.viewportWidth, h: this.camera.viewportHeight };

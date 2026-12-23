@@ -7,7 +7,8 @@ import { chairToy } from './direct/chairsToy.ts';
 import { DIG_ROW, DIG_TOY, digToyLayout } from './direct/digHarness.ts';
 import { DIG, DIG_DEEP, DIG_FIRST, DIG_SECOND, DigGame, type DigEvent, type DigSpec } from './pictures/dig.ts';
 import { BOARD, WAYS, type Way } from './pictures/picture.ts';
-import { FRAME, pictureRect } from './pictures/pictureRun.ts';
+import { FRAME, PictureRun, pictureRect } from './pictures/pictureRun.ts';
+import { MATERIALS } from './pictures/materials.ts';
 import { PICTURE_KINDS } from './pictures/kinds.ts';
 import { WALL, type PicturePiece } from './pieces/picturePiece.ts';
 import { TouchGestures } from './touchGestures.ts';
@@ -202,6 +203,20 @@ test('the picture on every phone: upright under the hearts with the foot of the 
   // (a short old phone gives a little of the foot up before the squares go under 28 px)
   const old = pictureRect(BOARD, BOARD, 320, 568, false);
   assert.ok(old.cell >= 28 && 568 - old.y - old.h >= 160, `${old.cell}`);
+});
+
+test('round the picture lies the hall he stands in, dimmed: upright it slides down till he stands whole under the picture, sideways it stays', () => {
+  const run = new PictureRun(PICTURE_KINDS['dig'].make(1), MATERIALS.stone, () => {}), back = { cv: { back: true } as unknown as CanvasImageSource, feet: 500, z: 0.9 };
+  for (let i = 0; i < 40; i++) run.step(DT, null);
+  assert.ok(run.full);
+  for (const [w, h] of [[390, 844], [844, 390]]) {
+    const at: number[] = [], none = () => {}, ctx = new Proxy({} as Record<string, unknown>, { get: (t, k) => (k === 'drawImage' ? (cv: unknown, _x: number, y: number) => { if (cv === back.cv) at.push(y); } : t[k as string] ?? none), set: (t, k, v) => { t[k as string] = v; return true; } }) as unknown as CanvasRenderingContext2D;
+    run.draw(ctx, w, h, { x: 100, y: 300, w: 200, h: 200 }, false, back);
+    const r = pictureRect(BOARD, BOARD, w, h, false);
+    assert.equal(at[0], 0);
+    if (h > w) assert.ok(at.length === 2 && back.feet + at[1] - 104 * back.z >= r.y + r.h, `his head is clear of it: ${at}`);
+    else assert.equal(at.length, 1);
+  }
 });
 
 const fingers = (owner: ThumbReader | null) => {

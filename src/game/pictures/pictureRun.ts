@@ -10,6 +10,10 @@ import type { PictureGame, Way } from './picture.ts';
 export const FRAME = {
   /** the picture grows out of its wall and goes back into it over this long, and stays up this long once done (s) */
   grow: 0.45, hold: 1.1,
+  /** how dark the stage lies under it, round the picture (0 to 1) */
+  dim: 0.72,
+  /** upright he stands whole in the hall under it: the floor he is on comes this far below the picture (world px, over his head and ears) */
+  under: 122,
   /** clear of the screen's edges (css px). Upright it sits right under the hearts (`hud`: where they are shown) and the foot of the screen, at
    *  least this much of it and no more than a share of a short phone, is his thumb's; sideways the hearts and the thumb are beside it */
   tall: { top: 66, hud: 132, side: 4, foot: 240, share: 0.3 }, wide: { top: 8, foot: 8, side: 120 },
@@ -51,12 +55,19 @@ export class PictureRun {
   }
 
   /** draw it on a screen `w` x `h` css px, grown out of its wall's place `wall` (css px) */
-  draw(ctx: CanvasRenderingContext2D, w: number, h: number, wall: Rect, hud: boolean) {
+  draw(ctx: CanvasRenderingContext2D, w: number, h: number, wall: Rect, hud: boolean, back: { cv: CanvasImageSource; /** where he stands on the screen (css px), and the stage's scale */ feet: number; z: number } | null = null) {
     const g = this.game, R = pictureRect(g.cols, g.rows, w, h, hud);
     const e = (v: number) => { const c = Math.max(0, Math.min(1, v)); return c * c * (3 - 2 * c); };
     const u = this.phase === 'in' ? e(this.t / FRAME.grow) : this.phase === 'out' ? 1 - e(this.t / FRAME.grow) : this.phase === 'over' ? 0 : 1;
     ctx.save();
-    ctx.globalAlpha = u;
+    // (the hall he stands in goes on round it, dimmed: `back`, the stage as it stood. It slides down as the picture grows, so that he stands
+    //  whole under it and is not cut off at the neck; what that leaves bare at the top is the hall's own wall)
+    if (back) {
+      const down = h > w ? Math.max(0, R.y + R.h + FRAME.under * back.z - back.feet) * u : 0;
+      ctx.drawImage(back.cv, 0, 0, w, h);
+      if (down > 0) ctx.drawImage(back.cv, 0, down, w, h);
+    }
+    ctx.globalAlpha = u * FRAME.dim;
     ctx.fillStyle = this.material.round;
     ctx.fillRect(0, 0, w, h);
     ctx.globalAlpha = 1;
