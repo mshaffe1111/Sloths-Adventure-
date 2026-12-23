@@ -1303,6 +1303,8 @@ export const SOIL_JOIN = 3;
 const UNDER_CORNER = 30, UNDER_ROUND = 110;
 /** the underside's line: up to this far above the bank's bottom in clumps, never under it (his head clears the drawn soil under it) */
 const UNDER_WOB = 18;
+/** what hangs this far over a bank's top is over it, not beside it (px) */
+const HANGS_CLEAR = 40;
 /** how much of the underside's turf (groundPaint.ts drawUnderside) is tucked up under the soil's edge (world units) */
 const UNDER_HIDE = 4;
 /** how far up from the underside its shade reaches (world units) */
@@ -1321,10 +1323,15 @@ const underY = (x: number, foot: number) => foot - UNDER_WOB * (0.5 + 0.28 * Mat
 const PILLAR_WIDE = 240;
 /** in open water: a bank this wide keeps over half its top at any depth with its faces as painted; and the most a held one's face stands back */
 const WATER_BANK = 320, PILLAR_BACK = 34;
+let openWater = false;
+/** the stage starting lays open water (GeneratedStage.openWater): its narrow banks stand in deep water, whatever hour it has or none (engine.ts) */
+export function setOpenWaterBanks(on: boolean): void { openWater = on; }
+/** most banks stand alone in open water here: they are held as pillars (pillarHold) */
+const standsInWater = (): boolean => openWater || !!skyHour();
 export function pillarHold(w: number, p: Platform, open: { left: boolean; right: boolean; bare?: boolean }): number | undefined {
-  // (a stage in an hour of its own, where most banks stand alone in open water: held at every width whose two faces would take half of it, and
+  // (a stage of open water, or in an hour of its own, where most banks stand alone in it: held at every width whose two faces would take half of it, and
   //  closer, ENG-W6A)
-  if (skyHour() && open.left && open.right && !open.bare) return p.width < WATER_BANK ? Math.max(4, Math.min(PILLAR_BACK, Math.round(0.12 * p.width))) : undefined;
+  if (standsInWater() && open.left && open.right && !open.bare) return p.width < WATER_BANK ? Math.max(4, Math.min(PILLAR_BACK, Math.round(0.12 * p.width))) : undefined;
   if (!GAPS_MENDED.has(w) || !open.left || !open.right || open.bare || p.width >= PILLAR_WIDE) return undefined;
   return Math.max(4, Math.round((0.12 * p.width) / Math.min(1, (PILLAR_WIDE - p.width) / (PILLAR_WIDE - 130))));
 }
@@ -1586,7 +1593,7 @@ export function drawBankArt(
     // (GAPS_MENDED: on a bank shorter than the piece, each end's turf keeps to its own half; the rock under it, close along its face, is
     //  whole: cut too, it left a straight edge down the bank's middle; and under a low step on its other side, whose piece stops there,
     //  it takes the bank's whole width, or the soil showed between them as a thin line)
-    const own = (GAPS_MENDED.has(w) || !!skyHour()) && open.left && open.right && p.width < endPieceIn(w, x), hold = pillarHold(w, p, open);
+    const own = (GAPS_MENDED.has(w) || standsInWater()) && open.left && open.right && p.width < endPieceIn(w, x), hold = pillarHold(w, p, open);
     // (and a wide bank's rock goes over into the earth in clods, on a bank against a higher one no further in than its own back)
     const room = endRoom(w, p, open, right, hold);
     if (own) {
@@ -2420,10 +2427,29 @@ function coverBuild(platforms: readonly Platform[]) {
   }
   coverSpan = Float64Array.from(rows);
 }
-export function groundCoverTop(platforms: readonly Platform[], x0: number, x1: number): number {
+/** (ENG-LIGHT) SOLID WATER covers as soil does: a water's painted body is drawn over the backdrop from its top to `foot`, solid (openWaterPiece.ts covers). Between two banks
+ *  their soil and its water together hide all of it: a third of an upright view in World 6, drawn in full and then covered. World px, live: a tide moves its top */
+export interface WaterCover { x0: number; x1: number; top: number; foot: number }
+/** how far down the view, x0..x1, soil and water together hide everything: soil spans in threes (x0, x1, top), `n` of them; Infinity: somewhere they do not */
+export function coverLow(soil: ArrayLike<number>, n: number, gone: (i: number) => boolean, water: readonly WaterCover[], x0: number, x1: number, y1: number): number {
+  const at = (x: number): number => {
+    let best = Infinity, top = Infinity;
+    for (let i = 0; i < n; i++) if (!gone(i) && soil[i * 3] <= x && soil[i * 3 + 1] > x && soil[i * 3 + 2] < best) best = soil[i * 3 + 2];
+    // (water whose picture ends over the view's foot counts only where soil lies under it by then)
+    for (const w of water) if (w.x0 <= x && w.x1 > x && w.top < top && (w.foot >= y1 || w.foot >= best)) top = w.top;
+    return Math.min(best, top);
+  };
+  // (it changes only where a span starts or ends)
+  let low = at(x0);
+  for (let i = 0; i < n * 3 && low < Infinity; i++) if (i % 3 < 2 && soil[i] >= x0 && soil[i] < x1) low = Math.max(low, at(soil[i]));
+  for (const w of water) if (low < Infinity) for (const x of [w.x0, w.x1]) if (x >= x0 && x < x1) low = Math.max(low, at(x));
+  return low;
+}
+export function groundCoverTop(platforms: readonly Platform[], x0: number, x1: number, water: readonly WaterCover[] = [], y1 = Infinity): number {
   if (!protoArtReady() || !warmGround(kitWorld)) return Infinity;
   if (platforms !== coverFor || platforms.length !== coverLen) coverBuild(platforms);
   const n = coverBanks.length, S = coverSpan;
+  if (water.length) return coverLow(S, n, (i) => !!coverBanks[i].broken, water, x0, x1, y1);
   // (the cover at x: the highest top of a counted bank over x; the row is the lowest of those across [x0, x1]. It changes only where a
   //  span starts or ends, so it is read at x0 and at each span's ends inside [x0, x1])
   let worst = -Infinity;
@@ -2461,7 +2487,8 @@ export function bankOpen(p: Platform, banks: readonly Platform[], sig = bankSig(
   // walls, and its end pieces' lip corners showed through the banks' undercut faces above it)
   const touches = (side: 'l' | 'r') => {
     const ex = side === 'l' ? p.x : p.x + p.width;
-    return banks.some((q) => q !== p && ((q.y <= p.y + 2 && (side === 'l' ? Math.abs(q.x + q.width - p.x) < 2 : Math.abs(p.x + p.width - q.x) < 2)) ||
+    // (in a stage with an hour of its own, World 6: not by what hangs clear over it, its end in line with this one's. Closed, the band ran on past the end and stopped on a cut, half a stump with it: 6-4)
+    return banks.some((q) => q !== p && !(skyHour() && q.y + q.height <= p.y - HANGS_CLEAR) && ((q.y <= p.y + 2 && (side === 'l' ? Math.abs(q.x + q.width - p.x) < 2 : Math.abs(p.x + p.width - q.x) < 2)) ||
       (q.y < p.y && q.y + q.height >= p.y - 4 && q.x <= ex + 1 && q.x + q.width >= ex - 1)));
   };
   // the high canopy: a wall face on the side that faces the yard
@@ -2611,7 +2638,7 @@ export function lipUnder(p: Platform, banks: readonly Platform[], right: boolean
   if (!q) return 0;
   // (its face stops at a step standing on p, never down at p itself: stepDownTo)
   // (under a pillar it stops short of the other side's face: run on as far as elsewhere it came out there, a loose square of earth, 5-8 x 1690)
-  const o = (GAPS_MENDED.has(kitWorld) && q.width < PILLAR_WIDE) || skyHour() ? bankOpen(q, banks)?.open : undefined, hold = o && pillarHold(kitWorld, q, o);
+  const o = (GAPS_MENDED.has(kitWorld) && q.width < PILLAR_WIDE) || standsInWater() ? bankOpen(q, banks)?.open : undefined, hold = o && pillarHold(kitWorld, q, o);
   const most = hold === undefined ? q.width : q.width * 0.6;
   if (stepDownTo(q, banks, right ? 'l' : 'r') !== p.y) return Math.min(LIP_UNDER, most);
   // (as far as its face stands back from its end, and 4 past it: World 1's by 94 at the foot of a 400 step)
