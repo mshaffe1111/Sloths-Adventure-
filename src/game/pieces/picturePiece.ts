@@ -61,9 +61,9 @@ export class PicturePiece implements StagePiece {
         const run = new PictureRun(w.game, MATERIALS[w.row.material ?? 'stone'], () => {
           this.run = null;
           if (!(w.done = w.game.done)) return;
-          host.handOut?.(w.game.squares);
+          host.handOut?.(w.game.squares, run.look());
           if (w.row.stone) { w.stone = 'wobble'; w.t = 0; sound.playRockWarn(); }
-        });
+        }, !w.row.stone);
         this.run = run;
         this.runs.push({ wall: i, run });
         sound.playStoneHears();

@@ -43,6 +43,34 @@ test('he digs, and it falls: every square he hollowed is air out there, every ot
   }
 });
 
+test('his own carving stays up as he is done and grows on to the hall: not a frame without it, from where it stood to where it lies', () => {
+  const sim = chairToy(DIG_TOY, (s) => digHallLayout(s, 'dig', 3), 'normal'), W = piece<PicturePiece>(sim, 'picture'), H = piece<DugHallPiece>(sim, 'dugHall');
+  for (let i = 0; i < 300 && sim.p.x < DUG_ROW.x0 + BAY.w / 2 - 30; i++) sim.frame({ right: true });
+  for (let i = 0; i < 90; i++) sim.frame({});
+  const run = W.run!, game = run.game as unknown as { game: DigGame; draw: (c: unknown, cell: number, m: unknown) => void }, host = { view: { x: 900, y: 600, w: 390, h: 844, zoom: 0.85 }, t: 0, player: sim.p } as never;
+  let drawn = 0;
+  const own = game.draw.bind(game);
+  game.draw = (c, cell, m) => { if (cell === 1) drawn++; void own; void c; void m; };
+  const at: Array<[number, number, number, number]> = [];
+  let m = [0, 0, 1, 1];
+  const ctx = new Proxy({} as Record<string, unknown>, { get: (t, k) => (k === 'translate' ? (x: number, y: number) => { m = [x, y, 1, 1]; } : k === 'scale' ? (x: number, y: number) => { m = [m[0], m[1], x, y]; at.push([m[0], m[1], x, y]); } : t[k as string] ?? (() => {})), set: (t, k, v) => { t[k as string] = v; return true; } }) as unknown as CanvasRenderingContext2D;
+  for (const b of game.game.beasts) b.state = 'gone';
+  let gap = 0, seen = 0;
+  for (let i = 0; i < 240 && H.mode !== 'fall'; i++) {
+    sim.frame({});
+    if (W.run) { assert.ok(W.run.full, 'it does not go back into its wall'); continue; }
+    drawn = 0;
+    H.draw(ctx, 'screen', host);
+    if (drawn) seen++; else if (H.mode !== 'fall') gap++;
+  }
+  assert.equal(gap, 0);
+  assert.ok(seen > 30);
+  const first = at[0], last = at.at(-1)!;
+  assert.ok(first[2] === first[3], 'square, as it stood');
+  assert.ok(Math.abs(last[2] - BAY.w * 0.85) < 1 && Math.abs(last[3] - BAY.h * 0.85) < 1, `each square on its bay: ${last}`);
+  assert.ok(Math.abs(last[0] - (DUG_ROW.x0 - 900) * 0.85) < 1);
+});
+
 test('and he gets out by it: down his own shaft and along his own tunnels, by thumb alone, out at the door of each of the three', () => {
   for (const kind of ['dig', 'dig-second', 'dig-deep']) {
     const { sim, H, until } = dug(kind, 'sure', 5);

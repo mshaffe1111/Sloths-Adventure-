@@ -132,7 +132,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([na
     if (kind.startsWith('dig')) {
       // (out of the picture, standing where he stood: a breath, his picture grows on to the hall, and it falls where he dug)
       await until((q) => q.phase === null, 6);
-      await until((q) => q.hall === 'breath', 4); await page.waitForTimeout(500); await shot(`9-${kind}-hall-a-breath`); await page.waitForTimeout(1150); await shot(`9-${kind}-hall-b-it-lies-on-it`);
+      await until((q) => q.hall === 'breath', 4); await page.waitForTimeout(250); await shot(`9-${kind}-hall-a-breath`); await page.waitForTimeout(550); await shot(`9-${kind}-hall-ab-it-grows`); await page.waitForTimeout(500); await shot(`9-${kind}-hall-b-it-lies-on-it`);
       await until((q) => q.hall === 'fall', 4); await page.waitForTimeout(900); await shot(`9-${kind}-hall-c-it-falls`); await page.waitForTimeout(1000); await shot(`9-${kind}-hall-d-to-the-door`);
       await until((q) => q.hall === 'open', 8); await page.waitForTimeout(300); await shot(`9-${kind}-hall-e-his`);
       const kb = page.keyboard, y0 = (await S()).y;

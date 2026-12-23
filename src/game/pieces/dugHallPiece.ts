@@ -4,6 +4,7 @@
  * it falls out, column by column as the view goes along it; a thin bay cracks, and goes a breath after his tread with what stands on it. NAMED STAND-INS, code-drawn, for a toy. The holding on is the engine's (dugMove).
  */
 import { sound } from '../audio.ts';
+import type { PictureLook } from '../pictures/picture.ts';
 import type { PieceHost, PieceHurt, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { Collectible, Platform, PlayerState } from '../types.ts';
@@ -50,7 +51,11 @@ export class DugHallPiece implements StagePiece {
   /** his picture is done and this is what he hollowed: from now it falls when he steps out on the sill. A list that comes after it has fallen changes nothing */
   give(squares: readonly Dug[]) { if (this.mode === 'whole' && this.hall.falls) this.hall.falls = { ...this.hall.falls, squares: squares.map((q) => ({ x: q.x, y: q.y })) }; }
   /** (the picture's own way of handing them over: PieceHost.handOut) */
-  takeSquares(squares: readonly Dug[]) { this.give(squares); }
+  takeSquares(squares: readonly Dug[], look?: PictureLook) { if (this.mode !== 'whole') return; this.give(squares); this.look = look ?? null; this.fresh = 0.25; }
+  /** his picture itself, just as he left it: it stays up from the moment he is done, and grows on to the hall */
+  private look: PictureLook | null = null;
+  /** just handed over: it is drawn already, though the breath only begins with the next step (s) */
+  private fresh = 0;
   private get breath(): number { return this.easy ? FALLS.breath.easy : FALLS.breath.normal; }
   /** all holds still, and he with it */
   get holds(): boolean { return this.mode === 'breath' || this.mode === 'fall'; }
@@ -85,6 +90,7 @@ export class DugHallPiece implements StagePiece {
   step(dt: number, host: PieceHost) {
     const h = this.hall, p = host.player, f = h.falls;
     this.t += dt;
+    this.fresh = Math.max(0, this.fresh - dt);
     this.fallCost(host);
     if (!f) return;
     this.falling(host.t);
@@ -190,6 +196,7 @@ export class DugHallPiece implements StagePiece {
   }
   /** THE PICTURE AND THE PLACE ARE ONE: his picture as he left it, at the size he dug it, square by square; then it grows till every square of it lies on its bay */
   private drawPicture(ctx: CanvasRenderingContext2D, host: PieceHost) {
+    if (this.look && (this.mode === 'breath' || (this.mode === 'whole' && this.fresh > 0))) { this.drawHis(ctx, host, this.look); return; }
     if (this.mode !== 'breath') return;
     const h = this.hall, v = host.view, n = dugCols(h), rows = h.rows.length, tall = v.h > v.w, s = tall ? Math.min((v.w * 0.97) / n, 46) : (v.h * 0.945) / rows;
     const e = Math.max(0, Math.min(1, (this.t / this.breath - 0.55) / 0.4)), k = e * e * (3 - 2 * e), mix = (a: number, b: number) => a + (b - a) * k;
@@ -206,6 +213,16 @@ export class DugHallPiece implements StagePiece {
     // (what stands on the hall stands on its top line)
     if (k === 0) h.falls!.stands?.forEach((what, c) => { if (what) { ctx.fillStyle = what === 'heart' ? '#d8323c' : '#d9688c'; ctx.beginPath(); ctx.arc(x + (c + 0.5) * w, y + d * 0.6, s * 0.2, 0, 7); ctx.fill(); ctx.strokeStyle = GRAY.line; ctx.lineWidth = 2; ctx.stroke(); } });
     if (k === 0) { ctx.strokeStyle = GRAY.line; ctx.lineWidth = 3; ctx.strokeRect(x, y, s * n, s * rows); }
+    ctx.globalAlpha = was;
+  }
+  /** his own carving, where it stood: it holds a moment, then every square of it goes out to its bay, and the dark round it lifts. (Row 0 is the hall's own air.) */
+  private drawHis(ctx: CanvasRenderingContext2D, host: PieceHost, look: PictureLook) {
+    const h = this.hall, v = host.view, n = dugCols(h), rows = h.rows.length, from = look.rect(v.w, v.h), was = ctx.globalAlpha, t = this.mode === 'breath' ? this.t / this.breath : 0;
+    const e = Math.max(0, Math.min(1, (t - 0.25) / 0.65)), k = e * e * (3 - 2 * e), mix = (a: number, b: number) => a + (b - a) * k;
+    ctx.globalAlpha = was * look.dim * (1 - k); ctx.fillStyle = look.round; ctx.fillRect(0, 0, v.w, v.h);
+    // (come to lie on it, it goes into the stone: the hall is about to do the same)
+    ctx.globalAlpha = was * (1 - Math.max(0, (t - 0.88) / 0.12) * 0.55);
+    look.draw(ctx, mix(from.x, (h.x0 - v.x) * v.zoom), mix(from.y, (topOf(h, 0) - v.y) * v.zoom), mix(from.w, BAY.w * n * v.zoom), mix(from.h, BAY.h * rows * v.zoom));
     ctx.globalAlpha = was;
   }
   /** the thin bays: a crack across each, wider and shaking once he has trodden on it */
