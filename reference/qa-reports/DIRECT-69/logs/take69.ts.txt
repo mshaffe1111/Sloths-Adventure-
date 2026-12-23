@@ -1,0 +1,15 @@
+import '../../src/game/headlessDom.ts';
+import { RealPlay } from '../../src/game/realPlay.ts';
+import { MARKS_69 } from '../../src/game/direct/level69.ts';
+const V = MARKS_69.normal.vines;
+// from the leaf's own vine: hang, let go, steer to the petal with left/right/down/up like a thumb
+for (const [leaf, xs] of [['first', [2340, 2647]], ['heavy', [8244, 8394, 8544, 8694]], ['bright', [14594, 14717, 14962, 15084]]] as const) for (const x of xs) {
+  const r: any = new RealPlay('6-9', 1); r.safe = false; const p = r.p, vx = V[leaf], row = r.stage.roofLeaves.find((q: any) => q.id === leaf), piece = r.e.pieces.find((q: any) => q.kind === 'roofLeaf'), k = r.stage.roofLeaves.indexOf(row);
+  let back = 0; const was = r.e.pricedFall.bind(r.e); r.e.pricedFall = (...a: any[]) => { back++; return was(...a); };
+  for (let t = 0; t < 40 && !p.isVineSwinging; t++) { p.x = vx; p.y = row.vine.foot + 24; p.vx = 0; p.vy = -60; r.frame({ up: true, press: t % 4 === 0, jump: true }); }
+  for (let t = 0; t < 120 && piece.now[k].k < 1; t++) r.frame({});
+  const c = r.e.collectibles.find((q: any) => Math.abs(q.x - x) < 3 && q.type === 'flower'); r.frame({ right: true, press: true, jump: true }); let t = 0;
+  for (; t < 330 && !c.collected && !back; t++) r.frame({ ...(c.x - p.x > 6 ? { right: true } : c.x - p.x < -6 ? { left: true } : {}), ...(p.swim ? (c.y - p.y > -10 ? { down: true } : c.y - p.y < -40 ? { up: true } : {}) : {}) });
+  console.log(leaf, x, c.collected ? `TAKEN after ${(t / 30).toFixed(1)} s` : `not: he is at ${Math.round(p.x)},${Math.round(p.y)}`, back ? 'put back' : '');
+}
+for (const x of [15770, 19770]) { const r: any = new RealPlay('6-9', 1); const p = r.p; r.safe = true; const c = r.e.collectibles.find((q: any) => Math.abs(q.x - x) < 3 && q.type === 'flower'); p.x = x; p.y = 920; p.vy = 0; for (let t = 0; t < 20; t++) r.frame({}); for (let t = 0; t < 60 && !c.collected; t++) r.frame({ down: true }); console.log('under the tree', x, c.collected, Math.round(p.x), Math.round(p.y), 'hanging', p.hanging); }

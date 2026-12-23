@@ -1,0 +1,12 @@
+first 2340 TAKEN after 0.7 s 
+first 2647 TAKEN after 2.1 s 
+heavy 8244 TAKEN after 0.7 s 
+heavy 8394 TAKEN after 1.7 s 
+heavy 8544 TAKEN after 1.7 s 
+heavy 8694 TAKEN after 2.2 s 
+bright 14594 TAKEN after 0.7 s 
+bright 14717 TAKEN after 1.1 s 
+bright 14962 TAKEN after 1.9 s 
+bright 15084 TAKEN after 2.7 s 
+under the tree 15770 true 15770 1023 hanging true
+under the tree 19770 true 19770 1023 hanging true
