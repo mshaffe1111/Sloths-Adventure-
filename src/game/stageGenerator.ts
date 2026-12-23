@@ -205,6 +205,8 @@ export interface GeneratedStage {
   roofLeaves?: import('./roofLeaf.ts').RoofLeaf[];
   /** a wall he goes up by his two hands (hands.ts, ENG-W6LEAF; pieces/handsPiece.ts) */
   hands?: import('./hands.ts').StageHands;
+  /** vines rolled up in stone fists (fistVine.ts, ENG-W6LEAF; pieces/fistVinePiece.ts) */
+  fists?: import('./fistVine.ts').FistVineLaid[];
   inDark?: import('./roofLeaf.ts').InDark[];
   /** HIS CLIMB PAINTS THE PICTURE (stroke.ts; pieces/strokePiece.ts runs and draws it; direct/lay.ts DirectLayout.stroke, ENG-W6STROKE) */
   stroke?: import('./stroke.ts').StrokeRow;
