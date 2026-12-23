@@ -86,6 +86,9 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
   const beats: Beat[] = [];
   const m = { cloths: [], pourers: [], drawers: [], cups: [], rides: [], flowers: [], two: [], hops: [], at: [], gaps: [] } as unknown as Marks56;
   let c: Pt = { x: 0, y: 905 };
+  /** THE LIGHT'S THREE STRETCHES (the lead, 12-23), each changing at a flag: the forest at tea; a clearing, from the bank after the broken boughs; the forest again and dusk, from
+   *  the flag before the fallen trunk */
+  let clearing = 0, late = 0;
   type At = (dx: number) => number;
   /** one stretch of road, `len` long, its floor at `y`, its things at offsets from its start */
   const road = (name: string, len: number, y: number, make: (at: At, y: number) => Partial<Beat> = () => ({})) => {
@@ -101,7 +104,9 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
   const candle = (x: number, floor: number) => ({ kind: 'candle' as const, x, floor, up: 72 });
   const prop = (kind: HopPropKind, x: number, floor: number, flip?: true) => { m.hops.push(x); return { kind, x, floor, ...(flip ? { flip } : {}) }; };
   const hard = <T>(...q: T[]): T[] => (easy ? [] : q);
-  const cloth = (x0: number, x1: number, floor: number, id: string) => { m.cloths.push({ x0, x1, y: floor, id }); return { x0, x1, floor, id }; };
+  /** the cloths are white, but for the hill's and the raft's (ENG-LIGHT's tint) */
+  const TINT: Readonly<Record<string, 'rose' | 'honey'>> = { two: 'rose', flower2cloth: 'honey' };
+  const cloth = (x0: number, x1: number, floor: number, id: string) => { m.cloths.push({ x0, x1, y: floor, id }); return { x0, x1, floor, id, ...(TINT[id] ? { tint: TINT[id] } : {}) }; };
   const pour = (x0: number, x1: number, floor: number, { up = Y56.bough, ...more }: { stands?: 'left' | 'right'; start?: number; hot?: true; /** his bough over the road (px) */ up?: number } = {}) => { m.pourers.push({ x0, x1, y: floor }); return { kind: 'pour' as const, x0, x1, floor, perch: floor - up, ...more }; };
   const cup = (x: number, floor: number, id: string, more: { bow?: true } = {}) => { m.cups.push({ x, y: floor }); return { kind: 'cup' as const, x, floor, id, ...more }; };
   /** THE RIDE, the only way over: `near` px of bank, the water, `far` px of bank. Normal: open water (its flag close before); Easy: a pool, back on the bank */
@@ -217,6 +222,7 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
     });
     m.at.push({ name: '6d the broken boughs', x: x0, y });
     c = { x: at(end + 300), y };
+    clearing = at(end + 170);
   }
   // 6e THE SAME DASH, longer, the tea hot, and two butlers out of step (the turn's move, not yet the turn)
   // (the first tea that burns is taught before it can: said as its butler comes in sight, on the ground by the flag, the first table still ahead; a warning, so on every
@@ -296,6 +302,7 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
   road('8b a step down', 220, Y56.low - NEED.over - NEED.tug, (at, y) => ({ flags: [f(at(90), y)] }));
   const TRUNK = { y: 1080, bed: 1172, w: 100 } as const;
   // 8b THE HARDEST PLACE: the last two butlers before the door, out of step, two tables and a long way between them; its flag on the ledge before it
+  late = c.x + 40;
   road('8b down to the last two', 220, Y56.low - NEED.tug, (at, y) => ({ flags: [f(at(40), y)] }));
   {
     // (his road onto it is short: he reads the first butler from the ledge before)
@@ -329,7 +336,7 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
   road('9 the door', 800, 820, (at, y) => { m.exit = { x: at(270), y }; return { petals: [petal(at(100), y)] }; });
 
   m.flags = beats.flatMap((b) => b.flags ?? []).map((q) => ({ x: q.x, y: q.floor })).sort((a, b) => a.x - b.x);
-  return { layout: { width: c.x, height: Y56.height, spawn: f(240, 905), exit: f(m.exit.x, m.exit.y), waterY: Y56.water, light: [{ x: 0, mood: 'hall' }], beats }, marks: m };
+  return { layout: { width: c.x, height: Y56.height, spawn: f(240, 905), exit: f(m.exit.x, m.exit.y), waterY: Y56.water, light: [{ x: 0, mood: 'hall' }, { x: clearing, mood: 'clearing' }, { x: late, mood: 'late' }], beats }, marks: m };
 }
 const N = build56('normal'), E = build56('easy');
 export const MARKS_56: Record<Setting, Marks56> = { normal: N.marks, easy: E.marks };
