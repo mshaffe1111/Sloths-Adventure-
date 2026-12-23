@@ -1,0 +1,23 @@
+TAP version 13
+# Subtest: a stage with a river loads the safe river strip with the river sheet, before play
+ok 1 - a stage with a river loads the safe river strip with the river sheet, before play
+  ---
+  duration_ms: 1.67822
+  type: 'test'
+  ...
+# Subtest: 2-4 and 2-1 (rivers, safe on Easy and at the teach) ask for w2-props, so for the strip
+ok 2 - 2-4 and 2-1 (rivers, safe on Easy and at the teach) ask for w2-props, so for the strip
+  ---
+  duration_ms: 4.017401
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1684.720668
+EXIT 0

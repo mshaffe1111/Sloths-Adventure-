@@ -107,8 +107,11 @@ const view = (name: string, flowers: ReadonlyArray<{ x: number; up: number; phas
     })),
   },
 });
-/** 7 one flower, one petal: a long hop out to it in the light, and off it by two jumps to a door high over it, before it goes */
-const oneLeap = view('7 the view, one petal', [{ x: 60, up: 0, petals: [0], pool: [90, ROOM.w] }], { up: [60], x: [246], w: 72, floor: 102 });
+/** 7 one flower, one petal: a long hop out to it in the light, and off it by two jumps to a door high over it, before it goes. On Easy a second petal
+ *  stands between, so no jump asks for the second one at its right moment (that was what cost the kid: 166 px up off the one petal) */
+const oneLeapNormal = view('7 the view, one petal', [{ x: 60, up: 0, petals: [0], pool: [90, ROOM.w] }], { up: [60], x: [246], w: 72, floor: 102 });
+const oneLeapEasy = view('7 the view, one petal', [{ x: 60, up: 0, petals: [0, 1], pool: [90, ROOM.w] }], { up: [60, 120], x: [176, 248], w: 72, floor: 102 });
+const oneLeap: MakeRoom = (a, s, near) => (easy(s) ? oneLeapEasy : oneLeapNormal)(a, s, near);
 /** 8 two flowers, the second later than the first: he sets off as the first is already closing on him. One petal each, and off the second, low, by the two
  *  jumps of 4 and 7 before its light goes too (Easy: three petals, stairs to the door) */
 const twoFlowersEasy = view('8 the view, two flowers', [{ x: 76, up: 0, petals: [0, 1], pool: [90, 290] }, { x: 428, up: VIEW.door, phase: 0.5, petals: [2], pool: [280, ROOM.w] }]);
@@ -118,17 +121,22 @@ const twoFlowers: MakeRoom = (a, s, near) => (easy(s) ? twoFlowersEasy : twoFlow
 export const NAME_CARD = 'Mr. Pokey';
 /** the card with his name, past the chair, in the same place in both: by the door it stood in front of him */
 const CARD = 285;
+/** how far room 9's floor runs on into room 10 */
+const ON = 260;
 /** 9 THE EMPTY ROOM: a chair. It never moves */
 const empty: MakeRoom = (a) => ({
-  name: '9 the empty room', rise: 0, way: [[120, 0], [260, 0]], top: 341, low: 40, sit: 'wiggle',
-  beat: { floors: [slab(a, 0, 440, 0, 260)], chairs: [{ x0: a.x(110), x1: a.x(306), floor: a.y(0), at: [a.x(SAME_CHAIR)], lane: 'right', still: true, id: 'empty' }], tagPots: [{ x: a.x(CARD), floor: a.y(0), tag: NAME_CARD }] },
+  name: '9 the empty room', rise: 0, way: [[120, 0], [260, 0]], top: 341, low: 40, sit: 'wiggle', over: ON,
+  // (and room 10's near floor with it, one floor: as two, this one's bottom corner showed as a dark square under the other)
+  beat: { floors: [slab(a, 0, ROOM.w + ON, 0, 260)], chairs: [{ x0: a.x(110), x1: a.x(306), floor: a.y(0), at: [a.x(SAME_CHAIR)], lane: 'right', still: true, id: 'empty' }], tagPots: [{ x: a.x(CARD), floor: a.y(0), tag: NAME_CARD }] },
 });
 /** 10 HIS ROUND: the quiet is over. The butler pours along the open floor, a beat behind whoever goes on; at its end a bough that breaks, no place to stand and look,
  *  and off it two jumps to a door high over it (Easy: the bough holds, and is nearer the door) */
-const round: MakeRoom = (a, s) => ({
-  name: '10 his round', rise: 236, way: [[240, 0], [326, easy(s) ? 96 : 70]], top: 341, low: 40, door: 26,
+/** (its ledge and the landing after it are ONE floor: laid as two, the rock of the one was cut off dead straight at the soil of the other) */
+const REST = 240;
+const round: MakeRoom = (a, s, near) => ({
+  name: '10 his round', rise: 236, way: [[240, 0], [326, easy(s) ? 96 : 70]], top: 341, low: 40, door: 26, over: REST,
   beat: {
-    floors: [slab(a, 0, 260, 0, 260), easy(s) ? shelf(a, 286, 362, 96) : { ...shelf(a, 290, 362, 70), crumble: true }, slab(a, 390, ROOM.w, 236)],
+    floors: [...(near ? [slab(a, 0, ON, 0, 260)] : []), easy(s) ? shelf(a, 286, 362, 96) : { ...shelf(a, 290, 362, 70), crumble: true }, ground(a, 390, ROOM.w + REST, 236)],
     butlers2: [{ kind: 'pour', x0: a.x(90), x1: a.x(212), floor: a.y(0), perch: a.y(200), stands: 'left', id: 'round' }],
   },
 });
@@ -158,9 +166,9 @@ const last: MakeRoom = (a) => ({
   },
 });
 /** 13 ITS ANSWER, the crux: the same tune mirrored, back over his own head; and from its far bark the one long leap he has learned, 200 px across, onto a petal
- *  that is there only in the light, and off it to the door before it goes (Easy: the petal nearer and lower) */
+ *  that is there only in the light, and off it to the door before it goes (Easy: the petal nearer and lower, but past his reach from the third leaf: nearer still, he stood on that leaf for the light until it folded under him) */
 const answered: MakeRoom = (a, s) => {
-  const e = easy(s), px = e ? 186 : 124, up = e ? 214 : 290, w = e ? 96 : 72, door = up + 60;
+  const e = easy(s), px = e ? 140 : 124, up = e ? 240 : 290, w = e ? 96 : 72, door = up + 60;
   return {
     name: '13 and the leap', rise: door, way: [[138, 50], [226, 100], [314, 150], [405, 200], [240, up + 60], [px, up]], top: door + 97, low: 2, door: 45, left: true,
     beat: {

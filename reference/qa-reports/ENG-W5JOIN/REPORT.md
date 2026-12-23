@@ -289,8 +289,11 @@ NOT RUN on J6.2: the lock, the toys, the bots on the levels, the rest of drawche
 Seen on 5-9's still, not looked into: "Touch the door!" lies dim behind the progress bar, sideways.
 
 ## To finish release B
-1. TAKE when its owner says it is proved: DIRECT-55 06acf7911 (5-5's petals, ready; it is on 4cda5837c), ENG-STEPFOOT (pace and pillars, 7c8c8ed31 or newer), DIRECT-59 b8dcd8d79 or newer, ENG-LIGHT's and ENG-LAIRDRAW's frame work on 5-7 and 5-8 (their
-   unfinished 5-8 patch is NOT to be joined), DIRECT-57's, ENG-W5D's iced cakes (b7677a477, f1529bcc2; the lead has not said yes to the cakes here).
+1. TAKE when its owner says it is proved: DIRECT-55 06acf7911 (5-5's petals, ready; it is on 4cda5837c), ENG-STEPFOOT
+   11395e2b55359f670850524040b2dddb2cb87625 (pace and pillars, final, REPORTED accepted by the lead; 11 commits on d271f7b46; it REPLACES 7c8c8ed31, which is not to be taken; it touches
+   protoArt.ts, as this lane's bough copy does), DIRECT-59 b8dcd8d79 or newer, ENG-LAIRDRAW
+   e73124f92e969a2ac867d4e959b82315a185a767 (5-8's frame, REPORTED passing; by this hash, never that branch's tip; it holds ENG-LIGHT's 953fa9228, but not their later e267efbe9, whose tests are
+   not run; it came after the stop), DIRECT-57's, ENG-W5D's iced cakes (b7677a477, f1529bcc2; the lead has not said yes to the cakes here).
 2. CURE the reds in the table above.
 3. LOOK at every level the way the lead now asks of World 5's drawing.
 4. PROVE the joined head: lock, toys seeds 1 to 12, all of World 5 in drawcheck both ways, ENG-LAIRDRAW's frame time on 5-7 and 5-8, the page, then REL-50's whole suite.

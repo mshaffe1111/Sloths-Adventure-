@@ -264,5 +264,5 @@ export const barkAt = (row: readonly LightStop[] | undefined, x: number): string
 /** the backdrops to hold for the light shown: `pair` is the stop whose set is held, `two` the next one's with it, `s` where the light is */
 export function lightBackdrop(row: readonly LightStop[], pair: number, two: boolean, s: number, by?: LightBy): LightBackdrop {
   const next = two ? Math.min(pair + 1, row.length - 1) : pair, a = row[pair].mood, b = row[next].mood;
-  return { a: lightStem(a, by), b: lightStem(b, by), k: next > pair ? Math.min(1, Math.max(0, s - pair)) : 0, gradeA: MOOD_LOOK[a].grade, gradeB: MOOD_LOOK[b].grade, xA: pair ? row[pair].x : null, xB: next > pair ? row[next].x : null, ...(by ? { rise: true as const } : {}) };
+  return { moodA: a, moodB: b, a: lightStem(a, by), b: lightStem(b, by), k: next > pair ? Math.min(1, Math.max(0, s - pair)) : 0, gradeA: MOOD_LOOK[a].grade, gradeB: MOOD_LOOK[b].grade, xA: pair ? row[pair].x : null, xB: next > pair ? row[next].x : null, ...(by ? { rise: true as const } : {}) };
 }

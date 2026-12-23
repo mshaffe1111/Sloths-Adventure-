@@ -1,3 +1,4 @@
+import { SpireCtx } from './spire/spireCtx.ts';
 import { drawSanctuaryDoor } from './sanctuaryDoor.ts';
 import type { PlayerState, Enemy, BossEntity, Collectible } from './types.ts';
 import { hexRgb, mixc, softBlob, glossEye } from './drawKit';
@@ -1068,7 +1069,9 @@ export function drawCollectible(
     drawAura(ctx, 'take', world, 15, 15, time, item.bobPhase);
   } else if (item.type === 'cage') {
     drawAura(ctx, 'take', world, 25, 25, time, item.bobPhase);
-  } else if (item.type === 'exit_totem') {
+  } else if (item.type === 'exit_totem' && !(ctx instanceof SpireCtx)) {
+    // (on a turning spire the gate is in the wall: its own round light alone, stageArt.ts drawGateArt; the tall aura stood out of the stone as
+    //  two bars)
     ctx.save();
     ctx.translate(0, -bobY - 86);
     drawAura(ctx, 'take', world, 64, 84, time, 0, item.isLocked ? 0.45 : 1);

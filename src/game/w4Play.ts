@@ -12,6 +12,8 @@
  */
 import { drawDotFrame, flyFrame } from './dotSprite.ts';
 import { sovereignSprite } from './sovereignSprite.ts';
+import { SpireCtx } from './spire/spireCtx.ts';
+import { drawSpireFern } from './spire/spireFern.ts';
 import { bakeW4Bent, drawW4, drawW4Bent, drawW4Cut, w4ArtReady, w4Height, type W4Piece } from './w4Art.ts';
 import { drawFallBodies, drawFallFoot, drawFallLips, drawFallsBit } from './w4FallsArt.ts';
 import { drawFx } from './bossFx.ts';
@@ -925,7 +927,7 @@ export class W4Play {
           // (one unrolled with no time of its own (it came that way): long done, no mark)
           const at = this.frondDoneAt[i];
           drawFrondSpot(ctx, s, this.patience[i], t, at === undefined ? Infinity : t - at, this.shaded(i));
-          drawFrond(ctx, s, this.patience[i], platforms);
+          drawFrond(ctx, s, this.patience[i], platforms, at === undefined ? Infinity : t - at);
         }
       }
       // (a great bud at the shrine is drawn over the shrine's door instead: drawOverShrine)
@@ -1935,7 +1937,7 @@ export function frondSpan(s: PatienceSpot, platforms: readonly Platform[]): [num
   return [a, b];
 }
 
-function drawFrond(ctx: CanvasRenderingContext2D, s: PatienceSpot, st: PatienceState, platforms: Platform[]) {
+function drawFrond(ctx: CanvasRenderingContext2D, s: PatienceSpot, st: PatienceState, platforms: Platform[], since: number) {
   const u = st.done ? 1 : st.level;
   // the four paintings, curled to bridge; the bridge lies across the gap past the spot, the others stand on the spot's edge
   const d = s.dir ?? 1;
@@ -1945,6 +1947,8 @@ function drawFrond(ctx: CanvasRenderingContext2D, s: PatienceSpot, st: PatienceS
   //  It is drawn bent, each column lowered so the deck lies flat on the bridge he walks on, his feet on it end to end: FROND_DECK, Matt's
   //  look at 0.10.14 and the lead's bar 12-17, ENG-43FIX. Baked once and drawn as one image, so no join shows: ENG-FERN)
   if (u >= 1 && bridge) {
+    // (round a turning spire the bridge is a deck of its gap's own length, at the painting's own size: spire/spireFern.ts)
+    if (ctx instanceof SpireCtx && drawSpireFern(ctx, bridge.x, bridge.width, bridge.y, d, since)) return;
     if (drawW4Bent(ctx, 'frondBridge', bridge.x - 20, bridge.width + 40, bridge.y, FROND_DECK.top, d < 0)) return;
   } else if (drawW4(ctx, u < 0.34 ? 'frondCurl' : u < 0.67 ? 'frondUncurl' : 'frondHalf', edge, s.y + 4, 64 + 30 * u, { rot: d * u * 0.6, flip: d < 0 })) return;
   if (d < 0) return; // (the plain-shape stand-in only draws the rightward frond; the atlas is there long before anyone reaches one)
