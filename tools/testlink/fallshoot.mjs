@@ -1,7 +1,7 @@
 /**
  * WHAT IS SEEN AS IT FALLS (7-6): node tools/testlink/fallshoot.mjs <out dir> [dig | dig-second | dig-deep]
  * On the built page (build.py --toy dig), both ways up: he goes in, the picture is dug at once along a set road (nobody's thumb), and from then on it plays by itself, in real
- * time: a still each third of a second from the moment it is done until the hall is his, on one sheet.
+ * time: a still each fifth of a second from the moment it is done until a second after the hall is his, on one sheet.
  */
 import http from 'node:http';
 import fs from 'node:fs';
@@ -39,14 +39,14 @@ for (const [name, width, height] of [['upright', 390, 844], ['sideways', 844, 39
   }, ROAD[kind]);
   const state = () => page.evaluate(() => { const e = window.__toy.engine(), h = e.pieces.find((q) => q.kind === 'dugHall'); return h.mode === 'open' ? 'open' : h.look || h.mode !== 'whole' ? 'falls' : 'before'; });
   for (let i = 0; i < 200 && (await state()) === 'before'; i++) await page.waitForTimeout(16);
-  const t0 = Date.now(), stills = [];
-  for (let k = 0; k < 24; k++) { await page.waitForTimeout(Math.max(0, k * 340 - (Date.now() - t0))); stills.push({ t: Date.now() - t0, b: (await page.screenshot({ type: 'jpeg', quality: 85 })).toString('base64') }); if ((await state()) === 'open' && stills.length > 3) break; }
+  const t0 = Date.now(), stills = []; let opened = 0;
+  for (let k = 0; k < 30; k++) { await page.waitForTimeout(Math.max(0, k * 200 - (Date.now() - t0))); stills.push({ t: Date.now() - t0, b: (await page.screenshot({ type: 'jpeg', quality: 85 })).toString('base64') }); if ((await state()) === 'open') opened ||= Date.now(); if (opened && Date.now() - opened > 900) break; }
   // one sheet of them
   const w = name === 'upright' ? 195 : 422, h = name === 'upright' ? 422 : 195, cols = name === 'upright' ? 8 : 4, sheet = await browser.newPage({ viewport: { width: cols * (w + 6), height: Math.ceil(stills.length / cols) * (h + 24) } });
   await sheet.setContent(`<body style="margin:0;font:13px sans-serif;display:flex;flex-wrap:wrap;gap:6px 6px">${stills.map((s) => `<div style="width:${w}px"><img width=${w} height=${h} src="data:image/jpeg;base64,${s.b}"><br>${(s.t / 1000).toFixed(1)} s</div>`).join('')}</body>`);
   await sheet.waitForTimeout(200);
   await sheet.screenshot({ path: path.join(out, `fall-${kind}-${name}.jpg`), type: 'jpeg', quality: 88 });
-  console.log(`${name}: ${stills.length} stills, the hall his after ${(stills.at(-1).t / 1000).toFixed(1)} s`);
+  console.log(`${name}: ${stills.length} stills, the hall his after ${((opened - t0) / 1000).toFixed(1)} s`);
 }
 await browser.close(); srv.close();
 process.exit(bad ? 1 : 0);

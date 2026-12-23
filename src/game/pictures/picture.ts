@@ -27,22 +27,23 @@ export interface PictureGame<E extends string = string> {
   /** one fixed step: `way` is where the thumb says to go now (null: nowhere). What happened, for the sounds and the log; 'leave' is his
    *  asking to go out by the edge he came in at. Gone back into, it goes on from where he left it */
   step(dt: number, way: Way | null): readonly E[];
-  /** draw it whole, a cell `cell` px a side, its top left at 0, 0, in its material. `bare`: only what he made of it, nobody and nothing loose in it */
-  draw(ctx: CanvasRenderingContext2D, cell: number, m: Material, bare?: boolean): void;
+  /** draw it whole, a cell `cell` px a side, its top left at 0, 0, in its material. */
+  draw(ctx: CanvasRenderingContext2D, cell: number, m: Material): void;
+  /** him alone, over whatever is drawn on it after (a rule that hands its picture on: PictureLook) */
+  drawHim?(ctx: CanvasRenderingContext2D, m: Material): void;
 }
 /** a finished picture as whatever takes its squares may go on drawing it (the hall that falls, pieces/dugHallPiece.ts): where it stood on a screen this
  *  big (css px), itself drawn into any place and shape, and how the stage was dimmed round it */
 export interface PictureLook {
   rect(w: number, h: number): { x: number; y: number; w: number; h: number };
-  draw(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, bare?: boolean): void;
+  draw(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number): void;
+  /** him alone, at the same place */
+  him?(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number): void;
   round: string;
-  dim: number;
-  /** its place on its wall (world px), where it has one */
-  wall?(): { x: number; y: number; w: number; h: number };
 }
-/** a kind of picture: a rule with its layout */
 /** a thing that stands on the picture's top line, or nothing */
 export type Stand = 'petal' | 'heart' | null;
+/** a kind of picture: a rule with its layout */
 export interface PictureKind {
   readonly id: string;
   /** `stands`: what stands on the place it is a picture of, column by column, for a picture that shows it */

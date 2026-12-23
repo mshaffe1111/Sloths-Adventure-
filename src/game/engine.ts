@@ -1083,6 +1083,16 @@ export class GameEngine {
     // [ENG-W6HERD]
     neighbourAt: (id) => (e.pieces.find((q) => q.kind === 'neighbours') as NeighboursPiece | undefined)?.where(id) ?? null,
     herdGap: (k) => (e.pieces.find((q) => q.kind === 'neighbours') as NeighboursPiece | undefined)?.gapAt(k) ?? null,
+    setDown: (x, y, facing) => {
+      Object.assign(e.player, { x, y, facing, vx: 0, vy: 0, grounded: true });
+      const fr = framing(e.viewCssW, e.viewCssH, e.camera.viewportWidth);
+      e.camera.x = e.camera.targetX = Math.max(0, x - e.camera.viewportWidth * FRAME.across);
+      e.camera.y = e.camera.targetY = Math.max(0, y - e.camera.viewportHeight * travelFeet(fr.feetAt, towerLead(e.currentStage, e.mode)));
+      e.camCut = true;
+      e.camAnchorY = NaN;
+      e.airRide = 0;
+    },
+    shownBefore: (what) => { const was = e.shown.has(what); e.shown.add(what); return was; },
     toss: (up, vx) => {
       e.player.vy = -up;
       if (vx !== undefined) e.player.vx = vx;
@@ -10122,6 +10132,8 @@ export class GameEngine {
    * Main Render Pass
    */
   /** the stage's pieces make what they draw from (stageReady.ts, under the title card) */
+  /** what he has been shown since the game was opened (PieceHost.shownBefore) */
+  private readonly shown = new Set<string>();
   settlePieces() { for (const q of this.pieces) q.settle?.(); }
   public render() {
     const ctx = this.ctx;

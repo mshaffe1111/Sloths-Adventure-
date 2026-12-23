@@ -4,12 +4,11 @@ import { DIG, type DigGame } from './dig.ts';
 import type { Material } from './materials.ts';
 import { TAU, dot, drawHim, tremble } from './himArt.ts';
 
-/** `his`: only what is his, the air he starts in with it: a den he never opened is rock out there */
-function tunnels(ctx: CanvasRenderingContext2D, g: DigGame, his: boolean) {
+function tunnels(ctx: CanvasRenderingContext2D, g: DigGame) {
   ctx.beginPath();
   for (let y = 0; y < g.rows; y++) for (let x = 0; x < g.cols; x++) {
     const i = g.at(x, y);
-    if (!g.dug[i] || (his && !g.given[i])) continue;
+    if (!g.dug[i]) continue;
     ctx.moveTo(x, y); ctx.lineTo(x + 0.001, y);
     if (g.right[i] && g.dug[i + 1]) { ctx.moveTo(x, y); ctx.lineTo(x + 1, y); }
     if (g.down[i] && g.dug[i + g.cols]) { ctx.moveTo(x, y); ctx.lineTo(x, y + 1); }
@@ -19,6 +18,8 @@ function tunnels(ctx: CanvasRenderingContext2D, g: DigGame, his: boolean) {
 /** how long it is seen falling (s) */
 const STAND_FALL = 0.6;
 
+/** him alone, a square one px (he stands on their middles) */
+export function drawDigHim(ctx: CanvasRenderingContext2D, g: DigGame, C: Material) { ctx.save(); ctx.translate(0.5, 0.5); sloth(ctx, g, C); ctx.restore(); }
 function sloth(ctx: CanvasRenderingContext2D, g: DigGame, C: Material) {
   const h = g.him;
   drawHim(ctx, {
@@ -114,7 +115,7 @@ function face(ctx: CanvasRenderingContext2D, g: DigGame, C: Material) {
   ctx.restore();
 }
 
-export function drawDig(ctx: CanvasRenderingContext2D, g: DigGame, cell: number, C: Material, bare = false) {
+export function drawDig(ctx: CanvasRenderingContext2D, g: DigGame, cell: number, C: Material) {
   ctx.save();
   ctx.scale(cell, cell);
   ctx.fillStyle = C.ground;
@@ -128,10 +129,9 @@ export function drawDig(ctx: CanvasRenderingContext2D, g: DigGame, cell: number,
     ctx.fillStyle = C.hardTop; ctx.fillRect(x - 0.42, y - 0.42, 0.84, 0.1);
   }
   ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  tunnels(ctx, g, bare);
+  tunnels(ctx, g);
   ctx.strokeStyle = C.edge; ctx.lineWidth = 0.92; ctx.stroke();
   ctx.strokeStyle = C.open; ctx.lineWidth = 0.8; ctx.stroke();
-  if (bare) { ctx.restore(); return; }
   // the edge he came in at, open: the way out
   ctx.fillStyle = C.light; ctx.fillRect(g.start.x - 0.5, g.start.y - 0.34, 0.16, 0.68);
   // (what stands on the hall, small on the floor of the top line; hollowed under, it tips down the hole)

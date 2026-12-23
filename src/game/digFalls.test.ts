@@ -7,13 +7,11 @@ import { chairToy } from './direct/chairsToy.ts';
 import { DUG_ROW } from './direct/dugHarness.ts';
 import { DIG_TOY, digHallLayout } from './direct/digHarness.ts';
 import { DigGame } from './pictures/dig.ts';
-import { drawDig } from './pictures/digArt.ts';
-import { MATERIALS } from './pictures/materials.ts';
 import type { Collectible } from './types.ts';
 import type { PictureLook } from './pictures/picture.ts';
 import type { PicturePiece } from './pieces/picturePiece.ts';
 import type { DugHallPiece } from './pieces/dugHallPiece.ts';
-import { BAY, dugRoad, FALLS, rockAt, type DugNode } from './dugHall.ts';
+import { BAY, dugRoad, rockAt, thinAt, topOf, type DugNode } from './dugHall.ts';
 import { digHand, type Kind } from '../../tools/difficulty/digHand.ts';
 import { nodeKey } from './dugHall.ts';
 import { playStep, roadTo, whereNow } from '../../tools/inspect/dugPlay.ts';
@@ -36,10 +34,10 @@ function dug(kind: string, who: 'sure' | 'ordinary' | 'child', seed: number, set
 
 test('he digs, and it falls: every square he hollowed is air out there, every other is rock; it falls without a step from him, and there is a road out', () => {
   for (const [kind, way] of [['dig', 'short'], ['dig-second', 'short'], ['dig-deep', 'short'], ['dig-deep', 'greedy']] as const) for (const setting of ['normal', 'easy'] as const) {
-    const { sim, H, g, until } = dug(kind, 'ordinary', 3, setting, way), x = sim.p.x;
+    const { sim, H, g, until } = dug(kind, 'ordinary', 3, setting, way);
     assert.ok(H.mode === 'whole' || H.mode === 'breath');
     until(() => H.mode === 'open', () => ({}), 12, 'it falls');
-    assert.ok(Math.abs(sim.p.x - x) < 2 && sim.p.grounded, 'he stands where he stood');
+    assert.ok(sim.p.grounded && Math.abs(sim.p.y - DUG_ROW.y) < 4, 'he stands on the hall\'s floor');
     assert.ok(!H.opened, 'the road is his own');
     const his = new Set(g.squares.map((q) => `${q.x},${q.y}`)), door = H.hall.falls!.door;
     for (let y = 1; y < 9; y++) for (let c = 0; c < 9; c++) { const way0 = y === door.r && c > door.c; if (!way0) assert.equal(rockAt(H.hall, c, y), !his.has(`${c},${y}`), `${kind}: ${c},${y}`); }
@@ -47,67 +45,128 @@ test('he digs, and it falls: every square he hollowed is air out there, every ot
   }
 });
 
-for (const [name, w, h, zoom] of [['upright', 390, 844, 0.85], ['sideways', 844, 390, 0.72]] as const) test(`${name}: his own carving stays up as he is done, and the view draws back till all of it lies on all of the hall; the first shaft goes first; then in again to where the stage is framed`, () => {
-  const sim = chairToy(DIG_TOY, (s) => digHallLayout(s, 'dig', 3), 'normal'), W = piece<PicturePiece>(sim, 'picture'), H = piece<DugHallPiece>(sim, 'dugHall');
-  for (let i = 0; i < 300 && sim.p.x < DUG_ROW.x0 + BAY.w / 2 - 30; i++) sim.frame({ right: true });
-  for (let i = 0; i < 90; i++) sim.frame({});
-  const g = (W.run!.game as unknown as { game: DigGame }).game, T = H as unknown as { look: PictureLook | null; drops: Array<{ c: number; at: number }>; now: number };
-  g.squares.push(...[[3, 1], [3, 2], [4, 2], [5, 2], [5, 3], [5, 4], [5, 5], [5, 6], [6, 6], [7, 6]].map(([x, y]) => ({ x, y })));
-  for (const b of g.beasts) b.state = 'gone';
-  // (as the engine gives it: the view's size in the stage's px, the layer drawn at the stage's scale)
-  const view = { x: 860, y: 500, w: w / zoom, h: h / zoom, zoom }, host = { view, get t() { return sim.e.gameTime; }, player: sim.p, platforms: [] } as never;
-  const drawn: Array<[number, number, number, number]> = [], frame: Array<{ z: number; x: number; y: number }> = [];
-  // a canvas that knows only where it stands
-  let m: { a: number; e: number; f: number } = { a: zoom, e: 0, f: 0 };
-  const kept: Array<typeof m> = [], can: Record<string, unknown> = {
-    save: () => { kept.push({ ...m }); }, restore: () => { m = kept.pop()!; }, scale: (k: number) => { m = { ...m, a: m.a * k }; },
-    translate: (x: number, y: number) => { m = { a: m.a, e: m.e + m.a * x, f: m.f + m.a * y }; if (kept.length === 2) frame.push({ z: m.a, x: -m.e / m.a, y: -m.f / m.a }); },
+/** the first dig done by a set road, his first shaft down column `c` */
+function set(setting: 'normal' | 'easy', c = 3) {
+  const sim = chairToy(DIG_TOY, (s) => digHallLayout(s, 'dig', 3), setting), W = piece<PicturePiece>(sim, 'picture'), H = piece<DugHallPiece>(sim, 'dugHall');
+  const again = () => {
+    for (let i = 0; i < 300 && sim.p.x < DUG_ROW.x0 + BAY.w / 2 - 30; i++) sim.frame({ right: true });
+    for (let i = 0; i < 90; i++) sim.frame({});
+    const g = (W.run!.game as unknown as { game: DigGame }).game;
+    g.squares.push(...[[c, 1], [c, 2], [c + 1, 2], [5, 2], [5, 3], [5, 4], [5, 5], [5, 6], [6, 6], [7, 6]].map(([x, y]) => ({ x, y })));
+    for (const b of g.beasts) b.state = 'gone';
+    for (let i = 0; i < 60 && !g.done; i++) sim.frame({});
+    assert.ok(g.done);
   };
-  const ctx = new Proxy(can, { get: (t, k) => t[k as string] ?? (() => {}), set: (t, k, v) => { t[k as string] = v; return true; } }) as unknown as CanvasRenderingContext2D;
-  let whole = true, gap = 0, seen = 0, down = 9, first: PictureLook | null = null, last = drawn[0], went: number[] = [];
-  for (let i = 0; i < 400 && H.mode !== 'open'; i++) {
+  again();
+  return { sim, W, H };
+}
+
+for (const [name, w, h, zoom] of [['upright', 390, 844, 0.85], ['sideways', 844, 390, 0.72]] as const) test(`${name}: it falls in the carving, where he dug it and as big, all dark round it, one shaft after another; then it opens over him`, () => {
+  const { sim, W, H } = set('normal'), T = H as unknown as { look: PictureLook | null; went: Map<number, number>; long: number };
+  // (as the engine gives it: the view's size in the stage's px, the layer drawn at the stage's scale)
+  const view = { get x() { return sim.p.x - 120; }, y: 500, w: w / zoom, h: h / zoom, zoom }, host = { view, get t() { return sim.e.gameTime; }, player: sim.p, platforms: [] } as never;
+  // a canvas that knows where it stands, how much of it is covered, and what hole there is in that
+  let m = { a: zoom as number, e: 0, f: 0 }, hole = 0, dark = 0, bad = 0, frames = 0, first: PictureLook | null = null;
+  const kept: Array<typeof m> = [], state: Record<string, unknown> = { globalAlpha: 1 }, holes: number[] = [], went: number[] = [], drawn: number[][] = [], can: Record<string, unknown> = {
+    save: () => { kept.push({ ...m, ...{ alpha: state.globalAlpha } } as never); }, restore: () => { const q = kept.pop()! as typeof m & { alpha: number }; m = { a: q.a, e: q.e, f: q.f }; state.globalAlpha = q.alpha; },
+    scale: (k: number) => { m = { ...m, a: m.a * k }; }, translate: (x: number, y: number) => { m = { a: m.a, e: m.e + m.a * x, f: m.f + m.a * y }; },
+    arc: (_x: number, _y: number, r: number) => { hole = r; },
+    fillRect: (x: number, y: number, a: number, b: number) => { if (state.fillStyle === first?.round && m.e + m.a * x <= 0.01 && m.f + m.a * y <= 0.01 && m.a * a >= w - 0.01 && m.a * b >= h - 0.01) dark = state.globalAlpha as number; },
+  };
+  const ctx = new Proxy(can, { get: (t, k) => t[k as string] ?? state[k as string] ?? (() => {}), set: (_t, k, v) => { state[k as string] = v; return true; } }) as unknown as CanvasRenderingContext2D;
+  for (let i = 0; i < 200 && H.mode !== 'open'; i++) {
     sim.frame({});
     if (W.run) { assert.ok(W.run.full, 'it does not go back into its wall'); continue; }
-    if (T.look && T.look !== first) { const own: PictureLook = T.look; first = { round: own.round, dim: own.dim, rect: own.rect, draw: (_c, x, y, a, b) => { drawn.push([m.e + m.a * x, m.f + m.a * y, m.a * a, m.a * b]); } }; T.look = first; }
-    const n = drawn.length;
+    if (T.look && T.look !== first) { const own: PictureLook = T.look; first = { round: own.round, rect: own.rect, draw: (_c, x, y, a, b) => { drawn.push([m.e + m.a * x, m.f + m.a * y, m.a * a, m.a * b]); } }; T.look = first; }
+    if ((H.mode as string) === 'open') break;
+    const n = drawn.length; hole = dark = 0;
     H.draw(ctx, 'screen', host);
-    assert.deepEqual([kept.length, m], [0, { a: zoom, e: 0, f: 0 }], 'and it leaves the canvas as it was');
-    // (from the moment it leaves the wall until the last shaft has fallen: on the screen, and all of it)
-    if ((H.mode as string) === 'breath' || ((H.mode as string) === 'fall' && H.t <= FALLS.go + FALLS.hold)) {
-      if (drawn.length === n) gap++; else last = drawn.at(-1)!;
-      seen += DT;
-      whole &&= last[0] >= -1 && last[1] >= -1 && last[0] + last[2] <= w + 1 && last[1] + last[3] <= h + 1;
-    }
-    if ((H.mode as string) === 'fall' && H.t > FALLS.go + FALLS.hold) down = Math.min(down, ...T.drops.map((d) => T.now - d.at));
-    if ((H.mode as string) === 'fall') { const gone = [...new Set(T.drops.filter((d) => d.at <= T.now).map((d) => d.c))]; went = [...went, ...gone.filter((c) => !went.includes(c))]; }
+    assert.deepEqual([kept.length, m, state.globalAlpha], [0, { a: zoom, e: 0, f: 0 }, 1], 'and it leaves the canvas as it was');
+    frames++;
+    const R = first!.rect(w, h), at = drawn.at(-1) ?? [];
+    if (drawn.length !== n + 1 || dark !== 1 || Math.hypot(at[0] - R.x, at[1] - R.y) > 6 || Math.abs(at[2] - R.w) + Math.abs(at[3] - R.h) > 0.01) bad++;
+    for (const c of T.went.keys()) if (!went.includes(c)) { went.push(c); assert.equal(hole, 0, 'every shaft goes while the picture is whole'); }
+    if ((H.mode as string) === 'breath') assert.equal(hole, 0);
+    holes.push(hole);
   }
   assert.equal(H.mode, 'open');
-  assert.equal(gap, 0, 'not a frame without it, until the last shaft has fallen');
-  assert.ok(seen > 3 && seen < 5.5, `long enough to read, and no longer: ${seen.toFixed(1)} s`);
-  const r = first!.rect(w, h), at = drawn[0];
-  assert.ok(Math.hypot(at[0] - r.x, at[1] - r.y, at[2] - r.w, at[3] - r.h) < 2, `it stands where it stood: ${at}`);
-  assert.ok(last[0] >= 0 && last[1] >= 0 && last[0] + last[2] <= w && last[1] + last[3] <= h, `all of it is in the picture: ${last}`);
-  assert.ok(Math.abs(last[2] / 9 / (last[3] / 9) - BAY.w / BAY.h) < 0.01 && last[2] > (h > w ? 0.85 : 0.5) * w, `lying on the hall, square on bay: ${last}`);
-  assert.ok(down > 0.8, `the last shaft is down before the view goes: ${down.toFixed(2)} s`);
-  assert.deepEqual(went, [3, 4, 5, 6, 7, 8], 'one column after another, from the first he dug to the way out');
-  assert.ok(whole, 'and never a corner of it off the screen');
-  const f = frame.at(-1)!;
-  assert.ok(Math.abs(f.z - zoom) < 0.001 && Math.abs(f.x - view.x) < 0.5 && Math.abs(f.y - view.y) < 0.5, `it lets go where the stage is framed: ${JSON.stringify(f)}`);
+  assert.ok(frames > 60, `${frames}`);
+  assert.equal(bad, 0, 'in every frame of it: at its place, at its size, and nothing of the stage beside it');
+  assert.deepEqual(went, [3, 4, 5, 6, 7], 'one shaft after another, from the first he dug to the way out');
+  const open = holes.filter((r) => r > 0);
+  assert.ok(open.length > 10 && open.every((r, i) => !i || r >= open[i - 1]) && open.at(-1)! > 0.9 * Math.hypot(w - 120 * zoom, h / 2), `it opens, and all the way: ${open.at(-1)}`);
 });
 
-test('what lies on the hall is what falls: his own squares and the air he starts in; a den he never opened is not on it', () => {
-  let dens = 0;
-  for (const [kind, seed] of [['dig', 3], ['dig-second', 3], ['dig-deep', 1], ['dig-deep', 2], ['dig-deep', 3]] as const) {
-    const { g } = dug(kind, 'ordinary', seed), at = (bare: boolean) => {
-      const on = new Set<string>(), ctx = new Proxy({} as Record<string, unknown>, { get: (_t, k) => (k === 'lineTo' ? (x: number, y: number) => { if (Math.abs(x % 1 - 0.001) < 1e-6 && Number.isInteger(y)) on.add(`${Math.floor(x)},${y}`); } : () => {}), set: () => true });
-      drawDig(ctx as unknown as CanvasRenderingContext2D, g, 1, MATERIALS.stone, bare);
-      return on;
-    };
-    const his = new Set([...g.squares.map((q) => `${q.x},${q.y}`), ...Array.from({ length: 9 }, (_, x) => `${x},0`)]);
-    assert.deepEqual([...at(true)].sort(), [...his].sort(), kind);
-    dens += [...at(false)].filter((q) => !his.has(q)).length;
+test('from his last square to his hands: 3 s the first time, 2 s after that, Easy a half more; and no thumb makes it shorter', () => {
+  for (const [setting, most] of [['normal', [3, 2]], ['easy', [4.5, 3]]] as const) {
+    const { sim, H } = set(setting);
+    for (const want of most) {
+      let f = 0;
+      for (; f < 300 && H.mode !== 'open'; f++) sim.frame({ right: f % 20 > 3, press: f % 9 === 0, jump: f % 9 === 0 });
+      assert.ok(Math.abs(f * DT - want) < 0.1, `${setting}: ${(f * DT).toFixed(2)} s, not ${want}`);
+      // (another hall of his, the same game: as a level with three of them lays it)
+      Object.assign(H, { mode: 'whole', t: 0 }); (H as unknown as { drops: unknown[] }).drops.length = 0; (H as unknown as { handed: boolean }).handed = false;
+      Object.assign(sim.p, { x: DUG_ROW.x0 + 100, y: DUG_ROW.y, vx: 0, vy: 0, grounded: true });
+    }
   }
-  assert.ok(dens > 0, 'some hand left a den shut');
+});
+
+test('he comes out where he went down: the first shaft right beside him and in his view, on floor that holds, and the last of it goes down before his eyes', () => {
+  for (const [kind, who, seed] of [['dig', 'ordinary', 1], ['dig', 'child', 2], ['dig-second', 'ordinary', 1], ['dig-deep', 'ordinary', 1], ['dig-deep', 'child', 3]] as const) {
+    const { sim, H, until } = dug(kind, who, seed), T = H as unknown as { drops: Array<{ c: number; y: number; at: number }> };
+    until(() => H.mode === 'open', () => ({}), 6, 'it falls');
+    const c = H.hall.rows[1].indexOf('.'), edge = DUG_ROW.x0 + c * BAY.w, cam = sim.e.camera, say = `${kind} ${who} ${seed}`;
+    assert.ok(edge - sim.p.x > 30 && edge - sim.p.x < 250, `${say}: ${edge - sim.p.x} px from it`);
+    assert.ok(edge + 60 < cam.x + cam.viewportWidth, `${say}: the hole is in his view`);
+    assert.equal(sim.p.facing, 1);
+    const left = T.drops.filter((d) => sim.e.gameTime - d.at < 0.6);
+    assert.ok(left.length && left.every((d) => d.c === c), `${say}: some of it still going`);
+    for (let i = 0; i < 90; i++) sim.frame({});
+    assert.ok(sim.p.grounded && Math.abs(sim.p.y - DUG_ROW.y) < 4, `${say}: the floor he was set on holds`);
+    assert.equal(T.drops.filter((d) => sim.e.gameTime - d.at < 0.6).length, 0);
+  }
+});
+
+test('his thumb still held right as the hall falls takes him to the edge of his shaft, not over it; pressed anew it does; so does a jump', () => {
+  for (const how of ['anew', 'jump'] as const) {
+    const { sim, W, H } = set('normal'), edge = DUG_ROW.x0 + 3 * BAY.w;
+    sim.useRealInput();
+    // (a thumb held on from the picture is not his any more, inputEngine.ts takeThumbs: this one came down while it fell)
+    for (let i = 0; i < 30 && W.run; i++) sim.frame({});
+    for (let i = 0; i < 200 && H.mode !== 'open'; i++) sim.frame({ right: true });
+    for (let i = 0; i < 90; i++) { sim.frame({ right: true }); assert.ok(sim.p.grounded && sim.p.x < edge, `frame ${i}: ${edge - sim.p.x}`); }
+    assert.ok(edge - sim.p.x < 30, `right at it: ${edge - sim.p.x}, ${sim.p.vx}`);
+    if (how === 'anew') sim.frame({});
+    for (let i = 0; i < 40; i++) sim.frame({ right: true, jump: how === 'jump' && i < 12, press: how === 'jump' && i === 0 });
+    assert.ok(sim.p.x > edge + 30, `${how}: over it (${sim.p.x - edge})`);
+  }
+});
+
+test('he rides it down: a floor with his own tunnel over it and under it is cracked, goes a breath after his tread, sets him down on the next row whole, and is there again when he is put back; the deep one has none', () => {
+  let rides = 0;
+  for (const [kind, seed] of [['dig', 1], ['dig', 4], ['dig-second', 1], ['dig-second', 2]] as const) {
+    const { sim, H, until } = dug(kind, 'ordinary', seed), h = H.hall;
+    until(() => H.mode === 'open', () => ({}), 6, 'it falls');
+    for (const k of [...H.thin.keys()].filter((q) => thinAt(h, q).r > 1)) {
+      const { c, r } = thinAt(h, k), y = topOf(h, r), hp = sim.p.hp, q = H.thin.get(k)!;
+      assert.ok(!rockAt(h, c, r - 1) && rockAt(h, c, r) && !rockAt(h, c, r + 1), 'his tunnels over it and under it');
+      if (rockAt(h, c, r + 2) && !H.thin.has(k + 18)) {
+        Object.assign(sim.p, { x: DUG_ROW.x0 + (c + 0.5) * BAY.w, y: y - 2, vx: 0, vy: 0, grounded: false, invincibleTimer: 0 });
+        for (let i = 0; i < 30; i++) sim.frame({});
+        assert.ok(sim.p.grounded && Math.abs(sim.p.y - y) < 3 && !q.gone, 'it holds a breath');
+        for (let i = 0; i < 75; i++) sim.frame({});
+        assert.ok(q.gone && sim.p.grounded && Math.abs(sim.p.y - y - 2 * BAY.h) < 4, `${kind} ${seed}: down one row with it (${sim.p.y - y})`);
+        assert.equal(sim.p.hp, hp, 'and it costs him nothing');
+        rides++;
+      }
+      H.respawn();
+      assert.ok(rockAt(h, c, r) && !q.gone && q.t < 0, 'put back, it is whole');
+    }
+  }
+  assert.ok(rides >= 4, `${rides} rides`);
+  const { H, until } = dug('dig-deep', 'ordinary', 1, 'normal', 'greedy');
+  until(() => H.mode === 'open', () => ({}), 6, 'it falls');
+  assert.ok([...H.thin.keys()].every((k) => k < 9), 'the deep one keeps its inner floors');
 });
 
 test('dig under a petal, lose the petal: what stands on the third hall is on the picture\'s top line, and what goes down his hole in there is what is gone out here', () => {
@@ -119,6 +178,7 @@ test('dig under a petal, lose the petal: what stands on the third hall is on the
     const things = () => sim.e.collectibles.filter((q: Collectible) => !q.collected && (q.type === 'flower' || q.type === 'heart')).map((q: Collectible) => Math.round((q.x - DUG_ROW.x0) / BAY.w - 0.5)).sort();
     assert.deepEqual(things(), [1, 2, 3, 4, 5, 6], 'all of it stands till the hall falls');
     until(() => H.mode === 'open', () => ({}), 12, 'it falls');
+    for (let i = 0; i < 60; i++) sim.frame({}); // (what stood on the first shaft goes down before his eyes)
     assert.deepEqual(things(), [1, 2, 3, 4, 5, 6].filter((x) => !fell.includes(x)), `${who} ${seed} ${way}`);
     // (and they are seen there, not only laid: each at its place, on the stage's own layer)
     const seen: number[] = [], ctx = new Proxy({} as Record<string, unknown>, { get: (_t, k) => (k === 'translate' ? (x: number, y: number) => { if (Math.abs(y - (H.hall.y - 34)) < 1) seen.push(Math.round((x - DUG_ROW.x0) / BAY.w - 0.5)); } : () => {}), set: () => true }) as unknown as CanvasRenderingContext2D;

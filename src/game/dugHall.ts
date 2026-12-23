@@ -39,27 +39,45 @@ export const wholeHall = (cols: number, deep: number): string[] => ['.'.repeat(c
  * way opens from it through whatever is left of the hall to its right, and out at that height
  */
 export interface Dug { readonly x: number; readonly y: number }
-export interface DugFalls { squares?: readonly Dug[]; rock?: readonly Dug[]; door: { c: number; r: number }; stands?: ReadonlyArray<DugStand | null> }
+export interface DugFalls { squares?: readonly Dug[]; rock?: readonly Dug[]; door: { c: number; r: number }; stands?: ReadonlyArray<DugStand | null>; /** a floor between two of his own tunnels is thin as the hall's floor is: he can ride it down */ cracks?: boolean }
 export type DugStand = 'petal' | 'heart';
 /** the column of the sill he steps out on */
 export const SILL = 0;
 export const FALLS = {
   /** the temple's breath: from his step on the sill to the fall, and from his tread on a thin bay to its going (s) */
   breath: { normal: 2, easy: 2.5 },
-  /** the view draws back till all the hall is in it, over this share of the breath (from, to), his picture going down on to the hall as it does */
-  out: [0.12, 0.62] as const,
-  /** the fall, all of it in view: the columns go one after another from the first he dug, over `go` s; `hold` s after the last the view comes in to him, `back` s; a
-   *  press brings it home at once */
-  go: 1.5, hold: 0.85, back: 0.8,
-  /** a square's fall, till it is gone (s) */
-  drop: 0.95,
+  /** IT FALLS IN THE CARVING, at the size he dug it, and the picture opens over him: from his last square till his hands are his (s), the first time and after that; on Easy
+   *  that much longer. The picture's own share of it is before the hall has it (pictureRun.ts FRAME.handed); of the rest: his lines crack till `crack`, the shafts go one
+   *  after another from the first he dug till `gone`, and from `open` on it opens */
+  still: { first: 3, after: 2, easy: 1.5 }, crack: 0.2, gone: 0.52, open: 0.74,
+  /** a square's fall in the carving, till it is gone (s), and out in the hall */
+  slab: 0.6, drop: 0.95,
+  /** he comes out where he went down: this far from the edge of his first shaft (px) */
+  beside: 100,
+  /** a thumb that came down while it fell stops him this far short of that edge (px) */
+  brink: 16,
   /** he falls further than this in the hall: a heart, on Normal (px: three rows, and half a row of room, for the step or the hop he went off with) */
   most: 3.5 * 140,
 } as const;
-/** the floor squares that are thin in this hall: earth, a hollow right under, not the sill, not rock, not over the way out (its own stone holds that up) */
-export const thinOf = (h: DugHall): number[] => Array.from({ length: dugCols(h) }, (_, c) => c).filter((c) => c !== SILL && rockAt(h, c, 1) && !rockAt(h, c, 2) && !(h.out === 2 && c > h.falls!.door.c) && !(h.falls?.rock ?? []).some((q) => q.x === c && q.y === 1));
-/** the same hall with these floor squares gone */
-export const without = (h: DugHall, cols: readonly number[]): DugHall => ({ ...h, rows: h.rows.map((q, r) => (r === 1 ? [...q].map((s, c) => (cols.includes(c) ? '.' : s)).join('') : q)) });
+/** a square of rock's name, for the thin ones: in the hall's floor its column, and so on down */
+export const thinKey = (h: DugHall, c: number, r: number): number => c + (r - 1) * dugCols(h);
+export const thinAt = (h: DugHall, k: number): { c: number; r: number } => ({ c: k % dugCols(h), r: 1 + Math.floor(k / dugCols(h)) });
+/** the squares that are thin in this hall (thinKey): earth, air right over and a hollow right under, not the sill, not rock, not over the way out or under it (its own stone
+ *  holds that up). In the hall's floor; `cracks`: on every row, so that a floor between two of his own tunnels goes too */
+export const thinOf = (h: DugHall): number[] => {
+  const out: number[] = [], f = h.falls;
+  for (let r = 1; r < (f?.cracks ? h.rows.length - 1 : 2); r++) for (let c = 0; c < dugCols(h); c++) {
+    if ((r === 1 && c === SILL) || !rockAt(h, c, r) || rockAt(h, c, r - 1) || rockAt(h, c, r + 1)) continue;
+    if (h.out !== undefined && (r === h.out - 1 || r === h.out + 1) && c > f!.door.c) continue;
+    if ((f?.rock ?? []).some((q) => q.x === c && q.y === r)) continue;
+    out.push(thinKey(h, c, r));
+  }
+  return out;
+};
+/** the same hall with these squares gone */
+export const without = (h: DugHall, thin: readonly number[]): DugHall => ({ ...h, rows: h.rows.map((q, r) => (r ? [...q].map((s, c) => (thin.includes(thinKey(h, c, r)) ? '.' : s)).join('') : q)) });
+/** the first shaft he dug down from the hall's floor, as seen from the sill: its column (the bay before it is whole, or it were the first), -1: none */
+export const firstShaft = (h: DugHall): number => h.rows[1].indexOf('.');
 /** the hall as his dig leaves it, all that joins the hall; and never without a road: if there is none, the door's own column is opened down to it, and `opened` says so */
 export function fallen(h: DugHall): { hall: DugHall; opened: boolean; why: string } {
   const f = h.falls!, n = dugCols(h), his = f.squares ?? [], make = (sq: readonly Dug[]) => { const g: DugHall = { ...h, rows: hallOf(sq.filter((q) => !(q.x === SILL && q.y === 1)), n, h.rows.length) }, seen = airFrom(g); return { ...g, rows: g.rows.map((q, r) => [...q].map((s, c) => (s === '.' && !seen.has(r * n + c) ? '#' : s)).join('')) }; };

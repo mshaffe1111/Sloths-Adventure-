@@ -130,15 +130,18 @@ function stepOut(r: RealPlay, w: DugHallPiece): number {
   Object.assign(r.p, { x: w.hall.x0 - 60, y: w.hall.y - 4, vx: 0, vy: 0, grounded: false });
   for (let i = 0; i < 120 && mode(w) === 'whole'; i++) r.frame({ right: true });
   assert.equal(mode(w), 'breath');
-  let f = 0; const x = r.p.x;
-  for (; f < 400 && mode(w) !== 'open'; f++) { r.frame({ right: f % 20 > 3, press: f === 9, jump: f === 9 }); assert.ok(Math.abs(r.p.x - x) < 3 && r.p.grounded, `he stands still while it falls (${r.p.x - x})`); }
+  // (he is set down once, in the dark, beside his first shaft: dugHall.ts FALLS.beside)
+  let f = 0, x = r.p.x, set = 0;
+  for (; f < 400 && mode(w) !== 'open'; f++) { r.frame({ right: f % 20 > 3, press: f === 9, jump: f === 9 }); if (Math.abs(r.p.x - x) > 3) { x = r.p.x; set++; } assert.ok(r.p.grounded, 'he stands while it falls'); }
+  assert.ok(set <= 1, `he stands still while it falls (${set})`);
+  assert.ok(Math.abs(leftOf(w.hall, w.hall.rows[1].indexOf('.')) - r.p.x - FALLS.beside) < 6, 'beside his first shaft');
   return f / 30;
 }
-test('he steps out on the sill: whole till then; a breath, and it falls out where he dug, and nowhere else; he is held under 6 s and no thumb shortens the breath; both settings', () => {
+test('he steps out on the sill: whole till then; a breath, and it falls out where he dug, and nowhere else; he is held under 5 s and no thumb shortens it; both settings', () => {
   for (const set of ['normal', 'easy'] as const) falling(FIRST_FALLS, (r, w) => {
     assert.deepEqual([...w.hall.rows], wholeHall(9, 8));
     const s = stepOut(r, w);
-    assert.ok(s >= FALLS.breath[set] - 0.1 && s < 6, `${set}: ${s.toFixed(1)} s`);
+    assert.ok(s >= FALLS.still.first - 0.1 && s < 5, `${set}: ${s.toFixed(1)} s`);
     const want = hallOf([...FIRST_FALLS.squares!, { x: 8, y: 6 }], 9, 9); // (and the way out, through the last bay)
     assert.deepEqual([...w.hall.rows], want);
     assert.equal(w.opened, false);

@@ -27,14 +27,14 @@ export function digToyLayout(_s: Setting, kind = 'dig', seed = 1, material: Mate
   };
 }
 
-/** the three digs, what stands on the third's hall, and the square beside the face, where each hall's way out begins (the first ends without him in it: H6) */
-const DIGS: Readonly<Record<string, { spec: DigSpec; door: { c: number; r: number }; stands?: readonly Stand[] }>> = { dig: { spec: DIG_FIRST, door: { c: 7, r: 6 } }, 'dig-second': { spec: DIG_SECOND, door: { c: 7, r: 7 } }, 'dig-deep': { spec: DIG_DEEP, door: { c: 7, r: 2 }, stands: DEEP_FALLS.stands } };
+/** the three digs, what stands on the third's hall, whether the floors between his own tunnels crack (he rides them down), and the square beside the face, where each hall's way out begins (the first ends without him in it: H6) */
+const DIGS: Readonly<Record<string, { spec: DigSpec; door: { c: number; r: number }; stands?: readonly Stand[]; cracks?: boolean }>> = { dig: { spec: DIG_FIRST, door: { c: 7, r: 6 }, cracks: true }, 'dig-second': { spec: DIG_SECOND, door: { c: 7, r: 7 }, cracks: true }, 'dig-deep': { spec: DIG_DEEP, door: { c: 7, r: 2 }, stands: DEEP_FALLS.stands } };
 export const isDig = (kind: string): boolean => kind in DIGS;
 /**
  * HE DIGS, AND IT FALLS (7-6; the join with ENG-W6LIGHTS's hall, dugHall.ts): the carving hangs in the hall's first bay, over the sill, and the hall behind it stands
  * whole. When the picture is done its squares are the hall's, and it falls out where he dug.
  */
 export function digHallLayout(_s: Setting, kind = 'dig', seed = 1, material: MaterialId = 'stone'): DirectLayout {
-  const { spec, door, stands } = DIGS[kind], g = new DigGame(spec), L = fallLayout({ door, stands, rock: spec.rows.flatMap((_, y) => (y ? [...Array(g.cols)].flatMap((_q, x) => (g.rock[g.at(x, y)] ? [{ x, y }] : [])) : [])) });
+  const { spec, door, stands, cracks } = DIGS[kind], g = new DigGame(spec), L = fallLayout({ door, stands, cracks, rock: spec.rows.flatMap((_, y) => (y ? [...Array(g.cols)].flatMap((_q, x) => (g.rock[g.at(x, y)] ? [{ x, y }] : [])) : [])) });
   return { ...L, gray: true, spawn: { x: DUG_ROW.x0 - 240, floor: DUG_ROW.y }, beats: L.beats.map((b) => ({ ...b, pictures: [{ x: DUG_ROW.x0 + BAY.w / 2, floor: DUG_ROW.y, kind, seed, material, stands }] })) };
 }
