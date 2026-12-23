@@ -20,7 +20,7 @@ import {
   rudeMoment, stepCamp, stepCloth, stepCupper, stepPourer, stepThirsty, stepTug, THIRST, TUG, tugOut, tugShows, drawerSpan,
   type CampState, type ClothState, type CupperState, type Pourer, type PourerState, type RudeRows, type ThirstyState, type Tug, type TugState,
 } from './w5Rude.ts';
-import { BOUGH, boughPic, drawChina, drawCloth, drawHang, drawHotDrop, drawLeafRun, drawRude, drawTag, drawTailTip, tablePic, TEA, warmRude } from './w5RudeLook.ts';
+import { BOUGH, boughPic, underPic, drawChina, drawCloth, drawHang, drawHotDrop, drawLeafRun, drawRude, drawTag, drawTailTip, tablePic, TEA, warmRude } from './w5RudeLook.ts';
 
 /** what W5Play hands on each frame; `miss`: a room (5-9) takes a set-back itself (ROOM-RESTART rule 5) */
 export type RudeHost = W5Host & { miss?: (why: string) => boolean };
@@ -479,6 +479,8 @@ export class RudePlay {
       const s = this.cloths[i], wd = c.x1 - c.x0;
       const bare = this.pic(i, false);
       // (the wood shows once the cloth is off, and under the hem while he is in it)
+      const under = s.off ? null : (this.pics.get(`u${i}`) ?? underPic(wd));
+      if (under) { this.pics.set(`u${i}`, under); ctx.drawImage(under, c.x0, c.y - CLOTH.up - 8, wd, CLOTH.up + 8); }
       if (bare && s.off) ctx.drawImage(bare, c.x0, c.y - CLOTH.up - 8, wd, CLOTH.up + 8);
       if (s.off) drawRude(ctx, 'clothHeap', c.x0 - 52, c.y + 1);
       const bump = this.under === i && p ? p.x : null;
@@ -504,8 +506,9 @@ export class RudePlay {
         const q = this.pics.get(`p${i}`) ?? boughPic(bw);
         if (q) {
           this.pics.set(`p${i}`, q);
-          // (over a gap nothing holds his bough but silk: two threads up out of sight)
-          if (b.rail) for (const at of [0.16, 0.84]) drawHang(ctx, bx + bw * at, b.perch - 2, Math.max(460, b.perch - (view.y0 ?? 0) + 60));
+          // (nothing holds his bough but silk, up out of sight: two threads over a gap, and over the road one at each end and at every place two logs meet)
+          const seg = Math.max(1, Math.round(bw / 190));
+          for (const at of b.rail ? [0.16, 0.84] : Array.from({ length: seg + 1 }, (_, k) => (k === 0 ? 14 / bw : k === seg ? 1 - 14 / bw : k / seg))) if (bx + bw * at > view.x0 - 20 && bx + bw * at < view.x1 + 20) drawHang(ctx, bx + bw * at, b.perch - 2, Math.max(460, b.perch - (view.y0 ?? 0) + 60));
           ctx.drawImage(q, bx, b.perch - BOUGH.top, bw, BOUGH.h);
         }
       }

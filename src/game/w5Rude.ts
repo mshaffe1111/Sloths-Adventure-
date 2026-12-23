@@ -250,7 +250,7 @@ export interface Thirsty {
 }
 export const THIRST = {
   /** pours it takes: Normal, Easy */
-  need: [3, 1],
+  need: [2, 2],
   /** the pour's middle this close to its middle waters it (px) */
   reach: 36,
   /** its cap over the floor (px) and wide, and how long it takes to stand up (s) */

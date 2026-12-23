@@ -110,6 +110,8 @@ const cupInHand = (out: number) => (ctx: CanvasRenderingContext2D, o: RudeDraw):
 export const TEA_COLORS = { safe: '#e9dc9c', hot: '#ff9a14', safeBead: '#ece2a8', safeEdge: '#a59a58', hotBead: '#f5a01c', hotEdge: '#9a5a08' } as const;
 /** the tea: how far toward him it leaves the spout (px), over how much of its fall it straightens, and its width at the spout and at the floor */
 export const TEA = { bend: 18, over: 80, w0: 15, w1: 7 } as const;
+/** the tea's face in the painted cup at 50 px wide (its foot at 0, 2): covered while the flower's cup is dry */
+const DRY = { x: -4, y: -31, rx: 14, ry: 3.6 } as const;
 /** STAND-INS: each from art already in the game, named; the bottom middle at (0, 0), facing left */
 const STAND_IN: Record<RudeFrame, (ctx: CanvasRenderingContext2D, o: RudeDraw) => boolean> = {
   clothHeap: (c) => drawW5Box(c, 'silkLump', -36, -24, 72, 26),
@@ -179,14 +181,24 @@ const STAND_IN: Record<RudeFrame, (ctx: CanvasRenderingContext2D, o: RudeDraw) =
     return true;
   },
   bell: (c) => drawW5(c, 'bell', 0, 0, 46),
+  // (thirsty: its stem hangs right over and its bud nods by the floor, out of an empty cup; each pour stands it up taller, `h` how many it has had)
   wilted: (c, o) => {
-    const h = 58;
-    drawW5(c, 'orchidClosed', 10, -14, h * 0.62, { rot: 0.85 - (o.h ?? 0) * 0.2 });
-    return drawW5(c, 'teacup', 0, 2, 46);
+    const up = Math.min(1, (o.h ?? 0) / Math.max(1, THIRST.need[0] - 1)), top = 62 + 26 * up, lean = 40 - 26 * up, tip = 26 + 56 * up;
+    const stem = () => { c.beginPath(); c.moveTo(-2, -16); c.bezierCurveTo(-8, -16 - top * 0.6, lean * 0.2, -top - 8, lean * 0.75, -top + 4 - 10 * up); c.quadraticCurveTo(lean * 1.15, -top + 14 - 12 * up, lean * 1.1, -tip); };
+    c.save();
+    c.lineCap = 'round';
+    stem(); c.strokeStyle = '#2f2a1c'; c.lineWidth = 9; c.stroke();
+    stem(); c.strokeStyle = up > 0 ? '#7f9a4c' : '#a08f52'; c.lineWidth = 5.5; c.stroke();
+    c.restore();
+    drawW5(c, 'orchidClosed', lean * 1.1, -tip, 46 + 6 * up, { rot: 2.75 - 2.2 * up });
+    const ok = drawW5(c, 'teacup', 0, 2, 50);
+    // (dry: nothing in the cup but its bare bottom, till the first pour)
+    if (up === 0) { c.fillStyle = '#d9cdbd'; c.beginPath(); c.ellipse(DRY.x, DRY.y, DRY.rx, DRY.ry, 0, 0, Math.PI * 2); c.fill(); c.strokeStyle = 'rgba(96, 74, 62, 0.75)'; c.lineWidth = 1; c.beginPath(); c.moveTo(DRY.x - 7, DRY.y - 1); c.lineTo(DRY.x - 1, DRY.y + 1); c.lineTo(DRY.x + 6, DRY.y - 1); c.stroke(); }
+    return ok;
   },
   bloomUp: (c) => {
     drawW5(c, 'orchidPink', 0, -14, THIRST.w + 8);
-    return drawW5(c, 'teacup', 0, 2, 46);
+    return drawW5(c, 'teacup', 0, 2, 50);
   },
   cup: (c) => drawW5(c, 'teacup2', 0, 0, 34),
 };
@@ -285,20 +297,40 @@ export function tablePic(w: number, cloth: boolean): HTMLCanvasElement | null {
   const c = cv.getContext('2d');
   if (!c) return null;
   c.scale(RES, RES);
-  // STAND-IN (clothMid, clothEndL, clothEndR): the painted long lace tablecloth, stretched to the table, its cloth lined so the lace reads as cloth
+  // STAND-IN (clothMid, clothEndL, clothEndR): the painted long lace tablecloth, stretched to the table, over a hanging cloth: round corners, folds that
+  // fall from the top's edge to a hem in soft points, thin enough low down that the legs behind it show (LOOK-AGAIN, 12-22: it was a square box)
   if (cloth) {
-    const h = CLOTH.up - CLOTH.hem + 6;
+    const h = CLOTH.up - CLOTH.hem + 6, t0 = TOP + 9, foot = TOP + h - 6, n = Math.max(4, Math.round(w / 46)), sw = (w - 20) / n;
     c.save();
     c.beginPath();
-    c.moveTo(6, TOP + 8);
-    c.lineTo(w - 6, TOP + 8);
-    c.lineTo(w - 14, TOP + h - 16);
-    c.lineTo(14, TOP + h - 16);
+    c.moveTo(4, t0);
+    c.lineTo(w - 4, t0);
+    c.quadraticCurveTo(w - 3, foot - 14, w - 10, foot - 5);
+    for (let k = n - 1; k >= 0; k--) c.quadraticCurveTo(10 + (k + 0.5) * sw, foot + 7, 10 + k * sw, foot - 5);
+    c.quadraticCurveTo(3, foot - 14, 4, t0);
     c.closePath();
-    c.fillStyle = '#e9dcea';
-    c.fill();
+    c.clip();
+    const lit = c.createLinearGradient(0, t0, 0, foot);
+    lit.addColorStop(0, 'rgba(236, 224, 238, 0.98)');
+    lit.addColorStop(0.45, 'rgba(228, 212, 232, 0.9)');
+    lit.addColorStop(1, 'rgba(244, 222, 216, 0.68)');
+    c.fillStyle = lit;
+    c.fillRect(0, t0, w, foot - t0 + 8);
+    // (the folds: each a shade on one side and a light on the other, wider as it falls)
+    for (let k = 0; k <= n; k++) {
+      const x = 10 + k * sw;
+      for (const [d, col] of [[-1, 'rgba(112, 84, 128, 0.34)'], [1, 'rgba(255, 250, 252, 0.5)']] as const) {
+        c.beginPath();
+        c.moveTo(x, t0);
+        c.lineTo(x + d * 11, foot + 6);
+        c.lineTo(x, foot + 6);
+        c.closePath();
+        c.fillStyle = col;
+        c.fill();
+      }
+    }
     c.restore();
-    drawW5Box(c, 'doilyLong', 0, TOP - 4, w, h + 4);
+    drawW5Box(c, 'doilyLong', 0, TOP - 4, w, h - 6);
     return cv;
   }
   // STAND-IN (bareMid, bareEndL, bareEndR): Meeca's painted trunk laid on its side for the top, short trunks for the legs
@@ -312,6 +344,34 @@ export function tablePic(w: number, cloth: boolean): HTMLCanvasElement | null {
     drawW5Box(c, 'trunkB', 0, 0, 27, sw + 2);
     c.restore();
   }
+  return cv;
+}
+/** UNDER THE TABLE, `w` long, made once: the shade there and the legs that hold the top, down to the floor; behind Pokey and behind the cloth, so every
+ *  table stands on something and the dark under it is a place to go (LOOK-AGAIN, 12-22) */
+export function underPic(w: number): HTMLCanvasElement | null {
+  if (typeof document === 'undefined' || !w5ArtReady()) return null;
+  const cv = document.createElement('canvas');
+  cv.width = Math.ceil(w * RES);
+  cv.height = Math.ceil((CLOTH.up + TOP) * RES);
+  const c = cv.getContext('2d');
+  if (!c) return null;
+  c.scale(RES, RES);
+  const floor = TOP + CLOTH.up, g = c.createLinearGradient(0, TOP + 10, 0, floor);
+  g.addColorStop(0, 'rgba(34, 18, 40, 0.86)');
+  g.addColorStop(0.8, 'rgba(44, 24, 48, 0.74)');
+  g.addColorStop(1, 'rgba(44, 24, 48, 0.3)');
+  c.fillStyle = g;
+  c.beginPath();
+  c.moveTo(10, TOP + 10);
+  c.lineTo(w - 10, TOP + 10);
+  c.lineTo(w - 18, floor - 6);
+  c.quadraticCurveTo(w - 22, floor, w - 36, floor);
+  c.lineTo(36, floor);
+  c.quadraticCurveTo(22, floor, 18, floor - 6);
+  c.closePath();
+  c.fill();
+  const legs = Math.max(2, Math.round(w / 190) + 1);
+  for (let i = 0; i < legs; i++) drawW5(c, 'trunkShort', 30 + (i * (w - 60)) / (legs - 1), floor, 30);
   return cv;
 }
 /** the butler's bough, `w` long, made once: STAND-IN (boughMid, boughEndL, boughEndR), Meeca's painted trunks laid end to end. Its top is `BOUGH.top` down
