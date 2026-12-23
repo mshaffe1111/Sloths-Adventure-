@@ -4,12 +4,12 @@ Branch `t-eng-w6a`. The water itself (the swim, gray, rings, light on gray): `RE
 All of it below is CHECKED by me unless it says REPORTED (a lane's own word).
 
 ## Worst first
-- **The test link has no room for World 6 yet**: 460 files where 440 is the most (GitHub, on 6-5's branch). The lead has ruled: INLINE_KB 96 to 128, measured, as its own commit after the push.
-- **Straight cuts are left in the earth**: three in 6-4 (`cut-ends-6-4.webp`) and one in 6-5 at x 8,720. ENG-W6TIDE has them.
-- **A flat dark band stands between the painted lake and the gray's line** when Pokey is 200 px or more over the gray, held sideways (DIRECT-65). Mine, not begun.
+- **6-7 is the one level not on this base.** DIRECT-56 cuts it fresh; its third row has not been brought home by a bot yet (ENG-W6CLAW, REPORTED).
+- **Two small ones at one step in 6-4** (`step-6-4.webp`): a sand cut and a sliced stump. ENG-W6CLAW has cured both; they come next.
+- **A flat dark band stands between the painted lake and the gray's line** when Pokey is 200 px or more over the gray, held sideways (DIRECT-65). ENG-LIGHT's far water cures it; I looked at three places. It comes next, its cost on a slow phone measured first.
 - **KNOWN: `artUse.test.ts` is red on every World 6 branch.** Eight World 5 pictures nothing draws any more, from ENG-W5JOIN's a99f7d30b in the base under us. It waits for Matt's word; not mine to touch.
-- **6-7 does not merge** (World 5 lines in `engine.ts` and `stripInkData.ts`). It comes as new files on this base.
-- **The whole test list has not finished on one hash.** 522 files ran on 032a6915d (only artUse red). GitHub runs all of it on this push.
+- **The whole of GitHub's list ran on the fourth push** (run 51416894678): six jobs red, none by World 6's play. Paintcheck in three parts and coveragecheck are World 5's old lists, green on release B's head
+  d9f4d8650; artUse as above; the test link's room, cured since (406 files of 480). The levels themselves are not in this base, so their own reds show on their own branches.
 - **Frame time was read on a machine with no graphics chip.** It can say "no dearer than before", not how a phone feels.
 - **In a level's own ground squares, two or three are still painted in play** (REL-51 has that for all worlds, after release B). The water itself now paints none.
 
@@ -20,10 +20,14 @@ All of it below is CHECKED by me unless it says REPORTED (a lane's own word).
 | second | 5a02e1901 | 3264 of 3264, 102 of 102 | 232 of 234 on 13 toys; the two on 6-73, cured in the third | |
 | third | 9c329d67d | 3264 of 3264, 102 of 102 (run on 769a23259; only drawing files since) | 392 of 396 on every toy; the four on 6-74 | PASS, 6-1 to 6-9, 6-64, 6-70, 6-81, both shapes; worst 5.98 of 7.5 screens, 217 of 400 pictures |
 | fourth | 5b19a9b7d | 3264 of 3264, 102 of 102 | 414 of 414 on every toy, 6-74's wheels among them (run on 2f1d328cc) | PASS, 28 of 28: 6-1 to 6-9, 6-64, 6-70, 6-81, 6-83, 6-90, both shapes (run on 573d1adc6) |
+| on top of it | 816ba906a | 3264 of 3264, 102 of 102 | 414 of 414 on every toy (run on 339733796) | PASS, 36 of 36: 6-1, 6-5, 6-9 and fifteen toys, both shapes |
+
+**On top of the fourth**: after 816ba906a only tests, bots' tools, the test link's packing and this folder changed. Tests: 53 files of 53 on 339733796, 14 of 14 on 816ba906a. Stage build time, run
+alone on 816ba906a: 349 ms, limit 500. Eight of the nine levels merged on it lay and pass the level check, both settings; 6-7 is not cut from it yet. Page for a level: `PUSH-5.md`. Logs: `logs/push5-*`.
 
 **Between those hashes and 5b19a9b7d**: tall roots over gray, the line at the door, the boards' picture names, ENG-W6MUD's rolled lists and tide check (f07b9eb03), ENG-W6CLAW's thin posts (6fa22e17c).
 The bots and the draw check did not run again on them.
-Fourth push's tests: 39 files of 39 green on 2f1d328cc; on 5b19a9b7d 50 files, and all of the list on GitHub (this commit). Logs: `logs/push4-*`.
+Fourth push's tests: 39 files of 39 green on 2f1d328cc; on 5b19a9b7d 50 files (49 green; stageQuality red once on a busy machine, its speed line, green alone), and the whole list on GitHub: run 51416894678, no red of World 6. Logs: `logs/push4-*`.
 Third push's tests: 29 files of 29 green on 9c329d67d. Logs: `logs/push3-*`.
 
 ## What I built since the V
