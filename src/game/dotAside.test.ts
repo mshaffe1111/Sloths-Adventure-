@@ -7,7 +7,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { glideCard, hopPast, newCardGlide, wayCrosses, type KeepBox } from './dotRoomEase.ts';
-import { BUBBLE_TAG_H, besideSpot, cardKeeps, cardOnDanger, cardOnHim, DOT_HALF, dotOnHim, easeAside, fallbackSafeArea, flyLift, hoverSpot, lawRects, nextFootholds, nudgeClear, offHim, placeBubble, pokeyRect, type Rect } from './dotGuidePerch.ts';
+import { BUBBLE_TAG_H, besideSpot, boxOn, cardKeeps, cardOnDanger, cardOnHim, DOT_HALF, dotOnHim, easeAside, fallbackSafeArea, flyLift, hoverSpot, lawRects, nextFootholds, nudgeClear, offHim, placeBubble, pokeyRect, type Rect } from './dotGuidePerch.ts';
 import { layMoons, W5Moon } from './w5Moon.ts';
 import type { Platform } from './types.ts';
 import { emptyGuideView, toScreenX, type GuideView } from './dotGuideView.ts';
@@ -174,6 +174,16 @@ test("a moonflower's head, open or shut, and the lilies before him are kept clea
   assert.ok(cardOnDanger(v, 462, 144, 336, 70), 'where the card was: on the lily and the flower');
   const at = placeBubble(422, 195, 336, 70, fallbackSafeArea(844, 390), [], ['above', 'below', 'left', 'right'], 0, [pokeyRect(v)], 0, pokeyRect(v), lawRects(v, []), [], [], []);
   assert.ok(!cardOnDanger(v, at.x, at.y, 336, 70) && !cardOnHim(v, at.x, at.y, 336, 70) && at.x + 336 < 378 + 60, `${at.x}, ${at.y}`);
+});
+
+test("at the door a card keeps off the door's words too, as wide as they are (3-3 sideways: it lay on the first of them)", () => {
+  // (as the page had it: 844 x 390, zoom 0.722, he at 528, 222, the card at 236..472)
+  const words = 'The glowworms light the way out.', at = { zoom: 0.722, camX: 0, camY: 0, popups: [{ x: 528 / 0.722, y: 222 / 0.722 - 74, text: words }] };
+  const v = view(844, 390, 528 / 0.722, 222 / 0.722, { ...at, door: 555 / 0.722 }), keeps = cardKeeps(v, []);
+  assert.ok(boxOn(keeps, 236, 132, 236, 44), 'where it lay');
+  assert.ok(!boxOn(cardKeeps(view(844, 390, 528 / 0.722, 222 / 0.722, at), []), 236, 132, 236, 44), 'only at the door: a +100 on the way moves no card');
+  const n = nudgeClear(236, 132, 236, 44, keeps, { x0: 16, y0: 90, x1: 828, y1: 374 });
+  assert.ok(n && !boxOn(keeps, n.x, n.y, 236, 44), 'a little aside is enough');
 });
 
 test('DotGuide.tsx runs both: the card is never slid without hopPast, and she is moved aside', () => {

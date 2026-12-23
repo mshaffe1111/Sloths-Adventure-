@@ -507,12 +507,17 @@ export function cardOnHim(v: GuideView, bx: number, by: number, bw: number, bh: 
   return bx < pr.x1 && bx + bw > pr.x0 && by - BUBBLE_TAG_H < pr.y1 && by + bh > pr.y0 - 8;
 }
 
-/** what a card may not lie on or slide over, where it is now: him (as cardOnHim has him), what its line is about, what is live (ENG-W5T) */
+/** what a card may not lie on or slide over, where it is now: him (as cardOnHim has him), what its line is about, what is live, the door's words (ENG-W5T) */
 export function cardKeeps(v: GuideView, out: Rect[]): Rect[] {
   out.length = 0;
   const pr = pokeyRect(v, 4);
   pr.y0 -= 8;
   out.push(pr);
+  // (at the way out, the door's own words over him, as wide as they are written: its line is read once, there)
+  if (v.door !== undefined) for (const q of v.popups) {
+    const x = toScreenX(v, q.x), y = toScreenY(v, q.y), half = Math.max(40, (q.text?.length ?? 0) * 3.9 + 8) * v.zoom;
+    out.push({ x0: x - half, y0: y - 24 * v.zoom, x1: x + half, y1: y + 12 * v.zoom });
+  }
   wantBoxes(v, v.wants, WANT_CLEAR, out);
   return wantBoxes(v, v.dangers, WANT_CLEAR, out);
 }

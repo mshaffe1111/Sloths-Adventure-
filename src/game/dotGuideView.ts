@@ -151,7 +151,7 @@ export interface GuideView {
   /** the moments of play this stage run has had (engine.ts `moments`, e.g. 'cast:punch'): a story line can wait on one */
   moments: readonly string[];
   /** the score pop-ups floating up ("+100 FLOWER!"): Dot keeps off them */
-  popups: readonly GuideThing[];
+  popups: readonly (GuideThing & { /** its words */ text?: string })[];
   /** the want kit (world px boxes): every wanting animal's drawn box, a bodyless one too, and the answer Dot points at while her ring
    *  shows (wantArt.ts wantKeepOuts): her card is about them, so it never covers them (dotGuidePerch.ts dangerRects). Empty elsewhere */
   wants: readonly { x0: number; x1: number; y0: number; y1: number }[];

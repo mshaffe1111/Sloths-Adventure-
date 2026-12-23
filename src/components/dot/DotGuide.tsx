@@ -52,7 +52,6 @@ import {
   KEEP_ROOM,
   nextFootholds,
   nudgeClear,
-  cardOnDanger,
   cardOnWant,
   placeSpeaker,
   wantRects,
@@ -1635,8 +1634,8 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         //  his run) can carry one under it: it is placed again, over the whole safe area, the want boxes in its law)
         const onWant = cardOnWant(v, bx, by, run.bw, run.bh);
         const onHimNow = cardOnHim(v, bx, by, run.bw, run.bh);
-        // (nor on what is live: World 5's butlers walk their boughs, and one walked in under a card already up)
-        const onDanger = cardOnDanger(v, bx, by, run.bw, run.bh);
+        // (nor on what is live: World 5's butlers walk their boughs, and one walked in under a card already up; nor, at the door, on its words)
+        const onKeep = boxOn(keeps, bx, by, run.bw, run.bh, solid);
         // (nor on his next foothold: it gives way before it; put elsewhere for it only when it has been read a while where it is)
         const onFoot = boxOn(keeps, bx, by, run.bw, run.bh) && !boxOn(keeps, bx, by, run.bw, run.bh, solid);
         // (job 10: a card whose want has left the view never moves: it is over, so it ends instead (the moves seen sideways were it being
@@ -1644,14 +1643,14 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         const subjectGone = !!cur.line.about?.length && cur.line.about.every((id) => !(latest.current.engine()?.wantInView(id) ?? true));
         // (twice a second at most only while there is nowhere clear to put it: with a clear place it goes at once, ENG-W5T)
         if (subjectGone && (onWant || onHimNow)) run.queue.clear((l) => l.key === cur.line.key, run.clock, true);
-        else if ((onDanger || onWant || onHimNow || onFoot) && !cardDown.current && (!run.awayStuck || now - run.awayAt > 500)) {
+        else if ((onKeep || onFoot) && !cardDown.current && (!run.awayStuck || now - run.awayAt > 500)) {
           // (it gives way before him a little where that is enough, and is read on; else it is placed again)
           let nb: { x: number; y: number; cost?: number } | null = nudgeClear(bx, by, run.bw, run.bh, keeps, safe);
           if (nb && koCover(nb.x, nb.y) > koCover(bx, by) + 400) nb = null;
           if (nb) {
             run.glide.x = nb.x - gox;
             run.glide.y = nb.y - goy;
-          } else if (onDanger || onWant || onHimNow || run.clock - run.hopAt > HOP_REST_MS) {
+          } else if (onKeep || run.clock - run.hopAt > HOP_REST_MS) {
             run.awayAt = now;
             hardNow(p);
             // (with room round him and what is live: it is not under him again at his next jump)
@@ -1668,7 +1667,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
             } else p.bub = { ...p.bub, ...nb };
           }
           showCard(0);
-        } else if (!onDanger && !onWant && !onHimNow && !onFoot) run.awayStuck = false;
+        } else if (!onKeep && !onFoot) run.awayStuck = false;
         // (put past something again at once, as he runs by one thing after another: it stays out of sight a moment and comes in where it stays)
         if (hopped && !bubOut) bub.animate?.([{ opacity: 0, scale: '.94' }, { opacity: 1, scale: '1' }], { duration: HOP_MS, delay: run.clock - run.hopAt < 900 ? 400 : 0, fill: 'backwards', easing: 'ease-out' });
         if (hopped) run.hopAt = run.clock;
