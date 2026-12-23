@@ -1,6 +1,6 @@
 /**
- * THE DUG CARVING'S PAGE, PLAYED BY A FINGER on the built page in real time, both ways up (ENG-W7DIG): node tools/testlink/digplay.mjs <out dir> [kind: dig-small|dig|dig-seeds|dig-either] [fireflies]
- * One finger (real touch events, never lifted at a corner) steers to the four seeds, or under a stone and aside; stills of each moment, how long each
+ * THE DUG CARVING'S PAGE, PLAYED BY A FINGER on the built page in real time, both ways up (ENG-W7DIG): node tools/testlink/digplay.mjs <out dir> [kind: dig|dig-second] [fireflies]
+ * One finger (real touch events, never lifted at a corner) goes up under a stone, holds it till a beast is close and steps aside; stills of each moment, how long each
  * turn took from the finger to the picture, what was written down, any page error.
  */
 import fs from 'node:fs';
@@ -9,7 +9,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 const { chromium } = createRequire(import.meta.url)('playwright');
-const dist = path.join(path.dirname(fileURLToPath(import.meta.url)), 'dist-toy-dig'), out = process.argv[2], kind = process.argv[3] ?? 'dig-seeds';
+const dist = path.join(path.dirname(fileURLToPath(import.meta.url)), 'dist-toy-dig'), out = process.argv[2], kind = process.argv[3] ?? 'dig';
 fs.mkdirSync(out, { recursive: true });
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg' };
 const srv = http.createServer((q, r) => { const f = path.join(dist, decodeURIComponent(q.url.split('?')[0]).replace(/^\/$/, '/index.html')); if (!f.startsWith(dist) || !fs.existsSync(f)) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'content-type': TYPES[path.extname(f)] ?? 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
@@ -40,7 +40,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([na
     await page.waitForTimeout(150);
     await shot('0-switch');
     if (process.argv[4] === 'fireflies') { await page.getByText('Fireflies').tap(); await page.waitForTimeout(400); await page.tap('.ft-chip'); }
-    await page.locator('.ft-pick > button').nth(['dig-small', 'dig', 'dig-seeds', 'dig-either'].indexOf(kind)).tap();
+    await page.locator('.ft-pick > button').nth(['dig', 'dig-second', 'dig-deep'].indexOf(kind)).tap();
     await page.waitForTimeout(500);
     await slide(60, 0, 8);
     await until((q) => q.x > 385);
@@ -50,9 +50,9 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([na
     await shot('2-going-in');
     await until((q) => q.phase === 'play');
     await shot('3-in');
-    if (kind === 'dig-small') { await to(3, 0); await to(3, 3); await page.waitForTimeout(300); await shot('4-small'); await to(3, 6); await to(2, 6); await shot('5-small-a-room'); await lift(); await page.waitForTimeout(450); const had = await S(); await cdp.send('Emulation.setDeviceMetricsOverride', { width: height, height: width, deviceScaleFactor: 2, mobile: true }); await page.waitForTimeout(350); const now = await S(); { const { data } = await cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: 86 }); fs.writeFileSync(path.join(out, `dig-turned-from-${name}.jpg`), Buffer.from(data, 'base64')); } await cdp.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 2, mobile: true }); await page.waitForTimeout(250); console.log(`${name}: turned while he digs: ${now.g.x === had.g.x && now.g.y === had.g.y && now.phase === 'play' ? 'he stands where he stood, the picture goes on' : (bad++, `CHANGED ${JSON.stringify([had.g.x, had.g.y, now.g.x, now.g.y, now.phase])}`)}`); for (const [x, y] of [[3, 6], [3, 7], [5, 7], [5, 6], [6, 6], [5, 6], [4, 6], [4, 4]]) await to(x, y); await lift();
+    const near = (g) => Math.min(99, ...g.at.filter((b) => b.state === 'walk').map((b) => Math.hypot(b.x - g.x, b.y - g.y)));
+    if (kind === 'dig') { await to(3, 0); await to(3, 3); await shot('4-small'); await to(3, 6); await shot('5-small-a-room'); await lift(); await page.waitForTimeout(300); const had = await S(); await cdp.send('Emulation.setDeviceMetricsOverride', { width: height, height: width, deviceScaleFactor: 2, mobile: true }); await page.waitForTimeout(350); const now = await S(); { const { data } = await cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: 86 }); fs.writeFileSync(path.join(out, `dig-turned-from-${name}.jpg`), Buffer.from(data, 'base64')); } await cdp.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 2, mobile: true }); await page.waitForTimeout(250); console.log(`${name}: turned while he digs: ${now.g.x === had.g.x && now.g.y === had.g.y && now.phase === 'play' ? 'he stands where he stood, the picture goes on' : (bad++, `CHANGED ${JSON.stringify([had.g.x, had.g.y, now.g.x, now.g.y, now.phase])}`)}`); for (const [x, y] of [[3, 7], [5, 7], [5, 6], [4, 6], [4, 4]]) await to(x, y); await lift();
       // (he holds the stone up till one is close, and steps out on the side they do not come from; then the next stone, till both are gone)
-      const near = (g) => Math.min(99, ...g.at.filter((b) => b.state === 'walk').map((b) => Math.hypot(b.x - g.x, b.y - g.y)));
       let first = true;
       for (const end = Date.now() + 60000; Date.now() < end;) {
         const { g, phase } = await S();
@@ -70,20 +70,21 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([na
       if (q.phase === 'hold') await shot('8-small-the-face-wakes'); else if (!q.g?.done) throw new Error('the first picture not done in a minute');
     }
     else {
-    await go('right', (q) => q.g.x >= 3.2, 5);
-    await shot('4-under-the-first-stone');
-    await to(5, 1);
-    await page.waitForTimeout(700);
-    await shot('5-it-has-fallen');
-    for (let k = 0; k < 40; k++) { const { g } = await S(); if (!g || g.done) break; const s = g.seeds.filter((q) => !q.got).sort((a, b) => Math.hypot(a.x - g.x, a.y - g.y) - Math.hypot(b.x - g.x, b.y - g.y))[0]; if (!s) break; if (g.state !== 'in') { await lift(); await page.waitForTimeout(150); continue; } await to(s.x, s.y); if (k === 1) await shot('6-digging'); }
+      // (SCOUT-W7's road: the lone one first; then the pair, brought out and under the one stone together; then round to the face)
+      const hold = async (n, side) => { await lift(); await until((q) => near(q.g) < 2.3, 8); await shot(n); await slide(...V[side]); await page.waitForTimeout(260); };
+      for (const p of [[3, 0], [3, 6], [2, 6], [2, 4]]) await to(...p);
+      await hold('4-second-the-lone-one', 'left'); await to(1, 4); await to(1, 0); await to(4, 0); await to(4, 7); await to(5, 7); await to(5, 5);
+      await hold('5-second-the-pair', 'right'); await to(6, 5); await lift(); await until((q) => q.g.stones.every((t) => t.state !== 'wobble'), 3); await page.waitForTimeout(250); await shot('6-second-both');
+      await to(6, 0); await to(4, 0); await to(4, 7); await to(7, 7); await lift();
+      const q = await until((v) => !v.g || v.g.done, 6);
+      await page.waitForTimeout(150);
+      await shot('7-second-the-face');
+      console.log(`${name}: the second picture by a finger: sent off by a stone ${q.g?.sent}, rubbed out ${q.g?.rubs}, done ${q.g?.done}`);
     }
-    if (kind === 'dig-seeds' || kind === 'dig-either') {
-      await until((q) => q.phase === 'hold' || q.phase === null, 20);
-      await shot('7-done');
-      await until((q) => q.phase === null && q.stone === 'wobble');
-      await lift();
+    {
+      await until((q) => q.phase === null && q.stone === 'wobble', 6);
       await until((q) => q.stone === 'down');
-      await shot('8-the-real-stone');
+      await shot('9-the-real-stone');
       const kb = page.keyboard;
       await kb.down('ArrowRight');
       await until((q) => q.x > 660); await kb.down('ArrowUp'); await page.waitForTimeout(250); await kb.up('ArrowUp'); await page.waitForTimeout(60); await kb.down('ArrowUp'); await page.waitForTimeout(250); await kb.up('ArrowUp');
@@ -91,8 +92,8 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([na
       await page.waitForTimeout(100); await kb.down('ArrowUp'); await page.waitForTimeout(280); await kb.up('ArrowUp'); await page.waitForTimeout(40); await kb.down('ArrowUp'); await page.waitForTimeout(280); await kb.up('ArrowUp');
       await until((q) => q.again, 10); await kb.up('ArrowRight');
       const kept = await page.evaluate(() => JSON.parse(localStorage.getItem('dig-toy-plays') ?? '[]'));
-      console.log(`${name}: played to the way out; written down:\n    ${(kept.at(-1)?.lines ?? ['NONE']).join('\n    ')}`);
-    } else await lift();
+      console.log(`${name}: to the way out; written down:\n    ${(kept.at(-1)?.lines ?? ['NONE']).join('\n    ')}`);
+    }
     turns.sort((a, b) => a - b);
     console.log(`${name}: ${turns.length} turns by a finger that never lifted; from the bend's start till he goes that way: middle ${turns[turns.length >> 1]} ms, slowest ${turns.at(-1)} ms`);
   } catch (e) { bad++; console.log(`${name}: FAIL ${e.message.slice(0, 900)}`); await shot('fail').catch(() => {}); }

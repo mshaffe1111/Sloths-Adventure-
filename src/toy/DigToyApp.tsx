@@ -18,7 +18,7 @@ import type { PictureRun } from '../game/pictures/pictureRun.ts';
 import type { MaterialId } from '../game/pictures/materials.ts';
 import type { DigGame } from '../game/pictures/dig.ts';
 
-const PICS = [['dig-small', 'The first: two sleepers'], ['dig', 'The second: till the beasts are gone'], ['dig-seeds', 'The second: till he has the seeds'], ['dig-either', 'The second: either']] as const;
+const PICS = [['dig', 'Dig 1: two sleepers'], ['dig-second', 'Dig 2: two in one room'], ['dig-deep', 'Dig 3: the lock']] as const;
 const LOOKS = [['stone', 'Stone'], ['fireflies', 'Fireflies']] as const;
 interface Kept { when: string; end: string; sound: boolean; lines: string[] }
 interface Inside { pieces: Array<{ kind: string }>; gameTime: number }

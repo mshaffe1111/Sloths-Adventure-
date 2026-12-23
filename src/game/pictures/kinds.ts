@@ -2,7 +2,7 @@
  *  its layout (here) in a MATERIAL (materials.ts), both named by the row. A new old-style game is one file of rules, one drawing and one line here; the frame (pictureRun.ts) is not touched for it. */
 import { sound } from '../audio.ts';
 import type { PictureGame, PictureKind, Way } from './picture.ts';
-import { DIG_BIG, DIG_SMALL, DigGame, type DigEvent, type DigSpec } from './dig.ts';
+import { DIG_DEEP, DIG_FIRST, DIG_SECOND, DigGame, type DigEvent, type DigSpec } from './dig.ts';
 import type { Material } from './materials.ts';
 import { drawDig } from './digArt.ts';
 
@@ -24,5 +24,5 @@ class DigPicture implements PictureGame<DigEvent> {
 const dig = (id: string, spec: DigSpec): PictureKind => ({ id, make: (seed) => new DigPicture(spec, seed) });
 
 export const PICTURE_KINDS: Readonly<Record<string, PictureKind>> = Object.fromEntries([
-  dig('dig-small', DIG_SMALL), dig('dig', DIG_BIG), dig('dig-seeds', { ...DIG_BIG, end: 'seeds' }), dig('dig-either', { ...DIG_BIG, end: 'either' }),
+  dig('dig', DIG_FIRST), dig('dig-second', DIG_SECOND), dig('dig-deep', DIG_DEEP),
 ].map((k) => [k.id, k]));

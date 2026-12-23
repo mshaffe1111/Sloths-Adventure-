@@ -11,7 +11,7 @@ export const DIG_TOY = '7-81';
 const F = 1000;
 export const DIG_ROW = { width: 1600, height: 1400, spawn: 200, floor: F, wall: 420, stone: 780, hang: 330, ledge: 850, rise: 280, exit: 1380 } as const;
 
-export function digToyLayout(_s: Setting, kind = 'dig-small', seed = 1, material: MaterialId = 'stone'): DirectLayout {
+export function digToyLayout(_s: Setting, kind = 'dig', seed = 1, material: MaterialId = 'stone'): DirectLayout {
   const T = DIG_ROW;
   return {
     width: T.width, height: T.height, spawn: { x: T.spawn, floor: F }, exit: { x: T.exit, floor: F - T.rise }, gray: true,
