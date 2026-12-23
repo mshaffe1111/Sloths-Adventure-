@@ -15,7 +15,7 @@ import { threadFixtureLevel } from '../game/threadFixtureStage.ts';
 import { sound } from '../game/audio.ts';
 
 /** a toy: its stage's id, what it has to choose from, how each is laid, and the one line he is told until `gone` says he has seen it */
-export interface Toy { id: string; ways: ReadonlyArray<readonly [string, string]>; lay(way: string, setting: 'normal' | 'easy', seed: number): DirectLayout; line: string; gone(pieces: ReadonlyArray<{ kind: string }>): boolean }
+export interface Toy { id: string; ways: ReadonlyArray<readonly [string, string]>; lay(way: string, setting: 'normal' | 'easy', seed: number): DirectLayout; line: string; gone(pieces: ReadonlyArray<{ kind: string }>): boolean; /** the line only while he is here (unset: from the start) */ here?(x: number, way: string): boolean }
 
 export function ToyPage({ toy }: { toy: Toy }) {
   const canvas = React.useRef<HTMLCanvasElement>(null);
@@ -27,6 +27,7 @@ export function ToyPage({ toy }: { toy: Toy }) {
   const [open, setOpen] = React.useState(false);
   const [done, setDone] = React.useState(false);
   const [told, setTold] = React.useState(true);
+  const [here, setHere] = React.useState(!toy.here);
   const [muted, setMuted] = React.useState(sound.isMuted);
 
   const start = React.useCallback(() => {
@@ -48,7 +49,7 @@ export function ToyPage({ toy }: { toy: Toy }) {
     start();
     // (the line goes the moment the picture opens: nothing lies over it)
     let raf = 0;
-    const look = () => { raf = requestAnimationFrame(look); const f = (engine.current as unknown as { pieces: Array<{ kind: string }> } | null)?.pieces; if (f && toy.gone(f)) setTold(false); };
+    const look = () => { raf = requestAnimationFrame(look); const f = (engine.current as unknown as { pieces: Array<{ kind: string }> } | null)?.pieces; if (f && toy.gone(f)) setTold(false); if (toy.here && f) setHere(toy.here((engine.current as unknown as { player: { x: number } }).player.x, kind.current)); };
     look();
     (window as unknown as { __toy?: unknown }).__toy = { engine: () => engine.current };
     return () => { cancelAnimationFrame(raf); engine.current?.stop(); };
@@ -59,7 +60,7 @@ export function ToyPage({ toy }: { toy: Toy }) {
       <canvas ref={canvas} className="ft-canvas" />
       {!done && <ControlSwitch inputEngine={input} world={7} />}
       <button type="button" className="ft-chip" aria-label="Switch" aria-expanded={open} onClick={() => setOpen(!open)}>•••</button>
-      {told && !done && !open && <p className="ft-line">{toy.line}</p>}
+      {told && here && !done && !open && <p className="ft-line">{toy.line}</p>}
       {open && (
         <div className="ft-pick" role="dialog" aria-label="The toy">
           {toy.ways.map(([k, name]) => <button type="button" key={k} className={kind.current === k ? 'on' : ''} onClick={() => { kind.current = k; start(); }}>{name}</button>)}

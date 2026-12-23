@@ -6,9 +6,11 @@ import { ToyPage, type Toy } from './ToyPage.tsx';
 
 const TOY: Toy = {
   id: CHAIR_WALL_TOY,
-  ways: [['climb', 'The first climb'], ['down', 'And down again'], ['last', 'The last climb: ten']],
+  ways: [['road', 'The whole road'], ['climb', 'The first climb'], ['down', 'And down again'], ['last', 'The last climb: ten']],
   lay: (way, setting, seed) => chairWallLayout(setting, way as ChairToy, undefined, seed),
   line: 'Stand still at the carving.',
+  // (on the road only at the first one: DIRECT-54)
+  here: (x, way) => way !== 'road' || Math.abs(x - 900) < 190,
   // (the moment the picture opens, or the chairs wake however it was filled: nothing lies over either)
   gone: (pieces) => { const f = pieces.find((q) => q.kind === 'picture') as unknown as PicturePiece | undefined, c = pieces.find((q) => q.kind === 'chairWall') as unknown as ChairWallPiece | undefined; return !!f?.run || !!f?.walls.some((w) => w.done) || !!c?.walls.some((w) => w.run.phase !== 'shut'); },
 };

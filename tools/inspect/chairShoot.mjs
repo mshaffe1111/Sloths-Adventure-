@@ -1,7 +1,7 @@
 /**
  * THE WALL OF CHAIRS PLAYED ON THE REAL PAGE, one step at a time, both ways up (ENG-W6LIGHTS): TOY=wall npx vite -c tools/testlink/vite.testlink.config.ts --port 5212, then
- *   node tools/inspect/chairShoot.mjs <out dir> [climb|down|last] [order, as 42608] [easy]      DPR=1|2  PORT=5212  EVERY=n (a still every n steps once the carving is done; 9)
- * The hand is chairHand.ts, by the page's own input. Stills of the court, the carving, the eyes, the stair and the climb; any page error, or a hand that does not get there, fails it.
+ *   node tools/inspect/chairShoot.mjs <out dir> [climb|down] [order, as 42608] [easy]      DPR=1|2  PORT=5212  EVERY=n (a still every n steps once the carving is done; 9)
+ * (The road, and the last climb that asks: roadShoot.mjs.) The hand is chairHand.ts, by the page's own input. Stills of the court, the carving, the eyes, the stair and the climb; any page error, or a hand that does not get there, fails it.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -21,7 +21,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390], ['lowest', 782
     const up = () => page.waitForFunction(() => window.__toy?.engine?.()?.player?.grounded, null, { timeout: 180000 });
     await up();
     if (easy) { await page.tap('.ft-chip'); await page.getByText('Normal').tap(); await up(); }
-    if (what !== 'climb') { await page.tap('.ft-chip'); await page.locator('.ft-pick > button').nth(['climb', 'down', 'last'].indexOf(what)).tap(); await up(); }
+    { await page.tap('.ft-chip'); await page.locator('.ft-pick > button').nth(['road', 'climb', 'down'].indexOf(what)).tap(); await up(); }
     await page.waitForTimeout(400);
     await page.evaluate(async () => {
       const m = await import('/tools/inspect/chairHand.ts'), e = window.__toy.engine(), i = e.input, of = (k) => e.pieces.find((q) => q.kind === k);
@@ -48,12 +48,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390], ['lowest', 782
     };
     await carve(1, 560, [...order].map(Number));
     const run = async (steps, say) => { for (let f = 0; f < steps; f += every) { await page.evaluate((k) => { for (let i = 0; i < k; i++) window.__s.step(); }, Math.min(every, steps - f)); await shot(say); } };
-    if (what === 'last') {
-      // (the water carving is ENG-W7DIG's hand's, crossHand.ts; here its five are sat down by the script, for the wall's sake: said, not played)
-      await page.evaluate(() => { const s = window.__s; for (let f = 0; f < 60 && s.pic.run; f++) s.step(); s.walk(900); for (let f = 0; f < 90 && !s.pic.run?.full; f++) s.step(); const g = s.pic.run.game.game; for (const x of [2, 6, 0, 4, 8]) g.squares.push({ x, y: 0 }); g.done = true; });
-      await shot('carving-2-sat-by-the-script');
-    }
-    await run(what === 'last' ? 210 : 130, 'eyes');
+    await run(130, 'eyes');
     const climb = async (k, ids) => {
       for (const i of ids) {
         const ok = await page.evaluate(([k, i]) => {
@@ -61,7 +56,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390], ['lowest', 782
           if (s.p.grounded && !w.laid.seats.includes(s.e.standingOnId) && w.laid.row.way !== 'down') s.walk(to.x + (s.p.x < to.x ? -46 : 46));
           const h = new s.m.Hop(to); for (let f = 0; f < 150; f++) if (s.hop(h, q.id)) return true; return s.p.y <= q.y + 1 && w.laid.row.way !== 'down';
         }, [k, i]);
-        // (stood there a moment: how tall he is (40 px or more, the lead), and are the called chair and the ones before it (going down, the next two) whole in the picture, clear of the hearts: the next two under their row, Easy's third beside them)
+        // (stood there a moment: how tall he is (40 px or more, the lead), and are the called chair and the ones before it (going down, the next two) whole in the picture, clear of the hearts)
         const v = await page.evaluate(([k, i, band]) => {
           const s = window.__s, w = s.wall.walls[k], r = w.laid.row, down = r.way === 'down', c = s.e.camera;
           for (let f = 0; f < 14; f++) s.step();
@@ -70,7 +65,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390], ['lowest', 782
           const at = s.p.grounded ? w.laid.seats.indexOf(s.e.standingOnId) : -1;
           if (at < 0) return null;
           const z = s.e.zoom, top = c.y + band / z, cut = [];
-          for (let j = 1; j <= (down ? 2 : w.run.ahead); j++) { const q = w.seats[at + (down ? -j : j)]; if (!q || (!down && Math.floor((at + j) / 5) !== Math.floor(at / 5))) continue; if (q.x < c.x || q.x + 84 > c.x + c.viewportWidth || q.y - 70 < c.y + 4 / z || (q.y - 70 < top && (j <= 2 || q.x < c.x + 200 / z || q.x + 84 > c.x + c.viewportWidth - 200 / z)) || q.y + 16 > c.y + c.viewportHeight) cut.push(at + (down ? -j : j) + 1); }
+          for (let j = 1; j <= 2; j++) { const q = w.seats[at + (down ? -j : j)]; if (!q || (!down && Math.floor((at + j) / 5) !== Math.floor(at / 5))) continue; if (q.x < c.x || q.x + 84 > c.x + c.viewportWidth || q.y - 70 < top || q.y + 16 > c.y + c.viewportHeight) cut.push(at + (down ? -j : j) + 1); }
           return { zoom: +z.toFixed(3), tall: Math.round(89 * z), cut, late, first };
         }, [k, i, height > width ? 140 : 112]);
         if (v) { views.push(v); if (v.late) console.log(`${name}: on chair ${i + 1} the view is still coming in: ${v.first} px, ${v.tall} px ${(v.late / 30).toFixed(2)} s later`); if (v.cut.length || v.tall < 40) { bad++; console.log(`${name}: on chair ${i + 1}: he is ${v.tall} px tall; not whole in the picture: chair ${v.cut.join(', ') || 'none'}`); } }
@@ -78,18 +73,6 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390], ['lowest', 782
         if (!ok) throw new Error(`wall ${k}: not on chair ${i + 1}`);
       }
     };
-    if (what === 'last') {
-      await climb(0, [0, 1, 2, 3, 4]);
-      await page.evaluate(() => { const s = window.__s, r = s.wall.walls[0].laid.row, h = new s.m.Hop({ x: r.x + 125, y: r.floor - 480 }); for (let f = 0; f < 90 && !s.hop(h); f++); });
-      await run(12, 'sill');
-      await climb(0, [5, 6, 7, 8, 9]);
-      await page.evaluate(() => { const s = window.__s, r = s.wall.walls[0].laid.row, h = new s.m.Hop({ x: r.x + 290, y: r.floor - 960 }); for (let f = 0; f < 90 && !s.hop(h); f++); });
-      await shot('top');
-      console.log(`${name}: last ${order}${easy ? ' easy' : ''}: done, ${n} stills${least()}`);
-      if (errors.length) { bad++; console.log(name, errors); }
-      await ctx.close();
-      return;
-    }
     await climb(0, [0, 1, 2, 3, 4]);
     await page.evaluate(() => { const s = window.__s, r = s.wall.walls[0].laid.row, h = new s.m.Hop({ x: r.x + 290, y: r.floor - 480 }); for (let f = 0; f < 90 && !s.hop(h); f++); });
     await shot('terrace');

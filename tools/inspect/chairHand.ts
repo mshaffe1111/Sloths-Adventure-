@@ -36,8 +36,55 @@ export class Hop {
     if (this.to.y > p.y + 10 && p.grounded) return near ? (this.off > 0 ? { right: true } : { left: true }) : go;
     if (u === 0) return { ...go, press: true, jump: true };
     if (this.blind) { this.wide ??= Math.abs(dx) > 150; if (!p.grounded && !this.second && this.wide && p.vy > -40) { this.second = true; return { ...go, press: true, jump: true }; } return { ...go, jump: p.vy < 0 }; }
-    if (!p.grounded && !this.second && p.vy > -40 && (up > 4 || Math.abs(dx) > (up < -10 ? 150 : 90))) { this.second = true; return { ...go, press: true, jump: true }; }
+    if (!p.grounded && !this.second && p.vy > -40 && (up > 4 || Math.abs(dx) > (up < -10 ? 150 : 70))) { this.second = true; return { ...go, press: true, jump: true }; }
     if (p.grounded && u % 20 === 19) { this.second = false; return { ...go, press: true, jump: true }; }
     return { ...go, jump: p.vy < 0 };
+  }
+}
+
+/** what the hand for a wall that asks needs of it (pieces/chairWallPiece.ts) */
+interface AskWall { laid: { row: { x: number; floor: number; beyond?: { x: number; y: number } }; seats: number[]; guest: number }; run: { got: number[]; ask: { at: number; other: number } | null }; seats: Array<{ x: number; y: number; width: number; broken?: boolean }>; guest?: { x: number; y: number; width: number; broken?: boolean } }
+/**
+ * A HAND FOR THE WALL THAT ASKS (chairWall.ts 'asks'): from the ground to the eleventh and the ledge behind it, by what is out. `knows` the chance it knows who was next; wrong once, it has learned
+ * (`learns`). `react` steps it looks, each time. Counts how often it was wrong, and the longest from a fall till it stood at its question again (steps)
+ */
+export class AskHand {
+  /** what it took for the wrong one: chairs it chose, not ones it came by */
+  wrong = 0; misses = 0; back = 0; private goal = ''; private hop: Hop | null = null; private readonly known = new Set<number>(); private fell = -1; private at = -1; private t = 0; private asked = '';
+  private take = 'right'; private seed: number;
+  constructor(private readonly w: AskWall, private readonly react = 0, private readonly knows = 1, private readonly learns = true, seed = 1) { this.seed = seed; }
+  private rnd() { this.seed = (this.seed * 48271) % 2147483647; return this.seed / 2147483647; }
+  done(p: { grounded: boolean; y: number }): boolean { return p.grounded && p.y < this.w.laid.row.beyond!.y - 20; }
+  pad(p: { x: number; y: number; vx: number; vy: number; grounded: boolean }, on: number): HopPad {
+    const { w } = this, r = w.laid.row, b = r.beyond!, sillY = r.floor - 480; this.t++;
+    if (!p.grounded) return this.hop?.pad(p) ?? {};
+    const i = w.laid.seats.indexOf(on), wrong = on === w.laid.guest;
+    // (come by it on its way to the right one: on)
+    if (wrong && this.take === 'right' && this.hop) return this.hop.pad(p);
+    if (wrong && this.goal !== 'wrong') { this.wrong++; if (this.learns) this.known.add(this.at); this.goal = 'wrong'; this.asked = ''; this.hop = null; }
+    if (wrong) return {};
+    const place = i >= 0 ? `${i}` : p.y > r.floor - 4 ? 'ground' : Math.abs(p.y - sillY) < 4 ? 'sill' : Math.abs(p.y - b.y) < 4 ? 'eleventh' : 'top';
+    if (i >= 0 && i === this.at - 1 && this.fell >= 0) { this.back = Math.max(this.back, this.t - this.fell); this.fell = -1; }
+    if ((place === 'ground' || place === 'sill') && this.at > 0 && this.fell < 0 && this.goal === 'wrong') this.fell = this.t;
+    let to: { x: number; y: number } | null = null; const mid = (q: { x: number; y: number; width: number }) => ({ x: q.x + q.width / 2, y: q.y });
+    const flight = i >= 0 ? Math.floor(i / 5) : -1, next = i + 1;
+    if (place === 'ground' || place === 'sill') {
+      const k = place === 'ground' ? 0 : 5, q = w.seats[k]; if (!q.broken) to = mid(q);
+      // (it goes under it first)
+      if (to && Math.abs(to.x - p.x) > 75) { this.goal = ''; this.hop = null; return to.x > p.x ? { right: true } : { left: true }; }
+    } else if (place === 'eleventh') to = { x: b.x + 190, y: b.y - 40 };
+    else if (place === 'top') return {};
+    else if (i === 4) to = { x: r.x + 125, y: sillY };
+    else if (i === 9) to = b;
+    else if (next % 5 < w.run.got[flight]) { if (!w.seats[next].broken) to = mid(w.seats[next]); }
+    else if (next % 5 === 4) { if (!w.seats[next].broken) to = mid(w.seats[next]); }
+    else if (w.run.ask?.at === next && w.guest && !w.guest.broken && !w.seats[next].broken) {
+      // (one choice each time it is asked)
+      const key = `${next}`; if (this.asked !== key || this.goal !== place) { this.asked = key; this.take = this.known.has(next) || this.rnd() < this.knows ? 'right' : 'other'; }
+      this.at = next; to = this.take === 'right' ? mid(w.seats[next]) : mid(w.guest);
+    }
+    if (place !== this.goal || (this.hop && this.hop.t > 90)) { if (this.hop && place === this.goal) this.misses++; this.goal = place; this.hop = to && new Hop(to, this.react); }
+    if (!this.hop && to) this.hop = new Hop(to, this.react);
+    return this.hop?.pad(p) ?? {};
   }
 }

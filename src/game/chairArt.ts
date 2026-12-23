@@ -2,7 +2,7 @@
  * chairArt — the look of a wall of chairs and of a chair alone (chairWall.ts, ENG-W6LIGHTS): NAMED STAND-INS, code-drawn in gray, till their paint. The wall is a block of cut stones, each
  * animal's own stone among them with its face asleep on it; out, the chair stands from the wall: its back with the face, and a pale seat under it, which is what he stands on.
  */
-import { CHAIR, ledgeUp, rowsUp, type ChairWallRow, type Seat } from './chairWall.ts';
+import { CHAIR, ledgeUp, rowsUp, type ChairWallRow, type FallenChair, type FallenChairRow, type Seat } from './chairWall.ts';
 import { drawAnimal, FROM_THE_SIDE, type AnimalInk } from './animalArt.ts';
 
 const G = { stone: '#a3a3ab', stone2: '#989aa1', joint: '#7c7c85', edge: '#55555c', back: '#c3c3ca', seat: '#efeee6', seatEdge: '#3a3a41', creeper: '#6d7a6c' } as const;
@@ -30,8 +30,8 @@ export function drawWall(ctx: CanvasRenderingContext2D, r: ChairWallRow) {
 }
 
 /** a chair, its seat's middle at x, its seat's top at y; `k` how far it is out, `eyes` how open, `him` whom it looks at, `s` how its head leans out beside him; `foot`: a chair alone, on a column
- *  that stands on the ground there */
-export function drawChair(ctx: CanvasRenderingContext2D, x: number, y: number, animal: number, k: number, eyes: number, him: { x: number; y: number }, s: Pick<Seat, 'lean' | 'side'>, shake = 0, foot?: number) {
+ *  that stands on the ground there; `animal` null: a plain back, and nobody on it */
+export function drawChair(ctx: CanvasRenderingContext2D, x: number, y: number, animal: number | null, k: number, eyes: number, him: { x: number; y: number }, s: Pick<Seat, 'lean' | 'side'>, shake = 0, foot?: number) {
   const B = CHAIR.back, alone = foot !== undefined, z = alone ? Math.max(0.05, k) : 0.72 + 0.28 * k, w = B.w * z, h = B.h * z, X = x + shake * 1.5;
   // (where its head is: on the chair's back; he stands before it, and it comes out beside him, tilted, to look up at him)
   const e = s.lean * s.lean * (3 - 2 * s.lean), hx = X + (him.x + s.side * CHAIR.peep - X) * e, hy = y - h / 2 - 1 - 10 * e, dx = him.x - hx, dy = him.y - 74 - hy, far = Math.max(1, Math.hypot(dx, dy)), look = { open: eyes, x: dx / far, y: dy / far };
@@ -41,6 +41,7 @@ export function drawChair(ctx: CanvasRenderingContext2D, x: number, y: number, a
     ctx.fillStyle = G.joint; for (let q = y + CHAIR.lip + 46; q < foot - 10; q += 60) ctx.fillRect(x - 22, q, 44, 3);
   }
   if (k <= 0 && !alone) {
+    if (animal === null) return;
     // (in: its own stone, the face asleep in it, or awake and waiting)
     drawAnimal(ctx, animal, x, y - CHAIR.row / 2, 44, eyes > 0.02 ? AWAKE : ASLEEP, look);
     return;
@@ -48,7 +49,8 @@ export function drawChair(ctx: CanvasRenderingContext2D, x: number, y: number, a
   ctx.globalAlpha = alone ? k : 1;
   ctx.fillStyle = G.seatEdge; ctx.beginPath(); ctx.roundRect(X - w / 2 - 3, y - h - 3, w + 6, h + 6, [16, 16, 4, 4]); ctx.fill();
   ctx.fillStyle = G.back; ctx.beginPath(); ctx.roundRect(X - w / 2, y - h, w, h, [14, 14, 2, 2]); ctx.fill();
-  if (e > 0.01) {
+  if (animal === null) { ctx.strokeStyle = G.joint; ctx.lineWidth = 3; ctx.beginPath(); ctx.roundRect(X - w / 2 + 9, y - h + 9, w - 18, h - 16, 8); ctx.stroke(); }
+  else if (e > 0.01) {
     // (its neck, from the chair's back to where its head is)
     ctx.strokeStyle = AWAKE.fur; ctx.lineWidth = 20; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(X, y - 20); ctx.lineTo(hx, hy + 6); ctx.stroke();
     ctx.save(); ctx.translate(hx, hy); ctx.rotate(s.side * 0.22 * e);
@@ -60,6 +62,28 @@ export function drawChair(ctx: CanvasRenderingContext2D, x: number, y: number, a
   ctx.fillStyle = G.seatEdge; ctx.fillRect(X - sw / 2, y, sw, CHAIR.lip);
   ctx.fillStyle = G.seat; ctx.fillRect(X - sw / 2 + 3, y + 2, sw - 6, CHAIR.lip - 6);
   ctx.globalAlpha = 1;
+}
+/** the right one waves at him: a paw beside its chair's back */
+export function drawWave(ctx: CanvasRenderingContext2D, x: number, y: number, k: number, t: number) {
+  const a = -0.5 + 0.55 * Math.sin(t * 11), z = 0.72 + 0.28 * k, X = x + 28 * z, Y = y - (k > 0 ? 34 : 24);
+  ctx.save(); ctx.translate(X, Y); ctx.rotate(a); ctx.strokeStyle = AWAKE.fur; ctx.lineWidth = 11; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(9, -26); ctx.stroke();
+  ctx.fillStyle = AWAKE.pale; ctx.beginPath(); ctx.arc(11, -33, 9, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+}
+/** the wrong one sighs: a little cloud goes out before its nose, as its chair goes in */
+export function drawSigh(ctx: CanvasRenderingContext2D, x: number, y: number, k: number) {
+  const u = 1 - k; ctx.fillStyle = '#e9e8e0'; ctx.globalAlpha = 0.85 * (1 - u * 0.7);
+  for (const [dx, dy, r] of [[-6, -20, 6], [-18 - 14 * u, -23 - 6 * u, 8], [-34 - 26 * u, -30 - 14 * u, 10]]) { ctx.beginPath(); ctx.arc(x + dx, y + dy, r * (0.7 + 0.5 * u), 0, Math.PI * 2); ctx.fill(); }
+  ctx.globalAlpha = 1;
+}
+/** a chair on four legs of its own: on its back, all flat and its face asleep; then up it gets, a little too far and back, and looks at him */
+export function drawFallenChair(ctx: CanvasRenderingContext2D, r: FallenChairRow, s: FallenChair, him: { x: number; y: number }) {
+  const F = CHAIR.fallen, u = s.mode === 'up' ? 1 : s.mode === 'gets' ? Math.min(1, s.t / F.up) : 0, e = u * u * (3 - 2 * u), flat = F.h / (F.seat + CHAIR.back.h), tall = flat + (1 - flat) * e + Math.sin(Math.PI * u) * 0.12, x = r.x + (s.x - r.x) * (s.mode === 'gets' || s.mode === 'up' ? e : 0), push = s.mode === 'lies' && s.push > 0 ? Math.sin(s.push * 60) * 1.5 : 0;
+  ctx.save(); ctx.translate(x + push, r.floor); ctx.scale(1, tall);
+  ctx.fillStyle = G.seatEdge; for (const d of [-32, 24]) ctx.fillRect(d, -F.seat + 8, 9, F.seat - 8);
+  drawChair(ctx, 0, -F.seat, r.animal, 1, s.seat.blink > 0 ? 0 : s.seat.eyes, { x: him.x - x, y: him.y - r.floor }, s.seat);
+  ctx.restore();
+  // (its grunt)
+  if (s.mode === 'gets' && u > 0.15) { ctx.strokeStyle = G.edge; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.beginPath(); for (const a of [-0.6, 0, 0.6]) { ctx.moveTo(x + Math.sin(a) * 50, r.floor - 100 * tall - Math.cos(a) * 16); ctx.lineTo(x + Math.sin(a) * 64, r.floor - 100 * tall - Math.cos(a) * 32); } ctx.stroke(); }
 }
 /** a ledge at a wall, in a gray toy, as pieces/grayPiece.ts draws its floors */
 export function drawLedge(ctx: CanvasRenderingContext2D, q: { x: number; y: number; width: number; height: number }) {

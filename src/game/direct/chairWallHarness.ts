@@ -3,31 +3,53 @@
  * world's list. A toy HARNESS (generalitycheck.ts exempts *Harness.ts): it names its id. DIRECT-54's beats 3 to 5 in gray blocks: the court with the first carving and its wall beside it; five
  * chairs, five animals, his order; they wake one by one, a petal shakes loose under each, and he climbs them to the terrace, 480 up. Then one chair alone over a gap, and the way out.
  *   'climb'  that                'down'  the same five down again after the gap, last one in, first one down; each goes a breath after he treads
- *   'last'   both carvings, then ten chairs up two flights and a sill, each calling the next but one
+ *   'last'   both carvings, then ten chairs up two flights, a sill right across between them, asking each time who sat down next; and from the tenth on to the eleventh, that nobody sits on
+ *   'road'   7-3 as one road, all of it (DIRECT-54, reference/qa-reports/DIRECT-73/ONE-ROAD.md: every x and y is from there)
  */
 import type { DirectLayout, Floor, Setting } from './lay.ts';
 import { CHAIR, ledgeUp, type ChairMode, type ChairWallRow } from '../chairWall.ts';
 
 export const CHAIR_WALL_TOY = '7-85';
-export type ChairToy = 'climb' | 'down' | 'last';
+export type ChairToy = 'climb' | 'down' | 'last' | 'road';
 export const CHAIR_WALL_WORDS = { name: 'Whose Chairs These Are', description: 'He sat them down. Now he climbs them.' } as const;
 const F = 1400, W = CHAIR.cols * CHAIR.col;
 export const COURT = { floor: F, spawn: 200, carving: 560, second: 260, wall: 720, terrace: F - ledgeUp(1), gap: 200 } as const;
 const slab = (x0: number, x1: number, y: number, thin?: number): Floor => ({ x0, x1, y, style: 'moss_stone', ...(thin ? { thin } : {}) });
+
+/** the last wall at x, all that goes with it: the sill right across and on under the eleventh, the eleventh, the ledge with the door */
+const x9 = (x: number) => ({ eleventh: { x: x + 375, y: F - 960 }, door: F - 1000, floors: [slab(x, x + 460, F - ledgeUp(1), 24), slab(x + 505, x + 980, F - 1000, 40)] });
 
 export function chairWallLayout(s: Setting, what: ChairToy = 'climb', mode?: ChairMode, seed = 1): DirectLayout {
   const T = COURT, easy = s === 'easy', first = easy ? 'cross-easy' : 'cross', water = easy ? 'cross-water-easy' : 'cross-water', edge = T.wall + W - 66, T1 = 1160;
   const one = { x: T.carving, floor: F, kind: first, id: 'first', seed, keeps: true as const }, wall: ChairWallRow = { x: T.wall, floor: F, from: ['first'], mode: mode ?? 'stays', shows: true };
   if (what === 'last') {
     // (both carvings on the court, the wall ten high beside the second)
-    const x = 1060, sill = F - ledgeUp(1), top = F - ledgeUp(2), width = 2300;
+    const x = 1060, width = 2300;
     return {
-      width, height: 1800, spawn: { x: T.spawn, floor: F }, exit: { x: x + W + 460, floor: top }, gray: true,
+      width, height: 1800, spawn: { x: T.spawn, floor: F }, exit: { x: x + 640, floor: x9(x).door }, gray: true,
       beats: [{
         name: 'the last climb', x0: 0, x1: width, flags: [{ x: 380, floor: F }],
-        floors: [slab(0, width, F), slab(x + 60, x + 190, sill, 24), slab(x + W - 66, x + W + 700, top, 40)],
+        floors: [slab(0, width, F), ...x9(x).floors],
         pictures: [one, { x: 900, floor: F, kind: water, id: 'second', seed, keeps: true }],
-        chairWalls: [{ x, floor: F, from: ['first', 'second'], mode: mode ?? 'calls', shows: true }],
+        chairWalls: [{ x, floor: F, from: ['first', 'second'], mode: mode ?? 'asks', shows: true, beyond: x9(x).eleventh }], loneChairs: [{ ...x9(x).eleventh, animal: null }],
+      }],
+    };
+  }
+  if (what === 'road') {
+    const T0 = T.terrace, x = 2920;
+    return {
+      width: 4000, height: 1800, spawn: { x: T.spawn, floor: F }, exit: { x: 3560, floor: x9(x).door }, gray: true,
+      beats: [{
+        name: 'one road', x0: 0, x1: 4000, flags: [{ x: 740, floor: F }, { x: 2600, floor: F }],
+        floors: [slab(0, 4000, F), slab(1244, 1600, T0, 40), slab(1800, 2100, T0, 40), slab(2455, 2545, F - 38, 16), ...x9(x).floors],
+        fallenChairs: [{ x: 480, floor: F, animal: 9 }],
+        pictures: [{ ...one, x: 900 }, { x: 2760, floor: F, kind: water, id: 'second', seed, keeps: true }],
+        chairWalls: [
+          { x: 1060, floor: F, from: ['first'], mode: 'stays', shows: true },
+          { x: 2120, floor: F, from: ['first'], mode: 'goes', way: 'down' },
+          { x, floor: F, from: ['first', 'second'], mode: mode ?? 'asks', shows: true, beyond: x9(x).eleventh },
+        ],
+        loneChairs: [{ x: 1700, y: T0, animal: 5 }, { ...x9(x).eleventh, animal: null }],
       }],
     };
   }
@@ -44,4 +66,4 @@ export function chairWallLayout(s: Setting, what: ChairToy = 'climb', mode?: Cha
     }],
   };
 }
-export const chairWallToyLayout = (s: Setting): DirectLayout => chairWallLayout(s);
+export const chairWallToyLayout = (s: Setting): DirectLayout => chairWallLayout(s, 'road');
