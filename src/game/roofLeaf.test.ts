@@ -406,6 +406,15 @@ test('the lunch bell after noon: everybody who pulled takes one step back, away 
   }));
 });
 
+test('the dark under the shut roof is the leaves\' to set, never the full dark: a wide gap in it needs no light of its own; in any other dark one still does', () => {
+  setDifficulty('normal');
+  const L = roofToyLayout('normal'), dug = (leaves: boolean): DirectLayout => ({ ...L, beats: L.beats.map((b) => ({ ...b, floors: b.floors!.map((f) => ({ ...f })), ...(leaves ? {} : { roofLeaves: undefined, inDark: undefined, says: undefined, water: b.water!.map((w) => ({ ...w, petals: undefined })) }) })) });
+  const gap = (M: DirectLayout) => { const f = M.beats[0].floors![0], g = { ...f }; f.x1 = f.x0 + 300; g.x0 = f.x1 + 150; M.beats[0].floors!.splice(1, 0, g); return M; };
+  const said = (M: DirectLayout) => validateStage(layDirect(threadFixtureLevel(ROOF_TOY), M, 'normal')).errors.filter((e) => /no light on it/.test(e));
+  assert.deepEqual(said(gap(dug(true))), []);
+  assert.ok(said(gap(dug(false))).length > 0, 'the rule itself stands');
+});
+
 test('it draws with no gradient, filter or clip in a frame, and few pictures; every picture paints; the live game has none of it', () => {
   const real = document.createElement, never = new Set(['createLinearGradient', 'createRadialGradient', 'createPattern', 'clip', 'getImageData', 'putImageData']);
   const canvas = (): HTMLCanvasElement => { const c = { width: 0, height: 0 } as Record<string, unknown>; const g: object = new Proxy({}, { get: (_t, k) => (k === 'createImageData' ? (w: number, h: number) => ({ data: new Uint8ClampedArray(w * h * 4) }) : () => ({ addColorStop: () => {} })), set: () => true }); c.getContext = () => g; return c as unknown as HTMLCanvasElement; };

@@ -1880,6 +1880,8 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`);
   }
   // [/ENG-W6MUD]
+  // (ENG-W6LEAF: under the shut roof the leaves set how dark it is, never the full dark (MANGROVE_DARK): every gap reads, as in a night of the fireflies')
+  if (roofs.length || inDark.length) for (const z of zones) if (z.kind === 'dark') z.night = true;
   if (roofs.length || inDark.length) { const bad = roofFaults(roofs, inDark, water, platforms, setting === 'easy'); if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`); } // (ENG-W6LEAF)
   // (the patience spots: their pads, bridges and hidden ledges laid as platforms, then checked against the floors; patienceFaults)
   const patience = patienceRows.length ? layPatience(config.id, patienceRows, platforms, () => pid++, L, config.worldIndex, L.beats.flatMap((b) => (b.finds ?? []).map((f) => f.id))) : [];

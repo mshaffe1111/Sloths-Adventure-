@@ -9,7 +9,7 @@ import type { VeilLight } from '../lightField.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { Vine } from '../types.ts';
 import { MANGROVE_DARK } from '../mangroveDark.ts';
-import { drawCanopy, drawNoon, drawRoof, drawRoofVine, drawShade, drawStays, drawTail, drawTie, drawWarmth, stampLean, stampRoof, stampWho, warmRoof } from '../roofLeafArt.ts';
+import { drawCanopy, drawDeep, drawNoon, drawRoof, drawRoofVine, drawShade, drawStays, drawTail, drawTie, drawWarmth, stampLean, stampRoof, stampWho, warmRoof } from '../roofLeafArt.ts';
 import { goesAt, HAUL_ROOM, holds, holdsFor, jerk, leafBack, leafLight, leafNew, leafStep, PULL, pullAt, ROOF, ROOF_MOMENTS, sunk, tug, type InDark, type LeafNow, type RoofLeaf, type Who } from '../roofLeaf.ts';
 import { LIGHT } from '../waterLight.ts';
 import { BELL_RANG } from '../lunchBell.ts';
@@ -25,7 +25,7 @@ const STAYS = { shakes: 1.7, again: 7 };
 export class RoofLeafPiece implements StagePiece {
   readonly kind = 'roofLeaf';
   readonly ownDark = true;
-  readonly layers: readonly PieceLayer[] = ['world', 'front', 'glow'];
+  readonly layers: readonly PieceLayer[] = ['under', 'world', 'front', 'glow'];
   readonly leaves: readonly RoofLeaf[];
   readonly sits: readonly InDark[];
   readonly now: LeafNow[];
@@ -47,6 +47,8 @@ export class RoofLeafPiece implements StagePiece {
   private back = 0;
   private shook = 99;
   private shown = false;
+  /** the water each one's light falls on */
+  private readonly pools: ReadonlyArray<{ x0: number; x1: number; y: number; bed: number } | undefined>;
   private readonly wood: number[];
   private readonly roof: ReadonlyArray<{ a: number; b: number; y: number }>;
   /** the level's own lines, to be taken down when he has done what they say */
@@ -61,6 +63,7 @@ export class RoofLeafPiece implements StagePiece {
     this.easy = host.easy;
     this.now = this.leaves.map(leafNew);
     this.vines = this.leaves.map((r) => stage.vines.find((v) => v.id === r.vineId)!);
+    this.pools = this.leaves.map((r) => stage.openWater?.find((w) => r.light.x > w.x0 && r.light.x < w.x1));
     this.lit = this.sits.map(() => 0);
     this.litAt = this.sits.map(() => -9);
     warmRoof([...this.sits.map((s) => s.who), ...this.leaves.flatMap((r) => r.pull ?? [])], this.leaves.some((r) => r.pull), this.leaves.some((r) => r.kind === 'shut'));
@@ -197,6 +200,8 @@ export class RoofLeafPiece implements StagePiece {
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = host.view, x0 = v.x - 20, x1 = v.x + v.w / v.zoom + 20, y0 = v.y - 20, y1 = v.y + v.h / v.zoom + 20, t = host.t, g = ctx.globalAlpha;
     const seen = (x: number, w: number, top: number, foot: number) => x + w > x0 && x - w < x1 && foot > y0 && top < y1;
+    // (noon's warmth lies on what is behind the ground, never on the earth, on him or on anybody: the earth stays brown)
+    if (layer === 'under') { if (this.warm > 0.01) drawWarmth(ctx, v.x - 40, v.y - 40, v.w + 80, v.h + 80, this.warm); return; }
     if (layer === 'world') {
       // (noon: the whole roof draws up out of the way)
       const lift = LIFT * this.warm * this.warm * (3 - 2 * this.warm);
@@ -204,6 +209,8 @@ export class RoofLeafPiece implements StagePiece {
       for (const q of this.roof) if (q.b > x0 && q.a < x1 && q.y - lift + 34 > y0) drawCanopy(ctx, Math.max(q.a, x0 - 20), Math.min(q.b, x1 + 20), q.y - lift, y0 - 20);
       this.leaves.forEach((r, i) => {
         const s = this.now[i], stays = r.kind === 'shut', k = s.k + jerk(s) + (stays ? this.rattle(t) * 0.018 : 0), top = r.vine.top - (stays ? 0 : lift), jog = stays ? this.rattle(t) * 4 : 0;
+        // (the dark still under the one that stays shut: behind its leaves and its vine)
+        if (stays && this.warm > 0.01 && seen(r.light.x, r.light.r + 150, top, r.waterY + 40)) drawShade(ctx, r.light.x, top - 40, r.light.r + 150, r.waterY + 40, this.warm);
         if (stays && seen(r.light.x, 400, y0, top + 70)) drawStays(ctx, r.light.x + jog, top, y0);
         if (seen(r.light.x, 330, top - 110, top + 300)) drawRoof(ctx, r.light.x + jog, top, r.vine.x + jog, k, t, stays ? 0 : this.warm);
         // (A VINE IS ATTACHED: up through the leaves and out of the picture, however wide the view; the leaf's own stalk is wound round it)
@@ -231,9 +238,8 @@ export class RoofLeafPiece implements StagePiece {
         ctx.globalAlpha = g;
         this.drawCrowd(ctx, i, t);
       });
-      if (this.warm > 0.01) drawWarmth(ctx, v.x - 40, v.y - 40, v.w / v.zoom + 80, v.h / v.zoom + 80, this.warm);
-      // (and the dark that is still under the one that stays shut)
-      if (this.warm > 0.01) for (const r of this.leaves) if (r.kind === 'shut' && seen(r.light.x, r.light.r + 150, r.vine.top, r.waterY + 60)) drawShade(ctx, r.light.x, r.vine.top, r.light.r + 150, r.waterY + 60, this.warm);
+      // (the water under the one that stays shut: the darkest there is)
+      if (this.warm > 0.01) this.leaves.forEach((r, i) => { const w = this.pools[i]; if (r.kind === 'shut' && w && seen((w.x0 + w.x1) / 2, (w.x1 - w.x0) / 2, w.y, w.bed)) drawDeep(ctx, w.x0, w.x1, w.y + 2, w.bed, this.warm); });
       return;
     }
     // (over the dark: their eyes, slow and sleepy, never a scare; and Flicker's own glow)
