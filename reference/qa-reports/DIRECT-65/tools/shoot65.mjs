@@ -1,6 +1,6 @@
 /** stills of 6-5 on the real page: node shoot65.mjs <out> <port> <upright|sideways> [scene,scene]  (a dev server already on the port) */
 import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module';
-const { chromium } = createRequire('/tmp/claude-0/s/181047257057/scratchpad/build/')('playwright');
+const { chromium } = createRequire('/home/user/Sloths-Adventure-/')('playwright');
 const [out, port, orient, only] = process.argv.slice(2), SEA = 1600, E = 13240, z = E + 2100, sleep = (ms) => new Promise((r) => setTimeout(r, ms)); fs.mkdirSync(out, { recursive: true });
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] }), errors = [];
 const ctx = await browser.newContext({ viewport: orient === 'upright' ? { width: 390, height: 844 } : { width: 844, height: 390 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
