@@ -1,0 +1,19 @@
+import '../src/game/headlessDom.ts';
+import { RealPlay } from '../src/game/realPlay.ts';
+import { mudOpen } from '../src/game/softMud.ts';
+const S = new RealPlay('6-4', 1), e = S.e as any; S.useRealInput(); const B = 1560;
+for (const id of ['first', 'stern', 'root', 'crab', 'high', 'low']) for (const p of S.platforms as any[]) if (p.mud === id || p.mudId === id) p.broken = true;
+const mud = e.pieces.find((q: any) => q.kind === 'mud'); for (const q of mud.now) if (q.row.id !== 'sea') { q.left = 0; q.plat.broken = true; }
+e.moments.push(mudOpen('sea')); S.stand(15000, B - 247); for (let i = 0; i < 240; i++) S.frame({}); S.safe = true;
+const all = (e.collectibles ?? S.stage.collectibles) as any[], home = all.filter((c) => c.type === 'flower' && !c.collected && c.y < B - 240 || false), miss: string[] = []; let ok = 0;
+for (const c of home) { let got = false; const up = B - c.y;
+  for (const dx of [160, 260, 380]) for (const d of [0, 1, 2, 3]) { if (got) break; c.collected = false;
+    // (where he starts: at the top when the petal is high, at its own height when it lies deep)
+    const y0 = up > 620 ? B - 700 : c.y + 20; S.fly(c.x + dx, y0, 0, 0, 0); e.hurtUntil = 0;
+    for (let i = 0; i < 90 && !got; i++) { const p = S.p, above = p.y - 40 > c.y + 12, near = Math.abs(p.x - c.x) < 60 + d * 45; S.frame({ left: p.x > c.x - 30, jump: up > 740 ? near && above && i % 12 < 6 : above && i % 20 < 8, down: !above && p.y - 40 < c.y - 30 } as any); got = c.collected; } }
+  // (a second way: from a floor under it, a hop straight up or from either side; a third: swimming straight at it)
+  const tops = [...S.platforms as any[]].filter((f) => f.type === 'solid' && !f.broken && f.y > c.y - 10 && f.y - c.y < 260 && f.x - 170 < c.x && f.x + f.width + 170 > c.x).sort((a, b) => a.y - b.y);
+  for (const f of tops) for (const at of [c.x, c.x - 70, c.x + 70, c.x + 130, c.x - 130]) for (const two of [0, 9, 14]) { if (got || at < f.x + 8 || at > f.x + f.width - 8) continue; c.collected = false; S.stand(at, f.y); for (let i = 0; i < 60 && !got; i++) { S.frame({ left: S.p.x > c.x + 6, right: S.p.x < c.x - 6, jump: i < 8 || (two > 0 && i >= two + 2 && i < two + 9) } as any); got = c.collected; } }
+  if (c.y > B - 740) for (const [dx, dy] of [[90, 0], [-90, 0], [130, 60], [-130, 60], [90, -60], [-90, -60], [40, 90], [40, -90]]) { if (got) break; c.collected = false; S.fly(c.x + dx, c.y + 40 + dy, 0, 0, 0); for (let i = 0; i < 70 && !got; i++) { const p = S.p; S.frame({ left: p.x > c.x + 6, right: p.x < c.x - 6, jump: p.y - 40 > c.y + 14 && i % 10 < 5, down: p.y - 40 < c.y - 14 } as any); got = c.collected; } }
+  if (got) ok++; else miss.push(`${Math.round(c.x)},up ${Math.round(up)}`); }
+console.log('tried', home.length, 'taken', ok, 'not:', miss.join(' | '));
