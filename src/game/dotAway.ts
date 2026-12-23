@@ -16,10 +16,10 @@ type Marks = { dotAway?: true; dotFar?: readonly DotFar[] };
 export const dotOffBy = (st: Marks, x: number): boolean => !!st.dotAway || !!st.dotFar?.some((q) => x >= q.x0 && x <= q.x1);
 /** is she away from him here: by the story, or by the level's own word? */
 export const dotAwayAt = (at: { worldIndex: number; miniIndex: number }, st: Marks, x: number): boolean => !dotPresent(at.worldIndex, at.miniIndex) || dotOffBy(st, x);
-/** and in the Library, between levels: by where he stands in the story, the first open level he has not cleared (App.tsx: where Continue goes), never one he
- *  plays again. The whole story cleared, she is back for good */
-export function dotAwayInStory(levels: ReadonlyArray<{ worldIndex: number; miniIndex: number; unlocked: boolean; completed: boolean }>): boolean {
-  const at = levels.find((l) => l.unlocked && !l.completed);
+/** and in the Library, between levels: by where he stands in the story, the level after the last one he cleared. Never the first one he has not cleared: a save
+ *  from before a level was added to an earlier world has that one open still. Never one he plays again. The whole story cleared, she is back for good */
+export function dotAwayInStory(levels: ReadonlyArray<{ worldIndex: number; miniIndex: number; completed: boolean }>): boolean {
+  const at = levels[levels.reduce((last, l, i) => (l.completed ? i : last), -1) + 1];
   return !!at && !dotPresent(at.worldIndex, at.miniIndex);
 }
 /** what is wrong with a level's far stretches, and with a line of hers in one, in words */

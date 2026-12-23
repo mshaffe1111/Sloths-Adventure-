@@ -39,9 +39,13 @@ test('every find with words of hers: away, the thing and its card and not one wo
   }
 });
 test('in the Library it goes by where he stands in the story: away from 6-6 on, back at 8-1, and back for good once all is cleared', () => {
-  const all = generateAllLevels().filter((l) => /^\d+-\d+$/.test(l.id)), upTo = (id: string) => { const n = all.findIndex((l) => l.id === id); assert.ok(n >= 0, id); return all.map((l, i) => ({ ...l, unlocked: i <= n, completed: i < n })); };
+  const all = generateAllLevels(), upTo = (id: string) => { const n = all.findIndex((l) => l.id === id); assert.ok(n >= 0, id); return all.map((l, i) => ({ ...l, unlocked: i <= n, completed: i < n })); };
   for (const [id, away] of [['1-1', false], ['6-5', false], ['6-6', true], ['7-1', true], ['7-6', true], ['7-10', true], ['8-1', false], ['9-3', false]] as const) assert.equal(dotAwayInStory(upTo(id)), away, `he stands at ${id}`);
   assert.equal(dotAwayInStory(all.map((l) => ({ ...l, unlocked: true, completed: true }))), false, 'the end of it all');
+  // (a save from before a level was added to an earlier world: it is open and not cleared yet, and he is still where he was)
+  const added = all.filter((l) => !/^\d+-\d+$/.test(l.id)).map((l) => l.id); assert.ok(added.length, 'the game has levels added to a world');
+  const old = (id: string) => upTo(id).map((l) => (added.includes(l.id) ? { ...l, completed: false } : l));
+  for (const [id, away] of [['6-5', false], ['6-6', true], ['7-10', true], ['8-1', false]] as const) assert.equal(dotAwayInStory(old(id)), away, `an old save, he stands at ${id}`);
 });
 test('her asides after a fall, at a fern and along the way: none where the level says she is away; a line of somebody else\'s still comes', () => {
   let hers = 0, others = 0;
