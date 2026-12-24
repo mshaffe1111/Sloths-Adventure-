@@ -33,9 +33,9 @@ The numbers are in `headRoll.ts` (HEAD). A bad row throws in words (`headFaults`
 `git fetch reference/qa-reports/ENG-W7HEAD/w7heads2.bundle local-w7head` (ef166d2f149801808815345a57474488bda295b2, on version 2 of World 7's one base; it holds the sentries' last commit too). Pictures: `two-heads-sideways.webp`, `two-heads-upright.webp`, gray.
 
 **Worst first**
-- **Nobody has played it by finger yet,** and there is no toy page for it yet. The hands below are programs I made up; how a real child takes to it is not known.
+- **No person has played it yet.** Programs have, and a script with real touches on the built page (both ways up). How a real child takes to it is not known.
 - **I cannot hear.** The two snores (one low, one higher with a whistle) and the rumble in threes are written, not listened to.
-- **Most hands lose the second one at the wall** (my floor 6, floor 7 of the level) and come to the landing with only one: 33 of 40 ordinary hands, 24 of 40 children. That is what the landing is for, and all of them fetch it, up the vines; but whoever finds it a chore will find it so there.
+- *(Most hands lost the second one at the first wall in the first version, ef166d2f1. That is cured: see NOBODY IS LEFT FOR GOOD below.)*
 - **The painted heads (ART-W6) are not in yet;** these are my gray ones.
 - Both beds and the face are gray and code-drawn, and nobody has been asked to paint them.
 
@@ -67,7 +67,7 @@ So near-and-far STAYS: it is the easier one, not the harder, because whoever sen
 | Put back at a flag: both sleep on his floor; a shut landing is whole again | CHECKED |
 | **2,000 random hands,** 20 s each, put back now and then: both heads can always still be brought down | CHECKED, 2,000 of 2,000 (`npx tsx tools/inspect/headsPlay.ts --hands 1-2000`) |
 | 23 tests; 25 planted faults, all red | CHECKED |
-| Lock and draw check | running as this is written |
+| Lock (3264 of 3264) and draw check (7-41, 7-42, 7-94, 7-95) on e1648f017 | CHECKED, clean |
 
 **To lay two:** on the head's row `second: { k, at }`, `homes`, `hollow`; on a floor `roll`, `land: { beds: [round, three-cornered], rest, eyes }`. Moments: `heads:heard`, `heads:wrong`, `heads:met`, `heads:one` (three seconds on a landing with only one), `heads:missed` (the face has yawned twice), `heads:open:<n>`. For the bodies: `HeadPiece.takeHead(n)`; to draw one: `drawHead(g, x, y, turn, open, look, press, oh, n)` in `headArt.ts`.
 
@@ -86,4 +86,6 @@ Asked for: ordinary 50 %, sure 90 %, child 33 %, fetching under 8 s. The longest
 **Four rules, all shown, none told:** 1. Where its friend sleeps the head he rides stops and LOOKS at him for a breath; a lean now is for THIS floor. No lean: on its way. 2. One BEHIND him goes after him by the open ends; only one that runs AHEAD can meet a wall. 3. One he leaves asleep wakes when he is a floor below, comes to the edge right over him, stands there with its eyes open and calls. On a landing it does not come down by itself: he hops off, climbs the one vine, hops on, and it goes. 4. A floor may say how near its closed end stands (`shut: 90 to 180`): at 100 px whoever comes down lands against the sleeper, and that is a bump.
 
 **What I would watch:** whether it is now too easy to keep them both. The walls still ask, but forgetting costs 5 s, not 45. And again: no child has played it, and I cannot hear the call.
-CHECKED: 25 tests, 2,000 of 2,000 random hands, pictures both ways up. NOT yet run on this commit: lock, draw check (both were clean on 49907b3ca: 3264 of 3264, PASS), planted faults for the new rules.
+CHECKED: 25 tests, 2,000 of 2,000 random hands, pictures both ways up. Lock 3264 of 3264 and draw check PASS on e1648f017. 11 planted faults for the new rules, all red.
+
+**Newest: 8025c2c77ceba5889d8705c179538e165b69dfb4.** No round window before he has come to the heads; sideways it keeps out of the corners where the buttons are; once both heads are taken the view is no longer this piece's. The face counted again with the new rules, Normal, 40 hands: sure 0, ordinary 0.8, child 2.5 yawns. By real touch on the built page (`tools/testlink/headsplay.mjs`), Normal, upright and sideways: both down in 55 s, CHECKED.
