@@ -1,7 +1,7 @@
 /** What a stone says without a word (stoneVoice.ts; ENG-W5T): when, how low, and that each sound is there. How it sounds is for ears. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { LAUGH, laughBeat, STONE_SAYS, stoneSaid } from './stoneVoice.ts';
+import { LAUGH, laughBeat, maySay, STONE_SAYS, stoneSaid } from './stoneVoice.ts';
 import { VOICES } from './voiceData.ts';
 
 test('his laugh: six beats on the game\'s own clock, each once, slow; the first four loud while the hall shakes, then away', () => {
@@ -17,5 +17,10 @@ test('every sound asks for a take he has; he is low, the small ones high and sof
   const all = Object.values(STONE_SAYS).flat().concat([0, 1, 2, 3, 4, 5].flatMap((n) => stoneSaid('ha', n)));
   for (const q of all) assert.ok(q.take < VOICES.golem.takes && q.at < 0.6);
   assert.ok(STONE_SAYS.wakes.every((q) => q.semis < 0));
-  for (const k of ['no', 'stirs', 'home'] as const) assert.ok(STONE_SAYS[k].every((q) => q.semis > 5 && q.db <= -2), k);
+  for (const k of ['no', 'stirs', 'home'] as const) assert.ok(STONE_SAYS[k].every((q) => q.semis > 5 && q.db <= stoneSaid('ha', 0)[0].db - 6), k);
+});
+test('nobody speaks into another\'s word: a grumble, and the waking right on it is not said; the going home after it is; the giant is never cut', () => {
+  const at = new Map([['no', 10]] as const);
+  assert.deepEqual([maySay('stirs', 10.03, at), maySay('home', 11.8, at), maySay('no', 10.5, at), maySay('no', 10.61, at), maySay('stirs', 10.41, at)], [false, true, false, true, true]);
+  assert.ok(maySay('ha', 10.01, at) && maySay('wakes', 10.01, at));
 });
