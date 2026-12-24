@@ -17,6 +17,7 @@ import { lit, swimsTo } from './swimsTo.ts';
 import { swimView } from './openWater.ts';
 import { neighbourView } from './neighbours.ts';
 import { driftView } from './basketRow.ts';
+import { climbView } from './climbView.ts';
 
 const plat = (id: number, x: number, y: number, width: number, height = 26): Platform => ({ id, x, y, width, height, type: 'solid' });
 const flower = (id: number, x: number, y: number): Collectible => ({ id, type: 'flower', x, y, collected: false, bobPhase: 0 });
@@ -84,9 +85,9 @@ test('a petal over a moss run he comes onto is his; one out of his reach above i
  * swum like clear water, there and no wider (SCOUT-W6, 6-9; asked at Normal's narrower light on both settings).
  */
 function outOfReach(st: GeneratedStage, glide: boolean): Collectible[] {
-  // (as the level check walks it, by the same three views: clear water is a floor at its top, and its bed none, openWater.ts swimView; the animals' backs that carry him are
+  // (as the level check walks it, by the same views: a climbing stone is a ledge at each of its places and a nose throws him, climbView.ts; clear water is a floor at its top, and its bed none, openWater.ts swimView; the animals' backs that carry him are
   //  floors, neighbours.ts; so is the raft that drifts, basketRow.ts)
-  const seen = (q: GeneratedStage) => swimView(neighbourView(driftView(q)));
+  const seen = (q: GeneratedStage) => swimView(neighbourView(driftView(climbView(q))));
   const world = (q: GeneratedStage) => ({ platforms: seen(q).platforms, vines: q.vines, ropes: seen(q).ropes, claws: q.clawRoots, waterY: q.waterY, glide, moss: q.moss });
   const met = mudDug(st), out = stageAt(met, () => false);
   // (under gray nothing is his, however near its bed: it puts him back before he is down)

@@ -18,8 +18,8 @@ export const FALL_PRICES: readonly FallPrice[] = ['heart', 'rest', 'life'];
 /** a stage's prices, as laid (direct/lay.ts): every drop's, and a beat's own over x0..x1 */
 export interface FallPrices { all: FallPrice; at?: Array<{ x0: number; x1: number; price: FallPrice }> }
 
-/** a world's own price for its hand-made levels' drops, by its number (world data): World 5's, from the lead's bar of 12-22 */
-export const WORLD_FALL: Readonly<Record<number, FallPrice>> = { 5: 'heart' };
+/** a world's own price for its hand-made levels' drops, by its number (world data): World 5's, from the lead's bar of 12-22; World 7's the same (three of its levels said it themselves) */
+export const WORLD_FALL: Readonly<Record<number, FallPrice>> = { 5: 'heart', 7: 'heart' };
 
 /**
  * PUT-BACKS AT ONE PIECE BEFORE DOT SAYS ITS MOVE (the help ladder's first rung, helpRung.ts; reference/specs/help.md §4), by what the world's
