@@ -34,7 +34,7 @@ def _(o):
 @part('stream', 0, 0, 200, 50)
 def _(o):
     # (the channel's own water seen from above; it meets itself left to right)
-    q = asset('props/w10-water.webp')[250:378, :512]; q = np.concatenate([q, q, q], 1); l = np.clip((lum(q) - .18) / .22, 0, 1); l = l * .55 + .16; e = cv2.resize(green(l), (600 * S, 50 * S), interpolation=cv2.INTER_AREA if 0 else cv2.INTER_CUBIC); o.rgb[:] = np.clip(e[:, 200 * S:400 * S], 0, 255); o.a[:] = 1
+    A = asset('props/w10-water.webp')[250:378]; q = A[:, :512].copy(); u = smooth(0, 90, np.arange(90))[None, :, None]; q[:, :90] = A[:, 512:602] * (1 - u) + q[:, :90] * u; q = np.concatenate([q, q, q], 1); l = np.clip((lum(q) - .18) / .22, 0, 1); l = l * .55 + .16; e = cv2.resize(green(l), (600 * S, 50 * S), interpolation=cv2.INTER_AREA if 0 else cv2.INTER_CUBIC); o.rgb[:] = np.clip(e[:, 200 * S:400 * S], 0, 255); o.a[:] = 1
 @part('crest', -32, -9, 64, 18)
 def _(o):
     # (a little torn wave that leans the way the row runs, to the right)
