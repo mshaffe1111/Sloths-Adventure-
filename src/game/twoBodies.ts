@@ -42,7 +42,7 @@ export const TWO = {
   rolls: 0.9, settle: 0.45, crooked: 0.55, turns: 0.8, opens: 0.35, looks: 1.1, stand: 1.0, moves: 0.5, grips: 0.45, draws: 0.8,
   /** he stands on the edge so long, and they sit down (s). The last look down at them, from his first step up there: at most so long (s), while he is no further from the vine than this
    *  (px: upright, sideways), the view at most so many times as wide as it is */
-  leaves: 0.5, last: 6.5, far: [300, 760], wideLast: 3.2,
+  leaves: 0.3, last: 6.5, far: [300, 500], wideLast: 3.2,
   /** asleep they snore, the low one and then the high one: the first so long after they sleep, so long between one's two, the other so long after it (s); heard this far (px) */
   snores: [0.5, 3.4, 1.6], heard: 2200,
   /** alone: so often it pats the empty shoulders (twice), and looks round at him for so long (s) */

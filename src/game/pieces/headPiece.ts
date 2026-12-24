@@ -119,7 +119,8 @@ export class HeadPiece implements StagePiece {
     });
     if (P.two) this.alone(dt, host);
     if (!P.two) { if (Math.abs(p.y - b.y) < 900) this.view(host, b.k + (b.air ? 1 : 0), b.x, b.top, b.ended); }
-    else { const k = this.floorOf(p.y), up = this.riding || this.on === 'off' || this.on === 'up'; this.view(host, up && b.air ? k + 1 : k, p.x, up ? b.top : p.y - 40, k >= this.row.path.length); }
+    // (both have their bodies: the view is theirs, pieces/twoBodiesPiece.ts)
+    else if (!(this.taken[0] && this.taken[1])) { const k = this.floorOf(p.y), up = this.riding || this.on === 'off' || this.on === 'up'; this.view(host, up && b.air ? k + 1 : k, p.x, up ? b.top : p.y - 40, k >= this.row.path.length); }
   }
   private beat = 0;
   /** what one of them has just done: heard, felt, and written down */
