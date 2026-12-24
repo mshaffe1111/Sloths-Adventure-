@@ -63,6 +63,8 @@ function run(g: G, name: string, x: number, top: number, up: number, step: numbe
 export function drawPost(g: G, x: number, y: number, up: number, far = false): void { if (ready && far) at(g, 'post', x, y - up, 1, up / 120); else if (ready) run(g, 'post', x, y - up, up, 120); else gray.drawPost(g, x, y, up); }
 /** the stopper in the first floor's open end: loose stones, one on another */
 export function drawPlug(g: G, x: number, y: number, w: number, h: number): void { if (!ready) { gray.drawPlug(g, x, y, w, h); return; } for (let k = 0; k * 60 < h; k++) put(g, `plug${k % 4}`, x + (k % 2 ? 2 : -2), y + k * 60); }
+/** one of those stones alone, about its middle */
+export function drawPlugStone(g: G, k: number): void { if (ready) put(g, `plug${k % 4}`, -15, -30); else { g.fillStyle = '#70707a'; g.fillRect(-14, -28, 28, 56); } }
 /** a bar: it hangs from the floor over it, just higher than the head goes */
 export function drawBar(g: G, x: number, y: number, from: number): void {
   if (!ready) { gray.drawBar(g, x, y, from); return; }

@@ -1,5 +1,5 @@
 /**
- * THE WHOLE OF 7-6 BY A FINGER, start to door (ENG-W7DIG; direct/level76.ts): node tools/testlink/level76play.mjs <out dir> [normal|easy] [ordinary|sure|child] [seed] [film] [why] [beat=5] [app=<port>]
+ * THE WHOLE OF 7-6 BY A FINGER, start to door (ENG-W7DIG; direct/level76.ts): node tools/testlink/level76play.mjs <out dir> [normal|easy] [ordinary|sure|child] [seed] [film] [why] [stills: each still as a file of its own, twice as sharp] [seeks: he goes for Dot's ribbon, and its card is read and shut by a tap] [beat=5] [app=<port>]
  * On the built page (build.py --toy palm, its "Whole level"), both ways up. The practice hand (tools/difficulty/level76Hand.ts) looks at the running game after each of its steps and says what
  * the thumb wants; one finger does it with real touch events through the browser: slides, flicks, lifts. It sets nothing in the game. A still at each beat, at each lump of what fell in his tunnels, as he slides down a shaft and every few seconds, how long each beat took,
  * any page error; `film`: the same as level76-<way up>.mp4, the game's picture with the finger on it and its own sound. `why`: what it wanted and what the game had of it, frame by frame, why-<way up>.txt. Ends 1 if he is not at the door or the page cried out.
@@ -47,10 +47,10 @@ const tape = () => {
   };
 };
 /** in the page: after each step of the game the hand says its pad, and this makes it a finger: what it must do goes out by `__finger` (real touches, sent from outside) */
-const play = ([set, whose, n, why]) => {
+const play = ([set, whose, n, why, seeks]) => {
   const e = window.__toy.engine(), W = innerWidth, H = innerHeight, { hand76, level76Layout } = window.__hand, marks = window.__marks = [];
   level76Layout('normal'); level76Layout('easy');
-  const r = { e, get p() { return e.player; }, get t() { return e.gameTime; }, get platforms() { return e.platforms; } }, H76 = hand76(r, set, whose, n);
+  const r = { e, get p() { return e.player; }, get t() { return e.gameTime; }, get platforms() { return e.platforms; } }, H76 = hand76(r, set, whose, n, { seeks });
   window.__tries = H76.tries;
   // (the finger: on the left half, where a thumb steers at once)
   const f = { on: false, x: 0, y: 0, way: '', held: false, owned: false }, home = { x: W * 0.3, y: H * 0.68 };
@@ -96,7 +96,7 @@ const play = ([set, whose, n, why]) => {
 };
 let bad = 0;
 const shoot = async ([name, width, height]) => {
-  const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1, isMobile: true, hasTouch: true }), page = await ctx.newPage(), errors = [], cdp = await ctx.newCDPSession(page);
+  const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: process.argv.includes('stills') ? 2 : 1, isMobile: true, hasTouch: true }), page = await ctx.newPage(), errors = [], cdp = await ctx.newCDPSession(page);
   if (film) await page.addInitScript(tape);
   page.on('pageerror', (e) => errors.push(e.message.slice(0, 200)));
   page.on('console', (m) => { if (m.type() === 'error' && !/404/.test(m.text())) errors.push(m.text().slice(0, 300)); });
@@ -115,7 +115,7 @@ const shoot = async ([name, width, height]) => {
   await page.waitForFunction(() => window.__hand, null, { timeout: 20000 }).catch(() => { throw new Error(`no hand in the page: ${errors.join(' | ')}`); });
   const names = await page.evaluate((set) => { const L = window.__hand.level76Layout(set); window.__beats = L.beats.map((b) => b.x0); return L.beats.map((b) => b.name); }, easy ? 'easy' : 'normal');
   if (film) await page.evaluate(() => window.__roll());
-  await page.evaluate(play, [easy ? 'easy' : 'normal', who, seed, process.argv.includes('why')]);
+  await page.evaluate(play, [easy ? 'easy' : 'normal', who, seed, process.argv.includes('why'), process.argv.includes('seeks')]);
   const stills = [], t0 = Date.now(), look = () => page.evaluate(() => { const e = window.__toy.engine(), P = e.pieces.find((q) => q.kind === 'picture'); return { x: Math.round(e.player.x), y: Math.round(e.player.y), hp: e.player.hp, lost: e.statHeartsLost, tries: window.__tries, beat: window.__marks.length, phase: P.run?.phase ?? '', out: !!window.__out, over: e.isGameOver, cry: window.__cry, slide: (e.player.dugHold?.slide ?? 0) > 300, lump: e.pieces.filter((k) => k.kind === 'dugHall').flatMap((k) => k.hall.lies ?? []).findIndex((k) => Math.abs((k.x0 + k.x1) / 2 - e.player.x) < 70 && Math.abs(e.player.y - 40 - k.y) < 60) }; });
   let q, was = '', still = Date.now(), beat = 0, last = 0;
   for (;;) {
@@ -123,6 +123,8 @@ const shoot = async ([name, width, height]) => {
     const now = `${q.x} ${q.y} ${q.phase}`;
     if (now !== was || q.phase) { was = now; still = Date.now(); }
     if (((q.lump >= 0 || q.slide) && Date.now() - last > 250) || q.beat !== beat || Date.now() - last > (dense.has(beat) ? 700 : 4000)) { beat = q.beat; last = Date.now(); stills.push({ t: last - t0, n: beat, b: (await page.screenshot({ type: 'jpeg', quality: 80 })).toString('base64') }); }
+    // (what he found, on its card: read, and shut by a tap)
+    if (await page.locator('.fr-x').isVisible().catch(() => false)) { await page.waitForTimeout(900); const b = await page.screenshot({ type: 'jpeg', quality: 85 }); fs.writeFileSync(path.join(out, `card-${name}.jpg`), b); stills.push({ t: Date.now() - t0, n: beat, b: b.toString('base64') }); console.log(`${name}: the card of what he found, ${((Date.now() - t0) / 1000).toFixed(0)} s`); await page.locator('.fr-x').tap(); await page.waitForTimeout(500); }
     if (q.out || q.over || q.cry || Date.now() - still > 20000 || Date.now() - t0 > 400000) break;
     await page.waitForTimeout(100);
   }
@@ -140,6 +142,7 @@ const shoot = async ([name, width, height]) => {
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', `${b}.webm`, '-r', '30', '-c:v', 'libx264', '-crf', '26', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', `${b}.mp4`]);
     fs.unlinkSync(`${b}.webm`);
   }
+  if (process.argv.includes('stills')) stills.forEach((s, i) => fs.writeFileSync(path.join(out, `${name}-${String(i).padStart(3, '0')}-${(s.t / 1000).toFixed(0)}s-beat${s.n}.jpg`), Buffer.from(s.b, 'base64')));
   const w = name === 'upright' ? 195 : 422, h = name === 'upright' ? 422 : 195, cols = name === 'upright' ? 9 : 4, sheet = await browser.newPage({ viewport: { width: cols * (w + 6), height: Math.ceil(stills.length / cols) * (h + 24) } });
   await sheet.setContent(`<body style="margin:0;font:13px sans-serif;display:flex;flex-wrap:wrap;gap:6px 6px">${stills.map((s) => `<div style="width:${w}px"><img width=${w} height=${h} src="data:image/jpeg;base64,${s.b}"><br>${(s.t / 1000).toFixed(0)} s, beat ${s.n}</div>`).join('')}</body>`);
   await sheet.waitForTimeout(300);

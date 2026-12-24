@@ -13,7 +13,6 @@
  */
 import { chapter, D, FL, GEN, GM, M, N, OFF, P, pan, say } from './storyDsl.ts';
 import type { StoryPanel } from './story.ts';
-import { word710 } from './words710.ts';
 
 /** a little Pokey and a little Meeca: the same painted pair, drawn smaller */
 const kp = (mood: string, x = 0.36) => `P:${mood}@${x}*.78`;
@@ -156,7 +155,7 @@ export const STORM = chapter({ name: 'MEMORY · THE SINGING STORM', w: 1, m: 'st
 // ═════════════════════════════════ World 7 · who the General is ═════════════════════════════════
 
 export const PHOTOGRAPH = chapter({ name: 'THE REVEAL · THE PHOTOGRAPH', w: 7, m: 'dusk', cue: 'reveal', i: 0.3, base: { plate: 'ruins', particles: 'sparkles' } }, [
-  N(word710('hollow'), 'P:idle@.3 FL@.385^.44*.8>', { p: { zoom: 1.4, focusX: 0.55, fx: [{ at: 0.6, kind: 'glints', x: 0.62, y: 0.7 }] } }),
+  N('Where it had itched, a hollow. Inside, wrapped in cloth, a photograph.', 'P:idle@.3 FL@.385^.44*.8>', { p: { zoom: 1.4, focusX: 0.55, fx: [{ at: 0.6, kind: 'glints', x: 0.62, y: 0.7 }] } }),
   P('A baby. And whoever\'s holding her. I know him. I stood at his door once.', 'P:surprised@.2 FL@.285^.44*.8>', { ph: ['s4_01', 'Meeca, three weeks old', 0.5, 0] }),
   N('He turned it over. There was pencil on the back, in a hand he\'d seen on Meeca\'s birthday cards.', 'P:surprised@.2 FL@.285^.44*.8>', { ph: ['s4_04', 'Grandpa has not put her down since', 0.5, 0.02] }),
   P('Grandpa.', 'PF:surprised+worried@.4', { cue: 'sorrow', i: 0.4, sting: 'reveal' }),
@@ -218,8 +217,8 @@ export const BLESSING = chapter({ name: 'MEMORY · THE BLESSING', w: 1, m: 'dusk
 /** the camera for the wall beats: the whole picture, so the ten guardians on the wall tops are in view */
 const GATE_VIEW = { zoom: 1.0, focusX: 0.5, focusY: 0.5 };
 
-/** the ten guardians on the wall tops, standing on the plate's ten green lights (the first five face right, the last five face left) */
-const GATE_WALL = 'B1@.206^.349*.15> B2@.246^.326*.15> B3@.286^.303*.15> B4@.326^.28*.15> B5@.366^.257*.15> B6@.626^.256*.15< B7@.669^.281*.15< B8@.711^.305*.15< B9@.754^.329*.15< B10@.796^.353*.15<';
+/** the ten guardians on the wall tops, pinned to the painting: their feet on the ledge by its green lights, however the phone is held (the first five face right, the last five face left) */
+const GATE_WALL = 'B1@.228^.362*.15%> B2@.264^.341*.15%> B3@.3^.319*.15%> B4@.336^.298*.15%> B5@.372^.276*.15%> B6@.626^.269*.15%< B7@.664^.291*.15%< B8@.702^.313*.15%< B9@.74^.335*.15%< B10@.776^.355*.15%<';
 
 /** the night before the mountain (STORY-REVIEW-2026-10-27.md item 9): Pokey asleep, and Dot hears her own guilt in Flicker's */
 const NIGHT = chapter({ name: 'WORLD 9 · THE NIGHT BEFORE', w: 9, m: 'night', cue: 'tender', i: 0.25, base: { particles: 'embers' } }, [

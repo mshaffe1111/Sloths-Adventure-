@@ -1,5 +1,6 @@
 import type { PlayerState } from './types.ts';
 import { drawPaintedCardBoss, drawPaintedBossFrame } from './bossArt.ts';
+import { drawGolemEyes } from './golemSmall.ts';
 import { POKEY, drawPokeyFace, VISEMES, warmStoryHero } from './heroStory.ts';
 import { cameraAt, drawFx, flashAt, poseAt, shakeAt } from './storyShots.ts';
 import { devScale, renderScenery, renderOverlay, withBakeScale } from './scenery.ts';
@@ -983,11 +984,15 @@ function drawActor(ctx: CanvasRenderingContext2D, a: SceneActor, w: number, h: n
       // (only the painted guardian, never the old drawn stand-in: on a slow phone that showed the General as a tin robot; until the
       // painting has loaded the picture goes without him)
       if (a.silhouette) {
+        // (the Golem is as square as his stones: his cracks show, faintly, through his shadow)
+        if (a.world === 7) { ctx.save(); paintedCard(ctx); ctx.restore(); }
         drawSilhouette(ctx, (c) => {
           c.save();
           paintedCard(c);
           c.restore();
-        });
+        }, a.world === 7 ? 0.76 : undefined);
+        // (the Golem's eyes are open in the dark: a sitting stone's shadow alone is a heap of rock)
+        if (a.world === 7) { ctx.save(); ctx.translate(0, 24); ctx.scale(1.3, 1.3); drawGolemEyes(ctx); ctx.restore(); }
       } else {
         ctx.save();
         paintedCard(ctx);

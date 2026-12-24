@@ -5,8 +5,17 @@ import assert from 'node:assert/strict';
 import { TWO as BODIES } from './twoBodies.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { GameEngine } from './engine.ts';
-import { buildCourse, checkSlide, cutCourse, cutFaults, KINDS } from './w7Slide.ts';
-import { CUTS_74, LEVEL_74, MARKS_74, SAYS_74, SECOND_74, STOREYS_74, level74Layout } from './direct/level74.ts';
+import { DIRECT_LEVELS } from './direct/registry.ts';
+import { validateStage } from './levelCheck.ts';
+import { generateStage } from './stageGenerator.ts';
+import { generateAllLevels } from './worldsData.ts';
+import { CLIMB_CLEAR } from './vineTop.ts';
+import { flagFurther } from './gen2/tower.ts';
+import { rowExtras } from './petals.ts';
+import { leanFilter } from './lean.ts';
+import { buildCourse, checkSlide, cutCourse, cutFaults, KINDS, ownPetalFaults, SLIDE, SlideSim } from './w7Slide.ts';
+import { HOUR_OUT_DEEP } from './hourRow.ts';
+import { CUTS_74, HOUSE_74, LEVEL_74, MARKS_74, SAYS_74, SECOND_74, STOREYS_74, level74Layout } from './direct/level74.ts';
 import { climb74, hand74, headOf, open74, out74, ride74 } from '../../tools/difficulty/level74Hand.ts';
 
 const BOTH = ['normal', 'easy'] as const;
@@ -56,7 +65,7 @@ test('nobody falls out of the house: off any floor, any way, as far as he can go
 
 test("A WALL WHERE ANYBODY COULD LEAP OUT (ENG-W6BASKET's rule): at the closed end of every floor from the second on and both sides of a landing, up to the floor over it; 220 px higher where that floor opens", () => {
   for (const s of BOTH) {
-    const L = level74Layout(s), M = MARKS_74[s], stones = L.beats[1].floors!.filter((f) => f.x1 - f.x0 <= 30);
+    const L = level74Layout(s), M = MARKS_74[s], stones = L.beats[1].floors!.filter((f) => f.x1 - f.x0 === HOUSE_74.wall);
     M.all.forEach((f, k) => {
       if (!k) return;
       const over = M.all[k - 1], land = M.landings.find((q) => q.y === f.y);
@@ -153,5 +162,117 @@ test('IN THE HALL THE PICTURE IS HIS: no head far down the level asks for it bef
     k.step = (dt, h) => was(dt, new Proxy(h, { get: (o, p) => (p === 'frame' ? () => { asked++; } : Reflect.get(o, p)) }));
     for (let i = 0; i < 240; i++) r.frame({ right: true, press: i % 36 === 0, jump: i % 36 < 12 }); assert.ok(r.p.x > 1500 && r.p.x < 3300, `${r.p.x}`); assert.equal(asked, 0, s);
     const o = open74(s), a = (o.e as unknown as typeof e).pieces.find((q) => q.kind === 'head')!, go = a.step.bind(a); let near = 0; a.step = (dt, h) => go(dt, new Proxy(h, { get: (q, p) => (p === 'frame' ? () => { near++; } : Reflect.get(q, p)) })); for (let i = 0; i < 30; i++) o.frame({}); assert.ok(near > 20, 'and on the ledge over them it does');
+  }
+});
+
+test('RAIN TO NOON AS HE COMES OUT (the lead, 12-24; hourRow.ts HourOut): every floor of his ride stands in the rain, the way out in noon, and the line is under the broken edge, over all he falls onto below', () => {
+  for (const s of BOTH) {
+    const L = level74Layout(s), M = MARKS_74[s], o = L.hourOut!, B = M.bottom;
+    assert.ok(M.all.every((f) => f.y + 26 <= o.from), `${s}: a floor of the ride past ${o.from}`); assert.ok(o.to < B.edge && o.from < o.to);
+    assert.ok(o.over > B.edge + 30 && o.over < B.edge + 200, `${s}: his head at the edge`); assert.ok(B.y > o.over + HOUR_OUT_DEEP + 300, `${s}: and the floor well below it`);
+  }
+});
+test('IN ITS PLACE THE LEVEL CHECK NAMES NOTHING, both settings: every wall is one piece, no seam of two that reads as a ledge (ENG-W6A, 12-24: it had named seven)', () => {
+  const had = DIRECT_LEVELS['7-4'], cfg = { ...generateAllLevels().find((l) => l.id === '7-4')!, objectiveType: 'sprint' as const };
+  try {
+    DIRECT_LEVELS['7-4'] = { id: '7-4', layouts: [{ normal: level74Layout('normal'), easy: level74Layout('easy') }] };
+    for (const s of BOTH) assert.deepEqual(validateStage(generateStage(cfg, s)).errors, [], s);
+    // (and no vine tops out in stone, the first floor's loose stones as well: handMade.test.ts asks it of every level in the list)
+    for (const s of BOTH) { const st = generateStage(cfg, s); for (const v of st.vines) assert.ok(!st.platforms.some((q) => q.type === 'solid' && !q.broken && v.x >= q.x - CLIMB_CLEAR / 2 && v.x <= q.x + q.width + CLIMB_CLEAR / 2 && v.topY >= q.y - 2 && v.topY < q.y + q.height), `${s}: the vine at ${v.x}`); }
+  } finally { if (had) DIRECT_LEVELS['7-4'] = had; else delete DIRECT_LEVELS['7-4']; }
+});
+
+test('DRAWN LEAN: this level asks for it; its world goes through the plain filter while a px of it is about a px of the screen, and through the finest again once the view stands far off', () => {
+  for (const s of BOTH) assert.equal(level74Layout(s).lean, true);
+  // (upright 390 at two to one: the ride at 649 and 812 px wide, the last look over the whole house at 1169; sideways the hall)
+  assert.deepEqual([780 / 649, 780 / 812, 780 / 1169, 1688 / 1169].map(leanFilter), ['low', 'low', 'high', 'low']);
+});
+
+test('DOWN THERE BEFORE THE HEADS (DIRECT-64, 12-24): through the last hole first and no thumb, both come home by themselves; put back to his flag from any moment down there, he comes down again and out', () => {
+  for (const s of BOTH) {
+    const to = (stop: (k: ReturnType<typeof headOf>, two: import('./twoBodies.ts').Pair, climbs: boolean) => boolean) => {
+      const r = open74(s), k = headOf(r), e = r.e as unknown as { exitOn: boolean; lives: number; pieces: Array<{ kind: string }>; loseLife(why: string): void }, two = (e.pieces.find((q) => q.kind === 'twoBodies') as unknown as { pair: import('./twoBodies.ts').Pair }).pair, h = hand74(r, s, 'late', 3), B = MARKS_74[s].bottom;
+      let n = 0; while (n++ < 9000 && !stop(k, two, r.p.climbing)) r.frame(h.pad()); assert.ok(n < 9000, `${s}: never got that far`);
+      return { r, e, two, B, k, out: () => { for (let i = 0; i < 4500 && !e.exitOn; i++) r.frame(h.pad()); return e.exitOn; } };
+    };
+    const open = (k: ReturnType<typeof headOf>) => k.pair.landings[1].open, a = to(open), last = MARKS_74[s].landings[1];
+    a.r.stand(last.rest, last.y + 120); let t = 0; while (t++ < 600 && !(a.two.home(0) && a.two.home(1))) a.r.frame({}); assert.ok(t < 600, `${s}: a head stayed up there`); assert.ok(a.out(), `${s}: he first`);
+    // (nothing in the level hurts him, so no life is lost down there; it is taken from him here)
+    assert.equal((a.r.e as unknown as { enemies: unknown[] }).enemies.length, 0);
+    for (const [name, stop] of [['alone', open], ['one home', (_k: unknown, two: import('./twoBodies.ts').Pair) => two.home(0) !== two.home(1)], ['on the vine', (_k: unknown, two: import('./twoBodies.ts').Pair, climbs: boolean) => climbs && two.at]] as const) {
+      const q = to(stop); q.r.stand(q.B.x + 40, q.B.y); const lives = q.e.lives; (Object.getPrototypeOf(q.r.e) as typeof q.e).loseLife.call(q.r.e, 'hurt'); for (let i = 0; i < 150; i++) q.r.frame({});
+      assert.ok(q.e.lives === lives - 1 && q.r.p.y < last.y, `${s}, ${name}: not put back`); assert.ok(q.out(), `${s}, ${name}: held`);
+    }
+  }
+});
+
+test("A FLAG AT THE HALL'S END, before the floor that breaks (the lead, 12-24): from the start to it, and from each to the next till he is off the slide, under 30 s, both settings", () => {
+  for (const s of BOTH) {
+    const r = open74(s, true), h = hand74(r, s, 'late', 2), e = r.e as unknown as { currentStage: { checkpoints: Array<{ x: number; y: number; reached?: boolean }> }; slideRun: { phase: string; sim: { flag?: number; z: number; c: { flags: number[] } } }; player: { x: number } };
+    const at: number[] = [0], had = new Set<object>(); let passed = 0;
+    for (let i = 0; i < 120 * 30 && e.slideRun.phase !== 'out'; i++) {
+      r.frame(h.pad()); for (const c of e.currentStage.checkpoints) if (c.reached && !had.has(c)) { had.add(c); at.push(i / 30); }
+      const n = e.slideRun.phase === 'slide' ? e.slideRun.sim.c.flags.filter((z) => z <= e.slideRun.sim.z).length : 0; if (n > passed) { passed = n; at.push(i / 30); }
+      if (e.slideRun.phase === 'crack') { assert.equal(had.size, 1, `${s}: he ran past it`); assert.equal((r.e as unknown as { checkpoint: { x: number } }).checkpoint.x, e.currentStage.checkpoints[0].x, `${s}: taken, and he would still go back to the start`); }
+    }
+    assert.equal(e.slideRun.phase, 'out'); assert.ok(at.length >= 4, `${at}`); at.slice(1).forEach((t, i) => assert.ok(t - at[i] < 30, `${s}: ${(t - at[i]).toFixed(1)} s to the flag at ${t.toFixed(1)}`));
+    console.log(`    ${s}: flags at ${at.map((t) => t.toFixed(1)).join(', ')} s`);
+  }
+});
+
+test('EVERY FLAG COUNTS, in the order he meets them, whatever kind of level it is laid as: hall, slide, floor 13, floor 17; and in its place it keeps the petal rules', () => {
+  const had = DIRECT_LEVELS['7-4'], old = generateAllLevels().find((l) => l.id === '7-4')!;
+  try {
+    DIRECT_LEVELS['7-4'] = { id: '7-4', layouts: [{ normal: level74Layout('normal'), easy: level74Layout('easy') }] };
+    for (const s of BOTH) for (const objectiveType of ['sprint', 'ascent'] as const) {
+      const st = generateStage({ ...old, objectiveType }, s), flags = st.checkpoints!; assert.deepEqual(flags.map((f) => f.y), [580, 510, MARKS_74[s].landings[0].y, MARKS_74[s].all[16].y], `${s}, ${objectiveType}`);
+      let at: { x: number; y: number } = { x: st.spawnX, y: st.spawnY }; for (const f of flags) { assert.ok(flagFurther(st, { further: () => false }, f, at), `${s}, ${objectiveType}: the flag at ${f.x}, ${f.y}`); at = f; }
+      assert.equal(rowExtras(st.collectibles.filter((c) => c.type === 'flower')).size, 0, `${s}: petals in a solid row`);
+    }
+  } finally { if (had) DIRECT_LEVELS['7-4'] = had; else delete DIRECT_LEVELS['7-4']; }
+});
+
+test("ONE LAST PETAL ON HIS SLIDE to lean over to (ENG-BOTS2's empty 4.6 s; the lead, 12-24): two seconds before the light, to the side, there to be had, on both settings; wrong ones are named", () => {
+  for (const s of BOTH) {
+    const st = open74(s, true).e as unknown as { slideRun: { st: Record<'normal' | 'easy', ReturnType<typeof buildCourse>> } }, c = st.slideRun.st[s], old = cutCourse(buildCourse(1, s === 'easy'), CUTS_74[s]), last = c.petals.at(-1)!, left = s === 'normal';
+    assert.equal(c.petals.length, old.petals.length + 1); assert.deepEqual([last.x, +((c.length - last.z) / c.speed).toFixed(1)], [left ? -SLIDE.lane : SLIDE.lane, 2]);
+    // (a thumb that leans over once the middle row is behind him has it before the picture goes white)
+    const sim = new SlideSim(c), row = c.petals.at(-2)!; while (sim.z < last.z + 1 && sim.outT < 0) sim.step(1 / 30, { [left ? 'left' : 'right']: sim.z > row.z + 1 } as never); assert.ok(sim.petalsGot.has(c.petals.length - 1), s);
+    assert.deepEqual(ownPetalFaults(old, [{ before: 2, lane: 0 }]), []); assert.match(ownPetalFaults(old, [{ before: 0.5, lane: 1 }]).join(), /1\.5 s or more/); const o = old.obstacles.at(-1)!; assert.match(ownPetalFaults(old, [{ before: (old.length - o.z) / old.speed, lane: o.lanes[0] as 0 }]).join(), /within half a second/);
+  }
+});
+
+test("EASY'S HEARTS lie on bare stone: none in a bed, over a hole, or in the way of a head at rest", () => {
+  const st = open74('easy').e as unknown as { collectibles: Array<{ type: string; x: number; y: number }> }, L = MARKS_74.easy.landings, hearts = st.collectibles.filter((c) => c.type === 'heart'); assert.ok(hearts.length >= 3);
+  for (const h of hearts) for (const l of L) if (Math.abs(h.y - l.y) < 120) { for (const b of l.beds) assert.ok(Math.abs(h.x - b) > 82 + 14, `the heart at ${h.x} lies in the bed at ${b}`); assert.ok(Math.abs(h.x - l.rest) > 80 + 18, `the heart at ${h.x} hangs over the hole`); }
+});
+
+test('NOBODY GOES OUT PAST THE TWO FRIENDS (DIRECT-58, 12-24: holding right in the last fall set him on the edge, and he walked out by the door): however he falls in, and however late, he comes down to them; the loose stones give way once they stand up with him there, and he gets out', () => {
+  const ways: Record<string, (i: number) => object> = { right: () => ({ right: true }), left: () => ({ left: true }), up: () => ({ up: true }), 'right, leaf': () => ({ right: true, jump: true }), 'up, jump': () => ({ up: true, jump: true }), 'right, twice': (i) => ({ right: true, jump: i % 10 < 7, press: i === 6 }), 'right, late': (i) => (i > 9 ? { right: true, jump: true, press: i === 10 } : {}) };
+  for (const s of BOTH) for (const late of [0, 14]) for (const from of [-60, 0, 60]) for (const [name, pad] of Object.entries(ways)) {
+    const r = open74(s), k = headOf(r), h = hand74(r, s, 'sure', 1), e = r.e as unknown as { exitOn: boolean; pieces: Array<{ kind: string }> }, two = e.pieces.find((q) => q.kind === 'twoBodies') as unknown as { row: { stones: number }; pair: import('./twoBodies.ts').Pair }, who = `${s}, ${name}, from ${from}, ${late} s late`;
+    let n = 0; while (n++ < 9000 && !k.pair.landings[1].open) r.frame(h.pad()); const L = MARKS_74[s].landings[1], B = MARKS_74[s].bottom, stones = r.platforms.find((q) => q.id === two.row.stones)!;
+    // (late: he stays up on the bare floor beside the hole while both go home, and they are whole and stand)
+    if (late) { r.stand(L.rest - 180, L.y); for (let i = 0; i < late * 30; i++) r.frame({}); assert.ok(two.pair.home(0) && two.pair.home(1), who); }
+    assert.ok(!stones.broken, `${who}: open before he has been down`); r.stand(L.rest + from, L.y + 4); let t = 0; for (; t < 300 && !(r.p.grounded && r.p.y > B.y - 6); t++) { r.frame(pad(t) as never); assert.ok(!e.exitOn && !r.p.climbing, `${who}: past them`); if (r.p.grounded && r.p.y < L.y + 60) r.stand(L.rest, L.y + 40); }
+    assert.ok(t < 300, `${who}: he is at ${(r.p.x - L.rest).toFixed(0)}, ${r.p.y.toFixed(0)}`);
+    if (from === 0) { for (t = 0; t < 1800 && !e.exitOn; t++) r.frame(h.pad()); assert.ok(e.exitOn && stones.broken, `${who}: not out`); }
+  }
+});
+
+test('BY THE LOOSE STONES NOBODY IS CAUGHT (the lead, 12-24): set down anywhere about them and over them he never hangs between them and the landing, and gets down; once fallen they stay fallen, through a lost life as well', () => {
+  for (const s of BOTH) {
+    const r = open74(s), k = headOf(r), h = hand74(r, s, 'sure', 1), e = r.e as unknown as { exitOn: boolean; lives: number; pieces: Array<{ kind: string }>; loseLife(why: string): void }, two = e.pieces.find((q) => q.kind === 'twoBodies') as unknown as { row: { stones: number }; pair: import('./twoBodies.ts').Pair };
+    let n = 0; while (n++ < 9000 && !k.pair.landings[1].open) r.frame(h.pad()); const L = MARKS_74[s].landings[1], B = MARKS_74[s].bottom, st = () => r.platforms.find((q) => q.id === two.row.stones)!;
+    assert.deepEqual([st().y, st().y + st().height], [L.y, B.edge], 'no room over them, none under');
+    // (the friends held still meanwhile, or they would stand up and the stones be gone; down there: on the floor, or on a head that lies on it)
+    const piece = two as unknown as { step?: unknown }, low = B.y - 134; piece.step = () => {};
+    for (let x = st().x - 60; x <= st().x + st().width + 60; x += 6) for (let y = L.y - 90; y < B.edge; y += 30) {
+      if (x > st().x - 22 && x < st().x + st().width + 22 && y > L.y) continue; if (x > st().x + 20 && y > L.y) continue; // (in the stones, or in the landing's own floor)
+      r.stand(x, y); for (let i = 0; i < 40; i++) r.frame({ right: true }); for (let i = 0; i < 120 && r.p.y < low; i++) r.frame({ left: r.p.x > L.rest + 6, right: r.p.x < L.rest - 6 }); assert.ok(r.p.y >= low && !st().broken, `${s}: set down at ${(x - L.rest).toFixed(0)}, ${y}, he is at ${(r.p.x - L.rest).toFixed(0)}, ${r.p.y.toFixed(0)}`);
+    }
+    delete piece.step; for (let i = 0; i < 3000 && !st().broken; i++) r.frame(h.pad()); assert.ok(st().broken && r.p.y > B.edge + 100, `${s}: they fell with him down there`);
+    const lives = e.lives; (Object.getPrototypeOf(r.e) as typeof e).loseLife.call(r.e, 'hurt'); for (let i = 0; i < 150; i++) r.frame({}); assert.ok(e.lives === lives - 1 && r.p.y < L.y && st().broken, `${s}: back at his flag, and they stand again`);
+    for (let i = 0; i < 4500 && !e.exitOn; i++) r.frame(h.pad()); assert.ok(e.exitOn && st().broken, s);
   }
 });

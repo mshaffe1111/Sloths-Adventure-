@@ -3,6 +3,8 @@
  * stage with its picture on it as he left it. He puts his paw on it (walks up and stands still a moment: no button) and is in it. When
  * the picture is done, the row's real stone does what his did: it wobbles for a breath, falls, and is a step from then on. It names no stage.
  */
+import { drawCarvedFrame, drawOnWall, loadCross, type OnWall } from '../pictures/crossPaint.ts'; // [ENG-W6MUD]
+import { DIG_SHEET } from '../pictures/digPaint.ts'; // [ENG-W6MUD]
 import { breathNow } from '../faceStone.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { Platform } from '../types.ts';
@@ -30,7 +32,7 @@ export function layPicture(r: PictureRow, put: (p: { x: number; y: number; width
   return { ...r, plat: put({ x: r.stone.x - s / 2, y: r.stone.floor - r.stone.up - s, width: s, height: s, type: 'solid', art: 'kit' }).id };
 }
 
-interface Wall { row: PictureLaid; game: PictureGame; done: boolean; paw: number; /** where he stood as he went in, until he has moved from there */ stood: number | null; stone: 'up' | 'wobble' | 'fall' | 'down'; t: number; vy: number }
+interface Wall { row: PictureLaid; game: PictureGame; done: boolean; paw: number; /** where he stood as he went in, until he has moved from there */ stood: number | null; stone: 'up' | 'wobble' | 'fall' | 'down'; t: number; vy: number; /** [ENG-W6MUD] its picture as it hangs there */ hung?: OnWall }
 
 export class PicturePiece implements StagePiece {
   readonly kind = 'picture';
@@ -41,6 +43,7 @@ export class PicturePiece implements StagePiece {
   readonly runs: Array<{ wall: number; run: PictureRun }> = [];
 
   constructor(rows: readonly PictureLaid[]) {
+    if (rows.some((r) => /^(cross|dig)/.test(r.kind))) { loadCross(); if (rows.some((r) => r.kind.startsWith('dig'))) DIG_SHEET.load(); } // [ENG-W6MUD]
     this.walls = rows.map((row) => ({ row, game: PICTURE_KINDS[row.kind].make(row.seed ?? 1, row.stands), done: false, paw: 0, stood: null, stone: 'up', t: 0, vy: 0 }));
   }
 
@@ -99,6 +102,10 @@ export class PicturePiece implements StagePiece {
   draw(ctx: CanvasRenderingContext2D, _layer: PieceLayer, host: PieceHost) {
     for (const w of this.walls) {
       const r = PicturePiece.rect(w), m = 14;
+      if (drawCarvedFrame(ctx, w.row.kind, r, w.done ? 1 : w.paw / WALL.paw)) { // [ENG-W6MUD]
+        w.hung = drawOnWall(ctx, w.hung, r, !!this.run && this.run.game === w.game, (g, wide) => w.game.draw(g, wide / w.game.cols, MATERIALS[w.row.material ?? 'stone']));
+        if (!w.row.stone) continue;
+      } else {
       ctx.fillStyle = '#4c4c54';
       ctx.fillRect(r.x - m, r.y - m, r.w + 2 * m, r.h + 2 * m);
       ctx.fillStyle = w.done ? '#fffbe8' : '#9a9aa2';
@@ -109,6 +116,7 @@ export class PicturePiece implements StagePiece {
       ctx.translate(r.x, r.y);
       w.game.draw(ctx, r.w / w.game.cols, MATERIALS[w.row.material ?? 'stone']);
       ctx.restore();
+      }
       const q = host.platforms.find((k) => k.id === w.row.plat);
       if (!q || !w.row.stone) continue;
       const R = WALL.stone / 2, shake = w.stone === 'wobble' ? Math.sin(w.t * 34) : 0;

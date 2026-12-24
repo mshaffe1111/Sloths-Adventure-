@@ -3,7 +3,8 @@
 import { sound } from '../audio.ts';
 import type { PictureGame, PictureKind, PictureShow, Square, Stand, Way } from './picture.ts';
 import { DIG_DEEP, DIG_FIRST, DIG_SECOND, DIG_SHORT, DigGame, type DigEvent, type DigSpec } from './dig.ts';
-import type { Material } from './materials.ts';
+import { MATERIALS, type Material } from './materials.ts';
+import { loadCross, putHim } from './crossPaint.ts'; // [ENG-W6MUD]
 import { drawDig, drawDigPiece } from './digArt.ts';
 import { drawHim } from './himArt.ts';
 import { CROSS_FIRST, CROSS_WATER, CrossGame, easier, type CrossEvent, type CrossSpec } from './cross.ts';
@@ -22,7 +23,7 @@ class DigPicture implements PictureGame<DigEvent> {
   get rows() { return this.game.rows; }
   get done() { return this.game.done; }
   get squares() { return this.game.squares; }
-  get found() { return this.game.seeds.filter((q) => q.got).map((q) => ({ x: q.x, y: q.y })); }
+  get found() { return this.game.seeds.filter((q) => q.got).map((q) => ({ x: q.x, y: q.y, ...(q.prize ? { prize: true as const } : {}) })); }
   get moments() { return this.game.moments; }
   place() { return { x: this.game.him.x + 0.5, y: this.game.him.y + 0.5 }; }
   step(dt: number, way: Way | null) { const ev = this.game.step(dt, way); for (const e of ev) DIG_SOUND[e](); return ev; }
@@ -31,6 +32,12 @@ class DigPicture implements PictureGame<DigEvent> {
   drawPiece(ctx: CanvasRenderingContext2D, q: Square, m: Material) { drawDigPiece(ctx, this.game, q, m); }
   drawHim(ctx: CanvasRenderingContext2D, m: Material, at: { x: number; y: number } | null, whole: number, rubbing: boolean) {
     const h = this.game.him;
+    // [ENG-W6MUD] (on carved stone it is himself, as on the board: on his way into the picture he was a toy made of dots)
+    if (m === MATERIALS.stone && loadCross()) {
+      const x = at ? at.x : h.x + 0.5, y = at ? at.y : h.y + 0.5, was = ctx.globalAlpha; putHim(ctx, x, y, false, false, 0, whole);
+      if (rubbing) { ctx.fillStyle = '#d8ccb0'; for (let i = 0; i < 6; i++) { ctx.globalAlpha = was * 0.7 * whole; ctx.beginPath(); ctx.arc(x + Math.cos(i * 2.1) * 0.5, y + 0.6 - 1.2 * whole + Math.sin(i * 3.3) * 0.14, 0.13, 0, Math.PI * 2); ctx.fill(); } ctx.globalAlpha = was; }
+      return;
+    }
     drawHim(ctx, { x: at ? at.x : h.x + 0.5, y: at ? at.y : h.y + 0.5, facing: 'right', moving: false, t: this.game.t, whole, rubbing, faint: false }, m);
   }
 }

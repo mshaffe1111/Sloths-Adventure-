@@ -1,6 +1,6 @@
 /**
  * Stills of THE LEAN TOY (ENG-W6HERD; direct/leanHarness.ts) on the real page at phone size, upright 390x844 and sideways 844x390, 2x:
- *   node tools/engine/leanshoot.mjs <out dir> <scene: breath|room|catch|brink|arms|nose|run|heavy> [port] [easy]
+ *   node tools/engine/leanshoot.mjs <out dir> <scene: breath|room|catch|brink|arms|nose|run|waits|left|heavy> [port] [easy]
  * (faceshoot.mjs's harness.) Each shot's line: his place and every stone's state.
  */
 import { spawn } from 'node:child_process';
@@ -18,7 +18,7 @@ const port = Number(portArg || 5591);
 const setting = which === 'easy' ? 'easy' : 'normal';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 fs.mkdirSync(outDir, { recursive: true });
-const toyId = { catch: '7-71', brink: '7-72', arms: '7-72', nose: '7-72', run: '7-72', heavy: '7-57' }[toyName] ?? '7-70';
+const toyId = { catch: '7-71', brink: '7-72', arms: '7-72', nose: '7-72', run: '7-72', waits: '7-72', left: '7-72', heavy: '7-57' }[toyName] ?? '7-70';
 
 const vite = spawn('npx', ['vite', '--port', String(port), '--host', '127.0.0.1', '--strictPort'], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
 let vout = '';
@@ -42,7 +42,7 @@ const till = async (h, i, phase, t = 0, cap = 9000) => {
   throw new Error(`stone ${i} never ${phase}`);
 };
 const SCENES = {
-  /** 7-7 whole (DIRECT-62; direct/heavyHarness.ts): room 1 by keys as a child goes at it (up the vine, on the way he walks, off the wrong edge, its laugh); each door; the rest and the step up */
+  /** 7-7 whole (DIRECT-62; direct/level77.ts): room 1 by keys as a child goes at it (up the vine, on the way he walks, off the wrong edge, its laugh); each door; the rest and the step up */
   async heavy(h) {
     const st = state(h), kb = h.page.keyboard, doors = await h.read(() => window.__engine().pieces.find((q) => q.kind === 'roller').rows.map((q) => q.edges.bounds)), arms = await h.read(() => window.__engine().pieces.find((q) => q.kind === 'roller').rows.at(-1).edges.arms);
     const until = async (f, a, cap = 9000) => { for (let k = 0; k < cap / 34; k++) { if (await h.read(f, a)) return true; await h.step(34); } return false; };
@@ -141,6 +141,26 @@ const SCENES = {
     await lean(490, 480, -1, 1); await lean(230, 240, 1, 2);
     await h.stand(G.X + 410, 1000, 700); await kb.down('ArrowLeft'); await till(h, G.i, 'roll', 0); await kb.up('ArrowLeft'); await till(h, G.i, 'roll', 1); await h.shot('3-by-himself', st);
     for (const [k, t] of [['4-turns-over', 0.4], ['5-looks-up', 1.2], ['6-breathes-in', 1.95], ['7-the-wall', 3]]) { await till(h, G.i, 'in', t); await h.shot(k, st); }
+  },
+  /** Pokey stands in his way (toy 7-72's room 'run'): he waits a breath, hops over him and rolls on; and from the ledge over him */
+  async waits(h) {
+    const st = state(h), kb = h.page.keyboard, G = await h.read(() => { const f = window.__engine().pieces.find((q) => q.kind === 'roller'), i = f.rows.findIndex((l) => l.edges.runs); return { X: f.rows[i].edges.bounds[0], i: f.stones.findIndex((q) => q.row === i) }; });
+    const lean = async (x, up, d) => { await h.stand(G.X + x, 1000 - up, 700); const key = d > 0 ? 'ArrowRight' : 'ArrowLeft'; await kb.down(key); await till(h, G.i, 'roll', 0); await kb.up(key); };
+    await lean(490, 480, -1); await till(h, G.i, 'sleep', 0.3); await lean(230, 240, 1); await h.stand(G.X + 370, 1000, 100); await h.step(900); await h.shot('1-waits-on-the-ledge', st); await till(h, G.i, 'tip', 0.1); await h.shot('2-over-the-edge', st); await till(h, G.i, 'sleep', 0.4); await h.shot('3-lies-beside-him', st);
+    await lean(410, 0, -1); await h.stand(G.X + 180, 1000, 100); await h.step(1500); await h.shot('4-waits-at-his-feet', st); await till(h, G.i, 'home', 0.06); await h.shot('5-hops', st); await h.step(170); await h.shot('6-over-him', st); await h.step(170); await h.shot('7-down', st); await till(h, G.i, 'in', 0.3); await h.shot('8-home', st);
+  },
+  /** the end, with nobody brought and from Pokey's own side (toy 7-72's last room): he sits up and looks after him; the giant points back; the hand takes him from far up the way and from under Pokey */
+  async left(h) {
+    const st = state(h), kb = h.page.keyboard, G = await h.read(() => { const f = window.__engine().pieces.find((q) => q.kind === 'roller'), i = f.rows.findIndex((l) => l.edges?.arms), l = f.rows[i], a = l.edges.arms; return { i: f.stones.findIndex((q) => q.row === i), row: i, X: l.edges.bounds[0], x: a.x, floor: a.floor, way: a.way }; });
+    const lay = (x) => h.read(([G, x]) => { const f = window.__engine().pieces.find((q) => q.kind === 'roller'), r = f.stones[G.i].r, w = G.way, y = w.y0 + (w.y1 - w.y0) * Math.max(0, Math.min(1, (x - w.x0) / (w.x1 - w.x0))); f.ways[G.row].k = 1; f.arms[G.row] = Object.assign(f.arms[G.row], { still: 0, lift: 0, shut: 0, k: 0 }); Object.assign(r, { x: x - 26, y: y - 52, gone: true, loose: true, phase: 'roll', v: 120, dir: 1, t: 0 }); }, [G, x]);
+    const at = (d) => G.floor - (d < -260 ? (G.way.y1 - G.way.y0) * (1 - (G.x + d - G.way.x0) / (G.way.x1 - G.way.x0)) : 0), arms = () => h.read((row) => ({ ...window.__engine().pieces.find((q) => q.kind === 'roller').arms[row] }), G.row), until = async (f) => { for (let k = 0; k < 400 && !f(await arms()); k++) await h.step(34); };
+    await h.stand(G.X + 73, 840, 300); await kb.down('ArrowRight'); await till(h, G.i, 'roll', 0.9); await kb.up('ArrowRight'); await h.stand(G.X + 806, 1000, 100); await till(h, G.i, 'in', 3.2); await h.shot('1-the-wall-is-down', st);
+    await kb.down('ArrowRight'); await h.step(420); await kb.up('ArrowRight'); await h.step(500); await h.shot('2-he-sits-up', st); await kb.down('ArrowRight'); await h.step(500); await kb.up('ArrowRight'); await h.step(300); await h.shot('3-and-looks-after-him', st);
+    if (process.env.NO) { const him = await h.read((i) => window.__engine().pieces.find((q) => q.kind === 'roller').stones[i].r.x + 52, G.i), no = () => h.read((i) => window.__engine().pieces.find((q) => q.kind === 'roller').stones[i].no ?? -1, G.i), till2 = async (t) => { for (let k = 0; k < 90 && !(await no() >= t && await no() < t + 0.12); k++) await h.step(34); }; await h.stand(him + 24, 1000, 700); await h.shot('n1-back-with-him', st); await kb.down('ArrowLeft'); for (const [n, t] of [['n2-no', 0.03], ['n3-no', 0.17], ['n4-down-there', 0.7], ['n5-down-there', 1.03]]) { await till2(t); await h.shot(n, st); } await kb.up('ArrowLeft'); return; }
+    await h.stand(G.x - 120, G.floor - 14, 1200); await h.shot('4-the-giant', st); await until((o) => o.point > 0.5); await h.shot('5-the-hand-lifts', st); await until((o) => o.ask > 2.4); await h.shot('6-back-there', st); await until((o) => o.ask > 3.4); await h.shot('7-and-you', st);
+    await h.stand(G.x + 130, G.floor, 200); await until((o) => o.ask > 2.4); await h.shot('8-from-the-other-side', st);
+    await lay(G.x - 300); await h.stand(G.x - 90, G.floor - 14, 34); await h.stand(G.x - 420, at(-420), 34); await till(h, G.i, 'in', 0.8); await h.shot('9-from-far-up', st); await until((o) => o.lift > 0.5); await h.shot('10-it-closes', st); await until((o) => o.shut > 0.75); await h.shot('11-the-word', st);
+    await h.read((G) => { const f = window.__engine().pieces.find((q) => q.kind === 'roller'); Object.assign(f.arms[G.row], { still: 0, lift: 0, shut: 0, k: 0 }); }, G); await h.stand(G.x - 90, G.floor - 14, 1000); await until((o) => o.still > 1.7); await h.shot('12-on-the-palm', st); await until((o) => o.lift > 0.15); await h.shot('13-set-down', st); await until((o) => o.lift > 0.6); await h.shot('14-before-it', st);
   },
   /** on his nose, as it gets away on the slope (toy 7-72) */
   async nose(h) {

@@ -35,6 +35,7 @@ import type { Carving } from './w5Kit.ts';
 import { backdropReady, backdropStem, firstViewStands, setsReady, revealSet, stageUsesCanopy } from './paintedBackdrops.ts';
 import { perfNote } from './perfLog.ts';
 import { warmGroundKinds } from './terrain.ts';
+import { picturesIn } from './pictureHold.ts';
 import { warmEnds, warmLooseEnd } from './protoArt.ts';
 import { builtStageKeys, revealOf, type BuiltStage, type RevealStrips } from './stageManifest.ts';
 import { readyInvDress } from './art/invDress.ts';
@@ -125,6 +126,9 @@ export async function readyBuiltStage(
   await waitAll(urls);
   // (the time is up on a slow phone: the first view's forest stands all the same, or is waited for while its files are still coming)
   if (!live()) await firstViewStands(light?.[0] ?? backdropStem(cfg.worldIndex, cfg.id), FOREST_MS);
+  // (and no figure opens as its plain stand-in: past the deadline too, as long as its picture is on its way: pictureHold.ts; what came so late still gets its first draw under the card)
+  await picturesIn(frame, live);
+  deadline = Math.max(deadline, performance.now() + 1500);
   // each creature's clips baked (a clip sheet bakes as it arrives: this is a last check, for one still on its way), then shrunk to the
   // size the last stage's draws showed it needs: in play a bake only ever grows (creatureAnim.ts)
   const foes = keys.filter((k) => k.startsWith('foe:')).map((k) => k.slice(4));
@@ -161,6 +165,7 @@ export async function readyBuiltStage(
     if (live()) return;
     drawn += warm(ctx, plains, deadline);
   }
+  await picturesIn(frame, live);
   // (the painted sprites drawn through sheetBake.ts bake their sheets at the size the frames above drew them at: only here, never in play)
   if (!live()) settleSheetBakes();
   // (and their mipmaps built, for the quality steps' smaller draws: sheetBake.ts warmSheetMips)

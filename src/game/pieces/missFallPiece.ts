@@ -8,6 +8,7 @@ import { newMissRun, stepMiss, type MissFloorRow, type MissHim } from '../missFa
 
 export class MissFallPiece implements StagePiece {
   readonly kind = 'missFall';
+  readonly neverOnEasy = true;
   readonly layers: readonly PieceLayer[] = [];
   /** the times it cost him, for the tests */
   readonly log: Array<{ t: number; y: number }> = [];

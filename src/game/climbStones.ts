@@ -38,6 +38,9 @@ export const STONE = {
   solid: 0.3,
   /** it shivers this long before it goes (s) */
   shiver: 0.4,
+  /** EASY: it stays under his feet this long after his tread (s), and not only a breath: who thinks 3.5 s before every hop gets to the top (ENG-BOTS2, 12-24: over 2.4 s nobody did). Hopped off sooner,
+   *  it goes on as quickly as ever, so who is quick waits for nothing. Normal: a breath, to the frame */
+  stayEasy: 7,
   /** a place is over his head from this far over his feet (px); no other ground lies within this height of a place it would reach (he would be caught between) */
   over: 8, clear: 40,
   /** THE RIGHT ONE OF A FORK STIRS: this long after he stands (s), for so long, and again after so long; after so many wrong tries (on easy, else) */
@@ -54,9 +57,12 @@ export interface ClimbRow { x0: number; x1: number; stones: readonly Stone[] }
 export interface ClimbLaid extends ClimbRow { ids: number[] }
 
 export type StonePhase = 'rest' | 'breath' | 'in' | 'out';
-export interface StoneRun { phase: StonePhase; /** seconds in this phase */ t: number; /** the place it stands at, and the one it goes to */ at: number; to: number; /** this breath's length; its time in the wall (s) */ hold: number; wait: number; /** he trod on it this breath */ trod: boolean; on: boolean; /** seconds since it began to stir for him (0: it does not) */ stir: number; /** a sly one: it looks at him politely, or he has found it out; unset: it sleeps like any other */ mood?: 'polite' | 'cross' }
+export interface StoneRun { phase: StonePhase; /** seconds in this phase */ t: number; /** the place it stands at, and the one it goes to */ at: number; to: number; /** this breath's length; how long it stays under his feet (unset: that long); its time in the wall (s) */ hold: number; stay?: number; wait: number; /** he trod on it this breath */ trod: boolean; on: boolean; /** seconds since it began to stir for him (0: it does not) */ stir: number; /** a sly one: it looks at him politely, or he has found it out; unset: it sleeps like any other */ mood?: 'polite' | 'cross' }
 export const newStoneRun = (): StoneRun => ({ phase: 'rest', t: 0, at: 0, to: 0, hold: 0, wait: 0, trod: false, on: false, stir: 0 });
 export type StoneEvent = 'heard' | 'in' | 'out' | null;
+
+/** it goes this long after it heard him (s) */
+const goes = (r: StoneRun): number => (r.trod ? r.stay ?? r.hold : r.hold);
 
 /** ITS OWN PLACE for feet at y: the lowest of its places over them, or where it is when he is over them all */
 export function own(places: readonly StonePlace[], y: number, at: number): number {
@@ -67,12 +73,12 @@ export function own(places: readonly StonePlace[], y: number, at: number): numbe
 
 /** what the step is told: his feet's height, and the last ground he stood on; he stands on this stone; on ground that is no stone; on another of them; its
  *  next place is in his view; the breath's length now (s) */
-export interface StoneNow { y: number; on: boolean; ground: boolean; other: boolean; seen: boolean; breath: number;
+export interface StoneNow { y: number; on: boolean; ground: boolean; other: boolean; seen: boolean; breath: number; /** how long it stays under his feet, if longer than the breath (s) */ stay?: number;
   /** he stands on a nose: the top of its storey (y). A stone no higher than that is left alone (unset: he does not) */ storey?: number }
 export function stepStone(l: Pick<Stone, 'places' | 'sleepy'>, r: StoneRun, dt: number, now: StoneNow): StoneEvent {
   const P = l.places, eps = dt * 0.01, trod = now.on && !r.on, gap = l.sleepy ?? STONE.gone;
   const send = (to: number, wait: number): StoneEvent => { r.phase = 'in'; r.t = 0; r.to = to; r.wait = Math.max(STONE.slide, wait); return 'in'; };
-  const hears = (his: boolean): StoneEvent => { r.phase = 'breath'; r.t = 0; r.hold = now.breath; r.trod = his; r.to = his ? Math.min(r.at + 1, P.length - 1) : own(P, now.y, r.at); return 'heard'; };
+  const hears = (his: boolean): StoneEvent => { r.phase = 'breath'; r.t = 0; r.hold = now.breath; r.stay = Math.max(now.breath, now.stay ?? 0); r.trod = his; r.to = his ? Math.min(r.at + 1, P.length - 1) : own(P, now.y, r.at); return 'heard'; };
   const left = r.on && !now.on, stays = now.storey !== undefined && P[r.phase === 'in' ? r.to : r.at].y > now.storey;
   r.on = now.on;
   if (r.phase === 'rest') {
@@ -87,11 +93,11 @@ export function stepStone(l: Pick<Stone, 'places' | 'sleepy'>, r: StoneRun, dt: 
     if (trod && !r.trod) { r.trod = true; r.to = Math.min(r.at + 1, P.length - 1); }
     // (the moment he hops off, it goes; it comes out when its breath is over, counted from his tread, and then its time in the wall: a face answers late.
     //  The lead, 12-23 4:29 PM)
-    if (left && r.trod) return send(r.to, r.hold - r.t + gap);
+    if (left && r.trod) return send(r.to, Math.max(0, r.hold - r.t) + gap);
     // (he has come back down under one that was coming after him: it is where he needs it, and shuts its eyes again)
     if (!r.trod && !stays && (r.to = own(P, now.y, r.at)) === r.at) { r.phase = 'rest'; r.t = 0; return null; }
     if (r.t > 0 || !r.trod || now.seen) r.t += dt;
-    return r.t >= r.hold - eps ? send(r.to, gap) : null;
+    return r.t >= goes(r) - eps ? send(r.to, gap) : null;
   }
   r.t += dt;
   if (r.phase === 'in') {
@@ -130,10 +136,18 @@ export function stoneFace(l: Pick<Stone, 'sleepy' | 'home'>, r: StoneRun): Stone
   const u = r.phase === 'rest' ? (r.stir - STONE.stirAt) / STONE.stir : 0;
   if (r.mood === 'polite' && r.phase === 'rest') o.open = 0.5;
   else if (u > 0 && u < 1) { o.open = 1; o.start = Math.max(0, 1 - (u * STONE.stir) / FACE.start); o.shiver = Math.sin(u * Math.PI); }
-  else if (r.phase === 'breath') { o.open = l.sleepy || l.home ? 0.5 : 1; o.start = Math.max(0, 1 - r.t / FACE.start); o.shiver = Math.max(0, Math.min(1, (r.t - (r.hold - STONE.shiver)) / STONE.shiver)); }
+  else if (r.phase === 'breath') { o.open = l.sleepy || l.home ? 0.5 : 1; o.start = Math.max(0, 1 - r.t / FACE.start); o.shiver = Math.max(0, Math.min(1, (r.t - (goes(r) - STONE.shiver)) / STONE.shiver)); }
   else if (r.phase !== 'rest') { o.open = 1; if (l.sleepy && r.phase === 'in') { const y = r.wait * STONE.yawn; o.yawn = r.t < y ? Math.sin((r.t / y) * Math.PI) : 0; o.open = r.t < y ? 0 : 1; } }
   return o;
 }
+
+/** the moment the very stone he came to the floor at `y` (its top) from comes out again over his head, he being on that floor or on his way up from it: a line may wait on it (direct/lay.ts Say.on). Each once */
+export const stoneAgain = (y: number): string => `stones:again:${y}`;
+/** the whole floors of a shaft: from wall to wall */
+export const wholeFloor = (c: Pick<ClimbRow, 'x0' | 'x1'>, x0: number, x1: number): boolean => x0 <= c.x0 + 4 && x1 >= c.x1 - 4;
+/** every such moment some beats can bring (direct/lay.ts MOMENT_NAMERS) */
+export const stoneMoments = (beats: ReadonlyArray<{ climbStones?: readonly ClimbRow[]; floors?: ReadonlyArray<{ x0: number; x1: number; y: number }> }>): string[] =>
+  beats.flatMap((b) => (b.climbStones ?? []).flatMap((c) => (b.floors ?? []).filter((f) => wholeFloor(c, f.x0, f.x1)).map((f) => stoneAgain(f.y))));
 
 /** what is wrong with a shaft, in words (none: it may be laid) */
 export function climbFaults(c: ClimbRow, floors: ReadonlyArray<{ x0: number; x1: number; y: number; thin?: number }>, world: { width: number; height: number }): string[] {

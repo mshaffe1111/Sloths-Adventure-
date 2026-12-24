@@ -42,10 +42,12 @@ export const DUG = {
   hang: 0.5,
   /** his hand this far under the top of a wall: up he goes, onto it (px) */
   top: 14,
+  /** and this far under a roof, his thumb away from the wall: up to it, and along it (px) */
+  corner: 26,
 } as const;
 
 /** a dig laid as a hall: `x0` its left side, `y` its floor (the top of row 1), rows of '.' dug and '#' rock. Row 0 is the hall's own air, all of it open */
-export interface DugHall { x0: number; y: number; rows: readonly string[]; falls?: DugFalls; /** a hall that falls: the stage's blocks it may use, by id (laid with it) */ blocks?: readonly number[]; /** the petals that lie in its rock, by id (DugFalls.finds) */ finds?: readonly number[]; /** the wall right behind his carving, by id (SHUT, ENG-W7DIG), and the one at the hall's far side, for good */ shut?: readonly [number, number]; /** the blocks for the lumps of what fell, by id (dugLumps.ts, ENG-W7DIG) */ lumps?: readonly number[]; /** where they lie now: their two sides, their top and their row */ lies?: ReadonlyArray<{ x0: number; x1: number; y: number; r: number }>; /** the row whose way out is open through its right side (DugFalls.door), once it has fallen */ out?: number; /** what fell and lies there (rock, as `rows` says; it only looks its part) */ rubble?: readonly Dug[] }
+export interface DugHall { x0: number; y: number; rows: readonly string[]; falls?: DugFalls; /** a hall that falls: the stage's blocks it may use, by id (laid with it) */ blocks?: readonly number[]; /** the petals that lie in its rock, by id (DugFalls.finds, then .seeds), and last its prize */ finds?: readonly number[]; /** the wall right behind his carving, by id (SHUT, ENG-W7DIG), and the one at the hall's far side, for good */ shut?: readonly [number, number]; /** the blocks for the lumps of what fell, by id (dugLumps.ts, ENG-W7DIG) */ lumps?: readonly number[]; /** where they lie now: their two sides, their top and their row */ lies?: ReadonlyArray<{ x0: number; x1: number; y: number; r: number }>; /** the row whose way out is open through its right side (DugFalls.door), once it has fallen */ out?: number; /** what fell and lies there (rock, as `rows` says; it only looks its part) */ rubble?: readonly Dug[] }
 /** a hall that still stands, `cols` across and `deep` rows under its air */
 export const wholeHall = (cols: number, deep: number): string[] => ['.'.repeat(cols), ...Array.from({ length: deep }, () => '#'.repeat(cols))];
 /**
@@ -61,7 +63,7 @@ export interface Dug { readonly x: number; readonly y: number }
  * the hall's side, `wide`, and `high` over its floor, far over any leap. It stands so near that whoever only holds right comes to rest against it in reach of the carving, and goes in. It goes as the hall falls. A second one, at the hall's far side, stays for good: over the hall is no way past what he dug, after it either
  */
 export const SHUT = { at: 290, wide: 30, high: 720 } as const;
-export interface DugFalls { /** a wall behind the carving till it has fallen (SHUT) */ shut?: true; squares?: readonly Dug[]; rock?: readonly Dug[]; door: { c: number; r: number }; stands?: ReadonlyArray<DugStand | null>; /** so many seeds lie in its picture: each one he dug up is a petal in the hall, where it lay (PictureLook.found); one he left is not there */ seeds?: number; /** so many petals lie in the rock: when it has fallen they are on his crusts and in his rooms (dugFinds.ts, ENG-W7DIG) */ finds?: number; /** a floor between two of his own tunnels is thin as the hall's floor is: he can ride it down */ cracks?: boolean }
+export interface DugFalls { /** a wall behind the carving till it has fallen (SHUT) */ shut?: true; squares?: readonly Dug[]; rock?: readonly Dug[]; door: { c: number; r: number }; stands?: ReadonlyArray<DugStand | null>; /** so many seeds lie in its picture: each one he dug up is a petal in the hall, where it lay (PictureLook.found); one he left is not there */ seeds?: number; /** the story find (finds.ts id) that lies in its picture among them, once (dig.ts `r`): dug up it lies in the hall where it lay, as itself (plainFindArt.ts); left there, nobody ever sees it */ prize?: string; /** where they lie in it, by square (the level check digs to them: dugView.ts) */ seedsAt?: readonly Dug[]; prizeAt?: Dug; /** so many petals lie in the rock: when it has fallen they are on his crusts and in his rooms (dugFinds.ts, ENG-W7DIG) */ finds?: number; /** a floor between two of his own tunnels is thin as the hall's floor is: he can ride it down */ cracks?: boolean }
 export type DugStand = 'petal' | 'heart';
 /** the column of the sill he steps out on */
 export const SILL = 0;
@@ -388,11 +390,14 @@ export function dugStep(h: DugHall, s: DugHold, pad: DugPad, dt: number): DugPla
   if (pad.y < 0) s.slip = undefined;
   if (s.slip && pad.y > 0) return at('drop');
   if (s.kept !== undefined && (s.kept += dt) >= DUG.hang) return at('drop');
-  // (at a wall's top under a roof, the thumb away from the wall: on along the roof)
-  if (pad.x === -s.d && !pad.y && rockAt(h, c, wall - 1) && s.hy - topOf(h, wall) <= 6) {
+  // (at a wall's top under a roof, the thumb away from the wall: on along the roof. So with up held as well, and from a little lower, up the last of it first: a finger let go of up some px too soon hung in that
+  //  corner for good, "left" doing nothing; ENG-W6MUD's film of 7-6, 12-24)
+  const under0 = pad.x === -s.d && pad.y <= 0 && rockAt(h, c, wall - 1) ? s.hy - topOf(h, wall) : Infinity;
+  if (under0 <= 6) {
     Object.assign(s, { on: 'roof', hx: s.hx - s.d * DUG.body, hy: topOf(h, wall) });
     return at();
   }
+  if (under0 <= DUG.corner) pad = { ...pad, x: 0, y: -1 };
   // (steered toward the rock at its foot, where there is room under it: round it)
   if (pad.x === s.d && !pad.y) { const r = rowAt(h, s.hy + 0.01); if (!rockAt(h, c + s.d, r + 1) && !rockAt(h, c, r + 1) && topOf(h, r + 1) - s.hy < DUG.foot) pad = { ...pad, y: 1 }; }
   if (pad.y !== 1) s.slide = s.down = undefined;

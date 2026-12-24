@@ -4,6 +4,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { layout73, MARKS_73, WORDS_73 } from './direct/level73.ts';
 import { CROWNS_TOY } from './direct/level73.ts';
+import { CHAIR } from './chairWall.ts';
+import { DOT_HINTS } from './finds.ts';
+import { busiestScreen, PER_SCREEN } from './petals.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import type { RealPlay } from './realPlay.ts';
 import type { DirectLayout, Setting } from './direct/lay.ts';
@@ -40,9 +43,21 @@ test('the first chair that leaves him, the toucan\'s, stands over a dry dip, and
 });
 
 test('three flags: before each carving, and where the ground ends; a put-back never costs him a carving or the channel again', () => {
-  for (const s of SETTINGS) { const M = MARKS_73[s]; assert.deepEqual(all(s, 'flags').map((f) => f.x), [700, M.edge - 110, M.bank + 21]); assert.ok(M.bank + 21 < M.second - 134, 'he is put back out of the carving\'s reach');
-    // (the third in the middle of the gate's arch, 12-23: seen through it)
-    const g = all(s, 'floors').find((q) => q.stone === 'gate')!; assert.ok(M.bank + 21 > g.x0 + 24 && M.bank + 21 + 46 < g.x1 - 22, 'pole and cloth between its piers'); }
+  for (const s of SETTINGS) { const M = MARKS_73[s]; assert.deepEqual(all(s, 'flags').map((f) => f.x), [700, M.edge - 110, M.bank + 106]); assert.ok(M.bank + 106 < M.second - 134, 'he is put back out of the carving\'s reach');
+    // (the third clear between the gate and the carving's picture: the painted flag is about 60 wide)
+    const g = all(s, 'floors').find((q) => q.stone === 'gate')!; assert.ok(M.bank + 106 > g.x1 + 10 && M.bank + 106 + 60 < M.second - 108, 'pole and cloth stand free'); }
+});
+
+test('the snail: one find, on the sill between the two fives, off the way up, under nothing that moves, far from flag, door and carving; the hint is the lead\'s', () => {
+  assert.equal(DOT_HINTS.w7_snail, 'The Hollow Crowns. Ten chairs, and not one is for him.');
+  for (const s of SETTINGS) {
+    const M = MARKS_73[s], f = all(s, 'finds'); assert.deepEqual(f.map((q) => [q.id, q.floor]), [['w7_snail', M.terrace]]);
+    const x = f[0].x, L = layout73(s), seats = [0, 1, 2, 3, 4].map((c) => M.ten + (c + 0.5) * CHAIR.col);
+    assert.ok(x > Math.max(...seats) + CHAIR.w / 2 - 4 && x < M.ten + 284, 'beside the last column of seats, before the shaft\'s wall');
+    for (const q of [...all(s, 'flags').map((k) => [k.x, k.floor]), [L.exit.x, L.exit.floor], ...all(s, 'pictures').map((k) => [k.x, k.floor])]) assert.ok(Math.hypot(q[0] - x, q[1] - M.terrace) > 200, `${q}`);
+    // (from the first seat over it, and from where he lands on the sill, he does not take it by chance)
+    assert.ok(Math.hypot(x - Math.max(...seats), 80 - 6) > 40 && x - (M.ten + 125) > 100);
+  }
 });
 
 test('the lead\'s words, one place each', () => {
@@ -60,6 +75,28 @@ test('a thumb that never looks, holding right and jumping from the flag, ends in
       n++; if (back) { wet++; assert.ok(Math.abs(r.p.x - (M.edge - 110)) < 40, `back at ${r.p.x}`); assert.equal(hp - r.p.hp!, s === 'easy' ? 0 : 1, `${s}: ${hp} to ${r.p.hp}`); }
     }
     assert.ok(wet >= n * 0.9, `${s}: ${wet} of ${n} in the water`);
+  }
+});
+
+// (12-24: carved in stone, the terrace's end was no ground any more to be set back on, and whoever missed came back before the dip. A test that begins on it never saw that: he comes the way he comes)
+test('a miss in the channel costs the way back to the terrace\'s end and no further, though he has stood on the terrace before the dip', () => {
+  for (const s of SETTINGS) {
+    const M = MARKS_73[s], r = sim(s, FIVE[0]); r.safe = false;
+    for (const x of [M.dip[0] - 100, M.edge - 60]) { r.stand(x, M.terrace); for (let i = 0; i < 12; i++) r.frame({}); }
+    r.stand(M.frog.x, M.frog.y); let low = 0; for (let i = 0; i < 260 && !(low > M.court && r.p.grounded); i++) { r.frame({}); low = Math.max(low, r.p.y); }
+    assert.ok(low > M.court, 'he has been in the water'); assert.ok(r.p.x > M.dip[1] && r.p.y === M.terrace, `${s}: back at ${r.p.x}, ${r.p.y}`);
+  }
+});
+
+// (the ones he left hanging on the way down can be in one picture with those that lie under the ten; both as they really hang and lie, not where the lay parks them)
+test('never more than six petals in one picture', () => {
+  for (const s of SETTINGS) for (const o of FIVE) {
+    const r = sim(s, o), M = MARKS_73[s], w = (r.e.pieces as unknown as Array<{ kind: string }>).find((q) => q.kind === 'chairWall') as unknown as ChairWallPiece; r.safe = false;
+    r.stand(M.ten - 60, M.court); for (let i = 0; i < 60; i++) r.frame({});
+    // (his order is given here, so the ten's do not fall: they lie evenly along the wall's foot, chairWallPiece.ts loose())
+    const hang = w.walls[1].petals.flatMap((q) => (q && !q.collected ? [{ x: q.x, y: q.y }] : [])), n = all(s, 'chairWalls').find((q) => q.x === M.ten)!.shakes!; assert.deepEqual([hang.length, n], [3, 3]);
+    const P = [...hang, ...Array.from({ length: n }, (_, k) => ({ x: M.ten + ((k + 0.5) * CHAIR.cols * CHAIR.col) / n, y: M.court - 30 })), ...all(s, 'petals').map((q) => ({ x: q.x, y: q.floor - 34 }))];
+    const b = busiestScreen(P); assert.ok(b.n <= PER_SCREEN, `${s} ${o}: ${b.n} at ${b.x}, ${b.y}`);
   }
 });
 

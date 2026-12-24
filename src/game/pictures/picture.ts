@@ -12,7 +12,7 @@ export const DY: Readonly<Record<Way, number>> = { left: 0, right: 0, up: -1, do
 export const BACK: Readonly<Record<Way, Way>> = { left: 'right', right: 'left', up: 'down', down: 'up' };
 
 /** a square of a picture's grid */
-export interface Square { x: number; y: number }
+export interface Square { x: number; y: number; /** the one thing of its kind that lay there (dig.ts `r`), not a seed */ prize?: true }
 
 /** every picture is one board, the same however the phone is held: turned, only its frame moves. It is this many squares wide, and as many high; one alone is lower (dig.ts DIG_SHORT, the lead, 12-23) */
 export const BOARD = 9;
@@ -54,6 +54,10 @@ export interface PictureLook {
   /** him alone (PictureGame.drawHim), whoever asks sets the place and the size */
   him?(ctx: CanvasRenderingContext2D, at: { x: number; y: number } | null, whole: number, rubbing: boolean): void;
   round: string;
+  /** the stage as it stood behind it, dimmed, just as it lay round the picture: it stays there while what he dug falls (7-6; the lead, 12-24: one flat slate took its place). False: not kept for a screen this size */
+  world?(ctx: CanvasRenderingContext2D, w: number, h: number): boolean;
+  /** he is out again: its memory is given back */
+  free?(): void;
   /** what he dug up in it, by square: out in the hall each lies where it lay (dugHallPiece.ts) */
   found?: readonly Square[];
 }

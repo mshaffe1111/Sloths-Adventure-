@@ -21,7 +21,7 @@ import { EXTRA_STAGES } from './extraStages.ts';
 import { KIT_STAGE_ID, kitStageConfig } from './kitStage.ts';
 import { FEEL_PAIR_ID, feelPairConfig } from './feelPairStage.ts';
 import { setLayoutVariant } from './stageGenerator.ts';
-import { newAirDrive, swingClockAt, swingSetup, vineAmp, vineAngle, vineOmega } from './physics.ts';
+import { blockBeside, newAirDrive, swingClockAt, swingSetup, vineAmp, vineAngle, vineOmega, WALL_H } from './physics.ts';
 import { newGlide } from './glide.ts';
 import type { GeneratedStage } from './stageGenerator.ts';
 import type { Collectible, InputState, LevelConfig, Platform, PlayerState, Rope, Vine } from './types.ts';
@@ -213,6 +213,14 @@ export class RealPlay {
     if (e.cast) this.castAtStart = (e.enemies as Array<Record<string, unknown>>).map((en) => [en, Object.fromEntries(Object.entries(en).filter(([k, v]) => k !== 'kit' && (v === null || typeof v !== 'object')))] as const);
   }
 
+  /** THE FIRST-TIME LESSONS, as a brand-new save gets them: they are stubbed out here as cosmetic, so no test of a level could see one land. From here on they are asked as in the game, and each is
+   *  noted as it comes, with where he was. (DIRECT-61: "Reach the shrine" came over the ten chairs of 7-3, and nothing saw it) */
+  teaches(): Array<{ id: string; x: number; y: number; t: number }> {
+    const e = this.e, got: Array<{ id: string; x: number; y: number; t: number }> = [];
+    delete e.lessonTick; e.lessonSeen = new Set(); e.callbacks.onLesson = (id: string) => got.push({ id, x: e.player.x, y: e.player.y, t: e.gameTime });
+    return got;
+  }
+
   private castAtStart: ReadonlyArray<readonly [Record<string, unknown>, Record<string, unknown>]> = [];
 
   /**
@@ -299,6 +307,21 @@ export class RealPlay {
   stand(x: number, y: number) {
     this.settle();
     Object.assign(this.p, { x, y, grounded: true });
+  }
+
+  /** the rock his body would be in, put there (engine.ts's own measure of a wall, 19 px to each side of him); null: he is clear (ENG-W6HERD) */
+  inRock(x: number, y: number): Platform | null {
+    return this.platforms.find((q) => q.type === 'solid' && !q.broken && q.height >= WALL_H && x + 19 > q.x + 2 && x - 19 < q.x + q.width - 2 && blockBeside(y, this.p.height, q)) ?? null;
+  }
+
+  /**
+   * `stand` FOR WHOEVER WANTS TO PROVE SOMETHING (a trap, a way through): it refuses, loudly, a place inside a rock. The engine stops him at a face he comes to from outside; from inside it lets him walk
+   * on through the earth. 12-24: put 8 px into one he "fell" into a pit nobody can reach, on the page too, and I told the lead it was a trap. What it starts is still only a guess till he has WALKED there
+   */
+  put(x: number, y: number) {
+    const q = this.inRock(x, y);
+    if (q) throw new Error(`put at ${Math.round(x)}, ${Math.round(y)} he would be inside a rock (platform ${q.id}, x ${Math.round(q.x)}-${Math.round(q.x + q.width)}, y ${Math.round(q.y)}-${Math.round(q.y + q.height)}): from in there he walks through it, and nothing he then does is true. He stops 19 px before a face`);
+    this.stand(x, y);
   }
 
   /** put him in the air at (x, y), moving (vx, vy) */
