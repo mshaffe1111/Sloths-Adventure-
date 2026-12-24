@@ -103,8 +103,9 @@ export interface PieceHost {
    * a host that has no guide (a test's)
    */
   say?(text: string): void;
-  /** he has caught a petal of the piece's own, at (x, y): it counts, sounds and shows its number as any petal does. Unset on a test's host */
-  petal?(x: number, y: number): void;
+  /** he has caught a petal of the piece's own, at (x, y): it counts, sounds and shows its number as any petal does. `row` (1, 2, 3 …): it is one of many
+   *  that hang in a row, and counts plain: 100, no chain feeds on it or is fed by it; its note is its place in the row. Unset on a test's host */
+  petal?(x: number, y: number, row?: number): void;
   /**
    * Dot's HELP when he is lost (lostWatch.ts, ENG-37B): struggle help in the level's own words, through her one queue (one voice at a
    * time), said on Help and Tips, never on Quiet. `key` is the rung's own (said once); `at` is where she flies to (world px), a little way

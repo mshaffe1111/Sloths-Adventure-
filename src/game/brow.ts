@@ -51,9 +51,11 @@ export interface BrowRun {
   wonder: number;
   /** nothing begins and nothing tips for so long: he is shown how the last part goes on (s) */
   rest: number;
+  /** just after it the face tips only softly, for so long still (s) */
+  soft: number;
   log: Array<[number, number]>;
 }
-export const newBrow = (easy: boolean, x = 0): BrowRun => ({ t: 0, easy, three: [1, 2, 3].map((k) => ({ x: x - k * BROW.gap, goes: false })), tilt: 0, y: 0, n: 0, part: null, over: 0, lost: 0, here: 0, back: 0, done: 0, still: 0, helps: false, help: 0, stepT: 0, moved: false, stood: 0, to: 0, toY: 0, slid: 0, wonder: 0, rest: 0, log: [[0, x]] });
+export const newBrow = (easy: boolean, x = 0): BrowRun => ({ t: 0, easy, three: [1, 2, 3].map((k) => ({ x: x - k * BROW.gap, goes: false })), tilt: 0, y: 0, n: 0, part: null, over: 0, lost: 0, here: 0, back: 0, done: 0, still: 0, helps: false, help: 0, stepT: 0, moved: false, stood: 0, to: 0, toY: 0, slid: 0, wonder: 0, soft: 0, rest: 0, log: [[0, x]] });
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 /** where it lifts: at the very end first, and as the face sinks it slides on toward its place under the middle */
 export const gripAt = (s: BrowRun): number => BROW.at - BROW.creep * clamp((s.y - s.n * BROW.notch) / BROW.notch, 0, 1);
@@ -94,15 +96,18 @@ export function stepBrow(s: BrowRun, dt: number, x: number, air: boolean, walks:
   const seen = s.log[0][1], d = seen < 0 ? 1 : -1;
   s.three.forEach((q, i) => { walk(q, clamp(seen + d * BROW.gap * (i + 1) + s.help, -BROW.edge - 8, BROW.edge + 8), 3); q.x = clamp(q.x + slope * dt, -BROW.edge - 8, BROW.edge + 8); });
   if (s.back > 0) return out;
-  if (s.rest > 0) { s.rest -= dt; s.tilt *= Math.exp(-dt * 4); return out; }
+  if (s.rest > 0) { s.rest -= dt; s.tilt *= Math.exp(-dt * 4); if (s.rest <= 0) s.soft = SHOWN.soft; return out; }
   if (!s.part) { s.part = { t: 0 }; out.push('tips'); }
   if (!s.part.t) { s.wonder = 0; s.moved = false; s.still = 0; s.helps = false; s.help = 0; }
+  // (he has just been shown a part and stands where the last one had him: all of it, the tipping and the next hand, comes on by and by, or who looked would pay for looking)
+  const soft = s.soft > 0 ? Math.max(0.05, 1 - s.soft / SHOWN.soft) : 1;
+  s.soft = Math.max(0, s.soft - dt);
   const b = breathOf(s), was = s.part.t;
-  s.part.t += dt;
+  s.part.t += dt * soft;
   if (was <= b && s.part.t > b) out.push('shoves');
   if (walks) { s.moved = true; if (Math.abs(x - s.stood) > BROW.moves) { s.stood = x; s.still = 0; s.helps = false; s.help = 0; s.slid = 0; } }
   const rests = waits(s), want = rests ? -s.to * BROW.waits : s.still >= BROW.still && !cared(s) ? 1.3 * (Math.sign(s.tilt) || 1) : turn(s, x, air) / tipsOf(s);
-  s.tilt += (clamp(want, -1.6, 1.6) - s.tilt) * Math.min(1, dt / BROW.slow);
+  s.tilt += (clamp(want, -1.6, 1.6) * soft - s.tilt) * Math.min(1, dt / BROW.slow);
   const held = s.part.t > b + BROW.grab, flat = Math.abs(s.tilt) < levelOf(s);
   if (!s.moved && held && !flat && (s.wonder += dt) >= BROW.wonders) { s.helps = true; s.still = Math.max(s.still, BROW.still); }
   if (held && !flat) s.still += dt; else if (!s.helps && !(s.still >= BROW.still)) s.still = 0;
@@ -140,8 +145,9 @@ export const topOf = (s: BrowRun): number => (s.y / BROW.notch) * FACE.step;
 /** the face's top at x (px from its top at rest) */
 export const surface = (s: BrowRun, x: number): number => topOf(s) + x * Math.tan(angle(s.tilt));
 /** HE SEES HIM BUILT (READ-2: sideways the parts fell out of the picture; the lead, 8:47 PM): as a part drops, the view opens and goes down to his feet for one breath, he still in it, till it lies on the others; then in
- *  again, and only then the next hand comes. The first time so long, then shorter (the lead, 8:59 PM); of it the view goes in again for so long at the end; how far it may open; and the feet, the first of all, stand a full second in it and so far up from its edge (the lead, 9:12 PM: they tell him what is being built) (s, s, s, times the usual, px) */
-export const SHOWN = { first: 2.8, long: 1.4, in: 0.4, wide: 2.9, low: 120 } as const;
+ *  again, and only then the next hand comes. The first time so long, then shorter (the lead, 8:59 PM); of it the view goes in again for so long at the end; how far it may open; and the feet, the first of all, stand a full second in it and so far up from its edge (the lead, 9:12 PM: they tell him what is being built) (s, s, s, times the usual, px).
+ *  And after it the face comes to tip only by and by, for so long (s) */
+export const SHOWN = { first: 2.8, long: 1.4, in: 0.4, wide: 2.9, low: 120, soft: 0.8 } as const;
 /** the end, since he is whole (s): the view goes back, the eyes open, and for two seconds there is nothing else on the screen; then GOOD. and the moss, then the other eight words in the
  *  order he met them; his thumb is free from the eyes on; about 8.5 s in all (the lead, 6:05 and 6:11 PM) */
 export const END = { back: [0.4, 1.7], eyes: [1.8, 2.6], good: 4.6, moss: 4.6, words: 6, each: 0.28, over: 9 } as const;
