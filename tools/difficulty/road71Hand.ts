@@ -94,7 +94,7 @@ export function playRoad(setting: Setting, who: Who, seed: number, eye?: (s: See
   h.run(Y71.j + LONG_71.face - 20);
   const again = (row: number, name: string, face: number, go: () => boolean): boolean => {
     for (let n = 0; ; n++) {
-      h.walk(face, 30, 12); if (n) h.wait(h.rnd() * h.late); else h.see(); // (the first time he did not know it was there)
+      if (n) h.run(face + 40, 14); h.walk(n ? face + 36 : face, n ? 8 : 30, 12); if (n) h.wait(h.rnd() * h.late); else h.see(); // (the first time he did not know it was there)
       if (go()) return true;
       lost++;
       if (n > 8) return false;

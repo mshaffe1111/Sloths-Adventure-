@@ -31,7 +31,7 @@ export const WIDE_71 = { home: 60, thin: 130, tiles: [[130, 240, 0], [330, 440, 
 /** W: px from its start; the way up: right, left, left, right, right, and on to the wall. The third is plain */
 export const WALL_71 = { home: 400, step: 112, up: [[480, 600], [300, 420], [120, 240], [300, 420], [480, 600]], plain: 2, wall: [660, 860] } as const;
 /** J: px from its start */
-export const LONG_71 = { flag: 60, face: 260, hops: [660, 1240], tiles: [860, 980, 1100], step: 40, gate: 1540, tall: 200 } as const;
+export const LONG_71 = { flag: 60, face: 260, hops: [660, 1240], tiles: [860, 980, 1100], step: 40, gate: 1540, tall: 200, /** (s) its gate stands open for less than the others */ rest: { normal: 1.5, easy: 3 } } as const;
 /** R: px from its start; each tile and each plain one: [from, to] */
 export const LOOSE_71 = { flag: 60, road: 400, tiles: [[400, 520], [620, 730], [920, 1030], [1130, 1240], [1240, 1350]], plain: [820, 920], on: 1440, ledge: [530, 610], deep: 180, up: 85 } as const;
 /** Q: px from its face's middle. The step, the shelf and the loose tile on it, up from the road; the gate, up on the quiet end, and the cracked tile before it. From the shelf up
@@ -75,7 +75,7 @@ export function build71(s: Setting, from: Start71 = 'foot'): DirectLayout {
   eight.floors = eight.floors!.map((f) => (f.y === TOP && f.x0 === EX + EIGHT.way.x0 ? { ...f, x1: FX } : f.y === G ? { ...f, x1: Y71.width } : f));
   eight.floors.push(stone(EX + EIGHT.way.x1 + 60, EX + EIGHT.way.x1 + 90, TOP + 24, G - TOP - 24));
   const nine = moved(b9, RX - NINE.x, 0);
-  const longFace: FaceRow = { x: JX + L.face, floor: G, rise: L.tall - 26, answer: { x: JX + L.gate, floor: G, gate: L.tall }, groove: [{ x: JX + L.face + 60, y: G + 100 }, { x: JX + L.gate, y: G + 100 }, { x: JX + L.gate, y: G + 4 }] };
+  const longFace: FaceRow = { x: JX + L.face, floor: G, rise: L.tall - 26, answer: { x: JX + L.gate, floor: G, gate: L.tall, rest: L.rest }, groove: [{ x: JX + L.face + 60, y: G + 100 }, { x: JX + L.gate, y: G + 100 }, { x: JX + L.gate, y: G + 4 }] };
   const [t0, t1] = [KX + K.tile[0], KX + K.tile[1]], home = { x: KX + K.home, y: TOP };
   const q0 = QX - 700, /** (over the road: laid with Q, whose gate stands on it) */ over: Floor[] = [
     stone(QX + Q.last[1], RX - 340, Y71.last, 60), stone(q0, QX + Q.last[0], Y71.last, 60), stone(q0 - 40, q0, Y71.last - 260, 320),

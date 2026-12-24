@@ -1,6 +1,6 @@
 /**
- * 7-1's PAGE, PLAYED BY TWO THUMBS on the built page in real time, both ways up (DIRECT-64; after ENG-W7DIG's digplay.mjs): real touch events only, the left thumb steers, the right
- * one flicks up for a jump. It says whether each start gets to the door, how long it took, any page error, and leaves stills.
+ * 7-1's PAGE, PLAYED BY TWO THUMBS on the built page in real time, both ways up (DIRECT-64; after ENG-W7DIG's digplay.mjs): only touches on the glass, through the game's own
+ * touch layer: the left thumb steers, the right one flicks up for a jump. The thumbs move inside the page (a hand on a slow wire was late for every second hop). It says whether each start gets to the door, how long it took, any page error, and leaves stills.
  *   python3 tools/testlink/build.py --toy road && node tools/testlink/roadplay.mjs <out dir> [--from foot,J,eight,K,room,last] [--setting normal|easy] [--forgets]
  */
 import fs from 'node:fs';
@@ -17,59 +17,69 @@ const srv = http.createServer((q, r) => { const f = path.join(dist, decodeURICom
 await new Promise((r) => srv.listen(0, '127.0.0.1', r));
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] });
 let bad = 0;
+const LOG = process.argv.includes('--log');
+/** the two thumbs, in the page: each frame they look and move */
+function thumbs() {
+  const W = innerWidth, H = innerHeight, L = { id: 11, x: W * 0.25, y: H * 0.8, dir: 0, el: null }, R = { id: 12, x: W * 0.75, y: H * 0.8, el: null };
+  const touch = (f) => new Touch({ identifier: f.id, target: f.el, clientX: f.x, clientY: f.y, radiusX: 8, radiusY: 8 }), send = (type, f) => { const all = [L, R].filter((q) => q.el && (type !== 'touchend' || q !== f)).map(touch); f.el.dispatchEvent(new TouchEvent(type, { bubbles: true, cancelable: true, touches: all, targetTouches: all, changedTouches: [touch(f)] })); };
+  const down = (f) => { f.el = document.elementFromPoint(f.x, f.y); send('touchstart', f); }, end = (f) => { if (f.el) { send('touchend', f); f.el = null; } };
+  const frame = () => new Promise((r) => requestAnimationFrame(r)), e = () => window.__toy.engine(), p = () => e().player, floors = () => e().platforms.filter((q) => !q.broken);
+  const lean = (dir) => {
+    if (dir === L.dir) return;
+    if (!dir) { L.dir = 0; end(L); L.x = W * 0.25; return; }
+    if (L.el && (L.x < 60 || L.x > W * 0.42)) { end(L); L.x = W * 0.25; }
+    if (!L.el) down(L);
+    // (turning, the thumb goes back past where it came down)
+    const by = L.dir ? 26 : 14;
+    L.dir = dir; for (let i = 0; i < 3; i++) { L.x += dir * by; send('touchmove', L); }
+  };
+  const lift = () => end(R);
+  const flick = async () => { lift(); R.y = H * 0.8; down(R); for (let i = 0; i < 2; i++) { await frame(); R.y -= 36; send('touchmove', R); } };
+  /** he does this every frame till it says so (true, or a word), for s seconds of the game */
+  const till = async (s, fn) => { const t0 = e().gameTime, w0 = performance.now(); while (e().gameTime - t0 < s && performance.now() - w0 < s * 4000) { const k = await fn(p()); if (k) return k; await frame(); } lift(); lean(0); return false; };
+  const wait = (s) => till(s, () => false);
+  const walk = (x, near, s) => till(s, async (q) => { const d = x - q.x; if (Math.abs(d) <= near) { lean(0); return q.grounded && Math.abs(q.vx) < 30; } if (Math.abs(d) < 40) { lean(Math.sign(d)); await frame(); lean(0); await wait(0.12); return false; } lean(Math.sign(d)); return false; });
+  const run = (x, gaps, s, floor) => { let at = -9; return till(s, async (q) => {
+    if (document.querySelector('.ft-again') || (q.grounded && q.x >= x)) return true;
+    if (q.y > floor) { lean(0); lift(); return 'fell'; }
+    lean(1);
+    if (!q.grounded || e().gameTime - at < 0.2) { if (q.vy > -100) lift(); return false; }
+    const all = floors(), block = all.some((f) => f.type === 'solid' && f.height >= 50 && q.y - f.y < 130 && q.y > f.y + 6 && q.y - 48 < f.y + f.height && f.x >= q.x && f.x - q.x < 84), ends = gaps && !all.some((f) => Math.abs(f.y - q.y) < 5 && f.x <= q.x + 36 && f.x + f.width >= q.x + 36);
+    if (block || ends) { at = e().gameTime; await flick(); }
+    return false;
+  }); };
+  const hop = ([x0, x1, y], s) => { let again = false, at = -9; return till(s, async (q) => {
+    const l = Math.min(x0 + 24, (x0 + x1) / 2), r = Math.max(x1 - 24, (x0 + x1) / 2), to = q.x < l ? l : q.x > r ? r : q.x, d = to - q.x;
+    if (q.grounded && Math.abs(q.y - y) < 4 && q.x > x0 - 12 && q.x < x1 + 12) { lift(); lean(0); return true; }
+    if (q.grounded) {
+      if (e().gameTime - at < 0.2) return false;
+      lift(); again = false;
+      if (Math.abs(d) > 130) { lean(Math.sign(d)); const f = floors().find((k) => k.id === e().standingOnId), lip = f ? (d > 0 ? f.x + f.width - q.x : q.x - f.x) : 99; if (lip > 26) return false; }
+      lean(Math.abs(d) > 8 ? Math.sign(d) : 0); at = e().gameTime; await flick(); return false;
+    }
+    lean(Math.abs(d) < 8 ? 0 : Math.sign(d));
+    if (!again && q.vy > -130 && q.y > y - 12) { again = true; await flick(); } else if (again && q.vy > 0) lift();
+    return false;
+  }); };
+  /** on to the tile and back: his foot on it, and off again to x */
+  const back = async (y, x0, x1, to) => { const d = to < x0 ? 1 : -1; if (!(await till(5, (q) => { if (q.grounded && Math.abs(q.y - y) < 4 && q.x > x0 + 2 && q.x < x1 - 2) return true; lean(d); return false; }))) return false; return walk(to, 12, 5); };
+  window.__thumbs = { lean, lift, walk, run, hop, back };
+}
 const play = async (name, width, height, start) => {
   const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1, isMobile: true, hasTouch: true }), page = await ctx.newPage(), errors = [], tag = `${start}-${name}`;
   page.on('pageerror', (e) => errors.push(e.message.slice(0, 200)));
   page.on('console', (m) => { if (m.type() === 'error' && !/404/.test(m.text())) errors.push(m.text().slice(0, 200)); });
   const shot = (n) => page.screenshot({ path: path.join(out, `${tag}-${n}.jpg`), type: 'jpeg', quality: 84 }), wait = (ms) => page.waitForTimeout(ms);
-  const cdp = await ctx.newCDPSession(page), L = { x: width * 0.25, y: height * 0.8, id: 1, down: false, dir: 0 }, R = { x: width * 0.75, y: height * 0.8, id: 2, down: false };
-  const send = (type) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: [L, R].filter((f) => f.down).map(({ x, y, id }) => ({ x, y, id })) });
-  /** (this Chromium ends the fingers a touchEnd NAMES, and leaves the others down) */
-  const end = (f) => { f.down = false; return cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [{ x: f.x, y: f.y, id: f.id }] }); };
-  /** the left thumb leans that way (1, -1), or comes off (0) */
-  const lean = async (dir) => {
-    if (dir === L.dir) return;
-    if (!dir) { L.dir = 0; await end(L); L.x = width * 0.25; return; }
-    if (!L.down) { L.down = true; await send('touchStart'); }
-    L.dir = dir; for (let i = 0; i < 3; i++) { L.x += dir * 16; await send('touchMove'); } if (L.x < 30 || L.x > width * 0.45) { await end(L); L.x = width * 0.25; L.dir = 0; await lean(dir); }
-  };
-  const flick = async () => { await lift(); R.down = true; R.y = height * 0.8; await send('touchStart'); for (let i = 0; i < 3; i++) { R.y -= 26; await send('touchMove'); await wait(14); } };
-  const lift = async () => { if (R.down) await end(R); };
+  const T = (fn, ...a) => page.evaluate(([fn, a]) => window.__thumbs[fn](...a), [fn, a]);
+  const lean = (dir) => T('lean', dir), lift = () => T('lift');
   const S = () => page.evaluate(() => { const e = window.__toy.engine(), p = e.player, f = e.pieces.find((q) => q.kind === 'face'); return { x: p.x, y: p.y, vy: p.vy, g: p.grounded, on: e.standingOnId, t: e.gameTime, hp: p.hp, done: !!document.querySelector('.ft-again'), faces: f.runs.map((r) => [r.phase[0] + r.phase[1], Math.round(r.up)]), door: e.pieces.find((q) => q.kind === 'greatDoor').runs[0].phase }; });
   const floors = () => page.evaluate(() => window.__toy.engine().platforms.filter((q) => !q.broken).map((q) => ({ id: q.id, x: q.x, y: q.y, w: q.width, h: q.height, type: q.type })));
   const stuck = async (what) => { throw new Error(`${what}: ${JSON.stringify(await S())}`); };
   const until = async (fn, s, what) => { for (const end = Date.now() + s * 1000; Date.now() < end; await wait(16)) { const q = await S(); if (fn(q)) return q; } return stuck(what); };
-  /** walks to x and stands there */
-  const walk = async (x, near = 14, s = 14) => { for (const end = Date.now() + s * 1000; Date.now() < end; await wait(8)) { const q = await S(), d = x - q.x; if (q.g && Math.abs(d) <= near) { await lean(0); return; } await lean(Math.abs(d) <= near ? 0 : Math.sign(d)); if (Math.abs(d) < 45 && Math.abs(d) > near) { await wait(45); await lean(0); await wait(60); } } await stuck(`walks to ${Math.round(x)}`); };
-  /** runs to x (rightward) and jumps what stands in his way, and where the road ends (`gaps`) */
-  const run = async (x, { gaps = false, s = 16, floor = Infinity } = {}) => {
-    const all = await floors(); let at = 0;
-    for (const end = Date.now() + s * 1000; Date.now() < end; await wait(4)) {
-      const q = await S(); if (q.done || (q.g && q.x >= x)) return true; if (q.y > floor) { await lean(0); await lift(); return false; }
-      await lean(1);
-      if (!q.g || Date.now() - at < 300) { if (q.vy > -100) await lift(); continue; }
-      const block = all.some((f) => f.type === 'solid' && f.h >= 50 && q.y - f.y < 130 && q.y > f.y + 6 && q.y - 48 < f.y + f.h && f.x >= q.x && f.x - q.x < 100), ends = gaps && !all.some((f) => Math.abs(f.y - q.y) < 5 && f.x <= q.x + 42 && f.x + f.w >= q.x + 42);
-      if (block || ends) { await flick(); at = Date.now(); }
-    }
-    return stuck(`runs to ${Math.round(x)}`);
-  };
-  /** one hop on to the floor under [x0, x1] at height y */
-  const hop = async ([x0, x1, y], s = 9) => {
-    const mid = (x0 + x1) / 2; let up = 0, again = false;
-    for (const end = Date.now() + s * 1000; Date.now() < end; await wait(4)) {
-      const q = await S(), l = x0 + 24, r = x1 - 24, to = q.x < l ? l : q.x > r ? r : q.x, d = to - q.x;
-      if (q.g && Math.abs(q.y - y) < 4 && q.x > x0 - 12 && q.x < x1 + 12) { await lift(); await lean(0); return true; }
-      if (q.g) {
-        await lift(); again = false;
-        if (Date.now() - up < 250) continue;
-        if (Math.abs(d) > 150) { await lean(Math.sign(d)); continue; }
-        await lean(Math.abs(d) > 8 ? Math.sign(d) : Math.sign(mid - q.x) * (Math.abs(mid - q.x) > 30 ? 1 : 0)); await flick(); up = Date.now(); continue;
-      }
-      await lean(Math.abs(d) < 8 ? 0 : Math.sign(d));
-      if (!again && q.vy > -60 && q.y > y - 12) { await lift(); await flick(); again = true; } else if (again && q.vy > 0) await lift();
-    }
-    await lift(); await lean(0); return false;
-  };
+  const ok = async (did, what) => (did ? true : stuck(what));
+  const walk = async (x, near = 14, s = 14) => ok(await T('walk', x, near, s), `walks to ${Math.round(x)}`);
+  const run = async (x, { gaps = false, s = 16, floor = 1e9 } = {}) => { const did = await T('run', x, gaps, s, floor); return did === 'fell' ? false : ok(did, `runs to ${Math.round(x)}`); };
+  const hop = async (to, s = 9) => { const did = await T('hop', to, s); if (!did && LOG) console.log(`${tag}: no hop on to ${to.map(Math.round)}: ${JSON.stringify(await S()).slice(0, 90)}`); return did; };
   /** up a row of floors; fallen, from whichever he stands on */
   const climb = async (row, s = 60) => {
     for (const end = Date.now() + s * 1000; Date.now() < end; ) {
@@ -80,10 +90,11 @@ const play = async (name, width, height, start) => {
     await stuck('climbs');
   };
   /** on to the tile and back: his foot on it, and off again to x */
-  const back = async (y, x0, x1, to) => { const d = to < x0 ? 1 : -1; await lean(d); await until((q) => q.g && Math.abs(q.y - y) < 4 && q.x > x0 + 4 && q.x < x1 - 4, 5, 'the tile'); await lean(0); await walk(to, 12, 5); };
+  const back = async (y, x0, x1, to) => ok(await T('back', y, x0, x1, to), 'on to the tile and back');
   try {
     await page.goto(`http://127.0.0.1:${srv.address().port}/`);
     await page.waitForFunction(() => window.__toy?.engine?.()?.player?.grounded, null, { timeout: 60000 });
+    await page.evaluate(thumbs);
     await page.tap('.ft-chip'); await wait(200); if (start === from[0]) await shot('0-switch');
     // (the choice is made on the switch, with a finger)
     const row = { foot: 'From the start', J: 'J: off the wall', eight: '8: seven ledges', K: 'K: step back', room: '9: the hard room', last: 'The last gate' };
@@ -131,7 +142,7 @@ const play = async (name, width, height, start) => {
       const X = Y.room, at = (a, b, u) => [X + a, X + b, TOP - u], tile = (k) => at(N[k][0], N[k][1], N[k][2]), Dd = at(N.wall[1], N.T2[0], N.mid), Rr = at(N.T2[1], N.T4[0], N.mid), W = at(-60, N.wall[0] - 160, N.high);
       await lean(0); await mark('9-flag');
       for (let n = 0; ; n++) { await walk(X + 230, 14); await climb([at(0, N.wall[0], 0), tile('T1'), at(N.wall[0], N.T2[0], N.mid)], 12); if (Math.abs((await S()).y - (TOP - N.mid)) < 5) break; if (n > 4) await stuck('T1'); marks.push('T1 fell'); }
-      await back(TOP - N.mid, X + N.T2[0], X + N.T2[1], X + N.T2[0] - 32); await face(9, 'gate A'); await mark('9-A'); await hop(Rr); await back(TOP - N.mid, X + N.T4[0], X + N.T4[1], X + N.T4[0] - 14); await face(10, 'gate B'); await mark('9-B'); await hop(Dd); await climb([Dd, tile('T3'), W], 20); await walk(X - 30, 20);
+      await back(TOP - N.mid, X + N.T2[0], X + N.T2[1], X + N.T2[0] - 32); await face(9, 'gate A'); await mark('9-A'); await hop(Rr); if ((await S()).x < X + N.T4[0] - 4) await back(TOP - N.mid, X + N.T4[0] - 6, X + N.T4[1], X + N.T4[0] - 14); else await walk(X + N.T4[0] - 14, 12, 5); await face(10, 'gate B'); await mark('9-B'); await hop(Dd); await climb([Dd, tile('T3'), W], 20); await walk(X - 30, 20);
       await mark('9');
     }
     const q = Y.keep; await walk(q + Q.last[1] + 60, 20, 20); await wait(300); await mark('last');
