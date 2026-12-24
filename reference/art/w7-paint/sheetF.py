@@ -15,7 +15,7 @@ class Page:
             if op > i: c, q = math.cos(rot), math.sin(rot); X, Y = x + a * c - b * q, y + a * q + b * c; s.put('eye_' + n, X, Y); s.put('pupil', X + look[0] * r * .36, Y + look[1] * r * .36, k=r * .5 / 6)
     def seat(s, n, x, y, op=0, look=(0, 0), up=False, side=1, legs=1):
         [s.put('column', x, y + 10 + 60 * q) for q in range(legs)]; s.put('chairBack', x, y)
-        if up: hx, hy = x + side * 44, y - 44; s.put('neck_' + n, hx - side * 5, hy + 4, rot=.3 * side, sy=1.2); s.head(n, hx, hy, 2, look, .2 * side if n != 'crocodile' else -.12); s.put('chairSeat', x, y); s.put('paw_' + n, x + side * 34, y - 3, sx=side)
+        if up: hx, hy = x + side * (44 if n != 'crocodile' else 50), y - 52; s.put('bust_' + n, x + 6 * side, y, sx=side); s.head(n, hx, hy, 2, look, .16 * side if n != 'crocodile' else -.12); s.put('chairSeat', x, y); [s.put('paw_' + n, x + side * q, y - 3, sx=side) for q in (21, 38)]
         else: s.head(n, x, y - 32, op, look); s.put('chairSeat', x, y)
     def baby(s, x, y, kind, turn=0., sq=1.):
         s.put('ball', x, y, rot=turn); s.put('ballLight', x, y)
@@ -29,7 +29,7 @@ class Page:
 if __name__ == '__main__':
     P = Page(1900, 1500, 4, .55); N = ('crocodile', 'hare', 'owl')
     for k, n in enumerate(N):
-        y = 90 + k * 92; P.put('wallStone', 34, y - 34); P.put('sleep_' + n, 34, y - 34); P.seat(n, 118, y, 0); P.seat(n, 212, y, 1, (.3, -1)); P.seat(n, 306, y, up=True, look=(-.7, -.7)); P.put('flat_' + n, 432, y - 36)
+        y = 90 + k * 92; P.put(f'wallStone{k}', 34, y - 34); P.put('sleep_' + n, 34, y - 34); P.seat(n, 118, y, 0); P.seat(n, 212, y, 1, (.3, -1)); P.seat(n, 306, y, up=True, look=(-.7, -.7)); P.put('flat_' + n, 432, y - 36)
     for t, x in (('IN THE WALL', 44), ('ASLEEP', 415), ('ONE EYE', 785), ('SITS UP, LOOKS AT HIM', 1090), ('IN THE CARVING', 1610)): P.say(t, x, 14)
     P.say('THE LITTLE SLEEPER', 40, 1165)
     for j, (t, m, r) in enumerate((('asleep', 'sleep', 0), ('one eye', 'eye', 0), ('laughing', 'laugh', .5), ('home', 'home', 0), ('rolling', 'sleep', 2.2))): P.baby(50 + j * 82, 336, m, r); P.say(t, 150 + j * 328, 1452, 22)
@@ -37,4 +37,8 @@ if __name__ == '__main__':
     for k, n in enumerate(N): Q.seat(n, 80 + k * 100, 230 - k * 50, k, (.6, -.3), legs=3)
     Q.seat('owl', 420, 200, up=True, look=(-.8, -.4), legs=2); Q.pokey(420, 200); Q.seat('crocodile', 560, 200, up=True, look=(-.8, -.4), legs=2); Q.pokey(560, 200); Q.pokey(700, 240); Q.baby(752, 214, 'eye'); Q.baby(850, 214, 'laugh'); Q.baby(912, 214, 'home', 1.)
     for k, n in enumerate(N): Q.put('flat_' + n, 660 + k * 46, 70)
+    WAS = {(0, 1): 'owl', (2, 1): 'hare', (1, 0): 'crocodile'}
+    for r in (0, 1):
+        for c in range(3): Q.put(f'wallStone{(c + 2 * r) % 3}', 806 + 49 * c, 50 + 79 * r, sx=1 if (c + r) % 2 else -1); (c, r) in WAS and Q.put('sleep_' + WAS[c, r], 806 + 49 * c, 50 + 79 * r)
+    Q.say('asleep in their wall', 1590, 336, 20)
     A = Image.new('RGB', (1900, 2060)); A.paste(P.im, (0, 0)); A.paste(Q.im, (0, 1500)); A.save(OUT, quality=90)
