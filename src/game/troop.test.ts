@@ -5,6 +5,7 @@ import './headlessDom.ts';
 import { beatOf, chainThrow, nearHer } from './chain.ts';
 import { TROOP, flown, moments, onward, whirlAt, type MonkeyRow } from './troop.ts';
 import { MOTHERS, babyThrow, comesTo } from './babies.ts';
+import { ChainRun } from './pieces/chainRun.ts';
 import { TROOP_TOY, troopPartLayout, troopWholeLayout } from './direct/troopHarness.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import type { TroopPiece } from './pieces/troopPiece.ts';
@@ -85,4 +86,22 @@ test('the chain: from each who is on, there is time to grab the next as he comes
     assert.ok((n / 100) * T > 0.3, `${m.chain.all ? 'all of it' : 'him'}: ${((n / 100) * T).toFixed(2)} s`);
   }
   assert.equal(rows.filter((m) => m.chain).length, 2);
+});
+
+test('the pale one: she reaches at the other end; who grabs her has one less in the chain and no more than that, and after the second time she can only laugh; a flick at nobody makes the swing wider', () => {
+  const row = { joins: [1, 1] as Array<1 | -1>, pale: [1] }, c = new ChainRun({ x: 0, y: 0 }, row, 1), dt = 1 / 30; let t = 0;
+  const till = (when: () => boolean) => { for (let f = 0; f < 300; f++) { t += dt; const got = c.step(dt, when(), t); assert.ok(!(c.asks && c.tease) || c.on === 1, 'never two to choose from before there is one to lose'); if (got) return got; } return null; };
+  const seen = (what: 'asks' | 'tease') => { let since = 0; return () => { since = c[what] ? since || t : 0; return !!since && t - since > 0.36; }; };
+  for (let k = 0; k < 2; k++) {
+    assert.equal(till(seen('asks')), 'on'); assert.equal(c.on, 1);
+    assert.equal(till(seen('tease')), 'pale');
+    for (let f = 0; f < 40; f++) { t += dt; c.step(dt, false, t); }
+    assert.equal(c.on, 0, 'the last one is shaken off, and he still hangs');
+  }
+  assert.equal(till(seen('asks')), 'on');
+  for (let f = 0; f < 150; f++) { t += dt; c.step(dt, false, t); assert.ok(!c.tease, 'she laughs too hard to reach'); }
+  assert.equal(till(seen('asks')), 'on'); assert.ok(!c.full);
+  for (let f = 0; f < 20; f++) { t += dt; c.step(dt, false, t); }
+  assert.ok(c.full); const wide = () => { let m = 0; for (let f = 0; f < 60; f++) { c.step(dt, false, t += dt); m = Math.max(m, Math.abs(c.at().x)); } return m; }, before = wide(); c.pump(); c.pump();
+  assert.ok(wide() > before + 8);
 });

@@ -12,7 +12,7 @@ import { ChainRun, drawLink } from './chainRun.ts';
 import { LINGERS, TEACH, TROOP, caughtBy, eyesOpen, flown, onward, flyStep, leanIn, openFor, handsAt, hangAt, throwAt, wayAt, whirlAt, type Fly, type MonkeyRow, type TroopRow } from '../troop.ts';
 
 /** what happened, for the toy's page and the tests */
-export interface TroopLog { t: number; what: 'joins' | 'catch' | 'throw' | 'miss' | 'down' | 'asks' | 'back' | 'set'; who: number }
+export interface TroopLog { t: number; what: 'joins' | 'pale' | 'catch' | 'throw' | 'miss' | 'down' | 'asks' | 'back' | 'set'; who: number }
 const BOX = { x0: 0, x1: 0, y0: 0, y1: 0, wide: 1.6 };
 
 export class TroopPiece implements StagePiece {
@@ -90,6 +90,7 @@ export class TroopPiece implements StagePiece {
   /** the picture goes over to where the whole chain will come down, once, and back (s since) */
   private sees = -1;
   /** somebody holds up her hands, or reaches, for him: the one thing to flick at */
+  get tease(): boolean { return !!this.chain?.tease; }
   get cue(): boolean { return this.by >= 0 && (this.next >= 0 || !!this.chain?.asks); }
   private say(what: TroopLog['what'], who: number) { this.log.push({ t: this.t, what, who }); }
   private take(i: number, hx: number, hy: number, dir: number) {
@@ -216,20 +217,23 @@ export class TroopPiece implements StagePiece {
     const rows = this.row.monkeys, k = Math.exp(-TROOP.draw * dt), full = c.full, t = host.t;
     this.off.x *= k; this.off.y *= k;
     const heard = this.cue;
-    if (c.step(dt, flick && !full, t)) this.log.push({ t, what: 'joins', who: c.on });
+    const got = c.step(dt, flick && !full, t);
+    if (got) this.log.push({ t, what: got === 'on' ? 'joins' : 'pale', who: c.on });
+    // (over to where they will come down, and back, while the last one is still climbing on)
+    if (c.row.all && c.on === c.row.joins.length && this.sees < 0) this.sees = 0; else if (this.sees >= 0) this.sees += dt;
     this.next = -1;
     if (full) {
       const on = onward(rows, this.by), to = (s: number) => flown(rows, this.by, c.throwIn(s), t + s, 4.5).by;
-      if (c.row.all && this.sees < 0) this.sees = 0;
-      if (this.sees >= 0) this.sees += dt;
       const looks = this.sees >= 0 && this.sees < CHAIN.looks;
       if (!looks) for (const s of [0, 0.25, 0.5, 0.75, 1]) { const by = to(s * TROOP.sees); if (on.includes(by)) { this.next = by; break; } }
       // (nobody asks for a moment that is half gone as she grabbed on, or as the picture came back: whoever is quick may have it all the same)
       if (this.fullAt !== this.by) { this.fullAt = this.by; this.fresh = true; }
       if (looks) this.fresh = true; else if (this.next < 0) this.fresh = false; else if (this.fresh) this.next = -1;
       const lands = on.includes(to(0));
-      if (flick && !lands && !looks) for (let s = 0.05; s <= TROOP.keeps && !this.kept; s += 0.05) if (on.includes(to(s))) this.kept = t + s + 0.1;
-      if (!looks && (this.kept ? (lands && on.includes(to(0.05))) || t > this.kept : flick)) {
+      // (a chain never drops him: a flick at the wrong moment is one more push, and they swing wider)
+      if (flick && !lands) { if (!looks) for (let s = 0.05; s <= TROOP.keeps && !this.kept; s += 0.05) if (on.includes(to(s))) this.kept = t + s + 0.12; if (!this.kept) c.pump(); }
+      if (this.kept && t > this.kept) this.kept = 0;
+      if (!looks && lands && (this.kept ? on.includes(to(0.05)) : flick)) {
         this.kept = 0;
         this.fly = c.throwIn(0); this.fly.x += this.off.x; this.fly.y += this.off.y;
         if (c.row.all) { this.whole = { n: c.on + 1, a: c.at().a }; this.chains.delete(this.by); }

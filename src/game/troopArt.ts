@@ -1,5 +1,5 @@
 /** 8-3's monkeys in gray (ENG-W5E): rounds, two arms, and the eyes. A stand-in for paint; the eyes are what the level is read by. */
-export interface MonkeyLook { /** how it hangs out (rad) */ a: number; /** its hands up and its eyes wide, 0..1 */ up: number; open: boolean; has?: boolean; /** she hangs from no bough of her own */ bare?: boolean; /** her arms stretched this much further (px) */ long?: number; /** the way it looks */ lx: number; ly: number; ox?: number; oy?: number; back?: boolean; rest: number; t: number; i: number }
+export interface MonkeyLook { /** how it hangs out (rad) */ a: number; /** its hands up and its eyes wide, 0..1 */ up: number; open: boolean; has?: boolean; /** she hangs from no bough of her own */ bare?: boolean; /** her arms stretched this much further (px) */ long?: number; /** one hand over her mouth, shaking with laughter (1); both hands, she can no more (2) */ laughs?: number; /** the way it looks */ lx: number; ly: number; ox?: number; oy?: number; back?: boolean; rest: number; t: number; i: number }
 const ARM = 144;
 export function eyePair(ctx: CanvasRenderingContext2D, x: number, y: number, k: number, r: number, open: boolean, ex: number, ey: number, iris = '#f29a2e') {
   for (const d of [-1, 1]) {
@@ -11,19 +11,22 @@ export function eyePair(ctx: CanvasRenderingContext2D, x: number, y: number, k: 
 export function drawMonkey(ctx: CanvasRenderingContext2D, m: { x: number; y: number }, o: MonkeyLook) {
   const { a, up, open } = o, has = !!o.has, ox = o.ox ?? 0, oy = o.oy ?? 0;
   if (!o.bare) { ctx.fillStyle = '#4a4a55'; ctx.fillRect(m.x - 74, m.y - 13, 148, 13); }
-  ctx.save(); ctx.translate(m.x, m.y); ctx.rotate(-a);
+  const ha = o.laughs ?? 0;
+  ctx.save(); ctx.translate(m.x + ha * 5.5 * Math.sin(o.t * 34), m.y + ha * 5 * Math.abs(Math.sin(o.t * 17))); ctx.rotate(-a);
   ctx.strokeStyle = ctx.fillStyle = o.back ? '#a9a2a0' : '#6d6472'; ctx.lineCap = 'round';
   ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(-9, -4); ctx.lineTo(-6, 26); ctx.moveTo(9, -4); ctx.lineTo(6, 26); ctx.stroke();
   ctx.beginPath(); ctx.ellipse(0, 42, 19, 26, 0, 0, 7); ctx.fill();
   // its arms: down to its hands; wide apart, when he may come; asleep they hang limp
   const c = Math.cos(a), s = Math.sin(a), rx = ox * c - oy * s, ry = ox * s + oy * c, hx = !has && up > 0.05 ? 9 + 17 * up : 9, hy = ARM + (open ? o.rest * (1 - up) : -34) + (o.long ?? 0);
-  ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(-14, 52); ctx.quadraticCurveTo(-24, 100, -hx + rx, hy + ry); ctx.moveTo(14, 52); ctx.quadraticCurveTo(24, 100, hx + rx, hy + ry); ctx.stroke();
-  ctx.beginPath(); ctx.arc(-hx + rx, hy + ry, 7, 0, 7); ctx.arc(hx + rx, hy + ry, 7, 0, 7); ctx.fill();
+  ctx.lineWidth = 8; ctx.beginPath(); if (ha < 0.5) { ctx.moveTo(-14, 52); ctx.quadraticCurveTo(-24, 100, -hx + rx, hy + ry); } if (ha < 2) { ctx.moveTo(14, 52); ctx.quadraticCurveTo(24, 100, hx + rx, hy + ry); } ctx.stroke();
+  ctx.beginPath(); if (ha < 0.5) ctx.arc(-hx + rx, hy + ry, 7, 0, 7); if (ha < 2) ctx.arc(hx + rx, hy + ry, 7, 0, 7); ctx.fill();
   ctx.beginPath(); ctx.arc(0, 78, 23, 0, 7); ctx.fill();
   const n = Math.hypot(o.lx, o.ly) || 1;
   eyePair(ctx, 0, 78, 1, open ? 12.5 + 3.5 * (has ? 0.4 : up) : 12, open, ((o.lx * c - o.ly * s) / n) * 5, ((o.lx * s + o.ly * c) / n) * 5, o.back ? '#9ccf3a' : '#f29a2e');
   // (the other troop: brows drawn down over the eyes, and a grin)
   if (o.back) { ctx.strokeStyle = '#3a3436'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(-28, 58); ctx.lineTo(-4, 68); ctx.moveTo(28, 58); ctx.lineTo(4, 68); ctx.stroke(); ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, 88, 10, 0.1 * Math.PI, 0.9 * Math.PI); ctx.stroke(); }
+  // (the hand over her mouth: her head is upside down, so the mouth is over the eyes; and the eyes are two happy arches)
+  if (ha >= 0.5) { ctx.strokeStyle = ctx.fillStyle = '#c9c3c1'; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(-14, 52); ctx.quadraticCurveTo(-42, 74, -4, 95); if (ha >= 2) { ctx.moveTo(14, 52); ctx.quadraticCurveTo(42, 74, 4, 95); } ctx.stroke(); ctx.beginPath(); ctx.arc(-1, 95, 10, 0, 7); ctx.fill(); }
   if (!open) { const u = (o.t * 0.5 + o.i * 0.3) % 1; ctx.fillStyle = '#c9c3d0'; ctx.globalAlpha *= 1 - u; ctx.font = '700 20px sans-serif'; ctx.fillText('z', 30 + u * 12, 70 - u * 34); }
   ctx.restore();
 }

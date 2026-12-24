@@ -56,7 +56,7 @@ export function troopWholeLayout(s: Setting): DirectLayout {
         // 3
         { x: x3, y: p3, first: true }, { x: x3 + D, y: p3 - UP, to: [1, 2] }, { x: x3 + D * 2, y: p3 - UP - 175, back: true }, { x: l3 + 200, y: L3, sits: 200 },
         // the chain
-        { x: xc, y: pc + 100, first: true }, { x: c1, y: pc, chain: { joins: [1, -1] } }, { x: c2, y: pc, chain: { joins: [1, -1, 1], all: true } }, { x: lm + 260, y: LM, sits: 260 },
+        { x: xc, y: pc + 100, first: true }, { x: c1, y: pc, chain: { joins: [1, 1], pale: [1], ...(easy ? { tires: 1 } : {}) } }, { x: c2, y: pc, chain: { joins: [1, 1, -1], pale: [1, 2], ...(easy ? { tires: 1 } : {}), all: true } }, { x: lm + 260, y: LM, sits: 260 },
         // 4
         { x: x4, y: p4, first: true, sees: 0.22 }, { x: x4 + N, y: p4 - U4 }, { x: x4, y: p4 - U4 * 2 }, { x: x4 + N, y: p4 - U4 * 2 - 232, to: [1, 2] },
         { x: x4, y: p4 - U4 * 3 - 232, dozes: { every, open: eye }, to: [2] }, { x: x4 + N * 2, y: p4 - U4 * 3 - 232, dozes: { every, open: eye, at: eye }, to: [1] }, { x: x4 + N, y: p4 - U4 * 4 - 232 },
