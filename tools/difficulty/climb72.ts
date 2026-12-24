@@ -8,24 +8,33 @@
  * AT A FORK it does not know: with `--wrong 0.5` it takes the cross stone that often (`--sly 1`: a sly one so often), until the right one has stirred for it (STONE.tries), and then climbs on from wherever that left it.
  */
 import '../../src/game/headlessDom.ts';
-import { DT, type Pad } from '../../src/game/realPlay.ts';
+import { DT, type Pad, type RealPlay } from '../../src/game/realPlay.ts';
 import { chairToy } from '../../src/game/direct/chairsToy.ts';
-import { FIRST_WALL, layout72, places72, SECOND_WALL, WALL_TOY_72, type Storey, type WallAt } from '../../src/game/direct/level72.ts';
+import { FIRST_WALL, GROUND_72, layout72, places72, SECOND_WALL, WALL_TOY_72, type Storey, type WallAt } from '../../src/game/direct/level72.ts';
 import { STONE } from '../../src/game/climbStones.ts';
 import type { ClimbStonesPiece } from '../../src/game/pieces/climbStonesPiece.ts';
 import { HABITS, HANDS, type Who } from './hand.ts';
 
 type Setting = 'normal' | 'easy';
 export interface Climb { done: boolean; seconds: number; /** by storey: hops tried, hops missed, stones that went from under him, hearts it cost (counted at the piece that takes them: on this stand nobody is hurt) */ hops: number[]; missed: number[]; dropped: number[]; hearts: number[]; /** the wrong stone taken */ lured: number[]; where: string[] }
+/** so many seconds more before every hop, or anything between two */
+type Think = number | readonly [number, number];
 /** one wall, from its floor to its top */
-export function climb(setting: Setting, who: Who, seed: number, row: 0 | 1, wide = false, cap = 400, wrong = 0, think: number | readonly [number, number] = 0): Climb {
-  const sim = chairToy(WALL_TOY_72, (s) => layout72(s), setting), e = sim.e as unknown as Record<string, unknown> & { pieces: Array<{ kind: string }> };
-  delete e.updateCamera; e.viewCssW = wide ? 844 : 390; e.viewCssH = wide ? 390 : 844;
+export function climb(setting: Setting, who: Who, seed: number, row: 0 | 1, wide = false, cap = 400, wrong = 0, think: Think = 0): Climb {
+  const sim = chairToy(WALL_TOY_72, (s) => layout72(s), setting), W = row ? places72(setting).B : places72(setting).A, p = sim.p;
+  look(sim, wide);
+  p.x = W.x0 + 120; p.y = W.ys[0]; p.vx = p.vy = 0;
+  for (let i = 0; i < 10; i++) sim.frame({});
+  return climbOn(sim, setting, who, seed, row, cap, wrong, think);
+}
+/** the real camera, on a phone this way up: a stone sets off only once its next place is on his screen */
+const look = (sim: RealPlay, wide: boolean) => { const e = sim.e as unknown as Record<string, unknown>; delete e.updateCamera; e.viewCssW = wide ? 844 : 390; e.viewCssH = wide ? 390 : 844; };
+/** up this wall, from where he stands on its ground */
+export function climbOn(sim: RealPlay, setting: Setting, who: Who, seed: number, row: 0 | 1, cap = 400, wrong = 0, think: Think = 0): Climb {
+  const e = sim.e as unknown as { pieces: Array<{ kind: string }> };
   const piece = e.pieces.find((q) => q.kind === 'climbStones') as unknown as ClimbStonesPiece, P = places72(setting), W: WallAt = row ? P.B : P.A, S: readonly Storey[] = row ? SECOND_WALL : FIRST_WALL, H = HANDS[who], p = sim.p, price = e.pieces.find((q) => q.kind === 'missFall') as unknown as { log: unknown[] };
   let r = seed * 7919 + 13;
   const rnd = () => (r = (Math.imul(r, 1664525) + 1013904223) >>> 0) / 4294967296, zero = () => S.map(() => 0), o: Climb = { done: false, seconds: 0, hops: zero(), missed: zero(), dropped: zero(), hearts: zero(), lured: zero(), where: [] };
-  p.x = W.x0 + 120; p.y = W.ys[0]; p.vx = p.vy = 0;
-  for (let i = 0; i < 10; i++) sim.frame({});
   const t0 = sim.t, out = () => sim.t - t0 > cap, frame = (pad: Pad) => sim.frame(pad), wait = (s: number) => { for (let q = 0; q < s / DT && p.grounded; q++) frame({}); }, land = () => { while (!p.grounded && !out()) frame({}); };
   const every = piece.rows[row].stones.flatMap((s, i) => s.places.map((q, at) => ({ x: q.x, y: q.y, i, at, s }))), cross = every.filter((q) => q.s.home), tried = new Map<number, number>(), all = every.filter((q) => !q.s.home).sort((a, b) => b.y - a.y), top = W.ys[S.length];
   while (p.y > top + 3 && !out()) {
@@ -73,6 +82,48 @@ export function climb(setting: Setting, who: Who, seed: number, row: 0 | 1, wide
 
 const thinks = (q: string): number | [number, number] => { const [a, b] = q.split('-').map(Number); return b === undefined ? a : [a, b]; };
 const argv = process.argv.slice(2), arg = (k: string, d: string) => (argv.includes(`--${k}`) ? argv[argv.indexOf(`--${k}`) + 1] : d);
+/** THE WHOLE LEVEL, from its first step to its door: the foot and up into the shaft, the first wall, the six sills, the second wall, the gate (ENG-BOTS2, for the tests that ask how long it is) */
+export function play72(setting: Setting, who: Who, seed: number): { done: boolean; at: string } {
+  const sim = chairToy(WALL_TOY_72, (s) => layout72(s), setting), P = places72(setting), G = GROUND_72, p = sim.p, H = HANDS[who], e = sim.e as unknown as { exitOn: boolean };
+  let r = seed * 104729 + 7; const rnd = () => (r = (Math.imul(r, 1664525) + 1013904223) >>> 0) / 4294967296;
+  look(sim, false);
+  const end = (at: string, done = false) => ({ done, at: `${at} (x ${Math.round(p.x)}, y ${Math.round(p.y)})` });
+  const see = () => { for (let k = (HABITS.see + rnd() * H.late) / DT; k > 0; k--) sim.frame({}); };
+  // (what stands in his way, a stone or a hollow's edge, he sees, and hops)
+  const walk = (x: number, cap = 14) => {
+    const d = Math.sign(x - p.x), side: Pad = d > 0 ? { right: true } : { left: true };
+    for (let k = cap / DT, was = NaN, still = 0; k > 0 && (x - p.x) * d > 0; k--) {
+      still = p.x === was && p.grounded ? still + 1 : 0; was = p.x;
+      if (still > 2) { see(); const t0 = sim.t; sim.frame({ ...side, press: true, jump: true }); while (!p.grounded) sim.frame({ ...side, jump: sim.t - t0 < HABITS.hold }); still = 0; } else sim.frame(side);
+    }
+    return (x - p.x) * d <= 0;
+  };
+  /** one leap on to the floor from x0 to x1 at y: off his own floor's end `edge` (unset: from where he stands), the second jump at the top of the first if he is short */
+  const leap = (x0: number, x1: number, y: number, edge?: number): boolean => {
+    const mid = (x0 + x1) / 2, d = Math.sign(mid - p.x) || 1, side: Pad = d > 0 ? { right: true } : { left: true }, late = rnd() * H.late * HABITS.flick;
+    if (edge !== undefined) for (let k = 0; k < 200 && p.grounded && (edge - p.x) * d > 26 - late * 100; k++) sim.frame(side);
+    let two = false, t = 0;
+    for (let k = 0; k < 90; k++, t += DT) { const more = (mid - p.x) * d > 14, again = !two && k > 3 && p.vy > -40 && (p.y > y - 10 || (x0 - p.x) * d > 60 || (p.x - x1) * d > 60 || Math.abs(mid - p.x) > 120); if (again) { two = true; t = 0; } sim.frame({ ...(more ? side : {}), press: k === 0 || again, jump: t < HABITS.hold }); if (k > 5 && p.grounded) break; }
+    return Math.abs(p.y - y) < 4;
+  };
+  const tries = (go: () => boolean, n = 6) => { for (let k = 0; k < n; k++) if (go()) return true; return false; };
+  // the foot; the one step in the shaft's mouth, and up through its floor
+  if (!walk(P.A.x0 + 60)) return end('the foot');
+  see();
+  // (by the step, or past it in one: the floor over it is thin)
+  if (!tries(() => leap(P.A.x0 + 95, P.A.x0 + 150, P.path - G.step) || p.y < P.base + 4)) return end('the step');
+  if (!tries(() => p.y < P.base + 4 || leap(P.A.x0, P.A.x0 + 150, P.base))) return end('the plank');
+  const a = climbOn(sim, setting, who, seed, 0); if (!a.done) return end('the first wall');
+  // the sills: who falls goes on through the garden and up the vine at its end
+  if (!walk(P.out - 90)) return end('the landing');
+  const row = [{ x0: P.out - 100, x1: P.out, y: P.yA }, ...P.sills, { x0: P.inB, x1: P.inB + 120, y: P.yA }];
+  for (let k = 1; k < row.length; k++) { see(); if (!leap(row[k].x0, row[k].x1, row[k].y, row[k - 1].x1)) return end(`the sills, leap ${k}`); }
+  if (!walk(P.B.x0 + 120)) return end('the way into the second wall');
+  const b = climbOn(sim, setting, who, seed + 1, 1); if (!b.done) return end('the second wall');
+  for (let k = 0; k < 20 / DT && !e.exitOn; k++) sim.frame({ right: true });
+  return end('the door', e.exitOn);
+}
+
 if (process.argv[1]?.endsWith('climb72.ts')) {
   const n = Number(arg('n', '20')), set: Setting = argv.includes('--easy') ? 'easy' : 'normal', whos = (argv.includes('--who') ? [arg('who', 'ordinary')] : ['sure', 'ordinary', 'child']) as Who[];
   for (const who of whos) for (const row of [0, 1] as const) {
