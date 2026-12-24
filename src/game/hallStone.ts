@@ -77,7 +77,7 @@ export function hallFoot(g: G, walks: boolean): boolean { if (!S.load()) return 
 /** the light that falls in through the window, to the floor under it: the middle of the sill at (x, y) */
 export function hallBeam(g: G, x: number, y: number): boolean { if (!S.load()) return false; S.put(g, 'beam', x, y); return true; }
 /** the round window a friend out of the picture is seen in: its middle at (0, 0), its point to `side`; and the sand he stands in */
-export function hallRound(g: G, side: -1 | 1): boolean { if (!S.load()) return false; S.put(g, 'round', 0, 0, side, 1); return true; }
+export function hallRound(g: G, side: -1 | 1): boolean { if (!S.load()) return false; g.save(); g.scale(side, 1); S.put(g, 'round', 0, 0); g.restore(); return true; }
 export function hallSandLow(g: G): boolean { if (!S.load()) return false; S.put(g, 'sandLow', 0, 0); return true; }
 /** his arm from his shoulder (x, y) to his fist's middle (u, v); `fist`: only that, for what it holds is before his arm */
 export function hallArm(g: G, x: number, y: number, u: number, v: number, fist: boolean): boolean {
