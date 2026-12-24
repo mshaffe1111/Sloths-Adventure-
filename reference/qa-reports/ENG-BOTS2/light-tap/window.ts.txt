@@ -1,0 +1,14 @@
+// how long the safe moment is: _win.ts 6-1 <x to stand> <y> <hold s> <second jump at s or 0> <x to reach> <frames> [setting]; he stands 4 s, k frames more, then runs and jumps at the lip
+import '../../src/game/headlessDom.ts'; import { RealPlay } from '../../src/game/realPlay.ts'; import { setDifficulty } from '../../src/game/difficulty.ts';
+const [st, sx, sy, hold, two, tx, N, set] = process.argv.slice(2); setDifficulty((set ?? 'normal') as 'normal'); const DT = 1 / 30; let line = '';
+const wall = Number(process.env.LIP ?? 0), pre = Number(process.env.PRE ?? 120);
+for (let k = 0; k < +N; k++) {
+  const g = new RealPlay(st, 1); g.safe = process.env.SAFE === '1'; let paid = false; const e = g.e as any, was = e.pricedFall; if (was) e.pricedFall = (...a: any[]) => { const y = was.apply(e, a); if (y) paid = true; return y; };
+  g.stand(+sx, +sy); for (let i = 0; i < pre + k; i++) g.frame({});
+  const f = g.platforms.find((q) => (q.id as any) === g.standingOn)!, lip = (f ? f.x + f.width : +sx) - (wall || 14); paid = false; const x0 = g.p.x;
+  let i = 0; for (; i < 60 && g.p.x < lip && g.p.grounded; i++) g.frame({ right: true });
+  g.frame({ right: true, press: true, jump: true }); let end = '.'; const T0 = 0;
+  for (let j = 0; j < 90; j++) { const t = (j + 1) * DT; if (paid || (g as any).died || g.p.invincibleTimer > 0) { end = 'x'; break; } if (g.p.grounded && j > 3) { end = g.p.x >= +tx ? 'O' : g.p.x < x0 - 60 ? 'x' : '-'; break; } g.frame({ right: g.p.x < +tx + 30, jump: t < +hold || (+two > 0 && t >= +two), ...(+two > 0 && Math.abs(t - +two) < DT / 2 ? { press: true } : {}) }); if (g.p.x < x0 - 200) { end = 'x'; break; } }
+  line += end;
+}
+console.log(`stands at ${sx}, hold ${hold}${+two ? `, second jump at ${two}` : ''}: O over, x lost, - short`); console.log(line.replace(/(.{30})/g, '$1 '));
