@@ -8,7 +8,6 @@
  * drawW7Face does nothing until the sheets have loaded.
  */
 import { trackAtlas } from './atlasLoader.ts';
-import { canvasLost } from './canvasLost.ts';
 import type { Platform } from './types.ts';
 
 export const W7_FACE_URLS = [new URL('../assets/w6to10/props-made/w7c.webp', import.meta.url).href, new URL('../assets/w6to10/props-made/w7c-b.webp', import.meta.url).href] as const;
@@ -118,33 +117,4 @@ export function drawW7Face(ctx: CanvasRenderingContext2D, p: Platform, bottom: n
     }
   }
   ctx.restore();
-}
-
-/** THINGS SET INTO AN OLD WALL (wallWater.ts `set`; 7-2's storeys, DIRECT-52): the same two sheets, every piece in both its looks, as dark as the wall they are part of, so nobody takes one for something to stand on */
-export type WallThing = 'guardian' | 'urn' | 'column' | 'arch' | 'bowl' | 'roots';
-const THINGS: ReadonlyArray<Record<WallThing, F>> = [
-  { guardian: { x: 0, y: 0, w: 253, h: 468 }, urn: { x: 257, y: 0, w: 226, h: 386 }, column: { x: 487, y: 0, w: 457, h: 237 }, arch: { x: 948, y: 0, w: 404, h: 436 }, bowl: { x: 1356, y: 0, w: 275, h: 319 }, roots: { x: 0, y: 472, w: 463, h: 403 } },
-  { guardian: { x: 0, y: 0, w: 244, h: 452 }, urn: { x: 248, y: 0, w: 239, h: 418 }, column: { x: 491, y: 0, w: 468, h: 177 }, arch: { x: 963, y: 0, w: 431, h: 448 }, bowl: { x: 1398, y: 0, w: 279, h: 448 }, roots: { x: 0, y: 456, w: 467, h: 374 } },
-];
-/** how much of the wall's own dark lies on them */
-const THING_DARK = 0.46;
-const things = new Map<string, HTMLCanvasElement>();
-/** one of them, its foot (roots, a column: its middle) at y, its middle at x, w wide */
-export function drawW7Thing(ctx: CanvasRenderingContext2D, n: WallThing, look: 0 | 1, x: number, y: number, w: number, flip = false) {
-  if (!w7FaceReady() || typeof document === 'undefined') return;
-  const f = THINGS[look][n], h = (w * f.h) / f.w, key = `${n}${look}:${Math.round(w)}`;
-  let c = things.get(key);
-  if (!c || canvasLost(c, `wall thing ${key}`)) {
-    // (baked at twice its size, a phone's own sharpness, with a soft dark round its foot: it stands in the wall, not before it)
-    c = document.createElement('canvas');
-    c.width = Math.min(f.w, Math.round(w * 2)); c.height = Math.round((c.width * f.h) / f.w);
-    const g = c.getContext('2d');
-    if (!g) return;
-    g.drawImage(imgs[look]!, f.x, f.y, f.w, f.h, 0, 0, c.width, c.height);
-    g.globalCompositeOperation = 'source-atop'; g.fillStyle = `rgba(16, 24, 22, ${THING_DARK})`; g.fillRect(0, 0, c.width, c.height);
-    things.set(key, c);
-  }
-  const top = n === 'roots' || n === 'column' ? y - h / 2 : y - h;
-  if (!flip) { ctx.drawImage(c, x - w / 2, top, w, h); return; }
-  ctx.save(); ctx.translate(x, top); ctx.scale(-1, 1); ctx.drawImage(c, -w / 2, 0, w, h); ctx.restore();
 }

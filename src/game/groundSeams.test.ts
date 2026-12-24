@@ -694,36 +694,3 @@ test('a view that stands off and comes back paints no square of the ground twice
     assert.ok(twice(null).most > 1, 'a live world paints them for the view it has');
   } finally { setRestView(1, 1); setSkyHour(null); (await import('./protoArt.ts')).setDepthView(900); restore(); }
 });
-
-test('drawn lean (lean.ts, ENG-LIGHT) a view that creeps to its new size has its squares painted once, when it is there, one a frame; a level that does not ask paints them as ever', async () => {
-  const { ctx2d, restore } = stubArt(), { setLean } = await import('./lean.ts');
-  try {
-    const { drawProtoScene, groundSquaresInk, protoArtReady, releaseGroundChunks, setDepthView, setKitWorld } = await import('./protoArt.ts');
-    const { warmGround } = await import('./groundPaint.ts');
-    setKitWorld(7);
-    for (let i = 0; i < 20 && !(protoArtReady() && warmGround(7)); i++) await new Promise((r) => setTimeout(r, 5));
-    const plats = [P(0, 30000, 1400, { height: 30000 })], main = ctx2d('main', { width: 780, height: 1688 }) as unknown as CanvasRenderingContext2D, st = { brokeAt: new Map(), movedAt: new Map() };
-    const play = (lean: boolean) => {
-      setLean(lean);
-      releaseGroundChunks();
-      const rest = 780 / 440, seen = new Set<unknown>(), made = new Map<string, number>();
-      let most = 0, last = 0;
-      for (let i = 0; i < 400; i++) {
-        // (40 frames at rest, then out to 1.4 times as wide, a twentieth of what is left each frame, and there at last by a snap)
-        const u = i < 40 ? 0 : i < 200 ? 1 - 0.95 ** (i - 40) : 1, k = rest / (1 + 0.4 * u), w = 780 / k, h = 1688 / k, x = 8000 - w / 2, y = 3000 - h / 2;
-        setDepthView(h);
-        main.setTransform(k, 0, 0, k, -x * k, -y * k);
-        drawProtoScene(main, plats, [], [], 0, { x0: x, x1: x + w, y0: y, y1: y + h }, st);
-        let n = 0;
-        for (const q of groundSquaresInk()) if (!seen.has(q.cv)) { seen.add(q.cv); made.set(q.k, (made.get(q.k) ?? 0) + 1); n++; }
-        if (i > 205) most = Math.max(most, n);
-        last = k;
-      }
-      const late = groundSquaresInk().filter((q) => { const [cx, cy] = q.k.split(',').map(Number), w = 780 / last, h = 1688 / last; return cx * 256 < 8000 + w / 2 && (cx + 1) * 256 > 8000 - w / 2 && cy * 256 < 3000 + h / 2 && (cy + 1) * 256 > 3000 - h / 2 && Math.abs(q.s - last) > 1e-6; }).length;
-      return { times: Math.max(...made.values()), most, late };
-    };
-    const lean = play(true), plain = play(false);
-    assert.deepEqual(lean, { times: 2, most: 1, late: 0 }, 'once for the view it had, once for the one it comes to; at the end all of them are for that one');
-    assert.ok(plain.times > 2 && plain.late === 0, `as ever: ${JSON.stringify(plain)}`);
-  } finally { setLean(false); (await import('./protoArt.ts')).setDepthView(900); restore(); }
-});

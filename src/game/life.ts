@@ -468,9 +468,6 @@ export interface LifeKit {
   feathers?: number;
   /** hovering hummingbirds (cloud forest) */
   hummers?: number;
-  /** false: nothing hangs in front of the camera from the screen's top edge (renderLifeFront). World 7: its leafy strands hung over every petal and stone, inside its walls
-   *  too, and there only a vine he can climb is green and leafy (the lead, 12-23) */
-  front?: false;
 }
 /**
  * What lives in each world's backdrop. The numbers are deliberately modest: the backdrop is a stage, and what drifts across it must
@@ -485,7 +482,7 @@ export const LIFE: Record<number, LifeKit> = {
   4: { birds: 2, birdKind: 'raptor', feathers: 3, hummers: 3, fauna: 'dragonfly', nFauna: 0, bats: 0, fireflies: 0, embers: 0, ash: 0, gusts: 0, mist: true, motes: 10 },
   5: { birds: 0, hummers: 2, fauna: 'butterfly', nFauna: 4, bats: 0, fireflies: 0, embers: 0, ash: 0, gusts: 1, mist: true, motes: 10 },
   6: { birds: 1, birdKind: 'heron', fauna: 'dragonfly', nFauna: 2, bats: 0, fireflies: 12, embers: 0, ash: 0, gusts: 0, mist: true, motes: 8 },
-  7: { birds: 2, birdKind: 'parrot', fauna: 'butterfly', nFauna: 2, bats: 0, fireflies: 0, embers: 0, ash: 0, gusts: 1, mist: true, motes: 14, front: false },
+  7: { birds: 2, birdKind: 'parrot', fauna: 'butterfly', nFauna: 2, bats: 0, fireflies: 0, embers: 0, ash: 0, gusts: 1, mist: true, motes: 14 },
   8: { birds: 0, fauna: 'butterfly', nFauna: 3, bats: 5, fireflies: 6, embers: 0, ash: 0, gusts: 0, mist: true, motes: 10 },
   9: { birds: 0, fauna: 'moth', nFauna: 0, bats: 0, fireflies: 0, embers: 22, ash: 12, gusts: 0, mist: false, motes: 6 },
   // the storm keep gets a pair of pale glasswings in the lightning-lit gloom
@@ -849,6 +846,5 @@ export function renderLifeBack(ctx: CanvasRenderingContext2D, look: Look, world:
 
 /** big leaves swaying in front of the camera at the top edge */
 export function renderLifeFront(ctx: CanvasRenderingContext2D, look: Look, world: number, camX: number, vw: number, vh: number, time: number) {
-  if (LIFE[world]?.front === false) return;
   renderSwayLeaves(ctx, look, world, camX, vw, vh, time);
 }

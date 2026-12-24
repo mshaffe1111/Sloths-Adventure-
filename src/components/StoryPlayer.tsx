@@ -65,9 +65,7 @@ function splitChapter(chapter: string): { kicker: string; title: string } {
   if (i > 0) return { kicker: chapter.slice(0, i), title: chapter.slice(i + 3) };
   return { kicker: 'CHAPTER', title: chapter };
 }
-/** the letters of a title's longest word: it sets how big the title may be, for a word is never broken ("The Photograph" was cut at both edges on a 390 px screen; READ-1, 12-23) */
-const longWord = (s: string) => Math.max(1, ...s.split(/[\s-]+/).map((q) => q.length));
-const titleCase = (s: string) => s.toLowerCase().replace(/(^|[\s'’-])([a-z])/g, (_, a: string, b: string) => a + b.toUpperCase()).replace(/(['’])S\b/g, '$1s');
+const titleCase = (s: string) => s.toLowerCase().replace(/(^|[\s'’-])([a-z])/g, (_, a: string, b: string) => a + b.toUpperCase());
 
 const CARD_MS = 2600;
 const FPS = 30;
@@ -521,7 +519,7 @@ export const StoryPlayer: React.FC<StoryPlayerProps> = ({ panels: script, onFini
       {cardUp && (
         <div className="sp-card" onClick={next} key={`card-${idx}`}>
           <div className="sp-card-k">{card.kicker}</div>
-          <div className="sp-card-t" style={{ '--long': longWord(card.title) } as React.CSSProperties}>{titleCase(card.title)}</div>
+          <div className="sp-card-t">{titleCase(card.title)}</div>
           <div className="sp-card-rule" />
           <div className="sp-card-hint">tap to continue</div>
         </div>

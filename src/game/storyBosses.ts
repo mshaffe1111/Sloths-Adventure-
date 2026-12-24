@@ -215,30 +215,15 @@ const FLICKER_WITH = new Set([6, 7, 8, 9, 10]);
  */
 export const RETRY_INTRO_LINES: Partial<Record<number, number>> = { 10: 2 };
 
-/** WORDS THAT WAIT FOR MATT (SCOUT-W7's, design/v2/w7-10-lines.md on t-w7-scout; the lead's yes, 12-23): the talk after 7-10's new fight, in which nobody is beaten. Only the gray toy says them
- *  (LevelConfig.newTalk); with his yes they take the live ones' place above, and this goes */
-export const PROPOSED: Partial<Record<number, BossLine[]>> = {
-  7: [
-    { speaker: 'Stone Idol Golem', text: 'In... under... an hour. You are... so... fast.' },
-    { speaker: 'Pokey', text: 'Say that again. Slower. I want to enjoy it.', sting: 'laugh' },
-    { speaker: 'Stone Idol Golem', text: 'It... is gone. The way up... is open. None... may... pass... quickly.' },
-    { speaker: 'Pokey', text: 'Finally. Somebody I can keep up with.' },
-    { speaker: 'Stone Idol Golem', text: 'I... have... waited... a thousand... years. For...' },
-    { speaker: 'Pokey', text: 'Take your time.' },
-    { speaker: 'Stone Idol Golem', text: 'I... always... do.', boss: 'calm' },
-    { speaker: 'Stone Idol Golem', text: 'Behind... the itch... there is... a photograph. The General asked me... to keep it... from you. I am... sorry. I do not... think... I should.', boss: 'calm', cue: 'reveal', intensity: 0.35 },
-  ],
-};
-
 /**
  * The cutscene panels for a boss encounter (before the fight) or its defeat (after).
  * The boss stands on the right, angry while it talks before a fight and dizzy after; Pokey on the left, calm until he speaks.
  * `retry`: the player has seen this intro before (RETRY_INTRO_LINES).
  */
-export function bossPanels(world: number, kind: 'intro' | 'defeat', bossName: string, retry = false, newTalk = false): StoryPanel[] {
+export function bossPanels(world: number, kind: 'intro' | 'defeat', bossName: string, retry = false): StoryPanel[] {
   const story = BOSS_STORIES[world] ?? BOSS_STORIES[1];
   const short = kind === 'intro' && retry ? RETRY_INTRO_LINES[world] : undefined;
-  const lines = kind === 'intro' ? (short ? story.intro.slice(0, short) : story.intro) : (newTalk && PROPOSED[world]) || story.defeat;
+  const lines = kind === 'intro' ? (short ? story.intro.slice(0, short) : story.intro) : story.defeat;
   const bossSpeaker = lines.find((l) => l.speaker !== 'Pokey' && l.speaker !== 'Dot')?.speaker ?? bossName;
   const beats: Beat[] = lines.map((line, i) => {
     const bossTalks = line.speaker === bossSpeaker;
@@ -246,9 +231,7 @@ export function bossPanels(world: number, kind: 'intro' | 'defeat', bossName: st
     const pokey = line.pokey ?? (line.speaker === 'Pokey' ? (kind === 'defeat' ? 'happy' : 'talk') : 'idle');
     const dot = (DOT_WITH.has(world) ? ' D@.44^.38*.85' : '') + (FLICKER_WITH.has(world) ? ' FL@.325^.44*.8>' : '');
     const boss = `B${world}${angry ? '!' : ''}${kind === 'defeat' ? '#' : ''}@.72<`;
-    // (nobody has broken the Golem: after his fight he sits there, big and whole, behind Pokey, and looks at who speaks; 7-10, DIRECT-65)
-    const giant = world === 7 && kind === 'defeat' ? `GI:${!bossTalks ? 'listens' : line.cue === 'reveal' ? 'shows' : line.boss === 'calm' ? 'happy' : 'talks'}@.54 ` : '';
-    const b: Beat = { s: line.speaker, t: line.text, c: giant ? `${giant}P:${pokey}@.23 FL@.4^.5*.8>` : `P:${pokey}@.24${dot} ${boss}` };
+    const b: Beat = { s: line.speaker, t: line.text, c: `P:${pokey}@.24${dot} ${boss}` };
     if (line.cue) b.cue = line.cue;
     if (line.intensity !== undefined) b.i = line.intensity;
     if (line.sting) b.sting = line.sting;

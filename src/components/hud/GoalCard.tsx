@@ -98,7 +98,7 @@ export const GoalCard: React.FC<Props> = ({ stageId, label, info, target, lane, 
     };
   }, [stageId, quick, reduced, counter]);
 
-  if (phase === 'done' || info.kind === 'none' || (info.kind === 'boss' && !info.line)) return null;
+  if (phase === 'done' || info.kind === 'none' || info.kind === 'boss') return null;
 
   const port = mode === 'port';
   const short = mode === 'short';

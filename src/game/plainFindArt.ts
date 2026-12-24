@@ -7,13 +7,11 @@ import type { Collectible } from './types.ts';
 import { drawPickup, pickupReady } from './pickupSprites.ts';
 type G = CanvasRenderingContext2D;
 /** which finds have a picture of their own, and what it shows */
-export const PLAIN_FINDS: Readonly<Record<string, { frame: PlainFrame }>> = { w6_pocket: { frame: 'feather' }, w6_keepsake: { frame: 'rattle' }, w7_keepsake: { frame: 'bear' } };
+export const PLAIN_FINDS: Readonly<Record<string, { frame: PlainFrame }>> = { w6_pocket: { frame: 'feather' }, w6_keepsake: { frame: 'rattle' } };
 export const PLAIN_FRAMES = {
   feather: { w: 96, h: 96, what: 'a big soft grey feather, curled at its tip, down at its foot, a pale light round it' },
   /** (painted: the cut-out of the picture on its own card. It lies on the ground, `down` px under where it is touched, and now and then it gives a small rattle by itself) */
   rattle: { w: 96, h: 96, what: 'an old wooden rattle on its side, a pale light round it', painted: { name: 'rattle', size: 58, lies: 0.62, down: 10 } },
-  /** (painted: cut whole out of the picture on its own card, reference/art/w7-bear on t-art-w6. It sits, its feet on the floor) */
-  bear: { w: 104, h: 104, what: 'a small worn toy bear, sitting, one eye sewn, a pale light round it', painted: { name: 'teddy', size: 60, lies: 0, down: 0, still: true } },
 } as const;
 export type PlainFrame = keyof typeof PLAIN_FRAMES;
 const DENSITY = 2, INK = '#2a3134';
@@ -34,7 +32,6 @@ const PAINT: Record<PlainFrame, (g: G, w: number, h: number) => void> = {
     for (let i = 0; i < 16; i++) g.drawImage(ink, Math.cos((i / 8) * Math.PI) * 1.7, Math.sin((i / 8) * Math.PI) * 1.7, w, h);
     g.translate(w / 2, h / 2); drawPickup(g, q.name, q.size, q.lies);
   },
-  bear(g, w, h) { light(g, w, h, 1.2); const q = PLAIN_FRAMES.bear.painted; g.translate(w / 2, h / 2); drawPickup(g, q.name, q.size, q.lies); },
   feather(g, w, h) {
     const m = w / 2;
     light(g, w, h);
@@ -77,7 +74,7 @@ export function drawPlainFind(ctx: G, item: Collectible, time: number): void {
   if (!c) return;
   const f = PLAIN_FRAMES[row.frame];
   if ('painted' in f) {
-    const q = f.painted, u = (time + item.id) % 3.4, shake = u < 0.5 && !('still' in q) ? Math.sin(u * 50) * 0.09 * (1 - u / 0.5) : 0;
+    const q = f.painted, u = (time + item.id) % 3.4, shake = u < 0.5 ? Math.sin(u * 50) * 0.09 * (1 - u / 0.5) : 0;
     ctx.save();
     ctx.translate(0, q.down);
     ctx.rotate(shake);

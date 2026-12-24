@@ -2,7 +2,7 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vite';
 import { execSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import path from 'node:path';
 import type { Plugin } from 'vite';
 // @ts-ignore (a plain .mjs tool, the live build's own plan: vite.config.ts)
@@ -80,51 +80,19 @@ const artImports: Plugin = {
   },
 };
 
-// a TOY's own page (build.py --toy faces): the same build with the toy in place of the whole app, into a folder of its own
-const TOY = process.env.TOY ?? '';
-/** the one of a toy's pictures its page opens on (build.py --first), or '' for its own first */
-const TOY_FIRST = process.env.TOY_FIRST ?? '';
-/** a toy page's own name, where it goes to Matt under one */
-const TOY_TITLE: Record<string, string> = { climb: '7-2, the whole climb' };
-const TOY_APP: Record<string, string> = { ways: 'src/toy/WaysToyApp.tsx', faces: 'src/toy/FaceToyApp.tsx', hall3: 'src/toy/HallToyApp.tsx', dig: 'src/toy/DigToyApp.tsx', wall: 'src/toy/WallToyApp.tsx', crowns: 'src/toy/CrownsToyApp.tsx', golem: 'src/toy/GolemToyApp.tsx', golemfight: 'src/toy/GolemFightApp.tsx', cracks: 'src/toy/CrackToyApp.tsx', ceiling: 'src/toy/CeilingToyApp.tsx', climb: 'src/toy/ClimbToyApp.tsx', 'night-tree': 'src/toy/NightTreeToyApp.tsx', sentry: 'src/toy/SentryToyApp.tsx', along: 'src/toy/AlongToyApp.tsx', head: 'src/toy/HeadToyApp.tsx', heads: 'src/toy/HeadsToyApp.tsx', lean: 'src/toy/LeanToyApp.tsx', road: 'src/toy/RoadToyApp.tsx', palm: 'src/toy/PalmToyApp.tsx', way: 'src/toy/WayToyApp.tsx', bodies: 'src/toy/BodiesToyApp.tsx', heavy: 'src/toy/HeavyToyApp.tsx' };
-if (TOY && !TOY_APP[TOY]) throw new Error(`no toy '${TOY}' (${Object.keys(TOY_APP).join(', ')})`);
-if (TOY_FIRST && !(TOY && readFileSync(TOY_APP[TOY], 'utf8').includes(`['${TOY_FIRST}', '`))) throw new Error(`toy '${TOY}' has no picture '${TOY_FIRST}' to open on`);
-const TOY_KEEPS = /\/src\/assets\/(hero|sfx|sfxrec|fonts)\/|\/title\/slab\.webp$|\/creatures\/sentry-anim-|\/w7\/head(s|round)\.webp$|\/w7\/hand-(buried|awake)\.webp$/;
-/** a toy that is NOT gray: the pictures its own world is painted with, besides those (7-2: the green water shows only on the painted old wall; the list is what the page loads) */
-const TOY_PAINTED: Record<string, RegExp> = { way: /\/src\/assets\/(w7slide\/|w7\/crumble|w7\/head(s|round)\.|w6to10\/props-made\/w7c\.)/, /* 7-7's painted people: the bear on its shelf, the sleepers and the standing stones */ heavy: /\/(pickups\/teddy|w7\/sleepers)\.webp$/, crowns: /\/src\/assets\/w7\/chairs\.webp$/, golemfight: /\/w7\/hall-side-[ab]\.webp$/, climb: /\/src\/assets\/(w7\/|ground\/w7|kits\/w7|props\/gates\/w7|props\/(dressnew-w7|stage-art|w4-grit)\.|proto\/props-atlas|w6to10\/props-made\/w7|w6to10\/gemini\/w7a|backdrops\/w7-|pickups\/|flora\/petals|w4\/falls\.)/ };
-const CLEAR_PIXEL = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGBgAAAABQABpfZFQAAAAABJRU5ErkJggg==';
-const toyApp: Plugin = {
-  name: 'testlink-toy',
-  enforce: 'pre',
-  resolveId(source, importer) {
-    return TOY && source === './App.tsx' && importer?.endsWith('/src/main.tsx') ? path.resolve(TOY_APP[TOY]) : null;
-  },
-  // (a gray toy shows Pokey and nothing painted, and plays effects but no music: every other picture is one clear pixel and every other
-  //  sound empty, so the page is a small download on a phone and not the whole game's 187 MB)
-  load(id) {
-    const f = id.split('?')[0];
-    if (!TOY || !f.includes('/src/assets/') || TOY_KEEPS.test(f) || TOY_PAINTED[TOY]?.test(f)) return null;
-    if (/\.(webp|png)$/.test(f)) return `export default ${JSON.stringify(CLEAR_PIXEL)};`;
-    return /\.(mp3|webm)$/.test(f) ? 'export default "data:audio/mpeg;base64,";' : null;
-  },
-  transformIndexHtml: { order: 'pre', handler: (html) => (TOY ? html.replace(/\s*<link rel="preload" as="image"[^>]*>/g, '').replace(/\s*<img id="boot-bg"[^>]*>/, '')
-    // (and it is nobody's game yet: no game's name in its tab, its shared card or its splash)
-    .replace(/<title>[^<]*<\/title>/, `<title>${TOY_TITLE[TOY] ?? 'Pokey'}</title>`).replace(/\s*<meta (?:name|property)="(?:description|apple-mobile-web-app-title|og:[a-z]+|twitter:[a-z]+)"[^>]*>/g, '').replace(/<svg class="boot-slab"[\s\S]*?<\/svg>/, '') : html) },
-};
-
 export default defineConfig({
   base: './',
   // the new HUD and Dot (beta) is on by default here, off on the real game (src/game/newLook.ts)
   // (a QA build: the control test, #ctest, opens here and not in the shipped game: src/game/playRecorder.ts qaBuild, UI-15)
-  define: { __TOY_FIRST__: JSON.stringify(TOY_FIRST), __GIT_COMMIT__: JSON.stringify(gitCommit()), __BUILD_TIME__: JSON.stringify(t), 'import.meta.env.VITE_QA_BUILD': JSON.stringify('1') },
-  plugins: [...(TOY ? [toyApp] : []), artImports, react(), tailwindcss()],
+  define: { __GIT_COMMIT__: JSON.stringify(gitCommit()), __BUILD_TIME__: JSON.stringify(t), 'import.meta.env.VITE_QA_BUILD': JSON.stringify('1') },
+  plugins: [artImports, react(), tailwindcss()],
   // (small pictures, under 96 KB since 11-20 LINK-ROOM (R-165.252: 479 files at 64 KB, one under build.py's 480 cap, with index.js at
   // 14.6 MB of the artifact's 16 MB a file), are inlined as data: urls, and every picture module goes in the art packs (artpack-*.js,
   // each at most ART_PACK bytes) instead of the script that imports it: 408 files, index.js 4.6 MB, the largest pack about 10 MB.
   // Before: 64 KB since 11-15 link #5 (inlined into index.js, so 64 KB was its ceiling), 48 KB 11-14, 32 KB 10-30 when the recorded music
   // took the build to 527. The test link only; the GitHub Pages build keeps them as files.)
   build: {
-    outDir: TOY ? `tools/testlink/dist-toy-${TOY}${TOY_FIRST && `-${TOY_FIRST}`}` : 'tools/testlink/dist',
+    outDir: 'tools/testlink/dist',
     emptyOutDir: true,
     // (fonts stay files: index.html preloads them by path, and an inlined one left its preload pointing at nothing)
     assetsInlineLimit: (file: string, content: Buffer) => !/\.woff2?$/.test(file) && content.length < INLINE_KB * 1024,

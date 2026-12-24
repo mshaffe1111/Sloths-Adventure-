@@ -4,12 +4,10 @@ Branch `t-eng-w6a`. The water itself (the swim, gray, rings, light on gray): `RE
 All of it below is CHECKED by me unless it says REPORTED (a lane's own word).
 
 ## Worst first
-- **The third push: no red is known before it starts.** The second (run 51483423177, 228fb277e) ended with 29 of 31 jobs green; its only reds were the two tests named beforehand, artUse (cured by release B, which is under us
-  now) and vineSelfSwing (the test learned which way a level goes, and clear water with a bank; the lead's yes, with the lead's condition in it).
-- **One story line of 6-8 is read whole in 6 plays of 8**, not 7: Flicker's "That bit of paper just flew off." The first lesson about a crumbling floor may come in over a story line, in every world; it is the queue's own rule.
-  Not changed.
-- **Not run here on this hash:** the draw check over all worlds (15 of its scenes passed on the tree before 6-8, then stopped for World 6's own), slotcheck, clipcheck, kbdcheck, the seed lists. GitHub runs all of them; all were
-  green on the second push.
+- **RED on the second push, known before it starts: `artUse.test.ts` alone**, eight World 5 pictures nothing draws. Cured in release B (bdaed9ed4), which is not under this branch; green on ENG-W5T's join of the two.
+- **6-9's frame time is over the line**: 1.30 upright, 1.16 sideways (table below). ENG-LIGHT has it.
+- **Nobody ran these here; GitHub is their first run:** slotcheck, clipcheck, kbdcheck, the seed lists; and 62 test files of the rolled worlds, which ENG-W5T is running (`tests-for-w5t.txt`). Not run on the push's own
+  hash: the lock and the draw check (below), and stageQuality after a one-line change of mine in `stageMetrics.ts` (it is running).
 - **buildcheck may go red by chance**: 1-1's build stands at its line (150 ms) on live main as well, red one time in four or five on ENG-BOTS2's machine (20 runs each). World 6's checks cost it about 0.3 ms of 4.7, no more
   could be found. Run it once more before hunting; the cheap cure, later: skip those checks on a stage with no water, mud, tide or root.
 - **THE TESTS NOBODY HAD RUN ON THE JOIN.** My own list held 157 of the 1,163 files GitHub runs, and GitHub's first run (51466663910) was stopped for release B's sake. The lead had every one run here before the second
@@ -21,8 +19,9 @@ All of it below is CHECKED by me unless it says REPORTED (a lane's own word).
 - **The coming gray lay over the earth of every hill in 6-4's sea**, a flat pane with ruled sides (READ-1 saw it at the door). Cured: it lies in the open water alone, over each floor's sand, thins out there, and
   goes behind the banks. `stills/coming-gray-6-4-door-before-after.webp`. Looked at: the door (both shapes), the keel, the stern, the root wall, the stairs under the ribs, 6-1's last pool; DIRECT-64 looked too. Not looked at: Easy, and a played run.
 - **Frame time against 4-3, the line is 1.2** (upright / sideways, ENG-W6MUD's walk on a bot's own road, nobody put back; REPORTED, their da4deee8a and bde669307): 6-1 0.80 / 0.92, 6-4 with its sea in 0.98 / 1.04,
-  6-6 1.01 / 1.03, 6-7 0.93 / 0.96, 6-8 1.18 / 0.96, 6-9 1.09 / 0.99 (SCOUT-W6 and ENG-LIGHT, their 07fb2146a; it was 1.30 / 1.16). 6-2 0.63 / 0.87 (DIRECT-62, REPORTED). Mine, with the older walk: 6-3 1.05 / 1.02, 6-5 1.10 / 0.93. 6-8 upright has little room left.
-- **6-7: as the cellar fills, the new blue stands beside the old gray on an upright line** for a third of a second (DIRECT-56). The round root ends are cured.
+  6-6 1.01 / 1.03, 6-7 0.93 / 0.96, 6-8 1.18 / 0.96, **6-9 1.30 / 1.16**. 6-2 0.63 / 0.87 (DIRECT-62, REPORTED). Mine, with the older walk: 6-3 1.05 / 1.02, 6-5 1.10 / 0.93. 6-8 upright has little room left.
+- **6-7, two drawings** (DIRECT-56, READ-1): the thick roots that hang into the pool end in a round stub in open water; and as the cellar fills, the new blue stands beside the old gray on an upright line for a third
+  of a second.
 - **6-9's goal card has a long title**: sideways, the "Normal" chip goes to a second line.
 - **Worlds 1 to 5 lay some pictures across a view up to twice too wide** (`host.view.w` is in the world's px already, about 20 pieces divide it by the zoom again). Cured for World 6 alone; no live level may
   change now. Worth a job after release B: the same picture for less.
@@ -39,8 +38,7 @@ All of it below is CHECKED by me unless it says REPORTED (a lane's own word).
 | on top of it | 816ba906a | 3264 of 3264, 102 of 102 | 414 of 414 on every toy (run on 339733796) | PASS, 36 of 36: 6-1, 6-5, 6-9 and fifteen toys, both shapes |
 | for DIRECT-64, 5:00 PM | 718442c62 | 3264 of 3264, 102 of 102 | ENG-BOTS2 on f2adf497c with the levels in: 144 of 144 home on eight levels (REPORTED) | PASS, 32 of 32: 6-1, 6-5 and fourteen toys, both shapes |
 | **the one hash, 5:27 PM** | **112f92b07** | 3264 of 3264, 102 of 102 (run on 7b5a65a2e; only drawing and tests since) | 450 of 450 on every toy | PASS, 38 of 38, two seas played wet (7b5a65a2e; the trunks' new look: ENG-STEPFOOT, 12 of 12) |
-| **the third push**, release B under it | this commit | against release B: 2976 of 3264, 93 of 102, only 6-1 to 6-9 (fe873bdbf, without 6-8's last); running on the whole | 6-8 and 6-2, 216 of 216 home on 082041f6f, five plays of 6-8 helped once (ENG-BOTS2, REPORTED) | World 6's own list running, 12 scenes of 22 passed as this is pushed |
-| **the second push** | 228fb277e | 2960 of 3264, 92 of 102: only 6-1 to 6-9 and 5-8 (run on f010b5816; since then a rope in 6-7, a flag in 6-9, the time model) | 1,296 plays of all nine levels, everybody home (718559c09, 1625f809a, 77d851ac4) | PASS, 20 of 20, both seas (da4deee8a; the otter, 6-8's stair, 6-7's last cut and two hearts and petals after it) |
+| **the second push** | this commit | 2960 of 3264, 92 of 102: only 6-1 to 6-9 and 5-8 (run on f010b5816; since then a rope in 6-7, a flag in 6-9, the time model) | 1,296 plays of all nine levels, everybody home (718559c09, 1625f809a, 77d851ac4) | PASS, 20 of 20, both seas (da4deee8a; the otter, 6-8's stair, 6-7's last cut and two hearts and petals after it) |
 | **all nine levels, 6:45 PM** | 1625f809a | **2960 of 3264, 92 of 102: only 6-1 to 6-9 and 5-8 differ** (run on aaf1553f7) | see "The join of all nine" | PASS, 22 of 22: all nine, both seas in, both shapes (e66184f62) |
 
 Tests on it: 128 files of 128. Logs: `logs/push6-*`. **After it, for the join of all nine**: the gray waits for Pokey's first step after a put-back; the sea that carries Pokey (DIRECT-64's patch); no dark box under a bank's lip.

@@ -275,8 +275,6 @@ function forced(): 'off' | 'all' | null {
   }
 }
 
-/** the moment a lesson gives as it is taught (a level's own words that say the same are not said then: direct/lay.ts Say.unless) */
-export const lessonMoment = (id: LessonId): string => `lesson:${id}`;
 export function lessonsSeen(): Set<LessonId> {
   if (forced() === 'all') return new Set();
   try {
@@ -610,7 +608,7 @@ export const LESSON_DOT: Record<LessonId, { ids: string[]; topic: TopicId; pad?:
   // (World 5's bounce is a flower: the lead, 12-22)
   bounce: { ids: ['lesson.bounce'], topic: 'mushroom', inWorld: { 5: ['lesson.bounce.bloom'] } },
   // (a crumbling piece in a look that names its own tip says that instead: the turning spire's stone ledges, spire/spireArt.ts LEDGE_LOOK)
-  crumble: { ids: ['lesson.crumble'], topic: 'crumble', inWorld: { 7: ['lesson.crumble.tile'] } },
+  crumble: { ids: ['lesson.crumble'], topic: 'crumble' },
   moving: { ids: ['lesson.moving'], topic: 'moving' },
   water: { ids: ['lesson.water'], topic: 'gap' },
   fruit: { ids: ['lesson.fruit'], topic: 'petal' },
@@ -681,9 +679,6 @@ export function lessonDotLine(id: LessonId, mode: InputMode = lessonInputMode(),
   const tip = lookTips.get(id);
   return lessonStep(id, tip ? [tip.tip, ...d.ids.slice(1)] : d.inWorld?.[world] ?? d.ids, 0, mode);
 }
-
-/** every lesson's name */
-export const LESSON_IDS = Object.keys(LESSON_DOT) as readonly LessonId[];
 
 /**
  * the lesson said by whoever is with Pokey: Dot's lines are hers while she is there, his own thought while she is away (wayside.ts

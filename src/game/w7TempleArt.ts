@@ -11,7 +11,7 @@
  * Pictures only: nothing here is solid. Every draw returns false (or does nothing) until both sheets have loaded.
  */
 import { trackAtlas } from './atlasLoader.ts';
-import { drawSoil, type DepthAt } from './groundPaint.ts';
+import { drawSoil } from './groundPaint.ts';
 import type { Platform } from './types.ts';
 
 export const W7_TEMPLE_URLS = [new URL('../assets/w7/temple-run.webp', import.meta.url).href, new URL('../assets/w7/vine-anchors.webp', import.meta.url).href] as const;
@@ -116,8 +116,6 @@ export function highLedge(p: Platform, banks: readonly Platform[]): { foot: numb
 /** a high ledge's wall runs this far under the floor beside it, the soil coming back over its last FOOT_FADE px */
 const FOOT_DEEP = 150;
 const FOOT_FADE = 110;
-/** how far under the walking line a high wall's outer side starts to be worn (px) */
-const WORN_FROM = 34;
 /** how wide the soil wraps round a high ledge's corner (px), give or take its wobble */
 const WRAP_W = 26;
 
@@ -129,8 +127,6 @@ const WRAP_W = 26;
 export function drawW7TempleWall(
   ctx: CanvasRenderingContext2D, p: Platform, bottom: number, view?: { x0: number; x1: number; y0?: number }, foot?: number, viewBottom = bottom, runTop = p.y,
   wrap: { left?: boolean; right?: boolean } = {},
-  /** the darkening with depth of the bank's own soil (drawSoil's viewBottom, viewTop, depthAt): the soil that comes back over the wall is that same soil, and shaded by any other measure it stood on it as a lighter box */
-  soil: { bottom: number; top?: number; depthAt?: DepthAt } = { bottom: viewBottom, top: view?.y0 },
 ): boolean {
   if (!w7TempleReady()) return false;
   const img = imgs[0]!;
@@ -142,21 +138,6 @@ export function drawW7TempleWall(
   // (to the bank's own edges: the painted end wraps the soil round its corner afterwards)
   const x0 = view ? Math.max(p.x, view.x0 - 20) : p.x, x1 = view ? Math.min(p.x + p.width, view.x1 + 20) : p.x + p.width;
   if (x1 <= x0) return true;
-  // (over a drop its outer side is worn, a few px in here and there: to the bank's own edge all the way down it was a ruler's cut against the open air. True for the first WORN_FROM px under the
-  // walking line, so the ground still ends where he falls)
-  const worn = (right: boolean): Array<[number, number]> => {
-    const edge = right ? p.x + p.width : p.x, on = right ? wrap.right : wrap.left, d = right ? -1 : 1, out: Array<[number, number]> = [[edge, p.y - 6]];
-    for (let y = p.y + WORN_FROM; y < end + 24; y += 14) out.push([on ? edge + d * Math.max(0, Math.min(1, (y - p.y - WORN_FROM) / 40) * (6 + 4 * Math.sin(y * 0.041 + edge) + 3.5 * Math.sin(y * 0.137 + edge * 0.3))) : edge, y]);
-    out.push([out[out.length - 1][0], end + 26]);
-    return out;
-  };
-  const sideL = worn(false), sideR = worn(true);
-  ctx.save();
-  ctx.beginPath();
-  sideL.forEach((q, i) => (i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])));
-  for (let i = sideR.length - 1; i >= 0; i--) ctx.lineTo(sideR[i][0], sideR[i][1]);
-  ctx.closePath();
-  ctx.clip();
   ctx.save();
   ctx.beginPath();
   ctx.rect(x0, top, x1 - x0, end - top + 2);
@@ -183,35 +164,14 @@ export function drawW7TempleWall(
     ctx.lineTo(edge, end + 24);
     ctx.closePath();
     ctx.clip();
-    drawSoil(ctx, 7, Math.min(edge, edge + d * (WRAP_W + 16)), Math.max(edge, edge + d * (WRAP_W + 16)), p.y - 4, end + 24, soil.bottom, soil.top, true, soil.depthAt);
+    drawSoil(ctx, 7, Math.min(edge, edge + d * (WRAP_W + 16)), Math.max(edge, edge + d * (WRAP_W + 16)), p.y - 4, end + 24, viewBottom, view?.y0);
     ctx.restore();
     ctx.save();
     ctx.strokeStyle = 'rgba(22, 18, 12, 0.85)';
     ctx.lineWidth = 2.5;
     ctx.lineJoin = 'round';
-    // (over the wall's last FOOT_FADE px it thins away with the wall: to its end at full strength it stopped as a stub in the earth)
-    const fades = end < bottom ? end - FOOT_FADE : Infinity, whole = pts.filter((q) => q[1] <= fades), A = ctx.globalAlpha;
     ctx.beginPath();
-    whole.forEach((q, i) => (i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])));
-    ctx.stroke();
-    for (let i = Math.max(1, whole.length); i < pts.length && pts[i][1] < end; i++) {
-      ctx.globalAlpha = A * Math.max(0, 1 - (pts[i][1] - fades) / FOOT_FADE);
-      ctx.beginPath();
-      ctx.moveTo(pts[i - 1][0], pts[i - 1][1]);
-      ctx.lineTo(pts[i][0], pts[i][1]);
-      ctx.stroke();
-    }
-    ctx.restore();
-  }
-  // (its worn side's own ink, on the stone: gone with the wall where the soil takes over)
-  for (const [on, pts] of [[wrap.left, sideL], [wrap.right, sideR]] as const) {
-    if (!on) continue;
-    ctx.save();
-    ctx.strokeStyle = 'rgba(22, 18, 12, 0.85)';
-    ctx.lineWidth = 5;
-    ctx.lineJoin = 'round';
-    ctx.beginPath();
-    pts.filter((q) => q[1] >= p.y + WORN_FROM && (end >= bottom || q[1] <= end - FOOT_FADE)).forEach((q, i) => (i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])));
+    pts.forEach((q, i) => (i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])));
     ctx.stroke();
     ctx.restore();
   }
@@ -226,11 +186,10 @@ export function drawW7TempleWall(
       ctx.beginPath();
       ctx.rect(x0, a, x1 - x0, i === N - 1 ? h + 6 : h + 0.5);
       ctx.clip();
-      drawSoil(ctx, 7, x0, x1, a, a + h + 7, soil.bottom, soil.top, true, soil.depthAt);
+      drawSoil(ctx, 7, x0, x1, a, a + h + 7, viewBottom, view?.y0);
       ctx.restore();
     }
   }
-  ctx.restore();
   return true;
 }
 
