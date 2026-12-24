@@ -15,6 +15,16 @@ Each level played whole by its owner's hand or its bot, both ways up, beside 4-3
 | 7-9 | 1.09 (before its cure) | 5 (318) | **1.15** (1.41 before its cure) | **470 (174): NOT MET** | the great face, 1.33 sideways | df4ea5bce; e3522812b with the cure |
 | 7-10 | 1.04 | 2 (122) | 0.60 | 4 (194) | | f97770192 |
 
+## 7-4 and 7-9 again, on the frozen tree bcaac3325 (6:20 PM ET). These count, not the two rows above
+| level | upright | over 50 ms (4-3 3.8 %) | sideways | over 50 ms (4-3 7.6 %) | over 85 ms |
+|---|---|---|---|---|---|
+| 7-4 | 0.98 | 2.7 % | 0.77 | 8.6 % | three each way: 118 and 134 as the floor breaks (x 3,329), x 7,371 y 5,402, x 6,631 y 7,336 |
+| its slide by itself | **1.37**, dearest 1.48 | **8.2 %, NOT MET** | **1.31** | **27 %, NOT MET** | |
+| 7-9 | 0.93 (clean up to step 3,156 of 4,510: 0.94; then he left the recorded road, REFUSED) | 0.1 % | 1.04 | **19.6 %, NOT MET** | two upright, none sideways |
+| its last stretch, the great face | 0.91 | 0.1 % | **1.37** | **33 %, NOT MET** | |
+
+The machine runs unevenly from hour to hour: the middle numbers hold, the counts of frames near 50 ms do not (7-9 sideways 10.5 % at five o'clock, 19.6 % at six). Read them as a range.
+
 **All ten are under 1.2 in the middle frame, both ways up. Two points of the bar are not met:** 7-9 sideways has frames over 50 ms 10.5 % of the time (4-3: 3.9 %), and so has 7-4's slide sideways taken by itself (12 % against 6 %; the level as a whole is under 4-3).
 
 **Single long frames left (over 85 ms):** 7-2 upright 147 ms at x 2,511 y 8,990, sideways eleven at x 6,060 to 6,110 y 6,640 to 6,690; 7-6 sideways twelve in a row at x 1,220 y 1,000 as a carving opens; 7-7 one each way (107 at x 1,693, 108 at x 984); 7-9 seven sideways as a hall turns; 7-4 one of 85.1.
