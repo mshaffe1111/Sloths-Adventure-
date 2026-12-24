@@ -28,7 +28,7 @@ export const hall1ToyLayout = (_s: Setting): DirectLayout => hallToy(HALL1);
 export const hall2ToyLayout = (_s: Setting): DirectLayout => hallToy(HALL2);
 export const hall4ToyLayout = (_s: Setting): DirectLayout => hallToy(HALL4);
 /** THE BROW, alone: he stands on the ledge before it */
-export const browToyLayout = (_s: Setting): DirectLayout => ({ width: 2400, height: 3300, spawn: { x: 915, floor: 1000 }, exit: { x: 1200, floor: 1000 }, gray: 'night', endsSelf: true, beats: [{ name: 'the brow', x0: 0, x1: 2400, floors: [], golemBrow: { x: 1200, y: 1000 } }] });
+export const browToyLayout = (_s: Setting): DirectLayout => ({ width: 3800, height: 3300, spawn: { x: 1615, floor: 1000 }, exit: { x: 1900, floor: 1000 }, gray: 'night', endsSelf: true, beats: [{ name: 'the brow', x0: 0, x1: 3800, floors: [], golemBrow: { x: 1900, y: 1000 } }] });
 /** ALL OF IT, as the level lays it (level79.ts) */
 export const hallsToyLayout = (s: Setting): DirectLayout => build79(s);
 /** the halls the page plays, in their order (toy/HallToyApp.tsx) */

@@ -94,14 +94,17 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([n,
         if (m.c === null || m.stair) {
           // out by the door (into the next hall, where there is one), or up the stair
           await push(m.stair || m.out); await page.waitForTimeout(300);
-          if ((await st()).met >= 0) { await until((q) => q.x > 200, 9, 'to the guards'); await page.waitForTimeout(150); await shot('1-guards'); await until((q) => q.met > 0.6, 9, 'their moss'); await shot('1-moss'); await until((q) => q.x > 780, 9, 'the door'); await shot('1-the-door'); await page.waitForTimeout(700); await shot('1-they-come'); } await shot(`5-h${m.hall}-${m.stair ? 'stair' : 'out'}`);
+await shot(`5-h${m.hall}-${m.stair ? 'stair' : 'out'}`);
           await until((q) => q.over || q.hall !== m.hall || q.brow || (m.stair && q.g === 0), 16, m.stair ? 'up the stair' : 'out'); await off();
           const q = await st(); if (q.hall !== m.hall || q.brow) { if (q.blinks) throw new Error(`he blinks as he comes into hall ${q.hall + 1}`); at.push(q.t.toFixed(0)); await page.waitForTimeout(520); await shot(q.brow ? '0-brow-in' : `0-h${q.hall}-in`); } else if (m.stair) { await page.waitForTimeout(300); await shot(`5-h${m.hall}-up`); }
           continue;
         }
         // (to its far half, seen from the three; there he stands, and hops if it lies still)
         const q = await st(), to = m.mid + (q.three[0] < m.mid ? 14 : -14);
+        // (hall 1: they are there first)
+        if (q.met >= 0 && q.x < 0) await shot('1-they-are-there');
         if (!m.on || Math.abs(q.x - to) > 22) { const d = q.x < to ? 1 : -1; await push(d); await until((z) => d * (z.x - to) > -14, 14, `to ${to}`); await off(); }
+        if (q.met >= 0) { await shot('1-the-late-one'); await until((z) => z.met > 0.6 || z.met === null, 9, 'their moss'); await shot('1-moss'); }
         await page.waitForTimeout(200); await ride(!calm && (await next()).hop);
         // (`--wrong`: straight back up and down again with the first one, twice)
         while (k && w) { await page.waitForTimeout(600); await ride(true); w--; }

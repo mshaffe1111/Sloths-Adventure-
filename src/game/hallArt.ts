@@ -45,8 +45,10 @@ function piece(c: Ctx, r: HallLaid, s: HallRun, q: Piece) {
   const shake = s.ride?.q === q && s.ride.ph === 'up' && s.ride.t < HALL.up.shove ? Math.sin(s.t * 80) * 1.3 : q.t > 0.05 && q.need - q.t < 0.35 ? Math.sin(s.t * 70) * 1.6 : 0;
   c.save(); c.translate(x + shake, y);
   // (it stirs: one finger lifts, whatever it would do)
+  // (its fingers at its far end; where the three stand on it before him, at his: three up, and one that waits for him)
+  const fx = r.guard ? (r.in[0] < 0 ? 7 : PW - 80) : PW - 80;
   const up = q.up.map((u, k) => Math.max(stands ? 0 : u, k === 1 ? q.stir : 0));
-  for (let k = 0; k < 4; k++) if (up[k] > (stands ? 0.02 : 0.5)) box(c, PW - 80 + k * 19, -30 * up[k] + 4, 16, 34 * up[k] + 12, 8, LIGHT, INK);
+  for (let k = 0; k < 4; k++) if (up[k] > (stands ? 0.02 : 0.5)) box(c, fx + k * 19, -30 * up[k] + 4, 16, 34 * up[k] + 12, 8, LIGHT, INK);
   // (while it goes two long fingers stand up at each of its ends and bend in over them: it holds them, nobody falls off, and he sees what stops him, on foot and in a hop: "a wall of glass", READ-2)
   if (s.ride?.q === q) { const e = Math.min(1, s.ride.t * 4), v = e * e * (3 - 2 * e); for (const d of [-1, 1]) for (const k of [0, 1]) { const x0 = d < 0 ? 15 + k * 9 : PW - 15 - k * 9, p = [[x0, 10], [x0 + d * (7 - k * 2) * v, -52 * v], [x0 - d * (3 + k * 5) * v, -(104 - k * 14) * v], [x0 - d * (17 + k * 4) * v, -(122 - k * 14) * v]] as const; line(c, p, 14, INK); line(c, p, 10, k ? LIGHT : '#7f8999'); } }
   box(c, 1, 0, PW - 2, TH, 15, STONE[q.c % 3], INK);
@@ -55,7 +57,7 @@ function piece(c: Ctx, r: HallLaid, s: HallRun, q: Piece) {
   else { c.strokeStyle = INK; c.lineWidth = 3; c.strokeRect(PW / 2 - 46, 12, 34, 22); dot(c, PW / 2 - 29, 23, 5, 5, INK); }
   c.fillStyle = TOP; c.fillRect(10, 0, PW - 20, 5);
   if (kind !== 'stuck') { c.globalAlpha = q.n ? 0.95 : 0.55 + 0.1 * Math.sin(s.t * 2.2 + q.id); c.strokeStyle = GOLD; c.lineWidth = q.n ? 4 : 3; c.beginPath(); c.roundRect(1, 0, PW - 2, TH, 15); c.stroke(); c.globalAlpha = 1; }
-  if (!stands) for (let k = 0; k < 4; k++) if (up[k] <= 0.5) box(c, PW - 80 + k * 19, 14 - up[k] * 8, 16, 34 * (1 - up[k]) + 14, 8, LIGHT, INK);
+  if (!stands) for (let k = 0; k < 4; k++) if (up[k] <= 0.5) box(c, fx + k * 19, 14 - up[k] * 8, 16, 34 * (1 - up[k]) + 14, 8, LIGHT, INK);
   c.restore();
   for (const d of [-1, 1] as const) {
     const hx = d > 0 ? x + PW - 2 : x + 2;
@@ -65,8 +67,32 @@ function piece(c: Ctx, r: HallLaid, s: HallRun, q: Piece) {
   // (hand in hand: a ring of light at each)
   if (q.glow < 0.5 && q.hold) for (const d of [-1, 1] as const) if (q.hold[d < 0 ? 0 : 1]) { c.globalAlpha = 1 - q.glow * 2; c.strokeStyle = GOLD; c.lineWidth = 5; c.beginPath(); c.arc(x + (d > 0 ? PW + 11 : -11), q.g * FH + 22, 20 + q.glow * 70, 0, 7); c.stroke(); c.globalAlpha = 1; }
 }
+/** THE DOOR THAT COUNTS WITH EYES (7-5's, heavyHallArt.ts: one language for every door that counts; SCOUT-W7, 8:59 PM): a stone face in the wall, half of it reaches into the hall (upright the picture ends at the
+ *  wall). An eye opens for each of the four who can walk to it, and looks at him; its mouth is the way out: teeth down to the floor, and light behind them; with the fourth eye they go up. In the
+ *  black hall only its eyes and that light glow. x: its middle at the floor y; d: its side (1 right) */
+function doorFace(c: Ctx, x: number, d: number, y: number, eyes: readonly number[], his: number, t: number) {
+  const open = eyes[3], all = eyes.reduce((a, q) => a + q, 0) / 4, up = open * open * (3 - 2 * open);
+  box(c, x - 39, y - 155, 78, 155, 20, '#3a4150', INK);
+  c.fillStyle = '#465063'; c.beginPath(); c.roundRect(x - 35, y - 152, 70, 5, 3); c.fill();
+  // the mouth: its light, and the teeth over it
+  c.fillStyle = INK; c.beginPath(); c.roundRect(x - 27, y - 101, 54, 101, [15, 15, 0, 0]); c.fill();
+  c.save(); c.beginPath(); c.roundRect(x - 23, y - 97, 46, 97, [12, 12, 0, 0]); c.clip();
+  c.fillStyle = open > 0.5 ? '#ffd577' : '#6b5633'; c.fillRect(x - 23, y - 97, 46, 97);
+  for (let i = 0; i < 4; i++) { const l = 97 - (i % 3 ? 0 : 7) - 82 * up; c.fillStyle = INK; c.fillRect(x - 23 + i * 11.7, y - 97, 11, l + 2); c.fillStyle = '#8a93a3'; c.beginPath(); c.roundRect(x - 21.6 + i * 11.7, y - 99, 8.4, l, [0, 0, 4, 4]); c.fill(); }
+  c.restore();
+  // the eyes: two, and two smaller ones up on its brow
+  const to = Math.max(-1, Math.min(1, (his - x) / 160));
+  for (const [i, [ex, ey, k]] of ([[-19, -119, 1], [19, -119, 1], [-9, -142, 0.62], [9, -142, 0.62]] as const).entries()) {
+    const o = eyes[i], a = 14 * k, b = 11 * k;
+    if (o > 0.1) { c.globalAlpha = 0.14 * o; dot(c, x + ex, y + ey, a * 2, b * 2, '#fff1b8'); c.globalAlpha = 1; }
+    dot(c, x + ex, y + ey, a + 1.5, Math.max(1.6, (b + 1.5) * o), INK);
+    if (o > 0.12) { dot(c, x + ex, y + ey, a - 1, (b - 1) * o, '#fff4c9'); dot(c, x + ex + to * 5 * k, y + ey + 1.5 * k, 4 * k, 5.4 * o * k, INK); }
+    else line(c, [[x + ex - a * 0.8, y + ey], [x + ex, y + ey + 3 * k], [x + ex + a * 0.8, y + ey]], 2.6, '#1f242d');
+  }
+  if (all > 0.97) { c.globalAlpha = 0.1 + 0.04 * Math.sin(t * 4); dot(c, x - d * 4, y - 52, 46, 62, '#ffd577'); c.globalAlpha = 1; }
+}
 /** the dark inside, its hands in the walls, and the pieces */
-export function drawHall(c: Ctx, r: HallLaid, s: HallRun, here = 4) {
+export function drawHall(c: Ctx, r: HallLaid, s: HallRun, eyes: readonly number[], his: number) {
   const W = wide(r), y1 = (r.floors - 1) * FH + TH;
   // (behind its floors, which are drawn before it: between them only)
   c.fillStyle = '#15171d';
@@ -83,13 +109,8 @@ export function drawHall(c: Ctx, r: HallLaid, s: HallRun, here = 4) {
   for (let k = 0; k < r.cols.length; k++) if (!r.solid.some((q) => q[0] === k && q[1] === r.floors - 1)) c.fillRect(left(k), y1, PW, 900);
   c.fillStyle = '#50505a';
   for (const [a, b, e, f] of r.walls) c.fillRect(a, b, e - a, f - b);
-  // (the way out is lit, at the hall's own wall: upright the passage behind it is off the picture. One that wants all four is dark till they are there, a light over it for each)
-  // (a hand's width into the hall, so that it is seen where the picture ends at the wall)
   const arch = (d: number, f: number, fill: string) => { const x = d < 0 ? -18 : W - 22; box(c, x - 6, f * FH - 124, 52, 124, 24, '#3a3f4a'); c.fillStyle = fill; c.beginPath(); c.roundRect(x, f * FH - 116, 40, 116, [20, 20, 0, 0]); c.fill(); };
-  // (its light stands behind bars till all four are there: the bars go up)
-  arch(r.out[0], r.out[1], here === 4 ? '#ffd577' : '#8a6f3f');
-  if (here < 4) { const x = r.out[0] < 0 ? -18 : W - 22, f = r.out[1] * FH; for (let i = 0; i < 4; i++) line(c, [[x + 5 + i * 10, f - (i % 3 ? 112 : 100)], [x + 5 + i * 10, f]], 5, INK); line(c, [[x, f - 70], [x + 40, f - 70]], 5, INK); line(c, [[x, f - 28], [x + 40, f - 28]], 5, INK); }
-  for (let i = 0; i < 4; i++) dot(c, (r.out[0] < 0 ? -18 : W - 22) + 2 + i * 12, r.out[1] * FH - 138, 4.5, 4.5, i < here ? '#ffd577' : '#5b6272');
+  doorFace(c, r.out[0] < 0 ? 22 : W - 22, r.out[0], r.out[1] * FH, eyes, his, s.t);
   // (the stair behind the wall: a dark door below and above, steps in it; shut when nobody is left up there to ride)
   if (r.stair) for (const f of [0, r.floors - 1]) { const open = s.pieces.some((q) => q.g === 0); arch(r.stair, f, '#1c2028'); for (let i = 0; i < 4; i++) { c.fillStyle = open ? '#8a92a1' : '#343943'; c.fillRect((r.stair < 0 ? 4 - i * 8 : W - 18 + i * 8), f * FH - 10 - i * 14, 13, 4); } }
   for (const q of s.pieces) legs(c, r, s, q);

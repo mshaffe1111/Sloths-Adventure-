@@ -60,10 +60,8 @@ export interface HallRow {
   part?: ReadonlyArray<readonly [number, number, number, number]>;
   /** petals that hang free in it from the start: [x, y] */
   petals?: ReadonlyArray<readonly [number, number]>;
-  /** the three stand on guard here, awake, looking at the door he comes in by; he passes them, and a moment later they lift their moss and fall in behind him: their x, the first in line first */
+  /** the three are here before him: they stand on a piece, awake, looking at the door he comes in by; he steps on, they lift their moss, and are with him: their x, the first in line first */
   guard?: readonly [number, number, number];
-  /** the way out wants all four of them at it: a light over it for each */
-  four?: true;
   /** the picture is the usual size and goes with him (it is wider than a view, or simple) */
   big?: true;
   /** where a piece went down, the floor over it shuts */
@@ -235,7 +233,7 @@ export function stepHall(r: HallRow, s: HallRun, dt: number, i: HallIn): HallEve
       q.legs[k] += ((stands && (k < f || busy) ? 1 : 0) - q.legs[k]) * Math.min(1, dt * (stands ? 9 : 4.5));
     }
     // (one that can't go waits till he stands, or it would hold him up as he walks over it)
-    if (!s.ride && n === 4 && !s.three.some((z) => z.round) && i.stands && !i.moves && (still || (!set && w !== 'stuck'))) {
+    if (!s.ride && n === 4 && s.met === Infinity && !s.three.some((z) => z.round) && i.stands && !i.moves && (still || (!set && w !== 'stuck'))) {
       q.t += dt;
       if (q.t > q.need) {
         const k = would(r, s.pieces, q);
@@ -262,16 +260,16 @@ function stir(r: HallRow, s: HallRun, dt: number, i: HallIn) {
 /** the ends he is kept between while a piece rides (x), or null */
 export const rideEnds = (s: HallRun): [number, number] | null => (s.ride ? [left(s.ride.q.c) + HALL.rim, left(s.ride.q.c) + PW - HALL.rim] : null);
 
-/** hall 1: he is past them; a moment; three mosses go up; and they fall in behind him */
+/** hall 1: he steps on to the piece they stand on; a moment; three mosses go up; and from then on they go where he goes */
 function guard(r: HallRow, s: HallRun, dt: number, i: HallIn, out: HallEvent[]) {
-  const d = r.in[0], past = Math.max(...r.guard!.map((x) => -d * x)) + 70, was = s.met;
+  const d = r.in[0], was = s.met, on = i.stands && !i.alone && hisPiece(r, s, i.x)?.c === colAt(r, r.guard![0]);
   // (the joke of the three begins here: he comes near, and the middle one lifts his moss, too early and alone. The other two look at him. Down again, as if nothing had been)
   const [, he] = s.three, gone = s.early;
   if (gone > 0 || -d * i.x > Math.min(...r.guard!.map((x) => -d * x)) - GUARD.near) s.early += dt;
   if (!gone && s.early) { he.moss = GUARD.lifts; out.push('early'); }
   if (!was) for (const q of s.three) if (q !== he) q.f = s.early > 0.25 && s.early < GUARD.stare ? (he.x < q.x ? -1 : 1) : d;
-  if (was > 0 || -d * i.x > past) s.met += dt;
-  if (was <= GUARD.moss && s.met > GUARD.moss) { for (const q of s.three) { if (q !== he) q.moss = GUARD.lifts; q.f = -d as -1 | 1; } out.push('moss'); }
+  if (was > 0 || on) s.met += dt;
+  if (was <= GUARD.moss && s.met > GUARD.moss) { for (const q of s.three) if (q !== he) q.moss = GUARD.lifts; out.push('moss'); }
   // (and now that all three should, he is late)
   if (was <= GUARD.moss + GUARD.late && s.met > GUARD.moss + GUARD.late) he.moss = GUARD.lifts;
   if (s.met > GUARD.go) { s.met = Infinity; s.log = [[s.t, i.x]]; out.push('in line'); }
@@ -279,12 +277,9 @@ function guard(r: HallRow, s: HallRun, dt: number, i: HallIn, out: HallEvent[]) 
 export const GUARD = { near: 130, stare: 1.5, late: 0.35, moss: 0.45, lifts: 0.9, go: 1.15 } as const;
 /** how high a sentry's hop has him now (px) */
 export const hopOf = (q: Sentry): number => (q.hop > 0 && q.hop < HALL.copy.long ? 4 * HALL.copy.high * (q.hop / HALL.copy.long) * (1 - q.hop / HALL.copy.long) : 0);
-/** how many of the four are at the way out: he with his nose at the bars, the three near it (his light came on under the first flower: "four flowers open the gate", READ-2) */
-export const atTheDoor = (r: HallRow, s: HallRun, x: number): number => { const near = (v: number, by: number) => (r.out[0] < 0 ? v < by : v > wide(r) - by); return (near(x, 64) ? 1 : 0) + (s.met < Infinity ? 0 : s.three.filter((q) => near(q.x, 260)).length); };
-/** THE DOTS over a way out: how many of the four can WALK to it from where they are. It opens to all four: nobody is left behind (the lead, 8:47 PM: over the holes by himself he cheered while
- *  his friends stood on the far side). Hall 1's and its like want them at the door itself. `f`: the floor he is on */
-export function dotsOf(r: HallRow, s: HallRun, x: number, f: number): number {
-  if (r.four) return atTheDoor(r, s, x);
+/** THE EYES of a way out: how many of the four can WALK to it from where they are. It opens to all four: nobody is left behind (the lead, 8:47 PM: over the holes by himself he cheered while
+ *  his friends stood on the far side).  `f`: the floor he is on */
+export function eyesOf(r: HallRow, s: HallRun, x: number, f: number): number {
   if (s.ride) return 0;
   const walks = (v: number, g: number) => { if (g !== r.out[1]) return false; const [a, b] = walkRun(r, s.pieces, g, v); return r.out[0] < 0 ? a === 0 : b === r.cols.length; };
   return (walks(x, f) ? 1 : 0) + s.three.filter((q) => walks(q.x, s.g)).length;

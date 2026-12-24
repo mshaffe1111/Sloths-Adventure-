@@ -75,7 +75,7 @@ export class BrowRoom {
     if (this.idle > BEAD.still && w.part && !this.coming) { this.idle = 0; this.look.blink = 0; sound.playStoneHears(); }
     // the view goes down with the face, the hall in its middle, and at the end it goes back till he is seen whole
     const s = this.run, whole = s.done > END.back[0], up = host.view.h > host.view.w, y0 = this.at.y + topOf(s);
-    const v = host.view, top = y0 - (whole ? 235 : s.rest > SHOWN.in ? 110 : 215), shown = s.rest > SHOWN.in, y1 = whole || shown ? this.at.y + FLOOR + 30 : y0 + 330;
+    const v = host.view, top = y0 - (whole ? 235 : s.rest > SHOWN.in ? 110 : 215), shown = s.rest > SHOWN.in, y1 = whole || shown ? this.at.y + FLOOR + (shown && s.n === 1 ? SHOWN.low : 30) : y0 + 330;
     // (upright it stands right under the HUD, as the halls do: what is free is below, where the parts come from and he grows. At the end he sits in the middle of the picture)
     host.frame({ x0: this.at.x - FACE.hall / 2 - 30, x1: this.at.x + FACE.hall / 2 + 30, y0: top, y1, foot: Math.min(0.98, !up ? 0.98 : whole ? 0.5 + (y1 - top) / 2 / v.h : (y1 - top + HUD_BAND.port / v.zoom) / v.h), still: 'both', ...(shown ? { wide: SHOWN.wide } : {}) });
     if (s.done) host.show();

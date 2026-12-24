@@ -3,8 +3,8 @@
  * One idea: HOLD HANDS. A piece of the great sleeper goes when all four are on it, Pokey and three stone sentries who walk where he was, a moment late. Air under it: it goes down and
  * feels for a hand. No hand: back up. Floor under it: it stands up. No heart is ever lost here: a wrong ride costs its own few seconds. The hardest level for the head, a gentle one for the thumb.
  *
- *   HALL 1   three on guard, awake. He walks past; their moss goes up, and they fall in behind him, late and in step. The door out wants all four
- *   HALL 2   an arm, then a foot: hands come out of the pillars. A hole he can hop and they can't
+ *   HALL 1   this once they were there first: three on the first hand, looking at him. He steps on, and it goes. The door out wants all four, and counts them with 7-5's eyes
+ *   HALL 2   one hand, its far edge open: a hole he can hop and they can't
  *   HALL 3   one piece with floor under it: it stands up with all four. The way out is over the way in
  *   HALL 4   three in a row and one hand, on the far wall: the far one first
  *   HALL 6   down with one, hand in hand; up again with the next; down with the third, twice
@@ -18,10 +18,11 @@
 import type { HallRow } from '../hall.ts';
 import type { DirectLayout, Setting } from './lay.ts';
 
-/** three on guard, awake, looking at the door he comes in by; he passes them, their moss goes up, and they fall in behind him, late and in step. The door out wants all four */
-export const HALL1: HallRow = { floors: 1, cols: [[], [], [], []], solid: [[0, 0], [1, 0], [2, 0], [3, 0]], in: [-1, 0], out: [1, 0], big: true, four: true, guard: [400, 350, 300], petals: [[560, -138], [690, -138], [800, -138]] };
-/** an arm, then a foot: hands come out of the pillars. Beyond the second a hole he can hop and they can't, with two petals over the far side: that is how he learns the line can be cut */
-export const HALL2: HallRow = { floors: 3, cols: [[], [0], [1], []], solid: [[0, 0], [3, 2]], inner: [[1, -1, 1], [2, 1, 2]], part: [[3, 1, 96, 190]], in: [-1, 0], out: [1, 2], big: true, petal: ['down'], petals: [[790, 60], [830, 60]] };
+/** THIS ONCE THEY WERE THERE FIRST (SCOUT-W7, the lead's YES of 8:59 PM: 7-5 has used up the walk past three guards who then fall in): the three stand on the first hand already, each in his place,
+ *  three of its fingers up, and look at him: he is the late one. He steps on, their moss goes up once, the middle one's too early; the fourth finger, a breath, and it goes. The arm: walls on both sides */
+export const HALL1: HallRow = { floors: 2, cols: [[], [0], []], solid: [[0, 0], [2, 0], [0, 1], [2, 1]], inner: [[1, -1, 1]], in: [-1, 0], out: [1, 1], big: true, guard: [348, 380, 412], petal: ['down'] };
+/** the foot: past its open edge a hole he can hop and they can't, with two petals over the far side: that is how he learns the line can be cut */
+export const HALL2: HallRow = { floors: 2, cols: [[], [0], []], solid: [[0, 0], [2, 1]], inner: [[1, 1, 1]], part: [[2, 0, 96, 190]], in: [-1, 0], out: [1, 1], big: true, petal: ['down'], petals: [[578, -140], [618, -140]] };
 /** three in a row and one hand, on the far wall: the far one first. Where one went down the floor shuts, and a stair behind the wall leads back up. No petal over the first: it is the wrong one */
 export const HALL4: HallRow = { floors: 2, cols: [[0], [0], [0]], solid: [], hands: ['R1'], in: [-1, 0], out: [-1, 1], petal: ['down'], lid: true, stair: 1, order: [2, 1, 0] };
 export const HALL3: HallRow = { floors: 3, cols: [[], [1]], solid: [[0, 0], [0, 1], [0, 2], [1, 2]], in: [-1, 1], out: [-1, 0], petal: ['up'] };
@@ -35,9 +36,10 @@ export const PLACE = { x: 700, y: 760, before: 230, pass: [560, 420] } as const;
 /** hall by hall, a door apart: far enough that no hall is ever seen from the next (px) */
 export const ROW = [HALL1, HALL2, HALL3, HALL4, HALL6, HALL7, HALL8] as const, APART = 2400;
 export function build79(_s: Setting): DirectLayout {
+  // (he starts at the wall of the first hall: the three on the hand, and its three fingers, are in his first picture, upright too)
   const P = PLACE, at = (k: number) => P.x + k * APART, n = ROW.length;
   return {
-    width: at(n) + 1600, height: P.y + 2300, spawn: { x: P.x - P.before, floor: P.y }, exit: { x: at(n), floor: P.y }, gray: 'night', endsSelf: true,
+    width: at(n) + 1600, height: P.y + 2300, spawn: { x: P.x - 60, floor: P.y }, exit: { x: at(n), floor: P.y }, gray: 'night', endsSelf: true,
     beats: [...ROW.map((r, k) => ({ name: `hall ${k + 1}`, x0: k ? at(k) - 700 : 0, x1: at(k) + APART - 700, floors: [], golemHalls: [{ ...r, x: at(k), y: P.y, pass: k ? [200, 200] as const : [P.pass[0], 200] as const }] })), { name: 'the brow', x0: at(n) - 700, x1: at(n) + 1600, floors: [], golemBrow: { x: at(n), y: P.y } }],
   };
 }

@@ -21,8 +21,9 @@ export const BROW = {
   /** TOO FAR SLIDES BACK SOFTLY, never a reset (the lead, 7:44 PM): the hand stays where it is, he and the three slide back toward the high side for this long, this fast, and of what it has sunk so much
    *  is lost at the most (s, px/s, of a notch's 100) */
   home: 0.9, pull: 80, less: 25,
-  /** one who has not moved at all since the hand showed: twice it slides him back, then it stays tipped, this far, the hand where it is, and waits for his thumb. Nothing plays itself (the lead, 6:11 PM; DIRECT-54) */
-  waits: 0.76,
+  /** one who has not moved at all since the hand showed: twice at the most it slides him back, then it stays tipped, this far, the hand where it is. But nobody waits for ever: after so long off level with no try of his own
+   *  the three walk across by themselves and balance it, once a part (the lead, 9:12 PM: READ-2 calls it the sweetest thing in the room, and only who tips over got to see it) (s) */
+  waits: 0.76, wonders: 8,
   /** where a part lifts, how far it slides on, and how long it takes to get its grip (px, px, s) */
   at: 215, creep: 150, grab: 0.35,
 } as const;
@@ -46,11 +47,13 @@ export interface BrowRun {
   to: number; toY: number;
   /** how often it has slid since his thumb last moved him: from the second on the three help at once, or it would slide and tip for ever (DIRECT-54, 8:04 PM) */
   slid: number;
+  /** off level, and he has not tried anything yet since the hand showed: how long (s) */
+  wonder: number;
   /** nothing begins and nothing tips for so long: he is shown how the last part goes on (s) */
   rest: number;
   log: Array<[number, number]>;
 }
-export const newBrow = (easy: boolean, x = 0): BrowRun => ({ t: 0, easy, three: [1, 2, 3].map((k) => ({ x: x - k * BROW.gap, goes: false })), tilt: 0, y: 0, n: 0, part: null, over: 0, lost: 0, here: 0, back: 0, done: 0, still: 0, helps: false, help: 0, stepT: 0, moved: false, stood: 0, to: 0, toY: 0, slid: 0, rest: 0, log: [[0, x]] });
+export const newBrow = (easy: boolean, x = 0): BrowRun => ({ t: 0, easy, three: [1, 2, 3].map((k) => ({ x: x - k * BROW.gap, goes: false })), tilt: 0, y: 0, n: 0, part: null, over: 0, lost: 0, here: 0, back: 0, done: 0, still: 0, helps: false, help: 0, stepT: 0, moved: false, stood: 0, to: 0, toY: 0, slid: 0, wonder: 0, rest: 0, log: [[0, x]] });
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 /** where it lifts: at the very end first, and as the face sinks it slides on toward its place under the middle */
 export const gripAt = (s: BrowRun): number => BROW.at - BROW.creep * clamp((s.y - s.n * BROW.notch) / BROW.notch, 0, 1);
@@ -68,8 +71,10 @@ function turn(s: BrowRun, x: number, air: boolean): number {
 /** on foot, down a steep tilt he slides a little; and back again after he went too far (px/s) */
 export const slopeOf = (s: BrowRun): number => (s.back > 0 ? s.to * BROW.pull : Math.abs(s.tilt) > 0.8 && !s.done ? s.tilt * 60 * 2.2 : 0);
 
+/** the three help: who has tried, and who has only stood there and wondered for long enough */
+const cared = (s: BrowRun): boolean => s.moved || s.wonder >= BROW.wonders;
 /** it waits for his thumb */
-export const waits = (s: BrowRun): boolean => !s.moved && s.slid >= 2 && s.back <= 0 && !!s.part;
+export const waits = (s: BrowRun): boolean => !s.moved && s.wonder < BROW.wonders && s.slid >= 2 && s.back <= 0 && !!s.part;
 /** one step: he is at x, on his feet or in the air; `walks`: a thumb moves him */
 export function stepBrow(s: BrowRun, dt: number, x: number, air: boolean, walks: boolean): BrowEvent[] {
   const out: BrowEvent[] = [], slope = slopeOf(s);
@@ -82,7 +87,7 @@ export function stepBrow(s: BrowRun, dt: number, x: number, air: boolean, walks:
   }
   if (s.back > 0) {
     s.back -= dt; s.tilt *= Math.exp(-dt * 4); s.y += (s.toY - s.y) * Math.min(1, dt * 5);
-    if (s.back <= 0) { const at = s.moved && s.slid > 1; s.still = at ? BROW.still : 0; s.helps = at; if (!at) s.help = 0; out.push('again'); }
+    if (s.back <= 0) { const at = cared(s) && s.slid > 1; s.still = at ? BROW.still : 0; s.helps = at; if (!at) s.help = 0; out.push('again'); }
   }
   s.log.push([s.t, x]);
   while (s.log.length > 1 && s.log[1][0] <= s.t - BROW.lag) s.log.shift();
@@ -91,16 +96,17 @@ export function stepBrow(s: BrowRun, dt: number, x: number, air: boolean, walks:
   if (s.back > 0) return out;
   if (s.rest > 0) { s.rest -= dt; s.tilt *= Math.exp(-dt * 4); return out; }
   if (!s.part) { s.part = { t: 0 }; out.push('tips'); }
-  if (!s.part.t) { s.moved = false; s.still = 0; s.helps = false; s.help = 0; }
+  if (!s.part.t) { s.wonder = 0; s.moved = false; s.still = 0; s.helps = false; s.help = 0; }
   const b = breathOf(s), was = s.part.t;
   s.part.t += dt;
   if (was <= b && s.part.t > b) out.push('shoves');
   if (walks) { s.moved = true; if (Math.abs(x - s.stood) > BROW.moves) { s.stood = x; s.still = 0; s.helps = false; s.help = 0; s.slid = 0; } }
-  const rests = waits(s), want = rests ? -s.to * BROW.waits : s.still >= BROW.still && !s.moved ? 1.3 * (Math.sign(s.tilt) || 1) : turn(s, x, air) / tipsOf(s);
+  const rests = waits(s), want = rests ? -s.to * BROW.waits : s.still >= BROW.still && !cared(s) ? 1.3 * (Math.sign(s.tilt) || 1) : turn(s, x, air) / tipsOf(s);
   s.tilt += (clamp(want, -1.6, 1.6) - s.tilt) * Math.min(1, dt / BROW.slow);
   const held = s.part.t > b + BROW.grab, flat = Math.abs(s.tilt) < levelOf(s);
+  if (!s.moved && held && !flat && (s.wonder += dt) >= BROW.wonders) { s.helps = true; s.still = Math.max(s.still, BROW.still); }
   if (held && !flat) s.still += dt; else if (!s.helps && !(s.still >= BROW.still)) s.still = 0;
-  if (s.still >= BROW.still && s.moved) {
+  if (cared(s) && (s.still >= BROW.still || (!s.moved && s.helps))) {
     s.helps = true;
     if (Math.abs(s.tilt) > levelOf(s) * 0.5 && s.t - s.stepT >= BROW.each) { s.stepT = s.t; s.help -= Math.sign(s.tilt) * BROW.step; out.push('step'); }
   }
@@ -134,8 +140,8 @@ export const topOf = (s: BrowRun): number => (s.y / BROW.notch) * FACE.step;
 /** the face's top at x (px from its top at rest) */
 export const surface = (s: BrowRun, x: number): number => topOf(s) + x * Math.tan(angle(s.tilt));
 /** HE SEES HIM BUILT (READ-2: sideways the parts fell out of the picture; the lead, 8:47 PM): as a part drops, the view opens and goes down to his feet for one breath, he still in it, till it lies on the others; then in
- *  again, and only then the next hand comes. The first time so long, then shorter (the lead, 8:59 PM); of it the view goes in again for so long at the end; and how far it may open (s, s, s, times the usual) */
-export const SHOWN = { first: 2.1, long: 1.4, in: 0.4, wide: 2.3 } as const;
+ *  again, and only then the next hand comes. The first time so long, then shorter (the lead, 8:59 PM); of it the view goes in again for so long at the end; how far it may open; and the feet, the first of all, stand a full second in it and so far up from its edge (the lead, 9:12 PM: they tell him what is being built) (s, s, s, times the usual, px) */
+export const SHOWN = { first: 2.8, long: 1.4, in: 0.4, wide: 2.5, low: 120 } as const;
 /** the end, since he is whole (s): the view goes back, the eyes open, and for two seconds there is nothing else on the screen; then GOOD. and the moss, then the other eight words in the
  *  order he met them; his thumb is free from the eyes on; about 8.5 s in all (the lead, 6:05 and 6:11 PM) */
 export const END = { back: [0.4, 1.7], eyes: [1.8, 2.6], good: 4.6, moss: 4.6, words: 6, each: 0.28, over: 9 } as const;

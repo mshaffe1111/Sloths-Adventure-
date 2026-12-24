@@ -9,7 +9,7 @@ import { PARTS } from '../brow.ts';
 import { BrowRoom } from './browRoom.ts';
 import { HUD_BAND } from '../cameraFollow.ts';
 import { sound } from '../audio.ts';
-import { dotsOf, HALL, headroom, hisPiece, hisWay, hopOf, left, placeKey, newHall, rideEnds, stepHall, wayAt, wide, type HallEvent, type HallLaid, type HallRun, type Piece } from '../hall.ts';
+import { eyesOf, HALL, headroom, hisPiece, hisWay, hopOf, left, placeKey, newHall, rideEnds, stepHall, wayAt, wide, type HallEvent, type HallLaid, type HallRun, type Piece } from '../hall.ts';
 import { drawHall, drawPalm, drawPetal, drawSentry, type Petal } from '../hallArt.ts';
 import { Palms } from '../hallPalm.ts';
 
@@ -28,6 +28,8 @@ export const TRAIL = { up: 13, far: 62, over: 40 } as const;
 const NEAR = 150, OVER = 150, SIDE = 24, HOP = 190;
 /** through a hole he is let fall this far (px); sideways, at rest this long, the view draws back for this long (s) */
 const FELL = 130, CALM = 0.15, LOOK = 1.9;
+
+const SHUT = [0, 0, 0, 0] as const;
 
 export class HallPiece implements StagePiece {
   readonly kind = 'hall';
@@ -114,6 +116,8 @@ export class HallPiece implements StagePiece {
     else if (rode && !s.ride) this.lands(r, s);
     this.trail(r, s, x, stands);
     this.stepPetals(dt, r, s, host);
+    const open = this.way ? 4 : eyesOf(r, s, x, this.palms.f);
+    this.eyes.forEach((q, i) => { this.eyes[i] += ((i < open ? 1 : 0) - q) * Math.min(1, dt * 9); });
     this.look(dt, r, s, host, x);
   }
 
@@ -128,6 +132,7 @@ export class HallPiece implements StagePiece {
     this.hands[k]?.forEach((q) => { q.broken = true; });
     this.back = this.calm = 0;
     this.had.clear();
+    this.eyes.fill(0);
     this.off = atDoor && q ? x - left(q.c) - HALL.piece / 2 : 0;
   }
   /** the pieces that have had theirs while he waited, by place */
@@ -194,8 +199,10 @@ export class HallPiece implements StagePiece {
       }
     } else if (w.t >= T.dark + T.still + T.light) this.way = null;
   }
-  /** every door opens to all four, and only to all four: a dot over it for each */
-  private opens = (r: HallLaid, s: HallRun, x: number): boolean => dotsOf(r, s, x, this.palms.f) === 4;
+  /** the door of the hall he is in: how far each of its eyes is open (0..1) */
+  private readonly eyes = [0, 0, 0, 0];
+  /** every door opens to all four, and only to all four: an eye in it for each */
+  private opens = (r: HallLaid, s: HallRun, x: number): boolean => eyesOf(r, s, x, this.palms.f) === 4;
   /** his thumb moves him again as soon as it grows light */
   holdsHim() { const w = this.way; return (this.inBrow && this.brow!.holdsHim()) || !!w && w.t < (w.kind === 'door' ? DOOR.dark + DOOR.still : UP.dark + UP.still); }
 
@@ -348,7 +355,7 @@ export class HallPiece implements StagePiece {
       const s = this.runs[k];
       ctx.save();
       ctx.translate(r.x, r.y);
-      drawHall(ctx, r, s, k === this.now ? (this.way ? 4 : dotsOf(r, s, host.player.x - r.x, this.palms.f)) : 0);
+      drawHall(ctx, r, s, k === this.now ? this.eyes : SHUT, host.player.x - r.x);
       if (k === this.now) for (const q of this.palms.list) drawPalm(ctx, r, q, s.t);
       for (const q of [...s.three].sort((a, b) => a.x - b.x)) drawSentry(ctx, q, (wayAt(r, s, q.x) ?? s.g * HALL.floor) - hopOf(q), s.t);
       ctx.restore();

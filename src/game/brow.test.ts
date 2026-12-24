@@ -10,7 +10,7 @@ import { GameEngine } from './engine.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { BROW_TOY, browToyLayout } from './direct/hallHarness.ts';
 import { PLACE } from './browArt.ts';
-import { beadAt, goldOf, breathOf, BROW, END, FACE, FLOOR, gripAt, levelAt, levelOf, newBrow, PARTS, SHOWN, slopeOf, stepBrow, surface, topOf, waits } from './brow.ts';
+import { beadAt, goldOf, breathOf, BROW, END, FACE, FLOOR, gripAt, levelAt, levelOf, newBrow, PARTS, SHOWN, slopeOf, stepBrow, surface, topOf } from './brow.ts';
 import type { HallPiece } from './pieces/hallPiece.ts';
 
 const roll = (k: number) => { let r = k * 7919 + 13; return () => (r = (Math.imul(r, 1664525) + 1013904223) >>> 0) / 4294967296; };
@@ -110,20 +110,12 @@ test('nobody stands where nothing comes: wherever he runs and stands, for every 
       if (!first && (s.lost || s.n > n)) first = s.t;
       ends = Math.max(ends, quiet); worst = Math.max(worst, nothing);
     }
-    // (and it never slides and tips for ever: who has moved gets home, wherever he stands then; for who has not moved at all it slides twice, and waits, tipped, till he does)
-    //  (slid to where he was going before his thumb went: he has not moved it either)
-    const untouched = s.n === n && !s.moved;
-    if (!untouched) assert.ok(s.n > n && s.t < 30 && s.lost <= 4, `${easy ? 'Easy' : 'Normal'}, ${PARTS[n][0]}, at ${to} after ${wait}, ${moves ? 'moved' : 'never moved'}: ${s.lost} slides in ${s.t.toFixed(0)} s, part ${s.n}`);
+    // (and it never slides and tips for ever, and nobody waits for ever: wherever he stands and does nothing more, he gets home; who has not tried anything at all since the hand showed, too: after 8 s off level the three
+    //  walk across by themselves (the lead, 9:12 PM))
+    const untouched = !moves || s.lost > 2;
+    assert.ok(s.n > n && s.t < (untouched ? 34 : 30) && s.lost <= 4, `${easy ? 'Easy' : 'Normal'}, ${PARTS[n][0]}, at ${to} after ${wait}, ${moves ? 'moved' : 'never moved'}: ${s.lost} slides in ${s.t.toFixed(0)} s, part ${s.n}`);
     // (one who never moves at all: it has gone home or over by itself)
     if (!moves) never = Math.max(never, first || 60);
-    if (untouched) {
-      assert.ok(s.lost === 2 && waits(s) && Math.abs(s.tilt) > 0.7 && Math.abs(s.tilt) < 0.8, `${PARTS[n][0]}, at ${to}, never moved: ${s.lost} slides, tilt ${s.tilt.toFixed(2)}, part ${s.n}`);
-      const y = s.y, aim = s.to;
-      for (let i = 0; i < 6; i++) { x += aim * 9; stepBrow(s, dt, x, false, true); }
-      assert.ok(!waits(s)); const from = s.t;
-      while (s.t - from < 30 && s.n === n) { x = Math.max(-BROW.edge, Math.min(BROW.edge, x + slopeOf(s) * dt)); stepBrow(s, dt, x, false, false); }
-      assert.ok(s.n > n && y >= n * BROW.notch, `${PARTS[n][0]}, at ${to}: he moved, and still it is not home`);
-    }
   }
   console.log(`  ${places} places: something happens after ${worst.toFixed(1)} s at the most; it sinks or goes over after ${ends.toFixed(1)} s at the most; for one who never moves ${never.toFixed(1)} s from the start of the part`);
   assert.ok(never < 14, `never moves: ${never}`);
@@ -133,8 +125,8 @@ test('nobody stands where nothing comes: wherever he runs and stands, for every 
 test('on the engine: who walks to the middle and stands there is helped by the three, or it goes over and comes again; never hurt, never off it', () => {
   const t = toy('normal'), hp = t.sim.p.hp;
   while (t.x() < 0) t.sim.frame({ right: true });
-  // (his thumb goes a little for every part: who never touches it is waited for)
-  for (let i = 0; i < 30 * 150; i++) { const s = t.room.run; if (s.part && !s.moved && s.part.t > 1) { t.sim.frame({ [t.x() > 0 ? 'left' : 'right']: true }); continue; } t.sim.frame({}); assert.ok(Math.abs(t.x()) <= BROW.edge + 0.01); }
+  // (from here on he never touches his thumb: the three do it all)
+  for (let i = 0; i < 30 * 150; i++) { t.sim.frame({}); assert.ok(Math.abs(t.x()) <= BROW.edge + 0.01); }
   assert.ok((t.room.run.lost >= 2 || t.room.run.done) && t.sim.p.hp === hp, `${t.room.run.lost}`);
   assert.ok(t.room.log.some((q) => q.what === 'slides') && t.room.log.some((q) => q.what === 'again') && t.room.run.done > 0, `${t.room.run.n}`);
 });
@@ -184,17 +176,20 @@ test('the end: he is whole, no thumb moves Pokey till the eyes are open; two sec
 
 test('sideways he sees his body built: each part goes on to the others in the picture, he in it too, and nothing begins or tips till the view is in again (READ-2)', () => {
   for (const [w, h] of [[844, 390], [740, 360]]) {
-    let set = false; const seen = new Set<number>();
+    let set = false, feet = 0; const seen = new Set<number>();
     const { s } = play('ordinary', 4, 'normal', (t) => {
       const e = t.sim.e as unknown as { updateCamera(): void; viewCssW: number; viewCssH: number; introT: number; applyZoom(): void; camera: { x: number; y: number; viewportWidth: number; viewportHeight: number } }, c = e.camera, r = t.room, q = r.run;
       if (!set) { set = true; e.updateCamera = (GameEngine.prototype as unknown as { updateCamera(): void }).updateCamera.bind(e); e.viewCssW = w; e.viewCssH = h; e.introT = 99; e.applyZoom(); return; }
       if (q.rest <= 0) return;
       assert.ok(!q.part && !q.over && c.y < t.sim.p.y - 80, `${w}: he is out of it`);
+      assert.ok(Math.abs(c.x + c.viewportWidth / 2 - r.at.x) < 60, `${w}: the view slides off to the side, ${(c.x + c.viewportWidth / 2 - r.at.x).toFixed(0)}`);
       // (it lies: 1 s after it dropped; all of it is in the picture)
       const fell = (r as unknown as { look: { fell: number[] } }).look.fell[q.n - 1], [n] = PARTS[q.n - 1], high = { foot: 64, knee: 84, belt: 54, chest: 150, hand: 58 }[n];
       if (q.t - fell >= 1 && c.y + c.viewportHeight > r.at.y + PLACE[n] + high * 0.6) seen.add(q.n);
+      // (the feet, the first of all: a full second, whole, and clear of the edge)
+      if (q.n === 1 && q.t - fell >= 1 && c.y + c.viewportHeight > r.at.y + FLOOR + 60) feet += 1 / 30;
     });
-    assert.ok(s.done); assert.deepEqual([...seen], [1, 2, 3, 4], `${w} by ${h}`);
+    assert.ok(s.done); assert.deepEqual([...seen], [1, 2, 3, 4], `${w} by ${h}`); assert.ok(feet >= 1, `${w} by ${h}: the feet for ${feet.toFixed(2)} s`);
   }
 });
 
