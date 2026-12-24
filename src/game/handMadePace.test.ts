@@ -17,14 +17,27 @@ import { generateAllLevels } from './worldsData.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { withFixtureConfig } from './realPlay.ts';
 import { TIDE_TOYS } from './direct/tideHarness.ts';
-import { PACE, paceFaults, paceOf, quietOf, Watch, watched, type Pace } from '../../tools/inspect/wayPace.ts';
+import { PACE, paceFaults, paceFaultsOf, paceOf, quietOf, RUNS, Watch, watched, type Pace } from '../../tools/inspect/wayPace.ts';
+import { WAY_HANDS } from '../../tools/inspect/wayHands.ts';
 
 const ALL = generateAllLevels().filter((l) => !l.secret), MINE = ALL.filter((l) => l.worldIndex >= 6 && DIRECT_LEVELS[l.id]), SETTINGS = ['normal', 'easy'] as const;
 /** (a guardian's fight was never held to two minutes, in no world: nobody is made to fight on for the clock's sake) */
 const guardian = (l: { objectiveType: string }): boolean => l.objectiveType === 'boss_lair';
 
 for (const l of MINE) for (const s of SETTINGS) test(`${l.id} ${s}: ${guardian(l) ? 'a guardian, as long as it is' : 'two minutes or more for the quick player'}, and never over 4 s with nothing to do`, () => {
-  assert.deepEqual(paceFaults(paceOf(l.id, s), s, guardian(l)), []);
+  // (from World 7 on a level a bot plays is read over several seeds: no single lucky one decides, the lead 12-24)
+  if (l.worldIndex >= 7 && !WAY_HANDS[l.id] && !guardian(l)) assert.deepEqual(paceFaultsOf(Array.from({ length: RUNS }, (_, k) => paceOf(l.id, s, k + 1)), s), []);
+  else assert.deepEqual(paceFaults(paceOf(l.id, s), s, guardian(l)), []);
+});
+
+test('planted: several runs: one lucky long one saves nothing, one short one alone costs nothing, and an empty stretch in any of them is named', () => {
+  const run = (time: number, more: Partial<Pace> = {}): Pace => ({ bot: 'expert', end: 'shrine', rescues: 0, time, quiet: [], ...more }), of = (...t: number[]) => paceFaultsOf(t.map((q) => run(q)), 'normal');
+  assert.deepEqual(of(121, 121, 122, 122, 123, 123, 124, 124), []);
+  assert.deepEqual(of(119, 122, 122, 122, 123, 123, 124, 124), [], 'the fastest quarter is 120.5');
+  assert.equal(of(138, 117, 117, 118, 118, 118, 118, 119).length, 2, 'the middle and the fastest quarter');
+  assert.match(of(112, 113, 121, 122, 123, 123, 124, 138).join(), /^112\.5 s for the fastest quarter of 8 runs/);
+  assert.match(paceFaultsOf([run(130), run(130, { quiet: [{ x0: 0, x1: 9, y: 0, t0: 3, s: 5 }] })], 'normal').join(), /^run 2: nothing to do for 5 s/);
+  assert.match(paceFaultsOf([run(130), run(130, { end: 'cap' })], 'normal').join(), /^run 2: the quick player's run ends cap/);
 });
 
 /** the animals of a level nobody has met: each must have its line, on the way to the first of its kind */

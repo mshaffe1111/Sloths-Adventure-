@@ -8,6 +8,7 @@
  *   nothing  walking or swimming one way, or standing, with none of that. Petals and words do not count: he walks on through both
  *
  *   npx tsx tools/inspect/wayPace.ts --stage 6-4 [--setting easy] [--seed 1]
+ *   npx tsx tools/inspect/wayPace.ts --stage 7-3 --runs 8 [--setting easy]                    several seeds, 1 and up, together
  *   npx tsx tools/inspect/wayPace.ts --stage 7-1 --time quick|typical [--setting easy]        its seconds alone, as one line of JSON
  */
 import { pathToFileURL } from 'node:url';
@@ -146,6 +147,17 @@ export function timeOf(stage: string, setting: 'normal' | 'easy', w: Pace2, seed
   const r = firstTimer(stage, seed, who, { cap: 1200, dotSetting: true, realInput: true, taps: true, onFrame: (sim) => steps.add(sim) });
   return { by: bot, out: r.end === 'shrine' && !r.rescues, time: r.time + steps.pictures };
 }
+/**
+ * SEVERAL RUNS OF ONE LEVEL (the lead, 12-24): a bot's hand is drawn by its seed, and one slip is worth seconds: 7-3 was read as 121 s on a run that slipped once, and most of its
+ * clean runs were under 120. So the middle run and the fastest quarter (its mean) must both be long enough, and what is not about seconds is asked of every run
+ */
+export const RUNS = 8;
+export function paceFaultsOf(runs: readonly Pace[], setting: 'normal' | 'easy'): string[] {
+  const other = runs.flatMap((q, k) => paceFaults(q, setting, true).map((f) => `run ${k + 1}: ${f}`));
+  if (runs.some((q) => q.end !== 'shrine' || q.rescues)) return other;
+  const t = runs.map((q) => q.time).sort((a, b) => a - b), n = t.length, mid = (t[(n - 1) >> 1] + t[n >> 1]) / 2, k = Math.max(1, Math.round(n / 4)), fast = t.slice(0, k).reduce((a, b) => a + b, 0) / k;
+  return [...(mid < PACE.least ? [`${mid.toFixed(1)} s for a quick player, the middle of ${n} runs: ${PACE.least} or more`] : []), ...(fast < PACE.least ? [`${fast.toFixed(1)} s for the fastest quarter of ${n} runs: ${PACE.least} or more`] : []), ...other];
+}
 /** what is wrong, in words */
 export function paceFaults(q: Pace, setting: 'normal' | 'easy', /** a guardian, by its kind: none of them was ever held to two minutes, a fight is as long as it is and is not padded (the lead, 12-24). Nothing to do for 4 s is as bad there as anywhere */ guardian = false): string[] {
   if (q.end !== 'shrine' || q.rescues) return [`the quick player's run ends ${q.end}${q.rescues ? `, lifted on ${q.rescues} times` : ''}: nothing can be read off it`];
@@ -157,6 +169,10 @@ export function paceFaults(q: Pace, setting: 'normal' | 'easy', /** a guardian, 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const arg = (k: string) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : undefined; };
   if (arg('--time')) console.log(JSON.stringify(timeOf(arg('--stage')!, (arg('--setting') ?? 'normal') as 'normal', arg('--time') as Pace2, Number(arg('--seed') ?? 1))));
+  else if (arg('--runs')) for (const s of (arg('--setting') ? [arg('--setting')] : ['normal', 'easy']) as Array<'normal' | 'easy'>) {
+    const runs = Array.from({ length: Number(arg('--runs')) }, (_, k) => paceOf(arg('--stage')!, s, k + 1)), bad = paceFaultsOf(runs, s);
+    console.log(`${arg('--stage')} ${s}: ${runs.map((q) => q.time.toFixed(1)).join(' ')} s\n  ${bad.length ? `RED: ${bad.join('\n       ')}` : 'whole'}`);
+  }
   else for (const s of (arg('--setting') ? [arg('--setting')] : ['normal', 'easy']) as Array<'normal' | 'easy'>) {
     const q = paceOf(arg('--stage')!, s, Number(arg('--seed') ?? 1)), bad = paceFaults(q, s, generateAllLevels().find((l) => l.id === arg('--stage'))?.objectiveType === 'boss_lair');
     console.log(`${arg('--stage')} ${s}: ${q.end}, ${q.time.toFixed(0)} s, lifted on ${q.rescues}x; quiet: ${q.quiet.slice(0, 5).map((k) => `${k.s} s at x ${k.x0}-${k.x1}`).join(', ')}\n  ${bad.length ? `RED: ${bad.join('\n       ')}` : 'whole'}`);
