@@ -112,6 +112,9 @@ export function otherOf(o: ChairOrder, k: number): number {
   return w[(o[0] + k) % w.length];
 }
 
+/** THE ANIMALS OF THIS ONE GET UP AND GO, each in its own way (chairLeaves.ts), and leave an empty stone: a way down that goes. (Every other wall's chairs go in) */
+export const leavesUp = (r: Pick<ChairWallRow, 'way' | 'mode'>): boolean => r.way === 'down' && r.mode === 'goes';
+
 /** a wall as it runs */
 export class ChairWall {
   readonly order: Array<number | null>;
@@ -176,7 +179,9 @@ export class ChairWall {
     }
     // on plain ground: a wall that goes is whole again
     this.rest = him.ground !== null ? this.rest + dt : 0;
-    if (him.ground !== null && this.rest >= CHAIR.whole && this.row.mode !== 'stays') {
+    // (whose animals got up and went: only from up where he starts down it. From the bank he sees who has gone)
+    const top = this.row.floor - rowsUp(n - 1) * CHAIR.row;
+    if (him.ground !== null && this.rest >= CHAIR.whole && this.row.mode !== 'stays' && (!leavesUp(this.row) || him.ground < top + 8)) {
       for (const s of this.seats) if (s.gone || s.trod >= 0) { s.gone = false; s.trod = -1; }
       // (the ones on the way from where he stands: over him going up, under him going down)
       const y = him.ground, on = (i: number) => { const q = this.row.floor - rowsUp(i) * CHAIR.row; return this.row.way === 'down' ? q > y + 8 : q < y - 8; };
@@ -188,7 +193,8 @@ export class ChairWall {
       if (s.trod >= 0 && mode !== 'stays') { s.trod += dt; if (s.trod >= breath) { s.gone = true; s.trod = -1; } }
       // (they come one after another, never all in one step)
       const want = this.t >= (this.row.way === 'down' ? n - 1 - i : i) * CHAIR.step && !s.gone;
-      if (stepSeat(s, dt, want, !s.gone)) out.push({ what: want ? 'out' : 'in', seat: i });
+      // (going down they are asleep till he lands: chairLeaves.ts)
+      if (stepSeat(s, dt, want, leavesUp(this.row) ? s.trod >= 0 : !s.gone)) out.push({ what: want ? 'out' : 'in', seat: i });
     }
     return out;
   }
@@ -264,7 +270,7 @@ export function stepFallen(s: FallenChair, dt: number, side: -1 | 0 | 1, himX: n
 export interface LoneChair { seat: Seat; /** how far down it is (px) */ low: number; /** gone, or down, this long (s) */ rest: number }
 export const newLone = (): LoneChair => ({ seat: { ...newSeat(), k: 1, eyes: 0 }, low: 0, rest: 0 });
 /** one step: its eyes open as he treads; a breath later it goes in, or down with him; whole again, he may tread on it again. What happened */
-export function stepLone(l: LoneChair, r: Pick<ChairRow, 'down'>, dt: number, on: boolean, breath: number, plain = false): 'trod' | 'in' | 'out' | null {
+export function stepLone(l: LoneChair, r: Pick<ChairRow, 'down'>, dt: number, on: boolean, breath: number, plain = false, /** he stands where he may want it: else one whose animal went stays gone */ wanted = true): 'trod' | 'in' | 'out' | null {
   if (plain) return null;
   const s = l.seat; let ev: 'trod' | 'in' | 'out' | null = null;
   if (on && s.trod < 0 && !s.gone) { s.trod = 0; s.blink = 0; ev = 'trod'; }
@@ -274,7 +280,7 @@ export function stepLone(l: LoneChair, r: Pick<ChairRow, 'down'>, dt: number, on
     if (r.down) l.low = Math.min(deep, l.low + CHAIR.down * dt);
     // (it waits for him to get off: it never lifts him, nor shuts on him)
     l.rest = there && !on ? l.rest + dt : 0;
-    if (l.rest >= CHAIR.back2) { s.gone = false; ev = 'out'; }
+    if (l.rest >= CHAIR.back2 && (wanted || r.down !== undefined)) { s.gone = false; ev = 'out'; }
   } else l.low = Math.max(0, l.low - CHAIR.down * dt);
   stepSeat(s, dt, r.down !== undefined || !s.gone, s.trod >= 0 || (s.gone && l.rest < 0.4));
   return ev;
