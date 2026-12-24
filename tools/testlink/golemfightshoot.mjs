@@ -1,6 +1,6 @@
 /**
  * THE GOLEM'S FIGHT BY A FINGER (7-10; DIRECT-65): node tools/testlink/golemfightshoot.mjs <out dir> [up|side] [normal|easy] [dies]
- * On the built page (build.py --toy golemfight), real touch events in real time: he plays, knocks, is gone, hops the wave; then makes his holes and knocks below. It looks where Pokey is and
+ * On the built page (build.py --toy golemfight), real touch events in real time: he plays, knocks, is gone, hops the wave; then makes his holes and knocks below; then lays his sentences, stands still and lets the giant finish. It looks where Pokey is and
  * steers as a hand does; what it does to the game goes through the glass. `dies`: he stands at the rune till his hearts are gone, twice over, and must come back to the same round.
  */
 import fs from 'node:fs';
@@ -23,7 +23,7 @@ await ready();
 if (set === 'easy') { await page.click('.gf-chip'); await page.click('text=Easy'); await page.waitForTimeout(400); await ready(); }
 const cdp = await ctx.newCDPSession(page), f = { x: 0, y: 0 }, wait = (ms) => page.waitForTimeout(ms), send = (type) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: f.x, y: f.y, id: 1 }] });
 const down = () => { f.x = w * 0.5; f.y = h * 0.72; return send('touchStart'); }, move = async (dx, dy, k = 4) => { for (let i = 0; i < k; i++) { f.x += dx / k; f.y += dy / k; await send('touchMove'); await wait(10); } }, up = () => send('touchEnd');
-const st = () => page.evaluate(() => { const e = window.__toy.engine(), q = e.pieces.find((k) => k.fight), F = q.fight, H = q.holes; return { t: q.it.t, x: e.player.x, y: e.player.y, g: e.player.grounded, hp: e.player.hp, part: F.part, awake: F.awake, cracks: F.cracks, slab: F.slab, hearts: F.hearts, wave: F.waves[0] ? F.waves[0].x : null, wait: F.waves[0]?.wait ?? 0, limp: q.limp, due: q.it.todo.length, copied: q.it.count.copied, whole: [...H.whole], broken: [...H.broken], lying: [...H.lying], row: H.row, shown: Number(getComputedStyle(document.querySelector('.gf-hearts')).opacity), told: q.told.map((k) => `${k.t.toFixed(1)} ${k.what}`) }; });
+const st = () => page.evaluate(() => { const e = window.__toy.engine(), q = e.pieces.find((k) => k.fight), F = q.fight, H = q.holes; return { t: q.it.t, x: e.player.x, y: e.player.y, g: e.player.grounded, hp: e.player.hp, part: F.part, awake: F.awake, cracks: F.cracks, slab: F.slab, hearts: F.hearts, wave: F.waves[0] ? F.waves[0].x : null, wait: F.waves[0]?.wait ?? 0, limp: q.limp, due: q.it.todo.length, copied: q.it.count.copied, whole: [...H.whole], broken: [...H.broken], lying: [...H.lying], row: H.row, set: q.said.set, mode: q.said.mode, laid: q.said.knocks.map((k) => k.q), shown: Number(getComputedStyle(document.querySelector('.gf-hearts')).opacity), told: q.told.map((k) => `${k.t.toFixed(1)} ${k.what}`) }; });
 const shot = async (name) => page.screenshot({ path: path.join(out, `${how}-${String(n++).padStart(2, '0')}-${name}.jpg`), type: 'jpeg', quality: 85 });
 const tap = async () => { await down(); await wait(45); await up(); await wait(60); }, hop = async (dx = 0) => { await down(); await move(dx, -80); await wait(90); await up(); };
 const till = async (ok, most = 6000) => { for (const t = Date.now(); Date.now() - t < most;) { const s = await st(); if (ok(s)) return s; await wait(25); } return st(); };
@@ -56,6 +56,17 @@ for (let k = 0; k < 14; k++) {
   if (to !== undefined) { await go(mid(to)); await tap(); await go(mid(to === 4 ? 3 : to + 1) + (to === 4 ? -20 : 24)); await wait(400); if (k < 2) await shot('knock-below'); await till((q) => !q.due); if (k < 2) await shot('it-reaches-in'); }
   else { const i = want[0] ? want[0] - 1 : 1; await go(mid(i)); await hop(); await wait(450); await go(mid(i + 1) + 30); await till((q) => !q.whole[i]); await wait(700); await shot('second-hole'); }
 }
-await wait(500); await shot('done'); s = await say('the end');
-console.log(s.part === 'after' ? 'PLAYED THROUGH: yes' : 'PLAYED THROUGH: NO', '| page errors', bad); console.log(s.told.join(', '));
-await b.close(); srv.close(); process.exit(s.part === 'after' && !bad ? 0 : 1);
+await wait(350); await shot('he-laughs'); await say('all lit'); await wait(1900); await shot('lifts-him-out'); s = await till((q) => q.part === 'three', 8000); await wait(300); await shot('round-three'); await say('round three');
+// ROUND THREE: by the stairs on his side, straight up, from under the next one; the road over the top; still in the middle till it is said
+const X = (x) => 370 + x, high = async () => { let q = await st(); const side = q.x < 590 ? (v) => X(440 - v) : X; for (let k = 0; k < 14; k++) { q = await st(); const lift = 1250 - q.y; if (lift > 240) return true; if (!q.g) { await wait(40); continue; } await go(side(lift < 50 ? 354 : lift < 130 ? 337 : 298), 2500); await down(); await move(0, -80); await wait(260); await up(); await till((z) => z.g, 1500); } return false; };
+const lay = async (q) => { if (q === 1) { if (!(await high())) console.log('NOT UP'); await go(590); await tap(); } else { const z = await st(); if (1250 - z.y > 60) { await go(q ? 800 : 380, 3000); await till((k) => k.g && 1250 - k.y < 40, 2000); } await go(q ? 780 : 400); await face(q ? 1 : -1); await tap(); } };
+for (let k = 0; k < 9; k++) {
+  s = await st(); if (s.part === 'end') break;
+  const set = s.set, asks = [[0], [2, 1], [2, 1, 0]][set];
+  for (const q of asks) await lay(q);
+  const z = await st(); if (1250 - z.y > 60) { await go(380, 3000); await till((q) => q.g && 1250 - q.y < 40, 2000); }
+  await shot(`laid-${set + 1}`); await go(590); await wait(1300); await shot(`breath-${set + 1}`); await till((q) => q.mode === 'says', 3000); await wait(450); await shot(`says-${set + 1}`); await till((q) => q.mode !== 'says', 4000); await say(`sentence ${set + 1}`);
+}
+await wait(1500); await shot('his-itch'); await wait(4300); await shot('his-line'); s = await say('the end');
+console.log(s.part === 'end' ? 'PLAYED THROUGH: yes' : 'PLAYED THROUGH: NO', '| page errors', bad); console.log(s.told.join(', '));
+await b.close(); srv.close(); process.exit(s.part === 'end' && !bad ? 0 : 1);

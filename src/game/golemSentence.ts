@@ -68,6 +68,10 @@ export class GolemSentence {
   }
   /** each place counts once: knocked on again, the old knock goes, with all that came before it. So whatever went wrong before, his knocks in a new order are exactly the new sentence */
   private lays(q: number, him: SaidHim) {
+    // (TWICE ON THE SAME PLACE IS ONCE: a quick second tap on the last one threw away all that came before it, and a finger that taps twice never got there; 12-23)
+    // (and where he has wandered since is forgotten: he is back where he knocked)
+    const last = this.knocks[this.knocks.length - 1];
+    if (last?.q === q) { this.road.length = last.i + 1; this.bad = null; return; }
     const old = this.knocks.findIndex((k) => k.q === q);
     if (old >= 0) this.knocks = this.knocks.slice(old + 1);
     this.knocks.push({ q, i: this.road.length, x: him.x, up: him.up });

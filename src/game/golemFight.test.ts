@@ -199,6 +199,11 @@ test('who stands where a knock lands loses a heart, on Easy none; a place knocke
   knocks(S, 30); knocks(S, 410); knocks(S, 30);
   assert.deepEqual(S.knocks.map((k) => k.q), [2, 0]);
 });
+test('a finger that taps twice taps once: the second loses nothing of what was laid; and any new order is laid by simply knocking it', () => {
+  const S = new GolemSentence(false); S.set = 2;
+  const at: ReadonlyArray<readonly [number, number]> = [[30, 0], [220, 258], [410, 0]], lay = (o: number[]) => { for (const q of o) for (let k = 0; k < 2; k++) knocks(S, ...at[q]); return S.knocks.map((k) => k.q); }, all = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];
+  for (const a of all) for (const b of all) { S.again(); assert.deepEqual(lay(a), a); assert.deepEqual(lay(b), b); }
+});
 test('ring three, played: every hand that stands still gets there; who never does, or never knocks, loses nothing and stays', () => {
   for (const s of ['normal', 'easy'] as const) for (const name of Object.keys(HANDS3)) for (const seed of name === 'child' ? [1, 2, 12] : [1]) {
     const never = HANDS3[name].never, q = saidPlay(name, s, seed, never ? 20 : 150), at = `${s}, ${name}, ${seed}: ${q.told}`;
