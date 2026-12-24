@@ -1,0 +1,16 @@
+up 8/8  read whole 0/8  (0 to 0 s)  x 420 on tide:reeds:0:rest | Oh. It was me.
+up 0/8  read whole 0/8  (0 to 0 s)  x 3900 | Three wheels. Which one first?
+      adult normal sideways played: dropped after 1.0 s at x 3906, up then: nothing
+      kid easy upright new: dropped after 0.8 s at x 3906, up then: nothing
+      kid normal upright played: dropped after 1.0 s at x 3906, up then: nothing
+      adult easy sideways new: dropped after 0.8 s at x 3906, up then: nothing
+      kid normal sideways new: dropped after 1.0 s at x 3906, up then: nothing
+      adult normal upright new: dropped after 1.0 s at x 3906, up then: nothing
+      kid easy sideways played: dropped after 0.8 s at x 3906, up then: nothing
+      adult easy upright played: dropped after 0.8 s at x 3906, up then: nothing
+up 4/8  read whole 4/8  (0 to 10 s)  aside L | The sealed note sits in the satchel. He doesn't touch it. He knows exactly where it is.
+      kid easy upright new: dropped after 3.0 s at x 8483, up then: Flick up as you swing forward to leap.
+      adult easy sideways new: dropped after 2.8 s at x 8478, up then: Flick up as you swing forward to leap.
+      kid normal sideways new: dropped after 2.6 s at x 8654, up then: Flick up as you swing forward to leap.
+      adult normal upright new: dropped after 2.5 s at x 8651, up then: Flick up as you swing forward to leap.
+EXIT 0
