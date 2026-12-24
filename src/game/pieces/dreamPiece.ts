@@ -5,6 +5,7 @@
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { Platform } from '../types.ts';
 import { sound } from '../audio.ts';
+import { FreshThumb, setBackX } from '../freshThumb.ts';
 import { asking, breathe, count, DREAM, HILL, letGo, TAPIR, under, type Bloom, type Bough, type DreamLaid, type World } from '../dream.ts';
 
 type Ctx = CanvasRenderingContext2D;
@@ -45,6 +46,7 @@ export class DreamPiece implements StagePiece {
   private from: { x: number; y: number } = { x: 0, y: 0 };
 
   constructor(readonly row: DreamLaid, host: PieceHost, private readonly out: readonly [number, number], /** the level's door is there only while he is awake */ private readonly doorIs: (there: boolean) => void) {
+    this.fresh = new FreshThumb(host);
     if (row.hill) asleep();
     this.tapir = row.tapir ? { x: row.tapir.x, y: row.tapir.floor, vx: 0, vy: 0, lies: 9, face: -1 } : null;
     this.set(host, 'awake');
@@ -113,9 +115,9 @@ export class DreamPiece implements StagePiece {
     return true;
   }
   private lifted(): number { const u = Math.max(0, Math.min(1, (this.lid - HILL.stirs) / HILL.opens)); return this.lid < 0 ? 0 : 74 * u * u * (3 - 2 * u); }
-  /** set back with a thumb still pushing this way: it does nothing till it has let go or turned */
-  stale: -1 | 0 | 1 = 0;
-  holdsHim(): boolean { return this.lid >= 0 || this.stale !== 0; }
+  /** set back, he waits for a fresh thumb */
+  readonly fresh: FreshThumb;
+  holdsHim(): boolean { return this.lid >= 0 || this.fresh.holds(); }
 
   /** he breathes, and what he stands on of himself goes up and down with it */
   private breathes(dt: number, host: PieceHost) {
@@ -135,7 +137,6 @@ export class DreamPiece implements StagePiece {
   private earOn = false;
   step(dt: number, host: PieceHost) {
     this.easy = host.easy;
-    if (this.stale !== 0 && host.glass?.().pushes !== this.stale) this.stale = 0;
     this.breathes(dt, host);
     if (this.eye(dt, host)) { this.dim = Math.max(0, this.dim - dt / 0.6); this.look(host); return; }
     const p = host.player, b = this.row.blooms;
@@ -156,14 +157,14 @@ export class DreamPiece implements StagePiece {
       if (i >= 0) { this.hang(host, i); sound.playVineGrab(); }
       else if (p.y > this.row.mist) {
         // (the mist sets him back on the last bough he stood on in this world. Has he stood on none since the door, he woke, or slept, over nothing: he hangs on that flower again as he came to it)
-        this.falls++; this.dim = 1; this.stale = host.steer ?? 0;
+        this.falls++; this.dim = 1; this.fresh.setBack();
         this.log.push({ t: host.t, what: 'falls', at: Math.round(p.x) });
         if (this.stood) host.setDown?.(this.stood.x, this.stood.y, p.facing as 1 | -1);
         else { if (this.doors > 0) { this.doors--; this.set(host, this.world === 'awake' ? 'dream' : 'awake'); } this.hang(host, this.last); host.setDown?.(b[this.last].x, b[this.last].y + DREAM.arm, p.facing as 1 | -1); }
       } else if (p.grounded && host.standingOnId >= 0) {
         // (two bodies in from its end, or its middle)
         const q = this.plat(host, host.standingOnId);
-        if (q) this.stood = { x: Math.max(q.x + Math.min(100, q.width / 2), Math.min(q.x + q.width - Math.min(100, q.width / 2), p.x)), y: q.y };
+        if (q) this.stood = { x: setBackX(q, p.x), y: q.y };
       }
     }
     this.moveTapir(dt, host);

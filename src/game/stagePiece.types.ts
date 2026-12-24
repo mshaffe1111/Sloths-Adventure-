@@ -185,8 +185,9 @@ export interface PieceHost {
   flagAt?(x: number, y: number): void;
   /** the ground he stood on before now is no place to put him back on (it lies under water) */
   forgetGround?(): void;
-  /** is a thumb on the glass now, or a key or button down (dream.ts: both off is a choice of his). Unset: no input */
-  glass?(): { on: boolean; /** the way he pushes, held or not */ pushes: -1 | 0 | 1 };
+  /** his thumbs as they are, held by a piece or not (freshThumb.ts, dream.ts): `on`, one is on the glass, or a key or button down; the way it pushes; and how many new inputs there have been
+   *  (InputEngine.moves: a new touch, a new way, a flick). Unset: no input */
+  glass?(): { on: boolean; pushes: -1 | 0 | 1; moves: number };
   /** the way his thumb is held now (pieces/turnPiece.ts: pushing on against a wheel), 0 for neither */
   readonly steer?: -1 | 0 | 1;
   /** the picture leaves him, goes this way and comes back; the world is held meanwhile, and any press ends it (lookAlong.ts) */
