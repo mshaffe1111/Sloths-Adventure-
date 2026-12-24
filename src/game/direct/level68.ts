@@ -172,7 +172,7 @@ export function build68(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
     // (a hold under the letting go: who misses stands there, and jumps for the second root from below)
     under(850, 1060, 2436);
     petal(1770, 2596, 0); petal(1560, 2596, 0); petal(810, 2566);
-    liana(440, 2994, 2583); if (easy) under(320, 550, 2510);
+    liana(530, 2994, 2570); liana(390, 2994, 2590); if (easy) under(320, 550, 2510); // (two, as at the crux and for its reason: 155 leaps of 240 at any moment caught the one at x 440, 227 catch these)
     root(40, 265, 2610, 'arch'); flag(225, 2610);
     lift = HIGH; climb(130, 2610 - HIGH + LIFT, 3020);
   }

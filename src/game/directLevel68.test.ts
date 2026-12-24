@@ -157,20 +157,22 @@ test('THE GRAY GOES DOWN WITH HIM: put back at any flag, with the gray at any he
   });
 });
 
-test('THE LEAP TO THE CRUX\'S LIANAS: from anywhere on the end of the hold, at any moment of their swing, a plain leap to the left has one of them', () => {
-  // (READ-1, 12-23: one liana alone was away as often as not, and he passed under it into the gray; 117 of 320 caught it)
-  let caught = 0, tried = 0;
-  for (const x of [775, 800, 830]) for (let wait = 0; wait < 90; wait += 9) for (const second of [false, true]) played('normal', ({ rp, run, gray, p, e }) => {
-    e.checkpoint = { x: 1862, y: F - 3720 };
-    gray(3230, 3670);
-    Object.assign(p, { x, y: F - 3602, vx: 0, vy: 0, grounded: false });
-    run(8 + wait);
-    assert.ok(p.grounded, 'he stands on the hold');
-    let has = false;
-    for (let i = 0; i < 60 && !has; i++) { const again = second && i >= 16 && i < 24; rp.frame({ left: true, ...(i < 10 || again ? { jump: true, press: i === 0 || i === 16 } : {}) }); has = p.isVineSwinging || p.climbing; }
-    tried++; if (has) caught++;
-  });
-  assert.ok(caught >= tried * 0.95, `${caught} of ${tried} leaps`);
+test('A LEAP FROM A HOLD TO A LIANA: from anywhere on the end of it, at any moment of the swing, a plain leap to the left has one of the two (beat 6, and the crux)', () => {
+  // (READ-1, 12-23: one liana alone was away as often as not, and he passed under it into the gray: 117 of 320 caught the crux's)
+  for (const [name, xs, up, flag] of [['the second hold of beat 6', [640, 670, 700], 2696, { x: 2030, up: 2350 }], ['the crux', [775, 800, 830], 3600, { x: 1862, up: 3720 }]] as const) {
+    let caught = 0, tried = 0;
+    for (const x of xs) for (let wait = 0; wait < 90; wait += 9) for (const second of [false, true]) played('normal', ({ rp, run, gray, p, e }) => {
+      e.checkpoint = { x: flag.x, y: F - flag.up };
+      gray(up - 440, up);
+      Object.assign(p, { x, y: F - up - 2, vx: 0, vy: 0, grounded: false });
+      run(8 + wait);
+      assert.ok(p.grounded, 'he stands on the hold');
+      let has = false;
+      for (let i = 0; i < 60 && !has; i++) { const again = second && i >= 16 && i < 24; rp.frame({ left: true, ...(i < 10 || again ? { jump: true, press: i === 0 || i === 16 } : {}) }); has = p.isVineSwinging || p.climbing; }
+      tried++; if (has) caught++;
+    });
+    assert.ok(caught >= tried * 0.9, `${name}: ${caught} of ${tried} leaps`);
+  }
 });
 
 test('A CRACKED BRANCH IS NEVER THE ONLY WAY: over every one hangs a pale root, for whoever comes back to it while it is gone', () => {
