@@ -1,6 +1,6 @@
 # 7-4's floors on the two heads (ENG-BOTS2, 8:37 PM ET, 12-23)
 
-**CORRECTED 12-23, evening: "no trap for a person" below is WRONG. Whoever takes two seconds or more for every answer never gets out of floor 18 on Normal: again-520c24328.md.**
+**11:19 PM ET, 12-23: floor 18 is NO TRAP, for nobody. The one who went round for ever was the HAND: it let go of its hop to the other head after one step (found by DIRECT-58). With that mended, 264 of 264 rides are out, answers from 0.3 to 5 s, even and uneven: slow-36609a460.md.**
 
 At t-direct-58 cd3fb53671971a2a781288bc8e4605d6d3b34bc0. The ride alone, from the first head to the door, on the real engine, with DIRECT-58's own hand (level74Hand.ts, by the pad), changed only as said. The slide is not in it.
 
