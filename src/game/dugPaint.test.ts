@@ -17,7 +17,7 @@ function pen(cv?: Cv) {
   const out: Stamp[] = []; let m = [1, 1, 0, 0], fills = 0; const kept: number[][] = [];
   const g: Record<string, unknown> = {
     canvas: cv, globalAlpha: 1, save() { kept.push([...m]); }, restore() { m = kept.pop()!; }, scale(a: number, b: number) { m = [m[0] * a, m[1] * b, m[2], m[3]]; }, translate(x: number, y: number) { m = [m[0], m[1], m[2] + x * m[0], m[3] + y * m[1]]; },
-    getTransform: () => ({ a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 }), fillRect() { fills++; if (cv?.of) dyes++; },
+    createLinearGradient: () => ({ addColorStop() {} }), getTransform: () => ({ a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 }), fillRect() { fills++; if (cv?.of) dyes++; },
     drawImage(c: { of?: string }, ...q: number[]) {
       if (cv && !c.of && q.length === 8) { cv.of ||= name(q[0], q[1], q[2], q[3]); return; }
       const [x, y, w, h] = q.length === 8 ? q.slice(4) : q; const X = x * m[0] + m[2], W = (w ?? 0) * m[0];
