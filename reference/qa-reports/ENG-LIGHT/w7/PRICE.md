@@ -11,6 +11,16 @@ Each level as its builder's own bot plays it, beside 4-3 walked along the floor 
 
 What was on the screen: `at-the-dear-places.jpg` (7-4 four times, 7-3 three times, 7-5, 7-10). All lines of the walks: `walks.txt`.
 
+## After, the same night (`lean.ts`, commit `ca020147f07882c331d85db9f588a3a46bc323f2` on DIRECT-58's 73d19fe7e)
+| level | before, upright | after, upright | |
+|---|---|---|---|
+| 7-3 | 1.25 | **0.58** | his carvings 22 to 6.3 ms a frame: the dimmed hall behind them was laid twice over the screen through the dearest filter |
+| 7-4 | 1.39 (beside the new one) | **1.33, STILL OVER** | the slide 32 to 25 ms upright, about 40 to 28 sideways; the tower as it was |
+
+**I WAS WRONG about the ground.** Below it says the ground painted anew is the tower's fault and that 6-9's cure would fit. Tried in 7-4 it made the tower 4 to 5 ms SLOWER: the view stands off there for long, and squares painted for the near view are shrunk every frame. Thrown out, and stamping only a square's painted parts too (nothing gained). What the tower does pay, each layer switched off in play: the ground 6 to 8 ms, the backdrop 7, the two heads with all that stands round them 3 to 5. The ground and the backdrop both show once the gray comes off.
+Left for 7-4: the slide is about 1.5 of 4-3 at its dearest, the tower 1.33 to 1.39.
+Not walked again: sideways, both levels.
+
 ## Where it goes (each draw read back by itself, so these are shares, not ms of play)
 - **7-4's slide**: `drawSlide` lays the boards in 735 to 850 slices a frame, 22 of about 36 ms upright, 31 of 47 sideways. Its two full-screen fills are 2.7 to 2.9.
 - **7-4's tower**: ground squares are painted anew (`shadeUpTo` in `protoArt.ts`, 120 to 180 fills a frame) while the view stands off, 700 to 785 wide for 440 at rest. The heads themselves are cheap: 1.7 to 2.8 ms for both.
