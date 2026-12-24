@@ -12,6 +12,7 @@ import { CHAIR, CHAIR_MOMENTS, ChairWall, HIS, leavesUp, ledgeUp, newFallen, new
 import { drawChair, drawCarvingGlow, drawColumn, drawFallenChair, drawHollow, drawLedge, drawLoosePetal, drawSigh, drawWall, drawWave } from '../chairArt.ts';
 
 import { CEIL } from '../ceilingStone.ts';
+import { drawCourtStone, loadCourt } from '../courtStone.ts';
 import { drawLeaving, isGone, KNOCKS, leaves, moodOf, stepLeaving, type Leaving } from '../chairLeaves.ts';
 
 /** a wall as the stage holds it: which picture fills each flight (-1: its order is in the row), its seats' platforms, and its petals */
@@ -57,7 +58,12 @@ export class ChairWallPiece implements StagePiece {
   /** what each chair did, and when (game time): for the tests and a toy's play log */
   readonly log: Array<{ t: number; wall: number; what: string; seat: number }> = [];
 
+  /** the old court wall's own stones (Platform.stone) */
+  private readonly court: readonly Platform[];
+
   constructor(private readonly stage: GeneratedStage, easy: boolean) {
+    this.court = stage.platforms.filter((q) => q.stone);
+    if (this.court.length) loadCourt();
     const by = (id: number) => stage.platforms.find((q) => q.id === id) as Platform;
     this.walls = (stage.chairWalls ?? []).map((laid) => ({ laid, run: new ChairWall(laid.row, easy), seats: laid.seats.map(by), guest: laid.guest < 0 ? undefined : by(laid.guest), petals: laid.petals.map((id) => stage.collectibles.find((q) => q.id === id)), falls: [], near: false, went: [], seen: [], turn: 0, hung: false }));
     this.lone = (stage.loneChairs ?? []).map((laid) => ({ laid, run: newLone(), seat: by(laid.seat), on: 1 as const, ...(laid.animal === null && laid.down !== undefined ? { his: newHis() } : {}) }));
@@ -254,6 +260,7 @@ export class ChairWallPiece implements StagePiece {
     const v = host.view, x0 = v.x - 140, x1 = v.x + v.w / v.zoom + 140, p = host.player, breath = breathNow(host.easy);
     // (the wall stands behind the ledges he walks on; a gray toy's flat ground is drawn over all that is behind, so there the wall comes after it, and its ledges once more)
     if (layer === 'back') { if (!this.stage.gray) for (const w of this.walls) if (w.laid.row.x < x1 && w.laid.row.x + CHAIR.cols * CHAIR.col > x0) drawWall(ctx, w.laid.row, w.laid.bed); return; }
+    for (const q of this.court) if (q.x < x1 && q.x + q.width > x0) drawCourtStone(ctx, q.stone!, q.x, q.y, q.width, q.height);
     for (const w of this.walls) {
       const r = w.laid.row, wide = CHAIR.cols * CHAIR.col;
       if (w.near) for (const c of w.laid.carvings) drawCarvingGlow(ctx, c.x, c.floor, host.t);
