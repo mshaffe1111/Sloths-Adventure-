@@ -29,5 +29,6 @@ On World 7's tree e2d9be0a8, Normal, both ways up: about 1,000 stills, the same 
 | 10 | 7-1, x 12,320 to 14,880 (7-1-before-after.jpg, 7-1-before-after-sideways.jpg) | the earth before K, K's pit, the hard room's earth and its long floor over the dark on nothing | CURED on dd6dc7611: three old arcades, looks only | SCOUT-W6 |
 | 11 | 7-6, x about 1,060 to 1,260, y 1,000 | the first picture frame stands about 55 px over the ground on nothing; the second and the third stand | open | ENG-W6MUD |
 
-Stand, and need nothing: 7-2, 7-3, 7-4, 7-5, 7-7, 7-8, 7-10.
-NOT looked at: 7-9's halls below y 1,160 (he was being put back, the stills are black; what the upright view shows of them from above stands); Easy; things in motion.
+Stand, and need nothing: 7-2, 7-3, 7-4, 7-5, 7-7, 7-8, 7-9, 7-10.
+7-9's lower halls and its brow (5:00 PM ET): the sure hand's whole run (thingroad.mts, 4,467 frames) played on the page, a still about every half second, both ways up: every slab lies hand in hand or on its columns. In a replay the bar at the top seems to lie over his last sentence sideways; on the real page the bar goes as his ending begins (looked at, 667 x 375): the sentence stands free.
+NOT looked at: Easy; other things in motion.
