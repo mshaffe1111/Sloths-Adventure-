@@ -332,10 +332,6 @@ export function movePick(p: PlayerState, time = 0): ClipFrame | null {
   return frameOf(sheet, moveIndex(HERO_CLIPS[sheet].n, u));
 }
 
-/** (ENG-W6HERD) he yawns now, if he stands still: the neighbours yawn after him (pieces/neighboursPiece.ts). Anything he does stops it, as any clip */
-export function askYawn(time: number): void { if (hasClip('idle-yawn')) { playing = { name: 'idle-yawn', at: time }; stillSince = time; asked = true; } }
-let asked = false;
-
 /** the clip frame to draw for this moment, or null for the ordinary hero */
 export function clipPick(p: PlayerState, time: number, ev: ClipCalm): ClipFrame | null {
   if (!live || !heroClipsEnabled()) return null;
@@ -363,8 +359,7 @@ export function clipPick(p: PlayerState, time: number, ev: ClipCalm): ClipFrame 
   }
   // at a ledge's end facing the drop: the step back, then the teeter (facing away, the ordinary frame keeps its lean, heroSprite.ts)
   const edge = p.edgeSide ?? 0;
-  if (!playing) asked = false;
-  if (edge !== 0 && p.facing === edge && !asked && isCalm(p, time, ev)) {
+  if (edge !== 0 && p.facing === edge && isCalm(p, time, ev)) {
     if (edgeAt < 0) {
       edgeAt = time;
       edgeStep = !p.teeter;

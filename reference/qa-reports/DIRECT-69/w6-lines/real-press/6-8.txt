@@ -1,9 +1,0 @@
-up 8/8  read whole 8/8  (4 to 4 s)  x 0 | She's waiting.
-up 8/8  read whole 8/8  (4 to 4 s)  x 480 | Sleep. I'll keep watch.
-up 8/8  read whole 6/8  (4.6 to 5 s)  x 700 on heron:up | That bit of paper just flew off.
-up 8/8  read whole 8/8  (4.5 to 4.5 s)  x 930 | That's not me. That's the sun.
-up 8/8  read whole 0/8  (1.5 to 1.7 s)  x 1060 | It's coming out of your foot!
-up 0/2  read whole 0/2  (0 to 0 s)  aside L | He saves Dot's spot. Flicker takes it. Roomy, for a firefly.
-      adult easy sideways new: dropped after 1.4 s at x 1662, up then: That's not me. That's the sun.
-      adult easy upright played: dropped after 1.4 s at x 1662, up then: That's not me. That's the sun.
-EXIT 0

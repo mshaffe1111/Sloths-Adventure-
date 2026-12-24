@@ -1,6 +1,0 @@
-up 8/8  read whole 0/8  (3.2 to 3.9 s)  x 2210 on basket:in | When my cheeks puff, be STILL!
-up 8/8  read whole 0/8  (3.1 to 3.6 s)  x 2210 on basket:looked | He thinks we are lunch.
-up 8/8  read whole 8/8  (7.5 to 8.1 s)  x 3930 | I'm saving a joke for halfway. A real one. Remind me.
-up 8/8  read whole 8/8  (4.6 to 16.8 s)  x 5255 | Nobody looking? Hop over!
-up 8/8  read whole 8/8  (4 to 6.2 s)  x 8122 on basket:rolled | I can't look. You look.
-EXIT 0

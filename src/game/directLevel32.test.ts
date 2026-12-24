@@ -23,7 +23,6 @@ import { RealPlay } from './realPlay.ts';
 import { setDifficulty } from './difficulty.ts';
 import { PAD_HOP_MS } from './padControl.ts';
 import { castRun } from '../../tools/inspect/castBots.ts';
-import { rolledSample } from './rolledSample.ts';
 
 const SETTINGS: Setting[] = ['normal', 'easy'];
 const cfg = (id: string) => ({ ...generateAllLevels().find((l) => l.id === id)!, unlocked: true });
@@ -51,7 +50,7 @@ test('a stage that is not in the registry gets exactly the stage it got before (
   //  (DIRECT-43); REL-45. None found is a failure, never a skip)
   const handClimb = generateAllLevels().find((l) => !l.secret && l.objectiveType === 'ascent' && HAND_STAGES[l.id] && !DIRECT_LEVELS[l.id])?.id;
   if (!handClimb) throw new Error('no hand-made climb is left on the old builder to sample');
-  const SAMPLES = ['1-2', handClimb, rolledSample('6-3', '8-3', '8-5')];
+  const SAMPLES = ['1-2', handClimb, '6-3'];
   for (const id of SAMPLES) assert.equal(DIRECT_LEVELS[id], undefined, `${id} is a direct level: pick another sample`);
   const withIt = SAMPLES.map((id) => SETTINGS.map((s) => whole(id, s)));
   // (the registry emptied: the loader as it was before any direct level)
