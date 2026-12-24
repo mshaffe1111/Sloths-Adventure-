@@ -126,7 +126,8 @@ export class FacePiece implements StagePiece {
       const lit = shineHead(l, r);
       if (lit !== null) {
         const walls = shineWalls(l, r)!;
-        drawShine(ctx, s.x, s.width, lit, s.y);
+        // (a slab of light under him looked like a floor that comes, and he fell through it: a hand comes by itself. READ-1, the lead, 12-23)
+        if (!l.hand) drawShine(ctx, s.x, s.width, lit, s.y);
         drawWallShine(ctx, Math.min(a.x, s.x), Math.max(a.x + a.width, s.x + s.width) - Math.min(a.x, s.x), SHINE.wide, walls.y, s.y, walls.u, r.t);
       }
       if (l.hand) { this.drawHand(ctx, l, a, s, i, look.light, r.t, host); return; }
@@ -145,8 +146,8 @@ export class FacePiece implements StagePiece {
       if (a === s) drawOwnGroove(ctx, s.x, s.y, s.width, look.light);
     });
   }
-  /** how much of the finger's print is lit (0..1): as an eye opens, all of it before the finger moves (the lead, 12-23), which is long before the breath is over */
-  printLit(l: FaceLaid, i: number): number { const r = this.runs[i]; return r.phase === 'shut' ? 0 : r.phase === 'breath' ? Math.min(1, r.t / (0.6 * (l.bends ?? r.breath))) : 1; }
+  /** how much of the finger's print is lit (0..1). One that bends away under him is full as he lands and RUNS OUT, from its rim in, and is empty as it goes: filling up, it said stay (READ-1, the lead, 12-23) */
+  printLit(l: FaceLaid, i: number): number { const r = this.runs[i]; return r.phase === 'shut' ? 0 : r.phase === 'breath' ? (l.bends === undefined ? Math.min(1, r.t / (0.6 * r.breath)) : Math.max(0, 1 - r.t / l.bends)) : l.bends === undefined ? 1 : 0; }
   /** the great hand: its finger, which bends away under him and goes down into the hole, and its palm coming up out of it */
   private drawHand(ctx: CanvasRenderingContext2D, l: FaceLaid, a: Platform, s: Platform, i: number, light: number, t: number, host: PieceHost) {
     const sunk = a.broken ? this.sunk[i] ?? 0 : 0, heard = this.runs[i].phase === 'shut' ? 0 : this.runs[i].phase === 'breath' ? light : 1;

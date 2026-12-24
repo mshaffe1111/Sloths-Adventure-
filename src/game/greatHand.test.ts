@@ -47,13 +47,15 @@ test('a hand is only a look: the last floor plays the same, frame by frame, as w
   }
 });
 
-test('the print lights before the finger moves, never after: all of it, a moment before it bends away under him', () => {
+test('the print says GO: full as he lands on the finger, it runs out, never fills, and is empty as the finger bends away (READ-1 waited on it)', () => {
   for (const set of ['normal', 'easy'] as const) {
     const r = chairToy(PALM_TOY, palmToyLayout, set), face = (r.e.pieces as unknown as FacePiece[]).find((q) => q.kind === 'face')!, l = face.rows[0], ask = r.platforms.find((q) => q.id === l.ask)!, lit: number[] = [];
     assert.equal(face.printLit(l, 0), 0, 'dark before he comes');
     r.stand(ask.x + ask.width / 2, ask.y);
-    for (let f = 0; f < 90 && !ask.broken; f++) { r.frame({}); if (!ask.broken) lit.push(face.printLit(l, 0)); }
-    assert.ok(ask.broken); assert.ok(lit.filter((q) => q > 0 && q < 1).length > 4, 'it is seen to fill');
-    assert.ok(lit.filter((q) => q === 1).length >= 5, `${set}: full ${lit.filter((q) => q === 1).length} frames before it goes`);
+    for (let f = 0; f < 90 && !ask.broken; f++) { r.frame({}); if (face.runs[0].phase !== 'shut') lit.push(face.printLit(l, 0)); }
+    assert.ok(ask.broken); assert.ok(lit[0] > 0.9, `${set}: full at once (${lit[0].toFixed(2)})`);
+    for (let k = 1; k < lit.length; k++) assert.ok(lit[k] <= lit[k - 1], 'only ever less');
+    assert.ok(lit.at(-1)! < 0.08, `${set}: empty as it goes (${lit.at(-1)!.toFixed(2)})`);
+    for (let f = 0; f < 60; f++) { r.frame({}); if (face.runs[0].phase !== 'shut') assert.ok(face.printLit(l, 0) < 1e-6); }
   }
 });

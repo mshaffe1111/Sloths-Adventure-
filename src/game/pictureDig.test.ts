@@ -558,3 +558,20 @@ test('the thumb: down and up at once is a tap, a flick and a held thumb are not,
   t.down(1, 100, 100, 2000); t.up(1, 2600); assert.equal(t.readTap(), false);
   t.down(1, 100, 100, 3000); t.reset(); t.up(1, 3050); assert.equal(t.readTap(), false);
 });
+
+test('what it shows without a word: where he may begin, till he has dug; what the face waits for, a mark for each, out when that one is gone; pushed too early it frowns, and never opens an eye', () => {
+  const g = new DigGame(DIG_SHORT, 1);
+  assert.deepEqual(g.scratched, [{ x: 1, y: 1 }, { x: 1, y: 2 }], 'beside him and down');
+  assert.deepEqual(g.marks, [{ who: 'beast', left: true }, { who: 'beast', left: true }]); assert.equal(g.frown, 1);
+  g.beasts[0].state = 'gone'; assert.deepEqual(g.marks.map((m) => m.left), [false, true]);
+  for (let i = 0; i < 12; i++) g.step(1 / 30, 'right'); assert.equal(g.scratched.length, 2, 'along the open top he has dug nothing');
+  for (let i = 0; i < 30; i++) g.step(1 / 30, 'down'); assert.ok(g.squares.length > 0); assert.deepEqual(g.scratched, []);
+  g.asked = g.t; g.step(1 / 30, null); assert.ok(g.frown < 0.1); for (let i = 0; i < DIG.answer * 30 + 2; i++) g.step(1 / 30, null); assert.equal(g.frown, 1);
+  for (const spec of [DIG_SECOND, DIG_DEEP]) { const h = new DigGame(spec, 1); assert.deepEqual(h.marks, [{ who: 'him', left: true }], 'there it is him it waits for'); assert.ok(h.scratched.length >= 1); }
+});
+test('he leaps into it: the one in the hall goes dark, he flies small into his own square, and only then can he be moved', () => {
+  const run = new PictureRun(PICTURE_KINDS['dig-short'].make(1), MATERIALS.stone, () => {}); let n = 0;
+  while (run.phase === 'in' && n++ < 100) run.step(1 / 30, 'down');
+  assert.ok(Math.abs(n / 30 - FRAME.leap) < 0.05); assert.equal((run.game as unknown as { game: DigGame }).game.t, 0);
+  assert.deepEqual(run.game.place!(), { x: 0.5, y: 0.5 });
+});

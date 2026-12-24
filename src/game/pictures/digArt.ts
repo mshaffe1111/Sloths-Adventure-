@@ -3,7 +3,7 @@
 import { DIG, type DigGame } from './dig.ts';
 import type { PictureShow, Square } from './picture.ts';
 import type { Material } from './materials.ts';
-import { TAU, dot, drawHim, tremble } from './himArt.ts';
+import { HIM, TAU, dot, drawHim, tremble } from './himArt.ts';
 
 function tunnels(ctx: CanvasRenderingContext2D, g: DigGame) {
   ctx.beginPath();
@@ -41,7 +41,7 @@ export function drawDigPiece(ctx: CanvasRenderingContext2D, g: DigGame, q: Squar
 function sloth(ctx: CanvasRenderingContext2D, g: DigGame, C: Material) {
   const h = g.him;
   drawHim(ctx, {
-    x: h.x, y: h.y, facing: h.facing, moving: !!h.way, t: g.t, hold: g.holding?.hold, faint: h.state === 'in' && h.safe > 0 && Math.floor(h.safe * 8) % 2 === 1,
+    x: h.x, y: h.y, facing: h.facing, moving: !!h.way, t: g.t, hold: g.holding?.hold, wave: !h.way && !g.squares.length ? g.t / DIG.wave : 1, faint: h.state === 'in' && h.safe > 0 && Math.floor(h.safe * 8) % 2 === 1,
     whole: h.state === 'in' ? 1 : h.state === 'rub' ? 1 - h.t / DIG.rub : h.t / DIG.drawn, rubbing: h.state === 'rub',
   }, C);
   // (he calls: it goes out from him to both sides)
@@ -119,30 +119,75 @@ export function drawStand(ctx: CanvasRenderingContext2D, what: 'petal' | 'heart'
   ctx.restore();
 }
 
-/** the face in the wall, asleep; when the picture is done its eyes open and so does its mouth: the way on */
+/** a cat's head, or his own, as it is carved on the face's brow: `r` half its width */
+function mark(ctx: CanvasRenderingContext2D, who: 'beast' | 'him', x: number, y: number, r: number, left: boolean, lit: number, C: Material) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(r, r);
+  if (left && lit > 0) { const was = ctx.globalAlpha; ctx.globalAlpha = was * lit * 0.9; dot(ctx, 0, 0, 1.55, C.light); ctx.globalAlpha = was; }
+  const head = () => {
+    ctx.beginPath();
+    if (who === 'beast') { ctx.moveTo(-0.95, 0.1); ctx.lineTo(-0.85, -1); ctx.lineTo(-0.25, -0.52); ctx.lineTo(0.25, -0.52); ctx.lineTo(0.85, -1); ctx.lineTo(0.95, 0.1); ctx.quadraticCurveTo(0.8, 0.9, 0, 0.9); ctx.quadraticCurveTo(-0.8, 0.9, -0.95, 0.1); ctx.closePath(); }
+    else ctx.arc(0, 0, 0.95, 0, TAU);
+  };
+  // (gone: only where it was, a scratch in the stone)
+  if (!left) { head(); ctx.strokeStyle = C.ground; ctx.lineWidth = 0.2; ctx.stroke(); ctx.restore(); return; }
+  if (who === 'beast') { head(); ctx.fillStyle = C.beast; ctx.fill(); for (const d of [-0.42, 0.42]) dot(ctx, d, 0.05, 0.2, C.light); }
+  else { head(); ctx.fillStyle = HIM.fur; ctx.fill(); dot(ctx, 0, 0.12, 0.68, HIM.cream); for (const d of [-0.33, 0.33]) { dot(ctx, d, 0.02, 0.24, HIM.dark); dot(ctx, d, -0.02, 0.09, HIM.eye); } dot(ctx, 0, 0.36, 0.13, HIM.ink); }
+  ctx.restore();
+}
+
+/** the face in the wall, asleep, and on its brow what it waits for (DigGame.marks); when the picture is done its eyes open and so does its mouth: the way on */
 function face(ctx: CanvasRenderingContext2D, g: DigGame, C: Material, wide: number) {
   if (!g.face) return;
-  // (pushed at, it opens one eye: at whoever is still up, else at him)
-  const wake = g.done, peek = !wake && g.t - g.asked < DIG.answer, on = g.beasts.find((b) => b.state !== 'gone') ?? g.him, far = Math.hypot(on.x - g.face.x, on.y - g.face.y) || 1, br = Math.sin(g.t * 1.6) * 0.012;
+  // (pushed at too early it frowns, its eyes shut the harder, and what is left to do lights up)
+  const wake = g.done, u = g.frown, cross = u < 1, lit = cross ? Math.min(1, u * 8, (1 - u) * 4) * (0.75 + 0.25 * Math.sin(u * 22)) : 0, br = Math.sin(g.t * 1.6) * 0.012;
   ctx.save();
   ctx.translate(g.face.x, g.face.y); ctx.scale(1 / wide, 1);
+  if (cross) ctx.translate(Math.sin(g.t * 46) * 0.03 * Math.max(0, 1 - u * 4), 0);
+  // (the stone band it wears: one mark for each)
+  const M = g.marks, half = M.length > 1 ? 0.45 : 0.32;
+  ctx.fillStyle = C.hard; ctx.beginPath(); ctx.roundRect(-half - 0.05, -1.02, 2 * half + 0.1, 0.66, 0.14); ctx.fill();
+  ctx.fillStyle = C.loose; ctx.beginPath(); ctx.roundRect(-half, -0.97, 2 * half, 0.6, 0.1); ctx.fill();
+  M.forEach((m, i) => mark(ctx, m.who, (i - (M.length - 1) / 2) * 0.44, -0.69, 0.18, m.left && !wake, lit, C));
   ctx.fillStyle = C.hard; ctx.beginPath(); ctx.roundRect(-0.47, -0.47, 0.94, 0.94, 0.22); ctx.fill();
   ctx.fillStyle = C.loose; ctx.beginPath(); ctx.roundRect(-0.42, -0.42 - br, 0.84, 0.84 + br, 0.19); ctx.fill();
-  ctx.strokeStyle = C.looseEdge; ctx.lineWidth = 0.055;
+  ctx.strokeStyle = C.looseEdge; ctx.lineWidth = cross ? 0.075 : 0.055;
   // (its brow and its long flat nose: a face of stone, not a beast's)
   ctx.beginPath();
   if (wake) for (const d of [-1, 1]) { ctx.moveTo(0.33 * d, -0.22); ctx.quadraticCurveTo(0.2 * d, -0.37, 0.07 * d, -0.25); }
+  else if (cross) { ctx.moveTo(-0.34, -0.32); ctx.lineTo(-0.06, -0.17); ctx.moveTo(0.06, -0.17); ctx.lineTo(0.34, -0.32); }
   else { ctx.moveTo(-0.32, -0.23); ctx.lineTo(-0.06, -0.2); ctx.moveTo(0.06, -0.2); ctx.lineTo(0.32, -0.23); }
   ctx.moveTo(-0.06, -0.2); ctx.lineTo(-0.06, 0.05); ctx.lineTo(0.06, 0.05); ctx.lineTo(0.06, -0.2); ctx.stroke();
   for (const d of [-0.2, 0.2]) {
     if (wake) { dot(ctx, d, -0.07, 0.1, C.looseEdge); dot(ctx, d, -0.07, 0.078, C.light); dot(ctx, d - 0.02, -0.06, 0.038, C.ink); }
-    else if (peek && d < 0) { dot(ctx, d, -0.07, 0.115, C.looseEdge); dot(ctx, d, -0.07, 0.092, C.light); dot(ctx, d + ((on.x - g.face.x) / far) * 0.045, -0.07 + ((on.y - g.face.y) / far) * 0.045, 0.042, C.ink); }
+    else if (cross) { ctx.beginPath(); ctx.moveTo(d - 0.09, -0.07 + (d < 0 ? -0.03 : 0.03)); ctx.lineTo(d + 0.09, -0.07 - (d < 0 ? -0.03 : 0.03)); ctx.stroke(); }
     else { ctx.beginPath(); ctx.arc(d, -0.1, 0.085, 0.12 * Math.PI, 0.88 * Math.PI); ctx.stroke(); }
   }
   // (awake it smiles, and its smile is lit from inside)
   if (wake) { ctx.fillStyle = C.light; ctx.beginPath(); ctx.moveTo(-0.24, 0.14); ctx.quadraticCurveTo(0, 0.21, 0.24, 0.14); ctx.quadraticCurveTo(0.17, 0.38, 0, 0.38); ctx.quadraticCurveTo(-0.17, 0.38, -0.24, 0.14); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+  else if (cross) { ctx.beginPath(); ctx.moveTo(-0.17, 0.3); ctx.quadraticCurveTo(0, 0.16, 0.17, 0.3); ctx.stroke(); }
   else { ctx.beginPath(); ctx.moveTo(-0.14, 0.24); ctx.lineTo(0.14, 0.24); ctx.stroke(); }
   ctx.restore();
+  // (and what is meant by a mark lights up with it: each cat that is left, or the place beside the face where he is to stand)
+  if (lit > 0) {
+    const was = ctx.globalAlpha, round = (x: number, y: number) => { ctx.save(); ctx.translate(x, y); ctx.scale(1 / wide, 1); ctx.globalAlpha = was * lit; ctx.strokeStyle = C.light; ctx.lineWidth = 0.09; ctx.beginPath(); ctx.arc(0, 0, 0.5 + 0.05 * Math.sin(g.t * 14), 0, TAU); ctx.stroke(); ctx.restore(); };
+    if (g.end === 'beasts') for (const b of g.beasts) { if (b.state !== 'gone') round(b.x, b.y); } else if (g.door) round(g.door.x, g.door.y);
+    ctx.globalAlpha = was;
+  }
+}
+/** the two squares where he may begin: the earth scratched open, crumbs falling out of it, and a claw mark that points down */
+function scratches(ctx: CanvasRenderingContext2D, g: DigGame, C: Material, wide: number) {
+  g.scratched.forEach((q, k) => {
+    ctx.save(); ctx.translate(q.x, q.y); ctx.scale(1 / wide, 1);
+    ctx.fillStyle = C.edge; ctx.beginPath(); ctx.moveTo(-0.3, -0.5); ctx.lineTo(0.31, -0.5); ctx.lineTo(0.24, -0.1); ctx.lineTo(0.29, 0.2); ctx.lineTo(0.13, 0.34 + 0.1 * (1 - k)); ctx.lineTo(-0.04, 0.26); ctx.lineTo(-0.2, 0.4); ctx.lineTo(-0.3, 0.05); ctx.closePath(); ctx.fill();
+    // (three claws drawn down through it, and under them a mark that says down)
+    const b = 0.05 * Math.sin(g.t * 5 - k);
+    ctx.strokeStyle = C.open; ctx.lineWidth = 0.085;
+    const last = k === g.scratched.length - 1;
+    for (const d of [-1, 0, 1]) { ctx.beginPath(); ctx.moveTo(d * 0.17 - 0.04, -0.4); ctx.lineTo(d * 0.17 + 0.03, last ? -0.16 : 0.12 + (d ? 0 : 0.1)); ctx.stroke(); }
+    if (last) { ctx.lineWidth = 0.11; ctx.beginPath(); ctx.moveTo(-0.2, 0.04 + b); ctx.lineTo(0, 0.24 + b); ctx.lineTo(0.2, 0.04 + b); ctx.stroke(); }
+    for (let i = 0; i < 5; i++) { const u = (g.t * 0.9 + i * 0.37 + k * 0.2) % 1; ctx.globalAlpha = 1 - u; dot(ctx, -0.26 + ((i * 7) % 5) * 0.13, -0.42 + u * 0.95, 0.045 + (i % 3) * 0.014, C.fleck); }
+    ctx.restore();
+  });
 }
 
 export function drawDig(ctx: CanvasRenderingContext2D, g: DigGame, cell: number, C: Material, show?: PictureShow) {
@@ -180,6 +225,7 @@ export function drawDig(ctx: CanvasRenderingContext2D, g: DigGame, cell: number,
     ctx.fillStyle = C.pick; ctx.beginPath(); ctx.ellipse(0, 0.03, 0.14 + b, 0.21 + b, 0.5, 0, TAU); ctx.fill();
     ctx.restore();
   }
+  scratches(ctx, g, C, wide);
   face(ctx, g, C, wide);
   stones(ctx, g, C, wide); beasts(ctx, g, C, wide);
   if (!show) sloth(ctx, g, C);

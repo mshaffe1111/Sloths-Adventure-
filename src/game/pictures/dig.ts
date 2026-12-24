@@ -30,7 +30,9 @@ export const DIG = {
   alone: 35, together: 75,
   /** pushing on out of the edge he came in at this long takes him out of the picture (s) */
   leave: 0.45,
-  /** pushed at, the face opens an eye this long, and a stone gives a shrug (s) */
+  /** as it opens he waves this long, if he does nothing else (s) */
+  wave: 1.1,
+  /** pushed at too early, the face frowns this long and shows what it still waits for, and a stone gives a shrug (s) */
   answer: 1.4, shrug: 0.25,
   touch: 0.6, rub: 0.7, drawn: 0.7, safe: 1.5,
 } as const;
@@ -327,7 +329,18 @@ export class DigGame {
       left -= d / this.pace;
     }
   }
-  /** he pushes at something that does not give way: the face opens an eye at him, a stone shrugs */
+  /** WHERE HE MAY BEGIN: the two squares down from the one beside him, while nothing is dug yet (what lies under him is the hall's sill, hard rock) */
+  get scratched(): readonly Square[] {
+    if (this.squares.length) return [];
+    const { x, y } = this.start, out: Square[] = [];
+    for (const k of [1, 2]) { if (!this.inside(x + 1, y + k) || this.rock[this.at(x + 1, y + k)] || this.dug[this.at(x + 1, y + k)] || this.stoneAt(x + 1, y + k)) break; out.push({ x: x + 1, y: y + k }); }
+    return out;
+  }
+  /** WHAT THE FACE WAITS FOR, a mark for each on its brow: every beast, still there or gone; or him, beside it (DigEnd) */
+  get marks(): ReadonlyArray<{ who: 'beast' | 'him'; left: boolean }> { return this.end === 'beasts' ? this.beasts.map((b) => ({ who: 'beast', left: b.state !== 'gone' })) : [{ who: 'him', left: !this.done }]; }
+  /** it was pushed at too early, and frowns: how far through it (0 to 1), 1 when it does not */
+  get frown(): number { return this.done ? 1 : Math.min(1, (this.t - this.asked) / DIG.answer); }
+  /** he pushes at something that does not give way: the face frowns at him, a stone shrugs */
   private pushed(x: number, y: number) {
     if (this.face && this.face.x === x && this.face.y === y) { if (this.t - this.asked > DIG.answer) { this.asked = this.t; this.out.push('face'); } return; }
     const s = this.stoneAt(x, y);

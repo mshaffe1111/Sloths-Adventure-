@@ -37,6 +37,8 @@ export interface PictureGame<E extends string = string> {
   draw(ctx: CanvasRenderingContext2D, cell: number, m: Material, show?: PictureShow): void;
   /** the ground of one square with its piece of the carving on it, the square one px (what breaks off carries it) */
   drawPiece?(ctx: CanvasRenderingContext2D, q: Square, m: Material): void;
+  /** the middle of him in it, in cells: where he leaps to as it opens (pictureRun.ts) */
+  place?(): { x: number; y: number };
   /** him alone, a cell one px: where he is, or `at` (his middle); `whole` and `rubbing` as he is rubbed out and drawn again */
   drawHim?(ctx: CanvasRenderingContext2D, m: Material, at: { x: number; y: number } | null, whole: number, rubbing: boolean): void;
 }

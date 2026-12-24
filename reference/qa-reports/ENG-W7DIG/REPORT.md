@@ -58,6 +58,18 @@ with every cracked floor gone.
   `great-hand.png`, `great-hand-upright.jpg`, `great-hand-sideways.jpg` (a hand in the page plays it).
 - On the page by finger: the four-row dig, the first dig of the three-dig road and dig 2, both ways up. Nobody has played the three-dig road through by finger.
 
+### What READ-1 met cold, and what was done (7:38 PM; READ-1/dig-7-6)
+| Met | Done |
+|---|---|
+| Right held runs past both pictures, and past their flags | A sheer wall stands right behind each picture till its hall falls, and one at the hall's far side for good. Right held from the first step, or from each flag, ends IN the picture, with that flag his. 600 tries with jumps, 200 a picture: nobody past (`shutHall.test.ts`, 4 of 4 planted faults red) |
+| The picture does not say which one is him | He leaps in: from where he stands, as big as he is, into his square; the light goes from the big one; there he waves once |
+| nor that down digs | The two squares down from the one beside him are scratched open, crumbs fall, a mark points down. Under him himself is the hall's sill, hard rock |
+| nor what it wants | On the face's brow a cat for each cat, gone from there when it is gone. Pictures 2 and 3 end when he stands beside the face: there it wears his own head. Pushed too early it frowns, eyes shut, and what is left lights up, on its brow and in the picture |
+| The fingertip looks like a place to wait | It empties |
+| The white slab looks like a floor | Gone. The lights running up the walls stay |
+
+NOT known: whether a new player reads the brow. That is READ-1's to say. `picture-opens-upright.jpg`, `picture-opens-sideways.jpg`.
+
 ### What fell lies in his way
 On a flat stretch of more than three squares in a hall that has fallen lies one lump of what fell, a hop high (34 px, 64 wide): a stone of his carving on its edge, the stone hat off a sleeper's head, a root; never the same twice
 running. One is enough up to seven squares, then a second. Never beside a wall, on a crust, on the heap, under a drop, where a petal lies, or in the way out. A crust that comes down on one breaks it.
@@ -77,7 +89,7 @@ Before the cure it lost two or three hearts a play there: the finger's hop comes
 **Beat 5 is up into the light** (the lead, 7:32 PM: the ordinary hand on Normal, seed 1, was out in 117 s, under the floor of two minutes): a doorway, a low roof with its middle stone cracked, he knocks it down and goes
 up through it; the three tiles with their petals; then a wall, and before it a second cracked stone (mine, not asked for): he stands on it and it takes him down to the way on. 8 s where it was 4. Sixty plays without a screen, two settings, three hands:
 121 s the quickest, all at the door; by finger 125 to 148 s, no heart lost.
-**The print lights before the finger moves** (the lead's wish). It did NOT until 7:05 PM: it filled over the whole breath of 2 s, and the finger bends away after 0.5 s, a quarter lit. Now it is full 0.2 s before; a test holds it. `print-before-finger.jpg`.
+**The print says go:** full as he lands on the finger, it runs out from its rim inward and is empty as the finger bends away (READ-1 waited on one that filled).
 **Three moments a line may wait on:** `dug:fell` (the first hall he digs has fallen), `dig:held` (he held a stone up and let go of it; it comes as he steps out of the picture, never in it), `face:<n>:top` (a face's stone is up; the level's faces from 0).
 
 ## What DIRECT-52 met by touch, and what was done
