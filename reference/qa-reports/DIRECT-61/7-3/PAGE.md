@@ -80,21 +80,36 @@ Seven animals, seven small ways of leaving, the same one breath. He goes DOWN, a
   cures that (tried, and taken out). So the hops before it are uneven now, 200, 150, 260: 88 of 90 blind rhythms end in the water. A test holds 9 in 10, both settings.
 - From the flag the picture goes along the whole row once, if he stands still.
 
-**Counted** (the team's bots, on the level; put back = a heart on Normal, nothing on Easy)
-| Normal | runs | at the door | time | put back a run |
+**Counted** on 11d73505e, the version with the landing, the shaft and main's last release in it (12-23, 10:40 PM; put back = a heart on Normal, nothing on Easy)
+| bot | runs | at the door | time, middle | put back a run |
 |---|---|---|---|---|
-| expert | 12 | 12 | 2:00 to 2:24 | 0 |
-| adult | 20 | 20 | 2:13 to 3:13 | 0 |
-| child | 12 | 12 | 3:38 to 5:08 | 2.1 |
-| kid, the clumsiest | 28 | **25** (3 lifted on after three misses) | 2:46 to 5:10 | not counted cleanly |
-| Easy: kid | 14 | 14 | 2:46 to 3:55 | 0.3 |
-The bots know at once which chair is next. An ordinary PERSON will pay more than 0; how much, only a hand can say.
+| Normal: expert | 12 | 12 | 1:51 to 2:13, 2:02 | 0 |
+| Normal: middle * | 8 | 8 | 2:13 to 2:35, 2:25 | 0.1 |
+| Normal: adult * | 12 | 12 | 2:12 to 2:49, 2:25 | 0.1 |
+| Normal: child | 12 | 12 | 3:05 to 4:05, 3:28 | 0.7 |
+| Normal: kid, the clumsiest * | 14 | 14 | 3:04 to 3:42, 3:27 | 0.6 |
+| Easy: child * / kid * / adult * / middle * | 12 / 14 / 8 / 8 | all | middles 3:14 / 3:00 / 2:36 / 2:31 | costs nothing |
+
+\* counted on 6ce339b12, the same level before main was joined; expert and child came out the same to the second on both.
+There is no expert for Easy. The quickest hand's middle of 2:02 is the lead's yes (10:12 PM: "a middle of 2:04 for the quickest bot is enough").
+A child pays LESS than when the lead passed it (0.7 a run, was 2.1): the dip teaches the leaving, and a face that is awake holds him at once. Wider hops do not bring it back: the level's own checks refuse two of three tried, and the
+third lifted the clumsiest on in 4 runs of 14 while the child paid 0.9.
+
+**READ-1's six (12-23), all in**
+1. An awake face carries him from that frame (ENG-W6LIGHTS b15d0bc22). 2. No double jump past his stair: the gate, a thick wall with its way in at the foot; 2 of 768 leaps touch none of the five. 3. Thrown out of a carving, one breath of
+standing still opens it again. 4. His own chair is the plug of a shaft: all ten look at him, one breath, and it goes down with him to the door (360 hops off the tenth: 162 in the room by his chair, 198 back on the tenth, 0 without it).
+5. The toucan's chair stands where he has to land. 6. A flick at a blocked square gives a small no.
+
+**The landing** (the lead, 10:12 PM: "that is reading, not waiting"; ENG-W7DIG 24630ca41). The bank in the middle of the second carving is its left four squares only, open water beside it: the lower slabs carry him left, the upper ones right,
+and the tenth's chair is always the far right corner. Before, he walked along the bank to any chair's column, and which way a row went never mattered.
 
 **Open**
-- 3 of 28 of the clumsiest are lifted on Normal.
 - CURED (ENG-W7DIG c0b5d03d2, 9:05 PM): nothing lies over an open carving any more, and Pokey's line waits till he is out (stills/open-carving-*). Under the picture it cannot stand: that is his thumb's place.
 - In gray one can't see that it is water. The goal card says "reach the shrine" till the level has its row in stagePlan.
-- "Who did I sit down next?" waits on a moment the chairs do not give yet. The giants' shins are not built.
+- The giants' shins are not built.
+- "Who did I sit down next?" is in: said and read whole in all 5 of 12 child's runs with three wrong or more, never in the other 7 (`npx tsx tools/inspect/crownsLines.ts --wrong`).
 - **PASSED IN GRAY by the lead, 9:03 PM,** played whole both ways up on 5808d161c: 2:34 upright with one heart lost at the second chair over the water, 2:45 sideways with two wrong answers and none. READ-1 reads it cold next.
-- drawcheck 7-53 PASS both ways up; and PASS with each carving counted OPEN (tools/drawopen.sh: the plain check pins him in the air, and no carving ever opens there). Lines: both whole in 8 of 8 (tools/inspect/crownsLines.ts).
-- NOT RUN: frame time, the whole suite. The lock is running.
+- On 11d73505e: drawcheck 7-53 PASS both ways up, plain and with each carving OPEN (tools/drawopen.sh). Played by touch on the built page to the door: upright 2:22, sideways 2:28 with two wrong on purpose, Easy with a slow thumb 2:34, all
+  six wrong on purpose 2:29; no hearts lost.
+- The built toy page showed no stone at all till 10:41 PM (it swaps every picture it is not told to keep for a clear pixel); the touch player refuses such a page now.
+- NOT RUN: frame time, the whole suite, paintcheck. The lock against the base is running.
