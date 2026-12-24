@@ -74,7 +74,9 @@ The lumps' pictures are stand-ins, drawn by code (`pieces/lumpArt.ts`).
 it with real touches. Played start to door both ways up, no page errors (`level76-finger-upright.jpg`, `level76-finger-sideways.jpg`).
 With DIRECT-58's cure of beat 4 (74ef01b79), the lumps and the slide, 7:26 PM: **no heart lost** in four plays, Normal by the ordinary hand (131 s, both ways up) and Easy by the child's (139 s upright, 162 s sideways).
 Before the cure it lost two or three hearts a play there: the finger's hop comes one step (1/30 s) later than the screenless one's.
-**RED: `directLevel76.test.ts`, "never under two minutes".** The ordinary hand on Normal, seed 1, is out after 117 s (121 before the slide). Of 36 screenless plays that one alone is under 120. The test stands as DIRECT-58 wrote it.
+**Beat 5 is up into the light** (the lead, 7:32 PM: the ordinary hand on Normal, seed 1, was out in 117 s, under the floor of two minutes): a doorway, a low roof with its middle stone cracked, he knocks it down and goes
+up through it; the three tiles with their petals; then a wall, and before it a second cracked stone (mine, not asked for): he stands on it and it takes him down to the way on. 8 s where it was 4. Sixty plays without a screen, two settings, three hands:
+121 s the quickest, all at the door; by finger 125 to 148 s, no heart lost.
 **The print lights before the finger moves** (the lead's wish). It did NOT until 7:05 PM: it filled over the whole breath of 2 s, and the finger bends away after 0.5 s, a quarter lit. Now it is full 0.2 s before; a test holds it. `print-before-finger.jpg`.
 **Three moments a line may wait on:** `dug:fell` (the first hall he digs has fallen), `dig:held` (he held a stone up and let go of it; it comes as he steps out of the picture, never in it), `face:<n>:top` (a face's stone is up; the level's faces from 0).
 

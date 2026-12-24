@@ -4,7 +4,7 @@
  *
  *   1 an empty hall: nothing gives, nothing answers, nobody     2 FLAG, the first dig, HALL 1: down, by hand
  *   3 the second dig, HALL 2: through his own floors            4 everything at once: tiles under a low roof, then the roof he knocks on
- *   5 the rest: three tiles across the light, no cost. FLAG      6 the deep dig, HALL 3: save, then up
+ *   5 the rest: one cracked roof, knocked open, up into the light; three tiles across it, no cost; down on a stone. FLAG      6 the deep dig, HALL 3: save, then up
  *   7 THE LAST FLOOR: the finger, four tiles, the flat palm (tuned alone in palmHarness.ts)
  *
  * It only goes down: each hall's floor is where the last one's way out comes through. All px; heights are the engine's (down is more).
@@ -28,19 +28,22 @@ export const S76 = {
    * two storeys of it (`up` each): in the first the near stone is cracked, in the second the far one, a petal on each; he goes up through what he brought down, twice, then `b` along and down again
    */
   once: { a: 150, gap: 80, tile: 88, n: 3, room: 141, land: 120, stones: ['cpp', 'ppc'], up: 135, b: 200, after: 120 },
-  /** 5: the shaft of light: three tiles a row over the floor, and the step up to them */
-  rest: { a: 260, step: 90, tile: 100, n: 3, up: 140, b: 340 },
+  /**
+   * 5: UP INTO THE LIGHT (the lead, 12-23; ENG-W7DIG): a doorway, one low roof of three stones with its middle one cracked; what he learned in 4 brings it down, and he goes up through it. Up there the
+   * three tiles with a petal each, a floor right under them; then a wall, and before it (`down`) a cracked stone again: this one he stands on, and rides it down to the way on, under the wall
+   */
+  rest: { a: 170, room: 141, stones: 'pcp', up: 135, sill: 60, tile: 100, n: 3, down: 'pc', b: 220 },
 } as const;
 const HALL_WIDE = 9 * BAY.w;
 
 /** where things stand, for the tests, the stills and the practice hands */
-export interface Marks76 { beats: Array<{ name: string; x0: number; y: number }>; halls: Array<{ x0: number; y: number; out: number }>; once: { a: number; c: number; k0: number; k1: number }; palm: { a: number; b: number; end: number; F: number }; width: number }
+export interface Marks76 { beats: Array<{ name: string; x0: number; y: number }>; halls: Array<{ x0: number; y: number; out: number }>; once: { a: number; c: number; k0: number; k1: number }; rest: { k0: number; k1: number; e: number }; palm: { a: number; b: number; end: number; F: number }; width: number }
 export const MARKS_76 = {} as Record<Setting, Marks76>;
 
 const rock = (x0: number, x1: number, y: number, thin?: number): Floor => ({ x0, x1, y, style: 'moss_stone', ...(thin === undefined ? {} : { thin }) });
 
 export function level76Layout(s: Setting): DirectLayout {
-  const T = S76, beats: Beat[] = [], marks: Marks76 = { beats: [], halls: [], once: { a: 0, c: 0, k0: 0, k1: 0 }, palm: { a: 0, b: 0, end: 0, F: 0 }, width: 0 };
+  const T = S76, beats: Beat[] = [], marks: Marks76 = { beats: [], halls: [], once: { a: 0, c: 0, k0: 0, k1: 0 }, rest: { k0: 0, k1: 0, e: 0 }, palm: { a: 0, b: 0, end: 0, F: 0 }, width: 0 };
   /** the drops off the world's foot, by their two sides: what falls there lies where nobody comes */
   const drops: Array<[number, number]> = [];
   let x = 0, y: number = T.top, foot = 0;
@@ -74,12 +77,15 @@ export function level76Layout(s: Setting): DirectLayout {
     });
     marks.once = { a, c, k0, k1 }; }
 
-  { const R = T.rest, a = x + R.a, t = a + R.step, b = t + R.n * R.tile, end = b + R.b, up = y - R.up;
+  { const R = T.rest, k0 = x + R.a, k1 = k0 + R.stones.length * CEIL.w, t = k1 + R.sill, b = t + R.n * R.tile, e = b + R.down.length * CEIL.w, end = e + R.b, up = y - R.up;
     beat('5 the rest, in the light', end, {
-      floors: [rock(x, end, y), rock(a, t, y - R.up / 2, R.up / 2)],
+      floors: [rock(x, end, y), rock(k1, t, up, R.up)],
+      beams: [{ x0: k0 - 26, x1: k0, y: y - 760, thick: 760 - R.room }, { x0: e, x1: e + 26, y: y - 760, thick: 760 - R.room }],
+      ceilings: [{ x: k0, y: up, stones: R.stones }, { x: b, y: up, stones: R.down }],
       cracks: Array.from({ length: R.n }, (_, k) => ({ x0: t + k * R.tile + 2, x1: t + (k + 1) * R.tile - 2, y: up, lands: y })),
       petals: Array.from({ length: R.n }, (_, k) => ({ x: t + (k + 0.5) * R.tile, floor: up, n: 1 })),
-    }); }
+    });
+    marks.rest = { k0, k1, e }; }
 
   dig('6 the deep dig, hall 3, save, then up', 'dig-deep', 2);
 

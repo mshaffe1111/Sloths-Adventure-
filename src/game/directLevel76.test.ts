@@ -78,3 +78,22 @@ test('4: one plain hop takes him from tile to tile under the low roof, from anyw
   }
   assert.ok(over >= all - 1, `${over} of ${all}`);
 });
+
+test('5: up into the light by his own knock and no other way; down again on the last stone; whoever misses a tile stands on a floor and is never shut in', () => {
+  for (const s of BOTH) {
+    const r = chairToy(LEVEL_76, level76Layout, s), M = MARKS_76[s], R = M.rest, y = M.beats[4].y, up = y - 135, W = 140, hp = r.p.hp, run = (n: number, pad: (k: number) => Record<string, boolean | undefined>, until: () => boolean = () => false) => { for (let k = 0; k < n && !until(); k++) r.frame(pad(k)); };
+    // from outside, hopping at the wall over the doorway: he does not get over it
+    r.stand(R.k0 - 90, y); run(150, (k) => ({ right: r.p.y < y - 60, jump: k % 40 < 24, press: k % 40 === 0 || k % 40 === 12 })); assert.ok(r.p.x < R.k0, 'over the top');
+    // under the whole roof, running right with a hop now and then: he is kept in under it
+    r.stand(R.k1 - 40, y); run(160, (k) => ({ right: true, jump: k % 40 < 24, press: k % 40 === 0 || k % 40 === 12 })); assert.ok(r.p.x < R.k1 && r.p.y > up, `he is at ${r.p.x.toFixed(0)}, ${(y - r.p.y).toFixed(0)} up`);
+    // he knocks on the middle one, steps aside, and goes up through it
+    const c = R.k0 + 1.5 * W; r.stand(c, y); run(50, (k) => (k < 12 ? { press: k === 0, jump: true } : { right: r.p.x < c + W - 20 })); run(40, () => ({}));
+    run(60, () => ({ left: r.p.x > c + 3 }), () => r.p.grounded && Math.abs(r.p.x - c) < 8); run(24, (k) => ({ press: k === 0 || k === 11, jump: true, right: k > 12 }));
+    run(30, () => ({ right: true }), () => r.p.grounded); assert.ok(r.p.grounded && Math.abs(r.p.y - up) < 2, `up in the light (${(y - r.p.y).toFixed(0)} up)`);
+    // over the tiles to the wall, and there he waits on the stone: it takes him down, unhurt, and he goes on under the wall
+    let rode = false; run(300, () => ({ right: true }), () => { rode ||= r.p.grounded && r.p.x > R.e - W && r.p.y > up + 20 && r.p.y < y - 20; return r.p.x > R.e + 60; });
+    assert.ok(rode, 'he rides it down'); assert.ok(r.p.x > R.e + 60 && Math.abs(r.p.y - y) < 2 && r.p.hp === hp, `on his way (${r.p.x.toFixed(0)}, ${r.p.y.toFixed(0)})`);
+    // (off a tile, on to the floor under them: on under the wall, or back up by the roof he opened)
+    const q = chairToy(LEVEL_76, level76Layout, s); q.stand(R.k1 + 200, y); for (let k = 0; k < 200 && q.p.x < R.e + 60; k++) q.frame({ right: true }); assert.ok(q.p.x >= R.e + 60, `out under the wall (${q.p.x.toFixed(0)})`);
+  }
+});
