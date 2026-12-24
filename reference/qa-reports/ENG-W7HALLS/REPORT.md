@@ -1,3 +1,27 @@
+# 11:22 PM: HE MAY THINK. One commit, waiting for the lead's yes; b20de171068 below stays as it is till then
+
+**641b6f8bac4d31327a6d9d255134db236fbed4fd** on b20de1710683686cc78b850088361c1dfc3e06a7: `HALL.think` 6 s for 3, and a test. Fetch b20de1710 as below, then
+
+    git show origin/t-direct-59:reference/qa-reports/ENG-W7HALLS/w7halls-think.bundle > /tmp/think.bundle && git fetch /tmp/think.bundle w7halls-think
+
+ENG-BOTS2's fourth hand thinks 2 to 5 s before every move. A piece that has just brought him takes him back after 3 s, so he was carried to and fro while he thought (`reference/qa-reports/ENG-BOTS2/halls-7-9/four-hands.md` on t-eng-bots2). Its own file, played on b20de1710, Normal, new to the hall, 40 goes (3 s: its own table, 80 goes):
+
+| hall (rides needed) | slow, 3 s: rides | slow, 6 s: rides, out in | ordinary, 3 s: out in | ordinary, 6 s: out in |
+|---|---|---|---|---|
+| 1 (1) | 5.5 | 1.0, 14 s | 7 s | 7 s |
+| 2 (1) | 5.2 | 1.0, 15 s | 8 s | 8 s |
+| 3 (1) | 3.3 | 1.0, 15 s | 9 s | 9 s |
+| 6 (5) | 25.6 | 8.3, 73 s | 41 s | 47 s |
+| 7 (3) | 28.1, 5 of 80 not out in 7 min | 6.3, 71 s | 36 s | 43 s |
+| 8 (3) | 31.1, 1 not out | 7.7, 71 s | 43 s | 50 s |
+
+Easy is alike. All out, all four hands, no heart lost. **The cost:** who is new and waits for a piece to take him back waits longer: 6 to 7 s more in each of halls 6, 7 and 8, and he may stand 5 s where it was 3 (then the hand hops, and that sends it). The four fingers count slowly the while, so something is seen to happen. 5 s costs just as much and leaves the slow one less room. Who knows the way sees no difference: all seven halls still 92 s.
+**The great face, the same slow hand** (2 to 5 s after the giant's hand has come, 200 plays): too far 5.8 times on Normal, 3.3 on Easy (ordinary 2.0 and 0.2), 47 and 41 s (33 and 30), at the worst 58 s; always whole. About as the child's hand; nothing changed there.
+**Hall 4,** read in the code, not played: the floor shuts over a piece that has gone down, so it can't take him back.
+**CHECKED:** 45 hall tests, brow and sentry, types, generality; planted: 3 s, red. **NOT RUN on it:** lock, draw check, a play by touch (one number in 7-9's own rule).
+
+---
+
 # 10:28 PM: THE SLALOM COUNTS PLAIN, and the thumb measured by REAL TOUCH (the lead, 10:16 PM: yes to the section below, then this)
 
 **b20de1710683686cc78b850088361c1dfc3e06a7**, one commit on e2596fb596f40f171ccd52daaad14a8043684098.
