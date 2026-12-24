@@ -36,6 +36,18 @@ function floor(ctx: CanvasRenderingContext2D, g: CrossGame, C: Material) {
     for (let x = 0; x < g.cols; x++) { ctx.moveTo(x - 0.12 * l.way, l.y - 0.16); ctx.lineTo(x + 0.12 * l.way, l.y); ctx.lineTo(x - 0.12 * l.way, l.y + 0.16); }
     ctx.stroke();
   }
+  // (a bank that ends: still water beside it, and its own cut side, thick as no slab is, so that it is ground that stops and nothing that goes)
+  const q = g.spec.landing;
+  if (q) for (const [a, b, at, d] of [[-0.5, q.x0 - 0.5, q.x0 - 0.5, -1], [q.x1 + 0.5, g.cols - 0.5, q.x1 + 0.5, 1]] as const) {
+    if (b - a < 0.01) continue;
+    ctx.fillStyle = C.water; ctx.fillRect(a, q.y - 0.5, b - a, 1);
+    ctx.strokeStyle = C.ripple; ctx.lineWidth = 0.05; ctx.lineCap = 'round'; ctx.beginPath();
+    // (it goes nowhere: short lines that only breathe)
+    for (let i = 0; i < Math.round((b - a) * 1.4); i++) { const x = a + 0.5 + ((i * 1.37) % Math.max(0.1, b - a - 0.9)), y = q.y - 0.28 + ((i * 3) % 4) * 0.19, w = 0.1 + 0.04 * Math.sin(g.t * 1.6 + i * 1.9); ctx.moveTo(x - w, y); ctx.lineTo(x + w, y); }
+    ctx.stroke();
+    ctx.fillStyle = C.ground; ctx.fillRect(at - (d < 0 ? 0.16 : 0), q.y - 0.5, 0.16, 1);
+    ctx.fillStyle = C.edge; ctx.fillRect(at + (d < 0 ? -0.2 : 0.14), q.y - 0.5, 0.06, 1); ctx.fillRect(at - 0.03, q.y - 0.5, 0.06, 1);
+  }
   ctx.fillStyle = C.edge;
   for (const l of g.lanes) if (!l.water) { ctx.fillRect(-0.5, l.y - 0.53, g.cols, 0.05); ctx.fillRect(-0.5, l.y + 0.48, g.cols, 0.05); }
 }
@@ -192,7 +204,7 @@ export function drawCross(ctx: CanvasRenderingContext2D, g: CrossGame, cell: num
   const lean = g.lean, u = h.hop, x = h.fromX + (h.x - h.fromX) * u + along + lean.x, y = h.fromY + (h.y - h.fromY) * u - Math.sin(u * Math.PI) * 0.22 + lean.y;
   if (h.state !== 'sit') {
     if (u < 1) { ctx.globalAlpha = 0.25; ctx.fillStyle = C.ink; ctx.beginPath(); ctx.ellipse(h.fromX + (h.x - h.fromX) * u, h.fromY + (h.y - h.fromY) * u + 0.34, 0.22, 0.09, 0, 0, TAU); ctx.fill(); ctx.globalAlpha = 1; }
-    if (h.state === 'rub' && g.lane(h.y)?.water) {
+    if (h.state === 'rub' && g.wet(Math.round(h.x), h.y)) {
       // (in the water: rings go out from where he went in)
       ctx.strokeStyle = C.light; ctx.lineWidth = 0.06;
       for (const k of [0, 0.35]) { const v = h.t / CROSS.rub - k; if (v > 0) { ctx.globalAlpha = Math.max(0, 1 - v); ctx.beginPath(); ctx.ellipse(h.x, h.y + 0.1, 0.3 + v * 0.7, 0.16 + v * 0.36, 0, 0, TAU); ctx.stroke(); } }

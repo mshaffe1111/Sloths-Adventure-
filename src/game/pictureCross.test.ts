@@ -147,7 +147,8 @@ test('the crossing over the water is the scout\'s, square by square, and its raf
 });
 
 test('a slab carries him a square a step; what he hops to goes on under him in the air; beside it he is in the water, and back on the last bank he stood on', () => {
-  const g = new CrossGame(wet([SLAB]), 1), l = g.lanes[0];
+  // (the bank before it whole, as in the first carving: the landing has its own test)
+  const g = new CrossGame({ ...wet([SLAB]), landing: undefined }, 1), l = g.lanes[0];
   put(g, 4, 4); run(g, null, 0.2);
   l.t = 0;
   flick(g, 'up');
@@ -156,13 +157,13 @@ test('a slab carries him a square a step; what he hops to goes on under him in t
   run(g, null, 2.1);
   assert.deepEqual([g.him.x - 4, l.steps - at, g.hurt], [2, 2, 0]);
   // (hopping as it steps: from the bank on to a slab about to go)
-  const h = new CrossGame(wet([SLAB]), 1), k = h.lanes[0];
+  const h = new CrossGame({ ...wet([SLAB]), landing: undefined }, 1), k = h.lanes[0];
   put(h, 4, 4); run(h, null, 0.2);
   k.t = h.beat(k) - 0.07;
   flick(h, 'up');
   assert.deepEqual([h.him.x, h.him.y, h.him.state, k.steps], [5, 3, 'in', 1]);
   // (open water does not stop him: he goes in, and is back where he last stood)
-  const w = new CrossGame(wet([SLAB]), 1);
+  const w = new CrossGame({ ...wet([SLAB]), landing: undefined }, 1);
   put(w, 1, 4); run(w, null, 0.2);
   w.lanes[0].t = 0;
   const ev = [...flick(w, 'up'), ...run(w, null, CROSS.rub + CROSS.drawn + 0.1)];
@@ -199,7 +200,7 @@ test('the polite one: he stands still on a bank and the giants before him stop, 
   assert.equal(l.steps, at, 'they stand');
   assert.ok(g.lane(5)!.steps > five, 'only the row before him');
   assert.ok(!run(g, null, 8).includes('polite') && l.steps > at, 'once');
-  put(g, 4, 4);
+  put(g, 2, 4); // (on the landing)
   assert.ok(!run(g, null, 3).includes('polite'));
   // (the next animal: they may be asked again)
   Object.assign(g.him, { state: 'sit', t: 0 });
@@ -282,4 +283,21 @@ test('put out of the picture he need not step away: one breath of standing still
   // (out by the foot of it: a push begun there, once he is drawn again)
   until(() => W.run?.phase === 'play'); sim.wait(1.2); until(() => W.run === null, { down: true });
   sim.wait(5); assert.equal(W.run, null, 'he went out himself');
+});
+
+test('the landing (7-3\'s second carving): the bank stops at its fourth square; on it he is as on any bank, beside it he is in the water and back on the last ground he stood on; Easy has it too', () => {
+  assert.deepEqual(CROSS_WATER.landing, { y: 4, x0: 0, x1: 3 }); assert.deepEqual(easier(CROSS_WATER).landing, CROSS_WATER.landing);
+  const g = new CrossGame(wet([]), 1);
+  for (let x = 0; x < 9; x++) assert.deepEqual([g.pool(x, 4), g.wet(x, 4), g.pool(x, 6)], [x > 3, x > 3, false], `square ${x}`);
+  put(g, 3, 4); run(g, null, 0.3); assert.deepEqual([g.hurt, g.back.x, g.back.y], [0, 3, 4]);
+  const ev = [...flick(g, 'right'), ...run(g, null, CROSS.rub + CROSS.drawn + 0.1)];
+  assert.ok(ev.includes('hop') && ev.includes('splash') && ev.includes('chip'));
+  assert.deepEqual([g.him.x, g.him.y, g.him.state, g.hurt], [3, 4, 'in', 1]);
+  // (from below, too: up from the bank at 6 beyond its end, and he is back down there)
+  const u = new CrossGame(wet([]), 1); put(u, 6, 6); run(u, null, 0.2); flick(u, 'up'); const e2 = [...flick(u, 'up'), ...run(u, null, CROSS.rub + CROSS.drawn + 0.1)];
+  assert.ok(e2.includes('splash')); assert.deepEqual([u.him.x, u.him.y], [6, 5]);
+});
+
+test('with the landing: a hand that reads which way the rows carry it fills all five every time, a child\'s too', () => {
+  for (const who of ['ordinary', 'child'] as const) { const t = Array.from({ length: 30 }, (_, k) => cross(CROSS_WATER, who, k + 1, NEAREST, 600)); assert.ok(t.every((p) => p.done)); assert.ok(t.reduce((n, p) => n + p.chips, 0) / 30 < (who === 'child' ? 4.5 : 2.5), `${who}: ${t.reduce((n, p) => n + p.chips, 0) / 30} chips`); }
 });

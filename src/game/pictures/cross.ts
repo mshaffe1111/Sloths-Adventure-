@@ -47,6 +47,9 @@ export interface CrossSpec {
   banks?: true;
   /** the giants stop for one who waits (CROSS.wait) */
   polite?: true;
+  /** a bank that does not go all the way across: ground from x0 to x1, and open, still water on both sides of it (DIRECT-61 for 7-3: along a whole bank he walked to any chair's column, and which way a row
+   *  carries him never mattered) */
+  landing?: { y: number; x0: number; x1: number };
   /** the eleventh chair, plain and always open: while he sits in it everything stands still */
   eleventh?: Square;
   /** [ENG-W6LIGHTS] the first animal he carries here, of the ten (animalArt.ts ANIMALS): the second carving's are the last five */
@@ -65,7 +68,7 @@ export const CROSS_FIRST: CrossSpec = {
 };
 /** the second: the last five, over the water. Two rows of giants, then slabs of four, slabs of three and turtles; the corner chair is always the last */
 export const CROSS_WATER: CrossSpec = {
-  first: 5, shadow: 0.5, chairs: [0, 2, 4, 6, 8], last: 8, start: { x: 4, y: 8 }, rush: { from: 4, by: 0.95 }, banks: true, polite: true, eleventh: { x: 0, y: 4 },
+  first: 5, shadow: 0.5, chairs: [0, 2, 4, 6, 8], last: 8, start: { x: 4, y: 8 }, rush: { from: 4, by: 0.95 }, banks: true, polite: true, eleventh: { x: 0, y: 4 }, landing: { y: 4, x0: 0, x1: 3 },
   waiting: [{ x: 2, y: 8 }, { x: 7, y: 8 }, { x: 1, y: 8 }, { x: 7, y: 3, rides: true }],
   lanes: [
     { y: 1, ring: 'ttt.ttt.ttt.', way: -1, beat: 2.4, who: 'turtle' },
@@ -135,6 +138,10 @@ export class CrossGame {
   get still(): boolean { const e = this.spec.eleventh, h = this.him; return !!e && h.state === 'in' && h.hop >= 1 && h.x === e.x && h.y === e.y; }
   /** is a foot about to come down in this square, its shadow on it; or over water something about to come, a ripple */
   shadow(l: LaneNow, x: number): boolean { return l.held <= 0 && l.t >= this.beat(l) - this.spec.shadow && this.foot(l, x, 1); }
+  /** open water where nothing ever goes by: the row of a landing, beside it */
+  pool(x: number, y: number): boolean { const q = this.spec.landing; return !!q && y === q.y && (x < q.x0 || x > q.x1); }
+  /** is there water in this square, whatever is on it */
+  wet(x: number, y: number): boolean { return !!this.lane(y)?.water || this.pool(x, y); }
   lane(y: number): LaneNow | undefined { return this.lanes.find((l) => l.y === y); }
   filled(x: number): boolean { return this.squares.some((q) => q.x === x); }
   /** the last chair keeps its back to him till the others are filled */
@@ -180,6 +187,7 @@ export class CrossGame {
     if (h.state !== 'in' || h.hop < 1) { this.stood = 0; return; }
     this.stood += dt;
     if (!l) {
+      if (this.pool(h.x, h.y)) return;
       Object.assign(this.back, { x: h.x, y: h.y });
       const f = this.lane(h.y - 1);
       if (this.spec.polite && f && !f.water && !f.asked && this.stood >= CROSS.wait && !this.still) { f.asked = true; f.held = CROSS.held; this.out.push('polite'); }
@@ -246,19 +254,22 @@ export class CrossGame {
     const h = this.him;
     if (h.state !== 'in') return;
     const x = h.hop < 0.5 ? h.fromX : h.x, y = h.hop < 0.5 ? h.fromY : h.y, l = this.lane(y);
+    // (beside a landing: in, as soon as he comes down)
+    if (this.pool(x, y) && h.hop >= 1) { this.chip(null); return; }
     // (over water he is in it only when he has landed and there is nothing there; a foot has him in the air too)
     if (!l || (l.water ? h.hop < 1 || this.holds(l, h.x) : !this.foot(l, x))) return;
     h.x = x; h.y = y;
     this.chip(l);
   }
-  private chip(l: LaneNow) {
+  /** `l`: the row that had him; null: open water */
+  private chip(l: LaneNow | null) {
     const h = this.him;
     h.x = Math.max(-1, Math.min(this.cols, h.x));
     Object.assign(h, { state: 'rub', t: 0, fromX: h.x, fromY: h.y, hop: 1 });
     this.next = null;
     this.chips++;
     this.hurt++;
-    if (l.water) this.out.push('splash'); else this.bow = { lane: this.lanes.indexOf(l), t: 0 };
+    if (!l || l.water) this.out.push('splash'); else this.bow = { lane: this.lanes.indexOf(l), t: 0 };
     this.out.push('chip');
   }
 }
