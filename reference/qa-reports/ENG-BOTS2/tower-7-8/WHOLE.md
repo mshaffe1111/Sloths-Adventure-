@@ -23,7 +23,7 @@ Nobody waits 4 s any more.
 The lead's bar is 1.2 falls for the ordinary hand over the whole tower. It is 0.57: ABOUT HALF. DIRECT-56's own ordinary hand said 1.12.
 
 **Which one storey should carry the rest: STOREY 7, and in it the FIRST flight** (flight 12, inside: him first, then the plain climb). My reading, not a measurement:
-- It costs nobody anything now: ordinary 0, child 0.20, the least of the last nine flights. The other two flights of the storey cost the ordinary hand 0.15 and 0.12.
+- It costs nobody anything now: ordinary 0, child 0.20 (of the last nine flights only 8, the second in the dark, costs the child less, 0.08). The other two flights of the storey cost the ordinary hand 0.15 and 0.12.
 - It lies past the middle and right before the hard place, where it may be hard.
 - NOT the hard place itself: the ordinary hand loses 0.07 there, but the child already 2.85 times, and it is the only storey that takes hearts.
 - NOT 3 or 4: the child's worst storeys of the lower ones, and those may be the gentle ones.
