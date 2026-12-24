@@ -4,8 +4,9 @@
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { newWays, shutHolds, stepWays, WAYS, waysFaults, waysMoments, type Him, type WaysEvent, type WaysRow } from './twoWays.ts';
+import { newWays, restWays, shutHolds, stepWays, WAYS, waysFaults, waysMoments, type Him, type WaysEvent, type WaysRow } from './twoWays.ts';
 import { FOOT, footRow } from './direct/footHarness.ts';
+import { TOWER, WAYS_ROW } from './direct/waysHarness.ts';
 import { breathNow } from './faceStone.ts';
 import { RealPlay, withFixtureConfig } from './realPlay.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
@@ -80,6 +81,12 @@ test('PUT BACK AT A FLAG halfway up: his friend stands awake at that flag\'s pla
     // (and on they go: the face up there, and he comes)
     for (let i = 0; i < 150 && q.s().at !== 'in2'; i++) q.frame(q.X() > 55 ? { left: true } : {}); assert.equal(q.s().at, 'in2'); assert.ok(q.s().stones[0].good); back(0); s = q.s(); assert.ok(s.at === 'out0' && s.doing === 'sleeps' && s.shut[0] === 0);
   });
+});
+
+test('put back high up the tower: every stone under that flag is out for good, every face done, every window under him shut; above him all is as at first', () => {
+  const r: WaysRow = { ...WAYS_ROW, rests: [{ floor: TOWER.y(720), at: 'out3' }] }, s = restWays(r, TOWER.y(720)), i = (id: string) => r.stands.findIndex((q) => q.id === id), under = (by: string) => i(by) < i('out3');
+  r.stones.forEach((q, k) => assert.ok(s.stones[k].good === under(q.by) && s.stones[k].out === (under(q.by) ? 1 : 0), q.id)); r.treads.forEach((q, k) => assert.equal(s.treads[k].done, under(q.by), q.id)); assert.deepEqual([s.at, s.shut[0], s.liftY[0], s.liftY[1]], ['out3', 1, TOWER.y(480), TOWER.y(720)]);
+  assert.equal(restWays(r, TOWER.y(0)).at, 'in0', 'no flag of theirs here');
 });
 
 test('STOREY 9: down past its first tile costs the climb back, and a heart on Normal, none on Easy; the heart under it is there for whoever is hurt, once a run: not after a fall, nor after a life', () => {
