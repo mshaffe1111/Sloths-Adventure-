@@ -16,6 +16,11 @@ export const DUG = {
   body: 26,
   /** climbing a wall, up and down (px/s) */
   climb: 150,
+  /**
+   * HE SLIDES DOWN HIS OWN SHAFT (the lead, 12-23: the way down quicker, not shorter): thumb down held on a wall with more than `after` px of it under him (a square and a half), he climbs for `hold`
+   * (s), then lets himself slide, faster by `gain` (px/s²) up to `v` (px/s), and slower again as its end comes near (`ease`: px/s for each px left), so he is at the foot as if he had climbed
+   */
+  slide: { after: 210, hold: 0.25, gain: 900, v: 460, ease: 5 },
   /** round a corner of rock: onto a wall, under a roof, up on a floor (s) */
   turn: 0.3,
   /** on a floor, a wall this near his middle can be taken (px); in the air, this near */
@@ -216,6 +221,9 @@ export interface DugHold {
   fresh: boolean;
   /** how long up has been held (s) */
   up?: number;
+  /** how fast he slides down it now (px/s), and how long down has been held on it (s) */
+  slide?: number;
+  down?: number;
   /** a jump pressed as he turned on to it, and the way it leaned: his as soon as he holds */
   leap?: -1 | 0 | 1;
   /** the thumb that walked him off is still down, away from the wall: for so long since he has hold (s); undefined once it has been anything else */
@@ -295,6 +303,17 @@ export function dugTurnTo(s: DugHold, x: number, y: number): DugHold {
 const clampRoof = (h: DugHall, c: number, r: number, x: number): number =>
   Math.max(leftOf(h, c) + (rockAt(h, c - 1, r) ? DUG.body : 0), Math.min(leftOf(h, c + 1) - (rockAt(h, c + 1, r) ? DUG.body : 0), x));
 
+/** how fast he goes down this wall now, thumb down held (DUG.slide) */
+function slides(h: DugHall, s: DugHold, c: number, r: number, dt: number): number {
+  const S = DUG.slide;
+  // (its end: a floor under his feet, or the rock's own foot)
+  let k = r; while (rockAt(h, c + s.d, k + 1) && !rockAt(h, c, k + 1)) k++;
+  const left = topOf(h, k + 1) - (rockAt(h, c, k + 1) ? HANG_DROP : 0) - s.hy;
+  s.down = (s.down ?? 0) + dt;
+  if (s.slide === undefined && (left < S.after || s.down < S.hold)) return DUG.climb;
+  s.slide = Math.max(DUG.climb, Math.min(S.v, (s.slide ?? DUG.climb) + S.gain * dt, DUG.climb + S.ease * left));
+  return s.slide;
+}
 /** one frame of holding on: changes `s`, says where his feet are and whether he left it */
 export function dugStep(h: DugHall, s: DugHold, pad: DugPad, dt: number): DugPlace {
   if (pad.y !== 1) s.fresh = true;
@@ -303,6 +322,7 @@ export function dugStep(h: DugHall, s: DugHold, pad: DugPad, dt: number): DugPla
   if (pad.x !== -s.d || pad.y || pad.jump) s.kept = undefined;
   const was = s.turn ? null : feet(s), at = (off: DugPlace['off'] = null): DugPlace => { const p = feet(s); return { ...p, vx: was ? (p.x - was.x) / dt : 0, vy: was ? (p.y - was.y) / dt : 0, off }; };
   if (s.turn) {
+    s.slide = s.down = undefined;
     const q = s.turn;
     q.u = Math.min(1, q.u + dt / DUG.turn);
     const k = q.u * q.u * (3 - 2 * q.u), b = Math.sin(q.u * Math.PI);
@@ -347,8 +367,9 @@ export function dugStep(h: DugHall, s: DugHold, pad: DugPad, dt: number): DugPla
   }
   // (steered toward the rock at its foot, where there is room under it: round it)
   if (pad.x === s.d && !pad.y) { const r = rowAt(h, s.hy + 0.01); if (!rockAt(h, c + s.d, r + 1) && !rockAt(h, c, r + 1) && topOf(h, r + 1) - s.hy < DUG.foot) pad = { ...pad, y: 1 }; }
+  if (pad.y !== 1) s.slide = s.down = undefined;
   if (!pad.y) return at();
-  const ny = s.hy + pad.y * DUG.climb * dt;
+  const ny = s.hy + (pad.y < 0 ? -DUG.climb : slides(h, s, c, wall, dt)) * dt;
   if (pad.y < 0) {
     const top = topOf(h, wall);
     if (rockAt(h, c, wall - 1)) { s.hy = Math.max(top, ny); return at(); } // INNER: a roof over him

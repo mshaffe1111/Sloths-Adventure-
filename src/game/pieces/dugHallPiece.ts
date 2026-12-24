@@ -12,7 +12,7 @@ import { MATERIALS } from '../pictures/materials.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { Collectible, Platform, PlayerState } from '../types.ts';
-import { BAY, DUG_MOMENTS, colAt, dugBlocks, dugCols, dugOver, fallen, FALLS, firstShaft, leftOf, rockAt, rowAt, SILL, thinAt, thinOf, topOf, without, type Dug, type DugHall } from '../dugHall.ts';
+import { BAY, DUG, DUG_MOMENTS, colAt, dugBlocks, dugCols, dugOver, fallen, FALLS, firstShaft, leftOf, rockAt, rowAt, SILL, thinAt, thinOf, topOf, without, type Dug, type DugHall } from '../dugHall.ts';
 import { drawCrust } from './crustArt.ts';
 import { drawLump } from './lumpArt.ts';
 import { dugLumps, LUMP, lumpBox, type Lump } from '../dugLumps.ts';
@@ -145,6 +145,18 @@ export class DugHallPiece implements StagePiece {
     drop.held = true;
     this.ride = { slab, drop, y: topOf(h, r), at: host.t, land: topOf(h, k - 1) };
   }
+  /** he slides down his own wall (DUG.slide): his claws scrape, and dust comes off where they do */
+  private readonly grit: Array<{ x: number; y: number; vx: number; vy: number; t: number; r: number }> = [];
+  private scrape = 0;
+  private grits = 0;
+  private scrapes(dt: number, host: PieceHost) {
+    const q = host.player.dugHold, v = q?.on === 'wall' ? q.slide ?? 0 : 0;
+    for (const g of this.grit) { g.t -= dt; g.x += g.vx * dt; g.vy += 500 * dt; g.y += g.vy * dt; }
+    while (this.grit.length && this.grit[0].t <= 0) this.grit.shift();
+    if (!q || v <= DUG.climb * 1.4 || (this.hall.y > q.hy + BAY.h || this.away(host.player.x, host.player.y) > 0)) { this.scrape = 0; return; }
+    if ((this.scrape -= dt) <= 0) { this.scrape = 0.16; sound.playTreeClimb(); }
+    for (let k = 0; k < 2; k++) { const a = Math.abs(Math.sin(++this.grits * 12.9898) * 43758.5) % 1, b = (a * 7.3) % 1; this.grit.push({ x: q.hx - q.d * 3, y: q.hy + a * 34, vx: -q.d * (20 + 70 * b), vy: v * 0.35 - 60 * a, t: 0.45, r: 2 + 2.5 * b }); }
+  }
   private rides(host: PieceHost) {
     const q = this.ride;
     if (!q) return;
@@ -163,6 +175,7 @@ export class DugHallPiece implements StagePiece {
     if (!this.holds && !this.ride && (this.mode === 'open' || !this.handed) && !this.drops.length && this.away(p.x, p.y) > REST) return;
     this.t += dt;
     this.rides(host);
+    this.scrapes(dt, host);
     this.fresh = Math.max(0, this.fresh - dt);
     if (!f) return;
     this.falling(host.t);
@@ -318,6 +331,7 @@ export class DugHallPiece implements StagePiece {
     if (this.stage.gray) for (const { it } of this.finds) if (!it.collected && !it.hidden) drawStand(ctx, 'petal', it.x, it.y, 24, MATERIALS.stone);
     if (this.stage.gray) for (const { it } of this.things) if (!it.collected) drawStand(ctx, it.type === 'heart' ? 'heart' : 'petal', it.x, it.y, 24, MATERIALS.stone);
     this.drawDrops(ctx, x0, y0, x1, y1);
+    if (this.grit.length) { const was = ctx.globalAlpha; ctx.fillStyle = MATERIALS.stone.open; for (const g of this.grit) { ctx.globalAlpha = was * Math.min(1, g.t / 0.3) * 0.8; ctx.beginPath(); ctx.arc(g.x, g.y, g.r, 0, Math.PI * 2); ctx.fill(); } ctx.globalAlpha = was; }
   }
   /** broken stone of the carving, in a heap: each square two or three lumps, tipped and shifted, each with a piece of his carving from somewhere else on it, so that no line of it
    *  runs on from stone to stone. Flat on top, where he stands */

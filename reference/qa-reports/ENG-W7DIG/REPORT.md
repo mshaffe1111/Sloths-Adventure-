@@ -62,7 +62,8 @@ with every cracked floor gone.
 On a flat stretch of more than three squares in a hall that has fallen lies one lump of what fell, a hop high (34 px, 64 wide): a stone of his carving on its edge, the stone hat off a sleeper's head, a root; never the same twice
 running. One is enough up to seven squares, then a second. Never beside a wall, on a crust, on the heap, under a drop, where a petal lies, or in the way out. A crust that comes down on one breaks it.
 **What is left:** in 7 of 180 dug halls a stretch longer than three squares still lies bare, because the rules leave no place on it; before it was 143 (`tools/inspect/lumpGaps.ts`; dig-short 5 of 60, up to 7 squares; dig-second 2, dig-deep 0).
-In hall 3 the longest thing left is the climb down his own first shaft, 5.9 s when he climbs all of it; whoever lets go is down in one.
+**He slides down his own shaft** (the lead: quicker, not shorter): thumb down held on a wall with more than a square and a half under him, he climbs a quarter of a second and then slides, up to 460 px/s, his claws scraping
+and dust coming off them, slow again before the foot. Six squares in under 3.2 s instead of 5.5. Thumb off, he holds. A short wall he climbs as before. Its test: 5 planted faults, 5 red.
 **One change to the hands:** a hop to the side near a lump does not take the tunnel's roof, though the thumb stays up on the glass; straight up still does. Without it every hop there ended hanging from the roof.
 CHECKED: a hop takes him over from either side, thumb lifted or left up; 90 dug halls walked out and back, 0 red; right held through 210 halls, 0 red, 82 times he stops at a lump and a flick up takes him over; 36 plays
 of the three digs, 36 at the door. `src/game/dugLumps.test.ts`, 5 pass.
@@ -70,8 +71,10 @@ The lumps' pictures are stand-ins, drawn by code (`pieces/lumpArt.ts`).
 
 ### The whole of 7-6 by a finger
 `python3 tools/testlink/build.py --toy palm`, then `node tools/testlink/level76play.mjs <out dir> [normal|easy] [ordinary|sure|child] [seed] [film]`. The practice hand of DIRECT-58 looks at the running page and one finger does
-it with real touches. Played start to door both ways up, Normal, the ordinary hand, seed 1: 139 s and 140 s, no page errors (`level76-finger-upright.jpg`, `level76-finger-sideways.jpg`).
-**He lost three hearts, all on beat 4's tiles over the drop; the same hand without a screen lost none** (with the lumps in, 7:14 PM: none upright, three sideways). The finger's hop comes one step (1/30 s) later than the screenless one's, and there that is enough to miss. Only one seed and Normal played so.
+it with real touches. Played start to door both ways up, no page errors (`level76-finger-upright.jpg`, `level76-finger-sideways.jpg`).
+With DIRECT-58's cure of beat 4 (74ef01b79), the lumps and the slide, 7:26 PM: **no heart lost** in four plays, Normal by the ordinary hand (131 s, both ways up) and Easy by the child's (139 s upright, 162 s sideways).
+Before the cure it lost two or three hearts a play there: the finger's hop comes one step (1/30 s) later than the screenless one's.
+**RED: `directLevel76.test.ts`, "never under two minutes".** The ordinary hand on Normal, seed 1, is out after 117 s (121 before the slide). Of 36 screenless plays that one alone is under 120. The test stands as DIRECT-58 wrote it.
 **The print lights before the finger moves** (the lead's wish). It did NOT until 7:05 PM: it filled over the whole breath of 2 s, and the finger bends away after 0.5 s, a quarter lit. Now it is full 0.2 s before; a test holds it. `print-before-finger.jpg`.
 **Three moments a line may wait on:** `dug:fell` (the first hall he digs has fallen), `dig:held` (he held a stone up and let go of it; it comes as he steps out of the picture, never in it), `face:<n>:top` (a face's stone is up; the level's faces from 0).
 
