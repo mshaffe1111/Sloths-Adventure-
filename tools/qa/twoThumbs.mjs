@@ -23,7 +23,7 @@ for (const [shape, W, H] of [['upright', 390, 844], ['sideways', 844, 390]]) for
   const spot = await page.evaluate(() => { const e = window.__engine(), f = e.platforms.filter((q) => q.type === 'solid' && q.width > 700).sort((a, b) => Math.abs(a.x - e.player.x) - Math.abs(b.x - e.player.x))[0]; return { x: f.x + f.width / 2, y: f.y }; });
   const cdp = await ctx.newCDPSession(page), on = new Map(), X = (x) => (hand === 'left' ? x : W - x), s = hand === 'left' ? 1 : -1;
   const send = (type) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: [...on].map(([id, [x, y]]) => ({ id, x: X(x), y })) });
-  const down = async (id, x, y) => { on.set(id, [x, y]); await send('touchStart'); }, up = async (id) => { on.delete(id); /* (a touchEnd lifts every finger there; one alone lifts by being left out) */ await send(on.size ? 'touchMove' : 'touchEnd'); };
+  const down = async (id, x, y) => { on.set(id, [x, y]); await send('touchStart'); }, up = async (id) => { const [x, y] = on.get(id); on.delete(id); /* (a touchEnd lifts the fingers it names; one left out of the next event is NOT lifted) */ await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [{ id, x: X(x), y }] }); };
   const slide = async (id, dx, dy, ms) => { const [x, y] = on.get(id), n = Math.max(1, Math.round(ms / 25)); for (let i = 1; i <= n; i++) { on.set(id, [x + (dx * i) / n, y + (dy * i) / n]); await send('touchMove'); await wait(25); } };
   const hero = () => page.evaluate(() => { const e = window.__engine(), p = e.player, q = e.input.state; return { x: p.x, y: p.y, vx: p.vx, vy: p.vy, g: p.grounded, dir: q.right ? 1 : q.left ? -1 : 0, atk: !!(p.punching || p.kicking || p.attackTimer > 0 || e.atk) }; });
   // (his quickest way up since the watch began, frame by frame on the page: a stroke may outlast its own hop here)
@@ -41,6 +41,8 @@ for (const [shape, W, H] of [['upright', 390, 844], ['sideways', 844, 390]]) for
   await watch(); await down(2, ...R); await slide(2, 0, -90, 75); await wait(150); let vy = await rose(); await up(2); h = await hero(); say(vy < -60 && h.dir === s, 'a flick beside it jumps, and he runs on', { ...h, rose: vy });
   await home(); await down(1, R[0] - 60, R[1]); await slide(1, 50, 0, 150); await wait(300); h = await hero(); say(h.dir === s, 'the other hand\'s thumb steers alone', h);
   await watch(); await down(2, L[0] + 50, L[1]); await slide(2, -30, -90, 50); await slide(2, -30, -10, 50); await wait(150); vy = await rose(); h = await hero(); say(vy < -60 && h.dir === s, 'and a flick that bends over beside it, held, jumps and does not turn him', { ...h, rose: vy });
+  // the hand that holds the phone, at the edge: the thumb runs him from either half all the same
+  for (const [gx, from, w] of [[8, 80, 'its own half'], [8, W - 130, 'the other half'], [W - 8, 80, 'its own half, held on the far side']]) { await home(); await down(9, gx, H * 0.45); await wait(900); await down(1, from, H * 0.7); await slide(1, 50, 0, 150); await wait(300); h = await hero(); say(h.dir === s, `a hand grips the edge at ${gx}, a thumb pushes on ${w}`, h); await up(1); await wait(200); h = await hero(); say(h.dir === 0, 'and lifts, and he stops', h); }
   await home(); await ctx.close();
 }
 await browser.close(); console.log(`${all - red} of ${all} right`); process.exit(red ? 1 : 0);
