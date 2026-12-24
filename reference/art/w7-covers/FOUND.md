@@ -29,3 +29,12 @@ Not looked at: the props, gates and story pictures of Worlds 1 to 6.
 
 ## Looked at, nothing found
 Worlds 8, 9 and 10: all four layers of every set (one World 8 sky has a crescent moon: a moon, no sign). World 7's four skies (towers only), its kit, gates, ground, story plate and temple walls (sloth faces only). The Golem's lair has the Golem's own face.
+
+## The tops that faded into nothing (12-24, the lead's find)
+
+`tops.py <backdrops dir>` (run on the strips of a63e3d619), then `tools/art/w7/hours.py` and `tools/perf/stripink.mjs`:
+- w7-mid and w7court-mid: the temple's top row of stone brought back to full paint, a broken, inked edge on it (w7long, w7rain, w7dust follow);
+- w7dawn-mid: the bough that hung in the air with its upper half wiped is off, and what hung from it; the tree is a snapped trunk with two boughs (w7noon, w7blue follow);
+- w7dusk-mid: the loose bent root and the dashed specks beside it are off, the block's edge closed;
+- w7dusk-far: the two carved masks on the pillars (nearer a temple's god than our heads: in doubt, covered) are plain panels with the Golem's spiral, the ornament on the big pillar's lit side plain stone (w7rain follows).
+All nine sets as they are now: `nine-after-tops.jpg`.
