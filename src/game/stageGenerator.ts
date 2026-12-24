@@ -188,6 +188,8 @@ export interface GeneratedStage {
   dotAway?: true;
   /** the hour turns as he goes (hourRow.ts, ENG-LIGHT) */
   hours?: readonly import('./hourRow.ts').HourStop[];
+  /** ... or at a moment, once: as he comes out (hourRow.ts HourOut, SCOUT-W6) */
+  hourOut?: import('./hourRow.ts').HourOut;
   /** the shrine says nothing as he steps in (lay.ts) */
   shrineQuiet?: true;
   /** or far off from here to here (dotAway.ts) */

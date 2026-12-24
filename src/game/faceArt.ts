@@ -1,8 +1,9 @@
 /**
- * faceArt — the look of a stone with a face (faceStone.ts), code-drawn and gray: the toy's look, until its paint. The face is on the
+ * faceArt — the look of a stone with a face (faceStone.ts): its paint is askStone.ts's; code-drawn and gray, the toy's look, only till the picture is in. The face is on the
  * FRONT of the stone, under his feet, never on top. A shut eye is a line; an open one is a round hole with light in it: told apart by
  * shape, in gray, with the sound off. Flat fills only, nothing allocated a frame.
  */
+import { askGate, askLine, askPuff, askStone, loadAsks } from './askStone.ts';
 import { FACE, type FaceLook } from './faceStone.ts';
 
 const INK = '#26262b', EDGE = '#5b5b63', BODY = '#9a9aa2', TOP = '#c9c9cf', RAISED = '#b4b4bc', LIGHT = '#fffbe8';
@@ -50,6 +51,7 @@ function eye(ctx: CanvasRenderingContext2D, x: number, y: number, open: number, 
 export function drawFaceStone(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, foot: number, look: FaceLook, at: { x: number; y: number }) {
   const h = Math.max(FACE.h, foot - y), mid = x + w / 2, P = FACE_PARTS, s = look.swell;
   const ax = at.x - mid, ay = at.y - (y + P.eyeY), far = Math.max(1, Math.hypot(ax, ay)), gx = ax / far, gy = ay / far;
+  if (askStone(ctx, x, y, w, h, look, gx, gy)) return;
   ctx.fillStyle = EDGE;
   ctx.fillRect(x, y, w, h);
   ctx.fillStyle = BODY;
@@ -91,7 +93,7 @@ export function drawFaceStone(ctx: CanvasRenderingContext2D, x: number, y: numbe
 /** a gate with a face on its foot: it hangs from `top` (what is over it) down to `foot`; `sags`: seconds it has been coming down, it shivers */
 export function drawGate(ctx: CanvasRenderingContext2D, x: number, top: number, w: number, foot: number, look: FaceLook, at: { x: number; y: number }, sags: number) {
   const h = foot - top, dx = sags > 0 ? Math.sin(sags * 60) * 1.2 : 0, mid = x + w / 2 + dx, ey = foot - 15;
-  if (h <= 0) return;
+  if (h <= 0 || askGate(ctx, x + dx, top, w, foot, look, at)) return;
   ctx.fillStyle = EDGE; ctx.fillRect(x + dx, top, w, h);
   ctx.fillStyle = BODY; ctx.fillRect(x + dx + 3, top, w - 6, h - 3);
   ctx.fillStyle = EDGE;
@@ -112,7 +114,7 @@ export function drawGate(ctx: CanvasRenderingContext2D, x: number, top: number, 
 const LINE_W = 7;
 /** the carved groove between two stones, and the light that has run `light` of the way along it */
 export function drawGroove(ctx: CanvasRenderingContext2D, pts: ReadonlyArray<{ x: number; y: number }>, light: number) {
-  if (pts.length < 2) return;
+  if (pts.length < 2 || askLine(ctx, pts, light)) return;
   ctx.lineJoin = 'round';
   ctx.strokeStyle = INK;
   ctx.lineWidth = LINE_W + 4;
@@ -152,9 +154,8 @@ export function drawOwnGroove(ctx: CanvasRenderingContext2D, x: number, y: numbe
   for (const d of [-1, 1]) {
     const side = mid + d * (w / 2 - m);
     OWN[0].x = mid; OWN[0].y = foot; OWN[1].x = side; OWN[1].y = foot; OWN[2].x = side; OWN[2].y = top; OWN[3].x = mid; OWN[3].y = top;
-    ctx.strokeStyle = INK;
-    ctx.lineWidth = 5;
-    trace(ctx, OWN, 1);
+    // (its stone has no ruled line round its face: only the light is drawn)
+    if (!loadAsks()) { ctx.strokeStyle = INK; ctx.lineWidth = 5; trace(ctx, OWN, 1); }
     if (light <= 0) continue;
     ctx.strokeStyle = LIGHT;
     ctx.lineWidth = 5;
@@ -195,6 +196,7 @@ export function drawDust(ctx: CanvasRenderingContext2D, x: number, w: number, fl
   for (let i = 0; i < 8; i++) {
     const u = (t * 1.6 + i * 0.37) % 1, d = i % 2 ? 1 : -1;
     ctx.globalAlpha = was * 0.75 * (1 - u);
+    if (askPuff(ctx, x + w / 2 + d * (w / 2 + 2 + 22 * u + (i % 3) * 4), floor - 4 - 20 * u, 6 + 9 * u)) continue;
     ctx.beginPath();
     ctx.arc(x + w / 2 + d * (w / 2 + 2 + 22 * u + (i % 3) * 4), floor - 4 - 20 * u, 5 + 8 * u, 0, Math.PI * 2);
     ctx.fill();
