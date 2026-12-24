@@ -7,8 +7,8 @@ import type { Pad } from './realPlay.ts';
 export interface MonarchHand {
   /** he lets go at this feather (1 to 3); 0: never */
   at: number;
-  /** his thumb is so late, every time (s) */
-  late: number;
+  /** his thumb is so late, every time (s); `wobble`: more or less by so much, by these dice */
+  late: number; wobble?: number; seed?: number;
   /** he keeps them shut so long (s): 2.2 sees her, 0.8 blinks and guesses */
   shut: number;
   /** he runs at the notes while she comes; or stands */
@@ -24,13 +24,13 @@ export function monarchToy(setting: 'normal' | 'easy' = 'normal') {
 export function monarchPlay(h: MonarchHand, setting: 'normal' | 'easy' = 'normal', most = 180, watch?: (t: number, m: MonarchPiece['m'], p: { x: number; y: number; grounded: boolean }, pad: Pad) => void) {
   const { sim, q } = monarchToy(setting), m = q.m, p = sim.p, R = q.row, A = R.boughs[0].y;
   let due = -1, want = false, off = 0, press = 0, hold = 0, touchedAsleep = 0;
-  let since = 0;
+  let since = 0, seed = h.seed ?? 1; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, late = () => Math.max(0.08, h.late + (h.wobble ?? 0) * (rnd() + rnd() + rnd() - 1.5) * 1.6);
   const steer = (x: number, near = 10): Pad => (Math.abs(x - p.x) < near ? {} : x > p.x ? { right: true } : { left: true });
   for (let i = 0; i < most * 30 && m.mode !== 'won'; i++) {
     const t = i / 30;
     // what he wants: eyes shut from the feather till he has seen (or blinked), then to her
     const shut = h.at > 0 && m.mode === 'comes' && m.up >= h.at;
-    if (shut !== want) { want = shut; due = t + h.late; }
+    if (shut !== want) { want = shut; due = t + late(); }
     let pad: Pad = { left: false }, thumb = true;
     if (want && t >= due) { thumb = false; off = t; }
     else if (!want && off > 0 && (m.mode === 'settles' || m.mode === 'hangs') && m.off < h.shut + 0) thumb = false;

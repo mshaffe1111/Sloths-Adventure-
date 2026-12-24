@@ -89,7 +89,8 @@ export class MonarchPiece implements StagePiece {
   places(host: PieceHost): boolean {
     const m = this.m, p = host.player;
     if (m.mode === 'carries') {
-      if (this.hurt) return false;
+      // (the heart goes first; and on the last one he goes down where he is: the engine puts nobody back who is being carried)
+      if (this.hurt || p.hp <= 0) return false;
       const u = Math.min(1, m.t / MONARCH.carries), e = u * u * (3 - 2 * u), R = this.row;
       Object.assign(p, { x: this.swung.x + (R.start - this.swung.x) * e, y: this.swung.y + (R.floor - this.swung.y) * e - 120 * Math.sin(Math.PI * u), vx: 0, vy: 0, grounded: true });
       m.x = p.x; m.y = p.y - 88;
@@ -124,7 +125,7 @@ export class MonarchPiece implements StagePiece {
   }
   private hung(c: Ctx, p: PlayerState, t: number, x: number, y: number, u: number) {
     c.save(); c.translate(x, y + 46); c.rotate(Math.PI * u * -this.side); c.translate(0, 46);
-    drawHeroSprite(c, { ...p, x: 0, y: 0, vx: 0, vy: 0, grounded: true, facing: this.side }, t);
+    drawHeroSprite(c, { ...p, x: 0, y: 0, vx: 0, vy: 0, grounded: true, noShadow: true, facing: this.side }, t);
     c.restore();
   }
 
@@ -141,7 +142,7 @@ export class MonarchPiece implements StagePiece {
     c.strokeStyle = '#46464e'; c.lineWidth = 6;
     for (const q of this.row.perches) { c.beginPath(); c.moveTo(q.x - 16, q.y); c.lineTo(q.x - 9, q.y + 9); c.lineTo(q.x + 9, q.y + 9); c.lineTo(q.x + 16, q.y); c.stroke(); }
     if (m.mode === 'carries') { this.her(c, m.x, m.y, { open: 1, flap: host.t * 9, f: -m.side as 1 | -1 }); return; }
-    if (m.mode === 'reads' || m.mode === 'won') { this.upside(c, m.perch!.x, m.perch!.y, { open: 0, flap: 0, reads: true, f: this.side }); return; }
+    if (m.mode === 'reads' || m.mode === 'won') { this.upside(c, m.perch!.x, m.perch!.y, { open: 0, flap: 0, reads: m.mode === 'reads', f: this.side }); return; }
     if (m.mode === 'stands') { const u = Math.min(1, m.t * 4, (MONARCH.stands - m.t) * 4), s = -p.facing; this.her(c, p.x + s * (62 + (1 - u) * 170), p.y - 34 + Math.sin(host.t * 4) * 4, { open: 0.75, flap: host.t * 5, f: -s as 1 | -1 }); return; }
     if ((m.mode === 'breath' || m.mode === 'hangs') && m.perch) this.upside(c, m.perch.x, m.perch.y, { open: m.mode === 'breath' ? Math.max(0, (m.t / m.breath - 0.35) / 0.65) * 0.8 : 0, flap: 0, f: p.x < m.perch.x ? -1 : 1 });
     if (m.mode === 'leaves' && m.perch) { const u = m.t / MONARCH.leaves; this.her(c, m.perch.x + m.side * u * 300, m.perch.y + 60 - u * 30, { open: 1, flap: host.t * 9, f: m.side }); }

@@ -21,10 +21,11 @@ const down = async () => { if (on) return; f.x = w * 0.6; f.y = h * 0.78; dir = 
 const steer = async (d) => { await down(); if (d === dir) return; if (!d) { await up(); await down(); return; } dir = d; for (let i = 0; i < 3; i++) { f.x += d * 18; await send('touchMove'); } }, flick = async () => { await down(); for (let i = 0; i < 3; i++) { f.y -= 24; await send('touchMove'); await wait(12); } await wait(140); f.y += 72; await send('touchMove'); };
 const st = () => page.evaluate(() => { const e = window.__toy.engine(), q = e.pieces.find((k) => k.kind === 'monarch'), m = q.m; return { t: e.gameTime, x: e.player.x, y: e.player.y, g: e.player.grounded, hp: e.player.hp, mode: m.mode, up: m.up, off: m.off, pages: m.pages, at: m.perch, seen: m.seen, floor: m.row.floor, taken: m.count.taken, far: m.count.far, comes: m.count.comes, n: q.log.length }; });
 let k = 0; const shot = async (name) => page.screenshot({ path: path.join(out, `${how}-${set === 'easy' ? 'easy-' : ''}${String(k++).padStart(3, '0')}-${name}.jpg`), type: 'jpeg', quality: 84 });
-let last = '', pic = 0, saw = null; const t0 = Date.now();
+let lives = -1; let last = '', pic = 0, saw = null; const t0 = Date.now();
 await shot('start'); await down();
 for (;;) {
   const s = await st(); if (rest.includes('where') && s.pages >= 2 && Date.now() - pic > 200) { pic = Date.now(); console.log(s.t.toFixed(1), s.mode, Math.round(s.x), Math.round(s.floor - s.y), s.g ? 'stands' : 'air', s.at ? `${s.at.x},${s.floor - s.at.y}` : ''); }
+  { const l = await page.evaluate(() => window.__toy.engine().lives); if (l !== lives) { console.log('lives', l, 'at', s.t.toFixed(1), 'hp', s.hp, 'pages', s.pages); lives = l; } }
   const name = `${s.mode}${s.mode === 'comes' ? s.up : ''}${s.off >= 2.3 ? '-asleep' : s.off >= 0.9 ? '-half' : ''}`;
   if (name !== last) { last = name; await wait(s.mode === 'reads' ? 700 : 60); await shot(name); } else if (strip && Date.now() - pic > 400) { pic = Date.now(); await shot('strip'); }
   if (s.mode === 'won' || s.pages >= num('upto', 99) || Date.now() - t0 > MOST * 1000) { await wait(900); await shot('won'); console.log(how, set, 'feather', FEATHER, s.mode === 'won' ? 'WON' : 'not won', s.t.toFixed(1), 's, pages', s.pages, 'came', s.comes, 'too far', s.far, 'taken', s.taken, 'hp', s.hp); break; }
@@ -37,4 +38,4 @@ for (;;) {
   }
   if (!on && s.mode !== 'reads' && s.mode !== 'carries') await down(); if (dir) await steer(0); await wait(20);
 }
-await wait(1340); await shot('after'); if (bad) process.exitCode = 1; await b.close(); srv.close();
+await wait(1340); await shot('after'); if (last.startsWith('won')) { const ok = await page.waitForSelector('.mt-over', { timeout: 9000 }).then(() => 'yes', () => 'NO'); console.log('THE LEVEL ENDS:', ok); await shot('over'); } if (bad) process.exitCode = 1; await b.close(); srv.close();

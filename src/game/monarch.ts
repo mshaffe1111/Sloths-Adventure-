@@ -17,7 +17,7 @@ export const MONARCH = {
   /** her one breath, from his eyes open to her being off (s) */
   breath: { normal: 2, easy: 2.5 },
   /** never nearer to him than this does she hang herself up (px): he has to come to her */
-  room: 90,
+  room: 90, /** and let go at the last feather, never further off than this: he gets there in one breath */ reach: 480,
   /** he is beside her: so near across, his feet so far under her bough (px) */
   beside: { across: 84, under: [36, 200] }, /** where he hangs, from her (px) */ apart: 66,
   /** her times (s): to her perch, off it, gone before she comes again; the first time, behind him; a page; he is carried */
@@ -28,7 +28,7 @@ export const MONARCH = {
   pages: { normal: 3, easy: 2 },
   /** HELP: so often running without a page, and her breath is that much longer till the next, and she stays away that much longer first: time to go up (s); at the third page fireflies show the way up
    *  after so many */
-  help: { after: 3, more: 0.6, gone: 2.4, shows: 2 },
+  help: { after: 3, more: 0.6, gone: 2.4, shows: 2, /** and she comes that much slower: a slow thumb has time too */ pace: 0.7 },
 } as const;
 /** what she reads: the nine pages (w8-journey.md, ruled 12-24, 4:20 PM); round one has the first three */
 export const PAGES = ['She held the light for him. He thought it was the sun.', 'He asked a tapir to move over. In its own dream.', 'They threw him. He said thank you each time.'] as const;
@@ -96,7 +96,7 @@ export class Monarch {
         break;
       case 'comes': {
         if (this.half) { this.perch = this.take(him); this.from = { x: this.x, y: this.y }; this.seen = false; this.go('settles'); break; }
-        const d = this.near(him), k = Math.min(1, (MONARCH.pace * dt) / Math.max(1, d));
+        const d = this.near(him), k = Math.min(1, (MONARCH.pace * (this.misses >= MONARCH.help.after ? MONARCH.help.pace : 1) * dt) / Math.max(1, d));
         this.x += (him.x - this.x) * k; this.y += (him.y - 45 - this.y) * k;
         const n = MONARCH.feathers.filter((f) => this.near(him) < f).length;
         if (n > this.up) { this.up = n; out.push('feather'); }
@@ -141,10 +141,9 @@ export class Monarch {
   /** the perch she takes: nearest to where she is, on the bough over his head (the third page: the upper one), never so near that he need not move */
   take(him: Him): Perch {
     const over = (q: Perch) => him.y - q.y > 100, row = this.high ? 1 : Math.min(...this.row.perches.filter(over).map((q) => q.row)), all = this.row.perches.filter((q) => q.row === row && Math.abs(q.x - him.x) >= MONARCH.room);
-    // (up there, let go at the last feather: never over a gap from him)
-    const on = this.high && this.up === 3 ? this.row.boughs.find((b) => b.row === 0 && him.x >= b.x0 - 20 && him.x <= b.x1 + 20) : undefined, same = on ? all.filter((q) => q.x > on.x0 && q.x < on.x1) : [];
-    if (same.length) return same.reduce((a, b) => (Math.abs(b.x - this.x) < Math.abs(a.x - this.x) ? b : a));
-    const side = all.filter((q) => Math.sign(q.x - him.x) === Math.sign(this.x - him.x)), from = side.length ? side : all;
+    // (let go at the last feather there is always one he can get to: never across a gap of the lower bough from him)
+    const on = this.high ? this.row.boughs.find((b) => b.row === 0 && him.x >= b.x0 - 20 && him.x <= b.x1 + 20) : undefined, near = this.up < 3 ? [] : all.filter((q) => Math.abs(q.x - him.x) <= MONARCH.reach && (!on || (q.x > on.x0 && q.x < on.x1))), some = near.length ? near : all;
+    const side = some.filter((q) => Math.sign(q.x - him.x) === Math.sign(this.x - him.x)), from = side.length ? side : some;
     return from.reduce((a, b) => (Math.abs(b.x - this.x) < Math.abs(a.x - this.x) ? b : a));
   }
   /** he has hopped up beside her */
