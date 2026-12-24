@@ -6,7 +6,7 @@
  * From the start, every flag and the door, every place he can stand on is tried with a few plain moves (run, one flick, two, stand still, up, down; both ways), and so is every new place
  * he comes to. A place is FREE when some chain of moves leads from it to a flag, the door, or a fall that puts him back at a flag. Before each move the pieces and tiles go back to where a
  * respawn puts them. What is left is attacked with long wild runs (every control, nothing put back, so that gates open and things he pushes stay pushed); only a place that holds out is named.
- * WHAT IT DOES NOT KNOW: it cannot hurt him, solves no room on purpose, and meets each moving piece at a moment of its own choosing. So what it names is a SUSPICION until somebody has stood in it
+ * WHAT IT DOES NOT KNOW: bites and thorns cost him nothing, it solves no room on purpose, and meets each moving piece at a moment of its own choosing. So what it names is a SUSPICION until somebody has stood in it
  * on the page, and a level it finds nothing in was searched only as far as it says (places, tries).
  */
 import fs from 'node:fs';
@@ -49,10 +49,16 @@ export function stuckIn(id: string, setting: Setting, secs = 60, layout = 1): St
   // (he stands there FIRST: a piece may put itself back by where he is, 7-8's friend and his lift by his height; the other way round a hole stood open that never is)
   const back = (x: number, y: number) => { sim.stand(x, y); respawnPieces(e.pieces, e.pieceHost); e.crumbledWhole(); sim.stand(x, y); };
   let tries = 0;
+  // (what bites him costs nothing here, but water and mist do what they do in the game: they put him back at a flag. RealPlay's own safety would leave him standing on the river's bed)
+  sim.safe = false;
+  /** one frame; true when he was put back at a flag, or lost a life */
+  const step = (pad: Pad): boolean => { const { x, y } = sim.p; sim.p.hp = sim.p.maxHp; sim.frame(pad); return sim.died || Math.abs(sim.p.x - x) > 130 || Math.abs(sim.p.y - y) > 130; };
   const todo: string[] = [];
   const st = stage as unknown as { spawnX: number; spawnY: number; exitTotemX: number; exitTotemY?: number; checkpoints?: Array<{ x: number; y: number }> };
   if (st.exitTotemY !== undefined) door = [st.exitTotemX, st.exitTotemY];
-  const starts: Array<[number, number]> = [[sim.p.x, sim.p.y], ...(st.checkpoints ?? []).map((c): [number, number] => [c.x, c.y]), ...(st.exitTotemY !== undefined ? [[st.exitTotemX, st.exitTotemY] as [number, number]] : [])];
+  // (the level never ends in here: once it had, he no longer swam, and World 6 was full of traps that are none)
+  st.exitTotemX = 0; (e as unknown as { reachExit(): void }).reachExit = () => {};
+  const starts: Array<[number, number]> = [[sim.p.x, sim.p.y], ...(st.checkpoints ?? []).map((c): [number, number] => [c.x, c.y]), ...(st.exitTotemY !== undefined ? [door] : [])];
   for (const [x, y] of starts) { back(x, y); for (let f = 0; f < 60 && !(f > 1 && sim.p.grounded); f++) sim.frame(); if (!sim.p.grounded || sim.died) continue; goals.push([sim.p.x, sim.p.y]); const k = key(sim.p.x, sim.p.y); add(k, todo); }
 
   /** the plain moves: the way, the flicks (frames), up or down held, and how long */
@@ -66,9 +72,9 @@ export function stuckIn(id: string, setting: Setting, secs = 60, layout = 1): St
       for (let f = 0; f < 150; f++) {
         // (on a stem: up it to its end, then off it the way he was going, or on up)
         const p = sim.p, hangs = p.climbing || p.isVineSwinging || p.hanging;
-        if (hangs) { high++; sim.frame(high < 45 ? { up: true } : { ...pad, jump: true, press: high === 45 }); if (high > 48) high = 0; }
-        else sim.frame({ ...pad, jump: flicks.length > 0, press: flicks.includes(f) });
-        if (sim.died) { link(last, FREE); break; }
+        const put = step(hangs ? (++high < 45 ? { up: true } : { ...pad, jump: true, press: high === 45 }) : { ...pad, jump: flicks.length > 0, press: flicks.includes(f) });
+        if (high > 48) high = 0;
+        if (put) { link(last, FREE); break; }
         if (f < 2) continue;
         const n = place();
         if (n && n !== last) { add(n, todo); link(last, n); last = n; }
@@ -93,8 +99,7 @@ export function stuckIn(id: string, setting: Setting, secs = 60, layout = 1): St
       const go: Pad = r() < 0.12 ? {} : dir < 0 ? { left: true } : { right: true }, long = 8 + Math.floor(r() * 45), u = r(), flicks = u < 0.3 ? [] : u < 0.45 ? [0] : [0, 6 + Math.floor(r() * 12)], w = r();
       const more: Pad = w < 0.18 ? { up: true } : w < 0.26 ? { down: true } : w < 0.32 ? { hold: true } : {}, hit = r() < 0.1;
       for (let i = 0; i < long; i++, f++) {
-        sim.frame({ ...go, ...more, jump: flicks.length > 0, press: flicks.includes(i), ...(hit && i === 3 ? { punch: true } : {}) });
-        if (sim.died) { link(last, FREE); return true; }
+        if (step({ ...go, ...more, jump: flicks.length > 0, press: flicks.includes(i), ...(hit && i === 3 ? { punch: true } : {}) })) { link(last, FREE); return true; }
         const n = place();
         if (n && n !== last) { add(n, todo); link(last, n); last = n; if (ok.has(n) || to.get(n)?.has(FREE)) return true; }
       }
@@ -127,6 +132,7 @@ export function stuckIn(id: string, setting: Setting, secs = 60, layout = 1): St
     for (const a of group.flatMap((k) => (from.get(k) ?? []).filter((q) => ok.has(q)))) { const [x, y] = at.get(a)!.map(Math.round); if (!ways.some(([u, v]) => Math.abs(u - x) < 200 && Math.abs(v - y) < 200)) ways.push([x, y]); }
     suspects.push({ x0: Math.round(Math.min(...xs)), x1: Math.round(Math.max(...xs)), y0: Math.round(Math.min(...ys)), y1: Math.round(Math.max(...ys)), places: group.length, from: ways, wild: group.reduce((n, k) => n + (count.get(k) ?? 0), 0) });
   }
+  if ((e as unknown as { exitTotemReached: boolean }).exitTotemReached || (e as unknown as { isGameOver: boolean }).isGameOver) throw new Error(`${id} ${setting}: the level ended during the search, what it says is worth nothing`);
   return { id, setting, places: at.size, tries, secs: Math.round(spent()), whole: !todo.length, suspects: suspects.sort((a, b) => b.places - a.places) };
 }
 
