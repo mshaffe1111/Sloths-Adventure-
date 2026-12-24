@@ -1,0 +1,45 @@
+/**
+ * cradle — THE BABIES' NEST ON ITS LIANA, AND HE ROCKS IT (8-8's crown; ENG-W6LIGHTS, 12-24; nightTree.ts holds one, nightTreeArt.ts draws it). It hangs in the gap of a storey; he shoves it as he passes, by his
+ * ordinary run or hop, and it swings, and dies down. Whoever hunts on that storey looks at it: left, right, left, slower. Rocked long enough she sits, yawns, and rolls over by herself. All level long noise
+ * wakes them; this one thing is soft. It never shakes, nothing falls, nobody in it wakes; rocked too hard, one of them says "Again!".
+ * Pure: angles, seconds, px.
+ */
+export const NEST = {
+  /** the liana: from so high over the bough, so long: the nest's middle; half as wide, half as high as this (px) */
+  over: 372, long: 270, wide: 40, tall: 24,
+  /** one swing there and back (s); it dies down to a third in so long (s); no further than so (rad) */
+  beat: 1.9, dies: 1.45, most: 0.5,
+  /** his shove as he passes: the least, and by his speed (rad/s at 285 px/s); not again for so long (s) */
+  least: 0.85, shove: 1.75, again: 0.45,
+  /** it rocks while its swing is wider than this (rad); she sees it from so far (px) */
+  rocks: 0.075, sees: 235,
+  /** she has looked so long (s): over she goes; what she has looked wears off at half that pace when it hangs still; lulled she lies so much longer (s) */
+  lulls: { normal: 3.3, easy: 2.2 }, longer: 3, /** her yawn before it (s) */ yawns: 0.8,
+  /** shoved so often in quick succession (one is forgotten after `cools` s): "Again!", so long to be read (s) */
+  wild: 1.7, cools: 1.6, says: 1.3,
+} as const;
+export interface NestRow { /** its middle, and the storey it hangs at */ x: number; up: number }
+export class Cradle {
+  th = 0; om = 0; private rest = 0; private hot = 0; /** "Again!": left to be read (s) */ says = 0; /** who says it */ who = 3; /** shoves so far */ shoves = 0;
+  constructor(/** the liana's upper end */ readonly x: number, readonly y: number) {}
+  get at(): { x: number; y: number } { return { x: this.x + Math.sin(this.th) * NEST.long, y: this.y + Math.cos(this.th) * NEST.long }; }
+  /** how wide it swings now (rad): what it would reach from here */
+  get swing(): number { return Math.hypot(this.th, this.om / (2 * Math.PI / NEST.beat)); }
+  /** a step; `him` his feet, or null. True: he has just shoved it */
+  step(dt: number, him: { x: number; y: number; vx: number; vy: number } | null): boolean {
+    const w = 2 * Math.PI / NEST.beat;
+    this.om += (-w * w * this.th - (2 / NEST.dies) * this.om) * dt; this.th += this.om * dt;
+    if (Math.abs(this.th) > NEST.most) { this.th = Math.sign(this.th) * NEST.most; this.om *= 0.4; }
+    if (this.swing < 0.008) this.th = this.om = 0;
+    this.rest = Math.max(0, this.rest - dt); this.says = Math.max(0, this.says - dt); this.hot = Math.max(0, this.hot - dt / NEST.cools);
+    if (!him || this.rest > 0 || Math.hypot(him.vx, him.vy) < 40) return false;
+    const n = this.at;
+    if (Math.abs(him.x - n.x) > NEST.wide + 24 || him.y - 89 > n.y + NEST.tall || him.y < n.y - NEST.tall) return false;
+    // (the way he runs; hopping straight up at it, away from him)
+    const d = Math.abs(him.vx) > 40 ? Math.sign(him.vx) : Math.sign(n.x - him.x) || 1;
+    if (d * this.om > w * 0.4) return false; // (it goes that way already, quicker than a shove)
+    this.om = d * Math.max(NEST.least, NEST.shove * Math.min(1, Math.abs(him.vx) / 285)); this.rest = NEST.again; this.shoves++;
+    if (++this.hot > NEST.wild && !this.says) { this.hot = 0; this.says = NEST.says; this.who = (this.who * 3 + 1) % 7; }
+    return true;
+  }
+}

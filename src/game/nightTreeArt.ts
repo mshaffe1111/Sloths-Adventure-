@@ -3,6 +3,7 @@
  * two sides thick with bark, a hollow in them at the ends of the boughs; the boughs the lightest thing after the animals, so a child sees what to bump. A hollow says what it is from afar: dark and
  * empty, a pillow in it; two eyes, somebody is coming; or somebody asleep under a leaf, and it is shut.
  */
+import { NEST } from './cradle.ts';
 import { BEASTS, boughY, HIS, topOf, TREE, type Beast, type Hollow, type NightTree } from './nightTree.ts';
 
 const G = { night: '#23252f', star: '#6d7080', moon: '#8d90a0', leaf: '#2d303c', leaf2: '#343846', inside: '#31333f', grain: '#3a3c49', bark: '#555866', bark2: '#626574', barkDark: '#434552', hole: '#14151b', rim: '#7d8090',
@@ -38,6 +39,8 @@ function eyes(c: C, x: number, y: number, gap: number, r: number, open: number, 
 /** one of them, its feet at (0, 0), going right. `leg` its step, `k` how it feels */
 function beast(c: C, b: Beast, t: number, set: 'normal' | 'easy') {
   const f = FUR[b.kind], over = b.mode === 'over', walk = Math.sin(t * (b.climb ? 26 : 6 + b.quick * 3 + b.times * 3)) * (b.climb ? 1.4 : b.up >= 0 && b.mode === 'stroll' && b.yawn < 0 && b.sits <= 0 ? 1 : 0), cross = b.hits > 0 || b.times > 0 || (b.start >= 0 && !over), yawn = b.yawn >= 0 ? Math.sin(Math.PI * Math.min(1, b.yawn / 0.8)) : 0;
+  // (she looks at the nest: her head goes with it, and her lids come down)
+  const seen = b.look > 0 && !over ? Math.min(1, b.look / NEST.lulls[set]) : 0, look = seen ? b.gaze * b.d : 1, lids = seen ? 1 - 0.8 * seen * seen : 1;
   c.save(); c.translate(b.x, b.y);
   if (over) {
     // (on its back: rolling as it goes, else rocking; near the end its legs are going)
@@ -49,7 +52,9 @@ function beast(c: C, b: Beast, t: number, set: 'normal' | 'easy') {
     for (const [i, x] of [-18, -8, 9, 18].entries()) { const a = swing * (i % 2 ? 1 : -1); line(c, [[x, -10], [x + Math.sin(a) * 16, -25 - Math.cos(a) * 3]], 7, f.dark); }
     oval(c, 35, 1, 15, 13, f.pale);
     // (its eyes go round)
-    for (const s of [-1, 1]) { const X = 35 + s * 6; oval(c, X, 0, 5.4, 5.4, G.edge); oval(c, X, 0, 4.2, 4.2, G.eye); oval(c, X + Math.cos(t * 9 + s) * 1.9, Math.sin(t * 9 + s) * 1.9, 1.8, 1.8, G.edge); }
+    const dozes = b.dozes && !late;
+    if (dozes) { for (const s of [-1, 1]) line(c, [[35 + s * 6 - 4, 0], [35 + s * 6, 3], [35 + s * 6 + 4, 0]], 2.4, G.edge); for (const k of [0, 0.5]) zed(c, 40, -16, 6, (t * 0.4 + k) % 1); }
+    else for (const s of [-1, 1]) { const X = 35 + s * 6; oval(c, X, 0, 5.4, 5.4, G.edge); oval(c, X, 0, 4.2, 4.2, G.eye); oval(c, X + Math.cos(t * 9 + s) * 1.9, Math.sin(t * 9 + s) * 1.9, 1.8, 1.8, G.edge); }
     if (b.kind === 'harpy') line(c, [[46, -1], [55, 3], [46, 6]], 4, f.dark);
     c.restore(); return;
   }
@@ -57,6 +62,7 @@ function beast(c: C, b: Beast, t: number, set: 'normal' | 'easy') {
   if (b.climb) { const e = -b.d; c.translate(e * 14, 0); c.scale(e, 1); c.rotate(-Math.PI / 2); c.translate(36, 0); }
   else { c.scale(b.d, 1); if (b.again >= 0) c.translate(Math.sin(b.again * 60) * 3, 0); }
   // (and sits there, getting her breath)
+  if (seen) c.scale(1 + 0.05 * seen, 1 - 0.14 * seen);
   if (b.sits > 0 && b.up >= 0) c.scale(1 + Math.sin(t * 11) * 0.03, 0.86 + Math.sin(t * 11) * 0.05);
   if (b.kind === 'harpy') {
     const air = b.hop >= 0 || b.up < 0, w = air ? Math.sin(t * 24) * 20 : 0;
@@ -65,7 +71,7 @@ function beast(c: C, b: Beast, t: number, set: 'normal' | 'easy') {
     oval(c, 0, -30, 21, 21, f.body); oval(c, 7, -28, 13, 16, f.pale);
     c.fillStyle = f.dark; c.beginPath(); c.moveTo(-2, -38); c.quadraticCurveTo(-34, -44 - w, -40, -22 - w * 1.5); c.quadraticCurveTo(-20, -14, -2, -22); c.fill();
     oval(c, 9, -58, 16, 14, f.pale); for (const a of [-0.9, -0.3, 0.3]) line(c, [[2 + a * 8, -68], [-4 + a * 18 - (cross ? 5 : 0), -83 + (cross ? 5 : 0)]], 5, f.dark);
-    eyes(c, 13, -60, 13, 4.6, (b.drowsy ? 0.42 : 1) * (1 - yawn), 1, cross); c.fillStyle = f.dark; c.beginPath(); c.moveTo(20, -58); c.lineTo(32, -52 + yawn * 3); c.lineTo(20, -50); c.fill(); if (yawn) oval(c, 22, -47, 6 * yawn, 7 * yawn, G.edge);
+    eyes(c, 13, -60, 13, 4.6, (b.drowsy ? 0.42 : 1) * (1 - yawn) * lids, look, cross); c.fillStyle = f.dark; c.beginPath(); c.moveTo(20, -58); c.lineTo(32, -52 + yawn * 3); c.lineTo(20, -50); c.fill(); if (yawn) oval(c, 22, -47, 6 * yawn, 7 * yawn, G.edge);
     c.restore(); return;
   }
   const cat = b.kind === 'ocelot', len = cat ? 27 : 32, h = cat ? 34 : 27;
@@ -75,10 +81,10 @@ function beast(c: C, b: Beast, t: number, set: 'normal' | 'easy') {
   if (cat) for (const [x, y] of [[-17, -4], [-8, 3], [-3, -7], [6, 1], [12, -7], [-20, 4]]) { oval(c, x, -h + y, 4.4, 3.2, f.dark); oval(c, x, -h + y, 1.8, 1.2, f.body); }
   // (at an edge she puts her head down and looks where she will go)
   const down = b.peek > 0 ? Math.min(1, (TREE.peeks - b.peek) * 6) : 0;
-  const hx = len + 6 + down * 6, hy = -h - (cat ? 14 : 8) - yawn * 5 + down * 26, r = cat ? 17 : 15;
+  const hx = len + 6 + down * 6 + (seen ? look * 11 : 0), hy = -h - (cat ? 14 : 8) - yawn * 5 + down * 26 + (seen ? 9 * seen * seen - 5 * Math.abs(look) - 4 : 0), r = cat ? 17 : 15;
   for (const s of [-1, 1]) { const flat = cross ? 0.45 : 1; c.fillStyle = f.dark; c.beginPath(); if (cat) { c.moveTo(hx + s * 14, hy - 6); c.lineTo(hx + s * (cross ? 21 : 13), hy - 12 - 14 * flat); c.lineTo(hx + s * 3, hy - 13); } else c.ellipse(hx + s * 10, hy - 11 * flat - 1, 5.5, 5.5 * flat + 1, 0, 0, TAU); c.fill(); }
   oval(c, hx, hy, r, r * 0.88, f.pale); if (cat) for (const q of [-4, 0, 4]) line(c, [[hx + q, hy - 14], [hx + q * 1.2, hy - 9]], 2, f.dark); else oval(c, hx, hy - 9, 11, 4, f.body);
-  eyes(c, hx + 2, hy - 1, 13, 4.8, (b.drowsy ? 0.42 : 1) * (1 - yawn), 1, cross);
+  eyes(c, hx + 2, hy - 1, 13, 4.8, (b.drowsy ? 0.42 : 1) * (1 - yawn) * lids, look, cross);
   oval(c, hx + 4, hy + 6, 3.4, 2.4, G.edge); if (yawn > 0.1) oval(c, hx + 4, hy + 10, 6 * yawn, 7 * yawn, G.edge); else if (cross) line(c, [[hx - 1, hy + 12], [hx + 4, hy + 10], [hx + 9, hy + 12]], 2, G.edge);
   // (the first of two bumps is in its head: a star goes round it)
   if (b.hits) for (const k of [0, 1]) { const a = t * 6 + k * Math.PI; oval(c, hx + Math.cos(a) * 20, hy - 22 + Math.sin(a) * 5, 3.2, 3.2, G.cream); }
@@ -176,8 +182,32 @@ export function drawNightTree(c: C, t: NightTree, v: { x: number; y: number; w: 
   // (she looks over an edge: crumbs of bark run down to where she will land)
   for (const b of t.beasts) if (b.mode === 'stroll' && b.peek > 0) { const to = t.below(b), x = b.x + b.d * 24; c.fillStyle = G.cream; for (let k = 0; k < 7; k++) { const u = ((TREE.peeks - b.peek) * 2.2 + k * 0.143) % 1; if (u < (TREE.peeks - b.peek) * 2.2) c.fillRect(x + ((k * 7) % 17) - 8, b.y + 6 + (to - b.y - 10) * u * u, 4, 4); } c.globalAlpha = 0.5; oval(c, x, to - 1, 26, 4, G.cream); c.globalAlpha = 1; }
   for (const b of t.beasts) if (b.mode === 'stroll' || b.mode === 'over') { const y = b.y; if (b.up > 0) b.y = y - boughLift(t, b.up, b.x); beast(c, b, time, t.set); b.y = y; }
+  if (t.nest) cradle(c, t, time);
   // (snores)
   for (const [i, h] of t.hollows.entries()) if (h.full !== null) for (const k of [0, 0.5]) zed(c, h.x + h.end * 20, h.y - 62, 6, (time * 0.36 + i * 0.37 + k) % 1);
+}
+/** THE NEST on its liana, seven in it, asleep: their heads loll over the rim with it, left, right, each a breath after the one before */
+function cradle(c: C, t: NightTree, time: number) {
+  const n = t.nest!, at = n.at, a = n.th;
+  line(c, [[n.x - Math.sin(a) * 200, n.y - Math.cos(a) * 200], [at.x - Math.sin(a) * 26, at.y - Math.cos(a) * 34]], 6, '#7f8a86');
+  c.save(); c.translate(at.x, at.y); c.rotate(-a);
+  for (const s of [-1, 1]) line(c, [[0, -36], [s * NEST.wide * 0.94, -2]], 4, '#7f8a86');
+  // (the far row of four, then the near three, then the rim over them)
+  const roll = (k: number) => Math.max(-1, Math.min(1, n.th * 3.4 - n.om * 0.09 * (1 + k * 0.25))), breath = (k: number) => Math.sin(time * 1.7 + k) * 0.8;
+  const head = (k: number, x: number, y: number, r: number) => {
+    const says = n.says > 0 && n.who === k, q = roll(k), X = x + q * 11, Y = y - (says ? 9 : 0) + Math.abs(q) * 3 + breath(k);
+    for (const s of [-1, 1]) oval(c, X + s * r * 0.92, Y - r * 0.35, r * 0.34, r * 0.4, k % 2 ? '#6d5a49' : '#7a6653');
+    oval(c, X, Y, r, r * 0.92, k % 2 ? '#a08a72' : '#b39c82'); oval(c, X + q * r * 0.34, Y + r * 0.16, r * 0.7, r * 0.6, '#efe2cb');
+    for (const s of [-1, 1]) { const ex = X + q * r * 0.4 + s * r * 0.34, ey = Y + r * 0.02; if (says) { oval(c, ex, ey, r * 0.24, r * 0.27, G.edge); oval(c, ex + 0.8, ey - 1, r * 0.09, r * 0.09, G.cream); } else line(c, [[ex - r * 0.2, ey], [ex, ey + r * 0.14], [ex + r * 0.2, ey]], 1.9, G.edge); }
+    if (says) oval(c, X + q * r * 0.4, Y + r * 0.45, r * 0.2, r * 0.24, G.edge);
+  };
+  [-27, -9, 9, 27].forEach((x, k) => head(k, x, -13, 11.5));
+  [-19, 0, 19].forEach((x, k) => head(k + 4, x, -3, 12));
+  c.fillStyle = '#8d7a5f'; c.beginPath(); c.moveTo(-NEST.wide - 4, 2); c.quadraticCurveTo(-NEST.wide + 4, NEST.tall + 7, 0, NEST.tall + 8); c.quadraticCurveTo(NEST.wide - 4, NEST.tall + 7, NEST.wide + 4, 2); c.quadraticCurveTo(0, 13, -NEST.wide - 4, 2); c.closePath(); c.fill();
+  for (const [x0, y0, x1, y1] of [[-36, 8, -8, 24], [-24, 11, 14, 27], [-4, 12, 30, 19], [-40, 3, -20, 19], [16, 10, 38, 6], [-14, 26, 20, 25]]) line(c, [[x0, y0], [(x0 + x1) / 2, (y0 + y1) / 2 + 3], [x1, y1]], 2.4, '#6b5a43');
+  line(c, [[-NEST.wide - 4, 2], [0, 10], [NEST.wide + 4, 2]], 5, '#a8926f');
+  c.restore();
+  if (n.says > 0) { const u = Math.min(1, (NEST.says - n.says) * 8, n.says * 5), x = at.x, y = at.y - 74; c.save(); c.translate(x, y); c.scale(u, u); c.fillStyle = '#fffbe8'; c.beginPath(); c.roundRect(-40, -17, 80, 34, 12); c.fill(); c.beginPath(); c.moveTo(-6, 15); c.lineTo(8, 15); c.lineTo(0, 28); c.fill(); c.fillStyle = G.edge; c.font = "700 20px 'Outfit', sans-serif"; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('Again!', 0, 1); c.restore(); }
 }
 /** over him: a hollow he has just gone in at, or is about to come out of, closes dark over him */
 export function drawTreeFront(c: C, t: NightTree, _time: number) {

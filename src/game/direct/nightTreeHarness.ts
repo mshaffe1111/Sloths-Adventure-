@@ -9,7 +9,7 @@ import type { NightTreeRow } from '../nightTree.ts';
 
 export const NIGHT_TREE_TOY = '8-88';
 export const NIGHT_TREE_WORDS = { name: 'They Should Be in Bed', description: 'One tree, one screen, and nobody sleeps.' } as const;
-export type TreeToy = 'two' | 'three' | 'all' | 'first' | 'light3' | 'light7' | 'quiet' | 'w88';
+export type TreeToy = 'two' | 'three' | 'all' | 'first' | 'light3' | 'light7' | 'quiet' | 'nest' | 'w88';
 const F = 1200, X = 700, W = 560;
 const boughs = [{ up: 1, x0: 0, x1: 290 }, { up: 1, x0: 410, x1: W }, { up: 2, x0: 0, x1: 150 }, { up: 2, x0: 270, x1: W }, { up: 3, x0: 0, x1: 225 }, { up: 3, x0: 335, x1: W }], log = { x: 180, w: 84, over: 96 };
 const ends = (...h: Array<[number, -1 | 1]>) => h.map(([up, end]) => ({ up, end }));
@@ -27,6 +27,8 @@ export const TREES: Readonly<Record<Exclude<TreeToy, 'w88'>, NightTreeRow>> = {
   ...ONE,
   first: { x: X, w: SMALL, floor: F, boughs: [{ up: 1, x0: 0, x1: 250 }, { up: 1, x0: 370, x1: SMALL }, { up: 2, x0: 0, x1: 150 }, { up: 2, x0: 270, x1: SMALL }], log: { x: 130, w: 84, over: 96, bumps: 1 }, hollows: ends([2, -1], [2, 1], [0, 1]), every: 9, about: 2,
     beasts: [{ kind: 'tayra', hollow: 0 }, { kind: 'ocelot', hollow: 1 }], next: { ...ONE.all, x: BIG } },
+  // (the cradle alone: one hunter, and the nest in the gap she walks beside)
+  nest: { x: X, w: SMALL, floor: F, boughs: [{ up: 1, x0: 0, x1: 250 }, { up: 1, x0: 370, x1: SMALL }, { up: 2, x0: 0, x1: 170 }, { up: 2, x0: 290, x1: SMALL }], hollows: ends([2, 1], [0, 1]), beasts: [{ kind: 'ocelot', hollow: 0 }], nest: { x: 230, up: 2 }, light: true },
   light3: { ...ONE.three, light: true }, light7: { ...ONE.all, light: true }, quiet: QUIET,
 };
 export function nightTreeLayout(what: TreeToy = 'two', tree: NightTreeRow = what === 'w88' ? { ...TREES.first, next: { ...QUIET, x: BIG } } : TREES[what]): DirectLayout {
