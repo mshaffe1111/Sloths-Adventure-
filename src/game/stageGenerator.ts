@@ -324,6 +324,8 @@ export interface GeneratedStage {
   ceilings?: import('./pieces/ceilingPiece.ts').CeilingLaid[];
   /** the plain beams that stop his head (beam.ts; direct/lay.ts Beat.beams; pieces/beamPiece.ts) (ENG-W6LIGHTS) */
   beams?: import('./pieces/beamPiece.ts').BeamLaid[];
+  /** (ENG-W6MUD) oldHouse.ts */
+  houses?: import('./oldHouse.ts').HouseRow[];
   /** the tree of night animals (nightTree.ts; direct/lay.ts Beat.nightTree; pieces/nightTreePiece.ts) (ENG-W6LIGHTS) */
   nightTree?: import('./pieces/nightTreePiece.ts').NightTreeLaid;
   loneChairs?: import('./pieces/chairWallPiece.ts').ChairLaid[];

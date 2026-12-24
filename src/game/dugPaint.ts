@@ -10,7 +10,7 @@ import type { LumpLook } from './dugLumps.ts';
 
 export const HALL_URL = new URL('../assets/w7/hall76.webp', import.meta.url).href;
 export type HallPart = keyof typeof AT;
-export const HALL = new CarvedSheet<HallPart>(HALL_URL, AT as unknown as Record<HallPart, readonly number[]>, 1, ['earth', 'lip', 'side', 'under', 'shut', 'lintel', 'heap0', 'heap1', 'roof0', 'roof1', 'roof2', 'roofCrack', 'roofDown', 'lump_tile', 'lump_hat', 'lump_root']);
+export const HALL = new CarvedSheet<HallPart>(HALL_URL, AT as unknown as Record<HallPart, readonly number[]>, 1, ['earth', 'lip', 'side', 'under', 'shut', 'lintel', 'heap0', 'heap1', 'roof0', 'roof1', 'roof2', 'roofCrack', 'roofDown', 'fallen', 'lump_tile', 'lump_hat', 'lump_root']);
 type G = CanvasRenderingContext2D;
 interface Box { x0: number; y0: number; x1: number; y1: number }
 /** how many px of the game one picture of it covers before it begins again */
@@ -20,26 +20,29 @@ const RUNS = { earth: [2 * BAY.w, 4 * BAY.h], back: [BAY.w, 2 * BAY.h] } as cons
 export function runOn(g: G, n: 'earth' | 'back', x: number, y: number, w: number, h: number, ox: number, oy: number, v: Box) {
   const p = HALL.part(n); if (!p) return;
   const [W, H] = RUNS[n], kx = p.c.width / W, ky = p.c.height / H, x0 = Math.max(x, v.x0), y0 = Math.max(y, v.y0), x1 = Math.min(x + w, v.x1), y1 = Math.min(y + h, v.y1);
-  for (let Y = oy + Math.floor((y0 - oy) / H) * H; Y < y1; Y += H) for (let X = ox + Math.floor((x0 - ox) / W) * W; X < x1; X += W) {
+  // (the soil lies like bricks, each row half a picture on: groundPaint.ts)
+  for (let Y = oy + Math.floor((y0 - oy) / H) * H; Y < y1; Y += H) for (let o = ox + (n === 'earth' && Math.round((Y - oy) / H) % 2 ? W / 2 : 0), X = o + Math.floor((x0 - o) / W) * W; X < x1; X += W) {
     const a = Math.max(x0, X), b = Math.max(y0, Y), c = Math.min(x1, X + W), d = Math.min(y1, Y + H);
     if (c > a && d > b) g.drawImage(p.c, (a - X) * kx, (b - Y) * ky, (c - a) * kx, (d - b) * ky, a, b, c - a, d - b);
   }
 }
 /** the ground beside the hall ends in a ragged edge, as at a cliff: the hall's earth goes on over it and fades into it, so wide (px) */
-export const JOIN = { wide: 96, whole: 0.42, under: 14 } as const;
-const strips: Record<'l' | 'r', { c: HTMLCanvasElement; at: string } | null> = { l: null, r: null };
-/** ... from x (the hall's own edge) outward, y to y + h; laid once for each side, and anew with the earth */
-export function joinOn(g: G, side: 'l' | 'r', x: number, y: number, h: number, ox: number, oy: number, v: Box) {
-  const p = HALL.part('earth'); if (!p || typeof document === 'undefined') return;
-  const [W, H] = RUNS.earth, kx = p.c.width / W, ky = p.c.height / H, w = JOIN.wide, left = side === 'r' ? x : x - w; if (left > v.x1 || left + w < v.x0) return;
-  const at = `${HALL.epoch} ${HALL.dyed}`; let q = strips[side];
+export const JOIN = { wide: 96, whole: 0.42, under: 14, /** beside deep ground, over what the ground's painter set into the soil there (half a statue looked out) */ deep: 200 } as const;
+const strips = new Map<string, { c: HTMLCanvasElement; at: string }>();
+/** ... from x (the hall's own edge) outward, y to y + h; laid once for each side, and anew with the earth. `of` 'back': the old wall behind him, which ends in the open air so */
+export function joinOn(g: G, side: 'l' | 'r', x: number, y: number, h: number, ox: number, oy: number, v: Box, of: 'earth' | 'back' = 'earth', w: number = JOIN.wide) {
+  const p = HALL.part(of); if (!p || typeof document === 'undefined') return;
+  const [W, row] = RUNS[of], H = 2 * row, kx = p.c.width / W, ky = p.c.height / row, left = side === 'r' ? x : x - w; if (left > v.x1 || left + w < v.x0) return;
+  const at = `${HALL.epoch} ${HALL.dyed} ${(((left - ox) % W) + W) % W}`, id = of + side + w; let q = strips.get(id);
   if (!q || q.at !== at) {
-    const c = q?.c ?? document.createElement('canvas'), s = c.getContext('2d'); if (!s) return; c.width = Math.round(w * kx); c.height = p.c.height;
-    const from = ((((left - ox) % W) + W) % W) * kx, first = Math.min(c.width, p.c.width - from);
-    s.drawImage(p.c, from, 0, first, c.height, 0, 0, first, c.height); if (first < c.width) s.drawImage(p.c, 0, 0, c.width - first, c.height, first, 0, c.width - first, c.height);
-    const f = s.createLinearGradient(side === 'r' ? 0 : c.width, 0, side === 'r' ? c.width : 0, 0); f.addColorStop(0, '#000'); f.addColorStop(JOIN.whole, '#000'); f.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    const c = q?.c ?? document.createElement('canvas'), s = c.getContext('2d'); if (!s) return; c.width = Math.round(w * kx); c.height = 2 * p.c.height;
+    for (const k of [0, 1]) {
+      const h = p.c.height, from = ((((left - ox - (of === 'earth' ? (k * W) / 2 : 0)) % W) + W) % W) * kx, first = Math.min(c.width, p.c.width - from);
+      s.drawImage(p.c, from, 0, first, h, 0, k * h, first, h); if (first < c.width) s.drawImage(p.c, 0, 0, c.width - first, h, first, k * h, c.width - first, h);
+    }
+    const f = s.createLinearGradient(side === 'r' ? 0 : c.width, 0, side === 'r' ? c.width : 0, 0); f.addColorStop(0, '#000'); f.addColorStop(of === 'earth' ? JOIN.whole : 0, '#000'); f.addColorStop(1, 'rgba(0, 0, 0, 0)');
     s.globalCompositeOperation = 'destination-in'; s.fillStyle = f; s.fillRect(0, 0, c.width, c.height); s.globalCompositeOperation = 'source-over';
-    strips[side] = q = { c, at };
+    strips.set(id, (q = { c, at }));
   }
   const y0 = Math.max(y, v.y0), y1 = Math.min(y + h, v.y1);
   for (let Y = oy + Math.floor((y0 - oy) / H) * H; Y < y1; Y += H) { const a = Math.max(y0, Y), b = Math.min(y1, Y + H); if (b > a) g.drawImage(q.c, 0, (a - Y) * ky, q.c.width, (b - a) * ky, left, a, w, b - a); }
@@ -48,6 +51,19 @@ export function joinOn(g: G, side: 'l' | 'r', x: number, y: number, h: number, o
 export function over(g: G, n: HallPart, x: number, y: number, w: number, h: number, a = 1) {
   const p = HALL.part(n); if (!p || w <= 0 || h <= 0) return;
   const was = g.globalAlpha; g.globalAlpha = was * a; g.drawImage(p.c, x, y, w, h); g.globalAlpha = was;
+}
+/** where a shaft is open to the sky the old wall's first course is broken, under the road's height, so that one looks into an opening: that course (so high, px) of the square whose corner is X, y */
+export const CROWN = 68;
+export const crown = (g: G, X: number, y: number) => HALL.put(g, 'crown', X, y);
+/** the way out: daylight comes in over the old wall from where it ends, x + w, and lies on the air beyond it as well, or the wall ended there as if cut with a knife */
+export function dawn(g: G, x: number, y: number, w: number, h: number) {
+  const p = HALL.part('dawn'), q = HALL.part('spill'), k = h / 70; if (!p || !q || w <= 0) return;
+  g.drawImage(p.c, x, y, w, h); g.drawImage(q.c, x + w, y + q.y * k, q.w * k, q.h * k);
+}
+/** stones and roots from a rock's underside over x, w wide */
+export function underside(g: G, x: number, y: number, w: number) {
+  const p = HALL.part('under'); if (!p) return;
+  for (let a = 0; a < w; a += p.w) { const b = Math.min(p.w, w - a), k = p.c.width / p.w; g.drawImage(p.c, 0, 0, b * k, p.c.height, x + a + p.x, y + p.y, b, p.h); }
 }
 /** the sides of one open square: `floor` under it, `roof` over it, a wall at its `left` and `right`. A roof first, then the walls, then the floor he stands on, over both */
 export function sides(g: G, X: number, Y: number, open: { floor: boolean; roof: boolean; left: boolean; right: boolean }) {

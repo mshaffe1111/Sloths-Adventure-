@@ -109,6 +109,14 @@ def _(o): paint(o, smooth(21, 0, o.gx) * smooth(21, 15, np.abs(o.gy)), (255, 232
 def _(o): [paint(o, o.groove(f'M{x} {-h} Q{x + h * .62} 0 {x} {h}', 3.2, .1), (255, 246, 214)) for x, h in ((3, 7), (10, 12))]
 @part('rift', -25, -25, 50, 50)
 def _(o): g = o.groove('M-6 -21 L2 -10 L-5 0 L4 9 L-2 21 M2 -10 L13 -5 M-5 0 L-16 5 M4 9 L14 15', 3., .4); paint(o, np.clip(cv2.GaussianBlur(g, (0, 0), .7 * S) * 1.7, 0, 1), (34, 26, 22), .95)
+# a floor about to go: one web of cracks from stone to stone, three squares wide and high, and it runs on into itself (150 x 150)
+@part('cracks', 0, 0, 150, 150)
+def _(o):
+    r = np.random.default_rng(76); n = 4; W = 150.; pts = np.array([((i + .5 + r.uniform(-.36, .36)) * W / n, (j + .5 + r.uniform(-.36, .36)) * W / n) for i in range(n) for j in range(n)])
+    # (each edge bent by a slow wobble that itself runs on)
+    wob = lambda a, b, p, q: 3.2 * np.sin(2 * np.pi * (a * o.gx + b * o.gy) / W + p) + 1.7 * np.sin(2 * np.pi * (b * o.gx * 3 - a * o.gy * 2) / W + q)
+    X_, Y_ = o.gx + wob(2, 1, .4, 2.), o.gy + wob(1, -2, 1.7, .3); d = np.sort(np.stack([np.hypot((X_ - x + W / 2) % W - W / 2, (Y_ - y + W / 2) % W - W / 2) for x, y in pts]), 0); e = (d[1] - d[0])
+    thick = 1.5 + .9 * np.sin(2 * np.pi * (o.gx + 2 * o.gy) / W + 1.) ; paint(o, smooth(thick + 5., thick + 1., e), (60, 46, 36), .35); paint(o, smooth(thick + 1.2, thick - .2, e), (30, 22, 18), .96)
 @part('himUp', -25, -40, 50, 66)
 def _(o): him(o, 709, 254, 128, 217, 62, 22)
 for n, h in (('frame', 144),):

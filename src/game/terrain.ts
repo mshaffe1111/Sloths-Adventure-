@@ -4,6 +4,7 @@
  * Backdrops (scenery.ts) are soft and unoutlined; everything the player can touch gets a
  * dark outline, a bright top edge and real texture so it always reads against the scene.
  */
+import { isCourt } from './courtKind.ts'; // [ENG-W6MUD]
 import type { Platform, Vine, TreeStructure } from './types.ts';
 import {
   rng, tone, mix, lighten, darken, rgba, drawCrown, drawFrond, drawGrass, drawFlower, drawMushroom, keptGradient, opaqueMerge,
@@ -1503,6 +1504,7 @@ export function footingOf(p: Platform, f: FootingInput): Footing {
   const base = p.y + p.height;
   if (p.chase || p.crown) return { drawn: 'set piece', bodyBottom: base };
   if (p.art) return { drawn: `own art (${p.art})`, bodyBottom: base };
+  if (isCourt(p)) return { drawn: 'own art (court stone)', bodyBottom: base }; // [ENG-W6MUD]
   if (f.painted.has(p.id)) {
     if (p.push) return { drawn: 'painted push', bodyBottom: base };
     if (p.hollow) return { drawn: 'painted hollow log', bodyBottom: base };

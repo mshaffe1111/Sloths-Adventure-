@@ -1,4 +1,5 @@
 /** headArt — the rolling stone head, gray and code-drawn (headRoll.ts): the stone turns, the face stays upright, so that he can read it (DIRECT-52); lamps, bars, the light of its breath. Flat fills only. */
+import { houseSpy } from './houseStone.ts';
 import { HEAD } from './headRoll.ts';
 import { FONT_DISPLAY } from './fonts.ts';
 type G = CanvasRenderingContext2D;
@@ -98,8 +99,11 @@ export function drawWallFace(g: G, x: number, y: number, eyes: readonly [number,
 }
 /** a head out of the picture: a round window at that edge, an arrow out of it; its face in it, open or shut; `size` 1 over the zoom, so that it is as big whatever the view */
 export function drawHeadWindow(g: G, x: number, y: number, size: number, side: -1 | 1, head: () => void, asleep: boolean, t: number) {
-  const r = 27; g.save(); g.translate(x, y); g.scale(size, size); g.fillStyle = INK; g.beginPath(); g.moveTo(side * (r + 10), 0); g.lineTo(side * (r - 5), -11); g.lineTo(side * (r - 5), 11); g.closePath(); g.fill(); g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill();
+  // (its breath, light with a dark rim: the house's stones are nearly as dark as ink)
+  const snore = () => { if (!asleep) return; const u = (t * 0.5) % 1; g.globalAlpha = Math.sin(u * Math.PI); g.font = `17px ${FONT_DISPLAY}`; g.textAlign = 'center'; g.lineJoin = 'round'; g.lineWidth = 4; g.strokeStyle = INK; g.strokeText('z', -side * (22 + 6 * u), -24 - 12 * u); g.fillStyle = '#e9e4cf'; g.fillText('z', -side * (22 + 6 * u), -24 - 12 * u); g.globalAlpha = 1; };
+  const r = 27; g.save(); g.translate(x, y); g.scale(size, size);
+  if (houseSpy(g, side, () => { g.scale(0.4, 0.4); g.translate(0, 4); head(); })) { snore(); g.restore(); return; }
+  g.fillStyle = INK; g.beginPath(); g.moveTo(side * (r + 10), 0); g.lineTo(side * (r - 5), -11); g.lineTo(side * (r - 5), 11); g.closePath(); g.fill(); g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill();
   g.beginPath(); g.arc(0, 0, r - 3, 0, 7); g.fillStyle = '#fffbe8'; g.fill(); g.save(); g.clip(); g.scale(0.4, 0.4); g.translate(0, 4); head(); g.restore();
-  if (asleep) { const u = (t * 0.5) % 1; g.globalAlpha = Math.sin(u * Math.PI); g.fillStyle = INK; g.font = `15px ${FONT_DISPLAY}`; g.textAlign = 'center'; g.fillText('z', -side * (16 + 6 * u), -20 - 12 * u); g.globalAlpha = 1; }
-  g.restore();
+  snore(); g.restore();
 }

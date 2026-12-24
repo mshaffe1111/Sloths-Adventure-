@@ -466,7 +466,7 @@ export interface Platform {
   /** (World 7) one of the old court wall's carved stones lies on it (courtStone.ts): looks only */
   /** (World 7, DIRECT-52) an old wall that STANDS ON THE GROUND right under it: its paint ends at that ground's line, not a way down in the earth (w7TempleArt.ts groundUnder). Looks only */
   stands?: true;
-  stone?: 'gate' | 'shaft' | 'mass' | 'terrace' /* (ENG-W6MUD: carvedStone.ts) */ | /** old court wall of any size, laid stone by stone (courtWall.ts) */ 'court';
+  stone?: 'gate' | 'shaft' | 'mass' | 'terrace' /* (ENG-W6MUD: carvedStone.ts) */ | /** (ENG-W6MUD) a doorway's lintel that came down and lies across the way (courtWall.ts) */ 'fallen' | /** (ENG-W6MUD) a wall's end that stops him, 60 wide, from floor to roof (courtWall.ts) */ 'post' | /** (ENG-W6MUD) the bed under a painted channel: nobody sees it, and nothing paints it */ 'sunk' | /** old court wall of any size, laid stone by stone (courtWall.ts) */ 'court';
   /** a piece's own block that IS the level's ground (the feast's tablecloth and cake, w5Feast.ts): a fall may set him back on it (fallPrice.ts), though a
    *  piece draws it (`art` 'kit') */
   ground?: true;
