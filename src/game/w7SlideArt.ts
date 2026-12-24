@@ -1118,6 +1118,20 @@ function snapFloor(ctx: CanvasRenderingContext2D, x0: number, top: number, w: nu
   }
 }
 
+let puff1: HTMLCanvasElement | null = null;
+/** (lean) one puff of the crumbling floor's dust, made once: it was a gradient a puff, up to 22 a frame */
+function puffPic(): HTMLCanvasElement | null {
+  if (puff1) return puff1;
+  const c = canvas(128, 128), g = c?.getContext('2d');
+  if (!c || !g) return null;
+  const q = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  q.addColorStop(0, 'rgba(196, 184, 160, 1)');
+  q.addColorStop(1, 'rgba(196, 184, 160, 0)');
+  g.fillStyle = q;
+  g.fillRect(0, 0, 128, 128);
+  puff1 = c;
+  return c;
+}
 /**
  * The crumbling floor (world px, the engine's own transform). While he stands on it, the floor is the engine's own and cracks run
  * across it along the seams it will break on, faster as it shakes. When it goes, its top face breaks along them into five chunks (the
@@ -1188,8 +1202,14 @@ export function drawCrumble(ctx: CanvasRenderingContext2D, at: { x0: number; x1:
     const px = x0 + w * hash(i * 3.7) + (hash(i * 6.1) - 0.5) * 140 * life;
     const py = at.top - 6 - life * (40 + hash(i * 8.3) * 90);
     const r = 10 + life * (26 + hash(i * 2.9) * 30);
-    const g = ctx.createRadialGradient(px, py, 0, px, py, r);
     const a = (phase === 'crack' ? 0.18 : 0.32) * (1 - life);
+    const soft = isLean() ? puffPic() : null;
+    if (soft) {
+      ctx.globalAlpha = a;
+      ctx.drawImage(soft, px - r, py - r, r * 2, r * 2);
+      continue;
+    }
+    const g = ctx.createRadialGradient(px, py, 0, px, py, r);
     g.addColorStop(0, `rgba(196, 184, 160, ${a})`);
     g.addColorStop(1, 'rgba(196, 184, 160, 0)');
     ctx.globalAlpha = 1;
