@@ -9,7 +9,7 @@ import { readFileSync } from 'node:fs';
 import { GameEngine } from './engine.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { BROW_TOY, browToyLayout } from './direct/hallHarness.ts';
-import { BEAD, beadAt, breathOf, BROW, END, FACE, FLOOR, gripAt, levelAt, levelOf, newBrow, PARTS, slopeOf, stepBrow, surface, topOf } from './brow.ts';
+import { BEAD, beadAt, breathOf, BROW, END, FACE, FLOOR, gripAt, levelAt, levelOf, newBrow, PARTS, slopeOf, stepBrow, surface, topOf, waits } from './brow.ts';
 import type { HallPiece } from './pieces/hallPiece.ts';
 
 const roll = (k: number) => { let r = k * 7919 + 13; return () => (r = (Math.imul(r, 1664525) + 1013904223) >>> 0) / 4294967296; };
@@ -107,10 +107,20 @@ test('nobody stands where nothing comes: wherever he runs and stands, for every 
       if (!first && (s.lost || s.n > n)) first = s.t;
       ends = Math.max(ends, quiet); worst = Math.max(worst, nothing);
     }
-    // (and it never slides and tips for ever, wherever he stands and does nothing more)
-    assert.ok(s.n > n && s.t < 30 && s.lost <= 4, `${easy ? 'Easy' : 'Normal'}, ${PARTS[n][0]}, at ${to} after ${wait}, ${moves ? 'moved' : 'never moved'}: ${s.lost} slides in ${s.t.toFixed(0)} s, part ${s.n}`);
+    // (and it never slides and tips for ever: who has moved gets home, wherever he stands then; for who has not moved at all it slides twice, and waits, tipped, till he does)
+    //  (slid to where he was going before his thumb went: he has not moved it either)
+    const untouched = s.n === n && !s.moved;
+    if (!untouched) assert.ok(s.n > n && s.t < 30 && s.lost <= 4, `${easy ? 'Easy' : 'Normal'}, ${PARTS[n][0]}, at ${to} after ${wait}, ${moves ? 'moved' : 'never moved'}: ${s.lost} slides in ${s.t.toFixed(0)} s, part ${s.n}`);
     // (one who never moves at all: it has gone home or over by itself)
     if (!moves) never = Math.max(never, first || 60);
+    if (untouched) {
+      assert.ok(s.lost === 2 && waits(s) && Math.abs(s.tilt) > 0.7 && Math.abs(s.tilt) < 0.8, `${PARTS[n][0]}, at ${to}, never moved: ${s.lost} slides, tilt ${s.tilt.toFixed(2)}, part ${s.n}`);
+      const y = s.y, aim = s.to;
+      for (let i = 0; i < 6; i++) { x += aim * 9; stepBrow(s, dt, x, false, true); }
+      assert.ok(!waits(s)); const from = s.t;
+      while (s.t - from < 30 && s.n === n) { x = Math.max(-BROW.edge, Math.min(BROW.edge, x + slopeOf(s) * dt)); stepBrow(s, dt, x, false, false); }
+      assert.ok(s.n > n && y >= n * BROW.notch, `${PARTS[n][0]}, at ${to}: he moved, and still it is not home`);
+    }
   }
   console.log(`  ${places} places: something happens after ${worst.toFixed(1)} s at the most; it sinks or goes over after ${ends.toFixed(1)} s at the most; for one who never moves ${never.toFixed(1)} s from the start of the part`);
   assert.ok(never < 14, `never moves: ${never}`);
@@ -120,7 +130,8 @@ test('nobody stands where nothing comes: wherever he runs and stands, for every 
 test('on the engine: who walks to the middle and stands there is helped by the three, or it goes over and comes again; never hurt, never off it', () => {
   const t = toy('normal'), hp = t.sim.p.hp;
   while (t.x() < 0) t.sim.frame({ right: true });
-  for (let i = 0; i < 30 * 90; i++) { t.sim.frame({}); assert.ok(Math.abs(t.x()) <= BROW.edge + 0.01); }
+  // (his thumb goes a little for every part: who never touches it is waited for)
+  for (let i = 0; i < 30 * 150; i++) { const s = t.room.run; if (s.part && !s.moved && s.part.t > 1) { t.sim.frame({ [t.x() > 0 ? 'left' : 'right']: true }); continue; } t.sim.frame({}); assert.ok(Math.abs(t.x()) <= BROW.edge + 0.01); }
   assert.ok((t.room.run.lost >= 2 || t.room.run.done) && t.sim.p.hp === hp, `${t.room.run.lost}`);
   assert.ok(t.room.log.some((q) => q.what === 'slides') && t.room.log.some((q) => q.what === 'again') && t.room.run.done > 0, `${t.room.run.n}`);
 });

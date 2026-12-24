@@ -7,7 +7,7 @@ import type { Platform } from '../types.ts';
 import { HUD_BAND } from '../cameraFollow.ts';
 import { sound } from '../audio.ts';
 import { drawSentry } from '../hallArt.ts';
-import { BEAD, BROW, breathOf, END, FACE, levelOf, FLOOR, LEDGE, levelAt, newBrow, PARTS, slopeOf, stepBrow, surface, topOf, type BrowEvent, type BrowLaid, type BrowRun } from '../brow.ts';
+import { BEAD, BROW, breathOf, END, FACE, levelOf, FLOOR, LEDGE, levelAt, newBrow, PARTS, slopeOf, stepBrow, surface, topOf, waits, type BrowEvent, type BrowLaid, type BrowRun } from '../brow.ts';
 import { drawBrow, drawBrowWalls, drawLedge, drawWords, newBrowLook, petalOver, type BrowLook } from '../browArt.ts';
 
 export class BrowRoom {
@@ -128,7 +128,7 @@ export class BrowRoom {
     drawLedge(c, this.ledge);
     drawBrowWalls(c);
     s.three.forEach((q, i) => drawSentry(c, {
-      i, x: q.x, f: s.done || !this.coming ? (his < q.x ? -1 : 1) : 1, wait: 0, goes: q.goes, look: s.back > 0.5 ? 1 : s.back > 0 ? 2 : 0, lookT: 0, round: 0, hop: 9,
+      i, x: q.x, f: s.done || !this.coming ? (his < q.x ? -1 : 1) : 1, wait: 0, goes: q.goes, look: s.back > 0.5 ? 1 : s.back > 0 || waits(s) ? 2 : 0, lookT: 0, round: 0, hop: 9,
       // (the moss goes up a second time, and stays up)
       moss: s.done > END.moss + i * 0.12 ? 0.9 - Math.min(0.45, s.done - END.moss - i * 0.12) : 0,
     }, surface(s, q.x), s.t));
