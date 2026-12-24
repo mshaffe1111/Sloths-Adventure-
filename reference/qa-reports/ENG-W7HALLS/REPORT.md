@@ -1,3 +1,24 @@
+# 12:42 PM, 12-24: FOR ITS REAL PLACE: the level check knows the halls (the lead, 12:39 PM)
+
+**fb9e809ecdb8eb04c153a5244ec4a8ac58d3c301**, one commit on REL-52's base 5f64c2b238691eca5018d860af17600fdf210d8c (w7base-3rc10), which holds 7-9 itself already. With that base in your checkout:
+
+    git fetch origin t-direct-59 && git show origin/t-direct-59:reference/qa-reports/ENG-W7HALLS/w7halls-4.bundle > /tmp/w7halls-4.bundle && git fetch /tmp/w7halls-4.bundle w7halls-4
+
+ENG-W6A registers 7-9; this commit does not.
+
+1. **The level check** (`src/game/hallView.ts`, one line each in levelCheck.ts and tools/inspect/route.ts). Before: "exit platform 162 is not reachable" for the level, five of the seven halls alone red, and halls 2 and 6 green for a WRONG reason: it let him drop through a hole and walk out of a door that is shut to him alone.
+   Now each hall is played out by its own rule in every order there is, and the check gets: a floor wherever a hand can come to lie; a link for each ride and for hall 4's stair; a wall in every door out; and a link through that door into the next hall only where all four get to it from EVERY way the hall can come to lie.
+   ENG-W6A's command: `7-9 normal: OK`, `7-9 easy: OK`; route.ts finds a way with no presumed hop.
+   **That it can say no** (tests): each of the 11 wall hands taken away in turn, in the hall alone and in the whole level: no way out in 8. The other three (hall 8: L3, R1, R3) turn out not to be needed for a way out; they only make more hands to look at. Hall 4 without its stair: no way out, though there are rides to be had. Planted in the view itself: no wall in the doors, red; the door open whatever the rule says, red.
+   **That its floors are real** (test): on the engine, hands that ride whatever they like meet every place the check claims and no other, to the pixel, and every ride it claims and no other, in all seven halls.
+   **What it does not say:** which order. All the places stand at once, so a way read off the check's graph may use two that never lie there together. Whoever writes a bot for 7-9 takes `wayOut` (hall.ts), not the graph.
+2. **The board:** "This stage: all four through the hall". With a plain space sideways "hall" stood alone in the second line; the text has a non-breaking space before it.
+3. **The posts,** 22 px wide, between the shafts of the lowest floors: the halls draw them themselves, top and all, and the level says so. `paintcheck --fixture 7-59`: 28 breaches before, PASS now. The picture is the same to the pixel (halls 4 and 8, upright view). Agreed with ART-W6: `PAINT-79.md`.
+
+**CHECKED on this hash:** 292 tests (halls, view, level check, tides, World 7's levels, HUD, fixtures, route), types, generality; lock 816 of 816 the same as the base. **NOT RUN:** the whole test set, clipcheck, draw check. The rule, the rides and all the counted plays are untouched: nothing that moves was changed.
+
+---
+
 # 11:32 PM: HE MAY THINK (the lead's yes of 11:29 PM, if my own count agrees)
 
 **641b6f8bac4d31327a6d9d255134db236fbed4fd**, one commit on b20de1710683686cc78b850088361c1dfc3e06a7: `HALL.think` 6 s for 3, both settings, and a test. Fetch as below; `w7halls-3.bundle` has it.
