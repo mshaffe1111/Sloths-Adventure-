@@ -27,7 +27,12 @@ export const MOON5: Record<Setting, { light: number; shade: number; over: number
   normal: { light: 3.0, shade: 2.6, over: 1.4 },
   easy: { light: 3.8, shade: 3.2, over: 2.0 },
 };
-export const breathOf = (s: Setting): number => MOON5[s].light + MOON5[s].shade + 2 * MOON5[s].over;
+/** a flower's own turn (MoonRow.turn), or the setting's: a room is one screen he waits in, and a whole valley's slow breath is long to stand before (the lead,
+ *  12-23: nobody stands over about 7 s) */
+export interface Turn { light: number; shade: number; over: number }
+export type Lungs = Setting | Turn;
+export const turnOf = (s: Lungs): Turn => (typeof s === 'string' ? MOON5[s] : s);
+export const breathOf = (s: Lungs): number => { const B = turnOf(s); return B.light + B.shade + 2 * B.over; };
 
 export const MOON5_STEP = {
   /** a step's width by default, and how deep its platform is (px: a thin step, never a wall) */
@@ -96,8 +101,8 @@ const smooth = (u: number): number => u * u * (3 - 2 * u);
 
 /** a flower's breath at `t` (s on the piece's own clock), `phase` 0..1 of a breath ahead. It starts shut (the shade first), so the first
  *  thing a child sees it do is open */
-export function breathAt(t: number, phase: number, s: Setting): Breath {
-  const B = MOON5[s], P = breathOf(s);
+export function breathAt(t: number, phase: number, s: Lungs): Breath {
+  const B = turnOf(s), P = breathOf(s);
   let c = (t + phase * P) % P;
   if (c < 0) c += P;
   if (c < B.shade) return { phase: 'shade', u: c / B.shade, lit: 0, petal: false, bark: true, up: 0 };
@@ -122,6 +127,8 @@ export interface MoonRow {
   floor: number;
   /** 0..1 of a breath ahead of a flower with none: 0.5 breathes against it */
   phase?: number;
+  /** its own turn (s), where the setting's is too slow a one */
+  turn?: Turn;
   /** where its light falls (default: its steps, 70 px past each end) */
   pool?: { x0: number; x1: number };
   steps: MoonStepRow[];
@@ -141,7 +148,7 @@ export interface MoonRow {
 }
 export interface MoonStep { x: number; y: number; w: number; only?: 'light' | 'shade'; petal?: number; bark?: number }
 /** a laid flower: its row with its pool and its steps' platforms (by id) */
-export interface Moon { x: number; y: number; phase: number; pool: { x0: number; x1: number }; steps: MoonStep[]; size?: number; dark?: true; follow?: true; waited?: { worn?: number; strand?: number }; onward?: true }
+export interface Moon { x: number; y: number; phase: number; turn?: Turn; pool: { x0: number; x1: number }; steps: MoonStep[]; size?: number; dark?: true; follow?: true; waited?: { worn?: number; strand?: number }; onward?: true }
 
 /** lay the rows: each step's platforms (drawn by the piece, art 'kit'), as they stand when the breath starts */
 export function layMoons(rows: readonly MoonRow[], platforms: Platform[], nextId: () => number, s: Setting): Moon[] {
@@ -150,7 +157,7 @@ export function layMoons(rows: readonly MoonRow[], platforms: Platform[], nextId
       const w = q.w ?? MOON5_STEP.w;
       const out: MoonStep = { x: q.x, y: q.y, w, ...(q.only ? { only: q.only } : {}) };
       const base = { x: q.x - w / 2, y: q.y, width: w, height: MOON5_STEP.thin, type: 'solid', style: 'log', art: 'kit' };
-      const at = breathAt(0, r.phase ?? 0, s);
+      const at = breathAt(0, r.phase ?? 0, r.turn ?? s);
       if (q.only !== 'light' || r.dark || r.follow) {
         out.bark = nextId();
         platforms.push({ ...base, id: out.bark, ...(r.dark || r.follow || !at.bark ? { broken: true } : {}) } as Platform);
@@ -162,13 +169,13 @@ export function layMoons(rows: readonly MoonRow[], platforms: Platform[], nextId
       return out;
     });
     const pool = r.pool ?? { x0: Math.min(...steps.map((q) => q.x - q.w / 2)) - 70, x1: Math.max(...steps.map((q) => q.x + q.w / 2)) + 70 };
-    return { x: r.x, y: r.floor, phase: r.phase ?? 0, pool, steps, ...(r.size !== undefined && r.size !== 1 ? { size: r.size } : {}), ...(r.dark ? { dark: true as const } : {}), ...(r.follow ? { follow: true as const } : {}), ...(r.onward ? { onward: true as const } : {}), ...(r.waited ? { waited: r.waited } : {}) };
+    return { x: r.x, y: r.floor, phase: r.phase ?? 0, ...(r.turn ? { turn: r.turn } : {}), pool, steps, ...(r.size !== undefined && r.size !== 1 ? { size: r.size } : {}), ...(r.dark ? { dark: true as const } : {}), ...(r.follow ? { follow: true as const } : {}), ...(r.onward ? { onward: true as const } : {}), ...(r.waited ? { waited: r.waited } : {}) };
   });
 }
 
 type Floorish = Pick<Platform, 'id' | 'x' | 'y' | 'width' | 'height' | 'type' | 'broken' | 'soft'>;
 /** is a step's place there at `t` (its petal or its bark)? */
-export const stepThere = (st: MoonStep, phase: number, t: number, s: Setting): boolean => {
+export const stepThere = (st: MoonStep, phase: number, t: number, s: Lungs): boolean => {
   const b = breathAt(t, phase, s);
   return (b.petal && st.petal !== undefined) || (b.bark && st.bark !== undefined);
 };
@@ -181,21 +188,23 @@ const edgeGap = (a: { x0: number; x1: number }, b: { x0: number; x1: number }): 
  */
 export function moonHolds(moons: readonly Moon[], platforms: readonly Floorish[], s: Setting): string[] {
   const out: string[] = [];
-  const C = MOON5_CHILD, B = MOON5[s], P = breathOf(s);
-  const all = moons.filter((m) => !m.dark && !m.follow).flatMap((m) => m.steps.map((st) => ({ st, phase: m.phase })));
+  const C = MOON5_CHILD;
+  const all = moons.filter((m) => !m.dark && !m.follow).flatMap((m) => m.steps.map((st) => ({ st, phase: m.phase, lungs: m.turn ?? s })));
   const own = new Set(moons.flatMap((m) => m.steps.flatMap((q) => [q.petal, q.bark])));
   const floors = platforms.filter((q) => !own.has(q.id) && !q.broken && q.type === 'solid' && !q.soft);
   // (the change itself must last long enough to see it and be off)
-  if (all.some(({ st }) => st.petal === undefined || st.bark === undefined) && B.over < C.see + C.go) out.push(`the change (${B.over} s, ${s}) is over before he has seen it and gone (${C.see + C.go} s)`);
-  for (const { st, phase } of all) {
+  const short = all.filter(({ st, lungs }) => (st.petal === undefined || st.bark === undefined) && turnOf(lungs).over < C.see + C.go)[0];
+  if (short) out.push(`the change (${turnOf(short.lungs).over} s, ${s}) is over before he has seen it and gone (${C.see + C.go} s)`);
+  for (const { st, phase, lungs } of all) {
     if (st.petal !== undefined && st.bark !== undefined) continue;
+    const B = turnOf(lungs), P = breathOf(lungs);
     // (its going starts: a petal as the light starts to go, a bark as the light starts to come)
     const into = st.petal !== undefined ? B.shade + B.over + B.light : B.shade;
     const t0 = into - phase * P + P;
     const me = { x0: st.x - st.w / 2, x1: st.x + st.w / 2 };
     const near = (x0: number, x1: number, y: number) => edgeGap(me, { x0, x1 }) <= C.hop && st.y - y <= C.up && y - st.y <= C.down;
-    const stays = (o: { st: MoonStep; phase: number }) => {
-      for (let t = t0 + C.see; t <= t0 + B.over + C.after; t += 1 / 30) if (!stepThere(o.st, o.phase, t, s)) return false;
+    const stays = (o: { st: MoonStep; phase: number; lungs: Lungs }) => {
+      for (let t = t0 + C.see; t <= t0 + B.over + C.after; t += 1 / 30) if (!stepThere(o.st, o.phase, t, o.lungs)) return false;
       return true;
     };
     const ok = floors.some((f) => near(f.x, f.x + f.width, f.y)) || all.some((o) => o.st !== st && near(o.st.x - o.st.w / 2, o.st.x + o.st.w / 2, o.st.y) && stays(o));
@@ -208,13 +217,13 @@ export function moonHolds(moons: readonly Moon[], platforms: readonly Floorish[]
  * the share of a breath (0..1) in which he may set off from a rest and cross a run of timed steps, one after another, without stopping: each
  * there when he comes to it and till he is off it. What a mix asks of him (tools/engine/w5hmix.ts), and the maker's floor under it
  */
-export function crossShare(run: ReadonlyArray<{ st: MoonStep; phase: number }>, s: Setting): number {
-  const C = MOON5_CHILD, P = breathOf(s), N = Math.round(P / 0.05);
+export function crossShare(run: ReadonlyArray<{ st: MoonStep; phase: number; turn?: Turn }>, s: Setting): number {
+  const C = MOON5_CHILD, P = Math.max(...run.map((q) => breathOf(q.turn ?? s))), N = Math.round(P / 0.05);
   let ok = 0;
   for (let i = 0; i < N; i++) {
     let all = true;
     // (a moment counts only when it carries the slow child, the quick one and the one between them across)
-    for (const beat of run.length > 1 ? [C.quick, (C.quick + C.beat) / 2, C.beat] : [C.beat]) for (let j = 0; j < run.length && all; j++) for (let u = -C.before; u <= C.stay + 1e-9 && all; u += 0.05) all = stepThere(run[j].st, run[j].phase, i * 0.05 + C.first + j * beat + u, s);
+    for (const beat of run.length > 1 ? [C.quick, (C.quick + C.beat) / 2, C.beat] : [C.beat]) for (let j = 0; j < run.length && all; j++) for (let u = -C.before; u <= C.stay + 1e-9 && all; u += 0.05) all = stepThere(run[j].st, run[j].phase, i * 0.05 + C.first + j * beat + u, run[j].turn ?? s);
     if (all) ok++;
   }
   return ok / N;
@@ -226,14 +235,14 @@ const near = (f: Floorish, q: MoonStep): boolean => edgeGap({ x0: q.x - q.w / 2,
 /** THE RUNS OF TIMED STEPS (light only or shade only), left to right, each the ones he crosses between two rests: a step with both a petal and
  *  a bark, hard floor MOON5_CHILD.rest px long between two steps and a plain hop from both, or the door of a room (it starts again as he
  *  comes in) ends one. `floors`: the hard floors that are no step of the breath's */
-export function timedRuns(moons: readonly Moon[], floors: readonly Floorish[], roomOf: (x: number, y: number) => number = () => -1): Array<Array<{ st: MoonStep; phase: number }>> {
+export function timedRuns(moons: readonly Moon[], floors: readonly Floorish[], roomOf: (x: number, y: number) => number = () => -1): Array<Array<{ st: MoonStep; phase: number; turn?: Turn }>> {
   const C = MOON5_CHILD;
   const rest = (a: MoonStep, b: MoonStep) => roomOf(a.x, a.y) !== roomOf(b.x, b.y)
     || floors.some((f) => f.type === 'solid' && !f.soft && !f.broken && Math.min(f.x + f.width, b.x) - Math.max(f.x, a.x) >= C.rest && near(f, a) && near(f, b));
-  const out: Array<Array<{ st: MoonStep; phase: number }>> = [];
-  let run: Array<{ st: MoonStep; phase: number }> = [];
+  const out: Array<Array<{ st: MoonStep; phase: number; turn?: Turn }>> = [];
+  let run: Array<{ st: MoonStep; phase: number; turn?: Turn }> = [];
   const end = () => { if (run.length) out.push(run); run = []; };
-  for (const q of moons.filter((m) => !m.dark && !m.follow).flatMap((m) => m.steps.map((st) => ({ st, phase: m.phase }))).sort((a, b) => a.st.x - b.st.x)) {
+  for (const q of moons.filter((m) => !m.dark && !m.follow).flatMap((m) => m.steps.map((st) => ({ st, phase: m.phase, ...(m.turn ? { turn: m.turn } : {}) }))).sort((a, b) => a.st.x - b.st.x)) {
     if (q.st.petal !== undefined && q.st.bark !== undefined) { end(); continue; }
     if (run.length && rest(run[run.length - 1].st, q.st)) end();
     run.push(q);
@@ -441,7 +450,7 @@ export class W5Moon {
     return this.t - (this.from.get(m) ?? 0);
   }
   breath(m: Moon): Breath {
-    return breathAt(this.clock(m), m.phase, this.setting);
+    return breathAt(this.clock(m), m.phase, m.turn ?? this.setting);
   }
 
   /** what he reads before he leaps, for Dot's card (W5Play.guideDangers): the head of each flower near him, open or shut (its opening is his clock),
@@ -551,7 +560,7 @@ export class W5Moon {
     const phase = this.breath(next.m).phase, was = s.was;
     s.was = phase;
     // (a step of the shade alone comes as the light goes)
-    if (was && phase !== was && phase === (next.steps[0].only === 'shade' ? 'going' : 'coming') && s.t >= breathOf(this.setting))
+    if (was && phase !== was && phase === (next.steps[0].only === 'shade' ? 'going' : 'coming') && s.t >= breathOf(next.m.turn ?? this.setting))
       this.sign = { at: this.t, way: [{ x: p.x, y: p.y - MAY_GO.over }, ...next.steps.slice(0, MAY_GO.most).map((q) => ({ x: q.x, y: q.y - MAY_GO.over }))] };
   }
 
@@ -559,11 +568,11 @@ export class W5Moon {
   landing(from: { m: Moon; st: MoonStep }, platforms: readonly Platform[], secs: number, clear: (x: number, y: number) => boolean = () => true): { x: number; y: number } {
     const s = this.setting, C = MOON5_CHILD;
     const lasts = (m: Moon, q: MoonStep, to: number) => {
-      for (let u = 0; u <= to; u += 0.1) if (!stepThere(q, m.phase, this.clock(m) + u, s)) return false;
+      for (let u = 0; u <= to; u += 0.1) if (!stepThere(q, m.phase, this.clock(m) + u, m.turn ?? s)) return false;
       return true;
     };
     const yOf = (m: Moon, q: MoonStep) => {
-      const b = breathAt(this.clock(m) + secs * 0.5, m.phase, s);
+      const b = breathAt(this.clock(m) + secs * 0.5, m.phase, m.turn ?? s);
       return b.petal && q.petal !== undefined ? q.y - MOON5_STEP.rise * b.up : q.y;
     };
     // (first a place that also gives him time to see the change and be gone before it folds, near enough to be the same crossing; ENG-W5T, 12-22:

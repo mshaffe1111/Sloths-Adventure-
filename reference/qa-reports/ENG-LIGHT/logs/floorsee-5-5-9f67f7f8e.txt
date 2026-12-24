@@ -1,0 +1,15 @@
+RED 5-5 upright easy gap 6120 to 6730, floors at 2420 and 2292: false ground at 2354 on 0.49 of it, 150 px unbroken, force 98 (a floor here 171), seen in the air, 0.65 of the way
+RED 5-5 upright normal gap 6360 to 6930: an even, light sheet by x 6660, y 2246 (its colour moves 4.7, light 142), seen from its near end
+known, looked at (flowers over the mist): 5-5 upright normal gap 6360 to 6930, floors at 2146 and 2292: false ground at 2097 on 0.50 of it, 163 px unbroken, force 101 (a floor here 0), seen in the air, 0.3 of the way
+known, looked at (flowers over the mist): 5-5 upright easy gap 6360 to 6730, floors at 2146 and 2292: false ground at 2108 on 0.47 of it, 148 px unbroken, force 92 (a floor here 0), seen in the air, 0.3 of the way
+LOOK 5-5 sideways easy gap 6360 to 6730, floors at 2146 and 2292: false ground at 2082 on 0.40 of it, 124 px unbroken, force 120 (a floor here 133), seen in the air, 0.65 of the way
+LOOK 5-5 upright easy gap 7930 to 8245, floors at 2176 and 2246: false ground at 2125 on 0.42 of it, 98 px unbroken, force 72 (a floor here 0), seen in the air, 0.3 of the way
+known, looked at (the edge of the far hill): 5-5 upright easy gap 18373 to 18563, floors at 908 and 948: false ground at 842 on 0.86 of it, 136 px unbroken, force 90 (a floor here 89), seen from its far end
+LOOK 5-5 upright easy gap 19878 to 20093, floors at 914 and 914: a ledge painted over his feet at 812 on 0.71 of it, 128 px unbroken, force 80 (a floor here 117), seen in the air, 0.3 of the way
+LOOK 5-5 upright normal gap 19853 to 20293, floors at 914 and 914: a ledge painted over his feet at 813 on 0.47 of it, 125 px unbroken, force 81 (a floor here 81), seen in the air, 0.65 of the way
+RED 5-5 upright normal from x 8540, y 2271: an even, light sheet under him by x 8582, y 2321 (its colour moves 5.1, light 138)
+5-5 upright normal 15 gaps that kill, 1 RED
+5-5 upright easy 16 gaps that kill, 1 RED
+5-5 sideways normal 15 gaps that kill, 0 RED
+5-5 sideways easy 16 gaps that kill, 0 RED
+RED: 3

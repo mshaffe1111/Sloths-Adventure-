@@ -1,0 +1,34 @@
+// every hold of 5-7, upright: from where he takes the next one, is it on the screen? node foothold.mjs <out.json> [normal|easy] [side]
+import { createRequire } from 'node:module'; import fs from 'node:fs';
+const { chromium } = createRequire('/home/user/Sloths-Adventure-/package.json')('playwright');
+const [out, set = 'normal', shape = 'up'] = process.argv.slice(2);
+const b = await chromium.launch(), ctx = await b.newContext({ viewport: shape === 'up' ? { width: 390, height: 844 } : { width: 844, height: 390 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true }), p = await ctx.newPage();
+await p.goto('http://127.0.0.1:5484/?lessons=off&layout=0');
+await p.waitForFunction(() => typeof window.__play === 'function', null, { timeout: 120000 });
+await p.evaluate(async (s) => { (await import('/src/game/difficulty.ts')).setDifficulty(s); }, set);
+for (let k = 0; k < 8; k++) { await p.evaluate(() => window.__play('5-7', 1)).catch(() => {}); await p.waitForTimeout(3500); if (await p.evaluate(() => typeof window.__engine === 'function' && window.__engine()?.currentStage?.config?.id === '5-7').catch(() => false)) break; }
+await p.waitForTimeout(2000);
+const rows = await p.evaluate(async () => {
+  const T = await import('/tools/inspect/treePlan.ts'), e = window.__engine(); window.requestAnimationFrame = () => 0; e.isPaused = false;
+  const st = e.currentStage, web = e.w5.web.groups, legs = new Map();
+  for (let seed = 1; seed <= 12; seed++) { const plan = T.treePlan(st, seed, undefined, web); for (const l of plan.next.values()) legs.set(`${l.a.id}>${l.b.id}>${l.kind}`, l); }
+  const R = [];
+  for (const l of legs.values()) { if (l.a.width < 22) continue;
+    const y = l.a.y, x = Math.max(l.a.x + 12, Math.min(l.a.x + l.a.width - 12, l.x)), dir = Math.sign((l.kind === 'pads' ? l.lx : l.b.x + l.b.width / 2) - x) || 1;
+    for (let i = 0; i < 75; i++) { e.lives = 9; Object.assign(e.player, { x, y, vx: 0, vy: 0, grounded: true, climbing: false, netId: undefined, facing: dir }); e.update(1 / 30); }
+    Object.assign(e.player, { x, y }); const c = e.camera, z = e.zoom, top = 125 / z, foot = 20 / z; // (the heart row and the wooden sign cover the top 125 px)
+    let hx, hy, w = 0; // the hold's near end
+    if (l.kind === 'net') { hx = Math.max(l.net.x0, Math.min(l.net.x1, x)); hy = Math.max(l.net.top, Math.min(l.net.bottom, y - 60)); }
+    else if (l.kind === 'vine') { hx = l.leap ?? l.x; hy = y - 60; } else if (l.kind === 'steam') { hx = l.x; hy = y - 80; }
+    else if (l.kind === 'pads') { const g = web.find((q) => Math.abs(q.from.y - y) < 4 && Math.abs(q.from.x - x) < 60); hx = g.pads[0].x; hy = g.pads[0].y; }
+    else { hx = x < l.b.x ? l.b.x + Math.min(20, l.b.width / 2) : x > l.b.x + l.b.width ? l.b.x + l.b.width - Math.min(20, l.b.width / 2) : x; hy = l.b.y; }
+    const sx = (hx - c.x) * z, sy = (hy - c.y) * z, W = c.viewportWidth * z, H = c.viewportHeight * z;
+    const seen = sx > 0 && sx < W && sy > 0 && sy < H, clear = seen && sy > 125 && sy < H - 20;
+    const petal = e.collectibles?.some?.((q) => !q.collected && Math.abs(q.x - (x + hx) / 2) < 200 && q.y < y && q.y > Math.min(y, hy) - 160) ?? null;
+    R.push({ x: Math.round(x), y: Math.round(y), up: 5900 - Math.round(y), kind: l.kind, to: [Math.round(hx), Math.round(5900 - hy)], at: [Math.round(sx), Math.round(sy)], view: [Math.round(W), Math.round(H)], ok: clear ? 'yes' : seen ? 'under the sign' : 'NO', petal });
+  }
+  return R.sort((a, b) => a.up - b.up);
+});
+fs.writeFileSync(out, JSON.stringify(rows)); console.log(set, shape, rows.length, 'ways;', rows.filter((r) => r.ok === 'yes').length, 'in plain view');
+for (const r of rows.filter((r) => r.ok !== 'yes')) console.log(`x ${r.x}, ${r.up} up: ${r.kind} to x ${r.to[0]}, ${r.to[1]} up: ${r.ok} (screen ${r.at} of ${r.view}) petal ${r.petal}`);
+await b.close();
