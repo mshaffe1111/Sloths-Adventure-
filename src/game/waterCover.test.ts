@@ -12,6 +12,8 @@ import { SWIM_TOYS, TWO_WATERS_TOY } from './direct/swimHarness.ts';
 import type { OpenWaterRow } from './openWater.ts';
 import type { OpenWaterPiece } from './pieces/openWaterPiece.ts';
 import type { PieceHost } from './stagePiece.types.ts';
+import { bodyPast } from './openWaterArt.ts';
+import { setSkyHour } from './skyHours.ts';
 
 const lay = (id: string) => SWIM_TOYS.find(([t]) => t === id)![1];
 function onToy<T>(id: string, fn: () => T, layout: (s: Setting) => DirectLayout = lay(id)): T {
@@ -55,4 +57,10 @@ test('in play each solid water says so, from bank to bank: clear, gray, and gray
   });
   assert.ok(seen.length > 0);
   });
+});
+
+test('in an hour of its own the water runs on under its bank to past the deepest face (no slit, or all of the backdrop is drawn for it); every other stage as ever', () => {
+  assert.equal(bodyPast({}), 70);
+  setSkyHour('w6copper');
+  try { assert.equal(bodyPast({}), 84); assert.equal(bodyPast({ trough: true }), 14); } finally { setSkyHour(null); }
 });

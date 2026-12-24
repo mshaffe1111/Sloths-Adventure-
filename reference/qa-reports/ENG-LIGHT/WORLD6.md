@@ -15,6 +15,20 @@ Built on ENG-W6A's base, one commit a look. Stills: `pics-w6/`. World 5's part i
 | behind the front | the sand and shells showed | hidden as in gray water, the trees coming in behind | `openWaterArt.ts` mudTrees, mudShut | d8bbb9c25 | accepted |
 | under 6-1's first bridge | a dark blank | dim far water with a few long lights | `farWater.ts` | c50a8a5a0 | accepted |
 | 6-8's water | turquoise in an ink and gold picture | gold and rose, violet, dark blue; paper at the edge of his colour | `skyHours.ts` w6gold; ENG-W6STROKE's `strokeArt.ts` thinWater | b6448f3ab, 93195c34a | accepted |
+| moss that glows | in the dark nobody saw where he can stand | a thin line of light with moss on every solid top, over the dark; in 6-6 a breath, on the banks alone | `darkTops.ts` | fb656851f, 28394692a | accepted |
+| 6-4's hanging moss | hung on at the picture's top under the sea | drawn up out of the picture over deep open water | `openWaterPiece.ts` hangLift, `life.ts` | b9ad71fb1 | sent 5:57 PM |
+
+## Speed (upright pays most; each cut shows the same picture, or a step of one here and there)
+| cut | how | code | commit |
+|---|---|---|---|
+| no backdrop under solid water | soil and water together hide the view's foot | `protoArt.ts` coverLow | 0d3529fd8 |
+| one full-screen shade, not two | the dark carries the edge shade upright too | `scenery.ts` edgeVignette | a77129ba0 |
+| plain smoothing at drawn size | pictures drawn near their own size need no costly smoothing | `plainDraw.ts` | a77129ba0 |
+| no edge shade in its clear middle, no backdrop behind a shut roof | only what shows is stamped | `scenery.ts` vignetteClear, `roofLeafPiece.ts` coversTo | 830aa6a63 |
+| the even dark laid plain | between the lights it is one colour: rectangles, not a stretch | `veilEven.ts` | d66a50349 |
+| no slit at a water's end | 4 to 12 open px kept the whole backdrop drawn at 5 of 24 places | `openWaterArt.ts` underBank | d66a50349 |
+
+Whole walks, slow setting x4, middle against 4-3 (bar 1.2): 6-1 upright 0.98, sideways 1.01. 6-9 sideways 1.20; upright 1.35 at first, 1.28 on 830aa6a63 with 370421fb1.
 
 ## Not seen
 - The front in the real 6-4: only in a test page at its depth, in the mud toy (6-62) and in 6-1.
@@ -30,3 +44,5 @@ The lock, seeds, drawcheck, the full test list. The first three were refused in 
 - A pale line round a figure on a dark sky is looked for in the sheet first. It was painted there, not drawn by the light.
 - What stops at a moving edge must fade in behind it. The trees stopped at the gray's front in a straight line until they came in over 360 px.
 - A blank under a high place reads as unfinished, even where a dark drop is meant.
+- One full-screen picture costs more than a hundred small ones. Count those first, and ask of each where it is one plain colour or clear.
+- A saving that asks "is ALL of the width covered?" is lost to one open column. Ask it column by column and look at what the narrow ones are.
