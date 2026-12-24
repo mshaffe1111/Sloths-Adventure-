@@ -1894,7 +1894,8 @@ export function paintedPlatforms(platforms: Platform[]): Set<number> {
     if (groundLook === 'bough' && boughPiece(p)) out.add(p.id);
     else if (p.push) out.add(p.id);
     else if (p.height < 50 && (p.style === 'branch' || (ownKit() && thinKit(p)))) out.add(p.id);
-    else if ((p.height === 50 && p.style === 'moss_stone') || p.art === 'rock') out.add(p.id);
+    // (a piece's own block is its piece's to draw: 7-9's floors are 50 deep, and a boulder as wide as each lay behind them)
+    else if ((p.height === 50 && p.style === 'moss_stone' && p.art !== 'kit') || p.art === 'rock') out.add(p.id);
     // (a hollow log: Matt's painted hollow log, w1NewArt.ts)
     else if (p.hollow) out.add(p.id);
     // (a cut World 1 piece: the art director's, w1CutArt.ts)
