@@ -1,6 +1,6 @@
 /**
  * 8-6's FLYING PLAYED BY TOUCH on the real page (ENG-SWIM): one real finger (the browser's own touch events), moved by the people of swoopPeople.ts.
- *   node tools/inspect/swoopPlay.mjs <out dir> [--fixture swoop|swoop-six|swoop-land|swoop-on] [--hand 0.3|0.5] [--seed n] [--follow] [--beat <folded s>,<held s>] [--every n] [--from s] [--max s] [--live] [--page <url>] [--way whole]
+ *   node tools/inspect/swoopPlay.mjs <out dir> [--fixture swoop|swoop-six|swoop-land|swoop-on] [--hand 0.3|0.5] [--seed n] [--follow] [--beat <folded s>,<held s>] [--every n] [--from s] [--max s] [--live] [--misses] [--page <url>] [--way whole]
  *   ONLY=upright|sideways DPR=1|2 PORT=n
  * One engine step at a time, a still every n steps (from --from s on); --live: in real time, the engine on its own clock, a still at the start and the end. --page: the toy's built page
  * (tools/testlink/build.py --toy w86, served) in place of the dev server's.
@@ -32,11 +32,13 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter((o) => 
   const touch = async (on) => { if (on === down) return; down = on; await cdp.send('Input.dispatchTouchEvent', { type: on ? 'touchStart' : 'touchEnd', touchPoints: on ? [{ x: width * 0.78, y: height * 0.82, id: 1 }] : [] }); };
   const t0 = Date.now();
   for (let k = 0; ; k++) {
-    const s = await page.evaluate((go) => { const e = window.__fly(); if (go) { e.isPaused = true; e.update(1 / 30); e.render(); } const q = e.pieces.find((z) => z.kind === 'swoop'), want = q.done ? false : window.__hand(q, e.gameTime); return { want, done: q.done, crest: q.crest, lost: q.lost, woken: q.woken, bumps: q.bumps, all: q.done || !go ? q.log.map((z) => z.what) : null }; }, !live);
+    const s = await page.evaluate((go) => { const e = window.__fly(); if (go) { e.isPaused = true; e.update(1 / 30); e.render(); } const q = e.pieces.find((z) => z.kind === 'swoop'), want = q.done ? false : window.__hand(q, e.gameTime); return { want, done: q.done, crest: q.crest, lost: q.lost, woken: q.woken, bumps: q.bumps, fps: e.fps ?? 0 }; }, !live);
     const t = live ? (Date.now() - t0) / 1000 : k / 30;
     if (!live && k % every === 0 && t >= from) await page.screenshot({ path: path.join(out, `${id}-${String(n++).padStart(4, '0')}.png`) });
     if (s.done || t > most) {
       console.log(id, `hand ${hand}${has('follow') ? ', follows her' : ''}: ${s.done ? `DONE in ${t.toFixed(1)} s` : `not there after ${t.toFixed(0)} s, crest ${s.crest}`}, tries lost ${s.lost}, woke somebody ${s.woken}, bumps ${s.bumps}`);
+      // (each miss: which crown he was making for, how far from its middle, and how he came: for reading a hand that sticks somewhere)
+      if (has('misses')) console.log(await page.evaluate(() => { const q = window.__fly().pieces.find((z) => z.kind === 'swoop'); return q.log.filter((z) => ['fold', 'open', 'catch', 'thump', 'flank', 'climb', 'soft'].includes(z.what) && z.x > q.crests[Math.min(q.crest, q.crests.length - 2)].x + 40).map((z) => { const c = q.crests[q.crest + (q.done ? 0 : 1)]; return `${z.what}@${(z.x - c.x).toFixed(0)},${(c.y - z.y).toFixed(0)}/${z.t.toFixed(2)}`; }).slice(-40).join(' '); }));
       if (!s.done) bad++;
       if (live) { await page.waitForTimeout(700); await page.screenshot({ path: path.join(out, `${id}-end.png`) }); }
       break;

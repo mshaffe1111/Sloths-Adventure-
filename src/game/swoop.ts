@@ -87,7 +87,7 @@ export const keepOf = (v: number): number => {
 /** how high a drop at v takes him over the point where he is let out of the turn (px): it only grows with v */
 export const riseOf = (v: number): number => { const u = v * keepOf(v) * Math.sin((SWOOP.up * Math.PI) / 180); return (u * u) / (2 * SWOOP.rise); };
 
-export function swoopStep(f: Flight, held: boolean, T: Treetops, dt: number, out: SwoopEvent[], /** his leap from this perch (px/s) */ leap: number = SWOOP.leap, /** the leaf's kindness over a bed: 1 as the rules say; more after he missed the same crown a few times: he may open sooner and later, and it stops him harder */ kind = 1): void {
+export function swoopStep(f: Flight, held: boolean, T: Treetops, dt: number, out: SwoopEvent[], /** his leap from this perch (px/s) */ leap: number = SWOOP.leap, /** the leaf's kindness over a bed: 1 as the rules say; more after he missed the same crown a few times: he may open sooner and later, it stops him harder, and he falls slower over it */ kind = 1): void {
   const S = SWOOP, was = f.mode;
   if (!held) f.stale = false;
   const hold = held && !f.stale;
@@ -111,7 +111,7 @@ export function swoopStep(f: Flight, held: boolean, T: Treetops, dt: number, out
   }
   // ── the way he goes
   if (f.mode === 'dive') {
-    f.vy = Math.min(S.most, f.vy + S.fall * (f.vy < 0 ? 1.5 : 1 - Math.pow(f.vy / S.most, 3)) * dt);
+    f.vy = Math.min(S.most, f.vy + (S.fall / (T.crown(f.x) ? kind : 1)) * (f.vy < 0 ? 1.5 : 1 - Math.pow(f.vy / S.most, 3)) * dt);
     f.vx += (S.across - f.vx) * Math.min(1, S.settle * dt);
   } else if (f.mode === 'turn') {
     let v = Math.hypot(f.vx, f.vy), a = Math.atan2(f.vy, f.vx);
