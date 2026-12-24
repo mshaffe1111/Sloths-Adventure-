@@ -2,3 +2,6 @@
 844x390 Normal two thumbs: THROUGH 95.8 s | minute + round 1 36.5, round 2 15.7, round 3 38.0, end 5.6 | hearts 0+0+0 | flicks and taps with the left thumb down 4, he stopped at 0 of them | errors 0
 320x568 Normal two thumbs: THROUGH 99.1 s | minute + round 1 39.4, round 2 17.7, round 3 36.5, end 5.6 | hearts 0+1+0 | flicks and taps with the left thumb down 4, he stopped at 0 of them | errors 0
 844x390 Easy two thumbs: THROUGH 91.5 s | minute + round 1 31.2, round 2 16.7, round 3 38.0, end 5.6 | hearts 0+0+0 | flicks and taps with the left thumb down 4, he stopped at 0 of them | errors 0
+390x844 Normal two thumbs: THROUGH 95.1 s | minute + round 1 36.3, round 2 15.2, round 3 38.1, end 5.6 | hearts 0+0+0 | flicks and taps with the left thumb down 4, he stopped at 0 of them | errors 0 | after the double-tap cure
+844x390 Normal two thumbs: THROUGH 98.2 s | minute + round 1 36.5, round 2 15.2, round 3 40.8, end 5.6 | hearts 0+0+0 | flicks and taps with the left thumb down 4, he stopped at 0 of them | errors 0 | taps every place in round 3 twice
+390x844 Normal two thumbs: THROUGH 98.6 s | minute + round 1 36.6, round 2 15.7, round 3 40.7, end 5.6 | hearts 0+0+0 | flicks and taps with the left thumb down 4, he stopped at 0 of them | errors 0 | taps every place in round 3 twice

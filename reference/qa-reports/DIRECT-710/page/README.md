@@ -10,4 +10,5 @@ Played by two thumbs, real touch events, the left one walking, the right one fli
 | 844 x 390, Easy | 92 s | 0 |
 All through, no page error. In each run the right thumb struck four times while the left was down; he never stopped. (SCOUT-W7 tried twelve such cases one by one on three screens: REPORTED.)
 Looked at: `round-1-upright.jpg` (the slab turns gold before the wave, the ring in the wall is the brightest thing), `sideways.jpg`, `the-end-upright.jpg`. In `round-1-upright.jpg` my hand loses two hearts in the third wave: its own clumsiness, mended since.
+**7:43 PM, one more cure:** a finger that taps twice on a place in round 3 no longer loses what was laid before (DIRECT-65's find). Played again: once as above, 95 s, and twice with every tap in round 3 doubled, 98 s sideways and 99 s upright, no heart lost. The page of 42f4cdd7d still has the fault.
 **No person has played it.**

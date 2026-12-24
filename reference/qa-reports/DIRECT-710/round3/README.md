@@ -29,6 +29,7 @@
 
 **The answer to "does it end on a laugh":** I think so. The scratch comes three times, small, small, and then the big one, and the line explains it.
 **A stumble is not part of the road:** if he comes back to where he has been since his last knock, what lay between is dropped, and one sees it go. Before, one slip off the stairs led the giant past the safe stone, and a right sentence failed in 160 of 200 (`stumble.cjs`); now in none.
+**A finger that taps twice** (found by DIRECT-65 on the engine, 7:40 PM): a second knock on the last place threw away every knock before it, so the third sentence could never be laid (`twice.cjs`). Now it is laid already, and only the way since is forgotten.
 **His eyes tell it** (the lead, 6:47 PM): while Pokey stands for his breath they run along the road, as the hand will. Is Pokey on it, they stop at him, go wide and blink; else they come to its end.
 **What I'd watch:** the third sentence is where a child may get stuck: 2.6 on average. The wrong order along the floor fails even on the plain stone, and only the red ring says why.
 **Round 2** is in the shell too (`../round2/part2.js`), with SCOUT-W7's new drawings; a lying slab counts 28 high for his feet now, as the engine needs it.

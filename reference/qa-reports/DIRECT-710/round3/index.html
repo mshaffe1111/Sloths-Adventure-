@@ -412,7 +412,8 @@ function fall(s, dt) { if (s.air || s.y > onStep(s, 7) + 9) { s.air = true; cons
 /** A STUMBLE IS NOT PART OF THE ROAD: since his last knock, if he comes back to where he has been, what lay between goes (he slid off the stairs once, and the giant's way led past the safe stone) */
 function detour(s) { const P = s.path, n = P.length - 1, from = s.knocks[s.knocks.length - 1].i; let L = 0; for (let j = n - 1, cut = -1; j >= from; j--) { L += Math.hypot(P[j + 1][0] - P[j][0], P[j + 1][1] - P[j][1]); if (L > 30 && Math.hypot(P[j][0] - P[n][0], P[j][1] - P[n][1]) < 12) cut = j; if (j === from && cut >= 0) P.splice(cut + 1, n - cut - 1); } }
 /** each place counts once: knock on it again, and the old knock goes, with all that came before it */
-function knock(s, q) { const old = s.knocks.findIndex((k) => k.q === q); if (old >= 0) s.knocks = s.knocks.slice(old + 1); s.knocks.push({ q, i: s.path.length, x: s.x, y: s.y }); s.path.push([s.x, s.y]); const d = s.knocks[0].i; s.path = s.path.slice(d); for (const k of s.knocks) k.i -= d; s.bad = null; s.ev.push('knock'); }
+function knock(s, q) { const l = s.knocks[s.knocks.length - 1]; if (l && l.q === q) { s.path = s.path.slice(0, l.i + 1); s.bad = null; s.ev.push('knock'); return; } // (twice on the last one, as a finger does: it is laid already, and only the way since goes)
+  const old = s.knocks.findIndex((k) => k.q === q); if (old >= 0) s.knocks = s.knocks.slice(old + 1); s.knocks.push({ q, i: s.path.length, x: s.x, y: s.y }); s.path.push([s.x, s.y]); const d = s.knocks[0].i; s.path = s.path.slice(d); for (const k of s.knocks) k.i -= d; s.bad = null; s.ev.push('knock'); }
 // lays SCOUT-W7's drawing (films.js, brow.js, hand.js, hand3.js) behind the rule. Decides nothing.
 const v={};ROOM3.steps=Q.step.filter(q=>q[2]<200); // the stairs turned round: they rise toward the middle
 const fresh=()=>Object.assign(v,{ear:1,wide:0,smile:.2,shake:0,dust:[],was:0,said:0,line:-99,lost:-99,walk:0,sc:0,road:null});
