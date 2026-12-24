@@ -86,7 +86,7 @@ test('each find sits in its own stage, on ground the player can reach, clear of 
     assert.equal(c.hidden, !plain && expected.kind !== 'note' && expected.kind !== 'snail', `${l.id}: a fern hides it, unless it is a note, the snail or in plain sight`);
     const plat = stage.platforms.find((p) => p.type === 'solid' && c.x >= p.x && c.x <= p.x + p.width && Math.abs(p.y - (c.y + 26)) < 1);
     assert.ok(plat, `${l.id}: the find stands on a solid platform`);
-    // (or he swims to it, once all that opens its water is done: 6-7's letter lies at the bottom of the mill's pool, and direct/level67.test.ts has him fetch it. The check's floors are
+    // (or he swims to it, once all that opens its water is done: 6-7's letter lies at the bottom of the mill's pool, and directLevel67.test.ts has him fetch it. The check's floors are
     //  those he stands on, never a bed)
     const swum = plat!.bed && swimsTo(stageAt(mudDug(stage), () => true))(c.x, c.y);
     assert.ok(res.reachableIds.includes(plat!.id) || swum, `${l.id}: the platform is reachable`);

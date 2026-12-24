@@ -243,16 +243,17 @@ export const WAYSIDE: Record<number, WorldWay> = {
       // (6-6 is hand-made, direct/level66.ts: he says it as he sits down in the first pod he is called to; the lead, 12-23)
       6: flickerOn('fireflies:called', 'Don\'t look at me. Look where I\'m lighting.'),
       // (from the bank by the first raft on, up the shaft and along the channel: no lesson comes there. Half way he was in the swings, and theirs took it down in 4 plays of 8;
-      //  direct/level67.test.ts holds the bank there)
+      //  directLevel67.test.ts holds the bank there)
       7: petal({ x0: 5124, x1: 7220, y0: 1230, y1: 1430 }, 'The sealed note sits in the satchel. He doesn\'t touch it. He knows exactly where it is.'),
       // (on the shelf of beat 8, both settings: DIRECT-68's test holds the shelf there)
       8: petal({ x0: 1815, x1: 2136, y0: 1170, y1: 1170 }, 'He saves Dot\'s spot. Flicker takes it. Roomy, for a firefly.'),
       // (9: none. 6-9 is hand-made, direct/level69.ts, and says it itself as he comes under the dark lid; the lead, 12-23)
     },
     hurt: [
-      hDot('The water\'s watching. Don\'t give it anything to talk about.', 1, 5),
-      hDot('Up, up, before the mangrove gets ideas.', 1, 5),
+      hDot('The water\'s watching. Don\'t give it anything to talk about.', 1, 4),
+      hDot('Up, up, before the mangrove gets ideas.', 1, 4), // (neither of the two in 6-5: one was a third time in one world, READ-1 and the lead)
       hPetal('The petal warms against his wrist until he is on his feet again.', 6, 9),
+      hPokey('Something smells like lunch. I hope it isn\'t me.', 5, 5), // (6-5: the lead's words, 12-23)
     ],
   },
   // alone among the statues: the quiet has a shape

@@ -10,7 +10,7 @@ import type { GeneratedStage } from '../stageGenerator.ts';
 import type { OpenWaterPiece } from './openWaterPiece.ts';
 import { drawDeepWater, drawFloat, drawGush, drawMast, drawMurk, murkBehind, murkShut, drawUnderBanks, drawWetFloor, warmTide } from '../tideArt.ts';
 import type { WaterCover } from '../protoArt.ts';
-import { UNDER_BANK, UNDER_BED, drawClearBehind, drawClearSteps, warmOpenWater, type Bed } from '../openWaterArt.ts';
+import { underBank, UNDER_BED, drawClearBehind, drawClearSteps, drawMudBehind, warmOpenWater, type Bed } from '../openWaterArt.ts';
 import type { OpenWaterRow } from '../openWater.ts';
 import { depthAt, SWIM, SWIM_BODY, type CalmPool } from '../swim.ts';
 import { climbedName, TIDE_LOOK, deckAt, DRY, FLOATS, isPuddle, markAfter, mastUp, speedOf, TIDE, tideMoves, tideRests, whenDone, type MastRow, type TideLaid, type TideMark } from '../tide.ts';
@@ -317,7 +317,10 @@ export class TidePiece implements StagePiece {
         drawDeepWater(ctx, row, r.bed, v);
         if (row.kind === 'clear' && q.y < DRY) drawClearBehind(ctx, row, this.open?.stands[r.water] ?? [], host.t, v);
         if (row.kind === 'clear' && q.y < DRY) drawClearSteps(ctx, row, this.theirs()?.beds[r.water] ?? [], v);
-        if (row.kind === 'clear' && q.y < DRY) drawUnderBanks(ctx, row, this.open?.front(r.water), host.t, v);
+        if (row.kind === 'clear' && q.y < DRY) drawUnderBanks(ctx, row, host.t, v);
+        // (and the gray where it has come, over that deep and behind the banks)
+        const front = row.kind === 'clear' && q.y < DRY ? this.open?.front(r.water) : undefined;
+        if (front !== undefined) drawMudBehind(ctx, row, front, row.mud!.from === 'left' ? 1 : -1, host.t, v, this.theirs()!.beds[r.water], this.open!.stands[r.water]);
         if (this.murky(q)) murkBehind(ctx, r, q.clear, r.bed, host.t, v);
         // (behind the bank it comes out of)
         const m = q.move, g = m && r.moves[m.k].gush;
@@ -340,7 +343,7 @@ export class TidePiece implements StagePiece {
   }
   /** a tide's water down to its bed: the water's own picture and the deep under it (tideArt.ts drawDeepWater) are solid together, deeper than that picture alone */
   covers(_host: PieceHost, out: WaterCover[]) {
-    for (const q of this.tides) if (q.water.kind === 'clear' && q.water.y < DRY) out.push({ x0: q.water.x0 - UNDER_BANK, x1: q.water.x1 + UNDER_BANK, top: q.water.y + 2, foot: q.row.bed + UNDER_BED });
+    for (const q of this.tides) if (q.water.kind === 'clear' && q.water.y < DRY) out.push({ x0: q.water.x0 - underBank(), x1: q.water.x1 + underBank(), top: q.water.y + 2, foot: q.row.bed + UNDER_BED });
   }
   /** for the tests and the bots: where a tide's top is now */
   top(id: string): number { return this.tides.find((q) => q.row.id === id)!.y; }

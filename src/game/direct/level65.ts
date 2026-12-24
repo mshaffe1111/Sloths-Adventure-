@@ -110,8 +110,9 @@ function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
   x += 980;
   // HIDE 3, OUT, OVER, IN: two gaps, an otter on a post in each, and he goes over his head. THE BRAVE WAY: from the first lip over the middle basket and out of the watch in one free time
   beat('4 out and over', x, x + 1340, {
-    floors: [ground(x, x + 170, 110, true), ground(x + 170, x + 580, 90, false, true), isle(x + 700, x + 1000, 50), ground(x + 1126, x + 1486, 84, true, true)], flags: [at(x + 60, 110)],
-    water: [gray(x + 580, x + 700), gray(x + 1000, x + 1126)],
+    floors: [ground(x, x + 170, 110, true), ground(x + 170, x + 580, 90, false, true), isle(x + 664, x + 1000, 50), ground(x + 1126, x + 1486, 84, true, true)], flags: [at(x + 60, 110)],
+    // (the first gap is 84 px: out of the basket he sets off from a stand, and with a light tap on the Jump button he comes down 98 px on. It was 120, and everybody who tapped fell there: READ-1, 12-23)
+    water: [gray(x + 580, x + 664), gray(x + 1000, x + 1126)],
     lunch: [{ x0: x + (easy ? 420 : 440), x1: x + 1130, floor: up(80), ...(easy ? {} : { free: FREE }), at: [[x + 370, up(90)], [x + (easy ? 750 : 805), up(50)]], otters: [{ x: x + 722, floor: up(50) }, { x: x + (easy ? 615 : 640), floor: up(28), post: 62 }, { x: x + 1063, floor: up(28), post: 62 }] }],
     says: [{ x: x + 375, text: LINES_65.hop, teach: true, warn: true, does: 'over', passX: x + 1330 }],
     petals: [petal(x + 250, 90), petal(x + 480, 90), ...arc(x + 580, x + 700, 90, 50), ...arc(x + 1000, x + 1126, 50, 84), petal(x + 1250, 84)],
@@ -194,12 +195,13 @@ function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
     petals: [petal(B + 90, 90), petal(B + 600, RAFT_UP), petal(board[0] + 170, board[2]), petal(board[0] + 260, board[2], 54), petal(E - 70, board[2], 40), ...arc(E + 260, E + 380, 28, 28)],
   });
   // HIDE 12, THE LID: one look before a gap; into the next one, and it breaks; and he runs for the roots, two of the leaps wide and high, the spear in the first two gaps
-  const R = E + 1690, breaks = R - 90;
+  // (Easy: the first gap is one a light tap clears from where he stood still, a step back from the lip: 20 plays of 20 fell there eight times and were lifted over, 12-23)
+  const R = E + 1690, breaks = R - 90, lid = E + (easy ? 855 : 890);
   beat('13 the lid', E + 420, R + 930, {
-    floors: [ground(E + 380, E + 770, 28, true, true), ground(E + 890, E + 1100, 28, true, true), ground(E + 1320, R, 28, true, true), pier(R + 385, R + 520, 104), pier(R + 648, R + 783, 166)], flags: [at(E + 425, 28), at(R - 45, 28)],
-    water: [gray(E + 770, E + 890), gray(E + 1100, E + 1320, [[E + 1164, E + 1256, 50]]), gray(R, R + 930, [[R + 110, R + 250, 40]])], rings: [{ at: [R + 55, R + 318], up: 'spear' }],
+    floors: [ground(E + 380, E + 770, 28, true, true), ground(lid, E + 1100, 28, true, true), ground(E + 1320, R, 28, true, true), pier(R + 385, R + 520, 104), pier(R + 648, R + 783, 166)], flags: [at(E + 425, 28), at(R - 45, 28)],
+    water: [gray(E + 770, lid), gray(E + 1100, E + 1320, [[E + 1164, E + 1256, 50]]), gray(R, R + 930, [[R + 110, R + 250, 40]])], rings: [{ at: [R + 55, R + 318], up: 'spear' }],
     lunch: [{ x0: E + (easy ? 618 : 640), x1: R - 70, floor: up(28), at: [[E + 500, up(28)], [E + (easy ? 1380 : 1470), up(28)]], otters: [{ x: E + (easy ? 812 : 830), floor: up(28), post: 62 }, { x: E + (easy ? 1210 : 1235), floor: up(50) }, { x: E + (easy ? 1606 : 1634) }], breaks, ...(easy ? {} : { free: SHORT, dash: true }) }],
-    petals: [petal(E + 640, 28), ...arc(E + 770, E + 890, 28, 28), petal(E + 1050, 28), petal(R + 180, 40), petal(R + 452, 104), petal(R + 584, 166, 84), petal(R + 715, 166)],
+    petals: [petal(E + 640, 28), ...arc(E + 770, lid, 28, 28), petal(E + 1050, 28), petal(R + 180, 40), petal(R + 452, 104), petal(R + 584, 166, 84), petal(R + 715, 166)],
   });
   // 9 SHE STAYS. No card, no petal, no flag past the first hop
   const z = R + 1350, r9: Root[] = [[z + 130, z + 265, 96], [z + 355, z + 450, 118], [z + 512, z + 2230, 100]];

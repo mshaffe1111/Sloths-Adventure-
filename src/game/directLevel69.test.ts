@@ -187,6 +187,27 @@ test('no line is taken down before it can be read: from where it is said he may 
   for (const s of SETTINGS) for (const q of L(s).beats.flatMap((b) => b.says ?? [])) assert.ok(q.passX! - q.x >= 285 * (0.7 + readMs(q.text) / 1000), `${s} '${q.text}': ${q.passX! - q.x} px`);
 });
 
+test('the old manatee lies in the water: his foot 46 under the top of it, as at the great leaf (roofLeafPiece.ts); whoever has legs or a shell sits on wood', () => {
+  for (const s of SETTINGS) for (const b of L(s).beats) for (const q of b.inDark ?? []) {
+    const w = b.water!.find((k) => q.x > k.x0 && q.x < k.x1)!, root = (w.roots ?? []).some((r) => q.x > r.x0 && q.x < r.x1 && w.y - r.up === q.y);
+    if (q.who === 'manatee' || q.who === 'calf') assert.equal(q.y - w.y, 46, `${s} ${q.who} ${q.x}`); else assert.ok(root, `${s} ${q.who} ${q.x} at ${q.y}`);
+  }
+});
+
+test('no step under 10 px between two grounds: the higher one is drawn as a block with a straight edge (READ-2, Easy, 6 px)', () => {
+  for (const s of SETTINGS) {
+    const f = L(s).beats.flatMap((b) => b.floors ?? []).filter((q) => q.y < SEA).sort((a, b) => a.x0 - b.x0);
+    for (let i = 1; i < f.length; i++) { const up = Math.abs(f[i].y - f[i - 1].y); assert.ok(f[i].x0 - f[i - 1].x1 > 1 || up === 0 || up >= 10, `${s} x ${f[i].x0}: ${up} px`); }
+  }
+});
+
+test('nobody in the dark has his head on somebody else (READ-1: two turtles, one head)', () => {
+  for (const s of SETTINGS) {
+    const heads = L(s).beats.flatMap((b) => b.inDark ?? []).map((q) => q.x + (q.left ? -40 : 40)).sort((a, b) => a - b);
+    for (let i = 1; i < heads.length; i++) assert.ok(heads[i] - heads[i - 1] >= 60, `${s} x ${heads[i]}`);
+  }
+});
+
 test('flags never more than 2300 px apart, one just before the crux and three inside it; 90 to 130 petals', () => {
   for (const s of SETTINGS) {
     const f = [L(s).spawn.x, ...all(s, 'flags').map((q) => q.x), L(s).exit.x], c = MARKS_69[s].crux;
