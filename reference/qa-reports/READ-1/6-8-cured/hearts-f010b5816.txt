@@ -1,0 +1,33 @@
+6-8 child normal fake 1 shrine t 218 hearts lost 5 540/1650@168 535/1650@173 535/1650@177 535/1650@182 535/1650@186
+6-8 child normal fake 10 shrine t 188 hearts lost 1 767/1290@161
+6-8 child normal fake 11 shrine t 201 hearts lost 3 869/2620@108 781/1290@174 795/1290@177
+6-8 child normal fake 2 shrine t 196 hearts lost 2 761/1290@167 800/1290@172
+6-8 child normal fake 3 shrine t 192 hearts lost 3 749/2194@126 799/1290@161 785/1290@165
+6-8 child normal fake 4 shrine t 187 hearts lost 1 768/1290@159
+6-8 child normal fake 5 shrine t 182 hearts lost 0 
+6-8 child normal fake 6 shrine t 230 hearts lost 4 398/2540@134 789/1290@199 764/1290@202 768/1290@207
+6-8 child normal fake 7 shrine t 177 hearts lost 0 
+6-8 child normal fake 8 shrine t 188 hearts lost 2 795/1290@155 800/1290@160
+6-8 child normal fake 9 shrine t 242 hearts lost 2 644/2540@151 759/1290@220
+6-8 child normal pad 1 shrine t 175 hearts lost 1 772/1290@154
+6-8 child normal pad 10 shrine t 216 hearts lost 4 1461/2990@109 775/1290@184 768/1290@189 768/1290@194
+6-8 child normal pad 11 shrine t 230 hearts lost 2 1487/2990@94 1394/2990@117
+6-8 child normal pad 2 shrine t 190 hearts lost 2 770/1290@160 780/1290@166
+6-8 child normal pad 3 shrine t 204 hearts lost 2 786/1290@173 778/1290@177
+6-8 child normal pad 4 shrine t 188 hearts lost 0 
+6-8 child normal pad 5 shrine t 220 hearts lost 2 1721/2582@137 786/1290@196
+6-8 child normal pad 6 shrine t 189 hearts lost 0 
+6-8 child normal pad 7 shrine t 170 hearts lost 1 775/1290@149
+6-8 child normal pad 8 shrine t 214 hearts lost 6 764/1290@143 540/1650@155 535/1650@159 535/1650@164 535/1650@168 798/1290@184
+6-8 child normal pad 9 shrine t 181 hearts lost 0 
+6-8 child normal touch 1 shrine t 159 hearts lost 0 
+6-8 child normal touch 10 shrine t 174 hearts lost 0 
+6-8 child normal touch 11 shrine t 211 hearts lost 2 628/2540@92 627/2540@95
+6-8 child normal touch 2 shrine t 169 hearts lost 0 
+6-8 child normal touch 3 shrine t 229 hearts lost 1 759/2524@131
+6-8 child normal touch 4 shrine t 172 hearts lost 0 
+6-8 child normal touch 5 shrine t 165 hearts lost 0 
+6-8 child normal touch 6 shrine t 154 hearts lost 0 
+6-8 child normal touch 7 shrine t 182 hearts lost 2 1524/2990@86 1524/2990@89
+6-8 child normal touch 8 shrine t 166 hearts lost 0 
+6-8 child normal touch 9 shrine t 202 hearts lost 0 

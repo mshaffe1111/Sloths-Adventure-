@@ -1,0 +1,33 @@
+6-8 child normal fake 1 shrine t 194 hearts lost 0 
+6-8 child normal fake 10 shrine t 180 hearts lost 0 
+6-8 child normal fake 11 shrine t 180 hearts lost 1 819/2194@121
+6-8 child normal fake 2 shrine t 217 hearts lost 3 382/2540@106 398/2540@120 925/1140@191
+6-8 child normal fake 3 shrine t 189 hearts lost 0 
+6-8 child normal fake 4 shrine t 199 hearts lost 0 
+6-8 child normal fake 5 shrine t 185 hearts lost 0 
+6-8 child normal fake 6 shrine t 229 hearts lost 2 398/2540@134 1717/2582@149
+6-8 child normal fake 7 shrine t 212 hearts lost 0 
+6-8 child normal fake 8 shrine t 185 hearts lost 0 
+6-8 child normal fake 9 shrine t 199 hearts lost 0 
+6-8 child normal pad 1 shrine t 186 hearts lost 0 
+6-8 child normal pad 10 shrine t 187 hearts lost 0 
+6-8 child normal pad 11 shrine t 243 hearts lost 3 1487/2990@94 1394/2990@117 664/2540@149
+6-8 child normal pad 2 shrine t 178 hearts lost 0 
+6-8 child normal pad 3 shrine t 200 hearts lost 0 
+6-8 child normal pad 4 shrine t 194 hearts lost 0 
+6-8 child normal pad 5 shrine t 198 hearts lost 0 
+6-8 child normal pad 6 shrine t 190 hearts lost 0 
+6-8 child normal pad 7 shrine t 178 hearts lost 0 
+6-8 child normal pad 8 shrine t 169 hearts lost 0 
+6-8 child normal pad 9 shrine t 195 hearts lost 0 
+6-8 child normal touch 1 shrine t 186 hearts lost 1 643/2540@96
+6-8 child normal touch 10 shrine t 180 hearts lost 0 
+6-8 child normal touch 11 shrine t 179 hearts lost 0 
+6-8 child normal touch 2 shrine t 172 hearts lost 0 
+6-8 child normal touch 3 shrine t 194 hearts lost 0 
+6-8 child normal touch 4 shrine t 181 hearts lost 0 
+6-8 child normal touch 5 shrine t 176 hearts lost 0 
+6-8 child normal touch 6 shrine t 177 hearts lost 0 
+6-8 child normal touch 7 shrine t 200 hearts lost 1 1524/2990@86
+6-8 child normal touch 8 shrine t 173 hearts lost 0 
+6-8 child normal touch 9 shrine t 203 hearts lost 0 
