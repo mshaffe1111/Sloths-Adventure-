@@ -299,8 +299,10 @@ export class GolemPiece extends CopyHandPiece {
     // (THE SLAB SAVES HIM, and looks it: a light edge of its own, and gold from a second before the knock that sends the wave till the wave is by)
     if (f.slab !== 'gone' && !f.down) {
       const S = f.row.slab, next = this.it.todo[0], warm = f.waves.length > 0 || (f.awake && !!next && next.k === 'punch' && f.onRune(next.x, next.f) && next.at - this.it.t < 1);
-      ctx.save(); ctx.strokeStyle = warm ? '#ffd98a' : '#d5dbe4'; ctx.lineWidth = warm ? 6 : 4; if (warm) { ctx.shadowColor = '#ffd98a'; ctx.shadowBlur = 10; }
-      ctx.beginPath(); ctx.moveTo(S.x0 + 2, F - 4); ctx.lineTo(S.x0 + 24, F - 29); ctx.lineTo(S.x1 - 24, F - 29); ctx.lineTo(S.x1 - 2, F - 4); ctx.stroke(); ctx.restore();
+      ctx.beginPath(); ctx.moveTo(S.x0 + 2, F - 4); ctx.lineTo(S.x0 + 24, F - 29); ctx.lineTo(S.x1 - 24, F - 29); ctx.lineTo(S.x1 - 2, F - 4);
+      if (warm) { ctx.strokeStyle = '#ffd98a55'; ctx.lineWidth = 16; ctx.stroke(); }
+      ctx.strokeStyle = warm ? '#ffd98a' : '#d5dbe4'; ctx.lineWidth = warm ? 6 : 4; ctx.stroke();
+      ctx.strokeStyle = C.dark; ctx.lineWidth = 4;
     }
     if (f.slab === 'cracked') { const m = (f.row.slab.x0 + f.row.slab.x1) / 2; ctx.beginPath(); ctx.moveTo(m - 8, F - 28); ctx.lineTo(m + 6, F - 17); ctx.lineTo(m - 4, F - 4); ctx.moveTo(m + 6, F - 17); ctx.lineTo(m + 26, F - 9); ctx.stroke(); }
     ctx.restore();
@@ -437,9 +439,8 @@ export class GolemPiece extends CopyHandPiece {
     if (S && this.fight.part === 'three' && S.mode === 'ear' && S.knocks.length && S.still > 0.15) { ctx.lineWidth = 5; ctx.strokeStyle = '#ffd98a55'; ctx.beginPath(); ctx.arc(hero.x, hero.y - 116, 12, 0, 7); ctx.stroke(); ctx.strokeStyle = '#ffd98a'; ctx.beginPath(); ctx.arc(hero.x, hero.y - 116, 12, -1.57, -1.57 + (6.283 * Math.min(S.still, SAID.breath)) / SAID.breath); ctx.stroke(); }
     if (this.fight.part === 'end' && this.since >= RUNE.end.says && this.since < RUNE.end.says + RUNE.end.for) {
       const v = host.view, words = GOLEM_ITCH.split(' '), half = v.w > 700 ? words.length : 5;
-      ctx.fillStyle = '#ffe9b8'; ctx.font = "700 27px 'Outfit', sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.shadowColor = '#000'; ctx.shadowBlur = 8;
-      [words.slice(0, half), words.slice(half)].forEach((w, i) => ctx.fillText(w.join(' '), this.middle, v.y + v.h * 0.16 + i * 34));
-      ctx.shadowBlur = 0;
+      ctx.fillStyle = '#ffe9b8'; ctx.font = "700 27px 'Outfit', sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = 6; ctx.strokeStyle = '#23262dcc';
+      [words.slice(0, half), words.slice(half)].forEach((w, i) => { const y = v.y + v.h * 0.16 + i * 34; ctx.strokeText(w.join(' '), this.middle, y); ctx.fillText(w.join(' '), this.middle, y); });
     }
     ctx.fillStyle = C.bits;
     for (const b of this.bits) { ctx.globalAlpha = Math.min(1, b.t * 2); ctx.beginPath(); ctx.arc(b.x, b.y, 4.5, 0, 7); ctx.fill(); }
