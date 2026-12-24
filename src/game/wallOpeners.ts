@@ -17,7 +17,7 @@ interface Stage { platforms: readonly Platform[]; ropes?: readonly Rope[]; gaits
   rollers?: ReadonlyArray<{ edges?: unknown; gateId?: number; stones: ReadonlyArray<{ x: number; floor: number }> }> }
 
 export function wallOpeners(stage: Stage): Opener[] {
-  const out: Opener[] = [], P = stage.platforms, proto = stage.proto as { wants?: readonly Row[]; leads?: readonly Lead[] } | undefined;
+  const out: Opener[] = [], P = stage.platforms, proto = stage.proto as { wants?: readonly Row[]; leads?: readonly Lead[]; ring?: { x0: number; x1: number; wallId: number } } | undefined;
   // (3-3: the giant's last stamp. It comes to him from where he passes `from`, along the floor, to the wall)
   for (const g of stage.gaits ?? []) { const w = g.closing && P.find((p) => p.id === g.closing!.wall); if (w) out.push({ wall: w.id, places: [{ x: g.from, y: g.y, to: g.from < w.x ? w.x : w.x + w.width }] }); }
   // (3-9, one who wants something and lifts it when it is calmed. That each can be done where it stands is wants/check.ts's and puzzleCheck.ts's word; that he gets there, this one's)
@@ -31,6 +31,8 @@ export function wallOpeners(stage: Stage): Opener[] {
     if (places) out.push({ wall: q.wall, places });
   }
   const mid = (id: number): Place | undefined => { const p = P.find((q) => q.id === id); return p && { x: p.x + p.width / 2, y: p.y }; };
+  // (the old ambush ring, 1-9's and the rolled 3-9's: its wall gives way as the last animal in it is down)
+  const ring = proto?.ring, end = ring && P.find((p) => p.id === ring.wallId); if (ring && end) out.push({ wall: end.id, places: [{ x: (ring.x0 + ring.x1) / 2, y: end.y + end.height }] });
   // (World 7. A stone face he stands before: its gate. Whether he is through before it sags is the level's own test's word)
   for (const f of stage.faces ?? []) { const at = f.gate ? mid(f.ask) : undefined; if (at) out.push({ wall: f.stone, places: [at] }); }
   // (7-1's great door: its toe. What shuts its mouth is the piece that stands on the floor there)
