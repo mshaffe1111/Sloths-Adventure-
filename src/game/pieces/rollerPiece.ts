@@ -13,6 +13,8 @@ import { drawLitWord, warmLitWords } from '../litWordArt.ts';
 import { LIT, wordLit } from '../litWord.ts';
 import { breathNow } from '../faceStone.ts';
 import { STONE_MOMENTS, CATCH, lookNow, NAP, napNow, napTime, NOSE, noseNow, STIR, givesNow, LEAN, leanBreath, leanFace, newRollerRun, rollerLook, solidNow, stepRoller, inHollow, lies, onMoss, runView, SHORT, sitHop, SITS, WANTS, wantsHop, wantsRock, slopeAt, type Around, type RollerEvent, type RollerLaid, type RollerLook, type RollerRun, type RollerStone, slideView, SLIDE_VIEW } from '../roller.ts';
+import { stoneHand, stoneSocket, stoneStele } from '../heavyStone.ts';
+import { slopesPainted } from '../protoArt.ts';
 import { drawGate, drawHollow, drawRim, drawSigh, drawMoss, drawRoller, drawSlip, drawSlope, drawVine, drawWorn } from '../rollerArt.ts';
 
 /** half his body, as the walls hold him (engine.ts) */
@@ -62,7 +64,9 @@ export class RollerPiece implements StagePiece {
   private last = NaN;
   private readonly his = { x: 0, y: 0 };
   private readonly at = { x: 0, y: 0 };
-  constructor(readonly rows: readonly RollerLaid[], vines: readonly Vine[] = []) {
+  /** rooms with edges: the holes in their floor a square one fills, one cell wide and one deep: upper left */
+  private holes?: ReadonlyArray<readonly [number, number, number]>;
+  constructor(readonly rows: readonly RollerLaid[], vines: readonly Vine[] = [], /** the whole stage stands in gray (grayPiece.ts): its slopes and vines are drawn here */ private readonly gray = false) {
     sound.warmVoices(['Stone Idol Golem']); // (they grumble and are glad in his voice, higher)
     this.hung = rows.flatMap((l, row) => (l.edges?.vines ?? []).flatMap((v) => { const vine = vines.find((q) => q.vineType === 'tree_climb' && Math.abs(q.x - v.x) < 1 && Math.abs(q.topY - v.top) < 1); if (vine) vine.step = true; return vine ? [{ row, vine, top: v.top, bottom: v.bottom }] : []; }));
     this.stones = rows.flatMap((l, row) => l.stones.map((s) => ({ s, r: newRollerRun(s), face: 0, was: 0, quarter: 0, row, gives: 0, wait: 0, off: Infinity })));
@@ -347,12 +351,16 @@ export class RollerPiece implements StagePiece {
     const p = host.player;
     this.his.x = p.x; this.his.y = p.y - 50;
     // (only what is in the picture: a whole level's stones and hollows made 20 clips a frame. 90 px of room: a sigh, a rock, a curtain's strand)
+    this.holes ??= this.rows.flatMap((l) => { const E = l.edges, F = host.platforms.filter((q) => q.type === 'solid' && q.height > 200); return E ? F.filter((q) => q.x >= E.bounds[0] && q.x + q.width <= E.bounds[1] && q.width === E.cell && q.y === E.base + E.cell && F.some((z) => Math.abs(z.x + z.width - q.x) < 1 && z.y === E.base) && F.some((z) => Math.abs(z.x - q.x - q.width) < 1 && z.y === E.base)).map((q) => [q.x, E.base, E.cell] as const) : []; });
+    const bare = this.gray || !slopesPainted();
     const v0 = host.view.x - 90, v1 = host.view.x + host.view.w + 90, on = (x0: number, x1 = x0) => x1 > v0 && x0 < v1;
-    this.rows.forEach((l, i) => { const a = l.edges?.arms; if (a && on(a.way.x0, a.gate.x + a.gate.w)) { drawSlope(ctx, a.way); drawLitWord(ctx, a.word, a.x + ARMS.slab.x, a.floor - ARMS.slab.up, Math.max(0, Math.min(1, (this.arms[i]!.shut - ARMS.word) / LIT.rise))); drawArmsBody(ctx, a, host.t, this.arms[i]!, this.his); drawGate(ctx, a.gate.x, a.gate.floor - a.gate.h * (1 - this.arms[i]!.k), a.gate.w, a.gate.floor); drawCurtain(ctx, a, this.arms[i]!.veil); if (this.arms[i]!.point) drawPointing(ctx, a, this.arms[i]!); else if (!this.arms[i]!.lift) drawLeftHand(ctx, a, 0); } });
+    this.rows.forEach((l, i) => { const a = l.edges?.arms; if (a && on(a.way.x0, a.gate.x + a.gate.w)) { if (bare) drawSlope(ctx, a.way); if (this.arms[i]!.veil < 1) { const was = ctx.globalAlpha; ctx.globalAlpha = was * (1 - this.arms[i]!.veil); stoneStele(ctx, a.x, a.floor); ctx.globalAlpha = was; } drawLitWord(ctx, a.word, a.x + ARMS.slab.x, a.floor - ARMS.slab.up, Math.max(0, Math.min(1, (this.arms[i]!.shut - ARMS.word) / LIT.rise))); drawArmsBody(ctx, a, host.t, this.arms[i]!, this.his); drawGate(ctx, a.gate.x, a.gate.floor - a.gate.h * (1 - this.arms[i]!.k), a.gate.w, a.gate.floor); drawCurtain(ctx, a, this.arms[i]!.veil, { x0: v0, x1: v1, y0: host.view.y - 20, y1: host.view.y + host.view.h + 20 }); if (this.arms[i]!.point) drawPointing(ctx, a, this.arms[i]!); else if (!this.arms[i]!.lift) drawLeftHand(ctx, a, 0); } });
+    for (const h of this.holes) if (on(h[0], h[0] + h[2])) stoneSocket(ctx, h[0], h[1], h[2]);
     for (const l of this.rows) {
+      const hand = l.edges?.hand; if (hand && on(hand.x, hand.x + 400)) stoneHand(ctx, hand.x, hand.y);
       if (l.hollow && on(l.hollow.x)) { const of = l.stones.find((s) => s.id === l.hollow!.of)!; drawHollow(ctx, l.hollow.x, l.hollow.floor ?? (of.bed ?? of).floor, of.size / 2); }
-      if (l.edges?.slope && on(l.edges.slope.x0, l.edges.slope.x1)) drawSlope(ctx, l.edges.slope);
-      for (const v of l.edges?.vines ?? []) if (on(v.x)) drawVine(ctx, v.x, v.top, v.bottom);
+      if (bare && l.edges?.slope && on(l.edges.slope.x0, l.edges.slope.x1)) drawSlope(ctx, l.edges.slope);
+      if (bare) for (const v of l.edges?.vines ?? []) if (on(v.x)) drawVine(ctx, v.x, v.top, v.bottom);
       if (l.catch && on(l.catch.hollow.x)) drawWorn(ctx, l.catch.hollow.x, l.catch.hollow.floor, CATCH.worn);
     }
     this.rows.forEach((l, i) => { const w = l.gate ?? l.catch?.gate; if (w && on(w.x, w.x + w.w)) drawGate(ctx, w.x, w.floor - w.h * (1 - this.ways[i].k), w.w, w.floor); });
@@ -384,4 +392,4 @@ export class RollerPiece implements StagePiece {
   }
 }
 
-export const ROLLER_PIECE: PieceKind = { id: 'roller', start: (stage) => (stage.rollers?.length ? new RollerPiece(stage.rollers, stage.vines) : null) };
+export const ROLLER_PIECE: PieceKind = { id: 'roller', start: (stage) => (stage.rollers?.length ? new RollerPiece(stage.rollers, stage.vines, !!stage.gray) : null) };

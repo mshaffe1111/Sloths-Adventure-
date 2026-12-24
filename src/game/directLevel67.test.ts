@@ -5,13 +5,14 @@
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { build67, CELLAR, LAND, LINES_67, WHEELS_67 } from './direct/level67.ts';
+import { build67, CELLAR, LAND, LINES_67, MILL_LOW, WHEELS_67 } from './direct/level67.ts';
 import type { DirectLayout } from './direct/lay.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { generateStage, type GeneratedStage } from './stageGenerator.ts';
 import { generateAllLevels } from './worldsData.ts';
 import { RealPlay } from './realPlay.ts';
 import { DOUBLE_RISE } from './physics.ts';
+import { setDifficulty } from './difficulty.ts';
 import { GRAY_ANKLE } from './openWater.ts';
 import { stageAt } from './tide.ts';
 import { busiestScreen, PER_SCREEN } from './petals.ts';
@@ -103,6 +104,34 @@ test('every line is up long enough to be read, in 7 plays of 8 or more (the lead
   for (const [l, n] of whole) assert.ok(n >= 7, `"${l}": read whole in ${n} of 8`);
   const had = TIDE_SKILL.order;
   try { for (const o of ORDERS.slice(1)) { TIDE_SKILL.order = ['first', ...o]; assert.deepEqual(read('kid', 'normal', true, false), lines, o.join(', ')); } } finally { TIDE_SKILL.order = had; }
+});
+
+test('who walks off the board over the first raft is one hop under it and under the channel, and gets back up to either; there he stood 270 down between two walls for good (DIRECT-64)', () => {
+  for (const s of SETTINGS) {
+    setDifficulty(s);
+    try {
+      const sim = new RealPlay('6-7', 1), at = sim.platforms.find((q) => q.y === MILL_LOW && q.width === 30 && q.height > 200)!;
+      for (const back of [true, false]) {
+        sim.stand(at.x - 110, MILL_LOW);
+        for (let i = 0; i < 60; i++) sim.frame({ right: i < 14 });
+        assert.ok(sim.p.grounded && Math.abs(sim.p.y - MILL_LOW - 90) < 3, `${s}: he is at ${Math.round(sim.p.x)}, ${Math.round(sim.p.y)}`);
+        for (let i = 0; i < 70 && !(back && i > 8 && sim.p.grounded); i++) sim.frame({ press: i === 0, jump: true, left: back && i > 6, right: !back && i > 6 });
+        assert.ok(back ? sim.p.grounded && sim.p.x < at.x - 40 && sim.p.y <= MILL_LOW + 2 : sim.p.x > at.x + 60, `${s}, ${back ? 'back' : 'on'}: he is at ${Math.round(sim.p.x)}, ${Math.round(sim.p.y)}`);
+      }
+      // (and by any thumbs at all: 24 times a minute of wild play from down there. Before, one in twenty-four came out on Normal, under a wall in the frame he landed)
+      for (let run = 0; run < 24; run++) {
+        let n = 11 + run * 977, d = 1, out = false;
+        const chance = () => (n = (n * 1103515245 + 12345) % 2147483648) / 2147483648;
+        sim.stand(at.x - 35, MILL_LOW + 90);
+        for (let f = 0; f < 1800 && !out;) {
+          if (chance() < 0.3) d = -d;
+          const long = 8 + Math.floor(chance() * 45), u = chance(), flicks = u < 0.25 ? [] : [0, 6 + Math.floor(chance() * 12)], z = chance();
+          for (let k = 0; k < long && !out; k++, f++) { sim.frame({ left: d < 0, right: d > 0, up: z < 0.2, down: z > 0.2 && z < 0.4, jump: flicks.length > 0, press: flicks.includes(k) }); out = sim.p.x < at.x - 90 || sim.p.x > at.x + 60; }
+        }
+        assert.ok(out, `${s}, wild play ${run + 1}: still down there at ${Math.round(sim.p.x)}, ${Math.round(sim.p.y)}`);
+      }
+    } finally { setDifficulty('normal'); }
+  }
 });
 
 test('the letter lies at the bottom of the pool: with every wheel turned by hand he dives to it and has it; with two of the three he cannot have it', () => {

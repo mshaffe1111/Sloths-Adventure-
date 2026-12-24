@@ -7,6 +7,7 @@ import { ASK_AT, ASK_PARTS, ASKS_URL, loadAsks } from './askStone.ts';
 import { lineBacks, unwalled, wallStones, WALL_STONES } from './courtWall.ts';
 import { FACE } from './faceStone.ts';
 import { FACE_PARTS } from './faceArt.ts';
+import { afarFaults, AFAR_PARTS, AFAR_URL, seesAfar } from './pieces/afarPiece.ts';
 import { build71, isCourt71, Y71 } from './direct/level71.ts';
 import type { Platform } from './types.ts';
 
@@ -53,4 +54,13 @@ test('no line of light hangs in the air: where it crosses open air an old wall s
     air++; assert.ok(backs.some((q) => q.x <= x && q.x + q.w >= x && q.y <= y && q.y + q.h >= y), `${x}, ${y}`);
   }
   assert.ok(air > 50 && backs.length < 30, `${air}, ${backs.length}`); assert.equal(lineBacks([[{ x: 60, y: 1900 }, { x: 900, y: 1900 }]], solids).length, 0, 'none in the ground');
+});
+
+test('7-1 stands without its gray, and what stands far off in it is painted: the face asleep where he runs along the light, the window with the chairs only from the quiet end', () => {
+  for (const s of BOTH) {
+    const L = build71(s), far = L.beats.flatMap((b) => b.afar ?? []); assert.equal(L.gray, undefined); assert.deepEqual(far.map((q) => q.what), ['sleeper', 'chairs']);
+    for (const q of far) { assert.deepEqual(afarFaults(q), []); assert.equal(AFAR_PARTS[q.what]?.length, 8, q.what); }
+    const [face, win] = far; assert.ok(seesAfar(face, face.x, Y71.ground)); assert.ok(!seesAfar(face, 600, Y71.ground)); assert.ok(seesAfar(win, win.x, Y71.last)); assert.ok(!seesAfar(win, win.x, Y71.top), 'not from the hard road under it');
+  }
+  assert.ok(fs.statSync(new URL(AFAR_URL)).size < 80 * 1024);
 });
