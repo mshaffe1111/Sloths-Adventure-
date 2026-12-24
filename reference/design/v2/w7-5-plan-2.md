@@ -63,7 +63,7 @@ He runs 285, they walk 190, they stand still while he stands higher than they do
 | hole | 1 stair | 2 hill | 3 valley | 4 wide, short | 5 up, low | 6 back and over | 7 slabs | in all |
 |---|---|---|---|---|---|---|---|---|
 | ordinary | 0.27 | 0.22 | 0.32 | 0.08 | 0.17 | 0.12 | 0.32 | **1.5** |
-| child | 0.60 | 0.49 | 0.54 | 0.52 | 0.41 | 0.18 | 1.63 | **4.8** |
+| child | 0.60 | 0.49 | 0.54 | 0.52 | 0.41 | 0.18 | 1.63 | **4.7** |
 
 Six and seven count together, a fall in either is back at the flag. The sure player loses 0; Easy: ordinary 0, child 0.2.
 

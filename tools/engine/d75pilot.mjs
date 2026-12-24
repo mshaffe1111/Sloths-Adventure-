@@ -1,9 +1,9 @@
 /**
  * WHO WALKS 7-5's GRAY HALL (DIRECT-63, toy 7-55): one plain player, used on the bare engine (d75play.ts) and in the page by touch (d75shoot.mjs). He reads feet: he knocks on the first
  * sleeper, and on every one without dust. With friends behind him he hops a cracked tile and stands beyond it till they are over; he leaps the holes; he waits at a door until it opens.
- * `marks`: MARKS_75 of the setting. `sloppy` (0..1): a thumb that comes so much late (s) at each leap, and drawn anew by `rnd`. `miss` (0..1): so many of his leaps have no second jump, and fall short. `looks` (s): so long he stands on the fourth step, turned round, and looks down at his friends
+ * `marks`: MARKS_75 of the setting. `sloppy` (0..1): a thumb that comes so much late (s) at each leap, and drawn anew by `rnd`. `miss` (0..1): so many of his leaps have no second jump, and fall short. `runs`: he waits for nobody at a tile, only at a door. `looks` (s): so long he stands on the fourth step, turned round, and looks down at his friends
  */
-export function pilot(marks, { looks = 0, miss = 0, sloppy = 0, rnd = Math.random, knocks } = {}) {
+export function pilot(marks, { looks = 0, miss = 0, sloppy = 0, rnd = Math.random, knocks, runs = false } = {}) {
   const F = 1000, done = new Set(), S = { j: 0, air: 0, two: false, leap: null, late: 0, waits: '', at: 0, stage: 0 };
 const Z = marks.sill, steps = [[Z + 70, F - 60, Z - 26], [Z + 240, F - 130, Z + 120], [Z + 20, F - 180, Z + 170], [Z - 190, F - 215, Z - 50], [Z + 120, F - 295, Z - 104]];
   /** one step: `w` = { x, y, vy, g(rounded), men, doors: [{ open }] }; returns the pad */
@@ -60,7 +60,7 @@ if (x > Z - 60 || (y < F - 170 && x > Z - 400 && x < Z + 600)) {
     const own = !w.heavy || !friends.length;
     for (const [a, b] of marks.tiles) {
       if (!own && x > a - 30 && x < a - 2) { jump({ x: b + 34, y: F }); return pad; }
-      if (!own && x >= b && x < b + 110 && friends.some((m) => m.x < b + 6 && m.x > b - 1200)) { S.waits = 'friends at a tile'; if (x < b + 70) pad.right = true; return pad; }
+      if (!own && !runs && x >= b && x < b + 110 && friends.some((m) => m.x < b + 6 && m.x > b - 1200)) { S.waits = 'friends at a tile'; if (x < b + 70) pad.right = true; return pad; }
     }
     const door = w.heavy && marks.doors.find((d, i) => !w.doors[i]?.open && x > d.plate.x0 - 40 && x < d.door + 20);
     if (door) { S.waits = 'the door'; if (x < door.door - 36) pad.right = true; return pad; }
