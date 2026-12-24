@@ -5,6 +5,16 @@ Stands on `w7-5-shared.md` (SCOUT-W7, accepted) and `w7-words.md`. It takes the 
 **A child says:** "No dust on his feet. THIS one's awake!"
 **The goal line** (ruled): Find out who is awake.
 
+## Where it stands (Wed 12-23, 11:42 PM ET, stopped for the night on Matt's word)
+Code `5c0bf0b37f66066a9fc6a20a8c2e6f4924bd55f4` (t-direct-63). The lead plays it first when we start again.
+**Since READ-1's cold reading:** whoever forgets a friend is no longer held (he wakes by himself at the door, comes late and says "I was only resting my eyes."); a knock is for the nearest sleeper; doors open wherever he stops at them; sleepers on the sand snore as he comes near; Dot's tip "Punch is a knock. Try it on him."; a long low slab comes under the last hole after his second fall there.
+**The tools:** `d75missed` (forgets every friend: must say "never held"), `d75doors` (stops at every spot before each door), `d75byes` (looks from every spot of the steps), `d75flicks` (the shared hand by real flicks), `d75fingers` (whole plays on the page).
+**Open:**
+- One slow-thumb play of seven on the page (`d75fingers --style screen --only upright --late 0.45`) stood on the island between the two holes of beat 8 for good, full hearts, three friends beside him, just after a "MEGA PUNCH!". Not repeated, not explained. Script or level: not known.
+- The goodbye comes from every spot of the three lower steps if he looks their way. From the step 505 px up it does NOT (they answer only up to 300 px over them): whoever never looks back can still miss it there.
+- REL-52's newer join `a23b7d607d202feee2d8e19f4374ebadd0b6b399` (this code with 7-8's tower) waits. With it: `keeps: true` on the row `first`.
+- Not done: a human thumb, READ on the cured doors, lock, the whole unit suite, the door at the top that lights the word, paint.
+
 ## The numbers it stands on
 | | |
 |---|---|

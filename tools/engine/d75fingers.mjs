@@ -65,8 +65,8 @@ for (const style of arg('style', 'screen,pad,default').split(',')) for (const [n
       if (out || lost || F.t > until) { F.done = true; void window.__thumb('lean', 0); void window.__thumb('lift'); void window.__thumb('end', { out, t: F.t, x: Math.round(p.x), up: Math.round(1000 - p.y), hp: p.hp, falls: F.falls, jumps: F.jumps, at: F.at, src: F.src, bye: k.log.some((q) => q.what === 'goodbye'), thanked: k.log.filter((q) => q.what === 'thanked').length, phases: k.men.men.map((m) => m.phase), men: k.men.men.filter((m) => m.row.comes).map((m) => `${m.row.id} x${Math.round(m.x)} up${Math.round(1000 - m.y)} ${m.phase} post ${m.post ?? '-'} holds ${m.holds ?? '-'} way ${m.way ? m.way.i : '-'} blocked ${!!m.blocked} goes ${!!m.goes}`), doors: (k.halls ?? []).map((h) => `${h.row.door}:${h.open ? 'open' : 'shut'} count ${h.count} through ${h.through}`), plate: k.men.plate ?? null }); }
     };
   }, [set, late, Number(arg('lead', '0.08')), Number(arg('until', '300')), process.argv.includes('--log'), given, Number(arg('looks', '4')), process.argv.includes('--runs'), arg('forget', '')]);
-  // stills by the clock, every 6 s
-  let n = 0; const eye = setInterval(() => { void page.screenshot({ path: path.join(out, `${style}-${name}-${String(n++).padStart(2, '0')}.jpg`), type: 'jpeg', quality: 80 }).catch(() => {}); }, 6000);
+  // stills by the clock, every 6 s (--every 1)
+  let n = 0; const eye = setInterval(() => { void page.screenshot({ path: path.join(out, `${style}-${name}-${String(n++).padStart(2, '0')}.jpg`), type: 'jpeg', quality: 80 }).catch(() => {}); }, Number(arg('every', '6')) * 1000);
   const r = await Promise.race([over, sleep(420000).then(() => null)]); clearInterval(eye); const real = (Date.now() - t0) / 1000;
   const q = r ?? await page.evaluate(() => { const e = window.__toy?.engine() ?? window.__engine(); return { stuck: true, t: window.__f.t, x: Math.round(e.player.x), up: Math.round(1000 - e.player.y), hp: e.player.hp, falls: window.__f.falls, src: window.__f.src }; });
   if (!q.out || !q.bye) bad++;
