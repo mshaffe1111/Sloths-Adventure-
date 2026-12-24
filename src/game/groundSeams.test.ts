@@ -753,6 +753,9 @@ test('A FLOOR COMES, GOES OR MOVES: the squares it stands in are painted at once
     const R = (x: number, w: number, y = 0) => ({ x, y, w, h: 100, is: `${x},${y},${w}` }); assert.equal(groundTouched([R(0, 100)], [R(0, 100)]), null);
     assert.deepEqual(groundTouched([R(0, 1000), R(1100, 200), R(1400, 900), R(5000, 100)], [R(0, 1000), R(1400, 900), R(5000, 100)]), { at: [[1040, 1360]], near: [[-Infinity, 5300]] }, 'the two beside it whole, and on to the next one over the gap');
     assert.deepEqual(groundTouched([R(0, 100), R(2000, 100), R(4000, 100)], [R(0, 100), R(2000, 100, 40), R(4000, 100)])!.near, [[-200, 4300], [-200, 4300]]);
+    // (1-6: a floor, five raised steps, the floor again: its lip runs under them all; the last of them sinks, and the lip under the first is gone, 900 px off)
+    const { stepFootLips } = await import('./protoArt.ts'), row = (last: number) => [P(0, 1000, 800), ...[0, 1, 2, 3, 4].map((i) => P(1000 + 240 * i, 1240 + 240 * i, i === 4 ? last : 750)), P(2200, 3200, 800)], rects = (q: Platform[]) => q.map((o) => R(o.x, o.width, o.y));
+    const lips = { was: stepFootLips(row(750)), now: stepFootLips(row(840)) }; assert.equal(lips.was.length, 1); const hit = groundTouched(rects(row(750)), rects(row(840)), lips)!; assert.ok(hit.near.some(([l, r]) => l <= 1000 && r >= 2200), JSON.stringify(hit.near));
   } finally { restore(); }
 });
 

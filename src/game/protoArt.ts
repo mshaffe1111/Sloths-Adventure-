@@ -2706,8 +2706,9 @@ export function lipUnder(p: Platform, banks: readonly Platform[], right: boolean
  * sides and a straight foot along the floor's lip line (W1C's 1-3 stills, the lead 11-12). Drawn after the banks, over the run's foot.
  * (Only between two floors: a run that ends at a drop or a wall has its own painted end there.)
  */
-export function stepFootLips(banks: readonly Platform[]): Array<{ x0: number; x1: number; y: number }> {
-  const out: Array<{ x0: number; x1: number; y: number }> = [];
+export interface StepLip { x0: number; x1: number; y: number }
+export function stepFootLips(banks: readonly Platform[]): StepLip[] {
+  const out: StepLip[] = [];
   const floorish = (q: Platform) => !q.soil && q.pit !== 'hurt';
   const nextTo = (q: Platform) => banks.filter((o) => o !== q && floorish(o) && Math.abs(o.x - (q.x + q.width)) < 2);
   for (const a of banks) {
@@ -2768,6 +2769,8 @@ interface GroundChunks {
   /** the banks they were painted from */
   sig: number;
   banks: readonly GroundRect[];
+  /** the lips that ran on under steps then (stepFootLips) */
+  lips: readonly StepLip[];
   tiles: Map<string, HTMLCanvasElement | null>;
   order: string[];
   /** the sheets' count (sheetEpoch) each square was painted at */
@@ -2866,7 +2869,7 @@ const GROUND_NEAR = 300;
  * GROUND_NEAR of one of them, whole (its ends, its wall, its underside go by who stands beside it), and the gap on to the next bank (a pit goes by both its walls, the soil's darkening by the
  * nearest top). Spans of x: a bank's soil runs on down out of sight. Null: as it was
  */
-export function groundTouched(was: readonly GroundRect[], now: readonly GroundRect[]): { at: Array<[number, number]>; near: Array<[number, number]> } | null {
+export function groundTouched(was: readonly GroundRect[], now: readonly GroundRect[], lips: { was: readonly StepLip[]; now: readonly StepLip[] } = { was: [], now: [] }): { at: Array<[number, number]>; near: Array<[number, number]> } | null {
   const a = new Map<string, number>(), changed: GroundRect[] = [];
   for (const q of was) a.set(q.is, (a.get(q.is) ?? 0) + 1);
   for (const q of now) { const n = a.get(q.is) ?? 0; if (n) a.set(q.is, n - 1); else changed.push(q); }
@@ -2881,6 +2884,9 @@ export function groundTouched(was: readonly GroundRect[], now: readonly GroundRe
     for (const q of all) { if (q.x + q.w <= l) before = Math.max(before, q.x + q.w); if (q.x >= r) after = Math.min(after, q.x); }
     near.push([Math.min(l, before) - GROUND_NEAR, Math.max(r, after) + GROUND_NEAR]);
   }
+  // (a floor's lip runs on under raised steps, many in a row, to the floor of its height past them: a step far along may end it, 1-6. Found by the pixel test, 12-24)
+  const is = (q: StepLip) => `${q.x0},${q.x1},${q.y}`, one = new Set(lips.was.map(is)), two = new Set(lips.now.map(is));
+  for (const q of [...lips.was, ...lips.now]) if (!one.has(is(q)) || !two.has(is(q))) near.push([q.x0 - 60, q.x1 + 60]);
   return { at, near };
 }
 
@@ -2906,15 +2912,17 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
   // (a bough's joins and a stacked leg's ceilings go by more than the banks beside them: there all of it is painted again)
   if (!chunks || chunks.key !== key || ((chunks.sig !== sig || chunks.plats !== platforms) && (groundLook === 'bough' || stackZones.length > 0))) {
     releaseGroundChunks();
-    chunks = { key, plats: platforms, sig, banks: groundRects(banks), tiles: new Map(), order: [], epoch: new Map(), at: new Map(), dv: new Map(), last: paintAt, lastDv: dvNow, ring: { cx0: NaN, cx1: NaN, cy0: NaN, cy1: NaN, epoch: -1, scale: 0, dv: NaN, whole: false, pace: { x0: view.x0, y0: view.y0, x1: view.x1, y1: view.y1, fast: 0, settled: false } } };
+    chunks = { key, plats: platforms, sig, banks: groundRects(banks), lips: stepFootLips(banks), tiles: new Map(), order: [], epoch: new Map(), at: new Map(), dv: new Map(), last: paintAt, lastDv: dvNow, ring: { cx0: NaN, cx1: NaN, cy0: NaN, cy1: NaN, epoch: -1, scale: 0, dv: NaN, whole: false, pace: { x0: view.x0, y0: view.y0, x1: view.x1, y1: view.y1, fast: 0, settled: false } } };
   }
   const c = chunks;
   /** squares to be painted again though no sheet came: a bank near them is another */
   let hit: ReturnType<typeof groundTouched> = null;
   if (c.sig !== sig) {
     const now = groundRects(banks);
-    hit = groundTouched(c.banks, now);
+    const lips = stepFootLips(banks);
+    hit = groundTouched(c.banks, now, { was: c.lips, now: lips });
     c.banks = now;
+    c.lips = lips;
     c.sig = sig;
   }
   c.plats = platforms;
