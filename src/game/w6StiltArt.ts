@@ -10,6 +10,7 @@
  * The stage lays them and the engine draws them with the ledges (a ledge painted here is art 'stilt': the engine's own
  * platform look leaves it alone). Nothing is drawn until its sheet has loaded.
  */
+import { footInWater, POST_DEEP } from './postInWater.ts';
 import { filterFor } from './plainDraw.ts';
 import { hourId, hourNear, layHour, skyHourKey } from './skyHours.ts'; // (ENG-W6A)
 import { trackAtlas } from './atlasLoader.ts';
@@ -294,8 +295,19 @@ function drawPost(ctx: CanvasRenderingContext2D, x: number, b: number, foot: num
 
 const seen = (x0: number, x1: number, y0: number, y1: number, v: View) => x1 > v.x0 - 40 && x0 < v.x1 + 40 && y1 > v.y0 - 40 && y0 < v.y1 + 40;
 
+/** a mooring post in gray water: whole over the water's top, and its wood on down under it till it is gone (postInWater.ts) */
+function inWater(ctx: CanvasRenderingContext2D, f: Frame, x: number, y: number, w: number, h: number, gray: number, flip = false) {
+  const img = imgs.get('c'), k = w / f.w, cut = (gray - y) / k;
+  if (!img || !ready.has('c')) return;
+  blit(ctx, 'c', { ...f, h: cut }, x, y, w, gray - y, flip, 1, f);
+  const own = inHour('c', img, f, x + w / 2);
+  const foot = footInWater(`stilt:${own ? hourId(hourNear(x + w / 2)) : ''}`, f.w, f.h, cut, POST_DEEP / k, (g) => (own ? g.drawImage(own, 0, 0) : g.drawImage(img, f.x, f.y, f.w, f.h, 0, 0, f.w, f.h)));
+  if (!foot) return;
+  ctx.save(); ctx.translate(x + w / 2, gray); if (flip) ctx.scale(-1, 1); ctx.drawImage(foot, -w / 2, 0, w, POST_DEEP); ctx.restore();
+}
 /** the dressing behind the ledges (the hanging moss, and what stands on the shelves) */
-export function drawStiltDecor(ctx: CanvasRenderingContext2D, items: readonly StiltDecor[], view: View): void {
+/** `gray`: the top of the gray water they stand in, if they do */
+export function drawStiltDecor(ctx: CanvasRenderingContext2D, items: readonly StiltDecor[], view: View, gray?: number): void {
   stiltArtReady();
   for (const d of items) {
     if (d.n === 'brace' && d.to) {
@@ -320,7 +332,9 @@ export function drawStiltDecor(ctx: CanvasRenderingContext2D, items: readonly St
       const f = STILT_PROP_FRAMES[d.n];
       const h = (f.h * d.w) / f.w;
       const top = d.n === 'moss-curtain' ? d.b : d.b - h;
-      if (seen(d.x - d.w / 2, d.x + d.w / 2, top, top + h, view)) blit(ctx, 'c', f, d.x - d.w / 2, top, d.w, h, d.flip);
+      if (!seen(d.x - d.w / 2, d.x + d.w / 2, top, top + h, view)) continue;
+      if (d.n === 'mooring-post' && gray !== undefined && d.b > gray + 4 && top < gray) inWater(ctx, f, d.x - d.w / 2, top, d.w, h, gray, d.flip);
+      else blit(ctx, 'c', f, d.x - d.w / 2, top, d.w, h, d.flip);
       continue;
     }
     const f = STILT_FRAMES[d.n as StiltPiece];
