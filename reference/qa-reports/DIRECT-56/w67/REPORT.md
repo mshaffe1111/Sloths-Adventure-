@@ -1,4 +1,4 @@
-# 6-7 "The Old Mill": where it stands (DIRECT-56, 12-23, 8:10 PM ET)
+# 6-7 "The Old Mill": where it stands (DIRECT-56, 12-23, 8:04 PM ET)
 **The level is commit bde669307743b83651e9e1d416474d1adf173dd0**, one commit on World 6's join b3f5ad4565e4190d9cb4ccec13d79766b4a81ca2. The sections below are of the cuts before it, kept as history.
 
 **What this cut changed**
