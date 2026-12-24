@@ -39,8 +39,8 @@ Built on ENG-W6A's base, one commit a look. Stills: `pics-w6/`. World 5's part i
 6-9 AS IT IS PLAYED, beside 4-3 on the same machine, 12-23 (roadwalk.mjs, 5,724 frames a side, no picture jump in 6-9, no heart lost, 18 of 18 set off). 4-3 is walked along the floor, not played.
 | | before (ENG-W6MUD) | now | middle, 6-9 and 4-3 | frames over 50 ms | on |
 |---|---|---|---|---|---|
-| upright | 1.30 | 1.150 | 20.7 and 18.0 ms | 10, none over 85 | a3383d02a, `69-walk-upright.log` |
-| sideways | 1.16 | 1.047 | 24.4 and 23.3 ms | 43, one of 101 at x 28,132 | 6fe3b32d1, `69-walk-sideways.log`; not walked again on a3383d02a |
+| upright | 1.30 | 1.150 | 20.7 and 18.0 ms | 10, none over 85 | a3383d02a, `69-walk-upright.txt` |
+| sideways | 1.16 | 1.047 | 24.4 and 23.3 ms | 43, one of 101 at x 28,132 | 6fe3b32d1, `69-walk-sideways.txt`; not walked again on a3383d02a |
 
 The picture: old beside new at 11 steps upright and 6 sideways, `pics-w6/69-speed-old-new-*.jpg`. More than 8 of 255 apart: at most 0.32% of the px upright, over half of those the bright line that is gone; 0.02% sideways. Live levels at 4 places each (1-1, 2-6, 3-3, 4-3, 5-2, 8-1; upright only): 2-6, 3-3, 4-3 and 5-2 the same to the px. 1-1 and 8-1 differ in some runs, and by the same px when old is set beside old.
 

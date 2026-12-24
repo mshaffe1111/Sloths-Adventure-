@@ -1,0 +1,7 @@
+base 4-3 sideways {"frames":2106,"played":false,"W":21000,"H":2000,"tall":false,"canvas":[1688,780]}
+lv 6-9 sideways {"frames":5732,"played":true,"W":29480,"H":1500,"tall":false,"canvas":[1688,780]}
+sideways lv 6-9: set off 18 of 18: roof:open:light1 roof:open:nobody roof:open:light3 roof:open:high roof:open:far roof:open:heavy roof:open:backs roof:open:bright roof:open:tree roof:open:swim roof:open:run roof:open:still roof:open:part roof:open:fly roof:open:last roof:noon jackfruit:down bell
+sideways base 4-3: the picture jumped 3 times at 2 places a round (3 rounds) (x7259 by 350, x13738 by 1237); not in the picture 0.0% of 5724 steps; would have cost a heart: 0 steps
+sideways lv 6-9: the picture jumped 0 times at 0 places; not in the picture 0.0% of 5724 steps; would have cost a heart: 0 steps; set back on the road 0 times
+sideways base 4-3 x1: middle 23.3 p95 35.2 worst 55.3 ms (5724 frames, every one drawn at 1688x780@q0) | over 33.4: 414 | over 50: 20 | over 85: 0 | to base: 1.000x middle, 1.000x p95
+sideways lv 6-9 x1: middle 24.4 p95 39.4 worst 101.4 ms (5724 frames, every one drawn at 1688x780@q0) | over 33.4: 662 | over 50: 43 | over 85: 1 at x28132,y1034 101.4 | to base: 1.047x middle, 1.119x p95
