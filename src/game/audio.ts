@@ -269,6 +269,7 @@ class SoundEngine {
     if (isBackButton(btn)) this.playUiBack();
     else this.playUiTap();
   }
+  /** a star's own warm note, rising: 0 the first, 1 the second, 2 the third. (The end card asked for 1, 2, 3 till 12-24: the first star's note was never heard there, and the third's came twice) */
   playStar(i: number) { this.c.fx('star', i); }
   playPause(on: boolean) { this.c.fx(on ? 'pauseIn' : 'pauseOut'); }
 

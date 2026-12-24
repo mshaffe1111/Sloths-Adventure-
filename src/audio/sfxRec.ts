@@ -97,6 +97,12 @@ export const REC_SPEED = [0.5, 1.8] as const;
  */
 export const KNOCK_DB = { normal: -9, easy: -3 } as const;
 
+/**
+ * The three stars (dB on each one's own level); the third is the door's chime and 7-10's third place too. Set where they play (ENG-W5T, 12-24; Matt, 11-11: "too loud, especially the sound effects"):
+ * on the end card the third stands 3 dB over the second and about 1 under the victory's loudest, and as the door's chime it stays 1.4 under 1-1's music (it stood 2 over).
+ */
+export const STAR_DB: readonly number[] = [-3, -9, -16];
+
 const PUZZLE: Readonly<Record<string, string>> = { gate: 'gate', chime: 'windChime' };
 
 /**
@@ -165,7 +171,7 @@ export function recFor(name: string, arg: number | undefined, surface: Surface =
     case 'power':
       return { fx: 'power', takes: [Math.max(0, Math.min(2, Math.round(a)))] };
     case 'star':
-      return { fx: 'star', takes: [Math.max(0, Math.min(2, Math.round(a)))] };
+      return { fx: 'star', takes: [Math.max(0, Math.min(2, Math.round(a)))], db: STAR_DB[Math.max(0, Math.min(2, Math.round(a)))] };
     case 'land':
     case 'landing': {
       const s = arg ?? 0.4;

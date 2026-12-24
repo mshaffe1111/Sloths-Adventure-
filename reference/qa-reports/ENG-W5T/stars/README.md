@@ -1,11 +1,14 @@
-# The three stars' sounds, measured (ENG-W5T, 12-24)
+# The three stars' sounds, measured (ENG-W5T, 12-24; the lead's yes to all three)
 
-Played alone in the running game, 1-1, a new game's settings. The music alone there reaches -8.7 at its loudest at the output (-7.1 in 7-2). The third star's recording is the door's chime and 7-10's third place too.
+**A fault found on the way:** the end card asked for stars 1, 2, 3 and the sounds count 0, 1, 2. So the first star's own note was never heard there: the first rang the second's, and the second and the third both rang the third's, the loudest. Now each rings its own, rising, as they were made to.
 
-| at the output, against 1-1's music at its loudest | first star | second | third |
+**On the end card (1-3, three stars), on the effects channel, where the victory music plays too.** The victory reaches -13.3 at its loudest, and stands at about -14, -16 and -17 as the three stars land.
+
+| | first star | second | third |
 |---|---|---|---|
-| as it is, and was in 0.9.7 | 0.5 over | 2.5 over | 2.2 over |
-| the third alone 7 dB down | 0.5 over | 2.5 over | 0.7 over |
-| `three-stars.patch`: 8, 13 and 14 dB down | 5.8 under | 3.9 under | 0.9 under |
+| before, as the card played them | -8.3 | -4.3 | -4.3 |
+| now | -18.3 | -17.2 | -14.1 |
 
-On the effects channel the third is about 4 to 10 dB over the second. At the output it is not: the mixer squeezes the loud one, and what a player hears is the third no louder than the second. So taking the third down alone makes the last star the softer of the two, and still over the music. With the patch the third is 3 dB over the second, the second 2 over the first, and none goes over the music. Sound tests with it on: 221 of 221.
+**As the door's chime (the third's recording), at the output, against 1-1's music at its loudest:** 2.2 over before, 1.4 under now.
+
+The first numbers the lead said yes to (8, 13 and 14 dB down) drowned the first two under the victory, 9 and 5 dB under it as they land; so those two came back up, and the third went 2 further down to stay under it. The first star is still the softest: 4 under the victory as it lands. In all: 3, 9 and 16 dB down.

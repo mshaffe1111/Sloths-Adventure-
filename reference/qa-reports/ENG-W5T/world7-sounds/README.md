@@ -41,3 +41,5 @@ Recorded on the running page with each level's own music. The first six were bro
 | 1:10 | 7-7's toy: a roller comes home, the gate opens |
 
 7-10's music is much louder than 7-2's (its average -14 to -15 against -22), where the Golem's sounds were first set: there the laugh stood 5 to 7 under its average. It, the waking and the sleeping breath are louder now, so the two stones-*.mp3 above have them as they were before.
+
+**7-6 on the page (12-24, ENG-W6A's 7d6dd187e4; not in the clip):** under a cracked stone, one jump: the knock, the grit, and 1.4 s later the stone lands. The level has no stone that swings open, so that sound is not heard there. The knock and the grit stand 5 over the music's average and 3 under its loudest; THE STONE'S LANDING IS WEAK, 12 to 20 under the average.
