@@ -116,6 +116,10 @@ export function setGroundSlopes(q: readonly GroundSlope[] | undefined): void { g
 /** whether the slopes stand in painted ground now (else who laid them draws his own) */
 export const slopesPainted = (): boolean => groundSlopes.length > 0 && groundOn && protoArtReady() && warmGround(kitWorld);
 const slopeSpan = (q: GroundSlope): [number, number] => (q.y1 > q.y0 ? [q.x0 - q.head, q.x1] : [q.x0, q.x1 + q.head]);
+/** does any ground's paint reach the square `size` wide at x, y: a bank's (its soil on down out of sight, its lip and ends up to 140 over it and 300 past it), or a slope's (under a long one lies no bank for 960 px,
+ *  and a square in its middle was taken for empty: a hole in 7-7's way down, 12-24) */
+export const groundIn = (banks: ReadonlyArray<{ x: number; y: number; width: number }>, slopes: readonly GroundSlope[], x: number, y: number, size: number): boolean =>
+  banks.some((p) => p.x - 300 < x + size && p.x + p.width + 300 > x && p.y - 140 < y + size) || slopes.some((q) => slopeSpan(q)[0] - 10 < x + size && slopeSpan(q)[1] + 10 > x && Math.min(q.y0, q.y1) - 140 < y + size);
 /** the ground of one slope: its soil on in the world's own tiles, its lip leaned with it; the banks at both ends are closed towards it (drawGround) */
 function drawSlopeGround(ctx: CanvasRenderingContext2D, q: GroundSlope, view: { x0: number; x1: number; y0?: number; y1?: number }): void {
   const w = kitWorld, [a, b] = slopeSpan(q), top = Math.min(q.y0, q.y1), foot = Math.max((view.y1 ?? 0) + 40, Math.max(q.y0, q.y1) + 60), t0 = soilTopAt(w, q.y0), t1 = soilTopAt(w, q.y1);
@@ -3074,7 +3078,7 @@ function paintTile(platforms: Platform[], banks: Platform[], cx: number, cy: num
   // stage's bough only reaches its own thickness and a little under)
   if (groundLook === 'bough') {
     if (!banks.some((p) => p.x - 120 < x + CHUNK && p.x + p.width + 120 > x && p.y - 40 < y + CHUNK && p.y + BOUGH_THICK + 60 > y)) return null;
-  } else if (!banks.some((p) => p.x - 300 < x + CHUNK && p.x + p.width + 300 > x && p.y - 140 < y + CHUNK)) return null;
+  } else if (!groundIn(banks, groundSlopes, x, y, CHUNK)) return null;
   const size = Math.ceil((CHUNK + 2 * CHUNK_PAD) * scale);
   const cv = document.createElement('canvas');
   cv.width = cv.height = size;

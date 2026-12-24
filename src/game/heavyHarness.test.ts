@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { layRoom, type BrinkRoom } from './direct/brinkLay.ts';
 import { HEAVY_ROOMS, HEAVY_TOY, heavyLayout, isRest, LINES_77, thornGateSpot } from './direct/heavyHarness.ts';
 import { GameEngine } from './engine.ts';
+import { groundIn } from './protoArt.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { grayLook } from './pieces/grayPiece.ts';
 import type { RollerPiece } from './pieces/rollerPiece.ts';
@@ -213,4 +214,13 @@ test('the Thorn Gate is seen from the way: whoever walks by under it has all of 
     let seen = 0; for (let k = 0; k < 150 && p.x < W.rows[2].edges!.bounds[0]; k++) { sim.frame({ right: true }); const x = (g.x - e.camera.x) * e.zoom, y = (g.floor - 40 - e.camera.y) * e.zoom, r = 43 * e.zoom; if (x > r && x < w - r && y - r > (w > h ? 68 : 118)) seen += 1 / 30; }
     assert.ok(seen >= 1, `${w} by ${h}: ${seen.toFixed(1)} s`);
   }
+});
+
+test('no hole in the ground of a long slope, wherever its squares fall: each one under it is painted (a square with no bank within 300 px was taken for empty, 12-24)', () => {
+  const E = rows[rows.length - 1].edges!, way = { ...E.arms!.way, head: 0 }, banks = [{ x: way.x0 - 90, y: way.y0, width: 90 }, { x: way.x1, y: way.y1, width: 600 }];
+  for (let off = 0; off < 256; off += 16) for (let x = Math.floor((way.x0 + off) / 256) * 256; x < way.x1 + off; x += 256) {
+    const at = (q: { x: number }) => ({ ...q, x: q.x + off }) as (typeof banks)[number];
+    assert.ok(groundIn(banks.map(at), [{ ...way, x0: way.x0 + off, x1: way.x1 + off }], x, 1024, 256), `${off}: the square at ${x}`);
+  }
+  assert.ok(!groundIn(banks, [way], way.x1 + 4000, 1024, 256)); assert.ok(!groundIn(banks, [way], way.x0 + 400, 200, 256), 'the air over it');
 });
