@@ -51,6 +51,8 @@ export class HeavyHall {
     this.tiles = row.cracks.map((c, i) => { const plat = platforms.find((p) => p.id === row.ids[i])!; plat.broken = false; return { ...c, plat, t: NaN, gone: false, since: 0, his: false, two: 0 }; });
     this.door = platforms.find((p) => p.id === row.doorId)!; this.door.broken = false;
   }
+  /** he is through it already, and was put back: it stands open */
+  staysOpen() { this.open = this.through = this.door.broken = true; this.mouth = 1; this.count = this.wants; this.eyes.fill(1); }
   /** he and they, one step; `him.down`: his feet are on something */
   step(dt: number, him: { x: number; y: number; down: boolean }, men: Sentries, /** this is the door he is at now, or comes to next */ now = true): Array<{ what: HeavyWhat; at: number }> {
     const out: Array<{ what: HeavyWhat; at: number }> = [];

@@ -244,6 +244,30 @@ export class Sentries {
     if (w >= 0) { m.phase = 'inside'; m.way = { i: w, dir: 1 }; m.t = 99; m.x = this.ways![w].x0; return; }
     m.way = undefined; m.phase = 'awake'; m.t = 0; m.x = x;
   }
+  /**
+   * POKEY WAS PUT BACK at (x, y), after a fall: whoever he has woken, and who comes along, is awake still, and with him: inside their way when he stands before a hole they go round, else behind him, one
+   * behind the other, on sound floor, never on a tile (`tiles`). Who stays at a door he is through stays there (`keep`). Whoever sleeps sleeps on where he is, and what was given stays given
+   */
+  putBack(x: number, y: number, platforms: readonly Platform[], tiles: ReadonlyArray<{ x0: number; x1: number; floor: number }>, keep: (m: Man) => boolean) {
+    const E = 18, soft = (at: number) => tiles.some((c) => Math.abs(c.floor - y) < 12 && at > c.x0 - E && at < c.x1 + E), mouth = (at: number) => (this.ways ?? []).findIndex((w) => Math.abs(w.floor - y) < 12 && at > w.x0 && at < w.x1);
+    const sound = (at: number) => !soft(at) && [-SENTRY.edge, 0, SENTRY.edge].every((d) => floorAt(platforms, at + d, y)), taken: number[] = [];
+    this.seen.length = 0; this.stood = undefined; this.hisX = x; this.haste = false; this.went = { x0: NaN, at: -9 }; this.lastOut.length = 0;
+    this.men.forEach((m, i) => {
+      const up = m.phase !== 'asleep' && m.phase !== 'nods' && m.phase !== 'shivers' && !(m.phase === 'hears' && m.dust > 0);
+      Object.assign(m, { goes: false, stir: 0, ears: 0, sneeze: 0, blocked: false, looksDown: false, peer: undefined }); if (m.gift?.got) m.gift = null;
+      if (up && keep(m)) return; this.on[i] = undefined;
+      if (!up || !m.row.comes) { if (!m.row.awake) { m.phase = 'asleep'; m.x = m.row.x; m.y = m.row.floor; m.face = m.row.looks ?? 1; } m.t = 0; m.snores = false; return; }
+      Object.assign(m, { pit: undefined, way: undefined, post: undefined, holds: undefined, stands: false, phase: 'awake', t: 0, moss: 0, eyes: 1, face: 1 });
+      // (on his own ledge over a hole they are in the wall already, at its near end, and come out as he is over)
+      let w = mouth(x); if (w < 0) {
+        const free = (at: number) => sound(at) && taken.every((o) => Math.abs(o - at) >= SENTRY.gap - 0.5); let at = NaN;
+        for (let d = SENTRY.gap; d <= 640 && Number.isNaN(at) && w < 0; d += 4) { if (mouth(x - d) >= 0) w = mouth(x - d); else if (free(x - d)) at = x - d; }
+        for (let d = SENTRY.gap; w < 0 && d <= 640 && Number.isNaN(at); d += 4) if (free(x + d)) at = x + d;
+        if (w < 0) { m.x = Number.isNaN(at) ? x : at; m.y = floorAt(platforms, m.x, y)?.y ?? y; taken.push(m.x); return; }
+      }
+      m.phase = 'inside'; m.way = { i: w, dir: 1 }; m.t = 99; m.x = this.ways![w].x0; m.y = this.ways![w].floor;
+    });
+  }
   /** the first on the plate goes to its far dent, the next to the near one, and there they stay; one alone comes along again if Pokey goes back for the other */
   private onPlate(dt: number, go: Set<Man>, say: (w: number, e: SentryEvent['what']) => void) {
     for (const m of this.men) if (m.holds !== undefined && this.t >= m.holds) { m.holds = undefined; m.stands = false; m.paid = undefined; m.sandy = false; }
