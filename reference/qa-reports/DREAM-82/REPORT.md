@@ -1,3 +1,13 @@
+# 4:57 PM, 12-24: the three that were "not tried", tried
+
+**c725b4cd03a8e765ea7c4bc205c7631eb10b4fa1**, two small commits on 764c62c734.
+- **Out of the tunnel:** one flick failed 31 of 45 times from its last stretch (the bough after it was too high for one). It is lower now: from the last 40 px one flick always makes it, two always did.
+- **Poking the sleeping tapir:** it snorts.
+- **A slip on himself:** it did still go all the way down from the top of his back. Now he slides down his back on to his hip. From the lowest three steps he still lands at the feet, which is near; and off the eyelid's far side too, if he overshoots it.
+Played again on the built page: upright (0.3 s hand) and sideways (0.5 s hand) to the door, no fall. Its 6 tests pass.
+
+---
+
 # 4:49 PM, 12-24: 8-2 FOR MATT'S PHONE: what two players found, cured, and the second choice
 
 **764c62c7347e28f903da15e0060609572b4cf759.** `python3 tools/testlink/build.py --toy w82`; the three dots: the whole road, the first door, the last dream, and Easy.
