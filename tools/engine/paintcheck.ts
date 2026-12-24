@@ -5,6 +5,7 @@
 // is not what this gate judges).
 //   npx tsx tools/engine/paintcheck.ts                          sweep; exit 1 on any breach
 //   npx tsx tools/engine/paintcheck.ts --stages 1-7,5-1 --layouts 4 --unpainted --known   a few stages; list the unpainted and known
+//   npx tsx tools/engine/paintcheck.ts --fixture 7-52            a level that is still a toy (both settings)
 //   npx tsx tools/engine/paintcheck.ts --part 0/3                one of three shares (CI; 0-based, 0/3..2/3; a part, run or stage
 //   with 0 builds FAILS, R-165.330: a gate never passes having checked nothing)
 // Breaches there the day the gate started are on paintcheck.known.json (shrink-only, law 5; R-165.292's owner: the lead).
@@ -53,7 +54,11 @@ if (!Number.isInteger(partI) || !Number.isInteger(partN) || partN < 1 || partI <
   console.log(`paintcheck: FAIL, --part ${arg('--part')} is not a part: parts are 0-based, 0/${partN} .. ${partN - 1}/${partN} (R-165.330)`);
   process.exit(1);
 }
-const all = generateAllLevels().filter((c) => !c.secret && (!only || only.includes(c.id)));
+// (--fixture 7-52: a level that is still a toy, judged by the same rules before it is registered: generateAllLevels does not know it)
+// (a name no toy has fails, and so does none at all: threadFixtureLevel makes World 3's first toy of it, and that one passed in its place. REL-52, 12-23)
+const toys = process.argv.includes('--fixture') ? (arg('--fixture') ?? '').split(',') : undefined;
+const { buildThreadFixtureStage, threadFixtureLevel, toyLayoutOf } = await import('../../src/game/threadFixtureStage.ts');
+const all = toys ? toys.filter((id) => toyLayoutOf(id)).map((id) => threadFixtureLevel(id)) : generateAllLevels().filter((c) => !c.secret && (!only || only.includes(c.id)));
 const levels = all.filter((_, i) => i % partN === partI);
 const shares = Array.from({ length: partN }, (_, k) => all.filter((_, i) => i % partN === k).length);
 console.log(`paintcheck: stages per part ${shares.map((n, k) => `${k}/${partN}: ${n}`).join(', ')}; this run part ${partI}/${partN}`);
@@ -71,7 +76,7 @@ const depthJson = JSON.parse(fs.readFileSync(DEPTH_FILE, 'utf8')) as { defect: s
 const depthKnown = new Map(depthJson.known.map((k) => [k.id, k.jump]));
 const depthSeen = new Map<string, number>();
 // (a sweep of its part's stages on the full 16 layouts judges the list for those stages: an id no build of them shows any more is stale)
-const whole = !only && N === 16;
+const whole = !only && !toys && N === 16;
 const mine = new Set(levels.map((c) => c.id));
 const idOf = (stage: string, b: { style: string; h: number; drawn: string }) => `${stage}|${b.style}|h${b.h}|${b.drawn}`;
 
@@ -85,13 +90,13 @@ for (const c of levels) {
   const hasList = listed.has(c.id) && (await loadSeedList(c.id));
   const seeds = hasList ? provenSeeds(c.id) : [];
   // (a listed stage's Play: layout n draws the list's (n mod length)-th seed, seedList.ts provenSeedFor; so 0..length-1 is every seed)
-  const runs = hasList ? seeds.map((s, i) => ({ v: i, seed: s })) : Array.from({ length: N }, (_, i) => ({ v: i + 1, seed: i + 1 }));
+  const runs = toys ? [{ v: 1, seed: 1 }] : hasList ? seeds.map((s, i) => ({ v: i, seed: s })) : Array.from({ length: N }, (_, i) => ({ v: i + 1, seed: i + 1 }));
   const row = { builds: 0, hit: 0, ids: new Set<string>() };
   byStage.set(c.id, row);
   for (const setting of ['normal', 'easy'] as const) for (const { v, seed: asked } of runs) {
     setLayoutVariant(v);
     let st: ReturnType<typeof generateStage>;
-    try { st = setting === 'easy' ? easyStage(withGoals(generateStage({ ...c, unlocked: true }, 'easy'))) : withGoals(generateStage({ ...c, unlocked: true }, 'normal')); }
+    try { if (toys) st = buildThreadFixtureStage(c, setting) as typeof st; else st = setting === 'easy' ? easyStage(withGoals(generateStage({ ...c, unlocked: true }, 'easy'))) : withGoals(generateStage({ ...c, unlocked: true }, 'normal')); }
     catch (e) { newLines.push(`${c.id} ${setting} seed ${asked}: BUILD FAILED ${(e as Error).message.slice(0, 100)}`); setLayoutVariant(null); continue; }
     setLayoutVariant(null);
     // (labelled by what the game BUILT, D62: the gen2 seed the stage carries, else the layout asked for)
@@ -171,12 +176,12 @@ for (const l of newLines) console.log(`NEW: ${l}`);
 for (const k of stale) console.log(`FIXED, still listed (take it off ${path.basename(KNOWN_FILE)}): ${k}`);
 for (const k of depthStale) console.log(`FIXED, still listed (take it off ${path.basename(DEPTH_FILE)}): ${k}`);
 const unbuilt = [...byStage].filter(([, r]) => r.builds === 0).map(([id]) => id);
-const missing = (only ?? []).filter((id) => !all.some((c) => c.id === id));
+const missing = (toys ?? only ?? []).filter((id) => !all.some((c) => c.id === id));
 for (const id of unbuilt) console.log(`EMPTY: ${id} had 0 builds (an empty seed list?): checked nothing`);
-for (const id of missing) console.log(`EMPTY: --stages ${id} is no stage: checked nothing`);
+for (const id of missing) console.log(toys ? `EMPTY: --fixture '${id}' is no toy laid here (threadFixtureStage.ts TOYS): checked nothing` : `EMPTY: --stages ${id} is no stage: checked nothing`);
 const empty = builds === 0 || unbuilt.length > 0 || missing.length > 0;
 const breach = newLines.length + stale.length + depthStale.length;
-if (empty) console.log(`paintcheck: FAIL, checked nothing: ${builds} builds of ${levels.length} stages, ${unbuilt.length} stages with 0 builds, ${missing.length} --stages ids that are no stage (R-165.330)`);
+if (empty) console.log(`paintcheck: FAIL, checked nothing: ${builds} builds of ${levels.length} stages, ${unbuilt.length} stages with 0 builds, ${missing.length} ${toys ? '--fixture names that are no toy' : '--stages ids that are no stage'} (R-165.330)`);
 if (breach) console.log(`paintcheck: FAIL, ${newLines.length} new breach lines, ${stale.length + depthStale.length} fixed ids still listed`);
 if (!empty && !breach) console.log(`paintcheck: PASS, no new painted style falls through to code terrain (${[...seen.keys()].filter((k) => known.has(k)).length} known ids seen, R-165.292; ${[...depthSeen.keys()].filter((k) => depthKnown.has(k)).length} known depth steps seen, R-165.487)`);
 process.exit(empty || breach ? 1 : 0);

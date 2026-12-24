@@ -15,7 +15,7 @@ test('backdrops: every world alternates three or four painted sets, its early li
     '3-1': null, '3-2': 'w3crystal', '3-4': 'w3sinkhole', '3-9': 'w3cavern',
     '4-1': 'w4terraces', '4-2': 'w4storm', '4-4': null, '4-9': 'w4mist',
     '5-1': 'w5', '5-4': 'w5dusk2',
-    '6-1': 'w6noon', '6-2': 'w6white', '6-3': 'w6honey', '6-4': 'w6copper', '6-5': 'w6plum', '6-6': 'w6night', '6-7': 'w6predawn', '6-8': 'w6ink', '6-9': 'w6roof', '6-10': null,
+    '6-1': 'w6noon', '6-2': 'w6white', '6-3': 'w6honey', '6-4': 'w6copper', '6-5': 'w6plum', '6-6': 'w6night', '6-7': 'w6predawn', '6-8': 'w6gold', '6-9': 'w6roof', '6-10': null,
     '7-1': 'w7dawn', '7-2': 'w7court', '7-4': null, '7-9': 'w7dusk', '7-10': null,
     '8-1': 'w8dawn', '8-2': 'w8sunset', '8-4': null, '8-9': 'w8night', '8-10': null,
     '9-1': 'w9dawn', '9-2': 'w9ash', '9-4': null, '9-9': 'w9night', '9-10': null,
@@ -33,7 +33,7 @@ test('backdrops: every world alternates three or four painted sets, its early li
 });
 
 test('backdrops: each new far strip is there at the far layers\' height (1302, native resolution: X-16; seamless: VI-4), well under the size limit; and the sinkhole is Matt\'s redo', () => {
-  assert.deepEqual([...FAR_ONLY].sort(), ['w10dusk', 'w10gale', 'w10storm', 'w1b', 'w1kapok', 'w1rain', 'w1sun2', 'w1sunrise', 'w2evening', 'w2mist', 'w2rapids', 'w3cavern', 'w3crystal', 'w3sinkhole', 'w4mist', 'w4storm', 'w4terraces', 'w6copper', 'w6honey', 'w6ink', 'w6night', 'w6noon', 'w6plum', 'w6predawn', 'w6roof', 'w6white', 'w7court', 'w7dawn', 'w7dusk', 'w8dawn', 'w8night', 'w8sunset', 'w9ash', 'w9dawn', 'w9night']);
+  assert.deepEqual([...FAR_ONLY].sort(), ['w10dusk', 'w10gale', 'w10storm', 'w1b', 'w1kapok', 'w1rain', 'w1sun2', 'w1sunrise', 'w2evening', 'w2mist', 'w2rapids', 'w3cavern', 'w3crystal', 'w3sinkhole', 'w4mist', 'w4storm', 'w4terraces', 'w6copper', 'w6gold', 'w6honey', 'w6night', 'w6noon', 'w6plum', 'w6predawn', 'w6roof', 'w6white', 'w7court', 'w7dawn', 'w7dusk', 'w8dawn', 'w8night', 'w8sunset', 'w9ash', 'w9dawn', 'w9night']);
   for (const stem of FAR_ONLY) {
     const f = new URL(`../assets/backdrops/${stem}-far.webp`, import.meta.url);
     const buf = fs.readFileSync(f);

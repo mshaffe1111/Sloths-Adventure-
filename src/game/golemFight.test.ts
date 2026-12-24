@@ -359,9 +359,9 @@ test('on the buttons the floor stands over the top of Kick, on every phone', () 
 });
 
 test('after it: the rune comes off, he says it, his open hand takes Pokey to what was behind it, and the level is won; the sentries lift their mosses a breath after a ring, and turn round at the end', () => {
-  const r = chairToy(GOLEM_RING_TOY, golemRingLayout, 'normal'), e = r.e as unknown as { pieces: Array<{ kind: string }>; fightWon: boolean; boss: unknown; currentStage: { collectibles: Array<{ type: string }>; config: { goal?: string } } }, g = e.pieces.find((q) => q.kind === 'copyHand') as GolemPiece, men = (g as unknown as { men: Array<{ moss: number; turned?: boolean }> }).men;
+  const r = chairToy(GOLEM_RING_TOY, golemRingLayout, 'normal'), e = r.e as unknown as { pieces: Array<{ kind: string }>; fightWon: boolean; boss: unknown; currentStage: { collectibles: Array<{ type: string }>; config: { goalWords?: string } } }, g = e.pieces.find((q) => q.kind === 'copyHand') as GolemPiece, men = (g as unknown as { men: Array<{ moss: number; turned?: boolean }> }).men;
   assert.equal(e.boss, null, 'nobody to strike');
-  assert.equal(e.currentStage.config.goal, 'Find out what the big one wants');
+  assert.equal(e.currentStage.config.goalWords, 'Find out what the big one wants');
   assert.ok(!e.currentStage.collectibles.some((c) => c.type === 'exit_totem'), 'no door, so no word about one');
   g.fight.awake = true; g.fight.part = 'three'; g.said!.set = 2; g.said!.tries[2] = 0;
   const S = g.said!;

@@ -219,6 +219,16 @@ const out = (core: AudioCore, rev = 0) => {
   return g;
 };
 
+/** [ENG-W7HEAD] a big stone throat: a rough low voice through a mouth (`mouth`: its formants, [Hz, q, loudness]); `rattle`: it flutters so many times a second (a snore) */
+const throat = (core: AudioCore, dst: AudioNode, o: { t: number; len: number; f0: number; f1: number; mouth: ReadonlyArray<readonly [number, number, number]>; peak: number; attack: number; rattle?: number }) => {
+  const c = core.ctx, os = c.createOscillator(), v = c.createGain(), end = o.t + o.len; os.type = 'sawtooth'; os.frequency.setValueAtTime(o.f0, o.t); os.frequency.linearRampToValueAtTime(o.f1, end);
+  v.gain.setValueAtTime(FLOOR, o.t); v.gain.linearRampToValueAtTime(o.peak, o.t + o.attack);
+  if (o.rattle) for (let x = o.t + o.attack; x < end - 0.12; x += 1 / o.rattle) { v.gain.linearRampToValueAtTime(o.peak * 0.18, x + 0.5 / o.rattle); v.gain.linearRampToValueAtTime(o.peak, x + 0.96 / o.rattle); }
+  v.gain.setTargetAtTime(FLOOR, end - 0.1, 0.05); os.connect(v);
+  for (const [hz, q, loud] of o.mouth) { const f = c.createBiquadFilter(), g = c.createGain(); f.type = 'bandpass'; f.frequency.value = hz; f.Q.value = q; g.gain.value = loud; v.connect(f); f.connect(g); g.connect(dst); }
+  os.start(o.t); os.stop(end + 0.3);
+};
+
 export const SFX: Record<string, Fx> = {
 
 
@@ -309,6 +319,13 @@ export const SFX: Record<string, Fx> = {
     noise(core, { t: t + 0.02, type: 'bandpass', f0: f * 2, q: 6, peak: 0.03 + 0.008 * i, dec: 0.16, attack: 0.03, dst: d });
   },
 
+  /** a step on the road he walks asleep (sleepWalk.ts): one soft note (`arg`: its semitones over middle C) */
+  roadStep(core, _k, arg = 0) {
+    const t = core.ctx.currentTime, d = out(core, 0.7), f = 261.6 * 2 ** (arg / 12);
+    tone(core, { t, f0: f, dec: 0.8, attack: 0.012, peak: 0.13, dst: d });
+    tone(core, { t, f0: f * 2, dec: 0.4, attack: 0.012, peak: 0.04, dst: d });
+  },
+
   /** a stone with a face hears him (pieces/facePiece.ts): one low note from inside the stone, at once, with a knock of grit on its front */
   stoneHears(core) {
     const t = core.ctx.currentTime, d = out(core, 0.8);
@@ -345,12 +362,33 @@ export const SFX: Record<string, Fx> = {
     }
     os.start(a); os.stop(end);
   },
+  /** [ENG-W6HERD] one word out of a very great stone (pieces/rollerPiece.ts, the arms): far down, it swells, opens and is shut off */
+  stoneWord(core) {
+    const t = core.ctx.currentTime, d = out(core, 0.85);
+    for (const [r, peak, dec] of [[1, 0.42, 1.1], [2, 0.26, 0.9], [3, 0.16, 0.7], [5.02, 0.05, 0.5]] as const) tone(core, { t, f0: 58 * r, f1: 49 * r, sweep: 0.9, attack: 0.16, dec, peak, dst: d });
+    noise(core, { t: t + 0.05, type: 'bandpass', f0: 240, f1: 460, q: 2.2, peak: 0.12, attack: 0.18, dec: 0.5, dst: d, pink: true });
+    noise(core, { t: t + 0.78, type: 'lowpass', f0: 700, peak: 0.14, dec: 0.06, dst: d, pink: true });
+  },
   /** [ENG-W6HERD] a small stone lies down for good (pieces/rollerPiece.ts): one long breath out through its nose, falling, `arg` tenths of a second */
   stoneSighs(core, _k, arg = 19) {
     const t = core.ctx.currentTime, d = out(core, 0.8), secs = arg / 10;
     noise(core, { t, type: 'bandpass', f0: 1150, f1: 360, q: 1.1, peak: 0.13, attack: secs * 0.16, dec: secs * 0.84, dst: d, pink: true });
     tone(core, { t, f0: 262, f1: 147, sweep: secs, attack: secs * 0.14, dec: secs * 0.8, peak: 0.085, dst: d });
     tone(core, { t: t + secs * 0.94, f0: 98, dec: 0.4, attack: 0.02, peak: 0.2, dst: d });
+  },
+  /** [ENG-W7HEAD] a great stone head up there calls (pieces/headPiece.ts): "hoo, hoo", the second lower. `arg` its loudness 1 (far) to 9; from 10 on the second head's: higher */
+  headCall(core, _k, arg = 9) {
+    const t = core.ctx.currentTime, two = arg >= 10, v = ((arg % 10) || 1) / 9, d = out(core, 1 - 0.4 * v), f = two ? 1.5 : 1; d.gain.value *= 0.55 * v ** 1.4;
+    for (const [at, k, len] of [[0, 1, 0.24], [0.34, 0.84, 0.5]] as const) throat(core, d, { t: t + at, len, f0: 196 * f * k, f1: 185 * f * k, mouth: [[430 * f, 4, 1], [860 * f, 6, 0.8], [1500 * f, 8, 0.25]], peak: 0.62, attack: 0.05 });
+  },
+  /** [ENG-W7HEAD] a great stone head asleep (pieces/headPiece.ts): a rattle in, a long breath out. `arg` as the call's; the second head's is higher, and a small whistle as the air goes. Its weight is
+   *  over 500 Hz, where a phone has a voice (tools/audio/headSounds.mjs) */
+  headSnore(core, _k, arg = 9) {
+    const t = core.ctx.currentTime, two = arg >= 10, v = ((arg % 10) || 1) / 9, d = out(core, 0.9 - 0.5 * v), f = two ? 1.45 : 1; d.gain.value *= 0.36 * v ** 1.4;
+    throat(core, d, { t, len: 0.85, f0: 84 * f, f1: 108 * f, mouth: [[560 * f, 5, 1], [1080 * f, 6, 0.7], [2100, 6, 0.2]], peak: 0.85, attack: 0.3, rattle: two ? 27 : 21 });
+    noise(core, { t, type: 'bandpass', f0: 700 * f, f1: 980 * f, q: 1.6, peak: 0.14, attack: 0.3, dec: 0.5, dst: d, pink: true });
+    noise(core, { t: t + 1.1, type: 'bandpass', f0: 1250 * f, f1: 560 * f, q: 1.1, peak: 0.24, attack: 0.18, dec: 0.75, dst: d, pink: true });
+    if (two) tone(core, { t: t + 1.2, f0: 1480, f1: 1050, sweep: 0.6, attack: 0.12, dec: 0.5, peak: 0.05, dst: d });
   },
   /** [ENG-W6MUD] a jackfruit whistling through the air (pieces/jackfruitPiece.ts). `arg` 0: off it goes, up and away, fainter; else it comes down for
    *  this many tenths of a second, lower and louder all the way to the ground */

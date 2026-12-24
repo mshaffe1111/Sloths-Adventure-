@@ -58,7 +58,7 @@ export class GolemPiece extends CopyHandPiece {
   private sigh = 0;
   private happy = 0;
   /** THE THREE SENTRIES, on his left shoulder, out of play: they came down with him in 7-9. They lift their mosses when a ring is broken, a breath late; and turn round for the photograph */
-  private readonly men: Array<Man & { /** to the wall */ turned?: boolean }> = [0, 1, 2].map((i) => ({ row: { x: 0, floor: 0, awake: true, ...(i ? {} : { flower: true as const }) }, x: 0, y: 0, face: 1, phase: 'awake', t: 0, eyes: 1, moss: 0, down: 0, looksDown: false, goes: false, gone: 0, dust: 0, gift: null, given: false, stands: true, brushed: false, stir: 0 }));
+  private readonly men: Array<Man & { /** to the wall */ turned?: boolean }> = [0, 1, 2].map((i) => ({ row: { x: 0, floor: 0, awake: true, ...(i ? {} : { flower: true as const }) }, x: 0, y: 0, face: 1, phase: 'awake', t: 0, eyes: 1, moss: 0, down: 0, looksDown: false, goes: false, gone: 0, dust: 0, gift: null, given: false, stands: true, blocked: false, brushed: false, ears: 0, sandy: false, sneeze: 0, peeks: 0, snores: false, stir: 0 }));
   /** when they lift them (s) */
   private hats = Infinity;
   /** his hand has him, for the last time: since when, from where (s, px) */

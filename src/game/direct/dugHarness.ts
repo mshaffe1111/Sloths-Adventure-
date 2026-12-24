@@ -48,9 +48,9 @@ export const DEEP_FALLS: DugFalls = {
   squares: NEAT_DIG.flatMap((q, y) => (y ? [...q].flatMap((s, x) => (s === '.' ? [{ x, y }] : [])) : [])), rock: sq([[7, 1], [8, 1], [6, 2], [8, 2], [6, 3], [6, 4], [6, 5], [2, 6], [6, 6], [0, 8], [8, 8]]), door: { c: 7, r: 2 },
   stands: [null, 'petal', 'petal', 'petal', 'petal', 'heart', 'petal', null, null],
 };
-/** a hall nine by eight that falls so: he comes to it from the left, and the door's way comes out at its right, under the rock there */
-export function fallLayout(falls: DugFalls): DirectLayout {
-  const L = dugLayout(wholeHall(9, 8)), h = { x0: DUG_ROW.x0, y: DUG_ROW.y, rows: wholeHall(9, 8), falls }, x1 = h.x0 + 9 * BAY.w, over = topOf(h, falls.door.r), foot = topOf(h, falls.door.r + 1);
+/** a hall nine across and `deep` rows down that falls so: he comes to it from the left, and the door's way comes out at its right, under the rock there */
+export function fallLayout(falls: DugFalls, deep = 8): DirectLayout {
+  const L = dugLayout(wholeHall(9, deep)), h = { x0: DUG_ROW.x0, y: DUG_ROW.y, rows: wholeHall(9, deep), falls }, x1 = h.x0 + 9 * BAY.w, over = topOf(h, falls.door.r), foot = topOf(h, falls.door.r + 1);
   return { ...L, exit: { x: L.width - 340, floor: foot }, beats: L.beats.map((b) => ({ ...b, flags: [{ x: DUG_ROW.x0 - 90, floor: DUG_ROW.y }], dug: h,
     floors: [b.floors![0], { x0: x1, x1: L.width, y: h.y, thin: over - h.y, style: 'moss_stone' as const }, { x0: x1, x1: L.width, y: foot, style: 'moss_stone' as const }] })) };
 }

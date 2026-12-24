@@ -1,6 +1,6 @@
 /**
  * Stills of THE LEAN TOY (ENG-W6HERD; direct/leanHarness.ts) on the real page at phone size, upright 390x844 and sideways 844x390, 2x:
- *   node tools/engine/leanshoot.mjs <out dir> <scene: breath|room|catch|brink> [port] [easy]
+ *   node tools/engine/leanshoot.mjs <out dir> <scene: breath|room|catch|brink|arms> [port] [easy]
  * (faceshoot.mjs's harness.) Each shot's line: his place and every stone's state.
  */
 import { spawn } from 'node:child_process';
@@ -18,7 +18,7 @@ const port = Number(portArg || 5591);
 const setting = which === 'easy' ? 'easy' : 'normal';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 fs.mkdirSync(outDir, { recursive: true });
-const toyId = { catch: '7-71', brink: '7-72' }[toyName] ?? '7-70';
+const toyId = { catch: '7-71', brink: '7-72', arms: '7-72' }[toyName] ?? '7-70';
 
 const vite = spawn('npx', ['vite', '--port', String(port), '--host', '127.0.0.1', '--strictPort'], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
 let vout = '';
@@ -27,7 +27,7 @@ vite.stderr.on('data', (d) => (vout += d));
 for (let i = 0; i < 120 && !/Local:|ready in/.test(vout); i++) await sleep(500);
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
 const errors = [];
-let shots = 0;
+let shots = 0, frames = 0;
 
 const state = (h) => () => h.read(() => {
   const e = window.__engine(), f = e.pieces.find((q) => q.kind === 'roller');
@@ -106,6 +106,7 @@ const SCENES = {
     L = of(1, 'little'); let B = of(1, 'big1');
     await lean(L, X[1] + 73, 240, 1, 'tip', 0.1); await h.shot('2a-over-the-edge', st); await off(); await till(h, L, 'sleep', 1); await h.shot('2b-that-was-no-good', st);
     await till(h, L, 'laugh', 0.4); await h.shot('2c-laughs', st); await till(h, L, 'home', 0.25); await h.shot('2d-that-row-back', st); await till(h, L, 'sleep', 0.2);
+    await lean(L, X[1] + 73, 240, 1, 'fall', 0); await off(); await till(h, L, 'laugh', 0); await till(h, L, 'sleep', 0.1); await h.step(400); await h.shot('2x-the-right-one-stirs', st);
     await push(B, X[1] + 501, 0, -1); await h.shot('2e-a-floor', st);
     // 3: on his back
     B = of(2, 'big1'); L = of(2, 'little');
@@ -115,6 +116,19 @@ const SCENES = {
     const S = X.length - 1; L = of(S, 'little'); await h.stand(X[S] - 20, 840, 3000); await h.shot('s1-starts', st);
     await lean(L, X[S] + 73, 160, 1, 'roll', 0.9); await off(); await h.step(300); await h.shot('s2-gets-away', st); await h.stand(X[S] + 600, 962, 100); await h.shot('s3-ahead-of-it', st);
     await h.stand(X[S] + 806, 1000, 100); await till(h, L, 'in', 0.6); await h.shot('s4-there', st);
+  },
+  /** the arms (toy 7-72's last room): from the shove to the wall. FILM=1: a frame a step from 5 s before the bump, for the film */
+  async arms(h) {
+    const st = state(h), kb = h.page.keyboard, film = !!process.env.FILM, G = await h.read(() => { const f = window.__engine().pieces.find((q) => q.kind === 'roller'), i = f.rows.findIndex((l) => l.edges?.arms), l = f.rows[i], a = l.edges.arms; return { i: f.stones.findIndex((q) => q.row === i), row: i, X: l.edges.bounds[0], x: a.x, floor: a.floor, x0: a.way.x0, y0: a.way.y0 }; });
+    const ways = () => h.read((row) => window.__engine().pieces.find((q) => q.kind === 'roller').ways[row].k, G.row), arms = () => h.read((row) => { const f = window.__engine().pieces.find((q) => q.kind === 'roller'), o = f.arms[row], z = f.stones.find((s) => s.row === row); return { ...o, sx: z.r.x + 26, phase: z.r.phase }; }, G.row);
+    await h.stand(G.X + 73, 840, 300); await kb.down('ArrowRight'); await till(h, G.i, 'roll', 0.9); await kb.up('ArrowRight'); await h.stand(G.X + 806, 1000, 100); await till(h, G.i, 'in', 0.2); for (let k = 0; k < 60 && (await ways()) < 1; k++) await h.step(100);
+    await h.stand(G.X + 760 - 26 - 22, 1000, 500); await h.shot('a0-once-more', st); await kb.down('ArrowRight'); await till(h, G.i, 'roll', 1.95); await kb.up('ArrowRight'); await h.shot('a1-away', st);
+    // (over it with a hop, and he runs)
+    const he = () => h.read(() => window.__engine().player.x), to = async (x) => { await kb.down('ArrowRight'); while ((await he()) < x) { await h.step(34); if (film) await h.frame(); } };
+    await h.stand((await arms()).sx + 70, (await h.read(([x, G]) => { const f = window.__engine().pieces.find((q) => q.kind === 'roller'), a = f.rows[G.row].edges.arms, u = Math.max(0, Math.min(1, (x - a.way.x0) / (a.way.x1 - a.way.x0))); return a.way.y0 + (a.way.y1 - a.way.y0) * u; }, [(await arms()).sx + 70, G])), 34);
+    await to(G.x - 420); await h.shot('a2-down-the-way', st); await to(G.x - 60); await kb.down('ArrowUp'); await to(G.x + 100); await kb.up('ArrowUp'); await kb.up('ArrowRight'); await h.step(300); await h.shot('a3-his-place-is-taken', st);
+    let shot = 0; const at = [[(o) => o.sx > G.x - 90, 'a4-over-the-open-hand'], [(o) => o.phase === 'in' && o.still > 1, 'a5-nothing'], [(o) => o.lift > 0.3, 'a6-the-hand'], [(o) => o.lift > 0.7, 'a7-over'], [(o) => o.lift >= 1 && o.shut > 0.2, 'a8-closed'], [(o) => o.shut > 1.2, 'a9-the-word'], [(o) => o.k >= 1, 'a10-the-wall']];
+    for (let k = 0; k < 700 && shot < at.length; k++) { await h.step(34); if (film) await h.frame(); const o = await arms(); if (at[shot][0](o)) await h.shot(at[shot++][1], st); }
   },
 };
 
@@ -129,7 +143,7 @@ try {
     await sleep(4000);
     await page.close();
   }
-  for (const orient of [{ id: 'upright', viewport: { width: 390, height: 844 } }, { id: 'sideways', viewport: { width: 844, height: 390 } }]) {
+  for (const orient of [{ id: 'upright', viewport: { width: 390, height: 844 } }, { id: 'sideways', viewport: { width: 844, height: 390 } }].filter((o) => !process.env.ONLY || o.id === process.env.ONLY)) {
     const ctx = await browser.newContext({ viewport: orient.viewport, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
     await ctx.route(/script\.google\.com/, (r) => r.abort());
     if (setting === 'easy') await ctx.addInitScript(() => { try { localStorage.setItem('sloth_difficulty', 'easy'); } catch { /* */ } });
@@ -164,6 +178,7 @@ try {
         await step(settle);
       },
       async key(k, ms) { await page.keyboard.down(k); await step(ms); await page.keyboard.up(k); },
+      async frame() { await page.screenshot({ path: path.join(outDir, `f-${orient.id}-${String(frames++).padStart(4, '0')}.jpg`), type: 'jpeg', quality: 90 }); },
       async shot(name, state) {
         const file = path.join(outDir, `${name}-${orient.id}${setting === 'easy' ? '-easy' : ''}.jpg`);
         await page.screenshot({ path: file, type: 'jpeg', quality: 88 });

@@ -35,34 +35,34 @@ const mir=l=>l.map(([a,h,c])=>[FULL-a,h,c]),cr=l=>l.map(([a,h])=>[a,h,'c']),mixe
 // In by a door at the floor. At every second beam a window with stone bars, to look through: from the floor a double hop would reach the lowest (cheat.mjs found that), and out of a higher one a thumb drifts from the last foothold, down the whole storey (DIRECT-52's own, on the engine).
 // The floor over a stair is solid too, but for a plank at the end where he has to go. Each storey's rises are even: n beams, n + 1 rises, and n is odd: so the way in is at the far end and the way out at the near one, and he walks the whole width for every rise. A foothold on the wall half way up each rise: two easy hops, never a double.
 const GAPE=+(Q.get('gape')||72),PEG=44,SW=+(Q.get('stair')||540),shut=n=>n;
-const five=[[300,82],[378,165],[300,248],[378,330],[300,412]];
+const five=[[285,82],[378,165],[285,248],[378,330],[285,412]];
 // `L`: the long way, plain ('c': cracked, it gives CRACK s after he lands and is whole again BACK s later). `bird`: on that ledge of the long way sleeps a stone bird on a petal; it wakes when he lands two ledges below, and a breath later it is off.
 // `nose`: a great face; its nose is a ledge that high. `up`: how far over the floor the sneeze takes him
 const S6=[
- {h:330,R:[[300,82],[378,165],[300,248]],L:[],B:shut(1),wall:1,pet:[]},
- {h:330,R:[[378,82],[300,165],[378,248]],L:[],B:shut(1),wall:1,pet:[[300,165]]},
+ {h:330,R:[[285,82],[378,165],[285,248]],L:[],B:shut(1),wall:1,pet:[]},
+ {h:330,R:[[378,82],[285,165],[378,248]],L:[],B:shut(1),wall:1,pet:[[285,165]]},
  {h:495,R:five,L:[],B:shut(3),wall:1,pet:[[378,330]]},
- {h:495,R:five,L:[],B:shut(3),wall:1,pet:[[300,248],[300,412]]},
- {h:495,R:[[378,82],[300,165],[378,248],[300,330],[378,412]],L:[],B:shut(3),wall:1,pet:[[300,165],[378,412]]},
+ {h:495,R:five,L:[],B:shut(3),wall:1,pet:[[285,248],[285,412]]},
+ {h:495,R:[[378,82],[285,165],[378,248],[285,330],[378,412]],L:[],B:shut(3),wall:1,pet:[[285,165],[378,412]]},
  {h:420,R:[],L:[],pet:[[170,70],[210,280],[210,350]],nose:70,up:490}];
 const B6=[
- {h:330,R:mir([[300,82],[378,165],[300,248]]),L:[],B:shut(1),wall:1,pet:[[42,165]]},
- {h:660,R:[[378,82],[300,165],[215,248],[130,330],[50,412],[130,495],[215,577]],L:[],B:shut(3),wall:1,sw:640,pet:[[215,248],[50,412]]},
- {h:495,R:mir(five),L:[],B:shut(3),wall:1,pet:[[120,248],[120,412]]},
- {h:495,R:five,L:[],B:shut(3),wall:1,pet:[[378,165],[300,412]]},
- {h:600,R:[],L:[],B:shut(3),wall:1,pet:[[260,300],[260,400],[260,500]],nose:70,nx:290,up:670}];
+ {h:330,R:mir([[285,82],[378,165],[285,248]]),L:[],B:shut(1),wall:1,sw:395,pet:[[42,165]]},
+ {h:660,R:[[378,82],[255,165],[130,248],[45,330],[165,412],[290,495],[378,577]],L:[],B:shut(3),wall:1,sw:640,pet:[[130,248],[165,412]]},
+ {h:495,R:mir(five),L:[],B:shut(3),wall:1,sw:530,pet:[[135,248],[135,412]]},
+ {h:495,R:five,L:[],B:shut(3),wall:1,sw:400,pet:[[378,165],[285,412]]},
+ {h:600,R:[],L:[],B:shut(3),wall:1,sw:380,pet:[[260,300],[260,400],[260,500]],nose:70,nx:290,up:670}];
 const C6=[
- {h:495,R:[[378,82],[290,165],[145,248],[290,330],[378,412]],L:[],B:shut(3),wall:1,pet:[[145,248],[378,412]]},
- {h:495,R:[[50,82],[160,165],[270,248],[378,330],[280,412]],L:[],B:shut(3),wall:1,pet:[[160,165],[378,330]]},
- {h:677,R:[[378,82],[378,512],[300,595],[300,430]],L:[],B:shut(3),wall:1,sw:600,pet:[[300,430],[378,512]],nose:70,nx:260,up:490},
- {h:825,R:[[50,82],[160,165],[270,248],[378,330],[270,412],[130,495],[270,577],[378,660],[270,742]],L:[],B:shut(5),wall:1,sw:650,pet:[[160,165],[378,330],[130,495],[378,660]]}];
-// (?spare: one more storey after the ninth, kept ready in case the engine counts under two minutes. Six stones, so that nobody's turn above it changes)
-const SPARE={h:577,R:[[50,82],[135,165],[250,248],[340,330],[250,412],[135,495]],L:[],B:shut(3),wall:1,pet:[[340,330],[135,495]]};
+ {h:495,R:[[378,82],[265,165],[140,248],[265,330],[378,412]],L:[],B:shut(3),wall:1,sw:465,pet:[[140,248],[378,412]]},
+ {h:495,R:[[50,82],[170,165],[290,248],[378,330],[265,412]],L:[],B:shut(3),wall:1,sw:530,pet:[[170,165],[378,330]]},
+ {h:677,R:[[378,82],[378,512],[285,595],[295,430]],L:[],B:shut(3),wall:1,sw:600,pet:[[295,430],[378,512]],nose:70,nx:260,up:490},
+ {h:825,R:[[50,82],[170,165],[290,248],[378,330],[265,412],[140,495],[265,577],[378,660],[265,742]],L:[],B:shut(5),wall:1,sw:650,pet:[[170,165],[378,330],[140,495],[378,660]]}];
+// (?spare: the storey after the ninth that came in for the two minutes, 12-23: the level has it, so `?all&spare` is the level. Six stones, so that nobody's turn above it changes)
+const SPARE={h:577,R:[[50,82],[170,165],[290,248],[378,330],[265,412],[140,495]],L:[],B:shut(3),wall:1,sw:590,pet:[[378,330],[140,495]]};
 const beams=(q)=>{if(typeof q.B!=='number')return q;const n=q.B;q.n=n;q.B=Array.from({length:n},(_,i)=>[-26-(q.sw||SW)+(i%2?0:GAPE),-26-(i%2?GAPE:0),Math.round((i+1)*q.h/(n+1))]);return q};
 const BIRDS=[0,[0],[2],[0,2],[1],0,0,[1],[0],[0,2],[1],[2],[1],[0],[0,3]];[...S6,...B6,...C6].forEach((q,k)=>{q.birds=BIRDS[k]||[]});SPARE.birds=[1];
 const ALL=[...S6,...B6.slice(0,3),...(Q.has('spare')?[SPARE]:[]),...B6.slice(3),...C6],ST=(Q.has('all')?ALL:S6).map(beams),Y=ST.reduce((a,s)=>[...a,a[a.length-1]-s.h],[0]),TOP=ST.length;
 const PL=[],FIRST=[];ST.forEach((s,k)=>{FIRST.push(PL.length);s.R.forEach(([a,h])=>PL.push({x:a,y:Y[k]-h,k}))});FIRST.push(PL.length);
-const PLAIN=ST.flatMap((s,k)=>[...s.L.map(([a,h,c],i)=>({x:a,y:Y[k]-h,k,i,c:!!c,t:-1,gone:0,w:LW})),...(s.B||[]).map(([a,b,h],i)=>{const e=i%2||!i?b:b+26;return{x:(a+e)/2,y:Y[k]-h,k,i,b:1,x0:a,x1:e,w:e-a,c:false,t:-1,gone:0}}),...(s.B&&s.wall?Array.from({length:s.n+1},(_,i)=>({x:i%2?-26-PEG/2:-26-(s.sw||SW)+PEG/2,y:Math.round(Y[k]-(i+.5)*s.h/(s.n+1)),k,i:100+i,peg:1,c:false,t:-1,gone:0,w:PEG})):[])]);
+const PLAIN=ST.flatMap((s,k)=>[...s.L.map(([a,h,c],i)=>({x:a,y:Y[k]-h,k,i,c:!!c,t:-1,gone:0,w:LW})),...(s.B||[]).map(([a,b,h],i)=>{const e=i%2||!i?b:b+26;return{x:(a+e)/2,y:Y[k]-h,k,i,b:1,x0:a,x1:e,w:e-a,c:false,t:-1,gone:0}}),...(s.B&&s.wall?Array.from({length:s.n+1},(_,i)=>{const rise=s.h/(s.n+1),m=Math.ceil(rise/85)-1;return Array.from({length:m},(_,j)=>({x:i%2?-26-PEG/2:-26-(s.sw||SW)+PEG/2,y:Math.round(Y[k]-(i+(j+1)/(m+1))*rise),k,i:100+i*10+j,peg:1,c:false,t:-1,gone:0,w:PEG}))}).flat():[])]);
 const NS=ST.map((s,k)=>s.nose?{k,x:s.nx||210,y:Y[k]-s.nose,up:s.up,nose:1,t:-1,puff:0}:null).filter(Boolean);
 // a stone bird sleeps on a petal at the far end of a beam: it wakes as he lands on that beam, and a breath later it is off. Who runs at once has it.
 const perch=PLAIN.filter(q=>q.b&&ST[q.k].birds.includes(q.i)).map(q=>({q,x:q.i%2?q.x0+48:q.x1-48,y:q.y,k:q.k}));
