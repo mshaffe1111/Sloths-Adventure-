@@ -31,6 +31,7 @@ export const WAYS = {
   /** he has walked into the last door: this near its middle (px) */ walks: 44,
   /** at the top he looks down so long (s), and the door goes in so long after the moss is up, in so long (s) */ down: 1.1, door: 0.5, inward: 0.7,
   /** awake at the foot he looks at Pokey so long before he goes (s); asked for something already, only so long, and he hurries */ looks: 0.8, looked: 0.3,
+  /** side by side on the last stretch: his floor comes after Pokey, the faster the further it has to go (of the way a second), and at least so fast (px/s) */ after: 4, least: 60,
   /** he looks to where he was knocked for, down or up, so long (s) */ hark: 0.7,
   /** a stone at the end of his climb waits so long past the breath till he can see it (s) */ unseen: 1.5,
   /** a cracked tile holds so long from his first foot on it, and is whole again so long after it went (s) */
@@ -49,12 +50,15 @@ export interface LiftRow { id: string; x0: number; x1: number; through: readonly
 export interface StoneRow { id: string; x0: number; x1: number; y: number; from: 'left' | 'right'; spot: { x: number; floor: number; looks: 1 | -1 }; by: string; /** called from further down than one hop up to it: other steps lead there, and he is under way when it comes (7-8's storey 9, DIRECT-68) */ ahead?: true;
   /** he knocks at the foot of a small climb of his own, and this comes out at its end (the lead, 12-23): the breath his friend works in is his climb. It does not come before it is in the picture (but
    *  `WAYS.unseen` later at the latest), and as long as he is on the climb it stays out, however slow he is; at its foot again its time runs on. Its rows are as for `ahead` */ climb?: true }
+/** as he has changed sides here, his floor takes him up by itself */
+const rises = (c: ChangeRow): boolean => c.foot === 'up' || !!c.up;
 /** a face on a floor: trodden on, it sends him up from stand `by` to the next. `hold`: only if Pokey stays on it for all of the breath */
 export interface TreadRow { id: string; x0: number; x1: number; floor: number; by: string; hold?: true }
 /** they change sides: once Pokey is through the window (past `past`, on the side `side` of it, at this floor) he walks from one stand to the other */
 export interface ChangeRow { from: string; to: string; past: number; side: 1 | -1; floor: number;
   /** the window they went through, from its top `y` down to the floor: it shuts once each is on his new side, never on Pokey, and stays shut */ shut?: { x0: number; x1: number; y: number };
-  /** THE FOOT: this one he does by himself, as soon as he is awake and has seen Pokey: his own low door through the wall. Pokey is too tall for it: to him it is shut from the start. 'up': and as he is in, his floor takes him up to his next stand by itself: the first thing Pokey sees of it */ foot?: true | 'up' }
+  /** THE FOOT: this one he does by himself, as soon as he is awake and has seen Pokey: his own low door through the wall. Pokey is too tall for it: to him it is shut from the start. 'up': and as he is in, his floor takes him up to his next stand by itself: the first thing Pokey sees of it */ foot?: true | 'up';
+  /** as he is through, his floor takes him up to his next stand by itself, and no face is trodden on for it: the place behind this window asks one thing of Pokey, not two (DIRECT-56) */ up?: true }
 /** wind over a floor: whoever stands in it is carried off so fast (px/s), no further than the box's own end. In the air it does nothing, and to the sentry it does nothing */
 export interface WindRow { x0: number; x1: number; floor: number; high: number; dir: 1 | -1; speed: number }
 export interface CrackRow { x0: number; x1: number; y: number }
@@ -64,7 +68,8 @@ export interface WaysRow {
   x0: number; x1: number; foot: number; top: number;
   stands: readonly StandRow[]; lifts: readonly LiftRow[]; stones: readonly StoneRow[]; treads: readonly TreadRow[]; changes: readonly ChangeRow[]; cracks: readonly CrackRow[];
   /** where he waits at the foot, and the stand that ends it: Pokey beside him there (this near, px), and a breath later his moss goes up */
-  starts: string; /** he sleeps there, standing, till Pokey knocks: on him, or on any wall in his reach (what he was asked for is kept). 'unthanked': only if Pokey was not thanked in 7-5 (friendThanked.ts); whoever was finds him awake, his eyes on him */ asleep?: true | 'unthanked'; ends: { stand: string; near: number; door?: EndDoor };
+  starts: string; /** he sleeps there, standing, till Pokey knocks: on him, or on any wall in his reach (what he was asked for is kept). 'unthanked': only if Pokey was not thanked in 7-5 (friendThanked.ts); whoever was finds him awake, his eyes on him */ asleep?: true | 'unthanked'; ends: { stand: string; near: number; door?: EndDoor;
+    /** SIDE BY SIDE (SCOUT-W7's plan): on the ride up to it his floor is never higher than Pokey has stood: they go up the last stretch together, and he looks across at him */ abreast?: true };
   winds?: readonly WindRow[];
   /** the flags on the way: whoever comes back at this floor finds his friend at this stand, awake, and all under them as they had left it (DIRECT-68: he was at the foot again, and Pokey halfway up) */
   rests?: ReadonlyArray<{ floor: number; at: string }>;
@@ -96,6 +101,7 @@ export interface WaysRun {
   shut: number[];
   /** which face in the wind Pokey was blown off (-1 none), and how long his friend has been showing him how it is done (s; NaN: not now) */
   slid: number; shows: number;
+  /** the highest place Pokey has stood on since his friend's last ride began (y; Infinity: none yet) */ stood: number;
   /** he has heard the knock that wakes him, so long ago (s; NaN: he sleeps, or never slept); his eyes (0..1); he has seen Pokey, awake at the foot, so long (s) */
   woken: number; eyes: number; seen: number;
   /** he was knocked for from a floor he is not on yet, and only this face would send him there: it stirs, and he looks up (-1: none) */ first: number;
@@ -108,7 +114,7 @@ const rank = (r: WaysRow, id: string): number => r.stands.findIndex((q) => q.id 
 export function newWays(r: WaysRow): WaysRun {
   const s = stand(r, r.starts);
   return { t: 0, at: s.id, doing: r.asleep ? 'sleeps' : 'waits', since: 0, woken: NaN, eyes: r.asleep ? 0 : 1, seen: 0, x: s.x, y: s.floor, face: s.wall < s.x ? -1 : 1, idle: 0, gone: 0, going: false, stones: r.stones.map(() => ({ out: 0, stay: 0, heard: NaN, kept: false, pushed: false, good: false })), push: -1,
-    treads: r.treads.map(() => ({ heard: NaN, eyes: 0, done: false, on: false })), away: r.stones.map(() => true), liftY: r.lifts.map((l) => stand(r, l.through[0]).floor), cracks: r.cracks.map(() => ({ t: NaN, gone: 0 })), shut: r.changes.map(() => 0), slid: -1, shows: NaN, end: NaN, ended: false, after: 0, inward: 0, over: false, first: -1 };
+    treads: r.treads.map(() => ({ heard: NaN, eyes: 0, done: false, on: false })), away: r.stones.map(() => true), liftY: r.lifts.map((l) => stand(r, l.through[0]).floor), cracks: r.cracks.map(() => ({ t: NaN, gone: 0 })), shut: r.changes.map(() => 0), slid: -1, shows: NaN, stood: Infinity, end: NaN, ended: false, after: 0, inward: 0, over: false, first: -1 };
 }
 /** the slot a stone will come out of, lit from the knock till the stone moves: 0 dark, then at once half, whole as the breath ends (a knock that is kept: half, till he has come) */
 export const slotLit = (s: WaysRun, i: number, easy: boolean): number => { const q = s.stones[i]; return Number.isNaN(q.heard) ? 0 : 0.5 + 0.5 * (q.kept ? 0 : Math.min(1, q.heard / breathNow(easy))); };
@@ -117,7 +123,7 @@ export function restWays(r: WaysRow, y: number): WaysRun {
   const s = newWays(r), q = r.rests?.find((k) => Math.abs(k.floor - y) < 40);
   if (!q) return s;
   const n = rank(r, q.at), here = stand(r, q.at);
-  Object.assign(s, { at: q.at, doing: 'waits', eyes: 1, x: here.x, y: here.floor, face: here.wall < here.x ? -1 : 1 });
+  Object.assign(s, { at: q.at, doing: r.changes.some((c) => c.to === q.at && rises(c)) ? 'rides' : 'waits', eyes: 1, x: here.x, y: here.floor, face: here.wall < here.x ? -1 : 1 });
   r.stones.forEach((k, i) => { if (rank(r, k.by) < n) Object.assign(s.stones[i], { out: 1, good: true }); });
   r.treads.forEach((k, i) => { if (rank(r, k.by) < n) s.treads[i].done = true; });
   r.changes.forEach((c, i) => { if (c.shut && rank(r, c.to) <= n) s.shut[i] = 1; });
@@ -185,8 +191,8 @@ export function stepWays(r: WaysRow, s: WaysRun, dt: number, him: Him, easy: boo
   if (k >= 0 && (him.taps || s.away[k])) {
     s.away[k] = false;
     const q = s.stones[k];
-    // (one that is out, or thinking about it, has heard him: another knock only keeps it out the longer)
-    if (q.good || q.heard >= 0 || s.push === k) { /* nothing new */ } else if (q.out > 0) { q.stay = 0; say('knock', r.stones[k].id); } else { q.heard = 0; q.pushed = false; q.kept = s.at !== r.stones[k].by || s.doing === 'rides' || s.doing === 'changes' || s.doing === 'sleeps'; say('knock', r.stones[k].id); if (q.kept) say('kept', r.stones[k].id); }
+    // (one that is out, or thinking about it, has heard him: another knock only keeps it out the longer. One on its way back in has not: ENG-BOTS2)
+    if (q.good || q.heard >= 0 || s.push === k) { /* nothing new */ } else if (q.out > 0 && q.pushed) { q.stay = 0; say('knock', r.stones[k].id); } else { q.heard = 0; q.pushed = false; q.kept = s.at !== r.stones[k].by || s.doing === 'rides' || s.doing === 'changes' || s.doing === 'sleeps'; say('knock', r.stones[k].id); if (q.kept) say('kept', r.stones[k].id); }
   }
   // ── he treads on a face
   r.treads.forEach((q, i) => {
@@ -256,11 +262,18 @@ export function stepWays(r: WaysRow, s: WaysRun, dt: number, him: Him, easy: boo
     if (to(here.x)) { go('waits'); }
   } else if (s.doing === 'rides') {
     const l = r.lifts.findIndex((q) => q.through.indexOf(s.at) >= 0 && q.through.indexOf(s.at) < q.through.length - 1), next = stand(r, r.lifts[l].through[r.lifts[l].through.indexOf(s.at) + 1]);
-    s.liftY[l] = Math.max(next.floor, s.liftY[l] - WAYS.lift * dt); s.y = s.liftY[l];
+    let goal = next.floor, fast: number = WAYS.lift;
+    if (r.ends.abreast && next.id === r.ends.stand) {
+      // (as high as Pokey has stood; whoever is up there, or has hopped in to him, brings him all the way)
+      const { x0, x1 } = r.lifts[l], joined = him.x > x0 - 14 && him.x < x1 + 14 && Math.abs(him.y - s.y) < 12;
+      if (him.grounded) s.stood = Math.min(s.stood, joined ? next.floor : him.y);
+      goal = s.stood <= next.floor + 24 ? next.floor : Math.min(s.liftY[l], s.stood); fast = Math.min(fast, Math.max(WAYS.least, (s.liftY[l] - goal) * WAYS.after)); s.face = him.x < s.x ? -1 : 1;
+    }
+    s.liftY[l] = Math.max(goal, s.liftY[l] - fast * dt); s.y = s.liftY[l];
     if (s.y <= next.floor) { s.at = next.id; s.y = next.floor; go('waits'); say('there', next.id); }
   } else if (s.doing === 'changes') {
     const c = r.changes.find((q) => q.from === s.at)!, next = stand(r, c.to);
-    if (to(next.x)) { s.at = next.id; s.face = Math.sign(next.wall - next.x) as 1 | -1; go(c.foot === 'up' ? 'rides' : 'waits'); say('there', next.id); if (c.foot === 'up') say('lifts', next.id); }
+    if (to(next.x)) { s.at = next.id; s.face = Math.sign(next.wall - next.x) as 1 | -1; go(rises(c) ? 'rides' : 'waits'); say('there', next.id); if (rises(c)) say('lifts', next.id); }
   }
   if (s.idle > WAYS.sits && s.idle - dt <= WAYS.sits) say('sits', s.at);
   stepRest(r, s, dt, him, easy, say);
@@ -317,11 +330,13 @@ export function waysFaults(r: WaysRow): string[] {
     if (need(q.by, `stone '${q.id}'`)) { const rise = q.spot.floor - q.y, walk = Math.abs(stand(r, q.by).x - stand(r, q.by).wall) / SENTRY.walk; if (rise > 151 && !q.ahead && !q.climb) bad.push(`stone '${q.id}' is ${rise} px over its spot: over 151 he does not get up safely`); if (rise - WAYS.thick < 90) bad.push(`stone '${q.id}' is ${rise - WAYS.thick} px over his feet: it would hit his head`); if (walk + WAYS.push > breathNow(false)) bad.push(`stone '${q.id}': he needs ${walk.toFixed(1)} s to the wall, longer than a breath`); }
     if ((q.from === 'left' ? q.x0 : q.x1) !== (q.from === 'left' ? Math.min(q.x0, q.x1) : Math.max(q.x0, q.x1))) bad.push(`stone '${q.id}' lies the wrong way round`);
   }
-  for (const c of r.changes) { if (c.foot && c.from !== r.starts) bad.push(`his own door at the foot is at '${c.from}', and he waits at '${r.starts}'`); if (c.foot === 'up' && !r.lifts.some((l) => l.through.slice(0, -1).includes(c.to))) bad.push(`his own door at the foot: no lift goes up from '${c.to}'`); need(c.from, 'they change sides'); need(c.to, 'they change sides'); if (ids.has(c.from) && ids.has(c.to) && stand(r, c.from).floor !== stand(r, c.to).floor) bad.push(`they change sides from '${c.from}' to '${c.to}': he never hops`); }
+  for (const c of r.changes) { if (c.foot && c.from !== r.starts) bad.push(`his own door at the foot is at '${c.from}', and he waits at '${r.starts}'`); if (rises(c) && !r.lifts.some((l) => l.through.slice(0, -1).includes(c.to))) bad.push(`his floor is to take him up by itself: no lift goes up from '${c.to}'`); const idle = rises(c) ? r.treads.find((q) => q.by === c.to) : undefined; if (idle) bad.push(`face '${idle.id}' sends nobody up: he leaves '${c.to}' by himself`); need(c.from, 'they change sides'); need(c.to, 'they change sides'); if (ids.has(c.from) && ids.has(c.to) && stand(r, c.from).floor !== stand(r, c.to).floor) bad.push(`they change sides from '${c.from}' to '${c.to}': he never hops`); }
   if (r.ends.door && ids.has(r.ends.stand) && Math.abs(r.ends.door.x - stand(r, r.ends.stand).x) < 70) bad.push(`the last door at x ${r.ends.door.x}: his friend stands in it (70 px or more from him)`);
+  if (r.ends.abreast && !r.lifts.some((l) => l.through.indexOf(r.ends.stand) > 0)) bad.push(`side by side to the top: no lift goes up to '${r.ends.stand}'`);
+  for (const q of r.stones) if (r.ends.abreast && q.by === r.ends.stand && ids.has(q.by) && q.spot.floor > stand(r, q.by).floor + 24) bad.push(`stone '${q.id}': he pushes it from the top, and is not up there before Pokey is`);
   for (const q of r.rests ?? []) need(q.at, `the flag at y ${q.floor}`);
   for (const q of r.treads) if (need(q.by, `face '${q.id}'`) && !r.lifts.some((l) => l.through.slice(0, -1).includes(q.by))) bad.push(`face '${q.id}': no lift goes up from '${q.by}'`);
   // (every stand but the last has a way on: a face or a change of sides)
-  for (const p of r.stands) if (p.id !== r.ends.stand && !r.treads.some((q) => q.by === p.id) && !r.changes.some((c) => c.from === p.id || (c.to === p.id && c.foot === 'up'))) bad.push(`he would stay at '${p.id}' for good: no face sends him up, and they do not change sides there`);
+  for (const p of r.stands) if (p.id !== r.ends.stand && !r.treads.some((q) => q.by === p.id) && !r.changes.some((c) => c.from === p.id || (c.to === p.id && rises(c)))) bad.push(`he would stay at '${p.id}' for good: no face sends him up, and they do not change sides there`);
   return bad;
 }

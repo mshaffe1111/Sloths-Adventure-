@@ -62,6 +62,13 @@ test('he shows at once that he has heard: on his feet, his face to the wall, and
   assert.deepEqual([p.s.face, p.s.idle, p.s.doing], [-1, 0, 'waits']);
 });
 
+test('NO KNOCK IS LOST: a stone on its way back in has not heard yet; a knock then, or a tap, brings it again a breath later, at whatever moment (ENG-BOTS2, 12-23)', () => {
+  for (const easy of [false, true]) for (const tap of [false, true]) for (let k = 0; k <= 14; k++) {
+    const p = play(ROW, easy), away = { x: x(100), y: y(0) }; p.knock(0); p.run(breathNow(easy) + 0.5, away); let n = 0; while (p.n('in', 'A') === 0 && n++ < 200) p.run(DT, away); const out = () => p.log.filter((q) => q.what === 'out' && q.id === 'A').length;
+    p.run(k * DT, away); const was = out(); if (tap) p.run(DT, { x: ROW.stones[0].spot.x, y: y(0), facing: 1, taps: true }); else p.knock(0); p.run(breathNow(easy) + WAYS.slide * 2 + 0.3, away); assert.ok(out() === was + 1 && stoneHolds(p.s, 0), `${easy} ${tap}: knocked ${(k * DT).toFixed(2)} s after it turned back`);
+  }
+});
+
 test('a face, and a breath later his floor goes up; its stone below him comes out then and stays: whoever falls back finds the way open', () => {
   const p = play();
   p.tread(0);

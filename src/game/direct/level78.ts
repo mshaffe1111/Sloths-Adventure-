@@ -1,6 +1,6 @@
 /**
  * 7-8, "You go one way, he goes the other": the tower (DIRECT-56, on DIRECT-68's plan and SCOUT-W7's page, reference/design/v2/w7-8-storeys.md; the lead's rulings of 12-23). IN GRAY, the whole
- * of it; not in the registry yet. The piece is twoWays.ts (ENG-W6MUD, ENG-W6BASKET); nothing here is a rule.
+ * of it. The piece is twoWays.ts (ENG-W6MUD, ENG-W6BASKET); nothing here is a rule.
  *
  * The tower is climbed in FLIGHTS. In every one Pokey knocks at the FOOT of a small climb, and the stone he called is out at the END of it: nobody stands at a wall and waits. Over the last
  * ledge there is only air, 200 and more to the next hold (his feet come 168 up on Normal, 188 on Easy); the stone is the one way. On the floor above is the face that sends his friend up after him.
@@ -18,11 +18,11 @@
  *   storey 8   THE HARD PLACE, as DIRECT-68 flew it: two cracked tiles, the stone called from the first. A fall costs a heart on Normal
  *   the top    a stair with nothing to ask, his friend beside him on the other side; the wall stops, a hop over to him, and the last door
  */
-import type { DirectLayout, Floor, Setting } from './lay.ts';
+import type { DirectLayout, DirectLevel, Floor, Setting } from './lay.ts';
 import type { CrackRow, StandRow, StoneRow, TreadRow, WaysRow, WindRow } from '../twoWays.ts';
 
 /** x: outside 0 to 300, the thick wall 300 to 340, inside 340 to 640; h up from the foot */
-export const TOWER78 = { x0: 440, foot: 7240, his: 240, spot: 272, width: 1500 } as const;
+export const TOWER78 = { x0: 440, foot: 7325, his: 240, spot: 272, width: 1500 } as const;
 const x = (n: number) => TOWER78.x0 + n, y = (h: number) => TOWER78.foot - h;
 /** his low door at the foot; a window: so high */
 const DOOR = 84, WINDOW = 150;
@@ -44,21 +44,21 @@ export interface Flight {
 }
 export const FLIGHTS: readonly Flight[] = [
   { storey: 1, high: 400, ledges: [{ at: [0, 100], up: 80 }, { at: [110, 205], up: 150 }], stone: [200, 300], out: 275, floor: [[0, 150]], face: [15, 75] },
-  { storey: 2, high: 400, sill: [212, 300], ledges: [{ at: [118, 200], up: 80 }, { at: [0, 98], up: 150 }], stone: [200, 300], out: 275, floor: [[90, 300]], face: [110, 170] },
+  { storey: 2, high: 400, sill: [212, 300], ledges: [{ at: [118, 200], up: 105 }, { at: [0, 98], up: 175 }], stone: [200, 300], out: 275, floor: [[90, 300]], face: [110, 170] },
   { storey: 3, high: 400, ledges: [{ at: [0, 95], up: 130 }], stone: [190, 300], out: 275, floor: [[0, 150]], face: [50, 110], wind: { dir: -1, normal: 60, easy: 45 } },
-  { storey: 3, high: 400, sill: [212, 300], ledges: [{ at: [110, 190], up: 75 }, { at: [0, 90], up: 145, wind: 1 }], stone: [165, 300], out: 275, floor: [[0, 150]], face: [80, 140], wind: { dir: 1, normal: 60, easy: 45 } },
+  { storey: 3, high: 400, sill: [212, 300], ledges: [{ at: [110, 190], up: 105 }, { at: [0, 90], up: 175, wind: 1 }], stone: [165, 300], out: 275, floor: [[0, 150]], face: [80, 140], wind: { dir: 1, normal: 60, easy: 45 } },
   { storey: 4, high: 400, sill: [212, 300], crack: true, ledges: [{ at: [60, 160], up: 90 }, { at: [120, 200], up: 160 }], stone: [205, 300], out: 275, floor: [[0, 150]], face: [15, 75] },
-  { storey: 4, high: 400, sill: [212, 300], crack: true, ledges: [{ at: [105, 185], up: 80, crack: 'normal' }, { at: [0, 85], up: 150 }], stone: [225, 300], out: 275, floor: [[130, 225]], face: [145, 205] },
+  { storey: 4, high: 400, sill: [212, 300], crack: true, ledges: [{ at: [105, 185], up: 105, crack: 'normal' }, { at: [0, 85], up: 175 }], stone: [225, 300], out: 275, floor: [[130, 225]], face: [145, 205] },
   // inside
-  { storey: 5, inside: true, high: 450, first: { at: [15, 75] }, ledges: [{ at: [20, 110], up: 75 }, { at: [115, 190], up: 145 }], stone: [205, 300], out: 270, then: [{ at: [90, 160], up: 360 }], floor: [[165, 300]], face: [175, 235] },
-  { storey: 5, inside: true, high: 645, ledges: [{ at: [85, 155], up: 90 }, { at: [10, 80], up: 165 }], stone: [200, 300], out: 285, then: [{ at: [240, 300], up: 375, crack: 'normal', wrong: true }, { at: [90, 160], up: 375 }, { at: [0, 65], up: 465 }, { at: [100, 165], up: 555 }], floor: [[0, 165]], face: [20, 80] },
-  { storey: 6, inside: true, high: 350, sill: [212, 300], crack: true, ledges: [{ at: [110, 190], up: 80 }, { at: [0, 85], up: 150 }], stone: [215, 300], out: 275, floor: [[90, 170]], face: [100, 160] },
-  { storey: 6, inside: true, high: 350, spot: -75, ledges: [{ at: [0, 75], up: 75 }, { at: [90, 160], up: 150 }], stone: [215, 300], out: 275, floor: [[90, 170]], face: [100, 160] },
-  { storey: 6, inside: true, high: 400, spot: -75, ledges: [{ at: [20, 85], up: 90 }, { at: [105, 170], up: 165 }], stone: [225, 300], out: 280, floor: [[0, 300]] },
+  { storey: 5, inside: true, high: 450, first: { at: [15, 75] }, ledges: [{ at: [20, 110], up: 75 }, { at: [115, 190], up: 135 }], stone: [205, 300], out: 260, then: [{ at: [90, 160], up: 360 }], floor: [[165, 300]], face: [175, 235] },
+  { storey: 5, inside: true, high: 645, ledges: [{ at: [85, 155], up: 90 }, { at: [10, 80], up: 150 }], stone: [200, 300], out: 275, then: [{ at: [240, 300], up: 375, crack: 'normal', wrong: true }, { at: [90, 160], up: 375 }, { at: [0, 65], up: 465 }, { at: [100, 165], up: 555 }], floor: [[0, 165]], face: [20, 80] },
+  { storey: 6, inside: true, high: 400, sill: [212, 300], crack: true, ledges: [{ at: [110, 190], up: 105 }, { at: [0, 85], up: 175 }], stone: [215, 300], out: 275, floor: [[90, 170]], face: [100, 160] },
+  { storey: 6, inside: true, high: 385, spot: -125, ledges: [{ at: [0, 75], up: 75 }, { at: [90, 160], up: 150 }], stone: [215, 300], out: 275, floor: [[90, 170]], face: [100, 160] },
+  { storey: 6, inside: true, high: 400, spot: -110, ledges: [{ at: [20, 85], up: 90 }, { at: [105, 170], up: 165 }], stone: [225, 300], out: 280, floor: [[0, 300]] },
   { storey: 7, inside: true, high: 405, first: { at: [15, 75] }, ledges: [{ at: [165, 235], up: 90 }, { at: [70, 145], up: 160 }], stone: [215, 300], out: 280, floor: [[0, 80], [180, 300]], face: [195, 255] },
   { storey: 7, high: 405, first: { at: [5, 55], up: 90, on: [0, 60] }, ledges: [{ at: [130, 200], up: 80 }, { at: [75, 145], up: 160, crack: 'normal' }], stone: [185, 300], out: 280, floor: [[110, 225]], face: [130, 190] },
   { storey: 7, inside: true, high: 555, his: 390, first: { at: [15, 75] }, way: [{ at: [125, 195], up: 75 }], spot: 150, sill: [215, 300], crack: true, ledges: [{ at: [110, 185], up: 230 }, { at: [20, 95], up: 305 }], stone: [205, 300], out: 430, floor: [[0, 80], [180, 300]], face: [195, 255] },
-  { storey: 8, high: 480, first: { at: [150, 210] }, spot: 110, sill: [212, 300], crack: true, ledges: [{ at: [65, 150], up: 180, easy: true }, { at: [160, 250], up: 240, crack: 'both' }], stone: [200, 300], out: 365, clock: true, floor: [[0, 150]], face: [30, 90] },
+  { storey: 8, high: 480, spot: 110, sill: [212, 300], crack: true, ledges: [{ at: [65, 150], up: 180, easy: true }, { at: [160, 250], up: 240, crack: 'both' }], stone: [200, 300], out: 365, clock: true, floor: [[0, 150]], face: [30, 90] },
 ];
 /** the last stair, over the last floor: nothing to ask */
 export const STAIR: readonly Ledge[] = [{ at: [175, 255], up: 80 }, { at: [60, 145], up: 160 }, { at: [170, 250], up: 240 }, { at: [50, 135], up: 320 }];
@@ -94,9 +94,9 @@ export function towerRow(s: Setting): WaysRow {
   });
   const tread = (id: string, i: number, a: Span, h: number, by: string, hold?: boolean): TreadRow => { const [p, q] = sided(FLIGHTS[i].inside, a); return { id, x0: x(p), x1: x(q), floor: y(h), by, ...(hold ? { hold: true } : {}) }; };
   const cracks: CrackRow[] = FLIGHTS.flatMap((f, i) => [...(f.crack && n ? [{ at: f.sill!, up: f.spot ?? 0 }] : []), ...[...f.ledges, ...(f.then ?? [])].filter((q) => q.crack === 'both' || (q.crack && n))].map((q) => { const [a, b] = sided(f.inside, q.at); return { x0: x(a), x1: x(b), y: y(footOf(i) + q.up) }; }));
-  const window = (i: number) => { const side: 1 | -1 = FLIGHTS[i].inside ? 1 : -1, h = footOf(i); return { from: `window ${i}`, to: `through ${i}`, past: x(side > 0 ? 352 : 288), side, floor: y(h), shut: { x0: x(300), x1: x(340), y: y(h + WINDOW) } }; };
+  const window = (i: number) => { const side: 1 | -1 = FLIGHTS[i].inside ? 1 : -1, h = footOf(i); return { from: `window ${i}`, to: `through ${i}`, past: x(side > 0 ? 352 : 288), side, floor: y(h), ...(i === HARD ? { up: true as const } : {}), shut: { x0: x(300), x1: x(340), y: y(h + WINDOW) } }; };
   return {
-    id: 'tower', x0: x(0), x1: x(640), foot: y(0), top: y(TOP), stands: all.map(({ id, x, floor, wall }) => ({ id, x, floor, wall })), starts: 'out', asleep: 'unthanked', ends: { stand: 'top', near: 90, door: { x: x(588), edge: -1 } },
+    id: 'tower', x0: x(0), x1: x(640), foot: y(0), top: y(TOP), stands: all.map(({ id, x, floor, wall }) => ({ id, x, floor, wall })), starts: 'out', asleep: 'unthanked', ends: { stand: 'top', near: 90, abreast: true, door: { x: x(588), edge: -1 } },
     lifts: Array.from({ length: CROSSINGS.length + 1 }, (_, k) => { const on = all.filter((q) => q.lift === k), l = LIFTS[on[0].kind]; return { id: `lift ${k}`, x0: x(l.x0), x1: x(l.x1), through: on.map((q) => q.id) }; }),
     stones: FLIGHTS.map((f, i): StoneRow => { const [a, b] = sided(f.inside, f.stone); return { id: `S${i}`, x0: x(a), x1: x(b), y: y(footOf(i) + f.out), from: f.inside ? 'left' : 'right', spot: { x: x(f.inside ? 640 - TOWER78.spot : TOWER78.spot), floor: y(footOf(i) + (f.spot ?? 0)), looks: f.inside ? -1 : 1 }, by: `s${i}`, ...(f.clock ? { ahead: true } : { climb: true }) }; }),
     treads: FLIGHTS.flatMap((f, i) => {
@@ -146,3 +146,5 @@ export function layout78(s: Setting): DirectLayout {
     }],
   };
 }
+
+export const LEVEL_78: DirectLevel = { id: '7-8', layouts: [{ normal: layout78('normal'), easy: layout78('easy') }] };
