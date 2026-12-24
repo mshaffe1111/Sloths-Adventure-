@@ -11,7 +11,7 @@ import type { BabiesPiece } from '../../src/game/pieces/babiesPiece.ts';
 
 const plays = Number(process.argv[2] ?? 20), set = process.argv[3] === 'easy' ? 'easy' as const : 'normal' as const;
 const lay = troopWholeLayout(set), flags = lay.beats[0].flags as Array<{ x: number; floor: number }>, PARTS = ['1 three', '2 asleep', '3 thieves', '4 no floor', '5 his turn'];
-const hands: Array<{ name: string; react: number; wob: number; blind?: true; leans?: false }> = [{ name: 'quick 0.2', react: 0.2, wob: 0.04 }, { name: 'ordinary 0.3', react: 0.3, wob: 0.08 }, { name: 'slow 0.5', react: 0.5, wob: 0.12 }, { name: 'ordinary, late cue missed', react: 0.4, wob: 0.2 }, { name: 'NEVER LEANS 0.3', react: 0.3, wob: 0.08, leans: false }, { name: 'BLIND', react: 0, wob: 0, blind: true }];
+const hands: Array<{ name: string; react: number; wob: number; blind?: true; leans?: false; /** the same thumb holds and flicks */ one?: true; /** it never lets go of the side once it has leaned */ keeps?: true }> = [{ name: 'quick 0.2', react: 0.2, wob: 0.04 }, { name: 'ordinary 0.3', react: 0.3, wob: 0.08 }, { name: 'slow 0.5', react: 0.5, wob: 0.12 }, { name: 'ordinary, late cue missed', react: 0.4, wob: 0.2 }, { name: 'ONE THUMB 0.3', react: 0.3, wob: 0.08, one: true }, { name: 'KEEPS LEANING 0.3', react: 0.3, wob: 0.08, keeps: true }, { name: 'NEVER LEANS 0.3', react: 0.3, wob: 0.08, leans: false }, { name: 'BLIND', react: 0, wob: 0, blind: true }];
 const SECS = Number(process.env.SECS ?? 180);
 const only = process.env.HAND;
 const med = (l: number[]) => [...l].sort((a, b) => a - b)[l.length >> 1];
@@ -21,7 +21,7 @@ for (const h of hands) {
   for (let n = 1; n <= plays; n++) {
     let s = n * 7919; const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
     const r = chairToy(TROOP_TOY, troopWholeLayout, set), t = r.e.pieces.find((q: { kind: string }) => q.kind === 'troop') as unknown as TroopPiece, b = r.e.pieces.find((q: { kind: string }) => q.kind === 'babies') as unknown as BabiesPiece;
-    let part = 0, due = 0, was = false, key = '', since = 0, lean = 0, at0 = r.t, loss = PARTS.map(() => 0), last = 0, seen = 0, press = 0;
+    let heldOn = false, part = 0, due = 0, was = false, key = '', since = 0, lean = 0, at0 = r.t, loss = PARTS.map(() => 0), last = 0, seen = 0, press = 0;
     const rows = t.row.monkeys, end = lay.width - 330;
     for (let f = 0; f < 30 * SECS && b.part !== 'home'; f++) {
       const now = r.t, p = r.p, his = b.part === 'throws' || b.part === 'climb' || b.part === 'slows', asks = his ? b.asks : t.by >= 0 && t.next >= 0, k = his ? `b${b.log.length}` : t.by >= 0 ? `m${t.by}:${t.log.length}` : '';
@@ -42,6 +42,10 @@ for (const h of hands) {
         const first = rows.filter((m) => m.first && m.y < p.y && m.y > p.y - 420).sort((x, y) => Math.abs(x.x - p.x) - Math.abs(y.x - p.x))[0], to = first ? first.x : b.part === 'wait' ? b.row.x : 1e9;
         right = p.x < to - 10; left = p.x > to + 10;
       }
+      if (h.keeps && lean) heldOn = true;
+      if (heldOn && id) right = true;
+      // (one thumb: off the side a tenth of a second before it flicks)
+      if (h.one && id && (press || (due && now > due - 0.1))) right = false;
       if (press) { jump = press === 2; press--; }
       const hp = p.y;
       r.frame({ right, left, press: jump });

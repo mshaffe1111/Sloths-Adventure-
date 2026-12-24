@@ -50,6 +50,7 @@ export class TroopPiece implements StagePiece {
   private lingers = 0;
   private steer: -1 | 0 | 1 = 0;
   private walked: -1 | 0 | 1 = 0;
+  private thumb: -1 | 0 | 1 = 0;
   /** the other troop has had him once: the first throw towards them they always get, whatever the flick (the lead, 12-24) */
   robbed = false;
   private away = 1e9;
@@ -59,6 +60,8 @@ export class TroopPiece implements StagePiece {
   private goesRound = false;
   /** the first of the climb he is on */
   private begun = -1;
+  /** the last bough he stood on */
+  private home: NonNullable<TroopRow['rests']>[number] | undefined;
   private easy = false;
   /** he has flicked a little too soon: it holds on to him till this time at the most, for the moment */
   kept = 0;
@@ -79,7 +82,7 @@ export class TroopPiece implements StagePiece {
   private say(what: TroopLog['what'], who: number) { this.log.push({ t: this.t, what, who }); }
   private take(i: number, hx: number, hy: number, dir: number) {
     const m = this.row.monkeys[i];
-    this.by = i; this.fly = null; this.next = -1; this.fresh = true; this.gloat = 0; this.kept = 0; this.lean = 0; this.shows = -1; this.shown = 0; this.idle = 0; this.lingers = 0; this.phase = dir > 0 ? 0 : Math.PI;
+    this.by = i; this.fly = null; this.next = -1; this.fresh = true; this.gloat = 0; this.walked = this.thumb; this.kept = 0; this.lean = 0; this.shows = -1; this.shown = 0; this.idle = 0; this.lingers = 0; this.phase = dir > 0 ? 0 : Math.PI;
     const then = this.row.monkeys[onward(this.row.monkeys, i)[0]];
     this.round = dir > 0 ? 1 : -1; this.whirl = then && !m.first && !m.back && Math.sign(then.x - m.x) === this.round && Math.abs(then.x - m.x) > 300 ? TROOP.whirl : 0;
     this.goesRound = this.whirl > 0;
@@ -96,11 +99,11 @@ export class TroopPiece implements StagePiece {
   step(dt: number, host: PieceHost) {
     this.t = host.t; this.easy = host.easy;
     const p = host.player, rows = this.row.monkeys, thumb = host.held ?? { steer: 0, jump: false }, flick = thumb.jump && !this.pressed;
-    this.pressed = thumb.jump;
+    this.pressed = thumb.jump; this.thumb = thumb.steer;
     if (this.by >= 0) {
       const m = rows[this.by], w = (Math.PI * 2) / this.beat;
       // (she has to show him, or do it for him; TEACH)
-      // (the thumb he walked under her with is no lean, where a plain throw does it: not till it has been let go)
+      // (a catch ends the old lean, and the thumb he walked under her with is none: where a plain throw does it, a thumb still held to the side counts again once it has been let go)
       if (this.walked && (thumb.steer !== this.walked || this.rocks >= 0)) this.walked = 0;
       const side = this.walked ? 0 : thumb.steer;
       if (side || this.rocks < 0) { this.idle = 0; if (this.shows >= 0) { this.phase = this.side() > 0 ? 0 : Math.PI; this.shows = -1; } } else this.idle += dt;
@@ -174,13 +177,14 @@ export class TroopPiece implements StagePiece {
         Object.assign(p, { x: q.x, y: floor ? floor.y - 1 : y1, vx: floor ? 0 : q.vx, vy: floor ? 40 : q.vy, hanging: false });
         if (floor && rows.some((m) => m.sits && Math.abs(q.x - m.x) <= m.sits + 40 && Math.abs(floor.y - m.y) < 4)) this.falls = 0; else this.falls++;
         this.fly = null; this.say(floor ? 'down' : 'miss', this.from);
-        const h = floor || this.begun < 0 ? undefined : rows[this.begun].home;
-        if (h) { host.setBack(h.x, h.y); this.say('set', this.begun); return; }
+        const h = floor ? undefined : this.home;
+        if (h) { host.setBack(h.at, h.y); this.say('set', this.begun); return; }
       }
     } else {
-      // (lost: back at once to where this climb began)
-      const h = this.begun >= 0 ? rows[this.begun].home : undefined;
-      if (h && !p.grounded && p.y > h.y + TROOP.lost) { this.fly = null; host.setBack(h.x, h.y); this.say('set', this.begun); return; }
+      // (lost: back at once to the last bough he stood on)
+      if (p.grounded) this.home = (this.row.rests ?? []).find((q) => Math.abs(q.y - p.y) < 6 && p.x > q.x0 - 24 && p.x < q.x1 + 24) ?? this.home;
+      const h = this.home;
+      if (h && !p.grounded && p.y > h.y + TROOP.lost) { this.fly = null; host.setBack(h.at, h.y); this.say('set', this.begun); return; }
       // (the first of them reaches down for him as he comes under it)
       const i = rows.findIndex((m, k) => m.first && host.t >= this.freeAt[k] && eyesOpen(m, host.t) && Math.hypot(p.x - m.x, p.y - HANG_DROP - (m.y + TROOP.L)) < TROOP.scoop && Math.abs(p.x - m.x) < 46);
       // (it winds up first: back, and then on)

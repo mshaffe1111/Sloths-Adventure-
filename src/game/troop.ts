@@ -59,14 +59,13 @@ export interface MonkeyRow { x: number; y: number;
   first?: true;
   /** (with `first`) on this climb they hold up their hands only this long before the moment (s; unset: TROOP.sees). Who has missed twice gets the long warning again */
   sees?: number;
-  /** (with `first`) lost from here on, he is set down again here, at once: nothing to fall through and nothing to walk back (his x and feet) */
-  home?: { x: number; y: number };
   /** it doesn't hang and doesn't catch: an old one sits on the bough whose top is `y`, `w` to either side, and waves him in there */
   sits?: number }
 /** who it may throw him on to: rows of the troop (unset: the next one) */
 export const onward = (rows: readonly MonkeyRow[], i: number): number[] => (rows[i].to ?? [1]).map((k) => i + k).filter((k) => k < rows.length);
 /** `words`: a toy's own few, over the monkey who has him then */
-export interface TroopRow { monkeys: MonkeyRow[]; words?: Array<{ at: number; text: string; /** only once the other troop has had him */ robbed?: true }> }
+export interface TroopRow { monkeys: MonkeyRow[]; /** the boughs he may stand on, over the dark. Lost, however it came (a throw, a step off either end), he is set down at once at `at` on the last one he stood on: nothing to fall through, never a climb lost that he had made */
+  rests?: Array<{ x0: number; x1: number; y: number; at: number }>; words?: Array<{ at: number; text: string; /** only once the other troop has had him */ robbed?: true }> }
 /**
  * The view opened just as far as this box needs, with these two pieces placing the picture themselves (layView): the engine's own framing keeps the box clear of the HUD's band and over the thumbs, which
  * sideways left half the height unused and him a third smaller. `least`: the narrowest the view has been this way up. A box as wide as that opening, and no height, is what PieceHost.frame is given
