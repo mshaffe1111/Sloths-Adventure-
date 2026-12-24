@@ -1,5 +1,5 @@
-/** HIS OWN WALLS BY THUMB (dugHall.ts, touchGestures.ts onNet; ENG-W7DIG): the whole touch chain (touchRig.ts) on a hall he dug. A trunk takes a slide to the side only when it is quick (CT-4: a climbing thumb drifts); on
- *  a wall he dug, round its foot and along its roof is the way on, and a slow slide there did nothing for as long as the finger lay still (7-6 played by the finger, sideways, twice in four, 12-24) */
+/** HIS OWN WALLS BY THUMB (dugHall.ts, touchGestures.ts sidePush, ENG-W6LIGHTS; ENG-W7DIG): the whole touch chain (touchRig.ts) on a hall he dug. A trunk takes a slide to the side only when it is quick (CT-4: a climbing thumb drifts); on
+ *  a wall he dug, round its foot and along its roof is the way on, and a slow slide there did nothing for as long as the finger lay still, till a push was told by its way (7-6 played by the finger, sideways, twice in four, 12-24) */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { TouchRig, stroke } from './touchRig.ts';

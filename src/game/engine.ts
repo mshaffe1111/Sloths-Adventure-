@@ -2649,8 +2649,7 @@ export class GameEngine {
       this.input.onVine = p.climbing || !!p.isVineSwinging;
       this.input.onSwing = !!p.isVineSwinging;
       this.input.onRope = !!p.hanging;
-      // (and a wall of the hall he dug: the way on lies round its foot and along its roof as often as up it, and a thumb that slid there slowly got nothing at all, however long it stayed; 7-6 by the finger, 12-24)
-      this.input.onNet = p.netId !== undefined || !!p.dugHold;
+      this.input.onNet = p.netId !== undefined;
     }
     // (in a spire door's mouth Up goes in, never jumps: the vine rule, spire/spireDoor.ts; read by the touch layer, the keys and the stick)
     if (this.spire?.doors?.length) {
