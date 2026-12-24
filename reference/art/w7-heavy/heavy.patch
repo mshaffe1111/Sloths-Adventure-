@@ -1,0 +1,390 @@
+--- a/src/game/rollerArt.ts
++++ b/src/game/rollerArt.ts
+@@ -5,6 +5,7 @@
+  */
+ import { HEAD, type NapLook, type RollerLook } from './roller.ts';
+ import { stoneSleeper, stoneStander } from './sleeperStone.ts';
++import { stoneHollow } from './heavyStone.ts';
+ 
+ const INK = '#26262b', EDGE = '#5b5b63', BODY = '#a6a6ae', TOP = '#c9c9cf', RAISED = '#bcbcc4', LIGHT = '#fffbe8';
+ 
+@@ -103,6 +104,7 @@
+ }
+ /** the near rim of its hollow, in front of it: it lies IN the floor */
+ export function drawRim(ctx: CanvasRenderingContext2D, x: number, floor: number, half: number) {
++  if (stoneHollow(ctx, x, floor, half, true)) return;
+   ctx.fillStyle = EDGE; ctx.beginPath(); ctx.moveTo(x - half - 26, floor + 7); ctx.lineTo(x - half - 3, floor + 7); ctx.quadraticCurveTo(x, floor + 25, x + half + 3, floor + 7); ctx.lineTo(x + half + 26, floor + 7); ctx.lineTo(x + half + 26, floor + 40); ctx.lineTo(x - half - 26, floor + 40); ctx.closePath(); ctx.fill();
+ }
+ 
+@@ -119,6 +121,7 @@
+ 
+ /** the little one's hollow: a dish carved round, worn smooth; and the wall that goes down */
+ export function drawHollow(ctx: CanvasRenderingContext2D, x: number, floor: number, half: number) {
++  if (stoneHollow(ctx, x, floor, half)) return;
+   ctx.fillStyle = EDGE; ctx.fillRect(x - half - 26, floor, 2 * half + 52, 40);
+   ctx.fillStyle = TOP; ctx.fillRect(x - half - 26, floor, 26, 7); ctx.fillRect(x + half, floor, 26, 7);
+   ctx.fillStyle = '#d9d9de'; ctx.beginPath(); ctx.arc(x, floor + 12 - half, half + 3, 0.05, Math.PI - 0.05); ctx.closePath(); ctx.save(); ctx.clip(); ctx.fillRect(x - half - 4, floor - 1, 2 * half + 8, 16); ctx.restore();
+--- a/src/game/stoneArmsArt.ts
++++ b/src/game/stoneArmsArt.ts
+@@ -3,6 +3,7 @@
+  * one thing moves: the open hand, which turns up at the wrist and folds over the little stone, evenly. (And if he comes with nobody: it points back up the way, and there are eyes in that shadow.) Flat fills, nothing made a frame. Its paint comes later: the body, the
+  * right hand, the left one open, half way, closed.
+  */
++import { stoneArm, stoneCreeper, stoneFist, stoneGiant, stoneHollow, stonePalm, stonePoints } from './heavyStone.ts';
+ import { ARMS, type ArmsRow, type ArmsRun } from './stoneArms.ts';
+ 
+ const INK = '#55555d', STONE = '#8f8f97', DEEP = '#7b7b84', SHADE = '#5f5f68', HAND = '#a3a3ab';
+@@ -13,31 +14,36 @@
+ export function drawArmsBody(ctx: CanvasRenderingContext2D, a: ArmsRow, t: number, o: ArmsRun, him: { x: number; y: number }) {
+   const x = a.x, f = a.floor, all = ctx.globalAlpha;
+   // the hollow, worn smooth
+-  ctx.fillStyle = '#c9c9d0'; ctx.beginPath(); ctx.moveTo(x - 45, f); ctx.quadraticCurveTo(x, f + 24, x + 45, f); ctx.closePath(); ctx.fill();
++  if (!stoneHollow(ctx, x, f, 26)) { ctx.fillStyle = '#c9c9d0'; ctx.beginPath(); ctx.moveTo(x - 45, f); ctx.quadraticCurveTo(x, f + 24, x + 45, f); ctx.closePath(); ctx.fill(); }
+   if (o.veil >= 1) return;
+-  ctx.globalAlpha = all * (1 - o.veil); ctx.lineWidth = 3; ctx.strokeStyle = INK;
++  ctx.globalAlpha = all * (1 - o.veil);
++  // (where its eyes are: up the way he came down, or at him)
++  const g = gaze(o), up = -g > 0 ? -g : 0, d = Math.max(-1, Math.min(1, (him.x - x) / 120)), dx = g < 0 ? g * 6 : d * 6 * g, dy = g < 0 ? -2 * up : 4 * g, hand = pointing(o).wrist;
++  const arm = [[x - 30, f - 232], [x - 66 - 10 * o.point, f - 96 - 34 * o.point], [x + (o.point ? hand[0] + 6 : -52), f + (o.point ? hand[1] : -30)]] as const;
++  if (stoneGiant(ctx, x, f, o.point, [dx, dy])) stoneArm(ctx, ...arm);
++  else {
++  ctx.lineWidth = 3; ctx.strokeStyle = INK;
+   ctx.fillStyle = DEEP; round(ctx, x - 60, f - 300, 270, 302, 64); ctx.fill(); ctx.stroke();
+   // (the bowed head, its face in shadow)
+   ctx.fillStyle = STONE; round(ctx, x - 50, f - 372, 140, 108, 44); ctx.fill(); ctx.stroke();
+   ctx.fillStyle = SHADE; round(ctx, x - 46, f - 322, 104, 48, 20); ctx.fill();
+   // (its eyes, only while it points: up the way he came down, and at him)
+   if (o.point > 0) {
+-    const g = gaze(o), up = -g > 0 ? -g : 0, d = Math.max(-1, Math.min(1, (him.x - x) / 120)), dx = g < 0 ? g * 6 : d * 6 * g, dy = g < 0 ? -2 * up : 4 * g;
+     for (const ex of [x - 18, x + 32]) {
+       ctx.fillStyle = '#ece8d6'; ctx.beginPath(); ctx.ellipse(ex, f - 299, 13, 10 * o.point, 0, 0, Math.PI * 2); ctx.fill();
+       ctx.fillStyle = INK; ctx.beginPath(); ctx.ellipse(ex + dx, f - 299 + dy * o.point, 5, 5.5 * o.point, 0, 0, Math.PI * 2); ctx.fill();
+     }
+   }
+   // (the left arm: down its side to the wrist by the hollow; the hand itself is drawn in front, drawLeftHand)
+-  const hand = pointing(o).wrist;
+   ctx.lineCap = ctx.lineJoin = 'round';
+-  for (const [w, c] of [[42, INK], [36, STONE]] as const) { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x - 30, f - 232); ctx.lineTo(x - 66 - 10 * o.point, f - 96 - 34 * o.point); ctx.lineTo(x + (o.point ? hand[0] + 6 : -52), f + (o.point ? hand[1] : -30)); ctx.stroke(); }
++  for (const [w, c] of [[42, INK], [36, STONE]] as const) { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); for (const q of arm) ctx.lineTo(q[0], q[1]); ctx.stroke(); }
+   // (the right arm: down from the shoulder, and in along the floor to its hand)
+   ctx.lineCap = ctx.lineJoin = 'round';
+   for (const [w, c] of [[46, INK], [40, STONE]] as const) { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x + 150, f - 236); ctx.lineTo(x + 116, f - 64); ctx.lineTo(x + 62, f - 30); ctx.stroke(); }
++  }
+   // (a little dust off its shoulder while the other hand moves)
+   if (o.lift > 0 && (o.lift < 1 || o.shut < 0.8)) {
+-    ctx.fillStyle = '#c4c4cb'; const was = ctx.globalAlpha;
++    ctx.fillStyle = '#cfc6ae'; const was = ctx.globalAlpha;
+     for (let i = 0; i < 7; i++) { const u = (t * 0.55 + i * 0.37) % 1; ctx.globalAlpha = was * 0.7 * (1 - u); ctx.fillRect(x - 44 + ((i * 53) % 190), f - 270 + ((i * 29) % 60) + 150 * u * u, 3, 3); }
+     ctx.globalAlpha = was;
+   }
+@@ -46,6 +52,7 @@
+ /** the hand it stops against, beside the stone */
+ export function drawRightHand(ctx: CanvasRenderingContext2D, a: ArmsRow) {
+   const { x0, x1, h } = ARMS.right, x = a.x + x0, y = a.floor - h;
++  if (stoneFist(ctx, x, y)) return;
+   ctx.fillStyle = HAND; ctx.strokeStyle = INK; ctx.lineWidth = 3; round(ctx, x + 1.5, y + 1.5, x1 - x0 - 3, h - 2, 12); ctx.fill(); ctx.stroke();
+   ctx.lineWidth = 2.5; ctx.lineCap = 'round'; ctx.beginPath(); for (const d of [18, 34, 50]) { ctx.moveTo(x + 3, y + d); ctx.lineTo(x + 15, y + d); } ctx.stroke();
+ }
+@@ -70,6 +77,7 @@
+ /** it points: behind him, one finger out, the others folded under */
+ export function drawPointing(ctx: CanvasRenderingContext2D, a: ArmsRow, o: ArmsRun) {
+   const { wrist, knuckle, tip } = pointing(o), x = a.x, f = a.floor, thick = 14 + 14 * o.point;
++  if (stonePoints(ctx, [x + wrist[0], f + wrist[1]], [x + knuckle[0], f + knuckle[1]], [x + tip[0], f + tip[1]], o.point)) return;
+   ctx.lineCap = ctx.lineJoin = 'round';
+   for (const [grow, c] of [[5, INK], [0, HAND]] as const) {
+     ctx.strokeStyle = c;
+@@ -82,6 +90,7 @@
+ export function drawLeftHand(ctx: CanvasRenderingContext2D, a: ArmsRow, u: number) {
+   // (flat on the floor it is seen from its edge; it turns its broad side as it comes up)
+   const { wrist, knuckle, tip } = leftHand(u), x = a.x, f = a.floor, thick = 14 + 13 * Math.min(1, u * 2.5);
++  if (stonePalm(ctx, [x + wrist[0], f + wrist[1]], [x + knuckle[0], f + knuckle[1]], [x + tip[0], f + tip[1]], thick)) return;
+   ctx.lineCap = ctx.lineJoin = 'round';
+   for (const [w, c] of [[thick, INK], [thick - 5, HAND]] as const) { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x + wrist[0], f + wrist[1]); ctx.lineTo(x + knuckle[0], f + knuckle[1]); ctx.lineTo(x + tip[0], f + tip[1]); ctx.stroke(); }
+   // (three lines between its fingers, as on the other one)
+@@ -92,9 +101,12 @@
+ const LEAF = '#4b564e', PALE = '#59655b', TALL = 1300;
+ /** the curtain of creeper: one flat dark leaf shape, its foot a fringe of hanging ends, none lower than ARMS.veil.up; at either end it thins out to single strands, shorter and longer.
+  *  Behind him, before the body. Made once and kept */
+-export function drawCurtain(ctx: CanvasRenderingContext2D, a: ArmsRow, k: number) {
++export function drawCurtain(ctx: CanvasRenderingContext2D, a: ArmsRow, k: number, view?: { x0: number; x1: number; y0: number; y1: number }) {
+   if (k <= 0) return;
+-  const { x0, x1, up, side } = ARMS.veil, w = x1 - x0 - side * 2, FRINGE = 150;
++  const { x0, x1, up, side } = ARMS.veil, w = x1 - x0 - side * 2, FRINGE = 150, all = ctx.globalAlpha;
++  ctx.globalAlpha = all * k;
++  const done = stoneCreeper(ctx, a.x + x0 + side, a.x + x1 - side, a.floor - up, side, Math.max(a.floor - up - TALL, view ? view.y0 : -Infinity), view);
++  ctx.globalAlpha = all; if (done) return;
+   const strand = (g: CanvasRenderingContext2D, shade: string, x: number, from: number, end: number, lean: number, leaf = 1) => {
+     g.strokeStyle = shade; g.fillStyle = shade; g.lineWidth = 9 * leaf; g.beginPath(); g.moveTo(x, from - 6); g.quadraticCurveTo(x + lean, from + (end - from) * 0.6, x, end - 5); g.stroke();
+     for (let y = from; y < end; y += 15) for (const d of [-1, 1]) { g.beginPath(); g.ellipse(x + d * 8 * leaf, y + (d > 0 ? 6 : 0), 9 * leaf, 5, d * 0.7, 0, Math.PI * 2); g.fill(); }
+--- a/src/game/pieces/rollerPiece.ts
++++ b/src/game/pieces/rollerPiece.ts
+@@ -13,6 +13,8 @@
+ import { LIT, wordLit } from '../litWord.ts';
+ import { breathNow } from '../faceStone.ts';
+ import { CATCH, lookNow, NAP, napNow, napTime, NOSE, noseNow, STIR, givesNow, LEAN, leanBreath, leanFace, newRollerRun, rollerLook, solidNow, stepRoller, inHollow, lies, onMoss, runView, SHORT, sitHop, SITS, slopeAt, type Around, type RollerEvent, type RollerLaid, type RollerLook, type RollerRun, type RollerStone, slideView, SLIDE_VIEW } from '../roller.ts';
++import { stoneHand, stoneSocket, stoneStele } from '../heavyStone.ts';
++import { slopesPainted } from '../protoArt.ts';
+ import { drawGate, drawHollow, drawRim, drawSigh, drawMoss, drawRoller, drawSlip, drawSlope, drawVine, drawWorn } from '../rollerArt.ts';
+ 
+ /** half his body, as the walls hold him (engine.ts) */
+@@ -58,7 +60,9 @@
+   private last = NaN;
+   private readonly his = { x: 0, y: 0 };
+   private readonly at = { x: 0, y: 0 };
+-  constructor(readonly rows: readonly RollerLaid[], vines: readonly Vine[] = []) {
++  /** rooms with edges: the holes in their floor a square one fills, one cell wide and one deep: upper left */
++  private holes?: ReadonlyArray<readonly [number, number, number]>;
++  constructor(readonly rows: readonly RollerLaid[], vines: readonly Vine[] = [], /** the whole stage stands in gray (grayPiece.ts): its slopes and vines are drawn here */ private readonly gray = false) {
+     this.hung = rows.flatMap((l, row) => (l.edges?.vines ?? []).flatMap((v) => { const vine = vines.find((q) => q.vineType === 'tree_climb' && Math.abs(q.x - v.x) < 1 && Math.abs(q.topY - v.top) < 1); if (vine) vine.step = true; return vine ? [{ row, vine, top: v.top, bottom: v.bottom }] : []; }));
+     this.stones = rows.flatMap((l, row) => l.stones.map((s) => ({ s, r: newRollerRun(s), face: 0, was: 0, quarter: 0, row, gives: 0, wait: 0, off: Infinity })));
+     this.ways = rows.map(() => ({ t: 0, k: 0 }));
+@@ -317,12 +321,16 @@
+     const p = host.player;
+     this.his.x = p.x; this.his.y = p.y - 50;
+     // (only what is in the picture: a whole level's stones and hollows made 20 clips a frame. 90 px of room: a sigh, a rock, a curtain's strand)
++    this.holes ??= this.rows.flatMap((l) => { const E = l.edges, F = host.platforms.filter((q) => q.type === 'solid' && q.height > 200); return E ? F.filter((q) => q.x >= E.bounds[0] && q.x + q.width <= E.bounds[1] && q.width === E.cell && q.y === E.base + E.cell && F.some((z) => Math.abs(z.x + z.width - q.x) < 1 && z.y === E.base) && F.some((z) => Math.abs(z.x - q.x - q.width) < 1 && z.y === E.base)).map((q) => [q.x, E.base, E.cell] as const) : []; });
++    const bare = this.gray || !slopesPainted();
+     const v0 = host.view.x - 90, v1 = host.view.x + host.view.w + 90, on = (x0: number, x1 = x0) => x1 > v0 && x0 < v1;
+-    this.rows.forEach((l, i) => { const a = l.edges?.arms; if (a && on(a.way.x0, a.gate.x + a.gate.w)) { drawSlope(ctx, a.way); drawLitWord(ctx, a.word, a.x + ARMS.slab.x, a.floor - ARMS.slab.up, Math.max(0, Math.min(1, (this.arms[i]!.shut - ARMS.word) / LIT.rise))); drawArmsBody(ctx, a, host.t, this.arms[i]!, this.his); drawGate(ctx, a.gate.x, a.gate.floor - a.gate.h * (1 - this.arms[i]!.k), a.gate.w, a.gate.floor); drawCurtain(ctx, a, this.arms[i]!.veil); if (this.arms[i]!.point) drawPointing(ctx, a, this.arms[i]!); else if (!this.arms[i]!.lift) drawLeftHand(ctx, a, 0); } });
++    this.rows.forEach((l, i) => { const a = l.edges?.arms; if (a && on(a.way.x0, a.gate.x + a.gate.w)) { if (bare) drawSlope(ctx, a.way); if (this.arms[i]!.veil < 1) { const was = ctx.globalAlpha; ctx.globalAlpha = was * (1 - this.arms[i]!.veil); stoneStele(ctx, a.x, a.floor); ctx.globalAlpha = was; } drawLitWord(ctx, a.word, a.x + ARMS.slab.x, a.floor - ARMS.slab.up, Math.max(0, Math.min(1, (this.arms[i]!.shut - ARMS.word) / LIT.rise))); drawArmsBody(ctx, a, host.t, this.arms[i]!, this.his); drawGate(ctx, a.gate.x, a.gate.floor - a.gate.h * (1 - this.arms[i]!.k), a.gate.w, a.gate.floor); drawCurtain(ctx, a, this.arms[i]!.veil, { x0: v0, x1: v1, y0: host.view.y - 20, y1: host.view.y + host.view.h + 20 }); if (this.arms[i]!.point) drawPointing(ctx, a, this.arms[i]!); else if (!this.arms[i]!.lift) drawLeftHand(ctx, a, 0); } });
++    for (const h of this.holes) if (on(h[0], h[0] + h[2])) stoneSocket(ctx, h[0], h[1], h[2]);
+     for (const l of this.rows) {
++      const hand = l.edges?.hand; if (hand && on(hand.x, hand.x + 400)) stoneHand(ctx, hand.x, hand.y);
+       if (l.hollow && on(l.hollow.x)) { const of = l.stones.find((s) => s.id === l.hollow!.of)!; drawHollow(ctx, l.hollow.x, l.hollow.floor ?? (of.bed ?? of).floor, of.size / 2); }
+-      if (l.edges?.slope && on(l.edges.slope.x0, l.edges.slope.x1)) drawSlope(ctx, l.edges.slope);
+-      for (const v of l.edges?.vines ?? []) if (on(v.x)) drawVine(ctx, v.x, v.top, v.bottom);
++      if (bare && l.edges?.slope && on(l.edges.slope.x0, l.edges.slope.x1)) drawSlope(ctx, l.edges.slope);
++      if (bare) for (const v of l.edges?.vines ?? []) if (on(v.x)) drawVine(ctx, v.x, v.top, v.bottom);
+       if (l.catch && on(l.catch.hollow.x)) drawWorn(ctx, l.catch.hollow.x, l.catch.hollow.floor, CATCH.worn);
+     }
+     this.rows.forEach((l, i) => { const w = l.gate ?? l.catch?.gate; if (w && on(w.x, w.x + w.w)) drawGate(ctx, w.x, w.floor - w.h * (1 - this.ways[i].k), w.w, w.floor); });
+@@ -353,4 +361,4 @@
+   }
+ }
+ 
+-export const ROLLER_PIECE: PieceKind = { id: 'roller', start: (stage) => (stage.rollers?.length ? new RollerPiece(stage.rollers, stage.vines) : null) };
++export const ROLLER_PIECE: PieceKind = { id: 'roller', start: (stage) => (stage.rollers?.length ? new RollerPiece(stage.rollers, stage.vines, !!stage.gray) : null) };
+--- a/src/game/roller.ts
++++ b/src/game/roller.ts
+@@ -103,7 +103,7 @@
+   /** the lean with edges. A room is cells of `cell` px from its left end; `base`: the floor its heights are counted from. `keeps`: every arrangement of its stones it can still be done
+    *  from, as `lies` writes it (a solver's: DIRECT-54's edges.py); any other is spoiled. Unset: none is. `slope`: from x0 at y0 down to x1 at y1. `view`: the top and the foot of the
+    *  room. `vines`: the ways up on to its ledges, drawn behind the stones */
+-  edges?: { bounds: readonly [number, number]; cell: number; base: number; keeps?: readonly string[]; next?: NextTable; slope?: Slope; view: readonly [number, number]; vines?: ReadonlyArray<{ x: number; top: number; bottom: number }>; /** after its wall: the long way down, and the arms (stoneArms.ts) */ arms?: ArmsRow; /** ONE LEAN A FLOOR (the little one's run: SCOUT-W7, 12-23): once he has woken it, it rolls on without him, to the next edge and over, or a wall, or into its hollow; there it looks up at him before it sleeps. A wall turns it round, once a lean: in a far corner nobody could get behind it (SCOUT-W7) */ runs?: true };
++  edges?: { /** the great hand lies on this floor (its upper left; heavyStone.ts, 400 x 160): a picture only */ hand?: { x: number; y: number }; bounds: readonly [number, number]; cell: number; base: number; keeps?: readonly string[]; next?: NextTable; slope?: Slope; view: readonly [number, number]; vines?: ReadonlyArray<{ x: number; top: number; bottom: number }>; /** after its wall: the long way down, and the arms (stoneArms.ts) */ arms?: ArmsRow; /** ONE LEAN A FLOOR (the little one's run: SCOUT-W7, 12-23): once he has woken it, it rolls on without him, to the next edge and over, or a wall, or into its hollow; there it looks up at him before it sleeps. A wall turns it round, once a lean: in a far corner nobody could get behind it (SCOUT-W7) */ runs?: true };
+   /** played as shove and catch: the little one sleeps in the hollow only if it is stopped there; that opens the wall. `rest`: where a big one, stopped by a wall, is wanted (its left
+    *  side's x). `bounds`: the room's two ends, walls to its stones even when they stand open */
+   catch?: { of: string; hollow: { x: number; floor: number }; gate?: Wall; rest?: ReadonlyArray<{ of: string; x: number }>; bounds: readonly [number, number]; /** moss on the floor, x to x: a stone rolls slowly there */ moss?: ReadonlyArray<readonly [number, number]> };
+--- a/src/game/direct/brinkLay.ts
++++ b/src/game/direct/brinkLay.ts
+@@ -31,6 +31,8 @@
+   keeps?: readonly string[];
+   /** from each of them, the stone that is next and which way (roller.ts NextTable) */
+   next?: NextTable;
++  /** the floor that is the great stone hand: x, up (its picture is 400 x 160) */
++  hand?: readonly [number, number];
+   /** x0, x1, up at x0, up at x1: walked on, and the little one gets away on it */
+   slope?: readonly [number, number, number, number];
+   /** after its wall: a long way down, `long` px, `down` px, then `flat` px to the arms (stoneArms.ts). Its way out is then the wall beside them, at `down` under this floor */
+@@ -58,7 +60,7 @@
+     way: 1, holes: [], stones: r.stones.map((s) => ({ id: s.id, x: X + s.mid - s.size / 2, floor: F - s.up, size: s.size, ...(s.little ? { little: true as const } : {}) })),
+     ...(r.hollow ? { hollow: { x: X + r.hollow[0], floor: F - r.hollow[1], of: r.stones.find((s) => s.little)?.id ?? '' }, gate: { x: X + r.w, w: WALL.w, h: wallH(r), floor: F - r.out } } : {}),
+     edges: {
+-      bounds: [X, X + r.w], cell: 80, base: F, view: [F - Math.max(...r.floors.map((f) => f[2])) - 90, F], ...(climbs.length ? { vines: climbs } : {}), ...(r.keeps ? { keeps: r.keeps } : {}), ...(r.next ? { next: r.next } : {}), ...(r.runs ? { runs: true as const } : {}),
++      bounds: [X, X + r.w], cell: 80, base: F, view: [F - Math.max(...r.floors.map((f) => f[2])) - 90, F], ...(climbs.length ? { vines: climbs } : {}), ...(r.keeps ? { keeps: r.keeps } : {}), ...(r.next ? { next: r.next } : {}), ...(r.runs ? { runs: true as const } : {}), ...(r.hand ? { hand: { x: X + r.hand[0], y: F - r.hand[1] } } : {}),
+       ...(r.slope ? { slope: { x0: X + r.slope[0], x1: X + r.slope[1], y0: F - r.slope[2], y1: F - r.slope[3] } } : {}),
+     },
+   };
+--- a/src/game/direct/heavyHarness.ts
++++ b/src/game/direct/heavyHarness.ts
+@@ -22,7 +22,7 @@
+ export const isRest = (r: HeavyRoom): boolean => !r.hollow;
+ /** the great hand, a block 160 high here: from its wrist (the way in) to the tips of its fingers, and the hollow right under them */
+ export const HAND_77: HeavyRoom = {
+-  n: 'hand', w: 560, floors: [[0, 400, 160], [400, 560, 0]], stones: [{ id: 'little', mid: 200, up: 160, size: 52, little: true }], hollow: [440, 0], enter: 160, out: 0,
++  n: 'hand', hand: [0, 160], w: 560, floors: [[0, 400, 160], [400, 560, 0]], stones: [{ id: 'little', mid: 200, up: 160, size: 52, little: true }], hollow: [440, 0], enter: 160, out: 0,
+   way: [{ stone: 'little', mid: 200, up: 160, to: 1 }],
+ };
+ /** DIRECT-54's rooms that are in the level, before the rest and after it, by their names: one that goes is taken out here and nowhere else */
+@@ -35,6 +35,8 @@
+ /** the bear, in the middle of its shelf, in plain sight (its picture: plainFindArt.ts, ART-W6) */
+ const BEAR = { x: 40, up: 230 } as const;
+ const F = 1000, STEP = 80;
++/** the last ground runs on past the level's end (px): cut there, its rounded end and the dark under it stood in the picture */
++const PAST = 300;
+ 
+ /** `from`: the room he starts before (its place in HEAVY_ROOMS) */
+ export function heavyLayout(_s: Setting, from = 0): DirectLayout {
+@@ -51,6 +53,6 @@
+       ...(isRest(r) ? { finds: [{ id: 'w7_keepsake', x: X + BEAR.x, floor: F - BEAR.up, plain: true as const }] } : {}) });
+     x = laid.x1; up = r.out - (r.arms?.down ?? 0);
+   });
+-  beats.push({ name: 'the way out', x0: x, x1: x + 460, floors: [{ x0: x, x1: x + 460, y: F - up, style: 'moss_stone' }] });
++  beats.push({ name: 'the way out', x0: x, x1: x + 460, floors: [{ x0: x, x1: x + 460 + PAST, y: F - up, style: 'moss_stone' }] });
+   return { width: x + 460, height: 1800, spawn, exit: { x: x + 260, floor: F - up }, gray: true, beats };
+ }
+--- a/src/game/protoArt.ts
++++ b/src/game/protoArt.ts
+@@ -5,6 +5,7 @@
+  * The log, the rock, the golden seed, the leaf curtain, the branches (whole, creaking, snapped), the perch, the earth banks, the moss
+  * floor and the root wall. Every draw returns false until the atlas has loaded, and the caller then draws the old shapes.
+  */
++import { stoneColumn } from './climbStone.ts';
+ import { w6Deck } from './w6Deck.ts';
+ import { drawW6Trunk, warmW6Trunk } from './w6TrunkArt.ts'; // (ENG-W6HERD)
+ import { drawLeafPiece } from './leafSprites.ts';
+@@ -107,6 +108,32 @@
+   stackRivers = stackZones.length ? rivers ?? [] : [];
+   stackWaters = stackRivers.map((r) => ({ x0: r.x0, x1: r.x1, top: r.surfaceY, foot: riverPaintFoot(r.surfaceY, !!(r as { safe?: unknown }).safe) }));
+ }
++/** THE GROUND'S SLOPES: he walks one on a fine stair of thin floors (roller.ts), and the ground under it is painted here, whole, from the thin end of the floor above it (`head` px) to its foot, with the
++ *  soil and lip of the banks it runs between: into the ground's own squares, so it costs a frame nothing. engine.ts sets them at a stage's start; none: the ground is drawn exactly as before */
++export interface GroundSlope { x0: number; x1: number; y0: number; y1: number; head: number }
++let groundSlopes: readonly GroundSlope[] = [];
++export function setGroundSlopes(q: readonly GroundSlope[] | undefined): void { groundSlopes = q ?? []; }
++/** whether the slopes stand in painted ground now (else who laid them draws his own) */
++export const slopesPainted = (): boolean => groundSlopes.length > 0 && groundOn && protoArtReady() && warmGround(kitWorld);
++const slopeSpan = (q: GroundSlope): [number, number] => (q.y1 > q.y0 ? [q.x0 - q.head, q.x1] : [q.x0, q.x1 + q.head]);
++/** the ground of one slope: its soil on in the world's own tiles, its lip leaned with it; the banks at both ends are closed towards it (drawGround) */
++function drawSlopeGround(ctx: CanvasRenderingContext2D, q: GroundSlope, view: { x0: number; x1: number; y0?: number; y1?: number }): void {
++  const w = kitWorld, [a, b] = slopeSpan(q), top = Math.min(q.y0, q.y1), foot = Math.max((view.y1 ?? 0) + 40, Math.max(q.y0, q.y1) + 60), t0 = soilTopAt(w, q.y0), t1 = soilTopAt(w, q.y1);
++  if (offSquare(a - 10, top - 140, b + 10, Infinity)) return;
++  ctx.save(); ctx.beginPath(); ctx.moveTo(a - 1, t0); ctx.lineTo(q.x0, t0); ctx.lineTo(q.x1, t1); ctx.lineTo(b + 1, t1); ctx.lineTo(b + 1, foot); ctx.lineTo(a - 1, foot); ctx.closePath(); ctx.clip();
++  const sy = (q.y0 + q.y1) / 2, x0 = Math.max(a - 1, view.x0 - 20), x1 = Math.min(b + 1, view.x1 + 20);
++  drawSoil(ctx, w, x0, x1, top, foot + 2, sy + DEPTH_BELOW * depthView, sy - DEPTH_ABOVE * depthView, true, groundDepth ?? undefined);
++  ctx.restore();
++  // (its lip: along the thin end as it lies, then leaned down the slope; the strip runs on from the world's origin, so no joint shows)
++  const lip = (l: number, r: number, y: number, k: number) => {
++    if (r - l < 1) return;
++    ctx.save(); if (k) ctx.transform(1, k, 0, 1, 0, -k * l);
++    ctx.beginPath(); ctx.rect(l - 0.5, y - 120, r - l + 1, 260); ctx.clip();
++    drawLip(ctx, w, l - 1, r + 1, y, view); shadeLip(ctx, w, Math.max(l - 1, view.x0 - 20), Math.min(r + 1, view.x1 + 20), y, sy + DEPTH_BELOW * depthView, sy - DEPTH_ABOVE * depthView, groundDepth ?? undefined);
++    ctx.restore();
++  };
++  lip(a - 1, q.x0, q.y0, 0); lip(q.x0, q.x1, q.y0, (q.y1 - q.y0) / (q.x1 - q.x0)); lip(q.x1, b + 1, q.y1, 0);
++}
+ /**
+  * The ceilings over a river of an upper leg (its surface above the line all along x0..x1), or null: engine.ts drawRivers ends the river's
+  * water, bed and soil there (clipAboveLines) and draws the underside on its soil (riverUnderside), as each bank's earth ends (drawGround).
+@@ -2332,8 +2359,11 @@
+     shadeUpTo(p.y);
+     // (none of its paint in this square: paintTile's own reach, 300 past its ends and 140 over its top, and on down out of sight)
+     if (offSquare(p.x - 300, p.y - 140, p.x + p.width + 300, Infinity)) continue;
+-    const how = bankOpen(p, banks, sig, cs);
+-    if (!how) continue;
++    const plain = bankOpen(p, banks, sig, cs);
++    if (!plain) continue;
++    // (a slope begins or ends at this bank: closed there, the slope's own ground runs on from it)
++    const meets = (x: number, end: 0 | 1) => groundSlopes.some((q) => Math.abs(x - slopeSpan(q)[end]) < 2);
++    const how = groundSlopes.length ? { ...plain, open: { ...plain.open, left: plain.open.left && !meets(p.x, 1), right: plain.open.right && !meets(p.x + p.width, 0) } } : plain;
+     // (a bank a stacked leg runs under: all its paint is clipped clear of the air under the ceiling, its underside drawn on its soil)
+     const over = cs.length ? ceilingsOver(p, cs) : [];
+     if (over.length) {
+@@ -2369,6 +2399,7 @@
+       drawUnderside(ctx, kitWorld, p, over, view, { l: open('l'), r: open('r') });
+     }
+   }
++  for (const q of groundSlopes) if (slopeSpan(q)[1] > view.x0 - 80 && slopeSpan(q)[0] < view.x1 + 80) drawSlopeGround(ctx, q, view);
+   // (gen2 World 1's dip pockets, over the banks: painted soil edge to edge under their lip, so a pocket reads as a soil hollow, not a
+   // grey window; isPocket needs ownLook, which only gen2 World 1 sets, so every other stage draws as before)
+   // (painted here, into the ground's squares, its darkening laid from the ground line as its banks' is: drawn live over the squares,
+@@ -3180,6 +3211,8 @@
+     const foot = climbFeet.find((f) => Math.abs(f.x - v.x) < 1 && Math.abs(f.floor - bottom) < 1);
+     const cut = foot ? footCut(foot) : null;
+     const end = cut ? cut.solid : bottom + 14;
++    // (World 7's own: an old column with two roots wound round it, climbStone.ts; the kit's pillar was cut flat at both ends)
++    if (kitWorld === 7 && !cut && !st.pillars && stoneColumn(ctx, v.x, top, bottom, vy0, vy1, under !== undefined)) continue;
+     ctx.save();
+     ctx.beginPath();
+     ctx.rect(v.x - tw, top, tw * 2, end - top);
+--- a/src/game/engine.ts
++++ b/src/game/engine.ts
+@@ -155,6 +155,7 @@
+ import { drawMudSplash, drawW1Creek } from './w1Creek.ts';
+ import { paintedBank, setW1PitWater } from './w1Pits.ts';
+ import { stackZonesOf, aboveLinesPath } from './groundStack.ts';
++import { HEAD as SLOPE_HEAD } from './roller.ts';
+ import { polygonInBox, vGradient } from './drawThrift.ts';
+ import { OVER_WATER_PAINTED, OVER_WATER_PLAIN } from './riverArt.ts';
+ import { stageClock, type StageClock } from './clock.ts';
+@@ -295,7 +296,7 @@
+ import { trunkHides } from './greatTreeArt.ts'; // ENG-W5G
+ import { setBackdropHidden, type Hidden } from './backdropOpen.ts';
+ import { backdropBox } from './backdrop.ts';
+-import { bushHeight, drawBranchArt, drawBushArt, drawEarthWall, earthWallCovers, setLianaTops, drawCurtainArt, drawHollowArt, drawProtoScene, drawSeedArt, groundCoverTop, hasKit, releaseGroundChunks, paintedKitEnabled, setDecoTrunks, setDepthView, setGroundPaint, setKitWorld, setOpenWaterBanks, setRockLooks, setGroundLook, setBoughJoins, paintedPlatforms, protoArtReady, type ProtoSceneState , setGroundStacks, riverLid, riverUnderside, drawKitColumn, setClimbFeet, stackViewFloor } from './protoArt.ts';
++import { bushHeight, drawBranchArt, drawBushArt, drawEarthWall, earthWallCovers, setLianaTops, drawCurtainArt, drawHollowArt, drawProtoScene, drawSeedArt, groundCoverTop, hasKit, releaseGroundChunks, paintedKitEnabled, setDecoTrunks, setDepthView, setGroundPaint, setGroundSlopes, setKitWorld, setOpenWaterBanks, setRockLooks, setGroundLook, setBoughJoins, paintedPlatforms, protoArtReady, type ProtoSceneState , setGroundStacks, riverLid, riverUnderside, drawKitColumn, setClimbFeet, stackViewFloor } from './protoArt.ts';
+ import { dressFeet } from './columnDress.ts';
+ import { drawPorchPosts, porchPosts, type PorchPost } from './porchPosts.ts';
+ import { drawFx, fxFrame, PARTICLE_TINTS } from './bossFx.ts';
+@@ -1794,6 +1795,9 @@
+     if (this.proto?.meeca) this.startMeeca(this.proto.meeca);
+     this.slideRun = null;
+     // (a chase section is drawn only by its chase drawer: a laid chase's piece, pieces/chasePiece.ts)
++    const slopes = this.currentStage.rollers?.flatMap((l) => [l.edges?.slope, l.edges?.arms?.way].flatMap((q) => (q ? [q] : []))) ?? [];
++    // (the fine stair of a slope: the ground is painted under it whole, protoArt.ts drawSlopeGround)
++    for (const q of slopes) for (const pl of this.platforms) if (pl.height <= 24 && !pl.art && pl.x >= q.x0 - SLOPE_HEAD - 1 && pl.x + pl.width <= q.x1 + 1 && pl.y >= Math.min(q.y0, q.y1) - 1 && pl.y <= Math.max(q.y0, q.y1) + 1) pl.art = 'hidden';
+     this.drawPlats = this.pushLogs.length || this.platforms.some((pl) => pl.chase || pl.art)
+       ? this.platforms.filter((pl) => !pl.push && !pl.chase && !pl.crown && !pl.art)
+       : this.platforms;
+@@ -1815,6 +1819,7 @@
+     // (the water it declares fills World 1's drops under it: w1Pits.ts paints none there)
+     setW1PitWater(this.proto?.water);
+     // (a leg the lay stacks under another: the upper leg's earth ends at a ceiling over it, groundStack.ts; none on any other stage)
++    setGroundSlopes(slopes.map((q) => ({ ...q, head: SLOPE_HEAD })));
+     setGroundStacks(stackZonesOf((this.currentStage as { gen2?: { tower?: { legs?: Array<{ travel: string; x0: number; x1: number; y0: number; y1: number }> } } }).gen2?.tower?.legs), this.currentStage.rivers);
+     // (a climb standing in a column dress goes down behind its foam: columnDress.ts dressFeet, protoArt.ts; none on any other stage)
+     setClimbFeet(dressFeet(this.currentStage.columnDress ?? [], this.currentStage.vines ?? []));
+--- a/src/game/litWordArt.ts
++++ b/src/game/litWordArt.ts
+@@ -4,9 +4,10 @@
+  */
+ import { FONT_UI } from './fonts.ts';
+ import { LIT } from './litWord.ts';
++import { loadClimb, stoneTablet } from './climbStone.ts';
+ 
+ const FACE = `800 ${LIT.size}px ${FONT_UI}`, GAP = 3, GLOW = 26, SCALE = 3;
+-interface Made { dark: HTMLCanvasElement; lit: HTMLCanvasElement; w: number; h: number }
++interface Made { /** cut in the carved slab */ stone: boolean; dark: HTMLCanvasElement; lit: HTMLCanvasElement; w: number; h: number }
+ const made = new Map<string, Made>();
+ /** each letter's own place, a little air between them: cut letters stand apart */
+ function letters(ctx: CanvasRenderingContext2D, word: string): { at: Array<[string, number]>; w: number } {
+@@ -24,14 +25,17 @@
+   if (!probe) return null;
+   probe.font = FACE;
+   const { at, w: tw } = letters(probe, word), w = Math.ceil(tw) + 2 * LIT.padX, h = LIT.size + 2 * LIT.padY;
++  const stone = loadClimb();
+   const one = (lit: boolean): HTMLCanvasElement => {
+     const c = document.createElement('canvas'); c.width = (w + 2 * GLOW) * SCALE; c.height = (h + 2 * GLOW) * SCALE;
+     const g = c.getContext('2d')!; g.scale(SCALE, SCALE); g.translate(GLOW, GLOW); g.lineJoin = 'round';
++    if (!stone || !stoneTablet(g, w, h)) {
+     slab(g, w, h); g.fillStyle = '#7f7a74'; g.fill(); g.save(); g.clip();
+     g.fillStyle = 'rgba(255,255,255,0.13)'; g.fillRect(0, 0, w, 5); g.fillStyle = 'rgba(0,0,0,0.18)'; g.fillRect(0, h - 6, w, 6);
+     // (a few old scratches, the same on every one)
+     g.strokeStyle = 'rgba(30,28,26,0.16)'; g.lineWidth = 1.6; g.beginPath(); for (const [a, b, d, e] of [[0.06, 0.2, 0.15, 0.32], [0.86, 0.7, 0.95, 0.86], [0.4, 0.93, 0.52, 0.88], [0.7, 0.07, 0.78, 0.13]]) { g.moveTo(a * w, b * h); g.lineTo(d * w, e * h); } g.stroke();
+     g.restore(); slab(g, w, h); g.strokeStyle = '#4c4843'; g.lineWidth = 3; g.stroke();
++    }
+     g.font = FACE; g.textBaseline = 'middle'; g.textAlign = 'left';
+     const each = (fn: (c: string, x: number, y: number) => void) => { for (const [ch, x] of at) fn(ch, LIT.padX + x, h / 2 + LIT.size * 0.045); };
+     if (!lit) {
+@@ -43,13 +47,13 @@
+     g.strokeStyle = '#5a4424'; g.lineWidth = 4.5; each((ch, x, y) => g.strokeText(ch, x, y)); g.fillStyle = '#fff1b8'; each((ch, x, y) => g.fillText(ch, x, y));
+     return c;
+   };
+-  return { dark: one(false), lit: one(true), w, h };
++  return { stone, dark: one(false), lit: one(true), w, h };
+ }
+ /** is the face it is cut in here yet: made before that it would keep the wrong letters */
+ const faceHere = (): boolean => typeof document !== 'undefined' && (!document.fonts || document.fonts.check(FACE));
+ /** `word` with the middle of its slab at x, y; `u` how lit (0..1) */
+ export function drawLitWord(ctx: CanvasRenderingContext2D, word: string, x: number, y: number, u: number): void {
+-  let m = made.get(word);
++  let m = made.get(word); if (m && !m.stone && loadClimb()) m = undefined; // (the slab's picture has come: cut once more, in stone)
+   if (!m) { if (!faceHere()) { void document.fonts?.load(FACE); return; } const q = make(word); if (!q) return; made.set(word, (m = q)); }
+   const w = m.w + 2 * GLOW, h = m.h + 2 * GLOW, k = u * u * (3 - 2 * u), was = ctx.globalAlpha;
+   if (k < 1) ctx.drawImage(m.dark, x - w / 2, y - h / 2, w, h);
+@@ -58,4 +62,4 @@
+ /** as wide as its slab is (px), once it is made */
+ export const slabOf = (word: string): { w: number; h: number } | undefined => made.get(word);
+ /** ask for the face as a stage starts, never in play */
+-export function warmLitWords(): void { if (typeof document !== 'undefined') void document.fonts?.load(FACE); }
++export function warmLitWords(): void { if (typeof document !== 'undefined') { void document.fonts?.load(FACE); loadClimb(); } }
