@@ -152,9 +152,29 @@ test('7: the hand is a friend first: he drops into its hole, jumps for all he is
     let t = 0; for (; t < 200 && r.p.x < G.b + 40; t++) r.frame({ right: true });
     assert.ok(r.p.x >= G.b + 40 && Math.abs(r.p.y - y) < 2 && r.p.hp === hp, `${s}: out in ${(t / 30).toFixed(1)} s`);
     // (and whoever stands and stares goes up, and down with it, and up again)
-    const q = chairToy(LEVEL_76, level76Layout, s), f = (q.e.pieces as Array<{ kind: string }>).find((k) => k.kind === 'face') as unknown as FacePiece; q.stand((G.a + G.b) / 2, G.F - 4); let tops = 0, was = '';
+    const q = chairToy(LEVEL_76, level76Layout, s), f = (q.e.pieces as Array<{ kind: string }>).find((k) => k.kind === 'face') as unknown as FacePiece; q.stand((G.h + G.b) / 2, G.F - 4); let tops = 0, was = '';
     for (let k = 0; k < 30 * 22; k++) { q.frame({}); const p = f.runs[0].phase; if (p === 'rest' && was !== 'rest') { tops++; assert.ok(Math.abs(q.p.y - y) < 3); } was = p; }
     assert.ok(tops >= 2, `${s}: ${tops} times up`);
     const petals = (q.e as unknown as { currentStage: { collectibles: Array<{ type: string; x: number; y: number; collected: boolean }> } }).currentStage.collectibles.filter((k) => k.x > G.a && k.x < G.b && k.type === 'flower'); assert.ok(petals.length === 1 && petals[0].collected);
+  }
+});
+
+test('7: nobody goes over the friend\'s hole: no leap under its low roof, one jump or two, whenever, held short or long, on both settings; and once it is up, whoever jumps back in is not under it as it comes down', () => {
+  for (const s of BOTH) {
+    let over = 0, n = 0;
+    for (let back = 2; back < 60; back += 3) for (const w of [3, 7, 8, 9, 10, 11, 12, 13, 14, 15, 21]) for (const hold of [6, 30]) {
+      const r = chairToy(LEVEL_76, level76Layout, s), M = MARKS_76[s], y = M.beats[6].y, { a, b } = M.friend; r.useRealInput();
+      r.stand(M.beats[6].x0 + 10, y);
+      let j = -1; for (let f = 0; f < 130 && r.p.y < y + 60; f++) { const go = j < 0 && r.p.x > a - back; if (go) j = f; const k = j < 0 ? 99 : f - j; r.frame({ right: true, press: go || k === w, jump: k < Math.min(w - 1, hold) || (k >= w && k < w + hold) }); if (r.p.x > b + 5 && r.p.grounded && r.p.y <= y + 1) { over++; break; } }
+      n++;
+    }
+    assert.equal(over, 0, `${s}: over it ${over} times of ${n}`);
+    // (it has him up; he goes back over the edge while it stands there, and stays in the hole)
+    for (const wait of [0, 30, 60]) {
+      const r = chairToy(LEVEL_76, level76Layout, s), { a, b, F } = MARKS_76[s].friend, y = MARKS_76[s].beats[6].y, face = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'face') as unknown as FacePiece, hp = r.p.hp; r.safe = false;
+      r.stand(b - 100, F - 4); for (let f = 0; f < 300 && face.runs[0].phase !== 'rest'; f++) r.frame({}); for (let f = 0; f < wait; f++) r.frame({});
+      for (let f = 0; f < 400; f++) { const deep = r.p.y > y + 40; r.frame(deep ? { right: r.p.x < b - 120 } : { left: true }); assert.ok(r.p.y <= F + 2, `${s}: under the hand's own floor`); }
+      assert.equal(r.p.hp, hp, `${s}, after ${wait}`); assert.ok(r.p.x > a - 200);
+    }
   }
 });

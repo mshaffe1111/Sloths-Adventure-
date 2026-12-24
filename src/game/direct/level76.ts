@@ -38,23 +38,24 @@ export const S76 = {
    */
   rest: { a: 170, room: 141, stones: 'pcp', up: 135, sill: 60, tile: 100, n: 3, down: 'pc', b: 220 },
   /**
-   * 7: A FRIEND BEFORE HE HAS TO TRUST IT (ENG-W6MUD read the hand of the last floor as something that grabs, and fell four times; the lead, 12-23): a hole in the road as wide as the hand and too deep to jump out of (`deep`). At its
-   * bottom the great hand lies open, a petal over its palm. He drops in, it glows, and a breath later it lifts him out. Nothing to lose, and no other way out of it (a double jump at a run clears the hole)
+   * 7: A FRIEND BEFORE HE HAS TO TRUST IT (ENG-W6MUD read the hand of the last floor as something that grabs, and fell four times; the lead, 12-23): a hole in the road, too deep to jump out of (`deep`). At its
+   * bottom, past a `step` of floor, the great hand lies open, a petal over its palm. He drops in, it glows, and a breath later it lifts him out. Nothing to lose, and no other way on: a low roof lies over
+   * the hole (`room` over the road, from `lip` before it to `lip` past it) and it is wider than any leap under that roof (directLevel76.test.ts), or he is over it and meets the hand first on the last floor (the lead, 12-24)
    */
-  friend: { a: 190, w: 248, deep: 280, speed: 220, b: 160 },
+  friend: { a: 190, w: 248, deep: 280, speed: 220, b: 160, step: 185, room: 115, lip: 90 },
 } as const;
 /** the lead's lines (w7-words.md, ruled 12-23: never inside a picture): the first as he steps out of a dig in which he held a stone up, the second once the first hall has fallen */
 export const SAYS_76 = [[DIG_HELD, 'I hold it up. Then I go.'], [DUG_MOMENTS.fell, 'What I dig in there falls out here.']] as const;
 const HALL_WIDE = 9 * BAY.w;
 
 /** where things stand, for the tests, the stills and the practice hands */
-export interface Marks76 { beats: Array<{ name: string; x0: number; y: number }>; halls: Array<{ x0: number; y: number; out: number }>; once: { door: number; a: number; c: number; k0: number; k1: number }; rest: { k0: number; k1: number; e: number }; friend: { a: number; b: number; F: number }; palm: { a: number; b: number; end: number; F: number }; width: number }
+export interface Marks76 { beats: Array<{ name: string; x0: number; y: number }>; halls: Array<{ x0: number; y: number; out: number }>; once: { door: number; a: number; c: number; k0: number; k1: number }; rest: { k0: number; k1: number; e: number }; friend: { a: number; /** the hand's own left side */ h: number; b: number; F: number }; palm: { a: number; b: number; end: number; F: number }; width: number }
 export const MARKS_76 = {} as Record<Setting, Marks76>;
 
 const rock = (x0: number, x1: number, y: number, thin?: number): Floor => ({ x0, x1, y, style: 'moss_stone', ...(thin === undefined ? {} : { thin }) });
 
 export function level76Layout(s: Setting): DirectLayout {
-  const T = S76, beats: Beat[] = [], marks: Marks76 = { beats: [], halls: [], once: { door: 0, a: 0, c: 0, k0: 0, k1: 0 }, rest: { k0: 0, k1: 0, e: 0 }, friend: { a: 0, b: 0, F: 0 }, palm: { a: 0, b: 0, end: 0, F: 0 }, width: 0 };
+  const T = S76, beats: Beat[] = [], marks: Marks76 = { beats: [], halls: [], once: { door: 0, a: 0, c: 0, k0: 0, k1: 0 }, rest: { k0: 0, k1: 0, e: 0 }, friend: { a: 0, h: 0, b: 0, F: 0 }, palm: { a: 0, b: 0, end: 0, F: 0 }, width: 0 };
   /** the drops off the world's foot, by their two sides: what falls there lies where nobody comes */
   const drops: Array<[number, number]> = [];
   let x = 0, y: number = T.top, foot = 0;
@@ -101,12 +102,13 @@ export function level76Layout(s: Setting): DirectLayout {
 
   dig('6 the deep dig, hall 3, save, then up', 'dig-deep', 2);
 
-  { const H = T.friend, a = x + H.a, b = a + H.w, F = y + H.deep;
+  { const H = T.friend, a = x + H.a, h0 = a + H.step, b = h0 + H.w, F = y + H.deep, r0 = a - H.lip, r1 = b + H.lip;
     beat('7 the hand lies open', b + H.b, {
-      floors: [rock(x, a, y), rock(a, b, F + OPEN_HAND), rock(b, b + H.b, y)], whole: { x0: a - 150, x1: b + 70, y0: y - 150, y1: F + 90 },
-      petals: [{ x: (a + b) / 2, floor: F, n: 1 }], faces: [{ x: (a + b) / 2, floor: F, w: H.w - 4, hand: true, rise: H.deep, speed: H.speed }],
+      floors: [rock(x, a, y), rock(a, h0, F), rock(h0, b, F + OPEN_HAND), rock(b, b + H.b, y)], whole: { x0: a - 115, x1: b + 70, y0: y - 150, y1: F + 90 },
+      beams: [{ x0: r0, x1: r0 + 26, y: y - 760, thick: 760 - H.room }, { x0: r0 + 26, x1: r1 - 26, y: y - H.room - 24, thick: 24 }, { x0: r1 - 26, x1: r1, y: y - 760, thick: 760 - H.room }],
+      petals: [{ x: (h0 + b) / 2, floor: F, n: 1 }], faces: [{ x: (h0 + b) / 2, floor: F, w: H.w - 4, hand: true, rise: H.deep, speed: H.speed }],
     });
-    marks.friend = { a, b, F }; }
+    marks.friend = { a, h: h0, b, F }; }
 
   // THE LAST FLOOR. The world's foot is hall 3's, so its hole is deeper than the toy's: the palm starts that much sooner under it and is there at the same moment
   const P = PALM_ROW, d = PALM[s], F = y + P.sill, height = foot + 40, a = x + P.bank - 200, b = a + d.finger, w = d.tiles * d.tile, end = b + w, base = height + d.deep, up = F - P.up;
