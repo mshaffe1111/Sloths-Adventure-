@@ -72,6 +72,8 @@ export const HARD = FLIGHTS.findIndex((f) => f.storey === 8), ROOM = FLIGHTS.fin
 export const ALBUM = { flight: ROOM, shelf: [0, 50] as Span, up: 150, u: 24 } as const;
 /** his friend's last floor behind the last window */
 export const SHAFT = footOf(HARD) + TOWER78.his;
+/** what Pokey says, at the foot */
+export const LINE_78 = "You take that side. I'll knock.";
 /** a stretch of the picture, on the side a flight is on */
 const sided = (inside: boolean | undefined, a: Span): Span => (inside ? [640 - a[1], 640 - a[0]] : a);
 
@@ -147,6 +149,8 @@ export function layout78(s: Setting): DirectLayout {
         // (whoever goes through a window before he has called his friend up to it comes down where his friend is: a step back up)
         ...CROSSINGS.map((i) => ledge(FLIGHTS[i].inside ? [575, 630] : [90, 160], footOf(i) - 80)),
       ],
+      // (the one line of the whole level: his friend is in at his own door, thanked in 7-5 or knocked awake; SCOUT-W7, the lead's yes 12-24. After it nobody speaks, and nothing at all at the top)
+      says: [{ x: 0, text: LINE_78, story: 'Pokey', on: 'ways:tower:there:door' }],
       flags: [{ x: x(-240), floor: y(0) }, { x: x(540), floor: y(heights[0]) }, { x: x(482), floor: y(footOf(ROOM)) }, { x: x(60), floor: y(footOf(HARD)) }],
       missFloors: [{ x0: x(0), x1: x(300), y: y(footOf(HARD)), from: 120, heart: { x: x(170), every: 2 } }], hearts: [{ x: x(170), floor: y(footOf(HARD)) }],
       finds: [{ id: 'w7_book', x: x(640 - ALBUM.u), floor: y(footOf(ALBUM.flight) + ALBUM.up) }],
