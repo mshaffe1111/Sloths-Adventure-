@@ -1,0 +1,12 @@
+normal gate 2 0:yes 1:yes 1.5:yes 2:yes 2.5:yes 3:yes 4:yes 4.5:yes 5:no(gate 2 (x 1463, y 1780) 5.5:no(gate 2 (x 1463, y 1780) 6:no(gate 2 (x 1463, y 1780)
+normal gate 5 0:yes 1:yes 1.5:yes 2:yes 2.5:yes 3:yes 4:no(gate 5 (x 4447, y 1780) 4.5:no(gate 5 (x 4447, y 1780) 5:no(gate 5 (x 4447, y 1780) 5.5:no(gate 5 (x 4447, y 1780) 6:no(gate 5 (x 4447, y 1780)
+normal gate 6 near 0:yes 1:yes 1.5:yes 2:yes 2.5:no(gate 6, the far one (x) 3:no(gate 6, the far one (x) 4:no(gate 6, the far one (x) 4.5:no(gate 6, the far one (x) 5:no(gate 6, the far one (x) 5.5:no(gate 6, the far one (x) 6:no(gate 6, the far one (x)
+normal gate 6 on near 0:yes 1:yes 1.5:yes 2:yes 2.5:yes 3:yes 4:yes 4.5:yes 5:yes 5.5:yes 6:yes
+normal gate 6 both 0:yes 1:yes 1.5:no(gate 6, the far one (x) 2:no(gate 6, the far one (x) 2.5:no(gate 6, the far one (x) 3:no(gate 6, the far one (x) 4:no(gate 6, the far one (x) 4.5:no(gate 6, the far one (x) 5:no(gate 6, the far one (x) 5.5:no(gate 6, the far one (x) 6:no(gate 6, the far one (x)
+normal gate J 0:yes 1:no(the long run, nine tim) 1.5:no(the long run, nine tim) 2:no(the long run, nine tim) 2.5:no(the long run, nine tim) 3:no(the long run, nine tim) 4:no(the long run, nine tim) 4.5:no(the long run, nine tim) 5:no(the long run, nine tim) 5.5:no(the long run, nine tim) 6:no(the long run, nine tim)
+easy gate 2 0:yes 1:yes 1.5:yes 2:yes 2.5:yes 3:yes 4:yes 4.5:yes 5:yes 5.5:yes 6:yes
+easy gate 5 0:yes 1:yes 1.5:yes 2:yes 2.5:yes 3:yes 4:yes 4.5:yes 5:yes 5.5:yes 6:yes
+easy gate 6 near 0:yes 1:yes 1.5:yes 2:yes 2.5:yes 3:yes 4:yes 4.5:yes 5:yes 5.5:yes 6:yes
+easy gate 6 on near 0:yes 1:yes 1.5:yes 2:yes 2.5:yes 3:yes 4:yes 4.5:yes 5:yes 5.5:yes 6:yes
+easy gate 6 both 0:yes 1:yes 1.5:yes 2:yes 2.5:yes 3:yes 4:yes 4.5:no(gate 6, the far one (x) 5:no(gate 6, the far one (x) 5.5:no(gate 6, the far one (x) 6:no(gate 6, the far one (x)
+easy gate J 0:yes 1:yes 1.5:yes 2:yes 2.5:yes 3:yes 4:yes 4.5:yes 5:yes 5.5:no(the long run, nine tim) 6:no(the long run, nine tim)

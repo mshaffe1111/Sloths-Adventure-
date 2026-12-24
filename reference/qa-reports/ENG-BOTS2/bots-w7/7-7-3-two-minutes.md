@@ -50,3 +50,4 @@ cases 8/8 (one of them new), types clean, generality PASS. The rest of the file 
 | 7-6 | 269191e16 (t-eng-w7face) + patches 5, 6 | 135 s | 139 s | 3.9 s, 3.8 s: whole |
 | 7-4 | 6041a5932 (on 906b7e55c) | 197 s | 201 s | 3.4 s, 3.4 s: whole |
 | 7-7 | 309a91056 (t-direct-62, on 22391befc) | 190 s | 200 s | 3.6 s, 3.5 s: whole |
+| 7-1 | 08b409e9c (t-direct-64) + patches 5, 6 | 139 s | 145 s | 2.7 s, 3.1 s: whole |
