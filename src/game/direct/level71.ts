@@ -31,7 +31,7 @@ export const WIDE_71 = { home: 60, thin: 130, tiles: [[130, 240, 0], [330, 440, 
 /** W: px from its start; the way up: right, left, left, right, right, and on to the wall. The third is plain */
 export const WALL_71 = { /** at its flag: nothing comes down there */ home: 60, step: 112, up: [[480, 600], [300, 420], [120, 240], [300, 420], [480, 600]], plain: 2, wall: [660, 860] } as const;
 /** J: px from its start */
-export const LONG_71 = { flag: 60, face: 260, hops: [660, 1240], tiles: [860, 980, 1100], step: 40, gate: 1540, tall: 200, /** (s) its gate stands open for less than the others */ rest: { normal: 1.5, easy: 3 } } as const;
+export const LONG_71 = { flag: 60, face: 260, hops: [660, 1240], tiles: [860, 980, 1100], step: 40, gate: 1540, tall: 200, /** (s) its gate stands open for less than the others. With 1.5 one frame decided it for a sure hand (ENG-BOTS2); with 2 nobody was ever late */ rest: { normal: 1.62, easy: 3 } } as const;
 /** R: px from its start; the tiles lie from `road` on, side by side; `ledge`: up out of the gully, under the road's own thin end */
 export const LOOSE_71 = { /** (2,280 before K's: no two flags 2,300 apart, levels.test.ts) */ flag: 80, road: 300, tile: 120, count: 10, on: 1500, ledge: 90, deep: 180, up: 85, /** px/s: they go behind him in a wave; he runs 285, with 1.1 s before the first lets go */ wave: { normal: 295, easy: 265 } } as const;
 /** Q: px from its face's middle. The step, the shelf and the loose tile on it, up from the road; the gate, up on the quiet end, and the cracked tile before it. From the shelf up
