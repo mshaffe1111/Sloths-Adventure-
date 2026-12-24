@@ -7,7 +7,7 @@ The tool: `npx tsx tools/engine/stuckcheck.ts <level> [normal|easy] [--secs 60] 
 
 | Level | Named | Stood in |
 |---|---|---|
-| 6-7 | the pit after the first raft, x 5,436 to 5,551, y 1,500 | REAL, on the page, both settings. Cured by ENG-W6A 7b221fdea |
+| 6-7 | the pit after the first raft, x 5,436 to 5,551, y 1,500 | REAL, on the page, both settings. Cured: dec7e1748f on live main (0.10.23), read there again whole on both settings: nothing |
 | 6-1 | x 6,357 to 6,387 and 6,273 to 6,312, y 1,628; x 23,278 to 23,333, y 1,576 (Easy) | no: to the right he is out in 3 to 19 s |
 | 6-4 | three dips in the mud, x 8,746 to 10,126 | no: from every end out in 1 to 6 s |
 | 6-6 | x 1,060 to 1,440, y 860 | no: 26 plain moves lead out |
