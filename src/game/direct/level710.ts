@@ -13,7 +13,7 @@ export const RING_ROW = { x0: 370, x1: 810, floor: F, width: 1180, /** (deep und
 export function layout710(_s: Setting): DirectLayout {
   const R = RING_ROW, S = R.slab, U = R.under, L = F + U.deep, last = U.x + 5 * U.w, block = (x0: number, x1: number, y: number, thin?: number): Floor => ({ x0, x1, y, style: 'moss_stone', ...(thin ? { thin } : {}) });
   return {
-    width: R.width, height: R.height, spawn: { x: R.spawn, floor: F }, exit: { x: 1080, floor: F }, gray: true, room: { x0: R.x0, x1: R.x1 },
+    width: R.width, height: R.height, spawn: { x: R.spawn, floor: F }, exit: { x: 1080, floor: F }, ownLight: true, room: { x0: R.x0, x1: R.x1 },
     beats: [{
       name: 'he finishes what I began', x0: 0, x1: R.width,
       floors: [

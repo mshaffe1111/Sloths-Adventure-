@@ -37,7 +37,9 @@ export function wallStones(w: number, h: number, seed: number): WallStone[] {
   }
   return out;
 }
-export interface CourtWall { p: Platform; /** (ENG-W6MUD) the hour it was laid in: a beam of these stones wears it as the ground beside it does, and a floor's where `open` says so */ open?: boolean; hour?: string; /** its top can be stood on, and shows it */ top: boolean; c?: HTMLCanvasElement; /** a bank stands against its left, its right */ bank?: readonly ('l' | 'r')[]; into?: { l?: HTMLCanvasElement; r?: HTMLCanvasElement; hour?: string } }
+/** how much of a wall stands over the ground it goes down into (px): the ground's own paint is what is seen from there down */
+export const standsOver = (p: Platform, all: readonly Platform[]): number => all.reduce((h, q) => (q !== p && q.type === 'solid' && !isCourt(q) && q.x <= p.x && q.x + q.width >= p.x + p.width && q.y >= p.y + 30 && q.y < p.y + h ? q.y - p.y : h), p.height);
+export interface CourtWall { p: Platform; /** (ENG-W6MUD) the hour it was laid in: a beam of these stones wears it as the ground beside it does, and a floor's where `open` says so */ open?: boolean; hour?: string; /** what is seen of it, from its top down */ h: number; /** its top can be stood on, and shows it */ top: boolean; c?: HTMLCanvasElement; /** a bank stands against its left, its right */ bank?: readonly ('l' | 'r')[]; into?: { l?: HTMLCanvasElement; r?: HTMLCanvasElement; hour?: string } }
 /** a wall for whoever stamps it himself: the same canvas again while it is whole. Its box begins WALL_OUT in from its corner, two px of it for one of the game's */
 export function layWall(had: HTMLCanvasElement | null | undefined, w: number, h: number, seed: number, top: boolean): HTMLCanvasElement {
   if (had && !canvasLost(had, 'courtWall')) return had;
@@ -55,7 +57,7 @@ function drawInto(g: CanvasRenderingContext2D, q: CourtWall, side: 'l' | 'r') {
   const s = (q.into ??= {}); let c = s[side];
   if (!c || s.hour !== skyHourKey() || canvasLost(c, 'courtInto')) {
     if (s.hour !== skyHourKey()) { s.l = s.r = undefined; s.hour = skyHourKey(); }
-    const whole = layWall(null, 2 * INTO, q.p.height, q.p.id + (side === 'l' ? 1 : 2), q.top), O = WALL_OUT; c = document.createElement('canvas'); c.width = 2 * INTO; c.height = whole.height; const k = c.getContext('2d'); if (!k) return;
+    const whole = layWall(null, 2 * INTO, q.h, q.p.id + (side === 'l' ? 1 : 2), q.top), O = WALL_OUT; c = document.createElement('canvas'); c.width = 2 * INTO; c.height = whole.height; const k = c.getContext('2d'); if (!k) return;
     k.drawImage(whole, side === 'l' ? 2 * (INTO + O) : 2 * O, 0, 2 * INTO, whole.height, 0, 0, 2 * INTO, whole.height); const h = skyHour(); if (h) layHour(k, h.earth, 0, 0, c.width, c.height, h.pale);
     const f = k.createLinearGradient(side === 'l' ? c.width : 0, 0, side === 'l' ? 0 : c.width, 0); f.addColorStop(0, '#000'); f.addColorStop(0.55, '#000'); f.addColorStop(1, 'rgba(0, 0, 0, 0)'); k.globalCompositeOperation = 'destination-in'; k.fillStyle = f; k.fillRect(0, 0, c.width, c.height); s[side] = c;
   }
@@ -66,7 +68,7 @@ export function drawCourtWall(g: CanvasRenderingContext2D, q: CourtWall): boolea
   if (q.p.stone === 'fallen') { const p = HALL.load() ? HALL.part('fallen') : null; if (p) { const kx = q.p.width / 104, ky = q.p.height / 54; g.drawImage(p.c, q.p.x + p.x * kx, q.p.y + p.y * ky, p.w * kx, p.h * ky); return true; } }
   if (!loadAsks()) return false;
   const was = q.c; if (q.hour !== undefined && q.hour !== skyHourKey()) q.c = undefined;
-  q.c = layWall(q.c, q.p.width, q.p.height, q.p.id, q.top);
+  q.c = layWall(q.c, q.p.width, q.h, q.p.id, q.top);
   if (q.c !== was) { q.hour = skyHourKey(); const h = q.p.art === 'kit' || q.open ? skyHour() : null, c = h && q.c.getContext('2d'); if (h && c) { c.setTransform(1, 0, 0, 1, 0, 0); layHour(c, h.earth, 0, 0, q.c.width, q.c.height, h.pale); } } // [ENG-W6MUD]
   for (const side of q.bank ?? []) drawInto(g, q, side);
   g.drawImage(q.c, q.p.x - WALL_OUT, q.p.y - WALL_OUT, q.c.width / 2, q.c.height / 2); return true;

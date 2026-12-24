@@ -129,6 +129,13 @@ const THINGS: ReadonlyArray<Record<WallThing, F>> = [
 /** how much of the wall's own dark lies on them */
 const THING_DARK = 0.46;
 const things = new Map<string, HTMLCanvasElement>();
+/** its box in the world: its foot (roots, a column: its middle) at y, its middle at x, w wide */
+export function thingBox(n: WallThing, look: 0 | 1, x: number, y: number, w: number): { x0: number; x1: number; top: number; bottom: number } {
+  const f = THINGS[look][n], h = (w * f.h) / f.w, top = n === 'roots' || n === 'column' ? y - h / 2 : y - h;
+  return { x0: x - w / 2, x1: x + w / 2, top, bottom: top + h };
+}
+/** THE ROOTS HANGING ON A STAGE'S OLD WALLS (GeneratedStage.wallWater's set), brown and not to be climbed: where, so that a test can keep them away from every way up */
+export const wallRoots = (rows: ReadonlyArray<{ set?: ReadonlyArray<{ n: WallThing; look: 0 | 1; x: number; y: number; w: number }> }>) => rows.flatMap((r) => (r.set ?? []).filter((q) => q.n === 'roots').map((q) => thingBox(q.n, q.look, q.x, q.y, q.w)));
 /** one of them, its foot (roots, a column: its middle) at y, its middle at x, w wide */
 export function drawW7Thing(ctx: CanvasRenderingContext2D, n: WallThing, look: 0 | 1, x: number, y: number, w: number, flip = false) {
   if (!w7FaceReady() || typeof document === 'undefined') return;
@@ -141,10 +148,13 @@ export function drawW7Thing(ctx: CanvasRenderingContext2D, n: WallThing, look: 0
     const g = c.getContext('2d');
     if (!g) return;
     g.drawImage(imgs[look]!, f.x, f.y, f.w, f.h, 0, 0, c.width, c.height);
-    g.globalCompositeOperation = 'source-atop'; g.fillStyle = `rgba(16, 24, 22, ${THING_DARK})`; g.fillRect(0, 0, c.width, c.height);
+    g.globalCompositeOperation = 'source-atop';
+    // (roots in the wall's own gray-brown: orange, they read as a way up; only what is green and leafy is one. The lead, 12-24)
+    if (n === 'roots') { g.fillStyle = 'rgba(78, 71, 64, 0.62)'; g.fillRect(0, 0, c.width, c.height); }
+    g.fillStyle = `rgba(16, 24, 22, ${THING_DARK})`; g.fillRect(0, 0, c.width, c.height);
     things.set(key, c);
   }
-  const top = n === 'roots' || n === 'column' ? y - h / 2 : y - h;
+  const { top } = thingBox(n, look, x, y, w);
   if (!flip) { ctx.drawImage(c, x - w / 2, top, w, h); return; }
   ctx.save(); ctx.translate(x, top); ctx.scale(-1, 1); ctx.drawImage(c, -w / 2, 0, w, h); ctx.restore();
 }

@@ -60,7 +60,7 @@ function paintTower(g: G, r: WaysLaid, wall: readonly [number, number], floors: 
   towerSky(g, top, r.foot, 340, v);
   towerBack(g, wall[1], top, r.foot, r.dark ? [r.dark.y0, r.dark.y1] : null, r.ends.door ? (r.stands.find((q) => q.id === r.ends.stand)?.floor ?? NaN) - 70 : NaN, t, v, (x, y, k) => lampGlow(g, x, y, k));
   towerJamb(g, wall[1], top, r.foot, from, v); if (top > v.y0 - 40) towerCrown(g, wall[1], top); for (const q of r.sights ?? []) towerSight(g, q, t, v);
-  const here = floors.filter((p) => !p.broken && p.art !== 'kit' && p.x < v.x1 && p.x + p.width > v.x0 && p.y < v.y1 + 40 && p.y + p.height > v.y0 - 40);
+  const here = floors.filter((p) => ofTower(p) && p.x < v.x1 && p.x + p.width > v.x0 && p.y < v.y1 + 40 && p.y + p.height > v.y0 - 40);
   for (const p of here) {
     const low = p.y + p.height;
     if (p.width > 600) { const a = wall[0], b = r.x1 + 24; towerGround(g, true, p.x, a, p.y, a, v); towerGround(g, false, a, b, p.y, a, v); towerGround(g, true, b, p.x + p.width, p.y, a, v); towerSeam(g, 'groundJ', a, p.y); towerSeam(g, 'groundK', b, p.y); }
@@ -71,6 +71,12 @@ function paintTower(g: G, r: WaysLaid, wall: readonly [number, number], floors: 
   for (const p of here) if (p.height <= 60) towerFloor(g, p.x, p.y, p.width, p.x + p.width / 2 < m, Math.round(p.x * 7 + p.y));
   return true;
 }
+/** how far beside a tower a view may end and still have it in it (px): from there on it paints the whole view, floors and walls too (pieces/waysPiece.ts covers) */
+export const TOWER_SEES = 60;
+/** what the tower's painter takes for its own: every floor and wall that stands, but a piece's own */
+const ofTower = (p: Platform): boolean => !p.broken && p.art !== 'kit';
+/** is this floor or wall the tower's to paint, in every view it can be seen in: then the ground never paints it (tools/engine/paintcheck.ts asks) */
+export const towerPaints = (rows: ReadonlyArray<{ x0: number; x1: number }>, p: Platform): boolean => ofTower(p) && rows.some((r) => p.x >= r.x0 - TOWER_SEES && p.x + p.width <= r.x1 + TOWER_SEES);
 export function drawTower(g: G, r: WaysLaid, wall: readonly [number, number], floors: readonly Platform[], out: { x: number; y: number } | null, v: { x0: number; y0: number; x1: number; y1: number }, t = 0): void {
   if (paintTower(g, r, wall, floors, v, t)) return;
   const m = (wall[0] + wall[1]) / 2, top = r.top - 340;
@@ -82,7 +88,7 @@ export function drawTower(g: G, r: WaysLaid, wall: readonly [number, number], fl
   for (let y = r.foot - 40; y > Math.max(top, v.y0); y -= 40) { if (y > v.y1 + 40) continue; g.beginPath(); g.moveTo(wall[1], y); g.lineTo(r.x1, y); for (let x = wall[1] + 50 + (Math.round((r.foot - y) / 40) % 2) * 50; x < r.x1; x += 100) { g.moveTo(x, y); g.lineTo(x, y + 40); } g.stroke(); }
   const slab = (p: Platform, x0: number, x1: number, c: { stone: string; top: string; edge: string }) => { if (x1 <= x0) return; g.fillStyle = c.edge; g.fillRect(x0, p.y, x1 - x0, p.height); g.fillStyle = c.stone; g.fillRect(x0, p.y + 9, x1 - x0, Math.max(0, p.height - 11)); g.fillStyle = c.top; g.fillRect(x0, p.y, x1 - x0, 7); };
   for (const p of floors) {
-    if (p.broken || p.art === 'kit' || p.x > v.x1 || p.x + p.width < v.x0 || p.y > v.y1 || p.y + p.height < v.y0) continue;
+    if (!ofTower(p) || p.x > v.x1 || p.x + p.width < v.x0 || p.y > v.y1 || p.y + p.height < v.y0) continue;
     // (what goes through the wall is warm on the one side and cold on the other)
     slab(p, p.x, Math.min(p.x + p.width, m), OUT); slab(p, Math.max(p.x, m), Math.min(p.x + p.width, r.x1 + 24), IN); slab(p, Math.max(p.x, r.x1 + 24), p.x + p.width, OUT);
   }

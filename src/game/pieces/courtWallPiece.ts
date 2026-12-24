@@ -2,7 +2,7 @@
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { loadAsks } from '../askStone.ts';
 import { isCourt } from '../courtKind.ts'; // (ENG-W6MUD)
-import { drawCourtWall, drawLineBack, lineBacks, type CourtWall, type LineBack } from '../courtWall.ts';
+import { drawCourtWall, drawLineBack, lineBacks, standsOver, type CourtWall, type LineBack } from '../courtWall.ts';
 import { drawHouse, type House, type HouseRow } from '../oldHouse.ts'; // (ENG-W6MUD)
 import type { Platform } from '../types.ts';
 
@@ -19,7 +19,7 @@ export class CourtWallPiece implements StagePiece {
     loadAsks(); this.houses = houses.map((q) => ({ ...q }));
     this.backs = lineBacks(lines, all);
     // (its top is worn light only where feet can come: nothing solid lies on it)
-    this.walls = walls.map((p) => ({ p, open: houses.length > 0, ...(houses.length ? { bank: banksOf(p, all) } : {}), top: !all.some((q) => q !== p && q.type === 'solid' && q.y < p.y && q.y + q.height > p.y - 30 && q.x < p.x + p.width - 2 && q.x + q.width > p.x + 2) }));
+    this.walls = walls.map((p) => ({ p, h: standsOver(p, all), open: houses.length > 0, ...(houses.length ? { bank: banksOf(p, all) } : {}), top: !all.some((q) => q !== p && q.type === 'solid' && q.y < p.y && q.y + q.height > p.y - 30 && q.x < p.x + p.width - 2 && q.x + q.width > p.x + 2) }));
   }
   step() { /* it stands */ }
   draw(ctx: CanvasRenderingContext2D, _layer: PieceLayer, host: PieceHost) {

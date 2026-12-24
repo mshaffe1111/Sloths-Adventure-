@@ -3,6 +3,7 @@
  * two roots wound round it; the kit's pillar stood on itself with a glue line every 330 px and was cut flat at both ends. False while the picture is not in: protoArt.ts and litWordArt.ts then draw as before.
  */
 import { trackAtlas } from './atlasLoader.ts';
+import type { Vine } from './types.ts';
 import AT from '../assets/w7/climb.json' with { type: 'json' };
 
 export const CLIMB_URL = new URL('../assets/w7/climb.webp', import.meta.url).href;
@@ -20,6 +21,10 @@ export function loadClimb(): boolean {
   }, () => { im = null; }, () => { im = null; there = false; cuts.clear(); });
   return there;
 }
+/** WHAT A WAY UP LOOKS LIKE, asked by the painter (protoArt.ts) and by the tests: `column` the ruins' own, in green leaf; `pole` the kit's pillar; `drape` and `field` a liana; `own` its own piece draws it.
+ *  `dressed`: it stands in falling water or in a stage's own pillars. In World 7 what is climbed is green and leafy, and nothing else looks like it (the lead, 12-24) */
+export type ClimbLook = 'column' | 'pole' | 'drape' | 'field' | 'own';
+export const climbLook = (v: { rope?: Vine['rope']; pair?: Vine['pair']; field?: unknown }, world: number, dressed = false): ClimbLook => (v.rope ? 'own' : v.pair ? 'drape' : v.field ? 'field' : world === 7 && !dressed ? 'column' : 'pole');
 /** the column at x from `top` down to the floor at `bottom`; `under`: it goes up under a ledge, and has no head. Only what is between y0 and y1 is stamped */
 export function stoneColumn(g: CanvasRenderingContext2D, x: number, top: number, bottom: number, y0: number, y1: number, under: boolean): boolean {
   if (!loadClimb()) return false;

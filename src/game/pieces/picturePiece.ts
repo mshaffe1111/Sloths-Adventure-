@@ -96,7 +96,7 @@ export class PicturePiece implements StagePiece {
     w.vy += WALL.g * dt;
     q.y = Math.min(s.floor - WALL.stone, q.y + w.vy * dt);
     if (p.x + 19 > q.x && p.x - 19 < q.x + q.width && p.y > q.y + 6) p.x = p.x < s.x ? q.x - 19 : q.x + q.width + 19;
-    if (q.y >= s.floor - WALL.stone) { w.stone = 'down'; host.shake(0.4); sound.playRock(); }
+    if (q.y >= s.floor - WALL.stone) { w.stone = 'down'; host.shake(0.4); sound.playRockFalls(); }
   }
 
   draw(ctx: CanvasRenderingContext2D, _layer: PieceLayer, host: PieceHost) {

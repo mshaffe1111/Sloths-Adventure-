@@ -21,7 +21,7 @@ const STREAM = 0.65;
 function floor(ctx: CanvasRenderingContext2D, g: CrossGame, C: Material) {
   if (stone && drawFloor(ctx, g)) {
     for (const l of g.lanes) if (l.water) drawStream(ctx, g, l.y, l.way, g.t * STREAM);
-    const e = g.spec.landing; if (e) drawStill(ctx, e.x1 + 0.7, g.cols - 0.5, e.y, g.t);
+    for (const e of g.landings) { if (e.x0 > 0) drawStill(ctx, -0.5, e.x0 - 0.7, e.y, g.t); if (e.x1 < g.cols - 1) drawStill(ctx, e.x1 + 0.7, g.cols - 0.5, e.y, g.t); }
     return;
   }
   ctx.fillStyle = C.open;
@@ -47,8 +47,7 @@ function floor(ctx: CanvasRenderingContext2D, g: CrossGame, C: Material) {
     ctx.stroke();
   }
   // (a bank that ends: still water beside it, and its own cut side, thick as no slab is, so that it is ground that stops and nothing that goes)
-  const q = g.spec.landing;
-  if (q) for (const [a, b, at, d] of [[-0.5, q.x0 - 0.5, q.x0 - 0.5, -1], [q.x1 + 0.5, g.cols - 0.5, q.x1 + 0.5, 1]] as const) {
+  for (const q of g.landings) for (const [a, b, at, d] of [[-0.5, q.x0 - 0.5, q.x0 - 0.5, -1], [q.x1 + 0.5, g.cols - 0.5, q.x1 + 0.5, 1]] as const) {
     if (b - a < 0.01) continue;
     ctx.fillStyle = C.water; ctx.fillRect(a, q.y - 0.5, b - a, 1);
     ctx.strokeStyle = C.ripple; ctx.lineWidth = 0.05; ctx.lineCap = 'round'; ctx.beginPath();

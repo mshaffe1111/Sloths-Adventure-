@@ -25,14 +25,14 @@ import { FONT_UI } from './fonts.ts';
 import { isLean } from './lean.ts';
 import { drawFx, fxFrame } from './bossFx.ts';
 
-const U = (n: string) => new URL(`../assets/w7slide/${n}`, import.meta.url).href;
+// (each by its whole name: from a name put together here the build takes the WHOLE folder along, eight sheets nobody draws, two with holy figures in them; ENG-W6A, 12-24)
 const URLS = {
-  'flume-cave': U('flume-cave.webp'),
-  'flume-props': U('flume-props.webp'),
-  'flume-pokey': U('flume-pokey.webp'),
-  rock: U('chute-wall-roots.webp'),
-  roof: U('chute-ceiling.webp'),
-  end: U('chute-end-light.webp'),
+  'flume-cave': new URL('../assets/w7slide/flume-cave.webp', import.meta.url).href,
+  'flume-props': new URL('../assets/w7slide/flume-props.webp', import.meta.url).href,
+  'flume-pokey': new URL('../assets/w7slide/flume-pokey.webp', import.meta.url).href,
+  rock: new URL('../assets/w7slide/chute-wall-roots.webp', import.meta.url).href,
+  roof: new URL('../assets/w7slide/chute-ceiling.webp', import.meta.url).href,
+  end: new URL('../assets/w7slide/chute-end-light.webp', import.meta.url).href,
   w7c: new URL('../assets/w6to10/props-made/w7c.webp', import.meta.url).href,
 };
 type Key = keyof typeof URLS;
