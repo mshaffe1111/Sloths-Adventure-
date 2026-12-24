@@ -38,3 +38,12 @@ Worlds 8, 9 and 10: all four layers of every set (one World 8 sky has a crescent
 - w7dusk-mid: the loose bent root and the dashed specks beside it are off, the block's edge closed;
 - w7dusk-far: the two carved masks on the pillars (nearer a temple's god than our heads: in doubt, covered) are plain panels with the Golem's spiral, the ornament on the big pillar's lit side plain stone (w7rain follows).
 All nine sets as they are now: `nine-after-tops.jpg`.
+
+## The loose pictures (12-24, the lead: "go through EVERY loose picture World 7 can lay")
+
+All 86 on one sheet, the changed ones named in yellow: `all-loose-pictures.jpg`. Which ones a level really draws was traced in the running game (7-1 to 7-10, every flag and some twenty floors each), and what the story, the ending and the slide can show is added by hand.
+- 7-1's far sight, `far71.webp`: a calm face asleep in the roots of a tree, too near a famous holy head. `sleeper.py` lays 7-7's great hand asleep there under an old broken tree. (Our Golem's own sleeping face was tried first: on a trunk, its eyes shut, it was a holy head again.)
+- `story/plates/w7-day.webp`: a worn figure stood over the gate: a broken pillar now (`loose.py`).
+- `props/dressnew-w7.webp`: a little altar with candles, an idol's head: our own block and ball. No level of World 7 lays that sheet today.
+- Waiting for Matt's answer, not touched: the sloth statues and urns (w7c, w7c-b), the monkey.
+- The map has no picture of its own for World 7. The old blue hall and the old Golem are not drawn any more.

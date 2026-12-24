@@ -2,7 +2,7 @@
 `hollow` the little one's place in a floor, 104 x 40, (0, 0) its middle at the floor; `rim` its near half, over the stone that lies in it. `socket` a hole 80 x 80 that a square one fills, (0, 0) its upper left, a stone's lining
 round it. `hand` THE GREAT HAND he starts on, 400 x 160, (0, 0) its upper left: flat on top, its fingers over the edge to the right. The arms (stoneArms.ts), (0, 0) the hollow's middle at the floor: `giant` body, bowed head and
 right arm; `upper`, `fore` the left arm's two halves, hung from (0, 0) straight down, 139 and 67 long; `palm`, `fingers` the left hand, from (0, 0) to the right, 46 and 47 long; `lies` that hand open on the floor; `points` with `index` when it points, to the left; `fist` the
-right hand, 36 x 70, (0, 0) its upper left; `eye`, `pupil` what looks out of that shadow; `stele` the standing stone behind him that bears the word. `ivy` one stretch of the creeper before it, 250 x 260, laid beside and over itself; `ends` its foot, 250 x 150; `strand`, `tip` one alone."""
+right hand, 36 x 70, (0, 0) its upper left; `eye`, `pupil` what looks out of that shadow; `stele` the standing stone behind him that bears the word. `ivy` the whole creeper before it, 660 wide, a stretch of 390 that runs on into itself; `ends` its foot, 660 x 176, the same strands on to their ends."""
 import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../w7-paint'))
 import hand as H
@@ -16,16 +16,16 @@ def top(o, m, x0, x1, y=0., tall=3.6): tread(o, m, x0, x1, y, tall)
 ARC = 29.; CY = -14.
 def dish(o): return smooth(ARC + .4, ARC - .4, np.hypot(o.gx, o.gy - CY)) * (o.gy > -1)
 def bowl(o, near):
-    m0 = o.mask('M-51 0 L51 0 C52.4 1 52.4 38 50.6 39.6 L-50.6 39.6 C-52.4 38 -52.4 1 -51 0 Z', .35, [(-52, 30, 4), (51, 9, 3)]); d = dish(o)
+    m0 = o.mask('M-46 .4 L47 0 C51 .6 52.6 4 52 9 C51 17 52.6 26 51 33 C49.6 38.6 45 39.8 38 39 L-37 39.8 C-45 40 -50.6 38 -51.4 32 C-52.6 24 -50.8 15 -52 8 C-52.4 3 -50 .6 -46 .4 Z', .5, [(-52, 27, 4), (51, 21, 3), (22, 40, 3)]); d = dish(o)
     if not near:  # (inside: worn smooth by all who slept there; its back in the shade, its floor pale)
-        deep = smooth(ARC - 6.5, ARC - 1.5, np.hypot(o.gx, o.gy - CY) + o.noise(7, 905) * .4); o.over(lerp(np.array((70, 63, 56.)), np.array((196, 187, 162.)), deep[..., None]) * (.8 + .2 * skin(o, 903)), d * m0)
+        deep = smooth(ARC - 6.5, ARC - 1.5, np.hypot(o.gx, o.gy - CY) + o.noise(7, 905) * .4); o.over(lerp(np.array((70, 63, 56.)), np.array((150, 144, 127.)), deep[..., None]) * (.8 + .2 * skin(o, 903)), d * m0)
     m = m0 * (1 - d); m = m * smooth(6.4, 7.4, o.gy) if near else m
-    lids = [(f'M{x - 5} {y} Q{x} {y + 4.6} {x + 5} {y}', 1.7, .1, 3.) for x, y in ((-37, 17), (37, 17))]; cr = [('M-22 40 L-19 32 L-24 25', 1.3, .4, 3.)]
+    lids = [(f'M{x - 5} {y} Q{x} {y + 4.6} {x + 5} {y}', 1.7, .1, 3.) for x, y in ((-37, 17), (37, 17))]
     t = np.zeros_like(o.a); q = Sheet(o.x, o.y, o.w, o.h, 7); q.r = np.random.default_rng(901)
-    carve(q, m0, dome(q, m0, 6, 9, 1.) - 5 * cv2.GaussianBlur(d, (0, 0), 1.2 * S), (138, 132, 116), 901, cuts=[(q.groove(p, w, j), z) for p, w, j, z in lids + cr], planes=.5, line=1.2, grain=1.2, edge=3., soft=.8, **WARMK); top(q, m0, -51, 51)
-    edge = np.abs(np.hypot(o.gx, o.gy - CY) - ARC); paint(q, smooth(1.3, .5, edge) * (o.gy > 1.5) * m0, (30, 26, 24), .9); paint(q, smooth(3.4, 1.4, np.abs(np.hypot(o.gx, o.gy - CY) - ARC - 2.6)) * m0 * smooth(3, 8, o.gy), (214, 205, 178), .5)
+    carve(q, m0, dome(q, m0, 6, 9, 1.) - 5 * cv2.GaussianBlur(d, (0, 0), 1.2 * S), (104, 102, 93), 901, cuts=[(q.groove(p, w, j), z) for p, w, j, z in lids], planes=.5, line=1.2, grain=1.2, edge=3., soft=.8, **WARMK); top(q, m0, -51, 51); q.rgb *= 1 - .3 * smooth(5, 3.4, o.gy)[..., None]
+    edge = np.abs(np.hypot(o.gx, o.gy - CY) - ARC); paint(q, smooth(1.3, .5, edge) * (o.gy > 1.5) * m0, (30, 26, 24), .9); paint(q, smooth(3.4, 1.4, np.abs(np.hypot(o.gx, o.gy - CY) - ARC - 2.6)) * m0 * smooth(3, 8, o.gy), (168, 163, 146), .45); paint(q, smooth(26, 41, o.gy + o.noise(9, 911) * 5) * m0, (52, 48, 42), .5)
     o.over(q.rgb, q.a * m if near else q.a * (1 - d * .995))
-    if not near: hang(o, [(-50, 5), (-42, 6), (-33, 5)], 907, .4, .8, 1.); hang(o, [(38, 33), (45, 34), (51, 32)], 909, .4, .7, 1.)
+    if not near: hang(o, [(-51, 3), (-46, 1), (-37, 1.4), (-31, 1)], 907, .5, .8, 1.); hang(o, [(33, 1), (41, 1), (47, 1.4), (51.6, 4)], 909, .5, .75, 1.); hang(o, [(38, 34), (45, 35), (51, 32)], 913, .35, .6, .9)
 part('hollow', -58, -6, 116, 54)(lambda o: bowl(o, False)); part('rim', -58, -6, 116, 54)(lambda o: bowl(o, True))
 @part('socket', -38, -8, 156, 122)
 def _(o):
@@ -147,22 +147,45 @@ def stem(o, x, y0, y1, lean, k, w=2.4):
 def row(o, r, k, x, y0, y1, step, wrapx=0, wrapy=0, thin=1.):
     q = leaves(k); y = y0
     while y < y1: d = r.choice((-1, 1)); stamp(o, q[r.integers(len(q))], x + d * r.uniform(1, 6.5) * thin, y + r.uniform(-3, 3), wrapx, wrapy); y += step * r.uniform(.75, 1.2)
-IW, IH = 250, 260
-@part('ivy', 0, 0, IW, IH)
-def _(o):
-    r = np.random.default_rng(1301); paint(o, np.ones_like(o.a), (27, 33, 28))
-    for k, n, st in ((0, 13, 13.), (1, 10, 14.), (2, 6, 17.)):
-        order = r.permutation(n)
-        for i in order: x = (i + .5 + r.uniform(-.25, .25)) * IW / n; k and stem(o, x, -4, IH + 4, 0, k); row(o, r, k, x, 0, IH, st, IW, IH)
-        if k < 2: paint(o, np.ones_like(o.a), (20, 26, 26), (.34, .2)[k])
-@part('ends', 0, 0, IW, 156)
-def _(o):
-    r = np.random.default_rng(1303); q = np.linspace(0, TAU, o.W)[None, :]; paint(o, smooth(3, -3, o.gy - 42 - 13 * np.sin(q * 4 + 1) - 9 * np.sin(q * 9) - 6 * np.sin(q * 17 + 2)), (27, 33, 28)); long = lambda i, q: 150 - 12 - ((i * 37 + q * 23) % 60)
-    for k, n, st in ((0, 13, 12.), (1, 10, 13.), (2, 6, 16.)):
-        for i in r.permutation(n): x = (i + .5 + r.uniform(-.25, .25)) * IW / n; e = long(i, k) - (26, 8, 0)[k]; k and stem(o, x, -4, e - 6, 0, k); row(o, r, k, x, 0, e - 8, st, IW)
-        if k < 2: paint(o, o.a.copy(), (20, 26, 26), (.34, .2)[k])
-@part('strand', -20, 0, 40, IH)
-def _(o): r = np.random.default_rng(1305); stem(o, 0, -4, IH + 4, 0, 1); row(o, r, 1, 0, 0, IH, 15, 0, IH); row(o, r, 2, 0, 8, IH, 34, 0, IH)
-@part('tip', -20, 0, 40, 100)
-def _(o): r = np.random.default_rng(1307); stem(o, 0, -4, 74, 0, 1, 2.); row(o, r, 1, 0, 0, 72, 14); row(o, r, 2, 0, 8, 60, 30); stamp(o, leaves(1)[3], 0, 72)
+IW, IH, EH = 660, 390, 176
+def vines():
+    """every strand of the curtain, the far ones first: (deep, its middle, its sway, how thick, where it ends in `ends`, its leaves). Ropes that have grown strong with thin ones between them, no two alike; toward either side fewer and shorter"""
+    r = np.random.default_rng(1311); out = []
+    for k, step in ((0, 17), (1, 25), (2, 58)):
+        x = 14. if k else 40.
+        while x < IW - 12:
+            u = min(x, IW - x); thin = u < 88
+            if thin and r.random() < (.75, .42, .5)[k]: x += step * r.uniform(.7, 1.3); continue
+            big = k == 2 and not thin and r.random() < .55; w = (1.9, r.uniform(1.8, 2.8), 4.4 if big else 2.8)[k]; sway = r.uniform(-1, 1) * (5, 9, 13)[k]; ph = r.uniform(0, TAU); e = EH - 10 - r.uniform(0, 1) ** .8 * (78 if not thin else 120) - (22, 8, 0)[k]; e = min(e, EH - 12)
+            lv = []; y = r.uniform(0, 8); gap = r.uniform(0, IH); bare = r.uniform(20, 60) if k and r.random() < .6 else 0
+            while y < IH - 4:
+                if abs(y - gap) > bare / 2 or r.random() < .2: lv.append((y, r.integers(14), r.choice((-1, 1)) * r.uniform(1.5, 8) * (1.5 if big else 1), big and r.random() < .7))
+                y += (12.5, 14.5, 11. if big else 16.)[k] * r.uniform(.7, 1.35)
+            out.append((k, x, sway, ph, w, e, lv)); x += step * r.uniform(.55, 1.55)
+    for x in (82, 90, 99, IW - 82, IW - 91, IW - 100): out.append((0, x, r.uniform(3, 7), r.uniform(0, TAU), 1.9, EH - 36 - r.uniform(0, 70), [(y + r.uniform(-3, 3), r.integers(14), r.choice((-1, 1)) * r.uniform(1, 8), False) for y in np.arange(2, IH - 4, 9.)]))
+    return out
+_B = {}
+def bigleaves():
+    if not _B: r = np.random.default_rng(1331); _B[0] = [leaf(2, r.uniform(23, 30), r.uniform(-.9, .9), 1340 + i) for i in range(14)]
+    return _B[0]
+def curtain(o, foot):
+    """the whole of it, IW wide. Not `foot`: IH high and running on into itself from below; `foot`: the same strands on from there, each to its own end"""
+    H_ = EH if foot else IH; t = np.arange(o.H) / S + o.y; q = t * TAU / IH; at = lambda v, y: v[1] + v[2] * np.sin(y * TAU / IH + v[3]); V = vines()
+    a = 92 + 7 * np.sin(q + 1) + 6 * np.sin(3 * q) + 4 * np.sin(7 * q + 2); b = IW - 92 + 7 * np.sin(q + 4) - 6 * np.sin(2 * q + 1) + 4 * np.sin(6 * q); g = smooth(-2, 2, o.gx - a[:, None]) * smooth(2, -2, o.gx - b[:, None])
+    if foot: x = o.gx[0]; g = g * smooth(3, -3, o.gy - (56 + 15 * np.sin(x / 31) + 11 * np.sin(x / 13 + 1) + 6 * np.sin(x / 7))[None])
+    paint(o, g, (25, 31, 27))
+    for k in range(3):
+        for v in V:
+            if v[0] != k: continue
+            end = v[5] if foot else IH + 8
+            if k:
+                y = np.arange(-6, end - 5, 4.); d = 'M' + ' L'.join(f'{at(v, u):.1f} {u:.1f}' for u in y); paint(o, np.clip(cv2.GaussianBlur(o.groove(d, v[4] + 1.6, .2, False), (0, 0), .4 * S) * 1.4, 0, 1), (24, 22, 18)); paint(o, o.groove(d, v[4], .2, False), np.array((92, 74, 48)) * (.62 + .19 * k))
+            for y, n, dx, big in v[6]:
+                f = bigleaves() if big else leaves(k)
+                for yy in (y, y - IH, y + IH):
+                    if -34 < yy < H_ + 4 and (not foot or yy < end - 14): stamp(o, f[n], at(v, yy) + dx, yy)
+            if foot: stamp(o, leaves(k)[3], at(v, end - 14), end - 16)
+        if k < 2: paint(o, o.a.copy(), (20, 26, 26), (.36, .2)[k])
+    fold = np.sin(o.gx / IW * TAU * 2.3 + .8 * np.sin(q)[:, None] + .6) * .5 + np.sin(o.gx / IW * TAU * 5.1 + 2 + .9 * np.sin(q + 2)[:, None]) * .3; o.rgb *= (1 + .2 * fold + .06)[..., None]
+part('ivy', 0, 0, IW, IH)(lambda o: curtain(o, False)); part('ends', 0, 0, IW, EH)(lambda o: curtain(o, True))
 if __name__ == '__main__': F.run()
