@@ -5,7 +5,7 @@ import type { TroopPiece } from '../game/pieces/troopPiece.ts';
 
 const TOY: Toy = {
   id: TROOP_TOY,
-  ways: [['whole', 'The whole toy'], ['alone', 'Three monkeys'], ['2', 'Asleep: lean'], ['3', 'The other troop'], ['4', 'No floor'], ['5', 'His turn']],
+  ways: [['whole', 'The whole toy'], ['alone', 'Three monkeys'], ['2', 'Asleep: lean'], ['3', 'The other troop'], ['4', 'The chain'], ['5', 'No floor'], ['6', 'His turn']],
   lay: (w, s) => (w === 'alone' ? troopAloneLayout(s) : w === 'whole' ? troopWholeLayout(s) : troopPartLayout(s, Number(w))),
   line: 'Flick up: they let go!',
   gone: (pieces) => ((pieces.find((q) => q.kind === 'troop') as unknown as TroopPiece | undefined)?.log ?? []).filter((l) => l.what === 'catch').length > 1,

@@ -10,7 +10,7 @@ import type { TroopPiece } from '../../src/game/pieces/troopPiece.ts';
 import type { BabiesPiece } from '../../src/game/pieces/babiesPiece.ts';
 
 const plays = Number(process.argv[2] ?? 20), set = process.argv[3] === 'easy' ? 'easy' as const : 'normal' as const;
-const lay = troopWholeLayout(set), flags = lay.beats[0].flags as Array<{ x: number; floor: number }>, PARTS = ['1 three', '2 asleep', '3 thieves', '4 no floor', '5 his turn'];
+const lay = troopWholeLayout(set), flags = lay.beats[0].flags as Array<{ x: number; floor: number }>, PARTS = ['1 three', '2 asleep', '3 thieves', '4 chain', '5 no floor', '6 his turn'];
 const hands: Array<{ name: string; react: number; wob: number; blind?: true; leans?: false; /** the same thumb holds and flicks */ one?: true; /** it never lets go of the side once it has leaned */ keeps?: true }> = [{ name: 'quick 0.2', react: 0.2, wob: 0.04 }, { name: 'ordinary 0.3', react: 0.3, wob: 0.08 }, { name: 'slow 0.5', react: 0.5, wob: 0.12 }, { name: 'ordinary, late cue missed', react: 0.4, wob: 0.2 }, { name: 'ONE THUMB 0.3', react: 0.3, wob: 0.08, one: true }, { name: 'KEEPS LEANING 0.3', react: 0.3, wob: 0.08, keeps: true }, { name: 'NEVER LEANS 0.3', react: 0.3, wob: 0.08, leans: false }, { name: 'BLIND', react: 0, wob: 0, blind: true }];
 const SECS = Number(process.env.SECS ?? 180);
 const only = process.env.HAND;
@@ -24,16 +24,16 @@ for (const h of hands) {
     let heldOn = false, part = 0, due = 0, was = false, key = '', since = 0, lean = 0, at0 = r.t, loss = PARTS.map(() => 0), last = 0, seen = 0, press = 0;
     const rows = t.row.monkeys, end = lay.width - 330;
     for (let f = 0; f < 30 * SECS && b.part !== 'home'; f++) {
-      const now = r.t, p = r.p, his = b.part === 'throws' || b.part === 'climb' || b.part === 'slows', asks = his ? b.asks : t.by >= 0 && t.next >= 0, k = his ? `b${b.log.length}` : t.by >= 0 ? `m${t.by}:${t.log.length}` : '';
+      const now = r.t, p = r.p, his = b.part === 'throws' || b.part === 'climb' || b.part === 'slows', asks = his ? b.asks : t.cue, k = his ? `b${b.log.length}` : t.by >= 0 ? `m${t.by}:${t.log.length}` : '';
       let right = false, left = false, jump = false;
-      const id = his ? `b${b.caught}:${b.log.filter((q) => q.what === 'throw' || q.what === 'holdsOn').length}` : t.by >= 0 ? `m${t.log.filter((q) => q.what === 'catch').length}` : '';
+      const id = his ? `b${b.caught}:${b.log.filter((q) => q.what === 'throw' || q.what === 'holdsOn').length}` : t.by >= 0 ? `m${t.log.filter((q) => q.what === 'catch' || q.what === 'joins').length}` : '';
       if (id !== key) { key = id; since = now; due = 0; was = false; lean = 0; }
       if (id) {
         if (h.blind) { if (!due) due = now + 0.2 + rnd() * 1.5; } else {
           if (asks && !was && !due) due = now + h.react + 0.07 + (rnd() - 0.5) * 2 * h.wob;
           was = asks;
           // (the first time it leans only once the words are up: she has shown him twice by then)
-          if (h.leans === false) lean = 0; else if (his ? b.open >= 2 && b.part === 'throws' : now - since > (t.log.some((q) => q.what === 'catch' && q.who > 5) ? 1.5 : 5.3) && !asks && !rows[t.by].back) lean = 1; else if (his) lean = 0;
+          if (h.leans === false) lean = 0; else if (his ? b.open >= 2 && b.part === 'throws' : now - since > (t.log.some((q) => q.what === 'catch' && q.who > 5) ? 1.5 : 5.3) && !asks && !rows[t.by].back && !rows[t.by].chain) lean = 1; else if (his) lean = 0;
           if (his && b.caught === b.row.count - 1 && now - since > 1 && !due) due = now;
         }
         if (due && now >= due) { press = 2; due = 0; was = true; }
@@ -43,7 +43,7 @@ for (const h of hands) {
         right = p.x < to - 10; left = p.x > to + 10;
       }
       if (h.keeps && lean) heldOn = true;
-      if (heldOn && id) right = true;
+      if (heldOn && (id || t.fly)) right = true;
       // (one thumb: off the side a tenth of a second before it flicks)
       if (h.one && id && (press || (due && now > due - 0.1))) right = false;
       if (press) { jump = press === 2; press--; }
@@ -51,7 +51,7 @@ for (const h of hands) {
       r.frame({ right, left, press: jump });
       if (r.p.y > lay.height - 40 || r.died) { r.died = false; loss[part]++; Object.assign(r.p, { x: flags[part].x, y: flags[part].floor - 2, vx: 0, vy: 0 }); (r.e as unknown as { pieces: Array<{ respawn?(h: unknown): void }> }).pieces.forEach((q) => q.respawn?.(null)); }
       void hp;
-      while (seen < t.log.length) { const l = t.log[seen++]; if (l.what === 'set') loss[part]++; else if (l.what === 'down' && !(rows[l.who + 1]?.sits || rows[l.who + 2]?.sits) ) loss[part]++; else if (l.what === 'down' && Math.abs(r.p.y - flags[Math.min(4, part + 1)].floor) > 30) loss[part]++; if (l.what === 'catch') last = l.t; if (l.what === 'throw') waits.push(l.t - last); }
+      while (seen < t.log.length) { const l = t.log[seen++]; if (l.what === 'set') loss[part]++; else if (l.what === 'down' && !(rows[l.who + 1]?.sits || rows[l.who + 2]?.sits) ) loss[part]++; else if (l.what === 'down' && Math.abs(r.p.y - flags[Math.min(5, part + 1)].floor) > 30) loss[part]++; if (l.what === 'catch') last = l.t; if (l.what === 'throw') waits.push(l.t - last); }
       const on = r.p.grounded ? flags.findIndex((q, i) => i > part && Math.abs(q.floor - r.p.y) < 30 && r.p.x > q.x - 160) : -1;
       if (on > part) { secs[part].push(r.t - at0); lost[part].push(loss[part]); through[part]++; at0 = r.t; part = on; }
     }

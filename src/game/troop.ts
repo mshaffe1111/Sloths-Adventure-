@@ -49,6 +49,8 @@ export const TROOP = {
 export interface MonkeyRow { x: number; y: number;
   /** its eyes are shut but for `open` s of every `every` s (from `at`): shut eyes don't catch */
   dozes?: { every: number; open: number; at?: number };
+  /** she is the first of A CHAIN (chain.ts): caught by her, he does not fly on till so many more have grabbed on */
+  chain?: import('./chain.ts').ChainRow;
   /** who he may go on to from here, so many further in the row (unset: the next). Whoever else is there still catches him, and asks for nothing */
   to?: number[];
   /** fast asleep: it never catches (snoring, in the very place a plain throw comes to) */
@@ -74,7 +76,7 @@ export function openFor(b: { x0: number; x1: number; y0: number; y1: number; wid
   const way = v.h > v.w ? 'up' as const : 'side' as const, w0 = (least[way] = Math.min(least[way], v.w)), h0 = (w0 * v.h) / v.w, k = Math.max(1, (b.x1 - b.x0 + 16) / w0, (b.y1 - b.y0 + (way === 'up' ? 150 : 24)) / h0), mid = (b.x0 + b.x1) / 2, half = (k * w0 - 88) / 2, y = (b.y0 + b.y1) / 2;
   return { x0: mid - half, x1: mid + half, y0: y - 5, y1: y + 5, wide: b.wide };
 }
-export interface Fly { x: number; y: number; vx: number; vy: number }
+export interface Fly { x: number; y: number; vx: number; vy: number; /** he falls this fast in it (unset: TROOP.g) */ g?: number }
 
 /** the lean `s` from now, his thumb as it is */
 export const leanIn = (lean: number, steer: number, s: number): number => Math.max(0, Math.min(1, lean + (steer ? TROOP.leanOn : -TROOP.leanOff) * s));
@@ -99,7 +101,7 @@ export function throwAt(m: { x: number; y: number }, f: number, lean: number, by
   const a = hangAt(f, lean), d = wayAt(f), h = { x: m.x + Math.sin(a) * by.L, y: m.y + Math.cos(a) * by.L }, v = by.v[0] + (by.v[1] - by.v[0]) * lean;
   return { x: h.x, y: h.y, vx: d * Math.cos(a) * v, vy: -d * Math.sin(a) * v };
 }
-export function flyStep(q: Fly, dt: number): void { q.vy += TROOP.g * dt; q.x += q.vx * dt; q.y += q.vy * dt; }
+export function flyStep(q: Fly, dt: number): void { q.vy += (q.g ?? TROOP.g) * dt; q.x += q.vx * dt; q.y += q.vy * dt; }
 /** whose hands are near enough to his now (-1 none), by who may */
 export function caughtBy(rows: readonly MonkeyRow[], q: { x: number; y: number }, may: (i: number) => boolean): number {
   let best = -1, near: number = TROOP.reach;

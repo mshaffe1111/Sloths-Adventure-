@@ -1,5 +1,5 @@
 /** 8-3's monkeys in gray (ENG-W5E): rounds, two arms, and the eyes. A stand-in for paint; the eyes are what the level is read by. */
-export interface MonkeyLook { /** how it hangs out (rad) */ a: number; /** its hands up and its eyes wide, 0..1 */ up: number; open: boolean; has?: boolean; /** her arms stretched this much further (px) */ long?: number; /** the way it looks */ lx: number; ly: number; ox?: number; oy?: number; back?: boolean; rest: number; t: number; i: number }
+export interface MonkeyLook { /** how it hangs out (rad) */ a: number; /** its hands up and its eyes wide, 0..1 */ up: number; open: boolean; has?: boolean; /** she hangs from no bough of her own */ bare?: boolean; /** her arms stretched this much further (px) */ long?: number; /** the way it looks */ lx: number; ly: number; ox?: number; oy?: number; back?: boolean; rest: number; t: number; i: number }
 const ARM = 144;
 export function eyePair(ctx: CanvasRenderingContext2D, x: number, y: number, k: number, r: number, open: boolean, ex: number, ey: number, iris = '#f29a2e') {
   for (const d of [-1, 1]) {
@@ -10,7 +10,7 @@ export function eyePair(ctx: CanvasRenderingContext2D, x: number, y: number, k: 
 }
 export function drawMonkey(ctx: CanvasRenderingContext2D, m: { x: number; y: number }, o: MonkeyLook) {
   const { a, up, open } = o, has = !!o.has, ox = o.ox ?? 0, oy = o.oy ?? 0;
-  ctx.fillStyle = '#4a4a55'; ctx.fillRect(m.x - 74, m.y - 13, 148, 13);
+  if (!o.bare) { ctx.fillStyle = '#4a4a55'; ctx.fillRect(m.x - 74, m.y - 13, 148, 13); }
   ctx.save(); ctx.translate(m.x, m.y); ctx.rotate(-a);
   ctx.strokeStyle = ctx.fillStyle = o.back ? '#a9a2a0' : '#6d6472'; ctx.lineCap = 'round';
   ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(-9, -4); ctx.lineTo(-6, 26); ctx.moveTo(9, -4); ctx.lineTo(6, 26); ctx.stroke();

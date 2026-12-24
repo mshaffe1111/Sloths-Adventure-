@@ -21,7 +21,7 @@ const cdp = await ctx.newCDPSession(page), pts = new Map(), send = (type) => cdp
 const down = async (id, x, y) => { pts.set(id, { x, y, id }); await send('touchStart'); }, move = async (id, x, y) => { pts.set(id, { x, y, id }); await send('touchMove'); }, up = async (id) => { const q = pts.get(id); if (pts.delete(id)) await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [q] }); /* (it lifts the fingers it names) */ };
 const way = arg('way', 'whole');
 if (way !== 'whole') { await page.tap('.ft-chip'); await page.waitForTimeout(150); await page.getByRole('button', { name: way, exact: true }).tap(); await page.waitForTimeout(700); await page.waitForFunction(() => window.__toy?.engine?.()?.player?.grounded, null, { timeout: 30000 }); }
-const S = () => page.evaluate(() => { const e = window.__toy.engine(), p = e.player, t = e.pieces.find((q) => q.kind === 'troop'), b = e.pieces.find((q) => q.kind === 'babies'); return { t: e.gameTime, x: Math.round(p.x), y: Math.round(p.y), g: p.grounded, hp: p.hp, lives: e.lives, by: t.by, fly: !!t.fly, next: t.next, bait: t.bait, log: t.log, blog: b?.log ?? [], b: b && { part: b.part, asks: b.asks, open: b.open, caught: b.caught, x: b.row.x, ready: !b.fly && b.got > 0.26 }, done: !!document.querySelector('.ft-again'), rows: t.row.monkeys, view: [e.camera.x, e.camera.y, e.camera.viewportWidth, e.camera.viewportHeight].map(Math.round) }; });
+const S = () => page.evaluate(() => { const e = window.__toy.engine(), p = e.player, t = e.pieces.find((q) => q.kind === 'troop'), b = e.pieces.find((q) => q.kind === 'babies'); return { t: e.gameTime, x: Math.round(p.x), y: Math.round(p.y), g: p.grounded, hp: p.hp, lives: e.lives, by: t.by, fly: !!t.fly, next: t.cue ? 1 : -1, chain: !!t.row.monkeys[t.by]?.chain, joins: t.log.filter((q) => q.what === 'joins').length, bait: t.bait, log: t.log, blog: b?.log ?? [], b: b && { part: b.part, asks: b.asks, open: b.open, caught: b.caught, x: b.row.x, ready: !b.fly && b.got > 0.26 }, done: !!document.querySelector('.ft-again'), rows: t.row.monkeys, view: [e.camera.x, e.camera.y, e.camera.viewportWidth, e.camera.viewportHeight].map(Math.round) }; });
 const L = { x: width * 0.22, y: height * 0.78 }, R = { x: width * 0.78, y: height * 0.7 }, slide = async (d) => { await down(1, L.x, L.y); for (let i = 1; i <= 5; i++) await move(1, L.x + d * i * 11, L.y); };
 const flick = async () => { await down(2, R.x, R.y); for (let i = 1; i <= 3; i++) await move(2, R.x, R.y - i * 34); await up(2); };
 let side = 0, due = 0, was = false, last = 0, n = 0, wall0 = Date.now(), g0 = null, s, since = 0, had = '', idle = 0, idleMost = 0, wide = 1, small = 9;
@@ -42,9 +42,10 @@ while (Date.now() - wall0 < secs * 1000) {
     const last = s.b.caught === 11;
     if (last && s.b.part === 'throws') { await steer(0); if (now - since > 900) { since = now; await flick(); } } else if (s.b.part === 'throws') { since = now; if (!s.b.ready) was = false; await hand(now, s.b.asks, s.b.open >= 2 ? 1 : 0); } else await steer(0);
   } else if (s.by >= 0) {
-    if (had !== `m${s.by}`) { had = `m${s.by}`; since = now; due = 0; was = false; idle = now; }
+    const k = `m${s.by}:${s.joins}`;
+    if (had !== k) { had = k; since = now; due = 0; was = false; idle = now; }
     idleMost = Math.max(idleMost, now - idle);
-    await hand(now, s.next >= 0, now - since > 1500 && s.next < 0 || side ? (s.rows[s.by].back ? 0 : 1) : 0);
+    await hand(now, s.next >= 0, now - since > 1500 && s.next < 0 || side ? (s.rows[s.by].back || s.chain ? 0 : 1) : 0);
   } else if (s.fly) { due = 0; had = 'fly'; await steer(0); }
   else {
     due = 0; had = '';

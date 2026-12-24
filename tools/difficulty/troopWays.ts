@@ -26,7 +26,7 @@ function rest(pad: (f: number) => object, from: string, secs = 9): string {
     if (from[0] === 'm' && at === from && f > 25 && g.t.log.some((q) => q.what === 'throw')) return at;
   }
   for (let k = 0; k < 60 && !g.r.p.grounded && g.t.by < 0; k++) g.r.frame({}); // (still in the air of a hop)
-  return g.t.by >= 0 ? `m${g.t.by + 1}` : `f${floorAt(g.r.p.x, g.r.p.y) + 1}`;
+  return g.t.by >= 0 ? `m${g.t.by + 1}` : `f${floorAt(g.r.p.x, g.r.p.y) + 1}${floorAt(g.r.p.x, g.r.p.y) < 0 ? ` NOWHERE ${Math.round(g.r.p.x)}, ${Math.round(g.r.p.y)}` : ''}`;
 }
 const edges = new Map<string, Map<string, string>>(), add = (a: string, b: string, how: string) => { if (!edges.has(a)) edges.set(a, new Map()); if (!edges.get(a)!.has(b)) edges.get(a)!.set(b, how); };
 /** the same stage again, as if he had just come: a stage takes a second to lay */
@@ -46,7 +46,7 @@ floors.forEach((f, i) => {
   }
 });
 rows.forEach((m, i) => {
-  if (m.sits || m.asleep || (only && only !== 'hands')) return;
+  if (m.sits || m.asleep || (only && only !== 'hands' && only !== `m${i + 1}`)) return;
   for (const lean of [0, 0.5, 1]) for (let k = 0; k < 24; k++) for (const later of m.dozes || rows.some((q, j) => j > i && j <= i + 2 && q.dozes) ? [0, 1.3, 2.6] : [0]) {
     again();
     for (let z = 0; z < later * 30; z++) g.r.frame({});
