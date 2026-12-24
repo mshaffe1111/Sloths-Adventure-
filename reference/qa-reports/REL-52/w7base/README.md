@@ -13,10 +13,14 @@ In a shallow checkout the bundle asks for commits you do not have. Fetch those f
 
 ## Versions
 
-### 3, CANDIDATE (written 8:04 PM ET, 12-23): whoever is at a quiet moment may lay on it; nobody has to stop for it
+### 3, CANDIDATE 2 (written 9:53 PM ET, 12-23): whoever is at a quiet moment may lay on it; nobody has to stop for it
 
-8c634cfbe7d47f5c5f5e93ae0014fbe10115b3f0. File w7base-3rc.bundle, name w7base-3rc. It holds version 2 whole. The final version 3 will hold this one, so nothing is done twice.
-What is missing to the final: World 6's join a51eb74e1 inside it is not proven yet (ENG-W6A), and World 5 in it is older than release B. Nothing of version 2 changed place, except the names under "What you may have to change".
+5b1082375895967e45fbf7a496a8a40edac2e083. File w7base-3rc2.bundle, name w7base-3rc2. Fetch these branches first: t-eng-w6a t-eng-w7face t-direct-52 t-eng-w6leaf t-eng-w6lights t-eng-w6herd t-eng-w6basket t-eng-stepfoot t-direct-64 t-eng-w5t release-0.10.20.
+It holds version 2 and the first candidate (8c634cfbe7d47f5c5f5e93ae0014fbe10115b3f0) whole; the final version 3 will hold it. What is missing to the final: World 6's proof (ENG-W6A), 7-9 (the lead's last yes), 7-4 and 7-6.
+**New since the first candidate:** release 0.10.21 as it ships (bdaed9ed4) under World 6's newest; 7-1 whole (7-51) and 7-2 whole (7-52), as the lead passed them; 7-3's animals leave their chairs, each its own way; 7-4's painted beds,
+heads and great face; 7-5's gallery and sill; the landing help is as it was on every level, only a shutting gate's top is no ledge (`Platform.shuts`); `paintcheck --fixture 7-5N` judges a level that is still a toy (please run it on yours);
+`quietDoor` / `shrineQuiet`: a door that says nothing.
+**Only in this working base, in NO release before Matt has answered:** carved statues, urns and the monkey over World 7's old pictures (bdbce3f850be022078ace34cf92c7455310246c9, one commit).
 
 **What you may have to change in your own files**
 - `stage.dug` and `stage.heavy` are lists now (a level may have several dug halls, plates and doors). In `direct/lay.ts` you still write them beat by beat.
@@ -49,10 +53,10 @@ What is missing to the final: World 6's join a51eb74e1 inside it is not proven y
 thumbs back on every level, `this.input.takeThumbs(null)`; those tests drive the engine with a plain stand-in for the input that has no such call. ENG-W6LEAF's cure (1c1456aebb6db2c84c1801d75285dbe853fd237d):
 `if (this.input.thumbs) this.input.takeThumbs(null)`, so it runs only where somebody owns them. The tests themselves were not touched.
 
-**Checked** (on 2a2a384afa951597e712f0c76d6b40ec52f0b6b4, two small joins before it): types; the lock against 112f92b07, 92 of 102 stages the same, the ten others are 6-1 to 6-9 (laid by hand now) and 5-8 (as in
-release B; version 2 had an older one); all 82 test files the base adds or changes, 975 tests, green. On the candidate itself: types, generality, known lists, time check, the tests of the last joins.
-**The wide run**, 1,113 of 1,201 files on aa331912a: every red it found is cured in this candidate, but World 6's own (flags in 6-7, a petal in 6-4: ENG-W6A has them) and one of old World 5 (w5ReachPieces 6: comes
-right with release B). The 88 longest files are running.
+**Checked** on 9dd5b883044882ea7a4a14b391e91c541d31b9b3, two small joins before it: the lock against release 0.10.21, 93 of 102 stages the same, the nine others are 6-1 to 6-9, laid by hand now; 1,354 tests of Worlds 5, 6 and 7 in 118
+files on the state before (0030c5f1b7fea625c8e78d5be35ba5b26717f360), and the 25 files that changed since. On the candidate itself: types, generality, known lists, picture sizes, time check, the last joins' own tests.
+RED, known: stageQuality, five cases, the times of 6-2, 6-7 and 6-8 (World 6 has it). The paint check on 7-51: five walls narrower than Pokey (DIRECT-64 has them).
+NOT RUN on it: the whole suite in one go, drawcheck, clipcheck.
 
 **Play your level once in the REAL app** (`?fixture=...`), not only on its toy page (the lead, 12-23, over DIRECT-59). The toy page cannot show:
 - the goal line ("Reach the shrine to finish the stage.") lying over a face or a picture;
@@ -107,7 +111,7 @@ NOT RUN: the whole suite, paintcheck, drawcheck, clipcheck.
 7-61 to 7-69 the halls (3, 6, 7, 8 are in as 7-63, 7-66, 7-67, 7-68). 7-70 the lean, 7-71 shove and catch, 7-72 the lean with edges.
 7-45 the lit words, 7-73 fist vine, 7-74 green water, 7-75 the stone sentries, 7-76 the Golem's first ring, 7-77 the stone with a letter. 7-80 faces, 7-81 the dig, 7-82 to 7-84 the hall he dug, 7-85 wall of chairs,
 7-86 cracked tile, 7-87 the minute before the Golem, 7-88, 7-89 and 7-91 climbing stones, 7-90 noses, 7-92 the third, 7-93 ceiling,
-7-94 the head, 7-95 whoever wakes comes along, 7-96 the great hand's palm (7-6), 7-97 the small stone bird, 7-98 the great bird, 7-99 a fork's stone that stays home, 7-79 7-1's first door. 7-40 to 7-49 is a new empty block: 7-41 and 7-42 the two heads of 7-4 (7-43, 7-44 kept for them). A new toy: ask REL-52 for a number first.
+7-94 the head, 7-95 whoever wakes comes along, 7-96 the great hand's palm (7-6), 7-97 the small stone bird, 7-98 the great bird, 7-99 a fork's stone that stays home, 7-79 7-1's first door, 7-46 its tiles that go in a wave. 7-40 to 7-49 is a new empty block: 7-41 and 7-42 the two heads of 7-4 (7-43, 7-44 kept for them). A new toy: ask REL-52 for a number first.
 
 ## Never
 
