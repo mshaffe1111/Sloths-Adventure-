@@ -4,6 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { fistUp, headLook, Pair, Palm, palmUp, seated, shoulderAt, side, TWO, twoBodiesFaults, vineEnd, type HeadGiver, type PairEvent } from './twoBodies.ts';
 import { breathNow } from './faceStone.ts';
+import { sound } from './audio.ts';
 import { BODIES as B, twoBodiesLayout } from './direct/twoBodiesHarness.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import type { DirectLayout, Setting } from './direct/lay.ts';
@@ -290,4 +291,20 @@ test('the view holds both of them from the first, whole; as he climbs, him, and 
     }
     assert.ok(slept > 0.8, `asleep in the picture for ${slept.toFixed(1)} s`);
   }
+});
+
+test('asleep they snore, the low one, the high one, turn about, heard from the edge and fainter as he goes; awake never', () => {
+  const s = twoSim('normal', noHeads), h = new Hand(s, 0, 1), { sim, two } = s, was = sound.playHeadSnore, heard: Array<{ t: number; n: number; loud: number }> = [];
+  sound.playHeadSnore = (n, loud) => { heard.push({ t: sim.t, n, loud }); };
+  try {
+    set(s, 2, 1); sim.stand(vineX + 40, B.sky);
+    while (two.pair.phase !== 'sleeps') h.frame({});
+    assert.equal(heard.length, 0); const t0 = sim.t;
+    h.wait(9);
+    assert.deepEqual(heard.map((q) => q.n), [0, 1, 0, 1, 0, 1]);
+    near(heard[0].t - t0, TWO.snores[0], 0.07, 'soon'); near(heard[2].t - heard[0].t, TWO.snores[1], 0.07, 'its own time');
+    assert.ok(heard.every((q) => q.loud > 0.4), `loud enough from up there: ${heard[0].loud.toFixed(2)}`);
+    const n = heard.length; sim.stand(1950, B.sky); h.wait(4); assert.ok(heard.length > n && heard.at(-1)!.loud < heard[0].loud - 0.05, 'fainter');
+    sim.stand(B.x, B.floor); h.wait(4); const m = heard.length; h.wait(5); assert.equal(heard.length, m, 'awake');
+  } finally { sound.playHeadSnore = was; }
 });

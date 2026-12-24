@@ -15,6 +15,8 @@ export class TwoBodiesPiece implements StagePiece {
   /** each head as it came into its hand: how far round, and how far off the hand's middle (px) */
   private readonly came = [{ turn: 0, off: 0 }, { turn: 0, off: 0 }];
   /** where each looks now (a direction, 0..1 long), eased */
+  /** how often each has snored since they fell asleep */
+  private snored: [number, number] = [0, 0];
   /** how long he has been up there (s) */
   private last = 0;
   private readonly eyes = [{ x: 0, y: 0 }, { x: 0, y: 0 }];
@@ -52,6 +54,9 @@ export class TwoBodiesPiece implements StagePiece {
       q.broken = pair.phase !== 'holds' || pair.palms[k].phase === 'away'; q.y = y;
       if (on === k && !q.broken) p.y += y - was;
     });
+    // (from the edge he hears them, two snores from below, and all the way to the door)
+    if (pair.phase !== 'sleeps') this.snored = [0, 0];
+    else for (const n of [0, 1] as const) { const [from, every, after] = TWO.snores; if (pair.t >= from + n * after + every * this.snored[n]) { this.snored[n]++; sound.playHeadSnore(n, Math.max(0, 1 - Math.hypot(p.x - r.x, p.y - r.floor) / TWO.heard)); } }
     this.look(dt, host);
     this.view(dt, host);
   }
