@@ -7,7 +7,7 @@ World 7 frees nothing (195 MiB of game files after it, 193 before). Every pictur
 |---|---|---|---|
 | A. Pictures, same format (WebP), a little stronger (82) | 18 MB | 188 MB | nothing one sees on a phone |
 | B. Pictures, same format, stronger (75) | 33 MB | 173 MB | soft edges on the big animals when they stand still, if one looks for it |
-| C. Pictures in the newer format AVIF, high (65) | 38 MB | 168 MB | about as close as B or closer; the animals a little under A |
+| C. Pictures in the newer format AVIF, high (65) | 38 MB | 168 MB | about as close as B or closer; the animals a little under B |
 | D. Pictures in AVIF, strong (50), animals and Pokey as in C | 58 MB | 148 MB | backdrops, pieces and story pictures about as close as B |
 | E. Music at 56 instead of 87 kb/s | 11 MB | 195 MB | nothing on a phone's speaker; hardly anything on headphones |
 | F. Music at 48 kb/s | 17 MB | 189 MB | a duller shimmer of strings and cymbals on headphones |
@@ -20,4 +20,4 @@ World 7 frees nothing (195 MiB of game files after it, 193 before). Every pictur
 
 **Google Play's limit** is 500 MB for the app today, not the 200 our notes named; over 200 MB a player on mobile data only gets a notice ([Play Console Help](https://support.google.com/googleplay/android-developer/answer/9859372?hl=en), read through a search on 12-24, not on the page itself).
 
-How it was measured: rec.py (samples and closeness), all.py (every file), all.txt (the numbers). Closeness against the shipped picture, 38 samples for WebP, about 20 for AVIF; "what the eye would lose" is my reading of those numbers, nobody has looked at pictures side by side yet.
+How it was measured: rec.py (samples and closeness), all.py (every file), all.txt (the numbers). Closeness against the shipped picture, 45 samples for WebP, 20 for AVIF; "what the eye would lose" is my reading of those numbers, nobody has looked at pictures side by side yet.
