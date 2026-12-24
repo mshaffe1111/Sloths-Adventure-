@@ -606,6 +606,28 @@ export interface SlideRow {
   flag: { x: number; floor: number };
   /** the course's roll (1: today's) */
   seed?: number;
+  /** stretches of the course this level leaves out, for each setting (s from its start, [from, to], in order): what comes after moves up. Unset: the whole course. Checked: cutFaults */
+  cuts?: { normal: SlideCuts; easy: SlideCuts };
+}
+export type SlideCuts = ReadonlyArray<readonly [number, number]>;
+/** the course without these stretches (DIRECT-58, the lead 12-23: 7-4's slide at half its length, its first lesson of each kind and its best stretch kept). A flag in one stands at the join */
+export function cutCourse(c: SlideCourse, cuts: SlideCuts = []): SlideCourse {
+  if (!cuts.length) return c;
+  const spans = cuts.map(([a, b]) => [a * c.speed, b * c.speed] as const), out = (z: number) => spans.some(([a, b]) => z >= a && z < b);
+  const to = (z: number) => Math.round((z - spans.reduce((m, [a, b]) => m + Math.max(0, Math.min(z, b) - a), 0)) * 10) / 10, kept = <T extends { z: number }>(L: T[]) => L.filter((q) => !out(q.z)).map((q) => ({ ...q, z: to(q.z) }));
+  return { ...c, length: to(c.length), obstacles: kept(c.obstacles), petals: kept(c.petals), lines: kept(c.lines), flags: [...new Set(c.flags.map(to))], sections: c.sections.map((q) => ({ ...q, z0: to(q.z0), z1: to(q.z1) })).filter((q) => q.z1 > q.z0) };
+}
+/** what can't be right about them, in words: out of order; through a thing; a first of its kind gone, or without its line; what checkSlide asks of any course */
+export function cutFaults(c: SlideCourse, cuts: SlideCuts): string[] {
+  const bad: string[] = [], who = c.easy ? 'Easy' : 'Normal', t = (z: number) => z / c.speed;
+  cuts.forEach(([a, b], i) => {
+    if (!(a < b) || a < (i ? cuts[i - 1][1] : 0) || b > t(c.length) - 6) bad.push(`${who}: the cut ${a} to ${b} s: from, to, in order, and not the light at its end`);
+    for (const o of c.obstacles) for (const e of [a, b]) if (e > t(o.z) - 0.3 && e < t(o.z + o.len) + 0.3) bad.push(`${who}: the cut at ${e} s goes through a ${o.kind} at ${t(o.z).toFixed(1)} s, or within 0.3 s of it`);
+  });
+  const q = cutCourse(c, cuts);
+  for (const o of c.obstacles.filter((k) => k.taught)) if (!q.obstacles.some((k) => k.taught && k.kind === o.kind)) bad.push(`${who}: the first ${o.kind} is cut, and it is the one that teaches`);
+  for (const l of c.lines) if (!q.lines.some((k) => k.id === l.id)) bad.push(`${who}: his line '${l.text}' is cut`);
+  return [...bad, ...checkSlide(q).map((w) => `${who}: ${w}`)];
 }
 /** a break is this wide (px); the hall runs on past it at least so far, or he would see its end; the hidden floor so far under it, and how thick */
 const BREAK = { least: 300, most: 600, past: 360, under: 380, thick: 60 } as const;
@@ -627,12 +649,13 @@ export function slideFaults(r: SlideRow, platforms: readonly Platform[], world: 
   if (!topAt(platforms, r.flag.x, r.flag.floor)) bad.push(`no floor under its flag (x ${r.flag.x}, y ${r.flag.floor})`);
   if (r.out.x < 0 || r.out.x > world.width || r.out.y < 0 || r.out.y > world.height) bad.push(`he comes out at (${r.out.x}, ${r.out.y}), outside the world`);
   if (platforms.some((p) => p.type === 'solid' && r.out.x > p.x && r.out.x < p.x + p.width && r.out.y > p.y && r.out.y - 84 < p.y + p.height)) bad.push(`he comes out inside something solid (x ${r.out.x}, y ${r.out.y})`);
+  if (r.cuts) bad.push(...cutFaults(buildCourse(r.seed ?? 1, false), r.cuts.normal), ...cutFaults(buildCourse(r.seed ?? 1, true), r.cuts.easy));
   return bad;
 }
 /** the row as the engine runs it: `ids`, its two pieces that go */
 export function slideOf(r: SlideRow, ids: number[]): SlideStage {
   const seed = r.seed ?? 1;
-  return { seed, breaks: { ...r.breaks }, crumbleIds: ids, crumbleX: r.breaks.x0 + 40, outAt: { ...r.out }, chamberFlag: { x: r.flag.x, y: r.flag.floor }, normal: buildCourse(seed, false), easy: buildCourse(seed, true) };
+  return { seed, breaks: { ...r.breaks }, crumbleIds: ids, crumbleX: r.breaks.x0 + 40, outAt: { ...r.out }, chamberFlag: { x: r.flag.x, y: r.flag.floor }, normal: cutCourse(buildCourse(seed, false), r.cuts?.normal), easy: cutCourse(buildCourse(seed, true), r.cuts?.easy) };
 }
 
 /** what the engine needs about the slide that is not a platform: the crumble, the chute's two courses, the chamber */
