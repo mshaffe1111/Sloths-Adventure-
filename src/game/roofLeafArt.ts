@@ -14,6 +14,7 @@ export const ROOF_FRAMES = {
   canopy: { w: 640, h: 420, n: 1, what: 'the shut roof: leaf over leaf, dark, ragged underneath; it runs on up out of the picture and repeats across' },
   bigLeaf: { w: 460, h: 176, n: 1, what: 'one leaf as big as a house, from under, its stalk (the hinge) at the left' },
   bigHole: { w: 560, h: 300, n: 1, what: 'the gaps in the roof with noon behind: the leaves themselves cut the light, thin ones lit through, green; below it only fades' },
+  lip: { w: 280, h: 340, n: 1, what: 'a clump of the same dark leaves, hung over the step where one roof ends lower than the next: they point out to its right and down' },
   dark: { w: 8, h: 8, n: 1, what: 'the plain dark over the shut roof, up out of the picture' },
   shutRoof: { w: 520, h: 120, n: 1, what: 'the same place shut: overlapped dark leaves, one thread of light between two' },
   stays: { w: 760, h: 560, n: 1, what: 'the piece of the roof that never opens: dark leaf over leaf, ragged at its sides and its foot; repeated up out of the picture' },
@@ -63,7 +64,7 @@ export function warmRoof(who: Iterable<Who>, pull = false, stays = false): void 
   who = [...who];
   if (!painted) wearFriends(() => { if (!painted) { painted = true; baked.clear(); warmRoof(who, pull, stays); } });
   if ([...who].some((n) => !(n in ROOF_FRAMES))) { warmBaskets(); pic('cheek'); }
-  for (const n of ['canopy', 'bigLeaf', 'bigHole', 'dark', 'shutRoof', 'vine', 'tie', ...(pull ? ['earth'] : []), ...(stays ? ['stays', 'shade', 'deep'] : []), 'beam', 'bit', 'eyes', ...new Set([...who].filter((n) => n in ROOF_FRAMES)), ...(pull ? ['heronPull', 'turtlePull'] : [])] as RoofFrame[]) for (let i = 0; i < ROOF_FRAMES[n].n; i++) pic(n, i);
+  for (const n of ['canopy', 'bigLeaf', 'bigHole', 'dark', 'lip', 'shutRoof', 'vine', 'tie', ...(pull ? ['earth'] : []), ...(stays ? ['stays', 'shade', 'deep'] : []), 'beam', 'bit', 'eyes', ...new Set([...who].filter((n) => n in ROOF_FRAMES)), ...(pull ? ['heronPull', 'turtlePull'] : [])] as RoofFrame[]) for (let i = 0; i < ROOF_FRAMES[n].n; i++) pic(n, i);
 }
 export function paintRoof(name: RoofFrame, i: number, g: CanvasRenderingContext2D): void { PAINT[name](g, ROOF_FRAMES[name].w, ROOF_FRAMES[name].h, i); }
 
@@ -118,6 +119,17 @@ const PAINT: Record<RoofFrame, (g: G, w: number, h: number, i: number) => void> 
     for (let k = 0; k < 13; k++) {
       const x = ((k + 0.5) / 13) * w + (rnd() - 0.5) * 22, y = h - 186 + rnd() * 34, l = 96 + rnd() * 52, a = (k % 2 ? 0.85 : Math.PI - 0.85) + (rnd() - 0.5) * 0.7, c = cols[k % 5];
       for (const dx of [-w, 0, w]) leaf(g, x + dx, y, l, 50, a, c, '#2d5236', 2.6);
+    }
+    inHour(g, w, h);
+  },
+  lip(g, w, h) {
+    const cols = ['#15291d', '#1a3222', '#1f3b28', '#183021', '#234430'];
+    let r = 23; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647;
+    // (from the top down, each over the last: one in over the lower roof, one out past its end; the lowest hang)
+    for (let k = 0; k < 10; k++) {
+      const y = 34 + k * 23 + rnd() * 8;
+      leaf(g, w / 2 + 26 - rnd() * 14, y, 104 + rnd() * 30, 50, Math.PI - 0.45 - rnd() * 0.45, cols[(k * 2 + 1) % 5], '#2d5236', 2.6);
+      leaf(g, w / 2 - 30 + rnd() * 14, y + 8, 116 + rnd() * 30, 52, 0.4 + rnd() * 0.5, cols[(k * 3) % 5], '#2d5236', 2.6);
     }
     inHour(g, w, h);
   },
@@ -289,18 +301,8 @@ export function drawCanopy(ctx: G, a: number, b: number, y: number, up: number):
   if (dark) { const was = ctx.imageSmoothingEnabled; ctx.imageSmoothingEnabled = false; ctx.drawImage(dark, a, up, b - a, top - up + 1); ctx.imageSmoothingEnabled = was; }
   ctx.imageSmoothingQuality = q0;
 }
-/** how far to either side of the line between two roofs the one slopes into the other (px), `dy` how far apart they hang */
-export const roofSlope = (dy: number): number => (dy ? Math.min(ROOF_SLOPE, Math.max(90, Math.abs(dy) * 1.3)) : 0);
-export const ROOF_SLOPE = 160;
-/** the shut roof from (`a`, `ya`) down or up to (`b`, `yb`): the same leaves, the picture leaning; seen from `x0` to `x1` */
-export function drawCanopyLean(ctx: G, a: number, b: number, ya: number, yb: number, up: number, x0: number, x1: number): void {
-  const m = (yb - ya) / (b - a), from = Math.max(a - 2, x0), to = Math.min(b + 2, x1); // (2 px under the level ones at both ends: no light between)
-  if (to <= from) return;
-  ctx.save();
-  ctx.transform(1, m, 0, 1, 0, ya - m * a);
-  drawCanopy(ctx, from, to, 0, up - Math.max(ya, yb));
-  ctx.restore();
-}
+/** where two roofs of different heights meet, at `x`: leaves hanging over the step, `y` the lower one's underside, `dir` the side the higher one is on */
+export function drawLip(ctx: G, x: number, y: number, dir: 1 | -1): void { for (const up of [230, 0]) stampRoof(ctx, 'lip', 0, x, y + 44 - up, up ? (-dir as 1 | -1) : dir); } // (one over the other, as tall as the roof's own picture)
 /** the vine's end pulled tight, from his hold's foot to the mouth that has it */
 export function drawTail(ctx: G, x: number, y: number, tx: number, ty: number): void {
   const c = pic('vine'), f = ROOF_FRAMES.vine, len = Math.hypot(tx - x, ty - y);
