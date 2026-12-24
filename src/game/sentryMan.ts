@@ -30,6 +30,8 @@ export const SENTRY = {
   peer: 0.45,
   /** they lift their mosses to him who has left them, up to this high over them (px: the stairs of 7-5's end) */
   over: 300,
+  /** the first of them stands so near before the sill; a ledge over a hole is this much over their way at the most (px) */
+  sill: 20, ledge: 420,
   /** he stands on what is this near under or over his feet, a step no higher (px); an edge is this near his middle (px) */
   step: 14, edge: 10,
 } as const;
@@ -109,6 +111,8 @@ export class Sentries {
   ways?: readonly SentryWay[]; private readonly lastOut: number[] = [];
   /** cracked tiles in their way (heavyHall.ts): each bears one of them, not two. He waits for them: they have manners, and come one by one. He runs: they all run after him.
    *  `haste`: they are waited for at the door: no manners, and out of the sand at once */
+  /** he is through their last door: they walk on to here by themselves, wherever he is, and stand there side by side (px); and when all of them do, they say goodbye */
+  sill?: number;
   tiles?: ReadonlyArray<{ x0: number; x1: number; floor: number; gone: boolean }>; haste = false;
   get breath(): number { return breathNow(this.easy); }
   /** whom a knock from (x, y), facing `face`, is for, or -1 */
@@ -172,7 +176,7 @@ export class Sentries {
     const seen = this.seen[0], go = new Set<Man>(); for (const m of this.men) m.blocked = false;
     this.inWays(say);
     for (const side of [-1, 1] as const) {
-      const line = this.men.filter((m) => m.phase === 'awake' && m.row.comes && m.post === undefined && m.holds === undefined && Math.abs(m.y - seen.y) < 40 && (m.x < seen.x ? -1 : 1) === side).sort((a, b) => side * (a.x - b.x));
+      const line = this.sill !== undefined ? [] : this.men.filter((m) => m.phase === 'awake' && m.row.comes && m.post === undefined && m.holds === undefined && Math.abs(m.y - seen.y) < 40 && (m.x < seen.x ? -1 : 1) === side).sort((a, b) => side * (a.x - b.x));
       const room = piece ? (side < 0 ? seen.x - piece[0] : piece[1] - seen.x) - 13 : 0, gap = piece && room >= SENTRY.room[0] && room < SENTRY.room[1] ? room / 3 : SENTRY.gap;
       let edge = seen.x;
       for (const m of line) {
@@ -186,6 +190,7 @@ export class Sentries {
         edge = side < 0 ? Math.min(edge, m.x) : Math.max(edge, m.x);
       }
     }
+    if (this.sill !== undefined) this.toSill(dt, platforms, go, say);
     this.onPlate(dt, go, say);
     // (as one walks past a sleeper the foot of his spear touches him: a clean one it wakes, a breath later, like any knock; a dusty one shivers, once, and sleeps on)
     for (const m of go) this.men.forEach((q, k) => {
@@ -193,6 +198,15 @@ export class Sentries {
       q.by = m.x + m.face * 60; say(this.men.indexOf(m), 'taps'); if (q.dust) { q.phase = 'shivers'; q.t = 0; q.brushed = true; } else this.knock(k);
     });
     this.men.forEach((m, i) => { const g = go.has(m); if (g !== m.goes) { m.goes = g; say(i, g ? 'sets off' : 'stops'); } });
+  }
+  private toSill(dt: number, platforms: readonly Platform[], go: Set<Man>, say: (w: number, e: SentryEvent['what']) => void) {
+    const all = this.men.filter((m) => m.row.comes && m.phase !== 'asleep' && m.phase !== 'hears' && m.phase !== 'nods').sort((a, b) => b.x - a.x); let there = 0;
+    all.forEach((m, i) => {
+      if (m.phase !== 'awake' && m.phase !== 'moss') return; const place = this.sill! - SENTRY.sill - i * SENTRY.gap; if (Math.abs(m.x - place) < 1) { m.face = 1; there++; return; } if (m.phase !== 'awake' || m.post !== undefined || m.holds !== undefined) return;
+      const dir = place > m.x ? 1 : -1, to = this.byWay(m, this.tiles ? this.firm(m, place, dir, place) : place, dir, say), n = m.x + Math.sign(to - m.x) * Math.min(SENTRY.hurry * dt, Math.abs(to - m.x)); if ((m.phase as SentryPhase) !== 'awake' || n === m.x) return;
+      const f = floorAt(platforms, n, m.y); if (!f) return; m.face = dir; m.gone += Math.abs(n - m.x); m.x = n; m.y = f.y; this.on[this.men.indexOf(m)] = f; go.add(m);
+    });
+    if (all.length && there === all.length) for (const m of all) m.blocked = true;
   }
   /** where he is bound, with cracked tiles in his way (`dir`: the way he walks): he looks down at one before he steps on it, and never stands on one. Waited for, he does not step on one that is gone, that another is on, or
    *  that he would have to stop on, but stays before it; ran after, he just goes */
@@ -245,11 +259,11 @@ export class Sentries {
     m.way = undefined; m.phase = 'awake'; m.t = 0; m.x = x;
   }
   /**
-   * POKEY WAS PUT BACK at (x, y), after a fall: whoever he has woken, and who comes along, is awake still, and with him: inside their way when he stands before a hole they go round, else behind him, one
+   * POKEY WAS PUT BACK at (x, y), after a fall: whoever he has woken, and who comes along, is awake still, and with him: inside their way when he stands before a hole they go round (on its edge, or on a ledge over it), else behind him, one
    * behind the other, on sound floor, never on a tile (`tiles`). Who stays at a door he is through stays there (`keep`). Whoever sleeps sleeps on where he is, and what was given stays given
    */
   putBack(x: number, y: number, platforms: readonly Platform[], tiles: ReadonlyArray<{ x0: number; x1: number; floor: number }>, keep: (m: Man) => boolean) {
-    const E = 18, soft = (at: number) => tiles.some((c) => Math.abs(c.floor - y) < 12 && at > c.x0 - E && at < c.x1 + E), mouth = (at: number) => (this.ways ?? []).findIndex((w) => Math.abs(w.floor - y) < 12 && at > w.x0 && at < w.x1);
+    const E = 18, soft = (at: number) => tiles.some((c) => Math.abs(c.floor - y) < 12 && at > c.x0 - E && at < c.x1 + E), mouth = (at: number) => (this.ways ?? []).findIndex((w) => y < w.floor + 12 && w.floor - y < SENTRY.ledge && at > w.x0 && at < w.x1);
     const sound = (at: number) => !soft(at) && [-SENTRY.edge, 0, SENTRY.edge].every((d) => floorAt(platforms, at + d, y)), taken: number[] = [];
     this.seen.length = 0; this.stood = undefined; this.hisX = x; this.haste = false; this.went = { x0: NaN, at: -9 }; this.lastOut.length = 0;
     this.men.forEach((m, i) => {
