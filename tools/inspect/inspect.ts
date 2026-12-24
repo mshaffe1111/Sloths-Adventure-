@@ -175,7 +175,7 @@ function goalCheck(e: StageEntry, st: Stage, easy: Stage, samples: ReturnType<ty
   const near = (x: number, y: number) => samples.some((s) => Math.abs(s.x - x) < 80 && s.y - y > -60 && s.y - y < 260);
   let nearRoute = 0;
   if (type === 'harvest') nearRoute = st.collectibles.filter((c) => (c.type === 'flower' || c.type === 'leaf') && near(c.x, c.y)).length;
-  else if (type === 'rescue') nearRoute = st.collectibles.filter((c) => c.type === 'cage' && near(c.x, c.y)).length + (st.proto?.w5?.cocoons ?? []).filter((c) => near(c.x, c.y)).length;
+  else if (type === 'rescue') nearRoute = st.collectibles.filter((c) => c.type === 'cage' && near(c.x, c.y)).length;
   else if (type === 'relic_hunt') nearRoute = st.collectibles.filter((c) => c.type === 'relic' && near(c.x, c.y)).length;
   else if (type === 'purge' || type === 'gauntlet') nearRoute = st.enemies.filter((m) => near(m.x, m.y + 20)).length + (n.animals - st.enemies.length);
   const easyAvailable = pick(ne);
@@ -209,7 +209,7 @@ function sections(st: Stage, samples: ReturnType<typeof sampleRoute>, beats: Bea
 function goalTargets(type: string, st: Stage): Array<{ x: number; y: number }> {
   let pts: Array<{ x: number; y: number }> = [];
   if (type === 'harvest') pts = st.collectibles.filter((c) => c.type === 'flower' || c.type === 'leaf');
-  else if (type === 'rescue') pts = [...st.collectibles.filter((c) => c.type === 'cage'), ...(st.proto?.w5?.cocoons ?? [])];
+  else if (type === 'rescue') pts = st.collectibles.filter((c) => c.type === 'cage');
   else if (type === 'relic_hunt') pts = st.collectibles.filter((c) => c.type === 'relic');
   else if (type === 'purge' || type === 'gauntlet') {
     pts = st.enemies.filter((m) => m.type !== 'eagle').map((m) => ({ x: m.x, y: surfaceOf(m) - 20 }));

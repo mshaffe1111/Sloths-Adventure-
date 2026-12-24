@@ -1,0 +1,13 @@
+WHAT 5-8 COSTS: 12 plays, seeds 1-12, castBots' bots in the real engine, on the phone's touch layer
+
+== EASY ==
+1. STRAIGHT RUNS over 700 px (kid's cleanest play, seed 12, 251.9 s): 5, 43 s in all, 17% of the level
+   x 3661 -> 5808: 2138 px, 8.6 s; from jump over a drop to jump over a drop; in 2 of 12 plays
+   x 10666 -> 11500: 830 px, 3.3 s; from on a leaf or petal that goes to on a leaf or petal that goes; in 12 of 12 plays
+   x 15054 -> 15909 (y 1384 -> 1671): 874 px, 7.4 s; from jump over a drop to jump over a drop; in 12 of 12 plays
+   x 16562 -> 17335: 763 px, 3.2 s; from jump over a drop to jump over a drop; in 12 of 12 plays
+   x 23174 -> 27533 (y 908 -> 532): 4359 px, 20.7 s; from jump over a drop to the end; in 12 of 12 plays
+2. TRIES LOST a play (hearts + falls + put-backs + storeys climbed again), the median
+   kid       1 (0-1)  target 0 to 1: OK; got there 12/12, put past a spot in 8; where: x 13220-13248 100% (PUT PAST: the bot could not do it 8)
+3. THE CRUX (kid and adult): x 13220-13248, 8 tries in 12 plays (PUT PAST: the bot could not do it 8); 36% through the level; 11 s after the flag or the put-back
+4. THE LEAD'S BARS: RED Easy at most 35% straight, no run over 6 s

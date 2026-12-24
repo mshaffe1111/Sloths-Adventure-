@@ -87,25 +87,12 @@ export const FIRST_OF: Readonly<Record<string, string>> = {
   'w5.post': 'orchidPost',
   'w5.warmSteam': 'warmSteam',
   'w5.plant': 'orchidPlant',
-  'w5.cloth': 'cloth', 'w5.tug': 'tug', 'w5.pour': 'pour', 'w5.cup': 'cup', 'w5.rail': 'rail', // ENG-W5G
+  'w5.cloth': 'cloth', 'w5.tug': 'tug', 'w5.pour': 'pour', 'w5.cup': 'cup', 'w5.rail': 'rail', 'w5.duck': 'duckTea', // ENG-W5G
   // ── ENG-W5H ──
   'w5.moon': 'moonflower',
   'w5.room': 'room',
   // ── /ENG-W5H ──
-  'w5.chair': 'chair',
-  'w5.cake': 'cake',
-  'w5.ate': 'cake',
-  'w5.butler': 'butler',
-  'w5.pot': 'pot',
-  'w5.thread': 'thread',
-  'w5.orchid': 'orchid',
-  'w5.sway': 'orchid',
-  'w5.cocoon': 'cocoon',
-  'w5.silk': 'silk',
   'hint.5-4.chain': 'silk',
-  'w5.spider': 'spider',
-  'w5.hummed': 'hum',
-  'w5.steam': 'pot',
   // World 6 (gen2: its lines have no rows, so they are keyed by their words)
   'Poison frog. Stomp it, never touch it.': 'poisonFrog',
   "The water's watching. Duck into the roots!": 'waterWatch',

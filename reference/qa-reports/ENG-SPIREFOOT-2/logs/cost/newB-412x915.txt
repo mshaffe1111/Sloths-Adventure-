@@ -1,0 +1,27 @@
+from 500,2400: 218 frames to x 1721; p50 30.2 p95 41.4; turning 123 (p50 32.8); over 50 ms: 2 at {"1500":2}
+   first drawn at x 682 (32.2 ms): 96x96 96x96 96x96
+   first drawn at x 710 (33.9 ms): petal.webp
+   first drawn at x 821 (33.5 ms): 1024x1264
+   first drawn at x 885 (38.7 ms): snail.webp
+   first drawn at x 1419 (33.1 ms): 732x161 70x92
+   first drawn at x 1437 (35 ms): 168x606
+   first drawn at x 1465 (49.3 ms): 78x48
+   first drawn at x 1484 (40.3 ms): 128x32
+   first drawn at x 1493 (37.1 ms): 70x752 78x60
+   first drawn at x 1511 (44.7 ms): 196x60
+   first drawn at x 1530 (36.7 ms): 150x752 180x48
+from 2000,2130: 202 frames to x 3361; p50 32.6 p95 48.3; turning 112 (p50 38.6); over 50 ms: 10 at {"2000":4,"2250":5,"2500":1}
+   first drawn at x 2201 (47.6 ms): 128x128
+from 6700,1860: 198 frames to x 7991; p50 32.8 p95 51; turning 99 (p50 43.3); over 50 ms: 11 at {"7000":4,"7500":2,"7750":5}
+   first drawn at x 7205 (52.4 ms): 576x92
+   first drawn at x 7508 (46.7 ms): 1024x146
+from 11300,1860: 145 frames to x 12975; p50 42.4 p95 64.2; turning 116 (p50 46.1); over 50 ms: 47 at {"11250":12,"11500":10,"11750":3,"12000":10,"12250":8,"12500":3,"12750":1}
+   first drawn at x 12598 (50.4 ms): door-open.webp
+from 14150,1590: 197 frames to x 15301; p50 29.6 p95 58.9; turning 83 (p50 44.3); over 50 ms: 23 at {"14000":3,"14250":8,"14500":1,"15000":6,"15250":5}
+   first drawn at x 14177 (57.3 ms): 96x56
+from 18500,1590: 226 frames to x 19007; p50 19.2 p95 43.3; turning 45 (p50 38.9); over 50 ms: 2 at {"18500":2}
+from 22000,1320: 199 frames to x 23461; p50 35.5 p95 52.5; turning 106 (p50 42.3); over 50 ms: 18 at {"22000":1,"22250":8,"22500":1,"22750":1,"23000":2,"23250":5}
+   first drawn at x 22849 (38.1 ms): 220x116
+from 30200,1050: 219 frames to x 31070; p50 19.7 p95 46.2; turning 74 (p50 39.2); over 50 ms: 7 at {"30000":1,"30250":6}
+from 32900,780: 202 frames to x 34086; p50 20.3 p95 50.9; turning 90 (p50 43.5); over 50 ms: 13 at {"32750":1,"33250":6,"33500":3,"34000":3}
+ALL 4-9 412x915: turning frames 848, p50 41.3; 1806 frames, 133 over 50 ms (7.4%), 3 of them on a frame that draws a picture for the first time (17 such frames)

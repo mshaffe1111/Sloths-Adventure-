@@ -54,20 +54,19 @@ class ShowPiece implements StagePiece {
 
   step(_dt: number, host: PieceHost): void {
     const p = host.player;
-    let dot: ShowPiece['dot'] = null;
+    // (he may come to the next spot while she is still out from the last: she flies the new one, and `to` is that one's landing, for the view)
+    let dot: ShowPiece['dot'] = null, to: ShowSpot['to'] | null = null;
     for (let i = 0; i < this.spots.length; i++) {
       const s = this.spots[i];
       if (Number.isNaN(this.at[i]) && Math.abs(p.x - s.x) <= SHOW.near && Math.abs(p.y - s.floor) <= SHOW.feet) this.at[i] = host.t;
-      dot = showAt(s, p.x, p.y - SHOW.head, host.t - this.at[i]) ?? dot;
+      const d = showAt(s, p.x, p.y - SHOW.head, host.t - this.at[i]);
+      if (d) { dot = d; to = s.to; }
     }
     this.dot = dot;
     if (dot) this.trail = [{ x: dot.x, y: dot.y }, ...this.trail].slice(0, 5);
     // (the view takes in him and her landing while she is out: upright, a landing 430 px ahead was off the screen and her flight showed
     //  nothing, ENG-42A's stills. The engine eases wider as far as a readable Pokey allows, and back once she is home)
-    if (dot) {
-      const s = this.spots.find((q, i) => !Number.isNaN(this.at[i]) && host.t - this.at[i] < SHOW.out + SHOW.hover + SHOW.back);
-      if (s) host.frame({ x0: Math.min(p.x, s.to.x) - SHOW.room, x1: Math.max(p.x, s.to.x) + SHOW.room, y0: Math.min(p.y, s.to.floor) - SHOW.head - SHOW.room, y1: Math.max(p.y, s.to.floor) + 10 });
-    }
+    if (to) host.frame({ x0: Math.min(p.x, to.x) - SHOW.room, x1: Math.max(p.x, to.x) + SHOW.room, y0: Math.min(p.y, to.floor) - SHOW.head - SHOW.room, y1: Math.max(p.y, to.floor) + 10 });
     else this.trail = [];
   }
 

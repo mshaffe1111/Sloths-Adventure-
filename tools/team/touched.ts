@@ -1,7 +1,7 @@
 /**
  * The test files a branch's change can reach (ENG-36R, the lead 12-11: a member's "touched" run missed stagePlanGoals.test.ts, which
  * imports worldsData.ts, because its list was hand-picked). Prints every test file that DIRECTLY imports a source file changed between
- * <base> and HEAD, plus every test file the change itself touched, one per line (sorted), then the count.
+ * <base> and HEAD, or READS one as text and names it (touchedReads.ts), plus every test file the change itself touched, one per line (sorted), then the count.
  *   npx tsx tools/team/touched.ts <base-hash>                     the list
  *   npx tsx --test --test-concurrency=3 $(npx tsx tools/team/touched.ts <base> | grep -v '^#')   run them
  * Direct imports only: a test that reaches a changed file through another module is not listed (the release's full suite runs those).
@@ -9,6 +9,7 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { readsAsText, readsFolder, runsTool } from './touchedReads.ts';
 
 const base = process.argv[2];
 if (!base) { console.error('usage: npx tsx tools/team/touched.ts <base-hash> [head]'); process.exit(2); }
@@ -35,6 +36,12 @@ function imports(file: string): string[] {
 
 const hit = new Set<string>(changed.filter(isTest).filter((f) => fs.existsSync(path.join(root, f))));
 for (const t of tests) if (imports(t).some((i) => sources.has(i))) hit.add(t);
+const files = changed.filter((f) => !isTest(f)), byText: string[] = [], folders: string[] = [];
+for (const t of tests) if (!hit.has(t)) {
+  const text = fs.readFileSync(path.join(root, t), 'utf8');
+  if (readsAsText(text, files).length) { hit.add(t); byText.push(t); } else if (readsFolder(text) || runsTool(text) || imports(t).some((i) => i.startsWith('tools/') && ['.ts', '.mjs', '.mts', '.js'].some((x) => fs.existsSync(path.join(root, i + x)) && readsFolder(fs.readFileSync(path.join(root, i + x), 'utf8'))))) folders.push(t);
+}
 console.log(`# touched.ts ${base}..${head}: ${sources.size} changed source files (${[...sources].map((s) => path.posix.basename(s)).join(', ')})`);
 for (const t of [...hit].sort()) console.log(t);
-console.log(`# ${hit.size} test files`);
+console.log(`# ${hit.size} test files, ${byText.length} of them only because they read a changed file as text`);
+if (folders.length) console.log(`# not listed, they read a whole folder or run a tool that may (run them by hand before a join): ${folders.join(' ')}`);

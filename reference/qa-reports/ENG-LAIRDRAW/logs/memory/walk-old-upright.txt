@@ -1,0 +1,3 @@
+5-4 upright cpu 1: 2009 frames, view 440; frame ms median 17.1, 95% 44.4, worst 162.3; frames that make a fit 4: x16637 56.1, x17176 44.2, x13037 19.2, x13030 51
+  leg 0 x 9000 t 27.43 k 0: held [w5 w5dusk1] light w5>w5dusk1
+errors 0 

@@ -1,0 +1,54 @@
+drawcheck at cb125f98e74a16d253bf1d7c0f7034a23a9c73fa
+draw check: 5-70, 5-71, 5-72, 5-73, 5-74 at q0, upright and sideways, 4 spots each
+[land 17:41:11] 5-70 land 44s 4 spots, 32 counted frames, 97 sites 
+[port 17:41:11] 5-70 port 44s 4 spots, 32 counted frames, 96 sites 
+[land 17:41:54] 5-71 land 42s 4 spots, 33 counted frames, 95 sites 
+[port 17:41:55] 5-71 port 43s 4 spots, 32 counted frames, 86 sites 
+[land 17:42:35] 5-72 land 42s 4 spots, 34 counted frames, 96 sites 
+[port 17:42:37] 5-72 port 43s 4 spots, 32 counted frames, 93 sites 
+[land 17:43:19] 5-73 land 44s 4 spots, 32 counted frames, 107 sites 
+[port 17:43:21] 5-73 port 44s 4 spots, 34 counted frames, 106 sites 
+[land 17:44:02] 5-74 land 43s 4 spots, 32 counted frames, 97 sites 
+[port 17:44:04] 5-74 port 43s 4 spots, 33 counted frames, 86 sites 
+
+✓ 5-70 port
+  note shrunkOver2_5x 1.63 at spot 1 (x 1226) (reported; fails over 32)
+      src/game/sheetBake.ts:125 (drawSheet) 0.50/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+      src/game/w5Art.ts:62 (drawW5) 0.16/frame  | ctx.drawImage(img!, f.x, f.y, f.w, f.h, -w / 2, -h, w, h);
+✓ 5-71 port
+✓ 5-72 port
+✓ 5-73 port
+  note shrunkOver2_5x 1.67 at spot 1 (x 1420) (reported; fails over 32)
+      src/game/sheetBake.ts:125 (drawSheet) 0.50/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+      src/game/w5Art.ts:62 (drawW5) 0.32/frame  | ctx.drawImage(img!, f.x, f.y, f.w, f.h, -w / 2, -h, w, h);
+✓ 5-74 port
+✓ 5-70 land
+  note shrunkOver2_5x 5.00 at spot 0 (x 500) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.50/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.00/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/sheetBake.ts:125 (drawSheet) 0.81/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+      src/game/w5Art.ts:62 (drawW5) 0.75/frame  | ctx.drawImage(img!, f.x, f.y, f.w, f.h, -w / 2, -h, w, h);
+✓ 5-71 land
+  note shrunkOver2_5x 4.00 at spot 2 (x 2200) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 2.24/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.00/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+✓ 5-72 land
+  note shrunkOver2_5x 4.88 at spot 2 (x 2330) (reported; fails over 32)
+      src/game/sheetBake.ts:125 (drawSheet) 1.12/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+      src/game/w5Art.ts:62 (drawW5) 0.97/frame  | ctx.drawImage(img!, f.x, f.y, f.w, f.h, -w / 2, -h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.50/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.26/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+✓ 5-73 land
+  note shrunkOver2_5x 6.00 at spot 1 (x 1420) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 2.25/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.75/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/w5Art.ts:62 (drawW5) 0.75/frame  | ctx.drawImage(img!, f.x, f.y, f.w, f.h, -w / 2, -h, w, h);
+      src/game/sheetBake.ts:125 (drawSheet) 0.75/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+✓ 5-74 land
+  note shrunkOver2_5x 1.00 at spot 0 (x 450) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.00/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+
+played 10 of 10 asked (scenario x orientation)
+
+PASS (242 s; raw results in /tmp/drawcheck-G3bMlc)
+EXIT 0

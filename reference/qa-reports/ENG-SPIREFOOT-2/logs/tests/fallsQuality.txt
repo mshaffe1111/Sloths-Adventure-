@@ -1,0 +1,17 @@
+TAP version 13
+# Subtest: a fall's bodies are drawn with smoothing 'low', and the context's own quality is given back
+ok 1 - a fall's bodies are drawn with smoothing 'low', and the context's own quality is given back
+  ---
+  duration_ms: 35.346272
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 490.330126
+EXIT 0

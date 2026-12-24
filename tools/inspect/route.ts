@@ -8,7 +8,14 @@
  * Times are for a brisk player who holds run: Pokey's top run speed (PHYS.maxRun), climbs at the engine's 220 px/s, swings at about
  * 430 px/s, shimmies at ROPE_SPEED, with stageTime.ts's overheads scaled to its quick player.
  */
+import { mudDug } from '../../src/game/softMud.ts'; // (ENG-W6MUD)
 import { NET, netJoins } from '../../src/game/net.ts';
+import { swimView } from '../../src/game/openWater.ts'; // (ENG-SWIM)
+import { clawChains, clawLinks } from '../../src/game/clawReach.ts'; // (ENG-W6CLAW)
+import { neighbourView } from '../../src/game/neighbours.ts'; // (ENG-W6HERD)
+import { driftView } from '../../src/game/basketRow.ts'; // (ENG-W6BASKET)
+import { hallView } from '../../src/game/hallView.ts';
+import { chairView } from '../../src/game/chairWall.ts'; // (ENG-W6LIGHTS)
 import { validateAsJudged, jumpOK, lianaCaught, lineLinks, type CheckGraph } from '../../src/game/levelCheck.ts';
 import { missionOf, skillHeldAt } from '../../src/game/skills.ts';
 import { lesserArcs } from '../../src/game/gen2/reach.ts';
@@ -26,6 +33,7 @@ import { logCatches, lianaDrops, lockedLianas } from '../../src/game/gen2/riverL
 import { difficulty } from '../../src/game/difficulty.ts';
 import { bucketPeriod, turnTime } from '../../src/game/wheel.ts';
 import { stageWheels } from '../../src/game/gen2/wheelLay.ts';
+import { carriedOver, leapable, tallBetween } from './leap.ts'; // (ENG-W5H)
 import type { Stage } from './stages.ts';
 import { towerCorners } from './towerRoute.ts';
 
@@ -80,7 +88,7 @@ interface Node {
 }
 interface Edge {
   to: string;
-  kind: 'graph' | 'liana' | 'rope' | 'presumed' | 'wheel' | 'net';
+  kind: 'graph' | 'liana' | 'rope' | 'presumed' | 'wheel' | 'net' | 'leap';
 }
 
 const ext = (p: Platform): [number, number] =>
@@ -262,7 +270,11 @@ const FALLS = new WeakMap<Stage, Map<Platform, Lands>>();
  * (tools/difficulty/score.ts); the seed lists' quiet line, the worlds' quiet and diversity tests and the bots keep the route without it
  * until they move onto it together with Worlds 5-7's findings (the lead's 11:30 AM ET ruling, S1; REPORT.md lists the four findings).
  */
-export function findRoute(stage: Stage, targets: Array<{ x: number; y: number }> = [], opts: { steps?: boolean; spurs?: boolean } = {}): Route {
+export function findRoute(stage: Stage, targets: Array<{ x: number; y: number }> = [], opts: { steps?: boolean; spurs?: boolean; /** (ENG-W5H) the full leap is a way on where there is no other, never a guess: leap.ts leapable */ leaps?: boolean } = {}): Route {
+  stage = swimView(neighbourView(driftView(stage))); // (ENG-W6BASKET: over the raft's whole way; ENG-SWIM: over clear water the way lies at its top, openWater.ts; ENG-W6HERD: and over the neighbours' backs)
+  stage = chairView(stage as never) as never; // (ENG-W6LIGHTS: the chairs of a wall, out, chairWall.ts)
+  stage = mudDug(stage); // (ENG-W6MUD: soft mud is a way through, softMud.ts)
+  stage = hallView(stage); // (the golem's halls, hallView.ts)
   let graph: CheckGraph | null = null;
   // (the check as the game judges the stage: 1-1..1-3 on their flown arcs, levelCheck.ts validateAsJudged. validateStage alone read 1-1's
   // 253-256 px double test gaps as past reach, so its Normal route needed a presumed hop on every layout: S1, 11-13)
@@ -400,6 +412,8 @@ export function findRoute(stage: Stage, targets: Array<{ x: number; y: number }>
     if (jetty && street) { addEdge(keyOf(jetty), keyOf(street), 'wheel'); added++; }
   }
   // soldiers' lines over the white (4-4, ENG-44A): two ledges joined by a chain of lines and hanging lines (lineChains) are a rope's
+  // (ENG-W6CLAW: ledges joined by the undersides of marked roots, rolled to, caught, let go of)
+  if (stage.clawRoots?.length) for (const [a, b] of clawChains(clawLinks(stage.clawRoots, plats, skillHeldAt('glide', missionOf(stage.config.id))))) { const A = plats.find((q) => q.id === a), B = plats.find((q) => q.id === b); if (A && B) { addEdge(keyOf(A), keyOf(B), 'rope'); added++; } }
   for (const [a, b] of lineChains(stage, walkable)) { addEdge(keyOf(a), keyOf(b), 'rope'); added++; }
   // shimmy ropes: the two ledges they join (generously: the check asks for an exact fit, and only once every player has the skill)
   for (const r of stage.ropes ?? []) {
@@ -469,6 +483,17 @@ export function findRoute(stage: Stage, targets: Array<{ x: number; y: number }>
       }
     }
   };
+  // (ENG-W5H: before any guess, the full leap: a gap no jump and no second jump crosses, the leaf does, with nothing tall standing in it)
+  let leapsAdded = !opts.leaps;
+  const addLeaps = () => {
+    leapsAdded = true;
+    for (const a of walkable) for (const b of walkable) {
+      const [ax0, ax1] = ext(a), [bx0, bx1] = ext(b), gap = Math.max(bx0 - ax1, ax0 - bx1);
+      if (a === b || gap < 200 || !leapable(gap, a.y - b.y) || jumpOK(a, b, true).ok) continue;
+      const right = bx0 >= ax1, from = { x: right ? ax1 : ax0, y: a.y }, to = { x: right ? bx0 : bx1, y: b.y };
+      if (!carriedOver(stage, from, to) && !tallBetween(plats.filter((c) => c !== a && c !== b), from, to)) addEdge(keyOf(a), keyOf(b), 'leap');
+    }
+  };
   const segs: Seg[] = [];
   let cur = s;
   let at: At = { x: stage.spawnX, y: start.y };
@@ -477,6 +502,7 @@ export function findRoute(stage: Stage, targets: Array<{ x: number; y: number }>
   for (let i = 0; i < stops.length; i++) {
     const stop = stops[i];
     let leg = dijkstra(nodes, edges, cur, at, stop.key, stop.x, stage, presumedAdded);
+    if (!leg && !leapsAdded) { addLeaps(); leg = dijkstra(nodes, edges, cur, at, stop.key, stop.x, stage, presumedAdded); }
     // (a corner of the laid way he cannot come to is passed by, never presumed: the way goes on from where he is)
     if (!leg && !stop.laid) {
       addPresumed();
@@ -700,6 +726,8 @@ function move(stage: Stage, a: Node, b: Node, kind: Edge['kind'], at: At): Step 
     const byRope = gap > 60 && !!overRope;
     if (kind === 'wheel') k = 'wheel';
     else if (kind === 'presumed') { k = 'presumed'; penalty = 4; }
+    // (ENG-W5H: the full leap, dearer than any stairs round it, so it is the way only where nothing easier is)
+    else if (kind === 'leap') { k = 'glide'; penalty = 20; }
     else if (kind === 'rope' || byRope) k = 'rope';
     else if (A.type === 'bouncy') k = 'bounce';
     else if (A.type === 'drift' || B.type === 'drift' || A.type === 'moving' || B.type === 'moving') k = A.lift || B.lift ? 'lift' : 'timedHop';

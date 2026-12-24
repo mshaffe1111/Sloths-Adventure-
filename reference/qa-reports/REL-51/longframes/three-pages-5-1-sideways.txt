@@ -1,0 +1,10 @@
+sideways m2 5-1 x1: middle 28.3 p95 44.1 worst 113.4 | over 60: x1355 113.4; x1754 93.9; x4680 69.5; x15054 94.8; x15168 88.5; x15187 60.2; x15396 85.8; x15406 66.9; x15510 81.5; x15520 72.6; x15529 69.8; x15558 75.6; x15567 60.6; x15624 75.8; x16080 68.5; x16
+sideways 5-1: pictures unpacked on the main thread inside a frame: 8, 363 ms in all; off it or between frames: 1
+   f106 x 1355 frame 113.4 ms: 78.9 ms 2048x1710 | no picture came back in it
+   f148 x 1754 frame 93.9 ms: 62.5 ms 2048x1782 | props-atlas.webp 2048x1782, never drawn before in the walk
+   f525 x 5336 frame 51.4 ms: 27.5 ms 2048x498 | no picture came back in it
+   f1663 x 16147 frame 63.8 ms: 23.6 ms 1024x1003 | no picture came back in it
+   f2021 x 19548 frame 99.1 ms: 62.8 ms 2048x1782 | no picture came back in it
+   f2302 x 22217 frame 33.2 ms: 6.1 ms 1024x269 | no picture came back in it
+   f2533 x 24412 frame 64.4 ms: 27.2 ms 2048x498 | no picture came back in it
+   f3297 x 31670 frame 109.2 ms: 74.6 ms 2048x2003 | boss-fx.webp 2048x2003, never drawn before in the walk

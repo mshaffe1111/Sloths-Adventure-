@@ -15,7 +15,7 @@
  *   4 THE STUMP AND THE   two roads: three boughs from the lip on, or the hollow where a sparkling stump gives its petal only while he stands still FACING
  *     CHAIR               the chair that is after him
  *   5 THE DINING ROOM     upstairs, by a vine: tabletops and wooden backs at three heights, a seat waiting in every gap, and from here on real
- *                         drops between them. THE BRAVE WAY: up off the backs by two small boughs to the last tabletop, where Pell's note is
+ *                         drops between them. THE BRAVE WAY: up off the backs by two small boughs to the last tabletop: a whole heart, and petals round it
  *   5d                    red light, green light again, on boughs over the drop; the second pair can carry him back to where they started
  *   6 THE CUSHION         over the water, and one waiting politely on the far bank
  *   7 BRING A CHAIR       a ledge too high to jump and one chair. Petals hang where its wooden back will stand and climb on from there: a
@@ -24,7 +24,8 @@
  *   7b                    the long way down, over the drop, with two more after him
  *   8 THE FULL ASK        the tables again with wider gaps; a cushion onto an island with a chair on it, a cushion off it
  *   8c THE CRUX           its flag; a bough, one that crumbles, an island over the drop; bring a chair, with one up on the ledge that comes to
- *                         the edge the moment he looks back; and straight on (8d) off the ledge onto boughs, with them after him
+ *                         the edge the moment he looks back; and straight on (8d) off the ledge onto a bough with two of them after
+ *                         him, and up from there by a small one: two jumps each, where a leaf is no help
  *   9 THE CURTAIN CALL    four chairs beside the path bow one after another as he goes by (the second rest); the last chair of all holds out a card
  *
  * Every piece is ENG-W5A/B/C's, FROZEN (w5Chairs.ts, w5Kit.ts; the rows' faults functions throw on a bad placement). A bough over a road
@@ -89,7 +90,7 @@ const overBacks = (x: number, floor: number, ...tiers: DiningTier[]): Row[] => t
 
 /** what the tests and the stills read: every place, by name */
 export interface Marks52 {
-  stump: { x0: number; x1: number; y: number }; table: Pt; note: Pt; find: Pt; exit: Pt; napkin: number;
+  stump: { x0: number; x1: number; y: number }; table: Pt; /** the brave way's prize, on the last tabletop */ prize: Pt; find: Pt; exit: Pt; napkin: number;
   ponds: Array<{ x0: number; x1: number; y: number }>; brave: Array<{ x0: number; x1: number; y: number }>; ledges: Array<{ x: number; y: number; top: number }>;
   /** the two-road places: the boughs' span, their heights and the road's under them */
   forks: Array<{ name: string; x0: number; x1: number; tops: number[]; low: number }>;
@@ -97,6 +98,8 @@ export interface Marks52 {
   queue: Pt;
   /** the crux's flag: from here on the lamps are lit */
   lamps: number;
+  /** the crux's climb (Normal): the small bough, and the long one over it */
+  climb: Array<{ x0: number; x1: number; y: number }>;
   /** the first gap that wants two jumps: its edges, the tabletop's height he leaves by, and the soft bed's floor under it */
   two: { x0: number; x1: number; y: number; bed: number };
   /** beat 3's dead end: the bough back over the three chairs, and the step he sees it from */
@@ -106,7 +109,7 @@ export interface Marks52 {
 export function build52(s: Setting): { layout: DirectLayout; marks: Marks52 } {
   const easy = s === 'easy';
   const beats: Beat[] = [];
-  const m = { ponds: [], ledges: [], forks: [] } as unknown as Marks52;
+  const m = { ponds: [], ledges: [], forks: [], climb: [] } as unknown as Marks52;
   let x = 0;
   const f = (at: number, floor: number) => ({ x: at, floor });
   /** a stretch of the level, `len` long: its floors and things at offsets from its start */
@@ -202,27 +205,28 @@ export function build52(s: Setting): { layout: DirectLayout; marks: Marks52 } {
 
   // 5 THE DINING ROOM: tables and wooden backs, a seat waiting in every gap between two backs. Off its second table the first gap that wants two
   // jumps (Dot says so on the way to it), a soft bed under it, one hop deep; then the next backs and the first real drop
-  beat('5 the dining room', 1630, (at) => {
+  beat('5 the dining room', 1655, (at) => {
     const y = 420, far = at(1110), chain = [...backs(at(500), y, 1, 2), table(at(690), 190, y, 1), ...backs(at(1195), y, 2, 3, 1)], end = at(1195) + 2 * NEXT + DINING.backW / 2;
     m.two = { x0: at(880), x1: far, y: y - DINING.tops[0], bed: 530 };
     return {
-      floors: [ground(at(0), at(880), y), ground(at(880), far, m.two.bed), easy ? ground(far, at(1540), y) : ground(far, end, y), ...hard(ground(end + 95, at(1540), y)), ground(at(1540), at(1630), 360)],
+      floors: [ground(at(0), at(880), y), ground(at(880), far, m.two.bed), easy ? ground(far, at(1565), y) : ground(far, end, y), ...hard(ground(end + 95, at(1565), y)), ground(at(1565), at(1655), 360)],
       softBeds: [{ kind: 'mossBed', x: at(995), floor: m.two.bed, take: 'A' }], says: [{ x: at(690), text: LINES_52.two, teach: true, passX: far + 16 }],
       dining: [table(at(140), 250, y, 1), ...chain],
       petals: [petal(at(265), y - 56), ...overBacks(at(500), y, 1, 2), petal(at(935), y - 56, 120), petal(at(1020), y - 56, 150), ...overBacks(at(1195), y, 2, 3, 1)],
     };
   });
-  // 5b UP THE BACKS, and THE BRAVE WAY over them: two small boughs up in the air to the last tabletop, where Pell's note is
+  // 5b UP THE BACKS, and THE BRAVE WAY over them: two small boughs up in the air to the last tabletop: a whole heart just before the boughs that
+  // cost him one, and petals round it (Pell's note is 5-7's)
   beat('5b up the backs', 1490, (at) => {
     const y = 360, high = 106, top = high - DINING.tops[0];
     const row = [...backs(at(310), y, 1, 2, 3), table(at(595), 180, y, 2)], middle = [...backs(at(868), y, 2, 1), table(at(1015), 145, y, 2)], last = table(at(1235), 190, y, 1);
     const floors = easy ? [ground(at(0), at(1490), y)] : [ground(at(0), at(200), y), bough(at(200), at(775), y), bough(at(853), at(1425), y)];
-    m.note = { x: at(1300), y: top };
+    m.prize = { x: at(1300), y: top };
     m.brave = [{ x0: at(805), x1: at(885), y: 112 }, { x0: at(1015), x1: at(1085), y: 100 }];
     return {
       floors: [...floors, ...m.brave.map((q) => bough(q.x0, q.x1, q.y)), bough(at(1210), at(1370), high)], flags: [f(at(80), y)],
-      dining: [...row, ...middle, last, table(at(1210), 160, high, 1)], finds: [{ x: m.note.x, floor: top, id: 'w5_note' }],
-      petals: [...overBacks(at(310), y, 1, 2, 3), petal(at(845), 112, 60), petal(at(1050), 100, 60), petal(at(1080), y - 84, 60)],
+      dining: [...row, ...middle, last, table(at(1210), 160, high, 1)], hearts: [f(m.prize.x, top)],
+      petals: [...overBacks(at(310), y, 1, 2, 3), petal(at(845), 112, 60), petal(at(1050), 100, 60), petal(at(1226), top), petal(at(1300), top, 100), petal(at(1080), y - 84, 60)],
     };
   });
   beat('5c the back stairs', 620, (at) => ({
@@ -285,16 +289,16 @@ export function build52(s: Setting): { layout: DirectLayout; marks: Marks52 } {
   }));
 
   // 8 THE FULL ASK: the tables over the drop; a cushion onto an island with a chair on it, and a cushion off it; and bring a chair once more
-  beat('8 the full ask: the tables', 1215, (at) => {
+  beat('8 the full ask: the tables', 1240, (at) => {
     const y = 740, I = islands(y, at(250), at(1050), [[table(at(302), 213, y, 1)], [...backs(at(610), y, 2, 3, 2), table(at(900), 150, y, 2)] as ReturnType<typeof backs>]);
     m.rules = at(20);
     return {
-      floors: [ground(at(0), at(250), y), ...I.floors!, ...pit(at(1050), at(1165), 700), ground(at(1165), at(1215), y - 86)], flags: [f(at(110), y)], says: [{ x: m.rules, text: LINES_52.rules, story: 'Dot' }], dining: I.dining,
+      floors: [ground(at(0), at(250), y), ...I.floors!, ...pit(at(1050), at(1165), 700), ground(at(1165), at(1240), y - 86)], flags: [f(at(110), y)], says: [{ x: m.rules, text: LINES_52.rules, story: 'Dot' }], dining: I.dining,
       petals: [petal(at(420), y - 56), ...overBacks(at(610), y, 2, 3, 2), petal(at(975), y - 84), petal(at(1105), y - 84, 90)],
     };
   });
   beat('8b the bank', 275, (at) => ({ floors: [ground(at(0), at(70), 654), ground(at(70), at(275), 760)], flags: [f(at(150), 760)], petals: [petal(at(235), 760)] }));
-  pond('8b the cushion out', easy ? 340 : 365, 760);
+  pond('8b the cushion out', easy ? 340 : 342, 760);
   beat('8b the island', 560, (at) => ({
     floors: [ground(at(0), at(560), 760)], flags: [f(at(55), 760)], chairs: [{ x0: at(120), x1: at(430), floor: 760, at: [at(290)], lane: 'left', id: 'island' }],
     petals: [petal(at(290), 760, 150)],
@@ -313,14 +317,27 @@ export function build52(s: Setting): { layout: DirectLayout; marks: Marks52 } {
       petals: [petal(at(55), 830), petal(at(468), y), petal(at(686), y), petal(at(1130), y, 150), ...L.stair.slice(0, 2), petal(at(1655), top)],
     };
   });
-  // 8d and straight on, out over the drop: a hop onto their boughs, and two of them between him and the way off
-  beat('8d and out over the drop', 1435, (at) => {
+  // 8d and straight on, out over the drop: a hop onto their boughs, two of them coming after him; and there (Normal) the way goes UP, by one
+  // small bough to the last long one, each a clear second jump over the one before: a leaf only goes down, so here it is the jumps and the
+  // landing that count, with the chairs at his back; then two easy steps down. (The ledge's flag stands just before it)
+  const RISE = 114, ISLE = 92, HOPS = [120, 120], CLIMB = 720 + HOPS[0] + ISLE + HOPS[1];
+  beat('8d and out over the drop', easy ? 1435 : CLIMB + 455 + 180, (at) => {
     const y = easy ? 730 : 680;
-    return {
+    const first = { x0: at(225), x1: at(610), floor: y, at: [at(330), ...hard(at(480))], lane: 'left' as const, carry: true as const, id: 'edge' };
+    if (easy) return {
       floors: [...pit(at(0), at(115), y), over(at(115), at(720), y), ...pit(at(720), at(852), y), over(at(852), at(1305), y), ...pit(at(1305), at(1435), y)],
-      chairs: [{ x0: at(225), x1: at(610), floor: y, at: [at(330), ...hard(at(480))], lane: 'left', carry: true, id: 'edge' }, { x0: at(962), x1: at(1195), floor: y, at: [at(1060)], lane: 'right', id: 'edge2' }],
+      chairs: [first, { x0: at(962), x1: at(1195), floor: y, at: [at(1060)], lane: 'right', id: 'edge2' }],
       lights: [lamp(at(170), y), lamp(at(680), y), lamp(at(905), y), lamp(at(1262), y)],
       petals: [petal(at(55), y, 120), petal(at(330), y, 150), petal(at(780), y, 125), petal(at(1060), y, 150), petal(at(1360), y, 120)],
+    };
+    const top = CLIMB, up = y - 2 * RISE, down = top + 455;
+    m.climb = [{ x0: at(720 + HOPS[0]), x1: at(720 + HOPS[0] + ISLE), y: y - RISE }, { x0: at(top), x1: at(down), y: up }];
+    const [isle] = m.climb;
+    return {
+      floors: [bough(at(115), at(720), y), bough(isle.x0, isle.x1, isle.y), bough(at(top), at(down - 140), up), ground(at(down - 140), at(down), up), ground(at(down), at(down + 90), up + 110), ground(at(down + 90), at(down + 180), up + 215)],
+      chairs: [first, { x0: at(top + 110), x1: at(top + 345), floor: up, at: [at(top + 210)], lane: 'right', id: 'edge2' }],
+      lights: [lamp(at(170), y), lamp(at(680), y), lamp(at(top + 55), up), lamp(at(down + 62), up + 110)],
+      petals: [petal(at(55), y, 120), petal(at(330), y, 150), petal((isle.x0 + isle.x1) / 2, isle.y), petal(at(top + 110), up), petal(at(top + 210), up, 150)],
     };
   });
 

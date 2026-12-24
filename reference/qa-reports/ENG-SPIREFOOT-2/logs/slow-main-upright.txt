@@ -1,0 +1,17 @@
+from 500,2400: 236 frames to x 1721; p50 23.2 p95 34; turning 136 (p50 28.2); over 50 ms: 0 at {}
+   first drawn at x 701 (20.9 ms): 96x96 96x96 96x96 petal.webp
+   first drawn at x 821 (25.2 ms): 1024x1264
+   first drawn at x 903 (30.6 ms): snail.webp
+from 2000,2130: 222 frames to x 3361; p50 25.8 p95 41.9; turning 133 (p50 30.3); over 50 ms: 0 at {}
+   first drawn at x 2217 (42.3 ms): 128x128
+from 6700,1860: 225 frames to x 7991; p50 26.1 p95 38.4; turning 130 (p50 32.9); over 50 ms: 0 at {}
+from 11300,1860: 229 frames to x 12975; p50 27.7 p95 40; turning 173 (p50 28.8); over 50 ms: 0 at {}
+   first drawn at x 12634 (22.7 ms): door-open.webp
+from 14150,1590: 235 frames to x 15301; p50 24.5 p95 35.7; turning 123 (p50 30); over 50 ms: 0 at {}
+   first drawn at x 14166 (35.8 ms): 96x56
+from 18500,1590: 237 frames to x 19007; p50 16.6 p95 29.5; turning 57 (p50 27.1); over 50 ms: 1 at {"18500":1}
+from 22000,1320: 234 frames to x 23461; p50 25.3 p95 35; turning 148 (p50 29.1); over 50 ms: 0 at {}
+   first drawn at x 22870 (28.7 ms): 220x116
+from 30200,1050: 236 frames to x 31070; p50 16.4 p95 33.6; turning 95 (p50 26.6); over 50 ms: 0 at {}
+from 32900,780: 204 frames to x 34086; p50 27.9 p95 51.7; turning 94 (p50 40.2); over 50 ms: 20 at {"33000":1,"33250":4,"33500":8,"33750":6,"34000":1}
+ALL 412x915: 2058 frames, 21 over 50 ms (1.0%), 0 of them on a frame that draws a picture for the first time (7 such frames)

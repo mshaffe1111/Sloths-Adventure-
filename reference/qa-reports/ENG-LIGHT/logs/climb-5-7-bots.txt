@@ -1,0 +1,10 @@
+hook step [ 'kid', 'adult', 'child', 'middle', 'expert' ]
+kid normal end shrine pass true rescues 0 time 265 frames 8098 highest 5290 last light 2.00 most in a frame 0.0393 at height 2958 pair changes 3
+kid easy end shrine pass true rescues 0 time 146 frames 4526 highest 5303 last light 2.00 most in a frame 0.0083 at height 905 pair changes 1
+adult normal end time pass false rescues 0 time 1200 frames 36151 highest 1012 last light 0.41 most in a frame 0.0184 at height 380 pair changes 0
+adult easy end shrine pass true rescues 0 time 135 frames 4201 highest 5303 last light 2.00 most in a frame 0.0070 at height 1150 pair changes 1
+child normal end shrine pass true rescues 0 time 272 frames 8301 highest 5290 last light 2.00 most in a frame 0.0144 at height 380 pair changes 1
+child easy end shrine pass true rescues 0 time 192 frames 5911 highest 5303 last light 2.00 most in a frame 0.0080 at height 1148 pair changes 1
+middle normal end shrine pass true rescues 0 time 263 frames 8048 highest 5290 last light 2.00 most in a frame 0.0140 at height 382 pair changes 1
+middle easy end shrine pass true rescues 0 time 162 frames 4995 highest 5303 last light 2.00 most in a frame 0.0070 at height 1150 pair changes 1
+expert normal end shrine pass true rescues 0 time 173 frames 5335 highest 5290 last light 2.00 most in a frame 0.0135 at height 380 pair changes 1

@@ -119,3 +119,46 @@ test('only a WIDE view hands its vignette over: upright the vignette is at full 
     assert.equal(liftUnderVignette(0.5, vw / 2, vh / 2, vw, vh), 0.5);
   }
 });
+
+test('in a stage with an hour of its own the shade lies on the edges upright too: clear in the middle, where he stands; every other stage, and sideways, as ever', async () => {
+  // (inside out, it lay whole over the middle: World 6 upright was duller and darker than sideways, sky and trees: the lead, 12-23)
+  const { setSkyHour, SKY_HOURS } = await import('./skyHours.ts');
+  const side = vignetteAlpha(0, 0, 880, 400);
+  for (const h of Object.keys(SKY_HOURS)) {
+    setSkyHour(h);
+    for (const [vw, vh] of [[400, 880], [440, 952], [571, 1257]] as const) {
+      assert.equal(vignetteAlpha(vw / 2, vh / 2, vw, vh), 0, `${h} ${vw}x${vh}: the middle is clear`);
+      assert.equal(vignetteAlpha(0, vh / 2, vw, vh), 0, 'and out to both sides of it');
+      assert.ok(edgeVignette(vw, vh), `${h} ${vw}x${vh}: a dark there carries it, one full-screen picture and not two`);
+      assert.ok(liftUnderVignette(1, 0, 0, vw, vh) <= 1.29);
+      const top = vignetteAlpha(vw / 2, 0, vw, vh);
+      assert.ok(top > 0.1 && top < 0.2 && vignetteAlpha(0, 0, vw, vh) > top && vignetteAlpha(0, 0, vw, vh) < 0.3, `${h}: its top and foot a little, its corners most (${top.toFixed(2)})`);
+    }
+    assert.equal(vignetteAlpha(0, 0, 880, 400), side, 'sideways nothing moved');
+  }
+  // (and its clear middle is not stamped: what is left out has no shade in it anywhere, and is a good part of the view)
+  const { vignetteClear } = await import('./scenery.ts');
+  for (const [vw, vh, least] of [[400, 880, 0.4], [440, 952, 0.4], [1169, 540, 0.12]] as const) {
+    const bw = Math.round(vw / 8), bh = Math.round(vh / 8), two = vignetteClear(vw, vh, bw, bh)!;
+    assert.equal(two.length, 2);
+    let out = 0;
+    for (let x = 0; x < bw; x++) for (let y = 0; y < bh; y++) if (!two.some(([a, b, w, h]) => x >= a && x < a + w && y >= b && y < b + h)) { out++; for (const [dx, dy] of [[-1, -1], [2, -1], [-1, 2], [2, 2]]) assert.equal(vignetteAlpha(Math.max(0, Math.min(vw, ((x + dx) * vw) / bw)), Math.max(0, Math.min(vh, ((y + dy) * vh) / bh)), vw, vh), 0, `${vw}x${vh}: shade at ${x},${y} left out`); }
+    assert.ok(out / (bw * bh) >= least, `${vw}x${vh}: ${(out / (bw * bh)).toFixed(2)} of it left out`);
+  }
+  setSkyHour(null);
+  assert.equal(vignetteClear(400, 880, 50, 110), null, 'the shade inside out, every other stage upright: whole');
+  assert.equal(vignetteAlpha(200, 440, 400, 880), 0.3);
+  // (a stage drawn lean, World 7's new ones: the right way round as well, and its clear middle not stamped; sideways as ever)
+  const { setLean } = await import('./lean.ts'), was = vignetteAlpha(0, 0, 880, 400);
+  setLean(true);
+  assert.equal(vignetteAlpha(200, 440, 400, 880), 0, 'drawn lean: clear where he stands');
+  assert.ok(vignetteAlpha(0, 0, 400, 880) > 0.15 && vignetteClear(400, 880, 50, 110), 'its corners dark, its middle not drawn');
+  assert.equal(vignetteAlpha(0, 0, 880, 400), was, 'sideways nothing moved');
+  setLean(false);
+});
+
+test("World 7's levels are drawn lean, on both settings, each in its own place", async () => {
+  const { WORLD_7 } = await import('./direct/world7.ts'), { DIRECT_LEVELS } = await import('./direct/registry.ts');
+  assert.equal(WORLD_7.length, 10);
+  for (const l of WORLD_7) for (const q of DIRECT_LEVELS[l.id].layouts) assert.ok(q.normal.lean && q.easy.lean, l.id);
+});

@@ -1,0 +1,18 @@
+import { BossPlay } from './bossPlay.ts';
+import { BossBot, seeded, type Tactic } from './bossBot.ts';
+const near=(b:any)=>b.sim.e.enemies?.find?.((m:any)=>!m.dead&&m.hp>0);
+/** masher: stands at him and punches whatever happens. Never reads a wind-up */
+const mash: Tactic = (bot) => bot.sim.spot ? { kind: 'hit', spot: bot.sim.spot } : { kind: 'stand', x: bot.sim.boss.x + (bot.p.x < bot.sim.boss.x ? -120 : 120), ledge: null };
+/** reader: jumps waves and the low sweep, keeps out of the spear's reach, goes in when he is open */
+const read: Tactic = (bot) => { const b = bot.sim.boss, p = bot.p, bl = bot.belief, a = bot.sim.arena;
+  for (const h of bot.sim.e.hazards) { if (h.kind !== 'shock' || h.warn > 0) continue; const eta = Math.abs(p.x - h.x) / Math.max(1, Math.abs(h.vx)); if (Math.sign(p.x - h.x) === Math.sign(h.vx) && eta < 0.32 && eta > 0.05 && !bot.on) return { kind: 'hop', dbl: false }; }
+  if (bot.open ?? bot.sim.open) return { kind: 'hit', spot: bot.sim.spot! };
+  if ((bl.state === 'tell' || bl.state === 'act') && (bl.move === 'spearSweep')) return { kind: 'hop', dbl: true };
+  const side = p.x < b.x ? -1 : 1; let x = Math.max(a.left + 30, Math.min(a.right - 30, b.x + side * 500)); if (Math.abs(x - b.x) < 330) x = b.x - side * 500; return { kind: 'stand', x, ledge: null }; };
+const [mode, easy, seed] = process.argv.slice(2);
+Math.random = seeded(+seed * 7919);
+const sim = new BossPlay('6-10', easy === '1', { w: 390, h: 844 }); sim.skipEntrance();
+const r: any = new BossBot(sim, mode === 'mash' ? mash : read, { rnd: seeded(+seed) }).play(240);
+const by: any = {}; for (const h of (sim.e as any).bossHurtLog ?? []) by[h.move ?? h.by] = (by[h.move ?? h.by] ?? 0) + 1;
+const opens = sim.openings.length; const tells: any = {}; for (const t of sim.tells) tells[t.move] = (tells[t.move] ?? 0) + 1;
+console.log(mode, easy === '1' ? 'Easy' : 'Normal', seed, r.won ? 'WON' : 'lost', Math.round(r.seconds) + 's', 'boss', sim.boss.hp, 'hits taken', sim.hurt.length, JSON.stringify(by), 'openings', opens, JSON.stringify(tells), 'lives', (sim.e as any).lives, JSON.stringify(Object.keys(r)));

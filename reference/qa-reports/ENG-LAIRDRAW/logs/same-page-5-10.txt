@@ -1,0 +1,14 @@
+5-10 port entrance-0.88  780x1688 differ   63044 px, largest   9, over 8:     2; control 0
+5-10 port calm-0.5       780x1688 differ      11 px, largest   1, over 8:     0; control 0
+5-10 port turn-1         780x1688 differ      14 px, largest   1, over 8:     0; control 0
+5-10 port turn-2         780x1688 differ    2285 px, largest   1, over 8:     0; control 0
+5-10 port rage-0.5       780x1688 differ    2460 px, largest   2, over 8:     0; control 0
+5-10 port boss           780x1688 differ      38 px, largest   3, over 8:     0; control 0
+5-10 port stun           780x1688 differ      23 px, largest   2, over 8:     0; control 0
+5-10 land entrance-0.88  1688x780 differ  103750 px, largest   7, over 8:     0; control 0
+5-10 land calm-0.5       1688x780 differ      50 px, largest   3, over 8:     0; control 0
+5-10 land turn-1         1688x780 differ      70 px, largest   3, over 8:     0; control 0
+5-10 land turn-2         1688x780 differ   13319 px, largest   3, over 8:     0; control 0
+5-10 land rage-0.5       1688x780 differ   13589 px, largest   3, over 8:     0; control 0
+5-10 land boss           1688x780 differ      55 px, largest   2, over 8:     0; control 0
+5-10 land stun           1688x780 differ      33 px, largest   2, over 8:     0; control 0

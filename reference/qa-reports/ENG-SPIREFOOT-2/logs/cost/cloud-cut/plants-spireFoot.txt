@@ -1,0 +1,16 @@
+unplanted spireWays: green
+unplanted spireFoot: green
+unplanted spireMoves: green
+RED  the wall a px off its line: 2 of spireFoot | error: "440x952, the view's top at 60, x 152: a row is 1.0276555659644373 px off the wall's line"
+RED  rows laid that nobody sees: 1 of spireFoot | error: "440x952, the view's top at 60: 1724.9818261165588 px laid down a column for 1274 in view: rows nobody sees"
+RED  he stops and the wall jumps 1 px: 1 of spireFoot | error: |-
+RED  no stone behind the crown's foot: 1 of spireFoot | error: 'turn 0: 0 slices of stone, 22 of the crown'
+RED  the hidden backdrop painted all the same: 1 of spireFoot | error: `440x952 at 1.7727, the strips' foot at 40.0: 818 hidden rows are painted: [[0,952]] by [{"solid":46.01405318887126,"foot":233.87632425114234},{"solid":256.0140531888713,"foot":443.87632425114236},{"solid":466.01405318887123,"foot":653.8763242511423},{"
+RED  the wall between two px (it crawls): 1 of spireFoot | error: 'the sheet is copied from 166.5999999999999 (1904 rows) to 0..1904'
+RED  the shade laid twice: 1 of spireFoot | error: |-
+RED  the sheet of the last place he stood: 1 of spireFoot | error: |-
+RED  the backdrop cut where the far bank still lets it through: 1 of spireFoot | error: "440x952 at 1.7727, the strips' foot at 40.0: row 0.5 is not painted and shows"
+RED  a part of the skin not run on under the next: 1 of spireFoot | error: "440x952, the view's top at 431.7: parts 0 and 1 overlap by 0 px"
+RED  a slice a px out past the rock: 1 of spireFoot | error: |-
+RED  the rock stopped at the spec's foot: 3 of spireFoot | error: "the rock's lowest px 854.9423429247288 of 1904"
+RED  the strip between two copies of the far bank not painted: 1 of spireFoot | error: "440x952 at 1.7727, the strips' foot at 40.0: row 232.5 is not painted and shows"

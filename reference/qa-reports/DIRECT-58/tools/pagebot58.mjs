@@ -46,7 +46,7 @@ await ctx.addInitScript(([d, stage, bot, setting, seed]) => {
           const W = { kid: ft.FT_KID, adult: ft.FT_ADULT, child: setting === 'easy' ? ft.FT_CHILD_EASY : ft.FT_CHILD, middle: setting === 'easy' ? ft.FT_MIDDLE_EASY : ft.FT_MIDDLE, expert: ft.FT_EXPERT }[bot];
           const who = bot === 'kid' || bot === 'adult' ? { ...W, setting } : W;
           if (!globalThis.__headlessCtx) { const cv = document.createElement('canvas'); cv.width = 800; cv.height = 450; globalThis.__headlessCtx = cv.getContext('2d'); }
-          const r = new ft.FirstTimerRun(stage, +seed, who, { realInput: true });
+          const r = new ft.FirstTimerRun(stage, +seed, who, { realInput: true, knows: [...new Set([...ft.taughtBefore(stage, setting), 'double', 'jump', 'glide'])] });
           const s = Object.create(rpm.RealPlay.prototype);
           Object.assign(s, { e: P, input: P.input, stage: P.currentStage, said: [], passed: [], safe: false, died: false, placed: false, real: { inp: P.input, holdMs: undefined, taps: true, last: { dir: 0, climb: 0, jump: false } } });
           P.input.last ??= { dir: 0, down: false, up: false, hold: false, touchHold: false };

@@ -1,5 +1,6 @@
 import type { PlayerState } from './types.ts';
 import { drawPaintedCardBoss, drawPaintedBossFrame } from './bossArt.ts';
+import { drawGolemEyes } from './golemSmall.ts';
 import { POKEY, drawPokeyFace, VISEMES, warmStoryHero } from './heroStory.ts';
 import { cameraAt, drawFx, flashAt, poseAt, shakeAt } from './storyShots.ts';
 import { devScale, renderScenery, renderOverlay, withBakeScale } from './scenery.ts';
@@ -10,6 +11,7 @@ import { actorDx, footing, followScroll, GROUNDED, groundOf, shadowFor, showActo
 import { thornbarkSprite } from './thornbarkSprite.ts';
 import { drawMilo } from './miloVariants.ts';
 import type { StoryScene, SceneActor, ScenePhoto, BloomStage } from './story.ts';
+import { drawGiant, giantK } from './storyGiant.ts';
 import { drawCastleBackdrop, FORTRESS_CASTLE } from './castleSprites.ts';
 import { drawDotStoryFrame, poseFrame, warmStoryDot } from './dotSprite.ts';
 import { leaveStoryGuardians, warmStoryGuardians } from './storyGuard.ts';
@@ -817,7 +819,7 @@ function drawDot(ctx: CanvasRenderingContext2D, a: SceneActor, w: number, h: num
 const SOLDIER_H = 270;
 /** one of the General's soldiers: his painted clip (idle loops back and forth, a turn plays once and holds), feet on the ground line */
 function drawSoldierActor(ctx: CanvasRenderingContext2D, a: SceneActor, w: number, h: number, t: number, ground: number, scroll: number) {
-  if (!SOLDIER_CLIPS.ready()) return;
+  if (!SOLDIER_CLIPS.whole()) return;
   const clip = a.clip ?? 'idle_a';
   const seq = SOLDIER_SEQ[clip] ?? SOLDIER_SEQ.idle_a;
   const first = SOLDIER_ANIM[seq[0]];
@@ -874,7 +876,7 @@ function drawFlickerActor(ctx: CanvasRenderingContext2D, a: SceneActor, w: numbe
   ctx.save();
   ctx.globalAlpha *= 0.82 + 0.18 * lit;
   let drew = false;
-  if (FLICKER_CLIPS.ready()) {
+  if (FLICKER_CLIPS.whole()) {
     ctx.translate(x, y);
     // (his clips face right: mirrored to face left)
     ctx.scale(face, 1);
@@ -925,10 +927,13 @@ function drawCelActor(ctx: CanvasRenderingContext2D, a: SceneActor, w: number, h
   ctx.restore();
 }
 
+/** where Pokey stands in this picture (0..1), for the giant's eyes */
+let giantLooksAt: number | null = null;
 function drawActor(ctx: CanvasRenderingContext2D, a: SceneActor, w: number, h: number, t: number, ground: number, scroll: number) {
   if (a.kind === 'dot') { drawDot(ctx, a, w, h, t, scroll); return; }
   if (a.kind === 'flicker') { drawFlickerActor(ctx, a, w, h, t, scroll); return; }
   if (a.kind === 'soldier') { drawSoldierActor(ctx, a, w, h, t, ground, scroll); return; }
+  if (a.kind === 'giant') { const pokey = giantLooksAt === null ? -0.8 : Math.max(-1, Math.min(1, (giantLooksAt - a.x) * 2.2)); drawGiant(ctx, a.x * w - scroll, ground * h + SINK, giantK(w) * (a.scale ?? 1), a.giant ?? 'listens', pokey, t); return; }
   if (a.kind === 'cel') { drawCelActor(ctx, a, w, h, t, ground, scroll); return; }
   // Pokey and Meeca: the painted characters, one engine (moods, moves, ground, shadow)
   if (a.kind === 'milo' && a.portrait) { drawPortrait(ctx, a, w, h, t, ground, scroll); return; }
@@ -979,11 +984,15 @@ function drawActor(ctx: CanvasRenderingContext2D, a: SceneActor, w: number, h: n
       // (only the painted guardian, never the old drawn stand-in: on a slow phone that showed the General as a tin robot; until the
       // painting has loaded the picture goes without him)
       if (a.silhouette) {
+        // (the Golem is as square as his stones: his cracks show, faintly, through his shadow)
+        if (a.world === 7) { ctx.save(); paintedCard(ctx); ctx.restore(); }
         drawSilhouette(ctx, (c) => {
           c.save();
           paintedCard(c);
           c.restore();
-        });
+        }, a.world === 7 ? 0.76 : undefined);
+        // (the Golem's eyes are open in the dark: a sitting stone's shadow alone is a heap of rock)
+        if (a.world === 7) { ctx.save(); ctx.translate(0, 24); ctx.scale(1.3, 1.3); drawGolemEyes(ctx); ctx.restore(); }
       } else {
         ctx.save();
         paintedCard(ctx);
@@ -1616,6 +1625,7 @@ function drawPlanned(ctx: CanvasRenderingContext2D, scene: StoryScene, t: number
     drawLineup(ctx, w, h, t, ground);
   } else {
     if (!plated) drawGround(ctx, scene, h * ground, w, h, scroll, lift);
+    giantLooksAt = scene.actors.find((q) => q.kind === 'milo' && !q.portrait)?.x ?? null;
     drawFigures(ctx, scene, (c) => scene.actors.forEach((a) => drawActor(c, clearOfBox(pin(a, w, h), ground, h, fy, z, vh, lift, boxTop, SINK), w, h, t, ground, scroll)));
   }
 

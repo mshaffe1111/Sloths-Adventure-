@@ -20,6 +20,7 @@ import { validateStage } from './levelCheck.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { generateAllLevels } from './worldsData.ts';
 import { generateStage } from './stageGenerator.ts';
+import { moveOf } from './dotGuide.ts';
 import { fallPriceAt, type FallPrices } from './fallPrice.ts';
 import { FALL_ROW as R, FALL_TOY, fallToyLayout } from './direct/fallHarness.ts';
 import type { Platform } from './types.ts';
@@ -93,6 +94,10 @@ for (const water of [false, true]) {
   });
 }
 
+/** the one level of World 5 whose falls cost otherwise than a heart and back to the ledge, named by hand so that a price changed by accident is red: 5-5, where a
+ *  fall puts him back at his last flag or golden orchid (that is what its orchids are for; the lead's ruling, 12-23) */
+const SAID: Readonly<Record<string, string>> = { '5-5': 'rest' };
+
 test("3 the price: World 5's hand-made levels 'heart' unasked, a level or a beat says its own, a wrong word is refused; Worlds 1 to 4's laid levels carry none", () => {
   const cfg = threadFixtureLevel(FALL_TOY);
   const price = (change: (L: DirectLayout) => void) => { const L = structuredClone(fallToyLayout('normal')); change(L); return (layDirect(cfg, L, 'normal') as unknown as Eng['currentStage']).fallPrice; };
@@ -106,7 +111,7 @@ test("3 the price: World 5's hand-made levels 'heart' unasked, a level or a beat
   for (const c of generateAllLevels()) if (DIRECT_LEVELS[c.id]) {
     const f = (generateStage({ ...c, unlocked: true }, 'normal') as unknown as Eng['currentStage']).fallPrice;
     if (c.worldIndex < 5) { laid++; assert.equal(f, undefined, `${c.id}: as it was`); }
-    else if (c.worldIndex === 5) assert.equal(f?.all, 'heart', `${c.id}`);
+    else if (c.worldIndex === 5) assert.equal(f?.all, SAID[c.id] ?? 'heart', `${c.id}`);
   }
   assert.ok(laid >= 10, `${laid} hand-made levels of Worlds 1 to 4 looked at`);
   // (said 'life': a life, at once)
@@ -255,6 +260,13 @@ test('the level check passes the toy, both settings', () => {
     assert.ok(v.ok, `${s}: ${v.errors.join('; ')}`);
   }
   setDifficulty('normal');
+});
+
+test('10 the toy says what its drops ask (the double): its bots never lean on what another level happens to teach', () => {
+  for (const s of ['normal', 'easy'] as const) {
+    const moves = ((layDirect(threadFixtureLevel(FALL_TOY), fallToyLayout(s), s) as { proto?: { hints?: Array<{ x: number; text: string }> } }).proto?.hints ?? []).filter((h) => h.x < R.gaps.one[0]).map((h) => moveOf(h.text)?.move);
+    assert.ok(moves.includes('double'), `${s}: ${moves}`);
+  }
 });
 
 for (const bot of Object.keys(CAST_BOTS)) for (const s of Object.keys(CAST_BOTS[bot]) as S[]) {

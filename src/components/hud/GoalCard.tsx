@@ -14,7 +14,7 @@ import { fillStyle, useHudArt } from './painted.tsx';
 import { ModeChip } from '../ModeChip.tsx';
 import { easeInLine } from '../../game/difficulty.ts';
 import { startGoalCard, type CardPhase } from './goalCardClock.ts';
-import { setIntroCardUp } from '../../game/introCard.ts';
+import { setIntroCardUp, whenVeilOpens } from '../../game/introCard.ts';
 
 /** stages whose full card has been shown this session (a retry gets the short one) */
 const SEEN = new Set<string>();
@@ -65,6 +65,8 @@ export const GoalCard: React.FC<Props> = ({ stageId, label, info, target, lane, 
       quick,
       holdMs,
       reducedMotion: reduced,
+      // (its time starts as the stage's title opens, never behind it)
+      when: whenVeilOpens,
       timers: { set: (fn, ms) => window.setTimeout(fn, ms), clear: (id) => window.clearTimeout(id) },
       // (where the counter is, so it shrinks into it)
       onShrink: () => {
@@ -96,7 +98,7 @@ export const GoalCard: React.FC<Props> = ({ stageId, label, info, target, lane, 
     };
   }, [stageId, quick, reduced, counter]);
 
-  if (phase === 'done' || info.kind === 'none' || info.kind === 'boss') return null;
+  if (phase === 'done' || info.kind === 'none' || (info.kind === 'boss' && !info.line)) return null;
 
   const port = mode === 'port';
   const short = mode === 'short';
@@ -131,7 +133,7 @@ export const GoalCard: React.FC<Props> = ({ stageId, label, info, target, lane, 
       <span className="vh-card-thread r" aria-hidden="true" style={thread} />
       {quick ? (
         <div className="vh-card-row">
-          <GoalPic icon={info.icon} size={icon - 6} />
+          {info.kind !== 'boss' && <GoalPic icon={info.icon} size={icon - 6} />}
           <span className="vh-card-big">{count ? `0/${target}` : words}</span>
         </div>
       ) : (
@@ -140,8 +142,9 @@ export const GoalCard: React.FC<Props> = ({ stageId, label, info, target, lane, 
             {label} <ModeChip />
           </div>
           <div className="vh-card-row">
-            <GoalPic icon={info.icon} size={icon} />
-            <div className="vh-card-text">
+            {/* (a guardian's level that asks for something else than a fight shows no clubs: 7-10) */}
+            {info.kind !== 'boss' && <GoalPic icon={info.icon} size={icon} />}
+            <div className="vh-card-text" style={info.kind === 'boss' ? { flex: '0 1 auto' } : undefined}>
               <span className="vh-card-pre">This stage:</span>
               <span className="vh-card-big">{words}</span>
               {ease ? <span className="vh-card-sub ease">{ease}</span> : info.sub && !short && <span className="vh-card-sub">{info.sub}</span>}

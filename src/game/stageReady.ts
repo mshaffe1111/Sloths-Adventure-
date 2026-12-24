@@ -14,6 +14,7 @@
  * Then each is drawn once (a few pixels, 1:1, as atlasLoader.ts warmSheets does), and one more frame is drawn so the creatures on screen
  * bake their clips at the size they are really drawn (creatureAnim.ts).
  */
+import { cutW3Ferns } from './w3Art.ts';
 import { pendingSheets, unwarmedSheets, warmSheets, whenSheetsReady } from './atlasLoader.ts';
 import { drawPaintedCardBoss } from './bossArt.ts';
 import { stampSceneryFits, warmScenery } from './scenery.ts';
@@ -22,18 +23,24 @@ import { warmBadWater } from './badWaterArt.ts';
 import { creatureAnimsReady, settleCreatureBakes } from './creatureAnim.ts';
 import { settleSheetBakes, warmSheetMips } from './sheetBake.ts';
 import { warmFxCuts } from './bossFx.ts';
+import { hourDone } from './skyHours.ts';
 import { releaseDecorPics, settleDecorBakes } from './envKit.ts';
 import { loadPlain, plainUrls, warmPlain } from './plainSheets.ts';
-import { LIGHT_STEM, type LightStop } from './w5LightRow.ts';
+import { letAsidesGo } from './stripAside.ts';
+import { lightByOf, lightPlace, lightStem, newLight, type LightStop } from './w5LightRow.ts';
 import { barkAt } from './w5LightLook.ts';
+import { warmBoughMoss } from './w5NightWood.ts';
 import { warmCarving } from './w5Look.ts';
 import type { Carving } from './w5Kit.ts';
-import { backdropReady, setsReady, revealSet, stageUsesCanopy } from './paintedBackdrops.ts';
+import { backdropReady, backdropStem, firstViewStands, setsReady, revealSet, stageUsesCanopy } from './paintedBackdrops.ts';
 import { perfNote } from './perfLog.ts';
+import { warmGroundKinds } from './terrain.ts';
+import { picturesIn } from './pictureHold.ts';
+import { warmEnds, warmLooseEnd } from './protoArt.ts';
 import { builtStageKeys, revealOf, type BuiltStage, type RevealStrips } from './stageManifest.ts';
 import { readyInvDress } from './art/invDress.ts';
-import { preloadEnabled, start } from './stagePreload.ts';
-import type { LevelConfig } from './types.ts';
+import { letAnimalsGo, preloadEnabled, start } from './stagePreload.ts';
+import type { LevelConfig, Platform } from './types.ts';
 
 /** what stageReady needs of the engine (GameEngine): its built stage, where it draws, and drawing one frame (never while it plays) */
 export interface ReadyEngine {
@@ -42,13 +49,17 @@ export interface ReadyEngine {
   viewNow(): { x: number; y: number; vw: number; vh: number; k: number };
   /** the device scale at each lighter quality step still to come (engine.ts) */
   stepKs(): number[];
+  /** its pieces make what they draw from */
+  settlePieces?(): void;
 }
 
 /**
- * how long after a stage is picked its sheets may hold the title card (ms): the card opens by itself at 8 s (ScreenVeil.tsx), and a
+ * how long after a stage is picked its sheets may hold the title card (ms): the card opens by itself only at VEIL_LIMIT_MS (ScreenVeil.tsx), and a
  * first visit on a slow connection is the only time this is reached (the offline cache has every sheet after that)
  */
 export const READY_MS = 6500;
+/** the most the card waits past that for the files of the first view's painted forest (ms); a phone with no line at all opens on the drawn layers */
+export const FOREST_MS = 4000;
 
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, Math.max(0, ms)));
 /** `n` animation frames (or `ms`, whichever first: a hidden tab gets none) */
@@ -87,9 +98,11 @@ export async function readyBuiltStage(
   const plainDone = loadPlain(plains);
   // (and the strips it reveals at its top, 6-8's crown: World 7's, decoded on their own, paintedBackdrops.ts)
   const reveal = revealOf(stage);
-  // (ENG-LIGHT: a level whose light passes by his x: the first two backdrops it is between, in place of the stage's own)
-  const w5 = (stage.proto as { w5?: { light?: LightStop[]; carvings?: Carving[] } } | null | undefined)?.w5, light = w5?.light;
-  const back = Promise.all([light ? setsReady(light.slice(0, 2).map((q) => LIGHT_STEM[q.mood])) : backdropReady(cfg.worldIndex, cfg.id, stageUsesCanopy(cfg)), reveal ? revealReady(reveal, deadline) : null]);
+  const w5 = (stage.proto as { w5?: { light?: LightStop[]; lightFoot?: number; carvings?: Carving[] } } | null | undefined)?.w5;
+  // (ENG-LIGHT: a level whose light passes by his x: the backdrop it opens in, and the next one's where a turn is near, in place of the
+  //  stage's own: w5LightRow.ts HOLD)
+  const light = lightSets(stage, engine);
+  const back = Promise.all([light ? setsReady(light) : backdropReady(cfg.worldIndex, cfg.id, stageUsesCanopy(cfg)), reveal ? revealReady(reveal, deadline) : null]);
   const left = () => deadline - performance.now();
   // the first frame, drawn here under the card: whatever it asks for starts loading now (a boss and its lair, a sheet a module loads
   // the first time something draws it), and everything asked for so far is waited for
@@ -109,7 +122,13 @@ export async function readyBuiltStage(
   const inv = (stage.proto as { invDress?: Parameters<typeof readyInvDress>[0] } | null | undefined)?.invDress;
   if (inv?.length) await Promise.race([readyInvDress(inv, cfg.worldIndex), sleep(left())]);
   frame();
+  letAnimalsGo(cfg, keys);
   await waitAll(urls);
+  // (the time is up on a slow phone: the first view's forest stands all the same, or is waited for while its files are still coming)
+  if (!live()) await firstViewStands(light?.[0] ?? backdropStem(cfg.worldIndex, cfg.id), FOREST_MS);
+  // (and no figure opens as its plain stand-in: past the deadline too, as long as its picture is on its way: pictureHold.ts; what came so late still gets its first draw under the card)
+  await picturesIn(frame, live);
+  deadline = Math.max(deadline, performance.now() + 1500);
   // each creature's clips baked (a clip sheet bakes as it arrives: this is a last check, for one still on its way), then shrunk to the
   // size the last stage's draws showed it needs: in play a bake only ever grows (creatureAnim.ts)
   const foes = keys.filter((k) => k.startsWith('foe:')).map((k) => k.slice(4));
@@ -123,13 +142,18 @@ export async function readyBuiltStage(
   fitScenery(cfg.worldIndex, engine);
   // (each fit stamped once on the game's canvas: its upload now, not on the frame it is first drawn, a quality step's included)
   const fitMB = ctx ? Math.round(stampSceneryFits(ctx) / 1e5) / 10 : 0;
+  // (every strip is cut at every size it will be drawn at: the copies they were cut from go, stripAside.ts)
+  letAsidesGo();
   // (the checkpoint flags and the pit water, and World 6-10's dirty water, baked at this view's scale and stamped once: stageArt.ts,
   // badWaterArt.ts; each skips a sheet not in yet)
   const k = engine.viewNow().k;
   warmStageArt(cfg.worldIndex, k, ctx);
   // (ENG-LIGHT: and Meeca's carved trunks, each in the light it stands in)
-  for (const c of w5?.carvings ?? []) warmCarving(ctx, c, barkAt(light, c.x));
+  for (const c of w5?.carvings ?? []) warmCarving(ctx, c, barkAt(w5!.light, lightPlace(w5!, c.x, c.trunk?.ground ?? c.y)));
+  if (w5?.light) warmBoughMoss(stage.platforms as readonly Platform[], w5.light);
   if (keys.includes('bad-water')) warmBadWater(k, ctx);
+  // (the ferns he hides in, cut from their sheet: a sheet drawn once in a level is unpacked again when he gets there: w3Art.ts, REL-51)
+  if (stage.proto?.bushes?.some((b) => b.kind === 'grotto')) cutW3Ferns();
   // (the particles' pieces, each cut from the effects sheet into its own canvas and handed to the graphics now: every stage draws dust and
   // sparks, and drawn from the whole sheet they cost every frame there was one: bossFx.ts warmFxCuts, ENG-SPIRE2 job 1)
   const fx = warmFxCuts(ctx);
@@ -141,12 +165,23 @@ export async function readyBuiltStage(
     if (live()) return;
     drawn += warm(ctx, plains, deadline);
   }
+  await picturesIn(frame, live);
   // (the painted sprites drawn through sheetBake.ts bake their sheets at the size the frames above drew them at: only here, never in play)
   if (!live()) settleSheetBakes();
   // (and their mipmaps built, for the quality steps' smaller draws: sheetBake.ts warmSheetMips)
   const mips = !live() && ctx ? warmSheetMips(ctx) : 0;
   // (and the ground plants those frames met become pictures, stamped from the first frame of play: envKit.ts)
   if (!live()) settleDecorBakes();
+  // (and the stage's pieces theirs: open water's gray with its trees, StagePiece.settle; then the hour's scratch is let go, skyHours.ts)
+  if (!live()) { engine.settlePieces?.(); hourDone(); }
+  if (!live()) warmEnds(stage.platforms as readonly Platform[]);
+  if (!live() && (stage.vines as ReadonlyArray<{ vineType?: string }> | undefined)?.some((v) => v.vineType === 'swing_liana')) warmLooseEnd(); // (ENG-W6STROKE)
+  // (and the earth of the blocks further on, a kind at a time: terrain.ts)
+  for (const make of warmGroundKinds(ctx)) {
+    if (live() || left() <= 0) break;
+    make();
+    await sleep(0);
+  }
   // and the first frame of play drawn once more, still under the card, from everything just baked and fitted: the sprite copies, the
   // fitted backdrop strips and the plant pictures are new canvases, and the first draw of each is the browser's upload of it. Left to
   // play, that upload was the first frame: 1.2-1.9 s of frozen first frame entering 1-1 and 8-1 on a slow CPU (warmup-5m, 2026-11-01).
@@ -161,6 +196,15 @@ export async function readyBuiltStage(
   perfNote(line);
   // (the dev server's console too, for the headless checks)
   if (import.meta.env?.DEV) console.info(line);
+}
+
+/** the strip sets a level with a light row opens on (null: a level with none) */
+function lightSets(stage: BuiltStage, engine: ReadyEngine): string[] | null {
+  const w = (stage.proto as { w5?: { light?: LightStop[]; lightFoot?: number } } | null | undefined)?.w5, row = w?.light, by = w && lightByOf(w);
+  if (!row) return null;
+  // (by height he starts at the foot: its stops are measured from the spawn's floor)
+  const v = engine.viewNow(), { pair, two } = newLight(row, by ? 0 : stage.spawnX ?? 0, { camX: v.x, vw: v.vw }, by);
+  return row.slice(pair, pair + (two ? 2 : 1)).map((q) => lightStem(q.mood, by));
 }
 
 /**
@@ -213,7 +257,7 @@ function askBoss(world: number) {
 
 /** draw each loaded sheet once that has not been yet, until just after `deadline`; how many */
 function warm(ctx: CanvasRenderingContext2D, plains: readonly string[], deadline: number): number {
-  // (a second past the waiting's own deadline: the title card opens by itself at 8 s)
+  // (a second past the waiting's own deadline: so a slow phone's start is not held for long)
   const until = deadline + 1000;
   let n = 0;
   for (const u of unwarmedSheets()) {
