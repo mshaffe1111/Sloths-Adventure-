@@ -139,6 +139,8 @@ export function build68(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
   root(1645, 2030, 1568, 'arch'); flag(1690, 1568);
   climb(1940, 1568, 1900);
   root(1670, 1940 - ASIDE, 1900); root(1400, 1600, 1900); flag(1570, 1900);
+  // (and on past the climb: who fell to the lianas and turned back for the right flew over this ledge under his leaf, into the gray behind it: 8 of the last 11 hearts, READ-1, 12-23)
+  root(1940 + ASIDE, 2200, 1900, 'plank');
   // (one long curve to the left: three, one to the next, nothing beneath)
   for (const [i, x] of [1265, 965, 650, 345].entries()) { liana(x, 2322, 1917 + i * 40); petal(x - 150, 1980 + i * 35, 40); if (easy) under(x - 115, x + 115, 1858 + i * 42); }
   root(20, 200, 2064, 'arch'); flag(80, 2064);
@@ -154,7 +156,7 @@ export function build68(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
     root(955, 1345, 2350, 'arch');
     // TWO WAYS, and the ink shows which: he RUNS ON, down three CRACKED branches, short, a breath each, the gray under them, and one hop at the last; or he
     // JUMPS, and has the WHOLE pale root over them, with a curl at its end, longer, where he may hang as long as he likes
-    for (const [x0, x1, up] of [[1348, 1468, 2336], [1470, 1590, 2322], [1592, 1712, 2308]] as const) creak(x0, x1, up);
+    for (const [x0, x1, up] of [[1348, 1468, 2336], [1470, 1590, 2322], [1592, 1734, 2308]] as const) creak(x0, x1, up); // (the last is longer: who runs off the pale root landed on its last 8 px and slid off, 7 plays of 36)
     claw({ x0: 1450, x1: 1600, up: 2466, roll: true, catch: true, round: 'right', grows: 'left' }); stilt(1438, STILT);
     petal(1525, 2466); petal(1652, 2308, 40);
     bird(1765, 2352); arc(1885, 1960, 2360); // (one more, over the gray, now that he knows)

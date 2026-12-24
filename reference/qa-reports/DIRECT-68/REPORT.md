@@ -2,6 +2,13 @@
 
 STATE, 6:05 PM: on World 6's last base 112f92b07. The road is done and the lead has played it whole, both ways up, and accepted it as a road and as a picture (4:29 PM ET, 12-23). Level: `src/game/direct/level68.ts`; its test: `src/game/directLevel68.test.ts` (12).
 
+## Newest: READ-1 played it again, and two small cures, 10:13 PM ET, 12-23
+READ-1 ran the same 33 plays before and after (their report: t-read-1 a40d3fa71): 48 hearts before, 11 after, all home; the three finds are cured. Eight of the eleven lay at one place:
+- **The lianas, turning back to the right:** he flew under his leaf over the ledge at x 1670 to 1856, up 1900, into the gray behind it. The ledge now goes on past the climb (x 2024 to 2200).
+- **The last cracked branch:** the quick runner landed on its last 8 px and slid off (7 of 36 plays). It is 22 px longer.
+- My 72 plays (child and kid; default, pad, touch; seeds 1 to 12, Normal): all home, 25 hearts before these two, **8 now**, no more than 3 at one place. The clock: Normal 131 to 135 s.
+- **Not counted again: how hard it is now.** The lead's aim for an ordinary hand is 1.5 to 2 tries a run; ENG-BOTS2's counted hand gave 2.3 on an older lay. With so many traps gone it may be under the aim. It needs that hand once more.
+
 ## After READ-1's finds, 9:47 PM ET, 12-23 (newest; it wins over what stands below)
 On ENG-W6A's b0ad9adb0. Hearts: 72 plays (child and kid by default, pad and touch, seeds 1 to 12, Normal), all home, 25 hearts in all.
 

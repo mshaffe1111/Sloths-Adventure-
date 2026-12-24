@@ -3,6 +3,7 @@
  * stage with its picture on it as he left it. He puts his paw on it (walks up and stands still a moment: no button) and is in it. When
  * the picture is done, the row's real stone does what his did: it wobbles for a breath, falls, and is a step from then on. It names no stage.
  */
+import { breathNow } from '../faceStone.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { Platform } from '../types.ts';
 import { MATERIALS, type MaterialId } from '../pictures/materials.ts';
@@ -58,8 +59,14 @@ export class PicturePiece implements StagePiece {
       if (w.paw >= WALL.paw && host.openPicture) {
         w.paw = 0;
         w.stood = p.x;
+        const calm = breathNow(host.easy);
         const run = new PictureRun(w.game, MATERIALS[w.row.material ?? 'stone'], () => {
           this.run = null;
+          // (put out of it, he need not step away: one breath of standing still and it opens again. READ-1 stood 7 s before a shut picture; the lead, 12-23. Whoever went out himself has to come back to it)
+          if (!w.game.done && run.log.slice(-6).some((q) => q.what === 'put-out')) { w.stood = null; w.paw = WALL.paw - calm; }
+          for (const m of w.game.moments ?? []) host.moment?.(m);
+          // (put out of it, he need not step away: one breath of standing still and it opens again. READ-1 stood 7 s before a shut picture; the lead, 12-23. Whoever went out himself has to come back to it)
+          if (!w.game.done && run.log.slice(-6).some((q) => q.what === 'put-out')) { w.stood = null; w.paw = WALL.paw - calm; }
           if (!(w.done = w.game.done)) return;
           host.handOut?.(w.game.squares, run.look(), i);
           if (w.row.stone) { w.stone = 'wobble'; w.t = 0; sound.playRockWarn(); }

@@ -170,18 +170,19 @@ test('no leap is blind: beside his shaft the view sinks till where he would land
   }
 });
 
-test('his thumb still held right as the hall falls takes him to the edge of his shaft, not over it; pressed anew it does; so does a jump', () => {
-  for (const how of ['anew', 'jump'] as const) {
+test('his thumb still held right as the hall falls takes him to the edge of his shaft and keeps him there a moment; held on it takes him over; so does pressing anew, and a jump, at once', () => {
+  for (const how of ['held', 'anew', 'jump'] as const) {
     const { sim, W, H } = set('normal'), edge = DUG_ROW.x0 + 3 * BAY.w;
     sim.useRealInput();
     // (a thumb held on from the picture is not his any more, inputEngine.ts takeThumbs: this one came down while it fell)
     for (let i = 0; i < 30 && W.run; i++) sim.frame({});
     for (let i = 0; i < 200 && H.mode !== 'open'; i++) sim.frame({ right: true });
-    for (let i = 0; i < 90; i++) { sim.frame({ right: true }); assert.ok(sim.p.grounded && sim.p.x < edge, `frame ${i}: ${edge - sim.p.x}`); }
-    assert.ok(edge - sim.p.x < 30, `right at it: ${edge - sim.p.x}, ${sim.p.vx}`);
+    // (there he sees where he stands before anything can happen to him)
+    let there = 0; for (let i = 0; i < 90 && there < FALLS.lip * 30 - 4; i++) { sim.frame({ right: true }); assert.ok(sim.p.grounded && sim.p.x < edge, `frame ${i}: ${edge - sim.p.x}`); if (edge - sim.p.x < 18) there++; }
+    assert.ok(there > 15, `right at it: ${edge - sim.p.x}, ${sim.p.vx}`);
     if (how === 'anew') sim.frame({});
-    for (let i = 0; i < 40; i++) sim.frame({ right: true, jump: how === 'jump' && i < 12, press: how === 'jump' && i === 0 });
-    assert.ok(sim.p.x > edge + 30, `${how}: over it (${sim.p.x - edge})`);
+    for (let i = 0; i < (how === 'held' ? 50 : 14); i++) sim.frame({ right: true, jump: how === 'jump' && i < 12, press: how === 'jump' && i === 0 });
+    assert.ok(sim.p.x > edge + 6 || !sim.p.grounded, `${how}: over it (${sim.p.x - edge})`);
   }
 });
 
@@ -332,7 +333,7 @@ test('dig under a petal, lose the petal: what stands on the third hall is on the
     const { sim, H, g, until } = dug('dig-deep', who, seed, 'normal', way), fell = g.stands.filter((s) => s.fell >= 0).map((s) => s.x), under = g.squares.filter((q) => q.y === 1).map((q) => q.x);
     assert.deepEqual(g.stands.map((s) => `${s.x} ${s.what}`), ['1 petal', '2 petal', '3 petal', '4 petal', '5 heart', '6 petal']);
     assert.deepEqual(fell, g.stands.map((s) => s.x).filter((x) => under.includes(x)));
-    const things = () => sim.e.collectibles.filter((q: Collectible) => !q.collected && (q.type === 'flower' || q.type === 'heart')).map((q: Collectible) => Math.round((q.x - DUG_ROW.x0) / BAY.w - 0.5)).sort();
+    const things = () => sim.e.collectibles.filter((q: Collectible) => !q.collected && !(H.hall.finds ?? []).includes(q.id) /* (the seeds he dug up: dugFinds.test.ts) */ && (q.type === 'flower' || q.type === 'heart')).map((q: Collectible) => Math.round((q.x - DUG_ROW.x0) / BAY.w - 0.5)).sort();
     assert.deepEqual(things(), [1, 2, 3, 4, 5, 6], 'all of it stands till the hall falls');
     until(() => H.mode === 'open', () => ({}), 12, 'it falls');
     // (at once: it went down in the picture, and goes once)
