@@ -322,6 +322,8 @@ export interface GeneratedStage {
   heavy?: import('./heavyHall.ts').HeavyLaid[];
   /** the sentries' own small doorways in the wall (sentryMan.ts SentryWay; direct/lay.ts Beat.ways) */
   sentryWays?: import('./sentryMan.ts').SentryWay[];
+  /** prints of stone feet in the dust, a row a trail (stonePrints.ts; direct/lay.ts Beat.stonePrints, run by pieces/stonePrintsPiece.ts; ENG-W6LEAF) */
+  stonePrints?: import('./stonePrints.ts').StonePrints[];
   /** stones in the floor with a letter in them (slabRow.ts; direct/lay.ts Beat.slabs, run by pieces/slabPiece.ts) */
   slabs?: import('./slabRow.ts').SlabRow[];
   /** the rolling head he rides (headRoll.ts; direct/lay.ts Beat.heads, run by pieces/headPiece.ts; ENG-W7HEAD) */
