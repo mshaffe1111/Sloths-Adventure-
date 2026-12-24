@@ -1,0 +1,68 @@
+6-7's CRUX, the letting go laid anew and a second one, at bde669307743b83651e9e1d416474d1adf173dd0 (the same level as in t-eng-w6a 77d851ac4), written 8:17 PM ET.
+ONE WHO KNOWS IT, Normal, tries a run, hearts, sure / ordinary / child: 0 / 1.2 / 2.7. = the two letting-gos, x 9,288 and x 15,146, 0 / 0.47 / 0.67 each + the two leaps of 160 by 76, 0 / 0.03 / 0.43 each + the leaps off the roots at x 9,563 and 9,993, 0 / 0.11 / 0.12 + the crumbling planks 0 / 0 / 0.05 + onto the lianas about 0 / 0.07 / 0.3.
+EASY: 0 / 0 / 0 at every leap, no letting go there. Child onto the first liana 10 in 100.
+NO PLACE IS LUCK ANY MORE: the sure hand misses nothing on Normal. On Easy my tool's hand misses the SECOND liana (x 8,088) 28 in 100, all three hands: one short flick while the liana swings away. Not a fault: the flick held, or a second one, lands him on the liana or on the next board every time (50 moments tried each).
+THE BOTS' LOSSES AT x 15,800 are the last leap: the bot comes up beside the stump, goes straight on, jumps too low and passes under the board. Somebody who stops on the 130 px of root before it has the leap above.
+PLAYS on t-eng-w6a 77d851ac4e39629ccb31d95fd7aa38045803681e, --input touch, every bot, seeds 1-12: 6-7 Normal 60 of 60, Easy 48 of 48; 6-8 60 (1 helped) and 48; 6-5 60 and 48.
+NOT READ BY THE HAND: the level before the crux, swims, dives, rafts, buckets.
+
+normal x 7178-7398 y 1230 (1) | sure   0.0 (0/0) | ordinary   0.0 (0/0) | child   0.0 (0/0)  {}
+normal x 8368-8568 y 1180 (1) | sure   0.0 (0/0) | ordinary   0.0 (0/0) | child   0.0 (0/0)  {}
+normal x 8783-9008 y 1190 (1) | sure   0.0 (0/0) | ordinary   0.0 (0/0) | child   0.0 (0/0)  {}
+normal x 9563-9778 y 1400 (1) | sure   0.0 (0/0) | ordinary   6.3 (19/0) | child   6.3 (19/0)  {'leap 1': 19}
+normal x 9993-10172 y 1306 (1) | sure   0.0 (0/0) | ordinary   4.0 (12/0) | child   4.7 (14/0)  {'leap 1': 14}
+normal x 12656-13861 y 1050 (6) | sure   0.0 (0/0) | ordinary   0.0 (0/0) | child   4.7 (14/0)  {'leap 3': 4, 'leap 4': 2, 'leap 6': 1, 'leap 2': 5, 'leap 5': 2}
+normal x 13861-14131 y 956 (1) | sure   0.0 (0/0) | ordinary   3.0 (9/0) | child  30.3 (91/0)  {'leap 1': 91}
+normal x 14593-14866 y 880 (1) | sure   0.0 (0/0) | ordinary   0.0 (0/0) | child   0.0 (0/0)  {}
+normal x 15421-15701 y 1090 (1) | sure   0.0 (0/0) | ordinary   3.0 (9/0) | child  30.3 (91/0)  {'leap 1': 91}
+easy x 7178-7398 y 1230 (1) | sure   0.0 (0/0) | ordinary   0.0 (0/0) | child   0.0 (0/0)  {}
+easy x 8393-8618 y 1180 (1) | sure   0.0 (0/0) | ordinary   0.0 (0/0) | child   0.0 (0/0)  {}
+easy x 8833-9058 y 1190 (1) | sure   0.0 (0/0) | ordinary   0.0 (0/0) | child   0.0 (0/0)  {}
+easy x 9273-9498 y 1166 (1) | sure   0.0 (0/0) | ordinary   0.0 (0/0) | child   0.0 (0/0)  {}
+easy x 9713-9938 y 1190 (1) | sure   0.0 (0/0) | ordinary   0.0 (0/0) | child   0.0 (0/0)  {}
+easy x 10153-10376 y 1166 (1) | sure   0.0 (0/0) | ordinary   0.0 (0/0) | child   0.0 (0/0)  {}
+easy x 12860-14025 y 1050 (7) | sure   0.0 (0/0) | ordinary   0.0 (0/0) | child   0.0 (0/0)  {}
+easy x 14407-14680 y 960 (1) | sure   0.0 (0/0) | ordinary   0.0 (0/0) | child   0.0 (0/0)  {}
+easy x 14895-15105 y 936 (1) | sure   0.0 (0/0) | ordinary   0.0 (0/0) | child   0.0 (0/0)  {}
+
+THE HAND IN THE AIR, 6-7, normal, 300 goes a hand (version 1.2, 2026-12-23; a candidate, rough)
+drop c132:c134 sure      misses   0 in 100 (fell 0, low 0); 3.6 s {}
+drop c132:c134 ordinary  misses  32 in 100 (fell 97, low 0); 3.7 s {"fell, steered late":97}
+drop c132:c134 child     misses  40 in 100 (fell 119, low 0); 3.9 s {"fell, steered late":119}
+THE HAND IN THE AIR, 6-7, normal, 300 goes a hand (version 1.2, 2026-12-23; a candidate, rough)
+drop c143:c145 sure      misses   0 in 100 (fell 0, low 0); 3.6 s {}
+drop c143:c145 ordinary  misses  32 in 100 (fell 97, low 0); 3.8 s {"fell, steered late":97}
+drop c143:c145 child     misses  40 in 100 (fell 119, low 0); 4.0 s {"fell, steered late":119}
+THE HAND IN THE AIR, 6-7, normal, 300 goes a hand (version 1.2, 2026-12-23; a candidate, rough)
+glide f97:v1    sure      misses   0 in 100 (fell 0, low 0); 0.9 s {}
+glide f97:v1    ordinary  misses   0 in 100 (fell 0, low 0); 0.9 s {}
+glide f97:v1    child     misses  18 in 100 (fell 46, low 8); 1.3 s {"fell":44,"low on f98":8,"fell, leaf shut early":2}
+glide f98:v2    sure      misses   0 in 100 (fell 0, low 0); 0.7 s {}
+glide f98:v2    ordinary  misses   1 in 100 (fell 2, low 0); 0.7 s {"fell, leaf shut early":2}
+glide f98:v2    child     misses  12 in 100 (fell 31, low 6); 0.9 s {"low on f99":6,"fell":27,"fell, leaf shut early":4}
+THE HAND IN THE AIR, 6-7, normal, 300 goes a hand (version 1.2, 2026-12-23; a candidate, rough)
+glide f119:c140 sure      misses   0 in 100 (fell 0, low 0); 2.2 s {}
+glide f119:c140 ordinary  misses   0 in 100 (fell 0, low 0); 2.1 s {}
+glide f119:c140 child     misses   0 in 100 (fell 0, low 0); 1.6 s {}
+THE HAND IN THE AIR, 6-7, easy, 300 goes a hand (version 1.2, 2026-12-23; a candidate, rough)
+glide f97:v1    sure      misses   0 in 100 (fell 0, low 0); 0.8 s {}
+glide f97:v1    ordinary  misses   0 in 100 (fell 0, low 0); 0.9 s {}
+glide f97:v1    child     misses  10 in 100 (fell 13, low 18); 1.0 s {"low on f98":17,"fell, leaf shut early":2,"fell":11,"low, leaf shut early on f98":1}
+glide f98:v2    sure      misses  28 in 100 (fell 84, low 0); 0.8 s {"fell":82,"fell, leaf shut early":2}
+glide f98:v2    ordinary  misses  28 in 100 (fell 84, low 0); 0.8 s {"fell":81,"fell, leaf shut early":3}
+glide f98:v2    child     misses  28 in 100 (fell 84, low 0); 0.9 s {"fell":80,"fell, leaf shut early":4}
+glide f119:c141 sure      misses   0 in 100 (fell 0, low 0); 0.9 s {}
+glide f119:c141 ordinary  misses   0 in 100 (fell 0, low 0); 1.0 s {}
+glide f119:c141 child     misses   0 in 100 (fell 0, low 0); 1.0 s {}
+
+67-own {'expert': 12, 'adult': 12, 'kid': 12, 'child': 12} tries {'expert': 0.67, 'adult': 0.5, 'kid': 0.25, 'child': 0.25} warnings {'expert': 0.0, 'adult': 0.0, 'kid': 0.0, 'child': 0.0} put past {'expert': 0, 'adult': 0, 'kid': 0, 'child': 0}
+   (14000, 'soft fall, set back') [0.0, 0.0, 0.0, 0.08]
+   (14500, 'soft fall, set back') [0.33, 0.17, 0.17, 0.17]
+   (16000, 'soft fall, set back') [0.33, 0.33, 0.08, 0.0]
+67-eye {'expert': 24, 'adult': 24, 'child': 24} tries {'expert': 0.75, 'adult': 0.46, 'child': 0.75} warnings {'expert': 0.0, 'adult': 0.0, 'child': 0.0} put past {'expert': 0, 'adult': 0, 'child': 0}
+   (8000, 'soft fall, set back') [0.0, 0.12, 0.0]
+   (13000, 'soft fall, set back') [0.0, 0.0, 0.12]
+   (13500, 'soft fall, set back') [0.0, 0.08, 0.08]
+   (14000, 'soft fall, set back') [0.0, 0.0, 0.04]
+   (14500, 'soft fall, set back') [0.38, 0.17, 0.42]
+   (16000, 'soft fall, set back') [0.38, 0.08, 0.08]
