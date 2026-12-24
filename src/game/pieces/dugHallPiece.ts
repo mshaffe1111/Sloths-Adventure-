@@ -12,13 +12,16 @@ import { MATERIALS } from '../pictures/materials.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { Collectible, Platform, PlayerState } from '../types.ts';
-import { BAY, colAt, dugBlocks, dugCols, fallen, FALLS, firstShaft, leftOf, rockAt, rowAt, SILL, thinAt, thinOf, topOf, without, type Dug, type DugHall } from '../dugHall.ts';
+import { BAY, colAt, dugBlocks, dugCols, dugOver, fallen, FALLS, firstShaft, leftOf, rockAt, rowAt, SILL, thinAt, thinOf, topOf, without, type Dug, type DugHall } from '../dugHall.ts';
 import { drawCrust } from './crustArt.ts';
+import { dugFinds, findAt, FIND_UP, type Find } from '../dugFinds.ts';
 
 /** the hall's rock is the picture's own (pictures/materials.ts) */
 const GRAY = { rock: MATERIALS.stone.ground, deep: '#6c6c75', line: MATERIALS.stone.edge, mark: 'rgba(240, 240, 243, 0.8)', door: '#e8d59a' } as const;
 /** the hollows under the hall, row by row: dark, and darker going down, so a hole is a hole and never sky */
 const DEEP = ['#4a4954', '#43424d', '#3c3b46', '#363540', '#302f3a', '#2b2a34', '#26252f', '#22212a'] as const;
+/** this far from a hall he sees nothing of it (px) */
+const REST = 2400;
 /** he is held to this share of his pace while it falls (a hair, not nothing: nothing in the engine divides by it) */
 const HELD = 1e-4;
 /** he is drawn this big in the stage (px), as the picture draws him: a square of it */
@@ -44,21 +47,29 @@ export class DugHallPiece implements StagePiece {
   private now = 0;
   private readonly things: Array<{ c: number; it: Collectible; y0: number; at: number }> = [];
   opened = false;
+  /** the petals of its rock: each where it lies now, and what it falls from (its crust, by thinKey) */
+  private readonly finds: Array<{ it: Collectible; at?: Find; down?: { from: number; y0: number; to: number } }> = [];
 
-  constructor(private readonly stage: GeneratedStage, private readonly easy: boolean) {
-    this.hall = { ...stage.dug! };
+  constructor(private readonly stage: GeneratedStage, private readonly easy: boolean, which = 0) {
+    this.hall = { ...stage.dug![which] };
     this.his = this.hall;
     if (this.hall.falls) {
       this.mode = 'whole';
       this.hall.falls.stands?.forEach((what, c) => { const x = leftOf(this.hall, c) + BAY.w / 2, it = what ? stage.collectibles.find((q) => Math.abs(q.x - x) < 1 && Math.abs(q.y - (this.hall.y - 34)) < 1) : undefined; if (it) this.things.push({ c, it, y0: it.y, at: NaN }); });
     }
+    for (const id of this.hall.finds ?? []) { const it = stage.collectibles.find((q) => q.id === id); if (it) this.finds.push({ it }); }
     this.lay();
   }
   private get dug(): readonly Dug[] { return this.hall.falls?.squares ?? []; }
   /** his picture is done and this is what he hollowed: from now it falls when he steps out on the sill. A list that comes after it has fallen changes nothing */
   give(squares: readonly Dug[]) { if (this.mode === 'whole' && this.hall.falls) this.hall.falls = { ...this.hall.falls, squares: squares.map((q) => ({ x: q.x, y: q.y })) }; }
   /** (the picture's own way of handing them over: PieceHost.handOut) */
-  takeSquares(squares: readonly Dug[], look?: PictureLook) { if (this.mode !== 'whole') return; this.give(squares); this.look = look ?? null; this.piece = look?.piece; this.handed = !!look; this.fresh = 0.25; }
+  takeSquares(squares: readonly Dug[], look?: PictureLook, which?: number) {
+    // (of more than one picture on the stage, the one that hangs over this hall's floor)
+    const from = which === undefined ? undefined : this.stage.pictures?.[which];
+    if (this.mode !== 'whole' || !this.hall.falls || (from && !dugOver(this.hall, from))) return;
+    this.give(squares); this.look = look ?? null; this.piece = look?.piece; this.handed = !!look; this.fresh = 0.25;
+  }
   /** his picture itself, just as he left it: it stays up from the moment he is done till it opens over him */
   private look: PictureLook | null = null;
   /** how a square of it looks broken off (it goes on falling out here after the picture has opened) */
@@ -80,6 +91,8 @@ export class DugHallPiece implements StagePiece {
   private brink = false;
   private get breath(): number { return this.easy ? FALLS.breath.easy : FALLS.breath.normal; }
   /** all holds still, and he with it */
+  /** how far this place is from the hall and the way out of it (px): 0 in it */
+  away(x: number, y: number): number { const h = this.hall, a = Math.max(h.x0 - x, x - leftOf(h, dugCols(h)), 0), b = Math.max(h.y - 2 * BAY.h - y, y - topOf(h, h.rows.length) - 4, 0); return Math.hypot(a, b); }
   get holds(): boolean { return this.mode === 'breath' || this.mode === 'fall'; }
   /** his thumb does nothing for that long (engine.ts) */
   still(inp: { up: boolean; down: boolean; jumpPressed: boolean; punchPressed: boolean; kickPressed: boolean }, p: PlayerState): number {
@@ -105,6 +118,7 @@ export class DugHallPiece implements StagePiece {
   /** what falls, where it is now */
   private falling(now: number) {
     this.now = now;
+    for (const q of this.finds) if (q.down && !q.it.collected) q.it.y = Math.min(q.down.to, q.down.y0 + 750 * (now - q.down.from) ** 2);
     if (this.drops.length && this.drops.every((d) => now - d.at > 3)) this.drops.length = 0;
     const h = this.hall;
     for (const q of this.things) if (now > q.at && !q.it.collected) { q.it.y = q.y0 + 750 * (now - q.at) ** 2; if (q.it.y > topOf(h, h.rows.length) || rockAt(h, q.c, rowAt(h, q.it.y + 30))) q.it.collected = true; }
@@ -134,6 +148,8 @@ export class DugHallPiece implements StagePiece {
 
   step(dt: number, host: PieceHost) {
     const h = this.hall, p = host.player, f = h.falls;
+    // (he is far from it, and nothing of it moves: it rests)
+    if (!this.holds && !this.ride && (this.mode === 'open' || !this.handed) && !this.drops.length && this.away(p.x, p.y) > REST) return;
     this.t += dt;
     this.rides(host);
     this.fresh = Math.max(0, this.fresh - dt);
@@ -172,6 +188,8 @@ export class DugHallPiece implements StagePiece {
       this.letFall(this.hall.rows, next, () => host.t, true);
       this.set(next);
       if (on) this.mount(c, r, host);
+      // (a petal he has not taken goes down with the crust it lies on, its own or one it came down to, and lies where that lies)
+      for (const f of this.finds) if (f.at?.c === c && !f.it.collected && Math.abs((f.down?.to ?? f.it.y) - (topOf(h, r) - FIND_UP)) < 1) { let to = r + 1; while (!rockAt(h, c, to)) to++; f.down = { from: host.t, y0: f.it.y, to: topOf(h, to) - FIND_UP }; }
       host.shake(0.25); sound.playCrumble();
       host.moment?.(DUG_MOMENTS.bay);
     }
@@ -213,6 +231,8 @@ export class DugHallPiece implements StagePiece {
     this.his = g.hall;
     this.hall.rubble = g.hall.rubble;
     this.set(g.hall.rows, g.hall.out);
+    // (and what lay in the rock lies there now, on his crusts and in his rooms)
+    dugFinds(this.hall, this.finds.length).forEach((at, k) => { const q = this.finds[k]; q.at = at; Object.assign(q.it, findAt(this.hall, at), { hidden: false }); });
     // (the bay he is set down on holds: he has not so much as moved)
     for (const k of thinOf(this.hall)) if (k !== first - 1) this.thin.set(k, { t: -1, gone: false });
     host.setDown?.(leftOf(h, first) - FALLS.beside, h.y, 1);
@@ -227,6 +247,7 @@ export class DugHallPiece implements StagePiece {
     if (this.mode === 'fall') this.mode = 'open';
     if (!this.thin.size) return;
     for (const q of this.thin.values()) { q.t = -1; q.gone = false; }
+    for (const q of this.finds) if (q.at && q.down) { q.down = undefined; Object.assign(q.it, findAt(this.hall, q.at)); }
     this.set(this.his.rows);
   }
 
@@ -278,6 +299,7 @@ export class DugHallPiece implements StagePiece {
     this.drawThin(ctx, x0, y0, x1, y1);
     if (host.t !== this.now) this.falling(host.t);
     // (a gray toy's backdrop lies over the game's own pickups too)
+    if (this.stage.gray) for (const { it } of this.finds) if (!it.collected && !it.hidden) drawStand(ctx, 'petal', it.x, it.y, 24, MATERIALS.stone);
     if (this.stage.gray) for (const { it } of this.things) if (!it.collected) drawStand(ctx, it.type === 'heart' ? 'heart' : 'petal', it.x, it.y, 24, MATERIALS.stone);
     this.drawDrops(ctx, x0, y0, x1, y1);
   }
@@ -412,4 +434,4 @@ export class DugHallPiece implements StagePiece {
     ctx.fillStyle = GRAY.line; ctx.fillRect(x - 30, y, 60, 18); ctx.fillRect(x - 20, y + 18, 40, 8); // (its lintel alone: a post stood in it like a gate that is shut)
   }
 }
-export const DUG_HALL_PIECE: PieceKind = { id: 'dugHall', start: (stage: GeneratedStage, host) => (stage.dug ? new DugHallPiece(stage, host.easy) : null) };
+export const DUG_HALL_PIECE: PieceKind = { id: 'dugHall', start: (stage: GeneratedStage, host) => (stage.dug?.length ? new DugHallPiece(stage, host.easy) : null), more: (stage, host) => (stage.dug ?? []).slice(1).map((_, k) => new DugHallPiece(stage, host.easy, k + 1)) };

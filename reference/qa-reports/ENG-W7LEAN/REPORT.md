@@ -1,46 +1,49 @@
-# 7-7, THE LEAN WITH EDGES: DIRECT-54's six rooms and the slope, on the gray toy (7-87)
+# 7-7, THE LEAN WITH EDGES: DIRECT-54's six rooms and the slope, on the gray toy (7-72; it was 7-87)
 
-**STATE, 4:52 PM ET, 12-23.** All six rooms (rooms.json, t-direct-54 80923b4cd) and the slope play from door to open wall on t-eng-w6herd. No person has played them yet.
-**EXACT NEXT STEP:** DIRECT-54 and the lead play 1, 2 and the slope on the page. Then: the hollow opening under him, the arms.
+**STATE, 7:20 PM ET, 12-23.** Playable from the first door to the word NOT, in gray. The lead took the rooms as 7-7's engine and played them by touch; the arms, the curtain and the door's new rule only scripts have played. SCOUT-W7 has seen the arms' first film and says the pace is right.
+**EXACT NEXT STEP:** `leanplay.mjs` over DIRECT-62's whole road (toy 7-57), a wrong push in rooms 1, 3 and 5. Then: a room with one big stone and no little one (the bear); he falls on his nose when the little one gets away; the heron's legs in 6-3 (READ-1).
 
 ## Worst first
-1. **Does a child laugh once and then do it the other way?** No machine answers that. On Normal the laugh comes 4 s after the stone lies still; watch whether he waits or wanders.
-2. The hollow holds the little one and nothing more happens: it is not yet "the better joke of the two". The way out is a wall going down.
-3. Room 6 sideways: the game's progress board covers the top of the upper big stone at the door. Not on the page (no board there).
-4. The level bots can't use these stones. The hand and the map below stand in for them.
+1. Room 3's hole catches a thumb held off the ledge's end. It stays: DIRECT-54 and the lead want it there.
+2. A child who never lifts his thumb needs about half as long again in every room but 4 (last column below).
+3. Room 5 (once 6) sideways: the game's progress board covers the top of the upper big stone at the door.
+4. The level bots can't use these stones. The hand and the map stand in for them.
 
 ## Play it
-`python3 tools/testlink/build.py --toy lean`, serve `tools/testlink/dist-toy-lean/`. It opens on room 1. Top left: Rooms / Lean / Catch, the room (1 to 6, slope), Normal / Easy, sound, the log of plays. In a DEV build `?fixture=brink`.
+`python3 tools/testlink/build.py --toy lean`, serve `tools/testlink/dist-toy-lean/`. It opens on room 1. Top left: Rooms / Lean / Catch, the room (1 to 6, slope), Normal / Easy, sound, the log. In a DEV build `?fixture=brink`.
 
 ## The rule, as it plays
-- He leans: 2 s the first time on each stone (Easy 2.5), then 0.9 (1.2). It rolls while he leans; he lets go, it settles in the middle of the nearest cell.
-- Off an edge it drops square into the next cell and lies there: a floor, a step, a lid. With another on its back it won't move. It never drops on him.
-- A push the room can't be done from (`keeps`): it laughs, at once on Easy, after 4 s on Normal, and lies where it lay before THAT push. He leans on any stone before then, the same one too: it laughs now. So it is never more than one push.
-- Out by the door he came in, 100 px and more: the whole room again.
-- The slope: it gets away from his hands; he must be behind the hollow before it. Missed, it laughs at once.
+- He leans: 2 s the first time on each stone (Easy 2.5), then 0.9 (1.2). It rolls while he leans; he lets go, it settles in the nearest cell. Off an edge it drops square into the next cell, and never comes up. With another on its back it won't move. It never drops on him.
+- **A push the room can't be done from:** one breath (2 s, Easy 2.5), it laughs, and lies where it lay before THAT push. He leans on any stone sooner: it laughs now.
+- **The hollow:** it rolls in, turns over once, breathes in, and sinks on one long breath out; the wall goes down on exactly that breath (3.1 s in all). Then a bubble at its nose, in and out. Asleep it is no wall: he walks by.
+- **The right one stirs:** after two wrong pushes from one place (Easy one) the stone that is next opens one eye toward its edge (DIRECT-54's next.json).
+- **Off a vine** a leap toward a ledge beside him lands on its near end. Before, it flew over the stone he came for. Where a big one fills that end and he is too low, the flick takes him on up. Only these rooms' vines have it (`Vine.step`).
+- **Out by the door he came in,** 100 px and more, and he stays there for one breath (2 s, Easy 2.5): the whole room again. Carried out by a thumb still down and back at once, all his work is kept (DIRECT-54's find). The slope: it gets away from him; missed, it laughs at once.
 
-## Mine to answer for: the vines
-The solver takes it that he gets everywhere. With a plain vine at a ledge's end he did not: a stone on that end shut him out. Room 5 could not be done at all, 3 and 4 had dead ends. Now a vine ends on the back of a stone that lies across its foot, and lets him off on the back of one at its ledge's end. In all 1,672 arrangements of stones and him, over the six rooms, it can still be done from where he is.
-**For whoever lays a slope:** the last 48 px of the floor above it must be thin, or the engine lifts him back up as he creeps on to it. The layout is refused otherwise.
+- **The arms** (`stoneArms.ts`, SCOUT-W7's plan; film `arms-upright.mp4`): behind the slope he leans it once more, it rolls away down a long way, he runs ahead, and where his feet belong a hand is lying. The bump 6.9 s after the shove (Easy 8.3), two seconds of nothing, the other hand comes over in one, the word 3.6 s after the bump, the wall. It can't be missed. It closes only when he is there (up to the wall beyond) and out of its way. A curtain of creeper hides whose hands they are till he has come past it.
+- **The lit word** is one row for all nine levels now: `LIT-WORD.md`, `nine-words.webp`.
+
+**For whoever lays a slope:** the last 48 px of the floor above it must be thin, or the engine lifts him back up. The layout is refused otherwise.
 
 ## CHECKED by me
 | what | result |
 |---|---|
-| 1,296 scripted plays on foot, three hands, both settings (`logs/rooms.txt`) | 1,008 by the right rows, all out; 288 of twelve pushes at random, after each the stones where the rules say or put back; 0 frames inside a stone |
-| a right play, a child's hand, Normal | rooms 1 to 6: 21, 25, 31, 23, 38, 60 s; the slope 11 |
-| the built page by touch, both ways up | room 1; room 2 wrong first, its laugh, then right; the slope. No page error |
-| `roller.test.ts` | 56 of 56 |
-| planted faults | 19 of 19 red in the end; two were green at first (`logs/planted.txt`) |
-| tsc, generality | clean; PASS, none new |
-| the lock, 16 layouts | 100 of 100 stages unchanged |
-| the other tests that import these files, and ciTests | 237 files, 2,346 tests: none red |
-| stills looked at | `rooms-upright.webp`, `rooms-sideways.webp`, `edges-upright.webp`: the whole room is in view from its door, both ways up |
+| 1,440 scripted plays on foot (`logs/rooms.txt`) | none left in a room: 1,008 by the right rows, 288 of twelve random pushes, 144 with the thumb held through every drop; 0 frames inside a stone |
+| a child's hand that knows the way, rooms 1 to 6, Normal | 19, 26, 32, 24, 39, 39 s; thumb held: 32, 43, 52, 30, 64, 56 |
+| every arrangement times every place he can stand, 1,094 | it can always still be done from there |
+| the built page by one thumb, `npx tsx tools/testlink/leanplay.mjs`, both ways up, Normal and Easy | all six rooms (2 with the wrong push first), the slope and the arms to the way out: 28 of 28, no page error. That was before the curtain and the slab of stone |
+| `roller.test.ts`, `stoneArms.test.ts` | 66 of 66, 15 of 15; `litWord.test.ts` 6 of 6 |
+| planted faults (`logs/planted.txt`) | 51 of 51 red in the end; four were green at first |
+| the lock, 16 layouts | 100 of 100 live stages unchanged, with the vine change in |
+| tsc, generality, the audio tests | clean; PASS; 210 of 210 |
+| 54 vine, climb, ledge, touch and swing test files | 390 tests, none red |
+| stills looked at | `rooms-upright.webp`, `rooms-sideways.webp`, `the-hollow.webp`, `stirs.webp`, `edges-upright.webp`, `nine-words.webp`, the film in pictures |
 
-REPORTED, not checked by me: the rooms' solutions and `keeps` are DIRECT-54's solver's; the engine agreed with them wherever the plays went.
-NOT RUN: the whole test suite, drawcheck, clipcheck.
+At 5ff589122 the 237 files that import the toy list were green (2,346 tests); not run again since. NOT RUN: the whole suite, drawcheck, clipcheck. I have not HEARD the sigh; it is made of the game's own tones.
 
-## Before this
-The lean alone and shove-and-catch stay on the page until the rooms are played (494bb01e3; stills `one-breath`, `the-room`, `the-catch`).
+## Found and fixed on the way
+- A big one at rest right against the end wall was never judged, if he let go at that moment. The little one could sleep over its hollow and not be home. Both by the random hand, both have a test.
+- A plain vine let him off where a stone lay, and shut him out: room 6 (once 5) could not be done. A vine now lets him off on that stone's back.
 
 ## Where
-`roller.ts`, `pieces/rollerPiece.ts`, `rollerArt.ts`, `direct/brinkHarness.ts` (lays a room), `direct/rooms77.ts` (his numbers, my vines), `tools/difficulty/brinkHand.ts` (the hand), `brinkMap.ts` (the map; is he stuck?).
+`roller.ts`, `pieces/rollerPiece.ts`, `rollerArt.ts`, `direct/brinkLay.ts` (layRoom: one call, a room at any x), `brinkHarness.ts` (the toy), `rooms77.ts` (DIRECT-54's numbers, my vines; room 1's is DIRECT-62's), `vineTop.ts` stepOff, `tools/difficulty/brinkHand.ts`, `brinkMap.ts`. Hooks marked ENG-W6HERD in `engine.ts`, `types.ts`, `lay.ts`, `stageGenerator.ts`, `sfx.ts`, `audio.ts`, `threadFixtureStage.ts`. The lean alone (7-70) and shove-and-catch (7-71) stay on the page for now.

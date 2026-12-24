@@ -12,7 +12,7 @@ import { bootDone } from '../game/boot.ts';
 import { setDifficulty } from '../game/difficulty.ts';
 import { DIRECT_LEVELS } from '../game/direct/registry.ts';
 import { CATCH_ROOMS, CATCH_TOY, catchToyLayout, LEAN_TOY, leanToyLayout } from '../game/direct/leanHarness.ts';
-import { BRINK_ROOMS, BRINK_TOY, brinkToyLayout } from '../game/direct/brinkHarness.ts';
+import { BRINK_TOY, brinkToyLayout, TOY_ROOMS } from '../game/direct/brinkHarness.ts';
 import { threadFixtureLevel } from '../game/threadFixtureStage.ts';
 import { leanBreath } from '../game/roller.ts';
 import { sayLean } from '../game/leanWatch.ts';
@@ -56,7 +56,7 @@ export default function App() {
     const w = piece();
     if (kept.current || !w?.log.length) return;
     kept.current = true;
-    const p = now.current, head = `${new Date().toLocaleString()}, ${p.way === 'lean' ? 'LEAN' : `${NAME[p.way].toUpperCase()} from room ${(p.way === 'rooms' ? BRINK_ROOMS : CATCH_ROOMS)[p.room].n}`}, ${p.setting === 'easy' ? 'Easy' : 'Normal'}, a breath of ${leanBreath(p.setting === 'easy', 0)} s${p.way !== 'catch' ? `, then ${leanBreath(p.setting === 'easy', 1)}` : ' every time'}, sound ${sound.isMuted ? 'off' : 'on'}`;
+    const p = now.current, head = `${new Date().toLocaleString()}, ${p.way === 'lean' ? 'LEAN' : `${NAME[p.way].toUpperCase()} from room ${(p.way === 'rooms' ? TOY_ROOMS : CATCH_ROOMS)[p.room].n}`}, ${p.setting === 'easy' ? 'Easy' : 'Normal'}, a breath of ${leanBreath(p.setting === 'easy', 0)} s${p.way !== 'catch' ? `, then ${leanBreath(p.setting === 'easy', 1)}` : ' every time'}, sound ${sound.isMuted ? 'off' : 'on'}`;
     setPlays((was) => {
       const next = [...was, `${head}\n${sayLean(w, ended).lines.join('\n')}`].slice(-60);
       try { localStorage.setItem(KEY, JSON.stringify(next)); } catch { /* storage blocked: kept while the page is open */ }
@@ -104,7 +104,7 @@ export default function App() {
           </div>
           {pick.way !== 'lean' && (
             <div className="ft-row">
-              {(pick.way === 'rooms' ? BRINK_ROOMS : CATCH_ROOMS).map((q, i) => <button type="button" key={q.n} aria-label={`${NAME[pick.way]}, ${q.n}`} className={pick.room === i ? 'on' : ''} onClick={() => start({ ...pick, room: i })}>{q.n}</button>)}
+              {(pick.way === 'rooms' ? TOY_ROOMS : CATCH_ROOMS).map((q, i) => <button type="button" key={q.n} aria-label={`${NAME[pick.way]}, ${q.n}`} className={pick.room === i ? 'on' : ''} onClick={() => start({ ...pick, room: i })}>{q.n}</button>)}
             </div>
           )}
           <div className="ft-row">

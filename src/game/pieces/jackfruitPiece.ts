@@ -5,6 +5,7 @@
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import { sound } from '../audio.ts';
+import { drawFriend, wearFriends } from '../friendsPaint.ts'; // (ART-W6)
 import { JACK, JACK_DOWN, JACK_UP, landsAt, type JackRow } from '../jackfruit.ts';
 
 export const JACK_FRAMES = {
@@ -14,6 +15,8 @@ export const JACK_FRAMES = {
 type JackFrame = keyof typeof JACK_FRAMES;
 type G = CanvasRenderingContext2D;
 const baked = new Map<JackFrame, HTMLCanvasElement>(), INK = '#2a231d';
+/** in paint (ART-W6), once */
+let painted = false;
 /** a picture by its painted name: the one place a painted frame drops in */
 export function jackPic(name: JackFrame): HTMLCanvasElement | null {
   const had = baked.get(name);
@@ -24,7 +27,7 @@ export function jackPic(name: JackFrame): HTMLCanvasElement | null {
   const g = c.getContext('2d');
   if (!g) return null;
   g.scale(2, 2);
-  PAINT[name](g, f.w, f.h);
+  if (!drawFriend(g, name, 0, f.w, f.h)) PAINT[name](g, f.w, f.h);
   baked.set(name, c);
   return c;
 }
@@ -71,6 +74,7 @@ export class JackfruitPiece implements StagePiece {
     this.now = rows.map((row) => ({ row, at: NaN, x: row.x, done: false, landed: false }));
     this.whistle = JACK.whistle * (easy ? JACK.easy : 1);
     jackPic('jackfruit');
+    if (!painted) wearFriends(() => { if (!painted) { painted = true; const had = [...baked.keys()]; baked.clear(); had.forEach(jackPic); } });
     if (rows.some((r) => r.way === 'up')) jackPic('springRoot');
   }
   /** seconds from the start of the whistle to the landing */
