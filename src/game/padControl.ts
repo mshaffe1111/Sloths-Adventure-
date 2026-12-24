@@ -32,6 +32,10 @@ export function padClear(h: number): number {
   const b = Math.max(54, Math.min(80, 0.15 * h));
   return 1 - (2.45 * b + (h > 700 ? 34 : 10) + 8) / h;
 }
+/** and SIDEWAYS, how wide the strip at their edge is that they stand in (css px): to the inner side of Punch (1.55 + 1 of --b), a little air, and what a phone with a notch keeps free there */
+export function padAside(h: number): number {
+  return 2.55 * Math.max(54, Math.min(80, 0.15 * h)) + 44 + 8;
+}
 
 /**
  * on a trunk or a liana: a push this far up (upDy) that leans 45 degrees or more over (as far across as up) leaps off that way (-1, 1);
