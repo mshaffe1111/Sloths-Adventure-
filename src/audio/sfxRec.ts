@@ -154,9 +154,9 @@ export function recFor(name: string, arg: number | undefined, surface: Surface =
       const k = Math.max(0, Math.min(1, a));
       return { fx: 'crumble', as: 'stoneMoves', speed: 1.4 - 0.75 * k, db: -5 * (1 - k) };
     }
-    // (one great stone that comes down once, World 7: the falling rock's recording, 10 dB over World 4's many, which are kept soft; ENG-W5T)
+    // (one great stone that comes down once, World 7: the falling rock's recording, 10 dB over World 4's many, which are kept soft; `arg`: so much more, dB, where the music is louder; ENG-W5T)
     case 'rockFalls':
-      return { fx: 'rock', as: 'rockFalls', db: 10 };
+      return { fx: 'rock', as: 'rockFalls', db: 10 + a };
     case 'stoneClick':
       return { fx: 'pz_press', as: 'stoneClick', speed: 1.2, db: -2 };
     case 'punch':
