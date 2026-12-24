@@ -352,6 +352,11 @@ export const SFX: Record<string, Fx> = {
     tone(core, { t, f0: 262, f1: 147, sweep: secs, attack: secs * 0.14, dec: secs * 0.8, peak: 0.085, dst: d });
     tone(core, { t: t + secs * 0.94, f0: 98, dec: 0.4, attack: 0.02, peak: 0.2, dst: d });
   },
+  /** [ENG-W7HEAD] a great stone head up there calls (pieces/headPiece.ts): "hoo, hoo", the second lower. `arg` as the snore's */
+  headCall(core, _k, arg = 9) {
+    const t = core.ctx.currentTime, f = arg >= 10 ? 1.45 : 1, v = ((arg % 10) || 1) / 9, d = out(core, 0.85 * v);
+    for (const [at, k, len] of [[0, 1, 0.22], [0.3, 0.84, 0.42]] as const) { tone(core, { t: t + at, f0: 233 * f * k, f1: 220 * f * k, sweep: len, attack: 0.04, dec: len, peak: 0.24, dst: d }); tone(core, { t: t + at, f0: 466 * f * k, f1: 440 * f * k, sweep: len, attack: 0.05, dec: len * 0.8, peak: 0.07, dst: d }); noise(core, { t: t + at, type: 'bandpass', f0: 480 * f * k, q: 3, peak: 0.05, attack: 0.04, dec: len * 0.7, dst: d, pink: true }); }
+  },
   /** [ENG-W7HEAD] a great stone head asleep (pieces/headPiece.ts): a rasp in, a long breath out. `arg` its loudness 1 (far) to 9; from 10 on the second head's: higher, and a small whistle as the air goes */
   headSnore(core, _k, arg = 9) {
     const t = core.ctx.currentTime, two = arg >= 10, v = ((arg % 10) || 1) / 9, d = out(core, 0.8 * v), f = two ? 1.5 : 1;

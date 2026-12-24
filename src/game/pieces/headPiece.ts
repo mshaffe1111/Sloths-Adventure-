@@ -11,7 +11,7 @@ import { sound } from '../audio.ts';
 import { PHYS } from '../physics.ts';
 import { drawBar, drawBed, drawBreath, drawHead, drawHeadWindow, drawLamps, drawPlug, drawPost, drawTrap, drawWallFace } from '../headArt.ts';
 import { HEAD_MOMENTS, headOpens } from '../headMoments.ts';
-import { HEAD, Pair, TWO, type Ball, type HeadEvent, type HeadLaid } from '../headRoll.ts';
+import { HEAD, Pair, shutOf, TWO, type Ball, type HeadEvent, type HeadLaid } from '../headRoll.ts';
 
 /** (`done`: it has come to its end, and he is his own again: it is a stone to stand on; `over`: he is in a hop from one to the other) */
 export type HeadOn = 'waits' | 'on' | 'hop' | 'over' | 'off' | 'up' | 'done';
@@ -36,7 +36,7 @@ export class HeadPiece implements StagePiece {
   private readonly traps: Platform[];
   private t = 0; private offT = 0; private sits = NaN; private from = { x: 0, y: 0 };
   readonly looks: [Look, Look] = [plain(), plain()];
-  private free = false; private ran = 0; /** the one he has just hopped off (-1: none) */ private loose = -1; private cost = false; private lone = 0; private readonly gone: number[]; private readonly taken: [boolean, boolean] = [false, false];
+  private free = false; private ran = 0; /** the one he has just hopped off (-1: none) */ private loose = -1; private away = 0; private cost = false; private lone = 0; private readonly gone: number[]; private readonly taken: [boolean, boolean] = [false, false];
   private bits: Bit[] = [];
   /** the bar of this floor: he is over it now; it is behind him, or has had him */
   private over = false; private met = -1;
@@ -93,7 +93,8 @@ export class HeadPiece implements StagePiece {
       // (the round one rolls evenly; the other in threes)
       w.rumble -= Math.abs(q.x - xs[n]);
       if (w.rumble < 0 && !q.air && Math.abs(q.vx) > 40) { const loud = mine ? 1 : this.near(q, host) * 0.8; w.rumble = n ? 45 : 52; if (n) this.beat = (this.beat + 1) % 3; if (loud > 0.1) sound.playLand((n ? (this.beat ? 0.1 : 0.2) : 0.14) * loud); }
-      if (P.two && q.asleep && (w.snore += dt) > SNORE) { w.snore = n * 0.7; if (!this.taken[n]) sound.playHeadSnore(n as 0 | 1, this.near(q, host) * 0.8); }
+      if (P.two && q.after && q.edge) { if ((w.snore += dt) > 2.2) { w.snore = 0; w.oh = 1; sound.playHeadCall(n as 0 | 1, Math.max(0.35, this.near(q, host))); } }
+      else if (P.two && q.asleep && (w.snore += dt) > SNORE) { w.snore = n * 0.7; if (!this.taken[n]) sound.playHeadSnore(n as 0 | 1, this.near(q, host) * 0.8); }
     });
 
     // and he with it: the engine's own step has him over its middle, whatever it does under him
@@ -115,7 +116,7 @@ export class HeadPiece implements StagePiece {
     const blink = this.t % HEAD.blink < 0.14;
     L.forEach((q, n) => {
       const w = this.looks[n], mine = n === this.who && this.on !== 'waits' && this.on !== 'done', shut = blink || q.bed || q.ended || q.asleep, want = q.asleep && mine ? [this.t % 5 < 1.6 ? 0.55 : 0, 0] : !P.two && (this.on === 'waits' || this.on === 'done') ? [0, 0] : [shut ? 0 : 1, shut ? 0 : 1];
-      for (const i of [0, 1]) w.open[i] += (want[i] - w.open[i]) * Math.min(1, dt * (blink ? 30 : 9)); w.look += (q.look - w.look) * Math.min(1, dt * 16);
+      for (const i of [0, 1]) w.open[i] += (want[i] - w.open[i]) * Math.min(1, dt * (blink ? 30 : 9)); const to = q.friend !== null ? Math.sign(q.friend - q.x) : q.look; w.look += (to - w.look) * Math.min(1, dt * 16);
     });
     if (P.two) this.alone(dt, host);
     if (!P.two) { if (Math.abs(p.y - b.y) < 900) this.view(host, b.k + (b.air ? 1 : 0), b.x, b.top, b.ended); }
@@ -131,6 +132,7 @@ export class HeadPiece implements StagePiece {
     else if (e === 'meet') { for (const q of this.looks) { q.press = 0.6; q.oh = 1; } if (loud > 0.3) host.shake(0.2); sound.playLand(loud); this.dust((this.pair.balls[0].x + this.pair.balls[1].x) / 2, b.y + 10, 6); host.moment?.(HEAD_MOMENTS.met); }
     else if (e === 'goes' || e === 'turns') { if (loud > 0.4) sound.playPuzzle('lift'); }
     else if (e === 'bed') { w.press = 0.8; host.shake(0.12); sound.playStoneHears(); this.dust(b.x, b.y + HEAD.r, 4); }
+    else if (e === 'after') { w.oh = 1; if (loud > 0.15) sound.playHeadCall(n, loud); }
     else if (e === 'eye') sound.playPuzzle('lift');
     else if (e === 'yawn') { sound.playStoneSigh(); host.shake(0.2); if ((this.pair.landings.find((l) => l.k === b.k)?.misses ?? 0) >= 2) host.moment?.(HEAD_MOMENTS.missed); }
     else if (e === 'opens') { const i = this.pair.landings.findIndex((l) => l.k === b.k), f = this.row.path[b.k]; if (this.traps[i]) this.traps[i].broken = true; host.shake(0.35); sound.playCrumble(); this.dust(f.land!.rest, f.y + 20, 9); host.moment?.(headOpens(i)); }
@@ -143,6 +145,8 @@ export class HeadPiece implements StagePiece {
   /** he is on neither: whichever he comes down on takes him; near one that sleeps he is brought over its middle */
   private waits(host: PieceHost) {
     const p = host.player, L = this.pair.balls; if (p.climbing) return;
+    // (he has hopped off one: clear of it, not down on it again)
+    if (this.loose >= 0 && !p.grounded && this.away) { const b = L[this.loose], d = (p.x - b.x) * this.away; if (d < WIDE / 2 + 26) p.vx = this.away * Math.max(TWO.off, Math.abs(b.vx) + 90); else this.away = 0; }
     if (p.grounded) this.loose = -1; // (down again, on the floor or on the same one: then he is on it as before)
     for (const b of L) {
       if (b.bed || b.ended || this.taken[b.n]) continue;
@@ -158,12 +162,12 @@ export class HeadPiece implements StagePiece {
     const rise = p.vy < 0 ? -p.vy / PHYS.gravUp : 0, h = b.top - p.y + (p.vy < 0 ? (p.vy * p.vy) / (2 * PHYS.gravUp) : 0), v = Math.max(0, p.vy), g = PHYS.gravDown; if (h <= 0) return;
     const t = Math.max(1 / 30, rise + (Math.sqrt(v * v + 2 * g * h) - v) / g); p.vx = Math.max(-most, Math.min(most, (b.x + b.vx * t - p.x) / t));
   }
-  /** a hop with his thumb toward the other, near and on this floor: over to it, and that is no word. A hop off one that sleeps on a landing, with the other left behind somewhere: he is his own, and can go for it */
+  /** a hop with his thumb toward the other, near and on this floor: over to it, and that is no word. A hop off the one he is on, on a landing, with the other left up there: he is his own, and can go for it */
   private hops(lean: number, host: PieceHost) {
     const b = this.ball, o = this.pair.balls[1 - this.who], p = host.player; if (!lean || p.vy >= 0) return;
     if (!b.air && !o.air && o.k === b.k && !o.bed && !o.ended && !this.taken[o.n] && (o.x - b.x) * lean > 0 && Math.abs(o.x - b.x) <= TWO.over) { this.on = 'over'; b.unsay(TWO.took); this.over = false; this.met = this.met === b.k ? b.k : -1; return; }
     if (b.land && o.k !== b.k && !b.air && b.hole === null) b.unsay(TWO.took, true);
-    if (b.asleep && b.land && o.k !== b.k) { this.on = 'waits'; this.loose = this.who; this.say('leaves', host); }
+    if (b.land && o.k < b.k && !b.air && b.hole === null) { this.on = 'waits'; this.loose = this.who; this.away = lean; this.say('leaves', host); }
   }
   private goesOver(host: PieceHost) {
     const p = host.player, n = (1 - this.who) as 0 | 1, o = this.pair.balls[n]; this.roof(p); this.aims(o, p, HEAD.draw.most + Math.abs(o.vx));
@@ -193,8 +197,9 @@ export class HeadPiece implements StagePiece {
   private view(host: PieceHost, at: number, x: number, top: number, ended: boolean) {
     const v = host.view, f = this.row.path[Math.min(at, this.row.path.length - 1)], foot = top + 2 * HEAD.r;
     if (ended) { const h = this.row.homes; host.frame(h ? { x0: Math.max(Math.min(...h) - 90, x - 420), x1: Math.min(Math.max(...h) + 90, x + 420), y0: top - 130, y1: foot + 60 } : { x0: x - 160, x1: x + 380, y0: top - 130, y1: foot + 60 }); return; }
-    if (f.land) { host.frame({ x0: Math.min(...f.land.beds, f.x) - 100, x1: Math.max(...f.land.beds, f.x) + 100, y0: Math.min(top - 120, f.y - (f.land.eyes ? 320 : 250)), y1: f.y + 70, wide: 2 }); return; }
-    const a = f.x - f.way * (HEAD.shut + 20), c = f.x + f.way * (HEAD.open + HEAD.past + HEAD.r); host.frame({ x0: Math.min(a, c), x1: Math.max(a, c), y0: top - 120, y1: foot + (v.h > v.w ? 480 : 345) });
+    // (who waits on the floor over a landing to be fetched is in the picture too)
+    if (f.land) { const up = this.pair.balls.some((q) => q.after && q.k === at - 1); host.frame({ x0: Math.min(...f.land.beds, f.x) - 100, x1: Math.max(...f.land.beds, f.x) + 100, y0: Math.min(top - 120, up ? this.row.path[at - 1].y - 2 * HEAD.r - 24 : f.y - (f.land.eyes ? 320 : 250)), y1: f.y + 70, wide: 2 }); return; }
+    const a = f.x - f.way * (shutOf(f) + 20), c = f.x + f.way * (HEAD.open + HEAD.past + HEAD.r); host.frame({ x0: Math.min(a, c), x1: Math.max(a, c), y0: top - 120, y1: foot + (v.h > v.w ? 480 : 345) });
   }
   respawn(host?: PieceHost) {
     const k = this.pair.two && host ? this.floorOfFlag(host.player.y) : 0; this.free = false; this.ran = 0; this.loose = -1; this.on = 'waits'; this.met = -1; this.over = false; this.who = 0; this.taken[0] = this.taken[1] = false;
@@ -215,7 +220,7 @@ export class HeadPiece implements StagePiece {
     if (layer === 'world') {
       this.row.path.forEach((f, k) => {
         if (!sees(f.y)) return; const up = (k ? f.y - this.row.path[k - 1].y : 300) - HEAD.slab;
-        if (!f.land) { drawPost(ctx, f.x - f.way * (HEAD.shut + HEAD.r + 15), f.y, up); drawLamps(ctx, f.x, f.y, f.way, k - b.k, this.t); return; }
+        if (!f.land) { drawPost(ctx, f.x - f.way * (shutOf(f) + HEAD.r + 15), f.y, up); drawLamps(ctx, f.x, f.y, f.way, k - b.k, this.t); return; }
         const i = P.landings.findIndex((l) => l.k === k), l = P.landings[i], mid = (f.land.beds[0] + f.land.beds[1]) / 2, half = Math.abs(f.land.beds[0] - f.land.beds[1]) / 2 + HEAD.r + 38; for (const s of [-1, 1]) drawPost(ctx, mid + s * half, f.y, up);
         if (f.land.eyes) drawWallFace(ctx, f.land.rest, f.y, f.land.beds[0] < f.land.beds[1] ? l.eyes : [l.eyes[1], l.eyes[0]], l.yawn, this.gone[i], this.t);
         drawTrap(ctx, f.land.rest, f.y, TWO.hole, HEAD.slab, this.gone[i]); f.land.beds.forEach((x, n) => { const q = P.balls[n]; drawBed(ctx, x, f.y, n as 0 | 1, !l.open && !q.bed && q.k === k ? 0.6 + 0.4 * Math.sin(this.t * 4) : 0); });
