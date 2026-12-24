@@ -109,7 +109,7 @@ export function linesSaid(id: string, bot: keyof typeof CAST_BOTS, setting: 'nor
   let end = '', last: { frame(pad: object): void } | null = null;
   try {
     try { localStorage.clear(); if (o.played) { localStorage.setItem('sloth_lessons', JSON.stringify(PLAYED)); } localStorage.setItem('sloth_difficulty', setting); } catch { /* none */ }
-    const r = firstTimer(id, seed, (CAST_BOTS as any)[bot][setting], { cap: o.cap ?? 1500, dotSetting: true, realInput: true, fresh: false, portrait: !!o.upright, onFrame: (sim) => { last = sim; frame(sim); } }); // eslint-disable-line @typescript-eslint/no-explicit-any
+    const r = firstTimer(id, seed, (CAST_BOTS as any)[bot][setting], { cap: o.cap ?? 1500, dotSetting: true, fresh: false, portrait: !!o.upright, onFrame: (sim) => { last = sim; frame(sim); } }); // eslint-disable-line @typescript-eslint/no-explicit-any
     end = r.end;
     // (the door: he stands there, the clear card waiting for the level's own lines, engine.ts linesHold, EXIT_LINES_MAX_S. The bot's run ends as he
     //  touches it)

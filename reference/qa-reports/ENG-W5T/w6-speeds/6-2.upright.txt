@@ -1,8 +1,0 @@
-base 4-3 upright {"frames":2106,"played":false,"W":21000,"H":2000,"tall":false,"canvas":[780,1688]}
-lv 6-2 upright {"frames":5653,"played":true,"W":20732,"H":1055,"tall":false,"canvas":[780,1688]}
-upright lv 6-2: set off 6 of 6: jackfruit:up v:seen v:stops v:eats v:burp v:gives
-upright base 4-3: the picture jumped 1 times at 1 places a round (3 rounds) (x13738 by 1486); not in the picture 0.0% of 5664 steps; would have cost a heart: 0 steps
-upright lv 6-2: the picture jumped 0 times at 0 places a round (2 rounds); not in the picture 1.0% of 5664 steps; would have cost a heart: 0 steps; set back on the road 70 times
-upright base 4-3 x1: middle 17 p95 28.7 worst 58 ms (5664 frames, every one drawn at 780x1688@q0) | over 33.4: 119 | over 50: 10 | over 85: 0 | to base: 1.000x middle, 1.000x p95
-upright lv 6-2 x1: middle 13 p95 20 worst 40.4 ms (5664 frames, every one drawn at 780x1688@q0) | over 33.4: 18 | over 50: 0 | over 85: 0 | to base: 0.765x middle, 0.697x p95
-exit 0

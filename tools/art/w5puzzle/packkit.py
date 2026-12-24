@@ -14,9 +14,7 @@ The beetle's last eight frames face left on the sheet: they are mirrored here, s
 streak) in Pokey's three throw poses is dropped (only his body is kept: the flying thing is the game's own, drawn where it really is).
 """
 import importlib.util
-import io
 import os
-import subprocess
 import sys
 import numpy as np
 from PIL import Image
@@ -253,8 +251,8 @@ for folder, sheet, idx, name, sc, opt in WANT:
     ax = float((foot * np.arange(img.width)).sum() / max(1e-6, foot.sum()))
     frames.append((name, img, ax, hand, opt['game'] / sc))
 
-# the cupcake, from World 5's own props atlas as it was (it left the sheet on 12-23: no level draws it there)
-w5 = Image.open(io.BytesIO(subprocess.check_output(['git', '-C', ROOT, 'show', 'd9f4d86501a1b1b388415d2a08f3b6daf543b54f:src/assets/props/w5-props.webp']))).convert('RGBA')
+# the cupcake, from World 5's own props atlas
+w5 = Image.open(os.path.join(ROOT, 'src/assets/props/w5-props.webp')).convert('RGBA')
 cake = w5.crop((620, 1329, 620 + 112, 1329 + 147))
 cake = cake.crop(cake.getbbox())
 cake = cake.resize((round(cake.width * 0.6), round(cake.height * 0.6)), Image.LANCZOS)

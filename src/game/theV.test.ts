@@ -21,8 +21,7 @@ import { threadFixtureConfig, threadFixtureFor, threadFixtureLevel } from './thr
 import { V_AT, V_TOY, vRow, vToyLayout } from './direct/theVHarness.ts';
 import { hangOf, inMud, MUD_OFF, pokeTimes, standFor, TOES, V, V_HELP, V_MOMENTS, type VRow } from './theV.ts';
 import { RINGS_HELP } from './ringsUp.ts';
-import { SKY_HOURS } from './skyHours.ts';
-import { mudHour, paintV, V_FRAMES, WAKE_LONG, type VFrame } from './theVArt.ts';
+import { paintV, V_FRAMES, WAKE_LONG, type VFrame } from './theVArt.ts';
 import type { PieceHost } from './stagePiece.types.ts';
 import { ROPE_FRAMES } from './heroRopeData.ts';
 import { ROPE_K } from './heroRope.ts';
@@ -297,32 +296,6 @@ test('cross: two in a row with 1.2 s between them, then a rest; never on Easy', 
       else assert.ok(gaps[0] >= V.again - 0.05 && gaps[0] < V.again + 0.2 && gaps[1] >= V.pause.normal + 0.9 && gaps[2] < V.again + 0.2, `two, a rest, two: ${gaps.map((g) => g.toFixed(2))}`);
     });
   }
-});
-
-test('he caught nothing, and sulks a second: only after a poke that had nobody, between two in a row never, and not a frame sooner or later for it does he poke again', () => {
-  for (const s of BOTH) {
-    setDifficulty(s);
-    onToy(() => {
-      const T = vRow(s), r = at(T.dry[0] + 60, DRY), q = piece(r).now[0];
-      until(r, 300, {}, () => q.since > 0);
-      run(r, 10, {}, () => assert.equal(q.sulkFor, 0));
-      until(r, 200, {}, () => q.since < 0);
-      const n = until(r, 90, {}, () => q.sulkFor === 0), p = V.pause[s];
-      assert.ok(Math.abs(n / 30 - V.sulkFor) < 0.07, `${s}: ${(n / 30).toFixed(2)} s`);
-      assert.ok(V.sulkFor < p && V.sulkFor < V.dry, 'over before he pokes again');
-    });
-  }
-  // (cross: after the first of two he comes again at once; after the second he sulks)
-  setDifficulty('normal');
-  onToy(() => {
-    const root = vRow('normal').crossRoots[1], r = at(root[0] + 30, LOW), q = piece(r).now[3], ends: number[] = []; let was = -1;
-    for (let n = 0; ends.length < 4 && n < 1500; n++) {
-      if (q.phase === 'rings' && q.u > 0.3 && Math.abs(r.p.x - q.px) < 34) r.frame(root[1] - q.px > q.px - root[0] ? { right: true } : { left: true }); else r.frame({});
-      if (was >= 0 && q.since < 0) ends.push(+(q.sulkFor > 0));
-      was = q.since;
-    }
-    assert.deepEqual(ends, [0, 1, 0, 1]);
-  });
 });
 
 test('one Pokey has met on a level before (known) comes to his first poke sooner; his rings are as long as ever', () => {
@@ -649,14 +622,4 @@ test('THE MUD BANK is one solid gray heap before the roots\' legs: no brown in i
   for (const c of colours) { const [r, gr, b] = rgba(c); assert.ok((r - b) / Math.max(r, gr, b) <= 0.2, `${c} is brown`); }
   for (const [u, c] of body.filter(([u]) => u <= 0.4)) assert.equal(rgba(c)[3], 1, `see-through at ${u}: ${c}`);
   onToy(() => assert.ok(!piece(at(vRow('normal').dry[0] + 120, DRY)).layers.includes('back'), 'it is not laid behind the roots'));
-});
-
-test('THE MUD BANK in every hour: a cold one lays half of itself over the clay, a warm one nothing: it is never browner than by day (6-6 by night, 6-2 by its white morning)', () => {
-  assert.equal(mudHour(null), null, 'by day: the plain clay');
-  const seen = { cold: 0, warm: 0 };
-  for (const [name, h] of Object.entries(SKY_HOURS)) {
-    const q = mudHour(h);
-    if (h.wood[2] > h.wood[0]) { seen.cold++; assert.deepEqual(q, [h.wood[0], h.wood[1], h.wood[2], h.wood[3] / 2], name); } else { seen.warm++; assert.equal(q, null, `${name}: warm wood over gray clay is brown`); }
-  }
-  assert.ok(seen.cold > 0 && seen.warm > 0, `${seen.cold} cold hours, ${seen.warm} warm ones`);
 });

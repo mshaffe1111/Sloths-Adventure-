@@ -78,16 +78,7 @@ export const CLAW_THICK = 38;
 export interface StiltRow { x: number; top?: number; w?: number }
 /** as laid: `foot`, the lowest ground or water's bed under it (`water` it goes down through first), or on down out of the world; `bare`: its top is in the open. `tide`: that water
  *  moves (tide.ts): it is this one of the stage's open waters, and the picture asks it where it stands (DIRECT-68, 12-23: laid at the highest mark, 6-8's stilts ended in the air) */
-export interface StiltRoot { x: number; w: number; top: number; foot: number; onto: boolean; water?: { y: number; clear: boolean; tide?: number }; bare: boolean; /** the earth it stands before that hangs clear over the ground, at its left, its middle and its right: each one's top and foot (earthFoot) */ earth?: ReadonlyArray<ReadonlyArray<readonly [number, number]>> }
-/** how far beside a stilt there must be earth too for it to stand before it (px): a bank's painted face leans back that far under its lip */
-const BESIDE = 24;
-/** where the earth ends that a stilt stands before as the water's top is at `y`: there is no water between him and the wood till then. Undefined: open water there, on one side at the least */
-export function earthFoot(earth: StiltRoot['earth'], y: number): number | undefined {
-  if (!earth) return undefined;
-  let low = Infinity;
-  for (const at of earth) { const s = at.find(([top, foot]) => top < y && foot > y); if (!s) return undefined; low = Math.min(low, s[1]); }
-  return low;
-}
+export interface StiltRoot { x: number; w: number; top: number; foot: number; onto: boolean; water?: { y: number; clear: boolean; tide?: number }; bare: boolean }
 const OUT_OF_SIGHT = -900;
 /** a stage's water as its roots stand in it: one that moves (`tide`, its place in the stage's open waters) is given at its LOWEST mark, so nothing hangs in the air when it is out */
 export interface ClawWater { kind?: string; x0: number; x1: number; y: number; bed?: number; tide?: number }
@@ -95,8 +86,7 @@ export function layStilts(rows: readonly StiltRow[], platforms: readonly StiltBo
   return rows.map(({ x, top = OUT_OF_SIGHT, w = 64 }) => {
     const at = platforms.filter((q) => q.art !== 'claw' && x >= q.x && x <= q.x + q.width), pool = water.find((q) => x > q.x0 && x < q.x1 && q.y > top);
     const low = Math.max(-Infinity, pool?.bed ?? -Infinity, ...at.filter((q) => q.y > top + 40).map((q) => q.y)), onto = low > -Infinity;
-    const earth = pool ? [x - w / 2 - BESIDE, x, x + w / 2 + BESIDE].map((c) => platforms.filter((q) => q.art !== 'claw' && c >= q.x && c <= q.x + q.width && q.height >= 90 && q.y > top && q.y + q.height < low - 40).map((q) => [q.y, q.y + q.height] as const)) : [];
-    return { x, w, top, foot: onto ? low : bottom + 80, onto, ...(pool ? { water: { y: pool.y, clear: pool.kind === 'clear', ...(pool.tide !== undefined ? { tide: pool.tide } : {}) } } : {}), bare: top > OUT_OF_SIGHT && !at.some((q) => q.y <= top && q.y + q.height >= top - 6), ...(earth.length && earth.every((q) => q.length) ? { earth } : {}) };
+    return { x, w, top, foot: onto ? low : bottom + 80, onto, ...(pool ? { water: { y: pool.y, clear: pool.kind === 'clear', ...(pool.tide !== undefined ? { tide: pool.tide } : {}) } } : {}), bare: top > OUT_OF_SIGHT && !at.some((q) => q.y <= top && q.y + q.height >= top - 6) };
   });
 }
 type StiltBox = Box & { type?: string; art?: string };

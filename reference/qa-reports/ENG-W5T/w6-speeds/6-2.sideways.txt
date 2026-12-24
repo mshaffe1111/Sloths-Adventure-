@@ -1,8 +1,0 @@
-base 4-3 sideways {"frames":2106,"played":false,"W":21000,"H":2000,"tall":false,"canvas":[1688,780]}
-lv 6-2 sideways {"frames":5653,"played":true,"W":20732,"H":1055,"tall":false,"canvas":[1688,780]}
-sideways lv 6-2: set off 6 of 6: jackfruit:up v:seen v:stops v:eats v:burp v:gives
-sideways base 4-3: the picture jumped 3 times at 2 places a round (3 rounds) (x7259 by 350, x13738 by 1237); not in the picture 0.0% of 5664 steps; would have cost a heart: 0 steps
-sideways lv 6-2: the picture jumped 0 times at 0 places a round (2 rounds); not in the picture 1.0% of 5664 steps; would have cost a heart: 0 steps; set back on the road 57 times
-sideways base 4-3 x1: middle 19.6 p95 27.8 worst 151.6 ms (5664 frames, every one drawn at 1688x780@q0) | over 33.4: 46 | over 50: 5 | over 85: 3 at x6850,y1340 111.4; x9330,y820 151.6; x11771,y820 136.9 | to base: 1.000x middle, 1.000x p95
-sideways lv 6-2 x1: middle 17.2 p95 23 worst 107.5 ms (5664 frames, every one drawn at 1688x780@q0) | over 33.4: 23 | over 50: 5 | over 85: 1 at x7571,y752 107.5 | to base: 0.878x middle, 0.827x p95
-exit 0

@@ -256,8 +256,6 @@ const out = await page.evaluate(async (src) => {
   return { png: c.toDataURL('image/png'), data, size: [c.width, c.height] };
 }, src);
 await browser.close();
-// (the sheet is PAINTED since 12-23, ART-W6: this would lay the flat ones over it)
-if (!process.argv.includes('--over-the-paint')) { console.error('src/assets/w6/neighbours.webp is painted (reference/art/w6-friends/WIRING.md): nothing written. --over-the-paint writes the flat stand-ins over it'); process.exit(1); }
 const png = path.join(process.env.TMPDIR || '/tmp', `neighbours-${process.pid}.png`), webp = path.join(root, 'src/assets/w6/neighbours.webp');
 fs.writeFileSync(png, Buffer.from(out.png.split(',')[1], 'base64'));
 execFileSync('python3', ['-c', 'import sys; from PIL import Image; Image.open(sys.argv[1]).save(sys.argv[2], quality=88, method=6)', png, webp]);

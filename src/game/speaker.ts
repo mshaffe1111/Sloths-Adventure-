@@ -16,19 +16,6 @@ export type SayWho = 'Dot' | 'Pokey' | 'Butler' | 'Flicker' | 'Otter';
 /** the speakers who stand in the stage, and the guide thing (GuideView.w5) that is each one's face */
 export const SPEAKER_KIND: Readonly<Partial<Record<string, GuideW5['kind']>>> = { Butler: 'butler', Flicker: 'flicker', Otter: 'otter' };
 
-/**
- * Who says a line of help (dotGuideWatch.ts STRUGGLE_LINES) and in what words: Dot while she is there. Away, it is Pokey's own thought, as every tip then is;
- * but one that CALLS him ("This way, Pokey! ...") is Flicker's while he is in the picture (by the story he is with him whenever she is not), and with
- * nobody there to call him he thinks the rest of it.
- */
-export function helpVoice(text: string, dot: boolean, flicker: boolean): { who: SayWho; text: string } {
-  if (dot) return { who: 'Dot', text };
-  const calls = (s: string): boolean => /\bPokey\b/.test(s);
-  if (!calls(text)) return { who: 'Pokey', text };
-  if (flicker) return { who: 'Flicker', text };
-  return { who: 'Pokey', text: text.split(/(?<=[.!?])\s+/).filter((s) => !calls(s)).join(' ') || text };
-}
-
 /** his line waits for him to come onto the screen this far past its x (px, a sideways screen), then it is never said */
 export const SPEAKER_WAIT = 600;
 /** a speaker's body, over and under his face (px): his card keeps off it */

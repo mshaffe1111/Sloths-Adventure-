@@ -12,7 +12,7 @@ inDark: [{ who: 'turtle', x: 4600, y: 762 }],
 |---|---|---|
 | `vine` | its line, where it leaves the roof, its foot, with nobody on it | 140 px long or more. He pulls it 46 px down (a stuck one 74): then its foot is 10 px or more over water, 24 or more over a floor |
 | `light` | on gray water: its middle, half its width; `last`, where the last of it lies | `r` 100 or more; a way out within 147 px of its edge |
-| `kind` | `'light'` stays open. `'heavy'` shuts once he lets go. `'stuck'` is the pull together, one a level | |
+| `kind` | `'light'` stays open. `'heavy'` shuts once he lets go. `'stuck'` is the pull together, one a level. `'shut'` is the one that never opens, one a level, and only with a stuck one | a shut one needs no way to its vine: lay it out of his reach |
 | `shuts` | heavy only, seconds to shut | 2.4 to 6; unset 3.2. Easy takes 1.4 times as long by itself |
 | `id` | a name, for a line about this one leaf | |
 | `fresh` | `true`: he takes it from the wood under it, never from the vine before it | |
@@ -46,6 +46,13 @@ How far apart two vines may hang, by how much lower the next one's foot is (Norm
 ## Who sits in the dark: `inDark`
 Two sleepy eyes in the dark; the light falls, and there they are, blinking. They are never a floor: lay a root under them. No light ever on them: refused.
 
+`otter` is the one off his stump, blushing, looking away; `otterBasket` holds his breath, cheeks out. These two only sit, they never pull. Feet at `y`.
+
+## All but one: `kind: 'shut'`
+`{ kind: 'shut', id: 'one', vine: { x, top, foot }, light: { x, r } }`. At noon **every other leaf in the level opens and stays open**; this one shakes when he first comes near (700 px), and holds.
+Its `light` is only the patch that stays dark: it lays no light on the water. That water is the darkest on the screen. The view widens once to show the leaf: lay its `top` low enough
+to be seen sideways. If he does hang on it, it shakes, nothing opens, and it does not keep him.
+
 ## The pull together
 He hangs; it opens halfway and sticks; each in `pull` comes 0.85 s after the last; with five, noon is about 6.3 s after he takes hold. His flicks are tugs, and bring the next one
 sooner. The heron has its bill on the vine, the turtle has the heron's tail, the calf the turtle's; the manatee takes the vine's end out in front. When it gives, over they go.
@@ -54,10 +61,16 @@ sooner. The heron has its bill on the vine, the turtle has the heron's tail, the
 
 ## The dark
 Lay the row that exists already: `dark: [{ x0, x1, floor }]`. The leaf sets how deep it is, thins it under an open leaf, and lifts it at noon.
+- levelCheck's rule of a light on every wide gap is for the full dark; this one is thin and is let off it. **So you look:** the next edge must be seen by eye in the darkest places, both shapes.
+- Every root in gray water there has moss with a light of its own, by itself.
+- At noon the warmth lies on what is behind the ground, and on the earth in its own brown. Shafts may fall on ground of any height.
 
 ## Lines
 - A line laid within 700 px before a vine goes as he first flies off that vine.
-- One may wait on `on: 'roof:open'`, `'roof:flew'`, `'roof:shut'`, `'roof:stuck'` or `'roof:noon'`, or be over with it: `unless: 'roof:flew'`. Each comes once a play. Of one leaf by its `id`: `'roof:flew:first'`.
+- One may wait on `on: 'roof:open'`, `'roof:flew'`, `'roof:shut'`, `'roof:stuck'`, `'roof:noon'` or `'roof:stays'` (the shut one shakes), or be over with it: `unless: 'roof:flew'`. Each comes once a play. Of one leaf by its `id`: `'roof:flew:first'`.
+
+- A line on `'roof:stuck'` has 5 s to be read before the pull becomes a show, which takes every card down.
+- After noon, when the lunch bell rings, everybody who pulled takes one step back. No row needed.
 
 ## Never
 - A light on the water row with an id beginning `roof:`.

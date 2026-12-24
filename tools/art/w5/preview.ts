@@ -68,9 +68,11 @@ function props(t: number) {
   // the pickup cake, floating
   stand('cakeIcon', 820, G - 120 + Math.sin(t * 3) * 4, 34);
   // a closing orchid on the rock, half shut
-  // up on the raised bank: a visitor who sat, the bell flower, the lantern
+  stand('wrappedChair', 1120, G + 4, 120);
+  // up on the raised bank: a visitor who sat, the hanging cocoon under the branch, the bell flower, the lantern
   stand('wrappedArmchair', 1380, G - 66, 118);
   drawW5Box(ctx, 'doilyLong', 1440, G - 262, 260, 46);
+  stand('cocoonHanging', 1570, G - 140, 120);
   stand('cocoonTorn', 1730, G - 66, 60);
   stand('orchidSprout', 1820, G - 66, 70);
   stand('bell', 1900, G - 150, 50);
@@ -81,6 +83,7 @@ function props(t: number) {
   stand('trunkA', 2420, G + 8, 150);
   drawCarving(ctx, 'trunkA', 2420, G + 8, (150 * 100) / w5Height('trunkA', 100), ["DON'T", 'EAT']);
   stand('flag', 2560, G + 4, 120);
+  stand('wrappedCup', 2660, G + 2, 34);
   stand('silkLump', 2720, G + 2, 26);
   stand('lantern', 2800, G + 4, 110);
   stand('totem', 2960, G + 6, 290);

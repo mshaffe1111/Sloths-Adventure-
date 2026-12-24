@@ -1,67 +1,7 @@
 # DIRECT-56: 5-6 "No Tea, Thank You"
 
-**STATE (12-23, 11:25 AM ET):** code c328157ac86249d019f222cbdd0e34a76884a00c, sent to ENG-W5JOIN for release B (its fallback: ae8cb86ffa4b11f7c34ad2c2293fbb4dd11bef04).
-**EXACT NEXT STEP:** ENG-LIGHT's own colour for the mist in 5-6's three stretches is the join's to take; the plain-input bots and the built page start to door on the joined build.
-
-## THE DAY OF 12-23: no two places alike (pictures: places/)
-
-| place | was | is |
-|---|---|---|
-| 2 the hill | flat | a green hill in three low steps, the table on its crown, a rose cloth |
-| 3 the bridge | flat | two tables on one great bough over a hollow you see down into; the only long bough for a butler |
-| 4 the ribbon | flat | on a rise past the bridge; Dot whips the cloth off |
-| 6 the terrace | flat | first table low, a step up between two pours, second table up there |
-| 7 the low butler | flat | the smallest table (220 px), the butler hung lowest |
-| 8 the raft | flat | table and flower on a bough hung by silk over open mist, a honey cloth, sky behind |
-| 9 over the top | flat | the ledge is one hop from the cloth's TOP, crossed while its butler pours; a table, two butlers and a chest up there |
-| 10 the trunk | flat | the last two butlers on a fallen, mossed trunk (5-7's painted limb) |
-
-Behind him: the forest at tea; a clearing from the broken boughs on; the forest at dusk from the trunk to the door (ENG-LIGHT). A chest of drawers in the table's wood in place of the crate. Candles on about
-half the tables, lanterns home. "Touch the door!" waits for the door (ENG-W5D, in the merge).
-
-### Found on the way, and cured
-1. **A place where every grown-up lost a try** (12 of 12): the butler stood over the ribbon, where he must stand still 2 s for Dot. The ribbon is safe now; two butlers pour over the way to it.
-2. **Dot's ribbon nobody met**: off the raised bridge everyone leapt onto the next table's cloth, so she never whipped it and "Sorry! Not sorry. Sorry!" was never said (4 page plays of 4). Both ribbon tables now stand past
-   any leap from the floor before them; a new test holds it (red on the old lay). I first blamed the ledge's height, and was wrong.
-3. **A wall he only finds by failing** (the lead's third point): my first climb could be made only from the cloth's top, and most bots stood under it. It is 150 px now, and a child's double jump makes it from the ground too.
-4. **A limb floor was invisible** in a stage with no backdrop: ENG-W5D's cure (509c91e86).
-5. My own slip: 4bc4a00f1 was pushed without waiting for its tests and did not build the level. Put right a minute later in df4fe4289.
-
-6. **He stood on his own name card as he spoke of it** (the lead, 8:42 AM). It stands a step short of the table's near end now, and reads from the step below in both shapes (places/09-his-table-*).
-
-### Cured by the cold reads of 12-23 (ENG-STEPFOOT, READ-2) and the lead's rulings
-1. **Between the last two butlers there was no place to stand**: 60 px between their spouts, about 10 of it dry. He stopped for the right one and the left one poured on his head. Now DRY = 124 px between any two
-   butlers in the level, with a test (places/08-log-dry-*: both pour, he stands between).
-2. **Touching the table's end was burnt**, right after "Wait under the table". A pour row can say `beside`: the tea falls on the cloth next to him (places/08-log-at-the-table-*); test with the rule planted out.
-3. **A child stood 11.4 s before the first dash** (8.6 s on Easy at the last two). Longest stand now 5.4 s (12 seeds, child and adult).
-4. Cards: "Slide down and creep under the cloth." only on the cloth's own floor and once; "He pours wherever you are, Pokey." as he comes to the first flower; "I am." is out; the steam's card goes past its table;
-   "One of these plants isn't like the others" is not said where the find lies under a cloth.
-5. The boughs over the mist hang on silk; no painted bank behind a drop (ENG-LIGHT's boughMist); a brave heart on the last table.
-**What I got wrong on the way:** I moved "I am." by guess three times before reading how the card queue drops a late line. My first margin for the table's end was too thin; its test caught it.
-
-### What it costs, by touch (bots 1-40, c3bd6846c; tries lost a run, mean)
-Normal: kid 1.4, child (fitted to the testers) 1.9, adult 1.0, middle 1.9, expert 1.4. Easy: 0 for all. It was 2.5, 3.6, 1.6, 2.2 and 2.4 this morning: most of what went was the unfair pour. **Under the lead's aim (4 and 2).**
-Longer runs were tried at the last two tables (470, 560, 640 px) and in the long room (480, 600, 700): none made it harder.
-By hand 1.1 (ENG-BOTS2, d8f81803a, REPORTED): sure 0, ordinary 0.2, child 1.3 tries a run, leaps only. Hardest leap for a child: 37 in 100 at x 16953 to 17533, ruled fair.
-
-### Left, worst first
-1. The level is easier than the aim, above. A decision for after release B.
-2. The plain-input bots were last run on 565ccf4d4 (358 of 360; two child runs rescued at x 1672 and x 9059, walls of 168 and 172 px; by touch nobody is).
-3. "He pours wherever you are, Pokey." asks for a tap on a save that has not read it.
-
-### Checks today
-| check | on | result |
-|---|---|---|
-| tsc; World 5 level, rude, danger, mist, silk, wayside, tea tests (256) | c328157ac | PASS |
-| lock, 3,264 builds, against the join's 967e46e5e with ENG-LIGHT a2e1a2f98 | c3bd6846c | only 5-6 moved |
-| what changed after the lock: 5-6's laid stage, both settings, value by value | c328157ac against ae8cb86ff | 7 boughs marked as hung (drawn only) and one card's end; nothing else |
-| castBots 1-40, touch, both settings | c3bd6846c | 360 of 360 unaided |
-| drawcheck 5-6, both shapes | c328157ac | PASS |
-| frame time against 4-3 (bar 1.2; REL-51's pairwalk) | ae8cb86ff | middle 0.76 upright, 0.87 sideways; p95 0.80, 0.88 |
-| page plays, all 13 lines in order | c3bd6846c two, c328157ac one | PASS |
-| built page start to door | e7360e132 (before the cold reads) | kid seed 1, both shapes: door, 191 s, 2 hearts lost. The adult's tape stopped at the pin's card, which waits for a tap the tape has not: not a fault of the level |
-| artUse | 0aaf516d3 | red, eight props nobody lays: the join's, known |
-| whole unit suite | not run | the join's |
+**STATE:** looked at again on the built page, cured, and ACCEPTED by the lead (12-22, every before/after pair opened at full size). Game code: 2460f119b6c0ecaca683f597cb143033a30d7d36, on J7 50bc1c35a.
+**EXACT NEXT STEP:** none in this lane; ENG-W5JOIN takes that hash, and the whole unit suite runs once on the join.
 
 ## LOOK AGAIN, the night of 12-22 (the pairs: look-again/pairs/)
 
@@ -151,10 +91,6 @@ child Easy 1, who leaned on the wall past the open flower till time ran out: the
 - A square hole shows at the foot of some steps (ENG-STEPFOOT's).
 
 ## Learned
-- When a place is raised or moved, fly every leap from the floor BEFORE it: what he can now reach is new too.
-- One butler never hits anyone who keeps running (he is late by design). Length alone asks nothing; two of them out of step do.
-- If every player of one kind loses a try at one place, it is a trap, whatever the median says. Trace the moment before tuning anything.
-- Two steps of the same height either side of a hill are painted as one floor through it: give the far side other heights.
 - After a join, read the page's cards in order, not only whether each is there: a card that comes back ("+1", "again") is holding another off.
 - A butler's line needs a butler on the screen when its turn comes: lay it where players stand and wait, and read that place off a play's log.
 - Prove "he cannot get past" from every place he can stand, the tops of things included, not from the floor alone.

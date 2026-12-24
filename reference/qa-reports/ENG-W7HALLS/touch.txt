@@ -1,0 +1,4 @@
+sideways: out at 25.4 s; rides: down up down down down; petals 3; 25.3 s  OUT. Hops 3; standing with the thumb off 16.5 s, the longest 3.6 s; no page error
+upright: out at 25.4 s; rides: down up down down down; petals 3; 25.4 s  OUT. Hops 3; standing with the thumb off 16.6 s, the longest 3.7 s; no page error
+sideways: out at 16.4 s; rides: up back; petals 1; 16.3 s  OUT. Hops 2; standing with the thumb off 8.1 s, the longest 4.0 s; no page error
+upright: out at 16.4 s; rides: up back; petals 1; 16.4 s  OUT. Hops 2; standing with the thumb off 8.2 s, the longest 4.0 s; no page error

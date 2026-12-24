@@ -72,14 +72,14 @@ export const STAGE_CLUES: Record<string, StageClue> = {
   '5-9': C('A Place Card', 'MR. POKEY, in careful writing. It took someone several tries.'),
   '5-10': C('A Full Cup', 'The cup at the head of the Queen\'s table is full. It always is.'),
   // ── World 6 · Deep Mangrove
-  '6-1': C('A Fork', 'One fork, very clean, stuck in a root.'),
-  '6-2': C('An Empty Rind', "The jackfruit's rind drifts by. Somebody has licked it clean."),
+  '6-1': C('Flat Water', 'The water between the roots lies flat and gray, and very patient.'),
+  '6-2': C('A Spear Tip', 'A spear tip breaks the water, turns to look at you, and sinks again.'),
   '6-3': C('A Stain', 'A stain on a leaf, about the shape of lunch.'),
-  '6-4': C('His Own Prints', 'Small claw marks in wet mud, heading out. None heading back.'),
-  '6-5': C('Lunch, Packed', "Dusk, by lantern. The otters are packing somebody's lunch."),
+  '6-4': C('Webbed Prints', 'The tide is out. Big webbed prints lead off into the roots.'),
+  '6-5': C('Noon', 'The sun is nearly straight overhead. Lunch is coming.'),
   '6-6': C('A Small Light', 'A small light rides on the satchel strap. It says it is just passing.'),
-  '6-7': C('The Wheel', 'Behind you the big wheel is still turning. Nobody asked it to stop.'),
-  '6-8': C('Ink', 'Black footprints lead up to the door. They are yours.'),
+  '6-7': C('Something of Dot\'s', 'A green feather tucked in the roots, where only you would look.'),
+  '6-8': C('Dry Wood', 'Up on the stilts the wood is dry, and you cannot hear the water.'),
   '6-9': C('Ripples', 'Ripples cross the gray, all of them coming from one place.'),
   '6-10': C('Half a Lunch', 'Half of the Reaver\'s lunch sits on a root, facing the path.'),
   // ── World 7 · Ancient Ruins (Dot is gone; Flicker is the light)
@@ -134,7 +134,3 @@ const ONWARD = C('The Trail Goes On', 'Meeca\'s trail goes on, north.');
 export function getStageClue(levelId: string): StageClue {
   return STAGE_CLUES[levelId] ?? ONWARD;
 }
-
-/** the card's heading. Worlds 1 to 5 are Meeca's trail; from World 6 on what he finds is mostly somebody else's, so it is the find's own name alone (the lead, 12-23): one
- *  that is hers says so in its title */
-export const clueHeading = (world: number, clue: StageClue): string => (world < 6 ? `Meeca's trail: ${clue.title}` : clue.title);

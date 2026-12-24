@@ -2,8 +2,7 @@
 import './headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { barkLit, CLAW_ROOT_PIECE, dressOf, mossNow } from './pieces/clawRootPiece.ts';
-import { SKY_HOURS, setSkyHour } from './skyHours.ts';
+import { CLAW_ROOT_PIECE, dressOf } from './pieces/clawRootPiece.ts';
 
 /** the trunk drawn once over this water: every picture put down (its canvas, and the smoothing it was put down with), and the smoothing after */
 function drawn(water: { y: number; clear?: boolean } | undefined, how: 'gray' | 'clear') {
@@ -57,26 +56,4 @@ test('the bark fills the trunk as far as it leans out: no slit of sky inside its
   const trunk = seen.filter((q) => q.out[0] < 1203 && q.out[1] > 1377);
   assert.ok(trunk.length >= 2, `${trunk.length} lengths of trunk seen`);
   for (const q of trunk) assert.ok(q.fill[0] <= q.out[0] && q.fill[1] >= q.out[1], `it runs ${q.out.map(Math.round)}, filled ${q.fill.map(Math.round)}`);
-});
-
-test('in a dark hour the moss on a great trunk is no lighter than its bark, and green (6-9: a pale gray plume, like smoke stuck on; READ-2); by day it stands out light', () => {
-  const rgb = (h: string) => [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16)), light = (h: string) => { const [r, g, b] = rgb(h); return 0.3 * r + 0.59 * g + 0.11 * b; };
-  let dark = 0;
-  try {
-    for (const stem of Object.keys(SKY_HOURS)) {
-      setSkyHour(stem);
-      if (!SKY_HOURS[stem].mark) { assert.ok(light(mossNow()[2]) > light(barkLit()), stem); continue; }
-      dark++;
-      for (const m of mossNow()) { const [r, g, b] = rgb(m); assert.ok(light(m) <= light(barkLit()) && g > r * 1.5 && g > b * 1.5, `${stem}: ${m}`); }
-    }
-  } finally { setSkyHour(null); }
-  assert.ok(dark >= 2);
-});
-
-test('the lengths of a tall trunk lie over one another, and the lowest runs on under its foot: no hair of sky between two of them at any size of the view', () => {
-  const lens = drawn(undefined, 'gray').put.filter((p) => p.to[0] >= 1180 && p.to[2] <= 180 + 20 && p.to[3] > 300).sort((a, b) => a.to[1] - b.to[1]);
-  assert.ok(lens.length >= 2, `${lens.length} lengths in the picture`);
-  for (let i = 1; i < lens.length; i++) { const over = lens[i - 1].to[1] + lens[i - 1].to[3] - lens[i].to[1]; assert.ok(over >= 2 && over <= 6, `${over} px`); }
-  const foot = drawn(undefined, 'gray').put.find((p) => p.to[2] > 200 && Math.abs(p.to[1] - (628 - 160)) < 1);
-  assert.ok(foot && lens.at(-1)!.to[1] + lens.at(-1)!.to[3] >= foot.to[1] + 2, 'under its foot');
 });

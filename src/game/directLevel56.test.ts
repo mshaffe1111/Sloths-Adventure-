@@ -16,15 +16,14 @@ import { DOT_HINTS, findStage } from './finds.ts';
 import { DOT_LINES } from './dotLinesData.ts';
 import { W5_DOT_LINES } from './w5Lines.ts';
 import { layDirect, type Beat, type DirectLayout, type Setting } from './direct/lay.ts';
-import { DRY, LEVEL_56, LINE_IDS_56, LINES_56, MARKS_56, NEED, Y56 } from './direct/level56.ts';
+import { LEVEL_56, LINE_IDS_56, LINES_56, MARKS_56, NEED, Y56 } from './direct/level56.ts';
 import { validateStage } from './levelCheck.ts';
 import { withGoals } from './goals.ts';
 import { easyStage } from './easyMode.ts';
 import { pickupCheck } from './petalPass.ts';
 import { setDifficulty } from './difficulty.ts';
 import { RealPlay } from './realPlay.ts';
-import { HALF, newPourer, POUR, RUDE_LINES, stepPourer, THIRST, type Pourer } from './w5Rude.ts';
-import { dueLine, laidThings, START_AFTER_MS } from './wayside.ts';
+import { RUDE_LINES, THIRST } from './w5Rude.ts';
 import type { RudePlay } from './w5RudePlay.ts';
 
 const SETTINGS: Setting[] = ['normal', 'easy'];
@@ -37,6 +36,7 @@ const rude = (sim: RealPlay) => (sim.e as unknown as { w5: { rude: RudePlay } })
 /** the lead's words for 5-6, verbatim (reference/handoffs/briefs-1222/direct-56.txt): the one place a test holds them */
 const WORDS = {
   tree: "Be rude. I'm not very good at that.",
+  treeDot: 'I am.',
   tea: 'Tea, sir? It is always warm.',
   teaPokey: 'It smells lovely.',
   pull: 'Sorry! Not sorry. Sorry!',
@@ -48,7 +48,7 @@ const WORDS = {
   noDot: "That was the rudest thing you've ever said.",
 } as const;
 type Word = keyof typeof WORDS;
-const WHO: Record<Word, string> = { tree: 'Pokey', tea: 'Butler', teaPokey: 'Pokey', teaDot: 'Dot', pull: 'Dot', flower: 'Pokey', flowerDot: 'Dot', tag: 'Pokey', no: 'Pokey', noDot: 'Dot' };
+const WHO: Record<Word, string> = { tree: 'Pokey', treeDot: 'Dot', tea: 'Butler', teaPokey: 'Pokey', teaDot: 'Dot', pull: 'Dot', flower: 'Pokey', flowerDot: 'Dot', tag: 'Pokey', no: 'Pokey', noDot: 'Dot' };
 
 test('the registry: 5-6 is its hand-made file on both settings, the same stage on every build; its row, journal, clue and hint as the lead gave them', () => {
   for (const s of SETTINGS) {
@@ -82,12 +82,7 @@ test("the words, verbatim, each held in one place, laid in road order by their s
     // (the two lessons the level is about are its own lines, so they are never crowded out; each well before its thing)
     const M = MARKS_56[s], x = (t: string) => all(s, 'says').filter((q) => q.text === t).map((q) => q.x);
     assert.equal(x(RUDE_LINES.cloth).length, 1); assert.equal(x(RUDE_LINES.pour).length, 1);
-    assert.ok(M.pourers[0].x0 - x(RUDE_LINES.pour)[0] >= 450, `${s}: a lesson too close to its thing`);
-    // (the lead, 12-23: "Slide down and creep under the cloth" only on the cloth's own floor, the cloth in view: said over the dip before it, "slide down" read as "drop into the hole")
-    const tell = x(RUDE_LINES.cloth)[0], own = LEVEL_56.layouts[0][s].beats.flatMap((b) => b.floors ?? []).filter((q) => q.y === M.cloths[0].y && q.x0 <= M.cloths[0].x0 && q.x1 >= M.cloths[0].x1);
-    assert.ok(own.length === 1 && tell >= own[0].x0 && M.cloths[0].x0 - tell >= 280 && M.cloths[0].x0 - tell <= 500, `${s}: the cloth's lesson at ${tell}, its floor from ${own[0]?.x0}, the cloth from ${M.cloths[0].x0}`);
-    // (the lead, 12-23: the pour's word as he comes out to the first flower, not 9 s later. And "I am." is out: it answered a line said 12 to 27 s before)
-    assert.ok(Math.abs(M.flowers[0].x - x(WORDS.flowerDot)[0]) <= 260, `${s}: the flower's word comes too late`);
+    assert.ok(M.cloths[0].x0 - x(RUDE_LINES.cloth)[0] >= 800 && M.pourers[0].x0 - x(RUDE_LINES.pour)[0] >= 450, `${s}: a lesson too close to its thing`);
     const steam = all(s, 'says').filter((q) => q.text === STEAM), burns = Math.min(...all(s, 'butlers2').flatMap((b) => ('hot' in b && b.hot ? ['x0' in b ? b.x0 : b.x] : [])));
     const table = M.cloths.find((q) => q.x1 > burns)!;
     assert.deepEqual(steam.map((q) => q.warn), [true], s);
@@ -123,8 +118,7 @@ test('where a miss costs: no creature, no wind; every gap in the ground is a rid
     assert.ok(!st.proto.w4 && !st.proto.cast);
     const M = MARKS_56[s];
     const wet = [...M.rides.map((r): [number, number] => [r.x0, r.x1]), ...[M.boughs, M.last].map((g): [number, number] => [g[0][0], g[g.length - 1][1]])].sort((a, b) => a[0] - b[0]);
-    // (the raft hung on silk, 7c, is one whole floor from bank to ledge: no gap in it to fall through. The boughs over the mist hang on silk too, and are hops: none is over 300 px)
-    const ground = all(s, 'floors').filter((q) => !q.thin || (q.hung && q.x1 - q.x0 > 400)).sort((a, b) => a.x0 - b.x0);
+    const ground = all(s, 'floors').filter((q) => !q.thin).sort((a, b) => a.x0 - b.x0);
     const gaps: Array<[number, number]> = [];
     for (let i = 1, x = ground[0].x1; i < ground.length; i++) { if (ground[i].x0 > x) gaps.push([x, ground[i].x0]); x = Math.max(x, ground[i].x1); }
     assert.deepEqual(gaps, wet);
@@ -200,23 +194,6 @@ test('no ledge can be leapt from a tablecloth: from the TOP of the cloth before 
   }
 });
 
-test("a table with Dot's ribbon is never leapt onto from the floor before it: every take-off, second jump and leaf (12-23: off the raised bridge everybody landed on its cloth, and she never pulled)", () => {
-  for (const s of SETTINGS) {
-    const M = MARKS_56[s], floors = all(s, 'floors').filter((q) => !q.thin || q.limb);
-    played(s, () => {
-      const tied = all(s, 'tugs').flatMap((g) => (g.kind === 'cloth' ? [M.cloths.find((c) => c.id === g.cloth)!] : []));
-      assert.equal(tied.length, 2);
-      for (const c of tied) {
-        const from = floors.filter((q) => q.x1 <= c.x0 && q.y < c.y).sort((a, b) => b.x1 - a.x1)[0];
-        for (const off of [60, 25, 3]) for (let gap = 6; gap <= 30; gap += 3) {
-          const at = leap(new RealPlay('5-6', 1), { x: Math.max(from.x0 + 20, from.x1 - off - 190), y: from.y }, from.x1 - off, gap, 170);
-          assert.ok(!(at.x > c.x0 - 20 && at.y < c.y - 50), `${s}: ${off} px before the end of the floor at ${from.x1}, the second jump ${gap} frames on: on the cloth ${c.id} at ${Math.round(at.x)}`);
-        }
-      }
-    });
-  }
-});
-
 test("a ride IS the way (the lead, 12-22): with the trolley away, his best double jump with the leaf from the lip never lands on the far bank, both settings", () => {
   for (const s of SETTINGS) played(s, () => {
     for (const [n, g] of MARKS_56[s].rides.entries()) {
@@ -256,44 +233,6 @@ test('the turn, played as he finds it: he stands by the flower till the butler t
     assert.deepEqual([peeks, dozed], [THIRST.need[s === 'easy' ? 1 : 0], 0], `${s}: peeks, frames poured on`);
     assert.ok(hid > 10, `${s}: he was never under the cloth (${hid} frames)`);
   });
-});
-
-test('between two butlers there is a place to stand (the lead, 12-23): their spouts never come nearer to each other than DRY, so he and a step fit between, and a pour from either never reaches him there; both settings', () => {
-  for (const s of SETTINGS) {
-    let pairs = 0;
-    for (const b of LEVEL_56.layouts[0][s].beats) {
-      const p = (b.butlers2 ?? []).flatMap((q) => (q.kind === 'pour' ? [q] : [])).sort((a, c) => a.x0 - c.x0);
-      for (let i = 1; i < p.length; i++) {
-        pairs++;
-        const dry = p[i].x0 - p[i - 1].x1 - 2 * (POUR.half + POUR.body);
-        assert.ok(p[i].x0 - p[i - 1].x1 >= DRY && dry >= 2 * HALF + 30, `${s} ${b.name}: ${dry} px dry between ${p[i - 1].x1} and ${p[i].x0}`);
-      }
-    }
-    assert.ok(pairs >= 4, `${s}: ${pairs} pairs read`);
-  }
-});
-
-test('one who stands against a table\'s end is never poured on (the lead, 12-23: "Wait under the table", said Dot, and touching it was burnt): every table end in every butler\'s way, both settings, from any moment of his count; planted, without the ends: he is', () => {
-  for (const s of SETTINGS) {
-    setDifficulty(s);
-    const st = generateStage(generateAllLevels().find((q) => q.id === '5-6')!) as unknown as { proto: { w5: { rude: { pourers: Pourer[] } } } };
-    let ends = 0, planted = 0;
-    const stood = (b: Pourer, x: number, start: number) => { let q = newPourer({ ...b, start }), hits = 0; for (let t = 0; t < 12; t += 1 / 30) { const r = stepPourer(b, q, { x, feet: b.y, grounded: true, easy: s === 'easy' }, 1 / 30); q = r.s; hits += +r.hit; } return hits; };
-    for (const b of st.proto.w5.rude.pourers.filter((q) => !q.rail)) for (const [at, out] of b.ends ?? []) for (const off of [HALF, HALF + 8, HALF + 16]) for (const start of [0, 1, 2, 3]) {
-      ends++;
-      assert.equal(stood(b, at + out * off, start), 0, `${s}: the butler over ${b.x0}..${b.x1} pours on one ${off} px from the table's end at ${at}`);
-      planted += +(stood({ ...b, ends: undefined }, at + out * off, start) > 0);
-    }
-    assert.ok(ends >= 60 && planted >= 20, `${s}: ${ends} read, ${planted} poured on without the rule`);
-  }
-  setDifficulty('normal');
-});
-
-test('no word of a fern: the pin lies under a tablecloth (READ-2, 12-23)', () => {
-  const probe = { world: 5, mini: 6, ratio: 0, playedMs: START_AFTER_MS, shownL: false, shownH: false, fernOpen: true, shownF: false };
-  assert.equal(dueLine(probe)?.flag, 'F', 'planted: with no cloth laid it is said');
-  assert.deepEqual(laidThings({ rude: { cloths: [1] } }), ['cloth']);
-  assert.notEqual(dueLine({ ...probe, things: ['cloth'] })?.flag, 'F');
 });
 
 test('Easy is never harder: no cloth, dash, gap or pour longer, a heart by every flag, the same beats in the same order', () => {

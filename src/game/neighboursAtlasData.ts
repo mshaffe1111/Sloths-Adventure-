@@ -24,7 +24,6 @@ export const NEIGHBOUR_FRAMES = {
   'caiman-half': {x: 212, y: 1748, w: 524, h: 192, gw: 262, ax: 120, ay: 40, what: 'its mouth opening'},
   'caiman-wide': {x: 740, y: 1748, w: 524, h: 192, gw: 262, ax: 120, ay: 40, what: 'the yawn: its upper jaw straight up, nothing there to stand on'},
   'heron-body': {x: 844, y: 0, w: 208, h: 400, gw: 104, ax: 14, ay: 14, what: 'its body and legs, no neck: (ax, ay) is where the neck begins'},
-  'heron-root': {x: 1736, y: 84, w: 240, h: 360, gw: 120, ax: 19, ay: -144, what: 'the top of a sunken root under its feet, lost in the deep below: (ax, ay) is where its neck begins'},
   'heron-calm': {x: 844, y: 1944, w: 172, h: 80, gw: 86, ax: 42, ay: 8, what: 'its head and bill, seen from the side, looking left; the crown is the floor'},
   'heron-wide': {x: 0, y: 1944, w: 172, h: 92, gw: 86, ax: 42, ay: 8, what: 'its yawn'},
   'lap': {x: 1868, y: 1944, w: 92, h: 24, gw: 46, ax: 23, ay: 5, what: 'the water lapping where a body meets it: short flat dashes, never a ring'},

@@ -591,12 +591,6 @@ export function nudgeClear(bx: number, by: number, bw: number, bh: number, keeps
 /** ... and placed again it stands clear of where he and what is live may be a moment on, when there is such a place (px round each) */
 export const KEEP_ROOM = 56;
 
-/** the card hides him now: more than a corner of it (a twelfth of him) lies over his body. It goes faint until it is off him (DotGuide.tsx): on a wide phone, as he leaps, there is
- *  not always a way round him, and he must see where he comes down */
-export function cardHidesHim(v: GuideView, bx: number, by: number, bw: number, bh: number): boolean {
-  const p = pokeyRect(v, 0);
-  return overlap({ x0: bx, y0: by - BUBBLE_TAG_H, x1: bx + bw, y1: by + bh }, p) > ((p.x1 - p.x0) * (p.y1 - p.y0)) / 12;
-}
 /** Pokey's box on screen, grown by `m` */
 export function pokeyRect(v: GuideView, m = 24): Rect {
   const x = toScreenX(v, viewLeft(v));

@@ -1,4 +1,0 @@
-upright a 5-5 x1: middle 29.1 p95 51 worst 82.9 ms (2338 frames, every one drawn at 780x1688@q0) | over 33.4: 809 | over 50: 134 | over 85: 0 | to a: 1.000x middle, 1.000x p95
-upright b 4-3 x1: middle 28.6 p95 51.6 worst 79 ms (2106 frames, every one drawn at 780x1688@q0) | over 33.4: 683 | over 50: 141 | over 85: 0 | to a: 0.983x middle, 1.012x p95
-sideways a 5-5 x1: middle 33.5 p95 53.4 worst 94.7 ms (2338 frames, every one drawn at 1688x780@q0) | over 33.4: 1172 | over 50: 179 | over 85: 1 at x4359,y2450 94.7 | to a: 1.000x middle, 1.000x p95
-sideways b 4-3 x1: middle 35.3 p95 55.4 worst 77.9 ms (2106 frames, every one drawn at 1688x780@q0) | over 33.4: 1218 | over 50: 218 | over 85: 0 | to a: 1.054x middle, 1.037x p95

@@ -104,10 +104,7 @@ export function stampBug(ctx: G, name: BugFrame, x: number, y: number, k = 1, a 
   if (!c || a <= 0.01) return;
   const g = ctx.globalAlpha;
   if (a < 1) ctx.globalAlpha = g * a;
-  const fine = ctx.imageSmoothingQuality;
-  if (name === 'halo') ctx.imageSmoothingQuality = 'low'; // (a soft light has nothing fine in it: plainDraw.ts)
   ctx.drawImage(c, x - f.w * f.ax * k, y - f.h * f.ay * k * long, f.w * k, f.h * k * long);
-  ctx.imageSmoothingQuality = fine;
   if (a < 1) ctx.globalAlpha = g;
 }
 

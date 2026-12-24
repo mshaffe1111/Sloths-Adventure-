@@ -34,8 +34,6 @@ export interface SkyHour {
   gray: readonly [string, string, string];
   /** the sand, top to foot, at 0, 0.35, 0.62 (0.75 on the bed) and 1 */
   sand: readonly [string, string, string, string];
-  /** what the trees of an earlier hour are dyed with as this one comes over them (hourRow.ts): their paint times this, against its low light */
-  dye?: string;
 }
 export const SKY_HOURS: Readonly<Record<string, SkyHour>> = {
   w6noon: {
@@ -51,7 +49,6 @@ export const SKY_HOURS: Readonly<Record<string, SkyHour>> = {
     sand: ['#fffaea', '#f6ead0', '#ddcda8', '#b9a884'],
   },
   w6honey: {
-    dye: '#e0aa60',
     sun: '#ffeaa6',
     earth: [148, 104, 50, 0.32], edge: [255, 208, 116, 0.52], wood: [204, 156, 92, 0.38], pool: { col: '#fff0c4', a: 0.32 },
     clear: ['#ffe6a4', '#d6dc9c', '#7fae7e', '#3a7a62'], top: [[255, 232, 168, 0.5], [255, 246, 212, 0.78]], gray: ['#878885', '#6f706d', '#4b4d4a'],
@@ -109,46 +106,14 @@ export const SKY_HOURS: Readonly<Record<string, SkyHour>> = {
 };
 
 let now: { stem: string; hour: SkyHour } | null = null;
-let byPlace: ((x: number, coarse?: boolean) => SkyHour) | null = null, shown: SkyHour | null = null;
 /** as a stage starts: the set of strips it plays in, or null */
-export function setSkyHour(stem: string | null): void { byPlace = shown = null; now = stem !== null && SKY_HOURS[stem] ? { stem, hour: SKY_HOURS[stem] } : null; }
+export function setSkyHour(stem: string | null): void { now = stem !== null && SKY_HOURS[stem] ? { stem, hour: SKY_HOURS[stem] } : null; }
 export const skyHour = (): SkyHour | null => now?.hour ?? null;
 /** its name, for what keeps a baked picture ('' : none) */
 export const skyHourKey = (): string => now?.stem ?? '';
 /** a #rrggbb with an opacity of its own */
 export const thin = (hex: string, a: number): string => `rgba(${[1, 3, 5].map((k) => parseInt(hex.slice(k, k + 2), 16)).join(', ')}, ${a})`;
 export const css = (c: Rgba, k = 1): string => `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${+(c[3] * k).toFixed(3)})`;
-
-const hex3 = (h: string): number[] => [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16));
-const mixHex = (a: string, b: string, k: number): string => { const p = hex3(a), q = hex3(b); return `#${p.map((v, i) => Math.round(v + (q[i] - v) * k).toString(16).padStart(2, '0')).join('')}`; };
-const mixRgba = (a: Rgba, b: Rgba, k: number): Rgba => a.map((v, i) => +(v + (b[i] - v) * k).toFixed(3)) as unknown as Rgba;
-const mixed = new Map<string, SkyHour>();
-/** the hour between two, `k` of the way (in steps no eye finds), for what stands where one passes into the other (hourRow.ts): the earth, its lit edge and the soft light behind
- *  him. All else is the nearer one's */
-export function mixHours(a: string, b: string, k: number, coarse = false): SkyHour {
-  const n = coarse ? Math.round(k * 6) * 8 : Math.round(k * 48), A = SKY_HOURS[a], B = SKY_HOURS[b];
-  if (n <= 0) return A;
-  if (n >= 48) return B;
-  const key = `${a}|${b}|${n}`, u = n / 48;
-  let h = mixed.get(key);
-  if (!h) {
-    const pale = (q: SkyHour) => q.pale ?? q.earth[3] * VEIL;
-    h = { ...(u < 0.5 ? A : B), earth: mixRgba(A.earth, B.earth, u), pale: pale(A) + (pale(B) - pale(A)) * u, edge: mixRgba(A.edge, B.edge, u), wood: mixRgba(A.wood, B.wood, u), pool: { col: mixHex(A.pool.col, B.pool.col, u), a: +(A.pool.a + (B.pool.a - A.pool.a) * u).toFixed(3) } };
-    mixed.set(key, h);
-  }
-  return h;
-}
-/** as a stage starts: the hour by place, on a level whose hour turns (hourRow.ts); null: one hour, as ever */
-export function setHourByPlace(at: ((x: number, coarse?: boolean) => SkyHour) | null): void { byPlace = at; }
-export const hourAtPlace = (x: number): SkyHour | null => byPlace?.(x) ?? skyHour();
-/** ... for a picture stamped at many places: of a few hours only, each made once (`hourId`: a name for it in a list of pictures) */
-export const hourNear = (x: number): SkyHour | null => byPlace?.(x, true) ?? skyHour();
-const ids = new WeakMap<SkyHour, number>();
-let idCount = 0;
-export function hourId(h: SkyHour | null): number { if (!h) return 0; let n = ids.get(h); if (!n) ids.set(h, (n = ++idCount)); return n; }
-/** ... and the one shown now, for the soft light behind him */
-export function setHourShown(h: SkyHour | null): void { shown = h; }
-export const hourShown = (): SkyHour | null => shown ?? skyHour();
 
 let keep: HTMLCanvasElement | null = null;
 /**

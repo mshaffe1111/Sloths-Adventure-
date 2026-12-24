@@ -6,13 +6,13 @@
  */
 import '../../src/game/headlessDom.ts';
 import { pathToFileURL } from 'node:url';
-import { FACE_STEP, SAND_UP, WATER_FRAMES, type Bed } from '../../src/game/openWaterArt.ts';
+import type { Bed } from '../../src/game/openWaterArt.ts';
 import type { OpenWaterRow } from '../../src/game/openWater.ts';
 import type { GeneratedStage } from '../../src/game/stageGenerator.ts';
 import type { Platform } from '../../src/game/types.ts';
 import { bedsOf, fitBeds } from '../../src/game/pieces/openWaterPiece.ts';
 import { swimsGray } from '../../src/game/waterLight.ts';
-import { groundBanks, groundCeilings, groundSoil, insideOutline, setKitWorld } from '../../src/game/protoArt.ts';
+import { setKitWorld } from '../../src/game/protoArt.ts';
 import { setSkyHour } from '../../src/game/skyHours.ts';
 import { layDirect, type Setting } from '../../src/game/direct/lay.ts';
 import { DIRECT_LEVELS } from '../../src/game/direct/registry.ts';
@@ -34,38 +34,13 @@ export function cutsOf(all: readonly Bed[], ends: readonly [number, number] = [-
   return out;
 }
 
-export interface Smear { x: number; y: number; end: 'left' | 'right'; /** the most of it that lies on the painted rock (px) */ on: number }
-/** the ends that run in under a bank and lie on its painted face, more than `slack` px of it (the lead and READ-2, 12-23: a soft gray smear on the roots at every pool's foot in 6-6). The rock is
- *  read from the ground's own soil outlines, whole stage at once, not from what the sand was fitted to */
-export function smears(beds: readonly Bed[], platforms: readonly Platform[], slack = 5): Smear[] {
-  const banks = groundBanks(platforms), soil = groundSoil(banks, undefined, groundCeilings(platforms, banks)), out: Smear[] = [];
-  for (const b of beds) if (!b.bare) for (const [end, how, x, dir, face] of [['left', b.endL, b.x0, -1, b.faceL], ['right', b.endR, b.x1, 1, b.faceR]] as const) {
-    // (nor where the next strip's sand lies over it: a narrow hill's foot, sand on both sides)
-    if (how !== 'under' || beds.some((k) => k !== b && !k.bare && Math.abs(k.y - b.y) <= 14 && k.x0 < x && k.x1 > x)) continue;
-    const walls = soil.filter((q) => q.p.y < b.y - 4 && q.p.y + q.p.height > b.y - SAND_UP), inner = x - dir * (face?.wide ?? WATER_FRAMES.sandUnder.w);
-    let on = 0;
-    // (where the sand is thick: from its top to the bed; under that the two earths are one)
-    for (let y = b.y - 10; y <= b.y - 2; y += 2) {
-      const row = Math.floor((y - b.y + SAND_UP) / FACE_STEP), cut = face && Number.isFinite(face.at[row]) ? (face.from + dir * face.at[row] - x) * dir : 0, last = x + dir * Math.min(0, cut);
-      let n = 0;
-      for (let q = inner; (last - q) * dir > 0; q += dir) if (walls.some((w) => insideOutline(w.pts, q, y))) n++;
-      on = Math.max(on, n);
-    }
-    if (on > slack) out.push({ x, y: b.y, end, on });
-  }
-  return out;
-}
-
 /** every cut in a laid stage's sand, in its own hour */
-export function sandCuts(stage: Pick<GeneratedStage, 'openWater' | 'platforms'>, width: number, id: string): SandCut[] { return read(stage, id, (beds) => cutsOf(beds, [0, width])); }
-/** every end of a laid stage's sand that lies on painted rock */
-export function sandSmears(stage: Pick<GeneratedStage, 'openWater' | 'platforms'>, id: string): Smear[] { return read(stage, id, (beds) => smears(beds, stage.platforms as Platform[])); }
-function read<T>(stage: Pick<GeneratedStage, 'openWater' | 'platforms'>, id: string, of: (beds: Bed[]) => T): T {
+export function sandCuts(stage: Pick<GeneratedStage, 'openWater' | 'platforms'>, width: number, id: string): SandCut[] {
   setKitWorld(Number(id.split('-')[0]));
   setSkyHour(stageBackdropStem(id));
   try {
     const rows = (stage.openWater ?? []) as OpenWaterRow[], platforms = stage.platforms as Platform[];
-    return of(rows.filter((r) => r.kind === 'clear' || swimsGray(r, rows)).flatMap((r) => { const beds = bedsOf(r, platforms); fitBeds(r, beds, platforms); return beds; }));
+    return cutsOf(rows.filter((r) => r.kind === 'clear' || swimsGray(r, rows)).flatMap((r) => { const beds = bedsOf(r, platforms); fitBeds(r, beds, platforms); return beds; }), [0, width]);
   } finally { setSkyHour(null); setKitWorld(1); }
 }
 
@@ -81,9 +56,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   let n = 0;
   for (const id of process.argv.slice(2)) for (const q of laidStages(id)) {
     const cuts = sandCuts(q.stage, q.width, id);
-    const over = sandSmears(q.stage, id);
-    n += cuts.length + over.length;
-    if (over.length) console.log(`${id} ${q.setting} layout ${q.layout}: sand on the rock at ${over.map((c) => `x ${c.x} y ${c.y}, ${c.on} px at its ${c.end} end`).join('; ')}`);
+    n += cuts.length;
     console.log(`${id} ${q.setting} layout ${q.layout}: ${cuts.length ? cuts.map((c) => `x ${c.x} y ${c.y}, the ${c.end} end of the sand over ${c.bed[0]} to ${c.bed[1]}`).join('; ') : 'no ruled cut'}`);
   }
   process.exit(n ? 1 : 0);

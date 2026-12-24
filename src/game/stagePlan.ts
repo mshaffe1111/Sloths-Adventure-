@@ -29,8 +29,6 @@ export interface StageSpec {
   count?: number;
   /** which way the route leads when it is not the mission's usual way (a climb goes up, the rest right): 4-7 goes down the cliff */
   travel?: import('./stageKit.types.ts').Travel;
-  /** false: nobody says a wayside line there, on the way or when he is hurt (wayside.ts waysideApplies; the lead, 12-23, for 6-4) */
-  asides?: false;
   /** the stage's own pictures for what it gathers (pickupSprites.ts names, src/assets/pickups): `find` its golden find, `petal` Meeca's
    *  petals; unset, the world's usual. Data, read by the draw through stageLooks: no draw line names a stage */
   looks?: { find?: string; petal?: string };
@@ -38,8 +36,6 @@ export interface StageSpec {
    *  petals"): 'petals' counts Meeca's petals as a harvest does (goals.ts goalCountsPetals: the share, the sealed exit, the counter).
    *  Unset, the mission's own goal. Data: no engine line names a stage */
   gathers?: 'petals';
-  /** what he is here to do where nothing is counted, for the goal card ("This stage: find what Dot left you"). Unset, the words of its kind (goalInfo.ts DIST) */
-  end?: string;
 }
 
 const S = (type: StageSpec['type'], name: string, desc?: string, goal?: number): StageSpec => ({ type, name, desc, goal });
@@ -155,21 +151,15 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
     S('sprint', 'Table for One', "Five courses. Don't touch any of them."),
   ],
   6: [
-    // (6-1 is a direct level (direct/level61.ts): the floor breaks, and the water is clear; the shrine alone opens its exit)
-    S('sprint', 'The Root Maze', "Swim where it's clear. Hop where it's gray."),
-    // (6-2 is a direct level (direct/level62.ts): somebody hungry under the roots; the shrine alone opens its exit)
-    S('sprint', 'Flat Water', 'Feed him, or hang on.'),
-    // (6-3 is a direct level (direct/level63.ts): the neighbours' backs and the slow stampede; the shrine alone opens its exit)
-    S('sprint', 'Root to Root', 'Everyone here is a stepping stone. Say thank you.'),
-    // (6-4 is a direct level (direct/level64.ts): out along the sea floor, home over the top; its door stands over the start, so the road leads up. When he is hurt nobody speaks: the lead, 12-23)
-    { ...S('sprint', 'Low Tide', 'The door is up there. The sea is out.'), travel: 'up', asides: false },
-    // (6-5 is a direct level (direct/level65.ts): two in one basket; the shrine alone opens its exit)
-    S('sprint', 'The Spear', 'Keep up with Dot.'),
+    S('vine_runner', 'The Root Maze', 'Root to root over the gray.'),
+    S('stealth', 'Flat Water', 'Water that flat has something under it. Stay hidden.'),
+    S('vine_runner', 'Root to Root', 'Keep swinging. The water is watching.'),
+    S('sprint', 'Low Tide', 'Cross the mudflats while the tide is out.'),
+    S('purge', 'The Spear', 'Chase the hunters out of the mangrove.'),
     S('sprint', 'Lights in the Roots', 'The roots go dark. Flicker doesn\'t.'),
-    { ...S('vine_runner', 'The Old Mill', 'Three wheels. Find what Dot left you.'), end: 'find what Dot left you' },
+    S('vine_runner', 'Through the Roots', 'Raise the water, lower the water, and find what Dot left you.'),
     S('ascent', 'Stilt Climb', 'Climb the stilt roots up out of the swamp.'),
-    // (6-9 is a direct level (direct/level69.ts): the shrine alone opens its exit)
-    S('sprint', 'Everybody Was There', 'Hang on. Let the light in.'),
+    S('gauntlet', 'Blackwater', 'Fight through the blackwater and reach the shrine.'),
   ],
   7: [
     S('sprint', 'The Open Door', 'The temple door stands open. Go in.'),

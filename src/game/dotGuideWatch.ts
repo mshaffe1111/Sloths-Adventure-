@@ -123,7 +123,7 @@ export const STRUGGLE = {
   turns: 6,
   /** a turn counts once he has gone this far the one way (px): a twitch of the thumb is not a turn */
   turnPx: 40,
-  /** progress: this far past the ground he has covered so far, to either side, or up or down */
+  /** progress: this far further right, or this far higher, than his best so far */
   progressDx: 60,
   progressDy: 80,
   /** the stuck help comes at most this often */
@@ -160,9 +160,6 @@ export class StruggleWatch {
   private helpedSpots: { x: number; y: number }[] = [];
   private bestX = -Infinity;
   private bestY = Infinity;
-  /** and the furthest left and the lowest he has been: new ground is progress whichever way it lies */
-  private leftX = Infinity;
-  private lowY = -Infinity;
   private lastStuckAt = -Infinity;
   private clock = 0;
   private airKicks = 0;
@@ -175,8 +172,8 @@ export class StruggleWatch {
 
   /** a new run of the stage, or a respawn: progress counts from here */
   restart(x: number, y: number): void {
-    this.bestX = this.leftX = x;
-    this.bestY = this.lowY = y;
+    this.bestX = x;
+    this.bestY = y;
     this.airKicks = 0;
     this.turns = 0;
     this.dir = 0;
@@ -229,12 +226,9 @@ export class StruggleWatch {
         this.airKicks = kicks;
       }
     }
-    // (a level may set off left, 6-7, or lead down: he was called stuck there on the right way, the lead, 12-23)
-    if (x > this.bestX + STRUGGLE.progressDx || y < this.bestY - STRUGGLE.progressDy || x < this.leftX - STRUGGLE.progressDx || y > this.lowY + STRUGGLE.progressDy) {
+    if (x > this.bestX + STRUGGLE.progressDx || y < this.bestY - STRUGGLE.progressDy) {
       this.bestX = Math.max(this.bestX, x);
       this.bestY = Math.min(this.bestY, y);
-      this.leftX = Math.min(this.leftX, x);
-      this.lowY = Math.max(this.lowY, y);
       this.turns = 0;
       return null;
     }

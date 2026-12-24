@@ -110,7 +110,6 @@ test('the lines know which stage they are in: flowers, cages, sneaking', () => {
   // (3-7 is the hidden door now, direct/level37.ts: its wayside line is the hum's, DIRECT-37; the bell line went with the old relic hunt)
   assert.match(stageLine(3, 7)!.text, /humming/, '3-7 is the hidden door: the hum past the dead end');
   assert.equal(hurtLine(6, 3)!.who, 'Dot');
-  assert.deepEqual([hurtLine(6, 5)!.who, hurtLine(6, 5)!.text], ['Pokey', "Something smells like lunch. I hope it isn't me."], '6-5 has its own (the lead, 12-23)');
   assert.equal(hurtLine(6, 8)!.who, 'Petal');
   assert.equal(hurtLine(8, 9)!.who, 'Dot');
   assert.match(hurtLine(8, 9)!.text, /One branch/);
@@ -126,10 +125,7 @@ test('plants and payoffs are where the story needs them', () => {
   assert.match(stageLine(4, 3)!.text, /tail/);
   assert.ok(Number(Object.entries(WAYSIDE[4].stages).find(([, s]) => /bare patch/.test(s.text))![0]) > 5);
   // the joke he saves for the halfway of world 6 is a line before stage 5 ends, and he has lost it by world 8
-  // (6-5 says it itself since it is a direct level, direct/level65.ts, on its first long bank, in the first quarter: laid once)
-  const joke = LEVEL_65.layouts[0].normal.beats.flatMap((b) => b.says ?? []).filter((q) => /joke/.test(q.text));
-  assert.deepEqual(joke.map((q) => [q.story, q.x < LEVEL_65.layouts[0].normal.exit.x * 0.25]), [['Dot', true]]);
-  assert.equal(stageLine(6, 5), undefined);
+  assert.match(stageLine(6, 5)!.text, /joke/);
   assert.match(stageLine(8, 2)!.text, /joke/);
   // someone on the iron road is helping, badly: a net tied with a bow, a thread dropped where he will find it, a hole sewn shut
   assert.match(stageLine(8, 8)!.text, /bow/);
@@ -303,8 +299,8 @@ test('the fern hint is said where the level lays a fern, and nowhere else: every
   } finally { setDifficulty('normal'); }
   assert.deepEqual(bad, []);
   // (the ones that lay one: a keepsake in 5, in World 4 on 4-2, up the spray (DIRECT-42, the lead's ruling 12-14); a book in 8; Dot's pocket in 6 of Worlds 4-9; the Notch in 1-4.
-  //  Not 6-6: her feather lies in plain sight there, and its hint sent him to look for a plant that is not there; the lead, 12-23. Nor 6-5: her rattle does too)
-  const want = generateAllLevels().filter((q) => !q.secret && q.objectiveType !== 'boss_lair' && q.miniIndex <= 9).filter((q) => { const w = q.worldIndex, m = q.miniIndex, k = findForStage(w, m)?.kind; return q.id !== '6-6' && q.id !== '6-5' && !!k && k !== 'note' && k !== 'snail' && (m === (w === 4 ? 2 : 5) || m === 8 || (m === 6 && w >= 4 && w <= 9) || (w === 1 && m === 4)); }).map((q) => q.id);
+  //  Not 6-6: her feather lies in plain sight there, and its hint sent him to look for a plant that is not there; the lead, 12-23)
+  const want = generateAllLevels().filter((q) => !q.secret && q.objectiveType !== 'boss_lair' && q.miniIndex <= 9).filter((q) => { const w = q.worldIndex, m = q.miniIndex, k = findForStage(w, m)?.kind; return q.id !== '6-6' && !!k && k !== 'note' && k !== 'snail' && (m === (w === 4 ? 2 : 5) || m === 8 || (m === 6 && w >= 4 && w <= 9) || (w === 1 && m === 4)); }).map((q) => q.id);
   assert.deepEqual(ferned, want);
 });
 
@@ -337,7 +333,6 @@ test('where Dot is away, the thought is Pokey\'s own', () => {
 });
 
 import { GUIDE_MAX_MS, guideShowMs } from './wayside.ts';
-import { LEVEL_65 } from './direct/level65.ts';
 
 test("a guiding line stays up long enough to read (the journal note waits that long too), and never past the cap", () => {
   const line = 'That vine is tied up out of reach. Walk up to the knot and wait there';

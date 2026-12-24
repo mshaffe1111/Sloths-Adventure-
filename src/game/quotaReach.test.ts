@@ -10,8 +10,7 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
  * beyond the exit (they were placed over the planned width, not the real one), so the shrine could never open.
  */
 const KNOWN: Array<[string, number]> = [
-  // (these four were 6-9's until it was hand-made, direct/level69.ts, with nobody to chase off: the same four on World 7's gauntlet)
-  ['7-9', 48592], ['7-9', 56511], ['7-9', 5150], ['7-9', 755183],
+  ['6-9', 48592], ['6-9', 56511], ['6-9', 5150], ['6-9', 755183],
   ['9-9', 8675309],
 ];
 

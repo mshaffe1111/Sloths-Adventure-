@@ -5,7 +5,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { ASIDE_WAIT_MS, asideIn, asidesHeld, drawAside, hasAside, letAsideGo, letAsidesGo, roadOf, spentCopies, unpackAside } from './stripAside.ts';
+import { ASIDE_WAIT_MS, asidesHeld, drawAside, hasAside, letAsideGo, letAsidesGo, roadOf, unpackAside } from './stripAside.ts';
 
 test('the road: plain over a half, from the half at or under it, the <img> itself for an odd side or a quarter', () => {
   assert.equal(roadOf(3520, 1736, 2654, 1309), 'whole');
@@ -80,35 +80,10 @@ test('one that hangs is given up in time, and what comes of it later is let go: 
   assert.deepEqual([hasAside(im), b.open()], [false, 0], 'late: closed, never kept');
 });
 
-test('cut again in play: the copy is sent for once and waited for; one that will not come is not waited for twice', async (t) => {
-  const b = browser(t), im = Object.assign(picture(), { src: 'u' }), wait = async () => { for (let i = 0; i < 20; i++) await Promise.resolve(); };
-  let asks = 0;
-  const f = g.fetch as () => Promise<unknown>;
-  g.fetch = () => { asks++; return f(); };
-  assert.deepEqual([asideIn(im), asideIn(im), asks], [false, false, 1]);
-  await wait();
-  assert.deepEqual([asideIn(im), asks], [true, 1]);
-  letAsideGo(im);
-  assert.deepEqual([asideIn(im), asks], [false, 2], 'gone since: sent for again');
-  await wait();
-  letAsideGo(im);
-  g.fetch = async () => { asks++; return { ok: false }; };
-  assert.equal(asideIn(im), false);
-  await wait();
-  assert.deepEqual([asideIn(im), asideIn(im), asks, b.open()], [true, true, 3, 0], 'it will not come: the picture itself, as before');
-});
-
 test('the copies go: once a stage is ready, once a set in play has every fit, and with a set let go', () => {
   const src = (f: string) => fs.readFileSync(new URL(f, import.meta.url), 'utf8');
   const ready = src('./stageReady.ts'), scene = src('./scenery.ts');
   assert.ok(ready.indexOf('fitScenery(cfg.worldIndex, engine);') < ready.indexOf('letAsidesGo();'), 'after the stage\'s fits are cut');
-  assert.match(scene, /if \(!going\) for \(const \[q, m, other, mo\] of \[\[ltA, mA, ltB, mB\], \[ltB, mB, ltA, mA\]\] as const\) if \(q && m === 'fit'\) letSetGo\(q, mo === 'fit' \? null : other\);/);
+  assert.match(scene, /if \(m === 'fit' && !warming && !going\) letSetGo\(q\);/);
   assert.match(scene, /onSetGone\(\(set\) => \{[^\n]*letSetGo\(set\); \}\);/);
-});
-
-test("one set in two lights (5-7's dusk and evening): the finished light lets go of no copy the other has still to cut from", () => {
-  const p = (n: string) => ({ n }), far = p('far'), mid = p('mid'), near = p('near'), sky = p('sky'), own = p('own');
-  assert.deepEqual(spentCopies([far, mid, near, sky, null], [far, mid, near, sky, null]), [], 'the very same set: every one is still needed');
-  assert.deepEqual(spentCopies([far, mid, near, sky, null], [own, mid, null, null, null]), [far, near, sky], 'one shared strip stays, the rest go');
-  assert.deepEqual(spentCopies([far, null, near, undefined], null), [far, near], 'the other light is all cut, or there is none: all go');
 });

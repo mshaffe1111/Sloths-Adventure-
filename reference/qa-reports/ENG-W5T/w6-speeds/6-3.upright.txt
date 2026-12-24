@@ -1,8 +1,0 @@
-base 4-3 upright {"frames":2106,"played":false,"W":21000,"H":2000,"tall":false,"canvas":[780,1688]}
-lv 6-3 upright {"frames":4668,"played":true,"W":24904,"H":2300,"tall":false,"canvas":[780,1688]}
-upright lv 6-3: set off 10 of 10: on:manatee on:ride on:turtle on:heron on:caiman on:arch herd:runs herd:over rings:seen neighbours:lifted
-upright base 4-3: the picture jumped 1 times at 1 places a round (3 rounds) (x13738 by 1486); not in the picture 0.0% of 4668 steps; would have cost a heart: 0 steps
-upright lv 6-3: the picture jumped 0 times at 0 places; not in the picture 0.0% of 4668 steps; would have cost a heart: 0 steps; set back on the road 0 times
-upright base 4-3 x1: middle 15.9 p95 25.9 worst 47 ms (4668 frames, every one drawn at 780x1688@q0) | over 33.4: 30 | over 50: 0 | over 85: 0 | to base: 1.000x middle, 1.000x p95
-upright lv 6-3 x1: middle 12.3 p95 20.6 worst 48.1 ms (4668 frames, every one drawn at 780x1688@q0) | over 33.4: 20 | over 50: 0 | over 85: 0 | to base: 0.774x middle, 0.795x p95
-exit 0

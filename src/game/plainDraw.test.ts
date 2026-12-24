@@ -2,7 +2,7 @@
 import './headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { filterFor, noteScale, WATER_PLAIN } from './plainDraw.ts';
+import { filterFor, noteScale } from './plainDraw.ts';
 import { drawDarkTops } from './darkTops.ts';
 import { drawCanopy, drawRoof } from './roofLeafArt.ts';
 
@@ -15,11 +15,8 @@ test('enlarged or near its size: plain; shrunk: fine, or a reed\'s tip comes out
   assert.equal(filterFor(400, 90), 'high', 'a reed bed shrunk');
   at(3);
   assert.equal(filterFor(400, 90), 'high');
-  at(1.3);
-  assert.equal(filterFor(2, 1), 'high');
-  assert.equal(filterFor(2, 1, WATER_PLAIN), 'low', 'the water of a view that stands off');
   at(1);
-  assert.equal(filterFor(2, 1, WATER_PLAIN), 'high', 'a small screen shrinks that water by half');
+  assert.equal(filterFor(2, 1), 'high', 'a small screen shrinks that water by half');
   at(0, 2);
   assert.equal(filterFor(2, 1), 'low', 'a turned one is read by its length');
   noteScale({} as CanvasRenderingContext2D);

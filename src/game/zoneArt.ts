@@ -5,8 +5,6 @@
  *   warn   - the mushrooms swell and glow / leaves start to stream and chevrons pulse: "it is about to start"
  *   active - the cloud fills the box / the gust streams hard
  */
-import { standOff } from './restView.ts'; // (ENG-LIGHT)
-import { EVEN, evenRuns, type Oval } from './veilEven.ts'; // (ENG-LIGHT)
 import { zoneState, idleTime, type Zone, type ZoneState } from './zones.ts';
 import { FLOOR_FALL, heroLight, HOLE_STOPS, placeHole, type HoleEdge, type VeilLight } from './lightField.ts';
 import type { Platform } from './types.ts';
@@ -730,54 +728,6 @@ function shadeEdge(ink: string): HTMLCanvasElement | null {
   return cv;
 }
 
-/** the lights' holes of this frame, as ovals (px of the view), reused */
-const HOLES: Oval[] = [];
-const RUNS: number[] = [];
-let halfCanvas: HTMLCanvasElement | null = null;
-/**
- * the veil's picture at half the screen's px, to be laid doubled, unsmoothed: the smoothing is done on a quarter of the px, and the doubling costs next to nothing (upright at 2x
- * 2.5 ms where one smoothed stretch was 4.8 to 5.4; DIRECT-69, 12-23). The veil is all soft edges, so nobody finds the doubled px. null: the screen is too coarse for it to be more
- * than the picture itself has
- */
-export function halfStretch(pic: HTMLCanvasElement, W: number, H: number): HTMLCanvasElement | null {
-  const w = Math.ceil(W / 2), h = Math.ceil(H / 2);
-  if (w <= pic.width * 1.2 || h <= pic.height * 1.2) return null;
-  if (!halfCanvas) halfCanvas = document.createElement('canvas');
-  if (halfCanvas.width !== w || halfCanvas.height !== h) { halfCanvas.width = w; halfCanvas.height = h; }
-  const g = halfCanvas.getContext('2d');
-  if (!g) return null;
-  g.globalCompositeOperation = 'copy';
-  g.imageSmoothingEnabled = true;
-  g.imageSmoothingQuality = 'low';
-  g.drawImage(pic, 0, 0, W / 2, H / 2); // (an odd screen's last px runs over the foot)
-  return halfCanvas;
-}
-/** the veil's picture stretched over the view, but its even dark as plain rectangles (veilEven.ts). Every cut lies on a whole px of the screen, so no seam shows */
-function stretchUneven(ctx: CanvasRenderingContext2D, pic: HTMLCanvasElement, vw: number, vh: number, sx: number, sy: number, holes: number, ring: { x: number; y: number; r: number } | null, ink: string, strength: number): void {
-  const W = Math.round(vw * sx), H = Math.round(vh * sy), half = halfStretch(pic, W, H), kx = half ? sx / 2 : pic.width / vw, ky = half ? sy / 2 : pic.height / vh, a0 = ctx.globalAlpha;
-  if (half) { pic = half; ctx.imageSmoothingEnabled = false; }
-  const part = (x0: number, x1: number, y0: number, y1: number) => { if (x1 > x0) ctx.drawImage(pic, x0 * kx, y0 * ky, (x1 - x0) * kx, (y1 - y0) * ky, x0, y0, x1 - x0, y1 - y0); };
-  let from = 0; // (bands with nothing even in them go as one)
-  for (let i = 0; i < EVEN.bands; i++) {
-    const y0 = Math.round((i * H) / EVEN.bands) / sy, y1 = i === EVEN.bands - 1 ? vh : Math.round(((i + 1) * H) / EVEN.bands) / sy, l = evenRuns(HOLES, holes, ring, vw, y0, y1, RUNS);
-    if (!l.length) continue;
-    if (y0 > from) part(0, vw, from, y0);
-    from = y1;
-    let x = 0;
-    for (let k = 0; k < l.length; k += 2) {
-      const a = Math.ceil(l[k] * sx) / sx, b = l[k + 1] >= vw ? vw : Math.min(W, Math.floor(l[k + 1] * sx)) / sx;
-      part(x, a, y0, y1);
-      ctx.globalAlpha = strength;
-      ctx.fillStyle = ink;
-      ctx.fillRect(a, y0, b - a, y1 - y0);
-      ctx.globalAlpha = a0;
-      x = b;
-    }
-    part(x, vw, y0, y1);
-  }
-  if (from < vh) part(0, vw, from, vh);
-}
-
 /**
  * The dark itself, drawn over the finished scene in screen space: a near-black veil with soft holes cut out for Pokey's lantern
  * and every firefly. `level` fades it in and out at the edges of a dark stretch.
@@ -791,8 +741,6 @@ export function drawDarkness(
     /** a soft picture the frame would have stretched over the whole view just under the veil (the screen-edge vignette, scenery.ts
      *  takeVignette): laid under the veil here, in the veil's own canvas, so the frame draws one full-screen picture, not two */
     under?: CanvasImageSource | null;
-    /** the even dark between the lights is laid as plain rectangles, not stretched (veilEven.ts); with a picture `under` it, the circle that one is clear in (px of the view) */
-    even?: { x: number; y: number; r: number };
   } = {},
 ) {
   if (level <= 0.01 || typeof document === 'undefined') return;
@@ -802,22 +750,15 @@ export function drawDarkness(
   if (!darkCanvas) darkCanvas = document.createElement('canvas');
   // the veil is all soft edges, so it is painted at half the CSS resolution and stretched over the screen: a phone used to fill, cut and
   // blend a canvas the size of the whole screen every frame (PF-1)
-  // (6-9's view stands off as he hangs, a step more each frame: the canvas was made anew at every step, and bigger, for the same px of the screen. It is made for the view at rest,
-  //  restView.ts; and it covers the screen to its last px: rounded to the view's own px, it left a bright line down the right side)
-  const off = opts.even ? standOff() : 1;
-  const dpr = Math.min(DARK_RES, (ctx.getTransform?.().a ?? 1) || 1) / off;
+  const dpr = Math.min(DARK_RES, (ctx.getTransform?.().a ?? 1) || 1);
   const cw = Math.max(1, Math.round(vw * dpr));
   const ch = Math.max(1, Math.round(vh * dpr));
   if (darkCanvas.width !== cw || darkCanvas.height !== ch) { darkCanvas.width = cw; darkCanvas.height = ch; }
   const d = darkCanvas.getContext('2d');
   if (!d) return;
-  d.setTransform(opts.even ? cw / vw : dpr, 0, 0, opts.even ? ch / vh : dpr, 0, 0);
+  d.setTransform(dpr, 0, 0, dpr, 0, 0);
   d.globalCompositeOperation = 'source-over';
   d.clearRect(0, 0, vw, vh);
-  const sh = opts.shade, strength = (opts.depth ?? 0.9) * level;
-  // (with a picture to lie under it and no shade over it the dark is laid at its strength at once: a hole cut in that is the hole cut and then brought to it, one full pass less)
-  const once = !!opts.under && !!opts.even && !(sh && sh.a > 0.01);
-  if (once) d.globalAlpha = strength;
   d.fillStyle = opts.ink ?? 'rgb(3, 6, 22)';
   d.fillRect(0, 0, vw, vh);
   d.globalCompositeOperation = 'destination-out';
@@ -827,9 +768,6 @@ export function drawDarkness(
   };
   // Pokey's lantern (lightField.ts heroLight: the light query reads the same)
   const me = heroLight(hero.x, hero.y, opts.heroR ?? 210, !!opts.ring, t, HERO_HOLE);
-  let holes = 0;
-  const reach = (x: number, y: number, rx: number, ry: number) => { const o = (HOLES[holes++] ??= { x: 0, y: 0, rx: 0, ry: 0 }); o.x = x; o.y = y; o.rx = rx; o.ry = ry; };
-  reach(me.x, me.y, me.r, me.r);
   hole(ring, me.x, me.y, me.r, 1);
   // every light, placed and shaped as the light query reads it (lightField.ts placeHole: a soft one drifts a little; a carried lamp is an
   // oval cut by its own baked fall-off)
@@ -841,13 +779,13 @@ export function drawDarkness(
     placeHole(l, i, t, HOLE_AT);
     d.globalAlpha = l.a ?? 0.97;
     d.drawImage(pic, HOLE_AT.x - HOLE_AT.r, HOLE_AT.y - HOLE_AT.ry, HOLE_AT.r * 2, HOLE_AT.ry * 2);
-    reach(HOLE_AT.x, HOLE_AT.y, HOLE_AT.r, HOLE_AT.ry);
   }
   d.globalAlpha = 1;
   d.globalCompositeOperation = 'source-over';
   // an even SHADE laid back over the lights under screen y (a woken glowworm sky, glowSky.ts skyShade: the roof is the light of the moment
   // and the grotto under it goes evenly back toward the dark, every light keeping its own share), soft over SHADE_EDGE; his own glow is
   // cut again after it, so he is never dimmed
+  const sh = opts.shade;
   if (sh && sh.a > 0.01 && sh.y < vh) {
     const edge = shadeEdge(opts.ink ?? 'rgb(3, 6, 22)');
     d.globalAlpha = sh.a;
@@ -865,14 +803,13 @@ export function drawDarkness(
   }
   // the veil's strength: with a picture to carry under it, the veil is brought to that strength here (every pixel times it) and the
   // picture laid UNDER it, so one draw at full strength is the picture and then the veil over it ("over" twice, in one picture)
+  const strength = (opts.depth ?? 0.9) * level;
   const under = opts.under ?? null;
   if (under) {
-    if (!once) {
-      d.globalCompositeOperation = 'destination-in';
-      d.globalAlpha = strength;
-      d.fillStyle = '#000';
-      d.fillRect(0, 0, vw, vh);
-    }
+    d.globalCompositeOperation = 'destination-in';
+    d.globalAlpha = strength;
+    d.fillStyle = '#000';
+    d.fillRect(0, 0, vw, vh);
     d.globalCompositeOperation = 'destination-over';
     d.globalAlpha = 1;
     d.imageSmoothingEnabled = true;
@@ -884,21 +821,16 @@ export function drawDarkness(
   ctx.globalAlpha = under ? 1 : strength;
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = 'low';
-  const m = opts.even && !(sh && sh.a > 0.01) ? ctx.getTransform?.() : undefined;
-  if (opts.even && m && !m.b && !m.c && Number.isInteger(m.e) && Number.isInteger(m.f)) stretchUneven(ctx, darkCanvas, vw, vh, m.a, m.d, holes, under ? opts.even : null, opts.ink ?? 'rgb(3, 6, 22)', strength);
-  else ctx.drawImage(darkCanvas, 0, 0, cw, ch, 0, 0, vw, vh);
+  ctx.drawImage(darkCanvas, 0, 0, cw, ch, 0, 0, vw, vh);
   ctx.restore();
   // the fireflies themselves: small warm points in each light (World 3's lights are glowworms, drawn by the stage)
   if (opts.fireflies === false) return;
   const fly = glowPic('#fde047', 'fly');
   ctx.save();
   ctx.globalAlpha = level;
-  if (opts.even) ctx.imageSmoothingQuality = 'low';
   for (let i = 0; i < lights.length; i++) {
     const l = lights[i];
     if (l.r < 150) continue;
-    // (a light whose fireflies are all out of the picture: none of them is drawn)
-    if (l.x + l.r * 0.42 < -9 || l.x - l.r * 0.42 > vw + 9 || l.y < -43 || l.y > vh + 43) continue;
     for (let k = 0; k < 6; k++) {
       const a = t * (0.6 + k * 0.13) + i * 3 + k * 1.7;
       const fx = l.x + Math.cos(a) * (l.r * 0.42) * (0.5 + 0.5 * Math.sin(a * 0.7 + k));

@@ -56,12 +56,11 @@ export type WayFlag = 'L' | 'H' | 'I' | 'J' | 'K' | 'M' | 'N' | 'P' | 'F';
 /** a thing that hurts him and that a line may name: said only right after it did (HurtWay.by; the engine names it, engine.ts hurtBy) */
 export type HurtThing = 'tea';
 /** a thing a line may name where the level lays it (HurtWay.where), read from the level's own pieces */
-export type LaidThing = 'web' | 'cake' | 'cloth';
-export function laidThings(w5: { web?: unknown; feast?: unknown; rude?: { cloths?: readonly unknown[] } } | undefined): LaidThing[] {
+export type LaidThing = 'web' | 'cake';
+export function laidThings(w5: { web?: unknown; feast?: unknown } | undefined): LaidThing[] {
   const out: LaidThing[] = [];
   if (w5?.web) out.push('web');
   if (w5?.feast) out.push('cake');
-  if (w5?.rude?.cloths?.length) out.push('cloth');
   return out;
 }
 /** the asides after a fall: a world's pool in its order (WorldWay.each); one a stage: H */
@@ -214,9 +213,9 @@ export const WAYSIDE: Record<number, WorldWay> = {
       2: pokey('half', 'I keep thinking about that table, set for two. A trap only needs one cup.'),
       3: petal('half', 'Somebody baked all night for this. Nobody came.'),
       // (5-4: its story is the level's own lines, direct/level54.ts; the silk bridges' line went with them, 12-22)
-      // (5-5 "The Golden Dare", direct/level55.ts: as he stands by its fifth teapot (pieces/darePiece.ts POT_BY), or not at all; as the light turned it came by
-      //  the first leaves, no pot in sight. READ-1, 12-23. The lead's words, 12-22)
-      5: dotOn('pot:5', 'My aunt nested in a teapot once. Very warm.'),
+      // (5-5 "The Golden Dare", direct/level55.ts: as the light has turned to dusk, on the bough after four teapots and before the web, a quiet stretch.
+      //  The lead's words, 12-22)
+      5: dotOn('light:dusk', 'My aunt nested in a teapot once. Very warm.'),
       // (5-6 is the tables and the butlers now, direct/level56.ts: its story is the level's own lines; the carved reply's line went with the old one)
       // (7: her pouch, the plant for the scene that explains it. It was 5-8's; 5-8 carries no aside now and 5-7's old one was about humming
       //  threads the new stage hasn't got, so it moved here word for word: the lead's ruling, 12-22)
@@ -237,24 +236,24 @@ export const WAYSIDE: Record<number, WorldWay> = {
     each: true,
   },
   // the mangrove: noon, black water that looks back, and Dot gone after the Last Note (stage 5)
-  // 1 The Root Maze · 2 Flat Water · 3 Root to Root · 4 Low Tide · 5 The Spear · 6 Lights in the Roots · 7 The Old Mill · 8 Stilt Climb · 9 Blackwater
+  // 1 The Root Maze · 2 Flat Water · 3 Root to Root · 4 Low Tide · 5 The Spear · 6 Before Noon · 7 Through the Roots · 8 Stilt Climb · 9 Blackwater
   6: {
     stages: {
+      2: dot('start', 'The gray doesn\'t scare me. What lives in it has opinions.'),
+      3: dot('half', 'From up here the water looks like a mirror. It looks back, mostly.'),
+      5: dot('start', 'I\'m saving a joke for the halfway. A real one. Don\'t let me forget it.'),
       // (Flicker lights the roots from here on: STORY-REVIEW-2026-10-27.md item 6, word for word)
       // (6-6 is hand-made, direct/level66.ts: he says it as he sits down in the first pod he is called to; the lead, 12-23)
       6: flickerOn('fireflies:called', 'Don\'t look at me. Look where I\'m lighting.'),
-      // (from the bank by the first raft on, up the shaft and along the channel: no lesson comes there. Half way he was in the swings, and theirs took it down in 4 plays of 8;
-      //  directLevel67.test.ts holds the bank there)
-      7: petal({ x0: 5124, x1: 7220, y0: 1230, y1: 1430 }, 'The sealed note sits in the satchel. He doesn\'t touch it. He knows exactly where it is.'),
+      7: petal('half', 'The sealed note sits in the satchel. He doesn\'t touch it. He knows exactly where it is.'),
       // (on the shelf of beat 8, both settings: DIRECT-68's test holds the shelf there)
       8: petal({ x0: 1815, x1: 2136, y0: 1170, y1: 1170 }, 'He saves Dot\'s spot. Flicker takes it. Roomy, for a firefly.'),
-      // (9: none. 6-9 is hand-made, direct/level69.ts, and says it itself as he comes under the dark lid; the lead, 12-23)
+      9: pokey('start', 'Blackwater. Dot would have a name for it. Something rude. I\'m trying to think of one for her.'),
     },
     hurt: [
-      hDot('The water\'s watching. Don\'t give it anything to talk about.', 1, 4),
-      hDot('Up, up, before the mangrove gets ideas.', 1, 4), // (neither of the two in 6-5: one was a third time in one world, READ-1 and the lead)
+      hDot('The water\'s watching. Don\'t give it anything to talk about.', 1, 5),
+      hDot('Up, up, before the mangrove gets ideas.', 1, 5),
       hPetal('The petal warms against his wrist until he is on his feet again.', 6, 9),
-      hPokey('Something smells like lunch. I hope it isn\'t me.', 5, 5), // (6-5: the lead's words, 12-23)
     ],
   },
   // alone among the statues: the quiet has a shape
@@ -487,8 +486,7 @@ const hers = (p: WayProbe, l: WayLine & { more?: readonly WayLine[] }): boolean 
 export function dueLine(p: WayProbe): { flag: WayFlag; line: WayLine & { more?: WayLine[] } } | null {
   // the fern's hint comes first, at the very start, and only while the fern is still waiting to be found
   const box = wayBox(p.world, p.mini), here = !!box && standsIn(box, p.px ?? NaN, p.py ?? NaN, !p.offFeet);
-  // (5-6 hides its find under a tablecloth: it has no fern to look for)
-  if (p.fernOpen && !p.things?.includes('cloth') && !p.shownF && (box ? here && p.shownL && !p.lineUnread : p.playedMs >= START_AFTER_MS)) {
+  if (p.fernOpen && !p.shownF && (box ? here && p.shownL && !p.lineUnread : p.playedMs >= START_AFTER_MS)) {
     const line = fernLine(p.world, p.mini);
     if (!hers(p, line)) return { flag: 'F', line };
   }

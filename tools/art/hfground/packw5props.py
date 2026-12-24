@@ -21,7 +21,7 @@ TAKE = 's60-19'
 PICK = {'teaTable': 's50-7', 'teaTableNapkin': 's50-7'}
 W5 = {m.group(1): tuple(map(int, m.groups()[1:])) for m in
       re.finditer(r'(\w+): \{ x: (\d+), y: (\d+), w: (\d+), h: (\d+) \}', (ROOT / 'src/game/w5PropsData.ts').read_text())}
-PROPS = ['cupcake2', 'cakeCherry', 'cakeSponge', 'cakeTier2', 'cakePlate', 'cakePlate2', 'teapot', 'teapot2',
+PROPS = ['cupcake', 'cupcake2', 'cakeCherry', 'cakeSponge', 'cakeTier', 'cakeTier2', 'cakePlate', 'cakePlate2', 'teapot', 'teapot2',
          'teacup', 'teacup2', 'armchairRose', 'armchairRose2', 'armchairLilac', 'armchairLilac2', 'teaTable', 'teaTableNapkin']
 path = ROOT / 'src/assets/props/w5-props.webp'
 sheet = Image.open(path).convert('RGBA')

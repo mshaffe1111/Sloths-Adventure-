@@ -69,13 +69,10 @@ const mass = (g: G, w: number, a: number, b: number, seed: number, wrap = 0) => 
 };
 /** how wide the shaft is `u` of the way down, a share of its width at the water */
 const shaftAt = (u: number) => 0.34 + 0.66 * u;
-/** ... and how much of it is left there: in an hour of its own it melts away over its last fifth. Where a bank stands in it instead of water, its foot was a ruled line across
- *  the earth (READ-2 in 6-9; ENG-LIGHT); over the water the lit water takes it up */
-const footAt = (u: number) => { const q = skyHour() ? Math.max(0, (u - 0.78) / 0.22) : 0; return 1 - q * q * (3 - 2 * q); };
 const shaftIn = (g: G, w: number, h: number, sun: string) => {
   // (built of thin upright slices, each fading toward its side; widening from a third of its width to all of it)
   for (let y = 0; y < h; y += 2) {
-    const half = (w / 2) * shaftAt(y / h), s = g.createLinearGradient(w / 2 - half, 0, w / 2 + half, 0), a = (0.5 - 0.16 * (y / h)) * Math.min(1, y / (h * 0.3)) * footAt(y / h);
+    const half = (w / 2) * shaftAt(y / h), s = g.createLinearGradient(w / 2 - half, 0, w / 2 + half, 0), a = (0.5 - 0.16 * (y / h)) * Math.min(1, y / (h * 0.3));
     s.addColorStop(0, thin(sun, 0)); s.addColorStop(0.22, thin(sun, +(a * 0.75).toFixed(3))); s.addColorStop(0.5, thin(sun, +a.toFixed(3))); s.addColorStop(0.78, thin(sun, +(a * 0.75).toFixed(3))); s.addColorStop(1, thin(sun, 0));
     g.fillStyle = s; g.fillRect(w / 2 - half, y, half * 2, 2);
   }
@@ -119,12 +116,8 @@ export function drawLight(ctx: G, from: 'leaf' | 'firefly' | 'roof' | 'none', x:
   const g = ctx.globalAlpha, top = y - up;
   const s = pic(from === 'firefly' ? 'flyShaft' : 'shaft');
   if (s && half > 4) {
-    // (one soft light, enlarged: plain, plainDraw.ts)
-    const fine = ctx.imageSmoothingQuality;
-    ctx.imageSmoothingQuality = 'low';
     ctx.globalAlpha = g * (0.35 + 0.5 * k) * (from === 'firefly' ? 0.75 : 1);
     drawBands(ctx, s, x, half * 1.12, top, up + 4, shaftAt);
-    ctx.imageSmoothingQuality = fine;
     ctx.globalAlpha = g;
   }
   if (from === 'roof') return;
