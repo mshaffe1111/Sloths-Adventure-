@@ -24,6 +24,7 @@ export class ChainRun {
   /** a flick a little too soon, kept till this time, for whoever he comes past first */
   private kept = 0;
   private hers = false;
+  private lastNear = -9;
   /** her turn has only just begun: she does not ask for a moment that is half gone (who is quick may have it) */
   private fresh = true;
   /** how far she whose turn it is has come in along her bough, and the pale one down to hers (0..1) */
@@ -57,14 +58,15 @@ export class ChainRun {
     if (!turn) this.fresh = true; else if (!soon) this.fresh = false;
     this.asks = soon && !this.fresh; this.tease = [0, 0.1, 0.2, 0.3, TROOP.sees].some(pale);
     this.up += ((this.asks ? 1 : 0) - this.up) * Math.min(1, dt * 14); this.paleUp += ((this.tease ? 1 : 0) - this.paleUp) * Math.min(1, dt * 14);
-    if (flick && turn && !near(0) && !pale(0)) {
-      // (one too late for a friend is not kept for the pale one: she only has who flicks at her, or a breath before)
-      this.hers = [0.04, 0.08, 0.12].some(pale); this.kept = this.hers || [0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35].some(near) ? t + TROOP.keeps + 0.08 : 0; if (!this.kept) this.pump();
+    if (flick && turn && !near(0) && (this.asks || !pale(0))) {
+      // (whoever holds out her hands has heard it, however soon it comes: the friend first; or the pale one, unless it was only late for a friend)
+      this.hers = !this.asks && this.tease && t - this.lastNear > 0.2; this.kept = this.asks || this.hers ? t + TROOP.sees + 0.1 : 0; if (!this.kept) this.pump();
     }
     else if (flick && !turn && this.on < this.row.joins.length) { this.kept = t + 0.6; this.hers = false; }
+    if (near(0)) this.lastNear = t;
     if (!flick && t >= this.kept) return null;
     if (near(0)) { this.on++; this.kept = 0; this.asks = false; this.up = this.comes = 0; sound.playVineGrab(); sound.playBounce(); return 'on'; }
-    if (pale(0) && (flick || this.hers)) { this.had[this.on] = (this.had[this.on] ?? 0) + 1; this.shakes = CHAIN.shakes; this.kept = 0; sound.playVineGrab(); return 'pale'; }
+    if (pale(0) && (this.hers || (flick && !this.asks))) { this.had[this.on] = (this.had[this.on] ?? 0) + 1; this.shakes = CHAIN.shakes; this.kept = 0; sound.playVineGrab(); return 'pale'; }
     return null;
   }
   draw(ctx: CanvasRenderingContext2D, p: { x: number; y: number }, t: number, has: boolean) {

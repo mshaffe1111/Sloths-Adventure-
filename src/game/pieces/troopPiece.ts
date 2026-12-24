@@ -7,7 +7,7 @@ import { HANG_DROP } from '../rope.ts';
 import { drawMonkey } from '../troopArt.ts';
 import { drawHeroSloth } from '../vectorArt.ts';
 import { sound } from '../audio.ts';
-import { CHAIN } from '../chain.ts';
+import { CHAIN, beatOf } from '../chain.ts';
 import { FreshThumb } from '../freshThumb.ts';
 import { ChainRun, drawLink } from './chainRun.ts';
 import { LINGERS, TEACH, TROOP, caughtBy, eyesOpen, flown, onward, flyStep, leanIn, openFor, handsAt, hangAt, throwAt, wayAt, whirlAt, type Fly, type MonkeyRow, type TroopRow } from '../troop.ts';
@@ -243,7 +243,7 @@ export class TroopPiece implements StagePiece {
       if (looks) this.fresh = true; else if (this.next < 0) this.fresh = false; else if (this.fresh) this.next = -1;
       const lands = on.includes(to(0));
       // (a chain never drops him: a flick at the wrong moment is one more push, and they swing wider)
-      if (flick && !lands) { if (!looks) for (let s = 0.05; s <= TROOP.keeps && !this.kept; s += 0.05) if (on.includes(to(s))) this.kept = t + s + 0.12; if (!this.kept) c.pump(); }
+      if (flick && !lands) { if (this.next >= 0) this.kept = t + (TROOP.sees * 1.25 * beatOf(c.on + 1)) / TROOP.T; else if (!looks) for (let s = 0.05; s <= TROOP.keeps && !this.kept; s += 0.05) if (on.includes(to(s))) this.kept = t + s + 0.12; if (!this.kept) c.pump(); }
       if (this.kept && t > this.kept) this.kept = 0;
       if (!looks && lands && (this.kept ? on.includes(to(0.05)) : flick)) {
         this.kept = 0;

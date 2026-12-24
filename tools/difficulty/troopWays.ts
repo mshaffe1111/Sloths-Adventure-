@@ -1,7 +1,7 @@
 /**
  * IS THERE A WAY ON FROM EVERYWHERE? 8-3's toy (ENG-W5E; the lead, 12-24): npx tsx tools/difficulty/troopWays.ts [normal|easy]
  * Every place he can come to rest is a node: each floor, each pair of hands, his own bough. From each floor he is walked and jumped off either end and stood along it; from each pair of hands he is let go at every
- * moment of the swing, plain and leaned. Where the real engine leaves him is an edge. Then: from which nodes can he not come to the end, and who is put back further than the last bough he stood on?
+ * moment of the swing, plain and leaned. From a chain: by who flicks as the hands go up (now, or later), by who flicks at whoever reaches, and by who flicks without looking. Where the real engine leaves him is an edge. Then: from which nodes can he not come to the end, and who is put back further than the last bough he stood on?
  */
 import '../../src/game/headlessDom.ts';
 import { chairToy } from '../../src/game/direct/chairsToy.ts';
@@ -47,6 +47,21 @@ floors.forEach((f, i) => {
 });
 rows.forEach((m, i) => {
   if (m.sits || m.asleep || (only && only !== 'hands' && only !== `m${i + 1}`)) return;
+  g = fresh(); // (nothing left over from the plays before: a stage he has died on is not as if he had just come)
+  if (m.chain) {
+    for (const how of ['sees', 'anyone', 'blind']) for (let k = 0; k < 8; k++) {
+      g = fresh(); const fl = floors.findIndex((f) => Math.abs(rows[m.first ? i : rows.slice(0, i + 1).reduce((a, q, j) => (q.first ? j : a), 0)].y + 330 - f.y) < 8);
+      Object.assign(g.r.p, { x: floors[fl].x0 + 60, y: floors[fl].y - 1, vx: 0, vy: 0 }); for (let z = 0; z < 6; z++) g.r.frame({});
+      g.t.take(i, m.x, m.y + 150, 1); let due = -1, was = false, had = false;
+      const to = rest((f) => {
+        if (how === 'blind') return { press: f % (11 + k * 3) === 5 };
+        const asks = g.t.cue, her = how === 'anyone' && g.t.tease; if ((asks && !was) || (her && !had)) due = f + k * 2; was = asks; had = her;
+        return { press: f === due };
+      }, `m${i + 1}`, 60);
+      add(`m${i + 1}`, to, how === 'blind' ? `a flick every ${((11 + k * 3) / 30).toFixed(1)} s` : `${how}, ${(k / 15).toFixed(2)} s after`);
+    }
+    return;
+  }
   for (const lean of [0, 0.5, 1]) for (let k = 0; k < 24; k++) for (const later of m.dozes || rows.some((q, j) => j > i && j <= i + 2 && q.dozes) ? [0, 1.3, 2.6] : [0]) {
     again();
     for (let z = 0; z < later * 30; z++) g.r.frame({});
@@ -57,6 +72,7 @@ rows.forEach((m, i) => {
     const wait = Math.round((k / 24) * 45);
     if (m.back) { add(`m${i + 1}`, rest(() => ({}), `m${i + 1}`), 'she throws him'); break; }
     let gone = false;
+    if (g.r.died) g = fresh();
     const to = rest((f) => { if (!gone && f >= wait) { gone = true; g.t.lean = lean; return { press: true, right: lean > 0 }; } return { right: lean > 0 && !gone }; }, `m${i + 1}`);
     add(`m${i + 1}`, to, `at ${((wait / 45) * 1.5).toFixed(2)} s, lean ${lean}`);
   }
