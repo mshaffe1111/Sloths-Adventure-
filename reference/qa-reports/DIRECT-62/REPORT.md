@@ -9,8 +9,12 @@
 | 4: a white block for a waterfall | 1 (prologue 57) | its own cliffs and falls (stories/worlds-3-and-4-in-the-player.jpg) |
 | 3: flat cones, dotted lines | 8 (the horn memory) | its own painting, and 3-4's painted glow threads from the ceiling (storyThreads.ts) |
 | 8: a drawn moon, the second in the sky | 83 sideways, 2 upright | out; the painting's own stays, upright it stands big behind the trees (stories/world-8-one-moon.jpg, world-8-all-83.jpg) |
-| 9: a drawn volcano | 49 | shown to the lead as it is, with a trial that is not in the code (stories/world-9-as-it-is-and-a-trial.jpg): its painting has a real one |
-| 2: a drawn river with stones | 39 sideways | after that |
+| 9: a drawn volcano | 49 | out; the painting's own stands there upright (stories/thornbark-and-world-9.jpg) |
+| 2: a drawn river, bright blue where the words say brown | 39 sideways | a trial shown to the lead, not in the code (stories/worlds-2-and-6-as-they-are-and-a-trial.jpg) |
+| 6: drawn sticks for hanging roots, and upright too big | 9 | the same |
+| 5: the garden memory | 11 upright, 24 sideways | not looked at in the player yet |
+| 7: Thornbark's nights, upright | 10 and 2 after the ending | a lighter veil and moonlight, as the storms got on 10-30 |
+| all: leaf strands swaying from the top edge (life.ts, code-drawn) | every picture without a painting | none in a story picture any more; the LEVELS of Worlds 1 to 5 and 8 to 10 still have them |
 
 The state before it:
 
