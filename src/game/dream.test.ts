@@ -13,7 +13,7 @@ function toy(way: DreamWay, setting: 'normal' | 'easy' = 'normal') {
   return { sim, h, run: (secs: number, pad: Pad = {}) => { for (let i = 0; i < secs * 30; i++) sim.frame(pad); } };
 }
 test('both thumbs off: 2 s at the very first flower, 1.2 s from the second on; a thumb back, and it all goes back in 0.2 s; the asking ring never passes his feet', () => {
-  assert.deepEqual([0, 1, 2, 5].map(letGo), [2, 1.2, 1.2, 1.2]);
+  assert.deepEqual([0, 1, 2, 5].map((n) => letGo(n)), [2, 1.2, 1.2, 1.2]);
   let c = 1.9;
   for (let i = 0; i < 6; i++) c = count(c, false, 2, 1 / 30);
   assert.ok(c < 0.01, `${c}`);
@@ -37,8 +37,14 @@ test('he falls: back on the last bough he stood on, in the same world', () => {
   t.run(3);
   t.run(1.1, { left: true });
   for (let i = 0; i < 90 && !t.h.falls; i++) t.sim.frame({ left: true });
-  t.run(0.5);
   assert.equal(t.h.falls, 1);
+  // (the thumb that ran him off does not run him off again: it has to let go first)
+  t.run(2, { left: true });
+  assert.ok(t.h.falls === 1 && t.sim.p.grounded, `${t.h.falls}`);
+  const x = t.sim.p.x;
+  t.run(0.1);
+  t.run(0.3, { right: true });
+  assert.ok(t.sim.p.x > x + 10, 'a fresh thumb moves him');
   assert.ok(t.h.world === 'dream' && t.sim.p.grounded && t.sim.p.y === 740, `${t.h.world} ${t.sim.p.y}`);
 });
 test('the tapir lies in the only way; asleep it is up and he goes by; he wakes, and it lies under him: rock', () => {
@@ -54,11 +60,27 @@ test('the tapir lies in the only way; asleep it is up and he goes by; he wakes, 
   t.h.hangs = { i: 3, t: 0, bend: 0 };
   t.run(3);
   assert.equal(t.h.world, 'awake');
-  assert.ok(!rock().broken && Math.abs(rock().x + rock().width / 2 - 3405) < 1 && t.sim.p.grounded && t.sim.p.y === rock().y, `${rock().x} ${rock().y}, he at ${t.sim.p.y}`);
+  assert.ok(!rock().broken && Math.abs(rock().x + rock().width / 2 - 3372) < 1 && t.sim.p.grounded && t.sim.p.y === rock().y, `${rock().x} ${rock().y}, he at ${t.sim.p.y}`);
+});
+test('the fruit: the tapir stays there and eats, and lies there when he wakes at another flower; on Easy the flower over the hole is not there', () => {
+  const t = toy('road'), f = t.h.row.fruit!, rock = t.sim.platforms.find((q) => q.id === t.h.row.tapirId)!, R = t.h.row.blooms.findIndex((q) => q.x === 5330);
+  t.h.doors = 2;
+  t.sim.stand(2150, 1590);
+  t.h.hangs = { i: 2, t: 0, bend: 0 };
+  t.run(2);
+  t.sim.stand(f.x, 1660);
+  Object.assign(t.h.tapir!, { x: f.x - 200, y: f.y });
+  t.run(1.5);
+  assert.ok(t.h.eats);
+  t.h.hangs = { i: R, t: 0, bend: 0 };
+  t.run(2);
+  assert.ok(t.h.world === 'awake' && Math.abs(rock.x + rock.width / 2 - f.x) < 1 && rock.y + rock.height === 1540, `${rock.x} ${rock.y}`);
+  assert.equal(toy('road', 'easy').h.row.blooms.length, t.h.row.blooms.length - 2);
 });
 test('up on his own eyelid it opens, and he is awake by the door; the door is nowhere in a dream', () => {
   const t = toy('hill'), exit = () => (t.sim.stage as { exitTotemX: number }).exitTotemX;
-  const door = exit(), world = (): string => t.h.world;
+  assert.ok(exit() > 1e5, 'a door before the last dream');
+  const door = t.h.row.blooms[0].x + 400, world = (): string => t.h.world;
   t.run(3);
   assert.ok(world() === 'hill' && exit() > 1e5);
   const l = t.h.row.hill!.lid;

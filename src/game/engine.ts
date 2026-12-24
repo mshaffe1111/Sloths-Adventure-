@@ -1120,7 +1120,11 @@ export class GameEngine {
     flag: () => e.checkpoint ?? { x: e.currentStage.spawnX, y: e.currentStage.spawnY },
     flagAt: (x, y) => { e.checkpoint = { x, y }; },
     forgetGround: () => e.ledges?.forget(),
-    glass: () => { const i = e.input, s = i.state; return { on: i.touchesDown > 0 || s.left || s.right || s.up || s.down || s.jumpHeld || s.punchPressed || s.kickPressed }; },
+    glass: () => {
+      // (what a piece that holds him has taken for this frame is on the glass all the same: giveBackThumb)
+      const i = e.input, s = i.state, has = (k: 'left' | 'right' | 'up' | 'down' | 'jumpHeld') => s[k] || !!(e.thumbTaken & (1 << (HELD as readonly string[]).indexOf(k)));
+      return { on: i.touchesDown > 0 || has('left') || has('right') || has('up') || has('down') || has('jumpHeld') || s.punchPressed || s.kickPressed, pushes: has('left') ? -1 : has('right') ? 1 : 0 };
+    },
     get steer(): -1 | 0 | 1 { return e.inputGrace > 0 ? 0 : e.input.state.left ? -1 : e.input.state.right ? 1 : 0; },
     travel: (row) => e.startTravel(row),
     // [/ENG-W6TIDE]

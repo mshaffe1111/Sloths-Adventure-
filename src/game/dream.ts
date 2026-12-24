@@ -14,7 +14,7 @@ import type { Platform } from './types.ts';
 export type World = 'awake' | 'dream' | 'hill';
 /** x, top, width; and how thick (unset: a bough) */
 export type Bough = readonly [x: number, y: number, w: number, h?: number];
-export interface Bloom { x: number; /** its head; he hangs DREAM.arm under it */ y: number; /** only the last: whose dream it opens on */ beetle?: true }
+export interface Bloom { x: number; /** its head; he hangs DREAM.arm under it */ y: number; /** only the last: whose dream it opens on */ beetle?: true; /** a flower that leads nowhere he wants: not there on Easy */ decoy?: true }
 export interface DreamRow {
   /** boughs of the one world, of the other, and what is there in both (trunks, the ground) */
   awake: readonly Bough[]; dream: readonly Bough[]; both: readonly Bough[];
@@ -22,8 +22,8 @@ export interface DreamRow {
   /** he begins hanging on this bloom, no thumb needed */
   opens?: number;
   tapir?: { x: number; floor: number };
-  /** which way his road goes from here (the view opens that way); unset: right */
-  way?: (x: number, y: number) => 1 | -1;
+  /** WHAT A TAPIR DREAMS OF: a fruit, there only in the dream. It comes by it, stays and eats, and follows him no more: so he can leave it where he needs it, and wake somewhere else */
+  fruit?: { x: number; y: number };
   /** below this he is caught by the mist and hangs on his last bloom again */
   mist: number;
   /** THE BEETLE'S DREAM: himself asleep, as big as a hill (his picture's top left corner, and how many px one of its is). Its boughs are places on him; `lid`: his own eyelid, the last of them. He
@@ -32,7 +32,7 @@ export interface DreamRow {
 }
 export const DREAM = {
   /** both thumbs off this long: the very first flower, and from the second on (s). Ruled 12-24 */
-  first: 2, then: 1.2, quick: 1,
+  first: 2, then: 1.2, quick: 1, /** on Easy that much longer: time to put a thumb back */ easy: 1.4,
   /** A THUMB ON THE GLASS: the flower asks. Its ring starts, gets as far as his feet and falls back, again and again, like somebody nodding off and being nudged: how often (s), how far (px); and
    *  only after `words` s of it, words (ruled 12-24) */
   asks: { every: 1.5, far: 122, words: 6 },
@@ -44,10 +44,12 @@ export const DREAM = {
   rests: 14,
   bough: 30,
 } as const;
-export const TAPIR = { w: 176, h: 108, pace: 420, falls: 1500 } as const;
+export const TAPIR = { w: 176, h: 108, pace: 420, /** it smells the fruit from here (px) */ smells: 300 } as const;
 export interface DreamLaid extends DreamRow { ids: Record<World, number[]>; tapirId: number | null; lidId: number | null }
 /** his picture on the hill: the sheet's part (px), where its closed eye is, and how long his eye takes (s): the lid stirs, it opens, it looks at him, its dark is all there is */
-export const HILL = { from: [36, 212, 130, 162], eye: [98, 33], stirs: 0.5, opens: 0.5, looks: 0.9, dark: 0.5 } as const;
+export const HILL = { from: [36, 212, 130, 162], eye: [98, 33], stirs: 0.5, opens: 0.5, looks: 0.9, dark: 0.5, /** he breathes: a breath (s), how far his chest goes up and down with it (px), and where on him that is (its middle and half its height, the sheet's px) */ breath: 4.2, chest: 20, mid: 95, half: 42 } as const;
+/** how far the place at `y` (the sheet's px, from his picture's top) has gone up at t (px) */
+export const breathe = (y: number, t: number): number => { const u = Math.abs(y - HILL.mid) / HILL.half; return u >= 1 ? 0 : HILL.chest * (0.5 + 0.5 * Math.cos(Math.PI * u)) * Math.sin((t / HILL.breath) * Math.PI * 2); };
 
 export function layDream(r: DreamRow, add: (q: Omit<Platform, 'id'>) => Platform): DreamLaid {
   if (r.hill && !r.blooms.some((q) => q.beetle)) throw new Error('dream: a hill, and no beetle dreams it');
@@ -56,7 +58,7 @@ export function layDream(r: DreamRow, add: (q: Omit<Platform, 'id'>) => Platform
   return { ...r, ids: { awake: r.awake.map((q) => lay(q)), dream: r.dream.map((q) => lay(q, true)), hill: (r.hill?.boughs ?? []).map((q) => lay(q, true)) }, lidId: r.hill ? lay(r.hill.lid, true) : null, tapirId: r.tapir ? lay([r.tapir.x - TAPIR.w / 2, r.tapir.floor - TAPIR.h, TAPIR.w, TAPIR.h]) : null };
 }
 /** how long he must have let go at the nth door (0, 1, 2 …) */
-export const letGo = (door: number): number => (door < DREAM.quick ? DREAM.first : DREAM.then);
+export const letGo = (door: number, easy = false): number => (door < DREAM.quick ? DREAM.first : DREAM.then) * (easy ? DREAM.easy : 1);
 /** the count, one step: it runs while no thumb is on, and falls back fast when one is */
 export const count = (c: number, off: boolean, need: number, dt: number): number => (off ? Math.min(need, c + dt) : Math.max(0, c - (need / DREAM.back) * dt));
 /** how far the asking ring is out, t s after he caught it (px) */
