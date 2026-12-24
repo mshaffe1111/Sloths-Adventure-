@@ -241,3 +241,8 @@ test("ONE LAST PETAL ON HIS SLIDE to lean over to (ENG-BOTS2's empty 4.6 s; the 
     assert.deepEqual(ownPetalFaults(old, [{ before: 2, lane: 0 }]), []); assert.match(ownPetalFaults(old, [{ before: 0.5, lane: 1 }]).join(), /1\.5 s or more/); const o = old.obstacles.at(-1)!; assert.match(ownPetalFaults(old, [{ before: (old.length - o.z) / old.speed, lane: o.lanes[0] as 0 }]).join(), /within half a second/);
   }
 });
+
+test("EASY'S HEARTS lie on bare stone: none in a bed, over a hole, or in the way of a head at rest", () => {
+  const st = open74('easy').e as unknown as { collectibles: Array<{ type: string; x: number; y: number }> }, L = MARKS_74.easy.landings, hearts = st.collectibles.filter((c) => c.type === 'heart'); assert.ok(hearts.length >= 3);
+  for (const h of hearts) for (const l of L) if (Math.abs(h.y - l.y) < 120) { for (const b of l.beds) assert.ok(Math.abs(h.x - b) > 82 + 14, `the heart at ${h.x} lies in the bed at ${b}`); assert.ok(Math.abs(h.x - l.rest) > 80 + 18, `the heart at ${h.x} hangs over the hole`); }
+});
