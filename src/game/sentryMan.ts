@@ -178,7 +178,9 @@ export class Sentries {
   }
   /** those who come: where he WAS, one behind the other on his either side */
   private follow(dt: number, platforms: readonly Platform[], say: (w: number, e: SentryEvent['what']) => void, piece?: readonly [number, number]) {
-    const over = this.over(), seen = over ? { x: this.hisX, y: over.floor } : this.seen[0], go = new Set<Man>(); for (const m of this.men) m.blocked = false;
+    const over = this.over(), was = over ? { x: this.hisX, y: over.floor } : this.seen[0], go = new Set<Man>();
+    // (HE STANDS AT THE DOOR AND WAITS: they come on to its plate, wherever on it, or short of it, he has stopped. 32 px behind him was short of the plate too, and the door stayed shut for good: DIRECT-63, 12-23)
+    const seen = this.haste && this.plate && !over ? { x: Math.max(was.x, this.plate.x0 + 2 * SENTRY.gap), y: was.y } : was; for (const m of this.men) m.blocked = false;
     this.inWays(say); this.under(dt);
     for (const side of [-1, 1] as const) {
       const line = this.sill !== undefined ? [] : this.men.filter((m) => m.phase === 'awake' && m.row.comes && m.post === undefined && m.holds === undefined && Math.abs(m.y - seen.y) < 40 && (m.x < seen.x ? -1 : 1) === side).sort((a, b) => side * (a.x - b.x));
