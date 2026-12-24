@@ -16,7 +16,11 @@ The tool: `npx tsx tools/engine/stuckcheck.ts <level> [normal|easy] [--secs 60] 
 | 6-9 | x 16,557 to 16,694, y 928 | no: to the left, 4 s |
 | 6-2, 6-3, 6-5, 6-10 | nothing | |
 
-Not searched to the end (the time ran out): 6-1 both, 6-7 Easy, 6-8 Easy, 6-9 both. They run again with more time. The fight in 6-10 was reached at 53 to 56 places only.
+That table was made with the first finder, which did not try floors from their ends. **Again with today's, whole (12-24, `w6-main-406ed7d66-whole/`): every place of all ten levels tried on both settings, 360 to 785
+places each (6-10: the foot of its fight only, 50 and 54). The pit in 6-7 is still the only place he cannot leave.** 6-4's dips, 6-6 and 6-7 at y 1,980 were tried from both ends and the middle: out in 0.6 to 3 s.
+6-8 Normal, between the pale root's stumps: no hop leads out (the sides are 200 high, his is about 170); the way is DOWN, under the root, in 3 to 7 s to the right. That is what the root is for; on Easy a hop does it too.
+Walls he can slip into from below, listed as "skips" and none of them one: 6-1's stone steps (he lands inside a step's end and walks out), 6-7 x 10,464 (from the right back to the left, where he came from),
+6-8 Easy x 1,284 (the same way up as beside it).
 
 ## World 7, the tree t-eng-w6a at 52fb9dbef1e060f3d8f608e96005dd70b998fa18, Normal and Easy (12-24, today's finder; `w7-52fb9dbef/`)
 
@@ -37,3 +41,6 @@ from beside flag x 5,101 he can hop on to the carved slab in the tower's doorway
 In 50 of 2,052 hops on the engine, none on Normal; eight tries on the page did not do it (I put him down a step too far out). On the page he stands before the slab's wall and it looks like a ledge.
 
 `tools/walk.ts`, `tools/wild.ts`: one place held one way, or played wild for a minute.
+
+`tools/stuckplay.ts` (the level's own hand plays it whole, another thumb takes the pad every few seconds) and `tools/stuckbot.ts` (the same with the first-time player, for 7-8 and 7-3): for places
+stuckcheck cannot come to. They need tools/inspect/wayHands.ts, which is in t-eng-w6a and not on this branch: copy them into tools/engine there. Results for World 7 follow.
