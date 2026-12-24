@@ -14,6 +14,7 @@ export const GREAT = { eyes: 0.8, wings: 1.7, flies: 2.3, ends: 6.4, beat: 5 } a
 export const PAWS = { deep: 118, near: 24, holds: 0.14, up: 0.5 } as const;
 /** where a fall costs nothing he is put back once he is so deep under her line (px), so far back from where he left the bank (px) */
 const FREE = { deep: 520, back: 70 } as const;
+const LEARNS = 0.6;
 /** once more, properly, on the ground */
 const LAST_SORRY = 'I\'m sorry.';
 const SAYS = ['Sorry!', '...Sorry!', 'SORRY!', 'So sorry!'] as const;
@@ -53,8 +54,8 @@ export class MothPiece implements StagePiece {
   private readonly fresh: FreshThumb;
   constructor(host: PieceHost, rows: readonly MothRow[], great?: GreatMoth) { this.fresh = new FreshThumb(host); this.moon = great ? { at: great, t: NaN, x: great.x, y: great.y, ox: 0, oy: 0 } : null; this.moths = rows.map(newMoth); this.sprung = rows.map((r) => r.buds.map(() => 9)); this.wide = rows.map((r) => r.buds.map(() => 0)); }
 
-  /** from the second miss on she is kinder; from the fourth, all the way */
-  private get soon(): number { return this.misses < 2 ? 0 : Math.min(1, (this.misses - 0.5) / 3.5); }
+  /** from the second miss on she is kinder; from the fourth, all the way. Where he learns it (`free`) she is from the first: who kicks when the bud is open must meet her again */
+  private get soon(): number { const n = this.misses < 2 ? 0 : Math.min(1, (this.misses - 0.5) / 3.5); return this.moths[this.last]?.row.free ? Math.max(LEARNS, n) : n; }
   carries(): boolean { return !!this.on || !!this.edge || !!this.moon && this.moon.t >= 0; }
   holdsHim(): boolean { return this.fresh.holds(); }
   stops(): boolean { return !!this.parting; }
