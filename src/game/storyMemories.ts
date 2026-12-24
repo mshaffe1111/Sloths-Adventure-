@@ -217,8 +217,8 @@ export const BLESSING = chapter({ name: 'MEMORY · THE BLESSING', w: 1, m: 'dusk
 /** the camera for the wall beats: the whole picture, so the ten guardians on the wall tops are in view */
 const GATE_VIEW = { zoom: 1.0, focusX: 0.5, focusY: 0.5 };
 
-/** the ten guardians on the wall tops, standing on the plate's ten green lights (the first five face right, the last five face left) */
-const GATE_WALL = 'B1@.206^.349*.15> B2@.246^.326*.15> B3@.286^.303*.15> B4@.326^.28*.15> B5@.366^.257*.15> B6@.626^.256*.15< B7@.669^.281*.15< B8@.711^.305*.15< B9@.754^.329*.15< B10@.796^.353*.15<';
+/** the ten guardians on the wall tops, pinned to the painting: their feet on the ledge by its green lights, however the phone is held (the first five face right, the last five face left) */
+const GATE_WALL = 'B1@.228^.362*.15%> B2@.264^.341*.15%> B3@.3^.319*.15%> B4@.336^.298*.15%> B5@.372^.276*.15%> B6@.626^.269*.15%< B7@.664^.291*.15%< B8@.702^.313*.15%< B9@.74^.335*.15%< B10@.776^.355*.15%<';
 
 /** the night before the mountain (STORY-REVIEW-2026-10-27.md item 9): Pokey asleep, and Dot hears her own guilt in Flicker's */
 const NIGHT = chapter({ name: 'WORLD 9 · THE NIGHT BEFORE', w: 9, m: 'night', cue: 'tender', i: 0.25, base: { particles: 'embers' } }, [
