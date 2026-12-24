@@ -29,6 +29,8 @@ loneChairs: [{ x: 1780, y: F - 480, animal: 5 }, { x: 2010, y: F - 460, animal: 
 A way down with no ledge begins from the lone chair beside it: its middle 60 or more from the wall's side, 280 at the most from the far column's middle (300 if it stands 40 or more over the top chair), 0 to 80 over the top chair. It may stand in a `water` row; then a bank at `floor` begins within 280 of the far column. Flown: every order, both settings, from three places on the seat with two ways to hop, 1440 of 1440; all the way down to the bank 240 of 240 at each of four looking times (0 to 0.43 s).
 - Going down, the chair he has LEFT goes as soon as he stands on a lower one (DIRECT-61: on Easy it caught him again on his way to a far one).
 - **The animals get up and go** (`chairLeaves.ts`; `seven-ways-to-go.jpg`), on a way down that goes and from every lone chair with an animal: asleep till he lands; one eye at once; in the last 0.7 s one small thing of its own; at the end of the breath the seat goes as ever, and the animal leaves past him, on the side he does not hop to. Nothing of that can be stood on or hurts. An empty stone stays; they are back when he stands up at the start of it, or is put back.
+- **The next but one peeks** (the lead, 12-23; `the-next-but-one-peeks.jpg`): over the lone chairs before a way down, and down it, the animal two chairs ahead puts its head over the edge of its seat and looks at him, from the ground before the first chair on; as he sets out for the next it goes back, and is asleep when he lands. A look only, within 620 px. Nothing to lay.
+- Uneven hops over the lone chairs (DIRECT-61: 200, 150, 260): with even ones a thumb that never looks came over dry in 80 of 120 runs, for his five fill all five columns.
 - Seven have a way of their own (crocodile, hare, owl, bear, cat, frog, elephant); parrot, monkey and pig hop off as the frog does. To add one: a row in LEAVES, and one in MOODS.
 
 **You lay the floors:** the ground at its foot; its ledge 480 over that (960 for ten), within a hop of every column; for ten, a sill 480 up, right across the wall (thin: he jumps up through it, and it catches every fall from the second flight). Going down, the ledge ends beside the wall, 17 px before its left side or sooner. Anything else throws, in words.
@@ -54,6 +56,9 @@ loneChairs: [{ x: 3310, y: F - 1011, animal: null }],
 - The other one stands off his way to the right one in 288 questions of 360. In the rest the order leaves no choice, and he hops over it.
 - The first look at the ten: all their eyes at once, so it gives nothing away; on Easy one by one, in his order.
 - **Where the chair beyond stands is measured:** 165 on from the last column and 131 over the last chair, the ledge 112 past it and 40 over it. Lower, he goes there from the ninth, or from the tenth straight to the ledge. The tenth has to be in the right-hand column (in `cross-water` the corner chair always is the last).
+
+## A line may wait on it
+`chairs:wrong3` (CHAIR_MOMENTS): he has answered wrong three times on a wall that asks. Said once.
 
 ## Not in it
 The giants' shins behind, any words, any paint. The grunt and the wave are stand-ins: the grunt is the log. The sigh is its own (`sound.playStoneSigh`, made in code; `the-sigh.mp3` here to listen to): breath, a low "uhh" that sinks, air; 1.6 s, and the chair goes in without its thud. Nobody has heard it yet: measured only.

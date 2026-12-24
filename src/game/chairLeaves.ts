@@ -22,7 +22,7 @@ const round = (c: C, u: number, face: () => void, back: () => void) => { const q
 
 /** THE SMALL THING IT DOES FIRST, while he still stands there: `v` 0 to 1 over the last of his breath. `turn`, `sx`, `sy`, `up`: its head's; `shut`: the eye again; `more`: drawn over it, in its head's
  *  place; `seat`: by the seat, whose middle is 0, 0 */
-export interface Mood { turn?: number; sx?: number; sy?: number; up?: number; shut?: boolean; spin?: number; more?(c: C): void; seat?(c: C): void }
+export interface Mood { turn?: number; sx?: number; sy?: number; up?: number; shut?: boolean; spin?: number; /** its head over the edge of its seat, so far (0 to 1), on this side */ peek?: { k: number; side: 1 | -1 }; more?(c: C): void; seat?(c: C): void }
 const MOODS: Record<number, (v: number, side: 1 | -1) => Mood> = {
   // the crocodile yawns, wide
   0: (v, side) => { const u = Math.sin(Math.PI * v); return { sy: 1 + 0.5 * u, turn: -side * 0.3 * u, shut: v > 0.25 && v < 0.75 }; },

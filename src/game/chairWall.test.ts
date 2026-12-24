@@ -7,7 +7,7 @@ import { chairToy } from './direct/chairsToy.ts';
 import { layDirect, type DirectLayout, type Setting } from './direct/lay.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { CHAIR_WALL_TOY, chairWallLayout, COURT, type ChairToy } from './direct/chairWallHarness.ts';
-import { CHAIR, chairWallFaults, ChairWall, ledgeUp, loneChairFaults, newLone, orderOf, rowsUp, seatAt, stepLone, type ChairMode, type ChairOrder, type ChairWallRow, otherOf } from './chairWall.ts';
+import { CHAIR, CHAIR_MOMENTS, chairWallFaults, ChairWall, ledgeUp, loneChairFaults, newLone, orderOf, rowsUp, seatAt, stepLone, type ChairMode, type ChairOrder, type ChairWallRow, otherOf } from './chairWall.ts';
 import type { ChairWallPiece } from './pieces/chairWallPiece.ts';
 import type { PicturePiece } from './pieces/picturePiece.ts';
 import type { CrossGame } from './pictures/cross.ts';
@@ -305,6 +305,20 @@ test('a chair alone: its animal goes a breath after he treads, and is back the m
   assert.equal(low, 80);
   for (let i = 0; i < 90; i++) stepLone(d, { down: 80 }, DT, false, 2);
   assert.deepEqual([d.low, d.seat.gone], [0, false]);
+});
+test('wrong three times on a wall that asks: a line may wait on it, and hears it once', () => {
+  const { r, C } = given('last', 'asks', [[2, 1, 3, 0, 4], [2, 1, 3, 0, 4]]), w = C.walls[0], heard: string[] = [], host = (r.e as unknown as { pieceHost: { moment?: (n: string) => void } }).pieceHost, was = host.moment?.bind(host);
+  host.moment = (n) => { heard.push(n); was?.(n); };
+  wait(r, 45); foot(r, C); assert.ok(hop(r, C, 0, 0));
+  const wrong = () => w.run.wrong.reduce((a, b) => a + b, 0), said = () => heard.filter((q) => q === CHAIR_MOMENTS.wrong3).length;
+  for (let f = 0; f < 3000 && wrong() < 4; f++) {
+    // (back on the first; and as soon as the two are out, on to the wrong one, till it has sighed)
+    if (w.run.ask && w.run.ask.t > 2.4 && !w.guest!.broken) { const n = wrong(); r.stand(w.guest!.x + CHAIR.w / 2, w.guest!.y); for (let k = 0; k < 20 && wrong() === n; k++) r.frame({}); }
+    else if (r.standingOn !== w.laid.seats[0]) r.stand(w.seats[0].x + CHAIR.w / 2, w.seats[0].y);
+    r.frame({});
+    assert.equal(said(), wrong() >= 3 ? 1 : 0, `${wrong()} wrong: ${heard}`);
+  }
+  assert.equal(wrong(), 4);
 });
 test('ten animals; a wall that cannot be is refused in words', () => {
   assert.equal(new Set(ANIMALS).size, 10);
