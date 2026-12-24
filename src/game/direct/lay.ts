@@ -115,6 +115,8 @@ import { PHYS, WALL_H } from '../physics.ts';
 const PHYS_RUN = PHYS.maxRun;
 import { lipFaults } from '../mossReach.ts';
 import { skillGuaranteedAt } from '../skills.ts';
+import { hourFaults, type HourStop } from '../hourRow.ts'; // (ENG-LIGHT)
+import { stageBackdropStem } from '../stageBackdrops.ts';
 import { LIGHT_KIND, lightFaults, lightMoment, lightSourceFaults, type LightBy, type LightKind, type LightMoment, type LightStop } from '../w5LightRow.ts'; // (ENG-LIGHT)
 import { CLAW_THICK, clawFeet, clawGrown, clawRootFaults, clawStilts, clawTops, layStilts, stiltFaults, treeUp, type ClawMove, type ClawRoot, type ClawRootRow, type StiltRow } from '../clawRoot.ts'; // (ENG-W6CLAW)
 import { GRAY_PRICE, ROOT_UNDER, WATER_SHAKE, waterFaults, type OpenWaterRow } from '../openWater.ts'; // (ENG-SWIM)
@@ -930,6 +932,9 @@ export interface DirectLayout {
   /** (ENG-W6LIGHTS) DOT IS AWAY for the whole level: she never flies in, and none of the engine's own lines are said (her move after put-backs, the first
    *  dark, a piece's tip). Only the level's lines are, each by its speaker (Say.story, never 'Dot': checked), and the locked exit's */
   dotAway?: true;
+  /** (ENG-LIGHT) THE HOUR TURNS AS HE GOES (World 6; hourRow.ts, hourFaults): the first stop at 0 in the level's own set; at a stop's x it IS that hour, and it comes over the
+   *  `over` px before it (2,400 unless said, never under 1,600), after at least 400 px of steady light. The same trees in a later light; no new picture */
+  hours?: readonly HourStop[];
   /** the shrine says nothing as he steps in (engine.ts SHRINE_LINE): the level's own last line is the last word (6-8, the lead, 12-23) */
   shrineQuiet?: true;
   /** DOT IS FAR OFF, from here to here (world x; dotAway.ts): there she is as good as away: none of her general lines (a fall, a hurt, help), no line of the level's by her, and a find
@@ -1247,6 +1252,8 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   // (ENG-LIGHT)
   const faultsL = L.light ? lightFaults(L.light, { width: L.width, world: config.worldIndex, ...(L.lightBy ? { rise: L.spawn.floor } : {}) }) : L.lightBy ? ['lightBy with no light row'] : [];
   if (faultsL.length) throw new Error(`direct level ${config.id}: light: ${faultsL.join('; ')}`);
+  const faultsH = L.hours ? hourFaults(L.hours, stageBackdropStem(config.id), L.width) : [];
+  if (faultsH.length) throw new Error(`direct level ${config.id}: hours: ${faultsH.join('; ')}`);
   let pid = 1, cid = 1, lid = 1, eid = 500;
   const stumps: FindStump[] = [];
   const trolleys: Trolley[] = [];
@@ -2253,6 +2260,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     ...(fireflies.length ? { fireflies } : {}), // (ENG-W6LIGHTS)
     ...(dug ? { dug } : {}), // (ENG-W6LIGHTS)
     ...(copies ? { copies } : {}), ...(L.room ? { room: L.room } : {}), // (ENG-W7DIG)
+    ...(L.hours ? { hours: L.hours } : {}), // (ENG-LIGHT)
     ...(L.dotAway ? { dotAway: true as const } : {}), // (ENG-W6LIGHTS)
     ...(L.shrineQuiet ? { shrineQuiet: true as const } : {}), // (ENG-W6A)
     ...(L.dotFar?.length ? { dotFar: L.dotFar } : {}),

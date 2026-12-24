@@ -9,7 +9,7 @@ import { DRY, FLOATS, MAST, mastTurn } from './tide.ts';
 import { TANK, type TankRow } from './tank.ts';
 import type { OpenWaterRow } from './openWater.ts';
 import { skyHour, skyHourKey, thin } from './skyHours.ts';
-import { clearFoot, drawBankToes, drawClearBody, drawClearFront, drawMud, drawSand, grayFoot, WATER_FRAMES, type Bed, type WaterView, UNDER_BANK, UNDER_BED } from './openWaterArt.ts';
+import { clearFoot, drawBankToes, drawClearBody, drawClearFront, drawMud, drawSand, grayFoot, WATER_FRAMES, type Bed, type WaterView, underBank, UNDER_BED } from './openWaterArt.ts';
 
 /** the floats' pictures: where on the sheet, how far down the picture its deck lies (a share of its height), how much wider than its floor it is drawn */
 export const FLOAT_URL = new URL('../assets/w6/tide-floats.webp', import.meta.url).href;
@@ -213,8 +213,8 @@ export function drawMurk(ctx: G, r: { x0: number; x1: number }, y: number, bed: 
  *  bed behind the ground's top */
 export function murkBehind(ctx: G, r: { x0: number; x1: number }, y: number, bed: number, time: number, v: WaterView): void {
   const top = y - MURK_UP + Math.sin(time * 0.9) * 3, foot = bed + 24;
-  murkOn(ctx, r.x0 - UNDER_BANK, r.x0 + LAP, top, foot, v);
-  murkOn(ctx, r.x1 - LAP, r.x1 + UNDER_BANK, top, foot, v);
+  murkOn(ctx, r.x0 - underBank(), r.x0 + LAP, top, foot, v);
+  murkOn(ctx, r.x1 - LAP, r.x1 + underBank(), top, foot, v);
   const x0 = Math.max(v.x0, r.x0), x1 = Math.min(v.x1, r.x1), y0 = Math.max(v.y0, bed - MURK_FOOT - 2), y1 = Math.min(v.y1, foot);
   if (murkShut(y) + 3 > bed - MURK_FOOT || x1 <= x0 || y1 <= y0) return;
   ctx.fillStyle = `rgba(${grayFoot().join(', ')}, 0.97)`;

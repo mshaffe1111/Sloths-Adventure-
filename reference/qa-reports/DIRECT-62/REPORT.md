@@ -1,8 +1,18 @@
 # DIRECT-62: 6-2 "Flat Water", the report
 
-**State (6:10 PM ET, Wed 12-23): DONE, with ENG-W6A for World 6's join.** Last hash cf2c8004cd68e9a3dac9d9fdadf99f854900b0bc, on World 6's 6 PM hash 112f92b07. The lead played a28ade248 whole and accepted it; cf2c8004c is
-that plus two mends below, and a28ade248 is the fallback.
-**Exact next step:** none on 6-2. finds.test.ts is red on this branch until 6-7 is in with it. The full suite is ENG-W6A's, on the joined head. 7-7's beat list waits for the lead (`reference/design/v2/w7-7-beats.md`).
+**State (7:35 PM ET, Wed 12-23): with ENG-W6A for World 6's join.** Last hash **ed2c74760b7c5c992d9f7691b80c7f1d521d06af**: three commits of mine on ENG-LIGHT's 47f5f5fdc (World 6 only, no World 7 in it).
+**Exact next step:** none on 6-2, unless ENG-W6A finds something at the join. finds.test.ts needs 6-7 in with it. The full suite is ENG-W6A's.
+
+## The evening round, after READ-1 and SCOUT-W6
+| What | Result |
+|---|---|
+| 105 s of the same trunks and the same cream picture (READ-1) | **And then it got late:** from beat 8's bank on the hour turns from white to honey over 2,880 px, by where he is (`hours`, ENG-LIGHT). Accepted by the lead from the stills. Watched in motion, both ways up, both settings: no jump from one frame to the next inside the passage beyond what a trunk's edge makes anywhere (stills/then-it-got-late-in-motion.jpg). No long shadows |
+| Its cost (logs/roadwalk-6-2-late-light.txt, one walk each) | the turning stretch 0.73 of 4-3 upright, 1.01 sideways; the whole level 0.63 and 0.87 |
+| Every story line read whole in 7 of 8 plays (SCOUT-W6) | 8 of 8, but "He's just walking" 6 of 8: on Easy, on a save that has never had the first hop lesson, which nobody has by World 6 (logs/lines-ed2c74760.txt). A near passX had cut them |
+| "Hang still. Tuck your feet up." | in, the lead's yes: "he" was read as the otter |
+| First flag | at 2,280; the longest way between two is 2,296 |
+| On ed2c74760 | types clean; 235 tests around it green, one red that is 6-1's flags (levels.test.ts stops there); 108 of 108 bot plays home, quickest 135 s; drawcheck PASS. NOT RUN on it: lock, the full suite |
+| Open, not mine | the otter's face lies see-through over the roots, rings on the moss (ENG-W6A); broken root ends in the air (ENG-STEPFOOT) |
 
 ## The last round
 | What | Result |
