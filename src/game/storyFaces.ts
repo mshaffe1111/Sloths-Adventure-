@@ -131,7 +131,7 @@ export const plateSpan = (w: number, h: number, lift: number, short: boolean, to
 /** the faces in a picture at `t`: its actors', and those painted into its plate; `plate` how the plate is laid (plateSpan), for them and the figures pinned to it */
 export function faceBoxes(scene: StoryScene, t: number, w: number, h: number, span = plateSpan(w, h, 0, false, 0)): Face[] {
   if (scene.lineup) return [];
-  const left = (w - span) / 2, tall = span * PLATE_BASE;
+  const left = (w - span) * (scene.plateX ?? 0.5), tall = span * PLATE_BASE;
   const pinned = (a: SceneActor): SceneActor => (a.pinned && scene.plate ? { ...a, x: (left + a.x * span) / w, y: a.y === undefined ? a.y : (a.y * tall) / h } : a);
   const painted = (scene.plate ? PLATES[scene.plate]?.faces ?? [] : []).map((f, i) => ({ who: [f.who], actor: scene.actors.length + i, x0: left + f.at[0] * span, x1: left + f.at[1] * span, y0: f.at[2] * tall, y1: f.at[3] * tall }));
   const ground = groundOf(scene), scroll = followScroll(scene.follow, scene.actors, t, w);

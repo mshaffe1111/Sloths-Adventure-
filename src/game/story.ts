@@ -117,6 +117,8 @@ export interface StoryScene {
   castle?: number;
   /** a whole painted backdrop (a key of plateData.ts) drawn instead of the world's scenery; `world` is then only the music's and the notes' idea of where we are, and `ground` defaults to the plate's floor */
   plate?: string;
+  /** which part of a plate wider than the screen is shown (upright): 0 its left end, 1 its right, the middle when unset */
+  plateX?: number;
   /** a camera move over the picture (replaces the slow default push-in) */
   camera?: CameraMove;
   /** the camera follows an actor that travels (`move`): it stays put on the screen and the world scrolls by, with parallax; see storyActors.ts */

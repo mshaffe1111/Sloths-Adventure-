@@ -160,6 +160,8 @@ export const PHOTOGRAPH = chapter({ name: 'THE REVEAL · THE PHOTOGRAPH', w: 7, 
   N('He turned it over. There was pencil on the back, in a hand he\'d seen on Meeca\'s birthday cards.', 'P:surprised@.2 FL@.285^.44*.8>', { ph: ['s4_04', 'Grandpa has not put her down since', 0.5, 0.02] }),
   P('Grandpa.', 'PF:surprised+worried@.4', { cue: 'sorrow', i: 0.4, sting: 'reveal' }),
   N('Before the cape and the club and the red eyes, General Iron-Claw had held her like something that might spill.', 'PF:worried@.4', { cue: 'reveal', i: 0.5, ph: ['s4_01', 'Meeca, three weeks old', 0.5, 0] }),
+  // (the eleventh chair stands at the painting's right end, off an upright screen: the picture is laid from that end)
+  P('The eleventh chair. That\'s Grandpa\'s dent.', 'P:idle@.74*.8%', { cue: 'sorrow', i: 0.35, p: { plateX: 1, zoom: 1.4, focusX: 0.8, focusY: 0.9 } }),
   N('Pokey sat down on the stone. He took hold of the satchel strap and didn\'t let go of it.', 'PX:kneel_sad@.4', { cue: 'sorrow', i: 0.3, p: { zoom: 1.35, focusX: 0.4 } }),
   P('She thinks he walked out on her.', 'PF:worried@.4', { i: 0.3 }),
   P('He came and took her himself.', 'PF:worried+tired@.4', { cue: 'hush', i: 0.2 }),
