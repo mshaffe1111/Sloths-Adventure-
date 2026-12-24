@@ -15,7 +15,9 @@ import { build79 } from './level79.ts';
 import { LEVEL_710 } from './level710.ts';
 
 const level = (id: string, lay: (s: Setting) => DirectLayout): DirectLevel => ({ id, layouts: [{ normal: lay('normal'), easy: lay('easy') }] });
-export const WORLD_7: readonly DirectLevel[] = [
+/** (ENG-LIGHT) every level of this world is drawn lean (lean.ts: the lead, 12-24) */
+const lean = (l: DirectLevel): DirectLevel => ({ ...l, layouts: l.layouts.map((q) => ({ ...q, normal: { ...q.normal, lean: true as const }, easy: { ...q.easy, lean: true as const } })) });
+export const WORLD_7: readonly DirectLevel[] = ([
   level('7-1', (s) => build71(s)),
   LEVEL_72,
   LEVEL_73,
@@ -26,4 +28,4 @@ export const WORLD_7: readonly DirectLevel[] = [
   LEVEL_78,
   level('7-9', build79),
   LEVEL_710,
-];
+]).map(lean);
