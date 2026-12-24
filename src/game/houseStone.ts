@@ -49,12 +49,12 @@ function edge(g: G, x: number, d: 1 | -1, y0: number, y1: number, oy: number) {
 
 /** where the house ends: its left and right outer faces, the top of its first storey, and the edge he climbs out by (its left end, its height; it runs out through the right face to the door) */
 export interface HouseRow { left: number; right: number; top: number; /** how thick its walls are laid: by that they are known */ wall: number; lip: { x: number; y: number }; /** the chute's mouth in its first wall: where he comes out of his slide */ mouth?: { x: number; y: number } }
-export interface House extends HouseRow { /** storey by storey: from wall to wall, ceiling to floor; the last is the hall at the bottom */ rooms: Array<{ x0: number; x1: number; y0: number; y1: number }>; floors: Array<{ x0: number; x1: number; y: number; free: [boolean, boolean] }>; thick: number }
-export function houseOf(row: HouseRow, path: ReadonlyArray<{ x: number; y: number }>, end: { x: number; y: number }, platforms: readonly Platform[]): House {
+export interface House extends HouseRow { /** storey by storey: from wall to wall, ceiling to floor; the last is the hall at the bottom */ rooms: Array<{ x0: number; x1: number; y0: number; y1: number; /** its windows: their middles (px), clear of its lamps and of the way up */ windows: number[] }>; floors: Array<{ x0: number; x1: number; y: number; free: [boolean, boolean] }>; thick: number }
+export function houseOf(row: HouseRow, path: ReadonlyArray<{ x: number; y: number; way: 1 | -1 }>, end: { x: number; y: number }, platforms: readonly Platform[]): House {
   const mine = platforms.filter((p) => p.art === 'kit' && p.type === 'solid' && !p.broken && (p.width === row.wall || p.height === 26 || p.y === row.lip.y || p.y === end.y) && p.x + p.width > row.left && p.x < row.right + 900), walls = mine.filter((p) => p.width === row.wall), flat = mine.filter((p) => p.width !== row.wall), thick = 26;
   const rooms = [...path, end].map((f, k) => {
     const y = f.y - 170, by = walls.filter((w) => w.y <= y && w.y + w.height >= y);
-    return { x0: Math.max(row.left, ...by.filter((w) => w.x < f.x).map((w) => w.x + row.wall)), x1: Math.min(row.right, ...by.filter((w) => w.x > f.x).map((w) => w.x)), y0: k ? path[k - 1].y + thick : row.top, y1: f.y };
+    return { x0: Math.max(row.left, ...by.filter((w) => w.x < f.x).map((w) => w.x + row.wall)), x1: Math.min(row.right, ...by.filter((w) => w.x > f.x).map((w) => w.x)), y0: k ? path[k - 1].y + thick : row.top, y1: f.y, windows: k >= WINDOWS || k % 3 === 2 ? [] : (k % 3 ? [-60, 420] : [-60]).map((d) => f.x + d * path[k].way).sort((p, q) => p - q) };
   });
   const floors = flat.map((p) => ({ x0: p.x, x1: p.x + p.width, y: p.y, free: [-1, 1].map((d) => { const x = d < 0 ? p.x - 4 : p.x + p.width + 4; return !walls.some((w) => w.x <= x && w.x + row.wall >= x && w.y <= p.y + 8 && w.y + w.height >= p.y); }) as [boolean, boolean] }));
   return { ...row, rooms, floors, thick };
@@ -82,7 +82,7 @@ export function drawHouse(g: G, h: House, [a, b, u, v]: readonly number[]): bool
   const below: Array<() => void> = [];
   h.rooms.forEach((r, k) => {
     if (r.y1 + h.thick < u || r.y0 > v) return;
-    const next = h.rooms[k + 1], bottom = k === n - 1, out = bottom ? h.lip.y : r.y1, dark = gloom(k, n), mid = (r.x0 + r.x1) / 2, ox = mid - (k % 3 === 1 ? 240 : 120);
+    const next = h.rooms[k + 1], bottom = k === n - 1, out = bottom ? h.lip.y : r.y1, dark = gloom(k, n), at = r.windows.map((x) => x - 120), ox = at[0] ?? (r.x0 + r.x1) / 2;
     // (down past the slab under it where the next storey does not reach further out: one piece)
     const low = (d: 0 | 1) => (next && (d ? next.x1 >= r.x1 : next.x0 <= r.x0) ? h.thick : 0);
     mass(-1e9, r.x0, r.y0, r.y1 + low(0)); mass(r.x1, 1e9, bottom ? out : r.y0, r.y1 + low(1));
@@ -94,8 +94,7 @@ export function drawHouse(g: G, h: House, [a, b, u, v]: readonly number[]): bool
       below.push(() => { for (const [y, z] of [[out + 60, r.y1], [r.y1, deep]] as const) dim(r.x1, 1, y, z); });
       return;
     }
-    // the windows: one in the middle, or one to each side; the rain is outside, so the wall is laid round them
-    const at = k >= WINDOWS ? [] : (k % 3 === 1 ? [ox, ox + 240] : k % 3 === 0 ? [ox] : []);
+    // (the rain is outside its windows, so the wall is laid round them)
     if (!at.length || k === 0) inside(r.x0, r.x1, r.y0, k === 0 ? r.y1 - 319 : r.y1, ox, dark);
     if (at.length || k === 0) {
       const y = r.y1 - 319; let x = r.x0;
