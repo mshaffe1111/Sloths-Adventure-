@@ -16,7 +16,8 @@ import type { Way77 } from '../../src/game/direct/rooms77.ts';
 import type { RollerPiece } from '../../src/game/pieces/rollerPiece.ts';
 import { cellAt, lies } from '../../src/game/roller.ts';
 import { lain, pushed, roomMap, route, type Lain, type RoomMap, type Spot } from './brinkMap.ts';
-import { HANDS, HABITS, type Who } from './hand.ts';
+import { HANDS as HANDS0, HABITS, type Who } from './hand.ts';
+const HANDS: any = { ...HANDS0, slow: { late: 0.35, early: 40 } };
 
 type Setting = 'normal' | 'easy';
 const F = 1000;
@@ -37,7 +38,7 @@ export function playBrink(room: BrinkRoom & { way?: readonly Way77[] }, setting:
     for (const q of piece.stones) if (!q.plat!.broken && q.plat!.height >= 50 && p.y > q.r.y + 8 && p.y - 40 < q.r.y + q.s.size && p.x + 19 > q.plat!.x + 6 && p.x - 19 < q.plat!.x + q.s.size - 6) inStone++;
   };
   const until = (pad: () => Pad, done: () => boolean, s = 12) => { for (const end = sim.t + s; sim.t < end && !done() && !out(); ) frame(pad()); return done(); };
-  const wait = (s: number) => { for (let k = 0; k < s / DT; k++) frame({}); }, see = () => wait(HABITS.see + rnd() * H.late);
+  const wait = (s: number) => { for (let k = 0; k < s / DT; k++) frame({}); }, see = () => wait((who as string) === 'slow' ? 2 + rnd() * 3 : HABITS.see + rnd() * H.late);
   const side = (d: number): Pad => (d > 0 ? { right: true } : { left: true }), quiet = () => piece.stones.every((q) => (q.r.phase === 'sleep' && !(room.slope && q.r.lost < Infinity)) || q.r.phase === 'in');
   const at = (q: RollerPiece['stones'][number]) => [Math.round(q.r.x + q.s.size / 2 - X), Math.round(F - q.r.y - q.s.size)];
   /** (home and asleep in a level floor it is nothing in his way; in a hole it is the hole's floor) */

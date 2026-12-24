@@ -1,7 +1,7 @@
 // _77.ts <setting> <who> <knows|tries|thinks> <from seed> <plays> : 7-7 whole, real engine, real touch; one JSON line a play (ENG-BOTS2)
 import { playHeavy } from './_hh.ts'; import { HEAVY_ROOMS } from '../../src/game/direct/heavyHarness.ts';
 const [set, who, how, from, n] = process.argv.slice(2);
-const SEES: any = { sure: 0.8, ordinary: 0.5, child: 0.25 }, KEEPS: any = { sure: 1, ordinary: 0.8, child: 0.5 }, STIR: any = { sure: 0.95, ordinary: 0.75, child: 0.5 }, HOP: any = { sure: 0.9, ordinary: 0.7, child: 0.4 };
+const SEES: any = { sure: 0.8, ordinary: 0.5, child: 0.25, slow: 0.8 }, KEEPS: any = { sure: 1, ordinary: 0.8, child: 0.5, slow: 1 }, STIR: any = { sure: 0.95, ordinary: 0.75, child: 0.5, slow: 0.95 }, HOP: any = { sure: 0.9, ordinary: 0.7, child: 0.4, slow: 0.7 };
 for (let s = +from; s < +from + +n; s++) {
   const notes: any[] = [], still: any[] = []; let x0 = NaN, y0 = NaN, t0 = 0, off = 0, last = ''; let lean0 = NaN;
   const end = (sim: any, w: any) => { const d = sim.t - t0; if (d > 1.5) still.push([+d.toFixed(1), last, Math.round(sim.t)]); };
