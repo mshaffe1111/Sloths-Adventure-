@@ -37,16 +37,16 @@ YES = the lead has said yes (4:34 PM, or later where it says so). BUILT = in the
 | `finds.ts` | 7-2, 7-8 | w7_note says "Brown Vines", w7_book "The Upper Temple" | the new name, once Matt has said yes |
 
 Fine as they are: the clues of 7-1, 7-3, 7-4, 7-5, 7-8, 7-9, 7-10 and the journal of 7-1, 7-4, 7-5, 7-8, 7-10.
-## Names said aloud elsewhere (searched in all of `src`, `tools`, `public` on this branch, 8:55 PM)
+## Names said aloud elsewhere (searched in all of `src`, `tools`, `public` on this branch, 8:50 PM)
 Only the places in the table: `stagePlan.ts`, `stageClue.ts` 7-2, `finds.ts` w7_note and w7_book. The rest are comments. Two near ones: Pokey's old tip "Brown vines. Still strong enough to climb." (`gen2/worlds/w7.ts`) goes with the old levels; and the story chapter after 7-10 is itself called "The Photograph" (`storyChapters.ts`), which stays: one more reason why 7-7 must not be.
 
 ## The card on the map, tried on the real page (names and goals put into a scratch copy; picture `w7-cards/map-card.jpg`)
 | Phone | "The Same Three Stones" | Goal lines |
 |---|---|---|
 | 390 x 844 upright | **CUT: "The Same Three ..."** (226 px wide, room for 184) | all whole but 7-4's |
-| 320 x 568 upright | **CUT: "The Same ..."** (room for 114; EVERY name but Ten Chairs is cut there) | 7 of 10 cut |
+| 320 x 568 upright | **CUT: "The Same ..."** (room for 114; every World 7 name but Ten Chairs is cut there) | 7 of 10 cut |
 | 844 x 390 sideways | whole | all whole but 7-4's |
 | 568 x 320 sideways | whole | nearly all cut to one line |
 
-**That is the card's fault, not the name's: in the game as it is, 28 other names are cut on a 390 px phone** ("Before the Water Rises", "Venom Fang's Lair", "Nothing Climbs My Cliffs", eight of ten lairs and more). The big Play button takes the room beside the name. Cure: upright, name and goal over the whole width, Play under them; or the name on two lines. Then nothing has to be renamed. (At 568 x 320 the whole map is broken: the counters lie under the arrow and the gear, stage 9 lies on 6, the world's name is cut.)
+**That is the card's fault, not the name's: in the game as it is, 28 other names are cut on a 390 px phone** ("Before the Water Rises", "Venom Fang's Lair", "Nothing Climbs My Cliffs", all ten lairs and more). The big Play button takes the room beside the name. Cure: upright, name and goal over the whole width, Play under them; or the name on two lines. Then nothing has to be renamed. (At 568 x 320 the whole map is broken: the counters lie under the arrow and the gear, stage 9 lies on 6, the world's name is cut.)
 See You at the Top: 185 px, one too many, cut by a hair at 390. Heavy Sleeper fits.
