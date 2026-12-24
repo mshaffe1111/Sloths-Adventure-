@@ -21,7 +21,7 @@ import { lain, pushed, roomMap, route } from '../difficulty/brinkMap.ts';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const here = path.dirname(fileURLToPath(import.meta.url)), argv = process.argv.slice(2), road = argv.includes('--road'), toy = road ? 'heavy' : 'lean', dist = path.join(here, `dist-toy-${toy}`), ALL = road ? HEAVY_ROOMS : TOY_ROOMS, ROOMS = ALL.filter((r) => r.hollow), say = argv.includes('--say'), easy = argv.includes('easy'), app = argv.find((q) => q.startsWith('app='))?.slice(4);
 const list = (k) => (argv.includes(k) ? argv[argv.indexOf(k) + 1].split(',') : null), only = list('--rooms'), from = Math.max(0, ROOMS.findIndex((r) => r.n === list('--from')?.[0])), wrong = list('--wrong') ?? (road ? ['1', '3', '5'] : ['2']), out = argv[0] && !argv[0].startsWith('--') && argv[0] !== 'easy' && !argv[0].startsWith('app=') ? argv[0] : path.join(os.tmpdir(), 'leanplay');
-if (app && (!road || from)) { console.log('app=<port> plays the whole road from its first door: --road, and no --from'); process.exit(1); }
+if (app && !road) { console.log('app=<port> plays the whole level: --road (with --from 6 he is set down at that room\'s door)'); process.exit(1); }
 if (!app && !fs.existsSync(path.join(dist, 'index.html'))) { console.log('no page: python3 tools/testlink/build.py --toy ' + toy); process.exit(1); }
 fs.mkdirSync(out, { recursive: true });
 const lessons = app ? execFileSync('npx', ['tsx', '-e', "import './src/game/headlessDom.ts'; import('./src/game/lessons.ts').then((l) => console.log(JSON.stringify(Object.keys(l.LESSONS))))"], { cwd: path.join(here, '../..') }).toString().trim() : '';
@@ -134,7 +134,8 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
     if (only && !only.includes(room.n) || road && i < from) continue;
     try {
       if (!road || i === from) { await page.goto(app ? `http://127.0.0.1:${app}/?fixture=heavy` : `http://127.0.0.1:${srv.address().port}/`, { timeout: 180000 }); await page.waitForFunction(() => window.__toy?.engine?.()?.player?.grounded, null, { timeout: 120000 }); if (app) await page.waitForTimeout(1500); }
-      if (!road) await pick(i); else { if (i === from && easy && !app) await setEasy(); if (i === from && from) { await page.tap('.ft-chip'); await page.waitForTimeout(150); await page.locator('.ft-pick > button').nth(ALL.indexOf(ROOMS[from])).tap(); await page.waitForTimeout(500); } row = i; await toDoor(); await page.screenshot({ path: `${out}/door-${room.n}-${name}.png` }); }
+      if (app && from && i === from) { await page.evaluate(([n, up]) => { const e = window.__toy.engine(), E = e.pieces.find((q) => q.kind === 'roller').rows[n].edges; Object.assign(e.player, { x: E.bounds[0] - 44, y: E.base - up, vx: 0, vy: 0, grounded: true }); }, [ALL.indexOf(room), room.enter]); await page.waitForTimeout(1200); }
+      if (!road) await pick(i); else { if (i === from && easy && !app) await setEasy(); if (i === from && from && !app) { await page.tap('.ft-chip'); await page.waitForTimeout(150); await page.locator('.ft-pick > button').nth(ALL.indexOf(ROOMS[from])).tap(); await page.waitForTimeout(500); } row = i; await toDoor(); await page.screenshot({ path: `${out}/door-${room.n}-${name}.png` }); }
       const q0 = await S(), laughed = q0.laughs, t = Date.now(), sec = () => `${((Date.now() - t) / 1000).toFixed(0)} s`; let pushes = 0;
       if (!room.arms) {
         if (wrong.includes(room.n)) {
@@ -159,7 +160,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
         await flick(-1); await until((q) => q.x < 700, 2); await lift(); await until((q) => q.g, 2); await walk(710, 9); await slide(1); await until((q) => q.L.loose && q.L.gone, 14, 'it does not roll again'); await page.waitForTimeout(100); await flick(1); await page.waitForTimeout(260); await touch('touchMove', tx + 72, ty);
         const H = (await S()).arms.x; await until((q) => q.x > H - 80, 9, 'he does not get down'); await flick(1); await until((q) => q.x > H + 90, 3); await lift(); await page.screenshot({ path: `${out}/taken-${name}.png` });
         const before = await S(); await until((q) => q.L.k === 'in', 9, 'it does not come'); const bump = Date.now(); await until((q) => q.arms.lift > 0.5, 5, 'the hand does not move'); await page.screenshot({ path: `${out}/hand-${name}.png` });
-        await until((q) => q.arms.shut > 0.6, 4, 'no word'); const word = (Date.now() - bump) / 1000; await until((q) => q.arms.k >= 1, 5, 'the wall is shut'); await slide(1); await until((q) => q.done, 6, 'no way out'); await lift();
+        await until((q) => q.arms.shut > 0.6, 4, 'no word'); await page.screenshot({ path: `${out}/word-${name}.png` }); const word = (Date.now() - bump) / 1000; await until((q) => q.arms.k >= 1, 5, 'the wall is shut'); await page.screenshot({ path: `${out}/lit-${name}.png` }); await slide(1); await until((q) => q.done, 6, 'no way out'); await lift();
         console.log(`${name.padEnd(8)} the slope in ${slope}; the arms: he was ${before.L.k === 'roll' ? 'there before it' : 'late'}, the word ${word.toFixed(1)} s after the bump; out in ${sec()}; by the game's own clock ${((await S()).gt - q0.gt).toFixed(0)} s`);
       }
     } catch (e) { bad++; console.log(`${name.padEnd(8)} room ${room.n} FAILED: ${e.message.slice(0, 600)}`); await page.screenshot({ path: `${out}/failed-${room.n}-${name}.png` }).catch(() => {}); await lift().catch(() => {}); if (road) break; }
