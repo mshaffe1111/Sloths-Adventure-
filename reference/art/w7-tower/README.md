@@ -2,7 +2,7 @@
 
 **Look first:** `first-storey.jpg` (DIRECT-56's first storey, played), `close.jpg` (near, with the wind, the tile and the shutter from toy 7-96).
 
-**Take it:** `towerStone.ts` to `src/game/`, `../w7-paint/ways.webp` and `ways.json` to `src/assets/w7/`, then `patch -p1 < reference/art/w7-tower/tower.patch` (against t-direct-56 a43f1f8d1). It touches `waysArt.ts`, and in `waysPiece.ts` one word: the face gets the piece's time, for its beard. Till the picture is in, the gray ones are drawn.
+**Take it:** `towerStone.ts` to `src/game/`, `../w7-paint/ways.webp` and `ways.json` to `src/assets/w7/`, then `patch -p1 < reference/art/w7-tower/tower.patch` (against t-direct-56 c27c9bc8d). It touches `waysArt.ts`, and in `waysPiece.ts` one word: the face gets the piece's time, for its beard. Till the picture is in, the gray ones are drawn.
 
 - **His friend's stone** carries the flower his friend wears. All of it slides out of the wall, its end first; before that its end shows in the wall.
 - **The worn spot** is no face, on purpose: one is knocked on, the other trodden. Rubbed bright, it shines as he stands at it. It sits 11 px further in the wall than the gray one, or it covers his mouth.

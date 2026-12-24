@@ -1,14 +1,14 @@
 --- a/src/game/waysArt.ts
 +++ b/src/game/waysArt.ts
-@@ -4,6 +4,7 @@
-  */
+@@ -5,6 +5,7 @@
  import { WAYS, type WaysLaid, type WaysRun } from './twoWays.ts';
+ import { canvasLost } from './canvasLost.ts';
  import type { Platform } from './types.ts';
 +import { stoneFace, stoneLift, stoneOut, stoneShutter, stoneSpot, stoneTile } from './towerStone.ts';
  
  type G = CanvasRenderingContext2D;
  const INK = '#26262b', EDGE = '#5b5b63', STONE = '#dcdce1', SIDE = '#a9a9b1', DEEP = '#8a8a93', LIGHT = '#fffbe8', HOLE = '#4c4c54';
-@@ -50,11 +51,13 @@
+@@ -73,11 +74,13 @@
  /** the window's shutter, down as far as it is */
  export function drawShutter(g: G, q: { x0: number; x1: number; y: number }, floor: number, down: number): void {
    const h = (floor - q.y) * down;
@@ -22,7 +22,7 @@
    g.strokeStyle = DEEP; g.lineWidth = 3; g.setLineDash([7, 5]);
    for (const x of [x0 + 7, x1 - 7]) { g.beginPath(); g.moveTo(x, y); g.lineTo(x, up); g.stroke(); }
    g.setLineDash([]);
-@@ -63,6 +66,7 @@
+@@ -86,6 +89,7 @@
  }
  /** a stone, as far out as it is; the hole it came from; before it comes, only the line of it in the wall */
  export function drawStone(g: G, x0: number, x1: number, y: number, from: 'left' | 'right', out: number, shake: number): void {
@@ -30,7 +30,7 @@
    const w = x1 - x0, wall = from === 'left' ? x0 : x1, dir = from === 'left' ? 1 : -1;
    g.fillStyle = out > 0 ? HOLE : EDGE; g.fillRect(wall - (dir > 0 ? 9 : 0), y, 9, WAYS.thick);
    if (out <= 0) { g.fillStyle = DEEP; g.fillRect(wall - (dir > 0 ? 7 : 0), y + 2, 7, WAYS.thick - 4); return; }
-@@ -83,18 +87,23 @@
+@@ -107,18 +111,23 @@
  /** the worn spot on the wall at his paw; `rings`: 0..1 since his knock, NaN none; `near`: he stands at it */
  export function drawSpot(g: G, x: number, y: number, looks: 1 | -1, rings: number, near: boolean): void {
    // (a pale round stone let into the wall, a dark hollow worn in its middle: seen on the warm side and in the dark)
@@ -59,7 +59,7 @@
    g.save(); g.translate(0, d);
    g.fillStyle = INK; g.beginPath(); g.moveTo(x0 - 2, y - 5); g.lineTo(x1 + 2, y - 5); g.lineTo(x1 + 2, y + 24); g.quadraticCurveTo(x1 - 4, y + h, m, y + h); g.quadraticCurveTo(x0 + 4, y + h, x0 - 2, y + 24); g.closePath(); g.fill();
    g.fillStyle = eyes > 0.02 ? LIGHT : '#d3d0cc'; g.beginPath(); g.moveTo(x0, y - 3); g.lineTo(x1, y - 3); g.lineTo(x1, y + 23); g.quadraticCurveTo(x1 - 6, y + h - 2, m, y + h - 2); g.quadraticCurveTo(x0 + 6, y + h - 2, x0, y + 23); g.closePath(); g.fill();
-@@ -122,6 +131,7 @@
+@@ -146,6 +155,7 @@
    if (gone > 0.5) return;
    const fall = gone ? 900 * gone * gone : 0, shiver = !gone && !Number.isNaN(t) ? Math.sin(t * 70) * (0.8 + 1.6 * (t / WAYS.crack)) : 0, m = (x0 + x1) / 2;
    g.save(); g.translate(shiver, fall); if (gone) g.globalAlpha = Math.max(0, 1 - gone * 2);
@@ -69,7 +69,7 @@
    g.restore();
 --- a/src/game/pieces/waysPiece.ts
 +++ b/src/game/pieces/waysPiece.ts
-@@ -125,7 +125,7 @@
+@@ -141,7 +141,7 @@
        r.changes.forEach((c, k) => { if (c.shut && s.shut[k] > 0) drawShutter(ctx, c.shut, c.floor, s.shut[k]); });
        r.lifts.forEach((l, k) => drawLift(ctx, l.x0, l.x1, s.liftY[k], l === inner ? r.stands.find((q) => q.id === l.through.at(-1))!.floor - 150 : s.liftY[k]));
        r.cracks.forEach((c, k) => drawCrack(ctx, c.x0, c.x1, c.y, s.cracks[k].t, s.cracks[k].gone));
