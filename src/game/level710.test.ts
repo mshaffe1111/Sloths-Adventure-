@@ -1,5 +1,6 @@
 /** 7-10 IN ITS PLACE (DIRECT-65): World 7's guardian is the room where nobody is beaten, on the map, in the story, in the save. What happens in it: golemFight.test.ts. */
 import './headlessDom.ts';
+import { builtStageKeys } from './stageManifest.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -22,6 +23,7 @@ test('the level the map opens is the room, on both settings: no guardian to stri
     const st = generateStage(LVL(), s);
     assert.ok(st.fight && st.copies, `${s}: the fight is laid`);
     assert.equal(st.ownLight, true, 'the world lays no haze over him'); assert.equal(st.gray, undefined);
+    assert.ok(!builtStageKeys(st).includes('crumble'), 'none of the ruins\' own kit is seen in his room: not waited for');
     assert.ok(st.platforms.every((p) => p.art === 'hidden'), 'and no ground of its own under his');
     assert.equal(st.boss ?? null, null); assert.equal(st.arena ?? null, null);
   }
