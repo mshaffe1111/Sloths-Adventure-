@@ -17,7 +17,7 @@ const Z = marks.sill, steps = [[Z + 70, F - 60, Z - 26], [Z + 240, F - 130, Z + 
       if (far > 8) pad[d > 0 ? 'right' : 'left'] = true;
       if (S.j > 0) { S.j--; pad.jump = true; }
       // the second jump: at the top of the first, if he is not over and up yet
-      if (!S.two && vy > -90 && (y > L.y - 30 || (far > 110 && y > L.y - 60))) { /* (well over it already: no second one. On the page it came when he had landed, and shot him off the slab over his friends again, 103 times in ten plays: the lead's 60 s, 12-24) */ S.two = true; pad.press = pad.jump = true; S.j = 12; }
+      if (!S.two && vy > -90 && !(y < L.y && far < 40) /* (over it, and coming down on it) */ && (y > L.y - 30 || (far > 110 && y > L.y - 60))) { /* (well over it already: no second one. On the page it came when he had landed, and shot him off the slab over his friends again, 103 times in ten plays: the lead's 60 s, 12-24) */ S.two = true; pad.press = pad.jump = true; S.j = 12; }
       return pad;
     }
     S.air = 0; S.two = false; S.leap = null; S.dir = 1;
