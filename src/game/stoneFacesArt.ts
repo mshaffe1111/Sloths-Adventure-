@@ -140,9 +140,12 @@ const shelf = () => bake('noseShelf', -96, -8, 192, 44, (g) => {
   moss(g, [[-87, 5], [-80, 1], [-62, 0.5]], 9, 41); moss(g, [[58, 0.5], [76, 0.5], [87, 5]], 8, 43);
 });
 export interface NoseState { /** eyes: 0 shut .. 1 wide */ open?: number; /** his breath: nostrils, cheeks and brow (0..1) */ swell?: number; /** he can't hold it (0..1) */ tickle?: number; /** the sneeze is out and he feels better (0..1) */ relief?: number; /** the face's width as a share of 370, the nose stays as it is */ small?: number; /** the ledge as a share of 140 */ wide?: number; t?: number }
+/** its shadow: on what is behind it, and on the floor it sits on */
+const under = () => bake('noseShadow', -230, -216, 470, 306, (g) => { g.save(); g.scale(1, 0.05); const f = g.createRadialGradient(0, 1420, 10, 0, 1420, 205); f.addColorStop(0, 'rgba(18, 16, 16, 0.6)'); f.addColorStop(1, 'rgba(18, 16, 16, 0)'); g.fillStyle = f; g.fillRect(-230, 1200, 470, 420); g.restore(); });
 /** a great face and its nose, without what runs out of it */
 export function drawGreatNose(ctx: C, x0: number, y: number, s: NoseState, him: Him) {
   const swell = clamp(s.swell ?? 0), tickle = clamp(s.tickle ?? 0), glad = clamp(s.relief ?? 0), k = s.small ?? 1, w = s.wide ?? 1, t = s.t ?? 0, x = x0 + tickle * 2.4 * Math.sin(t * 70), e = k < 1 ? 0.84 : 1, sniff = swell || tickle || glad ? 0 : Math.sin(t * 1.7) * 0.02;
+  at(ctx, under(), x0, y, 0, k, 1);
   at(ctx, head(), x0, y, 0, k, 1 + sniff * 0.3);
   const name = glad > 0.3 ? 'glad' : tickle > 0.35 ? 'tight' : (s.open ?? 0) > 0.75 ? 'wide' : (s.open ?? 0) > 0.02 ? 'half' : 'shut', ey = y - 92 - 5 * swell;
   for (const d of [-1, 1]) {
@@ -182,4 +185,4 @@ const cold = () => bake('noseCold', -13, -2, 26, 46, (g) => { const p = new Path
 export function drawNoseCold(ctx: C, x: number, y: number, long: number) { if (long > 0) at(ctx, cold(), x, y, 0, 1, long); }
 
 /** bakes everything before it is seen */
-export function warmStoneFaces(stones = 4) { for (let m = 0; m < stones; m++) { body(m); hole(m); lit(m); } for (const k of [0, 1, 2] as const) eye(k); pupil(); mouth('calm'); mouth('oh'); mouth('cross'); frown(); lift(); chip(); head(); lips('sad'); lips('oh'); lips('glad'); for (const k of ['shut', 'half', 'wide', 'tight', 'glad'] as const) big(k); bigPupil(); tuft(); nose(); nostril(); shelf(); jet(); bead(); cold(); }
+export function warmStoneFaces(stones = 4) { for (let m = 0; m < stones; m++) { body(m); hole(m); lit(m); } for (const k of [0, 1, 2] as const) eye(k); pupil(); mouth('calm'); mouth('oh'); mouth('cross'); frown(); lift(); chip(); under(); head(); lips('sad'); lips('oh'); lips('glad'); for (const k of ['shut', 'half', 'wide', 'tight', 'glad'] as const) big(k); bigPupil(); tuft(); nose(); nostril(); shelf(); jet(); bead(); cold(); }
