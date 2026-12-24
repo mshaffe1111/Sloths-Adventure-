@@ -9236,6 +9236,9 @@ export class GameEngine {
       return;
     }
     if (this.gameTime < 2.5) return;
+    // (nor while something carries him, 7-4's rolling heads: that ride is taught by his own lines, and a first-time lesson about a vine or an edge he rolls past put them 18 s back on a
+    //  brand-new save; the lead, 12-23. It comes at the next one he meets on his own feet)
+    if (this.pieces.some((q) => q.carries?.())) { this.lessonWaiting = null; return; }
     // (the breather after a lesson: the swing's lesson cuts it short, see below)
     const quiet = this.gameTime < this.lessonQuietUntil;
     if (quiet && this.gameTime - this.lessonAt < 1) return;

@@ -2,6 +2,7 @@
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { GameEngine } from './engine.ts';
 import { buildCourse, checkSlide, cutCourse, cutFaults, KINDS } from './w7Slide.ts';
 import { CUTS_74, MARKS_74, SAYS_74, SECOND_74, STOREYS_74, level74Layout } from './direct/level74.ts';
 import { climb74, hand74, headOf, open74, out74, ride74 } from '../../tools/difficulty/level74Hand.ts';
@@ -94,4 +95,13 @@ test('HIS SLIDE AT HALF ITS LENGTH (the lead: 55 to 65 s): every lesson kept wit
     // planted: a cut through a thing, a lesson cut away, one out of order, the light cut
     for (const [cut, says] of [[[[8, 9]], /through a head/], [[[20, 24]], /it is the one that teaches/], [[[30, 29]], /in order/], [[[100, 109]], /the light/]] as const) assert.ok(cutFaults(all, cut).some((w) => says.test(w)), `${JSON.stringify(cut)}: ${cutFaults(all, cut).join('; ')}`);
   }
+});
+
+test("ON A BRAND-NEW SAVE NO BEGINNER'S LESSON COMES WHILE A HEAD CARRIES HIM: his own lines have the ride (the lead, 12-23)", () => {
+  const r = open74('normal'), k = headOf(r), h = hand74(r, 'normal', 'late', 4), e = r.e as unknown as { exitOn: boolean; lessonSeen: Set<string> | null; lessonTick(): void; updateCamera(): void; resizeCanvas(): void; callbacks: { onLesson?: (id: string) => void } }, on: string[] = [], off: string[] = [];
+  // (the harness has the lessons and the camera off)
+  const own = GameEngine.prototype as unknown as { lessonTick(): void; updateCamera(): void }; e.lessonTick = own.lessonTick.bind(e); e.updateCamera = own.updateCamera.bind(e); e.resizeCanvas();
+  e.lessonSeen = new Set(); e.callbacks.onLesson = (id) => { (k.carries() ? on : off).push(id); };
+  let rode = 0; for (let t = 0; t < 27000 && !e.exitOn; t++) { r.frame(h.pad()); rode += Number(k.carries()); }
+  assert.ok(e.exitOn); assert.ok(rode > 60 * 30, `${rode / 30} s on them`); assert.deepEqual(on, []); assert.ok(off.length > 0, 'and on his own feet they still come');
 });
