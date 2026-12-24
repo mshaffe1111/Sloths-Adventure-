@@ -81,6 +81,20 @@ export function warmHeroClips() {
 }
 /** and the rest, once the stage is open (App.tsx) */
 export function warmLateClips(): void { if (heroClipsEnabled()) for (const n of LATE_CLIPS) void load(n); }
+/** a sheet's first drawing hands it to the graphics (up to 25 ms more on a phone four times slower): each late one gets it in a QUIET FRAME, a second into his standing still and before any of them
+ *  plays, one every half second (engine.ts render, before anything is drawn) */
+const QUIET = { from: 1, apart: 0.5 } as const;
+const drawnOnce = new Set<HeldSheet>();
+let quietAt = -Infinity;
+export function drawLateOnce(ctx: CanvasRenderingContext2D, time: number): boolean {
+  if (time < quietAt) quietAt = -Infinity; // (a new stage's clock)
+  if (stillSince < 0 || time - stillSince < QUIET.from || time - quietAt < QUIET.apart) return false;
+  const name = LATE_CLIPS.find((n) => ready.has(n) && !drawnOnce.has(imgs.get(n)!)), im = name && imgs.get(name);
+  if (!im) return false;
+  drawnOnce.add(im); quietAt = time;
+  try { ctx.drawImage(im, 0, 0, 4, 4, 0, 0, 4, 4); } catch { /* not drawable: its clip draws it, as before */ }
+  return true;
+}
 /**
  * The clip sheet at this address, held (plainSheets.ts: the stage's wait waits for this very copy, and its warm-up draws it, so no second
  * picture of the same sheet is decoded beside it); null for any other address.

@@ -196,3 +196,12 @@ Picture: `from-the-wall.jpg` (he only ever knocks from the left wall: nothing li
 - **Why it can be free.** A first visit to 1-2 is 12.5 MB, and in the first four seconds the line carries Pokey's yawn, wave, look-around, belly-scratch and cheer: 3.1 MB he shows only after standing still 4 s, or at the exit. They are asked for once the stage is open now. One that is not in yet is not played.
 - NOT measured: the first frame of a long clip that came in during play, on a real phone (it used to be drawn once under the card).
 - **The 14 levels** are not in: `fourteen-levels.patch` (git apply, on b64807ba5). With it, 11 levels ask for nothing further along (3-2, 5-7 and 8-2 were never late), and it costs by itself, at 10 Mbit/s: 1-2 0.0, 1-5 0.1, 2-2 0.6, 8-1 0.9 s.
+
+## On ENG-W6A's 944b38d48, with the lead's two conditions (4:19 PM ET 12-24; written 4:30 PM ET)
+
+- **Joined.** REL-52 had cured the two-minute card at the same time (30 s for a whole start, the card up until the stage opens): theirs is kept, and mine adds one rule: 20 s without one picture coming in, and it lets go. So a slow line has 30 s now, not 60.
+- **The cheer** (1-2, 10 Mbit/s, walked in by finger 8 s after the opening; he was set down near the door and its petal count was lowered): his long clips are all in 3.1 s after the opening, and he cheers. At 1 Mbit/s and straight after the opening the clip is missing: the level clears at once, and he is drawn as he stands.
+- **One that is missing** never leaves him without a picture: standing for a minute and cheering, no clip is picked and his plain pose is drawn (lateClips.test.ts).
+- **A late clip's first drawing**, page slowed four times, frames in ms: as first written, the frame after it took 49 to 92 (usual frame 37); with the clips warmed under the card, 49 to 66. So each now gets its first drawing in a quiet frame: a second into his standing still, one every half second, all before the first of them plays. Measured again: look-around 51 to 56, yawn 30 to 34, wave 33 to 49, no more than the frames before them (usual 33). The two others fell into the first second after the opening, where frames are 60 to 110 whatever is drawn. NOT on a real phone.
+- **A gray room after a cut line**: when the line comes back, every picture is in 4.0 s later, without a restart.
+- roadBots.test.ts "a child who is put out of a carving" is green on this tree.
