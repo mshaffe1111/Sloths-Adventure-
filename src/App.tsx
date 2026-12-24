@@ -1161,6 +1161,9 @@ export default function App() {
     const engine = engineRef.current;
     if (engine?.continueFromCheckpoint()) {
       setScreen('playing');
+      // (the stage never stopped: it is live already, and the title over it is told so. Unsaid, the title stayed up for the whole of its limit, 20 s, on every level, and the stage ran on
+      //  under it: DIRECT-65, 12-24. After the screen has changed, for the title listens only from then on)
+      window.setTimeout(() => window.dispatchEvent(new Event(STAGE_LIVE_EVENT)), 0);
       return;
     }
     restartLevel();
