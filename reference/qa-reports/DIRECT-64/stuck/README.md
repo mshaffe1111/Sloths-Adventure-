@@ -53,8 +53,8 @@ Nobody is put anywhere: the level's own hand (or its bot) plays from the first s
 | Level | Runs, both settings | Thumb taken | Came to the door |
 |---|---|---|---|
 | 7-9, all halls and the brow | 150 | 2,261 | 150 |
-| 7-6, all its digs | 144 | 2,525 | 144. In 11 dug halls or so its hand hung on a root and did nothing; any thumb got him out every time, in 2 to 8 minutes |
-| 7-8, the room at y 1,530 to 2,240 with the rest | 54 (the first-time player, grown and child) | 995 | 54, never helped on |
+| 7-6, all its digs | 144 | 2,525 | 144. Ten times its hand hung on a root and did nothing; any thumb got him out all ten times, in 2 to 8 minutes |
+| 7-8, the room at y 1,530 to 2,240 with the rest | 54 (the first-time player, grown and child) | 994 | 54, never helped on |
 | 7-4 | 48 | 691 | 48 |
 | 7-5 | 72 (Normal 48, Easy 24) | 1,228 | 72 |
 | 7-3 | 24 (its bot) | 779 | all, but 14 only after the bot had helped itself on: it dithers at the foot of the last ladder and falls back at the ten. From there any thumb alone, 12 times of 12, was up on the last road in 15 to 168 s |
