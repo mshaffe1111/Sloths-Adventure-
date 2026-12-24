@@ -21,23 +21,23 @@ Stands on `w7-5-shared.md` (SCOUT-W7, accepted) and `w7-words.md`. It takes the 
 |---|---|---|---|---|
 | 1 | 0:00 | 3,110 px, one hall | "I'm the loudest thing in these ruins. That has never happened before." It is read over the first 700 px. Then his loud step shakes the dust out of a letter in each of five slabs: F, L, O, O, R. Four fallen blocks to hop between them | the hall; the floor has something to say |
 | 2 | 0:11 | 330 px | One sleeper, thick dust. He knocks, a breath, the present drops one step beside him (ruled) | the knock |
-| 3 | 0:15 | 960 px, three cracked tiles, 110 px each, over soft sand | Runs over them, alone. FLAG | cracks |
-| 4 | 0:18 | 1,900 px, three sleepers, all dusty, two blocks | The narrator, read walking: "Every statue faces the temple, waiting for someone to finish a sentence." Nobody has to knock | the way they look |
-| 5 | 0:25 | 485 px | Two, 175 px apart, in one upright picture: one dusty, one clean. The clean one opens his eyes, the moss goes up. "Good afternoon. Don't get up." **From here he comes along** | who is awake |
-| 6 | 0:30 | 2,090 px: two tiles, a dusty sleeper, a dark hole of 830 px | Up three ledges and down. His friend goes round by his own small doorway and comes out of the next one, late. **A door for one** | friends at a tile; the way round |
-| 7 | 0:45 | 3,120 px: three stand there, one is clean; two holes and an island | He reads feet, wakes one, **a door for two** | a wrong knock costs time |
-| 8 | 1:07 | 5,470 px: five stand there, one is clean; four holes, two islands, a flag between | The long way over the dark: twelve ledges | the climb gets long |
-| 9 | 1:37 | 2,990 px: two holes and in the middle an island with **one tile and three friends** | The judged place. He crosses, stands beyond the tile, and they come one by one. A fall is back at the flag before it. **A door for three** | |
-| 10 | 1:54 | the sill, five steps that **turn back over the hall**, 295 px up | They stop at the sill. He climbs back over their heads, so all three stand in his picture both ways up. He looks: three mosses go up, the flower first | the goodbye |
+| 3 | 0:15 | 1,690 px, four cracked tiles, 110 px each, over soft sand; then a pit of the same sand, 370 px, one slab over it | Runs over the tiles, alone. Then **the leap, once where it costs nothing**: whoever falls walks out under the slab. FLAG | cracks; the leap |
+| 4 | 0:22 | 2,580 px, three sleepers, all dusty, two blocks, a flag, a second sand pit with two slabs | The narrator, read walking: "Every statue faces the temple, waiting for someone to finish a sentence." Nobody has to knock. The pit comes when the line has been read | the way they look |
+| 5 | 0:32 | 485 px | Two, 175 px apart, in one upright picture: one dusty, one clean. The clean one opens his eyes, the moss goes up. "Good afternoon. Don't get up." **From here he comes along** | who is awake |
+| 6 | 0:37 | 2,420 px: three tiles, a dusty sleeper, a dark hole of 830 px | Up three ledges and down. His friend goes round by his own small doorway and comes out of the next one, late. **A door for one** | friends at a tile; the way round |
+| 7 | 0:54 | 3,120 px: three stand there, one is clean; a tile, two holes and an island | He reads feet, wakes one, **a door for two** | a wrong knock costs time |
+| 8 | 1:16 | 5,470 px: five stand there, one is clean; a tile, four holes, two islands, a flag between | The long way over the dark: twelve ledges | the climb gets long |
+| 9 | 1:47 | 2,990 px: two holes and in the middle an island with **one tile and three friends** | The judged place. He crosses, stands beyond the tile, and they come one by one. A fall is back at the flag before it. **A door for three** | |
+| 10 | 2:04 | the sill, five steps that **turn back over the hall**, 295 px up | They stop at the sill. He climbs back over their heads, so all three stand in his picture both ways up. He looks: three mosses go up, the flower first | the goodbye |
 
-**2:05 on Normal and 2:14 on Easy for a quick player who looks at his friends for 4 s; 2:01 and 2:10 for one who does not.** 21,016 px, 13 flags, 28 petals, 15 sentries of whom three walk.
+**The scripted player: 2:10 on Normal, 2:19 on Easy, and 4 s more if he looks at his friends.** 22,756 px, 15 flags, 15 sentries of whom three walk. Two real fingers on the page are up to 9 s quicker than he is; for them the tiles and pits of beats 3, 4 and 6 were laid.
 
-**Changed from the plan, and why.** The greeting moved from before the three sleepers to after them: a friend climbs no block, and two lines near each other cut each other off. The door at the top does not yet answer his knock, and the word on the wall behind it is not built. Not built either: prints in the dust, and feet that can be read only in the light (the second and third reading). Every reading is still the first one, dust or no dust.
+**Changed from the plan, and why.** The greeting moved from before the three sleepers to after them: a friend climbs no block, and two lines near each other cut each other off. Two sand pits are new: his first leap that needs both jumps stood over a dark hole that cost a heart. The door at the top does not yet answer his knock, and the word on the wall behind it is not built. Not built either: prints in the dust, and feet that can be read only in the light (the second and third reading). Every reading is still the first one, dust or no dust.
 
 **The leap:** 140 px across, 84 up, a ledge 90 wide; it needs both jumps. By the shared hand an ordinary player misses one in ten, a child one in six. No other shape tried costs an ordinary player more.
 
 ## The first 20 seconds, and why they are quiet
-7-4 ends loud, so 7-5 starts with nothing but his own steps. There is no way to go wrong before 0:15. By 0:18 he has been given something and has run over cracks. The greeting, and with it the first laugh, comes at 0:29.
+7-4 ends loud, so 7-5 starts with nothing but his own steps. There is no way to go wrong before 0:15. By 0:18 he has been given something and has run over cracks. The greeting, and with it the first laugh, comes at 0:35.
 
 ## The five slabs of beat 1 (ENG-W6BASKET builds them; the lead, 6:05 PM)
 - **Size:** 220 px wide, the front face 110 px high, flush with the floor: nothing to trip over. As laid, 300 to 430 px apart, after his line has been read. At a run he is on one for 0.8 s.
@@ -49,6 +49,9 @@ Stands on `w7-5-shared.md` (SCOUT-W7, accepted) and `w7-words.md`. It takes the 
 - **The pair in beat 5 is the whole level in one picture.** Dust is a heap round the feet, with a shape. Clean feet stand on bare stone and throw a sharp shadow. A child who sees no colors sees it too.
 - **A knock takes 2 s, and in that time he reads the next pair of feet.** So the next sentry stands 150 to 200 px on, never over 310: beyond that he is not in the upright picture.
 - **Nobody is punished for knocking in beats 1 to 4.** From beat 6 on a wrong knock costs time.
+
+## With his friends at a tile
+Never two tiles in a row for two friends: a late thumb then stands 4.7 s. Never one right behind a door: they are still coming, 4.1 to 5.2 s. As laid, 3.9 s at the most for an ordinary hand; a very clumsy one on Easy who drops onto the tile himself waits up to 5.4.
 
 ## Hardness, tries lost in a whole run (the shared hand over the holes, Normal)
 Sure player 0, ordinary 2.2, child 5.8; Easy 0. The long hole alone: 0.6 and 2.1. The lead, 7:23 PM: leave it so, the level asks 2.2 in all.
@@ -78,7 +81,7 @@ Sure player 0, ordinary 2.2, child 5.8; Easy 0. The long hole alone: 0.6 and 2.1
 The sentry asleep, awake, moss up, walking late, BUILT (ENG-W6BASKET) · dust and clean feet, art S · a present that drops, HAVE by SCOUT-W7's list · a cracked tile, from 7-1 · a door with a face, from 7-1 · five slabs whose letters lose their dust, BUILT (ENG-W6BASKET) · the hall with its stripes, art. **A test player who reads feet, and one who knocks on everybody:** the second one is not built yet: today whoever knocks on everybody gets through, only later.
 
 ## What could be wrong
-- **Beats 1 and 4 are 18 s of walking and reading.** If the slabs and his echo don't carry it, it is empty.
+- **Beats 1 and 4 are 21 s, most of it walking and reading.** If the slabs and his echo don't carry it, it is empty.
 - **F, L, O, O, R at the start may give away the word at the end.** I think it makes the end land: he has read it without knowing. The words are the lead's.
 - **The goodbye can be missed** by whoever runs up without looking back. It waits until he turns (built); the door's own breath, which would keep him there 2 s, is not built.
 - **Three dusty sleepers in a row** may teach "never knock". So the clean one stands right after them, in beat 5, and answers at once.
