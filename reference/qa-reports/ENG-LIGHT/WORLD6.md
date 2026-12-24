@@ -20,6 +20,7 @@ Built on ENG-W6A's base, one commit a look. Stills: `pics-w6/`. World 5's part i
 | 6-2 gets late | one cream picture for 105 s | from beat 8 the day turns to honey as he goes: the same trees, honey's sky, each trunk and bank in the light of its own place | `hourRow.ts`, `hours` in lay.ts | 47f5f5fdc | accepted |
 | the light's haze in 6-9 | ended in a ruled line across the bank | melts away at its foot | `waterLightArt.ts` footAt | 47f5f5fdc | accepted |
 | water at the rock | its white top stopped in the air, a dark box over the sand | both go on to the rock as far as the light | `openWaterArt.ts` drawPatchEnds, drawBedEnds | 248cc6bbf | sent 7:37 PM |
+| 6-9's forest at noon, upright | with the roof lifted the far trunks met themselves in a diamond: the sky was the painting turned over | the forest closes in crowns over the trunks, cut from 6-9's and 6-2's own paintings; the bright opening kept. Only this picture has the fold: the other ten World 6 skies were looked at | `w6roof-far.webp`, `w6roof-sky.webp`; `tools/art/w6/rooftop.py` | this commit | to be judged |
 
 ## Speed (upright pays most; each cut shows the same picture, or a step of one here and there)
 | cut | how | code | commit |
