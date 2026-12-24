@@ -6,7 +6,7 @@ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece
 import { sound } from '../audio.ts';
 import { FreshThumb } from '../freshThumb.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
-import { backTo, bowOf, dirOf, type Flower, headOf, HOME, leanOf, type HomeEvent, type HomeRow, type HomeRun, liftAt, lose, newHome, nextLight, stepHome } from '../homeFlowers.ts';
+import { aheadOf, backTo, bends, bowOf, dirOf, flight, type Flower, headOf, HOME, leanOf, type HomeEvent, type HomeRow, type HomeRun, liftAt, lose, newHome, nextLight, type Place, stepHome } from '../homeFlowers.ts';
 
 type G = CanvasRenderingContext2D;
 const TAU = Math.PI * 2;
@@ -23,6 +23,9 @@ export class HomeFlowersPiece implements StagePiece {
   private flick = false;
   /** how far each head leans over to him now (px, eased) */
   private leans: number[] = [];
+  /** he and the head he is thrown to next, as the picture holds them; and how far that head has opened (0..1) */
+  private readonly box = { x0: 0, x1: 0, y0: 0, y1: 0 };
+  private opens = 0;
   /** a head he has just landed on or been let down by: a ring of light round it, and since when (s) */
   private ring0 = { x: 0, y: 0, t: 9 };
   private readonly easy: boolean;
@@ -52,6 +55,15 @@ export class HomeFlowersPiece implements StagePiece {
       if (e === 'heals') this.comes(i);
       if (e === 'shut') this.putBack(host);
     }, flick);
+    // THE PICTURE LEADS HIM: while the flowers have him it goes on until the next head is in it (PieceHost.frame), and that head opens as he lands
+    // (THE BEAT IS HEARD BEFORE IT COMES: a tap while he is still in the air, then his landing, then his flick)
+    if (s.lift >= 0 && !s.sits && s.pad >= 0) { const left = flight(s) - s.liftT; if (left < HOME.rings * 0.5 && left + dt >= HOME.rings * 0.5) sound.playPot(0); }
+    this.opens = s.lift >= 0 && s.sits ? Math.min(1, this.opens + dt * 6) : Math.max(0, this.opens - dt * 3);
+    if (s.lift >= 0) {
+      const q = this.looks(), b = this.box, x = Math.max(p.x - HOME.shows, Math.min(p.x + HOME.shows, q.x));
+      b.x0 = Math.min(p.x, x) + 4; b.x1 = Math.max(p.x, x) - 4; b.y0 = Math.min(p.y - 70, q.floor - 20); b.y1 = Math.min(Math.max(p.y, q.floor), p.y + 140);
+      host.frame(b);
+    }
     // (he feels his way in the black)
     if (p.grounded && Math.abs(p.vx) > 120 && s.phase === 'home' && !s.inLight && s.awake <= 0) p.x -= Math.sign(p.vx) * HOME.feels * dt;
     // (he ran into somebody: held where he is, a hand's breadth back)
@@ -63,10 +75,21 @@ export class HomeFlowersPiece implements StagePiece {
   }
   /** a light comes down out of its bed to flower i */
   private comes(i: number) { const f = this.row.flowers[i]; this.down = { x: f.x, y: headOf(f).floor, t: 0 }; }
+  /** what the picture leads him to: the head after the one he sits on; and from a third of his way through the air on, the one after that he flies to */
+  private looks(): Place { const r = this.row, s = this.run; return s.sits || (s.pad >= 0 && s.liftT > flight(s) * 0.3) ? aheadOf(r, s).to : s.to; }
+  private leadX = NaN;
+  /** upright and sideways: he stands at the back edge of the picture as he lands, and the next head in front of him */
+  layView(host: PieceHost, cam: { x: number; y: number }) {
+    const s = this.run;
+    if (s.lift < 0) return;
+    const v = host.view, p = host.player, q = this.looks(), d = -dirOf(this.row), ahead = Math.min(HOME.shows, Math.abs(q.x - p.x)), back = Math.max(56, Math.min(v.w * 0.34, v.w - ahead - 48)), x = d > 0 ? p.x - back : p.x + back - v.w;
+    if (Number.isNaN(this.leadX)) this.leadX = cam.x;
+    this.leadX += (x - this.leadX) * 0.2; cam.x = this.leadX;
+  }
   /** the flowers have him: thrown over in an arc, or down and up with the head he sits on */
   places(host: PieceHost): boolean {
     const s = this.run, p = host.player;
-    if (s.lift < 0) return false;
+    if (s.lift < 0) { this.leadX = NaN; return false; }
     // (he is set in his place each step, vy 0: a flick is the engine's own jump, seen in what it has just done to him)
     if (p.vy < -200) this.flick = true;
     const q = liftAt(s, this.easy), way = -dirOf(this.row) as 1 | -1;
@@ -91,14 +114,19 @@ export class HomeFlowersPiece implements StagePiece {
       for (const q of r.asleep ?? []) this.sleeper(ctx, q, host.t, s.over >= 0 && r.asleep![s.over] === q);
       const sat = s.lift >= 0 && s.sits ? r.flowers[s.lift].road![s.pad] : null;
       // (the tall ones of a road home that are nobody's own: shut on the way out, open on the way back if he left the low one before them)
-      r.flowers.forEach((p, i) => p.road?.forEach((q, n) => { if (q.of === undefined) this.flower(ctx, { x: q.x, floor: q.under, kind: 'old', up: q.under - q.floor }, s.taken[i] || !(s.phase === 'home' || s.phase === 'done'), 0, host.t + n, 1, sat === q ? bowOf(s, this.easy) : 0, up(q.x)); }));
-      r.flowers.forEach((p, i) => this.flower(ctx, p, s.taken[i], s.lift === i ? Math.max(0, 1 - s.liftT / 0.2) * (s.pad === 0 && !s.sits ? 1 : 0) : s.bows[i], host.t + i, s.phase === 'home' ? Math.sign(host.player.x - p.x) || 1 : 1, sat && sat.of === i ? bowOf(s, this.easy) : 0, up(p.x), k === this.at ? this.leans[i] ?? 0 : 0));
+      const next = s.lift >= 0 && s.sits ? aheadOf(r, s).to : null, wide = (x: number) => (next && next.x === x ? 1 + 0.3 * this.opens : 1);
+      const bent = (i: number, n: number): number => this.bent(k, i, n, host.player.x);
+      r.flowers.forEach((p, i) => p.road?.forEach((q, n) => { if (q.of === undefined) this.flower(ctx, { x: q.x, floor: q.under, kind: 'old', up: q.under - q.floor }, s.taken[i] || !(s.phase === 'home' || s.phase === 'done'), bent(i, n), host.t + n, 1, sat === q ? bowOf(s, this.easy) : 0, up(q.x), 0, wide(q.x), true); }));
+      r.flowers.forEach((p, i) => { let own = 0; if (s.open >= 0) r.flowers[s.open].road!.forEach((q, n) => { if (q.of === i) own = bent(s.open, n); });
+        this.flower(ctx, p, s.taken[i], own || (s.lift === i ? Math.max(0, 1 - s.liftT / 0.2) * (s.pad === 0 && !s.sits ? 1 : 0) : s.bows[i]), host.t + i, s.phase === 'home' ? Math.sign(host.player.x - p.x) || 1 : 1, sat && sat.of === i ? bowOf(s, this.easy) : 0, up(p.x), k === this.at ? this.leans[i] ?? 0 : 0, wide(p.x), own > 0); });
       this.trunk(ctx, r);
       if (!r.turns) this.tree(ctx, r, s, host.t);
       ctx.fillStyle = '#3a3a42'; ctx.fillRect(r.door.x - 40, r.door.floor - 126, 80, 126);
       ctx.fillStyle = '#ffe9a8'; ctx.fillRect(r.door.x - 28, r.door.floor - 112, 56, 112);
     });
   }
+  /** how far head n of flower i's road is bent down to him who was let down before it (0..1) */
+  private bent(k: number, i: number, n: number, x: number): number { const q = this.rows[k].flowers[i].road![n]; return k === this.at && bends(this.run, i, n, q) ? Math.max(0, Math.min(1, 1.35 - Math.abs(x - q.x) / 190)) : 0; }
   /** the look back over the road: the middle of the picture */
   private lookAt(host: PieceHost): number { return host.view.x + host.view.w / 2; }
   /** somebody asleep on the road: a round back that breathes */
@@ -108,9 +136,9 @@ export class HomeFlowersPiece implements StagePiece {
     ctx.fillStyle = '#857d8e'; ctx.beginPath(); ctx.ellipse(p.x - w * 0.34, p.floor - 8, 11, 9, 0, 0, TAU); ctx.fill();
   }
   /** `bow`: 0..1 down to his feet, before it throws him; `under`: how deep it is bowed under him who sits on it (px); `lifts`: 0..1 its head lifted after him */
-  private flower(ctx: G, p: Flower, shut: boolean, bow: number, t: number, side: number, under: number, lifts: number, lean = 0) {
+  private flower(ctx: G, p: Flower, shut: boolean, bow: number, t: number, side: number, under: number, lifts: number, lean = 0, wide = 1, down = false) {
     // (it grows beside the road and hangs its head over it)
-    const h = headOf(p), tall = p.floor - h.floor, stands = 1 - bow, sway = Math.sin(t * 1.3 + lifts * 6) * (3 + lifts * 5), low = p.road && !shut, big = (p.kind === 'old' ? 1.5 : p.kind === 'high' ? 1.25 : 1) * (1 + lifts * 0.15);
+    const h = headOf(p), tall = p.floor - h.floor, stands = 1 - bow, sway = Math.sin(t * 1.3 + lifts * 6) * (3 + lifts * 5), low = (p.road || down) && !shut, big = (p.kind === 'old' ? 1.5 : p.kind === 'high' ? 1.25 : 1) * (1 + lifts * 0.15) * wide;
     const deep = low ? p.floor - 12 : h.floor + (p.kind === 'old' ? 40 : 30), hx = h.x + lean + (under ? 0 : sway * stands) + (low ? 0 : side * bow * 20), hy = shut ? h.floor + 26 : deep + (h.floor - deep) * stands + under + (under ? 8 : 0) - lifts * 34, flat = low ? bow : under ? 1 : 0;
     ctx.strokeStyle = shut ? '#4b4b55' : '#8fa07a'; ctx.lineWidth = p.kind === 'old' ? 9 : 6; ctx.lineCap = 'round';
     ctx.beginPath(); ctx.moveTo(p.x + 34, p.floor); ctx.bezierCurveTo(p.x + 50, p.floor - tall * 0.8, p.x + 46, Math.min(hy, h.floor) - 60, hx, hy - (under ? -6 : 12)); ctx.stroke();
@@ -174,7 +202,7 @@ export class HomeFlowersPiece implements StagePiece {
     hole(p.x, p.y - 36, this.ring(p), 1);
     this.rows.forEach((row, k) => {
       const q = this.runs[k];
-      row.flowers.forEach((f, i) => { if (!q.taken[i]) { hole(f.x, f.floor - (f.kind === 'old' ? 130 : 60), (f.kind === 'old' ? HOME.oldPool : HOME.pool) + 40, 0.92); if (f.kind !== 'low') hole(f.x + (k === this.at ? this.leans[i] ?? 0 : 0), headOf(f).floor, 100, 0.92); if (q.phase === 'home' || q.phase === 'done') for (const w of f.road ?? []) if (w.of === undefined) hole(w.x, w.floor, 100, 0.92); } });
+      row.flowers.forEach((f, i) => { if (!q.taken[i]) { hole(f.x, f.floor - (f.kind === 'old' ? 130 : 60), (f.kind === 'old' ? HOME.oldPool : HOME.pool) + 40, 0.92); if (f.kind !== 'low') hole(f.x + (k === this.at ? this.leans[i] ?? 0 : 0), headOf(f).floor, 100, 0.92); if (q.phase === 'home' || q.phase === 'done') (f.road ?? []).forEach((w, n) => { const u = this.bent(k, i, n, p.x); if (w.of === undefined || u > 0) hole(w.x, w.floor + (w.under - 14 - w.floor) * u, 100 + 60 * u, 0.92); }); } });
       hole(row.door.x, row.door.floor - 60, HOME.pool + 40, 0.95);
       // (the trunk is seen from afar, and all the way up)
       for (const y of [90, 300, 510]) hole(row.bed.x + dirOf(row) * 130, row.bed.floor - y, 210, 0.85);
@@ -196,6 +224,10 @@ export class HomeFlowersPiece implements StagePiece {
       if (!on(q.x + q.width)) ctx.fillRect(q.x + q.width - 26, q.y, 26, 4);
     }
     ctx.globalAlpha = 1;
+    // (and the head he goes to next glows, from the moment he lands)
+    if (s.lift >= 0 && this.opens > 0 && s.sits) { const a = aheadOf(r, s); if (a.n >= 0) { const q = ctx.createRadialGradient(a.to.x, a.to.floor, 10, a.to.x, a.to.floor, 95); q.addColorStop(0, `rgba(255, 222, 130, ${0.6 * this.opens})`); q.addColorStop(1, 'rgba(255, 222, 130, 0)'); ctx.fillStyle = q; ctx.fillRect(a.to.x - 95, a.to.floor - 95, 190, 190); } }
+    // (and seen: a ring closes on the head while he is still in the air, and is shut as he lands)
+    if (s.lift >= 0 && !s.sits && s.pad >= 0) { const u = (flight(s) - s.liftT) / HOME.rings; if (u < 1) { ctx.globalAlpha = 0.9 * (1 - u * 0.7); ctx.strokeStyle = '#ffe9a8'; ctx.lineWidth = 3 + 3 * (1 - u); ctx.beginPath(); ctx.ellipse(s.to.x, s.to.floor + 6, 30 + 80 * u, 22 + 66 * u, 0, 0, TAU); ctx.stroke(); ctx.globalAlpha = 1; } }
     // (the beat: a ring goes out from the head he lands on)
     if (this.ring0.t < 0.45) { const u = this.ring0.t / 0.45; ctx.globalAlpha = 0.8 * (1 - u); ctx.strokeStyle = '#ffe9a8'; ctx.lineWidth = 5 * (1 - u) + 1; ctx.beginPath(); ctx.ellipse(this.ring0.x, this.ring0.y + 10, 26 + 60 * u, 12 + 26 * u, 0, 0, TAU); ctx.stroke(); ctx.globalAlpha = 1; }
     // the jar on his arm, its lights counted: awake they float, asleep they lie on its floor

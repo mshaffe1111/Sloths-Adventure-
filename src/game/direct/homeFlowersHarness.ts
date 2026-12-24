@@ -19,8 +19,9 @@ const DEAD_END: Road = { boughs: [[440, 640, 0], [740, 940, -75], [1040, 1690, 0
 const LONG: Road = {
   // (each hard stretch goes down and up again: down is quick, up is two leaps from one bough's end to the next)
   boughs: [[540, 740, -70], [840, 1080, -140], [1180, 1380, -75], [1480, 1860, 0], [1970, 2170, -75], [2280, 2520, -150], [2630, 2830, -70], [2940, 3600, 0], [3710, 3910, -75], [4020, 4260, -150], [4370, 4570, -75], [4680, 5580, 0]],
+  // (each road home is four beats, its heads 240 to 370 px apart: the next one is always in the picture; none of them is a flower he could take, but the one nobody reaches)
   // (the first high one hangs out over the end of a bough, where the leap he makes there anyway goes: a second flick, early or late, has it)
-  flowers: [{ u: 960, kind: 'old' }, { u: 1570, kind: 'low', road: [1280, 960, 640], to: 60 }, { u: 2030, kind: 'high', up: 260 }, { u: 2400, kind: 'old' }, { u: 3030, kind: 'low', road: [2730, 2400, 2030], to: 1570 }, { u: 3280, kind: 'high' }, { u: 4140, kind: 'old' }, { u: 4770, kind: 'low', road: [4470, 4140, 3810, 3280], to: 3030 }, { u: 5020, kind: 'high' }],
+  flowers: [{ u: 960, kind: 'old' }, { u: 1570, kind: 'low', road: [1280, 960, 640, 330], to: 60 }, { u: 2030, kind: 'high', up: 260 }, { u: 2400, kind: 'old' }, { u: 3060, kind: 'low', road: [2730, 2400, 2130, 1810], to: 1570 }, { u: 3310, kind: 'high' }, { u: 4100, kind: 'old' }, { u: 4770, kind: 'low', road: [4440, 4100, 3760, 3410], to: 3060 }, { u: 5020, kind: 'high' }],
   // (somebody sleeps by the door, in its light)
   bed: 5270, asleep: [150],
 };

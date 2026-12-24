@@ -35,6 +35,11 @@ test('home: in the dark his breath goes, in the light it comes back; the dark sh
   assert.ok(!steps(ROW, s, at(400), breathOf(false) + HOME.shuts + 0.2).includes('heals'), 'no third');
   assert.ok(s.breath > 0.9, 'and he breathes again whatever comes');
 });
+test('a dead end is for learning: the dark never shuts on him there, and by its trunk no light falls asleep', () => {
+  const r: HomeRow = { ...ROW, turns: true, awake: 4, flowers: ROW.flowers.slice(0, 2) }, s = newHome(r);
+  assert.ok(!steps(r, s, at(300), 30).includes('dark')); assert.equal(s.awake, 1);
+  const t = newHome(r); steps(r, t, at(80), 0.1); steps(r, t, at(1900), 30); assert.equal(t.awake, 4); assert.deepEqual(t.lost, [0, 0]);
+});
 test('a dead end: the flower at its end turns him round, his jar still in his hand', () => {
   const r: HomeRow = { ...ROW, turns: true, awake: 4, flowers: ROW.flowers.slice(0, 2).map((f) => ({ ...f, kind: 'low' as const })) }, s = home([0, 1], r);
   assert.equal(s.phase, 'home'); assert.equal(s.awake, 4); assert.ok(steps(r, s, at(0), 0.1).includes('home')); assert.equal(s.phase, 'done');
