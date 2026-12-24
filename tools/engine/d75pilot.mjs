@@ -5,7 +5,7 @@
  */
 export function pilot(marks, { looks = 0, miss = 0, sloppy = 0, rnd = Math.random, knocks } = {}) {
   const F = 1000, done = new Set(), S = { j: 0, air: 0, two: false, leap: null, late: 0, waits: '', at: 0, stage: 0 };
-const Z = marks.sill, steps = [[Z + 70, F - 60, Z - 26], [Z + 240, F - 130, Z + 120], [Z + 20, F - 205, Z + 170], [Z - 190, F - 265, Z - 50], [Z + 120, F - 345, Z - 104]];
+const Z = marks.sill, steps = [[Z + 70, F - 60, Z - 26], [Z + 240, F - 130, Z + 120], [Z + 20, F - 180, Z + 170], [Z - 190, F - 215, Z - 50], [Z + 120, F - 295, Z - 104]];
   /** one step: `w` = { x, y, vy, g(rounded), men, doors: [{ open }] }; returns the pad */
   return (w) => {
     const pad = {}, { x, y, g, vy, men } = w, near = (a, b, d) => Math.abs(a - b) < d;
@@ -23,7 +23,7 @@ const Z = marks.sill, steps = [[Z + 70, F - 60, Z - 26], [Z + 240, F - 130, Z + 
     S.air = 0; S.two = false; S.leap = null; S.dir = 1;
     const jump = (to, off = 0) => { if (S.late === 0) S.late = 1 + Math.round(sloppy * rnd() * 30); if (--S.late > 0) return false; S.leap = to; S.two = miss > 0 && rnd() < miss; S.j = 12 + off; pad.press = pad.jump = true; const d = to.x - x; pad[d > 0 ? 'right' : 'left'] = true; S.dir = d > 0 ? 1 : -1; return true; };
     // the steps that turn back
-if (x > Z - 60 || (y < F - 180 && x > Z - 400)) {
+if (x > Z - 60 || (y < F - 170 && x > Z - 400 && x < Z + 600)) {
       const i = steps.findIndex(([, sy]) => near(y, sy, 6)), k = i + 1;
       if (k >= steps.length) { pad.right = x < marks.exit.x; return pad; }
       if (k === 4 && (S.looked = (S.looked ?? 0) + 1 / 30) < looks) { if (S.looked < 0.1) pad.right = true; return pad; }

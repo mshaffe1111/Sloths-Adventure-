@@ -81,8 +81,8 @@ function lay75(s: Setting) {
   // they stop at the sill, a step they do not climb; the steps turn back over the hall, and he comes up over their heads, facing them; then right, to the door (nobody goes past the shrine's x: it stands last)
   beat('10 the sill');
   const sill = x, S = (a: number, z: number, up: number, thin?: number): Floor => ({ x0: sill + a, x1: sill + z, y: F - up, style, ...(thin ? { thin } : {}) });
-  const steps: Floor[] = [S(0, 160, 60), S(160, 560, 130), S(-70, 90, 205, 24), S(-300, -90, 265, 24), S(60, 560, 345, 24)];
-  const exit = { x: sill + 430, floor: F - 345 };
+  const steps: Floor[] = [S(0, 160, 60), S(160, 560, 130), S(-70, 90, 180, 24), S(-300, -90, 215, 24), S(60, 560, 295, 24)]; // (low: held sideways he must see all of them under him)
+  const exit = { x: sill + 430, floor: F - 295 };
   x = sill + 560; b.x1 = x;
 
   // the ground: whole but for the tiles (sand under each) and the holes (nothing under them)
