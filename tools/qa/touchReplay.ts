@@ -233,6 +233,31 @@ if (process.env.LIST) {
   writeFileSync(process.env.LIST, out.join('\n'));
 }
 
+// CURL=1: after a flick's jump on the ground, how thumbs really end. Totals only, no player's name. A: a lone finger on the other half that goes over (past 16 px from where it landed): how long it stays after that, and
+// how far over it ends. B: a thumb that was running him as it jumped, 120 ms later: how far back from where it jumped, and whether it stays
+if (process.env.CURL) {
+  const held = [40, 80, 120, 180, 260, 400, 1e9], far = [16, 26, 36, 50, 80, 1e9], back = [-1e9, 5, 10, 16, 20, 26, 32, 40, 60, 1e9];
+  const lab = (b: number[], i: number) => (b[i] >= 1e9 ? `>${b[i - 1]}` : `<=${b[i]}`), idx = (b: number[], v: number) => b.findIndex((q) => v <= q);
+  const at = (tc: Touch, t: number) => { let q = tc.pts[0]; for (const r of tc.pts) if (r.t <= t) q = r; return q; };
+  const A = held.map(() => far.map(() => 0)), rises = held.map(() => 0), B = back.map(() => [0, 0, 0]); let lone = 0, over = 0;
+  for (const tc of touches) {
+    const j = tc.jt[0]; if (tc.cancelled || tc.up === undefined || j === undefined || tc.st0 !== 'g' || !tc.did.includes('jump')) continue;
+    const before = tc.did.slice(0, tc.did.indexOf('jump')).filter((d) => d.startsWith('move:')).pop();
+    const end = tc.pts[tc.pts.length - 1], x0 = tc.pts[0].x;
+    if (!tc.second && !tc.near && (!before || before === 'move:none')) {
+      lone++; const c = tc.pts.find((q) => q.t >= j && Math.abs(q.x - x0) > 16); if (!c) continue; over++;
+      const h = idx(held, tc.up - c.t); A[h][idx(far, Math.abs(end.x - x0))]++;
+      const last = at(tc, tc.up - 1), prev = at(tc, tc.up - 50); if (Math.hypot(last.x - prev.x, last.y - prev.y) < 6) rises[h]++;
+    } else if (before && before !== 'move:none' && tc.up > j + 120) {
+      const s = before === 'move:right' ? 1 : -1, b = idx(back, (at(tc, j).x - at(tc, j + 120).x) * s), stays = tc.up - j - 120; B[b][stays < 60 ? 0 : stays < 200 ? 1 : 2]++;
+    }
+  }
+  console.log(`A: ${lone} lone flicks from the other half, ${over} go over 16 px. Rows: ms it stays after that; columns: px over at the end`);
+  console.log(['', ...far.map((_, i) => lab(far, i)), 'at rest as it lifts'].join('\t')); held.forEach((_, h) => console.log([lab(held, h), ...A[h], rises[h]].join('\t')));
+  console.log('B: a running thumb, 120 ms after its jump. Rows: px back from where it jumped; columns: lifts within 60 ms, within 200, stays'); back.forEach((_, i) => { if (i) console.log([lab(back, i), ...B[i]].join('\t')); });
+  process.exit(0);
+}
+
 // ───────────────────────────── counting ─────────────────────────────
 
 interface Tally { n: number; miss: number; punch: number }
