@@ -8,7 +8,7 @@ A page that opens on the crossing, for Matt: `--toy dig --first cross`, in `dist
 the water. Matt's is built at 7062a1498.
 Walk to the big carving, stand still, and he is in. Thumb anywhere. The "•••" chip holds the pictures, stone or fireflies, sound, and the plays written down.
 
-## World 7's last doors say one sentence (12-24, 6:56 PM): for the release after World 7
+## World 7's last doors say one sentence (12-24, 6:46 PM): for the release after World 7
 MIND THE STEP. THE FLOOR IS NOT VERY GOOD. READ-1 found three words missing (7-2, 7-5, 7-8: never laid) and two cut upright (7-3, 7-4; 7-6's too). `words/eight-upright.jpg`, `words/eight-sideways.jpg`.
 1. **Nobody has played to these doors with the signs in.** For the stills he was put at the door by hand, and what lights IS and NOT was set off by hand.
 2. **7-2, upright:** the slab's left edge leaves the picture once he is inside the bird's gate; the word itself stays whole.
