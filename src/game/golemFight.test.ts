@@ -154,6 +154,7 @@ test('in the engine: a hole is a hole: he goes down it, walking or falling, and 
   for (let i = 0; i < 130; i++) r.frame({});
   assert.equal(g.fight.part, 'two');
   assert.ok(Math.abs(r.p.x - (U.heap.x1 + 22)) < 3, `set down at ${r.p.x}`);
+  assert.deepEqual({ ...(g as unknown as { rest: { x: number; away: number } }).rest, lit: 0 }, { x: U.heap.x1 + 22, away: 1, lit: 0 }, 'and his flag stands there, drawn by the piece, before the hall');
   H.whole[2] = false; H.open = true; for (const q of r.platforms) if (q.type === 'solid' && q.y === R.floor && Math.abs(q.x - (U.x + 2 * U.w)) < 1) q.broken = true;
   r.p.x = H.mid(3); r.p.y = R.floor;
   for (let i = 0; i < 40 && r.p.y < R.floor + 60; i++) r.frame({ left: true });
@@ -445,4 +446,9 @@ test("round three: whoever finds it is told nothing; whoever says no sentence to
   { const { r, g } = to(); g.said!.count.said = 1; for (let i = 0; i < 30 * 30; i++) r.frame({}); assert.deepEqual(lines(g), []); }
   { const { r, g } = to(); for (let i = 0; i < 30 * (POKEY_SAYS.after - 1); i++) r.frame({}); assert.deepEqual(lines(g), []); for (let i = 0; i < 90; i++) r.frame({}); assert.deepEqual(lines(g), [POKEY_SAYS.still]); for (let i = 0; i < 900; i++) r.frame({}); assert.equal(lines(g).length, 1); }
   { const { r, g } = to(); g.said!.count.said = 1; g.said!.count.hearts = 1; for (let i = 0; i < 9; i++) r.frame({}); assert.deepEqual(lines(g), []); g.said!.count.free = 1; for (let i = 0; i < 9; i++) r.frame({}); assert.deepEqual(lines(g), [POKEY_SAYS.still]); }
+});
+
+test('the third ring where he sits low: his head stands higher, so that his whole smile is over the top ledge and his eyes are over the high place (golemStone.ts: mouth 226 up, 42 down from there; eyes 331 up, 30 round)', () => {
+  const top = Math.max(...SAID.steps.map((s) => s[2])), place = Math.max(...SAID.places.map((q) => q[1]));
+  assert.ok(226 + SAID.high - 42 >= top && 331 + SAID.high - 30 > place + 20, `${226 + SAID.high - 42} over ${top}; ${331 + SAID.high - 30} over ${place + 20}`);
 });
