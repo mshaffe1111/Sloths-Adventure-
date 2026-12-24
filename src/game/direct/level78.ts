@@ -116,6 +116,8 @@ export function towerRow(s: Setting): WaysRow {
       ...CROSSINGS.map(window),
     ],
     rests: [CROSSINGS[0], ROOM, HARD].map((i) => ({ floor: y(footOf(i)), at: CROSSINGS.includes(i) ? `through ${i}` : `s${i - 1}` })),
+    // (one thing to see in storeys 3, 4, 5 and 7, clear of every floor, stone, spot and face; ENG-W6LEAF, the lead's yes 12-24)
+    sights: [{ what: 'flag', x: x(-14), y: y(footOf(2) + 490), dir: -1 }, (n ? { what: 'flag', x: x(0), y: y(footOf(4) + 204), dir: 1 } : { what: 'flag', x: x(-14), y: y(footOf(4) + 204), dir: -1 }), { what: 'nest', x: x(541), y: y(footOf(4) + 300) }, { what: 'crack', x: x(592), y: y(footOf(6) + 262) }, { what: 'marks', x: x(432), y: y(footOf(11) + 192) }],
     winds, cracks, dark: { x0: x(340), x1: x(640), y0: y(footOf(HARD)), y1: y(footOf(CROSSINGS[0])) },
   };
 }
@@ -133,7 +135,7 @@ export function layout78(s: Setting): DirectLayout {
   const his = stands().filter((q) => q.h && !q.through).flatMap((q) => { const l = LIFTS[q.kind], shut = under.includes(q.id); return q.kind === 'outside' ? [ledge([0, shut ? 300 : l.x0], q.h)] : shut ? [ledge([340, 640], q.h)] : [ledge([340, l.x0], q.h), ledge([l.x1, 640], q.h)]; });
   const heights = CROSSINGS.map(footOf);
   return {
-    width: TOWER78.width, height: TOWER78.foot + 340, spawn: { x: x(-300), floor: y(0) }, exit: { x: x(588), floor: y(TOP) }, gray: true, endsSelf: true,
+    width: TOWER78.width, height: TOWER78.foot + 340, spawn: { x: x(-300), floor: y(0) }, exit: { x: x(588), floor: y(TOP) }, endsSelf: true,
     beats: [{
       name: 'you go one way, he goes the other', x0: 0, x1: TOWER78.width,
       floors: [
