@@ -180,3 +180,11 @@ test('flags: under 2,300 px apart, the first counted from x 0, the last under 2,
     assert.ok(st.exitTotemX - at.at(-1)! < 2000);
   }
 });
+test('the last bucket: a whole bucket\'s length of rope and more runs on under the board he hops from, so who misses one comes down in the next', () => {
+  for (const s of SETTINGS) {
+    const st = stage(s), b = st.buckets!.find((q) => q.id === 'last')!, left = b.x - (b.w ?? 96) / 2;
+    const board = st.platforms.filter((p) => p.type === 'solid' && p.height < 50 && p.x + p.width <= left && left - p.x - p.width < 60 && p.y < b.bottom && p.y > b.top).sort((p, q) => q.x - p.x)[0];
+    assert.ok(board, `${s}: a board beside it`);
+    assert.ok(b.bottom - board.y >= (s === 'normal' ? b.every! : 200), `${s}: ${b.bottom - board.y} px of rope under the board`);
+  }
+});
