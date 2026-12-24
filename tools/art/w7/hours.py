@@ -20,11 +20,11 @@ SETS = {
         far_r=[(0, '#7ea8a8'), (.25, '#93bab6'), (.55, '#b2d3cc'), (.8, '#d0e8e1'), (1, '#ecf8f3')],
         mid_r=[(0, '#3b5a5c'), (.35, '#5d8280'), (.7, '#86aaa2'), (1, '#bcd8cc')], near_r=[(0, '#1f3436'), (.4, '#46645f'), (.75, '#76948a'), (1, '#b4cdbf')],
         shafts=('#f4fbf0', .3, -.55), low=('#dcefea', .6)),
-    # 7-4 rain over the court: wet slate and green, the farther the paler
+    # 7-4 rain over the court: wet slate, darker and grayer than 7-3 beside it, the farther the paler
     'w7rain': dict(far=('w7dusk', 0), mid=('w7', 1), near=('w7dusk', 1), keep=(.12, .24, .34),
-        far_r=[(0, '#33464a'), (.2, '#48605f'), (.5, '#6f8885'), (.8, '#9bb0aa'), (1, '#c3d0c8')],
-        mid_r=[(0, '#243336'), (.4, '#465a58'), (.75, '#6f8480'), (1, '#a5b6ae')], near_r=[(0, '#18242a'), (.4, '#3a4b4e'), (.75, '#637674'), (1, '#a9bab4')],
-        rain=('#dfeae6', .2), low=('#a9bdb8', .4)),
+        far_r=[(0, '#2e3c46'), (.2, '#42535c'), (.5, '#647781'), (.8, '#899ba2'), (1, '#b2c0c2')],
+        mid_r=[(0, '#222d35'), (.4, '#424f59'), (.75, '#697882'), (1, '#9fadb0')], near_r=[(0, '#161e28'), (.4, '#37424c'), (.75, '#5e6c75'), (1, '#a4b1b3')],
+        rain=('#dfeae6', .2), low=('#98aab0', .4)),
     # 7-5 noon after the rain: washed, hard light, short dark shadows
     'w7noon': dict(far=('w7court', 1), mid=('w7dawn', 1), near=('w7court', 1), keep=(.62, .3, .6),
         far_r=[(0, '#4b5a3a'), (.3, '#7f8252'), (.6, '#cdbc7e'), (.84, '#fbedba'), (1, '#ffffff')],
