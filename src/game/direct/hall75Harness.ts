@@ -9,7 +9,7 @@
  *   5 WHO IS AWAKE         one dusty, one clean; the clean one greets him, and comes along. (Last: a friend climbs no block, and two lines near each other take each other down)
  *   6 A DOOR FOR ONE       two tiles; a face with one eye
  *   7 A DOOR FOR TWO       three stand there; he needs one of them. A dark hole: he leaps, they have their own small doorway through the wall
- *   8 FIVE STAND THERE     one of them walks at night. The way over the dark gets long: twelve ledges, one tile on an island
+ *   8 FIVE STAND THERE     one of them walks at night. The way over the dark gets long: twelve ledges and two islands
  *   9 ALL THREE            the long hole, six leaps up, a fall is back at its flag; in the middle of it an island with one tile, and three who cross it one by one; the door for three
  *  10 THE SILL             they go no further. The steps turn back over them, and three mosses go up
  */
@@ -66,15 +66,15 @@ function lay75(s: Setting) {
   go(200); man(3); go(350); block(); go(400); man(2); go(400); block(); go(400); man(3); go(150);
   beat('5 who is awake'); go(20); flag(); go(180); man(2); go(175); man(0, { flower: true, id: 'first' }); say(x - 60, LINES_75.moss, { on: 'sentry:awake:first' }); go(110);
 
-  beat('6 a door for one'); go(170); tile(); petal(x - 55, 100); go(260); man(3); go(220);
-  // (their own way round, the first time over one easy gap: a small doorway he can't use, and his friend out of the next one, late)
-  hole([1, 1, 0]); go(150); door(1); go(120); flag(); go(80);
+  beat('6 a door for one'); go(170); tile(); petal(x - 55, 100); go(180); man(3); go(140); tile(70); go(40); flag(); go(90);
+  // (their own way round, the first time: a small doorway he can't use, and his friend out of the next one, late)
+  hole([1, 1, 1, 0]); go(150); door(1); go(120); flag(); go(80);
 
   beat('7 a door for two'); go(170); man(1); go(170); man(0, { id: 'second' }); go(170); man(1); go(230); tile(70); go(40); flag(); go(90);
   hole([1, 1, 0]); island(); hole([1, 1, 1, 0]); go(150); door(2); go(120); flag(); go(80);
 
   beat('8 five stand there'); go(160); man(1); go(160); man(2); go(160); man(1); go(160); man(0, { id: 'third' }); go(160); man(1); go(230); tile(70); go(40); flag(); go(90);
-  hole([1, 1, 1, 0]); island(true); hole([1, 1, 1, 0]); go(130); flag(); go(120);
+  hole([1, 1, 1, 0]); island(); hole([1, 1, 1, 0]); go(130); flag(); go(120);
   hole([0, 1, 1, 0]); island(); hole([1, 1, 1, 0]); go(130); flag(); go(60);
 
   beat('9 all three'); go(160); flag(); go(100); b.fall = 'rest'; hole([1, 1, 1, 0]); island(true); hole([1, 1, 1, 0]); go(80); flag(); go(40); door(3); go(420);
