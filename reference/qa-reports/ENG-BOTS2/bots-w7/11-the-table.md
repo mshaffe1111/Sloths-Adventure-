@@ -30,7 +30,7 @@ Thinking 3.5 s, 2 to 5 s, or 5 s before every move: up both walls 6 of 6 each ti
 ## 7-3's road test (roadBots.test.ts, `10-put-out-of-a-carving.patch`)
 Seed 30's child was thrown out of the second carving while its last bank was whole. The FIRST landing (12424952b6, found by
 bisect) cured that, so the test had been red since then; today's second landing did not do it. A child is still put out
-elsewhere: over 40 seeds, 11 runs in the first carving and 1 in the second (before today's landing 11 and 5).
+elsewhere: over 40 seeds, 10 runs in the first carving and 1 in the second (before today's landing 10 and 5).
 The test now plays two seeds: 1 (out of the first, twice) and 8 (out of the second). 11 of 11 green, types clean.
 
 ## The changed touch controls (ENG-W6LIGHTS, f9b0b61c4), not yet in t-eng-w6a
