@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { CardTrail, TRAIL_MS } from './dotCardHit.ts';
+import { CARD_SLIDE, CardTrail, TRAIL_MS } from './dotCardHit.ts';
 
 // R-165.201: Dot's card perched, sliding with the camera at a mushroom bounce (1-2): FIX-A's real-page runs had it move about 30 px a
 // frame; the finger aimed at where the player SAW it lands a few frames later, beside the box it is drawn in now.
@@ -121,4 +121,21 @@ test('dotCardHit: a finger on where the last card stood taps that card, never th
   assert.equal(trail.claim(2, 600, 620, 1100), true);
   trail.release(2, true);
   assert.deepEqual(tapped, [7, 8]);
+});
+
+test('dotCardHit: a finger that began on a card and slides was steering: it is the game\'s from where and when it came down, said once, and the card is not tapped (7-6, a thumb dead on Pokey\'s line)', () => {
+  const trail = new CardTrail(), taps: number[] = [];
+  trail.setTap((n) => taps.push(n));
+  trail.note(35, 500, 270, 64, 1000, 7);
+  // where the card just was (the touch layer asks)
+  assert.equal(trail.claim(1, 117, 540, 1010), true);
+  assert.equal(trail.slid(1, 117 + CARD_SLIDE - 1, 540), null, 'a thumb\'s roll is still a tap');
+  assert.deepEqual(trail.slid(1, 117 + CARD_SLIDE, 540), { x: 117, y: 540, t: 1010 });
+  assert.equal(trail.owns(1), false); assert.equal(trail.slid(1, 200, 540), null);
+  trail.release(1, true); assert.deepEqual(taps, []);
+  // on the card itself (DotGuide.tsx); and one that never slid still taps
+  trail.press(2, 100, 520, 1020); assert.deepEqual(trail.slid(2, 100, 520 - 40), { x: 100, y: 520, t: 1020 });
+  assert.equal(trail.claim(3, 117, 540, 1030), true); trail.release(3, true); assert.deepEqual(taps, [7]);
+  // a lift nobody reported is forgotten
+  trail.press(4, 100, 520, 1040); trail.keepOnly([]); assert.equal(trail.slid(4, 300, 520), null);
 });

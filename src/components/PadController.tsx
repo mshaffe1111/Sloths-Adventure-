@@ -2,6 +2,7 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { InputEngine } from '../game/inputEngine.ts';
 import { PAD, PadInput, followAnchor, clampKnob, pickButton, BUTTON_REACH, type PadButtonSpot } from '../game/padControl.ts';
 import type { PadSide } from '../game/controlPrefs.ts';
+import { cardTrail } from '../game/dotCardHit.ts';
 import { TextGlyph } from './icons/TextGlyph.tsx';
 
 /**
@@ -194,6 +195,25 @@ export const PadController: React.FC<Props> = ({ inputEngine, side }) => {
       letGo(b);
     }
   };
+
+  // a finger that began on Dot's card and slid (dotCardHit.ts): on the pad's half it is the pad's thumb
+  const finger = (id: number, x: number, y: number) => ({ changedTouches: [{ identifier: id, clientX: x, clientY: y }] }) as unknown as React.TouchEvent;
+  useEffect(() => {
+    cardTrail.sink = {
+      down: (id, x, y) => {
+        if (x < window.innerWidth / 2 !== (side === 'left') || y < window.innerHeight * 0.16) return;
+        inputEngine.source = 'pad';
+        padStart(finger(id, x, y));
+      },
+      move: (id, x, y) => padMove(finger(id, x, y)),
+      up: (id) => padEnd(finger(id, 0, 0)),
+      cancel: (id) => padEnd(finger(id, 0, 0)),
+    };
+    return () => {
+      cardTrail.sink = null;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [inputEngine, side]);
 
   const hit = { onTouchStart: btnsStart, onTouchEnd: btnsEnd, onTouchCancel: btnsEnd };
 
