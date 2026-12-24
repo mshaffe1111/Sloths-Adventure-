@@ -42,7 +42,7 @@ const see = () => page.evaluate(() => {
     x: p.x, y: p.y, g: !!p.grounded, vx: p.vx, hp: p.hp, lives: e.lives, on: e.standingOnId ?? -1, door: !!document.querySelector('.ft-again'), t: e.gameTime, phase: pic.run?.phase ?? null, look: !!e.travelLook,
     pics: pic.walls.map((w) => ({ x: w.row.x, floor: w.row.floor, done: w.done })),
     walls: cw.walls.map((w) => ({ x: w.laid.row.x, floor: w.laid.row.floor, down: w.laid.row.way === 'down', phase: w.run.phase, ask: w.run.ask ? { at: w.run.ask.at, other: w.run.ask.other } : null, seats: w.seats.map((q) => ({ x: q.x + q.width / 2, y: q.y, out: !q.broken })), guest: w.guest && !w.guest.broken ? { x: w.guest.x + w.guest.width / 2, y: w.guest.y } : null })),
-    lone: e.currentStage.loneChairs.map((l) => ({ animal: l.animal, ...plat(l.seat) })),
+    flags: e.currentStage.checkpoints.map((c) => ({ x: c.x, y: c.y })), lone: e.currentStage.loneChairs.map((l) => ({ animal: l.animal, ...plat(l.seat) })),
     c: g && g.lanes && {
       x: g.him.x, y: g.him.y, free: g.him.state === 'in' && g.him.hop >= 1, chips: g.hurt, filled: g.squares.length, stood: g.stood, still: g.still, done: g.done, water: g.lanes.filter((l) => l.water).map((l) => [l.y, l.way]),
       dark: g.lanes.map((l) => [l.y, [0, 1, 2, 3, 4, 5, 6, 7, 8].map((x) => (l.water ? !g.holds(l, x) || (l.t >= g.beat(l) - g.spec.shadow && !g.foot(l, x, 1)) : g.foot(l, x) || g.shadow(l, x)))]),
@@ -54,7 +54,7 @@ const see = () => page.evaluate(() => {
 const cdp = await ctx.newCDPSession(page), touch = { x: 0, y: 0, down: false };
 const send = (type) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: touch.x, y: touch.y, id: 1 }] });
 let played = 0, misses = 0, hearts = 0, shot = 0, was = await see();
-const say = (s) => console.log(`${(played / 1000).toFixed(1).padStart(6)} s  ${s}`), LIMIT = 10 * 60_000;
+const say = (s) => console.log(`${(played / 1000).toFixed(1).padStart(6)} s  ${s}`), LIMIT = 10 * 60_000, going = () => played < LIMIT && misses < 25;
 const wait = async (ms) => { await tick(ms); played += ms; const s = await see(); if (s.hp < was.hp || s.lives < was.lives) { hearts++; say(`A HEART: ${was.hp} to ${s.hp}${s.lives < was.lives ? ', and a life' : ''}, at ${Math.round(was.x)}, ${Math.round(was.y)}`); } was = s; return s; };
 const down = async () => { touch.x = W * 0.5; touch.y = H * 0.72; touch.down = true; await send('touchStart'); return wait(STEP); };
 const drag = async (dx, dy, ms) => { const n = Math.max(1, Math.round(ms / STEP)); let s = was; for (let i = 0; i < n; i++) { touch.x += dx / n; touch.y += dy / n; await send('touchMove'); s = await wait(STEP); } return s; };
@@ -66,7 +66,8 @@ async function steer(x, half, stop) {
   for (let k = 0; k < 170; k++) {
     const x0 = s.x; s = await wait(STEP); half?.(k);
     const off = x - s.x - (s.x - x0) * 3, want = Math.abs(off) < 9 ? 0 : Math.sign(off);
-    if (want !== lean) { touch.x = touch.home + 34 * want; await send('touchMove'); lean = want; }
+    // (a thumb on the glass never lies quite still: a move every step, or one lost event leaves him leaning the wrong way)
+    touch.x = touch.home + 34 * want + (k % 2) * 0.5; await send('touchMove'); lean = want;
     if (stop(s, k)) break;
   }
   touch.x = touch.home; await send('touchMove'); await wait(STEP);
@@ -78,7 +79,8 @@ async function hop(x, y) {
   await down(); touch.home = touch.x;
   if (far) await drag(30 * d, 0, 34);
   await drag(far ? 4 * d : 0, -56, 51);
-  if (twice) { for (let k = 0; k < 11; k++) await wait(STEP); await drag(0, 30, STEP); await drag(0, -56, 51); }
+  // (the second one is a new flick: the thumb lifts, comes down where it was, and goes up again, leaning the same way)
+  if (twice) { for (let k = 0; k < (s.y - y > 90 ? 13 : 7); k++) await wait(STEP); await lift(); await down(); touch.home = touch.x; if (far) await drag(30 * d, 0, 34); await drag(far ? 4 * d : 0, -56, 51); }
   return steer(x, null, (q, k) => q.g && k > 4);
 }
 /** down to a seat close by: off the edge, and back over it */
@@ -101,7 +103,7 @@ const V = { left: [-36, 0], right: [36, 0], up: [0, -36], down: [0, 36] };
 /** one carving, square by square: he goes only where no foot stands or is about to, and on what will hold him */
 async function carving(k, name) {
   let s = await walk(was.pics[k].x, 20), t0 = null, outs = 0, chips = 0;
-  for (; played < LIMIT;) {
+  for (; going();) {
     s = await wait(STEP * 2);
     if (s.pics[k].done && !s.phase) break;
     if (!s.phase) { if (t0 !== null && s.g && !s.pics[k].done) { outs++; t0 = null; say('put out of it; he goes in again'); await walk(s.pics[k].x - 150); await walk(s.pics[k].x, 20); } continue; }
@@ -131,22 +133,25 @@ await carving(0, 'the first carving');
 const stair = async () => {
   const w = () => was.walls[0]; for (let i = 0; i < 200 && !w().seats[0].out; i++) await wait(50);
   await picture('his stair');
-  for (let i = 0; i < 5 && played < LIMIT;) {
+  for (let i = 0; i < 5 && going();) {
     for (let t = 0; t < 120 && !w().seats[i].out; t++) await wait(34);
     const q = w().seats[i]; if (i === 0) await walk(q.x + (q.x > w().x + 125 ? -70 : 70), 10); await wait(react); s = await hop(q.x, q.y);
+    if (Math.abs(s.y - (w().floor - 480)) < 5) return true; // (a strong hop off the fourth goes straight up onto it)
     if (at(s, q)) i++; else { misses++; say(`missed step ${i + 1}: at ${Math.round(s.x)}, ${Math.round(s.y)}`); const on = w().seats.findIndex((z) => at(s, z)); i = on + 1; }
   }
   await wait(react); s = await hop(w().x + 275, w().floor - 480); return Math.abs(s.y - (w().floor - 480)) < 5;
 };
 for (let i = 0; i < 4 && !(ok = await stair()); i++) misses++;
 say(`on the terrace  (${s.hp} hearts)`);
+// the dry dip: the first chair that leaves him, over ground
+for (const q of was.lone.filter((z) => z.animal !== null && z.x < s.flags[1].x)) { s = await walk(q.x - 188, 8); await wait(react); s = await hop(q.x, q.y); await picture('the dip'); if (!at(s, q)) { misses++; say(`missed the chair in the dip: at ${Math.round(s.x)}, ${Math.round(s.y)}`); } await wait(700); await picture('it feels him'); await wait(react); s = await hop(q.x + 205, q.y); if (s.y > q.y + 5) s = await hop(q.x + 215, q.y); }
 // 4, 5 the look from the flag, then the channel: chair, chair, his five, the bank
-const edge = 1600, bankX = () => was.walls[1].x + 250 + 60, bankY = () => was.walls[1].floor; let tries = 0;
-for (; ok && played < LIMIT; tries++) {
+const flag = s.flags[1], edge = flag.x + 110, bankX = () => was.walls[1].x + 250 + 60, bankY = () => was.walls[1].floor; let tries = 0;
+for (; ok && going(); tries++) {
   if (tries > 12) { ok = false; break; }
-  s = await walk(edge - 100, 10); await wait(400); if (was.look) { await wait(1200); await picture('the look along'); } for (let t = 0; t < 200 && was.look; t++) await wait(34);
+  s = await walk(flag.x, 10); await wait(400); if (was.look) { await wait(1200); await picture('the look along'); } for (let t = 0; t < 200 && was.look; t++) await wait(34);
   s = await walk(edge - 26, 10); await wait(react);
-  const lone = s.lone.filter((q) => q.animal !== null && q.x < s.walls[1].x), row = [...lone, ...(lone.length < 2 ? [{ x: s.walls[1].x - 75, y: s.walls[1].floor - 480 }] : []), ...[4, 3, 2, 1, 0].map((i) => ({ i }))]; let went = true;
+  const lone = s.lone.filter((q) => q.animal !== null && q.x > edge && q.x < s.walls[1].x), row = [...lone, ...[4, 3, 2, 1, 0].map((i) => ({ i }))]; let went = true;
   for (const [n, r] of row.entries()) {
     const q = r.i === undefined ? r : was.walls[1].seats[r.i];
     if (n) await wait(react); if (n === 1 || n === row.length - 3) await picture('the channel');
@@ -159,8 +164,6 @@ for (; ok && played < LIMIT; tries++) {
   s = await stands(); await wait(700); s = await stands();
   if (s.x > s.walls[1].x + 240 && s.y > s.walls[1].floor - 5) break;
   misses++;
-  // (the stand-in has dry ground there: whoever falls walks out to the bank)
-  if (s.y > s.walls[1].floor - 5) { s = await walk(bankX()); say('he fell, and walked out: dry ground'); break; }
 }
 say(`on the bank, after ${tries + 1} ${tries ? 'tries' : 'try'}  (${s.hp} hearts)`); await picture('the bank');
 // 7, 8, 9 the second carving, the ten, the eleventh, the door
@@ -168,13 +171,14 @@ if (ok) {
   await carving(1, 'the second carving');
   const w = () => was.walls[2], sill = () => w().floor - 480, eleventh = was.lone.find((q) => q.animal === null); let asked = 0, wrongs = 0; const seen = new Set();
   for (let i = 0; i < 200 && !w().seats[0].out; i++) await wait(50); await picture('the ten');
-  for (let i = 0; i < 10 && played < LIMIT;) {
+  for (let i = 0; i < 10 && going();) {
     for (let t = 0; t < 200 && !w().seats[i].out; t++) await wait(34);
     if (!w().seats[i].out) { say(`chair ${i + 1} does not come`); ok = false; break; }
     const q = w().seats[i]; s = was; if (i % 5 === 0) await walk(q.x + (q.x > w().x + 125 ? -70 : 70), 10); await wait(react);
     const a = w().ask, other = a && a.at === i && w().guest;
     if (other && !seen.has(i)) { seen.add(i); asked++; if (asked === 1) await picture('who sat down next'); if (wrongN && asked % wrongN === 0) { wrongs++; await hop(other.x, other.y); say(`wrong on purpose at ${i + 1}`); await wait(1500); s = await stands(); } else s = await hop(q.x, q.y); } else s = await hop(q.x, q.y);
     if (at(s, q)) { if (++i === 5) { await wait(react); s = await hop(w().x + 125, sill()); } continue; }
+    if (i === 4 && Math.abs(s.y - sill()) < 5) { i = 5; continue; }
     misses++; s = await stands(); const on = w().seats.findIndex((z) => at(s, z)); if (!wrongs) say(`missed chair ${i + 1}: at ${Math.round(s.x)}, ${Math.round(s.y)}`);
     i = on >= 0 ? on + 1 : Math.abs(s.y - sill()) < 5 ? 5 : s.y > w().floor - 5 ? 0 : i;
   }
