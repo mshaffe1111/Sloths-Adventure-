@@ -98,6 +98,8 @@ export class ClimbStonesPiece implements StagePiece {
     this.rows.forEach((c, k) => c.stones.forEach((s, i) => { const p = nextShown(s, this.runs[k][i]); if (p) out.push({ x0: p.x - 46, y0: p.y - 4, x1: p.x + 46, y1: p.y + 44 }); }));
   }
   draw(ctx: CanvasRenderingContext2D, _layer: PieceLayer, host: PieceHost) {
+    // (asked on every frame, seen or not: a world entered lets every picture go, this one's too, and the title card waits only for what its first frame asks for)
+    askStones();
     const v = host.view, y0 = v.y - 80, y1 = v.y + v.h + 40, his = this.his;
     his.x = host.player.x; his.y = host.player.y - 50;
     this.rows.forEach((c, k) => {

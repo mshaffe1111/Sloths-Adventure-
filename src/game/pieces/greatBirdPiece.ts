@@ -66,6 +66,8 @@ export class GreatBirdPiece implements StagePiece {
   }
   respawn() { this.t0 = NaN; this.now = asleepAt(this.row); }
   draw(ctx: CanvasRenderingContext2D, _layer: PieceLayer, host: PieceHost) {
+    // (asked on every frame, seen or not: a world entered lets every picture go, this one's too, and the title card waits only for what its first frame asks for)
+    loadStonePaint();
     const v = host.view, n = this.now, r = this.row, seen = (x: number, y0: number, y1: number, w: number) => x + w > v.x && x - w < v.x + v.w && y1 > v.y && y0 < v.y + v.h;
     if (seen(r.x, barY(r) - 20, r.floor + 10, 130)) drawGreatGate(ctx, r.x, r.floor);
     if (seen(n.x, n.y - GREAT.tips - 60, n.y + 90, GREAT.span + 90)) drawGreatStoneBird(ctx, n.x, n.y, n, host.t, n.dir, n.side);

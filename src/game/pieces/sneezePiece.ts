@@ -51,6 +51,8 @@ export class SneezePiece implements StagePiece {
   respawn() { this.flies = false; this.runs = this.rows.map(newNoseRun); }
   guideWants(out: Array<{ x0: number; y0: number; x1: number; y1: number }>) { this.rows.forEach((l, i) => { if (this.runs[i].phase !== 'rest') out.push({ x0: l.x - 150, y0: l.y - 160, x1: l.x + 150, y1: l.y + 50 }); }); }
   draw(ctx: CanvasRenderingContext2D, _layer: PieceLayer, host: PieceHost) {
+    // (asked on every frame, seen or not: a world entered lets every picture go, this one's too, and the title card waits only for what its first frame asks for)
+    askNose();
     const v = host.view, his = this.his;
     his.x = host.player.x; his.y = host.player.y - 50;
     this.rows.forEach((l, i) => {
