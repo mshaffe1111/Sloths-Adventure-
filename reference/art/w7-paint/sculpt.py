@@ -113,8 +113,9 @@ def carve(sheet, mask, height, base, seed=3, line=1., grain=1., planes=1., cuts=
     ao = np.clip((cv2.GaussianBlur(h, (0, 0), 7 * S) - h) / 9, 0, 1); d = d - .55 * ao + sheet.noise(30, seed + 3) * .03
     q = sum(smooth(t - .035, t + .035, d) for t in (.12, .3, .45, .58, .72, .86)) / 6; tone = lerp(np.clip(d * 1.05, 0, 1), q, bands); sk = skin(sheet, seed); base = np.array(base, np.float32); wander = 1 + sheet.noise(34, seed + 4)[..., None] * np.array((.022, .008, -.018))
     hi = np.clip(base * lit, 0, 246); col = np.where(tone[..., None] < .5, lerp(np.array(dark, np.float32), base, smooth(0, .5, tone)[..., None]), lerp(base, hi, smooth(.5, 1, tone)[..., None])) * lerp(1., sk, 1.25 * grain) * wander
-    for _ in range(int(sheet.w * sheet.h / 1500 * grain)):  # (pits, as the wall has them)
-        x, y = r.uniform(sheet.x, sheet.x + sheet.w), r.uniform(sheet.y, sheet.y + sheet.h); a, b = r.uniform(.5, 1.2), r.uniform(.9, 2.2); m = np.clip(1.4 - np.hypot((sheet.gx - x) / a, (sheet.gy - y) / b), 0, 1); col = col * (1 - .55 * m)[..., None] + 26 * np.clip(1.4 - np.hypot((sheet.gx - x - .9) / a, (sheet.gy - y - .8) / b), 0, 1)[..., None] * (1 - m)[..., None]
+    for _ in range(int(sheet.w * sheet.h / 1500 * grain)):  # (pits, as the wall has them; each worked out only where it is)
+        x, y = r.uniform(sheet.x, sheet.x + sheet.w), r.uniform(sheet.y, sheet.y + sheet.h); a, b = r.uniform(.5, 1.2), r.uniform(.9, 2.2); X, Y = int((x - sheet.x) * S), int((y - sheet.y) * S); p = np.s_[max(0, Y - 5 * S):Y + 6 * S, max(0, X - 4 * S):X + 5 * S]; gx, gy = sheet.gx[p], sheet.gy[p]
+        m = np.clip(1.4 - np.hypot((gx - x) / a, (gy - y) / b), 0, 1); col[p] = col[p] * (1 - .55 * m)[..., None] + 26 * np.clip(1.4 - np.hypot((gx - x - .9) / a, (gy - y - .8) / b), 0, 1)[..., None] * (1 - m)[..., None]
     for g, deep in cuts: ink = np.clip(g * min(1, .35 + deep * .22), 0, 1); lip = np.clip(nd.shift(g, (.9 * S, .55 * S), order=1) - g, 0, 1); col = lerp(col, np.array((25, 22, 21), np.float32), ink[..., None] * .92); col = lerp(col, hi, (lip * .42 * smooth(.1, .5, tone))[..., None])
     sheet.over(col, mask)
     if line:  # (the line: warm black, thick under it, thin and broken where the light falls)

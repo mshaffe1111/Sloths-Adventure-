@@ -1,7 +1,7 @@
 """THE GOLEM's FACE (ART-W6, 12-24), for 7-10, 7-9's brow and the scenes after the fight, by DIRECT-65's sizes: PARTS=<dir> python3 golem.py [name ...] && python3 ../w7-paint/atlas.py <dir> golem
 Carved, no painter, $0: the stone and the sign of his hand (hand.py), the features of his own painted lair (lair-golem-calm.webp): the plates of his brow, two heavy slabs over the eyes, the broad nose, the fitted stones at his
 temples; but kind, for nobody breaks him. Everything is written in the fight's px at its scale 1, (0, 0) the middle of his face at the floor, and handed over for 1.4 (K14): a part's box in the json is in px of 1.4.
-`head` with empty sockets and no mouth; `eye` ball and pupil; over a socket's middle: `sleepL/R` shut asleep, `gladL/R` shut and content, `laughL/R` shut laughing; mouths, (0, 0) their middle: `straight`, `smile1`..`smile3` (88, 128, 168),
+`head` with empty sockets and no mouth; `eye` ball and pupil, 25 round, it looks 14 to each side; over a socket's middle: `halfL/R` the upper lid of an eye at ease (none when he stares), `sleepL/R` shut asleep, `gladL/R` shut and content, `laughL/R` shut laughing; mouths, (0, 0) their middle: `straight`, `smile1`..`smile3` (88, 128, 168),
 `open` (152); `shoulderL/R` round (0, 0) as drawShoulders has them; `body` 400 x 180, (0, 0) the middle of its foot; `hollow`, `rune` round (0, 0), `packet` what lies in it."""
 import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../w7-paint'))
@@ -17,8 +17,9 @@ def stone(o, d, seed, t=1., tall=10, wide=20, cuts=(), fn=None, raw=False, wob=.
     p = d if raw else Q(d); a = np.concatenate([np.array(q) for q in points(p)]); m = 16; x0, y0 = math.floor(max(o.x, a[:, 0].min() - m)), math.floor(max(o.y, a[:, 1].min() - m)); x1, y1 = math.ceil(min(o.x + o.w, a[:, 0].max() + m)), math.ceil(min(o.y + o.h, a[:, 1].max() + m))
     q = Sheet(x0, y0, x1 - x0, y1 - y0, seed); s = np.s_[(y0 - o.y) * S:(y0 - o.y) * S + q.H, (x0 - o.x) * S:(x0 - o.x) * S + q.W]; q.rgb = o.rgb[s].copy(); q.a = o.a[s].copy()
     block(q, p, seed, t, tall, wide, [(g if raw else Q(g), w, j, z) for g, w, j, z in cuts], wob, 1.35, kw.pop('chips', ()), fn(q) if fn else None, kw.pop('planes', .7), fall, edge=kw.pop('edge', 4.4), soft=kw.pop('soft', 1.1), **kw); o.rgb[s] = q.rgb; o.a[s] = q.a
+def line(o, d, w, j=.1): return smooth(.34, .62, cv2.GaussianBlur(o.groove(d, w, j), (0, 0), w * .26 * S))
 def dark(o, a, k, c=(18, 18, 23)): paint(o, a, c, k)
-@part('head', -170, -500, 340, 360)
+@part('head', -170, -526, 340, 386)
 def _(o):
     # (the fitted stones at his temples and jaw, behind and in the shade)
     for s in (-1, 1):
@@ -43,21 +44,25 @@ def _(o):
         stone(o, f('M9 -416 C36 -426 96 -424 128 -408 C142 -400 144 -384 133 -376 C100 -388 54 -391 17 -381 C6 -384 2 -404 9 -416 Z'), 3061 + (s > 0), 1.13, 14, 18, [(f('M84 -424 L78 -406 L86 -388'), 2.2, .6, 4.6)] if s > 0 else [(f('M52 -426 L58 -408 L50 -388'), 2.2, .6, 4.6)], planes=.5, fall=.7)
     for q, sd, k, dr in (([(-116, -452), (-96, -470), (-66, -480), (-34, -484)], 3071, 1.4, 1.1), ([(58, -482), (86, -476), (108, -464), (122, -446)], 3073, 1.3, 1.1), ([(-128, -404), (-110, -414), (-88, -419), (-64, -420)], 3075, 1.1, 1.3), ([(100, -418), (118, -412), (132, -404)], 3077, .9, .9), ([(-150, -350), (-132, -352), (-110, -352)], 3079, 1., 1.2), ([(-60, -156), (-34, -152), (-8, -151)], 3081, .8, .4)): hang(o, [(x * K14, y * K14) for x, y in q], sd, k, dr, 5.)
     F.ferns(o, 16 * K14, -482 * K14, 1.05); F.ferns(o, 40 * K14, -482 * K14, .7)
-@part('eye', -26, -24, 52, 48)
-def _(o): eyeball(o, 0, 0, 19 * K14, 18 * K14, 1.6); e = np.hypot(o.gx, o.gy - 1) / (7.4 * K14); paint(o, smooth(1.05, .93, e), (24, 19, 18)); paint(o, smooth(1.2, .6, np.hypot(o.gx + 4, o.gy + 4.6) / 3.8), (255, 250, 228), .95)
-def lid(name, line, puff, tone):
+@part('eye', -30, -30, 60, 60)
+def _(o): eyeball(o, 0, 0, 25 * K14, 24.5 * K14, 1.6); e = np.hypot(o.gx, o.gy - 1) / (9.6 * K14); paint(o, smooth(1.05, .93, e), (24, 19, 18)); paint(o, smooth(1.2, .6, np.hypot(o.gx + 5, o.gy + 5.6) / 4.8), (255, 250, 228), .95)
+def lid(name, bow, puff, tone):
     for s in (-1, 1):
         @part(name + 'LR'[s > 0], -54, -44, 108, 92)
         def _(o, s=s):
             f = (lambda d: d) if s > 0 else flip; sd = 3101 + len(name) * 7 + (s > 0)
             stone(o, f('M-46 -4 C-44 -28 -22 -36 0 -36 C22 -36 44 -28 46 -4 C46 18 24 34 0 34 C-24 34 -46 18 -46 -4 Z'), sd, tone, 13, 30, [], (lambda q: 9 * q.bump(0, puff[0] * K14, 44 * K14, puff[1] * K14)), wob=.4, fall=.35, planes=.35, edge=3.)
-            g = o.groove(Q(f(line)), 5.2, .3); paint(o, g, (24, 22, 23)); paint(o, np.clip(nd.shift(g, (3.2 * S, .6 * S), order=1) - g, 0, 1) * o.a, (226, 218, 194), .4)
+            g = line(o, Q(f(bow)), 5.6); paint(o, g, (24, 22, 23)); paint(o, np.clip(nd.shift(g, (3.2 * S, .6 * S), order=1) - g, 0, 1) * o.a, (226, 218, 194), .4)
             for q, w in ((('M-34 -20 Q0 -36 34 -20', 1.5),) if name != 'laugh' else (('M-30 24 Q0 12 30 24', 1.7), ('M42 6 L52 -2', 2.), ('M42 14 L54 14', 2.))): paint(o, o.groove(Q(f(q)), w * 1.2, .3) * smooth(.3, .8, o.a), (36, 33, 33), .75)
+for s in (-1, 1):
+    @part('half' + 'LR'[s > 0], -54, -44, 108, 60)
+    def _(o, s=s):  # (the upper lid, a third down over an open eye: he watches, and is at ease)
+        f = (lambda d: d) if s > 0 else flip; stone(o, f('M-46 -8 C-44 -28 -22 -36 0 -36 C22 -36 44 -28 46 -8 C26 -15 -26 -15 -46 -8 Z'), 3191 + s, 1.08, 9, 14, [], wob=.3, fall=.8, planes=.3, edge=3.); paint(o, o.groove(Q('M-45 -8.6 Q0 -17.4 45 -8.6'), 4., .15), (22, 20, 21)); paint(o, o.groove(Q('M-34 -23 Q0 -34 34 -23'), 1.8, .3) * smooth(.3, .8, o.a), (36, 33, 33), .75)
 lid('sleep', 'M-40 6 Q0 20 40 6', (-8, 22), 1.04); lid('glad', 'M-40 -2 Q0 30 40 -2', (-6, 24), 1.08); lid('laugh', 'M-40 14 Q0 -22 40 14', (18, 20), 1.1)
 def mouth(name, w, sag, up=0., thick=5.4):
     @part(name, -w / 2 - 16, -22, w + 32, 52)
     def _(o):
-        a = w / 2; d = f'M{-a} {-up} C{-a * .5} {sag * 1.25 - up * .3} {a * .5} {sag * 1.25 - up * .3} {a} {-up}'; g = o.groove(Q(d), thick * 1.3, .5); paint(o, np.clip(cv2.GaussianBlur(g, (0, 0), 3 * S) * 1.4, 0, 1), (20, 19, 22), .3); paint(o, g, (24, 22, 23)); paint(o, np.clip(nd.shift(g, (3.4 * S, .6 * S), order=1) - g, 0, 1), (226, 218, 194), .42)
+        a = w / 2; d = f'M{-a} {-up} C{-a * .5} {sag * 1.25 - up * .3} {a * .5} {sag * 1.25 - up * .3} {a} {-up}'; g = line(o, Q(d), thick * 1.45); paint(o, np.clip(cv2.GaussianBlur(g, (0, 0), 3 * S) * 1.4, 0, 1), (20, 19, 22), .3); paint(o, g, (24, 22, 23)); paint(o, np.clip(nd.shift(g, (3.4 * S, .6 * S), order=1) - g, 0, 1), (226, 218, 194), .42)
         for s in (-1, 1): paint(o, o.groove(Q(f'M{s * (a - 1)} {-up - 7} Q{s * (a + 6)} {-up} {s * (a + 1)} {-up + 6}'), 2.6, .2), (26, 24, 25), .85)
 mouth('straight', 96, 1.); mouth('smile1', 88, 9, 3); mouth('smile2', 128, 17, 6); mouth('smile3', 168, 27, 9)
 @part('open', -92, -24, 184, 92)
