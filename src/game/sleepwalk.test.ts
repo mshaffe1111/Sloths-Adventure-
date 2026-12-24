@@ -33,9 +33,10 @@ test('he stands in the way: they turn. He runs by: they do not', () => {
 });
 test('a bunch stays one: the first holds on at the top peg till the one that fell has caught up', () => {
   const r = new Sleepwalk(row({ boxes: [box(0, 200), box(300, 600), { x0: 300, x1: 600, y: -150, bottom: -130 }], ladders: [{ x: 400, y0: 0, y1: -150, dir: 1 }], dens: [{ x: 100, y: 0, dir: 1, n: 2 }], nest: { x: 560, y: -150 }, enough: 2 }));
-  r.take(0, hang); while (r.walkers[0].x < 200 + 100 * (BRIDGE.safe + 0.05)) r.step(DT, away); r.leave(); run(r, 9, away);
-  assert.equal(count(r, 'falls'), 1); assert.ok(r.walkers[0].nap); assert.equal(r.home, 0);
-  r.take(0, hang); run(r, 14, hang); assert.equal(r.home, 2);
+  r.take(0, hang); while (r.walkers[0].x < 200 + 100 * (BRIDGE.safe + 0.05)) r.step(DT, away); r.leave(); let held = 0;
+  // (the one that fell is taken up to it: not a step does the first go on without it)
+  for (let t = 0; t < 14 && r.walkers[1].how !== 'climbs'; t += DT) { r.step(DT, away); if (r.walkers[0].nap) held += DT; assert.equal(r.walkers[0].rung, 0); }
+  assert.equal(count(r, 'falls'), 1); assert.ok(held > 0.4); run(r, 8, away); assert.equal(r.home, 2);
 });
 test('all in bed: one more comes, by herself, and it is over when she is in bed too', () => {
   const r = new Sleepwalk(row({ last: { x: 100, y: 0, dir: 1, n: 1 } })); r.take(0, hang); run(r, 7, away);
@@ -73,7 +74,7 @@ test('two bunches from both sides meet on him, go back to their places and sleep
 });
 test('he stands beside one of the two rows, on either side: it answers, turns to the wall and comes second, and all seven get over him', () => {
   for (const x of [415, 560]) {
-    const r = new Sleepwalk({ boxes: [box(0, 270), box(386, 656), { x0: -20, x1: 0, y: -200, bottom: 40 }, { x0: 656, x1: 676, y: -200, bottom: 40 }], gaps: [{ x0: 270, x1: 386, y: 0 }], dens: [{ x: 206, y: 0, dir: 1, n: 3, waits: true }, { x: 450, y: 0, dir: -1, n: 4, waits: true }], meets: [0], nest: { x: 2000, y: 0 }, enough: 7,
+    const r = new Sleepwalk({ boxes: [box(0, 270), box(386, 656), { x0: 0, x1: 656, y: -400, bottom: -380 }, { x0: -20, x1: 0, y: -600, bottom: 40 }, { x0: 656, x1: 676, y: -600, bottom: 40 }], gaps: [{ x0: 270, x1: 386, y: 0 }], dens: [{ x: 206, y: 0, dir: 1, n: 3, waits: true }, { x: 450, y: 0, dir: -1, n: 4, waits: true }], meets: [0], nest: { x: 2000, y: 0 }, enough: 7,
       ladders: [{ x: 426, y0: 0, y1: -400, dir: 1, from: 1, over: true }, { x: 230, y0: 0, y1: -400, dir: -1, from: -1, over: true }] }), mid: Him = { x: 328, y: 6, vx: 0, vy: 90, grounded: false };
     r.met = 1; run(r, 0.4, away); run(r, 2, { x, y: 0, vx: 0, vy: 0, grounded: true }); assert.deepEqual(r.walkers.map((w) => w.dir), [1, 1, 1, 1, 1, 1, 1]);
     run(r, 0.5, { x: 440, y: 0, vx: -285, vy: 0, grounded: true }); assert.equal(r.walkers[4].dir, 1, 'he runs back through them and undoes nothing');

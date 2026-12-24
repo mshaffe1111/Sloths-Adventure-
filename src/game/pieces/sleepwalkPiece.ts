@@ -78,7 +78,7 @@ export class SleepwalkPiece implements StagePiece {
     return own.length === 2 ? SONG[Math.min(2, before)] : SONG[3 + Math.min(3, before)];
   }
   respawn(host: PieceHost) { this.fly = 0; this.lights = []; this.sung = -1; this.run = this.fresh(host.easy); this.dot = null; }
-  ends(): boolean { return this.run.done && this.run.walkers.every((w) => w.how !== 'home' || w.t > (this.row.last ? 2.6 : 0.6)) && (this.sung < 0 || this.sung > BEAT[BEAT.length - 1] + 0.8); }
+  ends(): boolean { return this.run.done && this.run.walkers.every((w) => w.how !== 'home' || w.t > (this.row.last ? 2.6 : 2.2)) && (this.sung < 0 || this.sung > BEAT[BEAT.length - 1] + 0.8); }
 
   drawHero(c: G, host: PieceHost): boolean {
     const h = this.run.hangs, P = this.run.piles.find((q) => !q.nose), p = host.player;
@@ -113,7 +113,7 @@ export class SleepwalkPiece implements StagePiece {
       if (r.eighth?.how === 'home') { this.bird(c, nest.x, nest.y - 56, 1, 0, false); if (r.eighth.t > 0.5) { c.font = 'bold 21px sans-serif'; c.textAlign = 'center'; const say = 'I was counting them.', wide = c.measureText(say).width; c.fillStyle = '#fffdf4'; c.fillRect(nest.x - wide / 2 - 12, nest.y - 128, wide + 24, 34); c.fillStyle = INK; c.fillText(say, nest.x, nest.y - 104); } }
       return;
     }
-    r.walkers.forEach((w, i) => { if (w.den < 0) { if (w.how !== 'home') this.bird(c, w.x, w.y, w.dir, w.way, true); } else if (w.how !== 'home' && !(w.how === 'lost' && w.edge < 0) && (w.how !== 'in' || w.slot !== undefined || (r.row.dens[w.den].waits && w.t >= 0))) this.little(c, w, i, host.t); });
+    r.walkers.forEach((w, i) => { if (w.den < 0) { if (w.how !== 'home') this.bird(c, w.x, w.y, w.dir, w.way, true, w.teeters ? w.edge : 0); } else if (w.how !== 'home' && !(w.how === 'lost' && w.edge < 0) && (w.how !== 'in' || w.slot !== undefined || (r.row.dens[w.den].waits && w.t >= 0))) this.little(c, w, i, host.t); });
     for (const l of r.row.ground?.leaves ?? []) for (let k = -2; k <= 2; k++) dot(c, l.x + k * 21, l.y - 66 + Math.abs(k) * 5, 17, k % 2 ? '#7f9a78' : '#6c8a68', 34);
     if (this.dot) this.count(c, this.dot, host.t);
     // (a row he has touched: "mm?")
@@ -150,23 +150,35 @@ export class SleepwalkPiece implements StagePiece {
     const r = this.run, p = host.player, q = r.want(p); if (!q || r.at(q, p)) return;
     if (r.idle > SIGN) {
       const a = Math.min(1, (r.idle - SIGN) * 3); c.save(); c.globalAlpha = a;
-      c.globalAlpha = a; if ((host.t * 0.5) % 1 < 0.7) { const x = q.who.x + 26, y = q.who.y - 58; c.fillStyle = '#fffdf4'; c.beginPath(); c.ellipse(x, y, 23, 13, 0, 0, 7); c.fill(); dot(c, x - 16, y + 15, 3.5, '#fffdf4'); c.fillStyle = INK; c.font = 'bold 15px sans-serif'; c.textAlign = 'center'; c.fillText('mm…', x, y + 4); } c.restore();
+      c.globalAlpha = a; if ((host.t * 0.5) % 1 < 0.7) { const x = q.who.x + 26, y = q.who.y - 58; c.fillStyle = '#fffdf4'; c.beginPath(); c.ellipse(x, y, q.who.den < 0 ? 38 : 23, 13, 0, 0, 7); c.fill(); dot(c, x - 16, y + 15, 3.5, '#fffdf4'); c.fillStyle = INK; c.font = 'bold 15px sans-serif'; c.textAlign = 'center'; c.fillText(q.who.den < 0 ? '…eight…' : 'mm…', x, y + 4); } c.restore();
     }
-    const h = r.hangs; if (!h || h.t < 0.35 || r.over().length || r.walkers.some((w) => w.how === 'walks' && w.den >= 0 && w.across < w.rung && Math.abs(w.y - r.row.gaps[h.gap].y) < 20)) return;
-    const g = r.row.gaps[h.gap], mid = (g.x0 + g.x1) / 2, way = q.y < g.y - 60 ? 'up' : q.y > g.y + 60 ? 'down' : 'side'; if (this.done[way]) return;
+    const h = r.hangs;
+    // (he stands about, and has been told a good while: the thumb alone, the way to go. Needed below: to the nearer open end of the floor he stands on)
+    if (!h && p.grounded && r.idle > SIGN + 1.5) {
+      const on = r.row.boxes.filter((b) => Math.abs(b.y - p.y) < 6 && p.x >= b.x0 - 4 && p.x <= b.x1 + 4)[0], shut = (x: number) => r.row.boxes.some((b) => x > b.x0 && x < b.x1 && b.y < p.y - 30 && b.bottom > p.y - 60);
+      const ways = on ? [-1, 1].filter((d) => !shut((d < 0 ? on.x0 : on.x1) + d * 6)).sort((a, b) => Math.abs((a < 0 ? on.x0 : on.x1) - p.x) - Math.abs((b < 0 ? on.x0 : on.x1) - p.x)) : [];
+      const sx = q.y > p.y + 60 ? ways[0] ?? 0 : q.y < p.y - 60 ? 0 : Math.sign(q.x - p.x), sy = q.y < p.y - 60 ? -1 : 0; if (sx || sy) this.thumb(c, p.x, p.y + 62, sx, sy, (host.t * 0.8) % 1); return;
+    }
+    if (!h || h.t < 0.35 || r.over().length || r.walkers.some((w) => w.how === 'walks' && w.den >= 0 && w.across < w.rung && Math.abs(w.y - r.row.gaps[h.gap].y) < 20)) return;
+    const g = r.row.gaps[h.gap], mid = (g.x0 + g.x1) / 2, col = r.row.gaps.some((z) => z !== g && z.y === g.y && Math.abs((z.x0 + z.x1) / 2 - q.x) < 20), way = q.y < g.y - 60 ? 'up' : q.y > g.y + 60 && !(Math.abs(q.x - mid) > 60 && col) ? 'down' : 'side'; if (this.done[way] && r.idle < SIGN + 1.5) return; // (down in the other row of gaps: first over to that one)
     const x = (z: Gap) => (z.x0 + z.x1) / 2, to = r.row.gaps.filter((z) => z !== g && (way === 'side' ? z.y === g.y : way === 'up' ? g.y - z.y > 60 && g.y - z.y < 200 : z.y - g.y > 60 && z.y - g.y < 200 && Math.abs(x(z) - mid) < 20)).sort((m, n) => Math.abs(x(m) - q.x) - Math.abs(x(n) - q.x))[0] as Gap | undefined, X = to ? x(to) : mid, Y = to?.y ?? 0;
-    const u = (host.t * 0.8) % 1, go = Math.min(1, u / 0.45), e = 1 - (1 - go) ** 2, sx = way === 'down' ? 0 : to ? Math.sign(Math.round((X - mid) / 60)) : way === 'side' ? Math.sign(q.x - mid) : 0, sy = way === 'up' ? -1 : way === 'down' ? 1 : 0, n = Math.hypot(sx, sy) || 1;
+    const u = (host.t * 0.8) % 1, sx = way === 'down' ? 0 : to ? Math.sign(Math.round((X - mid) / 60)) : way === 'side' ? Math.sign(q.x - mid) : 0, sy = way === 'up' ? -1 : way === 'down' ? 1 : 0;
     c.save(); c.lineCap = 'round'; c.globalAlpha = 0.38 * Math.min(1, u * 5) * Math.min(1, (1 - u) * 4); // (a floor with no gap that way: the thumb alone)
     if (to) { c.strokeStyle = DARK; c.lineWidth = 11; c.beginPath(); c.moveTo(to.x0 - 4, Y); c.lineTo(to.x0 + 24, Y + 18); c.moveTo(to.x1 + 4, Y); c.lineTo(to.x1 - 24, Y + 18); c.stroke(); c.strokeStyle = FUR; c.lineWidth = 30; c.beginPath(); c.moveTo(to.x0 + 26, Y + 20); c.quadraticCurveTo(X, Y + 32, to.x1 - 26, Y + 20); c.stroke(); dot(c, to.x1 - 24, Y + 24, 19, FUR); dot(c, to.x1 - 25, Y + 25, 14, PALE); }
-    const tx = mid + (sx / n) * 62 * e, ty = g.y + 62 + (sy / n) * 62 * e, fade = Math.min(1, (1 - u) * 3); c.globalAlpha = 0.5 * fade; c.strokeStyle = '#fff'; c.lineWidth = 16; c.beginPath(); c.moveTo(mid, g.y + 62); c.lineTo(tx, ty); c.stroke(); c.globalAlpha = fade; dot(c, tx, ty, 16, '#fff'); c.strokeStyle = INK; c.lineWidth = 3; c.beginPath(); c.arc(tx, ty, 16, 0, 7); c.stroke(); c.restore();
+    c.restore(); this.thumb(c, mid, g.y + 62, sx, sy, u);
+  }
+  /** a thumb that slides `sx`, `sy`; u: 0..1 through it */
+  private thumb(c: G, x: number, y: number, sx: number, sy: number, u: number) {
+    const e = 1 - (1 - Math.min(1, u / 0.45)) ** 2, n = Math.hypot(sx, sy) || 1, tx = x + (sx / n) * 62 * e, ty = y + (sy / n) * 62 * e, fade = Math.min(1, (1 - u) * 3); c.save(); c.lineCap = 'round'; c.globalAlpha = 0.5 * fade; c.strokeStyle = '#fff'; c.lineWidth = 16; c.beginPath(); c.moveTo(x, y); c.lineTo(tx, ty); c.stroke();
+    c.globalAlpha = fade; dot(c, tx, ty, 16, '#fff'); c.strokeStyle = INK; c.lineWidth = 3; c.beginPath(); c.arc(tx, ty, 16, 0, 7); c.stroke(); c.restore();
   }
   private head(c: G, x: number, y: number, i: number, dir: number) {
     dot(c, x, y, 10.5, TINT[i % TINT.length]); c.strokeStyle = INK; c.lineWidth = 1.6;
     for (const k of [-4, 4]) { c.beginPath(); c.arc(x + k + dir * 2, y, 2.6, 0.2, Math.PI - 0.2); c.stroke(); }
   }
   /** Dot, on foot, her eyes shut */
-  private bird(c: G, x: number, y: number, dir: number, way: number, legs: boolean) {
-    const s = Math.sin(way / 5); c.save(); c.lineCap = 'round'; if (legs) { c.strokeStyle = '#5c5c66'; c.lineWidth = 2.6; for (const k of [1, -1]) { c.beginPath(); c.moveTo(x + k * 3, y - 9); c.lineTo(x + k * 3 + s * k * 5, y); c.stroke(); } }
+  private bird(c: G, x: number, y: number, dir: number, way: number, legs: boolean, hop = 0) {
+    const s = Math.sin(way / 5); c.save(); if (hop) c.translate(0, -Math.abs(Math.sin(hop * 5)) * 7); c.lineCap = 'round'; if (legs) { c.strokeStyle = '#5c5c66'; c.lineWidth = 2.6; for (const k of [1, -1]) { c.beginPath(); c.moveTo(x + k * 3, y - 9); c.lineTo(x + k * 3 + s * k * 5, y); c.stroke(); } }
     const b = y - Math.abs(s) * 2; dot(c, x - dir * 3, b - 15, 11, '#2f9e6b', 9); dot(c, x + dir * 6, b - 25, 8.5, '#38b87c'); dot(c, x + dir * 1, b - 13, 6, '#f4efe0', 5);
     c.strokeStyle = INK; c.lineWidth = 2.4; c.beginPath(); c.moveTo(x + dir * 14, b - 25); c.lineTo(x + dir * 28, b - 23); c.stroke(); c.lineWidth = 1.7; c.beginPath(); c.arc(x + dir * 8, b - 27, 2.8, 0.2, Math.PI - 0.2); c.stroke();
     c.strokeStyle = '#1f7a50'; c.lineWidth = 5; c.beginPath(); c.moveTo(x - dir * 12, b - 15); c.lineTo(x - dir * 22, b - 10); c.stroke(); c.restore();

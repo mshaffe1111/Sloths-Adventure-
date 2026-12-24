@@ -37,7 +37,7 @@ function groundLayout(): DirectLayout {
 /** the meeting alone: one gap, three from the left and four from the right. Walls on both sides, so nobody falls for being turned round. Each bunch's pegs stand just beyond the gap, for who has come over him */
 function meetLayout(): DirectLayout {
   const X = 400, L = 230, G = 116, W = 2 * L + G, width = W + 2 * X, height = 1700, y0 = 1200, y1 = y0 - 150, a = X + L, b = a + G, WALL = 24, mid = a + G / 2;
-  const floors: Floor[] = [stone(X, a, y0, 24), stone(b, X + W, y0, 24), stone(X, X + W, y1, 24), stone(X - WALL, X, y1 - 200, 374), stone(X + W, X + W + WALL, y1 - 200, 374), stone(0, width, y0 + 200)];
+  const floors: Floor[] = [stone(X, a, y0, 24), stone(b, X + W, y0, 24), /* (at both its ends a way down along the wall, whoever still sleeps below) */ stone(X + 62, X + W - 62, y1, 24), stone(X - WALL, X, y1 - 200, 374), stone(X + W, X + W + WALL, y1 - 200, 374), stone(0, width, y0 + 200)];
   const sleepwalk: SleepRow = { boxes: boxes(floors, height), gaps: [{ x0: a, x1: b, y: y0 }], tree: { x0: X - WALL, x1: X + W + WALL }, meets: [y0],
     dens: [{ x: a - 64, y: y0, dir: 1, n: 3, waits: true }, { x: b + 64, y: y0, dir: -1, n: 4, waits: true }],
     ladders: [{ x: b + 40, y0, y1, dir: -1, from: 1, over: true }, { x: a - 40, y0, y1, dir: 1, from: -1, over: true }], nest: { x: mid, y: y1 }, enough: 7 };

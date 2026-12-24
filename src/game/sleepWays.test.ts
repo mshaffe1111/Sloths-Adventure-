@@ -1,0 +1,53 @@
+/** 8-7's gray toy as it is laid (direct/sleepwalkHarness.ts; ENG-W6HERD), on the rule alone. A way back: from every floor he may stand on there is a way down to every gap below, for whoever still sleeps there (W8-PITCH-2 was locked out
+ *  upstairs in the meeting). Nobody walks off a bough's end while he hangs elsewhere. And Dot, the eighth, comes to him from either last gap, and is never left standing without a sign */
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { sleepLayout, TREE, type SleepWay } from './direct/sleepwalkHarness.ts';
+import { Sleepwalk, type Box, type Him, type SleepRow } from './sleepwalk.ts';
+
+const DT = 1 / 30, BODY = 44, rowOf = (way: SleepWay): SleepRow => sleepLayout(way).sleepwalk!;
+/** the gaps he can get to from this floor, going only along and down */
+function below(row: SleepRow, from: Box): Set<number> {
+  const seen = new Set<Box>(), gaps = new Set<number>(), todo = [from], wall = (x: number, y: number) => row.boxes.some((b) => x > b.x0 && x < b.x1 && b.y < y - 30 && b.bottom > y - 60);
+  const fall = (x: number, y: number) => { const g = row.gaps.map((q, i) => ({ q, i })).filter(({ q }) => q.y > y + 10 && x > q.x0 && x < q.x1).sort((p, q) => p.q.y - q.q.y)[0]?.i ?? -1, b = row.boxes.filter((q) => q.y > y + 10 && x >= q.x0 && x <= q.x1).sort((p, q) => p.y - q.y)[0]; if (g >= 0 && (!b || row.gaps[g].y <= b.y)) at(g); else if (b) todo.push(b); };
+  const at = (g: number) => { if (gaps.has(g)) return; gaps.add(g); const G = row.gaps[g]; for (const b of row.boxes) if (b.y === G.y && (b.x1 === G.x0 || b.x0 === G.x1)) todo.push(b); fall((G.x0 + G.x1) / 2, G.y); };
+  while (todo.length) {
+    const b = todo.pop()!; if (seen.has(b)) continue; seen.add(b);
+    for (const d of [-1, 1]) {
+      const e = d < 0 ? b.x0 : b.x1, g = row.gaps.findIndex((q) => q.y === b.y && (d < 0 ? q.x1 : q.x0) === e); if (g >= 0) { at(g); continue; }
+      if (wall(e + d * 4, b.y) || wall(e + d * BODY, b.y) || row.boxes.some((q) => q !== b && q.y === b.y && q.x0 < Math.max(e, e + d * BODY) && q.x1 > Math.min(e, e + d * BODY))) continue; fall(e + d * (BODY / 2), b.y);
+    }
+  }
+  return gaps;
+}
+for (const way of ['tree', 'meet', 'bridge', 'ground'] as const) test(`${way}: from every floor there is a way down to every gap below it`, () => {
+  const row = rowOf(way), tops = row.boxes.filter((b) => b.x1 - b.x0 > 40 && !row.boxes.some((q) => q !== b && q.x0 <= b.x0 && q.x1 >= b.x1 && q.y < b.y && q.bottom > b.y));
+  for (const b of tops) { const can = below(row, b); row.gaps.forEach((g, i) => { if (g.y > b.y + 10) assert.ok(can.has(i), `${way}: from the floor at ${b.x0}..${b.x1}, ${b.y} down to the gap at ${g.x0}, ${g.y}`); }); }
+});
+test('the check is not blind: the upper floor of the meeting from wall to wall, and there is no way down', () => {
+  const row = rowOf('meet'), up = row.boxes.find((b) => b.y === row.nest.y)!, W = row.tree!, shut: Box = { ...up, x0: W.x0 + 24, x1: W.x1 - 24 };
+  assert.equal(below({ ...row, boxes: row.boxes.map((b) => (b === up ? shut : b)) }, shut).size, 0); assert.equal(below(row, up).size, 1);
+});
+/** the tree with everybody on their way up to floor k: the three to the left, the four to the right */
+function onto(k: number): Sleepwalk {
+  const r = new Sleepwalk(rowOf('tree')), y = TREE.foot - TREE.storey * k; r.crossed.fill(3);
+  r.walkers.forEach((w, i) => { const three = i < 3, ls = r.row.ladders!, l = ls.findIndex((q) => q.y1 === y && (q.dir === 0 || q.dir === (three ? (k === 3 ? -1 : 1) : k === 3 ? 1 : -1))); Object.assign(w, { how: 'climbs', ladder: l, x: ls[l].x1 ?? ls[l].x, y: y + 60 + 21 * (three ? i : i - 3), rung: k - 1, across: k - 1, side: three ? 1 : -1, dir: three ? 1 : -1 }); });
+  return r;
+}
+for (const k of TREE.walls) test(`floor ${k + 1}: he hangs in the only gap there: the other bunch sleeps on, however long, and walks off no bough`, () => {
+  const r = onto(k), y = TREE.foot - TREE.storey * k, gap = r.row.gaps.findIndex((g) => g.y === y), g = r.row.gaps[gap], hang: Him = { x: (g.x0 + g.x1) / 2, y: y + 6, vx: 0, vy: 90, grounded: false }, end = r.row.ends!.find((e) => e.y === y)!;
+  // (he lands on that floor beside them first, as W8-PITCH-2 did, and only then goes to the gap)
+  for (let t = 0; t < 0.3; t += DT) r.step(DT, { x: 665, y, vx: 0, vy: 0, grounded: true });
+  r.take(gap, hang); for (let t = 0; t < 45; t += DT) r.step(DT, hang);
+  assert.equal(r.log.filter((e) => e.what === 'falls').length, 0); const wait = r.walkers.filter((w) => w.nap || w.how === 'climbs'); assert.ok(wait.length >= 3); assert.ok(r.want(hang)!.waits, 'and he is told'); assert.ok(r.idle > 4);
+  // (he goes and stands at the bough's end: now they come, and he turns them)
+  r.leave(); for (let t = 0; t < 8; t += DT) r.step(DT, { x: end.x - 34 * end.dir, y, vx: 0, vy: 0, grounded: true }); assert.ok(r.log.some((e) => e.what === 'bump')); assert.equal(r.log.filter((e) => e.what === 'falls').length, 0);
+});
+for (const [side, last] of [['left', 0], ['right', 1], ['neither', 2]] as const) test(`the end, his last gap ${side}: Dot gets to bed`, () => {
+  const r = new Sleepwalk(rowOf('tree')), gs = r.row.gaps.map((g, i) => ({ g, i })).filter(({ g }) => g.y === r.row.nest.y).sort((a, b) => a.g.x0 - b.g.x0), hang = (i: number): Him => ({ x: (r.row.gaps[i].x0 + r.row.gaps[i].x1) / 2, y: r.row.nest.y + 6, vx: 0, vy: 90, grounded: false });
+  r.walkers.forEach((w) => Object.assign(w, { how: 'home', t: 2 })); const him: Him = last < 2 ? hang(gs[last].i) : { x: r.row.nest.x, y: r.row.nest.y, vx: 0, vy: 0, grounded: true }; if (last < 2) r.take(gs[last].i, him);
+  for (let t = 0; t < 6; t += DT) r.step(DT, him);
+  if (last < 2) { assert.ok(r.done, 'he only had to stay where he was'); return; }
+  assert.ok(!r.done); assert.equal(r.log.filter((e) => e.what === 'falls').length, 0, 'she never steps out'); const q = r.want(him)!; assert.equal(q.gap, gs[0].i); assert.ok(q.waits); assert.ok(r.idle > 1.5, 'and he is told');
+  const go = hang(q.gap); r.take(q.gap, go); for (let t = 0; t < 4; t += DT) r.step(DT, go); assert.ok(r.done);
+});
