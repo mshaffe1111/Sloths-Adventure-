@@ -333,8 +333,8 @@ export class DigGame {
   }
   /** WHERE HE MAY BEGIN: the two squares down from the one beside him, while nothing is dug yet (what lies under him is the hall's sill, hard rock) */
   get scratched(): readonly Square[] {
-    // (he does not get it: the earth under the nearest stone is scratched open too, dig here)
-    if (this.beasts.some((b) => b.tired && b.state !== 'gone')) {
+    // (caught once, by a cat or a stone, he is shown how the two go together: the earth under the nearest stone is scratched open too, dig here. The first time, not the third: the lead, 12-24)
+    if (this.rubs && this.end === 'beasts' && this.beasts.some((b) => b.state !== 'gone')) {
       const s = this.stones.filter((q) => q.state === 'still' && this.inside(q.x, q.y + 1) && !this.dug[this.at(q.x, q.y + 1)] && !this.rock[this.at(q.x, q.y + 1)]).sort((a, b) => Math.hypot(a.x - this.him.x, a.y - this.him.y) - Math.hypot(b.x - this.him.x, b.y - this.him.y))[0];
       return s && !this.holding ? [{ x: s.x, y: s.y + 1 }] : [];
     }

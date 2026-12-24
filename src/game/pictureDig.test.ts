@@ -589,6 +589,16 @@ test('the thumb: down and up at once is a tap, a flick and a held thumb are not,
   t.down(1, 100, 100, 3000); t.reset(); t.up(1, 3050); assert.equal(t.readTap(), false);
 });
 
+test('caught once, by a cat or by a stone, he is shown the two together at once: the earth under the nearest stone is scratched open, dig here; not while he holds one up, never in a picture that wants nobody gone (READ-1; the lead, 12-24)', () => {
+  const g = new DigGame(DIG_SHORT, 1); for (let i = 0; i < 12; i++) g.step(1 / 30, 'right'); for (let i = 0; i < 30; i++) g.step(1 / 30, 'down');
+  assert.deepEqual([g.rubs, g.scratched], [0, []], 'nothing before he is caught');
+  g.him.safe = 0; Object.assign(g.beasts[0], { x: g.him.x, y: g.him.y, way: null, state: 'walk' }); g.step(1 / 30, null);
+  assert.equal(g.rubs, 1); assert.equal(g.beasts.some((b) => b.tired), false, 'and nobody is the slower for it yet: that is the third time');
+  const [m, ...rest] = g.scratched; assert.ok(m && !rest.length); assert.ok(g.stones.some((q) => q.state === 'still' && q.x === m.x && q.y === m.y - 1), 'right under a stone');
+  for (const b of g.beasts) b.state = 'gone'; assert.deepEqual(g.scratched, [], 'nobody left to send home');
+  const h = new DigGame(DIG_SECOND, 1); for (let i = 0; i < 12; i++) h.step(1 / 30, 'right'); for (let i = 0; i < 30; i++) h.step(1 / 30, 'down'); h.rubs = 1; assert.deepEqual(h.scratched, []);
+});
+
 test('what it shows without a word: where he may begin, till he has dug; what the face waits for, a mark for each, out when that one is gone; pushed too early it frowns, and never opens an eye', () => {
   const g = new DigGame(DIG_SHORT, 1);
   assert.deepEqual(g.scratched, [{ x: 1, y: 1 }, { x: 1, y: 2 }], 'beside him and down');

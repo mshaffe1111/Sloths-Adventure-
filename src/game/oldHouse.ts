@@ -44,10 +44,10 @@ function lay(r: House): HTMLCanvasElement {
   g.globalCompositeOperation = 'source-over'; const L = LEG, legs = [...r.legs].sort((a, b) => a - b).map((x) => x - r.x0), tall = r.foot - r.y1;
   if (h > 0) {
     g.save(); g.beginPath();
-    legs.forEach((x, i) => { for (const d of [-1, 1] as const) { const to = legs[i + d], near = to !== undefined && Math.abs(to - x) <= L.span, a = near ? Math.abs(to - x) / 2 : L.bracket, high = Math.min(L.arch, tall * 0.4); g.moveTo(x, h - 1); g.lineTo(x, h + high); g.quadraticCurveTo(x + d * a * 0.3, h + 5, x + d * a, h + (near ? 5 : 0)); g.lineTo(x + d * a, h - 1); g.closePath(); } });
+    legs.forEach((x, i) => { for (const d of [-1, 1] as const) { const to = legs[i + d], near = to !== undefined && Math.abs(to - x) <= L.span, a = near ? Math.abs(to - x) / 2 : Math.max(0, Math.min(L.bracket, (d < 0 ? x : w - x) + L.w)), high = Math.min(L.arch, tall * 0.4); g.moveTo(x, h - 1); g.lineTo(x, h + high); g.quadraticCurveTo(x + d * a * 0.3, h + 5, x + d * a, h + (near ? 5 : 0)); g.lineTo(x + d * a, h - 1); g.closePath(); } });
     g.clip(); set(wallStones(w + 2 * M, L.arch, seed + 5), -M, h); g.restore();
     // (the arches' own edge)
-    g.strokeStyle = '#211d1b'; g.lineWidth = 3; legs.forEach((x, i) => { for (const d of [-1, 1] as const) { const to = legs[i + d], near = to !== undefined && Math.abs(to - x) <= L.span, a = near ? Math.abs(to - x) / 2 : L.bracket; g.beginPath(); g.moveTo(x, h + Math.min(L.arch, tall * 0.4)); g.quadraticCurveTo(x + d * a * 0.3, h + 5, x + d * a, h + (near ? 5 : 0)); g.stroke(); } });
+    g.strokeStyle = '#211d1b'; g.lineWidth = 3; legs.forEach((x, i) => { for (const d of [-1, 1] as const) { const to = legs[i + d], near = to !== undefined && Math.abs(to - x) <= L.span, a = near ? Math.abs(to - x) / 2 : Math.max(0, Math.min(L.bracket, (d < 0 ? x : w - x) + L.w)); g.beginPath(); g.moveTo(x, h + Math.min(L.arch, tall * 0.4)); g.quadraticCurveTo(x + d * a * 0.3, h + 5, x + d * a, h + (near ? 5 : 0)); g.stroke(); } });
   }
   legs.forEach((x, i) => { const y = Math.max(0, h); set(wallStones(L.w, tall, seed + 11 + i), x - L.w / 2, y); for (const at of r.deep ? [y] : [y, y + tall - L.head]) set([{ x: 0, y: 0, w: L.w + 2 * L.out, h: L.head, n: 'b36a' }], x - L.w / 2 - L.out, at); });
   // (the hour, and the air between him and it; a column that goes down into a pit is lost in its dark)
