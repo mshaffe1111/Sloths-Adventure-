@@ -122,7 +122,9 @@ export class RollerPiece implements StagePiece {
       if (held && r.loose && push && !r.gone && p.grounded) Object.assign(this.nose, { t: 0, d: r.dir, x: p.x, y: p.y });
       if (caught && (was === 'roll' || was === 'think')) { q.wait = play!.off < Infinity && Math.abs(p.vx) < 30 ? q.wait + dt : 0; if (ev === 'caught') this.waits.push(q.wait); } else q.wait = 0;
       // (home, and he stands in its bed: it eases him out by the side he is nearer, it never waits on him)
-      if (r.phase === 'home' && !clear && r.x === r.home.x) { const mid = r.x + s.size / 2, d = p.x < mid ? -1 : 1, to = mid + d * (s.size / 2 + HALF + 3); p.x += Math.sign(to - p.x) * Math.min(Math.abs(to - p.x), 260 * dt); }
+      // (it hops over him and on: he makes room behind it while it is in the air, whatever his thumb does)
+      if (r.phase === 'home' && r.on) { if (!clear && p.y < r.home.floor + 60) { const to = r.home.x + s.size / 2 - r.dir * (s.size / 2 + HALF + 3); p.x += Math.sign(to - p.x) * Math.min(Math.abs(to - p.x), 600 * dt); p.vx = 0; } }
+      else if (r.phase === 'home' && !clear && r.x === r.home.x) { const mid = r.x + s.size / 2, d = p.x < mid ? -1 : 1, to = mid + d * (s.size / 2 + HALF + 3); p.x += Math.sign(to - p.x) * Math.min(Math.abs(to - p.x), 260 * dt); }
       if (push && r.phase === 'think') this.lean.still += dt;
       else if (push && (r.phase === 'roll' || r.phase === 'fall')) this.lean.rolling += dt;
       // (shoved and left, it rocks by itself and pushes nobody)
@@ -174,6 +176,7 @@ export class RollerPiece implements StagePiece {
       this.log.push({ t: host.t, id: s.id, what: ev, ...(ev === 'let' || ev === 'go' ? { s: ev === 'go' ? r.breath : t } : {}) });
       if (ev === 'lean') sound.playStoneHears();
       else if (ev === 'go' || ev === 'in') sound.playRock();
+      else if (ev === 'over') sound.playBounce();
       else if (ev === 'land') sound.playLand(0.5);
       else if (ev === 'caught' || ev === 'turn') sound.playLand(0.2);
     }
