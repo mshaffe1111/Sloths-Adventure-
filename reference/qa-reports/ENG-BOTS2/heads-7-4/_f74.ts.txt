@@ -1,0 +1,11 @@
+// 7-4 floor by floor: _f74.ts <setting> <says from> <says to> <plays> [bars 0..1] [far] [waits] ; the ride only, one who knows it: no word is wrong, he comes that late
+import { ride74, WAYS, open74, hand74, headOf } from './_h74.ts';
+const [set, a, b, N, bars = '1', over = 'same', label = ''] = process.argv.slice(2), W = WAYS.sure as any; W.says = [+a, +b]; W.over = over === 'same' ? [+a, +b] : over.split(',').map(Number); W.bars = +bars; W.waits = 1; W.far = 1;
+const F: Record<string, number[]> = {}, KIND = ['bump', 'missed', 'bar', 'yawn', 'sleeps']; let out = 0, secs = 0, hearts = 0; const T: number[] = [];
+for (let s = 1; s <= +N; s++) {
+  const r = open74(set as 'normal'), k = headOf(r), h = hand74(r, set as 'normal', 'sure', s), e = r.e as any; let n = 0, seen = 0;
+  for (; n < 420 * 30 && !e.exitOn; n++) { r.frame(h.pad()); for (; seen < k.log.length; seen++) { const q = k.log[seen] as any; if (KIND.includes(q.what)) { const f = (q.k ?? k.ball.k); (F[q.what] ??= Array(19).fill(0))[f]++; } } }
+  if (e.exitOn) out++; T.push(n / 30); hearts += e.statHeartsLost;
+}
+T.sort((x, y) => x - y);
+console.log(`${label || `${set} ${a}-${b}`}: out ${out}/${N}, ${T[T.length >> 1].toFixed(0)} s, hearts ${(hearts / +N).toFixed(2)} | ` + KIND.map((w) => `${w} ${(F[w] ?? []).map((v, i) => (v ? `f${i + 1}:${(v / +N).toFixed(1)}` : '')).filter(Boolean).join(' ') || '0'}`).join(' | '));

@@ -1,0 +1,18 @@
+import { WAYS, open74, hand74, headOf } from './_h74.ts'; import { MARKS_74 } from '../../src/game/direct/level74.ts';
+const mode = process.argv[2]; const base = JSON.parse(JSON.stringify(WAYS)); const W = WAYS.sure as any;
+if (mode === 'stuck') {
+  for (const who of ['sure', 'late', 'child', 'forgets', 'never'] as const) for (const seed of [1, 2, 3, 4]) {
+    Object.assign(W, base.sure, { says: [2, 2], over: [2, 2], waits: 1, far: 1 }); const r = open74('normal'), k = headOf(r), e = r.e as any, all = MARKS_74.normal.all; let h = hand74(r, 'normal', 'sure', 1), n = 0;
+    for (; n < 420 * 30; n++) { r.frame(h.pad()); if (k.pair.balls.every((b: any) => b.k === 17) && k.log.filter((q: any) => q.what === 'meet' && q.k === 17).length >= 4) break; }
+    const at = k.pair.balls.map((b: any) => `h${b.n + 1} x${Math.round(b.x - all[17].x)}${b.asleep ? ' asleep' : ''}`).join(', '), t0 = n; Object.assign(W, base.sure); h = hand74(r, 'normal', who, seed); let m = 0;
+    for (; m < 240 * 30 && !e.exitOn; m++) r.frame(h.pad());
+    console.log(`stuck from ${(t0 / 30).toFixed(0)} s (${at}); then the ${who} hand ${seed}: ${e.exitOn ? 'OUT after ' + (m / 30).toFixed(0) + ' s' : 'NOT OUT in 240 s, ' + k.pair.balls.map((b: any) => `h${b.n + 1} f${b.k + 1} x${Math.round(b.x - all[Math.min(17, b.k)].x)}`).join(', ')}, yawns ${k.log.filter((q: any) => q.what === 'yawn').length}`);
+  }
+} else {
+  // floor 14: he leans right on the landing, from when the face has opened till he is down on 14
+  for (const lean of ['no', 'R from the hole on', 'R as he falls', 'R 0.1 s after he is down', 'R 0.3 s after', 'R 0.5 s after']) { Object.assign(W, base.sure, { says: [0.3, 0.3], over: [0.3, 0.3] }); const r = open74('normal'), k = headOf(r), all = MARKS_74.normal.all, h = hand74(r, 'normal', 'sure', 1); let opened = 0, down = -1, res = '?';
+    for (let n = 0; n < 200 * 30; n++) { let pad: any = h.pad(); const me = k.ball as any; if (!opened && k.log.some((q: any) => q.what === 'opens')) opened = n; if (opened && down < 0 && me.k === 13 && !me.air) down = n;
+      if (opened && me.k <= 13 && lean !== 'no') { const go = lean === 'R from the hole on' ? true : lean === 'R as he falls' ? me.air || down >= 0 : down >= 0 && n - down >= Number(lean.split(' ')[1]) * 30; pad = go ? { right: true } : down >= 0 ? {} : pad; }
+      r.frame(pad); if (opened && k.log.some((q: any) => q.k === 13 && q.what === 'bump')) { res = 'WRONG END'; break; } if (me.k > 13) { res = 'no wrong end'; break; } }
+    console.log(`floor 14, rides head ${k.ball.n + 1}, lean ${lean}: ${res}`); }
+}
