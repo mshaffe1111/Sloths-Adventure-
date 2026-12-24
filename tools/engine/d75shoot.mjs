@@ -45,9 +45,9 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([id
     };
     return MARKS_75[set].exit.x;
   }, setting);
-  const marks = await page.evaluate(() => { const M = window.__marks; return { holes: M.holes, doors: M.doors.map((d) => d.door), beats: M.beats.map((b) => b.x0), sill: M.sill }; });
+  const marks = await page.evaluate(() => { const M = window.__marks; return { holes: M.holes, doors: M.doors.map((d) => d.door), beats: M.beats.map((b) => b.x0), pits: M.pits.map((q) => q.x0), sill: M.sill }; });
   const H = marks.holes, B = marks.beats, Hn = H.length;
-  const want = [['1-line', 500], ['1-letters', 2080], ['2-present', 'gift'], ['3-cracks', B[2] + 420], ['4-look-there', B[3] + 380], ['5-pair', B[4] + 130], ['5-moss', 'moss'], ['6-tile', B[5] + 330], ['6-hole', H[0][0] + 330], ['6-out', H[0][1] + 130], ['6-door', marks.doors[0] - 60], ['7-three', B[6] + 200], ['7-hole', H[1][0] + 400], ['7-island', H[1][1] + 90],
+  const want = [['1-line', 500], ['1-letters', 2080], ['2-present', 'gift'], ['3-cracks', B[2] + 420], ['3-sand', marks.pits[0] + 150], ['4-look-there', B[3] + 380], ['4-sand', marks.pits[1] + 190], ['5-pair', B[4] + 130], ['5-moss', 'moss'], ['6-tile', B[5] + 330], ['6-hole', H[0][0] + 330], ['6-out', H[0][1] + 130], ['6-door', marks.doors[0] - 60], ['7-three', B[6] + 200], ['7-hole', H[1][0] + 400], ['7-island', H[1][1] + 90],
     ['7-door', marks.doors[1] - 60], ['8-five', B[7] + 300], ['8-hole', H[3][0] + 480], ['8-island', H[3][1] + 220], ['9-hole', H[Hn - 2][0] + 640], ['9-island', H[Hn - 2][1] + 100], ['9-one-by-one', H[Hn - 2][1] + 215], ['9-hole-two', H[Hn - 1][0] + 640], ['9-door', marks.doors[2] - 60], ['10-sill', marks.sill - 30], ['10-goodbye', 'bye'], ['10-end', far - 60]].filter((q) => !process.env.WHAT || process.env.WHAT.split(',').some((z) => q[0].startsWith(z)));
   let t = 0, still = 0, most = 0, was = 0; const film = !!process.env.CLIP; let k = 0;
   for (let n = 0; t < 400 && (n < want.length || film); t += 2 / 30) {

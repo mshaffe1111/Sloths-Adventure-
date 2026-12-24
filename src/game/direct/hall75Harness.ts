@@ -69,7 +69,7 @@ function lay75(s: Setting) {
   beat('2 the first sleeper'); go(30); flag(); go(200); man(3); go(100);
   beat('3 the first cracks'); go(160); tile(); go(60); block(); x += 60; tile(); go(120); tile(); go(60); block(); x += 60; tile(); go(130); pit([1]); go(130); flag(); go(100);
   beat('4 they all look there'); say(x - 70, LINES_75.temple, { story: 'Petal' as Say['story'] /* (the narrator, as in wayside.ts; speaker.ts SayWho does not know it yet) */ });
-  go(200); man(3); go(350); block(); go(400); man(2); go(400); pit([1, 2]); go(160); flag(); go(240); man(3); go(150);
+  go(200); man(3); go(350); block(); go(400); man(2); go(200); block(); go(220); man(3); go(280); flag(); go(180); pit([1, 2]); go(150);
   beat('5 who is awake'); go(20); flag(); go(180); man(2); go(175); man(0, { flower: true, id: 'first' }); say(x - 60, LINES_75.moss, { on: 'sentry:awake:first' }); go(110);
 
   beat('6 a door for one'); go(170); tile(); petal(x - 55, 100); go(180); man(3); go(140); tile(90); petal(x - 45, 100); go(240); tile(70); go(40); flag(); go(90);
