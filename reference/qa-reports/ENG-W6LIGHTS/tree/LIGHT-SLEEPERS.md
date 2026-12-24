@@ -25,16 +25,21 @@ Checked: 26 tests of the tree (4 new, every storey, every open bed), the built p
 
 **Taken back:** "slow hands" above were late only in SEEING the hunters; their own running and leaping never were. The 6,912 nights are true for slow eyes, not for slow thumbs.
 
-**A hand with late thumbs** (tools/inspect/treeHand.ts: `thumb` steps late, `sloppy` 25 px beside its spot and 0.1 s off its second press; THUMB=6 in treeFirst.ts and treeTouch.mjs). Small tree and light sleepers, 24 nights each, Normal / Easy, the paws below already in for the last two rows:
+**A hand with late thumbs** (tools/inspect/treeHand.ts: `thumb` steps late, `sloppy` 25 px beside its spot and 0.1 s off its second press; one look, one run, one hop, one press). bc483af22c5039cfd0f93332b04811c72120a2b7. Small tree and light sleepers together, 48 fresh starts each, Normal / Easy:
 
-| its thumbs | middle | longest | not in 5 minutes |
+| its thumbs | middle | longest | over 3 minutes |
 |---|---|---|---|
-| not late | 55 / 49 s | 82 / 74 s | 0 / 0 |
-| 0.1 s late | 102 / 66 s | 188 / 237 s | 0 / 0 |
-| 0.2 s late | 103 / 105 s | 163 / 248 s | 0 / 0 |
-| 0.3 s late | 206 / over 300 s | | 2 / 14 |
+| not late | 59 / 51 s | 81 / 74 s | 0 / 0 |
+| 0.1 s late | 86 / 78 s | 131 / 114 s | 0 / 0 |
+| 0.2 s late | 100 / 93 s | 145 / 160 s | 0 / 0 |
+| 0.3 s late | 131 / 122 s | 242 / 242 s | 2 / 4, all end |
 
-At 0.3 s it is too long, and Easy is the harder one. One lies there and he does not get up to her (55% of the time on Easy), so she is up again. **How far that hand is like a child nobody knows:** it swings to and fro before a leap as I doubt a child does. A child should play it before the level is changed for this.
+By real touches (0.2 s late besides the glass, light sleepers alone): upright 63, 94, 125 s, sideways 85, 154 s, all home.
 
-**In:** (1) All in bed and no thumb down for 1.6 s, anywhere: he goes home by himself, along his bough, by the bark, and in (home.png). A thumb, and he is his own again. 1,920 places and beds, all home inside 11.3 s. (2) His paws have a bough's end from 64 px under it, in both settings, all level long (the lead): a good hand is no quicker for it (55 s against 56), the one 0.2 s late is, on Normal (103 against 139).
-**Tried and out:** his head sliding round a bough's end he only just hits, 28 and 40 px, and wider with each miss. Little gain over all 24, and 40 px swallowed bumps an older test wants.
+**Why Easy looked harder: it never was.** Three faults of my hand (it corrected all the while, always too late, and swung across a gap; it forgot its climb before it had left the ground; it pressed twice for one leap), and where she lies longer it lost longer.
+**One fault was the game's:** with the paws' long reach he was hauled up a storey each time he hopped over one who lay by the gap. Not while he hops over somebody now.
+
+**In:** (1) All in bed and no thumb down for 1.6 s, anywhere: he goes home by himself, along his bough, by the bark, and in (home.png). 1,920 places and beds, all home inside 11.3 s. (2) His paws have a bough's end from 64 px under it, both settings (the lead).
+**Tried and out:** sliding round a bough's end (little gain, swallowed bumps). Lying half as long again for each time she was up before he came (the lead's patience): the same figures up to 0.2 s, at 0.3 s Easy 127 s in the middle against 139, the longest no shorter; and it broke the older test of how long they lie.
+
+**The cradle** (cradle.ts, first look, alone: cradle-strip.jpg, cradle.mp4). He shoves the nest by his ordinary passing. The hunter on that storey stands and looks, her head goes with it, her lids come down, she yawns and goes over by herself, asleep. Two shoves on Normal, one on Easy; three quick ones and one of the seven says "Again!". It wakes nobody. Not tried yet: by real touches, in a crown with others about, and whether he finds it without a word.
