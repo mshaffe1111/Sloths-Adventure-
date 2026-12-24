@@ -3,7 +3,7 @@ import { HEAVY_ROOMS, HEAVY_TOY, heavyLayout } from '../game/direct/heavyHarness
 import type { RollerPiece } from '../game/pieces/rollerPiece.ts';
 import { ToyPage, type Toy } from './ToyPage.tsx';
 
-const NAME: Record<string, string> = { hand: 'The great hand', 1: '1 Two edges', 2: '2 A floor', 3: '3 On his back', 4: '4 He goes alone', 5: '5 The whole road', 6: '6 The other way', arms: 'The slope and the arms' };
+const NAME: Record<string, string> = { hand: 'The great hand', 1: '1 Two edges', 2: '2 A floor', 3: '3 On his back', 4: '4 He goes alone', 6: '6 The other way', rest: 'The rest: a bear', arms: 'The slope and the arms' };
 const TOY: Toy = {
   id: HEAVY_TOY,
   ways: HEAVY_ROOMS.map((r, i) => [String(i), NAME[r.n]] as const),

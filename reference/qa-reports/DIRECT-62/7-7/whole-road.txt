@@ -1,6 +1,7 @@
-normal sure     out 4 of 4; 219 s; laughs 0.0; each room done at hand 12, 1 32, 2 57, 3 87, 4 111, 5 148, 6 188, arms 217
-normal ordinary out 4 of 4; 223 s; laughs 0.0; each room done at hand 12, 1 32, 2 58, 3 89, 4 113, 5 151, 6 192, arms 221
-normal child    out 4 of 4; 229 s; laughs 0.0; each room done at hand 12, 1 33, 2 59, 3 92, 4 116, 5 156, 6 198, arms 227
-easy   sure     out 4 of 4; 230 s; laughs 0.0; each room done at hand 12, 1 32, 2 58, 3 90, 4 115, 5 155, 6 197, arms 229
-easy   ordinary out 4 of 4; 235 s; laughs 0.0; each room done at hand 12, 1 32, 2 59, 3 92, 4 118, 5 158, 6 201, arms 233
-easy   child    out 4 of 4; 244 s; laughs 0.0; each room done at hand 13, 1 34, 2 62, 3 96, 4 122, 5 164, 6 210, arms 242
+npx tsx tools/difficulty/heavyHand.ts --n 4   (tall walls, the rest and the bear in; every other play goes for the bear)
+normal sure     out 4 of 4; 227 s; laughs 0.0; the bear 2; each room done at hand 12, 1 32, 2 57, 3 87, 4 111, 5 148, rest 157, 6 196, arms 225
+normal ordinary out 4 of 4; 235 s; laughs 0.3; the bear 2; each room done at hand 12, 1 32, 2 58, 3 89, 4 113, 5 151, rest 161, 6 200, arms 233
+normal child    out 4 of 4; 237 s; laughs 0.0; the bear 2; each room done at hand 12, 1 33, 2 59, 3 92, 4 116, 5 156, rest 165, 6 206, arms 235
+easy   sure     out 4 of 4; 239 s; laughs 0.0; the bear 2; each room done at hand 12, 1 32, 2 58, 3 90, 4 115, 5 155, rest 164, 6 205, arms 238
+easy   ordinary out 4 of 4; 244 s; laughs 0.0; the bear 2; each room done at hand 12, 1 32, 2 59, 3 92, 4 118, 5 158, rest 168, 6 209, arms 242
+easy   child    out 4 of 4; 251 s; laughs 0.0; the bear 2; each room done at hand 13, 1 34, 2 62, 3 96, 4 122, 5 164, rest 174, 6 217, arms 249

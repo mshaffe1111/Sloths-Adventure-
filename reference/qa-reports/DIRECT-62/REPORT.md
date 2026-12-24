@@ -1,7 +1,8 @@
 # DIRECT-62: 6-2 "Flat Water", the report
 
-**State (7:34 PM ET, Wed 12-23): with ENG-W6A for World 6's join.** Last hash **ed2c74760b7c5c992d9f7691b80c7f1d521d06af**: three commits of mine on ENG-LIGHT's 47f5f5fdc (World 6 only, no World 7 in it).
-**Exact next step:** none on 6-2, unless ENG-W6A finds something at the join. finds.test.ts needs 6-7 in with it. The full suite is ENG-W6A's.
+**State (8:38 PM ET, Wed 12-23): joined; the otter accepted.** Last hash on World 6's line **419b82468d111dcb0ddf1eb837652bb31fd86692**. 7-7's own paper is `reference/design/v2/w7-7-beats.md`, its pictures and times are in `7-7/`.
+**Exact next step on 6-2:** one commit to ENG-W6A with (a) "He's just walking" waiting until the jackfruit line is gone and "The gray doesn't scare me." read whole in 7 of 8 on Normal too (the lead, by SCOUT-W6's count with a phone's press), (b) ART-W6's
+sculpted shallows, t-art-w6 a1caac9fa.
 
 ## The evening round, after READ-1 and SCOUT-W6
 | What | Result |
@@ -12,7 +13,18 @@
 | "Hang still. Tuck your feet up." | in, the lead's yes: "he" was read as the otter |
 | First flag | at 2,280; the longest way between two is 2,296 |
 | On ed2c74760 | types clean; 235 tests around it green, one red that is 6-1's flags (levels.test.ts stops there); 108 of 108 bot plays home, quickest 135 s; drawcheck PASS. NOT RUN on it: lock, the full suite |
-| Open, not mine | the otter's face lies see-through over the roots, rings on the moss (ENG-W6A); broken root ends in the air (ENG-STEPFOOT) |
+| Open, not mine | rings on the moss (ENG-W6A); broken root ends in the air (ENG-STEPFOOT) |
+
+## The otter in paint: 419b82468d111dcb0ddf1eb837652bb31fd86692, one commit on ed2c74760
+ART-W6's sculpted Marsh Reaver in place of the flat drawing, wherever the V is laid (6-2, 6-6, 6-9), and the spear wherever it comes up. **He sulks for one second after a poke that had nobody**, inside the pause he makes anyway: when he pokes
+has not moved (theV.test.ts). Between two pokes in a row and at night he does not. His picture (166 KB) is asked for only as such a stage starts, not with the game as in the patch.
+| Check | Result |
+|---|---|
+| looks up, spear up, sulks: from one whole real play each way (a kid's bot, Normal) | stills/the-otter-in-a-real-play.jpg. Nothing of the roots shows through his face any more (READ-1) |
+| gives the fruit back; by night in 6-6 (eyes alone under a root) and 6-9 (his head on the water) | stills/the-otter-gives-and-by-night.jpg: Pokey was set down there, not played |
+| frame time with him in the picture, beside the old drawing | upright 12.1 and 12.1 ms, sideways 20.2 and 19.9 |
+| types; 106 tests around him; bots 72 of 72; drawcheck 6-2, 6-6, 6-9; artcheck; generality | green; the one red is artUse, eight World 5 pictures that wait for Matt |
+| NOT RUN | lock, the full suite |
 
 ## The last round
 | What | Result |

@@ -56,6 +56,8 @@ const SCENES = {
     for (let k = 2; k < doors.length; k++) { const up = k === doors.length - 1 ? 160 : 0; await h.stand(doors[k][0] - 44, 1000 - up, 1200); await h.key('ArrowRight', 260); await h.step(1500); await h.shot(`${k}5-room-${k}-one-step-in`, st); }
     for (const [n, dx] of [['80-before-the-curtain', -430], ['81-in-the-curtain', -230], ['82-it-fades', -140]]) { await h.stand(arms.x + dx, arms.floor, 700); await h.shot(n, st); }
     await h.step(1200); await h.shot('83-the-arms', st);
+    await h.read(() => { const e = window.__engine(), q = e.pieces.find((k) => k.kind === 'roller'), s = q.stones.at(-1), a = q.rows.at(-1).edges.arms; q.ways[q.rows.length - 1].k = 1; Object.assign(s.r, { x: a.x - 26 - 200, y: a.floor - 52, loose: true, phase: 'roll', v: 120, dir: 1 }); }); await h.stand(arms.x + 120, arms.floor, 6500); await h.shot('84-NOT', st);
+    await h.key('ArrowRight', 900); await h.step(300); await h.shot('85-the-way-out', st);
   },
   /** the breath of one row, a picture every eighth of it, and the roll */
   async breath(h) {

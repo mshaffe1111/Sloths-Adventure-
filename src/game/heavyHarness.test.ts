@@ -2,32 +2,65 @@
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { layRoom } from './direct/brinkLay.ts';
-import { HEAVY_ROOMS, heavyLayout } from './direct/heavyHarness.ts';
+import { layRoom, type BrinkRoom } from './direct/brinkLay.ts';
+import { HEAVY_ROOMS, HEAVY_TOY, heavyLayout, isRest } from './direct/heavyHarness.ts';
+import { chairToy } from './direct/chairsToy.ts';
+import type { RollerPiece } from './pieces/rollerPiece.ts';
 import { pushed, type Lain } from '../../tools/difficulty/brinkMap.ts';
 import { playHeavy } from '../../tools/difficulty/heavyHand.ts';
 
 const rows = heavyLayout('normal').beats.flatMap((b) => b.rollers ?? []);
 /** a room's stones, hollow, wall and vines, from its own left end */
-const own = (r: (typeof rows)[number]) => { const x = r.edges!.bounds[0], v = (r.edges!.vines ?? []).map((q) => ({ ...q, x: Math.round(q.x - x) })), s = r.edges!.slope; return JSON.stringify([r.stones.map((q) => ({ ...q, x: q.x - x })), r.hollow!.x - x, r.gate!.x - x, r.edges!.bounds[1] - x, r.edges!.keeps, r.edges!.next, v, s && [s.x0 - x, s.x1 - x]]); };
+const own = (r: (typeof rows)[number]) => { const x = r.edges!.bounds[0], v = (r.edges!.vines ?? []).map((q) => ({ ...q, x: Math.round(q.x - x) })), s = r.edges!.slope; return JSON.stringify([r.stones.map((q) => ({ ...q, x: q.x - x })), r.hollow && r.hollow.x - x, r.gate && r.gate.x - x, r.edges!.bounds[1] - x, r.edges!.keeps, r.edges!.next, v, s && [s.x0 - x, s.x1 - x]]); };
 
-test('the great hand and seven rooms in the ruled order, each the proved one, moved along and nothing else; the rest and its flag between the two hard ones', () => {
-  assert.deepEqual(HEAVY_ROOMS.map((q) => q.n), ['hand', '1', '2', '3', '4', '5', '6', 'arms']);
+test('the great hand and its rooms in the ruled order, each the proved one, moved along and nothing else; the rest and its flag before the judged one', () => {
+  assert.deepEqual(HEAVY_ROOMS.map((q) => q.n), ['hand', '1', '2', '3', '4', 'rest', '6', 'arms']);
   HEAVY_ROOMS.forEach((q, i) => assert.equal(own(rows[i]), own(layRoom(q, 500, 1000).rollers[0]), `room ${q.n}`));
-  const flags = heavyLayout('normal').beats.flatMap((b) => b.flags ?? []);
-  assert.ok(flags.length === 2 && flags[0].x > rows[5].edges!.bounds[1] + 60 && flags[0].x < rows[6].edges!.bounds[0] - 60);
+  const rest = HEAVY_ROOMS.findIndex(isRest), flags = heavyLayout('normal').beats.flatMap((b) => b.flags ?? []);
+  assert.ok(flags.length === 2 && flags[0].x > rows[rest].edges!.bounds[1] + 60 && flags[0].x < rows[rest + 1].edges!.bounds[0] - 60);
 });
 
 test('room 1: he comes up behind the little one the way he walks, so the push that offers itself is the wrong edge', () => {
   const q = HEAVY_ROOMS[1], vine = q.vines![0][0], little = q.stones[0].mid;
-  assert.ok(vine < little && q.hollow[0] < little, 'up on the left of it, and the hollow lies left too');
+  assert.ok(vine < little && q.hollow![0] < little, 'up on the left of it, and the hollow lies left too');
   assert.ok(!q.keeps!.includes('L600,0'), 'off the right edge it can never be done any more: it laughs');
 });
 
 test('the great hand: one lean, off the fingers and home; from wherever it lies on the hand it can still be done, so it never laughs there', () => {
   const [q] = HEAVY_ROOMS, stones = q.stones.map((s) => ({ mid: s.mid, up: s.up, size: s.size }));
   assert.ok(!q.keeps && q.way!.length === 1);
-  for (let mid = 40; mid < 400; mid += 80) { let at: Lain[] = stones.map((s) => ({ ...s, mid })), n = 0; for (; n < 6; n++) { const k = pushed(q, at, 0, 1)!; assert.ok(k && !k.undone, `from ${mid}`); if (k.won) break; at = k.stones; } assert.ok(n < 6, `from ${mid} it gets home`); }
+  for (let mid = 40; mid < 400; mid += 80) { let at: Lain[] = stones.map((s) => ({ ...s, mid })), n = 0; for (; n < 6; n++) { const k = pushed(q as BrinkRoom, at, 0, 1)!; assert.ok(k && !k.undone, `from ${mid}`); if (k.won) break; at = k.stones; } assert.ok(n < 6, `from ${mid} it gets home`); }
+});
+
+for (const s of ['normal', 'easy'] as const) test(`${s}: NOBODY LEAPS A WALL: from every ledge of every room, a run, a jump, a second one and the leaf, at twenty timings; he stays in it till it is done (at 290 px every room could be skipped, 12-23)`, () => {
+  HEAVY_ROOMS.forEach((q, i) => {
+    if (isRest(q)) return;
+    const sim = chairToy(HEAVY_TOY, (z) => heavyLayout(z), s), p = sim.p, w = (sim.e.pieces as Array<{ kind: string }>).find((k) => k.kind === 'roller') as unknown as RollerPiece, X = w.rows[i].edges!.bounds[0], F = w.rows[i].edges!.base;
+    for (const [a, b, up] of q.floors.filter((f) => f[2] >= 0)) for (const back of [10, 40, 80, 140]) for (const second of [6, 9, 12, 16, 22]) {
+      if (b - back < a + 20) continue;
+      Object.assign(p, { x: Math.max(X + a + 20, X + b - back - 90), y: F - up, vx: 285, vy: 0, grounded: true, climbing: false, hanging: false });
+      for (let n = 0, k = -1; n < 200; n++) {
+        if (k < 0 && p.x > X + b - back) k = 0;
+        sim.frame({ right: true, ...(k >= 0 ? { jump: k !== second - 1, press: k === 0 || k === second } : {}) }); if (k >= 0) k++;
+        if (w.ways[i].k >= 1) return; // (the stone he ran into went home: the room is done)
+        assert.ok(p.x < X + q.w + 60, `room ${q.n}: over the wall from the floor at ${up}`);
+        if (k > 20 && p.grounded) break;
+      }
+    }
+  });
+});
+
+test('the rest: the bear on its shelf is out of reach from the ground, both settings, and his for the leaning', () => {
+  const i = HEAVY_ROOMS.findIndex(isRest);
+  for (const s of ['normal', 'easy'] as const) {
+    const sim = chairToy(HEAVY_TOY, (z) => heavyLayout(z), s), p = sim.p, w = (sim.e.pieces as Array<{ kind: string }>).find((k) => k.kind === 'roller') as unknown as RollerPiece, X = w.rows[i].edges!.bounds[0], F = w.rows[i].edges!.base;
+    for (const from of [-60, -30, 110, 130, 160, 200, 260]) for (const second of [7, 9, 11, 13, 15, 18]) {
+      Object.assign(p, { x: X + from, y: F, vx: 0, vy: 0, grounded: true }); for (let k = 0; k < 4; k++) sim.frame({});
+      for (let k = 0; k < 80; k++) { sim.frame({ jump: k !== second - 1, press: k === 0 || k === second, ...(k > second - 3 ? (from < 40 ? { right: p.x < X + 40 } : { left: p.x > X + 40 }) : {}) }); if (k > 20 && p.grounded) break; }
+      assert.ok(p.y > F - 100, `${s}: from ${from}, the second jump after ${second}: he stands ${Math.round(F - p.y)} up`);
+    }
+    const q = playHeavy(s, 'ordinary', 2, true); assert.ok(q.done && q.bear, `${s}: ${q.log.join(' | ')}`);
+  }
 });
 
 test('the ground runs on from door to door: no step in it higher than one hop', () => {
