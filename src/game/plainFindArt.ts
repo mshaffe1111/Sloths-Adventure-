@@ -7,13 +7,15 @@ import type { Collectible } from './types.ts';
 import { drawPickup, pickupReady } from './pickupSprites.ts';
 type G = CanvasRenderingContext2D;
 /** which finds have a picture of their own, and what it shows */
-export const PLAIN_FINDS: Readonly<Record<string, { frame: PlainFrame }>> = { w6_pocket: { frame: 'feather' }, w6_keepsake: { frame: 'rattle' }, w7_keepsake: { frame: 'bear' } };
+export const PLAIN_FINDS: Readonly<Record<string, { frame: PlainFrame }>> = { w6_pocket: { frame: 'feather' }, w6_keepsake: { frame: 'rattle' }, w7_keepsake: { frame: 'bear' }, w7_pocket: { frame: 'ribbon' } };
 export const PLAIN_FRAMES = {
   feather: { w: 96, h: 96, what: 'a big soft grey feather, curled at its tip, down at its foot, a pale light round it' },
   /** (painted: the cut-out of the picture on its own card. It lies on the ground, `down` px under where it is touched, and now and then it gives a small rattle by itself) */
   rattle: { w: 96, h: 96, what: 'an old wooden rattle on its side, a pale light round it', painted: { name: 'rattle', size: 58, lies: 0.62, down: 10 } },
   /** (painted: cut whole out of the picture on its own card, reference/art/w7-bear on t-art-w6. It sits, its feet on the floor) */
   bear: { w: 104, h: 104, what: 'a small worn toy bear, sitting, one eye sewn, a pale light round it', painted: { name: 'teddy', size: 60, lies: 0, down: 0, still: true } },
+  /** (painted: the game's own strip of ribbon, pickups/ribbon.webp, turned from pink to the blue its card tells of: ribbon-blue.webp. It hangs a hand over the floor, where a petal does) */
+  ribbon: { w: 96, h: 96, what: 'a strip of blue ribbon folded over, its ends torn, a pale light round it', painted: { name: 'ribbon-blue', size: 54, lies: 0.1, down: 0, still: true } },
 } as const;
 export type PlainFrame = keyof typeof PLAIN_FRAMES;
 const DENSITY = 2, INK = '#2a3134';
@@ -35,6 +37,7 @@ const PAINT: Record<PlainFrame, (g: G, w: number, h: number) => void> = {
     g.translate(w / 2, h / 2); drawPickup(g, q.name, q.size, q.lies);
   },
   bear(g, w, h) { light(g, w, h, 1.2); const q = PLAIN_FRAMES.bear.painted; g.translate(w / 2, h / 2); drawPickup(g, q.name, q.size, q.lies); },
+  ribbon(g, w, h) { light(g, w, h, 1.3); const q = PLAIN_FRAMES.ribbon.painted; g.translate(w / 2, h / 2); drawPickup(g, q.name, q.size, q.lies); },
   feather(g, w, h) {
     const m = w / 2;
     light(g, w, h);

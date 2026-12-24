@@ -269,9 +269,9 @@ export class HallPiece implements StagePiece {
     if (what === 'moss' || what === 'early') sound.playStoneHears();
     else if (what === 'on') sound.playStoneHears();
     else if (what === 'goes' || what === 'legs') sound.playPuzzle('lift');
-    else if (what === 'holds' || what === 'top') sound.playRock();
+    else if (what === 'holds' || what === 'top') sound.playKnock();
     else if (what === 'lands' || what === 'home' || what === 'stuck') sound.playLand(0.7);
-    else if (what === 'misses') sound.playRockWarn();
+    else if (what === 'misses') sound.playKnock();
   }
 
   // ───────────────────────────── petals (its own: the game's petals are counted by the stage) ─────────────────────────────

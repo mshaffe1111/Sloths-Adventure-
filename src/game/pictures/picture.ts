@@ -12,7 +12,7 @@ export const DY: Readonly<Record<Way, number>> = { left: 0, right: 0, up: -1, do
 export const BACK: Readonly<Record<Way, Way>> = { left: 'right', right: 'left', up: 'down', down: 'up' };
 
 /** a square of a picture's grid */
-export interface Square { x: number; y: number }
+export interface Square { x: number; y: number; /** the one thing of its kind that lay there (dig.ts `r`), not a seed */ prize?: true }
 
 /** every picture is one board, the same however the phone is held: turned, only its frame moves. It is this many squares wide, and as many high; one alone is lower (dig.ts DIG_SHORT, the lead, 12-23) */
 export const BOARD = 9;

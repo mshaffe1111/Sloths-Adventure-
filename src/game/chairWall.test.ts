@@ -178,14 +178,14 @@ test('the way down calls him: a petal over every chair as soon as his order is k
   const { C } = given('climb', 'goes', [[2, 1, 3, 0, 4]]); assert.equal(C.walls[0].petals.length, 0, 'a wall that does not ask for them has none');
 });
 test('the wrong one sighs, and nothing thuds over it', () => {
-  const said: string[] = [], S = sound as unknown as Record<string, () => void>, was = { rock: S.playRock, sigh: S.playStoneSigh };
+  const said: string[] = [], S = sound as unknown as Record<string, () => void>, was = { rock: S.playRock, knock: S.playKnock, sigh: S.playStoneSigh };
   try {
     const { r, w } = asked([2, 1, 3, 0, 4], [2, 1, 3, 0, 4], 'normal'); wait(r, 40);
     r.stand(w.seats[0].x + 42, w.seats[0].y); for (let f = 0; f < 110 && w.run.guest.k < 1; f++) r.frame({});
-    S.playRock = () => { said.push('rock'); }; S.playStoneSigh = () => { said.push('sigh'); };
+    S.playRock = S.playKnock = () => { said.push('thud'); }; S.playStoneSigh = () => { said.push('sigh'); };
     r.stand(w.guest!.x + 42, w.guest!.y); for (let f = 0; f < 14; f++) r.frame({});
     assert.deepEqual(said, ['sigh']);
-  } finally { S.playRock = was.rock; S.playStoneSigh = was.sigh; }
+  } finally { S.playRock = was.rock; S.playKnock = was.knock; S.playStoneSigh = was.sigh; }
 });
 test('the wrong one lets him land, sighs, and goes in under him; what he had right stays out, the same two ask again, and he is back at once; to run on over it is no wrong answer; wrong twice (Easy: once), the right one waves', () => {
   for (const set of ['normal', 'easy'] as const) {

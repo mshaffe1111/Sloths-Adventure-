@@ -98,8 +98,8 @@ export class CeilingPiece implements StagePiece {
         if (!ev) return;
         this.log.push({ t: host.t, row: k, stone: i, what: ev });
         if (ev === 'heard' || ev === 'blink') { sound.playStoneHears(); if (ev === 'heard') host.moment?.(CEILING_MOMENTS.knock); }
-        else if (ev === 'bump') { sound.playRock(); host.moment?.(CEILING_MOMENTS.bump); }
-        else if (ev === 'cracks') { sound.playRock(); sound.playRockWarn(); host.shake(0.1); host.moment?.(CEILING_MOMENTS.cracks); }
+        else if (ev === 'bump') { sound.playKnock(); host.moment?.(CEILING_MOMENTS.bump); }
+        else if (ev === 'cracks') { sound.playKnock(); sound.playRockWarn(); host.shake(0.1); host.moment?.(CEILING_MOMENTS.cracks); }
         else if (ev === 'falls') { const x = stoneLeft(f, i) + CEIL.w / 2; s.fall = { y: f.y, v: 0, to: this.floorUnder(host, x, f.y), lies: false }; host.moment?.(CEILING_MOMENTS.falls); }
         else { sound.playPuzzle('lift'); host.shake(0.12); host.moment?.(CEILING_MOMENTS.open); }
       });

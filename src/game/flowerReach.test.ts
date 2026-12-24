@@ -17,6 +17,8 @@ import { lit, swimsTo } from './swimsTo.ts';
 import { swimView } from './openWater.ts';
 import { neighbourView } from './neighbours.ts';
 import { driftView } from './basketRow.ts';
+import { climbView, throwReach } from './climbView.ts';
+import { dugView } from './dugView.ts';
 
 const plat = (id: number, x: number, y: number, width: number, height = 26): Platform => ({ id, x, y, width, height, type: 'solid' });
 const flower = (id: number, x: number, y: number): Collectible => ({ id, type: 'flower', x, y, collected: false, bobPhase: 0 });
@@ -84,15 +86,22 @@ test('a petal over a moss run he comes onto is his; one out of his reach above i
  * swum like clear water, there and no wider (SCOUT-W6, 6-9; asked at Normal's narrower light on both settings).
  */
 function outOfReach(st: GeneratedStage, glide: boolean): Collectible[] {
-  // (as the level check walks it, by the same three views: clear water is a floor at its top, and its bed none, openWater.ts swimView; the animals' backs that carry him are
+  // (as the level check walks it, by the same views: a climbing stone is a ledge at each of its places and a nose throws him, climbView.ts; clear water is a floor at its top, and its bed none, openWater.ts swimView; the animals' backs that carry him are
   //  floors, neighbours.ts; so is the raft that drifts, basketRow.ts)
-  const seen = (q: GeneratedStage) => swimView(neighbourView(driftView(q)));
+  const seen = (q: GeneratedStage) => swimView(neighbourView(driftView(climbView(q))));
   const world = (q: GeneratedStage) => ({ platforms: seen(q).platforms, vines: q.vines, ropes: seen(q).ropes, claws: q.clawRoots, waterY: q.waterY, glide, moss: q.moss });
-  const met = mudDug(st), out = stageAt(met, () => false);
+  // (a hall that falls where he dug, dug as he can: its petals lie where they come out, dugView.ts)
+  const met = dugView(mudDug(st)), out = stageAt(met, () => false);
   // (under gray nothing is his, however near its bed: it puts him back before he is down)
   const gray = (q: GeneratedStage, c: Collectible) => !!q.openWater?.some((w) => w.kind === 'gray' && !lit(w, c.x) && c.x > w.x0 && c.x < w.x1 && c.y > w.y + 14 && c.y < w.bed);
   const off = (q: GeneratedStage, list: Collectible[]) => { const b = new Set(badPickups(world(q), list)); return list.filter((c) => b.has(c) || gray(q, c)); };
   let bad = off(out, met.collectibles.filter((c) => c.type === 'flower' || c.type === 'fruit' || c.type === 'leaf'));
+  // (a sneeze throws him higher than any jump: what lies in that throw is his, climbView.ts throwReach)
+  if (bad.length && met.noses?.length) bad = bad.filter((c) => !met.noses!.some((n) => { const up = n.y - c.y; return up > 0 && Math.abs(c.x - n.x) <= throwReach(n.rise, Math.max(0, up - 40)); }));
+  // (close under the next floor, but beside a climbing stone's place with room for his head: he stands there and has it at his chest. Flown on 7-2's six, both settings)
+  if (bad.length && met.climbStones?.length) { const P = climbView(met).platforms; bad = bad.filter((c) => !P.some((p) => p.climbPlace && c.x > p.x && c.x < p.x + p.width && Math.abs(p.y - 20 - c.y) <= 30 && !P.some((o) => o !== p && o.type === 'solid' && c.x > o.x && c.x < o.x + o.width && o.y < p.y && o.y + o.height > p.y - 54))); }
+  // (a tower where his friend goes the other way has each stone only while it is there: the level check walks it step by step, waysCheck.ts, and names what he cannot get)
+  if (bad.length && met.ways?.length) { const named = validateAsJudged(st).errors; bad = bad.filter((c) => named.some((e) => e.startsWith(`${c.type} #${c.id} `))); }
   if (!bad.length || !met.openWater?.some((w) => w.kind === 'clear' || w.lights?.length || met.tides?.length)) return bad;
   const inn = stageAt(met, () => true), swum = swimsTo(inn);
   bad = bad.filter((c) => !swum(c.x, c.y));

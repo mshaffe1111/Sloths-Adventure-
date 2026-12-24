@@ -201,7 +201,7 @@ export { INTRO_PANELS } from './storyIntro.ts';
 export { WORLD_STORIES, WORLD_MID, WORLD_GATE } from './storyWorlds.ts';
 export type { WorldStory } from './storyWorlds.ts';
 
-export { BOSS_STORIES, bossPanels, thornbarkPanels } from './storyBosses.ts';
+export { BOSS_STORIES, bossPanels, bossSpeaksFirst, thornbarkPanels } from './storyBosses.ts';
 export type { BossStory, BossLine } from './storyBosses.ts';
 
 /** the ending as it plays when nothing has been found in the Library (the game builds it with the player's finds, see storyChapters.ts) */
