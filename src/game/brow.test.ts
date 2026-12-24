@@ -106,6 +106,8 @@ test('nobody stands where nothing comes: wherever he runs and stands, for every 
       if (!first && (s.lost || s.n > n)) first = s.t;
       ends = Math.max(ends, quiet); worst = Math.max(worst, nothing);
     }
+    // (and it never slides and tips for ever, wherever he stands and does nothing more)
+    assert.ok(s.n > n && s.t < 30 && s.lost <= 4, `${easy ? 'Easy' : 'Normal'}, ${PARTS[n][0]}, at ${to} after ${wait}, ${moves ? 'moved' : 'never moved'}: ${s.lost} slides in ${s.t.toFixed(0)} s, part ${s.n}`);
     // (one who never moves at all: it has gone home or over by itself)
     if (!moves) never = Math.max(never, first || 60);
   }
@@ -119,7 +121,7 @@ test('on the engine: who walks to the middle and stands there is helped by the t
   while (t.x() < 0) t.sim.frame({ right: true });
   for (let i = 0; i < 30 * 90; i++) { t.sim.frame({}); assert.ok(Math.abs(t.x()) <= BROW.edge + 0.01); }
   assert.ok((t.room.run.lost >= 2 || t.room.run.done) && t.sim.p.hp === hp, `${t.room.run.lost}`);
-  assert.ok(t.room.log.some((q) => q.what === 'slides') && t.room.log.some((q) => q.what === 'again'));
+  assert.ok(t.room.log.some((q) => q.what === 'slides') && t.room.log.some((q) => q.what === 'again') && t.room.run.done > 0, `${t.room.run.n}`);
 });
 
 test('he comes in on the ledge, level with the face: nothing begins till all four are on it; then the ledge is gone and he is kept on the face', () => {

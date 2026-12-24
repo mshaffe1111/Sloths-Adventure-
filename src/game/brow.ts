@@ -42,9 +42,11 @@ export interface BrowRun {
   still: number; helps: boolean; help: number; stepT: number; moved: boolean; stood: number;
   /** it slides back: toward this side (-1 left), and to where it rises (px) */
   to: number; toY: number;
+  /** how often it has slid since his thumb last moved him: from the second on the three help at once (from the third where he has not moved at all since the hand showed), or it would slide and tip for ever (DIRECT-54, 8:04 PM) */
+  slid: number;
   log: Array<[number, number]>;
 }
-export const newBrow = (easy: boolean, x = 0): BrowRun => ({ t: 0, easy, three: [1, 2, 3].map((k) => ({ x: x - k * BROW.gap, goes: false })), tilt: 0, y: 0, n: 0, part: null, over: 0, lost: 0, here: 0, back: 0, done: 0, still: 0, helps: false, help: 0, stepT: 0, moved: false, stood: 0, to: 0, toY: 0, log: [[0, x]] });
+export const newBrow = (easy: boolean, x = 0): BrowRun => ({ t: 0, easy, three: [1, 2, 3].map((k) => ({ x: x - k * BROW.gap, goes: false })), tilt: 0, y: 0, n: 0, part: null, over: 0, lost: 0, here: 0, back: 0, done: 0, still: 0, helps: false, help: 0, stepT: 0, moved: false, stood: 0, to: 0, toY: 0, slid: 0, log: [[0, x]] });
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 /** where it lifts: at the very end first, and as the face sinks it slides on toward its place under the middle */
 export const gripAt = (s: BrowRun): number => BROW.at - BROW.creep * clamp((s.y - s.n * BROW.notch) / BROW.notch, 0, 1);
@@ -74,7 +76,7 @@ export function stepBrow(s: BrowRun, dt: number, x: number, air: boolean, walks:
   }
   if (s.back > 0) {
     s.back -= dt; s.tilt *= Math.exp(-dt * 4); s.y += (s.toY - s.y) * Math.min(1, dt * 5);
-    if (s.back <= 0) { s.still = 0; s.helps = false; s.help = 0; out.push('again'); }
+    if (s.back <= 0) { const at = s.slid > (s.moved ? 1 : 2); s.still = at ? BROW.still : 0; s.helps = at; if (!at) s.help = 0; out.push('again'); }
   }
   s.log.push([s.t, x]);
   while (s.log.length > 1 && s.log[1][0] <= s.t - BROW.lag) s.log.shift();
@@ -86,12 +88,12 @@ export function stepBrow(s: BrowRun, dt: number, x: number, air: boolean, walks:
   const b = breathOf(s), was = s.part.t;
   s.part.t += dt;
   if (was <= b && s.part.t > b) out.push('shoves');
-  if (walks) { s.moved = true; if (Math.abs(x - s.stood) > BROW.moves) { s.stood = x; s.still = 0; s.helps = false; s.help = 0; } }
-  const want = s.still >= BROW.still && !s.moved ? 1.3 * (Math.sign(s.tilt) || 1) : turn(s, x, air) / tipsOf(s);
+  if (walks) { s.moved = true; if (Math.abs(x - s.stood) > BROW.moves) { s.stood = x; s.still = 0; s.helps = false; s.help = 0; s.slid = 0; } }
+  const alone = !s.moved && s.slid <= 2, want = s.still >= BROW.still && alone ? 1.3 * (Math.sign(s.tilt) || 1) : turn(s, x, air) / tipsOf(s);
   s.tilt += (clamp(want, -1.6, 1.6) - s.tilt) * Math.min(1, dt / BROW.slow);
   const held = s.part.t > b + BROW.grab, flat = Math.abs(s.tilt) < levelOf(s);
   if (held && !flat) s.still += dt; else if (!s.helps && !(s.still >= BROW.still)) s.still = 0;
-  if (s.still >= BROW.still && s.moved) {
+  if (s.still >= BROW.still && !alone) {
     s.helps = true;
     if (Math.abs(s.tilt) > levelOf(s) * 0.5 && s.t - s.stepT >= BROW.each) { s.stepT = s.t; s.help -= Math.sign(s.tilt) * BROW.step; out.push('step'); }
   }
@@ -103,7 +105,7 @@ export function stepBrow(s: BrowRun, dt: number, x: number, air: boolean, walks:
     }
   }
   s.over = Math.abs(s.tilt) >= 1 ? s.over + dt : 0;
-  if (s.over > BROW.over) { s.over = 0; s.lost++; s.here++; s.back = BROW.home; s.to = -Math.sign(s.tilt); s.toY = Math.max(s.n * BROW.notch, s.y - BROW.less); out.push('slides'); }
+  if (s.over > BROW.over) { s.over = 0; s.lost++; s.here++; s.slid++; s.back = BROW.home; s.to = -Math.sign(s.tilt); s.toY = Math.max(s.n * BROW.notch, s.y - BROW.less); out.push('slides'); }
   return out;
 }
 
