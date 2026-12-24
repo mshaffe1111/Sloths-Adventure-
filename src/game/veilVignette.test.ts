@@ -148,4 +148,11 @@ test('in a stage with an hour of its own the shade lies on the edges upright too
   setSkyHour(null);
   assert.equal(vignetteClear(400, 880, 50, 110), null, 'the shade inside out, every other stage upright: whole');
   assert.equal(vignetteAlpha(200, 440, 400, 880), 0.3);
+  // (a stage drawn lean, World 7's new ones: the right way round as well, and its clear middle not stamped; sideways as ever)
+  const { setLean } = await import('./lean.ts'), was = vignetteAlpha(0, 0, 880, 400);
+  setLean(true);
+  assert.equal(vignetteAlpha(200, 440, 400, 880), 0, 'drawn lean: clear where he stands');
+  assert.ok(vignetteAlpha(0, 0, 400, 880) > 0.15 && vignetteClear(400, 880, 50, 110), 'its corners dark, its middle not drawn');
+  assert.equal(vignetteAlpha(0, 0, 880, 400), was, 'sideways nothing moved');
+  setLean(false);
 });
