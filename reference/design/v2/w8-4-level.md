@@ -1,25 +1,27 @@
 # 8-4 Lantern Run: from the toy to a level (DIRECT-68, Thu 12-24, for the lead)
-**One sentence a child says:** "The ones I left carried me home." Toy: `4361c9862` on `t-direct-68`. **Nothing here is built before Matt has played it.** Everything marked "new" is paper, not in a hand.
+**One sentence a child says:** "The ones I left carried me home." Toy: `fe6220709` on `t-direct-68`. **Nothing here is built before Matt has played it.** Everything marked "new" is paper, not in a hand.
 **Law:** one flower is enough and the one he takes is dark from then on; the flowers he left are his road home; greed costs a road, never the fun; October's start stays (jar half full, the first flower just ahead).
 
-## The clock: not 2:00 yet. About 0:22 is missing, and I have added nothing (the lead: tell me first)
-Ruled 6:26 PM: five stretches out, at most sixteen beats home, in two halves with a rest between. **All times reckoned from the toy's** (6.3 s a stretch, 1.2 s a beat with its lifts), for a hand that knows it and loses nothing. Not played.
+## The clock: about 2:00 for the hand that knows it
+Ruled 6:26 and 6:34 PM: two minutes is Matt's own rule; five stretches out, at most sixteen beats home, in two halves with a rest between. **All times reckoned from the toy's, for a hand that loses nothing. Not played.** My first count was 1:35: the way in, the quiet place and the way out were in it, but as doorways. Made into places they are the missing 0:22. No road was added.
 
 | | What | Time | |
 |---|---|---|---|
-| **1. The gate** | Flicker sits on it, the only small light; behind it all is black. The way goes off to the side instead. Goal card: "Take the lights home to bed." So a child knows why he goes out, and what he comes back to | 0:10 | new |
+| **1. The way in** | The gate, and all black behind it. Flicker flies up and sits on it: one small light to come back to. The way goes off to the side instead. Two hops by the gate's lamp, where nothing nods off yet; at the lamp's edge the first of the seven yawns and lies down, and the first flower stands just ahead. Goal card: "Take the lights home to bed." So he knows why he goes out, what he comes back to, and what the jar does, before anything costs him anything | 0:18 | new |
 | **2. The dead end** | As in the toy. The dark never shuts on him here | 0:10 | as it is |
-| **3. Out, five stretches** | Low, high, and the one nobody can reach, as in the toy, with the glade between the third and the fourth. **What makes it longer than running is choosing:** he sees two and needs one, and by the third stretch he knows what each will be worth. The first three are the toy's; in the last two the flowers stand so far apart that one of them has to be taken, and which one is the whole question | 0:32 | three as they are, two new |
-| **4. The tree** | Six lights go up to bed; the seventh sleeps at the bottom of the jar. It lifts off his hip and tugs the way he came | 0:08 | as it is |
-| **5. Home, first half** | The last two stretches: eight beats, as in the toy, by the light round him | 0:10 | as it is |
-| **6. The glade** | A wide bough and a flag. He passed it on the way out; now he lands in it. Nothing hurries him. **Here the light round him goes out:** his jar has given all of it away | 0:05 | new |
-| **7. Home, second half** | **Its own idea (the lead's): no light round him any more. Only the next flower glows, and it opens as he comes. He flies from light to light through the dark.** Eight beats over the three stretches he knows best, so what he can't see he can remember | 0:12 | new |
-| **8. The gate again** | The last flower throws him to it, the ones he left lift their heads behind him, Flicker flies up, it opens | 0:08 | nearly as it is |
+| **3. Out, five stretches** | Low, high, and the one nobody can reach, as in the toy. **What makes it longer than running is choosing:** he sees two and needs one. The first three are the toy's; in the last two the flowers stand so far apart that one of them has to be taken, and which one is the whole question | 0:32 | three as they are, two new |
+| **4. The tree** | Six lights go up to bed; the seventh sleeps at the bottom of the jar. One of the six flies back, once round before his face, and lights the nearest flower: the first ride is always there | 0:08 | as it is |
+| **5. Home, first half** | The last two stretches, by the light round him, as in the toy | 0:10 | as it is |
+| **6. The quiet place** | A wide bough and one great flower, open and as broad as he is. Nothing hurries him. **If he sits down in it, thumb off, the picture goes slowly up and out over the wood: far behind, the tree with its lights in bed; ahead, one after another, every flower he left on the three stretches still to come.** He sees what he has saved, and where it stands. Then it comes back to him, he gets up, and the light round him goes out: his jar has given all of it away | 0:15 | new |
+| **7. Home, second half** | **Its own idea (the lead's): no light round him any more. Only the next flower glows, and opens as he comes. He flies from light to light through the dark.** Over the three stretches he knows best, and has just seen from above | 0:12 | new |
+| **8. The way out** | The last flower throws him to the gate's bough. The ones he left lift their heads behind him, the picture going back along them as in the toy. Flicker flies up, the gate opens, and in its light the first moth goes by: 8-5's | 0:12 | half new |
 
-**1:35 to 1:40 for the hand that knows it.** The choosing costs a new player time, but not one who has chosen before. An ordinary first play, with two or three tries lost, I would put near 2:00.
-**What I would do, if it has to be 2:00:** not more road. A liana in each of the last two stretches on the way out, the jar nodding while he climbs, is worth perhaps 0:08; the rest I do not have a good idea for. **Or it stays a short level:** it is the special one, and nothing in it is filler.
+**1:57 by these numbers; the find adds about 0:08.** So near two minutes that only playing can tell. If it comes out short, the liana in stretches four and five on the way out (about 0:08 the two).
+**Sixteen flicks home, the double throws counted:** eight in each half, one double in each. The toy has fifteen on three stretches; on five they stand further apart in time, not in distance: between two rides he runs.
 
-**The dark half needs care.** Three things must stay true in it: the flower he flies to is always in the picture; a missed beat lets him down on a bough whose rim he can see; and a greedy child, who gets no lift, still has his breath of light on the low road, because the rule there is not to change.
+**Why the quiet place is worth its fifteen seconds:** it turns the dark half from a worry into a dream. A child who has just seen the three lights from above flies TO them. Whoever walks straight on loses only the look. And it pays for thrift in the one coin that is left: he sees more lights the more he left. (8-1's quiet place teaches the same thing: stand still in the light and something comes.)
+
+**The dark half needs care (the lead: a dream, not a worry).** His own flower always glows under him, and the next one opens before he has to choose. Three more things must stay true in it: the flower he flies to is always in the picture; a missed beat lets him down on a bough whose rim he can see; and a greedy child, who gets no lift, still has his breath of light on the low road, because the rule there is not to change.
 **No moths:** they belong to 8-5 now, and a thing that steals light would blur "you took it, so it is dark".
 
 ## The find
@@ -65,11 +67,11 @@ How bright our night sets are (0 black, 1 white; the whole strips, moon and all)
 - The seventh light sleeps at the bottom of the jar and nobody mentions it.
 
 ## Work, and what I am not sure of
-- **It replaces the built 8-4 outright** (`w8Lantern.ts`: 2:20, moths, a glade, lianas). From it I take the glade's bough, and its liana if it is wanted. The bats it is known for ("Tiptoes") are gone, so that badge needs its new meaning: "A Dark Jar" (`w8-words.md`).
-- **The level runs out and back.** The bar at the top and the flags think a level goes one way. Flags at the gate, the glade and the tree would do; the bar I have not looked into.
+- **It replaces the built 8-4 outright** (`w8Lantern.ts`: 2:20, moths, a glade, lianas). From it I take the glade's bough for the quiet place, and its liana if it is wanted. The bats it is known for ("Tiptoes") are gone, so that badge needs its new meaning: "A Dark Jar" (`w8-words.md`).
+- **The level runs out and back.** The bar at the top and the flags think a level goes one way. Flags at the gate, the quiet place and the tree would do; the bar I have not looked into.
 - **Speed is not measured.** The dark is one full-screen sheet with a round hole for every light, drawn each frame. 8-1's shadow sheet was cheap, but it has one edge where this has a dozen holes. To measure before paint.
 - **Flying from light to light in the dark: a dream or a worry?** World 8's law says never frightening while he sleeps. He is awake here, but a small child is the same child. To try in gray before anything else of the new parts.
 - **The beat through a phone's speaker, or with the sound off:** the ring has to carry it alone. Not tried.
 - **Sideways** he sees all the flowers of a stretch at once, upright only the next. Sideways is easier for it. I would leave that.
 
-**Order:** the still with the sky (done) → Matt plays → the dark half of the way home in gray → the last two stretches and the glade → speed → picture 1, and look → the rest.
+**Order:** the still with the sky (done) → Matt plays → the dark half of the way home in gray → the quiet place, then the last two stretches → speed → picture 1, and look → the rest.
