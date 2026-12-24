@@ -27,3 +27,5 @@ export const WORLD_7: readonly DirectLevel[] = [
   level('7-9', build79),
   LEVEL_710,
 ];
+// (ENG-LIGHT) every level of this world is drawn lean (lean.ts: the lead, 12-24)
+for (const l of WORLD_7) for (const q of l.layouts) q.normal.lean = q.easy.lean = true;

@@ -15,7 +15,7 @@ import type { Man } from '../sentryMan.ts';
 import { drawSentryMan, sentryLight, warmLights, warmSentries } from '../sentryArt.ts';
 import { atTop, WAYS, crackHolds, harks, newWays, restWays, shutHolds, inWind, showNow, slotLit, spotNear, stepWays, stoneHolds, windOf, windOn, type Him, type WaysEvent, type WaysLaid, type WaysRun } from '../twoWays.ts';
 import { drawHeroSloth } from '../vectorArt.ts';
-import { drawCrack, drawDark, drawEndDoor, drawFloorFace, drawHalo, drawPetal, drawShutter, drawSlot, drawLift, drawSpot, drawStone, drawTower, drawSpray, drawWave, drawWind, painted, pushing } from '../waysArt.ts';
+import { drawCrack, drawDark, drawEndDoor, drawFloorFace, drawHalo, drawPetal, drawShutter, drawSlot, drawLift, drawSpot, drawStone, drawTower, TOWER_SEES, drawSpray, drawWave, drawWind, painted, pushing } from '../waysArt.ts';
 import { loadTower } from '../towerStone.ts';
 import { loadWalls, towerSight } from '../towerWalls.ts';
 
@@ -136,7 +136,7 @@ export class WaysPiece implements StagePiece {
 
   /** (ENG-W6LEAF) a tower in view paints its own sky over all of it: the world's backdrop behind it is not painted for nobody (6 ms of 27 a frame, 12-23) */
   covers(host: PieceHost, out: WaterCover[]) { const v = host.view; if (this.rows.some((r, i) => this.inView(r, i, v))) out.push({ x0: v.x - 60, x1: v.x + v.w + 60, top: v.y - 60, foot: Infinity, floors: true }); }
-  private inView(r: WaysLaid, i: number, v: PieceHost['view']): boolean { return !(r.x1 + 60 < v.x || r.x0 - 60 > v.x + v.w) && !!this.floors[i]; }
+  private inView(r: WaysLaid, i: number, v: PieceHost['view']): boolean { return !(r.x1 + TOWER_SEES < v.x || r.x0 - TOWER_SEES > v.x + v.w) && !!this.floors[i]; }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) { this.drawAll(ctx, layer, host); sentryLight(null); }
   private drawAll(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = host.view, y0 = v.y - 60, y1 = v.y + v.h + 60, p = host.player, breath = breathNow(host.easy);

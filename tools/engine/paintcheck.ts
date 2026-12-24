@@ -40,7 +40,7 @@ const { setGroundStacks } = await import('../../src/game/protoArt.ts');
 const { stackZonesOf } = await import('../../src/game/groundStack.ts');
 const { stagePaintInput } = await import('./paintStage.ts');
 const { paintFalls } = await import('./paintFall.ts');
-const { sideWalls } = await import('./sideWall.ts');
+const { drawnIn, sideWalls } = await import('./sideWall.ts');
 
 const arg = (k: string) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : undefined; };
 const N = Number(arg('--layouts') ?? 16);
@@ -118,7 +118,8 @@ for (const c of levels) {
     }
     // (R-165.434: a side-on wall painted as backdrop soil, tools/engine/sideWall.ts. No known list: main had 0 the day it started,
     // so every one fails)
-    for (const w of sideWalls(st.platforms, inp.f)) {
+    // (nor one a tower's own painter draws in every view it is seen in, waysArt.ts towerPaints: 7-8)
+    for (const w of sideWalls(st.platforms, inp.f, drawnIn(st.ways))) {
       row.hit++;
       newLines.push(`${c.id} ${setting} seed ${seed} x ${w.x} y ${w.y}: SIDE-ON WALL '${w.style}' ${w.w}x${w.h}, its ${w.side} side open ${w.open} px: ${w.why} (R-165.434)`);
     }
