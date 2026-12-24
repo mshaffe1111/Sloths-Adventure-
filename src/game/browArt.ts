@@ -1,4 +1,5 @@
 /** THE BROW, DRAWN (brow.ts; pieces/browRoom.ts) in his own stone (holdStone.ts; ART-W6). Till that picture is in, gray: SCOUT-W7's drawing (design/v2/w7-brow-page/brow.js, af4694d67), x and y from the middle of the face's top at rest. Stand-ins */
+import { solidBand } from './backdropOpen.ts';
 import { canvasLost } from './canvasLost.ts';
 import { holdBone, holdDim, holdDress, holdFade, holdFloor, holdLay, holdPut, holdSide, loadHold } from './holdStone.ts';
 import { angle, BEAD, beadAt, goldOf, BODY, breathOf, BROW, END, FACE, FLOOR, gripAt, LEDGE, levelOf, PARTS, topOf, WORDS, type BrowRun, type PartName } from './brow.ts';
@@ -119,6 +120,13 @@ export function drawBrow(c: Ctx, s: BrowRun, k: BrowLook, his: number, see: read
 }
 /** how far they go: shown whole, on a phone lying down, he saw the sky behind their end at 1,400 (px) */
 const WALLS = 2400;
+/** (ENG-LIGHT) what of a view (the hall's own px) its stone covers: the dark inside it and its walls to each side; no sky and no hills are drawn behind them (stagePiece.types.ts hides) */
+export const browHides = (v: { x0: number; x1: number; y0: number; y1: number }) => {
+  const E = FACE.hall / 2 + WALLS - 2, far = 1e6;
+  return loadHold() ? solidBand(v, [{ x0: -far, x1: -E, y0: -far, y1: far }, { x0: E, x1: far, y0: -far, y1: far }, { x0: -far, x1: far, y0: -far, y1: -898 }, { x0: -far, x1: far, y0: FLOOR + 898, y1: far },
+    // (under the floor's uneven foot there is a hairline)
+    { x0: -E, x1: E, y0: FLOOR + 4, y1: FLOOR + 48 }]) : null;
+};
 /** the walls to each side, over what slides in from them */
 export function drawBrowWalls(c: Ctx, see: readonly number[] = [-9e3, 9e3, -960, 3e3]) {
   const H = FACE.hall / 2;
