@@ -61,6 +61,8 @@ const artImports: Plugin = {
 const TOY = process.env.TOY ?? '';
 /** the one of a toy's pictures its page opens on (build.py --first), or '' for its own first */
 const TOY_FIRST = process.env.TOY_FIRST ?? '';
+/** a toy page's own name, where it goes to Matt under one */
+const TOY_TITLE: Record<string, string> = { climb: '7-2, the whole climb' };
 const TOY_APP: Record<string, string> = { faces: 'src/toy/FaceToyApp.tsx', dig: 'src/toy/DigToyApp.tsx', wall: 'src/toy/WallToyApp.tsx', ceiling: 'src/toy/CeilingToyApp.tsx', climb: 'src/toy/ClimbToyApp.tsx', 'night-tree': 'src/toy/NightTreeToyApp.tsx' };
 if (TOY && !TOY_APP[TOY]) throw new Error(`no toy '${TOY}' (${Object.keys(TOY_APP).join(', ')})`);
 if (TOY_FIRST && !(TOY && readFileSync(TOY_APP[TOY], 'utf8').includes(`['${TOY_FIRST}', '`))) throw new Error(`toy '${TOY}' has no picture '${TOY_FIRST}' to open on`);
@@ -82,7 +84,7 @@ const toyApp: Plugin = {
     if (/\.(webp|png)$/.test(f)) return `export default ${JSON.stringify(CLEAR_PIXEL)};`;
     return /\.(mp3|webm)$/.test(f) ? 'export default "data:audio/mpeg;base64,";' : null;
   },
-  transformIndexHtml: { order: 'pre', handler: (html) => (TOY ? html.replace(/\s*<link rel="preload" as="image"[^>]*>/g, '').replace(/\s*<img id="boot-bg"[^>]*>/, '') : html) },
+  transformIndexHtml: { order: 'pre', handler: (html) => (TOY ? html.replace(/<title>[^<]*<\/title>/, (was) => (TOY_TITLE[TOY] ? `<title>${TOY_TITLE[TOY]}</title>` : was)).replace(/\s*<link rel="preload" as="image"[^>]*>/g, '').replace(/\s*<img id="boot-bg"[^>]*>/, '') : html) },
 };
 
 export default defineConfig({
