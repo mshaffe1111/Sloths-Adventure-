@@ -8,7 +8,7 @@ import type { Platform } from '../types.ts';
 import { sound } from '../audio.ts';
 import { breathNow } from '../faceStone.ts';
 import { STONE, ledgeAt, newStoneRun, nextShown, outNow, stepStone, stirStone, type ClimbLaid, type StoneEvent, type StoneRun } from '../climbStones.ts';
-import { drawNextEyes, drawStone, warmStones } from '../climbStonesArt.ts';
+import { askStones, drawNextEyes, drawStone, warmStones } from '../climbStonesArt.ts';
 
 /** the bar at the top of the screen covers this much of the view (css px, upright and sideways: cameraFollow.ts's band) */
 const BAND = 118, BAND_SIDE = 58;
@@ -39,8 +39,10 @@ export class ClimbStonesPiece implements StagePiece {
     this.runs = rows.map((c) => c.stones.map(newStoneRun));
     this.shaft = rows.map((c) => { const ys = c.stones.flatMap((s) => s.places.map((p) => p.y)); return { top: Math.min(...ys), foot: Math.max(...ys), rise: Math.max(...c.stones.flatMap((s) => s.places.map((p, i) => (i ? s.places[i - 1].y - p.y : 0)))) }; });
     this.forks = rows.map((c) => { const f: Array<{ stone: number; place: number; tries: number }> = []; for (const s of c.stones) if (s.rival && !f.some((q) => q.stone === s.rival!.stone && q.place === s.rival!.place)) f.push({ ...s.rival, tries: 0 }); return f; });
-    warmStones();
+    askStones();
   }
+  /** (under the title card, its picture in) */
+  settle() { warmStones(); }
   private find(host: PieceHost) {
     if (this.plats.length && this.plats.every((q) => q.every((p) => host.platforms.includes(p)))) return;
     this.floors = this.rows.map((c) => host.platforms.filter((q) => q.x <= c.x0 + 4 && q.x + q.width >= c.x1 - 4).map((q) => q.y));
