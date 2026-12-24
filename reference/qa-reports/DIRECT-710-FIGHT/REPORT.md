@@ -173,3 +173,5 @@ Picture: `after-the-lead-played.jpg`: a cold start on a slow net, before and aft
 - **The flag:** the real one, lit, where round two begins, drawn by the piece before the hall, its pennant away from the wall. As round three begins it fades: from there he comes back to the plain stone in the middle, and nothing says CHECKPOINT.
 - **The light under the floor as he laughs:** ART-W6's numbers (0.32, #ffcf7e). The stones and joints stay, and the glowing places stand out before it.
 - Played by finger in the real app after this: sideways Normal and upright Easy, whole, no page error.
+
+- **The number coins** (SCOUT-W6's sweep; written 3:06 PM ET): round gold stones now, the number cut in, in the game's own font (`gold-stones.jpg`). His other two points, the dark panels over the side walls upright and the straight cuts, are in the walls' paint: ART-W6.
