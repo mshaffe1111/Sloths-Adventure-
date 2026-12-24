@@ -1,0 +1,86 @@
+[map 14s] Version 0.10.24 · Dec 24, 2026 ¦ Check for updates ¦ Refresh game
+[map 18s] Start Screen ¦ Ancient Ruins ¦ World 7 of 10 ¦ 0 of 10 cleared ¦ STAGE 7-1 · SPRINT ¦ The Open Door ¦ The temple door stands open. Go in. ¦ Play ¦ Worlds ¦ Satchel ¦ How to Play
+[map 20s] MAP BUTTONS Back to Start Screen|Start Screen ;; Settings| ;; Previous world| ;; World 7, Ancient Ruins. Choose a world|Ancient Ruins World 7 of 10 0 of 10 cleared 0/30 ;; Next world| ;; Stage 7-1: The Open Door, Sprint|1 ;; Stage 7-2: The Same Three Stones, Ascent, locked| ;; Stage 7-3: The Hollow Crowns, Sprint, locked| ;; Stage 7-4: The Way Up, Sprint, locked| ;; Stage 7-5: Stone Sentries, Sprint, locked| ;; Stage 7-6: Falling Floors, Sprint, locked| ;; Stage 7-7: Heavy Sleeper, Sprint, locked| ;; Stage 7-8: See You at the Top, Ascent, locked| ;; Stage 7-9: The Golem's Hall, Sprint, locked| ;; Stage 7-10: Stone Idol Golem's Lair, Boss, locked| ;; |Play ;; |Worlds ;; |Satchel ;; |How to Play
+[map 20s] tap [50.62500190734863,185.98436737060547,"1"]
+[map 21s] SKIP ¦ WORLD 7 ¦ TAP TO CONTINUE
+[7-1 23s] SKIP ¦ Next
+[7-1 24s] WORLD 7 · ANCIENT RUINS ¦ The temple door stood slightly open. Meeca had come through here. So, by the look of the floor, had something heavy.
+[7-1 29s] The vines on the old walls hung brown. When he touched one, it didn't move. ¦ Back
+[7-1 32s] He turned to say something to Dot. There was only Flicker, which wasn't the same.
+[7-1 38s] In the first courtyard, ten stone chairs stood in a ring around a cracked floor where a faint sigil still glowed.
+[7-1 44s] Each one had a creature carved into its back: a panther, a crocodile, an owl.
+[7-1 49s] An eleventh chair stood a little apart from the ring, plain, with no carving at all. Dry leaves lay on the seat.
+[7-1 55s] In the middle was a deep dent, worn by someone who'd sat there often, and then stopped.
+[7-1 61s] Pokey
+[7-1 62s] Ten, and him.
+[7-1 64s] From the shadows, something very large began to speak. It took four minutes to say good morning.
+[7-1 68s] Let's go
+[7-1 74s] WORLD 7 · STAGE 7-1 ¦ The Open Door ¦ 7-1 · THE OPEN DOOR Normal ¦ This stage: ¦ reach the shrine
+[7-1 74s] === IN THE LEVEL 7-1
+[7-1 75s] CONFIG WORDS ["name: The Open Door","description: The temple door stands open. Go in.","text: Cracked tiles. Don't stand still.","beats: 1 the first door","beats: 2 the first wait","beats: 3 a crack gives","beats: 4 the third law, used","beats: 4b a wider shaft","beats: 5 along the light","beats: 6 which one first?","beats: 7 by accident","beats: W the wall","beats: J down on to it, and run","beats: 8 the gate nobody reaches","beats: R the loose road","beats: Q the one he leaves open","beats: K step back","beats: 9 the hard place","beats: 10 the quiet end"]
+[7-1 97s] STAGE CLEARED! ¦ Stage 7-1 · The Open Door Normal ¦ NEW MEDALS ¦ Not a scratch! ¦ TIME ¦ 0:00 ¦ SCORE ¦ BEST ¦ – ¦ PETALS ¦ FOES ¦ HITS ¦ Heavy Footprints ¦ The temple floor is scuffed by something heavy that walks very slowly. ¦ Previous ¦ Play again ¦ World map
+[7-1 98s] 0:18 ¦ Next stage 7-2
+[7-1 99s] 0:21 ¦ New!
+[7-1 108s] 2:20
+[7-1 108s] tap Next stage 7-2
+[7-2 109s] WORLD 7 · STAGE 7-2 ¦ The Same Three Stones ¦ 7-2 · THE SAME THREE STONES Normal ¦ This stage: ¦ climb to the top ¦ STAGE CLEARED! ¦ Stage 7-1 · The Open Door Normal ¦ NEW MEDALS ¦ Not a scratch! ¦ TIME ¦ 2:20 ¦ SCORE ¦ BEST ¦ New! ¦ PETALS ¦ FOES ¦ HITS ¦ Heavy Footprints ¦ The temple floor is scuffed by something heavy that walks very slowly. ¦ Previous ¦ Play again ¦ World map
+[7-2 110s] === IN THE LEVEL 7-2
+[7-2 111s] CONFIG WORDS ["name: The Same Three Stones","description: Climb the old wall. Don't get comfortable.","text: That's the one I just stood on.","text: Bless you.","beats: the foot","beats: the first wall","beats: the second wall"]
+[7-2 115s] A NOTE · WORLD 7 ¦ The plain chair ¦ Pokey, I'm fine. I'm tired. ¦ They let us rest in the old temple tonight. I keep thinking someone I love walked here once. I can't think who. ¦ The General stood in front of a plain stone chair for an hour. He didn't sit down. The soldiers wouldn't look at him. Not afraid. Sad. I don't understand it yet. ¦ Love, M. ¦ Close
+[7-2 116s] Flowers grow between the stones. He tells them to take their time.
+[7-2 124s] +1,200
+[7-2 125s] +1,700
+[7-2 125s] +2,250
+[7-2 128s] +1,250
+[7-2 129s] NEW BRONZE MEDAL! ¦ Combo King I
+[7-2 129s] +1,950
+[7-2 130s] +2,700
+[7-2 131s] +3,500
+[7-2 133s] Pokey ¦ Bless you.
+[7-2 134s] +1,750
+[7-2 137s] +3,700
+[7-2 138s] +4,750
+[7-2 139s] +5,850
+[7-2 140s] +7,000
+[7-2 143s] +2,450
+[7-2 144s] +3,750
+[7-2 145s] +5,100
+[7-2 146s] +6,500
+[7-2 147s] NEW SILVER MEDAL! ¦ Combo King II
+[7-2 148s] +1,450
+[7-2 150s] +1,500
+[7-2 151s] +3,050
+[7-2 153s] +1,600
+[7-2 154s] +3,250
+[7-2 155s] +4,950
+[7-2 156s] +6,700
+[7-2 157s] +8,500
+[7-2 158s] +10,350
+[7-2 160s] +1,900
+[7-2 161s] +3,850
+[7-2 164s] +2,050
+[7-2 165s] +4,150
+[7-2 166s] +6,300
+[7-2 168s] +2,200
+[7-2 169s] +4,450
+[7-2 170s] +6,750
+[7-2 171s] +9,100
+[7-2 172s] +11,500
+[7-2 184s] Stage 7-2 · The Same Three Stones Normal ¦ Combo king! ¦ 0:00 ¦ – ¦ They are back in the wall. One of them is looking after you.
+[7-2 185s] Next stage 7-3
+[7-2 185s] 0:47
+[7-2 186s] 1:01
+[7-2 191s] tap Next stage 7-3
+[7-3 192s] WORLD 7 · STAGE 7-3 ¦ The Hollow Crowns ¦ 7-3 · THE HOLLOW CROWNS Normal ¦ This stage: ¦ reach the shrine ¦ STAGE CLEARED! ¦ Stage 7-2 · The Same Three Stones Normal ¦ NEW MEDALS ¦ Combo king! ¦ TIME ¦ 2:20 ¦ SCORE ¦ BEST ¦ PETALS ¦ FOES ¦ HITS ¦ They are back in the wall. One of them is looking after you. ¦ Previous ¦ Play again ¦ World map
+[7-3 193s] === IN THE LEVEL 7-3
+[7-3 194s] CONFIG WORDS ["name: The Hollow Crowns","description: Give everybody back their chair.","text: That's this court. That's me.","text: First one in, first one up.","text: Who did I sit down next?","beats: 1 the chair on its back","beats: 3 his stair","beats: 5 the channel","beats: 6 the bank","beats: 8 the ten"]
+[7-3 197s] Pokey ¦ That's this court. That's me.
+[7-3 208s] Don't tell Dot. She'd have so much to say. Tell her anyway.
+[7-3 210s] First one in, first one up.
+[7-3 215s] Stage 7-3 · The Hollow Crowns Normal ¦ Green thumb! ¦ 0:00 ¦ – ¦ In Your Order ¦ Ten stone friends, in the order you chose. The crocodile looks pleased.
+[7-3 216s] Next stage 7-4
+[7-3 216s] 0:16
+[7-3 217s] 0:20
+[7-3 217s] New!
+[7-3 221s] tap Next stage 7-4
+[7-3 222s] END

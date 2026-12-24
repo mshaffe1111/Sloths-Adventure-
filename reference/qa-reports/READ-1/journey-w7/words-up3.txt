@@ -1,0 +1,35 @@
+[map 11s] Start Screen ¦ WORLD 7 OF 10 ¦ Ancient Ruins ¦ 9 of 10 cleared ¦ STAGE 7-10 · BOSS ¦ Stone Idol Golem's Lair ¦ Find out what the big one wants. ¦ Play ¦ Worlds ¦ Satchel ¦ How to Play
+[map 12s] MAP BUTTONS Back to Start Screen|Start Screen ;; Settings| ;; Previous world| ;; World 7, Ancient Ruins. Choose a world|WORLD 7 OF 10 Ancient Ruins 9 of 10 cleared 18/30 ;; Next world| ;; Stage 7-1: The Open Door, Sprint, 2 stars|1 ;; Stage 7-2: The Same Three Stones, Ascent, 2 stars|2 ;; Stage 7-3: The Hollow Crowns, Sprint, 2 stars|3 ;; Stage 7-4: The Way Up, Sprint, 2 stars|4 ;; Stage 7-5: Stone Sentries, Sprint, 2 stars|5 ;; Stage 7-6: Falling Floors, Sprint, 2 stars|6 ;; Stage 7-7: Heavy Sleeper, Sprint, 2 stars|7 ;; Stage 7-8: See You at the Top, Ascent, 2 stars|8 ;; Stage 7-9: The Golem's Hall, Sprint, 2 stars|9 ;; Stage 7-10: Stone Idol Golem's Lair, Boss| ;; |Play ;; |Worlds ;; |Satchel ;; |How to Play
+[map 12s] tap [294.32813262939453,510.921875,"Stage 7-10: Stone Idol Golem's Lair, Bos"]
+[map 13s] WORLD 7 · STAGE 7-10 ¦ 7-10 · STONE IDOL GOLEM'S LAIR Normal ¦ This stage: ¦ Find out what the big one wants
+[7-10 14s] === IN THE LEVEL 7-10
+[7-10 15s] CONFIG WORDS ["name: Stone Idol Golem's Lair","description: Find out what the big one wants.","goalWords: Find out what the big one wants","beats: he finishes what I began"]
+[7-10 15s] 7-10 · STONE IDOL GOLEM'S LAIR Normal ¦ This stage: ¦ Find out what the big one wants
+[7-10 26s] SKIP ¦ MUCH BETTER ¦ Stone Idol Golem ¦ TAP TO CONTINUE
+[7-10 27s] MUCH BETTER · STONE IDOL GOLEM ¦ Next
+[7-10 28s] In... under... an hour. You are... so... fast.
+[7-10 31s] Pokey ¦ Back
+[7-10 32s] Say that again. Slower. I want to enjoy it.
+[7-10 35s] It... is gone. The way up... is open. None... may... pass... quickly.
+[7-10 40s] Finally. Somebody I can keep up with.
+[7-10 43s] I... have... waited... a thousand... years. For...
+[7-10 48s] Take your time.
+[7-10 50s] I... always... do.
+[7-10 53s] Behind... the itch... there is... a photograph. The General asked me... to keep it... from you. I am... sorry. I do not... think... I should.
+[7-10 55s] Onward
+[7-10 58s] SKIP SCENE
+[7-10 58s] THE REVEAL ¦ The Photograph
+[7-10 61s] THE REVEAL · THE PHOTOGRAPH ¦ Where it had itched, a hollow. Inside, wrapped in cloth, a photograph.
+[7-10 64s] A baby. And whoever's holding her. I know him. I stood at his door once.
+[7-10 69s] He turned it over. There was pencil on the back, in a hand he'd seen on Meeca's birthday cards.
+[7-10 75s] Grandpa.
+[7-10 77s] Before the cape and the club and the red eyes, General Iron-Claw had held her like something that might spill.
+[7-10 82s] Pokey sat down on the stone. He took hold of the satchel strap and didn't let go of it.
+[7-10 87s] She thinks he walked out on her.
+[7-10 90s] He came and took her himself.
+[7-10 92s] Pokey sat in the ruins until the last of the light was gone.
+[7-10 95s] Then he turned the photograph face-down, then face-up, then put it in the satchel beside the note.
+[7-10 100s] The petal on his wrist turned north and held there. He got up.
+[7-10 102s] STAGE CLEARED! ¦ Stage 7-10 · Stone Idol Golem's Lair Normal ¦ Splendid! ¦ Three stars. Pokey is very pleased. ¦ TIME ¦ 0:00 ¦ SCORE ¦ BEST ¦ – ¦ An Unfinished Sentence ¦ The Golem is still working on his sentence. He waves you on, slowly. ¦ Previous ¦ Play again ¦ World map
+[7-10 102s] tap Next stage 8-1
+[7-10 104s] END

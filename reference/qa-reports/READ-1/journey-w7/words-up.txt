@@ -1,0 +1,205 @@
+[map 13s] Start Screen ¦ WORLD 7 OF 10 ¦ Ancient Ruins ¦ 0 of 10 cleared ¦ STAGE 7-1 · SPRINT ¦ The Open Door ¦ The temple door stands open. Go in. ¦ Play ¦ Worlds ¦ Satchel ¦ How to Play
+[map 14s] MAP BUTTONS Back to Start Screen|Start Screen ;; Settings| ;; Previous world| ;; World 7, Ancient Ruins. Choose a world|WORLD 7 OF 10 Ancient Ruins 0 of 10 cleared 0/30 ;; Next world| ;; Stage 7-1: The Open Door, Sprint|1 ;; Stage 7-2: The Same Three Stones, Ascent, locked| ;; Stage 7-3: The Hollow Crowns, Sprint, locked| ;; Stage 7-4: The Way Up, Sprint, locked| ;; Stage 7-5: Stone Sentries, Sprint, locked| ;; Stage 7-6: Falling Floors, Sprint, locked| ;; Stage 7-7: Heavy Sleeper, Sprint, locked| ;; Stage 7-8: See You at the Top, Ascent, locked| ;; Stage 7-9: The Golem's Hall, Sprint, locked| ;; Stage 7-10: Stone Idol Golem's Lair, Boss, locked| ;; |Play ;; |Worlds ;; |Satchel ;; |How to Play
+[map 14s] tap [46.00000190734863,242.015625,"1"]
+[map 15s] SKIP ¦ WORLD 7 ¦ TAP TO CONTINUE
+[7-1 17s] WORLD 7 · ANCIENT RUINS ¦ SKIP ¦ Next
+[7-1 18s] The temple door stood slightly open. Meeca had come through here. So, by the look of the floor, had something heavy.
+[7-1 22s] The vines on the old walls hung brown. When he touched one, it didn't move. ¦ Back
+[7-1 27s] He turned to say something to Dot. There was only Flicker, which wasn't the same.
+[7-1 33s] In the first courtyard, ten stone chairs stood in a ring around a cracked floor where a faint sigil still glowed.
+[7-1 38s] Each one had a creature carved into its back: a panther, a crocodile, an owl.
+[7-1 44s] An eleventh chair stood a little apart from the ring, plain, with no carving at all. Dry leaves lay on the seat.
+[7-1 49s] In the middle was a deep dent, worn by someone who'd sat there often, and then stopped.
+[7-1 54s] Pokey
+[7-1 55s] Ten, and him.
+[7-1 57s] From the shadows, something very large began to speak. It took four minutes to say good morning.
+[7-1 60s] Let's go
+[7-1 65s] WORLD 7 · STAGE 7-1 ¦ The Open Door ¦ 7-1 · THE OPEN DOOR Normal ¦ This stage: ¦ reach the shrine
+[7-1 65s] === IN THE LEVEL 7-1
+[7-1 66s] CONFIG WORDS ["name: The Open Door","description: The temple door stands open. Go in.","text: Cracked tiles. Don't stand still.","beats: 1 the first door","beats: 2 the first wait","beats: 3 a crack gives","beats: 4 the third law, used","beats: 4b a wider shaft","beats: 5 along the light","beats: 6 which one first?","beats: 7 by accident","beats: W the wall","beats: J down on to it, and run","beats: 8 the gate nobody reaches","beats: R the loose road","beats: Q the one he leaves open","beats: K step back","beats: 9 the hard place","beats: 10 the quiet end"]
+[7-1 87s] STAGE CLEARED! ¦ Stage 7-1 · The Open Door Normal ¦ NEW MEDALS ¦ Not a scratch! ¦ Pokey got through without a single bump. ¦ TIME ¦ 0:00 ¦ SCORE ¦ BEST ¦ – ¦ PETALS ¦ HITS TAKEN ¦ FOES ¦ Heavy Footprints ¦ The temple floor is scuffed by something heavy that walks very slowly. ¦ Previous ¦ Play again ¦ World map
+[7-1 88s] Next stage 7-2
+[7-1 88s] 0:12
+[7-1 88s] 0:19
+[7-1 89s] 0:20
+[7-1 89s] New!
+[7-1 97s] 2:20
+[7-1 97s] tap Next stage 7-2
+[7-2 97s] WORLD 7 · STAGE 7-2 ¦ The Same Three Stones ¦ 7-2 · THE SAME THREE STONES Normal ¦ This stage: ¦ climb to the top
+[7-2 99s] === IN THE LEVEL 7-2
+[7-2 99s] CONFIG WORDS ["name: The Same Three Stones","description: Climb the old wall. Don't get comfortable.","text: That's the one I just stood on.","text: Bless you.","beats: the foot","beats: the first wall","beats: the second wall"]
+[7-2 103s] A NOTE · WORLD 7 ¦ The plain chair ¦ Pokey, I'm fine. I'm tired. ¦ They let us rest in the old temple tonight. I keep thinking someone I love walked here once. I can't think who. ¦ The General stood in front of a plain stone chair for an hour. He didn't sit down. The soldiers wouldn't look at him. Not afraid. Sad. I don't understand it yet. ¦ Love, M. ¦ Close ¦ Saved in Pokey's satchel
+[7-2 104s] Flowers grow between the stones. He tells them to take their time.
+[7-2 107s] +1,150
+[7-2 111s] +1,200
+[7-2 112s] +1,700
+[7-2 112s] +2,250
+[7-2 115s] NEW BRONZE MEDAL! ¦ Combo King I
+[7-2 115s] +1,250
+[7-2 116s] +1,950
+[7-2 117s] +2,700
+[7-2 118s] +3,500
+[7-2 120s] Pokey ¦ Bless you.
+[7-2 121s] +1,750
+[7-2 123s] +3,700
+[7-2 124s] +4,750
+[7-2 125s] +5,850
+[7-2 126s] +7,000
+[7-2 129s] +2,450
+[7-2 130s] +3,750
+[7-2 131s] +5,100
+[7-2 132s] +6,500
+[7-2 133s] NEW SILVER MEDAL! ¦ Combo King II
+[7-2 133s] +7,950
+[7-2 135s] +1,500
+[7-2 136s] +3,050
+[7-2 138s] +1,600
+[7-2 139s] +3,250
+[7-2 140s] +4,950
+[7-2 141s] +6,700
+[7-2 142s] +8,500
+[7-2 143s] +10,350
+[7-2 145s] +1,900
+[7-2 146s] +3,850
+[7-2 149s] +2,050
+[7-2 150s] +4,150
+[7-2 151s] +6,300
+[7-2 153s] +2,200
+[7-2 154s] +4,450
+[7-2 155s] +6,750
+[7-2 156s] +9,100
+[7-2 157s] +11,500
+[7-2 169s] STAGE CLEARED! ¦ Stage 7-2 · The Same Three Stones Normal ¦ NEW MEDALS ¦ Combo king! ¦ A chain of 46 hits. Pokey surprised himself. ¦ TIME ¦ 0:00 ¦ SCORE ¦ BEST ¦ – ¦ PETALS ¦ HITS TAKEN ¦ FOES ¦ They are back in the wall. One of them is looking after you. ¦ Previous ¦ Play again ¦ World map
+[7-2 170s] 0:49 ¦ Next stage 7-3
+[7-2 170s] 0:58
+[7-2 171s] New!
+[7-2 176s] 2:20 ¦ YOUR BEST
+[7-2 176s] tap Next stage 7-3
+[7-3 177s] WORLD 7 · STAGE 7-3 ¦ The Hollow Crowns ¦ 7-3 · THE HOLLOW CROWNS Normal ¦ This stage: ¦ reach the shrine ¦ STAGE CLEARED! ¦ Stage 7-2 · The Same Three Stones Normal ¦ Combo king! ¦ A chain of 46 hits. Pokey surprised himself. ¦ TIME ¦ 2:20 ¦ SCORE ¦ YOUR BEST ¦ PETALS ¦ HITS TAKEN ¦ FOES ¦ They are back in the wall. One of them is looking after you. ¦ Previous ¦ Play again ¦ World map
+[7-3 179s] === IN THE LEVEL 7-3
+[7-3 179s] CONFIG WORDS ["name: The Hollow Crowns","description: Give everybody back their chair.","text: That's this court. That's me.","text: First one in, first one up.","text: Who did I sit down next?","beats: 1 the chair on its back","beats: 3 his stair","beats: 5 the channel","beats: 6 the bank","beats: 8 the ten"]
+[7-3 183s] Pokey ¦ That's this court. That's me.
+[7-3 194s] Don't tell Dot. She'd have so much to say. Tell her anyway.
+[7-3 195s] First one in, first one up.
+[7-3 201s] Stage 7-3 · The Hollow Crowns Normal ¦ NEW MEDALS ¦ Green thumb! ¦ Every last flower, gathered. ¦ 0:00 ¦ BEST ¦ – ¦ In Your Order ¦ Ten stone friends, in the order you chose. The crocodile looks pleased.
+[7-3 201s] Next stage 7-4
+[7-3 202s] 0:19
+[7-3 202s] 0:21 ¦ New!
+[7-3 207s] tap Next stage 7-4
+[7-4 207s] WORLD 7 · STAGE 7-4 ¦ The Way Up ¦ 7-4 · THE WAY UP Normal ¦ This stage: ¦ reach the shrine ¦ STAGE CLEARED! ¦ Stage 7-3 · The Hollow Crowns Normal ¦ Green thumb! ¦ Every last flower, gathered. ¦ TIME ¦ 2:20 ¦ SCORE ¦ BEST ¦ PETALS ¦ HITS TAKEN ¦ FOES ¦ In Your Order ¦ Ten stone friends, in the order you chose. The crocodile looks pleased. ¦ Previous ¦ Play again ¦ World map
+[7-4 209s] === IN THE LEVEL 7-4
+[7-4 210s] CONFIG WORDS ["name: The Way Up","description: Climb up through the temple. Nobody here will tell you the way.","text: Whoa! Lean left, lean right!","text: Statues! Steer round them.","text: Planks across! Flick up, jump!","text: No floor! Jump!","text: Low beam! Thumb down, duck!","text: Crates! Jump them, or go round.","text: Light! There is an end!","text: Lean now, for the next floor.","text: No, no. My fault.","text: Oh. There are two of you.","text: Somebody's still up there.","text: Both at the same time.","beats: the hall and his slide","beats: the ride and the way up"]
+[7-4 217s] +1,200
+[7-4 223s] +1,500
+[7-4 223s] +2,100
+[7-4 224s] +2,750
+[7-4 225s] +3,450
+[7-4 226s] +4,200
+[7-4 227s] +5,000
+[7-4 228s] +5,850
+[7-4 229s] +6,750
+[7-4 230s] +7,700
+[7-4 231s] +8,700
+[7-4 232s] +9,750
+[7-4 233s] +10,850
+[7-4 234s] +12,000
+[7-4 237s] +2,450
+[7-4 238s] +3,750
+[7-4 239s] +5,100
+[7-4 240s] +6,500
+[7-4 241s] +7,950
+[7-4 242s] +9,450
+[7-4 244s] +1,550
+[7-4 245s] +3,150
+[7-4 246s] +4,800
+[7-4 249s] Stage 7-4 · The Way Up Normal ¦ NEW MEDAL ¦ Flawless! ¦ Every flower gathered, not a scratch. ¦ 0:00 ¦ – ¦ Old Words ¦ Words cut into an old stone by the path: SLOW IS NOT STOPPED.
+[7-4 249s] Next stage 7-5
+[7-4 250s] 0:27
+[7-4 250s] 0:38
+[7-4 251s] New!
+[7-4 255s] YOUR BEST
+[7-4 255s] tap Next stage 7-5
+[7-5 255s] WORLD 7 · STAGE 7-5 ¦ Stone Sentries ¦ 7-5 · STONE SENTRIES Normal ¦ This stage: ¦ reach the shrine
+[7-5 257s] === IN THE LEVEL 7-5
+[7-5 257s] CONFIG WORDS ["name: Stone Sentries","description: Find out who is awake.","text: I'm the loudest thing in these ruins. That has never happened before.","text: In here, a punch is a knock.","text: Every statue faces the temple, waiting for someone to finish a sentence.","text: Good afternoon. Don't get up.","beats: 1 the loudest thing","beats: 2 the first sleeper","beats: 3 the first cracks","beats: 4 they all look there","beats: 5 who is awake","beats: 6 a door for one","beats: 7 a door for two","beats: 8 the prints","beats: 9 all three","beats: 10 the sill"]
+[7-5 261s] Pokey ¦ I'm the loudest thing in these ruins. That has never happened before.
+[7-5 270s] +1,200
+[7-5 271s] +1,700
+[7-5 272s] +2,250
+[7-5 275s] +1,250
+[7-5 278s] +1,450
+[7-5 281s] +1,650
+[7-5 282s] +2,550
+[7-5 291s] He tells the ruins "I'm fine." Nobody argues. Flicker blinks.
+[7-5 303s] +1,600
+[7-5 306s] SKIP SCENE ¦ TAP TO CONTINUE
+[7-5 307s] WORLD 7 ¦ The Quiet
+[7-5 309s] WORLD 7 · THE QUIET ¦ Next
+[7-5 310s] Excuse me. Do you know the way up?
+[7-5 316s] Back
+[7-5 316s] The statue said nothing.
+[7-5 319s] Thanks for not interrupting.
+[7-5 322s] Further in, he stopped to listen to the quiet.
+[7-5 324s] Dot would say this place is older than the river, and she'd have a number. She'd have it written down.
+[7-5 329s] He left a gap after it, for the answer. Flicker didn't fill it.
+[7-5 335s] He hummed to fill it, badly.
+[7-5 336s] Onward
+[7-5 337s] STAGE CLEARED! ¦ Stage 7-5 · Stone Sentries Normal ¦ NEW MEDAL ¦ Green thumb! ¦ Every last flower, gathered. ¦ TIME ¦ 0:00 ¦ SCORE ¦ BEST ¦ – ¦ PETALS ¦ HITS TAKEN ¦ FOES ¦ Quiet Halls ¦ The halls are quiet now. The quiet is louder without Dot. ¦ Previous ¦ Play again ¦ World map
+[7-5 337s] tap Next stage 7-6
+[7-6 338s] WORLD 7 · STAGE 7-6 ¦ Falling Floors ¦ 7-6 · FALLING FLOORS Normal ¦ This stage: ¦ dig your own way down ¦ STAGE CLEARED! ¦ Stage 7-5 · Stone Sentries Normal ¦ NEW MEDAL ¦ Green thumb! ¦ Every last flower, gathered. ¦ TIME ¦ 0:00 ¦ SCORE ¦ BEST ¦ – ¦ PETALS ¦ HITS TAKEN ¦ FOES ¦ Quiet Halls ¦ The halls are quiet now. The quiet is louder without Dot. ¦ Previous ¦ Play again ¦ World map
+[7-6 340s] === IN THE LEVEL 7-6
+[7-6 341s] CONFIG WORDS ["name: Falling Floors","description: Dig your way down. The floors are old.","hears: No cats this time. I just want to sit beside him.","text: I hold it up. Then I go.","text: What I dig in there falls out here.","text: Dead end. That cracked stone behind me?","beats: 1 the empty hall","beats: 2 the first dig, hall 1, down","beats: 3 the second dig, hall 2, through","beats: 4 the first cracked floors, in the light","beats: 5 everything at once","beats: 6 the deep dig, hall 3, save, then up","beats: 7 the hand lies open","beats: 8 the last floor"]
+[7-6 348s] Pokey ¦ No cats this time. I just want to sit beside him.
+[7-6 356s] Flicker's quiet. When I say Meeca's name, his light goes funny.
+[7-6 360s] +1,050
+[7-6 365s] +1,650
+[7-6 366s] +2,300
+[7-6 374s] +2,550
+[7-6 377s] Stage 7-6 · Falling Floors Normal ¦ Combo king! ¦ A chain of 16 hits. Pokey surprised himself. ¦ Falling Dust ¦ Dust is still falling from the ceiling. The hole up there has your shape.
+[7-6 377s] Next stage 7-7
+[7-6 377s] 0:23
+[7-6 378s] 0:34
+[7-6 378s] 0:35 ¦ New!
+[7-6 387s] 2:20 ¦ YOUR BEST
+[7-6 387s] tap Next stage 7-7
+[7-7 388s] WORLD 7 · STAGE 7-7 ¦ Heavy Sleeper ¦ 7-7 · HEAVY SLEEPER Normal ¦ This stage: ¦ reach the shrine
+[7-7 388s] === IN THE LEVEL 7-7
+[7-7 389s] CONFIG WORDS ["name: Heavy Sleeper","description: Somebody small is a long way from home.","text: What's so funny?","text: I can push. I can't pull.","text: A ledge just Dot's size, for complaining from. I check it anyway.","beats: room hand","beats: room rest","beats: room arms","beats: the way out"]
+[7-7 395s] NEW SILVER MEDAL! ¦ Thorn Finder
+[7-7 396s] SKIP TO FIGHT ¦ TAP TO CONTINUE
+[7-7 396s] SECRET BOSS ¦ Thornbark ¦ Find the secret gate ¦ +40 points
+[7-7 398s] SECRET BOSS · THORNBARK ¦ Next
+[7-7 399s] Leave my hollow, little sloth. The thorns do not like visitors. Today, neither do I.
+[7-7 420s] Pokey ¦ Back
+[7-7 421s] Meeca's grandma told me about you. The thorns did this, didn't they?
+[7-7 427s] I would not kneel. The others did. So the thorns came to teach me how.
+[7-7 431s] I cannot hold them much longer. Run. Please.
+[7-7 434s] A red glow means an attack is coming. A hook or Mega Punch breaks it. Hit him when he tires. ¦ FIGHT!
+[7-7 436s] Secret guardian ¦ Secret stage ¦ Thornbark's Hollow ¦ Pokey He copies me. Wait for the red glow. ¦ Let's go!
+[7-7 439s] SECRET STAGE
+[7-7 440s] Secret · Thornbark's Hollow
+[7-7 441s] THORNBARK ¦ 28 hits left
+[7-7 448s] +1,200
+[7-7 457s] −1
+[7-8 475s] −1 ¦ THORNBARK ¦ 28 hits left
+[7-8 497s] TUCKERED OUT! ¦ Stage S-1 · Thornbark's Hollow ¦ Out of lives ¦ Meeca believes in you. So does Dot. Dot is just louder about it. ¦ SCORE ¦ TIME ¦ 0:54 ¦ Your stars and finished stages are safe. ¦ Continue from checkpoint ¦ Start over ¦ World map
+[7-8 499s] SECRET STAGE ¦ Thornbark's Hollow
+[7-8 529s] === IN THE LEVEL 7-8
+[7-8 530s] CONFIG WORDS ["name: Thornbark's Hollow","description: The Jungle Guardian was twisted by the thorns. Only a true sloth hero can free him.","dialogueIntro: None... may... pass. Take... your time."]
+[7-8 542s] SKIP ¦ VICTORY ¦ Thornbark ¦ TAP TO CONTINUE
+[7-8 543s] VICTORY · THORNBARK ¦ Next
+[7-8 543s] They are gone. I can hear myself think. It is very loud in here.
+[7-8 547s] Back
+[7-8 547s] A sloth. They sent a sloth? No. Nobody sent you.
+[7-8 552s] Pokey
+[7-8 553s] I didn't beat them. I just kept coming back until they got tired of me.
+[7-8 558s] You were right, you know. Not to kneel.
+[7-8 561s] I have not heard that since the Pact. The keeper before her sat in my roots through the long afternoons, humming.
+[7-8 566s] Your Meeca hums the same song. Tell her an old tree is listening.
+[7-8 571s] Take this Thorn Heart. Go and bring your Meeca home.
+[7-8 573s] Onward
+[7-8 576s] THORNBARK IS FREE! ¦ Secret stage · Thornbark's Hollow Normal ¦ 0:00 ¦ BEST ¦ – ¦ HITS TAKEN ¦ LIVES LOST ¦ FOES ¦ Thorn Heart earned! ¦ The thorns fall away and the Jungle Guardian is himself again. His gift: one extra heart, for every stage from now on. ¦ Previous ¦ Play again
+[7-8 577s] Back to the map
+[7-8 577s] 1:32
+[7-8 577s] 2:20
+[7-8 578s] New!

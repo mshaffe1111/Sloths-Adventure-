@@ -1,0 +1,43 @@
+[map 12s] Start Screen ¦ WORLD 7 OF 10 ¦ Ancient Ruins ¦ 6 of 10 cleared ¦ STAGE 7-7 · SPRINT ¦ Heavy Sleeper ¦ Somebody small is a long way from home. ¦ Play ¦ Worlds ¦ Satchel ¦ How to Play
+[map 12s] MAP BUTTONS Back to Start Screen|Start Screen ;; Settings| ;; Previous world| ;; World 7, Ancient Ruins. Choose a world|WORLD 7 OF 10 Ancient Ruins 6 of 10 cleared 12/30 ;; Next world| ;; Stage 7-1: The Open Door, Sprint, 2 stars|1 ;; Stage 7-2: The Same Three Stones, Ascent, 2 stars|2 ;; Stage 7-3: The Hollow Crowns, Sprint, 2 stars|3 ;; Stage 7-4: The Way Up, Sprint, 2 stars|4 ;; Stage 7-5: Stone Sentries, Sprint, 2 stars|5 ;; Stage 7-6: Falling Floors, Sprint, 2 stars|6 ;; Stage 7-7: Heavy Sleeper, Sprint|7 ;; Stage 7-8: See You at the Top, Ascent, locked| ;; Stage 7-9: The Golem's Hall, Sprint, locked| ;; Stage 7-10: Stone Idol Golem's Lair, Boss, locked| ;; |Play ;; |Worlds ;; |Satchel ;; |How to Play
+[map 12s] tap [95.65624618530273,380.078125,"7"]
+[map 13s] WORLD 7 · STAGE 7-7 ¦ 7-7 · HEAVY SLEEPER Normal ¦ This stage: ¦ reach the shrine
+[7-7 14s] === IN THE LEVEL 7-7
+[7-7 15s] CONFIG WORDS ["name: Heavy Sleeper","description: Somebody small is a long way from home.","text: What's so funny?","text: I can push. I can't pull.","text: A ledge just Dot's size, for complaining from. I check it anyway.","beats: room hand","beats: room rest","beats: room arms","beats: the way out"]
+[7-7 16s] STAGE CLEARED! ¦ Stage 7-7 · Heavy Sleeper Normal ¦ Splendid! ¦ Three stars. Pokey is very pleased. ¦ TIME ¦ 2:20 ¦ SCORE ¦ BEST ¦ Asleep ¦ It is quiet behind you. Somebody small is asleep, and somebody big has him. ¦ Next stage 7-8 ¦ Previous ¦ Play again ¦ World map
+[7-7 16s] tap Next stage 7-8
+[7-8 17s] WORLD 7 · STAGE 7-8 ¦ See You at the Top ¦ 7-8 · SEE YOU AT THE TOP Normal ¦ This stage: ¦ climb to the top ¦ STAGE CLEARED! ¦ Stage 7-7 · Heavy Sleeper Normal ¦ Splendid! ¦ Three stars. Pokey is very pleased. ¦ TIME ¦ 2:20 ¦ SCORE ¦ BEST ¦ Asleep ¦ It is quiet behind you. Somebody small is asleep, and somebody big has him. ¦ Previous ¦ Play again ¦ World map
+[7-8 18s] === IN THE LEVEL 7-8
+[7-8 19s] CONFIG WORDS ["name: See You at the Top","description: Climb the tower. He takes the other side.","text: You take that side. I'll knock.","beats: you go one way, he goes the other"]
+[7-8 27s] +1,200
+[7-8 28s] +1,600
+[7-8 29s] +2,050
+[7-8 30s] +2,550
+[7-8 31s] +3,100
+[7-8 32s] +3,700
+[7-8 33s] NEW BRONZE MEDAL! ¦ Combo King I
+[7-8 35s] +1,350
+[7-8 36s] +2,100
+[7-8 37s] Pokey ¦ Slide down beside the fern to search it.
+[7-8 51s] Stage 7-8 · See You at the Top Normal ¦ A Way In ¦ The door at the very top of the temple leads down. ¦ Next stage 7-9
+[7-8 51s] tap Next stage 7-9
+[7-9 51s] WORLD 7 · STAGE 7-9 ¦ The Golem's Hall ¦ 7-9 · THE GOLEM'S HALL Normal ¦ This stage: ¦ all four through the hall
+[7-9 52s] === IN THE LEVEL 7-9
+[7-9 52s] CONFIG WORDS ["name: The Golem's Hall","description: Get all four of you through the hall.","beats: the brow"]
+[7-9 62s] STAGE CLEARED! ¦ Stage 7-9 · The Golem's Hall Normal ¦ Splendid! ¦ Three stars. Pokey is very pleased. ¦ TIME ¦ 2:20 ¦ SCORE ¦ BEST ¦ A Long Good Morning ¦ He has said GOOD. The MORNING may take a little longer. ¦ Next stage 7-10 ¦ Previous ¦ Play again ¦ World map
+[7-9 62s] tap Next stage 7-10
+[7-10 63s] WORLD 7 · STAGE 7-10 ¦ Stone Idol Golem's Lair ¦ 7-10 · STONE IDOL GOLEM'S LAIR Normal ¦ This stage: ¦ Find out what the big one wants
+[7-10 63s] === IN THE LEVEL 7-10
+[7-10 64s] CONFIG WORDS ["name: Stone Idol Golem's Lair","description: Find out what the big one wants.","goalWords: Find out what the big one wants","beats: he finishes what I began"]
+[7-10 75s] SKIP ¦ MUCH BETTER ¦ Stone Idol Golem ¦ TAP TO CONTINUE
+[7-10 76s] MUCH BETTER · STONE IDOL GOLEM ¦ Next
+[7-10 77s] In... under... an hour. You are... so... fast.
+[7-10 80s] Pokey ¦ Back
+[7-10 81s] Say that again. Slower. I want to enjoy it.
+[7-10 83s] It... is gone. The way up... is open. None... may... pass... quickly.
+[7-10 88s] Finally. Somebody I can keep up with.
+[7-10 91s] I... have... waited... a thousand... years. For...
+[7-10 96s] Take your time.
+[7-10 99s] I... always... do.
+[7-10 101s] Behind... the itch... there is... a photograph. The General asked me... to keep it... from you. I am... sorry. I do not... think... I should.
+[7-10 101s] END
