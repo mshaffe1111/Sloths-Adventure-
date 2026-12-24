@@ -15,7 +15,7 @@ import { DOT_HINTS } from './finds.ts';
 import { DOT_LINES } from './dotLinesData.ts';
 import { stageLine } from './wayside.ts';
 import { layDirect, type Beat, type DirectLayout, type Setting } from './direct/lay.ts';
-import { build68, LAST, LEVEL_68, LINE_IDS_68, LINES_68, TREE68 } from './direct/level68.ts';
+import { build68, CRUX, DOOR, LAST, LEVEL_68, LINE_IDS_68, LINES_68, TREE68 } from './direct/level68.ts';
 import { withGoals } from './goals.ts';
 import { easyStage } from './easyMode.ts';
 import { validateStage } from './levelCheck.ts';
@@ -115,6 +115,51 @@ test('NO CLIMB DROWNS THE LEDGE HE LEFT: at the top of each, and as high over th
   });
 });
 
+test('NOWHERE IN THE RISEN SEA IS HE KEPT: low or high in it, thumb to the left with a flick now and then, he comes up at the ruins and stands there; held right, no wood holds him down', () => {
+  // (12-23, tried by hand: at the world's edge, under the door, there were 40 px with nothing over them to get onto; and the first of the last holds kept him under, against its tree)
+  for (const s of SETTINGS) for (const x of [30, 170, 420, 700, 900]) for (const from of [4284, 3850]) for (const way of ['left', 'right'] as const) played(s, ({ rp, run, at, gray, p, e, up }) => {
+    e.checkpoint = { x: 780, y: F - 4338 };
+    gray(3446, 4160); at(LAST.x0 + 60, LAST.up + 220); run(200);
+    if (x === 700 && from === 3850) return; // (on the liana there: he holds on till he lets go)
+    at(x, from); p.grounded = false;
+    let ok = false;
+    for (let t = 0; t < 450 && !ok; t++) { rp.frame({ [way]: true, ...(way === 'left' && t % 20 < 6 ? { jump: true, press: t % 20 === 0 } : {}) }); ok = p.grounded && up() > 4320 || (way === 'right' && !!p.swim && up() > 4270 && p.x > 1200); }
+    assert.ok(ok, `${s}: from ${x},${from}, ${way}: he is at ${Math.round(p.x)},${up()}`);
+  });
+});
+
+test('STRAIGHT AT THE DOOR HE SEES: he swims left and in under it, knows of no steps behind him, and is at the door, ten times of ten on each setting, by plain hops only', () => {
+  // (READ-1 and SCOUT-W6, 12-23: there was no way up on that side. A flick out of still water lifts him 80 px, a plain hop 98: the stair on the left is made for those)
+  for (const s of SETTINGS) for (let k = 0; k < 10; k++) played(s, ({ rp, run, at, gray, p, e, up }) => {
+    e.checkpoint = { x: 780, y: F - 4338 };
+    gray(3446, 4160); at(LAST.x0 + 60, LAST.up + 220); run([70, 100, 130][k % 3]);
+    if (k % 2) { Object.assign(p, { x: 400 + 60 * k, vx: 0, vy: 0, grounded: false, swim: undefined }); p.y = F - 4100; }
+    let aim = 0, n = 0, dry = false, t = 0;
+    for (; t < 900 && !e.exitTotemReached; t++, n++) {
+      dry = !p.swim && (p.grounded || dry);
+      if (p.grounded || !aim) aim = up() > 4495 ? DOOR : up() > 4440 ? 260 : p.x < 215 ? (up() > 4375 ? 158 : 50) : DOOR;
+      if (n >= 24 + 3 * k || (p.grounded && up() < 4495 && n > 14 && Math.abs(aim - p.x) < 125)) n = 0;
+      rp.frame({ ...(!dry || p.x > aim + 12 ? { left: true } : p.x < aim - 12 ? { right: true } : {}), ...(n < (dry ? 12 : 6) ? { jump: true, press: n === 0 } : {}) });
+    }
+    assert.ok(e.exitTotemReached, `${s} ${k}: after ${t / 30} s he is at ${Math.round(p.x)},${up()}`);
+  });
+});
+
+test('THE BOARD OVER THE CRUX\'S LIANA: whoever comes down on it stands on it; the liana under it never takes him through the wood', () => {
+  // (ENG-BOTS2, 12-23: it leaned his way, and its reach went over its own top: 11 in 100 of a sure hand's goes)
+  for (const s of SETTINGS) for (let ph = 0; ph < 90; ph += 6) for (const second of [6, 10, 14, 18]) for (const leaf of [false, true]) played(s, ({ run, at, gray, p, e, up }) => {
+    // (off the end of the last root, a leap and a second one, with and without the leaf: as he comes to it)
+    e.checkpoint = { x: 1862, y: F - 3720 }; gray(3200, 3850); run(ph); at(CRUX.last[1] - 70, CRUX.last[2] + 220);
+    for (let i = 0; i < 40 && p.x < CRUX.last[1] - 10; i++) run(1, { right: true });
+    for (let i = 0; i < 90 && up() > CRUX.bough + 60; i++) {
+      const was = up();
+      run(1, { right: true, jump: i < 5 || (i >= second && (leaf || i < second + 5)), press: i === 0 || i === second });
+      if (p.isVineSwinging) { assert.ok(was < CRUX.bough + 190, `${s}: ${ph} frames in, second leap at ${second}: the liana has him through the board, from ${was} to ${Math.round(p.x)},${up()}`); break; }
+      if (p.grounded && i > 6) { for (let k = 0; k < 40; k++) { run(1); assert.ok(!p.isVineSwinging, `${s}: ${ph} frames in: it takes him off the board`); } break; }
+    }
+  });
+});
+
 test('THE END: he waits on the last branch, the gray goes clear, comes up and carries him to the steps, and up them he is at the door; late costs nothing, and early costs one heart, not the level', () => {
   for (const s of SETTINGS) for (const wait of [3, 12]) played(s, ({ rp, run, at, gray, kind, p, e, up }) => {
     e.checkpoint = { x: 1900, y: F - 3720 };
@@ -123,7 +168,7 @@ test('THE END: he waits on the last branch, the gray goes clear, comes up and ca
     run(wait * 30);
     assert.equal(kind(), 'clear', `${s}: still gray after ${wait} s`);
     let t = 0;
-    for (; t < 300 && !(p.grounded && up() > 4540); t++) rp.frame({ left: true, ...(t % 20 < 6 ? { jump: true, press: t % 20 === 0 } : {}) });
+    for (; t < 300 && !(p.grounded && up() > 4500); t++) rp.frame({ left: true, ...(t % 20 < 6 ? { jump: true, press: t % 20 === 0 } : {}) });
     assert.ok(t < 300 && p.hp === 5, `${s}: waited ${wait} s, then at ${Math.round(p.x)},${up()} with ${p.hp} hearts`);
   });
   // (his thumb held toward the steps is enough to get him out of the water)
