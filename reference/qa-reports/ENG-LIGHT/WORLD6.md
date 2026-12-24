@@ -20,7 +20,7 @@ Built on ENG-W6A's base, one commit a look. Stills: `pics-w6/`. World 5's part i
 | 6-2 gets late | one cream picture for 105 s | from beat 8 the day turns to honey as he goes: the same trees, honey's sky, each trunk and bank in the light of its own place | `hourRow.ts`, `hours` in lay.ts | 47f5f5fdc | accepted |
 | the light's haze in 6-9 | ended in a ruled line across the bank | melts away at its foot | `waterLightArt.ts` footAt | 47f5f5fdc | accepted |
 | water at the rock | its white top stopped in the air, a dark box over the sand | both go on to the rock as far as the light | `openWaterArt.ts` drawPatchEnds, drawBedEnds | 248cc6bbf | sent 7:37 PM |
-| 6-9's forest at noon, upright | with the roof lifted the far trunks met themselves in a diamond: the sky was the painting turned over | the forest closes in crowns over the trunks, cut from 6-9's and 6-2's own paintings; the bright opening kept. Only this picture has the fold: the other ten World 6 skies were looked at | `w6roof-far.webp`, `w6roof-sky.webp`; `tools/art/w6/rooftop.py` | this commit | to be judged |
+| 6-9's forest at noon, upright | with the roof lifted the far trunks met themselves in a diamond: the sky was the painting turned over | the forest closes in crowns over the trunks, cut from 6-9's and 6-2's own paintings; the bright opening kept. Only this picture has the fold: the other ten World 6 skies were looked at | `w6roof-far.webp`, `w6roof-sky.webp`; `tools/art/w6/rooftop.py` | 7deeef66f | accepted |
 
 ## Speed (upright pays most; each cut shows the same picture, or a step of one here and there)
 | cut | how | code | commit |
@@ -41,7 +41,7 @@ Built on ENG-W6A's base, one commit a look. Stills: `pics-w6/`. World 5's part i
 | | before (ENG-W6MUD) | now | middle, 6-9 and 4-3 | frames over 50 ms | on |
 |---|---|---|---|---|---|
 | upright | 1.30 | 1.150 | 20.7 and 18.0 ms | 10, none over 85 | a3383d02a, `69-walk-upright.txt` |
-| sideways | 1.16 | 1.047 | 24.4 and 23.3 ms | 43, one of 101 at x 28,132 | 6fe3b32d1, `69-walk-sideways.txt`; not walked again on a3383d02a |
+| sideways | 1.16 | 0.981 | 25.7 and 26.2 ms | 57, none over 85 (4-3: 63, worst 93) | 977312cb0, with SCOUT-W6's half-size dark, `69-walk-sideways.txt`; 1.047 on 6fe3b32d1 without it |
 
 The picture: old beside new at 11 steps upright and 6 sideways, `pics-w6/69-speed-old-new-*.jpg`. More than 8 of 255 apart: at most 0.32% of the px upright, over half of those the bright line that is gone; 0.02% sideways. Live levels at 4 places each (1-1, 2-6, 3-3, 4-3, 5-2, 8-1; upright only): 2-6, 3-3, 4-3 and 5-2 the same to the px. 1-1 and 8-1 differ in some runs, and by the same px when old is set beside old.
 
