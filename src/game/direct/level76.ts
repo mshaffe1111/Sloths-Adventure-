@@ -116,7 +116,7 @@ export function level76Layout(s: Setting): DirectLayout {
   const P = PALM_ROW, d = PALM[s], F = y + P.sill, height = foot + 40, a = x + P.bank - 200, b = a + d.finger, w = d.tiles * d.tile, end = b + w, base = height + d.deep, up = F - P.up;
   marks.palm = { a, b, end, F };
   beat('8 the last floor', end + P.out + P.beyond, {
-    floors: [rock(x, a, y), rock(b - P.wall, b, up - 260, P.up + 260 - P.head), rock(end, end + P.out + P.beyond, up), rock(a, end, base, 100)],
+    floors: [rock(x, a, y), { ...rock(b - P.wall, b, up - 260, P.up + 260 - P.head), stone: 'court' }, rock(end, end + P.out + P.beyond, up), rock(a, end, base, 100)],
     flags: [{ x: a - 200, floor: y }], whole: palmRoom(a, end, F),
     petals: [1, 2, 3].map((k) => ({ x: (b + end) / 2, floor: F - 130 - 130 * k, n: 1 })),
     faces: [{ x: a + d.finger / 2, floor: F, w: d.finger, bends: d.bends, hand: true, rise: base - F + P.up, speed: d.speed, ...palmSoon(s), shines: { from: height, to: F, out: height + 120 }, answer: { x: b + w / 2, floor: base, w: w - 4 }, groove: [{ x: a + d.finger / 2, y: F + 20 }, { x: a + d.finger / 2, y: base }] }],

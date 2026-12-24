@@ -22,4 +22,4 @@ export class CourtWallPiece implements StagePiece {
     for (const q of this.walls) if (!q.p.broken && q.p.x < x1 && q.p.x + q.p.width > x0 && q.p.y < y1 && q.p.y + q.p.height > y0) drawCourtWall(ctx, q);
   }
 }
-export const COURT_WALL_PIECE: PieceKind = { id: 'courtWall', start: (stage) => { const walls = stage.platforms.filter((p) => p.stone === 'court'); return walls.length ? new CourtWallPiece(walls, stage.platforms, stage.faces?.map((f) => f.groove)) : null; } };
+export const COURT_WALL_PIECE: PieceKind = { id: 'courtWall', start: (stage) => { const walls = stage.platforms.filter((p) => p.stone === 'court'); return walls.length ? new CourtWallPiece(walls, stage.platforms, /* (the great hand's own line shines on nothing: ENG-W6MUD) */ stage.faces?.filter((f) => !f.hand).map((f) => f.groove)) : null; } };
