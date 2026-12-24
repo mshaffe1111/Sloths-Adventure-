@@ -192,3 +192,38 @@ test('a small tree first: all in bed there, he sleeps, and wakes at the foot of 
   r.stand(last.x - 40, small.r.floor); wait(r, 40 + TREE.snore * 30); const T = P.tree; assert.ok(T !== small && T.r === small.r.next && r.p.x > T.r.x && r.p.x < T.r.x + T.r.w && r.p.y === T.r.floor && !P.hold.hidden);
   assert.ok(e.camera.x <= P.oneScreen.x0 + 1 && P.oneScreen.x0 > T.r.x - 100, 'the view is on it');
 });
+
+// LIGHT SLEEPERS (8-8's twist, the lead 12-24): a bump shakes them too
+const light = (set: 'normal' | 'easy' = 'normal') => { const t = new NightTree(TREES.quiet, set === 'easy'); const bed = (i: number, up: number, end: -1 | 1) => { const h = t.hollowAt(up, end)!; Object.assign(t.beasts[i], { mode: 'bed', hollow: t.hollows.indexOf(h), x: h.x, y: h.y, up: -1 }); h.full = i; return h; }; return { t, bed, bump: (up: number, x: number) => { const out: TreeEvent[] = []; t.bump(up, x, out); return out.map((e) => e.what).filter((w) => w !== 'bump'); } }; };
+const still = (t: NightTree, s: number) => { for (let k = 0; k < s * 30; k++) t.step(1 / 30, { x: -9999, y: 9999, vx: 0, vy: 0, grounded: false, steer: 0 }); };
+test('LIGHT SLEEPERS: the first bump by one opens an eye, the second while it is open wakes her; it shuts again; on another bough, further along or in a tree of sound sleepers nobody hears', () => {
+  const { t, bed, bump } = light(), h = bed(2, 3, -1), reach = t.reach(h);
+  assert.deepEqual(bump(3, h.x + reach + 1), []); assert.deepEqual(bump(2, h.x + 20), []);
+  assert.deepEqual(bump(3, h.x + reach - 1), ['eye']); still(t, TREE.eye + 0.1); assert.deepEqual(bump(3, h.x + 20), ['eye'], 'it had shut again');
+  still(t, TREE.eye - 0.5); assert.deepEqual(bump(3, h.x + 20), ['woken']); assert.equal(h.full, null); assert.equal(t.beasts[2].mode, 'home');
+  const stone = new NightTree(TREES.all, false), g = stone.hollowAt(3, -1)!; stone.beasts[0].mode = 'bed'; g.full = 0; const out: TreeEvent[] = []; stone.bump(3, g.x + 20, out); stone.bump(3, g.x + 20, out); assert.deepEqual(out.map((e) => e.what), ['bump', 'bump']); assert.equal(g.full, 0);
+});
+test('LIGHT SLEEPERS: the middle of every bough is always free, whoever sleeps at its ends, and she is heard no further than 115 px', () => {
+  for (const r of [TREES.quiet, TREES.light7]) {
+    const t = new NightTree(r, false); t.hollows.forEach((h) => { h.full = 0; });
+    for (const b of r.boughs) { const mid = r.x + (b.x0 + b.x1) / 2; for (const d of [-TREE.half, 0, TREE.half]) assert.deepEqual(t.hears(b.up, mid + d), [], `storey ${b.up} at ${mid + d}`); }
+    for (const h of t.hollows) if (h.up) { assert.ok(t.reach(h) <= TREE.near && t.reach(h) >= 45, `${t.reach(h)}`); assert.equal(t.hears(h.up, h.x - h.end * 10).length, 1); }
+  }
+});
+test('LIGHT SLEEPERS: woken she is drowsy, slower, and one bump is enough, for an ocelot too; the log wakes nobody; nor does a hop when all are in bed', () => {
+  const { t, bed, bump } = light(), h = bed(2, 3, -1); assert.equal(t.beasts[2].kind, 'ocelot');
+  const out: TreeEvent[] = []; t.thump(out); assert.ok(!out.some((e) => e.what === 'eye' || e.what === 'woken'));
+  bump(3, h.x + 20); bump(3, h.x + 20); still(t, TREE.eyes + 0.2); const b = t.beasts[2], x = b.x; assert.equal(b.mode, 'stroll'); still(t, 0.5); assert.ok(Math.abs(Math.abs(b.x - x) - BEASTS.ocelot.v * TREE.drowsy * 0.5) < 6, `${b.x - x}`);
+  assert.deepEqual(bump(b.up, b.x), ['over']);
+  const q = light(); q.t.beasts.forEach((_, i) => { const g = q.t.hollows[i]; q.bed(i, g.up, g.end); }); still(q.t, 0.2); assert.ok(q.t.calm >= 0); const g = q.t.hollows[0]; assert.deepEqual([...q.bump(g.up, g.x + 20), ...q.bump(g.up, g.x + 20)], []);
+});
+test('EVERY NIGHT ENDS: woken three times (Easy: two) she pulls the leaf over her ears; over eight times she goes home of herself from anywhere, and a bump only makes her hop; and running up the bark is no rest', () => {
+  for (const set of ['normal', 'easy'] as const) { const { t, bed, bump } = light(set), h = bed(0, 3, 1); for (let k = 0; k < TREE.deep[set]; k++) { assert.deepEqual([...bump(3, h.x - 20), ...bump(3, h.x - 20)], ['eye', 'woken']); bed(0, 3, 1); } assert.ok(t.deaf(h)); assert.deepEqual([...bump(3, h.x - 20), ...bump(3, h.x - 20)], []); }
+  for (const kind of ['tayra', 'ocelot', 'harpy'] as const) for (const from of [0, 1, 2, 3]) for (const open of [0, 1, 2, 3, 4, 5]) for (const x of [60, 500]) {
+    const { t, bump } = light(), b = t.beasts[0], r = t.r; t.beasts.forEach((q, i) => { if (i) q.mode = 'bed'; }); t.hollows.forEach((h, i) => { h.full = i === open ? null : 1; });
+    Object.assign(b, { kind, mode: 'stroll', late: TREE.gives, up: from, x: r.x + x, y: r.floor - from * TREE.storey, d: 1, hits: 0 });
+    if (from && t.beasts[0].up === from) { bump(from, b.x); assert.equal(b.mode, 'stroll', 'a bump does not tip her any more'); }
+    let s = 0; for (; s < 40 && (b.mode as string) !== 'bed'; s += 0.5) still(t, 0.5); assert.equal(b.mode, 'bed', `${kind} from storey ${from} at ${x}, open ${t.hollows[open].up}${t.hollows[open].end}: not home in 40 s`);
+  }
+  const { t } = light(), b = t.beasts[0]; Object.assign(b, { mode: 'stroll', up: 1, x: t.r.x + 100, y: t.r.floor - TREE.storey, awake: TREE.tires - 1, sits: 0.5 }); still(t, 0.4); assert.ok(b.awake > 10, 'sitting to get her breath she is as tired as before');
+});

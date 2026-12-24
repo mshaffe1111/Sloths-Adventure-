@@ -19,7 +19,7 @@ export const layNightTree = (r: NightTreeRow, put: Put, petal: (x: number, y: nu
 /** a petal hops out of the hollow as somebody is in bed: so far along the bough, so high (px), in so long (s), and lies so high over it */
 const PETAL = { far: 96, high: 56, t: 0.7, lies: 30 } as const;
 /** the moments a line may wait on */
-export const TREE_MOMENTS = { over: 'tree:over', tucked: 'tree:tucked', full: 'tree:full', calm: 'tree:calm', his: 'tree:his' } as const;
+export const TREE_MOMENTS = { over: 'tree:over', tucked: 'tree:tucked', full: 'tree:full', calm: 'tree:calm', his: 'tree:his', woken: 'tree:woken', eye: 'tree:eye' } as const;
 
 export class NightTreePiece implements StagePiece {
   readonly kind = 'nightTree';
@@ -27,7 +27,7 @@ export class NightTreePiece implements StagePiece {
   tree!: NightTree;
   oneScreen!: FocusBox;
   private laid: NightTreeLaid;
-  private petals: Array<{ it: Collectible; from: { x: number; y: number; end: number } | null; at: number }> = [];
+  private petals: Array<{ it: Collectible; from: { x: number; y: number; end: number } | null; at: number; /** one for each, once a night */ given: boolean }> = [];
   readonly log: Array<TreeEvent & { t: number }> = [];
   private was: { x: number; y: number } | null = null;
   private stood = -Infinity;
@@ -43,7 +43,7 @@ export class NightTreePiece implements StagePiece {
   private plant(laid: NightTreeLaid) {
     const r = laid.row;
     this.laid = laid; this.tree = new NightTree(r, this.easy);
-    this.petals = laid.petals.flatMap((id) => { const it = this.things.find((q) => q.id === id); return it ? [{ it, from: null, at: 0 }] : []; });
+    this.petals = laid.petals.flatMap((id) => { const it = this.things.find((q) => q.id === id); return it ? [{ it, from: null, at: 0, given: false }] : []; });
     this.oneScreen = { x0: r.x - TREE.side - 4, x1: r.x + r.w + TREE.side + 4, y0: boughY(r, topOf(r)) - TREE.over, y1: r.floor + 18, foot: 0.64 };
   }
 
@@ -57,7 +57,7 @@ export class NightTreePiece implements StagePiece {
     if (T.calm > 0 && T.calm <= dt * 1.5) host.moment?.(TREE_MOMENTS.calm);
     // (he has slept: another night here, or he wakes at the foot of the next tree)
     if (s.out.some((e) => e.what === 'night')) {
-      for (const q of this.petals) { q.it.collected = true; q.from = null; }
+      for (const q of this.petals) { q.it.collected = true; q.from = null; q.given = false; }
       if (this.laid.next) { this.plant(this.laid.next); const n = this.tree.r, h = this.tree.hollows.find((q) => !q.up)!; s.hold.to = { x: h.x - h.end * (TREE.half + 60), y: n.floor, d: -h.end as -1 | 1 }; this.tree.him.safe = 1.5; }
     }
     for (const q of this.petals) if (q.from && !q.it.collected) { const u = Math.min(1, (host.t - q.at) / PETAL.t); q.it.x = q.from.x - q.from.end * PETAL.far * u; q.it.y = q.from.y - PETAL.lies - 4 * PETAL.high * u * (1 - u); }
@@ -75,13 +75,15 @@ export class NightTreePiece implements StagePiece {
       case 'over': sound.playKnock(); host.moment?.(m.over); break;
       case 'startled': case 'cross': sound.playPunch(); break;
       case 'full': sound.playKnock(); host.moment?.(m.full); break;
-      case 'tucked': { const q = this.petals[e.who!], h = this.tree.hollows.find((k) => k.full === e.who); if (q && h) { q.from = { x: h.x, y: h.y, end: h.end }; q.at = host.t; q.it.x = h.x; q.it.y = h.y - PETAL.lies; q.it.collected = false; } }
+      case 'tucked': { const q = this.petals[e.who!], h = this.tree.hollows.find((k) => k.full === e.who); if (q && h && !q.given) { q.given = true; q.from = { x: h.x, y: h.y, end: h.end }; q.at = host.t; q.it.x = h.x; q.it.y = h.y - PETAL.lies; q.it.collected = false; } }
         sound.playPuzzle('lift'); host.moment?.(m.tucked); break;
       case 'log': case 'split': sound.playKnock(); sound.playLog(); host.shake(0.5); break;
       case 'yawn': askYawn(host.t); sound.playWhoosh(); break;
       case 'through': case 'out': sound.playKnock(); break;
       case 'his': sound.playExitChime(); host.moment?.(m.his); break;
       case 'bounce': sound.playKnock(); break;
+      case 'eye': sound.playWhoosh(); host.moment?.(m.eye); break;
+      case 'woken': sound.playVineGrab(); host.moment?.(m.woken); break;
       case 'climbs': sound.playTreeClimb(); break;
     }
   }

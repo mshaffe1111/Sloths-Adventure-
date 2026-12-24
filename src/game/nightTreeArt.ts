@@ -65,7 +65,7 @@ function beast(c: C, b: Beast, t: number, set: 'normal' | 'easy') {
     oval(c, 0, -30, 21, 21, f.body); oval(c, 7, -28, 13, 16, f.pale);
     c.fillStyle = f.dark; c.beginPath(); c.moveTo(-2, -38); c.quadraticCurveTo(-34, -44 - w, -40, -22 - w * 1.5); c.quadraticCurveTo(-20, -14, -2, -22); c.fill();
     oval(c, 9, -58, 16, 14, f.pale); for (const a of [-0.9, -0.3, 0.3]) line(c, [[2 + a * 8, -68], [-4 + a * 18 - (cross ? 5 : 0), -83 + (cross ? 5 : 0)]], 5, f.dark);
-    eyes(c, 13, -60, 13, 4.6, 1 - yawn, 1, cross); c.fillStyle = f.dark; c.beginPath(); c.moveTo(20, -58); c.lineTo(32, -52 + yawn * 3); c.lineTo(20, -50); c.fill(); if (yawn) oval(c, 22, -47, 6 * yawn, 7 * yawn, G.edge);
+    eyes(c, 13, -60, 13, 4.6, (b.drowsy ? 0.42 : 1) * (1 - yawn), 1, cross); c.fillStyle = f.dark; c.beginPath(); c.moveTo(20, -58); c.lineTo(32, -52 + yawn * 3); c.lineTo(20, -50); c.fill(); if (yawn) oval(c, 22, -47, 6 * yawn, 7 * yawn, G.edge);
     c.restore(); return;
   }
   const cat = b.kind === 'ocelot', len = cat ? 27 : 32, h = cat ? 34 : 27;
@@ -78,7 +78,7 @@ function beast(c: C, b: Beast, t: number, set: 'normal' | 'easy') {
   const hx = len + 6 + down * 6, hy = -h - (cat ? 14 : 8) - yawn * 5 + down * 26, r = cat ? 17 : 15;
   for (const s of [-1, 1]) { const flat = cross ? 0.45 : 1; c.fillStyle = f.dark; c.beginPath(); if (cat) { c.moveTo(hx + s * 14, hy - 6); c.lineTo(hx + s * (cross ? 21 : 13), hy - 12 - 14 * flat); c.lineTo(hx + s * 3, hy - 13); } else c.ellipse(hx + s * 10, hy - 11 * flat - 1, 5.5, 5.5 * flat + 1, 0, 0, TAU); c.fill(); }
   oval(c, hx, hy, r, r * 0.88, f.pale); if (cat) for (const q of [-4, 0, 4]) line(c, [[hx + q, hy - 14], [hx + q * 1.2, hy - 9]], 2, f.dark); else oval(c, hx, hy - 9, 11, 4, f.body);
-  eyes(c, hx + 2, hy - 1, 13, 4.8, 1 - yawn, 1, cross);
+  eyes(c, hx + 2, hy - 1, 13, 4.8, (b.drowsy ? 0.42 : 1) * (1 - yawn), 1, cross);
   oval(c, hx + 4, hy + 6, 3.4, 2.4, G.edge); if (yawn > 0.1) oval(c, hx + 4, hy + 10, 6 * yawn, 7 * yawn, G.edge); else if (cross) line(c, [[hx - 1, hy + 12], [hx + 4, hy + 10], [hx + 9, hy + 12]], 2, G.edge);
   // (the first of two bumps is in its head: a star goes round it)
   if (b.hits) for (const k of [0, 1]) { const a = t * 6 + k * Math.PI; oval(c, hx + Math.cos(a) * 20, hy - 22 + Math.sin(a) * 5, 3.2, 3.2, G.cream); }
@@ -88,7 +88,18 @@ function beast(c: C, b: Beast, t: number, set: 'normal' | 'easy') {
 /** the mouth of a hollow, from its middle: a hole in the bark */
 const mouth = (c: C, h: Hollow, grow = 0) => { const m = h.x + h.end * 27; c.beginPath(); c.moveTo(m - 29 - grow, h.y); c.lineTo(m - 29 - grow, h.y - 50); c.quadraticCurveTo(m - 27 - grow, h.y - 96 - grow, m, h.y - 98 - grow); c.quadraticCurveTo(m + 27 + grow, h.y - 96 - grow, m + 29 + grow, h.y - 50); c.lineTo(m + 29 + grow, h.y); c.closePath(); };
 
-function hollow(c: C, t: NightTree, h: Hollow, i: number, time: number) {
+/** he is under the stretch where a bump would wake who sleeps in it: its ear goes up */
+const stirs = (t: NightTree, h: Hollow, him: { x: number; y: number }): boolean => him.y > h.y + 1 && him.y < h.y + TREE.storey + 6 && t.hears(h.up, him.x).includes(h);
+/** the stretch of bough it snores over: he can't bump there and not wake it. Along the bough, in the blanket's colour, with its z's going out along it */
+function snored(c: C, t: NightTree, h: Hollow, i: number, time: number, up: boolean) {
+  const n = 12, x = (k: number) => h.x - h.end * t.reach(h) * k / n, lift = (k: number) => boughLift(t, h.up, x(k));
+  for (const [o, w, f, a] of [[9, 17, '#3d5a7a', 0.92], [2, 4, up || h.eye > 0 ? G.eye : '#8fb2d6', 1]] as const) { c.globalAlpha = a; c.strokeStyle = f; c.lineWidth = w; c.lineCap = 'butt'; c.beginPath(); for (let k = 0; k <= n; k++) { const y = h.y + o - lift(k); if (k) c.lineTo(x(k), y); else c.moveTo(x(k), y); } c.stroke(); }
+  c.globalAlpha = 1; oval(c, x(n), h.y + 9 - lift(n), 5, 9, '#3d5a7a');
+  for (const k of [0, 1, 2]) { const u = up ? 0.5 : (time * 0.16 + i * 0.37 + k / 3) % 1, X = up ? x(3 + k * 3) : x(1 + u * 10); c.globalAlpha = up ? 0.35 : Math.min(1, u * 6, (1 - u) * 4); const q = 4.2; line(c, [[X - q, h.y + 5], [X + q, h.y + 5], [X - q, h.y + 13], [X + q, h.y + 13]], 2.6, G.cream); }
+  c.globalAlpha = 1;
+}
+
+function hollow(c: C, t: NightTree, h: Hollow, i: number, time: number, up = false) {
   const m = h.x + h.end * 27, shake = h.knock >= 0 ? Math.sin(h.knock * 60) * 4 * (1 - h.knock / 0.6) : 0, his = t.calm >= 0 && h.full === null, glow = his ? 0.5 + 0.5 * Math.sin(time * 3) : 0;
   c.fillStyle = h.full === null ? G.rim : G.bark2; mouth(c, h, 7 + glow * 3); c.fill();
   c.fillStyle = his ? '#3c3b33' : G.hole; mouth(c, h); c.fill();
@@ -98,10 +109,15 @@ function hollow(c: C, t: NightTree, h: Hollow, i: number, time: number) {
   if (who >= 0 && h.full === null) { const b = t.beasts[who], u = Math.min(1, (TREE.eyes - b.t) * 6), blink = b.t > 0.35 && b.t < 0.45 ? 0.1 : 1; if (u > 0.2) eyes(c, m, h.y - 40, 19, 7.5, u * blink, -h.end); }
   if (h.full === null) return;
   const br = Math.sin(time * 1.9 + i * 1.7), f = h.full === HIS ? { body: '#a08a72', pale: '#e8d9c0', dark: '#5c4b3a' } : FUR[t.beasts[h.full].kind], u = Math.min(1, h.t * 5);
+  const deaf = t.deaf(h);
   c.save(); c.translate(m + shake, h.y); c.scale(1, 0.4 + 0.6 * u);
   oval(c, 2, -24 - br, 25, 19 + br, f.body); oval(c, -h.end * 5, -35 - br * 0.6, 17, 14, f.pale);
-  if (h.full !== HIS) for (const s of [-1, 1]) oval(c, -h.end * 5 + s * 12, -47 - br * 0.6, 5, 6, f.dark); else for (const s of [-1, 1]) oval(c, -h.end * 5 + s * 7, -36 - br * 0.6, 5, 3.4, f.dark);
-  for (const s of [-1, 1]) line(c, [[-h.end * 5 + s * 7 - 4, -36], [-h.end * 5 + s * 7, -33.5], [-h.end * 5 + s * 7 + 4, -36]], 2.4, G.edge);
+  if (up) for (const s of [-1, 1]) oval(c, -h.end * 5 + s * 13, -56 + Math.sin(time * 20) * 0.8, 5.5, 13, f.dark, s * 0.18); else if (h.full !== HIS) for (const s of [-1, 1]) oval(c, -h.end * 5 + s * 12, -47 - br * 0.6, 5, 6, f.dark); else for (const s of [-1, 1]) oval(c, -h.end * 5 + s * 7, -36 - br * 0.6, 5, 3.4, f.dark);
+  const eye = h.eye > 0;
+  if (eye) { const X = -h.end * 5 - h.end * 7; oval(c, X, -37, 6.4, 5.4, G.edge); oval(c, X, -37, 5, 4, G.eye); oval(c, X - h.end * 1.5, -35.5, 2.2, 2.6, G.edge); }
+  for (const s of eye ? [h.end] : [-1, 1]) line(c, [[-h.end * 5 + s * 7 - 4, -36], [-h.end * 5 + s * 7, -33.5], [-h.end * 5 + s * 7 + 4, -36]], 2.4, G.edge);
+  // (woken too often: a leaf over its ears as well)
+  if (deaf) { c.fillStyle = G.blanket2; c.beginPath(); c.moveTo(-h.end * 5 - 23, -34); c.quadraticCurveTo(-h.end * 5 - 20, -62 - br, -h.end * 5, -62 - br); c.quadraticCurveTo(-h.end * 5 + 20, -62 - br, -h.end * 5 + 23, -34); c.quadraticCurveTo(-h.end * 5, -47, -h.end * 5 - 23, -34); c.fill(); line(c, [[-h.end * 5, -61 - br], [-h.end * 5, -43]], 2.4, G.blanket); }
   // (the leaf over it)
   c.fillStyle = G.blanket; c.beginPath(); c.moveTo(-28, 0); c.quadraticCurveTo(-27, -24 - br, 0, -24 - br); c.quadraticCurveTo(27, -24 - br, 28, 0); c.closePath(); c.fill(); line(c, [[-26, -3], [0, -22 - br], [26, -3]], 2, G.blanket2); line(c, [[0, -22 - br], [0, -2]], 2.4, G.blanket2);
   c.restore();
@@ -138,7 +154,7 @@ export function drawNightTree(c: C, t: NightTree, v: { x: number; y: number; w: 
   c.stroke(); c.beginPath(); c.lineWidth = 8;
   for (const [a, dx, dy] of [[10, -90, 330], [215, 60, 400], [345, -50, 350], [500, 120, 380]]) { c.moveTo(l + a, F + 30); c.bezierCurveTo(l + a + 20, F + dy * 0.4, l + a - 30 + dx, F + dy * 0.6, l + a + dx, F + dy); }
   c.stroke();
-  t.hollows.forEach((h, i) => hollow(c, t, h, i, time));
+  t.hollows.forEach((h, i) => hollow(c, t, h, i, time, stirs(t, h, him)));
   // the log, on two lianas from the lowest bough; split, its halves hang
   if (r.log) {
     const L = r.log, x = l + L.x, y = F - L.over, h = 34, hit = t.log.t >= 0 && t.log.t < 0.5 ? Math.sin(t.log.t * 40) * 6 * (1 - t.log.t * 2) : 0;
@@ -156,12 +172,12 @@ export function drawNightTree(c: C, t: NightTree, v: { x: number; y: number; w: 
     const strip = (o0: number, o1: number, f: string, inn: number) => { c.fillStyle = f; c.beginPath(); at.forEach((x, i) => { const X = i === 0 ? x + (endL ? inn : 0) : i === at.length - 1 ? x - (endR ? inn : 0) : x; if (i) c.lineTo(X, y + o0 - lift[i]); else c.moveTo(X, y + o0 - lift[i]); }); for (let i = at.length - 1; i >= 0; i--) { const X = i === 0 ? at[i] + (endL ? inn : 0) : i === at.length - 1 ? at[i] - (endR ? inn : 0) : at[i]; c.lineTo(X, y + o1 - lift[i]); } c.closePath(); c.fill(); };
     strip(0, TREE.thick, G.boughUnder, 5); strip(0, TREE.thick - 8, G.bough, 1); strip(0, 5, G.boughTop, 0);
   }
+  if (r.light) t.hollows.forEach((h, i) => { if (h.full !== null && h.up > 0 && t.hears(h.up, h.x).includes(h)) snored(c, t, h, i, time, stirs(t, h, him)); });
   // (she looks over an edge: crumbs of bark run down to where she will land)
   for (const b of t.beasts) if (b.mode === 'stroll' && b.peek > 0) { const to = t.below(b), x = b.x + b.d * 24; c.fillStyle = G.cream; for (let k = 0; k < 7; k++) { const u = ((TREE.peeks - b.peek) * 2.2 + k * 0.143) % 1; if (u < (TREE.peeks - b.peek) * 2.2) c.fillRect(x + ((k * 7) % 17) - 8, b.y + 6 + (to - b.y - 10) * u * u, 4, 4); } c.globalAlpha = 0.5; oval(c, x, to - 1, 26, 4, G.cream); c.globalAlpha = 1; }
   for (const b of t.beasts) if (b.mode === 'stroll' || b.mode === 'over') { const y = b.y; if (b.up > 0) b.y = y - boughLift(t, b.up, b.x); beast(c, b, time, t.set); b.y = y; }
   // (snores)
   for (const [i, h] of t.hollows.entries()) if (h.full !== null) for (const k of [0, 0.5]) zed(c, h.x + h.end * 20, h.y - 62, 6, (time * 0.36 + i * 0.37 + k) % 1);
-  void him;
 }
 /** over him: a hollow he has just gone in at, or is about to come out of, closes dark over him */
 export function drawTreeFront(c: C, t: NightTree, _time: number) {

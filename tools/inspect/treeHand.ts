@@ -30,6 +30,14 @@ export class TreeHand {
   }
   /** the one it is after, and for how long (it does not change its mind at every step) */
   private after = -1; private long = 0;
+  /** he minds the sleepers: goes under nobody there where the bough is snored over, as long as there is another place (HEED=0: he never does) */
+  private minds = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env?.HEED !== '0';
+  /** would a bump there wake somebody */
+  private loud(up: number, x: number): boolean { return this.minds && this.P.tree.hears(up, x).length > 0; }
+  /** how often he found no quiet place, and bumped a loud one */
+  forced = 0;
+  /** steps a real touch takes longer than the pad: he has got used to it (treeTouch.mjs) */
+  lag = 0;
   pad(p: Me): Pad {
     const T = this.P.tree, r = T.r;
     this.past.push({ beasts: T.beasts.map((b) => ({ ...b })) }); while (this.past.length > this.react + 1) this.past.shift();
@@ -45,13 +53,13 @@ export class TreeHand {
     if (lies || now?.mode === 'over') { if (now?.mode !== 'over') { this.after = this.pick(p, seen, me); this.long = 0; } }
     else {
       // (nobody lies: where will somebody walk over a place it can be at in time)
-      if (this.meet === null || this.long >= 10) { this.meet = this.ahead(p, me); this.after = this.meet?.i ?? -1; this.long = 0; this.aim = (this.rnd() - 0.5) * 16; this.off = Math.round((this.rnd() - 0.5) * 8); }
+      if (this.meet === null || this.long >= 10) { this.meet = this.ahead(p, me) ?? this.ahead(p, me, true); this.after = this.meet?.i ?? -1; this.long = 0; this.aim = (this.rnd() - 0.5) * 16; this.off = Math.round((this.rnd() - 0.5) * 8); }
       const m = this.meet;
       if (!m) return this.dodge(p, seen, this.idle(p, me));
       m.t -= 1 / 30;
       // (where it will be as his head comes up there, from what he saw: it goes on as it went. A harpy, where she is coming down)
-      const lag = this.react / 30 + 0.12, then = this.reads ? this.soon(seen, this.react + 4 + this.off) : seen.map((b) => ({ ...b, x: b.x + b.d * (b.hits ? BEASTS[b.kind].cross : BEASTS[b.kind].v) * lag, hop: b.hop < 0 ? b.hop : 0 })), over = then.findIndex((b) => b.mode === 'stroll' && b.up === me + 1 && (b.hop < 0 || b.hop > 0.3) && Math.abs((b.hop < 0 ? b.x : b.from + b.d * b.far) + this.aim - p.x) < 26 && r.boughs.some((q) => q.up === b.up && p.x > r.x + q.x0 + 4 && p.x < r.x + q.x1 - 4));
-      if (over >= 0) { this.after = over; this.meet = null; return { press: true, jump: true }; }
+      const lag = (this.react + this.lag) / 30 + 0.12, then = this.reads ? this.soon(seen, this.react + 4 + this.lag + this.off) : seen.map((b) => ({ ...b, x: b.x + b.d * (b.hits ? BEASTS[b.kind].cross : BEASTS[b.kind].v) * lag, hop: b.hop < 0 ? b.hop : 0 })), over = then.findIndex((b) => b.mode === 'stroll' && b.up === me + 1 && (b.hop < 0 || b.hop > 0.3) && Math.abs((b.hop < 0 ? b.x : b.from + b.d * b.far) + this.aim - p.x) < 26 && r.boughs.some((q) => q.up === b.up && p.x > r.x + q.x0 + 4 && p.x < r.x + q.x1 - 4));
+      if (over >= 0 && (m.loud || !this.loud(me + 1, p.x))) { if (this.loud(me + 1, p.x)) this.forced++; this.after = over; this.meet = null; return { press: true, jump: true }; }
       return this.dodge(p, seen, m.up - 1 === me ? this.to(p, m.x, 10) : this.travel(p, me, m.up - 1, m.x));
     }
     const b = this.after >= 0 ? seen[this.after] : undefined;
@@ -69,18 +77,18 @@ export class TreeHand {
   }
   private lean: Pad = {};
   /** the next one to walk over a place it can be at in time: who, on which storey, where, in how long (s) */
-  private meet: { i: number; up: number; x: number; t: number } | null = null;
+  private meet: { i: number; up: number; x: number; t: number; loud?: boolean } | null = null;
   /** what he saw, gone on for so many steps by itself */
   private soon(seen: Beast[], steps: number): Beast[] { const g = this.copy(seen); for (let k = 0; k < steps; k++) g.step(1 / 30, FAR); return g.beasts; }
   private copy(beasts: Beast[]): NightTree { const T = this.P.tree, g = new NightTree(T.r, T.set === 'easy'); g.beasts = beasts.map((b) => ({ ...b })); T.hollows.forEach((h, i) => Object.assign(g.hollows[i], h)); g.night = T.night; g.log = { ...T.log }; return g; }
-  private ahead(p: Me, me: number): { i: number; up: number; x: number; t: number } | null {
+  private ahead(p: Me, me: number, loud = false): { i: number; up: number; x: number; t: number; loud?: boolean } | null {
     const T = this.P.tree, g = this.copy(T.beasts), r = T.r;
     for (let k = 1; k < 7 * 30; k++) {
       g.step(1 / 30, FAR);
       for (const [i, b] of g.beasts.entries()) {
-        if (b.mode !== 'stroll' || b.up < 1 || b.hop >= 0 || b.yawn >= 0) continue;
+        if (b.mode !== 'stroll' || b.up < 1 || b.hop >= 0 || b.yawn >= 0 || (!loud && (this.loud(b.up, b.x - 10) || this.loud(b.up, b.x + 10)))) continue;
         const s = b.up - 1 - me, way = s ? Math.abs(this.gap(s > 0 ? me + 1 : me).x - p.x) + Math.abs(b.x - this.gap(s > 0 ? b.up - 1 : b.up).x) : Math.abs(b.x - p.x);
-        if (k / 30 > Math.abs(s) * (s > 0 ? 1.1 : 0.7) + way / 285 + this.react / 30 + 0.1 && r.boughs.some((q) => q.up === b.up && b.x > r.x + q.x0 + 14 && b.x < r.x + q.x1 - 14)) return { i, up: b.up, x: b.x, t: k / 30 };
+        if (k / 30 > Math.abs(s) * (s > 0 ? 1.1 : 0.7) + way / 285 + this.react / 30 + 0.1 && r.boughs.some((q) => q.up === b.up && b.x > r.x + q.x0 + 14 && b.x < r.x + q.x1 - 14)) return { i, up: b.up, x: b.x, t: k / 30, loud };
       }
     }
     return null;
