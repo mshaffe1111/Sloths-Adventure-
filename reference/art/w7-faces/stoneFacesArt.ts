@@ -9,6 +9,8 @@
  */
 import { INK, at, bake, crack, line, moss, stone } from '../w7-greatbird/greatStoneBirdArt.ts';
 
+export { paintParts } from '../w7-greatbird/greatStoneBirdArt.ts';
+
 type C = CanvasRenderingContext2D;
 type Box = readonly [number, number, number, number];
 export interface Him { x: number; y: number }
@@ -107,6 +109,8 @@ const head = () => bake('noseHead', -192, -226, 384, 306, (g) => {
   // (two ferns on his head, as on the walls)
   for (const [x, y, t] of [[-10, -190, 0.1], [2, -191, 0.7], [-20, -190, -0.6]] as const) { g.save(); g.translate(x, y); g.rotate(t); line(g, 'M0 2 Q3 -14 0 -28', 2.2, '#3f5a22'); for (let i = 0; i < 6; i++) for (const d of [-1, 1]) { g.fillStyle = i % 2 ? '#6d8a34' : '#86a344'; g.beginPath(); g.ellipse(d * (6 - i * 0.6), -4 - i * 4.2, 6.2 - i * 0.7, 2, d * -0.5, 0, 7); g.fill(); } g.restore(); }
 });
+/** its shadow: on what is behind it, and on the floor it sits on */
+const under = () => bake('noseShadow', -230, -216, 470, 306, (g) => { g.save(); g.scale(1, 0.05); const f = g.createRadialGradient(0, 1420, 10, 0, 1420, 205); f.addColorStop(0, 'rgba(18, 16, 16, 0.6)'); f.addColorStop(1, 'rgba(18, 16, 16, 0)'); g.fillStyle = f; g.fillRect(-230, 1200, 470, 420); g.restore(); });
 const lips = (k: 'sad' | 'oh' | 'glad') => bake('noseMouth' + k, -48, -16, 96, 32, (g) => {
   if (k === 'glad') { crack(g, 'M-34 -5 Q0 13 34 -6', 4); crack(g, 'M-39 -9 L-32 -4 M39 -10 L32 -5', 2.6); return; }
   const d = k === 'oh' ? 'M-24 0 C-22 -11 22 -12 24 0 C22 12 -22 13 -24 0 Z' : 'M-38 7 C-26 -8 14 -10 36 -2 C28 8 -20 5 -38 7 Z';
@@ -141,6 +145,7 @@ export interface NoseState { /** eyes: 0 shut .. 1 wide */ open?: number; /** hi
 /** a great face and its nose, without what runs out of it */
 export function drawGreatNose(ctx: C, x0: number, y: number, s: NoseState, him: Him) {
   const swell = clamp(s.swell ?? 0), tickle = clamp(s.tickle ?? 0), glad = clamp(s.relief ?? 0), k = s.small ?? 1, w = s.wide ?? 1, t = s.t ?? 0, x = x0 + tickle * 2.4 * Math.sin(t * 70), e = k < 1 ? 0.84 : 1, sniff = swell || tickle || glad ? 0 : Math.sin(t * 1.7) * 0.02;
+  at(ctx, under(), x0, y, 0, k, 1);
   at(ctx, head(), x0, y, 0, k, 1 + sniff * 0.3);
   const name = glad > 0.3 ? 'glad' : tickle > 0.35 ? 'tight' : (s.open ?? 0) > 0.75 ? 'wide' : (s.open ?? 0) > 0.02 ? 'half' : 'shut', ey = y - 92 - 5 * swell;
   for (const d of [-1, 1]) {
@@ -178,4 +183,4 @@ const cold = () => bake('noseCold', -13, -2, 26, 46, (g) => { const p = new Path
 export function drawNoseCold(ctx: C, x: number, y: number, long: number) { if (long > 0) at(ctx, cold(), x, y, 0, 1, long); }
 
 /** bakes everything before it is seen */
-export function warmStoneFaces(stones = 4) { for (let m = 0; m < stones; m++) { body(m); hole(m); lit(m); } for (const k of [0, 1, 2] as const) eye(k); pupil(); mouth('calm'); mouth('oh'); mouth('cross'); frown(); lift(); chip(); head(); lips('sad'); lips('oh'); lips('glad'); for (const k of ['shut', 'half', 'wide', 'tight', 'glad'] as const) big(k); bigPupil(); tuft(); nose(); nostril(); shelf(); jet(); bead(); cold(); }
+export function warmStoneFaces(stones = 4) { for (let m = 0; m < stones; m++) { body(m); hole(m); lit(m); } for (const k of [0, 1, 2] as const) eye(k); pupil(); mouth('calm'); mouth('oh'); mouth('cross'); frown(); lift(); chip(); under(); head(); lips('sad'); lips('oh'); lips('glad'); for (const k of ['shut', 'half', 'wide', 'tight', 'glad'] as const) big(k); bigPupil(); tuft(); nose(); nostril(); shelf(); jet(); bead(); cold(); }

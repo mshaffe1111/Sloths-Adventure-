@@ -14,6 +14,11 @@ export const INK = '#17191a', BASE = '#969a92', DARK = '#5f6563', DEEP = '#444a4
 const Q = 2;
 export type Part = { c: HTMLCanvasElement; x: number; y: number; w: number; h: number };
 const parts = new Map<string, Part>();
+/** where a part lies in its picture (x, y, w, h), and its box in the game's px */
+export type PaintAt = Record<string, number[]>;
+let paint: { img: CanvasImageSource; at: PaintAt } | null = null;
+/** parts out of the wall's own stone (reference/art/w7-paint), in place of the flat ones drawn here: call it once the picture is in */
+export function paintParts(img: CanvasImageSource, at: PaintAt) { paint = { img, at: { ...paint?.at, ...at } }; for (const n of Object.keys(at)) parts.delete(n); }
 export function bake(name: string, x: number, y: number, w: number, h: number, draw: (g: C) => void): Part {
   const had = parts.get(name);
   if (had) return had;
@@ -21,7 +26,8 @@ export function bake(name: string, x: number, y: number, w: number, h: number, d
   c.width = Math.ceil(w * Q); c.height = Math.ceil(h * Q);
   const g = c.getContext('2d')!;
   g.scale(Q, Q); g.translate(-x, -y); g.lineJoin = g.lineCap = 'round';
-  draw(g);
+  const p0 = paint?.at[name];
+  if (paint && p0) { g.imageSmoothingQuality = 'high'; g.drawImage(paint.img, p0[0], p0[1], p0[2], p0[3], p0[4], p0[5], p0[6], p0[7]); } else draw(g);
   const p = { c, x, y, w, h };
   parts.set(name, p);
   return p;
