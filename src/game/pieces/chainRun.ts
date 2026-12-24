@@ -14,13 +14,10 @@ export class ChainRun {
   tease = false;
   /** how much wider they swing just now (0..1): pumped, and dying away */
   big = 0;
-  /** the pale one has them, and shakes (s left); and who she shook off, on her way back to her own bough */
-  shakes = 0;
+  /** SHE HAS STOLEN ONE, and it is to be seen (W8-PITCH-1, the lead): `i` out of the chain, pulled over to the side of the pale one of turn `by`, dangled there, and back to her own bough */
+  private theft: { i: number; by: number; x: number; y: number; t: number } | null = null;
   /** how often the pale one of each turn has had them */
   readonly had: number[] = [];
-  private shed: { i: number; x: number; y: number; t: number } | null = null;
-  /** where the pale one let go of them */
-  private left = { x: 0, y: 0 };
   /** a flick a little too soon, kept till this time, for whoever he comes past first */
   private kept = 0;
   private hers = false;
@@ -32,10 +29,10 @@ export class ChainRun {
   private up = 0;
   private paleUp = 0;
   constructor(readonly m: { x: number; y: number }, readonly row: ChainRow, dir: number) { this.phase = dir > 0 ? 0 : Math.PI; }
-  get full(): boolean { return this.on >= this.row.joins.length && this.n >= this.on + 1 && this.shakes <= 0; }
+  get full(): boolean { return this.on >= this.row.joins.length && this.n >= this.on + 1 && !this.theft; }
   get w(): number { return (Math.PI * 2) / beatOf(this.on + 1); }
   /** his hands */
-  at(): { x: number; y: number; a: number } { const q = chainAt(this.phase, this.n, this.big), j = this.shakes > 0 ? 7 * Math.sin(this.shakes * 52) : 0; return { x: this.m.x + q.x + j, y: this.m.y + q.y, a: q.a + j * 0.012 }; }
+  at(): { x: number; y: number; a: number } { const q = chainAt(this.phase, this.n, this.big); return { x: this.m.x + q.x, y: this.m.y + q.y, a: q.a }; }
   throwIn(s: number): Fly { return chainThrow(this.m, this.row, this.phase + this.w * s, this.n, Math.max(0, this.big - CHAIN.calms * s)); }
   pump() { this.big = Math.min(1, this.big + CHAIN.pump); sound.playWhoosh(); }
   private spent(k: number): boolean { return (this.had[k] ?? 0) >= (this.row.tires ?? CHAIN.tires); }
@@ -44,15 +41,10 @@ export class ChainRun {
   step(dt: number, flick: boolean, t: number): 'on' | 'pale' | null {
     this.phase = (this.phase + this.w * dt) % (Math.PI * 2);
     this.big = Math.max(0, this.big - CHAIN.calms * dt);
-    if (this.shed && (this.shed.t += dt) > 0.5) this.shed = null;
+    if (this.theft && (this.theft.t += dt) > CHAIN.back) this.theft = null;
     this.comes = Math.min(1, this.comes + dt / 0.35);
     this.n = this.n > this.on + 1 ? Math.max(this.on + 1, this.n - dt / CHAIN.joins) : Math.min(this.on + 1, this.n + dt / CHAIN.joins);
-    if (this.shakes > 0) {
-      this.asks = this.tease = false; this.kept = 0;
-      if ((this.shakes -= dt) <= 0 && this.on > 0) { const j = chainJoints(this.m, this.phase, this.n, this.big), q = j[j.length - 1]; this.left = { x: this.at().x - 22 * this.row.joins[this.on], y: this.at().y - CHAIN.link + 24 }; this.on--; this.comes = 0; this.shed = { i: this.on, x: q.x, y: q.y, t: 0 }; sound.playBounce(); }
-      return null;
-    }
-    const turn = this.on < this.row.joins.length && this.n === this.on + 1, big = (s: number) => Math.max(0, this.big - CHAIN.calms * s);
+    const turn = this.on < this.row.joins.length && this.n === this.on + 1 && !this.theft, big = (s: number) => Math.max(0, this.big - CHAIN.calms * s);
     const near = (s: number) => turn && nearHer(this.row, this.on, this.phase + this.w * s, big(s)), pale = (s: number) => turn && this.paleOn() && nearHer(this.row, this.on, this.phase + this.w * s, big(s), true);
     const soon = [0, 0.1, 0.2, 0.3, TROOP.sees].some(near);
     if (!turn) this.fresh = true; else if (!soon) this.fresh = false;
@@ -66,7 +58,7 @@ export class ChainRun {
     if (near(0)) this.lastNear = t;
     if (!flick && t >= this.kept) return null;
     if (near(0)) { this.on++; this.kept = 0; this.asks = false; this.up = this.comes = 0; sound.playVineGrab(); sound.playBounce(); return 'on'; }
-    if (pale(0) && (this.hers || (flick && !this.asks))) { this.had[this.on] = (this.had[this.on] ?? 0) + 1; this.shakes = CHAIN.shakes; this.kept = 0; sound.playVineGrab(); return 'pale'; }
+    if (pale(0) && (this.hers || (flick && !this.asks))) { this.had[this.on] = (this.had[this.on] ?? 0) + 1; const j = chainJoints(this.m, this.phase, this.n, this.big), q = j[j.length - 1]; this.on--; this.theft = { i: this.on, by: this.on + 1, x: q.x, y: q.y, t: 0 }; this.kept = 0; this.comes = 0; this.up = 0; sound.playVineGrab(); sound.playBounce(); return 'pale'; }
     return null;
   }
   draw(ctx: CanvasRenderingContext2D, p: { x: number; y: number }, t: number, has: boolean) {
@@ -75,20 +67,26 @@ export class ChainRun {
     // she whose turn it is on her own small bough (she comes down to it as her turn comes; so there are never more than the two to look at: her, and the pale one), and she who was shaken off, on her way back
     const bough = (x: number, y: number) => { ctx.fillStyle = '#4a4a55'; ctx.fillRect(x - 55, y - 10, 111, 10); }, down = 420 * (1 - this.comes) ** 2, gone = 520 * this.comes ** 2;
     const one = (x: number, y: number, o: Partial<MonkeyLook>) => { ctx.save(); ctx.translate(x, y); ctx.scale(k, k); drawMonkey(ctx, { x: 0, y: 0 }, { a: 0, up: 0, open: true, lx: p.x - x, ly: p.y - y - 100, rest: -26, t, i: 0, bare: true, ...o }); ctx.restore(); };
-    this.row.joins.forEach((s, i) => {
+    const th = this.theft, home = (i: number, pale = false) => { const s = pale ? -this.row.joins[i] : this.row.joins[i], w = waitsAt(this.row, i, pale); return { s, x: this.m.x + w.x + s * 44, y: this.m.y + w.y - CHAIN.link }; };
+    this.row.joins.forEach((_, i) => {
       if (i > this.on + 1 || (i > 0 && !has) || (i > this.on && this.comes >= 1)) return;
-      const w = waitsAt(this.row, i), shed = this.shed?.i === i ? this.shed : null, v = shed ? shed.t / 0.5 : 1, hx = this.m.x + w.x + s * 44, hy = this.m.y + w.y - CHAIN.link, next = has && i === this.on && !shed;
-      if (i >= this.on - 1) bough(hx, hy);
-      if (i < this.on || (i > this.on && !this.had[i])) return;
-      one(shed ? shed.x + (hx - shed.x) * v : hx, (shed ? shed.y + (hy - shed.y) * v - 60 * Math.sin(v * Math.PI) : hy) - (i > this.on ? gone : i > 0 && next ? down : 0), { a: (next ? this.up * s * -0.42 : 0) + 0.05 * Math.sin(t * 1.3 + i * 2), up: next ? this.up : 0, long: next ? this.up * 26 : 0, i });
+      const { s, x, y } = home(i), next = has && i === this.on;
+      if (i >= this.on - 1) bough(x, y);
+      if (i < this.on || (i > this.on && !this.had[i]) || th?.i === i) return;
+      one(x, y - (i > this.on ? gone : i > 0 && next && !this.had[i] ? down : 0), { a: (next ? this.up * s * -0.42 : 0) + 0.05 * Math.sin(t * 1.3 + i * 2), up: next ? this.up : 0, long: next ? this.up * 26 : 0, i });
     });
-    // the pale one at the other end, in her fit of giggles; when she has them she hangs on to him, and shakes; and off she goes, up into the leaves
+    // the pale one at the other end, in her fit of giggles. Whom she has stolen she dangles from her free hand, out at the side, where nothing is in front of it; and she stays there, laughing, till they have come back to her
     if (has && this.row.pale) for (const i of this.row.pale) {
-      const now = i === this.on, q = this.at(), on = now && this.shakes > 0;
-      if (now ? this.on >= this.row.joins.length : this.comes >= 1 || (i !== this.on - 1 && !(i === this.on + 1 && this.had[i]))) continue;
-      const s = -this.row.joins[i], w = waitsAt(this.row, i, true), hx = this.m.x + w.x + s * 44, hy = this.m.y + w.y - CHAIN.link, off = i > this.on ? this.left : null;
-      bough(hx, hy);
-      one(on ? q.x + s * 22 : off?.x ?? hx, on ? q.y - CHAIN.link + 24 : (off?.y ?? hy) - (now ? down : gone), { a: now ? this.paleUp * s * -0.42 : 0, up: on ? 1 : now ? this.paleUp : 0, back: true, laughs: this.spent(i) && !on ? 2 : 1, long: now ? this.paleUp * 26 : 0, t: t * (on ? 1.4 : 1), i: 20 + i });
+      const now = i === this.on, stays = i === this.on + 1 && !!this.had[i], { s, x, y } = home(i, true), holds = th?.by === i && th.t < CHAIN.laughs;
+      if (now ? this.on >= this.row.joins.length : !stays && (i !== this.on - 1 || this.comes >= 1)) continue;
+      bough(x, y);
+      one(x, y - (now ? (this.had[i] ? 0 : down) : stays ? 0 : gone), { a: holds ? s * 0.16 : now ? this.paleUp * s * -0.42 : 0, up: holds ? 1 : now ? this.paleUp : 0, back: true, laughs: this.spent(i) && !holds ? 2 : 1, long: now ? this.paleUp * 26 : 0, i: 20 + i });
+    }
+    // and the stolen one herself: pulled out, dangled, and home in one leap over all of them
+    if (th) {
+      const p0 = home(th.by, true), k0 = home(th.i), a = p0.s * 0.16, hand = { x: p0.x + Math.sin(a) * CHAIN.link + 14 * k, y: p0.y + Math.cos(a) * CHAIN.link - 4 }, sm = (u: number) => u * u * (3 - 2 * u);
+      const u = sm(Math.min(1, th.t / CHAIN.pulls)), v = sm(Math.min(1, Math.max(0, (th.t - CHAIN.laughs) / (CHAIN.back - CHAIN.laughs)))), x1 = th.x + (hand.x - th.x) * u, y1 = th.y + (hand.y - th.y) * u;
+      one(x1 + (k0.x - x1) * v, y1 + (k0.y - y1) * v - 190 * Math.sin(v * Math.PI), { a: (1 - v) * (0.3 * Math.sin(th.t * 11) + p0.s * 0.12), up: 1 - v, i: th.i });
     }
     if (has || this.on) this.links(ctx, chainJoints(this.m, this.phase, this.n, this.big), t, this.on < 1 ? undefined : (() => { const s = this.row.joins[this.on - 1], w = waitsAt(this.row, this.on - 1); return { x: this.m.x + w.x + s * 44, y: this.m.y + w.y - CHAIN.link }; })());
     else { ctx.save(); ctx.translate(this.m.x, this.m.y); ctx.scale(k, k); drawMonkey(ctx, { x: 0, y: 0 }, { a: 0.05 * Math.sin(t * 1.3), up: 0, open: true, lx: p.x - this.m.x, ly: p.y - this.m.y - 100, rest: -26, t, i: 9, bare: true }); ctx.restore(); }

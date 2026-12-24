@@ -2,8 +2,8 @@
  * chain — THE CHAIN OF MONKEYS (8-3 in gray, ENG-W5E, the lead's yes of 12-24): here a flick does not let go, it GRABS ON. One monkey hangs from the great bough and has him. Others hang at the ends of his swing,
  * each a little further out than the last; as he comes past one she reaches for him, and a flick there and then: she has him, the one before has her feet, and the chain is one longer, its swing wider and slower.
  * A flick with nobody there pumps: the swing goes wider for a while. When all of them are on, a flick at the right moment is what it always was: they let go. With `all` it is the whole chain that lets go at once.
- * AT THE OTHER END WAITS A PALE ONE (`pale`), and she reaches too, one hand over her mouth and shaking with laughter before he is anywhere near: so nobody needs the colour. Grab her, and she shakes the last one
- * off: the chain is one shorter. Whom he does not grab matters. It never costs a heart, nor drops him (the lead, 12-24).
+ * AT THE OTHER END WAITS A PALE ONE (`pale`), and she reaches too, one hand over her mouth and shaking with laughter before he is anywhere near: so nobody needs the colour. Grab her, and she steals the last
+ * one out of it, dangles her at her side, laughing, and lets her hop home: the chain is one shorter. Whom he does not grab matters. It never costs a heart, nor drops him (the lead, 12-24).
  * And who grabs her every time is not kept there for ever: after the second time she laughs too hard to reach, both hands over her mouth. Nobody says so.
  */
 import { TROOP, type Fly } from './troop.ts';
@@ -25,8 +25,8 @@ export const CHAIN = {
   looks: 1.6,
   /** a flick with nobody there: so much of a wider swing (of `more`, times the swing), and how fast it goes again (1/s) */
   pump: 0.55, more: 0.2, calms: 0.3,
-  /** the pale one has them: how long she shakes them (s) */
-  shakes: 0.8, tires: 2,
+  /** the pale one pulls the last one out to her side (s), dangles her there and laughs till `laughs`, and by `back` that one has hopped back to her own bough; and how often she can, before she laughs too hard */
+  pulls: 0.5, laughs: 1.35, back: 1.9, tires: 2,
   v: 740, all: { v: 900, g: 560 },
 } as const;
 /** where the hands of the lowest of `n` are at phase `f` (n may lie between two: one is just taking her place), and how far she hangs out */

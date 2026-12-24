@@ -231,7 +231,7 @@ export class TroopPiece implements StagePiece {
     this.off.x *= k; this.off.y *= k;
     const heard = this.cue;
     const got = c.step(dt, flick && !full, t);
-    if (got) this.log.push({ t, what: got === 'on' ? 'joins' : 'pale', who: c.on });
+    if (got) this.log.push({ t, what: got === 'on' ? 'joins' : 'pale', who: got === 'on' ? c.on : c.on + 1 });
     // (over to where they will come down, and back, while the last one is still climbing on)
     if (c.row.all && c.on === c.row.joins.length && this.sees < 0) this.sees = 0; else if (this.sees >= 0) this.sees += dt;
     this.next = -1;
