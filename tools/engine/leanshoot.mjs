@@ -1,6 +1,6 @@
 /**
  * Stills of THE LEAN TOY (ENG-W6HERD; direct/leanHarness.ts) on the real page at phone size, upright 390x844 and sideways 844x390, 2x:
- *   node tools/engine/leanshoot.mjs <out dir> <scene: breath|room|catch|brink|arms|nose|heavy> [port] [easy]
+ *   node tools/engine/leanshoot.mjs <out dir> <scene: breath|room|catch|brink|arms|nose|run|heavy> [port] [easy]
  * (faceshoot.mjs's harness.) Each shot's line: his place and every stone's state.
  */
 import { spawn } from 'node:child_process';
@@ -18,7 +18,7 @@ const port = Number(portArg || 5591);
 const setting = which === 'easy' ? 'easy' : 'normal';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 fs.mkdirSync(outDir, { recursive: true });
-const toyId = { catch: '7-71', brink: '7-72', arms: '7-72', nose: '7-72', heavy: '7-57' }[toyName] ?? '7-70';
+const toyId = { catch: '7-71', brink: '7-72', arms: '7-72', nose: '7-72', run: '7-72', heavy: '7-57' }[toyName] ?? '7-70';
 
 const vite = spawn('npx', ['vite', '--port', String(port), '--host', '127.0.0.1', '--strictPort'], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
 let vout = '';
@@ -133,6 +133,14 @@ const SCENES = {
     const S = X.length - 1; L = of(S, 'little'); await h.stand(X[S] - 20, 840, 3000); await h.shot('s1-starts', st);
     await lean(L, X[S] + 73, 160, 1, 'roll', 0.9); await off(); await h.step(300); await h.shot('s2-gets-away', st); await h.stand(X[S] + 600, 962, 100); await h.shot('s3-ahead-of-it', st);
     await h.stand(X[S] + 806, 1000, 100); await till(h, L, 'in', 0.6); await h.shot('s4-there', st);
+  },
+  /** the little one's run (toy 7-72's room 'run'): one lean a floor, and the look up at him */
+  async run(h) {
+    const st = state(h), kb = h.page.keyboard, G = await h.read(() => { const f = window.__engine().pieces.find((q) => q.kind === 'roller'), i = f.rows.findIndex((l) => l.edges.runs); return { X: f.rows[i].edges.bounds[0], i: f.stones.findIndex((q) => q.row === i) }; });
+    const lean = async (x, up, d, n) => { await h.stand(G.X + x, 1000 - up, 700); const key = d > 0 ? 'ArrowRight' : 'ArrowLeft'; await kb.down(key); await till(h, G.i, 'roll', 0); await kb.up(key); await till(h, G.i, 'roll', 0.35); await h.shot(`${n}-by-himself`, st); await till(h, G.i, 'fall', 0.12); await h.shot(`${n}-falls`, st); await till(h, G.i, 'sleep', 0.3); await h.shot(`${n}-lies`, st); };
+    await lean(490, 480, -1, 1); await lean(230, 240, 1, 2);
+    await h.stand(G.X + 410, 1000, 700); await kb.down('ArrowLeft'); await till(h, G.i, 'roll', 0); await kb.up('ArrowLeft'); await till(h, G.i, 'roll', 1); await h.shot('3-by-himself', st);
+    for (const [k, t] of [['4-turns-over', 0.4], ['5-looks-up', 1.2], ['6-breathes-in', 1.95], ['7-the-wall', 3]]) { await till(h, G.i, 'in', t); await h.shot(k, st); }
   },
   /** on his nose, as it gets away on the slope (toy 7-72) */
   async nose(h) {

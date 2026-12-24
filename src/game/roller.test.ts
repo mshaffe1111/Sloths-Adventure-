@@ -4,11 +4,11 @@ import assert from 'node:assert/strict';
 import './headlessDom.ts';
 import { DT, type Pad, type RealPlay } from './realPlay.ts';
 import { CATCH_ROOMS, catchToyLayout, LEAN_ROW as T, leanToyLayout, roomX } from './direct/leanHarness.ts';
-import { CATCH, EDGE, LEAN, lies, NAP, napNow, NOSE, noseNow, STIR, slopeAt, givesNow, leanBreath, leanFace, newRollerRun, rollerFaults, rollerLook, type RollerRow } from './roller.ts';
+import { CATCH, EDGE, LEAN, lies, lookNow, NAP, napNow, napTime, NOSE, noseNow, STIR, slopeAt, givesNow, leanBreath, leanFace, newRollerRun, rollerFaults, rollerLook, runView, type RollerRow } from './roller.ts';
 import { breathNow } from './faceStone.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { HAND_77 } from './direct/heavyHarness.ts';
-import { BIG_ROOM, BRINK_ROOMS, BRINK_TOY, brinkRooms, SLOPE_ROOM as SLOPE, STACK_ROOM as STACK } from './direct/brinkHarness.ts';
+import { BIG_ROOM, BRINK_ROOMS, BRINK_TOY, brinkRooms, RUN_ROOM, SLOPE_ROOM as SLOPE, STACK_ROOM as STACK } from './direct/brinkHarness.ts';
 import type { BrinkRoom } from './direct/brinkLay.ts';
 import { ROOMS_77 } from './direct/rooms77.ts';
 import { playBrink } from '../../tools/difficulty/brinkHand.ts';
@@ -536,7 +536,7 @@ test('running down a slope, creeping or running up it, his feet never leave it; 
 });
 
 test('nobody jumps over a wall that stands: a restless one with a double jump, off ledges, vines, stones and their backs, in every room; and never into a stone, and the stones lie where the rules say (DIRECT-62: the walls were 290 high, every room but the last could be skipped)', () => {
-  for (const room of [HAND_77, ...BRINK_ROOMS]) for (const s of ['normal', 'easy'] as const) for (const seed of [1, 2]) {
+  for (const room of [HAND_77, ...BRINK_ROOMS, RUN_ROOM]) for (const s of ['normal', 'easy'] as const) for (const seed of [1, 2]) {
     const sim = chairToy(BRINK_TOY, () => brinkRooms([room]), s), piece = (sim.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'roller') as unknown as RollerPiece, E = piece.rows[0].edges!, [X, end] = E.bounds, say = `room ${room.n}, ${s}, ${seed}`, p = sim.p;
     let r = seed * 7919 + 13, d = 1, hold = 0, again = 0, inside = 0, top = 0, k = 0; const rnd = () => (r = (Math.imul(r, 1664525) + 1013904223) >>> 0) / 4294967296;
     for (; k < 60 / DT && !piece.ways[0].k; k++) {
@@ -577,6 +577,24 @@ test('he is between it and the wall as it comes to rest there: no room for him, 
     for (let k = 0; k < 60; k++) { sim.frame({}); assert.ok(sim.p.x <= end - 19 + 0.5, `${s}, ${off}: he is at ${Math.round(sim.p.x - X)}`); }
     const p = sim.p; assert.ok(p.y <= r.y + 2 || Math.abs(p.x - r.x - 26) >= 26 + 19 - 6, `${s}, ${off}: he is left in it, ${Math.round(p.x - r.x - 26)}, ${Math.round(1000 - p.y)}`);
   }
+});
+
+for (const s of ['normal', 'easy'] as const) test(`${s}: the little one's run: one lean a floor and he rolls on without him, over the edge, lies where he falls; three leans and he is home; there he looks up, 0.8 s, before the long breath; both are in the picture`, () => {
+  const sim = chairToy(BRINK_TOY, () => brinkRooms([RUN_ROOM]), s), piece = (sim.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'roller') as unknown as RollerPiece, r = piece.stones[0].r, st = piece.stones[0].s, E = piece.rows[0].edges!, X = E.bounds[0], at = () => lies(E, piece.stones);
+  const lean = (x: number, up: number, d: number) => { put(sim, X + x, E.base - up); run(sim, d > 0 ? { right: true } : { left: true }, () => r.phase === 'roll', 4); run(sim, {}, () => r.phase === 'sleep' || r.phase === 'in', 9); };
+  // (his way, and off the top the other way: every edge leads home)
+  lean(490, 480, -1); assert.equal(at(), 'L280,240'); lean(230, 240, 1); assert.equal(at(), 'L360,0'); lean(410, 0, -1); assert.equal(r.phase, 'in'); assert.equal(at(), 'L40,0');
+  const wall = run(sim, {}, () => piece.ways[0].k > 0, 5), down = run(sim, {}, () => piece.ways[0].k >= 1, 5); assert.ok(Math.abs(wall - NAP.turn - NAP.looks - NAP.in) < 0.1, `${wall}`); assert.ok(Math.abs(down - NAP.out) < 0.1);
+  assert.deepEqual([0.4, 1.2, 1.6].map((t) => Math.round(lookNow(t))), [0, 1, 0]); assert.deepEqual([napTime(0.5, true), napTime(1.2, true), napTime(2, true), napTime(1.2, false)], [0.5, NAP.turn, 2 - NAP.looks, 1.2]);
+  const v = runView(r, st, sim.p, X + 80, 640, [E.view[0], E.view[1]]); assert.ok(v.x0 < r.x && v.x1 > sim.p.x + 19 && v.x1 - v.x0 === 640, 'he looks up, and both are in the picture'); assert.ok(v.y0 > E.base - 300, 'and it has come down with them');
+  const b = chairToy(BRINK_TOY, () => brinkRooms([RUN_ROOM]), s), q = (b.e.pieces as Array<{ kind: string }>).find((z) => z.kind === 'roller') as unknown as RollerPiece, z = q.stones[0].r;
+  put(b, X + 390, E.base - 480); run(b, R, () => z.phase === 'roll', 4); run(b, {}, () => z.phase === 'sleep', 9); assert.equal(lies(E, q.stones), 'L600,0');
+  // (Pokey stands in his way: he waits against his feet, and is off again as Pokey hops out of it; never through him)
+  put(b, X + 650, E.base); run(b, { left: true }, () => z.phase === 'roll', 4); put(b, X + 300, E.base); for (let k = 0; k < 90; k++) b.frame({}); assert.equal(z.phase, 'roll'); assert.ok(Math.abs(z.x - b.p.x - 19) < 3, `${z.x - b.p.x}`); const x = z.x; for (let k = 0; k < 60; k++) b.frame({}); assert.equal(z.x, x);
+  put(b, X + 500, E.base); run(b, {}, () => z.phase === 'in', 5);
+  // (under the edge he is about to fall from: he waits up there)
+  const c = chairToy(BRINK_TOY, () => brinkRooms([RUN_ROOM]), s), w = (c.e.pieces as Array<{ kind: string }>).find((k) => k.kind === 'roller') as unknown as RollerPiece, u = w.stones[0].r;
+  put(c, X + 490, E.base - 480); run(c, { left: true }, () => u.phase === 'roll', 4); put(c, X + 280, E.base - 240); for (let k = 0; k < 90; k++) c.frame({}); assert.ok(Math.abs(E.base - u.y - 52 - 480) < 1, 'he fell on him'); put(c, X + 180, E.base - 240); run(c, {}, () => u.phase === 'sleep', 5); assert.equal(lies(E, w.stones), 'L280,240');
 });
 
 test('caught half way down it sleeps against his feet, and is off again when he steps aside', () => {

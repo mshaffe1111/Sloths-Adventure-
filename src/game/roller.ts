@@ -100,7 +100,7 @@ export interface RollerRow {
   /** the lean with edges. A room is cells of `cell` px from its left end; `base`: the floor its heights are counted from. `keeps`: every arrangement of its stones it can still be done
    *  from, as `lies` writes it (a solver's: DIRECT-54's edges.py); any other is spoiled. Unset: none is. `slope`: from x0 at y0 down to x1 at y1. `view`: the top and the foot of the
    *  room. `vines`: the ways up on to its ledges, drawn behind the stones */
-  edges?: { bounds: readonly [number, number]; cell: number; base: number; keeps?: readonly string[]; next?: NextTable; slope?: Slope; view: readonly [number, number]; vines?: ReadonlyArray<{ x: number; top: number; bottom: number }>; /** after its wall: the long way down, and the arms (stoneArms.ts) */ arms?: ArmsRow };
+  edges?: { bounds: readonly [number, number]; cell: number; base: number; keeps?: readonly string[]; next?: NextTable; slope?: Slope; view: readonly [number, number]; vines?: ReadonlyArray<{ x: number; top: number; bottom: number }>; /** after its wall: the long way down, and the arms (stoneArms.ts) */ arms?: ArmsRow; /** ONE LEAN A FLOOR (the little one's run: SCOUT-W7, 12-23): once he has woken it, it rolls on without him, to the next edge and over, or a wall, or into its hollow; there it looks up at him before it sleeps */ runs?: true };
   /** played as shove and catch: the little one sleeps in the hollow only if it is stopped there; that opens the wall. `rest`: where a big one, stopped by a wall, is wanted (its left
    *  side's x). `bounds`: the room's two ends, walls to its stones even when they stand open */
   catch?: { of: string; hollow: { x: number; floor: number }; gate?: Wall; rest?: ReadonlyArray<{ of: string; x: number }>; bounds: readonly [number, number]; /** moss on the floor, x to x: a stone rolls slowly there */ moss?: ReadonlyArray<readonly [number, number]> };
@@ -255,13 +255,17 @@ export function stepRoller(row: RollerRow, s: RollerStone, r: RollerRun, dt: num
     else if (r.t >= r.breath - dt * 0.01) { r.v = 0; r.met++; go('roll', 'go'); }
   } else if (r.phase === 'roll') {
     if (onSlope() && !r.loose) { r.loose = true; r.dir = slope!.y1 > slope!.y0 ? 1 : -1; }
-    if (r.loose) r.v = Math.min(EDGE.slide[a.easy ? 'easy' : 'normal'], r.v + EDGE.away * dt);
+    const runs = !!E?.runs && !r.gone && !r.loose;
+    if (runs) r.v = Math.min(LEAN.speed, r.v + LEAN.up * dt);
+    else if (r.loose) r.v = Math.min(EDGE.slide[a.easy ? 'easy' : 'normal'], r.v + EDGE.away * dt);
     else r.v = push === r.dir ? Math.min(LEAN.speed, r.v + LEAN.up * dt) : Math.max(0, r.v - LEAN.stop * dt);
-    const off = r.loose ? a.off() : Infinity, d = Math.min(r.v * dt, Math.max(0, space(r.dir)), Math.max(0, off)), hollow = r.gone ? (far ? arms.x - s.size / 2 : NaN) : row.hollow?.of === s.id && (row.hollow.floor === undefined || Math.abs(row.hollow.floor - r.y - s.size) < 2) ? row.hollow.x - s.size / 2 : NaN, was = r.x;
+    const off = r.loose || runs ? a.off() : Infinity, d = Math.min(r.v * dt, Math.max(0, space(r.dir)), Math.max(0, off)), hollow = r.gone ? (far ? arms.x - s.size / 2 : NaN) : row.hollow?.of === s.id && (row.hollow.floor === undefined || Math.abs(row.hollow.floor - r.y - s.size) < 2) ? row.hollow.x - s.size / 2 : NaN, was = r.x;
     r.x += d * r.dir; r.rolled += d * r.dir;
     if (far) r.y = armsFloor(arms, r.x + s.size / 2, true) - s.size;
     else if (slope) { const x = r.x + s.size / 2; if (x > slope.x0 - 1 && Math.abs(slopeAt(slope, x) - r.y - s.size) < 16) r.y = slopeAt(slope, x) - s.size; }
     // (away from his hands, a hollow does not hold it. He does, and over the hollow it stays)
+    // (it runs up against his feet: it waits there, and is off again as he steps aside)
+    if (runs && off - d < 0.5) r.v = 0;
     if (r.loose && off - d < 0.5) { r.v = 0; r.loose = false; if (!far && Math.abs(r.x - hollow) <= CATCH.worn / 2) { ev = 'in'; r.phase = 'in'; r.t = 0; } else go('sleep', 'caught'); return ev; }
     if (!r.loose && (was - hollow) * (r.x - hollow) <= 0) { r.x = hollow; r.v = 0; go('in', 'in'); return ev; }
     // (there: against the hand, as it lay against him)
@@ -270,12 +274,12 @@ export function stepRoller(row: RollerRow, s: RollerStone, r: RollerRun, dt: num
     if (E && !far && !onSlope() && a.under(mid, foot - 4) > foot + 1) {
       // (past the edge: does it go down there, or is the gap too narrow for it, and it rolls on over? Never on to him)
       const e = a.edge(mid, foot, r.dir), wide = Math.abs(a.wall(e, r.dir, foot + 6, foot + 14, true) - e) >= s.size - 0.5, to = cellAt(E, e + r.dir * 2) - s.size / 2;
-      if (wide && a.below(Math.min(to, e), Math.max(to + s.size, e), foot)) { r.x = e - s.size / 2 - r.dir; r.v = 0; r.loose = false; go('no', 'no'); return ev; }
+      if (wide && a.below(Math.min(to, e), Math.max(to + s.size, e), foot)) { r.x = e - s.size / 2 - r.dir; r.v = 0; r.loose = false; if (!runs) go('no', 'no'); return ev; }
       if (wide) { r.from = { x: r.x, y: r.y }; r.to = to; r.v = 0; r.loose = false; go('tip', 'drop'); return ev; }
     } else
     if (!E && a.under(mid, foot - 4) > foot + 1) { r.vy = 0; go('fall', 'drop'); return ev; }
     if (space(r.dir) < 0.5) rest('no');
-    else if (r.v <= 0 && r.slack > LEAN.slack) rest('settle');
+    else if (!runs && r.v <= 0 && r.slack > LEAN.slack) rest('settle');
   } else if (r.phase === 'tip') {
     const u = Math.min(1, r.t / EDGE.tip), x = r.from.x + (r.to - r.from.x) * u;
     r.rolled += x - r.x; r.x = x;
@@ -321,6 +325,14 @@ export function stepRoller(row: RollerRow, s: RollerStone, r: RollerRun, dt: num
   return ev;
 }
 
+/** the picture of a room where he runs by himself: him and Pokey, and it comes down with the two of them; `wide` px of the floor, from `x0` if he is in that. As it begins, the whole
+ *  room. (Upright, a room wider than the picture cut him off at the one moment he looks up) */
+export function runView(r: RollerRun, s: RollerStone, him: { x: number; y: number }, x0: number, wide: number, [top, foot]: readonly [number, number]): { x0: number; x1: number; y0: number; y1: number } {
+  const mid = r.x + s.size / 2, lo = Math.min(mid - 60, him.x - 40), hi = Math.max(mid + 60, him.x + 40), off = r.phase !== 'sleep' && r.phase !== 'think' && r.phase !== 'no', begun = Math.abs(r.y + s.size - s.floor) > 2 || off;
+  // (both, if both go in; else, while he moves or looks, him)
+  const from = hi - lo <= wide ? Math.max(hi - wide, Math.min(lo, x0)) : off ? Math.max(mid + 60 - wide, Math.min(mid - 60, x0)) : x0;
+  return { x0: from, x1: from + wide, y0: begun ? Math.max(top, Math.min(him.y, r.y + s.size) - 190) : Math.min(top, him.y - 96), y1: Math.max(him.y, foot) + 50 };
+}
 /** the middle of the cell x is in */
 export const cellAt = (E: { bounds: readonly [number, number]; cell: number }, x: number): number => { const k = Math.floor((Math.max(E.bounds[0] + 1, Math.min(E.bounds[1] - 1, x)) - E.bounds[0]) / E.cell); return E.bounds[0] + (k + 0.5) * E.cell; };
 /** how the room's stones lie, in words a solver writes too: 'L120,0 S360,-80' (the little one, then the big ones; the middle from the room's left end, the height it lies on) */
@@ -370,7 +382,11 @@ export function rollerLook(r: RollerRun): RollerLook {
 export const NOSE = { down: 0.2, lies: 0.5, up: 0.68, tilt: 1.5, belly: 17, back: 30 } as const;
 /** how far down he is, `t` s after it went (0 up .. 1 flat) */
 export const noseNow = (t: number): number => (!(t >= 0) || t >= NOSE.up ? 0 : t < NOSE.down ? (t / NOSE.down) ** 2 : t < NOSE.lies ? 1 : 1 - ease((t - NOSE.lies) / (NOSE.up - NOSE.lies)));
-export const NAP = { turn: 0.8, in: 0.4, out: 1.9, sinks: 14, snore: 3.4 } as const;
+export const NAP = { turn: 0.8, in: 0.4, out: 1.9, sinks: 14, snore: 3.4, /** where it ran by itself: turned over, it looks up at him this long, before it breathes in (s) */ looks: 0.8 } as const;
+/** the nap's own time, `t` s after it rolled in; where it looks up at him first, that stands still meanwhile */
+export const napTime = (t: number, looks: boolean): number => (!looks || t < NAP.turn ? t : Math.max(NAP.turn, t - NAP.looks));
+/** how far both its eyes are open for that look (0..1) */
+export const lookNow = (t: number): number => ease((t - NAP.turn) / 0.14) * (1 - ease((t - NAP.turn - NAP.looks + 0.18) / 0.18));
 export interface NapLook { /** how far it has turned over (radians) */ turn: number; /** under the floor (px) */ sunk: number; /** the breath in it: 0 .. 1 in, and out again */ air: number; /** blowing (0..1) */ blow: number; /** the breath out, 0..1: the wall */ gone: number; /** its bubble (0..1) */ bubble: number }
 /** `t` s after it rolled in */
 export function napNow(t: number): NapLook {
