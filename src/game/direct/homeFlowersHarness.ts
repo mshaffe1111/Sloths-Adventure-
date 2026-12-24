@@ -14,7 +14,7 @@ const F = 1200, TALL = 290;
 /** a road, everything as far from the door as it lies on the way out: its boughs [from, to, how much higher], its flowers, the tree, who sleeps on it */
 interface Road { boughs: ReadonlyArray<readonly [number, number, number]>; flowers: ReadonlyArray<{ u: number; kind: Flower['kind']; up?: number; /** where the tall heads of its road home stand (a flower's own u: that one), and where it ends */ road?: readonly number[]; to?: number }>; bed: number; asleep?: readonly number[]; awake?: number; turns?: true }
 /** THE DEAD END, with half a jar (Matt's start: the first flower just ahead): a step, a flower he hardly needs, one at the end, and a trunk. He turns round, and what he took is dark (the lead, 12-24) */
-const DEAD_END: Road = { boughs: [[440, 560, 0], [660, 860, -75], [960, 1610, 0]], flowers: [{ u: 290, kind: 'low' }, { u: 1050, kind: 'low', road: [760], to: 400 }, { u: 1340, kind: 'low' }], bed: 1445, awake: 4, turns: true };
+const DEAD_END: Road = { boughs: [[440, 640, 0], [740, 940, -75], [1040, 1690, 0]], flowers: [{ u: 290, kind: 'low' }, { u: 1130, kind: 'low', road: [840], to: 480 }, { u: 1420, kind: 'low' }], bed: 1525, awake: 4, turns: true };
 /** THE LONG ROAD: three hard stretches; after each a low flower and a high one in one picture, over each a light nobody can reach */
 const LONG: Road = {
   // (each hard stretch goes down and up again: down is quick, up is two leaps from one bough's end to the next)
