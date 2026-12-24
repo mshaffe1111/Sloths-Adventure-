@@ -4,6 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { fistUp, headLook, Pair, Palm, palmUp, seated, shoulderAt, side, TWO, twoBodiesFaults, vineEnd, type HeadGiver, type PairEvent } from './twoBodies.ts';
 import { breathNow } from './faceStone.ts';
+import { sound } from './audio.ts';
 import { BODIES as B, twoBodiesLayout } from './direct/twoBodiesHarness.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import type { DirectLayout, Setting } from './direct/lay.ts';
@@ -127,14 +128,14 @@ test('their arms are as long as ART-W6 draws them: at every step no palm and no 
   assert.ok(most > 180, `${most.toFixed(0)} px at the most`);
 });
 
-test('he is out: a breath, and they let go, sit down close together and sleep, their heads leaning; back down to them, a breath, and they are there for him again; a hop that touches the edge changes nothing', () => {
+test('he is out: half a second, and they let go, sit down close together and sleep, their heads leaning; back down to them, a breath, and they are there for him again; a hop that touches the edge changes nothing', () => {
   const p = ready();
   run(p, 4, { on: () => 0 }); run(p, 5, { on: () => 1 }); run(p, 3, { climbs: () => true });
-  run(p, 6, { away: (t) => t % 1.5 < 1.2, climbs: (t) => t % 1.5 >= 1.2 });
+  run(p, 6, { away: (t) => t % 1.5 < 0.4, climbs: (t) => t % 1.5 >= 0.4 });
   assert.equal(p.phase, 'holds', 'on it and off it');
   const l = run(p, 8, { away: () => true });
-  near(when(l, 'sits'), 2, 0.07, 'a breath');
-  near(when(l, 'sleeps'), 2 + TWO.stand, 0.1, 'and asleep');
+  near(when(l, 'sits'), TWO.leaves, 0.07, 'at once');
+  near(when(l, 'sleeps'), TWO.leaves + TWO.stand, 0.1, 'and asleep');
   assert.deepEqual(l.map((q) => q.e.what), ['sits', 'sleeps'], 'they do not hold their palms out once more before they sit');
   assert.deepEqual([p.up, p.out, p.close, p.vine, headLook(p, 0).open, headLook(p, 1).open, headLook(p, 0).lean], [[0, 0], 0, 1, 0, 0, 0, 1]);
   const m = run(p, 8);
@@ -277,4 +278,33 @@ test('the view holds both of them from the first, whole; as he climbs, him, and 
   set(s, 2, 1); sim.climb(s.two.vine, B.floor - 800); seen.length = 0; h.wait(0.2); holds(B.sky - 60, sim.p.y, 'on the vine, the edge');
   sim.stand(1900, B.floor); seen.length = 0; h.wait(0.5);
   assert.equal(seen.length, 0, 'far off');
+  // (up there, standing or running on at once: both of them whole and him, wider than any other frame, from his first step till they are asleep; then he goes on in his own view)
+  for (const go of [false, true]) {
+    sim.stand(B.x, B.floor); h.wait(0.1); set(s, 2, 1); const e = sim.e as unknown as { pieceHost: { view: { w: number; h: number } } }; Object.defineProperty(e.pieceHost, 'view', { configurable: true, value: { x: 0, y: 0, w: 844, h: 390, zoom: 1 } });
+    sim.stand(vineX + 40, B.sky); let slept = 0;
+    for (let k = 0; k < 9 / DT; k++) {
+      seen.length = 0; h.frame(go && sim.p.x < 1900 ? { right: true } : {});
+      const b = seen.at(-1) as unknown as { x0: number; x1: number; y0: number; y1: number; wide?: number } | undefined, t = k * DT;
+      if (s.two.pair.phase === 'sleeps' && b) slept += DT;
+      if (t > 0.1 && t < (go ? 2.4 : 6)) assert.ok(b && b.wide === TWO.wideLast && b.y0 < sim.p.y - 80 && b.y1 >= B.floor - TWO.lap && b.x0 < B.x - TWO.close - 100 && b.x1 > sim.p.x, `${go ? 'he runs on' : 'he stands'}, ${t.toFixed(1)} s: ${JSON.stringify(b)}`);
+      if (t > 7) assert.ok(!b, `still held at ${t.toFixed(1)} s`);
+    }
+    assert.ok(slept > 0.8, `asleep in the picture for ${slept.toFixed(1)} s`);
+  }
+});
+
+test('asleep they snore, the low one, the high one, turn about, heard from the edge and fainter as he goes; awake never', () => {
+  const s = twoSim('normal', noHeads), h = new Hand(s, 0, 1), { sim, two } = s, was = sound.playHeadSnore, heard: Array<{ t: number; n: number; loud: number }> = [];
+  sound.playHeadSnore = (n, loud) => { heard.push({ t: sim.t, n, loud }); };
+  try {
+    set(s, 2, 1); sim.stand(vineX + 40, B.sky);
+    while (two.pair.phase !== 'sleeps') h.frame({});
+    assert.equal(heard.length, 0); const t0 = sim.t;
+    h.wait(9);
+    assert.deepEqual(heard.map((q) => q.n), [0, 1, 0, 1, 0, 1]);
+    near(heard[0].t - t0, TWO.snores[0], 0.07, 'soon'); near(heard[2].t - heard[0].t, TWO.snores[1], 0.07, 'its own time');
+    assert.ok(heard.every((q) => q.loud > 0.4), `loud enough from up there: ${heard[0].loud.toFixed(2)}`);
+    const n = heard.length; sim.stand(1950, B.sky); h.wait(4); assert.ok(heard.length > n && heard.at(-1)!.loud < heard[0].loud - 0.05, 'fainter');
+    sim.stand(B.x, B.floor); h.wait(4); const m = heard.length; h.wait(5); assert.equal(heard.length, m, 'awake');
+  } finally { sound.playHeadSnore = was; }
 });

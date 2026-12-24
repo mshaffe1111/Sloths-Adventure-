@@ -22,7 +22,7 @@ export function drawHomeHead(g: G, n: 0 | 1, x: number, y: number, turn: number,
   for (let i = 0; i < 6; i++) { const a = i * 1.047 + (n ? 0.4 : 0), q = n ? 0.6 : 0.74; g.beginPath(); g.moveTo(Math.cos(a) * R * q, Math.sin(a) * R * q); g.lineTo(Math.cos(a + 0.26) * R * (q + 0.14), Math.sin(a + 0.26) * R * (q + 0.14)); g.stroke(); }
   if (!n) { g.fillStyle = DARK; g.beginPath(); g.arc(0, 0, R - 5, -0.5, 0.5); g.arc(0, 0, R * 0.7, 0.4, -0.4, true); g.fill(); }
   g.restore();
-  const f = look.x * (n ? 8 : 12), v = look.y * 5 + (n ? 14 : 0), blink = open > 0.9 && (t + n * 1.7) % 4.1 < 0.13 ? 0 : open, glad = open, w = n ? 0.82 : 1;
+  const f = look.x * (n ? 8 : 12), v = look.y * 5 + (n ? 14 : 0), blink = open > 0.9 && (t + n * 1.7) % 4.1 < 0.13 ? 0 : open, glad = Math.max(open, tip ? 0.6 : 0), w = n ? 0.82 : 1;
   g.fillStyle = LIGHT;
   if (!n) { g.beginPath(); g.roundRect(-38 + f, -32 + v - 4 * glad, 76, 9, 4); g.fill(); }
   g.beginPath(); g.moveTo(-6 + f * 1.2, -20 + v); g.lineTo(6 + f * 1.2, -20 + v); g.lineTo((n ? 9 : 11) + f * 1.4, (n ? 18 : 10) + v); g.lineTo((n ? -9 : -11) + f * 1.4, (n ? 18 : 10) + v); g.fill();
@@ -102,6 +102,8 @@ export function drawTwo(g: G, r: TwoBodiesLaid, p: Pair, came: ReadonlyArray<{ t
       go([px, y], offer, 1, [px + d * 34 * low, Math.min(y + 22, G0 - 14)], 30);
       const grip = ease(p.grip[n]), shut = n ? part(0.7, 1, p.grip[n]) : Math.min(grip, part(0.66, 0.8, p.vine)), fy = G0 - fistUp(p, n) - 13;
       if (grip > 0) go([r.x + TWO.vine - (1 - shut) * 6, fy], grip, 1 - shut, [r.x + TWO.vine + d * 9, fy + 28], 34);
+      // (asleep: the round one's arm lies behind its friend, round its shoulders; the friend's own hand is in its lap, the elbow hanging)
+      if (near > 0) { if (n) go([x - 12, G0 - TWO.lap - 14], near, 0, [x - 20, G0 - TWO.lap - 4]); else go([r.x + TWO.close + TWO.shoulder + 4, G0 - TWO.sits - 6], near, 0, [r.x + TWO.close + TWO.shoulder - 12, G0 - TWO.sits + 12]); }
       return { inner, sh, h, w, flat, free, sd, half: TWO.half - 14 * grip, grip, pat: q.pat };
     });
     const reach = (a: (typeof arms)[number]) => arm(g, a.sh, a.w, a.sd, a.free, sq), palm = (a: (typeof arms)[number]) => hand(g, a.h[0], a.h[1], a.flat, a.half, sq), [inn, outer] = arms;
@@ -127,7 +129,8 @@ export function drawTwo(g: G, r: TwoBodiesLaid, p: Pair, came: ReadonlyArray<{ t
     }
     // (alone, a finger of the hand on its knee goes round and round)
     if (alone && !inn.pat) { const a = t * 2.4 + n * 2; g.fillStyle = LIGHT; g.beginPath(); g.arc(x - d * 54 + Math.cos(a) * 5, G0 - TWO.lap - 24 + Math.sin(a) * 4, 5, 0, 7); g.fill(); }
-    if (inn.pat > 0 || inn.free > 0) { over.push(() => reach(inn)); (inn.grip > 0 ? fists : over).push(() => palm(inn)); } else { reach(inn); palm(inn); }
+    if (near > 0.5) { if (!n) { reach(inn); over.push(() => palm(inn)); } else { reach(inn); palm(inn); } }
+    else if (inn.pat > 0 || inn.free > 0) { over.push(() => reach(inn)); (inn.grip > 0 ? fists : over).push(() => palm(inn)); } else { reach(inn); palm(inn); }
   };
   body(0); body(1);
   for (const f of over) f();
