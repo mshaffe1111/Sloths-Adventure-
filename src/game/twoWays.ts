@@ -94,7 +94,7 @@ export function newWays(r: WaysRow): WaysRun {
     treads: r.treads.map(() => ({ heard: NaN, eyes: 0, done: false, on: false })), away: r.stones.map(() => true), liftY: r.lifts.map((l) => stand(r, l.through[0]).floor), cracks: r.cracks.map(() => ({ t: NaN, gone: 0 })), shut: r.changes.map(() => 0), slid: -1, shows: NaN, end: NaN, ended: false };
 }
 /** the slot a stone will come out of, lit from the knock till the stone moves: 0 dark, then at once half, whole as the breath ends (a knock that is kept: half, till he has come) */
-export const slotLit = (s: WaysRun, i: number, easy: boolean): number => { const q = s.stones[i]; return q.good || q.pushed || q.out > 0 || Number.isNaN(q.heard) ? 0 : 0.5 + 0.5 * (q.kept ? 0 : Math.min(1, q.heard / breathNow(easy))); };
+export const slotLit = (s: WaysRun, i: number, easy: boolean): number => { const q = s.stones[i]; return Number.isNaN(q.heard) ? 0 : 0.5 + 0.5 * (q.kept ? 0 : Math.min(1, q.heard / breathNow(easy))); };
 /** a stone holds him from the time it is half out */
 export const stoneHolds = (s: WaysRun, i: number): boolean => s.stones[i].out >= 0.5;
 export const shutHolds = (s: WaysRun, i: number): boolean => s.shut[i] > 0;
