@@ -266,6 +266,9 @@ export interface StagePiece {
   step(dt: number, host: PieceHost): void;
   /** it has him on his back: his thumb does nothing for this step, and what he holds is his again after (pieces/copyHandPiece.ts) */
   readonly limp?: boolean;
+  /** (ENG-W6LEAF) IT PAINTS WHAT STANDS BEHIND HIM OVER THE PICTURE: a wall, a hall, a house, a great tree, a storm sky; and in which of its layers. What he must see is then drawn after that layer,
+   *  whichever piece comes first (pieces/index.ts seenAfter): it hid flags in five levels, two of them live. A piece that paints such a thing on 'wall' need not say so: that lies behind the flags */
+  readonly paintsOver?: 'under' | 'back' | 'world';
   /** draw on one of its layers (ctx is in world px for 'back', 'world' and 'front', screen px for 'screen') */
   draw?(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost): void;
   /** he has respawned at a flag: put back what his run changed (a required piece is whole again, STAGE-RULES) */

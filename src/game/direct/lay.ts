@@ -421,7 +421,7 @@ export interface Beat extends Omit<FeastBeat, 'cloths'>, Omit<RudeBeat, 'cloths'
   name: string; x0: number; x1: number;
   /** what a fall inside this beat's stretch costs, where it is not the level's (DirectLayout.fall) */
   fall?: FallPrice;
-  floors?: Floor[]; roots?: Root[]; climbs?: Climb[]; dark?: Dark[]; animals?: Prowler[]; ferns?: Spot[]; flags?: Array<Spot & { /** [ENG-W6TIDE] over open water: whoever passes in the water under it has it too, at any depth, swimming or standing on something there. Dry, only from beside it */ swim?: true }>; hearts?: Spot[];
+  floors?: Floor[]; roots?: Root[]; climbs?: Climb[]; dark?: Dark[]; animals?: Prowler[]; ferns?: Spot[]; flags?: Array<Spot & { /** its piece draws it, when it is there to see (ENG-W6LEAF) */ own?: true; /** [ENG-W6TIDE] over open water: whoever passes in the water under it has it too, at any depth, swimming or standing on something there. Dry, only from beside it */ swim?: true }>; hearts?: Spot[];
   /** A THING CARRIED TO A WANT (ENG-39B B2; 3-9's pangolin pup carried down to its mum): the thing (`item`, the puzzle kit's: picked up
    *  with a tap, carried, his hands full: no jump) lies at `at`; the want whose id is `id` takes it at `to` (a kept trader, PieceSpec
    *  trader.keep: its body is the cast's, so the trader moves with it, KitPlay.moveTrader). Laid as a kit room x0..x1 whose ground is every
@@ -1653,7 +1653,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
       } as Enemy);
     }
     for (const f of b.ferns ?? []) bushes.push({ x: f.x, w: FERN_W, y: f.floor, kind: 'grotto' });
-    for (const f of b.flags ?? []) { checkpoints.push({ x: f.x, y: f.floor, reached: false, ...(f.swim ? { swim: true as const } : {}), ...met() }); flagBeat.push({ x: f.x, y: f.floor, bi }); }
+    for (const f of b.flags ?? []) { checkpoints.push({ x: f.x, y: f.floor, reached: false, ...(f.swim ? { swim: true as const } : {}), ...(f.own ? { own: true as const } : {}), ...met() }); flagBeat.push({ x: f.x, y: f.floor, bi }); }
     // [ENG-W5F] (a golden orchid post is a checkpoint like a flag; a wilted one is shut until he plants: pieces/darePiece.ts)
     for (const f of b.posts ?? []) { checkpoints.push({ x: f.x, y: f.floor, reached: false, post: true, ...(f.wilted ? { closed: true as const } : {}), ...met() }); if (!f.wilted) flagBeat.push({ x: f.x, y: f.floor, bi }); }
     // (a lantern is a checkpoint like a flag, and a lure post: hush.ts)

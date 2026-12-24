@@ -28,6 +28,8 @@ const plain = (): Look => ({ open: [0, 0], look: 0, press: 0, oh: 0, rumble: 0, 
 export class HeadPiece implements StagePiece {
   readonly kind = 'head'; readonly neverOnEasy = true;
   readonly layers: readonly PieceLayer[];
+  /** (its house is painted over the ground: the flags stand before it) */
+  readonly paintsOver?: 'back';
   pair: Pair;
   /** the one he rides, or rode last */
   who: 0 | 1 = 0;
@@ -48,7 +50,7 @@ export class HeadPiece implements StagePiece {
   private readonly swing = new Map<number, { a: number; v: number }>();
 
   constructor(readonly row: HeadLaid, platforms: readonly Platform[], private readonly easy: boolean) {
-    loadTwoHeads(); loadHeadRound(); this.pair = new Pair(row, easy); this.layers = [...(row.house ? ['back' as const] : []), 'world', 'front', ...(row.second ? ['screen' as const] : [])]; if (row.house) { loadHouse(); this.house = houseOf(row.house, row.path, row.end, platforms); this.its = platforms; }
+    loadTwoHeads(); loadHeadRound(); this.pair = new Pair(row, easy); this.layers = [...(row.house ? ['back' as const] : []), 'world', 'front', ...(row.second ? ['screen' as const] : [])]; if (row.house) { this.paintsOver = 'back'; loadHouse(); this.house = houseOf(row.house, row.path, row.end, platforms); this.its = platforms; }
     const at = (id?: number) => platforms.filter((p) => p.id === id);
     this.tops = [...at(row.id), ...at(row.id2)]; this.plug = at(row.plug)[0]; this.traps = (row.traps ?? []).flatMap(at); this.gone = this.traps.map(() => 0);
     this.roofs = platforms.filter((p) => !this.tops.includes(p) && p.id !== row.plug && p.type === 'solid' && !p.broken);
