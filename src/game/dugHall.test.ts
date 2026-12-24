@@ -7,7 +7,7 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { DUG_ROW, DUG_TOY, dugLayout, FALLEN_TOY, fallLayout, FIRST_FALLS } from './direct/dugHarness.ts';
 import type { DugHallPiece } from './pieces/dugHallPiece.ts';
-import { dugStep, HEAP, holeFaults, DUG, dugFaults, dugRoad, fallen, FALLS, hallOf, rockAt, SILL, thinOf, wholeHall, without, type DugFalls, leftOf, nodeKey, topOf, type DugHall, type DugHold, type DugNode } from './dugHall.ts';
+import { BAY, dugStep, HEAP, holeFaults, DUG, dugFaults, dugRoad, fallen, FALLS, hallOf, rockAt, SILL, thinOf, wholeHall, without, type DugFalls, leftOf, nodeKey, topOf, type DugHall, type DugHold, type DugNode } from './dugHall.ts';
 import { HANG_DROP } from './rope.ts';
 import { setDifficulty } from './difficulty.ts';
 import { playStep, roadTo, whereNow } from '../../tools/inspect/dugPlay.ts';
@@ -307,4 +307,24 @@ test('round the foot of a wall by steering toward the rock, as by thumb down; hi
   const go = (s: DugHold, x: -1 | 0 | 1) => { for (let i = 0; i < 40; i++) dugStep(h, s, { x, y: 0, jump: false, lean: 0 }, 1 / 30); return s; };
   assert.equal(go(at(topOf(h, 3) - 20), 1).on, 'roof', 'round it, under the rock');
   assert.equal(go(at(topOf(h, 3) - 90), 1).on, 'wall'); assert.equal(go(at(topOf(h, 3) - 20), 0).on, 'wall'); assert.equal(go(at(topOf(h, 3) - 20), -1).on, 'wall');
+});
+
+test('down his own shaft he slides: thumb down held, quicker the longer it goes, slow again at the foot, and there he is where climbing would have brought him; let go, he stops; a short wall he climbs', () => {
+  const shaft = (deep: number, foot: boolean): DugHall => ({ x0: 0, y: 0, rows: ['...', ...Array.from({ length: deep }, () => '#.#'), ...(foot ? ['...', '###'] : ['###'])] }), dt = 1 / 30;
+  for (const foot of [false, true]) {
+    const h = shaft(6, foot), s: DugHold = { on: 'wall', d: -1, hx: leftOf(h, 1), hy: 20, fresh: true }, v: number[] = [];
+    let n = 0, was = s.hy, off: string | null = null;
+    for (; n < 300 && !off && s.on === 'wall' && !s.turn; n++) { off = dugStep(h, s, { x: 0, y: 1, jump: false, lean: 0 }, dt).off; v.push((s.hy - was) / dt); was = s.hy; }
+    assert.ok(Math.max(...v) > 400 && Math.max(...v) <= DUG.slide.v + 1, `as fast as ${Math.max(...v).toFixed(0)} px/s`);
+    assert.ok(n * dt < 3.2, `down six squares in ${(n * dt).toFixed(1)} s, climbing takes ${((6 * BAY.h - 20) / DUG.climb).toFixed(1)}`);
+    if (foot) assert.ok(s.turn?.then === 'roof' && s.hy === topOf(h, 7), 'round its foot, as ever'); else assert.equal(off, 'floor');
+    if (foot) { dugStep(h, s, { x: 0, y: 1, jump: false, lean: 0 }, dt); assert.equal(s.slide, undefined, 'round the corner his paws go again'); }
+    assert.ok(v.at(-2)! < 300, `slow at its end (${v.at(-2)!.toFixed(0)})`);
+  }
+  const h = shaft(6, false), s: DugHold = { on: 'wall', d: -1, hx: leftOf(h, 1), hy: 20, fresh: true }, go = (y: -1 | 0 | 1) => { const a = s.hy; dugStep(h, s, { x: 0, y, jump: false, lean: 0 }, dt); return (s.hy - a) / dt; };
+  for (let k = 0; k < 7; k++) assert.ok(Math.abs(go(1) - DUG.climb) < 1, 'a tap down is a climb');
+  for (let k = 0; k < 15; k++) go(1); assert.ok(go(1) > 300);
+  assert.equal(go(0), 0, 'thumb off: he holds'); assert.ok(Math.abs(go(1) - DUG.climb) < 1, 'and begins again');
+  const k = shaft(1, true), q: DugHold = { on: 'wall', d: -1, hx: leftOf(k, 1), hy: 20, fresh: true };
+  for (let i = 0; i < 40 && !q.turn; i++) { const a = q.hy; dugStep(k, q, { x: 0, y: 1, jump: false, lean: 0 }, dt); if (!q.turn) assert.ok(q.hy - a <= DUG.climb * dt + 0.01, 'a short one he climbs'); }
 });

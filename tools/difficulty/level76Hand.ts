@@ -27,7 +27,7 @@ export interface Ways76 { /** his leaf at the end or not */ leaf?: boolean; /** 
 export function hand76(r: Seen76, set: Setting, who: Who, seed: number, { leaf = true, first = 'knows' }: Ways76 = {}): { pad(): Pad; look(): void; tries: Record<number, number> } {
   const hand = pictureHand(r as RealPlay, who, seed, { through: true }), e = r.e as unknown as { pieces: Array<{ kind: string }>; standingOnId: number; statHeartsLost: number }, M = MARKS_76[set], d = PALM[set], P = M.palm;
   const tiles = (e.pieces.find((q) => q.kind === 'crack') as unknown as CrackPiece).rows.map((c) => c.tile);
-  const O = M.once, ceil = e.pieces.find((q) => q.kind === 'ceiling') as unknown as { rows: Array<{ stones: Array<{ phase: string }> }> }, solid = r.platforms.filter((q) => Math.abs(q.y - M.beats[3].y) < 1);
+  const O = M.once, L = M.rest, ceil = e.pieces.find((q) => q.kind === 'ceiling') as unknown as { rows: Array<{ stones: Array<{ phase: string }> }> }, solid = r.platforms.filter((q) => Math.abs(q.y - M.beats[3].y) < 1);
   /** floor right under him, or just before him as he comes down: no thumb jumps there */
   const over76 = (x: number) => solid.some((q) => !q.broken && x > q.x - 34 && x < q.x + q.width + 12);
   const edge = (x: number) => { const on = solid.find((q) => !q.broken && x >= q.x && x <= q.x + q.width); return on ? on.x + on.width - x : 999; };
@@ -65,15 +65,18 @@ export function hand76(r: Seen76, set: Setting, who: Who, seed: number, { leaf =
         if (wait < 0) wait = rnd() * late * HABITS.flick;
         if ((wait -= 1 / 30) < 0) { hold = 9; pad.press = true; wait = -1; second = false; } else if (edge(p.x) < 14) pad.right = false;
       } else if (p.x > O.a && p.x < O.c + 30 && !p.grounded && !second && !over76(p.x) && p.y > M.beats[3].y - 8 && p.vy > -60) { second = true; pad.press = true; hold = 9; }
-      else if (p.x > O.k0 + 20 && p.x < O.k1 && p.y > M.beats[3].y - 250) {
+      else if ((p.x > O.k0 + 20 && p.x < O.k1 && p.y > M.beats[3].y - 250) || (p.x > L.k0 - 10 && p.x < L.k1 && p.y > M.beats[4].y - 100)) {
         // (which storey he is in, and its cracked stone)
-        const k = p.y > floorIn + 100 || p.y > M.beats[3].y - 100 ? 0 : 1, c = O.k0 + (k ? 2.5 : 0.5) * CEIL.w, st = ceil.rows[k].stones[k ? 2 : 0], away = k ? -1 : 1;
+        // (and beat 5's one roof, its middle stone)
+        const lit = p.x > L.k0 - 10, k = lit || p.y > floorIn + 100 || p.y > M.beats[3].y - 100 ? 0 : 1, c = lit ? L.k0 + 1.5 * CEIL.w : O.k0 + (k ? 2.5 : 0.5) * CEIL.w, st = lit ? ceil.rows[2].stones[1] : ceil.rows[k].stones[k ? 2 : 0], away = k ? -1 : 1;
         if (st.phase === 'shut') pad = p.grounded && Math.abs(p.x - c) < 14 ? { press: true, jump: true } : p.grounded ? { right: p.x < c - 10, left: p.x > c + 10 } : { jump: true };
         else if (st.phase === 'breath') pad = Math.abs(p.x - c) < CEIL.w - 8 ? { right: away > 0, left: away < 0 } : {};
         else { pad = { right: p.x < c - 2, left: p.x > c + 2 }; if (p.grounded && Math.abs(p.x - c) < 24 && f - up > 40) up = f; if (f - up < 24) pad = { press: f === up || f === up + 11, jump: true, right: f - up > 12 }; }
         if (p.grounded) floorIn = M.beats[3].y - 135 * k;
       }
       stuck = Math.abs(p.x - lx) < 1 ? stuck + 1 : 0; lx = p.x;
+      // (beat 5's last stone: he stands against the wall on it and rides it down)
+      if (p.x > L.e - 2 * CEIL.w && p.x < L.e) stuck = 0;
       if (stuck > 6 && p.grounded && p.x < P.a - 900) { pad.press = true; hold = 9; stuck = 0; }
       if (hold-- > 0) pad.jump = true;
     }
