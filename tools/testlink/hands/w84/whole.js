@@ -1,0 +1,6 @@
+LL=0; const t1=(await h.do('wait 1')).t; const lap=async(w)=>{ const s=await h.do('wait 1'); console.log((s.t-t1).toFixed(1),w,s.x,s.y,(await light()).join(' ')); };
+await h.walk(5905,12); await flick(); await h.do('wait 250'); await up('b'); await h.walk(6235,12); await h.hop(6460,1275); await h.walk(6540,12); await h.hop(6682,1200); await h.walk(7040,12); await flick(); await h.do('wait 350'); await up('b'); await h.do('until 2000 p.grounded'); await lap('turned');
+DIR=-1; await rideW([300],9,0); await lap('rode'); await h.walk(5640,14); await lap('door'); DIR=1;
+await out((f,L)=>f[2]==='low'?L<1:f[2]==='high'&&L<2&&f[0]!==2310); await lap('road end'); if((await light())[1]<4){ await h.walk(600,8); await flick(); await h.do('wait 230'); await up('b'); await flick(); await h.do('wait 300'); await up('b'); await h.do('until 3000 p.grounded'); } await h.walk(370,14); await lap('bed'); await h.do('until 6000 e.pieces.find(z=>z.kind=="homeFlowers").runs[1].phase==="home"'); await lap('free');
+for(let k=0;k<3;k++){ await rideW([300],7,0); await lap('rode'); const s=await h.do('wait 1'); const next=[2450,3900,5600].find(x=>x>s.x+20); if(!next) break; await fwd(next); await lap('at '+next); }
+await h.walk(5615,12); await lap('home'); await h.do('wait 5000'); await lap('end');

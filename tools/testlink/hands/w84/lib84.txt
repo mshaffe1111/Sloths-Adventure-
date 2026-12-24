@@ -1,0 +1,3 @@
+const R=`((q)=>JSON.stringify(q,(k,v)=>k==="stage"||k==="host"||k==="rows"?undefined:typeof v==="number"?Math.round(v*100)/100:v).slice(0,900))(e.pieces.find(z=>z.kind=="homeFlowers"))`;
+const info=async()=>console.log(JSON.stringify(await h.read(R)).slice(0,900));
+let LL=0; const log=async()=>{const L=await h.read(`e.pieces.find(z=>z.kind=="homeFlowers").log.map(q=>[+q.t.toFixed(2),q.what,q.i,Math.round(q.x)])`); for(const q of L.slice(LL)) console.log("   ",q.join(" ")); LL=L.length;};

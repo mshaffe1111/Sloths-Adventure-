@@ -10,3 +10,6 @@ meets her again, lands. `HOLD=1` keeps the thumb to the right while she drops; w
 
 8-3 with the pale one: `chain.mjs <port> <name> <react ms> <secs> <a picture every s, 0 none>` answers whoever truly asks (the piece's own log), so it is never fooled by itself;
 `BAIT=n` grabs the pale one n times, `RIGHT=1` flicks at every right end and never looks, `TILL=x` stops once he stands past x. `slow.mjs` her theft, a picture every 67 ms; `still.mjs` thumbs off.
+
+8-4 (home by the flowers), folder `w84`: `f84.mjs <port> <name> '<js>'` runs the js with these to hand: `out(take)` the road out, `rideW([ms after each landing], secs, pictures)` the way home from head to head
+(`DIR` 1 right, -1 left), `fwd(x)`, `back()`, `falls(edge)`, `say(words)`. `whole.js` is both roads unbroken with the times. No semicolons inside a `read`: handplay splits moves on them.
