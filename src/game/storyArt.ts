@@ -1108,12 +1108,12 @@ function drawFortress(ctx: CanvasRenderingContext2D, w: number, h: number, t: nu
   ctx.fill();
 }
 
-function drawSetPiece(ctx: CanvasRenderingContext2D, world: number, mood: StoryScene['mood'], w: number, h: number, t: number, castle?: number, top = 0) {
+function drawSetPiece(ctx: CanvasRenderingContext2D, world: number, mood: StoryScene['mood'], w: number, h: number, t: number, castle?: number, top = 0, tall?: { from: number; floor: number }) {
   ctx.save();
   switch (world) {
     case 10: {
       // the painted castle fills the picture when it is loaded; the drawn storm clouds and fortress are the fallback and the classic look
-      if (drawCastleBackdrop(ctx, castle ?? FORTRESS_CASTLE, w, h, t, top)) {
+      if (drawCastleBackdrop(ctx, castle ?? FORTRESS_CASTLE, w, h, t, top, tall)) {
         if (mood === 'storm') {
           const ph = (t % 5) / 5;
           if (ph < 0.1) {
@@ -1164,35 +1164,7 @@ function drawSetPiece(ctx: CanvasRenderingContext2D, world: number, mood: StoryS
       break;
     }
     // (World 9 has none: its painting has a volcano of its own, smoking. A drawn cone with four straight lava lines stood before it till 12-24)
-    case 5: {
-      // giant orchid-draped spider webs (hung from the top of the view: upright, the old top is mid-screen, and its straight strand showed)
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.65)';
-      ctx.lineWidth = 1.6;
-      [[0.04, 0], [0.96, 0]].forEach(([cx, cy], k) => {
-        const ox = cx * w;
-        const oy = cy * h - top;
-        const dir = k ? -1 : 1;
-        for (let r = 1; r <= 6; r++) {
-          ctx.beginPath();
-          ctx.arc(ox, oy, r * 70, dir > 0 ? 0 : Math.PI / 2, dir > 0 ? Math.PI / 2 : Math.PI);
-          ctx.stroke();
-        }
-        for (let a = 0; a <= 6; a++) {
-          const ang = (a / 6) * (Math.PI / 2) + (dir > 0 ? 0 : Math.PI / 2);
-          ctx.beginPath();
-          ctx.moveTo(ox, oy);
-          ctx.lineTo(ox + Math.cos(ang) * 420, oy + Math.sin(ang) * 420);
-          ctx.stroke();
-        }
-        ctx.fillStyle = 'rgba(200, 240, 255, 0.85)';
-        for (let d = 0; d < 7; d++) {
-          ctx.beginPath();
-          ctx.arc(ox + dir * (60 + d * 48), oy + 30 + (d % 3) * 40, 3.2, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      });
-      break;
-    }
+    // (World 5 has none: its painting's own orchids. Webs of straight white lines and round dots hung in both corners, in Grandma's garden too, till 12-24)
     // (World 6 has none: its painting's own roots and water. Straight drawn sticks hung before them till 12-24)
     // (the grotto's glowworms, World 3's own painted strand. World 4 has none: its painting has its own falls)
     case 3: drawThreads(ctx, w, -top, h * 0.8, t); break;
@@ -1295,9 +1267,9 @@ function paintFinish(ctx: CanvasRenderingContext2D, w: number, h: number, mood: 
 }
 
 /** the set piece (the trees, the castle) goes by at a slower speed than the branch; tiles are laid side by side, every other one turned over so the seams match */
-function drawSetPieceScrolled(ctx: CanvasRenderingContext2D, world: number, mood: StoryScene['mood'], w: number, h: number, t: number, castle: number | undefined, scroll: number, top = 0) {
+function drawSetPieceScrolled(ctx: CanvasRenderingContext2D, world: number, mood: StoryScene['mood'], w: number, h: number, t: number, castle: number | undefined, scroll: number, top = 0, tall?: { from: number; floor: number }) {
   if (Math.abs(scroll) < 0.5) {
-    drawSetPiece(ctx, world, mood, w, h, t, castle, top);
+    drawSetPiece(ctx, world, mood, w, h, t, castle, top, tall);
     return;
   }
   const shift = scroll * 0.4;
@@ -1312,7 +1284,7 @@ function drawSetPieceScrolled(ctx: CanvasRenderingContext2D, world: number, mood
     ctx.beginPath();
     ctx.rect(0, -top, w, h + top);
     ctx.clip();
-    drawSetPiece(ctx, world, mood, w, h, t, castle, top);
+    drawSetPiece(ctx, world, mood, w, h, t, castle, top, tall);
     ctx.restore();
   }
 }
@@ -1434,7 +1406,7 @@ function drawPlanned(ctx: CanvasRenderingContext2D, scene: StoryScene, t: number
     const tall = vh > w * 1.3 ? tallStrips(scene.world, top + h * ground) : null, view = tall?.view ?? vh * (1 + lift) + 4;
     withBakeScale(STORY_BAKE, () => renderScenery(ctx, scene.world, camX, 0, w, view, t, true, tall?.strips ?? view));
     ctx.restore();
-    drawSetPieceScrolled(ctx, scene.world, scene.mood, w, h, t, scene.castle, scroll, top);
+    drawSetPieceScrolled(ctx, scene.world, scene.mood, w, h, t, scene.castle, scroll, top, vh > w * 1.3 ? { from: h * ground - (h * ground + top - lift * vh) * 0.8, floor: h * ground } : undefined);
   }
 
   if (scene.lineup) {

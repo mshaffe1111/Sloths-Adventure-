@@ -1,6 +1,6 @@
 # DIRECT-62: 6-2 "Flat Water", the report
 
-**State (4:54 PM ET, Thu 12-24): the story pictures of the other worlds, for after World 7.** World 7's part ended with cf5421108 and is in the freeze.
+**State (5:32 PM ET, Thu 12-24): the story pictures of the other worlds, for after World 7.** World 7's part ended with cf5421108 and is in the freeze.
 
 **Two faults of mine, both told to the lead:** (1) with the gray gate gone, World 7 fell through to World 1's sun shafts: light bars over 22 pictures from d454c52ad to cf5421108. The list has no last case any more, and a test holds it. (2) My tool drew the scenes without the step in which the player gives most of them a painting of their own, so I called things live that nobody sees, and said 30 for World 7 where it is 22. `npx tsx tools/story-delivery/unpainted.ts` counts them as the player does.
 
@@ -10,11 +10,15 @@
 | 3: flat cones, dotted lines | 8 (the horn memory) | its own painting, and 3-4's painted glow threads from the ceiling (storyThreads.ts) |
 | 8: a drawn moon, the second in the sky | 83 sideways, 2 upright | out; the painting's own stays, upright it stands big behind the trees (stories/world-8-one-moon.jpg, world-8-all-83.jpg) |
 | 9: a drawn volcano | 49 | out; the painting's own stands there upright (stories/thornbark-and-world-9.jpg) |
-| 2: a drawn river, bright blue where the words say brown | 39 sideways | a trial shown to the lead, not in the code (stories/worlds-2-and-6-as-they-are-and-a-trial.jpg) |
-| 6: drawn sticks for hanging roots, and upright too big | 9 | the same |
-| 5: the garden memory | 11 upright, 24 sideways | not looked at in the player yet |
+| 2: a drawn river, bright blue where the words say brown | 39 sideways | out; the painting's own river (stories/worlds-2-and-6-as-they-are-and-a-trial.jpg) |
+| 6: drawn sticks for hanging roots, and upright too big | 9 | out; upright the painting at its size (the same picture) |
+| 5: webs of straight white lines in the corners; upright, one leaf filled the screen | 11 upright, 24 sideways | out; upright the painting at its size (stories/w5-garden-upright-before-over-after.jpg) |
+| 10: upright, bare rock: the castle stood over the top of the screen | 12 | the castle and the moon whole, fitted between the top of the screen and the ground (castleSprites.ts `tall`; stories/w10-castle-upright-before-over-after.jpg). Sideways as it was |
+| the ending, "Home was exactly the way they'd left it" and the three after it | 4, both ways | stood in the rain before the General's castle (the hill before it is World 10's, and a place goes on till the next is named). Now World 1 at dusk, on the painting it has; a test holds it (stories/home-upright-before-over-after.jpg) |
 | 7: Thornbark's nights, upright | 10 and 2 after the ending | a lighter veil and moonlight, as the storms got on 10-30 |
 | all: leaf strands swaying from the top edge (life.ts, code-drawn) | every picture without a painting | none in a story picture any more; the LEVELS of Worlds 1 to 5 and 8 to 10 still have them |
+
+Seen in World 5's own paintings, not mine to mend (ART): in w5-mid.webp the orchid high on the left has lost its top petal to the cutting out, and the crown of its tree fades to nothing; in w5-near.webp a single leaf hangs in the empty sky. The levels show them too.
 
 The state before it:
 
