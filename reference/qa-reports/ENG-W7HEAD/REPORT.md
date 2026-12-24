@@ -125,3 +125,10 @@ The means of the ordinary hand are good to about 0.55 s either way.
 The z is drawn in the game's own font.
 
 CHECKED: 29 tests, 2,000 of 2,000 random hands, 12 planted faults all red, lock 3264 of 3264. Draw check: see the lead's message.
+
+## The beds, the great face and all that stands round the heads, painted: 8113bcb0b9525704d57ad5f4e542453622112f99
+
+Pictures: `great-face-upright.webp`, `great-face-sideways.webp`. ART-W6's `round.webp` (28 parts, 158 KB) is `src/assets/w7/headround.webp`, drawn by the new `headRoundArt.ts`; the gray ones show only until it is in. 28 catalog rows, w7.json emitted.
+Three things of mine in it: the great eyes follow Pokey; the three-cornered head rocks to rest, a corner down in its bed and on its flat side on a floor; a bar whose floor above has ended hangs from a small block on the wall, not from nothing.
+**Worst first:** pictures only on the gray wall, not in 7-4. The lamps hang from short hooks; on the gray they seem to float. Not seen on a phone.
+CHECKED: 30 tests of the heads, the art tests, artcheck. Lock and draw check: see the lead's message.
