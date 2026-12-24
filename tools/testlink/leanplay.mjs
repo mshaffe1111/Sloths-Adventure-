@@ -4,7 +4,7 @@
  * way over the room's map (tools/difficulty/brinkMap.ts), so a slip costs it a look, not the play. It knows the answers: it proves that a thumb can do it, not that a child will.
  *   python3 tools/testlink/build.py --toy lean && npx tsx tools/testlink/leanplay.mjs [out dir for pictures] [easy] [--rooms 3,6,arms] [--upright | --sideways] [--say]
  * --road: THE WHOLE LEVEL on one thumb instead (DIRECT-62's 7-57, build.py --toy heavy): from its first door on foot through every room, the rest, the slope and the arms, to the
- * way out, never put anywhere; with one wrong push in rooms 1, 3 and 5. --wrong 1,2 names other rooms; --from 3 begins at the third.
+ * way out, never put anywhere; with one wrong push in rooms 1, 3 and 5. --wrong 1,2 names other rooms; --from 3 begins at that room's door.
  */
 import fs from 'node:fs';
 import http from 'node:http';
@@ -19,7 +19,7 @@ import { lain, pushed, roomMap, route } from '../difficulty/brinkMap.ts';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const here = path.dirname(fileURLToPath(import.meta.url)), argv = process.argv.slice(2), road = argv.includes('--road'), toy = road ? 'heavy' : 'lean', dist = path.join(here, `dist-toy-${toy}`), ROOMS = road ? HEAVY_ROOMS : TOY_ROOMS, say = argv.includes('--say'), easy = argv.includes('easy');
-const list = (k) => (argv.includes(k) ? argv[argv.indexOf(k) + 1].split(',') : null), only = list('--rooms'), from = Number(list('--from')?.[0] ?? 1) - 1, wrong = list('--wrong') ?? (road ? ['1', '3', '5'] : ['2']), out = argv[0] && !argv[0].startsWith('--') && argv[0] !== 'easy' ? argv[0] : path.join(os.tmpdir(), 'leanplay');
+const list = (k) => (argv.includes(k) ? argv[argv.indexOf(k) + 1].split(',') : null), only = list('--rooms'), from = Math.max(0, ROOMS.findIndex((r) => r.n === list('--from')?.[0])), wrong = list('--wrong') ?? (road ? ['1', '3', '5'] : ['2']), out = argv[0] && !argv[0].startsWith('--') && argv[0] !== 'easy' ? argv[0] : path.join(os.tmpdir(), 'leanplay');
 if (!fs.existsSync(path.join(dist, 'index.html'))) { console.log('no page: python3 tools/testlink/build.py --toy ' + toy); process.exit(1); }
 fs.mkdirSync(out, { recursive: true });
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2' };
@@ -64,6 +64,8 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
   const go = async (room, x, up) => {
     for (let n = 0; n < 40; n++) {
       const q = await until((z) => (z.g || z.c) && (z.L.k !== 'in' || z.open), 4), asleep = q.st.filter((z) => !(z.k === 'in' && room.hollow[1] === 0)).map((z) => ({ mid: Math.round(z.mid), up: Math.round(z.up), size: z.size - (z.k === 'in' ? LEAN.hollow + NAP.sinks : 0) })), m = roomMap(room, asleep, q.open);
+      // (on the back of the one that sleeps in a floor he is as good as on that floor: he walks on)
+      if (q.L?.k === 'in' && room.hollow[1] === 0 && Math.abs(q.L.mid - q.x) < 50 && q.up < 30) q.up = 0;
       if (q.c) {
         // (on a vine he did not mean to take: on up it, or a brisk slide off it)
         const v = room.vines.reduce((a, b) => (Math.abs(b[0] - q.x) < Math.abs(a[0] - q.x) ? b : a));
@@ -136,7 +138,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
         }
         for (; pushes < 24; pushes++) {
           const q = await still(); if (q.L.k === 'in') break;
-          const next = room.next[key(q)]; if (!next) throw new Error(`nothing is next from ${key(q)}`);
+          const next = room.next?.[key(q)] ?? (!room.next && !pushes && room.way?.[0] && [`L${room.way[0].mid},${room.way[0].up}`, room.way[0].to]); if (!next) throw new Error(`nothing is next from ${key(q)}`);
           await push(room, q.st.find((z) => `${z.id === 'little' ? 'L' : 'S'}${Math.round(z.mid)},${Math.round(z.up)}` === next[0]).id, next[1]);
         }
         await until((q) => q.open, 6, 'the wall is shut'); await go(room, room.w + 40, room.out);

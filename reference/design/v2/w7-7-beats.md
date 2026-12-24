@@ -1,4 +1,4 @@
-# 7-7 "Heavy Sleeper": the beat list (DIRECT-62, Wed 12-23). GO from the lead. Rooms and slope laid in gray, 6:34 PM
+# 7-7 "Heavy Sleeper": the beat list (DIRECT-62, Wed 12-23). GO from the lead. The whole road stands in gray
 
 Stands on DIRECT-54's six rooms (`DIRECT-77/`, t-direct-54), ENG-W6HERD's stones (794061cda) and SCOUT-W7's arms (`w7-7-arms/`, t-w7-scout). The rulings there are kept.
 **PLAYED** = scripted hands in the real engine that know the way. **SUM** = a model. All else is a GUESS. No child has played it.
@@ -61,12 +61,19 @@ The bar holds for this level only: a puzzle is judged by thinking. And: 3:46 is 
 | sideways the progress board covers the top of the upper big stone in one hard room | 6 or 8 | REPORTED by ENG-W6HERD, before the two rooms changed places |
 
 ## LAID IN GRAY: toy 7-57, `src/game/direct/heavyHarness.ts` (in no world's list)
-Rooms 1 to 5, the rest (bare ground and its flag), room 6, the slope, side by side, on ENG-W6HERD's 2b8631101 and World 7's base fa69c7ebd. In a DEV build: `?fixture=heavy`.
+THE GREAT HAND, rooms 1 to 5, the rest (bare ground and its flag), room 6, the slope with one look down it, the arms with their curtain and the lit word; on ENG-W6HERD's b2be83838. In a DEV build: `?fixture=heavy`;
+as a page: `python3 tools/testlink/build.py --toy heavy` (a shallow checkout first needs `git fetch --deepen=400 origin main t-direct-62`).
 | PLAYED by their hand, which knows the way, first door to last (`qa-reports/DIRECT-62/7-7/whole-road.txt`) | sure | ordinary | child |
 |---|---|---|---|
-| Normal | 191 s | 195 s | 202 s |
-| Easy | 202 s | 206 s | 216 s |
+| Normal | 219 s | 223 s | 229 s |
+| Easy | 230 s | 235 s | 244 s |
 
-24 of 24 through. The great hand, the bear and the arms are not in these seconds. Room 6 begins at about 74 in 100 of a child's way there.
-By keys on the page, both ways up, as a child goes at room 1: up the vine, on the way he walks, off the wrong edge, the laugh, home again. **One step into each room the whole of it is in view,** upright and sideways (`qa-reports/DIRECT-62/7-7/one-step-in.jpg`).
-**Rough:** under the top of the slope a pale stripe shows through the earth (the thin piece of floor there). From the top of the slope, upright, he can't see the hollow he has to run to. Sideways the next room's stones already stand in the picture.
+24 of 24 through. Without the bear. Room 6 begins at about 70 in 100 of a child's way.
+**The great hand:** he stands on its wrist behind the little one and leans ONCE: off the fingers, straight into the hollow under them. It can still be done from wherever it lies there, so it never laughs. In gray it is a block 160 high; the look
+is ENG-W7DIG's palm, painted.
+**By touch:** a wrong push takes 8 to 8.5 s from the lean till it lies where it lay before (rooms 1, 3 and 5, upright; the lean 1.3 to 2.3, one breath of nothing 2.5, the laugh and the way home about 2). The whole road by thumb is ENG-W6HERD's
+`tools/testlink/leanplay.mjs`. **One step into each room the whole of it is in view,** both ways up (`one-step-in.jpg`).
+**The bear waits for a room with one big stone and no little one** (ENG-W6HERD, promised). 640 wide, flat; a shelf [0, 80, 240, 40] with the bear on it, a big one at 360: he leans it to 120, stands on it, and a double jump of 160 gets him up. From the
+ground it is 240 and he gets up 194 at the most. In DIRECT-54's drawing the shelf was as high as the ledge the stone falls from: he could have jumped across.
+**Cured since:** the pale stripe under the slope; whoever ran past the arms and waited by the wall waited for ever (my find, ENG-W6HERD's cure).
+**Rough:** sideways the next room's stones already stand in the picture (a tree trunk between the rooms, in paint).
