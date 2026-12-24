@@ -53,10 +53,10 @@ test('DUST ON HIS FEET: he shivers, a present drops and rolls off along the floo
   });
 });
 
-test('A knock is for the nearest he faces: not for one behind him, nor one over 70 px off', () => {
+test('A knock is for the nearest he faces: not for one behind him, nor one over 95 px off', () => {
   onToy('normal', () => {
     const at = (x: number, face: 1 | -1) => { const q = play(); q.put(x, face); q.r.frame({ punch: true }); q.go(0.2); return q.piece.log.filter((e) => e.what === 'heard').map((e) => e.who); };
-assert.deepEqual([at(HALL.dusty + 45, -1), at(HALL.dusty + 65, 1), at(HALL.dusty + 35, 1), at(HALL.first - 90, -1), at(HALL.second - 80, 1)], [[DUSTY], [FIRST], [], [DUSTY], []]);
+assert.deepEqual([at(HALL.dusty + 45, -1), at(HALL.dusty + 65, 1), at(HALL.dusty + 21, 1), at(HALL.first - 90, -1), at(HALL.second - 88, 1), at(HALL.second - 105, 1)], [[DUSTY], [FIRST], [FIRST], [DUSTY], [SECOND], []]);
     // (two before him: the nearer, whichever was laid first)
     for (const xs of [[100, 160], [160, 100]]) assert.equal(xs[new Sentries(xs.map((x) => ({ x, floor: 800 })), false).near(92, 800, 1)], 100);
   });
