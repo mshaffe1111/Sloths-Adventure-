@@ -2275,7 +2275,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   if (faultsG.length) throw new Error(`direct level ${config.id}: figures: ${faultsG.join('; ')}`);
   if (figures.length) Object.assign(w5Rows, { figures });
   for (const h of hints) {
-    const bad = speakerFault(h, butlerFaces(w5Rows as Parameters<typeof butlerFaces>[0]), { flicker: fireflies.length > 0, sentry: L.beats.some((b) => !!b.sentries?.length), otter: rings.some((r) => r.up === 'otter') || L.beats.some((b) => !!b.lunch?.length || !!b.sits?.length) });
+    const bad = speakerFault(h, butlerFaces(w5Rows as Parameters<typeof butlerFaces>[0]), { flicker: fireflies.length > 0, otter: rings.some((r) => r.up === 'otter') || L.beats.some((b) => !!b.lunch?.length || !!b.sits?.length) });
     if (bad) throw new Error(`direct level ${config.id}: line '${h.text}': ${bad}`);
   }
   const proto = {

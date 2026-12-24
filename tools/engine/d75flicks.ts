@@ -1,6 +1,7 @@
 /**
  * 7-5's holes BY FLICK (DIRECT-63, for the lead): the shared hand (tools/difficulty/hand.ts), its habits untouched, but whatever it does goes through a real finger on the phone's own gesture reader
  * (touchRig.ts): the left thumb leans, the right one flicks up. How many of 200 fall, at which leap, and by how many px.
+ * --where free: not the dark holes but what costs no heart: the two sand pits, the fallen wall, the steps at the end; a miss there is a climb begun again.
  *   npx tsx tools/engine/d75flicks.ts [--setting normal|easy] [--n 200] [--who sure,ordinary,child] [--hole 5] [--width 844|390]
  */
 import { TouchRig, stroke } from '../../src/game/touchRig.ts';
@@ -15,8 +16,11 @@ const arg = (k: string, d: string) => { const i = process.argv.indexOf(k); retur
 const s = arg('--setting', 'normal') as 'normal' | 'easy', n = Number(arg('--n', '200')), W = Number(arg('--width', '844')), Y = 300;
 DIRECT_LEVELS[HALL75_TOY] = { id: HALL75_TOY, layouts: [{ normal: hall75Layout('normal'), easy: hall75Layout('easy') }] };
 setDifficulty(s); void RealPlay;
-for (const h of arg('--hole', '0,1,2,3,4,5,6').split(',').map(Number)) for (const who of arg('--who', 'sure,ordinary,child').split(',')) withFixtureConfig(threadFixtureLevel(HALL75_TOY), () => {
-  const M: any = MARKS_75[s], spots = M.leaps[h], rig: any = new TouchRig(HALL75_TOY, 1, W), r = rig.r, short: Record<string, number[]> = {}; let last: [number, number] | null = null;
+const M0: any = MARKS_75[s], Z = M0.sill, y = (u: number) => 1000 - u, FREE: Array<[string, Array<{ x: number; y: number }>]> = [...M0.pits.map((q: any, i: number) => [`sand pit ${i + 1}`, q.spots]), ...M0.walls.map((q: any) => ['the fallen wall, from its first slab', q.spots.slice(1)]),
+  ['the steps to his friends', [{ x: Z + 80, y: y(60) }, { x: Z + 300, y: y(130) }, { x: Z + 10, y: y(180) }, { x: Z - 195, y: y(215) }]], ['the steps on to the door', [{ x: Z - 195, y: y(215) }, { x: Z + 195, y: y(295) }, { x: Z + 480, y: y(365) }, { x: Z + 250, y: y(440) }, { x: Z + 20, y: y(505) }, { x: Z + 365, y: y(580) }]]];
+const free = arg('--where', '') === 'free';
+for (const h of free ? (arg('--hole', '') ? arg('--hole', '').split(',').map(Number) : FREE.keys()) : arg('--hole', '0,1,2,3,4,5,6').split(',').map(Number)) for (const who of arg('--who', 'sure,ordinary,child').split(',')) withFixtureConfig(threadFixtureLevel(HALL75_TOY), () => {
+  const M: any = MARKS_75[s], spots = free ? FREE[h][1] : M.leaps[h], rig: any = new TouchRig(HALL75_TOY, 1, W), r = rig.r, short: Record<string, number[]> = {}; let last: [number, number] | null = null;
   let dir = 0, held = false, id = 10, left = -1, right = -1; const ax = W * 0.12, bx = W * 0.8;
   const lift = () => { if (right >= 0) { rig.push([{ t: 0, k: 'u', id: right, x: bx, y: Y - 110 }]); right = -1; } };
   r.e.pricedFall = () => { r.died = true; return true; };
@@ -35,5 +39,5 @@ for (const h of arg('--hole', '0,1,2,3,4,5,6').split(',').map(Number)) for (cons
     if (r.p.grounded) last = null; if (r.died && last) { (short[last[0]] ??= []).push(last[1]); last = null; }
   };
   const res = (hand as any).cross(r, spots, who, s, n), mean = (a: number[]) => Math.round(a.reduce((x, z) => x + z, 0) / a.length);
-  console.log(`${s} hole ${h + 1} ${who} by flick, ${W} px wide: ${res.fell + res.low + res.lost} of ${n} miss (${res.fell} fall, ${res.low} low, ${res.lost} lost) ${Object.entries(res.at).map(([k, v]) => `${k}: ${v}`).join(', ')}${Object.keys(short).length ? ' | short by, mean and most: ' + Object.entries(short).map(([k, v]) => `leap ${k}: ${mean(v)}, ${Math.max(...v)} px (${v.length})`).join('; ') : ''}`);
+  console.log(`${s} ${free ? FREE[h][0] : `hole ${h + 1}`} ${who} by flick, ${W} px wide: ${res.fell + res.low + res.lost} of ${n} miss (${res.fell} fall, ${res.low} low, ${res.lost} lost) ${Object.entries(res.at).map(([k, v]) => `${k}: ${v}`).join(', ')}${Object.keys(short).length ? ' | short by, mean and most: ' + Object.entries(short).map(([k, v]) => `leap ${k}: ${mean(v)}, ${Math.max(...v)} px (${v.length})`).join('; ') : ''}`);
 });

@@ -39,6 +39,7 @@ for (const style of arg('style', 'screen,pad,default').split(',')) for (const [n
     lean: (d) => { if (d === dir) return; dir = d; if (!d) { up(1); return; } if (!pts.has(1)) down(1, ...L); move(1, L[0] + 24 * d, L[1]); move(1, L[0] + 52 * d, L[1]); },
     jump: async () => { up(2); if (pads) { down(2, ...J); return; } down(2, ...R); for (const k of [30, 70, 110]) move(2, R[0], R[1] - k); },
     lift: () => up(2),
+    again: (d) => { up(2); up(1); dir = 0; thumbs.lean(d); },
     knock: async () => { up(2); down(2, ...(pads ? P : R)); await sleep(50); up(2); },
   };
   // (a slower phone, so many times; and from here on only, his friends left behind)
@@ -49,7 +50,7 @@ for (const style of arg('style', 'screen,pad,default').split(',')) for (const [n
   const t0 = Date.now();
   await page.evaluate(async ([s, slow, lead, until, logs, given, looks, runs, forget]) => {
     const { pilot } = given ? { pilot: new Function(given.pilot)() } : await import('/tools/engine/d75pilot.mjs'), { MARKS_75 } = given ? { MARKS_75: { [s]: given.marks } } : await import('/src/game/direct/hall75Harness.ts');
-    const e = given ? window.__toy.engine() : window.__engine(), p = e.player, k = e.pieces.find((q) => q.kind === 'sentry'), M = MARKS_75[s], go = pilot(M, { looks, runs, ...(forget ? { knocks: ['first', 'second', 'third'].filter((q) => !forget.split('+').includes(q)) } : {}), sloppy: slow / 1000 }), F = { d: 0, held: false, t: 0, falls: [], jumps: 0, hp: p.hp, done: false, log: [], at: [] }; window.__f = F; window.__marks = M;
+    const e = given ? window.__toy.engine() : window.__engine(), p = e.player, k = e.pieces.find((q) => q.kind === 'sentry'), M = MARKS_75[s], go = pilot(M, { looks, runs, ...(forget ? { knocks: ['first', 'second', 'third'].filter((q) => !forget.split('+').includes(q)) } : {}), sloppy: slow / 1000 }), F = { d: 0, held: false, t: 0, falls: [], jumps: 0, hp: p.hp, done: false, log: [], at: [], nothing: [] }; window.__f = F; window.__marks = M;
     const priced = e.pricedFall?.bind(e); if (priced) e.pricedFall = (...a) => { F.log.push('  FALLS'); F.falls.push(`${F.t.toFixed(0)}s x${Math.round(p.x)}`); return priced(...a); };
     const was = e.update.bind(e);
     e.update = (dt) => {
@@ -60,9 +61,12 @@ for (const style of arg('style', 'screen,pad,default').split(',')) for (const [n
       F.wait = p.grounded ? (F.wait ?? 0) - 1 : 0; const pad = go(w), d = pad.right ? 1 : pad.left ? -1 : 0;
       if (d !== F.d) { if (!F.held && !pad.press) void window.__thumb('lift'); /* (a right thumb left lying on the glass is taken for the steering one, touchGestures.ts, and the left does nothing: a person lifts it) */ F.d = d; say(`lean ${d}`); void window.__thumb('lean', d); }
       if (pad.press) { if (p.grounded) F.wait = 5; F.held = true; F.jumps++; say('flick'); void window.__thumb('jump'); } else if (F.held && !pad.jump) { F.held = false; void window.__thumb('lift'); }
+      // (he pushes, he stands on the floor, and nothing comes of it for 2 s: what does the game read? Then he lifts both thumbs and puts the left one down again, as a person does)
+      const st = e.input.state, dead = d && p.grounded && Math.abs(p.vx) < 5; F.dead = dead ? (F.dead ?? 0) + dt : 0;
+      if (F.dead > 2) { F.dead = 0; F.nothing.push(`${F.t.toFixed(0)}s x${Math.round(p.x)}: pushes ${d > 0 ? 'right' : 'left'}, the game reads ${st.right ? 'right' : st.left ? 'left' : 'NOTHING'}`); void window.__thumb('again', d); }
       if (pad.punch) { say('knock'); void window.__thumb('knock'); }
       const out = p.x > M.exit.x - 60 && p.y < M.exit.floor + 30, lost = p.hp <= 0 || e.stageDone === 'lost';
-      if (out || lost || F.t > until) { F.done = true; void window.__thumb('lean', 0); void window.__thumb('lift'); void window.__thumb('end', { out, t: F.t, x: Math.round(p.x), up: Math.round(1000 - p.y), hp: p.hp, falls: F.falls, jumps: F.jumps, at: F.at, src: F.src, bye: k.log.some((q) => q.what === 'goodbye'), thanked: k.log.filter((q) => q.what === 'thanked').length, phases: k.men.men.map((m) => m.phase), men: k.men.men.filter((m) => m.row.comes).map((m) => `${m.row.id} x${Math.round(m.x)} up${Math.round(1000 - m.y)} ${m.phase} post ${m.post ?? '-'} holds ${m.holds ?? '-'} way ${m.way ? m.way.i : '-'} blocked ${!!m.blocked} goes ${!!m.goes}`), doors: (k.halls ?? []).map((h) => `${h.row.door}:${h.open ? 'open' : 'shut'} count ${h.count} through ${h.through}`), plate: k.men.plate ?? null }); }
+      if (out || lost || F.t > until) { F.done = true; void window.__thumb('lean', 0); void window.__thumb('lift'); void window.__thumb('end', { out, t: F.t, x: Math.round(p.x), up: Math.round(1000 - p.y), hp: p.hp, falls: F.falls, jumps: F.jumps, nothing: F.nothing, at: F.at, src: F.src, bye: k.log.some((q) => q.what === 'goodbye'), thanked: k.log.filter((q) => q.what === 'thanked').length, phases: k.men.men.map((m) => m.phase), men: k.men.men.filter((m) => m.row.comes).map((m) => `${m.row.id} x${Math.round(m.x)} up${Math.round(1000 - m.y)} ${m.phase} post ${m.post ?? '-'} holds ${m.holds ?? '-'} way ${m.way ? m.way.i : '-'} blocked ${!!m.blocked} goes ${!!m.goes}`), doors: (k.halls ?? []).map((h) => `${h.row.door}:${h.open ? 'open' : 'shut'} count ${h.count} through ${h.through}`), plate: k.men.plate ?? null }); }
     };
   }, [set, late, Number(arg('lead', '0.08')), Number(arg('until', '300')), process.argv.includes('--log'), given, Number(arg('looks', '4')), process.argv.includes('--runs'), arg('forget', '')]);
   // stills by the clock, every 6 s (--every 1)
@@ -73,6 +77,7 @@ for (const style of arg('style', 'screen,pad,default').split(',')) for (const [n
   if (!q.out && q.men) console.log('   ', q.men.join(' | '), '\n   ', q.doors.join(' | '), JSON.stringify(q.plate));
   console.log(`${style} (${pads ? 'Jump button on the glass' : 'no buttons, flicks'}, engine reads "${q.src}") ${name} ${set}: ${q.out ? 'OUT' : 'NOT OUT at x ' + q.x + ' up ' + q.up} ${q.t.toFixed(1)} s of play in ${real.toFixed(1)} s, hearts ${q.hp}, falls ${q.falls.length} ${q.falls.join(', ')}, jumps ${q.jumps}, goodbye ${q.bye ? 'yes' : 'NO'}, ${(q.phases ?? []).filter((z) => z === 'awake').length} awake, beats begin ${(q.at ?? []).join(' ')}`);
   if (process.argv.includes('--log')) console.log((await page.evaluate(() => window.__f.log)).join('\n'));
+  if (q.nothing?.length) console.log(`   PUSHED FOR NOTHING ${q.nothing.length} times, both thumbs lifted each time: ${q.nothing.slice(0, 12).join(' | ')}`);
   await line; await ctx.close();
 }
 await browser.close(); srv?.close(); if (vite) { try { process.kill(-vite.pid); } catch { /* gone */ } } process.exit(bad ? 1 : 0);

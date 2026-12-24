@@ -19,9 +19,8 @@ import type { SentryRow } from '../sentryMan.ts';
 export const HALL75_TOY = '7-55';
 /** the lines, word for word as ruled (w7-words.md on t-w7-scout) */
 export const LINES_75 = {
-  /** (accepted by the lead, 12-23) */ knock: 'Punch is a knock. Try it on him.',
+  /** (accepted by the lead, 12-23) */ knock: 'In here, a punch is a knock.',
   loud: "I'm the loudest thing in these ruins. That has never happened before.", moss: "Good afternoon. Don't get up.",
-  late: 'I was only resting my eyes.',
   temple: 'Every statue faces the temple, waiting for someone to finish a sentence.', dust: 'No dust on his feet. This one walks.',
 } as const;
 const F = 1000, SAND = 90, style = 'moss_stone' as const;
@@ -68,19 +67,19 @@ function lay75(s: Setting) {
   /** a wall too high for him: up on a slab, right, back left, and over; it costs nothing to miss. His friends have a doorway through it */
   const wall = () => {
     const at = (a: number, z: number, u: number) => { slabs.push([x + a, x + z, u]); return { x: x + (a + z) / 2, y: F - u }; };
-    const A = at(-300, -210, 90), B = at(-130, -40, 165), C = at(-340, -250, 240); slabs.push([x - 105, x, 305]); walls.push({ x, up: 305, spots: [{ x: x - 370, y: F }, A, B, C, { x: x + 10, y: F - 305 }] });
-    petal(x - 85, 225); petal(x - 295, 300); ways.push({ x0: x - 505, x1: x + 110, floor: F }); x += 70;
+    const A = at(-300, -210, 66), B = at(-130, -40, 142), C = at(-340, -250, 218); slabs.push([x - 105, x, 290]); walls.push({ x, up: 290, spots: [{ x: x - 370, y: F }, A, B, C, { x: x + 10, y: F - 290 }] });
+    petal(x - 85, 202); petal(x - 295, 278); ways.push({ x0: x - 505, x1: x + 110, floor: F }); x += 70;
   };
   /** an island of sound floor between two holes: they come out of one doorway, and into the next (a way through the wall is 1,000 px at the most) */
   const island = (crack = false) => { if (!crack) { go(240); return; } go(100); tile(70); petal(x + 40, 60); go(130); };
-  // (at each door the one he forgot there, if he forgot one: he wakes by himself and comes; he says it once in the level, whomever he forgets after)
-  const door = (wants: 1 | 2 | 3) => { const w = 12 + 46 * wants, id = ['first', 'second', 'third'][wants - 1]; say(x - 130, LINES_75.late, { story: 'Sentry', on: `sentry:late:${id}`, ...(wants > 1 ? { unless: `sentry:late:${['first', 'second'][wants - 2]}` } : {}) }); doors.push({ plate: { x0: x, x1: x + w, floor: F }, door: x + w + 15, wants }); x += w + 55; };
+  // (whom he forgot wakes by himself at the door and comes late, yawning, without a word: the sentries never speak; the lead, 12-24)
+  const door = (wants: 1 | 2 | 3) => { const w = 12 + 46 * wants; doors.push({ plate: { x0: x, x1: x + w, floor: F }, door: x + w + 15, wants }); x += w + 55; };
 
   beat('1 the loudest thing');
   // (his line first, over the empty hall; then the letters: held sideways the card lies on the floor, right where he spells. Between two stones, where there is room, a fallen block)
   say(160, LINES_75.loud); go(700); block(); go(560); block(); go(100); flag(); go(140);
   for (const [l, on] of [['F', 300], ['L', 215], ['O', 300], ['O', 215], ['R', 150]] as const) { b.slabs!.push({ x, floor: F, letter: l }); go(on); if (on === 215) { block(); go(215); } }
-  beat('2 the first sleeper'); say(x - 160, LINES_75.knock, { story: undefined, teach: true, passX: x + 900, unless: 'sentry:gift:s0' }); go(30); flag(); go(200); man(3); go(100);
+  beat('2 the first sleeper'); say(x - 160, LINES_75.knock, { passX: x + 900, unless: 'sentry:gift:s0' }); go(30); flag(); go(200); man(3); go(100);
   beat('3 the first cracks'); go(160); tile(); go(60); block(); x += 60; tile(); go(120); tile(); go(60); block(); x += 60; tile(); go(130); pit([1]); go(130); flag(); go(100);
   beat('4 they all look there'); say(x - 70, LINES_75.temple, { story: 'Petal' });
   go(200); man(3); go(350); block(); go(400); man(2); go(200); block(); go(220); man(3); go(280); flag(); go(180); pit([1, 2, 3, 2, 1]); go(150);
