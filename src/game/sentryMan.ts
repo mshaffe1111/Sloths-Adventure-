@@ -43,6 +43,8 @@ export interface SentryRow {
   x: number; floor: number;
   /** the dust on his feet: 1, 2, or 3 deep; unset, none: this one wakes */
   dust?: 1 | 2 | 3;
+  /** (ENG-W6BASKET, ENG-W6LEAF) the wind has blown his feet clean: he sleeps as fast as his `dust` says, and it does not show */
+  swept?: true;
   /** which way he looks (unset: right) */
   looks?: 1 | -1;
   /** the first one: a small white flower in his moss */
@@ -341,6 +343,7 @@ export function sentryFaults(rows: readonly SentryRow[], floors: ReadonlyArray<{
     const name = `the sentry at x ${r.x}`;
     if (!floors.some((q) => Math.abs(q.y - r.floor) < 1 && q.x0 <= r.x - 24 && q.x1 >= r.x + 24)) bad.push(`${name}: no floor under both his feet at y ${r.floor}`);
     if (r.dust && (r.comes || r.awake)) bad.push(`${name}: there is dust on his feet, and he wakes: who wakes has none`);
+    if (r.swept && !r.dust) bad.push(`${name}: his feet are blown clean, and he has no dust: he wakes, so leave \`swept\` out`);
     if (r.gift && !r.dust) bad.push(`${name}: a present, and no dust: only a sleeper has one in his arm`);
     if (r.gift && !floors.some((q) => Math.abs(q.y - r.floor) < 1 && q.x0 <= r.x + r.gift! * (r.rolls ?? SENTRY.gift.far) && q.x1 >= r.x + r.gift! * (r.rolls ?? SENTRY.gift.far))) bad.push(`${name}: his present rolls ${r.rolls ?? SENTRY.gift.far} px and off the floor`);
     if (r.rolls !== undefined && !(r.rolls >= 40 && r.rolls <= 200)) bad.push(`${name}: his present rolls ${r.rolls} px: 40 to 200`);

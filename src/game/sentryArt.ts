@@ -12,9 +12,20 @@ type G = CanvasRenderingContext2D;
 const F: Record<string, SentryFrame> = SENTRY_FRAMES, K = SENTRY_H / 381, CYCLE = 105;
 /** his pictures: awake, asleep (he blinks in his clip), and where his head and his moss are in them (the clip's px, from the picture's left top) */
 const AWAKE = 'idle_16', ASLEEP = 'idle_07', HEAD = { x: 4, y: 84, w: 146, moss: 30 } as const, EYE1 = { x: 67, y: 162 } as const;
+const cv = (w: number, h: number) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+/** (ENG-W6LEAF) EACH POSE HE SHOWS IS CUT ONCE, small: off his great sheets (2048 x 4009) three men cost 7-10 50 ms of 85 a frame on a slowed machine (DIRECT-65, 12-23). A cut's px a px of the
+ *  sheet: 2.5 of the screen's for one of the world's, more than any phone draws */
+const CUT = 5 / 8, poses = new Map<string, HTMLCanvasElement>();
+function pose(name: string): HTMLCanvasElement | null {
+  const had = poses.get(name); if (had && !canvasLost(had, 'sentry')) return had;
+  const f = F[name], im = sentrySheet(f.s); if (!im || typeof document === 'undefined') return null;
+  const c = cv(Math.round(f.w * CUT), Math.round(f.h * CUT)), g = c.getContext('2d'); if (!g) return null;
+  g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(im, f.x, f.y, f.w, f.h, 0, 0, c.width, c.height); poses.set(name, c); return c;
+}
+/** all he shows, awake: made as the level is, never in a frame of play */
+const SHOWN = [AWAKE, 'idle_05', ...SENTRY_SEQ.walk];
 interface Made { asleep: HTMLCanvasElement; bald: HTMLCanvasElement; moss: HTMLCanvasElement }
 let made: Made | null = null;
-const cv = (w: number, h: number) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
 function make(): Made | null {
   if (made && !canvasLost(made.asleep, 'sentry') && !canvasLost(made.bald, 'sentry') && !canvasLost(made.moss, 'sentry')) return made;
   if (!sentryReady() || typeof document === 'undefined') return null;
@@ -22,7 +33,7 @@ function make(): Made | null {
     const f = F[name], a = cv(f.w, f.h), g = a.getContext('2d', { willReadFrequently: true }); if (!g) return null;
     g.drawImage(sentrySheet(f.s)!, f.x, f.y, f.w, f.h, 0, 0, f.w, f.h);
     const im = g.getImageData(0, 0, f.w, f.h); edit(im.data, f.w, f.h); g.putImageData(im, 0, 0);
-    const b = cv(f.w, f.h); b.getContext('2d')!.drawImage(a, 0, 0); a.width = a.height = 0; return b;
+    const b = cv(Math.round(f.w * CUT), Math.round(f.h * CUT)), q = b.getContext('2d')!; q.imageSmoothingEnabled = true; q.imageSmoothingQuality = 'high'; q.drawImage(a, 0, 0, b.width, b.height); a.width = a.height = 0; return b;
   };
   /** moss: green over its blue and red, near the top of his head */
   const green = (d: Uint8ClampedArray, i: number) => d[i + 1] > d[i + 2] * 1.25 && d[i + 1] > d[i] * 0.98 && d[i + 3] > 40;
@@ -34,13 +45,13 @@ function make(): Made | null {
   const bald = cut(AWAKE, (d, w) => { for (let y = 0; y < HEAD.y + HEAD.moss; y++) for (let x = 0; x < HEAD.x + HEAD.w; x++) if (top(y, x)) d[(y * w + x) * 4 + 3] = 0; });
   if (!asleep || !moss || !bald) return null;
   // (his bald crown: round, smooth, and a little shiny)
-  const g = bald.getContext('2d')!, x0 = HEAD.x + 3, x1 = HEAD.x + HEAD.w - 14, y1 = HEAD.y + HEAD.moss + 1;
+  const g = bald.getContext('2d')!, x0 = HEAD.x + 3, x1 = HEAD.x + HEAD.w - 14, y1 = HEAD.y + HEAD.moss + 1; g.scale(CUT, CUT);
   g.beginPath(); g.moveTo(x0, y1); g.bezierCurveTo(x0 + 2, HEAD.y - 14, x1 - 2, HEAD.y - 14, x1, y1); g.closePath(); g.fillStyle = '#6f706a'; g.fill();
   g.beginPath(); g.moveTo(x0, y1); g.bezierCurveTo(x0 + 2, HEAD.y - 14, x1 - 2, HEAD.y - 14, x1, y1); g.lineWidth = 7; g.strokeStyle = '#14120f'; g.stroke();
   g.beginPath(); g.ellipse(x0 + 40, HEAD.y + 10, 20, 6, -0.25, 0, 7); g.fillStyle = 'rgba(235, 238, 226, 0.75)'; g.fill();
   return (made = { asleep, moss, bald });
 }
-export function warmSentries(): void { make(); }
+export function warmSentries(): void { if (make()) for (const n of SHOWN) pose(n); }
 
 /** a small white flower, its middle at (x, y) */
 function flower(g: G, x: number, y: number) { g.strokeStyle = '#4c6b2f'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(x, y + 6); g.lineTo(x, y); g.stroke(); g.fillStyle = '#fffdf2'; for (let i = 0; i < 5; i++) { const a = i * 1.257 - 1.57; g.beginPath(); g.arc(x + Math.cos(a) * 2.9, y - 1 + Math.sin(a) * 2.9, 2.3, 0, 7); g.fill(); } g.fillStyle = '#f0b93a'; g.beginPath(); g.arc(x, y - 1, 1.7, 0, 7); g.fill(); }
@@ -60,8 +71,8 @@ export function drawSentryMan(g: G, m: Man, t: number): void {
   g.scale(m.face, 1);
   const awake = m.eyes > 0.5 && !(ah > 0.2 && ah < 0.7), name = !awake ? ASLEEP : m.goes ? SENTRY_SEQ.walk[Math.floor((((m.gone / CYCLE) % 1) + 1) % 1 * SENTRY_SEQ.walk.length)] : t % 3.4 < 0.13 ? 'idle_05' : AWAKE, f = F[name];
   if (!awake) g.rotate(0.035 + 0.008 * Math.sin(t * 1.5) + 0.075 * stir); else if (ah > 0) g.rotate(ah < 0.45 ? -0.16 * (ah / 0.45) : 0.24 * (1 - (ah - 0.45) / 0.55)); else if (m.down > 0.02) g.rotate(0.07 * m.down);
-  const lifted = m.moss > 0.02 && awake, x0 = -f.ax * K, y0 = -f.ay * K, src = !awake ? pic.asleep : lifted ? pic.bald : null;
-  if (src) g.drawImage(src, x0, y0, f.w * K, f.h * K); else g.drawImage(sentrySheet(f.s)!, f.x, f.y, f.w, f.h, x0, y0, f.w * K, f.h * K);
+  const lifted = m.moss > 0.02 && awake, x0 = -f.ax * K, y0 = -f.ay * K, src = !awake ? pic.asleep : lifted ? pic.bald : pose(name);
+  if (src) g.drawImage(src, x0, y0, f.w * K, f.h * K);
   // (one eye half open: he has heard something)
   if (m.peeks > 0.05) { const ex = x0 + EYE1.x * K, ey = y0 + EYE1.y * K, k = m.peeks; g.fillStyle = 'rgba(120, 240, 255, 0.16)'; for (const r of [12, 9]) { g.beginPath(); g.arc(ex, ey, r * k, 0, 7); g.fill(); } g.fillStyle = '#14120f'; g.beginPath(); g.ellipse(ex, ey, 6.6, 1.5 + 4 * k, 0, 0, 7); g.fill(); g.fillStyle = '#7cecff'; g.beginPath(); g.ellipse(ex, ey + 0.4, 5, 0.5 + 3 * k, 0, 0, 7); g.fill(); }
   let my = 0;
@@ -78,7 +89,7 @@ export function drawSentryMan(g: G, m: Man, t: number): void {
   if (m.ears > 0) { g.fillStyle = '#d6c79f'; for (let i = 0; i < 10; i++) { const u = (t * 2.6 + i * 0.1) % 1, d = i % 2 ? 1 : -1; g.globalAlpha = 1 - u; g.fillRect(m.x + d * (18 + 26 * u) - 2, m.y - 58 - 16 * u + 46 * u * u, 4, 4); } g.globalAlpha = 1; }
   // (he has shivered, and sleeps on: a z over his head. Never for a knock that did not reach him: it read as "try another", READ-2)
   if (stir > 0.05 && m.dust && m.snores) { g.globalAlpha = Math.min(1, stir * 1.6); g.lineWidth = 3; g.lineJoin = 'round'; g.strokeStyle = '#26262b'; for (const [zx, zy, k] of [[20, -86, 1], [31, -100, 0.7]] as const) { const x = m.x + m.face * -zx - 5, y = m.y + zy - 8 * (1 - m.stir / 0.7); g.beginPath(); g.moveTo(x, y); g.lineTo(x + 11 * k, y); g.lineTo(x, y + 11 * k); g.lineTo(x + 11 * k, y + 11 * k); g.stroke(); } g.globalAlpha = 1; }
-  if (m.dust) { g.save(); g.translate(m.x, m.y); dust(g, m.dust); if (m.phase === 'shivers') { g.fillStyle = '#d9cfb8'; for (let i = 0; i < 9; i++) { const u = (m.t * 1.7 + i * 0.13) % 1; g.globalAlpha = 1 - u; g.fillRect(-20 + ((i * 17) % 41), -70 + 68 * u, 3, 3); } } g.restore(); }
+  if (m.dust) { g.save(); g.translate(m.x, m.y); if (!m.row.swept || m.given) dust(g, m.row.swept ? 1 : m.dust); if (m.phase === 'shivers') { g.fillStyle = '#d9cfb8'; for (let i = 0; i < 9; i++) { const u = (m.t * 1.7 + i * 0.13) % 1; g.globalAlpha = 1 - u; g.fillRect(-20 + ((i * 17) % 41), -70 + 68 * u, 3, 3); } } g.restore(); }
 }
 /** a friend out of the picture: a round window at the edge of the screen, its point toward him (screen px) */
 export function drawWindow(g: G, m: Man, x: number, y: number, side: -1 | 1, t: number, size = 1): void {
