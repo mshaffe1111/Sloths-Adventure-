@@ -124,14 +124,15 @@ export function recFor(name: string, arg: number | undefined, surface: Surface =
     case 'rockWarn':
     case 'windChime':
     case 'bounce':
-    case 'knock':
-      return { fx: 'log', db: a >= 1 ? KNOCK_DB.easy : KNOCK_DB.normal };
     case 'log':
     case 'crumble':
     case 'thorns':
     case 'gate':
     case 'bossSlam':
       return { fx: name };
+    // (one that borrows another's recording stands on its own, never inside the list above: from 11-15 to 12-24 it stood there, and everything before it knocked like the log)
+    case 'knock':
+      return { fx: 'log', db: a >= 1 ? KNOCK_DB.easy : KNOCK_DB.normal };
     case 'punch':
     case 'kick':
     case 'whoosh':

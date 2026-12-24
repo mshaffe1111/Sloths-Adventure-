@@ -161,6 +161,11 @@ for (const parts of sessions.values()) {
     inCover: () => false,
   });
   let nextTick = 0;
+  // (a finger whose lift was never reported: the game lets it go as the next one lands, TouchController.tsx keepOnly, CT-16. Each finger's last word:)
+  const lastOf = new Map<number, Line>(), ghosts = new Set<Line>();
+  for (const { l } of lines) if (l[0] === 'd' || l[0] === 'm' || l[0] === 'u' || l[0] === 'c') { const id = l[2] as number, was = lastOf.get(id); if (l[0] === 'd' && was && was[0] !== 'u' && was[0] !== 'c') ghosts.add(was); lastOf.set(id, l); }
+  for (const l of lastOf.values()) if (l[0] !== 'u' && l[0] !== 'c') ghosts.add(l);
+  const gone = new Set<number>();
   for (const { l, dev: d } of lines) {
     const t = l[1] as number;
     clockT = t;
@@ -181,7 +186,11 @@ for (const parts of sessions.values()) {
     }
     if (l[0] !== 'd' && l[0] !== 'm' && l[0] !== 'u' && l[0] !== 'c') continue;
     const id = l[2] as number;
+    if (ghosts.has(l)) gone.add(id); else gone.delete(id);
     if (l[0] === 'd') {
+      for (const q of gone) if (q !== id || !ghosts.has(l)) { g.cancelFinger(q, t); const tq = live.get(q); if (tq) tq.cancelled = true; live.delete(q); }
+      gone.clear();
+      if (ghosts.has(l)) gone.add(id);
       dev = devOf(d);
       // (the device line is noted once a part: a phone turned during it shows touches past its width, and it is sideways now)
       if ((l[3] as number) > dev.w) dev = { w: dev.h, h: dev.w, held: dev.held === 'portrait' ? 'landscape' : 'portrait' };

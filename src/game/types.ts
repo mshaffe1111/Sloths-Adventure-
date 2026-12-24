@@ -386,6 +386,8 @@ export interface Platform {
   bed?: true;
   /** [ENG-W6TIDE] a floor a tide comes over (tide.ts): ground like any while the water is out, and no place to put him back on while it is under */
   tide?: 'out' | 'under';
+  /** a wall of root bars (fireflies.ts layBars): its top is over his reach, so nothing there may tell him to stand on it */
+  bars?: true;
   /** drawn as bare bark: the branch picture without its bromeliad and moss (draw only) */
   bare?: boolean;
   /** a painted piece draws the rock under this shelf itself (its own floor: the rest nook under its roof): the shelf painter draws its

@@ -71,10 +71,11 @@ import { setHeroCoat, setJarHero } from './heroSprite.ts';
 import { generateStage, GeneratedStage } from './stageGenerator.ts';
 import { coachTaught, coachWanted, firstJumpSpot, TouchCoach, type CoachStep } from './touchCoach.ts';
 import { controlStyle } from './controlPrefs.ts';
+import { padClear } from './padControl.ts';
 import { ropesToTeach, lessonPickedAt, cardSafe, DONE_LESSONS, GOAL_LESSONS, HARMLESS_LESSONS, lessonDone, lessonInputMode, lessonsOn, lessonsSeen, lessonStale, markLessonSeen, pickLesson, setLessonLookTip, type LessonId } from './lessons.ts';
 import { rockAt } from './rockfall.ts';
 import { gameSpeed, startingLives } from './assist.ts';
-import { ASSIST, DOUBLE_RISE, JUMP_RISE, EDGE, FORGIVE, LEAN_SPEED, LET_GO, PHYS, airCarry, pushTo, airTakeOff, blockBeside, lipHasRoom, secondJumpV, canGrabSwing, easeAssist, inSweetSpot, knockDir, newAirDrive, releaseCall, RELEASE, swingGrab, swingLanding, SWING_LAND, swingStep, swingSetup, timedLaunch, vineAmp, vineAngle, WALL_H, type SwingState, STAND_SIDE, HERO_WIDTH, SIM_DTS, DOWN_SECS } from './physics.ts';
+import { ASSIST, DOUBLE_RISE, JUMP_RISE, EDGE, FORGIVE, LEAN_SPEED, LET_GO, PHYS, airCarry, pushTo, airTakeOff, blockBeside, inWall, lipHasRoom, secondJumpV, setInWall, canGrabSwing, easeAssist, inSweetSpot, knockDir, newAirDrive, releaseCall, RELEASE, swingGrab, swingLanding, SWING_LAND, swingStep, swingSetup, timedLaunch, vineAmp, vineAngle, WALL_H, type SwingState, STAND_SIDE, HERO_WIDTH, SIM_DTS, DOWN_SECS } from './physics.ts';
 import { jumpHelp } from './jumpHelp.ts';
 import { HAND_REACH, HANG_DROP, HANG_PICK, ROPE_FROM, ROPE_GRAB, ROPE_SLIDE, ropeSpeed, ropeYAt } from './rope.ts';
 import { NET, netBeside, netGrab, netVault, stepNetStill, stepOnNet, type Net } from './net.ts';
@@ -122,7 +123,7 @@ import { drawFrogSprite } from './frogSprite.ts';
 import { drawCaimanSprite } from './caimanSprite.ts';
 import { drawJaguarSprite } from './jaguarSprite.ts';
 import { renderWorldObjects, drawWater, drawBounceCaps } from './terrain.ts';
-import { farness, spireCamX, type SpireSpec } from './spire/spire.ts';
+import { angleAt, farness, sideX, spireCamX, type SpireSpec } from './spire/spire.ts';
 import { HELD_JUMP, heldBits, lookAtPanel, PANEL_LOOK, panelLookU, startPanelLook, stepPanelLook, type PanelLook } from './pieces/lookDownPiece.ts';
 import { CLIMB_TIP, drawSpireClimbs, spireClimbRelease, warmSpireClimb } from './spire/spireClimb.ts';
 import { spireFernRelease, warmSpireFern } from './spire/spireFern.ts';
@@ -3724,6 +3725,8 @@ export class GameEngine {
           // (and only for a jump carrying him toward it that fell a little short: a hop straight up beside a step is not caught here,
           // the step help is for that, STEP_UP, and World 5's stuck-helper waits for a player hopping in place)
           if (Math.max(missL, missR) > this.forgive.landPx || (missL > 0 ? p.vx : -p.vx) < 30) return false;
+          // (nor into a wall that stands right at that edge; a drifting log against its bank: as ever, he is held there)
+          if (plat.type !== 'drift' && setInWall(this.platforms, p.x, missL > 0 ? p.x + missL + 1 : p.x - missR - 1, plat.y, p.height, this.forgive.mantle)) return false;
         }
         // Check landing from above
         if (p.vy >= 0 && playerPrevFeet <= plat.y + catchDrop && playerFeet >= plat.y) return true;
@@ -5384,7 +5387,7 @@ export class GameEngine {
     const def = this.bossDef;
     const want = bossViewWidth({
       w, h, levelH, px: p.x, bx: b.x, bw: b.width, bh: b.height, air: b.ai?.air ?? 0, arenaW: arena.right - arena.left,
-      frameArena: def?.frameArena, frameAir: def?.frameAir, floorAt: def?.floorAt, worldViewH: WORLD_VIEW_H, portraitViewW: PORTRAIT_VIEW_W,
+      frameArena: def?.frameArena, frameAir: def?.frameAir, floorAt: this.overPad === null ? def?.floorAt : Math.min(def?.floorAt ?? 0.7, this.overPad), worldViewH: WORLD_VIEW_H, portraitViewW: PORTRAIT_VIEW_W,
       minW: def?.frameRefuges ? def.frameRefuges[1] - def.frameRefuges[0] + 30 : undefined,
     });
     // the killing blow pushes the camera in
@@ -5918,8 +5921,11 @@ export class GameEngine {
     }
     if (r.push) {
       // (the soft push back out of its gap: he is put just clear of it and shoved a little further; off a rope he lets go)
-      p.x = r.push.x;
-      p.vx = r.push.vx;
+      // (never into a wall: the gate a want opens stands close behind it, and who was past its middle was set 15 px into the gate and could walk out behind it,
+      //  the want not met (3-9's bat). Then out of its other side; with a wall there too he stays where he is)
+      const to = [r.push, r.push.back].find((q) => !inWall(this.platforms, q.x, p.y, p.height));
+      if (to) p.x = to.x;
+      p.vx = to?.vx ?? 0;
       if (p.hanging) p.hanging = false;
     }
     // (a calmed want's steps, as moments a story line can wait on (wayside.ts StageWay.on), each once: `want:<id>:calm`, then
@@ -5936,9 +5942,9 @@ export class GameEngine {
       // (the level's own words, laid by Dot (sayLaid): sent bare they were story chatter Tips, Normal's default, drops; ENG-BAT)
       // (her point is ABOUT the want: done when it is calmed, GuideLine.about)
       if (ev.point && say?.point) this.sayLaid(say.point, 4, 'Dot', { about: [run.row.id] });
-      if (ev.progress) sound.playWindChime();
+      if (ev.progress) sound.playKnock();
       if (ev.calmed) {
-        sound.playWindChime();
+        sound.playKnock();
         // (calmed: every line about it, up or waiting, is done at once, and its calmed line is said at once, while it is in view;
         //  a want with no calmed line still closes its lines: GuideQueue.closeAbout. ENG-CAM39)
         if (say?.calmed) this.sayLaid(say.calmed, 4, 'Dot', { closes: run.row.id });
@@ -8511,6 +8517,16 @@ export class GameEngine {
     return this.chaseSpanV;
   }
 
+  /** THE DRAWN BUTTONS AND A FIGHT, upright: how low the view may hang so that the arena's floor stands clear over them (the highest, Kick, covered whoever stood there: 1-10 to 6-10, READ-1 on 7-10).
+   *  The share of the screen the floor stands at; null: no such buttons, sideways, or no fight here */
+  private get overPad(): number | null {
+    const a = this.currentStage.arena, x = this.player.x;
+    return a && this.viewCssH > this.viewCssW && controlStyle() === 'pad' && x > a.left - 80 && x < a.right + 80 ? padClear(this.viewCssH) : null;
+  }
+
+  /** the view hangs past the level's foot for `overPad`, or is on its way back */
+  private camUnderFoot = false;
+
   private updateCamera(dt: number) {
     const p = this.player;
     // the swing camera first (it sets the view's size for this frame), then a piece's framed view
@@ -8715,6 +8731,9 @@ export class GameEngine {
       if (k > 0) this.camera.targetX += (bs.x - TEA_STAND * 0.6 - vw / 2 - this.camera.targetX) * k;
     }
 
+    const pad = this.overPad, clear = pad === null ? -Infinity : this.currentStage.arena!.floor - vh * pad;
+    this.camera.targetY = Math.max(this.camera.targetY, clear);
+
     // 6-8: the rising tide is the star: the view drops so its line sits near the bottom of the screen while he climbs (as far as his
     // head under the HUD allows, just below)
     // (not up the last root: there the view is the reveal's)
@@ -8850,7 +8869,11 @@ export class GameEngine {
     if (this.camFrame?.foot && upright) this.camOverTop = true;
     else if (y0 >= topY0) this.camOverTop = false;
     const least = this.camOverTop ? (this.camFrame?.foot ? -Infinity : Math.min(topY0, y0)) : topY0;
-    this.camera.y = Math.max(least, Math.min(maxY, this.camera.y));
+    // (over the drawn buttons a fight's view may hang past the level's foot: the ground runs on under it. There and back never a snap)
+    if (pad !== null) this.camUnderFoot = true;
+    const foot = this.camUnderFoot ? Math.max(maxY, Math.min(clear, Math.max(maxY, y0) + CAM_RISE_STEP), y0 - CAM_RISE_STEP) : maxY;
+    if (pad === null && foot === maxY) this.camUnderFoot = false;
+    this.camera.y = Math.max(least, Math.min(foot, this.camera.y), ...(pad === null && this.camUnderFoot ? [y0 - CAM_RISE_STEP] : []));
     markCam(this.camRepick, this.camera.x, this.camera.y);
   }
 
@@ -9078,18 +9101,21 @@ export class GameEngine {
 
   /** the look down a panel closes on, under way (pieces/lookDownPiece.ts): the view's top when it began and at its lowest, and what was held
    *  down the step before */
-  private panelLook: (PanelLook & { id: string; from: number; to: number; held: number }) | null = null;
+  private panelLook: (PanelLook & { id: string; from: number; to: number; held: number; /** a jump pressed on its way home */ jump?: boolean }) | null = null;
   private stepPanelLook(dt: number) {
     const l = this.panelLook!;
     this.input.update(dt);
-    const now = heldBits(this.input.state), press = (now & ~l.held) !== 0;
+    const now = heldBits(this.input.state), fresh = now & ~l.held;
     l.held = now;
-    const on = stepPanelLook(l, press, dt);
+    // (a jump that comes after the press that ended it is his, not the look's: as in stepTravel)
+    if (l.cut && fresh & HELD_JUMP) l.jump = true;
+    const on = stepPanelLook(l, fresh !== 0, dt);
     this.camera.y = l.from + (l.to - l.from) * (on ? panelLookU(l) : 0);
     if (on) return;
     this.panelLook = null;
-    // (the press that ended it is spent; a direction still held walks him on)
+    // (the press that ended it is spent; a direction still held walks him on; a jump since then is given him now)
     this.input.dropPresses();
+    if (l.jump) this.jumpBufferTimer = this.forgive.buffer;
   }
 
   // [ENG-W6TIDE] the picture's way along a stretch (lookAlong.ts Travel), under way: and what was held down the step before
@@ -11177,6 +11203,16 @@ export class GameEngine {
       ctx.fillRect(0, 0, vw, vh);
       ctx.globalAlpha = 1;
     }
+    // (the words over him, last in the world as on a flat stage, and flat: each stands where its place is seen round the spire, and goes with it round the
+    //  back. The spire drew none: "CHECKPOINT!" was never seen in 4-9; DIRECT-64)
+    const mid = this.camera.x + vw / 2;
+    ctx.save();
+    ctx.translate(-snapCam(this.camera.x, k), -snapCam(this.camera.y, k));
+    this.drawPopups(ctx, (x) => {
+      const a = angleAt(s, x, mid);
+      return Math.abs(a) > Math.PI / 2 ? null : mid + sideX(s, a, s.depth);
+    });
+    ctx.restore();
     if (this.pieces.length) { drawPieces(this.pieces, ctx, 'screen', this.pieceHost); drawPieces(this.pieces, ctx, 'glow', this.pieceHost); }
     this.drawIris(ctx);
   }
@@ -11524,12 +11560,13 @@ export class GameEngine {
    * The floating words over the fight (in the world). Kept inside the view (upright, the screen is narrow and a pop-up beside Pokey ran
    * off the edge: "00 HIBISCUS!", "OMBO! +200"), outlined so they read over a boss's body, and stacked: a word that would land on one
    * already drawn this frame goes up above it (2026-10-26, QA: fast hits piled their pop-ups on top of each other).
+   * `seenAt`: where a world x is seen, on a turning spire (renderSpire), or null when it is round the back; unset, where it is.
    */
-  private drawPopups(ctx: CanvasRenderingContext2D) {
+  private drawPopups(ctx: CanvasRenderingContext2D, seenAt?: (x: number) => number | null) {
     if (this.travelLook) return; // [ENG-W6TIDE] (his flag's word clung to the picture's edge all along the look)
     // (the shut door's "N more" plate: words in play, over Pokey as the door holds him at it, R-165.241; sanctuaryDoor.ts)
-    const door = this.exitItemRef, vc = this.camera;
-    if (door && door.isLocked && door.missing && !door.collected && door.x > vc.x - 120 && door.x < vc.x + vc.viewportWidth + 120 && door.y > vc.y - 80 && door.y < vc.y + vc.viewportHeight + 220) drawDoorPlate(ctx, door.x, door.y, door.missing);
+    const door = this.exitItemRef, vc = this.camera, doorX = door ? (seenAt ? seenAt(door.x) : door.x) : null;
+    if (door && doorX !== null && door.isLocked && door.missing && !door.collected && doorX > vc.x - 120 && doorX < vc.x + vc.viewportWidth + 120 && door.y > vc.y - 80 && door.y < vc.y + vc.viewportHeight + 220) drawDoorPlate(ctx, doorX, door.y, door.missing);
     ctx.save();
     ctx.textAlign = 'center';
     // (a boss fight is zoomed out to show both fighters: the words grow back to a readable size on the phone, QA gate)
@@ -11547,12 +11584,15 @@ export class GameEngine {
     const dotOn = dot.on && dot.lamp, dw = DOT_WORDS_CLEAR.w / this.zoom, dh = DOT_WORDS_CLEAR.h / this.zoom;
     // (newest last, so the newest climbs above the older ones)
     for (const ft of this.floatingTexts) {
+      const fx = seenAt ? seenAt(ft.x) : ft.x;
+      if (fx === null) continue;
       const half = ctx.measureText(ft.text).width / 2 + 6;
       const x0 = cam.x + half, x1 = cam.x + cam.viewportWidth - half;
       // (words that keep off a thing stand over it where the view has clear air there, else beside it, where they were first drawn)
-      const off = ft.off;
-      if (off) off.side ??= off.top - cam.y > cam.viewportHeight / 4 ? 0 : off.x0 - half >= x0 ? -1 : off.x1 + half <= x1 ? 1 : 0;
-      const at = !off ? ft.x : off.side ? (off.side < 0 ? off.x0 - half : off.x1 + half) : (off.x0 + off.x1) / 2;
+      // (`round`: on a turning spire the thing is kept off where it is seen, as far round as the word itself; 0 on a flat stage)
+      const off = ft.off, round = fx - ft.x;
+      if (off) off.side ??= off.top - cam.y > cam.viewportHeight / 4 ? 0 : off.x0 + round - half >= x0 ? -1 : off.x1 + round + half <= x1 ? 1 : 0;
+      const at = !off ? fx : round + (off.side ? (off.side < 0 ? off.x0 - half : off.x1 + half) : (off.x0 + off.x1) / 2);
       const x = x0 > x1 ? cam.x + cam.viewportWidth / 2 : Math.max(x0, Math.min(x1, at));
       let y = Math.max(cam.y + 22, Math.min(cam.y + cam.viewportHeight - 8, off?.side === 0 ? Math.min(ft.y, off.top - 8) : ft.y));
       if (dotOn && x - half < dot.x + dw && x + half > dot.x - dw && y > dot.y - dh && y - fs < dot.y + dh) y = dot.y - dh - 2;

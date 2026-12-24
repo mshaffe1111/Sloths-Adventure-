@@ -387,7 +387,7 @@ export function generateAllLevels(): LevelConfig[] {
         levelHeight,
         description: spec?.desc
           ? spec.desc.replace('{n}', String(spec.goal ?? targetCount))
-          : `Face ${world.bossName}. Watch for the warning before each attack, then hit back.`,
+          : `Face ${world.bossName}. Wait for the warning, then hit back.`,
         unlocked,
         completed,
         stars,
