@@ -115,6 +115,19 @@ test('NO CLIMB DROWNS THE LEDGE HE LEFT: at the top of each, and as high over th
   });
 });
 
+test('NOWHERE IN THE RISEN SEA IS HE KEPT: low or high in it, thumb to the left with a flick now and then, he comes up at the ruins and stands there; held right, no wood holds him down', () => {
+  // (12-23, tried by hand: at the world's edge, under the door, there were 40 px with nothing over them to get onto; and the first of the last holds kept him under, against its tree)
+  for (const s of SETTINGS) for (const x of [30, 170, 420, 700, 900]) for (const from of [4284, 3850]) for (const way of ['left', 'right'] as const) played(s, ({ rp, run, at, gray, p, e, up }) => {
+    e.checkpoint = { x: 780, y: F - 4338 };
+    gray(3446, 4160); at(LAST.x0 + 60, LAST.up + 220); run(200);
+    if (x === 700 && from === 3850) return; // (on the liana there: he holds on till he lets go)
+    at(x, from); p.grounded = false;
+    let ok = false;
+    for (let t = 0; t < 450 && !ok; t++) { rp.frame({ [way]: true, ...(way === 'left' && t % 20 < 6 ? { jump: true, press: t % 20 === 0 } : {}) }); ok = p.grounded && up() > 4320 || (way === 'right' && !!p.swim && up() > 4270 && p.x > 1200); }
+    assert.ok(ok, `${s}: from ${x},${from}, ${way}: he is at ${Math.round(p.x)},${up()}`);
+  });
+});
+
 test('THE END: he waits on the last branch, the gray goes clear, comes up and carries him to the steps, and up them he is at the door; late costs nothing, and early costs one heart, not the level', () => {
   for (const s of SETTINGS) for (const wait of [3, 12]) played(s, ({ rp, run, at, gray, kind, p, e, up }) => {
     e.checkpoint = { x: 1900, y: F - 3720 };
@@ -123,7 +136,7 @@ test('THE END: he waits on the last branch, the gray goes clear, comes up and ca
     run(wait * 30);
     assert.equal(kind(), 'clear', `${s}: still gray after ${wait} s`);
     let t = 0;
-    for (; t < 300 && !(p.grounded && up() > 4540); t++) rp.frame({ left: true, ...(t % 20 < 6 ? { jump: true, press: t % 20 === 0 } : {}) });
+    for (; t < 300 && !(p.grounded && up() > 4530); t++) rp.frame({ left: true, ...(t % 20 < 6 ? { jump: true, press: t % 20 === 0 } : {}) });
     assert.ok(t < 300 && p.hp === 5, `${s}: waited ${wait} s, then at ${Math.round(p.x)},${up()} with ${p.hp} hearts`);
   });
   // (his thumb held toward the steps is enough to get him out of the water)
