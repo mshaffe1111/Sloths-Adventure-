@@ -136,9 +136,9 @@ export function openFrame(p: Pick<PlayerState, 'swim' | 'leapt' | 'vx' | 'vy'>, 
 }
 
 /** HIM FLYING (pieces/swoopPiece.ts, 8-6): the long glide under water, turned the way he goes, about his middle at (x, y); a STAND-IN till his own is painted. False: not loaded yet */
-export function drawFlyingPose(ctx: CanvasRenderingContext2D, x: number, y: number, rot: number, sx = 1, sy = 1): boolean {
+export function drawFlyingPose(ctx: CanvasRenderingContext2D, x: number, y: number, rot: number, sx = 1, sy = 1, i = 0): boolean {
   if (!swimAtlasReady()) return false;
-  const m = SWIM_MOVES.under, [fx, fy] = m.at[0], k = unit();
+  const m = SWIM_MOVES.under, [fx, fy] = m.at[i], k = unit();
   ctx.save();
   ctx.translate(x, y);
   ctx.rotate(rot);

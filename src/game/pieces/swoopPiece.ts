@@ -7,8 +7,9 @@ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { ThumbReader } from '../thumbs.ts';
 import { sound } from '../audio.ts';
-import { drawLeafBit, drawLeafOver } from '../leafSprites.ts';
-import { drawFlyingPose } from '../heroSwim.ts';
+import { drawLeafBit } from '../leafSprites.ts';
+import { warmHeroRope } from '../heroRope.ts';
+import { drawCanopy, RIG_OVER, SwoopRig } from '../swoopRig.ts';
 import { bedsOn, crestsOf, dipOf, leapFrom, newFlight, SLEEPER, SWOOP, swoopStep, treetopsOf, type Crest, type Flight, type SwoopEvent, type SwoopRow, type Treetops } from '../swoop.ts';
 import { shadowAt, wayOver, type WayPoint } from '../swoopShadow.ts';
 import { drawBigShadow, drawHanging, drawOwnShadow, HANG, drawMistShadow, drawMoonStone, drawSleeper, drawTreetops, drawWindow, warmTreetops } from '../swoopArt.ts';
@@ -29,7 +30,7 @@ const AWAKE = { stare: 0.7, shut: 1.5 } as const;
 /** this far over a crown's edge he still has hold of it (px) */
 const EDGE = 26;
 /** where he is in the picture: so far in from its left; and upright and sideways the crests lie this far down it, and he never nearer its top or further down than this (shares) */
-const VIEW = { in: { up: 0.17, side: 0.24 }, crest: { up: 0.4, side: 0.28 }, home: { up: 0.62, side: 0.84 }, least: { up: 0.16, side: 0.17 }, most: { up: 0.66, side: 0.68 }, ease: 7 } as const;
+const VIEW = { in: { up: 0.17, side: 0.24 }, crest: { up: 0.4, side: 0.4 }, home: { up: 0.62, side: 0.84 }, least: { up: 0.13, side: 0.05 }, most: { up: 0.66, side: 0.68 }, ease: 7 } as const;
 /** somebody asleep: where, on which crown (or in which wave's dip), and when he woke */
 interface Asleep { x: number; y: number; crown: number; dip: number; woke: number; /** one eye, since when */ peeks: number; /** him on his belly, since when */ sat: number }
 interface Bit { x: number; y: number; vx: number; vy: number; at: number; c: number; r: number }
@@ -64,9 +65,8 @@ export class SwoopPiece implements StagePiece {
   done = false;
   private took = false;
   private back: { t: number; x: number; y: number; stays: boolean } | null = null;
-  private rot = 0;
-  private open = 1;
-  private pop = 0;
+  private readonly rig = new SwoopRig();
+  private t = 0;
   private camY = NaN;
   private camIn = -1;
   private bits: Bit[] = [];
@@ -79,9 +79,10 @@ export class SwoopPiece implements StagePiece {
     this.peak = this.crests.reduce((a, c, i) => (c.y < this.crests[a].y ? i : a), 0);
     this.way = row.shadow === undefined ? null : wayOver(row, row.shadow);
   }
-  settle() { warmTreetops(this.row); }
+  settle() { warmTreetops(this.row); warmHeroRope(); }
   step(dt: number, host: PieceHost) {
     if (this.done) return;
+    this.t = host.t;
     if (!this.took) { this.took = true; host.thumbs?.(this.thumb); }
     const f = this.f, held = this.thumb.held;
     this.bits = this.bits.filter((b) => host.t - b.at < 1.1);
@@ -108,10 +109,7 @@ export class SwoopPiece implements StagePiece {
       this.crest = i; host.respawnAt(c.x, c.y);
     }
     // ── how he lies in the air, and how far the leaf is open
-    const want = f.mode === 'perch' ? 0 : Math.max(-1.25, Math.min(1.45, Math.atan2(f.vy, Math.max(60, f.vx)))) * (f.mode === 'glide' ? 0.45 : 1);
-    this.rot += (want - this.rot) * Math.min(1, dt * (f.mode === 'turn' ? 22 : 11));
-    this.open += ((f.mode === 'dive' ? 0.1 : 1) - this.open) * Math.min(1, dt * 20);
-    this.pop = Math.max(0, this.pop - dt * 4);
+    if (!this.back) this.rig.step(dt, f, null);
     // down on the last tree: his own legs again
     if (f.mode === 'perch' && this.crest === this.crests.length - 1 && Number.isNaN(this.home)) { this.home = host.t; if (this.way) sound.playExitChime(); }
     if (host.t - this.home >= (this.way ? HANG.ends : 0)) { this.done = true; if (!this.row.hill) host.thumbs?.(null); }
@@ -121,7 +119,7 @@ export class SwoopPiece implements StagePiece {
     const f = this.f;
     this.log.push({ ...e, t: host.t, x: f.x, y: f.y });
     if (e.what === 'fold') sound.playGlide(2);
-    else if (e.what === 'open') { sound.playGlide(0); sound.playWhoosh(); this.pop = Math.min(1, e.v / SWOOP.most); }
+    else if (e.what === 'open') { sound.playGlide(0); sound.playWhoosh(); this.rig.yank(Math.min(1, e.v / SWOOP.most)); }
     else if (e.what === 'catch') sound.playGlide(0);
     else if (e.what === 'leap') sound.playJump();
     else if (e.what === 'soft') {
@@ -163,9 +161,8 @@ export class SwoopPiece implements StagePiece {
     const u = Math.max(0, Math.min(1, (b.t - BACK.lies) / BACK.flies)), x = stays ? b.x : c.x - (c.sleepers ? 0 : 24), y = this.tops.at(x);
     if (b.t >= BACK.lies && b.t - dt < BACK.lies && !stays) { sound.playWhoosh(); this.throwLeaves(host.t, 8, 1); }
     f.x = b.x + (x - b.x) * u; f.y = b.y + (y - b.y) * u - (stays ? 0 : 4 * BACK.over * u * (1 - u));
-    this.rot = stays ? 0.5 * (1 - u) : u > 0 && u < 1 ? -u * Math.PI * 2 : 0.9;
-    this.open = 0.1;
-    if (u >= 1) { Object.assign(f, { x, y, vx: 0, vy: 0, mode: 'perch', t: 0, stale: this.thumb.held }); this.rot = 0; this.open = 1; this.back = null; }
+    this.rig.step(dt, f, stays ? 0.5 * (1 - u) : u > 0 && u < 1 ? -u * Math.PI * 2 : 0.9);
+    if (u >= 1) { Object.assign(f, { x, y, vx: 0, vy: 0, mode: 'perch', t: 0, stale: this.thumb.held }); this.back = null; }
   }
   private throwLeaves(t: number, n: number, hard: number) {
     for (let i = 0; i < n && this.bits.length < 40; i++) { const k = this.bits.length * 7 + i * 13 + Math.floor(this.f.x); this.bits.push({ x: this.f.x - 20 + (k % 40), y: this.f.y - 6, vx: -60 + (k % 9) * 18 + this.f.vx * 0.25, vy: -hard * (120 + (k % 7) * 30), at: t, c: k, r: k }); }
@@ -185,20 +182,17 @@ export class SwoopPiece implements StagePiece {
     // (down on the last bed the picture goes up over him: that is where the shadows are)
     const home = !Number.isNaN(this.home);
     let y = line - (home ? VIEW.home : VIEW.crest)[up] * v.h;
-    if (!home) { y = Math.min(y, f.y - 45 - VIEW.least[up] * v.h); y = Math.max(y, f.y - VIEW.most[up] * v.h); }
+    if (!home) { y = Math.min(y, f.y - RIG_OVER - VIEW.least[up] * v.h); y = Math.max(y, f.y - VIEW.most[up] * v.h); }
     this.camY = Number.isNaN(this.camY) ? y : this.camY + (y - this.camY) * Math.min(1, (home ? 2.6 : VIEW.ease) / 30);
+    // (never his leaf out of the top, however quick he goes up)
+    if (!home) this.camY = Math.min(this.camY, f.y - RIG_OVER - 0.02 * v.h);
     this.camIn += ((home ? 0.42 : VIEW.in[up]) - this.camIn) * (this.camIn < 0 ? 1 : 2.6 / 30);
     cam.x = Math.max(0, f.x - this.camIn * v.w); cam.y = this.camY;
   }
   backdropLow(): number { return 1; }
   drawHero(ctx: CanvasRenderingContext2D): boolean {
     if (this.done || (this.f.mode === 'perch' && !this.back)) return false;
-    const f = this.f, cx = f.x, cy = f.y - 34, c = Math.cos(this.rot), s = Math.sin(this.rot), stretch = Math.min(0.16, Math.hypot(f.vx, f.vy) / 7000);
-    if (!drawFlyingPose(ctx, cx, cy, this.rot, 1 + stretch, 1 - stretch)) return false;
-    // (the leaf over his back, broad when open, a dart when shut; it snaps past its size as it catches)
-    const w = 104 * (1 + 0.22 * this.pop), lift = 24 + 8 * this.open;
-    drawLeafOver(ctx, cx + s * lift, cy - c * lift, w, Math.max(0.3, this.open), this.rot);
-    return true;
+    return this.rig.draw(ctx, this.f.x, this.f.y, this.t);
   }
   /** the second shadow as he is now, or null: it is not here yet, or gone */
   other(): WayPoint | null { return this.way && this.crest >= this.row.shadow! - 1 && this.f.x > this.way[0].x - 260 && Number.isNaN(this.home) && !this.back ? shadowAt(this.way, this.f.x) : null; }
@@ -218,6 +212,8 @@ export class SwoopPiece implements StagePiece {
       const o = this.other();
       if (o) { this.wings += ((o.held ? 1 : 0) - this.wings) * 0.35; drawBigShadow(ctx, this.tops, o.x, this.tops.at(o.x) - o.y, o.held, this.wings, host.t); }
       if (this.done && !this.way) return;
+      // (standing he holds it furled by its stalk, like an umbrella)
+      if (f.mode === 'perch' && !this.back) { ctx.save(); ctx.translate(f.x + 17, f.y - 26); ctx.rotate(0.12); ctx.scale(0.86, 0.86); drawCanopy(ctx, this.rig.open, 1.5); ctx.restore(); }
       // his shadow on the leaves, right under him: how high he is
       if (Number.isNaN(this.home)) drawOwnShadow(ctx, this.tops, f.x, Math.max(0, this.tops.at(f.x) - f.y));
       return;

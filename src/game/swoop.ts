@@ -207,7 +207,7 @@ export const dipOf = (r: SwoopRow, c: readonly Crest[], i: number): { x: number;
 /** his leap from a crown (px/s) */
 export const leapFrom = (c: Crown): number => (c.spring ? Math.sqrt(2 * SWOOP.rise * c.spring) : SWOOP.leap);
 /** how much of the world a flight shows, sideways its height and upright its width (px; protoStage.ts view): the whole of the next wave, before he has to choose */
-export const SWOOP_VIEW = { land: 780, port: 660 } as const;
+export const SWOOP_VIEW = { land: 900, port: 660 } as const;
 /** level where he starts and where he comes down */
 export const SWOOP_ENDS = 260;
 /** that hill's height (px) */
