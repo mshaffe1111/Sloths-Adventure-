@@ -138,7 +138,7 @@ function layWall(storeys: readonly Storey[], W: WallAt, turn: number, set: Setti
 }
 
 /** the foot and the garden (px). `path`: how far he walks before the wall; `under`: how far the path lies under the first wall's own floor; `landing`: the plain stone before and after the sills (before them so broad that from inside the first shaft no garden soil shows beside it) */
-export const GROUND_72 = { path: 1500, note: 520, bird: 960, under: 150, step: 75, landing: [GROUND_LANDING, 230], garden: 285, sills: [-16, 8, -20, 12, -14, 6], over: 1160, below: 240, gate: 330, pillar: 120, hang: 440, post: 150, brow: 900, /** how much further out than its face each wall's rock stands: a bank with both sides open and only 140 wide is drawn with its two broken edges crossed, and then not at all (measured, 12-24: -11 px left between them; now 74 and 39) */ stout: [90, 60], perch: 236, row: 300 } as const;
+export const GROUND_72 = { path: 1500, note: 520, bird: 960, under: 150, step: 75, landing: [GROUND_LANDING, 230], garden: 285, sills: [-16, 8, -20, 12, -14, 6], over: 1160, below: 240, gate: 330, pillar: 120, hang: 428, post: 150, brow: 900, /** how much further out than its face each wall's rock stands: a bank with both sides open and only 140 wide is drawn with its two broken edges crossed, and then not at all (measured, 12-24: -11 px left between them; now 74 and 39) */ stout: [90, 60], perch: 236, row: 300 } as const;
 /** the sills: how wide, and the air between two (px). 228 is a line: at 222 with sills of 74 a child lost two hearts here (counted, 12-23) */
 export const SILLS_72 = { normal: { w: 80, gap: 229 }, easy: { w: 115, gap: 185 } } as const;
 
@@ -180,8 +180,8 @@ export function layout72(s: Setting, from: Start72 = 'foot'): DirectLayout {
     beats: [
       {
         name: 'the foot', x0: 0, x1: mouth,
-        floors: [slab(0, A.x0 + 150, path), slab(lipA - 68, lipA - 16, path - G.perch, 14)], finds: [{ x: G.note, floor: path, id: 'w7_note' }], // the first bird, on the ground, where nothing can happen to him; it sits down over the way in and looks at him
-        birds: [{ x: G.bird, y: path, on: { x0: G.bird - 330, x1: G.bird + 90, y: path }, sits: { x: lipA - 42, y: path - G.perch } }],
+        floors: [slab(0, A.x0 + 150, path), slab(lipA - 76, lipA - 24, path - G.perch, 14)], finds: [{ x: G.note, floor: path, id: 'w7_note' }], // the first bird, on the ground, where nothing can happen to him; it sits down over the way in and looks at him
+        birds: [{ x: G.bird, y: path, on: { x0: G.bird - 330, x1: G.bird + 90, y: path }, sits: { x: lipA - 50, y: path - G.perch } }],
       },
       {
         name: 'the first wall', x0: mouth, x1: P.out, ...first,
@@ -190,7 +190,8 @@ export function layout72(s: Setting, from: Start72 = 'foot'): DirectLayout {
           // its face, from the top down to the mouth he goes in by; under the stair he walks in, and comes up into the shaft from below, by one step and a plank.
           // (in two pieces, or it is bare bright wall sideways; the lower stands out a hand as a shoulder: straight under the upper one's corner a bank gets no painted edge, protoArt.ts bankOpen `touches`)
           slab(lipA, A.far, yA - 260, base - yA + 300 - G.brow), slab(lipA - 16, A.far, base - G.brow, G.brow + 26), slab(A.x0 + 95, A.x0 + 150, path - G.step), slab(A.x0, A.x0 + 150, base, T.floor), slab(A.x0 + 150, P.out, base),
-          // (right of the shaft as at the second wall: a pillar of rock, and past it the old wall. Earth all the way down was one bare flat piece, sideways. The landing hangs over it, down past the garden's ground)
+          // (right of the shaft as at the second wall: a pillar of rock, and past it the old wall. Earth all the way down was one bare flat piece, sideways. The landing hangs over it, down past the garden's ground; the pillar's top a step under the sixth floor and no lower, or the level check sees
+          //  a way in under that floor where there is stone. So too the top ledge's pillar, and the perch stands clear of the rock: he gets to none of the three, tried on the engine, 12-24)
           slab(A.x1, P.out, yA, G.hang), slab(A.x1, A.x1 + G.post, yA + G.hang + 6, base - yA - G.hang - 6),
         ],
         beams: [...first.beams, { x0: lipA - 16, x1: A.x0, y: base, thick: 30 }],
@@ -221,7 +222,7 @@ export function layout72(s: Setting, from: Start72 = 'foot'): DirectLayout {
         // (from here on a miss costs a heart: down on a storey's floor from over 200 px. Never on Easy, never out of a sneeze: the lead, 12-23)
         missFloors: B.ys.slice(0, -1).map((y) => ({ x0: B.x0, x1: B.x1, y })),
         floors: [...last.floors, slab(P.inB, B.x1, yA), slab(lipB, B.far, top - 260, yA - T.door - 24 - top + 260 + 22), // (to its right a pillar of rock; past that what stands behind: old wall, or the open garden)
-          slab(B.x1, B.x1 + G.pillar, top + 44, yA - top - 44), slab(B.x1, P.width, top, 44),
+          slab(B.x1, B.x1 + G.pillar, top + 14, yA - top - 14), slab(B.x1, P.width, top, 44),
           // (where the old wall stops or begins over there it stands on a ledge, or its straight edge would hang in the air)
           ...BANDS_72.slice(0, -1).map((b) => slab(B.x1 + G.pillar, P.width, B.ys[b.to], 24))],
         beams: [...last.beams, { x0: lipB, x1: B.far, y: yA - T.door - 24, thick: 24 }],
