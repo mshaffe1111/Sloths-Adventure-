@@ -91,6 +91,10 @@ import { TWO_BODIES_TOY, twoBodiesLayout } from './direct/twoBodiesHarness.ts';
 import { HEAVY_TOY, heavyLayout } from './direct/heavyHarness.ts'; // DIRECT-62
 import { DIG_TOY, digToyLayout } from './direct/digHarness.ts'; // ENG-W7DIG
 import { GOLEM_TOY, golemToyLayout } from './direct/golemHarness.ts';
+import { WAYS_TOY, waysToyLayout } from './direct/waysHarness.ts'; // ENG-W6MUD
+import { NINE_TOY, nineLayout } from './direct/nineHarness.ts'; // DIRECT-68
+import { FOOT_TOY, footLayout } from './direct/footHarness.ts'; // ENG-W78
+import { STAIR_TOY, stairLayout } from './direct/stairHarness.ts'; // ENG-W78
 import { SENTRY_TOY, sentryToyLayout } from './direct/sentryHarness.ts'; // ENG-W7SENTRY
 import { HEAD_TOY, HEADS_HARD, HEADS_TOY, headsHardLayout, headsToyLayout, headToyLayout } from './direct/headHarness.ts'; // ENG-W7HEAD
 import { SLAB_TOY, slabToyLayout } from './direct/slabHarness.ts'; // ENG-W7SENTRY
@@ -563,6 +567,10 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   head: { id: HEAD_TOY, layout: headToyLayout, from: '7-1', cfg: { asides: false } },
   heads: { id: HEADS_TOY, layout: headsToyLayout, from: '7-1', cfg: { asides: false } },
   'heads-hard': { id: HEADS_HARD, layout: (s) => headsHardLayout(s), from: '7-1', cfg: { asides: false } },
+  nine: { id: NINE_TOY, layout: nineLayout, from: '7-1', cfg: { asides: false, travel: 'up' } }, // (DIRECT-68: 7-8's storey 9 alone)
+  foot: { id: FOOT_TOY, layout: footLayout, from: '7-1', cfg: { asides: false, travel: 'up' } }, // (ENG-W78: the tower's storey 400 high)
+  stair: { id: STAIR_TOY, layout: stairLayout, from: '7-1', cfg: { asides: false, travel: 'up' } }, // (ENG-W78: a window he is taken up behind, and the last stair side by side)
+  ways: { id: WAYS_TOY, layout: waysToyLayout, from: '7-1', cfg: { asides: false, travel: 'up' } }, // (ENG-W6MUD: you go one way, he goes the other)
   sentry: { id: SENTRY_TOY, layout: sentryToyLayout, from: '7-1', cfg: { asides: false } },
   slab: { id: SLAB_TOY, layout: slabToyLayout, from: '7-1', cfg: { asides: false } },
   along: { id: ALONG_TOY, layout: alongToyLayout, from: '7-1', cfg: { asides: false } },

@@ -325,6 +325,8 @@ export interface GeneratedStage {
   heavy?: import('./heavyHall.ts').HeavyLaid[];
   /** the sentries' own small doorways in the wall (sentryMan.ts SentryWay; direct/lay.ts Beat.ways) */
   sentryWays?: import('./sentryMan.ts').SentryWay[];
+  /** you go one way, he goes the other (twoWays.ts; direct/lay.ts Beat.twoWays; pieces/waysPiece.ts; ENG-W6MUD) */
+  ways?: import('./twoWays.ts').WaysLaid[];
   /** stones in the floor with a letter in them (slabRow.ts; direct/lay.ts Beat.slabs, run by pieces/slabPiece.ts) */
   slabs?: import('./slabRow.ts').SlabRow[];
   /** the rolling head he rides (headRoll.ts; direct/lay.ts Beat.heads, run by pieces/headPiece.ts; ENG-W7HEAD) */
