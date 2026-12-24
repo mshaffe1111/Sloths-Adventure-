@@ -94,7 +94,7 @@ const play = ([set, whose, n, why, button]) => {
     if (pad.press) { if (B.jump) window.__finger('touchEnd', 0, 0, 2); window.__finger('touchStart', ...J(), 2); B.jump = true; }
     else if (B.jump && !pad.jump) { window.__finger('touchEnd', 0, 0, 2); B.jump = false; }
   };
-  const was = e.update.bind(e), gone = window.__gone = [];
+  const was = e.update.bind(e), gone = window.__gone = [], hid = window.__hid = {}; let nest = 0;
   e.update = (dt) => {
     was(dt);
     // (asked as soon as a step is done, so what the finger does is there before the next one: a real touch needs a few ms on its way)
@@ -103,6 +103,10 @@ const play = ([set, whose, n, why, button]) => {
     const at = head.on !== 'waits' || marks.length > 2 ? 2 + head.ball.k : e.slideRun && e.slideRun.phase !== 'hall' ? 1 : 0;
     // (each heart he loses: when, and where)
     if ((e.statHeartsLost ?? 0) > gone.length) { const run = e.slideRun; gone.push(`${e.gameTime.toFixed(0)} s ${run && run.phase === 'slide' ? `on his slide, ${(run.sim.z / run.sim.c.speed).toFixed(1)} s down it, by the ${run.sim.c.obstacles.filter((o) => o.z <= run.sim.z + 1.5).sort((a, b) => b.z - a.z)[0]?.kind}` : `floor ${head.ball.k + 1} (${head.log.slice(-2).map((l) => l.what).join(', ')})`}`); }
+    // (`button`: on a landing, once the view stands: is a bed under a drawn button)
+    if (button && head.on !== 'waits' || button && head.pair.balls.some((b) => b.bed)) { const L = head.row.path[head.floorOf(e.player.y)]?.land; if (L && ++nest > 45) for (const [n, x] of L.beds.entries()) { const c = e.camera, z = innerWidth / c.viewportWidth, y = head.row.path[head.floorOf(e.player.y)].y, box = [(x - 82 - c.x) * z, (y - 128 - c.y) * z, (x + 82 - c.x) * z, (y - c.y) * z];
+      for (const w of ['Jump', 'Punch', 'Kick']) { const q = document.querySelector(`[aria-label="${w}"]`)?.getBoundingClientRect(); if (q && box[0] < q.right && box[2] > q.left && box[1] < q.bottom && box[3] > q.top) hid[`${n ? 'three-cornered' : 'round'} bed on floor ${head.floorOf(e.player.y) + 1} under ${w}`] = (hid[`${n ? 'three-cornered' : 'round'} bed on floor ${head.floorOf(e.player.y) + 1} under ${w}`] ?? 0) + 1; }
+      if (box[0] < 0 || box[2] > innerWidth) hid[`${n ? 'three-cornered' : 'round'} bed on floor ${head.floorOf(e.player.y) + 1} off the side`] = (hid[`${n ? 'three-cornered' : 'round'} bed on floor ${head.floorOf(e.player.y) + 1} off the side`] ?? 0) + 1; } else if (!L) nest = 0; }
     while (at >= marks.length) marks.push({ s: e.gameTime, real: performance.now() });
     if (e.exitOn && !window.__out) { window.__out = performance.now(); if (!button) up(); }
   };
@@ -148,10 +152,11 @@ const shoot = async ([name, width, height]) => {
   }
   await page.waitForTimeout(700);
   stills.push({ t: Date.now() - t0, n: beat, b: (await page.screenshot({ type: 'jpeg', quality: 80 })).toString('base64') });
-  const m = await page.evaluate(() => ({ from: window.__from, out: window.__out, marks: window.__marks, gone: window.__gone }));
+  const m = await page.evaluate(() => ({ from: window.__from, out: window.__out, marks: window.__marks, gone: window.__gone, hid: window.__hid }));
   const at = (r) => ((r - m.from) / 1000).toFixed(0);
   console.log(`${name}: ${q.out ? `AS FAR AS IT GOES after ${at(m.out)} s real, ${q.lost ?? 0} hearts lost` : `NOT THERE: ${JSON.stringify(q)}`}; ${touches} touches; page errors ${errors.length}${errors.length ? `: ${errors.slice(0, 3).join(' | ')}` : ''}`);
   m.marks.forEach((b, i) => console.log(`   ${at(b.real).padStart(4)} s  ${names[i]}`));
+  if (button) console.log(`   beds under buttons (steps): ${JSON.stringify(m.hid)}`);
   if (m.gone.length) console.log(`   hearts: ${m.gone.join('; ')}`);
   if (process.argv.includes('why')) fs.writeFileSync(path.join(out, `why-${name}.txt`), (await page.evaluate(() => window.__log)).join('\n'));
   if (!q.out || errors.length) bad++;
