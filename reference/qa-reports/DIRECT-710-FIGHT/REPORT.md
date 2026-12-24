@@ -92,6 +92,9 @@ The built scenes showed him as the old fight's heap of rubble. Nobody has broken
 - **"The Photograph" cut at both edges.** A title is no bigger than its longest word has room for. All 70 chapter titles measured at 320, 360, 390, 667, 768 and 844 wide: none is cut (at 360 there had been six). On the three upright phones 18 to 32 of them are a little smaller than before. In the same line of code: "Grandma'S Garden" is "Grandma's Garden".
 - Counts, round 3, 100 plays a hand, before and after: the same to the last digit (ordinary and child 0.4 hearts on Normal, none on Easy, all home). These hands go short ways, so the new line hardly touches them; the 1,000 wandered lines are what tests it.
 
+## On World 7's newest base
+REL-52's b5df56410 joined (the card's words are `goalWords` now), and ENG-W6LEAF's sentries (979044bd6): each pose is cut once in `sentryArt.ts` itself, so my own drawing of them (`drawMan`) is gone. The draw check passes: 30 to 36 ms a frame upright and 55 to 67 sideways on a machine slowed four times, beside 7-3's 30 and 74.
+
 ## Not done, not known
 - **Length:** READ-1 needed 3:02 and 3:42 with time to think left out. The lead: the length is right, add nothing.
 - A light tap (47 px) does not climb a stair (86): he has to hold it. It costs nothing but the try.

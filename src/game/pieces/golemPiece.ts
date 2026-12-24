@@ -12,9 +12,7 @@ import { GolemFight, RUNE, type FightRow, type Landed } from '../golemFight.ts';
 import { GolemHoles, HOLES } from '../golemHoles.ts';
 import { GolemSentence, SAID } from '../golemSentence.ts';
 import type { PieceHost, PieceHurt, PieceKind, PieceLayer } from '../stagePiece.types.ts';
-import { canvasLost } from '../canvasLost.ts';
-import { drawSentryMan } from '../sentryArt.ts';
-import { sentryReady } from '../sentrySprite.ts';
+import { drawSentryMan, warmSentries } from '../sentryArt.ts';
 import type { Man } from '../sentryMan.ts';
 import type { Platform, Vine } from '../types.ts';
 import { COPY_HAND_PIECE, CopyHandPiece } from './copyHandPiece.ts';
@@ -98,6 +96,8 @@ export class GolemPiece extends CopyHandPiece {
       for (const q of [...this.fallen.flat(), ...(this.heap ? [this.heap] : []), ...this.stairs, ...this.stone]) q.broken = true;
     }
   }
+  /** (his three sentries' poses are cut as the level is made, never in a frame of play) */
+  settle() { warmSentries(); }
   step(dt: number, host: PieceHost) {
     const it = this.it, due = [...it.todo], oofs = it.count.oofs, p = host.player, H = this.holes, two = this.fight.part === 'two', F0 = this.room.floor;
     // (what he did down there comes down on the slab over it where the hand cannot get in: his print goes up to that slab for the last of its breath)
@@ -425,11 +425,12 @@ export class GolemPiece extends CopyHandPiece {
   protected drawUnder(ctx: CanvasRenderingContext2D, host: PieceHost) {
     const part = this.fight.part;
     this.drawShoulders(ctx, host);
+    if (part !== 'three' && part !== 'after') this.drawChest(ctx, host);
+    if (part === 'after' && this.glee > 0) this.drawLaugh(ctx, host); else if (this.sigh > 0 || (part === 'end' && this.since > RUNE.end.waits && this.since < RUNE.end.says) || !!this.last) this.drawSigh(ctx, host);
+    // (they stand before his face: whatever is drawn over it, shut eyes or a laugh, goes first, or it cuts their spears)
     this.drawMen(ctx, host);
     // (the vine hangs over his shoulder, whole: sideways most of it was behind it, and it is the way out from the wave; READ-1, 12-23)
     this.drawVine(ctx);
-    if (part !== 'three' && part !== 'after') this.drawChest(ctx, host);
-    if (part === 'after' && this.glee > 0) this.drawLaugh(ctx, host); else if (this.sigh > 0 || (part === 'end' && this.since > RUNE.end.waits && this.since < RUNE.end.says) || !!this.last) this.drawSigh(ctx, host);
     if (this.dawn > 0) this.drawStorey(ctx, host);
     if (part === 'three' || part === 'end') { if (this.sigh <= 0) this.drawEyes(ctx, host); this.drawSaid(ctx); } else this.drawRune(ctx);
     this.drawRings(ctx);
@@ -514,22 +515,7 @@ export class GolemPiece extends CopyHandPiece {
   private drawMen(ctx: CanvasRenderingContext2D, host: PieceHost) {
     // (on the shoulder that has no face behind it: sideways and over the buttons he sits to the left, and that is the right one)
     const { k, lift } = this.sized(host), H = this.it.hand, F = this.room.floor, s = k > 1.05 ? -1 : 1, y = F - 158 * k - lift * 0.6 - 52 + ((H.x < this.middle ? -1 : 1) === s ? (H.y - H.up - F) * 0.2 : 0);
-    this.men.forEach((m, i) => { m.x = this.middle + s * (206 - i * 20); m.y = y + [3, -2, 0][i]; m.face = (m.turned ? s : -s) as 1 | -1; this.drawMan(ctx, m); });
-  }
-  /** (each of them is made once, small, for each height of his moss: straight off his great sheet the three cost more than all the rest of the frame, 50 ms of 85 on a slowed machine, 12-23) */
-  private static readonly baked = new Map<string, HTMLCanvasElement>();
-  private drawMan(ctx: CanvasRenderingContext2D, m: Man) {
-    const W = 120, H = 130, foot = 112, z = 2.5, up = Math.round(m.moss * 5), key = `${m.row.flower ? 1 : 0}:${up}`;
-    let pic = GolemPiece.baked.get(key);
-    if (!pic || canvasLost(pic, 'sentry')) {
-      if (!sentryReady() || typeof document === 'undefined') { drawSentryMan(ctx, m, 1); return; }
-      pic = document.createElement('canvas'); pic.width = W * z; pic.height = H * z;
-      const g = pic.getContext('2d'); if (!g) return;
-      g.scale(z, z); drawSentryMan(g, { ...m, x: W / 2, y: foot, face: 1, moss: up / 5, down: 0 }, 1);
-      GolemPiece.baked.set(key, pic);
-    }
-    ctx.save(); ctx.translate(m.x, m.y); ctx.scale(m.face, 1); if (m.down > 0.02) ctx.rotate(0.07 * m.down);
-    ctx.drawImage(pic, -W / 2, -foot, W, H); ctx.restore();
+    this.men.forEach((m, i) => { m.x = this.middle + s * (206 - i * 20); m.y = y + [3, -2, 0][i]; m.face = (m.turned ? s : -s) as 1 | -1; drawSentryMan(ctx, m, 1); });
   }
   /** the rune on his chest, three rings of dead stone; a little warmer with every crack, and at the end it glows */
   private drawChest(ctx: CanvasRenderingContext2D, host: PieceHost) {
