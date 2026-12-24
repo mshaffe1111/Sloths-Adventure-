@@ -125,11 +125,11 @@ const PAINT: Record<RoofFrame, (g: G, w: number, h: number, i: number) => void> 
   lip(g, w, h) {
     const cols = ['#15291d', '#1a3222', '#1f3b28', '#183021', '#234430'];
     let r = 23; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647;
-    // (from the top down, each over the last: one in over the lower roof, one out past its end; the lowest hang)
+    // (from the top down, each over the last: one in over the lower roof, one out past its end, no two begun in a line; the lowest hang, whole inside the picture)
     for (let k = 0; k < 10; k++) {
-      const y = 34 + k * 23 + rnd() * 8;
-      leaf(g, w / 2 + 26 - rnd() * 14, y, 104 + rnd() * 30, 50, Math.PI - 0.45 - rnd() * 0.45, cols[(k * 2 + 1) % 5], '#2d5236', 2.6);
-      leaf(g, w / 2 - 30 + rnd() * 14, y + 8, 116 + rnd() * 30, 52, 0.4 + rnd() * 0.5, cols[(k * 3) % 5], '#2d5236', 2.6);
+      const y = 30 + k * 21.5 + rnd() * 8;
+      leaf(g, w / 2 + 62 - rnd() * 56, y, 100 + rnd() * 36, 50, Math.PI - 0.2 - rnd() * 0.75, cols[(k * 2 + 1) % 5], '#2d5236', 2.6);
+      leaf(g, w / 2 - 66 + rnd() * 56, y + 6, 112 + rnd() * 34, 52, 0.15 + rnd() * 0.75, cols[(k * 3) % 5], '#2d5236', 2.6);
     }
     inHour(g, w, h);
   },
