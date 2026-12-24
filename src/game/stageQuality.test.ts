@@ -489,6 +489,13 @@ test('a slit between a tree and a stump, where he has no room to stand, is no la
   assert.ok(was <= 2 && now > 2, `${s.config.id}: ${was} narrow landings, and ${now} with its ${slits(s).length} slits opened`);
 });
 
+test("the bare ledges between two shafts of a hall are where he waits for a hand, no narrow landings; the same ledges with no hall about them are (planted: the hall's row taken off)", () => {
+  const s = horizontal.filter((l) => DIRECT_LEVELS[l.id]).map((l) => stage(l, null)).find((q) => q.golemHalls?.length);
+  assert.ok(s, 'a level with halls');
+  const was = measureStage(s).narrowLandings, now = measureStage({ ...s, golemHalls: undefined }).narrowLandings;
+  assert.ok(was <= 2 && now > 2, `${s.config.id}: ${was} narrow landings, and ${now} without its halls`);
+});
+
 test('checkpoints stand 900 to 1900 px apart (the first at least 700 px from the start)', () => {
   const gaps: number[] = [];
   for (const l of oldGen) {
