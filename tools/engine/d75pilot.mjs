@@ -5,7 +5,7 @@
  */
 export function pilot(marks, { looks = 0, miss = 0, sloppy = 0, rnd = Math.random, knocks, runs = false } = {}) {
   const F = 1000, done = new Set(), S = { j: 0, air: 0, two: false, leap: null, late: 0, waits: '', at: 0, stage: 0 };
-const Z = marks.sill, steps = [[Z + 70, F - 60, Z - 26], [Z + 240, F - 130, Z + 120], [Z + 20, F - 180, Z + 170], [Z - 190, F - 215, Z - 50], [Z + 120, F - 295, Z - 104]];
+const Z = marks.sill, steps = [[Z + 70, F - 60, Z - 26], [Z + 240, F - 130, Z + 120], [Z + 20, F - 180, Z + 170], [Z - 190, F - 215, Z - 50], [Z + 120, F - 295, Z - 104], [Z + 440, F - 365, Z + 318], [Z + 290, F - 440, Z + 412], [Z + 60, F - 505, Z + 182], [Z + 210, F - 580, Z + 88]];
   /** one step: `w` = { x, y, vy, g(rounded), men, doors: [{ open }] }; returns the pad */
   return (w) => {
     const pad = {}, { x, y, g, vy, men } = w, near = (a, b, d) => Math.abs(a - b) < d;

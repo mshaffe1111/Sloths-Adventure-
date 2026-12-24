@@ -41,21 +41,21 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([id
         if (pad.punch) i.triggerTouchPunch();
         e.update(1 / 30);
       }
-      e.render(); return { x: Math.round(p.x), up: Math.round(1000 - p.y), hp: p.hp, men: w.men.map((m) => m.phase), moss: w.men.some((m) => m.moss > 0.9), gift: w.men[0].given, bye: k.log.some((q) => q.what === 'goodbye') && w.men.filter((m) => m.moss > 0.6).length >= 3 };
+      e.render(); return { x: Math.round(p.x), up: Math.round(1000 - p.y), hp: p.hp, men: w.men.map((m) => m.phase), moss: w.men.some((m) => m.moss > 0.9), gift: w.men[0].given, back: p.y < 500 && p.x < window.__marks.sill + 60, end: p.y < 430 && p.x > window.__marks.exit.x - 60, bye: k.log.some((q) => q.what === 'goodbye') && w.men.filter((m) => m.moss > 0.6).length >= 3 };
     };
     return MARKS_75[set].exit.x;
   }, setting);
   const marks = await page.evaluate(() => { const M = window.__marks; return { holes: M.holes, doors: M.doors.map((d) => d.door), beats: M.beats.map((b) => b.x0), pits: M.pits.map((q) => q.x0), walls: M.walls.map((q) => q.x), windows: M.windows, sill: M.sill }; });
   const H = marks.holes, B = marks.beats;
   const want = [['1-line', 500], ['1-letters', 2080], ['2-present', 'gift'], ['3-cracks', B[2] + 420], ['3-sand', marks.pits[0] + 150], ['4-look-there', B[3] + 380], ['4-sand', marks.pits[1] + 190], ['5-pair', B[4] + 130], ['5-moss', 'moss'], ['6-tile', B[5] + 330], ['6-wall', marks.walls[0] - 60], ['6-wall-over', marks.walls[0] + 30], ['6-hole-stair', H[0][0] + 330], ['6-door', marks.doors[0] - 60], ['7-three', B[6] + 200], ['7-hole-hill', H[1][0] + 400],
-    ['7-hole-valley', H[2][0] + 220], ['7-hole-valley-up', H[2][0] + 480], ['7-door', marks.doors[1] - 60], ['8-window', marks.windows[0] + 60], ['8-prints', marks.windows[0] + 500], ['8-judged', B[7] + 1300], ['8-hole-wide', H[3][0] + 120], ['8-hole-wide-end', H[3][0] + 420], ['8-hole-zigzag', H[4][0] + 400], ['9-hole-back', H[5][0] + 180], ['9-hole-back-over', H[5][0] + 330], ['9-one-by-one', H[5][1] + 215], ['9-hole-slabs', H[6][0] + 420], ['9-door', marks.doors[2] - 60], ['10-sill', marks.sill - 30], ['10-goodbye', 'bye'], ['10-end', far - 60]].filter((q) => !process.env.WHAT || process.env.WHAT.split(',').some((z) => q[0].startsWith(z)));
+    ['7-hole-valley', H[2][0] + 220], ['7-hole-valley-up', H[2][0] + 480], ['7-door', marks.doors[1] - 60], ['8-window', marks.windows[0] + 60], ['8-prints', marks.windows[0] + 500], ['8-judged', B[7] + 1300], ['8-hole-wide', H[3][0] + 120], ['8-hole-wide-end', H[3][0] + 420], ['8-hole-zigzag', H[4][0] + 400], ['9-hole-back', H[5][0] + 180], ['9-hole-back-over', H[5][0] + 330], ['9-one-by-one', H[5][1] + 215], ['9-hole-slabs', H[6][0] + 420], ['9-door', marks.doors[2] - 60], ['10-sill', marks.sill - 30], ['10-goodbye', 'bye'], ['10-back-over-them', 'back'], ['10-end', 'end']].filter((q) => !process.env.WHAT || process.env.WHAT.split(',').some((z) => q[0].startsWith(z)));
   let t = 0, still = 0, most = 0, was = 0; const film = !!process.env.CLIP; let k = 0;
   for (let n = 0; t < 400 && (n < want.length || film); t += 2 / 30) {
     const r = await page.evaluate(() => window.__go(2)); still = Math.abs(r.x - was) < 2 ? still + 2 / 30 : 0; most = Math.max(most, still); was = r.x;
     if (process.env.WHAT === 'end' && r.x < marks.sill - 40) continue;
-    if (film) { await page.screenshot({ path: path.join(out, `${id}-${String(k++).padStart(5, '0')}.jpg`), type: 'jpeg', quality: 75 }); if (r.x > far - 70) break; continue; }
+    if (film) { await page.screenshot({ path: path.join(out, `${id}-${String(k++).padStart(5, '0')}.jpg`), type: 'jpeg', quality: 75 }); if (r.x > far - 70 && r.up > 560) break; continue; }
     const w = want[n][1]; if (typeof w === 'number' ? r.x >= w : r[w]) { await page.waitForTimeout(w === 'bye' ? 0 : 300); await page.screenshot({ path: path.join(out, `${id}-${String(n).padStart(2, '0')}-${want[n][0]}.png`) }); n++; }
-    if (r.x > far - 40) break;
+    if (r.x > far - 40 && r.up > 560) break;
   }
   console.log(id, setting, `${was > far - 90 ? 'OUT' : 'at x ' + was} after ${t.toFixed(1)} s, thumb still at most ${most.toFixed(1)} s`);
 }));

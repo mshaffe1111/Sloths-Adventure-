@@ -80,7 +80,7 @@ function lay75(s: Setting) {
   beat('2 the first sleeper'); go(30); flag(); go(200); man(3); go(100);
   beat('3 the first cracks'); go(160); tile(); go(60); block(); x += 60; tile(); go(120); tile(); go(60); block(); x += 60; tile(); go(130); pit([1]); go(130); flag(); go(100);
   beat('4 they all look there'); say(x - 70, LINES_75.temple, { story: 'Petal' });
-  go(200); man(3); go(350); block(); go(400); man(2); go(200); block(); go(220); man(3); go(280); flag(); go(180); pit([1, 2, 1]); go(150);
+  go(200); man(3); go(350); block(); go(400); man(2); go(200); block(); go(220); man(3); go(280); flag(); go(180); pit([1, 2, 3, 2, 1]); go(150);
   beat('5 who is awake'); go(20); flag(); go(180); man(2); go(175); man(0, { flower: true, id: 'first' }); say(x - 60, LINES_75.moss, { on: 'sentry:awake:first' }); go(110);
 
   beat('6 a door for one'); go(170); tile(); petal(x - 55, 100); go(180); man(3); go(140); tile(90); petal(x - 45, 100); go(40); flag();
@@ -99,9 +99,10 @@ function lay75(s: Setting) {
   // (statues can't hop: they go round a block by a small doorway of their own)
   const round = () => { ways.push({ x0: x - 75, x1: x + 75, floor: F }); block(); };
   beat('8 the prints'); go(60); round(); go(200); windows.push(x); let from = x + 40; const trail = (to: number) => { prints.push([from, to]); };
-  go(90); swept(1); go(300); trail(x - 50); round(); from = x + 50; go(160); swept(2); go(180); trail(x); go(250); from = x - 50; swept(1); go(175); trail(x - 50); man(0, { id: 'third' });
-  // (HE RUNS 285, THEY WALK 190, and stand still while he is up: whatever he leaps begins right behind a tile, where he has waited for them; and no tile right behind a door, they are still coming)
-  go(230); tile(70); go(40); flag(); heart(60); go(90);
+  go(90); swept(1); go(300); trail(x - 50); round(); from = x + 50; go(160); swept(2); go(330);
+  trail(x - 50); round(); from = x + 50; go(160); swept(1); go(180); trail(x); go(250); from = x - 50; swept(1); go(175); trail(x - 50); man(0, { id: 'third' });
+  // (HE RUNS 285, THEY WALK 190, and stand still while he is up: whatever he leaps begins where they have gathered: right behind a tile, or behind a knock; and no tile right behind a door, they are still coming)
+  go(260); flag(); heart(60); go(110);
   // (a wide leap first and a short one last; then up, low, up, low. From here to the tile as little flat floor as can be: every 100 px of it he waits 0.5 s longer for them there)
   hole([{ gap: 210, up: 84, p: 90 }, { gap: 140, up: 168 }], 90, 100); island();
   hole([{ gap: 140, up: 84, p: 60 }, { gap: 140, up: 0 }, { gap: 140, up: 84, p: 60 }], 140); go(60);
@@ -112,8 +113,10 @@ function lay75(s: Setting) {
   // they stop at the sill, a step they do not climb; the steps turn back over the hall, and he comes up over their heads, facing them; then right, to the door (nobody goes past the shrine's x: it stands last)
   beat('10 the sill');
   const sill = x, S = (a: number, z: number, up: number, thin?: number): Floor => ({ x0: sill + a, x1: sill + z, y: F - up, style, ...(thin ? { thin } : {}) });
-  const steps: Floor[] = [S(0, 160, 60), S(160, 560, 130), S(-70, 90, 180, 24), S(-300, -90, 215, 24), S(60, 560, 295, 24)]; // (low: held sideways he must see all of them under him)
-  const exit = { x: sill + 430, floor: F - 295 };
+  const steps: Floor[] = [S(0, 160, 60), S(160, 560, 130), S(-70, 90, 180, 24), S(-300, -90, 215, 24), S(60, 330, 295, 24),
+    // (and on: right, back left over them once more, and right to the door. Whoever ran past the goodbye turns round to them here)
+    S(400, 560, 365, 24), S(170, 330, 440, 24), S(-60, 100, 505, 24), S(170, 560, 580, 24)]; // (low: held sideways he must see all of them under him)
+  const exit = { x: sill + 430, floor: F - 580 };
   x = sill + 560; b.x1 = x;
 
   // the ground: whole but for the tiles (sand under each) and the holes (nothing under them)
