@@ -48,6 +48,21 @@ function idle(img: HTMLImageElement): void {
     else idle(img);
   }, ASIDE_IDLE_MS);
 }
+/**
+ * May a fit be cut from this strip now without unpacking it here? Asked in play, where one is cut again (the picture's quality stepped, the phone turned) long
+ * after the copies went: the first asking sends for the copy, and until it is in, or will not be, the answer is no. (170 ms in one frame, 5-4 at a step.)
+ */
+export function asideIn(img: HTMLImageElement): boolean {
+  if (asides.has(img) || typeof createImageBitmap !== 'function' || typeof fetch !== 'function' || !img.src) return true;
+  const s = asked.get(img);
+  if (s === 'never') return true;
+  if (s !== 'coming') {
+    asked.set(img, 'coming');
+    void unpackAside(img, img.src).then(() => { asked.set(img, asides.has(img) ? 'came' : 'never'); });
+  }
+  return false;
+}
+const asked = new WeakMap<HTMLImageElement, 'coming' | 'came' | 'never'>();
 export const hasAside = (img: object): boolean => asides.has(img as HTMLImageElement);
 /** how many copies are held, and their MB (for the checks) */
 export const asidesHeld = (): { n: number; mb: number } => {
@@ -84,6 +99,14 @@ export function makeHalf(img: object, w: number, h: number): boolean {
   return true;
 }
 
+/**
+ * Of a set whose every fit is cut, the pictures whose copies may go: not those the OTHER light held has still to cut from. By height two lights are one set of
+ * pictures in two grades (5-7's dusk and evening): the finished dusk let go, each frame, the copies the evening had just been sent, the evening sent for them
+ * again, and the light stood at dusk nearly to the top (ENG-W5JOIN, READ-2, 12-23). `other`: the other light's pictures while it is not all cut, else none.
+ */
+export function spentCopies<T extends object>(mine: ReadonlyArray<T | null | undefined>, other: ReadonlyArray<T | null | undefined> | null): T[] {
+  return mine.filter((im): im is T => !!im && !other?.includes(im));
+}
 /** every copy let go: a stage's fits are all cut (stageReady.ts) */
 export function letAsidesGo(): void {
   for (const img of [...asides.keys()]) letAsideGo(img);

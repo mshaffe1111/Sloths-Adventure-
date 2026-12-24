@@ -1,0 +1,10 @@
+castBots 5-5, seeds 1-12; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 12/12; under the floor 0; time median 186.7 s (min 185.9); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap spru
+kid    easy   PASS 12/12; under the floor 0; time median 169.2 s (min 163.7); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap spru
+adult  normal PASS 12/12; under the floor 0; time median 153.7 s (min 137.9); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap spru
+adult  easy   PASS 12/12; under the floor 0; time median 150.5 s (min 142.1); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap spru
+child  normal PASS 12/12; under the floor 0; time median 240.7 s (min 218.1); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap spru
+child  easy   PASS 12/12; under the floor 0; time median 197 s (min 186); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap sprung 0
+middle normal PASS 12/12; under the floor 0; time median 173.9 s (min 146.6); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap spru
+middle easy   PASS 12/12; under the floor 0; time median 159.5 s (min 145.8); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap spru
+expert normal PASS 12/12; under the floor 0; time median 146.9 s (min 123.5); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap spru
