@@ -38,7 +38,29 @@ def _(o):
 @part('jaw75', -72, -4, 144, 116)
 def _(o): m = o.mask(box(-68.6, 0, 68.6, 111, 4), .4); carve(o, m, dome(o, m, 8, 10, 1.2), (128, 121, 106), 841, planes=.8, line=1.4, grain=1.25, edge=3., soft=.9, cuts=[(o.groove(f'M{x} 12 L{x} 1', 1.8, .2, False), 3.) for x in (-46, -23, 0, 23, 46)], **WARM); top(o, m, 5.4, .6, 68, 843)
 @part('light75', -72, -112, 144, 114)
-def _(o): m = o.mask('M-68 1 L-68 -98 C-67 -105 -63 -108 -56 -108 L56 -108 C63 -108 67 -105 68 -98 L68 1 Z'); o.over(lerp(np.array((255, 250, 226.)), np.array((244, 206, 126.)), smooth(.15, 1.15, np.hypot(o.gx / 68, (o.gy + 34) / 78))[..., None]), m)
+def _(o):
+    """the way through behind its mouth: a short passage of the same stones, flags on its floor, and at its far end the day: haze, a palm, a temple's steps"""
+    m = o.mask('M-68 1 L-68 -98 C-67 -105 -63 -108 -56 -108 L56 -108 C63 -108 67 -105 68 -98 L68 1 Z'); vx, vy = 2., -40.; hw, up, dn = 27., 38., 15.   # (the far opening: half its width, over and under the vanishing height)
+    far = o.mask(f'M{vx - hw} {vy + dn} L{vx - hw} {vy - up + 14} C{vx - hw} {vy - up + 3} {vx - 14} {vy - up} {vx} {vy - up} C{vx + 14} {vy - up} {vx + hw} {vy - up + 3} {vx + hw} {vy - up + 14} L{vx + hw} {vy + dn} Z', .4)
+    X = o.gx - vx; Y = o.gy - vy; side = np.abs(X) / hw; flo = Y / dn; roof = -Y / up; k = np.maximum(np.maximum(side, flo), np.maximum(roof, 1.)); z = 1 / k   # (z: 1 at the far end, less toward us)
+    isf = flo >= np.maximum(side, roof); isr = (roof > np.maximum(side, flo)); near = np.clip((k - 1) / 1.9, 0, 1)
+    wall = lerp(np.array((250, 226, 168.)), np.array((150, 128, 96.)), near[..., None]); wall = np.where(isr[..., None], wall * .84, wall); wall = np.where(isf[..., None], lerp(np.array((255, 240, 196.)), np.array((196, 172, 128.)), near[..., None]), wall); wall = wall * (.86 + .14 * skin(o, 851)) * (1 + .025 * o.noise(3, 853))[..., None]; o.over(wall, m)
+    # its joints: rings of stones, nearer ones wider apart, and lines that run to the far end
+    ring = np.zeros_like(X); dep = np.log(k + 1e-6) / math.log(1.27)
+    ring = smooth(.10, .03, np.abs(dep - np.round(dep) + .035 * o.noise(7, 855))) * (dep > .45); n = np.floor(dep + .035 * o.noise(7, 855))
+    u = np.where(isf | isr, X * z / hw, np.where(Y > 0, Y * z / dn, Y * z / up)); run = np.zeros_like(X)
+    for c in (-.78, -.26, .26, .78): run = np.maximum(run, smooth(1.2, .3, np.abs(u - c - .26 * (n % 2) + .05 * np.sin(n * 2.4 + c * 9)) * k * np.where(isf | isr, hw, np.where(Y > 0, dn, up))))
+    j = np.clip(np.maximum(ring, run * (k > 1.02)), 0, 1) * (1 - far); paint(o, m * j * (.4 + .6 * near), (84, 62, 42), .72); lit = np.clip(nd.shift(j, (1.3 * S, .5 * S), order=1) - j, 0, 1); paint(o, m * lit * (1 - far), (255, 246, 214), .4)
+    # where walls, floor and roof meet
+    for a, b in ((-1, 1), (1, 1), (-1, -1), (1, -1)): q = o.groove(f'M{vx + a * hw} {vy + (dn if b > 0 else -up * .8)} L{vx + a * hw * 3} {vy + (dn * 3 if b > 0 else -up * 2.4)}', 2.6, .5); paint(o, m * q * (1 - far), (78, 58, 40), .42 if b > 0 else .3)
+    # the day at its end
+    o.over(lerp(np.array((255, 252, 234.)), np.array((248, 226, 158.)), smooth(vy - up, vy + dn, o.gy)[..., None]), far)
+    for a in range(4): paint(o, far * o.mask(box(vx - 19 + 3 * a, vy + 9 - 5. * (a + 1), vx + 9 - 3 * a, vy + 10 - 5. * a, .5), .5), (232, 206, 150), .75)
+    px, py = vx + 14, vy - 14; paint(o, far * o.groove(f'M{px - 2} {vy + dn} Q{px - 4} {vy} {px} {py}', 1.8, .4), (156, 154, 96), .7)
+    for t in np.linspace(-2.9, .25, 7): e = (px + 13 * math.cos(t), py + 8 * math.sin(t) + 4.5); paint(o, far * o.groove(f'M{px} {py} Q{(px + e[0]) / 2} {min(py, e[1]) - 3.6} {e[0]} {e[1]}', 2.3, .4), (158, 166, 102), .72)
+    paint(o, far * smooth(vy + 6.5, vy + 10, o.gy + 1.3 * np.sin(o.gx * .5) + .5 * o.noise(5, 857)), (188, 186, 118), .8)
+    paint(o, m * np.exp(-((X / (hw * 1.25)) ** 2 + ((Y + 8) / 44) ** 2)) * (1 - .55 * far), (255, 247, 214), .5); paint(o, m * isf * (1 - far) * np.exp(-(X / (hw * (.45 + .4 * k))) ** 2), (255, 250, 224), .42)
+    edge = np.clip(1 - nd.gaussian_filter(m, 4.2 * S), 0, 1); paint(o, m * smooth(.12, .5, edge), (58, 42, 30), .42)
 part('eye75', -32, -32, 64, 64)(lambda o: (shadow(o, smooth(25, 23, np.hypot(o.gx, o.gy)), .7, 1.8, 1.6, .5), eyeball(o, 0, 0, 19.4, 19.4, 3.8)))
 part('lid75', -32, -30, 64, 60)(lambda o: lid(o, 21.6))
 @part('brow75', -38, -10, 76, 38)
