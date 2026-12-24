@@ -78,6 +78,9 @@ export const CATCH = {
   opens: 1.1,
 } as const;
 
+/** THE LAUGH IS WHOLE ONLY THE FIRST TIME IN A ROOM (SCOUT-W7, 12-23): whoever tries things out hears it ten times a level. From the second wrong push on: `after` of the breath, awake
+ *  and a chuckle (s), home this fast (px/s) and in no less than `least` s: under 4 s in all, from the push to where it lay. Out of the room and in again, the first is whole again */
+export const SHORT = { after: 0.5, wake: 0.25, laugh: 0.6, home: 600, least: 0.35 } as const;
 /** the lean with edges */
 export const EDGE = {
   /** it tips over the edge in this long (s) */
@@ -113,6 +116,8 @@ export interface RollerLaid extends RollerRow { ids: Record<string, number>; gat
 export type RollerPhase = 'sleep' | 'think' | 'roll' | 'no' | 'tip' | 'fall' | 'bed' | 'in' | 'wake' | 'laugh' | 'home';
 export interface RollerRun {
   phase: RollerPhase; t: number;
+  /** not the room's first wrong push any more: a chuckle, and quickly home (SHORT). Unset: it laughs because he left */
+  short?: boolean;
   /** left side and top (px), speed along and down */
   x: number; y: number; v: number; vy: number;
   dir: 1 | -1;
@@ -312,11 +317,11 @@ export function stepRoller(row: RollerRow, s: RollerStone, r: RollerRun, dt: num
     if (u >= 1) { r.v = 0; down('settle'); }
   } else if (r.phase === 'wake') {
     if (E) r.home = { ...r.last };
-    if (r.t >= LEAN.wake) go('laugh', 'laugh');
+    if (r.t >= (r.short ? SHORT.wake : LEAN.wake)) go('laugh', 'laugh');
   } else if (r.phase === 'laugh') {
-    if (r.t >= LEAN.laugh) { r.from = { x: r.x, y: r.y }; r.over = (his - r.x - s.size / 2) * (his - r.home.x - s.size / 2) < 0 || !clear; go('home', 'home'); }
+    if (r.t >= (r.short ? SHORT.laugh : LEAN.laugh)) { r.from = { x: r.x, y: r.y }; r.over = (his - r.x - s.size / 2) * (his - r.home.x - s.size / 2) < 0 || !clear; go('home', 'home'); }
   } else if (r.phase === 'home') {
-    const y1 = r.home.floor - s.size, far = Math.abs(r.home.x - r.from.x), T = Math.max(0.5, far / LEAN.home), u = Math.min(1, r.t / T), x = r.from.x + (r.home.x - r.from.x) * u;
+    const y1 = r.home.floor - s.size, far = Math.abs(r.home.x - r.from.x), T = r.short ? Math.max(SHORT.least, far / SHORT.home) : Math.max(0.5, far / LEAN.home), u = Math.min(1, r.t / T), x = r.from.x + (r.home.x - r.from.x) * u;
     // (up out of the hole in one hop, then along the floor)
     const lift = Math.min(1, u * 4), hop = r.over ? LEAN.over * Math.sin(u * Math.PI) : r.from.y > y1 + 2 ? 34 * Math.sin(lift * Math.PI) : 0;
     r.rolled += x - r.x; r.x = x; r.y = r.from.y + (y1 - r.from.y) * lift - hop;
@@ -368,7 +373,7 @@ export function rollerLook(r: RollerRun): RollerLook {
     else { o.near = u < 0.72 ? opens : 1 - ease((u - 0.72) / 0.2); o.other = r.face === 'other' && u > 0.22; o.at = o.other || u < 0.5 ? 1 : 1 - ease((u - 0.5) / 0.12); }
   } else if (r.phase === 'no') { const u = Math.min(1, r.t / LEAN.no); o.near = o.far = u < 1 ? 0.55 : 0; o.rock = 0.09 * Math.sin(u * Math.PI * 4) * (1 - u); }
   else if (r.phase === 'wake') { o.near = o.far = ease(r.t / 0.15); o.swell = 1; }
-  else if (r.phase === 'laugh') { o.laugh = 1; o.rock = 0.12 * Math.sin(r.t * 22); }
+  else if (r.phase === 'laugh') { o.laugh = r.short ? 0.7 : 1; o.rock = (r.short ? 0.06 : 0.12) * Math.sin(r.t * 22); }
   else if (r.phase === 'home') { o.laugh = 0.7; o.near = o.far = 1; }
   return o;
 }

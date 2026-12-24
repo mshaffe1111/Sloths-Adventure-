@@ -98,3 +98,5 @@ RED  no head bump under a stone on a thin ledge -> nobody jumps over
 RED  no lift on to its back beside the wall -> between it and the wall
 -- the little one's run (9:03 PM ET)
 RED  it stops as the thumb goes; RED  it rolls through him; RED  no look before the breath; RED  the view stays where it was; RED  he falls on Pokey -> roller.test, the little one's run
+-- the laugh whole only once a room (9:06 PM ET)
+RED  always whole; RED  always the full breath before it; RED  in again, not new -> roller.test, the laugh is whole only the first time

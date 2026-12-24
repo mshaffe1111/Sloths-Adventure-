@@ -17,6 +17,8 @@
 ## The rule, as it plays
 - He leans: 2 s the first time on each stone (Easy 2.5), then 0.9 (1.2). It rolls while he leans; he lets go, it settles in the nearest cell. Off an edge it drops square into the next cell, and never comes up. With another on its back it won't move. It never drops on him.
 - **A push the room can't be done from:** one breath (2 s, Easy 2.5), it laughs, and lies where it lay before THAT push. He leans on any stone sooner: it laughs now.
+- **The laugh is whole only the first time in a room** (SCOUT-W7): 5.5 s from the edge till it lies where it lay (Easy 6.0). From the second wrong push on 3.2 s (Easy 3.4): half the breath, a chuckle, home at double speed. Out of the room and in again: whole.
+- **The little one's run** (`runs: true` on a room; 7-7's room 4): one lean a floor, he rolls on without the thumb, over the edge, lies where he falls. The view holds the two of them and comes nearer as they come down; home, he looks up at Pokey 0.8 s before he breathes in. `little-ones-run.webp`, toy 7-72, room "run".
 - **The hollow:** it rolls in, turns over once, breathes in, and sinks on one long breath out; the wall goes down on exactly that breath (3.1 s in all). Then a bubble at its nose, in and out. Asleep it is no wall: he walks by.
 - **The right one stirs:** after two wrong pushes from one place (Easy one) the stone that is next opens one eye toward its edge (DIRECT-54's next.json).
 - **Off a vine** a leap toward a ledge beside him lands on its near end. Before, it flew over the stone he came for. Where a big one fills that end and he is too low, the flick takes him on up. Only these rooms' vines have it (`Vine.step`).
