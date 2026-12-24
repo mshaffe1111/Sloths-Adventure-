@@ -1,0 +1,34 @@
+sideways STUCK x13368 y3466 gfalse in:up,jumpHeld thumbs:false hold:{"on":"wall","d":1,"hx":13394,"hy":3380,"fresh":true,"up":0.3333333333333333,"press":0,"look":0}
+sideways let go x13368 y3466 gfalse in: thumbs:false hold:{"on":"wall","d":1,"hx":13394,"hy":3380,"fresh":true,"up":0,"press":0,"look":0}
+sideways my thumb left 60, held x13124 y3466 gfalse in:left thumbs:false hold:{"on":"roof","d":1,"hx":13124,"hy":3380,"fresh":true,"up":0,"press":0,"look":0}
+sideways my thumb right back to the wall x13368 y3466 gfalse in:right thumbs:false hold:{"on":"wall","d":1,"hx":13394,"hy":3380,"fresh":true,"up":0,"press":0.06666666666666667,"look":0}
+sideways my thumb left 30 x13136 y3466 gfalse in:left thumbs:false hold:{"on":"roof","d":1,"hx":13136,"hy":3380,"fresh":true,"up":0,"press":0,"look":0}
+sideways my thumb right back x13368 y3466 gfalse in:right thumbs:false hold:{"on":"wall","d":1,"hx":13394,"hy":3380,"fresh":true,"up":0,"press":0.16666666666666666,"look":0}
+sideways my thumb left 20 x13140 y3466 gfalse in:left thumbs:false hold:{"on":"roof","d":1,"hx":13140,"hy":3380,"fresh":true,"up":0,"press":0,"look":0}
+sideways my thumb left 110 x13048 y3462 gfalse in:left thumbs:false hold:{"on":"wall","d":1,"hx":13074,"hy":3376,"fresh":true,"up":0,"press":0,"look":0}
+sideways: AT THE DOOR after 153 s real, 0 hearts lost (by beat {}); 458 touches; page errors 4: a touch: cdpSession.send: Protocol error (Input.dispatchTouchEvent): Must send a TouchStart first to start a new touch. | a touch: cdpSession.send: Protocol error (Input.dispatchTouchEvent): Must send a TouchStart first to start a new touch. | a touch: cdpSession.send: Protocol error (Input.dispatchTouchEvent): Must send a TouchStart first to start a new touch.
+      0 s  1 the empty hall
+      3 s  2 the first dig, hall 1, down
+     41 s  3 the second dig, hall 2, through
+     73 s  4 the first cracked floors, in the light
+     82 s  5 everything at once
+     93 s  6 the deep dig, hall 3, save, then up
+    137 s  7 the hand lies open
+    142 s  8 the last floor
+upright STUCK x13368 y3466 gfalse in:jumpHeld thumbs:false hold:{"on":"wall","d":1,"hx":13394,"hy":3380,"fresh":true,"up":0,"press":0,"look":0}
+upright let go x13368 y3466 gfalse in: thumbs:false hold:{"on":"roof","d":1,"hx":13368,"hy":3380,"fresh":true,"up":0,"press":0,"look":0}
+upright my thumb left 60, held x13112 y3466 gfalse in:left thumbs:false hold:{"on":"roof","d":1,"hx":13112,"hy":3380,"fresh":true,"up":0,"press":0,"look":0}
+upright my thumb right back to the wall x13364 y3466 gfalse in:right thumbs:false hold:{"on":"roof","d":1,"hx":13364,"hy":3380,"fresh":true,"up":0,"press":0,"look":0}
+upright my thumb left 30 x13136 y3466 gfalse in:left thumbs:false hold:{"on":"roof","d":1,"hx":13136,"hy":3380,"fresh":true,"up":0,"press":0,"look":0}
+upright my thumb right back x13368 y3466 gfalse in:right thumbs:false hold:{"on":"wall","d":1,"hx":13394,"hy":3380,"fresh":true,"up":0,"press":0.16666666666666666,"look":0}
+upright my thumb left 20 x13140 y3466 gfalse in:left thumbs:false hold:{"on":"roof","d":1,"hx":13140,"hy":3380,"fresh":true,"up":0,"press":0,"look":0}
+upright my thumb left 110 x13048 y3462 gfalse in:left thumbs:false hold:{"on":"wall","d":1,"hx":13074,"hy":3376,"fresh":true,"up":0,"press":0,"look":0}
+upright: AT THE DOOR after 178 s real, 0 hearts lost (by beat {"6":1}); 498 touches; page errors 3: a touch: cdpSession.send: Protocol error (Input.dispatchTouchEvent): Must send a TouchStart first to start a new touch. | a touch: cdpSession.send: Protocol error (Input.dispatchTouchEvent): Must send a TouchStart first to start a new touch. | a touch: cdpSession.send: Protocol error (Input.dispatchTouchEvent): Must send a TouchStart first to start a new touch.
+      0 s  1 the empty hall
+      3 s  2 the first dig, hall 1, down
+     55 s  3 the second dig, hall 2, through
+     96 s  4 the first cracked floors, in the light
+    104 s  5 everything at once
+    116 s  6 the deep dig, hall 3, save, then up
+    163 s  7 the hand lies open
+    169 s  8 the last floor

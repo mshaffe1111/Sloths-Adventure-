@@ -16,3 +16,6 @@ Hall 3's picture by my own hand, 7-6 on the newer controls, a real phone, a real
 2. **The wall at x 7,851: cured** (still 6). A dark carved pillar and a full wall; after about 5 s the picture swings back to the crack. Small: "above me" is not above him; a jump on the spot bumps the roof.
 3. **The first catch now shows claw marks and an arrow under the stone: cured.** The start card says "dig your own way down": cured. The sign is twice as wide: cured.
 4. **Claw wall: cured upright**, hall really dug (60, 30 and 20 px). Sideways not run on this hash.
+
+# 1b0f0663c: GO (4:32 PM ET)
+Claw wall cured upright and sideways, hall really dug (60, 30 and 20 px); the four places and both new lines good.

@@ -24,3 +24,6 @@ Old = 0.10.23 (21f8efa6c, with 6-7's plank). The same finger movements through b
 
 ## Not tried
 A real hand. Dropping through a thin ledge by itself. Ropes, nets and the long claw root on the page.
+
+# 1b0f0663c: GO (4:32 PM ET)
+The short push only on a wall he dug. 5-2 x 7,416 and 1-5 x 6,340: a resting thumb lets go at the same distances as 0.10.23 (touch 80 px, Pad 40 px; creeping: touch never up to 60, Pad 40). Touch measured beside 0.10.23 again; the Pad against the earlier table.
