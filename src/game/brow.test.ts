@@ -56,7 +56,8 @@ function play(name: keyof typeof HANDS, seed: number, setting: 'normal' | 'easy'
     const tilt = saw[0][1];
     if (s.lost > lost) { lost = s.lost; skill *= 0.6; n = -1; }
     if (s.part && s.n !== n && s.part.t > b - h.lead) { n = s.n; err = g() * h.off * skill; aim = levelAt(n, -PARTS[n][1]) + err; }
-    if (s.part && s.part.t < b - h.lead && n !== s.n) aim = side < 0 ? 48 : -48;
+    // (before the hand comes, and while he is shown the last part: to where it is level without one)
+    if (s.rest > 0 || (s.part && s.part.t < b - h.lead && n !== s.n)) aim = side < 0 ? 48 : -48;
     if (s.part && s.part.t > b + 0.5 && n === s.n && s.y > s.n * BROW.notch + 6) { aim = levelAt(n, side, gripAt(s) + 30 * h.late) + err; err += (-tilt * 110 * dt) / 0.5; }
     else if (s.part && s.part.t > b + 0.5 && Math.abs(tilt) > levelOf(s) * 0.8) aim += (-tilt * 110 * dt) / 0.35;
     aim = Math.max(-BROW.edge, Math.min(BROW.edge, aim));
@@ -67,7 +68,7 @@ function play(name: keyof typeof HANDS, seed: number, setting: 'normal' | 'easy'
     still = dir ? 0 : still + dt; long = Math.max(long, still);
   }
   // (sideways, as here, he is shown four times how a part goes on: his thumb has nothing to do with that time)
-  return { t, s: t.room.run, long, at: t.sim.t - 4 * SHOWN.long };
+  return { t, s: t.room.run, long, at: t.sim.t - SHOWN.first - 3 * SHOWN.long };
 }
 const N = Number(process.env.BROW_PLAYS ?? 40);
 for (const setting of ['normal', 'easy'] as const) test(`${setting}, on the engine: ${N} plays each of a sure hand, an ordinary one and a child's all get him together; how often it tips over`, () => {
@@ -84,7 +85,7 @@ for (const setting of ['normal', 'easy'] as const) test(`${setting}, on the engi
     say.push(`${name} ${mean((q) => q.at).toFixed(0)} s, tipped over ${mean((q) => q.s.lost).toFixed(1)}, longest standing ${mean((q) => q.long).toFixed(1)} s`);
     // (one that goes too far slides back softly since 7:44 PM: it costs 1 to 2 s where it cost 4 to 5, so there are more of them and the whole takes less: with the reset 30, 34 and 52 s on Normal.
     //  THE BOUND ON TIME IS THE REAL ONE: a slide back is not a miss, 2.0 of them at under two seconds; the lead, 8:18 PM, 12-23)
-    const most = { normal: { sure: 1.5, ordinary: 2.4, child: 6.2 }, easy: { sure: 0.3, ordinary: 0.6, child: 2 } }[setting][name], long = { normal: { sure: 30, ordinary: 34, child: 46 }, easy: { sure: 30, ordinary: 31, child: 36 } }[setting][name];
+    const most = { normal: { sure: 1.3, ordinary: 2.4, child: 6.2 }, easy: { sure: 0.3, ordinary: 0.6, child: 2 } }[setting][name], long = { normal: { sure: 30, ordinary: 34, child: 46 }, easy: { sure: 30, ordinary: 31, child: 36 } }[setting][name];
     assert.ok(mean((q) => q.s.lost) <= most && mean((q) => q.at) <= long, `${name}: ${mean((q) => q.s.lost)}, ${mean((q) => q.at)} s`);
   }
   console.log(`  ${setting}: ${say.join('; ')}`);

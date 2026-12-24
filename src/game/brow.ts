@@ -13,8 +13,6 @@ export const BROW = {
   tips: 240, kind: 0.6, easy: 1.4,
   /** level is this wide, part by part (px to each side of the right spot); Easy so much wider */
   wide: [40, 38, 36, 34, 32], easyWide: 1.5,
-  /** and so much wider after each time it went too far here: it must never get harder for who struggles (READ-2) */
-  wider: 0.2,
   /** NOBODY STANDS WHERE NOTHING COMES (the lead, 6:11 PM): neither level nor over for this long (s), and the three take a step toward the high side, so far (px), one every so often (s), till
    *  it lies level or he moves so far (px). One who has not moved at all since the hand showed: it goes over, and the hand comes again */
   still: 3, step: 48, each: 0.7, moves: 24,
@@ -58,7 +56,7 @@ const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 export const gripAt = (s: BrowRun): number => BROW.at - BROW.creep * clamp((s.y - s.n * BROW.notch) / BROW.notch, 0, 1);
 export const tipsOf = (s: BrowRun): number => BROW.tips * (1 + BROW.kind * Math.min(4, s.here + (s.easy && s.here ? 1 : 0))) * (s.easy ? BROW.easy : 1);
 export const breathOf = (s: BrowRun): number => (s.easy ? BROW.breathEasy : BROW.breath);
-export const levelOf = (s: BrowRun): number => (BROW.wide[Math.min(4, s.n)] * (1 + BROW.wider * Math.min(4, s.here)) * (s.easy ? BROW.easyWide : 1) * 4) / tipsOf(s);
+export const levelOf = (s: BrowRun): number => (BROW.wide[Math.min(4, s.n)] * (s.easy ? BROW.easyWide : 1) * 4) / tipsOf(s);
 /** where he must stand so that it lies level, the three being on that side of him (-1 left, 1 right) */
 export const levelAt = (n: number, side: number, at: number = BROW.at): number => (PARTS[n][1] * PARTS[n][2] * at) / 4 - side * 48;
 /** the sum of who stands where, and what lifts under the end */
@@ -136,8 +134,8 @@ export const topOf = (s: BrowRun): number => (s.y / BROW.notch) * FACE.step;
 /** the face's top at x (px from its top at rest) */
 export const surface = (s: BrowRun, x: number): number => topOf(s) + x * Math.tan(angle(s.tilt));
 /** HE SEES HIM BUILT (READ-2: sideways the parts fell out of the picture; the lead, 8:47 PM): as a part drops, the view opens and goes down to his feet for one breath, he still in it, till it lies on the others; then in
- *  again, and only then the next hand comes. All of it; of that, the view is down; and how far it may open (s, s, times the usual) */
-export const SHOWN = { long: 2.1, down: 1.5, wide: 2.3 } as const;
+ *  again, and only then the next hand comes. The first time so long, then shorter (the lead, 8:59 PM); of it the view goes in again for so long at the end; and how far it may open (s, s, s, times the usual) */
+export const SHOWN = { first: 2.1, long: 1.4, in: 0.4, wide: 2.3 } as const;
 /** the end, since he is whole (s): the view goes back, the eyes open, and for two seconds there is nothing else on the screen; then GOOD. and the moss, then the other eight words in the
  *  order he met them; his thumb is free from the eyes on; about 8.5 s in all (the lead, 6:05 and 6:11 PM) */
 export const END = { back: [0.4, 1.7], eyes: [1.8, 2.6], good: 4.6, moss: 4.6, words: 6, each: 0.28, over: 9 } as const;
