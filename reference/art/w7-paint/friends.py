@@ -6,7 +6,7 @@ from faces import *
 F.FN.clear(); part = F.part
 PALE, WALLC, LINE = (216, 204, 174), (108, 104, 93), (30, 26, 24)
 MIX = .24  # (old paint, most of it worn away: so much of the bare stone shows through)
-FUR = dict(crocodile=(106, 132, 84), hare=(198, 150, 98), owl=(148, 106, 74), bear=(116, 82, 62), cat=(204, 134, 66), frog=(136, 156, 66), elephant=(122, 136, 154), toucan=(74, 74, 84), monkey=(142, 98, 70), pig=(206, 142, 128)); BILL = (222, 138, 54)
+FUR = dict(crocodile=(106, 132, 84), hare=(198, 150, 98), owl=(148, 106, 74), bear=(116, 82, 62), cat=(204, 134, 66), frog=(136, 156, 66), elephant=(124, 132, 146), toucan=(74, 74, 84), monkey=(142, 98, 70), pig=(206, 142, 128)); BILL = (222, 138, 54)
 FUR = {n: tuple(a * (1 - MIX) + b * MIX for a, b in zip(c, (138, 132, 116))) for n, c in FUR.items()}
 WARM = dict(dark=(52, 46, 42), lit=(1.3, 1.27, 1.18), light=(-.42, -.76, .55))
 class Pen:
@@ -47,8 +47,49 @@ def owl(p):
     for x, y in ((-9, 17.6), (0, 20.4), (9, 17.6), (-4.6, 23.6), (4.6, 23.6)): p.ink(f'M{x - 3} {y - 1.8} L{x} {y} L{x + 3} {y - 1.8}', 1.4, .75)
     for d in (-1, 1): p.st(ov(10.4 * d, -1.6, 11.4, 11.6), PALE, 'pale', 4, 8, fall=.3, wob=.1)
     p.st('M-3.8 4 C-2 2.6 2 2.6 3.8 4 C3.6 9 1.6 12.6 0 14.4 C-1.6 12.6 -3.6 9 -3.8 4 Z', (216, 150, 66), 'ink', 4, 4, fall=.5, wob=0)
-HEAD = dict(crocodile=crocodile, hare=hare, owl=owl)
-EYES = dict(crocodile=[(-13, -14.4, 4.8)], hare=[(-9.4, 4.6, 4.7), (9.4, 4.6, 4.7)], owl=[(-10.4, -1.8, 7.2), (10.4, -1.8, 7.2)])
+def bear(p):
+    c = FUR['bear']
+    for d in (-1, 1): p.st(ov(17.4 * d, -17, 9, 9), c, t=.94); p.st(ov(17.4 * d, -16.6, 4.8, 4.8), (198, 160, 132), 'pale', 2, 3, fall=0, wob=0, t=.94)
+    p.st('M0 -20 C15 -20 25 -11 25 2 C25 16 15 25 0 25 C-15 25 -25 16 -25 2 C-25 -11 -15 -20 0 -20 Z', c, tall=9, wide=15, cuts=[('M-23 8 L-18 10 L-18 15', 1.2, 2.6)])
+    p.st(ov(0, 12, 12.6, 10.4), PALE, 'pale', 6, 8, fall=.35, wob=.1); p.st('M-6 4.6 C-4 1.6 4 1.6 6 4.6 C6 8 2 10.4 0 10.6 C-2 10.4 -6 8 -6 4.6 Z', (62, 48, 44), 'ink', 4, 4, fall=.3, wob=0); p.ink('M0 10.4 L0 14.4', 1.5); p.ink('M-6 14 Q-3 17.4 0 14.4 Q3 17.4 6 14', 1.5)
+def cat(p):
+    c = FUR['cat']
+    for d in (-1, 1): p.st(f'M{22 * d} -28 C{24 * d} -18 {24 * d} -8 {21 * d} 1 L{4 * d} -13 C{10 * d} -17 {17 * d} -22 {22 * d} -28 Z', c, t=.95); p.st(f'M{19.4 * d} -21 C{20.6 * d} -14 {20 * d} -9 {18 * d} -6 L{9 * d} -12.6 Z', (206, 150, 132), 'pale', 2, 3, fall=0, wob=0, t=.92)
+    p.st('M0 -14 C14 -14 23.6 -5 23.6 6 C23.6 18 13 25 0 25 C-13 25 -23.6 18 -23.6 6 C-23.6 -5 -14 -14 0 -14 Z', c, tall=9, wide=14)
+    for q in ('M-4.6 -13 L-3.6 -7.4', 'M0 -13.6 L0 -6.4', 'M4.6 -13 L3.6 -7.4', 'M-22.4 3 L-17.6 4.6', 'M22.4 3 L17.6 4.6'): p.ink(q, 2., .6)
+    for d in (-1, 1): p.st(ov(4.4 * d, 14.4, 5.6, 4.4), PALE, 'pale', 4, 5, fall=.25, wob=0)
+    p.st('M-3 8.4 L3 8.4 C2.6 10.6 1.2 12 0 12.2 C-1.2 12 -2.6 10.6 -3 8.4 Z', (166, 88, 78), 'ink', 2, 2, fall=0, wob=0)
+    for d in (-1, 1): [p.ink(f'M{9 * d} {y} Q{18 * d} {(y + e) / 2 - .8} {28 * d} {e}', 1.2, .85) for y, e in ((12, 8.6), (14.6, 14.4), (17, 20))]
+def frog(p):
+    c = FUR['frog']
+    for d in (-1, 1): p.st(ov(13.4 * d, -12.6, 10.4, 10.2), c, t=1.04)
+    p.st('M0 -11 C16 -11 28.4 -4 28.4 7 C28.4 17 16 22.4 0 22.4 C-16 22.4 -28.4 17 -28.4 7 C-28.4 -4 -16 -11 0 -11 Z', c, tall=9, wide=13)
+    q = cv2.GaussianBlur(p.o.mask(p.Q('M-19 12.4 C-11 18 11 18 19 12.4 C17 19 9 20.4 0 20.4 C-9 20.4 -17 19 -19 12.4 Z')), (0, 0), 1.1 * S); paint(p.o, q * p.o.a, (206, 208, 142) if not p.pal else p.pal['pale'], .6); p.ink('M-23.4 4.4 Q0 17.4 23.4 4.4', 2.3); p.ink('M-24.6 2.6 L-22 6', 1.5); p.ink('M24.6 2.6 L22 6', 1.5); p.dot(-3, -.6, 1.1, .8); p.dot(3, -.6, 1.1, .8)
+def elephant(p):
+    c = FUR['elephant']
+    for d in (-1, 1): p.st(f'M{9 * d} -17 C{18 * d} -25 {30 * d} -20 {30 * d} -5 C{30 * d} 8 {25 * d} 16 {18 * d} 15 C{13 * d} 13 {10 * d} 4 {9 * d} -17 Z', c, t=.93, wide=9); p.st(f'M{15 * d} -13 C{20 * d} -17 {25.6 * d} -13 {25.6 * d} -4 C{25.6 * d} 4 {22.6 * d} 10 {19 * d} 10 C{16 * d} 7 {14.6 * d} -4 {15 * d} -13 Z', (196, 152, 142), 'pale', 2, 4, fall=0, wob=0, t=.92)
+    p.st('M0 -23 C10 -23 16 -16 16 -6 C16 5 10 12 0 12 C-10 12 -16 5 -16 -6 C-16 -16 -10 -23 0 -23 Z', c, tall=9, wide=12)
+    for d in (-1, 1): p.st(f'M{4.6 * d} 6 L{9.4 * d} 5 C{12 * d} 11 {13.4 * d} 15 {13.8 * d} 19 C{10 * d} 18 {6 * d} 13 {4.6 * d} 6 Z', PALE, 'pale', 3, 3, t=1.08, wob=0)
+    p.st('M-5.4 -3 C-6 8 -6.2 16 -4.4 22 C-2 28.6 6 29.6 10.4 26 C12.6 23.6 11 20.6 8.6 21 C6 22 4.6 20.6 4.8 17 C5.4 10 5.8 4 5.4 -3 C4 -6 -4 -6 -5.4 -3 Z', c, t=1.05, tall=5, wide=5, cuts=[('M-5 5 Q0 7 5 5', 1.2, 2.), ('M-5.4 10.6 Q0 12.6 4.8 10.6', 1.2, 2.), ('M-5 16.4 Q-1 18.4 4 16.4', 1.2, 2.)])
+def toucan(p):  # (the head to the left, the great bill to the right: the bill alone names it)
+    c = FUR['toucan']
+    p.st('M-27 25 C-29 8 -29 -10 -20 -18 C-12 -24 0 -21 4 -12 C7 -3 5 6 2 12 C-1 18 -1 22 0 26 C-9 28 -20 28 -27 25 Z', c, tall=8, wide=12, cuts=[('M-26 10 L-21 12 L-20 17', 1.2, 2.6)])
+    p.st('M-13 27 C-16 17 -13 8 -4 7 C2 9 2 16 0 26 C-4 27.6 -9 27.8 -13 27 Z', PALE, 'pale', 4, 6, t=1.02, fall=.2)
+    p.st('M0 4 C8 6.4 18 5.4 27.4 8.6 C22 15 8 15.4 0 11 Z', tuple(v * .86 for v in BILL), 'bill', 4, 5, fall=.3)
+    p.st('M-1 -13 C7 -20 21 -17 27 -5 C30.4 3 30.4 10 27.6 14.6 C26 9 22 6 15 5.2 C9 5.6 4 5.6 -1 4.4 C-3.4 -1 -3.6 -8 -1 -13 Z', BILL, 'bill', 7, 9, fall=.45, cuts=[('M4 -13.6 Q15 -13 22.4 -4', 1.1, 1.6)]); paint(p.o, p.o.mask(p.Q('M23 -10 C28 -3 30.4 6 27.6 14.6 C26.4 10 24.4 7.6 21.4 6.4 C24.6 1 25 -5 23 -10 Z')) * p.o.a, (44, 36, 36) if not p.pal else p.pal['ink'], .82 if not p.pal else .4)
+    p.st(ov(-9.6, -8, 8.4, 8), (150, 178, 176), 'pale', 3, 5, fall=.2, wob=0)
+def monkey(p):
+    c = FUR['monkey']
+    for d in (-1, 1): p.st(ov(22 * d, 0, 7.8, 8.4), c, t=.94); p.st(ov(22 * d, .4, 4.2, 5), (214, 170, 142), 'pale', 2, 3, fall=0, wob=0, t=.92)
+    p.st('M-6 -21 C-6 -26 -2 -29.4 2 -28.6 C.6 -26 3 -25.4 7 -26.6 C6 -23 6 -21 5 -19 Z', c, t=.9, tall=3, wide=4); p.st('M0 -22.6 C13 -22.6 20 -13 20 -1 C20 13 12 22.4 0 22.4 C-12 22.4 -20 13 -20 -1 C-20 -13 -13 -22.6 0 -22.6 Z', c, tall=9, wide=13)
+    p.st('M0 -8 C4 -14.4 15.6 -12.6 15 -2 C14.6 2 12 4.6 13.6 9 C14 17 7 20.6 0 20.6 C-7 20.6 -14 17 -13.6 9 C-12 4.6 -14.6 2 -15 -2 C-15.6 -12.6 -4 -14.4 0 -8 Z', (222, 190, 152), 'pale', 5, 8, fall=.35, wob=.1); p.dot(-2.2, 6, 1.1, 1.5); p.dot(2.2, 6, 1.1, 1.5); p.ink('M-7.6 11 Q0 17.8 7.6 11', 2.)
+def pig(p):
+    c = FUR['pig']
+    p.st('M0 -19 C15 -19 25 -10 25 3 C25 16 15 24.6 0 24.6 C-15 24.6 -25 16 -25 3 C-25 -10 -15 -19 0 -19 Z', c, tall=9, wide=15, cuts=[('M21 13 L16 13 L15 18', 1.2, 2.6)])
+    for d in (-1, 1): p.st(f'M{5 * d} -17 C{12 * d} -26 {21 * d} -27.4 {27 * d} -24 C{26 * d} -16 {25 * d} -8 {20 * d} -4 C{18 * d} -10 {12 * d} -14 {5 * d} -17 Z', c, t=.92, tall=5, wide=6); p.st(f'M{14 * d} -19 C{18 * d} -22 {21 * d} -22.4 {23.4 * d} -21 C{23 * d} -16 {22.4 * d} -12 {20.4 * d} -9.4 C{19 * d} -13 {17 * d} -16 {14 * d} -19 Z', (222, 168, 152), 'pale', 1.5, 2, fall=0, wob=0, t=.94)
+    p.st(ov(0, 8, 12.4, 9), (226, 170, 154), 'pale', 6, 6, fall=.5, wob=.1); p.dot(-4.4, 8, 2.1, 3.7); p.dot(4.4, 8, 2.1, 3.7); p.ink('M-6 19.4 Q0 22 6 19.4', 1.7)
+HEAD = dict(crocodile=crocodile, hare=hare, owl=owl, bear=bear, cat=cat, frog=frog, elephant=elephant, toucan=toucan, monkey=monkey, pig=pig)
+EYES = dict(crocodile=[(-13, -14.4, 4.8)], hare=[(-9.4, 4.6, 4.7), (9.4, 4.6, 4.7)], owl=[(-10.4, -1.8, 7.2), (10.4, -1.8, 7.2)], bear=[(-11, -5, 4.4), (11, -5, 4.4)], cat=[(-10.4, .6, 5.2), (10.4, .6, 5.2)], frog=[(-13.4, -13.4, 6.4), (13.4, -13.4, 6.4)], elephant=[(-8, -8.6, 3.9), (8, -8.6, 3.9)], toucan=[(-9.6, -8, 5.2)], monkey=[(-6.8, -4, 4.3), (6.8, -4, 4.3)], pig=[(-12, -5.4, 4.1), (12, -5.4, 4.1)])
 BARE = (150, 146, 134)
 def wear(p, spots=()):
     """the paint is worn THROUGH to gray stone wherever weather and hands have been: all round the rim, on what stands out (`spots`: x, y, how wide), and in small flakes; it stays in the hollows"""
@@ -56,9 +97,9 @@ def wear(p, spots=()):
     for x, y, q in spots: r = np.maximum(r, smooth(1.25, .45, np.hypot(o.gx - x * k, o.gy - y * k) / (q * k) + n * .4))
     r = np.maximum(r, .7 * smooth(.5, .62, o.noise(1.5, 97) * .34)); g = o.rgb.mean(2, keepdims=True); sat = (o.rgb.max(2) - o.rgb.min(2)); d = smooth(40, 70, g[..., 0]) * smooth(.8, 1, o.a); L = g / 118.
     o.over(np.clip(np.array(BARE) * (.2 + .8 * L) * (.7 + .3 * skin(o, 95)), 0, 238), np.clip(r, 0, 1) * d * .88)
-WORN = dict(crocodile=[(26, -9, 8), (-13, -20, 7), (27, 17, 5), (-27, -6, 6)], hare=[(-9, -29, 8), (9, -29, 8), (0, -6, 8)], owl=[(-22, -25, 9), (22, -25, 9), (0, -16, 8)])
+WORN = dict(crocodile=[(26, -9, 8), (-13, -20, 7), (27, 17, 5), (-27, -6, 6)], hare=[(-9, -29, 8), (9, -29, 8), (0, -6, 8)], owl=[(-22, -25, 9), (22, -25, 9), (0, -16, 8)], bear=[(-19, -22, 8), (19, -22, 8), (0, -17, 8)], cat=[(-22, -25, 9), (22, -25, 9), (-22, 16, 6)], frog=[(-13, -21, 7), (13, -21, 7), (-27, 6, 6), (27, 6, 6)], elephant=[(-27, -14, 8), (27, -14, 8), (0, -20, 8), (6, 26, 6)], toucan=[(-14, -20, 9), (14, -15, 6), (-27, 14, 6)], monkey=[(2, -26, 6), (-27, 0, 5), (27, 0, 5), (0, -19, 8)], pig=[(-24, -22, 7), (24, -22, 7), (0, -17, 8), (0, 1, 5)])
 def head(p, n): HEAD[n](p); (None if p.flat or p.pal else wear(p, WORN[n])); [p.shut(*e) for e in EYES[n]]
-STONE = dict(fur=(103, 99, 89), pale=(134, 128, 114), ink=(46, 43, 40)); FLAT = lambda n: dict(fur=tuple(.5 * a + .5 * b for a, b in zip(FUR[n], (96, 84, 70))), pale=(226, 214, 184), ink=(40, 34, 30))
+STONE = dict(fur=(103, 99, 89), pale=(134, 128, 114), bill=(122, 116, 103), ink=(46, 43, 40)); FLAT = lambda n: dict(fur=tuple(.5 * a + .5 * b for a, b in zip(FUR[n], (96, 84, 70))), pale=(226, 214, 184), bill=(214, 136, 62), ink=(40, 34, 30))
 for n in HEAD:
     part('head_' + n, -34, -36, 68, 70)(lambda o, n=n: head(Pen(o, 1., seed=701 + 40 * list(HEAD).index(n)), n))
     part('sleep_' + n, -28, -30, 56, 58)(lambda o, n=n: head(Pen(o, .76, STONE, .62, .55, 703 + 40 * list(HEAD).index(n)), n))
@@ -70,7 +111,17 @@ for n in HEAD:
     def _(o, n=n):  # (it sits up: shoulders and chest rise out of the chair beside him, leaning out to the RIGHT. (0, 0) the middle of the seat's top. Turned for the left)
         p = Pen(o, 1., seed=707); c = FUR[n]; p.st('M-14 4 C-14 -10 -9 -22 2 -29 C10 -36 20 -41 28 -40 C37 -38 41 -28 41 -16 C41 -8 40 -2 39 4 Z', c, t=.88, tall=11, wide=15, cuts=[('M8 -26 C4 -18 3 -10 5 0', 1.2, 2.2)]); p.st('M12 4 C10 -10 14 -24 24 -29 C33 -27 36 -14 34 4 Z', PALE, t=.94, tall=6, wide=8, fall=.3, cuts=[('M17 -12 Q24 -9 31 -12', 1., 1.6), ('M16 -4 Q24 -1 32 -4', 1., 1.6)]); wear(p, [(30, -36, 9), (0, -26, 8)])
     @part('paw_' + n, -12, -12, 24, 22)
-    def _(o, n=n): p = Pen(o, 1., seed=711); p.st('M-8 -7 C-3 -9.4 5 -9 8 -5 C10 0 9.6 6 6.6 7.4 C5 8 3.6 6.4 2.6 5 C1.6 7.6 -1.6 7.8 -2.8 5 C-4 7.4 -7 7.6 -8.4 5 C-9.6 1 -9.4 -5 -8 -7 Z', FUR[n], t=1.03, tall=5, wide=6, cuts=[('M2.7 5.4 L2 1', 1.1, 2.), ('M-2.8 5.4 L-2.6 1', 1.1, 2.)]); wear(p, [(-2, -7, 6)])
+    def _(o, n=n):
+        p = Pen(o, 1., seed=711); P_ = 'M-8 -7 C-3 -9.4 5 -9 8 -5 C10 0 9.6 6 6.6 7.4 C5 8 3.6 6.4 2.6 5 C1.6 7.6 -1.6 7.8 -2.8 5 C-4 7.4 -7 7.6 -8.4 5 C-9.6 1 -9.4 -5 -8 -7 Z'
+        if n in ('owl', 'toucan'):  # (a bird's foot: one broad foot, three thick toes over the edge, a small claw on each)
+            c = (204, 146, 80); [p.st(f'M{x - 1.7} 5 L{x + 1.7} 5 L{x + .2} 9.4 Z', (84, 72, 62), tall=1.6, wide=2, fall=0, wob=0) for x in (-6.4, 0, 6.4)]
+            p.st('M-3.4 -10 C-1 -11 1 -11 3.4 -10 C4.4 -6 7 -4 9 -1 C10.6 2 9.6 6.4 6.6 6.8 C4.6 6.8 3.6 5.2 3 3 C3 6.4 1.8 7.8 0 7.8 C-1.8 7.8 -3 6.4 -3 3 C-3.6 5.2 -4.6 6.8 -6.6 6.8 C-9.6 6.4 -10.6 2 -9 -1 C-7 -4 -4.4 -6 -3.4 -10 Z', c, tall=5, wide=5, cuts=[('M3 4 L2.4 -1.4', 1.3, 2.4), ('M-3 4 L-2.4 -1.4', 1.3, 2.4), ('M-3.6 -7 Q0 -5.8 3.6 -7', 1., 1.6)]); return
+        if n == 'frog':  # (its round finger tips)
+            c = FUR[n]; p.st('M-6 -9 C-2 -10 2 -10 6 -9 C8 -4 9 -1 9 2 L-9 2 C-9 -1 -8 -4 -6 -9 Z', c, t=.92, tall=5, wide=6); [p.st(ov(x, 3.6, 3.9, 4), c, t=1.06 + .05 * (x == 0), tall=4, wide=4, fall=.3) for x in (-6.4, 6.4, 0)]; return
+        if n == 'pig': p.st('M-7.6 -8 C-3 -9.4 4 -9.4 7.6 -8 L8.2 2 L7.4 7.4 L1.4 7.6 L0 3 L-1.4 7.6 L-7.4 7.4 L-8.2 2 Z', FUR[n], t=1.02, tall=5, wide=6); paint(o, o.mask('M-8.2 2.4 L8.2 2.4 L7.4 7.4 L1.4 7.6 L0 3 L-1.4 7.6 L-7.4 7.4 Z') * o.a, (92, 62, 56), .62)
+        elif n == 'elephant': p.st('M-8 -9 C-3 -10 4 -10 8 -9 C9.4 -3 10.6 3 9.6 7.4 L-9.6 7.4 C-10.6 3 -9.4 -3 -8 -9 Z', FUR[n], t=1.03, tall=6, wide=7); [p.st(f'M{x - 2.4} 7 C{x - 2.2} 2.6 {x + 2.2} 2.6 {x + 2.4} 7 Z', PALE, t=1.04, tall=2, wide=2, fall=0, wob=0) for x in (-6, 0, 6)]
+        else: p.st(P_, FUR[n], t=1.03, tall=5, wide=6, cuts=[('M2.7 5.4 L2 1', 1.1, 2.), ('M-2.8 5.4 L-2.6 1', 1.1, 2.)])
+        wear(p, [(-2, -7, 6)])
     e = EYES[n][0][2]; part('eye_' + n, -12, -12, 24, 24)(lambda o, e=e: eyeball(o, 0, 0, e, e, 1.7))
 part('pupil', -8, -8, 16, 16)(lambda o: (paint(o, smooth(1.12, .9, np.hypot(o.gx, o.gy) / 6), (24, 19, 18)), paint(o, smooth(1.2, .6, np.hypot(o.gx + 2, o.gy + 2.4) / 1.7), (240, 232, 208), .9)))  # (12 across: draw it at half its eye's width)
 # ---------------- the chair: (0, 0) the middle of the seat's top. `chairBack` 66 x 68 over it, `chairSeat` 84 x 16; `chairPlain` the eleventh's back. `column` 44 wide, one course every 60, from the seat down
@@ -98,7 +149,7 @@ def moss(o, m, spots, seed):
 def cap(o, m):
     """one cap of moss on its head, thick, its edge hanging in tufts; it turns with it: that shows the rolling"""
     a = np.arctan2(o.gx, -o.gy); r = np.hypot(o.gx, o.gy); e = -13.6 - 3.4 * np.cos(a * 1.1) + 2.6 * np.abs(np.sin(o.gx * .62 + .6)) + o.noise(3.4, 765) * .9 + 4.2 * smooth(8, 22, np.abs(o.gx)); q = smooth(e + .5, e - .5, o.gy) * m; edge = smooth(e + 1.9, e + .9, o.gy) * m
-    shadow(o, q, 0, 1.6, 1.2, .5); paint(o, np.clip(edge - q, 0, 1), (34, 40, 20), .9); t = .92 + .2 * np.clip(o.noise(1.5, 767), -1, 1) + .1 * np.clip(o.noise(4, 768), -1, 1) - .34 * smooth(e - 5, e, o.gy); o.over(np.array((116, 132, 56.)) * t[..., None], q); tuft = sum(o.groove(f'M{x} {y} q{.8 * d} 1.6 {.2 * d} 3.4', 1., .1) for x, y, d in ((-13, -19, 1), (-7, -22, -1), (0, -23, 1), (7, -21, -1), (13, -18, 1), (-3, -19, -1), (4, -18.5, 1))); paint(o, np.clip(tuft, 0, 1) * q, (72, 88, 34), .7)
+    shadow(o, q, 0, 1.6, 1.2, .5); paint(o, np.clip(edge - q, 0, 1), (34, 40, 20), .9); t = .94 + .1 * np.clip(o.noise(1.9, 767), -1, 1) + .1 * np.clip(o.noise(4, 768), -1, 1) - .34 * smooth(e - 5, e, o.gy); o.over(np.array((116, 132, 56.)) * t[..., None], q); tuft = sum(o.groove(f'M{x} {y} q{.8 * d} 1.6 {.2 * d} 3.4', 1., .1) for x, y, d in ((-13, -19, 1), (-7, -22, -1), (0, -23, 1), (7, -21, -1), (13, -18, 1), (-3, -19, -1), (4, -18.5, 1))); paint(o, np.clip(tuft, 0, 1) * q, (72, 88, 34), .7)
 @part('ball', -28, -28, 56, 56)
 def _(o):
     m = o.mask(ov(0, 0, 26, 26), .3, [(23, 14, 3)]); carve(o, m, dome(o, m, 3, 7, 1.), BALL, 761, planes=.5, line=1.25, grain=1.1, edge=1.6, soft=.7, cuts=[(o.groove('M' + ' L'.join(f'{q * 37 + math.cos(a) * 16.4:.2f} {math.sin(a) * 16.4:.2f}' for a in np.linspace(q * 0 + (math.pi / 2 if q > 0 else -math.pi / 2), (math.pi * 1.5 if q > 0 else math.pi / 2), 24)), 1.5, .1), 2.) for q in (-1, 1)] + [(o.groove('M-4 24 L-1 17 L4 14', 1.2, .4), 2.6)], **{**WARM, 'light': (-.03, -.05, 1), 'lit': (1.08, 1.08, 1.05)}); cap(o, m)
@@ -121,4 +172,38 @@ part('babyMouth', -8, -6, 16, 12)(lambda o: (paint(o, o.mask(ov(0, 0, 3.4, 2.4))
 @part('babyLaughs', -10, -4, 20, 16)
 def _(o): m = o.mask('M-7.4 -.6 L7.4 -.6 C7 6.4 3.4 9.4 0 9.4 C-3.4 9.4 -7 6.4 -7.4 -.6 Z', .1); paint(o, m, LINE); paint(o, o.mask(ov(0, 7, 4, 2.6)) * m, (186, 96, 84)); paint(o, o.mask('M-3.4 -.3 L-.3 -.3 L-.3 2.7 L-3 2.7 Z M.3 -.3 L3.4 -.3 L3 2.7 L.3 2.7 Z'), (240, 230, 204))
 part('babySmile', -10, -4, 20, 12)(lambda o: paint(o, o.groove('M-6 -.4 Q0 5 6 -.4', 2.1, .05), LINE))
+@part('babySqueeze', -12, -12, 24, 24)  # (screwed shut; turned over for the other eye)
+def _(o): paint(o, o.groove('M7 -5 L-5 .4 L7 5', 2.6, .05), LINE)
+part('babyYawn', -10, -10, 20, 20)(lambda o: (paint(o, o.mask(ov(0, 0, 5.6, 7.4)), LINE), paint(o, o.mask(ov(0, 3.4, 3.6, 3.)), (170, 90, 78), .95)))
+# ================ THE BIG SQUARE SLEEPER, 80 across, its corners round (24): an old heavy fellow. (0, 0) its middle. `block` tumbles; `blockLight0` to `3` lie over it at 0, 22, 45 and 67 degrees of a quarter turn: the light stays where it is
+def sq(h, r, a=0.):
+    c, s_ = math.cos(a), math.sin(a); P = [(sx * (h - r) + math.cos(t) * r, sy * (h - r) + math.sin(t) * r) for q, (sx, sy) in enumerate(((1, 1), (-1, 1), (-1, -1), (1, -1))) for t in np.linspace(q * math.pi / 2, (q + 1) * math.pi / 2, 12)]; return 'M' + ' L'.join(f'{x * c - y * s_:.2f} {x * s_ + y * c:.2f}' for x, y in P) + ' Z'
+@part('block', -43, -43, 86, 86)
+def _(o):
+    m = o.mask(sq(40, 24), .5, [(37, 22, 5), (-26, 39, 4)]); key = [('M-24 -33 L24 -33', 1.7), ('M-24 33 L24 33', 1.7), ('M-33 -24 L-33 24', 1.7), ('M33 -24 L33 24', 1.7)]
+    carve(o, m, dome(o, m, 5, 10, 1.2), (116, 111, 99), 781, planes=.8, line=1.35, grain=1.3, edge=2., soft=.8, cuts=[(o.groove(d, w, .3), 2.4) for d, w in key] + [(o.groove('M39 -8 L30 -4 L32 6 L24 12', 1.8, .7), 4.), (o.groove('M-20 39 L-17 31 L-22 25', 1.6, .6), 3.6)], **{**WARM, 'light': (-.03, -.05, 1), 'lit': (1.08, 1.08, 1.05)})
+    e = -27 + 2.8 * np.abs(np.sin(o.gx * .42 + .4)) + o.noise(4, 783) * 1.1 - 6 * smooth(-4, 20, o.gx); q = smooth(e + .5, e - .5, o.gy) * m; edge = smooth(e + 1.9, e + .9, o.gy) * m; shadow(o, q, 0, 2, 1.6, .5); paint(o, np.clip(edge - q, 0, 1), (34, 40, 20), .9); t = .94 + .1 * np.clip(o.noise(1.9, 767), -1, 1) + .1 * np.clip(o.noise(5, 768), -1, 1) - .34 * smooth(e - 6, e, o.gy); o.over(np.array((116, 132, 56.)) * t[..., None], q)
+for i in range(4):
+    @part(f'blockLight{i}', -50, -50, 100, 100)
+    def _(o, i=i):
+        m = o.mask(sq(39.4, 24, i * math.pi / 8)); ins = nd.distance_transform_edt(m > .5) / S; gy, gx = np.gradient(cv2.GaussianBlur(np.minimum(ins, 9).astype(np.float32), (0, 0), 2. * S)); f = -(gx * .46 + gy * .8) * S; rim = smooth(10, 0, ins) * m; paint(o, smooth(.12, .8, f) * rim, (22, 20, 24), .66); paint(o, smooth(.12, .8, -f) * rim, (255, 246, 214), .4); paint(o, smooth(-6, 40, o.gy * .86 + o.gx * .4) * m, (22, 20, 24), .32)
+FACE2 = (146, 140, 125)
+@part('bigCheeks', -36, 2, 72, 24)
+def _(o): [bit(o, ov(24 * d, 13, 7.6, 5.8), (172, 134, 112)) for d in (-1, 1)]
+@part('bigLid', -15, -14, 30, 28)  # (17 to each side, 5 up)
+def _(o): bit(o, 'M-11 1 C-10 -11 10 -11 11 1 C7 8.4 -7 8.4 -11 1 Z', FACE2, 6, 8, t=1.04); paint(o, o.groove('M-11.4 .8 Q0 10.6 11.4 .8', 2.8, .08), LINE); paint(o, o.groove('M-7 -5 Q0 -8 7 -5', 1.2, .1), LINE, .5)
+part('bigEye', -18, -18, 36, 36)(lambda o: eyeball(o, 0, 0, 9.8, 9.8, 2.6))
+part('bigLaugh', -15, -14, 30, 28)(lambda o: paint(o, o.groove('M-10.4 4.4 Q0 -11.4 10.4 4.4', 3.4, .08), LINE))
+@part('bigHome', -15, -14, 30, 28)
+def _(o): bit(o, 'M-11 .6 C-10 -10.4 10 -10.4 11 .6 C7 6.6 -7 6.6 -11 .6 Z', FACE2, 6, 8, t=1.08); paint(o, o.groove('M-11 1.6 Q0 9 11 1.6', 2.8, .08), LINE); [paint(o, o.groove(d, 1.6, 0), LINE) for d in ('M10 2.6 L14 .6', 'M9 4.6 L12.6 4.4')]
+part('bigSqueeze', -15, -14, 30, 28)(lambda o: paint(o, o.groove('M9.4 -7 L-7 .4 L9.4 7', 3.4, .08), LINE))
+@part('bigBrow', -17, -8, 34, 16)
+def _(o): bit(o, 'M-13 3.6 C-12 -3.6 -4 -5.4 4 -5 C10 -4.8 14 -2 13.4 1.6 C8 3 2 2 -4 3 C-8 4 -11 5 -13 3.6 Z', FACE2, 4.6, 5, t=1.1)
+@part('bigNose', -10, -8, 20, 18)
+def _(o): bit(o, 'M-3 -6 C-1 -7.4 1 -7.4 3 -6 C4 -2 7.4 1 7.4 4 C6 7 -6 7 -7.4 4 C-7.4 1 -4 -2 -3 -6 Z', FACE2, 6, 7, t=1.06)
+part('bigMouth', -11, -6, 22, 12)(lambda o: (paint(o, o.mask(ov(0, 0, 6.6, 2.8)), LINE), paint(o, o.mask(ov(0, 1.2, 4.4, 1.1)), (134, 74, 66), .9)))
+@part('bigLaughs', -14, -5, 28, 22)
+def _(o): m = o.mask('M-10.4 -.8 L10.4 -.8 C10 8.6 5 13 0 13 C-5 13 -10 8.6 -10.4 -.8 Z', .1); paint(o, m, LINE); paint(o, o.mask(ov(0, 10, 5.6, 3.6)) * m, (186, 96, 84)); paint(o, o.mask('M-7 -.8 L-2 -.8 L-2.4 3.2 L-6.4 3 Z') * m, (236, 224, 196))
+part('bigSmile', -13, -5, 26, 14)(lambda o: paint(o, o.groove('M-9 -1 Q0 6.6 9 -1', 2.7, .08), LINE))
+part('bigYawn', -13, -12, 26, 26)(lambda o: (paint(o, o.mask(ov(0, 1, 8.4, 9.6)), LINE), paint(o, o.mask(ov(0, 5.6, 5.4, 4)), (170, 90, 78), .95), paint(o, o.mask('M-3.4 -8 L1.6 -8.4 L1.2 -4.8 L-2.8 -4.8 Z'), (236, 224, 196))))
 if __name__ == '__main__': F.run()
