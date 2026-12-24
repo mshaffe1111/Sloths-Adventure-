@@ -18,7 +18,7 @@ The level is `src/game/direct/level72.ts`, its tests `src/game/directLevel72.tes
 ### What the look taught
 - A bank open on both sides must be about 200 px wide or more: narrower, its two broken edges cross and nothing is painted, though he still bumps into it.
 - A bank right under another's corner gets no painted edge; let it stand out a hand (16 px).
-- A brown vine laid at the wall's very corner is drawn on the wall; anywhere else it has a pale flat pillar behind it.
+- A brown vine stands clear in front of the wall's corner (vineTop.ts CLIMB_CLEAR, 26 px; handMade.test.ts asks it) and is drawn over the lip and down (look/garden-vine.jpg); anywhere else it has a pale flat pillar behind it.
 - Where the first stone of a storey stands, a wall must be beside it.
 
 ## The game
