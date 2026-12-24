@@ -12,7 +12,7 @@ import { MATERIALS } from '../pictures/materials.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { Collectible, Platform, PlayerState } from '../types.ts';
-import { BAY, colAt, dugBlocks, dugCols, dugOver, fallen, FALLS, firstShaft, leftOf, rockAt, rowAt, SILL, thinAt, thinOf, topOf, without, type Dug, type DugHall } from '../dugHall.ts';
+import { BAY, DUG_MOMENTS, colAt, dugBlocks, dugCols, dugOver, fallen, FALLS, firstShaft, leftOf, rockAt, rowAt, SILL, thinAt, thinOf, topOf, without, type Dug, type DugHall } from '../dugHall.ts';
 import { drawCrust } from './crustArt.ts';
 import { dugFinds, findAt, FIND_UP, type Find } from '../dugFinds.ts';
 
@@ -26,8 +26,6 @@ const REST = 2400;
 const HELD = 1e-4;
 /** he is drawn this big in the stage (px), as the picture draws him: a square of it */
 const HIM = 96;
-/** the moments a line may wait on: it is about to fall, it has, a bay went under him, the road had to be opened (never, says the check) */
-export const DUG_MOMENTS = { breath: 'dug:breath', fell: 'dug:fell', bay: 'dug:bay', opened: 'dug:opened' } as const;
 
 export class DugHallPiece implements StagePiece {
   readonly kind = 'dugHall';

@@ -115,6 +115,8 @@ export interface FaceLaid {
   gate?: { h: number; rest: number };
   /** drawn as the great hand (FaceRow.hand) */
   hand?: true;
+  /** how soon its asking stone bends away under him (s) */
+  bends?: number;
   /** its mercy (FaceRow.soon) */
   soon?: { after: number; up: number };
   /** the light ahead of it (FaceRow.shines) */
@@ -160,6 +162,8 @@ export function drowse(r: FaceRun, first: FaceRun): void {
 }
 
 /** what a step made happen, for the sounds and the play log */
+/** the moment the stone face `i` moves has come to the top and rests (the level's faces in order, from 0) */
+export const faceTop = (i: number) => `face:${i}:top`;
 export type FaceEvent = 'heard' | 'blink' | 'move' | 'top' | 'back' | 'shut' | 'peek' | null;
 
 /**
@@ -286,7 +290,7 @@ export function layFace<P>(f: FaceRow, put: (p: { x: number; y: number; width: n
   }
   const dir = a.x > f.x ? 1 : -1, y = Math.max(f.floor, a.floor) + FACE.groove;
   return {
-    ask, stone: stone(a.x, a.floor, a.w ?? FACE.w), baseY: a.floor, rise: f.rise, ...(f.speed ? { speed: f.speed } : {}), ...(f.shines ? { shines: { ...f.shines } } : {}), ...(f.soon ? { soon: { ...f.soon } } : {}), ...(f.hand ? { hand: true as const } : {}), ...(after !== undefined ? { after } : {}),
+    ask, stone: stone(a.x, a.floor, a.w ?? FACE.w), baseY: a.floor, rise: f.rise, ...(f.speed ? { speed: f.speed } : {}), ...(f.shines ? { shines: { ...f.shines } } : {}), ...(f.soon ? { soon: { ...f.soon } } : {}), ...(f.bends === undefined ? {} : { bends: f.bends }), ...(f.hand ? { hand: true as const } : {}), ...(after !== undefined ? { after } : {}),
     groove: f.groove ? f.groove.map((q) => ({ ...q })) : [{ x: f.x + (dir * w) / 2, y }, { x: a.x - (dir * (a.w ?? FACE.w)) / 2, y }],
   };
 }

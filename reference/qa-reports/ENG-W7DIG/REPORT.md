@@ -58,6 +58,13 @@ with every cracked floor gone.
   `great-hand.png`, `great-hand-upright.jpg`, `great-hand-sideways.jpg` (a hand in the page plays it).
 - On the page by finger: the four-row dig, the first dig of the three-dig road and dig 2, both ways up. Nobody has played the three-dig road through by finger.
 
+### The whole of 7-6 by a finger
+`python3 tools/testlink/build.py --toy palm`, then `node tools/testlink/level76play.mjs <out dir> [normal|easy] [ordinary|sure|child] [seed] [film]`. The practice hand of DIRECT-58 looks at the running page and one finger does
+it with real touches. Played start to door both ways up, Normal, the ordinary hand, seed 1: 139 s and 140 s, no page errors (`level76-finger-upright.jpg`, `level76-finger-sideways.jpg`).
+**He lost three hearts, all on beat 4's tiles over the drop; the same hand without a screen lost none.** The finger's hop comes one step (1/30 s) later than the screenless one's, and there that is enough to miss. Only one seed and Normal played so.
+**The print lights before the finger moves** (the lead's wish). It did NOT until 7:05 PM: it filled over the whole breath of 2 s, and the finger bends away after 0.5 s, a quarter lit. Now it is full 0.2 s before; a test holds it. `print-before-finger.jpg`.
+**Three moments a line may wait on:** `dug:fell` (the first hall he digs has fallen), `dig:held` (he held a stone up and let go of it; it comes as he steps out of the picture, never in it), `face:<n>:top` (a face's stone is up; the level's faces from 0).
+
 ## What DIRECT-52 met by touch, and what was done
 | Met | Now |
 |---|---|
