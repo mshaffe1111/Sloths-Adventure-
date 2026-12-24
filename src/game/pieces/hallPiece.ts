@@ -46,6 +46,8 @@ export class HallPiece implements StagePiece {
   /** the floor he is on, and the hands that lift him back up to the three */
   readonly palms = new Palms();
   private stood = false;
+  /** he stands in the open way out: for so long (s) */
+  private inDoor = 0;
   /** sideways the view draws back to the whole hall as he comes to it, and once before each choice: this long still (s) */
   private back = 0;
   private calm = 0;
@@ -148,8 +150,10 @@ export class HallPiece implements StagePiece {
   private through(dt: number, r: HallLaid, s: HallRun, x: number, stands: boolean, host: PieceHost) {
     const W = wide(r), p = host.player, last = this.now === this.rows.length - 1 && !this.brow;
     if (!this.way) {
+      // (who stands still in an open door goes through as well: READ-2 stood there in three halls)
+      this.inDoor = stands && !s.ride && s.g === r.out[1] && Math.abs(p.vx) < 20 && (r.out[0] < 0 ? x < 26 : x > W - 26) && this.opens(r, s, x) ? this.inDoor + dt : 0;
       if (s.ride || !stands) return;
-      if (!last && s.g === r.out[1] && (r.out[0] < 0 ? x < -8 : x > W + 8) && this.opens(r, s, x)) this.way = { kind: 'door', t: 0, through: false };
+      if (!last && s.g === r.out[1] && ((r.out[0] < 0 ? x < -8 : x > W + 8) || this.inDoor > 0.3) && this.opens(r, s, x)) this.way = { kind: 'door', t: 0, through: false };
       else if (r.stair && s.g === r.floors - 1 && r.stair * (x - W / 2) > W / 2 + 14 && s.pieces.some((q) => q.g === 0)) this.way = { kind: 'stair', t: 0, through: false };
       if (this.way) { this.log.push({ t: host.t, hall: this.now, what: this.way.kind }); sound.playStep(); }
       return;

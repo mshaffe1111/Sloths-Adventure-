@@ -47,8 +47,8 @@ function piece(c: Ctx, r: HallLaid, s: HallRun, q: Piece) {
   // (it stirs: one finger lifts, whatever it would do)
   const up = q.up.map((u, k) => Math.max(stands ? 0 : u, k === 1 ? q.stir : 0));
   for (let k = 0; k < 4; k++) if (up[k] > (stands ? 0.02 : 0.5)) box(c, PW - 80 + k * 19, -30 * up[k] + 4, 16, 34 * up[k] + 12, 8, LIGHT, INK);
-  // (while it goes a finger stands up at each of its ends: nobody falls off, and he sees what stops him)
-  if (s.ride?.q === q) { const e = Math.min(1, s.ride.t * 5); for (const fx of [5, PW - 21]) box(c, fx, -40 * e + 6, 16, 40 * e + 10, 8, LIGHT, INK); }
+  // (while it goes two long fingers stand up at each of its ends and bend in over them: it holds them, nobody falls off, and he sees what stops him, on foot and in a hop: "a wall of glass", READ-2)
+  if (s.ride?.q === q) { const e = Math.min(1, s.ride.t * 4), v = e * e * (3 - 2 * e); for (const d of [-1, 1]) for (const k of [0, 1]) { const x0 = d < 0 ? 15 + k * 9 : PW - 15 - k * 9, p = [[x0, 10], [x0 + d * (7 - k * 2) * v, -52 * v], [x0 - d * (3 + k * 5) * v, -(104 - k * 14) * v], [x0 - d * (17 + k * 4) * v, -(122 - k * 14) * v]] as const; line(c, p, 14, INK); line(c, p, 10, k ? LIGHT : '#7f8999'); } }
   box(c, 1, 0, PW - 2, TH, 15, STONE[q.c % 3], INK);
   if (q.id % 3 === 0) for (let k = 0; k < 3; k++) line(c, [[18 + k * 15, 14], [18 + k * 15, 37]], 3, INK);
   else if (q.id % 3 === 1) { dot(c, PW / 2 - 20, 23, 15, 12, 'rgba(28,32,40,.28)'); line(c, [[PW / 2 - 34, 23], [PW / 2 - 6, 23]], 3, INK); }
@@ -106,6 +106,13 @@ export function drawHall(c: Ctx, r: HallLaid, s: HallRun, here = 4) {
     hand(c, d < 0 ? left(k) - 2 : left(k) + PW + 2, f * FH + 22, -d, comes ? 0.45 : 0.4 + 0.1 * Math.sin(s.t * 3 + f), comes ? comes.grab[d < 0 ? 0 : 1] : 0);
   }
   for (const q of s.pieces) piece(c, r, s, q);
+  // (a hand that waits in the wall behind a piece that lies before it: its fingertips lie over that piece's end, so that he can count on it: READ-2)
+  for (const h of r.hands ?? []) {
+    const d = h[0] === 'L' ? -1 : 1, f = Number(h[1]), k = d < 0 ? 0 : r.cols.length - 1, q = s.pieces.find((o) => o.c === k && o.g === f);
+    if (!q || s.ride?.ps.includes(q) || holds(r, s, q, d)) continue;
+    const u = 1.5 * Math.sin(s.t * 3 + f);
+    for (let i = 0; i < 3; i++) box(c, (d < 0 ? left(k) - 7 : left(k) + PW - 15) + d * u, f * FH + 5 + i * 11, 22, 10, 5, LIGHT, INK);
+  }
 }
 const OVER = 200;
 

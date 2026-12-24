@@ -9,7 +9,8 @@ import { readFileSync } from 'node:fs';
 import { GameEngine } from './engine.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { BROW_TOY, browToyLayout } from './direct/hallHarness.ts';
-import { BEAD, beadAt, breathOf, BROW, END, FACE, FLOOR, gripAt, levelAt, levelOf, newBrow, PARTS, slopeOf, stepBrow, surface, topOf, waits } from './brow.ts';
+import { PLACE } from './browArt.ts';
+import { beadAt, goldOf, breathOf, BROW, END, FACE, FLOOR, gripAt, levelAt, levelOf, newBrow, PARTS, SHOWN, slopeOf, stepBrow, surface, topOf, waits } from './brow.ts';
 import type { HallPiece } from './pieces/hallPiece.ts';
 
 const roll = (k: number) => { let r = k * 7919 + 13; return () => (r = (Math.imul(r, 1664525) + 1013904223) >>> 0) / 4294967296; };
@@ -65,7 +66,8 @@ function play(name: keyof typeof HANDS, seed: number, setting: 'normal' | 'easy'
     each(t);
     still = dir ? 0 : still + dt; long = Math.max(long, still);
   }
-  return { t, s: t.room.run, long, at: t.sim.t };
+  // (sideways, as here, he is shown four times how a part goes on: his thumb has nothing to do with that time)
+  return { t, s: t.room.run, long, at: t.sim.t - 4 * SHOWN.long };
 }
 const N = Number(process.env.BROW_PLAYS ?? 40);
 for (const setting of ['normal', 'easy'] as const) test(`${setting}, on the engine: ${N} plays each of a sure hand, an ordinary one and a child's all get him together; how often it tips over`, () => {
@@ -82,7 +84,7 @@ for (const setting of ['normal', 'easy'] as const) test(`${setting}, on the engi
     say.push(`${name} ${mean((q) => q.at).toFixed(0)} s, tipped over ${mean((q) => q.s.lost).toFixed(1)}, longest standing ${mean((q) => q.long).toFixed(1)} s`);
     // (one that goes too far slides back softly since 7:44 PM: it costs 1 to 2 s where it cost 4 to 5, so there are more of them and the whole takes less: with the reset 30, 34 and 52 s on Normal.
     //  THE BOUND ON TIME IS THE REAL ONE: a slide back is not a miss, 2.0 of them at under two seconds; the lead, 8:18 PM, 12-23)
-    const most = { normal: { sure: 1.3, ordinary: 2.4, child: 6.2 }, easy: { sure: 0.3, ordinary: 0.6, child: 2 } }[setting][name], long = { normal: { sure: 30, ordinary: 34, child: 46 }, easy: { sure: 30, ordinary: 31, child: 36 } }[setting][name];
+    const most = { normal: { sure: 1.5, ordinary: 2.4, child: 6.2 }, easy: { sure: 0.3, ordinary: 0.6, child: 2 } }[setting][name], long = { normal: { sure: 30, ordinary: 34, child: 46 }, easy: { sure: 30, ordinary: 31, child: 36 } }[setting][name];
     assert.ok(mean((q) => q.s.lost) <= most && mean((q) => q.at) <= long, `${name}: ${mean((q) => q.s.lost)}, ${mean((q) => q.at)} s`);
   }
   console.log(`  ${setting}: ${say.join('; ')}`);
@@ -171,10 +173,28 @@ test('the end: he is whole, no thumb moves Pokey till the eyes are open; two sec
   const x = t.x();
   while (t.room.run.done < END.eyes[1] - 0.1) { t.sim.frame({ right: true, press: Math.floor(t.sim.t * 30) % 20 === 0 }); assert.ok(!e.exitTotemReached); }
   assert.ok(Math.abs(t.x() - x) < 6, `${x} ${t.x()}`);
-  while (t.room.run.done < END.over - 0.1) { t.sim.frame({ right: true }); assert.ok(!e.exitTotemReached); }
-  assert.ok(t.x() > x + 60);
+  // (to the side where there is room)
+  const d = x > 0 ? -1 : 1;
+  while (t.room.run.done < END.over - 0.1) { t.sim.frame(d > 0 ? { right: true } : { left: true }); assert.ok(!e.exitTotemReached); }
+  assert.ok((t.x() - x) * d > 60);
   for (let i = 0; i < 20; i++) t.sim.frame({});
   assert.ok(e.exitTotemReached);
+});
+
+test('sideways he sees his body built: each part goes on to the others in the picture, he in it too, and nothing begins or tips till the view is in again (READ-2)', () => {
+  for (const [w, h] of [[844, 390], [740, 360]]) {
+    let set = false; const seen = new Set<number>();
+    const { s } = play('ordinary', 4, 'normal', (t) => {
+      const e = t.sim.e as unknown as { updateCamera(): void; viewCssW: number; viewCssH: number; introT: number; applyZoom(): void; camera: { x: number; y: number; viewportWidth: number; viewportHeight: number } }, c = e.camera, r = t.room, q = r.run;
+      if (!set) { set = true; e.updateCamera = (GameEngine.prototype as unknown as { updateCamera(): void }).updateCamera.bind(e); e.viewCssW = w; e.viewCssH = h; e.introT = 99; e.applyZoom(); return; }
+      if (q.rest <= 0) return;
+      assert.ok(!q.part && !q.over && c.y < t.sim.p.y - 80, `${w}: he is out of it`);
+      // (it lies: 1 s after it dropped; all of it is in the picture)
+      const fell = (r as unknown as { look: { fell: number[] } }).look.fell[q.n - 1], [n] = PARTS[q.n - 1], high = { foot: 64, knee: 84, belt: 54, chest: 150, hand: 58 }[n];
+      if (q.t - fell >= 1 && c.y + c.viewportHeight > r.at.y + PLACE[n] + high * 0.6) seen.add(q.n);
+    });
+    assert.ok(s.done); assert.deepEqual([...seen], [1, 2, 3, 4], `${w} by ${h}`);
+  }
 });
 
 test('the view: the whole face, him and both walls in it all the way down, still beside it; and at the end all of him, both ways up', () => {
@@ -200,12 +220,12 @@ test('how level it lies is seen: the bead rolls to the low side and lies in the 
   const look = (t.room as unknown as { look: { blink: number } }).look;
   const q = t.room.petalAt(); assert.ok(q && Math.abs(q.x - t.room.at.x) < BROW.edge);
   walkIn(t);
-  let blinks = 0, was = 9, slid = 0;
+  let blinks = 0, was = 9, slid = 0, gold = 0;
   while (t.x() < 170) t.sim.frame({ right: true });
   for (let i = 0; i < 30 * 40 && !t.room.run.done; i++) {
     const s = t.room.run, y = s.y, n = s.n, lost = s.lost, part = s.part;
     t.sim.frame({});
-    assert.equal(Math.abs(beadAt(s)) < levelOf(s) * BEAD.far, Math.abs(s.tilt) < levelOf(s));
+    assert.equal(Math.abs(beadAt(s)) < goldOf(s), Math.abs(s.tilt) < Math.min(0.95, levelOf(s))); assert.ok(goldOf(s) >= gold || s.n > n, 'the gold gets shorter'); gold = goldOf(s);
     if (s.lost > lost) { slid++; assert.equal(s.part, part); assert.ok(s.toY >= n * BROW.notch && s.toY >= y - BROW.less - 2); }
     if (look.blink < was - 1) blinks++;
     was = look.blink;

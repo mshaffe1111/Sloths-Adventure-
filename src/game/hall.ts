@@ -3,7 +3,7 @@
  *   air under it     down a floor. There it feels for a hand beside it, the wall's or another piece's. A hand: it stays, and is floor. None: it closes on air, twice, and carries everybody
  *                    back up; nothing is lost
  *   floor under it   it stands up on its fingers, a floor, with everybody on it, lies down there and pulls them in
- * ONE RULE, ALWAYS (the lead, 7:26 PM, after a first cold play): he stands on it, one breath, it goes; never a jump. A piece he walks on to goes as soon as all four are on; one he is set
+ * ONE RULE, ALWAYS (the lead, 7:26 PM, after a first cold play): he stands on it, one breath, it goes; never a jump, and never while he only walks over it (READ-2). A piece he walks on to goes as soon as he stands and all four are on; one he is set
  * down on, or that has just carried them, once he has stood still on it for a breath, its fingers lifting one after another. A hop ("again!") only spares him the breath. The rule and the numbers are DIRECT-54's plan (qa-reports/DIRECT-79) and SCOUT-W7's gray page
  * (design/v2/w7-halls-page, b87c687f1), held against that page for every place halls 3, 6 and 8 can be in: hall.test.ts. Pure: no canvas, no engine, no stage. pieces/hallPiece.ts runs it.
  * All x and y are the hall's own: x 0 at its left wall, floor f at y f * HALL.floor.
@@ -235,7 +235,7 @@ export function stepHall(r: HallRow, s: HallRun, dt: number, i: HallIn): HallEve
       q.legs[k] += ((stands && (k < f || busy) ? 1 : 0) - q.legs[k]) * Math.min(1, dt * (stands ? 9 : 4.5));
     }
     // (one that can't go waits till he stands, or it would hold him up as he walks over it)
-    if (!s.ride && n === 4 && !s.three.some((z) => z.round) && i.stands && (still || (!set && w !== 'stuck'))) {
+    if (!s.ride && n === 4 && !s.three.some((z) => z.round) && i.stands && !i.moves && (still || (!set && w !== 'stuck'))) {
       q.t += dt;
       if (q.t > q.need) {
         const k = would(r, s.pieces, q);
@@ -244,7 +244,7 @@ export function stepHall(r: HallRow, s: HallRun, dt: number, i: HallIn): HallEve
         for (const p of k.ps) p.hold = null;
         out.push(k.kind === 'stuck' ? 'stuck' : k.kind === 'up' ? 'legs' : 'goes');
       }
-    } else if (n < 4 || set) q.t = 0;
+    } else if (n < 4 || set || i.moves) q.t = 0;
   }
   return out;
 }
@@ -279,10 +279,16 @@ function guard(r: HallRow, s: HallRun, dt: number, i: HallIn, out: HallEvent[]) 
 export const GUARD = { near: 130, stare: 1.5, late: 0.35, moss: 0.45, lifts: 0.9, go: 1.15 } as const;
 /** how high a sentry's hop has him now (px) */
 export const hopOf = (q: Sentry): number => (q.hop > 0 && q.hop < HALL.copy.long ? 4 * HALL.copy.high * (q.hop / HALL.copy.long) * (1 - q.hop / HALL.copy.long) : 0);
-/** how many of the four are at the way out */
-export const atTheDoor = (r: HallRow, s: HallRun, x: number): number => { const near = (v: number) => (r.out[0] < 0 ? v < 260 : v > wide(r) - 260); return [x, ...(s.met < Infinity ? [] : s.three.map((q) => q.x))].filter(near).length; };
-/** THE DOTS over a way out: how many of the four are there for it. It opens to all four. (Hall 1's and its like want them at the door; the others on its floor.) `f`: the floor he is on */
-export const dotsOf = (r: HallRow, s: HallRun, x: number, f: number): number => (r.four ? atTheDoor(r, s, x) : s.ride ? 0 : (s.g === r.out[1] ? 3 : 0) + (f === r.out[1] ? 1 : 0));
+/** how many of the four are at the way out: he with his nose at the bars, the three near it (his light came on under the first flower: "four flowers open the gate", READ-2) */
+export const atTheDoor = (r: HallRow, s: HallRun, x: number): number => { const near = (v: number, by: number) => (r.out[0] < 0 ? v < by : v > wide(r) - by); return (near(x, 64) ? 1 : 0) + (s.met < Infinity ? 0 : s.three.filter((q) => near(q.x, 260)).length); };
+/** THE DOTS over a way out: how many of the four can WALK to it from where they are. It opens to all four: nobody is left behind (the lead, 8:47 PM: over the holes by himself he cheered while
+ *  his friends stood on the far side). Hall 1's and its like want them at the door itself. `f`: the floor he is on */
+export function dotsOf(r: HallRow, s: HallRun, x: number, f: number): number {
+  if (r.four) return atTheDoor(r, s, x);
+  if (s.ride) return 0;
+  const walks = (v: number, g: number) => { if (g !== r.out[1]) return false; const [a, b] = walkRun(r, s.pieces, g, v); return r.out[0] < 0 ? a === 0 : b === r.cols.length; };
+  return (walks(x, f) ? 1 : 0) + s.three.filter((q) => walks(q.x, s.g)).length;
+}
 /** those with no room behind him on the piece he stands on go round to his other side */
 function goRound(r: HallRow, s: HallRun, dt: number, i: HallIn) {
   const pk = !i.moves && i.stands && !s.ride && !i.alone ? hisPiece(r, s, i.x) : null;

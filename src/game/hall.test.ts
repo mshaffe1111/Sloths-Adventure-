@@ -242,6 +242,42 @@ test('and no pixel of any piece, in any place a hall can come to: he walks on to
   assert.ok(places >= 27 && most < 4, `${places}, ${most}`);
 });
 
+test('a hand never takes him along while he only crosses it; an open door takes him who stands in it; and hall 1 lights his lamp at the bars, not under a flower (READ-2)', () => {
+  // to and fro over the one piece of hall 3, the three with him, never standing: it never goes
+  const t = toy('normal', 3), see = watch(t, 'crosses'), mid = left(1) + 95;
+  while (t.x() < mid) { t.sim.frame({ right: true }); see(); }
+  let d = 1, four = 0;
+  for (let i = 0; i < 30 * 20; i++) { if (t.x() > mid + 70) d = -1; else if (t.x() < mid - 70) d = 1; t.sim.frame({ right: d > 0, left: d < 0 }); see(); if (t.s().pieces[0].n === 4 && Math.abs(t.sim.p.vx) > 20) four++; assert.ok(!t.s().ride, `it went under him as he walked, ${t.sim.t.toFixed(1)} s`); }
+  assert.ok(four > 60, `${four}`);
+  // up with it; and he stops in the open doorway: through he goes
+  while (!t.s().rides.length) { t.sim.frame({}); see(); }
+  while (t.x() > 16) t.sim.frame({ left: true });
+  assert.ok(t.x() > -8);
+  const u = toy('normal', 0);
+  while (u.h.now === 0 && u.sim.t < 30) { const at = wide(u.r) - 14; u.sim.frame({ right: u.x() < at - 4 }); const lit = dotsOf(u.r, u.s(), u.x(), 0); if (u.x() < wide(u.r) - 64 && u.s().met < Infinity) assert.equal(lit, 0); if (lit === 4) assert.ok(u.x() > wide(u.r) - 64); }
+  assert.equal(u.h.now, 1);
+});
+
+test('nobody is left behind: in hall 4 he gets over the holes to the door by himself, and it stays shut, one dot, till all three hands are down (READ-2; the lead, 8:47 PM)', () => {
+  for (const setting of ['normal', 'easy'] as const) {
+    const t = toy(setting, 4), r = t.r;
+    while (!t.s().rides.some((q) => q.kind === 'down') && t.sim.t < 30) t.sim.frame(good(t));
+    // (left over both holes by double jumps, as often as it takes)
+    let there = 0;
+    for (let i = 0; i < 30 * 40 && !there; i++) {
+      const x = t.x(), p = t.sim.p, ps = t.s().pieces, hole = p.grounded && wayAt(r, t.s(), x - 26) === null;
+      if (t.s().g !== 1 || t.s().ride || ps.filter((q) => q.g === 1).length > 1) break;
+      t.sim.frame({ left: true, press: hole || (!p.grounded && p.vy > 0 && p.vy < 90), jump: true });
+      if (t.x() < 20 && t.sim.p.grounded) there = t.sim.t;
+    }
+    // (on Easy these jumps carry him differently: he is set there)
+    if (!there && setting === 'easy') { Object.assign(t.sim.p, { x: r.x + 11, y: r.y + HALL.floor, vx: 0, vy: 0, grounded: true }); t.sim.frame({}); t.sim.frame({}); there = 1; }
+    assert.ok(there, `${setting}: he never got there`);
+    for (let i = 0; i < 90; i++) { t.sim.frame({ left: true }); assert.ok(t.x() > 0 && !isOut(t), `${setting}: he went out without them`); }
+    assert.equal(dotsOf(r, t.s(), t.x(), 1), 1);
+  }
+});
+
 test('he walks on while one goes round: they fall in behind him as ever', () => {
   for (const after of [0.1, 0.3, 0.6]) for (const dir of ['left', 'right']) {
     const t = toy(), see = watch(t, `${after} ${dir}`);

@@ -13,6 +13,8 @@ export const BROW = {
   tips: 240, kind: 0.6, easy: 1.4,
   /** level is this wide, part by part (px to each side of the right spot); Easy so much wider */
   wide: [40, 38, 36, 34, 32], easyWide: 1.5,
+  /** and so much wider after each time it went too far here: it must never get harder for who struggles (READ-2) */
+  wider: 0.2,
   /** NOBODY STANDS WHERE NOTHING COMES (the lead, 6:11 PM): neither level nor over for this long (s), and the three take a step toward the high side, so far (px), one every so often (s), till
    *  it lies level or he moves so far (px). One who has not moved at all since the hand showed: it goes over, and the hand comes again */
   still: 3, step: 48, each: 0.7, moves: 24,
@@ -46,15 +48,17 @@ export interface BrowRun {
   to: number; toY: number;
   /** how often it has slid since his thumb last moved him: from the second on the three help at once, or it would slide and tip for ever (DIRECT-54, 8:04 PM) */
   slid: number;
+  /** nothing begins and nothing tips for so long: he is shown how the last part goes on (s) */
+  rest: number;
   log: Array<[number, number]>;
 }
-export const newBrow = (easy: boolean, x = 0): BrowRun => ({ t: 0, easy, three: [1, 2, 3].map((k) => ({ x: x - k * BROW.gap, goes: false })), tilt: 0, y: 0, n: 0, part: null, over: 0, lost: 0, here: 0, back: 0, done: 0, still: 0, helps: false, help: 0, stepT: 0, moved: false, stood: 0, to: 0, toY: 0, slid: 0, log: [[0, x]] });
+export const newBrow = (easy: boolean, x = 0): BrowRun => ({ t: 0, easy, three: [1, 2, 3].map((k) => ({ x: x - k * BROW.gap, goes: false })), tilt: 0, y: 0, n: 0, part: null, over: 0, lost: 0, here: 0, back: 0, done: 0, still: 0, helps: false, help: 0, stepT: 0, moved: false, stood: 0, to: 0, toY: 0, slid: 0, rest: 0, log: [[0, x]] });
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 /** where it lifts: at the very end first, and as the face sinks it slides on toward its place under the middle */
 export const gripAt = (s: BrowRun): number => BROW.at - BROW.creep * clamp((s.y - s.n * BROW.notch) / BROW.notch, 0, 1);
 export const tipsOf = (s: BrowRun): number => BROW.tips * (1 + BROW.kind * Math.min(4, s.here + (s.easy && s.here ? 1 : 0))) * (s.easy ? BROW.easy : 1);
 export const breathOf = (s: BrowRun): number => (s.easy ? BROW.breathEasy : BROW.breath);
-export const levelOf = (s: BrowRun): number => (BROW.wide[Math.min(4, s.n)] * (s.easy ? BROW.easyWide : 1) * 4) / tipsOf(s);
+export const levelOf = (s: BrowRun): number => (BROW.wide[Math.min(4, s.n)] * (1 + BROW.wider * Math.min(4, s.here)) * (s.easy ? BROW.easyWide : 1) * 4) / tipsOf(s);
 /** where he must stand so that it lies level, the three being on that side of him (-1 left, 1 right) */
 export const levelAt = (n: number, side: number, at: number = BROW.at): number => (PARTS[n][1] * PARTS[n][2] * at) / 4 - side * 48;
 /** the sum of who stands where, and what lifts under the end */
@@ -87,6 +91,7 @@ export function stepBrow(s: BrowRun, dt: number, x: number, air: boolean, walks:
   const seen = s.log[0][1], d = seen < 0 ? 1 : -1;
   s.three.forEach((q, i) => { walk(q, clamp(seen + d * BROW.gap * (i + 1) + s.help, -BROW.edge - 8, BROW.edge + 8), 3); q.x = clamp(q.x + slope * dt, -BROW.edge - 8, BROW.edge + 8); });
   if (s.back > 0) return out;
+  if (s.rest > 0) { s.rest -= dt; s.tilt *= Math.exp(-dt * 4); return out; }
   if (!s.part) { s.part = { t: 0 }; out.push('tips'); }
   if (!s.part.t) { s.moved = false; s.still = 0; s.helps = false; s.help = 0; }
   const b = breathOf(s), was = s.part.t;
@@ -116,10 +121,13 @@ export function stepBrow(s: BrowRun, dt: number, x: number, air: boolean, walks:
 /** HOW LEVEL IT LIES, SEEN (the lead, 7:44 PM: the rule of this room is a SMALL lean, and nothing said so): in a groove on his forehead a bead rolls to the low side; in the middle the groove is gold, as
  *  wide as level is. This far from the middle to its end (px). He stands still for so long and it is not level: the gold part blinks once, so long. After a wrong one an eye opens a little and looks up at it (s) */
 export const BEAD = { far: 74, still: 2, blinks: 1, eye: 2.2 } as const;
-export const beadAt = (s: BrowRun): number => Math.max(-1, Math.min(1, s.tilt)) * BEAD.far;
+/** half the gold (px from the middle): as he sees it, never shorter than it was, and longer after each time too far here. (Drawn in the tilt's own measure it shrank with every kindness: READ-2) */
+export const goldOf = (s: BrowRun): number => BEAD.far * Math.min(0.8, (s.easy ? 0.6 : 0.5) + 0.08 * Math.min(4, s.here));
+/** the bead (px from the middle): in the gold exactly while it is level, at the end of the groove where it goes over */
+export const beadAt = (s: BrowRun): number => { const l = Math.min(0.95, levelOf(s)), t = Math.min(1, Math.abs(s.tilt)), g = goldOf(s); return Math.sign(s.tilt) * (t < l ? (t / l) * g : g + ((t - l) / (1 - l)) * (BEAD.far - g)); };
 // ───────────────────────────── in the world ─────────────────────────────
-/** the face, how far it sinks a part (px), the hall round it, and how deep it lies in the end: his whole body under it */
-export const FACE = { w: 460, h: 236, step: 210, hall: 660 } as const;
+/** the face, how far it sinks a part (px: 210 on the gray page; half of it, so that his body is built near enough to be in the picture sideways: READ-2), the hall round it, and how deep it lies in the end: his whole body under it */
+export const FACE = { w: 460, h: 236, step: 104, hall: 660 } as const;
 export const BODY = [['foot', 64], ['knee', 84], ['belt', 54], ['chest', 150]] as const;
 export const FLOOR = PARTS.length * FACE.step + FACE.h - 8 + 64 + 84 + 54 + 150 - 24;
 /** the angle that is drawn and stood on (radians): what lies level looks level */
@@ -127,6 +135,9 @@ export const angle = (tilt: number): number => 0.15 * tilt * Math.pow(Math.abs(t
 export const topOf = (s: BrowRun): number => (s.y / BROW.notch) * FACE.step;
 /** the face's top at x (px from its top at rest) */
 export const surface = (s: BrowRun, x: number): number => topOf(s) + x * Math.tan(angle(s.tilt));
+/** HE SEES HIM BUILT (READ-2: sideways the parts fell out of the picture; the lead, 8:47 PM): as a part drops, the view opens and goes down to his feet for one breath, he still in it, till it lies on the others; then in
+ *  again, and only then the next hand comes. All of it; of that, the view is down; and how far it may open (s, s, times the usual) */
+export const SHOWN = { long: 2.1, down: 1.5, wide: 2.3 } as const;
 /** the end, since he is whole (s): the view goes back, the eyes open, and for two seconds there is nothing else on the screen; then GOOD. and the moss, then the other eight words in the
  *  order he met them; his thumb is free from the eyes on; about 8.5 s in all (the lead, 6:05 and 6:11 PM) */
 export const END = { back: [0.4, 1.7], eyes: [1.8, 2.6], good: 4.6, moss: 4.6, words: 6, each: 0.28, over: 9 } as const;

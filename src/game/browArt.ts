@@ -1,6 +1,6 @@
 /** THE BROW, DRAWN GRAY (brow.ts; pieces/browRoom.ts): SCOUT-W7's drawing (design/v2/w7-brow-page/brow.js, af4694d67), x and y from the middle of the face's top at rest. Stand-ins */
 import { canvasLost } from './canvasLost.ts';
-import { angle, BEAD, beadAt, BODY, breathOf, BROW, END, FACE, FLOOR, gripAt, LEDGE, levelOf, PARTS, topOf, WORDS, type BrowRun, type PartName } from './brow.ts';
+import { angle, BEAD, beadAt, goldOf, BODY, breathOf, BROW, END, FACE, FLOOR, gripAt, LEDGE, levelOf, PARTS, topOf, WORDS, type BrowRun, type PartName } from './brow.ts';
 
 const G = '#4a5361', GD = '#2a2f39', GL = '#69e0d2', GOLD = '#ffd98a', IN = '#161a22';
 type Ctx = CanvasRenderingContext2D;
@@ -11,7 +11,7 @@ const line = (c: Ctx, p: ReadonlyArray<readonly [number, number]>, w: number, in
 const HIGH: Record<PartName, number> = { foot: 64, knee: 84, belt: 54, chest: 150, hand: 58 }, WIDE: Record<PartName, number> = { foot: 440, knee: 400, belt: 330, chest: 420, hand: 250 };
 
 /** the face; left, right 0..1: how deep that side frowns; open 0..1: the eyes */
-function drawFace(c: Ctx, y: number, tilt: number, frown: readonly [number, number], open: number, look: number, peek: readonly [number, number] = [0, 0], bead: { x: number; wide: number; in: boolean; blink: number } | null = null) {
+function drawFace(c: Ctx, y: number, tilt: number, frown: readonly [number, number], open: number, look: number, peek: readonly [number, number] = [0, 0], bead: { x: number; gold: number; in: boolean; blink: number } | null = null) {
   const { w, h } = FACE;
   c.save(); c.translate(0, y); c.rotate(tilt);
   box(c, -w / 2, 0, w, h, 34, G, GD); c.fillStyle = '#8390a3'; c.fillRect(-w / 2 + 14, 0, w - 28, 6);
@@ -29,7 +29,7 @@ function drawFace(c: Ctx, y: number, tilt: number, frown: readonly [number, numb
   box(c, -26, 104, 52, 66, 14, '#566071', GD);
   // the groove, gold where it is level, and the bead in it
   if (bead && open < 0.98) {
-    const R = BEAD.far + 13, w2 = bead.wide * BEAD.far + 9, lit = bead.in ? 1 : 0.45 + 0.55 * bead.blink;
+    const R = BEAD.far + 13, w2 = bead.gold + 9, lit = bead.in ? 1 : 0.45 + 0.55 * bead.blink;
     c.save(); c.globalAlpha *= 1 - open;
     box(c, -R, 28, R * 2, 26, 13, '#262d38', GD);
     c.save(); c.globalAlpha *= lit; c.fillStyle = GOLD; c.beginPath(); c.roundRect(-w2, 34 - 2 * bead.blink, w2 * 2, 14 + 4 * bead.blink, 7); c.fill(); c.restore();
@@ -59,7 +59,7 @@ function drawPart(c: Ctx, n: PartName, x: number, y: number, glow = 0) {
   c.restore();
 }
 /** each part's place in him as he sits, whole (y of its top) */
-const PLACE = ((): Record<PartName, number> => { let y = FLOOR; const at = {} as Record<PartName, number>; for (const [n, h] of BODY) { y -= h - 6; at[n] = y; } at.hand = at.belt + 6; return at; })();
+export const PLACE = ((): Record<PartName, number> => { let y = FLOOR; const at = {} as Record<PartName, number>; for (const [n, h] of BODY) { y -= h - 6; at[n] = y; } at.hand = at.belt + 6; return at; })();
 
 /** what the drawing remembers from frame to frame: when each part fell to its place, the last one that came, the frown as it eases */
 export interface BrowLook { fell: number[]; frown: [number, number]; /** the gold part blinks, and he has gone too far: since when (s) */ blink: number; wrong: number }
@@ -86,7 +86,7 @@ export function drawBrow(c: Ctx, s: BrowRun, k: BrowLook, his: number) {
   const lv = levelOf(s), deep = s.done || s.back > 0 ? 0 : clamp((Math.abs(s.tilt) - lv * 0.6) / (1 - lv * 0.6)), calm = s.done ? 0 : 0.15 * (1 - s.n / 5);
   for (const i of [0, 1] as const) k.frown[i] += (((i ? s.tilt > 0 : s.tilt < 0) ? Math.max(deep, calm) : calm) - k.frown[i]) * 0.25;
   const eye = s.done ? 0 : clamp(Math.min(k.wrong - 0.2, BEAD.eye - k.wrong) * 5) * 0.55, held = !!s.part && s.part.t > breathOf(s) + BROW.grab;
-  drawFace(c, y, tilt, k.frown, s.done ? ease(u(s.done, END.eyes[0], END.eyes[1])) : 0, s.done > END.eyes[1] ? clamp(his / 180, -1, 1) : 0, s.done ? undefined : [s.to, eye], { x: s.done ? 0 : beadAt(s), wide: levelOf(s), in: Math.abs(s.tilt) < levelOf(s) && (held || !!s.done), blink: k.blink < BEAD.blinks ? Math.abs(Math.sin(k.blink * Math.PI * 2)) : 0 });
+  drawFace(c, y, tilt, k.frown, s.done ? ease(u(s.done, END.eyes[0], END.eyes[1])) : 0, s.done > END.eyes[1] ? clamp(his / 180, -1, 1) : 0, s.done ? undefined : [s.to, eye], { x: s.done ? 0 : beadAt(s), gold: goldOf(s), in: Math.abs(s.tilt) < levelOf(s) && (held || !!s.done), blink: k.blink < BEAD.blinks ? Math.abs(Math.sin(k.blink * Math.PI * 2)) : 0 });
 }
 /** the walls to each side, over what slides in from them */
 export function drawBrowWalls(c: Ctx) {
