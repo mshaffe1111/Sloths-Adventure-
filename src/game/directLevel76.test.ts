@@ -4,9 +4,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { chairToy } from './direct/chairsToy.ts';
 import { LEVEL_76, level76Layout, MARKS_76, SAYS_76 } from './direct/level76.ts';
-import { BAY, DUG_MOMENTS, FALLS } from './dugHall.ts';
+import { BAY, dugCols, DUG_MOMENTS, FALLS, leftOf, topOf, type DugHall } from './dugHall.ts';
+import { DIG_TOY, digHallLayout } from './direct/digHarness.ts';
 import { pictureHand } from '../../tools/difficulty/pictureHand.ts';
-import { play76 } from '../../tools/difficulty/level76Hand.ts';
+import { hand76, play76 } from '../../tools/difficulty/level76Hand.ts';
 import type { DugHallPiece } from './pieces/dugHallPiece.ts';
 import type { FacePiece } from './pieces/facePiece.ts';
 
@@ -177,4 +178,38 @@ test('7: nobody goes over the friend\'s hole: no leap under its low roof, one ju
       assert.equal(r.p.hp, hp, `${s}, after ${wait}`); assert.ok(r.p.x > a - 200);
     }
   }
+});
+
+test('flags: one before each hall and one where it ends; outside the halls never 2,300 px without one; a life lost past a hall costs him nothing he dug', () => {
+  for (const s of BOTH) {
+    const r = chairToy(LEVEL_76, level76Layout, s), M = MARKS_76[s], e = r.e as unknown as { currentStage: { checkpoints: Array<{ x: number; y: number }>; dug: DugHall[] }; respawnAtCheckpoint(why: string, life?: boolean): void }, xs = [M.beats[0].x0, ...e.currentStage.checkpoints.map((q) => q.x), M.width];
+    for (const h of M.halls) assert.ok(xs.some((x) => x > h.x0 + 9 * BAY.w && x < h.x0 + 9 * BAY.w + 220), `${s}: one where the hall at ${h.x0} ends`);
+    xs.slice(1).forEach((x, i) => { const own = M.halls.filter((h) => h.x0 >= xs[i] && h.x0 + 9 * BAY.w <= x).length; assert.ok(own < 2 && x - xs[i] - own * 9 * BAY.w < 2300, `${s}: ${xs[i]} to ${x}`); });
+    // (the whole level by the hand to the drop of beat 5; there he falls for good, and is back on its flag, both halls as he dug them)
+    const hand = hand76(r, s, 'ordinary', 1), falls = (r.e.pieces as Array<{ kind: string }>).filter((q) => q.kind === 'dugHall') as unknown as DugHallPiece[];
+    for (let f = 0; f < 200 * 30 && r.p.x < M.once.a - 100; f++) r.frame(hand.pad());
+    // (as he dug them: a crust that went under him on his way is whole again)
+    const was = falls.map((q) => (q as unknown as { his?: { rows: readonly string[] } }).his?.rows.join('/') ?? q.hall.rows.join('/')); assert.ok(was[0].includes('#.') && was[1].includes('#.'));
+    e.respawnAtCheckpoint('hurt', true); r.frame({});
+    assert.ok(Math.abs(r.p.x - (M.beats[4].x0 + 60)) < 40 && Math.abs(r.p.y - M.beats[4].y) < 4, `${s}: back at ${r.p.x}, ${r.p.y}`);
+    assert.deepEqual(falls.map((q) => q.hall.rows.join('/')), was);
+  }
+});
+
+test('nothing in a dug hall costs anything, whatever the thumb does: a minute of wild thumbs in each of the three, dug by three hands, both settings: no heart, no fall out of it. So a hall may lie between two flags (levels.test.ts flagGaps)', () => {
+  let halls = 0;
+  for (const s of BOTH) for (const kind of ['dig-short', 'dig-second', 'dig-deep']) for (const [who, way, seed] of [['sure', 'short', 1], ['ordinary', 'greedy', 2], ['child', 'greedy', 3]] as const) {
+    const r = chairToy(DIG_TOY, (q) => digHallLayout(q, kind, seed), s), H = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'dugHall') as unknown as DugHallPiece, hand = pictureHand(r, who, seed, { dig: way });
+    for (let f = 0; f < 240 * 30 && H.mode !== 'open'; f++) r.frame(hand.pad() ?? { right: true });
+    assert.equal(H.mode, 'open'); halls++;
+    r.useRealInput(); r.safe = false; r.p.invincibleTimer = 0; r.frame({});
+    const hp = r.p.hp, foot = topOf(H.hall, H.hall.rows.length), end = leftOf(H.hall, dugCols(H.hall)); let n = seed * 7919 + 11, pad = {}, left = 0;
+    const roll = () => (n = (Math.imul(n, 1664525) + 1013904223) >>> 0) / 4294967296;
+    for (let f = 0; f < 60 * 30 && r.p.x < end; f++) {
+      if (left-- <= 0) { left = 3 + Math.floor(roll() * 25); const q = roll(); pad = { right: q < 0.4, left: q >= 0.4 && q < 0.65, up: roll() < 0.2, down: roll() < 0.2, press: roll() < 0.5, jump: roll() < 0.5 }; }
+      r.frame(pad); pad = { ...pad, press: false };
+      assert.ok(r.p.hp === hp && r.p.y <= foot + 2, `${s} ${kind} ${who}: hp ${r.p.hp} of ${hp} at ${r.p.x.toFixed(0)}, ${r.p.y.toFixed(0)} after ${(f / 30).toFixed(1)} s`);
+    }
+  }
+  assert.equal(halls, 18);
 });

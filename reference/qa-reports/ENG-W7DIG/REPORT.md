@@ -313,3 +313,11 @@ He sees a strip of ribbon carved in the picture, bottom left, under the cat that
 - The level check reads no low roof, so it does not know that the friend must be met; the level's own test does.
 - By finger, real app, both ways up: child Normal seed 2 (216 / 197 s, slow machine) and ordinary Easy seed 1 (147 / 154 s): ribbon fetched, through the hand, at the door, no heart lost, no page error.
 - Pictures: `second-dig.jpg`, `ribbon-and-roof.jpg` (they replace ribbon-in-the-rock.jpg).
+
+## Flags in 7-6 (ENG-W6A in the lead's name, 12-24)
+
+- **For the lead to say yes to: the flag test counts a hall he digs differently now.** A hall is 2,880 px wide and stands whole till he has dug it, so no flag can stand in it, and the rule is under 2,300 px along x. In levels.test.ts `flagGaps` leaves out the hall's own width, of one hall between two flags and no more; two halls in one gap, or too much road beside one, stay red (planted). The reason it may: nothing in a hall costs him anything. Proof in directLevel76.test.ts: a minute of wild thumbs in each of the three halls, dug by three hands, both settings, 18 halls: no heart, no fall out of it.
+- New flags: where the second hall ends, where the third ends, and before beat 5 (its drop is the first that costs). Where the first hall ends the second's own flag stands, 210 px on. Seven in all.
+- Put back past the halls they are as he dug them; only a crust that went under him is whole again (tested: a life lost in beat 5).
+- With 7-6 in its real place the flag test is green. levels.test.ts is red for 7-8 (its exit, on this older base) and for a missing seed row for 7-6, which ENG-W6A's registration brings or not.
+- By finger, real app, both ways up: ordinary Normal seed 2 142 / 140 s, child Easy seed 3 164 / 256 s; no heart lost, no page error.
