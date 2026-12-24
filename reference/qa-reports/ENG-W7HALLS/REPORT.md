@@ -1,3 +1,31 @@
+# 10:11 PM: THE THUMB IS OFF FOR A THIRD OF THE LEVEL, NOT HALF (the lead, 9:42 and 9:50 PM; bd5740c97 passed and counts)
+
+**e2596fb596f40f171ccd52daaad14a8043684098**, one commit on bd5740c972f8fdbf193c5d42927011b6f68d8fde (which is in World 7's base as 326a0700f8c98589c1e3e4cc4658c28f6f6f97f9). Fetch it as below; the bundle is new.
+
+| whole level, real app, arrow keys | time on the card | thumb off | longest |
+|---|---|---|---|
+| goes for the petals, upright | 2:02 | 39.9 s = 33 in 100 | 2.3 s |
+| goes for the petals, sideways | 2:11 | 48.7 s = 37 in 100 | 4.3 s |
+| wants no petal, upright | 2:04 | 76.9 s = 62 in 100 | 7.2 s |
+| wants no petal, sideways | (card not kept; whole at 124.4 s) | 85.5 s | 7.2 s |
+
+"Thumb off": he stands and no key is down, till the giant is whole; the hundredths are of the time on the card. No heart lost, no page error. **These are keys, not touches:** the toy page I play by touch can't be built on this base since main moved at 9:55 PM (the builder refuses a tree without main's last release, rightly).
+
+1. **A quick breath** (0.5 s) from hall 2 on, from the moment all four are on it; hall 1 keeps its 1.2 s.
+2. **The three run the last 100 px** to him who stands on a piece. With that ENG-BOTS2's dead spot came back at one pixel of hall 4 (each may stop 4 px short, and it adds up): they now go right to their places. The test on every pixel caught it.
+3. **Four petals a ride, not two,** the last where the floor feels for its hand. With the quick breath the quickest was at 1:59, so the rides go a little slower too (down 190 for 235 px/s, up 155 for 190).
+4. **The goal card:** the three count only once it is gone, one finger after another. By itself that made a new wait (a thumb already down does not send the card away: he stood 3 s beside them). So **he starts 580 px outside the door, not 60** (SCOUT-W7's idea): he runs up to them under their eyes, and the card goes as he arrives. `he-comes-from-afar.jpg`.
+5. **The great face, a correction.** I had written that the strict hand (stands and looks while he is shown a part) goes too far 1.28 times. Over 1,500 plays it is **1.34**, over the bound of 1.3; the test's 40 plays passed by luck. Without any showing it is 1.24: who looked, paid for it. Cure: after the showing the tipping and the next hand come on by and by, for 0.8 s.
+   Now, 900 plays each, strict / sets off while he looks: sure 1.11 / 1.10, ordinary 1.93 / 1.73, child 5.43 / 5.34. The bounds are where they were (1.3, 2.4, 6.2). The strict hand is the measure in the test, the other beside it in the same bounds.
+   (A shorter cure, the tipping alone, gave 0.86 and 1.80 but made the child's 6.05: not taken.)
+6. **A correction to the section below:** its 2:05 and 2:12 were not "all petals" but the hand that wants none.
+
+**CHECKED on this hash:** 137 tests, types, generality; lock 816 of 816 the same as the base; draw check of 7-59 and 7-61, both ways up, PASS. Planted: the three count under the card, red; 4 px short again, red. paintcheck part 0/3 passed at bd5740c972f8fdbf193c5d42927011b6f68d8fde.
+**NOT RUN:** clipcheck and the rest of paintcheck on this hash, the whole test set. No touches on this hash, no person's thumb, no real phone.
+**OPEN:** (a) petals in a row are worth more and more: who gets nearly all has 34,800 points here and the medal "Combo King"; who wants none 3,700. Is that in scale with other levels? (b) REL-52: the walls between the halls are 22 px wide, `paintcheck --fixture 7-59` is red on them; to be cured when the level gets its place. (c) Pokey's own lesson "Flick up to hop up or over." still stands over the first halls on a fresh save.
+
+---
+
 # 9:40 PM: THE LAST HASH, after the lead's words of 8:59 and 9:12 PM
 
 **bd5740c972f8fdbf193c5d42927011b6f68d8fde**, three commits after 1814d2432f9948fb4e3fc0d3b9bc4a269be3ed63, on REL-52's candidate base 8c634cfbe7d47f5c5f5e93ae0014fbe10115b3f0. It builds from pushed branches alone:
