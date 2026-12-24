@@ -287,6 +287,11 @@ const hintFaults = (id: string, laid: readonly LaidRow[], line: { text: string }
   return line && !fern ? [`${id}: the hint is said and no fern is laid`] : fern && !line ? [`${id}: a fern is laid and nobody hints at it`] : [];
 };
 
+test('in World 7 only 7-2, 7-6 and 7-7 have a line on the way: the others are silent on purpose, or say their own', () => {
+  // (the lines hang on the level's NUMBER, so an old level's line would be said in the new one that stands in its place: SCOUT-W7, 12-24)
+  assert.deepEqual([1, 2, 3, 4, 5, 6, 7, 8, 9].filter((m) => stageLine(7, m)), [2, 6, 7]);
+});
+
 test('the fern hint is said where the level lays a fern, and nowhere else: every level, both settings, as the engine tells the guide', () => {
   const bad: string[] = [], ferned: string[] = [];
   try {
