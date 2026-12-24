@@ -109,6 +109,8 @@ export function drawHall(c: Ctx, r: HallLaid, s: HallRun, eyes: readonly number[
   for (let k = 0; k < r.cols.length; k++) if (!r.solid.some((q) => q[0] === k && q[1] === r.floors - 1)) c.fillRect(left(k), y1, PW, 900);
   c.fillStyle = '#50505a';
   for (const [a, b, e, f] of r.walls) c.fillRect(a, b, e - a, f - b);
+  // (the tops of its posts, as the gray floors beside them are: grayPiece.ts NIGHT)
+  for (const [a, b, y] of r.posts) for (const [ink, up, h] of [['#5c5c66', 0, TH], ['#7c7c88', 0, 8], ['#46464e', 8, 3]] as const) { c.fillStyle = ink; c.fillRect(a, y + up, b - a, h); }
   const arch = (d: number, f: number, fill: string) => { const x = d < 0 ? -18 : W - 22; box(c, x - 6, f * FH - 124, 52, 124, 24, '#3a3f4a'); c.fillStyle = fill; c.beginPath(); c.roundRect(x, f * FH - 116, 40, 116, [20, 20, 0, 0]); c.fill(); };
   doorFace(c, r.out[0] < 0 ? 22 : W - 22, r.out[0], r.out[1] * FH, eyes, his, s.t);
   // (the stair behind the wall: a dark door below and above, steps in it; shut when nobody is left up there to ride)
