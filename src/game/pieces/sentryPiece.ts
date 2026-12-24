@@ -10,7 +10,9 @@ import type { Platform } from '../types.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { sound } from '../audio.ts';
 import { drawGift, drawSentryMan, drawWindow, warmSentries } from '../sentryArt.ts';
-import { archesOf, drawGallery, type Arch } from '../sentryHall.ts';
+import type { LineBack } from '../courtWall.ts';
+import { loadHall } from '../hallStone.ts';
+import { archesOf, drawGallery, drawGalleryWall, galleryWall, type Arch } from '../sentryHall.ts';
 import { SENTRY, Sentries, type Man, type SentryWay, type SentryEvent, type SentryRow } from '../sentryMan.ts';
 
 /** at the door he stands no longer than this till it opens (s) */
@@ -19,7 +21,7 @@ const DOOR = 3.95;
 const FORGOTTEN = 6;
 export class SentryPiece implements StagePiece {
   readonly kind = 'sentry';
-  readonly layers: readonly PieceLayer[] = ['world', 'front', 'screen'];
+  readonly layers: readonly PieceLayer[] = ['under', 'world', 'front', 'screen'];
   men: Sentries;
   readonly log: Array<{ t: number; what: SentryEvent['what'] | HeavyWhat | 'knock' | 'goodbye' | 'got' | 'has it'; who: number }> = [];
   private hit = false; private looks = 0; private bye = false; private tock = 0;
@@ -36,6 +38,7 @@ export class SentryPiece implements StagePiece {
   /** what the clean ones shake out of their moss for him: it floats down to him; how many he has */
   petals: Array<{ x: number; y: number; vy: number; t: number; got: boolean }> = [];
   constructor(readonly rows: readonly SentryRow[], private readonly easy: boolean, private readonly laid: readonly HeavyLaid[] = [], private readonly floors: readonly Platform[] = [], readonly ways: readonly SentryWay[] = []) { this.arches = ways.map((w) => archesOf(w, floors)); this.men = new Sentries(rows, easy); this.enter(); warmSentries(); }
+  /** the old wall it runs in, once its stones are in */ private backs?: LineBack[];
   /** the gallery over each way's hole */ readonly arches: readonly Arch[][];
   private enter() {
     if (this.ways.length) { this.men.ways = this.ways; this.men.arches = this.arches; }
@@ -157,6 +160,7 @@ export class SentryPiece implements StagePiece {
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     if (layer === 'screen') { if (this.hall && !(this.hall.through && !this.hall.row.goOn)) this.drawLeft(ctx, host); return; }
     const v = host.view, a = v.x - 80, b = v.x + v.w / v.zoom + 80;
+    if (layer === 'under') { if (this.ways.length && loadHall()) { this.backs ??= this.ways.map(galleryWall); this.backs.forEach((q, i) => { if (q.x < b && q.x + q.w > a) drawGalleryWall(ctx, this.ways[i], q, v.y + v.h + 60); }); } return; }
     if (layer === 'world') {
       for (const [i, w] of this.ways.entries()) if (w.x0 < b && w.x1 > a) drawGallery(ctx, this.arches[i], this.men.men.filter((m) => m.phase === 'inside' && m.way!.i === i), host.t, a, b);
       for (const w of this.ways) for (const x of [w.x0, w.x1]) if (x > a && x < b) drawDoorway(ctx, x, w.floor);

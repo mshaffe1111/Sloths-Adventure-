@@ -4,6 +4,7 @@
  * from his picture is made once, as his sheet comes in, never in a frame.
  */
 import { canvasLost } from './canvasLost.ts';
+import { hallCrown, hallDust, hallParcel, loadHall } from './hallStone.ts';
 import { SENTRY_FRAMES, SENTRY_SEQ, type SentryFrame } from './sentryAnimData.ts';
 import { SENTRY_H, sentryReady, sentrySheet } from './sentrySprite.ts';
 import type { Gift, Man } from './sentryMan.ts';
@@ -25,9 +26,9 @@ function pose(name: string): HTMLCanvasElement | null {
 /** all he shows, awake: made as the level is, never in a frame of play */
 const SHOWN = [AWAKE, 'idle_05', ...SENTRY_SEQ.walk];
 interface Made { asleep: HTMLCanvasElement; bald: HTMLCanvasElement; moss: HTMLCanvasElement }
-let made: Made | null = null;
+let made: Made | null = null, crowned = false;
 function make(): Made | null {
-  if (made && !canvasLost(made.asleep, 'sentry') && !canvasLost(made.bald, 'sentry') && !canvasLost(made.moss, 'sentry')) return made;
+  if (made && crowned === loadHall() && !canvasLost(made.asleep, 'sentry') && !canvasLost(made.bald, 'sentry') && !canvasLost(made.moss, 'sentry')) return made;
   if (!sentryReady() || typeof document === 'undefined') return null;
   const cut = (name: string, edit: (d: Uint8ClampedArray, w: number, h: number) => void) => {
     const f = F[name], a = cv(f.w, f.h), g = a.getContext('2d', { willReadFrequently: true }); if (!g) return null;
@@ -46,9 +47,12 @@ function make(): Made | null {
   if (!asleep || !moss || !bald) return null;
   // (his bald crown: round, smooth, and a little shiny)
   const g = bald.getContext('2d')!, x0 = HEAD.x + 3, x1 = HEAD.x + HEAD.w - 14, y1 = HEAD.y + HEAD.moss + 1; g.scale(CUT, CUT);
+  crowned = hallCrown(g, x0 - 7, y1 - 34);
+  if (!crowned) {
   g.beginPath(); g.moveTo(x0, y1); g.bezierCurveTo(x0 + 2, HEAD.y - 14, x1 - 2, HEAD.y - 14, x1, y1); g.closePath(); g.fillStyle = '#6f706a'; g.fill();
   g.beginPath(); g.moveTo(x0, y1); g.bezierCurveTo(x0 + 2, HEAD.y - 14, x1 - 2, HEAD.y - 14, x1, y1); g.lineWidth = 7; g.strokeStyle = '#14120f'; g.stroke();
   g.beginPath(); g.ellipse(x0 + 40, HEAD.y + 10, 20, 6, -0.25, 0, 7); g.fillStyle = 'rgba(235, 238, 226, 0.75)'; g.fill();
+  }
   return (made = { asleep, moss, bald });
 }
 export function warmSentries(): void { zed(); if (make()) for (const n of SHOWN) pose(n); }
@@ -65,7 +69,7 @@ function zed(): HTMLCanvasElement | null {
 function flower(g: G, x: number, y: number) { g.strokeStyle = '#4c6b2f'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(x, y + 6); g.lineTo(x, y); g.stroke(); g.fillStyle = '#fffdf2'; for (let i = 0; i < 5; i++) { const a = i * 1.257 - 1.57; g.beginPath(); g.arc(x + Math.cos(a) * 2.9, y - 1 + Math.sin(a) * 2.9, 2.3, 0, 7); g.fill(); } g.fillStyle = '#f0b93a'; g.beginPath(); g.arc(x, y - 1, 1.7, 0, 7); g.fill(); }
 /** dust at his feet, 1 to 3 deep; `k` how much of it is still on him as he shivers */
 function dust(g: G, deep: number) {
-  if (!deep) return;
+  if (!deep || hallDust(g, deep)) return;
   const w = 24 + 5 * deep, h = 3 + 5 * deep; g.fillStyle = '#c9bfa6'; g.beginPath(); g.moveTo(-w, 1); g.bezierCurveTo(-w * 0.6, -h * 1.1, -4, -h * 0.7, 2, -h); g.bezierCurveTo(w * 0.4, -h * 1.2, w * 0.7, -h * 0.4, w, 1); g.closePath(); g.fill();
   g.fillStyle = '#e4dcc6'; g.beginPath(); g.ellipse(-w * 0.32, -h * 0.55, w * 0.3, h * 0.24, -0.1, 0, 7); g.fill(); g.beginPath(); g.ellipse(w * 0.36, -h * 0.6, w * 0.24, h * 0.2, 0.1, 0, 7); g.fill();
 }
@@ -118,5 +122,5 @@ export function drawWindow(g: G, m: Man, x: number, y: number, side: -1 | 1, t: 
 /** a present out of his arm: a small parcel, a knot of vine round it */
 export function drawGift(g: G, q: Gift): void {
   if (q.got) return;
-  g.save(); g.translate(q.x, q.y); g.rotate(((q.x * 0.11) % 6.28) * Math.min(1, Math.abs(q.to - q.x) / 20)); g.fillStyle = '#2b2019'; g.fillRect(-10, -9, 20, 18); g.fillStyle = '#d98a4a'; g.fillRect(-8, -7, 16, 14); g.fillStyle = '#5f8a3a'; g.fillRect(-2, -7, 4, 14); g.fillRect(-8, -2, 16, 4); g.restore();
+  g.save(); g.translate(q.x, q.y); g.rotate(((q.x * 0.11) % 6.28) * Math.min(1, Math.abs(q.to - q.x) / 20)); if (hallParcel(g)) { g.restore(); return; } g.fillStyle = '#2b2019'; g.fillRect(-10, -9, 20, 18); g.fillStyle = '#d98a4a'; g.fillRect(-8, -7, 16, 14); g.fillStyle = '#5f8a3a'; g.fillRect(-2, -7, 4, 14); g.fillRect(-8, -2, 16, 4); g.restore();
 }
