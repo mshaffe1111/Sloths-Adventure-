@@ -1,7 +1,7 @@
 /**
  * THEY HAVE WALKED OFF (8-7's first half, a gray toy; ENG-W6HERD): the sleepwalkers' rule (sleepwalk.ts) over land. Each of them does something foolish somewhere: butts against a stone, goes round a stump, makes for
  * the water. He touches it, or stands in its way: it squashes against him, turns, and trots home by itself, ahead of him, for it knows the way. The gaps he hopped over are too wide for it: there it waits, asleep,
- * till he hangs across. So the way out is the wall, and the way back the bridge. Who falls comes back on a leaf to the side it fell from. Pure, as sleepwalk.ts.
+ * till he hangs across. At the last gap the last of them is too tired: it lies down on his tummy and sleeps, and there he hangs; a push homeward, and he rolls over with it. So the way out is the wall, and the way back the bridge. Who falls comes back on a leaf to the side it fell from. Pure, as sleepwalk.ts.
  */
 import { belly, BRIDGE, Sleepwalk, WALK, type Him, type SleepEvent, type SleepRow, type Walker } from './sleepwalk.ts';
 
@@ -16,7 +16,7 @@ export const GROUND = {
 interface Astray { found: boolean; /** round whose stump it goes now, on its way home (once: `fooled`) */ stump?: number; fooled?: boolean; from: number; begun: boolean; turn: number; lose: number }
 
 export class GroundWalk extends Sleepwalk {
-  readonly of: Astray[]; /** he has come home with them; so many have gone over him since he hangs in this gap */ came = false; passed = 0;
+  readonly of: Astray[]; /** he has come home with them; so many have gone over him since he hangs in this gap */ came = false; passed = 0; /** who sleeps on his tummy, since when (s); it does so once */ dozer: Walker | null = null; dozing = 0; private dozed = false;
   constructor(row: SleepRow, easy = false) {
     super(row, easy);
     this.of = row.ground!.strays.map(() => ({ found: false, from: 0, begun: false, turn: 0, lose: 0 }));
@@ -25,9 +25,11 @@ export class GroundWalk extends Sleepwalk {
   get found(): number { return this.of.filter((q) => q.found).length; }
   override get done(): boolean { return this.came && this.home >= Math.min(this.found, this.row.enough); }
   override take(gap: number, p: Him) { super.take(gap, p); this.passed = 0; }
+  /** he rolls over homeward with the one asleep on him: it is set down on the far side */
+  tip(dir: number) { const w = this.dozer; if (!w || dir >= 0) return; Object.assign(w, { how: 'hops', t: 0, nap: false, from: { x: w.x, y: w.y } }); this.dozer = null; }
   /** he lets go: who is nearly over gets there with a hop, the others fall at once */
   override leave() {
-    const on = this.over(), g = this.hangs && this.row.gaps[this.hangs.gap]; super.leave();
+    const on = this.over(), g = this.hangs && this.row.gaps[this.hangs.gap]; super.leave(); if (this.dozer) this.dozer.nap = false; this.dozer = null;
     for (const w of on) if (w.how === 'walks') { Object.assign(w, { how: 'falls', t: 0, vy: 0, turn: 0, from: { x: w.x, y: g!.y } }); this.of[this.walkers.indexOf(w)].turn = 0; w.fell++; this.say('falls', this.walkers.indexOf(w)); }
   }
   /** the gap on its way home, if it stands at one */
@@ -37,7 +39,7 @@ export class GroundWalk extends Sleepwalk {
     const w = this.walkers.filter((q) => q.how === 'waits').sort((a, b) => b.x - a.x)[0]; if (!w || him.y < -1e6) return null; const gap = this.gapAt(w), g = this.row.gaps[gap]; return g ? { gap, x: (g.x0 + g.x1) / 2, y: g.y, who: w, waits: true } : null;
   }
   override step(dt: number, him: Him): SleepEvent[] {
-    const n0 = this.log.length, { gaps } = this.row, { home, strays } = this.row.ground!; this.holds(dt, him);
+    const n0 = this.log.length, { gaps } = this.row, { home, strays } = this.row.ground!; this.holds(dt, him); this.dozing = this.dozer ? this.dozing + dt : 0;
     const g = this.hangs && gaps[this.hangs.gap], still = Math.abs(him.vx) < WALK.still, stands = !this.hangs && him.grounded && still, want = this.want(him), pace = this.speed * GROUND.trot;
     this.idle = want && this.found >= this.row.enough && !this.walkers.some((w, i) => w.how === 'lost' && this.of[i].found) && !this.at(want, him) && !this.walkers.some((w) => w.how === 'walks' || w.how === 'falls') ? this.idle + dt : 0;
     this.walkers.forEach((w, i) => {
@@ -68,7 +70,7 @@ export class GroundWalk extends Sleepwalk {
         if (this.walkers.some((z) => z !== w && Math.abs(z.y - w.y) < 60 && ((z.how === 'waits' && this.gapAt(z) === k && (z.x < w.x || (z.x === w.x && this.walkers.indexOf(z) < i))) || (z.how === 'walks' && z.x <= w.x && w.x - z.x < WALK.apart)))) return;
         w.how = 'walks'; w.nap = false; w.t = 0; return;
       }
-      if (w.how !== 'walks') return;
+      if (w.how !== 'walks') return; if (w === this.dozer) { w.y = belly(g!, this.hangs!.s, w.x); return; }
       // (he stands in its way: it bumps, goes back a little, and remembers)
       if (q.turn > 0) { q.turn += dt; w.turn = q.turn; if (q.turn > 0.35) { q.turn = 0; w.turn = 0; w.dir = 1; q.lose = GROUND.lose; w.by = 1.4; } return; }
       if (q.lose > 0) { q.lose -= dt; if (q.lose <= 0) w.dir = -1; }
@@ -84,7 +86,10 @@ if (w.dir < 0 && this.walkers.some((z) => z !== w && z.how === 'waits' && Math.a
       // (the stump: it cannot pass it)
       if (own.falls !== undefined && !q.fooled && w.dir < 0 && x <= strays[own.falls].x + strays[own.falls].r! && Math.abs(w.y - own.y) < 4) { q.fooled = true; q.stump = own.falls; q.from = 0; w.how = 'lost'; w.t = 0; return; }
       w.x = x; w.way += Math.abs(x - x0);
-      if (on) { if (!was) { this.hangs!.v += BRIDGE.foot; this.say('on', i, this.passed++); w.back = { x: g!.x1 + 14, y: g!.y, dir: -1 }; } w.y = belly(g!, this.hangs!.s, x); return; }
+      if (on) { if (!was) { this.hangs!.v += BRIDGE.foot; this.say('on', i, this.passed++); w.back = { x: g!.x1 + 14, y: g!.y, dir: -1 }; } w.y = belly(g!, this.hangs!.s, x);
+        // (the last of all of them, at the last gap)
+        if (!this.dozed && this.hangs!.gap === this.row.ground!.dozes && w.dir < 0 && x <= (g!.x0 + g!.x1) / 2 && this.found >= this.row.enough && this.walkers.every((z, j) => z === w || !this.of[j].found || z.x < x)) { this.dozed = true; this.dozer = w; w.nap = true; this.say('dozes', i); }
+        return; }
       if (was) {
         const land = this.floor(x, g!.y); if (land === undefined) { Object.assign(w, { how: 'falls', t: 0, vy: 0, from: { x, y: w.y } }); w.fell++; this.say('falls', i); return; }
         this.say('off', i, this.over().length); w.y = g!.y; w.by = WALK.by; if (w.dir < 0) this.crossed[this.hangs!.gap]++;

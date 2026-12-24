@@ -28,3 +28,10 @@ test('on its way home it cannot pass the stump: round it goes, once, till he tur
   const r = new GroundWalk(land({ x: 800, y: 0, does: 'rounds', r: 58 }, { x: 1100, y: 0, does: 'butts', falls: 0 })); run(r, 0.2, at(1090)); run(r, 6, away);
   assert.equal(r.walkers[1].how, 'lost'); assert.ok(Math.abs(r.walkers[1].x - 800) <= 58.1); assert.equal(r.found, 1); run(r, 6, at(800)); assert.equal(r.found, 2); run(r, 6, away); assert.deepEqual(r.walkers.map((w) => w.how), ['waits', 'waits']);
 });
+test('at the last gap the last of them lies down on him: there it sleeps till he rolls over homeward with it; the others just cross', () => {
+  const row = land({ x: 700, y: 0, does: 'butts' }, { x: 900, y: 0, does: 'butts' }); row.ground!.dozes = 0;
+  const start = () => { const r = new GroundWalk(row); run(r, 0.2, at(690)); run(r, 0.2, at(890)); run(r, 4, away); r.take(0, hang); run(r, 12, hang); assert.equal(r.home, 1); assert.equal(r.dozer, r.walkers[1]); assert.equal(count(r, 'dozes'), 1); assert.equal(count(r, 'falls'), 0); return r; };
+  const r = start(); r.tip(-1); r.leave(); run(r, 5, away); assert.equal(r.home, 2); assert.equal(count(r, 'falls'), 0);
+  // (he lets go of it, or rolls the wrong way: a leaf, and this time it walks across)
+  const q = start(); q.tip(1); q.leave(); run(q, 4, away); assert.equal(count(q, 'falls'), 1); assert.equal(q.walkers[1].how, 'waits'); q.take(0, hang); run(q, 6, hang); assert.equal(q.home, 2); assert.equal(count(q, 'dozes'), 1);
+});

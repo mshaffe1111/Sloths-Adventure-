@@ -30,7 +30,7 @@ function groundLayout(): DirectLayout {
   const G = 116, y = 1000, ends = [620, 1300, 1950, 2500, 2740], width = 3300, height = 1500, last = 3080, floors: Floor[] = [];
   let x = 0; for (const e of ends) { floors.push(stone(x, e, y)); x = e + G; } floors.push(stone(x, last, y), stone(last, last + 40, y - 330, 830), stone(1470, 1650, y - 150, 24));
   const sleepwalk: SleepRow = { boxes: boxes(floors, height), gaps: ends.map((e) => ({ x0: e, x1: e + G, y })), dens: [], nest: { x: 240, y }, enough: 5,
-    ground: { home: { x: 240, y }, water: [{ x0: ends[3], x1: ends[3] + G, y: y + 34 }, { x0: ends[4], x1: ends[4] + G, y: y + 34 }], leaves: [{ x: 1600, y: y - 150 }], strays: [
+    ground: { home: { x: 240, y }, dozes: 0, water: [{ x0: ends[3], x1: ends[3] + G, y: y + 34 }, { x0: ends[4], x1: ends[4] + G, y: y + 34 }], leaves: [{ x: 1600, y: y - 150 }], strays: [
       { x: 930, y, does: 'butts' }, { x: 1745, y, does: 'rounds', r: 58, from: 0.6 }, { x: 1745, y, does: 'rounds', r: 58, from: 3.4 },
       { x: 2330, y, does: 'strays', near: 720, falls: 1 }, { x: 2190, y, does: 'strays', near: 300 }, { x: 1600, y: y - 150, does: 'butts', hidden: true }, { x: 2990, y, does: 'butts', hidden: true }] } };
   return { width, height, spawn: { x: 330, floor: y }, exit: { x: 120, floor: y }, gray: true, endsSelf: true, sleepwalk, beats: [{ name: 'they have walked off', x0: 0, x1: width, floors }] };

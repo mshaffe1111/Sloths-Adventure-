@@ -53,7 +53,7 @@ export function hand(far = 5, /** false: it never stands in anybody's way; 'grou
     if (lost.length) { const q = lost[0], up = q.w.y < s.y - 60; if (up) return Math.abs(q.w.x - 60 - s.x) > 34 ? go(q.w.x - 60) : { do: 'twice' }; if (s.y < q.w.y - 60) return { do: 'run', dir: 1 }; if (q.w.how !== 'lost' || (q.s.does === 'strays' && q.w.x < s.x)) return Math.abs(s.x - 2455) < 40 ? { do: 'stand' } : go(2455); /* (it comes to him) */ return go(q.s.does === 'strays' && q.w.x > s.x - 30 ? Math.min(Math.ceil((q.w.x + 40) / 60) * 60, 2470) : q.s.does === 'rounds' ? q.s.x : q.s.x - 14); }
     // (home: the gap furthest out that somebody has still to come over)
     const out = s.walkers.filter((w) => w.how !== 'home' && w.how !== 'lost'), k = gaps.map((g, i) => ({ g, i })).filter(({ g }) => out.some((w) => w.x > g.x0 + (w.how === 'walks' ? 20 : 0))).sort((a, b) => b.g.x0 - a.g.x0)[0];
-    if (!k) return go(G.home.x + 190); if (s.hangs === k.i) return { do: 'stand' }; const mid = (k.g.x0 + k.g.x1) / 2, d = dir(mid);
+    if (!k) return go(G.home.x + 190); if (s.hangs === k.i) return s.walkers.some((w) => w.how === 'walks' && w.nap) ? { do: 'flick', dir: -1 } : { do: 'stand' }; /* (one asleep on him: over with it) */ const mid = (k.g.x0 + k.g.x1) / 2, d = dir(mid);
     if (on) return s.walkers.some((w) => w.how === 'walks' && Math.abs(w.y - on.y) < 60 && w.x > on.x0 + 44 && w.x < on.x1) ? { do: 'stand' } : { do: 'flick', dir: d }; if (!s.g) return Math.abs(mid - s.x) < 40 ? { do: 'stand' } : { do: 'run', dir: d };
     return Math.abs(mid - s.x) > 150 && edge(d) ? { do: 'flick', dir: d } : { do: 'run', dir: d };
   };
