@@ -336,7 +336,17 @@ coveragecheck still listed the ten beats whose pieces a99f7d30b took out (this l
 The plan of the full run had left out seven of CI's gates: coveragecheck, roadmapcheck, timecheck, greencheck, slotcheck, the seed lists, the rolled units. By the lead's word CI itself proves them, on this commit
 (candidate.yml runs the whole set on a t- branch); the five shares by hand go on beside it.
 
-**The head that ships: `d9f4d86501a1b1b388415d2a08f3b6daf543b54f`** (over 852382d71 only the two lists and this report). Later commits on this branch are reports, never the head.
+**THE HEAD THAT SHIPS: `bdaed9ed4564bb327565a753442e2fab9ffb48d4`.** Over d9f4d8650: reports, and the eight pictures of World 5's prop sheet that no level draws (cakeTier, cocoonHanging,
+cocoonHangingTorn, cupcake, wrappedArmchair2, wrappedChair, wrappedChair2, wrappedCup), out by Matt's "Yes", typed in this lane's chat, 6:53 PM ET 12-23. They are blanked in the sheet's alpha and off
+the frames, the catalog and the inventory. Left over, named: a little of their colour data stays in the file, unseen, until the sheet is packed again.
+| check on bdaed9ed4 | by | result |
+|---|---|---|
+| CI, everything, first attempt ([run 51469868033](https://github.com/mshaffe1111/Sloths-Adventure-/actions/runs/51469868033)) | GitHub | 31 of 31 jobs green, artUse 1 with them |
+| the sheet's kept pixels, old against new | this lane | 0 of 2,740,970 differ; in Chromium too, none outside the eight |
+| lock against bdbf0bdde | this lane | nothing moved |
+| the store build | REL-52 (REPORTED) | PASS |
+
+Before the pictures the head was `d9f4d86501a1b1b388415d2a08f3b6daf543b54f` (over 852382d71 only the two lists and this report); the table below is on it and on 852382d71. Later commits on this branch are reports, never the head.
 | check | on | by | result |
 |---|---|---|---|
 | the whole suite, five shares (shares/j9-852382d71/) | 852382d71 | REL-52, this lane, ENG-W5T, REL-51, DIRECT-56 | 1,108 of 1,108 files, 1,107 green, 7,807 cases; RED: artUse 1, the eight pictures, waits for Matt |

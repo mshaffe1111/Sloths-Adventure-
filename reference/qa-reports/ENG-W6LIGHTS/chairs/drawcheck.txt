@@ -1,0 +1,22 @@
+draw check: 7-85, 8-88 at q0, upright and sideways, 4 spots each
+[port 21:58:15] 7-85 port 50s 4 spots, 32 counted frames, 136 sites 
+[land 21:58:15] 7-85 land 50s 4 spots, 32 counted frames, 138 sites 
+[land 21:59:07] 8-88 land 52s 4 spots, 32 counted frames, 92 sites 
+[port 21:59:09] 8-88 port 54s 4 spots, 32 counted frames, 78 sites 
+✓ 7-85 port
+✓ 8-88 port
+  note shrunkOver2_5x 7.00 at spot 0 (x 980) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 3.00/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 2.00/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/w810FaceArt.ts:75 (drawW8Stones) 2.00/frame  | ctx.drawImage(img!, f.x, f.y, f.w, f.h, -width / 2, -h, width, h);
+✓ 7-85 land
+  note shrunkOver2_5x 4.25 at spot 0 (x 2000) (reported; fails over 32)
+      src/game/sheetBake.ts:126 (drawSheet) 2.97/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.50/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✓ 8-88 land
+  note shrunkOver2_5x 7.00 at spot 0 (x 980) (reported; fails over 32)
+      src/game/w810FaceArt.ts:75 (drawW8Stones) 3.00/frame  | ctx.drawImage(img!, f.x, f.y, f.w, f.h, -width / 2, -h, width, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 2.00/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 2.00/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+played 4 of 4 asked (scenario x orientation)
+PASS (142 s; raw results in /tmp/drawcheck-UTS22e)
