@@ -13,6 +13,7 @@
  */
 import type { Beat, DirectLayout, DirectLevel, Floor, Setting } from './lay.ts';
 import type { ClimbRow, StonePlace } from '../climbStones.ts';
+import type { WallSet } from '../wallWater.ts';
 
 /** its toy, till it is registered */
 export const WALL_TOY_72 = '7-52';
@@ -86,6 +87,11 @@ export const BANDS_72: readonly Band[] = [
   { to: 9, water: 176, right: 90 },
   { to: 10, water: 264, right: 640 },
 ];
+/** WHAT STANDS IN THE OLD WALL, storey by storey (the lead, 12-23: "one real difference per storey from paint we have"): on the side of the shaft where no stone comes out. [storey, thing, look, from the shaft's left side, px over
+ *  its floor, how wide]. No two storeys one over the other have the same; nothing flat-topped at a hop's height, he would try it */
+type Set72 = readonly [number, WallSet['n'], 0 | 1, number, number, number];
+export const FIRST_SET_72: readonly Set72[] = [[0, 'urn', 0, 74, 0, 78], [1, 'arch', 0, 82, 0, 148], [2, 'guardian', 1, 80, 0, 104], [2, 'roots', 0, 92, 385, 170], [3, 'bowl', 0, 76, 0, 92], [4, 'arch', 1, 82, 0, 148], [4, 'urn', 1, 82, 0, 58]];
+export const SECOND_SET_72: readonly Set72[] = [[0, 'bowl', 1, 340, 0, 84], [1, 'roots', 1, 340, 330, 150], [2, 'guardian', 0, 345, 0, 100], [4, 'arch', 0, 66, 0, 124], [4, 'guardian', 1, 66, 0, 56], [5, 'roots', 0, 66, 470, 120], [6, 'urn', 1, 64, 0, 84], [7, 'roots', 1, 366, 420, 104]];
 type Laid = Required<Pick<Beat, 'floors' | 'beams' | 'petals' | 'flags' | 'hearts' | 'climbStones' | 'noses' | 'birds'>>;
 /** the wall's rows. `turn`: which of the three stones the first place is (they go on in their one order from wall to wall) */
 function layWall(storeys: readonly Storey[], W: WallAt, turn: number): Laid {
@@ -152,9 +158,9 @@ export function layout72(s: Setting, from: Start72 = 'foot'): DirectLayout {
   const G = GROUND_72, T = WALL_72, P = places72(s), { A, B, yA, base, path, top } = P, first = layWall(FIRST_WALL, A, 0), last = layWall(SECOND_WALL, B, A.places.length % 3), mouth = A.far - T.face, lipA = mouth - G.stout[0], lipB = B.far - T.face - G.stout[1];
   // (the old wall behind it all ends behind the rock of the outer face, whose own broken edge is the outline)
   const behind = (l: readonly Storey[], out: number) => T.wall + widest(l) + out;
-  const waters = (bands: readonly Band[], W: WallAt, back: number) => bands.map((b, i) => {
+  const waters = (bands: readonly Band[], W: WallAt, back: number, sets: readonly Set72[]) => bands.map((b, i) => {
     const x0 = W.x0 + 210 - b.water / 2, x1 = x0 + b.water;
-    return { x0, x1, top: W.ys[b.to] + (b.to === W.ys.length - 2 ? 2 : 0), bottom: W.ys[i ? bands[i - 1].to : 0], foot: 'pool' as const, stone: [x0 - W.x0 + back, W.x1 - x1 + b.right] as [number, number] };
+    return { x0, x1, top: W.ys[b.to] + (b.to === W.ys.length - 2 ? 2 : 0), bottom: W.ys[i ? bands[i - 1].to : 0], foot: 'pool' as const, stone: [x0 - W.x0 + back, W.x1 - x1 + b.right] as [number, number], set: sets.filter(([k]) => k < b.to && k >= (i ? bands[i - 1].to : 0)).map(([k, n, look, x, up, w]) => ({ n, look, x: W.x0 + x, y: W.ys[k] - up, w })) };
   });
   const crux = SECOND_WALL.length - 2, starts: Record<Start72, { x: number; floor: number }> = {
     foot: { x: 120, floor: path }, nose: { x: A.x0 + 60, floor: A.ys[FIRST_WALL.length - 1] }, garden: { x: A.x1 + 60, floor: yA }, second: { x: P.inB + 60, floor: yA }, crux: { x: B.x0 + 60, floor: B.ys[crux] }, last: { x: B.x0 + 60, floor: B.ys[crux + 1] },
@@ -181,7 +187,7 @@ export function layout72(s: Setting, from: Start72 = 'foot'): DirectLayout {
         flags: [{ x: A.x0 + 330, floor: base }, ...first.flags, { x: A.x1 + 110, floor: yA }],
         // (the old wall ends at the sixth floor's own line, under the open sky: a hand higher it read as one more floor. ENG-W5D, 12-23)
         // (a thread of it at the foot, out of the nose; and wider with every few storeys, all the way up both walls)
-        wallWater: waters(FIRST_BANDS_72, A, behind(FIRST_WALL, 130)),
+        wallWater: waters(FIRST_BANDS_72, A, behind(FIRST_WALL, 130), FIRST_SET_72),
         says: [{ x: A.x0 + 60, text: WORDS_72.bless, story: 'Pokey', band: [yA - 260, yA + 30] }],
       },
       {
@@ -209,7 +215,7 @@ export function layout72(s: Setting, from: Start72 = 'foot'): DirectLayout {
         greatBird: { x: B.x1 + G.gate, floor: top, way: flight72(P) },
         flags: [{ x: P.inB + 60, floor: yA }, ...last.flags],
         // (it comes from the great water of the last storey, and is narrower the further down: BANDS_72)
-        wallWater: waters(BANDS_72, B, behind(SECOND_WALL, 110)),
+        wallWater: waters(BANDS_72, B, behind(SECOND_WALL, 110), SECOND_SET_72),
       },
     ],
   };

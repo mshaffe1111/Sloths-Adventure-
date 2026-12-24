@@ -1,9 +1,10 @@
 /** 7-2 "Brown Vines" (DIRECT-52; direct/level72.ts): it lays on both settings; both ways up every storey; each hop is one he can do; the crux cannot be skipped; and Easy asks no more than Normal */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { FIRST_WALL, flight72, GROUND_72, layout72, places72, SECOND_WALL, SILLS_72, STARTS_72, WALL_72, WALL_TOY_72, type Storey, type WallAt } from './direct/level72.ts';
+import { FIRST_SET_72, FIRST_WALL, flight72, GROUND_72, layout72, places72, SECOND_SET_72, SECOND_WALL, SILLS_72, STARTS_72, WALL_72, WALL_TOY_72, type Storey, type WallAt } from './direct/level72.ts';
 import { STONE } from './climbStones.ts';
 import { NOSE } from './sneeze.ts';
+import { endFace } from './groundPaint.ts';
 import { layDirect } from './direct/lay.ts';
 import { buildThreadFixtureStage, threadFixtureLevel } from './threadFixtureStage.ts';
 
@@ -92,5 +93,27 @@ test('the last picture: nine seconds at most, up past both noses and the great w
     assert.ok(way[way.length - 1].t <= 9, `${way[way.length - 1].t} s`);
     for (const n of layout72(s).beats.flatMap((b) => b.noses ?? []).filter((q) => q.x > P.B.x0)) assert.ok(n.y < low.y && n.y > high.y && Math.abs(n.x - low.x) < 180, `the nose at ${n.y}: passed on the way up`);
     assert.ok((low.y - high.y) / (high.t - low.t) < 1500, `${Math.round((low.y - high.y) / (high.t - low.t))} px a second`);
+  }
+});
+
+test('the walls: the rock of both faces is wide enough to be drawn at all; what stands in the old wall stands clear of every stone, and no storey has what the one below it has', () => {
+  for (const s of ['normal', 'easy'] as const) {
+    const P = places72(s), L = layout72(s), floors = L.beats.flatMap((b) => b.floors ?? []);
+    // (a bank open on both sides is painted between its two broken edges: 140 wide they crossed, and nothing was painted on five storeys, 12-24)
+    const faces = floors.filter((f) => f.thin && f.thin > 900 && f.x1 === P.A.far || f.thin && f.thin > 900 && f.x1 === P.B.far);
+    assert.equal(faces.length, 3, 'the first wall in two pieces, the second in one');
+    for (const f of faces) {
+      const l = endFace(7, f.x0, f.y, f.y + f.thin!, false, f.x1), r = endFace(7, f.x1, f.y, f.y + f.thin!, true, f.x0);
+      for (const [x, y] of l) if (y > f.y + 30) { const q = r.reduce((a, b) => (Math.abs(b[1] - y) < Math.abs(a[1] - y) ? b : a)); assert.ok(q[0] - x > 25, `${s}: the rock at x ${f.x0} is ${Math.round(q[0] - x)} px wide at y ${Math.round(y)}`); }
+    }
+    for (const [name, l, W, sets] of [['first', FIRST_WALL, P.A, FIRST_SET_72], ['second', SECOND_WALL, P.B, SECOND_SET_72]] as const) {
+      for (const [k, n, look, x, up, w] of sets) {
+        assert.ok(x - w / 2 >= 0 && x + w / 2 <= WALL_72.shaft, `${name} ${k}: the ${n} is out of the shaft`);
+const tall = w * { guardian: 1.86, urn: 1.75, arch: 1.12, bowl: 1.61, column: 0.52, roots: 0.88 }[n], low = n === 'roots' ? up - tall / 2 : up, high = low + tall;
+        for (const [sx, h] of l[k].stones) assert.ok(Math.abs(sx - x) >= w / 2 + 40 || h - 38 > high || h < low, `${name} ${k}: the ${n} stands behind the stone at ${sx}, ${h}`);
+        assert.ok(!sets.some((q) => q[0] === k + 1 && q[1] === n && q[2] === look), `${name}: the same ${n} on two storeys, one over the other`);
+        assert.ok(W.ys[k + 1] !== undefined);
+      }
+    }
   }
 });
