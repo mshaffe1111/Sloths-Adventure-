@@ -101,6 +101,22 @@ test('Meeca\'s album, one on each setting: on its shelf in the room of the ten f
   }
 });
 
+test('the fern\'s first words come as he first stands on the floor of its room, and go once he has climbed out of it (the lead, 12-24: they came as he was on his way out, and stayed nine seconds)', () => {
+  const b = footOf(ALBUM.flight), F = FLIGHTS[ALBUM.flight], tip = (q: { text: string }) => q.text.startsWith('That fern looks different!');
+  for (const s of SETTINGS) play(s === 'easy', (sim) => {
+    const at = (x: number, y: number, frames: number) => { sim.stand(x, y); for (let k = 0; k < frames; k++) sim.frame({}); };
+    const under = sim.platforms.filter((q) => !q.broken && Math.abs(q.y - Y(b)) < 1).sort((m, n) => m.x - n.x), f = layout78(s).beats[0].finds![0];
+    assert.ok(under.length && !sim.said.some(tip));
+    at(f.x - 200, Y(b), 4);
+    assert.ok(sim.said.some(tip), `${s}: said on the room's floor`);
+    at(f.x - 200, Y(b), 60); assert.ok(!sim.passed.some(tip), `${s}: and it stays while he is there`);
+    const next = sim.platforms.filter((q) => !q.broken && q.type === 'solid' && q.y < f.floor - 210 && q.y >= Y(b + F.high + 200) && q.width >= 60).sort((m, n) => n.y - m.y)[0];
+    at(next.x + next.width / 2, next.y, 6);
+    assert.ok(sim.passed.some(tip), `${s}: gone at h ${Math.round(TOWER78.foot - next.y)}`);
+    assert.equal(sim.said.filter(tip).length, 1, 'once');
+  });
+});
+
 test('two locks on the last shaft: nobody stands on the last floor without touching the face, and nobody gets from the stone on to the stair past it; and out of the shaft he climbs by plain hops', () => {
   const F = FLIGHTS[HARD], [a, b] = F.floor[0];
   // (a foot within 14 of a face is on it: twoWays.ts)
