@@ -20,7 +20,7 @@ export const PAD = {
    * down always climbs). Pad up used to be a jump there, so pushing up again on a trunk leapt off and a liana let go (polish report CT-2)
    */
   climbDy: 20,
-  /** on a trunk: a push this far sideways steers (and, held 0.35 s, hops off) wherever it began, if twice as far across as up or down (CT-4). A shorter one: PadInput.side */
+  /** on a trunk: a push this far sideways steers (and, held 0.35 s, hops off) wherever it began, if twice as far across as up or down (CT-4). A shorter one, on a wall he dug: PadInput.side */
   vineSideDx: 40,
   /** … once it has gone on this long (ms) */
   sideMs: 80,
@@ -86,6 +86,8 @@ export interface PadInputTarget {
   onVine: boolean;
   /** on a climbable net (net.ts): the Pad climbs any way there, across as well as up and down */
   onNet?: boolean;
+  /** on a wall he dug: there alone a push shorter than vineSideDx counts (PadInput.side) */
+  onDug?: boolean;
   triggerTouchMove(d: 'left' | 'right' | 'none'): void;
   triggerTouchDuck(on: boolean): void;
   triggerTouchUp(lean?: -1 | 0 | 1, holdMs?: number): void;
@@ -184,7 +186,7 @@ export class PadInput {
   }
 
   /**
-   * On a climb a push sideways is told by its way, not by its length (READ-1 on 7-6's claw wall, 12-24; touchGestures.ts sidePush): as far as it takes to walk (dead), twice as far across as up or
+   * On a wall he dug a push sideways is told by its way, not by its length (READ-1 on 7-6's claw wall, 12-24; touchGestures.ts sidePush): as far as it takes to walk (dead), twice as far across as up or
    * down, from here: where the thumb went down, or was as he took hold, or as its climb began or ended. A thumb left a little sideways by a climbing stroke is none (CT-4)
    */
   private side = { x: 0, y: 0 };
@@ -211,7 +213,7 @@ export class PadInput {
     // (on a net, across is a climb like up and down: a push that leans either way moves him that way too)
     if (this.inp.onVine && !this.inp.onNet && !(Math.abs(dx) >= PAD.vineSideDx && Math.abs(dx) >= 2 * Math.abs(dy))) {
       const far = (dx - this.side.x) * Math.sign(dx);
-      if (it.move === 'none' || padClimb(dx, dy) !== 0 || !(far > PAD.dead && far >= 2 * Math.abs(dy - this.side.y))) { it.move = 'none'; this.noPush(); }
+      if (!this.inp.onDug || it.move === 'none' || padClimb(dx, dy) !== 0 || !(far > PAD.dead && far >= 2 * Math.abs(dy - this.side.y))) { it.move = 'none'; this.noPush(); }
       else if (!this.long) {
         it.move = 'none';
         this.wait ??= window.setTimeout(() => { this.wait = undefined; this.long = true; this.pad(this.dx, this.dy); }, PAD.sideMs);

@@ -53,10 +53,10 @@ export const S76 = {
 } as const;
 /** the lead's lines (w7-words.md, ruled 12-23: never inside a picture): the first as he steps out of a dig in which he held a stone up, the second once the first hall has fallen */
 export const SAYS_76 = [[DIG_HELD, 'I hold it up. Then I go.'], [DUG_MOMENTS.fell, 'What I dig in there falls out here.']] as const;
-/** the second dig asks for something else than the first (nobody to send home, only the face to reach): said on the way to it, and read before it opens (the lead, 12-24) */
-export const NO_CATS = 'No cats this time. Just reach him.';
-/** 4: whoever stands or pushes at the wall that ends the road, so long (s), while the way on is still over his head behind him (READ-1; the lead, 12-24) */
-export const DEAD_END = { text: 'Dead end. That cracked stone above me?', after: 5, near: 110 } as const;
+/** the second dig asks for something else than the first (nobody to send home; he has to stand beside the face): said on the way to it, and read before it opens. Where, not only what: READ-1 went and stood on top of him (the lead, 12-24) */
+export const NO_CATS = 'No cats this time. I just want to sit beside him.';
+/** 4: whoever stands or pushes at the wall that ends the road, so long (s), while the way on is still over the road behind him (wherever it can be said, `near` the wall, the stone is behind) (READ-1; the lead, 12-24) */
+export const DEAD_END = { text: 'Dead end. That cracked stone behind me?', after: 5, near: 110 } as const;
 const HALL_WIDE = 9 * BAY.w;
 
 /** where things stand, for the tests, the stills and the practice hands */

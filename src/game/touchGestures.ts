@@ -317,6 +317,8 @@ export interface GestureEnv {
    * flick up and over still lets go, as off a trunk
    */
   onNet?(): boolean;
+  /** he holds a wall of a hall he dug (dugHall.ts): the way on lies round its foot and along its roof as often as up it, so a plain push sideways counts (sidePush) */
+  onDug?(): boolean;
   /** who owns the thumbs now (thumbs.ts), or null: while somebody does, every finger is its and nothing here is said */
   thumbs?(): ThumbReader | null;
   /**
@@ -1044,7 +1046,7 @@ export class TouchGestures {
   }
 
   /**
-   * ON A CLIMB A PUSH IS TOLD BY ITS WAY, NOT BY ITS LENGTH OR HASTE (READ-1 on 7-6's claw wall, 12-24: 60 px to the side, held, did nothing; only a quick 40 px did). As far
+   * ON A WALL HE DUG A PUSH IS TOLD BY ITS WAY, NOT BY ITS LENGTH OR HASTE (READ-1 on 7-6's claw wall, 12-24: 60 px to the side, held, did nothing; only a quick 40 px did). As far
    * as it takes to walk (moveDead), and twice as far across as up or down, from where the thumb last rested or its climb began or ended: a climbing stroke that leans is none
    */
   private sidePush(f: Finger): boolean {
@@ -1057,8 +1059,8 @@ export class TouchGestures {
     return Math.abs(mx) >= TUNING.sideGoPx && Math.abs(mx) >= 2 * Math.abs(my);
   }
   private rests(f: Finger) { f.rx = f.x; f.ry = f.y; f.sideT = NaN; }
-  /** he holds something he climbs that hangs still: a vine, a trunk, a claw wall (not a swinging liana, not a net: there any slide sideways counts) */
-  private still(): boolean { return this.vine() && !this.env?.onSwing?.() && !this.net(); }
+  /** he holds a wall he dug, and ONLY there is a push told so: on a tree, a vine or a liana a resting thumb that rolls 18 px must not drop him (READ-1 on 5-2 and 1-5; the lead, 12-24), they keep trunkSide's distances */
+  private still(): boolean { return this.vine() && !!this.env?.onDug?.(); }
 
   private setDir(d: 'left' | 'right' | 'none') {
     if (d === this.heldDir) return;
@@ -1082,7 +1084,7 @@ export class TouchGestures {
     const still = this.still(), was = this.heldDir;
     if (still && this.sidePush(f)) {
       if (this.heldDir === 'none') { f.ax = f.rx; dx = Math.max(-TUNING.reanchor, Math.min(TUNING.reanchor, f.x - f.rx)); }
-    } else if (still && !this.trunkSide(f)) {
+    } else if (this.vine() && !this.env?.onSwing?.() && !this.net() && !this.trunkSide(f)) {
       if (this.heldDir === 'none') dx = Math.max(-TUNING.moveDead, Math.min(TUNING.moveDead, dx));
       else if ((this.heldDir === 'right' ? -dx : dx) > TUNING.moveDead) dx = 0;
     }

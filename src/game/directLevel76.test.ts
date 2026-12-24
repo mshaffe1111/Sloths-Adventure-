@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { chairToy } from './direct/chairsToy.ts';
 import { CEIL } from './ceilingStone.ts';
 import { DEAD_END, LEVEL_76, level76Layout, MARKS_76, NO_CATS, S76, SAYS_76 } from './direct/level76.ts';
-import { WALL, pictureOpens } from './pieces/picturePiece.ts';
+import { heardAfter, pictureOpens } from './pieces/picturePiece.ts';
 import { CEILING_MOMENTS } from './pieces/ceilingPiece.ts';
 import { BAY, DUG_MOMENTS, FALLS, leftOf, topOf, type DugHall } from './dugHall.ts';
 import { hallCosts } from './direct/hallCosts.ts';
@@ -153,7 +153,7 @@ test('3: the rule has changed, and he says so on the way to the second carving: 
     for (let k = 0; k < 30 * 8 && !pic.run; k++) { r.frame({ right: r.p.x < h.x0 + BAY.w / 2 - 40 }); open = r.t; }
     assert.ok(pic.run, 'it opens'); assert.ok(moments.includes(pictureOpens(1)));
     assert.deepEqual(r.said.map((q) => q.text), [NO_CATS]);
-    assert.ok(open - r.said[0].t >= WALL.hears && open - r.said[0].t < WALL.hears + 0.6, `${s}: up ${(open - r.said[0].t).toFixed(1)} s before it opens`);
+    assert.ok(open - r.said[0].t >= heardAfter(NO_CATS) && open - r.said[0].t < heardAfter(NO_CATS) + 0.6, `${s}: up ${(open - r.said[0].t).toFixed(1)} s before it opens`);
     for (let k = 0; k < 40; k++) r.frame({}); for (let k = 0; k < 200 && pic.run; k++) r.frame({ left: true });
     assert.ok(!pic.run, 'out again'); const away = r.t; let again = NaN;
     for (let k = 0; k < 30; k++) r.frame({ left: true }); for (let k = 0; k < 30 * 6 && !pic.run; k++) { r.frame({ right: r.p.x < h.x0 + BAY.w / 2 - 40 }); again = r.t; }
@@ -169,6 +169,7 @@ test('4: whoever stands or pushes at the wall that ends the road for five second
     for (let k = 0; k < 30 * 14; k++) { r.frame({ right: how === 'pushes' }); if (e.travelLook) { look++; const v = e.guideView({}); if (!v.storyPanel && !v.light?.held && !v.reveal) shown++; } }
     const said = r.said.filter((q) => q.text === DEAD_END.text);
     if (how === 'knows') { assert.equal(said.length, 0); continue; }
+    assert.ok(M.k1 - DEAD_END.near > M.k0 + 2 * CEIL.w, 'the cracked stone is behind him wherever he can say it');
     assert.equal(said.length, 1, `${s}, ${how}`); assert.ok(Math.abs(said[0].t - t0 - DEAD_END.after) < 0.8, `${(said[0].t - t0).toFixed(1)} s`);
     assert.ok(r.p.x >= x0 - 1 && r.p.x < M.k1); console.log(`# ${s} ${how}: said after ${(said[0].t - t0).toFixed(1)} s, looked ${(look / 30).toFixed(1)} s, view ${e.camera.viewportWidth.toFixed(0)}`);
     assert.equal(shown, look, 'and its card stays up while it looks');

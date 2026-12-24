@@ -1,7 +1,7 @@
 /**
- * WHEREVER HE HOLDS ON, A SIDEWAYS PUSH COUNTS AS IT DOES WHEN HE WALKS (READ-1 on 7-6's claw wall, 12-24: a thumb pushed 60 px and held was not read at all, ENG-W6MUD's sideways hands hung there for
- * good). The whole touch chain on the real engine, upright and sideways, and the Pad: a vine, two side by side, a liana, a net, a dug wall under its roof, that roof. And the other half of it, Matt's
- * rule: straight up or down always climbs, so a climbing thumb that hooks or leans is no push.
+ * ON A WALL HE DUG A PLAIN PUSH TO THE SIDE COUNTS; ON A TREE A RESTING THUMB THAT ROLLS DOES NOT (READ-1, 12-24: on 7-6's claw wall a thumb pushed 60 px and held was not read at all; and with that cured on
+ * every climb, 18 px of a resting thumb dropped him off the trees of 5-2 and 1-5. The lead: only on a dug hold). The whole touch chain on the real engine, upright and sideways, and the Pad (touchGestures.ts
+ * sidePush, padControl.ts side; ENG-W6LIGHTS, narrowed by ENG-W7DIG). And Matt's rule: straight up or down always climbs, so a climbing thumb that hooks or leans is no push.
  */
 import './headlessDom.ts';
 import test from 'node:test';
@@ -52,6 +52,7 @@ const HOLDS: Record<string, { make: (w: number) => TouchRig; ready?: (r: TouchRi
   'a dug wall, under its roof': { make: dug('wall'), done: (r, x) => !!r.p.hanging && x - r.p.x > 20, ways: [-1] },
   'a dug roof': { make: dug('roof'), done: (r, x, d) => !!r.p.hanging && (r.p.x - x) * d > 20 },
 };
+const DUGS = ['a dug wall, under its roof', 'a dug roof'];
 function all<T>(fn: () => T): T {
   DIRECT_LEVELS[NET_TOY] = { id: NET_TOY, layouts: [{ normal: netToyLayout('normal'), easy: netToyLayout('easy') }] };
   const lay = dugLayout(HALL); DIRECT_LEVELS[DUG_TOY] = { id: DUG_TOY, layouts: [{ normal: lay, easy: lay }] };
@@ -64,13 +65,34 @@ function push(what: string, way: Way, w: number, d: 1 | -1, px: number, ms: numb
   return { did, words: r.words().join(' ') };
 }
 
-test('a push of 18 px and more, quick, plain or slow, and held, does on everything he holds what it does on the ground: off a vine, over to the next, round the net, along the roof', () => all(() => {
+/** on the hall's right wall, 60 px under its roof */
+function low(w: number): TouchRig {
+  const r = HOLDS[DUGS[0]].make(w), e = r.r.e as unknown as { dugHold: { hy: number }; dugFrom: { y: number } };
+  e.dugHold.hy += 60; r.p.y += 60; e.dugFrom.y += 60; r.clear(); r.run(200); return r;
+}
+
+test('a push of 18 px and more, quick, plain or slow, and held, does its work on the wall he dug and along its roof, as on the ground', () => all(() => {
   const bad: string[] = [];
-  for (const what of Object.keys(HOLDS)) for (const [way, w] of WAYS) for (const d of HOLDS[what].ways ?? ([1, -1] as const)) for (const [px, ms] of [[18, 60], [18, 400], [25, 400], [60, 400], [60, 1000], [110, 200]]) {
+  for (const what of ['the ground', ...DUGS]) for (const [way, w] of WAYS) for (const d of HOLDS[what].ways ?? ([1, -1] as const)) for (const [px, ms] of [[18, 60], [18, 400], [25, 400], [60, 400], [60, 1000], [110, 200]]) {
     const q = push(what, way, w, d, px, ms);
     if (!q.did) bad.push(`${what}, ${way} ${w}: ${px * d} px in ${ms} ms: ${q.words}`);
   }
   assert.deepEqual(bad, []);
+}));
+test('on a tree a thumb that rested 0.6 s and rolls 18 to 60 px to the side, and stays there, does not drop him, nor hand him to the next one (READ-1 on 5-2 and 1-5; the Pad to its 40 px)', () => all(() => {
+  const bad: string[] = [];
+  for (const what of ['a vine', 'two vines']) for (const [way, w] of WAYS) for (const d of [1, -1]) for (const px of [18, 25, 38, ...(way === 'pad' ? [] : [50, 60])]) for (const ms of [250, 400, 1000]) for (const from of ['rest', 'climb'] as const) {
+    // (a stroke of 40 px and more at 0.3 px a ms is a steer there, as it always was: trunkSidePx, trunkSideSpeed)
+    if (px / ms >= 0.2) continue;
+    const H = HOLDS[what], r = H.make(w); H.ready!(r); r.clear(); r.run(200);
+    const x = r.p.x; let off = false;
+    thumb(r, way, [...(from === 'climb' ? [[200, 0, -50] as [number, number, number], [260, 0, 0] as [number, number, number]] : []), [900, 0, 0], [900 + ms, px * d, 0]], 1500, () => { off ||= !r.p.climbing || Math.abs(r.p.x - x) > 5; });
+    if (off) bad.push(`${what}, ${way} ${w}, ${from}: ${px * d} px in ${ms} ms: ${r.words().join(' ')}`);
+  }
+  assert.deepEqual(bad, []);
+}));
+test('and off a tree he gets as he always did: a quick stroke of 60 px, held, touch and Pad', () => all(() => {
+  for (const [way, w] of WAYS) for (const d of [1, -1] as const) { const q = push('a vine', way, w, d, 60, 120); assert.ok(q.did, `${way} ${w} ${d}: ${q.words}`); }
 }));
 test('up or down always climbs: a stroke that begins with a hook to the side, or leans, or creeps to the side while it is held, neither drops him off a vine nor hands him to the next one, and he climbs', () => all(() => {
   const bad: string[] = [], strokes: Record<string, Array<[number, number, number]>> = {
@@ -90,5 +112,15 @@ test('at the claw wall under its roof: up and then to the side in one touch take
     const r = HOLDS['a dug wall, under its roof'].make(w), x = r.p.x; let on = false; r.clear(); r.run(200);
     thumb(r, way, [[200, 0, -30], [500, 0, -30], [900, -60, -30]], 900, () => { on ||= !!r.p.hanging && x - r.p.x > 20; });
     assert.ok(on, `${way} ${w}: ${r.words().join(' ')}`);
+  }
+}));
+test('up the wall he dug a thumb that leans 20 or 25 degrees, or begins with a hook, climbs and stays on it, and does not slide off along the roof; up and over still leaps, the Pad too', () => all(() => {
+  for (const [way, w] of WAYS) {
+    for (const [name, pts] of Object.entries({ '20 over': [[300, -33, -90]], '25 over': [[300, -42, -90]], 'a hook': [[60, -18, -4], [260, -24, -90]] } as Record<string, Array<[number, number, number]>>)) {
+      const r = low(w), x = r.p.x, y = r.p.y, e = r.r.e as unknown as { dugHold: DugHold | null }; let off = false;
+      thumb(r, way, pts, 1200, () => { off ||= e.dugHold?.on !== 'wall'; });
+      assert.ok(!off && r.p.x === x && r.p.y < y - 40, `${way} ${w}, ${name}: ${off ? 'off the wall' : ''} ${Math.round(r.p.x - x)}, up ${Math.round(y - r.p.y)}`);
+    }
+    const r = low(w), e = r.r.e as unknown as { dugHold: DugHold | null }; let go = false; thumb(r, way, [[90, -60, -60]], 500, () => { go ||= !e.dugHold; }); assert.ok(go, `${way} ${w}: up and over lets go`);
   }
 }));
