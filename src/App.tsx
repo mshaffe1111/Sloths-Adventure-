@@ -750,7 +750,7 @@ export default function App() {
   if (import.meta.env.DEV && typeof window !== 'undefined') {
     (window as unknown as { __story?: (id: string, screen: string) => void }).__story = (id: string, scr: string) => {
       const lvl = id === THORNBARK_LEVEL.id ? THORNBARK_LEVEL : allLevels.find((l) => l.id === id);
-      if (!lvl) return;
+      if (!lvl || (/^boss_(intro|card)$/.test(scr) && !bossSpeaksFirst(lvl))) return;
       setActiveLevel(lvl);
       // ('boss_card': the guardian's card that follows its scene)
       setBossCard(scr === 'boss_card');
