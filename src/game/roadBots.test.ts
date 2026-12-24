@@ -8,6 +8,10 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { CHAIR_WALL_TOY, chairWallLayout } from './direct/chairWallHarness.ts';
 import { DIG_TOY, digHallLayout } from './direct/digHarness.ts';
+import { LEVEL_76, level76Layout, MARKS_76 } from './direct/level76.ts';
+import { chairToy } from './direct/chairsToy.ts';
+import { findRoute } from '../../tools/inspect/route.ts';
+import { KNOCK_SKILL } from '../../tools/inspect/knockSkill.ts';
 import { handOf, orderFor, PICTURE_SKILL, picturesOf } from '../../tools/inspect/pictureSkill.ts';
 import { CHAIR_SKILL, chairsOf } from '../../tools/inspect/chairSkill.ts';
 
@@ -51,4 +55,26 @@ test('every hand seats the five in an order of its own, and the one that must be
   for (const o of [...all, ...ends]) assert.deepEqual([...o].sort((a, b) => a - b), [0, 2, 4, 6, 8]);
   assert.ok(new Set(all.map(String)).size > 20, 'too few orders');
   assert.ok(ends.every((o) => o[4] === 8));
+});
+// (seed 29 stood on the second storey and looked for the way through the rock he had climbed)
+for (const [bot, setting, seed] of [['expert', 'normal', 29], ['middle', 'normal', 1], ['child', 'easy', 1]] as const) test(`7-6 whole, ${bot}, ${setting}: three digs, the tiles under the low roof, the stones he knocks down, the palm; never more than three put back`, () => {
+  const { r, pics } = road(bot, setting, seed, LEVEL_76, level76Layout);
+  assert.ok(r.pass && r.rescues === 0, `${r.end}, rescued at ${r.rescueXs}: ${r.rescueWhat}`);
+  assert.deepEqual(pics.map((q) => q.done), [true, true, true]);
+  assert.ok((r.putBacks?.length ?? 0) <= 3, `${r.putBacks}`);
+});
+test('7-6 without the skill for what gives way: nobody comes to the door by himself', () => {
+  KNOCK_SKILL.on = false;
+  try { assert.ok(!road('middle', 'normal', 1, LEVEL_76, level76Layout).r.pass); } finally { KNOCK_SKILL.on = true; }
+});
+test("the bots' route through 7-6 is his: down into each hall, never over the wall of a doorway or its roof, up through the ceilings and not through the rock beside them, up with the palm", () => {
+  for (const set of ['normal', 'easy'] as const) {
+    const sim = chairToy(LEVEL_76, level76Layout, set), stage = (sim.e as unknown as { currentStage: Parameters<typeof findRoute>[0] }).currentStage, R = findRoute(stage), M = MARKS_76[set], y4 = M.beats[3].y;
+    assert.equal(R.traced, 'check');
+    const at = (x: number) => R.segs.filter((q) => Math.min(q.x0, q.x1) <= x && Math.max(q.x0, q.x1) >= x).map((q) => Math.min(q.y0, q.y1));
+    for (const h of M.halls) assert.ok(at(h.x0 + 1400).every((y) => y === h.out), `hall at ${h.x0}: ${at(h.x0 + 1400)}`);
+    assert.ok(at((M.once.a + M.once.c) / 2).every((y) => y > y4 - 20), `over the roof of the tiles: ${at((M.once.a + M.once.c) / 2)}`);
+    assert.ok(at(M.once.k1 + 100).every((y) => y < y4 - 100), `through the rock: ${at(M.once.k1 + 100)}`);
+    assert.ok(R.segs.some((q) => q.x1 > M.palm.b && q.y1 < M.palm.F - 500));
+  }
 });

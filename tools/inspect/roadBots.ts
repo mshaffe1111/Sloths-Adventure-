@@ -2,24 +2,26 @@
  * THE BOTS ON 7-3's ONE ROAD (ENG-W6LIGHTS, by the lead's order 12-23; direct/chairWallHarness.ts 'road'): castBots' five on the real engine, both settings, from the bird to the door: two carvings they go
  * into (pictureSkill.ts, played by ENG-W7DIG's pictureHand.ts) and the walls their own order makes (chairSkill.ts). One line a run: how long, where the time went, what a wrong chair cost. A run PASSES
  * when it is at the door with no rescue. The stage's clock stands while he is in a carving (castBots' time leaves it out): the time here is the whole one, both. The toy is found by id while the run lasts (realPlay.ts withFixtureConfig).
+ *   --road 7-6: DIRECT-58's whole level in gray. --input fake | touch | pad: how his presses reach the engine (castBots.ts)
  *   --road channel: the first climb and the way down over water. A miss is a heart there.
  *   --road dig | dig-short | dig-second | dig-deep | dig-three: ENG-W7DIG's digs (7-6) and the halls that fall, in place of it.
  *   npx tsx tools/inspect/roadBots.ts [--road chairs] [--seeds 1-12] [--bots kid,adult,child,middle,expert] [--part 1/4] [--json]
  */
 import '../../src/game/headlessDom.ts';
-import { castRun, CAST_BOTS } from './castBots.ts';
+import { castRun, CAST_BOTS, type CastInput } from './castBots.ts';
 import { withFixtureConfig } from '../../src/game/realPlay.ts';
 import { DIRECT_LEVELS } from '../../src/game/direct/registry.ts';
 import { threadFixtureLevel } from '../../src/game/threadFixtureStage.ts';
 import { CHAIR_WALL_TOY, chairWallLayout } from '../../src/game/direct/chairWallHarness.ts';
 import { DIG_TOY, digHallLayout, isDig } from '../../src/game/direct/digHarness.ts';
+import { LEVEL_76, level76Layout } from '../../src/game/direct/level76.ts';
 import { picturesOf } from './pictureSkill.ts';
 import { chairsOf } from './chairSkill.ts';
 
 const arg = (k: string, d: string) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
-const [a, b] = arg('--seeds', '1-12').split('-').map(Number), seeds = Array.from({ length: (b ?? a) - a + 1 }, (_, i) => a + i), bots = arg('--bots', Object.keys(CAST_BOTS).join(',')).split(','), [part, parts] = arg('--part', '1/1').split('/').map(Number), json = process.argv.includes('--json'), road = arg('--road', 'chairs'), chairs = road === 'chairs' || road === 'channel', id = chairs ? CHAIR_WALL_TOY : DIG_TOY;
-if (!chairs && !isDig(road)) throw new Error(`no road '${road}'`);
-const lay = (s: 'normal' | 'easy', seed: number) => (chairs ? chairWallLayout(s, road === 'channel' ? 'channel' : 'road', undefined, seed) : digHallLayout(s, road, seed));
+const [a, b] = arg('--seeds', '1-12').split('-').map(Number), seeds = Array.from({ length: (b ?? a) - a + 1 }, (_, i) => a + i), bots = arg('--bots', Object.keys(CAST_BOTS).join(',')).split(','), [part, parts] = arg('--part', '1/1').split('/').map(Number), json = process.argv.includes('--json'), road = arg('--road', 'chairs'), chairs = road === 'chairs' || road === 'channel', id = chairs ? CHAIR_WALL_TOY : road === '7-6' ? LEVEL_76 : DIG_TOY, input = arg('--input', 'fake') as CastInput;
+if (!chairs && road !== '7-6' && !isDig(road)) throw new Error(`no road '${road}'`);
+const lay = (s: 'normal' | 'easy', seed: number) => (chairs ? chairWallLayout(s, road === 'channel' ? 'channel' : 'road', undefined, seed) : road === '7-6' ? level76Layout(s) : digHallLayout(s, road, seed));
 let runs = 0, passes = 0, j = 0;
 for (const bot of bots) for (const setting of ['normal', 'easy'] as const) {
   if (!CAST_BOTS[bot]?.[setting] || j++ % parts !== part - 1) continue;
@@ -27,7 +29,7 @@ for (const bot of bots) for (const setting of ['normal', 'easy'] as const) {
   for (const seed of seeds) {
     // (each seed its own giants: the carvings' seed is the run's)
     DIRECT_LEVELS[id] = { id, layouts: [{ normal: lay('normal', seed), easy: lay('easy', seed) }] };
-    const r = withFixtureConfig(threadFixtureLevel(id), () => castRun(bot, setting, id, seed)), P = picturesOf(), C = chairsOf();
+    const r = withFixtureConfig(threadFixtureLevel(id), () => castRun(bot, setting, id, seed, input)), P = picturesOf(), C = chairsOf();
     const inside = P.reduce((t, q) => t + q.seconds, 0), whole = r.time + inside;
     runs++; if (r.pass) { passes++; times.push(Math.round(whole)); outs.push(P.filter((q) => !q.done).length); wrongs.push(C.wrong); fell.push(...C.fell); }
     const line = `${bot} ${setting} ${seed}: ${r.pass ? 'PASS' : `FAIL ${r.end}`} ${whole.toFixed(0)} s, ${r.time.toFixed(0)} of them outside; carvings ${P.map((q) => `${q.seconds.toFixed(0)}${q.done ? '' : '-'}`).join(' ') || 'none'}; climbs ${C.climbs}, falls ${C.falls}${C.falls ? ` (${C.fell.join('; ')})` : ''}, wrong ones ${C.wrong}; rescues ${r.rescues}, put back ${r.putBacks?.length ?? 0}, hits ${r.hits}, lives ${r.lives}`;

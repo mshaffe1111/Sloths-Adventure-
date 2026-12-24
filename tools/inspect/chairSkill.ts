@@ -31,14 +31,15 @@ export class Thumbs {
   private gauss() { return Math.sqrt(-2 * Math.log(this.r())) * Math.cos(2 * Math.PI * this.r()); }
   private late(): number { return Math.max(0, Math.round((this.who.thumb[0] + this.who.thumb[1] * this.gauss()) * 30)); }
   private letGo(): number { const w = this.who; return Math.max(w.releaseMax[0], Math.min(w.releaseMax[1], Math.round(Math.exp(w.release[0] + w.release[1] * this.gauss())))); }
-  pad(want: HopPad): HopPad {
+  /** `keeps`: he means to keep his thumb down (his leaf) */
+  pad(want: HopPad, keeps = false): HopPad {
     const w = want.left ? -1 : want.right ? 1 : 0;
     if (w !== this.next) { this.next = w; this.turnIn = w ? this.late() : this.letGo(); }
     if (this.turnIn >= 0 && this.turnIn-- === 0) this.dir = this.next;
     if (want.press && this.pressIn < 0) this.pressIn = this.late();
     const press = this.pressIn >= 0 && this.pressIn-- === 0;
     if (press) this.held = Math.round(Math.max(MIN_TOUCH_JUMP_HOLD_MS / 1000, this.who.holdQ ? drawQ(this.r, this.who.holdQ) : this.who.hold[0] + this.who.hold[1] * this.gauss()) * 30);
-    return { ...(this.dir < 0 ? { left: true } : this.dir > 0 ? { right: true } : {}), ...(press ? { press: true } : {}), jump: this.held-- > 0 };
+    return { ...(this.dir < 0 ? { left: true } : this.dir > 0 ? { right: true } : {}), ...(press ? { press: true } : {}), jump: this.held-- > 0 || (keeps && this.pressIn < 0) };
   }
 }
 export interface ChairPlay { climbs: number; falls: number; wrong: number; /** where he fell from, and what he was after */ fell: string[] }
