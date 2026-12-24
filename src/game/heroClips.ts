@@ -70,12 +70,17 @@ function load(name: string): Promise<void> {
   );
   return p;
 }
-/** start loading every clip (called when a stage starts with the clips switched on) */
+/** what he only does after standing still for seconds, or at the exit: 3.1 of his 5 MB. Asked for when the stage has opened, so that a first visit's line carries the level's own pictures first;
+ *  one that is not in yet is not played (hasClip) */
+export const LATE_CLIPS: readonly string[] = [...IDLE_CLIPS, 'cheer'];
+/** start loading the clips he may need from the first step (called when a stage starts with the clips switched on) */
 export function warmHeroClips() {
   if (!heroClipsEnabled()) return;
-  for (const n of Object.keys(HERO_CLIPS)) load(n);
+  for (const n of Object.keys(HERO_CLIPS)) if (!LATE_CLIPS.includes(n)) load(n);
   loadClimb2();
 }
+/** and the rest, once the stage is open (App.tsx) */
+export function warmLateClips(): void { if (heroClipsEnabled()) for (const n of LATE_CLIPS) void load(n); }
 /**
  * The clip sheet at this address, held (plainSheets.ts: the stage's wait waits for this very copy, and its warm-up draws it, so no second
  * picture of the same sheet is decoded beside it); null for any other address.
