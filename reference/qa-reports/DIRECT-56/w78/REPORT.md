@@ -2,6 +2,15 @@
 
 **TAKE COMMITS, NEVER THIS BRANCH'S HEAD.** `t-direct-56` keeps my work; its newest tree is World 7's base with my reports, and that base does not hold 6-7's last cures yet. Merging the head would take them out again.
 
+## Painted, with its one line (12-24, 1:31 PM ET)
+
+`1f42f8d5694d1bff5c20908aebd12fdde4fc574d`, four commits straight on the one World 7 tree (t-eng-w6a `40f1b5c0f6`, which holds the album): Pokey's line, and ENG-W6LEAF's three of paint (their `2a2a7253b`).
+
+- **The line:** "You take that side. I'll knock.", Pokey, once, as his friend is in at his own door, thanked in 7-5 or not. Nothing else is said in the level.
+- **Played by a recorded touch on the built page, painted:** Normal upright 181 s, Easy sideways 176 s, foot to door, the album fetched on the way, no heart lost, not a pixel off the recording. Stills: `painted-play-upright.jpg`, `painted-play-sideways.jpg`. The fern before he has it: `album-in-the-room.jpg` (ENG-W6LEAF's still, left picture).
+- One clash settled by keeping both sides: `sentryArt.ts` (ENG-W7SENTRY's z and yawn, ENG-W6LEAF's two lights).
+- Not run: the whole suite, the lock, the frame time on this hash (ENG-W6LEAF measures it against 4-3). No real thumb.
+
 ## The album, and no place he cannot get out of (12-24, 1:16 PM ET)
 
 `35104d6fce0f267a181bd99199ee4c3c26795ff5`, one commit straight on `w7base-3rc10` (`5f64c2b238691eca5018d860af17600fdf210d8c`): `level78.ts` and its test.

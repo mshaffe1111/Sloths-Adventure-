@@ -22,8 +22,9 @@ FLIGHTS.forEach((f: any, i: number) => {
   f.ledges.forEach((l: any, j: number) => add('ledge', l.at, b + l.up, j)); add('stone', f.stone, b + f.out); (f.then ?? []).forEach((l: any, j: number) => add('then', l.at, b + l.up, j));
   const next = FLIGHTS[i + 1]; f.floor.forEach((q: Sp) => add('floor', q, b + f.high)); if (next && !!next.inside !== me) { add('floor', [0, 300], b + f.high, 0, !me); add('floor', [225, 345], b + f.high, 0, me); }
 });
-STAIR.forEach((l: any, j: number) => nodes.push({ i: N, k: 'stair', j, in: false, a: l.at, h: LAST + l.up })); nodes.push({ i: N, k: 'top', j: 0, in: false, a: [150, 320], h: TOP });
+STAIR.forEach((l: any, j: number) => nodes.push({ i: N, k: 'stair', j, in: false, a: l.at, h: LAST + l.up })); nodes.push({ i: N, k: 'top', j: 0, in: false, a: [150, 320], h: TOP }, { i: N, k: 'top', j: 1, in: true, a: [0, 320], h: TOP });
 CROSSINGS.forEach((i: number) => { const b = footOf(i), me = !!FLIGHTS[i].inside, low = b - (footOf(i) - footOf(i - 1) - (FLIGHTS[i - 1].his ?? 240)); nodes.push({ i, k: 'low', j: 0, in: me, a: [0, 300], h: low }, { i, k: 'low', j: 1, in: me, a: me ? [10, 65] : [90, 160], h: b - 80 }); });
+nodes.push({ i: ROOM, k: 'way', j: 9, in: true, a: [0, 50], h: footOf(ROOM) + 150 });
 const mid = (a: Sp) => (a[0] + a[1]) / 2;
 
 function climb(hand: string, seed: number, easy: boolean, cap = 700, wild = 0, lose = NaN) {
@@ -31,7 +32,7 @@ function climb(hand: string, seed: number, easy: boolean, cap = 700, wild = 0, l
     const sim: any = new RealPlay(ID, 1); sim.safe = false; delete sim.e.updateCamera; sim.useRealInput(); for (let q = 0; q < 60; q++) sim.frame({}); const pads: any[] = []; { const o = sim.frame.bind(sim); sim.frame = (q: any = {}) => { pads.push({ ...q }); o(q); }; } const p = sim.p, w = sim.e.pieces.find((q: any) => q.kind === 'ways'), H = HANDS[hand], r = rnd(seed), off = (n: number) => (r() * 2 - 1) * n;
     const X = () => p.x - TOWER78.x0, h = () => TOWER78.foot - p.y, s = () => w.runs[0], row = w.rows[0], isIn = () => X() > 320, U = () => (isIn() ? 640 - X() : X());
     let t = 0, still = 0, log2: string[] = [], worst = 0, worstAt = '', high = 0, act = '', knewWind = false, knewLight = false, knewTile = hand === 'sure', blind = false, waited = 0, dwell = H.first, hp = p.hp, hearts = 0; const fell: string[] = [], at: string[] = [], waits = Array(N + 1).fill(0);
-    let inside = false, done = 0;
+    let inside = false, done = 0, got = false;
     const over = () => sim.e.exitTotemReached || t > cap;
     const f = (pad: any) => { sim.frame(pad); t += DT; if (process.env.ST && Object.keys(pad).length && still > 2.8) console.log('  still', still.toFixed(1), 'till', t.toFixed(1), 'h', Math.round(h()), act, 'he', s().at, s().doing); still = Object.keys(pad).length ? 0 : still + DT; if (still > worst) { worst = still; worstAt = `h${Math.round(h())} ${act}`; } if (p.hp < hp) hearts++; hp = p.hp;
       if (p.grounded) { if (process.env.TR && Math.abs(h() - high) > 20) console.log(t.toFixed(1), act, 'u', Math.round(U()), 'h', Math.round(h()), 'he', s().at, s().doing, 'hp', p.hp);
@@ -81,8 +82,8 @@ function climb(hand: string, seed: number, easy: boolean, cap = 700, wild = 0, l
         if (!F(i) && !(blind && !called(i))) return toFace(G.first!.at, b + (G.first!.up ?? 0));
         const sp = b + (G.spot ?? 0);
         if (!called(i) && (G.spot ?? 0) < 0 && !blind && here?.k === 'floor') return ['down onto his stone', () => { for (let k = 0; k < 60 && !over() && h() > y - 40; k++) f(U() < 262 ? side(1) : {}); }];
-        if (!called(i) && (G.spot ?? 0) >= 0) {
-          if (G.clock && !process.env.RUNS && (s().at !== `s${i}` || s().doing !== 'waits')) return ['looks at his friend', () => pause(0.1)];
+        if ((!called(i) || (G.clock && here?.k === 'floor')) && (G.spot ?? 0) >= 0) {   // (fallen off the hard place: up to its tile again, the stone called or not; ENG-BOTS2)
+          if (G.clock && !process.env.RUNS && (rank(s().at) < rank(`s${i}`) || (s().at === `s${i}` && s().doing !== 'waits' && s().doing !== 'rides'))) return ['looks at his friend', () => pause(0.1)];
           if (G.way && here?.k === 'floor') return ['up to the knocking place', () => hop(mid(G.way![0].at), b + G.way![0].up - y)];
           if (G.sill && here?.k !== 'spot') return ['to the sill', () => { if (G.way) { go(here!.a[1] - 12); hop(262, sp - y); } else if ((G.spot ?? 0) > 60) { go(170); hop(258, sp - y); } else { go(Math.min(FLIGHTS[i - 1].floor[0][1] - 12, 262)); hop(262, 30); } if (G.crack || G.clock) push(); }];
           return knock();
@@ -98,19 +99,23 @@ function climb(hand: string, seed: number, easy: boolean, cap = 700, wild = 0, l
         if (s().at === 'top' && y > TOP - 14) return s().ended ? ['into the door', () => { goX(588); f({}); }] : ['beside him', () => { if (Math.abs(X() - 440) > 12) goX(440); else pause(0.1); }];
         if (!here) return ['lost', () => { if (r() < 0.5) go(u + (r() < 0.5 ? -50 : 50)); else hop(r() * 280, 150); }];
         const i = here.i;
+        // (BOOK=1: up to Meeca's album in the room of the ten friends)
+        if (process.env.BOOK && !got && i === ROOM - 1 && here.k === 'floor') return ['up to the album', () => { go(95); hop(24, 150); if (h() > here!.h + 100) { for (let k = 0; k < 60 && !got; k++) { f({ down: true }); got = sim.stage.collectibles.some((c: any) => c.findId === 'w7_book' && c.collected); } } }];
+        if (here.k === 'way' && here.j === 9) return drop(110);
         // (through a window before his friend was called up to it: back out to the face)
         if (here.k === 'low') return ['the step back up', () => (here.j ? hop(here.in ? 38 : 180, 80) : (go(here.in ? 38 : 125), hop(here.in ? 38 : 125, footOf(i) - 80 - y)))];
         if (i >= 0 && here.k === 'floor' && CROSSINGS.includes(i + 1) && !!FLIGHTS[i].inside !== me && !T(i)) return ['back out to the face', () => { const x = FLIGHTS[i].inside ? 640 - mid(FLIGHTS[i].face!) : mid(FLIGHTS[i].face!); if (me) { if (X() > 480) { goX(i + 1 === CROSSINGS[0] ? 500 : 570); hop(276, 150); } else goX(x); } else if (X() < 235) { goX(212); hop(318, 120); } else goX(x); }];
         if (CROSSINGS.includes(i) && here.k !== 'floor' && here.k !== 'stair' && !T(i - 1)) return drop(150);
-        if (here.k === 'top') return ['waits for him at the top', () => pause(0.1)];
-        if (here.k === 'stair') { const l = STAIR[here.j + 1]; return ['the stair', () => (l ? hop(mid(l.at), LAST + l.up - y) : hop(215, TOP - y))]; }
+        if (here.k === 'top') return !trod(`T${N - 1}`) ? ['down again to the face', () => { goX(120); for (let k = 0; k < 90 && !over() && h() > LAST + 10; k++) f(X() > 125 ? { left: true } : {}); }] : ['waits for him at the top', () => pause(0.1)];
+        if (here.k === 'stair' && !trod(`T${N - 1}`)) return drop(110);
+        if (here.k === 'stair') { const l = STAIR[here.j + 1]; return ['the stair', () => (l ? hop(mid(l.at), LAST + l.up - y) : hop(225, TOP - y))]; }
         if (here.k === 'floor') {
           const G = FLIGHTS[i], own = i < 0 || !!G.inside === me;
           if (!T(i) && own) {
             if (!G.wind) return toFace(G.face!, footOf(i + 1));
             return hold(G.face!, G.wind, `T${i}`);
           }
-          if (i === N - 1) return ['the stair', () => { go(140); hop(mid(STAIR[0].at), LAST + STAIR[0].up - y); }];
+          if (i === N - 1) return ['the stair', () => { go(110); hop(mid(STAIR[0].at), LAST + STAIR[0].up - y); }];
           const G2 = FLIGHTS[i + 1], crosses = i >= 0 && !!G2.inside !== !!G.inside;
           if (crosses && own) return [rank(s().at) >= rank(`window ${i + 1}`) ? 'through the window' : 'waits', () => { if (act === 'waits') pause(0.1); else goX(G2.inside ? 420 : 250); }];
           if (crosses && !own && s().shut[1 + CROSSINGS.indexOf(i + 1)] < 1 && !G2.first) return ['waits', () => pause(0.1)];
@@ -149,7 +154,7 @@ function climb(hand: string, seed: number, easy: boolean, cap = 700, wild = 0, l
       if (act === 'over the tiles' && FLIGHTS[here?.i ?? 0]?.clock) { /* learnt in the hop itself */ }
       if (p.grounded && here?.k === 'ledge' && FLIGHTS[here.i].clock && h() < here.h - 40 && s().stones[here.i].out < 0.6) dwell += H.learns;
     }
-    return { pads, done: !!sim.e.exitTotemReached, t, fell, worst, worstAt, waits, at, hearts, back, end: `${Math.round(X())},h${Math.round(h())} ${act} he ${s().at} ${s().doing}`, log: w.log };
+    return { got, pads, done: !!sim.e.exitTotemReached, t, fell, worst, worstAt, waits, at, hearts, back, end: `${Math.round(X())},h${Math.round(h())} ${act} he ${s().at} ${s().doing}`, log: w.log };
   });
 }
 const med = (a: number[]) => [...a].sort((p, q) => p - q)[a.length >> 1];
@@ -158,8 +163,8 @@ for (const s of ['normal', 'easy'] as const) { const q = waysFaults(towerRow(s))
 const fs = await import('node:fs'), { packPad } = await import(R + 'tools/testlink/tapeTrack.ts');
 for (const [setting, hand] of [['normal', 'ordinary'], ['easy', 'ordinary'], ['normal', 'sure']] as const) for (let seed = 1; seed < 12; seed++) {
   const easy = setting === 'easy', q: any = climb(hand, seed, easy, 400); if (!q.done) { console.log(setting, hand, seed, 'not home', q.end); continue; }
-  on(easy, () => { const s: any = new RealPlay(ID, 1); s.safe = false; s.useRealInput(); for (let i = 0; i < 60; i++) s.frame({}); const track: any[] = [{ f: 0, x: s.p.x, y: s.p.y }]; let f = 0; for (const z of q.pads) { s.frame(z); f++; if (f % 30 === 0) track.push({ f, x: Math.round(s.p.x * 10) / 10, y: Math.round(s.p.y * 10) / 10 }); if (s.e.exitTotemReached) break; }
-    console.log(setting, hand, seed, 'frames', f, 'reached', !!s.e.exitTotemReached, 'hearts lost', s.e.statHeartsLost, 'falls', q.fell.length);
+  on(easy, () => { const s: any = new RealPlay(ID, 1); s.safe = false; s.useRealInput(); for (let i = 0; i < 60; i++) s.frame({}); const track: any[] = [{ f: 0, x: s.p.x, y: s.p.y }]; let f = 0, pf = 0, line = 0; for (const z of q.pads) { s.frame(z); f++; if (!pf && s.stage.collectibles.some((c: any) => c.findId === 'w7_book' && c.collected)) pf = f; if (!line && s.said.some((c: any) => /take that side/.test(c.text))) line = f; if (f % 30 === 0) track.push({ f, x: Math.round(s.p.x * 10) / 10, y: Math.round(s.p.y * 10) / 10 }); if (s.e.exitTotemReached) break; }
+    console.log('album at frame', pf, 'line', line); console.log(setting, hand, seed, 'frames', f, 'reached', !!s.e.exitTotemReached, 'hearts lost', s.e.statHeartsLost, 'falls', q.fell.length);
     if (s.e.exitTotemReached) fs.writeFileSync(`/tmp/claude-0/s/587491165235/scratchpad/page78/${hand}/tape-7-8-${setting}-0.json`, JSON.stringify({ stage: '7-8', setting, layout: 0, variant: 1, seed: 1, searched: `${hand} ${seed}`, spawn: { x: track[0].x, y: track[0].y }, way: [], startT: 2, frames: f, reached: true, seconds: f / 30, track, tape: q.pads.slice(0, f).map(packPad) })); });
   if (seed) break;
 }
