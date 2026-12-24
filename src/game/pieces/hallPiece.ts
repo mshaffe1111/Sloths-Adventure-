@@ -359,7 +359,7 @@ export class HallPiece implements StagePiece {
       const s = this.runs[k];
       ctx.save();
       ctx.translate(r.x, r.y);
-      drawHall(ctx, r, s, k === this.now ? this.eyes : SHUT, host.player.x - r.x, [v.x - r.x - 4, v.x + v.w / v.zoom - r.x + 4, v.y - r.y - 4, v.y + v.h / v.zoom - r.y + 4]);
+      drawHall(ctx, r, s, k === this.now ? this.eyes : SHUT, host.player.x - r.x, [v.x - r.x - 4, v.x + v.w - r.x + 4, v.y - r.y - 4, v.y + v.h - r.y + 4]);
       if (k === this.now) for (const q of this.palms.list) drawPalm(ctx, r, q, s.t);
       for (const q of [...s.three].sort((a, b) => a.x - b.x)) drawSentry(ctx, q, (wayAt(r, s, q.x) ?? s.g * HALL.floor) - hopOf(q), s.t);
       ctx.restore();
