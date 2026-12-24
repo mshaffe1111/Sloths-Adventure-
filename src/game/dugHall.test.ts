@@ -352,3 +352,36 @@ test('in the corner of a wall and a roof the thumb away from the wall takes him 
     assert.deepEqual([s.on, off, takes ? s.hx < X - 60 : s.hx], takes ? ['roof', null, true] : ['wall', null, X], `${below} px under it, ${y ? 'up too' : 'the thumb away alone'}`);
   }
 });
+
+test('wherever he hangs in whatever he dug, a natural thumb moves him: up, up leaning the way the road goes, or a flick that leans there; and up from the corner of a wall and a roof comes out on top wherever that roof leads up at all (DIRECT-64\'s two dead corners; the lead, 12-24)', () => {
+  let n = 12, holds = 0, corners = 0, shut = 0; const dt = 1 / 30, rnd = () => { n = (n * 1103515245 + 12345) & 0x7fffffff; return n / 0x7fffffff; };
+  // (his tunnels: walks through the rock from a shaft at the top, so all he hangs from he can have come to)
+  const dig = (): DugHall => { const g = Array.from({ length: 9 }, (_, r) => Array.from({ length: 9 }, () => (r ? '#' : '.'))); for (let k = 0; k < 2; k++) { let c = Math.floor(rnd() * 9), r = 1; g[1][c] = '.'; for (let i = 0; i < 16; i++) { const q = Math.floor(rnd() * 4), x = c + [0, 0, 1, -1][q], y = r + [1, -1, 0, 0][q]; if (x < 0 || x > 8 || y < 1 || y > 7) continue; c = x; r = y; g[r][c] = '.'; } } return { x0: 0, y: 0, rows: g.map((q) => q.join('')) }; };
+  const go = (h: DugHall, s: DugHold, road: -1 | 1, how: 'up' | 'up over' | 'flick', secs: number) => {
+    let top = Infinity, p = { x: 0, y: 0 }, far = 0; const x0 = s.hx, y0 = s.hy;
+    for (let i = 0; i < secs * 30; i++) { const c = i % 45, q = dugStep(h, s, { x: how === 'up' ? 0 : road, y: how === 'flick' && c >= 12 ? 0 : -1, jump: how === 'flick' && c === 0, lean: how === 'flick' ? road : 0 }, dt); p = q; top = Math.min(top, q.y); far = Math.max(far, Math.abs(s.hx - x0), Math.abs(s.hy - y0)); if (q.off) return { off: q.off, top, far: Infinity, lean: q.lean }; }
+    return { off: null, top, far, p };
+  };
+  for (let k = 0; k < 300; k++) {
+    const h = dig();
+    for (let r = 1; r < 9; r++) for (let c = 0; c < 9; c++) {
+      if (rockAt(h, c, r)) continue;
+      const at: DugHold[] = [];
+      for (const d of [-1, 1] as const) if (rockAt(h, c + d, r)) for (const below of [0, 20, 60, 120]) at.push({ on: 'wall', d, hx: leftOf(h, d > 0 ? c + 1 : c), hy: topOf(h, r) + below, fresh: true });
+      if (rockAt(h, c, r - 1)) at.push({ on: 'roof', d: 1, hx: leftOf(h, c) + BAY.w / 2, hy: topOf(h, r), fresh: true });
+      for (const s of at) for (const road of [-1, 1] as const) {
+        holds++;
+        const moved = (['up', 'up over', 'flick'] as const).filter((how) => go(h, { ...s }, road, how, 3).far > 20);
+        assert.ok(moved.length, `${s.on} ${s.d} at ${c},${r} +${s.hy - topOf(h, r)}, the road to the ${road > 0 ? 'right' : 'left'}: up, up over and a flick there are all dead\n${h.rows.join('\n')}`);
+        // (in the corner itself, its roof open at the other end: up, leaning into the wall or not, has him over that roof before long)
+        if (s.on !== 'wall' || s.hy > topOf(h, r) || !rockAt(h, c, r - 1)) continue;
+        let e = c; while (e >= 0 && e < 9 && !rockAt(h, e, r) && rockAt(h, e, r - 1)) e -= s.d;
+        if (e < 0 || e > 8 || rockAt(h, e, r)) { shut++; continue; }
+        corners++;
+        for (const how of ['up', ...(road === s.d ? ['up over'] : [])] as const) { const q = go(h, { ...s }, road, how as 'up', 16); assert.ok(q.off === 'floor' || q.top < topOf(h, r) - 40, `${how} from the corner ${c},${r} (${s.d}): no higher than ${q.top.toFixed(0)} of ${topOf(h, r)}\n${h.rows.join('\n')}`); }
+      }
+    }
+  }
+  console.log(`# ${holds} holds in 300 halls, a natural thumb for each; ${corners / 2} corners whose roof leads up, ${shut / 2} whose roof does not`);
+  assert.ok(corners > 200 && shut > 20, 'enough of both');
+});
