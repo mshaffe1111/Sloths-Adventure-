@@ -185,3 +185,14 @@ Picture: `from-the-wall.jpg` (he only ever knocks from the left wall: nothing li
 - **(a), (b)** A blow whose picture touches the place lights it: 72 px, on both settings (the fist reaches 42 to each side, the place 30). From the wall too, whichever way he faces.
 - **(c)** Nothing helped before. Now the giant helps after 2 blows running for nothing on Easy, 4 on Normal (two quick knocks are one). In the light his fist goes to the nearest place he can reach, and its ring on the floor with it from the start. In the dark the slab he knocks on gives way. Where no place is in reach at all, the nearest slab that opens the way to one does. A slab that falls so costs no heart.
 - **Now:** who only ever knocks, from either wall, the middle or anywhere: Easy 21 to 40 s, Normal 31 to 56 s, no heart lost (30 plays each; in the tests). By finger on the built page, Easy sideways by flick, only from the left wall: through, 99 s in all, five hearts (`golemfightshoot.mjs <out> side easy wall`).
+
+## The card that waits: its limit, and its price (the lead, 3:50 PM ET 12-24; written 4:12 PM ET)
+
+- **It could stay up for two minutes.** The stage waits at two points, and each had a minute of its own: with the line cut 3.5 s in, the card was still up when I stopped looking, after more than 100 s. Now both share one minute, and it lets go sooner when nothing at all has come in for 20 s; a picture that fails and is asked for again is no sign of life.
+- Checked in the real app, 7-10, empty cache: 3 Mbit/s opens at 25.0 s, whole (35.7 before); the line cut 3.5 s in: 24.0 s (1-2: 24.1); a line that goes silent: 29.1 s, measured one step earlier. Each time he walks at once, no page error. After a cut line the room is gray: there is nothing to draw it with.
+- 7-10 no longer waits for the ruins' own kit and strips: none of them is seen in his room.
+- **Its price.** First visit, empty cache, from the tap to the opening (s). At 10 Mbit/s: before the card waited / as it waits / with commit "his long clips come last":
+  1-2: 9.1 / 11.5 / 8.6. 1-5: 10.5 / 13.3 / 10.6. 7-10: 8.6 / 11.6 / see the lead's message. At 30 Mbit/s 7-10 is 4.9 before and as it waits.
+- **Why it can be free.** A first visit to 1-2 is 12.5 MB, and in the first four seconds the line carries Pokey's yawn, wave, look-around, belly-scratch and cheer: 3.1 MB he shows only after standing still 4 s, or at the exit. They are asked for once the stage is open now. One that is not in yet is not played.
+- NOT measured: the first frame of a long clip that came in during play, on a real phone (it used to be drawn once under the card).
+- **The 14 levels** are not in: `fourteen-levels.patch` (git apply, on b64807ba5). With it, 11 levels ask for nothing further along (3-2, 5-7 and 8-2 were never late), and it costs by itself, at 10 Mbit/s: 1-2 0.0, 1-5 0.1, 2-2 0.6, 8-1 0.9 s.

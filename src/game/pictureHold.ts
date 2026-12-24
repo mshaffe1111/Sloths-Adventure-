@@ -8,9 +8,13 @@ import { failingSheets, forgetFails, pendingSheets } from './atlasLoader.ts';
 
 /** the most the card waits for pictures after its ordinary wait (ms) */
 export const PICTURES_MS = 60000;
+/** nothing at all has come in for so long (ms): the line is dead, whatever it says, and the card lets go */
+export const SILENT_MS = 20000;
 /** a sheet that has failed this often is not coming (the file is gone, or there is no line): the card stops waiting for it (atlasLoader.ts asks again every 4 s) */
 export const FAILS = 3;
 
+/** pictures that have come in since the watch began */
+let arrived = 0;
 let made: Set<HTMLImageElement> | null = null, plain: typeof Image | null = null, waits = false;
 /** the card is up for pictures only (ScreenVeil.tsx: its own limit waits with it) */
 export const waitsForPictures = (): boolean => waits;
@@ -32,23 +36,25 @@ export function watchPictures(): () => void {
 /** are pictures still on their way: how many, by both counts (a sheet is a plain picture too), 0 when none is */
 export function picturesLate(): number {
   let n = 0;
-  if (made) for (const im of made) { if (im.complete) made.delete(im); else if (im.src) n++; }
+  if (made) for (const im of made) { if (im.complete) { made.delete(im); if (im.naturalWidth > 0) arrived++; } else if (im.src) n++; }
   return n + pendingSheets().length + failingSheets(FAILS).length;
 }
 
 /**
  * Waits until no picture is on its way, or `ms` is up, or play has begun (`live`). `frame` draws the opening frame under the card: a picture asks for the next one (a sheet that failed is asked for
  * again by the draw, and what a figure stands on is asked for once the figure is there), so a frame that asks for nothing new is the end. False: it opens with something missing.
+ * `until`: the end of it, on `now`'s clock, one for the whole of a stage's waits (it waits twice: each with a minute of its own held the card for two on a dead line).
  */
-export async function picturesIn(frame: () => void, live: () => boolean, ms = PICTURES_MS, now: () => number = () => performance.now(), sleep: (ms: number) => Promise<void> = (t) => new Promise((r) => { setTimeout(r, t); })): Promise<boolean> {
+export async function picturesIn(frame: () => void, live: () => boolean, until: number, now: () => number = () => performance.now(), sleep: (ms: number) => Promise<void> = (t) => new Promise((r) => { setTimeout(r, t); })): Promise<boolean> {
   if (!picturesLate()) return true;
-  const until = now() + ms;
-  let again = now() + 1000;
+  let again = now() + 1000, had = arrived, came = now();
   try {
     for (;;) {
       if (live()) return false;
       if (picturesLate()) {
-        if (now() >= until) return false;
+        // (one more really in: the line is alive. One that failed and is asked for again is no sign of that)
+        if (arrived !== had) { had = arrived; came = now(); }
+        if (now() >= until || now() - came >= SILENT_MS) return false;
         waits = true;
         await sleep(50);
         if (now() >= again) { frame(); again = now() + 1000; }
