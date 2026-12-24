@@ -1,0 +1,13 @@
+/** where a stretch's first look and its baskets must stand so nobody waits over 3 s: scan65.ts <beat> <setting> <x until> <variants as JSON: [{x0?, at?: {i: x}, free?}]> */
+import '../../src/game/headlessDom.ts';
+import { castRun } from './castBots.ts';
+import { LEVEL_65 } from '../../src/game/direct/level65.ts';
+import { BasketPiece } from '../../src/game/pieces/basketPiece.ts';
+class Halt extends Error {}
+const [name, set, until, json] = process.argv.slice(2) as [string, 'normal' | 'easy', string, string], L = LEVEL_65.layouts[0][set], beat = L.beats.find((b) => b.name.startsWith(name))!, row = beat.lunch![0] as any, f0 = beat.flags![0], was = JSON.stringify(row);
+(L as any).spawn = { x: f0.x - 40, floor: f0.floor };
+let wait = 0, last = 0, caught = 0, waits: string[] = [], far = 0, farT = 0; const step = BasketPiece.prototype.step;
+BasketPiece.prototype.step = function (dt, host) { step.call(this, dt, host); const p = host.player, r = this.rows.find((q) => !Number.isNaN(q.clock)); if (Math.abs(p.vx) < 5 && p.grounded && r && !this.caught) wait += dt; else { if (wait > 2.4) waits.push(`${wait.toFixed(1)}@${Math.round(p.x)}`); wait = 0; } if (this.caught && !last) caught++; last = this.caught ? 1 : 0; if (p.x > far + 4) { far = p.x; farT = host.t; } if (p.x > +until || host.t - farT > 25) throw new Halt(host.t.toFixed(1)); };
+for (const v of JSON.parse(json)) { Object.assign(row, JSON.parse(was)); if (v.x0) row.x0 = v.x0; if (v.free) row.free = v.free; for (const [i, x] of Object.entries(v.at ?? {})) row.at[+i][0] = x; const o: string[] = [];
+  for (const b of ['adult', 'kid', 'child', 'expert']) { if (b === 'expert' && set === 'easy') continue; wait = 0; waits = []; caught = 0; far = 0; farT = 0; let t = ''; try { castRun(b, set, '6-5', 1, 'touch'); } catch (e) { if (!(e instanceof Halt)) { t = String((e as Error).message).slice(0, 160); } else t = e.message; } o.push(`${b} ${t} [${waits.filter((w) => parseFloat(w) > 2.7).join(' ')}]${caught ? ' caught ' + caught : ''}`); }
+  console.log(set, name, JSON.stringify(v), o.join(' | ')); }

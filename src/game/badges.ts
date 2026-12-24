@@ -46,6 +46,8 @@ export interface StageStats {
   stars: number;
   livesLost: number;
   heartsLost: number;
+  /** every time he fell: each heart lost, and each life or put-back that took no heart (engine.ts freeFalls). A report without it: its lives and hearts */
+  falls?: number;
   /** flowers, leaves and fruit in the stage, and how many were picked up */
   floraTotal: number;
   floraCollected: number;
@@ -129,8 +131,10 @@ export interface BadgeCounters {
   finished: number;
   finishedNormal: number;
   // ── counted from 2026-10-30 on ──
-  /** lives lost, across every stage ever played: the General counts them (storyNotice.ts) */
+  /** every fall, across every stage ever played: the General counts them (storyNotice.ts). Lives lost alone until 2026-12-23; from then on every heart lost
+   *  and every put-back too (StageStats `falls`). `fallsWhole` 1: this save's old hearts have been added (badgeStore.ts oldHearts) */
   falls: number;
+  fallsWhole: number;
   // ── counted from 2026-12-22 on ──
   /** flowers picked from the shy orchids by the road (Orchid Catcher). `orchidPetals`, what the old closing orchids gave, is kept and read by no medal: the
    *  goals are far lower now, and an old count must not buy a medal for nothing new */
@@ -150,7 +154,7 @@ export interface BadgeStore {
 export const emptyCounters = (): BadgeCounters => ({
   stomps: 0, bestCombo: 0, glide: 0, shimmy: 0, flora: 0, streak: 0, bestStreak: 0,
   playSec: 0, swings: 0, punches: 0, kicks: 0, freed: 0, cakesAvoided: 0, orchidPetals: 0, silkShed: 0, noHitClears: 0, finished: 0, finishedNormal: 0,
-  falls: 0, roadOrchids: 0,
+  falls: 0, fallsWhole: 1, roadOrchids: 0,
 });
 export const emptyStore = (): BadgeStore => ({ v: 1, earned: {}, kills: {}, seen: [], counters: emptyCounters(), quiet: [] });
 
@@ -502,7 +506,8 @@ export function evaluate(c: EvalContext): string[] {
 /** the report's figures that add up over a run (the lifetime counters sum them) */
 type AddedFigure =
   | 'stomps' | 'glideSec' | 'shimmySec' | 'floraCollected' | 'timeSec' | 'swings' | 'punches' | 'kicks' | 'freed' | 'cakesAvoided'
-  | 'orchidPetals' | 'roadOrchids' | 'silkShed' | 'livesLost';
+  | 'orchidPetals' | 'roadOrchids' | 'silkShed';
+const fallsIn = (s?: Pick<StageStats, 'falls' | 'livesLost' | 'heartsLost'>): number => (s ? s.falls ?? (s.livesLost || 0) + (s.heartsLost || 0) : 0);
 
 /** fold a finished stage into the store (counters, journal) */
 export function recordStage(store: BadgeStore, s: StageStats): BadgeStore {
@@ -546,7 +551,8 @@ export function recordStage(store: BadgeStore, s: StageStats): BadgeStore {
       noHitClears: c.noHitClears + (s.win && noHit(s) ? 1 : 0),
       finished: end ? 1 : c.finished,
       finishedNormal: end && s.difficulty !== 'easy' ? 1 : c.finishedNormal,
-      falls: c.falls + more('livesLost'),
+      falls: c.falls + Math.max(0, fallsIn(s) - fallsIn(was)),
+      fallsWhole: c.fallsWhole,
       roadOrchids: c.roadOrchids + more('roadOrchids'),
     },
   };

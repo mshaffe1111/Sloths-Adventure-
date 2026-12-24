@@ -17,12 +17,11 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 import { layDirect } from './direct/lay.ts';
 import { CANDLES_TOY, candlesToyLayout, DUSK_ROW as D, DUSK_TOY, duskToyLayout, HALL_TOY, hallToyLayout, LAMPS_TOY, lampsToyLayout, MOON_TOY, moonToyLayout } from './direct/lightHarness.ts';
 import { W5_SEAMS } from './w5SeamData.ts';
-import { dropGlades, glades } from './scenery.ts';
 import { rowsToyLayout, ROWS_TOY } from './direct/rowsHarness.ts';
 import { withFixtureConfig, RealPlay } from './realPlay.ts';
 import { setDifficulty } from './difficulty.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
-import { LIGHT, LIGHT_KIND, LIGHT_LOAD, LIGHT_STEM, lightAt, lightByOf, lightPlace, lightStem, clearings, oneForest, moodAt, RISE, risePart, lightSourceFaults, HE_STANDS, lightFaults, lightMix, newLight, passOver, passPart, seamAt, stepLight, type LightMoment, type LightStop } from './w5LightRow.ts';
+import { LIGHT, LIGHT_KIND, LIGHT_LOAD, LIGHT_STEM, lightAt, lightByOf, lightPlace, lightStem, moodAt, RISE, risePart, lightSourceFaults, HE_STANDS, lightFaults, lightMix, newLight, passOver, passPart, seamAt, stepLight, type LightMoment, type LightStop } from './w5LightRow.ts';
 import { barkAt, drawLightRow, lightBackdrop, MOOD_LOOK, WASH_ON_HIM } from './w5LightLook.ts';
 
 const { castRun, CAST_BOTS } = await import('../../tools/inspect/castBots.ts');
@@ -258,7 +257,7 @@ test("a carved trunk takes the light of the place it stands in, wherever he is; 
 test("in every mood the carved trunk's bark comes out near the painted trees' own", () => {
   // (read off the art: the kit's tall trunk, its mean; each mood's middle strip, its trunks' median with the strip's grade on it)
   const BARK = [159, 128, 97];
-  const TREES: Record<keyof typeof MOOD_LOOK, number[]> = { gold: [187, 143, 91], dusk: [122, 83, 118], lamps: [109, 63, 100], evening: [61, 62, 111], moon: [55, 65, 133], hall: [91, 70, 90], clearing: [91, 70, 90], late: [68, 49, 84], candles: [107, 76, 91] };
+  const TREES: Record<keyof typeof MOOD_LOOK, number[]> = { gold: [187, 143, 91], dusk: [122, 83, 118], lamps: [109, 63, 100], evening: [61, 62, 111], moon: [55, 65, 133], hall: [91, 70, 90], candles: [107, 76, 91] };
   const far = (a: number[], b: number[]) => Math.max(...a.map((v, i) => Math.abs(v - b[i])));
   for (const mood of Object.keys(TREES) as Array<keyof typeof TREES>) {
     const [r, g, b, a] = (MOOD_LOOK[mood].bark?.match(/[\d.]+/g) ?? ['0', '0', '0', '0']).map(Number);
@@ -372,29 +371,4 @@ test('by height, in play: walking never moves it, a hop never moves it, standing
   assert.deepEqual([now().a, now().s, lit(sim).moment('light:evening')], ['evening', 1, true]);
   at(200, 2200, 8);
   assert.equal(now().s, 0);
-});
-
-// ── the tea hour's three stretches (the lead, 12-23, for 5-6: the forest, a clearing he walks through, the forest again with dusk down) ──
-test('forest, clearing, forest: one set of trees, and it ends and begins again at a place, between two of them: none is ever half there', () => {
-  // (changed 12-23 by the lead's word: they thinned out all at once in the middle of the passage, and stood round him as ghosts)
-  const row: LightStop[] = [{ x: 0, mood: 'hall' }, { x: 9000, mood: 'clearing' }, { x: 18000, mood: 'late' }];
-  assert.deepEqual(lightFaults(row, { width: 24000, world: 5 }), []);
-  assert.ok(oneForest(row) && !oneForest([{ x: 0, mood: 'gold' }, { x: 9000, mood: 'dusk' }]) && !oneForest([{ x: 0, mood: 'candles' }]));
-  assert.deepEqual(clearings(row), [[9000, 18000]]);
-  assert.deepEqual(clearings([{ x: 0, mood: 'clearing' }, { x: 9000, mood: 'late' }]), [[-Infinity, 9000]]);
-  assert.deepEqual(clearings(row.slice(0, 2)), [[9000, Infinity]]);
-  for (const m of Object.keys(LIGHT_STEM) as LightStop['mood'][]) if (m !== 'clearing') assert.deepEqual(clearings([{ x: 0, mood: m }]), [], m);
-  assert.deepEqual(lightBackdrop(row, 0, true, 0.5).clear, [[9000, 18000]]);
-  assert.equal(lightBackdrop([{ x: 0, mood: 'gold' }, { x: 9000, mood: 'dusk' }], 0, true, 0.5).clear, undefined, 'and no other level is asked');
-  for (const [vw, vh, pitch] of [[440, 952, 1300], [1100, 508, 1700]]) {
-    dropGlades();
-    for (let camX = 6000; camX < 19000; camX += 137) for (const zoom of [1, 1.12]) {
-      const spans = glades([[9000, 18000]], 0.9, camX, vw * zoom, vh * zoom, pitch);
-      for (const s of spans) for (const e of [s.from, s.to]) if (Number.isFinite(e)) assert.ok(Math.abs((((e - s.origin) / pitch) % 1) - 0.9) < 1e-6, 'an end stands in the open air');
-      for (let i = 1; i < spans.length; i++) assert.ok(spans[i].from > spans[i - 1].to);
-    }
-    // (the forest's end is the gap nearest to where his place in the row says: never more than half a strip off)
-    const camX = 9000 - vw * HE_STANDS - (0.6 * pitch) / 0.2, [first] = glades([[9000, 18000]], 0.9, camX, vw, vh, pitch);
-    assert.ok(Math.abs(first.to - seamAt(9000, camX, vw, 0.2)) <= pitch / 2 + pitch * 0.12, `${first.to} by ${seamAt(9000, camX, vw, 0.2)}`);
-  }
 });

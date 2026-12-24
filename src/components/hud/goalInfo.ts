@@ -2,7 +2,7 @@
  * What a stage's goal is, in the new HUD's words and pictures: the counter's icon, and the stage-start goal card's line
  * ("This stage: collect 33 petals"). Pure, so it is tested without a screen.
  */
-import { purgeNoun, relicArt, stageLooks } from '../../game/stagePlan.ts';
+import { purgeNoun, relicArt, stageLooks, stageSpec } from '../../game/stagePlan.ts';
 import { stageFlowers } from '../../game/flowerSprites.ts';
 import { MEECA_STAGE_ID } from '../../game/extraStages.ts';
 import { countedGoal } from '../../game/goals.ts';
@@ -123,7 +123,7 @@ export function goalInfo(cfg: Cfg, dotStage = false, creature?: string, fern?: F
   }
   if (type in DIST) {
     const icon: GoalIcon = { kind: 'drawn', name: 'door' };
-    return { kind: 'distance', line: `This stage: ${DIST[type]}`, sub: '', icon, slotIcon: () => icon, noun: '' };
+    return { kind: 'distance', line: `This stage: ${stageSpec(w, cfg.miniIndex)?.end ?? DIST[type]}`, sub: '', icon, slotIcon: () => icon, noun: '' };
   }
   const g = words(w, type);
   if (!g || cfg.targetCount <= 0) {

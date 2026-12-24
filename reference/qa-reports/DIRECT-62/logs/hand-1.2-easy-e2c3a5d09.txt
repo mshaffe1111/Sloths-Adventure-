@@ -1,0 +1,113 @@
+A HUMAN HAND ON 6-2, easy: 200 crossings a hand (version 1.2, 2026-12-23). Rough: the habits are guesses (HANDS, HABITS in tools/difficulty/hand.ts)
+
+x 460 to 570, y 734 to 666, 1 leap
+  sure     about  0 in 100 miss (0 of 200); 0.9 s each
+  ordinary about  0 in 100 miss (0 of 200); 1.0 s each
+  child    about  0 in 100 miss (0 of 200); 1.2 s each
+
+x 760 to 2090, y 666 to 734, 1 leap: NOT MEASURED, it goes by a rope
+
+x 3588 to 3704, y 704 to 730, 1 leap
+  sure     about  0 in 100 miss (0 of 200); 1.0 s each
+  ordinary about  0 in 100 miss (0 of 200); 1.1 s each
+  child    about  0 in 100 miss (0 of 200); 1.3 s each
+
+x 4034 to 4154, y 730 to 730, 1 leap
+  sure     about  0 in 100 miss (0 of 200); 0.9 s each
+  ordinary about  0 in 100 miss (0 of 200); 1.1 s each
+  child    about  0 in 100 miss (0 of 200); 1.2 s each
+
+x 4354 to 4474, y 730 to 734, 1 leap
+  sure     about  0 in 100 miss (0 of 200); 0.9 s each
+  ordinary about  0 in 100 miss (0 of 200); 1.1 s each
+  child    about  0 in 100 miss (0 of 200); 1.2 s each
+
+x 4634 to 4754, y 734 to 730, 1 leap
+  sure     about  0 in 100 miss (0 of 200); 0.9 s each
+  ordinary about  0 in 100 miss (0 of 200); 1.1 s each
+  child    about  0 in 100 miss (0 of 200); 1.2 s each
+
+x 4914 to 5034, y 730 to 734, 1 leap
+  sure     about  0 in 100 miss (0 of 200); 0.9 s each
+  ordinary about  0 in 100 miss (0 of 200); 1.1 s each
+  child    about  0 in 100 miss (0 of 200); 1.2 s each
+
+x 5194 to 5314, y 734 to 734, 1 leap
+  sure     about  0 in 100 miss (0 of 200); 0.9 s each
+  ordinary about  0 in 100 miss (0 of 200); 1.1 s each
+  child    about  0 in 100 miss (0 of 200); 1.2 s each
+
+x 5544 to 5664, y 734 to 780, 1 leap
+  sure     about  0 in 100 miss (0 of 200); 1.0 s each
+  ordinary about  0 in 100 miss (0 of 200); 1.1 s each
+  child    about  0 in 100 miss (0 of 200); 1.3 s each
+
+x 5974 to 6094, y 780 to 774, 1 leap
+  sure     about  0 in 100 miss (0 of 200); 0.9 s each
+  ordinary about  0 in 100 miss (0 of 200); 1.0 s each
+  child    about  0 in 100 miss (0 of 200); 1.2 s each
+
+x 6294 to 6414, y 774 to 730, 1 leap
+  sure     about  0 in 100 miss (0 of 200); 0.9 s each
+  ordinary about  0 in 100 miss (0 of 200); 1.0 s each
+  child    about  0 in 100 miss (0 of 200); 1.2 s each
+
+x 6574 to 6694, y 730 to 780, 1 leap
+  sure     about  0 in 100 miss (0 of 200); 1.0 s each
+  ordinary about  0 in 100 miss (0 of 200); 1.1 s each
+  child    about  0 in 100 miss (0 of 200); 1.3 s each
+
+x 6914 to 7034, y 780 to 734, 1 leap
+  sure     about  0 in 100 miss (0 of 200); 0.8 s each
+  ordinary about  0 in 100 miss (0 of 200); 1.0 s each
+  child    about  0 in 100 miss (0 of 200); 1.1 s each
+
+x 7284 to 8334, y 734 to 608, 1 leap: NOT MEASURED, it goes by a rope
+
+x 8544 to 8664, y 608 to 730, 1 leap
+  sure     about  0 in 100 miss (0 of 200); 1.1 s each
+  ordinary about  0 in 100 miss (0 of 200); 1.2 s each
+  child    about  0 in 100 miss (0 of 200); 1.4 s each
+
+x 8824 to 9314, y 730 to 730, 2 leaps
+  sure     about  0 in 100 miss (0 of 200); 3.6 s each
+  ordinary about  0 in 100 miss (0 of 200); 3.7 s each
+  child    about  0 in 100 miss (0 of 200); 4.0 s each
+
+x 9474 to 10944, y 730 to 710, 4 leaps: NOT MEASURED, it goes by a rope
+
+x 11174 to 11294, y 710 to 628, 1 leap
+  sure     about  0 in 100 miss (0 of 200); 1.2 s each
+  ordinary about  0 in 100 miss (0 of 200); 1.2 s each
+  child    about  0 in 100 miss (0 of 200); 1.3 s each
+
+x 11594 to 13164, y 628 to 734, 5 leaps: NOT MEASURED, it goes by a rope
+
+x 13324 to 13444, y 734 to 734, 1 leap
+  sure     about  0 in 100 miss (0 of 200); 0.9 s each
+  ordinary about  0 in 100 miss (0 of 200); 1.1 s each
+  child    about  0 in 100 miss (0 of 200); 1.2 s each
+
+x 13724 to 13844, y 734 to 780, 1 leap
+  sure     about  0 in 100 miss (0 of 200); 1.0 s each
+  ordinary about  0 in 100 miss (0 of 200); 1.1 s each
+  child    about  0 in 100 miss (0 of 200); 1.3 s each
+
+x 14014 to 14134, y 780 to 774, 1 leap
+  sure     about  0 in 100 miss (0 of 200); 0.9 s each
+  ordinary about  0 in 100 miss (0 of 200); 1.0 s each
+  child    about  0 in 100 miss (0 of 200); 1.2 s each
+
+x 14294 to 14414, y 774 to 780, 1 leap
+  sure     about  0 in 100 miss (0 of 200); 0.9 s each
+  ordinary about  0 in 100 miss (0 of 200); 1.1 s each
+  child    about  0 in 100 miss (0 of 200); 1.2 s each
+
+x 14604 to 14724, y 780 to 730, 1 leap
+  sure     about  0 in 100 miss (0 of 200); 0.8 s each
+  ordinary about  0 in 100 miss (0 of 200); 1.0 s each
+  child    about  0 in 100 miss (0 of 200); 1.1 s each
+
+x 14884 to 16114, y 730 to 710, 2 leaps: NOT MEASURED, it goes by a rope
+
+x 16384 to 18570, y 710 to 734, 5 leaps: NOT MEASURED, it goes by a rope
