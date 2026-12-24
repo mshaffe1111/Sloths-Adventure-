@@ -1,8 +1,8 @@
 """THE GOLEM's FACE (ART-W6, 12-24), for 7-10, 7-9's brow and the scenes after the fight, by DIRECT-65's sizes: PARTS=<dir> python3 golem.py [name ...] && python3 ../w7-paint/atlas.py <dir> golem
 Carved, no painter, $0: the stone and the sign of his hand (hand.py), the features of his own painted lair (lair-golem-calm.webp): the plates of his brow, two heavy slabs over the eyes, the broad nose, the fitted stones at his
 temples; but kind, for nobody breaks him. Everything is written in the fight's px at its scale 1, (0, 0) the middle of his face at the floor, and handed over for 1.4 (K14): a part's box in the json is in px of 1.4.
-`head` with empty sockets and no mouth; `eye` ball and pupil, 25 round, it looks 14 to each side; over a socket's middle: `halfL/R` the upper lid of an eye at ease (none when he stares), `sleepL/R` shut asleep, `gladL/R` shut and content, `laughL/R` shut laughing; mouths, (0, 0) their middle: `straight`, `smile1`..`smile3` (88, 128, 168),
-`open` (152); `shoulderL/R` round (0, 0) as drawShoulders has them; `body` 400 x 180, (0, 0) the middle of its foot; `hollow`, `rune` round (0, 0), `packet` what lies in it."""
+`head` with empty sockets and no mouth; `browL/R` the slabs over the eyes, up by 8 when he is surprised; `eye` the light that fills a socket, `pupil` in it, looking 16 to each side; over a socket's middle: `halfL/R` the upper lid of an eye at ease, `sleepL/R` shut asleep, `gladL/R` shut and content, `laughL/R` shut laughing; mouths, (0, 0) their middle: `straight`, `smile1`..`smile3` (88, 128, 168),
+`open` (152, laughing), `doze` and `dozeOpen` his breath in his sleep; `shoulderL/R` round (0, 0) as drawShoulders has them; `body` 400 x 180, (0, 0) the middle of its foot; `hollow`, `rune` round (0, 0), `packet` what lies in it."""
 import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../w7-paint'))
 import hand as H
@@ -17,6 +17,9 @@ def stone(o, d, seed, t=1., tall=10, wide=20, cuts=(), fn=None, raw=False, wob=.
     p = d if raw else Q(d); a = np.concatenate([np.array(q) for q in points(p)]); m = 16; x0, y0 = math.floor(max(o.x, a[:, 0].min() - m)), math.floor(max(o.y, a[:, 1].min() - m)); x1, y1 = math.ceil(min(o.x + o.w, a[:, 0].max() + m)), math.ceil(min(o.y + o.h, a[:, 1].max() + m))
     q = Sheet(x0, y0, x1 - x0, y1 - y0, seed); s = np.s_[(y0 - o.y) * S:(y0 - o.y) * S + q.H, (x0 - o.x) * S:(x0 - o.x) * S + q.W]; q.rgb = o.rgb[s].copy(); q.a = o.a[s].copy()
     block(q, p, seed, t, tall, wide, [(g if raw else Q(g), w, j, z) for g, w, j, z in cuts], wob, 1.35, kw.pop('chips', ()), fn(q) if fn else None, kw.pop('planes', .7), fall, edge=kw.pop('edge', 4.4), soft=kw.pop('soft', 1.1), **kw); o.rgb[s] = q.rgb; o.a[s] = q.a
+def small(o, box, fn):
+    """something drawn on a small sheet of its own and laid over: what works on the whole sheet is slow on a big one"""
+    x, y, w, h = (int(v) for v in box); q = Sheet(x, y, w, h, 7); fn(q); a, b, c, d = max(0, (y - o.y) * S), min(o.H, (y - o.y) * S + q.H), max(0, (x - o.x) * S), min(o.W, (x - o.x) * S + q.W); e = np.s_[a - (y - o.y) * S:b - (y - o.y) * S, c - (x - o.x) * S:d - (x - o.x) * S]; p = np.s_[a:b, c:d]; A = q.a[e][..., None]; B = o.a[p][..., None]; k = A + B * (1 - A); o.rgb[p] = np.where(k > 1e-4, (q.rgb[e] * A + o.rgb[p] * B * (1 - A)) / np.maximum(k, 1e-4), o.rgb[p]); o.a[p] = k[..., 0]
 def line(o, d, w, j=.1): return smooth(.34, .62, cv2.GaussianBlur(o.groove(d, w, j), (0, 0), w * .26 * S))
 def dark(o, a, k, c=(18, 18, 23)): paint(o, a, c, k)
 @part('head', -170, -526, 340, 386)
@@ -38,14 +41,20 @@ def _(o):
     dark(o, cv2.GaussianBlur(o.mask(Q('M-22 -372 L30 -372 L46 -252 L-26 -248 Z')), (0, 0), 6 * S) * o.a, .35)
     stone(o, 'M-15 -392 L15 -392 C17 -352 20 -318 29 -288 C39 -278 40 -258 28 -252 C20 -248 12 -254 0 -254 C-12 -254 -20 -248 -28 -252 C-40 -258 -39 -278 -29 -288 C-20 -318 -17 -352 -15 -392 Z', 3051, 1.06, 20, 24, [('M-26 -284 C-20 -276 -20 -266 -24 -258', 1.7, .3, 3.), ('M26 -284 C20 -276 20 -266 24 -258', 1.7, .3, 3.), ('M6 -350 L1 -334 L7 -322', 1.7, .6, 3.4)], planes=.5)
     for x in (-13, 13): paint(o, o.mask(ov(x * K14, -254 * K14, 8 * K14, 4.4 * K14)), (22, 21, 24), .95)
-    # (the brow: two slabs, the inner ends the higher: he is worried, never angry)
-    for s in (-1, 1):
-        f = (lambda d: d) if s > 0 else flip; shadow(o, o.mask(Q(f('M8 -404 L136 -388 L132 -366 L14 -378 Z'))) * smooth(.4, .9, o.a), 1, 8, 4, .75)
-        stone(o, f('M9 -416 C36 -426 96 -424 128 -408 C142 -400 144 -384 133 -376 C100 -388 54 -391 17 -381 C6 -384 2 -404 9 -416 Z'), 3061 + (s > 0), 1.13, 14, 18, [(f('M84 -424 L78 -406 L86 -388'), 2.2, .6, 4.6)] if s > 0 else [(f('M52 -426 L58 -408 L50 -388'), 2.2, .6, 4.6)], planes=.5, fall=.7)
-    for q, sd, k, dr in (([(-116, -452), (-96, -470), (-66, -480), (-34, -484)], 3071, 1.4, 1.1), ([(58, -482), (86, -476), (108, -464), (122, -446)], 3073, 1.3, 1.1), ([(-128, -404), (-110, -414), (-88, -419), (-64, -420)], 3075, 1.1, 1.3), ([(100, -418), (118, -412), (132, -404)], 3077, .9, .9), ([(-150, -350), (-132, -352), (-110, -352)], 3079, 1., 1.2), ([(-60, -156), (-34, -152), (-8, -151)], 3081, .8, .4)): hang(o, [(x * K14, y * K14) for x, y in q], sd, k, dr, 5.)
-    F.ferns(o, 16 * K14, -482 * K14, 1.05); F.ferns(o, 40 * K14, -482 * K14, .7)
-@part('eye', -30, -30, 60, 60)
-def _(o): eyeball(o, 0, 0, 25 * K14, 24.5 * K14, 1.6); e = np.hypot(o.gx, o.gy - 1) / (9.6 * K14); paint(o, smooth(1.05, .93, e), (24, 19, 18)); paint(o, smooth(1.2, .6, np.hypot(o.gx + 5, o.gy + 5.6) / 4.8), (255, 250, 228), .95)
+    for s in (-1, 1): f = (lambda d: d) if s > 0 else flip; shadow(o, o.mask(Q(f('M8 -404 L136 -388 L132 -366 L14 -378 Z'))) * smooth(.4, .9, o.a), 1, 8, 4, .75)
+    for q, sd, k, dr in (([(-116, -452), (-96, -470), (-66, -480), (-34, -484)], 3071, 1.4, 1.1), ([(58, -482), (86, -476), (108, -464), (122, -446)], 3073, 1.3, 1.1), ([(-150, -350), (-132, -352), (-110, -352)], 3079, 1., 1.2), ([(-60, -156), (-34, -152), (-8, -151)], 3081, .8, .4)): hang(o, [(x * K14, y * K14) for x, y in q], sd, k, dr, 5.)
+    small(o, (16 * K14 - 60, -482 * K14 - 62, 120, 76), lambda q: F.ferns(q, 16 * K14, -482 * K14, 1.05)); small(o, (40 * K14 - 44, -482 * K14 - 44, 88, 56), lambda q: F.ferns(q, 40 * K14, -482 * K14, .7))
+for s in (-1, 1):
+    @part('brow' + 'LR'[s > 0], -152 if s < 0 else 0, -440, 152, 80)
+    def _(o, s=s):  # (a heavy slab over each eye, the inner end the higher: he is worried, never angry)
+        f = (lambda d: d) if s > 0 else flip; stone(o, f('M9 -416 C36 -426 96 -424 128 -408 C142 -400 144 -384 133 -376 C100 -388 54 -391 17 -381 C6 -384 2 -404 9 -416 Z'), 3061 + (s > 0), 1.13, 14, 18, [(f('M84 -424 L78 -406 L86 -388'), 2.2, .6, 4.6)] if s > 0 else [(f('M52 -426 L58 -408 L50 -388'), 2.2, .6, 4.6)], planes=.5, fall=.7)
+        q, sd, k, dr = ([(-128, -404), (-110, -414), (-88, -419), (-64, -420)], 3075, 1.1, .8) if s < 0 else ([(100, -418), (118, -412), (132, -404)], 3077, .9, .9); hang(o, [(x * K14, y * K14) for x, y in q], sd, k, dr, 5.)
+@part('eye', -52, -42, 104, 84)
+def _(o):  # (old amber light that fills the socket to a thin dark rim: he looks, and nothing in it is a hole)
+    x, y = o.gx / K14, o.gy / K14; e = np.hypot(x / 40.5, y / 30.6) + o.noise(16, 3111) * .012; k = np.hypot((x + 5) / 40, (y - 4) / 31) + o.noise(7, 3113) * .025
+    c = lerp(np.array((255, 236, 176.)), np.array((240, 194, 98.)), smooth(.1, .75, k)[..., None]); c = lerp(c, np.array((160, 104, 44.)), smooth(.72, 1.02, k)[..., None]); c = c * lerp(.42, 1., smooth(-31, -12, y + 3 * np.abs(x / 40) ** 2 * 6 + o.noise(9, 3115) * 1.5))[..., None] * (.9 + .1 * skin(o, 3117)); o.over(c, smooth(1.02, .985, e)); paint(o, smooth(.08, .0, np.abs(e - 1.0)), (26, 20, 17), .9)
+@part('pupil', -20, -20, 40, 40)
+def _(o): e = np.hypot(o.gx, o.gy) / (11.5 * K14); paint(o, smooth(1.5, .9, e), (120, 74, 30), .45); paint(o, smooth(1.05, .95, e), (24, 18, 17)); paint(o, smooth(1.15, .7, np.hypot(o.gx + 5.6, o.gy + 6) / 4.6), (255, 250, 228), .95); paint(o, smooth(1.2, .5, np.hypot(o.gx - 5, o.gy - 5.6) / 2.4), (255, 230, 170), .5)
 def lid(name, bow, puff, tone):
     for s in (-1, 1):
         @part(name + 'LR'[s > 0], -54, -44, 108, 92)
@@ -65,10 +74,23 @@ def mouth(name, w, sag, up=0., thick=5.4):
         a = w / 2; d = f'M{-a} {-up} C{-a * .5} {sag * 1.25 - up * .3} {a * .5} {sag * 1.25 - up * .3} {a} {-up}'; g = line(o, Q(d), thick * 1.45); paint(o, np.clip(cv2.GaussianBlur(g, (0, 0), 3 * S) * 1.4, 0, 1), (20, 19, 22), .3); paint(o, g, (24, 22, 23)); paint(o, np.clip(nd.shift(g, (3.4 * S, .6 * S), order=1) - g, 0, 1), (226, 218, 194), .42)
         for s in (-1, 1): paint(o, o.groove(Q(f'M{s * (a - 1)} {-up - 7} Q{s * (a + 6)} {-up} {s * (a + 1)} {-up + 6}'), 2.6, .2), (26, 24, 25), .85)
 mouth('straight', 96, 1.); mouth('smile1', 88, 9, 3); mouth('smile2', 128, 17, 6); mouth('smile3', 168, 27, 9)
-@part('open', -92, -24, 184, 92)
+def cut(o, d, lip, deep, seed, cracks=()):
+    """a mouth cut into the stone: a worn lip that catches the light below, a steep upper wall in the dark, old dark stone inside"""
+    m = o.mask(Q(d), .5); grow = np.clip(cv2.GaussianBlur(m, (0, 0), lip * S) * 2.6, 0, 1); q = Sheet(o.x, o.y, o.w, o.h, seed); carve(q, smooth(.2, .5, grow), (-9 * cv2.GaussianBlur(m, (0, 0), 1.2 * S) + 5 * np.exp(-((nd.distance_transform_edt(m < .5) / S - lip * .8) / (lip * .7)) ** 2)).astype(np.float32), tuple(c * 1.06 for c in H.GRAY), seed, planes=.3, line=0, grain=1.1, edge=1.5, soft=.8, **H.K)
+    o.over(q.rgb, q.a * smooth(.12, .7, grow)); inside = nd.distance_transform_edt(m > .5) / S; low = nd.shift(m, (-3.2 * S, 0), order=1); sk = skin(o, seed + 1)
+    c = np.array((58, 52, 50.)) * (.55 + .45 * sk); c = c * lerp(.32, 1., smooth(0, deep, inside * .55 + np.clip((o.gy - o.gy[m > .5].min()) / K14, 0, 99) * .5))[..., None]; o.over(c, smooth(.35, .65, m)); paint(o, np.clip(m - nd.shift(m, (5.5 * S, 0), order=1), 0, 1), (14, 13, 16), .85); paint(o, np.clip(m - low, 0, 1), (150, 142, 124), .5)
+    g = cv2.morphologyEx(m, cv2.MORPH_GRADIENT, np.ones((5, 5), np.uint8)); paint(o, cv2.GaussianBlur(g, (0, 0), .45 * S), (22, 20, 22), .95)
+    for p, w in cracks: g = o.groove(Q(p), w, .5); paint(o, g, (24, 22, 24), .95); paint(o, np.clip(nd.shift(g, (1. * S, .7 * S), order=1) - g, 0, 1), (222, 214, 192), .4)
+    return m
+@part('open', -112, -40, 224, 116)
 def _(o):
-    m = o.mask(Q('M-78 -8 C-44 2 44 2 78 -8 C74 34 40 56 0 56 C-40 56 -74 34 -78 -8 Z'), .5); paint(o, np.clip(cv2.GaussianBlur(m, (0, 0), 4 * S) * 1.4, 0, 1), (20, 19, 22), .4); r = np.clip(cv2.GaussianBlur(m, (0, 0), .9 * S) * 2.2, 0, 1); paint(o, r, (24, 22, 23)); c = lerp(np.array((38, 26, 27.)), np.array((92, 58, 48.)), smooth(6 * K14, 50 * K14, o.gy + o.noise(9) * 2)[..., None]); o.over(c, m)
-    t = o.mask(Q('M-40 44 C-26 28 26 28 40 44 C28 56 -28 56 -40 44 Z'), .4) * m; o.over(np.array((150, 104, 84.)) * (.8 + .2 * skin(o, 3141)), t); paint(o, np.clip(nd.shift(r, (3.4 * S, 0), order=1) - r, 0, 1), (226, 218, 194), .4)
+    m = cut(o, 'M-77 -10 C-60 -4 -30 -1 0 -1 C30 -1 60 -4 77 -10 C80 6 70 30 46 44 C26 54 -26 54 -46 44 C-70 30 -80 6 -77 -10 Z', 4.4, 26, 3141, (('M-78 -10 L-88 -16 L-93 -27 L-102 -30', 2.6), ('M-88 -16 L-97 -13', 1.8), ('M78 -10 L87 -18 L90 -29 L99 -35', 2.6), ('M-30 50 L-34 59 L-28 66', 2.)))
+    # (his tongue, a worn stone lying in it)
+    q = Sheet(o.x, o.y, o.w, o.h, 3151); t = q.mask(Q('M-42 36 C-34 24 -12 21 0 24 C12 21 34 24 42 36 C40 52 -40 52 -42 36 Z'), .5) * m; carve(q, t, dome(q, t, 9, 14, 1.2), tuple(c * .74 for c in H.GRAY), 3151, cuts=[(q.groove(Q('M0 24 Q-2 34 1 46'), 2., .3), 3.4)], planes=.4, line=1.1, grain=1., edge=3., soft=.9, **H.K); o.over(q.rgb, q.a)
+@part('doze', -46, -20, 92, 40)
+def _(o): cut(o, 'M-30 -1 C-16 -4.4 16 -4.4 30 -1 C16 5.6 -16 5.6 -30 -1 Z', 2.6, 5, 3161, (('M-30 -1 L-35 -4', 1.8), ('M30 -1 L35 -4', 1.8)))
+@part('dozeOpen', -40, -28, 80, 56)
+def _(o): cut(o, 'M-22 -2 C-20 -10 -10 -13.4 0 -13.4 C10 -13.4 20 -10 22 -2 C20 9 10 13 0 13 C-10 13 -20 9 -22 -2 Z', 3., 14, 3171)
 for s in (-1, 1):
     @part('shoulder' + 'LR'[s > 0], -76, -78, 152, 210)
     def _(o, s=s):
