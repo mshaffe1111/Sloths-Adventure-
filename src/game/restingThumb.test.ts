@@ -101,3 +101,54 @@ test('a gripping hand that creeps is no push: it takes nothing over, and no thum
   });
   assert.ok(TUNING.takePx >= TUNING.moveDead * 0.99 && TUNING.takeFromPx > TUNING.takePx);
 });
+
+// ── the hand that holds the phone (TUNING.gripPx) ──
+test('a finger that rests at the glass\'s edge counts as not there: a thumb on either half runs him, turns him, flicks a jump, taps a punch, as if it were alone', () => {
+  for (const x of [5, 16, 30]) for (const far of [false, true]) everywhere((t, say0) => {
+    const gx = far ? t.w - x : x, say = `${say0}, a grip at ${gx}`;
+    for (const from of [100, t.R - 40]) {
+      const n = `${say}, thumb from ${from}`; t.down(9, gx, 300); t.wait(900); assert.equal(t.count('jump'), t.count('jumpUp')); const jumps = t.count('jump'), punches = t.count('punch');
+      t.down(1, from, 500); t.drag(1, from, 500, from + 40, 500, 100); assert.equal(t.dir(), 'right', `${n}: ${t.said()}`);
+      t.drag(1, from + 40, 500, from - 30, 500, 160); assert.equal(t.dir(), 'left', n); t.up(1, from - 30, 500); assert.equal(t.dir(), 'none', n);
+      t.wait(200); t.down(2, from, 500); t.drag(2, from, 500, from, 430, 64); t.up(2, from, 430); assert.equal(t.count('jump'), jumps + 1, `${n}: ${t.said()}`);
+      t.wait(300); t.down(3, from, 500); t.wait(80); t.up(3, from, 500); assert.equal(t.count('punch'), punches + 1, `${n}: ${t.said()}`);
+      t.up(9, gx, 300); t.wait(300); assert.equal(t.dir(), 'none');
+    }
+  });
+});
+test('and it is a thumb again as soon as it pushes: it steers as it did, over a thumb of the other half too; creeping it stays the hand\'s', () => {
+  everywhere((t, say) => {
+    t.down(1, 20, 500); t.wait(900); t.down(2, t.R, 450); t.wait(80); t.up(2, t.R, 450);
+    t.drag(1, 20, 500, 60, 500, 100); assert.equal(t.dir(), 'right', `${say}: ${t.said()}`); t.up(1, 60, 500); assert.equal(t.dir(), 'none');
+    // (the other half's thumb runs him meanwhile)
+    t.wait(300); t.down(1, 20, 500); t.wait(900); t.down(2, t.R - 40, 450); t.drag(2, t.R - 40, 450, t.R, 450, 120); assert.equal(t.dir(), 'right');
+    t.drag(1, 20, 500, 31, 512, 3000); assert.equal(t.dir(), 'right', `${say}: creeps ${t.said()}`);
+    t.drag(1, 31, 512, 90, 512, 100); t.drag(1, 90, 512, 40, 512, 120); assert.equal(t.dir(), 'left', `${say}: ${t.said()}`);
+  });
+});
+test('two fingers on one half: the one that pushes beats the one that only rests, whichever half, and the one that rested pushes later as well', () => {
+  everywhere((t, say) => {
+    for (const x of [90, t.R]) {
+      t.down(1, x, 400); t.drag(1, x, 400, x, 340, 400); t.wait(500); t.down(2, x - 30, 520); t.wait(150); t.drag(2, x - 30, 520, x - 80, 520, 300); assert.equal(t.dir(), 'left', `${say}, at ${x}: ${t.said()}`);
+      t.up(2, x - 80, 520); t.wait(300); assert.equal(t.dir(), 'none'); t.drag(1, x, 340, x + 50, 340, 200); assert.equal(t.dir(), 'right', `${say}, at ${x}: ${t.said()}`); t.up(1, x + 50, 340); t.wait(400);
+    }
+  });
+});
+test('a jump held by a thumb that rests goes on while another steers, and ends as it lifts', () => {
+  for (const x of [20, 90]) everywhere((t, say) => {
+    t.down(1, x, 450); t.drag(1, x, 450, x, 380, 100); t.wait(600); const held = () => t.count('jump') - t.count('jumpUp'); assert.equal(held(), 1, `${say}: ${t.said()}`);
+    t.down(2, 130, 520); t.wait(200); t.drag(2, 130, 520, 170, 520, 200); assert.equal(t.dir(), 'right', `${say}: ${t.said()}`); assert.equal(held(), 1, `${say}: ${t.said()}`);
+    t.up(1, x, 380); assert.equal(held(), 0, `${say}: ${t.said()}`); assert.equal(t.dir(), 'right');
+  });
+});
+test('the other half\'s thumb steers and lifts while a finger of the steering hand is down: the next taps and flicks on the other half are punches and jumps', () => {
+  everywhere((t, say) => {
+    t.runs(); t.down(2, 100, 500); t.wait(200); t.up(1, t.R + 10, 450); t.wait(60); const p = t.count('punch'), j = t.count('jump');
+    t.down(3, t.R, 460); t.wait(90); t.up(3, t.R, 460); assert.equal(t.count('punch'), p + 1, `${say}: ${t.said()}`);
+    t.wait(100); t.down(4, t.R, 460); t.drag(4, t.R, 460, t.R, 390, 64); t.up(4, t.R, 390); assert.equal(t.count('jump'), j + 1, `${say}: ${t.said()}`);
+    t.drag(2, 100, 500, 140, 500, 100); assert.equal(t.dir(), 'right', `${say}: ${t.said()}`);
+  });
+});
+test('two fingers of the hand that holds the phone: no mega comes from them', () => {
+  everywhere((t, say) => { t.down(8, 14, 300); t.wait(700); t.down(9, 22, 420); t.wait(1500); assert.equal(t.count('mega'), 0, `${say}: ${t.said()}`); });
+});

@@ -155,6 +155,9 @@ export class PadInput {
     this.inp.triggerTouchClimb(d);
   }
 
+  /** the pad's thumb only rests: it runs, ducks, climbs and jumps nothing */
+  get idle(): boolean { return this.move === 'none' && !this.duck && this.climb === 0 && !this.jumpSrc.has('pad'); }
+
   /** where the thumb is across the pad (px from its anchor), and the lean a climb left it with as he vaulted off its top (bareTop) */
   private dx = 0;
   private lean = 0;
@@ -249,5 +252,90 @@ export class PadInput {
       this.inp.triggerTouchMega();
       this.inp.triggerHaptic(35);
     }, MEGA_HOLD_MS);
+  }
+}
+
+/**
+ * WHOSE FINGER THE PAD IS, AND THE BUTTONS' (the lead, 2026-12-24: no thumb is ever dead). The pad took the first finger on its half and was deaf to every other for as long as that one stayed
+ * down, a hand gripping the phone's edge included; one that waited there stayed dead after the first had lifted; a finger resting on a button shut that button to every other; and a lift the
+ * phone never reported held them all. Now, on the pad's half: a new finger has the pad if the one that has it only rests; one that waits takes it with its push (PAD.dead; `over` px from a
+ * thumb that is running him) and gets it when the other lifts. A button pressed by a second finger is pressed anew. Pure: PadController.tsx draws it, the tests drive it.
+ */
+export const PAD_FINGERS = { /** a second finger's push takes the pad from one that runs him (px) */ over: 30, /** a second finger on the same button this soon (ms) is the same thumb, reported twice */ same: 120 } as const;
+export interface PadView<B extends string> { /** the ring is there or not */ shown(on: boolean): void; /** its middle, and the knob from there */ place(ax: number, ay: number, dx: number, dy: number): void; press(b: B): void; letGo(b: B): void }
+export class PadFingers<B extends string = string> {
+  private readonly on = new Map<number, { ax: number; ay: number; x: number; y: number }>();
+  private readonly btns = new Map<number, { b: B; t: number }>();
+  private id: number | null = null;
+  constructor(private readonly P: Pick<PadInput, 'pad' | 'padUp' | 'idle'>, private readonly view: PadView<B>) {}
+
+  /** a finger on the pad's half */
+  padDown(id: number, x: number, y: number) {
+    this.on.set(id, { ax: x, ay: y, x, y });
+    if (this.id === null || this.P.idle) this.give(id);
+  }
+  private give(id: number) {
+    const f = this.on.get(id)!;
+    if (this.id !== null && this.id !== id) this.P.padUp();
+    this.id = id;
+    this.view.shown(true);
+    this.view.place(f.ax, f.ay, f.x - f.ax, f.y - f.ay);
+  }
+  padMove(id: number, x: number, y: number) {
+    const f = this.on.get(id);
+    if (!f) return;
+    f.x = x;
+    f.y = y;
+    f.ax = followAnchor(f.ax, x);
+    if (id !== this.id) {
+      const far = Math.abs(x - f.ax);
+      if (far <= (this.P.idle ? PAD.dead : PAD_FINGERS.over) || far < Math.abs(y - f.ay)) return;
+      f.ay = y;
+      this.give(id);
+    }
+    this.P.pad(x - f.ax, y - f.ay);
+    this.view.place(f.ax, f.ay, x - f.ax, y - f.ay);
+  }
+
+  btnDown(id: number, b: B, t: number) {
+    const had = [...this.btns.values()].filter((q) => q.b === b);
+    this.btns.set(id, { b, t });
+    if (had.some((q) => t - q.t < PAD_FINGERS.same)) return;
+    if (had.length) this.view.letGo(b);
+    this.view.press(b);
+  }
+
+  /** a finger lifted, wherever it was */
+  up(id: number) {
+    if (this.on.delete(id) && id === this.id) {
+      this.id = null;
+      this.P.padUp();
+      // (the newest that waits there has it now, with the push sideways it has; how far up or down it lay is no jump and no duck)
+      const next = [...this.on.keys()].pop();
+      if (next === undefined) this.view.shown(false);
+      else {
+        const f = this.on.get(next)!;
+        f.ay = f.y;
+        this.give(next);
+        this.P.pad(f.x - f.ax, 0);
+      }
+    }
+    const q = this.btns.get(id);
+    if (!q) return;
+    this.btns.delete(id);
+    // (two fingers on one button: it is let go when the last one lifts)
+    if (![...this.btns.values()].some((o) => o.b === q.b)) this.view.letGo(q.b);
+  }
+  /** every finger the phone still reports (a touchstart's e.touches): one not among them lost its lift */
+  keepOnly(ids: readonly number[]) { for (const id of new Set([...this.on.keys(), ...this.btns.keys()])) if (!ids.includes(id)) this.up(id); }
+  /** all of them let go */
+  clear() {
+    this.on.clear();
+    this.id = null;
+    this.P.padUp();
+    this.view.shown(false);
+    const held = new Set([...this.btns.values()].map((q) => q.b));
+    this.btns.clear();
+    for (const b of held) this.view.letGo(b);
   }
 }
