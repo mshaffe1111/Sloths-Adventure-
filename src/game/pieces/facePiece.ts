@@ -145,6 +145,8 @@ export class FacePiece implements StagePiece {
       if (a === s) drawOwnGroove(ctx, s.x, s.y, s.width, look.light);
     });
   }
+  /** how much of the finger's print is lit (0..1): as an eye opens, all of it before the finger moves (the lead, 12-23), which is long before the breath is over */
+  printLit(l: FaceLaid, i: number): number { const r = this.runs[i]; return r.phase === 'shut' ? 0 : r.phase === 'breath' ? Math.min(1, r.t / (0.6 * (l.bends ?? r.breath))) : 1; }
   /** the great hand: its finger, which bends away under him and goes down into the hole, and its palm coming up out of it */
   private drawHand(ctx: CanvasRenderingContext2D, l: FaceLaid, a: Platform, s: Platform, i: number, light: number, t: number, host: PieceHost) {
     const sunk = a.broken ? this.sunk[i] ?? 0 : 0, heard = this.runs[i].phase === 'shut' ? 0 : this.runs[i].phase === 'breath' ? light : 1;
@@ -155,7 +157,7 @@ export class FacePiece implements StagePiece {
     // (it does not break off: it bends back and goes down into its hole, and stays in it: never over the rock beside it)
     ctx.beginPath(); ctx.rect(a.x - 3, a.y - 40, a.width + s.width + 8, foot - a.y + 40); ctx.clip();
     if (sunk) { ctx.translate(a.x + a.width, a.y + 420 + fall); ctx.rotate(Math.min(1, sunk / SHINE.sinks) * 0.2); ctx.translate(-a.x - a.width, -a.y - 420); }
-    drawGreatFinger(ctx, a.x, a.y, a.width, foot + 20, heard, t, sunk ? 0 : on ? 1 : 0);
+    drawGreatFinger(ctx, a.x, a.y, a.width, foot + 20, this.printLit(l, i), t, sunk ? 0 : on ? 1 : 0);
     ctx.restore();
   }
 }

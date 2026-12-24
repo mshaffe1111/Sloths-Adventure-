@@ -46,3 +46,14 @@ test('a hand is only a look: the last floor plays the same, frame by frame, as w
     a.frame({}); face(a).draw!(ctx, 'world', host); assert.equal(said().depth, 0);
   }
 });
+
+test('the print lights before the finger moves, never after: all of it, a moment before it bends away under him', () => {
+  for (const set of ['normal', 'easy'] as const) {
+    const r = chairToy(PALM_TOY, palmToyLayout, set), face = (r.e.pieces as unknown as FacePiece[]).find((q) => q.kind === 'face')!, l = face.rows[0], ask = r.platforms.find((q) => q.id === l.ask)!, lit: number[] = [];
+    assert.equal(face.printLit(l, 0), 0, 'dark before he comes');
+    r.stand(ask.x + ask.width / 2, ask.y);
+    for (let f = 0; f < 90 && !ask.broken; f++) { r.frame({}); if (!ask.broken) lit.push(face.printLit(l, 0)); }
+    assert.ok(ask.broken); assert.ok(lit.filter((q) => q > 0 && q < 1).length > 4, 'it is seen to fill');
+    assert.ok(lit.filter((q) => q === 1).length >= 5, `${set}: full ${lit.filter((q) => q === 1).length} frames before it goes`);
+  }
+});
