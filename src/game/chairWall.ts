@@ -112,6 +112,12 @@ export function otherOf(o: ChairOrder, k: number): number {
   return w[(o[0] + k) % w.length];
 }
 
+/** THE NEXT BUT ONE PEEKS (the lead, 12-23; 7-3's channel): on the way down, and over the chairs alone before it, the animal two chairs ahead of him puts its head over the edge of its seat and looks at
+ *  him, no further from him than `far` (px); it is up in `up` s, and as he sets out for the next it goes back, in `down` s, long before he is there. A look only: it is asleep when he lands */
+export const PEEK = { far: 620, up: 0.45, down: 0.3 } as const;
+/** the moments a line may wait on: he has answered wrong three times on a wall that asks */
+export const CHAIR_MOMENTS = { wrong3: 'chairs:wrong3' } as const;
+
 /** THE ANIMALS OF THIS ONE GET UP AND GO, each in its own way (chairLeaves.ts), and leave an empty stone: a way down that goes. (Every other wall's chairs go in) */
 export const leavesUp = (r: Pick<ChairWallRow, 'way' | 'mode'>): boolean => r.way === 'down' && r.mode === 'goes';
 

@@ -51,7 +51,9 @@ export function drawHollow(ctx: CanvasRenderingContext2D, x: number, y: number) 
 export function drawChair(ctx: CanvasRenderingContext2D, x: number, y: number, animal: number | null, k: number, eyes: number, him: { x: number; y: number }, s: Pick<Seat, 'lean' | 'side'>, shake = 0, foot?: number, /** one eye, and the small thing it does before it goes (chairLeaves.ts) */ mood?: Mood & { one?: boolean }) {
   const B = CHAIR.back, alone = foot !== undefined, z = alone ? Math.max(0.05, k) : 0.72 + 0.28 * k, w = B.w * z, h = B.h * z, X = x + shake * 1.5;
   // (where its head is: on the chair's back; he stands before it, and it comes out beside him, tilted, to look up at him)
-  const e = s.lean * s.lean * (3 - 2 * s.lean), hx = X + (him.x + s.side * CHAIR.peep - X) * e, hy = y - h / 2 - 1 - 10 * e, dx = him.x - hx, dy = him.y - 74 - hy, far = Math.max(1, Math.hypot(dx, dy)), look = { open: mood?.shut ? 0 : eyes, x: dx / far, y: dy / far, ...(mood?.one ? { one: true as const } : {}) };
+  const peek = mood?.peek && mood.peek.k > 0 ? mood.peek : undefined, u = peek ? peek.k : s.lean, side = peek ? peek.side : s.side;
+  // (peeking: over the edge of its seat, toward him)
+  const e = u * u * (3 - 2 * u), hx = X + (peek ? side * 50 : him.x + s.side * CHAIR.peep - X) * e, hy = y - h / 2 - 1 + (peek ? 12 : -10) * e, dx = him.x - hx, dy = him.y - 74 - hy, far = Math.max(1, Math.hypot(dx, dy)), look = { open: peek ? e : mood?.shut ? 0 : eyes, x: dx / far, y: dy / far, ...(mood?.one && !peek ? { one: true as const } : {}) };
   if (alone) {
     drawColumn(ctx, x, y, foot);
   }
@@ -68,9 +70,9 @@ export function drawChair(ctx: CanvasRenderingContext2D, x: number, y: number, a
   else if (e > 0.01) {
     // (its neck, from the chair's back to where its head is)
     ctx.strokeStyle = AWAKE.fur; ctx.lineWidth = 20; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(X, y - 20); ctx.lineTo(hx, hy + 6); ctx.stroke();
-    ctx.save(); ctx.translate(hx, hy - (mood?.up ?? 0)); ctx.rotate(s.side * 0.22 * e + (mood?.turn ?? 0)); if (mood) ctx.scale(mood.sx ?? 1, mood.sy ?? 1);
+    ctx.save(); ctx.translate(hx, hy - (mood?.up ?? 0)); ctx.rotate(side * 0.22 * e + (mood?.turn ?? 0)); if (mood) ctx.scale(mood.sx ?? 1, mood.sy ?? 1);
     // (one drawn from the side turns to him)
-    const turned = s.side > 0 && FROM_THE_SIDE.has(animal); if (turned) ctx.scale(-1, 1);
+    const turned = side > 0 && FROM_THE_SIDE.has(animal); if (turned) ctx.scale(-1, 1);
     const q = mood?.spin === undefined ? 1 : Math.cos(mood.spin * Math.PI * 2);
     // (turned right round: its back is as its asleep outline, no face on it)
     if (mood?.spin !== undefined) ctx.scale(Math.max(0.14, Math.abs(q)), 1);

@@ -15,7 +15,7 @@ const EVERY = 240;
 class GrayPiece implements StagePiece {
   readonly kind = 'gray';
   readonly layers: readonly PieceLayer[] = ['world'];
-  constructor(private readonly out: { x: number; y: number } | null, private readonly look: typeof DAY, private readonly flags: ReadonlyArray<{ x: number; y: number; reached?: boolean }>, private readonly petals: readonly Collectible[], private readonly finds: ReadonlyArray<{ x: number; y: number; type: string; collected?: boolean }>) {}
+  constructor(private readonly out: { x: number; y: number } | null, private readonly look: typeof DAY, private readonly flags: ReadonlyArray<{ x: number; y: number; reached?: boolean }>, private readonly petals: readonly Collectible[], private readonly finds: ReadonlyArray<{ x: number; y: number; type: string; collected?: boolean }>, private readonly waters: ReadonlyArray<{ kind: 'clear' | 'gray'; x0: number; x1: number; y: number; bed: number }> = []) {}
   step() {}
   draw(ctx: CanvasRenderingContext2D, _layer: PieceLayer, host: PieceHost) {
     const GRAY = this.look, v = host.view, w = v.w / v.zoom + 80, h = v.h / v.zoom + 80, x0 = v.x - 40, y0 = v.y - 40;
@@ -23,6 +23,8 @@ class GrayPiece implements StagePiece {
     ctx.fillRect(x0, y0, w, h);
     ctx.fillStyle = GRAY.upright;
     for (let x = Math.floor(x0 / EVERY) * EVERY; x < x0 + w; x += EVERY) ctx.fillRect(x, y0, 60, h);
+    // (ENG-W6LIGHTS: open water, a flat darker band to its bed, a pale line where its top is: painted water lies under this flat ground, and nobody saw it)
+    for (const q of this.waters) if (q.x0 < x0 + w && q.x1 > x0 && q.y < y0 + h) { ctx.fillStyle = q.kind === 'clear' ? '#a9c3cc' : '#7f929b'; ctx.fillRect(q.x0, q.y, q.x1 - q.x0, q.bed - q.y); ctx.fillStyle = '#e4edf0'; ctx.fillRect(q.x0, q.y, q.x1 - q.x0, 4); }
     for (const q of host.platforms) {
       if (q.broken || q.art === 'kit' || q.x > x0 + w || q.x + q.width < x0 || q.y > y0 + h) continue;
       ctx.fillStyle = GRAY.stone;
@@ -72,6 +74,6 @@ class GrayPiece implements StagePiece {
 export const GRAY_PIECE: PieceKind = {
   id: 'gray',
   start(stage) {
-    return stage.gray ? new GrayPiece(stage.endsSelf || stage.golemHalls ? null : { x: stage.exitTotemX, y: stage.exitTotemY }, stage.gray === 'night' ? NIGHT : DAY, stage.checkpoints ?? [], stage.collectibles.filter((q) => q.type === 'flower' && !q.arc), stage.collectibles.filter((q) => q.type !== 'flower' && q.type !== 'exit_totem' && !q.arc && !q.own)) : null;
+    return stage.gray ? new GrayPiece(stage.endsSelf || stage.golemHalls ? null : { x: stage.exitTotemX, y: stage.exitTotemY }, stage.gray === 'night' ? NIGHT : DAY, stage.checkpoints ?? [], stage.collectibles.filter((q) => q.type === 'flower' && !q.arc), stage.collectibles.filter((q) => q.type !== 'flower' && q.type !== 'exit_totem' && !q.arc && !q.own), stage.openWater ?? []) : null;
   },
 };
