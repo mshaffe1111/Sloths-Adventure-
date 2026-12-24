@@ -34,7 +34,7 @@ for (const h of hands) {
           if (asks && !was && !due) due = now + h.react + 0.07 + (rnd() - 0.5) * 2 * h.wob;
           was = asks;
           // (the first time it leans only once the words are up: she has shown him twice by then)
-          if (h.leans === false) lean = 0; else if (his ? b.open >= 2 && b.part === 'throws' : now - since > (t.log.some((q) => q.what === 'catch' && q.who > 5) ? 1.5 : 5.3) && !asks && !rows[t.by].back && !rows[t.by].chain) lean = 1; else if (his) lean = 0;
+          if (h.leans === false) lean = 0; else if (his ? b.open >= 2 && b.part === 'throws' : now - since > (t.log.some((q) => q.what === 'catch' && q.who > 5) ? 1.5 : 3.2) && !asks && !rows[t.by].back && !rows[t.by].chain) lean = 1; else if (his) lean = 0;
           if (his && b.caught === b.row.count - 1 && now - since > 1 && !due) due = now;
         }
         if (due && now >= due) { press = 2; due = 0; was = true; }
@@ -52,11 +52,12 @@ for (const h of hands) {
       r.frame({ right, left, press: jump });
       if (r.p.y > lay.height - 40 || r.died) { r.died = false; loss[part]++; Object.assign(r.p, { x: flags[part].x, y: flags[part].floor - 2, vx: 0, vy: 0 }); (r.e as unknown as { pieces: Array<{ respawn?(h: unknown): void }> }).pieces.forEach((q) => q.respawn?.(null)); }
       void hp;
-      while (seen < t.log.length) { const l = t.log[seen++]; if (l.what === 'set') loss[part]++; else if (l.what === 'down' && !(rows[l.who + 1]?.sits || rows[l.who + 2]?.sits) ) loss[part]++; else if (l.what === 'down' && Math.abs(r.p.y - flags[Math.min(5, part + 1)].floor) > 30) loss[part]++; if (l.what === 'catch') last = l.t; if (l.what === 'throw') waits.push(l.t - last); }
+      while (seen < t.log.length) { const l = t.log[seen++]; if (l.what === 'set') loss[part]++; else if (l.what === 'down' && !(rows[l.who + 1]?.sits || rows[l.who + 2]?.sits) ) loss[part]++; else if (l.what === 'down' && Math.abs(r.p.y - flags[Math.min(5, part + 1)].floor) > 30) loss[part]++; if (l.what === 'throw' || ((l.what === 'joins' || l.what === 'pale') && l.t > last)) { waits.push(l.t - last); if (process.env.LONG && l.t - last > 3.2) console.log(`  ${h.name} play ${n}: ${(l.t - last).toFixed(1)} s till ${l.what} ${l.who + 1}, part ${PARTS[part]}, at ${last.toFixed(1)}: ${t.log.filter((q) => q.t >= last - 0.01 && q.t <= l.t + 0.01).map((q) => `${(q.t - last).toFixed(1)} ${q.what} ${q.who + 1}`).join(', ')}`); } if (l.what === 'catch' || l.what === 'joins' || l.what === 'pale') last = l.t; }
       const on = r.p.grounded ? flags.findIndex((q, i) => i > part && Math.abs(q.floor - r.p.y) < 30 && r.p.x > q.x - 160) : -1;
       if (on > part) { secs[part].push(r.t - at0); lost[part].push(loss[part]); through[part]++; at0 = r.t; part = on; }
     }
     if (b.part === 'home') { secs[part].push(r.t - at0); lost[part].push(0); through[part]++; }
+    if (b.part !== 'home' && process.env.LONG) console.log(`  ${h.name} play ${n} NOT HOME: at ${Math.round(r.p.x)}, ${Math.round(r.p.y)}, held by ${t.by + 1}, fly ${!!t.fly}, on ground ${r.p.grounded}, part ${PARTS[part]}, he ${b.part}; last: ${t.log.slice(-6).map((q) => `${q.t.toFixed(1)} ${q.what} ${q.who + 1}`).join(', ')}`);
     if (process.env.LOG) console.log(t.log.map((q, i) => (q.what === 'down' || q.what === 'set' || q.what === 'miss') ? `${q.what} off ${q.who + 1} (asked ${(t.log.slice(0, i).reverse().find((z) => z.what === 'throw')!.t - (t.log.slice(0, i).reverse().find((z) => z.what === 'asks')?.t ?? NaN)).toFixed(2)} before, for ${(t.log.slice(0, i).reverse().find((z) => z.what === 'asks')?.who ?? -2) + 1})` : '').filter(Boolean).join(' | '), '\n   ',b.log.map((q) => `${q.t.toFixed(2)} ${q.what} ${q.who + 1}`).join(' | '));
     shaken.push(t.log.filter((q) => q.what === 'pale').length); backs.push(t.log.filter((q) => q.what === 'back').length); bonks.push(b.log.filter((q) => q.what === 'bonk').length); drops.push(b.log.filter((q) => q.what === 'dropped').length);
   }

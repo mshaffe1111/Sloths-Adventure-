@@ -42,7 +42,7 @@ export function troopWholeLayout(s: Setting): DirectLayout {
   const W = l4 + 1640;
   floors.push(block(0, 2600, F0, 300), block(2560, 2600, F0 - 420, 420), block(l1, x2 + 330, L1, 40), block(l2, x3 + 110, L2, 40), block(l3, eC, L3, 40), block(lm, x4 + 110, LM, 40), block(l4, W, L4, 60));
   // (the pair: one's eyes, then the other's, and then both shut for a breath)
-  const eye = easy ? 1.5 : 1.3, every = eye * 3;
+  const eye = easy ? 1.5 : 1.3, every = eye * 2 + 1;
   return {
     width: W, height: F0 + 300, spawn: { x: 180, floor: F0 }, exit: { x: W - 180, floor: L4 }, gray: 'night', fall: 'heart',
     beats: [{

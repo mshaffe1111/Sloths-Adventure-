@@ -47,6 +47,9 @@ export class TroopPiece implements StagePiece {
   private shows = -1;
   private shown = 0;
   private idle = 0;
+  /** since when she has him (s): from TEACH.fidgets on she grows impatient, and gives him a shake */
+  private held = 0;
+  private shakes(): number { const u = (this.held - TEACH.fidgets) % TEACH.fidgets; return this.held > TEACH.fidgets && u < 0.5 && this.shows < 0 && !this.row.monkeys[this.by]?.back ? 0.07 * Math.sin(u * 38) * Math.sin((u / 0.5) * Math.PI) : 0; }
   /** he has got on by leaning */
   private knows = false;
   /** what is left of a lean he has let go of (s) */
@@ -82,7 +85,7 @@ export class TroopPiece implements StagePiece {
   respawn() { this.by = -1; this.fly = null; this.next = -1; }
 
   /** how far he hangs out now */
-  private angle(): number { return this.shows >= 0 ? this.side() * TEACH.far * Math.sin((this.shows / TEACH.slow) * Math.PI) : this.whirl > 0 ? this.round * whirlAt(1 - this.whirl / TROOP.whirl, (Math.PI * 2) / this.beat) : hangAt(this.phase, this.lean); }
+  private angle(): number { return this.shows >= 0 ? this.side() * TEACH.far * Math.sin((this.shows / TEACH.slow) * Math.PI) : this.whirl > 0 ? this.round * whirlAt(1 - this.whirl / TROOP.whirl, (Math.PI * 2) / this.beat) : hangAt(this.phase, this.lean) + this.shakes(); }
   /** which side the one he has to reach is */
   private side(): 1 | -1 { return this.rocks >= 0 && this.row.monkeys[this.rocks].x < this.row.monkeys[this.by].x ? -1 : 1; }
   /** the chain she is the first of (chain.ts): each that has been begun, by her place in the row; the one he hangs from now; and the one that has let go of the bough with him, whole */
@@ -99,7 +102,7 @@ export class TroopPiece implements StagePiece {
   private say(what: TroopLog['what'], who: number) { this.log.push({ t: this.t, what, who }); }
   private take(i: number, hx: number, hy: number, dir: number) {
     const m = this.row.monkeys[i];
-    this.by = i; this.fly = null; this.next = -1; this.fresh = true; this.gloat = 0; this.walked = this.thumb; this.kept = 0; this.lean = 0; this.shows = -1; this.shown = 0; this.idle = 0; this.lingers = 0; this.phase = dir > 0 ? 0 : Math.PI;
+    this.by = i; this.fly = null; this.next = -1; this.fresh = true; this.gloat = 0; this.walked = this.thumb; this.kept = 0; this.lean = 0; this.shows = -1; this.shown = 0; this.idle = this.held = 0; this.lingers = 0; this.phase = dir > 0 ? 0 : Math.PI;
     const then = this.row.monkeys[onward(this.row.monkeys, i)[0]];
     this.round = dir > 0 ? 1 : -1; this.whirl = then && !m.first && !m.back && Math.sign(then.x - m.x) === this.round && Math.abs(then.x - m.x) > 300 ? TROOP.whirl : 0;
     this.goesRound = this.whirl > 0;
@@ -128,8 +131,8 @@ export class TroopPiece implements StagePiece {
       if (this.walked && (thumb.steer !== this.walked || this.rocks >= 0)) this.walked = 0;
       const side = this.walked ? 0 : thumb.steer;
       if (side || this.rocks < 0) { this.idle = 0; if (this.shows >= 0) { this.phase = this.side() > 0 ? 0 : Math.PI; this.shows = -1; } } else this.idle += dt;
-      const from = this.knows ? TEACH.knows : 0, hers = this.idle > from + TEACH.does && this.idle < from + TEACH.does + TEACH.keep;
-      if (this.idle > from + TEACH.does + TEACH.keep) this.idle = from;
+      this.held += dt;
+      const hers = this.shows < 0 && this.idle > TEACH.does;
       if (side) this.lingers = LINGERS; else this.lingers = Math.max(0, this.lingers - dt);
       this.steer = side || (hers ? this.side() : 0);
       // (the lean `s` from now: it grows while a thumb holds it, stays a little after, and goes)
@@ -142,7 +145,7 @@ export class TroopPiece implements StagePiece {
       if (this.whirl > 0) this.whirl = Math.max(0, this.whirl - dt); else this.phase = (this.phase + w * dt) % (Math.PI * 2);
       // (as he comes through the middle on his way to that side)
       const mid = this.side() > 0 ? this.phase < before : before < Math.PI && this.phase >= Math.PI;
-      if (this.rocks >= 0 && mid && this.shown < TEACH.times && this.idle > from + 0.3 && !hers && this.lean < 0.1) { this.shows = 0; this.phase = this.side() > 0 ? 0 : Math.PI; }
+      if (this.rocks >= 0 && mid && !this.knows && this.shown < TEACH.times && this.idle > 0.3 && !hers && this.lean < 0.1) { this.shows = 0; this.phase = this.side() > 0 ? 0 : Math.PI; }
       const k = Math.exp(-TROOP.draw * dt);
       this.off.x *= k; this.off.y *= k;
       const heard = this.next;
@@ -157,14 +160,17 @@ export class TroopPiece implements StagePiece {
       // (only one further on asks for him: the one he came from still catches him, and says nothing)
       this.next = this.bait = -1;
       const on = onward(rows, this.by);
-      for (const s of [0, 0.25, 0.5, 0.75, 1].map((q) => (q * this.warns * this.beat) / TROOP.T)) {
+      let soon = 1;
+      for (const u of [0, 0.25, 0.5, 0.75, 1]) {
+        const s = (u * this.warns * this.beat) / TROOP.T;
         if (s < this.whirl) continue;
         const by = flown(rows, this.by, throwAt(m, ph(s), later(s)), host.t + s).by;
         if (by < 0 || !on.includes(by)) continue;
-        if (rows[by].back) this.bait = by; else if (this.next < 0) this.next = by;
+        if (rows[by].back) this.bait = by; else if (this.next < 0) { this.next = by; soon = u; }
       }
       // (he is caught in the very middle of a moment: nobody holds up hands for that one, there is no time to see them; whoever is quick may have it all the same)
-      if (this.next < 0) this.fresh = false; else if (this.fresh) this.next = -1;
+      // (nor for one that has come up at short notice, as his lean grows or eyes open: a slow thumb was late for it every time)
+      if (this.next < 0) this.fresh = false; else if (this.fresh || (heard < 0 && soon < 0.5)) { this.fresh = true; this.next = -1; }
       if (this.next >= 0 && heard < 0) this.log.push({ t: host.t, what: 'asks', who: this.next });
       const nowTo = this.whirl > 0 ? -1 : flown(rows, this.by, throwAt(m, this.phase, this.lean), host.t).by, lands = on.includes(nowTo) && !rows[nowTo].back;
       if (flick && !lands && !on.includes(nowTo)) {

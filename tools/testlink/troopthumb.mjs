@@ -1,4 +1,4 @@
-/** ONE THUMB AT THE FIRST SLEEPER (ENG-W5E): node tools/testlink/troopthumb.mjs <out dir> <url> [hold|touchless] [up|side] [left|right]: one finger holds to the side till the hands go up and flicks with the same finger; or nobody touches it: she shows him, and at 8 s leans for him */
+/** ONE THUMB AT THE FIRST SLEEPER (ENG-W5E): node tools/testlink/troopthumb.mjs <out dir> <url> [hold|touchless] [up|side] [left|right]: one finger holds to the side till the hands go up and flicks with the same finger; or nobody touches it: she shows him, and at 2.6 s swings him wider by herself */
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
