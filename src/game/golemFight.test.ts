@@ -130,6 +130,11 @@ test('ring two: from every floor he can have made there is a way out, by hops an
     assert.ok(H.done, `${easy ? 'Easy' : 'Normal'}, holes ${holes.toString(2)}, lying ${lies.toString(2)}`);
   }
 });
+test('a place that is lit stays lit, whatever comes down on it (READ-1, 12-23)', () => {
+  const H = new GolemHoles(R.under, false);
+  comes(H, { k: 'hop', i: 1 }, AWAY, 10); comes(H, { k: 'punch', i: 2 }, AWAY, 20); comes(H, { k: 'hop', i: 2 }, AWAY, 30); comes(H, { k: 'punch', i: 2 }, AWAY, 40);
+  assert.deepEqual([H.broken[2], H.placeAt(H.mid(2))], [true, -1]);
+});
 test('ring two, played: the big wave sets him down by its flag; every hand that goes away gets there; who does nothing is never touched', () => {
   for (const s of ['normal', 'easy'] as const) for (const name of ['knows it', 'ordinary', 'child', 'does nothing']) for (const seed of [1, 2]) {
     const never = HANDS2[name].never, q = holesPlay(name, s, seed, never ? 15 : 120), at = `${s}, ${name}, ${seed}: ${q.told}`;

@@ -30,6 +30,9 @@ export class GolemPiece extends CopyHandPiece {
   /** the big wave: where it is (px), null: not on its way. The second round's light, coming up (0..1) */
   private sweep: number | null = null;
   private dawn = 0;
+  /** a place has just been lit, and all of them (0..1) */
+  private flash = 0;
+  private glee = 0;
   /** the third ring: what he lets him finish; its stairs and the plain stone, there only from its round on */
   readonly said: GolemSentence | null;
   private readonly stairs: Platform[] = [];
@@ -41,6 +44,10 @@ export class GolemPiece extends CopyHandPiece {
   private strokes = 0;
   /** he feels about in the hole he has made: which, for how long yet (s) */
   private feels: { i: number; t: number } | null = null;
+  /** nothing has been done yet, and he has stood so long (s) */
+  private quiet = 0;
+  /** where the fist or the hand has just come down: the ring stands there a moment longer (s) */
+  private stood: Array<{ x: number; y: number; t: number }> = [];
   private readonly room: CopyRow;
   private hurt: PieceHurt | null = null;
   private pulse = 0;
@@ -82,6 +89,11 @@ export class GolemPiece extends CopyHandPiece {
     if (landed.length && it.count.oofs > oofs) (landed.find((q) => Math.abs(q.x - p.x) < COPY.hits + 8) ?? landed[0]).hit = true;
     this.hurt = null;
     this.pulse += dt;
+    this.flash = Math.max(0, this.flash - dt * 1.4);
+    for (const q of landed) this.stood.push({ x: q.k === 'punch' ? q.x + q.f * COPY.fist : q.x, y: due.find((d) => d.t === q.did)!.y, t: 0.35 });
+    for (const q of this.stood) q.t -= dt;
+    if (this.stood.length) this.stood = this.stood.filter((q) => q.t > 0);
+    this.stepAsks(dt, host);
     this.view(host);
     heartRow.keepAway(!this.fight.hearts && !this.fight.down);
     if (H) this.stepUnder(dt, host, H, two ? due.filter((q) => !it.todo.includes(q)).map((q, k) => ({ k: q.k, x: q.x, hit: landed[k].hit, down: below.has(q), did: q.t, at: it.t })) : []);
@@ -100,6 +112,18 @@ export class GolemPiece extends CopyHandPiece {
     if (this.bits.length) this.bits = this.bits.filter((b) => b.t > 0);
   }
   private wasDown: ReadonlySet<unknown> = new Set();
+  /** HE BEGINS HIMSELF, if nobody does: two taps on the floor, and he waits (the lead, 12-23: no word) */
+  private stepAsks(dt: number, host: PieceHost) {
+    const it = this.it, A = RUNE.asks;
+    if (this.fight.part !== 'game' || it.awake || it.todo.length || it.count.hops + it.count.punches > 0) { if (this.quiet) { this.quiet = 0; it.hand.up = 0; } return; }
+    const was = this.quiet, still = host.player.grounded && Math.abs(host.player.vx) < 10;
+    if (was < A.after && !still) { this.quiet = 0; return; }
+    this.quiet += dt;
+    const s = this.quiet - A.after;
+    it.hand.up = s > 0 && s < A.tap * 2 ? 44 * Math.sin(Math.PI * ((s / A.tap) % 1)) : 0;
+    for (const k of [1, 2]) if (s >= A.tap * k && was - A.after < A.tap * k) { sound.playRock(); host.shake(0.35); this.puff(it.hand.x - 30, this.room.floor - 4, 7); this.stood.push({ x: it.hand.x - 30, y: this.room.floor, t: 0.5 }); this.told.push({ t: it.t, what: 'taps' }); }
+    if (s > A.again) this.quiet = A.after;
+  }
   private shut = false;
   /** both storeys, once there are two; before, no more than the floor he plays on */
   private view(host: PieceHost) {
@@ -108,7 +132,7 @@ export class GolemPiece extends CopyHandPiece {
     // (the second round's flag stands where the big wave sets him down: shut till then)
     if (!this.shut) { this.shut = true; host.savePlace?.(f0.row.side < 0 ? U.heap.x1 + 22 : U.heap.x0 - 22, R.floor, 'shut'); }
     const p = host.player, two = this.fight.part === 'two' || this.fight.part === 'after';
-    host.focus({ x0: Math.min(p.x - 30, R.x0), x1: Math.max(p.x + 30, R.x1), y0: two ? R.floor - 150 : R.floor - 900, y1: R.floor + (two ? U.deep + 44 : 44) });
+    host.focus({ x0: Math.min(p.x - 30, R.x0), x1: Math.max(p.x + 30, R.x1), y0: this.fight.part === 'two' ? R.floor - 150 : R.floor - 900, y1: R.floor + (two ? U.deep + 44 : 44) });
   }
   private stepUnder(dt: number, host: PieceHost, H: GolemHoles, landed: Parameters<GolemHoles['step']>[1]) {
     const f = this.fight, U = f.row.under!, F = this.room.floor, p = host.player, it = this.it, away = f.row.side < 0 ? 1 : -1;
@@ -131,7 +155,7 @@ export class GolemPiece extends CopyHandPiece {
       return;
     }
     if (f.part === 'after') { this.dawn = Math.min(1, this.dawn + dt * 2); this.stepLift(dt, host, H); return; }
-    if (f.part === 'three' || f.part === 'end') { this.dawn = Math.max(0, this.dawn - dt * 2); this.stepSaid(dt, host); return; }
+    if (f.part === 'three' || f.part === 'end') { this.dawn = Math.max(0, this.dawn - dt * 2); if (!this.dawn) this.glee = 0; this.stepSaid(dt, host); return; }
     if (f.part !== 'two') return;
     this.dawn = Math.min(1, this.dawn + dt * 2);
     for (const e of H.step(dt, landed, { x: p.x, down: p.y > F + 60, safe: p.invincibleTimer > 0 })) {
@@ -141,9 +165,9 @@ export class GolemPiece extends CopyHandPiece {
         if (this.limp && p.y < F + 8 && Math.abs(p.x - H.mid(e.i)) < U.w) { (this as unknown as Inside).roll = { vx: (H.mid(e.i) - p.x) * 3, up: false }; p.vx = 0; p.vy = 40; } }
       else if (e.what === 'lies') { for (const q of this.fallen[e.i]) q.broken = false; sound.playRock(); this.puff(H.mid(e.i), F + U.deep - 14, 8); }
       else if (e.what === 'bits') { for (const q of this.fallen[e.i]) q.broken = true; sound.playCrumble(); this.puff(H.mid(e.i), F + U.deep - 14, 12); }
-      else if (e.what === 'place') { sound.playCrumble(); this.puff(H.mid(e.i), F + U.deep - 50, 10); }
+      else if (e.what === 'place') { sound.playCrumble(); sound.playStar(H.places.filter((k) => H.broken[k]).length - 1); this.flash = 1; this.puff(H.mid(e.i), F + U.deep - 50, 14); }
       else if (e.what === 'tock') sound.playRock();
-      else if (e.what === 'done') { f.part = 'after'; this.since = 0; this.from = null; }
+      else if (e.what === 'done') { f.part = 'after'; this.since = 0; this.from = null; this.told.push({ t: it.t, what: 'he laughs' }); }
       else if (e.what === 'hurt') { if (e.by === 'slab') this.tumble(p.x < e.x ? -1 : 1, 160); if (!e.free) this.hurt = { amount: 1, fromX: e.x, hold: true }; }
     }
     // HE FEELS ABOUT in the hole he has made, in to the elbow, till there is something to do
@@ -159,7 +183,10 @@ export class GolemPiece extends CopyHandPiece {
     const it = this.it, p = host.player, L = RUNE.lift, f = this.fight, F = this.room.floor;
     it.todo.length = it.prints.length = 0;
     this.feels = null;
-    if (this.since === 0 && !p.grounded) return;
+    this.glee = Math.min(1, this.glee + dt * 4);
+    // (HE LAUGHS: the hall shakes with it, and what is loose comes down)
+    if (this.since < L.waits) { const k = Math.floor(this.since / 0.2); if (k !== Math.floor((this.since - dt) / 0.2)) { host.shake(0.45); sound.playCrumble(); this.puff(this.room.x0 + 40 + ((k * 151) % 360), F + 40, 5); } }
+    if (this.since + dt >= L.waits && !p.grounded) return;
     this.since += dt;
     if (!this.from) { const holes = H.whole.map((q, i) => (q ? -1 : i)).filter((i) => i >= 0); this.from = { x: p.x, hole: H.mid(holes.sort((a, b) => Math.abs(H.mid(a) - p.x) - Math.abs(H.mid(b) - p.x))[0] ?? 2) }; }
     const t = this.since, up = t - L.waits - L.over;
@@ -251,7 +278,8 @@ export class GolemPiece extends CopyHandPiece {
   }
 
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
-    if (layer === 'world') super.draw(ctx, layer, host); else { this.drawWaves(ctx, host); super.draw(ctx, layer, host); }
+    super.draw(ctx, layer, host);
+    if (layer !== 'world') this.drawWaves(ctx, host);
   }
   /** the rune, edge on in its wall: three rings, the outer one the first. Asleep it is stone, awake it glows */
   private drawRune(ctx: CanvasRenderingContext2D) {
@@ -272,6 +300,8 @@ export class GolemPiece extends CopyHandPiece {
   /** the storey under the floor: dark, but for what falls in through his holes; the slabs over it, and the places to knock on */
   protected drawUnder(ctx: CanvasRenderingContext2D, host: PieceHost) {
     const part = this.fight.part;
+    this.drawRings(ctx);
+    if (part === 'after' && this.glee > 0) this.drawLaugh(ctx, host);
     if (this.dawn > 0) this.drawStorey(ctx, host);
     if (part === 'three' || part === 'end') this.drawSaid(ctx); else this.drawRune(ctx);
   }
@@ -297,39 +327,84 @@ export class GolemPiece extends CopyHandPiece {
     }
     ctx.restore();
   }
+  /** WHERE IT WILL COME DOWN: his print burns down there (copyHandPiece.ts), and its rim stands, whole, till the hand has come; so the reason is in the picture */
+  private drawRings(ctx: CanvasRenderingContext2D) {
+    ctx.save();
+    ctx.strokeStyle = '#ffd98a'; ctx.lineWidth = 3.5;
+    const ring = (x: number, y: number) => { ctx.beginPath(); ctx.ellipse(x, y + 8, 46, 12, 0, 0, 7); ctx.stroke(); };
+    for (const q of this.it.prints) ring(q.k === 'punch' ? q.x + q.f * COPY.fist : q.x, q.y);
+    for (const q of this.stood) { ctx.globalAlpha = Math.min(1, q.t * 5); ring(q.x, q.y); }
+    ctx.restore();
+  }
+  /** his mouth open and his eyes shut, over the ones he has */
+  private drawLaugh(ctx: CanvasRenderingContext2D, host: PieceHost) {
+    const { k: big, lift, aside } = CopyHandPiece.size(host), F = this.room.floor, ha = Math.abs(Math.sin(this.pulse * 15)), k = this.since < RUNE.lift.waits ? 1 : 0.35;
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.translate(this.middle - aside, F - lift - 10 * ha * k); ctx.scale(big, big);
+    ctx.fillStyle = '#5d6470'; ctx.fillRect(-122, -364, 244, 68); ctx.fillRect(-88, -248, 176, 52);
+    ctx.strokeStyle = '#23262d'; ctx.lineWidth = 10;
+    for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(s * 70 - 34, -318); ctx.quadraticCurveTo(s * 70, -362, s * 70 + 34, -318); ctx.stroke(); }
+    ctx.fillStyle = '#23262d'; ctx.beginPath(); ctx.moveTo(-76, -240); ctx.quadraticCurveTo(0, -226, 76, -240); ctx.quadraticCurveTo(60, -196 + 26 * ha * k, 0, -188 + 30 * ha * k); ctx.quadraticCurveTo(-60, -196 + 26 * ha * k, -76, -240); ctx.fill();
+    ctx.restore();
+  }
   private drawStorey(ctx: CanvasRenderingContext2D, host: PieceHost) {
     const H = this.holes!, U = this.fight.row.under!, R = this.room, F = R.floor, L = F + U.deep, w = U.w, wide = R.x1 - R.x0;
     ctx.save();
     ctx.globalAlpha = this.dawn;
     ctx.fillStyle = '#1d2129'; ctx.fillRect(R.x0, F, wide, U.deep);
+    // (the third one lit: the whole storey is light)
+    if (this.glee > 0) { ctx.globalAlpha = this.dawn * this.glee * 0.75; ctx.fillStyle = '#a8895a'; ctx.fillRect(R.x0, F, wide, U.deep); ctx.globalAlpha = this.dawn; }
     ctx.fillStyle = '#272c36'; for (let k = 0; k < 7; k++) ctx.fillRect(R.x0 + ((k * 83) % (wide - 60)), F + 60 + ((k * 47) % 170), 58, 3);
     // (the light falls on just what he reaches)
     for (let i = 0; i < HOLES.n; i++) if (!H.whole[i]) {
       ctx.fillStyle = '#ffd98a2e'; ctx.beginPath(); ctx.moveTo(U.x + i * w, F); ctx.lineTo(U.x + (i + 1) * w, F); ctx.lineTo(Math.min(U.x + HOLES.n * w, U.x + (i + 2) * w), L); ctx.lineTo(Math.max(U.x, U.x + (i - 1) * w), L); ctx.fill();
       ctx.fillStyle = '#ffd98a'; ctx.fillRect(Math.max(U.x, U.x + (i - 1) * w), L, (Math.min(HOLES.n, i + 2) - Math.max(0, i - 1)) * w, 4);
     }
-    for (const i of H.places) {
-      const x = H.mid(i), y = L - 52, on = H.lit(i) && !H.broken[i] && !H.lying[i], beat = 0.5 + 0.5 * Math.sin(this.pulse * 3 + i);
-      if (on) { ctx.fillStyle = C.glow; ctx.beginPath(); ctx.arc(x, y, 30 + 4 * beat, 0, 7); ctx.fill(); }
-      ctx.strokeStyle = H.broken[i] ? '#0f1217' : on ? C.lit : '#3f4753'; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(x, y, 19, 0.7, 5.6); ctx.stroke();
-      ctx.lineWidth = 4; ctx.beginPath(); if (H.broken[i]) { ctx.moveTo(x - 9, y - 9); ctx.lineTo(x + 8, y + 9); ctx.moveTo(x + 9, y - 6); ctx.lineTo(x - 6, y + 8); } else ctx.arc(x, y, 7, 0, 7); ctx.stroke();
-    }
+    // THE PLACES: cut in the stone and asleep, paler where the light falls; once he has knocked on one it is lit FOR GOOD, gold and whole, and nothing puts it out (READ-1, 12-23)
+    const sign = (i: number) => {
+      const x = H.mid(i), y = L - 52, beat = 0.5 + 0.5 * Math.sin(this.pulse * 3 + i);
+      if (H.broken[i]) {
+        const r = 34 + 5 * beat + 60 * Math.max(this.flash, this.glee * 0.5);
+        ctx.fillStyle = '#ffd98a40'; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+        ctx.strokeStyle = '#ffd98a'; ctx.lineWidth = 4; ctx.beginPath(); for (let k = 0; k < 8; k++) { const a = k * 0.785 + this.pulse * 0.3; ctx.moveTo(x + Math.cos(a) * 27, y + Math.sin(a) * 27); ctx.lineTo(x + Math.cos(a) * (33 + 4 * beat), y + Math.sin(a) * (33 + 4 * beat)); } ctx.stroke();
+        ctx.fillStyle = '#ffd98a'; ctx.beginPath(); ctx.arc(x, y, 22, 0, 7); ctx.fill(); ctx.fillStyle = '#fff6dc'; ctx.beginPath(); ctx.arc(x, y, 12, 0, 7); ctx.fill();
+        return;
+      }
+      ctx.strokeStyle = H.lit(i) ? '#cfc5a8' : '#3f4753'; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(x, y, 19, 0.7, 5.6); ctx.stroke(); ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(x, y, 7, 0, 7); ctx.stroke();
+    };
+    for (const i of H.places) if (!H.broken[i]) sign(i);
     ctx.fillStyle = '#777f8c'; ctx.fillRect(R.x0, L + 4, wide, 200);
     const slab = (x: number, y: number) => { ctx.fillStyle = '#a0a8b4'; ctx.strokeStyle = '#3a3f49'; ctx.lineWidth = 2; ctx.beginPath(); ctx.rect(x + 1, y, w - 2, 34); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x + w * 0.35, y); ctx.lineTo(x + w * 0.5, y + 14); ctx.lineTo(x + w * 0.42, y + 34); ctx.moveTo(x + w * 0.5, y + 14); ctx.lineTo(x + w * 0.75, y + 22); ctx.stroke(); };
     for (let i = 0; i < HOLES.n; i++) {
       if (H.whole[i]) slab(U.x + i * w, F);
       if (H.lying[i]) { ctx.fillStyle = '#a0a8b4'; ctx.strokeStyle = '#3a3f49'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(U.x + i * w + 2, L); ctx.lineTo(U.x + i * w + 14, L - 28); ctx.lineTo(U.x + (i + 1) * w - 14, L - 28); ctx.lineTo(U.x + (i + 1) * w - 2, L); ctx.fill(); ctx.stroke(); }
     }
+    // (what lies on a place that sleeps leans over it: it has gone behind the slab, and not out)
+    for (const i of H.places) if (H.lying[i] && !H.broken[i]) { const x = U.x + i * w; ctx.fillStyle = '#8f97a3'; ctx.strokeStyle = '#3a3f49'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x + 7, L - 24); ctx.lineTo(x + 12, L - 82); ctx.lineTo(x + w - 6, L - 76); ctx.lineTo(x + w - 9, L - 24); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x + 22, L - 80); ctx.lineTo(x + 34, L - 54); ctx.lineTo(x + 26, L - 26); ctx.moveTo(x + 34, L - 54); ctx.lineTo(x + w - 10, L - 44); ctx.stroke(); }
+    for (const i of H.places) if (H.broken[i]) sign(i);
     for (const q of H.falling) slab(U.x + q.i * w, F + (U.deep - 34) * (1 - q.t / HOLES.fall) ** 2);
     ctx.fillStyle = '#777f8c'; if (U.x > R.x0) ctx.fillRect(R.x0, F, U.x - R.x0, 34); ctx.fillRect(U.x + HOLES.n * w, F, R.x1 - U.x - HOLES.n * w, 34);
     ctx.fillStyle = '#323742'; const v = host.view; ctx.fillRect(v.x - 60, F, R.x0 - v.x + 60, U.deep + 200); ctx.fillRect(R.x1, F, v.x + v.w + 60 - R.x1, U.deep + 200);
     ctx.restore();
   }
   private drawWaves(ctx: CanvasRenderingContext2D, host: PieceHost) {
-    const F = this.room.floor, { h, half } = RUNE.wave;
+    const F = this.room.floor, { half, tall, trembles } = RUNE.wave;
     ctx.save();
     ctx.fillStyle = C.wave;
-    for (const w of this.fight.waves) { const k = 1 - 0.75 * Math.max(0, w.wait) / RUNE.wave.swells; ctx.globalAlpha = w.free ? 0.6 : 1; ctx.beginPath(); ctx.moveTo(w.x - half, F); ctx.quadraticCurveTo(w.x + w.d * 4 * k, F - h * 2.1 * k, w.x + half, F); ctx.fill(); }
+    for (const w of this.fight.waves) {
+      if (w.wait > 0) {
+        // (THE FLOOR TREMBLES, from the fist outward: stones jump on it, farther out each moment, before anything goes)
+        const k = 1 - w.wait / RUNE.wave.swells, far = trembles * k;
+        ctx.globalAlpha = 1;
+        for (let i = 0; i * 17 < far; i++) { const x = w.x + w.d * (i * 17 + 6), up = 13 * Math.abs(Math.sin(this.pulse * 17 + i * 1.9)) * (1 - 0.4 * (i * 17) / trembles); ctx.beginPath(); ctx.roundRect(x - 5, F - up - 9, 10, 8, 3); ctx.fill(); }
+        ctx.strokeStyle = C.wave; ctx.lineWidth = 4; ctx.beginPath(); for (let d = 0; d <= far; d += 9) ctx.lineTo(w.x + w.d * d, F + 5 + 4 * Math.sin(d * 0.35 + this.pulse * 40)); ctx.stroke();
+      }
+      // (under the slab it goes by low, and the slab jumps)
+      const S = this.fight.row.slab, under = this.fight.slab !== 'gone' && w.x > S.x0 && w.x < S.x1, k = w.wait > 0 ? 0.35 + 0.3 * (1 - w.wait / RUNE.wave.swells) : 1, up = (under ? 12 : tall) * k;
+      ctx.globalAlpha = w.free ? 0.75 : 1;
+      ctx.beginPath(); ctx.moveTo(w.x - w.d * half * 2.6, F); ctx.quadraticCurveTo(w.x - w.d * half * 0.4, F - up * 0.5, w.x + w.d * half * 0.2, F - up); ctx.quadraticCurveTo(w.x + w.d * half * 1.5, F - up * 0.95, w.x + w.d * half * 1.2, F - up * 0.45); ctx.quadraticCurveTo(w.x + w.d * half * 0.7, F - up * 0.35, w.x + w.d * half, F); ctx.fill();
+    }
     if (this.sweep !== null) { const x = this.sweep, H = RUNE.sweep.h; ctx.globalAlpha = 0.85; ctx.beginPath(); ctx.moveTo(x - 60, F); ctx.quadraticCurveTo(x - 6, F - H * 2.2, x + 34, F - 8); ctx.lineTo(x + 40, F); ctx.fill(); }
     // (one breath of standing still, over his head: when it is round, the giant speaks)
     const S = this.said, hero = host.player;

@@ -13,15 +13,17 @@ export const RUNE = {
   /** he knocks on it from no farther than this off its wall, facing it (px) */
   reach: 74,
   /** the wave: how high, how wide to each side, how fast (px, px/s) */
-  wave: { h: 22, half: 18, /** it swells at the wall so long before it goes: he sees it come (s) */ swells: 0.4, v: { normal: 230, easy: 190 } },
+  wave: { h: 22, half: 18, /** as it is drawn: over his knee */ tall: 36, /** the floor trembles from the fist outward so long, so far, before it goes: nothing hurts that has not been shown (READ-1; s, px) */ swells: 0.6, trembles: 190, v: { normal: 230, easy: 190 } },
   /** hit twice running in one place, the third time he stops short for nothing */
   mercy: 2, same: 60,
+  /** HE ASKS HIM TO BEGIN: nothing done yet and he stands so long, the giant taps the floor twice and waits; and again so long after (s) */
+  asks: { after: 4, again: 6, tap: 0.42 },
   /** the ring falls so long (s) */
   falls: 1.1,
   /** THE BIG WAVE (SCOUT-W7): so long after the ring is down it comes out of the wall and takes him along to where the second round begins, and hurts nobody (s, px/s, px) */
   sweep: { after: 0.55, v: 330, h: 40 },
-  /** HE LIFTS HIM OUT: a moment, over to the hole, up, and set down in the middle, while the slabs go back one by one, tidily (s) */
-  lift: { waits: 0.7, over: 0.6, up: 0.9, sets: 0.5 },
+  /** HE LIFTS HIM OUT: first he laughs, so long; over to the hole, up, and set down in the middle, while the slabs go back one by one, tidily (s) */
+  lift: { waits: 1.4, over: 0.6, up: 0.9, sets: 0.5 },
   /** HIS END: he scratches, for real, so long; a second of nothing; and then he says it (s) */
   end: { waits: 0.6, scratches: 3.2, says: 4.8, for: 5 },
 } as const;
