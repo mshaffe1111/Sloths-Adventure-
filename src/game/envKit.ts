@@ -27,7 +27,7 @@ export interface Kit {
   decor: Array<[string, number]>;
   /** probability that a ground-edge slot is taken by the kit (the rest keep the shared decoration) */
   decorChance?: number;
-  /** the hanging cluster in front of the camera; none = shared leaves */
+  /** the hanging cluster in front of the camera; unset: the shared leaves; NO_SWAY: nothing hangs there */
   sway?: string;
   /** what sits low along the bottom edge of the frame */
   front?: 'fern' | 'reed' | 'rock';
@@ -399,6 +399,12 @@ export function paintNearPlant(ctx: CanvasRenderingContext2D, world: number, loo
   return true;
 }
 
+/**
+ * nothing hangs in front of this world's camera. That layer slides past quicker than the ground, so nothing in it can hang from a tree or a branch he sees; in World 6 its thin
+ * lines came down off nothing, out of an open sky (seen in eight of its nine levels, 12-23)
+ */
+const NO_SWAY = 'none';
+export const nothingHangs = (world: number): boolean => ENV[world]?.sway === NO_SWAY;
 /** the hanging cluster in front of the camera (a 360px sprite, hung from its top centre) */
 export function paintSwayCluster(c: CanvasRenderingContext2D, world: number, look: Look, variant: number, r: RNG): boolean {
   const kit = ENV[world];
@@ -463,6 +469,7 @@ export function paintFrontClump(ctx: CanvasRenderingContext2D, world: number, lo
 /** the hanging cluster at the top corners of the frame, reusing the sway sprite at a smaller scale */
 export function paintFrontHang(ctx: CanvasRenderingContext2D, world: number, look: Look, x: number, variant: number, r: RNG): boolean {
   if (!ENV[world]?.sway) return false;
+  if (nothingHangs(world)) return true;
   ctx.save();
   ctx.translate(x - 144, -26);
   ctx.scale(0.8, 0.8);
@@ -950,12 +957,13 @@ ENV[5] = {
 ENV[6] = {
   near: [['pitcher', 2], ['pegs', 3], ['bogfern', 2], ['kneeroot', 2]],
   decor: [['pegs', 3], ['pflower', 2], ['pplant', 2], ['bogfern', 2], ['kneeroot', 2], ['mudbubble', 2]],
-  sway: 'bogmoss', front: 'reed',
+  sway: NO_SWAY, front: 'reed',
 };
 // (no figroot: its pale code-drawn roots on every ledge read as ribs, QA 2026-10-29; Matt's painted fig roots, w7c, are to be wired in)
 ENV[7] = {
   near: [['idolhead', 1], ['blockpile', 3], ['fernclump', 3]],
-  decor: [['blockpile', 3], ['idolhead', 1.2], ['fernclump', 3], ['pplant', 2], ['pflower', 1.5]],
+  // (no idolhead and no blockpile at his feet: flat cream faces and bricks drawn by code, beside painted ground; DIRECT-52, 12-23)
+  decor: [['fernclump', 3], ['pplant', 3], ['pflower', 2]],
   sway: 'aerial', front: 'rock',
 };
 ENV[8] = {

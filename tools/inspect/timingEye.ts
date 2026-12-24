@@ -35,7 +35,7 @@ export class TimingEye {
   private looks = new Map<string, Look>();
   private kinds = new Set<string>();
   /** `land`: he means to come down at `y`; `at`: where he did (x). Down there and moved on from it, that set-off is over */
-  private last: { piece: string; t: number; y: number; harms: number; land: boolean; at?: number } | null = null;
+  private last: { piece: string[]; t: number; y: number; harms: number; land: boolean; at?: number } | null = null;
   private was: { x: number; y: number } | null = null;
   constructor(tier: string, readonly seed: number) {
     this.tier = tier.toLowerCase();
@@ -66,20 +66,20 @@ export class TimingEye {
     return l.watched;
   }
   /** he sets off for it now, to come down at height `to` (none: a run past it, or a ride): the next time he judges it, he judges it afresh */
-  went(piece: string, to?: number): void {
-    const l = this.at(piece);
-    l.n++;
-    l.err = null;
-    this.last = { piece, t: this.now, y: to ?? this.here.y, harms: this.here.harms, land: to !== undefined };
+  went(piece: string | string[], to?: number): void {
+    // (more than one: two flowers on one crossing. Only the first was judged afresh and learned from; his mistake at the second stood for good)
+    const all = [piece].flat();
+    for (const q of all) { const l = this.at(q); l.n++; l.err = null; }
+    this.last = { piece: all, t: this.now, y: to ?? this.here.y, harms: this.here.harms, land: to !== undefined };
   }
   /** he has set off for it within `secs`: on his way, not choosing again */
   going(piece: string, secs: number): boolean {
-    return this.last?.piece === piece && this.now - this.last.t < secs;
+    return !!this.last?.piece.includes(piece) && this.now - this.last.t < secs;
   }
   /** he was caught by it (a pour): its miss, once */
   miss(): void {
     if (!this.last) return;
-    this.at(this.last.piece).misses++;
+    for (const q of this.last.piece) this.at(q).misses++;
     this.last = null;
   }
   /** the misses so far, at one piece or at all of them, and how often he has set off */

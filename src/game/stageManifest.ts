@@ -13,6 +13,7 @@
  *                 for a guardian World 4's sheet (its rocks and stone debris)
  *   meeca-standard Meeca waiting to be rescued (the boss lairs and the rescue stages)
  *   meeca-night   her night poses, in a World 5 stage with puzzle rooms
+ *   moonflower    a stage with a moonflower (World 5's light and shade steps)
  *   w2-props      a river (World 2's logs and pads, wherever a river runs)
  *   bad-water     Worlds 6-10's dirty water, when the stage has water
  *   bounce        the bounce mushrooms
@@ -50,6 +51,8 @@ export interface BuiltStage extends StageDraws {
   config: { worldIndex: number; id: string; secret?: string };
   platforms: ReadonlyArray<{ type?: string; crumbleAfter?: number; drift?: { look?: string } }>;
   boss?: unknown;
+  /** a room its piece paints whole: no sky, no strips and no kit of the world's is seen in it */
+  ownLight?: true;
   proto?: (NonNullable<StageDraws['proto']> & { reveal?: { strips: RevealStrips }; w4?: { patience?: ReadonlyArray<{ kind: string }>; monkeys?: ReadonlyArray<{ collar?: true }> } }) | null;
   /** 4-8's winch-gates (pieces/gatePiece.ts) */
   winchGates?: readonly unknown[];
@@ -107,13 +110,14 @@ export function builtStageKeys(st: BuiltStage): string[] {
   }
   // (World 7's crumbling tiles, bank faces, temple walls and puzzle pieces: every stage but the guardian's lair, 7-4's slide too, whose
   // hall's temple walls came in 6 s into it)
-  if (!st.boss && w === 7 && !st.config.secret) out.add('crumble');
+  // (nor a room its piece paints whole, 7-10: none of them shows there)
+  if (!st.boss && w === 7 && !st.config.secret && !st.ownLight) out.add('crumble');
   // (World 4's watcher over a watched stretch is the Sky Sovereign herself, in her painted boss frames: engine.ts, 4-5 at 6 s)
   if (w === 4 && st.proto?.watch?.length) out.add('boss:4');
   if (st.daisyX !== undefined) out.add('meeca-standard');
   // (a World 5 stage with puzzle rooms shows Meeca in her night poses: meecaArt.ts, 5-9 at 15 s)
   if (w === 5 && st.kit) out.add('meeca-night');
-  if ((st.proto as { w5?: { moons?: unknown[] } } | null | undefined)?.w5?.moons?.length) out.add('meeca-night'); // ENG-W5H (the moonflower's stand-in is in it: w5MoonLook.ts MOON_ART)
+  if ((st.proto as { w5?: { moons?: unknown[] } } | null | undefined)?.w5?.moons?.length) out.add('moonflower'); // ENG-W5H (its own sheet, ENG-W5T: w5MoonArt.ts)
   if (st.rivers?.length) out.add('w2-props');
   if (w >= 6 && (st.waterY !== undefined || !!st.rivers?.length)) out.add('bad-water');
   if (st.platforms.some((p) => p.type === 'bouncy')) out.add('bounce');

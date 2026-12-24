@@ -1,0 +1,91 @@
+5-9 normal up, save save58.json: reached the shrine
+       0 s  -         x 160 y 4776  (no card)
+     1.5 s  -         x 426 y 4725       the game sends: Her trees stop here. It's just us.
+     1.5 s  -         x 435 y 4712  "DotHer trees stop here. It's just us.Tap here when you've read it. I'll wait!"
+     3.9 s  -         x 1018 y 4671       the game sends: Miss one and it's back to its door.
+     3.9 s  seating   x 1028 y 4671  "DotHer trees stop here. It's just us.Tap here when you've read it. I'll wait!"
+     3.9 s  seating   x 1036 y 4671  "Dot+1Her trees stop here. It's just us.Tap here when you've read it. I'll wait!"
+       4 s  seating   x 1055 y 4671       the game sends: Cookies crack. Don't stand about.
+     4.1 s  seating   x 1073 y 4671  "Dot+2Her trees stop here. It's just us.Tap here when you've read it. I'll wait!"
+     6.5 s  seating   x 1348 y 4671       the game sends: It moved! Look at it and it stops.
+     6.6 s  seating   x 1348 y 4671  "Dot+3Her trees stop here. It's just us.Tap here when you've read it. I'll wait!"
+     7.1 s  seating   x 1348 y 4671  "DotMiss one and it's back to its door.Skip tips"
+     7.7 s  seating   x 1348 y 4671  "Dot+2Miss one and it's back to its door.Skip tips"
+      11 s  seating   x 1393 y 4442  (no card)
+    11.3 s  cakes     x 1467 y 4451  (no card)
+    11.3 s  cakes     x 1485 y 4451  "DotCookies crack. Don't stand about."
+    12.7 s  cakes     x 1613 y 4451       the game sends: gone by: Cookies crack. Don't stand about.
+    13.7 s  cakes     x 1821 y 4202       the game sends: Watch first. They go in order.
+    13.7 s  cakes     x 1830 y 4211  (no card)
+    14.2 s  -         x 1891 y 4211  (no card)
+    15.6 s  tune      x 2227 y 4136  (no card)
+    26.7 s  tune      x 2586 y 3896       the game sends: The flower's breathing. Walk with it.
+    26.9 s  -         x 2651 y 3908  (no card)
+    29.2 s  -         x 3045 y 3892       the game sends: gone by: Cookies crack. Don't stand about.
+    30.4 s  -         x 3307 y 3841       the game sends: gone by: Cookies crack. Don't stand about.
+    31.7 s  -         x 3461 y 3816  "DotThe flower's breathing. Walk with it."
+    37.9 s  -         x 2768 y 3706  (no card)
+    38.4 s  answer    x 2613 y 3706  (no card)
+    47.8 s  answer    x 2377 y 3646       the game sends: Watch first. They go in order.
+    47.8 s  answer    x 2359 y 3627  "DotWatch first. They go in order."
+    49.2 s  cloth     x 2173 y 3480  "DotWatch first. They go in order."
+    51.9 s  cloth     x 1909 y 3480       the game sends: Slide down and creep under the cloth.
+    51.9 s  cloth     x 1909 y 3480       the game sends: He pours, then he rests. Go then.
+    52.2 s  cloth     x 1877 y 3480  (no card)
+    52.6 s  cloth     x 1848 y 3480  "DotSlide down and creep under the cloth."
+    53.2 s  cloth     x 1797 y 3480  "Dot+1Slide down and creep under the cloth."
+    53.6 s  -         x 1756 y 3480  "Dot+1Slide down and creep under the cloth."
+    53.8 s  cloth     x 1763 y 3480  "Dot+1Slide down and creep under the cloth."
+    53.9 s  -         x 1746 y 3480  "Dot+1Slide down and creep under the cloth."
+    54.4 s  -         x 1629 y 3480       the game sends: He pours, then he rests. Go then.
+    54.4 s  -         x 1629 y 3480  "DotSlide down and creep under the cloth."
+    54.5 s  -         x 1629 y 3480  "Dot+1Slide down and creep under the cloth."
+    55.7 s  -         x 1490 y 3408       the game sends: Soft makes you sleepy, Pokey. Don't stop on it.
+    56.5 s  -         x 1270 y 3473  (no card)
+    59.9 s  thirsty   x 1788 y 3140  (no card)
+    61.7 s  thirsty   x 2035 y 3140  "DotHe pours, then he rests. Go then."
+    68.7 s  thirsty   x 2035 y 3140  (no card)
+    74.2 s  -         x 1965 y 2805  (no card)
+    75.5 s  view1     x 2228 y 2805  (no card)
+      88 s  -         x 2649 y 2579  (no card)
+    88.7 s  -         x 2833 y 2528       the game sends: Jump, jump, then hold the leaf.
+    88.7 s  -         x 2843 y 2515  "DotJump, jump, then hold the leaf."
+    89.5 s  -         x 3054 y 2451       the game sends: The wooden back is safe. The seat isn't.
+    89.6 s  -         x 3073 y 2459  "Dot+1Jump, jump, then hold the leaf."
+    90.8 s  empty     x 3317 y 2519  "Dot+1Jump, jump, then hold the leaf."
+    91.7 s  empty     x 3412 y 2468       the game sends: That's it? It's just a chair?
+    91.8 s  empty     x 3412 y 2455  "Dot+2Jump, jump, then hold the leaf."
+    92.9 s  empty     x 3525 y 2488  "Dot+1Jump, jump, then hold the leaf."
+    93.7 s  round     x 3753 y 2519  "Dot+1Jump, jump, then hold the leaf."
+    94.2 s  round     x 3755 y 2519  (no card)
+    94.5 s  round     x 3755 y 2519  "DotThat's it? It's just a chair?"
+    98.4 s  round     x 3966 y 2519       the game sends: A resting place! Duck to pick it, but then it's gone.
+    98.4 s  round     x 3984 y 2519  "Dot+1That's it? It's just a chair?"
+    98.5 s  round     x 4020 y 2468       the game sends: That's the hardest one.
+    98.6 s  round     x 4029 y 2455  "Dot+2That's it? It's just a chair?"
+    99.9 s  round     x 4101 y 2449  (no card)
+   100.3 s  round     x 4101 y 2354  "Pokey+1That's the hardest one."
+   104.3 s  round     x 4101 y 2435  "DotA resting place! Duck to pick it, but then it's gone."
+   105.7 s  -         x 4182 y 2283  "DotA resting place! Duck to pick it, but then it's gone."
+   106.5 s  -         x 4414 y 2219       the game sends: The wooden back is safe. The seat isn't.
+   106.6 s  -         x 4432 y 2199  "Dot+1A resting place! Duck to pick it, but then it's gone."
+   107.5 s  -         x 4609 y 2243  "DotA resting place! Duck to pick it, but then it's gone."
+   108.2 s  -         x 4512 y 2243       the game sends: The wooden back is safe. The seat isn't.
+   108.5 s  -         x 4494 y 2243  (no card)
+   109.1 s  -         x 4493 y 2243       the game sends: gone by: A resting place! Duck to pick it, but then it's gone.
+   109.8 s  same      x 4678 y 2243  (no card)
+   110.8 s  same      x 4772 y 2192       the game sends: No post, no door. It's back to the first one.
+   114.6 s  same      x 4998 y 2224       the game sends: The wooden back is safe. The seat isn't.
+   116.3 s  view2     x 5117 y 2007  (no card)
+   117.1 s  view2     x 5119 y 2007       the game sends: The wooden back is safe. The seat isn't.
+   124.5 s  view2     x 5119 y 2007  "DotThe wooden back is safe. The seat isn't."
+   131.4 s  view2     x 5400 y 1881  (no card)
+     133 s  -         x 5544 y 1781  (no card)
+   133.6 s  last      x 5727 y 1781  (no card)
+   135.5 s  last      x 6119 y 1745       the game sends: gone by: Cookies crack. Don't stand about.
+   162.5 s  -         x 6158 y 1429  (no card)
+   163.1 s  answered  x 6337 y 1429  (no card)
+   192.3 s  -         x 6299 y 1023  (no card)
+   194.6 s  -         x 3756 y 2519       the game sends: Look at them all. Look at you.
+   194.7 s  -         x 3756 y 2519  "DotLook at them all. Look at you."
+     201 s  -         x 6351 y 909  (no card)

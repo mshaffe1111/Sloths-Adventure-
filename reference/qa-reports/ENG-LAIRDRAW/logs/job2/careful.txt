@@ -1,0 +1,9 @@
+1-10 Easy careful: won 10/10, median 23 s (23-23), hearts lost 2, first opening at 5.9 s, hurt before the first opening 10/10
+1-10 Normal careful: won 10/10, median 23 s (23-29), hearts lost 3, first opening at 5.6 s, hurt before the first opening 10/10
+2-10 Easy careful: won 10/10, median 28 s (26-33), hearts lost 4, first opening at 6.3 s, hurt before the first opening 10/10
+2-10 Normal careful: won 10/10, median 34 s (29-43), hearts lost 6, first opening at 5.5 s, hurt before the first opening 10/10
+3-10 Easy careful: won 10/10, median 30 s (27-39), hearts lost 2, first opening at 3.3 s, hurt before the first opening 0/10
+3-10 Normal careful: won 10/10, median 30 s (24-45), hearts lost 3, first opening at 2.8 s, hurt before the first opening 0/10
+ok 1 - in the real engine a player who dodges and hits each opening after 0.8 s wins, upright and sideways, and nothing gets stuck
+# landscape: won in 26 s, hurt 0 times, 3 lives left, her bar 0/32, longest state 2.0 s
+# portrait: won in 26 s, hurt 0 times, 3 lives left, her bar 0/32, longest state 2.0 s

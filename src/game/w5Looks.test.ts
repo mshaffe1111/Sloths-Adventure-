@@ -12,6 +12,7 @@ import assert from 'node:assert/strict';
 import { KIT_FRAMES } from './kitAtlasData.ts';
 import { PROTO_FRAMES } from './protoAtlasData.ts';
 import type { Platform } from './types.ts';
+import { frameOfCopy } from './frameCopy.ts';
 
 interface Draw { src: string; x: number; y: number; w: number; h: number }
 const G = globalThis as unknown as Record<string, unknown>;
@@ -34,7 +35,12 @@ async function scene(w: number, ps: Platform[], t = 0): Promise<{ draws: Draw[];
   const draws: Draw[] = [];
   let chips = 0;
   const ctx = new Proxy({} as Record<string, unknown>, {
-    get: (_t, k) => k === 'drawImage' ? (im: { src?: string }, ...a: number[]) => { if (a.length === 8) draws.push({ src: String(im.src ?? ''), x: a[0], y: a[1], w: a[2], h: a[3] }); }
+    get: (_t, k) => k === 'drawImage' ? (im: { src?: string; width: number; height: number }, ...a: number[]) => {
+      if (a.length !== 8) return;
+      // (a small copy of one frame, frameCopy.ts, is traced to the frame it is of)
+      const of = frameOfCopy(im), kx = of ? of.f.w / im.width : 1, ky = of ? of.f.h / im.height : 1;
+      draws.push({ src: String((of ? (of.img as { src?: string }).src : im.src) ?? ''), x: (of?.f.x ?? 0) + a[0] * kx, y: (of?.f.y ?? 0) + a[1] * ky, w: a[2] * kx, h: a[3] * ky });
+    }
       : k === 'fillRect' ? () => { chips++; }
       : k === 'getTransform' ? undefined
       : String(k).startsWith('create') ? () => ({ addColorStop() {} }) : () => {},

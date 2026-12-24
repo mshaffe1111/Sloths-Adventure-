@@ -1,0 +1,29 @@
+draw check: 5-76, 5-77 at q0, upright and sideways, 4 spots each
+[port 20:10:02] 5-76 port 44s 4 spots, 32 counted frames, 83 sites 
+[land 20:10:04] 5-76 land 44s 4 spots, 33 counted frames, 85 sites 
+[port 20:10:43] 5-77 port 41s 4 spots, 32 counted frames, 100 sites 
+[land 20:10:45] 5-77 land 41s 4 spots, 32 counted frames, 100 sites 
+
+✓ 5-76 port
+  note shrunkOver2_5x 0.75 at spot 2 (x 1210) (reported; fails over 32)
+      src/game/w5DareLook.ts:267 (stamp) 0.13/frame  | ctx.drawImage(im, -w / 2, o.mid ? -h / 2 : -h, w, h);
+      src/game/w5DareLook.ts:397 (drawSteamPot) 0.06/frame  | if (curl) ctx.drawImage(curl, -CURL.w / 2, 0, CURL.w, tall);
+✓ 5-77 port
+✓ 5-76 land
+  note shrunkOver2_5x 3.25 at spot 0 (x 500) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.48/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.00/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/w5DareLook.ts:267 (stamp) 0.27/frame  | ctx.drawImage(im, -w / 2, o.mid ? -h / 2 : -h, w, h);
+      src/game/w5DareLook.ts:397 (drawSteamPot) 0.12/frame  | if (curl) ctx.drawImage(curl, -CURL.w / 2, 0, CURL.w, tall);
+✓ 5-77 land
+  note shrunkOver2_5x 4.00 at spot 1 (x 1518) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.50/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/w5DareLook.ts:397 (drawSteamPot) 0.38/frame  | if (curl) ctx.drawImage(curl, -CURL.w / 2, 0, CURL.w, tall);
+      src/game/w5DareLook.ts:267 (stamp) 0.22/frame  | ctx.drawImage(im, -w / 2, o.mid ? -h / 2 : -h, w, h);
+      src/game/bossFx.ts:67 (drawFx) 0.19/frame  | if (src) ctx.drawImage(src, 0, 0, f.w, f.h, -w * ax, -h * ay, w, h);
+
+played 4 of 4 asked (scenario x orientation)
+
+PASS (113 s; raw results in /tmp/drawcheck-WSz5p3)
+EXIT 0

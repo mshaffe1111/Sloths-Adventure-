@@ -16,6 +16,7 @@ import { SceneBackdrop } from './title/TitleScene.tsx';
 import { DotPerched, Plaque } from './KitParts.tsx';
 import { BackButton, CornerToken } from './nav/Nav.tsx';
 import { FindsTab } from './satchel/FindsTab.tsx';
+import { loadCakes } from '../game/w5Kit.ts';
 import { TrophiesTab } from './satchel/TrophiesTab.tsx';
 import { CreaturesTab } from './satchel/CreaturesTab.tsx';
 import { ScenesTab } from './satchel/ScenesTab.tsx';
@@ -64,7 +65,7 @@ interface Props {
 export const Satchel: React.FC<Props> = (p) => {
   const { finds, levels, memories, store, gateFound, thornHeart, world = 1, initialTab = 'finds' } = p;
   const [tab, setTab] = useState<SatchelTab>(initialTab);
-  const ctx = useMemo<EvalContext>(() => ({ store, levels, gateFound, thornHeart, finds }), [store, levels, gateFound, thornHeart, finds]);
+  const ctx = useMemo<EvalContext>(() => ({ store, levels, gateFound, thornHeart, finds, cakeStages: loadCakes().stages }), [store, levels, gateFound, thornHeart, finds]);
   const progress = useMemo(
     () => ({ cleared: new Set(levels.filter((l) => l.completed).map((l) => l.id)), memories, gateFound, thornHeart }),
     [levels, memories, gateFound, thornHeart],

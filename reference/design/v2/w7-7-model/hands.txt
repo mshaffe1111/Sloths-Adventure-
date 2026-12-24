@@ -1,0 +1,24 @@
+Normal, stirs after 2
+   1 TWO EDGES        forgets 1.7 (never 24%)    remembers 1.5 (never 25%)  impulse 0.0 (never 100%)  
+   2 A FLOOR          forgets 2.2 (never 15%)    remembers 1.9 (never 15%)  impulse 1.6 (never 0%)    
+   3 ON HIS BACK      forgets 3.2 (never 5%)     remembers 2.8 (never 5%)   impulse 2.0 (never 0%)    
+   4 HE GOES ALONE    forgets 2.0 (never 16%)    remembers 1.8 (never 16%)  impulse 0.0 (never 100%)  
+   5 THE WHOLE ROAD   forgets 3.5 (never 4%)     remembers 3.3 (never 4%)   impulse 4.0 (never 0%)    
+   6 THE OTHER WAY    forgets 4.1 (never 3%)     remembers 3.6 (never 2%)   impulse 3.5 (never 0%)    
+   all six            forgets 16.6               remembers 14.9             impulse 11.1              
+Easy, stirs after 1
+   1 TWO EDGES        forgets 1.0 (never 24%)    remembers 1.0 (never 24%)  impulse 0.0 (never 100%)  
+   2 A FLOOR          forgets 1.4 (never 15%)    remembers 1.4 (never 15%)  impulse 1.0 (never 0%)    
+   3 ON HIS BACK      forgets 1.9 (never 5%)     remembers 1.9 (never 5%)   impulse 2.0 (never 0%)    
+   4 HE GOES ALONE    forgets 1.2 (never 17%)    remembers 1.2 (never 17%)  impulse 0.0 (never 100%)  
+   5 THE WHOLE ROAD   forgets 2.1 (never 4%)     remembers 2.1 (never 4%)   impulse 3.0 (never 0%)    
+   6 THE OTHER WAY    forgets 2.3 (never 3%)     remembers 2.3 (never 3%)   impulse 3.0 (never 0%)    
+   all six            forgets 9.9                remembers 9.9              impulse 9.0               
+no hint
+   1 TWO EDGES        forgets 2.0 (never 24%)    remembers 1.6 (never 25%)  impulse 0.0 (never 100%)  
+   2 A FLOOR          forgets 2.7 (never 15%)    remembers 1.9 (never 15%)  impulse 1.6 (never 0%)    
+   3 ON HIS BACK      forgets 4.7 (never 5%)     remembers 3.2 (never 6%)   impulse 2.0 (never 0%)    
+   4 HE GOES ALONE    forgets 3.0 (never 16%)    remembers 2.0 (never 16%)  impulse 0.0 (never 100%)  
+   5 THE WHOLE ROAD   forgets 5.4 (never 4%)     remembers 3.6 (never 4%)   impulse 4.0 (never 0%)    
+   6 THE OTHER WAY    forgets 6.0 (never 2%)     remembers 3.9 (never 2%)   impulse 3.5 (never 0%)    
+   all six            forgets 23.8               remembers 16.2             impulse 11.1              

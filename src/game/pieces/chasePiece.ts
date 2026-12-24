@@ -220,7 +220,7 @@ class ChasePiece implements StagePiece {
     const behind = frontBehind(this.run, p.x);
     if (behind !== null && p.x - behind < CREAK_NEAR && host.t >= this.creakAt) {
       this.creakAt = host.t + CREAK_EVERY;
-      sound.playTreeClimb();
+      sound.playKnock();
     }
   }
 

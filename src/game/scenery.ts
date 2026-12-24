@@ -5,9 +5,14 @@
  * parallax each frame. That lets the layers carry far more detail than we could afford to
  * draw live, which is what gives the scenes their depth and richness.
  */
+import { backdropHidden, drawOpen, openBoxes } from './backdropOpen.ts'; // ENG-W5G
+import { dropSoft, stampSoft } from './softStamp.ts';
+import { newStillView, stillView } from './stillView.ts';
 import { getSceneSeed, onSceneSeedChange } from './sceneSeed.ts';
 import { canvasLost } from './canvasLost.ts';
-import { fitInkRow, inkTop } from './stripInk.ts';
+import { fitInkRow, inkFoot, inkTop } from './stripInk.ts';
+import { asideIn, drawAside, letAsideGo, makeHalf, spentCopies } from './stripAside.ts';
+import { FAR_WATER, drawFarLights } from './farWater.ts';
 import { drawPaintedLeaf } from './leafSprites.ts';
 import { drawPetal } from './petalSprites.ts';
 import { renderLifeBack, renderLifeFront } from './life.ts';
@@ -18,10 +23,16 @@ import { getScratch } from './scratch.ts';
 import { composeClusters } from './placement.ts';
 import { warmFloraArt, sceneryFlowers, paintShrub } from './paintedScenery.ts';
 import { isRich } from './rainforest.ts';
-import { backdropStage, canopyFor, paintedFor, peekPainted, onPaintedReady, hasPainted, keepOnly, onSetGone, setFailed, setIn, fetchSets, setNamed, showNamed, FADE_IN_MS, type PaintedSet } from './paintedBackdrops.ts';
+import { drawHigh, dropHigh, highCover, highOf, highTop, highReady, type Climb } from './highBackdrop.ts';
+import { backdropStage, canopyFor, paintedFor, peekPainted, onPaintedReady, hasPainted, keepOnly, onSetGone, setFailed, setIn, fetchSets, setNamed, showNamed, lateStem, FADE_IN_MS, type PaintedSet } from './paintedBackdrops.ts';
+import { hourShown, SKY_HOURS, skyHour } from './skyHours.ts'; // (ENG-W6A)
+import { isLean } from './lean.ts'; // (ENG-LIGHT)
 import { w5Mood, type W5Mood } from './w5Backdrop.ts';
-import { passPart, seamAt, type LightMood } from './w5LightRow.ts';
+import { hourPart } from './hourRow.ts';
+import { passPart, risePart, seamAt, type LightMood } from './w5LightRow.ts';
 import { W5_SEAMS } from './w5SeamData.ts';
+import { HAZE_BANK, type HazeBank } from './w5GapMist.ts';
+import { lessMotion } from './w5LightLook.ts';
 import { paintBiomeMid } from './biomes.ts';
 import { hasKit, paintNearPlant, paintFrontClump, paintFrontHang } from './envKit.ts';
 import { polishEnabled, polishTier, pskip, rigFor, polishBack, polishFront, swayWeight, swayAmount, gustAt, type LayerName, type Rig } from './polish.ts';
@@ -160,7 +171,9 @@ export const LOOKS: Record<number, Look> = {
     trunk: ['#5a4a34', '#1a120a'], crowns: ['#4a7a3a', '#6a9a44', '#34603a', '#8ab048'],
     trees: ['willow', 'jungle', 'willow', 'umbrella'],
     leaves: ['#3f7a34', '#2a6030', '#6a9a3a', '#1f4a30'], flora: ['#ffd23a', '#ff8a3a', '#e8e08a', '#c85a7a'],
-    rays: '#d8e0a0', rayA: 0.12, weather: 'fireflies', glow: '#d8ff7a', grade: ['#3a5a2a', 0.12],
+    rays: '#d8e0a0', rayA: 0.12, weather: 'fireflies', glow: '#d8ff7a',
+    // (no tint of its own: its nine hours are in their paintings)
+    grade: ['#3a5a2a', 0],
     ground: { cap: '#6e8a57', capHi: '#adc489', capDark: '#384a2f', dirt: '#4a3e30', dirtDark: '#1a1208', stone: '#8a8a70', outline: '#14100a', kind: 'moss' },
     // "the water between them lay flat and gray" (the story, and the painted swamp)
     water: { top: '#4a4e4c', bottom: '#0e1010', foam: '#b8bcb4' },
@@ -1439,6 +1452,9 @@ const POOL: Record<number, { light: boolean; a: number }> = {
 /** keyed weakly: every run rolls a fresh Look, and a strong Map here kept each old one (and its palette) alive for the whole session */
 const poolCache = new WeakMap<Look, { col: string; a: number }>();
 export function poolFor(look: Look, world: number): { col: string; a: number } {
+  // (a stage in an hour of its own: the hour's, skyHours.ts)
+  const hour = hourShown();
+  if (hour) return hour.pool;
   let p = poolCache.get(look);
   if (p) return p;
   const cfg = POOL[world] ?? POOL[1];
@@ -1509,7 +1525,8 @@ function mistDrift(ctx: CanvasRenderingContext2D, look: Look, vw: number, vh: nu
   ctx.restore();
 }
 
-function lanePool(ctx: CanvasRenderingContext2D, look: Look, world: number, vw: number, vh: number) {
+/** `kept`: stamped at the screen's own pixels (softStamp.ts), on a level with a light row */
+function lanePool(ctx: CanvasRenderingContext2D, look: Look, world: number, vw: number, vh: number, kept = false) {
   const hs = heroScreen();
   if (!hs) return;
   const { col, a } = poolFor(look, world);
@@ -1519,8 +1536,8 @@ function lanePool(ctx: CanvasRenderingContext2D, look: Look, world: number, vw: 
   const q = ctx.imageSmoothingQuality;
   ctx.imageSmoothingQuality = 'low';
   const pic = poolSprite(col, a), y = hs.y - 36 - ry, rows = rowsToStop(y, ry * 2, pic.height);
-  if (rows === pic.height) ctx.drawImage(pic, hs.x - rx, y, rx * 2, ry * 2);
-  else if (rows > 0) ctx.drawImage(pic, 0, 0, pic.width, rows, hs.x - rx, y, rx * 2, (ry * 2 * rows) / pic.height);
+  if (kept) stampSoft(ctx, 'pool', `${col}|${a}`, pic, hs.x - rx, y, rx * 2, ry * 2, (ry * 2 * rows) / pic.height);
+  else if (rows > 0) drawOpen(ctx, pic, pic.width, rows, hs.x - rx, y, rx * 2, (ry * 2 * rows) / pic.height);
   ctx.imageSmoothingQuality = q;
 }
 
@@ -1817,7 +1834,7 @@ export const STRIP_FIT: Record<'far' | 'mid' | 'near', { k: number; a: number; a
 export function stripTop(part: keyof typeof STRIP_FIT, vh: number, s: number, yOff = 0): { top: number; dh: number } {
   const f = STRIP_FIT[part];
   const dh = H * s * f.k;
-  return { top: vh * f.at - f.a * dh + yOff, dh };
+  return { top: vh * f.at - f.a * dh + yOff + (part === 'far' ? letFar : letDown), dh };
 }
 
 /** where the painted backdrop's nearest strip ends in the view (its ground would be under it), as renderScenery lays it for this camera: what
@@ -1825,6 +1842,18 @@ export function stripTop(part: keyof typeof STRIP_FIT, vh: number, s: number, yO
 export function stripsFoot(world: number, camY: number, vh: number, stripVh = vh): number {
   const ps = Math.min(vh, stripVh) / H, { top, dh } = stripTop('near', vh, grown(world, 'near', ps), stripSlide(camY) * ps);
   return top + dh;
+}
+/** (ENG-W6LEAF) the painted strips let down (px of the view): in a flight over open air no ground covers the band under them. The far one no further than its sky has paint over the view */
+let letDown = 0, letFar = 0;
+/** let the backdrop down `k` (0 as ever .. 1) of the way to where the near strip's paint is whole to the bottom of the view: said for one drawing of it, and taken back (0) */
+export function letBackdropDown(k: number, world = 0, camY = 0, vh = 0, stripVh = vh): number {
+  letDown = letFar = 0;
+  if (!(k > 0)) return 0;
+  const set = ensure(world), ps = Math.min(vh, stripVh) / H, yo = stripSlide(camY) * ps, { top, dh } = stripTop('near', vh, grown(world, 'near', ps), yo);
+  const low = k * Math.max(0, vh - top - dh * inkFoot(set.near));
+  const room = !set.painted ? 0 : set.sky ? Math.max(0, -farCoverTop(set.far, set.sky, vh, ps, yo * 0.3)) : Infinity;
+  letFar = Math.min(low, room);
+  return (letDown = low);
 }
 /** how far the strips slide with the climb (design px): gentle, so the stretch that keeps their edges covered stays unnoticeable */
 const stripSlide = (camY: number): number => -Math.min(30, Math.max(-30, camY * 0.03));
@@ -1858,7 +1887,7 @@ export function farScale(sky: Layer | null | undefined, vh: number, s: number, y
   if (sky) return s;
   const f = STRIP_FIT.far;
   // top = vh * at - a * H * s * k + yOff <= 0
-  return Math.max(s, (vh * f.at + yOff) / (f.a * H * f.k));
+  return Math.max(s, (vh * f.at + yOff + letFar) / (f.a * H * f.k));
 }
 
 /**
@@ -1882,7 +1911,7 @@ function drawStrip(ctx: CanvasRenderingContext2D, img: Layer, part: keyof typeof
   const top = snapDev(pl.top, k);
   if (stripMode === 'plan' && !(img instanceof HTMLImageElement)) return;
   if (stripMode !== 'raw' && img instanceof HTMLImageElement) {
-    drawFitted(ctx, img, part, par, camX, vw, vh, s, Math.max(s, fitS), top, dh, pitch, k, above && top > 0 ? above : null);
+    drawFitted(ctx, img, part, par, camX, vw, vh, s, Math.max(s, fitS), top, dh, pitch, k, above && (top > 0 || climb) ? above : null); // (up a climb its sky comes into view sideways too: one fit for all of it)
     return;
   }
   // the sky, when the strip leaves room above it (upright): its rows at the strip's own scale
@@ -1980,6 +2009,7 @@ interface Fitted {
   d: number;
   /** (ENG-LIGHT) its soft first columns where it begins inside the view (softEdge) */
   edge?: { x: number; cv: HTMLCanvasElement };
+  footEdge?: { x: number; cv: HTMLCanvasElement };
   /** the first whole row of the sky, carried on up to the top of the view on a screen taller than it */
   sky0: number;
   /** the light's frame it was last stamped on (setLightBackdrop's `n`) */
@@ -1988,7 +2018,7 @@ interface Fitted {
 const fits = new WeakMap<Layer, Fitted[]>();
 /** a fit's pictures (itself, its foot, its soft edge) let go now, not whenever the collector gets to them */
 function freeFit(f: Fitted): void {
-  for (const cv of [f.cv, f.foot, f.edge?.cv]) if (cv) cv.width = cv.height = 0;
+  for (const cv of [f.cv, f.foot, f.edge?.cv, f.footEdge?.cv]) if (cv) cv.width = cv.height = 0;
 }
 /** the fits made while warming, for stampSceneryFits */
 const warmMade: HTMLCanvasElement[] = [];
@@ -2052,6 +2082,28 @@ function softEdge(f: Fitted, x: number, w: number): HTMLCanvasElement | null {
   return cv;
 }
 
+/** the same columns of its foot */
+function softFoot(f: Fitted, x: number, w: number): HTMLCanvasElement | null {
+  if (!f.foot) return null;
+  const was = f.footEdge;
+  if (was && was.x === x && was.cv.width === w && !canvasLost(was.cv, 'backdrop foot edge')) return was.cv;
+  const cv = was?.cv ?? document.createElement('canvas');
+  cv.width = w;
+  cv.height = FOOT_H;
+  const c = cv.getContext('2d');
+  if (!c) return null;
+  const k = f.cv.width / FOOT_W;
+  for (const at of [-x, f.cv.width - 1 - x]) if (at < w && at + f.cv.width > 0) c.drawImage(f.foot, 0, 0, FOOT_W, FOOT_H, at, 0, k * FOOT_W, FOOT_H);
+  c.globalCompositeOperation = 'destination-in';
+  const g = c.createLinearGradient(0, 0, w, 0);
+  g.addColorStop(0, 'rgba(0,0,0,0)');
+  g.addColorStop(1, 'rgba(0,0,0,1)');
+  c.fillStyle = g;
+  c.fillRect(0, 0, w, FOOT_H);
+  f.footEdge = { x, cv };
+  return cv;
+}
+
 /** (ENG-LIGHT) UPRIGHT a middle strip ends below the top of the view, its trunks painted fading out in mid-air: they are carried on up by
  *  their own bark, folded to and fro between the two rows `at` (shares of its height, w5SeamData.ts `up`), `room` view px over the strip's
  *  top. Baked into its fit. Null: the strip as painted */
@@ -2065,7 +2117,7 @@ export function layRise(c: CanvasRenderingContext2D, img: Layer, rise: Layer, x:
     c.save();
     c.translate(x, flip ? y - h : y);
     if (flip) c.scale(1, -1);
-    c.drawImage(rise, 0, 0, layerWpx(rise), layerH(rise), 0, -h, w, h);
+    drawAside(c, rise, layerWpx(rise), layerH(rise), 0, -h, w, h);
     c.restore();
   }
 }
@@ -2092,6 +2144,13 @@ function carryUp(c: CanvasRenderingContext2D, img: HTMLImageElement, up: StripUp
   }
 }
 
+/** (ENG-LIGHT) and in an hour's dark water under it lie a few long lights, on toward him (farWater.ts) */
+function layFarLights(ctx: CanvasRenderingContext2D, near: Layer, camX: number, vw: number, vh: number, s: number, yOff: number): void {
+  const hour = skyHour(), { top, dh } = stripTop('near', vh, s, yOff), y = top + dh * (1 - FAR_WATER.over);
+  if (!hour || y >= Math.min(vh, backdropStop)) return;
+  const pitch = tileW(near) * s * STRIP_FIT.near.k;
+  drawFarLights(ctx, hour.pool.col, -((camX * 0.42) % pitch), y, vw, Math.min(vh, backdropStop), s);
+}
 /** (ENG-LIGHT) a near strip whose painted earth goes on down into the dark: over a gap the strip ended in a hard straight line, its last row
  *  smeared below it in bars of colour. Its own earth sinks, unevenly, into one dark tone by its last row (roots and moss fading into it),
  *  and its foot is that tone going on. Baked into its fit: no draw more */
@@ -2123,8 +2182,11 @@ function sinkInDark(c: CanvasRenderingContext2D, cv: HTMLCanvasElement, bw: numb
   g.imageSmoothingQuality = 'high';
   g.drawImage(cv, 0, cv.height - n, bw, n, 0, 0, 1, 1);
   g.drawImage(t, 0, 0, 1, 1, 0, 0, 96, 32);
-  g.fillStyle = 'rgba(8, 5, 12, 0.72)';
+  const hour = skyHour();
+  g.fillStyle = hour ? hour.gray[2] : 'rgba(8, 5, 12, 0.72)';
+  g.globalAlpha = hour ? 0.8 : 1;
   g.fillRect(0, 0, 96, 32);
+  g.globalAlpha = 1;
   g.globalCompositeOperation = 'destination-in';
   g.drawImage(deepMask, 0, 0);
   c.globalCompositeOperation = 'source-atop';
@@ -2136,10 +2198,18 @@ function fitKey(img: Layer, sky: Layer | null, pitch: number, dh: number, k: num
   return `${Math.ceil(pitch * k) + 1}|${(dh * k).toFixed(3)}|${sh.toFixed(3)}|${fitGrade}${stripUp ? `|up${Math.ceil(stripUp.room * k)}${stripUp.rise ? 'r' : ''}` : ''}${stripDeep ? '|deep' : ''}`;
 }
 
+/** a set's grade may name a later hour come over its trees: 'hour:w6honey|<the look's own grade>' (hourRow.ts); its far strip and sky are that hour's own and stand undyed */
+const LATE = 'hour:';
+const plainGrade = (g: string): string => (g.startsWith(LATE) ? g.slice(g.indexOf('|') + 1) : g);
+const dyeOf = (g: string): string | undefined => (g.startsWith(LATE) ? SKY_HOURS[g.slice(LATE.length, g.indexOf('|'))]?.dye : undefined);
+const partGrade = (part: 'far' | 'mid' | 'near', g: string): string => (part === 'far' ? plainGrade(g) : g);
+
 /** a fit for a strip not in view yet is made FIT_SLICES columns, one a turn, so no frame of play carries a whole one: here is the one going */
 const FIT_SLICES = 6;
 let going: { img: HTMLImageElement; key: string; cv: HTMLCanvasElement; n: number } | null = null;
 let fitSliced = false;
+/** the set being planned is not on the screen yet */
+let fitAway = false;
 function dropGoing(): void {
   if (going) going.cv.width = going.cv.height = 0;
   going = null;
@@ -2161,11 +2231,15 @@ function makeFit(img: HTMLImageElement, sky: Layer | null, pitch: number, dh: nu
   c.imageSmoothingEnabled = true;
   c.imageSmoothingQuality = 'high';
   const sliced = fitSliced || !!part;
+  // (cut in play: from copies unpacked aside, sent for now; meanwhile the old size is shown, or it is not in view. With no old one to show it is cut at once)
+  if (sliced && (fitAway || list.some((x) => x.grade === fitGrade && x.sky === !!sky)) && ![img, sky, stripUp?.rise?.img].map((im) => !(im instanceof HTMLImageElement) || asideIn(im)).every(Boolean)) return null;
   if (sliced) {
     // (the same draws, kept to whole device columns: the finished fit is the same picture to the pixel)
     if (!part) {
       dropGoing();
       going = part = { img, key, cv, n: 0 };
+      // (the strip's half, where it is cut from that, has this turn to itself: stripAside.ts)
+      if (makeHalf(img, bw, d)) return null;
     }
     const at = (n: number) => Math.round((bw * n) / FIT_SLICES);
     c.save();
@@ -2174,13 +2248,23 @@ function makeFit(img: HTMLImageElement, sky: Layer | null, pitch: number, dh: nu
     c.clip();
   }
   // (the same two draws drawStrip made every frame, in the same order: the strip, then its sky fading into its top)
-  c.drawImage(img, 0, 0, layerWpx(img), layerH(img), 0, oy, bw, d);
-  if (sky) c.drawImage(sky, 0, 0, layerWpx(sky), layerH(sky), 0, oy + skyY, bw, sh);
+  // (from its copy unpacked off the main thread, the same px: stripAside.ts)
+  drawAside(c, img, layerWpx(img), layerH(img), 0, oy, bw, d);
+  if (sky) drawAside(c, sky, layerWpx(sky), layerH(sky), 0, oy + skyY, bw, sh);
   else if (stripUp) carryUp(c, img, stripUp, oy, bw, d);
   // the grade, laid over the strip's own pixels only: a layer graded so and drawn over a graded layer is the same picture as the grade
   // laid over both afterwards (premultiplied "over" is linear), so the full-screen fill is not needed over a frame of fitted strips
+  // (a later hour come over the same trees, hourRow.ts: their paint times its dye, and what was clear cut clear again)
+  const dye = dyeOf(fitGrade);
+  if (dye) {
+    c.globalCompositeOperation = 'multiply';
+    c.fillStyle = dye;
+    c.fillRect(0, 0, cv.width, cv.height);
+    c.globalCompositeOperation = 'destination-in';
+    drawAside(c, img, layerWpx(img), layerH(img), 0, oy, bw, d);
+  }
   c.globalCompositeOperation = 'source-atop';
-  c.fillStyle = fitGrade;
+  c.fillStyle = plainGrade(fitGrade);
   c.fillRect(0, 0, cv.width, cv.height);
   if (sliced) {
     c.restore();
@@ -2191,18 +2275,107 @@ function makeFit(img: HTMLImageElement, sky: Layer | null, pitch: number, dh: nu
   const f: Fitted = { key, cv, foot: stripFoot(cv, 0, Math.max(0, cv.height - Math.max(2, Math.round(d * 0.03))), bw, Math.max(2, Math.round(d * 0.03))), grade: fitGrade, sky: !!sky, oy, d, sky0: sky ? Math.ceil(oy + skyY) : 0 };
   // (the oldest size goes: its pixels are freed now, not whenever the collector gets to them)
   // (three: this quality step's and the two lighter ones', all fitted under the title card, so a step down mid-play is a swap)
-  if (list.length >= 3) freeFit(list.shift()!);
+  // (one painting in two grades, by height: three of each)
+  const like = light?.pair.rise ? list.filter((x) => x.grade === fitGrade) : list;
+  if (like.length >= 3) freeFit(list.splice(list.indexOf(like[0]), 1)[0]);
   if (warming) warmMade.push(cv);
   list.push(f);
   fits.set(img, list);
   return f;
 }
 
+/** the light's strips are being drawn (their feet are kept by softStamp.ts) */
+let stripLit = false;
+const footIds = new WeakMap<object, number>();
+let footCount = 0;
+function footId(foot: object): number {
+  let n = footIds.get(foot);
+  if (!n) footIds.set(foot, (n = ++footCount));
+  return n;
+}
 /**
  * drawStrip with the strip fitted to its drawn size: one stamp a copy, at whole device pixels, with plain smoothing (it is not
  * resized). `fitS` is the scale it is fitted at, the most it is ever drawn at: only a far strip with no painted sky changes size with the
  * climb (farScale), and it is drawn that little (at most 2%) smaller from its largest fit. In 'plan' it only makes sure of the fit.
  */
+/** (ENG-LIGHT) NO PAINTED GROUND OVER A DROP (the lead, 12-23: 5-5's baskets, 5-6's planks, a cold play stepped off onto it twice). The near strip's mossy bank lies in the
+ *  view about where his feet are, so over a gap it ran on from lip to lip at the height he stood at. On a level that asks for it (direct/lay.ts boughMist) the bank
+ *  ends at each lip: `cuts`, the drops in the view's px, left to right; it thins out over `fade` px behind the ground on either side, never at an edge */
+const BANK = { fade: 230, in: 12, pier: 640 } as const;
+let bankCuts: ReadonlyArray<readonly [number, number]> | null = null;
+export function setBankCuts(cuts: ReadonlyArray<readonly [number, number]> | null, bank: HazeBank | null = null): void {
+  haze = bank;
+  // (a pier between two drops has none of its own: a scrap of bank there looked like an island in the air)
+  const out: Array<[number, number]> = [];
+  for (const [a, b] of cuts ?? []) {
+    const p = out[out.length - 1];
+    if (p && a - p[1] < BANK.pier) p[1] = Math.max(p[1], b); else out.push([a, b]);
+  }
+  bankCuts = out.length ? out : null;
+}
+/** (and the far painting's own meadow, no bank before it now, lay under the boughs like a field to step down on, and ended in a straight line: two banks of haze in
+ *  the hour's colours, w5GapMist.ts hazeBank, one behind the great trees and one before their feet, which stood on a level line there. `at`: the row of the strip's height
+ *  where each hides all behind it; `w`, `h`: its picture's, in heights of that strip; how much of his walk it goes by with; px a second it drifts) */
+const HAZE = { far: { at: 0.7, par: 0.09, drift: 3 }, mid: { at: 0.8, par: 0.25, drift: 5 }, w: 1.7, h: 0.9, /** how far under the first row of the forest's tops (highBackdrop.ts) it hides them, a share of the view's height */ tops: 0.12 } as const;
+let haze: HazeBank | null = null;
+/** the row of the view from which that bank hides all behind it */
+const hazeFrom = (of: 'far' | 'mid', vh: number, ps: number, yOff: number): number => { const pl = stripTop(of, vh, ps, yOff); return pl.top + pl.dh * HAZE[of].at; };
+function layHaze(ctx: CanvasRenderingContext2D, of: 'far' | 'mid', from: number, ps: number, camX: number, vw: number, vh: number, a: number, time: number): void {
+  if (!haze || a <= 0.004 || canvasLost(haze.cv, 'haze bank')) return;
+  const { par, drift } = HAZE[of], dh = stripTop(of, vh, ps).dh, w = dh * HAZE.w, h = dh * HAZE.h, y0 = from - h * HAZE_BANK.full, end = Math.min(vh, backdropStop + 2), was = ctx.globalAlpha, q = ctx.imageSmoothingQuality;
+  if (y0 >= end) return;
+  ctx.globalAlpha = a;
+  ctx.imageSmoothingQuality = 'low';
+  const rows = Math.min(1, (end - y0) / h) * haze.cv.height, slip = camX * par + (lessMotion() ? 0 : time * drift) + (of === 'mid' ? w * 0.37 : 0);
+  // (a hair over its neighbour, never a line between two)
+  for (let x = -(((slip % w) + w) % w); x < vw; x += w) ctx.drawImage(haze.cv, 0, 0, haze.cv.width, rows, x, y0, w + 0.5, (rows / haze.cv.height) * h);
+  if (y0 + h < end) { ctx.fillStyle = haze.foot; ctx.fillRect(0, y0 + h - 0.5, vw, end - y0 - h + 0.5); }
+  ctx.globalAlpha = was;
+  ctx.imageSmoothingQuality = q;
+}
+let bankEnd: HTMLCanvasElement | null = null, bankSlope: HTMLCanvasElement | null = null;
+/** how the bank ends at a drop: down a shoulder, its flowers first and its foot last, uneven (at an upright edge it read as cut off). Whole on the left, gone on the right */
+function slope(): HTMLCanvasElement | null {
+  if (bankSlope && !canvasLost(bankSlope, 'bank slope')) return bankSlope;
+  const n = 64, cv = document.createElement('canvas');
+  cv.width = cv.height = n;
+  const c = cv.getContext('2d');
+  if (!c) return null;
+  const px = c.createImageData(n, n);
+  for (let y = 0; y < n; y++) {
+    const v = y / (n - 1), s = Math.min(1, v * 1.25), out = 0.5 + 0.5 * s * s * (3 - 2 * s) - 0.05 * (1 + Math.sin(v * 17 + 0.6));
+    for (let x = 0; x < n; x++) { const u = Math.min(1, Math.max(0, (out - x / (n - 1)) / 0.5)); px.data[(y * n + x) * 4 + 3] = 255 * u * u * (3 - 2 * u); }
+  }
+  c.putImageData(px, 0, 0);
+  return (bankSlope = cv);
+}
+/** an end of the bank, thinning out: its columns l..r (device px), `paint`ed on a canvas of their own, masked there and stamped once */
+function thinBank(ctx: CanvasRenderingContext2D, l: number, r: number, y: number, h: number, k: number, out: 1 | -1, g0: number, g1: number, top: number, foot: number, paint: (c: CanvasRenderingContext2D) => void): void {
+  if (r - l < 1 || h < 1) return;
+  if (!bankEnd || canvasLost(bankEnd, 'bank end')) bankEnd = document.createElement('canvas');
+  const w = r - l, c = bankEnd.getContext('2d');
+  if (bankEnd.width < w || bankEnd.height < h) { bankEnd.width = Math.max(bankEnd.width, w); bankEnd.height = Math.max(bankEnd.height, h); }
+  if (!c) return;
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  c.globalCompositeOperation = 'source-over';
+  c.clearRect(0, 0, w, h);
+  c.setTransform(k, 0, 0, k, -l, -y);
+  c.imageSmoothingQuality = 'low';
+  paint(c);
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  c.globalCompositeOperation = 'destination-in';
+  const m = slope();
+  if (m) {
+    // (the whole end's, however much of it is in the view; turned about for a bank that begins; under the strip, its last row on down. One stamp: a second would mask the first)
+    c.save();
+    if (out < 0) { c.translate(g0 + g1 - 2 * l, 0); c.scale(-1, 1); }
+    c.imageSmoothingQuality = 'low';
+    const rows = Math.max(foot - top, y + h - top);
+    c.drawImage(m, g0 - l, top - y, g1 - g0, rows);
+    c.restore();
+  }
+  ctx.drawImage(bankEnd, 0, 0, w, h, l / k, y / k, w / k, h / k);
+}
 function drawFitted(ctx: CanvasRenderingContext2D, img: HTMLImageElement, part: keyof typeof STRIP_FIT, par: number, camX: number, vw: number, vh: number, s: number, fitS: number, top: number, dh: number, pitch: number, k: number, sky: Layer | null) {
   // (worked out from fitS itself, never as pitch / r: a size that came out a hair different each frame would be fitted again each frame)
   const pitchF = tileW(img) * fitS * STRIP_FIT[part].k;
@@ -2216,9 +2389,10 @@ function drawFitted(ctx: CanvasRenderingContext2D, img: HTMLImageElement, part: 
     if (f) return;
     if (fitBudget > 0) {
       fitBudget--;
-      if (!makeFit(img, sky, pitchF, dhF, k, key)) planMissing = planNoOld = true;
-      return;
+      if (makeFit(img, sky, pitchF, dhF, k, key)) return;
     }
+    // (a slice of it made is no fit yet: meanwhile the one of another size is shown, scaled. The slice said there was none, and for the 20 frames after
+    //  the picture's quality had stepped down the full-size strips were drawn, and unpacked, in play: REL-51, 12-23)
     planMissing = true;
     if (!list?.some((x) => x.grade === fitGrade && x.sky === !!sky)) planNoOld = true;
     return;
@@ -2228,7 +2402,8 @@ function drawFitted(ctx: CanvasRenderingContext2D, img: HTMLImageElement, part: 
   if (!f) return;
   if (light) f.used = light.n;
   const r0 = (dh * k) / f.d;
-  const r = Math.abs(r0 - 1) < 1e-9 ? 1 : r0;
+  // (sideways the view's scale comes back from the canvas in single precision: 1.00000002, and every strip went through a filter for it. Under a hundredth of a px over a strip)
+  const r = Math.abs(r0 - 1) < (haze ? 1e-6 : 1e-9) ? 1 : r0;
   const cv = f.cv;
   const bw = cv.width;
   const ih = layerH(img);
@@ -2251,33 +2426,73 @@ function drawFitted(ctx: CanvasRenderingContext2D, img: HTMLImageElement, part: 
   // (ENG-LIGHT: the columns of the view it is laid over, in device px; its soft first ones are a small picture of their own)
   const soft = span && span.from > -SPAN_SOFT ? Math.round(SPAN_SOFT * k) : 0;
   const c0 = span ? Math.max(0, Math.round(span.from * k) + soft) : 0, c1 = span ? Math.min(W, Math.round(span.to * k)) : W;
+  // (ENG-W5G: and nothing where a great tree's solid trunk stands before it, backdropOpen.ts: one box, the whole view, on every other stage)
+  const open = openBoxes(backdropHidden(), k, W, Hd, r === 1);
+  // (and no bank over a drop: the boxes between the cuts, whole; its thin ends after)
+  const cuts = part === 'near' && stripLit && bankCuts ? bankCuts.map(([a, b]) => [Math.round((a - BANK.in) * k), Math.round((b + BANK.in) * k)] as const).filter(([a, b]) => b > -BANK.fade * k && a < W + BANK.fade * k) : [];
+  const fw = Math.round(BANK.fade * k), kept: Array<[number, number]> = [];
+  let at0 = 0;
+  for (const [a, b] of cuts) { if (a - fw > at0) kept.push([at0, a - fw]); at0 = Math.max(at0, b + fw); }
+  if (at0 < W) kept.push([at0, W]);
+  const boxes = cuts.length ? open.flatMap(([a, b, t, f]) => kept.map(([l, q]) => [Math.max(a, l), Math.min(b, q), t, f] as const).filter(([l, q]) => q > l)) : open;
   for (let x = x0; x < vw; x += pitch) {
     const px = snapDev(x, k);
     const dx = Math.round(px * k);
+    // (DIRECT-55, 5-5's dusk: a copy runs a pixel or two over the next so that no gap shows; but while one mood's strip comes in over the other's, half
+    //  there, those pixels were laid twice and stood as a dark upright line in the sky. Then each copy ends where the next begins)
+    const own = stripLit && ctx.globalAlpha < 1 ? (Math.round(snapDev(x + pitch, k) * k) - dx) / r : bw;
     // just the part of the copy that is on screen (whole rows and columns of the canvas: at r 1 each lands on a whole device pixel)
-    const sx = Math.max(0, Math.floor((c0 - dx) / r));
-    const sw = Math.min(bw, Math.ceil((c1 - dx) / r)) - sx;
-    const sy = Math.max(ink, Math.floor(-y0 / r));
+    const sy = Math.max(ink, Math.floor(-y0 / r), backdropStart > 0 ? Math.floor((backdropStart * k - y0) / r) - STOP_KEEP : 0);
     const sh2 = Math.min(cv.height, Math.ceil((Hd - y0) / r)) - sy;
-    if (sw > 0 && sh2 > 0) ctx.drawImage(cv, sx, sy, sw, sh2, (dx + sx * r) / k, (y0 + sy * r) / k, (sw * r) / k, (sh2 * r) / k);
+    for (const [b0, b1, b2, b3] of boxes) {
+      const sx = Math.max(0, Math.floor((Math.max(c0, b0) - dx) / r));
+      const sw = Math.min(bw, own, Math.ceil((Math.min(c1, b1) - dx) / r)) - sx;
+      const ry = Math.max(sy, Math.floor((b2 - y0) / r));
+      const rh = Math.min(sy + sh2, Math.ceil((b3 - y0) / r)) - ry;
+      if (sw > 0 && rh > 0) ctx.drawImage(cv, sx, ry, sw, rh, (dx + sx * r) / k, (y0 + ry * r) / k, (sw * r) / k, (rh * r) / k);
+    }
     if (soft && sh2 > 0) {
       const s0 = Math.round(((span!.at ?? 0) * pitch * k) / r);
       if (Math.round(span!.from * k) >= dx && Math.round(span!.from * k) < dx + Math.round(pitch * k)) {
-        const e = softEdge(f, s0, Math.ceil(soft / r) + 1);
-        if (e) ctx.drawImage(e, 0, sy, e.width, sh2, Math.round(span!.from * k) / k, (y0 + sy * r) / k, (e.width * r) / k, (sh2 * r) / k);
+        // (a forest that begins over a drop: not its bank)
+        const s1 = Math.round(span!.from * k), rows = cuts.some(([a, b]) => s1 > a - fw && s1 < b + fw) ? 0 : sh2;
+        const e = rows > 0 ? softEdge(f, s0, Math.ceil(soft / r) + 1) : null;
+        if (e) ctx.drawImage(e, 0, sy, e.width, rows, s1 / k, (y0 + sy * r) / k, (e.width * r) / k, (rows * r) / k);
       }
     }
     // (a screen taller than any phone: the sky's top row carries on up to the edge)
-    if (sky && skyTop > 0) ctx.drawImage(cv, 0, f.sky0, bw, 1, px, 0, (bw * r) / k, skyTop + 1 / k);
+    if (sky && skyTop > 0) ctx.drawImage(cv, 0, f.sky0, Math.min(bw, own), 1, px, 0, (Math.min(bw, own) * r) / k, skyTop + 1 / k);
     // the strip's last rows carry on down to the bottom of the view (up a climb the camera is in the air: drawStrip)
-    if (gap > 0 && f.foot && span) {
-      // (ENG-LIGHT: the foot under its own columns only)
-      const l = Math.max(c0 - soft, dx), n = Math.min(c1, dx + bw * r) - l, per = FOOT_W / (bw * r);
-      if (n > 0) ctx.drawImage(f.foot, (l - dx) * per, 0, n * per, FOOT_H, l / k, top + dh - 1 / k, n / k, gap + 2);
+    if (gap > 0 && f.foot && stripLit) {
+      // (ENG-LIGHT: the foot under its own columns only, stamped at the screen's own pixels: softStamp.ts)
+      // (and where the strip fades in, so does its foot: whole from its first column, the dark under the near strip changed at an upright edge, 5-5 x 6600)
+      for (const [k0, k1] of cuts.length ? kept : [[c0, c1]]) {
+      const l = Math.max(c0, dx, k0), n = Math.min(c1, dx + Math.min(bw, own) * r, k1) - l;
+      if (n > 0) stampSoft(ctx, `foot ${part} ${fitGrade}`, String(footId(f.foot)), f.foot, dx / k, top + dh - 1 / k, (bw * r) / k, gap + 2, ((gap + 2) * rowsToStop(top + dh - 1 / k, gap + 2, FOOT_H)) / FOOT_H, (l - dx) / (bw * r), (l - dx + n) / (bw * r));
+      }
+      const s1 = soft ? Math.round(span!.from * k) : 0;
+      if (soft && s1 >= dx && s1 < dx + Math.round(pitch * k) && !cuts.some(([a, b]) => s1 > a - fw && s1 < b + fw)) {
+        const e = softFoot(f, Math.round(((span!.at ?? 0) * pitch * k) / r), Math.ceil(soft / r) + 1), rows = rowsToStop(top + dh - 1 / k, gap + 2, FOOT_H);
+        if (e && rows > 0) ctx.drawImage(e, 0, 0, soft / r, rows, s1 / k, top + dh - 1 / k, soft / k, ((gap + 2) * rows) / FOOT_H);
+      }
     } else if (gap > 0 && f.foot) {
       const fy = top + dh - 1 / k, rows = rowsToStop(fy, gap + 2, FOOT_H);
       if (rows === FOOT_H) ctx.drawImage(f.foot, 0, 0, FOOT_W, FOOT_H, px, fy, (bw * r) / k, gap + 2);
       else if (rows > 0) ctx.drawImage(f.foot, 0, 0, FOOT_W, rows, px, fy, (bw * r) / k, ((gap + 2) * rows) / FOOT_H);
+    }
+  }
+  if (cuts.length) {
+    const foot = f.foot, on = Math.floor(y0 + ink * r), y = Math.max(0, on), h = Hd - y, low = Math.round((top + dh) * k);
+    const paint = (c: CanvasRenderingContext2D) => {
+      for (let x = x0; x < vw; x += pitch) {
+        const px = snapDev(x, k);
+        c.drawImage(cv, 0, 0, bw, cv.height, px, y0 / k, (bw * r) / k, (cv.height * r) / k);
+        if (gap > 0 && foot) c.drawImage(foot, 0, 0, FOOT_W, FOOT_H, px, top + dh - 1 / k, (bw * r) / k, gap + 2);
+      }
+    };
+    for (const [a, b] of cuts) {
+      if (a > 0 && a - fw < W) thinBank(ctx, Math.max(a - fw, c0), Math.min(a, c1), y, h, k, 1, a - fw, a, on, low, paint);
+      if (b < W && b + fw > 0) thinBank(ctx, Math.max(b, c0), Math.min(b + fw, c1), y, h, k, -1, b, b + fw, on, low, paint);
     }
   }
   ctx.imageSmoothingQuality = q;
@@ -2399,6 +2614,11 @@ let backdropStop = Infinity;
 export function setBackdropStop(y: number): void {
   backdropStop = y;
 }
+/** (ENG-LIGHT) ... and where it begins (view px): over it something solid hangs before it from side to side (6-9's shut roof of leaves) */
+let backdropStart = -Infinity;
+export function setBackdropStart(y: number): void {
+  backdropStart = y;
+}
 /** source rows kept past the stop row in a cut draw */
 const STOP_KEEP = 2;
 /** a picture's rows [0, rows) drawn from dest y, rows `sh` of it standing `dh` tall: the rows to draw so it reaches past the stop (all of it
@@ -2434,8 +2654,32 @@ export interface LightBackdrop {
   a: string; b: string; k: number; gradeA?: string; gradeB?: string;
   /** the stops' own x's: a set's trees begin at its stop's (null: the level's first, there from the start) */
   xA: number | null; xB: number | null;
+  /** the light goes by height: the two are ONE forest in two paintings or two grades (w5LightRow.ts RISE), laid one over the other */
+  rise?: true;
+  /** ... and every strip of it passes over nearly the whole of the way, all together (hourRow.ts: a warm sky never stands long over cold trees) */
+  even?: true;
   /** the moods the two sets are in (w5LightRow.ts), for what is laid over them */
   moodA?: LightMood; moodB?: LightMood;
+  /** where the great trees are away, [from, to] by his x (w5LightRow.ts clearings) */
+  clear?: ReadonlyArray<readonly [number, number]>;
+}
+/** the forest's ends at the clearings, as spans of the view to lay the trees in: each end in the open air between two trees (W5_SEAMS `from`), the nearest there is to where
+ *  the one at that place passes him. Which one is settled the first time (`gladeAt`): the view widens and narrows, and a tree is not to come and go with it */
+const gladeAt = new Map<string, number>();
+export const dropGlades = (): void => gladeAt.clear();
+export function glades(clear: ReadonlyArray<readonly [number, number]>, from: number, camX: number, vw: number, vh: number, pitch: number): StripSpan[] {
+  const par = 0.2, origin = -camX * par, end = (x: number) => {
+    if (!Number.isFinite(x)) return x;
+    const key = `${x} ${vh > vw}`;
+    let n = gladeAt.get(key);
+    if (n === undefined) gladeAt.set(key, (n = Math.round((seamAt(x, camX, vw, par) - origin) / pitch - from)));
+    return origin + (n + from) * pitch;
+  };
+  const out: StripSpan[] = [];
+  let at = -Infinity;
+  for (const [a, b] of clear) { const l = end(a); if (l > Math.max(at, 0)) out.push({ origin, from: at, to: l, at: from }); at = end(b); }
+  if (at < vw) out.push({ origin, from: at, to: Infinity, at: from });
+  return out;
 }
 let light: { world: number; pair: LightBackdrop; k: number; n: number } | null = null;
 /** the most the backdrop's passage moves in a frame: his walk moves it a third of this; a set that comes in late, or a restart, passes
@@ -2463,8 +2707,10 @@ const FETCH_AT = 30;
 export function startLightBackdrop(world: number, base: W5Mood | null, first?: string, all: readonly string[] = []): void {
   lightBase = base;
   light = null;
+  dropGlades();
   rowSets = all;
   fetchSets([]);
+  dropSoft();
   dropGoing();
   if (base && first) showNamed(world, first);
 }
@@ -2486,6 +2732,7 @@ export function setLightBackdrop(world: number, want: LightBackdrop): void {
     else if (end === null && !setNamed(want.a) && !setFailed(want.a)) to = light.k;
     else holdLight(world, want, end === null ? want.k : (end ? hb : ha) === wa ? 0 : 1, light.n);
   } else light.pair = want;
+  if (light.pair.rise) dropGrades(light.pair);
   const p = light.pair, a = setNamed(p.a), b = p.b === p.a ? a : setNamed(p.b);
   if (!a && !b) return;
   // (two sets held is the most a level ever holds: meanwhile a strip keeps the one size it is drawn at, not the lighter quality steps' too,
@@ -2494,17 +2741,28 @@ export function setLightBackdrop(world: number, want: LightBackdrop): void {
     // (and no set but the light's own: the general preload, stagePreload.ts, brings in the one the stage's number would play in, and it can
     //  land after the stage began: 52 MB nothing ever draws)
     holdOnly(world, [p.a, p.b, want.a, want.b]);
-    if (p.xB !== null) for (const q of [a, b]) if (q) for (const im of [q.far, q.mid, q.near]) if (im) spareFits(im, light.n);
+    if (p.xB !== null) for (const [q, g] of [[a, p.gradeA], [b, p.gradeB]] as const) if (q) for (const part of ['far', 'mid', 'near'] as const) if (q[part]) spareFits(q[part]!, light.n, p.rise ? partGrade(part, g ?? '') : undefined);
   }
   // (one of them still on its way: the other stays)
   if (!b) to = 0;
   else if (!a) to = 1;
   if (!a || !b) light.k = to;
-  else if (lightFits(b) && lightFits(a)) light.k += Math.max(-LIGHT_STEP, Math.min(LIGHT_STEP, to - light.k));
+  else if (p.rise ? lightFits(a, p.gradeA) && lightFits(b, p.gradeB) : lightFits(b) && lightFits(a)) light.k += Math.max(-LIGHT_STEP, Math.min(LIGHT_STEP, to - light.k));
   // the layer set in use holds the one that is there: swapped in place, so nothing is baked again
   const show = a && light.k < 1 ? a : b!;
   showNamed(world, show === a ? p.a : p.b);
   for (const v of sets.values()) if (v.world === world && v.painted && !v.waiting && v.far !== show.far) Object.assign(v, { far: show.far, mid: show.mid, near: show.near, sky: show.sky, at: undefined });
+}
+/** each frame of a level whose hour turns (hourRow.ts), before renderScenery: `trees`, the level's own set; the hour of the stop he is at and its x, and of the one coming (null: none
+ *  is near) and its x; `k` how far it has come. The first stop's hour is the trees' own */
+export function setHourBackdrop(world: number, trees: string, at: string, xAt: number | null, next: string | null, x: number | null, k: number): void {
+  const g = lookFor(world).grade, base = rgba(g[0], g[1]), stem = (h: string) => (h === trees ? trees : lateStem(trees, h)), grade = (h: string) => (h === trees ? base : `${LATE}${h}|${base}`), b = next ?? at;
+  setLightBackdrop(world, { a: stem(at), b: stem(b), k: next ? k : 0, gradeA: grade(at), gradeB: grade(b), xA: at === trees ? null : xAt, xB: next ? x : null, rise: true, even: true });
+}
+/** one whole painting passes over into another where he stands (hourRow.ts HourOut): `next` null, only `at` is held; `turned`, it is the second one, there for good */
+export function setWholeBackdrop(world: number, at: string, next: string | null, k: number, turned = false): void {
+  const g = lookFor(world).grade, base = rgba(g[0], g[1]);
+  setLightBackdrop(world, { a: at, b: next ?? at, k: next ? k : 0, gradeA: base, gradeB: base, xA: turned ? 0 : null, xB: next ? 0 : null, rise: true, even: true });
 }
 /** the light's passage as it is drawn now, for the tests and the stills */
 export const lightBackdropNow = (): { a: string; b: string; k: number } | null => (light ? { a: light.pair.a, b: light.pair.b, k: light.k } : null);
@@ -2515,16 +2773,31 @@ export function lightSeen(): { a: LightMood; b: LightMood; k: number } | null {
   return { a: light.pair.moodA, b: light.pair.moodB, k: light.pair.a === light.pair.b && light.pair.xB === null ? 0 : light.k };
 }
 /** a set's strips all have a fit to stamp */
-const lightFits = (s: PaintedSet): boolean => [s.far, s.mid, s.near].every((im) => !im || !!fits.get(im)?.length);
-/** let go of a strip's fits not stamped lately, while one that was is there */
-function spareFits(im: Layer, n: number): void {
-  const list = fits.get(im), live = list?.filter((f) => f.used !== undefined && n - f.used < SPARE_FRAMES);
-  if (!list || !live!.length || live!.length === list.length) return;
+const lightFits = (s: PaintedSet, grade?: string): boolean => (['far', 'mid', 'near'] as const).every((p) => !s[p] || !!fits.get(s[p]!)?.some((f) => grade === undefined || f.grade === partGrade(p, grade)));
+/** by height a painting may be held in two grades: those of neither mood held are let go */
+function dropGrades(p: LightBackdrop): void {
+  for (const s of [setNamed(p.a), setNamed(p.b)]) for (const part of ['far', 'mid', 'near'] as const) {
+    const im = s?.[part], list = im ? fits.get(im) : undefined;
+    for (let i = (list?.length ?? 0) - 1; i >= 0; i--) if (list![i].grade !== partGrade(part, p.gradeA ?? '') && list![i].grade !== partGrade(part, p.gradeB ?? '')) freeFit(list!.splice(i, 1)[0]);
+  }
+}
+/** let go of a strip's fits (of one grade, by height: the other's wait for their passage) not stamped lately, while one that was is there */
+function spareFits(im: Layer, n: number, grade?: string): void {
+  const list = fits.get(im), live = list?.filter((f) => (grade !== undefined && f.grade !== grade) || (f.used !== undefined && n - f.used < SPARE_FRAMES));
+  if (!list || !live!.some((f) => grade === undefined || f.grade === grade) || live!.length === list.length) return;
   for (const f of list) if (!live!.includes(f)) freeFit(f);
   fits.set(im, live!);
 }
+/** a set's copies unpacked aside are let go (stripAside.ts) */
+const picturesOf = (s: PaintedSet) => [s.far, s.mid, s.near, s.sky, s.midup];
+const letSetGo = (s: PaintedSet, stillCut: PaintedSet | null = null): void => { for (const im of spentCopies(picturesOf(s), stillCut && picturesOf(stillCut))) letAsideGo(im); };
+/** a set on its way in play sends for the copies of every strip it has still to cut, together: one after another, a slow phone waited for each in turn */
+function sendFor(s: PaintedSet, grade?: string): void {
+  for (const [im, over] of [[s.far, s.sky], [s.mid, s.midup], [s.near, null]] as const)
+    if (im && !fits.get(im)?.some((f) => grade === undefined || f.grade === grade)) for (const q of [im, over]) if (q instanceof HTMLImageElement) asideIn(q);
+}
 // (a set let go by paintedBackdrops.ts, a new stage's start or a third world's: its fits with it)
-onSetGone((set) => { for (const im of [set.far, set.mid, set.near]) if (im) freeFits(im); });
+onSetGone((set) => { for (const im of [set.far, set.mid, set.near]) if (im) freeFits(im); letSetGo(set); });
 function freeFits(im: Layer): void {
   for (const f of fits.get(im) ?? []) freeFit(f);
   if (going?.img === im) dropGoing();
@@ -2558,6 +2831,13 @@ export function warmScenery(world: number, camX: number, camY: number, vw: numbe
     set.at = at;
   }
   return true;
+}
+
+/** (ENG-LIGHT) the climb of the stage being played (highBackdrop.ts), or null; the engine says it each frame */
+let climb: Climb | null = null;
+export function setClimb(c: Climb | null): void {
+  if (climb && !c) dropHigh();
+  climb = c;
 }
 
 /** `stripVh`: the view height the painted strips are fitted to (stripTop); upright the engine passes the sideways one */
@@ -2596,7 +2876,8 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
     const rv = revealK > 0.01 && revealStrips ? revealStrips : null;
     const rk = rv ? revealK : 0;
     // high in the trees the middle and near strips fade over to the canopy ones (setCanopy: 1-8's branch, the top of 1-4's climb)
-    const cano = canopyK > 0.01 && !set.waiting ? canopyFor(world, canopyAsked) : null;
+    // (nor on a level with a light row: its own trees go on up, and the canopy's strips, 33 MB, would be asked for and never drawn)
+    const cano = canopyK > 0.01 && !set.waiting && light?.world !== world ? canopyFor(world, canopyAsked) : null;
     const k = cano ? canopyK * fadeIn(cano.at) : 0;
     // (upright: a middle strip's trunks on to the top of the view; the room over it at its lowest, so the climb's slide never makes a new fit)
     const upOf = (stem: string, q: PaintedSet): StripUp | null => {
@@ -2620,7 +2901,11 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
         stripUp = of ? upOf(of, setNamed(of)!) : null;
         drawStrip(ctx, set.mid, 'mid', 0.2, camX, vw, vh, ps, yo * 0.8);
         stripUp = null;
+        // (in an hour of its own the near strip goes down into the hour's dark water: high up, its last rows stood under it as a smeared bar, skyHours.ts)
+        stripDeep = !!skyHour();
         if (set.near) drawStrip(ctx, set.near, 'near', 0.42, camX, vw, vh, grown(world, 'near', ps), yo);
+        if (set.near && stripDeep && stripMode !== 'plan') layFarLights(ctx, set.near, camX, vw, vh, grown(world, 'near', ps), yo);
+        stripDeep = false;
         ctx.globalAlpha = 1;
       }
       if (cano && k > 0.01 && rk < 0.99) {
@@ -2638,22 +2923,50 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
     };
     // (ENG-LIGHT: a level whose light passes by his x: each set's strips in their own grade, one layer passing at a time, w5LightRow.ts PASS)
     const lt = light && light.world === world && bakeScale >= 1 && !set.waiting && fa >= 1 ? light : null;
-    const ltA = lt ? setNamed(lt.pair.a) : null, ltB = lt && lt.pair.b !== lt.pair.a ? setNamed(lt.pair.b) : null;
+    const ltA = lt ? setNamed(lt.pair.a) : null, ltB = lt && (lt.pair.rise ? lt.pair.xB !== null : lt.pair.b !== lt.pair.a) ? setNamed(lt.pair.b) : null;
     const gradeOf = (g?: string) => g ?? rgba(look.grade[0], look.grade[1]);
+    // (up a climb: how far each strip has sunk under him, once the tops of the forest are in to stand in its place)
+    const high = lt && climb && highReady() ? highOf(climb, camY, vw, vh, ps) : null;
+    const banked = (of: 'far' | 'mid') => layHaze(ctx, of, hazeFrom(of, vh, ps, of === 'far' ? yo * 0.3 + (high?.far ?? 0) : yo * 0.8), ps, camX, vw, vh, 1 - (high?.k ?? 0), time);
+    // (up over the forest its tops lay bare under the boughs, a level band like a floor: a bank of the same haze stands among them, only their crowns out of it.
+    //  Not where the great trees stand on in them: there they are the forest's own)
+    const toppedAt = high && !high.trees && haze ? highTop(high, vh) + HAZE.tops * vh : Infinity;
+    const topped = () => { if (high && toppedAt < Infinity) layHaze(ctx, 'mid', toppedAt, ps, camX, vw, vh, high.k, time); };
+    // (and none of the tops is drawn where it hides them)
+    const topsStop = () => (high && high.k === 1 ? Math.min(backdropStop, toppedAt + 1) : backdropStop);
     const lightStrip = (q: PaintedSet, part: 'far' | 'mid' | 'near', alpha: number) => {
+      if (high && part !== 'far' && stripMode !== 'plan' && !(part === 'mid' && high.trees)) alpha *= 1 - high.k;
       const im = q[part];
       if (!im || alpha <= 0.004) return;
       ctx.globalAlpha = alpha;
-      if (part === 'far') drawStrip(ctx, im, 'far', 0.05, camX, vw, vh, farScale(q.sky, vh, ps, yo * 0.3), yo * 0.3, q.sky, farScale(q.sky, vh, ps, farMax));
+      stripLit = true;
+      const whole = fitGrade;
+      fitGrade = partGrade(part, whole);
+      if (part === 'far') {
+        // (none of it where the tops of the forest hide it)
+        const stop = backdropStop;
+        if (high) backdropStop = Math.min(stop, highCover('back', high, vh, ps));
+        if (haze && !(high && high.k > 0)) backdropStop = Math.min(backdropStop, hazeFrom('far', vh, ps, yo * 0.3 + (high?.far ?? 0)) + 1);
+        drawStrip(ctx, im, 'far', 0.05, camX, vw, vh, farScale(q.sky, vh, ps, yo * 0.3), yo * 0.3 + (high?.far ?? 0), q.sky, farScale(q.sky, vh, ps, farMax));
+        backdropStop = stop;
+      }
       else if (part === 'mid') {
         stripUp = upOf(q === ltA ? lt!.pair.a : lt!.pair.b, q);
+        // (nor of the trees where the tops of the forest hide them)
+        const stop = backdropStop;
+        if (high?.trees) backdropStop = Math.min(stop, highCover('back', high, vh, ps));
+        if (haze && !(high && high.k > 0)) backdropStop = Math.min(backdropStop, hazeFrom('mid', vh, ps, yo * 0.8) + 1);
         drawStrip(ctx, im, 'mid', 0.2, camX, vw, vh, ps, yo * 0.8);
+        backdropStop = stop;
         stripUp = null;
       } else {
         stripDeep = true;
-        drawStrip(ctx, im, 'near', 0.42, camX, vw, vh, grown(world, 'near', ps), yo);
+        drawStrip(ctx, im, 'near', 0.42, camX, vw, vh, grown(world, 'near', ps), yo + (high?.near ?? 0));
+        if (stripMode !== 'plan') layFarLights(ctx, im, camX, vw, vh, grown(world, 'near', ps), yo + (high?.near ?? 0));
         stripDeep = false;
       }
+      fitGrade = whole;
+      stripLit = false;
       ctx.globalAlpha = 1;
     };
     if (lt && (ltA || ltB)) {
@@ -2667,12 +2980,14 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
       stripMode = 'plan';
       // (one fit a frame at most; a set not in view yet, a slice of one every FIT_EVERY frames)
       const plan = (q: PaintedSet, g: string): StripMode => {
-        const kept = fitBudget, away = !warming && !!ltA && !!ltB && !lightFits(q), wait = away && lt.n % FIT_EVERY > 0;
+        const kept = fitBudget, has = lightFits(q, lt.pair.rise ? g : undefined), away = !warming && !!ltA && !!ltB && !has, wait = away && lt.n % FIT_EVERY > 0;
         if (wait) fitBudget = 0;
         // (nor a set in view with a fit of another size to show meanwhile: the phone turned, or the picture's quality stepped)
-        fitSliced = !warming && (away || lightFits(q));
+        fitSliced = !warming && (away || has);
+        fitAway = away;
+        if (away) sendFor(q, lt.pair.rise ? g : undefined);
         const m = planned(q, g);
-        fitSliced = false;
+        fitSliced = fitAway = false;
         if (wait) fitBudget = kept;
         return m;
       };
@@ -2680,6 +2995,40 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
       const mA = ltA ? plan(ltA, gA) : 'raw', mB = ltB ? plan(ltB, gB) : 'raw';
       stripMode = 'raw';
       if (warming) return;
+      // (every fit of a set is cut: its unpacked copies go, but for those the other light still needs. Under the title card the lighter picture steps' are
+      //  still to come: stageReady.ts)
+      if (!going) for (const [q, m, other, mo] of [[ltA, mA, ltB, mB], [ltB, mB, ltA, mA]] as const) if (q && m === 'fit') letSetGo(q, mo === 'fit' ? null : other);
+      if (lt.pair.rise) {
+        // (BY HEIGHT: the same trees twice, so each strip of the second mood comes in over the first's own, column on column: no ghosts)
+        const one = !ltB || (ltA && (mB === 'raw' || (ltA === ltB && gA === gB))) ? 0 : !ltA || mA === 'raw' ? 1 : null;
+        for (const part of ['far', 'mid', 'near'] as const) {
+          const t = one ?? (lt.pair.even ? hourPart(part, lt.k) : risePart(part, lt.k));
+          for (const [q, g, m, alpha] of [[ltA, gA, mA, t < 1 ? 1 : 0], [ltB, gB, mB, t]] as const) {
+            if (!q || alpha <= 0) continue;
+            fitGrade = g;
+            stripMode = m;
+            const stem = q === ltA ? lt.pair.a : lt.pair.b;
+            for (const span of part === 'mid' && q.mid && lt.pair.clear?.length ? glades(lt.pair.clear, W5_SEAMS[stem].mid.from, camX, vw, vh, tileW(q.mid) * ps * STRIP_FIT.mid.k) : [null]) {
+              stripSpan = span;
+              // (drawn the raw way for a moment, before its fit is made: the same columns, cut)
+              if (span && m === 'raw') { ctx.save(); ctx.beginPath(); ctx.rect(Math.max(0, span.from), 0, Math.min(vw, span.to) - Math.max(0, span.from), vh); ctx.clip(); }
+              lightStrip(q, part, alpha);
+              if (span && m === 'raw') ctx.restore();
+            }
+            stripSpan = null;
+            stripMode = 'raw';
+          }
+          if (part !== 'near') banked(part);
+        }
+        if (one !== null && (one ? mB : mA) === 'raw') {
+          ctx.fillStyle = plainGrade(one ? gB : gA);
+          ctx.fillRect(0, 0, vw, vh);
+        }
+        if (high && high.k > 0) { const m = lightSeen(); if (m) drawHigh(ctx, high, camX, vw, vh, ps, devScale(ctx), { ...m, k: risePart('far', m.k) }, topsStop()); topped(); }
+        mistDrift(ctx, look, vw, vh, time);
+        lanePool(ctx, look, world, vw, vh, true);
+        return;
+      }
       // (a set with no fit yet is not passed to: setLightBackdrop holds the passage; alone on screen it is drawn the raw way, as below)
       const one = !ltB || (ltA && mB === 'raw') ? ltA! : !ltA || mA === 'raw' ? ltB : null;
       const lay = (q: PaintedSet, part: 'far' | 'mid' | 'near', alpha: number, span: StripSpan | null) => {
@@ -2693,8 +3042,10 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
       const far = one ? (one === ltA ? 0 : 1) : passPart('far', lt.k);
       if (far < 1) lay(ltA!, 'far', 1, null);
       if (far > 0) lay(ltB!, 'far', far, null);
+      banked('far');
       // (the trees and the near strip change at a place: the new forest, its first tree passing him at its stop, in front of the old one's end)
       for (const part of ['mid', 'near'] as const) {
+        if (part === 'near') banked('mid');
         const par = part === 'mid' ? 0.2 : 0.42;
         const pitch = (q: PaintedSet) => tileW(q[part]!) * (part === 'near' ? grown(world, 'near', ps) : ps) * STRIP_FIT[part].k;
         // (a strip's first copy starts here in the view: a stop's forest is laid from its own first tree)
@@ -2723,8 +3074,9 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
         ctx.fillStyle = one === ltA ? gA : gB;
         ctx.fillRect(0, 0, vw, vh);
       }
+      if (high && high.k > 0) { const m = lightSeen(); if (m) drawHigh(ctx, high, camX, vw, vh, ps, devScale(ctx), { ...m, k: far }, topsStop()); topped(); }
       mistDrift(ctx, look, vw, vh, time);
-      lanePool(ctx, look, world, vw, vh);
+      lanePool(ctx, look, world, vw, vh, true);
       return;
     }
     // In gameplay the strips are stamped from fits with the grade baked in (stripMode). Not while the set fades in over the stand-in sky
@@ -2779,10 +3131,17 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
 }
 
 /** the screen-edge darkening: clear out to `inner` x the view's height from its middle, `a` strong at `outer` x its width (a ramp between) */
-const VIG = { inner: 0.55, outer: 0.78, a: 0.3 } as const;
+const VIG = { inner: 0.55, outer: 0.78, a: 0.3, tall: [0.38, 0.62], edgeTall: 0.22 } as const;
+/** its two rings (px of the view). On a tall view the two cross (the inner goes by the height, the outer by the width) and the shade is inside out: whole over the middle, where
+ *  he stands, and none in the corners, so upright a stage was a third duller than sideways (World 6's honey hour: the lead, 12-23). In a stage with an hour of its own
+ *  (skyHours.ts), and in one drawn lean (lean.ts: World 7's new ones, 12-24), a tall view has `tall`, shares of its height: clear in the middle, its top and foot a little dark. (Every other stage as it is, till the lead says) */
+const vigRings = (vw: number, vh: number): [number, number] => {
+  const r0 = vh * VIG.inner, r1 = vw * VIG.outer;
+  return r0 >= r1 && (skyHour() || isLean()) ? [vh * VIG.tall[0], vh * VIG.tall[1]] : [r0, r1];
+};
 /** how strong the vignette is at (x, y) of a vw x vh view, 0..VIG.a: the painted picture's own ramp, as a number */
 export function vignetteAlpha(x: number, y: number, vw: number, vh: number): number {
-  const r = Math.hypot(x - vw / 2, y - vh / 2), r0 = vh * VIG.inner, r1 = vw * VIG.outer;
+  const r = Math.hypot(x - vw / 2, y - vh / 2), [r0, r1] = vigRings(vw, vh);
   const t = r1 === r0 ? (r >= r0 ? 1 : 0) : (r - r0) / (r1 - r0);
   return VIG.a * Math.min(1, Math.max(0, t));
 }
@@ -2795,8 +3154,9 @@ const liftable = (w: Weather): boolean => w === 'spores' || w === 'fireflies';
  * On a tall view the rings cross and the picture is at full strength over the middle: a mote there would need lifting by 1 / 0.7, and a
  * bright mote's core cannot be lifted (added light stops at white), so it came out a third dimmer; such a view keeps its vignette where it
  * was. On a wide view the motes in the middle are not lifted at all, and one at the very edge by a sixth at most.
+ * (`tall` is clear in the middle too, and 0.21 in its corners: over the 0.2 by a hair, 6-9 upright paid for two full-screen pictures every frame, 12-23.)
  */
-export const edgeVignette = (vw: number, vh: number): boolean => vh * VIG.inner < vw * VIG.outer && vignetteAlpha(0, 0, vw, vh) <= 0.2;
+export const edgeVignette = (vw: number, vh: number): boolean => vigRings(vw, vh)[0] < vigRings(vw, vh)[1] && vignetteAlpha(0, 0, vw, vh) <= (skyHour() || isLean() ? VIG.edgeTall : 0.2);
 /**
  * An added-light mote of strength `a` at (x, y), on a frame whose vignette lies over it: the strength to draw it at so it is as bright
  * as when it was drawn over the vignette, a / (1 - vignette there). Over 1 it is drawn twice, 1 and the rest (added light sums).
@@ -2804,11 +3164,16 @@ export const edgeVignette = (vw: number, vh: number): boolean => vh * VIG.inner 
 export function liftUnderVignette(a: number, x: number, y: number, vw: number, vh: number): number {
   return a / (1 - vignetteAlpha(x, y, vw, vh));
 }
+/** the circle (px of the view) the vignette is quite clear in, for the veil that carries it (zoneArt.ts drawDarkness `even`) */
+export const vignetteRing = (vw: number, vh: number): { x: number; y: number; r: number } => ({ x: vw / 2, y: vh / 2, r: vigRings(vw, vh)[0] < vigRings(vw, vh)[1] ? vigRings(vw, vh)[0] : 0 });
 let vigPic: HTMLCanvasElement | null = null;
 let vigKey = '';
+const vigView = newStillView();
 /** the screen-edge darkening's picture for a view: painted once into a small canvas (smooth, so it needs no detail), to be stretched over it */
-function vignettePic(col: string, vw: number, vh: number): HTMLCanvasElement | null {
-  const key = `${col}|${Math.round(vw)}x${Math.round(vh)}`;
+function vignettePic(col: string, viewW: number, viewH: number): HTMLCanvasElement | null {
+  // (in shares of the view: kept while the camera opens wider or comes back, stillView.ts)
+  const { vw, vh } = stillView(vigView, viewW, viewH);
+  const [r0, r1] = vigRings(vw, vh), key = `${col}|${Math.round(vw)}x${Math.round(vh)}${r0 === vh * VIG.inner ? '' : ' tall'}`;
   const bw = Math.max(16, Math.round(vw / 8));
   const bh = Math.max(16, Math.round(vh / 8));
   if (!vigPic) vigPic = document.createElement('canvas');
@@ -2820,7 +3185,7 @@ function vignettePic(col: string, vw: number, vh: number): HTMLCanvasElement | n
     g.clearRect(0, 0, bw, bh);
     // the same gradient as before, in the small canvas's own units
     const k = bw / vw;
-    const vg = g.createRadialGradient(bw / 2, bh / 2, vh * VIG.inner * k, bw / 2, bh / 2, vw * VIG.outer * k);
+    const vg = g.createRadialGradient(bw / 2, bh / 2, r0 * k, bw / 2, bh / 2, r1 * k);
     vg.addColorStop(0, 'rgba(0,0,0,0)');
     vg.addColorStop(1, rgba(col, VIG.a));
     g.fillStyle = vg;
@@ -2854,6 +3219,15 @@ export function takeVignetteUnder(world: number, vw: number, vh: number): { pic:
   vignetteTaken = !!pic;
   return pic && { pic, key: vigKey };
 }
+/** the two parts of the vignette's picture (its own px) that have any shade in them, or null: no whole band through its middle is clear. Two of its px of clear are kept
+ *  at each cut, so the smoothing finds the same there as in the whole picture */
+export function vignetteClear(vw: number, vh: number, bw: number, bh: number): Array<[number, number, number, number]> | null {
+  const r0 = vigRings(vw, vh)[0], up = r0 > vw / 2 ? Math.sqrt(r0 * r0 - (vw * vw) / 4) : 0, out = r0 > vh / 2 ? Math.sqrt(r0 * r0 - (vh * vh) / 4) : 0;
+  if (vigRings(vw, vh)[1] <= r0) return null;
+  if (up / vh >= out / vw) { const a = Math.ceil(bh / 2 - (up * bh) / vh) + 2, b = bh - a; return b - a > 4 ? [[0, 0, bw, a], [0, b, bw, a]] : null; }
+  const a = Math.ceil(bw / 2 - (out * bw) / vw) + 2, b = bw - a;
+  return b - a > 4 ? [[0, 0, a, bh], [b, 0, a, bh]] : null;
+}
 /** the screen-edge darkening, stretched over the view */
 function drawVignette(ctx: CanvasRenderingContext2D, col: string, vw: number, vh: number) {
   const pic = vignettePic(col, vw, vh);
@@ -2863,7 +3237,10 @@ function drawVignette(ctx: CanvasRenderingContext2D, col: string, vw: number, vh
   ctx.imageSmoothingEnabled = true;
   // plain smoothing: the picture is one soft gradient, and the high-quality filter cost a full-screen pass of its own (PF-1)
   ctx.imageSmoothingQuality = 'low';
-  ctx.drawImage(pic, 0, 0, pic.width, pic.height, 0, 0, vw, vh);
+  // (in an hour of its own, and drawn lean, the middle of it is quite clear, side to side upright, top to foot sideways: only what lies past it is stamped. Every other stage as ever, whole)
+  const clear = skyHour() || isLean() ? vignetteClear(vw, vh, pic.width, pic.height) : null;
+  if (!clear) ctx.drawImage(pic, 0, 0, pic.width, pic.height, 0, 0, vw, vh);
+  else for (const [x, y, w, h] of clear) ctx.drawImage(pic, x, y, w, h, (x * vw) / pic.width, (y * vh) / pic.height, (w * vw) / pic.width, (h * vh) / pic.height);
   ctx.imageSmoothingQuality = prevQ;
   ctx.imageSmoothingEnabled = prev;
 }
@@ -2883,6 +3260,9 @@ export const driftsBehind = (world: number): boolean => { const w = lookFor(worl
 /** the falling petals or leaves of a world, drawn behind the playfield (call after the backdrop, before the stage); none for other weather */
 export function renderDrift(ctx: CanvasRenderingContext2D, world: number, camX: number, vw: number, vh: number, time: number, lite = false) {
   if (driftsBehind(world)) renderWeather(ctx, lookFor(world), world, camX, vw, vh, time, lite);
+  // (an hour it rains in, skyHours.ts: 7-4's, over the court while he is in the halls)
+  const rain = hourShown()?.rain;
+  if (rain) rainDrops(ctx, getMotes(world, lite ? rain >> 1 : rain), rainStreak('230,244,255'), false, camX, vw, vh, time);
 }
 
 /**
@@ -2979,6 +3359,39 @@ export function setWeatherAvoid(x: number, y: number) {
   setHeroScreen(x, y);
 }
 
+/** what the drifting glows stay over (ENG-SWIM: open water, the ground's top and the water's): the view y of it at a view x, or null for the
+ *  whole view, as every other stage */
+let weatherFloor: ((x: number) => number) | null = null;
+export function setWeatherFloor(fn: ((x: number) => number) | null) {
+  weatherFloor = fn;
+}
+
+/** a stage whose thunder is part of its play (hands.ts, ENG-W6LEAF): the sky's own flashes, which mean nothing, stay away, so a flash is always THE flash */
+let thunderOwned = false;
+export function setThunderOwned(on: boolean) {
+  thunderOwned = on;
+}
+
+/** falling rain: each drop one soft streak (rainStreak), leaning with the wind */
+function rainDrops(ctx: CanvasRenderingContext2D, drops: readonly Mote[], streak: HTMLCanvasElement, heavy: boolean, camX: number, vw: number, vh: number, time: number): void {
+  const wrap01 = (v: number) => ((v % 1) + 1) % 1;
+  ctx.save();
+  const base = ctx.getTransform();
+  for (const d of drops) {
+    const sp = (heavy ? 1.7 : 1.1) * (0.7 + d.s * 0.7);
+    const x = wrap01(d.x - time * 0.12 * sp + camX * 0.0001) * (vw + 80);
+    const y = wrap01(d.y + time * sp * 0.9) * (vh + 40) - 20;
+    const len = (heavy ? 30 : 22) * d.s;
+    const mid = 0.4 + Math.min(1, Math.max(0, (d.s - 0.4) / 0.9)) * 0.9;
+    ctx.globalAlpha = Math.min(1, 0.3 + mid * 0.45);
+    ctx.setTransform(base);
+    ctx.translate(x, y);
+    ctx.rotate(0.27);
+    ctx.drawImage(streak, -2 - mid, 0, 4 + mid * 2, len);
+  }
+  ctx.restore();
+}
+
 function renderWeather(ctx: CanvasRenderingContext2D, look: Look, world: number, camX: number, vw: number, vh: number, time: number, lite = false, underVignette = false) {
   const wrap01 = (v: number) => ((v % 1) + 1) % 1;
   const count = Math.max(0, Math.round((WEATHER_COUNT[world] ?? 10) * (lite ? 0.5 : 1)));
@@ -2993,21 +3406,8 @@ function renderWeather(ctx: CanvasRenderingContext2D, look: Look, world: number,
       const drops = getMotes(world, heavy ? count : Math.round(count * 0.6));
       // each drop one soft streak (rainStreak: tapered and feathered, so it reads as rain, not as a drawn line), leaning with the wind
       const streak = rainStreak(heavy ? '200,214,255' : '230,244,255');
-      ctx.save();
-      const base = ctx.getTransform();
-      for (const d of drops) {
-        const sp = (heavy ? 1.7 : 1.1) * (0.7 + d.s * 0.7);
-        const x = wrap01(d.x - time * 0.12 * sp + camX * 0.0001) * (vw + 80);
-        const y = wrap01(d.y + time * sp * 0.9) * (vh + 40) - 20;
-        const len = (heavy ? 30 : 22) * d.s;
-        const mid = 0.4 + Math.min(1, Math.max(0, (d.s - 0.4) / 0.9)) * 0.9;
-        ctx.globalAlpha = Math.min(1, 0.3 + mid * 0.45);
-        ctx.setTransform(base);
-        ctx.translate(x, y);
-        ctx.rotate(0.27);
-        ctx.drawImage(streak, -2 - mid, 0, 4 + mid * 2, len);
-      }
-      ctx.restore();
+      rainDrops(ctx, drops, streak, heavy, camX, vw, vh, time);
+      if (heavy && thunderOwned) return; // (ENG-W6LEAF)
       if (heavy) {
         // lightning: two quick flashes every ~7s, with the painted bolt (bossFx.ts) forking down from the top
         const ph = time % 7.3;
@@ -3033,6 +3433,7 @@ function renderWeather(ctx: CanvasRenderingContext2D, look: Look, world: number,
     }
     case 'fireflies':
     case 'spores': {
+      if (look.weather === 'fireflies' && skyHour() && !skyHour()!.flies) break;
       const list = getMotes(world, count);
       // (each mote from the copy of its glow nearest its size on the screen: PERFORMANCE-RULES.md §8.1, glow.ts)
       const copies = glowCopies(look.glow ?? '#fff6a0'), k = devScale(ctx);
@@ -3044,7 +3445,7 @@ function renderWeather(ctx: CanvasRenderingContext2D, look: Look, world: number,
         const y = yy * vh;
         const pulse = 0.45 + 0.55 * Math.sin(time * 2 * m.s + m.p);
         const R = (3.5 + m.s * 3.5) * (0.7 + pulse * 0.5);
-        const a = 0.9 * pulse * laneClear(x, y, 0.1, 90);
+        const a = 0.9 * pulse * laneClear(x, y, 0.1, 90) * (weatherFloor ? Math.max(0, Math.min(1, (weatherFloor(x) - 8 - y) / 26)) : 1);
         if (a < 0.02) continue;
         const pic = pickGlow(copies, R * 4.4 * k);
         // (a frame whose vignette lies over the motes, carried by the dark veil: each mote is lifted, so it is as bright as it was)

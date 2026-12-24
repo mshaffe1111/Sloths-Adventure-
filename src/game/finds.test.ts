@@ -1,10 +1,17 @@
+import './headlessDom.ts'; // (first: without a page the level list hands out stages nobody plays)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { BONUS_FIND, FINDS, FIND_BY_ID, FIND_STAGE, FIND_STAGE_IN, allFound, findForStage, findStage, parseFinds, stageFinds, withFind, type FindKind } from './finds.ts';
 import type { PatienceSpot } from './patience.ts';
+import { PLAIN_FINDS } from './plainFindArt.ts';
 import { generateAllLevels } from './worldsData.ts';
 import { generateStage, setLayoutVariant } from './stageGenerator.ts';
 import { validateStage } from './levelCheck.ts';
+import { plainFindFaults, type PlainStage } from './plainFindRule.ts';
+import { BAY, type DugHall } from './dugHall.ts';
+import { mudDug } from './softMud.ts';
+import { swimsTo } from './swimsTo.ts';
+import { stageAt } from './tide.ts';
 
 const levels = generateAllLevels();
 
@@ -30,7 +37,9 @@ test('finds never share a stage with a boss or the Thorn Gate', () => {
   for (const [w, kinds] of Object.entries(FIND_STAGE_IN)) {
     const at = Object.keys(FIND_STAGE).map((k) => findStage(Number(w), k as FindKind));
     assert.equal(new Set(at).size, at.length, `world ${w}: a different stage for each kind`);
-    for (const m of Object.values(kinds)) assert.ok(m! >= 1 && m! <= 9 && m !== 7, `world ${w}: not the boss or the Thorn Gate`);
+    // (the Thorn Gate is World 7's stage 7 and no other world's: World 5's note is on 5-7, the lead's ruling 12-22. The bear lies in 7-7 beside it by the lead's ruling, 12-24: the gate
+    //  stands early on the walk to room 2, the bear on its shelf at the rest, so neither is taken for the other)
+    for (const [k, m] of Object.entries(kinds)) assert.ok(m! >= 1 && m! <= 9 && (!(Number(w) === 7 && m === 7) || k === 'keepsake'), `world ${w}: not the boss or the Thorn Gate`);
   }
 });
 
@@ -61,11 +70,38 @@ test('each find sits in its own stage, on ground the player can reach, clear of 
       continue;
     }
     const c = f.c!;
-    assert.equal(c.hidden, expected.kind !== 'note' && expected.kind !== 'snail', `${l.id}: a fern hides it, unless it is a note or the snail`);
+    // (or it lies in plain sight as itself, with a picture of its own: plainFindArt.ts, the lead, 12-23)
+    const plain = (c as { plain?: boolean }).plain === true;
+    if (plain) assert.ok(PLAIN_FINDS[expected.id], `${l.id}: in plain sight, so it needs a picture of its own`);
+    // (or it lies in the rock of a hall he digs, and is there only for him who dug to it: 7-6's ribbon, the lead's ruling, 12-24, 'best where only a digger finds it'. No floor to ask for: where it
+    //  comes to lie is his own doing. That he sees it in the picture, may leave it, digs to it, fetches it and gets out, by touch, on both settings: dugFinds.test.ts)
+    if (plain && c.hidden) {
+      const halls = (stage as unknown as { dug?: DugHall[] }).dug ?? [], own = halls.filter((h) => h.falls?.prize === expected.id);
+      assert.deepEqual([own.length, own[0]?.finds?.at(-1)], [1, (c as { id: number }).id], `${l.id}: one hall of the stage has it in its rock`);
+      assert.ok(own[0].x0 > stage.spawnX + 320 && own[0].x0 + 9 * BAY.w < stage.exitTotemX - 320, `${l.id}: away from the start and the exit`);
+      continue;
+    }
+    const inWater = !!stage.openWater?.some((w) => c.x > w.x0 && c.x < w.x1 && c.y > w.y && c.y < w.bed);
+    // (on dry ground, the lead's second ruling of 12-23, 6-5's rattle: every rule below but the fern's)
+    if (plain && inWater) {
+      // (A RULE ADDED FOR ONE FIND, the lead's design ruling, 12-23: 6-6's feather lies in plain sight, for there the danger hides it and not a fern. It proves more
+      //  than a ferned one, on both settings: plainFindRule.ts. That it is fetched from the flag and brought to the light is played in directLevel66.test.ts)
+      for (const s of ['normal', 'easy'] as const) {
+        const st = generateStage(l, s), own = stageFinds(st)[0].c!;
+        assert.equal(own.hidden, false, `${l.id} ${s}: no fern, and none said`);
+        assert.deepEqual(plainFindFaults(st as unknown as PlainStage, own, s === 'easy'), [], `${l.id} ${s}`);
+      }
+      continue;
+    }
+    assert.equal(c.hidden, !plain && expected.kind !== 'note' && expected.kind !== 'snail', `${l.id}: a fern hides it, unless it is a note, the snail or in plain sight`);
     const plat = stage.platforms.find((p) => p.type === 'solid' && c.x >= p.x && c.x <= p.x + p.width && Math.abs(p.y - (c.y + 26)) < 1);
     assert.ok(plat, `${l.id}: the find stands on a solid platform`);
-    assert.ok(res.reachableIds.includes(plat!.id), `${l.id}: the platform is reachable`);
-    assert.ok(Math.abs(c.x - stage.spawnX) > 320 && Math.abs(c.x - stage.exitTotemX) > 320, `${l.id}: away from the start and the exit`);
+    // (or he swims to it, once all that opens its water is done: 6-7's letter lies at the bottom of the mill's pool, and directLevel67.test.ts has him fetch it. The check's floors are
+    //  those he stands on, never a bed)
+    const swum = plat!.bed && swimsTo(stageAt(mudDug(stage), () => true))(c.x, c.y);
+    assert.ok(res.reachableIds.includes(plat!.id) || swum, `${l.id}: the platform is reachable`);
+    // (320 px away, whichever way: in a tower the door stands straight over what lies far below it, 7-8's album; the lead, 12-24)
+    assert.ok(Math.hypot(c.x - stage.spawnX, c.y - stage.spawnY) > 320 && Math.hypot(c.x - stage.exitTotemX, c.y - stage.exitTotemY) > 320, `${l.id}: away from the start and the exit`);
   }
 });
 
@@ -113,4 +149,29 @@ test('the bonus token opens only when all 30 are found, and is never stored or h
   assert.deepEqual(withFind([], BONUS_FIND.id), [], 'it is never added to the found list');
   assert.deepEqual(parseFinds(JSON.stringify({ v: 1, found: [BONUS_FIND.id, 'w1_note'] })), ['w1_note']);
   for (let w = 1; w <= 10; w++) for (let m = 1; m <= 10; m++) assert.notEqual(findForStage(w, m)?.id, BONUS_FIND.id);
+});
+
+test('exactly three finds in the whole game lie in plain sight by the mark, each by a ruling of the lead\'s: 6-5\'s rattle, 6-6\'s feather and 7-7\'s bear. The next one needs a ruling of its own', () => {
+  for (const s of ['normal', 'easy'] as const) {
+    const marked = levels.flatMap((l) => stageFinds(generateStage(l, s)).filter((f) => { const c = f.c as { plain?: true; hidden?: boolean } | undefined; return c?.plain && !c.hidden /* (in a hall's rock is not in plain sight) */; }).map((f) => `${l.id} ${f.findId}`));
+    assert.deepEqual(marked, ['6-5 w6_keepsake', '6-6 w6_pocket', '7-7 w7_keepsake'], s);
+  }
+});
+
+test('planted: the mark on a find on dry ground, in lit water, too far from the light, out of sight, or by the door is refused, each for its own reason', () => {
+  for (const s of ['normal', 'easy'] as const) {
+    const easy = s === 'easy', st = generateStage(levels.find((l) => l.id === '6-6' && !l.secret)!, s) as unknown as PlainStage, c = stageFinds(st as never)[0].c! as unknown as { x: number; y: number };
+    const w = st.openWater!.find((q) => c.x > q.x0 && c.x < q.x1)!, faults = (at: { x: number; y: number }, on: PlainStage = st) => plainFindFaults(on, at, easy);
+    assert.deepEqual(faults(c), [], s);
+    const one = (bad: string[], why: RegExp, what: string) => { assert.ok(bad.some((q) => why.test(q)), `${s}: ${what}: ${bad.join('; ') || 'nothing said'}`); };
+    one(faults({ x: c.x, y: w.y - 40 }), /not under water/, 'over the water');
+    one(faults({ x: st.spawnX + 600, y: 740 }), /not under water/, 'on dry ground');
+    one(faults({ x: w.lights![0].x, y: c.y }), /nothing endangers him/, 'in the light');
+    one(faults(c, { ...st, openWater: st.openWater!.map((q) => (q === w ? { ...q, kind: 'clear' as const, lights: undefined } : q)) }), /nothing endangers him/, 'in clear water');
+    one(faults(c, { ...st, openWater: st.openWater!.map((q) => (q === w ? { ...q, lights: [{ ...q.lights![0], r: 200 }] } : q)) }), /from the light and back/, 'far from the light');
+    one(faults(c, { ...st, openWater: st.openWater!.map((q) => (q === w ? { ...q, lights: [] } : q)) }), /for ever/, 'with no light at all');
+    one(faults(c, { ...st, platforms: [] }), /does not see it/, 'with nowhere to see it from');
+    one(faults({ x: c.x, y: w.bed - 4 }), /does not see it/, 'on the bed');
+    one(faults(c, { ...st, exitTotemX: c.x + 200 }), /start or the exit/, 'by the door');
+  }
 });

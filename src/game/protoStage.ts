@@ -30,11 +30,8 @@ import { ROCK, rockFits, type RockDrop } from './rockfall.ts';
 import { PATIENCE, type PatienceSpot } from './patience.ts';
 import { DOT_HELP, KNOT_TEACH, type Chime, type DotKnot } from './w4Kit.ts';
 import { buildWaterfallSteps } from './w4Stage43.ts';
-import { buildStiltClimb } from './w6Stages.ts';
-import { buildSlideStage } from './w7Slide.ts';
 import { buildLanternRun } from './w8Lantern.ts';
 import { buildAerie } from './w4Stage49.ts';
-import { buildW5Stage } from './w5Stages.ts';
 import type { FruitTree, W4Extras } from './w4Play.ts';
 import type { Waterfall } from './waterfalls.ts';
 import type { Capuchin } from './capuchin.ts';
@@ -51,15 +48,21 @@ import { clearDress, ownPetals, placeSeed } from './mixer/post.ts';
 import { dressSize } from './dressArt.ts';
 import { inDoorBox } from './mixer/propSupport.ts';
 import { buildSinkhole, w3Pick } from './w3Sections.ts';
+import { LAID } from './direct/laidLevel.ts';
 import { addKitPlatforms, roomBox, type Anchor, type KitExtras, type RoomSpec, type RoomTips } from './puzzleKit.ts';
 
 /** every stage built the new way so far (behind the New stages switch): stage id -> its plan */
-export type StagePlan = '1-1' | '1-9' | '3-2' | '3-3' | '3-4' | '3-5' | '3-6' | '3-7' | '3-8' | '3-9' | '4-1' | '4-2' | '4-3' | '4-4' | '4-5' | '4-6' | '4-7' | '4-8' | '4-9' | '5-1' | '5-2' | '5-3' | '5-4' | '5-5' | '6-8' | '7-4' | '8-4';
-export const HAND_STAGES: Record<string, StagePlan> = { '1-1': '1-1', '3-2': '3-2', '3-3': '3-3', '3-4': '3-4', '3-5': '3-5', '3-6': '3-6', '3-7': '3-7', '3-8': '3-8', '3-9': '3-9', '4-1': '4-1', '4-2': '4-2', '4-3': '4-3', '4-4': '4-4', '4-5': '4-5', '4-6': '4-6', '4-7': '4-7', '4-8': '4-8', '4-9': '4-9', '5-1': '5-1', '5-2': '5-2', '5-3': '5-3', '5-4': '5-4', '6-8': '6-8' };
-// 5-5 Caught in Silk (w5Stages.ts): the cocoons and the pouch scene
-HAND_STAGES['5-5'] = '5-5';
+export type StagePlan = '1-1' | '1-9' | '3-2' | '3-3' | '3-4' | '3-5' | '3-6' | '3-7' | '3-8' | '3-9' | '4-1' | '4-2' | '4-3' | '4-4' | '4-5' | '4-6' | '4-7' | '4-8' | '4-9' | '5-1' | '5-2' | '5-3' | '5-4' | '5-5' | '5-6' | '5-7' | '5-8' | '5-9' | '6-1' | '6-8' | '8-4' | '6-3' | '6-5';
+export const HAND_STAGES: Record<string, StagePlan> = { '1-1': '1-1', '3-2': '3-2', '3-3': '3-3', '3-4': '3-4', '3-5': '3-5', '3-6': '3-6', '3-7': '3-7', '3-8': '3-8', '3-9': '3-9', '4-1': '4-1', '4-2': '4-2', '4-3': '4-3', '4-4': '4-4', '4-5': '4-5', '4-6': '4-6', '4-7': '4-7', '4-8': '4-8', '4-9': '4-9', '5-1': '5-1', '5-2': '5-2', '5-3': '5-3', '5-4': '5-4', '5-6': '5-6', '6-8': '6-8' };
+HAND_STAGES['5-5'] = '5-5'; // (the direct level direct/level55.ts)
+HAND_STAGES['5-6'] = '5-6'; // (the direct level direct/level56.ts)
+HAND_STAGES['5-7'] = '5-7'; // (the direct level direct/level57.ts: listed, or the loading screen fetches the old generator's five animals and not World 5's props)
+HAND_STAGES['5-8'] = '5-8'; // (the direct level direct/level58.ts)
+HAND_STAGES['6-3'] = '6-3'; // (the direct level direct/level63.ts)
+HAND_STAGES['6-5'] = '6-5'; // (the direct level direct/level65.ts)
+HAND_STAGES['5-9'] = '5-9'; // (the direct level direct/level59.ts, listed for the same reason as 5-7)
+HAND_STAGES['6-1'] = '6-1'; // (the direct level direct/level61.ts)
 // 7-4 The Way Down (Matt, 2026-10-29: not a climb; the floor crumbles into a slide seen from behind: w7Slide.ts)
-HAND_STAGES['7-4'] = '7-4';
 // 8-4 Lantern Run (Matt, 2026-10-29: the firefly lantern run, sideways through the night canopy: w8Lantern.ts)
 HAND_STAGES['8-4'] = '8-4';
 
@@ -83,6 +86,9 @@ export const LOG = { w: 220, h: 100 } as const;
 /** `text` is for screen gestures (the default), `pad` and `keys` for the on-screen pad and a keyboard */
 export interface StageHint {
   x: number; text: string; pad: string; keys: string; shown?: boolean;
+  /** a water line (openWater.ts, ENG-SWIM): what it teaches. Once he has done it the line goes, and one still to come is never said */
+  does?: 'swim' | 'dive' | 'leap' | import('./clawRoot.ts').ClawMove | /* [ENG-W6BASKET] in a basket; sat out a look; out and into the next one; on down the line */ 'hide' | 'still' | 'over' | 'line';
+  done?: boolean;
   /** only when Pokey is this low or lower (fell to the floor) */
   belowY?: number;
   /** only when Pokey is this high or higher (a climbing stage: the hint waits for his height, not his x) */
@@ -135,6 +141,10 @@ export interface StageHint {
   after?: number;
   unless?: string;
   spent?: number;
+  /** as it is said the picture goes over to this place and comes back, the card up all the while (lookAlong.ts SAY_LOOK; ENG-W7DIG) */
+  look?: readonly [number, number];
+  /** when it was said this run (s): a carving may wait till it is read (pieces/picturePiece.ts PictureRow.hears) */
+  saidAt?: number;
   /**
    * a stage's WARNING before what costs a life (the pipeline's water line before the first deep river): Dot says it as a must, on every
    * help setting (engine.ts GuideOpts `warn`; dotLines.ts engineGuideLine). Without it the words decide, and "This river's deep. Don't
@@ -386,8 +396,15 @@ export const STAGE_SECONDS: Record<string, number> = {
   '5-4': 155, // the direct level direct/level54.ts: the web's tune (the bots' quick median)
   '5-M': 315, // Meeca's stage, the first of World 5: the night camp, five puzzle rooms, the clearing (meecaStage.ts meecaSeconds: 5:00 to 5:30)
   '8-4': 140, // the lantern run (w8Lantern.ts): flower to flower through the night canopy, about 2:20 for a quick player
-  '7-4': 141, // the slide (w7Slide.ts slideSeconds): the hall, the crumble, about 110 s down the chute, the chamber
   '5-5': 190, // caught in silk: the cocoons, the pouch scene at the rest branch, the silk line up to the high web
+  '5-6': 185, // the direct level direct/level56.ts: a hushed hall, the tables and the butlers (castBots' quick median)
+  '5-7': 150, // just for a minute: the direct level direct/level57.ts (the adult bot's Normal median over 40 seeds, DIRECT-57)
+  '5-8': 155, // where she stopped: the direct level direct/level58.ts (castBots' quick median)
+  '6-3': 146, // the slow stampede: the direct level direct/level63.ts (the child bot's Normal median, DIRECT-63, 12-23)
+  '6-5': 170, // the spear: the direct level direct/level65.ts (the grown-up bot's Normal median)
+  '5-9': 145, // table for one: the direct level direct/level59.ts, thirteen rooms (castBots' quick median)
+  '6-1': 140, // the root maze: the direct level direct/level61.ts (the grown-up bot's Normal median)
+  '6-4': 143, // Low Tide: the direct level direct/level64.ts (castBots' quick median, forty seeds, a real thumb)
 };
 export const stageSeconds = (id: string): number => STAGE_SECONDS[id] ?? EXPERT_SECONDS;
 /** 4-8's length (STAGE_SECONDS: about three minutes for a quick player) */
@@ -405,7 +422,15 @@ export function buildProtoStage(config: LevelConfig, seed: number, plan: StagePl
   // water taught before it costs a life (LV-8), the petal trail (petalPass.ts): the pickups are final before the dressing sees them
   // (a stage that places its own petals, `proto.ownPetals` (the mixer's stages), gets none added by the petal pass: mixer/post.ts holds
   // them to the pass's rules itself, and petals.test.ts checks every stage)
-  const made = teachWater(buildPlan(config, seed, plan, easy));
+  const planned = buildPlan(config, seed, plan, easy);
+  // (no plan left here: the stage is a level laid by hand now, direct/registry.ts, and that is what is played. The game takes it before it asks this
+  //  table (stageGenerator.ts); a test that asks it was handed an EMPTY stage and passed on that: World 5, ENG-AIRREACH 12-22)
+  if (planned.platforms.length < 2) { // (the start's own floor and nothing after it is no stage)
+    const laid = LAID.stage?.(config, easy ? 'easy' : 'normal');
+    if (!laid) throw new Error(`${config.id}: no plan '${plan}' and no level laid by hand${LAID.stage ? '' : ' (direct/registry.ts is not loaded)'}: an empty stage`);
+    return laid as GeneratedStage & { proto: ProtoExtras };
+  }
+  const made = teachWater(planned);
   const st = made.proto.ownPetals ? made : petalPass(made);
   if (made.proto.ownPetals) ownPetals(st);
   // (a spec's secret golden seed over a mushroom, mixer/post.ts placeSeed)
@@ -521,11 +546,8 @@ function buildPlan(config: LevelConfig, seed: number, plan: StagePlan, easy = fa
   if (plan === '4-1') return buildKapok(config, seed, false, true);
   if (plan === '4-3') return buildWaterfallSteps(config, seed);
   if (plan === '4-6') return buildKapok(config, seed, false, false, true);
-  if (plan === '7-4') return buildSlideStage(config, seed);
   if (plan === '8-4') return buildLanternRun(config, seed);
   if (plan === '4-9') return buildAerie(config, seed);
-  if (plan === '5-5') return buildW5Stage(config, seed, plan);
-  if (plan === '6-8') return buildStiltClimb(config, seed);
   const R = stream(seed);
   const P: Platform[] = [];
   const V: Vine[] = [];
@@ -5180,7 +5202,7 @@ export function buildKapok(config: LevelConfig, seed: number, grotto = false, cl
   // is taken away, and its gap closed instead where it can be. The rules above keep most clear; this catches the rest)
   if (catches.length) {
     let g: CheckGraph | null = null;
-    validateStage(out as unknown as GeneratedStage, { inspect: (q) => (g = q) });
+    validateStage(out as unknown as GeneratedStage, { inspect: (q) => (g = q), parts: false }); // (parts: ENG-W6HERD, while it builds a floor stays one)
     const graph = g as CheckGraph | null;
     if (graph) {
       const ck = new Map<string, { plat: number; planks: [number, number] }>(

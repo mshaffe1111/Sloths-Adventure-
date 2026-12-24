@@ -4,9 +4,10 @@
  * Backdrops (scenery.ts) are soft and unoutlined; everything the player can touch gets a
  * dark outline, a bright top edge and real texture so it always reads against the scene.
  */
+import { isCourt } from './courtKind.ts'; // [ENG-W6MUD]
 import type { Platform, Vine, TreeStructure } from './types.ts';
 import {
-  rng, tone, mix, lighten, darken, rgba, drawCrown, drawFrond, drawGrass, drawFlower, drawMushroom, keptGradient,
+  rng, tone, mix, lighten, darken, rgba, drawCrown, drawFrond, drawGrass, drawFlower, drawMushroom, keptGradient, opaqueMerge,
   type RNG, type Tone,
 } from './artKit.ts';
 import { lookFor, type Look } from './scenery.ts';
@@ -836,11 +837,15 @@ function barkTrunk(ctx: CanvasRenderingContext2D, t: TreeStructure, look: Look, 
   const lean = (r() - 0.5) * w * 0.6;
   const ol = look.ground.outline;
   const tt = tone(look.trunk[0]);
-  const g = ctx.createLinearGradient(x - w, 0, x + w, 0);
-  g.addColorStop(0, tt.hi);
-  g.addColorStop(0.3, look.trunk[0]);
-  g.addColorStop(0.75, look.trunk[1]);
-  g.addColorStop(1, tt.deep);
+  // (a tree stands still: its bark's gradient is made once and kept with it)
+  const g = keptGradient(t, Math.round(narrow * 100), () => {
+    const bark = ctx.createLinearGradient(x - w, 0, x + w, 0);
+    bark.addColorStop(0, tt.hi);
+    bark.addColorStop(0.3, look.trunk[0]);
+    bark.addColorStop(0.75, look.trunk[1]);
+    bark.addColorStop(1, tt.deep);
+    return bark;
+  });
   ctx.beginPath();
   ctx.moveTo(x - w * 1.5, groundY + 4);
   ctx.bezierCurveTo(x - w * 0.55, groundY - 40, x - w * 0.48, groundY - 130, x - w * 0.46 + lean * 0.3, groundY - (groundY - topY) * 0.5);
@@ -910,10 +915,12 @@ function drawGameTree(ctx: CanvasRenderingContext2D, t: TreeStructure, look: Loo
       ctx.moveTo(t.x, t.groundY);
       ctx.quadraticCurveTo(t.x + lean * 0.1, (t.groundY + t.topY) / 2, t.x + lean, t.topY);
       ctx.stroke();
-      const g = ctx.createLinearGradient(t.x - w, 0, t.x + w, 0);
-      g.addColorStop(0, lighten(look.trunk[0], 0.25));
-      g.addColorStop(1, look.trunk[1]);
-      ctx.strokeStyle = g;
+      ctx.strokeStyle = keptGradient(t, 0, () => {
+        const bark = ctx.createLinearGradient(t.x - w, 0, t.x + w, 0);
+        bark.addColorStop(0, lighten(look.trunk[0], 0.25));
+        bark.addColorStop(1, look.trunk[1]);
+        return bark;
+      });
       ctx.lineWidth = w;
       ctx.stroke();
       ctx.strokeStyle = rgba(look.trunk[1], 0.6);
@@ -1164,20 +1171,30 @@ function drawGameVine(ctx: CanvasRenderingContext2D, v: Vine, look: Look, time: 
   ctx.lineJoin = 'round';
 
   // two intertwined strands: back pieces first, then front pieces, so the crossings read
+  // (a run of pieces of one opaque colour is one path and one stroke, in the order they lie: the same paint, artKit.ts opaqueMerge)
   const strands = (cA: string, cB: string, hi: string, amp: number, width: number, period: number) => {
-    const piece = (strand: 0 | 1, i: number, col: string, ow: number, w: number) => {
+    const merge = opaqueMerge(ctx, cA, cB) && opaqueMerge(ctx, hi, ol);
+    let run = '';
+    const endRun = () => {
+      if (run) ctx.stroke();
+      run = '';
+    };
+    const piece = (strand: 0 | 1, i: number, col: string, ow: number) => {
       const a = P[i];
       const b = P[i + 1];
       const phA = (i / N) * len / period * Math.PI * 2;
       const phB = ((i + 1) / N) * len / period * Math.PI * 2;
       const sg = strand ? -1 : 1;
-      ctx.strokeStyle = col;
-      ctx.lineWidth = ow;
-      ctx.beginPath();
+      if (run !== col) {
+        endRun();
+        ctx.strokeStyle = col;
+        ctx.lineWidth = ow;
+        ctx.beginPath();
+        run = col;
+      }
       ctx.moveTo(a.x + a.nx * Math.sin(phA) * amp * sg, a.y + a.ny * Math.sin(phA) * amp * sg);
       ctx.lineTo(b.x + b.nx * Math.sin(phB) * amp * sg, b.y + b.ny * Math.sin(phB) * amp * sg);
-      ctx.stroke();
-      void w;
+      if (!merge) endRun();
     };
     const front = (i: number) => {
       const ph = ((i + 0.5) / N) * len / period * Math.PI * 2;
@@ -1187,18 +1204,21 @@ function drawGameVine(ctx: CanvasRenderingContext2D, v: Vine, look: Look, time: 
       for (let i = 0; i < N; i++) {
         const f = front(i);
         const st = (pass === 0 ? 1 - f : f) as 0 | 1;
-        piece(st, i, ol, width + 4, width);
+        piece(st, i, ol, width + 4);
       }
+      endRun();
       for (let i = 0; i < N; i++) {
         const f = front(i);
         const st = (pass === 0 ? 1 - f : f) as 0 | 1;
-        piece(st, i, st ? cB : cA, width, width);
+        piece(st, i, st ? cB : cA, width);
       }
+      endRun();
       if (pass === 1) {
         for (let i = 0; i < N; i++) {
           const f = front(i);
-          piece(f as 0 | 1, i, hi, Math.max(1.4, width * 0.28), width);
+          piece(f as 0 | 1, i, hi, Math.max(1.4, width * 0.28));
         }
+        endRun();
       }
     }
   };
@@ -1368,7 +1388,7 @@ export function renderWorldObjects(
   // (two passes, bouncy then the rest, each in stage order: the same order a stable sort gave, without a sorted copy every frame)
   for (let pass = 0; pass < 2; pass++) for (const p of platforms) {
     if ((p.type === 'bouncy') !== (pass === 0)) continue;
-    if (p.x + p.width < left || p.x > right || p.broken) continue;
+    if (p.x + p.width < left || p.x > right || p.broken || p.planks || p.hung === 'board') continue;
     const r = rng(Math.abs(p.id) * 97 + 13);
     ctx.save();
     // (what terrain draws this platform as: terrainLook, the one decision footingOf reads too, so the support check matches the screen)
@@ -1398,7 +1418,7 @@ export function renderWorldObjects(
     } else if (tl === 'painted-bank') {
       // the painted ground covers this bank (protoArt.ts drawBankArt, its face undercut where it drops away): only what grows on top
       // (and nothing on a pit's wall, which stands under a bank)
-      if (p.height >= 50) topDecor(ctx, p, look, r, time);
+      if (p.height >= 50 && !p.bed) topDecor(ctx, p, look, r, time);
     } else if (tl === 'ground' || tl === 'step' || tl === 'pillar' || tl === 'earth') {
       const gp = curRig ? undefined : plan.ground.get(p);
       if (tl === 'ground' && gp) {
@@ -1484,11 +1504,12 @@ export function footingOf(p: Platform, f: FootingInput): Footing {
   const base = p.y + p.height;
   if (p.chase || p.crown) return { drawn: 'set piece', bodyBottom: base };
   if (p.art) return { drawn: `own art (${p.art})`, bodyBottom: base };
+  if (isCourt(p)) return { drawn: 'own art (court stone)', bodyBottom: base }; // [ENG-W6MUD]
   if (f.painted.has(p.id)) {
     if (p.push) return { drawn: 'painted push', bodyBottom: base };
     if (p.hollow) return { drawn: 'painted hollow log', bodyBottom: base };
     // (a painted rock is its boulder, drawn to 3 px under its collider: protoArt.ts drawProtoScene)
-    if ((p.height === 50 && p.style === 'moss_stone') || p.art === 'rock') return { drawn: 'painted rock', bodyBottom: base + 3 };
+    if ((p.height === 50 && p.style === 'moss_stone' && p.art !== 'kit') || p.art === 'rock') return { drawn: 'painted rock', bodyBottom: base + 3 };
     return { drawn: 'painted thin piece', bodyBottom: base };
   }
   if (f.rivers && (p.lily || p.type === 'drift')) return { drawn: 'river art', bodyBottom: base };

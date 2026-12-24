@@ -236,7 +236,7 @@ const W5_MID = chapter({ name: MID[5], w: 5, m: 'dusk', cue: 'tender', i: 0.3, b
 const W6 = chapter({ name: C6, w: 6, m: 'day', cue: 'dread', i: 0.3, base: { particles: 'sparkles' } }, [
   N('The roots of the Deep Mangrove stood up out of the water in a maze, and the sun only got in where they let it. The water between them lay flat and gray. Rivers are kind when the Heartbloom is open. This one wasn\'t.', 'P:idle@.3', { p: pan(1.05, 0.5, 0.3, 1.3, 0.5, 0.6, 8) }),
   P('Water that flat has something under it.', 'P:worried@.3 D@.62^.4 B6~@.86<'),
-  N('Out of the black water, a spear rose, slowly. It turned to look at them. Then it sank again.', 'P:worried@.3 D@.62^.4 B6~@.88<', { cue: 'dread', i: 0.4, sting: 'darkness' }),
+  N('Out of the gray, a spear rose, slowly. It turned to look at them. Then it sank again.', 'P:worried@.3 D@.62^.4 B6~@.88<', { cue: 'dread', i: 0.4, sting: 'darkness' }),
   D('Did the water just look at us?', '=', { cue: 'comedy', i: 0.35 }),
   P('Somebody\'s holding it.', 'P:worried@.3 D@.62^.4 B6~@.88<'),
   D('That\'s worse, that\'s so much worse, I\'m fine, I\'ve backed up about nine feet, I\'m going to stay over here and be fine from a distance!', 'P:worried@.3 D:flinch@.78^.36 B6~@.88<'),
@@ -284,13 +284,15 @@ const W7 = chapter({ name: C7, w: 7, m: 'dusk', cue: 'reveal', i: 0.3, base: { p
   N('An eleventh chair stood a little apart from the ring, plain, with no carving at all. Dry leaves lay on the seat. In the middle was a deep dent, worn by someone who\'d sat there often, and then stopped.',
     '=', { cue: 'dread', i: 0.35 }),
   P('Ten, and him.', 'P:talk@.3 FL@.385^.44*.8>', { cue: 'sorrow', i: 0.3 }),
-  N('From the shadows, something very large began to speak. It took four minutes to say good morning.', 'P:idle@.3 B7~@.84< FL@.385^.44*.8>', { cue: 'comedy', i: 0.4, sting: 'laugh' }),
+  N('From the shadows, something very large began to speak. It took four minutes to say good morning.', 'P:idle@.3 B7~@.8*1.25< FL@.385^.44*.8>', { cue: 'comedy', i: 0.4, sting: 'laugh' }),
 ]);
 
+const STONE = 'ST@.64', UP = { 1: { seq: [{ at: 0, frame: 'look_up' }] } };
 const W7_MID = chapter({ name: MID[7], w: 7, m: 'dusk', cue: 'sorrow', i: 0.3, base: { particles: 'sparkles' } }, [
-  P('Excuse me. Do you know the way up?', 'P:talk@.3 FL@.385^.44*.8>', { cue: 'comedy', i: 0.3 }),
-  N('The statue said nothing.', 'P:idle@.3 FL@.385^.44*.8>'),
-  P('Thanks for not interrupting.', 'P:happy@.3 FL@.385^.44*.8>', { sting: 'laugh' }),
+  // (he looks up at it, and it is the same stone in the same place till he goes on)
+  P('Excuse me. Do you know the way up?', `${STONE} P@.26 FL@.4^.44*.8>`, { cue: 'comedy', i: 0.3, x: UP }),
+  N('The statue said nothing.', `${STONE} P@.26 FL@.4^.44*.8>`, { x: UP }),
+  P('Thanks for not interrupting.', `${STONE} P:happy@.26 FL@.4^.44*.8>`, { sting: 'laugh' }),
   N('Further in, he stopped to listen to the quiet.', 'P:tired@.3 FL@.385^.44*.8>', { cue: 'sorrow', i: 0.3 }),
   P('Dot would say this place is older than the river, and she\'d have a number. She\'d have it written down.', 'P:talk@.3 FL@.385^.44*.8>', { cue: 'tender', i: 0.3 }),
   N('He left a gap after it, for the answer. Flicker didn\'t fill it.', 'P:tired@.3 FL@.385^.44*.8>'),
@@ -454,7 +456,7 @@ export const WORLD_STORIES: Record<number, WorldStory> = {
   3: { teaser: 'Glowworm threads light the way, and something is watching.', panels: W3 },
   4: { teaser: 'Mist, thundering falls, and wings above the clouds.', panels: [...W4_ACT, ...W4] },
   5: { teaser: 'Orchids bloom, and so do cobwebs.', panels: W5 },
-  6: { teaser: 'Black water, a spear, and a very strict lunch.', panels: W6 },
+  6: { teaser: 'The gray, a spear, and a very strict lunch.', panels: W6 },
   7: { teaser: 'Ten stone chairs in a ring, and an eleventh with a dent in it.', panels: W7 },
   8: { teaser: 'Fireflies, moonlight, and a monarch of the night.', panels: W8 },
   9: { teaser: 'Lava rivers, and a dragon who is bad at visitors.', panels: W9 },

@@ -1,0 +1,12 @@
+import '/tmp/claude-0/s/543242541839/scratchpad/u2/src/game/headlessDom.ts';
+const U='/tmp/claude-0/s/543242541839/scratchpad/u2/'; const { RealPlay } = await import(U+'src/game/realPlay.ts'); const { setDifficulty } = await import(U+'src/game/difficulty.ts'); const { MARKS_58, LEVEL_58 } = await import(U+'src/game/direct/level58.ts');
+// real flights: run at a lip, press at `d` px from it (past it too: the engine's coyote time), second press `t2` s after, leaf held; how far does he land, on a far floor `up` px over the lip, everything that comes and goes away
+setDifficulty(process.argv[2] as any); const M=(MARKS_58 as any)[process.argv[2]];
+const sim:any=new RealPlay('5-8',1); sim.safe=false; const e=sim.e; const w5=e.w5; if(w5.moon) w5.moon.step=()=>{}; if(w5.web) w5.web.step=()=>{};
+const moonIds=new Set((e.currentStage.proto.w5.moons).flatMap((m:any)=>m.steps.flatMap((q:any)=>[q.petal,q.bark]))); const padIds=new Set(e.currentStage.proto.w5.web.groups.flatMap((g:any)=>g.pads.map((q:any)=>q.plat)));
+const lipX=M.lip, lipY=e.platforms.find((q:any)=>Math.abs(q.x+q.width-lipX)<1&&q.height>60).y; 
+const far=e.platforms.find((q:any)=>Math.abs(q.x-(lipX+1800))<1); 
+function best(up:number){ let lo=300,hi=1300; const lands=(gap:number)=>{ far.x=lipX+gap; far.width=600; far.y=lipY-up; 
+  for(const d of [2,-6,-14,-22,-30]) for(const t2 of [0.2,0.3,0.4,0.5]) { for(const q of e.platforms) if(moonIds.has(q.id)||padIds.has(q.id)) q.broken=true; sim.stand(lipX-200,lipY); let t=-1,done=false; for(let i=0;i<150;i++){ const p=sim.p; const press1=t<0&&p.x>=lipX-d; if(press1)t=0; const press2=t>=0&&Math.abs(t-t2)<0.017; sim.frame({right:true,press:press1||press2,jump:t>=0&&!(t>t2-0.05&&t<t2-0.001)}); if(t>=0)t+=1/30; if(t>0.2&&sim.p.grounded){done=sim.p.x>=far.x-20&&Math.abs(sim.p.y-far.y)<6; break;} if(sim.p.y>lipY+500)break; } if(done) return true; } return false; };
+  while(hi-lo>4){const m=(lo+hi)/2; if(lands(m)) lo=m; else hi=m;} return Math.round(lo); }
+console.log(process.argv[2],(process.argv[3]??"-50,0,30,50,64,85,112,128").split(",").map(Number).map(u=>`up ${u}: ${best(u)}`).join('  '));

@@ -1,0 +1,145 @@
+== draw
+draw check: 5-9, 5-49, 5-58, 1-1 at q0, upright and sideways, 4 spots each
+
+✓ 1-1 port
+  note shrunkOver2_5x 2.00 at spot 0 (x 320) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.26/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/w1NewArt.ts:87 (blit) 0.26/frame  | ctx.drawImage(img!, f.x, f.y, f.w, f.h, 0, 0, w, h);
+✓ 5-9 port
+  note shrunkOver2_5x 11.88 at spot 3 (x 6715) (reported; fails over 32)
+      src/game/bossFx.ts:67 (drawFx) 3.00/frame  | if (src) ctx.drawImage(src, 0, 0, f.w, f.h, -w * ax, -h * ay, w, h);
+      src/game/w5Art.ts:65 (drawW5) 1.78/frame  | else ctx.drawImage(img!, f.x, f.y, f.w, f.h, -w / 2, -h, w, h);
+      src/game/sheetBake.ts:127 (drawSheet) 0.25/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+✓ 5-49 port
+✓ 5-58 port
+  note shrunkOver2_5x 3.00 at spot 1 (x 1540) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.76/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/w5Art.ts:65 (drawW5) 0.52/frame  | else ctx.drawImage(img!, f.x, f.y, f.w, f.h, -w / 2, -h, w, h);
+✓ 1-1 land
+  note shrunkOver2_5x 9.00 at spot 1 (x 11593) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 2.69/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/sheetBake.ts:126 (drawSheet) 2.19/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 2.00/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/sheetBake.ts:127 (drawSheet) 1.09/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+      src/game/w1NewArt.ts:87 (blit) 0.28/frame  | ctx.drawImage(img!, f.x, f.y, f.w, f.h, 0, 0, w, h);
+✓ 5-9 land
+  note shrunkOver2_5x 17.00 at spot 3 (x 6715) (reported; fails over 32)
+      src/game/w5Art.ts:65 (drawW5) 3.00/frame  | else ctx.drawImage(img!, f.x, f.y, f.w, f.h, -w / 2, -h, w, h);
+      src/game/bossFx.ts:67 (drawFx) 3.00/frame  | if (src) ctx.drawImage(src, 0, 0, f.w, f.h, -w * ax, -h * ay, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.00/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/w5Art.ts:65 (drawW5) 0.50/frame  | else ctx.drawImage(img!, f.x, f.y, f.w, f.h, -w / 2, -h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.25/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+✗ 5-49 land
+  ✗ shrunkOver2_5x 48.50 at spot 2 (x 2536) > limit 32
+      src/game/bossFx.ts:67 (drawFx) 11.03/frame  | if (src) ctx.drawImage(src, 0, 0, f.w, f.h, -w * ax, -h * ay, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.52/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.24/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/w5RudeLook.ts:158 (teaSplash) 0.24/frame  | if (pic) c.drawImage(pic, 0, 0, pic.width, pic.height * 0.8, -19, -16 - 2 * Math.abs(Math.
+✓ 5-58 land
+  note shrunkOver2_5x 12.88 at spot 2 (x 2020) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 2.50/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.72/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/w5Art.ts:65 (drawW5) 0.50/frame  | else ctx.drawImage(img!, f.x, f.y, f.w, f.h, -w / 2, -h, w, h);
+      src/game/w5MoonLook.ts:244 (put) 0.25/frame  | if (k > 0) ctx.drawImage(cv, 0, 0, cv.width, cv.height * k, x - a.ax * kx, top, a.w * kx, 
+
+played 8 of 8 asked (scenario x orientation)
+
+FAIL: 1 breach(es) (300 s; raw results in /tmp/drawcheck-hyUioX)
+EXIT 1
+== draw2
+draw check: 5-49, 5-9, 5-76, 1-10, 4-9 at q0, upright and sideways, 4 spots each
+
+✓ 5-49 port
+✓ 5-9 port
+  note shrunkOver2_5x 6.00 at spot 3 (x 6715) (reported; fails over 32)
+      src/game/w5Art.ts:65 (drawW5) 1.72/frame  | else ctx.drawImage(img!, f.x, f.y, f.w, f.h, -w / 2, -h, w, h);
+      src/game/sheetBake.ts:127 (drawSheet) 0.25/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+✓ 5-76 port
+  note shrunkOver2_5x 0.38 at spot 2 (x 1210) (reported; fails over 32)
+      src/game/w5DareLook.ts:267 (stamp) 0.09/frame  | ctx.drawImage(im, -w / 2, o.mid ? -h / 2 : -h, w, h);
+✗ 1-10 port
+  ✗ drawImageCalls 561.00 at spot 1 (x 844) > limit 400
+      src/game/ropeArt.ts:113 (layRope) 460.50/frame  | ctx.drawImage(im, t.x + at / k, t.y, part / k, t.h, done, -t.mid * k, part + over, t.h * k
+      src/game/venomRig.ts:113 (neck) 44.41/frame  | ctx.drawImage(im, at / k, 0, part / k, im.naturalHeight, done, -th / 2, part + 2, th);
+      src/game/lairVenomObjects.ts:38 (halo) 33.00/frame  | ctx.drawImage(glowPic(LIME), x - r, y - r, r * 2, r * 2);
+      src/game/sheetBake.ts:127 (drawSheet) 6.00/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+      src/game/venomRig.ts:43 (piece) 2.00/frame  | ctx.drawImage(atlas!, f.x, f.y, f.w, f.h, x - f.ax * K, y - f.ay * K * sy, f.w * K, f.h * 
+  note shrunkOver2_5x 28.88 at spot 3 (x 1165) (reported; fails over 32)
+      src/game/ropeArt.ts:113 (layRope) 19.50/frame  | ctx.drawImage(im, t.x + at / k, t.y, part / k, t.h, done, -t.mid * k, part + over, t.h * k
+      src/game/lairVenomObjects.ts:38 (halo) 5.03/frame  | ctx.drawImage(glowPic(LIME), x - r, y - r, r * 2, r * 2);
+      src/game/venomRig.ts:43 (piece) 2.00/frame  | ctx.drawImage(atlas!, f.x, f.y, f.w, f.h, x - f.ax * K, y - f.ay * K * sy, f.w * K, f.h * 
+      src/game/stageArt.ts:97 (blitAt) 1.00/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+      src/game/sheetBake.ts:127 (drawSheet) 0.22/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+✓ 4-9 port
+✓ 5-49 land
+  note shrunkOver2_5x 4.00 at spot 3 (x 3860) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.50/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✓ 5-9 land
+  note shrunkOver2_5x 11.75 at spot 3 (x 6715) (reported; fails over 32)
+      src/game/w5Art.ts:65 (drawW5) 3.00/frame  | else ctx.drawImage(img!, f.x, f.y, f.w, f.h, -w / 2, -h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.00/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/w5Art.ts:65 (drawW5) 0.50/frame  | else ctx.drawImage(img!, f.x, f.y, f.w, f.h, -w / 2, -h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.25/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/w5MoonLook.ts:244 (put) 0.25/frame  | if (k > 0) ctx.drawImage(cv, 0, 0, cv.width, cv.height * k, x - a.ax * kx, top, a.w * kx, 
+✓ 5-76 land
+  note shrunkOver2_5x 4.00 at spot 0 (x 500) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.50/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.00/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/w5DareLook.ts:397 (drawSteamPot) 0.56/frame  | if (curl) ctx.drawImage(curl, -CURL.w / 2, 0, CURL.w, tall);
+      src/game/w5DareLook.ts:267 (stamp) 0.28/frame  | ctx.drawImage(im, -w / 2, o.mid ? -h / 2 : -h, w, h);
+✗ 1-10 land
+  ✗ drawImageCalls 401.25 at spot 0 (x 1300) > limit 400
+      src/game/ropeArt.ts:113 (layRope) 275.34/frame  | ctx.drawImage(im, t.x + at / k, t.y, part / k, t.h, done, -t.mid * k, part + over, t.h * k
+      src/game/lairVenomObjects.ts:38 (halo) 57.00/frame  | ctx.drawImage(glowPic(LIME), x - r, y - r, r * 2, r * 2);
+      src/game/venomRig.ts:113 (neck) 44.00/frame  | ctx.drawImage(im, at / k, 0, part / k, im.naturalHeight, done, -th / 2, part + 2, th);
+      src/game/sheetBake.ts:126 (drawSheet) 8.00/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+      src/game/life.ts:808 (renderSwayLeaves) 3.00/frame  | ctx.drawImage(sprite, -180 * k, 0, 360 * k, 360 * k);
+  note shrunkOver2_5x 11.13 at spot 3 (x 1165) (reported; fails over 32)
+      src/game/lairVenomObjects.ts:38 (halo) 4.28/frame  | ctx.drawImage(glowPic(LIME), x - r, y - r, r * 2, r * 2);
+      src/game/ropeArt.ts:113 (layRope) 2.00/frame  | ctx.drawImage(im, t.x + at / k, t.y, part / k, t.h, done, -t.mid * k, part + over, t.h * k
+      src/game/sheetBake.ts:126 (drawSheet) 1.38/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+      src/game/stageArt.ts:97 (blitAt) 1.00/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+      src/game/sheetBake.ts:127 (drawSheet) 0.63/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+✓ 4-9 land
+  note shrunkOver2_5x 0.13 at spot 3 (x 35890) (reported; fails over 32)
+      src/game/spire/spireCtx.ts:145 (drawImage) 0.03/frame  | (this.ctx.drawImage as (i: CanvasImageSource, ...r: number[]) => void)(img, ...a);
+
+played 10 of 10 asked (scenario x orientation)
+
+FAIL: 2 breach(es) (403 s; raw results in /tmp/drawcheck-3hAPTH)
+EXIT 1
+== draw3
+draw check: 1-10 at q0, upright and sideways, 4 spots each
+
+✗ 1-10 port
+  ✗ drawImageCalls 565.75 at spot 3 (x 1165) > limit 400
+      src/game/ropeArt.ts:113 (layRope) 460.50/frame  | ctx.drawImage(im, t.x + at / k, t.y, part / k, t.h, done, -t.mid * k, part + over, t.h * k
+      src/game/venomRig.ts:113 (neck) 45.16/frame  | ctx.drawImage(im, at / k, 0, part / k, im.naturalHeight, done, -th / 2, part + 2, th);
+      src/game/lairVenomObjects.ts:38 (halo) 33.00/frame  | ctx.drawImage(glowPic(LIME), x - r, y - r, r * 2, r * 2);
+      src/game/sheetBake.ts:127 (drawSheet) 6.00/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+      src/game/venomRig.ts:43 (piece) 2.00/frame  | ctx.drawImage(atlas!, f.x, f.y, f.w, f.h, x - f.ax * K, y - f.ay * K * sy, f.w * K, f.h * 
+  note shrunkOver2_5x 27.63 at spot 3 (x 1165) (reported; fails over 32)
+      src/game/ropeArt.ts:113 (layRope) 18.00/frame  | ctx.drawImage(im, t.x + at / k, t.y, part / k, t.h, done, -t.mid * k, part + over, t.h * k
+      src/game/lairVenomObjects.ts:38 (halo) 5.09/frame  | ctx.drawImage(glowPic(LIME), x - r, y - r, r * 2, r * 2);
+      src/game/venomRig.ts:43 (piece) 2.00/frame  | ctx.drawImage(atlas!, f.x, f.y, f.w, f.h, x - f.ax * K, y - f.ay * K * sy, f.w * K, f.h * 
+      src/game/stageArt.ts:97 (blitAt) 1.00/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+      src/game/sheetBake.ts:127 (drawSheet) 0.41/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+✗ 1-10 land
+  ✗ drawImageCalls 418.50 at spot 3 (x 1165) > limit 400
+      src/game/ropeArt.ts:113 (layRope) 275.25/frame  | ctx.drawImage(im, t.x + at / k, t.y, part / k, t.h, done, -t.mid * k, part + over, t.h * k
+      src/game/lairVenomObjects.ts:38 (halo) 57.00/frame  | ctx.drawImage(glowPic(LIME), x - r, y - r, r * 2, r * 2);
+      src/game/venomRig.ts:113 (neck) 46.56/frame  | ctx.drawImage(im, at / k, 0, part / k, im.naturalHeight, done, -th / 2, part + 2, th);
+      src/game/sheetBake.ts:126 (drawSheet) 8.00/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+      src/game/life.ts:808 (renderSwayLeaves) 3.00/frame  | ctx.drawImage(sprite, -180 * k, 0, 360 * k, 360 * k);
+  note shrunkOver2_5x 15.00 at spot 3 (x 1165) (reported; fails over 32)
+      src/game/lairVenomObjects.ts:38 (halo) 3.94/frame  | ctx.drawImage(glowPic(LIME), x - r, y - r, r * 2, r * 2);
+      src/game/ropeArt.ts:113 (layRope) 2.00/frame  | ctx.drawImage(im, t.x + at / k, t.y, part / k, t.h, done, -t.mid * k, part + over, t.h * k
+      src/game/sheetBake.ts:126 (drawSheet) 1.75/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+      src/game/sheetBake.ts:127 (drawSheet) 1.25/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+      src/game/stageArt.ts:97 (blitAt) 1.00/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+
+played 2 of 2 asked (scenario x orientation)
+
+FAIL: 2 breach(es) (97 s; raw results in /tmp/drawcheck-iBLr2Y)
+EXIT 1
