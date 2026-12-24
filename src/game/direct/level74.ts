@@ -26,6 +26,8 @@ export const HOUSE_74 = {
    *  nothing of mine within 590 px of its middle between floor and edge) */
   deep: 1420, edge: 1040, gap: 60, side: 600, home: 330,
 } as const;
+/** so far from a floor's middle hangs the vine under its open end (px): the first one clear of the loose stones that stop that end till a head pushes them out (ENG-W6A, 12-24: it hung in them) */
+export const vineAt = (k: number): number => HOUSE_74.vine + (k ? 0 : HEAD.plug.wide - 8);
 /** ONE FLOOR of the ride: its open side, a bar over the way there (px along it), its speed from here on. Or A LANDING, both ends shut: its two beds (the round head's, the three-cornered one's)
  *  and the hole between, `rest`, px from where they come down, `d` the side the floor above opens to; `eyes`: the face, both at the same time */
 export interface Storey74 { way?: 1 | -1; bar?: number; roll?: number; /** its closed end stands so near (px; unset HEAD.shut) */ shut?: number; land?: { round: number; cornered: number; rest: number; eyes?: true } }
@@ -85,7 +87,7 @@ export function level74Layout(s: Setting, ride0 = false): DirectLayout {
     // (the first floor's walls go up past the ledge he comes from; where the next floor turns, its closed wall is this storey's outer one as well, in one piece: ENG-W6BASKET's rule, as at a landing)
     const next = STOREYS_74[k + 1], over = k ? room : room + 400, turned = k > 0 && STOREYS_74[k - 1].way === -w;
     wall(x - w * closed, -w, y, turned ? room + FLOORS + (k === 1 ? 400 : 0) : over); if (!next.land && next.way === w) wall(x + w * H.outer, w, y, over);
-    vines.push({ x: x + w * H.vine, top: y - H.over, bottom: y + FLOORS - 8, from: k, ...(STOREYS_74[k + 1].land ? { straight: true as const } : {}) });
+    vines.push({ x: x + w * vineAt(k), top: y - H.over, bottom: y + FLOORS - 8, from: k, ...(STOREYS_74[k + 1].land ? { straight: true as const } : {}) });
     x += w * STEP;
   });
   // THE BOTTOM: under the last landing's hole, high and empty for the two bodies; the broken edge over it runs right to the door, right of all the ride (the engine ends the run for whoever

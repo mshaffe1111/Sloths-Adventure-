@@ -9,6 +9,7 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 import { validateStage } from './levelCheck.ts';
 import { generateStage } from './stageGenerator.ts';
 import { generateAllLevels } from './worldsData.ts';
+import { CLIMB_CLEAR } from './vineTop.ts';
 import { leanFilter } from './lean.ts';
 import { buildCourse, checkSlide, cutCourse, cutFaults, KINDS } from './w7Slide.ts';
 import { CUTS_74, LEVEL_74, MARKS_74, SAYS_74, SECOND_74, STOREYS_74, level74Layout } from './direct/level74.ts';
@@ -166,6 +167,8 @@ test('IN ITS PLACE THE LEVEL CHECK NAMES NOTHING, both settings: every wall is o
   try {
     DIRECT_LEVELS['7-4'] = { id: '7-4', layouts: [{ normal: level74Layout('normal'), easy: level74Layout('easy') }] };
     for (const s of BOTH) assert.deepEqual(validateStage(generateStage(cfg, s)).errors, [], s);
+    // (and no vine tops out in stone, the first floor's loose stones as well: handMade.test.ts asks it of every level in the list)
+    for (const s of BOTH) { const st = generateStage(cfg, s); for (const v of st.vines) assert.ok(!st.platforms.some((q) => q.type === 'solid' && !q.broken && v.x >= q.x - CLIMB_CLEAR / 2 && v.x <= q.x + q.width + CLIMB_CLEAR / 2 && v.topY >= q.y - 2 && v.topY < q.y + q.height), `${s}: the vine at ${v.x}`); }
   } finally { if (had) DIRECT_LEVELS['7-4'] = had; else delete DIRECT_LEVELS['7-4']; }
 });
 
