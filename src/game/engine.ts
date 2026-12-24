@@ -71,6 +71,7 @@ import { setHeroCoat, setJarHero } from './heroSprite.ts';
 import { generateStage, GeneratedStage } from './stageGenerator.ts';
 import { coachTaught, coachWanted, firstJumpSpot, TouchCoach, type CoachStep } from './touchCoach.ts';
 import { controlStyle } from './controlPrefs.ts';
+import { padClear } from './padControl.ts';
 import { ropesToTeach, lessonPickedAt, cardSafe, DONE_LESSONS, GOAL_LESSONS, HARMLESS_LESSONS, lessonDone, lessonInputMode, lessonsOn, lessonsSeen, lessonStale, markLessonSeen, pickLesson, setLessonLookTip, type LessonId } from './lessons.ts';
 import { rockAt } from './rockfall.ts';
 import { gameSpeed, startingLives } from './assist.ts';
@@ -5384,7 +5385,7 @@ export class GameEngine {
     const def = this.bossDef;
     const want = bossViewWidth({
       w, h, levelH, px: p.x, bx: b.x, bw: b.width, bh: b.height, air: b.ai?.air ?? 0, arenaW: arena.right - arena.left,
-      frameArena: def?.frameArena, frameAir: def?.frameAir, floorAt: def?.floorAt, worldViewH: WORLD_VIEW_H, portraitViewW: PORTRAIT_VIEW_W,
+      frameArena: def?.frameArena, frameAir: def?.frameAir, floorAt: this.overPad === null ? def?.floorAt : Math.min(def?.floorAt ?? 0.7, this.overPad), worldViewH: WORLD_VIEW_H, portraitViewW: PORTRAIT_VIEW_W,
       minW: def?.frameRefuges ? def.frameRefuges[1] - def.frameRefuges[0] + 30 : undefined,
     });
     // the killing blow pushes the camera in
@@ -8511,6 +8512,16 @@ export class GameEngine {
     return this.chaseSpanV;
   }
 
+  /** THE DRAWN BUTTONS AND A FIGHT, upright: how low the view may hang so that the arena's floor stands clear over them (the highest, Kick, covered whoever stood there: 1-10 to 6-10, READ-1 on 7-10).
+   *  The share of the screen the floor stands at; null: no such buttons, sideways, or no fight here */
+  private get overPad(): number | null {
+    const a = this.currentStage.arena, x = this.player.x;
+    return a && this.viewCssH > this.viewCssW && controlStyle() === 'pad' && x > a.left - 80 && x < a.right + 80 ? padClear(this.viewCssH) : null;
+  }
+
+  /** the view hangs past the level's foot for `overPad`, or is on its way back */
+  private camUnderFoot = false;
+
   private updateCamera(dt: number) {
     const p = this.player;
     // the swing camera first (it sets the view's size for this frame), then a piece's framed view
@@ -8715,6 +8726,9 @@ export class GameEngine {
       if (k > 0) this.camera.targetX += (bs.x - TEA_STAND * 0.6 - vw / 2 - this.camera.targetX) * k;
     }
 
+    const pad = this.overPad, clear = pad === null ? -Infinity : this.currentStage.arena!.floor - vh * pad;
+    this.camera.targetY = Math.max(this.camera.targetY, clear);
+
     // 6-8: the rising tide is the star: the view drops so its line sits near the bottom of the screen while he climbs (as far as his
     // head under the HUD allows, just below)
     // (not up the last root: there the view is the reveal's)
@@ -8850,7 +8864,11 @@ export class GameEngine {
     if (this.camFrame?.foot && upright) this.camOverTop = true;
     else if (y0 >= topY0) this.camOverTop = false;
     const least = this.camOverTop ? (this.camFrame?.foot ? -Infinity : Math.min(topY0, y0)) : topY0;
-    this.camera.y = Math.max(least, Math.min(maxY, this.camera.y));
+    // (over the drawn buttons a fight's view may hang past the level's foot: the ground runs on under it. There and back never a snap)
+    if (pad !== null) this.camUnderFoot = true;
+    const foot = this.camUnderFoot ? Math.max(maxY, Math.min(clear, Math.max(maxY, y0) + CAM_RISE_STEP), y0 - CAM_RISE_STEP) : maxY;
+    if (pad === null && foot === maxY) this.camUnderFoot = false;
+    this.camera.y = Math.max(least, Math.min(foot, this.camera.y), ...(pad === null && this.camUnderFoot ? [y0 - CAM_RISE_STEP] : []));
     markCam(this.camRepick, this.camera.x, this.camera.y);
   }
 
