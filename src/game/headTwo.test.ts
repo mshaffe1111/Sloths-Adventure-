@@ -34,7 +34,7 @@ test('A BUMP: both wait a breath, nobody falls off by it, and both go to the ope
       q.wait(() => q.a.k === 3 && !q.a.air, 9); assert.ok(q.r.p.hp === 5 && q.k.on === 'on');
     }
     // (one behind the other the same way is no bump)
-    const z = laid('ride', [2, 0], [2, 135]); z.go(1.6); assert.equal(z.did('meet'), 0);
+    const z = laid('ride', [2, 0], [2, 135]); z.b.vx = 0; let near = 999; for (let i = 0; i < 40; i++) { z.frame(); near = Math.min(near, Math.abs(z.a.x - z.b.x)); } assert.ok(near >= TWO.gap - 1 && near < TWO.gap + 2, `close behind it: ${near.toFixed(0)}`); assert.equal(z.did('meet'), 0);
   });
 });
 
@@ -75,6 +75,8 @@ test('THE FACE: a bed opens its eye a breath later; both open together, and the 
       let t = 0, eye = NaN; while (t < d) { q.frame(); t += 1 / 30; if (Number.isNaN(eye) && l.eyes[0] > 0) eye = t; } if (!l.misses) Object.assign(q.b, { x: L.beds[1], asleep: false, bed: true }); while (!l.open && !l.misses && t < 14) { q.frame(); t += 1 / 30; if (Number.isNaN(eye) && l.eyes[0] > 0) eye = t; } return { q, l, L, eye }; };
     const ok = apart(stay - 0.2); assert.ok(ok.l.open && Math.abs(ok.eye - breath) < 0.12, `${s}: its eye after ${ok.eye.toFixed(2)} s`);
     const no = apart(stay + 0.25); assert.ok(no.l.misses === 1 && !no.l.open); assert.ok(no.q.wait(() => no.q.a.asleep && no.q.b.asleep, 3)); assert.deepEqual([no.q.a.x, no.q.b.x], [place(no.L, 0), place(no.L, 1)]); assert.equal(no.q.k.pair.stays(no.l), stay + TWO.eye.more); assert.equal(no.q.r.p.hp, 5, 'no heart');
+    // (the other is not here at all: the eye shuts again by itself, and is shut when the other lies in at last)
+    const q = laid('hard', [1, -HEAD.shut], [K, 0], { one: true }), l = q.k.pair.landings[0], L = q.k.row.path[K].land!; Object.assign(q.b, { x: L.beds[1], bed: true }); assert.ok(q.wait(() => l.eyes[1] > 0.9, 4)); q.go(stay + 0.4); assert.ok(l.eyes[1] === 0 && !l.misses && q.b.bed); Object.assign(q.a, FREE, { k: K, x: L.beds[0], y: q.b.y, bed: true }); q.wait(() => l.open || l.misses > 0, 9); assert.ok(l.misses === 1 && !l.open);
   });
 });
 
