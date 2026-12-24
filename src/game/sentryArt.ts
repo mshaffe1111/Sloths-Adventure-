@@ -51,7 +51,15 @@ function make(): Made | null {
   g.beginPath(); g.ellipse(x0 + 40, HEAD.y + 10, 20, 6, -0.25, 0, 7); g.fillStyle = 'rgba(235, 238, 226, 0.75)'; g.fill();
   return (made = { asleep, moss, bald });
 }
-export function warmSentries(): void { if (make()) for (const n of SHOWN) pose(n); }
+export function warmSentries(): void { zed(); if (make()) for (const n of SHOWN) pose(n); }
+
+/** a z, made once: dark, a light rim round it, so that it is seen on the wall, on an arch and before a moss */
+let z1: HTMLCanvasElement | null = null;
+function zed(): HTMLCanvasElement | null {
+  if (z1 && !canvasLost(z1, 'sentry')) return z1; if (typeof document === 'undefined') return null; const c = cv(64, 64), g = c.getContext('2d'); if (!g) return null;
+  g.lineJoin = g.lineCap = 'round'; for (const [w, q] of [[21, '#fffbe8'], [9.5, '#26262b']] as const) { g.lineWidth = w; g.strokeStyle = q; g.beginPath(); g.moveTo(17, 17); g.lineTo(47, 17); g.lineTo(17, 47); g.lineTo(47, 47); g.stroke(); }
+  return (z1 = c);
+}
 
 /** a small white flower, its middle at (x, y) */
 function flower(g: G, x: number, y: number) { g.strokeStyle = '#4c6b2f'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(x, y + 6); g.lineTo(x, y); g.stroke(); g.fillStyle = '#fffdf2'; for (let i = 0; i < 5; i++) { const a = i * 1.257 - 1.57; g.beginPath(); g.arc(x + Math.cos(a) * 2.9, y - 1 + Math.sin(a) * 2.9, 2.3, 0, 7); g.fill(); } g.fillStyle = '#f0b93a'; g.beginPath(); g.arc(x, y - 1, 1.7, 0, 7); g.fill(); }
@@ -90,6 +98,8 @@ export function drawSentryMan(g: G, m: Man, t: number): void {
   if (m.ears > 0) { g.fillStyle = '#d6c79f'; for (let i = 0; i < 10; i++) { const u = (t * 2.6 + i * 0.1) % 1, d = i % 2 ? 1 : -1; g.globalAlpha = 1 - u; g.fillRect(m.x + d * (18 + 26 * u) - 2, m.y - 58 - 16 * u + 46 * u * u, 4, 4); } g.globalAlpha = 1; }
   // (he has shivered, and sleeps on: a z over his head. Never for a knock that did not reach him: it read as "try another", READ-2)
   if (stir > 0.05 && m.dust && m.snores) { g.globalAlpha = Math.min(1, stir * 1.6); g.lineWidth = 3; g.lineJoin = 'round'; g.strokeStyle = '#26262b'; for (const [zx, zy, k] of [[20, -86, 1], [31, -100, 0.7]] as const) { const x = m.x + m.face * -zx - 5, y = m.y + zy - 8 * (1 - m.stir / 0.7); g.beginPath(); g.moveTo(x, y); g.lineTo(x + 11 * k, y); g.lineTo(x, y + 11 * k); g.lineTo(x + 11 * k, y + 11 * k); g.stroke(); } g.globalAlpha = 1; }
+  // (ENG-W6LEAF: his feet are blown clean, and Pokey is near: he snores, one z after the other out of his moss, each man in his own time)
+  if (m.naps && m.naps > 0.02 && !(stir > 0.05 && m.snores)) for (const k of [0, 0.5]) { const u = (((t / 2.6 + m.row.x * 0.00137 + k) % 1) + 1) % 1, s = 15 + 11 * u, z = zed(); if (!z) break; g.globalAlpha = m.naps * Math.min(1, u * 6, (1 - u) * 3); g.drawImage(z, m.x - m.face * (12 + 20 * u) + 3 * Math.sin(u * 9) - s / 2, m.y - 84 - 46 * u - s / 2, s, s); g.globalAlpha = 1; }
   if (m.dust) { g.save(); g.translate(m.x, m.y); if (!m.row.swept || m.given) dust(g, m.row.swept ? 1 : m.dust); if (m.phase === 'shivers') { g.fillStyle = '#d9cfb8'; for (let i = 0; i < 9; i++) { const u = (m.t * 1.7 + i * 0.13) % 1; g.globalAlpha = 1 - u; g.fillRect(-20 + ((i * 17) % 41), -70 + 68 * u, 3, 3); } } g.restore(); }
 }
 /** a friend out of the picture: a round window at the edge of the screen, its point toward him (screen px) */
