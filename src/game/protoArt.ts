@@ -22,7 +22,7 @@ import { drawCutArt } from './w1CutArt.ts';
 import { drawCrumbleTile } from './crumbleArt.ts';
 import { SHOWS_BREAK, breaks, drawCrumbs, dryBough } from './dryBough.ts';
 import { shakeOffset as breakShake } from './spanArt.ts';
-import { drawW7SwingLiana, drawW7TempleWall, drawW7WallVines, HIGH_LEDGE, highLedge } from './w7TempleArt.ts';
+import { drawW7SwingLiana, drawW7TempleWall, drawW7WallVines, HIGH_LEDGE, highLedge, meetsHigher } from './w7TempleArt.ts';
 import { drawW7Face } from './w7FaceArt.ts';
 import { drawW810Face } from './w810FaceArt.ts';
 import { shakeOffset } from './spanArt.ts';
@@ -1540,7 +1540,7 @@ export function soilHangs(p: Platform, open: BankOpen, banks: readonly Platform[
  */
 export function drawBankArt(
   ctx: CanvasRenderingContext2D, p: Platform, open: BankOpen, moss: boolean, viewBottom = 0, view?: { x0: number; x1: number; y0?: number },
-  high?: { foot: number; runTop: number; left: boolean; right: boolean },
+  high?: { foot: number; runTop: number; left: boolean; right: boolean; underLeft?: boolean; underRight?: boolean },
 ): boolean {
   if (!protoArtReady()) return false;
   if (moss) {
@@ -2355,7 +2355,7 @@ function drawGround(ctx: CanvasRenderingContext2D, platforms: Platform[], banks:
       const q = banks.find((o) => o !== p && (side === 'l' ? Math.abs(o.x + o.width - p.x) < 2 : Math.abs(p.x + p.width - o.x) < 2));
       return !q || q.y - p.y >= HIGH_LEDGE;
     };
-    const wall = high && { ...high, left: drop('l'), right: drop('r') };
+    const wall = high && { ...high, left: drop('l'), right: drop('r'), ...meetsHigher(p, banks) };
     drawBankArt(ctx, p, how.open, false, view.y1 ?? 0, view, wall || undefined);
     if (over.length) {
       ctx.restore();
