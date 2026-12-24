@@ -250,9 +250,10 @@ export const WAYSIDE: Record<number, WorldWay> = {
       // (9: none. 6-9 is hand-made, direct/level69.ts, and says it itself as he comes under the dark lid; the lead, 12-23)
     },
     hurt: [
-      hDot('The water\'s watching. Don\'t give it anything to talk about.', 1, 5),
-      hDot('Up, up, before the mangrove gets ideas.', 1, 4), // (not in 6-5: it stood in three levels of nine, READ-1)
+      hDot('The water\'s watching. Don\'t give it anything to talk about.', 1, 4),
+      hDot('Up, up, before the mangrove gets ideas.', 1, 4), // (neither of the two in 6-5: one was a third time in one world, READ-1 and the lead)
       hPetal('The petal warms against his wrist until he is on his feet again.', 6, 9),
+      hPokey('Something smells like lunch. I hope it isn\'t me.', 5, 5), // (6-5: the lead's words, 12-23)
     ],
   },
   // alone among the statues: the quiet has a shape
