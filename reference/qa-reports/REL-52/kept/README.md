@@ -7,3 +7,12 @@ REL-52 may push to this branch alone, and 0.10.20 is out, so two finished pieces
 | validate-on-d9f4d8650.patch | 0.10.21's head `d9f4d86501a1b1b388415d2a08f3b6daf543b54f` | the route takes only ways the game allows, two lines by name; validate.test.ts run by CI; the padding reader reads every kind of stage; the meter's table of the hand-made levels | READY: on 0.10.21's head 194 of 195 test files green (world1 the known red), lock 102 of 102; its report is ROUTE-42/REPORT.md inside it; for the release after 0.10.21 |
 
 To take one: `git checkout -b <branch> <cut on>` and `git am <patch>`.
+
+## The after-list: goes in later, each on its own, by the lead's word
+
+| What | From | When | Watch |
+|---|---|---|---|
+| the route change (patch above) | REL-52 | after 0.10.21 is live | validate.test 46 of 46 with it |
+| the packed test page (patch above) | REL-52 | after 0.10.21 is live, and Matt's own yes for the branch t-eng-linkpack | |
+| the bots' default press becomes the phone's touch | ENG-BOTS2, `reference/qa-reports/ENG-BOTS2/bots-w6/3-real-input-default.patch` on t-eng-bots2 (833ce06cc875b718212d2df226549c4138545ca3) | once World 6 is out, NOT with its join | four tests go red: softRow 6, hopJudged 35, riverRide 22 (2-1), padRide 24 (2-2). The lead wants each looked at first; nobody writes the old press into a test. Until then every new count is run with `--input touch` |
+| World 7's level list | REL-52 | with the levels' places in the registry | names and goal lines are the lead's words. 7-10 (DIRECT-65, toy 7-76): the start card says "7-76, The Open Door, reach the shrine" and must say 7-10 and its name; no shrine line, for there is none; no bar at the top on a level one screen wide (it lies over the giant's eyes; DIRECT-59's StagePiece.far() may be the way) |
