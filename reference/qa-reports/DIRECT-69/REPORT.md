@@ -20,20 +20,20 @@ The level is `src/game/direct/level69.ts`, its test `src/game/directLevel69.test
 | 9 everybody | the great leaf sticks; they come and pull, one after another; noon | all of them |
 | 10 the bell | a jackfruit whistles down and lands before him; the walk to somebody's table; past the door one leaf stays shut | |
 
-## Five faults found and cured
+## Six faults found and cured
 1. **Under two roots he swam past the next vine**, in beat 5 and in the crux: the crux's second question was never asked, and every bot count before 1:35 PM counted that. Both are banks down to the bed now.
 2. **Over the top of the tree's root** he walked past the V in the crux, on dry bark. The trunk now leaves only the last 140 px free, to climb out by.
 3. **A spear in a gap he climbs out of** cannot be read: the climb is longer than the quiet between two spears. ENG-BOTS2 found the first (x 11,052), my bots the second. None is left.
 4. **Three of the five lines went before they could be read** (their places were too short: he runs 285 px a second). Each has 2,000 px now; the test holds every line to its flight and reading time.
+5. **The old manatee hung in the air** over his root in beat 3 (READ-2, x 4,625). He lies in the water behind it now, 46 px deep as at the great leaf; a test holds it. `stills/the-old-manatee-in-the-water.jpg`. Drawing only: no floor, water or time moved.
+6. **Easy, a step of 6 px** at x 5,630 (and one of 2 at x 17,454) drew a pale square with a straight edge (READ-2). They are 12 and 18 px down now; a test allows none under 10. A faint seam is left in the ground painter at both (`stills/easy-small-steps-close.jpg`): ENG-STEPFOOT's.
 
 Four leaps of 160 across and 76 up (Easy: the low ones) stand on the road, ruled in by the lead. A miss at any of them, or at the letting go, puts him back at the ledge before it.
-
-5. **The old manatee hung in the air** over his root in beat 3 (READ-2, x 4,625). He lies in the water behind it now, 46 px deep as at the great leaf; a test holds it. `stills/the-old-manatee-in-the-water.jpg`. Drawing only: no floor, water or time moved.
 
 ## Checks, on c2e4d6599f1d56f4f658370214993e92818726de (ENG-W6A's 112f92b07 in it)
 | Check | Result |
 |---|---|
-| its own test | 17 of 17 |
+| its own test | 18 of 18 |
 | tsc | clean |
 | the game's own check and the petal rules, both settings | 0 errors, 97 and 95 petals, 18 flags, none over 2,300 apart |
 | lines, 8 whole plays | all five up for their whole reading time (logs/lines-read.txt) |
@@ -67,3 +67,4 @@ Table: `reference/qa-reports/ENG-BOTS2/whole-levels/6-9-018ea0485.txt` on t-eng-
 2. Frame time upright: OVER the 1.2 limit. ENG-LIGHT's walk against 4-3 (slow setting, 370421fb1 with its last cuts, 239885ee9 on t-eng-light), 5:57 PM: 1.28x (was 1.35), slow frames 1.33x (was 1.38). Its work goes on.
 3. `artUse.test.ts`: World 5's pictures (ENG-W6A's note): red on eight pictures of World 5, none of this level's.
 4. The pale gray plume on both great trunks (READ-2) is the moss cushion the claw root piece grows on a trunk's edge (`pieces/clawRootPiece.ts` GROWS 'moss', b4545f840): its builder's.
+5. The light's haze ends in a straight line across a bank, level with the water (READ-2: Easy x 3,085 and 27,321, Normal x 27,675): ENG-LIGHT's.

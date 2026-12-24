@@ -13,7 +13,7 @@ import { GRAY_ANKLE, GRAY_HOLD, GRAY_UNDER, graySwum, MUD, mudStart, mudStep, OP
 import { MOVED } from '../ringsUp.ts';
 import { drawFx } from '../bossFx.ts';
 import { skyHour } from '../skyHours.ts';
-import { dropTails, murkTop, MURK_ROWS, warmMurkEnds, type Face, type MurkFaces, FACE_ROWS, FACE_STEP, SAND_UP, bodyPast, bodyUnder, drawBankToes, drawClearBed, drawClearBody, drawClearEnds, drawSand, sandPast, drawClearFront, drawClearBehind, drawGray, drawCones, drawDeep, drawGrayBody, drawMud, drawMudEnds, drawMudLaps, warmMudLap, drawPatchTop, snapWater, letMirrorGo, warmRow, warmTails, stamp, warmOpenWater, WATER_FRAMES, type Bed, type LampOn, type Stand, UNDER_BED, drawUnderDeep, drawClearSteps } from '../openWaterArt.ts';
+import { dropTails, murkTop, MURK_ROWS, warmMurkEnds, type Face, type MurkFaces, FACE_ROWS, FACE_STEP, SAND_UP, bodyPast, bodyUnder, drawBankToes, drawClearBed, drawClearBody, drawClearEnds, drawSand, sandPast, drawClearFront, drawClearBehind, drawGray, drawCones, drawDeep, drawGrayBody, drawMud, drawMudBehind, drawMudLaps, warmMudLap, drawPatchTop, snapWater, letMirrorGo, warmRow, warmTails, stamp, warmOpenWater, WATER_FRAMES, type Bed, type LampOn, type Stand, UNDER_BED, drawUnderDeep, drawClearSteps } from '../openWaterArt.ts';
 import type { WaterCover } from '../protoArt.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import { bankOpen, bankSoil, groundBanks, groundCeilings, protoArtReady } from '../protoArt.ts';
@@ -146,7 +146,7 @@ export class OpenWaterPiece implements StagePiece {
   private bake() {
     if (this.swims.some(Boolean)) warmLight();
     warmOpenWater(this.rows.some((r) => r.kind === 'gray' || r.mud));
-    this.rows.forEach((r, i) => { if (r.mud) warmMudLap(r); if (this.swims[i]) warmRow(r, { l: !this.joins(r, r.x0), r: !this.joins(r, r.x1) }); });
+    this.rows.forEach((r, i) => { if (r.mud) warmMudLap(r, this.beds[i]); if (this.swims[i]) warmRow(r, { l: !this.joins(r, r.x0), r: !this.joins(r, r.x1) }); });
   }
   /** under the title card, its strips in: the gray's pictures made again with the trees in them, never in play (its first gray cost a slow phone a quarter of a second as he came to it; REL-51) */
   settle() {
@@ -602,7 +602,7 @@ export class OpenWaterPiece implements StagePiece {
       }
       const front = this.front(i), left = r.mud?.from === 'left';
       if (layer === 'under') {
-        if (r.kind === 'clear') { drawClearBody(ctx, r, v); if (!this.late.has(i)) { if (!r.trough) drawClearEnds(ctx, r, this.beds[i], t, v, { l: !this.meets(r, r.x0), r: !this.meets(r, r.x1) }); drawClearBehind(ctx, r, this.stands[i], t, v); if (!r.trough) drawClearSteps(ctx, r, this.beds[i], v); } if (front !== undefined) drawMudEnds(ctx, r, front, left ? 1 : -1, v); }
+        if (r.kind === 'clear') { drawClearBody(ctx, r, v); if (!this.late.has(i)) { if (!r.trough) drawClearEnds(ctx, r, this.beds[i], t, v, { l: !this.meets(r, r.x0), r: !this.meets(r, r.x1) }); drawClearBehind(ctx, r, this.stands[i], t, v); if (!r.trough) drawClearSteps(ctx, r, this.beds[i], v); } if (front !== undefined && !this.late.has(i)) drawMudBehind(ctx, r, front, left ? 1 : -1, t, v, this.beds[i], this.stands[i]); }
         if (r.kind === 'gray') {
           if (!this.swims[i]) drawGrayBody(ctx, r, v, r.x0, r.x1);
           else {
@@ -644,7 +644,7 @@ export class OpenWaterPiece implements StagePiece {
         drawClearFront(ctx, r, this.beds[i], t, v, this.stands[i]);
         const past = front === undefined ? undefined : sandPast(r, front, left);
         drawSand(ctx, r, this.bedsSeen(i), t, v, undefined, past);
-        if (front !== undefined) { drawMud(ctx, r, front, left ? 1 : -1, t, v); drawMudLaps(ctx, r, past!, v); }
+        if (front !== undefined) { drawMud(ctx, r, front, left ? 1 : -1, t, v, this.beds[i], this.stands[i]); drawMudLaps(ctx, r, past!, v, this.beds[i]); }
         drawBankToes(ctx, this.beds[i], v);
       }
     }

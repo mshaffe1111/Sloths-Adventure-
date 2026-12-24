@@ -4,7 +4,7 @@
  * thin bare end where he cannot. It always comes from somewhere: it arches down into the ground or the water, or hangs from a trunk. The engine does the moving (engine.ts clawMove); this only draws.
  */
 import { canvasLost } from '../canvasLost.ts';
-import { layHour, skyHour } from '../skyHours.ts'; // (ENG-W6A)
+import { hourAtPlace, layHour, skyHour } from '../skyHours.ts'; // (ENG-W6A)
 import { CLAW, roundsAt, TREE_TALL, TREE_TOP, type ClawRoot, type StiltRoot } from '../clawRoot.ts';
 import { drawRopeTuck } from '../heroRope.ts';
 import { drawHeroSprite } from '../heroSprite.ts';
@@ -25,6 +25,8 @@ const bend = (r: ClawRoot, t: number): number => Math.sin(t * Math.PI * (1.3 + a
 const partsOf = new WeakMap<HTMLCanvasElement, readonly InkPart[] | null>();
 type Pic = { cv: HTMLCanvasElement; x: number; y: number; w: number; h: number };
 type P = readonly [number, number];
+/** where a picture drawn round x 0 stands (px of the world) */
+let standsAt: number | null = null;
 /** a picture over world box x0..x1, y0..y1, drawn in world px */
 function sheet(x0: number, y0: number, x1: number, y1: number, draw: (c: CanvasRenderingContext2D) => void, K = SHARP, inHour: boolean | 'mark' = true): Pic {
   const cv = document.createElement('canvas');
@@ -35,7 +37,7 @@ function sheet(x0: number, y0: number, x1: number, y1: number, draw: (c: CanvasR
   const ink = inkContext(c);
   draw(ink.ctx);
   partsOf.set(cv, inkParts(ink.cells));
-  const hour = inHour ? skyHour() : null;
+  const hour = inHour ? hourAtPlace(standsAt ?? (x0 + x1) / 2) : null; // (its own place's, where the hour turns as he goes: hourRow.ts)
   if (hour) layHour(c, hour.wood, x0, y0, x1 - x0, y1 - y0);
   // (a marked root is the way on: in a dark hour it keeps some light of its own, or it goes under in the wood behind it (6-9, SCOUT-W6))
   if (hour?.mark && inHour === 'mark') { c.globalCompositeOperation = 'source-atop'; c.fillStyle = `rgba(${hour.edge[0]}, ${hour.edge[1]}, ${hour.edge[2]}, ${hour.mark})`; c.fillRect(x0, y0, x1 - x0, y1 - y0); c.globalCompositeOperation = 'source-over'; }
@@ -70,7 +72,8 @@ function stilt(s: StiltRoot, part: 'foot' | 'body'): Pic {
   const h = part === 'body' ? STEP : FOOT + 14, wide = s.w * 0.75 + (part === 'foot' ? 110 : 26);
   // (drawn round x 0, from y 0 at the join, up being less)
   const y0 = part === 'foot' ? 0 : -h;
-  return sheet(-wide, y0, wide, y0 + h, (c) => {
+  standsAt = s.x;
+  const made = sheet(-wide, y0, wide, y0 + h, (c) => {
     if (part === 'foot') {
       // its trunk on down into the ground, and its roots leaving its sides low and long, the far ones behind it
       const mid = (y: number) => waver(s, -y), root = (d: number, y0: number, out: number, th: number) => limb(c, curve([mid(y0) + d * (s.w / 2 - 2), y0], [mid(y0) + d * s.w * 0.5, y0 + (FOOT - y0) * 0.5], [d * (s.w * 0.55 + out * 0.4), FOOT - 24], [d * (s.w * 0.5 + out), FOOT + 12], 14), (u) => th * Math.min(1, 0.12 + u * 3.2) * (1 - u * 0.62), true, TREE);
@@ -86,6 +89,8 @@ function stilt(s: StiltRoot, part: 'foot' | 'body'): Pic {
     // its long grain
     for (const d of [-0.3, 0.16, 0.36]) { c.beginPath(); for (const [x, y] of pts) c.lineTo(x + d * swell(s, up(y)) + 2 * Math.sin((up(y) / STEP) * Math.PI * 6 + d * 9), y); c.strokeStyle = d < 0 ? 'rgba(120,113,100,0.35)' : 'rgba(20,16,13,0.55)'; c.lineWidth = 1.6; c.stroke(); }
   }, 1.5);
+  standsAt = null;
+  return made;
 }
 
 /** the root itself, and its arching ends down to where they stand */
@@ -328,11 +333,17 @@ const DRESS = { from: 262, step: 196, more: 96, top: 1900 } as const;
 type Grown = 'hollow' | 'bough' | 'moss' | 'knot' | 'toe';
 const GROWS: readonly Grown[] = ['bough', 'hollow', 'moss', 'bough', 'knot', 'moss', 'hollow'];
 const MOSS = ['#4c5434', '#66703f', '#87905a'] as const;
+/** in a dark hour: that hour lays its hue over all of a picture and leaves its lights, so pale moss came out as gray smoke on a dark trunk (6-9, READ-2). No lighter than the bark, and greener by
+ *  itself, some of which stays */
+const NIGHT_MOSS = ['#17300c', '#24480f', '#386314'] as const;
+export const mossNow = (): readonly string[] => (skyHour()?.mark ? NIGHT_MOSS : MOSS);
+/** the lightest of a great trunk's bark */
+export const barkLit = (): string => TREE.lit;
 const HALF: Readonly<Record<Grown, readonly [number, number, number]>> = { hollow: [44, 62, 66], bough: [120, 104, 66], moss: [46, 52, 60], knot: [32, 34, 34], toe: [44, 84, 92] };
 /** a cushion of moss along these points: lobes, dark under, light on top */
 function moss(c: CanvasRenderingContext2D, pts: readonly P[], size: number, seed: number) {
   for (const [k, [dy, z]] of ([[3, 1.12], [0, 1], [-3, 0.68]] as const).entries()) {
-    c.fillStyle = MOSS[k];
+    c.fillStyle = mossNow()[k];
     for (const [i, [x, y]] of pts.entries()) { const w = size * z * (0.72 + 0.4 * Math.abs(Math.sin(i * 2.3 + seed * 9))); c.beginPath(); c.ellipse(x, y + dy, w, w * 0.72, 0, 0, Math.PI * 2); c.fill(); }
   }
 }
@@ -358,11 +369,17 @@ function grownOn(r: ClawRoot, q: Upright, kind: Grown, y: number, n: number): Pi
       limb(c, curve([x - side * 15, y - 76], [x - side * 7, y - 44], [out + side * 4, y - 12], [out - side * 9, y + h + 6], 22), grows(1, 25, 5), true, TREE);
       moss(c, [0, 1, 2].map((i): P => [x + side * (1 + i * 4), y - 24 + i * 7]), 6, u);
     } else if (kind === 'moss') {
-      const pts = Array.from({ length: 9 }, (_, i): P => [x + side * 5 * Math.sin((i / 8) * Math.PI) - side * 4 * Math.sin(i * 1.9 + u * 6), y - 36 + i * 9.5]);
-      moss(c, pts, 12, u);
+      // small tufts grown together round the trunk's edge, two swells of them, thinning out over the bark (nine round lobes one over another were a plume of smoke; READ-2 on 6-9)
+      const tones = mossNow(), top = y - 42, long = 84, waist = 0.42 + 0.16 * u, rnd = (k: number) => at(r, n * 31 + k + 70);
+      const thick = (v: number) => (v < waist ? 0.62 * Math.sin((Math.PI * v) / waist) ** 0.7 : 1) * (v >= waist ? Math.sin((Math.PI * (v - waist * 0.72)) / (1 - waist * 0.72)) ** 0.7 : 1) + 0.12;
+      const tufts = Array.from({ length: 34 }, (_, s) => { const v = (s + 0.5) / 34, w = Math.max(0, thick(v)) || 0.12, d = -9 + 21 * rnd(s); return { x: x + side * d * w, y: top + long * v, z: 3.4 + 3.6 * w * (0.6 + 0.8 * rnd(s + 40)) }; });
+      for (const [k, [dx, dy, z]] of ([[0.8, 1.6, 1.25], [0, 0, 0.95], [-0.8, -1.8, 0.48]] as const).entries()) {
+        c.fillStyle = tones[k];
+        for (const [s, q] of tufts.entries()) if (k < 2 || s % 3 !== 1) { c.beginPath(); c.ellipse(q.x + side * dx, q.y + dy, q.z * z, q.z * z * 0.82, 0, 0, Math.PI * 2); c.fill(); }
+      }
       // a few threads hang from it
       c.lineCap = 'round';
-      for (let i = 0; i < 4; i++) { const px = x + side * (i * 5 - 8), l = 14 + 9 * at(r, n * 9 + i + 60); c.beginPath(); c.moveTo(px, y + 40); c.quadraticCurveTo(px + side * 2, y + 40 + l * 0.5, px - side, y + 40 + l); c.strokeStyle = MOSS[i % 2]; c.lineWidth = 2; c.stroke(); }
+      for (let i = 0; i < 4; i++) { const px = x + side * (i * 5 - 8), l = 14 + 9 * at(r, n * 9 + i + 60); c.beginPath(); c.moveTo(px, y + 40); c.quadraticCurveTo(px + side * 2, y + 40 + l * 0.5, px - side, y + 40 + l); c.strokeStyle = mossNow()[i % 2]; c.lineWidth = 2; c.stroke(); }
     } else {
       // a bough that broke off long ago: up and away from behind the trunk, its end pale
       const long = 62 + 34 * u, end: P = [x + side * long, y - 30 - 34 * u], line = curve([x - side * 26, y + 26], [x - side * 4, y + 16], [x + side * long * 0.45, y - 2], end, 16);

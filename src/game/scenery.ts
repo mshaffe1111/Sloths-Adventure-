@@ -24,9 +24,10 @@ import { composeClusters } from './placement.ts';
 import { warmFloraArt, sceneryFlowers, paintShrub } from './paintedScenery.ts';
 import { isRich } from './rainforest.ts';
 import { drawHigh, dropHigh, highOf, highReady, type Climb } from './highBackdrop.ts';
-import { backdropStage, canopyFor, paintedFor, peekPainted, onPaintedReady, hasPainted, keepOnly, onSetGone, setFailed, setIn, fetchSets, setNamed, showNamed, FADE_IN_MS, type PaintedSet } from './paintedBackdrops.ts';
-import { skyHour } from './skyHours.ts'; // (ENG-W6A)
+import { backdropStage, canopyFor, paintedFor, peekPainted, onPaintedReady, hasPainted, keepOnly, onSetGone, setFailed, setIn, fetchSets, setNamed, showNamed, lateStem, FADE_IN_MS, type PaintedSet } from './paintedBackdrops.ts';
+import { hourShown, SKY_HOURS, skyHour } from './skyHours.ts'; // (ENG-W6A)
 import { w5Mood, type W5Mood } from './w5Backdrop.ts';
+import { hourPart } from './hourRow.ts';
 import { passPart, risePart, seamAt, type LightMood } from './w5LightRow.ts';
 import { W5_SEAMS } from './w5SeamData.ts';
 import { paintBiomeMid } from './biomes.ts';
@@ -1449,7 +1450,7 @@ const POOL: Record<number, { light: boolean; a: number }> = {
 const poolCache = new WeakMap<Look, { col: string; a: number }>();
 export function poolFor(look: Look, world: number): { col: string; a: number } {
   // (a stage in an hour of its own: the hour's, skyHours.ts)
-  const hour = skyHour();
+  const hour = hourShown();
   if (hour) return hour.pool;
   let p = poolCache.get(look);
   if (p) return p;
@@ -2182,6 +2183,12 @@ function fitKey(img: Layer, sky: Layer | null, pitch: number, dh: number, k: num
   return `${Math.ceil(pitch * k) + 1}|${(dh * k).toFixed(3)}|${sh.toFixed(3)}|${fitGrade}${stripUp ? `|up${Math.ceil(stripUp.room * k)}${stripUp.rise ? 'r' : ''}` : ''}${stripDeep ? '|deep' : ''}`;
 }
 
+/** a set's grade may name a later hour come over its trees: 'hour:w6honey|<the look's own grade>' (hourRow.ts); its far strip and sky are that hour's own and stand undyed */
+const LATE = 'hour:';
+const plainGrade = (g: string): string => (g.startsWith(LATE) ? g.slice(g.indexOf('|') + 1) : g);
+const dyeOf = (g: string): string | undefined => (g.startsWith(LATE) ? SKY_HOURS[g.slice(LATE.length, g.indexOf('|'))]?.dye : undefined);
+const partGrade = (part: 'far' | 'mid' | 'near', g: string): string => (part === 'far' ? plainGrade(g) : g);
+
 /** a fit for a strip not in view yet is made FIT_SLICES columns, one a turn, so no frame of play carries a whole one: here is the one going */
 const FIT_SLICES = 6;
 let going: { img: HTMLImageElement; key: string; cv: HTMLCanvasElement; n: number } | null = null;
@@ -2228,8 +2235,17 @@ function makeFit(img: HTMLImageElement, sky: Layer | null, pitch: number, dh: nu
   else if (stripUp) carryUp(c, img, stripUp, oy, bw, d);
   // the grade, laid over the strip's own pixels only: a layer graded so and drawn over a graded layer is the same picture as the grade
   // laid over both afterwards (premultiplied "over" is linear), so the full-screen fill is not needed over a frame of fitted strips
+  // (a later hour come over the same trees, hourRow.ts: their paint times its dye, and what was clear cut clear again)
+  const dye = dyeOf(fitGrade);
+  if (dye) {
+    c.globalCompositeOperation = 'multiply';
+    c.fillStyle = dye;
+    c.fillRect(0, 0, cv.width, cv.height);
+    c.globalCompositeOperation = 'destination-in';
+    drawAside(c, img, layerWpx(img), layerH(img), 0, oy, bw, d);
+  }
   c.globalCompositeOperation = 'source-atop';
-  c.fillStyle = fitGrade;
+  c.fillStyle = plainGrade(fitGrade);
   c.fillRect(0, 0, cv.width, cv.height);
   if (sliced) {
     c.restore();
@@ -2516,6 +2532,8 @@ export interface LightBackdrop {
   xA: number | null; xB: number | null;
   /** the light goes by height: the two are ONE forest in two paintings or two grades (w5LightRow.ts RISE), laid one over the other */
   rise?: true;
+  /** ... and every strip of it passes over nearly the whole of the way, all together (hourRow.ts: a warm sky never stands long over cold trees) */
+  even?: true;
   /** the moods the two sets are in (w5LightRow.ts), for what is laid over them */
   moodA?: LightMood; moodB?: LightMood;
 }
@@ -2578,7 +2596,7 @@ export function setLightBackdrop(world: number, want: LightBackdrop): void {
     // (and no set but the light's own: the general preload, stagePreload.ts, brings in the one the stage's number would play in, and it can
     //  land after the stage began: 52 MB nothing ever draws)
     holdOnly(world, [p.a, p.b, want.a, want.b]);
-    if (p.xB !== null) for (const [q, g] of [[a, p.gradeA], [b, p.gradeB]] as const) if (q) for (const im of [q.far, q.mid, q.near]) if (im) spareFits(im, light.n, p.rise ? g : undefined);
+    if (p.xB !== null) for (const [q, g] of [[a, p.gradeA], [b, p.gradeB]] as const) if (q) for (const part of ['far', 'mid', 'near'] as const) if (q[part]) spareFits(q[part]!, light.n, p.rise ? partGrade(part, g ?? '') : undefined);
   }
   // (one of them still on its way: the other stays)
   if (!b) to = 0;
@@ -2590,6 +2608,12 @@ export function setLightBackdrop(world: number, want: LightBackdrop): void {
   showNamed(world, show === a ? p.a : p.b);
   for (const v of sets.values()) if (v.world === world && v.painted && !v.waiting && v.far !== show.far) Object.assign(v, { far: show.far, mid: show.mid, near: show.near, sky: show.sky, at: undefined });
 }
+/** each frame of a level whose hour turns (hourRow.ts), before renderScenery: `trees`, the level's own set; the hour of the stop he is at and its x, and of the one coming (null: none
+ *  is near) and its x; `k` how far it has come. The first stop's hour is the trees' own */
+export function setHourBackdrop(world: number, trees: string, at: string, xAt: number | null, next: string | null, x: number | null, k: number): void {
+  const g = lookFor(world).grade, base = rgba(g[0], g[1]), stem = (h: string) => (h === trees ? trees : lateStem(trees, h)), grade = (h: string) => (h === trees ? base : `${LATE}${h}|${base}`), b = next ?? at;
+  setLightBackdrop(world, { a: stem(at), b: stem(b), k: next ? k : 0, gradeA: grade(at), gradeB: grade(b), xA: at === trees ? null : xAt, xB: next ? x : null, rise: true, even: true });
+}
 /** the light's passage as it is drawn now, for the tests and the stills */
 export const lightBackdropNow = (): { a: string; b: string; k: number } | null => (light ? { a: light.pair.a, b: light.pair.b, k: light.k } : null);
 /** the light the backdrop SHOWS, for all that is laid in its colours (the mist, the wash, the sky's creatures): a set still on its way holds it back,
@@ -2599,12 +2623,12 @@ export function lightSeen(): { a: LightMood; b: LightMood; k: number } | null {
   return { a: light.pair.moodA, b: light.pair.moodB, k: light.pair.a === light.pair.b && light.pair.xB === null ? 0 : light.k };
 }
 /** a set's strips all have a fit to stamp */
-const lightFits = (s: PaintedSet, grade?: string): boolean => [s.far, s.mid, s.near].every((im) => !im || !!fits.get(im)?.some((f) => grade === undefined || f.grade === grade));
+const lightFits = (s: PaintedSet, grade?: string): boolean => (['far', 'mid', 'near'] as const).every((p) => !s[p] || !!fits.get(s[p]!)?.some((f) => grade === undefined || f.grade === partGrade(p, grade)));
 /** by height a painting may be held in two grades: those of neither mood held are let go */
 function dropGrades(p: LightBackdrop): void {
-  for (const s of [setNamed(p.a), setNamed(p.b)]) for (const im of s ? [s.far, s.mid, s.near] : []) {
-    const list = im ? fits.get(im) : undefined;
-    for (let i = (list?.length ?? 0) - 1; i >= 0; i--) if (list![i].grade !== p.gradeA && list![i].grade !== p.gradeB) freeFit(list!.splice(i, 1)[0]);
+  for (const s of [setNamed(p.a), setNamed(p.b)]) for (const part of ['far', 'mid', 'near'] as const) {
+    const im = s?.[part], list = im ? fits.get(im) : undefined;
+    for (let i = (list?.length ?? 0) - 1; i >= 0; i--) if (list![i].grade !== partGrade(part, p.gradeA ?? '') && list![i].grade !== partGrade(part, p.gradeB ?? '')) freeFit(list!.splice(i, 1)[0]);
   }
 }
 /** let go of a strip's fits (of one grade, by height: the other's wait for their passage) not stamped lately, while one that was is there */
@@ -2753,6 +2777,8 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
       if (!im || alpha <= 0.004) return;
       ctx.globalAlpha = alpha;
       stripLit = true;
+      const whole = fitGrade;
+      fitGrade = partGrade(part, whole);
       if (part === 'far') drawStrip(ctx, im, 'far', 0.05, camX, vw, vh, farScale(q.sky, vh, ps, yo * 0.3), yo * 0.3 + (high?.far ?? 0), q.sky, farScale(q.sky, vh, ps, farMax));
       else if (part === 'mid') {
         stripUp = upOf(q === ltA ? lt!.pair.a : lt!.pair.b, q);
@@ -2761,8 +2787,10 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
       } else {
         stripDeep = true;
         drawStrip(ctx, im, 'near', 0.42, camX, vw, vh, grown(world, 'near', ps), yo + (high?.near ?? 0));
+        if (stripMode !== 'plan') layFarLights(ctx, im, camX, vw, vh, grown(world, 'near', ps), yo + (high?.near ?? 0));
         stripDeep = false;
       }
+      fitGrade = whole;
       stripLit = false;
       ctx.globalAlpha = 1;
     };
@@ -2796,7 +2824,7 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
         // (BY HEIGHT: the same trees twice, so each strip of the second mood comes in over the first's own, column on column: no ghosts)
         const one = !ltB || (ltA && mB === 'raw') ? 0 : !ltA || mA === 'raw' ? 1 : null;
         for (const part of ['far', 'mid', 'near'] as const) {
-          const t = one ?? risePart(part, lt.k);
+          const t = one ?? (lt.pair.even ? hourPart(part, lt.k) : risePart(part, lt.k));
           for (const [q, g, m, alpha] of [[ltA, gA, mA, t < 1 ? 1 : 0], [ltB, gB, mB, t]] as const) {
             if (!q || alpha <= 0) continue;
             fitGrade = g;
@@ -2806,7 +2834,7 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
           }
         }
         if (one !== null && (one ? mB : mA) === 'raw') {
-          ctx.fillStyle = one ? gB : gA;
+          ctx.fillStyle = plainGrade(one ? gB : gA);
           ctx.fillRect(0, 0, vw, vh);
         }
         if (high && high.k > 0) { const m = lightSeen(); if (m) drawHigh(ctx, high, camX, vw, vh, ps, devScale(ctx), { ...m, k: risePart('far', m.k) }); }
@@ -2946,6 +2974,8 @@ export const edgeVignette = (vw: number, vh: number): boolean => vigRings(vw, vh
 export function liftUnderVignette(a: number, x: number, y: number, vw: number, vh: number): number {
   return a / (1 - vignetteAlpha(x, y, vw, vh));
 }
+/** the circle (px of the view) the vignette is quite clear in, for the veil that carries it (zoneArt.ts drawDarkness `even`) */
+export const vignetteRing = (vw: number, vh: number): { x: number; y: number; r: number } => ({ x: vw / 2, y: vh / 2, r: vigRings(vw, vh)[0] < vigRings(vw, vh)[1] ? vigRings(vw, vh)[0] : 0 });
 let vigPic: HTMLCanvasElement | null = null;
 let vigKey = '';
 const vigView = newStillView();

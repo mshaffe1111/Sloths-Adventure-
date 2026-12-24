@@ -52,7 +52,7 @@ Bots by touch, seeds 1 to 40, on 0c29afe5f:
 | `fallEnds.test.ts`, `flowerReach.test.ts` cannot ask a climb with a gray that follows | the tests | ENG-W6MUD |
 
 - Done since, in that base: the sand (ENG-W6A), the shelf line tied to its place (ENG-W5T: no card stood on the crux in the last play), `fallEnds` and `flowerReach` (ENG-W6MUD), the quiet door.
-- **Open:** "Sleep. I'll keep watch." is not seen. The sun's card stands up to 15 s with it waiting behind; by then its moment is past and it is dropped. Tried: tied to the steps, it comes, but late, and it was still up where "She's waiting." belongs. Taken out again; the lead decides.
+- After the last hash of 12-23 (432b0960e), its own small step: the sun's line is said on the first of the last holds, a storey before the sea, and "Sleep. I'll keep watch." from the steps on. Seen on the page in three plays (`play6/last-lines-three-plays.jpg`): the sun 129 to 139 s, sleep from the door to about 3 s into the look back, then "She's waiting." to the end.
 - **Open:** the shy holds, the forest and the sun in the look back, the lianas' leaves: ENG-W6STROKE's work, not in this hash.
 
 Sheets of a whole play, child, Normal, both ways up: `play6/all-upright.jpg`, `play6/all-sideways.jpg` (taken just before the heron's line was mended; nothing else moved).

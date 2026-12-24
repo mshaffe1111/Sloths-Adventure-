@@ -31,12 +31,12 @@ const up = (y: number) => Y64.bed - y;
 
 /** the lead's words for 6-4, verbatim (briefs-1223/direct-64.txt and his ruling D of 12-23): the one place a test holds them */
 const WORDS = {
-  door: "You dig. I'll sit on this door. It's a very important door.", dig: "That's mud, not a wall. Dig!", crab: 'Sorry! Was this your wall?',
+  door: "You dig. I'll sit on this door.", dig: "That's mud, not a wall. Dig!", crab: 'Sorry! Was this your wall?',
   sea: 'I think I let the sea in.', mud: "It's awake. Swim!", stay: "Let's stay till it's dark.", she: "She's waiting.",
 } as const;
 type Word = keyof typeof WORDS;
 const WHO: Record<Word, 'Dot' | 'Pokey' | undefined> = { door: 'Dot', dig: undefined, crab: 'Pokey', sea: 'Pokey', mud: 'Pokey', stay: 'Dot', she: 'Pokey' };
-const ON: Partial<Record<Word, string>> = { crab: mudOpen('crab'), sea: tideMoves('sea', 0), mud: tideRests('sea', 0), stay: DOT_WAKES, she: DOT_WAKES };
+const ON: Partial<Record<Word, string>> = { door: 'dug:first', sea: tideMoves('sea', 0), mud: tideRests('sea', 0), stay: DOT_WAKES, she: DOT_WAKES };
 
 test('the registry: 6-4 is its hand-made file on both settings; its row, journal and clue as the lead gave them', () => {
   for (const s of SETTINGS) {
