@@ -10,7 +10,7 @@ const { waysFaults } = await import(R + 'src/game/twoWays.ts');
 const { memStorage, withLocalStorage } = await import(R + 'src/game/saveFill.ts'), { keepThanks } = await import(R + 'src/game/friendThanked.ts');
 const mem = memStorage(); if (process.env.THANKED) keepThanks(mem as never);
 const REAL = !process.env.TOY, ID = REAL ? '7-8' : '7-96', runs = Number(process.argv[2] ?? 20), ONE = process.argv[3], N = FLIGHTS.length;
-const HANDS: any = { sure: { wait: 0.05, x: 0, t: 0, half: 0, ahead: true, first: 0.75, learns: 0.35, off: 0.05, wrong: 0 }, ordinary: { wait: 0.35, x: 14, t: 0.06, half: 0.03, first: 0.35, learns: 0.25, off: 0.16, wrong: 0.33 }, child: { wait: 0.9, x: 26, t: 0.12, half: 0.16, first: 0.2, learns: 0.18, off: 0.28, wrong: 0.5 } };
+const HANDS: any = { sure: { wait: 0.05, x: 0, t: 0, half: 0, ahead: true, first: 0.75, learns: 0.35, off: 0.05, wrong: 0 }, ordinary: { wait: 0.35, x: 14, t: 0.06, half: 0.03, first: 0.35, learns: 0.25, off: 0.16, wrong: 0.33 }, slow: { wait: 3.5, x: 26, t: 0.12, half: 0.16, first: 0.2, learns: 0.18, off: 0.28, wrong: 0.5 }, child: { wait: 0.9, x: 26, t: 0.12, half: 0.16, first: 0.2, learns: 0.18, off: 0.28, wrong: 0.5 } };
 const rnd = (seed: number) => { let a = seed * 2654435761 >>> 0; return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
 function on<T>(easy: boolean, fn: () => T): T { const had = DIRECT_LEVELS[ID]; if (!REAL) DIRECT_LEVELS[ID] = { id: ID, layouts: [{ normal: layout78('normal'), easy: layout78('easy') }] }; setDifficulty(easy ? 'easy' : 'normal'); try { return withLocalStorage(mem, () => (REAL ? fn() : withFixtureConfig(threadFixtureLevel(ID), fn))); } finally { setDifficulty('normal'); if (had) DIRECT_LEVELS[ID] = had; else delete DIRECT_LEVELS[ID]; } }
 type Sp = readonly [number, number];
@@ -47,7 +47,7 @@ function climb(hand: string, seed: number, easy: boolean, cap = 700, wild = 0, l
     const trod = (id: string) => { const q = tr(id), k = row.treads.find((z: any) => z.id === id); return q.done || (!k.hold && q.heard >= 0); };
     const T = (i: number) => i < 0 || !FLIGHTS[i].face || trod(`T${i}`), F = (i: number) => !FLIGHTS[i]?.first || trod(`F${i}`);
     const called = (i: number) => { const q = s().stones[i]; return q.heard >= 0 || s().push === i || q.pushed || q.good; };
-    const out = (i: number) => { const q = s().stones[i]; return q.out >= 1 && (q.good || (!FLIGHTS[i].clock && h() > footOf(i) + (FLIGHTS[i].spot ?? 0) + 24) || q.stay < 3.4); };
+    const out = (i: number) => { const q = s().stones[i]; return q.out >= 1 && (q.good || ((!FLIGHTS[i].clock || easy) && h() > footOf(i) + (FLIGHTS[i].spot ?? 0) + 24) || q.stay < 3.4); };
     const rank = (id: string) => row.stands.findIndex((q: any) => q.id === id);
     if (wild) {
       const j = seed % N, me = row.stands[rank(CROSSINGS.includes(j) && FLIGHTS[j].first ? `through ${j}` : FLIGHTS[j].first ? `s${j - 1}` : `s${j}`)], q = s(); Object.assign(q, { at: me.id, doing: 'waits', eyes: 1, x: me.x, y: me.floor }); const n = rank(me.id);
@@ -56,7 +56,7 @@ function climb(hand: string, seed: number, easy: boolean, cap = 700, wild = 0, l
       const l = FLIGHTS[j].ledges[0]; f({}); Object.assign(p, { x: TOWER78.x0 + (FLIGHTS[j].inside ? 640 - mid(l.at) : mid(l.at)), y: TOWER78.foot - footOf(j) - l.up, vx: 0, vy: 0, grounded: true });
       while (t < wild) { p.hp = Math.max(p.hp, 3); const n = 1 + Math.floor(r() * 18), a = r(), b = r(); for (let k = 0; k < n && t < wild; k++) f({ ...(a < 0.45 ? { right: true } : a < 0.9 ? { left: true } : {}), press: k === 0 && b < 0.6, jump: b < 0.6 && k < 9, punch: k === 0 && b > 0.85 }); }
     }
-    let back = '';
+    let back = ''; const missed = new Map<number, number>();   // (the slow hand: a little quicker each time he is back at a step he has fallen from)
     while (!over()) {
       // (a life lost up here: the engine's own way back to the flag)
       if (h() > lose) { lose = NaN; const from = h(); sim.e.respawnAtCheckpoint('hurt'); for (let k = 0; k < 90; k++) f({}); back = `${Math.round(from)}>${Math.round(h())} he ${s().at}`; high = h(); }
@@ -68,7 +68,7 @@ function climb(hand: string, seed: number, easy: boolean, cap = 700, wild = 0, l
       const knock = (): [string, () => void] => ['knocks', () => { go(268); push(); }];
       const toFace = (a: Sp, level: number): [string, () => void] => ['the face', () => { if (Math.abs(level - y) < 14 && Math.abs(U() - mid(a)) < 230 && here?.k === 'floor') go(mid(a)); else { hop(mid(a), Math.max(30, level - y)); } }];
       const hold = (a: Sp, W: any, id: string): [string, () => void] => {
-        const d = W.dir, up = mid(a) - d * 18, q = tr(id);
+        const d = (easy && W.easyDir) || W.dir, up = mid(a) - d * 18, q = tr(id);
         if (here?.k !== 'floor') return ['back to the face', () => { go(here!.a[0] + 8); hop(mid(a), 60); }];
         if (q.heard >= 0 || Math.abs(u - mid(a)) < 34) { if (hand === 'child' && !knewWind) { knewWind = s().slid >= 0; return ['stands in the wind', () => f({})]; } const slack = hand === 'sure' ? 14 : hand === 'ordinary' ? 26 + off(12) : 34 + off(16); return ['against the wind', () => { if ((U() - up) * d > slack) go(up, 5); else f({}); }]; }
         if (s().slid >= 0) knewWind = true;
@@ -142,7 +142,8 @@ function climb(hand: string, seed: number, easy: boolean, cap = 700, wild = 0, l
       };
       const [name, how] = next(); act = name;
       const quiet = ['looks at his friend', 'waits', 'watches him', 'stands in the wind', 'against the wind', 'beside him', 'waits for him at the top'];
-      if (name !== was && !quiet.includes(name)) pause(Math.max(0.03, H.wait * (0.6 + 0.8 * r()) * (cracked(here) ? 0.5 : 1)));
+      if (name !== was && !quiet.includes(name)) pause(Math.max(0.03, H.wait * (0.6 + 0.8 * r()) * (cracked(here) ? 0.5 : 1) * (hand === 'slow' && here ? 0.85 ** (missed.get(here.h) ?? 0) : 1)));
+      if (hand === 'slow' && here && p.grounded === false) missed.set(here.h, (missed.get(here.h) ?? 0) + 1);
       const before = [t, X(), y];
       if (!over() && p.grounded) how(); if (t === before[0] && !over()) f({});
       if (act === 'over the tiles' && FLIGHTS[here?.i ?? 0]?.clock) { /* learnt in the hop itself */ }
@@ -171,7 +172,7 @@ else if (process.env.CHEAT) for (const easy of [false, true]) on(easy, () => {
 });
 else if (process.env.WILD) for (const easy of [false, true]) { const L = Array.from({ length: runs }, (_, k) => { const wild = 20 + (k % 4) * 20; return climb('sure', 500 + k, easy, 400 + wild, wild); }); console.log(easy ? 'easy' : 'normal', `after nonsense: home ${L.filter((q) => q.done).length}/${runs}`, L.map((q, k) => [q, 500 + k] as const).filter(([q]) => !q.done).slice(0, 6).map(([q, k]) => `${k}: ${q.end}`).join(' | ')); }
 else for (const easy of [false, true]) for (const hand of (process.env.HAND ?? 'sure ordinary child').split(' ')) {
-  const L = Array.from({ length: runs }, (_, k) => climb(hand, k + 1, easy)), ok = L.filter((q) => q.done).map((q) => q.t), W = [...L].sort((a, b) => b.worst - a.worst)[0], per = Array(N + 1).fill(0), why: any = {};
+  const L = Array.from({ length: runs }, (_, k) => climb(hand, k + 1, easy, hand === 'slow' ? 1500 : 700)), ok = L.filter((q) => q.done).map((q) => q.t), W = [...L].sort((a, b) => b.worst - a.worst)[0], per = Array(N + 1).fill(0), why: any = {};
   L.forEach((q) => q.fell.forEach((z) => { per[Number(/^F(\d+)/.exec(z)![1]) - 1]++; why[z] = (why[z] ?? 0) + 1; }));
   console.log(easy ? 'easy  ' : 'normal', hand.padEnd(8), `home ${ok.length}/${runs}`, `time ${ok.length ? [Math.min(...ok), med(ok), Math.max(...ok)].map((q) => q.toFixed(0)).join('/') : '-'}`, `falls ${(per.reduce((a, b) => a + b, 0) / runs).toFixed(2)}`, `[${per.map((q) => (q / runs).toFixed(2)).join(' ')}]`, `waits ${L[0].waits.map((_: any, i: number) => (L.reduce((a, q) => a + q.waits[i], 0) / runs).toFixed(1)).join(' ')}`, `hearts ${(L.reduce((a, q) => a + q.hearts, 0) / runs).toFixed(2)}`, `still ${W.worst.toFixed(1)} (${W.worstAt})`, L.map((q, k) => [q, k + 1] as const).filter(([q]) => !q.done).slice(0, 3).map(([q, k]) => `${k}: ${q.end}`).join(' | '));
   if (process.env.WHY) console.log('   ', Object.entries(why).sort((a: any, b: any) => b[1] - a[1]).slice(0, Number(process.env.WHY)).map((q) => q.join(' x')).join('; '));
