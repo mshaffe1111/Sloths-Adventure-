@@ -1,0 +1,38 @@
+--- a/src/game/pieces/copyHandPiece.ts
++++ b/src/game/pieces/copyHandPiece.ts
+@@ -4,6 +4,7 @@
+  * is heard (audio/stoneBreath.ts, ENG-W6MUD's): one breath in, however many things he does in it, out as the last of them lands. NAMED STAND-INS, code-drawn, for a gray toy.
+  */
+ import { sound } from '../audio.ts';
++import { drawHallSides } from '../hallSides.ts';
+ import { breathNow } from '../faceStone.ts';
+ import { askIdle } from '../heroClips.ts';
+ import { COPY, CopyHand, type CopyRow } from '../copyHand.ts';
+@@ -164,7 +165,7 @@
+     ctx.fillStyle = C.floor; ctx.fillRect(x0, F, w, h);
+     ctx.fillStyle = C.edge; ctx.fillRect(x0, F, w, 5);
+     for (const q of host.platforms) if (q.type === 'solid' && !q.broken && q.y < F && q.x < R.x1 && q.x + q.width > R.x0) { ctx.fillStyle = C.slab; ctx.beginPath(); ctx.moveTo(q.x - 10, q.y + q.height); ctx.lineTo(q.x + 3, q.y); ctx.lineTo(q.x + q.width - 3, q.y); ctx.lineTo(q.x + q.width + 10, q.y + q.height); ctx.fill(); }
+-    ctx.fillStyle = C.post; ctx.fillRect(x0, y0, R.x0 - x0, F - y0 + 5); ctx.fillRect(R.x1, y0, x0 + w - R.x1, F - y0 + 5);
++    if (!drawHallSides(ctx, R.x0, R.x1, F, x0, x0 + w, y0, y0 + h)) { ctx.fillStyle = C.post; ctx.fillRect(x0, y0, R.x0 - x0, F - y0 + 5); ctx.fillRect(R.x1, y0, x0 + w - R.x1, F - y0 + 5); }
+     ctx.fillStyle = C.ink; ctx.fillRect(R.x0 - 6, y0, 6, F - y0); ctx.fillRect(R.x1, y0, 6, F - y0);
+     if (!this.vineOver) this.drawVine(ctx);
+     // HIS PRINTS: each burns down for exactly one breath, and when it is out the hand is there
+--- a/src/game/pieces/golemPiece.ts
++++ b/src/game/pieces/golemPiece.ts
+@@ -3,6 +3,7 @@
+  * what lands, and adds the rune, the wave and what costs a heart. A level that lays `fight` beside `copies` has this one hand and not two (pieces/index.ts). NAMED STAND-INS, code-drawn.
+  */
+ import { sound } from '../audio.ts';
++import { drawHallSides } from '../hallSides.ts';
+ import { HUD_BAND, PORTRAIT_VIEW_W } from '../cameraFollow.ts';
+ import { controlStyle } from '../controlPrefs.ts';
+ import { heartRow } from '../heartRow.ts';
+@@ -616,7 +617,7 @@
+     for (const i of H.places) if (H.broken[i]) sign(i);
+     for (const q of H.falling) slab(U.x + q.i * w, F + (U.deep - 34) * (1 - q.t / HOLES.fall) ** 2);
+     ctx.fillStyle = '#777f8c'; if (U.x > R.x0) ctx.fillRect(R.x0, F, U.x - R.x0, 34); ctx.fillRect(U.x + HOLES.n * w, F, R.x1 - U.x - HOLES.n * w, 34);
+-    ctx.fillStyle = '#323742'; const v = host.view; ctx.fillRect(v.x - 60, F, R.x0 - v.x + 60, U.deep + 620); ctx.fillRect(R.x1, F, v.x + v.w + 60 - R.x1, U.deep + 620);
++    const v = host.view; if (!drawHallSides(ctx, R.x0, R.x1, F, v.x - 60, v.x + v.w + 60, F, F + U.deep + 620)) { ctx.fillStyle = '#323742'; ctx.fillRect(v.x - 60, F, R.x0 - v.x + 60, U.deep + 620); ctx.fillRect(R.x1, F, v.x + v.w + 60 - R.x1, U.deep + 620); }
+     ctx.restore();
+   }
+   private drawWaves(ctx: CanvasRenderingContext2D, host: PieceHost) {
