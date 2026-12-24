@@ -4,7 +4,7 @@
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { newWays, restWays, shutHolds, stepWays, WAYS, waysFaults, waysMoments, type Him, type WaysEvent, type WaysRow } from './twoWays.ts';
+import { harks, newWays, restWays, shutHolds, stepWays, WAYS, waysFaults, waysMoments, type Him, type WaysEvent, type WaysRow } from './twoWays.ts';
 import { layDirect } from './direct/lay.ts';
 import { FOOT, FOOT_TOY, footLayout, footRow } from './direct/footHarness.ts';
 import { TOWER, WAYS_ROW } from './direct/waysHarness.ts';
@@ -32,7 +32,7 @@ test('he sleeps until he is knocked on, or any wall by him is: a breath, his eye
     const p = play(easy); p.run(6, { x: x(180) }); assert.ok(p.s.doing === 'sleeps' && p.s.eyes === 0 && shutHolds(p.s, 0, p.row), 'he sleeps on, however long Pokey stands there');
     p.run(0.1, { x: x(100), taps: true }); p.run(0.1, { x: x(180), facing: -1, taps: true }); assert.equal(p.n('hears'), 0, 'too far off, or his back to him');
     p.run(DT, wall ? KNOCK : { x: x(180), facing: 1, taps: true }); assert.equal(p.n('hears'), 1); p.run(12, { x: x(180), facing: 1 });
-    assert.ok(Math.abs(p.at('wakes') - p.at('hears') - breathNow(easy)) < 0.1 && Math.abs(p.at('changes') - p.at('wakes') - WAYS.looks) < 0.12, `${p.log.map((q) => `${q.t.toFixed(1)} ${q.what}`)}`);
+    assert.ok(Math.abs(p.at('wakes') - p.at('hears') - breathNow(easy)) < 0.1 && Math.abs(p.at('changes') - p.at('wakes') - (wall ? WAYS.looked : WAYS.looks)) < 0.12, `${p.log.map((q) => `${q.t.toFixed(1)} ${q.what}`)}`);
     assert.ok(p.s.at === 'in1' && p.s.y === y(FOOT.his) && Math.abs(p.at('lifts') - p.at('there', 'in0')) < 0.05 && (p.s.doing as string) === 'waits' && p.s.shut[0] === 1 && p.at('shut') >= p.at('there', 'in0'), `in, and it is shut: ${p.s.at} ${p.s.doing} ${p.s.shut[0]}, ${p.log.map((q) => `${q.t.toFixed(1)} ${q.what} ${q.id}`)}`); assert.equal(p.n('hears'), 1);
   }
   // (awake already, thanked in 7-5: he looks at Pokey when he comes, and goes; not while he is far off)
@@ -42,6 +42,25 @@ test('he sleeps until he is knocked on, or any wall by him is: a breath, his eye
 test('whatever he is asked for while he sleeps, or before he is there, is kept: the stone; and, where his floor does not go by itself, the face', () => {
   const q = footRow('normal'), p = play(false, { changes: q.changes.map((c) => ({ ...c, foot: true })), treads: [{ id: 'in', x0: x(20), x1: x(80), floor: y(0), by: 'in0' }, ...q.treads] }); p.run(DT, KNOCK); assert.ok(p.n('kept') === 1 && p.n('hears') === 1, 'one knock for both'); p.run(0.2, { x: x(50) }); assert.equal(p.n('tread'), 1); p.run(14, LEDGE);
   assert.ok(p.at('there', 'in1') > p.at('there', 'in0') && p.at('pushes', 'S') > p.at('there', 'in1') && p.s.stones[0].out === 1, p.log.map((q) => `${q.t.toFixed(1)} ${q.what} ${q.id}`).join(', '));
+});
+
+test('knocked awake at the wall he hurries, that once: whoever climbs at once has under four seconds to stand up there, on Easy too', () => {
+  for (const easy of BOTH) { const p = play(easy); p.run(DT, KNOCK); p.run(1.9, { x: x(150), y: y(0) }); const there = p.s.t; p.run(9, LEDGE); const t = p.at('out', 'S') - there; assert.ok(t < 3.9 && t > 2, `${easy}: ${t.toFixed(1)} s`); }
+  // (knocked on himself, with nothing asked, he looks at Pokey and walks)
+  const w = play(); w.run(DT, { x: x(180), facing: 1, taps: true }); w.run(9, { x: x(180) }); assert.ok(Math.abs(w.at('there', 'in0') - w.at('changes') - (510 - FOOT.friend) / 190) < 0.1);
+});
+
+test('WHO HEARD IT: he looks down at once to where Pokey knocked under him, and up to a knock over him', () => {
+  const p = ready(); p.run(DT, KNOCK); assert.equal(harks(p.row, p.s), 1); p.run(WAYS.hark + 0.1, LEDGE); assert.equal(harks(p.row, p.s), 0, 'then to the wall'); assert.equal(p.s.face, -1);
+});
+
+test('YOU FIRST: knocked for from a floor he is not on yet, he looks up to where he is wanted, and the face that would send him there stirs, till Pokey treads on it; then he goes, and answers', () => {
+  const r = footRow('normal'), row = { asleep: undefined, changes: r.changes.map((c) => ({ ...c, foot: true as const })), treads: [{ id: 'in', x0: x(20), x1: x(80), floor: y(0), by: 'in0' }, ...r.treads] }, there = () => { const p = play(false, row); Object.assign(p.s, { at: 'in0', x: x(510), y: y(0) }); p.s.shut[0] = 1; return p; };
+  const p = there(); p.run(3, { x: x(150) }); assert.ok((p.s.first as number) === -1 && p.n('you first') === 0, 'nobody has knocked'); p.run(DT, KNOCK); p.run(0.4, LEDGE); assert.equal(p.s.first as number, -1, 'not at once'); p.run(20, LEDGE);
+  assert.ok((p.s.first as number) === 0 && harks(p.row, p.s) === -1 && p.n('you first') === 1 && p.s.idle < 0.1 && p.n('pushes') === 0, `${p.s.first}, ${harks(p.row, p.s)}`); assert.ok(waysMoments([p.row]).includes('ways:foot:first:in'));
+  p.run(0.2, { x: x(50), y: y(0) }); assert.equal(p.s.first as number, -1, 'he has trodden on it'); p.run(6, LEDGE); assert.ok(p.at('pushes', 'S') > p.at('there', 'in1') && harks(p.row, p.s) === 0);
+  // (trodden on first, as it should be: nobody says a thing)
+  const q = there(); q.run(0.2, { x: x(50), y: y(0) }); q.run(DT, KNOCK); q.run(9, LEDGE); assert.ok(q.n('you first') === 0 && q.n('out') === 1);
 });
 
 test('THE STONE AT THE END OF HIS CLIMB comes a breath after the knock; as long as he is on the climb it stays, however slow he is; back at the foot its time runs, and a knock brings it again', () => {

@@ -11,7 +11,7 @@ import { breathNow } from '../faceStone.ts';
 import { wasThanked } from '../friendThanked.ts';
 import type { Man } from '../sentryMan.ts';
 import { drawSentryMan, warmSentries } from '../sentryArt.ts';
-import { atTop, crackHolds, newWays, restWays, shutHolds, inWind, showNow, slotLit, spotNear, stepWays, stoneHolds, windOf, windOn, type Him, type WaysEvent, type WaysLaid, type WaysRun } from '../twoWays.ts';
+import { atTop, crackHolds, harks, newWays, restWays, shutHolds, inWind, showNow, slotLit, spotNear, stepWays, stoneHolds, windOf, windOn, type Him, type WaysEvent, type WaysLaid, type WaysRun } from '../twoWays.ts';
 import { drawHeroSloth } from '../vectorArt.ts';
 import { drawCrack, drawDark, drawEndDoor, drawFloorFace, drawHalo, drawPetal, drawShutter, drawSlot, drawLift, drawSpot, drawStone, drawTower, drawSpray, drawWave, drawWind, pushing } from '../waysArt.ts';
 
@@ -23,6 +23,9 @@ const REST = { stands: false, blocked: false, brushed: false, ears: 0, sandy: fa
 const BEND = 0.27, BENDS = 6;
 /** how high on the wall a paw knocks (px over his feet) */
 const PAW = 46;
+
+/** the face he is to tread on first shivers now and then (px) */
+const stirs = (s: WaysRun, k: number): number => (s.first === k && s.t % 1.1 < 0.4 ? Math.sin(s.t * 55) * 1.8 : 0);
 
 export class WaysPiece implements StagePiece {
   readonly kind = 'ways';
@@ -37,6 +40,8 @@ export class WaysPiece implements StagePiece {
   private readonly rung: number[][];
   private readonly box = { x0: 0, y0: 0, x1: 0, y1: 0, wide: WIDE };
   private step_ = 0;
+  /** how far each of them leans to look: down 1, up -1 */
+  private readonly leans: number[] = [];
   readonly rows: readonly WaysLaid[];
   constructor(laid: readonly WaysLaid[], private readonly out: { x: number; y: number }, private readonly petals: ReadonlyArray<{ type: string; x: number; y: number; collected: boolean }> = []) { const rows = laid.map((r) => (r.asleep === 'unthanked' ? { ...r, asleep: wasThanked() ? undefined : (true as const) } : r)); this.rows = rows; this.runs = rows.map(newWays); this.men = rows.map((r, i) => this.man(r, i)); this.rung = rows.map((r) => r.stones.map(() => NaN)); warmSentries(); }
   settle() { warmSentries(); }
@@ -70,6 +75,7 @@ export class WaysPiece implements StagePiece {
       stepWays(r, s, dt, him, host.easy, (what, id) => this.said(i, what, id, host));
       this.sync(i);
       // (the top: he stands, looks down once, and turns to his friend; then his thumbs are his own again)
+      this.leans[i] = (this.leans[i] ?? 0) + (harks(r, s) - (this.leans[i] ?? 0)) * Math.min(1, dt * 9);
       const top = atTop(r, s); if (top) { if (p.grounded) p.vx = 0; p.facing = top === 'down' ? r.ends.door!.edge : p.x < s.x ? 1 : -1; host.show(); }
       p.x += windOn(r, p.x, p.y, p.grounded) * dt;
       this.rung[i].forEach((t, k) => { this.rung[i][k] = t + dt; });
@@ -87,6 +93,8 @@ export class WaysPiece implements StagePiece {
       if (host.view.w > host.view.h) { b.y0 = Math.min(p.y, s.y) - 130; b.y1 = Math.max(p.y, s.y) + 30; if (b.y1 - b.y0 > 400) { b.y0 = p.y - 130; b.y1 = p.y + 30; } }
       // (a stone he has called to the end of his climb is in the picture with him, from its slot's first light on)
       const c = r.stones.findIndex((q, k) => q.climb && (s.stones[k].heard >= 0 || (s.stones[k].out > 0 && !s.stones[k].good)) && p.y <= q.spot.floor + 4 && p.y > q.y - 20); if (c >= 0) b.y0 = Math.min(b.y0, r.stones[c].y - 104);
+      // (the face he is to tread on first is in the picture with him)
+      if (s.first >= 0 && r.treads[s.first].floor > p.y && r.treads[s.first].floor < p.y + 330) b.y1 = Math.max(b.y1, r.treads[s.first].floor + 64);
       if (top === 'down') { b.y0 = p.y - 150; b.y1 = p.y + (host.view.w > host.view.h ? 190 : 330); }
       host.frame(b);
     });
@@ -103,6 +111,7 @@ export class WaysPiece implements StagePiece {
     else if (what === 'wakes') { sound.playPuzzle('lift'); host.moment?.(`ways:${r.id}:awake`); }
     else if (what === 'gone') sound.playCrumble();
     else if (what === 'there') { sound.playLand(0.35); host.moment?.(`ways:${r.id}:there:${id}`); }
+    else if (what === 'you first') { sound.playStoneHears(); host.moment?.(`ways:${r.id}:first:${id}`); }
     else if (what === 'door') { sound.playRock(); host.moment?.(`ways:${r.id}:door`); }
     else if (what === 'both up') { sound.playPuzzle('lift'); host.moment?.(`ways:${r.id}:both-up`); }
   }
@@ -141,7 +150,7 @@ export class WaysPiece implements StagePiece {
       r.changes.forEach((c, k) => { if (c.shut && s.shut[k] > 0) drawShutter(ctx, c.shut, c.floor, s.shut[k]); });
       r.lifts.forEach((l, k) => drawLift(ctx, l.x0, l.x1, s.liftY[k], l === inner ? r.stands.find((q) => q.id === l.through.at(-1))!.floor - 150 : s.liftY[k]));
       r.cracks.forEach((c, k) => drawCrack(ctx, c.x0, c.x1, c.y, s.cracks[k].t, s.cracks[k].gone));
-      r.treads.forEach((q, k) => drawFloorFace(ctx, q.x0, q.x1, q.floor, s.treads[k].eyes, s.treads[k].on, !s.treads[k].done && p.grounded && Math.abs(p.y - q.floor) < 12 && Math.abs(p.x - (q.x0 + q.x1) / 2) < 260, p.x, q.hold ? windOf(r, q) : 0));
+      r.treads.forEach((q, k) => drawFloorFace(ctx, q.x0 + stirs(s, k), q.x1 + stirs(s, k), q.floor, s.first === k ? 0.42 + 0.22 * Math.sin(s.t * 5) : s.treads[k].eyes, s.treads[k].on, !s.treads[k].done && p.grounded && Math.abs(p.y - q.floor) < 12 && Math.abs(p.x - (q.x0 + q.x1) / 2) < 260, p.x, q.hold ? windOf(r, q) : 0));
       r.stones.forEach((q, k) => {
         // (nothing hangs in an open window)
         if (r.changes.some((c, j) => c.shut && s.shut[j] < 1 && q.y > c.shut.y && q.y < c.floor)) return;
@@ -154,6 +163,8 @@ export class WaysPiece implements StagePiece {
       const m = this.men[i], sits = s.doing === 'waits' && s.idle > 1.6 && !s.ended;
       const show = showNow(s);
       if (show.leans > 0.01) { ctx.save(); ctx.translate(m.x, m.y); ctx.transform(1, 0, -m.face * show.leans * (0.36 + 0.03 * Math.sin(host.t * 17)), 1, 0, 0); ctx.translate(-m.x, -m.y); drawSentryMan(ctx, m, host.t); ctx.restore(); return; }
+      const lean = this.leans[i] ?? 0;
+      if (Math.abs(lean) > 0.03) { const up = s.first >= 0 ? 5 * Math.max(0, Math.sin(s.t * 6)) : 0; ctx.save(); ctx.translate(m.x, m.y - up); ctx.rotate(m.face * (lean > 0 ? 0.24 : 0.17) * lean); ctx.translate(-m.x, -m.y); drawSentryMan(ctx, m, host.t); const w = s.t % 2.4; if (s.first >= 0 && w < 1.3) drawWave(ctx, m.x, m.y, m.face, Math.sin((w / 1.3) * Math.PI) ** 0.5, host.t); ctx.restore(); return; }
       if (!sits) { drawSentryMan(ctx, m, host.t); drawWave(ctx, m.x, m.y, m.face, show.waves, host.t); return; }
       // (he sits: his feet out of the picture, the floor's own line over them)
       ctx.save(); ctx.beginPath(); ctx.rect(m.x - 60, m.y - 200, 120, 201); ctx.clip(); ctx.translate(0, 15 * Math.min(1, (s.idle - 1.6) * 4)); drawSentryMan(ctx, m, host.t); ctx.restore();
