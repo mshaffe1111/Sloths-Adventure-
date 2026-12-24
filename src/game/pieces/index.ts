@@ -95,6 +95,7 @@ import { WHOLE_PIECE } from './wholePiece.ts';
 import { CEILING_PIECE } from './ceilingPiece.ts'; // (ENG-W6LIGHTS)
 import { BEAM_PIECE } from './beamPiece.ts'; // (ENG-W6LIGHTS)
 import { NIGHT_TREE_PIECE } from './nightTreePiece.ts'; // (ENG-W6LIGHTS)
+import { SWOOP_PIECE } from './swoopPiece.ts'; // (ENG-SWIM)
 import { GREAT_DOOR_PIECE } from './greatDoorPiece.ts';
 import { TWO_BODIES_PIECE } from './twoBodiesPiece.ts';
 import { STAND_IN_HEADS_PIECE } from './standInHeadsPiece.ts';
@@ -126,6 +127,7 @@ PIECE_KINDS.push(COURT_WALL_PIECE, FACE_PIECE, CRACK_PIECE, WHOLE_PIECE, GREAT_D
 PIECE_KINDS.push(FIST_VINE_PIECE, SNEEZE_PIECE, CLIMB_STONES_PIECE, MISS_FALL_PIECE, STONE_BIRD_PIECE, GREAT_BIRD_PIECE); // (ENG-W6LEAF: World 7's)
 PIECE_KINDS.unshift(WALL_WATER_PIECE); // (ENG-W6LEAF: an old wall lies under every other piece)
 PIECE_KINDS.push(ROLLER_PIECE); // (ENG-W6HERD)
+PIECE_KINDS.push(SWOOP_PIECE); // (ENG-SWIM: 8-6's flying)
 PIECE_KINDS.push(WAYS_PIECE); // (ENG-W6MUD: 7-8's tower)
 PIECE_KINDS.splice(PIECE_KINDS.indexOf(GRAY_PIECE) + 1, 0, LIT_WORD_PIECE); // (ENG-W6HERD: behind what stands there, and never behind a gray toy's own backdrop)
 

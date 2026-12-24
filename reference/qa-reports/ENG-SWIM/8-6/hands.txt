@@ -1,0 +1,9 @@
+wave 1 (down 40): he may open for fold 40: 567 ms (0.63-1.17), best +222 | fold 70: 567 ms (0.57-1.10), best +228 | fold 100: 533 ms (0.53-1.03), best +218 | fold 140: 433 ms (0.53-0.93), best +174 | fold 180: 467 ms (0.53-0.97), best +116
+wave 2 (up 10): he may open for fold 40: 467 ms (0.63-1.07), best +142 | fold 70: 467 ms (0.57-1.00), best +144 | fold 100: 433 ms (0.53-0.93), best +116 | fold 140: 367 ms (0.53-0.87), best +74 | fold 180: 367 ms (0.53-0.87), best +67
+wave 3 (up 30): he may open for fold 40: 400 ms (0.80-1.17), best +147 | fold 70: 367 ms (0.73-1.07), best +143 | fold 100: 400 ms (0.67-1.03), best +133 | fold 140: 333 ms (0.63-0.93), best +118 | fold 180: 300 ms (0.67-0.93), best +43
+an ordinary hand, 0.3 s      60/60 there; the first try gets past 3 of 3 (all of them, first try: 12); lost, middle 1, 9 in 10 at most 3; 11 s; thumps 21, not over 7
+a slow hand, 0.5 s           60/60 there; the first try gets past 3 of 3 (all of them, first try: 8); lost, middle 1, 9 in 10 at most 4; 13 s; thumps 45, not over 28
+holds on all the way         0/1 there; the first try gets past 0 of 3 (all of them, first try: 0); lost, middle 13, 9 in 10 at most 13; 60 s; thumps 0, not over 13
+never holds                  0/1 there; the first try gets past 0 of 3 (all of them, first try: 0); lost, middle 13, 9 in 10 at most 13; 60 s; thumps 27, not over 0
+taps like a clock, 48 ways   7/48 there; the first try gets past 0 of 3 (all of them, first try: 1); lost, middle 10, 9 in 10 at most 15; 60 s; thumps 470, not over 148
+taps at random               17/60 there; the first try gets past 0 of 3 (all of them, first try: 0); lost, middle 10, 9 in 10 at most 12; 60 s; thumps 720, not over 116
