@@ -26,7 +26,7 @@ import { WorldMap } from './game/../components/WorldMap.tsx';
 import { TitleScreen } from './game/../components/TitleScreen.tsx';
 import { letTitleGo } from './components/title/TitleScene.tsx';
 import { StoryPlayer } from './game/../components/StoryPlayer.tsx';
-import { INTRO_PANELS, WORLD_GATE, WORLD_MID, WORLD_STORIES, bossPanels, thornbarkPanels } from './game/story.ts';
+import { INTRO_PANELS, WORLD_GATE, WORLD_MID, WORLD_STORIES, bossPanels, bossSpeaksFirst, thornbarkPanels } from './game/story.ts';
 import { MEMORIES, endTagPanels, finalePanels, loadMemories, nextAfterBoss, saveMemories, withMemory, type MemoryId } from './game/storyChapters.ts';
 import { victoryPanels } from './game/victoryScenes.ts';
 import { WORLDS_DATA } from './game/worldsData.ts';
@@ -841,7 +841,7 @@ export default function App() {
       return;
     }
     markWorldStorySeen(lvl.worldIndex);
-    if (lvl.objectiveType === 'boss_lair') setScreen('boss_intro');
+    if (lvl.objectiveType === 'boss_lair' && bossSpeaksFirst(lvl)) setScreen('boss_intro');
     else launchEngine(lvl);
   };
 

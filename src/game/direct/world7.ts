@@ -12,6 +12,7 @@ import { level76Layout } from './level76.ts';
 import { heavyLayout } from './heavyHarness.ts';
 import { LEVEL_78 } from './level78.ts';
 import { build79 } from './level79.ts';
+import { LEVEL_710 } from './level710.ts';
 
 const level = (id: string, lay: (s: Setting) => DirectLayout): DirectLevel => ({ id, layouts: [{ normal: lay('normal'), easy: lay('easy') }] });
 export const WORLD_7: readonly DirectLevel[] = [
@@ -25,4 +26,5 @@ export const WORLD_7: readonly DirectLevel[] = [
   level('7-7', (s) => heavyLayout(s)),
   LEVEL_78,
   level('7-9', build79),
+  LEVEL_710,
 ];

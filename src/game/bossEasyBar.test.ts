@@ -9,7 +9,8 @@ import assert from 'node:assert/strict';
 import { BossPlay } from './bossPlay.ts';
 import { hitsLeft } from './bossHits.ts';
 
-for (const id of ['1-10', '2-10', '3-10', '4-10', '5-10', '6-10', '7-10', '8-10', '9-10', '10-10']) {
+// (not 7-10: nobody is struck in it, and it has no bar: golemFight.test.ts)
+for (const id of ['1-10', '2-10', '3-10', '4-10', '5-10', '6-10', '8-10', '9-10', '10-10']) {
   test(`${id} Easy: the bar starts at the number of hits the fight takes, and each full hit takes one segment`, () => {
     const f = new BossPlay(id, true);
     const hits: number = f.e.bossHits;

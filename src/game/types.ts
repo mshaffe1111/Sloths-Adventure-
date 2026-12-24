@@ -75,6 +75,8 @@ export interface WorldInfo {
   bossName: string;
   bossTitle: string;
   bossQuote: string;
+  /** its guardian's level, where nobody is to be fought: what it asks, on its card and on the map */
+  lair?: { goalWords: string; description: string };
   ambientType: 'gentle_breeze' | 'river_flow' | 'deep_cave' | 'waterfall' | 'tropical_birds' | 'swamp_croaks' | 'ancient_echo' | 'twilight_crickets' | 'volcanic_hum' | 'thunderstorm';
 }
 
@@ -92,7 +94,7 @@ export interface LevelConfig {
   objectiveType: ObjectiveType;
   /** what its card asks for in the level's own words, after "This stage:", where it is not the shrine ("all four through the hall") */
   goalWords?: string;
-  /** its scene after the fight says the words proposed for it and not the live ones (storyBosses.ts PROPOSED): only a gray toy, till Matt has said yes to them */
+  /** its scene after the fight says the words proposed for it and not the live ones (words710.ts): only a gray toy, till Matt has said yes to them */
   newTalk?: true;
   targetCount: number;
   timeLimit: number;  // seconds (0 = no limit)

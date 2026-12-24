@@ -160,6 +160,7 @@ export const WORLDS_DATA: WorldInfo[] = [
     bossName: 'Stone Idol Golem',
     bossTitle: 'Monolith Protector',
     bossQuote: 'None... may... pass. Take... your time.',
+    lair: { goalWords: 'Find out what the big one wants', description: 'Find out what the big one wants.' },
     ambientType: 'ancient_echo',
     palette: {
       skyTop: '#475569',
@@ -266,9 +267,6 @@ const widthForSeconds = (sec: number) => Math.min(STAGE_MAX_W, Math.max(STAGE_MI
 /** vertical stages: modelled seconds of a climb per px of height (a climb is slow: about 25 px of height a second) */
 export const ASCENT_PX_PER_SEC = 24;
 const ASCENT_MIN_H = 2600;
-
-/** a guardian nobody fights: what he is there to do, for the map's card and the goal card (7-10: the lead's words, 12-23) */
-const LAIR_GOAL: Readonly<Record<number, string>> = { 7: 'Find out what the big one wants' };
 
 /**
  * Generates the 100 level configs (10 worlds x 10 mini-stages).
@@ -390,15 +388,15 @@ export function generateAllLevels(): LevelConfig[] {
         levelHeight,
         description: spec?.desc
           ? spec.desc.replace('{n}', String(spec.goal ?? targetCount))
-          : LAIR_GOAL[world.id] ? `${LAIR_GOAL[world.id]}.` : `Face ${world.bossName}. Watch for the warning before each attack, then hit back.`,
+          : world.lair?.description ?? `Face ${world.bossName}. Watch for the warning before each attack, then hit back.`,
         unlocked,
         completed,
         stars,
         highScore,
         bestTime,
         ...(travel ? { travel } : {}),
-        ...(objType === 'boss_lair' && LAIR_GOAL[world.id] ? { goalWords: LAIR_GOAL[world.id] } : {}),
         ...(spec?.asides === false ? { asides: false as const } : {}),
+        ...(objType === 'boss_lair' && world.lair ? { goalWords: world.lair.goalWords } : {}),
       });
     });
   });

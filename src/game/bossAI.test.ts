@@ -43,8 +43,12 @@ function makeCtx(px: number, rnd = seeded(7)) {
 
 const noEv = { land: () => {} };
 
-test('there is a boss definition for every world, each with moves that make sense', () => {
-  for (let w = 1; w <= 10; w++) {
+/** the worlds whose guardian is fought: every one but the seventh, whom nobody strikes (direct/level710.ts, golemFight.test.ts) */
+const FOUGHT = [1, 2, 3, 4, 5, 6, 8, 9, 10];
+
+test('there is a boss definition for every world where one is fought, each with moves that make sense', () => {
+  assert.deepEqual(Object.keys(BOSS_DEFS).map(Number).sort((a, b) => a - b), FOUGHT);
+  for (const w of FOUGHT) {
     const def = BOSS_DEFS[w];
     assert.ok(def, `world ${w}`);
     assert.equal(def.world, w);
@@ -63,7 +67,7 @@ test('there is a boss definition for every world, each with moves that make sens
   }
   // every boss has a different move set
   const sets = new Set(Object.values(BOSS_DEFS).map((d) => Object.keys(d.moves).sort().join(',')));
-  assert.equal(sets.size, 10);
+  assert.equal(sets.size, FOUGHT.length);
 });
 
 test('boss hit points grow with the world and phases fall at 70% and 35%', () => {
@@ -123,12 +127,12 @@ test('light hits bounce off an attacking boss; heavy ones break the attack; open
   assert.equal(bodyHurts(b), false);
 });
 
-test('the golem cannot be interrupted out of its fist slam', () => {
-  const b = makeBoss(7);
-  const def = bossDefFor(7);
+test('the General cannot be interrupted out of his warlord slam', () => {
+  const b = makeBoss(10);
+  const def = bossDefFor(10);
   const { ctx } = makeCtx(900);
   b.ai!.state = 'tell';
-  b.ai!.move = 'fistSlam';
+  b.ai!.move = 'warlordSlam';
   assert.equal(interruptBoss(b, def, ctx), false);
 });
 
@@ -189,7 +193,7 @@ test('spit lands as a puddle that slows but does not hurt', () => {
 });
 
 test('an hour of fighting every boss never breaks anything', () => {
-  for (let w = 1; w <= 10; w++) {
+  for (const w of FOUGHT) {
     const def = bossDefFor(w);
     const b = makeBoss(w);
     const rnd = seeded(w * 31);
