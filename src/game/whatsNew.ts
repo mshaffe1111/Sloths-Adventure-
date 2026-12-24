@@ -20,6 +20,21 @@ export interface Release {
 
 export const WHATS_NEW: Release[] = [
   {
+    version: '0.10.22',
+    date: '2026-12-23',
+    title: 'The water, and everybody in it',
+    items: [
+      'World 6: nine new stages down in the mangroves. And I can swim!',
+      '6-1, 6-2: clear water is lovely. Gray water bites. So I keep my toes up.',
+      '6-3: they were running! Really slowly! And I ran on their backs.',
+      '6-4: I let the sea in. Then I swam home over everything I had just walked.',
+      '6-5: Dot and I, two in one basket. Her giggle is the warning.',
+      '6-6: the roots go dark. I stand still, and the light comes to me.',
+      '6-7: three old wheels, and something Dot left me.',
+      '6-8: I climb, and the picture turns to color. 6-9: everybody was there.',
+    ],
+  },
+  {
     version: '0.10.21',
     date: '2026-12-23',
     title: 'All the way up to her parlour',

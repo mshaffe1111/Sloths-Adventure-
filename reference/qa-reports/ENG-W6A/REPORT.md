@@ -4,31 +4,28 @@ Branch `t-eng-w6a`. The water itself (the swim, gray, rings, light on gray): `RE
 All of it below is CHECKED by me unless it says REPORTED (a lane's own word).
 
 ## Worst first
-- **GitHub's run on the first join (51466663910, 1625f809a) was stopped by the lead at 7:08 PM**, for release B's sake: its test jobs have no result and count as nothing. The reds it did show, and where they stand:
-  - paintcheck: walls thinner than Pokey (44 px), painted as plain earth with no edge. 6-4's one is cured (71562d20b); **6-7 has five, its builder has the places**. World 5's 173 old lines and 6-6's one are
-    gone from the known list: it is empty (6c28c31b8).
-  - coveragecheck: ten World 5 beats still named, whose rolled levels are gone. The list is the code's own again, as on release B.
-  - the time check: one report's hour later than its commit (ENG-W6HERD's). Out.
-- **THE TESTS NOBODY HAD RUN ON THE JOIN.** My own list held 157 of the 1,163 files GitHub runs; the lead had the rest run here before the second push (I: 413 that read levels, words or water; ENG-W5T: 593 and the
-  tools' shards 1 to 5; ENG-BOTS2: shards 6 to 10, 370 tests, 0 red). What they found, each true and each a level's to cure:
-  - flags too far apart (`levels.test.ts`): 6-1 and 6-2 cured; **6-7 three stretches, open**;
-  - a heart at every flag on Easy (`easyMode.test.ts`): 6-6's four cured; **6-7 has none at any of its eight, open**;
-  - at most two screens without a petal (`petals.test.ts`): 6-6's two cured; **6-3 has 5,554 px bare from x 17,370, open**; **6-7: a petal under a needed jump, open**;
-  - a petal inside a step in 6-4 (`levels`, `skills`): cured.
-  - how fast 1-1 builds (`buildcheck`): live main and the join both stand at the line (150 ms) on ENG-BOTS2's machine; being read in turns, twenty runs each.
+- **The third push: no red is known before it starts.** The second (run 51483423177, 228fb277e) ended with 29 of 31 jobs green; its only reds were the two tests named beforehand, artUse (cured by release B, which is under us
+  now) and vineSelfSwing (the test learned which way a level goes, and clear water with a bank; the lead's yes, with the lead's condition in it).
+- **One story line of 6-8 is read whole in 6 plays of 8**, not 7: Flicker's "That bit of paper just flew off." The first lesson about a crumbling floor may come in over a story line, in every world; it is the queue's own rule.
+  Not changed.
+- **Not run here on this hash:** the draw check over all worlds (15 of its scenes passed on the tree before 6-8, then stopped for World 6's own), slotcheck, clipcheck, kbdcheck, the seed lists. GitHub runs all of them; all were
+  green on the second push.
+- **buildcheck may go red by chance**: 1-1's build stands at its line (150 ms) on live main as well, red one time in four or five on ENG-BOTS2's machine (20 runs each). World 6's checks cost it about 0.3 ms of 4.7, no more
+  could be found. Run it once more before hunting; the cheap cure, later: skip those checks on a stage with no water, mud, tide or root.
+- **THE TESTS NOBODY HAD RUN ON THE JOIN.** My own list held 157 of the 1,163 files GitHub runs, and GitHub's first run (51466663910) was stopped for release B's sake. The lead had every one run here before the second
+  push: I 351 files, ENG-W5T 593, ENG-BOTS2 the tools' shards 6 to 10 (370 tests, 0 red). What they found, all of it cured:
+  - flags too far apart in 6-1, 6-2 and 6-7 (5,600 px at the worst); no heart by four flags of 6-6 and by any of 6-7's on Easy; over two screens without a petal in 6-3 and 6-6; a petal in a step (6-4), one under a needed
+    jump (6-7); walls thinner than Pokey, painted as bare earth (6-4, 6-7); stageQuality's five (SCOUT-W6).
+  - 6-7's own test never ran on GitHub: it lay where no workflow looks (REL-52 saw it).
+  - lists that named what is gone: 174 old paint breaches, ten World 5 beats, the count of goal lines; a report's hour later than its commit.
 - **The coming gray lay over the earth of every hill in 6-4's sea**, a flat pane with ruled sides (READ-1 saw it at the door). Cured: it lies in the open water alone, over each floor's sand, thins out there, and
   goes behind the banks. `stills/coming-gray-6-4-door-before-after.webp`. Looked at: the door (both shapes), the keel, the stern, the root wall, the stairs under the ribs, 6-1's last pool; DIRECT-64 looked too. Not looked at: Easy, and a played run.
-- **Frame time against 4-3, the line is 1.2; 6-9 was over it upright, the new reading is on its way.** 6-9: 1.28 upright (ENG-LIGHT, REPORTED; I read 1.40 upright and 1.15 sideways before their last saving), a cheaper veil is being made.
-  Upright / sideways, CHECKED unless marked: 6-1 1.04 / 1.11 (DIRECT-61, REPORTED), 6-2 0.71 to 0.96 / 0.93 to 0.99, 6-3 1.05 / 1.02, 6-4 with its sea in 1.11 / 1.08, 6-5 1.10 / 0.93, 6-6 1.00 / 1.00.
-  **6-8: 1.13 upright** with ENG-W6MUD's cure (1.25 before; REPORTED), 1.08 sideways. 6-7 is being measured. And the walk that reads them puts Pokey back when the gray takes a heart, so a part of its frames is the last flag's picture (ENG-W6MUD, on 6-6): the levels with
-  gray on their floor are to be read again on a bot's own road.
-- **6-7's two flat-cut trunks under the cellar's bank** are gone with its third cut (REPORTED, DIRECT-56). 6-9's pale squares on Easy are cured (606340e2a).
-- **6-7, two drawings** (DIRECT-56, READ-1): the thick roots that hang into the pool end in a round stub in open water; and as the cellar fills, the new blue stands beside the old gray on an upright line for a third
-  of a second.
+- **Frame time against 4-3, the line is 1.2** (upright / sideways, ENG-W6MUD's walk on a bot's own road, nobody put back; REPORTED, their da4deee8a and bde669307): 6-1 0.80 / 0.92, 6-4 with its sea in 0.98 / 1.04,
+  6-6 1.01 / 1.03, 6-7 0.93 / 0.96, 6-8 1.18 / 0.96, 6-9 1.09 / 0.99 (SCOUT-W6 and ENG-LIGHT, their 07fb2146a; it was 1.30 / 1.16). 6-2 0.63 / 0.87 (DIRECT-62, REPORTED). Mine, with the older walk: 6-3 1.05 / 1.02, 6-5 1.10 / 0.93. 6-8 upright has little room left.
+- **6-7: as the cellar fills, the new blue stands beside the old gray on an upright line** for a third of a second (DIRECT-56). The round root ends are cured.
 - **6-9's goal card has a long title**: sideways, the "Normal" chip goes to a second line.
 - **Worlds 1 to 5 lay some pictures across a view up to twice too wide** (`host.view.w` is in the world's px already, about 20 pieces divide it by the zoom again). Cured for World 6 alone; no live level may
   change now. Worth a job after release B: the same picture for less.
-- **KNOWN: `artUse.test.ts` is red on every World 6 branch.** Eight World 5 pictures nothing draws any more, from ENG-W5JOIN's a99f7d30b in the base under us. It waits for Matt's word; not mine to touch.
 - **Frame time was read on a machine with no graphics chip.** It can say "no dearer than before", not how a phone feels.
 - **In a level's own ground squares, two or three are still painted in play** (REL-51 has that for all worlds, after release B). The water itself now paints none.
 
@@ -42,7 +39,9 @@ All of it below is CHECKED by me unless it says REPORTED (a lane's own word).
 | on top of it | 816ba906a | 3264 of 3264, 102 of 102 | 414 of 414 on every toy (run on 339733796) | PASS, 36 of 36: 6-1, 6-5, 6-9 and fifteen toys, both shapes |
 | for DIRECT-64, 5:00 PM | 718442c62 | 3264 of 3264, 102 of 102 | ENG-BOTS2 on f2adf497c with the levels in: 144 of 144 home on eight levels (REPORTED) | PASS, 32 of 32: 6-1, 6-5 and fourteen toys, both shapes |
 | **the one hash, 5:27 PM** | **112f92b07** | 3264 of 3264, 102 of 102 (run on 7b5a65a2e; only drawing and tests since) | 450 of 450 on every toy | PASS, 38 of 38, two seas played wet (7b5a65a2e; the trunks' new look: ENG-STEPFOOT, 12 of 12) |
-| **all nine levels, 6:45 PM** | this commit | **2960 of 3264, 92 of 102: only 6-1 to 6-9 and 5-8 differ** (run on aaf1553f7) | see "The join of all nine" | PASS, 22 of 22: all nine, both seas in, both shapes (e66184f62) |
+| **the third push**, release B under it | this commit | against release B: 2976 of 3264, 93 of 102, only 6-1 to 6-9 (fe873bdbf, without 6-8's last); running on the whole | 6-8 and 6-2, 216 of 216 home on 082041f6f, five plays of 6-8 helped once (ENG-BOTS2, REPORTED) | World 6's own list running, 12 scenes of 22 passed as this is pushed |
+| **the second push** | 228fb277e | 2960 of 3264, 92 of 102: only 6-1 to 6-9 and 5-8 (run on f010b5816; since then a rope in 6-7, a flag in 6-9, the time model) | 1,296 plays of all nine levels, everybody home (718559c09, 1625f809a, 77d851ac4) | PASS, 20 of 20, both seas (da4deee8a; the otter, 6-8's stair, 6-7's last cut and two hearts and petals after it) |
+| **all nine levels, 6:45 PM** | 1625f809a | **2960 of 3264, 92 of 102: only 6-1 to 6-9 and 5-8 differ** (run on aaf1553f7) | see "The join of all nine" | PASS, 22 of 22: all nine, both seas in, both shapes (e66184f62) |
 
 Tests on it: 128 files of 128. Logs: `logs/push6-*`. **After it, for the join of all nine**: the gray waits for Pokey's first step after a put-back; the sea that carries Pokey (DIRECT-64's patch); no dark box under a bank's lip.
 
@@ -102,6 +101,10 @@ Every picture in `openWaterArt.ts`, `waterLightArt.ts`, `ringsArt.ts` and `theVA
 200 px, the round fish 112 px, the V 104 px. Cut from sheets the game ships: the otter, 104 px, and the piranha, 114 px. Nothing was spent.
 
 ## Learned
+- **A merge carries no [skip ci] unless you write it.** Git's own "Merge commit ..." started five whole runs on GitHub between 7:13 and 7:59 PM while release B needed the machines. Merge with `-m "... [skip ci]"`, and look
+  at the branch's run list after every push.
+- **My test list was 157 files of 1,163, and I called the join tested.** Ask first what GitHub runs, and say of every other file "not run". A handful of level rules (flags, hearts, petals, thin walls) lived there.
+- **A picture over the ground must know the ground's shape.** The gray was drawn over a box; the water's floors were known all along (`beds`). Any new thing drawn before Pokey asks them.
 - **Shoot a merge with a fresh page server.** Edited while it runs, vite hands the page two copies of a module: three times I judged a picture whose hour was not on.
 - **Look at the level, not the toy.** The banks, the smear, the pool's edge and the door were each found in a builder's level in minutes. My toys had none of them.
 - **World 5 had already cured two of these for itself** (`pillarHold`, the pits). Before curing: ask which world has it.
