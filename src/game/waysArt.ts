@@ -23,7 +23,7 @@ const round = (g: G, r0: number, r1: number, stops: ReadonlyArray<readonly [numb
 
 /** THE TWO WAYS LOOK DIFFERENT BEFORE HE HAS MOVED: outside it is evening, warm, open; inside it is cold and dark, bricks. `wall`: from the wall's own middle on it is inside */
 const OUT = { sky: ['#7b3f55', '#c46a5c', '#f0a070'], stone: '#8d5a55', top: '#e2a888', edge: '#54303a' } as const, IN = { back: '#232833', brick: '#2f3644', stone: '#525b6d', top: '#8b96ab', edge: '#171a22' } as const;
-export function drawTower(g: G, r: WaysLaid, wall: readonly [number, number], floors: readonly Platform[], out: { x: number; y: number }, v: { x0: number; y0: number; x1: number; y1: number }): void {
+export function drawTower(g: G, r: WaysLaid, wall: readonly [number, number], floors: readonly Platform[], out: { x: number; y: number } | null, v: { x0: number; y0: number; x1: number; y1: number }): void {
   const m = (wall[0] + wall[1]) / 2, top = r.top - 340, sky = g.createLinearGradient(0, top, 0, r.foot);
   OUT.sky.forEach((c, k) => sky.addColorStop(k / 2, c));
   g.fillStyle = sky; g.fillRect(v.x0, v.y0, v.x1 - v.x0, v.y1 - v.y0);
@@ -39,7 +39,7 @@ export function drawTower(g: G, r: WaysLaid, wall: readonly [number, number], fl
     slab(p, p.x, Math.min(p.x + p.width, m), OUT); slab(p, Math.max(p.x, m), Math.min(p.x + p.width, r.x1 + 24), IN); slab(p, Math.max(p.x, r.x1 + 24), p.x + p.width, OUT);
   }
   // the way out: an arch with the last light in it
-  g.fillStyle = OUT.edge; g.fillRect(out.x - 46, out.y - 130, 92, 130); g.fillStyle = '#fff0c8'; g.fillRect(out.x - 32, out.y - 114, 64, 114);
+  if (out) { g.fillStyle = OUT.edge; g.fillRect(out.x - 46, out.y - 130, 92, 130); g.fillStyle = '#fff0c8'; g.fillRect(out.x - 32, out.y - 114, 64, 114); }
 }
 /** a light round him, so that a dark man is seen before a dark wall and before the evening */
 export function drawHalo(g: G, x: number, y: number, inside: boolean): void {
@@ -59,6 +59,16 @@ export function drawDark(g: G, r: WaysLaid, d: { x0: number; x1: number; y0: num
     glow(g, `bar ${w}`, d.x0, q.y - 170, w, 174, (c) => { const l = c.createLinearGradient(0, 0, w, 0); l.addColorStop(0, 'rgba(255, 214, 150, 0.5)'); l.addColorStop(1, 'rgba(255, 214, 150, 0)'); c.fillStyle = l; c.beginPath(); c.moveTo(0, 156); c.lineTo(0, 174); c.lineTo(w, 100); c.lineTo(w, 0); c.closePath(); c.fill(); });
     g.globalAlpha = 1;
   });
+}
+/** the last door: a stone slab in a deep arch. It goes IN: smaller and darker, into the hall behind it, and to one side; `k` 0..1 */
+export function drawEndDoor(g: G, x: number, y: number, k: number): void {
+  const arch = (w: number, h: number) => { g.beginPath(); g.moveTo(x - w, y); g.lineTo(x - w, y - h + w); g.quadraticCurveTo(x - w, y - h, x, y - h); g.quadraticCurveTo(x + w, y - h, x + w, y - h + w); g.lineTo(x + w, y); g.closePath(); };
+  g.fillStyle = INK; arch(50, 146); g.fill(); g.fillStyle = SIDE; arch(47, 143); g.fill(); g.fillStyle = INK; arch(38, 130); g.fill(); g.fillStyle = '#15161f'; arch(35, 127); g.fill();
+  if (k >= 1) return;
+  // (first straight back, then aside)
+  const back = Math.min(1, k / 0.55), aside = Math.max(0, (k - 0.55) / 0.45), q = 1 - 0.2 * back; g.save(); arch(35, 127); g.clip(); g.translate(x + 74 * aside, y - 4 * back); g.scale(q, q);
+  g.fillStyle = INK; g.fillRect(-36, -128, 72, 128); g.fillStyle = STONE; g.fillRect(-34, -126, 68, 126); g.strokeStyle = DEEP; g.lineWidth = 3; g.strokeRect(-24, -112, 48, 98); g.beginPath(); g.arc(0, -66, 13, 0, 7); g.stroke();
+  g.fillStyle = `rgba(16, 17, 26, ${0.62 * back})`; g.fillRect(-36, -128, 72, 128); g.restore();
 }
 /** the window's shutter, down as far as it is */
 export function drawShutter(g: G, q: { x0: number; x1: number; y: number }, floor: number, down: number): void {

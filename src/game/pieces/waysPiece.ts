@@ -10,9 +10,9 @@ import { WORLD_VIEW_H } from '../cameraFollow.ts';
 import { breathNow } from '../faceStone.ts';
 import type { Man } from '../sentryMan.ts';
 import { drawSentryMan, warmSentries } from '../sentryArt.ts';
-import { crackHolds, newWays, restWays, shutHolds, inWind, showNow, slotLit, spotNear, stepWays, stoneHolds, windOf, windOn, type Him, type WaysEvent, type WaysLaid, type WaysRun } from '../twoWays.ts';
+import { atTop, crackHolds, newWays, restWays, shutHolds, inWind, showNow, slotLit, spotNear, stepWays, stoneHolds, windOf, windOn, type Him, type WaysEvent, type WaysLaid, type WaysRun } from '../twoWays.ts';
 import { drawHeroSloth } from '../vectorArt.ts';
-import { drawCrack, drawDark, drawFloorFace, drawHalo, drawPetal, drawShutter, drawSlot, drawLift, drawSpot, drawStone, drawTower, drawSpray, drawWave, drawWind, pushing } from '../waysArt.ts';
+import { drawCrack, drawDark, drawEndDoor, drawFloorFace, drawHalo, drawPetal, drawShutter, drawSlot, drawLift, drawSpot, drawStone, drawTower, drawSpray, drawWave, drawWind, pushing } from '../waysArt.ts';
 
 /** the picture opens this wide for the tower, times the usual upright one */
 const WIDE = 1.7;
@@ -67,6 +67,8 @@ export class WaysPiece implements StagePiece {
       const thumb = host.steer ?? 0, him: Him = { x: p.x, y: p.y, grounded: p.grounded, facing: p.facing, taps: tap, pushes: thumb !== 0 && thumb === p.facing && Math.abs(p.vx) < 30, stone: f.stones.findIndex((q) => q.id === on), crack: f.cracks.findIndex((q) => q.id === on), ...(host.view.y <= p.y && p.y <= host.view.y + host.view.h ? { sees: host.view.y } : {}) };
       stepWays(r, s, dt, him, host.easy, (what, id) => this.said(i, what, id, host));
       this.sync(i);
+      // (the top: he stands, looks down once, and turns to his friend; then his thumbs are his own again)
+      const top = atTop(r, s); if (top) { if (p.grounded) p.vx = 0; p.facing = top === 'down' ? r.ends.door!.edge : p.x < s.x ? 1 : -1; host.show(); }
       p.x += windOn(r, p.x, p.y, p.grounded) * dt;
       this.rung[i].forEach((t, k) => { this.rung[i][k] = t + dt; });
       const m = this.men[i];
@@ -83,6 +85,7 @@ export class WaysPiece implements StagePiece {
       if (host.view.w > host.view.h) { b.y0 = Math.min(p.y, s.y) - 130; b.y1 = Math.max(p.y, s.y) + 30; if (b.y1 - b.y0 > 400) { b.y0 = p.y - 130; b.y1 = p.y + 30; } }
       // (a stone he has called to the end of his climb is in the picture with him, from its slot's first light on)
       const c = r.stones.findIndex((q, k) => q.climb && (s.stones[k].heard >= 0 || (s.stones[k].out > 0 && !s.stones[k].good)) && p.y <= q.spot.floor + 4 && p.y > q.y - 20); if (c >= 0) b.y0 = Math.min(b.y0, r.stones[c].y - 104);
+      if (top === 'down') { b.y0 = p.y - 150; b.y1 = p.y + (host.view.w > host.view.h ? 190 : 330); }
       host.frame(b);
     });
   }
@@ -98,8 +101,13 @@ export class WaysPiece implements StagePiece {
     else if (what === 'wakes') { sound.playPuzzle('lift'); host.moment?.(`ways:${r.id}:awake`); }
     else if (what === 'gone') sound.playCrumble();
     else if (what === 'there') { sound.playLand(0.35); host.moment?.(`ways:${r.id}:there:${id}`); }
+    else if (what === 'door') { sound.playRock(); host.moment?.(`ways:${r.id}:door`); }
     else if (what === 'both up') { sound.playPuzzle('lift'); host.moment?.(`ways:${r.id}:both-up`); }
   }
+  /** the top's moment holds his thumbs */
+  stops(): boolean { return this.runs.some((s, i) => !!atTop(this.rows[i], s)); }
+  /** he has walked in at the last door */
+  ends(): boolean { return this.runs.some((s) => s.over); }
   respawn(host: PieceHost) { this.find(host); this.runs = this.rows.map((r) => restWays(r, host.player.y)); this.men = this.rows.map((r, i) => this.man(r, i)); this.rows.forEach((_r, i) => this.sync(i)); }
 
   /** in the wind he is bent from his feet up, and shaken (his shadow stays flat on the floor) */
@@ -126,7 +134,8 @@ export class WaysPiece implements StagePiece {
         r.stones.forEach((q, k) => { if (!s.stones[k].good && !r.changes.some((c, j) => c.shut && s.shut[j] < 1 && q.spot.floor === c.floor)) drawSpot(ctx, q.spot.looks > 0 ? q.x1 : q.x0, q.spot.floor - PAW, q.spot.looks, this.rung[i][k] / breath, near === k); });
         return;
       }
-      drawTower(ctx, r, this.wall(r), host.platforms, this.out, { x0: v.x - 60, y0, x1: v.x + v.w + 60, y1 });
+      drawTower(ctx, r, this.wall(r), host.platforms, r.ends.door ? null : this.out, { x0: v.x - 60, y0, x1: v.x + v.w + 60, y1 });
+      if (r.ends.door) drawEndDoor(ctx, r.ends.door.x, r.stands.find((q) => q.id === r.ends.stand)!.floor, s.inward);
       r.changes.forEach((c, k) => { if (c.shut && s.shut[k] > 0) drawShutter(ctx, c.shut, c.floor, s.shut[k]); });
       r.lifts.forEach((l, k) => drawLift(ctx, l.x0, l.x1, s.liftY[k], l === inner ? r.stands.find((q) => q.id === l.through.at(-1))!.floor - 150 : s.liftY[k]));
       r.cracks.forEach((c, k) => drawCrack(ctx, c.x0, c.x1, c.y, s.cracks[k].t, s.cracks[k].gone));

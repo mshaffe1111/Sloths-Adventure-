@@ -5,7 +5,8 @@ import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { newWays, restWays, shutHolds, stepWays, WAYS, waysFaults, waysMoments, type Him, type WaysEvent, type WaysRow } from './twoWays.ts';
-import { FOOT, footRow } from './direct/footHarness.ts';
+import { layDirect } from './direct/lay.ts';
+import { FOOT, FOOT_TOY, footLayout, footRow } from './direct/footHarness.ts';
 import { TOWER, WAYS_ROW } from './direct/waysHarness.ts';
 import { breathNow } from './faceStone.ts';
 import { RealPlay, withFixtureConfig } from './realPlay.ts';
@@ -105,7 +106,20 @@ test('STOREY 9: down past its first tile costs the climb back, and a heart on No
   }
 });
 
+test('THE TOP: side by side he looks down once, turns, and his friend is there; the breath over, the moss, and the door goes in; only then does the level end, as he walks into it; whatever his thumbs do', () => {
+  for (const s of ['normal', 'easy'] as const) for (const mash of [false, true]) onFoot(s, () => {
+    const q = climber(), e = q.r.e as unknown as { pieceHost: Parameters<typeof q.k.respawn>[0]; exitTotemReached: boolean }; Object.assign(q.p, { x: x(120), y: y(FOOT.storey), vx: 0, vy: 0, grounded: true }); q.k.respawn(e.pieceHost); let n = 0;
+    // (his friend not there yet: over at the door nothing happens, however long)
+    Object.assign(q.p, { x: x(FOOT.last), y: y(FOOT.storey), vx: 0, vy: 0, grounded: true }); for (let i = 0; i < 90; i++) q.frame(); assert.ok(!e.exitTotemReached && q.s().inward === 0 && !q.k.stops()); Object.assign(q.p, { x: x(120), y: y(FOOT.storey) });
+    while (q.s().at !== 'in2' && n++ < 200) q.frame(q.X() > 55 ? { left: true } : {}); Object.assign(q.p, { x: x(400), y: y(FOOT.storey), vx: 0, vy: 0, grounded: true }); while (!(q.s().end >= 0) && n++ < 400) q.frame({ right: true });
+    const t0 = q.t, at = q.X(), faces: Array<[number, number]> = []; let walked = 0; for (let i = 0; i < 200 && !e.exitTotemReached; i++) { q.frame({ right: true, ...(mash ? { press: i % 5 === 0, jump: i % 5 < 3 } : {}) }); if (!q.s().ended) { faces.push([q.t - t0, q.p.facing]); walked = Math.max(walked, Math.abs(q.X() - at)); assert.ok(q.s().idle < 0.1 && q.s().face === -1, 'he is on his feet, and looks at him'); } }
+    const when = (w: string) => q.k.log.find((l) => l.what === w)!.t, L = ['looks down', 'turns', 'both up', 'door'].map(when); assert.ok(L.every((t, i) => !i || t > L[i - 1])); assert.ok(Math.abs(L[2] - L[0] - breathNow(s === 'easy')) < 0.1 && Math.abs(L[1] - L[0] - WAYS.down) < 0.1);
+    assert.ok(faces.filter(([t]) => t > 0.1 && t < WAYS.down - 0.1).every(([, f]) => f === -1) && faces.filter(([t]) => t > WAYS.down + 0.1).every(([, f]) => f === 1), `${s} ${mash}`); assert.ok(walked < 12, `he stands: ${walked.toFixed(0)} px`); assert.ok(e.exitTotemReached && q.t - t0 < 4.8, `${s} ${mash}: over after ${(q.t - t0).toFixed(1)} s`);
+  });
+});
+
 test('rows laid wrong say so', () => {
   const r = footRow('normal'); assert.deepEqual(waysFaults(r), []); assert.match(waysFaults({ ...r, starts: 'in0' }).join(), /his own door at the foot is at 'out0', and he waits at 'in0'/); assert.match(waysFaults({ ...r, stones: r.stones.map((q) => ({ ...q, climb: undefined })) }).join(), /over 151 he does not get up safely/);
+  assert.match(waysFaults({ ...r, ends: { ...r.ends, door: { x: x(540), edge: 1 } } }).join(), /his friend stands in it/); const L = footLayout('normal'); assert.throws(() => layDirect(threadFixtureLevel(FOOT_TOY), { ...L, endsSelf: undefined }, 'normal'), /a tower's last door ends its level by itself/);
   assert.match(waysFaults({ ...r, lifts: [{ ...r.lifts[0], through: ['in1', 'in2'] }] }).join(), /no lift goes up from 'in0'/); assert.match(waysFaults({ ...r, rests: [{ floor: 0, at: 'no' }] }).join(), /the flag at y 0: he has no stand 'no'/); assert.match(waysFaults({ ...r, changes: r.changes.map((c) => ({ ...c, foot: true as const })) }).join(), /he would stay at 'in0' for good/);
 });

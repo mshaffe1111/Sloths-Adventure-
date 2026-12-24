@@ -28,6 +28,8 @@ export const WAYS = {
   reach: 24, push: 0.15,
   /** Pokey at a spot: this near it (px); he knocks again only after he has been this far from it (px) */
   spot: 34, away: 40,
+  /** he has walked into the last door: this near its middle (px) */ walks: 44,
+  /** at the top he looks down so long (s), and the door goes in so long after the moss is up, in so long (s) */ down: 1.1, door: 0.5, inward: 0.7,
   /** awake at the foot he looks at Pokey so long before he goes (s) */ looks: 0.8,
   /** a stone at the end of his climb waits so long past the breath till he can see it (s) */ unseen: 1.5,
   /** a cracked tile holds so long from his first foot on it, and is whole again so long after it went (s) */
@@ -61,17 +63,20 @@ export interface WaysRow {
   x0: number; x1: number; foot: number; top: number;
   stands: readonly StandRow[]; lifts: readonly LiftRow[]; stones: readonly StoneRow[]; treads: readonly TreadRow[]; changes: readonly ChangeRow[]; cracks: readonly CrackRow[];
   /** where he waits at the foot, and the stand that ends it: Pokey beside him there (this near, px), and a breath later his moss goes up */
-  starts: string; /** he sleeps there, standing, till Pokey knocks: on him, or on any wall in his reach (what he was asked for is kept) */ asleep?: true; ends: { stand: string; near: number };
+  starts: string; /** he sleeps there, standing, till Pokey knocks: on him, or on any wall in his reach (what he was asked for is kept) */ asleep?: true; ends: { stand: string; near: number; door?: EndDoor };
   winds?: readonly WindRow[];
   /** the flags on the way: whoever comes back at this floor finds his friend at this stand, awake, and all under them as they had left it (DIRECT-68: he was at the foot again, and Pokey halfway up) */
   rests?: ReadonlyArray<{ floor: number; at: string }>;
   /** the dark inside: a picture, and never over him */
   dark?: { x0: number; x1: number; y0: number; y1: number };
 }
+/** THE TOP (SCOUT-W7's plan, the lead: nobody says a word there): as the two of them stand side by side Pokey looks down over the edge, on side `edge`, once; he turns to tell somebody, and somebody is there;
+ *  as the breath is over his friend's moss goes up, and the door behind them, its middle at `x`, goes IN. The level is over as Pokey walks into it (a level that `endsSelf`) */
+export interface EndDoor { x: number; edge: 1 | -1 }
 /** with the stage's own floors for its lifts, stones and tiles (ids) */
 export interface WaysLaid extends WaysRow { liftIds: number[]; stoneIds: number[]; crackIds: number[]; shutIds: number[] }
 
-export type WaysEvent = 'knock' | 'kept' | 'pushes' | 'out' | 'in' | 'for good' | 'tread' | 'left it' | 'lifts' | 'waits' | 'there' | 'changes' | 'shut' | 'cracks' | 'gone' | 'whole' | 'sits' | 'both up' | 'hears' | 'wakes';
+export type WaysEvent = 'knock' | 'kept' | 'pushes' | 'out' | 'in' | 'for good' | 'tread' | 'left it' | 'lifts' | 'waits' | 'there' | 'changes' | 'shut' | 'cracks' | 'gone' | 'whole' | 'sits' | 'both up' | 'hears' | 'wakes' | 'looks down' | 'turns' | 'door';
 type Doing = 'sleeps' | 'waits' | 'pushes' | 'back' | 'rides' | 'changes';
 export interface WaysRun {
   t: number;
@@ -92,7 +97,8 @@ export interface WaysRun {
   slid: number; shows: number;
   /** he has heard the knock that wakes him, so long ago (s; NaN: he sleeps, or never slept); his eyes (0..1); he has seen Pokey, awake at the foot, so long (s) */
   woken: number; eyes: number; seen: number;
-  end: number; ended: boolean;
+  /** `end`: they stand side by side so long (s); `inward`: how far the last door has gone in (0..1); `over`: he has walked into it */
+  end: number; ended: boolean; after: number; inward: number; over: boolean;
 }
 const stand = (r: WaysRow, id: string): StandRow => r.stands.find((q) => q.id === id)!;
 const rank = (r: WaysRow, id: string): number => r.stands.findIndex((q) => q.id === id);
@@ -100,7 +106,7 @@ const rank = (r: WaysRow, id: string): number => r.stands.findIndex((q) => q.id 
 export function newWays(r: WaysRow): WaysRun {
   const s = stand(r, r.starts);
   return { t: 0, at: s.id, doing: r.asleep ? 'sleeps' : 'waits', since: 0, woken: NaN, eyes: r.asleep ? 0 : 1, seen: 0, x: s.x, y: s.floor, face: s.wall < s.x ? -1 : 1, idle: 0, gone: 0, going: false, stones: r.stones.map(() => ({ out: 0, stay: 0, heard: NaN, kept: false, pushed: false, good: false })), push: -1,
-    treads: r.treads.map(() => ({ heard: NaN, eyes: 0, done: false, on: false })), away: r.stones.map(() => true), liftY: r.lifts.map((l) => stand(r, l.through[0]).floor), cracks: r.cracks.map(() => ({ t: NaN, gone: 0 })), shut: r.changes.map(() => 0), slid: -1, shows: NaN, end: NaN, ended: false };
+    treads: r.treads.map(() => ({ heard: NaN, eyes: 0, done: false, on: false })), away: r.stones.map(() => true), liftY: r.lifts.map((l) => stand(r, l.through[0]).floor), cracks: r.cracks.map(() => ({ t: NaN, gone: 0 })), shut: r.changes.map(() => 0), slid: -1, shows: NaN, end: NaN, ended: false, after: 0, inward: 0, over: false };
 }
 /** the slot a stone will come out of, lit from the knock till the stone moves: 0 dark, then at once half, whole as the breath ends (a knock that is kept: half, till he has come) */
 export const slotLit = (s: WaysRun, i: number, easy: boolean): number => { const q = s.stones[i]; return Number.isNaN(q.heard) ? 0 : 0.5 + 0.5 * (q.kept ? 0 : Math.min(1, q.heard / breathNow(easy))); };
@@ -125,6 +131,8 @@ export interface Him { x: number; y: number; grounded: boolean; facing: number;
   /** he walks against a wall, or taps, this step */ pushes: boolean; taps: boolean;
   /** what he stands on: a stone, or a cracked tile (its number; -1 none) */ stone: number; crack: number;
   /** the picture's upper edge (px; unset: it sees all) */ sees?: number }
+/** the top's moment: he stands, and looks down over the edge, then round to his friend; null: his thumbs are his own */
+export const atTop = (r: WaysRow, s: WaysRun): 'down' | 'friend' | null => (!r.ends.door || s.ended || !(s.end >= 0) ? null : s.end < WAYS.down ? 'down' : 'friend');
 /** he is up on a stone's small climb: over the floor he knocked on, and not yet past the stone */
 export const climbing = (q: StoneRow, him: Pick<Him, 'y'>): boolean => him.y < q.spot.floor - 24 && him.y > q.y - 220;
 
@@ -257,9 +265,16 @@ function stepRest(r: WaysRow, s: WaysRun, dt: number, him: Him, easy: boolean, s
     if (q.t >= WAYS.crack) { q.gone = dt; say('gone', String(i)); }
   });
   // ── the top: the two of them
+  const door = r.ends.door;
+  if (s.ended && door && s.inward < 1) { s.after += dt; if (s.after >= WAYS.door) { if (!s.inward) say('door', r.ends.stand); s.inward = Math.min(1, s.inward + dt / WAYS.inward); } }
+  if (door && s.inward >= 1 && Math.abs(him.x - door.x) < WAYS.walks && Math.abs(him.y - stand(r, r.ends.stand).floor) < 24) s.over = true;
   if (!s.ended) {
-    const e = stand(r, r.ends.stand);
-    if (s.at === r.ends.stand && s.doing === 'waits' && him.grounded && Math.abs(him.x - e.x) < r.ends.near && Math.abs(him.y - e.floor) < 24) s.end = Number.isNaN(s.end) ? 0 : s.end + dt; else s.end = NaN;
+    const e = stand(r, r.ends.stand), was = s.end;
+    // (with a door it is a moment of its own: once it has begun, a hop does not begin it again)
+    if (s.at === r.ends.stand && s.doing === 'waits' && (him.grounded || (door && s.end > 0)) && Math.abs(him.x - e.x) < r.ends.near && Math.abs(him.y - e.floor) < (door && s.end > 0 ? 260 : 24)) s.end = Number.isNaN(s.end) ? 0 : s.end + dt; else s.end = NaN;
+    // (he is on his feet for it, and looks at him)
+    if (door && s.end >= 0) { s.idle = 0; s.face = him.x < s.x ? -1 : 1; }
+    if (door && Number.isNaN(was) && s.end === 0) say('looks down', e.id); if (door && was < WAYS.down && s.end >= WAYS.down) say('turns', e.id);
     if (s.end >= breath) { s.ended = true; say('both up', r.ends.stand); }
   }
 }
@@ -275,7 +290,7 @@ export function layWays(r: WaysRow, put: (p: Omit<Platform, 'id'>) => { id: numb
     shutIds: r.changes.map((c) => (c.shut ? solid(c.shut.x0, c.shut.y, c.shut.x1 - c.shut.x0, c.floor - c.shut.y, true) : -1)),
   };
 }
-export const waysMoments = (rows: readonly WaysRow[]): string[] => rows.flatMap((r) => [...r.stands.map((p) => `ways:${r.id}:there:${p.id}`), ...r.stones.map((k) => `ways:${r.id}:out:${k.id}`), ...r.treads.map((k) => `ways:${r.id}:tread:${k.id}`), `ways:${r.id}:both-up`, ...(r.asleep ? [`ways:${r.id}:awake`] : [])]);
+export const waysMoments = (rows: readonly WaysRow[]): string[] => rows.flatMap((r) => [...r.stands.map((p) => `ways:${r.id}:there:${p.id}`), ...r.stones.map((k) => `ways:${r.id}:out:${k.id}`), ...r.treads.map((k) => `ways:${r.id}:tread:${k.id}`), `ways:${r.id}:both-up`, ...(r.asleep ? [`ways:${r.id}:awake`] : []), ...(r.ends.door ? [`ways:${r.id}:door`] : [])]);
 
 /** what is wrong with one, in words */
 export function waysFaults(r: WaysRow): string[] {
@@ -287,6 +302,7 @@ export function waysFaults(r: WaysRow): string[] {
     if ((q.from === 'left' ? q.x0 : q.x1) !== (q.from === 'left' ? Math.min(q.x0, q.x1) : Math.max(q.x0, q.x1))) bad.push(`stone '${q.id}' lies the wrong way round`);
   }
   for (const c of r.changes) { if (c.foot && c.from !== r.starts) bad.push(`his own door at the foot is at '${c.from}', and he waits at '${r.starts}'`); if (c.foot === 'up' && !r.lifts.some((l) => l.through.slice(0, -1).includes(c.to))) bad.push(`his own door at the foot: no lift goes up from '${c.to}'`); need(c.from, 'they change sides'); need(c.to, 'they change sides'); if (ids.has(c.from) && ids.has(c.to) && stand(r, c.from).floor !== stand(r, c.to).floor) bad.push(`they change sides from '${c.from}' to '${c.to}': he never hops`); }
+  if (r.ends.door && ids.has(r.ends.stand) && Math.abs(r.ends.door.x - stand(r, r.ends.stand).x) < 70) bad.push(`the last door at x ${r.ends.door.x}: his friend stands in it (70 px or more from him)`);
   for (const q of r.rests ?? []) need(q.at, `the flag at y ${q.floor}`);
   for (const q of r.treads) if (need(q.by, `face '${q.id}'`) && !r.lifts.some((l) => l.through.slice(0, -1).includes(q.by))) bad.push(`face '${q.id}': no lift goes up from '${q.by}'`);
   // (every stand but the last has a way on: a face or a change of sides)
