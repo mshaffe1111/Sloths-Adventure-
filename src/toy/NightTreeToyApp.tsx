@@ -10,5 +10,7 @@ const TOY: Toy = {
   // (it does not say how: does he bump before anybody has said so?)
   line: 'They should be in bed.',
   gone: (pieces) => !!(pieces.find((q) => q.kind === 'nightTree') as unknown as NightTreePiece | undefined)?.log.some((e) => e.what === 'bump'),
+  // (he sleeps; a while of nothing but that, and then the button)
+  ends: (pieces) => { const T = (pieces.find((q) => q.kind === 'nightTree') as unknown as NightTreePiece | undefined)?.tree; return !!T && !T.r.next && T.him.bed > 5; },
 };
 export default function App() { return <ToyPage toy={TOY} />; }

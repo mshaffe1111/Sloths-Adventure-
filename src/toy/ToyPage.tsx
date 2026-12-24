@@ -15,7 +15,7 @@ import { threadFixtureLevel } from '../game/threadFixtureStage.ts';
 import { sound } from '../game/audio.ts';
 
 /** a toy: its stage's id, what it has to choose from, how each is laid, and the one line he is told until `gone` says he has seen it */
-export interface Toy { id: string; ways: ReadonlyArray<readonly [string, string]>; lay(way: string, setting: 'normal' | 'easy', seed: number): DirectLayout; line: string; gone(pieces: ReadonlyArray<{ kind: string }>): boolean; /** the line only while he is here (unset: from the start) */ here?(x: number, way: string): boolean }
+export interface Toy { id: string; ways: ReadonlyArray<readonly [string, string]>; lay(way: string, setting: 'normal' | 'easy', seed: number): DirectLayout; line: string; gone(pieces: ReadonlyArray<{ kind: string }>): boolean; /** the line only while he is here (unset: from the start) */ here?(x: number, way: string): boolean; /** it is over, and stays as it is: the button, low, nothing over the picture */ ends?(pieces: ReadonlyArray<{ kind: string }>): boolean }
 
 export function ToyPage({ toy }: { toy: Toy }) {
   const canvas = React.useRef<HTMLCanvasElement>(null);
@@ -27,13 +27,14 @@ export function ToyPage({ toy }: { toy: Toy }) {
   const [open, setOpen] = React.useState(false);
   const [done, setDone] = React.useState(false);
   const [told, setTold] = React.useState(true);
+  const [rests, setRests] = React.useState(false);
   const [here, setHere] = React.useState(!toy.here);
   const [muted, setMuted] = React.useState(sound.isMuted);
 
   const start = React.useCallback(() => {
     if (!canvas.current) return;
     engine.current?.stop();
-    setOpen(false); setDone(false); setTold(true);
+    setOpen(false); setDone(false); setRests(false); setTold(true);
     setDifficulty(easy.current ? 'easy' : 'normal');
     const n = seed.current++, none = () => {};
     DIRECT_LEVELS[toy.id] = { id: toy.id, layouts: [{ normal: toy.lay(kind.current, 'normal', n), easy: toy.lay(kind.current, 'easy', n) }] };
@@ -49,7 +50,7 @@ export function ToyPage({ toy }: { toy: Toy }) {
     start();
     // (the line goes the moment the picture opens: nothing lies over it)
     let raf = 0;
-    const look = () => { raf = requestAnimationFrame(look); const f = (engine.current as unknown as { pieces: Array<{ kind: string }> } | null)?.pieces; if (f && toy.gone(f)) setTold(false); if (toy.here && f) setHere(toy.here((engine.current as unknown as { player: { x: number } }).player.x, kind.current)); };
+    const look = () => { raf = requestAnimationFrame(look); const f = (engine.current as unknown as { pieces: Array<{ kind: string }> } | null)?.pieces; if (f && toy.gone(f)) setTold(false); if (f && toy.ends?.(f)) setRests(true); if (toy.here && f) setHere(toy.here((engine.current as unknown as { player: { x: number } }).player.x, kind.current)); };
     look();
     (window as unknown as { __toy?: unknown }).__toy = { engine: () => engine.current };
     return () => { cancelAnimationFrame(raf); engine.current?.stop(); };
@@ -58,9 +59,9 @@ export function ToyPage({ toy }: { toy: Toy }) {
   return (
     <div className="ft">
       <canvas ref={canvas} className="ft-canvas" />
-      {!done && <ControlSwitch inputEngine={input} world={7} />}
+      {!done && !rests && <ControlSwitch inputEngine={input} world={7} />}
       <button type="button" className="ft-chip" aria-label="Switch" aria-expanded={open} onClick={() => setOpen(!open)}>•••</button>
-      {told && here && !done && !open && <p className="ft-line">{toy.line}</p>}
+      {told && here && !done && !rests && !open && <p className="ft-line">{toy.line}</p>}
       {open && (
         <div className="ft-pick" role="dialog" aria-label="The toy">
           {toy.ways.map(([k, name]) => <button type="button" key={k} className={kind.current === k ? 'on' : ''} onClick={() => { kind.current = k; start(); }}>{name}</button>)}
@@ -70,8 +71,8 @@ export function ToyPage({ toy }: { toy: Toy }) {
           </div>
         </div>
       )}
-      {done && (
-        <div className="ft-over">
+      {(done || rests) && (
+        <div className={rests ? 'ft-over ft-low' : 'ft-over'}>
           <button type="button" className="ft-again" aria-label="Play again" onClick={start}>
             <svg viewBox="0 0 60 60" width="60" height="60" aria-hidden="true"><path d="M46 22 A19 19 0 1 0 49 34" fill="none" stroke="#26262b" strokeWidth="6" strokeLinecap="round" /><path d="M34 22 L48 23 L48 9 Z" fill="#26262b" /></svg>
           </button>
@@ -95,5 +96,8 @@ const CSS = `
 .ft-row { display: flex; gap: 8px; }
 .ft-row > button { flex: 1; }
 .ft-over { position: absolute; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; background: rgba(217, 217, 222, 0.6); }
+.ft .ft-low { background: none; align-items: flex-end; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 5%); pointer-events: none; animation: ft-in 0.8s ease-out; }
+.ft .ft-low .ft-again { pointer-events: auto; }
+@keyframes ft-in { from { opacity: 0; } to { opacity: 1; } }
 .ft .ft-again { width: 104px; height: 104px; border-radius: 56px; display: grid; place-items: center; background: #fffbe8; }
 `;

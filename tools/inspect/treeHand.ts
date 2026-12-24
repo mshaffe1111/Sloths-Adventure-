@@ -59,7 +59,7 @@ export class TreeHand {
   private miss = { x: 0, vy: 0 };
   private due: Pad[] = [];
   pad(p: Me): Pad {
-    if (!this.thumb) return this.want(p);
+    if (!this.thumb) { this.step++; return this.want(p); }
     // (he knows his thumbs are late, and goes by where he will be: running on, or in the air by his rise)
     this.step++;
     const me = this.soonMe(p), now = this.want(me);
@@ -100,6 +100,7 @@ export class TreeHand {
     this.long++;
     const now = this.after >= 0 ? T.beasts[this.after] : undefined, lies = seen.some((b, i) => b.mode === 'over' && b.t > 2 && T.beasts[i].mode === 'over');
     if (lies || now?.mode === 'over') { if (now?.mode !== 'over') { this.after = this.pick(p, seen, me); this.long = 0; } }
+    else if (this.chases) return this.chase(p, seen, me);
     else {
       // (nobody lies: where will somebody walk over a place it can be at in time)
       if (this.meet === null || this.long >= 10) { this.meet = this.ahead(p, me) ?? this.ahead(p, me, true); this.after = this.meet?.i ?? -1; this.long = 0; this.aim = (this.rnd() - 0.5) * 16; this.off = Math.round((this.rnd() - 0.5) * 8); }
@@ -127,6 +128,21 @@ export class TreeHand {
     return {};
   }
   private lean: Pad = {};
+  /** CHASE=1: he does not look ahead. He runs after the nearest one, under where he SEES her, and hops when she is over him; to and fro, as she turns. (W8-PITCH-1 went to and fro like that for most of a
+   *  minute, where the hand that looks ahead never waited) */
+  private chases = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env?.CHASE === '1';
+  private hopped = -99;
+  private chase(p: Me, seen: Beast[], me: number): Pad {
+    // (a flick holds the leap long enough for a whole one)
+    if (this.step - this.hopped <= 4) return { jump: true };
+    const up = seen.map((b, i) => ({ b, i })).filter(({ b }) => b.mode === 'stroll' && b.up > 0);
+    if (!up.length) return this.dodge(p, seen, this.idle(p, me));
+    const cost = (b: Beast) => Math.abs(b.up - 1 - me) * 400 + Math.abs(b.x - p.x); up.sort((q, z) => cost(q.b) - cost(z.b));
+    const now = up.find((q) => q.i === this.after) && this.long < 90 ? up.find((q) => q.i === this.after)! : (this.long = 0, up[0]), b = now.b; this.after = now.i;
+    if (b.up - 1 !== me) return this.dodge(p, seen, this.travel(p, me, b.up - 1, b.x));
+    if (Math.abs(b.x - p.x) < 34 && this.step - this.hopped > 14 + this.thumb && !this.loud(b.up, p.x)) { this.hopped = this.step; return { press: true, jump: true }; }
+    return this.dodge(p, seen, this.to(p, b.x, 12));
+  }
   /** the last one has fluttered off so often that he looks for another way (GUESS: how often; 99: he never does, and waits till she is tired) */
   private fled(T: NightTree): boolean { const n = Number((globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env?.GUESS ?? 3), left = T.beasts.filter((b) => b.mode !== 'bed'); return left.length === 1 && left[0].wings && left[0].mode === 'stroll' && this.P.log.filter((e) => e.what === 'flutter').length >= n; }
   /** to and fro across the gap by the nest */

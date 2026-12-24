@@ -8,6 +8,7 @@ import type { FocusBox, PieceHost, PieceKind, PieceLayer, StagePiece } from '../
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { Collectible, Platform } from '../types.ts';
 import { drawLoosePetal } from '../chairArt.ts';
+import { FreshThumb } from '../freshThumb.ts';
 import { CEIL, holdUnder } from '../ceilingStone.ts';
 import { boughY, NightTree, sideAt, topOf, TREE, treeSlabs, type NightTreeRow, type TreeEvent, type TreeHold } from '../nightTree.ts';
 import { drawNightTree, drawTreeFront } from '../nightTreeArt.ts';
@@ -36,6 +37,7 @@ export class NightTreePiece implements StagePiece {
   private knocked: { up: number; x: number } | null = null;
   /** his paws have a bough's end: where they take him (x), and its top */
   private haul: { to: number; y: number } | null = null;
+  private fresh: FreshThumb | null = null;
   hold: TreeHold = { held: false, hidden: false, to: null, toss: 0 };
   private at = { x: 0, y: 0 };
 
@@ -60,6 +62,8 @@ export class NightTreePiece implements StagePiece {
     if (s.out.some((e) => e.what === 'night')) {
       for (const q of this.petals) { q.it.collected = true; q.from = null; q.given = false; }
       if (this.laid.next) { this.plant(this.laid.next); const n = this.tree.r, h = this.tree.hollows.find((q) => !q.up)!; s.hold.to = { x: h.x - h.end * (TREE.half + 60), y: n.floor, d: -h.end as -1 | 1 }; this.tree.him.safe = 1.5; }
+      // (he wakes with the thumb still down that put him to bed: he stands till a new one)
+      (this.fresh ??= new FreshThumb(host)).setBack();
     }
     for (const q of this.petals) if (q.from && !q.it.collected) { const u = Math.min(1, (host.t - q.at) / PETAL.t); q.it.x = q.from.x - q.from.end * PETAL.far * u; q.it.y = q.from.y - PETAL.lies - 4 * PETAL.high * u * (1 - u); }
     if (s.hold.to) { Object.assign(p, { x: s.hold.to.x, y: s.hold.to.y, vx: 0, vy: 0, facing: s.hold.to.d }); this.at = { x: p.x, y: p.y }; }
@@ -131,6 +135,7 @@ export class NightTreePiece implements StagePiece {
       if (q.knocked >= 0) this.knocked = { up, x: p.x };
     }
   }
+  holdsHim() { return !!this.fresh?.holds(); }
   respawn() { this.was = null; this.haul = null; this.stood = -Infinity; }
   /** in a hollow he is not to be seen; asleep in his own, nightTreeArt.ts draws him there */
   drawHero() { return this.hold.hidden; }

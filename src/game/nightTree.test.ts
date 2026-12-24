@@ -39,7 +39,7 @@ test('so near is near enough and no nearer: 45 px from his head it goes over, 46
 test('the lowest bough: when nothing over it is open she stays up on it and paces, his to bump, and does not run off its short end at once; and her hops keep to it; with an open one higher up she goes on', () => {
   const low = R.hollows.map((_, i) => i).filter((i) => ![H(1, 1), H(0, -1), H(0, 1)].includes(i));
   for (const kind of ['tayra', 'ocelot', 'harpy'] as const) for (const easy of [false, true]) {
-    const on = (full: number[]) => { const t = tree([{ kind, up: 1, x: 530, d: -1 }], full, easy); let f = 0; for (; f < 600 && t.beasts[0].up === 1 && t.beasts[0].x > L + 479; f++) t.step(DT, FAR); return f / 30; };
+    const on = (full: number[]) => { const t = tree([{ kind, up: 1, x: 530, d: -1 }], full, easy); let f = 0; for (; f < 600 && t.beasts[0].up === 1 && t.beasts[0].x > L + 479; f++) { t.dull = 0; t.step(DT, FAR); } return f / 30; }; // (dull = 0: her walking alone)
     assert.ok(on(low) > TREE.walks - 0.1 && on(low) < TREE.walks + 4, `${kind}: on the short bough ${on(low).toFixed(1)} s`); assert.ok(on([]) < 3, `${kind}: with open ones higher up ${on([]).toFixed(1)} s`);
   }
 });
@@ -92,11 +92,12 @@ const y = tree([{ kind: 'tayra', up: 3, x: 60 }]), z = y.beasts[0]; z.awake = 11
 test('NEVER A DEAD END: where every hollow from her storey down is full she goes up the bark, of herself and when she is rolled at it, under an open one if there is one, and sits a while; and from any place, whatever is full, somebody gets to a storey with an open one', () => {
   const low = [H(0, -1), H(0, 1), H(1, -1), H(1, 1)], t = tree([{ kind: 'tayra', up: 1, x: 300, over: true }], [...low, H(2, 1)]);
   assert.ok(has(roll(t, 0, -1, 1.5), 'climbs')); run(t, 1); assert.ok(t.beasts[0].up === 2 && t.beasts[0].sits > 0 && t.beasts[0].x < L + 80, 'up on the stub, by the open one'); const x = t.beasts[0].x; run(t, 0.5); assert.equal(t.beasts[0].x, x, 'she sits');
+  // (dull = 0: her walking alone is asked here, not that she nods off when nothing happens)
   // (all the ways the hollows can be full with one or two open, she strolling on every storey, by herself: she comes to an open one's storey, and is not for ever where no bump tells)
   let n = 0, longest = 0;
   for (let a = 0; a < 8; a++) for (let b = a; b < 8; b++) for (const kind of ['tayra', 'ocelot', 'harpy'] as const) for (const up of [0, 1, 2, 3]) {
     const full = R.hollows.map((_, i) => i).filter((i) => i !== a && i !== b), s = tree([{ kind, up, x: up === 2 ? 400 : 100 }], full), q = s.beasts[0], want = new Set([R.hollows[a].up, R.hollows[b].up]); let dark = 0, there = false; n++;
-    for (let f = 0; f < 60 * 30; f++) { s.step(DT, FAR); if (q.mode === 'stroll' && q.up > 0) dark = 0; else dark += DT; longest = Math.max(longest, dark); if (q.up > 0 && want.has(q.up)) there = true; }
+    for (let f = 0; f < 60 * 30; f++) { s.dull = 0; s.step(DT, FAR); if (q.mode === 'stroll' && q.up > 0) dark = 0; else dark += DT; longest = Math.max(longest, dark); if (q.up > 0 && want.has(q.up)) there = true; }
     assert.ok(there || (want.size === 1 && want.has(0)), `${kind} from ${up}, open ${a} ${b}: never there`);
   }
   assert.ok(n === 432 && longest < 7, `${n}: nobody to bump for ${longest.toFixed(1)} s`);
@@ -312,5 +313,27 @@ test('TWO FRIENDS: she who comes to look is not bumped over, she only hops; and 
     // (her friend is not out yet: she gets up again in the end; and with her friend on another bough she goes in by herself)
     const l = twins(set); l.on(60, 200); Object.assign(l.a, { mode: 'over', t: 3, x: r.x + 31 }); Object.assign(l.b, { mode: 'home', t: 2, up: -1 }); l.t.beasts.slice(2).forEach((z) => { z.mode = 'bed'; }); let k = 0; for (; k < 20 && l.a.mode === 'over'; k += DT) l.t.step(DT, FAR); assert.ok(k < 12);
     const o = twins(set); o.on(60, 200); Object.assign(o.a, { mode: 'over', t: 7 }); Object.assign(o.b, { up: 1, y: boughY(r, 1) }); roll(o.t, y, o.a.x + 45, 1, () => (o.a.mode as string) === 'bed'); assert.equal(o.a.mode as string, 'bed');
+  }
+});
+
+// (W8-PITCH-1's five, 12-24)
+test('IT HAS AN END: in the last tree he sleeps on, nobody gets up again, and no thumb wakes him; and at the next tree, the old thumb still down, he stands till a new one', () => {
+  const { r, P } = toy('w88'); const bed = () => { const T = P.tree, h = T.hollows.find((q) => !q.up)!; let k = 0; T.beasts.forEach((b, i) => { const pal = T.r.beasts[i].twin ? T.beasts[i - 1].hollow : -1; if (T.hollows[k] === h) k++; const at = pal >= 0 ? pal : k++; Object.assign(b, { mode: 'bed', hollow: at, x: T.hollows[at].x, y: T.hollows[at].y, up: -1 }); T.hollows[at].full ??= i; }); r.stand(h.x - h.end * 70, T.r.floor); };
+  for (let n = 0; n < 2; n++) { const was = P.tree; bed(); let f = 0; for (; f < 200 && P.tree === was; f++) r.frame({ right: true }); assert.ok(P.tree !== was, 'the next tree'); const x = r.p.x; for (f = 0; f < 45; f++) r.frame({ right: true }); assert.ok(Math.abs(r.p.x - x) < 3, `the old thumb: ${r.p.x - x}`); wait(r, 2); for (f = 0; f < 12; f++) r.frame({ left: true }); assert.ok(r.p.x < x - 15, 'a new one'); }
+  bed(); for (let f = 0; f < 60; f++) r.frame({ right: true }); assert.ok(P.tree.him.bed > 0); for (let f = 0; f < 60 * 30; f++) r.frame(f % 40 < 8 ? { left: true, press: f % 40 === 0, jump: true } : {}); assert.ok(P.tree.him.bed > 50 && P.hold.hidden && P.tree.beasts.every((b) => b.mode === 'bed')); assert.equal(P.log.filter((e) => e.what === 'night').length, 2);
+});
+test('NOTHING CHANGES FOR LONG, and who walks over him gets curious: she comes right over him and stays about there, the nearest one only, both settings, wherever nobody snores; till then she strolls as ever', () => {
+  for (const set of ['normal', 'easy'] as const) for (const [up, at, from] of [[1, 200, 60], [1, 120, 240], [2, 340, 500], [2, 480, 300], [3, 400, 520], [3, 100, 200]] as const) {
+    const { t } = light(set), r = t.r, b = t.beasts[2], c = t.beasts[5], him: TreeHim = { x: r.x + at, y: up > 1 ? boughY(r, up - 1) : r.floor, vx: 0, vy: 0, grounded: true, steer: 0 };
+    const put = () => { Object.assign(b, { kind: 'tayra', mode: 'stroll', up, x: r.x + from, y: boughY(r, up), d: from > at ? 1 : -1, awake: 0 }); t.beasts.forEach((q) => { if (q !== b && q !== c) q.mode = 'wait'; }); Object.assign(c, { mode: 'stroll', up: up === 1 ? 3 : 1, x: r.x + 480, y: boughY(r, up === 1 ? 3 : 1), awake: 0 }); };
+    put(); t.dull = TREE.dull[set]; let first = -1, off = 0, n = 0; for (let f = 0; f < 6 * 30; f++) { t.dull = TREE.dull[set]; t.step(DT, him); const d = Math.abs(b.x - him.x); if (first < 0 && d < 26) first = f / 30; else if (first >= 0) { n++; if (d > 60 || b.up !== up) off++; } }
+    assert.ok(first >= 0 && first < Math.abs(at - from) / (BEASTS.tayra.v) + 0.6, `${set} ${up} ${from} to ${at}: over him after ${first}`); assert.equal(off, 0, `${set} ${up} ${from} to ${at}: she wandered off`); assert.ok(n > 60);
+  }
+});
+
+test('AND STILL NOTHING, he being on their own bough, or gone: she who has been up the longest yawns, and tips over by herself; never the harpy of the nest; so nobody waits longer than that, and a hand that does something never sees it', () => {
+  for (const set of ['normal', 'easy'] as const) for (const row of [TREES.quiet, TREES.crown, TREES.first]) {
+    const t = new NightTree(row, set === 'easy'); let last = 0, most = 0, dozed = 0, at = ''; for (let f = 0; f < 90 * 30; f++) { const o = t.step(DT, FAR).out; if (o.some((e) => e.what === 'over')) { if ((f - last) / 30 > most) { most = (f - last) / 30; at = `${(f / 30).toFixed(0)} s, ${t.beasts.map((b) => `${b.kind[0]} ${b.mode} ${b.up}`)}`; } last = f; if (t.beasts.some((b) => b.mode === 'over' && b.dozes)) dozed++; assert.ok(!o.some((e) => e.what === 'over' && t.beasts[e.who!].wings) || o.some((e) => e.what === 'lulled' || e.what === 'copies'), 'not the winged one'); } if (t.beasts.some((b) => b.mode === 'over') || t.beasts.every((b) => b.mode !== 'stroll')) last = f; }
+    assert.ok(dozed >= 2 && most < TREE.nods[set] + 4, `${set}, ${row.beasts.length}: ${dozed} times, ${most.toFixed(1)} s at the most, ${at}`);
   }
 });

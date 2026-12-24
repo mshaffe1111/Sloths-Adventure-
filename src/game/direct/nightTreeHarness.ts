@@ -21,19 +21,19 @@ const QUIET: NightTreeRow = { x: X, w: W, floor: F, light: true, boughs, log: { 
 const CROWN: NightTreeRow = { x: X, w: 540, floor: F, light: true, boughs: [{ up: 1, x0: 0, x1: 312 }, { up: 1, x0: 424, x1: 540 }, { up: 2, x0: 0, x1: 195 }, { up: 2, x0: 325, x1: 540 }], hollows: ends([2, 1], [2, -1], [1, -1], [0, 1]), every: 12, about: 2, nest: { x: 260, up: 2 },
   beasts: [{ kind: 'tayra', hollow: 0 }, { kind: 'ocelot', hollow: 1 }, { kind: 'harpy', hollow: 0, wings: true }] };
 const ONE: Readonly<Record<'two' | 'three' | 'all', NightTreeRow>> = {
-  two: { x: X, w: W, floor: F, boughs, log: { ...log, bumps: 1 }, hollows: ends([3, -1], [3, 1], [0, 1]), every: 9, about: 2, beasts: [{ kind: 'tayra', hollow: 0 }, { kind: 'ocelot', hollow: 1 }] },
-  three: { x: X, w: W, floor: F, boughs, log: { ...log, bumps: 1 }, hollows: ends([3, -1], [3, 1], [1, -1], [0, 1]), every: 12, about: 2, beasts: [{ kind: 'tayra', hollow: 0 }, { kind: 'tayra', hollow: 1 }, { kind: 'tayra', hollow: 0 }] },
-  all: { x: X, w: W, floor: F, boughs, log: { ...log, bumps: 3 }, hollows: ends([3, -1], [3, 1], [2, -1], [2, 1], [1, -1], [1, 1], [0, -1], [0, 1]), every: 14, about: 3,
+  two: { again: true, x: X, w: W, floor: F, boughs, log: { ...log, bumps: 1 }, hollows: ends([3, -1], [3, 1], [0, 1]), every: 9, about: 2, beasts: [{ kind: 'tayra', hollow: 0 }, { kind: 'ocelot', hollow: 1 }] },
+  three: { again: true, x: X, w: W, floor: F, boughs, log: { ...log, bumps: 1 }, hollows: ends([3, -1], [3, 1], [1, -1], [0, 1]), every: 12, about: 2, beasts: [{ kind: 'tayra', hollow: 0 }, { kind: 'tayra', hollow: 1 }, { kind: 'tayra', hollow: 0 }] },
+  all: { again: true, x: X, w: W, floor: F, boughs, log: { ...log, bumps: 3 }, hollows: ends([3, -1], [3, 1], [2, -1], [2, 1], [1, -1], [1, 1], [0, -1], [0, 1]), every: 14, about: 3,
     beasts: [{ kind: 'tayra', hollow: 0 }, { kind: 'tayra', hollow: 1 }, { kind: 'ocelot', hollow: 0 }, { kind: 'tayra', hollow: 1 }, { kind: 'ocelot', hollow: 0 }, { kind: 'harpy', hollow: 1 }, { kind: 'harpy', hollow: 0, quick: 1.4 }] },
 };
 export const TREES: Readonly<Record<Exclude<TreeToy, 'w88'>, NightTreeRow>> = {
   ...ONE,
   first: { x: X, w: SMALL, floor: F, boughs: [{ up: 1, x0: 0, x1: 250 }, { up: 1, x0: 370, x1: SMALL }, { up: 2, x0: 0, x1: 150 }, { up: 2, x0: 270, x1: SMALL }], log: { x: 130, w: 84, over: 96, bumps: 1 }, hollows: ends([2, -1], [2, 1], [0, 1]), every: 9, about: 2,
-    beasts: [{ kind: 'tayra', hollow: 0 }, { kind: 'ocelot', hollow: 1 }], next: { ...ONE.all, x: BIG } },
+    beasts: [{ kind: 'tayra', hollow: 0 }, { kind: 'ocelot', hollow: 1 }], next: { ...ONE.all, again: undefined, x: BIG } },
   // (the cradle alone: one hunter, and the nest in the gap she walks beside)
   nest: { x: X, w: SMALL, floor: F, boughs: [{ up: 1, x0: 0, x1: 250 }, { up: 1, x0: 370, x1: SMALL }, { up: 2, x0: 0, x1: 170 }, { up: 2, x0: 290, x1: SMALL }], hollows: ends([2, 1], [0, 1]), beasts: [{ kind: 'ocelot', hollow: 0 }], nest: { x: 230, up: 2 }, light: true },
   crown: CROWN,
-  light3: { ...ONE.three, light: true }, light7: { ...ONE.all, light: true }, quiet: QUIET,
+  light3: { ...ONE.three, light: true }, light7: { ...ONE.all, light: true, again: undefined }, quiet: QUIET,
 };
 export function nightTreeLayout(what: TreeToy = 'two', tree: NightTreeRow = what === 'w88' ? { ...TREES.first, gives: 4, next: { ...QUIET, x: BIG, next: { ...CROWN, x: BIG + W + 1500 } } } : TREES[what]): DirectLayout {
   const last = tree.next?.next ?? tree.next ?? tree, width = last.x + last.w + X;
