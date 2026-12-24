@@ -32,7 +32,7 @@ export function hand76(r: Seen76, set: Setting, who: Who, seed: number, { leaf =
   const over76 = (x: number) => solid.some((q) => !q.broken && x > q.x - 34 && x < q.x + q.width + 12);
   // (a foot still on it, his middle already past its end: he is at the very edge, not on ground without one)
   const edge = (x: number) => { const on = solid.find((q) => !q.broken && x >= q.x && x <= q.x + q.width) ?? solid.find((q) => !q.broken && r.p.grounded && x > q.x && x <= q.x + q.width + 19); return on ? Math.max(0, on.x + on.width - x) : 999; };
-  const late = HANDS[who].late, face = e.pieces.find((q) => q.kind === 'face') as unknown as FacePiece, palm = r.platforms.find((q) => q.id === face.rows[0].stone)!, tries: Record<number, number> = {};
+  const late = HANDS[who].late, face = e.pieces.find((q) => q.kind === 'face') as unknown as FacePiece, palm = r.platforms.find((q) => q.id === face.rows.at(-1)!.stone)!, tries: Record<number, number> = {};
   let rs = seed * 7919 + 13; const rnd = () => (rs = (Math.imul(rs, 1664525) + 1013904223) >>> 0) / 4294967296;
   let misses = 0, on76 = -1, go = 0, over = 0, jumps = 0, flick = 0, dare = 0, trod = NaN, lag = 0, wait = -1, second = true;
   let storey = 0, up = -99, hold = 0, since = 0, tile = -1, stuck = 0, lx = 0, f = -1, hp = NaN, x0 = 0;
@@ -52,7 +52,7 @@ export function hand76(r: Seen76, set: Setting, who: Who, seed: number, { leaf =
         const last = n === d.tiles - 1, runs = first === 'runs' && misses === 0;
         if (n >= 0 && n !== on76) { on76 = n; go = CRACK.hold * 0.62 + rnd() * late; over = rnd() * late * 0.5 * 285; jumps = 0; flick = 0; dare = CRACK.hold - 0.3 + rnd() * late; }
         if (e.standingOnId === palm.id || p.x > P.end || p.y < P.F - 400) pad = { right: true };
-        else if (p.x < P.a + 60 && n < 0) { pad = { right: p.x < P.a + 41 || (e.standingOnId === face.rows[0].ask && r.t - trod > 0.1 + lag) }; if (e.standingOnId === face.rows[0].ask) { if (Number.isNaN(trod)) { trod = r.t; lag = rnd() * late * 0.5; } } else { trod = NaN; on76 = -1; } }
+        else if (p.x < P.a + 60 && n < 0) { pad = { right: p.x < P.a + 41 || (e.standingOnId === face.rows.at(-1)!.ask && r.t - trod > 0.1 + lag) }; if (e.standingOnId === face.rows.at(-1)!.ask) { if (Number.isNaN(trod)) { trod = r.t; lag = rnd() * late * 0.5; } } else { trod = NaN; on76 = -1; } }
         else if (n >= 0 || p.y < P.F + 200) pad = { right: runs ? p.x < P.end - 24 : (n >= 0 && r.t - since > go && !last) || p.x < Math.min(P.end - 24, P.b + (Math.max(0, on76) + 0.5) * d.tile + over - 14) };
         if (leaf && !runs && on76 === d.tiles - 1 && p.y > P.F - 230 && palm.y > P.F - 40) {
           flick += 1 / 30;

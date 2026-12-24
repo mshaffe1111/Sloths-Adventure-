@@ -31,3 +31,14 @@ test('the new cells are his climb\'s own frame with a wider left edge: his hands
   assert.deepEqual([LOOK.w - c.w, LOOK.ax - c.ax, LOOK.h, LOOK.ay], [12, 12, c.h, c.ay]); assert.ok(LOOK.body < c.n);
   assert.deepEqual([0, 0.1, 0.5, 1].map(lookCell), [null, -1, 0, 1]);
 });
+
+test('hanging under the roof of a pocket he dug, up held takes him to the end of it that leads up, round the corner and on up; where neither end does he stays (ENG-W6MUD, 12 s)', () => {
+  // a shaft at 4, a pocket to its right two bays deep on row 3; and one with no shaft over either end
+  const h = { x0: 0, y: 0, rows: ['.........', '####.####', '####.####', '####...##', '####.####', '#########'] } as unknown as DugHall, s = { on: 'roof', d: 1, hx: 5.6 * 320, hy: 2 * 140, fresh: true } as DugHold;
+  let k = 0, top = Infinity; for (; k < 400 && s.on === 'roof'; k++) dugStep(h, s, { ...none, y: -1 }, 1 / 30);
+  for (let i = 0; i < 60; i++) { dugStep(h, s, { ...none, y: -1 }, 1 / 30); top = Math.min(top, s.hy); }
+  assert.ok(s.on === 'wall' && s.hx > 4 * 320 && s.hx <= 5 * 320 + 1 && top < 2 * 140 - 60, `up the shaft (${s.on} ${s.hx.toFixed(0)}, ${top.toFixed(0)}) after ${(k / 30).toFixed(1)} s`);
+  const shut = { x0: 0, y: 0, rows: ['.........', '####.####', '####.####', '#########', '###...###', '#########'] } as unknown as DugHall, q = { on: 'roof', d: 1, hx: 4.5 * 320, hy: 3 * 140, fresh: true } as DugHold;
+  for (let i = 0; i < 60; i++) assert.equal(dugStep(shut, q, { ...none, y: -1 }, 1 / 30).off, null);
+  assert.deepEqual([q.on, q.hx], ['roof', 4.5 * 320]);
+});
