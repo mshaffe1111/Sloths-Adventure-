@@ -39,13 +39,16 @@ function waves(g: CanvasRenderingContext2D, n: 'back' | 'front', a: number, b: n
   if (foot > top + TALL - 1) { g.fillStyle = DEEP; g.fillRect(a, top + TALL - 1, b - a, foot - top - TALL + 1); }
 }
 /** THE FAR SIDE, so that it says water where the water itself is under the picture (from the flag he sees none of it, held sideways): an old wall in deep shade that goes down into it, its top a ruin's, broken and
- *  unlit, so nobody takes it for a ledge; green water falling out of its drains; the light that comes up off the water, brighter the nearer. `wall` how high it stands over the water; `drain` its mouth's height;
+ *  unlit, so nobody takes it for a ledge; green water falling out of its drains; the light that comes up off the water, brighter the nearer. `wall` how high it stands over the water: 80 px and more under the seats of the chairs before it
+ *  (the lead, 12-24: a block between two chairs is jumped on); `gloom` where the air of the drop begins over it, so no ground is seen behind the chairs; `drain` its mouth's height;
  *  the water in the air falls so fast (px a second); the light's lines: how high over the water, how strong */
-export const CHANNEL_FAR = { wall: 500, drain: 452, fall: 250, light: [[96, 0.6], [178, 0.46], [262, 0.36], [340, 0.28]], apart: 330 } as const;
+export const CHANNEL_FAR = { wall: 418, gloom: 520, drain: 411, fall: 250, light: [[96, 0.6], [178, 0.46], [262, 0.36], [330, 0.28]], apart: 330 } as const;
 function farSide(g: CanvasRenderingContext2D, r: Row, v: View, t: number, a: number, b: number) {
-  const F = CHANNEL_FAR, w = carvedPart('far'), d = carvedPart('drain'), f = carvedPart('fall'), l = carvedPart('glint'); if (!w || !d || !f || !l || v.y1 < r.y - F.wall + w.y) return;
-  const top = r.y - F.wall + w.y, h = Math.min(w.h, v.y1 - top), k = w.c.width / w.w;
-  for (let x = Math.floor((a - r.x0) / w.w) * w.w + r.x0; x < b; x += w.w) { const x0 = Math.max(a, x), x1 = Math.min(b, x + w.w); if (x1 > x0) g.drawImage(w.c, (x0 - x) * k, 0, (x1 - x0) * k, h * k, x0, top, x1 - x0, h); }
+  const F = CHANNEL_FAR, w = carvedPart('far'), d = carvedPart('drain'), f = carvedPart('fall'), l = carvedPart('glint'), m = carvedPart('gloom'); if (!w || !d || !f || !l || !m || v.y1 < r.y - F.gloom) return;
+  for (const [p, top] of [[m, r.y - F.gloom], [w, r.y - F.wall + w.y]] as const) {
+    const h = Math.min(p.h, v.y1 - top), k = p.c.width / p.w; if (h <= 0) continue;
+    for (let x = Math.floor((a - r.x0) / p.w) * p.w + r.x0; x < b; x += p.w) { const x0 = Math.max(a, x), x1 = Math.min(b, x + p.w); if (x1 > x0) g.drawImage(p.c, (x0 - x) * k, 0, (x1 - x0) * k, h * k, x0, top, x1 - x0, h); }
+  }
   const was = g.globalAlpha;
   F.light.forEach(([up, strong], i) => {
     const y = r.y - up; if (y > v.y1) return;

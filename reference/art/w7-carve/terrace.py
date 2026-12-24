@@ -10,9 +10,13 @@ C.F.FN.clear(); part = C.F.part; W, D, LINE_Y = 210, 884, 520
 def _(o):
     # (the joint with the dip's earth on its left, from the dip's floor down: dark, so nothing behind shows through)
     paint(o, smooth(-22, -10, o.gx) * smooth(252, 262, o.gy) * (o.gx < 6), (31, 27, 25))
-    def split(i, r):
-        return [[r.uniform(84, 104)], [r.uniform(56, 72), r.uniform(132, 150)], [r.uniform(118, 138)], []][i % 4] if i % 4 != 3 else [r.uniform(70, 86)]
-    courses(o, 0, 0, W, D, 53, split, tall=(66, 86))
+    r = np.random.default_rng(53); ys = [0]
+    while D - ys[-1] > 120: ys.append(ys[-1] + r.uniform(62, 88))
+    ys.append(D); paint(o, o.mask(f'M2 3 L{W - 2} 3 L{W - 2} {D - 2} L2 {D - 2} Z'), (33, 29, 27)); sp = [(.46,), (.31, .68), (.60,), (.36,), (.27, .62), (.52,), (.40, .74)]
+    for i, (a, b) in enumerate(zip(ys, ys[1:])):
+        # (from the dip's floor down its first stones reach over the joint, one more, one less, so that old and new are one wall)
+        xs = [-(18, 7, 21, 11)[i % 4] if a > 246 else 0, *[W * q + r.uniform(-6, 6) for q in sp[i % 7]], W]
+        for k, (p, q) in enumerate(zip(xs, xs[1:])): block(o, p, a, q - p, b - a, 5300 + i * 9 + k, 1., (i, k) in ((1, 1), (4, 0), (8, 1)))
     for a, b, y in ((2, 74, 1), (126, 208, 1), (20, 82, 236), (132, 206, 372)): hang(o, [(a + (b - a) * u, y) for u in np.linspace(0, 1, 5)], 1193 + a + y, .6, .9, 4.)
     # the wet foot, with the water's green in it and its line of slime
     wet = smooth(LINE_Y - 34, LINE_Y + 16, o.gy + o.noise(14, 5) * 5) * o.a; o.rgb = o.rgb * (1 - wet[..., None] * (.42, .30, .36))

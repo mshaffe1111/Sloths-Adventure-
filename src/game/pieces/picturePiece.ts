@@ -3,6 +3,7 @@
  * stage with its picture on it as he left it. He puts his paw on it (walks up and stands still a moment: no button) and is in it. When
  * the picture is done, the row's real stone does what his did: it wobbles for a breath, falls, and is a step from then on. It names no stage.
  */
+import { drawCarvedFrame } from '../pictures/crossPaint.ts'; // [ENG-W6MUD]
 import { breathNow } from '../faceStone.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { Platform } from '../types.ts';
@@ -99,6 +100,10 @@ export class PicturePiece implements StagePiece {
   draw(ctx: CanvasRenderingContext2D, _layer: PieceLayer, host: PieceHost) {
     for (const w of this.walls) {
       const r = PicturePiece.rect(w), m = 14;
+      if (drawCarvedFrame(ctx, w.row.kind, r, w.done ? 1 : w.paw / WALL.paw)) { // [ENG-W6MUD]
+        ctx.save(); ctx.translate(r.x, r.y); w.game.draw(ctx, r.w / w.game.cols, MATERIALS[w.row.material ?? 'stone']); ctx.restore();
+        if (!w.row.stone) continue;
+      } else {
       ctx.fillStyle = '#4c4c54';
       ctx.fillRect(r.x - m, r.y - m, r.w + 2 * m, r.h + 2 * m);
       ctx.fillStyle = w.done ? '#fffbe8' : '#9a9aa2';
@@ -109,6 +114,7 @@ export class PicturePiece implements StagePiece {
       ctx.translate(r.x, r.y);
       w.game.draw(ctx, r.w / w.game.cols, MATERIALS[w.row.material ?? 'stone']);
       ctx.restore();
+      }
       const q = host.platforms.find((k) => k.id === w.row.plat);
       if (!q || !w.row.stone) continue;
       const R = WALL.stone / 2, shake = w.stone === 'wobble' ? Math.sin(w.t * 34) : 0;

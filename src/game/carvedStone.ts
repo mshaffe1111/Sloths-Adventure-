@@ -12,7 +12,7 @@ export const CARVE_URL = new URL('../assets/w7/carve.webp', import.meta.url).hre
 /** the box each is carved for (px) */
 export const CARVE_SIZE = { terrace: [210, 884] } as const satisfies Record<CarvedStone, readonly [number, number]>;
 /** in the picture x, y, w, h; its box from the floor's upper left, px x, y, w, h */
-type Part = CarvedStone | 'far' | 'drain' | 'fall' | 'foam' | 'glint';
+type Part = CarvedStone | 'stones' | 'crown' | 'far' | 'gloom' | 'drain' | 'fall' | 'foam' | 'glint';
 const PARTS = AT as unknown as Record<Part, readonly number[]>;
 let im: HTMLImageElement | null = null, there = false;
 const cuts = new Map<Part, HTMLCanvasElement>();
@@ -36,4 +36,15 @@ export function drawCarvedStone(g: CanvasRenderingContext2D, n: CarvedStone, x: 
 /** a part that lies on no floor (channelWater.ts: the channel's far side): its own small canvas and its box, px x, y, w, h; null while the picture is not in */
 export function carvedPart(n: Part): { c: HTMLCanvasElement; x: number; y: number; w: number; h: number } | null {
   const c = loadCarve() ? cuts.get(n) : undefined, p = PARTS[n]; return c ? { c, x: p[4], y: p[5], w: p[6], h: p[7] } : null;
+}
+/** THE WALL HIS CHAIRS COME OUT OF, from `top` down to `foot`: its stones lie by the court's floor, so a lower one is the lower part of the tallest, and under the floor they go on; `crown`: its broken top over it. False: not in yet */
+export function drawChairStones(g: CanvasRenderingContext2D, x: number, floor: number, top: number, foot: number, crown: boolean): boolean {
+  const s = carvedPart('stones'), c = carvedPart('crown'); if (!s || !c) return false;
+  const D = 960, k = s.c.height / s.h;
+  for (let y = top; y < foot; ) {
+    const at = (((y - floor) % D) + D) % D, h = Math.min(foot - y, D - at);
+    g.drawImage(s.c, 0, (at - s.y) * k, s.c.width, h * k, x + s.x, y, s.w, h); y += h;
+  }
+  if (crown) g.drawImage(c.c, x + c.x, top + c.y, c.w, c.h);
+  return true;
 }
