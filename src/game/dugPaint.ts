@@ -20,7 +20,8 @@ const RUNS = { earth: [2 * BAY.w, 4 * BAY.h], back: [BAY.w, 2 * BAY.h] } as cons
 export function runOn(g: G, n: 'earth' | 'back', x: number, y: number, w: number, h: number, ox: number, oy: number, v: Box) {
   const p = HALL.part(n); if (!p) return;
   const [W, H] = RUNS[n], kx = p.c.width / W, ky = p.c.height / H, x0 = Math.max(x, v.x0), y0 = Math.max(y, v.y0), x1 = Math.min(x + w, v.x1), y1 = Math.min(y + h, v.y1);
-  for (let Y = oy + Math.floor((y0 - oy) / H) * H; Y < y1; Y += H) for (let X = ox + Math.floor((x0 - ox) / W) * W; X < x1; X += W) {
+  // (the soil lies like bricks, each row half a picture on: groundPaint.ts)
+  for (let Y = oy + Math.floor((y0 - oy) / H) * H; Y < y1; Y += H) for (let o = ox + (n === 'earth' && Math.round((Y - oy) / H) % 2 ? W / 2 : 0), X = o + Math.floor((x0 - o) / W) * W; X < x1; X += W) {
     const a = Math.max(x0, X), b = Math.max(y0, Y), c = Math.min(x1, X + W), d = Math.min(y1, Y + H);
     if (c > a && d > b) g.drawImage(p.c, (a - X) * kx, (b - Y) * ky, (c - a) * kx, (d - b) * ky, a, b, c - a, d - b);
   }
@@ -31,12 +32,14 @@ const strips: Record<'l' | 'r', { c: HTMLCanvasElement; at: string } | null> = {
 /** ... from x (the hall's own edge) outward, y to y + h; laid once for each side, and anew with the earth */
 export function joinOn(g: G, side: 'l' | 'r', x: number, y: number, h: number, ox: number, oy: number, v: Box) {
   const p = HALL.part('earth'); if (!p || typeof document === 'undefined') return;
-  const [W, H] = RUNS.earth, kx = p.c.width / W, ky = p.c.height / H, w = JOIN.wide, left = side === 'r' ? x : x - w; if (left > v.x1 || left + w < v.x0) return;
+  const [W, row] = RUNS.earth, H = 2 * row, kx = p.c.width / W, ky = p.c.height / row, w = JOIN.wide, left = side === 'r' ? x : x - w; if (left > v.x1 || left + w < v.x0) return;
   const at = `${HALL.epoch} ${HALL.dyed}`; let q = strips[side];
   if (!q || q.at !== at) {
-    const c = q?.c ?? document.createElement('canvas'), s = c.getContext('2d'); if (!s) return; c.width = Math.round(w * kx); c.height = p.c.height;
-    const from = ((((left - ox) % W) + W) % W) * kx, first = Math.min(c.width, p.c.width - from);
-    s.drawImage(p.c, from, 0, first, c.height, 0, 0, first, c.height); if (first < c.width) s.drawImage(p.c, 0, 0, c.width - first, c.height, first, 0, c.width - first, c.height);
+    const c = q?.c ?? document.createElement('canvas'), s = c.getContext('2d'); if (!s) return; c.width = Math.round(w * kx); c.height = 2 * p.c.height;
+    for (const k of [0, 1]) {
+      const h = p.c.height, from = ((((left - ox - (k * W) / 2) % W) + W) % W) * kx, first = Math.min(c.width, p.c.width - from);
+      s.drawImage(p.c, from, 0, first, h, 0, k * h, first, h); if (first < c.width) s.drawImage(p.c, 0, 0, c.width - first, h, first, k * h, c.width - first, h);
+    }
     const f = s.createLinearGradient(side === 'r' ? 0 : c.width, 0, side === 'r' ? c.width : 0, 0); f.addColorStop(0, '#000'); f.addColorStop(JOIN.whole, '#000'); f.addColorStop(1, 'rgba(0, 0, 0, 0)');
     s.globalCompositeOperation = 'destination-in'; s.fillStyle = f; s.fillRect(0, 0, c.width, c.height); s.globalCompositeOperation = 'source-over';
     strips[side] = q = { c, at };
@@ -48,6 +51,11 @@ export function joinOn(g: G, side: 'l' | 'r', x: number, y: number, h: number, o
 export function over(g: G, n: HallPart, x: number, y: number, w: number, h: number, a = 1) {
   const p = HALL.part(n); if (!p || w <= 0 || h <= 0) return;
   const was = g.globalAlpha; g.globalAlpha = was * a; g.drawImage(p.c, x, y, w, h); g.globalAlpha = was;
+}
+/** the way out: daylight comes in over the old wall from where it ends, x + w, and lies on the air beyond it as well, or the wall ended there as if cut with a knife */
+export function dawn(g: G, x: number, y: number, w: number, h: number) {
+  const p = HALL.part('dawn'), q = HALL.part('spill'), k = h / 70; if (!p || !q || w <= 0) return;
+  g.drawImage(p.c, x, y, w, h); g.drawImage(q.c, x + w, y + q.y * k, q.w * k, q.h * k);
 }
 /** the sides of one open square: `floor` under it, `roof` over it, a wall at its `left` and `right`. A roof first, then the walls, then the floor he stands on, over both */
 export function sides(g: G, X: number, Y: number, open: { floor: boolean; roof: boolean; left: boolean; right: boolean }) {

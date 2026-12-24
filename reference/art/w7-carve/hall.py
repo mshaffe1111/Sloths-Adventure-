@@ -10,8 +10,8 @@ def split(o, xs, y, h, seed, t=1., c=4., crack=()): [block(o, a, y, b - a, h, se
 def wide(o, draw, seed, m=160):
     """drawn on a sheet that goes on past both sides, everything three times: so it meets itself"""
     B = Sheet(-m, o.y, o.w + 2 * m, o.h, seed); [draw(B, dx) for dx in (-W, 0, W)]; a = int((m + o.x) * S); o.rgb, o.a = B.rgb[:, a:a + o.W].copy(), B.a[:, a:a + o.W].copy()
-@part('earth', 0, 0, 480, 420)   # (laid at 640 x 560: one and a half px to one of the game's)
-def _(o): q = cv2.resize(EARTH, (o.W, o.H), interpolation=cv2.INTER_AREA if EARTH.shape[1] > o.W else cv2.INTER_CUBIC); o.rgb[:] = np.clip(lerp(q, lum(q)[..., None] * 255 * np.array((1.12, 1., .86)), .22) * .92, 0, 255); o.a[:] = 1
+@part('earth', 0, 0, 480, 420)   # (laid at 640 x 560: one and a half px to one of the game's. The whole soil tile: it meets itself at its sides, and half a tile on above and below, dugPaint.ts runOn)
+def _(o): q = cv2.resize(np.asarray(Image.open(ROOT + '/src/assets/ground/w7.webp').convert('RGB')).astype(np.float32)[:1024, :1024], (o.W, o.H), interpolation=cv2.INTER_AREA);  o.rgb[:] = np.clip(lerp(q, lum(q)[..., None] * 255 * np.array((1.12, 1., .86)), .22) * .92, 0, 255); o.a[:] = 1
 @part('back', 0, 0, 320, 280)
 def _(o):
     def draw(B, dx):
@@ -53,6 +53,8 @@ for n, col in (('Lit', (255, 232, 168)), ('Old', (74, 62, 50))):
 def _(o): shadow(o, o.mask(rr(-52, 0, 104, 30, 3)), 0, 5, 5., .6); split(o, [-54, 54], -6, 30, 7401, 1.12, 5.); [cut(o, rr(a, 23, 27, 13, 3), (104, 99, 88), 7405 + a, 4, 5, line=1.2) for a in (-41, -13, 15)]; hang(o, [(-52, -5), (-30, -6), (-6, -6)], 7411, .5, 1., 3.); hang(o, [(26, 24), (38, 24), (52, 22)], 7413, .5, 1., 2.)
 @part('dawn', 0, 0, 160, 70)   # (light that comes in by the way out: laid over its low hall, from its far end)
 def _(o): paint(o, smooth(0, 160, o.gx) ** 1.4 * (.75 + .25 * smooth(70, 20, np.abs(o.gy - 35) * 2)), (255, 226, 150), .86)
+@part('spill', 0, -10, 130, 90)   # (and on the air beyond the wall's end: from there outward, soft above and below)
+def _(o): paint(o, smooth(130, 0, o.gx) ** 1.3 * smooth(-10, 14, o.gy) * smooth(80, 58, o.gy), (255, 226, 150), .84)
 @part('sun', 0, 0, 80, 70)   # (the hall's light down a shaft: laid over it from its top to its foot, 320 wide)
 def _(o): e = np.abs(o.gx - 40); paint(o, smooth(38, 12, e) * (.62 + .38 * smooth(20, 6, e)), (255, 240, 200), .20)
 @part('pool', 0, -8, 160, 20)   # (and where it lies on the floor)

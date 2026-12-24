@@ -40,7 +40,7 @@ test('every part of both sheets lies inside its picture', () => {
   }
 });
 test('while they are not in, each says so and stamps nothing: the plain look stands', () => {
-  const p = pen(); assert.equal(drawBoard(p.g, new DigGame(DIG_SHORT)), false); assert.equal(crust(p.g, 0, 0, 320, 140, 0.5, 1), false); assert.equal(drawGoing(p.g, 1, 1, 0, 0, 9, 9, 1, false), false);
+  const p = pen(); assert.equal(drawBoard(p.g, new DigGame(DIG_SHORT)), false); assert.equal(crust(p.g, 0, 0, 320, 140, 0.5, 1), false); assert.equal(drawGoing(p.g, 1, 1, 0, 0, 9, 9, 1), false);
   drawCeiling(p.g, row, kindsOf(row).map(newStone), 1, him); assert.equal(p.out.length, 0); assert.ok(p.fills > 0);
   HALL.load(); DIG_SHEET.load();
 });
