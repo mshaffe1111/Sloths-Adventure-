@@ -1,4 +1,4 @@
-# 7-3 with the gray switched off: what reads wrongly (DIRECT-61, its builder, Thu 12-24, 12:45 PM)
+# 7-3 with the gray switched off: what reads wrongly (DIRECT-61, its builder, Thu 12-24, 12:33 PM)
 
 **What this is:** e04287c22 in the real app, `gray: true` taken out in a throwaway copy, 390 x 844 and 844 x 390, Normal. So: World 7's own ground, `w7dawn` behind, ART-W6's stone, and the water and carvings as they were BEFORE ENG-W6MUD's paint. He was set down at each place, not played there.
 Most of it is right at once: chairs, friends, gate, shaft, last room and snail stand out, and one sees where to go.
