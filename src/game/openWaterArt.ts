@@ -7,6 +7,7 @@
  *   gray    a ruler-straight top that never moves; solid; nothing in it but the trees upside down
  * One lookup (`pic`) hands out every picture, so a painted frame drops in by name.
  */
+import type { Platform } from './types.ts';
 import { filterFor, WATER_PLAIN } from './plainDraw.ts';
 import { css, layHour, skyHour, skyHourKey, thin } from './skyHours.ts';
 import { keepSmall, trackAtlas } from './atlasLoader.ts';
@@ -744,11 +745,23 @@ export const underBank = (): number => (skyHour() ? UNDER_FACE : UNDER_BANK);
 /** the water behind the ground goes on this far under its bed: past where the ground's own soil is whole (protoArt.ts COVER.top), so no strip between the two is open */
 export const UNDER_BED = 44;
 /** how far that body goes on past the water's ends and under its bed: in a channel of planks no further than into the wood (trough.ts) */
-export const bodyPast = (r: Pick<OpenWaterRow, 'trough'>): number => (r.trough ? 14 : underBank());
+export const bodyPast = (r: Pick<OpenWaterRow, 'trough' | 'past'>, side?: 'l' | 'r'): number => (r.trough ? 14 : side && r.past?.[side] !== undefined ? 0 : underBank());
 export const bodyUnder = (r: Pick<OpenWaterRow, 'trough'>): number => (r.trough ? 14 : UNDER_BED);
+/** a bank's underside is ragged: the picture behind it ends this far over it (px) */
+const RAGGED = 20;
+/** down to where the earth at each end of a water hides its picture, if that is not all the way (`top`: the highest the water ever stands). Its body went on under a thin bank down to its own
+ *  bed, and stood in the open cellar behind it, a flat blue block cut straight (6-7; SCOUT-W6). There the body ends at the water's end, and only its part over this height runs on */
+export function openUnder(r: Pick<OpenWaterRow, 'x0' | 'x1' | 'bed'>, top: number, platforms: readonly Pick<Platform, 'x' | 'y' | 'width' | 'height' | 'type'>[]): { l?: number; r?: number } | undefined {
+  const solid = platforms.filter((p) => p.type === 'solid' && p.height > 40), foot = r.bed + UNDER_BED - 4;
+  const earthTo = (x: number): number => { let y = top; for (let more = true; more && y < foot; ) { more = false; for (const p of solid) if (x >= p.x - 1 && x <= p.x + p.width + 1 && p.y <= y + 1 && p.y + p.height > y) { y = p.y + p.height; more = true; } } return y; };
+  const down = (end: number, dir: 1 | -1): number | undefined => { let y = Infinity; for (let d = 2; d <= UNDER_FACE; d += 2) y = Math.min(y, earthTo(end + dir * d)); return y < foot && y > top + 60 ? y - RAGGED : undefined; };
+  const l = down(r.x0, -1), e = down(r.x1, 1);
+  return l === undefined && e === undefined ? undefined : { ...(l !== undefined ? { l } : {}), ...(e !== undefined ? { r: e } : {}) };
+}
 /** behind the ground: a clear water's body */
 export function drawClearBody(ctx: CanvasRenderingContext2D, r: OpenWaterRow, v: WaterView) {
-  tile(ctx, 'clearBody', Math.max(v.x0, r.x0 - bodyPast(r)), Math.min(v.x1, r.x1 + bodyPast(r)), r.y, r.bed + bodyUnder(r) - r.y);
+  tile(ctx, 'clearBody', Math.max(v.x0, r.x0 - bodyPast(r, 'l')), Math.min(v.x1, r.x1 + bodyPast(r, 'r')), r.y, r.bed + bodyUnder(r) - r.y);
+  for (const [down, x0, x1] of [[r.past?.l, r.x0 - underBank(), r.x0], [r.past?.r, r.x1, r.x1 + underBank()]] as const) if (down !== undefined && down > r.y && x1 > v.x0 && x0 < v.x1) tile(ctx, 'clearBody', Math.max(v.x0, x0), Math.min(v.x1, x1), r.y, down - r.y);
 }
 
 /** the sand's picture starts this far over the bed it lies on (px) */
@@ -957,7 +970,7 @@ export function drawClearEnds(ctx: CanvasRenderingContext2D, r: OpenWaterRow, be
     const a = Math.max(v.x0, x0), b = Math.min(v.x1, x1);
     if (!on || b <= a) continue;
     ctx.fillStyle = veilNow();
-    const foot = Math.min(v.y1, (q?.y ?? r.bed) + 8);
+    const foot = Math.min(v.y1, (q?.y ?? r.bed) + 8, (x1 === r.x0 ? r.past?.l : r.past?.r) ?? Infinity);
     if (foot > r.y + 4) ctx.fillRect(a, r.y + 4, b - a, foot - r.y - 4);
     clearTop(ctx, r, a, b, time);
   }
@@ -971,6 +984,9 @@ export function drawClearSteps(ctx: CanvasRenderingContext2D, r: OpenWaterRow, b
   for (let i = 0; i + 1 < beds.length; i++) {
     const p = beds[i], q = beds[i + 1];
     if (Math.abs(p.w1 - q.w0) > 1 || Math.abs(p.y - q.y) < 40 || p.top !== undefined || q.top !== undefined) continue;
+    // (a wreck's deck, or whatever hangs in the water: no bank under it but water, which has its own veil. Under the hull's end this lay twice, a pale box round its post; 6-4, SCOUT-W6)
+    const up = p.y < q.y ? p : q, side = p.y < q.y ? p.w1 - 1 : q.w0 + 1;
+    if (beds.some((b) => b.top !== undefined && Math.abs(b.top - up.y - 8) < 1 && b.x0 <= side && b.x1 >= side)) continue;
     const at = p.w1, high = Math.max(Math.min(p.y, q.y) + 8, r.y + 4, v.y0), low = Math.min(Math.max(p.y, q.y) + 8, v.y1), a = Math.max(v.x0, p.y < q.y ? Math.max(at - underBank(), p.w0) : at), b = Math.min(v.x1, p.y < q.y ? at : Math.min(at + underBank(), q.w1));
     if (px(b) > px(a) && low > high) ctx.fillRect(px(a), high, px(b) - px(a), low - high);
   }
