@@ -8,7 +8,7 @@ import { refinedControls } from '../game/refinedControls.ts';
 import { CircleTrace } from '../game/circleTrace.ts';
 import { TouchMarks, touchMarksOn, showTouches, subscribeShowTouches } from '../game/touchMarks.ts';
 import { TouchFeedback } from './TouchFeedback.tsx';
-import { cardTrail } from '../game/dotCardHit.ts';
+import { cardTrail, touchTime } from '../game/dotCardHit.ts';
 
 /** a finger that stays within this many CSS px of where it went down, for this long, is held still (the carving's slow way) */
 const STILL_PX = 14;
@@ -138,11 +138,59 @@ export const TouchController: React.FC<TouchControllerProps> = ({ inputEngine, w
 
   // the moment the touch really happened (the browser's own stamp), not the moment this code got to run: a janky frame used to make a
   // quick flick look slow. Falls back to the clock if the stamp is missing or from a different clock (some old browsers use the date).
-  const stamp = (e: React.TouchEvent): number => {
-    const now = performance.now();
-    const ts = e.timeStamp;
-    return ts > 0 && ts <= now + 5 && now - ts < 2000 ? ts : now;
+  const stamp = (e: React.TouchEvent): number => touchTime(e.timeStamp, performance.now());
+
+  // one finger's life, as the glass tells it or a card that let it go (dotCardHit.ts setGame)
+  const fingerDown = (id: number, x: number, y: number, now: number, r = 0) => {
+    recorder.touch('d', id, x, y, now, r);
+    G.down(id, x, y, now);
+    trace.current.down(id, x, y);
+    still.current.set(id, { x, y, t: now });
   };
+  const fingerMove = (id: number, x: number, y: number, now: number) => {
+    recorder.touch('m', id, x, y, now);
+    const sf = still.current.get(id);
+    if (sf && Math.hypot(x - sf.x, y - sf.y) > STILL_PX) still.current.delete(id);
+    if (inputEngine.carveSpot) {
+      const was = trace.current.circling(id);
+      const rad = trace.current.move(id, x, y);
+      // (the moment it becomes a circle, the slide it started as lets go: no walk, no jump, no kick when it lifts)
+      if (!was && trace.current.circling(id)) G.cancelFinger(id, now);
+      if (rad > 0) inputEngine.addCircle(rad);
+    }
+    // (a circling finger stays the carving's until it lifts, even once the trunk is cut: QA 2026-10-31, the circles still going round
+    // after the last stroke steered her away from the trunk)
+    if (trace.current.circling(id)) return;
+    G.move(id, x, y, now);
+  };
+  const fingerCancel = (id: number, now: number) => {
+    recorder.touch('c', id, 0, 0, now);
+    G.cancelFinger(id, now);
+    trace.current.up(id);
+    still.current.delete(id);
+  };
+  const fingerUp = (id: number, x: number, y: number, now: number) => {
+    recorder.touch('u', id, x, y, now);
+    if (!trace.current.circling(id)) G.up(id, x, y, now);
+    // (a short tap that stayed put, at the trunk: a try at the carving that carved nothing)
+    const sf = still.current.get(id);
+    if (sf && inputEngine.carveSpot && !trace.current.circling(id) && performance.now() - sf.t <= TRY_TAP_MS) inputEngine.noteCarveTry();
+    trace.current.up(id);
+    still.current.delete(id);
+  };
+  // a thumb that went down on a card and is no tap is one like any other (it closes over nothing that changes but these)
+  useEffect(() => {
+    cardTrail.setGame({
+      down: (id, x, y, t) => {
+        inputEngine.source = 'gesture';
+        fingerDown(id, x, y, t);
+      },
+      move: fingerMove,
+      up: fingerUp,
+      cancel: fingerCancel,
+    });
+    return () => cardTrail.setGame(null);
+  }, [G, inputEngine]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const onStart = (e: React.TouchEvent) => {
     inputEngine.source = 'gesture';
@@ -153,63 +201,33 @@ export const TouchController: React.FC<TouchControllerProps> = ({ inputEngine, w
     for (let i = 0; i < e.changedTouches.length; i++) {
       const t = e.changedTouches[i];
       // (a finger on a box Dot's card was just in is the card's, never the game's: the card slid from under it, dotCardHit.ts R-165.201)
-      if (cardTrail.claim(t.identifier, t.clientX, t.clientY, performance.now())) continue;
-      recorder.touch('d', t.identifier, t.clientX, t.clientY, now, Math.max((t as unknown as { radiusX?: number }).radiusX || 0, (t as unknown as { radiusY?: number }).radiusY || 0));
-      G.down(t.identifier, t.clientX, t.clientY, now);
-      trace.current.down(t.identifier, t.clientX, t.clientY);
-      still.current.set(t.identifier, { x: t.clientX, y: t.clientY, t: performance.now() });
+      if (cardTrail.claim(t.identifier, t.clientX, t.clientY, performance.now(), now)) continue;
+      fingerDown(t.identifier, t.clientX, t.clientY, now, Math.max((t as unknown as { radiusX?: number }).radiusX || 0, (t as unknown as { radiusY?: number }).radiusY || 0));
     }
   };
   const onMove = (e: React.TouchEvent) => {
     const now = stamp(e);
     for (let i = 0; i < e.changedTouches.length; i++) {
       const t = e.changedTouches[i];
-      if (cardTrail.owns(t.identifier)) continue;
-      recorder.touch('m', t.identifier, t.clientX, t.clientY, now);
-      const sf = still.current.get(t.identifier);
-      if (sf && Math.hypot(t.clientX - sf.x, t.clientY - sf.y) > STILL_PX) still.current.delete(t.identifier);
-      if (inputEngine.carveSpot) {
-        const was = trace.current.circling(t.identifier);
-        const rad = trace.current.move(t.identifier, t.clientX, t.clientY);
-        // (the moment it becomes a circle, the slide it started as lets go: no walk, no jump, no kick when it lifts)
-        if (!was && trace.current.circling(t.identifier)) G.cancelFinger(t.identifier, now);
-        if (rad > 0) inputEngine.addCircle(rad);
-      }
-      // (a circling finger stays the carving's until it lifts, even once the trunk is cut: QA 2026-10-31, the circles still going round
-      // after the last stroke steered her away from the trunk)
-      if (trace.current.circling(t.identifier)) continue;
-      G.move(t.identifier, t.clientX, t.clientY, now);
+      if (cardTrail.owns(t.identifier)) cardTrail.move(t.identifier, t.clientX, t.clientY, now);
+      else fingerMove(t.identifier, t.clientX, t.clientY, now);
     }
   };
   // a cancelled touch (a system gesture took it) is not a lift: it must not punch, kick or jump
   const onCancel = (e: React.TouchEvent) => {
     const now = stamp(e);
     for (let i = 0; i < e.changedTouches.length; i++) {
-      if (cardTrail.owns(e.changedTouches[i].identifier)) {
-        cardTrail.release(e.changedTouches[i].identifier, false);
-        continue;
-      }
-      recorder.touch('c', e.changedTouches[i].identifier, 0, 0, now);
-      G.cancelFinger(e.changedTouches[i].identifier, now);
-      trace.current.up(e.changedTouches[i].identifier);
-      still.current.delete(e.changedTouches[i].identifier);
+      const id = e.changedTouches[i].identifier;
+      if (cardTrail.owns(id)) cardTrail.cancel(id, now);
+      else fingerCancel(id, now);
     }
   };
   const onEnd = (e: React.TouchEvent) => {
     const now = stamp(e);
     for (let i = 0; i < e.changedTouches.length; i++) {
       const t = e.changedTouches[i];
-      if (cardTrail.owns(t.identifier)) {
-        cardTrail.release(t.identifier, true);
-        continue;
-      }
-      recorder.touch('u', t.identifier, t.clientX, t.clientY, now);
-      if (!trace.current.circling(t.identifier)) G.up(t.identifier, t.clientX, t.clientY, now);
-      // (a short tap that stayed put, at the trunk: a try at the carving that carved nothing)
-      const sf = still.current.get(t.identifier);
-      if (sf && inputEngine.carveSpot && !trace.current.circling(t.identifier) && performance.now() - sf.t <= TRY_TAP_MS) inputEngine.noteCarveTry();
-      trace.current.up(t.identifier);
-      still.current.delete(t.identifier);
+      if (cardTrail.owns(t.identifier)) cardTrail.up(t.identifier, t.clientX, t.clientY, now);
+      else fingerUp(t.identifier, t.clientX, t.clientY, now);
     }
   };
 
