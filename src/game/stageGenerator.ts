@@ -328,6 +328,8 @@ export interface GeneratedStage {
   houses?: import('./oldHouse.ts').HouseRow[];
   /** the tree of night animals (nightTree.ts; direct/lay.ts Beat.nightTree; pieces/nightTreePiece.ts) (ENG-W6LIGHTS) */
   nightTree?: import('./pieces/nightTreePiece.ts').NightTreeLaid;
+  /** the last patch of sun and its leaves (sunLeaves.ts; direct/lay.ts Beat.sun; pieces/sunPiece.ts) (ENG-W5T) */
+  sun?: import('./pieces/sunPiece.ts').SunLaid;
   loneChairs?: import('./pieces/chairWallPiece.ts').ChairLaid[];
   fallenChairs?: import('./pieces/chairWallPiece.ts').FallenChairLaid[];
   /** the stone sentries (sentryMan.ts; direct/lay.ts Beat.sentries, run by pieces/sentryPiece.ts; ENG-W7SENTRY) */
