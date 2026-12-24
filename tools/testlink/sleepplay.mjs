@@ -38,7 +38,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
     if (w.do !== 'keep' && JSON.stringify(w) !== JSON.stringify(next)) { next = w; due = now + late * (0.35 + Math.random() * 0.5) * 1000; }
     if (now >= due && next !== act) {
       longest = Math.max(longest, s.t - last); last = s.t; act = next;
-      if (act.do === 'run') await run(act.dir); else if (act.do === 'flick') { await flick(act.dir); await page.waitForTimeout(110); await lift(); } else if (act.do === 'twice') { await flick(0); await page.waitForTimeout(230); await flick(0); await page.waitForTimeout(250); act = next = { do: 'stand' }; await lift(); } else if (act.do === 'down') { await pull(); await page.waitForTimeout(120); await lift(); } else await lift();
+      if (act.do === 'run') await run(act.dir); else if (act.do === 'flick') { await flick(act.dir); await page.waitForTimeout(110); await lift(); act = next = { do: 'stand' }; } else if (act.do === 'twice') { await flick(0); await page.waitForTimeout(230); await flick(0); await page.waitForTimeout(250); act = next = { do: 'stand' }; await lift(); } else if (act.do === 'down') { await pull(); await page.waitForTimeout(120); await lift(); act = next = { do: 'stand' }; } else await lift();
     }
     if (act.do === 'run' && act.stop !== undefined && (act.stop - s.x) * act.dir < 25) { await lift(); act = next = { do: 'stand' }; }
     if (shots && s.t > shot * 1.25) { await page.screenshot({ path: path.join(out, `${name}-${String(shot).padStart(2, '0')}.png`) }); shot++; }
