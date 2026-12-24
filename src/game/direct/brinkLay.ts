@@ -36,8 +36,11 @@ export interface BrinkRoom extends BigRoom {
 }
 /** a slope is a fine stair of thin floors under his feet (px a step): a thick one has sides, he stuck on them going up */
 const STEP = 8;
-/** the wall at its far end: how wide, how high */
-export const WALL = { w: 26, h: 290 } as const;
+/** the wall at its far end: how wide, and how far over the highest ledge of its room. He comes 84 over a ledge at the top of its vine, and 200 more with a double jump on Easy: at 290 over
+ *  the floor he went over it in every room but the last (DIRECT-62, 12-23) */
+export const WALL = { w: 26, over: 360 } as const;
+/** how high a room's wall stands over the floor it stands on */
+export const wallH = (r: BigRoom): number => Math.max(r.enter, ...r.floors.map((f) => f[2]), ...(r.vines ?? []).map((v) => v[1])) - r.out + WALL.over;
 export function layRoom(r: BigRoom & Partial<BrinkRoom>, X: number, F: number, style: Floor['style'] = 'moss_stone'): { floors: Floor[]; climbs: Climb[]; rollers: RollerRow[]; x1: number } {
   const floors: Floor[] = [], lay = (x0: number, x1: number, up: number, thin?: number) => floors.push({ x0, x1, y: F - up, style, ...(thin ? { thin } : {}) });
   for (const [a, b, up, thick] of r.floors) {
@@ -51,14 +54,14 @@ export function layRoom(r: BigRoom & Partial<BrinkRoom>, X: number, F: number, s
   const climbs = (r.vines ?? []).map(([x, top, bottom]) => ({ x: X + x, top: F - top, bottom: F - bottom }));
   const row: RollerRow = {
     way: 1, holes: [], stones: r.stones.map((s) => ({ id: s.id, x: X + s.mid - s.size / 2, floor: F - s.up, size: s.size, ...(s.little ? { little: true as const } : {}) })),
-    ...(r.hollow ? { hollow: { x: X + r.hollow[0], floor: F - r.hollow[1], of: r.stones.find((s) => s.little)?.id ?? '' }, gate: { x: X + r.w, ...WALL, floor: F - r.out } } : {}),
+    ...(r.hollow ? { hollow: { x: X + r.hollow[0], floor: F - r.hollow[1], of: r.stones.find((s) => s.little)?.id ?? '' }, gate: { x: X + r.w, w: WALL.w, h: wallH(r), floor: F - r.out } } : {}),
     edges: {
       bounds: [X, X + r.w], cell: 80, base: F, view: [F - Math.max(...r.floors.map((f) => f[2])) - 90, F], ...(climbs.length ? { vines: climbs } : {}), ...(r.keeps ? { keeps: r.keeps } : {}), ...(r.next ? { next: r.next } : {}),
       ...(r.slope ? { slope: { x0: X + r.slope[0], x1: X + r.slope[1], y0: F - r.slope[2], y1: F - r.slope[3] } } : {}),
     },
   };
   if (!r.arms) return { floors, climbs, rollers: [row], x1: X + r.w };
-  const { long, down, flat } = r.arms, a = X + r.w + 90, b = a + long, x = b + flat, foot = r.out - down, STAIR = 16, n = Math.ceil(long / STAIR), gate = { x: x + ARMS.gate, ...WALL, floor: F - foot };
+  const { long, down, flat } = r.arms, a = X + r.w + 90, b = a + long, x = b + flat, foot = r.out - down, STAIR = 16, n = Math.ceil(long / STAIR), gate = { x: x + ARMS.gate, w: WALL.w, h: ARMS.right.h + WALL.over, floor: F - foot };
   lay(X + r.w, a - HEAD, r.out); lay(a - HEAD, a, r.out, 24);
   for (let k = 0; k < n; k++) lay(a + (long * k) / n, a + (long * (k + 1)) / n, r.out - (down * (k + 0.5)) / n, 24);
   lay(b, gate.x + WALL.w, foot);
