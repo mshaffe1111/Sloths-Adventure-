@@ -63,7 +63,7 @@ export interface WaysRow {
   x0: number; x1: number; foot: number; top: number;
   stands: readonly StandRow[]; lifts: readonly LiftRow[]; stones: readonly StoneRow[]; treads: readonly TreadRow[]; changes: readonly ChangeRow[]; cracks: readonly CrackRow[];
   /** where he waits at the foot, and the stand that ends it: Pokey beside him there (this near, px), and a breath later his moss goes up */
-  starts: string; /** he sleeps there, standing, till Pokey knocks: on him, or on any wall in his reach (what he was asked for is kept) */ asleep?: true; ends: { stand: string; near: number; door?: EndDoor };
+  starts: string; /** he sleeps there, standing, till Pokey knocks: on him, or on any wall in his reach (what he was asked for is kept). 'unthanked': only if Pokey was not thanked in 7-5 (friendThanked.ts); whoever was finds him awake, his eyes on him */ asleep?: true | 'unthanked'; ends: { stand: string; near: number; door?: EndDoor };
   winds?: readonly WindRow[];
   /** the flags on the way: whoever comes back at this floor finds his friend at this stand, awake, and all under them as they had left it (DIRECT-68: he was at the foot again, and Pokey halfway up) */
   rests?: ReadonlyArray<{ floor: number; at: string }>;
@@ -212,6 +212,8 @@ export function stepWays(r: WaysRow, s: WaysRun, dt: number, him: Him, easy: boo
     return stepRest(r, s, dt, him, easy, say);
   }
   if (Math.abs(him.x - s.x) < 320 && Math.abs(him.y - s.y) < 200) s.seen += dt;
+  // (awake at his door he waits on his feet, and looks for Pokey)
+  if (s.doing === 'waits' && s.at === r.starts && r.changes.some((c) => c.foot && c.from === s.at)) { s.idle = 0; s.face = him.x < s.x ? -1 : 1; }
   // (READ-2, the lead: nothing said that on this face he has to STAY. Once he was blown off it his friend shows him: he leans into the wind and stands firm, then waves him on, over
   //  and over, as long as Pokey is on that floor and not on the face)
   const row = s.slid >= 0 ? r.treads[s.slid] : undefined;

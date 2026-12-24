@@ -8,6 +8,7 @@ import { newWays, restWays, shutHolds, stepWays, WAYS, waysFaults, waysMoments, 
 import { layDirect } from './direct/lay.ts';
 import { FOOT, FOOT_TOY, footLayout, footRow } from './direct/footHarness.ts';
 import { TOWER, WAYS_ROW } from './direct/waysHarness.ts';
+import { missFaults } from './missFall.ts';
 import { breathNow } from './faceStone.ts';
 import { RealPlay, withFixtureConfig } from './realPlay.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
@@ -90,20 +91,26 @@ test('put back high up the tower: every stone under that flag is out for good, e
   assert.equal(restWays(r, TOWER.y(0)).at, 'in0', 'no flag of theirs here');
 });
 
-test('STOREY 9: down past its first tile costs the climb back, and a heart on Normal, none on Easy; the heart under it is there for whoever is hurt, once a run: not after a fall, nor after a life', () => {
+test('STOREY 9: down past its first tile costs the climb back, and a heart on Normal, none on Easy; the heart under it stays for whoever is hurt, and comes again after every second fall that cost him one (the lead, 12-23); earned while the last still lies there, it is kept for him; never under his feet', () => {
   for (const s of BOTH) {
     setDifficulty(s ? 'easy' : 'normal'); DIRECT_LEVELS[NINE_TOY] = { id: NINE_TOY, layouts: [{ normal: nineLayout('normal'), easy: nineLayout('easy') }] };
     try {
       withFixtureConfig(threadFixtureLevel(NINE_TOY), () => {
         const sim = new RealPlay(NINE_TOY, 1), p = sim.p, e = sim.e as unknown as { collectibles: Array<{ type: string; collected: boolean }>; loseLife: (w: string) => void }, G = NINE.foot, X = NINE.x, full = p.hp, H = () => e.collectibles.filter((c) => c.type === 'heart'); sim.safe = false; sim.wait(0.5);
-        const falls = (h: number) => { sim.stand(X(180), G - h); sim.frame({}); sim.wait(2.2); assert.ok(p.grounded && p.y === G, `down at ${G - p.y}`); };
+        const falls = (h: number) => { sim.stand(X(180), G - h); sim.frame({}); sim.wait(2.2); assert.ok(p.grounded && p.y === G, `down at ${G - p.y}`); }, hard = NINE.tiles[2][2];
         // (at full health he walks past it, and it stays)
-        assert.equal(H().length, 1); const over = () => { sim.stand(X(80), G); for (let i = 0; i < 20; i++) sim.frame({ left: true }); }; over(); assert.equal(H()[0].collected, false);
-        falls(NINE.tiles[0][2]); assert.equal(p.hp, full, 'off the first tile nothing'); falls(NINE.tiles[2][2]); assert.equal(p.hp, s ? full : full - 1); p.hp = full - 2; over(); assert.ok(H()[0].collected && p.hp === full - 1, 'one heart back'); over(); assert.equal(p.hp, full - 1);
-        falls(NINE.tiles[2][2]); e.loseLife('pit'); sim.wait(3); assert.ok(H().every((c) => c.collected), 'it does not come again');
+        assert.equal(H().length, 1); const over = () => { sim.stand(X(80), G); for (let i = 0; i < 20; i++) sim.frame({ left: true }); }, lies = () => !H()[0].collected; over(); assert.ok(lies());
+        for (let i = 0; i < 3; i++) falls(NINE.tiles[0][2]); assert.equal(p.hp, full, 'off the first tile nothing');
+        if (s) { for (let i = 0; i < 4; i++) falls(hard); assert.equal(p.hp, full); p.hp = full - 2; over(); assert.ok(!lies()); falls(hard); assert.ok(!lies(), 'on Easy no fall costs, and none earns one'); return; }
+        falls(hard); assert.equal(p.hp, full - 1); over(); assert.ok(!lies() && p.hp === full, 'after the first he has it'); sim.stand(X(200), G); sim.wait(1); assert.ok(!lies(), 'one fall, one heart');
+        falls(hard); assert.ok(lies(), 'the second fall'); assert.equal(p.hp, full - 1); falls(hard); falls(hard); assert.equal(p.hp, full - 3); over(); assert.ok(p.hp === full - 2 && !lies(), 'not under his feet'); sim.stand(X(200), G); sim.wait(0.2); assert.ok(lies(), 'and the one that was kept for him'); over(); assert.equal(p.hp, full - 1);
+        // (six falls and none taken: three are his, one after the other)
+        for (let i = 0; i < 6; i++) { p.hp = full; falls(hard); } p.hp = full - 3; for (let i = 0; i < 3; i++) { assert.ok(lies(), `the ${i + 1}. of three`); over(); sim.stand(X(200), G); sim.wait(0.2); } assert.equal(p.hp, full);
+        sim.stand(X(200), G); sim.wait(1); assert.ok(!lies()); e.loseLife('pit'); sim.wait(3); assert.ok(!lies(), 'a lost life brings none');
       });
     } finally { setDifficulty('normal'); delete DIRECT_LEVELS[NINE_TOY]; }
   }
+  const row = { x0: 0, x1: 300, y: 0 }, fl = [{ x0: 0, x1: 300, y: 0 }]; assert.deepEqual(missFaults({ ...row, heart: { x: 30, every: 2 } }, fl), []); assert.match(missFaults({ ...row, heart: { x: 400, every: 2 } }, fl).join(), /does not lie on it/); assert.match(missFaults({ ...row, heart: { x: 30, every: 0 } }, fl).join(), /1 or more/);
 });
 
 test('THE TOP: side by side he looks down once, turns, and his friend is there; the breath over, the moss, and the door goes in; only then does the level end, as he walks into it; whatever his thumbs do', () => {

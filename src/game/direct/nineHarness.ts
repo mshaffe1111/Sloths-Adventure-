@@ -40,9 +40,9 @@ export function nineLayout(s: Setting): DirectLayout {
         ledge(340, 460, 240), ledge(560, 640, 240), ledge(340, 460, 480), ledge(560, 640, 480),
       ],
       flags: [{ x: x(110), floor: G }],
-      // (one heart under it, once a run: the lead, 12-23)
+      // (one heart under it; it comes again after each second fall that cost him one: the lead, 12-23)
       hearts: [{ x: x(30), floor: G }],
-      missFloors: [{ x0: x(0), x1: x(300), y: G, from: NINE.pays }],
+      missFloors: [{ x0: x(0), x1: x(300), y: G, from: NINE.pays, heart: { x: x(30), every: 2 } }],
       twoWays: [nineRow(s)],
     }],
   };
