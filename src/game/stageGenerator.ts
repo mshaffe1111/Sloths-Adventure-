@@ -52,7 +52,6 @@ import { LEVEL_ATTEMPTS } from './levelSeeds.ts';
 import { bossMaxHp, newBrain } from './bossAI.ts';
 import { bossDefForLevel } from './bossDefs.ts';
 import { PILLAR } from './sovereignFight.ts';
-import { SECRET_GATE_LEVEL } from './secret.ts';
 import { addJumpTrails } from './jumpTrails.ts';
 import { fixPickups } from './flowerReach.ts';
 import { findForStage, stageFinds } from './finds.ts';
@@ -3238,7 +3237,7 @@ function generateStageOn(config: LevelConfig, difficulty: Difficulty): Generated
     if (attempt < 0) attempt = 0;
     known.set(kk, attempt);
   }
-  if (layoutVariant !== null && config.objectiveType !== 'boss_lair' && !config.secret && config.id !== SECRET_GATE_LEVEL) {
+  if (layoutVariant !== null && config.objectiveType !== 'boss_lair' && !config.secret) {
     const a = variantAttemptFor(config, layoutVariant);
     if (a >= 0) attempt = a; // if no fresh layout passes (never seen in testing), fall back to the designed one
   }
@@ -3258,8 +3257,7 @@ function generateStageOn(config: LevelConfig, difficulty: Difficulty): Generated
   }
   // (5-8's floor under its first stairs gets a short climb out wherever no way back up is near: dipWayOut.ts, LV-11)
   if (config.id === '5-8' && !config.secret) dipWayOut(stage);
-  // (the secret gate's stage gets two more platforms from addSecrets, which the stored answer does not know about: it is checked afresh)
-  const acceptedIds = lastAccepted && lastAccepted.key === `${config.id}@${attempt}` && config.id !== SECRET_GATE_LEVEL ? lastAccepted.ids : undefined;
+  const acceptedIds = lastAccepted && lastAccepted.key === `${config.id}@${attempt}` ? lastAccepted.ids : undefined;
   lastAccepted = null;
   const done = finishStage(stage, acceptedIds ?? validateStage(stage, { rooms: false }).reachableIds);
   // (Worlds 8-10's dressing sets, Matt's props-made pieces: artDress.ts dressSets)
@@ -3276,7 +3274,6 @@ export function finishReach(stage: GeneratedStage, difficulty: Difficulty): numb
 
 function finishStage<T extends GeneratedStage>(stage: T, reachableIds: number[]): T {
   const config = stage.config;
-  addSecrets(stage);
   // flower arcs over the gaps the route crosses that have none, then the finds: a fern is never put beside a trail (and no trail leads to one)
   const beforeTrails = stage.collectibles.length;
   addJumpTrails(stage, reachableIds);
@@ -3317,23 +3314,6 @@ function capHarvest(stage: GeneratedStage, keep: Set<number>) {
   const out = new Set<number>();
   for (let i = 0; i < drop; i++) out.add(spare[Math.min(spare.length - 1, Math.floor(i * step + step / 2))].id);
   stage.collectibles = stage.collectibles.filter((c) => !out.has(c.id));
-}
-
-/**
- * Hidden things that are placed after the layout has been checked (they never sit on the main route):
- * stage 7-7 hides the Thorn Gate on a ledge above the start, reached by a mushroom tucked behind the hero.
- */
-function addSecrets(stage: GeneratedStage) {
-  if (stage.config.id !== SECRET_GATE_LEVEL || stage.config.secret) return;
-  const floor = stage.spawnY;
-  const mx = Math.max(20, stage.spawnX - 100);
-  const ids = stage.platforms.map((p) => p.id);
-  let pid = (ids.length ? Math.max(...ids) : 0) + 1;
-  const shroom: Platform = { id: pid++, x: mx, y: floor - 30, width: 70, height: 30, type: 'bouncy' } as Platform;
-  const ledge: Platform = { id: pid++, x: mx + 60, y: floor - 172, width: 190, height: 26, type: 'solid', style: 'branch' } as Platform;
-  stage.platforms.push(shroom, ledge);
-  const cids = stage.collectibles.map((c) => c.id);
-  stage.collectibles.push({ id: (cids.length ? Math.max(...cids) : 0) + 1, type: 'thorn_gate', x: ledge.x + ledge.width / 2, y: ledge.y - 40, collected: false, bobPhase: 0 });
 }
 
 function hash32(s: string): number {

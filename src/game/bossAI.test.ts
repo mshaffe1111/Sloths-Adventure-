@@ -237,6 +237,7 @@ test('hazards that leave the arena or run out are removed', () => {
 import { THORNBARK_DEF, bossDefForLevel } from './bossDefs.ts';
 import { THORNBARK_LEVEL, SECRET_GATE_LEVEL, maxHearts } from './secret.ts';
 import { generateStage } from './stageGenerator.ts';
+import { validateStage } from './levelCheck.ts';
 import { generateAllLevels } from './worldsData.ts';
 
 const getLevelConfig = (id: string) => generateAllLevels().find((l) => l.id === id)!;
@@ -259,15 +260,19 @@ test('the secret level builds an arena fight with Thornbark and no Daisy', () =>
   assert.equal(stage.daisyX, undefined);
 });
 
-test('stage 7-7 hides a reachable Thorn Gate, and no other stage does', () => {
-  const stage = generateStage(getLevelConfig(SECRET_GATE_LEVEL));
-  const gates = stage.collectibles.filter((c) => c.type === 'thorn_gate');
-  assert.equal(gates.length, 1);
-  const gate = gates[0];
-  const ledge = stage.platforms.find((p) => gate.x >= p.x && gate.x <= p.x + p.width && Math.abs(p.y - (gate.y + 40)) < 2);
-  assert.ok(ledge, 'the gate sits on a ledge');
-  // a mushroom close to the start lets the hero bounce up
-  assert.ok(stage.platforms.some((p) => p.type === 'bouncy' && Math.abs(p.x - stage.spawnX) < 200));
+test('stage 7-7 hides a reachable Thorn Gate on both settings, and no other stage does', () => {
+  for (const setting of ['normal', 'easy'] as const) {
+    const stage = generateStage(getLevelConfig(SECRET_GATE_LEVEL), setting);
+    const gates = stage.collectibles.filter((c) => c.type === 'thorn_gate');
+    assert.equal(gates.length, 1, setting);
+    const gate = gates[0];
+    const ledge = stage.platforms.find((p) => gate.x >= p.x && gate.x <= p.x + p.width && Math.abs(p.y - (gate.y + 40)) < 2);
+    assert.ok(ledge, `${setting}: the gate sits on a ledge`);
+    // (and he gets there: the level check's own walk from the start stands on it)
+    let there = false;
+    validateStage(stage, { inspect: (g) => { there ||= g.plats.some((p) => p.id === ledge.id && g.seen.has(g.key(p))); } });
+    assert.ok(there, `${setting}: he can get to it`);
+  }
   for (const id of ['1-1', '7-6', '7-8', '10-10']) {
     assert.equal(generateStage(getLevelConfig(id)).collectibles.filter((c) => c.type === 'thorn_gate').length, 0, id);
   }
