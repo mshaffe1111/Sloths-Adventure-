@@ -4,14 +4,14 @@
 
 ## The one hash (12-23, 11:46 PM ET). Stopped here for tonight
 
-`32ee0746cb5ab8772e32bb974231a02350ca73aa`, seven commits straight on World 7's base `9cded6b270eb4017bec5569b3158c953f7b55156`: ENG-W6BASKET's paint and lost knock, 7-8's data, the registry with the level's own test, ENG-W6LEAF's sky and "only what is in the picture", and the Easy change.
+`5f87fea52807bd70aad5c563258bc85271c31847`, eight commits straight on World 7's base `9cded6b270eb4017bec5569b3158c953f7b55156`: ENG-W6BASKET's paint and lost knock, 7-8's data, the registry with the level's own test, ENG-W6LEAF's sky and "only what is in the picture", the Easy change, and ENG-BOTS2's quick player (tools only; everything below but the pace test was run one commit earlier, on `32ee0746c`).
 
 **Proven on it:** types clean. 7-8's own test 8 of 8. Draw check on 7-8 PASS both ways up. My hands, 30 plays each: all home on both settings; Normal ordinary 1.10 falls, child 9.3; Easy 0.50 and 4.8. After nonsense 120 of 120.
 **Played by touch on the built page of this very hash** (11:50 PM): Normal upright, 167 s, and Easy sideways, 183 s, foot to door, no heart lost, not one pixel off the recording. Normal sideways: the same, but two commits earlier. Easy upright: not played.
 **Changed for Easy:** the hard place's stone waits while he is on the climb. And one thing nobody had asked for: in storey 3 the wind blows ALONG the ledge on Easy, not over its edge; a hand that thinks 2 to 5 s before every move was carried off there every time. That very slow hand, a little quicker after each miss, now gets home 20 of 20 on Easy (0 of 20 on Normal). With the last tile whole on Easy as well it would fall 0 times there instead of 6.5; not done, the lead's to say.
 
 **Open**
-1. `handMadePace.test.ts` is red on 7-8, both settings: the quick player does not know knock and tread yet. ENG-BOTS2 teaches him.
+1. The two pace tests of 7-8 are green now. The bots' own test set and the 200 recorded runs were not run with ENG-BOTS2's patch in.
 2. Nobody has played it with a real thumb.
 3. Not run: the whole unit suite, the lock, the frame time on this hash.
 4. Storey 7's first flight has no extra thing to judge. I tried a stone that comes out over his head: he jumps through it.
