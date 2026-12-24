@@ -97,7 +97,7 @@ test('all of it: every hand gets to the treetop, a child among them, and nobody 
 });
 test('the last climb is laid for a thumb that leans late: every step he must make has its near edge within 60 px of straight up', () => {
   FORKS.filter((f) => (f.lean ?? 0) > 4).forEach((f) => {
-    const must = [...(f.both ?? f.up), f.next] as ReadonlyArray<readonly [number, number, number?, number?]>; let from = f.on[f.on.length - 1]?.[0] ?? 0;
+    const must = [...(f.both ?? f.up), f.next] as ReadonlyArray<readonly [number, number, number?]>; let from = f.on[f.on.length - 1]?.[0] ?? 0;
     must.forEach(([x, up], i, all) => { const half = i === all.length - 1 ? 75 : SUN.wide / 2; assert.ok(Math.abs(x - from) - half <= 60, `${f.is}: to ${x}, ${up} from ${from}`); from = x; });
   });
 });
