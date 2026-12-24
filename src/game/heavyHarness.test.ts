@@ -3,7 +3,7 @@ import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { layRoom, type BrinkRoom } from './direct/brinkLay.ts';
-import { HEAVY_ROOMS, HEAVY_TOY, heavyLayout, isRest, LINES_77, thornGateSpot } from './direct/heavyHarness.ts';
+import { HEAVY_ROOMS, HEAVY_TOY, heavyLayout, isRest, LINES_77, PETALS_77, thornGateSpot } from './direct/heavyHarness.ts';
 import { GameEngine } from './engine.ts';
 import { groundIn } from './protoArt.ts';
 import { chairToy } from './direct/chairsToy.ts';
@@ -226,4 +226,13 @@ test('no hole in the ground of a long slope, wherever its squares fall: each one
     assert.ok(groundIn(banks.map(at), [{ ...way, x0: way.x0 + off, x1: way.x1 + off }], x, 1024, 256), `${off}: the square at ${x}`);
   }
   assert.ok(!groundIn(banks, [way], way.x1 + 4000, 1024, 256)); assert.ok(!groundIn(banks, [way], way.x0 + 400, 200, 256), 'the air over it');
+});
+
+test('petals: never more than two screens without one (Matt, 10-30), and none where it could speak for a wrong lean: not in the judged room, by the Thorn Gate, or where the giant sleeps; none on a stone', () => {
+  const L = heavyLayout('normal'), P = L.beats.flatMap((b) => b.petals ?? []), xs = [L.spawn!.x, ...P.map((q) => q.x), L.exit!.x], door = (n: string) => rows[HEAVY_ROOMS.findIndex((q) => q.n === n)].edges!;
+  assert.equal(P.length, Object.values(PETALS_77).flat().length); xs.forEach((x, k) => { if (k) assert.ok(x - xs[k - 1] > 0 && x - xs[k - 1] <= 2080, `${x - xs[k - 1]} px bare`); });
+  const [a, b] = door('6').bounds, g = thornGateSpot(), giant = door('arms').arms!.way.x0;
+  for (const q of P) assert.ok(!(q.x > a && q.x < b) && Math.abs(q.x - g.x) > 200 && q.x < giant + 200, `${q.x}`);
+  // (each stone where it lies at the start: its middle, and the floor under it, the harness's own numbers)
+  for (const q of P) HEAVY_ROOMS.forEach((r, i) => { for (const s of r.stones) assert.ok(Math.abs(rows[i].edges!.bounds[0] + s.mid - q.x) >= 70 || Math.abs(1000 - s.up - q.floor) > 160, `a petal on the stone of room ${r.n}, ${s.mid}`); });
 });

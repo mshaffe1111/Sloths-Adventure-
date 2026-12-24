@@ -48,6 +48,12 @@ export const LINES_77 = { pull: line('say.7-7.pull'), funny: line('say.7-7.funny
 const FLAG = { before: ['2', '4'], door: 120, past: 45 } as const;
 /** the bear, in the middle of its shelf, in plain sight (its picture: plainFindArt.ts, ART-W6) */
 const BEAR = { x: 600, up: 230 } as const;
+/** PETALS (Matt's rule of 10-30, no more than two screens without one; ENG-W6A, 12-24): [px from the room's left end, height of the ground it floats over]. One a room, never where it could speak for a wrong lean:
+ *  over a leap (off the hand's fingers, over room 2's gap), on a stone's far side (1, 3), at the top of the climb (4), down the slope he has to run. NONE in the judged room (6), at the rest's shelf (the bear's
+ *  place), by the Thorn Gate (whoever follows it in leaves the level) or in sight of the giant. A minus is the walk before the room */
+export const PETALS_77: Readonly<Record<string, ReadonlyArray<readonly [number, number]>>> = {
+  hand: [[500, 110]], 1: [[520, 240]], 2: [[360, 290]], 3: [[600, 240]], 4: [[530, 480]], 6: [[-150, 0]], arms: [[-170, 80], [560, 54], [1090, 0]],
+};
 const F = 1000, STEP = 80;
 /** the last ground runs on past the level's end (px): cut there, its rounded end and the dark under it stood in the picture */
 const PAST = 300;
@@ -66,6 +72,7 @@ export function heavyLayout(_s: Setting, from = 0): DirectLayout {
       ...(top ? { flags: [top, { x: X + r.w + FLAG.past, floor: F - r.out }], lookAlong: [{ at: top.x, floor: top.floor, path: [[X + ARMS_77.hollow[0], F - ARMS_77.hollow[1] - 100]], sideways: true as const }] } : {}),
       // (as he comes to the shelf with the bear; 7.5 s to read: whoever runs by has the end of it on his first steps in room 6)
       ...(isRest(r) ? { says: [{ x: X - 150, text: LINES_77.ledge, story: 'Pokey' as const, passX: laid.x1 + REST.w + 620 }] } : {}),
+      ...(PETALS_77[r.n] ? { petals: PETALS_77[r.n].map(([px, h]) => ({ x: X + px, floor: F - h, n: 1 })) } : {}),
       ...(isRest(r) ? { finds: [{ id: 'w7_keepsake', x: X + BEAR.x, floor: F - BEAR.up, plain: true as const }] } : {}) });
     x = laid.x1; up = r.out - (r.arms?.down ?? 0);
   });
