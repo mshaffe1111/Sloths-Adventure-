@@ -167,9 +167,9 @@ export function drawPieces(pieces: readonly StagePiece[], ctx: CanvasRenderingCo
   for (const piece of pieces) if (piece.draw && piece.layers.includes(layer)) piece.draw(ctx, layer, host);
 }
 
-/** (ENG-W6LEAF) after which layer of the pieces a stage's flags are drawn: the last one a piece paints a wall, a hall or a tree in (StagePiece.paintsOver). After 'world', the hearts, petals and finds too */
-export function seenAfter(pieces: readonly Pick<StagePiece, 'paintsOver'>[]): 'wall' | 'under' | 'back' | 'world' {
-  let at = 0; for (const q of pieces) if (q.paintsOver) at = Math.max(at, SEEN.indexOf(q.paintsOver)); return SEEN[at];
+/** (ENG-W6LEAF) after which layer of the pieces a stage's flags are drawn: the last one a piece paints a wall, a hall or a tree in (StagePiece.paintsOver); `also`: World 5's own painter, which lays a table far behind him (w5Play.ts). After 'world', the hearts, petals and finds too */
+export function seenAfter(pieces: readonly Pick<StagePiece, 'paintsOver'>[], also?: Pick<StagePiece, 'paintsOver'> | null): 'wall' | 'under' | 'back' | 'world' {
+  let at = also?.paintsOver ? SEEN.indexOf(also.paintsOver) : 0; for (const q of pieces) if (q.paintsOver) at = Math.max(at, SEEN.indexOf(q.paintsOver)); return SEEN[at];
 }
 const SEEN = ['wall', 'under', 'back', 'world'] as const;
 
