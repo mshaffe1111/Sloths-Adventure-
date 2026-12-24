@@ -5,6 +5,7 @@
  * The log, the rock, the golden seed, the leaf curtain, the branches (whole, creaking, snapped), the perch, the earth banks, the moss
  * floor and the root wall. Every draw returns false until the atlas has loaded, and the caller then draws the old shapes.
  */
+import { stoneColumn } from './climbStone.ts';
 import { w6Deck } from './w6Deck.ts';
 import { drawW6Trunk, warmW6Trunk } from './w6TrunkArt.ts'; // (ENG-W6HERD)
 import { drawLeafPiece } from './leafSprites.ts';
@@ -3187,6 +3188,8 @@ export function drawProtoScene(
     const foot = climbFeet.find((f) => Math.abs(f.x - v.x) < 1 && Math.abs(f.floor - bottom) < 1);
     const cut = foot ? footCut(foot) : null;
     const end = cut ? cut.solid : bottom + 14;
+    // (World 7's own: an old column with two roots wound round it, climbStone.ts; the kit's pillar was cut flat at both ends)
+    if (kitWorld === 7 && !cut && !st.pillars && stoneColumn(ctx, v.x, top, bottom, vy0, vy1, under !== undefined)) continue;
     ctx.save();
     ctx.beginPath();
     ctx.rect(v.x - tw, top, tw * 2, end - top);
