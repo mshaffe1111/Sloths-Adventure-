@@ -1,0 +1,143 @@
+diff --git a/src/game/climbView.test.ts b/src/game/climbView.test.ts
+index 41124a33cc..cd62ade735 100644
+--- a/src/game/climbView.test.ts
++++ b/src/game/climbView.test.ts
+@@ -5,7 +5,9 @@ import { layDirect } from './direct/lay.ts';
+ import { threadFixtureLevel } from './threadFixtureStage.ts';
+ import { CLIMB_THREE, climbPlaces, climbToyLayout } from './direct/climbStonesHarness.ts';
+ import { SNEEZE_TOY, sneezePlaces, sneezeToyLayout } from './direct/sneezeHarness.ts';
+-import { validateStage } from './levelCheck.ts';
++import { validateStage, walkUnderSlots } from './levelCheck.ts';
++import { LEVEL_72 } from './direct/level72.ts';
++import { generateAllLevels } from './worldsData.ts';
+ import { climbView, throwReach } from './climbView.ts';
+ import { chairToy } from './direct/chairsToy.ts';
+ import type { DirectLayout } from './direct/lay.ts';
+@@ -46,3 +48,27 @@ test('what it credits a throw with is never more than the engine flies: thumb he
+ });
+ 
+ test('a stage with neither is handed back untouched', () => { const s = { platforms: [] }; assert.equal(climbView(s), s); });
++
++/** 7-2 in its own place in the world, as the check sees it (its stones at all their places) */
++const seen72 = (s: 'normal' | 'easy') => climbView(layDirect({ ...generateAllLevels().find((l) => l.id === '7-2')! } as never, LEVEL_72.layouts[0][s], s));
++const joints = (st: object): string[] => walkUnderSlots(st as never).map((t) => /at x=(\d+).* y(\d+), the next/.exec(t)!.slice(1).join(' '));
++test('a stone that leaves by itself is no ledge he walks in under: 7-2, where a hold always comes to him again (off72.ts, 294 times off on purpose); still ledges in the same places are named, every one', () => {
++  for (const s of ['normal', 'easy'] as const) {
++    const st = seen72(s);
++    assert.deepEqual(joints(st), [], s);
++    const still = joints({ ...st, platforms: st.platforms.map((p) => ({ ...p, leaves: undefined })) });
++    assert.ok(still.length >= 6, `${s}: ${still.join(', ')}`);
++  }
++});
++test('and only where a hold does come: two stones side by side over a floor, a place of theirs within a flick over it, or not; a wrong one that stays home is none; nor is a floor he never comes to', () => {
++  const P = (id: number, x0: number, x1: number, y: number, more: object = {}, height = 26) => ({ id, x: x0, y, width: x1 - x0, height, type: 'solid', ...more }), stone = { leaves: true };
++  const n = (...more: object[]) => joints({ config: { id: 'toy', worldIndex: 7 }, direct: true, platforms: [P(1, 400, 484, 1000, stone), P(2, 488, 572, 918, stone), P(5, 300, 384, 1120, stone), ...more] }).length;
++  const floor = (y: number) => P(3, 200, 900, y, {}, 200);
++  assert.equal(n(floor(1300), P(4, 500, 584, 1210, stone)), 0, 'its place 90 over the floor');
++  assert.equal(n(floor(1300), P(4, 500, 584, 1200, stone)), 1, '100 over it: more than a flick');
++  assert.equal(n(floor(1300)), 1, 'none over it');
++  assert.equal(n(floor(1300), P(4, 500, 584, 1210, { leaves: 'home' })), 1, 'one that stays home');
++  assert.equal(n(P(4, 500, 584, 1210, stone)), 1, 'no floor that stays');
++  assert.equal(n(floor(1300), P(4, 700, 784, 1210, stone)), 0, 'at the other side of the shaft: he walks there');
++  assert.equal(n(floor(1300), P(4, 500, 584, 1216, stone)), 1, 'from the place he falls onto the next one is 96 up');
++});
+diff --git a/src/game/climbView.ts b/src/game/climbView.ts
+index afaf464185..ba7836197e 100644
+--- a/src/game/climbView.ts
++++ b/src/game/climbView.ts
+@@ -2,7 +2,8 @@
+  * climbView — WHAT THE LEVEL CHECK SEES of the stones that climb with him and the noses that sneeze (ENG-W6LEAF; levelCheck.ts validateStage). The check reads
+  * a stage standing still. A stone waits at the lowest of its places over his head (climbStones.ts `own`, proven on the real engine from every ground of a
+  * shaft: climbStones.test.ts), so each of its places is a ledge to him when he needs it; a nose throws him as far up as its row says, with no second jump on
+- * the way. A stage with neither is handed back as it is.
++ * the way. Each of a stone's places is marked as one that leaves by itself (Platform.leaves), for the walk-under rule.
++ * A stage with neither is handed back as it is.
+  */
+ import { STONE, ledgeAt, type ClimbLaid } from './climbStones.ts';
+ import type { NoseLaid } from './sneeze.ts';
+@@ -24,6 +25,6 @@ export function climbView<S extends { platforms: Platform[]; climbStones?: Climb
+   const stones = new Set((stage.climbStones ?? []).flatMap((c) => c.ids)), noses = new Map((stage.noses ?? []).map((n) => [n.id, n]));
+   let id = 1 + Math.max(0, ...stage.platforms.map((p) => p.id));
+   const platforms = stage.platforms.filter((p) => !stones.has(p.id)).map((p) => { const n = noses.get(p.id); return n ? { ...p, type: 'bouncy' as const, throwUp: n.rise } : p; });
+-  for (const c of stage.climbStones ?? []) c.stones.forEach((s, i) => { const own = stage.platforms.find((p) => p.id === c.ids[i]); for (const q of s.places) { const at = ledgeAt(s, q); platforms.push({ ...own, id: id++, x: at.x, y: q.y, width: at.w, height: STONE.thin, type: 'solid', broken: false } as Platform); } });
++  for (const c of stage.climbStones ?? []) c.stones.forEach((s, i) => { const own = stage.platforms.find((p) => p.id === c.ids[i]); for (const q of s.places) { const at = ledgeAt(s, q); platforms.push({ ...own, id: id++, x: at.x, y: q.y, width: at.w, height: STONE.thin, type: 'solid', broken: false, leaves: s.home ? 'home' : true } as Platform); } });
+   return { ...stage, platforms };
+ }
+diff --git a/src/game/levelCheck.ts b/src/game/levelCheck.ts
+index 863ca3be41..84a8499a42 100644
+--- a/src/game/levelCheck.ts
++++ b/src/game/levelCheck.ts
+@@ -906,6 +906,23 @@ export function walkUnderSlotsAll(stage: GeneratedStage): WalkUnderSlot[] {
+  * under it wherever he comes down, near enough to hop back from (a stair of boughs: 5-7's, 85 px apart, drops him one bough); or, in a
+  * one-screen room (5-9), a fall that only puts him back at its door.
+  */
++/**
++ * Beside `joint` he falls off `b`, one of the two a stone that leaves by itself: is there a hold within a hop (THIN_STEP.near: a flick's) over everything he may come down on? Down there a climbing
++ * stone waits at the lowest of its places over his feet (climbStones.ts `own`), so in the check's view, where all its places stand, the nearest place over him IS where it waits. A place he falls
++ * past or onto may be there or not: he is asked on it and under it, down to the first floor that stays (a stone that stays home drops him on by itself). No floor that stays: no.
++ */
++function holdComes(P: readonly Platform[], b: Platform, joint: number, dir: 1 | -1): boolean {
++  const foot = THIN_STEP.foot, wall = (q: Platform) => q.type === 'solid' && q.height >= WALL_H && !q.leaves;
++  const over = (l: Platform) => P.some((h) => { const up = l.y - h.y; return h !== l && h.leaves !== 'home' && up > STEP_WALK && up <= THIN_STEP.near && Math.max(h.x - l.x - l.width, l.x - h.x - h.width) <= reachJump(up, false) && !P.some((w) => wall(w) && w.y < h.y && w.y + w.height > l.y - BODY_H && w.x >= Math.min(l.x + l.width, h.x + h.width) - 1 && w.x + w.width <= Math.max(l.x, h.x) + 1); });
++  for (let u: number = THIN_STEP.under[0]; u <= THIN_STEP.under[1]; u += 6) {
++    const x = joint + dir * u;
++    // (a wall stands there: he goes down before it)
++    if (P.some((w) => wall(w) && blockBeside(b.y + BODY_H, BODY_H, w) && x + BODY_HALF > w.x && x - BODY_HALF < w.x + w.width)) return u > THIN_STEP.under[0];
++    const under = P.filter((q) => q !== b && q.y > b.y && x > q.x - foot && x < q.x + q.width + foot).sort((p, q) => p.y - q.y), stays = under.findIndex((q) => !q.leaves);
++    if (stays < 0 || !under.slice(0, stays + 1).every((l) => l.leaves === 'home' || over(l))) return false;
++  }
++  return true;
++}
+ function thinSteps(stage: GeneratedStage): WalkUnderSlot[] {
+   const out: WalkUnderSlot[] = [];
+   const P = stage.platforms.filter((p) => !p.broken && (p.type === 'solid' || p.type === 'fragile'));
+@@ -935,6 +952,9 @@ function thinSteps(stage: GeneratedStage): WalkUnderSlot[] {
+         let hopsBack = true;
+         for (let u = THIN_STEP.under[0]; u <= THIN_STEP.under[1] && hopsBack; u += 6) hopsBack = caught(joint + dir * u);
+         if (hopsBack) continue;
++        // (a stone that leaves by itself, 7-2 and 7-8: it is no ledge to walk on from for good, and he falls off it sooner or later whatever he does. So it asks another thing: wherever he comes
++        //  down, a hold is within a hop over him. ENG-BOTS2, the lead 12-24)
++        if ((a.leaves || b.leaves) && holdComes(P, b, joint, dir)) continue;
+         const way = dir > 0 ? 'right' : 'left', span = (q: Platform) => `x${r(q.x)}-${r(q.x + q.width)} y${r(q.y)}`;
+         out.push({
+           floor: b.id,
+diff --git a/src/game/types.ts b/src/game/types.ts
+index 91335b3fef..4f4f92c778 100644
+--- a/src/game/types.ts
++++ b/src/game/types.ts
+@@ -409,6 +409,9 @@ export interface Platform {
+   /** a boss ledge that starts cracking (becomes fragile) from this phase of the fight */
+   crackFrom?: number;
+   broken?: boolean;
++  /** a stone that leaves by itself: it goes when he has trodden on it or his friend lets go, and waits again within his reach wherever he comes down (climbStones.ts, twoWays.ts); 'home': it goes too, but only ever comes back where it was (a fork's wrong one): no hold to count on. Set only in the
++   *  level check's view of a stage (climbView.ts, waysCheck.ts), for its walk-under rule */
++  leaves?: true | 'home';
+   /** what flies up as it breaks is drawn by its own piece (a cookie's crumbs, w5FeastLook.ts): the engine throws no earth there */
+   ownCrumbs?: true;
+   /** it gets up and flies when its time is out (a paper bird, strokeBirds.ts): wings are heard, no crumbling */
+diff --git a/src/game/walkBand.ts b/src/game/walkBand.ts
+index b6c0246934..9b70a2a62c 100644
+--- a/src/game/walkBand.ts
++++ b/src/game/walkBand.ts
+@@ -46,6 +46,8 @@ export const THIN_STEP = {
+   /** the highest one jump brings him back up (px; Normal's, the lower): walked in under a step onto a floor no further down than this, he
+    *  hops back (a stair of boughs), and it is no fault */
+   back: 111,
++  /** a hold a flick of the thumb brings him up to from where he fell off a stone that leaves by itself (px; a touch flick rises 97) */
++  near: 95,
+   /** ... if that floor lies under all of where he comes down (px past the joint): from a step off its end to a run's fall of `back` */
+   under: [12, 106],
+   /** how far past a floor's end his middle still stands on it (px; engine.ts onFloor: STAND_SIDE of his 44, no early help) */
+diff --git a/src/game/waysCheck.ts b/src/game/waysCheck.ts
+index 8fc3cd3675..c9d5d03420 100644
+--- a/src/game/waysCheck.ts
++++ b/src/game/waysCheck.ts
+@@ -92,7 +92,7 @@ function stands(stage: GeneratedStage, rows: readonly WaysLaid[], now: readonly
+   const as = new Map<number, Partial<Platform>>();
+   rows.forEach((r, k) => {
+     const n = now[k], here = rank(r, n.at);
+-    r.stoneIds.forEach((id, i) => as.set(id, { broken: !(n.good[i] || n.called === i) }));
++    r.stoneIds.forEach((id, i) => as.set(id, { broken: !(n.good[i] || n.called === i), ...(n.called === i && !n.good[i] ? { leaves: true as const } : {}) }));
+     r.shutIds.forEach((id, i) => {
+       if (id < 0) return;
+       // (shut, it is one wall with the rock over it: its own top is no floor)
