@@ -17,3 +17,23 @@ The tool: `npx tsx tools/engine/stuckcheck.ts <level> [normal|easy] [--secs 60] 
 | 6-2, 6-3, 6-5, 6-10 | nothing | |
 
 Not searched to the end (the time ran out): 6-1 both, 6-7 Easy, 6-8 Easy, 6-9 both. They run again with more time. The fight in 6-10 was reached at 53 to 56 places only.
+
+## World 7, the tree t-eng-w6a at 52fb9dbef1e060f3d8f608e96005dd70b998fa18, Normal and Easy (12-24, today's finder; `w7-52fb9dbef/`)
+
+**No place found that he cannot leave. No wall found that he can rise through and so skip a lesson, a flag or a locked door.** For what was searched, and that is not everything:
+
+| Level | Searched | Named | What it is |
+|---|---|---|---|
+| 7-1, 7-2, 7-5, 7-7 | the whole length, 300 to 1,300 places each | nothing | |
+| 7-3 | the whole length, 107 places | x 3,794 to 3,964, y 1,220 | no: his own chair always stands in that shaft as a floor when he is there |
+| 7-4 | the whole length, 250 places | the bottom room, y 7,985; x 5,507 to 5,513, y 572 | no: the palms and the vine come by themselves (DIRECT-58's test); the other: out to the left in 4 s |
+| 7-8 | the whole tower, 217 and 315 places | the shaft's floors | Easy no: eight wild runs of a minute from y 5,725 all went on to other floors, up or down. Normal, y 1,530 to 2,240: closed on both sides till his friend answers a call; the finder does not call him, so that room is NOT TRIED here |
+| 7-6 | **only from x 10,400 on and the flags before it** | x 10,561 to 10,746, y 2,540 | no: a rock he digs through stands right of it, his flag left of it; the finder does not dig |
+| 7-9 | **only the first hall and the brow (42 places)** | nothing | halls 2 to 8 NOT TRIED: he gets on by rides with the three |
+| 7-10 | the foot of the last fight only (29 places) | nothing | the fight itself NOT TRIED |
+
+Walls he can rise into from below: two were listed as "skips", neither is one. 7-1 Easy, x 14,017 to 14,043: from the right back to the left, where he came from. 7-2 Easy, x 5,055 to 5,267:
+from beside flag x 5,101 he can hop on to the carved slab in the tower's doorway (y 6,632) while standing inside the wall over it; he walks off it again to the left, and the way on is the door under it.
+In 50 of 2,052 hops on the engine, none on Normal; eight tries on the page did not do it (I put him down a step too far out). On the page he stands before the slab's wall and it looks like a ledge.
+
+`tools/walk.ts`, `tools/wild.ts`: one place held one way, or played wild for a minute.
