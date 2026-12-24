@@ -40,7 +40,7 @@ Backs he stands on (manatee, calf, turtle, heron, caiman): still, drifting, or a
 - Seen, not mine: a faint upright line in the dark earth at x 6,338, where the shelf's bank joins the tall one.
 - The bots stood for good on a back whose next lay past a pillar of earth (DIRECT-63's find): fixed, with a test.
 
-## The heron's floor is its painted head (ENG-W5D's find, 12-23, 5:15 PM ET; `heron-floor.webp`)
+## The heron's floor is its painted head (ENG-W5D's find, 12-23; `heron-floor.webp`)
 - It was one flat line, 78 px, at the crown's height: he stood 10 px over the bill and on air behind the crown. Now the head's top line is measured off the sheet (`tools/art/neighbours/headTop.py` writes `heronTop.ts`) and his feet follow it, down the bill and up on to the crown, calm and yawning, at every height of the neck.
 - The head is drawn 1.3 times as big, or his landing would have shrunk by a third and the ledge been over a hop away. He can stand with his middle over 81 px of it on Normal (it was 102, 21 of them air), 87 on Easy (108). No row of 6-3 had to move.
 - CHECKED: a test walks the whole floor at four heights, both pictures, both settings: feet within 2 px of the paint; 5 of 5 planted faults red; `neighbours.test.ts` 28 of 28; over t-direct-63 79408256f, its own tests and mine 39 of 39; its bots, 120 runs each from x 9,300: 26 tries lost, 34 before, none at a heron.

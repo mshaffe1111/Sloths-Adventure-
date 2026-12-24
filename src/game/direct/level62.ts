@@ -117,7 +117,7 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     x += 80;
     b.water!.push({ kind: 'clear', x0, x1: x, y: WATER, bed: BED, fish: 9, dress: [{ n: 'root-arch', x: x0 + 640, b: BED + 6, w: 340 }], petals: [[x0 + 420, WATER + 120], [x0 + 900, WATER + 90]] });
     b.floors!.push({ x0, x1: x, y: BED });
-    const c = bank(220, 66); flag(c[0] + 100, 66);
+    const c = bank(220, 66); flag(c[0] + 70, 66);
   }
 
   if (on(2)) {

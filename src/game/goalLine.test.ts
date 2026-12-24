@@ -52,10 +52,12 @@ test('Dot\'s goal lines read right for every goal, every world and any count (2-
 test("every listed stage's late goal line is counted when read, whoever owns its words: its goal as the engine counts it and as its data names it, any count, Dot there or away (R-165.569)", () => {
   const stages = [...generateAllLevels(), ...EXTRA_STAGES.map((e) => e.config())];
   const owners = { row: 0, world: 0 };
-  let lines = 0;
+  // (what is owed, counted from the data and not by hand: every goal with a number on it, once for each of the 4 counts, Dot there and away)
+  let lines = 0, owed = 0;
   for (const c of stages) {
     // (the engine sends the goal it counts, goals.ts countedGoal: 1-9's purge counts petals; the stage's data names its objective)
     for (const type of new Set([countedGoal(c), c.objectiveType ?? ''])) {
+      if ((TYPES as readonly string[]).includes(type)) owed += 4 * 2;
       for (const n of [1, 2, 9, 37]) {
         const sent = goalLine('late', c.worldIndex, type, n);
         if (!sent) continue;
@@ -86,7 +88,10 @@ test("every listed stage's late goal line is counted when read, whoever owns its
   }
   // (never passes on nothing: both owners of the words are walked, the switchboard's row and a world's own late line)
   assert.ok(owners.row > 0 && owners.world > 0, `owners walked: ${JSON.stringify(owners)}`);
-  assert.ok(lines >= 200, `${lines} lines`);
+  // (every goal owed was walked, no more and no fewer. It said "200 or more" before: stages laid by hand end at the exit with nothing to count, 6-5's chase and 6-9's
+  // gauntlet went, and 26 such goals became 24. An exact count is the stricter of the two and needs no new number for the next world; the lead, 12-23)
+  assert.ok(owed > 0, 'no goal with a number in the whole game');
+  assert.equal(lines, owed, `${lines} lines walked, ${owed} owed`);
 });
 
 test('a late goal line whose words carry no {n} cannot be counted: it is refused by name, never laid (R-165.569)', () => {

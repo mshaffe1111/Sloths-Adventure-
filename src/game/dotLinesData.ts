@@ -626,7 +626,7 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["say.5-7.note2", "5-7", "stage hint", "story", "I'm fine. Keep climbing.", "I'm fine. Keep climbing.", null, null, null],
   ["say.5-7.top", "5-7", "stage hint", "story", "That's where she was going.", "That's where she was going.", null, null, null],
   // (6-4's own lines, said where direct/level64.ts lays them (LINE_IDS_64): the lead's words, 12-23; one teach row)
-  ["say.6-4.door", "6-4", "stage hint", "story", "You dig. I'll sit on this door. It's a very important door.", "You dig. I'll sit on this door. It's a very important door.", null, null, null],
+  ["say.6-4.door", "6-4", "stage hint", "story", "You dig. I'll sit on this door.", "You dig. I'll sit on this door.", null, null, null],
   ["say.6-4.dig", "6-4", "stage hint", "info", "That's mud, not a wall. Dig!", "That's mud, not a wall. Dig!", null, null, null],
   ["say.6-4.crab", "6-4", "stage hint", "story", "Sorry! Was this your wall?", "Sorry! Was this your wall?", null, null, null],
   ["say.6-4.chair", "6-4", "stage hint", "story", "One chair. He eats lunch by himself.", "One chair. He eats lunch by himself.", null, null, null],
