@@ -1,6 +1,6 @@
 # DIRECT-62: 6-2 "Flat Water", the report
 
-**State (7:35 PM ET, Wed 12-23): with ENG-W6A for World 6's join.** Last hash **ed2c74760b7c5c992d9f7691b80c7f1d521d06af**: three commits of mine on ENG-LIGHT's 47f5f5fdc (World 6 only, no World 7 in it).
+**State (7:34 PM ET, Wed 12-23): with ENG-W6A for World 6's join.** Last hash **ed2c74760b7c5c992d9f7691b80c7f1d521d06af**: three commits of mine on ENG-LIGHT's 47f5f5fdc (World 6 only, no World 7 in it).
 **Exact next step:** none on 6-2, unless ENG-W6A finds something at the join. finds.test.ts needs 6-7 in with it. The full suite is ENG-W6A's.
 
 ## The evening round, after READ-1 and SCOUT-W6

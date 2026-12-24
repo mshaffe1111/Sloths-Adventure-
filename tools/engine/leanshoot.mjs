@@ -44,16 +44,18 @@ const till = async (h, i, phase, t = 0, cap = 9000) => {
 const SCENES = {
   /** 7-7 whole (DIRECT-62; direct/heavyHarness.ts): room 1 by keys as a child goes at it (up the vine, on the way he walks, off the wrong edge, its laugh); each door; the rest and the step up */
   async heavy(h) {
-    const st = state(h), kb = h.page.keyboard, doors = await h.read(() => window.__engine().pieces.find((q) => q.kind === 'roller').rows.map((q) => q.edges.bounds));
+    const st = state(h), kb = h.page.keyboard, doors = await h.read(() => window.__engine().pieces.find((q) => q.kind === 'roller').rows.map((q) => q.edges.bounds)), arms = await h.read(() => window.__engine().pieces.find((q) => q.kind === 'roller').rows.at(-1).edges.arms);
     const until = async (f, a, cap = 9000) => { for (let k = 0; k < cap / 34; k++) { if (await h.read(f, a)) return true; await h.step(34); } return false; };
-    await h.shot('0-door-1', st);
-    await kb.down('ArrowRight'); await until((x) => window.__engine().player.x > x, doors[0][0] + 128); await kb.up('ArrowRight');
+    await h.shot('00-the-hand', st);
+    await kb.down('ArrowRight'); await till(h, 0, 'roll', 0.3, 12000); await h.shot('01-he-leans', st); await till(h, 0, 'in', 0, 12000); await kb.up('ArrowRight'); await h.step(900); await h.shot('02-in-its-hollow', st);
+    await h.stand(doors[1][0] - 60, 1000, 900);
+    await kb.down('ArrowRight'); await until((x) => window.__engine().player.x > x, doors[1][0] + 128); await kb.up('ArrowRight');
     await kb.down('ArrowUp'); await until(() => window.__engine().player.y < 764 || window.__engine().player.grounded && window.__engine().player.y < 800, 0); await kb.up('ArrowUp');
-    await kb.down('ArrowRight'); await kb.down('Space'); await h.step(100); await kb.up('Space'); await until(() => window.__engine().pieces.find((q) => q.kind === 'roller').stones[0].r.phase === 'think', 0); await h.shot('1-he-leans', st);
-    await till(h, 0, 'fall', 0, 12000); await kb.up('ArrowRight'); await till(h, 0, 'laugh', 0.4); await h.shot('1-the-laugh', st); await till(h, 0, 'sleep'); await h.shot('1-home-again', st);
-    for (let k = 1; k < doors.length; k++) { const up = k === doors.length - 1 ? 160 : 0; await h.stand(doors[k][0] - 44, 1000 - up, 1200); await h.shot(`${k + 1}-door`, st); await h.key('ArrowRight', 260); await h.step(1500); await h.shot(`${k + 1}-one-step-in`, st); }
-    await h.stand(doors[4][1] + 120, 1000, 300); await kb.down('ArrowRight'); await until((x) => window.__engine().player.x > x, doors[4][1] + 380); await kb.up('ArrowRight'); await h.step(600); await h.shot('8-the-rest', st);
-    await h.stand(doors[5][1] + 90, 1000, 900); await h.shot('9-the-step-up', st);
+    await kb.down('ArrowRight'); await kb.down('Space'); await h.step(100); await kb.up('Space'); await until(() => window.__engine().pieces.find((q) => q.kind === 'roller').stones[1].r.phase === 'think', 0); await h.shot('10-room-1-he-leans', st);
+    await till(h, 1, 'fall', 0, 12000); await kb.up('ArrowRight'); await till(h, 1, 'laugh', 0.4); await h.shot('11-room-1-the-laugh', st);
+    for (let k = 2; k < doors.length; k++) { const up = k === doors.length - 1 ? 160 : 0; await h.stand(doors[k][0] - 44, 1000 - up, 1200); await h.key('ArrowRight', 260); await h.step(1500); await h.shot(`${k}5-room-${k}-one-step-in`, st); }
+    for (const [n, dx] of [['80-before-the-curtain', -430], ['81-in-the-curtain', -230], ['82-it-fades', -140]]) { await h.stand(arms.x + dx, arms.floor, 700); await h.shot(n, st); }
+    await h.step(1200); await h.shot('83-the-arms', st);
   },
   /** the breath of one row, a picture every eighth of it, and the roll */
   async breath(h) {

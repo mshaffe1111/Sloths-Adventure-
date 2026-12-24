@@ -80,6 +80,7 @@ import { CRACK_TOY, crackToyLayout } from './direct/crackHarness.ts';
 import { CATCH_TOY, catchToyLayout, LEAN_TOY, leanToyLayout } from './direct/leanHarness.ts'; // ENG-W6HERD
 import { BRINK_TOY, brinkToyLayout } from './direct/brinkHarness.ts'; // ENG-W6HERD
 import { HEAVY_TOY, heavyLayout } from './direct/heavyHarness.ts'; // DIRECT-62
+import { litWordToyLayout, WORDS_TOY } from './direct/litWordHarness.ts'; // ENG-W6HERD
 import { DIG_TOY, digToyLayout } from './direct/digHarness.ts'; // ENG-W7DIG
 import { GOLEM_TOY, golemToyLayout } from './direct/golemHarness.ts';
 import { SENTRY_TOY, sentryToyLayout } from './direct/sentryHarness.ts'; // ENG-W7SENTRY
@@ -558,6 +559,7 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   // (ENG-W6HERD: he leans, and the row goes)
   lean: { id: LEAN_TOY, layout: leanToyLayout, from: '7-1', cfg: { asides: false } },
   catch: { id: CATCH_TOY, layout: catchToyLayout, from: '7-1', cfg: { asides: false } },
+  words: { id: WORDS_TOY, layout: litWordToyLayout, from: '7-1', cfg: { asides: false } }, // ENG-W6HERD
   brink: { id: BRINK_TOY, layout: brinkToyLayout, from: '7-1', cfg: { asides: false } },
   // (DIRECT-62: 7-7 whole, in gray)
   heavy: { id: HEAVY_TOY, layout: (s) => heavyLayout(s), from: '7-1', cfg: { asides: false } },

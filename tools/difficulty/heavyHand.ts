@@ -31,7 +31,8 @@ export function playHeavy(setting: 'normal' | 'easy', who: Who, seed: number): H
     if (!walk(piece.rows[i].edges!.bounds[0] - 44)) { log.push(`he does not get to room ${room.n} (x ${Math.round(p.x)})`); break; }
     for (let k = 0; k < 10; k++) sim.frame({});
     const q = playBrink(room, setting, who, seed * 10 + i, 0, undefined, false, { sim, row: i });
-    if (!q.done) { log.push(`room ${room.n}:`, ...q.log); break; }
+    // (the great hand's hollow is right under its fingers: he steps down on to the sleeper's back, where the map has no spot; the wall is down, so he walks on)
+    if (!q.done && !(piece.ways[i].k >= 1 && !room.arms && walk(piece.rows[i].edges!.bounds[1] + 40))) { log.push(`room ${room.n}:`, ...q.log); break; }
     if (room.arms && !arms(i)) { log.push(`the arms: he at ${Math.round(p.x - piece.rows[i].edges!.arms!.x)} from them, the stone ${piece.stones.filter((z) => z.row === i)[0].r.phase}`); break; }
     at.push(sim.t);
   }

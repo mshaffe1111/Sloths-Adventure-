@@ -88,7 +88,14 @@ test('the clock and the hand: evenly, a quarter turn at the wrist and a half at 
   const o = newArmsRun(), seen: string[] = []; for (let k = 0; k < 300; k++) { const e = stepArms(o, 1 / 30, true, true, true); if (e) seen.push(e); } assert.deepEqual(seen, ['stirs', 'shut', 'word', 'wall']);
   let far = 0; for (let u = 0; u < 1; u += 0.02) { const p = leftHand(u), q = leftHand(u + 0.02); far = Math.max(far, Math.hypot(p.tip[0] - q.tip[0], p.tip[1] - q.tip[1])); assert.ok(p.tip[1] < 0 && p.knuckle[1] < 0, 'over the floor'); }
   assert.ok(far < 6, `${far.toFixed(1)} px in a fiftieth: no jerk`); const end = leftHand(1); assert.ok(end.tip[0] > 0 && end.tip[0] < 14 && end.tip[1] < -46 && end.tip[1] > -62, `${end.tip}`);
-  const a = { way: { x0: 0, x1: 1, y0: 0, y1: 1 }, x: 0, floor: 0, gate: { x: 0, w: 0, floor: 0, h: 0 } }; assert.ok(clearOf(a, 120, 0, 19) && clearOf(a, -170, 0, 19) && clearOf(a, 46, -70, 19) && !clearOf(a, 0, -52, 19) && !clearOf(a, -80, -14, 19));
+  const a = { way: { x0: 0, x1: 1, y0: 0, y1: 1 }, x: 0, floor: 0, gate: { x: 0, w: 0, floor: 0, h: 0 }, word: 'NOT' }; assert.ok(clearOf(a, 120, 0, 19) && clearOf(a, -170, 0, 19) && clearOf(a, 46, -70, 19) && !clearOf(a, 0, -52, 19) && !clearOf(a, -80, -14, 19));
+});
+
+for (const s of BOTH) test(`${s}: the curtain: whole till he has come past it, then gone in 0.8 s and for good, also if he goes back; it hides no hand, no stone, no floor`, () => {
+  const { a, o, sim, put, run, p } = away(s); assert.equal(o.veil, 1); put(a.x - 160); for (let k = 0; k < 60; k++) sim.frame({}); assert.equal(o.veil, 1, 'under it, and not past it');
+  put(a.x - 145); const t = run({}, () => o.veil <= 0, 3); assert.ok(Math.abs(t - ARMS.veil.fades) < 0.08); put(a.x - 500, 30); for (let k = 0; k < 60; k++) sim.frame({}); assert.equal(o.veil, 0); assert.ok(p.x < a.x - 300);
+  const again = away(s); again.put(a.x - 145); again.run({}, () => again.o.veil < 0.6, 2); again.put(a.x - 400, 20); again.run({}, () => again.o.veil <= 0, 2);
+  assert.ok(ARMS.veil.up > ARMS.right.h + 20 && ARMS.veil.up > ARMS.fist.h + 20 && ARMS.veil.up > 52 + ARMS.left.h + 20); assert.ok(ARMS.veil.x0 <= -200 && ARMS.veil.x1 >= 210, 'as wide as the body it hides');
 });
 
 test('a hand laid wrong is refused', () => {

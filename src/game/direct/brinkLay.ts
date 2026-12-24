@@ -26,7 +26,7 @@ export interface BrinkRoom {
   /** x0, x1, up at x0, up at x1: walked on, and the little one gets away on it */
   slope?: readonly [number, number, number, number];
   /** after its wall: a long way down, `long` px, `down` px, then `flat` px to the arms (stoneArms.ts). Its way out is then the wall beside them, at `down` under this floor */
-  arms?: { long: number; down: number; flat: number };
+  arms?: { long: number; down: number; flat: number; word: string };
   /** how high the floor lies at the way in, and at the way out */
   enter: number;
   out: number;
@@ -59,6 +59,6 @@ export function layRoom(r: BrinkRoom, X: number, F: number, style: Floor['style'
   lay(X + r.w, a - HEAD, r.out); lay(a - HEAD, a, r.out, 24);
   for (let k = 0; k < n; k++) lay(a + (long * k) / n, a + (long * (k + 1)) / n, r.out - (down * (k + 0.5)) / n, 24);
   lay(b, gate.x + WALL.w, foot);
-  row.edges!.arms = { way: { x0: a, x1: b, y0: F - r.out, y1: F - foot }, x, floor: F - foot, gate };
+  row.edges!.arms = { word: r.arms.word, way: { x0: a, x1: b, y0: F - r.out, y1: F - foot }, x, floor: F - foot, gate };
   return { floors, climbs, rollers: [row], x1: gate.x + WALL.w };
 }
