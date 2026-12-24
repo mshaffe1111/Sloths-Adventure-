@@ -165,6 +165,7 @@ export class RollerPiece implements StagePiece {
     this.stirs(dt, host);
     this.rows.forEach((l, i) => this.closes(l, i, dt, host));
     this.rows.forEach((l, i) => {
+      if (!l.hollow && !l.catch) return; // (big ones only: nothing to bring home)
       const w = l.gate ?? l.catch?.gate, gate = w && host.platforms.find((p) => p.id === l.gateId), home = this.stones.find((q) => q.row === i && q.s.id === (l.catch ?? l.hollow)!.of)!, o = this.ways[i];
       // (a breath after the little one sleeps where it was wanted; once begun, it opens for good)
       const naps = !!l.edges && !l.edges.arms, there = l.catch ? home.r.phase === 'sleep' && inHollow(l, home.s, home.r) : home.r.phase === 'in';

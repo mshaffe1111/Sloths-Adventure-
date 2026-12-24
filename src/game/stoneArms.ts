@@ -22,13 +22,14 @@ export const ARMS = {
   waits: 2, closes: 1,
   /** after it has closed: the word, and then the wall (s); it goes down in */
   word: 0.6, wall: 1.4, opens: 1.1,
-  /** the middle of the word's slab, and how it lights (s) */
-  slab: { x: 178, up: 352 },
+  /** the middle of the word's slab: clear of the head and of the shoulder (SCOUT-W7: touching them it was a sign it wore) */
+  slab: { x: 190, up: 430 },
   /** a curtain of creeper before the body, `up` px over the floor and higher: he sees two hands and a light hollow, and only when he has come past `past` the one they belong to
-   *  (SCOUT-W7, 12-23: the head was in the picture before he had seen a hand). It goes in `fades` s, and stays gone */
-  veil: { x0: -320, x1: 340, up: 110, past: -150, fades: 0.8 },
+   *  (SCOUT-W7, 12-23: the head was in the picture before he had seen a hand). It goes in `fades` s, and stays gone; the body and both arms are there as much as it is gone, only
+   *  the hands and the hollow from the start. Its last `side` px at either end are single strands with light between them */
+  veil: { x0: -320, x1: 340, up: 110, past: -150, fades: 0.8, side: 80 },
   /** the picture: from, to, up */
-  view: { x0: -170, x1: 270, up: 392 },
+  view: { x0: -170, x1: 280, up: 482 },
 } as const;
 /** `way`: the long slope down to it; `x`, `floor`: its hollow's middle */
 export interface ArmsRow { way: Slope; x: number; floor: number; gate: Wall; /** the word it says, cut in a slab beside the bowed head (litWord.ts's look) */ word: string }

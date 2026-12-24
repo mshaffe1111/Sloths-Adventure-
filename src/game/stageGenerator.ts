@@ -175,15 +175,22 @@ export interface GeneratedStage {
   ringsUp?: import('./ringsUp.ts').RingsRow[];
   /** FIREFLIES AND THE POD-LANTERNS (fireflies.ts; pieces/firefliesPiece.ts; direct/lay.ts Beat.fireflies; ENG-W6LIGHTS) */
   fireflies?: import('./fireflies.ts').FirefliesLaid[];
+  /** THE HAND THAT DOES WHAT HE DID (copyHand.ts; pieces/copyHandPiece.ts; direct/lay.ts Beat.copies; ENG-W7DIG) */
+  copies?: import('./copyHand.ts').CopyRow;
+  /** the stage is one room: the view never leaves it sideways (cameraFollow.ts roomXRange; direct/lay.ts DirectLayout.room) */
+  room?: { x0: number; x1: number };
   /** THE HALL HE DUG (dugHall.ts; pieces/dugHallPiece.ts; direct/lay.ts Beat.dug; ENG-W6LIGHTS): he holds any side of any square of it */
   dug?: import('./dugHall.ts').DugHall;
   /** Dot is away for the whole level (direct/lay.ts DirectLayout.dotAway; ENG-W6LIGHTS): the engine says none of its own lines */
   dotAway?: true;
+  /** the shrine says nothing as he steps in (lay.ts) */
+  shrineQuiet?: true;
   /** or far off from here to here (dotAway.ts) */
   dotFar?: ReadonlyArray<import('./dotAway.ts').DotFar>;
   /** TWO IN ONE BASKET, the otters who look, and the one who sits on a stump (basketRow.ts; pieces/basketPiece.ts; ENG-W6BASKET; direct/lay.ts Beat.lunch, Beat.sits) */
   lunch?: import('./basketRow.ts').LunchRow[];
   sitters?: import('./basketRow.ts').SitRow[];
+  naps?: import('./basketRow.ts').NapRow[];
   /** THE V (theV.ts; pieces/theVPiece.ts runs and draws it; direct/lay.ts Beat.theV): who strolls under him in its gray water */
   theV?: import('./theV.ts').VRow[];
   // [ENG-W6MUD] soft mud he digs (softMud.ts, pieces/mudPiece.ts; Beat.digs); Dot's place (dotPlace.ts, pieces/dotPlacePiece.ts; Beat.dot); the jackfruit (jackfruit.ts, pieces/jackfruitPiece.ts)
@@ -203,10 +210,26 @@ export interface GeneratedStage {
   tanks?: import('./tank.ts').TankLaid[];
   /** steps of old boards and what holds each up (boards.ts; pieces/boardsPiece.ts; direct/lay.ts Floor.boards), ENG-W6TIDE */
   boards?: import('./boards.ts').BoardsLaid;
+  /** channels in the air: planks round clear water, and their posts (trough.ts; pieces/troughPiece.ts; direct/lay.ts Beat.troughs), ENG-W6A */
+  troughs?: { rows: import('./trough.ts').TroughRow[]; posts: import('./w6StiltArt.ts').StiltDecor[] };
+  /** the wrecks: solid pieces drawn as a ship's side (hull.ts; pieces/hullPiece.ts; direct/lay.ts Floor.hull), ENG-W6TIDE */
+  hulls?: import('./hull.ts').Hull[];
   /** THORNS on the bottom of a gap (thornBed.ts; pieces/turnPiece.ts; direct/lay.ts Beat.thorns), ENG-W6TIDE */
   thorns?: import('./thornBed.ts').ThornRow[];
   /** THE ROOF LEAF and who sits in the dark (roofLeaf.ts, ENG-W6LEAF; pieces/roofLeafPiece.ts runs and draws it; direct/lay.ts Beat.roofLeaves, Beat.inDark) */
   roofLeaves?: import('./roofLeaf.ts').RoofLeaf[];
+  /** a wall he goes up by his two hands (hands.ts, ENG-W6LEAF; pieces/handsPiece.ts) */
+  hands?: import('./hands.ts').StageHands;
+  /** vines rolled up in stone fists (fistVine.ts, ENG-W6LEAF; pieces/fistVinePiece.ts) */
+  fists?: import('./fistVine.ts').FistVineLaid[];
+  /** green water inside an old wall, look only (wallWater.ts, ENG-W6LEAF; pieces/wallWaterPiece.ts) */
+  wallWater?: import('./wallWater.ts').WallWaterRow[];
+  /** the stones that climb with him, a row a shaft (climbStones.ts, ENG-W6LEAF; pieces/climbStonesPiece.ts) */
+  climbStones?: import('./climbStones.ts').ClimbLaid[];
+  /** the noses that sneeze (sneeze.ts, ENG-W6LEAF; pieces/sneezePiece.ts) */
+  noses?: import('./sneeze.ts').NoseLaid[];
+  /** the floors a miss costs a heart on (missFall.ts, ENG-W6LEAF; pieces/missFallPiece.ts) */
+  missFloors?: import('./missFall.ts').MissFloorRow[];
   inDark?: import('./roofLeaf.ts').InDark[];
   /** HIS CLIMB PAINTS THE PICTURE (stroke.ts; pieces/strokePiece.ts runs and draws it; direct/lay.ts DirectLayout.stroke, ENG-W6STROKE) */
   stroke?: import('./stroke.ts').StrokeRow;
@@ -263,14 +286,36 @@ export interface GeneratedStage {
   friends?: import('./friends.ts').FriendsLaid[];
   /** the laid stones with a face (faceStone.ts; direct/lay.ts Beat.faces, run by pieces/facePiece.ts) */
   faces?: import('./faceStone.ts').FaceLaid[];
+  /** the laid halls of the golem (hall.ts; direct/lay.ts Beat.golemHalls, run by pieces/hallPiece.ts) */
+  golemHalls?: import('./hall.ts').HallLaid[];
+  /** the laid cracked tiles (crackTile.ts; direct/lay.ts Beat.cracks, run by pieces/crackPiece.ts) */
+  cracks?: import('./crackTile.ts').CrackLaid[];
+  /** rooms seen whole while he is in them (direct/lay.ts Beat.whole, run by pieces/wholePiece.ts) */
+  wholes?: import('./pieces/wholePiece.ts').WholeRoom[];
+  /** the walls of chairs, and chairs alone (chairWall.ts; direct/lay.ts Beat.chairWalls, Beat.loneChairs; pieces/chairWallPiece.ts) (ENG-W6LIGHTS) */
+  chairWalls?: import('./pieces/chairWallPiece.ts').ChairWallLaid[];
+  /** the ceilings that stop his head (ceilingStone.ts; direct/lay.ts Beat.ceilings; pieces/ceilingPiece.ts) (ENG-W6LIGHTS) */
+  ceilings?: import('./pieces/ceilingPiece.ts').CeilingLaid[];
+  /** the plain beams that stop his head (beam.ts; direct/lay.ts Beat.beams; pieces/beamPiece.ts) (ENG-W6LIGHTS) */
+  beams?: import('./pieces/beamPiece.ts').BeamLaid[];
+  /** the tree of night animals (nightTree.ts; direct/lay.ts Beat.nightTree; pieces/nightTreePiece.ts) (ENG-W6LIGHTS) */
+  nightTree?: import('./pieces/nightTreePiece.ts').NightTreeLaid;
+  loneChairs?: import('./pieces/chairWallPiece.ts').ChairLaid[];
+  fallenChairs?: import('./pieces/chairWallPiece.ts').FallenChairLaid[];
+  /** the stone sentries (sentryMan.ts; direct/lay.ts Beat.sentries, run by pieces/sentryPiece.ts; ENG-W7SENTRY) */
+  sentries?: import('./sentryMan.ts').SentryRow[];
+  /** cracked tiles they are heavy on, a plate for two of them, a door that is a face (heavyHall.ts; direct/lay.ts Beat.heavy, run by pieces/sentryPiece.ts) */
+  heavy?: import('./heavyHall.ts').HeavyLaid;
+  /** the rolling head he rides (headRoll.ts; direct/lay.ts Beat.heads, run by pieces/headPiece.ts; ENG-W7HEAD) */
+  heads?: import('./headRoll.ts').HeadLaid[];
   /** the laid rooms of stones that sleep and roll (roller.ts; direct/lay.ts Beat.rollers, run by pieces/rollerPiece.ts; ENG-W6HERD) */
   rollers?: import('./roller.ts').RollerLaid[];
   /** the great voice's words, cut and lit (litWord.ts, ENG-W6HERD) */
-  words?: import('./litWord.ts').LitWordRow[];
+  words?: import('./litWord.ts').LitWordLaid[];
   /** the laid carved walls he can go into (pieces/picturePiece.ts; direct/lay.ts Beat.pictures) */
   pictures?: import('./pieces/picturePiece.ts').PictureLaid[];
   /** a gray toy: drawn flat, with no paint (pieces/grayPiece.ts) */
-  gray?: true;
+  gray?: true | 'night';
   /** the laid amber eye pairs (eyes.ts; scenery far back, run by pieces/eyesPiece.ts) */
   eyes?: import('./eyes.ts').EyePair[];
   /** the laid frog lines (frogLine.ts; scenery that hops on a walker's footfalls, run by pieces/frogLinePiece.ts) and the scripted

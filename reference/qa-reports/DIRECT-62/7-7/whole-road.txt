@@ -1,0 +1,6 @@
+normal sure     out 4 of 4; 191 s; laughs 0.0; each room done at 1 19, 2 45, 3 75, 4 99, 5 136, 6 176, slope 190
+normal ordinary out 4 of 4; 195 s; laughs 0.0; each room done at 1 20, 2 45, 3 77, 4 101, 5 139, 6 180, slope 194
+normal child    out 4 of 4; 202 s; laughs 0.0; each room done at 1 20, 2 46, 3 78, 4 104, 5 144, 6 186, slope 201
+easy   sure     out 4 of 4; 202 s; laughs 0.0; each room done at 1 20, 2 47, 3 79, 4 104, 5 143, 6 185, slope 201
+easy   ordinary out 4 of 4; 206 s; laughs 0.0; each room done at 1 21, 2 48, 3 80, 4 106, 5 147, 6 190, slope 205
+easy   child    out 4 of 4; 216 s; laughs 0.0; each room done at 1 21, 2 51, 3 86, 4 113, 5 154, 6 199, slope 215

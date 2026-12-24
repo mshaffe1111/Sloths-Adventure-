@@ -14,6 +14,7 @@ import { QuietBus } from './quietBus.ts';
 import { PHRASE_VOICE, type PhraseName } from './phrases.ts';
 import { Ambience, type AmbientType } from './ambience.ts';
 import { FarBell } from './farBell.ts'; // (ENG-W6MUD)
+import { StoneBreath } from './stoneBreath.ts'; // (ENG-W6MUD)
 import { COMBO_WINDOW, nextVariant } from './combat.ts';
 import { AudioCore, SFX_BUS } from './core.ts';
 import type { KeyInfo } from './music.ts';
@@ -101,6 +102,7 @@ export class Conductor {
   private core: AudioCore | null = null;
   private amb: Ambience | null = null;
   private bell: FarBell | null = null; // (ENG-W6MUD)
+  private breath: StoneBreath | null = null; // (ENG-W6MUD)
   private loops: LoopPlayer | null = null;
   private timer: ReturnType<typeof setInterval> | null = null;
 
@@ -414,6 +416,15 @@ export class Conductor {
     if (!core || this.muted || core.ctx.state !== 'running') return;
     (this.bell ??= new FarBell(core)).ring(side);
     if (birds) this.amb?.hush();
+  }
+  /** a stone with a face breathes in, `u` of the way through its breath, `left` s to go: asked every step (stoneBreath.ts); out: it moves. No sound: nothing */
+  breathIn(key: string, u: number, left: number, side: number) { const b = this.breathing(); b?.in(key, u, left, side); }
+  breathOut(key: string, side: number) { this.breathing()?.out(key, side); }
+  /** every breath over now: a put-back, another level */
+  cutBreath() { this.breath?.stop(); }
+  private breathing(): StoneBreath | null {
+    const core = this.core;
+    return !core || this.muted || core.ctx.state !== 'running' ? null : (this.breath ??= new StoneBreath(core));
   }
   /** both cut now: a pause, a put-back, another level [/ENG-W6MUD] */
   cutFarBell() {

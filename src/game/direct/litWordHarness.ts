@@ -1,11 +1,11 @@
 /**
- * THE LIT WORDS, `7-73`, `?fixture=words` (ENG-W6HERD; litWord.ts): the nine of World 7 side by side on one gray road, each lit in one of the ways a level may ask for. DEV only; in
+ * THE LIT WORDS, `7-45`, `?fixture=words` (ENG-W6HERD; litWord.ts): the nine of World 7 side by side on one gray road, each lit in one of the ways a level may ask for. DEV only; in
  * no world's list. A toy HARNESS (generalitycheck.ts exempts *Harness.ts): it names its id.
  */
 import type { LitWordRow } from '../litWord.ts';
 import type { DirectLayout, Setting } from './lay.ts';
 
-export const WORDS_TOY = '7-73';
+export const WORDS_TOY = '7-45';
 /** one a level, 7-1 to 7-9 (SCOUT-W7, w7-scout.md) */
 export const SENTENCE = ['MIND', 'THE', 'STEP.', 'THE', 'FLOOR', 'IS', 'NOT', 'VERY', 'GOOD.'] as const;
 const F = 900, FIRST = 520, APART = 460;

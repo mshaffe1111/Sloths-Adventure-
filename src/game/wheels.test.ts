@@ -13,7 +13,9 @@ import { RealPlay, withFixtureConfig } from './realPlay.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { layDirect, type DirectLayout } from './direct/lay.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
-import { MILL, MILL_TOY, millToyLayout } from './direct/millHarness.ts';
+import { MILL, MILL_TOY, MILL_TOYS, millToyLayout } from './direct/millHarness.ts';
+import { TIDE_TOYS } from './direct/tideHarness.ts';
+import { validateStage } from './levelCheck.ts';
 import { startTravel, stepTravel, travelEye, travelTime, type Travel } from './lookAlong.ts';
 import { LOOK, wheelLook, type WheelRow } from './wheels.ts';
 import { BAR_TEMPO } from './direct/barHarness.ts';
@@ -100,4 +102,11 @@ test('a free vine too short, or in a level with a tempo, is refused in words', (
   assert.doesNotThrow(lay(gapped(true)));
   assert.throws(lay(gapped(true, {}, 560)), /120 px long, under the/);
   assert.throws(lay(gapped(true, { tempo: BAR_TEMPO })), /has a tempo, and every liana in it swings the bar/);
+});
+
+test('the three toys pass the level check, both settings; a bucket going by and the top of a water are no shelf he walks in under, a plain shelf there still is', () => {
+  for (const [id, lay] of [...TIDE_TOYS, ...MILL_TOYS]) for (const s of ['normal', 'easy'] as const) { const v = validateStage(layDirect(threadFixtureLevel(id), lay(s), s)); assert.deepEqual(v.errors, [], `${id} ${s}`); }
+  // (the same wood with no chain that runs it is a shelf like any other)
+  const st = layDirect(threadFixtureLevel(MILL_TOY), millToyLayout('normal'), 'normal');
+  assert.ok(validateStage({ ...st, buckets: undefined }).errors.some((e) => /walk-under slot at x=1386/.test(e)));
 });

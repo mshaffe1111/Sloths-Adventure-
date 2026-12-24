@@ -35,6 +35,12 @@ export const GRAY_PRICE: FallPrice = 'heart';
  * game promises him was out (ENG-W6A: 6-61). Under a swimmer (SWIM.float, 46), so mud still has him
  */
 export const GRAY_UNDER = 36;
+/**
+ * THE GRAY COSTS A HEART EVERYWHERE HE IS IN IT (the lead, 12-23: he stood chest-deep on 6-1's sunk boards with five hearts, and read-2 learned there that it is
+ * harmless). On firm ground less than GRAY_UNDER down it has him after this long (s), bubbles at his feet and his step held the while; only gray that wets his
+ * feet, no higher than his ankles (px), costs nothing
+ */
+export const GRAY_HOLD = 0.4, GRAY_ANKLE = 12;
 /** the least a bank stands over gray water (px) */
 export const GRAY_LOW = 14;
 
@@ -69,18 +75,22 @@ export interface OpenWaterRow {
   petals?: ReadonlyArray<readonly [number, number]>;
   /** ROOTS HE CAN STAND ON in it (World 6's painted root shelf, its stilts going down into the water): climbed out onto by swimming into them,
    *  or swum under; `up` px over the water (at most SWIM.climbOut; over plain gray, where nobody swims, ROOT_TALL) */
-  roots?: ReadonlyArray<{ x0: number; x1: number; up: number }>;
+  roots?: ReadonlyArray<{ x0: number; x1: number; up: number; /** THE TIDE HAS BEGUN TO GO: its wood is still wet this far over the water (px), with a pale line where the water stood. A picture */ wet?: number }>;
   /** pictures standing in it, behind him: World 6's root arches, cattails, posts (w6StiltArt.ts StiltDecor); nothing in them touches him */
   dress?: readonly StiltDecor[];
   /** gray only: LIGHT THAT FALLS ON IT (waterLight.ts, ENG-W6A): there it is clear, and safe to swim. Then it needs a bed and ways out as clear water does */
   lights?: readonly WaterLight[];
   /** its fish: how many small ones live in it (clear only; default by its width) */
   fish?: number;
+  /** it lies in a channel of planks (trough.ts): its picture ends in the walls, and there is no sand */
+  trough?: true;
 }
 
 /** a clear water as the pool he swims in */
 export const poolOf = (r: OpenWaterRow): CalmPool => ({ x0: r.x0, x1: r.x1, surfaceY: r.y, bottomY: r.bed, feel: OPEN_FEEL });
 
+/** a wet mark: over the waves, and under a root's own thickness */
+export const WET_MARK = { least: 14, under: 24 } as const;
 /** a root's wood goes this far under the water (px): solid, from its top down; the rest of it, its stilts, is a picture */
 export const ROOT_UNDER = 30;
 /** how high over plain gray a root may stand on its long legs (px; the narrow root's picture reaches 229 under its top at its narrowest) */
@@ -99,6 +109,7 @@ export function waysOut(r: OpenWaterRow, platforms: readonly Platform[]): Platfo
 /** what is wrong with a stage's water, in words (direct/lay.ts throws them); [] when it is right */
 export function waterFaults(rows: readonly OpenWaterRow[], platforms: readonly Platform[], world: { width: number; height: number }, easy = false): string[] {
   const bad: string[] = [];
+  for (const r of rows) for (const q of r.roots ?? []) if (q.wet !== undefined && !(q.wet >= WET_MARK.least && q.wet <= q.up - WET_MARK.under)) bad.push(`the root at x ${q.x0}: wet ${q.wet} px over the water: ${WET_MARK.least} to ${q.up - WET_MARK.under}, over the waves and under where he stands`);
   const solid = platforms.filter((p) => p.type === 'solid');
   rows.forEach((r, i) => {
     const name = `${r.kind} water at x ${r.x0}-${r.x1}`;
@@ -182,10 +193,23 @@ export const asLaid = <T extends object>(q: T): T => (q as { laid?: T }).laid ??
  */
 export const DECK = 29;
 const DECK_ID = 900000;
+/** how far under plain gray a floor may lie and still be one he could hop out from (px): deeper, no walk ever used it */
+const GRAY_SHELF = 160;
+/** the stage with no floor where gray stands over it higher than his ankles: there it has him (GRAY_HOLD), so no road runs over it */
+export function aboveGray<S extends { openWater?: OpenWaterRow[]; platforms: Platform[] }>(stage: S): S {
+  const gray = (stage.openWater ?? []).filter((r) => r.kind === 'gray' && !r.lights?.length), sunk = (p: Platform, r: OpenWaterRow) => p.type === 'solid' && p.y > r.y + GRAY_ANKLE && p.y <= Math.min(r.bed + 1, r.y + GRAY_SHELF) && p.x < r.x1 && p.x + p.width > r.x0;
+  if (!stage.platforms.some((p) => gray.some((r) => sunk(p, r)))) return stage;
+  const cut = (p: Platform): Platform[] => {
+    let left = [[p.x, p.x + p.width]];
+    for (const r of gray) if (sunk(p, r)) left = left.flatMap(([a, b]) => [[a, Math.min(b, r.x0)], [Math.max(a, r.x1), b]]).filter(([a, b]) => b - a > 1);
+    return left.length === 1 && left[0][0] === p.x && left[0][1] === p.x + p.width ? [p] : left.map(([a, b]) => ({ ...p, x: a, width: b - a }));
+  };
+  return { ...stage, platforms: stage.platforms.flatMap(cut) };
+}
 /** a floor of the view alone, the top of a clear water */
 export const isDeck = (p: { id: number }): boolean => p.id >= DECK_ID;
-export function swimView<S extends { openWater?: OpenWaterRow[]; platforms: Platform[]; collectibles: Array<{ x: number; y: number }> }>(stage: S): S {
-  const rows = stage.openWater ?? [], clear = rows.filter((r) => r.kind === 'clear' || swimsGray(r, rows));
+export function swimView<S extends { openWater?: OpenWaterRow[]; platforms: Platform[]; collectibles: Array<{ x: number; y: number }> }>(whole: S): S {
+  const stage = aboveGray(whole), rows = stage.openWater ?? [], clear = rows.filter((r) => r.kind === 'clear' || swimsGray(r, rows));
   if (!clear.length) return stage;
   let id = DECK_ID;
   const decks: Platform[] = [], beds = new Set<Platform>();

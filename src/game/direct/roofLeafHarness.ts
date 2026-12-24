@@ -17,8 +17,8 @@ export const LEAF_WORDS = {
   pull: { name: 'Pull Together', description: 'Hang on. They are coming.' },
   first: 'Flick up and hang on that pale vine!',
   open: 'I can see the bottom! They were there in the dark!',
-  leap: 'Flick to the next vine, and keep your thumb up: the leaf carries you!',
-  heavy: 'This one is heavy. Let go, and it shuts behind you!',
+  leap: 'Flick, and hold: the leaf carries you!',
+  heavy: 'Heavy! It shuts when you let go.',
   low: 'Each one hangs lower. Go with the light!',
   stuck: 'It is stuck! Hang on! Pull!',
 } as const;

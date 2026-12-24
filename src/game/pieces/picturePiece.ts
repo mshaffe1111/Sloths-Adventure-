@@ -8,18 +8,18 @@ import type { Platform } from '../types.ts';
 import { MATERIALS, type MaterialId } from '../pictures/materials.ts';
 import { PICTURE_KINDS } from '../pictures/kinds.ts';
 import { PictureRun, type Rect } from '../pictures/pictureRun.ts';
-import type { PictureGame } from '../pictures/picture.ts';
+import type { PictureGame, Stand } from '../pictures/picture.ts';
 import { sound } from '../audio.ts';
 
 export const WALL = {
   /** standing within this far of its middle (px), this still (px/s), this long (s) puts his paw on it; come out, he must have gone this far from where he stood first */
-  near: 90, still: 12, paw: 0.5, away: 40,
+  near: 134, still: 12, paw: 0.5, away: 40,
   /** the picture on the wall: its longer side (px), and its middle over the floor */
   long: 216, up: 128,
   /** the real stone: its size (px), its wobble (s) and its fall (px/s²) */
   stone: 120, wobble: 1.2, g: 1800,
 } as const;
-export interface PictureRow { x: number; floor: number; /** its rule and layout (pictures/kinds.ts) */ kind: string; /** what it is made of (pictures/materials.ts); stone when unset */ material?: MaterialId; seed?: number; /** what answers him outside. The real stone: its middle, the floor it lands on, how high over it its foot hangs; unset, whatever takes his squares does (PieceHost.handOut) */ stone?: { x: number; floor: number; up: number } }
+export interface PictureRow { /** [ENG-W6LIGHTS] its name: a wall of chairs asks for his order by it (chairWall.ts) */ id?: string; /** done, it goes back into its wall, and he sees it there */ keeps?: true; x: number; floor: number; /** its rule and layout (pictures/kinds.ts) */ kind: string; /** what it is made of (pictures/materials.ts); stone when unset */ material?: MaterialId; seed?: number; /** what stands on each bay of the hall it is a picture of (the same list as the hall's own): it is on the picture's top line */ stands?: readonly Stand[]; /** what answers him outside. The real stone: its middle, the floor it lands on, how high over it its foot hangs; unset, whatever takes his squares does (PieceHost.handOut) */ stone?: { x: number; floor: number; up: number } }
 export interface PictureLaid extends PictureRow { /** the stone's block, -1: none */ plat: number }
 
 export function layPicture(r: PictureRow, put: (p: { x: number; y: number; width: number; height: number; type: 'solid'; art: 'kit' }) => { id: number }): PictureLaid {
@@ -40,7 +40,7 @@ export class PicturePiece implements StagePiece {
   readonly runs: Array<{ wall: number; run: PictureRun }> = [];
 
   constructor(rows: readonly PictureLaid[]) {
-    this.walls = rows.map((row) => ({ row, game: PICTURE_KINDS[row.kind].make(row.seed ?? 1), done: false, paw: 0, stood: null, stone: 'up', t: 0, vy: 0 }));
+    this.walls = rows.map((row) => ({ row, game: PICTURE_KINDS[row.kind].make(row.seed ?? 1, row.stands), done: false, paw: 0, stood: null, stone: 'up', t: 0, vy: 0 }));
   }
 
   /** the picture's place on its wall (world px) */
@@ -61,9 +61,9 @@ export class PicturePiece implements StagePiece {
         const run = new PictureRun(w.game, MATERIALS[w.row.material ?? 'stone'], () => {
           this.run = null;
           if (!(w.done = w.game.done)) return;
-          host.handOut?.(w.game.squares, { ...run.look(), wall: () => PicturePiece.rect(w) });
+          host.handOut?.(w.game.squares, run.look(), i);
           if (w.row.stone) { w.stone = 'wobble'; w.t = 0; sound.playRockWarn(); }
-        }, !w.row.stone);
+        }, !w.row.stone && !w.row.keeps);
         this.run = run;
         this.runs.push({ wall: i, run });
         sound.playStoneHears();

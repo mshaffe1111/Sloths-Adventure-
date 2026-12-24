@@ -7,12 +7,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { chairToy } from './direct/chairsToy.ts';
 import { litWordToyLayout, SENTENCE, WORDS_TOY } from './direct/litWordHarness.ts';
-import { CAP, LIT, stepWord, newLitWord, waitOf, wordFaults, wordLit, type LitWordRow } from './litWord.ts';
+import { CAP, LIT, stepWord, newLitWord, waitOf, wordFaults, wordLit, type LitWordLaid, type LitWordRow } from './litWord.ts';
 import { PIECE_KINDS } from './pieces/index.ts';
 import type { LitWordPiece } from './pieces/litWordPiece.ts';
 
 const BOTH = ['normal', 'easy'] as const;
-const floors = [{ x0: 0, x1: 6000, y: 900 }], row = (more: Partial<LitWordRow> = {}): LitWordRow => ({ word: 'MIND', x: 500, y: 685, near: 110, ...more });
+const floors = [{ x0: 0, x1: 6000, y: 900 }], row = (more: Partial<LitWordRow> = {}): LitWordLaid => ({ word: 'MIND', x: 500, y: 685, near: 110, floor: 900, ...more });
 
 for (const s of BOTH) test(`${s}: on the road of nine: at once, a breath later, two seconds after a moment; each once, and it stays; the moment comes with it`, () => {
   const sim = chairToy(WORDS_TOY, litWordToyLayout, s), piece = (sim.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'litWord') as unknown as LitWordPiece, had = () => (sim.e as unknown as { moments: string[] }).moments, breath = s === 'easy' ? 2.5 : 2;
@@ -30,9 +30,18 @@ for (const s of BOTH) test(`${s}: on the road of nine: at once, a breath later, 
 
 test('it is said once: true on one step only, and near counts from both sides', () => {
   for (const q of [row(), row({ after: 'breath' }), row({ near: undefined, on: 'x' }), row({ near: undefined, on: 'x', after: 1.4 })]) for (const x of [420, 580]) {
-    const o = newLitWord(); let lit = 0, first = NaN; for (let k = 0; k < 240; k++) if (stepWord(q, o, 1 / 30, x, true, false)) { lit++; first = k / 30; } assert.equal(lit, 1); assert.ok(Math.abs(first - waitOf(q, false)) < 0.05); assert.equal(o.u, 1);
-    const none = newLitWord(); for (let k = 0; k < 240; k++) stepWord(q, none, 1 / 30, 100, false, false); assert.equal(none.u, 0);
+    const o = newLitWord(); let lit = 0, first = NaN; for (let k = 0; k < 240; k++) if (stepWord(q, o, 1 / 30, { x, y: 900 }, true, false)) { lit++; first = k / 30; } assert.equal(lit, 1); assert.ok(Math.abs(first - waitOf(q, false)) < 0.05); assert.equal(o.u, 1);
+    const none = newLitWord(); for (let k = 0; k < 240; k++) stepWord(q, none, 1 / 30, { x: 100, y: 900 }, false, false); assert.equal(none.u, 0);
   }
+});
+
+test('near is near on its own floor: he runs along a road under it, or over it, and it stays dark; a hop there lights it all the same (7-1 comes back over its own road)', () => {
+  const two = (from: number) => () => { const L = litWordToyLayout('normal'), b = L.beats[0]; return { ...L, height: 2000, spawn: { x: 300, floor: from }, beats: [{ ...b, floors: [{ x0: 0, x1: 900, y: 900, style: 'moss_stone' as const }, { x0: 0, x1: L.width, y: 1330, style: 'moss_stone' as const }], words: [{ word: 'MIND', x: 600, y: 685, near: 110 }] }] }; };
+  for (const [from, lit] of [[1330, 0], [900, 1]]) {
+    const sim = chairToy(WORDS_TOY, two(from), 'normal'), piece = (sim.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'litWord') as unknown as LitWordPiece; assert.equal(piece.rows[0].floor, 900);
+    let past = false; for (let k = 0; k < 200 && !past; k++) { sim.frame({ right: true }); past = sim.p.x > 640; } assert.ok(past && Math.abs(sim.p.y - from) < 5); for (let k = 0; k < 30; k++) sim.frame({}); assert.equal(piece.runs[0].u, lit, `on the floor at ${from}`);
+  }
+  const o = newLitWord(); assert.ok(stepWord(row(), o, 1 / 30, { x: 500, y: 805 }, false, false)); // (at the top of a hop)
 });
 
 test('a row laid wrong is refused, in words', () => {

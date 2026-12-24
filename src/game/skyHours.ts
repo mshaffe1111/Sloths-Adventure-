@@ -81,7 +81,7 @@ export const SKY_HOURS: Readonly<Record<string, SkyHour>> = {
     flag: 0.85,
     earth: [78, 92, 120, 0.4], edge: [200, 214, 236, 0.44], wood: [124, 138, 166, 0.4], pool: { col: '#e2ecf8', a: 0.28 },
     clear: ['#dfe8f0', '#a6c8dc', '#5a90ac', '#2a5a78'], top: [[190, 226, 236, 0.5], [234, 248, 252, 0.8]], gray: ['#5a6168', '#4b5258', '#33393e'],
-    sand: ['#dcdfe0', '#c0c6cc', '#98a2ae', '#707a88'],
+    sand: ['#a9a298', '#8e887f', '#6f6c69', '#525254'],
   },
   w6ink: {
     sun: '#fffcf2',
@@ -92,7 +92,7 @@ export const SKY_HOURS: Readonly<Record<string, SkyHour>> = {
   w6gold: {
     sun: '#ffedb8',
     earth: [156, 94, 58, 0.24], edge: [255, 216, 140, 0.55], wood: [222, 162, 110, 0.32], pool: { col: '#fff0cc', a: 0.32 },
-    clear: ['#ffeabc', '#bce8c8', '#5fbaaa', '#2c8884'], top: [[255, 236, 186, 0.5], [255, 250, 226, 0.8]], gray: ['#83858a', '#6e6f75', '#4d4e54'],
+    clear: ['#ffe2a0', '#f3b596', '#94688e', '#2f3560'], top: [[255, 226, 158, 0.5], [255, 248, 220, 0.82]], gray: ['#83858a', '#6e6f75', '#4d4e54'],
     sand: ['#ffeab8', '#f4d08e', '#d6aa6a', '#a9824e'],
   },
   w6roof: {

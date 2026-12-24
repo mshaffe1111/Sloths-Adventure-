@@ -17,14 +17,11 @@ export interface HimLook {
   faint: boolean;
   /** he holds a stone up, this long (s) */
   hold?: number;
-  /** drawn somewhere else than in a picture's square: there, a square this big (px) */
-  at?: { x: number; y: number; s: number };
 }
 
 export function drawHim(ctx: CanvasRenderingContext2D, p: HimLook, C: Material) {
   if (p.faint) ctx.globalAlpha = 0.45;
   ctx.save();
-  if (p.at) { ctx.translate(p.at.x, p.at.y); ctx.scale(p.at.s, p.at.s); }
   ctx.translate(p.x, p.y);
   // (rubbed out: he goes from the top down behind a cloud of chalk; drawn again: he comes back the same way)
   if (p.whole < 1) { ctx.beginPath(); ctx.rect(-0.6, 0.6 - 1.2 * p.whole, 1.2, 1.2 * p.whole); ctx.clip(); }

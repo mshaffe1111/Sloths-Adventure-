@@ -9,10 +9,13 @@ const INK = '#55555d', STONE = '#8f8f97', DEEP = '#7b7b84', SHADE = '#5f5f68', H
 function round(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
   ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
 }
-/** the body, behind everything */
+/** the body, behind everything: there as much as the curtain before it is gone */
 export function drawArmsBody(ctx: CanvasRenderingContext2D, a: ArmsRow, t: number, o: ArmsRun) {
-  const x = a.x, f = a.floor;
-  ctx.lineWidth = 3; ctx.strokeStyle = INK;
+  const x = a.x, f = a.floor, all = ctx.globalAlpha;
+  // the hollow, worn smooth
+  ctx.fillStyle = '#c9c9d0'; ctx.beginPath(); ctx.moveTo(x - 45, f); ctx.quadraticCurveTo(x, f + 24, x + 45, f); ctx.closePath(); ctx.fill();
+  if (o.veil >= 1) return;
+  ctx.globalAlpha = all * (1 - o.veil); ctx.lineWidth = 3; ctx.strokeStyle = INK;
   ctx.fillStyle = DEEP; round(ctx, x - 60, f - 300, 270, 302, 64); ctx.fill(); ctx.stroke();
   // (the bowed head, its face in shadow)
   ctx.fillStyle = STONE; round(ctx, x - 50, f - 372, 140, 108, 44); ctx.fill(); ctx.stroke();
@@ -29,8 +32,7 @@ export function drawArmsBody(ctx: CanvasRenderingContext2D, a: ArmsRow, t: numbe
     for (let i = 0; i < 7; i++) { const u = (t * 0.55 + i * 0.37) % 1; ctx.globalAlpha = was * 0.7 * (1 - u); ctx.fillRect(x - 44 + ((i * 53) % 190), f - 270 + ((i * 29) % 60) + 150 * u * u, 3, 3); }
     ctx.globalAlpha = was;
   }
-  // the hollow, worn smooth
-  ctx.fillStyle = '#c9c9d0'; ctx.beginPath(); ctx.moveTo(x - 45, f); ctx.quadraticCurveTo(x, f + 24, x + 45, f); ctx.closePath(); ctx.fill();
+  ctx.globalAlpha = all;
 }
 /** the hand it stops against, beside the stone */
 export function drawRightHand(ctx: CanvasRenderingContext2D, a: ArmsRow) {
@@ -55,23 +57,30 @@ export function drawLeftHand(ctx: CanvasRenderingContext2D, a: ArmsRow, u: numbe
   const w = thick - 9, dx = (tip[0] - knuckle[0]) / 47, dy = (tip[1] - knuckle[1]) / 47;
   if (w > 9) { ctx.strokeStyle = INK; ctx.lineWidth = 2.2; ctx.beginPath(); for (const k of [-0.27, 0.27]) { const ox = x + knuckle[0] - dy * w * k, oy = f + knuckle[1] + dx * w * k; ctx.moveTo(ox + dx * 20, oy + dy * 20); ctx.lineTo(ox + dx * 50, oy + dy * 50); } ctx.stroke(); }
 }
-let creeper: HTMLCanvasElement | null = null;
-/** the curtain of creeper: one flat dark leaf shape, its foot a fringe of hanging ends, none lower than ARMS.veil.up. Behind him, before the body. Made once and kept */
+let creeper: HTMLCanvasElement | null = null, edge: HTMLCanvasElement | null = null;
+const LEAF = '#4b564e', PALE = '#59655b', TALL = 1300;
+/** the curtain of creeper: one flat dark leaf shape, its foot a fringe of hanging ends, none lower than ARMS.veil.up; at either end it thins out to single strands, shorter and longer.
+ *  Behind him, before the body. Made once and kept */
 export function drawCurtain(ctx: CanvasRenderingContext2D, a: ArmsRow, k: number) {
   if (k <= 0) return;
-  const { x0, x1, up } = ARMS.veil, w = x1 - x0, FRINGE = 150;
-  if (!creeper) {
-    creeper = document.createElement('canvas'); creeper.width = w * 2; creeper.height = FRINGE * 2;
-    const g = creeper.getContext('2d'); if (!g) return;
-    g.scale(2, 2); g.lineCap = 'round'; g.fillStyle = '#4b564e'; g.fillRect(0, 0, w, FRINGE - 62);
-    // (a few lighter ones hang before it, from halfway down)
-    for (const [shade, off, from] of [['#4b564e', 0, 12], ['#59655b', 9, FRINGE - 84]] as const) for (let i = 0; i * 17 + off < w; i++) {
-      // (each strand its own length: the ends make the fringe)
-      const x = i * 17 + off + 4, end = FRINGE - 6 - ((i * 37 + off * 5) % 58);
-      g.strokeStyle = shade; g.fillStyle = shade; g.lineWidth = 9; g.beginPath(); g.moveTo(x, from - 6 + ((i * 23) % 19)); g.quadraticCurveTo(x + (i % 2 ? 5 : -5), end * 0.6, x, end - 5); g.stroke();
-      for (let y = from + ((i * 23) % 19); y < end; y += 15) for (const d of [-1, 1]) { g.beginPath(); g.ellipse(x + d * 8, y + (d > 0 ? 6 : 0), 9, 5, d * 0.7, 0, Math.PI * 2); g.fill(); }
-    }
+  const { x0, x1, up, side } = ARMS.veil, w = x1 - x0 - side * 2, FRINGE = 150;
+  const strand = (g: CanvasRenderingContext2D, shade: string, x: number, from: number, end: number, lean: number) => {
+    g.strokeStyle = shade; g.fillStyle = shade; g.lineWidth = 9; g.beginPath(); g.moveTo(x, from - 6); g.quadraticCurveTo(x + lean, from + (end - from) * 0.6, x, end - 5); g.stroke();
+    for (let y = from; y < end; y += 15) for (const d of [-1, 1]) { g.beginPath(); g.ellipse(x + d * 8, y + (d > 0 ? 6 : 0), 9, 5, d * 0.7, 0, Math.PI * 2); g.fill(); }
+  };
+  if (!creeper || !edge) {
+    const cut = (cw: number, ch: number, s: number) => { const c = document.createElement('canvas'); c.width = cw * s; c.height = ch * s; const g = c.getContext('2d'); if (g) { g.scale(s, s); g.lineCap = 'round'; } return { c, g }; };
+    const mid = cut(w, FRINGE, 2), rim = cut(side + 12, TALL, 1.5); if (!mid.g || !rim.g) return;
+    mid.g.fillStyle = LEAF; mid.g.fillRect(0, 0, w, FRINGE - 62);
+    // (a few lighter ones hang before it, from halfway down; each strand its own length: the ends make the fringe)
+    for (const [shade, off, from] of [[LEAF, 0, 12], [PALE, 9, FRINGE - 84]] as const) for (let i = 0; i * 17 + off < w; i++) strand(mid.g, shade, i * 17 + off + 4, from + ((i * 23) % 19), FRINGE - 6 - ((i * 37 + off * 5) % 58), i % 2 ? 5 : -5);
+    // (the end of it, from the closed part outward: more light between them, and not one as long as the next)
+    for (const [i, [x, short]] of ([[8, 26], [30, 92], [52, 8], [78, 150]] as const).entries()) strand(rim.g, i === 1 ? PALE : LEAF, x, 0, TALL - 6 - short, i % 2 ? 6 : -6);
+    creeper = mid.c; edge = rim.c;
   }
-  const was = ctx.globalAlpha, foot = a.floor - up;
-  ctx.globalAlpha = was * k; ctx.fillStyle = '#4b564e'; ctx.fillRect(a.x + x0, foot - 1300, w, 1300 - FRINGE); ctx.drawImage(creeper, a.x + x0, foot - FRINGE, w, FRINGE); ctx.globalAlpha = was;
+  const was = ctx.globalAlpha, foot = a.floor - up, left = a.x + x0 + side, right = a.x + x1 - side;
+  ctx.globalAlpha = was * k; ctx.fillStyle = LEAF; ctx.fillRect(left, foot - TALL, w, TALL - FRINGE); ctx.drawImage(creeper, left, foot - FRINGE, w, FRINGE);
+  ctx.drawImage(edge, right, foot - TALL, side + 12, TALL);
+  ctx.save(); ctx.translate(left, 0); ctx.scale(-1, 1); ctx.drawImage(edge, 0, foot - TALL, side + 12, TALL); ctx.restore();
+  ctx.globalAlpha = was;
 }

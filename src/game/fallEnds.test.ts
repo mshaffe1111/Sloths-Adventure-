@@ -8,9 +8,13 @@
  *    floor, or, where it is covered all along (a tray under its cake), on what stands on it (a jelly keeps
  *    him bouncing: he is never under the floor it stands on).
  *  BY THE GRAY (World 6: openWater.ts, a row of kind 'gray'): gray water is no floor to land on, it is an end of its own: he is let go over every stretch of
- *    it between two dry tops and within 10 s stands on dry ground outside it. The bed under it is no floor of the level: he never gets there. Gray that
- *    only a tide brings (tide.ts) is not there as he goes out, and is asked by the tide's own check.
- *  AND OUT AGAIN: a floor that alone keeps a hole shut has a way on from it (the level check's own walk, levelCheck.ts CheckGraph, to the door or to what brings the tide; or warm air that lifts him off it, flown): a dry bed with no
+ *    it between two dry tops and within 10 s stands on dry ground outside it. Clear water, and gray while a light is on it, is an end he swims in: 10 s on he is
+ *    afloat in it, or back on dry ground. The bed under it is no floor of the level: he never gets there. Gray that
+ *    only a tide brings (tide.ts) is not there as he goes out, and is asked by the tide's own check; gray that lies there from the start is asked here, though a tide owns it.
+ *  BY GRAY THAT FOLLOWS HIM UP (tide.ts `follows`, 6-8): it stands where it would as he has just come up to that floor, no higher, with the last flag under him in his hand. A dry
+ *    floor under the edge has him, as ever; where the gray lies over that floor, the gray is the end: he is back on dry ground, on a floor with a way on.
+ *  A HOLD IS NO END (a marked root he takes hold of on his way down): he lets go of it, and comes down where he should. One he cannot leave is red.
+ *  AND OUT AGAIN: a floor that alone keeps a hole shut has a way on from it (the level check's own walk, levelCheck.ts CheckGraph, to the door or to what brings the tide, a bell, a mark or a wheel; or warm air that lifts him off it, flown): a dry bed with no
  *    way out is no end of a fall, he sits there for good.
  *  A NARROW GAP (under 120 px): he is let go over it and within 10 s stands somewhere.
  *  A LEVEL WITH NO HOLE TO SHUT (5-7: boughs all over one ground): off both ends of every floor that has a floor under its edge, he comes down on
@@ -26,10 +30,13 @@ import { setDifficulty } from './difficulty.ts';
 import { RealPlay } from './realPlay.ts';
 import type { Platform } from './types.ts';
 import { validateStage, type CheckGraph } from './levelCheck.ts';
-import { stageAt } from './tide.ts';
+import { stageAt, TIDE, type TideRow } from './tide.ts';
+import type { TideNow } from './pieces/tidePiece.ts';
 
 const PRICED = generateAllLevels().filter((l) => { const s = generateStage(l); return !!s.fallPrice && s.waterY === undefined; }).map((l) => l.id);
 const HOLE = 120;
+/** the levels where he took hold of something on his way down */
+const HELD = new Set<string>();
 
 /** the stretches of x with no floor of these at all under them, left to right, between the first floor and the last */
 function gapsOf(floors: readonly Platform[]): Array<[number, number]> {
@@ -38,9 +45,11 @@ function gapsOf(floors: readonly Platform[]): Array<[number, number]> {
   for (const p of by) { if (p.x > end) out.push([end, p.x]); end = Math.max(end, p.x + p.width); }
   return out;
 }
-type Planted = 'no put-back' | 'a floor taken out' | 'a dry bed with no way out' | 'the gray keeps him';
-/** gray that lies there from the start, and no light opens (waterLight.ts) */
-const grayOf = (st: GeneratedStage) => (st.openWater ?? []).filter((w, i) => w.kind === 'gray' && !w.mud && !w.lights?.length && !st.tides?.some((t) => t.water === i));
+type Planted = 'no put-back' | 'a floor taken out' | 'a dry bed with no way out' | 'the gray keeps him' | 'a hold he cannot leave';
+/** water that lies there from the start: gray, with light on it or none (waterLight.ts), and clear water he swims in, the kind a gray front comes into later too. A tide's own water
+ *  too where it lies there gray as he goes out, whatever clears it later (6-7's pool, three wheels; DIRECT-56); not one that is still to come, nor one that follows him up (asked below) */
+const waterOf = (st: GeneratedStage) => (st.openWater ?? []).filter((w, i) => { const t = st.tides?.find((q) => q.water === i); return !t || (!!t.gray && t.from !== 'dry' && !t.follows); });
+const grayOf = (st: GeneratedStage) => waterOf(st).filter((w) => w.kind === 'gray');
 /** what is left of a floor's top once the gray over it is taken out: only what he can stand on */
 function dryOf(p: Platform, gray: ReturnType<typeof grayOf>): Platform[] {
   let out = [p];
@@ -53,10 +62,17 @@ function fallFaults(id: string, planted?: Planted): string[] {
   for (const setting of ['normal', 'easy'] as const) {
     setDifficulty(setting);
     try {
-      const sim = new RealPlay(id, 1), st = sim.stage as GeneratedStage;
-      sim.safe = false;
-      if (planted === 'no put-back') (sim.e as unknown as { pricedFall: () => boolean }).pricedFall = () => true;
-      if (planted === 'the gray keeps him') { const w = (sim.e as unknown as { openW: { costs(): undefined } | null }).openW; if (w) w.costs = () => undefined; }
+      let sim = new RealPlay(id, 1);
+      /** the engine as this run has it: its own prices, or with a planted fault */
+      const set = () => {
+        sim.safe = false;
+        if (planted === 'no put-back') (sim.e as unknown as { pricedFall: () => boolean }).pricedFall = () => true;
+        if (planted === 'the gray keeps him') { const w = (sim.e as unknown as { openW: { costs(): undefined } | null }).openW; if (w) w.costs = () => undefined;
+          // (and the net under it: plain gray has no bed, and what falls through it is put back as out of any pit)
+          (sim.e as unknown as { pricedFall: () => boolean }).pricedFall = () => true; }
+      };
+      set();
+      const st = sim.stage as GeneratedStage;
       let bed: Platform | undefined;
       if (planted === 'a dry bed with no way out') {
         // (laid across the first hole, far under both its lips)
@@ -66,7 +82,7 @@ function fallFaults(id: string, planted?: Planted): string[] {
         bed = { id: 99001, x: h[0], y: Math.min(st.config.levelHeight - 30, lip + 420), width: h[1] - h[0], height: 60, type: 'solid' } as Platform;
         sim.e.platforms = [...sim.platforms, bed];
       }
-      const gray = grayOf(st);
+      const gray = waterOf(st);
       const floors = sim.platforms.filter((p) => !p.broken && p.type === 'solid').flatMap((p) => dryOf(p, gray));
       // (the gray itself covers its stretch: neither a hole nor a gap; it is asked on its own)
       const wet = gray.map((w, i) => ({ id: -1 - i, x: w.x0, y: w.y, width: w.x1 - w.x0, height: 1, type: 'solid' }) as Platform), all = [...floors, ...wet];
@@ -79,9 +95,12 @@ function fallFaults(id: string, planted?: Planted): string[] {
       let graph: CheckGraph | undefined;
       // (the stage as it is laid, a tide where it is before anything has moved it)
       const laid = stageAt(generateStage(st.config, setting), () => false);
-      if (keeps.length) validateStage(bed ? { ...laid, platforms: [...laid.platforms, bed] } : laid, { rooms: false, slots: false, inspect: (g) => { graph = g; } });
+      const risen = (st.tides ?? []).some((t) => t.follows);
+      if (keeps.length || risen) validateStage(bed ? { ...laid, platforms: [...laid.platforms, bed] } : laid, { rooms: false, slots: false, inspect: (g) => { graph = g; } });
       const getsOut = (p: Platform): boolean => {
-        const g = graph!, ends = [{ x: st.exitTotemX }, ...(st.tides ?? []).flatMap((t) => t.moves.flatMap((m) => ('at' in m.when && m.when.at ? [m.when.at] : [])))];
+        const g = graph!, ends = [{ x: st.exitTotemX }, ...(st.tides ?? []).flatMap((t) => t.moves.flatMap((m) => ('at' in m.when && m.when.at ? [m.when.at] : [])))
+          // (and the wheels that move one: he turns it where it stands, wheels.ts)
+          , ...(st.wheels ?? []).filter((w) => st.tides?.some((t) => t.moves.some((m) => ('wheel' in m.when && m.when.wheel === w.id) || ('wheels' in m.when && m.when.wheels.includes(w.id)))))];
         const exit = g.plats.filter((q) => ends.some((e) => q.x <= e.x && q.x + q.width >= e.x && (!('floor' in e) || Math.abs(q.y - e.floor) < 4))).map(g.key), todo = g.plats.filter((q) => q.id === p.id).map(g.key), seen = new Set(todo);
         if (!todo.length) return true; // (the walk knows it by another name: water over it that carries him, a rock in it)
         while (todo.length) { const k = todo.pop()!; if (exit.includes(k)) return true; for (const n of g.adj.get(k) ?? []) if (!seen.has(n)) { seen.add(n); todo.push(n); } }
@@ -97,14 +116,24 @@ function fallFaults(id: string, planted?: Planted): string[] {
         return false;
       };
       /** let go at (x, y); the frame he first stands in, or after 10 s wherever he is, with what went wrong */
-      let deep = -Infinity; // (the lowest he got in the last one)
-      const letGo = (x: number, y: number, done: () => boolean): string | null => {
+      let deep = -Infinity, held = 0, freed: { x: number; y: number } | null = null; // (the lowest he got in the last one; how often he took hold of something, and where he let go of it: a root's tip carries him on a way)
+      const letGo = (x: number, y: number, done: () => boolean, afloat = false): string | null => {
         deep = -Infinity;
+        freed = null;
+        let holds = 0;
         const lives = sim.e.lives;
         sim.p.hp = sim.p.maxHp;
         sim.fly(x, y, 0, 60, 0);
         let ok = false;
-        for (let k = 0; k < 300 && !ok; k++) { sim.frame({}); deep = Math.max(deep, sim.p.y); ok = sim.p.grounded && done(); }
+        for (let k = 0; k < 300 && !ok; k++) {
+          // (he holds on to something he fell by: a moment, and he lets go of it)
+          holds = sim.p.hanging || sim.p.climbing || sim.p.isVineSwinging ? holds + 1 : 0;
+          if (holds === 10) held++;
+          if (holds) freed = { x: sim.p.x, y: sim.p.y };
+          sim.frame(holds >= 10 && planted !== 'a hold he cannot leave' ? { down: holds % 4 < 2 } : {});
+          deep = Math.max(deep, sim.p.y);
+          ok = (sim.p.grounded || (afloat && !!sim.p.swim)) && done();
+        }
         return !ok ? `he is at ${Math.round(sim.p.x)},${Math.round(sim.p.y)}` : sim.e.lives !== lives ? 'it cost a life' : null;
       };
       for (const [a, b] of holes) {
@@ -154,22 +183,79 @@ function fallFaults(id: string, planted?: Planted): string[] {
           const from = tops.filter((p) => Math.abs(p.x + p.width - a) < 5).sort((p, q) => p.y - q.y)[0], rest = rests.filter((r) => r.x < a).sort((p, q) => q.x - p.x)[0];
           sim.stand(from ? a - Math.min(30, from.width / 2) : rest.x, from ? from.y : rest.y);
           for (let k = 0; k < 20; k++) sim.frame({});
+          // (past the door's wall nobody comes: the ground there is a picture)
+          const walls = (sim.e as unknown as { walls: { minX: number; maxX: number } }).walls;
+          if (a > walls.maxX || b < walls.minX) continue;
+          if (w.kind === 'clear' || w.lights?.length) {
+            // (water he can swim in is an end while he is afloat in it, clear or in the light; asked at the last, 10 s on, never as he falls in: a light may have
+            //  gone by then, and what the dark leaves him is a second or two, waterLight.ts LIGHT. Its ways out are waterFaults' and lightFaults', as it is laid)
+            let good = -1;
+            const lives = sim.e.lives;
+            sim.p.hp = sim.p.maxHp;
+            sim.fly((a + b) / 2, w.y - 4, 0, 60, 0);
+            for (let k = 0; k < 300; k++) {
+              sim.frame({});
+              const at = gray.find((q) => sim.p.x > q.x0 && sim.p.x < q.x1 && sim.p.y > q.y + 2);
+              // (standing in clear water is an end as well: a shelf just under its top)
+              if (at?.kind === 'clear' ? sim.p.grounded || sim.p.swim : sim.p.grounded ? !at : sim.p.swim && at && sim.e.openW!.litAt(sim.p.x, 0)) good = k;
+            }
+            if (good < 300 - 75 || sim.e.lives !== lives) out.push(`${setting}: the ${w.kind === 'gray' ? 'gray' : 'water'} at x ${Math.round(a)}..${Math.round(b)}: he is at ${Math.round(sim.p.x)},${Math.round(sim.p.y)}, ${sim.e.lives !== lives ? 'it cost a life' : 'neither afloat where he can swim nor back on dry ground'}`);
+            continue;
+          }
           const bad = letGo((a + b) / 2, w.y - 4, () => !gray.some((q) => sim.p.x > q.x0 && sim.p.x < q.x1 && sim.p.y > q.y + 2));
           if (bad) out.push(`${setting}: the gray at x ${Math.round(a)}..${Math.round(b)}: ${bad}, not back on dry ground`);
         }
       }
       // (off the ends of its floors: asked where no floor alone keeps a hole shut, so such a level is proved and never skipped)
-      let edges = 0;
+      let edges = 0, drowned = 0;
+      /** he has just come up to this floor and stands on it at x: the last flag under it in his hand, the gray as high as it follows him to there (pieces/tidePiece.ts run), and no higher */
+      const cameUp = (p: Platform, x: number): TideNow => {
+        const e = sim.e as unknown as { pieces: Array<{ kind: string }>; checkpoint: { x: number; y: number } }, tide = e.pieces.find((q) => q.kind === 'tide') as unknown as { tides: TideNow[]; sync(q: TideNow): void };
+        const q = tide.tides.find((n) => n.row.follows)!;
+        // (the last fall set off what the tide does next, a level's own end: from here on it is no longer the water he comes up over. Played afresh)
+        if (q.done || q.move) { sim = new RealPlay(id, 1); set(); return cameUp(p, x); }
+        const f = (q.row as TideRow).follows!, flag = rests.slice(1).filter((c) => c.y > p.y + 1).sort((a, b) => a.y - b.y)[0] ?? rests[0];
+        e.checkpoint = { x: flag.x, y: flag.y };
+        q.best = p.y;
+        q.y = Math.min(q.row.from as number, Math.max(f.top, flag.y + TIDE.flag, p.y + f.gap + (setting === 'easy' ? TIDE.easyGap : 0)));
+        tide.sync(q);
+        sim.stand(x, p.y);
+        for (let k = 0; k < 20; k++) sim.frame({});
+        return q;
+      };
       if (!holes.length && !keeps.length && !stretches) {
-        if (planted === 'a floor taken out') { const low = floors.reduce((m, p) => (p.y > m.y ? p : m)); sim.e.platforms = sim.e.platforms.filter((q: Platform) => q.id !== low.id); }
-        for (const p of floors) for (const x of [p.x - 30, p.x + p.width + 30]) {
+        if (planted === 'a floor taken out' && !risen) { const low = floors.reduce((m, p) => (p.y > m.y ? p : m)); sim.e.platforms = sim.e.platforms.filter((q: Platform) => q.id !== low.id); }
+        /** the first lasting floor under a place, and the first thing of any kind; `feet`: half the width of what he stands on */
+        const underOf = (x: number, y: number, feet = 0) => ({ under: floors.filter((q) => q.x <= x + feet && q.x + q.width >= x - feet && q.y > y).sort((m, n) => m.y - n.y)[0] as Platform | undefined,
+          first: sim.platforms.filter((o) => !o.broken && o.x < x + 24 && o.x + o.width > x - 24 && o.y > y).sort((m, n) => m.y - n.y)[0] as Platform | undefined });
+        asked: for (const p of floors) for (const x of [p.x - 30, p.x + p.width + 30]) {
           const by = sim.platforms.filter((o) => !o.broken && o.x < x + 24 && o.x + o.width > x - 24);
           if (by.some((o) => o.y < p.y + 60 && o.y + o.height > p.y - 60)) continue; // (a wall or another floor at the edge itself: no drop there)
-          const under = floors.filter((q) => q.x <= x && q.x + q.width >= x && q.y > p.y).sort((m, n) => m.y - n.y)[0];
-          const first = by.filter((o) => o.y > p.y).sort((m, n) => m.y - n.y)[0];
+          const { under, first } = underOf(x, p.y);
+          // (the floor that should have him: under the edge, or under the place where he let go of what he had taken hold of)
+          const his = () => (freed ? underOf(freed.x, freed.y, 14).under : under), on = () => { const u = his(); return !!u && Math.abs(sim.p.y - u.y) < 30; };
           if (!under || (first && first !== under && first.y < under.y)) continue; // (nothing lasting under it is a hole; something that gives way first is that thing's own)
           edges++;
-          const bad = letGo(x, p.y - 10, () => Math.abs(sim.p.y - under.y) < 30);
+          let risenNow: TideNow | null = null;
+          if (risen) {
+            const gray = risenNow = cameUp(p, x < p.x ? p.x + Math.min(30, p.width / 2) : p.x + p.width - Math.min(30, p.width / 2));
+            // (the gray lies over the floor under this edge: it has him, and he is back on dry ground, on a floor that leads on. It may turn clear as he falls, the level's own end: then
+            //  he stands or swims in it)
+            if (under.y > gray.y || planted === 'the gray keeps him') {
+              if (under.y <= gray.y) continue;
+              const at = () => floors.find((q) => sim.p.x > q.x - 14 && sim.p.x < q.x + q.width + 14 && Math.abs(q.y - sim.p.y) < 4), clear = () => !gray.gray;
+              const bad = letGo(x, p.y - 10, () => clear() || (sim.p.y < gray.y && !!at()), true) ?? (clear() || getsOut(at()!) ? null : `he is on the floor at y ${at()!.y}, and there is no way on from it`);
+              drowned++;
+              if (bad) out.push(`${setting}: the gray under the edge at x ${Math.round(x)} of the floor at y ${p.y}: ${bad}`);
+              if (bad && planted) break asked;
+              continue;
+            }
+            // (planted: the floor that should have him here is gone)
+            if (planted === 'a floor taken out') sim.e.platforms = sim.e.platforms.filter((q: Platform) => q.id !== under.id);
+          }
+          // (from a hold he may go on down into the gray: then that is his end, as above)
+          const wet = () => !!risenNow && (!risenNow.gray || ((his()?.y ?? Infinity) > risenNow.y && sim.p.y < risenNow.y)), bad = letGo(x, p.y - 10, () => on() || wet(), !!risenNow);
+          if (bad && planted && risen) { out.push(`${setting}: the edge at x ${Math.round(x)} of the floor at y ${p.y}: ${bad}`); break asked; }
           if (bad) out.push(`${setting}: the edge at x ${Math.round(x)} of the floor at y ${p.y}: ${bad}, not on the floor under it at y ${under.y}`);
         }
       }
@@ -179,7 +265,8 @@ function fallFaults(id: string, planted?: Planted): string[] {
         if (bad) out.push(`${setting}: the narrow gap at x ${Math.round(x)}: ${bad}`);
       }
       if (!holes.length && !keeps.length && !edges && !stretches) out.push(`${setting}: nothing to let him go over, so nothing is proved`);
-      if (!planted) console.log(`${id} ${setting}: ${holes.length} holes, ${keeps.length} floors that keep one shut, ${stretches} stretches of gray, ${narrow.length} narrow gaps, ${edges} edges`);
+      if (!planted) console.log(`${id} ${setting}: ${holes.length} holes, ${keeps.length} floors that keep one shut, ${stretches} stretches of water, ${narrow.length} narrow gaps, ${edges} edges${drowned ? `, ${drowned} of them over the gray that follows him` : ''}${held ? `; ${held} times he took hold of something and let go` : ''}`);
+      if (held) HELD.add(id);
     } finally {
       setDifficulty('normal');
     }
@@ -208,6 +295,10 @@ test('planted: a dry bed laid in a hole, far under both lips, no way out: he lan
 });
 
 test('planted: the gray never puts him back: caught at the first stretch, on every level that lays gray from the start', () => {
-  const lay = PRICED.filter((id) => grayOf(generateStage(generateAllLevels().find((l) => l.id === id)!)).length);
-  for (const id of lay) assert.ok(fallFaults(id, 'the gray keeps him').some((f) => /the gray at/.test(f)), id);
+  const lay = PRICED.filter((id) => { const st = generateStage(generateAllLevels().find((l) => l.id === id)!); return grayOf(st).length || st.tides?.some((t) => t.follows); });
+  for (const id of lay) assert.ok(fallFaults(id, 'the gray keeps him').some((f) => /the gray (at|under)/.test(f)), id);
+});
+
+test('planted: what he took hold of never lets him go: caught on every level where he does', () => {
+  for (const id of HELD) assert.ok(fallFaults(id, 'a hold he cannot leave').length > 0, id);
 });

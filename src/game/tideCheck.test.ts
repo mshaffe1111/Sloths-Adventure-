@@ -111,3 +111,36 @@ test('nothing is past the door on a level that goes up: the game holds him at th
   assert.deepEqual(go('up'), []);
   assert.ok(go('right').length > 0);
 });
+
+/** a bay he swims once wheel 'fill' has filled it, wheel 'chain' on a ledge in it `under` px under its top, and buckets that wheel sets going: the only way up to the door */
+const hoist = (under: number, tweak?: (L: DirectLayout) => void) => (): DirectLayout => {
+  const H = 1000, mark = H + 20, ledge = mark + under, L: DirectLayout = {
+    width: 3000, height: 1800, spawn: { x: 120, floor: H }, exit: { x: 2300, floor: 400 },
+    beats: [{
+      name: 'the bay and the hoist', x0: 0, x1: 3000,
+      floors: [{ x0: 0, x1: 600, y: H }, { x0: 600, x1: 780, y: ledge }, ...[1, 2, 3].map((i) => ({ x0: 660 + i * 120, x1: 780 + i * 120, y: ledge + 90 * i })), { x0: 1140, x1: 1500, y: H + 420 }, { x0: 1500, x1: 1580, y: H }, { x0: 1580, x1: 1700, y: H + 90 }, { x0: 1700, x1: 3000, y: 400 }],
+      wheels: [{ id: 'fill', x: 330, floor: H, pipe: [[330, H + 80], [700, H + 80]], shows: { x: 1100, y: H + 100 } }, { id: 'chain', x: 690, floor: ledge, pipe: [[690, H + 200], [1640, H + 200]], shows: { x: 1640, y: 700 } }],
+      buckets: [{ id: 'up', wheel: 'chain', x: 1640, w: 96, bottom: H + 86, top: 230, speed: 90, every: 230 }],
+      tides: [{ id: 'bay', x0: 600, x1: 1500, bed: H + 420, from: 'dry', moves: [{ when: { wheel: 'fill' }, to: mark }] }],
+    }],
+  };
+  tweak?.(L);
+  return L;
+};
+test('buckets a wheel has set going are a way up to every floor beside them he has the time to step off onto; the door over them is his (6-7\'s last climb, DIRECT-56)', () => {
+  for (const s of ['normal', 'easy'] as const) assert.deepEqual(errors(laid(hoist(30), s), s), [], s);
+  const e = (change: (st: GeneratedStage) => void) => door(errors(laid(hoist(30), 'normal', ID, change)));
+  assert.ok(e((q) => { q.buckets![0].top = 300; }).length > 0, 'planted: they go over before he can step off up there');
+  assert.ok(e((q) => { q.buckets![0].x -= 600; }).length > 0, 'planted: they hang in the bay, nowhere near the door');
+  assert.ok(e((q) => { q.wheels!.find((w) => w.id === 'chain')!.floor = 100; }).length > 0, 'planted: nobody can turn their wheel');
+});
+test('a wheel on a ledge just under the water: too shallow to swim in, he stands there and goes on from there; at swimming depth he has no footing to push it, and that is red', () => {
+  for (const under of [10, 28, 29, 30, 31, 45, 55]) assert.deepEqual(errors(laid(hoist(under))), [], `${under} px under`);
+  for (const under of [56, 70, 90]) assert.ok(door(errors(laid(hoist(under)))).length > 0, `${under} px under`);
+});
+test('buckets on a level with no tide are asked for as well', () => {
+  const dry = laid(hoist(30, (L) => { const b = L.beats[0]; b.tides = undefined; b.wheels = b.wheels!.filter((w) => w.id === 'chain'); b.floors = [{ x0: 0, x1: 1580, y: 1000 }, ...b.floors!.slice(-2)]; b.wheels[0] = { ...b.wheels[0], floor: 1000 }; }));
+  assert.deepEqual(errors(dry), []);
+  dry.buckets![0].top = 300;
+  assert.ok(door(errors(dry)).length > 0);
+});
