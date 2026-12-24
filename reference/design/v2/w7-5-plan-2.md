@@ -24,15 +24,17 @@ Stands on `w7-5-shared.md` (SCOUT-W7, accepted) and `w7-words.md`. It takes the 
 | 3 | 0:15 | 1,690 px, four cracked tiles, 110 px each, over soft sand; then a pit of the same sand, 370 px, one slab over it | Runs over the tiles, alone. Then **the leap, once where it costs nothing**: whoever falls walks out under the slab. FLAG | cracks; the leap |
 | 4 | 0:22 | 2,580 px, three sleepers, all dusty, two blocks, a flag, a second sand pit with two slabs | The narrator, read walking: "Every statue faces the temple, waiting for someone to finish a sentence." Nobody has to knock. The pit comes when the line has been read | the way they look |
 | 5 | 0:32 | 485 px | Two, 175 px apart, in one upright picture: one dusty, one clean. The clean one opens his eyes, the moss goes up. "Good afternoon. Don't get up." **From here he comes along** | who is awake |
-| 6 | 0:37 | 2,420 px: three tiles, a dusty sleeper, a dark hole of 830 px | Up three ledges and down. His friend goes round by his own small doorway and comes out of the next one, late. **A door for one** | friends at a tile; the way round |
-| 7 | 0:54 | 3,120 px: three stand there, one is clean; a tile, two holes and an island | He reads feet, wakes one, **a door for two** | a wrong knock costs time |
-| 8 | 1:16 | 5,470 px: five stand there, one is clean; a tile, four holes, two islands, a flag between | The long way over the dark: twelve ledges | the climb gets long |
-| 9 | 1:47 | 2,990 px: two holes and in the middle an island with **one tile and three friends** | The judged place. He crosses, stands beyond the tile, and they come one by one. A fall is back at the flag before it. **A door for three** | |
-| 10 | 2:04 | the sill, five steps that **turn back over the hall**, 295 px up | They stop at the sill. He climbs back over their heads, so all three stand in his picture both ways up. He looks: three mosses go up, the flower first | the goodbye |
+| 6 | 0:38 | 3,010 px: three tiles, a dusty sleeper, **a fallen wall**, a dark hole | The wall: up on a slab, right, back left, and over. His friend walks through it by a small doorway: seen here first, where nothing is lost. Then the first dark hole, **a stair**. **A door for one** | friends at a tile; the way round |
+| 7 | 1:01 | 3,350 px: three stand there, one is clean; a tile, two holes and an island | He reads feet, wakes one. **A hill**, then **down into the dark and up again**. **A door for two** | a wrong knock costs time |
+| 8 | 1:24 | 3,670 px: **the prints** (SCOUT-W7's second reading): a window, all feet blown clean, prints that go to it and come back, two blocks, a bare stretch, two who stand there; a tile, a heart, two holes | He follows the prints to the one who walks. Then **a wide leap first and a short one last**, and **up, low, up, low** | feet say nothing here, the floor does |
+| 9 | 1:45 | 2,480 px: a flag, a heart, two holes and in the middle an island with **one tile and three friends** | **The way that is not plain:** the next post is 206 px up and his best leap 169; three petals lead him back up to a slab, and from there he is over. The judged tile. Then **hanging slabs**. A fall is back at the flag. **A door for three** | |
+| 10 | 2:06 | the sill, five steps that **turn back over the hall**, 295 px up | They stop at the sill. He climbs back over their heads, so all three stand in his picture both ways up. He looks: three mosses go up, the flower first | the goodbye |
 
-**The scripted player: 2:10 on Normal, 2:19 on Easy, and 4 s more if he looks at his friends.** 22,756 px, 15 flags, 15 sentries of whom three walk. Two real fingers on the page are up to 9 s quicker than he is; for them the tiles and pits of beats 3, 4 and 6 were laid.
+**The scripted player: 2:13 on Normal, 2:17 on Easy, 4 s more if he looks at his friends.** Quick real fingers: 2:11 to 2:15 (with two falls in the one). 21,377 px, 14 flags, two hearts, seven holes, each of its own shape (the lead, 8:57 PM).
 
-**Changed from the plan, and why.** The greeting moved from before the three sleepers to after them: a friend climbs no block, and two lines near each other cut each other off. Two sand pits are new: his first leap that needs both jumps stood over a dark hole that cost a heart. The door at the top does not yet answer his knock, and the word on the wall behind it is not built. Not built either: prints in the dust, and feet that can be read only in the light (the second and third reading). Every reading is still the first one, dust or no dust.
+**Changed from the plan, and why.** The greeting moved from before the three sleepers to after them: a friend climbs no block, and two lines near each other cut each other off. Two sand pits are new: his first leap that needs both jumps stood over a dark hole that cost a heart. The door at the top does not yet answer his knock, and the word on the wall behind it is not built. The third reading (feet to be read only in the light) stays out.
+
+**Whose pieces it waits for:** the gallery behind the holes, the sill with 80 px between them, and the put-back in the valley (ENG-W6BASKET); the prints, the window and sleepers with clean feet (ENG-W6LEAF). Until then the swept sleepers lie in dust and the trail is only marks in `MARKS_75`.
 
 **The leap:** 140 px across, 84 up, a ledge 90 wide; it needs both jumps. By the shared hand an ordinary player misses one in ten, a child one in six. No other shape tried costs an ordinary player more.
 
@@ -50,11 +52,20 @@ Stands on `w7-5-shared.md` (SCOUT-W7, accepted) and `w7-words.md`. It takes the 
 - **A knock takes 2 s, and in that time he reads the next pair of feet.** So the next sentry stands 150 to 200 px on, never over 310: beyond that he is not in the upright picture.
 - **Nobody is punished for knocking in beats 1 to 4.** From beat 6 on a wrong knock costs time.
 
-## With his friends at a tile
-Never two tiles in a row for two friends: a late thumb then stands 4.7 s. Never one right behind a door: they are still coming, 4.1 to 5.2 s. As laid, 3.9 s at the most for an ordinary hand; a very clumsy one on Easy who drops onto the tile himself waits up to 5.4.
+## With his friends: what the floor must obey
+He runs 285, they walk 190, they stand still while he stands higher than they do, and they go round a hole by their own way.
+- Whatever he leaps begins right behind a tile, where he has waited for them. No tile right behind a door: they start 2 s late there.
+- From one tile to the next no more than 700 px of floor. Every 100 px more he waits half a second longer.
+- A climb without a way of theirs under it leaves them standing where they are. So the wall's way begins before its first slab.
+- As laid he waits 4.8 s at the judged tile (three over one tile takes 3 s in itself; neither faster friends nor a shorter way brought it down), 3.9 s at the most elsewhere.
 
-## Hardness, tries lost in a whole run (the shared hand over the holes, Normal)
-Sure player 0, ordinary 2.2, child 5.8; Easy 0. The long hole alone: 0.6 and 2.1. The lead, 7:23 PM: leave it so, the level asks 2.2 in all.
+## Hardness, tries lost in a whole run (the shared hand, 200 crossings of each hole, Normal)
+| hole | 1 stair | 2 hill | 3 valley | 4 wide, short | 5 up, low | 6 back and over | 7 slabs | in all |
+|---|---|---|---|---|---|---|---|---|
+| ordinary | 0.27 | 0.22 | 0.32 | 0.08 | 0.17 | 0.12 | 0.32 | **1.5** |
+| child | 0.60 | 0.49 | 0.54 | 0.52 | 0.41 | 0.18 | 1.63 | **4.8** |
+
+Six and seven count together, a fall in either is back at the flag. The sure player loses 0; Easy: ordinary 0, child 0.2.
 
 ## Ruled by the lead, 4:57 PM
 1. The moss goes up 0.8 s after the eyes open, not a whole breath: two breaths in a row make 4 s of standing still, the limit.
@@ -78,7 +89,7 @@ Sure player 0, ordinary 2.2, child 5.8; Easy 0. The long hole alone: 0.6 and 2.1
 **Ruled:** soft sand under a tile costs nothing, a dark hole costs a heart; sand first. The two look different at a glance: pale sand close under the one, dark under the other.
 
 ## Pieces
-The sentry asleep, awake, moss up, walking late, BUILT (ENG-W6BASKET) · dust and clean feet, art S · a present that drops, HAVE by SCOUT-W7's list · a cracked tile, from 7-1 · a door with a face, from 7-1 · five slabs whose letters lose their dust, BUILT (ENG-W6BASKET) · the hall with its stripes, art. **A test player who reads feet, and one who knocks on everybody:** the second one is not built yet: today whoever knocks on everybody gets through, only later.
+The sentry asleep, awake, moss up, walking late, BUILT (ENG-W6BASKET) · dust and clean feet, art S · a present that drops, HAVE by SCOUT-W7's list · a cracked tile, from 7-1 · a door with a face, from 7-1 · five slabs whose letters lose their dust, BUILT (ENG-W6BASKET) · the hall with its stripes, art. **A test player who reads feet, and one who knocks on everybody:** the second one is not built yet: today whoever knocks on everybody gets through, only later (about 2 s a knock).
 
 ## What could be wrong
 - **Beats 1 and 4 are 21 s, most of it walking and reading.** If the slabs and his echo don't carry it, it is empty.

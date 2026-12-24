@@ -48,10 +48,10 @@ function lay75(s: Setting) {
   /** a dark hole, each of its own shape (the lead, 12-23: every one was three posts going up to the right). A post: `gap` from the edge he leaves (px; `back`: to the left), how far `up` it stands over
    *  the floor (below it: less than 0), `hang`: a slab and no post, `p`: a petal over the leap to it. The last leap is to the far lip, `far` px. His friends go round through the wall */
   interface Post { gap: number; up: number; back?: true; hang?: true; p?: number }
-  const hole = (posts: readonly Post[], far: number, last?: number) => {
+  const hole = (posts: readonly Post[], far: number, last?: number, U: (n: number) => number = E) => {
     const x0 = x, spots = [{ x: x - 20, y: F }]; let l = x - 90, z = x;
     for (const q of posts) {
-      const g = E(q.gap), u = E(q.up), a = q.back ? l - g - LEAP75.ledge : z + g; if (q.p !== undefined) petal(q.back ? l - g / 2 : z + g / 2, u + q.p);
+      const g = E(q.gap), u = U(q.up), a = q.back ? l - g - LEAP75.ledge : z + g; if (q.p !== undefined) petal(q.back ? l - g / 2 : z + g / 2, u + q.p);
       l = a; z = a + LEAP75.ledge; (q.hang ? slabs : ledges).push([l, z, u]); spots.push({ x: l + LEAP75.ledge / 2, y: F - u });
     }
     x = z + E(far); spots.push({ x: x + 50, y: F }); if (last !== undefined) petal(z + E(far) / 2, last);
@@ -104,10 +104,11 @@ function lay75(s: Setting) {
   go(230); tile(70); go(40); flag(); heart(60); go(90);
   // (a wide leap first and a short one last; then up, low, up, low. From here to the tile as little flat floor as can be: every 100 px of it he waits 0.5 s longer for them there)
   hole([{ gap: 210, up: 84, p: 90 }, { gap: 140, up: 168 }], 90, 100); island();
-  hole([{ gap: 140, up: 84, p: 60 }, { gap: 140, up: 0 }, { gap: 140, up: 84, p: 60 }], 140); go(30);
+  hole([{ gap: 140, up: 84, p: 60 }, { gap: 140, up: 0 }, { gap: 140, up: 84, p: 60 }], 140); go(60);
 
   // (THE WAY THAT IS NOT PLAIN: the next post is too high from the first; petals lead him back up to a slab, and from there he is over. It holds him longer than their way round takes them: they are with him at the tile)
-  beat('9 all three'); go(20); flag(); heart(45); go(80); b.fall = 'rest'; hole([{ gap: 140, up: 84 }, { gap: 80, up: 190, back: true, hang: true, p: 20 }, { gap: 140, up: 290, p: 60 }], 140); island(true); hole([{ gap: 140, up: 84, hang: true }, { gap: 140, up: 168, hang: true, p: 60 }, { gap: 140, up: 252, hang: true }], 150, 200); go(80); flag(); go(40); door(3); go(420);
+  beat('9 all three'); go(30); flag(); heart(45); go(100); b.fall = 'rest'; // (as high on Easy as on Normal: lower, and he is over from the first post)
+  petal(x + E(140) - E(80) - 45, 200); hole([{ gap: 140, up: 84 }, { gap: 80, up: 190, back: true, hang: true, p: -25 }, { gap: 140, up: 290, p: 5 }], 140, undefined, (n) => n); island(true); hole([{ gap: 140, up: 84, hang: true }, { gap: 140, up: 168, hang: true, p: 60 }, { gap: 140, up: 252, hang: true }], 150, 200); go(80); flag(); go(40); door(3); go(420);
   // they stop at the sill, a step they do not climb; the steps turn back over the hall, and he comes up over their heads, facing them; then right, to the door (nobody goes past the shrine's x: it stands last)
   beat('10 the sill');
   const sill = x, S = (a: number, z: number, up: number, thin?: number): Floor => ({ x0: sill + a, x1: sill + z, y: F - up, style, ...(thin ? { thin } : {}) });
