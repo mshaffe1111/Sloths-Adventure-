@@ -10,16 +10,20 @@ export interface LitWordRow {
   word: string;
   /** the middle of its slab */
   x: number; y: number;
-  /** he is this near its middle, along the floor (px); or this moment has come. One of the two */
+  /** he is this near its middle, along the floor it hangs over (px; on another floor above or below it he is not near); or this moment has come. One of the two */
   near?: number; on?: string;
   /** then: at once (unset), a breath later (the world's: 2 s, Easy 2.5), or so many seconds */
   after?: 'breath' | number;
   /** the voice says it too, unless the level has its own */
   silent?: true;
 }
+/** as it stands in a level: `floor`, the one it hangs over (y) */
+export interface LitWordLaid extends LitWordRow { floor: number }
 export const LIT = {
   /** the letters' size, and the air round them in the slab (px) */
   size: 56, padX: 26, padY: 17,
+  /** near is near on its own floor, up or down a hop (px): a road that runs under it, or over it, is another place (DIRECT-64's 7-1) */
+  hop: 110,
   /** it lights in (s) */
   rise: 0.45,
   /** at most this many letters */
@@ -35,16 +39,20 @@ export const newLitWord = (): LitWordRun => ({ t: NaN, u: 0 });
 export const wordLit = (word: string): string => `word:${word.toLowerCase().replace(/[^a-z]/g, '')}`;
 export const wordMoments = (beats: ReadonlyArray<{ words?: readonly LitWordRow[] }>): string[] => beats.flatMap((b) => (b.words ?? []).map((q) => wordLit(q.word)));
 export const waitOf = (q: LitWordRow, easy: boolean): number => (q.after === 'breath' ? breathNow(easy) : q.after ?? 0);
+type Floors = ReadonlyArray<{ x0: number; x1: number; y: number }>;
+/** the floor a slab hangs over (Infinity: none) */
+export const floorOf = (q: LitWordRow, floors: Floors): number => Math.min(...floors.filter((f) => f.x0 <= q.x && f.x1 >= q.x && f.y >= q.y + LIT.size / 2 + LIT.padY).map((f) => f.y));
+export const nearWord = (q: LitWordLaid, him: { x: number; y: number }): boolean => Math.abs(him.x - q.x) <= q.near! && Math.abs(him.y - q.floor) <= LIT.hop;
 /** one step; true on the step it lights */
-export function stepWord(q: LitWordRow, o: LitWordRun, dt: number, x: number, had: boolean, easy: boolean): boolean {
-  if (Number.isNaN(o.t)) { if (q.on !== undefined ? had : Math.abs(x - q.x) <= q.near!) o.t = 0; else return false; } else o.t += dt;
+export function stepWord(q: LitWordLaid, o: LitWordRun, dt: number, him: { x: number; y: number }, had: boolean, easy: boolean): boolean {
+  if (Number.isNaN(o.t)) { if (q.on !== undefined ? had : nearWord(q, him)) o.t = 0; else return false; } else o.t += dt;
   const over = o.t - waitOf(q, easy), was = o.u;
   if (over < 0) return false;
   o.u = Math.min(1, Math.max(0.001, over / LIT.rise));
   return was === 0;
 }
 /** what is wrong with a level's words */
-export function wordFaults(rows: readonly LitWordRow[], moments: ReadonlySet<string>, floors: ReadonlyArray<{ x0: number; x1: number; y: number }>): string[] {
+export function wordFaults(rows: readonly LitWordRow[], moments: ReadonlySet<string>, floors: Floors): string[] {
   const out: string[] = [];
   rows.forEach((q, i) => {
     const at = `the word '${q.word}' at x ${q.x}`, half = 150, foot = q.y + LIT.size / 2 + LIT.padY;
@@ -54,7 +62,7 @@ export function wordFaults(rows: readonly LitWordRow[], moments: ReadonlySet<str
     if (q.on !== undefined && !moments.has(q.on)) out.push(`${at}: no moment is called '${q.on}' in this level`);
     if (typeof q.after === 'number' && !(q.after >= 0 && q.after <= 12)) out.push(`${at}: it lights ${q.after} s later: 0 to 12`);
     if (floors.some((f) => f.x0 < q.x + half && f.x1 > q.x - half && f.y > q.y - LIT.size && f.y < foot)) out.push(`${at}: a floor runs through its slab`);
-    const under = Math.min(...floors.filter((f) => f.x0 <= q.x && f.x1 >= q.x && f.y >= foot).map((f) => f.y));
+    const under = floorOf(q, floors);
     if (under - q.y < 125 || under - q.y > 430) out.push(`${at}: ${under === Infinity ? 'no floor under it' : `${Math.round(under - q.y)} px over the floor`}: 125 to 430, over his head and still in the picture`);
     if (rows.some((z, k) => k < i && Math.abs(z.x - q.x) < 200 && Math.abs(z.y - q.y) < 100)) out.push(`${at}: another word's slab is in its place`);
   });

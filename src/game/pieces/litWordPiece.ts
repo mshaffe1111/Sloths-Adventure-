@@ -4,17 +4,17 @@
  */
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { sound } from '../audio.ts';
-import { newLitWord, stepWord, wordLit, type LitWordRow, type LitWordRun } from '../litWord.ts';
+import { newLitWord, stepWord, wordLit, type LitWordLaid, type LitWordRun } from '../litWord.ts';
 import { drawLitWord, warmLitWords } from '../litWordArt.ts';
 
 export class LitWordPiece implements StagePiece {
   readonly kind = 'litWord';
   readonly layers: readonly PieceLayer[] = ['world'];
   readonly runs: LitWordRun[];
-  constructor(readonly rows: readonly LitWordRow[]) { this.runs = rows.map(newLitWord); warmLitWords(); }
+  constructor(readonly rows: readonly LitWordLaid[]) { this.runs = rows.map(newLitWord); warmLitWords(); }
   step(dt: number, host: PieceHost): void {
     this.rows.forEach((q, i) => {
-      if (!stepWord(q, this.runs[i], dt, host.player.x, q.on !== undefined && !!host.had?.(q.on), host.easy)) return;
+      if (!stepWord(q, this.runs[i], dt, host.player, q.on !== undefined && !!host.had?.(q.on), host.easy)) return;
       host.moment?.(wordLit(q.word));
       if (!q.silent) sound.playStoneWord();
     });

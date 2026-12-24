@@ -266,7 +266,7 @@ export interface GeneratedStage {
   /** the laid rooms of stones that sleep and roll (roller.ts; direct/lay.ts Beat.rollers, run by pieces/rollerPiece.ts; ENG-W6HERD) */
   rollers?: import('./roller.ts').RollerLaid[];
   /** the great voice's words, cut and lit (litWord.ts, ENG-W6HERD) */
-  words?: import('./litWord.ts').LitWordRow[];
+  words?: import('./litWord.ts').LitWordLaid[];
   /** the laid carved walls he can go into (pieces/picturePiece.ts; direct/lay.ts Beat.pictures) */
   pictures?: import('./pieces/picturePiece.ts').PictureLaid[];
   /** a gray toy: drawn flat, with no paint (pieces/grayPiece.ts) */
