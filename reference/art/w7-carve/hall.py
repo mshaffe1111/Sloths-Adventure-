@@ -22,13 +22,13 @@ def _(o):
             for k, (a, b) in enumerate(zip(e, e[1:])):
                 if b + dx > -150 and a + dx < W + 150: block(B, a + dx, y, b - a, h, 7000 + i * 9 + k, (1., .9, .95)[(i + k) % 3], False, 7.)   # (no crack in it: in this level a crack gives, ART-W6)
     wide(o, draw, 7001); o.rgb = lerp(o.rgb, lum(o.rgb)[..., None] * 255 * np.array((1.03, 1.0, .95)), .6) * DARK; o.a[:] = 1
-@part('crown', 0, 0, 320, 68)   # (where a shaft is open to the sky the old wall's first course is broken: it ends under the road's height, so that one looks into an opening. In place of the `back`'s own first course)
+@part('crown', 0, 0, 320, 68)   # (where a shaft is open to the sky the old wall's first course is broken: it ends uneven a little under the road's height, in the shade of the brim, so that one looks into an opening; with gaps as high as stones it was a tower's battlements. In place of the `back`'s own first course)
 def _(o):
     def draw(B, dx):
-        paint(B, B.mask(f'M{dx} 70 L{dx} 60 L{dx + W} 60 L{dx + W} 70 Z', .5), (12, 12, 14))
-        for k, (a, b, t) in enumerate(((0, 58, 26), (58, 112, 50), (112, 168, 18), (168, 214, 40), (214, 262, 28), (262, 320, 52))):
+        paint(B, B.mask(f'M{dx} 70 L{dx} 34 L{dx + W} 34 L{dx + W} 70 Z', .5), (12, 12, 14))
+        for k, (a, b, t) in enumerate(((0, 74, 13), (74, 112, 21), (112, 178, 10), (178, 214, 17), (214, 282, 23), (282, 320, 12))):
             if b + dx > -150 and a + dx < W + 150: block(B, a + dx, t, b - a, 70 - t if 70 - t > 20 else 20, 7400 + k, (1., .92, 1.06)[k % 3], False, 6.)
-    wide(o, draw, 7401); o.rgb = np.clip(lerp(o.rgb, lum(o.rgb)[..., None] * 255 * np.array((1.03, 1.0, .95)), .6) * (DARK * (1 + .5 * smooth(60, 16, o.gy)))[..., None], 0, 255)
+    wide(o, draw, 7401); o.rgb = np.clip(lerp(o.rgb, lum(o.rgb)[..., None] * 255 * np.array((1.03, 1.0, .95)), .6) * (DARK * (1 - .28 * smooth(52, 12, o.gy)))[..., None], 0, 255)
 @part('lip', 0, -7, 320, 40)
 def _(o):
     def draw(B, dx): split(B, [dx, dx + 74, dx + 168, dx + 240, dx + W], -.5, 25, 7101, 1.16, 4., (1,))
@@ -64,7 +64,7 @@ def _(o): paint(o, smooth(0, 160, o.gx) ** 1.4 * (.75 + .25 * smooth(70, 20, np.
 @part('spill', 0, -10, 130, 90)   # (and on the air beyond the wall's end: from there outward, soft above and below)
 def _(o): paint(o, smooth(130, 0, o.gx) ** 1.3 * smooth(-10, 14, o.gy) * smooth(80, 58, o.gy), (255, 226, 150), .84)
 @part('sun', 0, 0, 80, 70)   # (the hall's light down a shaft: laid over it from its top to its foot, 320 wide)
-def _(o): e = np.abs(o.gx - 40); paint(o, smooth(38, 12, e) * (.62 + .38 * smooth(20, 6, e)), (255, 240, 200), .20)
+def _(o): e = np.abs(o.gx - 40); paint(o, smooth(39.5, 30, e), (255, 240, 200), .13)
 @part('pool', 0, -8, 160, 20)   # (and where it lies on the floor)
 def _(o): paint(o, smooth(78, 40, np.abs(o.gx - 80)) * smooth(-7, 0, o.gy) * smooth(11, 3, o.gy), (255, 238, 190), .62)
 @part('shut', -4, 0, 38, 240)
