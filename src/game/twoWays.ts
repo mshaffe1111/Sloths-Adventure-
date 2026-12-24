@@ -30,6 +30,8 @@ export const WAYS = {
   spot: 34, away: 40,
   /** a cracked tile holds so long from his first foot on it, and is whole again so long after it went (s) */
   crack: 1.1, whole: 2.5,
+  /** how long he takes to show it once, before he waves (s), and his wave (s): showNow */
+  shows: 1.5, waves: 1.1,
   /** he has had nothing to do for so long: he sits down (s) */
   sits: 1.6,
 } as const;
@@ -79,6 +81,8 @@ export interface WaysRun {
   liftY: number[]; cracks: Array<{ t: number; gone: number }>;
   /** each window: how far shut (0..1) */
   shut: number[];
+  /** which face in the wind Pokey was blown off (-1 none), and how long his friend has been showing him how it is done (s; NaN: not now) */
+  slid: number; shows: number;
   end: number; ended: boolean;
 }
 const stand = (r: WaysRow, id: string): StandRow => r.stands.find((q) => q.id === id)!;
@@ -87,7 +91,7 @@ const rank = (r: WaysRow, id: string): number => r.stands.findIndex((q) => q.id 
 export function newWays(r: WaysRow): WaysRun {
   const s = stand(r, r.starts);
   return { t: 0, at: s.id, doing: 'waits', since: 0, x: s.x, y: s.floor, face: s.wall < s.x ? -1 : 1, idle: 0, gone: 0, going: false, stones: r.stones.map(() => ({ out: 0, stay: 0, heard: NaN, kept: false, pushed: false, good: false })), push: -1,
-    treads: r.treads.map(() => ({ heard: NaN, eyes: 0, done: false, on: false })), away: r.stones.map(() => true), liftY: r.lifts.map((l) => stand(r, l.through[0]).floor), cracks: r.cracks.map(() => ({ t: NaN, gone: 0 })), shut: r.changes.map(() => 0), end: NaN, ended: false };
+    treads: r.treads.map(() => ({ heard: NaN, eyes: 0, done: false, on: false })), away: r.stones.map(() => true), liftY: r.lifts.map((l) => stand(r, l.through[0]).floor), cracks: r.cracks.map(() => ({ t: NaN, gone: 0 })), shut: r.changes.map(() => 0), slid: -1, shows: NaN, end: NaN, ended: false };
 }
 /** a stone holds him from the time it is half out */
 export const stoneHolds = (s: WaysRun, i: number): boolean => s.stones[i].out >= 0.5;
@@ -118,6 +122,15 @@ export function windOn(r: WaysRow, x: number, y: number, grounded: boolean): num
 /** the wind he is in, standing or in the air (it bends him; whom it carries off: windOn) */
 export const inWind = (r: WaysRow, x: number, y: number): WindRow | undefined => r.winds?.find((q) => x > q.x0 && x < q.x1 && y < q.floor + 12 && y > q.floor - q.high);
 
+/** the way the wind comes FROM on a face's floor: into it he leans, and into it the face looks (0: no wind there) */
+export const windOf = (r: WaysRow, q: TreadRow): 1 | -1 => { const w = r.winds?.find((k) => Math.abs(k.floor - q.floor) < 12 && k.x0 < q.x1 && k.x1 > q.x0); return w ? (-w.dir as 1 | -1) : 1; };
+/** his friend showing him: how far he leans into the wind, and how far his arm is up, waving (0..1 each) */
+export function showNow(s: Pick<WaysRun, 'shows'>): { leans: number; waves: number } {
+  if (Number.isNaN(s.shows)) return { leans: 0, waves: 0 };
+  const t = s.shows % (WAYS.shows + WAYS.waves), ease = (u: number) => { const k = Math.max(0, Math.min(1, u)); return k * k * (3 - 2 * k); }, hill = (u: number, n: number) => ease(u / 0.22) * ease((n - u) / 0.22);
+  return t < WAYS.shows ? { leans: hill(t, WAYS.shows), waves: 0 } : { leans: 0, waves: hill(t - WAYS.shows, WAYS.waves) };
+}
+
 /** one step of all of it */
 export function stepWays(r: WaysRow, s: WaysRun, dt: number, him: Him, easy: boolean, say: (w: WaysEvent, id: string) => void): void {
   const breath = breathNow(easy), here = stand(r, s.at);
@@ -135,7 +148,7 @@ export function stepWays(r: WaysRow, s: WaysRun, dt: number, him: Him, easy: boo
   r.treads.forEach((q, i) => {
     const f = s.treads[i], on = him.grounded && him.x > q.x0 - 14 && him.x < q.x1 + 14 && Math.abs(him.y - q.floor) < 12;
     if (!f.done && on && Number.isNaN(f.heard)) { f.heard = 0; say('tread', q.id); } else if (!Number.isNaN(f.heard)) f.heard += dt;
-    if (q.hold && !f.done && !Number.isNaN(f.heard) && f.heard < breath && !on) { f.heard = NaN; say('left it', q.id); }
+    if (q.hold && !f.done && !Number.isNaN(f.heard) && f.heard < breath && !on) { f.heard = NaN; s.slid = i; say('left it', q.id); }
     f.on = on;
     const want = Number.isNaN(f.heard) || f.done ? 0 : Math.min(1, f.heard / floorGoes(r, i, easy)) ** 2;
     f.eyes += Math.sign(want - f.eyes) * Math.min(Math.abs(want - f.eyes), dt * 2.5);
@@ -157,8 +170,14 @@ export function stepWays(r: WaysRow, s: WaysRun, dt: number, him: Him, easy: boo
   const to = (x: number) => { const d = x - s.x, n = Math.min(Math.abs(d), SENTRY.walk * dt); if (d) s.face = Math.sign(d) as 1 | -1; s.x += n * Math.sign(d); s.gone += n; s.going = n > 0; return Math.abs(x - s.x) < 0.5; };
   const go = (d: Doing) => { s.doing = d; s.since = s.t; };
   s.going = false;
+  // (READ-2, the lead: nothing said that on this face he has to STAY. Once he was blown off it his friend shows him: he leans into the wind and stands firm, then waves him on, over
+  //  and over, as long as Pokey is on that floor and not on the face)
+  const row = s.slid >= 0 ? r.treads[s.slid] : undefined;
+  if (row && s.treads[s.slid].done) s.slid = -1;
+  s.shows = row && s.slid >= 0 && s.doing === 'waits' && s.at === row.by && Number.isNaN(s.treads[s.slid].heard) && Math.abs(him.y - row.floor) < 160 ? (Number.isNaN(s.shows) ? 0 : s.shows + dt) : NaN;
   if (s.doing === 'waits') {
     s.idle += dt;
+    if (!Number.isNaN(s.shows)) { s.idle = 0; s.face = showNow(s).leans > 0 ? windOf(r, row!) : (Math.sign(here.wall - s.x) as 1 | -1); }
     // (he is asked for something: at once he is on his feet, and looks at the wall he was knocked at through; his feet go a breath later)
     const asked = s.stones.findIndex((q, i) => r.stones[i].by === s.at && !Number.isNaN(q.heard)), called = r.treads.some((q, i) => q.by === s.at && !s.treads[i].done && !Number.isNaN(s.treads[i].heard));
     if (asked >= 0) s.face = Math.sign(here.wall - s.x) as 1 | -1;

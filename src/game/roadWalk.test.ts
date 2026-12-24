@@ -42,6 +42,15 @@ test('no jump: a run, a glide of 60 px a step, the picture sinking 176 px once (
   for (const [gap, places] of [[TOGETHER - 1, 1], [TOGETHER + 1, 2]]) assert.equal(jumpsOf([...run(0, 10), ...run(3000, gap), ...run(6000, 10)]).length, places, `${gap}`);
 });
 
+test('a level that goes round again shows its own jumps every round: they are counted once; a round with too many is still refused', () => {
+  const own = (): At[] => [...run(0, 30), ...run(3000, 30), ...run(6000, 30)], bad = (): At[] => [...own(), ...run(9000, 30), ...run(12000, 30)];
+  const r = readWalk([side([...own(), null, ...own(), null, ...own()])]);
+  assert.deepEqual(r.refused, []);
+  assert.match(r.lines[0], /jumped 2 times at 2 places a round \(3 rounds\)/);
+  assert.deepEqual(readWalk([side([...own(), null, ...bad()])]).refused, ['lv']);
+  assert.match(readFileSync(new URL('../../tools/perf/roadwalk.mjs', import.meta.url), 'utf8'), /const was = window\.__cams; window\.__cams = \[\]; for \(let g = 0/, 'the settling frames of a new round are not in the count');
+});
+
 test('he must be in the picture: one that stands still while he goes on never jumps, and gets no number; a scene that looks away for a moment is let through', () => {
   const at: At[] = run(0, 1000);
   assert.deepEqual(readWalk([{ ...side(at), gone: 500 }]).refused, ['lv']);

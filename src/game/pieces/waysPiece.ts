@@ -10,9 +10,9 @@ import { WORLD_VIEW_H } from '../cameraFollow.ts';
 import { breathNow } from '../faceStone.ts';
 import type { Man } from '../sentryMan.ts';
 import { drawSentryMan, warmSentries } from '../sentryArt.ts';
-import { crackHolds, newWays, shutHolds, inWind, spotNear, stepWays, stoneHolds, windOn, type Him, type WaysEvent, type WaysLaid, type WaysRun } from '../twoWays.ts';
+import { crackHolds, newWays, shutHolds, inWind, showNow, spotNear, stepWays, stoneHolds, windOf, windOn, type Him, type WaysEvent, type WaysLaid, type WaysRun } from '../twoWays.ts';
 import { drawHeroSloth } from '../vectorArt.ts';
-import { drawCrack, drawDark, drawFloorFace, drawHalo, drawPetal, drawShutter, drawLift, drawSpot, drawStone, drawTower, drawSpray, drawWind, pushing } from '../waysArt.ts';
+import { drawCrack, drawDark, drawFloorFace, drawHalo, drawPetal, drawShutter, drawLift, drawSpot, drawStone, drawTower, drawSpray, drawWave, drawWind, pushing } from '../waysArt.ts';
 
 /** the picture opens this wide for the tower, times the usual upright one */
 const WIDE = 1.7;
@@ -122,7 +122,7 @@ export class WaysPiece implements StagePiece {
       r.changes.forEach((c, k) => { if (c.shut && s.shut[k] > 0) drawShutter(ctx, c.shut, c.floor, s.shut[k]); });
       r.lifts.forEach((l, k) => drawLift(ctx, l.x0, l.x1, s.liftY[k], l === inner ? r.stands.find((q) => q.id === l.through.at(-1))!.floor - 150 : s.liftY[k]));
       r.cracks.forEach((c, k) => drawCrack(ctx, c.x0, c.x1, c.y, s.cracks[k].t, s.cracks[k].gone));
-      r.treads.forEach((q, k) => drawFloorFace(ctx, q.x0, q.x1, q.floor, s.treads[k].eyes, s.treads[k].on, !s.treads[k].done && p.grounded && Math.abs(p.y - q.floor) < 12 && Math.abs(p.x - (q.x0 + q.x1) / 2) < 260, p.x));
+      r.treads.forEach((q, k) => drawFloorFace(ctx, q.x0, q.x1, q.floor, s.treads[k].eyes, s.treads[k].on, !s.treads[k].done && p.grounded && Math.abs(p.y - q.floor) < 12 && Math.abs(p.x - (q.x0 + q.x1) / 2) < 260, p.x, q.hold ? windOf(r, q) : 0));
       r.stones.forEach((q, k) => {
         // (nothing hangs in an open window)
         if (r.changes.some((c, j) => c.shut && s.shut[j] < 1 && q.y > c.shut.y && q.y < c.floor)) return;
@@ -133,7 +133,9 @@ export class WaysPiece implements StagePiece {
       drawHalo(ctx, s.x, s.y, s.x > this.wall(r)[1]);
       if (p.x > this.wall(r)[1] && p.x < r.x1 && p.y > r.top - 340) drawHalo(ctx, p.x, p.y, false);
       const m = this.men[i], sits = s.doing === 'waits' && s.idle > 1.6 && !s.ended;
-      if (!sits) { drawSentryMan(ctx, m, host.t); return; }
+      const show = showNow(s);
+      if (show.leans > 0.01) { ctx.save(); ctx.translate(m.x, m.y); ctx.transform(1, 0, -m.face * show.leans * (0.36 + 0.03 * Math.sin(host.t * 17)), 1, 0, 0); ctx.translate(-m.x, -m.y); drawSentryMan(ctx, m, host.t); ctx.restore(); return; }
+      if (!sits) { drawSentryMan(ctx, m, host.t); drawWave(ctx, m.x, m.y, m.face, show.waves, host.t); return; }
       // (he sits: his feet out of the picture, the floor's own line over them)
       ctx.save(); ctx.beginPath(); ctx.rect(m.x - 60, m.y - 200, 120, 201); ctx.clip(); ctx.translate(0, 15 * Math.min(1, (s.idle - 1.6) * 4)); drawSentryMan(ctx, m, host.t); ctx.restore();
     });

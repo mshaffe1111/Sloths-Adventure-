@@ -27,12 +27,18 @@ export function jumpsOf(at, away = AWAY) {
   }
   return places;
 }
+/** the round with the most places: a level that goes round again shows its own jumps every time, and they are no more for that */
+export function worstRound(at) {
+  const rounds = [[]];
+  for (const q of at) if (q) rounds.at(-1).push(q); else rounds.push([]);
+  return rounds.map((r) => jumpsOf(r)).reduce((a, b) => (b.length > a.length ? b : a));
+}
 /** what the walk says of each side, and the sides that get no number. `gone`: steps he was not in the picture; `set`: steps he was set back on the road (a road that is played) */
 export function readWalk(sides) {
   const lines = [], refused = [];
   for (const s of sides) {
-    const j = jumpsOf(s.at), n = j.reduce((a, q) => a + q.n, 0), steps = s.at.filter(Boolean).length, gone = (s.gone ?? 0) / Math.max(1, steps);
-    lines.push(`${s.name} ${s.id}: the picture jumped ${n} times at ${j.length} places${j.length ? ` (${j.slice(0, 6).map((q) => `x${q.x} by ${q.by}`).join(', ')}${j.length > 6 ? ', ...' : ''})` : ''}; not in the picture ${(100 * gone).toFixed(1)}% of ${steps} steps; would have cost a heart: ${s.lost} steps${s.played ? `; set back on the road ${s.set} times` : ''}`);
+    const j = worstRound(s.at), laps = s.at.filter((q) => !q).length + 1, n = j.reduce((a, q) => a + q.n, 0), steps = s.at.filter(Boolean).length, gone = (s.gone ?? 0) / Math.max(1, steps);
+    lines.push(`${s.name} ${s.id}: the picture jumped ${n} times at ${j.length} places${laps > 1 ? ` a round (${laps} rounds)` : ''}${j.length ? ` (${j.slice(0, 6).map((q) => `x${q.x} by ${q.by}`).join(', ')}${j.length > 6 ? ', ...' : ''})` : ''}; not in the picture ${(100 * gone).toFixed(1)}% of ${steps} steps; would have cost a heart: ${s.lost} steps${s.played ? `; set back on the road ${s.set} times` : ''}`);
     const why = [...(j.length > MOST ? [`more than ${MOST} places where the picture jumps: this walk saw other places than the road`] : []), ...(gone > GONE ? ['he is not in the picture'] : []), ...(s.played && (s.set ?? 0) > STRAYS * steps ? [`he strays from the road: the level has changed since it was recorded (npx tsx tools/perf/roadof.mts ${s.id})`] : [])];
     if (why.length) { refused.push(s.name); lines.push(`${s.name} ${s.id} REFUSED: ${why.join('; ')}${s.played ? '' : `. Record a bot's road (roadof.mts ${s.id})`}`); }
   }

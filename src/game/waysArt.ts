@@ -83,9 +83,9 @@ export function drawSpot(g: G, x: number, y: number, looks: 1 | -1, rings: numbe
 }
 /**
  * a face in a floor, as big as he is wide: brow, two eyes, a mouth. Its brow is what he treads on. Shut; `near`: he is on its floor, and one eye looks; trodden on, both open with
- * the breath, 0..1, and its mouth with them
+ * the breath, 0..1, and its mouth with them. `wind`: the way the wind comes from on its floor: it looks into it with both eyes, never at him
  */
-export function drawFloorFace(g: G, x0: number, x1: number, y: number, eyes: number, on: boolean, near: boolean, him: number): void {
+export function drawFloorFace(g: G, x0: number, x1: number, y: number, eyes: number, on: boolean, near: boolean, him: number, wind: 0 | 1 | -1 = 0): void {
   const m = (x0 + x1) / 2, w = x1 - x0, d = on ? 3 : 0, h = 46;
   g.save(); g.translate(0, d);
   g.fillStyle = INK; g.beginPath(); g.moveTo(x0 - 2, y - 5); g.lineTo(x1 + 2, y - 5); g.lineTo(x1 + 2, y + 24); g.quadraticCurveTo(x1 - 4, y + h, m, y + h); g.quadraticCurveTo(x0 + 4, y + h, x0 - 2, y + 24); g.closePath(); g.fill();
@@ -93,13 +93,21 @@ export function drawFloorFace(g: G, x0: number, x1: number, y: number, eyes: num
   // (the brow, its own shadow under it)
   g.fillStyle = eyes > 0.02 ? '#fff' : '#efece8'; g.fillRect(x0, y - 3, w, 7); g.fillStyle = 'rgba(38, 38, 43, 0.35)'; g.fillRect(x0, y + 4, w, 3);
   [-1, 1].forEach((s, k) => {
-    const ex = m + s * w * 0.24, ey = y + 17, o = Math.max(eyes, near && k === 1 ? 0.45 : 0);
+    const ex = m + s * w * 0.24, ey = y + 17, o = Math.max(eyes, near && (k === 1 || wind) ? (wind ? 0.55 : 0.45) : 0);
     if (o < 0.06) { g.strokeStyle = INK; g.lineWidth = 3; g.lineCap = 'round'; g.beginPath(); g.moveTo(ex - 8, ey - 1); g.quadraticCurveTo(ex, ey + 5, ex + 8, ey - 1); g.stroke(); g.lineCap = 'butt'; return; }
     g.fillStyle = INK; g.beginPath(); g.ellipse(ex, ey, 10, 2 + 7.5 * o, 0, 0, 7); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.ellipse(ex, ey, 7.6, 0.6 + 6 * o, 0, 0, 7); g.fill();
-    g.fillStyle = INK; g.beginPath(); g.arc(ex + Math.max(-3.5, Math.min(3.5, (him - ex) / 14)), ey - 1.5, Math.min(3.6, 7 * o), 0, 7); g.fill();
+    g.fillStyle = INK; g.beginPath(); g.arc(ex + (wind ? wind * 4.4 : Math.max(-3.5, Math.min(3.5, (him - ex) / 14))), ey - (wind ? 0.5 : 1.5), Math.min(3.6, 7 * o), 0, 7); g.fill();
   });
   g.fillStyle = INK; if (eyes > 0.3) { g.beginPath(); g.ellipse(m, y + 34, 5 + 3 * eyes, 2 + 4 * eyes, 0, 0, 7); g.fill(); } else g.fillRect(m - 9, y + 33, 18, 3);
   g.restore();
+}
+/** his free arm (his spear is in the other) up beside his head, waving somebody on: over his own drawing, his feet at (x, y); `up` 0..1 */
+export function drawWave(g: G, x: number, y: number, face: 1 | -1, up: number, t: number): void {
+  if (up < 0.03) return;
+  const swing = Math.sin(t * 13), hx = -29 - 8 * swing, hy = -36 - (40 - 4 * swing) * up;
+  g.save(); g.translate(x, y); g.scale(face, 1); g.lineCap = 'round';
+  for (const [c, w] of [['#14120f', 9], ['#6b6d64', 5.5]] as const) { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.moveTo(-11, -35); g.quadraticCurveTo(-29, -38, hx, hy); g.stroke(); }
+  g.fillStyle = '#7b7d73'; g.strokeStyle = '#14120f'; g.lineWidth = 1.8; g.beginPath(); g.arc(hx, hy, 5.2, 0, 7); g.fill(); g.stroke(); g.restore();
 }
 /** a cracked tile: whole, shivering, or gone down */
 export function drawCrack(g: G, x0: number, x1: number, y: number, t: number, gone: number): void {

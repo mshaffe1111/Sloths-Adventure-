@@ -8,7 +8,7 @@
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { newWays, stepWays, stoneHolds, WAYS, waysFaults, floorGoes, inWind, windOn, type Him, type WaysEvent, type WaysRow } from './twoWays.ts';
+import { newWays, stepWays, stoneHolds, WAYS, waysFaults, floorGoes, inWind, showNow, windOf, windOn, type Him, type WaysEvent, type WaysRow } from './twoWays.ts';
 import { TOWER, WAYS_ROW as ROW, WAYS_TOY, waysRow } from './direct/waysHarness.ts';
 import { breathNow } from './faceStone.ts';
 import { RealPlay } from './realPlay.ts';
@@ -164,6 +164,27 @@ test('on Easy the sill at the second spot is plain stone: he may stand there as 
     for (let k = 0; k < 90; k++) sim.frame({});
     assert.ok(stoneHolds(w.runs[0], 1), 'he knocked from it, and the stone is out');
   });
+});
+
+test('blown off the face, his friend shows him: he leans into the wind and stands firm, then waves; not before, not while Pokey is on it, never again once it is done', () => {
+  const p = play(), q = ROW.treads[1], off = { x: x(20), y: y(480) };
+  p.tread(0); p.run(6, { x: x(100), y: y(0) });
+  p.run(4, off);
+  assert.ok(Number.isNaN(p.s.shows), 'he has not tried it yet: nothing to show');
+  p.tread(1, 0.4); p.run(0.8, off);
+  assert.deepEqual([p.n('left it', 'two'), windOf(ROW, q)], [1, 1]);
+  assert.ok(showNow(p.s).leans > 0.95 && showNow(p.s).waves === 0 && p.s.face === 1, 'into the wind, that comes from the right');
+  p.run(1.3, off);
+  assert.ok(showNow(p.s).waves > 0.95 && showNow(p.s).leans === 0 && (p.s.face as number) === -1, 'and to Pokey');
+  p.run(6, off);
+  assert.ok(p.s.idle < WAYS.sits && !Number.isNaN(p.s.shows), 'over and over: he does not sit down');
+  p.run(1, { x: x(100), y: y(240) });
+  assert.ok(Number.isNaN(p.s.shows), 'Pokey is a storey down');
+  p.tread(1, 0.5);
+  assert.ok(Number.isNaN(p.s.shows), 'he is on it: he watches');
+  p.run(1, off); assert.ok(p.s.shows > 0.5, 'and off again');
+  p.tread(1, breathNow(false) + 0.2); p.run(4, off);
+  assert.ok(p.s.at === 'in2' && p.s.slid === -1 && Number.isNaN(p.s.shows));
 });
 
 test('both up: only the two of them side by side, for a breath', () => {

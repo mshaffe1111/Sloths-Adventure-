@@ -29,6 +29,7 @@ On the built page, by real touch, Normal and Easy, both ways up: up in all six p
 - **The cracked tile is where he knocks on storey 2,** and the first ledge is plain. It is 88 px wide, wider than asked and toward the gap, so that a child has room to land. A knock counts even if the tile goes at once. It is whole again after 2.5 s.
 - **Nobody's thumb is still for 4 s.** It was 4.2 on Normal and 4.7 on Easy: the breath, his ride and the child's own delay. A storey's ride is now 0.6 s, not 1, and on Easy he is up 2.7 s after the tread at the latest.
 - **The wind is seen at once:** it bends Pokey, leaves and streaks go by, dust at his feet. 60 px a second on Normal, 45 on Easy.
+- **The face in the wind says "stay" without a word** (READ-2 found that nothing did). It looks into the wind with both eyes, never at Pokey. Once he has been blown off it, his friend leans into the wind and stands firm, then waves him on, over and over, till he tries again. Picture: `he-shows-him.jpg`.
 - **Five petals,** each over the way to the next thing. The page draws them itself: a gray toy's backdrop covers the game's own.
 - **Pokey has his light in the dark,** as his friend has.
 - **Who is who** is the first line on the page.
@@ -41,5 +42,5 @@ On the built page, by real touch, Normal and Easy, both ways up: up in all six p
 - His floor goes at 400 px a second, not 160, for the thumb that waits.
 
 ## The tests
-`src/game/twoWays.test.ts`, 17 tests. 22 planted faults, all red in the end; five got by at first, and the tests were sharpened for them. `tools/difficulty/waysHand.ts` has the hands, `tools/testlink/waysplay.mjs` the thumb.
+`src/game/twoWays.test.ts`, 18 tests. 27 planted faults, all red in the end; five got by at first, and the tests were sharpened for them. `tools/difficulty/waysHand.ts` has the hands, `tools/testlink/waysplay.mjs` the thumb.
 My first Easy numbers were Normal's: the hands had never been on Easy. Seen because both rows were the same to the tenth.

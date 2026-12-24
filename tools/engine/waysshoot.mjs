@@ -1,6 +1,6 @@
 /**
  * Stills of YOU GO ONE WAY, HE GOES THE OTHER (ENG-W6MUD; direct/waysHarness.ts) on the real page at phone size, upright 390x844 and sideways 844x390, 2x:
- *   node tools/engine/waysshoot.mjs <out dir> <scene: one|three|top> [port] [easy]
+ *   node tools/engine/waysshoot.mjs <out dir> <scene: one|wind|three|top> [port] [easy]
  * (faceshoot.mjs's harness.) Never from the tree somebody types in: every save reloads the page.
  */
 import { spawn } from 'node:child_process';
@@ -47,6 +47,10 @@ const SCENES = {
     await h.stand(X(150), Y(0), 1150); await h.shot('1b-he-is-at-the-wall'); await h.step(1200); await h.shot('1c-the-stone-is-out');
     await h.stand(X(240), Y(125), 500); await h.shot('1d-on-it');
     await h.stand(X(45), Y(240), 1500); await h.shot('1e-on-the-face'); await h.step(1100); await h.shot('1f-his-floor-goes-up');
+  },
+  async wind(h) {
+    await up(h, 'in1'); await h.stand(X(120), Y(480), 300); await h.shot('2a-the-face-looks-into-the-wind'); await h.stand(X(90), Y(480), 500); await h.step(900); await h.shot('2b-he-leans');
+    await h.step(1300); await h.shot('2c-he-waves'); await h.step(700); await h.shot('2d-later');
   },
   async three(h) {
     await up(h, 'out2'); await h.stand(X(368), Y(480), 300); await h.key('ArrowLeft', 250); await h.stand(X(480), Y(480), 2600); await h.shot('3a-he-pushes-from-outside');
