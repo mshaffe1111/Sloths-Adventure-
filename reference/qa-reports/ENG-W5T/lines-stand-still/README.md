@@ -1,4 +1,4 @@
-# Do Dot's lines stand still long enough to be read? Main as it is live (e5ffee51b), 12-23, 10:55 PM ET
+# Do Dot's lines stand still long enough to be read? Main as it is live (e5ffee51b), 12-23, 10:50 PM ET
 
 **Measure:** a bot's whole play on the built page, one play a level (kid, seed 3, Normal), every frame. A showing of a line counts as short when it never stands in one place (14 px) for 0.6 s and 0.25 s a
 word: 2 to 3.5 s for most lines. That measure is mine, about half the game's own reading time. The tried cure is `tried-cure.patch`, in no branch of the game.
