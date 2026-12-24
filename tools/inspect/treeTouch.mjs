@@ -20,20 +20,20 @@ for (const [name, W, H] of [['upright', 390, 844], ['sideways', 844, 390]].filte
   // (the hand looks after every step of the game, as it does in the count; what it wants is read from outside)
   await page.evaluate(async ([react, seed]) => { const m = await import('/tools/inspect/treeHand.ts'), e = window.__toy.engine(), P = e.pieces.find((q) => q.kind === 'nightTree'), hand = new m.TreeHand(P, react, false, seed, false), was = e.update.bind(e); hand.lag = 3; window.__want = { n: 0, press: 0 }; let last = -99, sky = false; e.update = (dt) => { was(dt); const q = hand.pad(e.player), w = window.__want; w.n++; w.l = !!q.left; w.r = !!q.right; w.j = !!(q.jump || q.press); if (q.press && (e.player.grounded ? w.n - last > 9 : !sky)) { w.press++; last = w.n; sky = !e.player.grounded; } if (e.player.grounded) sky = false; }; window.__P = P; window.__e = e; }, [Number(react), Number(process.env.SEED || 5)]);
   const cdp = await ctx.newCDPSession(page), on = new Map(), send = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts }), all = () => [...on].map(([id, [x, y]]) => ({ id, x, y }));
-  const sx = W * 0.22, sy = H * 0.8, fx = W * 0.78, fy = H * 0.85; let seen = 0, flicks = 0, lost = 0, since = 0; const t0 = Date.now(); let steer = 0, done = false, jumpsAt = null;
+  const sx = W * 0.22, sy = H * 0.8, fx = W * 0.78, fy = H * 0.85; let seen = 0, flicks = 0, lost = 0, since = 0; const t0 = Date.now(); const slow = []; let steer = 0, done = false, jumpsAt = null;
   while ((Date.now() - t0) / 1000 < Number(most)) {
     const w = await page.evaluate(() => ({ ...window.__want, his: window.__P.log.filter((e) => e.what === 'his').length, vy: window.__e.player.vy, g: window.__e.player.grounded })), dir = w.l ? -1 : w.r ? 1 : 0;
     if (w.his >= (what === 'w88' || what === 'first' ? 2 : 1)) { done = true; break; }
     if (dir !== steer) { if (dir) { if (!on.has(1)) { on.set(1, [sx, sy]); await send('touchStart', all()); } on.set(1, [sx + dir * 48, sy]); await send('touchMove', all()); } else if (on.has(1)) { const [x, y] = on.get(1); on.delete(1); await send('touchEnd', [{ id: 1, x, y }]); } steer = dir; }
-    if (jumpsAt && Date.now() - jumpsAt.t > 160) { if (!jumpsAt.ok) lost++; jumpsAt = null; } else if (jumpsAt && w.vy < -80) jumpsAt.ok = true;
-    if (w.press > seen) { seen = w.press; if (on.has(2)) { const [x, y] = on.get(2); on.delete(2); await send('touchEnd', [{ id: 2, x, y }]); } on.set(2, [fx, fy]); await send('touchStart', all()); for (const k of [1, 2, 3]) { on.set(2, [fx, fy - k * 22]); await send('touchMove', all()); } flicks++; jumpsAt = { t: Date.now(), ok: false }; since = Date.now(); }
+    if (jumpsAt && Date.now() - jumpsAt.t > 260) { if (!jumpsAt.ok) lost++; jumpsAt = null; } else if (jumpsAt && w.vy < -80) jumpsAt.ok = true;
+    if (w.press > seen) { seen = w.press; if (on.has(2)) { const [x, y] = on.get(2); on.delete(2); await send('touchEnd', [{ id: 2, x, y }]); } on.set(2, [fx, fy]); await send('touchStart', all()); const f0 = Date.now(); for (const k of [1, 2]) { on.set(2, [fx, fy - k * 33]); await send('touchMove', all()); } slow.push(Date.now() - f0); flicks++; jumpsAt = { t: Date.now(), ok: false }; since = Date.now(); }
     else if (on.has(2) && !w.j && Date.now() - since > 60) { const [x, y] = on.get(2); on.delete(2); await send('touchEnd', [{ id: 2, x, y }]); }
     await page.waitForTimeout(12);
   }
   const log = await page.evaluate(() => { const o = {}; for (const e of window.__P.log) o[e.what] = (o[e.what] || 0) + 1; return JSON.stringify(o); }), n = await page.evaluate(() => window.__want.n), sec = (Date.now() - t0) / 1000;
   await page.waitForTimeout(600); await page.screenshot({ path: `${out}/${name}-${what}-${react}-end.png` });
   if (!done || errors.length) bad++;
-  console.log(`${done ? '     ' : 'RED  '}${name} ${what}${easy ? ' easy' : ''} looks ${(react / 30).toFixed(1)} s late: ${done ? 'all in bed, he too' : 'NOT ENDED'} after ${(n / 30).toFixed(0)} s of play (${sec.toFixed(0)} s real); ${flicks} flicks, ${lost} without a jump; ${log} ${errors.slice(0, 2)}`);
+  console.log(`${done ? '     ' : 'RED  '}${name} ${what}${easy ? ' easy' : ''} looks ${(react / 30).toFixed(1)} s late: ${done ? 'all in bed, he too' : 'NOT ENDED'} after ${(n / 30).toFixed(0)} s of play (${sec.toFixed(0)} s real); ${flicks} flicks, ${lost} without a jump, a flick takes ${slow.sort((a, b) => a - b)[slow.length >> 1]} ms (a person's 60 to 90); ${log} ${errors.slice(0, 2)}`);
   await ctx.close();
 }
 await browser.close(); process.exit(bad ? 1 : 0);
