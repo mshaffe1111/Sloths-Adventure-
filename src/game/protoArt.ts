@@ -79,6 +79,7 @@ import { devicePx, frameCopy } from './frameCopy.ts';
 import { DRESS_FOOT, cachedBake, footCut, type DressFoot } from './columnDress.ts';
 import { inkContext, type InkBox } from './inkBox.ts';
 import { inkParts, stampParts, type InkPart } from './inkCells.ts';
+import { CLIMB_CLEAR } from './vineTop.ts';
 export { fitTrunks };
 type DecoLeaves = { x: number; y: number; w: number; flip?: boolean; kind?: 'bushWide' | 'fernClump' | 'bushTall' };
 let decoTrunks: ReadonlyArray<DecoTrunk> = [];
@@ -2183,9 +2184,9 @@ export interface ProtoSceneState {
 }
 
 /** three painted brown vines hanging from a wall's lip down its face to the floor, each its own length and side */
-function drawWallVines(ctx: CanvasRenderingContext2D, x: number, top: number, bottom: number) {
+function drawWallVines(ctx: CanvasRenderingContext2D, x: number, top: number, bottom: number, out = 0) {
   // (the Hugging Face set's brown runs, w7TempleArt.ts; the kit's liana until they load)
-  if (drawW7WallVines(ctx, x, top, bottom)) return;
+  if (drawW7WallVines(ctx, x, top, bottom, out)) return;
   const { img, f } = frameOf('liana');
   const h = bottom - top + 18;
   for (const [dx, w, k, flip] of [[8, 44, 1, false], [30, 38, 0.86, true], [52, 34, 0.7, false]] as const) {
@@ -3169,8 +3170,10 @@ export function drawProtoScene(
     // (World 7's brown vines up the old walls: the story's "the vines on the old walls hung brown". A climb whose top meets a wall's
     // top-left corner is drawn as three of the kit's painted brown vines hanging down the wall's face, not the pale climbing pillar,
     // which stood half over the air like a pasted pane, QA 2026-10-29)
-    if (kitWorld === 7 && banks.some((q) => Math.abs(q.x - v.x) < 4 && Math.abs(q.y - v.topY) < 4)) {
-      drawWallVines(ctx, v.x, v.topY, bottom);
+    // (and one that stands clear in front of that corner, CLIMB_CLEAR, as every climb must: handMade.test.ts)
+    const lip = kitWorld === 7 && banks.find((q) => (Math.abs(q.x - v.x) < 4 || Math.abs(q.x - CLIMB_CLEAR - v.x) < 4) && Math.abs(q.y - v.topY) < 4);
+    if (lip) {
+      drawWallVines(ctx, lip.x, v.topY, bottom, lip.x - v.x > 4 ? lip.x - v.x : 0);
       continue;
     }
     const tw = 84;

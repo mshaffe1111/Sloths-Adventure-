@@ -259,8 +259,10 @@ export function drawW7SwingLiana(ctx: CanvasRenderingContext2D, v: { x: number; 
   return true;
 }
 
-/** three of the spare brown runs hanging from a wall's lip down its face to the floor, each its own run */
-export function drawW7WallVines(ctx: CanvasRenderingContext2D, x: number, top: number, bottom: number): boolean {
+/** how far down from the lip the vine he holds is still swinging out to where it hangs (px) */
+const SWING = 72;
+/** three of the spare brown runs hanging from a wall's lip down its face to the floor, each its own run; `out`: the first of them, the one he climbs, hangs this far out in front (px) */
+export function drawW7WallVines(ctx: CanvasRenderingContext2D, x: number, top: number, bottom: number, out = 0): boolean {
   if (!w7TempleReady()) return false;
   const img = imgs[1]!;
   // (each a vine's stem VINE_STEM px across, spread over the wall's edge; each down to its foot, where it thins away over its last
@@ -271,15 +273,21 @@ export function drawW7WallVines(ctx: CanvasRenderingContext2D, x: number, top: n
     const w = f.w * k, fh = f.h * k;
     const y0 = top - 8;
     const end = y0 + (bottom - y0) * len;
+    // (a climb out in front of the wall, vineTop.ts CLIMB_CLEAR: the first, the one he holds, comes over the lip and swings out to it; straight down there its top stood sawn off in the air)
+    const swing = i === 0 ? out : 0, at = (y: number) => { const u = Math.min(1, Math.max(0, (y - y0) / SWING)); return -swing * u * u * (3 - 2 * u); };
     const run = (from: number, to: number) => {
+      const lean = (at(to) - at(from)) / (to - from);
       ctx.save();
+      if (swing) ctx.transform(1, 0, lean, 1, at(from) - lean * from, 0);
       ctx.beginPath();
       ctx.rect(x + dx - w, from, w * 2, to - from);
       ctx.clip();
       for (let y = y0; y < to; y += fh - 1) if (y + fh > from) ctx.drawImage(img, f.x, f.y, f.w, f.h, x + dx - f.ax! * k, y, w, fh);
       ctx.restore();
     };
-    run(y0, end - FADE);
+    const hangs = swing ? y0 + SWING : y0;
+    for (let j = 0; hangs > y0 && j < 6; j++) run(y0 + (j * SWING) / 6, y0 + ((j + 1) * SWING) / 6);
+    run(hangs, end - FADE);
     for (let j = 0; j < 4; j++) {
       ctx.save();
       ctx.globalAlpha = 0.8 - j * 0.2;
