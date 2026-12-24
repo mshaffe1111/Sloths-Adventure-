@@ -1,3 +1,5 @@
+> **Thu 12-24: `w7-words-last.md` is the last word; where the two differ, it wins.**
+
 # The words of World 7, 7-1 to 7-10, in the order a child meets them (SCOUT-W7, Wed 12-23)
 
 **ACCEPTED by the lead, 12-23, 4:34 PM,** with the two moved lines, the six goal cards (each only with its level) and both journal lines.
