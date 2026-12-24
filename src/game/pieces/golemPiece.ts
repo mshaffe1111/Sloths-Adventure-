@@ -2,6 +2,7 @@
  * pieces/golemPiece — THE GOLEM (golemFight.ts, DIRECT-65), on ENG-W7DIG's giant whose hand does what he did (copyHandPiece.ts), whose rules and drawing it leaves as they are: it only watches
  * what lands, and adds the rune, the wave and what costs a heart. A level that lays `fight` beside `copies` has this one hand and not two (pieces/index.ts). NAMED STAND-INS, code-drawn.
  */
+import { laughBeat } from '../../audio/stoneVoice.ts';
 import { sound } from '../audio.ts';
 import { drawHallSides, loadHallSides } from '../hallSides.ts';
 import { HUD_BAND, PORTRAIT_VIEW_W } from '../cameraFollow.ts';
@@ -206,8 +207,12 @@ export class GolemPiece extends CopyHandPiece {
   /** IN HIS SLEEP HIS HAND GOES UP TO THE ITCH, strains, and falls back: seen before anything is done (drawn only: what the hand knows of itself is that it lies) */
   private stepSleep(dt: number, host: PieceHost) {
     const D = RUNE.dozes;
+    const slept = this.dozes;
     this.dozes = this.asleep();
+    if (slept && !this.dozes) { this.told.push({ t: this.it.t, what: 'his eyes open' }); sound.stoneSays('wakes'); }
     if (!this.dozes) { this.reach = Math.max(0, this.reach - dt * 5); return; }
+    // (each breath out, as his mouth comes open: drawSleep)
+    { const n = (v: number) => Math.floor((v * 1.5) / (2 * Math.PI)); if (!this.slept || n(this.pulse) !== n(this.pulse - dt)) sound.playGiantSleeps(); }
     this.slept += dt;
     const s = this.slept - D.first, u = s < 0 ? -1 : s % D.every, was = this.reach;
     this.reach = u < 0 ? 0 : u < D.goes ? u / D.goes : u < D.goes + D.strains ? 1 : Math.max(0, 1 - (u - D.goes - D.strains) / D.falls);
@@ -305,8 +310,10 @@ export class GolemPiece extends CopyHandPiece {
     this.feels = null;
     this.glee = Math.min(1, this.glee + dt * 4);
     // (HE LAUGHS: the hall shakes with it, and what is loose comes down)
-    if (this.since < L.waits) { const k = Math.floor(this.since / 0.2); if (k !== Math.floor((this.since - dt) / 0.2)) { host.shake(0.45); sound.playCrumble(); this.puff(this.room.x0 + 40 + ((k * 151) % 360), F + 40, 5); } }
+    if (this.since < L.waits) { const k = Math.floor(this.since / 0.2); if (k !== Math.floor((this.since - dt) / 0.2)) { host.shake(0.45); if (k % 3 === 0) sound.playStoneMoves(0.35); this.puff(this.room.x0 + 40 + ((k * 151) % 360), F + 40, 5); } }
     if (this.since + dt >= L.waits && !p.grounded) return;
+    // (slow and deep, his own voice: a beat to every second bob of his face)
+    { const n = laughBeat(this.since, dt); if (n >= 0) sound.stoneSays('ha', n); }
     this.since += dt;
     if (!this.from) { const holes = H.whole.map((q, i) => (q ? -1 : i)).filter((i) => i >= 0); this.from = { x: p.x, hole: H.mid(holes.sort((a, b) => Math.abs(H.mid(a) - p.x) - Math.abs(H.mid(b) - p.x))[0] ?? 2) }; }
     const t = this.since, up = t - L.waits - L.over;
@@ -608,7 +615,7 @@ export class GolemPiece extends CopyHandPiece {
   }
   /** his mouth open and his eyes shut, over the ones he has */
   private drawLaugh(ctx: CanvasRenderingContext2D, host: PieceHost) {
-    const { k: big, lift } = this.sized(host), aside = this.aside(host), F = this.room.floor, ha = Math.abs(Math.sin(this.pulse * 15)), k = this.since < RUNE.lift.waits ? 1 : 0.35;
+    const { k: big, lift } = this.sized(host), aside = this.aside(host), F = this.room.floor, /** (from the laugh's own start, so that its sound can fall on it: his head is up at 0.1 s and every 0.21 s after) */ ha = Math.abs(Math.sin(this.since * 15)), k = this.since < RUNE.lift.waits ? 1 : 0.35;
     ctx.save();
     ctx.lineCap = 'round';
     ctx.translate(this.middle - aside, F - lift - 10 * ha * k); ctx.scale(big, big);
@@ -684,7 +691,8 @@ export class GolemPiece extends CopyHandPiece {
     if (S && this.fight.part === 'three' && S.mode === 'ear' && S.knocks.length && S.still > 0.15) { ctx.lineWidth = 5; ctx.strokeStyle = '#ffd98a55'; ctx.beginPath(); ctx.arc(hero.x, hero.y - 116, 12, 0, 7); ctx.stroke(); ctx.strokeStyle = '#ffd98a'; ctx.beginPath(); ctx.arc(hero.x, hero.y - 116, 12, -1.57, -1.57 + (6.283 * Math.min(S.still, SAID.breath)) / SAID.breath); ctx.stroke(); }
     if (this.fight.part === 'end' && this.since >= RUNE.end.says && this.since < RUNE.end.says + RUNE.end.for) {
       const v = host.view, words = GOLEM_ITCH.split(' '), half = v.w > 700 ? words.length : 5;
-      ctx.fillStyle = '#ffe9b8'; ctx.font = "700 27px 'Outfit', sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = 6; ctx.strokeStyle = '#23262dcc';
+      // (a little smaller on a short phone: its first word touched the badge of his lives)
+      ctx.fillStyle = '#ffe9b8'; ctx.font = `700 ${v.h > v.w && v.h < v.w * 1.9 ? 23 : 27}px 'Outfit', sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = 6; ctx.strokeStyle = '#23262dcc';
       [words.slice(0, half), words.slice(half)].forEach((w, i) => { const y = v.y + v.h * (v.w > v.h ? 0.225 : 0.16) + i * 34; ctx.strokeText(w.join(' '), this.middle, y); ctx.fillText(w.join(' '), this.middle, y); });
     }
     ctx.fillStyle = C.bits;

@@ -2,6 +2,7 @@
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { sound } from './audio.ts';
 import { COPY, CopyHand } from './copyHand.ts';
 import { GolemFight, POKEY_SAYS, RUNE, type FightEvent, type Landed } from './golemFight.ts';
 import { RING_ROW, GOLEM_RING_TOY, golemRingLayout } from './direct/golemRingHarness.ts';
@@ -309,10 +310,14 @@ test('in the engine: the third place lit, and within a breath the giant laughs a
   for (let i = 0; i < 5; i++) r.frame({});
   g.it.awake = 1;
   g.it.todo.push({ k: 'punch', x: H.mid(4), y: R.floor + U.deep, f: 1, t: g.it.t - 2, at: g.it.t + DT });
+  const ha: Array<[number, number]> = [], was = sound.stoneSays; sound.stoneSays = (say, beat = 0) => { if (say === 'ha') ha.push([beat, g.it.t]); };
   let done = -1, held = -1;
   for (let i = 0; i < 300 && g.fight.part !== 'three'; i++) { r.frame({}); if (done < 0 && g.fight.part === 'after') done = g.it.t; if (held < 0 && g.stops()) held = g.it.t; }
   assert.ok(done > 0 && held - done < SAID.breath, `lit at ${done}, by the hand at ${held}`);
   assert.ok(g.told.some((q) => q.what === 'he laughs'));
+  sound.stoneSays = was;
+  assert.deepEqual(ha.map(([n]) => n), [0, 1, 2, 3, 4, 5], 'and he is heard laughing, every beat once');
+  for (let i = 1; i < ha.length; i++) assert.ok(Math.abs(ha[i][1] - ha[i - 1][1] - (2 * Math.PI) / 15) < DT + 1e-6, 'on every second bob of his face');
   assert.deepEqual([g.fight.part, H.whole.every(Boolean)], ['three', true]);
   assert.ok(Math.abs(r.p.x - (R.x0 + 220)) < 4 && R.floor - r.p.y >= SAID.stone.h - 9, `at x ${r.p.x}, up ${R.floor - r.p.y}`);
 });
@@ -348,8 +353,12 @@ test('the first thing Pokey does wakes him, at once, wherever his hand is; it is
   for (const after of [20, 40, 70, 95]) {
     const r = chairToy(GOLEM_RING_TOY, golemRingLayout, 'normal'), g = (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'copyHand') as GolemPiece, S = g as unknown as { dozes: boolean; reach: number };
     for (let i = 0; i < after; i++) r.frame({});
+    const heard: string[] = [], says = sound.stoneSays; sound.stoneSays = (say) => { heard.push(say); };
     for (let i = 0; i < 45 && S.dozes; i++) r.frame({ jump: i < 10, press: i === 0 });
+    sound.stoneSays = says;
     assert.equal(S.dozes, false, `after ${after} frames`);
+    assert.equal(g.told.filter((q) => q.what === 'his eyes open').length, 1);
+    assert.deepEqual(heard, ['wakes'], 'one long breath as his eyes open');
     let n = 0; while (g.it.awake <= 0 && n++ < 90) r.frame({});
     assert.ok(g.it.awake > 0); assert.equal(S.reach, 0, `after ${after} frames: his hand is down again before it wakes`);
   }

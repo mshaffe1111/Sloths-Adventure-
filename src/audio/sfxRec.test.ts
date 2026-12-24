@@ -46,7 +46,7 @@ test('every effect the game asks for has recorded takes, and every take its leve
 const OWN = ['jump', 'doubleJump', 'megaPunch', 'flower', 'leaf', 'fruit', 'heart', 'superHeart', 'relic', 'critter', 'hurt', 'eagle', 'climb', 'checkpoint', 'oneUp', 'uiTap', 'uiConfirm', 'uiBack',
   'pauseIn', 'pauseOut', 'respawn', 'vine', 'rock', 'rockWarn', 'windChime', 'bounce', 'log', 'crumble', 'thorns', 'gate', 'bossSlam', 'bossTell', 'glide', 'power', 'star', 'landing', 'splash'];
 /** ... and these borrow another's, on purpose: who, and whose. Nobody but `knock` sounds like the log */
-const BORROWED: Readonly<Record<string, string>> = { punch: 'swish', kick: 'swish', whoosh: 'swish', shrine: 'pz_solved', bossAppear: 'bossSlam', land: 'landing', knock: 'log' };
+const BORROWED: Readonly<Record<string, string>> = { punch: 'swish', kick: 'swish', whoosh: 'swish', shrine: 'pz_solved', bossAppear: 'bossSlam', land: 'landing', knock: 'log', stoneMoves: 'crumble', stoneClick: 'pz_press' };
 
 test('every effect plays its OWN recording (from 11-15 to 12-24 the jump, the petal, his hurt and 23 more all played the log knock: its case stood in the middle of their list)', () => {
   const arg = (n: string) => (n === 'bossTell' ? 1 : undefined);
@@ -115,4 +115,13 @@ test('the recorded set stays small: under 3 MB in all, no take over 200 KB, and 
     total += fs.statSync(new URL(`../assets/sfxrec/${f}`, import.meta.url)).size;
   }
   assert.ok(total < 3_000_000, `${total}`);
+});
+
+test('a stone that moves: the greater it is the lower and the louder, and never two in half a second, whatever else crumbles', () => {
+  let was = recFor('stoneMoves', 0)!;
+  for (const k of [0.25, 0.5, 0.8, 1]) { const q = recFor('stoneMoves', k)!; assert.ok(q.speed! < was.speed! && q.db! > was.db!, `${k}`); was = q; }
+  assert.ok(was.db === 0 && recFor('stoneMoves', 5)!.speed === was.speed);
+  const g = new Gate();
+  assert.deepEqual([0, 0.2, 0.49, 0.51, 0.9].map((t) => g.allow('stoneMoves', t)), [true, false, false, true, false]);
+  assert.equal(g.allow('crumble', 0.9), true, 'its own rule, not the crumbling\'s');
 });

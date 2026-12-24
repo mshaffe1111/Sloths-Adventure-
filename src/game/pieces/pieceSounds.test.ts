@@ -49,8 +49,9 @@ const SAYS: ReadonlyArray<readonly [piece: string, word: Word, n: number, why: s
   ['fistVinePiece', 'VineGrab', 1, 'the vine drops out of the fist'],
   ['fistVinePiece', 'Knock', 1, 'the fist opens (was a landing rock)'],
   ['golemPiece', 'Rock', 1, 'the slab falls into its hole and lies: one for each great blow', 1],
+  ['browRoom', 'RelicFound', 1, 'the face is whole: one clear warm sound, the fight is won'],
   ['golemPiece', 'RelicFound', 1, 'the last petal is his'],
-  ['golemPiece', 'Knock', 6, 'it taps, it sweeps, his hand comes down in his sleep, a slab bursts, one that is shut, the rune comes off: each with its own crumble or shake (were a landing rock)'],
+  ['golemPiece', 'Knock', 6, 'his hand falls back in his sleep, it taps, it sweeps, a slab bursts, one that is shut, the rune comes off: each with its own crumble or shake (were a landing rock)'],
   ['greatDoorPiece', 'Knock', 1, 'the door is open (was a landing rock)'],
   ['hallPiece', 'Knock', 2, 'a stone holds, or is at its top; one misses (were a landing rock, grit)'],
   ['handsPiece', 'Checkpoint', 1, 'he is up, and saved'],
@@ -84,4 +85,23 @@ test('every piece that says one of the words that lost their recordings has been
 
 test('a rock that lands is heavy: no piece says it faster than twice a second', () => {
   for (const [p, w, , , every] of SAYS) if (w === 'Rock') assert.ok((every ?? 0) >= 0.5, `${p} says a landing rock: how often?`);
+});
+
+/** A GREAT STONE THAT MOVES IS STONE ON STONE (the lead, 12-24): `lift` is a rope and leaves, and 15 stones went by it. It stays for what is light: a little one tucked up in its leaves, a petal */
+const LIFTS: Readonly<Record<string, number>> = { nightTreePiece: 1, sentryPiece: 1 };
+/** ... and how big each stone is that moves (0..1), as written */
+const MOVES: Readonly<Record<string, readonly string[]>> = {
+  browRoom: ['0.5', '0.4'], helpSlabPiece: ['0.5'], ceilingPiece: ['0.55'], chairWallPiece: ['0.4'], climbStonesPiece: ['0.25'], golemPiece: ['0.35'], hallPiece: ['0.8', '0.8'], headPiece: ['0.5 + 0.4 * loud', '0.35'],
+  rollerPiece: ['0.7', '1'], sentryPiece: ['0.3', '0.3', '0.4'], twoBodiesPiece: ['0.5'], waysPiece: ['0.6', '0.5', '0.8'],
+};
+test('no stone that moves goes by a rope and leaves; each says how big it is', () => {
+  const lifts: Record<string, number> = {}, moves: Record<string, string[]> = {};
+  for (const f of fs.readdirSync(dir)) {
+    if (!f.endsWith('.ts') || f.endsWith('.test.ts')) continue;
+    const src = fs.readFileSync(new URL(f, dir), 'utf8'), n = src.split("playPuzzle('lift')").length - 1, m = [...src.matchAll(/playStoneMoves\(([^)]*)\)/g)].map((q) => q[1]);
+    if (n) lifts[f.slice(0, -3)] = n;
+    if (m.length) moves[f.slice(0, -3)] = m;
+  }
+  assert.deepEqual(lifts, LIFTS);
+  assert.deepEqual(moves, MOVES);
 });

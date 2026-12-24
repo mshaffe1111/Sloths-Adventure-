@@ -106,16 +106,16 @@ export class WaysPiece implements StagePiece {
     this.log.push({ t: host.t, what, id });
     if (what === 'knock') { sound.playStoneHears(); this.rung[i][r.stones.findIndex((q) => q.id === id)] = 0; }
     else if (what === 'tread') { sound.playStoneHears(); host.moment?.(`ways:${r.id}:tread:${id}`); }
-    else if (what === 'pushes' || what === 'lifts') sound.playPuzzle('lift');
+    else if (what === 'pushes' || what === 'lifts') sound.playStoneMoves(0.6);
     else if (what === 'out') { sound.playKnock(); host.moment?.(`ways:${r.id}:out:${id}`); }
     else if (what === 'shut') sound.playKnock();
     else if (what === 'hears') sound.playStoneHears();
-    else if (what === 'wakes') { sound.playPuzzle('lift'); host.moment?.(`ways:${r.id}:awake`); }
+    else if (what === 'wakes') { sound.playStoneMoves(0.5); host.moment?.(`ways:${r.id}:awake`); }
     else if (what === 'gone') sound.playCrumble();
     else if (what === 'there') { sound.playLand(0.35); host.moment?.(`ways:${r.id}:there:${id}`); }
     else if (what === 'you first') { sound.playStoneHears(); host.moment?.(`ways:${r.id}:first:${id}`); }
     else if (what === 'door') { sound.playKnock(); host.moment?.(`ways:${r.id}:door`); }
-    else if (what === 'both up') { sound.playPuzzle('lift'); host.moment?.(`ways:${r.id}:both-up`); }
+    else if (what === 'both up') { sound.playStoneMoves(0.8); host.moment?.(`ways:${r.id}:both-up`); }
   }
   /** the top's moment holds his thumbs */
   stops(): boolean { return this.runs.some((s, i) => !!atTop(this.rows[i], s)); }

@@ -57,10 +57,10 @@ export class SentryPiece implements StagePiece {
     for (const e of this.men.step(dt, p, host.platforms, this.piece)) {
       const m = this.men.men[e.who], id = m.row.id; say(e.what, e.who);
       if (e.what === 'heard') sound.playStoneHears();
-      else if (e.what === 'opens') { sound.playPuzzle('lift'); if (id) host.moment?.(`sentry:awake:${id}`); }
+      else if (e.what === 'opens') { sound.playStoneMoves(0.3); if (id) host.moment?.(`sentry:awake:${id}`); }
       else if (e.what === 'thanked') { if (m.row.keeps) keepThanks(); if (id) host.moment?.(`sentry:thanked:${id}`); }
       else if (e.what === 'shivers') sound.playCrumble();
-      else if (e.what === 'late') { sound.playPuzzle('lift'); if (id) host.moment?.(`sentry:late:${id}`); }
+      else if (e.what === 'late') { sound.playStoneMoves(0.3); if (id) host.moment?.(`sentry:late:${id}`); }
       else if (e.what === 'taps') sound.playStoneHears();
       else if (e.what === 'petal') { this.petals.push({ x: m.x, y: m.y - 80, vy: -150, t: 0, got: false }); sound.playPuzzle('lift'); }
       else if (e.what === 'sneezes') { sound.playWhoosh(); for (let i = 0; i < 9; i++) this.bits.push({ x: m.x + 12, y: m.y - 50 + (i % 4) * 4, vx: 90 + (i % 5) * 45, vy: -70 + (i % 3) * 50, t: 0.1, sand: true }); }
@@ -92,7 +92,7 @@ export class SentryPiece implements StagePiece {
       this.log.push({ t: host.t, what: e.what, who: e.at });
       if (e.what === 'cracks') sound.playCrumble();
       else if (e.what === 'breaks') { const c = h.tiles[e.at]; sound.playKnock(); host.shake(0.12); for (let i = 0; i < 10; i++) this.bits.push({ x: c.x0 + 8 + ((i * 41) % (c.x1 - c.x0 - 16)), y: c.floor + 6, vx: (i % 5 - 2) * 30, vy: -60 - (i % 3) * 40, t: 0 }); }
-      else if (e.what === 'one eye' || e.what === 'both') sound.playPuzzle('lift');
+      else if (e.what === 'one eye' || e.what === 'both') sound.playStoneMoves(0.4);
       else if (e.what === 'opens') { sound.playKnock(); host.shake(0.2); host.moment?.(`heavy:open:${this.halls.indexOf(h) + 1}`); }
     }
   }

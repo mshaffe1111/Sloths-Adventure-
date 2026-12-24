@@ -16,7 +16,7 @@ export class HelpSlabPiece implements StagePiece {
     const v = host.view;
     this.rows.forEach((r, i) => {
       const s = this.runs[i], sees = v.x < r.x0 + 40 && v.x + v.w > r.x0 + 40 && v.y < r.y && v.y + v.h > r.y;
-      if (stepHelp(r, s, dt, host.player, sees)) { sound.playPuzzle('lift'); sound.playKnock(); host.shake(0.12); host.moment?.(`help:${i + 1}`); }
+      if (stepHelp(r, s, dt, host.player, sees)) { sound.playStoneMoves(0.5); sound.playKnock(); host.shake(0.12); host.moment?.(`help:${i + 1}`); }
       const p = s.out > 0 ? host.platforms.find((q) => q.id === r.id) : undefined;
       if (p) { p.broken = false; p.width = helpLong(r, s); }
     });

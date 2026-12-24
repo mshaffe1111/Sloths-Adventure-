@@ -5,8 +5,9 @@ import { chairToy } from './direct/chairsToy.ts';
 import { WALL_WATER_TOY, WATER_ROW, wallWaterLayout } from './direct/wallWaterHarness.ts';
 import { layDirect } from './direct/lay.ts';
 import { buildThreadFixtureStage, threadFixtureLevel } from './threadFixtureStage.ts';
-import { WALL_WATER, across, broken, wallWaterFaults, type WallWaterRow } from './wallWater.ts';
+import { WALL_WATER, WATER_HEARD, across, broken, loudest, wallWaterFaults, type WallWaterRow } from './wallWater.ts';
 import type { Platform } from './types.ts';
+import { sound } from './audio.ts';
 
 const W: WallWaterRow = { x0: 400, x1: 500, top: 0, bottom: 1000, foot: 'pool' };
 const floor = (x: number, width: number, y: number, height = 30) => ({ id: 1, x, y, width, height, type: 'solid' }) as Platform;
@@ -42,4 +43,23 @@ test('it is look only: he runs and hops through it exactly as with no water ther
   };
   for (const s of ['normal', 'easy'] as const) assert.deepEqual(run(s, true), run(s, false));
   assert.equal(buildThreadFixtureStage(threadFixtureLevel(WALL_WATER_TOY), 'normal').wallWater!.length, 3);
+});
+
+test('how it sounds: the widest near him is the one he hears, less with every step away, on its own side, and nothing far off', () => {
+  const thin = { ...W, x0: 400, x1: 450 }, great = { ...W, x0: 900, x1: 1160 };
+  assert.deepEqual(loudest([thin], 425, 500), { wide: 50, near: 1, side: 0 });
+  assert.equal(loudest([thin, great], 700, 500)!.wide, 260);
+  let was = 2; for (const x of [1160, 1400, 1700, 2000]) { const q = loudest([great], x, 500)!; assert.ok(q.near < was && q.side < 0, `${x}`); was = q.near; }
+  assert.equal(loudest([thin, great], 1160 + WATER_HEARD.none, 500), null);
+  assert.equal(loudest([great], 1000, 1000 + WATER_HEARD.over), null, 'a storey and more under its foot');
+});
+test('on the engine: said several times a second while he is by it, so it dies away by itself when the steps stop', () => {
+  const said: number[] = [], was = sound.waterRuns; sound.waterRuns = (wide) => { said.push(wide); };
+  try {
+    const sim = chairToy(WALL_WATER_TOY, wallWaterLayout, 'normal');
+    sim.stand(WATER_ROW.a[0] - 80, WATER_ROW.floor); said.length = 0;
+    for (let k = 0; k < 60; k++) sim.frame({});
+    assert.ok(said.length >= 10 && said.length <= 16, `${said.length} in two seconds`);
+    assert.ok(said.every((w) => w > 0));
+  } finally { sound.waterRuns = was; }
 });

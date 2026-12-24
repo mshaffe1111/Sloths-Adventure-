@@ -10,6 +10,9 @@ import { LEVEL_ATTEMPTS } from './levelSeeds.ts';
 import { missionOf, SKILL_BY_ID } from './skills.ts';
 import { isGen2Stage } from './gen2/game.ts';
 import { builtOnGen2 } from './stageGenerator.ts';
+import { hallRests } from './hallView.ts';
+import type { SlideCourse } from './w7Slide.ts';
+import { PHYS } from './physics.ts';
 import type { GeneratedStage } from './stageGenerator.ts';
 import type { RealPlay } from './realPlay.ts';
 
@@ -77,6 +80,8 @@ const SAFE_STRETCH: ReadonlyArray<{ id: string; x0: number; x1: number }> = [{ i
  * DirectLayout.flagsMet: the engine takes them in that order, gen2/tower.ts flagFurther, and levelCheck reads it), in that order
  * starting from the SPAWN's x, each |dx|. Each under 2300 px, the last within 2000 of the exit. Every other stage exactly as before
  */
+/** the most a lost life may cost him round the slide (s) */
+const SLIDE_LOST = 35;
 function flagGaps(s: GeneratedStage, safe: ReadonlyArray<{ x0: number; x1: number }> = []): string[] {
   const cps = s.checkpoints ?? [];
   // (a flag's met order, where the stage lays one: read loosely, so this reads a stage built before or after the field landed)
@@ -92,7 +97,18 @@ function flagGaps(s: GeneratedStage, safe: ReadonlyArray<{ x0: number; x1: numbe
     return out;
   }
   let prev = 0;
-  for (const c of cps) { if (c.x - prev >= 2300 && !safe.some((q) => q.x0 === prev && q.x1 === c.x)) out.push(`flag gap ${c.x - prev}`); prev = c.x; }
+  // (Matt's slide, w7Slide.ts: seen from behind, a minute long, with flags of its own down the chute. Its stretch is no walk: what a lost life costs there is counted in seconds, from the
+  //  last flag to the first of its own, between them, and from the last of them to the flag he comes out at. "About 30 s of what he has done": the lead, 12-24)
+  const slide = (s as { proto?: { slide?: { breaks: { x0: number }; chamberFlag: { x: number }; normal: SlideCourse; easy: SlideCourse } } }).proto?.slide;
+  if (slide) {
+    const before = Math.max(0, ...cps.filter((c) => c.x < slide.breaks.x0).map((c) => c.x), s.spawnX);
+    for (const c of [slide.normal, slide.easy]) {
+      const at = [-(slide.breaks.x0 - before) / PHYS.maxRun, ...c.flags.map((z) => z / c.speed), c.length / c.speed];
+      at.slice(1).forEach((t, i) => { if (t - at[i] > SLIDE_LOST) out.push(`the slide: ${(t - at[i]).toFixed(1)} s from one flag to the next, up to ${t.toFixed(1)} s down it`); });
+    }
+    prev = slide.chamberFlag.x;
+  }
+  for (const c of cps) { if (slide && c.x <= slide.chamberFlag.x) continue; if (c.x - prev >= 2300 && !safe.some((q) => q.x0 === prev && q.x1 === c.x)) out.push(`flag gap ${c.x - prev}`); prev = c.x; }
   if (s.exitTotemX - prev >= 2000) out.push('last flag too far from goal');
   return out;
 }
@@ -106,6 +122,10 @@ test('flagGaps: a loop is walked in its met order from the spawn (a 2400 gap in 
   // (no order: by x from 0, exactly as before)
   assert.deepEqual(flagGaps(st([{ x: 2000 }, { x: 4000 }], 100, 5500)), []);
   assert.deepEqual(flagGaps(st([{ x: 2400 }], 100, 3000)), ['flag gap 2400']);
+  // (the slide: its own flags count, in seconds; planted: without them the way from the start to the end of the chute is red)
+  const course = (flags: number[]) => ({ speed: 8.5, length: 518, flags }), slid = (flags: number[]) => ({ ...st([{ x: 5278 }], 220, 6000), proto: { slide: { breaks: { x0: 3300 }, chamberFlag: { x: 5278 }, normal: course(flags), easy: course(flags) } } }) as unknown as GeneratedStage;
+  assert.deepEqual(flagGaps(slid([172, 225, 275, 307])), []);
+  assert.equal(flagGaps(slid([])).length, 2);
 });
 
 test('every level has a flag every ~1500px (never more than 2300 apart) and a lives-safe spawn', () => {
@@ -113,6 +133,14 @@ test('every level has a flag every ~1500px (never more than 2300 apart) and a li
     if (l.objectiveType === 'boss_lair' || l.objectiveType === 'ascent') continue;
     const s = generateStage(l);
     const cps = s.checkpoints ?? [];
+    // (a level of the Golem's halls lays no flag: a life lost in a hall brings him back to that hall, as it was when he came in: hallView.ts hallRests, proven in the real engine for every hall,
+    //  with the end of every fall there: hall.test.ts. So: one such place to each hall and one before the face, each on a floor. The lead's ruling, 12-24)
+    const rests = hallRests(s);
+    if (rests) {
+      assert.equal(rests.length, (s.golemHalls ?? []).length + 1, `${l.id}: a place to come back to for each hall, and one before the face`);
+      for (const q of rests) assert.ok(s.platforms.some((p) => !p.broken && q.x >= p.x && q.x <= p.x + p.width && Math.abs(p.y - q.y) <= 2), `${l.id}: he comes back at ${Math.round(q.x)}, ${Math.round(q.y)}, and no floor is there`);
+      continue;
+    }
     // (the old generator's spacing; a gen2 stage lays its flags by the clock, at its rests and every 35 s, as far apart as the
     // hand-built stages have them: gen2/game.test.ts)
     const known = KNOWN_FINDS.find((q) => q.id === l.id);

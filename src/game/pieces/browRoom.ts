@@ -100,9 +100,12 @@ export class BrowRoom {
   private heard(what: BrowEvent, host: PieceHost) {
     this.log.push({ t: host.t, what });
     if (what === 'tips') sound.playStoneHears();
-    else if (what === 'shoves') sound.playPuzzle('lift');
+    else if (what === 'shoves') sound.playStoneMoves(0.5);
     // (each a note lower)
     else if (what === 'place') { if (host.view.w > host.view.h && !this.run.done) this.run.rest = this.run.n === 1 ? SHOWN.first : SHOWN.long; this.look.fell[this.run.n - 1] = this.run.t; sound.playKnock(); sound.playRoadStep(-2 * this.run.n); }
+    // (the one that slid off is back up under his hands; and the face is whole: what it was all for)
+    else if (what === 'again') sound.playStoneMoves(0.4);
+    else if (what === 'whole') sound.playRelicFound();
     else if (what === 'step') sound.playStep();
     else if (what === 'slides') { this.look.wrong = 0; sound.playKnock(); }
   }
