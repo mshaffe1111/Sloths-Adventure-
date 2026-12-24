@@ -32,6 +32,8 @@ export const DUG = {
   deep: 3,
   /** a thumb that steers him toward the rock this near a wall's foot takes him round it, as down does (px) */
   foot: 30,
+  /** the thumb that took him down a wall and round its foot under the roof, held on this long there, lets him go (s): he wants down, and round the corner is not down (READ-1) */
+  down: 0.6,
   /** up held this long at a wall's top takes him up on it: a flick is over sooner, and is a jump (s) */
   flick: 0.2,
   /** he walked off and hangs there with the thumb still held the way he went: this long to see where he is, then he lets go and drops (s) */
@@ -229,6 +231,8 @@ export interface DugHold {
   /** how fast he slides down it now (px/s), and how long down has been held on it (s) */
   slide?: number;
   down?: number;
+  /** how long down has been held on under a roof by the thumb that brought him (s) */
+  under?: number;
   /** a jump pressed as he turned on to it, and the way it leaned: his as soon as he holds */
   leap?: -1 | 0 | 1;
   /** the thumb that walked him off is still down, away from the wall: for so long since he has hold (s); undefined once it has been anything else */
@@ -285,8 +289,8 @@ export function dugGrab(h: DugHall, x: number, y: number, from: { x: number; y: 
   // (a roof: his hands came up to it, and the thumb is up)
   if (pad.up && c < dugCols(h)) {
     const a = from.y - HAND_REACH, b = y - HAND_REACH, r = rowAt(h, y - 20), roof = topOf(h, r);
-    // (hopping over a lump of what fell he is not reaching for the roof, though his thumb is up: straight up, he is)
-    if (pad.x && h.lies?.some((q) => q.r === r && x > q.x0 - 90 && x < q.x1 + 90)) return null;
+    // (hopping on he is not reaching for the roof, though his thumb is up: straight up, he is. READ-1 stuck to every tunnel he hopped in)
+    if (pad.x) return null;
     if (rockAt(h, c, r - 1) && !rockAt(h, c, r) && Math.min(a, b) <= roof + CLAW.under && Math.max(a, b) >= roof - CLAW.over) return { on: 'roof', d: 1, hx: clampRoof(h, c, r, x), hy: roof, fresh: true };
   }
   return null;
@@ -327,7 +331,7 @@ export function dugStep(h: DugHall, s: DugHold, pad: DugPad, dt: number): DugPla
   if (pad.x !== -s.d || pad.y || pad.jump) s.kept = undefined;
   const was = s.turn ? null : feet(s), at = (off: DugPlace['off'] = null): DugPlace => { const p = feet(s); return { ...p, vx: was ? (p.x - was.x) / dt : 0, vy: was ? (p.y - was.y) / dt : 0, off }; };
   if (s.turn) {
-    s.slide = s.down = undefined;
+    s.slide = s.down = s.under = undefined;
     const q = s.turn;
     q.u = Math.min(1, q.u + dt / DUG.turn);
     const k = q.u * q.u * (3 - 2 * q.u), b = Math.sin(q.u * Math.PI);
@@ -339,8 +343,10 @@ export function dugStep(h: DugHall, s: DugHold, pad: DugPad, dt: number): DugPla
   }
   if (s.on === 'roof') {
     const r = rowAt(h, s.hy + 1);
-    if (pad.y === 1 && s.fresh) return at('drop');
-    if (pad.jump && pad.lean !== 0) return at('leap');
+    s.under = pad.y === 1 ? (s.under ?? 0) + dt : undefined;
+    if (s.under !== undefined && (s.fresh || s.under >= DUG.down)) return at('drop');
+    // (a jump off a roof is only letting go of it: up there is nothing to leap to, and READ-1 pressed it and nothing came)
+    if (pad.jump) return at('drop');
     if (!pad.x) return at();
     const c = colAt(h, s.hx - pad.x * 0.01), X = face(h, c, pad.x), nx = s.hx + pad.x * CLAW.speed * dt;
     // (out by the way out: the roof over that is the level's own, how long nobody here knows. The hall's ends with the hall, and there he lets go: DIRECT-58, ENG-W7DIG)
