@@ -133,6 +133,8 @@ export const TUNING = {
    */
   takePx: 16,
   takeFromPx: 30,
+  /** a thumb that holds a duck walks him out of it with no less than this (px): a held one drifts, 41 px in 6 s in the recordings (Matt's #16130), and he is under something */
+  takeDuckPx: 60,
   takeSlant: 1.2,
   restPx: 4,
   restMs: 160,
@@ -261,7 +263,7 @@ export const SENSITIVITY = { min: 0.75, max: 1.35 };
 const DISTANCES = [
   'moveDead', 'reanchor', 'jumpDy', 'duckDy', 'flickPx', 'dragPx', 'tapPx', 'holdPx', 'jabCancelPx', 'nudgeTapPx', 'edgeMovePx', 'slideUpPx',
   'airUpPx', 'airJumpDy', 'pumpDown', 'pumpUp', 'vineClimbedPx', 'vineFlickRise', 'earlyDragPx', 'liftFlickPx', 'tapRisePx', 'groundJumpPx',
-  'trunkSidePx', 'takePx', 'takeFromPx', 'restPx',
+  'trunkSidePx', 'takePx', 'takeFromPx', 'takeDuckPx', 'restPx',
 ] as const;
 const AT_ONE = Object.fromEntries(DISTANCES.map((k) => [k, TUNING[k]])) as Record<(typeof DISTANCES)[number], number>;
 let sensitivityNow = 1;
@@ -922,7 +924,7 @@ export class TouchGestures {
   private takesOver(f: Finger, t: number): boolean {
     if (f.edgeWait) return false;
     const m = this.mover(), far = Math.abs(f.x - f.px);
-    if (far < (m && this.heldDir === 'none' ? TUNING.takePx : TUNING.takeFromPx) || far < Math.abs(f.y - f.py) * TUNING.takeSlant || f.arc) {
+    if (far < (f.ducked ? TUNING.takeDuckPx : m && this.heldDir === 'none' ? TUNING.takePx : TUNING.takeFromPx) || far < Math.abs(f.y - f.py) * TUNING.takeSlant || f.arc) {
       if (this.restedNow(f)) { f.px = f.x; f.py = f.y; f.arc = false; }
       return false;
     }
@@ -1383,9 +1385,9 @@ export class TouchGestures {
     // the punching thumb's flick up, on the ground, whatever jump help says (it is for the second jump, jumpHelp.ts): as quick as the steering thumb's own (steer: a rise of
     // groundJumpPx at riseSpeed). With help off, as it is unless chosen, one slower than flickSpeed that stayed on the glass did nothing at all: 90 px up in 170 ms (ENG-W5JOIN's lost flick)
     // (and one that rested there undecided before the steering thumb landed is the punching one too)
-    if (!lifting && (f.role === 'action' ? !this.assistOn() : !!this.mover()) && !this.env?.air() && !this.vine() && !this.rope()) {
+    if (!lifting && (f.role === 'action' || !!this.mover()) && !this.env?.air() && !this.vine() && !this.rope()) {
       const q = this.riseFrom(f);
-      if (q.rise >= TUNING.groundJumpPx && q.speed >= TUNING.riseSpeed && q.rise >= Math.abs(q.across) * 0.85) {
+      if (q.rise >= TUNING.groundJumpPx && q.speed >= TUNING.riseSpeed && q.rise >= Math.abs(q.across) * TUNING.riseSlant) {
         this.fireJump(f, false, this.leanOf(q.across, q.rise));
         return true;
       }

@@ -184,3 +184,16 @@ test('one thumb alone on the other half: it flicks a jump, or slides down to duc
     }
   });
 });
+test('a duck held by the other half\'s thumb is held through its drift, slow or quick, one way or to and fro; 70 px on purpose walks him out of it', () => {
+  everywhere((t, say) => {
+    const x = t.w / 2 + 60 + (t.w > 400 ? 60 : 0); for (const [d, ms] of [[30, 300], [30, 1200], [45, 600], [45, 6000], [-45, 900], [55, 400]]) {
+      t.down(1, x, 480); t.drag(1, x, 480, x, 560, 90); t.wait(300); const on = t.count('duck:true') - t.count('duck:false'); assert.equal(on, 1, `${say}: ${t.said()}`);
+      t.drag(1, x, 560, x + d, 560, ms); t.wait(300); t.drag(1, x + d, 560, x, 566, ms); assert.equal(t.dir(), 'none', `${say}, ${d} px in ${ms}: ${t.said()}`); assert.equal(t.count('duck:true') - t.count('duck:false'), 1);
+      t.up(1, x, 566); assert.equal(t.count('duck:true'), t.count('duck:false')); t.wait(300);
+    }
+    t.down(1, x, 480); t.drag(1, x, 480, x, 560, 90); t.wait(400); t.drag(1, x, 560, x + 70, 560, 350); assert.equal(t.dir(), 'right', `${say}: ${t.said()}`); assert.equal(t.count('duck:true'), t.count('duck:false'));
+  });
+});
+test('beside a finger of the steering hand a quick flick 56 degrees over that stays on the glass jumps (Matt\'s #45620: 180 px across and 121 up in 0.29 s)', () => {
+  everywhere((t, say) => { t.down(2, 14, 500); t.wait(120); const x = t.w / 2 + 5, j = t.count('jump'); t.down(1, x, 560); t.drag(1, x, 560, x + 50, 520, 92); t.drag(1, x + 50, 520, x + 135, 462, 100); t.drag(1, x + 135, 462, x + 170, 439, 100); t.wait(300); assert.equal(t.count('jump'), j + 1, `${say}: ${t.said()}`); });
+});
