@@ -61,3 +61,4 @@ The sums held: the bump at 6.9 s, the word 3.6 s after it. Changed, rightly: pas
 Not in it yet, the level's (DIRECT-62): the red light, the music going out, the three petals.
 
 **The curtain is built (b2be8383), looked at 7:25 PM, upright only.** It works. Asked for: the body and upper arms come only as the curtain goes (their lower 110 px stood under it); the curtain's sides in single strands, 80 px, not cut straight; the slab with NOT clear of head and shoulder (H+190, 430 over the floor). Not looked at: sideways, sound.
+**Looked at again, 8:28 PM (1297e7627, both films): all three are in and right; upright finished.** Asked for, sideways only: with the bump the view comes in to about 300 px over the floor (1.0 s), stays while the hand lies down, and is back at 482 as NOT lights; if he walks out of it, back at once. Not checked: sound, a thumb.
