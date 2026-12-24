@@ -513,7 +513,7 @@ export class DugHallPiece implements StagePiece {
     for (const q of his) {
       if (this.went.has(q.x)) continue;
       const x = R.x + q.x * a, y = R.y + q.y * b, s = (q.x * 7 + q.y * 5) % 4;
-      ctx.globalAlpha = top; if (drawGoing(ctx, q.x, q.y, x, y, a, b, crack, s % 2 > 0)) continue; // [ENG-W6MUD]
+      ctx.globalAlpha = top; if (drawGoing(ctx, q.x, q.y, x, y, a, b, crack)) continue; // [ENG-W6MUD]
       ctx.globalAlpha = top * crack * 0.5; ctx.fillStyle = GRAY.rock; ctx.fillRect(x, y, a + 0.5, b + 0.5);
       // (the cracks run ahead of the gray: it is a floor that is about to go, not his dig taken back)
       ctx.globalAlpha = top; ctx.strokeStyle = GRAY.line; ctx.lineWidth = Math.max(1.2, a * 0.05); ctx.lineJoin = ctx.lineCap = 'round';
@@ -531,7 +531,7 @@ export class DugHallPiece implements StagePiece {
       ctx.globalAlpha = top * Math.min(1, (1 - u) * 2.5);
       const x = R.x + q.x * a, y = R.y + q.y * b + b * 6 * u * u;
       if (look.piece) look.piece(ctx, q, x + 1, y + 1, a - 2, b - 2); else { ctx.fillStyle = GRAY.rock; ctx.fillRect(x + 1, y + 1, a - 2, b - 2); }
-      if (drawGoing(ctx, q.x, q.y, x, y, a, b, 0.6, (q.x * 7 + q.y * 5) % 2 > 0) && P.HALL.load()) { P.over(ctx, 'broken', x, y, a, b); continue; } // [ENG-W6MUD]
+      if (drawGoing(ctx, q.x, q.y, x, y, a, b, 0.9) && P.HALL.load()) { P.over(ctx, 'broken', x, y, a, b); continue; } // [ENG-W6MUD]
       ctx.strokeStyle = GRAY.line; ctx.lineWidth = Math.max(1.2, a * 0.05); ctx.strokeRect(x + 2, y + 2, a - 4, b - 4);
     }
     // (there is one of him: gone from where he was before he is by his shaft)
