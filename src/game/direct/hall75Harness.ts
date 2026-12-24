@@ -19,7 +19,9 @@ import type { SentryRow } from '../sentryMan.ts';
 export const HALL75_TOY = '7-55';
 /** the lines, word for word as ruled (w7-words.md on t-w7-scout) */
 export const LINES_75 = {
+  /** (accepted by the lead, 12-23) */ knock: 'Punch is a knock. Try it on him.',
   loud: "I'm the loudest thing in these ruins. That has never happened before.", moss: "Good afternoon. Don't get up.",
+  late: 'I was only resting my eyes.',
   temple: 'Every statue faces the temple, waiting for someone to finish a sentence.', dust: 'No dust on his feet. This one walks.',
 } as const;
 const F = 1000, SAND = 90, style = 'moss_stone' as const;
@@ -77,7 +79,7 @@ function lay75(s: Setting) {
   // (his line first, over the empty hall; then the letters: held sideways the card lies on the floor, right where he spells. Between two stones, where there is room, a fallen block)
   say(160, LINES_75.loud); go(700); block(); go(560); block(); go(100); flag(); go(140);
   for (const [l, on] of [['F', 300], ['L', 215], ['O', 300], ['O', 215], ['R', 150]] as const) { b.slabs!.push({ x, floor: F, letter: l }); go(on); if (on === 215) { block(); go(215); } }
-  beat('2 the first sleeper'); go(30); flag(); go(200); man(3); go(100);
+  beat('2 the first sleeper'); say(x - 160, LINES_75.knock, { story: undefined, teach: true, passX: x + 900, unless: 'sentry:gift:s0' }); go(30); flag(); go(200); man(3); go(100);
   beat('3 the first cracks'); go(160); tile(); go(60); block(); x += 60; tile(); go(120); tile(); go(60); block(); x += 60; tile(); go(130); pit([1]); go(130); flag(); go(100);
   beat('4 they all look there'); say(x - 70, LINES_75.temple, { story: 'Petal' });
   go(200); man(3); go(350); block(); go(400); man(2); go(200); block(); go(220); man(3); go(280); flag(); go(180); pit([1, 2, 3, 2, 1]); go(150);
