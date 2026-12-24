@@ -26,9 +26,9 @@ test('room 1: he comes up behind the little one the way he walks, so the push th
   assert.ok(!q.keeps!.includes('L600,0'), 'off the right edge it can never be done any more: it laughs');
 });
 
-test('room 4, the little one runs: over either edge of either ledge he is on his way home, on Normal and on Easy, one lean a floor; nothing up there is wrong', () => {
+test('room 4, the little one runs: over either edge of either ledge he is on his way home, on Normal and on Easy, one lean a floor; and leaned the wrong way on the ground the wall turns him round: nothing in the room can be wrong', () => {
   const q = HEAVY_ROOMS.find((r) => r.n === '4')!; assert.ok(q.runs);
-  const go = (at: Lain[], n: number): void => { if (n > 4) assert.fail('no way home'); for (const d of at[0].up > 0 ? [-1, 1] as const : [-1] as const) { const k = pushed(q as BrinkRoom, at, 0, d)!; assert.ok(k && !k.undone, `from ${at[0].mid},${at[0].up} to the ${d < 0 ? 'left' : 'right'}: it laughs`); if (!k.won) go(k.stones, n + 1); } };
+  const go = (at: Lain[], n: number): void => { if (n > 4) assert.fail('no way home'); for (const d of [-1, 1] as const) { const k = pushed(q as BrinkRoom, at, 0, d)!; assert.ok(k && !k.undone, `from ${at[0].mid},${at[0].up} to the ${d < 0 ? 'left' : 'right'}: it laughs`); if (!k.won) go(k.stones, n + 1); } };
   go(q.stones.map((s) => ({ mid: s.mid, up: s.up, size: s.size })), 0);
 });
 

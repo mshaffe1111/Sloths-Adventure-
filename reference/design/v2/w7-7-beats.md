@@ -63,7 +63,7 @@ The bar holds for this level only: a puzzle is judged by thinking. And: 3:46 is 
 ## RULED since (the lead, Wed 12-23, evening): what stands
 - **Room 5, the whole road, is out:** room 2 at the end of room 4, and nothing after it needs it. Its numbers stay in rooms77.ts.
 - **Room 4 is the little one's reward,** "the one room where he runs the whole way down by himself": SCOUT-W7's numbers, ENG-W6HERD's `runs`. One lean a floor, then he goes by himself. Over either edge of either ledge he is on his way home
-  (played in the engine, both settings). The view holds the two of them, and in the hollow he looks up at Pokey for 0.8 s before the long breath. One laugh is left in it: leaned to the RIGHT on the ground he runs to the wall, with no room behind him there.
+  (played in the engine, both settings). The view holds the two of them, and in the hollow he looks up at Pokey for 0.8 s before the long breath. Leaned to the RIGHT on the ground he bumps the wall, turns round and runs home the way he came (ENG-W6HERD). Nobody laughs in this room.
 - **The laugh is whole the first time in a room, short after that** (ENG-W6HERD).
 - **7-7 is outside, no masonry.** What goes down at a room's end is always a standing stone of the sleepers' family, eyes shut: it sinks on the long breath because it breathes out too. Tree trunks stand behind and beside it, never as the wall
   (SCOUT-W7).
