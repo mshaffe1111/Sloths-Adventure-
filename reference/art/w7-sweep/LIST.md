@@ -1,4 +1,4 @@
-# World 7 with a painter's eye: 7-2, 7-6, 7-7, 7-8, 7-9 (ART-W6, Thu 12-24, 2:58 PM)
+# World 7 with a painter's eye: 7-2, 7-6, 7-7, 7-8, 7-9 (ART-W6, Thu 12-24, 2:52 PM)
 
 Looked at on ENG-W6A's 98bc05d94, both ways up, phone size, 62 stills at places through each level, Pokey set there by script. Not played. SCOUT-W6 has the other five.
 
