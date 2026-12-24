@@ -50,12 +50,26 @@ for n in (1, 2, 3):
             w = 12 + 46 * n; m = o.mask(box(.6, -1.6, w - .6, 10, 3), .2); carve(o, m, dome(o, m, 3, 4, .6), (232, 206, 140) if on else (190, 181, 157), 851 + n, planes=.2, line=1.3, grain=.8, edge=1.8, soft=.6, **WARM)
             for d in ([29] if n == 1 else [34 + 46 * i for i in range(n)]):
                 for x in (d - 8, d + 9): e = o.mask(ov(x, 3.4, 7, 2.9), .1); paint(o, np.clip(nd.shift(e, (.9 * S, .3 * S), order=1) - e, 0, 1), (250, 244, 222), .7); paint(o, e, (74, 58, 36) if on else (50, 44, 39), .95)
-@part('pit', -2, -2, 114, 104)
+@part('pit', -22, -8, 154, 130)
 def _(o):
-    m = o.mask('M0 1 L110 1 L110 99 L0 99 Z'); deep(o, m, 861, False, 60, -60); o.over(np.array((62, 55, 49.)) * (.6 + .4 * skin(o, 863)) * (.6 + .4 * smooth(0, 90, o.gy))[..., None], m)
-    s = o.mask('M0 2 Q30 34 66 85 C76 87 92 85 110 84 L110 99 L0 99 Z', .5); g = np.clip(np.gradient(cv2.GaussianBlur(s, (0, 0), 3 * S), axis=0) * 26, 0, 1); c = np.array((205, 184, 136.)) * (.86 + .14 * skin(o, 865)) * (1 + .012 * o.noise(5, 867))[..., None]; o.over(lerp(c, np.array((240, 224, 180.)), g[..., None] * .7), s * m)
-    for i in range(6): y = 60 + i * 7; paint(o, o.groove(f'M{y * .5 + 4 - 20:.0f} {y + 4} Q{y * .6 + 14:.0f} {y + 9} {y * .7 + 30:.0f} {y + 7}', 1.1, .3) * s, (160, 138, 96), .5)
-    paint(o, m * smooth(16, 0, o.gy), (16, 13, 13), .55)
+    """a pocket dug into this same wall: old stones set round it, dark inside, and a worn slide in it that comes down from the left, sand gathered at its foot (at first it was a flat cream square: the lead, 12-24)"""
+    EARTH = (122, 110, 82); hole = o.mask('M1 -2 L109 -2 L110 70 C110 88 104 97 92 98 L18 99 C6 98 0 90 0 74 Z', .8); ring = o.mask('M-13 0 L123 0 L124 76 C124 100 114 112 96 112 L14 113 C-6 112 -14 100 -14 78 Z', 1.2)
+    paint(o, np.clip(cv2.GaussianBlur(ring, (0, 0), 5 * S) * 1.1 - .1, 0, 1) * smooth(-4, 4, o.gy), (46, 38, 28), .5)
+    # the stones round it, no two alike: the left side, the foot, the right side
+    r = np.random.default_rng(861); q = ring * (1 - hole) * smooth(-1, 1, o.gy); joints = [o.groove(f'M-16 {y} L2 {y + r.uniform(-3, 3):.1f}', 2., .3, False) for y in (24, 51, 77)] + [o.groove(f'M108 {y} L126 {y + r.uniform(-3, 3):.1f}', 2., .3, False) for y in (30, 60, 84)] + [o.groove(f'M{x} 96 L{x + r.uniform(-3, 3):.1f} 115', 2., .3, False) for x in (12, 44, 71, 98)]
+    carve(o, q, dome(o, q, 6, 7, 1.), EARTH, 863, cuts=[(g, 4.) for g in joints], planes=.8, line=1.2, grain=1.4, edge=3., soft=.9, **WARM)
+    # inside: the wall's own stones far in, at a fifth of their light
+    c = np.array((58, 50, 40.)) * (.6 + .4 * skin(o, 865)); m = np.zeros_like(o.a)
+    for k, y in enumerate((4, 27, 50, 73)):
+        m = np.maximum(m, smooth(1.6, .5, np.abs(o.gy - y + o.noise(14, 867 + k) * .6)))
+        for x in np.arange(-10 + (k % 2) * 17, 120, 34): m = np.maximum(m, smooth(1.5, .5, np.abs(o.gx - x - r.uniform(-5, 5))) * (o.gy > y) * (o.gy < y + 23))
+    o.over(c * (1 - .55 * m)[..., None] * (.42 + .5 * smooth(110, 20, o.gx))[..., None], hole); paint(o, hole * np.clip(cv2.GaussianBlur(1 - hole, (0, 0), 6 * S) * 1.5, 0, 1), (16, 12, 11), .7); paint(o, hole * smooth(34, 2, o.gy), (14, 11, 10), .6)
+    # the slide: one great worn stone, its back hollowed by many small feet
+    d = 'M-2 7 C10 10 20 26 34 46 C46 64 56 80 72 86 C86 89 100 88 112 88 L112 104 L-2 104 Z'; w = o.mask(d, .7) * hole; carve(o, w, dome(o, w, 5, 9, 1.4), (146, 130, 98), 871, planes=.7, line=1.5, grain=1.35, edge=3.4, soft=.95, cuts=[(o.groove(f'M{x} {y} Q{x - 5} {y + 7} {x - 13} {y + 10}', 2., .3), 2.8) for x, y in ((15, 22), (24, 33), (34, 46), (43, 57), (53, 68))], **WARM)  # (worn treads, no crack: a crack gives)
+    lip = np.clip(w - nd.shift(w, (4.2 * S, -1.6 * S), order=1), 0, 1); o.over(np.array((214, 196, 154.)) * (.74 + .26 * skin(o, 873)), cv2.GaussianBlur(lip, (0, 0), .5 * S) * w * smooth(112, 40, o.gx) * .85); paint(o, w * smooth(30, 104, o.gy) * smooth(-10, 90, o.gx + o.gy * .4), (30, 23, 18), .42)
+    s = o.mask('M40 97 C52 90 58 86 70 86 C82 85 98 88 112 92 L112 101 L38 101 Z', .9) * hole; g = np.clip(s - nd.shift(s, (2.2 * S, 0), order=1), 0, 1); wave = np.sin((o.gx * .34 + o.gy * 1.5) + o.noise(12, 883) * 1.1); r2 = np.random.default_rng(885); grain = cv2.GaussianBlur(r2.standard_normal(o.a.shape).astype(np.float32), (0, 0), .28 * S)
+    o.over((lerp(np.array((128, 106, 70.)), np.array((190, 166, 116.)), np.clip(cv2.GaussianBlur(g, (0, 0), .7 * S) + .16 * wave + .3, 0, 1)[..., None]) + grain[..., None] * 34) * (.84 + .16 * skin(o, 875)), np.clip(cv2.GaussianBlur(s, (0, 0), .5 * S) * 1.1, 0, 1) * hole)
+    hang(o, [(-14, 6), (-4, 4), (6, 5)], 877, .5, .9, 2.); hang(o, [(100, 3), (112, 3), (122, 6)], 879, .5, 1.1, 2.); hang(o, [(16, 98), (30, 99), (42, 98)], 881, .4, .7, 1.4)
 def heavy(name, seed, lines, chips):
     for state, wide in (('', 1.), ('Open', 1.9)):
         @part(name + state, -4, -4, 118, 40)
