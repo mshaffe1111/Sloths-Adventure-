@@ -8,8 +8,8 @@
  * Fetch the sheet with the Sheets connector and decode it with tools/qa/touchReplayDecode.py; the decoded file stays out of git.
  *
  * Only the recogniser is replayed: what the game told it (in the air, on a vine, a swing, a rope) comes from Pokey's recorded state at
- * that moment ('p' lines), so a gesture is judged in the situation the tester was really in. Jump help and the refined rules are on (the
- * defaults); nothing is near enough to kick (the recordings do not say, and most flicks have nothing near).
+ * that moment ('p' lines), so a gesture is judged in the situation the tester was really in. The refined rules are on, jump
+ * help is off (the defaults; HELP=on); nothing is near enough to kick (the recordings do not say, and most flicks have nothing near).
  *
  * What it counts (each finger, from down to up, is one touch; its best flick is its quickest rise from a low point within 150 ms):
  *   - ground flicks: Pokey on the ground, a touch whose flick rose 18 px or more at 0.4 px/ms or faster, at least 1.2x as far up as
@@ -28,6 +28,7 @@
  *     that the same finger then made did not jump.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
+import { DEFAULT_JUMP_HELP } from '../../src/game/jumpHelp.ts';
 import { TouchGestures, TUNING, type GestureSink, applyTouchSensitivity } from '../../src/game/touchGestures.ts';
 
 type Line = (string | number)[];
@@ -146,11 +147,13 @@ for (const parts of sessions.values()) {
   let vineHold = '';
   let clockT = 0;
   const onVineNow = () => state === 'c' || state === 's' || vineHold !== '';
+  /** jump help as the game has it by default (jumpHelp.ts: off since 2026-10-31); HELP=on replays with it on, as the numbers in the older reports were made */
+  const assist = process.env.HELP ? process.env.HELP !== 'off' : DEFAULT_JUMP_HELP !== 'off';
   /** HAND=right replays with Steer with: Right (CT-28) */
   const hand = process.env.HAND === 'right' ? 'right' : 'left';
   const g = new TouchGestures(sink, () => dev.w, {
     steerHand: () => hand,
-    assist: () => true,
+    assist: () => assist,
     air: () => state === 'a' && jumpsSinceGround < 2,
     megaReady: () => true,
     refined: () => true,
@@ -161,6 +164,11 @@ for (const parts of sessions.values()) {
     inCover: () => false,
   });
   let nextTick = 0;
+  // (a finger whose lift was never reported: the game lets it go as the next one lands, TouchController.tsx keepOnly, CT-16. Each finger's last word:)
+  const lastOf = new Map<number, Line>(), ghosts = new Set<Line>();
+  for (const { l } of lines) if (l[0] === 'd' || l[0] === 'm' || l[0] === 'u' || l[0] === 'c') { const id = l[2] as number, was = lastOf.get(id); if (l[0] === 'd' && was && was[0] !== 'u' && was[0] !== 'c') ghosts.add(was); lastOf.set(id, l); }
+  for (const l of lastOf.values()) if (l[0] !== 'u' && l[0] !== 'c') ghosts.add(l);
+  const gone = new Set<number>();
   for (const { l, dev: d } of lines) {
     const t = l[1] as number;
     clockT = t;
@@ -181,7 +189,11 @@ for (const parts of sessions.values()) {
     }
     if (l[0] !== 'd' && l[0] !== 'm' && l[0] !== 'u' && l[0] !== 'c') continue;
     const id = l[2] as number;
+    if (ghosts.has(l)) gone.add(id); else gone.delete(id);
     if (l[0] === 'd') {
+      for (const q of gone) if (q !== id || !ghosts.has(l)) { g.cancelFinger(q, t); const tq = live.get(q); if (tq) tq.cancelled = true; live.delete(q); }
+      gone.clear();
+      if (ghosts.has(l)) gone.add(id);
       dev = devOf(d);
       // (the device line is noted once a part: a phone turned during it shows touches past its width, and it is sideways now)
       if ((l[3] as number) > dev.w) dev = { w: dev.h, h: dev.w, held: dev.held === 'portrait' ? 'landscape' : 'portrait' };
