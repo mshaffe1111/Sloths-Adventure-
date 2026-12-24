@@ -25,7 +25,7 @@ import { crackToyLayout, EIGHT, NINE } from './crackHarness.ts';
 
 /** px. The ground's y; the top road's (beat 8's seventh ledge, K, the hard room's floor); where J, 8, K and the hard room begin */
 const G = EIGHT.floor, TOP = G - 7 * EIGHT.step, /** 4b comes in here, and moves 5 to 7 on */ CUT = 2760, IN = 900, WX = SEVEN.width + IN, JX = WX + 860, EX = JX + 1900, FX = EX + 1400, KX = FX + 2200, RX = KX + 900, /** Q's face, and all that hangs on it */ QX = KX - 260;
-export const Y71 = { ground: G, top: TOP, height: G + 420, cut: CUT, in: IN, wall: WX, j: JX, eight: EX, loose: FX, k: KX, room: RX, width: RX + NINE.under.wall + 200, keep: QX, /** the quiet end's floor and its door */ last: TOP - 430, /** (so near its last gate that both stand in one picture, upright too, when he looks up from Q) */ door: QX - 262 } as const;
+export const Y71 = { ground: G, top: TOP, height: G + 420, cut: CUT, in: IN, wall: WX, j: JX, eight: EX, loose: FX, k: KX, room: RX, width: RX + NINE.under.wall + 200, keep: QX, /** the quiet end's floor and its door */ last: TOP - 430, /** (so near its last gate that both stand in one picture, upright too, when he looks up from Q, and the word over it clear of the progress bar sideways) */ door: QX - 225 } as const;
 /** 4b: px from its start; each tile and the plain one: [from, to, up] */
 export const WIDE_71 = { home: 60, thin: 130, tiles: [[130, 240, 0], [330, 440, 40], [630, 740, 80], [740, 850, 80]], plain: [440, 530, 40], deep: 180, ledge: 95, end: 850 } as const;
 /** W: px from its start; the way up: right, left, left, right, right, and on to the wall. The third is plain */
@@ -44,7 +44,7 @@ export const BACK_71 = { home: 160, tile: [400, 520], deep: 180, ledge: 95, gate
 export const LINE_71 = "Cracked tiles. Don't stand still.";
 
 /** its name as a gray toy (threadFixtureStage.ts): it takes 7-1's own place in the game when it is painted */
-export const LEVEL71_TOY = '7-89';
+export const LEVEL71_TOY = '7-51';
 
 const stone = (x0: number, x1: number, y: number, thin?: number): Floor => ({ x0, x1, y, style: 'moss_stone', ...(thin === undefined ? {} : { thin }) });
 /** a beat as it was laid elsewhere, moved */

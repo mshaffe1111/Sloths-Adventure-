@@ -2,6 +2,7 @@
  * 7-1's PAGE, PLAYED BY TWO THUMBS on the built page in real time, both ways up (DIRECT-64; after ENG-W7DIG's digplay.mjs): only touches on the glass, through the game's own
  * touch layer: the left thumb steers, the right one flicks up for a jump. The thumbs move inside the page (a hand on a slow wire was late for every second hop). It says whether each start gets to the door, how long it took, any page error, and leaves stills.
  *   python3 tools/testlink/build.py --toy road && node tools/testlink/roadplay.mjs <out dir> [--from foot,J,eight,K,room,last] [--setting normal|easy] [--input touch|pad|keys] [--forgets]
+ *   and in the REAL app, bar, cards, goal and all: npx vite --port 5271, then node tools/testlink/roadplay.mjs <out dir> --app http://127.0.0.1:5271 --from foot
  */
 import fs from 'node:fs';
 import http from 'node:http';
@@ -10,7 +11,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const arg = (k, d) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? process.argv[i + 1] : d; };
-const dist = path.join(path.dirname(fileURLToPath(import.meta.url)), 'dist-toy-road'), out = process.argv[2], from = arg('from', 'foot,J,eight,K,room,last').split(','), setting = arg('setting', 'normal'), input = arg('input', 'touch'), forgets = process.argv.includes('--forgets');
+const dist = path.join(path.dirname(fileURLToPath(import.meta.url)), 'dist-toy-road'), out = process.argv[2], from = arg('from', 'foot,J,eight,K,room,last').split(','), setting = arg('setting', 'normal'), input = arg('input', 'touch'), app = arg('app', ''), forgets = process.argv.includes('--forgets');
 fs.mkdirSync(out, { recursive: true });
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg' };
 const srv = http.createServer((q, r) => { const f = path.join(dist, decodeURIComponent(q.url.split('?')[0]).replace(/^\/$/, '/index.html')); if (!f.startsWith(dist) || !fs.existsSync(f)) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'content-type': TYPES[path.extname(f)] ?? 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
@@ -20,6 +21,7 @@ let bad = 0;
 const LOG = process.argv.includes('--log');
 /** the two thumbs, in the page: each frame they look and move */
 function thumbs(input) {
+  window.__out = () => !!document.querySelector('.ft-again') || (!!window.__app && !!window.__toy.engine()?.exitTotemReached);
   const W = innerWidth, H = innerHeight, L = { id: 11, x: W * 0.25, y: H * 0.8, dir: 0, el: null }, R = { id: 12, x: W * 0.75, y: H * 0.8, el: null };
   const touch = (f) => new Touch({ identifier: f.id, target: f.el, clientX: f.x, clientY: f.y, radiusX: 8, radiusY: 8 }), send = (type, f) => { const all = [L, R].filter((q) => q.el && (type !== 'touchend' || q !== f)).map(touch); f.el.dispatchEvent(new TouchEvent(type, { bubbles: true, cancelable: true, touches: all, targetTouches: all, changedTouches: [touch(f)] })); };
   const down = (f) => { f.el = document.elementFromPoint(f.x, f.y); send('touchstart', f); }, end = (f) => { if (f.el) { send('touchend', f); f.el = null; } };
@@ -48,7 +50,7 @@ function thumbs(input) {
   const wait = (s) => till(s, () => false);
   const walk = (x, near, s) => till(s, async (q) => { const d = x - q.x; if (Math.abs(d) <= near) { lean(0); return q.grounded && Math.abs(q.vx) < 30; } if (Math.abs(d) < 40) { lean(Math.sign(d)); await frame(); lean(0); await wait(0.12); return false; } lean(Math.sign(d)); return false; });
   const run = (x, gaps, s, floor) => { let at = -9; return till(s, async (q) => {
-    if (document.querySelector('.ft-again') || (q.grounded && q.x >= x)) return true;
+    if (window.__out() || (q.grounded && q.x >= x)) return true;
     if (q.y > floor) { lean(0); lift(); return 'fell'; }
     lean(1);
     if (!q.grounded || e().gameTime - at < 0.2) { if (q.vy > -100) lift(); return false; }
@@ -81,7 +83,7 @@ const play = async (name, width, height, start) => {
   const shot = (n) => page.screenshot({ path: path.join(out, `${tag}-${n}.jpg`), type: 'jpeg', quality: 84 }), wait = (ms) => page.waitForTimeout(ms);
   const T = (fn, ...a) => page.evaluate(([fn, a]) => window.__thumbs[fn](...a), [fn, a]);
   const lean = (dir) => T('lean', dir), lift = () => T('lift');
-  const S = () => page.evaluate(() => { const e = window.__toy.engine(), p = e.player, f = e.pieces.find((q) => q.kind === 'face'); return { x: p.x, y: p.y, vy: p.vy, g: p.grounded, on: e.standingOnId, t: e.gameTime, hp: p.hp, done: !!document.querySelector('.ft-again'), faces: f.runs.map((r) => [r.phase[0] + r.phase[1], Math.round(r.up)]), door: e.pieces.find((q) => q.kind === 'greatDoor').runs[0].phase }; });
+  const S = () => page.evaluate(() => { const e = window.__toy.engine(), p = e.player, f = e.pieces.find((q) => q.kind === 'face'); return { x: p.x, y: p.y, vy: p.vy, g: p.grounded, on: e.standingOnId, t: e.gameTime, hp: p.hp, done: window.__out(), faces: f.runs.map((r) => [r.phase[0] + r.phase[1], Math.round(r.up)]), door: e.pieces.find((q) => q.kind === 'greatDoor').runs[0].phase }; });
   const floors = () => page.evaluate(() => window.__toy.engine().platforms.filter((q) => !q.broken).map((q) => ({ id: q.id, x: q.x, y: q.y, w: q.width, h: q.height, type: q.type })));
   const stuck = async (what) => { throw new Error(`${what}: ${JSON.stringify(await S())}`); };
   const until = async (fn, s, what) => { for (const end = Date.now() + s * 1000; Date.now() < end; await wait(16)) { const q = await S(); if (fn(q)) return q; } return stuck(what); };
@@ -101,6 +103,16 @@ const play = async (name, width, height, start) => {
   /** on to the tile and back: his foot on it, and off again to x */
   const back = async (y, x0, x1, to) => ok(await T('back', y, x0, x1, to), 'on to the tile and back');
   try {
+    if (app) {
+      await page.goto(`${app}/?lessons=off&layout=0`);
+      await page.waitForFunction(() => typeof window.__play === 'function', null, { timeout: 60000 }); await wait(800);
+      await page.evaluate(async () => {
+        const [a, b, c] = await Promise.all(['level71', 'openDoorHarness', 'crackHarness'].map((f) => import(`/src/game/direct/${f}.ts`)));
+        window.__app = true; window.__toy = { engine: () => window.__engine(), road: { ...a, SEVEN: b.SEVEN, EIGHT: c.EIGHT, NINE: c.NINE } }; window.__play(a.LEVEL71_TOY, 1);
+      });
+      await page.waitForFunction(() => typeof window.__engine === 'function' && window.__engine()?.currentStage?.config?.id === window.__toy.road.LEVEL71_TOY && window.__engine().player.grounded, null, { timeout: 40000 });
+      await page.evaluate(thumbs, input); await shot('0-goal'); await wait(3500);
+    } else {
     await page.goto(`http://127.0.0.1:${srv.address().port}/`);
     await page.waitForFunction(() => window.__toy?.engine?.()?.player?.grounded, null, { timeout: 60000 });
     await page.evaluate(thumbs, input);
@@ -109,7 +121,8 @@ const play = async (name, width, height, start) => {
     const row = { foot: 'From the start', J: 'J: off the wall', eight: '8: seven ledges', K: 'K: step back', room: '9: the hard room', last: 'The last gate' };
     await page.locator('.ft-pick .ft-row', { hasText: row[start] }).getByText(setting === 'easy' ? 'Easy' : 'Normal').tap();
     await page.waitForFunction(() => window.__toy.engine().player.grounded && window.__toy.engine().gameTime < 5, null, { timeout: 20000 }); await wait(500);
-    const K = await page.evaluate(() => window.__toy.road), { Y71: Y, SEVEN: T, EIGHT: E, NINE: N, WIDE_71: V, WALL_71: C, LONG_71: J, LOOSE_71: Z, KEEP_71: Q, BACK_71: B } = K, G = Y.ground, TOP = Y.top, D = Y.in, t0 = (await S()).t, order = ['foot', 'J', 'eight', 'K', 'room', 'last'], begins = order.indexOf(start), marks = [];
+    }
+    const K = await page.evaluate(() => JSON.parse(JSON.stringify(window.__toy.road))), { Y71: Y, SEVEN: T, EIGHT: E, NINE: N, WIDE_71: V, WALL_71: C, LONG_71: J, LOOSE_71: Z, KEEP_71: Q, BACK_71: B } = K, G = Y.ground, TOP = Y.top, D = Y.in, t0 = (await S()).t, order = ['foot', 'J', 'eight', 'K', 'room', 'last'], begins = order.indexOf(start), marks = [];
     const mark = async (n) => { marks.push(`${n} ${((await S()).t - t0).toFixed(0)}`); await shot(n); };
     const face = (i, what, s = 8) => until((q) => q.faces[i][0] === 're', s, what), gate = (i, s = 5) => until((q) => q.faces[i][1] >= 94, s, `gate ${i}`);
     if (begins < 1) {
