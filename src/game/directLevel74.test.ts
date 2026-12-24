@@ -177,3 +177,21 @@ test('DRAWN LEAN: this level asks for it; its world goes through the plain filte
   // (upright 390 at two to one: the ride at 649 and 812 px wide, the last look over the whole house at 1169; sideways the hall)
   assert.deepEqual([780 / 649, 780 / 812, 780 / 1169, 1688 / 1169].map(leanFilter), ['low', 'low', 'high', 'low']);
 });
+
+test('DOWN THERE BEFORE THE HEADS (DIRECT-64, 12-24): through the last hole first and no thumb, both come home by themselves; put back to his flag from any moment down there, he comes down again and out', () => {
+  for (const s of BOTH) {
+    const to = (stop: (k: ReturnType<typeof headOf>, two: import('./twoBodies.ts').Pair, climbs: boolean) => boolean) => {
+      const r = open74(s), k = headOf(r), e = r.e as unknown as { exitOn: boolean; lives: number; pieces: Array<{ kind: string }>; loseLife(why: string): void }, two = (e.pieces.find((q) => q.kind === 'twoBodies') as unknown as { pair: import('./twoBodies.ts').Pair }).pair, h = hand74(r, s, 'late', 3), B = MARKS_74[s].bottom;
+      let n = 0; while (n++ < 9000 && !stop(k, two, r.p.climbing)) r.frame(h.pad()); assert.ok(n < 9000, `${s}: never got that far`);
+      return { r, e, two, B, k, out: () => { for (let i = 0; i < 4500 && !e.exitOn; i++) r.frame(h.pad()); return e.exitOn; } };
+    };
+    const open = (k: ReturnType<typeof headOf>) => k.pair.landings[1].open, a = to(open), last = MARKS_74[s].landings[1];
+    a.r.stand(last.rest, last.y + 120); let t = 0; while (t++ < 600 && !(a.two.home(0) && a.two.home(1))) a.r.frame({}); assert.ok(t < 600, `${s}: a head stayed up there`); assert.ok(a.out(), `${s}: he first`);
+    // (nothing in the level hurts him, so no life is lost down there; it is taken from him here)
+    assert.equal((a.r.e as unknown as { enemies: unknown[] }).enemies.length, 0);
+    for (const [name, stop] of [['alone', open], ['one home', (_k: unknown, two: import('./twoBodies.ts').Pair) => two.home(0) !== two.home(1)], ['on the vine', (_k: unknown, two: import('./twoBodies.ts').Pair, climbs: boolean) => climbs && two.at]] as const) {
+      const q = to(stop); q.r.stand(q.B.x + 40, q.B.y); const lives = q.e.lives; (Object.getPrototypeOf(q.r.e) as typeof q.e).loseLife.call(q.r.e, 'hurt'); for (let i = 0; i < 150; i++) q.r.frame({});
+      assert.ok(q.e.lives === lives - 1 && q.r.p.y < last.y, `${s}, ${name}: not put back`); assert.ok(q.out(), `${s}, ${name}: held`);
+    }
+  }
+});
