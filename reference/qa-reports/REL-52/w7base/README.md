@@ -3,9 +3,9 @@
 Every builder of World 7 works on this. It is kept as a git bundle because this lane may push only to its own branch.
 A new version gets a new file here; the newest is at the top of the list.
 
-## WHERE IT STANDS (12:46 PM ET, Thu 12-24)
+## WHERE IT STANDS (12:59 PM ET, Thu 12-24)
 
-**The base:** 7169858546a6e3e9015632cc7506d6b289019312, file w7base-3rc11.bundle, name w7base-3rc11. ALL TEN levels are in it as the lead played and passed them: 7-1, 7-2, 7-3, 7-4 (1108e965ca41c9f48aa7ef40a011202d5b1eabc7), 7-5 (e4f4015fd3a52f95b740e55172e46a28f8dc1e76), 7-6, 7-7, 7-8 (5f87fea52807bd70aad5c563258bc85271c31847), 7-9, 7-10. 7-8 stands in the registry in its real place; the others are toys still, ENG-W6A puts the ten in their places. It holds main as Matt merged it (0.10.21) and World 6 as PR #99 brings it (0.10.22, fa286f3ca76f8df9f06b490adce24b19d0d3108f, its run green, 31 of 31).
+**The base:** 0b29f6907dc12c3ce76bc80a331fdf3eae18e68d, file w7base-3rc12.bundle, name w7base-3rc12. ALL TEN levels are in it as the lead played and passed them: 7-1, 7-2, 7-3, 7-4 (1108e965ca41c9f48aa7ef40a011202d5b1eabc7), 7-5 (e4f4015fd3a52f95b740e55172e46a28f8dc1e76), 7-6, 7-7, 7-8 (5f87fea52807bd70aad5c563258bc85271c31847), 7-9, 7-10. 7-8 stands in the registry in its real place; the others are toys still, ENG-W6A puts the ten in their places. It holds main as Matt merged it (0.10.21) and World 6 as PR #99 brings it (0.10.22, fa286f3ca76f8df9f06b490adce24b19d0d3108f, its run green, 31 of 31).
 CHECKED: types; 50 test files, 620 cases, green on 4598ce3532ca6dcbfce949f06be0a060c7212470, then 46 of 46 with 7-10's hall walls and 115 of 115 with 7-3's stone wall, 68 of 68 with 7-9's last commit, 175 of 175 with World 6 in (artCutin among them), greencheck; quick gates; the shipped levels as below.
 NOT RUN on it: the whole suite, GitHub's run, draw check, clipcheck, the bots over the live levels with 7-7's landing help (11eb0efa3) and with the boss fights' view.
 
@@ -17,8 +17,8 @@ NOT RUN on it: the whole suite, GitHub's run, draw check, clipcheck, the bots ov
 |---|---|---|
 | 7-4, its speed | a small hash to come (the lead, 12-24) | the lead's word; the level itself is in |
 | 7-7, two small commits | from ENG-W6HERD and DIRECT-62: the silence, the thorn gate (the lead, 12-24) | their hash; the level itself is in at a371dfa7d577c6c50b609a6557e68c2b580e98c9 |
-| 7-1, 7-2, 7-3, 7-4, 7-7: small last hashes | the lead, 12-24: two traps cured in 7-1; 7-4's speed; 7-7's silence and thorn gate; 7-3's snail | each on the lead's word, then "freeze" |
-| finds.test.ts, two red since 7-8 has its real place | the finds of World 7 still stand for the old 7-8 | the day the ten get their places (ENG-W6A) |
+| small last hashes | 7-2 9d1a11ce260c3a01a4446ede738199ca6a19d159 (t-direct-52, three floors shut in rock cured); 7-4 and 7-3 for speed (ONE cure for 7-4, DIRECT-58 and ENG-W6MUD); 7-7 painted (DIRECT-62, about 2:15 PM; nothing of 7-7 before it); 7-10 as the real boss (98407cbd86fb85c673704a8162315a9204e49b9a first, whole about 3:30 PM); 7-5's `keeps: true`; ENG-W6BASKET's ground cure (about 2:00 PM) | each on the lead's word, then "freeze" |
+| four tests red since 7-8 has its real place | finds.test.ts 3 and 10 (7-8 hides no find), wayside.test.ts 16 (it expects a fern in 7-8), walkUnderSlot.test.ts (new walk-under slots in 7-8) | whoever puts 7-8 in its place: ENG-W6A with DIRECT-56 |
 | Matt's word | the carved statues, urns and monkey (bdbce3f850be022078ace34cf92c7455310246c9 and the manifest commit after it) | in NO release before he has answered; the names of 7-2, 7-7 and 7-8 |
 | the day the levels get their places | 7-9's walls 22 px wide between the halls (`paintcheck --fixture 7-59`); SCOUT-W7's level cards; ART-W6's catalog rows (t-art-w6 3d8b37d64, a row only with its picture) | World 7's release |
 
@@ -50,16 +50,20 @@ b4d7f973645d15cd012ba8bfa5a800f3b22bfdf4. 7-8 whole is in, as the lead played it
 
 7169858546a6e3e9015632cc7506d6b289019312. 7-5 whole is in, as the lead played it: ALL TEN are together.
 
+### w7base-3rc12 (12:59 PM ET, 12-24)
+
+0b29f6907dc12c3ce76bc80a331fdf3eae18e68d. All ten, with 7-1's two traps cured, 7-3's snail and 7-9's level check.
+
 ### 3, CANDIDATE 7, THE NEWEST
 
 8fb9a5d7cec565b299d517ff5450a38638302a4e. File w7base-3rc7.bundle, name w7base-3rc7: World 6 as PR #99 brings it, over candidate 6: candidate 4 (9cded6b270eb4017bec5569b3158c953f7b55156), 7-3's stone wall and 7-9's 6 s of patience.
 SEVEN of ten levels, as the lead played and passed them:
-- 7-1 ff16a59c2a037fccb506145402208ebda856752c and its eight small stones 129ef76890da4c592669e4675c0105cf88288867
+- 7-1 610110a8d1f7ddb64a9860ab2e8c82a00296dbe2 (both traps cured)
 - 7-2 39ced0e3cef9b77654a4a7aba51e83839f688ba8 (from candidate 3)
-- 7-3 3d726d5a0cd3a02162397d9f53d2da6bc82dca61
+- 7-3 e04287c2210c7689046114d7792265fd23adf66a (with its snail)
 - 7-6 13f43088912b68d64eba0875284a5eb9937ee012, with the boss fights' view over the drawn buttons (an older 7-4 in gray came along in it, not passed yet)
 - 7-7 a371dfa7d577c6c50b609a6557e68c2b580e98c9
-- 7-9 641b6f8bac4d31327a6d9d255134db236fbed4fd
+- 7-9 fb9e809ecdb8eb04c153a5244ec4a8ac58d3c301
 - 7-10 fb23261912fd8d47ea934fa755e9c29d09d942cf
 
 And the engine part of 7-8's tower with 7-5's door cure, afbc50295a42218eb0725353b05685a050a11c03 (ENG-W6BASKET).
