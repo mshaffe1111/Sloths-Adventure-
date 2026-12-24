@@ -1,0 +1,90 @@
+/**
+ * troop — THE NIGHT MONKEYS PLAY CATCH, AND HE IS THE BALL (8-3 in gray, ENG-W5E): the rule alone, no drawing, no stage.
+ *
+ * A monkey hangs by its feet from a bough at (x, y), its hands `L` under it. It catches him, and swings him to and fro like a clapper. A flick up and it lets go: he flies off the way his body is
+ * going, always as hard (`v`), steeper the later he goes. The next one's hands hang where a throw off the top half of the swing comes to its height: there a little sooner or later lands in the
+ * same hands (the reach of a throw hardly changes round its best angle), and a throw off the bottom of the swing goes flat and under them. So it is WHEN, and there is time for it.
+ *
+ * The other thumb, held to either side, leans the swing wider and the throw harder (`lean` 0..1). Shut eyes don't catch.
+ * All in world px and s. Angles: 0 straight down, + to the right.
+ */
+import { HANG_DROP } from './rope.ts';
+
+export const TROOP = {
+  /** from the bough to its hands */
+  L: 150,
+  /** one swing there and back (s): the same moment comes round again no later than this (the lead: 1.5 is a fault) */
+  T: 1.5,
+  /** who has missed this often in a row is swung slower, and slower again (times T), till he is caught by the next: a slow thumb needs it, a quick one never sees it */
+  misses: 2, slow: 1.22, slowest: 1.5,
+  /** how wide it swings (rad), and how hard it lets go (px/s): plain, and leaned all the way */
+  wide: [1.05, 1.3],
+  v: [800, 960],
+  /** he falls softer in a throw than off a ledge (px/s2): he is to be looked at */
+  g: 1500,
+  /** it catches him when his hands come this near its own */
+  reach: 62,
+  /** the first of them reaches this much further for him, from the ground */
+  scoop: 118,
+  /** a throw still goes the way he was going this long after the swing has turned (share of a swing): the top is where a thumb lets go */
+  late: 0.1,
+  /** the lean comes on and goes (1/s) */
+  leanOn: 2.2, leanOff: 1.6,
+  /** its hands take him to its own swing this fast (1/s) */
+  draw: 9,
+  /** the one who is thrown to opens its eyes and holds up its hands this long before the moment (s): a thumb needs it */
+  sees: 0.34,
+  /** a monkey that has just let go does not catch him again for this long (s) */
+  after: 0.45,
+} as const;
+
+export interface MonkeyRow { x: number; y: number;
+  /** its eyes are shut but for `open` s of every `every` s (from `at`): shut eyes don't catch */
+  dozes?: { every: number; open: number; at?: number };
+  /** it scoops him off the ground */
+  first?: true;
+  /** it doesn't hang and doesn't catch: an old one sits on the bough whose top is `y`, `w` to either side, and waves him in there */
+  sits?: number }
+export interface TroopRow { monkeys: MonkeyRow[] }
+export interface Fly { x: number; y: number; vx: number; vy: number }
+
+export const eyesOpen = (m: MonkeyRow, t: number): boolean => !m.dozes || (((t - (m.dozes.at ?? 0)) % m.dozes.every) + m.dozes.every) % m.dozes.every < m.dozes.open;
+/** how far it hangs out at phase `f` (rad; 0 the middle on its way to the right) */
+export const hangAt = (f: number, lean: number): number => (TROOP.wide[0] + (TROOP.wide[1] - TROOP.wide[0]) * lean) * Math.sin(f);
+export const handsAt = (m: MonkeyRow, a: number): { x: number; y: number } => ({ x: m.x + Math.sin(a) * TROOP.L, y: m.y + Math.cos(a) * TROOP.L });
+/** the way he goes if it lets go at phase `f`: 1 right, -1 left (just past the turn, still the way he came) */
+export const wayAt = (f: number): 1 | -1 => (Math.cos(f - TROOP.late * Math.PI * 2) >= 0 ? 1 : -1);
+/** let go at phase `f`: where his hands are, and how he goes */
+export function throwAt(m: MonkeyRow, f: number, lean: number): Fly {
+  const a = hangAt(f, lean), d = wayAt(f), h = handsAt(m, a), v = TROOP.v[0] + (TROOP.v[1] - TROOP.v[0]) * lean;
+  return { x: h.x, y: h.y, vx: d * Math.cos(a) * v, vy: -d * Math.sin(a) * v };
+}
+export function flyStep(q: Fly, dt: number): void { q.vy += TROOP.g * dt; q.x += q.vx * dt; q.y += q.vy * dt; }
+/** whose hands are near enough to his now (-1 none), by who may */
+export function caughtBy(rows: readonly MonkeyRow[], q: { x: number; y: number }, may: (i: number) => boolean): number {
+  let best = -1, near: number = TROOP.reach;
+  rows.forEach((m, i) => { if (m.sits || !may(i)) return; const d = Math.hypot(q.x - m.x, q.y - (m.y + TROOP.L)); if (d < near) { near = d; best = i; } });
+  return best;
+}
+/** a throw flown out: who catches it and when (s), and where it came highest */
+export function flown(rows: readonly MonkeyRow[], from: number, q0: Fly, t: number, secs = 1.6): { by: number; at: number; top: { x: number; y: number }; end: { x: number; y: number } } {
+  const q = { ...q0 }, top = { x: q.x, y: q.y }, dt = 1 / 60;
+  for (let s = dt; s <= secs; s += dt) {
+    flyStep(q, dt);
+    if (q.y < top.y) { top.x = q.x; top.y = q.y; }
+    const by = caughtBy(rows, q, (i) => i !== from && eyesOpen(rows[i], t + s)), on = q.vy > 0 ? rows.findIndex((m) => m.sits && Math.abs(q.x - m.x) < m.sits && q.y + HANG_DROP >= m.y && q.y + HANG_DROP - q.vy * dt < m.y) : -1;
+    if (on >= 0) return { by: on, at: s, top, end: q };
+    if (by >= 0) return { by, at: s, top, end: q };
+  }
+  return { by: -1, at: secs, top, end: q };
+}
+/** every moment of one swing (from phase 0) that lands in somebody's hands: [who, from s, to s] */
+export function moments(rows: readonly MonkeyRow[], i: number, lean: number): Array<[number, number, number]> {
+  const out: Array<[number, number, number]> = [], n = 150;
+  for (let k = 0; k < n * 1.5; k++) {
+    const s = (k / n) * TROOP.T, by = flown(rows, i, throwAt(rows[i], (k / n) * Math.PI * 2, lean), 0).by, l = out[out.length - 1];
+    if (by < 0) continue;
+    if (l && l[0] === by && s - l[2] < 0.02) l[2] = s; else out.push([by, s, s]);
+  }
+  return out;
+}
