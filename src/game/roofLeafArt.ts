@@ -285,7 +285,8 @@ export function drawCanopy(ctx: G, a: number, b: number, y: number, up: number):
     ctx.drawImage(c, (x0 - k * f.w) * d, sy, (x1 - x0) * d, c.height - sy, x0, from, x1 - x0, y + 34 - from);
   }
   const dark = up < top ? pic('dark') : null;
-  if (dark) ctx.drawImage(dark, a, up, b - a, top - up + 1);
+  // (one plain colour: smoothed, it was 2 ms of the frame for the same px)
+  if (dark) { const was = ctx.imageSmoothingEnabled; ctx.imageSmoothingEnabled = false; ctx.drawImage(dark, a, up, b - a, top - up + 1); ctx.imageSmoothingEnabled = was; }
   ctx.imageSmoothingQuality = q0;
 }
 /** how far to either side of the line between two roofs the one slopes into the other (px), `dy` how far apart they hang */
