@@ -40,7 +40,7 @@ At 390 it is 44 px and not the 15 I had proposed: phones with a bar at the foot 
 - New test, 4 parts: ten bosses, five phone sizes, both settings; sideways the view is the same to the pixel; no snap as he comes, leaves, or puts the buttons away. Eight different dice, green.
 - 535 tests of bosses, cameras, World 5 and menus green.
 - Draw check on 1-10 and 4-10: 12 breaches, **the same 12 on main without the change.** They are old, and mine adds none.
-- The complete test run: 898 of 1,069 files through, NOT complete. See "The complete test run" at the end.
+- The complete test run: COMPLETE, 1,069 of 1,069 files, no red that is the code's. See the end.
 
 **Know this:** as the view zooms in a fight, at 320 the floor may dip up to about 19 px into Kick for a moment. In a rough script that was 14 % of the time at the worst (6-10), 0 to 9 % on the others.
 **Not checked:** the Queen's tea and other set scenes with the buttons on, 5-M (Meeca), Thornbark; a real hand; a real phone.
@@ -72,13 +72,9 @@ A piece says `host.clear()` each step it wants it, with or without a `frame` or 
 **Know this:** sideways, a hall is wider than the screen, so its far end can still lie under the buttons until he goes there. Kept free is where HE is, and what is framed.
 **Not checked:** the draw check; the palm lifting him; a real phone.
 
-# The complete test run on 3d66aa099e (stopped 11:56 PM, Matt: "Lets stop at 12")
-**NOT COMPLETE: 898 of 1,069 files through, 171 open.** Lists: `tests-through.txt`, `tests-open.txt`.
+# The complete test run on 3d66aa099e: COMPLETE (12-24, 12:52 PM)
+**1,069 of 1,069 files through. No red that is the code's.**
 
-- **Red: none that is the code's.** `audioFocus` was red because my checkout lacked the android folder; with it, green. One "not ok" is marked TODO in the test itself (R-165.312).
-- In the second half every file that mentions a boss, the camera, the arena or the drawn buttons went first: 118 of 118 green. Of the others that use the engine 204 of 205.
-- Open: 155 files that use none of these, 15 of the level generator, and one that uses the engine (`w1Overhang`).
-- The first half ran in one go, the second file by file, after my machine was restarted at about 10:48 PM.
-
-**To finish** (in a full checkout of 3d66aa099e, the android folder included):
-`npx tsx --test --test-concurrency=4 $(cat tests-open.txt)`
+- One red, `audioFocus`: my checkout lacked the android folder. With it, green.
+- One "not ok" is marked TODO in the test itself (R-165.312, the flag placer): it does not count as a failure.
+- Run in three goes on the same commit, because my machine was restarted and Matt stopped the evening: 535 files in one go, 363 file by file on 12-23, the last 171 file by file on 12-24 (963 tests, all green).
