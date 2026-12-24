@@ -291,3 +291,16 @@ He sees a strip of ribbon carved in the picture, bottom left, under the cat that
 - Found while looking: a petal lay on the ribbon's own square. Mended, with a test.
 - The blue picture is the game's own pink ribbon (pickups/ribbon.webp) with its colour turned: `pickups/ribbon-blue.webp`, no cost.
 - Red on the base before me, not mine: 7-8 has no find laid (finds, findsPlaced and wayside tests name it).
+
+## The level check knows that he digs (the lead, 12-24; 12:55 PM ET)
+
+`dugView.ts` and `faceView.ts`, two views in levelCheck.ts `validateStage`. 7-6 in its real place: 15 errors before, none now, both settings.
+
+- **Found by its planted faults: the friend's hand (beat 7) can be skipped.** A double jump at a run clears its hole, 84 times of 84 on each setting. Whoever does it meets the great hand for the first time on the last floor. Nothing is lost by it and nobody is stuck; the lead's to say if it stays.
+- What the dig view says: he digs square by square from the claw marks, never through hard rock, the short way to the door and to each thing in the rock; the hall falls by its own rule; the shafts are climbs, because he holds his own walls. A door he cannot dig to leaves the hall whole and its two walls standing.
+- What the face view says: a stone that answers (and the great hand) is a lift. It does NOT look whether he can get to a finger that asks for another stone, nor how long the answer takes: the level's own test plays that.
+- Planted red: hard rock across each of the three halls (exit out of reach); a petal and the ribbon in hard rock (inside a platform); the palm taken away. Soft again at the claw marks: green.
+- The two flowers "inside a floor" (x 1,480 and 1,800, y 1,630) are petals waiting in the first hall's rock: not drawn, not to be taken till it has fallen, and then they lie where he dug (dugFinds.test.ts). Nothing to mend on the page.
+- 74 other checks (every hand-laid level in the registry and 7-4, both settings) say the same, word for word, with the views and without.
+- Left red, not mine: 7-8 lays no find; 7-4 has seven walk-under slots in this check.
+- CHECKED: types, generality, dugView 4 of 4, finds.test and findsPlaced.test with 7-6 in its place (only 7-8 red), the shipping build and chunkcheck.

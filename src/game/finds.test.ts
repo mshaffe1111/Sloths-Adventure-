@@ -75,7 +75,7 @@ test('each find sits in its own stage, on ground the player can reach, clear of 
     // (or it lies in the rock of a hall he digs, and is there only for him who dug to it: 7-6's ribbon, the lead's ruling, 12-24, 'best where only a digger finds it'. No floor to ask for: where it
     //  comes to lie is his own doing. That he sees it in the picture, may leave it, digs to it, fetches it and gets out, by touch, on both settings: dugFinds.test.ts)
     if (plain && c.hidden) {
-      const halls = (stage as unknown as { proto: { dug?: DugHall[] } }).proto.dug ?? [], own = halls.filter((h) => h.falls?.prize === expected.id);
+      const halls = (stage as unknown as { dug?: DugHall[] }).dug ?? [], own = halls.filter((h) => h.falls?.prize === expected.id);
       assert.deepEqual([own.length, own[0]?.finds?.at(-1)], [1, (c as { id: number }).id], `${l.id}: one hall of the stage has it in its rock`);
       assert.ok(own[0].x0 > stage.spawnX + 320 && own[0].x0 + 9 * BAY.w < stage.exitTotemX - 320, `${l.id}: away from the start and the exit`);
       continue;

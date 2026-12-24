@@ -8,6 +8,8 @@
  * and the quota items are all reachable.
  */
 import { mudDug } from './softMud.ts'; // (ENG-W6MUD)
+import { dugView, dugWalls } from './dugView.ts';
+import { faceView } from './faceView.ts';
 import { tideCheck } from './tideCheck.ts'; // (ENG-W6MUD)
 import { asLaid, isDeck, swimView } from './openWater.ts'; // (ENG-SWIM)
 import { clawLinks, lianaRoots } from './clawReach.ts'; // (ENG-W6CLAW)
@@ -809,6 +811,8 @@ export function validateStage(stage: GeneratedStage, opts: CheckOptions = {}): C
   stage = swimView(neighbourView(driftView(stage))); // (ENG-SWIM: clear water is a floor to him, openWater.ts; ENG-W6HERD: and the backs that carry him, neighbours.ts; ENG-W6BASKET: and the raft that drifts)
   stage = chairView(stage as never) as never; // (ENG-W6LIGHTS: the chairs of a wall, out, chairWall.ts)
   stage = mudDug(stage); // (ENG-W6MUD: soft mud is a way through, softMud.ts)
+  stage = faceView(dugView(stage)); // (ENG-W7DIG: a hall that falls where he dug, dug as he can: dugView.ts; and the stones and the hand that answer a face, each a lift: faceView.ts)
+  { const own = dugWalls(stage); if (own.length) opts = { ...opts, whole: [...(opts.whole ?? []), ...own] }; }
   // (a friends' chimney is walked with every friend come: its steps whole, its roots hung; friends.ts friendsFaults makes that so first)
   stage = friendsSolved(stage);
   // (World 4's patience spots: walked with every bud able to lift, its pad a lift; and, once, on the top call, no order of growing them
