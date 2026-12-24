@@ -1,7 +1,8 @@
 # DIRECT-62: 6-2 "Flat Water", the report
 
-**State (9:34 PM ET, Wed 12-23): 6-2 ACCEPTED whole by the lead on 882f5717a3b0f21b0e80707795f612c2ddf48ee1** (World 6 only, on ENG-W6A's a605098607). 7-7's own paper is `reference/design/v2/w7-7-beats.md`, its pictures and times are in `7-7/`.
-**Exact next step on 6-2:** the lock on that commit. Then nothing, unless ENG-W6A finds something.
+**State (10:19 PM ET, Wed 12-23): 6-2 ACCEPTED whole by the lead on 882f5717a3b0f21b0e80707795f612c2ddf48ee1** (World 6 only); lock clean, only 6-2 changed of 100 stages. **7-7 stands from first room to door on ee205ef6d67c9b2ed033bb1734ee2b72ee565af7; the lead plays it.**
+Its paper is `reference/design/v2/w7-7-beats.md`, its pictures and times are in `7-7/`.
+**Exact next step:** what the lead finds in 7-7. Then join the World 7 base REL-52 gives (main's e5ffee51b in it), build the toy page and run `leanplay.mjs --road` on it. The full suite has not been run on t-direct-62.
 
 ## The last round: its lines, and the shallows in paint (882f5717a)
 | What | Result |
