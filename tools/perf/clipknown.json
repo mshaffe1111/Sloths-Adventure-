@@ -58,15 +58,6 @@
   {
    "kind": "cut",
    "sel": ".wm-card > .min-w-0.flex-1 > .wm-card-desc",
-   "text": "Face Stone Idol Golem. Watch for the warning before each attack, then ",
-   "why": "bottom cut by its own box (overflow hidden)",
-   "seen": "world map: World 7 of 10 @ up/done",
-   "group": "G1 World Map stage card: long stage/boss names cut off, descriptions clamped (every map visit, both ways up)",
-   "owner": "menu-polish job (next week, lead)"
-  },
-  {
-   "kind": "cut",
-   "sel": ".wm-card > .min-w-0.flex-1 > .wm-card-desc",
    "text": "Face Venom Fang. Watch for the warning before each attack, then hit ba",
    "why": "bottom cut by its own box (overflow hidden)",
    "seen": "world map: World 1 of 10 @ up/old",
