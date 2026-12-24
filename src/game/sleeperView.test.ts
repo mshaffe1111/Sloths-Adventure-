@@ -5,6 +5,7 @@ import './headlessDom.ts';
 import { layDirect } from './direct/lay.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { HEAVY_ROOMS, HEAVY_TOY, heavyLayout } from './direct/heavyHarness.ts';
+import { BIG_ROOM, BRINK_TOY, brinkRooms } from './direct/brinkHarness.ts';
 import { leanToyLayout } from './direct/leanHarness.ts';
 import { roomLaid, sleeperView } from './sleeperView.ts';
 import { validateStage } from './levelCheck.ts';
@@ -55,16 +56,18 @@ test('the room it reads back out of the stage is the room that was drawn: the sa
 });
 
 test('the rest: the big one is a step beside the shelf, if it can be leaned there, and by its back he gets on to the shelf; without it the shelf is out of reach', () => {
-  const st = stage('normal'), i = HEAVY_ROOMS.findIndex((r) => r.n === 'rest'), l = st.rollers[i], X = l.edges!.bounds[0], F = l.edges!.base, shelf = st.platforms.find((p) => p.x >= X - 1 && p.x < X + 40 && Math.abs(p.y - F + 230) < 1)!;
+  const st = layDirect(threadFixtureLevel(BRINK_TOY), brinkRooms([BIG_ROOM]), 'normal') as unknown as Stage, l = st.rollers[0], X = l.edges!.bounds[0], F = l.edges!.base;
   const v = sleeperView(st), backs = v.platforms.filter((p) => Math.abs(p.y - F + 80) < 1 && p.width === 80 && p.x > X && p.x < X + 640).map((p) => Math.round(p.x + 40 - X)).sort((a, b) => a - b); assert.deepEqual(backs, [120, 360], 'where it lies, and one step beside the shelf');
   // (a pit it falls into on the way there: it can't be leaned to the shelf any more, so there is no step)
   const F0 = st.platforms.find((p) => solidAt(p, X + 200, F))!, pit = { ...st, platforms: [...st.platforms.filter((p) => p !== F0), { ...F0, width: X + 160 - F0.x }, { ...F0, id: 9001, x: X + 160, y: F + 80, width: 80 }, { ...F0, id: 9002, x: X + 240, width: F0.x + F0.width - X - 240 }] }; assert.ok(!sleeperView(pit).platforms.some((p) => p.width === 80 && Math.abs(p.x + 40 - X - 120) < 1 && Math.abs(p.y - F + 80) < 1));
   // (a block hangs low over it: he can't get over to its other side, and from this one it only goes away from the shelf)
   const under = { ...st, platforms: [...st.platforms, { id: 9003, x: X + 320, y: F - 600, width: 80, height: 470, type: 'solid', style: 'moss_stone' } as Platform] }; assert.ok(!sleeperView(under).platforms.some((p) => p.width === 80 && Math.abs(p.x + 40 - X - 120) < 1 && Math.abs(p.y - F + 80) < 1));
-  // (from the floor of the room itself: off room 4's highest ledge, its wall down, he flies over to that shelf with a second jump, in the check and in the engine alike, 12-24)
-  const from = { x: X + 300, y: F }, high = st.platforms.filter((p) => p.x < X && p.x > X - 800 && p.y < F - 400 && p.height < 60), low = { ...st, platforms: st.platforms.filter((p) => !high.includes(p)) }; assert.ok(high.length);
-  const got = (t: Stage) => validateStage(t, { from }).reachableIds.includes(shelf.id), none = { ...low, platforms: low.platforms.filter((p) => p.id !== l.ids.big1) };
-  assert.ok(got(low)); assert.ok(!got(none)); assert.ok(!noWay({ ...st, platforms: st.platforms.filter((p) => p.id !== l.ids.big1) }), 'the way on needs no step there');
+  // (as it lies in 7-7: the shelf at its far end, so off room 4's highest ledge, its wall down, nobody flies over to it either, 12-24)
+  const own = stage('normal'), o = own.rollers[HEAVY_ROOMS.findIndex((r) => r.n === 'rest')], x0 = o.edges!.bounds[0], y0 = o.edges!.base, shelf = own.platforms.find((p) => p.x > x0 + 540 && p.x < x0 + 600 && Math.abs(p.y - y0 + 230) < 1)!;
+  assert.deepEqual(sleeperView(own).platforms.filter((p) => Math.abs(p.y - y0 + 80) < 1 && p.width === 80 && p.x > x0 && p.x < x0 + 640).map((p) => Math.round(p.x + 40 - x0)).sort((a, b) => a - b), [280, 520]);
+  const got = (s: Stage, from?: { x: number; y: number }) => validateStage(s, from ? { from } : {}).reachableIds.includes(shelf.id), none = { ...own, platforms: own.platforms.filter((p) => p.id !== o.ids.big1) };
+  for (const from of [undefined, { x: x0 + 300, y: y0 }]) { assert.ok(got(own, from)); assert.ok(!got(none, from), 'no stone, no shelf'); }
+  assert.ok(!noWay(none), 'the way on needs no step there');
 });
 
 test('a stage with no sleepers is handed back as it is, and so is one whose sleepers have no edges; the stage itself is never touched', () => {
