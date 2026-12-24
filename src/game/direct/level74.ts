@@ -117,8 +117,10 @@ export function level74Layout(s: Setting, ride0 = false): DirectLayout {
   const G = 580, S = { x0: 3300, x1: 3700, y: G }, block = (x0: number, x1: number, up: number) => stone(x0, x1, G - up, 90 + up), hop = [990, 1895, 2680];
   const hall: Omit<Beat, 'name' | 'x0' | 'x1'> = {
     floors: [block(0, 900, 0), block(900, 1080, 70), block(1080, 1800, 0), block(1800, 1990, 90), block(1990, 2600, 0), block(2600, 2760, 70), block(2760, S.x0, 0), block(S.x1, S.x1 + 400, 0)],
-    petals: [...[400, 480, 560, 640, 720].map((px) => ({ x: px, floor: G, n: 1 })), ...hop.map((px) => ({ x: px, floor: G - 130, n: 1 }))],
+    petals: [...[400, 480, 560].map((px) => ({ x: px, floor: G, n: 1 })), ...hop.map((px) => ({ x: px, floor: G - 130, n: 1 }))],
+    // (one at the hall's end, before the floor that breaks: from the start to the slide's first flag were 32 s, and 30 are the most a lost life may cost: the lead, 12-24)
+    flags: [{ x: S.x0 - 130, floor: G }],
     slide: { cuts: CUTS_74, breaks: S, out: { x: H.x - H.closed, y: H.y - 400 }, flag: { x: H.x - H.closed + 42, floor: H.y - H.ledge } },
   };
-  return { width, height, spawn: ride0 ? { x: H.x - 230, floor: H.y - H.ledge } : { x: 220, floor: G }, exit: { x: right, floor: lip }, gray: true, lean: true, beats: [{ name: 'the hall and his slide', x0: 0, x1: START_74, ...hall }, { name: 'the ride and the way up', x0: START_74, x1: width, ...ride }] };
+  return { width, height, spawn: ride0 ? { x: H.x - 230, floor: H.y - H.ledge } : { x: 220, floor: G }, exit: { x: right, floor: lip }, gray: true, lean: true, /* (his way winds: by x the flag on floor 17 lies left of the one on 13, and by height the hall's is no further than the start) */ flagsMet: true, beats: [{ name: 'the hall and his slide', x0: 0, x1: START_74, ...hall }, { name: 'the ride and the way up', x0: START_74, x1: width, ...ride }] };
 }
