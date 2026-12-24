@@ -318,8 +318,13 @@ function drawMood(ctx: CanvasRenderingContext2D, mood: StoryScene['mood'], w: nu
       break;
     }
     case 'night': {
-      ctx.fillStyle = 'rgba(10, 18, 70, 0.5)';
-      ctx.fillRect(0, 0, w, h);
+      if (!moonlit) { ctx.fillStyle = 'rgba(10, 18, 70, 0.5)'; ctx.fillRect(0, 0, w, h); break; }
+      // (upright, a night with no painting of its own: the strips' dark plants fill most of the picture, and under the veil Thornbark was not to be made out. A lighter veil and the moon over them, as the storms got)
+      ctx.fillStyle = 'rgba(14, 24, 84, 0.3)'; ctx.fillRect(0, 0, w, h);
+      ctx.save(); ctx.globalCompositeOperation = 'screen';
+      const mg = ctx.createRadialGradient(w * 0.55, h * 0.42, 20, w * 0.55, h * 0.42, h * 0.62);
+      mg.addColorStop(0, 'rgba(120, 140, 215, 0.42)'); mg.addColorStop(0.5, 'rgba(84, 100, 176, 0.24)'); mg.addColorStop(1, 'rgba(40, 50, 110, 0)');
+      ctx.fillStyle = mg; ctx.fillRect(0, 0, w, h); ctx.restore();
       break;
     }
     case 'glow': {
@@ -1158,41 +1163,7 @@ function drawSetPiece(ctx: CanvasRenderingContext2D, world: number, mood: StoryS
       }
       break;
     }
-    case 9: {
-      // volcano + lava glow
-      const vx = w * 0.72;
-      ctx.fillStyle = '#2a1410';
-      ctx.beginPath();
-      ctx.moveTo(vx - 260, h * 0.8);
-      ctx.lineTo(vx - 50, h * 0.3);
-      ctx.lineTo(vx + 50, h * 0.3);
-      ctx.lineTo(vx + 260, h * 0.8);
-      ctx.closePath();
-      ctx.fill();
-      ctx.strokeStyle = '#ff7a1e';
-      ctx.lineWidth = 5;
-      ctx.lineCap = 'round';
-      [[-30, 0, -80, 0.7], [20, 0, 60, 0.75], [0, 0, -10, 0.78]].forEach(([a, , c, e]) => {
-        ctx.beginPath();
-        ctx.moveTo(vx + a, h * 0.31);
-        ctx.quadraticCurveTo(vx + (a + c) / 2, h * 0.5, vx + c * 1.6, h * e);
-        ctx.stroke();
-      });
-      const lg = ctx.createRadialGradient(vx, h * 0.3, 10, vx, h * 0.3, 220);
-      lg.addColorStop(0, 'rgba(255, 160, 40, 0.7)');
-      lg.addColorStop(1, 'rgba(255, 90, 20, 0)');
-      ctx.fillStyle = lg;
-      ctx.beginPath();
-      ctx.arc(vx, h * 0.3, 220, 0, Math.PI * 2);
-      ctx.fill();
-      for (let i = 0; i < 6; i++) {
-        ctx.fillStyle = `rgba(60, 40, 40, ${0.5 - i * 0.06})`;
-        ctx.beginPath();
-        ctx.arc(vx + Math.sin(t + i) * 20, h * 0.28 - i * 30 - (t * 10) % 30, 26 + i * 8, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      break;
-    }
+    // (World 9 has none: its painting has a volcano of its own, smoking. A drawn cone with four straight lava lines stood before it till 12-24)
     case 5: {
       // giant orchid-draped spider webs (hung from the top of the view: upright, the old top is mid-screen, and its straight strand showed)
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.65)';
@@ -1520,8 +1491,8 @@ function drawPlanned(ctx: CanvasRenderingContext2D, scene: StoryScene, t: number
   ctx.save();
   ctx.translate(0, -top);
   drawParticles(ctx, scene.particles, w, vh, t);
-  drawMood(ctx, scene.mood, w, vh, t, !!scene.plate && isPlate(scene.plate));
-  if (!plated) withBakeScale(STORY_BAKE, () => renderOverlay(ctx, scene.world, camX, w, vh * (1 + lift) + 4, t, true));
+  drawMood(ctx, scene.mood, w, vh, t, (!!scene.plate && isPlate(scene.plate) && scene.mood === 'storm') || (!scene.plate && scene.mood === 'night' && vh > w * 1.3));
+  if (!plated) withBakeScale(STORY_BAKE, () => renderOverlay(ctx, scene.world, camX, w, vh * (1 + lift) + 4, t, true, true, true, false));
   ctx.restore();
   ctx.restore();
   ctx.save();
