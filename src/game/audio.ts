@@ -298,6 +298,9 @@ class SoundEngine {
   playLog() { this.c.fx('log'); }
   /** a drifting log slides out from under its bank (river.ts logKnocks): soft on Normal, louder on Easy (sfxRec.ts KNOCK_DB) */
   playLogKnock(easy: boolean) { this.c.fx('knock', easy ? 1 : 0); }
+  /** a soft wooden knock, for a thing that has no recording of its own: a wheel that comes round, ears that go up, a small laugh. What every piece built from 11-15 to 12-24 was heard and passed with
+   *  (sfxRec.ts recFor); which piece says which word, and why: pieces/pieceSounds.test.ts (ENG-W5T) */
+  playKnock() { this.c.fx('knock', 0); }
   /** a teapot's lid tapping and its whistle rising before it pours (`step` 0..7: pieces/darePiece.ts) [ENG-W5F] */
   playPot(step: number) { this.c.fx('kettle', step); }
   /** a jackfruit whistling: 0, up and away; else coming down for this many seconds, louder till it lands (pieces/jackfruitPiece.ts) [ENG-W6MUD] */
