@@ -9289,18 +9289,21 @@ export class GameEngine {
 
   /** the look down a panel closes on, under way (pieces/lookDownPiece.ts): the view's top when it began and at its lowest, and what was held
    *  down the step before */
-  private panelLook: (PanelLook & { id: string; from: number; to: number; held: number }) | null = null;
+  private panelLook: (PanelLook & { id: string; from: number; to: number; held: number; /** a jump pressed on its way back up */ jump?: boolean }) | null = null;
   private stepPanelLook(dt: number) {
     const l = this.panelLook!;
     this.input.update(dt);
-    const now = heldBits(this.input.state), press = (now & ~l.held) !== 0;
+    const now = heldBits(this.input.state), fresh = now & ~l.held, press = fresh !== 0;
     l.held = now;
+    // (a jump that comes after the press that ended it is his, not the look's: stepTravel's rule)
+    if (l.cut && fresh & HELD_JUMP) l.jump = true;
     const on = stepPanelLook(l, press, dt);
     this.camera.y = l.from + (l.to - l.from) * (on ? panelLookU(l) : 0);
     if (on) return;
     this.panelLook = null;
-    // (the press that ended it is spent; a direction still held walks him on)
+    // (the press that ended it is spent; a direction still held walks him on; a jump since then is given him now)
     this.input.dropPresses();
+    if (l.jump) this.jumpBufferTimer = this.forgive.buffer;
   }
 
   // [ENG-W6TIDE] the picture's way along a stretch (lookAlong.ts Travel), under way: and what was held down the step before
