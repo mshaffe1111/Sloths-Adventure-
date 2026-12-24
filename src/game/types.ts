@@ -94,8 +94,6 @@ export interface LevelConfig {
   objectiveType: ObjectiveType;
   /** what its card asks for in the level's own words, after "This stage:", where it is not the shrine ("all four through the hall") */
   goalWords?: string;
-  /** its scene after the fight says the words proposed for it and not the live ones (words710.ts): only a gray toy, till Matt has said yes to them */
-  newTalk?: true;
   targetCount: number;
   timeLimit: number;  // seconds (0 = no limit)
   levelWidth: number;

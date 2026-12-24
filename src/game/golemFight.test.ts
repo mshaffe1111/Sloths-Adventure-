@@ -14,8 +14,6 @@ import { freeStands, GolemSentence, SAID, shortWay, sidesOf, STANDS, type SaidHi
 import { waves } from '../../tools/inspect/golemWave.ts';
 import { HANDS, HANDS2, HANDS3, holesPlay, ringPlay, saidPlay } from '../../tools/inspect/golemRing.ts';
 import { bossPanels } from './storyBosses.ts';
-import { MATT_SAID_YES } from './words710.ts';
-import { generateAllLevels } from './worldsData.ts';
 
 const R = RING_ROW, ROW = { side: -1 as const, high: 62, slab: { x0: 566, x1: 714 } }, AT = R.x0 + 34, DT = 1 / 30;
 const punch = (at: number, o: Partial<Landed> = {}): Landed => ({ k: 'punch', x: AT, f: -1, hit: false, did: at - 2, at, ...o });
@@ -406,12 +404,9 @@ test('the wave that has to be hopped is fair: the shared hand, 100 waves a time.
 });
 
 test('in the scenes after it he is no heap of stones: he sits there whole and big, behind Pokey, and does what the line asks', () => {
-  const cards = bossPanels(7, 'defeat', 'Stone Idol Golem').filter((c) => c.speaker), next = bossPanels(7, 'defeat', 'Stone Idol Golem', false, true).filter((c) => c.speaker);
-  // (the words proposed for it are the gray toy's alone: the live ones wait for Matt)
-  if (!MATT_SAID_YES) assert.ok(cards.some((c) => /rune\.\.\. is broken/.test(c.text ?? '')) && next.length > cards.length);
-  assert.ok(!next.some((c) => /broken/.test(c.text ?? '')));
-  assert.ok(generateAllLevels().every((l) => !l.newTalk));
-  for (const c of [...cards, ...next]) {
+  const cards = bossPanels(7, 'defeat', 'Stone Idol Golem').filter((c) => c.speaker);
+  assert.ok(cards.length === 8 && !cards.some((c) => /broken|beaten/.test(c.text ?? '')));
+  for (const c of cards) {
     const who = c.scene.actors, him = who.findIndex((a) => a.kind === 'giant'), pokey = who.findIndex((a) => a.kind === 'milo');
     assert.ok(him === 0 && pokey > him, `${c.text}: he is drawn first, Pokey before him`);
     assert.ok(!who.some((a) => a.kind === 'boss'), `${c.text}: nobody has beaten him`);
