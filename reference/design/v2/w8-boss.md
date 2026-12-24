@@ -55,7 +55,7 @@ On Easy the second feather is enough (97 or more). **Nobody who lets go at a fea
 **That is the answer to the world's question.** Who stays awake? All night it was somebody for him, then he for them. Now they take turns.
 
 ## She was there the whole time
-She has her notes with her: nine pages, one for each level, in order. **Each time he hangs up beside her, she reads him one,** in her own voice, not looking at him. Then she lets the page go, it floats down, and she is off to another bough. **The bar on the screen is the nine pages.** (RULED, all nine, as they stand.)
+She has her notes with her: nine pages, one for each level, in order. **Each time he hangs up beside her, she reads him one,** in her own voice, not looking at him. Then she lets the page go, it floats down, and she is off to another bough. **The bar on the screen is the nine pages.** (RULED, all nine, as they stood on 12-23.) **After Matt's picks of 12-24 the nine are new: the list in `w8-journey.md` wins over the one below, as soon as the lead has said yes. Round 2 below is open too: hole 3 there.**
 | | |
 |---|---|
 | 8-1 | "First light gone. He walked off the end of a branch. Asleep." |
