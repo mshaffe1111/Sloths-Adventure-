@@ -69,6 +69,9 @@ export function birdUpAt(b: GreatBirdRow, w: Way, x0: number, y0: number, e: num
   out.wings = 1 - 0.45 * Math.max(0, Math.min(1, (p.vy - 900) / 1200));
   out.beat = top ? 0.5 : Math.max(0.1, Math.min(1, 0.55 - p.vy / 500));
   const f = turnAt(w, t); out.dir = f.dir; out.side = f.side;
+  // (she turns inside one great beat of her wings, thrown open: what changes, changes behind them)
+  const mid = 1 - Math.abs(f.side * 2 - 1), turns = f.side > 0 && f.side < 1 ? mid : 0;
+  out.wings += (1 - out.wings) * turns; out.beat += (1 - out.beat) * turns;
   // (her nose goes down in a dive, a little up as she climbs; none of it while she is on her edge)
   out.lean = Math.max(-0.45, Math.min(0.45, p.vx / 3000 + f.dir * Math.max(0, f.side * 2 - 1) * Math.max(-0.1, Math.min(0.4, p.vy / 5000))));
   out.x = p.x; out.y = p.y + (top ? Math.sin((t - w.secs) * Math.PI * 2 * GREAT.bobHz) * GREAT.bob : 0);
