@@ -104,6 +104,8 @@ test('STOREY 9: down past its first tile costs the climb back, and a heart on No
         if (s) { for (let i = 0; i < 4; i++) falls(hard); assert.equal(p.hp, full); p.hp = full - 2; over(); assert.ok(!lies()); falls(hard); assert.ok(!lies(), 'on Easy no fall costs, and none earns one'); return; }
         falls(hard); assert.equal(p.hp, full - 1); over(); assert.ok(!lies() && p.hp === full, 'after the first he has it'); sim.stand(X(200), G); sim.wait(1); assert.ok(!lies(), 'one fall, one heart');
         falls(hard); assert.ok(lies(), 'the second fall'); assert.equal(p.hp, full - 1); falls(hard); falls(hard); assert.equal(p.hp, full - 3); over(); assert.ok(p.hp === full - 2 && !lies(), 'not under his feet'); sim.stand(X(200), G); sim.wait(0.2); assert.ok(lies(), 'and the one that was kept for him'); over(); assert.equal(p.hp, full - 1);
+        // (six falls and none taken: three are his, one after the other)
+        for (let i = 0; i < 6; i++) { p.hp = full; falls(hard); } p.hp = full - 3; for (let i = 0; i < 3; i++) { assert.ok(lies(), `the ${i + 1}. of three`); over(); sim.stand(X(200), G); sim.wait(0.2); } assert.equal(p.hp, full);
         sim.stand(X(200), G); sim.wait(1); assert.ok(!lies()); e.loseLife('pit'); sim.wait(3); assert.ok(!lies(), 'a lost life brings none');
       });
     } finally { setDifficulty('normal'); delete DIRECT_LEVELS[NINE_TOY]; }
