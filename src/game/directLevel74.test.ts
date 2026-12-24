@@ -2,7 +2,8 @@
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { MARKS_74, SAYS_74, SECOND_74, STOREYS_74, level74Layout } from './direct/level74.ts';
+import { buildCourse, checkSlide, cutCourse, cutFaults, KINDS } from './w7Slide.ts';
+import { CUTS_74, MARKS_74, SAYS_74, SECOND_74, STOREYS_74, level74Layout } from './direct/level74.ts';
 import { climb74, hand74, headOf, open74, out74, ride74 } from '../../tools/difficulty/level74Hand.ts';
 
 const BOTH = ['normal', 'easy'] as const;
@@ -78,4 +79,19 @@ test("his five lines, the lead's words to the letter, each once and on its momen
     const said = r.said.map((q) => q.text).filter((t) => SAYS_74.some((q) => q[1] === t)); assert.equal(new Set(said).size, said.length, `twice: ${said.join(' | ')}`); for (const t of said) heard.add(t);
   }
   assert.deepEqual(SAYS_74.map((q) => q[1]).filter((t) => !heard.has(t)), [], 'never said');
+});
+
+test('HIS SLIDE AT HALF ITS LENGTH (the lead: 55 to 65 s): every lesson kept with its line before it and once more after it, a flag at every join; the whole course untouched', () => {
+  for (const easy of [false, true]) {
+    const all = buildCourse(1, easy), was = JSON.stringify(all), c = cutCourse(all, CUTS_74[easy ? 'easy' : 'normal']), t = (z: number) => z / c.speed;
+    assert.ok(t(c.length) >= 55 && t(c.length) <= 65, `${t(c.length)} s`); assert.deepEqual(checkSlide(c), []); assert.equal(JSON.stringify(all), was); assert.equal(cutCourse(all), all);
+    assert.deepEqual(c.lines.map((l) => l.id), all.lines.map((l) => l.id));
+    for (const kind of Object.keys(KINDS) as Array<keyof typeof KINDS>) {
+      const mine = c.obstacles.filter((o) => o.kind === kind), said = c.lines.find((l) => l.id === kind)!; assert.ok(mine[0].taught && mine.length >= (easy && kind === 'column' ? 1 : 2), `${kind}: ${mine.length}`);
+      const before = t(mine[0].z) - t(said.z); assert.ok(before > 2 && before < 2.4, `${kind}: his line ${before.toFixed(1)} s before`);
+    }
+    const flags = [0, ...c.flags.map(t)]; flags.slice(1).forEach((f, i) => assert.ok(f - flags[i] < 21, `${f - flags[i]} s to the flag at ${f}`));
+    // planted: a cut through a thing, a lesson cut away, one out of order, the light cut
+    for (const [cut, says] of [[[[8, 9]], /through a head/], [[[20, 24]], /it is the one that teaches/], [[[30, 29]], /in order/], [[[100, 109]], /the light/]] as const) assert.ok(cutFaults(all, cut).some((w) => says.test(w)), `${JSON.stringify(cut)}: ${cutFaults(all, cut).join('; ')}`);
+  }
 });

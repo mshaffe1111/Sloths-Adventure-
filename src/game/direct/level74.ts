@@ -53,6 +53,12 @@ export interface Landing74 { x: number; y: number; /** the round one's bed, the 
 export interface Marks74 { /** the two heads' row */ row: HeadRow; /** every floor, the landings among them */ all: Array<{ x: number; y: number; way: 1 | -1 | 0; bar?: number }>; landings: Landing74[]; vines: Array<Climb & { from: number }>; bottom: { x: number; y: number; edge: number }; door: number }
 export const MARKS_74 = {} as Record<Setting, Marks74>;
 
+/**
+ * HIS SLIDE AT HALF ITS LENGTH (the lead, 12-23: too long at the wrong end; 55 to 65 s): what is left out of the course, s from its start. Kept: the drop in; of each kind the lesson and one or
+ * two more; the climax but for its last three things; the light. His lines stand where they stood before each lesson, and a flag at every join.
+ */
+export const CUTS_74 = { normal: [[13.95, 20.1], [26.4, 36.1], [42.3, 52.1], [58, 67.6], [71.2, 80.6], [98.2, 102.6]], easy: [[12.6, 20.1], [26.8, 36.1], [42.9, 52.1], [58.6, 67.6], [71.4, 80.6], [98.4, 104.4]] } as const;
+
 /** where the hall's beat ends and the ride's begins (px) */
 const START_74 = 4300;
 /** `ride0`: he starts on the ledge over the first head, without the slide (for the tests and the page's switch) */
@@ -105,7 +111,7 @@ export function level74Layout(s: Setting, ride0 = false): DirectLayout {
   const hall: Omit<Beat, 'name' | 'x0' | 'x1'> = {
     floors: [block(0, 900, 0), block(900, 1080, 70), block(1080, 1800, 0), block(1800, 1990, 90), block(1990, 2600, 0), block(2600, 2760, 70), block(2760, S.x0, 0), block(S.x1, S.x1 + 400, 0)],
     petals: [...[400, 480, 560, 640, 720].map((px) => ({ x: px, floor: G, n: 1 })), ...hop.map((px) => ({ x: px, floor: G - 130, n: 1 }))],
-    slide: { breaks: S, out: { x: H.x - H.closed, y: H.y - 400 }, flag: { x: H.x - H.closed + 42, floor: H.y - H.ledge } },
+    slide: { cuts: CUTS_74, breaks: S, out: { x: H.x - H.closed, y: H.y - 400 }, flag: { x: H.x - H.closed + 42, floor: H.y - H.ledge } },
   };
   return { width, height, spawn: ride0 ? { x: H.x - 230, floor: H.y - H.ledge } : { x: 220, floor: G }, exit: { x: right, floor: lip }, gray: true, beats: [{ name: 'the hall and his slide', x0: 0, x1: START_74, ...hall }, { name: 'the ride and the way up', x0: START_74, x1: width, ...ride }] };
 }

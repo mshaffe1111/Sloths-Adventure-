@@ -93,13 +93,15 @@ const play = ([set, whose, n, why, button]) => {
     if (pad.press) { if (B.jump) window.__finger('touchEnd', 0, 0, 2); window.__finger('touchStart', ...J(), 2); B.jump = true; }
     else if (B.jump && !pad.jump) { window.__finger('touchEnd', 0, 0, 2); B.jump = false; }
   };
-  const was = e.update.bind(e);
+  const was = e.update.bind(e), gone = window.__gone = [];
   e.update = (dt) => {
     was(dt);
     // (asked as soon as a step is done, so what the finger does is there before the next one: a real touch needs a few ms on its way)
     if (!e.exitOn) { try { (button ? press : act)(H.pad()); } catch (q) { window.__cry = String(q?.stack ?? q).slice(0, 600); e.update = was; } }
     // (0 the hall, 1 his slide, and then the floors)
     const at = head.on !== 'waits' || marks.length > 2 ? 2 + head.ball.k : e.slideRun && e.slideRun.phase !== 'hall' ? 1 : 0;
+    // (each heart he loses: when, and where)
+    if ((e.statHeartsLost ?? 0) > gone.length) { const run = e.slideRun; gone.push(`${e.gameTime.toFixed(0)} s ${run && run.phase === 'slide' ? `on his slide, ${(run.sim.z / run.sim.c.speed).toFixed(1)} s down it, by the ${run.sim.c.obstacles.filter((o) => o.z <= run.sim.z + 1.5).sort((a, b) => b.z - a.z)[0]?.kind}` : `floor ${head.ball.k + 1} (${head.log.slice(-2).map((l) => l.what).join(', ')})`}`); }
     while (at >= marks.length) marks.push({ s: e.gameTime, real: performance.now() });
     if (e.exitOn && !window.__out) { window.__out = performance.now(); if (!button) up(); }
   };
@@ -145,10 +147,11 @@ const shoot = async ([name, width, height]) => {
   }
   await page.waitForTimeout(700);
   stills.push({ t: Date.now() - t0, n: beat, b: (await page.screenshot({ type: 'jpeg', quality: 80 })).toString('base64') });
-  const m = await page.evaluate(() => ({ from: window.__from, out: window.__out, marks: window.__marks }));
+  const m = await page.evaluate(() => ({ from: window.__from, out: window.__out, marks: window.__marks, gone: window.__gone }));
   const at = (r) => ((r - m.from) / 1000).toFixed(0);
   console.log(`${name}: ${q.out ? `AS FAR AS IT GOES after ${at(m.out)} s real, ${q.lost ?? 0} hearts lost` : `NOT THERE: ${JSON.stringify(q)}`}; ${touches} touches; page errors ${errors.length}${errors.length ? `: ${errors.slice(0, 3).join(' | ')}` : ''}`);
   m.marks.forEach((b, i) => console.log(`   ${at(b.real).padStart(4)} s  ${names[i]}`));
+  if (m.gone.length) console.log(`   hearts: ${m.gone.join('; ')}`);
   if (process.argv.includes('why')) fs.writeFileSync(path.join(out, `why-${name}.txt`), (await page.evaluate(() => window.__log)).join('\n'));
   if (!q.out || errors.length) bad++;
   if (film) {
