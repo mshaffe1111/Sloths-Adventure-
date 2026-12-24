@@ -9,6 +9,8 @@ A new version gets a new file here; the newest is at the top of the list.
 CHECKED: types; 50 test files, 620 cases, green on 4598ce3532ca6dcbfce949f06be0a060c7212470, then 46 of 46 with 7-10's hall walls and 115 of 115 with 7-3's stone wall, 68 of 68 with 7-9's last commit; quick gates; the shipped levels as below.
 NOT RUN on it: the whole suite, GitHub's run, draw check, clipcheck, the bots over the live levels with 7-7's landing help (11eb0efa3) and with the boss fights' view.
 
+**The whole suite is owed, before the base goes further.** On an earlier state (faf3b82ab, ENG-W6LEAF, REPORTED): 1,140 of 1,166 files ran, 8,304 tests passed, one red, artUse, cured since. 26 slow generator files never ran; their names and the command: reference/qa-reports/ENG-W6LEAF/tests/LIST-faf3b82ab.md on t-eng-w6leaf 89eea9c55131f4107ee44bb25983630b5a2e5e58.
+
 **What waits, and for what**
 
 | Level | Where | Waits for |
