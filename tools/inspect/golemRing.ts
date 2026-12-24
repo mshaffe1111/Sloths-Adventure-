@@ -105,6 +105,22 @@ export function holesPlay(name: string, setting: 'normal' | 'easy', seed: number
   }
   return { home: f.part === 'after', t: it.t - t0, game: 0, hearts: H.count.hearts, free: H.count.free, oofs: it.count.oofs, lives, before, holes: H.whole.filter((q) => !q).length, tocks: H.count.tocks, told: G.told.map((q) => `${(q.t - t0).toFixed(1)} ${q.what}`).join(', ') };
 }
+/** he makes the first hole where the wave set him down, goes down, and then only ever knocks from `spot`, facing `f`; between knocks he steps aside */
+export function stubbornPlay(setting: 'normal' | 'easy', spot: (d: () => number) => [number, 1 | -1], seed: number, hopAt = 610) {
+  const d = dice(seed), r = mortal(setting), p = r.p, G = (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'copyHand') as GolemPiece, f = G.fight, it = G.it, H = G.holes!; f.awake = true; f.part = 'broken' as typeof f.part;
+  for (let i = 0; i < 400 && f.part !== 'two'; i++) r.frame({});
+  const t0 = it.t; let hopped = false, aim: [number, 1 | -1] | null = null, wait = 0, turned = 0, knocks = 0;
+  while (it.t - t0 < 150 && f.part !== 'after') {
+    const pad: Pad = {}, go = (x: number) => { const m = x - p.x; if (Math.abs(m) > 7) pad[m > 0 ? 'right' : 'left'] = true; return Math.abs(m) <= 7; }; wait -= DT;
+    const down = p.y > RING_ROW.floor + 60;
+    if (G.limp) { /* on his back */ }
+    else if (!down) { if (!hopped) { if (go(hopAt) && p.grounded) { pad.jump = pad.press = true; hopped = true; wait = 0.6; } } else if (H.open) { const i = [0, 1, 2, 3, 4].filter((k) => !H.whole[k])[0]; go(H.mid(i)); } else if (wait < 0 && !it.todo.length) hopped = false; }
+    else if (it.todo.length) { const q = it.todo[0], c = it.comesAt(q); if (Math.abs(c - p.x) < 70) go(c < 560 ? c + 90 : c - 90); aim = null; }
+    else if (!H.falling.length) { aim ??= spot(d); if (turned > 0) { turned -= 1; if (!turned) { pad.punch = true; knocks++; aim = null; } } else if (go(aim[0]) && p.grounded) { if (p.facing !== aim[1]) pad[aim[1] > 0 ? 'right' : 'left'] = true; else turned = 2; } }
+    r.frame(pad);
+  }
+  return { t: f.part === 'after' ? it.t - t0 : NaN, knocks, hearts: H.count.hearts };
+}
 /** RING THREE, from the moment he is set down in the middle. `order`: does he know the road goes over the top; `stone`: does he stand on the plain stone while the giant speaks (each learned
  *  after so many lost sentences, 99 never); `still`: how long he can stand still before his thumb moves again (s) */
 export const HANDS3: Record<string, { react: number; order: number; stone: number; still: number; thinks?: number; never?: 'knocks' | 'stops' }> = {
