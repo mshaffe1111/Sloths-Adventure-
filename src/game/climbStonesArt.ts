@@ -26,7 +26,6 @@ export function drawNextEyes(ctx: G, l: Stone, r: StoneRun, i: number, him: { x:
 }
 /** the ledge as it is now: out of the wall behind him it grows toward us, and back into it it shrinks */
 export function drawStone(ctx: G, l: Stone, r: StoneRun, i: number, him: { x: number; y: number }): void {
-  askStones();
   const k = outNow(r), p = l.places[r.at], look = stoneFace(l, r);
   if (k <= 0.02) return;
   wide(ctx, l, p.x, () => drawClimbStone(ctx, markOf(l, i), p.x, p.y, { out: k, open: look.open, shiver: look.shiver, yawn: look.yawn, t: r.t + r.stir }, him));
