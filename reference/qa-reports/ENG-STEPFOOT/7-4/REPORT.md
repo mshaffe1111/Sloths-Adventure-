@@ -98,3 +98,14 @@ Everything else is as it was: the pat, the head's last turn, two fists, the peta
 **Draw check:** passed, 4 of 4: the friends' toy and the real 7-4, both ways up.
 
 **Rough in this hash:** a pale band under the round one's fist, and the open palm reads as a bowl (SCOUT-W7). ART-W6 has painted both anew (207532dc8 on t-art-w6); DIRECT-58 has the files. I have not seen the two together. **Not checked:** a real phone, a real thumb.
+
+## The goodbye (15acc90ad3941812b1b04a81d315d18508a4c6b0, one commit on t-direct-58's f771a0050f; 10:33 PM)
+The lead, after READ-1's cold play: "let the view hold them until he is at the door." Picture: `goodbye.jpg` (upright, he runs at once: at 0.5, 1, 2, 3, 4, 4.5, 5 s, and at the door).
+
+- From the last of his climb till 90 px before the door both friends and he are in one picture, on four phone sizes, also when he runs at once or stops on the way. Upright the whole house he came down comes into view over them.
+- At the door the view comes home to him, for his cheer.
+- They used to wake up again once he was 900 px off. Now they sleep on.
+- **He is small then:** about 22 px high at 390 x 844 just before the door, 17 px at 320 x 568. There is nothing to do on that road but walk.
+- **Cost:** drawn frame by frame, 388 pictures at the worst (limit 400) and one gradient. For that, lamps, posts and the vine are drawn in fewer pieces while the view is so far back.
+
+**Checked:** 18 tests of the friends', 38 of 7-4's and the heads'; four faults planted, all caught; draw check 4 of 4. **Not checked:** a real phone.
