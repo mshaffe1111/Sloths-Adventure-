@@ -8,12 +8,14 @@ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { Collectible, Platform } from '../types.ts';
 import { breathNow } from '../faceStone.ts';
-import { CHAIR, ChairWall, ledgeUp, newFallen, newLone, OTHER, peepSeat, orderOf, seatAt, seatEyes, startOf, stepFallen, stepLone, type ChairRow, type ChairWallRow, type FallenChair, type FallenChairRow, type LoneChair } from '../chairWall.ts';
-import { drawChair, drawCarvingGlow, drawFallenChair, drawLedge, drawLoosePetal, drawSigh, drawWall, drawWave } from '../chairArt.ts';
+import { CHAIR, ChairWall, leavesUp, ledgeUp, newFallen, newLone, OTHER, peepSeat, orderOf, seatAt, seatEyes, startOf, stepFallen, stepLone, type ChairRow, type ChairWallRow, type FallenChair, type FallenChairRow, type LoneChair } from '../chairWall.ts';
+import { drawChair, drawCarvingGlow, drawColumn, drawFallenChair, drawHollow, drawLedge, drawLoosePetal, drawSigh, drawWall, drawWave } from '../chairArt.ts';
+
+import { drawLeaving, isGone, KNOCKS, leaves, moodOf, stepLeaving, type Leaving } from '../chairLeaves.ts';
 
 /** a wall as the stage holds it: which picture fills each flight (-1: its order is in the row), its seats' platforms, and its petals */
-export interface ChairWallLaid { row: ChairWallRow; pictures: number[]; seats: number[]; /** a wall that asks: the other one's seat */ guest: number; petals: number[]; /** it stands in open water: the water's bed */ bed?: number; /** a way down with no ledge: the height of the chair alone he comes from */ begins?: number; /** its carvings' places, to glow */ carvings: Array<{ x: number; floor: number }> }
-export interface ChairLaid extends ChairRow { seat: number; /** the ground its column stands on */ foot: number }
+export interface ChairWallLaid { row: ChairWallRow; pictures: number[]; seats: number[]; /** a wall that asks: the other one's seat */ guest: number; petals: number[]; /** it stands in open water: the water's top and its bed */ water?: number; bed?: number; /** a way down: to which side of it he goes on */ on?: 1 | -1; /** a way down with no ledge: the height of the chair alone he comes from */ begins?: number; /** its carvings' places, to glow */ carvings: Array<{ x: number; floor: number }> }
+export interface ChairLaid extends ChairRow { seat: number; /** the ground its column stands on */ foot: number; /** the top of the water over that */ water?: number }
 export interface FallenChairLaid extends FallenChairRow { seat: number }
 type Put = (p: { x: number; y: number; width: number; height: number }) => number;
 /** a petal shaken loose: how fast it falls, how far it sways to each side, how high over the ground it lies (px) */
@@ -21,30 +23,32 @@ const PETAL = { fall: 230, sway: 26, lies: 30, /** one that hangs over a chair: 
 /** the first animal of the second flight, of a wall or a carving, is the sixth */
 export const animalOf = (i: number): number => i % 10;
 
-export function layChairWall(r: ChairWallRow, pictures: ReadonlyArray<{ id?: string; x: number; floor: number }>, put: Put, petal: (x: number, y: number) => number, floors: ReadonlyArray<{ x0: number; x1: number; y: number }> = [], alone: readonly ChairRow[] = [], waters: ReadonlyArray<{ x0: number; x1: number; bed: number }> = []): ChairWallLaid {
+export function layChairWall(r: ChairWallRow, pictures: ReadonlyArray<{ id?: string; x: number; floor: number }>, put: Put, petal: (x: number, y: number) => number, floors: ReadonlyArray<{ x0: number; x1: number; y: number }> = [], alone: readonly ChairRow[] = [], waters: ReadonlyArray<{ x0: number; x1: number; y: number; bed: number }> = []): ChairWallLaid {
   const of = r.from.map((q) => (typeof q === 'string' ? pictures.findIndex((p) => p.id === q) : -1)), n = r.from.length * CHAIR.cols;
-  const mid = r.x + (CHAIR.cols * CHAIR.col) / 2, bed = floors.some((q) => Math.abs(q.y - r.floor) < 1 && mid >= q.x0 && mid <= q.x1) ? undefined : waters.find((q) => mid > q.x0 && mid < q.x1)?.bed;
-  const wide = CHAIR.cols * CHAIR.col, top = r.floor - ledgeUp(r.from.length), ledge = floors.some((q) => Math.abs(q.y - top) < 1 && q.x0 <= r.x + wide + 60 && q.x1 >= r.x - 60), begins = ledge ? undefined : startOf(r, alone)?.y;
+  const mid = r.x + (CHAIR.cols * CHAIR.col) / 2, wet = floors.some((q) => Math.abs(q.y - r.floor) < 1 && mid >= q.x0 && mid <= q.x1) ? undefined : waters.find((q) => mid > q.x0 && mid < q.x1);
+  const wide = CHAIR.cols * CHAIR.col, top = r.floor - ledgeUp(r.from.length), ledge = floors.find((q) => Math.abs(q.y - top) < 1 && q.x0 <= r.x + wide + 60 && q.x1 >= r.x - 60), from = ledge ? undefined : startOf(r, alone), begins = from?.y, off = ledge ? (ledge.x0 + ledge.x1) / 2 : from?.x;
   return {
-    row: r, ...(bed === undefined ? {} : { bed }), ...(begins === undefined ? {} : { begins }), pictures: of, carvings: of.filter((k) => k >= 0).map((k) => ({ x: pictures[k].x, floor: pictures[k].floor })),
+    row: r, ...(wet ? { water: wet.y, bed: wet.bed } : {}), ...(r.way === 'down' && off !== undefined ? { on: off < mid ? 1 : -1 } as const : {}), ...(begins === undefined ? {} : { begins }), pictures: of, carvings: of.filter((k) => k >= 0).map((k) => ({ x: pictures[k].x, floor: pictures[k].floor })),
     seats: Array.from({ length: n }, (_, i) => { const q = seatAt(r, i, 0); return put({ x: q.x - CHAIR.w / 2, y: q.y, width: CHAIR.w, height: CHAIR.lip }); }),
     guest: r.mode === 'asks' ? put({ x: r.x, y: r.floor - CHAIR.row, width: CHAIR.w, height: CHAIR.lip }) : -1,
     petals: r.shows || r.petals ? Array.from({ length: n }, (_, i) => { const q = seatAt(r, i, 2); return petal(q.x, q.y); }) : [],
   };
 }
-export const layChair = (r: ChairRow, floors: ReadonlyArray<{ x0: number; x1: number; y: number }>, put: Put): ChairLaid => ({ ...r, foot: Math.min(...floors.filter((q) => q.y > r.y && r.x > q.x0 && r.x < q.x1).map((q) => q.y)), seat: put({ x: r.x - CHAIR.w / 2, y: r.y, width: CHAIR.w, height: CHAIR.lip }) });
+export const layChair = (r: ChairRow, floors: ReadonlyArray<{ x0: number; x1: number; y: number }>, put: Put, waters: ReadonlyArray<{ x0: number; x1: number; y: number; bed: number }> = []): ChairLaid => ({ ...r, ...((w) => (w ? { water: w.y } : {}))(waters.find((q) => q.y > r.y && r.x > q.x0 && r.x < q.x1)), foot: Math.min(...[...floors, ...waters.map((q) => ({ ...q, y: q.bed }))].filter((q) => q.y > r.y && r.x > q.x0 && r.x < q.x1).map((q) => q.y)), seat: put({ x: r.x - CHAIR.w / 2, y: r.y, width: CHAIR.w, height: CHAIR.lip }) });
 
 export const layFallenChair = (r: FallenChairRow, put: Put): FallenChairLaid => ({ ...r, seat: put({ x: r.x - CHAIR.w / 2, y: r.floor - CHAIR.fallen.h, width: CHAIR.w, height: CHAIR.lip }) });
 
 interface Fall { it: Collectible; x: number; at: number; lies: number }
-interface WallNow { laid: ChairWallLaid; run: ChairWall; seats: Platform[]; guest: Platform | undefined; petals: Array<Collectible | undefined>; falls: Fall[]; near: boolean; /** how long he has been shown each flight whole (s) */ seen: number[]; /** the petals over the chairs hang */ hung: boolean }
+interface WallNow { laid: ChairWallLaid; run: ChairWall; seats: Platform[]; guest: Platform | undefined; petals: Array<Collectible | undefined>; falls: Fall[]; near: boolean; /** a way down: which have got up and gone */ went: boolean[]; /** how long he has been shown each flight whole (s) */ seen: number[]; /** the petals over the chairs hang */ hung: boolean }
 
 export class ChairWallPiece implements StagePiece {
   readonly kind = 'chairWall';
   readonly layers: readonly PieceLayer[] = ['back', 'world'];
   readonly walls: WallNow[];
-  readonly lone: Array<{ laid: ChairLaid; run: LoneChair; seat: Platform }>;
+  readonly lone: Array<{ laid: ChairLaid; run: LoneChair; seat: Platform; /** the way he went as he trod on it */ on: 1 | -1 }>;
   readonly fallen: Array<{ laid: FallenChairLaid; run: FallenChair; seat: Platform; /** which side of it he pushes from this step */ side: -1 | 0 | 1 }>;
+  /** the ones on their way: `of` whose seat it was */
+  private readonly leaving: Array<Leaving & { of: object }> = [];
   private was: { x: number; y: number } | null = null;
   private dt = 1 / 30;
   /** what each chair did, and when (game time): for the tests and a toy's play log */
@@ -52,8 +56,8 @@ export class ChairWallPiece implements StagePiece {
 
   constructor(private readonly stage: GeneratedStage, easy: boolean) {
     const by = (id: number) => stage.platforms.find((q) => q.id === id) as Platform;
-    this.walls = (stage.chairWalls ?? []).map((laid) => ({ laid, run: new ChairWall(laid.row, easy), seats: laid.seats.map(by), guest: laid.guest < 0 ? undefined : by(laid.guest), petals: laid.petals.map((id) => stage.collectibles.find((q) => q.id === id)), falls: [], near: false, seen: [], hung: false }));
-    this.lone = (stage.loneChairs ?? []).map((laid) => ({ laid, run: newLone(), seat: by(laid.seat) }));
+    this.walls = (stage.chairWalls ?? []).map((laid) => ({ laid, run: new ChairWall(laid.row, easy), seats: laid.seats.map(by), guest: laid.guest < 0 ? undefined : by(laid.guest), petals: laid.petals.map((id) => stage.collectibles.find((q) => q.id === id)), falls: [], near: false, went: [], seen: [], hung: false }));
+    this.lone = (stage.loneChairs ?? []).map((laid) => ({ laid, run: newLone(), seat: by(laid.seat), on: 1 as const }));
     this.fallen = (stage.fallenChairs ?? []).map((laid) => ({ laid, run: newFallen(laid), seat: by(laid.seat), side: 0 }));
     for (const w of this.walls) this.place(w);
     for (const l of this.lone) l.seat.broken = false;
@@ -92,8 +96,16 @@ export class ChairWallPiece implements StagePiece {
         else if (e.what === 'notme') sound.playStoneSigh();
         else if (e.what === 'right') { if (r.mode === 'asks' && e.seat % CHAIR.cols) sound.playFlowerPickup(e.seat % CHAIR.cols); }
         // (the wrong one goes in with its sigh and no thud over it)
-        else if (e.what === 'out' || (e.what === 'in' && !ev.some((q) => q.what === 'notme'))) sound.playRock();
+        else if (e.what === 'out' || (e.what === 'in' && !leavesUp(r) && !ev.some((q) => q.what === 'notme'))) sound.playRock();
       }
+      // (going down, they get up and go, on the side he does not)
+      if (leavesUp(r)) w.run.seats.forEach((s, i) => {
+        const c = w.run.order[i];
+        this.knock(animalOf(i), s.trod, dt, breath);
+        if (c === null || s.gone === !!w.went[i]) return;
+        w.went[i] = s.gone;
+        if (s.gone) { const q = seatAt(r, i, c), n = i ? w.run.order[i - 1]! - c : (w.laid.on ?? 1); this.goes(s, animalOf(i), q.x, q.y, n > 0 ? -1 : 1, w.laid.water, r.floor); } else this.stays(s);
+      });
       // (as their eyes open he sees all of them, and himself)
       if (w.run.phase === 'eyes' || (r.shows && w.run.t < w.run.n * CHAIR.step + 0.5 && w.run.phase === 'open')) {
         w.seen[0] = CHAIR.look;
@@ -108,8 +120,9 @@ export class ChairWallPiece implements StagePiece {
       if (r.petals && !w.hung && w.run.phase === 'open') { w.hung = true; w.petals.forEach((it, i) => { if (it) { const q = seatAt(r, i, w.run.order[i]!); it.x = q.x; it.y = q.y - PETAL.over; it.collected = false; } }); }
     });
     for (const l of this.lone) {
-      const rides = on === l.laid.seat, low = l.run.low, e = stepLone(l.run, l.laid, dt, rides, breath, l.laid.animal === null);
-      if (e) { this.log.push({ t: host.t, wall: -1, what: e, seat: this.lone.indexOf(l) }); if (e === 'trod') sound.playStoneHears(); else sound.playRock(); }
+      const rides = on === l.laid.seat, low = l.run.low, e = stepLone(l.run, l.laid, dt, rides, breath, l.laid.animal === null, p.grounded && !this.lone.some((q) => q.laid.seat === on) && !this.walls.some((w) => w.laid.seats.includes(on)) && Math.abs(p.y - l.laid.y) < 200);
+      if (e) { this.log.push({ t: host.t, wall: -1, what: e, seat: this.lone.indexOf(l) }); if (e === 'trod') { sound.playStoneHears(); l.on = p.vx < 0 ? -1 : 1; } else if (e === 'in' && l.laid.down === undefined && l.laid.animal !== null) this.goes(l, animalOf(l.laid.animal), l.laid.x, l.laid.y, l.on > 0 ? -1 : 1, l.laid.water, l.laid.foot); else { sound.playRock(); this.stays(l); } }
+      if (l.laid.animal !== null && l.laid.down === undefined) this.knock(animalOf(l.laid.animal), l.run.seat.trod, dt, breath);
       if (l.laid.animal !== null) peepSeat(l.run.seat, dt, rides, p.x - l.laid.x);
       l.seat.y = l.laid.y + l.run.low;
       if (rides) p.y += l.run.low - low;
@@ -123,9 +136,15 @@ export class ChairWallPiece implements StagePiece {
       if (s.mode === 'up') { f.seat.x = s.x - CHAIR.w / 2; f.seat.y = f.laid.floor - CHAIR.fallen.seat; }
       f.seat.broken = s.mode === 'gets';
     }
+    for (const l of [...this.leaving]) { if (stepLeaving(l, dt)) { if (l.wet) sound.playSplash(1); else sound.playLand(0.3); } if (isGone(l)) this.leaving.splice(this.leaving.indexOf(l), 1); }
     this.dt = dt;
     this.was = { x: p.x, y: p.y };
   }
+  private goes(of: object, animal: number, x: number, y: number, side: 1 | -1, water: number | undefined, floor: number) { this.stays(of); this.leaving.push({ ...leaves(animal, x, y, side, water ?? floor, water !== undefined), of }); sound.playWhoosh(); }
+  /** its chair is whole again: nobody is on his way from it any more */
+  private stays(of: object) { const i = this.leaving.findIndex((q) => q.of === of); if (i >= 0) this.leaving.splice(i, 1); }
+  /** what it does before it goes can be heard (chairLeaves.ts KNOCKS) */
+  private knock(animal: number, trod: number, dt: number, breath: number) { if (trod >= 0 && KNOCKS[animal]?.some((v) => { const at = breath - CHAIR.droop * (1 - v); return trod - dt < at && trod >= at; })) sound.playLand(0.5); }
   /** a chair on its back stands in his way, to be pushed at or hopped over; getting up it moves him gently out of its place */
   rock(host: PieceHost) {
     const p = host.player, F = CHAIR.fallen;
@@ -183,6 +202,8 @@ export class ChairWallPiece implements StagePiece {
     for (const l of this.lone) { l.run = newLone(); l.seat.y = l.laid.y; l.seat.broken = false; }
     // (one on its back that is up stays up)
     for (const f of this.fallen) if (f.run.mode === 'waits') f.run = newFallen(f.laid);
+    for (const w of this.walls) w.went = [];
+    this.leaving.length = 0;
     this.was = null;
   }
 
@@ -202,6 +223,7 @@ export class ChairWallPiece implements StagePiece {
         // (an animal is only ever in one place: the other one of a question has left its stone empty)
         if (w.run.guestAt?.other === i && s.k <= 0) return;
         const q = seatAt(r, i, c);
+        if (leavesUp(r)) { if (s.gone) drawHollow(ctx, q.x, q.y); else drawChair(ctx, q.x, q.y, animalOf(i), s.k, s.blink > 0 ? 0 : s.eyes, p, s, 0, undefined, { one: true, ...moodOf(animalOf(i), (s.trod - breath) / CHAIR.droop + 1, s.side) }); return; }
         drawChair(ctx, q.x, q.y, animalOf(i), s.k, seatEyes(s, breath), p, s, s.trod >= breath - CHAIR.droop ? Math.sin(s.trod * 60) : 0);
         if (w.run.waves(i) && s.eyes > 0.5) drawWave(ctx, q.x, q.y, s.k, host.t);
       });
@@ -212,9 +234,11 @@ export class ChairWallPiece implements StagePiece {
     }
     for (const l of this.lone) if (l.laid.x > x0 && l.laid.x < x1) {
       const s = l.run.seat;
+      if (l.laid.animal !== null && l.laid.down === undefined) { const a = animalOf(l.laid.animal); if (s.gone) drawColumn(ctx, l.laid.x, l.laid.y, l.laid.foot); else drawChair(ctx, l.laid.x, l.laid.y, a, s.k, s.eyes, p, s, 0, l.laid.foot, { one: true, ...moodOf(a, (s.trod - breath) / CHAIR.droop + 1, s.side) }); continue; }
       drawChair(ctx, l.laid.x, l.laid.y + l.run.low, l.laid.animal === null ? null : animalOf(l.laid.animal), s.k, seatEyes(s, breath), p, s, l.laid.down === undefined && s.trod >= breath - CHAIR.droop ? Math.sin(s.trod * 60) : 0, l.laid.foot);
     }
     for (const f of this.fallen) if (f.laid.x > x0 && f.laid.x < x1) drawFallenChair(ctx, f.laid, f.run, p);
+    for (const l of this.leaving) if (l.x > x0 - 200 && l.x < x1 + 200) drawLeaving(ctx, l, p);
   }
 }
 export const CHAIR_WALL_PIECE: PieceKind = { id: 'chairWall', start: (stage, host) => (stage.chairWalls?.length || stage.loneChairs?.length || stage.fallenChairs?.length ? new ChairWallPiece(stage, host.easy) : null) };

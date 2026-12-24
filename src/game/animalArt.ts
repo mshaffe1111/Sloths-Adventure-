@@ -7,7 +7,7 @@ export const ANIMALS = ['crocodile', 'hare', 'owl', 'bear', 'cat', 'frog', 'elep
 /** these two are seen from the side, looking to the right */
 export const FROM_THE_SIDE: ReadonlySet<number> = new Set([0, 7]);
 export interface AnimalInk { /** the animal */ fur: string; /** its pale parts: a muzzle, a beak, teeth */ pale: string; /** eyes lit */ light: string; ink: string }
-export interface AnimalLook { /** eyes open, 0 to 1 */ open: number; /** where they look, -1 to 1 */ x?: number; y?: number }
+export interface AnimalLook { /** eyes open, 0 to 1 */ open: number; /** where they look, -1 to 1 */ x?: number; y?: number; /** one eye only: the other stays shut */ one?: true }
 const TAU = Math.PI * 2;
 type C = CanvasRenderingContext2D;
 const dot = (c: C, x: number, y: number, r: number, f: string) => { c.fillStyle = f; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); };
@@ -16,7 +16,7 @@ const poly = (c: C, f: string, ...p: number[]) => { c.fillStyle = f; c.beginPath
 const line = (c: C, s: string, w: number, ...p: number[]) => { c.strokeStyle = s; c.lineWidth = w; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); c.moveTo(p[0], p[1]); for (let i = 2; i < p.length; i += 2) c.lineTo(p[i], p[i + 1]); c.stroke(); };
 /** an eye: shut it is a line, open a round light with a pupil that looks at him */
 function eye(c: C, x: number, y: number, r: number, k: AnimalInk, l: AnimalLook) {
-  if (l.open < 0.12) { c.strokeStyle = k.ink; c.lineWidth = 0.035; c.lineCap = 'round'; c.beginPath(); c.arc(x, y - r * 0.3, r * 0.85, 0.15 * Math.PI, 0.85 * Math.PI); c.stroke(); return; }
+  if (l.open < 0.12 || (l.one && x > 0)) { c.strokeStyle = k.ink; c.lineWidth = 0.035; c.lineCap = 'round'; c.beginPath(); c.arc(x, y - r * 0.3, r * 0.85, 0.15 * Math.PI, 0.85 * Math.PI); c.stroke(); return; }
   oval(c, x, y, r + 0.022, (r + 0.022) * (0.4 + 0.6 * l.open), k.ink);
   oval(c, x, y, r, r * l.open, k.light);
   dot(c, x + (l.x ?? 0) * r * 0.4, y + (l.y ?? 0) * r * 0.4 * l.open, r * 0.5 * Math.min(1, 0.5 + l.open), k.ink);
