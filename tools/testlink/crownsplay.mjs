@@ -143,8 +143,15 @@ const stair = async () => {
 };
 for (let i = 0; i < 4 && !(ok = await stair()); i++) misses++;
 say(`on the terrace  (${s.hp} hearts)`);
-// the dry dip: the first chair that leaves him, over ground
-for (const q of was.lone.filter((z) => z.animal !== null && z.x < s.flags[1].x)) { s = await walk(q.x - 188, 8); await wait(react); s = await hop(q.x, q.y); await picture('the dip'); if (!at(s, q)) { misses++; say(`missed the chair in the dip: at ${Math.round(s.x)}, ${Math.round(s.y)}`); } await wait(700); await picture('it feels him'); await wait(react); s = await hop(q.x + 205, q.y); if (s.y > q.y + 5) s = await hop(q.x + 215, q.y); }
+// the dry dip: the toucan's chair stands before its far side, the one way up out of it
+{
+  const q = was.lone.find((z) => z.animal !== null && z.x < s.flags[1].x);
+  s = await walk(q.x - 80, 8); s = await stands(); if (Math.abs(s.x - (q.x - 80)) > 20) s = await walk(q.x - 80, 8); await wait(react); await picture('the dip');
+  for (let i = 0; i < 6 && !(s.y < s.flags[1].y + 5 && s.x > q.x + 40); i++) {
+    s = await hop(q.x, q.y); if (!at(s, q)) { misses++; say(`missed the chair in the dip: at ${Math.round(s.x)}, ${Math.round(s.y)}`); s = await walk(q.x - 80, 8); continue; }
+    await picture('it feels him'); await wait(react); s = await hop(q.x + 110, s.flags[1].y);
+  }
+}
 // 4, 5 the look from the flag, then the channel: chair, chair, his five, the bank
 const flag = s.flags[1], edge = flag.x + 110, bankX = () => was.walls[1].x + 250 + 60, bankY = () => was.walls[1].floor; let tries = 0;
 for (; ok && going(); tries++) {
@@ -184,7 +191,7 @@ if (ok) {
   }
   say(`on the tenth; asked ${asked} times, ${wrongs} wrong on purpose  (${was.hp} hearts)`); await picture('the tenth');
   for (let i = 0; i < 3 && ok; i++) { await wait(react); s = await hop(eleventh.x, eleventh.y); if (at(s, eleventh)) break; }
-  if (at(s, eleventh)) { say('on the eleventh: he waits for it to go'); await wait(2600); await picture('the eleventh'); s = was; if (!at(s, eleventh)) { say('IT WENT'); ok = false; } s = await hop(eleventh.x + 215, eleventh.y - 40); } else { say(`missed the eleventh: at ${Math.round(s.x)}, ${Math.round(s.y)}`); ok = false; }
+  if (at(s, eleventh)) { say('on his own chair'); await picture('his own chair'); const y0 = was.y; for (let i = 0; i < 400 && was.y < y0 + 300; i++) { await wait(34); if (i === 20) await picture('all ten look'); if (i === 90) await picture('down it goes'); } s = await stands(); await wait(300); await picture('the room'); if (was.y < y0 + 300) { say('IT DID NOT GO DOWN'); ok = false; } else say(`it has gone down ${Math.round(was.y - y0)} with him`); } else { say(`missed the eleventh: at ${Math.round(s.x)}, ${Math.round(s.y)}`); ok = false; }
   await down(); await drag(40, 0, 34); for (let i = 0; i < 400 && !was.door; i++) await wait(STEP); await lift(); ok = ok && was.door;
 }
 s = await see(); say(ok ? `THE DOOR. Missed ${misses}, lost ${hearts} hearts` : `NOT AT THE DOOR: at ${Math.round(s.x)}, ${Math.round(s.y)}, missed ${misses}, lost ${hearts} hearts`); await picture('the end');

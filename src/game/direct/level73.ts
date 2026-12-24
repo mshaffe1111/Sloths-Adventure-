@@ -34,6 +34,9 @@ export const CHANNEL = { normal: { hops: [200, 150, 260], wall: 75 }, easy: { ho
 /** the dry dip before it: too wide to jump, its far side too high to climb, and the toucan's chair before that side, low enough to get on from the floor: it stands where he HAS to land (READ-1 ran under
  *  it, and learned nothing). A step on the near side leads back up. (px: how wide, how deep; the step; the seat under the terrace, and how far before the far side) */
 const DIP = { w: 410, deep: 240, step: 90, seat: 110, before: 62 } as const;
+/** HIS OWN CHAIR is the plug of a shaft (px from the last wall's side, and over the court): nobody can miss it, or fly past it from the tenth. It holds him a breath, all ten look at him, and it goes down
+ *  with him to a room with the door. `rim` the shaft's left wall, level with the seat; `mass` where the solid begins on its right, and how high; the room's floor and its ceiling */
+const SHAFT = { at: 390, seat: 1011, rim: 284, mass: 432, top: 1250, floor: 700, ceiling: 1000, end: 1000 } as const;
 /** THE GATE: the thick wall of the second court, right behind his five, its way in at the foot. Without it one double jump from the monkey carried him over the whole of his stair (READ-1, both ways up): no
  *  spacing cures that, from that height he comes further than any bank he could reach off his lowest chair. How high it stands, how high its way in is, how thick it is (px) */
 const GATE = { top: 760, way: 230, w: 100 } as const;
@@ -43,9 +46,9 @@ const petals = (...at: Array<readonly [number, number]>) => at.map(([x, y]) => (
 function lay73(s: Setting, seed = 1) {
   const easy = s === 'easy', C = CHANNEL[s], up = 1060, dip = 1540, edge = dip + DIP.w + 210;
   const low = F - rowsUp(CHAIR.cols - 1) * CHAIR.row - 60, frog = { x: edge + C.hops[0], y: low, animal: FROG }, elephant = { x: frog.x + C.hops[1], y: low - 20, animal: ELEPHANT }, monkey = { x: elephant.x + C.hops[2], y: low, animal: MONKEY };
-  const down = monkey.x + C.wall, bank = down + W + 17, second = down + W + 227, ten = second + 160, end = ten + 980, top = F - 1051, eleventh = { x: ten + 390, y: F - 1011 };
+  const down = monkey.x + C.wall, bank = down + W + 17, second = down + W + 227, ten = second + 160, end = ten + SHAFT.end, room = F - SHAFT.floor, eleventh = { x: ten + SHAFT.at, y: F - SHAFT.seat };
   const layout: DirectLayout = {
-    width: end, height: F + 400, spawn: { x: 200, floor: F }, exit: { x: ten + 800, floor: top }, gray: true, dotAway: true, fall: 'heart',
+    width: end, height: F + 400, spawn: { x: 200, floor: F }, exit: { x: ten + 860, floor: room }, gray: true, dotAway: true, fall: 'heart',
     beats: [
       {
         name: '1 the chair on its back', x0: 0, x1: up,
@@ -79,15 +82,18 @@ function lay73(s: Setting, seed = 1) {
       {
         name: '8 the ten', x0: ten, x1: end,
         // (solid under the sill past the ten: walking right under them led to an empty end)
-        floors: [slab(ten, ten + W + 20, T0, 24), slab(ten + W + 20, ten + 560, T0), slab(ten + 560, end, top)],
+        floors: [
+          slab(ten, ten + W + 20, T0, 24), slab(ten + W + 20, ten + SHAFT.mass, T0), slab(ten + SHAFT.rim, ten + SHAFT.at - CHAIR.w / 2, eleventh.y, SHAFT.seat - ledgeUp(1)),
+          slab(ten + SHAFT.mass, end, room), slab(ten + SHAFT.mass, end, F - SHAFT.top, SHAFT.top - SHAFT.ceiling),
+        ],
         chairWalls: [{ x: ten, floor: F, from: ['first', 'second'], mode: 'asks', shows: true, beyond: eleventh }], loneChairs: [{ ...eleventh, animal: null }],
-        petals: petals([ten + 620, top], [ten + 660, top]),
-        // (the great voice's third word, as he steps off the chair that did not go)
-        words: [{ word: 'STEP.', x: ten + 690, y: top - 220, near: 115 }],
+        petals: petals([ten + 500, room], [ten + 560, room]),
+        // (the great voice's third word, as he steps off his own chair)
+        words: [{ word: 'STEP.', x: ten + 640, y: room - 200, near: 150 }],
       },
     ],
   };
-  return { layout, marks: { court: F, terrace: T0, up, dip: [dip, dip + DIP.w] as const, edge, frog, elephant, monkey, down, bank, second, ten, eleventh, top } };
+  return { layout, marks: { court: F, terrace: T0, up, dip: [dip, dip + DIP.w] as const, edge, frog, elephant, monkey, down, bank, second, ten, eleventh, room } };
 }
 export const layout73 = (s: Setting, seed = 1): DirectLayout => lay73(s, seed).layout;
 export const MARKS_73 = { normal: lay73('normal').marks, easy: lay73('easy').marks } as const;

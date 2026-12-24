@@ -31,9 +31,9 @@ From the flag: **frog's chair, a gap, elephant's chair, a wider gap, then straig
 - **What makes him miss:** the top chair stands where HE put it, so the third hop is short in one run and long in the next. Whoever hops without looking lands in the water.
 - **It costs** a heart, and he is back at the flag one hop from the first chair, never more than 15 s back. Everything is whole again.
 - **If it costs too much or too little I move the two gaps.** Never the breath, never a second danger.
-- **THE BRAVE WAY** leaves from the third chair down: parrot's chair, monkey's chair, a ledge with the best find, then a plain hop to the bank. Two hops more over the same water.
+- **THE BRAVE WAY** leaves from the third chair down: toucan's chair, monkey's chair, a ledge with the best find, then a plain hop to the bank. Two hops more over the same water.
 
-**So the five who sit alone out here (pig, frog, elephant, parrot, monkey) are the five he brings home in the second carving.** No sixth face, no spare chair: ten, and the eleventh.
+**So the five who sit alone out here (pig, frog, elephant, toucan, monkey) are the five he brings home in the second carving.** No sixth face, no spare chair: ten, and the eleventh.
 
 ## The straight stretch I cut
 **The second half of the terrace, 300 px from the lone chair to the wall down.** It is flat, empty, and it is what lets him rest and then run off the end. The elephant's chair stands there instead. (The bank goes from 356 px to about 200 too.)
@@ -75,7 +75,7 @@ Seven animals, seven small ways of leaving, the same one breath. He goes DOWN, a
 
 **What changed against the page above, and why**
 - **All five who sit alone stand in the road; no brave way.** The seven were too cheap (0.08 hearts a run for the ordinary hand) and too short (the quickest 1:51). This is the lead's standing go for that case.
-- **The parrot's chair stands in a dry dip on the terrace.** Else the first chair that leaves him would have been over deadly water, untaught. Over the water: frog, elephant, monkey, then his own five.
+- **The toucan's chair stands in a dry dip on the terrace.** Else the first chair that leaves him would have been over deadly water, untaught. Over the water: frog, elephant, monkey, then his own five.
 - **The danger was decoration, and is not any more.** A thumb that held right and jumped, never looking, came over dry in 80 of 120 runs. His five chairs fill all five columns, so the wall catches whoever falls onto it, and no gate
   cures that (tried, and taken out). So the hops before it are uneven now, 200, 150, 260: 88 of 90 blind rhythms end in the water. A test holds 9 in 10, both settings.
 - From the flag the picture goes along the whole row once, if he stands still.

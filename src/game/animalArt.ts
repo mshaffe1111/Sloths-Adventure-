@@ -3,7 +3,7 @@
  * (chairArt.ts). Each is told by ONE big thing of its own, in its outline, so it is still itself at thirty pixels: jaws, long ears, two great round eyes, a pale muzzle, pointed ears; eyes on
  * top of the head, a trunk, a hooked beak and a crest, ears at the sides, a snout. NAMED STAND-INS, code-drawn flat, till their paint. A head fills a box one unit wide, its middle at 0, 0.
  */
-export const ANIMALS = ['crocodile', 'hare', 'owl', 'bear', 'cat', 'frog', 'elephant', 'parrot', 'monkey', 'pig'] as const;
+export const ANIMALS = ['crocodile', 'hare', 'owl', 'bear', 'cat', 'frog', 'elephant', 'toucan', 'monkey', 'pig'] as const;
 /** these two are seen from the side, looking to the right */
 export const FROM_THE_SIDE: ReadonlySet<number> = new Set([0, 7]);
 export interface AnimalInk { /** the animal */ fur: string; /** its pale parts: a muzzle, a beak, teeth */ pale: string; /** eyes lit */ light: string; ink: string }
@@ -77,7 +77,7 @@ const HEADS: Array<(c: C, k: AnimalInk, l: AnimalLook) => void> = [
     line(c, k.fur, 0.16, 0, 0.0, 0, 0.32, 0.12, 0.42); for (const y of [0.1, 0.19, 0.28]) line(c, k.ink, 0.02, -0.05, y, 0.05, y);
     for (const d of [-1, 1]) eye(c, 0.12 * d, -0.13, 0.05, k, l);
   },
-  // parrot: from the side, a hooked beak and a crest thrown up
+  // toucan (the lead, 12-23: a toucan everywhere): from the side, a great hooked beak and a crest thrown up
   (c, k, l) => {
     for (const [x, y] of [[-0.42, -0.36], [-0.26, -0.47], [-0.06, -0.49]]) line(c, k.fur, 0.1, -0.08, -0.16, x, y);
     oval(c, -0.08, 0.06, 0.3, 0.34, k.fur);
