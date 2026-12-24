@@ -33,7 +33,7 @@ YES = the lead has said yes (4:34 PM, or later where it says so). BUILT = in the
 | | 7-3 | "Searched the courtyard for relics ..." | Put ten chairs back in order. Didn't sit in a single one. (YES) |
 | | 7-6 | "The old floors fell in a step behind me ..." | Dug a hole upstairs. It fell out downstairs. I've started knocking first. |
 | | 7-7 | "Old things in the ruins, wrapped with care ..." | Pushed a stone home. It laughed at me the whole way. (YES) |
-| | 7-9 | "Fought through the Golem's hall ..." | I walked up and down on him all evening. He says it helped. (Matt decides, `w7-10-lines.txt`) |
+| | 7-9 | "Fought through the Golem's hall ..." | I walked up and down on him all evening. He says it helped. (Matt decides, `w7-10-lines.md`) |
 | `finds.ts` | 7-2, 7-8 | w7_note says "Brown Vines", w7_book "The Upper Temple" | the new name, once Matt has said yes |
 
 Fine as they are: the clues of 7-1, 7-3, 7-4, 7-5, 7-8, 7-9, 7-10 and the journal of 7-1, 7-4, 7-5, 7-8, 7-10.
