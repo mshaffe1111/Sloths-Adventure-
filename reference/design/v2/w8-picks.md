@@ -37,3 +37,9 @@ Matt picked the nine old games; four writers pitched all nine, alone; "I will le
 - **8-7: he is never furniture.** Three from one side, four from the other; the second bunch is walking while he still holds the first. A bridge is under 3 s because they trot.
 - **8-8: the first bump only opens one eye, the second wakes;** the middle of a bough is always free to bump. One bad bump never undoes a good minute.
 - **8-9: ONE LAW: whoever speaks, everybody comes, little ones and moths alike.** Every word is a bubble that flies there, so nothing is only a sound. He calls, and is gone from there before the moth is. Three little ones stay (the card promised a few); the smallest is the one with the night light.
+
+## RULED AT 4:20 PM, on SCOUT-W7's second telling of the night (w8-journey.md, w8-words.md, 752e8eb87)
+- **8-9 begins with the handing over of the watch,** no words: he opens his eyes in the hollow of 8-8, Dot still on its rim, holding one eye open with a wing. She sees he is awake, walks up his arm on to his head, turns round once and is asleep before she has sat down.
+- **The night light is LENT** (8-3: night monkeys sleep by day; morning is her bedtime). Six lights go up to bed in 8-4; the seventh sleeps at the bottom, dark. In 8-9 she peeps in, it yawns, and lights up.
+- **8-10's second round is 8-2 again:** a bloom on this side, a bloom on hers. The Monarch's nine pages as in w8-journey.md.
+- Dot is sent off in the first second of 8-1 and silent till 8-2; she counts aloud in 8-7 and slows down; no full moon in 8-5 before its last picture; the babies' nest in 8-8 hangs from a liana and never shakes; the shadow on the moon in 8-3 shuts all eyes for a breath.
