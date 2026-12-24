@@ -8,8 +8,9 @@ export const SAID = {
   breath: 2, says: 1.9, knock: 0.28, scratches: 1.6,
   /** the plain stone in the middle, low, walked up on: it has no face, and never moves */
   stone: { x0: 168, x1: 272, h: 24 },
-  /** they rise toward the middle: off the ledge with the thumb down he lands at a low place, never on the stone, where his own road would lie */
-  steps: [[50, 104, 86], [84, 146, 172], [132, 308, 258], [294, 356, 172], [336, 390, 86]] as ReadonlyArray<readonly [x0: number, x1: number, up: number]>,
+  /** they rise toward the middle: off the ledge with the thumb down he lands at a low place, never on the stone, where his own road would lie. (Each goes in under the next, further than DIRECT-54's:
+   *  our Pokey keeps his run in the air, and a plain hop up from one is on the next) */
+  steps: [[50, 122, 86], [84, 192, 172], [132, 308, 258], [248, 356, 172], [318, 390, 86]] as ReadonlyArray<readonly [x0: number, x1: number, up: number]>,
   /** low left, high in the middle, low right */
   places: [[24, 62], [220, 326], [416, 62]] as ReadonlyArray<readonly [x: number, up: number]>,
   sets: [[0], [1, 2], [0, 1, 2]] as ReadonlyArray<readonly number[]>,

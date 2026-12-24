@@ -20,9 +20,14 @@ export const RUNE = {
   falls: 1.1,
   /** THE BIG WAVE (SCOUT-W7): so long after the ring is down it comes out of the wall and takes him along to where the second round begins, and hurts nobody (s, px/s, px) */
   sweep: { after: 0.55, v: 330, h: 40 },
+  /** HE LIFTS HIM OUT: a moment, over to the hole, up, and set down in the middle, while the slabs go back one by one, tidily (s) */
+  lift: { waits: 0.7, over: 0.6, up: 0.9, sets: 0.5 },
+  /** HIS END: he scratches, for real, so long; a second of nothing; and then he says it (s) */
+  end: { waits: 0.6, scratches: 3.2, says: 4.8, for: 5 },
 } as const;
 export interface FightRow { /** the wall the rune is in: -1 the left one, 1 the right one */ side: -1 | 1; /** its middle over the floor (px) */ high: number; /** the slab, of the beat's own floors: its two ends */ slab: { x0: number; x1: number }; /** the second ring (golemHoles.ts): its slabs, how far down the lower floor is, and the heap the big wave leaves (px) */ under?: import('./golemHoles.ts').HolesRow & { deep: number; heap: { x0: number; x1: number; h: number } } }
-export type FightPart = 'game' | 'one' | 'broken' | 'two' | 'after';
+/** `broken`: ring one is down, the big wave; `after`: ring two is down, he lifts him out; `end`: the third too */
+export type FightPart = 'game' | 'one' | 'broken' | 'two' | 'after' | 'three' | 'end';
 export interface Wave { x: number; /** still swelling, for so long (s) */ wait: number; d: 1 | -1; v: number; /** it only rolls him over */ free: boolean; /** it takes the slab as it goes by */ takes: boolean; had: boolean }
 export type FightEvent = { what: 'wakes' | 'crack' | 'slab' | 'over' | 'mercy' } | { what: 'hurt'; x: number; free: boolean; by: 'hand' | 'wave' };
 export interface Landed { k: 'hop' | 'punch'; x: number; f: 1 | -1; hit: boolean; /** when he did it, and when it came back (s) */ did: number; at: number }

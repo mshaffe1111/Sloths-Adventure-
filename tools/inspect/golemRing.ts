@@ -105,10 +105,57 @@ export function holesPlay(name: string, setting: 'normal' | 'easy', seed: number
   }
   return { home: f.part === 'after', t: it.t - t0, game: 0, hearts: H.count.hearts, free: H.count.free, oofs: it.count.oofs, lives, before, holes: H.whole.filter((q) => !q).length, tocks: H.count.tocks, told: G.told.map((q) => `${(q.t - t0).toFixed(1)} ${q.what}`).join(', ') };
 }
+/** RING THREE, from the moment he is set down in the middle. `order`: does he know the road goes over the top; `stone`: does he stand on the plain stone while the giant speaks (each learned
+ *  after so many lost sentences, 99 never); `still`: how long he can stand still before his thumb moves again (s) */
+export const HANDS3: Record<string, { react: number; order: number; stone: number; still: number; never?: 'knocks' | 'stops' }> = {
+  'knows it': { react: 0.12, order: 0, stone: 0, still: 9 },
+  ordinary: { react: 0.3, order: 1, stone: 1, still: 9 },
+  child: { react: 0.5, order: 2, stone: 1, still: 5 },
+  'never learns': { react: 0.5, order: 99, stone: 99, still: 5 },
+  'never knocks': { react: 0.3, order: 0, stone: 0, still: 9, never: 'knocks' },
+  'never stops': { react: 0.3, order: 0, stone: 0, still: 0, never: 'stops' },
+};
+export function saidPlay(name: string, setting: 'normal' | 'easy', seed: number, most = 150): RingPlay & { tries: number[]; hops: number } {
+  const h = HANDS3[name], d = dice(seed), r = mortal(setting), p = r.p, R = RING_ROW, F = R.floor, G = (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'copyHand') as GolemPiece, f = G.fight, it = G.it, S = G.said!;
+  f.awake = true; f.part = 'broken' as typeof f.part;
+  for (let i = 0; i < 400 && f.part !== 'two'; i++) r.frame({});
+  // (down through a hole, and all three places done)
+  G.holes!.done = true; f.part = 'after' as typeof f.part;
+  for (let i = 0; i < 400 && f.part !== 'three'; i++) r.frame({});
+  const t0 = it.t, X = (x: number) => R.x0 + x;
+  let order: number[] = [], side = 1, rest = h.react, lost = 0, stand = 220, stood = 0, hops = 0, lives = 0, hp = p.hp, set = -1, air = 0;
+  const again = () => { const over = lost >= h.order, on = lost >= h.stone; const s = [...S.asks]; if (s.length === 3) order = over ? (d() < 0.5 ? [0, 1, 2] : [2, 1, 0]) : s.sort(() => d() - 0.5); else order = over ? s.sort((a, b) => b - a) : s.sort(() => d() - 0.5); side = order[0] === 0 ? -1 : 1; stand = on ? 220 : [220, 60, 380, 150, 290][Math.floor(d() * 5)]; stood = 0; };
+  while (it.t - t0 < most && f.part === 'three') {
+    if (S.set !== set) { set = S.set; again(); }
+    const pad: Pad = {}, x = p.x - R.x0, up = F - p.y, far = (to: number, near = 9) => { const m = to - x; if (Math.abs(m) > near) pad[m > 0 ? 'right' : 'left'] = true; return Math.abs(m) <= near; }, lostWas = S.count.hearts + S.count.free + S.count.walked, saidWas = S.count.said;
+    rest -= DT; air -= DT;
+    if (!G.limp && rest <= 0) {
+      const next = order.find((q) => !S.knocks.some((k) => k.q === q));
+      if (h.never === 'knocks') { far(110 + 100 * Math.sin(it.t), 4); }
+      else if (!p.grounded) { if (air > 0) pad.jump = true; if (Math.abs(p.vx) > 60 && air <= 0) pad[p.vx > 0 ? 'left' : 'right'] = true; }
+      else if (next === undefined) { if (up > 60) far(side * (S.knocks.at(-1)!.q === 1 ? 1 : 1) < 0 ? 430 : 10, 4); else if (h.never === 'stops') far(220 + 60 * Math.sin(it.t * 3), 4); else if (far(stand)) { stood += DT; if (stood > h.still && S.mode === 'says') { pad.left = true; stood = 0; } } }
+      else if (next === 1) {
+        // (up the stairs on the side he is on: to where the next one is over his head, stop, hop)
+        const s = x < 220 ? -1 : 1, m = (v: number) => (s > 0 ? v : 440 - v), at = up < 50 ? 354 : up < 130 ? 337 : up < 220 ? 298 : 0;
+        if (!at) { if (far(220)) { pad.punch = true; rest = h.react; } } else if (far(m(at), 6) && Math.abs(p.vx) < 20) { pad.jump = pad.press = true; air = 0.3; hops++; rest = 0.05; }
+      } else if (up > 60) far(next === 0 ? 10 : 430, 4);
+      else if (far(next === 0 ? 30 : 410, 12)) { if (p.facing === (next === 0 ? -1 : 1)) { pad.punch = true; rest = h.react; } else pad[next === 0 ? 'left' : 'right'] = true; }
+    }
+    r.frame(pad);
+    if (S.count.hearts + S.count.free + S.count.walked > lostWas || (S.count.said > saidWas && S.set === set)) { lost++; again(); rest = h.react * 2; }
+    if (p.hp > hp + 1) lives++; hp = p.hp;
+  }
+  return { home: f.part === 'end', t: it.t - t0, game: 0, hearts: S.count.hearts, free: S.count.free, oofs: it.count.oofs, lives, before: null, tries: [...S.tries], hops, told: G.told.filter((q) => q.t >= t0).map((q) => `${(q.t - t0).toFixed(1)} ${q.what}`).join(', ') };
+}
 if (process.argv[1]?.endsWith('golemRing.ts')) {
   const a = process.argv.slice(2);
   if (a[0] === '--trace') console.log(ringPlay(a[1], a[2] as 'normal', Number(a[3])));
   else if (a[0] === '--trace2') console.log(holesPlay(a[1], a[2] as 'normal', Number(a[3])));
+  else if (a[0] === '--trace3') console.log(saidPlay(a[1], a[2] as 'normal', Number(a[3])));
+  else if (a[0] === '--three') for (const s of ['normal', 'easy'] as const) for (const name of Object.keys(HANDS3)) {
+    const N = Number(a[1] ?? 30), P = Array.from({ length: N }, (_, k) => saidPlay(name, s, k + 1, HANDS3[name].never ? 25 : 200)), T = P.filter((q) => q.home).map((q) => q.t).sort((x, y) => x - y), m = (g: (q: (typeof P)[0]) => number) => (P.reduce((x, q) => x + g(q), 0) / N).toFixed(1);
+    console.log('ring three', s.padEnd(7), name.padEnd(13), `home ${T.length}/${N} | s ${T.length ? `${T[T.length >> 1].toFixed(0)}, the slowest ${T.at(-1)!.toFixed(0)}` : '-'} | sentences ${[0, 1, 2].map((i) => m((q) => q.tries[i])).join(' + ')} | hearts ${m((q) => q.hearts)}, hops ${m((q) => q.hops)}`);
+  }
   else if (a[0] === '--two') for (const s of ['normal', 'easy'] as const) for (const name of Object.keys(HANDS2)) {
     const N = Number(a[1] ?? 30), P = Array.from({ length: N }, (_, k) => holesPlay(name, s, k + 1, HANDS2[name].never ? 20 : 120)), T = P.filter((q) => q.home).map((q) => q.t).sort((x, y) => x - y), m = (g: (q: (typeof P)[0]) => number) => (P.reduce((x, q) => x + g(q), 0) / N).toFixed(1), B = P.filter((q) => q.before);
     console.log('ring two', s.padEnd(7), name.padEnd(13), `home ${T.length}/${N} | s ${T.length ? `${T[T.length >> 1].toFixed(0)}, the slowest ${T.at(-1)!.toFixed(0)}` : '-'} | hearts ${m((q) => q.hearts)}, for nothing ${m((q) => q.free)}, lives ${m((q) => q.lives)}, holes ${m((q) => q.holes)}, knocks in the dark ${m((q) => q.tocks)} | copies before the first heart, at least ${B.length ? Math.min(...B.map((q) => q.before!.copies)) : '-'}`);

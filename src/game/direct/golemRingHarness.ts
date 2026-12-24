@@ -3,6 +3,7 @@
  * (generalitycheck.ts exempts *Harness.ts): it names its id. The minute that hurts nobody, and round 1. The room is ENG-W7DIG's (golemHarness.ts), turned round: the rune is in the left-hand
  * wall, for the vine hangs on the right-hand one; the slab stands between them.
  */
+import { SAID } from '../golemSentence.ts';
 import type { DirectLayout, Floor, Setting } from './lay.ts';
 
 export const GOLEM_RING_TOY = '7-76';
@@ -22,6 +23,9 @@ export function golemRingLayout(_s: Setting): DirectLayout {
         // (what lies below of each slab once it has fallen: low tiers, as the slab's; and the heap)
         ...[0, 1, 2, 3, 4].flatMap((i) => [0, 1, 2].map((k) => block(U.x + i * U.w + 4 + k * 5, U.x + (i + 1) * U.w - 4 - k * 5, L - (S.h / 3) * (k + 1), S.h / 3))),
         block(U.heap.x0, U.heap.x1, F - U.heap.h, U.heap.h),
+        // (the third ring's: its stairs, and the plain stone in the middle, in low tiers)
+        ...SAID.steps.map(([a, b, up]) => block(R.x0 + a, R.x0 + b, F - up, 20)),
+        ...[0, 1, 2].map((k) => block(R.x0 + SAID.stone.x0 + k * 7, R.x0 + SAID.stone.x1 - k * 7, F - (SAID.stone.h / 3) * (k + 1), SAID.stone.h / 3)),
         ...[0, 1, 2].map((k) => block(S.x - S.w / 2 + k * 12, S.x + S.w / 2 - k * 12, F - (S.h / 3) * (k + 1), S.h / 3)),
       ],
       climbs: [{ x: R.vine.x, top: F - R.vine.high, bottom: F }],
