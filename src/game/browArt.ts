@@ -1,4 +1,5 @@
 /** THE BROW, DRAWN GRAY (brow.ts; pieces/browRoom.ts): SCOUT-W7's drawing (design/v2/w7-brow-page/brow.js, af4694d67), x and y from the middle of the face's top at rest. Stand-ins */
+import { canvasLost } from './canvasLost.ts';
 import { angle, BEAD, beadAt, BODY, breathOf, BROW, END, FACE, FLOOR, gripAt, LEDGE, levelOf, PARTS, topOf, WORDS, type BrowRun, type PartName } from './brow.ts';
 
 const G = '#4a5361', GD = '#2a2f39', GL = '#69e0d2', GOLD = '#ffd98a', IN = '#161a22';
@@ -96,6 +97,19 @@ export function drawBrowWalls(c: Ctx) {
   for (const d of [-1, 1]) for (let i = -8; i * 120 < FLOOR; i++) for (const k of [0, 1]) box(c, d < 0 ? -H - 700 * (k + 1) : H + 700 * k, i * 120, 698, 114, 6, '#2b323f', '#1a1f28');
   c.fillStyle = '#2b323f'; c.fillRect(-H - 1400, FLOOR + 6, FACE.hall + 2800, 900);
 }
+/** a word's light, made once (a blur drawn each frame is not allowed: PERFORMANCE-RULES) */
+const GLOW = 34, glows = new Map<string, HTMLCanvasElement>();
+function glowOf(word: string, w: number): HTMLCanvasElement | null {
+  const old = glows.get(word);
+  if (old && !canvasLost(old, 'brow words')) return old;
+  if (typeof document === 'undefined') return null;
+  const v = document.createElement('canvas'); v.width = Math.ceil(w) + GLOW * 2; v.height = 50 + GLOW * 2;
+  const g = v.getContext('2d'); if (!g) return null;
+  g.font = "700 38px 'Outfit', sans-serif"; g.fillStyle = GOLD; g.shadowColor = GOLD; g.shadowBlur = 28;
+  for (let i = 0; i < 2; i++) g.fillText(word, GLOW, GLOW + 38);
+  glows.set(word, v);
+  return v;
+}
 /** GOOD., and then the whole sentence on the wall over him */
 export function drawWords(c: Ctx, s: BrowRun) {
   if (s.done < END.good) return;
@@ -106,7 +120,7 @@ export function drawWords(c: Ctx, s: BrowRun) {
     let x = -(w.reduce((a, b) => a + b, 0) + (row.length - 1) * 18) / 2;
     row.forEach((z, i) => {
       const at = z === 'GOOD.' ? END.good : END.words + n++ * END.each, on = ease(u(s.done, at, at + 0.35));
-      if (on > 0) { c.save(); c.globalAlpha *= on; c.shadowColor = GOLD; c.shadowBlur = 4 + 26 * on * (1 - u(s.done, at + 0.35, at + 1.1)); c.fillText(z, x, topOf(s) - 172 + k * 50); c.restore(); }
+      if (on > 0) { const g = glowOf(z, w[i]), y = topOf(s) - 172 + k * 50; c.save(); c.globalAlpha *= on; if (g) { const b = 0.25 + 0.75 * (1 - u(s.done, at + 0.35, at + 1.1)); c.save(); c.globalAlpha *= b; c.drawImage(g, x - GLOW, y - 38 - GLOW); c.restore(); } c.fillText(z, x, y); c.restore(); }
       x += w[i] + 18;
     });
   });
