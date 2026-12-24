@@ -1,10 +1,11 @@
-/** 7-7 WHOLE, IN GRAY (DIRECT-62; heavyHarness.ts, toy 7-57): the rooms are the ones ENG-W6HERD's hand and DIRECT-54's solver proved, one behind the other in the ruled order, and the whole is walked in one go */
+/** 7-7 WHOLE, IN GRAY (DIRECT-62; level77.ts, toy 7-57): the rooms are the ones ENG-W6HERD's hand and DIRECT-54's solver proved, one behind the other in the ruled order, and the whole is walked in one go */
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { layRoom, type BrinkRoom } from './direct/brinkLay.ts';
-import { HEAVY_ROOMS, HEAVY_TOY, heavyLayout, isRest, LINES_77, thornGateSpot } from './direct/heavyHarness.ts';
+import { HEAVY_ROOMS, HEAVY_TOY, heavyLayout, isRest, LINES_77, PETALS_77, thornGateSpot } from './direct/level77.ts';
 import { GameEngine } from './engine.ts';
+import { groundIn } from './protoArt.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { grayLook } from './pieces/grayPiece.ts';
 import type { RollerPiece } from './pieces/rollerPiece.ts';
@@ -18,8 +19,11 @@ const own = (r: (typeof rows)[number]) => { const x = r.edges!.bounds[0], v = (r
 test('the great hand and its rooms in the ruled order, each the proved one, moved along and nothing else; the rest and its flag before the judged one', () => {
   assert.deepEqual(HEAVY_ROOMS.map((q) => q.n), ['hand', '1', '2', '3', '4', 'rest', '6', 'arms']);
   HEAVY_ROOMS.forEach((q, i) => assert.equal(own(rows[i]), own(layRoom(q, 500, 1000).rollers[0]), `room ${q.n}`));
-  const rest = HEAVY_ROOMS.findIndex(isRest), flags = heavyLayout('normal').beats.flatMap((b) => b.flags ?? []);
-  assert.ok(flags.length === 2 && flags[0].x > rows[rest].edges!.bounds[1] + 60 && flags[0].x < rows[rest + 1].edges!.bounds[0] - 60);
+  const rest = HEAVY_ROOMS.findIndex(isRest), L = heavyLayout('normal'), flags = L.beats.flatMap((b) => b.flags ?? []).map((f) => f.x), door = (n: string) => rows[HEAVY_ROOMS.findIndex((q) => q.n === n)].edges!.bounds;
+  assert.ok(flags.some((x) => x > rows[rest].edges!.bounds[1] + 60 && x < rows[rest + 1].edges!.bounds[0] - 60), 'one at the rest');
+  // (the lead's rule: a lost life never costs more than some 30 s. After every second room, on the slope's top, behind its wall)
+  assert.ok(flags.some((x) => x > door('1')[1] && x < door('2')[0] - 90) && flags.some((x) => x > door('3')[1] && x < door('4')[0] - 90) && flags.some((x) => x > door('arms')[1] && x < door('arms')[1] + 90));
+  [0, ...flags].forEach((x, k, all) => { if (k) assert.ok(x - all[k - 1] > 0 && x - all[k - 1] < 2300, `${x - all[k - 1]} px between two flags`); }); assert.ok(L.exit!.x - flags.at(-1)! < 2000 && flags.every((x) => Math.abs(x - thornGateSpot().x) >= 200));
 });
 
 test('room 1: he comes up behind the little one the way he walks, so the push that offers itself is the wrong edge', () => {
@@ -213,4 +217,22 @@ test('the Thorn Gate is seen from the way: whoever walks by under it has all of 
     let seen = 0; for (let k = 0; k < 150 && p.x < W.rows[2].edges!.bounds[0]; k++) { sim.frame({ right: true }); const x = (g.x - e.camera.x) * e.zoom, y = (g.floor - 40 - e.camera.y) * e.zoom, r = 43 * e.zoom; if (x > r && x < w - r && y - r > (w > h ? 68 : 118)) seen += 1 / 30; }
     assert.ok(seen >= 1, `${w} by ${h}: ${seen.toFixed(1)} s`);
   }
+});
+
+test('no hole in the ground of a long slope, wherever its squares fall: each one under it is painted (a square with no bank within 300 px was taken for empty, 12-24)', () => {
+  const E = rows[rows.length - 1].edges!, way = { ...E.arms!.way, head: 0 }, banks = [{ x: way.x0 - 90, y: way.y0, width: 90 }, { x: way.x1, y: way.y1, width: 600 }];
+  for (let off = 0; off < 256; off += 16) for (let x = Math.floor((way.x0 + off) / 256) * 256; x < way.x1 + off; x += 256) {
+    const at = (q: { x: number }) => ({ ...q, x: q.x + off }) as (typeof banks)[number];
+    assert.ok(groundIn(banks.map(at), [{ ...way, x0: way.x0 + off, x1: way.x1 + off }], x, 1024, 256), `${off}: the square at ${x}`);
+  }
+  assert.ok(!groundIn(banks, [way], way.x1 + 4000, 1024, 256)); assert.ok(!groundIn(banks, [way], way.x0 + 400, 200, 256), 'the air over it');
+});
+
+test('petals: never more than two screens without one (Matt, 10-30), and none where it could speak for a wrong lean: not in the judged room, by the Thorn Gate, or where the giant sleeps; none on a stone', () => {
+  const L = heavyLayout('normal'), P = L.beats.flatMap((b) => b.petals ?? []), xs = [L.spawn!.x, ...P.map((q) => q.x), L.exit!.x], door = (n: string) => rows[HEAVY_ROOMS.findIndex((q) => q.n === n)].edges!;
+  assert.equal(P.length, Object.values(PETALS_77).flat().length); xs.forEach((x, k) => { if (k) assert.ok(x - xs[k - 1] > 0 && x - xs[k - 1] <= 2080, `${x - xs[k - 1]} px bare`); });
+  const [a, b] = door('6').bounds, g = thornGateSpot(), giant = door('arms').arms!.way.x0;
+  for (const q of P) assert.ok(!(q.x > a && q.x < b) && Math.abs(q.x - g.x) > 200 && q.x < giant + 200, `${q.x}`);
+  // (each stone where it lies at the start: its middle, and the floor under it, the harness's own numbers)
+  for (const q of P) HEAVY_ROOMS.forEach((r, i) => { for (const s of r.stones) assert.ok(Math.abs(rows[i].edges!.bounds[0] + s.mid - q.x) >= 70 || Math.abs(1000 - s.up - q.floor) > 160, `a petal on the stone of room ${r.n}, ${s.mid}`); });
 });

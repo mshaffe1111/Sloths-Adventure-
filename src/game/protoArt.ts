@@ -110,6 +110,36 @@ export function setGroundStacks(z: readonly StackZone[] | undefined, rivers?: Re
   stackRivers = stackZones.length ? rivers ?? [] : [];
   stackWaters = stackRivers.map((r) => ({ x0: r.x0, x1: r.x1, top: r.surfaceY, foot: riverPaintFoot(r.surfaceY, !!(r as { safe?: unknown }).safe) }));
 }
+/** THE GROUND'S SLOPES: he walks one on a fine stair of thin floors (roller.ts), and the ground under it is painted here, whole, from the thin end of the floor above it (`head` px) to its foot, with the
+ *  soil and lip of the banks it runs between: into the ground's own squares, so it costs a frame nothing. engine.ts sets them at a stage's start; none: the ground is drawn exactly as before */
+export interface GroundSlope { x0: number; x1: number; y0: number; y1: number; head: number }
+let groundSlopes: readonly GroundSlope[] = [];
+export function setGroundSlopes(q: readonly GroundSlope[] | undefined): void { groundSlopes = q ?? []; }
+/** whether the slopes stand in painted ground now (else who laid them draws his own) */
+export const slopesPainted = (): boolean => groundSlopes.length > 0 && groundOn && protoArtReady() && warmGround(kitWorld);
+const slopeSpan = (q: GroundSlope): [number, number] => (q.y1 > q.y0 ? [q.x0 - q.head, q.x1] : [q.x0, q.x1 + q.head]);
+/** does any ground's paint reach the square `size` wide at x, y: a bank's (its soil on down out of sight, its lip and ends up to 140 over it and 300 past it), or a slope's (under a long one lies no bank for 960 px,
+ *  and a square in its middle was taken for empty: a hole in 7-7's way down, 12-24) */
+export const groundIn = (banks: ReadonlyArray<{ x: number; y: number; width: number }>, slopes: readonly GroundSlope[], x: number, y: number, size: number): boolean =>
+  banks.some((p) => p.x - 300 < x + size && p.x + p.width + 300 > x && p.y - 140 < y + size) || slopes.some((q) => slopeSpan(q)[0] - 10 < x + size && slopeSpan(q)[1] + 10 > x && Math.min(q.y0, q.y1) - 140 < y + size);
+/** the ground of one slope: its soil on in the world's own tiles, its lip leaned with it; the banks at both ends are closed towards it (drawGround) */
+function drawSlopeGround(ctx: CanvasRenderingContext2D, q: GroundSlope, view: { x0: number; x1: number; y0?: number; y1?: number }): void {
+  const w = kitWorld, [a, b] = slopeSpan(q), top = Math.min(q.y0, q.y1), foot = Math.max((view.y1 ?? 0) + 40, Math.max(q.y0, q.y1) + 60), t0 = soilTopAt(w, q.y0), t1 = soilTopAt(w, q.y1);
+  if (offSquare(a - 10, top - 140, b + 10, Infinity)) return;
+  ctx.save(); ctx.beginPath(); ctx.moveTo(a - 1, t0); ctx.lineTo(q.x0, t0); ctx.lineTo(q.x1, t1); ctx.lineTo(b + 1, t1); ctx.lineTo(b + 1, foot); ctx.lineTo(a - 1, foot); ctx.closePath(); ctx.clip();
+  const sy = (q.y0 + q.y1) / 2, x0 = Math.max(a - 1, view.x0 - 20), x1 = Math.min(b + 1, view.x1 + 20);
+  drawSoil(ctx, w, x0, x1, top, foot + 2, sy + DEPTH_BELOW * depthView, sy - DEPTH_ABOVE * depthView, true, groundDepth ?? undefined);
+  ctx.restore();
+  // (its lip: along the thin end as it lies, then leaned down the slope; the strip runs on from the world's origin, so no joint shows)
+  const lip = (l: number, r: number, y: number, k: number) => {
+    if (r - l < 1) return;
+    ctx.save(); if (k) ctx.transform(1, k, 0, 1, 0, -k * l);
+    ctx.beginPath(); ctx.rect(l - 0.5, y - 120, r - l + 1, 260); ctx.clip();
+    drawLip(ctx, w, l - 1, r + 1, y, view); shadeLip(ctx, w, Math.max(l - 1, view.x0 - 20), Math.min(r + 1, view.x1 + 20), y, sy + DEPTH_BELOW * depthView, sy - DEPTH_ABOVE * depthView, groundDepth ?? undefined);
+    ctx.restore();
+  };
+  lip(a - 1, q.x0, q.y0, 0); lip(q.x0, q.x1, q.y0, (q.y1 - q.y0) / (q.x1 - q.x0)); lip(q.x1, b + 1, q.y1, 0);
+}
 /**
  * The ceilings over a river of an upper leg (its surface above the line all along x0..x1), or null: engine.ts drawRivers ends the river's
  * water, bed and soil there (clipAboveLines) and draws the underside on its soil (riverUnderside), as each bank's earth ends (drawGround).
@@ -2321,8 +2351,11 @@ function drawGround(ctx: CanvasRenderingContext2D, platforms: Platform[], banks:
     shadeUpTo(p.y);
     // (none of its paint in this square: paintTile's own reach, 300 past its ends and 140 over its top, and on down out of sight)
     if (offSquare(p.x - 300, p.y - 140, p.x + p.width + 300, Infinity)) continue;
-    const how = bankOpen(p, banks, sig, cs);
-    if (!how) continue;
+    const plain = bankOpen(p, banks, sig, cs);
+    if (!plain) continue;
+    // (a slope begins or ends at this bank: closed there, the slope's own ground runs on from it)
+    const meets = (x: number, end: 0 | 1) => groundSlopes.some((q) => Math.abs(x - slopeSpan(q)[end]) < 2);
+    const how = groundSlopes.length ? { ...plain, open: { ...plain.open, left: plain.open.left && !meets(p.x, 1), right: plain.open.right && !meets(p.x + p.width, 0) } } : plain;
     // (a bank a stacked leg runs under: all its paint is clipped clear of the air under the ceiling, its underside drawn on its soil)
     const over = cs.length ? ceilingsOver(p, cs) : [];
     if (over.length) {
@@ -2358,6 +2391,7 @@ function drawGround(ctx: CanvasRenderingContext2D, platforms: Platform[], banks:
       drawUnderside(ctx, kitWorld, p, over, view, { l: open('l'), r: open('r') });
     }
   }
+  for (const q of groundSlopes) if (slopeSpan(q)[1] > view.x0 - 80 && slopeSpan(q)[0] < view.x1 + 80) drawSlopeGround(ctx, q, view);
   // (gen2 World 1's dip pockets, over the banks: painted soil edge to edge under their lip, so a pocket reads as a soil hollow, not a
   // grey window; isPocket needs ownLook, which only gen2 World 1 sets, so every other stage draws as before)
   // (painted here, into the ground's squares, its darkening laid from the ground line as its banks' is: drawn live over the squares,
@@ -3049,7 +3083,7 @@ function paintTile(platforms: Platform[], banks: Platform[], cx: number, cy: num
   // stage's bough only reaches its own thickness and a little under)
   if (groundLook === 'bough') {
     if (!banks.some((p) => p.x - 120 < x + CHUNK && p.x + p.width + 120 > x && p.y - 40 < y + CHUNK && p.y + BOUGH_THICK + 60 > y)) return null;
-  } else if (!banks.some((p) => p.x - 300 < x + CHUNK && p.x + p.width + 300 > x && p.y - 140 < y + CHUNK)) return null;
+  } else if (!groundIn(banks, groundSlopes, x, y, CHUNK)) return null;
   const size = Math.ceil((CHUNK + 2 * CHUNK_PAD) * scale);
   const cv = document.createElement('canvas');
   cv.width = cv.height = size;

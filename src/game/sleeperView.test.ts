@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import './headlessDom.ts';
 import { layDirect } from './direct/lay.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
-import { HEAVY_ROOMS, HEAVY_TOY, heavyLayout } from './direct/heavyHarness.ts';
+import { HEAVY_ROOMS, HEAVY_TOY, heavyLayout } from './direct/level77.ts';
 import { leanToyLayout } from './direct/leanHarness.ts';
 import { roomLaid, sleeperView } from './sleeperView.ts';
 import { validateStage } from './levelCheck.ts';
