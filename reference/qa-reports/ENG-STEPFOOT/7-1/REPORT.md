@@ -107,3 +107,10 @@ His foot on the first sets it off after the usual 1.1 s; each next one goes in i
 **Checked:** 4 new tests, 8 planted faults red. With the wave put into 7-1's own ten tiles (not committed): its level tests and the tiles', 30 green. On b1decaf7a, the same change on my own base: 286 tests green, lock moved 0, draw limits 4 of 4. **Not checked:** heard by nobody, on no phone; no person has played it.
 
 **Upright (8a3109e90e453a3757f0bc7ff591cc102264bf82, on t-direct-64's 46e7b9f43; 7:52 PM):** the falling tiles were off the left edge. While the wave runs and he is on its road the view now keeps 230 px behind him and 150 before him. Picture: `loose-road-upright.jpg`. 33 tests green, DIRECT-64's level with it; draw check not run on it.
+
+## The landing line changed 5-8, and is cured (738dfbdb3b03437497443d212f1bed4135cb0dfc, on b7e2e91b0; 8:36 PM)
+REL-52's find. My engine line of 4a13f8db8 ("a jump that falls a little short is not nudged on to a top another block stands on") was meant for a shut gate's hidden top. World 5's flowers are pairs, a plank and its own bloom, which rises 30 px over it: with the bloom up, the plank no longer caught a jump that fell a few px short.
+- **Can a player skip the moonflowers near x 16,650? No.** Only the search got there: one catch missed at x 10,696 sent it another way, and by luck it stood near the dark flower at x 15,349 until that had lit its three steps, as it does for everybody.
+- **What a player did feel:** in 5-8 a jump up to a few px short of a plank under its risen bloom fell past it. That is gone: the line now holds for gates only (`Platform.shuts`, set by faceStone.ts and greatDoor.ts and nothing else), so no other level is touched.
+- **Checked:** w5ReachPieces 8 of 8, its test untouched; 53 tests of the gates and tiles, one red without the line; the same on t-direct-64 with 7-1 whole, 42 green.
+- **Why my wide run did not show it:** the test was red on 4a13f8db8 already. It is on my list of 770 test files; I ran 485 of them and said so, but not that this one was not among them.
