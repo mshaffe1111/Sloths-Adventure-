@@ -55,9 +55,10 @@ if (!Number.isInteger(partI) || !Number.isInteger(partN) || partN < 1 || partI <
   process.exit(1);
 }
 // (--fixture 7-52: a level that is still a toy, judged by the same rules before it is registered: generateAllLevels does not know it)
-const toys = arg('--fixture')?.split(',');
-const { buildThreadFixtureStage, threadFixtureLevel } = await import('../../src/game/threadFixtureStage.ts');
-const all = toys ? toys.map((id) => threadFixtureLevel(id)) : generateAllLevels().filter((c) => !c.secret && (!only || only.includes(c.id)));
+// (a name no toy has fails, and so does none at all: threadFixtureLevel makes World 3's first toy of it, and that one passed in its place. REL-52, 12-23)
+const toys = process.argv.includes('--fixture') ? (arg('--fixture') ?? '').split(',') : undefined;
+const { buildThreadFixtureStage, threadFixtureLevel, toyLayoutOf } = await import('../../src/game/threadFixtureStage.ts');
+const all = toys ? toys.filter((id) => toyLayoutOf(id)).map((id) => threadFixtureLevel(id)) : generateAllLevels().filter((c) => !c.secret && (!only || only.includes(c.id)));
 const levels = all.filter((_, i) => i % partN === partI);
 const shares = Array.from({ length: partN }, (_, k) => all.filter((_, i) => i % partN === k).length);
 console.log(`paintcheck: stages per part ${shares.map((n, k) => `${k}/${partN}: ${n}`).join(', ')}; this run part ${partI}/${partN}`);
@@ -175,12 +176,12 @@ for (const l of newLines) console.log(`NEW: ${l}`);
 for (const k of stale) console.log(`FIXED, still listed (take it off ${path.basename(KNOWN_FILE)}): ${k}`);
 for (const k of depthStale) console.log(`FIXED, still listed (take it off ${path.basename(DEPTH_FILE)}): ${k}`);
 const unbuilt = [...byStage].filter(([, r]) => r.builds === 0).map(([id]) => id);
-const missing = (only ?? []).filter((id) => !all.some((c) => c.id === id));
+const missing = (toys ?? only ?? []).filter((id) => !all.some((c) => c.id === id));
 for (const id of unbuilt) console.log(`EMPTY: ${id} had 0 builds (an empty seed list?): checked nothing`);
-for (const id of missing) console.log(`EMPTY: --stages ${id} is no stage: checked nothing`);
+for (const id of missing) console.log(toys ? `EMPTY: --fixture '${id}' is no toy laid here (threadFixtureStage.ts TOYS): checked nothing` : `EMPTY: --stages ${id} is no stage: checked nothing`);
 const empty = builds === 0 || unbuilt.length > 0 || missing.length > 0;
 const breach = newLines.length + stale.length + depthStale.length;
-if (empty) console.log(`paintcheck: FAIL, checked nothing: ${builds} builds of ${levels.length} stages, ${unbuilt.length} stages with 0 builds, ${missing.length} --stages ids that are no stage (R-165.330)`);
+if (empty) console.log(`paintcheck: FAIL, checked nothing: ${builds} builds of ${levels.length} stages, ${unbuilt.length} stages with 0 builds, ${missing.length} ${toys ? '--fixture names that are no toy' : '--stages ids that are no stage'} (R-165.330)`);
 if (breach) console.log(`paintcheck: FAIL, ${newLines.length} new breach lines, ${stale.length + depthStale.length} fixed ids still listed`);
 if (!empty && !breach) console.log(`paintcheck: PASS, no new painted style falls through to code terrain (${[...seen.keys()].filter((k) => known.has(k)).length} known ids seen, R-165.292; ${[...depthSeen.keys()].filter((k) => depthKnown.has(k)).length} known depth steps seen, R-165.487)`);
 process.exit(empty || breach ? 1 : 0);
