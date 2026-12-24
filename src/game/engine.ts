@@ -146,7 +146,7 @@ import { DUG, dugCatch, dugGrab, dugStep, dugTurnTo, holdsOn, type DugHall, type
 import { oneScreenView } from './oneScreen.ts'; // (ENG-W6LIGHTS)
 import { CLAW, clawCatch, clawStep, clawUnder, isTop, type ClawRoot, type ClawState } from './clawRoot.ts'; // (ENG-W6CLAW)
 import type { OpenWaterPiece } from './pieces/openWaterPiece.ts'; // (ENG-SWIM)
-import { startTravel, stepTravel, travelEye, type Travel, type TravelRow } from './lookAlong.ts'; // [ENG-W6TIDE]
+import { sayLook, startTravel, stepTravel, travelEye, type Travel, type TravelRow } from './lookAlong.ts'; // [ENG-W6TIDE]
 import { carry as carrySettle } from './vineFeel.ts'; // (ENG-SWIM)
 import { depthAt } from './swim.ts'; // (ENG-SWIM)
 import type { BasketPiece } from './pieces/basketPiece.ts'; // (ENG-W6BASKET)
@@ -1122,6 +1122,7 @@ export class GameEngine {
     forgetGround: () => e.ledges?.forget(),
     get steer(): -1 | 0 | 1 { return e.inputGrace > 0 ? 0 : e.input.state.left ? -1 : e.input.state.right ? 1 : 0; },
     travel: (row) => e.startTravel(row),
+    sinceSaid: (text) => { const at = e.proto?.hints.find((h) => h.text === text)?.saidAt; return at === undefined ? Infinity : e.gameTime - at; }, // (ENG-W7DIG)
     // [/ENG-W6TIDE]
     driveLight: (id, to) => e.openW?.drive(id, to), // (ENG-W6LEAF)
     thumbs: (r) => e.input.takeThumbs(r), // (ENG-W6LEAF)
@@ -4370,7 +4371,7 @@ export class GameEngine {
       const feet = this.w5?.rooms ? p.y : p.y + p.height;
       if (this.momentAt.size < this.moments.length) for (const m of this.moments) if (!this.momentAt.has(m)) this.momentAt.set(m, { x: p.x, y: p.y, t: this.gameTime });
       if ((!p.swim || p.swim.open) && !this.arriving) for (const h of this.proto.hints) if (h.after !== undefined && !h.shown) waitStep(h, p.x, feet, dt); // ENG-W5T
-      const due = (p.swim && !p.swim.open) || this.arriving ? [] : this.proto.hints.filter((h) => !(h.shown || (this.lessonWaiting && h.unless === lessonMoment(this.lessonWaiting.id)) || p.x < h.x || (h.belowY !== undefined && (p.y < h.belowY || !p.grounded)) || (h.aboveY !== undefined && p.y > h.aboveY) || (h.beforeX !== undefined && p.x > h.beforeX) || (h.band !== undefined && (feet < h.band[0] || feet > h.band[1])) || (h.on !== undefined && !this.moments.includes(h.on)) || !waitDue(h, this.moments) || !mayBeSaid(h, this.speakers(), p.x, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth, y0: this.camera.y, y1: this.camera.y + this.camera.viewportHeight })));
+      const due = (p.swim && !p.swim.open) || this.arriving ? [] : this.proto.hints.filter((h) => !(h.shown || (this.lessonWaiting && h.unless === lessonMoment(this.lessonWaiting.id)) || p.x < h.x || (h.belowY !== undefined && (p.y < h.belowY || !p.grounded)) || (h.aboveY !== undefined && p.y > h.aboveY) || (h.beforeX !== undefined && p.x > h.beforeX) || (h.band !== undefined && (feet < h.band[0] || feet > h.band[1])) || (h.on !== undefined && !this.moments.includes(h.on)) || !waitDue(h, this.moments) || (h.look !== undefined && !p.grounded) || !mayBeSaid(h, this.speakers(), p.x, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth, y0: this.camera.y, y1: this.camera.y + this.camera.viewportHeight })));
       for (const h of due) {
         h.shown = true;
         // (but never one that waits on a moment: he is past both spots as it comes, and each is about that moment, said in turn. 5-4's end:
@@ -4396,6 +4397,10 @@ export class GameEngine {
           const by = h.story && h.story !== 'Dot' && (h.story === 'Flicker' || dotOffBy(this.currentStage, p.x)) ? { who: h.story } : undefined;
           this.guide(said, TIP_SAY_S, h.thing || by ? { ...o, ...(h.thing ? { thing: h.thing } : {}), ...by } : o);
         }
+        h.saidAt = this.gameTime;
+        // (it speaks of something out of his picture: over to it and back, ENG-W7DIG)
+        const look = h.look && sayLook(h.look, { x: this.camera.x, y: this.camera.y, w: this.camera.viewportWidth, h: this.camera.viewportHeight }, p);
+        if (look) this.startTravel(look);
         if (h.unless !== undefined) {
           this.waitSaid.push({ unless: h.unless, text: said });
           // (it said what a lesson says: that lesson is not taught on top of it, this run)
@@ -9364,7 +9369,8 @@ export class GameEngine {
     // (a jump that comes after the press that ended it is his, not the look's: a step and a jump are one thing to a thumb)
     if (l.cut && fresh & HELD_JUMP) l.jump = true;
     if (l.runs) for (const q of this.pieces) if (q.kind === 'tide' || q.kind === 'turn') q.step(dt, this.pieceHost);
-    this.pieceHost.show();
+    // (Dot's cards wait for it, but not the line it goes with: ENG-W7DIG)
+    if (!l.said) this.pieceHost.show();
     const on = stepTravel(l, press, dt), at = on ? travelEye(l) : l.from;
     c.x = Math.max(0, Math.min(Math.max(0, cfg.levelWidth - c.viewportWidth), at.x - c.viewportWidth / 2));
     c.y = Math.max(0, Math.min(Math.max(0, cfg.levelHeight - c.viewportHeight), at.y - c.viewportHeight / 2));
@@ -9698,7 +9704,7 @@ export class GameEngine {
     if (this.pieces.length) piecesGuideDangers(this.pieces, this.guideDangers); // (ENG-W6A: rings on the water, and what comes up in them)
     out.dangers = this.guideDangers;
     // (a story panel holding play: her tips wait, and a card up steps aside until it closes: DotGuide.tsx; job 15)
-    out.storyPanel = !!this.panelHolding || !!this.travelLook /* [ENG-W6TIDE] */ || !!this.picture /* [ENG-W7DIG] */ || !!this.w5?.quiet; // (ENG-W5H: and while he walks on behind the great flower's light)
+    out.storyPanel = !!this.panelHolding || (!!this.travelLook && !this.travelLook.said) /* [ENG-W6TIDE] */ || !!this.picture /* [ENG-W7DIG] */ || !!this.w5?.quiet; // (ENG-W5H: and while he walks on behind the great flower's light)
     out.hushAll = !!this.w5?.hushAll; // (ENG-W5H: and there every card, up or waiting, is let go)
     out.kit = this.kit?.guideThings ?? NO_W5_THINGS;
     out.moments = this.moments;
@@ -9709,7 +9715,7 @@ export class GameEngine {
     // (a story panel holding play: the guide's Dot is not drawn while its card is up, so she is never over the card, whatever side it
     //  takes or wherever she was. She is in the card's own picture, as the chapter drew her: ENG-42A P11, 4-84 'fall', where she flew
     //  ahead of him and the card came up over her. Her words come from her place, and she says none in a hold)
-    if (this.panelHolding || this.travelLook /* [ENG-W6TIDE] */) { out.light.on = true; out.light.held = true; }
+    if (this.panelHolding || (this.travelLook && !this.travelLook.said) /* [ENG-W6TIDE] */) { out.light.on = true; out.light.held = true; }
     // (ENG-W5D: while she tugs him off a cake the feast draws her at his back, w5FeastLook.ts: no second Dot)
     const sniff = this.w5?.feast?.sniffing;
     if (sniff && sniff.t > 0.2) Object.assign(out.light, { on: true, held: true, x: this.player.x - sniff.dir * SNIFF.at, y: this.player.y - 58 });

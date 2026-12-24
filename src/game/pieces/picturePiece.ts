@@ -21,8 +21,12 @@ export const WALL = {
   long: 216, up: 128,
   /** the real stone: its size (px), its wobble (s) and its fall (px/s²) */
   stone: 120, wobble: 1.2, g: 1800,
+  /** the line he hears before it (PictureRow.hears) has been up this long before it opens (s): nothing lies over an open picture, and a rule cut off in the middle is no rule */
+  hears: 2.6,
 } as const;
-export interface PictureRow { /** [ENG-W6LIGHTS] its name: a wall of chairs asks for his order by it (chairWall.ts) */ id?: string; /** done, it goes back into its wall, and he sees it there */ keeps?: true; x: number; floor: number; /** its rule and layout (pictures/kinds.ts) */ kind: string; /** what it is made of (pictures/materials.ts); stone when unset */ material?: MaterialId; seed?: number; /** what stands on each bay of the hall it is a picture of (the same list as the hall's own): it is on the picture's top line */ stands?: readonly Stand[]; /** what answers him outside. The real stone: its middle, the floor it lands on, how high over it its foot hangs; unset, whatever takes his squares does (PieceHost.handOut) */ stone?: { x: number; floor: number; up: number } }
+/** he is in the i-th carving of the level: the moment a line may go by */
+export const pictureOpens = (i: number): string => `picture:open:${i + 1}`;
+export interface PictureRow { /** a line of the level's own (Say.text) that has to be read first (WALL.hears) */ hears?: string; /** [ENG-W6LIGHTS] its name: a wall of chairs asks for his order by it (chairWall.ts) */ id?: string; /** done, it goes back into its wall, and he sees it there */ keeps?: true; x: number; floor: number; /** its rule and layout (pictures/kinds.ts) */ kind: string; /** what it is made of (pictures/materials.ts); stone when unset */ material?: MaterialId; seed?: number; /** what stands on each bay of the hall it is a picture of (the same list as the hall's own): it is on the picture's top line */ stands?: readonly Stand[]; /** what answers him outside. The real stone: its middle, the floor it lands on, how high over it its foot hangs; unset, whatever takes his squares does (PieceHost.handOut) */ stone?: { x: number; floor: number; up: number } }
 export interface PictureLaid extends PictureRow { /** the stone's block, -1: none */ plat: number }
 
 export function layPicture(r: PictureRow, put: (p: { x: number; y: number; width: number; height: number; type: 'solid'; art: 'kit' }) => { id: number }): PictureLaid {
@@ -59,8 +63,9 @@ export class PicturePiece implements StagePiece {
       const off = Math.abs(p.x - w.row.x), at = !w.done && p.grounded && Math.abs(p.y - w.row.floor) < 4 && off < WALL.near && Math.abs(p.vx) < WALL.still;
       if (w.stood !== null && Math.abs(p.x - w.stood) > WALL.away) w.stood = null;
       w.paw = at && w.stood === null ? w.paw + dt : 0;
-      if (w.paw >= WALL.paw && host.openPicture) {
+      if (w.paw >= WALL.paw && host.openPicture && !(w.row.hears !== undefined && (host.sinceSaid?.(w.row.hears) ?? Infinity) < WALL.hears)) {
         w.paw = 0;
+        host.moment?.(pictureOpens(i));
         w.stood = p.x;
         const calm = breathNow(host.easy);
         const run = new PictureRun(w.game, MATERIALS[w.row.material ?? 'stone'], () => {
