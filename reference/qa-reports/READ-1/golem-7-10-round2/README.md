@@ -8,7 +8,7 @@ Toy `golemfight` at f90315dcc, Normal. Rounds 1 and 2 on the Jump button, sidewa
 3. **Does he feel happy to be scratched?** Yes. His eyes close at every good hit, the smile grows, and the laugh with the lift is the best moment of the fight. In round 3 he scratches his own head while he waits. Still 4.
 
 ## Finds, worst first
-1. **Round 3: with three signs lit there was nowhere I could stand.** I hit all three by 156 s. My line ran over the floor and the right-hand steps, and he plays the same list again until it works. From 161 to 209 s I was hit about ten times, moved to five places, went from 4 hearts to 1 and stopped. The red ring says what is in his way, not where to go. My jumping was clumsy, which made the line long; a child's will be too. Still 3.
+1. **Round 3: with three signs lit there was nowhere I could stand.** I hit all three by 156 s. My line ran over the floor and the right-hand steps, and he plays the same list again until it works. From 161 to 209 s I was hit 13 times, moved to five places, went from 4 hearts to 1 and stopped. The red ring says what is in his way, not where to go. My jumping was clumsy, which made the line long; a child's will be too. Still 3.
 2. **Round 2: his fist lands on the lit third sign and it does not count.** Three misses in each play: touch 75, 85 and 90 s, button 85, 93 and 98 s. In two of each three the ring and the fist were on the sign. It counted when Pokey himself stood on the sign (touch 105 s, button 107 s). Cost about 30 s and 22 s. My guess, not checked: it measures from Pokey, not from the ring. Still 2.
 
 Weighed, not finds: a punch in the dark at the third sign sends him to the slab above instead, and the foot shows again: good. The third wave of round 1 took a heart in both plays once more.

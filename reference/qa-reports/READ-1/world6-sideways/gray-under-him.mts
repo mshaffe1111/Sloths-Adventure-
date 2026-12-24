@@ -1,0 +1,5 @@
+import '../src/game/headlessDom.ts';
+const { CAST_BOTS, realInputOf } = await import('./inspect/castBots.ts'); const { firstTimer } = await import('./inspect/firsttimer.ts'); const { setDifficulty } = await import('../src/game/difficulty.ts');
+const [seed,input,a,b]=process.argv.slice(2); setDifficulty('normal' as any); let t=0,k=0;
+firstTimer('6-8',+seed,(CAST_BOTS as any).child.normal,{cap:700,dotSetting:true,realInput:realInputOf(input as any),onFrame:(sim:any)=>{t+=1/30;k++;const e=sim.e,p=e.player; if(t<+a||t>+b||k%15) return;
+ const w=(e.currentStage?.water??e.waters??e.waterZones??[]); let gy:any='';for(let y=p.y-700;y<p.y+900;y+=6){const c=e.openW?.costs(p.x,y,false);if(c){gy=Math.round(c.y);break;}} console.log('gray at',gy,'below his feet by',gy-Math.round(p.y),t.toFixed(1),Math.round(p.x),Math.round(p.y),p.grounded?'G':p.hanging?'HANG':'', 'hp',p.hp, JSON.stringify((Array.isArray(w)?w:[]).map((q:any)=>[Math.round(q.x??q.x1??0),Math.round(q.y??q.surface??0)])).slice(0,160));}});
