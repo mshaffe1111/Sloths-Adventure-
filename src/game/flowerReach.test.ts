@@ -99,7 +99,7 @@ function outOfReach(st: GeneratedStage, glide: boolean): Collectible[] {
   // (a sneeze throws him higher than any jump: what lies in that throw is his, climbView.ts throwReach)
   if (bad.length && met.noses?.length) bad = bad.filter((c) => !met.noses!.some((n) => { const up = n.y - c.y; return up > 0 && Math.abs(c.x - n.x) <= throwReach(n.rise, Math.max(0, up - 40)); }));
   // (close under the next floor, but beside a climbing stone's place with room for his head: he stands there and has it at his chest. Flown on 7-2's six, both settings)
-  if (bad.length && met.climbStones?.length) { const P = climbView(met).platforms; bad = bad.filter((c) => !P.some((p) => p.climbPlace && c.x > p.x && c.x < p.x + p.width && Math.abs(p.y - 20 - c.y) <= 30 && !P.some((o) => o !== p && o.type === 'solid' && c.x > o.x && c.x < o.x + o.width && o.y < p.y && o.y + o.height > p.y - 54))); }
+  if (bad.length && met.climbStones?.length) { const P = climbView(met).platforms; bad = bad.filter((c) => !P.some((p) => p.leaves && c.x > p.x && c.x < p.x + p.width && Math.abs(p.y - 20 - c.y) <= 30 && !P.some((o) => o !== p && o.type === 'solid' && c.x > o.x && c.x < o.x + o.width && o.y < p.y && o.y + o.height > p.y - 54))); }
   // (a tower where his friend goes the other way has each stone only while it is there: the level check walks it step by step, waysCheck.ts, and names what he cannot get)
   if (bad.length && met.ways?.length) { const named = validateAsJudged(st).errors; bad = bad.filter((c) => named.some((e) => e.startsWith(`${c.type} #${c.id} `))); }
   if (!bad.length || !met.openWater?.some((w) => w.kind === 'clear' || w.lights?.length || met.tides?.length)) return bad;

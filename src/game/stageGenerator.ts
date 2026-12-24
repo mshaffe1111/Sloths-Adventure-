@@ -21,7 +21,7 @@ import { builtOnArcs, linkArcs } from './gen2/reach.ts';
 import { buildPlayStage, playSeedFor } from './gen2/seedList.ts';
 import { listedStage, playFinish, type ListedStage } from './gen2/listed.ts';
 import { w1Finish, w1World } from './gen2/worlds/w1.ts';
-import { capFlagSpans, heartBy } from './easyMode.ts';
+import { capFlagSpans, handFlagHearts, heartBy } from './easyMode.ts';
 import { dipWayOut } from './dipWayOut.ts';
 import type { Difficulty } from './difficulty.ts';
 import { buildW2Stage, W2_STAGES, dryBanks, W2_FLAG_SPAN, W2_LAST_SPAN } from './w2Stages.ts';
@@ -3152,7 +3152,7 @@ function generateStageOn(config: LevelConfig, difficulty: Difficulty): Generated
   // a DIRECT level (direct/registry.ts): one hand-made file is the whole stage, asked first. Nothing below touches it: no roll, no
   // finishing pass moves what its file placed. An id that is not listed there falls through to exactly what it got before
   const direct = directStage(config, difficulty);
-  if (direct) return direct;
+  if (direct) return difficulty === 'easy' ? handFlagHearts(direct) : direct;
   if (config.id === '1-1' && !config.secret && pick11() === 'play' && ahead.size) {
     const k = aheadKey('1-1', play11Seed(layoutVariant ?? 1), difficulty);
     const got = ahead.get(k);

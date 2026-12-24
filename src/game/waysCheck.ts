@@ -92,7 +92,7 @@ function stands(stage: GeneratedStage, rows: readonly WaysLaid[], now: readonly 
   const as = new Map<number, Partial<Platform>>();
   rows.forEach((r, k) => {
     const n = now[k], here = rank(r, n.at);
-    r.stoneIds.forEach((id, i) => as.set(id, { broken: !(n.good[i] || n.called === i) }));
+    r.stoneIds.forEach((id, i) => as.set(id, { broken: !(n.good[i] || n.called === i), ...(n.called === i && !n.good[i] ? { leaves: true as const } : {}) }));
     r.shutIds.forEach((id, i) => {
       if (id < 0) return;
       // (shut, it is one wall with the rock over it: its own top is no floor)

@@ -915,6 +915,23 @@ export function walkUnderSlotsAll(stage: GeneratedStage): WalkUnderSlot[] {
  * under it wherever he comes down, near enough to hop back from (a stair of boughs: 5-7's, 85 px apart, drops him one bough); or, in a
  * one-screen room (5-9), a fall that only puts him back at its door.
  */
+/**
+ * Beside `joint` he falls off `b`, one of the two a stone that leaves by itself: is there a hold within a hop (THIN_STEP.near: a flick's) over everything he may come down on? Down there a climbing
+ * stone waits at the lowest of its places over his feet (climbStones.ts `own`), so in the check's view, where all its places stand, the nearest place over him IS where it waits. A place he falls
+ * past or onto may be there or not: he is asked on it and under it, down to the first floor that stays (a stone that stays home drops him on by itself). No floor that stays: no.
+ */
+function holdComes(P: readonly Platform[], b: Platform, joint: number, dir: 1 | -1): boolean {
+  const foot = THIN_STEP.foot, wall = (q: Platform) => q.type === 'solid' && q.height >= WALL_H && !q.leaves;
+  const over = (l: Platform) => P.some((h) => { const up = l.y - h.y; return h !== l && h.leaves !== 'home' && up > STEP_WALK && up <= THIN_STEP.near && Math.max(h.x - l.x - l.width, l.x - h.x - h.width) <= reachJump(up, false) && !P.some((w) => wall(w) && w.y < h.y && w.y + w.height > l.y - BODY_H && w.x >= Math.min(l.x + l.width, h.x + h.width) - 1 && w.x + w.width <= Math.max(l.x, h.x) + 1); });
+  for (let u: number = THIN_STEP.under[0]; u <= THIN_STEP.under[1]; u += 6) {
+    const x = joint + dir * u;
+    // (a wall stands there: he goes down before it)
+    if (P.some((w) => wall(w) && blockBeside(b.y + BODY_H, BODY_H, w) && x + BODY_HALF > w.x && x - BODY_HALF < w.x + w.width)) return u > THIN_STEP.under[0];
+    const under = P.filter((q) => q !== b && q.y > b.y && x > q.x - foot && x < q.x + q.width + foot).sort((p, q) => p.y - q.y), stays = under.findIndex((q) => !q.leaves);
+    if (stays < 0 || !under.slice(0, stays + 1).every((l) => l.leaves === 'home' || over(l))) return false;
+  }
+  return true;
+}
 function thinSteps(stage: GeneratedStage): WalkUnderSlot[] {
   const out: WalkUnderSlot[] = [];
   const P = stage.platforms.filter((p) => !p.broken && (p.type === 'solid' || p.type === 'fragile'));
@@ -928,9 +945,7 @@ function thinSteps(stage: GeneratedStage): WalkUnderSlot[] {
     for (const b of P) {
       const step = b.y - a.y;
       // [ENG-W6TIDE] (nor from the top of a water: he swims there, and comes up against the wood or under it, openWater.ts)
-      // (nor off a climbing stone: no road he walks along but a step that leaves by itself, its places two hops apart on purpose; whoever falls from one has a hold again
-      //  within one hop, 294 of 294 flown on both settings, DIRECT-52's off72.ts. A real floor beside a stone stays judged)
-      if (b === a || isDeck(b) || b.climbPlace || !(step > STEP_WALK && step <= THIN_STEP.hop)) continue;
+      if (b === a || isDeck(b) || !(step > STEP_WALK && step <= THIN_STEP.hop)) continue;
       for (const dir of [1, -1] as const) {
         const joint = dir > 0 ? a.x : a.x + a.width;
         if (Math.abs((dir > 0 ? b.x + b.width : b.x) - joint) > SLOT.joint) continue;
@@ -946,6 +961,9 @@ function thinSteps(stage: GeneratedStage): WalkUnderSlot[] {
         let hopsBack = true;
         for (let u = THIN_STEP.under[0]; u <= THIN_STEP.under[1] && hopsBack; u += 6) hopsBack = caught(joint + dir * u);
         if (hopsBack) continue;
+        // (a stone that leaves by itself, 7-2 and 7-8: it is no ledge to walk on from for good, and he falls off it sooner or later whatever he does. So it asks another thing: wherever he comes
+        //  down, a hold is within a hop over him. ENG-BOTS2, the lead 12-24)
+        if ((a.leaves || b.leaves) && holdComes(P, b, joint, dir)) continue;
         const way = dir > 0 ? 'right' : 'left', span = (q: Platform) => `x${r(q.x)}-${r(q.x + q.width)} y${r(q.y)}`;
         out.push({
           floor: b.id,

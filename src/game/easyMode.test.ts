@@ -1,3 +1,4 @@
+import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { generateAllLevels } from './worldsData.ts';
@@ -6,10 +7,15 @@ import { listedStage } from './gen2/listed.ts';
 import { validateStage, jumpOK, easyHoldCheck } from './levelCheck.ts';
 import { buildProtoStage, HAND_STAGES } from './protoStage.ts';
 import { buildW2Stage, W2_STAGES } from './w2Stages.ts';
-import { costsHere, easyStage } from './easyMode.ts';
+import { costsHere, easyStage, handTakesHearts } from './easyMode.ts';
+import { DIRECT_LEVELS } from './direct/registry.ts';
+import { DOT_STAGE_ID, MEECA_STAGE_ID } from './extraStages.ts';
+import { setDifficulty } from './difficulty.ts';
+import { RealPlay } from './realPlay.ts';
 import { isGen2Stage } from './gen2/game.ts';
 
-const levels = generateAllLevels().filter((l) => !l.secret);
+// (Dot's flight and Meeca's walk are not Pokey's to walk: their own tests hold them)
+const levels = generateAllLevels().filter((l) => !l.secret).filter((l) => l.id !== DOT_STAGE_ID && l.id !== MEECA_STAGE_ID);
 /** a stage on Easy as the engine builds it: a gen2 stage (5-7, 5-9) is laid for Easy by its own pipeline, the rest made gentler here */
 // (a gen2 stage, 5-7 and the rest, and 1-1 whose Play is gen2 (stageGenerator.ts), is laid for Easy by the pipeline itself)
 // (and a direct level, direct/registry.ts: like a gen2 stage it is laid for its setting by its own builder, so its Easy is built with
@@ -77,6 +83,15 @@ test('easy: fewer animals, a goal that still can be met, and a heart at every fl
     // never by a stage's name): a listed gen2 stage where nothing costs anything on this setting (gen2 1-1; 1-2 on Easy, its thorn
     // hollows soft) has no heart at its flags; every other stage keeps one at each. The planted case below proves it both ways)
     const h1 = !!listedStage(cfg.id) && !!(e as { gen2?: unknown }).gen2 && !costsHere(e);
+    // (a level laid by hand where nothing on it takes a heart on Easy owes none, and may lay one: easyMode.ts handTakesHearts, the lead 12-24. The engine's own pieces are asked too, so
+    //  that a new thing that hurts on Easy cannot pass unseen)
+    if (DIRECT_LEVELS[cfg.id] && !handTakesHearts(e)) {
+      setDifficulty('easy');
+      const hurt = (new RealPlay(cfg.id, 1).e as unknown as { pieces: Array<{ kind: string; hurts?: unknown; neverOnEasy?: true }> }).pieces.filter((p) => p.hurts && !p.neverOnEasy).map((p) => p.kind);
+      setDifficulty('normal');
+      if (!hurt.length) continue;
+      assert.ok((e.checkpoints ?? []).every(heartAt), `${cfg.id}: ${hurt.join(', ')} takes a heart on Easy, and a flag has none: name it in easyMode.ts handTakesHearts`);
+    }
     for (const cp of e.checkpoints ?? []) assert.equal(heartAt(cp), !h1, `${cfg.id}: ${h1 ? 'no heart (H1)' : 'heart'} at the flag at ${cp.x}`);
   }
   assert.ok(after < before * 0.7, `animals ${before} -> ${after}`);

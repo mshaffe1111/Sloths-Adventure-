@@ -25,7 +25,7 @@ interface Look { open: [number, number]; look: number; press: number; oh: number
 const plain = (): Look => ({ open: [0, 0], look: 0, press: 0, oh: 0, rumble: 0, snore: 0, sorry: 0, glad: 0 });
 
 export class HeadPiece implements StagePiece {
-  readonly kind = 'head';
+  readonly kind = 'head'; readonly neverOnEasy = true;
   readonly layers: readonly PieceLayer[];
   pair: Pair;
   /** the one he rides, or rode last */
