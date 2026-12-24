@@ -42,7 +42,7 @@ function lay75(s: Setting) {
   /** he who stands here: `dust` he sleeps on, none and he wakes and comes along */
   const man = (dust: 0 | 1 | 2 | 3, more: Partial<SentryRow> = {}) => { b.sentries!.push({ x, floor: F, looks: 1, id: `s${n++}`, ...(dust ? { dust, gift: 1 as const, rolls: 50 } : { comes: true as const }), ...more }); };
   /** asleep, though the wind has blown his feet clean */
-  const swept = (dust: 1 | 2) => man(dust);
+  const swept = (dust: 1 | 2) => man(dust, { swept: true });
   const heart = (d: number) => { b.hearts!.push({ x: x + d, floor: F }); };
   const petal = (px: number, up: number) => b.petals!.push({ x: Math.round(px), floor: Math.round(F - up), n: 1 });
   /** a dark hole, each of its own shape (the lead, 12-23: every one was three posts going up to the right). A post: `gap` from the edge he leaves (px; `back`: to the left), how far `up` it stands over
@@ -94,13 +94,13 @@ function lay75(s: Setting) {
   // a hill; then down into the dark and up again
   hole([{ gap: 140, up: 84 }, { gap: 140, up: 168, p: 100 }, { gap: 140, up: 84 }], 140); island(); hole([{ gap: 140, up: -252 }, { gap: 140, up: -168, p: 60 }, { gap: 140, up: -84 }], 140, 60); go(150); door(2); go(120); flag(); go(80);
 
-  // (the second reading, SCOUT-W7's: the wind from a window has blown all feet clean; one of them walked to it and back, and his prints lead to him. `swept`: asleep, though his feet are clean;
-  //  ENG-W6BASKET builds that, the prints and the window: till then a swept one lies in dust, and the prints are marks only)
+  // (the second reading, SCOUT-W7's: the wind from a window has blown all feet clean; one of them walked to it and back, and his prints lead to him. `swept`: asleep, though his feet are clean. ENG-W6LEAF's prints, window and sleepers)
   // (statues can't hop: they go round a block by a small doorway of their own)
   const round = () => { ways.push({ x0: x - 75, x1: x + 75, floor: F }); block(); };
   beat('8 the prints'); go(60); round(); go(200); windows.push(x); let from = x + 40; const trail = (to: number) => { prints.push([from, to]); };
   go(90); swept(1); go(300); trail(x - 50); round(); from = x + 50; go(160); swept(2); go(330);
   trail(x - 50); round(); from = x + 50; go(160); swept(1); go(180); trail(x); go(250); from = x - 50; swept(1); go(175); trail(x - 50); man(0, { id: 'third' });
+  b.stonePrints = [{ floor: F, window: windows[0], stretches: prints }];
   // (HE RUNS 285, THEY WALK 190, and stand still while he is up: whatever he leaps begins where they have gathered: right behind a tile, or behind a knock; and no tile right behind a door, they are still coming)
   go(260); flag(); heart(60); go(110);
   // (a wide leap first and a short one last; then up, low, up, low. From here to the tile as little flat floor as can be: every 100 px of it he waits 0.5 s longer for them there)
