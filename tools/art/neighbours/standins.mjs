@@ -1,7 +1,7 @@
 /**
  * THE NEIGHBOURS' STAND-INS (ENG-W6HERD): one sheet, one frame list, until ART-W6 paints them. The turtle, the caiman and the heron are cut from
  * Matt's own painted atlases already in the game; the manatee and her calf, which nobody has painted yet, are drawn here.
- *   node tools/art/neighbours/standins.mjs   writes src/assets/w6/neighbours.webp and src/game/neighboursAtlasData.ts
+ *   node tools/art/neighbours/standins.mjs <out dir>   writes neighbours.webp and neighboursAtlasData.ts THERE, never into the game: its sheet there is ART-W6's paint now
  * A painted frame drops in by its name: the same name, its own rect, `w` its width in the game (px, Pokey stands 89), (ax, ay) the point of it (game px)
  * that lies on the middle of the back's floor.
  */
@@ -11,6 +11,9 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
+const dir = process.argv[2];
+if (!dir || path.resolve(dir).startsWith(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..', 'src'))) { console.log('an out dir, please, and not in src: the game\'s own sheet is painted (ART-W6)'); process.exit(1); }
+fs.mkdirSync(dir, { recursive: true });
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const url = (f) => `data:image/webp;base64,${fs.readFileSync(path.join(root, f)).toString('base64')}`;
 const src = { turtle: url('src/assets/enemies/turtle-atlas.webp'), caiman: url('src/assets/enemies/caiman-atlas.webp'), w2: url('src/assets/props/w2-props.webp') };
@@ -256,10 +259,10 @@ const out = await page.evaluate(async (src) => {
   return { png: c.toDataURL('image/png'), data, size: [c.width, c.height] };
 }, src);
 await browser.close();
-const png = path.join(process.env.TMPDIR || '/tmp', `neighbours-${process.pid}.png`), webp = path.join(root, 'src/assets/w6/neighbours.webp');
+const png = path.join(process.env.TMPDIR || '/tmp', `neighbours-${process.pid}.png`), webp = path.join(dir, 'neighbours.webp');
 fs.writeFileSync(png, Buffer.from(out.png.split(',')[1], 'base64'));
 execFileSync('python3', ['-c', 'import sys; from PIL import Image; Image.open(sys.argv[1]).save(sys.argv[2], quality=88, method=6)', png, webp]);
 fs.unlinkSync(png);
 const rows = Object.entries(out.data).map(([n, f]) => `  '${n}': ${JSON.stringify(f).replace(/"([a-z]+)":/g, '$1: ').replace(/"/g, "'").replace(/,(?=[a-z])/g, ', ')},`).join('\n');
-fs.writeFileSync(path.join(root, 'src/game/neighboursAtlasData.ts'), `/** STAND-INS, made by tools/art/neighbours/standins.mjs (ENG-W6HERD): the neighbours' one sheet. Everybody looks right but the heron, who looks left.\n *  x, y, w, h: the frame on the sheet; gw: how wide it is drawn (game px, Pokey stands 89); (ax, ay): the point of it, in game px, on the middle of the back's floor */\nexport const NEIGHBOUR_FRAMES = {\n${rows}\n} as const;\nexport type NeighbourFrame = keyof typeof NEIGHBOUR_FRAMES;\n`);
+fs.writeFileSync(path.join(dir, 'neighboursAtlasData.ts'), `/** STAND-INS, made by tools/art/neighbours/standins.mjs (ENG-W6HERD): the neighbours' one sheet. Everybody looks right but the heron, who looks left.\n *  x, y, w, h: the frame on the sheet; gw: how wide it is drawn (game px, Pokey stands 89); (ax, ay): the point of it, in game px, on the middle of the back's floor */\nexport const NEIGHBOUR_FRAMES = {\n${rows}\n} as const;\nexport type NeighbourFrame = keyof typeof NEIGHBOUR_FRAMES;\n`);
 console.log(out.size, fs.statSync(webp).size);
