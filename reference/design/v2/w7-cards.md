@@ -14,7 +14,7 @@ YES = the lead has said yes (4:34 PM, or later where it says so). BUILT = in the
 | 7-7 | **Heavy Sleeper** | the lead's; **ASK** | Somebody small is a long way from home. | YES | relic_hunt with a count: out. Reach the exit |
 | 7-8 | **See You at the Top** | **ASK** | Climb to the top of the temple. | BUILT | ascent, stays |
 | 7-9 | The Golem's Hall | BUILT | Get all four of you through the hall. | YES | gauntlet: out if it counts animals. Reach the exit |
-| 7-10 | Stone Idol Golem's Lair | BUILT | **Get past the Golem. He takes his time. Take yours.** | DRAFT | the boss. Today's line, "Watch for the warning before each attack, then hit back.", is made for all ten bosses and wrong here: he never attacks. It needs a line of its own (worldsData.ts, `description`) |
+| 7-10 | Stone Idol Golem's Lair | BUILT | **Find out what the big one wants.** | the lead's, 8:32 PM | the boss. Today's line, "Watch for the warning before each attack, then hit back.", is made for all ten bosses and wrong here: he never attacks. It needs a line of its own (worldsData.ts, `description`) |
 
 ## The three names, one question for Matt
 "Three levels in World 7 still carry a name from their old game. Mine: 7-2 The Same Three Stones, 7-7 Heavy Sleeper, 7-8 See You at the Top. Good?"
