@@ -1,5 +1,5 @@
 /**
- * YOU GO ONE WAY, HE GOES THE OTHER, as a toy (ENG-W6MUD; twoWays.ts, pieces/waysPiece.ts, direct/lay.ts Beat.ways): `window.__play('7-96')` or `?fixture=ways`, DEV only; in no
+ * YOU GO ONE WAY, HE GOES THE OTHER, as a toy (ENG-W6MUD; twoWays.ts, pieces/waysPiece.ts, direct/lay.ts Beat.twoWays): `window.__play('7-96')` or `?fixture=ways`, DEV only; in no
  * world's list. A toy HARNESS (generalitycheck.ts exempts *Harness.ts): it names its id. Gray, on World 7's config. SCOUT-W7's plan (reference/design/v2/w7-toys.md, part 1); nothing of
  * 7-8 is laid by it. Its x and its heights h are the plan's: 640 wide, outside 0 to 300, the wall 300 to 340, inside 340 to 640; h up from the foot
  *
@@ -66,7 +66,7 @@ export function waysToyLayout(s: Setting): DirectLayout {
       flags: [{ x: x(110), floor: G }],
       // (a petal for each breath he has to wait: at the ledge's far end, a hop up, while the second stone is on its way; and after each face over the way to the next thing)
       petals: ([[24, 240], [192, 240], [188, 480], [445, 720], [410, 960]] as const).map(([a, h], k) => ({ x: x(a), floor: y(h) - (k ? 52 : 74), n: 1 })),
-      ways: [waysRow(s)],
+      twoWays: [waysRow(s)],
     }],
   };
 }

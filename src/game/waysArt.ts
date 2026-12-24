@@ -72,6 +72,14 @@ export function drawStone(g: G, x0: number, x1: number, y: number, from: 'left' 
   g.fillStyle = EDGE; g.fillRect(a, y, len, WAYS.thick); g.fillStyle = STONE; g.fillRect(a + 2, y + 2, Math.max(0, len - 4), 11); g.fillStyle = SIDE; g.fillRect(a + 2, y + 13, Math.max(0, len - 4), WAYS.thick - 15);
   g.restore();
 }
+/** the slot a called stone will come out of: light behind the wall, round its four sides and out of it on the side it comes to; `k` 0..1 */
+export function drawSlot(g: G, x0: number, x1: number, y: number, from: 'left' | 'right', k: number, t: number): void {
+  if (k <= 0) return;
+  const wall = from === 'left' ? x0 : x1, dir = from === 'left' ? 1 : -1, h = WAYS.thick, a = k * (0.88 + 0.12 * Math.sin(t * 9)), l = g.createLinearGradient(wall, 0, wall + dir * 74, 0);
+  l.addColorStop(0, `rgba(255, 226, 150, ${0.75 * a})`); l.addColorStop(1, 'rgba(255, 226, 150, 0)');
+  g.fillStyle = l; g.beginPath(); g.moveTo(wall, y); g.lineTo(wall + dir * 74, y - 20); g.lineTo(wall + dir * 74, y + h + 20); g.lineTo(wall, y + h); g.closePath(); g.fill();
+  g.fillStyle = INK; g.fillRect(wall - (dir > 0 ? 11 : 1), y - 3, 12, h + 6); g.globalAlpha = 0.35 + 0.65 * a; g.fillStyle = LIGHT; g.fillRect(wall - (dir > 0 ? 9 : 0), y, 9, h); g.fillStyle = '#ffd873'; g.fillRect(wall - (dir > 0 ? 9 : 0), y + 4, 6, h - 8); g.globalAlpha = 1;
+}
 /** the worn spot on the wall at his paw; `rings`: 0..1 since his knock, NaN none; `near`: he stands at it */
 export function drawSpot(g: G, x: number, y: number, looks: 1 | -1, rings: number, near: boolean): void {
   // (a pale round stone let into the wall, a dark hollow worn in its middle: seen on the warm side and in the dark)

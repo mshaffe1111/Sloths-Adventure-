@@ -278,7 +278,7 @@ export interface GeneratedStage {
   pictures?: import('./pieces/picturePiece.ts').PictureLaid[];
   /** the court's walls: chairs that slide out in the order he filled them (courtWall.ts; direct/lay.ts Beat.courts; pieces/courtPiece.ts; ENG-W6MUD) */
   courts?: import('./courtWall.ts').CourtLaid[];
-  /** you go one way, he goes the other (twoWays.ts; direct/lay.ts Beat.ways; pieces/waysPiece.ts; ENG-W6MUD) */
+  /** you go one way, he goes the other (twoWays.ts; direct/lay.ts Beat.twoWays; pieces/waysPiece.ts; ENG-W6MUD) */
   ways?: import('./twoWays.ts').WaysLaid[];
   /** a gray toy: drawn flat, with no paint (pieces/grayPiece.ts) */
   gray?: true;

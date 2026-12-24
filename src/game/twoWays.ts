@@ -41,7 +41,7 @@ export interface StandRow { id: string; x: number; floor: number; wall: number }
 /** one of his floors, from x0 to x1: it goes up through these stands, in this order. `sill`: it stays part of Pokey's way till it goes */
 export interface LiftRow { id: string; x0: number; x1: number; through: readonly string[] }
 /** a stone Pokey calls: knocked on at `spot` (his feet; `looks`: the way he faces the wall), pushed out by him standing at `by`. `from`: the side it comes out of */
-export interface StoneRow { id: string; x0: number; x1: number; y: number; from: 'left' | 'right'; spot: { x: number; floor: number; looks: 1 | -1 }; by: string }
+export interface StoneRow { id: string; x0: number; x1: number; y: number; from: 'left' | 'right'; spot: { x: number; floor: number; looks: 1 | -1 }; by: string; /** called from further down than one hop up to it: other steps lead there, and he is under way when it comes (7-8's storey 9, DIRECT-68) */ ahead?: true }
 /** a face on a floor: trodden on, it sends him up from stand `by` to the next. `hold`: only if Pokey stays on it for all of the breath */
 export interface TreadRow { id: string; x0: number; x1: number; floor: number; by: string; hold?: true }
 /** they change sides: once Pokey is through the window (past `past`, on the side `side` of it, at this floor) he walks from one stand to the other */
@@ -93,6 +93,8 @@ export function newWays(r: WaysRow): WaysRun {
   return { t: 0, at: s.id, doing: 'waits', since: 0, x: s.x, y: s.floor, face: s.wall < s.x ? -1 : 1, idle: 0, gone: 0, going: false, stones: r.stones.map(() => ({ out: 0, stay: 0, heard: NaN, kept: false, pushed: false, good: false })), push: -1,
     treads: r.treads.map(() => ({ heard: NaN, eyes: 0, done: false, on: false })), away: r.stones.map(() => true), liftY: r.lifts.map((l) => stand(r, l.through[0]).floor), cracks: r.cracks.map(() => ({ t: NaN, gone: 0 })), shut: r.changes.map(() => 0), slid: -1, shows: NaN, end: NaN, ended: false };
 }
+/** the slot a stone will come out of, lit from the knock till the stone moves: 0 dark, then at once half, whole as the breath ends (a knock that is kept: half, till he has come) */
+export const slotLit = (s: WaysRun, i: number, easy: boolean): number => { const q = s.stones[i]; return q.good || q.pushed || q.out > 0 || Number.isNaN(q.heard) ? 0 : 0.5 + 0.5 * (q.kept ? 0 : Math.min(1, q.heard / breathNow(easy))); };
 /** a stone holds him from the time it is half out */
 export const stoneHolds = (s: WaysRun, i: number): boolean => s.stones[i].out >= 0.5;
 export const shutHolds = (s: WaysRun, i: number): boolean => s.shut[i] > 0;
@@ -244,7 +246,7 @@ export function waysFaults(r: WaysRow): string[] {
   need(r.starts, 'the foot'); need(r.ends.stand, 'the top');
   for (const l of r.lifts) l.through.forEach((q, k) => { if (need(q, `lift '${l.id}'`) && k && ids.has(l.through[k - 1])) { const a = stand(r, l.through[k - 1]), b = stand(r, q); if (b.floor >= a.floor) bad.push(`lift '${l.id}': from '${a.id}' to '${b.id}' is not up`); if (rank(r, q) < rank(r, l.through[k - 1])) bad.push(`lift '${l.id}': '${q}' is listed before '${l.through[k - 1]}'`); } if (ids.has(q) && (stand(r, q).x < l.x0 + 20 || stand(r, q).x > l.x1 - 20)) bad.push(`lift '${l.id}': he does not stand on it at '${q}'`); });
   for (const q of r.stones) {
-    if (need(q.by, `stone '${q.id}'`)) { const rise = q.spot.floor - q.y, walk = Math.abs(stand(r, q.by).x - stand(r, q.by).wall) / SENTRY.walk; if (rise > 151) bad.push(`stone '${q.id}' is ${rise} px over its spot: over 151 he does not get up safely`); if (rise - WAYS.thick < 90) bad.push(`stone '${q.id}' is ${rise - WAYS.thick} px over his feet: it would hit his head`); if (walk + WAYS.push > breathNow(false)) bad.push(`stone '${q.id}': he needs ${walk.toFixed(1)} s to the wall, longer than a breath`); }
+    if (need(q.by, `stone '${q.id}'`)) { const rise = q.spot.floor - q.y, walk = Math.abs(stand(r, q.by).x - stand(r, q.by).wall) / SENTRY.walk; if (rise > 151 && !q.ahead) bad.push(`stone '${q.id}' is ${rise} px over its spot: over 151 he does not get up safely`); if (rise - WAYS.thick < 90) bad.push(`stone '${q.id}' is ${rise - WAYS.thick} px over his feet: it would hit his head`); if (walk + WAYS.push > breathNow(false)) bad.push(`stone '${q.id}': he needs ${walk.toFixed(1)} s to the wall, longer than a breath`); }
     if ((q.from === 'left' ? q.x0 : q.x1) !== (q.from === 'left' ? Math.min(q.x0, q.x1) : Math.max(q.x0, q.x1))) bad.push(`stone '${q.id}' lies the wrong way round`);
   }
   for (const c of r.changes) { need(c.from, 'they change sides'); need(c.to, 'they change sides'); if (ids.has(c.from) && ids.has(c.to) && stand(r, c.from).floor !== stand(r, c.to).floor) bad.push(`they change sides from '${c.from}' to '${c.to}': he never hops`); }

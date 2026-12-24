@@ -338,7 +338,7 @@ export interface GiantNext extends Pick<GaitDef, 'from' | 'to' | 'far' | 'band' 
  * here: its own function, from its own file. (The wants' names come from the level's want rows, beside these.)
  */
 const MOMENT_NAMERS: ReadonlyArray<(beats: readonly Beat[]) => readonly string[]> = [
-  (beats) => waysMoments(beats.flatMap((b) => b.ways ?? [])), // (twoWays.ts, ENG-W6MUD)
+  (beats) => waysMoments(beats.flatMap((b) => b.twoWays ?? [])), // (twoWays.ts, ENG-W6MUD)
   (beats) => courtMoments(beats.flatMap((b) => b.courts ?? [])), // a court's chairs are all out: 'court:<id>:out' (courtWall.ts, ENG-W6MUD)
   (beats) => rudeMomentNames(beats.map(longCloths)), // a pulled tug, a cup put away, a flower standing up, the note (w5RudeLay.ts, ENG-W5G)
   webMomentNames, // the musical web: 'pads:<id>:heard', 'pads:<id>:crossed', 'silk:<id>', 'bell', 'bow' (w5Pads.ts)
@@ -784,7 +784,7 @@ export interface Beat extends Omit<FeastBeat, 'cloths'>, Omit<RudeBeat, 'cloths'
   courts?: CourtRow[];
   /** YOU GO ONE WAY, HE GOES THE OTHER (twoWays.ts, ENG-W6MUD): a tower with a wall down its middle, the stone sentry on the other side of it, his plates and Pokey's hatches, the
    *  stones Pokey knocks on. The walls, landings and ledges are the beat's own floors, a hole left for every hatch. Checked: waysFaults */
-  ways?: WaysRow[];
+  twoWays?: WaysRow[];
   /** CLIMBABLE NETS (net.ts, ENG-45A; 4-5): a surface held anywhere and climbed any way (direct/netLay.ts withNets) */
   nets?: import('./netLay.ts').NetRow[];
   /** DOT'S KNOTS that free a net of this beat tied up out of reach (w4Kit.ts DotKnot; netLay.ts KnotRow) */
@@ -1577,7 +1577,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     // (ENG-SWIM: open water, and the petals along a swim, laid where the row puts them)
     rings.push(...(b.rings ?? [])); // (ENG-W6A)
     // [ENG-W6LIGHTS]
-    for (const q of b.ways ?? []) { // (ENG-W6MUD)
+    for (const q of b.twoWays ?? []) { // (ENG-W6MUD)
       const bad = waysFaults(q);
       if (bad.length) throw new Error(`direct level ${config.id}: beat '${b.name}': ${bad.join('; ')}`);
       ways.push(layWays(q, (p) => { const pl = { id: pid++, ...p } as Platform; platforms.push(pl); return pl; }));

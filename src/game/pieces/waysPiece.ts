@@ -1,5 +1,5 @@
 /**
- * pieces/waysPiece — YOU GO ONE WAY, HE GOES THE OTHER, running on a stage (twoWays.ts has the rule; direct/lay.ts Beat.ways lays it; ENG-W6MUD). It hears Pokey's knock (he walks
+ * pieces/waysPiece — YOU GO ONE WAY, HE GOES THE OTHER, running on a stage (twoWays.ts has the rule; direct/lay.ts Beat.twoWays lays it; ENG-W6MUD). It hears Pokey's knock (he walks
  * against the worn spot, or taps at it) and his foot on a face, runs the sentry, his floors, the stones and the tiles, and keeps the
  * whole width of the tower in the picture, so he always sees both of them. It never hurts him and names no stage. `log`: what each did and when.
  */
@@ -10,12 +10,14 @@ import { WORLD_VIEW_H } from '../cameraFollow.ts';
 import { breathNow } from '../faceStone.ts';
 import type { Man } from '../sentryMan.ts';
 import { drawSentryMan, warmSentries } from '../sentryArt.ts';
-import { crackHolds, newWays, shutHolds, inWind, showNow, spotNear, stepWays, stoneHolds, windOf, windOn, type Him, type WaysEvent, type WaysLaid, type WaysRun } from '../twoWays.ts';
+import { crackHolds, newWays, shutHolds, inWind, showNow, slotLit, spotNear, stepWays, stoneHolds, windOf, windOn, type Him, type WaysEvent, type WaysLaid, type WaysRun } from '../twoWays.ts';
 import { drawHeroSloth } from '../vectorArt.ts';
-import { drawCrack, drawDark, drawFloorFace, drawHalo, drawPetal, drawShutter, drawLift, drawSpot, drawStone, drawTower, drawSpray, drawWave, drawWind, pushing } from '../waysArt.ts';
+import { drawCrack, drawDark, drawFloorFace, drawHalo, drawPetal, drawShutter, drawSlot, drawLift, drawSpot, drawStone, drawTower, drawSpray, drawWave, drawWind, pushing } from '../waysArt.ts';
 
 /** the picture opens this wide for the tower, times the usual upright one */
 const WIDE = 1.7;
+/** what a sentry can do in other levels and not here (World 7's own base knows more of it than this one: spread in, so it fits both) */
+const REST = { stands: false, blocked: false, brushed: false, ears: 0, sandy: false, sneeze: 0, stir: 0, peeks: 0, snores: false };
 /** the wind bends him so far (of his height, sideways), and this fast (a second) */
 const BEND = 0.27, BENDS = 6;
 /** how high on the wall a paw knocks (px over his feet) */
@@ -36,7 +38,7 @@ export class WaysPiece implements StagePiece {
   private step_ = 0;
   constructor(readonly rows: readonly WaysLaid[], private readonly out: { x: number; y: number }, private readonly petals: ReadonlyArray<{ type: string; x: number; y: number; collected: boolean }> = []) { this.runs = rows.map(newWays); this.men = rows.map((r, i) => this.man(r, i)); this.rung = rows.map((r) => r.stones.map(() => NaN)); warmSentries(); }
   settle() { warmSentries(); }
-  private man(_r: WaysLaid, i: number): Man { const s = this.runs[i]; return { row: { x: s.x, floor: s.y, flower: true }, x: s.x, y: s.y, face: s.face, phase: 'awake', t: 0, eyes: 1, moss: 0, down: 0, looksDown: false, goes: false, gone: 0, dust: 0, gift: null, given: false }; }
+  private man(_r: WaysLaid, i: number): Man { const s = this.runs[i]; return { row: { x: s.x, floor: s.y, flower: true }, x: s.x, y: s.y, face: s.face, phase: 'awake', t: 0, eyes: 1, moss: 0, down: 0, looksDown: false, goes: false, gone: 0, dust: 0, gift: null, given: false, ...REST }; }
   /** the thick wall, from its outer face to its inner one: what they push at from each side */
   private wall(r: WaysLaid): readonly [number, number] { const w = r.stands.map((q) => q.wall); return [Math.min(...w), Math.max(...w)]; }
   private find(host: PieceHost) {
@@ -112,6 +114,7 @@ export class WaysPiece implements StagePiece {
       if (layer === 'front') {
         if (r.dark) drawDark(ctx, r, r.dark, s, p);
         for (const w of r.winds ?? []) drawSpray(ctx, w, s.t, p, Math.abs(this.bent));
+        r.stones.forEach((q, k) => drawSlot(ctx, q.x0, q.x1, q.y, q.from, slotLit(s, k, host.easy), s.t));
         for (const c of this.petals) if (!c.collected && c.x > r.x0 && c.x < r.x1) drawPetal(ctx, c.x, c.y, s.t);
         // (over the dark: what he is to find. A spot on a window's shutter is there with the shutter)
         const near = p.grounded ? spotNear(r, p) : -1;

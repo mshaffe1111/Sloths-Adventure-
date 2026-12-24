@@ -8,10 +8,12 @@
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { newWays, stepWays, stoneHolds, WAYS, waysFaults, floorGoes, inWind, showNow, windOf, windOn, type Him, type WaysEvent, type WaysRow } from './twoWays.ts';
-import { TOWER, WAYS_ROW as ROW, WAYS_TOY, waysRow } from './direct/waysHarness.ts';
+import { newWays, stepWays, stoneHolds, WAYS, waysFaults, floorGoes, inWind, showNow, slotLit, windOf, windOn, type Him, type WaysEvent, type WaysRow } from './twoWays.ts';
+import { TOWER, WAYS_ROW as ROW, WAYS_TOY, waysRow, waysToyLayout } from './direct/waysHarness.ts';
 import { breathNow } from './faceStone.ts';
-import { RealPlay } from './realPlay.ts';
+import { RealPlay, withFixtureConfig } from './realPlay.ts';
+import { DIRECT_LEVELS } from './direct/registry.ts';
+import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { climbTower, onTower, pieceOf } from '../../tools/difficulty/waysHand.ts';
 
 const DT = 1 / 30, { x, y } = TOWER;
@@ -187,6 +189,65 @@ test('blown off the face, his friend shows him: he leans into the wind and stand
   assert.ok(p.s.at === 'in2' && p.s.slid === -1 && Number.isNaN(p.s.shows));
 });
 
+test('the slot a stone will come out of is lit from the knock till the stone moves; a kept knock lights it half, at once', () => {
+  for (const easy of [false, true]) {
+    const p = play(ROW, easy);
+    assert.equal(slotLit(p.s, 0, easy), 0);
+    p.knock(0);
+    assert.ok(slotLit(p.s, 0, easy) >= 0.5, 'at once');
+    p.run(breathNow(easy) - 0.3, { x: x(150), y: y(0) });
+    assert.ok(slotLit(p.s, 0, easy) > 0.9 && p.s.stones[0].out === 0);
+    p.run(0.8);
+    assert.ok(p.s.stones[0].out > 0 && slotLit(p.s, 0, easy) === 0, 'the stone is coming');
+  }
+  const p = play(); p.knock(1);
+  assert.equal(p.n('kept', 'B'), 1);
+  p.run(3, { x: x(100), y: y(240) });
+  assert.equal(slotLit(p.s, 1, false), 0.5);
+});
+
+/** the tower with a second window, on the third storey: they change sides again, and he goes on up inside */
+const TWICE: WaysRow = {
+  ...ROW, ends: { stand: 'in4', near: 90 },
+  stands: [...ROW.stands.filter((q) => q.id !== 'out4'), { id: 'in3', x: x(590), floor: y(720), wall: x(340) }, { id: 'in4', x: x(590), floor: y(960), wall: x(340) }],
+  lifts: [ROW.lifts[0], { ...ROW.lifts[1], through: ['out2', 'out3'] }, { id: 'again', x0: x(550), x1: x(636), through: ['in3', 'in4'] }],
+  stones: ROW.stones.slice(0, 3),
+  treads: [...ROW.treads.slice(0, 3).map((q) => (q.id === 'three' ? { ...q, x0: x(480), x1: x(540) } : q)), { id: 'four', x0: x(110), x1: x(170), floor: y(720), by: 'in3' }],
+  changes: [ROW.changes[0], { from: 'out3', to: 'in3', past: x(280), side: -1, floor: y(720), shut: { x0: x(300), x1: x(340), y: y(850) } }],
+};
+test('they may change sides more than once: the second time as the first, and every window shuts only behind both of them', () => {
+  assert.deepEqual(waysFaults(TWICE), []);
+  const p = play(TWICE);
+  p.tread(0); p.run(6, { x: x(100), y: y(0) }); p.tread(1, 2.2); p.run(3, { x: x(100), y: y(480) });
+  p.run(3, { x: x(450), y: y(480) });
+  assert.deepEqual([p.s.at, p.s.shut], ['out2', [1, 0]]);
+  p.tread(2); p.run(4, { x: x(520), y: y(720) });
+  assert.equal(p.s.at, 'out3');
+  p.run(4, { x: x(320), y: y(720) });
+  assert.deepEqual([p.s.at, p.s.shut[1]], ['out3', 0], 'Pokey stands in the window: nobody goes, nothing shuts');
+  p.run(4, { x: x(200), y: y(720) });
+  assert.deepEqual([p.s.at, p.s.shut], ['in3', [1, 1]]);
+  p.tread(3); p.run(4, { x: x(200), y: y(720) });
+  assert.equal(p.s.at, 'in4', 'and his next floor, inside, takes him up');
+});
+
+test('on the engine: the second change of sides, he walks through his window, it shuts, and his third floor goes up', () => {
+  const had = DIRECT_LEVELS[WAYS_TOY], L = waysToyLayout('normal'), [b] = L.beats, cut = b.floors!.filter((q) => !(q.x0 === x(300) && q.y === y(960)));
+  const layout = { ...L, beats: [{ ...b, floors: [...cut, { x0: x(300), x1: x(340), y: y(720), style: 'moss_stone' as const, thin: 110 }, { x0: x(300), x1: x(340), y: y(960), style: 'moss_stone' as const, thin: 110 }, { x0: x(0), x1: x(225), y: y(720), style: 'moss_stone' as const, thin: 24 }], twoWays: [TWICE] }] };
+  DIRECT_LEVELS[WAYS_TOY] = { id: WAYS_TOY, layouts: [{ normal: layout, easy: layout }] };
+  try {
+    withFixtureConfig(threadFixtureLevel(WAYS_TOY), () => {
+      const sim = new RealPlay(WAYS_TOY, 1), w = pieceOf(sim), s = w.runs[0];
+      sim.frame({});
+      Object.assign(s, { at: 'out3', x: x(258), y: y(720), doing: 'waits' }); s.liftY[1] = y(720); s.shut[0] = 1; s.treads.forEach((q, i) => { q.done = i < 3; });
+      sim.stand(x(200), y(720)); for (let k = 0; k < 120; k++) sim.frame({});
+      assert.deepEqual([s.at, s.shut[1]], ['in3', 1]);
+      sim.stand(x(140), y(720)); for (let k = 0; k < 120; k++) sim.frame({});
+      assert.ok(s.at === 'in4' && Math.abs(s.y - y(960)) < 1, `${s.at} ${s.doing}`);
+    });
+  } finally { if (had) DIRECT_LEVELS[WAYS_TOY] = had; else delete DIRECT_LEVELS[WAYS_TOY]; }
+});
+
 test('both up: only the two of them side by side, for a breath', () => {
   const p = atWindow();
   p.run(3, { x: x(450), y: y(480) });
@@ -225,6 +286,9 @@ test('its rows: every bad one says so, in words', () => {
   assert.match(bad((r) => { r.treads = r.treads.slice(1); }), /he would stay at 'in0' for good/);
   assert.match(bad((r) => { r.changes = []; }), /he would stay at 'in2' for good/);
   assert.match(bad((r) => { r.stones = r.stones.map((q) => ({ ...q, y: q.y - 60 })); }), /over 151 he does not get up safely/);
+  // (a stone called from further down says so: `ahead`; its other rules stay)
+  assert.equal(bad((r) => { r.stones = r.stones.map((q, i) => (i ? q : { ...q, y: q.y - 104, ahead: true })); }), '');
+  assert.match(bad((r) => { r.stones = r.stones.map((q) => ({ ...q, y: q.y + 30, ahead: true })); }), /it would hit his head/);
   assert.match(bad((r) => { r.stones = r.stones.map((q) => ({ ...q, y: q.y + 30 })); }), /it would hit his head/);
   assert.match(bad((r) => { r.lifts = r.lifts.map((l) => ({ ...l, x0: l.x0 + 60 })); }), /he does not stand on it/);
   assert.match(bad((r) => { r.stands = r.stands.map((q) => (q.id === 'in0' ? { ...q, x: q.x + 300 } : q)); }), /longer than a breath/);

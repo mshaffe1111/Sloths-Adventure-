@@ -34,6 +34,12 @@ On the built page, by real touch, Normal and Easy, both ways up: up in all six p
 - **Pokey has his light in the dark,** as his friend has.
 - **Who is who** is the first line on the page.
 
+## For DIRECT-68, who lays 7-8 on it (8:45 PM)
+- **The slot a stone will come out of is lit from the knock,** half at once, whole as the breath ends, dark again as the stone moves. A knock that is kept lights it half until his friend has come. Picture: `the-slot-is-lit.jpg`.
+- `ahead: true` on a stone lets it be called from further down than one hop.
+- They may change sides more than once in a row: proven on the rule and on the engine, a second window shutting behind both.
+- On a beat the rows are called `twoWays`; `ways` means something else in World 7's base.
+
 ## Changed from the plan, and why
 - Once he has gone up from a storey its stone stays out: else a fall below him is for good.
 - The window shuts behind them, at once and not a breath later: in that breath Pokey, leaning on the spot to knock, would walk out through it. The worn spot is on the shutter.
@@ -42,5 +48,5 @@ On the built page, by real touch, Normal and Easy, both ways up: up in all six p
 - His floor goes at 400 px a second, not 160, for the thumb that waits.
 
 ## The tests
-`src/game/twoWays.test.ts`, 18 tests. 27 planted faults, all red in the end; five got by at first, and the tests were sharpened for them. `tools/difficulty/waysHand.ts` has the hands, `tools/testlink/waysplay.mjs` the thumb.
+`src/game/twoWays.test.ts`, 21 tests. 31 planted faults, all red in the end; five got by at first, and the tests were sharpened for them. `tools/difficulty/waysHand.ts` has the hands, `tools/testlink/waysplay.mjs` the thumb.
 My first Easy numbers were Normal's: the hands had never been on Easy. Seen because both rows were the same to the tenth.
