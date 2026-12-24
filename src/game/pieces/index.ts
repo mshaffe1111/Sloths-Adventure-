@@ -104,6 +104,7 @@ import { SENTRY_PIECE } from './sentryPiece.ts'; // (ENG-W7SENTRY)
 import { STONE_PRINTS_PIECE } from './stonePrintsPiece.ts'; // (ENG-W6LEAF)
 import { SLAB_PIECE } from './slabPiece.ts'; // (ENG-W7SENTRY)
 import { HELP_SLAB_PIECE } from './helpSlabPiece.ts'; // (ENG-W7SENTRY)
+import { WOOD_VOICE_PIECE } from './woodVoicePiece.ts'; // (ENG-W6BASKET, 8-9)
 import { HEAD_PIECE } from './headPiece.ts'; // (ENG-W7HEAD)
 import { ROLLER_PIECE } from './rollerPiece.ts'; // (ENG-W6HERD)
 import { LIT_WORD_PIECE } from './litWordPiece.ts'; // (ENG-W6HERD)
@@ -127,6 +128,7 @@ PIECE_KINDS.push(FIST_VINE_PIECE, SNEEZE_PIECE, CLIMB_STONES_PIECE, MISS_FALL_PI
 PIECE_KINDS.unshift(WALL_WATER_PIECE); // (ENG-W6LEAF: an old wall lies under every other piece)
 PIECE_KINDS.push(ROLLER_PIECE); // (ENG-W6HERD)
 PIECE_KINDS.push(WAYS_PIECE); // (ENG-W6MUD: 7-8's tower)
+PIECE_KINDS.push(WOOD_VOICE_PIECE); // (ENG-W6BASKET: 8-9)
 PIECE_KINDS.splice(PIECE_KINDS.indexOf(GRAY_PIECE) + 1, 0, LIT_WORD_PIECE); // (ENG-W6HERD: behind what stands there, and never behind a gray toy's own backdrop)
 
 /** the stage's pieces: each kind its data lays, in the registry's order */
