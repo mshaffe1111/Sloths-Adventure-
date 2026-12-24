@@ -1,7 +1,8 @@
 # The Golem's hand: one hand for 7-6, 7-7, 7-9 and 7-10 (ART-W6)
 
-**Look first:** `master.jpg` (the great face's stone, as ordered) and `master-cooler.jpg` (the same hand in a grayer blue, as the Golem's own painting is). `one-hand.jpg`, `sideways.jpg`: in the gray toys 7-96 and 7-87.
+**Look first:** `master.jpg` (the great face's warm stone: the lead's yes, 9:06 PM) and `waddle.jpg` (how he walks). `master-cooler.jpg`: the same hand in blue gray, not chosen. `one-hand.jpg`, `sideways.jpg`: in the gray toys 7-96 and 7-87.
 
+**Heavy and kind, never bony** (the lead, 9:06 PM): thick blocks, each sitting on the next; under the palm two thick fingers; he waddles on two stout ones.
 **What makes it the same hand everywhere:** fitted blocks with black seams; his broken ring on the back and the wrist; the pointing finger's tip rubbed pale; moss in the knuckles; prints on the fingertips.
 
 Made by `../w7-paint/hand.py` (no painter, nothing spent): `PARTS=<dir> python3 hand.py`, then `python3 atlas.py <dir> hand-buried <parts>` and `python3 atlas.py <dir> hand-awake <parts>` (the parts are the rows marked B and A). Two pictures, so that 7-6 fetches only the buried hand and 7-10 only the waking one. `COOL=1` before it: the cooler stone.
@@ -15,7 +16,7 @@ Made by `../w7-paint/hand.py` (no painter, nothing spent): `PARTS=<dir> python3 
 | B: `palm`, `crease0`, `crease1`, `wrist`, `arm` | the palm that carries him, 244 wide, flat on top; its joints glow in two steps; `arm` every 176 from 180 down | the top's left end |
 | A: `open`, `openS` | the open hand, palm to us, 236 and 118 high | the middle of the wrist |
 | A: `lies` | palm up on the floor, 7-10's start | the hand's x, the floor |
-| A: `back`, `fistR`, `fistL`, `up`, `thumb`, `segA`, `segB`, `segW` | 7-10: the back, the fists, the one finger up, the thumb, a finger in two pieces (`segW`: the worn tip) | see `hand.py` |
+| A: `back`, `fistR`, `fistL`, `up`, `thumb`, `segA`, `segB`, `segW`, `legA`, `legB`, `legW` | 7-10: the back, the fists, the one finger up, the thumb, a finger in two pieces (`segW`: the worn tip), and the two stout ones he walks on (`leg...`) | see `hand.py` |
 | A: `fore`, `upper`, `elbow` | 7-10: his arm, drawn out to where it must reach | wrist; elbow; its middle |
 
 **Sizes differ, on purpose not hidden:** 7-6's hand is twice as big as 7-10's, as both toys have it today.

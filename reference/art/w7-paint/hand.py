@@ -56,45 +56,51 @@ for k in (1, 2, 3):
         c += [[(f'M{a} 58 L{a + 16} 62 L{a + 34} 57 L52 63 L{b - 22} 59 L{b} 64', 2.5, .5, 5.), (f'M54 63 L50 84 L56 {j + 3}', 2.3, .5, 4.4)], [(f'M{a} 74 L{a + 22} 70 L48 76 L{b - 20} 71 L{b} 75', 2.5, .5, 5.), ('M44 22 L49 40 L45 58 L48 75', 2.3, .6, 4.4)], [(f'M{a} 52 L46 57 L{b} 51', 2.5, .5, 5.), (f'M60 56 L57 80 L62 {j + 3}', 2.3, .5, 4.4)]][k - 1]
         block(o, d, 410 + k, t, 13, 26, c, .7, 1.3, [(b + 1, 88, 5)] if k == 2 else [(a - 1, 40, 4)], planes=.6, fall=0); hang(o, [[(b - 26, 121), (b - 14, 119), (b - 3, 112)], [(a, 108), (a + 10, 118), (a + 24, 121)], [(b - 30, 122), (b - 6, 115)]][k - 1], 420 + k, .5, .8, 1.); paint(o, smooth(40, 14, o.gy) * o.a, (14, 15, 20), .5)
 # ---------------- THE PALM, seen from its side, flat on top from x 0 to 244 at y 0: (0, 0) its upper left. All of it in one picture; under it `wrist`, behind it `arm` over and over from y 180 on, one every 176 (the lowest first, then up, `wrist`, `palm`, what glows)
-# (each finger: tip, middle joints, root; how thick at root and tip; its tone. The furthest first; the near one lies flat, he stands on it)
-FING = [([(60, 71), (90, 60), (117, 47), (146, 38)], 21, 17, .6, 431), ([(27, 59), (69, 50), (108, 38.5), (146, 31)], 24, 19, .72, 433), ([(8, 39), (58, 34), (104, 25.5), (146, 22)], 27, 21, .87, 435), ([(1, 14.6), (54, 14.6), (101, 14.6), (146, 14.6)], 29.2, 29.2, 1.04, 437)]
-def finger(o, P, w1, w0, t, seed):
-    W = [lerp(w0, w1, k / 3) for k in range(4)]; near = P[0][1] == 14.6
-    for i in range(3): p, q = P[i], P[i + 1]; paint(o, o.mask(bone(p, q, W[i] - 3, W[i + 1] - 3, .3, .3)), (20, 21, 26))
-    for i in (2, 1, 0):
-        p, q = P[i], P[i + 1]; L = math.hypot(q[0] - p[0], q[1] - p[1]); u = 1.2 / L; q = (q[0] - (q[0] - p[0]) * u, q[1] - (q[1] - p[1]) * u); d = bone(p, q, W[i] * (1.04 if i else 1), W[i + 1] * 1.04, .34 if i else 1., .34, .0 if near else .1)
-        if near and i == 0: d = 'M9 0 L52.6 0 C54 9 54 21 52.4 29.4 L20 28.6 C8 27.6 1 21 1 13 C1 6 4 1.4 9 0 Z'
-        block(o, d, seed + i * 11, t, 8, 10, [[], [(f'M{p[0] + 20} {p[1] + 13} l2 -7 l-3 -5', 1.4, .5, 2.8)], []][i] if near else [], .35, 1.15, planes=.45, fall=.45)
+# (THICK, like the four tips: he is heavy and kind, never bony. Each block sits on the next, no gap. A finger: its points from the tip to the root, how thick, its tone; the furthest first)
+FING = [([(16, 60), (76, 59), (150, 56)], 38, .7, 433), ([(1, 21.6), (72, 21.6), (150, 21.6)], 43, 1.04, 437)]
+def stout(o, P, w, t, seed, near=False, k=1.):
+    """a thick finger, root first, each block over the one behind it, two worn creases where it bends"""
+    n = len(P) - 1; put = block if k == 1 else knuckles
+    for i in range(n - 1, -1, -1):
+        p, q = P[i], P[i + 1]; L = math.hypot(q[0] - p[0], q[1] - p[1]); ux, uy = (q[0] - p[0]) / L, (q[1] - p[1]) / L; e = 5 * k if i < n - 1 else 0; q = (q[0] + ux * e, q[1] + uy * e); nx, ny = -uy, ux; W = w * (1 - .05 * (i == 0) - .03 * (i > 1)); g = []
+        for b, z, r in ((9, 1.9, .40), (15, 1.3, .31)) if L > 24 * k and i < n - 1 or i == 0 else (): c = (q[0] - ux * b * k, q[1] - uy * b * k); g.append((f'M{c[0] - nx * W * r:.1f} {c[1] - ny * W * r:.1f} Q{c[0] + ux * 5 * k:.1f} {c[1] + uy * 5 * k:.1f} {c[0] + nx * W * r:.1f} {c[1] + ny * W * r:.1f}', z * (.55 + .45 * k), .3 * k, 3. * (.6 + .4 * k)))
+        d = bone(p, q, W, W * 1.02, .95 if i == 0 else .3, .3, .05 if not near else .0)
+        if near and i == 0: x, y = p; d = f'M{x + 18} 0 L{q[0] - 5} 0 C{q[0]} 1 {q[0] + 1} 8 {q[0] + .6} 22 C{q[0] + 1} 34 {q[0] - 1} {w - 1} {q[0] - 8} {w} L{x + 24} {w - 1} C{x + 7} {w - 3} {x} {w * .72} {x} {w * .46} C{x} {w * .2} {x + 6} 1 {x + 18} 0 Z'
+        elif near: d = rr(p[0], 0, q[0], w - 1, 5)
+        if k == 1: block(o, d, seed + i * 11, t, 11, 17, g, .45, 1.25, planes=.5, fall=.5)
+        else: knuckles(o, d, seed + i * 11, t, cuts=g, fall=.45)
 def palm(o, fing=None):
-    for i, f in enumerate(fing or FING):
-        finger(o, *f)
-        if i < 3: N = (fing or FING)[i + 1]; paint(o, cv2.GaussianBlur(nd.shift(sum(o.mask(bone(N[0][k], N[0][k + 1], N[1], N[1])) for k in range(3)).clip(0, 1), (4 * S, 0), order=1), (0, 0), 2.6 * S) * o.a, (12, 13, 18), .6)
-    gap(o, 'M137 2 L236 2 L241 28 L232 66 L206 74 L160 72 L140 58 Z')
+    Q = fing or FING
+    if not fing: gap(o, 'M128 6 L150 6 L150 72 L132 70 Z')
+    for i, (P, w, t, seed) in enumerate(Q):
+        stout(o, P, w, t, seed, not fing and i == len(Q) - 1)
+        if i < len(Q) - 1: N = Q[i + 1]; paint(o, cv2.GaussianBlur(nd.shift(sum(o.mask(bone(N[0][k], N[0][k + 1], N[1], N[1])) for k in range(len(N[0]) - 1)).clip(0, 1), (4 * S, 1 * S), order=1), (0, 0), 3 * S) * o.a, (12, 13, 16), .55)
+    gap(o, 'M140 3 L236 3 L241 28 L232 66 L206 74 L160 72 L146 58 Z')
     block(o, 'M136 0 L188 0 L186 24 L190 41 L139 43 C135 30 135 14 136 0 Z', 451, 1.02, 9, 16, [], .5, 1.15)
     block(o, 'M190 0 L233 0 C240 1 243 8 243 20 C243 32 241 42 237 49 L193 45 L188.6 24 Z', 453, .98, 10, 17, [('M243 26 C234 27 230 34 222 36', 1.7, .6, 3.4)], .5, 1.2, [(243, 12, 3.4)])
     block(o, 'M139.6 45 L192 44 L236 51.5 C231 64 222 73 206 76 L166 75 C150 72 142 60 139.6 45 Z', 455, .84, 10, 16, [('M190 46 L186 60 L192 74', 2.2, .4, 4.2)], .5, 1.2)
-    worn(o, *((12, 15, 21, 17) if not fing else (*fing[3][0][0], 20, 20)), .95)
+    worn(o, *((14, 20, 24, 22) if not fing else (fing[-1][0][0][0] * .9 + fing[-1][0][1][0] * .1, fing[-1][0][0][1] * .9 + fing[-1][0][1][1] * .1, 25, 25)), .95)
     # (the thumb before it, hanging a little)
     block(o, 'M172 47 C184 39 204 40 214 48 C222 56 218 68 206 70 C194 72 180 71 171 65 C166 59 167 52 172 47 Z', 461, 1.06, 9, 13, (), .4, 1.15); block(o, 'M122 58 C128 52 150 49 170 48.6 C174 53 173 62 168 67.6 C150 71 132 76 124 74 C116 71 116 63 122 58 Z', 463, 1.1, 8, 11, [('M148 51 Q152 60 147 70', 1.8, .3, 3.)], .4, 1.15)
     if fing: tread(o, o.mask('M136 0 L241 0 L241 6 L136 6 Z') * smooth(.4, .9, o.a), 137, 240, 0, 3.6); hang(o, [(196, 50), (212, 52), (228, 52), (238, 44)], 465, .7, .9, 1.); return
     m = o.mask('M0 0 L241 0 L241 6 L0 6 Z') * smooth(.4, .9, o.a); tread(o, m, 4, 240, 0, 3.6)
-    for x in (53.4, 100.4, 139, 189.2): paint(o, o.groove(f'M{x} 0 L{x} 7', 1.5, .1, False) * o.a, (30, 32, 39), .85)
-    hang(o, [(196, 50), (212, 52), (228, 52), (238, 44)], 465, .7, .9, 1.); hang(o, [(24, 28.4), (36, 29), (50, 29)], 467, .4, .6, 1.); hang(o, [(142, 41), (156, 43), (166, 42)], 469, .45, .7, 1.)
+    for x in (77, 137, 189.2): paint(o, o.groove(f'M{x} 0 L{x} 7', 1.5, .1, False) * o.a, (30, 32, 39), .85)
+    hang(o, [(196, 50), (212, 52), (228, 52), (238, 44)], 465, .7, .9, 1.); hang(o, [(60, 42), (70, 43), (84, 43)], 467, .5, .8, 1.); hang(o, [(82, 73), (94, 73), (104, 73)], 468, .4, .6, 1.); hang(o, [(142, 41), (156, 43), (166, 42)], 469, .45, .7, 1.)
 part('palm', -5, -4, 256, 94)(palm)
 # `fold0`, `fold1`: the fingers on their way from standing to lying, in place of `palm` (the same (0, 0); they stand over the line he will stand on: they are down before he is there)
-FOLD = [[(.74, 58, 84, (196, 22), 23, 18, .66, 431), (.88, 80, 96, (180, 22), 25, 20, .78, 433), (.96, 101, 106, (163, 22), 27.5, 22, .92, 435), (.94, 121, 116, (147, 24), 29.2, 27, 1.04, 437)], [(.76, 112, 126, (184, 24), 22, 18, .64, 431), (.88, 128, 136, (170, 25), 25, 20, .76, 433), (.97, 143, 146, (157, 24), 27.5, 22, .9, 435), (1., 158, 158, (146, 22), 29.2, 28, 1.04, 437)]]
+FOLD = [[(96, 56, 74, (205, 26), 38, .72, 441), (112, 78, 88, (185, 26), 41, .82, 443), (118, 98, 98, (165, 26), 43, .93, 445), (110, 120, 110, (148, 28), 43, 1.04, 437)], [(100, 104, 112, (190, 28), 38, .7, 441), (116, 126, 128, (178, 28), 41, .8, 443), (128, 147, 144, (166, 28), 43, .91, 445), (138, 166, 160, (150, 27), 43, 1.04, 437)]]
 for n, q in enumerate(FOLD):
-    A = [([(R0[0] + math.cos(math.radians(a)) * 140 * z * l, R0[1] - math.sin(math.radians(a)) * 140 * z * l) for l, a in ((1, a0), (.66, a0 + (a1 - a0) * .4), (.33, a0 + (a1 - a0) * .75), (0, a1))], w1, w0, t, s) for z, a0, a1, R0, w1, w0, t, s in q]
-    part(f'fold{n}', -5, -134, 270, 224)(lambda o, A=A: palm(o, A))
+    A = [([(R0[0] + math.cos(math.radians(a1)) * L * .52 + math.cos(math.radians(a0)) * L * .48, R0[1] - math.sin(math.radians(a1)) * L * .52 - math.sin(math.radians(a0)) * L * .48), (R0[0] + math.cos(math.radians(a1)) * L * .52, R0[1] - math.sin(math.radians(a1)) * L * .52), R0], w, t, sd) for L, a0, a1, R0, w, t, sd in q]
+    part(f'fold{n}', -14, -118, 284, 208)(lambda o, A=A: palm(o, A))
 for k in (0, 1):  # (what glows as it hears: first the joints by the tips, then those by the palm)
     @part(f'crease{k}', -5, -4, 256, 94)
     def _(o, k=k):
         g = np.zeros_like(o.a)
-        for i, (P, w1, w0, *_) in enumerate(FING):
-            (x, y), p, q = P[k + 1], P[k], P[k + 2]; L = math.hypot(q[0] - p[0], q[1] - p[1]); nx, ny = -(q[1] - p[1]) / L, (q[0] - p[0]) / L; w = lerp(w0, w1, (k + 1) / 3) * .5 - 2.4; x -= .6; v = o.groove(f'M{x - nx * w:.1f} {y - ny * w:.1f} Q{x + 1.6:.1f} {y} {x + nx * w:.1f} {y + ny * w:.1f}', 2.2, .1, False)
-            if i < 3: N = FING[i + 1]; v = v * (1 - sum(o.mask(bone(N[0][j], N[0][j + 1], N[1] + 1, N[1] + 1)) for j in range(3)).clip(0, 1))
+        for i, (P, w, *_) in enumerate(FING):
+            x, y = (P[1][0] + 5.4, P[1][1]) if not k else (138, P[1][1] - 1); h = w * .5 - 2; v = o.groove(f'M{x} {y - h} Q{x + 2} {y} {x - .4} {y + h}', 2.4, .1, False)
+            if i == 0: v = v * smooth(FING[1][1] - 1, FING[1][1] + 1, o.gy)
             g = np.maximum(g, v)
-        lit(o, g * (1 - o.mask('M124 56 C132 50 160 44 214 48 L214 76 L118 78 Z')))
+        lit(o, g * (1 - o.mask('M118 62 C122 52 160 44 214 48 L214 76 L118 78 Z')))
 @part('wrist', 132, 44, 120, 150)
 def _(o):
     t = .76; gap(o, 'M160 52 L228 50 L240 184 L151 184 Z'); block(o, 'M146 54 L236 50 C233 70 226 88 225 103 L167 105 C163 90 154 72 146 54 Z', 471, t, 13, 24, [('M193 58 C189 72 199 86 195 103', 2.3, .5, 4.4)], .5, 1.25)
@@ -143,17 +149,14 @@ part('open', -112, -246, 188, 262)(lambda o: openhand(o, 1.)); part('openS', -58
 # ================ AWAKE, 7-10: the same stones, the hand 66 wide. In the piece's own px; a = the hand's x, b = the ground under it, f = the way it faces
 def knuckles(o, d, seed, t=1., **k): return block(o, d, seed, t, 5, 7, line=1.05, edge=2.4, soft=.6, wob=.25, **k)
 # `lies`: palm up on the floor, as he found it in 7-6. (0, 0) = (a, b)
-UPS = [([(-70, -46), (-54, -33), (-30, -24), (-6, -19)], 12, 10, .62, 501), ([(-80, -41), (-60, -28), (-34, -20), (-8, -16)], 13, 10.6, .76, 503), ([(-84, -33), (-64, -22), (-37, -15.6), (-10, -14)], 13.6, 11.4, .9, 505), ([(-79, -24), (-62, -14.6), (-38, -10), (-12, -11)], 14.4, 12, 1.06, 507)]
-@part('lies', -96, -58, 146, 64)
+UPS = [([(-72, -45), (-44, -32), (-8, -20)], 18, .72, 501), ([(-82, -35), (-50, -23), (-10, -16)], 19.5, .88, 505), ([(-81, -19), (-49, -11.4), (-12, -11.5)], 20.4, 1.06, 507)]
+@part('lies', -100, -66, 150, 72)
 def _(o):
     paint(o, smooth(1, .3, np.hypot((o.gx + 14) / 62, (o.gy + .5) / 4.4)), (12, 13, 17), .55)
-    for j, (P, w1, w0, t, seed) in enumerate(UPS):
-        if j == 2: knuckles(o, bone((14, -22), (-1, -40), 15, 12, .5, .5), 511, .92); knuckles(o, bone((-2, -39), (-9, -53), 13, 9.6, .4, 1.), 513, 1.02)  # (the thumb, behind the near fingers)
-        W = [lerp(w0, w1, k / 3) for k in range(4)]
-        for i in range(3): paint(o, o.mask(bone(P[i], P[i + 1], W[i] - 1.6, W[i + 1] - 1.6)), (20, 21, 26))
-        for i in (2, 1, 0): knuckles(o, bone(P[i], P[i + 1], W[i] * (1.05 if i else 1), W[i + 1] * 1.05, .4 if i else 1., .4, .08), seed + i * 11, t, fall=.4)
-        if j == 3: worn(o, -74.5, -21.8, 12, 9, 1.)
-        if j == 3: hang(o, [(-40, -15.4), (-34, -16)], 518, .3, .6, 1.)
+    for j, (P, w, t, seed) in enumerate(UPS):
+        if j == 1: knuckles(o, bone((15, -22), (1, -40), 20, 18, .5, .4), 511, .92); knuckles(o, bone((2, -37), (-8, -53), 18.6, 16, .3, 1.), 513, 1.02)  # (the thumb, behind the near fingers)
+        stout(o, P, w, t, seed, k=.5)
+    worn(o, -80, -18.6, 13, 11, 1.); hang(o, [(-50, -19), (-42, -20)], 518, .32, .6, 1.)
     knuckles(o, 'M-22 -21 C-10 -28 10 -30 24 -28 L21 -14 L24 -2 C8 1 -10 0 -20 -3 C-25 -9 -26 -16 -22 -21 Z', 515, 1., cuts=[('M-8 -26 C-10 -18 -4 -12 -8 -1', 1.7, .4, 3.4)]); knuckles(o, 'M25.5 -28 C34 -28 42 -26 44 -22 C46 -14 44 -6 41 -1.6 L26 -1.4 L23 -14 Z', 517, .92)
     tread(o, o.mask('M-22 -21 C-10 -28 10 -30 24 -28 L24 -25 C8 -27 -8 -25 -20 -18 Z', .1), -24, 25, -29, 12); hang(o, [(4, -27), (14, -27), (24, -26)], 519, .34, .8, 1.)
 # `back`: the back of it, fingers down. (0, 0) the middle of its top; 66 wide, 52 high (standing: (a, b - 50 rise - 52); on the vine: (a, b - 100))
@@ -175,11 +178,17 @@ def _(o): knuckles(o, bone((0, -6), (0, 35), 18, 17.4, .8, .8, .1), 551, .98, cu
 for n in ('segB', 'segW'):  # (`segW`: the pointing finger's, worn)
     @part(n, -13, -8, 26, 46)
     def _(o, n=n): knuckles(o, bone((0, -6), (0, 36), 17.6, 16.4, .8, 1., .07), 553, 1.06, cuts=[('M-6 25 Q0 28 6 25', 1.1, .15, 2.2)]); n == 'segW' and worn(o, 0, 27, 10.5, 13, 1.)
+# `legA`, `legB`, `legW`: the two stout fingers he walks on: each block 32 long, a knuckle between them; `legW` the worn one. The same (0, 0) and way of drawing as `segA`
+@part('legA', -18, -8, 36, 50)
+def _(o): knuckles(o, 'M-11 -6 L11 -6 C13 4 12 14 13.6 20 C16 27 14 36 7 37 L-7 37 C-14 36 -16 27 -13.6 20 C-12 14 -13 4 -11 -6 Z', 571 + 30, .96, cuts=[('M-10 21 Q0 25.6 10 21', 1.3, .2, 2.4), ('M-8 27 Q0 31 8 27', 1.1, .2, 2.)])
+for n in ('legB', 'legW'):
+    @part(n, -18, -8, 36, 50)
+    def _(o, n=n): knuckles(o, 'M-10 -6 L10 -6 C13 -2 12.4 6 12.6 12 C15 18 15.6 25 14 31 C12 37 7 38 0 38 C-7 38 -12 37 -14 31 C-15.6 25 -15 18 -12.6 12 C-12.4 6 -13 -2 -10 -6 Z', 605, 1.06, cuts=[('M-9 6 Q0 10 9 6', 1.3, .2, 2.4), ('M-8.6 27 Q0 31 8.6 27', 1.1, .15, 2.2)]); n == 'legW' and worn(o, 0, 31, 16, 11, 1.)
 # `thumb`: (0, 0) its root, pointing down, 24 long and a round end; `up`: the one finger that says "I will remember that": (0, 0) its root, straight up, 60 high, pale
 @part('thumb', -13, -8, 26, 46)
-def _(o): knuckles(o, bone((0, -6), (0, 12), 17, 17, .8, .5, .04), 555, 1.); knuckles(o, bone((0, 10.6), (0, 33), 17, 14.6, .5, 1., .02), 557, 1.08)
+def _(o): knuckles(o, bone((0, -6), (0, 14), 20.4, 20.4, .8, .4, .04), 555, 1.); knuckles(o, bone((0, 11), (0, 34), 20.4, 18, .4, 1., .02), 557, 1.08)
 @part('up', -14, -64, 28, 74)
-def _(o): knuckles(o, bone((0, 8), (0, -16), 19, 18, .8, .5, .06), 561, 1.16); knuckles(o, bone((0, -14.6), (.4, -36), 18, 17.4, .5, .5, .06), 563, 1.22); knuckles(o, bone((.4, -34.6), (.6, -60), 17.6, 15, .5, 1., .02), 565, 1.32, cuts=[('M-5 -50 Q.6 -53.4 6 -50', 1.1, .15, 2.2)]); worn(o, .6, -53, 10, 13, 1.); hang(o, [(-7, -15), (0, -14.4)], 566, .3, .6, 1.)
+def _(o): knuckles(o, bone((0, 8), (0, -19), 22.6, 22, .8, .4, .05), 561, 1.16); knuckles(o, bone((0, -16), (.4, -40), 22, 21, .4, .4, .05), 563, 1.22); knuckles(o, bone((.4, -37), (.6, -61), 21, 19, .4, 1., .02), 565, 1.32, cuts=[('M-6 -51 Q.6 -54.6 7 -51', 1.1, .15, 2.2)]); worn(o, .6, -54, 13, 13, 1.); hang(o, [(-7, -15), (0, -14.4)], 566, .3, .6, 1.)
 # his arm: `fore` (0, 0) the wrist, 130 long down to the elbow; `upper` (0, 0) the elbow, 130 long to the shoulder, darker, for it is further back; `elbow` (0, 0) its middle, between them. Turn and stretch
 def limb(o, L, t, seed, band):
     paint(o, o.mask(f'M-15 2 L15 2 L18 {L - 2} L-18 {L - 2} Z'), (20, 21, 26)); y0 = 26 if band else -6

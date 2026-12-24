@@ -77,6 +77,8 @@ export function paintedArm(g: G, hand: P, elbow: P, shoulder: P): boolean {
 }
 /** a finger through three points; `worn`: the pointing finger, by the thumb, its tip rubbed pale */
 const finger = (g: G, a: P, b: P, c: P, worn = false) => { hang(g, 'segA', a, b, 30); hang(g, worn ? 'segW' : 'segB', b, c, 34); };
+/** one of the two stout fingers he walks on */
+const leg = (g: G, a: P, b: P, c: P, worn: boolean) => { hang(g, 'legA', a, b, 30); hang(g, worn ? 'legW' : 'legB', b, c, 37); };
 export interface HandNow {
   /** where it is and the ground under it; the way it faces */ a: number; b: number; f: 1 | -1;
   act: 'lies' | 'stands' | 'punch' | 'climb' | 'scratch';
@@ -99,9 +101,12 @@ export function paintedHand(g: G, h: HandNow): boolean {
     for (const [k, d] of [[0, s], [1, -s]] as const) finger(g, [a + 16, b - 66 + k * 16], [a + h.to * 0.6, b - 84 + k * 30 + d], [a + h.to, b - 74 + k * 30 + d], k === 0);
     put(g, 'back', a, b - 102);
   } else {
-    const w = Math.sin(h.walk) * 13;
-    for (const [q, o] of [[a - 9 + w, -9], [a + 11 - w, 11]] as const) finger(g, [a + o, b - 58 * rise], [q, b - 28 * rise], [q + f * 3, b], o * f > 0 && !h.says);
+    // (HE WADDLES: the two stand well apart, one lifts, then the other, and he leans over the one that stands)
+    const u = Math.sin(h.walk), lean = u * 0.05 * rise;
+    g.save(); g.translate(a, b); g.rotate(lean); g.translate(-a, -b);
+    for (const [o, up] of [[-15, Math.max(0, u)], [15, Math.max(0, -u)]] as const) leg(g, [a + o, b - 58 * rise], [a + o * 1.05 + f * up * 5, b - (30 + 5 * up) * rise], [a + o + f * (2 + up * 5), b - up * 8], o * f > 0 && !h.says);
     put(g, 'back', a, b - 50 * rise - 53);
+    g.restore();
   }
   if (h.says) { g.save(); g.translate(a + f * 28, b - 80); g.rotate(f * 0.13); put(g, 'up', 0, 0); g.restore(); } else hang(g, 'thumb', [a + f * 24, b - 73], [a + f * 43, b - 62], 24);
   return true;
