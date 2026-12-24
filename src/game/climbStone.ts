@@ -34,8 +34,9 @@ export function stoneColumn(g: CanvasRenderingContext2D, x: number, top: number,
   put('foot', bottom); if (!under) put('head', top);
   return true;
 }
-/** the slab, w by h, its upper left at 0, 0: into a word's own picture, once */
+/** the slab, w by h, its upper left at 0, 0: into a word's own picture, once. Its two ends keep their shape however long the word is: only the bare stone between them is drawn out */
 export function stoneTablet(g: CanvasRenderingContext2D, w: number, h: number): boolean {
   if (!loadClimb()) return false;
-  const p = PARTS.tablet, kx = w / 130, ky = h / 52; g.drawImage(cuts.get('tablet')!, p[4] * kx, p[5] * ky, p[6] * kx, p[7] * ky); return true;
+  const p = PARTS.tablet, c = cuts.get('tablet')!, k = h / 52, L = 0.42 * p[2], R = 0.3 * p[2], y = p[5] * k, H = p[7] * k, x0 = p[4] * k, u = (p[6] * k) / p[2], end = w + (p[4] + p[6] - 130) * k, a = x0 + L * u, b = end - R * u;
+  g.drawImage(c, L, 0, p[2] - L - R, p[3], a - 0.5, y, b - a + 1, H); g.drawImage(c, 0, 0, L, p[3], x0, y, L * u, H); g.drawImage(c, p[2] - R, 0, R, p[3], b, y, R * u, H); return true;
 }
