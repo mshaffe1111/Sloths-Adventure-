@@ -1,6 +1,6 @@
 normal flower 0 nothing under it awake
 normal flower 1 nothing under it asleep
-normal places he can come to: 63 ; the last flower reached: true ; LOCKED IN: flower 0 dream -> (falls, and hangs on that flower again as he came to it) | flower 1 awake -> nowhere
+normal places he can come to: 63 ; the last flower reached: true ; LOCKED IN: flower 0 dream -> (falls, and hangs on that flower again as he came to it) | flower 1 awake -> (falls, and hangs on that flower again as he came to it)
    awake 60,700 -> flower 0 awake
    awake 1370,690 -> flower 1 awake | awake 1690,630 | awake 1950,690 | flower 2 awake | flower 0 awake
    awake 1690,630 -> flower 1 awake | flower 2 awake | awake 2280,690 | awake 1370,690 | awake 1950,690
@@ -64,7 +64,7 @@ normal places he can come to: 63 ; the last flower reached: true ; LOCKED IN: fl
    left at the fruit -> flower 8 awake | awake 6250,400 | awake 5060,640
 easy flower 0 nothing under it awake
 easy flower 1 nothing under it asleep
-easy places he can come to: 54 ; the last flower reached: true ; LOCKED IN: flower 0 dream -> (falls, and hangs on that flower again as he came to it) | flower 1 awake -> nowhere
+easy places he can come to: 54 ; the last flower reached: true ; LOCKED IN: flower 0 dream -> (falls, and hangs on that flower again as he came to it) | flower 1 awake -> (falls, and hangs on that flower again as he came to it)
    awake 60,700 -> flower 0 awake
    awake 1370,690 -> flower 1 awake | awake 1690,630 | awake 1950,690 | flower 2 awake | flower 0 awake
    awake 1690,630 -> flower 1 awake | flower 2 awake | awake 2280,690 | awake 1370,690 | awake 1950,690
