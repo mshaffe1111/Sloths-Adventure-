@@ -92,6 +92,7 @@ import { CEILING_PIECE } from './ceilingPiece.ts'; // (ENG-W6LIGHTS)
 import { BEAM_PIECE } from './beamPiece.ts'; // (ENG-W6LIGHTS)
 import { NIGHT_TREE_PIECE } from './nightTreePiece.ts'; // (ENG-W6LIGHTS)
 import { CHAIR_WALL_PIECE } from './chairWallPiece.ts'; // (ENG-W6LIGHTS)
+import { WAYS_PIECE } from './waysPiece.ts';
 import { SENTRY_PIECE } from './sentryPiece.ts'; // (ENG-W7SENTRY)
 import { SLAB_PIECE } from './slabPiece.ts'; // (ENG-W7SENTRY)
 import { HEAD_PIECE } from './headPiece.ts'; // (ENG-W7HEAD)
@@ -114,6 +115,7 @@ PIECE_KINDS.push(FACE_PIECE, CRACK_PIECE, WHOLE_PIECE, PICTURE_PIECE, CHAIR_WALL
 PIECE_KINDS.push(FIST_VINE_PIECE, SNEEZE_PIECE, CLIMB_STONES_PIECE, MISS_FALL_PIECE); // (ENG-W6LEAF: World 7's)
 PIECE_KINDS.unshift(WALL_WATER_PIECE); // (ENG-W6LEAF: an old wall lies under every other piece)
 PIECE_KINDS.push(ROLLER_PIECE); // (ENG-W6HERD)
+PIECE_KINDS.push(WAYS_PIECE); // (ENG-W6MUD: 7-8's tower)
 
 /** the stage's pieces: each kind its data lays, in the registry's order */
 export function startPieces(stage: GeneratedStage, host: PieceHost): StagePiece[] {
