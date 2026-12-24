@@ -18,6 +18,7 @@ READ, not played: the newest plan and report of each level, READ-1's and READ-2'
 About 27 minutes for a quick hand. The first six are six different verbs, and that is still the strength.
 
 **RULED by the lead, 8:57 PM: YES to 1, 2, 3, 4 and 5, tonight.** 1 to DIRECT-68 by the lead; 2 to DIRECT-58 and ENG-STEPFOOT, 3 to DIRECT-59, 4 to DIRECT-62 and ART-W6, 5 to ENG-W6HERD and DIRECT-62 by me.
+**Where they stand, 9:45 PM:** 2 built and flown (ab64a2d86) · 3 built (bd5740c97), 2:05 and 2:12 in the real app; asked: 600 px of floor before the arm, so that he is seen coming late and the card is gone · 4 ruled: what sinks is a stone with a sleeping face · 5 built (d7977a55f) · 1 with DIRECT-56, the first storey at 11.
 
 ## Worst first
 **1. THE LAST FOUR LEVELS WAIT. (Thumb idle.)** 7-7 waits for the laugh, 7-8 for the friend, 7-9 for the ride, 7-10 for the copy: eleven and a half minutes, a third to a half of them spent looking on (SUM). This afternoon 7-8 was the climb that woke the hands between them. Since the pick it is knock and wait, too.
