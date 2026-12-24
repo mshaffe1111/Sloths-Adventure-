@@ -279,3 +279,5 @@ Code: ed5e7d5b7595891a3d62c8b0225e4dcdd998bf65, one commit on World 7's base fa6
 - **Tests:** 7 of 7 new. The whole suite was stopped for the machine after about 2,746 tests, not finished: 9 red lines, every one red on the untouched base in the same trimmed checkout.
 - **Not done:** a player's own thumb through DIRECT-58's level; the Android app's return to a flag after a phone call (engine.ts leaves out every stage with a slide: he would begin at the hall again).
 - buildSlideStage (today's 7-4) stays till DIRECT-58's level takes its place; then it goes, with its hall and chamber.
+
+**First thing next time (REPORTED by DIRECT-58, not checked by me yet):** w7SlideArt.ts:376, `P(v, X, CAVE_ROOF, farZ)![0]` throws in the slide's last frames: the far point is at most 4 m past the end, he runs on to 12.2 m past it, so from about 7.9 m on it lies behind the camera, P gives null, and the rest of that frame is not drawn (plain dark). Likely in today's 7-4 too: play that first, then skip the rock where there is none left, and hold the frames before it to the pixel.
