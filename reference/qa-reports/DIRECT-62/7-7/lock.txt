@@ -3,3 +3,4 @@ ee205ef6d against 882f5717a (6-2's accepted line): nothing changed.
 0256c550c (the join with main) against main's e5ffee51b: only World 6's nine differ, which main does not hold; those nine against 882f5717a: only 6-7 and 6-8 differ, both by later World 6 commits
 (6-8: 6f9965996, 75da476fc, aca9ac274; 6-7's stilt roots: 612c3b286).
 338fa0240 against 0256c550c (the join with main): nothing changed, 3,200 builds of 100 stages
+22283f0c4 (painted, petals, joined) against its base t-eng-w6a de6e920ca: of 3,200 builds only 7-7's own 32 changed

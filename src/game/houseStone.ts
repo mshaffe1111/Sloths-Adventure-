@@ -67,15 +67,6 @@ const OUT = 480;
 /** and so far down its left one goes: under that nobody is outside of it (px) */
 const FACE = 1400;
 
-/**
- * WHAT OF THE VIEW IT HIDES (left, right, top, foot): nothing of the jungle behind it need be drawn there (DIRECT-58, 12-24: two and a half screens of it lay under the wall). null: he sees past the house.
- * Else the highest and the lowest line of the windows in the picture, which are open to the rain: over `from` and under `to` it is all stone; no window: from = to = Infinity, stone everywhere
- */
-export function houseHides(h: House, [a, b, u, v]: readonly number[], ready = there): { from: number; to: number } | null {
-  const n = h.rooms.length, last = h.rooms[n - 1]; if (!ready || u < h.top || (a < h.left && u < h.top + FACE) || (b > h.right && v > last.y0 - OUT)) return null;
-  const open = [...h.rooms.flatMap((r) => r.windows.map((x) => [x, r.y1] as const)), [last.x1 + 174, h.lip.y] as const].filter(([x, y]) => x + 120 > a && x - 120 < b && y > u && y - 319 < v);
-  return open.length ? { from: Math.min(...open.map(([, y]) => y - 319)), to: Math.max(...open.map(([, y]) => y)) } : { from: Infinity, to: Infinity };
-}
 /** the house, in the world's px; `see`: what of the world is in the picture (left, right, top, foot) */
 export function drawHouse(g: G, h: House, [a, b, u, v]: readonly number[]): boolean {
   if (!loadHouse()) return false;
@@ -134,5 +125,20 @@ export function drawHouse(g: G, h: House, [a, b, u, v]: readonly number[]): bool
   }
   return true;
 }
+/** the biggest box of a view that is solid house for certain: beside, over or under all of its windows, its chute's mouth and its outside that are in the view. null: the picture is not in, or no box worth
+ *  a cut (a fifth of the view). The rain was painted in full behind stone, six pictures of it a frame */
+export function houseHides(h: House, v: Box, ready = loadHouse()): Box | null {
+  if (!ready) return null;
+  const last = h.rooms[h.rooms.length - 1], far = 1e6, open: Box[] = [
+    { x0: -far, x1: h.left + 24, y0: -far, y1: h.lip.y + 60 }, { x0: h.right - 24, x1: far, y0: -far, y1: h.lip.y + 60 }, { x0: -far, x1: far, y0: -far, y1: h.top + 60 },
+    { x0: last.x1 + 54, x1: last.x1 + 294, y0: h.lip.y - 319, y1: h.lip.y }, ...(h.mouth ? [{ x0: h.left, x1: h.mouth.x + 60, y0: h.mouth.y - 200, y1: h.mouth.y + 200 }] : []),
+    ...h.rooms.flatMap((r) => r.windows.map((x) => ({ x0: x - 120, x1: x + 120, y0: r.y1 - 319, y1: r.y1 }))),
+  ].filter((q) => q.x0 < v.x1 && q.x1 > v.x0 && q.y0 < v.y1 && q.y1 > v.y0);
+  // (the gaps between them, side to side and top to foot: a box runs through the whole view the other way)
+  const gap = (a: number, b: number, cuts: Array<readonly [number, number]>): [number, number] => { let best: [number, number] = [a, a], at = a; for (const [p, q] of [...cuts].sort((m, n) => m[0] - n[0]).concat([[b, b]])) { if (Math.min(p, b) - at > best[1] - best[0]) best = [at, Math.min(p, b)]; at = Math.max(at, q); } return best; };
+  const [x0, x1] = gap(v.x0, v.x1, open.map((q) => [q.x0, q.x1])), [y0, y1] = gap(v.y0, v.y1, open.map((q) => [q.y0, q.y1])), wide = (x1 - x0) / (v.x1 - v.x0), tall = (y1 - y0) / (v.y1 - v.y0);
+  return Math.max(wide, tall) < 0.2 ? null : wide >= tall ? { x0, x1, y0: v.y0, y1: v.y1 } : { x0: v.x0, x1: v.x1, y0, y1 };
+}
+interface Box { x0: number; x1: number; y0: number; y1: number }
 /** till the picture is in: its floors and walls plain */
 export function drawHousePlain(g: G, platforms: readonly Platform[]) { g.fillStyle = '#70707a'; for (const p of platforms) if (p.art === 'kit' && p.type === 'solid' && !p.broken) g.fillRect(p.x, p.y, p.width, Math.min(p.height, 1500)); }

@@ -13,7 +13,6 @@ import { drawBreath, drawHead, drawHeadWindow } from '../headArt.ts';
 import { drawBar, drawBed, drawLamps, drawPlug, drawPost, drawTrap, drawWallFace, loadHeadRound } from '../headRoundArt.ts';
 import { drawRoller, loadTwoHeads, SEAT, twoHeadsReady } from '../twoHeadsArt.ts';
 import { drawHouse, drawHousePlain, houseHides, houseOf, loadHouse, type House } from '../houseStone.ts';
-import type { WaterCover } from '../protoArt.ts';
 import { HEAD_MOMENTS, headOpens } from '../headMoments.ts';
 import { HEAD, Pair, shutOf, TWO, type Ball, type HeadEvent, type HeadLaid } from '../headRoll.ts';
 
@@ -209,10 +208,6 @@ export class HeadPiece implements StagePiece {
       push(9); this.met = b.k; this.on = 'off'; this.offT = 0; this.sits = NaN; this.looks[this.who].oh = 1; p.vx = -way * HEAD.off.x; p.vy = -HEAD.off.y; p.x -= way * 16; p.grounded = false; host.shake(0.2); sound.playKnock(); this.say('bar', host);
     } else if (this.over) { this.over = false; this.shown = true; this.met = b.k; this.say('over', host); }
   }
-  /** (the backdrop is not drawn where the house hides it: houseStone.ts houseHides. Never `floors`: that takes the soft dark round the screen's edge away too, and it would come and go with every window) */
-  private hides(host: PieceHost) { const v = host.view; return this.house ? houseHides(this.house, [v.x - 4, v.x + v.w + 4, v.y - 4, v.y + v.h + 4]) : null; }
-  covers(host: PieceHost, out: WaterCover[]) { const v = host.view, q = this.hides(host); if (q) out.push({ x0: v.x - 60, x1: v.x + v.w + 60, top: q.to === Infinity ? v.y - 60 : q.to, foot: Infinity }); }
-  coversTo(host: PieceHost): number | undefined { const q = this.hides(host); return q && q.from !== Infinity ? q.from : undefined; }
   private ducksNow = false;
   ducksHim(): boolean { return this.ducksNow && this.riding; }
   private dust(x: number, y: number, n: number) { for (let i = 0; i < n; i++) this.bits.push({ x: x + (i - n / 2) * 15, y: y - 3, vx: (i - n / 2) * 46, vy: -90 - (i % 3) * 55, s: 5 + (i % 3) * 3, t: 0 }); }
@@ -251,6 +246,8 @@ export class HeadPiece implements StagePiece {
     if (!twoHeadsReady()) { drawHead(ctx, x, y, turn, w.open, w.look, plain ? 0 : w.press, plain ? 0 : w.oh, n); return; }
     drawRoller(ctx, n, x, y, turn, { open: w.open, look: w.look, press: plain ? 0 : w.press, oh: w.oh > 0.6 ? w.oh : 0, sorry: w.oh > 0.6 ? 0 : Math.min(1, w.sorry * 2), glad: w.glad });
   }
+  /** no rain is painted behind the house's stone (houseStone.ts houseHides) */
+  hides(v: { x0: number; x1: number; y0: number; y1: number }) { return this.house ? houseHides(this.house, v) : null; }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     // (on 'wall', behind the flags: on 'back' it hid all three of the ride's; the lead's play and thingsee, 12-24, as 7-2's old wall had)
     if (layer === 'wall') { const v = host.view; if (this.house && !drawHouse(ctx, this.house, [v.x - 4, v.x + v.w + 4, v.y - 4, v.y + v.h + 4])) drawHousePlain(ctx, this.its); return; }

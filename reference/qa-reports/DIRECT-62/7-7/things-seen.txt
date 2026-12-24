@@ -1,0 +1,5 @@
+seen 7-7 sideways easy: 5 flag, 10 petal, 1 thorn_gate, 1 find, 1 exit_totem; 18 seen, 0 to look at, 0 not seen, 0 kept back (none), 0 drawn by a piece of their own (not judged), 0 with no floor near
+seen 7-7 sideways normal: 5 flag, 10 petal, 1 thorn_gate, 1 find, 1 exit_totem; 18 seen, 0 to look at, 0 not seen, 0 kept back (none), 0 drawn by a piece of their own (not judged), 0 with no floor near
+seen 7-7 upright normal: 5 flag, 10 petal, 1 thorn_gate, 1 find, 1 exit_totem; 18 seen, 0 to look at, 0 not seen, 0 kept back (none), 0 drawn by a piece of their own (not judged), 0 with no floor near
+seen 7-7 upright easy: 5 flag, 10 petal, 1 thorn_gate, 1 find, 1 exit_totem; 18 seen, 0 to look at, 0 not seen, 0 kept back (none), 0 drawn by a piece of their own (not judged), 0 with no floor near
+PASS

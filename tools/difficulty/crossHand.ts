@@ -53,7 +53,7 @@ export function crossHand(g: CrossGame, who: Who, seed: number, order: readonly 
         if (!bank && dark(h.x, h.y)) want.push(to('down'));
       }
       // (a landing in place of the last bank: he must read which way the rows carry him. DIRECT-61's hand for 7-3's second carving: row 3 carries left, row 2 right)
-      const q = spec.landing, land = q ? Array.from({ length: q.x1 - q.x0 + 1 }, (_, k) => q.x0 + k).filter((x) => x !== spec.eleventh?.x) : null;
+      const q = g.landings.find((z) => z.y === 4), lo = g.landings.find((z) => z.y === 6), land = q ? Array.from({ length: q.x1 - q.x0 + 1 }, (_, k) => q.x0 + k).filter((x) => x !== spec.eleventh?.x) : null;
       if (land && !g.still) {
         want.length = 0;
         const side: Way = chair > h.x ? 'right' : 'left', aim = Math.max(land[0], Math.min(land.at(-1)!, chair)), say2 = (...w: Way[]) => want.push(...w.map(to));
@@ -61,6 +61,14 @@ export function crossHand(g: CrossGame, who: Who, seed: number, order: readonly 
         else if (h.y === 2) { if (h.x >= chair) say2('up', 'left'); else { say2('right'); if (h.x >= 7) say2('up', 'left', 'down'); } }
         else if (h.y === 3) { say2(h.x > chair + 1 ? 'left' : 'up'); if (h.x <= 1) say2('up', 'right', 'down'); }
         else if (h.y === 4) { say2('up'); if (h.x !== chair) say2(side); }
+        else if (lo && h.y > 4) {
+          // (two landings: on to the lower one, along it to the end nearest the upper one, then beside the feet to that)
+          const near = Math.max(lo.x0, Math.min(lo.x1, aim)), on = h.x >= lo.x0 && h.x <= lo.x1, dir = (x: number): Way => (x > h.x ? 'right' : 'left');
+          if (h.y === 8 && !on) say2(dir(near));
+          else if (h.y >= 7) { if (on) say2('up'); if (h.x !== near) say2(dir(near)); if (h.y === 7) say2('down', 'left', 'right'); }
+          else if (h.y === 6) { if (h.x !== near) say2(dir(near)); say2('up'); }
+          else { if (land.includes(h.x)) say2('up'); if (h.x !== aim) say2(dir(aim)); if (dark(h.x, h.y)) { if (on) say2('down'); say2('left', 'right'); } }
+        }
         else { if (h.y === 6 && !land.includes(h.x)) say2(aim > h.x ? 'right' : 'left'); else say2('up'); if (h.x !== aim) say2(aim > h.x ? 'right' : 'left'); if (l && dark(h.x, h.y)) say2('down'); }
       }
       const go = want.find(([, x, y]) => (y === 0 || (x >= 0 && x <= 8)) && g.free(x, y) && !(spec.eleventh?.x === x && spec.eleventh.y === y) && (blind || !dark(x, y)));

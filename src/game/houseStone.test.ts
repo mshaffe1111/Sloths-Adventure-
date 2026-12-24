@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { chairToy } from './direct/chairsToy.ts';
 import { LEVEL_74, level74Layout } from './direct/level74.ts';
-import { HOUSE_PARTS, houseHides, houseOf } from './houseStone.ts';
+import { houseHides, HOUSE_PARTS, houseOf } from './houseStone.ts';
 import type { Platform } from './types.ts';
 import type { HeadPiece } from './pieces/headPiece.ts';
 
@@ -25,14 +25,14 @@ test("every storey lies between two walls of the level, its floor inside it, one
   for (const [n, q] of Object.entries(HOUSE_PARTS)) assert.ok(q[0] + q[2] <= 1024 && q[2] > 0 && q[3] > 0, n);
 });
 
-test('NOTHING OF THE JUNGLE IS DRAWN BEHIND ITS STONE, and all of it where he can see out: at every step over the whole house, both ways up', () => {
+test("what the backdrop leaves out behind the house is stone for certain: no window, no chute's mouth and nothing of the outside lies in it, wherever he looks; and it is worth having", () => {
   const sim = chairToy(LEVEL_74, (q) => level74Layout(q, true), 'normal'), row = (sim.e.pieces.find((q: { kind: string }) => q.kind === 'head') as unknown as HeadPiece).row, h = houseOf(row.house!, row.path, row.end, sim.e.platforms), last = h.rooms.at(-1)!;
-  const open = [...h.rooms.flatMap((r) => r.windows.map((x) => [x - 120, x + 120, r.y1 - 319, r.y1])), [last.x1 + 54, last.x1 + 294, h.lip.y - 319, h.lip.y]]; let whole = 0, some = 0, past = 0;
-  for (const [w, t] of [[650, 1405], [1169, 540]]) for (let x = h.left - 700; x < h.right + 700; x += 90) for (let y = h.top - 500; y < last.y1; y += 90) {
-    const see = [x, x + w, y, y + t], q = houseHides(h, see, true), out = x < h.left && y < h.top + 1400 || y < h.top || x + w > h.right && y + t > last.y0 - 480;
-    assert.equal(q === null, out, `${see}`); if (!q) { past++; continue; }
-    // (a window in the picture lies between the two lines, whole)
-    const seen = open.filter(([a, b, u, v]) => b > x && a < x + w && v > y && u < y + t); assert.equal(q.to === Infinity, !seen.length, `${see}`); for (const [, , u, v] of seen) assert.ok(q.from <= u && q.to >= v, `${see}`); if (seen.length) some++; else whole++;
+  const seen = [...h.rooms.flatMap((r) => r.windows.map((x) => [x - 120, x + 120, r.y1 - 319, r.y1])), [last.x1 + 54, last.x1 + 294, h.lip.y - 319, h.lip.y], [h.right, 1e6, -1e6, h.lip.y], [-1e6, h.left, -1e6, h.lip.y], [-1e6, 1e6, -1e6, h.top], [h.mouth!.x - 150, h.mouth!.x + 30, h.mouth!.y - 140, h.mouth!.y + 20]];
+  let some = 0, all = 0;
+  for (const [w, tall] of [[844, 390], [390, 844], [1180, 546]]) for (let x = h.left - 300; x < h.right; x += 137) for (let y = h.top - 200; y < last.y1; y += 151) {
+    const v = { x0: x, x1: x + w, y0: y, y1: y + tall }, b = houseHides(h, v, true); all++; if (!b) continue; some++;
+    assert.ok(b.x0 >= v.x0 && b.x1 <= v.x1 && b.y0 >= v.y0 && b.y1 <= v.y1);
+    for (const [p, q, s, t] of seen) assert.ok(b.x1 <= p || b.x0 >= q || b.y1 <= s || b.y0 >= t, `view ${x}, ${y}: the box ${JSON.stringify(b)} covers what is open at x ${p}..${q}, y ${s}..${t}`);
   }
-  assert.ok(whole > 100 && some > 100 && past > 100, `${whole}, ${some}, ${past}`); assert.equal(houseHides(h, [5600, 6200, 3000, 4000], false), null, 'till its picture is in, all is drawn');
+  assert.ok(some > all * 0.6, `${some} of ${all} views`); assert.equal(houseHides(h, { x0: 5000, x1: 5400, y0: 5000, y1: 5800 }, false), null, 'never while its picture is not in');
 });
