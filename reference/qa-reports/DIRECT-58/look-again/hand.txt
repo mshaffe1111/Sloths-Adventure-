@@ -1,0 +1,3 @@
+easy child late 0..0.6 s, one hop in 12 without waiting: 0 of 300 fell (0%) {"stuck":26} | caught on a flower's bank 116 {"hop 2":33,"hop 4":32,"hop 6":21,"hop 1":7,"hop 5":4,"hop 3":19} sat down 236 hops gone too early 12 mean s 13.9
+normal ordinary late 0..0.35 s, one hop in 20 without waiting: 47 of 300 fell (16%) {"hop 3":23,"hop 2":19,"hop 1":5} | caught on a flower's bank 4 {"hop 6":1,"hop 4":2,"hop 5":1} sat down 23 hops gone too early 7 mean s 7.5
+normal sure late 0..0.15 s, one hop in 40 without waiting: 29 of 300 fell (10%) {"hop 3":5,"hop 6":14,"hop 2":9,"hop 1":1} | caught on a flower's bank 0 {} sat down 53 hops gone too early 6 mean s 7.6

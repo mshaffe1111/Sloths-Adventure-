@@ -1,0 +1,10 @@
+# the longest waits without getting on (over 18 s; x, seconds), seeds 1-12, after the 5b fix, WITH dareBot's early way off the steam cured in a scratch copy (not in this branch)
+72 plays
+('normal', 9250) 1 [(35, 'child', 2, 9186)]
+('easy', 10750) 9 [(30, 'kid', 12, 10762), (30, 'kid', 5, 10728), (30, 'kid', 3, 10720), (30, 'kid', 2, 10720), (30, 'kid', 1, 10754)]
+('normal', 8500) 1 [(29, 'expert', 10, 8579)]
+('normal', 20750) 1 [(22, 'child', 11, 20711)]
+('normal', 4500) 6 [(21, 'middle', 10, 4469), (21, 'child', 1, 4440), (20, 'middle', 7, 4469), (19, 'middle', 6, 4460), (19, 'middle', 3, 4460)]
+('easy', 10500) 2 [(20, 'kid', 4, 10403), (19, 'kid', 8, 10389)]
+('normal', 10500) 1 [(19, 'child', 3, 10409)]
+('easy', 14500) 1 [(19, 'kid', 2, 14429)]

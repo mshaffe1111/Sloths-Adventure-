@@ -3,7 +3,7 @@
  *
  *   gather (harvest)        about 85-90% of the petals and flowers the stage holds, counting only those a player can reach (never one
  *                           lying on a crumbling platform: those break, and no stage needs one);
- *   free (rescue)           every animal there is to free (the cages, World 5's cocoons);
+ *   free (rescue)           every animal there is to free (the cages);
  *   beat (purge, gauntlet)  about 70-80% of the stage's predators (the ring's snakes and the aerie's guard monkeys count too).
  *
  * Easy asks round(Normal x 0.65), never under the goal it had before (LV-6, polish report 2026-10-29: the old "the stage's own quota"
@@ -50,7 +50,7 @@ export function easyGoalFor(normal: number, today = 0): number {
   return Math.max(1, Math.min(normal, Math.max(Math.round(normal * EASY_SHARE), today)));
 }
 
-type Stage = GeneratedStage & { proto?: { ring?: { waves: unknown[][] }; w4?: { monkeys?: Array<{ job: string; blowOff?: number }> }; w5?: { cocoons?: unknown[] } } };
+type Stage = GeneratedStage & { proto?: { ring?: { waves: unknown[][] }; w4?: { monkeys?: Array<{ job: string; blowOff?: number }> } } };
 
 /** is a collectible lying on a crumbling platform (one that breaks: fragile, or a ruin tile with a crumble time) */
 export function onCrumbling(c: Pick<Collectible, 'x' | 'y'>, platforms: readonly Platform[]): boolean {
@@ -76,7 +76,7 @@ export function goalCounts(st: Stage): { petals: number; animals: number; rescua
     petals: st.collectibles.filter((x) => (x.type === 'flower' || x.type === 'leaf') && !x.arc && x.walked !== false && !onCrumbling(x, st.platforms)).length,
     // (a foe marked uncounted, a posted sentry (Enemy.uncounted), is never the goal's)
     animals: st.enemies.filter((e) => !e.uncounted).length + ring + guards,
-    rescuable: c((t) => t === 'cage') + (st.proto?.w5?.cocoons?.length ?? 0),
+    rescuable: c((t) => t === 'cage'),
     relics: c((t) => t === 'relic'),
   };
 }

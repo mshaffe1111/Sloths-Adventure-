@@ -1,0 +1,22 @@
+LAID    normal 3 the tune, going right, door 200
+LAID    normal 4 the tune backwards, going left, door 200 (its own row, no echo)
+LAID    normal 4 the same, 4 px more air at the left
+LAID    easy 3 the tune, going right, door 200
+LAID    easy 4 the tune backwards, going left, door 200 (its own row, no echo)
+LAID    easy 4 the same, 4 px more air at the left
+LAID    normal 11 the cookie of the last room (its floor and post)
+LAID    easy 11 the cookie of the last room (its floor and post)
+LAID    normal 10 the same room, chair 220, bow:false
+LAID    normal 9 the empty room, still chair 220
+LAID    easy 10 the same room, chair 220, bow:false
+LAID    easy 9 the empty room, still chair 220
+LAID    normal 6 the flower, going right, ledge 230
+REFUSED normal 6 the flower, going left, ledge 230 
+      direct level 5-60: rude pieces: the pouring butler at 1130..1270: the platform at 880,1370 is where he stands or in the way of his pour (his bough is his own: no floor there)
+LAID    normal the cloth under a low cupboard (the only way), 200 long
+LAID    easy 6 the flower, going right, ledge 230
+REFUSED easy 6 the flower, going left, ledge 230 
+      direct level 5-60: rude pieces: the pouring butler at 1130..1270: the platform at 880,1370 is where he stands or in the way of his pour (his bough is his own: no floor there)
+LAID    easy the cloth under a low cupboard (the only way), 200 long
+LAID    normal 11 post 36, three notes back, shelf 232, leap to 256
+LAID    easy 11 post 36, three notes back, shelf 232, leap to 256

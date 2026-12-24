@@ -163,7 +163,7 @@ export const errorKind = (e: string) => e.replace(/[-\d.]+/g, '').replace(/\s+/g
 function goalTargets(type: string, st: Stage): Array<{ x: number; y: number }> {
   let pts: Array<{ x: number; y: number }> = [];
   if (type === 'harvest') pts = st.collectibles.filter((c) => c.type === 'flower' || c.type === 'leaf');
-  else if (type === 'rescue') pts = [...st.collectibles.filter((c) => c.type === 'cage'), ...(st.proto?.w5?.cocoons ?? [])];
+  else if (type === 'rescue') pts = st.collectibles.filter((c) => c.type === 'cage');
   else if (type === 'relic_hunt') pts = st.collectibles.filter((c) => c.type === 'relic');
   else if (type === 'purge' || type === 'gauntlet') {
     pts = st.enemies.filter((m) => m.type !== 'eagle').map((m) => ({ x: m.x, y: surfaceOf(m) - 20 }));
@@ -237,14 +237,7 @@ export function pickRoute(type: string, st: Stage) {
 }
 
 export function silkLight(st: Stage): ((d: Dead) => number) | undefined {
-  const w5 = st.proto?.w5;
-  if (!w5) return undefined;
-  const rest = w5.rest;
-  return (d) => {
-    const lo = Math.min(d.x0, d.x1), hi = Math.max(d.x0, d.x1);
-    const inRest = rest ? Math.max(0, Math.min(hi, rest.x1) - Math.max(lo, rest.x0)) / Math.max(1, hi - lo) : 0;
-    return 0.5 * (1 - inRest) + inRest;
-  };
+  return st.proto?.w5 ? () => 0.5 : undefined;
 }
 
 // ---- the shape measures ----

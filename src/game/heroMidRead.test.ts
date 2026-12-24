@@ -89,7 +89,9 @@ test('no engine.ts reader adds half his width to his x or his height to his feet
   const known = new Map([
     ['const cx = p.x + p.width / 2, cy = p.y - p.height / 2;', 1], // somethingToKick: the kick reach (next engine job)
     ['const cx = p.x + p.width / 2;', 1], // heartFall: which gap he fell at (next engine job)
-    ['const feet = p.y + p.height;', 1], // the tip band (next engine job)
+    // the tip band (next engine job); on a level of rooms his true feet: 48 px lower is the next room's floor there, and its lines came a room early.
+    // Elsewhere it is the read it was, letter for letter (ENG-W5T; the lead's yes, 12-23)
+    ['const feet = this.w5?.rooms ? p.y : p.y + p.height;', 1],
     ['const mid = p.x + p.width / 2;', 1], // the camera's chase lead: 1-8's chase framing rests on it (the lead's call; ENG-W4MID REPORT)
   ]);
   const read = /\b(this\.player|p)\.x \+ (this\.player|p)\.width\b(?!\s*\*)|\b(this\.player|p)\.y \+ (this\.player|p)\.height\b(?!\s*\*)/;
@@ -173,6 +175,8 @@ test("every findTarget caller is listed: the ones that decide never ask for gap 
     ['src/components/dot/DotGuide.tsx const t2 = findTarget(p.topic, v);', 'draws: the re-target'],
     ["src/components/dot/DotGuide.tsx const tp: TopicId | undefined = findTarget('trunk', v) ? 'trunk' : findTarget('vine', v) ? 'vine' : findTarget('ledge', v) ? 'ledge' : undefined;", 'decides: trunk, vine, ledge'],
     ['tools/inspect/firsttimer.ts this.queue.tick(this.clock, { danger, hold: t < 1, moveCount: (m) => this.moves.count(m), swinging: v.swinging, gone: (l) => !!l.topic && GONE_TOPICS.has(l.topic) && !findTarget(l.topic, v), px: v.px });', 'decides: GONE_TOPICS'],
+    // (which of a level's lines are ever up, a tool no player runs: the page's own `gone`, letter for letter, its topics checked below; the lead's yes, 12-23)
+    ['tools/inspect/linesSaid.ts gone: (l: GuideLine) => !!l.topic && GONE_TOPICS.has(l.topic) && !findTarget(l.topic, v),', 'decides: GONE_TOPICS'],
   ]);
   const files: string[] = [];
   const walk = (dir: string) => {
@@ -198,8 +202,8 @@ test("every findTarget caller is listed: the ones that decide never ask for gap 
   assert.deepEqual(found, [], 'a findTarget caller not listed here: list it with what it does (decides or draws); a decision may not ask for gap or water');
   assert.deepEqual([...left], [], 'a listed caller is gone: change this list with it');
   // (the decisions' own topic sets: GONE_TOPICS on the page and in the bots, and the struggle help's literal three)
-  for (const f of ['src/components/dot/DotGuide.tsx', 'tools/inspect/firsttimer.ts']) {
-    const m = fs.readFileSync(new URL(f, root), 'utf8').match(/const GONE_TOPICS = new Set<TopicId>\(\[([^\]]*)\]\)/);
+  for (const f of ['src/components/dot/DotGuide.tsx', 'tools/inspect/firsttimer.ts', 'tools/inspect/linesSaid.ts']) {
+    const m = fs.readFileSync(new URL(f, root), 'utf8').match(/const GONE_TOPICS = new Set(?:<TopicId>)?\(\[([^\]]*)\]\)/);
     assert.ok(m, `${f} defines GONE_TOPICS`);
     assert.ok(!/'(gap|water)'/.test(m[1]), `${f} GONE_TOPICS asks for gap or water: ${m[1]}`);
   }

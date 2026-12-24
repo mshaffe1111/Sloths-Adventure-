@@ -3,6 +3,7 @@
  * keeps the petal rules: at most PER_SCREEN on a screen, no solid rows, nothing the level check cannot reach, nothing below or just above a
  * required jump's arc; and a harvest still holds enough for its goal.
  */
+import './headlessDom.ts'; // (first: without a page the level list hands out stages nobody plays)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { generateAllLevels } from './worldsData.ts';

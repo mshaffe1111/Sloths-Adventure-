@@ -26,6 +26,60 @@ CLOUDS = {'w5dusk1': [dict(x0=2219, x1=3240, tops=[(0.17, 0.17, 105), (0.47, 0.2
 # top, half width, half height, and the columns its colour is taken from), the hindmost first
 BILLOWS = {'w5dusk1': [(556, -16, 122, 100, (470, 570)), (606, 84, 106, 100, (500, 590)), (2280, -10, 122, 84, (2300, 2400)), (2240, 66, 100, 74, (2290, 2380))]}
 
+# a set whose old sky has nothing to keep (the night's: black leaves and speckled purple, it stood over 5-8 as a strip with an edge): its own deep blue
+# instead, from the join to the top, with stars
+OPEN = {'w5night': dict(low=(20, 38, 80), high=(9, 15, 46), stars=150, seed=6)}
+
+# trees the strip's top cuts through get a crown over it: one of the strip's own whole crowns (its box in the strip), laid [middle x, how far its foot
+# stands under the strip's top, scale, mirrored, how light]
+CROWNS = {'w5night': (((352, 366, 632, 520)), [(2215, 34, 2.0, False, 0.42), (2420, 30, 1.6, True, 0.5), (30, 30, 1.75, True, 0.62), (600, 34, 1.75, False, 1.0), (1850, 20, 1.15, True, 0.8)])}
+
+
+def crowns(name, sky, far, top):
+    if name not in CROWNS:
+        return sky
+    import cv2
+    (x0, y0, x1, y1), laid = CROWNS[name]
+    c = far[y0:y1, x0:x1]
+    # (its leaves are pale on a dark sky)
+    lum = c @ [0.3, 0.59, 0.11]
+    m = np.clip((lum - 78) / 26, 0, 1)
+    m = cv2.morphologyEx((m > 0.4).astype('uint8'), cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9)))
+    n, lab, st, _ = cv2.connectedComponentsWithStats(m)
+    m = (lab == 1 + int(st[1:, 4].argmax())).astype(float)
+    foot = np.clip((m.shape[0] - np.arange(m.shape[0])) / 26, 0, 1)[:, None]
+    h, w = sky.shape[:2]
+    for cx, under, z, mirror, light in laid:
+        size = (round(c.shape[1] * z), round(c.shape[0] * z))
+        p, a = cv2.resize(c, size, interpolation=cv2.INTER_CUBIC), cv2.GaussianBlur(cv2.resize(m * foot, size, interpolation=cv2.INTER_LINEAR), (0, 0), 1.3)
+        if mirror:
+            p, a = p[:, ::-1], a[:, ::-1]
+        p = p * light + np.array([18, 40, 66.0]) * (1 - light)
+        ys, xs = np.arange(size[1]) + top + under - size[1], (np.arange(size[0]) + cx - size[0] // 2) % w
+        ok = (ys >= 0) & (ys < h)
+        at = np.ix_(ys[ok], xs)
+        sky[at] = p[ok] * a[ok][..., None] + sky[at] * (1 - a[ok][..., None])
+    return sky
+
+
+def night(q, h, w, top):
+    t = np.clip((top - np.arange(h)) / top, 0, 1)[:, None, None]
+    out = np.repeat(np.array(q['low'], float) * (1 - t) + np.array(q['high'], float) * t, w, axis=1)
+    rng = np.random.default_rng(q['seed'])
+    # (soft clouds of a lighter blue, long across, meeting themselves at the sides)
+    x = np.arange(w) / w * 2 * np.pi
+    for a, n, m, ph in ((5, 1, 70, 0.4), (4, 2, 45, 2.0), (3, 3, 31, 4.4)):
+        out += (a * np.sin(x[None] * n + np.arange(h)[:, None] / m + ph) * np.sin(np.arange(h)[:, None] / (m * 1.7) + ph))[..., None] * np.array([0.7, 0.9, 1.5])
+    ys, xs = np.mgrid[-5:6, -5:6]
+    for _ in range(q['stars']):
+        y, sx, big = int(rng.uniform(8, top * 0.93)), int(rng.uniform(0, w)), rng.random() ** 3
+        g = np.exp(-(xs ** 2 + ys ** 2) / (2 * (0.8 + 1.1 * big) ** 2)) * (0.35 + 0.6 * big) * min(1, (top - y) / 90)
+        r = np.arange(y - 5, y + 6)
+        ok = (r >= 0) & (r < h)
+        c = np.arange(sx - 5, sx + 6) % w
+        out[np.ix_(r[ok], c)] += (np.array([206, 222, 255.0]) - out[np.ix_(r[ok], c)]) * g[ok][..., None]
+    return out
+
 
 def billows(name, sky, far, top):
     """the billows, painted over the join: the sky's solid rows and the strip's"""
@@ -119,9 +173,12 @@ def join(name):
     tone = blur_x_wrapped(clean[max(0, c - 60):c], 40).mean(axis=0, keepdims=True)
     fade = np.clip((np.arange(h) - (c - 70)) / 70, 0, 1)[:, None, None]
     clean = clean * (1 - fade) + tone * fade
-    m = np.clip(up / REACH, 0, 1)
+    if name in OPEN:
+        clean = night(OPEN[name], h, w, top)
+    m = np.clip(up / (0.42 if name in OPEN else REACH), 0, 1)
     m = (m * m * (3 - 2 * m))[:, None, None]
     rgb = soft * (1 - m) + clean * m
+    rgb = crowns(name, rgb, far, top)
     if name in BILLOWS:
         rgb[:top], far = billows(name, rgb, far, top)
         rgb[top:] = far[:h - top]

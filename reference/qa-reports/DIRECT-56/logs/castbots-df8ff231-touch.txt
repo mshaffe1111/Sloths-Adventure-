@@ -1,0 +1,12 @@
+castBots 5-6, seeds 1-12; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 11/12; under the floor 0; time median 216.6 s (min 187); hits 49 lives 4 (silk 52, other 1); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x1  (seeds 5)
+        rescued at: x 11134 (set down here 3 times) 1
+kid    easy   PASS 12/12; under the floor 0; time median 206.9 s (min 190.9); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+adult  normal PASS 12/12; under the floor 0; time median 216.3 s (min 154.8); hits 10 lives 0 (silk 10); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+adult  easy   PASS 12/12; under the floor 0; time median 198.3 s (min 166.7); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+child  normal PASS 12/12; under the floor 0; time median 327.1 s (min 283.3); hits 56 lives 8 (silk 62, water 2); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+child  easy   PASS 12/12; under the floor 0; time median 257.1 s (min 231.4); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+middle normal PASS 12/12; under the floor 0; time median 235.5 s (min 200.3); hits 28 lives 2 (silk 29, water 1); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+middle easy   PASS 12/12; under the floor 0; time median 207.5 s (min 176.5); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 12/12; under the floor 0; time median 209.3 s (min 168); hits 22 lives 1 (other 1, silk 22); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0

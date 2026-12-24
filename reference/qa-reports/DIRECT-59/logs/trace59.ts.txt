@@ -1,0 +1,14 @@
+import '../../src/game/headlessDom.ts';
+import { DIRECT_LEVELS } from '../../src/game/direct/registry.ts';
+import { withFixtureConfig } from '../../src/game/realPlay.ts';
+import { setDifficulty } from '../../src/game/difficulty.ts';
+import { threadFixtureLevel } from '../../src/game/threadFixtureStage.ts';
+import { build59 } from '../../src/game/direct/level59.ts';
+const { CAST_BOTS } = await import('../inspect/castBots.ts');
+const { firstTimer } = await import('../inspect/firsttimer.ts');
+const [bot, s, room] = process.argv.slice(2) as [string, 'normal'|'easy', string];
+const id='5-58'; DIRECT_LEVELS[id]={id,layouts:[{normal:build59('normal',[room]).layout,easy:build59('easy',[room]).layout}]};
+setDifficulty(s);
+withFixtureConfig(threadFixtureLevel(id),()=>{ let k=0,m=0,lines=0; firstTimer(id,1,CAST_BOTS[bot][s]!,{cap:60,dotSetting:true,onFrame:(sim:any)=>{const e=sim.e,w=e.w5,r=w?.rooms; if(!r||r.at<0||lines>75)return; k++; const p=e.player;
+ if(r.misses>m){m=r.misses;console.log(`   MISS ${m} ${r.missed.why} at x ${Math.round(r.missed.x-700)}`);lines++;}
+ if(k%6===0){lines++;console.log(`t ${w.moon.t.toFixed(1)} x ${Math.round(p.x-700)} up ${Math.round(1400-p.y)} ${p.grounded?'ground':'air'} vx ${Math.round(p.vx)} ${w.moon.moons.map((q:any)=>w.moon.breath(q).phase).join('/')} ${w.softNow.phase}`);} }}); });

@@ -1,0 +1,9 @@
+2-10 mash     Easy   won 6/6  median 15 s  boss health left median 0%  hearts lost median 2  lives left median 3  openings used 18/18  first hit in an opening at 5 s  hurt by tailWhip 4, deathRoll 3, geysers 3
+2-10 mash     Normal won 6/6  median 18 s  boss health left median 0%  hearts lost median 3  lives left median 3  openings used 24/24  first hit in an opening at 4 s  hurt by tailWhip 7, geysers 5, deathRoll 3, hazard:column 2
+2-10 glow     Easy   won 6/6  median 27 s  boss health left median 0%  hearts lost median 6  lives left median 2  openings used 21/21  first hit in an opening at 6 s  hurt by tailWhip 10, deathRoll 9, geysers 7, mudSurge 5
+   said: -1s "Hit his head when the jaws open!" | 1s "He's rolling! Get him to hit the wall!" | 9s "Angrier now. Watch that tail!" | 11s "Tail! Flick up to jump it." | 15s "The river floods! Up on the boardwalk!" | 18s "Mud waves! Flick up over them."
+2-10 glow     Normal won 6/6  median 33 s  boss health left median 0%  hearts lost median 8  lives left median 2  openings used 31/32  first hit in an opening at 6 s  hurt by deathRoll 13, tailWhip 13, geysers 11, mudSurge 8
+   said: -1s "Hit his head when the jaws open!" | 1s "He's rolling! Get him to hit the wall!" | 9s "Tail! Flick up to jump it." | 12s "Angrier now. Watch that tail!" | 19s "The river floods! Up on the boardwalk!" | 25s "Mud waves! Flick up over them." | 31s "Geysers! Keep off the marked spots."
+2-10 glowaway Easy   won 6/6  median 23 s  boss health left median 0%  hearts lost median 5  lives left median 2  openings used 19/19  first hit in an opening at 6 s  hurt by deathRoll 8, tailWhip 6, hazard:strip 6, mudSurge 6
+2-10 glowaway Normal won 6/6  median 30 s  boss health left median 0%  hearts lost median 9  lives left median 2  openings used 30/30  first hit in an opening at 6 s  hurt by deathRoll 14, geysers 13, mudSurge 11, hazard:strip 6
+EXIT 0

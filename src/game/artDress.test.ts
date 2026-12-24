@@ -23,7 +23,8 @@ const levels = generateAllLevels();
 const cfg = (id: string): LevelConfig => levels.find((l) => l.id === id)!;
 // (no '3-1': the hand-built 3-1 went with its plan, KIT-W3a-al by the lead's ruling 12-02: new replaces old; the listed 3-1's pieces are
 // drawn by World 3's painted kit, w3.test 'every piece of the draft is drawn by World 3's painted kit', and paintcheck holds it)
-const W34 = ['1-6', '1-7', '3-2', '3-3', '3-4', '3-5', '3-6', '3-7', '3-8', '3-9', '4-1', '4-2', '4-3', '4-4', '4-5', '4-6', '4-7', '4-8', '4-9'] as StagePlan[];
+// (the plans the old builders' table still has: 1-6 and 1-7 were rolled on gen2, 4-7 and 4-8 laid by hand, and this read an empty stage for each till 12-22)
+const W34 = ['3-2', '3-3', '3-4', '3-5', '3-6', '3-7', '3-8', '3-9', '4-1', '4-2', '4-3', '4-4', '4-5', '4-6', '4-9'] as StagePlan[];
 
 test('every piece of the puzzle kit atlas is drawn somewhere in the game', () => {
   const dir = new URL('.', import.meta.url).pathname;
@@ -112,7 +113,7 @@ test('the dressing sheets: every piece is in a set, every set piece is on the sh
   for (const [w, jobs] of Object.entries(DRESS_SETS)) for (const [job, sets] of Object.entries(jobs)) if (sets.length || job !== 'hang') assert.ok(sets.length >= 2, `World ${w} ${job}: two sets or more`);
 });
 
-test('Worlds 1 and 5: their stages wear dressing sets, two stages in a row never the same bank set, and only pictures are added', () => {
+test('Worlds 1 and 6: their stages wear dressing sets, two stages in a row never the same bank set, and only pictures are added', () => {
   // (World 1's pair is 1-8 and 1-9, two stages in a row, each built the way the game builds it: 1-9 hand-built (HAND_STAGES), 1-8 rolled
   //  on gen2 since BUILD-18 (t-eng-dr), its first layout. INT-10b: the t-eng-petal side paired 1-8 and 1-9 as two hand-built stages while
   //  t-eng-dr took 1-8 out of HAND_STAGES, so after the merge this built the default proto plan under 1-8's config, undressed. Before:
@@ -122,9 +123,8 @@ test('Worlds 1 and 5: their stages wear dressing sets, two stages in a row never
     setLayoutVariant(1);
     try { return generateStage({ ...cfg(id), unlocked: true }, 'normal') as unknown as { platforms: unknown; proto?: { dress?: Array<{ n: string }> }; dress?: Array<{ n: string }> }; } finally { setLayoutVariant(null); }
   };
-  // (World 5's pair was 5-2 and 5-3 until 5-1 to 5-4 became hand-made levels, direct/level51.ts to level54.ts, which wear no set: the next
-  //  two in a row that do)
-  for (const ids of [['1-8', '1-9'], ['5-5', '5-6']]) {
+  // (the second pair was World 5's until all its stages were laid by hand, 12-22: those wear no set, so the next world's first two)
+  for (const ids of [['1-8', '1-9'], ['6-1', '6-2']]) {
     const looks = ids.map((id) => {
       const st = built(id);
       const ds = st.proto?.dress ?? st.dress ?? [];
@@ -134,7 +134,7 @@ test('Worlds 1 and 5: their stages wear dressing sets, two stages in a row never
       assert.deepEqual(plain.platforms, st.platforms, `${id}: platforms unchanged`);
       for (const d of ds) assert.ok(DRESS_FRAMES[d.n as DressName], `${id}: ${d.n}`);
       // (the stage's first bank set: within a stage the looks now take turns, hf-props 2026-10-31, so two stages differ by where they start)
-      const bank = new Set<string>(DRESS_SETS[+id[0] as 1 | 5].bank.flat());
+      const bank = new Set<string>(DRESS_SETS[+id[0] as 1 | 6].bank.flat());
       return ds.filter((d) => bank.has(d.n)).slice(0, 3).map((d) => d.n).sort().join();
     });
     assert.notEqual(looks[0], looks[1], `${ids.join(' and ')} wear different bank sets`);
