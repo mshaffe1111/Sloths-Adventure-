@@ -3,36 +3,23 @@
  * gate as a standing stone, the cracked tile, the line and the light in it, the first door, and single wall stones any wall is laid of (courtWall.ts). faceArt.ts, crackArt.ts and
  * greatDoorArt.ts say when and where; here is only what they look like. Every function says whether it drew: false while the picture is not in yet.
  */
-import { trackAtlas } from './atlasLoader.ts';
-import { canvasLost } from './canvasLost.ts';
 import AT from '../assets/w7/asks.json' with { type: 'json' };
+import { canvasLost } from './canvasLost.ts';
+import { PartSheet } from './partSheet.ts';
 
 export const ASKS_URL = new URL('../assets/w7/asks.webp', import.meta.url).href;
 type G = CanvasRenderingContext2D;
 type P2 = { x: number; y: number };
 /** in the picture x, y, w, h; its box in the game's px x, y, w, h */
 export const ASK_PARTS = AT as unknown as Record<string, readonly number[]>;
-let im: HTMLImageElement | null = null, there = false;
-/** each part cut out ONCE, into a small canvas of its own, as the picture comes in: the big sheet is never read in a frame */
-const cuts = new Map<string, HTMLCanvasElement>();
-export function askPart(n: string): HTMLCanvasElement | null {
-  const had = cuts.get(n); if ((had && !canvasLost(had, 'asks')) || !im) return had ?? null;
-  const p = ASK_PARTS[n], c = document.createElement('canvas'); c.width = p[2]; c.height = p[3]; c.getContext('2d')?.drawImage(im, p[0], p[1], p[2], p[3], 0, 0, p[2], p[3]); cuts.set(n, c); return c;
-}
+const S = new PartSheet(ASKS_URL, ASK_PARTS, 'asks');
+export const askPart = (n: string): HTMLCanvasElement | null => S.cut(n);
 /** asked by every draw too: whatever let it go, it comes back */
-export function loadAsks(): boolean {
-  if (im || typeof Image === 'undefined') return there;
-  const img = (im = new Image());
-  trackAtlas(img, ASKS_URL, () => { there = true; for (const n of Object.keys(ASK_PARTS)) askPart(n); }, () => { im = null; }, () => { im = null; there = false; cuts.clear(); });
-  return there;
-}
+export const loadAsks = (): boolean => S.load();
 /** a part with its own (0, 0) at (x, y) */
-export function putAsk(g: G, n: string, x: number, y: number, kx = 1, ky = kx): void { const c = askPart(n), p = ASK_PARTS[n]; if (c) g.drawImage(c, x + p[4] * kx, y + p[5] * ky, p[6] * kx, p[7] * ky); }
+export const putAsk = (g: G, n: string, x: number, y: number, kx = 1, ky = kx): void => S.put(g, n, x, y, kx, ky);
 /** ... only what of it lies between `y0` and `y1` (px of its own) */
-function putBetween(g: G, n: string, x: number, y: number, kx: number, y0: number, y1: number): void {
-  const c = askPart(n), p = ASK_PARTS[n]; if (!c) return;
-  const a = Math.max(y0, p[5]), b = Math.min(y1, p[5] + p[7]), k = p[3] / p[7]; if (b > a) g.drawImage(c, 0, (a - p[5]) * k, p[2], (b - a) * k, x + p[4] * kx, y + a, p[6] * kx, b - a);
-}
+const putBetween = (g: G, n: string, x: number, y: number, kx: number, y0: number, y1: number): void => S.putDown(g, n, x, y, kx, y0, y1);
 /** an eye: a heavy lid, then the open eye rising over it; it looks at him */
 function eye(g: G, kind: 'ask' | 'gate' | 'door', x: number, y: number, open: number, big: number, gx: number, gy: number, pupil: string, small: number): void {
   if (open < 0.7) putAsk(g, `${kind}Lid`, x, y);

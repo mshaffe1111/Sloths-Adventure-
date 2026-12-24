@@ -1,12 +1,12 @@
 /**
- * 7-7 WHOLE, PLAYED ON FOOT FROM THE FIRST DOOR TO THE LAST (DIRECT-62; direct/heavyHarness.ts, toy 7-57) by ENG-W6HERD's hand (brinkHand.ts), which knows the right rows. So it says
+ * 7-7 WHOLE, PLAYED ON FOOT FROM THE FIRST DOOR TO THE LAST (DIRECT-62; direct/level77.ts, toy 7-57) by ENG-W6HERD's hand (brinkHand.ts), which knows the right rows. So it says
  * that the whole can be walked in one go, and how long that takes; whether anybody finds the way is for a person to say.
  *   npx tsx tools/difficulty/heavyHand.ts [--n 4]
  */
 import '../../src/game/headlessDom.ts';
 import { pathToFileURL } from 'node:url';
 import { chairToy } from '../../src/game/direct/chairsToy.ts';
-import { HEAVY_ROOMS, HEAVY_TOY, heavyLayout, isRest } from '../../src/game/direct/heavyHarness.ts';
+import { HEAVY_ROOMS, HEAVY_TOY, heavyLayout, isRest } from '../../src/game/direct/level77.ts';
 import type { BrinkRoom } from '../../src/game/direct/brinkLay.ts';
 import type { RollerPiece } from '../../src/game/pieces/rollerPiece.ts';
 import { playBrink } from './brinkHand.ts';

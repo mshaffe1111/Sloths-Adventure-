@@ -71,7 +71,7 @@ const SAYS: ReadonlyArray<readonly [piece: string, word: Word, n: number, why: s
 ];
 
 /** what stands in the code: piece -> word -> how often */
-const dir = new URL('./', import.meta.url);
+const dir = new URL('./pieces/', import.meta.url);
 const stands = new Map<string, number>();
 for (const f of fs.readdirSync(dir)) {
   if (!f.endsWith('.ts') || f.endsWith('.test.ts')) continue;

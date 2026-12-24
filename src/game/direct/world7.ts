@@ -9,7 +9,7 @@ import { LEVEL_73 } from './level73.ts';
 import { level74Layout } from './level74.ts';
 import { hall75Layout } from './hall75Harness.ts';
 import { level76Layout } from './level76.ts';
-import { heavyLayout } from './heavyHarness.ts';
+import { heavyLayout } from './level77.ts';
 import { LEVEL_78 } from './level78.ts';
 import { build79 } from './level79.ts';
 import { LEVEL_710 } from './level710.ts';
