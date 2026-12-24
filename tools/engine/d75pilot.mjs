@@ -40,8 +40,8 @@ if (x > Z - 60 || (y < F - 170 && x > Z - 400 && x < Z + 600)) {
     if (y > F + 20) { pad.right = true; if (S.sand === undefined) S.sand = 0; if (S.sand++ % 14 === 0) { pad.press = true; S.j = 12; } return pad; }
     S.sand = undefined;
     // the holes: on the ground before one, or on one of its ledges
-    for (const [h, spots] of marks.leaps.entries()) {
-      const [x0, x1] = marks.holes[h]; if (x < x0 - 40 || x > x1 - 10) continue;
+    for (const [x0, x1, spots] of [...marks.leaps.map((q, h) => [...marks.holes[h], q]), ...(marks.pits ?? []).map((q) => [q.x0, q.x1, q.spots])]) {
+      if (x < x0 - 40 || x > x1 - 10) continue;
       let i = 0; spots.forEach((q, n) => { if (near(y, q.y, 6) && near(x, q.x, 60)) i = n; });
       const lip = i === 0 ? x0 : spots[i].x + 45, to = spots[i + 1]; if (!to) break;
       if (x > lip - 22) jump(to); else pad.right = true;

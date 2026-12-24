@@ -4,7 +4,7 @@
  *
  *   1 THE LOUDEST THING    an empty hall, five stones with a letter each, two fallen blocks to hop
  *   2 THE FIRST SLEEPER    thick dust; he knocks, and the present drops one step beside him
- *   3 THE FIRST CRACKS     alone, before anybody follows him: four tiles over soft sand, which costs nothing (the lead: "sand first")
+ *   3 THE FIRST CRACKS     alone, before anybody follows him: four tiles over soft sand, and the leap once over the same sand, which costs nothing (the lead: "sand first")
  *   4 THEY ALL LOOK THERE  three who sleep, all facing the far door; the narrator, read as he goes, two blocks to hop
  *   5 WHO IS AWAKE         one dusty, one clean; the clean one greets him, and comes along. (Last: a friend climbs no block, and two lines near each other take each other down)
  *   6 A DOOR FOR ONE       three tiles; a face with one eye
@@ -32,7 +32,7 @@ export interface Door75 { plate: { x0: number; x1: number; floor: number }; door
 
 function lay75(s: Setting) {
   const easy = s === 'easy', E = (n: number) => (easy ? Math.round(n * 0.84) : n);
-  const beats: Beat[] = [], tiles: number[][] = [], holes: number[][] = [], ways: Way75[] = [], doors: Door75[] = [], blocks: number[] = [], ledges: Array<[number, number, number]> = [], leaps: Array<Array<{ x: number; y: number }>> = [];
+  const beats: Beat[] = [], tiles: number[][] = [], holes: number[][] = [], ways: Way75[] = [], doors: Door75[] = [], slabs: Array<[number, number, number]> = [], pits: Array<{ x0: number; x1: number; spots: Array<{ x: number; y: number }> }> = [], blocks: number[] = [], ledges: Array<[number, number, number]> = [], leaps: Array<Array<{ x: number; y: number }>> = [];
   let x = 0, b!: Beat;
   const beat = (name: string) => { if (b) b.x1 = x; b = { name, x0: x, x1: x, floors: [], flags: [], petals: [], says: [], sentries: [], slabs: [] }; beats.push(b); };
   const go = (px: number) => { x += px; }, flag = (d = 0) => b.flags!.push({ x: x + d, floor: F });
@@ -52,6 +52,12 @@ function lay75(s: Setting) {
     });
     holes.push([x0, x]); ways.push({ x0: x0 - 60, x1: x + 60, floor: F }); leaps.push(spots);
   };
+  /** THE LEAP where it costs nothing: over soft sand, before the first dark hole ("sand first", the lead). `up`: the slabs over it; they hang, so whoever goes down walks out under them and up one hop */
+  const pit = (ups: readonly number[]) => {
+    const x0 = x, spots = [{ x: x - 20, y: F }];
+    for (const k of ups) { x += E(LEAP75.across); const u = k * E(LEAP75.up); slabs.push([x, x + LEAP75.ledge, u]); spots.push({ x: x + LEAP75.ledge / 2, y: F - u }); petal(x - E(LEAP75.across) / 2, u + 60); x += LEAP75.ledge; }
+    x += E(LEAP75.across); spots.push({ x: x + 50, y: F }); pits.push({ x0, x1: x, spots });
+  };
   /** an island of sound floor between two holes: they come out of one doorway, and into the next (a way through the wall is 1,000 px at the most) */
   const island = (crack = false) => { if (!crack) { go(240); return; } go(124); tile(70); petal(x + 40, 60); go(130); };
   const door = (wants: 1 | 2 | 3) => { const w = 12 + 46 * wants; doors.push({ plate: { x0: x, x1: x + w, floor: F }, door: x + w + 15, wants }); x += w + 55; };
@@ -61,16 +67,16 @@ function lay75(s: Setting) {
   say(160, LINES_75.loud); go(700); block(); go(560); block(); go(100); flag(); go(140);
   for (const [l, on] of [['F', 300], ['L', 215], ['O', 300], ['O', 215], ['R', 150]] as const) { b.slabs!.push({ x, floor: F, letter: l }); go(on); if (on === 215) { block(); go(215); } }
   beat('2 the first sleeper'); go(30); flag(); go(200); man(3); go(100);
-  beat('3 the first cracks'); go(160); tile(); go(60); block(); x += 60; tile(); go(120); tile(); go(60); block(); x += 60; tile(); go(130); flag(); go(100);
+  beat('3 the first cracks'); go(160); tile(); go(60); block(); x += 60; tile(); go(120); tile(); go(60); block(); x += 60; tile(); go(130); pit([1]); go(130); flag(); go(100);
   beat('4 they all look there'); say(x - 70, LINES_75.temple, { story: 'Petal' as Say['story'] /* (the narrator, as in wayside.ts; speaker.ts SayWho does not know it yet) */ });
-  go(200); man(3); go(350); block(); go(400); man(2); go(400); block(); go(400); man(3); go(150);
+  go(200); man(3); go(350); block(); go(400); man(2); go(400); pit([1, 2]); go(160); flag(); go(240); man(3); go(150);
   beat('5 who is awake'); go(20); flag(); go(180); man(2); go(175); man(0, { flower: true, id: 'first' }); say(x - 60, LINES_75.moss, { on: 'sentry:awake:first' }); go(110);
 
   beat('6 a door for one'); go(170); tile(); petal(x - 55, 100); go(180); man(3); go(140); tile(90); petal(x - 45, 100); go(240); tile(70); go(40); flag(); go(90);
   // (their own way round, the first time: a small doorway he can't use, and his friend out of the next one, late)
   hole([1, 1, 1, 0]); go(150); door(1); go(120); flag(); go(80);
 
-  beat('7 a door for two'); go(170); man(1); go(170); man(0, { id: 'second' }); go(170); man(1); go(230); tile(90); petal(x - 45, 100); go(260); tile(70); go(40); flag(); go(90);
+  beat('7 a door for two'); go(170); man(1); go(170); man(0, { id: 'second' }); go(170); man(1); go(230); tile(70); go(40); flag(); go(90);
   hole([1, 1, 0]); island(); hole([1, 1, 1, 0]); go(150); door(2); go(120); flag(); go(80);
 
   beat('8 five stand there'); go(160); man(1); go(160); man(2); go(160); man(1); go(160); man(0, { id: 'third' }); go(160); man(1); go(230); tile(70); go(40); flag(); go(90);
@@ -86,10 +92,10 @@ function lay75(s: Setting) {
   x = sill + 560; b.x1 = x;
 
   // the ground: whole but for the tiles (sand under each) and the holes (nothing under them)
-  const cut = [...tiles, ...holes].sort((p, q) => p[0] - q[0]), edges = [0, ...cut.flat(), sill], ground: Floor[] = [];
+  const low = [...tiles, ...pits.map((q) => [q.x0, q.x1])], cut = [...low, ...holes].sort((p, q) => p[0] - q[0]), edges = [0, ...cut.flat(), sill], ground: Floor[] = [];
   for (let i = 0; i < edges.length; i += 2) ground.push({ x0: edges[i], x1: edges[i + 1], y: F, style });
-  beats[0].floors = [...ground, ...tiles.map(([x0, x1]) => ({ x0, x1, y: F + SAND, style })), ...blocks.map((q) => ({ x0: q - BLOCK.w / 2, x1: q + BLOCK.w / 2, y: F - BLOCK.up, style })), ...ledges.map(([x0, x1, u]) => ({ x0, x1, y: F - u, style })), ...steps];
-  return { beats, tiles, holes, ways, doors, blocks, leaps, sill, exit, width: x };
+  beats[0].floors = [...ground, ...low.map(([x0, x1]) => ({ x0, x1, y: F + SAND, style })), ...blocks.map((q) => ({ x0: q - BLOCK.w / 2, x1: q + BLOCK.w / 2, y: F - BLOCK.up, style })), ...ledges.map(([x0, x1, u]) => ({ x0, x1, y: F - u, style })), ...slabs.map(([x0, x1, u]) => ({ x0, x1, y: F - u, style, thin: 24 })), ...steps];
+  return { beats, tiles, holes, pits, ways, doors, blocks, leaps, sill, exit, width: x };
 }
 export const MARKS_75 = { normal: lay75('normal'), easy: lay75('easy') } as const;
 export function hall75Layout(s: Setting): DirectLayout {
