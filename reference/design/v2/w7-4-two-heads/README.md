@@ -11,6 +11,8 @@ Picture: `sketch.png`, five moments, upright, roughly to scale. Stands on PLAN-S
 2. **With nobody on it, it keeps going the same way until a wall, and there it falls asleep.** (That is the card he picked.)
 3. **A bump wakes it.** Roll into a sleeper: a breath, and both go to the open end, the sleeper first. (No open end on this floor: both sleep, until he leans one.)
 
+**AND NOBODY IS LEFT FOR GOOD (the lead's order, 7:49 PM; built, e1648f017). All shown, none told:** where its friend sleeps, the head he rides stops and looks at him for a breath, and a lean now is for THIS floor · one that is BEHIND him comes after him by itself, only the one ahead can meet a wall · one left asleep wakes when he is a floor below, comes to the edge right over him, eyes open, and calls. On a landing it waits up there: he climbs the one vine, hops on, and it goes.
+
 Out of 3 comes the joke and the cure at once: **the "wrong" end, where somebody snores, is how you fetch your friend.** So a child gets both down without ever changing heads, until the one place that asks for it.
 
 ## The two (ART-W6's idea, 6:52 PM; drawn, 7:11 PM, t-art-w6 dd8b40390, reference/art/w7-heads)
@@ -41,7 +43,7 @@ Under the slide's hole one sleeps in the floor, in a round hollow. **Beside it i
 - **He always gets back: under every opening hangs a vine,** from the edge down to the floor below, behind where the heads land. Wherever a head can come down, he can climb up. Then on foot to the sleeper, up on it, lean: a sleeping one takes his lean for THIS floor. About 6 s up and 8 s down for two floors (SUM).
 - **Why nothing can be stuck:** every floor but the two landings has an open end; every open end has a vine; a sleeper goes when he leans on it; a ridden one turns by itself at a wall. So from any place both can come down.
 - **Easy:** the empty one waits at the edge of each floor until he is on the same floor or below it. So on Easy it is always near.
-- **At the landing with only one, 3 s:** "Somebody's still snoring." No arrow on the floor, his ears do it.
+- **At the landing with only one, 3 s:** "Somebody's still up there." No arrow on the floor: it stands at the edge over him and calls.
 
 ## Upright only one fits. He is never blind
 1. **The empty one goes AHEAD, so it is below him,** and upright he sees nearly two floors down (952 px high). Most of the time it is simply in the picture.
@@ -60,7 +62,8 @@ Both ends shut. A bed at each end. Between them, big, **a face in the wall with 
 ## FLOWN, 7:43 PM (ENG-W6BASKET, ef166d2f1, report qa-reports/ENG-W7HEAD on t-eng-w6basket; made-up hands, no person)
 - **Floor 18 alone:** the face yawns 0 / 0.9 / 2.5 times (sure / ordinary / child) at 2.2 s, no heart. Both beds equally far is harder (0 / 0.9 / 3.3), so **near-and-far stays.**
 - **The ride: 33 of 40 ordinary hands and 24 of 40 children lost the second head at its first wall** and came to the landing with one. All fetched it. That was a hole in my page: it said "the road leads him into it", and no road did. When it goes ahead he must say his word for the next floor before it has stopped there. Cure: the close wall on 7, above. From 8 on he can only know it by looking at the wall below, and that is the question.
-- **To be flown again with it.** Good enough: at most half of the ordinary hands come to 13 with only one. If more, 9 and 11 ask nothing (no wall for the one in front), so that a miss on 8 or 10 has a quiet floor after it.
+- **FLOWN AGAIN, 7:59 PM, on DIRECT-58's floors 1 to 13, with the close wall and the four rules above:** at the landing with both: sure 100 %, ordinary 78, child 78 (before 0, 5, 25); fetching about 5 s (before 47). The losses are spread over 7 to 12. So **9 and 11 keep their walls.** To watch: whether it is now too easy to keep them both. A real child has to tell.
+- What I had asked for: good enough was at most half of the ordinary hands come to 13 with only one. If more, 9 and 11 ask nothing (no wall for the one in front), so that a miss on 8 or 10 has a quiet floor after it.
 - **Built differently, and right:** on a landing a head goes to a bed only by a word from the floor above, else it lies down beside the middle; a sleeper behind the one that bumps it rolls round it in the breath and then goes first.
 
 ## The way up: two friends
@@ -81,7 +84,7 @@ He looks back down: they sit side by side, heads leaning together, asleep. (Rule
 | first lean has come true | Pokey | Lean now, for the next floor. | stays |
 | first closed end | Pokey | No, no. My fault. | stays |
 | floor 4, both eyes open | Pokey | **Oh. There are two of you.** | NEW, 4.5 s |
-| landing with one, 3 s, once | Pokey | **Somebody's still snoring.** | NEW, 4 s, can't find it |
+| landing with one, 3 s, once | Pokey | ~~Somebody's still snoring.~~ **Somebody's still up there.** (it isn't asleep any more, it stands at the edge and calls; the new line waits for the lead) | NEW, 4 s, can't find it |
 | floor 18, missed twice, once | Pokey | **Both at the same time.** | NEW, 4 s, can't find it |
 | the click | | nothing | the click is the joke |
 Out: "Sorry. I didn't see you there." (the empty bed must be silent), and whatever of mine still stood at the doorkeeper.
