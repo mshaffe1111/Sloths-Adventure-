@@ -64,7 +64,7 @@ function beasts(ctx: CanvasRenderingContext2D, g: DigGame, C: Material, wide: nu
     }
     ctx.save();
     ctx.translate(b.x, b.y); ctx.scale(1 / wide, 1);
-    const asleep = b.state === 'sleep', yawn = b.state === 'yawn' ? Math.min(1, (b.until - g.t) / g.spec.yawn) : 0;
+    const asleep = b.state === 'sleep', yawn = b.state === 'yawn' ? Math.min(1, (b.until - g.t) / (g.spec.yawn + DIG.longer * (b.tired ?? 0))) : 0;
     if (b.under >= 0) ctx.scale(1.25, 0.4);
     // (asleep it lies low and breathes; woken, it stretches up and yawns before it comes)
     else if (asleep) { const br = Math.sin(g.t * 2.2 + b.fromX) * 0.05; ctx.translate(0, 0.12 - br * 0.3); ctx.scale(1.08, 0.78 + br); }
@@ -84,7 +84,7 @@ function beasts(ctx: CanvasRenderingContext2D, g: DigGame, C: Material, wide: nu
     }
     // (its eyes on him, or up at the stone that shivers over it, and wide)
     if (b.look) for (const d of [-0.15, 0.15]) { dot(ctx, d, -0.1, 0.13, C.light); dot(ctx, d, -0.17, 0.055, C.ink); }
-    else for (const d of [-0.13, 0.15]) { dot(ctx, d, -0.05, 0.09, C.light); dot(ctx, d + 0.03 * sx, -0.05, 0.04, C.ink); }
+    else for (const d of [-0.13, 0.15]) { dot(ctx, d, -0.05, 0.09, C.light); dot(ctx, d + 0.03 * sx, -0.05, 0.04, C.ink); if (b.tired) { ctx.fillStyle = C.beast; ctx.fillRect(d - 0.1, -0.15, 0.2, 0.05 + 0.025 * b.tired); } }
     ctx.fillStyle = C.mark;
     for (const d of [-0.16, -0.02, 0.12]) { ctx.beginPath(); ctx.moveTo(d, 0.13); ctx.lineTo(d + 0.12, 0.13); ctx.lineTo(d + 0.06, 0.24); ctx.fill(); }
     ctx.restore();
@@ -170,9 +170,23 @@ function face(ctx: CanvasRenderingContext2D, g: DigGame, C: Material, wide: numb
   // (and what is meant by a mark lights up with it: each cat that is left, or the place beside the face where he is to stand)
   if (lit > 0) {
     const was = ctx.globalAlpha, round = (x: number, y: number) => { ctx.save(); ctx.translate(x, y); ctx.scale(1 / wide, 1); ctx.globalAlpha = was * lit; ctx.strokeStyle = C.light; ctx.lineWidth = 0.09; ctx.beginPath(); ctx.arc(0, 0, 0.5 + 0.05 * Math.sin(g.t * 14), 0, TAU); ctx.stroke(); ctx.restore(); };
-    if (g.end === 'beasts') for (const b of g.beasts) { if (b.state !== 'gone') round(b.x, b.y); } else if (g.door) round(g.door.x, g.door.y);
+    if (g.end === 'beasts') for (const b of g.beasts) if (b.state !== 'gone') round(b.x, b.y);
     ctx.globalAlpha = was;
   }
+}
+/** pushed at too early, a face that waits for HIM shows him standing there, a bright rim round him: he comes and goes, so that whoever lies there now is seen too (a ring there read as "the cat": READ-1) */
+function stands(ctx: CanvasRenderingContext2D, g: DigGame, C: Material, wide: number) {
+  const u = g.frown;
+  if (u >= 1 || g.end !== 'face' || !g.door) return;
+  const lit = Math.max(0, Math.min(1, u * 8, (1 - u) * 4, 0.75 + 1.1 * Math.cos(u * TAU * 2.5)));
+  if (lit <= 0) return;
+  const was = ctx.globalAlpha;
+  ctx.save(); ctx.translate(g.door.x, g.door.y); ctx.scale(1 / wide, 1);
+  ctx.globalAlpha = was * lit;
+  for (const [x, y, r] of [[0, 0.1, 0.37], [0.05, -0.16, 0.34], [-0.12, 0.3, 0.19], [0.16, 0.3, 0.19], [0.32, 0.12, 0.15]] as const) dot(ctx, x, y, r, C.light);
+  if (lit > 0.5) drawHim(ctx, { x: 0, y: 0, facing: 'right', moving: false, t: g.t, whole: 1, rubbing: false, faint: false }, C);
+  ctx.restore();
+  ctx.globalAlpha = was;
 }
 /** the two squares where he may begin: the earth scratched open, crumbs falling out of it, and a claw mark that points down */
 function scratches(ctx: CanvasRenderingContext2D, g: DigGame, C: Material, wide: number) {
@@ -227,7 +241,7 @@ export function drawDig(ctx: CanvasRenderingContext2D, g: DigGame, cell: number,
   }
   scratches(ctx, g, C, wide);
   face(ctx, g, C, wide);
-  stones(ctx, g, C, wide); beasts(ctx, g, C, wide);
+  stones(ctx, g, C, wide); beasts(ctx, g, C, wide); stands(ctx, g, C, wide);
   if (!show) sloth(ctx, g, C);
   ctx.restore();
 }

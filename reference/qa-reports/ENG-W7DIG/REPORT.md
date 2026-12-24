@@ -70,6 +70,16 @@ with every cracked floor gone.
 
 NOT known: whether a new player reads the brow. That is READ-1's to say. `picture-opens-upright.jpg`, `picture-opens-sideways.jpg`.
 
+### After READ-1's second, half read (7:59 PM; the lead's yes, 8:07 PM)
+- **No cat goes home any more in the first picture.** After every third catch the one that caught him is slower and yawns longer, its lids half down, and the earth under the nearest stone is scratched open. 1,200 plays by three hands on
+  both first digs: every one done, every cat by a stone. The slowest of a child's hand took 134 s.
+- **There is soon a stone again:** 0.6 s after the last has gone, in whole earth, else in one of his tunnels, and the square under it closes. Longest without one to use in 240 plays: 3.4 s, once 91 s.
+- **Two old faults came to light by it**, both hidden by the cat that went home: one behind a stone in a tunnel walked to and fro before it for ever; one that came through the earth from next door sat on him as a pair of eyes. Cured, tested.
+- **Pictures 2 and 3:** pushed too early the face shows HIM standing where he is to stand, a bright rim round him, coming and going. `picture-tired-and-him.jpg`.
+- **The roof of a tunnel lets go** by any jump and by a thumb down held on; a hop to the side never takes one.
+- **By a child's hand, finger, Normal, seed 4: 4 and 5 hearts lost, all on beat 4's tiles,** and at the door after 173 and 185 s. The ordinary hand loses none there.
+- NOT done: he looks over his shoulder when he is pressed against a wall. There is no painted frame for it.
+
 ### What fell lies in his way
 On a flat stretch of more than three squares in a hall that has fallen lies one lump of what fell, a hop high (34 px, 64 wide): a stone of his carving on its edge, the stone hat off a sleeper's head, a root; never the same twice
 running. One is enough up to seven squares, then a second. Never beside a wall, on a crust, on the heap, under a drop, where a petal lies, or in the way out. A crust that comes down on one breaks it.

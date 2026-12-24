@@ -14,11 +14,11 @@ import { WALL, type PicturePiece } from './pieces/picturePiece.ts';
 import { TouchGestures } from './touchGestures.ts';
 import { InputEngine } from './inputEngine.ts';
 import { FourWay, type ThumbReader } from './thumbs.ts';
-import { play } from '../../tools/difficulty/digHand.ts';
+import { digHand, play } from '../../tools/difficulty/digHand.ts';
 
 const run = (g: DigGame, way: Way | null, s: number): DigEvent[] => { const out: DigEvent[] = []; for (let i = 0; i < Math.round(s / DT); i++) out.push(...g.step(DT, way)); return out; };
 /** a picture of a test's own */
-const own = (rows: string[], end: DigSpec['end'] = 'beasts') => new DigGame({ rows, end, keep: 2, yawn: 1 }, 1);
+const own = (rows: string[], end: DigSpec['end'] = 'beasts', keep = 2) => new DigGame({ rows, end, keep, yawn: 1 }, 1);
 const dugIn = (p: PicturePiece) => (p.run as unknown as { game: { game: DigGame } }).game.game;
 
 test('a stone he only runs across under shivers a good breath, and comes down once he has gone by, never on him', () => {
@@ -85,8 +85,8 @@ test('he holds a stone up: it never falls while he stands under it; it comes dow
   assert.deepEqual([2, 2.5, 3, 3.5].filter((d) => !caught.includes(d)), [], `caught from ${caught}`);
 });
 
-test('touched he is rubbed out and drawn again at the edge, his tunnels kept; the beasts go home and yawn once more; three times, and one stays away', () => {
-  const g = own(['P....', '.....', '.....', '..=B=']);
+test('touched he is rubbed out and drawn again at the edge, his tunnels kept; the beasts go home and yawn once more; where he only has to get past them, three times and one stays away', () => {
+  const g = own(['P....', '.....', '.....', '..=B=', '=@...'], 'face');
   run(g, 'right', 0.6);
   run(g, null, 0.4);
   const dug = [...g.dug];
@@ -103,10 +103,12 @@ test('touched he is rubbed out and drawn again at the edge, his tunnels kept; th
     assert.deepEqual([g.beasts[0].state, g.beasts[0].x, g.beasts[0].y], ['yawn', 3, 3]);
   }
   dug.forEach((d, i) => { if (d) assert.equal(g.dug[i], 1); });
-  run(g, null, 0.3);
-  assert.ok(!g.done, 'not while he is rubbed out');
-  run(g, null, DIG.rub + DIG.drawn);
-  assert.ok(g.done, 'drawn again, and nobody is left: done');
+  // (the last one goes, by a stone, just as he is caught: done only when he is drawn again)
+  const w = own(['P....', '.....', '.....', '..=B=']); run(w, 'right', 0.6); run(w, null, 0.4); w.him.safe = 0; Object.assign(w.beasts[0], { x: w.him.x, y: w.him.y, way: null, state: 'walk' });
+  assert.ok(w.step(DT, null).includes('rub')); w.beasts[0].state = 'gone'; run(w, null, 0.3);
+  assert.ok(!w.done, 'not while he is rubbed out');
+  run(w, null, DIG.rub + DIG.drawn);
+  assert.ok(w.done, 'drawn again, and nobody is left: done');
   // (a turn asked in the middle of a square, and then he is caught: forgotten, he does not walk off by himself)
   const q = own(['P....', '.....', '.....', '..=B=']);
   run(q, 'right', 0.1); q.step(DT, 'down');
@@ -375,17 +377,43 @@ test('the small carving: the road it teaches, by a quick thumb and a slow one, e
   assert.ok(rubs <= n * 0.1);
 });
 
-test('dug hollow, a picture still ends: a stone is carved with no whole earth but under it, and with none at all they go home', () => {
+test('dug hollow, there is still a stone to use, soon: with no whole earth left one is carved in a tunnel and the square under it closes; and nobody ever goes home by himself (the lead, 12-23)', () => {
   // (all open but one cell with whole earth under it; he stays where they cannot come)
   const rows = ['P.=======', '.########', '=========', '=========', '==B===B==', '=========', '=========', '.........', '.........'];
   const g = own(rows);
   run(g, null, DIG.recarve + 4);
   assert.ok(g.stones.length > 0, 'one is carved in the tunnel');
-  const none = own(['P.=======', '.########', '=========', '==B===B==', '=========', '=========']);
-  const ev = run(none, null, DIG.together + DIG.alone + 5);
-  assert.equal(none.stones.length, 0);
-  assert.ok(none.done);
-  assert.equal(ev.filter((e) => e === 'away').length, 2);
+  // (his own tunnels everywhere: each square dug by him)
+  const all = own(['P........', '.........', '.........', '.........', '.........', '=Z#######'], 'beasts', 0); all.him.safe = 1e9;
+  for (let y = 1; y < 5; y++) road(all, y % 2 ? [[Math.round(all.him.x), y], [8, y]] : [[8, y], [0, y]], 0);
+  const n = all.squares.length, home = { x: all.him.x, y: all.him.y }; all.stones.length = 0; (all.spec as { keep: number }).keep = 2;
+  let t = 0; while (all.stones.filter((q) => q.state === 'still').length < 2 && t < 10) { all.step(DT, null); t += DT; }
+  assert.ok(t < 2 * DIG.recarve + 0.2, `two stones after ${t.toFixed(1)} s`);
+  for (const q of all.stones) { assert.ok(!all.dug[all.at(q.x, q.y + 1)], 'whole earth under it'); assert.ok(!all.squares.some((k) => k.x === q.x && k.y === q.y + 1), 'and that square is no more his'); assert.ok(Math.hypot(q.x - home.x, q.y - home.y) > 1.5); }
+  assert.ok(all.squares.length < n);
+  // (none at all may be carved, and he only stands there: they tire, and stay)
+  const none = own(['P.=======', '.########', '=========', '==B===B==', '=========', '=========']), ev = run(none, null, 3 * DIG.together);
+  assert.equal(none.left, 2); assert.ok(!none.done && !ev.includes('away') && ev.filter((e) => e === 'tired').length >= 2);
+});
+
+test('the lesson is always had: by every hand every cat of the first picture goes by a stone, however often he is caught, and there is never long no stone to use', () => {
+  for (const spec of [DIG_SHORT, DIG_FIRST]) for (const who of ['sure', 'ordinary', 'child'] as const) for (let k = 1; k <= 60; k++) {
+    const g = new DigGame(spec, k), hand = digHand(g, who, k, 'short'); let bare = 0;
+    for (let i = 0; i < 240 * 30 && !g.done; i++) { assert.ok(!g.step(DT, hand(DT)).includes('away')); bare = g.stones.some((q) => q.state === 'still') ? 0 : bare + DT; assert.ok(bare < 3.6, `${who} ${k}: ${bare.toFixed(1)} s`); }
+    assert.ok(g.done, `${who} ${k}: not done`); assert.equal(g.sent, 2, `${who} ${k}`);
+  }
+});
+
+test('a beast is never stopped for good: behind a stone in the tunnel it comes through the earth instead, and next door to him it comes out on him', () => {
+  const g = own(['P........', '.........', '.........', '=B.......'], 'beasts', 0); g.him.safe = 1e9; g.beasts[0].until = 0;
+  road(g, [[0, 0], [4, 0], [4, 3]], 0); g.him.safe = 1e9;
+  // (one tunnel between them, and a stone in it)
+  for (const x of [2, 3]) { g.dug[g.at(x, 3)] = 1; } for (const x of [1, 2, 3]) g.right[g.at(x, 3)] = 1;
+  Object.assign(g.beasts[0], { x: 0, y: 3, state: 'walk', way: null }); g.stones.push({ x: 2, y: 3, state: 'still', t: 0, hit: 0, hold: 0, wait: 0 });
+  assert.ok(run(g, null, 9).includes('eyes'), 'through the earth');
+  const n = own(['P........', '.........', '=B.......'], 'beasts', 0); road(n, [[0, 0], [2, 0], [2, 1]], 0); n.him.safe = 1e9;
+  Object.assign(n.beasts[0], { x: 1, y: 2, state: 'eyes', fromX: 1, fromY: 2, way: null });
+  const ev = run(n, null, 4); assert.ok(ev.includes('out'), 'it does not sit on him as a pair of eyes');
 });
 
 test('the face in the wall sleeps, is never dug, and opens its eyes when the picture is done', () => {
@@ -505,20 +533,22 @@ test('those under the stone he held stop, draw in under it and look up, and it g
 });
 
 test('let go a little late as he runs on under a stone, he stands under it; a flick aside from there still takes him out', () => {
-  const at = (go: number) => { const g = own(['####O####', 'P........', '.........', '........Z']); run(g, 'right', go / DIG.dig); run(g, null, 0.6); return g; };
+  const at = (go: number) => { const g = own(['####O####', 'P........', '.........', '........Z'], 'beasts', 0); run(g, 'right', go / DIG.dig); run(g, null, 0.6); return g; };
   assert.equal(at(4.3).him.x, 4, 'a third of a square late'); assert.ok(at(4.3).holding);
   assert.equal(at(3.3).him.x, 4); assert.equal(at(4.7).him.x, 5, 'most of a square: he meant it'); assert.equal(at(5.3).him.x, 6, 'nowhere else is it taken back');
   const g = at(4); run(g, 'right', 0.04); run(g, null, 0.6);
   assert.equal(g.him.x, 5, 'a flick is a step');
 });
 
-test('the one that stays away in the end is the one that caught him; pushed at, a stone shrugs', () => {
+test('three times caught, the one that caught him is tired: slower, and longer about its yawn, the more so after three more, and never gone; pushed at, a stone shrugs', () => {
   const g = own(['P========', '.........', '........Z', '........Z']), b = { x: 0, y: 0, way: null, state: 'walk' as const, until: 1e9, fromX: 0, fromY: 0, homeX: 0, homeY: 0, under: -1 };
   g.beasts.push(b);
   Object.assign(g.beasts[0], { state: 'walk', until: 1e9 }); // (one that is up too, and first of them, but far off)
   g.rubs = DIG.mercy - 1; g.him.safe = 0;
-  assert.ok(run(g, null, DT).includes('away'));
-  assert.deepEqual(g.beasts.map((q) => q.state as string), ['home', 'sleep', 'gone']);
+  assert.ok(run(g, null, DT).includes('tired'));
+  assert.deepEqual(g.beasts.map((q) => [q.state as string, q.tired]), [['home', undefined], ['sleep', undefined], ['home', 1]]);
+  const pace = (tired?: number) => { const t = own(['P========', '.........', '=B======='], 'beasts', 0); Object.assign(t.beasts[0], { state: 'walk', until: 1e9, x: 0, y: 2, way: 'right', ...(tired ? { tired } : {}) }); t.him.safe = 1e9; for (let i = 0; i < 9; i++) t.step(DT, null); return t.beasts[0].x; };
+  assert.ok(pace(1) < pace() * 0.8 && pace(2) < pace(1) && pace(3) > pace() * 0.35, `${[pace(), pace(1), pace(2), pace(3)].map((q) => q.toFixed(2))}`);
   const k = own(['P========', 'O........', '#.......Z']);
   assert.deepEqual(run(k, 'down', 0.5), ['bump']); assert.equal(k.shrug.s, k.stones[0]); assert.equal(k.him.y, 0);
 });

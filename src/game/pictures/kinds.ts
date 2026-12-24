@@ -13,7 +13,7 @@ const DIG_SOUND: Readonly<Record<DigEvent, () => void>> = {
   dig: () => sound.playStep(), seed: () => sound.playFruitPickup(), wobble: () => sound.playRockWarn(), fall: () => {}, land: () => sound.playRock(),
   one: () => sound.playFlowerPickup(4), two: () => sound.playSuperHeart(), rub: () => { sound.playPuzzle('reset'); }, drawn: () => sound.playRespawn(),
   eyes: () => {}, out: () => sound.playCrumble(), wake: () => sound.playCrumble(), carve: () => { sound.playPuzzle('drop'); }, away: () => sound.playWhoosh(), leave: () => {}, done: () => sound.playShrineUnlocked(),
-  face: () => sound.playStoneHears(), bump: () => sound.playRockWarn(), call: () => sound.playFruitWhistle(0.3),
+  face: () => sound.playStoneHears(), bump: () => sound.playRockWarn(), call: () => sound.playFruitWhistle(0.3), tired: () => {},
 };
 class DigPicture implements PictureGame<DigEvent> {
   readonly game: DigGame;
