@@ -3,8 +3,10 @@ import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { GATE_75, HALL_PARTS, HALL_URL, loadHall } from './hallStone.ts';
+import { GATE_75, HALL_PARTS, HALL_URL, hallDustLay, loadHall } from './hallStone.ts';
 import { dentsOf, HEAVY, plateRoom } from './heavyHall.ts';
+import { PartSheet } from './partSheet.ts';
+import { STONE_PRINT } from './stonePrints.ts';
 import { SLAB } from './slabRow.ts';
 import { GALLERY, galleryWall } from './sentryHall.ts';
 import { hall75Layout, MARKS_75 } from './direct/hall75Harness.ts';
@@ -13,7 +15,7 @@ import type { Platform } from './types.ts';
 
 const box = (n: string) => { const p = HALL_PARTS[n]; assert.equal(p?.length, 8, n); return { x0: p[4], y0: p[5], x1: p[4] + p[6], y1: p[5] + p[7] }; };
 test('every part the hall asks for is in the picture, and the picture is there and small', () => {
-  for (const n of ['niche', 'nicheLit', 'doorway', 'gate75', 'jaw75', 'light75', 'eye75', 'lid75', 'brow75', 'plate1', 'plate2', 'plate3', 'plate1On', 'plate2On', 'plate3On', 'pit', 'heavyA', 'heavyB', 'heavyAOpen', 'heavyBOpen', 'letter', 'ledge', 'window', 'dust1', 'dust2', 'dust3', 'crown', 'parcel']) box(n);
+  for (const n of ['niche', 'nicheLit', 'doorway', 'gate75', 'jaw75', 'light75', 'eye75', 'lid75', 'brow75', 'plate1', 'plate2', 'plate3', 'plate1On', 'plate2On', 'plate3On', 'pit', 'heavyA', 'heavyB', 'heavyAOpen', 'heavyBOpen', 'letter', 'ledge', 'window', 'dust1', 'dust2', 'dust3', 'crown', 'parcel', 'dustLay', 'footWalk', 'footStand', 'beam', 'round', 'sandLow', 'arm', 'sandA', 'sandB', 'mote']) box(n);
   assert.ok(fs.statSync(new URL(HALL_URL)).size < 200 * 1024); assert.equal(loadHall(), false, 'and until it is in, the drawn ones stand');
 });
 test('each plate is as wide as the plate he steps on, for one, two and three', () => {
@@ -24,6 +26,14 @@ test('the tile, its pit, the lettered stone, the niche and the face are the size
   const t = box('heavyA'); assert.ok(Math.abs(t.y0) <= 2 && Math.abs(t.y1 - HEAVY.thick) <= 3 && t.x0 >= -1 && t.x1 <= 111); assert.ok(box('pit').y1 >= HEAVY.deep);
   const l = box('letter'); assert.ok(Math.abs(l.x1 - l.x0 - SLAB.wide) <= 8 && l.y1 >= SLAB.high);
   const n = box('niche'); assert.ok(n.x1 - n.x0 >= GALLERY.wide && n.y0 <= -GALLERY.high && n.y1 <= 7); const g = box('gate75'); assert.ok(g.x1 - g.x0 <= GATE_75.w + 8 && Math.abs(g.y0 + GATE_75.h) <= 6);
+});
+test('the dust lies end to end without a gap, wherever it begins; a print is as long as a stone foot; the round window is as big as the ring a friend is seen in', () => {
+  const d = box('dustLay'); assert.deepEqual([d.x0, d.x1], [0, 360]); assert.ok(d.y1 <= 33, 'and stays on the floor\'s face');
+  const laid: Array<[number, number]> = [], g = { save() {}, restore() {}, translate() {}, scale() {}, drawImage: (...a: number[]) => { laid.push([a[5], a[5] + a[7]]); } } as unknown as CanvasRenderingContext2D;
+  const load = PartSheet.prototype.load, cut = PartSheet.prototype.cut; PartSheet.prototype.load = () => true; PartSheet.prototype.cut = () => ({}) as HTMLCanvasElement;
+  try { assert.ok(hallDustLay(g, 15447, 15808, 1000, () => 1)); } finally { PartSheet.prototype.load = load; PartSheet.prototype.cut = cut; }
+  assert.equal(laid[0][0], 15447); for (let i = 1; i < laid.length; i++) assert.ok(laid[i][0] <= laid[i - 1][1] + 1e-6, `a gap at ${laid[i - 1][1]}`); assert.ok(laid.at(-1)![1] >= 15808);
+  const f = box('footWalk'); assert.ok(Math.abs(f.x1 - f.x0 - STONE_PRINT.long) <= 4, `${f.x1 - f.x0}`); const r = box('round'); assert.ok(r.x0 >= -34 && r.x1 <= 46 && r.y0 >= -34 && r.y1 <= 38);
 });
 test('the wall behind the niches runs from doorway to doorway and past them, and goes down into the dark: no edge of it lies at the height of a floor', () => {
   for (const s of ['normal', 'easy'] as const) for (const w of MARKS_75[s].ways) {

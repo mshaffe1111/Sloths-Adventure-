@@ -67,3 +67,26 @@ export function hallDust(g: G, deep: number): boolean { if (!S.load()) return fa
 /** his bald crown, in his picture's own px: his left ear at (x, y) */
 export function hallCrown(g: G, x: number, y: number): boolean { if (!S.load()) return false; S.put(g, 'crown', x, y); return true; }
 export function hallParcel(g: G): boolean { if (!S.load()) return false; S.put(g, 'parcel', 0, 0); return true; }
+/** the dust on the floor from `x0` to `x1`; `deep` (0..1) how much of it lies at a place. For whoever bakes it: it is laid in thin strips, one after the other the same 360 px */
+export function hallDustLay(g: G, x0: number, x1: number, floor: number, deep: (x: number) => number): boolean {
+  if (!S.load()) return false;
+  const L = 360; for (let x = x0, on = 2; x < x1; x += on) { const at = ((x % L) + L) % L, k = deep(x + 1); on = Math.min(2, L - at) /* (never over its end: a strip cut short there let the wall through) */; if (k <= 0.02) continue; g.save(); g.translate(0, floor); g.scale(1, k); S.putAcross(g, 'dustLay', x, 0, at, Math.min(L, at + on + 0.2)); g.restore(); } return true;
+}
+/** a stone foot pressed into it, its middle at (0, 0): walking to the right, or he stands, his toes to the wall */
+export function hallFoot(g: G, walks: boolean): boolean { if (!S.load()) return false; S.put(g, walks ? 'footWalk' : 'footStand', 0, 0); return true; }
+/** the light that falls in through the window, to the floor under it: the middle of the sill at (x, y) */
+export function hallBeam(g: G, x: number, y: number): boolean { if (!S.load()) return false; S.put(g, 'beam', x, y); return true; }
+/** the round window a friend out of the picture is seen in: its middle at (0, 0), its point to `side`; and the sand he stands in */
+export function hallRound(g: G, side: -1 | 1): boolean { if (!S.load()) return false; S.put(g, 'round', 0, 0, side, 1); return true; }
+export function hallSandLow(g: G): boolean { if (!S.load()) return false; S.put(g, 'sandLow', 0, 0); return true; }
+/** his arm from his shoulder (x, y) to his fist's middle (u, v); `fist`: only that, for what it holds is before his arm */
+export function hallArm(g: G, x: number, y: number, u: number, v: number, fist: boolean): boolean {
+  if (!S.load()) return false;
+  const d = Math.hypot(u - x, v - y), k = d / 31; g.save(); g.translate(x, y); g.rotate(Math.atan2(v - y, u - x)); if (u < x) g.scale(1, -1);
+  if (fist) S.putAcross(g, 'arm', d - 7, 0, 24, 40); else { g.scale(k, 0.74); S.put(g, 'arm', 0, 0); } g.restore(); return true;
+}
+/** a crumb of the wall and its sand, in the air, its middle at (x, y); a mote of light: `k` its size */
+export function hallCrumb(g: G, big: boolean, x: number, y: number, k = 1): boolean { if (!S.load()) return false; S.put(g, big ? 'sandA' : 'sandB', x, y, k); return true; }
+export function hallMote(g: G, x: number, y: number, k = 1): boolean { if (!S.load()) return false; S.put(g, 'mote', x, y, k); return true; }
+/** the small heap that falls out of a letter, its foot's middle at (x, y) */
+export function hallHeap(g: G, x: number, y: number, k: number): boolean { if (!S.load()) return false; S.put(g, 'dust2', x, y, k); return true; }

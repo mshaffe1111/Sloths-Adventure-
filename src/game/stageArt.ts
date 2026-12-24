@@ -317,7 +317,7 @@ export function gateWidth(world: number): number {
  * flat block with sheer sides, is not drawn (the lead, 12-23: "looks pasted on"): the posts stand in the ground, and on a stage in an hour of its own the wood
  * takes the hour (skyHours.ts), the light in the way through stays as painted
  */
-const GATE_FOOT: Record<number, { y: number; way: readonly [number, number, number, number] }> = { 6: { y: 541, way: [162, 121, 170, 420] } };
+const GATE_FOOT: Record<number, { y: number; way: readonly [number, number, number, number] }> = { 6: { y: 541, way: [162, 121, 170, 420] }, 7: { y: 546, way: [170, 120, 152, 426] } };
 const gateBodies = new Map<string, HTMLCanvasElement>();
 let gateHour = '';
 function gateBody(img: HTMLImageElement, f: ArtFrame, foot: (typeof GATE_FOOT)[number], shut: boolean): HTMLCanvasElement | null {

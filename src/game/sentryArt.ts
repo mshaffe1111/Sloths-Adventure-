@@ -4,7 +4,7 @@
  * from his picture is made once, as his sheet comes in, never in a frame.
  */
 import { canvasLost } from './canvasLost.ts';
-import { hallCrown, hallDust, hallParcel, loadHall } from './hallStone.ts';
+import { hallArm, hallCrown, hallCrumb, hallDust, hallParcel, hallRound, hallSandLow, loadHall } from './hallStone.ts';
 import { SENTRY } from './sentryMan.ts';
 import { SENTRY_FRAMES, SENTRY_SEQ, type SentryFrame } from './sentryAnimData.ts';
 import { SENTRY_H, sentryReady, sentrySheet } from './sentrySprite.ts';
@@ -95,29 +95,29 @@ export function drawSentryMan(g: G, m: Man, t: number): void {
   if (lifted) {
     // his free arm, up with the moss
     my = -17 * m.moss; const hx = x0 + (HEAD.x + 12) * K, hy = y0 + (HEAD.y + 16) * K + my;
-    g.lineCap = 'round'; for (const [c, w] of [['#14120f', 8], ['#6b6d64', 5]] as const) { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.moveTo(-11, -34); g.quadraticCurveTo(-23, -44, hx - 3, hy); g.stroke(); }
+    const arm = hallArm(g, -11, -34, hx, hy, false); if (!arm) { g.lineCap = 'round'; for (const [c, w] of [['#14120f', 8], ['#6b6d64', 5]] as const) { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.moveTo(-11, -34); g.quadraticCurveTo(-23, -44, hx - 3, hy); g.stroke(); } }
     g.save(); g.translate(x0 + (HEAD.x + HEAD.w / 2) * K, y0 + (HEAD.y + 14) * K + my); g.rotate(-0.16 * m.moss); g.drawImage(pic.moss, -(HEAD.x + HEAD.w / 2) * K, -(HEAD.y + 14) * K, f.w * K, f.h * K); g.restore();
-    g.fillStyle = '#6b6d64'; g.strokeStyle = '#14120f'; g.lineWidth = 1.5; g.beginPath(); g.arc(hx, hy, 4, 0, 7); g.fill(); g.stroke();
+    if (arm) hallArm(g, -11, -34, hx, hy, true); else { g.fillStyle = '#6b6d64'; g.strokeStyle = '#14120f'; g.lineWidth = 1.5; g.beginPath(); g.arc(hx, hy, 4, 0, 7); g.fill(); g.stroke(); }
   }
   if (m.row.flower) flower(g, x0 + 62 * K, y0 + (HEAD.y - 6) * K + my);
   g.restore();
   // (out of the sand: he shakes it out of his ears, left and right)
-  if (m.ears > 0) { g.fillStyle = '#d6c79f'; for (let i = 0; i < 10; i++) { const u = (t * 2.6 + i * 0.1) % 1, d = i % 2 ? 1 : -1; g.globalAlpha = 1 - u; g.fillRect(m.x + d * (18 + 26 * u) - 2, m.y - 58 - 16 * u + 46 * u * u, 4, 4); } g.globalAlpha = 1; }
+  if (m.ears > 0) { g.fillStyle = '#d6c79f'; for (let i = 0; i < 10; i++) { const u = (t * 2.6 + i * 0.1) % 1, d = i % 2 ? 1 : -1; g.globalAlpha = 1 - u; const sx = m.x + d * (18 + 26 * u), sy = m.y - 56 - 16 * u + 46 * u * u; if (!hallCrumb(g, false, sx, sy, 0.8)) g.fillRect(sx - 2, sy - 2, 4, 4); } g.globalAlpha = 1; }
   // (he has shivered, and sleeps on: a z over his head. Never for a knock that did not reach him: it read as "try another", READ-2)
   if (stir > 0.05 && m.dust && m.snores) { g.globalAlpha = Math.min(1, stir * 1.6); g.lineWidth = 3; g.lineJoin = 'round'; g.strokeStyle = '#26262b'; for (const [zx, zy, k] of [[20, -86, 1], [31, -100, 0.7]] as const) { const x = m.x + m.face * -zx - 5, y = m.y + zy - 8 * (1 - m.stir / 0.7); g.beginPath(); g.moveTo(x, y); g.lineTo(x + 11 * k, y); g.lineTo(x, y + 11 * k); g.lineTo(x + 11 * k, y + 11 * k); g.stroke(); } g.globalAlpha = 1; }
   // (ENG-W6LEAF: his feet are blown clean, and Pokey is near: he snores, one z after the other out of his moss, each man in his own time)
   if (m.naps && m.naps > 0.02 && !(stir > 0.05 && m.snores)) for (const k of [0, 0.5]) { const u = (((t / 2.6 + m.row.x * 0.00137 + k) % 1) + 1) % 1, s = 15 + 11 * u, z = zed(); if (!z) break; g.globalAlpha = m.naps * Math.min(1, u * 6, (1 - u) * 3); g.drawImage(z, m.x - m.face * (12 + 20 * u) + 3 * Math.sin(u * 9) - s / 2, m.y - 84 - 46 * u - s / 2, s, s); g.globalAlpha = 1; }
-  if (m.dust) { g.save(); g.translate(m.x, m.y); if (!m.row.swept || m.given) dust(g, m.row.swept ? 1 : m.dust); if (m.phase === 'shivers') { g.fillStyle = '#d9cfb8'; for (let i = 0; i < 9; i++) { const u = (m.t * 1.7 + i * 0.13) % 1; g.globalAlpha = 1 - u; g.fillRect(-20 + ((i * 17) % 41), -70 + 68 * u, 3, 3); } } g.restore(); }
+  if (m.dust) { g.save(); g.translate(m.x, m.y); if (!m.row.swept || m.given) dust(g, m.row.swept ? 1 : m.dust); if (m.phase === 'shivers') { g.fillStyle = '#d9cfb8'; for (let i = 0; i < 9; i++) { const u = (m.t * 1.7 + i * 0.13) % 1; g.globalAlpha = 1 - u; const sx = -20 + ((i * 17) % 41), sy = -70 + 68 * u; if (!hallCrumb(g, false, sx, sy, 0.7)) g.fillRect(sx, sy, 3, 3); } } g.restore(); }
 }
 /** a friend out of the picture: a round window at the edge of the screen, its point toward him (screen px) */
 export function drawWindow(g: G, m: Man, x: number, y: number, side: -1 | 1, t: number, size = 1): void {
   const r = 27, k = 0.72;
   g.save(); g.translate(x, y); g.scale(size, size);
-  g.fillStyle = '#26262b'; g.beginPath(); g.moveTo(side * (r + 10), 0); g.lineTo(side * (r - 5), -11); g.lineTo(side * (r - 5), 11); g.closePath(); g.fill(); g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill();
-  g.beginPath(); g.arc(0, 0, r - 3, 0, 7); g.fillStyle = '#fffbe8'; g.fill(); g.clip();
+  const ring = hallRound(g, side); if (!ring) { g.fillStyle = '#26262b'; g.beginPath(); g.moveTo(side * (r + 10), 0); g.lineTo(side * (r - 5), -11); g.lineTo(side * (r - 5), 11); g.closePath(); g.fill(); g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill(); }
+  g.beginPath(); g.arc(0, 0, ring ? 22 : r - 3, 0, 7); if (!ring) { g.fillStyle = '#fffbe8'; g.fill(); } g.clip();
   const low = m.pit ? 13 + 2 * Math.sin(t * 9) : 0; g.scale(k, k);
   drawSentryMan(g, { ...m, x: -13, y: 56 + low, face: 1, dust: 0, gift: null }, t);
-  if (m.pit) { g.fillStyle = '#d6c79f'; g.fillRect(-60, 14, 120, 60); g.fillStyle = '#c2b186'; for (let i = 0; i < 5; i++) g.fillRect(-30 + i * 14, 22 + (i % 2) * 7, 7, 3); }
+  if (m.pit) { g.translate(0, 26); if (hallSandLow(g)) { g.restore(); return; } g.translate(0, -26); g.fillStyle = '#d6c79f'; g.fillRect(-60, 24, 120, 60); g.fillStyle = '#c2b186'; for (let i = 0; i < 5; i++) g.fillRect(-30 + i * 14, 32 + (i % 2) * 7, 7, 3); }
   g.restore();
 }
 /** a present out of his arm: a small parcel, a knot of vine round it */

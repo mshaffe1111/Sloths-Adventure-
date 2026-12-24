@@ -11,7 +11,7 @@ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece
 import { sound } from '../audio.ts';
 import { drawGift, drawSentryMan, drawWindow, warmSentries } from '../sentryArt.ts';
 import type { LineBack } from '../courtWall.ts';
-import { loadHall } from '../hallStone.ts';
+import { hallCrumb, loadHall } from '../hallStone.ts';
 import { archesOf, drawGallery, drawGalleryWall, galleryWall, type Arch } from '../sentryHall.ts';
 import { SENTRY, Sentries, type Man, type SentryWay, type SentryEvent, type SentryRow } from '../sentryMan.ts';
 
@@ -23,7 +23,8 @@ const FORGOTTEN = 6;
 const ABOUT = 300;
 export class SentryPiece implements StagePiece {
   readonly kind = 'sentry';
-  readonly layers: readonly PieceLayer[] = ['under', 'world', 'front', 'screen'];
+  /** (the old wall, its arches and the faces are 'wall': behind the flags, the finds and the hearts, which were hidden by them; DIRECT-63 and ENG-W6LEAF, 12-24) */
+  readonly layers: readonly PieceLayer[] = ['wall', 'world', 'front', 'screen'];
   men: Sentries;
   readonly log: Array<{ t: number; what: SentryEvent['what'] | HeavyWhat | 'knock' | 'goodbye' | 'got' | 'has it'; who: number }> = [];
   private hit = false; private looks = 0; private bye = false; private tock = 0;
@@ -158,16 +159,19 @@ export class SentryPiece implements StagePiece {
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     if (layer === 'screen') { if (this.hall && !(this.hall.through && !this.hall.row.goOn)) this.drawLeft(ctx, host); return; }
     const v = host.view, a = v.x - 80, b = v.x + v.w / v.zoom + 80;
-    if (layer === 'under') { if (this.ways.length && loadHall()) { this.backs ??= this.ways.map(galleryWall); this.backs.forEach((q, i) => { if (q.x < b && q.x + q.w > a) drawGalleryWall(ctx, this.ways[i], q, v.y + v.h + 60); }); } return; }
-    if (layer === 'world') {
+    if (layer === 'wall') {
+      if (this.ways.length && loadHall()) { this.backs ??= this.ways.map(galleryWall); this.backs.forEach((q, i) => { if (q.x < b && q.x + q.w > a) drawGalleryWall(ctx, this.ways[i], q, v.y + v.h + 60); }); }
       for (const [i, w] of this.ways.entries()) if (w.x0 < b && w.x1 > a) drawGallery(ctx, this.arches[i], this.men.men.filter((m) => m.phase === 'inside' && m.way!.i === i), host.t, a, b);
       for (const w of this.ways) for (const x of [w.x0, w.x1]) if (x > a && x < b) drawDoorway(ctx, x, w.floor);
+      for (const h of this.halls) if (h.row.door < b && h.row.door + 240 > a) drawHallDoor(ctx, h);
+      return;
+    }
+    if (layer === 'world') {
       for (const h of this.halls) {
-      if (h.row.door < b && h.row.door + 240 > a) drawHallDoor(ctx, h);
       if (h.row.plate.x0 < b && h.row.plate.x1 > a) drawPlate(ctx, h);
       for (const c of h.tiles) if (c.x0 < b && c.x1 > a) drawTile(ctx, c, host.t);
       }
-      for (const q of this.bits) { ctx.fillStyle = q.sand ? '#d6c79f' : '#8d8472'; ctx.globalAlpha = Math.max(0, 1 - q.t / 0.8); ctx.fillRect(q.x - 4, q.y - 4, 9, 9); } ctx.globalAlpha = 1;
+      for (const [i, q] of this.bits.entries()) { ctx.fillStyle = q.sand ? '#d6c79f' : '#8d8472'; ctx.globalAlpha = Math.max(0, 1 - q.t / 0.8); if (!hallCrumb(ctx, i % 3 !== 0, q.x, q.y, q.sand ? 1 : 1.5)) ctx.fillRect(q.x - 4, q.y - 4, 9, 9); } ctx.globalAlpha = 1;
     }
     if (layer === 'front') for (const f of this.petals) if (!f.got) drawHallPetal(ctx, f.x + Math.sin(f.t * 5) * 9, f.y, f.t);
     for (const m of this.men.men) { if (m.phase !== 'inside' && m.x > a && m.x < b && (layer === 'front') === (m.phase === 'opens' || m.phase === 'moss')) drawSentryMan(ctx, m, host.t + m.row.x * 0.013); if (layer === 'world' && m.gift && m.gift.x > a && m.gift.x < b) drawGift(ctx, m.gift); }
