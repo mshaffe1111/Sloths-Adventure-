@@ -8,6 +8,14 @@ A page that opens on the crossing, for Matt: `--toy dig --first cross`, in `dist
 the water. Matt's is built at 7062a1498.
 Walk to the big carving, stand still, and he is in. Thumb anywhere. The "•••" chip holds the pictures, stone or fireflies, sound, and the plays written down.
 
+## 7-6, a fresh push up under his own roof (12-24, 5:18 PM): for the release after World 7, not in d8424dcd8
+READ-1's find: he hangs from his own roof, the thumb has lifted and pushes up again. A slow push was not heard, a quick one let him fall. Now, where that roof leads up, a fresh push, slow or quick, does what the held one does.
+1. **What it takes away:** under such a roof a quick flick straight up no longer lets him go. Down does, a flick that leans does, the Jump button does. Under a roof that leads up nowhere all is as before.
+2. The touch code is not changed: the engine tells the thumb that such a roof is a climb (`roofLeadsUp`, engine.ts onVine).
+CHECKED: a child's finger, Normal seed 3, both ways up, at the door (upright one heart lost on the last floor); pace whole; 193 tests. NOT run: Easy by finger, DIRECT-64's holds, READ-1.
+
+**d8424dcd8, the hash that went to ENG-W6A:** paintcheck, draw check, slotcheck, thingsee pass; the lock against ca0a30f00: 98 of 100 stages unchanged, 7-6 and 7-3 differ (7-3 by ENG-W6MUD's two rows, in the World 7 tree already). DIRECT-64: no dead hold in 2,590, 144 of 144 runs at the door. READ-1: go. Under a roof he looks the way he goes (up carried him along it backwards; found by looking, cured).
+
 ## 7-6, the two dead corners and the narrow push (12-24, 4:34 PM), worst first
 1. **Changed for everybody who climbs his own wall:** up held under a roof that leads up at its other end now goes on along that roof and round it. Before, he hung in the corner. A thumb that leans does what a straight one does.
 2. **Corner B (x 6,714) was not stood in again:** the play that led there runs otherwise now. What cures it is asked of every hold in 300 random halls (29,386 holds, `dugHall.test.ts`): up, up leaning the way the road goes, or a flick that leans there, one of them moves him.
