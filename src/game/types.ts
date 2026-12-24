@@ -90,7 +90,7 @@ export interface LevelConfig {
   countSet?: true;
   name: string;
   objectiveType: ObjectiveType;
-  /** what its card asks for in the level's own words, after "This stage:", where it is not the shrine ("wake him up") */
+  /** what its card asks for in the level's own words, after "This stage:", where it is not the shrine ("all four through the hall") */
   goalWords?: string;
   /** its scene after the fight says the words proposed for it and not the live ones (storyBosses.ts PROPOSED): only a gray toy, till Matt has said yes to them */
   newTalk?: true;

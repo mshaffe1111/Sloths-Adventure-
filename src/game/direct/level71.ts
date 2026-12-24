@@ -33,7 +33,7 @@ export const WALL_71 = { /** at its flag: nothing comes down there */ home: 60, 
 /** J: px from its start */
 export const LONG_71 = { flag: 60, face: 260, hops: [660, 1240], tiles: [860, 980, 1100], step: 40, gate: 1540, tall: 200, /** (s) its gate stands open for less than the others */ rest: { normal: 1.5, easy: 3 } } as const;
 /** R: px from its start; the tiles lie from `road` on, side by side; `ledge`: up out of the gully, under the road's own thin end */
-export const LOOSE_71 = { flag: 60, road: 300, tile: 120, count: 10, on: 1500, ledge: 90, deep: 180, up: 85, /** px/s: they go behind him in a wave; he runs 285, with 1.1 s before the first lets go */ wave: { normal: 295, easy: 265 } } as const;
+export const LOOSE_71 = { /** (2,280 before K's: no two flags 2,300 apart, levels.test.ts) */ flag: 80, road: 300, tile: 120, count: 10, on: 1500, ledge: 90, deep: 180, up: 85, /** px/s: they go behind him in a wave; he runs 285, with 1.1 s before the first lets go */ wave: { normal: 295, easy: 265 } } as const;
 /** Q: px from its face's middle. The step, the shelf and the loose tile on it, up from the road; the gate, up on the quiet end, and the cracked tile before it. From the shelf up
  *  to the quiet end it is 230: nobody gets up there by it (194, Easy 214), he has to come round by the hard room */
 export const KEEP_71 = { step: [-330, -230, 100], shelf: [-225, -110, 200], tile: [-110, -10], line: -118, gate: -14, tall: 200, last: [10, 110] } as const;
@@ -79,17 +79,18 @@ export function build71(s: Setting, from: Start71 = 'foot'): DirectLayout {
   //  it from between the two gates he gets the more easily, 144 of 152 plain double flicks for 104, and in over it still never)
   for (const b of seven) b.floors = b.floors?.map((f) => (f.thin && f.thin > LOW_71 && f.thin < 90 ? { ...f, y: f.y + f.thin - LOW_71, thin: LOW_71 } : f));
   const V = WIDE_71, C = WALL_71, L = LONG_71, Z = LOOSE_71, Q = KEEP_71, K = BACK_71, /** the underside of the quiet end's floor */ roof = Y71.last + 50;
-  // (beat 4's ground ran on under 5 to 7: it is cut where 4b comes in)
+  // (beat 4's ground ran on under 5 to 7: it is cut where 4b comes in. 4b's last tile ends against a step as high as itself: nobody walks in under it from the right, down the shaft)
   seven[3].floors = seven[3].floors!.map((f) => (f.x1 === SEVEN.seven.crack[0] ? { ...f, x1: CUT } : f));
-  seven[4].floors = [...seven[4].floors!, stone(CUT + V.end, IN + SEVEN.seven.crack[0], G)];
-  // 8: its road goes on to R, not to the room; and its ground ends at a wall
+  seven[4].floors = [...seven[4].floors!, stone(CUT + V.end, CUT + V.end + 50, G - V.tiles[3][2]), stone(CUT + V.end + 50, IN + SEVEN.seven.crack[0], G)];
+  // 8: its road goes on to R not to the room; and its ground ends at a wall, up to the road, which shuts R's gully off too
   const eight = moved(b8, EX, 0);
-  eight.floors = eight.floors!.map((f) => (f.y === TOP && f.x0 === EX + EIGHT.way.x0 ? { ...f, x1: FX } : f.y === G ? { ...f, x1: Y71.width } : f));
-  eight.floors.push(stone(EX + EIGHT.way.x1 + 60, EX + EIGHT.way.x1 + 90, TOP + 24, G - TOP - 24));
+  eight.floors = eight.floors!.map((f) => (f.y === TOP && f.x0 === EX + EIGHT.way.x0 ? { ...f, x1: FX - 50 } : f.y === G ? { ...f, x1: Y71.width } : f));
+  eight.floors.push(stone(FX - 50, FX, TOP, G - TOP));
   const nine = moved(b9, RX - NINE.x, 0);
-  // (no wall narrower than he is, no floor of a thickness the painter has none of: paintcheck. The room's right side and its roof 26 px on, the wall of the way round 50 wide, against K's)
+  // (no wall narrower than he is, no floor of a thickness the painter has none of: paintcheck. The room's right side and its roof 26 px on, the wall of the way round 50 wide, against K's.
+  //  And the wall at its far end 300 over the road: at 130 two flicks took him over it, down behind it, and nothing brought him back: road71Stuck.ts)
   const U = NINE.under, wide = RX + NINE.w + 24;
-  nine.floors = nine.floors!.map((f) => (f.x1 === wide ? { ...f, x1: wide + 26 } : f.x0 === RX + U.left - 30 ? { ...f, x0: RX + U.left - 40, x1: RX + U.left + 10 } : f.thin === 60 ? { ...f, thin: 50 } : f));
+  nine.floors = nine.floors!.map((f) => (f.x1 === wide ? { ...f, x1: wide + 26 } : f.x0 === RX + U.left - 30 ? { ...f, x0: RX + U.left - 40, x1: RX + U.left + 10 } : f.x0 === RX + U.wall ? { ...f, y: TOP - 300, thin: 300 + U.deep } : f.thin === 60 ? { ...f, thin: 50 } : f));
   const longFace: FaceRow = { x: JX + L.face, floor: G, rise: L.tall - 26, answer: { x: JX + L.gate, floor: G, gate: L.tall, rest: L.rest }, groove: [{ x: JX + L.face + 60, y: G + 100 }, { x: JX + L.gate, y: G + 100 }, { x: JX + L.gate, y: G + 4 }] };
   const [t0, t1] = [KX + K.tile[0], KX + K.tile[1]], home = { x: KX + K.home, y: TOP };
   const q0 = QX - 400, /** (over the road: laid with Q, whose gate stands on it) */ over: Floor[] = [
@@ -133,8 +134,9 @@ export function build71(s: Setting, from: Start71 = 'foot'): DirectLayout {
       {
         name: 'R the loose road', x0: FX, x1: KX, flags: [{ x: FX + Z.flag, floor: TOP }],
         floors: [
-          // (the gully leads back to the left, up a ledge and through the road before the first tile)
-          stone(FX, FX + Z.road, TOP, 24), stone(FX, FX + Z.on, TOP + Z.deep, 40), stone(FX, FX + Z.ledge, TOP + Z.up, 24), stone(FX + Z.on, KX - 50, TOP, Z.deep + 40), stone(KX - 50, KX, TOP, 24),
+          // (the gully leads back to the left, up a ledge and through the road before the first tile;
+          //  and it ends at 8's wall there: who went on to the left fell 700 px, in under the whole road, and never came out: road71Stuck.ts)
+          stone(FX, FX + Z.road, TOP, 24), stone(FX, FX + Z.on, TOP + Z.deep, 40), stone(FX, FX + Z.ledge, TOP + Z.up, 24), stone(FX + Z.on, KX - 50, TOP, Z.deep + 40),
         ],
         cracks: Array.from({ length: Z.count }, (_, k) => ({ x0: FX + Z.road + Z.tile * k, x1: FX + Z.road + Z.tile * (k + 1), y: TOP, lands: TOP + Z.deep, home: { x: FX + Z.flag, y: TOP }, ...(k ? { wave: { of: FX + Z.road, after: { normal: (Z.tile * k) / Z.wave.normal, easy: (Z.tile * k) / Z.wave.easy } } } : {}) })),
       },
@@ -148,7 +150,7 @@ export function build71(s: Setting, from: Start71 = 'foot'): DirectLayout {
         name: 'K step back', x0: KX - 20, x1: RX, flags: [{ x: home.x, floor: TOP }],
         floors: [
           // (the pit under the road: a wall on its left, a ledge up through the road where it is thin, and the gate's own foot on its right)
-          stone(KX, t0, TOP, 24), stone(KX - 50, KX, TOP + 24, K.deep), stone(KX, t1, TOP + K.deep, 40), stone(KX, KX + 90, TOP + K.deep - K.ledge, 24), stone(t1, t1 + 50, TOP, K.deep + 40), stone(t1 + 50, RX, TOP, 24),
+          stone(KX, t0, TOP, 24), stone(KX - 50, KX, TOP, K.deep + 40), stone(KX, t1, TOP + K.deep, 40), stone(KX, KX + 90, TOP + K.deep - K.ledge, 24), stone(t1, t1 + 50, TOP, K.deep + 40), stone(t1 + 50, RX, TOP, 24),
           stone(KX + K.gate - K.w / 2, KX + K.gate + K.w / 2, roof, TOP - K.tall - roof),
         ],
         faces: [{ x: (t0 + t1) / 2, floor: TOP + K.deep, w: 110, rise: K.tall - 26, answer: { x: KX + K.gate, floor: TOP, w: K.w, gate: K.tall }, groove: [{ x: t1 + 13, y: TOP + K.deep + 20 }, { x: t1 + 13, y: TOP + 4 }] }],

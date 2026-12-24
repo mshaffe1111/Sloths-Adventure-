@@ -457,7 +457,7 @@ export const DOT_HINTS: Record<string, string> = {
   w7_keepsake: 'Past the Stone Sentries, a fern is keeping a secret.',
   w7_book: 'The Upper Temple. Climb high, an album likes a view.',
   w7_pocket: 'Falling Floors. My ribbon fell too. Find it for me?',
-  w7_snail: 'Ten Chairs, and not one of them is for him.',
+  w7_snail: 'The Hollow Crowns. Ten chairs, and not one is for him.',
   w8_note: 'Among the Night Blooms, one flower is a pink bell.',
   w8_keepsake: 'Next Branch. Crouch by the ferns. Then the next one.',
   w8_book: 'Night Hunters. Not near the start, so keep going.',

@@ -302,6 +302,8 @@ export interface GeneratedStage {
   faces?: import('./faceStone.ts').FaceLaid[];
   /** the laid halls of the golem (hall.ts; direct/lay.ts Beat.golemHalls, run by pieces/hallPiece.ts) */
   golemHalls?: import('./hall.ts').HallLaid[];
+  /** the level check's alone (hallView.ts): the shut doors of those halls */
+  hallDoors?: import('./puzzleCheck.ts').KitWall[];
   /** the laid cracked tiles (crackTile.ts; direct/lay.ts Beat.cracks, run by pieces/crackPiece.ts) */
   cracks?: import('./crackTile.ts').CrackLaid[];
   /** the laid great doors (greatDoor.ts; direct/lay.ts Beat.greatDoor, run by pieces/greatDoorPiece.ts) */
@@ -331,8 +333,12 @@ export interface GeneratedStage {
   sentryWays?: import('./sentryMan.ts').SentryWay[];
   /** you go one way, he goes the other (twoWays.ts; direct/lay.ts Beat.twoWays; pieces/waysPiece.ts; ENG-W6MUD) */
   ways?: import('./twoWays.ts').WaysLaid[];
+  /** prints of stone feet in the dust, a row a trail (stonePrints.ts; direct/lay.ts Beat.stonePrints, run by pieces/stonePrintsPiece.ts; ENG-W6LEAF) */
+  stonePrints?: import('./stonePrints.ts').StonePrints[];
   /** stones in the floor with a letter in them (slabRow.ts; direct/lay.ts Beat.slabs, run by pieces/slabPiece.ts) */
   slabs?: import('./slabRow.ts').SlabRow[];
+  /** a slab that comes out of the wall over a hole he keeps falling into (helpSlab.ts; direct/lay.ts Beat.helps, run by pieces/helpSlabPiece.ts) */
+  helps?: import('./helpSlab.ts').HelpLaid[];
   /** the rolling head he rides (headRoll.ts; direct/lay.ts Beat.heads, run by pieces/headPiece.ts; ENG-W7HEAD) */
   heads?: import('./headRoll.ts').HeadLaid[];
   /** the laid rooms of stones that sleep and roll (roller.ts; direct/lay.ts Beat.rollers, run by pieces/rollerPiece.ts; ENG-W6HERD) */
