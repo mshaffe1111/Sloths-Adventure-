@@ -188,7 +188,8 @@ export class DreamPiece implements StagePiece {
     const h = this.hangs, p = host.player;
     if (this.lid >= 0) { Object.assign(p, { y: this.row.hill!.lid[1] - this.lifted(), vx: 0, vy: 0, grounded: true }); return true; }
     if (!h) return false;
-    if (p.vy < -100) {
+    // (the very first flower keeps him till he has slept once: who only hops would never see it, and there is nothing else to do there but fall)
+    if (p.vy < -100 && (this.doors > 0 || this.row.opens === undefined)) {
       // (a flick: he is off it, the way his thumb steers)
       this.hangs = null; this.off = 0; this.free = 0.6; p.grips = undefined;
       p.vx = (host.steer || 0) * 210;

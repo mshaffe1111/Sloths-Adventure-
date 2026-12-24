@@ -39,7 +39,7 @@ export const DREAM = {
   /** a thumb back: the other world is in the flower again (s) */
   back: 0.2,
   /** from its head to his feet (px); caught within this far across, up and down */
-  arm: 102, near: 54, above: 58, below: 70,
+  arm: 102, near: 60, /** (whoever leaps over it touches it with his feet and belly: that is caught too, or he sails past the only way on) */ above: 146, below: 70,
   /** a thumb that never lifts: he nods off all the same (s) */
   rests: 14,
   bough: 30,
