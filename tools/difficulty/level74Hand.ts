@@ -108,18 +108,21 @@ export function hand74(r: Seen74, set: Setting, who: Who74, seed = 1): { pad(): 
     }
     return pad;
   };
-  /** AT THE BOTTOM (after ENG-STEPFOOT's twoBodiesHand.ts): both home, on to the low palm, from there to the other, up on to the vine, and out along the edge */
+  /** AT THE BOTTOM (after ENG-STEPFOOT's twoBodiesHand.ts): both home, on to the low palm, from there to the other, up on to the vine, and out along the edge; every step of it a double jump */
+  let air = 0;
   const up = (): Pad => {
     const pair = two!.pair, walk = (x: number, near = 6): Pad => (Math.abs(x - r.p.x) < near ? {} : x > r.p.x ? { right: true } : { left: true });
     if (r.p.climbing) return { up: true };
     if (r.p.y <= B.edge + 2) return { right: true };
     const palms = two!.row.palms.map((id) => r.platforms.find((q) => q.id === id)!), at = r.p.grounded ? palms.findIndex((q) => Math.abs(r.p.y - q.y) < 4 && Math.abs(r.p.x - q.x - q.width / 2) < q.width / 2 + 12) : -1;
-    if (!r.p.grounded) return wait < 0 ? { ...walk(palms[-wait - 1].x + palms[-wait - 1].width / 2, 12), jump: true } : { up: true, jump: true };
+    air = r.p.grounded ? 0 : air + 1;
+    const again = air === 11 ? { press: true } : {};
+    if (!r.p.grounded) return wait < 0 ? { ...walk(palms[-wait - 1].x + palms[-wait - 1].width / 2, 12), jump: true, ...again } : { up: true, jump: true, ...again };
     const hop = (k: number): Pad => { const q = palms[k], c = q.x + q.width / 2, d = c - r.p.x; wait = -k - 1; return { ...(d > 0 ? { right: true } : { left: true }), press: true, jump: true }; };
     if (wait < 0) wait = 0;
     if (pair.phase !== 'holds') return walk(B.x);
-    if (at < 0) { const c = palms[0].x + palms[0].width / 2; if (pair.palms[0].phase !== 'low') return {}; return Math.abs(c - r.p.x) > 100 ? walk(c) : hop(0); }
-    if (pair.palms[at].phase !== 'up' || (at && pair.vine < 1)) { wait = 0; return {}; }
+    if (at < 0) { const c = palms[0].x + palms[0].width / 2; if (!pair.held(0)) return {}; return Math.abs(c - r.p.x) > 100 ? walk(c) : hop(0); }
+    if (at ? pair.vine < 1 : !pair.held(1)) { wait = 0; return {}; }
     if (wait++ < after) return {};
     if (!at) return hop(1);
     wait = 1; return { up: true, press: true, jump: true };
@@ -178,7 +181,7 @@ export function out74(set: Setting, who: Who74, seed = 1): number {
     if ((r.e as unknown as Eng).exitOn) return t / 30;
     r.frame(!two.pair.home(0) ? { left: true } : !two.pair.home(1) ? { right: true } : h.pad());
   }
-  console.log(`not out: ${r.p.x.toFixed(0)}, ${r.p.y.toFixed(0)}, ${two.pair.phase} ${two.pair.palms.map((q) => q.phase).join(' ')}`);
+  console.log(`not out: ${r.p.x.toFixed(0)}, ${r.p.y.toFixed(0)}, ${two.pair.phase} palms ${two.pair.held(0)} ${two.pair.held(1)}, vine ${two.pair.vine}`);
   return NaN;
 }
 
