@@ -143,3 +143,8 @@ Newest: 4fd2135bb9234d248841d3b8f6b9f3c51792d605 (branch local-w7late, `../ENG-W
 CHECKED: 109 tests; planted faults red but two that change nothing one can see; lock 3264 of 3264 against DIRECT-63's 039000232; draw check PASS (7-55, 7-95), both on 1f9241040, two joins before the newest.
 NOT CHECKED: a person's thumb; a phone; how many hearts the slab saves (DIRECT-63 counts).
 Why it was not seen before: my pilots always stopped in the same few good places and always woke everybody. DIRECT-63's d75doors and d75missed now stop everywhere and forget everybody, and my own tests do too.
+
+## Thu 12-24: the friend behind the cracked tile (the lead's find)
+
+Hash f8b65dbbe43a4b8aa0e5e95a0df74d642d54cae5 on DIRECT-63's 94291fc2b (`../ENG-W78/w75late.bundle`). Whoever stopped within 40 px behind a tile and waited, waited for good: his friend would not come where he had no room to stand. Now, once Pokey has stood there a second, they come over one by one and line up beyond the tile, past him if need be. Every px from 0 to 60 behind the five tiles, both settings (610 places): the first is over after 1.8 s at most, the last of three after 2.6 s; the old code left somebody behind at 402 of them (`tileWait.test.ts`).
+CHECKED: 112 tests; 7 of 8 planted faults red (the eighth changes nothing the tests can see); lock 3264 of 3264; draw check PASS (7-55, 7-75, 7-95); DIRECT-63's d75tiles "they always come", d75missed never held; one whole run out in 136 s. NOT CHECKED: a person's thumb, a phone, DIRECT-63's 32 whole runs on this hash.
