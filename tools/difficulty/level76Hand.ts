@@ -28,6 +28,8 @@ export function hand76(r: Seen76, set: Setting, who: Who, seed: number, { leaf =
   const hand = pictureHand(r as RealPlay, who, seed, { through: true }), e = r.e as unknown as { pieces: Array<{ kind: string }>; standingOnId: number; statHeartsLost: number }, M = MARKS_76[set], d = PALM[set], P = M.palm;
   const tiles = (e.pieces.find((q) => q.kind === 'crack') as unknown as CrackPiece).rows.map((c) => c.tile);
   const O = M.once, ceil = e.pieces.find((q) => q.kind === 'ceiling') as unknown as { rows: Array<{ stones: Array<{ phase: string }> }> }, solid = r.platforms.filter((q) => Math.abs(q.y - M.beats[3].y) < 1);
+  /** floor right under him, or just before him as he comes down: no thumb jumps there */
+  const over76 = (x: number) => solid.some((q) => !q.broken && x > q.x - 34 && x < q.x + q.width + 12);
   const edge = (x: number) => { const on = solid.find((q) => !q.broken && x >= q.x && x <= q.x + q.width); return on ? on.x + on.width - x : 999; };
   const late = HANDS[who].late, face = e.pieces.find((q) => q.kind === 'face') as unknown as FacePiece, palm = r.platforms.find((q) => q.id === face.rows[0].stone)!, tries: Record<number, number> = {};
   let rs = seed * 7919 + 13; const rnd = () => (rs = (Math.imul(rs, 1664525) + 1013904223) >>> 0) / 4294967296;
@@ -57,12 +59,12 @@ export function hand76(r: Seen76, set: Setting, who: Who, seed: number, { leaf =
         }
       }
       // (over the tiles: a hop at each edge, let go of early, for the roof is low; under the cracked stone: up at it, aside while it comes down, on to it and up through the hole)
-      // (crackHand.ts Hand.hop: near the edge he hops, late by a random bit, and stops at the very lip till he does; the second as he sees he comes short)
+      // (crackHand.ts Hand.hop: near the edge he hops, late by a random bit, and stops at the very lip till he does; the second as he sees he comes short: never with a tile right under him)
       if (!p.grounded || edge(p.x) > 60) wait = -1;
       if (p.x > O.a - 60 && p.x < O.c && p.grounded && edge(p.x) < HABITS.edge) {
         if (wait < 0) wait = rnd() * late * HABITS.flick;
         if ((wait -= 1 / 30) < 0) { hold = 9; pad.press = true; wait = -1; second = false; } else if (edge(p.x) < 14) pad.right = false;
-      } else if (p.x > O.a && p.x < O.c + 30 && !p.grounded && !second && p.y > M.beats[3].y - 8 && p.vy > -60) { second = true; pad.press = true; hold = 9; }
+      } else if (p.x > O.a && p.x < O.c + 30 && !p.grounded && !second && !over76(p.x) && p.y > M.beats[3].y - 8 && p.vy > -60) { second = true; pad.press = true; hold = 9; }
       else if (p.x > O.k0 + 20 && p.x < O.k1 && p.y > M.beats[3].y - 250) {
         // (which storey he is in, and its cracked stone)
         const k = p.y > floorIn + 100 || p.y > M.beats[3].y - 100 ? 0 : 1, c = O.k0 + (k ? 2.5 : 0.5) * CEIL.w, st = ceil.rows[k].stones[k ? 2 : 0], away = k ? -1 : 1;

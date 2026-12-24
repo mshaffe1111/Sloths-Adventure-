@@ -66,3 +66,15 @@ test('7: a child who runs straight on, never opens his leaf and has the latest t
     assert.ok(q.out, `${s}, seed ${seed}: he is at ${q.at} after ${JSON.stringify(q.tries)}`);
   }
 });
+
+test('4: one plain hop takes him from tile to tile under the low roof, from anywhere in the last steps before the edge, held short or long', () => {
+  const O = MARKS_76.normal.once, y = MARKS_76.normal.beats[3].y;
+  let over = 0, all = 0;
+  for (const d of [4, 12, 20, 28, 36]) for (const hold of [3, 6, 10]) {
+    const r = chairToy(LEVEL_76, level76Layout, 'normal'), tile = r.platforms.filter((q) => q.type === 'fragile' && q.x > O.a && q.x < O.c).sort((a, b) => a.x - b.x)[0];
+    r.stand(O.a - 130, y);
+    for (let k = 0, j = -1; k < 60 && r.p.y < y + 40; k++) { if (j < 0 && O.a - r.p.x <= d) j = 0; r.frame({ right: true, press: j === 0, jump: j >= 0 && j < hold }); if (j >= 0) j++; if (r.e.standingOnId === tile.id) { over++; break; } }
+    all++;
+  }
+  assert.ok(over >= all - 1, `${over} of ${all}`);
+});
