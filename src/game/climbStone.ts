@@ -21,10 +21,10 @@ export function loadClimb(): boolean {
   }, () => { im = null; }, () => { im = null; there = false; cuts.clear(); });
   return there;
 }
-/** WHAT A WAY UP LOOKS LIKE, asked by the painter (protoArt.ts) and by the tests: `column` the ruins' own, in green leaf; `pole` the kit's pillar; `drape` and `field` a liana; `own` its own piece draws it.
+/** WHAT A WAY UP LOOKS LIKE, asked by the painter (protoArt.ts) and by the tests: `column` the ruins' own, in green leaf; `pole` the kit's pillar; `drape` and `field` a liana; `own` its own piece draws it; `hung` a creeper over a ledge's end (hungVine.ts): a stone post stands on the ground, or it is not one.
  *  `dressed`: it stands in falling water or in a stage's own pillars. In World 7 what is climbed is green and leafy, and nothing else looks like it (the lead, 12-24) */
-export type ClimbLook = 'column' | 'pole' | 'drape' | 'field' | 'own';
-export const climbLook = (v: { rope?: Vine['rope']; pair?: Vine['pair']; field?: unknown }, world: number, dressed = false): ClimbLook => (v.rope ? 'own' : v.pair ? 'drape' : v.field ? 'field' : world === 7 && !dressed ? 'column' : 'pole');
+export type ClimbLook = 'column' | 'pole' | 'drape' | 'field' | 'own' | 'hung';
+export const climbLook = (v: { rope?: Vine['rope']; pair?: Vine['pair']; field?: unknown; hung?: number }, world: number, dressed = false): ClimbLook => (v.rope ? 'own' : v.hung !== undefined ? 'hung' : v.pair ? 'drape' : v.field ? 'field' : world === 7 && !dressed ? 'column' : 'pole');
 /** the column at x from `top` down to the floor at `bottom`; `under`: it goes up under a ledge, and has no head. Only what is between y0 and y1 is stamped */
 export function stoneColumn(g: CanvasRenderingContext2D, x: number, top: number, bottom: number, y0: number, y1: number, under: boolean): boolean {
   if (!loadClimb()) return false;
