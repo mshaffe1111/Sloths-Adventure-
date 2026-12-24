@@ -3,7 +3,8 @@
 Branch `t-eng-w6a`. Every lane sends its hash here, this is the tree that ships. CHECKED means by me, on the hash named; REPORTED is a lane's own word. World 6: `REPORT.md`.
 
 ## Worst first
-- **Not answered when this was written, on the frozen tree:** the third part of the paint check, the gate's own draw check, green check, slotcheck, the hang tool, build, chunkcheck and buildcheck by me; the whole test list by REL-52 and by GitHub's two runs. Those answers went to the lead by message, not into this file.
+- **Not answered when this was written:** buildcheck. It read 167 ms against 150 on the frozen tree with other work of mine beside it, so it means nothing yet; it runs alone on this head. And GitHub's run on this head. Both answers go to the lead by message.
+- **After the freeze one more fault was cured, by the lead's word** (READ-1): on a phone held sideways the words box covered the pencilled line of 7-10's photograph, "Grandpa has not put her down since". It was so in the live game too. `photoFit.ts` lays every photograph of the story whole over the box; `photoFit.test.ts` asks five sideways and four upright sizes; stills in `photo/`. At 932x430 and 667x375 the line could be read before, but the card's lower edge was covered: it moves there a little too. The ending's two photographs go through the same code and test; no stills of them by me. 7-3's journal says now that he sat in the eleventh chair.
 - **One red was found after the freeze** (REL-52): `helpVoice.test.ts` did not know that 7-6 has goal-card words of its own. The game was right, the test behind. Cured in 27acff70a, which differs from the frozen bcaac3325 in that one test. My miss: I picked the tests for 7-6's join by hand; `touched.ts` names this one (`reference/methods/join.md`).
 - **roadmapcheck and timecheck cannot run in my container** (its copy of the repository is shallow). REPORTED by REL-52: timecheck PASS on the frozen tree; of the rows roadmapcheck names there none is World 7's, and GitHub's run answers for them.
 - **For later, seen by REL-52:** 7-4 sideways, the upper room near x 5,275, y 1,390, has a thin dark upright line in its back wall.
@@ -15,9 +16,11 @@ Branch `t-eng-w6a`. Every lane sends its hash here, this is the tree that ships.
 ## On the frozen tree, bcaac33254617c57b006deb49c87bbf669c2af02
 CHECKED by me, all green:
 - Lock against the live 0.10.23: 2,944 of 2,944 builds outside World 7 the same, 92 of 92 stages.
-- Draw check on World 7's ten levels, both ways up. Paint check, parts 1 and 2 of 3. Keyboard check. The engine tools' own tests.
+- Draw check: World 7's ten levels, 20 of 20, and the gate's own list, 58 of 58, both ways up. Paint check, all three parts. Keyboard check. Green check. Slotcheck: 3,264 builds, 0 slots. The hang tool names nothing in all ten. The engine tools' own tests, 74.
+- Build, chunkcheck, artcheck, knowncheck, generality, tsc.
+- On 7b1b56372, the photograph's cure: the 45 test files it can reach, all green.
 - helpVoice.test.ts on 27acff70a: 4 of 4.
-- On 4ba7ad7df, two joins before the freeze: tierBots 9 of 9, the 1-1 seed list 161 of 161, coverage.
+- On 4ba7ad7df, two joins before the freeze: tierBots 9 of 9, the 1-1 seed list 161 of 161, coverage; coverage again on 27acff70a.
 
 REPORTED by others, green:
 - ENG-W6LEAF: thingsee on all ten and 5-3, both settings, both ways up; the played runs on 7-6, 7-9 and 7-10; clipcheck.
