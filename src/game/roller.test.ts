@@ -20,6 +20,8 @@ import { sayLean } from './leanWatch.ts';
 const R: Pad = { right: true };
 const run = (sim: RealPlay, pad: Pad, until: () => boolean, cap = 20) => { const t0 = sim.t; while (!until() && sim.t - t0 < cap) sim.frame(pad); assert.ok(until(), `not within ${cap} s (he is at ${Math.round(sim.p.x)}, ${Math.round(sim.p.y)})`); return sim.t - t0; };
 const put = (sim: RealPlay, x: number, y: number) => { Object.assign(sim.p, { x, y, vx: 0, vy: 0, grounded: true }); };
+/** the picture ends 2 px before x: nothing from there on is on the screen (the headless camera stands still) */
+const unseen = (sim: RealPlay, x: number) => { const c = (sim.e as unknown as { camera: { x: number; viewportWidth: number } }).camera; c.x = x - 2 - c.viewportWidth; };
 
 test('the breath of a row is the world\'s one breath the first time, and a shorter one once he has woken that stone; Easy is never shorter', () => {
   assert.deepEqual([leanBreath(false, 0), leanBreath(true, 0)], [breathNow(false), breathNow(true)]);
@@ -466,7 +468,7 @@ for (const s of ['normal', 'easy'] as const) test(`${s}: the laugh is whole only
   const wrong = () => { lean('little', 1, () => r.phase === 'tip'); const t = sim.t, n = piece.log.length, lay = r.last.x; run(sim, {}, () => r.phase === 'sleep', 3); const lies = run(sim, {}, () => r.phase === 'wake', 5); run(sim, {}, () => r.phase === 'laugh', 2); const laughs = run(sim, {}, () => r.phase === 'home', 3); run(sim, {}, () => r.phase === 'sleep', 3); assert.ok(Math.abs(r.x - lay) < 1); assert.equal(piece.log.slice(n).filter((q) => q.what === 'laugh').length, 1); return { all: sim.t - t, lies, laughs }; };
   const a = wrong(), b = wrong(), c = wrong();
   assert.ok(Math.abs(a.lies - breath) < 0.1 && Math.abs(a.laughs - LEAN.laugh) < 0.1, JSON.stringify(a)); for (const q of [b, c]) { assert.ok(Math.abs(q.lies - breath / 2) < 0.1 && Math.abs(q.laughs - SHORT.laugh) < 0.1, JSON.stringify(q)); assert.ok(q.all < 4 && q.all < a.all - 1.5, JSON.stringify([a, q])); }
-  put(sim, X - 150, F); for (let k = 0; k < 30 * 9; k++) sim.frame({}); const d = wrong(); assert.ok(Math.abs(d.laughs - LEAN.laugh) < 0.1 && Math.abs(d.lies - breath) < 0.1, `in again: ${JSON.stringify(d)}`);
+  put(sim, X - 150, F); unseen(sim, X); for (let k = 0; k < 30 * 9; k++) sim.frame({}); const d = wrong(); assert.ok(Math.abs(d.laughs - LEAN.laugh) < 0.1 && Math.abs(d.lies - breath) < 0.1, `in again: ${JSON.stringify(d)}`);
 });
 
 test('he can\'t wait for the laugh and leans on another one: it laughs now', () => {
@@ -482,7 +484,9 @@ test('nor on the same one again: it laughs, it is not pushed a second time, and 
 });
 
 for (const s of ['normal', 'easy'] as const) test(`${s}: he asks for it again himself: out by the door he came in, and he stays out for one breath: the whole room is as it was. Not before that, however often he is carried out; not in the doorway, not while nothing is out of its place, never once it is done`, () => {
-  const breath = s === 'easy' ? 2.5 : 2, { sim, piece, X, at, lean, off, of } = brink(STACK, s), out = () => put(sim, X - 130, F - 160), hold = (x: number, sec: number) => { for (let k = 0; k < Math.round(sec * 30); k++) { sim.p.x = x; sim.frame({}); } }, asleep = () => piece.stones.every((q) => q.r.phase === 'sleep');
+  const breath = s === 'easy' ? 2.5 : 2, { sim, piece, X, at, lean, off, of } = brink(STACK, s), out = () => put(sim, X - 130, F - 160), cam = (sim.e as unknown as { camera: { x: number; viewportWidth: number } }).camera,
+    // (out there none of the room is on the screen: the next test has the picture)
+    hold = (x: number, sec: number) => { for (let k = 0; k < Math.round(sec * 30); k++) { sim.p.x = x; cam.x = X - cam.viewportWidth - (x < X - 100 ? 2 : -200); sim.frame({}); } }, asleep = () => piece.stones.every((q) => q.r.phase === 'sleep');
   out(); hold(X - 130, 4); assert.ok(asleep());
   off('one', 1); off('two', 1); const lay = [at('one'), at('two')];
   put(sim, X - 70, F - 160); hold(X - 70, 4); assert.ok(asleep(), 'in the doorway, where a vine may hang');
@@ -493,6 +497,16 @@ for (const s of ['normal', 'easy'] as const) test(`${s}: he asks for it again hi
   // (further than the next room off, it is the same)
   off('one', 1); put(sim, X + 40, F - 160); hold(X - 150, breath + 0.1); assert.equal(of('one').r.phase, 'wake'); run(sim, {}, asleep, 7);
   off('one', 1); off('two', 1); lean('little', 1, () => of('little').r.phase === 'in'); out(); hold(X - 130, breath + 1); assert.equal(of('one').r.phase, 'sleep');
+});
+
+for (const s of ['normal', 'easy'] as const) test(`${s}: a room never takes itself back while any of it is in the picture: Pokey a long way out by its door, ten seconds, and nothing moves; all of it off the screen for a breath, and it is as it was (READ-1 thought she had remembered wrongly)`, () => {
+  for (const room of ROOMS_77) {
+    const { sim, X, off, all, piece } = brink(room, s), w = room.way[0], id = room.stones.find((q) => q.mid === w.mid && q.up === w.up)!.id, cam = (sim.e as unknown as { camera: { x: number; viewportWidth: number } }).camera; off(id, w.to); run(sim, {}, () => piece.stones.every((q) => q.r.phase === 'sleep' || q.r.phase === 'in'), 9); const lay = all(), breath = s === 'easy' ? 2.5 : 2;
+    if (piece.ways[0].k || piece.ways[0].t) continue;
+    const hold = (out: number, right: number, sec: number) => { for (let k = 0; k < Math.round(sec * 30); k++) { Object.assign(sim.p, { x: X - out, y: F - 160, vx: 0, vy: 0 }); cam.x = X + right - cam.viewportWidth; sim.frame({}); } };
+    hold(101, 200, 10); assert.deepEqual(all(), lay, `room ${room.n}: 100 px out`); hold(400, 2, 10); assert.deepEqual(all(), lay, `room ${room.n}: its last strip in the picture`);
+    hold(400, -2, breath - 0.2); assert.ok(!piece.stones.some((q) => q.r.phase === 'wake'), `room ${room.n}: not yet a breath`); hold(400, 2, 0.1); hold(400, -2, breath - 0.2); assert.ok(!piece.stones.some((q) => q.r.phase === 'wake'), `room ${room.n}: seen again, the breath begins again`); hold(400, -2, 0.4); assert.ok(piece.stones.some((q) => q.r.phase === 'wake'), `room ${room.n}: off the screen for a breath`);
+  }
 });
 
 for (const s of ['normal', 'easy'] as const) test(`${s}: a thumb still down off a ledge and out of the door, and he turns round: in no room is his work gone`, () => {
@@ -659,7 +673,7 @@ for (const s of ['normal', 'easy'] as const) test(`${s}: big ones only (7-7's re
   // (the whole width of the room, both ways: to its right end, and back to the shelf)
   put(sim, X + 290, F); run(sim, R, () => mid() > 590, 14); rest(); assert.equal(mid(), 600);
   put(sim, X + 290, F); rest(5); assert.ok(piece.log.every((q) => q.what !== 'laugh'));
-  put(sim, X - 160, F); run(sim, {}, () => mid() === 360 && big.r.phase === 'sleep', 8); // (he left, and it lies as it did)
+  put(sim, X - 160, F); unseen(sim, X); run(sim, {}, () => mid() === 360 && big.r.phase === 'sleep', 8); // (he left, and it lies as it did)
   put(sim, X + 430, F); run(sim, { left: true }, () => mid() < 124, 14); rest(90); assert.equal(mid(), 120); assert.equal(big.r.phase, 'sleep'); rest(120); assert.equal(piece.log.filter((q) => q.what === 'laugh').length, 1, 'only as it went back, when he had left');
   put(sim, X + 130, F - 80); rest(6); leap(11); assert.equal(up(), 230, 'by its back');
 });

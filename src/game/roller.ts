@@ -151,7 +151,7 @@ export interface RollerRun {
   /** he has leaned it out of its hollow again: it is on its way to the arms */
   gone: boolean;
 }
-export type RollerEvent = 'lean' | 'go' | 'let' | 'settle' | 'no' | 'drop' | 'land' | 'in' | 'wake' | 'laugh' | 'home' | 'caught' | 'turn' | 'over' | null;
+export type RollerEvent = 'lean' | 'go' | 'let' | 'settle' | 'no' | 'drop' | 'land' | 'in' | 'wake' | 'laugh' | 'home' | 'caught' | 'turn' | 'over' | 'sits' | null;
 
 export const newRollerRun = (s: RollerStone): RollerRun => ({ phase: 'sleep', t: 0, x: s.x, y: s.floor - s.size, v: 0, vy: 0, dir: 1, slack: 0, breath: 0, met: 0, face: 'him', rolled: 0, home: { x: s.x, floor: s.floor }, from: { x: s.x, y: 0 }, over: false, hold: 0, lost: NaN, loose: false, to: 0, last: { x: s.x, floor: s.floor }, gone: false });
 /** is it there to lean on, stand on and bump into */
@@ -406,6 +406,11 @@ export function rollerLook(r: RollerRun): RollerLook {
 export const NOSE = { down: 0.2, lies: 0.5, up: 0.68, tilt: 1.5, belly: 17, back: 30 } as const;
 /** how far down he is, `t` s after it went (0 up .. 1 flat) */
 export const noseNow = (t: number): number => (!(t >= 0) || t >= NOSE.up ? 0 : t < NOSE.down ? (t / NOSE.down) ** 2 : t < NOSE.lies ? 1 : 1 - ease((t - NOSE.lies) / (NOSE.up - NOSE.lies)));
+/** LEFT BEHIND in a hollow that is not his last (the slope's, where the arms are still to come): once he is `past` px beyond him he sits up, in `up` s, and looks after him as long as he lies there; a
+ *  blink now and then, and while he is away a little hop on the spot, so he is seen */
+export const SITS = { past: 60, up: 0.35, blink: 3.1, shut: 0.13, hops: 2.4, hop: 0.3, high: 9 } as const;
+/** how far off his seat he is, `t` s after he sat up (px) */
+export const sitHop = (t: number): number => { const u = (t % SITS.hops) / SITS.hop; return u < 1 ? SITS.high * Math.sin(u * Math.PI) : 0; };
 export const NAP = { turn: 0.8, in: 0.4, out: 1.9, sinks: 14, snore: 3.4, /** where it ran by itself: turned over, it looks up at him this long, before it breathes in (s) */ looks: 0.8 } as const;
 /** the nap's own time, `t` s after it rolled in; where it looks up at him first, that stands still meanwhile */
 export const napTime = (t: number, looks: boolean): number => (!looks || t < NAP.turn ? t : Math.max(NAP.turn, t - NAP.looks));
