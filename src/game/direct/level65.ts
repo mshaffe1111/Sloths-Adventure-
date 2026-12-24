@@ -110,8 +110,9 @@ function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
   x += 980;
   // HIDE 3, OUT, OVER, IN: two gaps, an otter on a post in each, and he goes over his head. THE BRAVE WAY: from the first lip over the middle basket and out of the watch in one free time
   beat('4 out and over', x, x + 1340, {
-    floors: [ground(x, x + 170, 110, true), ground(x + 170, x + 580, 90, false, true), isle(x + 700, x + 1000, 50), ground(x + 1126, x + 1486, 84, true, true)], flags: [at(x + 60, 110)],
-    water: [gray(x + 580, x + 700), gray(x + 1000, x + 1126)],
+    floors: [ground(x, x + 170, 110, true), ground(x + 170, x + 580, 90, false, true), isle(x + 664, x + 1000, 50), ground(x + 1126, x + 1486, 84, true, true)], flags: [at(x + 60, 110)],
+    // (the first gap is 84 px: out of the basket he sets off from a stand, and with a light tap on the Jump button he comes down 98 px on. It was 120, and everybody who tapped fell there: READ-1, 12-23)
+    water: [gray(x + 580, x + 664), gray(x + 1000, x + 1126)],
     lunch: [{ x0: x + (easy ? 420 : 440), x1: x + 1130, floor: up(80), ...(easy ? {} : { free: FREE }), at: [[x + 370, up(90)], [x + (easy ? 750 : 805), up(50)]], otters: [{ x: x + 722, floor: up(50) }, { x: x + (easy ? 615 : 640), floor: up(28), post: 62 }, { x: x + 1063, floor: up(28), post: 62 }] }],
     says: [{ x: x + 375, text: LINES_65.hop, teach: true, warn: true, does: 'over', passX: x + 1330 }],
     petals: [petal(x + 250, 90), petal(x + 480, 90), ...arc(x + 580, x + 700, 90, 50), ...arc(x + 1000, x + 1126, 50, 84), petal(x + 1250, 84)],

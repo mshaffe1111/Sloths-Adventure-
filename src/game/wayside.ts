@@ -250,7 +250,7 @@ export const WAYSIDE: Record<number, WorldWay> = {
     },
     hurt: [
       hDot('The water\'s watching. Don\'t give it anything to talk about.', 1, 5),
-      hDot('Up, up, before the mangrove gets ideas.', 1, 5),
+      hDot('Up, up, before the mangrove gets ideas.', 1, 4),
       hPetal('The petal warms against his wrist until he is on his feet again.', 6, 9),
     ],
   },
