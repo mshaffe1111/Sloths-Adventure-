@@ -3,7 +3,7 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { BACK_71, build71, KEEP_71, LONG_71, STARTS_71, WALL_71, Y71 } from './direct/level71.ts';
+import { BACK_71, build71, KEEP_71, LONG_71, LOOSE_71, STARTS_71, WALL_71, WIDE_71, Y71 } from './direct/level71.ts';
 import { SEVEN } from './direct/openDoorHarness.ts';
 import { NINE } from './direct/crackHarness.ts';
 import { playRoad, road71, FACES } from '../../tools/difficulty/road71Hand.ts';
@@ -74,5 +74,37 @@ test('K: who waits on the tile goes down with it, holds the face down, and comes
     const h = new Hand(v, 0.35, 1);
     assert.ok(h.climb([floorAt(sim, X + 50, top + BACK_71.deep), floorAt(sim, X + 40, top + BACK_71.deep - BACK_71.ledge), floorAt(sim, X + 60, top)], 12), `${s}: no way up out of the pit (y ${sim.p.y.toFixed(0)})`);
     assert.ok(until({ right: true }, () => sim.p.x > X + BACK_71.home - 10, 4) && until({}, () => v.crack.runs.every((q) => q.phase !== 'down'), 3), `${s}: home, and the tile is not whole`);
+  }
+});
+
+test('from every fall he gets back: he stands still on each tile of 4b, of the wall and of the loose road, goes down with it, and the way back is there and every tile whole', () => {
+  type Row = { name: string; tiles: Array<[number, number]>; low: Array<[number, number]>; /** the floors back up, from the one he falls on */ home: [number, number] };
+  const G = Y71.ground, T = Y71.top, V = WIDE_71, C = WALL_71, Z = LOOSE_71, F = Y71.loose, mid = (q: readonly number[]) => (q[0] + q[1]) / 2;
+  const rows: Row[] = [
+    { name: '4b', tiles: V.tiles.map((q) => [Y71.cut + mid(q), G - q[2]]), low: [[Y71.cut + 45, G + V.deep], [Y71.cut + 45, G + V.deep - V.ledge], [Y71.cut + 60, G]], home: [Y71.cut + V.home, G] },
+    { name: 'the wall', tiles: C.up.flatMap((q, k) => (k === C.plain ? [] : [[Y71.wall + mid(q), G - C.step * (k + 1)] as [number, number]])), low: [[Y71.wall + 60, G]], home: [Y71.wall + C.home, G] },
+    { name: 'the loose road', tiles: Z.tiles.map((q) => [F + mid(q), T]), low: [[F + 700, T + Z.deep], [F + mid(Z.ledge), T + Z.up], [F + 100, T]], home: [F + Z.flag, T] },
+  ];
+  for (const s of BOTH) for (const r of rows) for (const [x, y] of r.tiles) {
+    const v = road71(s), { sim } = v, h = new Hand(v, 0.35, 1), at = `${s}, ${r.name}, the tile at ${x}`;
+    Object.assign(sim.p, { x, y, vx: 0, vy: 0, grounded: true });
+    assert.ok(h.wait(5, () => sim.p.grounded && sim.p.y > y + 40), `${at}: it did not let him down`);
+    // (along the floor he fell on, over what lies there, to under the ledge)
+    if (r.low.length > 1) h.walk(r.low[1][0] + (r.name === '4b' ? 0 : 60), 12, 10);
+    assert.ok(h.climb(r.low.map(([a, b]) => floorAt(sim, a, b)), 14), `${at}: no way back up (x ${sim.p.x.toFixed(0)}, y ${sim.p.y.toFixed(0)})`);
+    assert.ok(h.walk(r.home[0], 20, 8), `${at}: not home`);
+    assert.ok(h.wait(3, () => v.crack.runs.every((q) => q.phase !== 'down' && q.phase !== 'fall')), `${at}: a tile is not whole again`);
+    assert.equal(sim.p.hp, 5);
+  }
+});
+
+test('Q: who rides the tile down stands on the face, and its gate is open for good; so is it for who waits on the last tile', () => {
+  const Q = KEEP_71, X = Y71.keep;
+  for (const s of BOTH) for (const [x, y] of [[X + (Q.tile[0] + Q.tile[1]) / 2, Y71.top - Q.shelf[2]], [X + (Q.last[0] + Q.last[1]) / 2, Y71.last]]) {
+    const v = road71(s), h = new Hand(v, 0.35, 1);
+    Object.assign(v.sim.p, { x, y, vx: 0, vy: 0, grounded: true });
+    assert.ok(h.wait(8, () => v.face.runs[FACES.keep].phase === 'rest' && v.sim.p.grounded));
+    h.wait(9);
+    assert.equal(v.face.runs[FACES.keep].phase, 'rest', `${s}: it shut again`);
   }
 });

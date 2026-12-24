@@ -29,7 +29,7 @@ export const Y71 = { ground: G, top: TOP, height: G + 420, cut: CUT, in: IN, wal
 /** 4b: px from its start; each tile and the plain one: [from, to, up] */
 export const WIDE_71 = { home: 60, thin: 130, tiles: [[130, 240, 0], [330, 440, 40], [630, 740, 80], [740, 850, 80]], plain: [440, 530, 40], deep: 180, ledge: 95, end: 850 } as const;
 /** W: px from its start; the way up: right, left, left, right, right, and on to the wall. The third is plain */
-export const WALL_71 = { home: 400, step: 112, up: [[480, 600], [300, 420], [120, 240], [300, 420], [480, 600]], plain: 2, wall: [660, 860] } as const;
+export const WALL_71 = { /** at its flag: nothing comes down there */ home: 60, step: 112, up: [[480, 600], [300, 420], [120, 240], [300, 420], [480, 600]], plain: 2, wall: [660, 860] } as const;
 /** J: px from its start */
 export const LONG_71 = { flag: 60, face: 260, hops: [660, 1240], tiles: [860, 980, 1100], step: 40, gate: 1540, tall: 200, /** (s) its gate stands open for less than the others */ rest: { normal: 1.5, easy: 3 } } as const;
 /** R: px from its start; each tile and each plain one: [from, to] */
