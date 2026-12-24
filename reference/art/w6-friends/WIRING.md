@@ -29,3 +29,6 @@ Look: `in-6-2-shallows.jpg` (top: now; bottom left: the drawn ring and barnacles
    a new frame `heron-root` at (1736, 84), which `neighboursArt.patch` draws behind him and puts into neighboursAtlasData.ts. In gray water it is cut off at the surface as he is. Made by `heronroot.py`. `neighboursArt.patch`: every other arch is mirrored, so two side by side are no twins.
 **The ring's white is a fifth down** (the lead, 8:26 PM): water that catches light. **The warning is as easy to see as before:** its bright line is as thick as the drawn one's or thicker (3.7 to 6.2 px, was 3.4 to 5), with one whole dark line under it all round.
 **Checked:** the real 6-2, 6-3 and the rings toy, upright and sideways, 0 page errors; `ringsUp.test.ts` and `theV.test.ts` 38 of 38. **Not checked:** frame time, drawcheck, the inventory's rows.
+
+**For World 6's base (`t-w6-scout` 2ffdc8d24, which has the first batch and 6-9's animals already):** `friends69.webp/json` and `neighbours.webp` anew, `shallows.patch`, and in place of `neighboursArt.patch`:
+`heron-and-arch.patch`; then `headTop.py`. Tried there: 96 of 96 in the five test files that touch them (neighbours, ringsUp, theV, friendsRow, roofLeaf); 6-3 and 6-9 looked at both ways.
