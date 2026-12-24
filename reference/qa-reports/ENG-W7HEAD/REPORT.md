@@ -134,3 +134,7 @@ Three things of mine in it: the great eyes follow Pokey; the three-cornered head
 CHECKED: 30 tests of the heads, the art tests, artcheck. Lock and draw check: see the lead's message.
 
 **The four sounds to listen to:** `four-sounds.html` (snore near, snore far, the call, 7-3's sigh), one file, works from a phone. TRIED: all four play when tapped, in a browser here. Nobody has heard them. Lock 3264 of 3264 and draw check PASS on 8113bcb0b.
+
+## DIRECT-58's own changes after READ-1, checked for them (89f574a20, 10:33 PM): `check-58/`
+
+2,000 of 2,000 random hands; fetching at or under forgetting (Easy ordinary's mean 0.1 s over, within its own error). **One real fault found and a cure tried:** a head that asks for a word, and that he then leaves for the other on the same floor, asked for ever (floor 4, while he rode down to 13). `cure.patch.txt`, two lines: left, it sleeps like any other, and follows. DIRECT-58 lays it in; both files are theirs till their hash.
