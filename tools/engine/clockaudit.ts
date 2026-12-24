@@ -8,6 +8,7 @@ import { generateStage, setLayoutVariant } from '../../src/game/stageGenerator.t
 import { easyStage } from '../../src/game/easyMode.ts';
 import { withGoals } from '../../src/game/goals.ts';
 import { ROCK } from '../../src/game/rockfall.ts';
+import { ORCHID } from '../../src/game/w5Kit.ts';
 const arg = (k: string) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : undefined; };
 const N = Number(arg('--layouts') ?? 2);
 const only = arg('--stages')?.split(',');
@@ -18,7 +19,9 @@ function beatOf(o: any): Beat | null {
   if (typeof o.kind === 'string' && num(o, 'period', 'warn', 'active', 'offset')) return o.kind === 'web' || o.kind === 'dark' || o.kind === 'crumble' ? null : { kind: 'zone:' + o.kind, period: o.period, warn: o.warn, on: o.active };
   if (num(o, 'every', 'warn', 'offset', 'top', 'land')) return { kind: 'rock', period: o.every, warn: o.warn, on: Math.max(0.01, (o.land - o.top) / ROCK.speed) };
   if (num(o, 'sleep', 'stir', 'look', 'offset')) return o.awake ? null : { kind: 'thorn-vine', period: o.sleep + o.stir + o.look, warn: o.stir, on: o.look };
+  if (num(o, 'idle', 'warn', 'puff', 'offset')) return { kind: 'teapot', period: o.idle + o.warn + o.puff, warn: o.warn, on: o.puff };
   if (num(o, 'pour', 'ease', 'quiet', 'offset')) return { kind: 'surge-fall', period: o.pour + o.ease + o.quiet, warn: o.ease, on: o.pour };
+  if (num(o, 'period', 'open', 'offset', 'w')) return { kind: 'orchid', period: o.period, warn: ORCHID.tell, on: o.period - o.open - ORCHID.tell };
   return null;
 }
 function crawl(o: any, out: Beat[], seen: Set<any>, depth = 0): void {

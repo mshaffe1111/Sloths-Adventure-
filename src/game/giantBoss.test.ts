@@ -1,4 +1,3 @@
-import './headlessDom.ts'; // (first: without a page the level list hands out stages nobody plays)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import type { BossEntity } from './types.ts';

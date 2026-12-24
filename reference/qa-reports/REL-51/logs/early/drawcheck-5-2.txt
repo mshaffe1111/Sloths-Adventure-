@@ -1,0 +1,18 @@
+draw check: 5-2 at q0, upright and sideways, 4 spots each
+[port 18:59:57] 5-2 port 46s 4 spots, 32 counted frames, 136 sites 
+[land 18:59:59] 5-2 land 47s 4 spots, 33 counted frames, 151 sites 
+
+✓ 5-2 port
+  note shrunkOver2_5x 0.38 at spot 1 (x 9836) (reported; fails over 32)
+      src/game/sheetBake.ts:127 (drawSheet) 0.09/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+✓ 5-2 land
+  note shrunkOver2_5x 9.75 at spot 3 (x 45495) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 2.70/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 2.52/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/protoArt.ts:996 (drawBranchArt) 0.48/frame  | for (const c of branchSlices(p, own ? measureFrame(own, 'dry') : measure(name), fr.w, fr.h
+      src/game/stageArt.ts:97 (blitAt) 0.18/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (73 s; raw results in /tmp/drawcheck-WT2OwE)
+EXIT 0

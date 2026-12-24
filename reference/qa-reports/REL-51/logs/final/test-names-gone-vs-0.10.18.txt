@@ -1,0 +1,91 @@
+5-1 and 5-2 in the real engine: every stump only the second jump climbs is cleared by a quick or slow double flick, from against it
+5-1 and 5-2 upright at 320 x 782: no spider bites him from behind unless it crouched facing that way, on screen, first
+5-1 and 5-2: the second jump's tip and the tall stump's go once he is on the ground past their spot, done or not
+5-1 in the real engine: each stump before the lesson climbed with one plain jump (no second jump), running up to it
+5-1 in the real engine: the first tall stump after the lesson is climbed by a standing double flick, however quick the second flick, and not by one jump
+5-1 sideways: a tap or kick at a crouching spider lands while it crouches, as far off as the fist reaches its legs
+5-1 teaches it gently: the wrap costs no heart, and Dot wakes him
+5-1, 5-2 and 5-3 are hand-built, and their lengths differ
+5-1, 5-2 and 5-3: the hearts at the flags float at walking height, and walking under one at 4 of 5 hearts picks it up
+5-1: Dot's tip "A wide gap" keeps off Pokey, the way ahead, the spot he acts on next and the HUD, on every screen
+5-1: a crouching spider's "!" is drawn over the light and the pop-up words, as large on a sideways screen as upright
+5-1: a punch or kick thrown at a rushing spider before it bites wins, never a trade
+5-1: before the second jump is taught, every step is one plain jump high (1-1's numbers), and the lesson is at the first gap that needs it
+5-1: every jump is makeable with room to spare, every drop is a soft pit, and the high roads have a step under them
+5-1: every roll can be finished, has one exit, runs its full length, needs no pickup moved, and keeps nothing past the shrine
+5-1: every spider hit, upright and sideways, comes after a crouch on screen for 0.6 s or more
+5-1: flags all along (one at least every 45 s for a quick player), hearts on the way, and the gold light
+5-1: holding right from the start, every first-time line comes before its thing is within reach (old look and new)
+5-1: holding right, a kick flicked left at a spider rushing from just behind knocks it out
+5-1: standing still, Dot's silk warning is on screen before the wrap, in the old look and the new
+5-1: the first tree's carving, the table set for two with its card and its soft chairs, gently taught, and the jumping spiders
+5-1: the table's soft chairs tug him toward them while he stands beside one
+5-2 upright at 320x782: the first cakes come into view with time to hop them, after their line, and a hop over one lands clear of the next
+5-2: Dot's rules, the threads and their sleeping spiders, the cakes, the Butler, the still-chair line, and Pell's note on a pink bell
+5-2: a punch knocks the Butler's tray away, and then there is no cake to eat
+5-2: a thread's hum wakes the sleeping spiders; each in view crouches for its warning before it comes, one off the screen once it is in view
+5-2: a tray punched away counts as a cake avoided, and on a clear so does every cake left uneaten
+5-2: back at a flag after a lost life, standing untouched costs no heart (as at the stage start)
+5-2: before the second jump is taught, every step is one plain jump high (1-1's numbers), and the lesson is at the first gap that needs it
+5-2: every jump is makeable with room to spare, every drop is a soft pit, and the high roads have a step under them
+5-2: every roll can be finished, has one exit, runs its full length, needs no pickup moved, and keeps nothing past the shrine
+5-2: every spider hit, upright and sideways, comes after a crouch on screen for 0.6 s or more
+5-2: flags all along (one at least every 45 s for a quick player), hearts on the way, and the gold light
+5-2: holding right from the start, every first-time line comes before its thing is within reach (old look and new)
+5-2: silk that had crept a quarter of the way up him and is shaken off counts once
+5-2: standing still, Dot's silk warning is on screen before the wrap, in the old look and the new
+5-2: standing still, the silk creeps up him and wraps him for a heart; wiggling keeps it off
+5-2: the cakes' line is followed by one cake on its own, with room to try it, and the pair comes after
+5-2: the rules tip names only the rule on the tree (the others come with their carvings), in 8 words or fewer
+5-2: the rules, then the sleeping spiders, then the threads: in that order, in both looks
+5-2: walking into a cake makes him sleepy and slow for a few seconds
+5-2: walking into the Butler's held-out tray is eating its cake (sleepy), and jumping over him is not
+5-3 in the real engine: a row of orchids crossed with plain jumps, starting as the first one opens, never into the pit
+5-3 in the real engine: every lip in the stage (its soft pits' steps and banks, its stumps) is climbed by a flick leaning either way
+5-3 in the real engine: walking into every one-step face and flicking with the steer still held lands on it, at any lean
+5-3 upright (320x782, 390x844) and short (640x320): waiting at a row its first orchid is in view, and on each orchid the next
+5-3's first orchid: a plain hop up from the clear grass lands on it, with its cup's petals, whenever it is open
+5-3's first orchid: standing still all along its stretch, no silk creeps up him (the lesson is the orchid)
+5-3's first row: a running hop that sets off at most moments of the first bloom's beat crosses on the blooms and picks every cup
+5-3: Dot's ring for the first closing orchid's tip is on the orchid, not on Pokey, upright and sideways
+5-3: an open orchid holds him and gives up the flowers in its cup; it shivers, then shuts and drops him to the grass; a shut cup gives nothing
+5-3: an open orchid's cup gives up its petals to a hop that lands anywhere in it, even at the bloom's far end
+5-3: every jump is makeable with room to spare, every drop is a soft pit, and the high roads have a step under them
+5-3: every roll can be finished, has one exit, runs its full length, needs no pickup moved, and keeps nothing past the shrine
+5-3: every row of swaying orchids is crossed by waiting for the next to swing near, with Jump help Off, On and On + forward, upright and sideways
+5-3: every spider hit, upright and sideways, comes after a crouch on screen for 0.6 s or more
+5-3: flags all along (one at least every 45 s for a quick player), hearts on the way, and the gold light
+5-3: holding right from the start, every first-time line comes before its thing is within reach (old look and new)
+5-3: the closing orchids: a harvest from their cups, closing sooner as it goes on, fair, over grass or a soft pit, in the gold light
+5-3: the first orchid is alone on clear grass, one plain hop up from the path, before any row over a pit; nothing needs a second jump
+5-4 holds no World 5 find (finds.ts), so there is none to place
+5-4 in the real engine: every chain is crossed with a real thumb, a flick up and forward from the bottom of the swing to its front, upright and sideways
+5-4 in the real engine: every lip in the stage (its soft pits' steps and banks, its stumps) is climbed by a flick leaning either way
+5-4 in the real engine: lingering at the Seamstress's sheet, she looks up (on screen, warned for 0.8 s), then her lace lands; walking on calls it off
+5-4 in the real engine: lingering by a silk sheet brings the creep on faster than standing anywhere else; running past brings none
+5-4 is hand-built, about two and three quarter minutes for a quick player, in the dusk (the first dusk stage)
+5-4 pace: a safe first silk line over solid ground, then one line over a gap, then chains of two and more
+5-4 upright (320 x 782): pumping a long silk line and letting go at any moment, he stays on the screen and gets over each chain
+5-4's lines: in Dot's voice and the line bar (under 10 words; a first sight names the thing, never the answer), naming the silk
+5-4: a miss in a chain lands on a catch ledge or the soft floor, and from the ledge a jump catches the next line
+5-4: every drop is a soft pit with a step out, and a catch ledge under every gap of a chain, a plain hop up from the floor
+5-4: every roll can be finished, has one exit, runs its full length, needs no pickup moved, and keeps nothing past the shrine
+5-4: flags all along (one at least every 45 s for a quick player) and hearts on the way
+5-4: holding right from the start, every first-time line comes before its thing is within reach (old look and new)
+5-4: the silk is taught in silk words, and the let-go follows the grab at once, while he swings
+5-4: the silk sheets hang on open ground, well away from every take-off, and the Seamstress knits one, at its far end
+5-4: with the Seamstress's lace on him at her sheet, one slide back and forth frees him as surely as separate short slides
+5-5 in the real engine: off the rest branch, while the scene plays, standing still still brings the silk
+5-5 in the real engine: the pouch scene plays at the rest branch in order, and standing there through it the silk never creeps
+C-03 (5-1, the step watch): stuck help Dot never showed is not counted as given; once she shows it, it is, once
+C-03 (5-1, the wall watch): stuck help Dot never showed is not counted as given; once she shows it, it is, once
+World 5's dips: with the thumb lifted, one plain flick climbs each step out, with silk on him or not (5-1, 5-2, 5-3, 5-5)
+World 5: jumping again and again at a step, the stuck-helper speaks, and the silk waits while it does (5-1 and 5-2)
+a soft chair tugs him toward it on the ground beside it, harder close up, and sitting in it brings the silk on faster
+don't admire the silk: dawdling on the ground in front of a sheet is admiring it, and it counts faster than standing
+don't sit: moving shakes the silk off, a wiggle sheds a chunk at once, and the wrap clears it with a moment's grace
+don't sit: standing still, the silk starts after a while and wraps him after a while more; gently slower in 5-1
+the Seamstress's rule: she looks up only at a player lingering by her sheet in full view, tells for at least 0.6 s, and is called off by moving on
+the goal's "Still {n}" line says the count as it is when it is read, not as it was when it was sent (5-3, and every goal)
+the silk is taught before it catches him: the first time he stands still, Dot says so, before any silk is on him (8 words or fewer)
+with silk on him a jump sheds a chunk of it at once, and pulling against it (steering, jumping) makes him wobble

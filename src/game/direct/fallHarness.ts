@@ -17,8 +17,7 @@ export const FALL_TOY = '5-97';
 export const FALL_ROW = {
   width: 5600, height: 1400, spawn: 160, exit: 5300, y: 900,
   gaps: { one: [900, 1060], crumble: [1700, 2300], rail: [3040, 3400], rest: [4500, 4660] },
-  // (the last one longer: a running jump off the second comes down 220 px on, past a 120 px shelf and short of the far ground every time)
-  shelves: [[1760, 1880], [1940, 2060], [2120, 2280]] as const,
+  shelves: [[1760, 1880], [1940, 2060], [2120, 2240]] as const,
   pot: 1500, flag: 2420, trolley: [2700, 3700], post: 4150,
 } as const;
 

@@ -1,0 +1,16 @@
+0 5s src/game/directLevel49.test.ts # tests 10 # pass 10 # fail 0 # todo 0 
+0 8s src/game/directLevel51.test.ts # tests 14 # pass 14 # fail 0 # todo 0 
+0 10s src/game/directLevel53.test.ts # tests 12 # pass 12 # fail 0 # todo 0 
+0 8s src/game/directLevel54.test.ts # tests 11 # pass 11 # fail 0 # todo 0 
+0 14s src/game/directLevel52.test.ts # tests 25 # pass 25 # fail 0 # todo 0 
+0 5s src/game/farSky.test.ts # tests 2 # pass 2 # fail 0 # todo 0 
+0 6s src/game/feastReach.test.ts # tests 9 # pass 9 # fail 0 # todo 0 
+0 13s src/game/feastPlay.test.ts # tests 19 # pass 19 # fail 0 # todo 0 
+0 9s src/game/gen2/replayAir.test.ts # tests 5 # pass 5 # fail 0 # todo 0 
+0 15s src/game/feastRow.test.ts # tests 7 # pass 7 # fail 0 # todo 0 
+0 2s src/game/w5Feast.test.ts # tests 13 # pass 13 # fail 0 # todo 0 
+0 4s src/game/spireTop.test.ts # tests 17 # pass 17 # fail 0 # todo 0 
+0 4s src/game/w5OwnRows.test.ts # tests 3 # pass 3 # fail 0 # todo 0 
+1 37s src/game/fallEnds.test.ts # tests 2 # pass 1 # fail 1 # todo 0 
+0 19s src/game/softPop.test.ts # tests 6 # pass 6 # fail 0 # todo 0 
+0 67s src/game/zones.test.ts # tests 21 # pass 21 # fail 0 # todo 0 

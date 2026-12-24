@@ -1,0 +1,31 @@
+gates / drawcheck success 29.7 min
+gates / gates success 17.1 min
+gates / paintcheck (0) success 5.6 min
+gates / paintcheck (1) success 6.6 min
+gates / paintcheck (2) success 10.7 min
+gates / rolled (1) success 12.3 min
+gates / rolled (10) success 3.6 min
+gates / rolled (2) success 8.8 min
+gates / rolled (3) success 8 min
+gates / rolled (4) success 8.5 min
+gates / rolled (5) success 5.9 min
+gates / rolled (6) success 6.8 min
+gates / rolled (7) success 5.1 min
+gates / rolled (8) success 5.2 min
+gates / rolled (9) success 12.8 min
+gates / rolledplan success 1.2 min
+gates / seedlists (1) success 23.1 min
+gates / seedlists (2) success 23 min
+gates / seedlists (3) success 25.4 min
+gates / seedlists (4) success 30.2 min
+gates / seedlists (5) success 23.2 min
+gates / seedlists (6) success 16.5 min
+gates / seedlists (7) success 14.2 min
+gates / seedplan success 1.1 min
+gates / slotcheck success 10.5 min
+test (1) success 60.4 min
+test (2) success 29.2 min
+test (3) success 21.4 min
+test (4) success 35.3 min
+test (5) success 24.1 min
+test (6) success 43.3 min

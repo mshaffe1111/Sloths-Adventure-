@@ -101,8 +101,6 @@ export interface StoryScene {
   lineup?: boolean;
   /** camera zoom (1 = full frame) and focus point (0..1) for close-ups */
   zoom?: number;
-  /** who speaks over this picture (set as it is shown: storyDirect.ts directedScene): their face is held first (storyFaces.ts) */
-  speaks?: string;
   focusX?: number;
   focusY?: number;
   /** which painted castle stands behind a world-10 picture (5-7); the Highland Fortress when unset */

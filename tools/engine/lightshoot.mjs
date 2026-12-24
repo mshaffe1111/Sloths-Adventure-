@@ -111,8 +111,7 @@ async function run(orient) {
   for (let i = 0; i < 6; i++) { await page.clock.runFor(500); await sleep(100); }
   const step = async (ms) => { for (let t = 0; t < ms; t += 100) { await page.clock.runFor(Math.min(100, ms - t)); await sleep(5); } };
   // (the game runs, undrawn: only the last stretch before a still is drawn, long enough for a backdrop's own passage to finish)
-  // (a set that comes in in play is fitted in slices as frames are drawn, about 1.5 s of them, and its passage takes 50 more)
-  const DRAWN = 4500;
+  const DRAWN = 1900;
   const quiet = async (ms) => {
     if (ms > DRAWN) {
       await page.evaluate(() => { window.__engine().render = () => {}; });

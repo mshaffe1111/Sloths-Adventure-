@@ -11,7 +11,7 @@
  * shadowBlur, so the lair costs next to nothing on a phone.
  */
 import type { LairArena, LairView } from './lairArt.ts';
-import { rand, stamp, vignette } from './lairKit.ts';
+import { rand, stamp } from './lairKit.ts';
 import { LairPlate } from './lairPlate.ts';
 
 // ───────────────────────────── the brood level ─────────────────────────────
@@ -118,7 +118,11 @@ export function drawQueenFront(ctx: CanvasRenderingContext2D, v: LairView, time:
   const k = brood;
   ctx.save();
   // heavy vignette: a hollow is dark at the edges
-  vignette(ctx, v.vw, v.vh, 0.55, 0.35, Math.max(v.vw / v.vh, 1) * 0.78, k > 0.5 ? '40,0,10' : '0,6,4', k > 0.5 ? 0.62 : 0.6);
+  const vg = ctx.createRadialGradient(v.vw / 2, v.vh * 0.55, v.vh * 0.35, v.vw / 2, v.vh * 0.55, Math.max(v.vw, v.vh) * 0.78);
+  vg.addColorStop(0, 'rgba(0,0,0,0)');
+  vg.addColorStop(1, k > 0.5 ? 'rgba(40, 0, 10, 0.62)' : 'rgba(0, 6, 4, 0.6)');
+  ctx.fillStyle = vg;
+  ctx.fillRect(0, 0, v.vw, v.vh);
 
   // loose strands of silk drifting across the view
   ctx.strokeStyle = 'rgba(220, 228, 244, 0.2)';

@@ -23,9 +23,6 @@ w5RudeLay.ts). Never change a piece's numbers for one level. World px; `floor` i
   `{ kind: 'cloth', cloth: 'a', id: 'whip' }`. Stand still within 150 px 0.8 s. Easy: Dot goes by herself after 4 s near it; Normal: after 5 s she waits at the ribbon.
   `refuse: true` (`say` if not "Not here. They'd wake."): she shakes her head. A ledge that NEEDS the drawer: 195 to 225 over the road, 80 to 90 px past the
   drawer's end. The chest is scenery, not a floor.
-  **Unasked** (the lead's ruling, 12-22, 1:07 PM ET: a piece never holds a player for good): near it (320 px along, on its floor), standing or hopping, Normal: she
-  shows the ribbon at 5 s and it is out between 10 and 11 s; Easy: she sets off at 4 s as before; a refused ribbon stays refused. Before, Normal needed him to
-  stand still, and DIRECT-56's expert hopped at 5-6's first drawer for 140 s. Two old tests changed with it: "unasked" states the new rule (the lead's yes); "not from further off" now watches 8.5 s, not 12, so her own clock does not run into it.
 - **The trolley's silk rail**: `trolleys: [{ x0: 1190, x1: 2130, floor: 900, rail: 'only' }]` over ONE gap. It WAITS at the bank he is on, leaves 0.35 s after he steps on
   its TRAY, drives him over at 90 px/s, stands till he is off, and after a miss comes back beside him. `rail: 'only'` = the ride is the way: the gap must be 720 or
   wider (a perfect flight clears 620 on Normal, 680 on Easy). `rail: true` = he may also jump it. Clean at 340, 600, 720 and 800 px; wider not tried. Needs 92 of

@@ -1,9 +1,0 @@
-2-10 E mash  Easy   won 8/8 median 18 s hearts lost 3
-2-10 E mash  Normal won 8/8 median 23 s hearts lost 4
-2-10 E knows Easy   won 8/8 median 29 s hearts lost 3
-2-10 E knows Normal won 8/8 median 44 s hearts lost 7
-2-10 F mash  Easy   won 8/8 median 26 s hearts lost 4
-2-10 F mash  Normal won 8/8 median 29 s hearts lost 7
-2-10 F knows Easy   won 8/8 median 29 s hearts lost 3
-2-10 F knows Normal won 8/8 median 44 s hearts lost 7
-EXIT 0

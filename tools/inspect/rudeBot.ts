@@ -35,7 +35,7 @@ interface Bot {
 /** thrown by a flower: the ledge he steers for, till he is down */
 const thrown = new WeakMap<object, { x: number; y: number; second: boolean }>();
 /** a hop under way to a floor he chose: his thumb steers for its near part, holds the jump, and jumps again at the top if he needs it */
-interface Hop { x0: number; x1: number; y: number; second: boolean; air: boolean; n: number; /** a vine he leaps to (its x): Up held as he comes to it */ vine?: number; /** back onto an open flower: he has begun to come down on it (true), so the next way up is its throw */ toss?: boolean }
+interface Hop { x0: number; x1: number; y: number; second: boolean; air: boolean; n: number; /** a vine he leaps to (its x): Up held as he comes to it */ vine?: number }
 const hops = new WeakMap<object, Hop>();
 
 /** start a hop from the ground to the floor q */
@@ -62,8 +62,6 @@ function hopping(b: Bot): Pad | null {
   }
   // (the press did not take on his landing frame: again, standing, never walked off the edge without it)
   if (!h.air) return ++h.n % 4 === 0 ? { jump: true, press: true } : { jump: true };
-  // (the flower has thrown him: the hop is over, on for the ledge)
-  if (h.toss !== undefined) { if (p.vy > 0) h.toss = true; else if (h.toss && p.vy < -60) { hops.delete(b); return null; } }
   const tx = Math.max(h.x0, Math.min(h.x1, p.x));
   // (short of its height at the top of the first jump: the second)
   const press = !h.second && h.air && p.vy > -90 && p.y > h.y - 24;
@@ -203,14 +201,6 @@ function ride(b: Bot): Pad | null {
 }
 /** s since his pour last ended (minus: till this one ends); far off in the rest of his count */
 const sinceRest = (s: PourerState, easy: boolean): number => (s.phase === 'rest' ? s.t : s.phase === 'pour' ? s.t - pourSecs('pour', easy) : -99);
-/** s till he pours next (0 while he pours), by a count `err` s off the true one: the whole round is off, so a clear moment never goes missing */
-function tillPour(s: PourerState, easy: boolean, err: number): number {
-  const K = ['rest', 'lift', 'tip', 'pour'] as const, len = K.map((k) => pourSecs(k, easy)), round = len.reduce((a, b) => a + b, 0), tip = round - len[3];
-  const at = (((len.slice(0, K.indexOf(s.phase)).reduce((a, b) => a + b, 0) + s.t + err) % round) + round) % round;
-  return Math.max(0, tip - at);
-}
-/** (ENG-BOTS2, for DIRECT-59's room 5) two of them turn about over one stretch: he goes when neither pours nor will for this long (s) */
-const PAIR = { clear: 1.15 } as const;
 export function rudeBotStep(bot: unknown): Pad | null {
   const b = bot as Bot;
   const r = (b.e.w5 as { rude?: RudePlay | null } | null | undefined)?.rude;
@@ -263,9 +253,6 @@ export function rudeBotStep(bot: unknown): Pad | null {
       const led = plats.filter((q) => q.type === 'solid' && !q.broken && q.y < f.y - 150 && dist(way > 0 ? q.x : q.x + q.width) > 0).sort((a, c) => Math.abs(a.x - f.x) - Math.abs(c.x - f.x))[0];
       if (led) {
         if (Math.abs(p.x - f.x) < THIRST.w / 2 + 40) thrown.set(b, { x: led.x, y: led.y, second: false });
-        // (already past it, in the pocket under the ledge, where walking on only leans on the wood: a hop back onto it. DIRECT-56's find, 5-6)
-        const bloom = plats.find((q) => q.id === f.bloom);
-        if (bloom && !bloom.broken && dist(f.x) < -THIRST.w / 2) { const pad = hopTo(b, bloom), h = hops.get(b)!; h.second = true; h.toss = false; return pad; }
         return go(way);
       }
       continue;
@@ -313,19 +300,9 @@ export function rudeBotStep(bot: unknown): Pad | null {
       // (he has watched the count round; then he goes as the pour ends on his own count of it)
       const spout = `pour ${q.x0}`, easy = !!(b.e as { easy?: boolean }).easy, round = (['rest', 'lift', 'tip', 'pour'] as const).reduce((n, k) => n + pourSecs(k, easy), 0);
       if (d > 0 && d < 40 && !eye.going(spout, 1)) {
-        const pair = (w.pourers ?? []).map((o, k) => ({ o, s: v.pourers[k] })).filter(({ o }) => o.x0 === q.x0 && o.x1 === q.x1 && on(o.y));
         const ended = sinceRest(s, easy) + eye.err(spout);
-        const now = pair.length > 1 ? pair.every((o) => tillPour(o.s, easy, eye.err(spout)) >= PAIR.clear) : ended >= 0 && ended < 0.5;
-        // (by a pair he waits right at the end of their reach: every step of the clear time counts)
-        if (pair.length > 1 && d > 10) return go(way);
-        if (!eye.watched('pour', spout, round) || !now) return {};
+        if (!eye.watched('pour', spout, round) || !(ended >= 0 && ended < 0.5)) return {};
         eye.went(spout);
-      }
-      // (past a pair he has no time to stop at the table and look: up onto it out of his run)
-      const c = (w.cloths ?? []).findIndex((o) => on(o.y) && dist(way > 0 ? o.x0 : o.x1) - HALF >= -2 && dist(way > 0 ? o.x0 : o.x1) - HALF < 60);
-      if (d > -80 && c >= 0 && !v.cloths[c].off && eye.going(spout, 1) && (w.pourers ?? []).filter((o) => o.x0 === q.x0 && o.x1 === q.x1 && on(o.y)).length > 1) {
-        const o = w.cloths![c], edge = dist(way > 0 ? o.x0 : o.x1) - HALF;
-        return edge > 45 ? go(way) : hopTo(b, { x: o.x0, y: o.y - CLOTH.up, width: o.x1 - o.x0 });
       }
     } else if (d > 0 && d < 40 && !(s.phase === 'rest' && s.t < 0.5)) return {};
     if (d <= 0 && dist(far) > 0) {

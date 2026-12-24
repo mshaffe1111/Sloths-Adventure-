@@ -1,0 +1,155 @@
+42186957efb178af582ff53ee19060d5d9e5502e
+  clean fills w1: 2 copies, 8 MB, baked in 3 ms
+  clean fills w4: 2 copies, 8 MB, baked in 4.4 ms
+  clean fills w5: 2 copies, 8 MB, baked in 5 ms
+  clean fills w6: 3 copies, 12 MB, baked in 4.8 ms
+  clean fills w7: 2 copies, 8 MB, baked in 3.4 ms
+  clean fills w8: 2 copies, 8 MB, baked in 3.3 ms
+  clean fills w9: 3 copies, 12 MB, baked in 6.5 ms
+  clean fills w10: 2 copies, 8 MB, baked in 3.1 ms
+  copy vs two-piece w1 fill 2 zoom 1: largest 20/255, mean 0.627, pixels over 8: 567
+  copy vs two-piece w1 fill 2 zoom 1.4815: largest 20/255, mean 0.64, pixels over 8: 1453
+  copy vs two-piece w1 fill 2 zoom 2.5: largest 21/255, mean 0.643, pixels over 8: 4188
+  copy vs two-piece w1 fill 3 zoom 1: largest 19/255, mean 0.75, pixels over 8: 483
+  copy vs two-piece w1 fill 3 zoom 1.4815: largest 22/255, mean 0.764, pixels over 8: 1199
+  copy vs two-piece w1 fill 3 zoom 2.5: largest 24/255, mean 0.768, pixels over 8: 3496
+  copy vs two-piece w4 fill 2 zoom 1: largest 33/255, mean 0.607, pixels over 8: 800
+  copy vs two-piece w4 fill 2 zoom 1.4815: largest 40/255, mean 0.581, pixels over 8: 1891
+  copy vs two-piece w4 fill 2 zoom 2.5: largest 39/255, mean 0.596, pixels over 8: 5527
+  copy vs two-piece w4 fill 3 zoom 1: largest 30/255, mean 0.592, pixels over 8: 655
+  copy vs two-piece w4 fill 3 zoom 1.4815: largest 31/255, mean 0.584, pixels over 8: 1517
+  copy vs two-piece w4 fill 3 zoom 2.5: largest 37/255, mean 0.596, pixels over 8: 4448
+  copy vs two-piece w5 fill 2 zoom 1: largest 40/255, mean 0.982, pixels over 8: 5538
+  copy vs two-piece w5 fill 2 zoom 1.4815: largest 50/255, mean 0.988, pixels over 8: 12542
+  copy vs two-piece w5 fill 2 zoom 2.5: largest 52/255, mean 0.999, pixels over 8: 36811
+  copy vs two-piece w5 fill 3 zoom 1: largest 46/255, mean 1.042, pixels over 8: 6081
+  copy vs two-piece w5 fill 3 zoom 1.4815: largest 46/255, mean 1.049, pixels over 8: 13569
+  copy vs two-piece w5 fill 3 zoom 2.5: largest 48/255, mean 1.057, pixels over 8: 39571
+  copy vs two-piece w6 fill 1 zoom 1: largest 40/255, mean 1.187, pixels over 8: 2685
+  copy vs two-piece w6 fill 1 zoom 1.4815: largest 46/255, mean 1.206, pixels over 8: 6570
+  copy vs two-piece w6 fill 1 zoom 2.5: largest 46/255, mean 1.219, pixels over 8: 19325
+  copy vs two-piece w6 fill 2 zoom 1: largest 59/255, mean 1.602, pixels over 8: 6444
+  copy vs two-piece w6 fill 2 zoom 1.4815: largest 65/255, mean 1.635, pixels over 8: 15222
+  copy vs two-piece w6 fill 2 zoom 2.5: largest 72/255, mean 1.645, pixels over 8: 44455
+  copy vs two-piece w6 fill 3 zoom 1: largest 36/255, mean 1.094, pixels over 8: 2089
+  copy vs two-piece w6 fill 3 zoom 1.4815: largest 47/255, mean 1.115, pixels over 8: 5120
+  copy vs two-piece w6 fill 3 zoom 2.5: largest 47/255, mean 1.125, pixels over 8: 15012
+  copy vs two-piece w7 fill 2 zoom 1: largest 62/255, mean 1.817, pixels over 8: 14546
+  copy vs two-piece w7 fill 2 zoom 1.4815: largest 62/255, mean 1.821, pixels over 8: 33086
+  copy vs two-piece w7 fill 2 zoom 2.5: largest 62/255, mean 1.846, pixels over 8: 95897
+  copy vs two-piece w7 fill 3 zoom 1: largest 50/255, mean 1.471, pixels over 8: 8542
+  copy vs two-piece w7 fill 3 zoom 1.4815: largest 56/255, mean 1.484, pixels over 8: 19576
+  copy vs two-piece w7 fill 3 zoom 2.5: largest 58/255, mean 1.504, pixels over 8: 57211
+  copy vs two-piece w8 fill 2 zoom 1: largest 30/255, mean 0.716, pixels over 8: 601
+  copy vs two-piece w8 fill 2 zoom 1.4815: largest 37/255, mean 0.719, pixels over 8: 1411
+  copy vs two-piece w8 fill 2 zoom 2.5: largest 36/255, mean 0.73, pixels over 8: 4150
+  copy vs two-piece w8 fill 3 zoom 1: largest 20/255, mean 0.692, pixels over 8: 233
+  copy vs two-piece w8 fill 3 zoom 1.4815: largest 23/255, mean 0.705, pixels over 8: 564
+  copy vs two-piece w8 fill 3 zoom 2.5: largest 23/255, mean 0.716, pixels over 8: 1718
+  copy vs two-piece w9 fill 1 zoom 1: largest 33/255, mean 0.809, pixels over 8: 3048
+  copy vs two-piece w9 fill 1 zoom 1.4815: largest 37/255, mean 0.817, pixels over 8: 7231
+  copy vs two-piece w9 fill 1 zoom 2.5: largest 37/255, mean 0.827, pixels over 8: 21081
+  copy vs two-piece w9 fill 2 zoom 1: largest 36/255, mean 1.118, pixels over 8: 5619
+  copy vs two-piece w9 fill 2 zoom 1.4815: largest 47/255, mean 1.137, pixels over 8: 13329
+  copy vs two-piece w9 fill 2 zoom 2.5: largest 47/255, mean 1.146, pixels over 8: 39115
+  copy vs two-piece w9 fill 3 zoom 1: largest 38/255, mean 1.103, pixels over 8: 3847
+  copy vs two-piece w9 fill 3 zoom 1.4815: largest 46/255, mean 1.124, pixels over 8: 9017
+  copy vs two-piece w9 fill 3 zoom 2.5: largest 44/255, mean 1.131, pixels over 8: 26387
+  copy vs two-piece w10 fill 2 zoom 1: largest 18/255, mean 0.645, pixels over 8: 792
+  copy vs two-piece w10 fill 2 zoom 1.4815: largest 20/255, mean 0.659, pixels over 8: 1836
+  copy vs two-piece w10 fill 2 zoom 2.5: largest 20/255, mean 0.661, pixels over 8: 5434
+  copy vs two-piece w10 fill 3 zoom 1: largest 20/255, mean 0.613, pixels over 8: 433
+  copy vs two-piece w10 fill 3 zoom 1.4815: largest 24/255, mean 0.629, pixels over 8: 1103
+  copy vs two-piece w10 fill 3 zoom 2.5: largest 24/255, mean 0.633, pixels over 8: 3198
+clean copy vs the two-piece draw: 54 tiles (cut fills x 3 zooms), largest 72/255, worst mean 1.846, pixels over 8/255 636263 (information: the two-piece draw met its strip on a fractional pixel)
+  lip w1 at 0,2048: fringe -0.3 -> -0.8 warmer than its band; pixels changed 0 of 163840
+  lip w1 at 1024,2048: fringe -2.8 -> -2 warmer than its band; pixels changed 0 of 163840
+  lip w1 at 0,2208: fringe -0.9 -> -0.5 warmer than its band; pixels changed 0 of 163840
+  lip w2 at 0,2048: fringe -0.3 -> -1.1 warmer than its band; pixels changed 0 of 163840
+  lip w2 at 1024,2048: fringe 4 -> 2.4 warmer than its band; pixels changed 0 of 163840
+  lip w2 at 0,2208: fringe 2.3 -> 4.8 warmer than its band; pixels changed 0 of 163840
+  lip w3 at 0,2048: fringe 15 -> 1.6 warmer than its band; pixels changed 369 of 163840
+  lip w3 at 1024,2048: fringe 13 -> 2.1 warmer than its band; pixels changed 423 of 163840
+  lip w3 at 0,2208: fringe 12.1 -> 2.8 warmer than its band; pixels changed 338 of 163840
+  lip w4 at 0,2048: fringe 42.4 -> 0.6 warmer than its band; pixels changed 256 of 163840
+  lip w4 at 1024,2048: fringe 45.8 -> 1.9 warmer than its band; pixels changed 262 of 163840
+  lip w4 at 0,2208: fringe 43 -> 2.5 warmer than its band; pixels changed 128 of 163840
+  lip w5 at 0,2048: fringe -4 -> -5.4 warmer than its band; pixels changed 0 of 163840
+  lip w5 at 1024,2048: fringe -10.5 -> -10.6 warmer than its band; pixels changed 0 of 163840
+  lip w5 at 0,2208: fringe -3.8 -> -2.3 warmer than its band; pixels changed 0 of 163840
+  lip w6 at 0,2048: fringe 4.8 -> 2 warmer than its band; pixels changed 0 of 163840
+  lip w6 at 1024,2048: fringe -0.4 -> 0 warmer than its band; pixels changed 0 of 163840
+  lip w6 at 0,2208: fringe 0 -> 1.1 warmer than its band; pixels changed 0 of 163840
+  lip w7 at 0,2048: fringe 22 -> 2.5 warmer than its band; pixels changed 225 of 163840
+  lip w7 at 1024,2048: fringe 14.5 -> -0.8 warmer than its band; pixels changed 82 of 163840
+  lip w7 at 0,2208: fringe 9.1 -> 2.4 warmer than its band; pixels changed 166 of 163840
+  lip w8 at 0,2048: fringe 42.5 -> 2.1 warmer than its band; pixels changed 603 of 163840
+  lip w8 at 1024,2048: fringe 40 -> 7.8 warmer than its band; pixels changed 741 of 163840
+  lip w8 at 0,2208: fringe 38.4 -> 3.4 warmer than its band; pixels changed 485 of 163840
+  lip w9 at 0,2048: fringe 16.3 -> -1.3 warmer than its band; pixels changed 101 of 163840
+  lip w9 at 1024,2048: fringe 19.6 -> 0.8 warmer than its band; pixels changed 124 of 163840
+  lip w9 at 0,2208: fringe 11.3 -> 1.5 warmer than its band; pixels changed 15 of 163840
+  lip w10 at 0,2048: fringe 11.9 -> 1.9 warmer than its band; pixels changed 24 of 163840
+  lip w10 at 1024,2048: fringe 13.5 -> 4.6 warmer than its band; pixels changed 0 of 163840
+  lip w10 at 0,2208: fringe 5.9 -> 5.8 warmer than its band; pixels changed 0 of 163840
+  despill w1: 3 lips, 1.88 MB, 12.6 ms, 0 px recoloured
+  despill w2: 3 lips, 1.88 MB, 7.3 ms, 0 px recoloured
+  despill w3: 3 lips, 1.88 MB, 13.4 ms, 12451 px recoloured
+  despill w4: 3 lips, 1.88 MB, 15.4 ms, 15061 px recoloured
+  despill w5: 3 lips, 1.88 MB, 10.9 ms, 0 px recoloured
+  despill w6: 3 lips, 1.88 MB, 10.4 ms, 0 px recoloured
+  despill w7: 3 lips, 1.88 MB, 12.2 ms, 12143 px recoloured
+  despill w8: 3 lips, 1.88 MB, 11.4 ms, 16183 px recoloured
+  despill w9: 3 lips, 1.88 MB, 11.3 ms, 11552 px recoloured
+  despill w10: 3 lips, 1.88 MB, 10.9 ms, 6276 px recoloured
+lip fringe: 30 lips read, w4/w8 over 8 after or a clean sheet changed over 0.2%: 0
+  art: soil row w2 zoom 2.5 y 1200: the art laid whole is -7 px off at its own seam (inside a tile 0); the game -7
+  art: soil row w2 zoom 2.5 y 1800: the art laid whole is -8 px off at its own seam (inside a tile 0); the game -8
+  art: soil row w3 zoom 2.5 y 1800: the art laid whole is 5 px off at its own seam (inside a tile 0); the game 5
+  art: soil row w5 zoom 1 y 1200: the art laid whole is -2 px off at its own seam (inside a tile 2); the game -2
+  art: soil row w5 zoom 1 y 1800: the art laid whole is -2 px off at its own seam (inside a tile 2); the game -2
+  art: soil row w5 zoom 1.4815 y 1200: the art laid whole is -3 px off at its own seam (inside a tile 2); the game -3
+  art: soil row w5 zoom 1.4815 y 1800: the art laid whole is -3 px off at its own seam (inside a tile 2); the game -3
+  art: soil row w5 zoom 2.5 y 1200: the art laid whole is -3 px off at its own seam (inside a tile 0); the game -3
+  art: soil row w5 zoom 2.5 y 1800: the art laid whole is -3 px off at its own seam (inside a tile 2); the game -3
+  art: soil row w6 zoom 1 y 1200: the art laid whole is -2 px off at its own seam (inside a tile 0); the game -2
+  art: soil row w6 zoom 1 y 1800: the art laid whole is -2 px off at its own seam (inside a tile 0); the game -2
+  art: soil row w6 zoom 1.4815 y 1200: the art laid whole is -2 px off at its own seam (inside a tile 0); the game -3
+  art: soil row w6 zoom 1.4815 y 1800: the art laid whole is -3 px off at its own seam (inside a tile 0); the game -3
+  art: soil row w6 zoom 2.5 y 1200: the art laid whole is -5 px off at its own seam (inside a tile 0); the game -5
+  art: soil row w6 zoom 2.5 y 1800: the art laid whole is -2 px off at its own seam (inside a tile 0); the game 2
+  art: soil row w7 zoom 1 y 1200: the art laid whole is 1 px off at its own seam (inside a tile -1); the game 1
+  art: soil row w7 zoom 1 y 1800: the art laid whole is 2 px off at its own seam (inside a tile -1); the game 2
+  art: soil row w7 zoom 1.4815 y 1200: the art laid whole is 2 px off at its own seam (inside a tile -1); the game 2
+  art: soil row w7 zoom 1.4815 y 1800: the art laid whole is 2 px off at its own seam (inside a tile -1); the game 2
+  art: soil row w7 zoom 2.5 y 1200: the art laid whole is -3 px off at its own seam (inside a tile -1); the game -3
+  art: soil row w7 zoom 2.5 y 1800: the art laid whole is 2 px off at its own seam (inside a tile 0); the game 2
+  art: soil row w10 zoom 1 y 1200: the art laid whole is -3 px off at its own seam (inside a tile 0); the game -2
+  art: soil row w10 zoom 1 y 1800: the art laid whole is -3 px off at its own seam (inside a tile 0); the game -3
+  art: soil row w10 zoom 1.4815 y 1200: the art laid whole is -4 px off at its own seam (inside a tile 0); the game -3
+  art: soil row w10 zoom 1.4815 y 1800: the art laid whole is -4 px off at its own seam (inside a tile 0); the game -4
+  art: soil row w10 zoom 2.5 y 1200: the art laid whole is -2 px off at its own seam (inside a tile 0); the game -5
+  art: soil row w10 zoom 2.5 y 1800: the art laid whole is -5 px off at its own seam (inside a tile 0); the game -6
+soil rows: 60 seams read (10 worlds x 3 zooms x 2), off the art's own lattice 0; the art itself off at its seam (information, not judged) 27
+  4-7 w4 bank 15650,4000,1800 zoom 1: the band darkened by 0.112, the soil under it by 0.164, apart -0.052 (the soil's own change 7 units deeper: -0.011); hairline: the band's bottom -8.2 warmer (r-b) than the band; straight edge: sharpness at the band's bottom 0.41 (one row's largest jump 2.61 of 255 over the largest across 6 rows)
+  4-7 w4 bank 15650,4000,1800 zoom 1.4815: the band darkened by 0.113, the soil under it by 0.163, apart -0.051 (the soil's own change 7 units deeper: -0.011); hairline: the band's bottom -6.8 warmer (r-b) than the band; straight edge: sharpness at the band's bottom 0.37 (one row's largest jump 1.88 of 255 over the largest across 6 rows)
+  4-7 w4 bank 15650,4000,1800 zoom 2.5: the band darkened by 0.135, the soil under it by 0.164, apart -0.028 (the soil's own change 7 units deeper: -0.011); hairline: the band's bottom -7.4 warmer (r-b) than the band; straight edge: sharpness at the band's bottom 0.32 (one row's largest jump 2.27 of 255 over the largest across 6 rows)
+lip band 4-7: 3 zooms, band apart over 0.06, hairline over 8 or straight edge over 0.5: 0
+  4-42 w4 bank 2600,760,1500 zoom 1: the band darkened by 0.158, the soil under it by 0.21, apart -0.052 (the soil's own change 7 units deeper: -0.011); hairline: the band's bottom -8.1 warmer (r-b) than the band; straight edge: sharpness at the band's bottom 0.41 (one row's largest jump 2.51 of 255 over the largest across 6 rows)
+  4-42 w4 bank 2600,760,1500 zoom 1.4815: the band darkened by 0.159, the soil under it by 0.21, apart -0.051 (the soil's own change 7 units deeper: -0.01); hairline: the band's bottom -6.6 warmer (r-b) than the band; straight edge: sharpness at the band's bottom 0.35 (one row's largest jump 2.02 of 255 over the largest across 6 rows)
+  4-42 w4 bank 2600,760,1500 zoom 2.5: the band darkened by 0.176, the soil under it by 0.21, apart -0.034 (the soil's own change 7 units deeper: -0.01); hairline: the band's bottom -7.8 warmer (r-b) than the band; straight edge: sharpness at the band's bottom 0.36 (one row's largest jump 2.69 of 255 over the largest across 6 rows)
+lip band 4-42: 3 zooms, band apart over 0.06, hairline over 8 or straight edge over 0.5: 0
+  1-1 w1 bank 25300,709,1624 zoom 1: the band darkened by 0.147, the soil under it by 0.204, apart -0.056 (the soil's own change 7 units deeper: -0.011); hairline: the band's bottom -0.2 warmer (r-b) than the band; straight edge: sharpness at the band's bottom 0.51 (one row's largest jump 1.62 of 255 over the largest across 6 rows)  RED
+  1-1 w1 bank 25300,709,1624 zoom 1.4815: the band darkened by 0.148, the soil under it by 0.203, apart -0.055 (the soil's own change 7 units deeper: -0.011); hairline: the band's bottom -0.3 warmer (r-b) than the band; straight edge: sharpness at the band's bottom 0.27 (one row's largest jump 1.18 of 255 over the largest across 6 rows)
+  1-1 w1 bank 25300,709,1624 zoom 2.5: the band darkened by 0.16, the soil under it by 0.203, apart -0.043 (the soil's own change 7 units deeper: -0.011); hairline: the band's bottom -0.3 warmer (r-b) than the band; straight edge: sharpness at the band's bottom 0.48 (one row's largest jump 2.12 of 255 over the largest across 6 rows)
+lip band 1-1: 3 zooms, band apart over 0.06, hairline over 8 or straight edge over 0.5: 1
+  2-3 w2 bank 24637,602,900 zoom 1: the band darkened by 0.157, the soil under it by 0.214, apart -0.057 (the soil's own change 7 units deeper: -0.012); hairline: the band's bottom -11.3 warmer (r-b) than the band; straight edge: sharpness at the band's bottom 0.31 (one row's largest jump 10.49 of 255 over the largest across 6 rows)
+  2-3 w2 bank 24637,602,900 zoom 1.4815: the band darkened by 0.158, the soil under it by 0.214, apart -0.056 (the soil's own change 7 units deeper: -0.012); hairline: the band's bottom -9.4 warmer (r-b) than the band; straight edge: sharpness at the band's bottom 0.27 (one row's largest jump 7.42 of 255 over the largest across 6 rows)
+  2-3 w2 bank 24637,602,900 zoom 2.5: the band darkened by 0.166, the soil under it by 0.214, apart -0.048 (the soil's own change 7 units deeper: -0.012); hairline: the band's bottom -8.8 warmer (r-b) than the band; straight edge: sharpness at the band's bottom 0.25 (one row's largest jump 5.16 of 255 over the largest across 6 rows)
+lip band 2-3: 3 zooms, band apart over 0.06, hairline over 8 or straight edge over 0.5: 0
+  3-3 w3 bank 11700,770,3800 zoom 1: the band darkened by 0.174, the soil under it by 0.2, apart -0.026 (the soil's own change 7 units deeper: -0.01); hairline: the band's bottom -6.7 warmer (r-b) than the band; straight edge: sharpness at the band's bottom 0.21 (one row's largest jump 9.36 of 255 over the largest across 6 rows)
+  3-3 w3 bank 11700,770,3800 zoom 1.4815: the band darkened by 0.176, the soil under it by 0.199, apart -0.024 (the soil's own change 7 units deeper: -0.01); hairline: the band's bottom -8 warmer (r-b) than the band; straight edge: sharpness at the band's bottom 0.19 (one row's largest jump 6.14 of 255 over the largest across 6 rows)
+  3-3 w3 bank 11700,770,3800 zoom 2.5: the band darkened by 0.184, the soil under it by 0.199, apart -0.016 (the soil's own change 7 units deeper: -0.01); hairline: the band's bottom -8 warmer (r-b) than the band; straight edge: sharpness at the band's bottom 0.2 (one row's largest jump 4.05 of 255 over the largest across 6 rows)
+lip band 3-3: 3 zooms, band apart over 0.06, hairline over 8 or straight edge over 0.5: 0
+TOTAL: RED 1
+EXIT 1

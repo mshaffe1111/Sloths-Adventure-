@@ -12,8 +12,7 @@
 import type { Platform, TreeStructure, Vine } from './types.ts';
 import { drawLairRope, drawLairRopeLine } from './ropeArt.ts';
 import { glowRgb, queenBrood } from './lairQueen.ts';
-import { rand, stamp, unitLine } from './lairKit.ts';
-import { fillAlong, keptGradient } from './artKit.ts';
+import { rand, stamp } from './lairKit.ts';
 
 interface Cam {
   x: number;
@@ -45,21 +44,13 @@ function drawLoamFloor(ctx: CanvasRenderingContext2D, p: Platform, cam: Cam, tim
     ctx.fill();
   };
 
-  // (made once for each look and kept with the floor, which never moves)
-  const hot = k > 0.5;
-  const loam = keptGradient(p, hot ? 1 : 0, () => {
-    const g = ctx.createLinearGradient(0, top, 0, top + 70);
-    g.addColorStop(0, hot ? '#4a2a30' : '#3a3a32');
-    g.addColorStop(1, hot ? '#2c161e' : '#201f1c');
-    return g;
-  });
+  const loam = ctx.createLinearGradient(0, top, 0, top + 70);
+  loam.addColorStop(0, k > 0.5 ? '#4a2a30' : '#3a3a32');
+  loam.addColorStop(1, k > 0.5 ? '#2c161e' : '#201f1c');
   band(top + 4, top + 70, 0, 1, loam);
-  const deep = keptGradient(p, hot ? 3 : 2, () => {
-    const g = ctx.createLinearGradient(0, top + 64, 0, top + 190);
-    g.addColorStop(0, hot ? '#26121a' : '#1a1a18');
-    g.addColorStop(1, hot ? '#0e0509' : '#080a09');
-    return g;
-  });
+  const deep = ctx.createLinearGradient(0, top + 64, 0, top + 190);
+  deep.addColorStop(0, k > 0.5 ? '#26121a' : '#1a1a18');
+  deep.addColorStop(1, k > 0.5 ? '#0e0509' : '#080a09');
   band(top + 64, bottom, 1, 2, deep);
 
   // roots running through the soil
@@ -84,12 +75,10 @@ function drawLoamFloor(ctx: CanvasRenderingContext2D, p: Platform, cam: Cam, tim
   }
 
   // the crust of silk laid over the ground: a pale mat, a bright lip, and threads fanning from it
-  ctx.fillStyle = keptGradient(p, 4, () => {
-    const mat = ctx.createLinearGradient(0, top - 3, 0, top + 12);
-    mat.addColorStop(0, '#c9d0e2');
-    mat.addColorStop(1, '#6f768c');
-    return mat;
-  });
+  const mat = ctx.createLinearGradient(0, top - 3, 0, top + 12);
+  mat.addColorStop(0, '#c9d0e2');
+  mat.addColorStop(1, '#6f768c');
+  ctx.fillStyle = mat;
   ctx.beginPath();
   ctx.moveTo(x0, top - 2 + wob(x0, 7) * 0.4);
   for (let x = x0; x <= x1 + 10; x += 10) ctx.lineTo(Math.min(x, x1), top - 2 + wob(x, 7) * 0.4);
@@ -138,9 +127,6 @@ function drawLoamFloor(ctx: CanvasRenderingContext2D, p: Platform, cam: Cam, tim
 
 // ───────────────────────────── the ledges ─────────────────────────────
 
-/** the branches' and the sling's gradients, one for each look, laid on every ledge */
-const BRANCH = {};
-
 /** dew beads strung on a thread from (x0, y0) to (x1, y1) */
 function dew(ctx: CanvasRenderingContext2D, x0: number, y0: number, x1: number, y1: number, n: number, time: number, k: number, seed: number) {
   for (let i = 1; i < n; i++) {
@@ -176,13 +162,16 @@ function drawSilkBranch(ctx: CanvasRenderingContext2D, p: Platform, time: number
   }
 
   // the branch: dark, knotted wood
-  const g = keptGradient(BRANCH, k > 0.5 ? 1 : 0, () =>
-    unitLine(ctx, k > 0.5 ? [[0, '#6a3e40'], [0.4, '#4a2830'], [1, '#1c1512']] : [[0, '#6b5a44'], [0.4, '#4a3d30'], [1, '#1c1512']]));
+  const g = ctx.createLinearGradient(0, top, 0, bot);
+  g.addColorStop(0, k > 0.5 ? '#6a3e40' : '#6b5a44');
+  g.addColorStop(0.4, k > 0.5 ? '#4a2830' : '#4a3d30');
+  g.addColorStop(1, '#1c1512');
+  ctx.fillStyle = g;
   ctx.strokeStyle = '#0c0a09';
   ctx.lineWidth = 2.6;
   ctx.beginPath();
   ctx.roundRect(x0, top, p.width, bot - top, 8);
-  fillAlong(ctx, g, 0, top, 0, bot);
+  ctx.fill();
   ctx.stroke();
   // grain and knots
   ctx.strokeStyle = 'rgba(0, 0, 0, 0.35)';
@@ -250,12 +239,15 @@ function drawSilkSling(ctx: CanvasRenderingContext2D, p: Platform, cam: Cam, tim
   const top = p.y;
   const bot = p.y + Math.max(p.height, 20);
   // the sling: a wrapped plank of silk
-  const g = keptGradient(BRANCH, 2, () => unitLine(ctx, [[0, '#dfe5f4'], [1, '#8a92aa']]));
+  const g = ctx.createLinearGradient(0, top, 0, bot);
+  g.addColorStop(0, '#dfe5f4');
+  g.addColorStop(1, '#8a92aa');
+  ctx.fillStyle = g;
   ctx.strokeStyle = '#1a1d2a';
   ctx.lineWidth = 2.4;
   ctx.beginPath();
   ctx.roundRect(p.x, top, p.width, bot - top, 9);
-  fillAlong(ctx, g, 0, top, 0, bot);
+  ctx.fill();
   ctx.stroke();
   ctx.strokeStyle = 'rgba(30, 34, 52, 0.4)';
   ctx.lineWidth = 1.4;
@@ -292,13 +284,11 @@ function drawTrunk(ctx: CanvasRenderingContext2D, t: TreeStructure, cam: Cam, ti
   const bottom = t.groundY + 4;
   const half = 44;
   ctx.save();
-  ctx.fillStyle = keptGradient(t, k > 0.5 ? 1 : 0, () => {
-    const g = ctx.createLinearGradient(t.x - half, 0, t.x + half, 0);
-    g.addColorStop(0, '#0f0d0c');
-    g.addColorStop(0.5, k > 0.5 ? '#4a2a2e' : '#3e362c');
-    g.addColorStop(1, '#14110f');
-    return g;
-  });
+  const g = ctx.createLinearGradient(t.x - half, 0, t.x + half, 0);
+  g.addColorStop(0, '#0f0d0c');
+  g.addColorStop(0.5, k > 0.5 ? '#4a2a2e' : '#3e362c');
+  g.addColorStop(1, '#14110f');
+  ctx.fillStyle = g;
   ctx.beginPath();
   ctx.moveTo(t.x - half * 0.74, top);
   ctx.lineTo(t.x + half * 0.74, top);

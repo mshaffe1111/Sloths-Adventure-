@@ -30,7 +30,6 @@ import { flagFurther } from './gen2/tower.ts';
 import { isKitSweeper } from './gen2/stillLay.ts';
 import { checkRooms, kitSolved, patienceLocks, patienceSolved, type KitWall } from './puzzleCheck.ts';
 import { friendsSolved } from './friends.ts';
-import { fallsToDoor, type RoomRow } from './w5Rooms.ts';
 import { beadLight } from './beadCheck.ts';
 import { hopLimit, lianasOver, lianasOverLogs, onRiver } from './river.ts';
 import { logCatches } from './gen2/riverLay.ts';
@@ -875,13 +874,11 @@ export function walkUnderSlotsAll(stage: GeneratedStage): WalkUnderSlot[] {
  * A hand-made level's walk-under slots (DIRECT-57's find, the lead 12-22: a rolled stage keeps the rule above). A floor ends at the side of
  * a higher one that is no wall to him (a solid under WALL_H deep, or a crumbling floor of any depth): at any step over STEP_WALK, up to a
  * hop (walkBand.ts THIN_STEP), he walks in under it and falls. No fault: a floor under it he walks on along, a wall at the joint, or floors
- * under it wherever he comes down, near enough to hop back from (a stair of boughs: 5-7's, 85 px apart, drops him one bough); or, in a
- * one-screen room (5-9), a fall that only puts him back at its door.
+ * under it wherever he comes down, near enough to hop back from (a stair of boughs: 5-7's, 85 px apart, drops him one bough).
  */
 function thinSteps(stage: GeneratedStage): WalkUnderSlot[] {
   const out: WalkUnderSlot[] = [];
   const P = stage.platforms.filter((p) => !p.broken && (p.type === 'solid' || p.type === 'fragile'));
-  const rooms = (stage as { proto?: { w5?: { rooms?: { rooms: readonly RoomRow[] } } } }).proto?.w5?.rooms?.rooms ?? [];
   const r = (v: number) => Math.round(v);
   for (const a of P) {
     if (a.type === 'solid' && a.height >= WALL_H) continue;
@@ -897,9 +894,7 @@ function thinSteps(stage: GeneratedStage): WalkUnderSlot[] {
         const walls = (q: Platform) => q.type === 'solid' && q.height >= WALL_H && blockBeside(b.y, BODY_H, q) && reaches(q) && past(q) <= SLOT.joint;
         if (P.some((q) => q !== a && q !== b && (holds(q) || walls(q)))) continue;
         // (every 6 px of where he may come down has a floor no more than a hop under his feet, his foot's reach past its end counted)
-        //  (or, in a one-screen room, the fall only puts him back at its door: its miss, or the door's own floor: w5Rooms.ts fallsToDoor)
-        const foot = THIN_STEP.foot, others = P.filter((q) => q !== a && q !== b), caught = (x: number) => others.some((q) => q.y > b.y && q.y - b.y <= THIN_STEP.back && x > q.x - foot && x < q.x + q.width + foot)
-          || (rooms.length > 0 && fallsToDoor(rooms, x, b.y, others, foot, joint - dir));
+        const foot = THIN_STEP.foot, caught = (x: number) => P.some((q) => q !== a && q !== b && q.y > b.y && q.y - b.y <= THIN_STEP.back && x > q.x - foot && x < q.x + q.width + foot);
         let hopsBack = true;
         for (let u = THIN_STEP.under[0]; u <= THIN_STEP.under[1] && hopsBack; u += 6) hopsBack = caught(joint + dir * u);
         if (hopsBack) continue;
@@ -1652,7 +1647,9 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
   const count = (f: (t: string) => boolean) => stage.collectibles.filter((c) => f(c.type)).length;
   const need = cfg.targetCount;
   if (cfg.objectiveType === 'harvest' && count((t) => t === 'flower' || t === 'leaf') < need) errors.push('not enough flowers/leaves for the quota');
-  if (cfg.objectiveType === 'rescue' && count((t) => t === 'cage') < need) errors.push('not enough cages for the quota');
+  // (5-5: a creature wrapped in a cocoon counts as one to free, w5Play.ts; its stage test checks each hangs where a standing punch lands)
+  const cocoons = (stage as { proto?: { w5?: { cocoons?: unknown[] } } }).proto?.w5?.cocoons?.length ?? 0;
+  if (cfg.objectiveType === 'rescue' && count((t) => t === 'cage') + cocoons < need) errors.push('not enough cages for the quota');
   if (cfg.objectiveType === 'relic_hunt' && count((t) => t === 'relic') < need) errors.push('not enough relics for the quota');
   // (a purge or gauntlet whose goal counts petals (goals.ts goalCountsPetals: 1-9) holds the animals its sockets lay: its goal is her
   //  petals, never a count of animals beaten; BUILD-19)
@@ -1723,7 +1720,6 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
     return (hopsMemo = h);
   };
   const windRead: WindLaneRead[] = [];
-  const carriesLight = !!(stage as { proto?: { lantern?: unknown } }).proto?.lantern;
 
   // zones (Worlds 3 and 4): a rhythm that can always be waited out, a hop that is possible in either state, nothing hostile or
   // risky standing inside one
@@ -1754,8 +1750,6 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
         const y = (lip.y + solids[i].y) / 2;
         if (solids[i].x + solids[i].width > reach) { reach = solids[i].x + solids[i].width; lip = solids[i]; }
         if (gap <= 24) continue;
-        // (a stage with a carried light, the jar of the lantern run (protoStage.ts ProtoExtras.lantern): the light is where he is)
-        if (carriesLight) continue;
         if ((z.lights ?? []).some((l) => Math.abs(l.x - mid) <= 120 && l.r >= 150)) continue;
         if (beadRooms().some((b) => mid >= b.box.x0 && mid <= b.box.x1 && y >= b.box.y0 && y <= b.box.y1 && b.lights(mid, y))) continue;
         errors.push(`${at}: a ${Math.round(gap)}px gap at x=${Math.round(mid)} has no light on it`);
@@ -1789,8 +1783,7 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
     for (const e of keepsClear(z) ? stage.enemies : []) {
       if (e.x > z.x0 - 30 && e.x < z.x1 + 30 && e.y > (isDamaging(z) ? z.baseY - 150 : z.top) && e.y < z.bottom + 60) errors.push(`enemy #${e.id} stands inside the ${at}`);
     }
-    // (a flag in the dark cannot be seen, but on a stage with a carried light: it is lit as he comes to it)
-    for (const c of keepsClear(z) && !(z.kind === 'dark' && carriesLight) ? stage.checkpoints ?? [] : []) {
+    for (const c of keepsClear(z) ? stage.checkpoints ?? [] : []) {
       if (c.x > z.x0 && c.x < z.x1 && c.y > z.top && c.y < z.bottom) errors.push(`a checkpoint flag stands inside the ${at}`);
     }
     // every gap the zone covers: a plain jump must cross it, and a headwind must still leave the double jump a way over

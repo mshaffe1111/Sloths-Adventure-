@@ -12,11 +12,6 @@
 import type { LairArena, LairView } from './lairArt.ts';
 import { POOL_HALF, PROWLER_POOLS } from './prowlerPools.ts';
 import { trackAtlas } from './atlasLoader.ts';
-import { fillAlong, keptGradient } from './artKit.ts';
-import { unitLine, vignette } from './lairKit.ts';
-
-/** the moon pools' light, on the floor and through the dark: made once (PERFORMANCE-RULES §2.3), its strength the draw's alpha */
-const MOON = {};
 
 /**
  * Matt's painted Glowcap Sinkhole (Gemini, 2026-10-24) behind the fight, in place of the code-drawn cave once it has loaded. It is
@@ -198,9 +193,12 @@ export function drawProwlerBack(ctx: CanvasRenderingContext2D, v: LairView, a: L
     return;
   }
 
-  ctx.beginPath();
-  ctx.rect(0, 0, W, H);
-  fillAlong(ctx, keptGradient(MOON, 2, () => unitLine(ctx, [[0, '#02080d'], [0.5, '#05202a'], [1, '#0b3a3c']])), 0, 0, 0, H);
+  const bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, '#02080d');
+  bg.addColorStop(0.5, '#05202a');
+  bg.addColorStop(1, '#0b3a3c');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
 
   // far rock ridges, two layers sliding at different speeds
   const ridge = (par: number, col: string, hMin: number, hMax: number, step: number, seed: number, base: number) => {
@@ -239,15 +237,18 @@ export function drawProwlerBack(ctx: CanvasRenderingContext2D, v: LairView, a: L
     for (let layer = 0; layer < 2; layer++) {
       const wTop = layer ? 26 : 52;
       const wBot = POOL_HALF * (layer ? 0.55 : 0.95);
+      const bm = ctx.createLinearGradient(0, 0, 0, floorY);
+      bm.addColorStop(0, `rgba(200, 238, 255, ${0.06 * moon})`);
+      bm.addColorStop(0.55, `rgba(190, 236, 255, ${(layer ? 0.17 : 0.1) * moon})`);
+      bm.addColorStop(1, `rgba(210, 244, 255, ${(layer ? 0.3 : 0.17) * moon})`);
+      ctx.fillStyle = bm;
       ctx.beginPath();
       ctx.moveTo(sx - wTop, -20);
       ctx.lineTo(sx + wTop, -20);
       ctx.lineTo(sx + wBot, floorY);
       ctx.lineTo(sx - wBot, floorY);
       ctx.closePath();
-      ctx.globalAlpha = moon;
-      fillAlong(ctx, keptGradient(MOON, 3 + layer, () => unitLine(ctx, [[0, 'rgba(200, 238, 255, 0.06)'], [0.55, `rgba(190, 236, 255, ${layer ? 0.17 : 0.1})`], [1, `rgba(210, 244, 255, ${layer ? 0.3 : 0.17})`]])), 0, 0, 0, floorY);
-      ctx.globalAlpha = 1;
+      ctx.fill();
     }
     // dust turning slowly in the light
     ctx.fillStyle = '#e8f8ff';
@@ -284,10 +285,11 @@ export function drawProwlerBack(ctx: CanvasRenderingContext2D, v: LairView, a: L
   }
 
   // a green-teal haze lying in the bottom of the cave, and a faint light behind the boss to set a dark jaguar against it
-  ctx.beginPath();
-  ctx.rect(0, floorY - 150, W, 170);
-  ctx.globalAlpha = 0.16 * glow + 0.03;
-  fillAlong(ctx, keptGradient(MOON, 5, () => unitLine(ctx, [[0, 'rgba(60, 220, 190, 0)'], [1, 'rgba(60, 220, 190, 1)']])), 0, floorY - 150, 0, floorY + 20);
+  const hz = ctx.createLinearGradient(0, floorY - 150, 0, floorY + 20);
+  hz.addColorStop(0, 'rgba(60, 220, 190, 0)');
+  hz.addColorStop(1, `rgba(60, 220, 190, ${0.16 * glow + 0.03})`);
+  ctx.fillStyle = hz;
+  ctx.fillRect(0, floorY - 150, W, 170);
   ctx.globalAlpha = 0.16;
   stampGlow(ctx, '#5ae6ff', bossX - v.x, floorY - 90, 340, 1);
   ctx.globalAlpha = 1;
@@ -353,15 +355,11 @@ function moonPool(ctx: CanvasRenderingContext2D, cx: number, y: number, time: nu
   ctx.save();
   ctx.translate(cx, y);
   ctx.scale(1, 0.1);
-  // (made at the strongest a pool gets, 1.2)
-  ctx.fillStyle = keptGradient(MOON, 0, () => {
-    const g = ctx.createRadialGradient(0, 0, 0, 0, 0, POOL_HALF);
-    g.addColorStop(0, `rgba(235, 250, 255, ${0.7 * 1.2})`);
-    g.addColorStop(0.6, `rgba(150, 220, 240, ${0.36 * 1.2})`);
-    g.addColorStop(1, 'rgba(120, 200, 230, 0)');
-    return g;
-  });
-  ctx.globalAlpha *= Math.min(1, power / 1.2);
+  const g = ctx.createRadialGradient(0, 0, 0, 0, 0, POOL_HALF);
+  g.addColorStop(0, `rgba(235, 250, 255, ${0.7 * power})`);
+  g.addColorStop(0.6, `rgba(150, 220, 240, ${0.36 * power})`);
+  g.addColorStop(1, 'rgba(120, 200, 230, 0)');
+  ctx.fillStyle = g;
   ctx.beginPath();
   ctx.arc(0, 0, POOL_HALF, 0, Math.PI * 2);
   ctx.fill();
@@ -461,8 +459,11 @@ export function drawProwlerWorld(ctx: CanvasRenderingContext2D, a: LairArena, vi
 /** over everything: a deep vignette, roots hanging from the ceiling, and the dark of the last phase */
 export function drawProwlerFront(ctx: CanvasRenderingContext2D, v: LairView, time: number) {
   ctx.save();
-  const shape = v.vw / v.vh;
-  vignette(ctx, v.vw, v.vh, 0.55, Math.min(shape, 1) * 0.36, Math.max(shape, 1) * 0.78, '0,6,10', 0.66, '0,6,10');
+  const vg = ctx.createRadialGradient(v.vw / 2, v.vh * 0.55, Math.min(v.vw, v.vh) * 0.36, v.vw / 2, v.vh * 0.55, Math.max(v.vw, v.vh) * 0.78);
+  vg.addColorStop(0, 'rgba(0, 6, 10, 0)');
+  vg.addColorStop(1, 'rgba(0, 6, 10, 0.66)');
+  ctx.fillStyle = vg;
+  ctx.fillRect(0, 0, v.vw, v.vh);
 
   // roots and moss hanging from the top edge
   ctx.lineCap = 'round';
@@ -492,13 +493,10 @@ export function drawProwlerFront(ctx: CanvasRenderingContext2D, v: LairView, tim
       ctx.save();
       ctx.translate(sx, sy);
       ctx.scale(1, 0.34);
-      ctx.fillStyle = keptGradient(MOON, 1, () => {
-        const g = ctx.createRadialGradient(0, 0, 0, 0, 0, POOL_HALF * 1.1);
-        g.addColorStop(0, 'rgba(190, 235, 255, 1)');
-        g.addColorStop(1, 'rgba(190, 235, 255, 0)');
-        return g;
-      });
-      ctx.globalAlpha *= 0.5 * dark;
+      const g = ctx.createRadialGradient(0, 0, 0, 0, 0, POOL_HALF * 1.1);
+      g.addColorStop(0, `rgba(190, 235, 255, ${0.5 * dark})`);
+      g.addColorStop(1, 'rgba(190, 235, 255, 0)');
+      ctx.fillStyle = g;
       ctx.beginPath();
       ctx.arc(0, 0, POOL_HALF * 1.1, 0, Math.PI * 2);
       ctx.fill();

@@ -14,11 +14,6 @@ import type { Platform, TreeStructure, Vine } from './types.ts';
 import { drawLairRope, drawLairRopeLine } from './ropeArt.ts';
 import { sovereignStorm } from './lairSovereign.ts';
 import { drawSkyPillar } from './sovereignArt.ts';
-import { fillTurn, fillTurnBand, unitLine } from './lairKit.ts';
-
-/** the cliff's kept gradients (PERFORMANCE-RULES §2.3): its bands by step of the storm; the grass and the ledges, one for each look */
-const CLIFF = {};
-const LEDGE = {};
 
 interface Cam {
   x: number;
@@ -52,20 +47,28 @@ function drawCliffFloor(ctx: CanvasRenderingContext2D, p: Platform, cam: Cam, ti
   const k = sovereignStorm();
   const wob = (x: number, s: number) => Math.sin(x * 0.019 + s) * 3 + Math.sin(x * 0.051 + s * 2.3) * 2;
 
-  const band = (y0: number, y1: number, s0: number, s1: number) => {
+  const band = (y0: number, y1: number, s0: number, s1: number, fill: string | CanvasGradient) => {
+    ctx.fillStyle = fill;
     ctx.beginPath();
     ctx.moveTo(x0, y0 + wob(x0, s0));
     for (let x = x0; x <= x1 + 12; x += 12) ctx.lineTo(Math.min(x, x1), y0 + wob(x, s0));
     for (let x = x1; x >= x0 - 12; x -= 12) ctx.lineTo(Math.max(x, x0), y1 + wob(x, s1));
     ctx.closePath();
+    ctx.fill();
   };
 
-  band(top + 4, top + 62, 0, 1);
-  fillTurnBand(ctx, CLIFF, 0, k, (w) => unitLine(ctx, [[0, stormy([196, 150, 108], w)], [1, stormy([138, 98, 84], w)]]), top, top + 62);
-  band(top + 58, top + 130, 1, 2);
-  fillTurnBand(ctx, CLIFF, 1, k, (w) => unitLine(ctx, [[0, stormy([112, 96, 122], w)], [1, stormy([66, 56, 84], w)]]), top + 58, top + 130);
-  band(top + 126, bottom, 2, 3);
-  fillTurnBand(ctx, CLIFF, 2, k, (w) => unitLine(ctx, [[0, stormy([52, 42, 72], w)], [1, stormy([24, 18, 40], w)]]), top + 126, top + 200);
+  const sand = ctx.createLinearGradient(0, top, 0, top + 62);
+  sand.addColorStop(0, stormy([196, 150, 108], k));
+  sand.addColorStop(1, stormy([138, 98, 84], k));
+  band(top + 4, top + 62, 0, 1, sand);
+  const rock = ctx.createLinearGradient(0, top + 58, 0, top + 130);
+  rock.addColorStop(0, stormy([112, 96, 122], k));
+  rock.addColorStop(1, stormy([66, 56, 84], k));
+  band(top + 58, top + 130, 1, 2, rock);
+  const deep = ctx.createLinearGradient(0, top + 126, 0, top + 200);
+  deep.addColorStop(0, stormy([52, 42, 72], k));
+  deep.addColorStop(1, stormy([24, 18, 40], k));
+  band(top + 126, bottom, 2, 3, deep);
 
   // thin layers in the rock, and pebbles
   ctx.strokeStyle = 'rgba(40, 20, 40, 0.28)';
@@ -89,12 +92,16 @@ function drawCliffFloor(ctx: CanvasRenderingContext2D, p: Platform, cam: Cam, ti
   }
 
   // the grass skin on top, with a sunlit rim, bent over by the wind
+  const grass = ctx.createLinearGradient(0, top - 4, 0, top + 12);
+  grass.addColorStop(0, stormy([150, 170, 88], k));
+  grass.addColorStop(1, stormy([92, 112, 66], k));
+  ctx.fillStyle = grass;
   ctx.beginPath();
   ctx.moveTo(x0, top - 2 + wob(x0, 7) * 0.5);
   for (let x = x0; x <= x1 + 10; x += 10) ctx.lineTo(Math.min(x, x1), top - 2 + wob(x, 7) * 0.5);
   for (let x = x1; x >= x0 - 10; x -= 10) ctx.lineTo(Math.max(x, x0), top + 10 + wob(x, 8) * 0.6);
   ctx.closePath();
-  fillTurn(ctx, LEDGE, 0, k, (w) => unitLine(ctx, [[0, stormy([150, 170, 88], w)], [1, stormy([92, 112, 66], w)]]), 0, top - 4, 0, top + 12);
+  ctx.fill();
   ctx.strokeStyle = `rgba(255, 232, 170, ${0.55 - 0.4 * k})`;
   ctx.lineWidth = 2;
   ctx.beginPath();
@@ -144,11 +151,16 @@ function drawStoneLedge(ctx: CanvasRenderingContext2D, p: Platform, time: number
   const sd = p.id * 13;
 
   // the slab
+  const g = ctx.createLinearGradient(0, top, 0, bot);
+  g.addColorStop(0, stormy([206, 168, 136], k));
+  g.addColorStop(0.35, stormy([150, 118, 112], k));
+  g.addColorStop(1, stormy([78, 62, 92], k));
+  ctx.fillStyle = g;
   ctx.strokeStyle = '#2a1626';
   ctx.lineWidth = 2.6;
   ctx.beginPath();
   ctx.roundRect(x0, top, p.width, bot - top, 7);
-  fillTurn(ctx, LEDGE, 1, k, (w) => unitLine(ctx, [[0, stormy([206, 168, 136], w)], [0.35, stormy([150, 118, 112], w)], [1, stormy([78, 62, 92], w)]]), 0, top, 0, bot);
+  ctx.fill();
   ctx.stroke();
   // layers and a crack or two
   ctx.strokeStyle = 'rgba(40, 20, 40, 0.34)';
@@ -275,6 +287,12 @@ function drawSpire(ctx: CanvasRenderingContext2D, t: TreeStructure, cam: Cam, ti
   const half = 46;
   const k = sovereignStorm();
   ctx.save();
+  const g = ctx.createLinearGradient(t.x - half, 0, t.x + half, 0);
+  g.addColorStop(0, stormy([62, 46, 84], k));
+  g.addColorStop(0.5, stormy([130, 100, 116], k));
+  g.addColorStop(0.9, stormy([226, 170, 128], k));
+  g.addColorStop(1, stormy([255, 205, 150], k));
+  ctx.fillStyle = g;
   ctx.beginPath();
   ctx.moveTo(t.x - half * 0.78, top);
   ctx.lineTo(t.x + half * 0.78, top);
@@ -283,12 +301,7 @@ function drawSpire(ctx: CanvasRenderingContext2D, t: TreeStructure, cam: Cam, ti
   ctx.lineTo(t.x - half * 1.22, bottom);
   for (let y = bottom; y >= top; y -= 40) ctx.lineTo(t.x - half * (0.8 + 0.14 * Math.sin(y * 0.012 + t.id * 2)) - (y > bottom - 110 ? (y - (bottom - 110)) * 0.2 : 0), y);
   ctx.closePath();
-  fillTurn(ctx, LEDGE, 2, k, (w) => unitLine(ctx, [
-    [0, stormy([62, 46, 84], w)],
-    [0.5, stormy([130, 100, 116], w)],
-    [0.9, stormy([226, 170, 128], w)],
-    [1, stormy([255, 205, 150], w)],
-  ]), t.x - half, 0, t.x + half, 0);
+  ctx.fill();
   // bands of rock layers across the spire
   ctx.strokeStyle = 'rgba(40, 18, 40, 0.32)';
   ctx.lineWidth = 2.4;

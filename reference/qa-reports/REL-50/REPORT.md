@@ -1,8 +1,9 @@
 # REL-50: the 0.10.18 candidate (4-9 "Nothing Climbs My Cliffs", World 4 complete)
 
-**STATE (11:21 AM ET 12-22, from `date`): FROZEN at `d98094742`; its full CI run 51106743884 is going; the local checks run beside it.**
-**Next step:** fill PR-BODY.md's marked results from the run and logs/fz, tell the lead "all green" or the red's name. No PR: the lead
-opens it, only on Matt's "push". Nothing more goes into 0.10.18.
+**STATE (1:10 PM ET 12-22, from `date`): DONE, ALL GREEN on the freeze `42186957efb178af582ff53ee19060d5d9e5502e`.** CI run 51118811566: 31 of 31.
+The lead CHECKED the run himself and played this head to her door, both shapes (REPORTED).
+**Next step:** hold. The PR is opened (PR-BODY.md, not a draft) only when Matt has said "push". After the merge: the three runs, the live
+title 0.10.18, the APK on Releases. This lane's next work is 0.10.19 on release-0.10.19, from one hash of ENG-W5C's line A.
 
 Brief: reference/handoffs/briefs-1222/rel-50.txt at b701f4950 (claude/practical-hopper-ddpvwh). Start 9:26 AM ET. Base: main db5991b36.
 
@@ -17,6 +18,8 @@ Brief: reference/handoffs/briefs-1222/rel-50.txt at b701f4950 (claude/practical-
 | M2d | 6ee7da79f | ENG-AIRREACH 86fcc9c0e: a test and nine recorded runs, no game code | 9d05f3e3d | 0 |
 | M3 | 800127b6b | ENG-STEPFOOT 5eca5adf1, drawing only: groundPaint.ts, protoArt.ts, stepFoot.test.ts, tools/engine/stepFoot.ts, stepfoot.mjs | db5991b36 | 0 |
 | list | a7c27eb25 | 1-7's stale entry, seed 8 | | |
+| line | 24cab4ba7 | 4-9, Dot's glide line at ring 5, the lead's words | | |
+| speed | 58cda3ab3 | a listed stage's replay asks no air test; read by ENG-AIRREACH: sound | | |
 | words | 0734ca2ca, cf684025b | VERSION 0.10.18, What's New (the lead's four lines) | | |
 
 Tree proof (logs/m1/tree-proof.txt): against a true two-parent merge of the same hashes, 716 files are missing, the same 716 named in
@@ -84,4 +87,27 @@ is through the door, both shapes.
 
 ## The freeze d98094742
 - The lock against live main: "lock: 97/102 stages unchanged": 4-9 (new), 1-7 (2 of 32 builds, seed 8), 9-3 two, 9-5 one, 10-3 three builds.
+
+## The first freeze d98094742: RED on buildcheck (CI 51106743884, rolled (10): 1-1 Normal p95 173 ms, budget 150)
+- Real, not a slow runner: here the freeze read 154 / 139 / 139 beside live main's 124 / 105 / 95 (logs/buildcheck/). M2a as slow: 4-9's line.
+- The profile (logs/buildcheck/profile-main-vs-freeze.txt): airLedge 0 -> 137 ms over 30 builds; nothing else over about 7.
+- The fix 58cda3ab3 (the lead's way 1): 3,826 replays, 18 listed stages, both settings, 0 differ (identity.txt); replayAir.test.ts, three plants
+  red; the lock against the first freeze: only 4-9's hints. buildcheck beside main, six runs each: 106.5 / 108.5 ms (the middle of six).
+
+## The final head 42186957e
+- CI: 6,551 tests, 0 fail, 1 todo; names +196 / -3 against 0.10.17, all three located (PR-BODY.md). Result lines: logs/ci-51118811566/.
+- 4-9's page plays: her door x4, 0 hits, 0 rescues, 0 errors, lines "BAR PASS" x4. Frames 0.61x / 0.53x of 4-3. Soil as live main (0.51 on 1-1).
+- 1-1's whole start against live main, 30 reps rotated: Normal 1.13x, Easy 1.17x (logs/loadfast/start-*.txt).
+- Store build, test page (433 files), smoke, 4-9 on the built page both shapes: EXIT 0 each. Not published by this lane.
+
+## Owned slips
+- I sent "about 12:05 PM" and then "about 12:55 PM" for all green; it was 1:09 PM. The first missed a red, the second missed that shard 1 had grown.
+- Two page plays at once beside three tests overloaded the box; stopped and thrown away before they were read.
+- The first load timing ran nothing (a script not executable) and the first 1-7 picture showed the wrong layout; both seen and done again.
+- Checking the test page's builder for a help flag started a build; nothing was left behind.
+
+## Learned
+- A lock at 4 layouts missed two live stages that 16 showed; and a lock cannot see a stale seed list, because the game plays the stored copy.
+- A speed check read once can pass by luck: read it beside live main, in turn, before calling it noise or real.
+- New test files reshuffle CI's shards by file order: 31 min became 60. Deal them by measured length (noted for 0.10.20).
 

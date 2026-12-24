@@ -1,9 +1,0 @@
-normal top child late 0..0.6 s, one hop in 12 early: 46 of 300 fell (15%) {"hop 1":11,"hop 3":21,"hop 2":14} over 254, stuck 0, 7.0 s each
-normal top ordinary late 0..0.35 s, one hop in 20 early: 0 of 300 fell (0%) {} over 300, stuck 0, 7.6 s each
-normal top sure late 0..0.15 s, one hop in 40 early: 0 of 300 fell (0%) {} over 300, stuck 0, 7.8 s each
-normal leaves child late 0..0.6 s, one hop in 12 early: 4 of 300 fell (1%) {"hop 2":3,"hop 3":1} over 296, stuck 0, 5.6 s each
-normal leaves ordinary late 0..0.35 s, one hop in 20 early: 0 of 300 fell (0%) {} over 300, stuck 0, 5.4 s each
-normal leaves sure late 0..0.15 s, one hop in 40 early: 0 of 300 fell (0%) {} over 300, stuck 0, 5.3 s each
-normal crux child late 0..0.6 s, one hop in 12 early: 6 of 300 fell (2%) {"hop 3":3,"hop 2":3} over 294, stuck 0, 5.5 s each
-normal crux ordinary late 0..0.35 s, one hop in 20 early: 1 of 300 fell (0%) {"hop 4":1} over 299, stuck 0, 5.4 s each
-normal crux sure late 0..0.15 s, one hop in 40 early: 0 of 300 fell (0%) {} over 300, stuck 0, 5.3 s each

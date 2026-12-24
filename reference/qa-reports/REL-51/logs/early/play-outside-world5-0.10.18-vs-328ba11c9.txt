@@ -1,0 +1,5 @@
+0.10.18's bots (tools/inspect of 42186957e) on 0.10.18 (42186957e) and on line A 328ba11c9 joined in scratch: 82 ordinary stages outside World 5, both settings, every tier, seed 1
+runs compared 738 identical 738 differ 0 | stages with a difference {} | no comparison []
+exits not 0: 0
+
+[exited with code 0]

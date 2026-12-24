@@ -1,0 +1,16 @@
+// page19.mjs <dist> <out>: the BUILT test page: 5-1 to 5-4 both shapes, the title, and 5-1 -> pause -> Start Screen (the menus' pictures come back): no failed request, no page or console error, stills at 2x
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module';
+const { chromium } = createRequire(import.meta.url)('playwright'); const [dist, out] = process.argv.slice(2); fs.mkdirSync(out, { recursive: true });
+const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.webm': 'audio/webm', '.json': 'application/json' };
+const s = http.createServer((q, r) => { const p = path.join(dist, decodeURIComponent(new URL(q.url, 'http://x').pathname)); if (!fs.existsSync(p) || !fs.statSync(p).isFile()) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': T[path.extname(p)] ?? 'application/octet-stream' }); fs.createReadStream(p).pipe(r); });
+await new Promise((k) => s.listen(0, '127.0.0.1', k)); const U = `http://127.0.0.1:${s.address().port}/index.html`, b = await chromium.launch(); let bad = 0;
+const open = async (w, h) => { const c = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }); await c.addInitScript(() => { try { localStorage.setItem('sloth_story_w5', '1'); } catch {} }); const p = await c.newPage(), e = [];
+  p.on('pageerror', (x) => e.push('page ' + x.message)); p.on('console', (m) => m.type() === 'error' && e.push('console ' + m.text())); p.on('response', (x) => x.status() >= 400 && e.push(x.status() + ' ' + x.url())); return { c, p, e }; };
+for (const [n, w, h] of [['upright', 390, 844], ['sideways', 844, 390]]) {
+  for (const id of ['5-1', '5-2', '5-3', '5-4']) { const { c, p, e } = await open(w, h); await p.goto(`${U}?autostart=1&level=${id}`); await p.waitForTimeout(9000); await p.keyboard.down('ArrowRight'); await p.waitForTimeout(2500); await p.keyboard.up('ArrowRight');
+    await p.screenshot({ path: `${out}/${id}-${n}.png` }); console.log(id, n, 'problems', e.length, e.slice(0, 4)); bad += e.length; await c.close(); }
+  const { c, p, e } = await open(w, h); await p.goto(U); await p.waitForTimeout(6000); await p.screenshot({ path: `${out}/title-${n}.png` });
+  await p.goto(`${U}?autostart=1&level=5-1`); await p.waitForTimeout(8000); const tap = async (re) => { const ok = await p.evaluate((src) => { const r = new RegExp(src, 'i'), el = [...document.querySelectorAll('button,[role=button]')].filter((q) => q.getBoundingClientRect().height > 0).find((q) => r.test((q.getAttribute('aria-label') || '') + ' ' + q.textContent)); if (el) el.click(); return !!el; }, re); await p.waitForTimeout(900); return ok; };
+  const steps = []; for (const re of ['pause', 'start screen', 'leave|yes|start screen|title']) steps.push(re + ':' + (await tap(re))); await p.waitForTimeout(4000); await p.screenshot({ path: `${out}/title-again-${n}.png` });
+  console.log('title, a stage, title again', n, steps.join(' '), 'problems', e.length, e.slice(0, 4)); bad += e.length; await c.close(); }
+await b.close(); s.close(); process.exit(bad ? 1 : 0);

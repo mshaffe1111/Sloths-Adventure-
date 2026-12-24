@@ -43,15 +43,7 @@
     g.camera.x = g.camera.targetX = Math.max(0, x - g.camera.viewportWidth * 0.36);
     g.camera.y = s.y - g.camera.viewportHeight * 0.62;
     g.camera.trauma = 0;
-    // (nothing kept of the last spot: the landing it was showing stayed in the camera, for only play's own time lets it go, and he was judged at the
-    //  picture's edge: 5-2's first 3,400 px in a whole run, and any place looked at alone)
-    Object.assign(g, { camLand: null, camLandX: 0, camLandY: 0, camStill: 0, camLandRest: false });
-    // (till it has come to rest: 60 steps were too few where it had far to go, and the reading was of a view on its way there)
-    for (let k = 0, still = 0; k < 900 && still < 10; k++) {
-      const cx = g.camera.x, cy = g.camera.y;
-      p.x = x; p.y = s.y; g.updateCamera(1 / 30);
-      still = Math.abs(g.camera.x - cx) + Math.abs(g.camera.y - cy) < 0.01 ? still + 1 : 0;
-    }
+    for (let k = 0; k < 60; k++) { p.x = x; p.y = s.y; g.updateCamera(1 / 30); }
     // (the top must be in the picture: a room's or a lane's own frame may look elsewhere from a spot he is put on by hand)
     const v = g.camera, lo = v.y + UP + 4, hi = v.y + v.viewportHeight - DOWN - 4;
     const moved = s.y < lo || s.y > hi || x < v.x + 20 || x > v.x + v.viewportWidth - 20;
@@ -96,9 +88,6 @@
         if (Math.max(...xs) <= b.x || Math.min(...xs) >= b.x + b.w || Math.max(...ys) <= b.y || Math.min(...ys) >= b.y + b.h) return orig[k].apply(this, a);
         orig[k].apply(this, a);
         if (this.globalCompositeOperation !== 'source-over') return;
-        // (soft light laid over a floor is no cover: softStamp.ts)
-        const who = site();
-        if (who.startsWith('softStamp.ts')) return;
         const now = read(b);
         pc.setTransform(1, 0, 0, 1, 0, 0);
         pc.clearRect(0, 0, b.w, b.h);
@@ -117,7 +106,7 @@
           if (off > 12 + (255 - al) * 3) continue;
           own[q] = id; hit++;
         }
-        if (hit) ops.push(who);
+        if (hit) ops.push(site());
         return;
       }
       const was = read(b);
@@ -149,84 +138,18 @@
   function plant(s, how) {
     const g = e(), was = g.render.bind(g);
     if (how === 'none') {
-      g.render = () => without(s, was);
+      g.render = () => { const keep = [g.platforms, g.drawPlats, g.paintedPlats], not = (q) => q.id !== s.id; [g.platforms, g.drawPlats, g.paintedPlats] = keep.map((l) => l.filter(not)); try { was(); } finally { [g.platforms, g.drawPlats, g.paintedPlats] = keep; } };
       return;
     }
     const lay = new Function('ctx', 'x', 'y', 'w', 'h', "ctx.fillStyle = 'rgb(74, 50, 60)'; ctx.fillRect(x, y, w, h);" + (how === 'mist' ? '\n//# sourceURL=/src/game/w5GapMist.ts' : ''));
     g.render = () => { was(); const v = g.camera, k = g.canvas.width / v.viewportWidth, c = g.ctx; c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; lay(c, (s.x0 - 60 - v.x) * k, (s.y - 90 - v.y) * k, (s.x1 - s.x0 + 120) * k, 200 * k); c.restore(); };
   }
 
-  /**
-   * The picture with the FLOOR ON THIS LINE gone, not the one block: every solid whose top is at the same height over the stretch (4-9's pillars end level with
-   * the ledge they carry: a pillar alone taken away changed nothing, and 17 plain floors were RED), and her ledge on the tower, which is painted from the
-   * tower's own data (spire.ts herLedge) and not from the platforms
-   */
-  function without(s, draw) {
-    const g = e(), keep = [g.platforms, g.drawPlats, g.paintedPlats, g.spire], over = (a, b, y) => Math.abs(y - s.y) <= 1 && Math.min(b, s.x1) - Math.max(a, s.x0) > 4;
-    const ids = new Set(g.platforms.filter((q) => q.id === s.id || (!gone(q) && over(q.x, q.x + q.width, q.y))).map((q) => q.id)), not = (q) => !ids.has(q.id);
-    g.platforms = keep[0].filter(not); g.drawPlats = keep[1].filter(not); g.paintedPlats = keep[2].filter(not);
-    const her = g.spire?.herLedge;
-    if (her && over(her.x0, her.x1, her.y)) g.spire = { ...g.spire, herLedge: undefined };
-    try { return draw(); } finally { [g.platforms, g.drawPlats, g.paintedPlats, g.spire] = keep; }
-  }
-
   const settle = (n) => { for (let k = 0; k < n; k++) e().render(); };
 
-  /**
-   * Is the picture he will be judged in all there: the same, to the pixel, as the last time this was asked? The backdrop's pictures of a new place come in
-   * and are made ready over many frames. (A guard: no reading was seen to move by it)
-   */
-  let last = null;
-  function steady(s) {
+  function look(s) {
     const g = e(), p = g.player, at = g.gameTime;
-    frame(s);
-    const y = p.y;
-    p.y = s.y - 4000; g.gameTime = 100;
-    settle(4);
-    const now = orig.get.call(g.ctx, 0, 0, g.canvas.width, g.canvas.height).data, was = last;
-    p.y = y; g.gameTime = at; last = now;
-    if (!was || was.length !== now.length) return false;
-    for (let i = 0; i < now.length; i += 4) if (was[i] !== now[i] || was[i + 1] !== now[i + 1] || was[i + 2] !== now[i + 2]) return false;
-    return true;
-  }
-
-  /**
-   * A floor that is SHUT as the stage starts (a singing leaf, a moon's step, a drawer Dot pulls): where he waits for it, the nearest place he can stand now
-   * (up and down counts double), and who of these is open by now. The stage's own clock runs in between (floorsee.mjs), so each opens as it does in play
-   */
-  /** set down as far back on its own line as 700 px, on the side the stage comes from, to walk there; which way he goes then (0: no room to) */
-  function back(s) {
-    const g = e(), mid = (s.x0 + s.x1) / 2, on = list().filter((q) => !q.shut && Math.abs(q.y - s.y) <= 1).sort((a, b) => a.x0 - b.x0);
-    let a = s.x0, b = s.x1;
-    for (let more = true; more; ) { more = false; for (const q of on) if (q.x0 <= b + 2 && q.x1 >= a - 2 && (q.x0 < a || q.x1 > b)) { a = Math.min(a, q.x0); b = Math.max(b, q.x1); more = true; } }
-    const from = g.currentStage.exitTotemX >= mid ? Math.max(a + 16, mid - 700) : Math.min(b - 16, mid + 700);
-    if (Math.abs(from - mid) < 60) return 0;
-    Object.assign(g.player, { x: from, y: s.y, vx: 0, vy: 0, grounded: true, climbing: false, hanging: false, hp: g.player.maxHp });
-    return Math.sign(mid - from);
-  }
-
-  let drawn = null;
-  function blind(on) { const g = e(); if (on) { drawn = g.render; g.render = () => {}; } else g.render = drawn; }
-  function wait(s, all, walk = false) {
-    // (leaves that sing only once a silk line rings them, w5Pads.ts `ring`: rung here, as his letting go of the line rings them; they open on their own clock)
-    const web = e().w5?.web;
-    web?.plats.forEach((ps, i) => { if (web.groups[i].ring && !web.st[i].on && ps.some((q) => q.id === s.id)) Object.assign(web.st[i], { on: true, t: 0, left: web.groups[i].ring.rounds ?? 1 }); });
-    const g = e(), x = (s.x0 + s.x1) / 2, far = (q) => Math.hypot(Math.max(q.x0 + 12 - x, 0, x - q.x1 + 12), 2 * (q.y - s.y));
-    const at = list().filter((q) => !q.shut && !all.some((z) => z.id === q.id)).sort((a, b) => far(a) - far(b))[0];
-    if (walk) g.player.hp = g.player.maxHp;
-    else if (at) Object.assign(g.player, { x: Math.max(at.x0 + 12, Math.min(at.x1 - 12, x)), y: at.y, vx: 0, vy: 0, facing: x >= g.player.x ? 1 : -1, grounded: true, climbing: false, hanging: false, hp: g.player.maxHp });
-    const now = new Map(g.platforms.map((q) => [q.id, q]));
-    // (where it stands now: a moon's petal rises to him)
-    return all.filter((q) => { const z = now.get(q.id); return z && !gone(z) && Math.abs((q.x0 + q.x1) / 2 - x) < 700 && Math.abs(q.y - s.y) < 500; }).map((q) => ({ ...q, shut: false, y: now.get(q.id).y }));
-  }
-
-  /** `opened`: it has just opened, and is judged at the stage's own moment, not at the one all the others are */
-  function look(s, opened = false) {
-    const g = e(), p = g.player, at = g.gameTime, him = { x: p.x, y: p.y, vx: p.vx, vy: p.vy, grounded: p.grounded, climbing: p.climbing, hanging: p.hanging };
     const moved = frame(s);
-    // (one moment for every reading: what sways and drifts behind a floor goes by the game's clock, and where that stood when a run came here moved a
-    //  reading a little from run to run: 5-4, 0.55 or 0.56)
-    if (!opened) g.gameTime = 100;
     // (he is lifted out of the picture: his own body is not the floor)
     const y = p.y;
     p.y = s.y - 4000;
@@ -252,16 +175,19 @@
       u[0]++; if (rise >= 30) u[1]++;
       under.set(name, u);
     }
-    const res = { ...s, cam: [Math.round(g.camera.x), Math.round(g.camera.y)], moved, seen: near / cols, loose: loose / cols, under: [...under].sort((q, w) => w[1][0] - q[1][0]).slice(0, 3).map(([k, v]) => `${k} ${Math.round((100 * v[0]) / cols)}%`) };
+    const res = { ...s, moved, seen: near / cols, loose: loose / cols, under: [...under].sort((q, w) => w[1][0] - q[1][0]).slice(0, 3).map(([k, v]) => `${k} ${Math.round((100 * v[0]) / cols)}%`) };
     if (s.listed && !s.shut) {
-      const A = read(b).slice();
+      const A = read(b).slice(), keep = [g.platforms, g.drawPlats, g.paintedPlats], not = (q) => q.id !== s.id;
       g.render(); // the control: the same frame again
       const A2 = read(b).slice();
       // (the block taken away, World 5 fills the hole it leaves with a drop's dark mist: nothing he ever sees, and as dark as a floor's own lip. 5-2's ladder
       //  floor, 12-22: its edge as it was, the number down from 0.10 to 0.02 because the mist's colour had changed. So where no mist lies on
       //  this floor in play, the two pictures are compared without any)
       const C = clear(() => { settle(5); return read(b).slice(); });
-      const [B, D] = without(s, () => { settle(5); return [read(b).slice(), clear(() => { settle(5); return read(b).slice(); })]; });
+      g.platforms = keep[0].filter(not); g.drawPlats = keep[1].filter(not); g.paintedPlats = keep[2].filter(not);
+      settle(5);
+      const B = read(b).slice(), D = clear(() => { settle(5); return read(b).slice(); });
+      [g.platforms, g.drawPlats, g.paintedPlats] = keep;
       settle(5);
       let c = 0;
       for (let x = 0; x < b.w; x++) {
@@ -275,9 +201,7 @@
       res.with = c / cols;
     }
     p.y = y; g.gameTime = at;
-    // (one judged on his way walks on from where he was)
-    if (opened) Object.assign(p, him);
     return res;
   }
-  window.__floorsee = { list, plant, blind, back, steady, wait, look, frame, still(s) { const p = e().player; frame(s); settle(5); const u = e().canvas.toDataURL('image/jpeg', 0.85); void p; return { u, b: boxOf(s), W: e().canvas.width, H: e().canvas.height }; } };
+  window.__floorsee = { list, plant, look, frame, still(s) { const p = e().player; frame(s); settle(5); const u = e().canvas.toDataURL('image/jpeg', 0.85); void p; return { u, b: boxOf(s), W: e().canvas.width, H: e().canvas.height }; } };
 })();

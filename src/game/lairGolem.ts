@@ -9,11 +9,7 @@
  * of the idol) and front (screen space: vignette, dust, falling grit). The floor, ledges, pillars and lianas are in lairGolemObjects.ts.
  */
 import type { LairArena, LairView } from './lairArt.ts';
-import { fillAlong, keptGradient } from './artKit.ts';
-import { rand, stamp, unitLine, vignette } from './lairKit.ts';
-
-/** the hall's kept gradients (PERFORMANCE-RULES §2.3): the wall, the idol, the shafts and the two ranks of pillars, laid by the view */
-const HALL = {};
+import { rand, stamp } from './lairKit.ts';
 
 // ───────────────────────────── the awakening ─────────────────────────────
 
@@ -63,9 +59,13 @@ export function glyph(ctx: CanvasRenderingContext2D, x: number, y: number, s: nu
 /** the idol: a colossal carved face with a heavy brow, a broad nose and a mouth set in a long, calm line; the eyes are sockets of light */
 function drawIdol(ctx: CanvasRenderingContext2D, cx: number, cy: number, r: number, time: number, k: number) {
   // the great block it is carved from
+  const g = ctx.createLinearGradient(cx, cy - r * 1.4, cx, cy + r * 1.3);
+  g.addColorStop(0, '#1d2832');
+  g.addColorStop(1, '#0b1118');
+  ctx.fillStyle = g;
   ctx.beginPath();
   ctx.roundRect(cx - r * 0.95, cy - r * 1.25, r * 1.9, r * 2.5, r * 0.28);
-  fillAlong(ctx, keptGradient(HALL, 0, () => unitLine(ctx, [[0, '#1d2832'], [1, '#0b1118']])), cx, cy - r * 1.4, cx, cy + r * 1.3);
+  ctx.fill();
   ctx.strokeStyle = 'rgba(0, 0, 0, 0.5)';
   ctx.lineWidth = 3;
   ctx.stroke();
@@ -126,9 +126,12 @@ export function drawGolemBack(ctx: CanvasRenderingContext2D, v: LairView, a: Lai
   const k = awake;
   ctx.save();
   const baseY = a.floor - v.y;
-  ctx.beginPath();
-  ctx.rect(0, 0, v.vw, v.vh);
-  fillAlong(ctx, keptGradient(HALL, 1, () => unitLine(ctx, [[0, '#05080d'], [0.6, '#0b141d'], [1, '#08101a']])), 0, 0, 0, v.vh);
+  const sky = ctx.createLinearGradient(0, 0, 0, v.vh);
+  sky.addColorStop(0, '#05080d');
+  sky.addColorStop(0.6, '#0b141d');
+  sky.addColorStop(1, '#08101a');
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, v.vw, v.vh);
 
   const mid = (a.left + a.right) / 2;
   // the great idol on the far wall, drifting slowly against the fight, with the glow of its eyes washing the wall
@@ -141,17 +144,17 @@ export function drawGolemBack(ctx: CanvasRenderingContext2D, v: LairView, a: Lai
   for (let i = 0; i < 3; i++) {
     const sx = ((rand(i + 5) * v.vw * 1.2 - v.x * 0.12) % (v.vw + 200)) - 60;
     const w = 90 + rand(i + 9) * 70;
-    // (its breathing is the draw's alpha, so the light itself is made once)
-    const g = keptGradient(HALL, k > 0.5 ? 3 : 2, () => unitLine(ctx, [[0, `rgba(${k > 0.5 ? '150,200,255' : '120,170,220'}, 1)`], [1, 'rgba(120, 170, 220, 0)']]));
+    const g = ctx.createLinearGradient(sx, 0, sx + 80, baseY);
+    g.addColorStop(0, `rgba(${k > 0.5 ? '150,200,255' : '120,170,220'}, ${0.16 + 0.05 * Math.sin(time * 0.6 + i)})`);
+    g.addColorStop(1, 'rgba(120, 170, 220, 0)');
+    ctx.fillStyle = g;
     ctx.beginPath();
     ctx.moveTo(sx, 0);
     ctx.lineTo(sx + w, 0);
     ctx.lineTo(sx + w + 160, baseY);
     ctx.lineTo(sx + 110, baseY);
     ctx.closePath();
-    ctx.globalAlpha = 0.16 + 0.05 * Math.sin(time * 0.6 + i);
-    fillAlong(ctx, g, sx, 0, sx + 80, baseY);
-    ctx.globalAlpha = 1;
+    ctx.fill();
   }
 
   // two ranks of pillars, the far rank paler and smaller, each wrapped in glowing runes
@@ -164,16 +167,12 @@ export function drawGolemBack(ctx: CanvasRenderingContext2D, v: LairView, a: Lai
       const px = i * step - ((v.x * par) % step) + (rand(sd) - 0.5) * 40;
       // leave the wall clear around the idol so its face reads
       if (Math.abs(px - ix) < ir * (layer ? 0.9 : 1.05)) continue;
-      ctx.fillStyle = keptGradient(HALL, 4 + layer, () => {
-        const g = ctx.createLinearGradient(-w / 2, 0, w / 2, 0);
-        g.addColorStop(0, layer ? '#04070b' : '#0b121a');
-        g.addColorStop(0.5, layer ? '#0f1822' : '#18242f');
-        g.addColorStop(1, layer ? '#04070b' : '#0b121a');
-        return g;
-      });
-      ctx.translate(px, 0);
-      ctx.fillRect(-w / 2, -10, w, baseY + 40);
-      ctx.translate(-px, 0);
+      const g = ctx.createLinearGradient(px - w / 2, 0, px + w / 2, 0);
+      g.addColorStop(0, layer ? '#04070b' : '#0b121a');
+      g.addColorStop(0.5, layer ? '#0f1822' : '#18242f');
+      g.addColorStop(1, layer ? '#04070b' : '#0b121a');
+      ctx.fillStyle = g;
+      ctx.fillRect(px - w / 2, -10, w, baseY + 40);
       // bands of glyphs
       ctx.strokeStyle = `rgba(${runeRgb(k)}, ${(layer ? 0.32 : 0.2) + 0.25 * k})`;
       ctx.lineWidth = 1.6;
@@ -303,7 +302,11 @@ export function drawGolemWorld(ctx: CanvasRenderingContext2D, a: LairArena, view
 export function drawGolemFront(ctx: CanvasRenderingContext2D, v: LairView, time: number) {
   const k = awake;
   ctx.save();
-  vignette(ctx, v.vw, v.vh, 0.55, 0.38, Math.max(v.vw / v.vh, 1) * 0.78, '0,4,10', 0.6);
+  const vg = ctx.createRadialGradient(v.vw / 2, v.vh * 0.55, v.vh * 0.38, v.vw / 2, v.vh * 0.55, Math.max(v.vw, v.vh) * 0.78);
+  vg.addColorStop(0, 'rgba(0,0,0,0)');
+  vg.addColorStop(1, 'rgba(0, 4, 10, 0.6)');
+  ctx.fillStyle = vg;
+  ctx.fillRect(0, 0, v.vw, v.vh);
 
   // dust turning in the dark
   ctx.fillStyle = 'rgba(170, 205, 235, 0.35)';

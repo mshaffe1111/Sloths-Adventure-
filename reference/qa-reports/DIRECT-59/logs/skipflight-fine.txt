@@ -1,3 +1,0 @@
-# ENG-W5E's tools/engine/skipflight.ts (71d50c2ab) at finer heights: the widest gap his best flight lands across
-easy 195 up: 260 | 200 up: 251 | 205 up: 232 | 210 up: 214 | 214 up: 177 | 218 up: 0 | 222 up: 0 | 226 up: 0 | 230 up: 0
-normal 195 up: 0 | 200 up: 0 | 205 up: 0 | 210 up: 0 | 214 up: 0 | 218 up: 0 | 222 up: 0 | 226 up: 0 | 230 up: 0

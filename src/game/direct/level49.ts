@@ -333,9 +333,6 @@ function layout(setting: Setting): DirectLayout {
 
   // 5 the glide ledge, twice
   const S5 = START[5], glides = M.glide.at.map((a) => ({ g: [S5 + a.at, S5 + a.at + M.glide.gap] as const, stone: !!a.stone }));
-  /** the second and third glides start from bare wall, and the ledge he flies to is round the tower's side (Matt: "Dont know where to climb"; ENG-W5D's
-   *  waysee, 12-23): a petal hangs in the open on the line he flies, and one more where he goes out of sight. All four were this ring's own */
-  const overGlide = (i: 1 | 2) => [[70, 104], [150, 122]].map(([dx, up]) => ({ x: Math.round(glides[i].g[0] + dx), floor: ringY(5) - up, n: 1 }));
   const DB = doorRing(d[DOOR.r5]);
   const R5 = ring(5, glides.map((q) => [...(q.stone ? [hopOf(q.g[0])] : []), q.g]), DB.gap);
   beats.push({
@@ -344,7 +341,7 @@ function layout(setting: Setting): DirectLayout {
     climbs: [...R5.climbs, up(6)],
     says: [{ x: S5 + GLIDE_SAY.before, text: LINES_49.glide, teach: true, warn: true, band: [ringY(5) - 50, ringY(5) + GLIDE_SAY.under] }],
     flags: flags(5), hearts: hearts(5),
-    petals: [petal(S5 + 150, 5), petal(glides[0].g[1] + 300, 5, 1), petal(glides[1].g[1] + 420, 5, 1), petal(d[DOOR.r5].to! + 250, 5, 1), ...overGlide(1), ...overGlide(2)],
+    petals: [petal(S5 + 150, 5), petal(glides[0].g[1] + 300, 5), petal(glides[1].g[1] + 300, 5), petal(glides[2].g[1] + 150, 5, 1), petal(d[DOOR.r5].to! + 250, 5)],
   });
 
   // 6 the grown-up's ring: the dead end, the real door, the far face; the look down and the panel

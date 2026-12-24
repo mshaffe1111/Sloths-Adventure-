@@ -1,4 +1,0 @@
-1-2 1-6 1-10 2-4 2-8 3-2 3-6 3-10 4-4 4-8 5-2 5-6 5-10 6-4 6-8 7-2 7-6 7-10 8-4 8-8 9-2 9-6 9-10 10-4 10-8 
-lock: 25/25 stages unchanged
-lock: gen2 gained verdicts and drops (not hashed): 1-2, 1-6, 2-4, 6-4, 7-6, 8-8
-EXIT 0

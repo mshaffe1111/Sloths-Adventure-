@@ -10,8 +10,6 @@ import { drawW4 } from './w4Art.ts';
 import { COVER_LEN, type SkyPillar } from './sovereignFight.ts';
 import { screechBeak } from './sovereignSprite.ts';
 import { drawFx, drawFxAlong } from './bossFx.ts';
-import { glowOf } from './lairKit.ts';
-import { keptGradient } from './artKit.ts';
 
 let live: SkyPillar[] | null = null;
 /** the engine hands over the fight's pillars (null when the stage has none), so the lair can draw their cracks */
@@ -43,13 +41,11 @@ export function drawSkyPillar(ctx: CanvasRenderingContext2D, p: Platform, time: 
   const drawn = broken ? drawW4(ctx, 'pillarSnap', cx, floor + (W * 154) / 111 - p.height - 6, W) : drawW4(ctx, 'rockPillar', cx, floor + (W * 361) / 116 - p.height - 8, W);
   if (!drawn) {
     // before the World 4 pieces load: plain banded stone
-    ctx.fillStyle = keptGradient(p, 0, () => {
-      const g = ctx.createLinearGradient(p.x, 0, p.x + p.width, 0);
-      g.addColorStop(0, '#5b5168');
-      g.addColorStop(0.6, '#a39089');
-      g.addColorStop(1, '#d9b48f');
-      return g;
-    });
+    const g = ctx.createLinearGradient(p.x, 0, p.x + p.width, 0);
+    g.addColorStop(0, '#5b5168');
+    g.addColorStop(0.6, '#a39089');
+    g.addColorStop(1, '#d9b48f');
+    ctx.fillStyle = g;
     ctx.strokeStyle = '#2a1626';
     ctx.lineWidth = 2.6;
     ctx.beginPath();
@@ -94,18 +90,13 @@ export function drawSkyPillar(ctx: CanvasRenderingContext2D, p: Platform, time: 
   if (!broken && st.aimed) {
     const pulse = 0.55 + 0.45 * Math.sin(time * 16);
     ctx.save();
-    // (its glow is a picture made once for a rock this size, its pulse the draw's alpha: PERFORMANCE-RULES §2.2)
-    const rim = (c: CanvasRenderingContext2D) => {
-      c.lineWidth = 4;
-      c.beginPath();
-      c.roundRect(-6, -8, p.width + 12, p.height + 8, 10);
-      c.stroke();
-    };
-    ctx.globalAlpha = 0.5 + 0.4 * pulse;
-    ctx.translate(p.x, p.y);
-    glowOf(ctx, `sky rock ${p.width}x${p.height}`, { x: -8, y: -10, w: p.width + 16, h: p.height + 12 }, 'rgba(250, 204, 21, 0.9)', 14, rim);
-    ctx.strokeStyle = 'rgb(253, 224, 71)';
-    rim(ctx);
+    ctx.strokeStyle = `rgba(253, 224, 71, ${0.5 + 0.4 * pulse})`;
+    ctx.lineWidth = 4;
+    ctx.shadowColor = 'rgba(250, 204, 21, 0.9)';
+    ctx.shadowBlur = 14;
+    ctx.beginPath();
+    ctx.roundRect(p.x - 6, p.y - 8, p.width + 12, p.height + 8, 10);
+    ctx.stroke();
     ctx.restore();
   }
 }
@@ -268,7 +259,6 @@ export function drawScreechCue(ctx: CanvasRenderingContext2D, b: BossEntity, flo
 /** the posts of the two chime stands, px from the left fence (out of the way of the rocks and the storm) */
 export const CHIME_POSTS = [210, 1305] as const;
 
-const BACK_GLOW = 'rgba(134, 239, 172, 0.9)';
 /**
  * While she is stunned, her back is an opening too (bossDefs stompSpot): a ring of light over it and two chevrons pointing down, so
  * "land on her back" reads from up on a rock or a ledge.
@@ -284,31 +274,19 @@ export function drawBackCue(ctx: CanvasRenderingContext2D, b: BossEntity, spot: 
   ctx.globalAlpha = u * (0.5 + 0.4 * pulse);
   ctx.strokeStyle = '#bbf7d0';
   ctx.lineWidth = 3;
-  // (the glows of the ring and of a chevron are pictures made once: PERFORMANCE-RULES §2.2)
-  const ring = (c: CanvasRenderingContext2D) => {
-    c.lineWidth = 3;
-    c.beginPath();
-    c.ellipse(0, 0, spot.w * 0.42, 12, 0, 0, Math.PI * 2);
-    c.stroke();
-  };
-  const chevron = (c: CanvasRenderingContext2D) => {
-    c.lineWidth = 3.5;
-    c.beginPath();
-    c.moveTo(-10, -6);
-    c.lineTo(0, 3);
-    c.lineTo(10, -6);
-    c.stroke();
-  };
-  ctx.translate(cx, top + 6);
-  glowOf(ctx, `sky back ring ${spot.w}`, { x: -spot.w * 0.42 - 2, y: -14, w: spot.w * 0.84 + 4, h: 28 }, BACK_GLOW, 12, ring);
-  ring(ctx);
-  ctx.translate(0, -52);
+  ctx.shadowColor = 'rgba(134, 239, 172, 0.9)';
+  ctx.shadowBlur = 12;
+  ctx.beginPath();
+  ctx.ellipse(cx, top + 6, spot.w * 0.42, 12, 0, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.lineWidth = 3.5;
   for (let k = 0; k < 2; k++) {
-    const y = k * 16 + ((time * 30) % 16);
-    ctx.translate(0, y);
-    glowOf(ctx, 'sky back chevron', { x: -13, y: -9, w: 26, h: 16 }, BACK_GLOW, 12, chevron);
-    chevron(ctx);
-    ctx.translate(0, -y);
+    const y = top - 46 + k * 16 + ((time * 30) % 16);
+    ctx.beginPath();
+    ctx.moveTo(cx - 10, y - 6);
+    ctx.lineTo(cx, y + 3);
+    ctx.lineTo(cx + 10, y - 6);
+    ctx.stroke();
   }
   ctx.restore();
 }

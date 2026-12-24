@@ -100,16 +100,6 @@ for (const s of ['normal', 'easy'] as const) {
     assert.ok(until(sim, { left: true }, () => p.x < T.flower - 90, 4) && until(sim, { right: true }, () => p.grounded && p.y === T.high, 4) || p.y <= T.high + 1, `thrown up (${p.x.toFixed(0)}, ${p.y.toFixed(0)})`);
   });
 
-  test(`5-52 (${s}): he hops by the drawer and never stands still: Dot does it herself all the same, ${s === 'easy' ? 'by 6 s' : 'between 10 and 11 s'}, hops counted`, () => {
-    const sim = toy('tugs', s), r = rude(sim), T = TUG_ROW;
-    sim.stand(T.chest - 200, T.y0);
-    let t = 0, air = 0;
-    const step = r.view.w.tugs![0].step, inYet = () => sim.platforms.find((q) => q.id === step)!.broken;
-    for (; t < 30 && inYet(); t += 1 / 30) { const k = Math.round(t * 30) % 24; sim.frame({ press: k === 0, jump: k < 12 }); air += +!sim.p.grounded / 30; }
-    assert.ok(air > t * 0.4, `in the air ${air.toFixed(1)} of ${t.toFixed(1)} s`);
-    assert.ok(s === 'easy' ? t < 6 : t >= 10 && t <= 11, `out at ${t.toFixed(1)} s`);
-  });
-
   test(`5-52 (${s}): the drawer and the bare table are hard steps he cannot do without; respawned before the drawer it is back in, after it, it stays out`, () => {
     const sim = toy('tugs', s), p = sim.p, r = rude(sim), T = TUG_ROW, plat = (id?: number) => sim.platforms.find((q) => q.id === id)!;
     const step = r.view.w.tugs![0].step, bare = r.view.w.cloths![0].bare;
@@ -207,17 +197,4 @@ for (const [name, x, y, far, sits] of [
   // (and the room itself stands fresh)
   const v = rude(b.sim).view.pourers.at(-1)!;
   assert.ok(v.phase === 'rest' && v.t === 0, `${v.phase} ${v.t}`);
-});
-
-test('the bot: set down past an open flower, in the pocket under its ledge, he hops back onto it and is thrown up (it leaned on the wood until time ran out: DIRECT-56, 5-6)', async () => {
-  const { rudeBotStep } = await import('../../tools/inspect/rudeBot.ts');
-  const sim = toy('butlers', 'easy'), p = sim.p, r = rude(sim), f = r.view.w.thirsty![0];
-  Object.assign(r.view.thirsty[0], { drunk: 9, up: 9 });
-  sim.frame();
-  const led = sim.platforms.filter((q) => q.type === 'solid' && q.y < f.y - 150 && q.x > f.x).sort((a, b) => a.x - b.x)[0];
-  sim.stand(led.x - 20, f.y);
-  const bot = { e: sim.e, sim, seed: 1 };
-  let t = 0;
-  for (; t < 12 && !(p.grounded && p.y <= led.y + 1); t += 1 / 30) sim.frame(rudeBotStep(bot) ?? {});
-  assert.ok(p.grounded && p.y <= led.y + 1, `up on the ledge (${p.x.toFixed(0)}, ${p.y.toFixed(0)}; ledge ${led.x}, ${led.y})`);
 });

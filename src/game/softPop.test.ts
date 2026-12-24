@@ -6,7 +6,6 @@
  *   1 a pit, high banks both ends: he stands up where he sat, is not sat again at once, and walks away    2 one end clear: that end
  *   3 a drop at the end he came from: the other end    4 a wide soft floor: never flung down its length    5 a plain bed: as ever
  *   6 every soft floor and bed of every hand-made World 5 level (a level is read as it joins)
- *   7 a chair, which chooses its own landing, asks the same check: with a wall before it he stands up in his seat
  */
 import './headlessDom.ts';
 import { test } from 'node:test';
@@ -18,8 +17,6 @@ import { RealPlay, withFixtureConfig } from './realPlay.ts';
 import { setDifficulty } from './difficulty.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { SOFT } from './w5Kit.ts';
-import { CHAIRS, chairParts, type ChairState, type ChairStretch } from './w5Chairs.ts';
-import { LADDER_TOY, ladderToyLayout } from './direct/chairsHarness.ts';
 import type { Platform } from './types.ts';
 
 type Setting = 'normal' | 'easy';
@@ -74,8 +71,7 @@ function pop(id: string, pid: number, at: number, dir: 1 | -1, after?: (sim: Rea
   after?.(sim);
   return out;
 }
-// (a moonflower's petals are not in it: one folds away under him, and he is meant to be sat again while he stays: w5Moon.test.ts)
-const softOf = (id: string) => E(new RealPlay(id, 1)).platforms.filter((q) => q.soft && !q.rises).map((q) => q.id);
+const softOf = (id: string) => E(new RealPlay(id, 1)).platforms.filter((q) => q.soft).map((q) => q.id);
 const bad = (r: Pop) => !r.freed || r.blocked || r.fell || r.again;
 
 /** every sit on the one soft floor of a layout */
@@ -139,37 +135,4 @@ test('6 every soft floor and bed of every hand-made World 5 level: no pop into a
     assert.deepEqual(out, [], `${id} ${s}`);
   }
   setDifficulty('normal');
-});
-
-test('7 a chair with a wall before its seat: never into the wall', () => {
-  type View = ReadonlyArray<{ row: ChairStretch; st: { chairs: ChairState[] } }>;
-  for (const s of SETTINGS) {
-    DIRECT_LEVELS[LADDER_TOY] = { id: LADDER_TOY, layouts: [{ normal: ladderToyLayout('normal'), easy: ladderToyLayout('easy') }] };
-    setDifficulty(s);
-    try {
-      withFixtureConfig(threadFixtureLevel(LADDER_TOY), () => {
-        const sim = new RealPlay(LADDER_TOY, 1);
-        sim.frame();
-        const view = () => (E(sim).w5 as unknown as { chairs: { view: View } }).chairs.view, k = view().findIndex((v) => v.row.ladder), row = view()[k].row;
-        const x = row.ladder!.x - CHAIRS.w / 2 - 10, { seat } = chairParts(row, { x, face: 1 });
-        sim.stand(x, row.y);
-        sim.frame();
-        for (let i = 0; i < 40 && !E(sim).w5.held; i++) {
-          Object.assign(view()[k].st.chairs[0], { x, face: 1, phase: 'stand', t: 0, from: x, to: x });
-          Object.assign(sim.p, { x: (seat.x0 + seat.x1) / 2, y: seat.y, vx: 0, vy: 0, grounded: true, facing: -1 });
-          E(sim).w5.moved = true;
-          sim.frame();
-        }
-        assert.ok(E(sim).w5.held, `${s}: the chair has him`);
-        for (let i = 0; i < 30 * 7 && E(sim).w5.held; i++) sim.frame(Math.floor(i / 4) % 2 ? { left: true } : { right: true });
-        for (let i = 0; i < 20; i++) {
-          sim.frame();
-          assert.ok(!inBlock(sim) && sim.p.y < row.y + 30, `${s}: at ${Math.round(sim.p.x)}, ${Math.round(sim.p.y)} (the wall at ${row.ladder!.x})`);
-        }
-      });
-    } finally {
-      delete DIRECT_LEVELS[LADDER_TOY];
-      setDifficulty('normal');
-    }
-  }
 });

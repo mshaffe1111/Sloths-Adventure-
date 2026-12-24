@@ -123,30 +123,6 @@ export function keptGradient(owner: object, key: number, make: () => CanvasGradi
 const keptGrads = new WeakMap<object, Map<number, CanvasGradient>>();
 
 /**
- * Fill the current path with a kept gradient made on the unit line (0,0) to (0,1), laid from (x0, y0) to (x1, y1): the same paint as a
- * gradient made there, with none made. The path is drawn where it stands; only the gradient moves with the transform.
- */
-export function fillAlong(ctx: CanvasRenderingContext2D, g: CanvasGradient, x0: number, y0: number, x1: number, y1: number) {
-  const dx = x1 - x0;
-  const dy = y1 - y0;
-  const q = dx * dx + dy * dy;
-  // (a gradient of no length paints nothing)
-  if (!(q > 1e-9)) return;
-  ctx.fillStyle = g;
-  ctx.transform(dy, -dx, dx, dy, x0, y0);
-  ctx.fill();
-  ctx.transform(dy / q, dx / q, -dx / q, dy / q, (dx * y0 - dy * x0) / q, -(dx * x0 + dy * y0) / q);
-}
-
-/** Fill the current path with a kept glow made round the origin, laid at (x, y) and `s` times its size. */
-export function fillAt(ctx: CanvasRenderingContext2D, g: CanvasGradient, x: number, y: number, s = 1) {
-  ctx.fillStyle = g;
-  ctx.transform(s, 0, 0, s, x, y);
-  ctx.fill();
-  ctx.transform(1 / s, 0, 0, 1 / s, -x / s, -y / s);
-}
-
-/**
  * The scale a picture is baked at for a draw at `k` device px a unit: the next step up on a ladder of square roots of 2, so a camera zoom
  * or a quality step inside one step reuses the bake (drawn 0.71-1x, never enlarged) instead of baking again in the middle of play.
  */
@@ -205,32 +181,23 @@ export function drawCrown(
   circles.push([cx, cy - ry * 0.08, m * 0.62]);
   circles.push([cx - rx * 0.28, cy - ry * 0.2, m * 0.45]);
 
-  // (the lobes of one colour are one path and one fill where that paints the same: opaqueMerge)
-  const merge = opaqueMerge(ctx, t.dark, t.mid) && opaqueMerge(ctx, t.light);
   const disc = (x: number, y: number, rad: number) => {
-    if (merge) ctx.moveTo(x + rad, y);
-    else ctx.beginPath();
+    ctx.beginPath();
     ctx.arc(x, y, rad, 0, Math.PI * 2);
-    if (!merge) ctx.fill();
+    ctx.fill();
   };
   // 1. shadow silhouette
   ctx.fillStyle = t.dark;
-  if (merge) ctx.beginPath();
   for (const [x, y, rad] of circles) disc(x + rad * 0.04, y + rad * 0.1, rad * 1.04);
-  if (merge) ctx.fill();
   // 2. body
   ctx.fillStyle = t.mid;
-  if (merge) ctx.beginPath();
   for (const [x, y, rad] of circles) disc(x - rad * 0.05, y - rad * 0.07, rad * 0.9);
-  if (merge) ctx.fill();
   // 3. light side
   ctx.fillStyle = t.light;
-  if (merge) ctx.beginPath();
   for (const [x, y, rad] of circles) {
     if (y > cy + ry * 0.18) continue;
     disc(x - rad * 0.18, y - rad * 0.24, rad * 0.62);
   }
-  if (merge) ctx.fill();
   // 4. hot highlights
   ctx.strokeStyle = t.hi;
   ctx.globalAlpha = 0.6;
@@ -263,22 +230,6 @@ export function drawCrown(
   }
 }
 
-/** a tone's two leaflet gradients (the side away from the light, the side toward it), on the unit line: kept with the tone */
-const leafletGrads = new WeakMap<Tone, [CanvasGradient, CanvasGradient]>();
-function leafletPair(ctx: CanvasRenderingContext2D, t: Tone): [CanvasGradient, CanvasGradient] {
-  let pair = leafletGrads.get(t);
-  if (!pair) {
-    const up = ctx.createLinearGradient(0, 0, 0, 1);
-    up.addColorStop(0, t.light);
-    up.addColorStop(1, t.mid);
-    const down = ctx.createLinearGradient(0, 0, 0, 1);
-    down.addColorStop(0, t.mid);
-    down.addColorStop(1, t.dark);
-    leafletGrads.set(t, (pair = [up, down]));
-  }
-  return pair;
-}
-
 /** Palm / fern frond: a curved rib with tapering leaflets. */
 export function drawFrond(
   ctx: CanvasRenderingContext2D,
@@ -302,7 +253,6 @@ export function drawFrond(
     const dy = 2 * (1 - u) * (cy - y) + 2 * u * (ty - cy);
     return [mx, my, Math.atan2(dy, dx)];
   };
-  const pair = leafletPair(ctx, t);
   for (let side = -1; side <= 1; side += 2) {
     for (let i = 1; i <= leaflets; i++) {
       const u = i / (leaflets + 1);
@@ -311,11 +261,15 @@ export function drawFrond(
       const la = a + side * (1.1 - u * 0.45);
       const ex = px + Math.cos(la) * ll;
       const ey = py + Math.sin(la) * ll + ll * 0.18;
+      const g = ctx.createLinearGradient(px, py, ex, ey);
+      g.addColorStop(0, side < 0 ? t.light : t.mid);
+      g.addColorStop(1, side < 0 ? t.mid : t.dark);
+      ctx.fillStyle = g;
       ctx.beginPath();
       ctx.moveTo(px, py);
       ctx.quadraticCurveTo((px + ex) / 2 + Math.cos(la - side * 1.57) * ll * 0.16, (py + ey) / 2 + Math.sin(la - side * 1.57) * ll * 0.16, ex, ey);
       ctx.quadraticCurveTo((px + ex) / 2 + Math.cos(la + side * 1.57) * ll * 0.1, (py + ey) / 2 + Math.sin(la + side * 1.57) * ll * 0.1, px, py);
-      fillAlong(ctx, side < 0 ? pair[0] : pair[1], px, py, ex, ey);
+      ctx.fill();
     }
   }
   ctx.strokeStyle = t.deep;
