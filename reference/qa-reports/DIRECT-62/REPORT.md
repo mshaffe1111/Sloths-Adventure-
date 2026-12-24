@@ -8,8 +8,8 @@
 |---|---|---|
 | 4: a white block for a waterfall | 1 (prologue 57) | its own cliffs and falls (stories/worlds-3-and-4-in-the-player.jpg) |
 | 3: flat cones, dotted lines | 8 (the horn memory) | its own painting, and 3-4's painted glow threads from the ceiling (storyThreads.ts) |
-| 8: a drawn moon | 83 sideways, 2 upright | next |
-| 9: a drawn volcano | 49 | after it |
+| 8: a drawn moon, the second in the sky | 83 sideways, 2 upright | out; the painting's own stays, upright it stands big behind the trees (stories/world-8-one-moon.jpg, world-8-all-83.jpg) |
+| 9: a drawn volcano | 49 | shown to the lead as it is, with a trial that is not in the code (stories/world-9-as-it-is-and-a-trial.jpg): its painting has a real one |
 | 2: a drawn river with stones | 39 sideways | after that |
 
 The state before it:

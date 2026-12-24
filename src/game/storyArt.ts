@@ -1144,29 +1144,7 @@ function drawSetPiece(ctx: CanvasRenderingContext2D, world: number, mood: StoryS
     }
     // (World 7 has none: its painting's own ruins are the picture. No last case for whoever has none: World 7 fell into World 1's sun shafts for an afternoon, 12-24)
     case 8: {
-      // huge moon
-      const mx = w * 0.78;
-      const my = h * 0.2;
-      const mg = ctx.createRadialGradient(mx, my, 20, mx, my, 220);
-      mg.addColorStop(0, 'rgba(230, 235, 255, 0.55)');
-      mg.addColorStop(1, 'rgba(230, 235, 255, 0)');
-      ctx.fillStyle = mg;
-      ctx.beginPath();
-      ctx.arc(mx, my, 220, 0, Math.PI * 2);
-      ctx.fill();
-      const md = ctx.createRadialGradient(mx - 14, my - 14, 6, mx, my, 70);
-      md.addColorStop(0, '#fffff0');
-      md.addColorStop(1, '#cfd6ee');
-      ctx.fillStyle = md;
-      ctx.beginPath();
-      ctx.arc(mx, my, 66, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = 'rgba(150, 160, 200, 0.35)';
-      [[-20, -8, 12], [14, 16, 9], [8, -26, 7]].forEach(([dx, dy, r]) => {
-        ctx.beginPath();
-        ctx.arc(mx + dx, my + dy, r, 0, Math.PI * 2);
-        ctx.fill();
-      });
+      // fireflies (the moon is the painting's own: a drawn one hung beside it, a second moon, till 12-24)
       for (let i = 0; i < 26; i++) {
         const fx = ((Math.sin(i * 12.9) * 0.5 + 0.5) * w + Math.sin(t * 0.6 + i) * 18) % w;
         const fy = h * 0.25 + (Math.cos(i * 7.7) * 0.5 + 0.5) * h * 0.5;
