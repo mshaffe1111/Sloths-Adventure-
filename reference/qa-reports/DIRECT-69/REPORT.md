@@ -60,10 +60,10 @@ Table: `reference/qa-reports/ENG-BOTS2/whole-levels/6-9-018ea0485.txt` on t-eng-
 - Light and dark: every leaf he opens lets light in on somebody or, once, on nobody; the gray turns to water only under it.
 - Where it glows he can stand: a rim of lit moss on every top in the dark, roots and broken trees too.
 - What can hurt him is seen first: rings before what comes up, both roots of the letting go from the ledge (sideways) or as he hangs (upright).
-- Rough and named: the heron, the turtles, the calf and the old manatee are drawn, not painted, and stand by painted ones (open item 1).
+- The friends are the same painted ones as in 6-3; Pokey is in front of them where he stands among them, and both turtles' faces show beside him.
 
 ## Open, with others
-1. The heron, the turtles, the calf, the old manatee and the jackfruit are drawn, not painted: ART-W6's list.
+1. The friends are painted (ART-W6, 12-23): `stills/friends-upright.jpg`, `stills/friends-sideways.jpg`. A better flipper and tail for the manatee come under the same names. The jackfruit is still drawn. OWED: inventory rows for both sheets.
 2. Frame time upright: not settled. The earlier numbers were taken with the roof shut (ENG-LIGHT, 7:10 PM) and do not count; ENG-W6MUD measures it again with the leaves really pulled. The limit is 1.2 times 4-3.
 3. `artUse.test.ts`: World 5's pictures (ENG-W6A's note): red on eight pictures of World 5, none of this level's.
 4. The pale gray plume on both great trunks (READ-2) is the moss cushion the claw root piece grows on a trunk's edge (`pieces/clawRootPiece.ts` GROWS 'moss', b4545f840): its builder's.
