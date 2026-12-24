@@ -3,7 +3,7 @@ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece
 import { drawHeroSloth } from '../vectorArt.ts';
 import { drawBaby, drawMonkey, eyePair } from '../troopArt.ts';
 import { sound } from '../audio.ts';
-import { TROOP, flyStep, hangAt, leanIn, openFor, type Fly } from '../troop.ts';
+import { LINGERS, TROOP, flyStep, hangAt, leanIn, openFor, type Fly } from '../troop.ts';
 import { BABIES, MOTHERS, babyThrow, beatFor, comesTo, nearMother, type BabiesRow } from '../babies.ts';
 
 export interface BabyLog { t: number; what: 'hangs' | 'asks' | 'throw' | 'caught' | 'bonk' | 'dropped' | 'holdsOn' | 'down' | 'home'; who: number }
@@ -34,6 +34,10 @@ export class BabiesPiece implements StagePiece {
   private kept = 0;
   private idle = 0;
   private long = 0;
+  private lingers = 0;
+  /** a thumb still held from the last throw */
+  private old: -1 | 0 | 1 = 0;
+  private thumb: -1 | 0 | 1 = 0;
   private fresh = false;
   private held = 0;
   private since = 0;
@@ -64,10 +68,11 @@ export class BabiesPiece implements StagePiece {
 
   step(dt: number, host: PieceHost) {
     const p = host.player, r = this.row, t = host.t, thumb = host.held ?? { steer: 0, jump: false }, flick = thumb.jump && !this.wasDown;
-    this.wasDown = thumb.jump;
+    this.wasDown = thumb.jump; this.thumb = thumb.steer;
     this.since += dt;
     if (this.part === 'wait') {
-      if (p.grounded && Math.abs(p.x - r.x) < 40 && Math.abs(p.y - r.floor) < 6) { this.part = 'climb'; this.since = 0; this.x0 = p.x; this.y0 = p.y; this.phase = Math.PI; this.wide = 0; sound.playVineGrab(); this.say('hangs', 0, t); }
+      // (standing under it, or over in a leap: nobody gets past his own turn)
+      if (Math.abs(p.x - r.x) < 40 && p.y > r.y - 420 && p.y < r.floor + 6) { this.part = 'climb'; this.since = 0; this.x0 = p.x; this.y0 = p.y; this.phase = Math.PI; this.wide = 0; sound.playVineGrab(); this.say('hangs', 0, t); }
     } else if (this.part === 'climb') {
       if (this.since > 0.55) { this.part = 'throws'; this.since = 0; this.got = 0; }
     } else if (this.part === 'throws' || this.part === 'slows') {
@@ -77,13 +82,17 @@ export class BabiesPiece implements StagePiece {
       // (a high one is awake and he does not lean: she stretches down for him, and cannot; and after a long while he leans by himself)
       if (this.open >= 2 && !thumb.steer && this.part === 'throws' && !this.last) this.idle += dt; else this.idle = 0;
       if (this.idle > BABIES.does + BABIES.keep) this.idle = 0;
-      const steer = thumb.steer || (this.idle > BABIES.does ? 1 : 0);
-      this.lean = leanIn(this.lean, steer, dt);
+      // (as in the monkeys' hands: a lean goes with the baby it threw, and one thumb alone can hold to the side, and then flick)
+      if (this.old && (thumb.steer !== this.old || this.open >= 2)) this.old = 0;
+      const mine = this.old ? 0 : thumb.steer, steer = mine || (this.idle > BABIES.does ? 1 : 0);
+      this.lingers = mine ? LINGERS : Math.max(0, this.lingers - dt);
+      const later = (s: number) => (steer ? leanIn(this.lean, 1, s) : leanIn(this.lean, 0, Math.max(0, s - this.lingers)));
+      this.lean = later(dt);
       if (!this.fly) this.got += dt;
       const ready = !this.fly && this.got >= BABIES.drop;
       const heard = this.asks;
       // (she asks as the next one is still dropping into his arms; and one who drops in the middle of a moment is not asked for in that one: there is no time to see it)
-      const soon = this.part === 'throws' && !this.fly && [0, 0.25, 0.5, 0.75, 1].some((q) => comesTo(r, babyThrow(r, this.phase + w * q * TROOP.sees, leanIn(this.lean, steer, q * TROOP.sees))).by === this.open);
+      const soon = this.part === 'throws' && !this.fly && [0, 0.25, 0.5, 0.75, 1].some((q) => comesTo(r, babyThrow(r, this.phase + w * q * TROOP.sees, later(q * TROOP.sees))).by === this.open);
       if (this.got < 0.1) this.fresh = soon; else if (!soon) this.fresh = false;
       this.asks = soon && !this.fresh;
       if (flick && !ready && !this.fly) this.kept = t + BABIES.drop + TROOP.keeps;
@@ -92,10 +101,10 @@ export class BabiesPiece implements StagePiece {
         // (the last one: he lets go, and she does not)
         this.held += dt;
         if (flick) { this.flicks++; sound.playBounce(); this.say('holdsOn', this.flicks, t); }
-        if (this.flicks >= BABIES.holds || (this.held > BABIES.holdsFor && this.flicks > 0)) { this.part = 'slows'; this.since = 0; }
+        if (this.flicks >= BABIES.holds || this.held > (this.flicks > 0 ? BABIES.holdsFor : BABIES.holdsFor * 2)) { this.part = 'slows'; this.since = 0; }
       } else if (ready && this.part === 'throws' && (flick || this.kept)) {
         // (flicked a little too soon: he holds on to it till the moment, as the monkeys do)
-        const lands = (s: number) => comesTo(r, babyThrow(r, this.phase + w * s, leanIn(this.lean, steer, s))).by === this.open;
+        const lands = (s: number) => comesTo(r, babyThrow(r, this.phase + w * s, later(s))).by === this.open;
         if (!this.kept && !lands(0)) for (let s = 0.05; s <= TROOP.keeps && !this.kept; s += 0.05) if (lands(s)) this.kept = t + s + 0.1;
         if (this.kept && !lands(0) && t <= this.kept) return this.rest(dt, host);
         this.kept = 0;
@@ -117,7 +126,7 @@ export class BabiesPiece implements StagePiece {
       flyStep(q, dt); q.turn += dt * 9 * Math.sign(q.vx || 1);
       const by = nearMother(r, q);
       if (by >= 0 && by === this.open) {
-        this.fly = null; this.got = 0; this.caught++; this.on[by]++; this.say('caught', by, t); sound.playFlowerPickup(this.caught); this.wake();
+        this.fly = null; this.got = 0; this.caught++; this.on[by]++; this.say('caught', by, t); sound.playFlowerPickup(this.caught); this.wake(); this.old = this.thumb; this.lean = 0; this.lingers = 0;
       } else if (by >= 0) {
         // (shut eyes don't catch: she bounces off, delighted)
         this.fly = null; this.got = 0; this.bonk[by] = 1; this.loose.push({ x: q.x, y: q.y, vx: -q.vx * 0.35, vy: -260, turn: q.turn, t: 0 }); this.say('bonk', by, t); sound.playBounce();

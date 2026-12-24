@@ -2,14 +2,15 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import './headlessDom.ts';
-import { TROOP, moments, onward, whirlAt, type MonkeyRow } from './troop.ts';
+import { beatOf, chainThrow, nearHer } from './chain.ts';
+import { TROOP, flown, moments, onward, whirlAt, type MonkeyRow } from './troop.ts';
 import { MOTHERS, babyThrow, comesTo } from './babies.ts';
 import { TROOP_TOY, troopPartLayout, troopWholeLayout } from './direct/troopHarness.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import type { TroopPiece } from './pieces/troopPiece.ts';
 
 const rows = troopWholeLayout('normal').beats[0].troop!.monkeys, awake: MonkeyRow[] = rows.map((m) => ({ ...m, dozes: undefined }));
-const holds = awake.map((m, i) => ({ m, i })).filter(({ m }) => !m.sits && !m.asleep && !m.back);
+const holds = awake.map((m, i) => ({ m, i })).filter(({ m }) => !m.sits && !m.asleep && !m.back && !m.chain);
 
 test('from every pair of hands there is a moment to let go, long enough for a thumb, and it comes round in time', () => {
   assert.ok(TROOP.T <= 1.5, 'a longer wait is a fault (w8-picks.md)');
@@ -74,4 +75,14 @@ test('in the engine: he is scooped up, a flick a little too soon is kept for the
   assert.equal(play((t, held) => { if (t.next === 1 && Number.isNaN(asked)) asked = held; return held > asked + 0.1; }), 'catch 1, throw 1, catch 2');
   // (long after the swing has turned: he goes where he goes)
   assert.match(play((_t, held) => held > 1.45), /^catch 1, throw 1, (down|miss) 1$/);
+});
+
+test('the chain: from each who is on, there is time to grab the next as he comes past her, and the whole of it, let go at once, comes down on the far bough', () => {
+  for (const m of rows) if (m.chain) {
+    m.chain.joins.forEach((_, k) => { let n = 0; for (let s = 0; s < 1; s += 0.01) if (nearHer(m.chain!, k, s * Math.PI * 2)) n++; assert.ok((n / 100) * beatOf(k + 1) > 0.42, `number ${k + 2}: ${((n / 100) * beatOf(k + 1)).toFixed(2)} s`); });
+    const i = rows.indexOf(m), T = beatOf(m.chain.joins.length + 1); let n = 0;
+    for (let s = 0; s < 1; s += 0.01) if (onward(rows, i).includes(flown(rows, i, chainThrow(m, m.chain, s * Math.PI * 2), 0, 4.5).by)) n++;
+    assert.ok((n / 100) * T > 0.3, `${m.chain.all ? 'all of it' : 'him'}: ${((n / 100) * T).toFixed(2)} s`);
+  }
+  assert.equal(rows.filter((m) => m.chain).length, 2);
 });
