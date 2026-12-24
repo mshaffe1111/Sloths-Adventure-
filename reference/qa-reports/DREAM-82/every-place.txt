@@ -1,0 +1,120 @@
+normal flower 0 nothing under it awake
+normal flower 1 nothing under it asleep
+normal places he can come to: 63 ; the last flower reached: true ; LOCKED IN: flower 0 dream -> (falls, and hangs on that flower again as he came to it) | flower 1 awake -> nowhere
+   awake 60,700 -> flower 0 awake
+   awake 1370,690 -> flower 1 awake | awake 1690,630 | awake 1950,690 | flower 2 awake | flower 0 awake
+   awake 1690,630 -> flower 1 awake | flower 2 awake | awake 2280,690 | awake 1370,690 | awake 1950,690
+   awake 1950,690 -> awake 1690,630 | awake 2600,900 | flower 1 awake | awake 2280,690 | awake 1370,690 | flower 2 awake
+   awake 2600,900 -> flower 3 awake
+   awake 3500,660 -> flower 4 awake | flower 5 awake | flower 3 awake | awake 2600,900 | awake 4030,900
+   awake 3934,785 -> awake 3500,660
+   awake 4030,900 -> awake 3934,785
+   awake 4825,870 -> flower 6 awake | awake 4030,900
+   awake 5060,640 -> flower 8 awake | flower 7 awake | flower 6 awake | awake 4825,870 | left at the fruit
+   awake 6250,400 -> awake 5060,640 | awake 6645,400 | flower 8 awake | awake 6465,900
+   awake 6465,900 -> flower 9 awake
+   awake 6645,400 -> flower 10 awake | awake 6465,900 | awake 5060,640 | awake 6250,400 | flower 9 awake
+   awake 2280,690 -> flower 2 awake | awake 2600,900 | flower 3 awake | awake 1950,690
+   dream 560,740 -> dream 940,660 | flower 0 dream
+   dream 940,660 -> flower 0 dream | flower 1 dream | dream 560,740
+   dream 2040,690 -> dream 2670,640 | dream 2280,690 | flower 2 dream | flower 1 dream
+   dream 2670,640 -> dream 2280,690 | dream 2960,570 | flower 2 dream | dream 3150,660 | flower 3 dream | dream 2040,690
+   dream 2960,570 -> dream 2670,640 | flower 3 dream | flower 4 dream | dream 2280,690 | dream 3600,690 | dream 3150,660
+   dream 3150,660 -> dream 2960,570 | flower 3 dream | flower 4 dream | dream 2670,640 | dream 3600,690
+   dream 3297,830 -> flower 3 dream | dream 3600,690 | dream 3150,660
+   dream 3600,690 -> flower 4 dream | flower 5 dream | flower 3 dream | dream 3990,610 | dream 3297,830 | dream 3150,660
+   dream 3990,610 -> flower 5 dream | dream 4470,610 | flower 4 dream | dream 4815,830 | dream 4280,635 | flower 6 dream | dream 3600,690
+   dream 4280,635 -> flower 5 dream | flower 6 dream | dream 4815,830 | dream 4470,610 | dream 3600,690
+   dream 4470,610 -> flower 5 dream | dream 5320,690 | flower 6 dream | dream 3990,610 | dream 4280,635
+   dream 4815,830 -> flower 6 dream
+   dream 5320,690 -> flower 8 dream | flower 6 dream | flower 7 dream | dream 4815,830 | dream 5690,780 | dream 5560,775
+   dream 5560,775 -> dream 5320,690 | dream 5690,780 | flower 8 dream | flower 7 dream | dream 6090,760 | dream 5950,740
+   dream 5690,780 -> dream 5560,775 | dream 5950,740 | dream 5320,690 | dream 6090,760 | flower 8 dream | dream 6330,850 | flower 9 dream | dream 6470,930
+   dream 5950,740 -> flower 8 dream | flower 9 dream | dream 6330,850 | dream 6090,760 | dream 5690,780 | dream 5320,690 | dream 6470,930
+   dream 6090,760 -> dream 5690,780 | dream 6330,850 | flower 8 dream | dream 5560,775 | flower 9 dream | dream 6470,930 | dream 5950,740
+   dream 6330,850 -> dream 5950,740 | flower 9 dream | dream 6090,760
+   dream 6470,930 -> flower 9 dream | dream 6330,850 | dream 6090,760
+   dream 2280,690 -> flower 2 dream | dream 2670,640 | dream 3297,830 | dream 2040,690
+   flower 0 awake -> dream 560,740
+   flower 1 dream -> awake 1370,690
+   flower 2 awake -> dream 2040,690
+   flower 2 dream -> awake 1950,690 | awake 1950,690 + tapir at 2150
+   awake 1950,690 + tapir at 2150 -> flower 1 awake | awake 2280,690 | awake 1370,690 | flower 2 awake | awake 1690,630
+   flower 3 awake -> dream 3297,830
+   flower 3 dream -> awake 2600,900 | awake 2600,900 + tapir at 3372
+   awake 2600,900 + tapir at 3372 -> awake 3500,660 | flower 3 awake
+   flower 4 awake -> dream 3600,690
+   flower 4 dream -> awake 3500,660 | awake 3500,660 + tapir at 3720
+   awake 3500,660 + tapir at 3720 -> awake 2600,900 | flower 5 awake | flower 3 awake | flower 4 awake | awake 4030,900
+   flower 5 awake -> dream 3990,610
+   flower 5 dream -> awake 4030,900 | awake 4030,900 + tapir at 4105
+   awake 4030,900 + tapir at 4105 -> awake 3500,660 | awake 3934,785 | awake 4825,870
+   flower 6 awake -> dream 4815,830
+   flower 6 dream -> awake 4825,870 | awake 4825,870 + tapir at 4890
+   awake 4825,870 + tapir at 4890 -> flower 6 awake | awake 5060,640 | awake 4030,900
+   flower 7 awake -> dream 5320,690
+   flower 7 dream -> awake 5060,640 | awake 5060,640 + tapir at 5410
+   awake 5060,640 + tapir at 5410 -> flower 7 awake | flower 8 awake | awake 4825,870 | flower 6 awake
+   flower 8 awake -> dream 5690,780
+   flower 8 dream -> awake 5060,640 | awake 5060,640 + tapir at 5790
+   awake 5060,640 + tapir at 5790 -> flower 7 awake | flower 8 awake
+   flower 9 awake -> dream 6470,930
+   flower 9 dream -> awake 6465,900 | awake 6465,900 + tapir at 6545
+   awake 6465,900 + tapir at 6545 -> flower 9 awake
+   left at the fruit -> flower 8 awake | awake 6250,400 | awake 5060,640
+easy flower 0 nothing under it awake
+easy flower 1 nothing under it asleep
+easy places he can come to: 54 ; the last flower reached: true ; LOCKED IN: flower 0 dream -> (falls, and hangs on that flower again as he came to it) | flower 1 awake -> nowhere
+   awake 60,700 -> flower 0 awake
+   awake 1370,690 -> flower 1 awake | awake 1690,630 | awake 1950,690 | flower 2 awake | flower 0 awake
+   awake 1690,630 -> flower 1 awake | flower 2 awake | awake 2280,690 | awake 1370,690 | awake 1950,690
+   awake 1950,690 -> awake 1690,630 | awake 2600,900 | flower 1 awake | awake 2280,690 | awake 1370,690 | flower 2 awake
+   awake 2600,900 -> flower 3 awake | awake 2280,690
+   awake 3500,660 -> flower 4 awake | flower 3 awake | awake 2600,900
+   awake 3934,785 -> awake 3500,660
+   awake 4825,870 -> flower 5 awake
+   awake 5060,640 -> flower 7 awake | flower 6 awake | flower 5 awake | awake 4825,870 | left at the fruit
+   awake 6250,400 -> awake 5060,640 | awake 6645,400 | flower 7 awake | flower 8 awake
+   awake 6645,400 -> flower 8 awake | awake 6250,400 | awake 5060,640 | flower 7 awake
+   awake 2280,690 -> flower 2 awake | awake 2600,900 | flower 3 awake | awake 1950,690
+   dream 560,740 -> dream 940,660 | flower 0 dream | flower 1 dream
+   dream 940,660 -> flower 0 dream | flower 1 dream | dream 560,740
+   dream 2040,690 -> dream 2670,640 | dream 2280,690 | flower 2 dream | flower 1 dream
+   dream 2670,640 -> dream 2280,690 | dream 2960,570 | flower 2 dream | dream 3150,660 | flower 3 dream | dream 2040,690
+   dream 2960,570 -> dream 2670,640 | flower 3 dream | flower 4 dream | dream 2280,690 | dream 3600,690 | dream 3150,660
+   dream 3150,660 -> dream 2960,570 | flower 3 dream | flower 4 dream | dream 2670,640 | dream 2280,690 | dream 3600,690
+   dream 3297,830 -> flower 3 dream | dream 3600,690 | dream 3150,660
+   dream 3600,690 -> flower 4 dream | dream 4280,635 | flower 3 dream | dream 3990,610 | dream 3297,830 | dream 3150,660
+   dream 3990,610 -> flower 4 dream | dream 4280,635 | dream 4470,610 | dream 4815,830 | flower 5 dream | dream 3600,690
+   dream 4280,635 -> dream 3990,610 | flower 5 dream | flower 4 dream | dream 3600,690 | dream 4815,830 | dream 4470,610
+   dream 4470,610 -> dream 3600,690 | dream 3990,610 | dream 5320,690 | flower 5 dream | dream 4280,635
+   dream 4815,830 -> dream 5320,690 | flower 5 dream
+   dream 5320,690 -> flower 7 dream | flower 5 dream | flower 6 dream | dream 4815,830 | dream 5690,780 | dream 5560,775
+   dream 5560,775 -> dream 5320,690 | dream 5690,780 | flower 7 dream | flower 6 dream | dream 6090,760
+   dream 5690,780 -> dream 5560,775 | dream 5950,740 | dream 5320,690 | dream 6090,760 | flower 7 dream | dream 6330,850 | flower 6 dream | dream 6470,930
+   dream 5950,740 -> flower 7 dream | dream 6330,850 | dream 6470,930 | dream 6090,760 | dream 5690,780 | dream 5320,690
+   dream 6090,760 -> flower 7 dream | dream 6330,850 | dream 5560,775 | dream 6470,930 | dream 5950,740 | dream 5690,780
+   dream 6330,850 -> dream 5950,740 | dream 6090,760
+   dream 6470,930 -> dream 6330,850 | dream 6090,760
+   dream 2280,690 -> flower 2 dream | dream 2670,640 | dream 2960,570 | dream 2040,690
+   flower 0 awake -> dream 560,740
+   flower 1 dream -> awake 1370,690
+   flower 2 awake -> dream 2040,690
+   flower 2 dream -> awake 1950,690 | awake 1950,690 + tapir at 2150
+   awake 1950,690 + tapir at 2150 -> flower 1 awake | awake 2280,690 | awake 1370,690 | flower 2 awake | awake 1690,630
+   flower 3 awake -> dream 3297,830
+   flower 3 dream -> awake 2600,900 | awake 2600,900 + tapir at 3372
+   awake 2600,900 + tapir at 3372 -> awake 3500,660 | flower 3 awake
+   flower 4 awake -> dream 3600,690
+   flower 4 dream -> awake 3500,660 | awake 3500,660 + tapir at 3720
+   awake 3500,660 + tapir at 3720 -> awake 2600,900 | flower 3 awake | flower 4 awake
+   flower 5 awake -> dream 4815,830
+   flower 5 dream -> awake 4825,870 | awake 4825,870 + tapir at 4890
+   awake 4825,870 + tapir at 4890 -> flower 5 awake | awake 5060,640
+   flower 6 awake -> dream 5320,690
+   flower 6 dream -> awake 5060,640 | awake 5060,640 + tapir at 5410
+   awake 5060,640 + tapir at 5410 -> flower 6 awake | flower 7 awake | awake 4825,870 | flower 5 awake
+   flower 7 awake -> dream 5690,780
+   flower 7 dream -> awake 5060,640 | awake 5060,640 + tapir at 5790
+   awake 5060,640 + tapir at 5790 -> flower 6 awake | flower 7 awake | awake 6250,400
+   left at the fruit -> flower 7 awake | awake 6250,400 | awake 5060,640 | flower 6 awake

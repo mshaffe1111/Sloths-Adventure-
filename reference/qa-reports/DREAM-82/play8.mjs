@@ -6,6 +6,7 @@ const b = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] }), ctx 
 page.on('pageerror', e => console.log('PAGEERROR', e.message.slice(0,300)));
 await page.goto(process.env.URL8 ?? 'http://127.0.0.1:5270/', { timeout: 120000 }); await page.waitForFunction(() => window.__toy?.engine()?.pieces?.some(q => q.kind==='dream'), null, { timeout: 90000 });
 if (true) { await page.evaluate((w)=>{ window.__toy.way?.(w); }, way); await page.waitForTimeout(1500); }
+if (process.env.EASY) { await page.click('.ft-chip'); await page.click('.ft-row button:first-child'); await page.waitForTimeout(1500); }
 const cdp = await ctx.newCDPSession(page), send = (type, touchPoints) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints });
 const look = () => page.evaluate(() => { const e = window.__toy.engine(), h = e.pieces.find(q => q.kind==='dream'), p = e.player; return { t:e.gameTime, x:p.x, y:p.y, g:p.grounded, vy:p.vy, w:h.world, hang:h.hangs?.i ?? null, off:h.off, falls:h.falls, doors:h.doors, over:!!e.isVictory || !!e.exitTotemReached, boughs: h.world === 'hill' ? [...h.row.hill.boughs, h.row.hill.lid] : null, lid: h.lid ?? -1, eats: h.eats, stale: h.stale, log:h.log.length }; });
 let held = null, right = null, k = 0; const L = (d) => ({ x: W*0.24 + d*50, y: H*0.82, id: 1 }), R = (dy) => ({ x: W*0.78, y: H*0.82 - dy, id: 2 });
