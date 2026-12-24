@@ -22,7 +22,7 @@ export function shaft(r: HallRow, c: number): [number, number] {
   return [a, b];
 }
 
-export interface PalmIn { x: number; y: number; stands: boolean; moves: boolean }
+export interface PalmIn { x: number; y: number; stands: boolean; moves: boolean; /** his pace up (below 0) or down (px/s) */ vy: number }
 export class Palms {
   list: Palm[] = [];
   /** the floor he is on (theirs is HallRun.g) */
@@ -31,6 +31,7 @@ export class Palms {
   private past: Array<[number, number]> = [];
   private y = 0;
   private rode = false;
+  private vy = 0;
   constructor(f = 0) { this.f = f; }
   alone(s: HallRun): boolean { return this.f !== s.g; }
   /** the one that has him now, on its way up */
@@ -42,6 +43,9 @@ export class Palms {
   step(r: HallRow, s: HallRun, dt: number, i: PalmIn): number {
     const was = this.y;
     this.y = i.y; this.dx = 0;
+    // (a hop pressed as he came down: he has touched the floor, and is off it again in the same step)
+    const at = Math.round(i.y / FH), touched = !i.stands && this.vy > 0 && i.vy < -400 && Math.abs(i.y - at * FH) < 2 && at > this.f && at > s.g && at < r.floors;
+    this.vy = i.vy;
     // (they ride together, and it may have come to rest in this very step while he is in a hop)
     const rode = this.rode;
     this.rode = !!s.ride;
@@ -49,6 +53,7 @@ export class Palms {
     if (s.ride) for (const q of this.list) q.ph = 'sinks';
     let by = 0;
     if (s.ride) this.past = [];
+    else if (touched && !this.lifts) { this.lay(at); this.f = at; this.past = []; }
     else if (!i.stands) {
       for (let g = Math.max(0, this.f); g < r.floors; g++) if (was <= g * FH + 8 && i.y > g * FH + 8) this.past.push([g, this.hole(r, s, g, i.x)]);
     } else if (!this.lifts) {
@@ -64,6 +69,9 @@ export class Palms {
       if (q.ph === 'lies') {
         q.t = on && !i.moves ? q.t + dt : 0;
         if (this.f === s.g) { q.ph = 'sinks'; q.t = 0; } else if (q.t > HALL.breath) { q.ph = 'lifts'; q.v = 0; q.t = 0; }
+      } else if (q.ph === 'lifts' && i.stands && !on && Math.abs(i.y - q.to * FH) < 4) {
+        // (a hand short of the top he has stepped over on to the ledge himself)
+        q.ph = 'sinks'; q.t = 0; this.f = q.to; this.past = [];
       } else if (q.ph === 'lifts') {
         const y0 = q.y;
         q.v = Math.min(PALM.pace, q.v + PALM.pull * dt); q.y = Math.max(q.to * FH, q.y - q.v * dt);

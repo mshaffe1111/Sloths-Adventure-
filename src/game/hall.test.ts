@@ -115,10 +115,11 @@ function watch(t: Toy, note: string) {
     first = false;
     const way = hisWay(r, s, t.x());
     const alone = t.h.palms.alone(s) || t.h.palms.list.some((q) => q.ph === 'lifts' || q.ph === 'top'), falls = alone || way === null || (!s.ride && (t.y() > way + 24 || (!p.grounded && t.y() > way && wayAt(r, s, t.x()) === null)));
-    gone = falls && !p.grounded ? gone + 1 : 0;
+    // (a hop pressed as he comes down leaves the floor in the step he touches it)
+    gone = falls && !p.grounded && !(p.vy < -600 && Math.abs(t.y() - Math.round(t.y() / HALL.floor) * HALL.floor) < 1) ? gone + 1 : 0;
     // (down through a hole: he stands on the floor he sees there, or on the hand that lifts him; into the dark under the lowest: back beside them in a moment. Two hops over one and the fall last under 2.5 s)
     down = falls && p.grounded && alone ? down + 1 : 0;
-    if (down > 1) assert.ok(Math.abs(t.y() - t.h.palms.f * HALL.floor) < 8 || t.h.palms.list.some((q) => Math.abs(q.y - t.y()) < 10), `${at}: he stands on nothing we know, at ${t.x().toFixed(0)}, ${t.y().toFixed(0)}, floor ${t.h.palms.f}`);
+    if (down > 1) assert.ok(Math.abs(t.y() - t.h.palms.f * HALL.floor) < 8 || t.h.palms.list.some((q) => Math.abs(q.y - t.y()) < 10 || (q.ph === 'lifts' && Math.abs(q.to * HALL.floor - t.y()) < 1)), `${at}: he stands on nothing we know, at ${t.x().toFixed(0)}, ${t.y().toFixed(0)}, floor ${t.h.palms.f}`);
     assert.ok(gone < 75, `${at}: he is off their floor for ${(gone / 30).toFixed(1)} s, at ${t.x().toFixed(0)}, ${t.y().toFixed(0)}`);
     const all = s.three.map((q) => String(walkRun(r, s.pieces, s.g, q.x)));
     assert.ok(new Set(all).size === 1, `${at}: a hole parts the three, ${all}`);

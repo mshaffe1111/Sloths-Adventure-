@@ -90,7 +90,7 @@ export class HallPiece implements StagePiece {
     for (const what of stepHall(r, s, dt, { x, stands, moves: Math.abs(p.vx) > 20, hops, easy: host.easy, alone: this.palms.alone(s) })) this.heard(what, k, host);
     // (down on a lower floor by himself: he goes where he likes; a hand lifts him back up)
     const up = this.palms.lifts;
-    p.y += this.palms.step(r, s, dt, { x, y: p.y - r.y, stands: p.grounded, moves: Math.abs(p.vx) > 20 });
+    p.y += this.palms.step(r, s, dt, { x, y: p.y - r.y, stands: p.grounded, moves: Math.abs(p.vx) > 20, vy: p.vy });
     p.x += this.palms.dx;
     if (!up !== !this.palms.lifts) { this.log.push({ t: host.t, hall: k, what: up ? 'back up' : 'palm' }); if (up) sound.playLand(0.7); else sound.playPuzzle('lift'); }
     if (this.palms.alone(s)) for (const q of s.three) { q.look = 1; q.lookT = 0.3; }
