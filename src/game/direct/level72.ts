@@ -196,6 +196,8 @@ export function layout72(s: Setting, from: Start72 = 'foot'): DirectLayout {
           slab(A.x1, P.out, yA, G.hang), ...[A.x1, P.out - 40 - G.post].map((x) => ({ ...slab(x, x + G.post, yA + G.hang + 6, base - yA - G.hang - 6), stands: true as const })),
         ],
         beams: [...first.beams, { x0: lipA - 16, x1: A.x0, y: base, thick: 30 }],
+        // (and columns behind him carry that beam and the tower on it, 2,800 px of stone: it stood on air over the way in. tools/engine/hangcheck.ts found it; looks only. ENG-W6MUD, the lead, 12-24)
+        houses: [{ x0: lipA + 14, x1: A.x0 + 20, y0: base + 30, y1: base + 30, legs: [lipA + 14, G.worn[0] - 40, G.worn[1] + 30, G.worn[1] + 220, A.x0 + 20], foot: path, plain: true }],
         flags: [{ x: A.x0 + 330, floor: base }, ...first.flags, { x: A.x1 + 110, floor: yA }],
         // (the old wall ends at the sixth floor's own line, under the open sky: a hand higher it read as one more floor. ENG-W5D, 12-23)
         // (a thread of it at the foot, out of the nose; and wider with every few storeys, all the way up both walls)
