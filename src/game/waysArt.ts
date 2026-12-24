@@ -5,6 +5,7 @@
 import { WAYS, type WaysLaid, type WaysRun } from './twoWays.ts';
 import { canvasLost } from './canvasLost.ts';
 import type { Platform } from './types.ts';
+import { stoneFace, stoneLift, stoneOut, stoneShutter, stoneSpot, stoneTile } from './towerStone.ts';
 
 type G = CanvasRenderingContext2D;
 const INK = '#26262b', EDGE = '#5b5b63', STONE = '#dcdce1', SIDE = '#a9a9b1', DEEP = '#8a8a93', LIGHT = '#fffbe8', HOLE = '#4c4c54';
@@ -73,11 +74,13 @@ export function drawEndDoor(g: G, x: number, y: number, k: number): void {
 /** the window's shutter, down as far as it is */
 export function drawShutter(g: G, q: { x0: number; x1: number; y: number }, floor: number, down: number): void {
   const h = (floor - q.y) * down;
+  if (stoneShutter(g, q.x0, q.x1, q.y, h, floor - q.y)) return;
   g.fillStyle = EDGE; g.fillRect(q.x0, q.y, q.x1 - q.x0, h); g.fillStyle = SIDE; g.fillRect(q.x0 + 3, q.y, q.x1 - q.x0 - 6, Math.max(0, h - 3)); g.strokeStyle = DEEP; g.lineWidth = 2;
   for (let y = q.y + h - 26; y > q.y; y -= 26) { g.beginPath(); g.moveTo(q.x0 + 3, y); g.lineTo(q.x1 - 3, y); g.stroke(); }
 }
 /** one of his floors: a slab, two chains going up from it into the dark */
 export function drawLift(g: G, x0: number, x1: number, y: number, up: number): void {
+  if (stoneLift(g, x0, x1, y, up)) return;
   g.strokeStyle = DEEP; g.lineWidth = 3; g.setLineDash([7, 5]);
   for (const x of [x0 + 7, x1 - 7]) { g.beginPath(); g.moveTo(x, y); g.lineTo(x, up); g.stroke(); }
   g.setLineDash([]);
@@ -86,6 +89,7 @@ export function drawLift(g: G, x0: number, x1: number, y: number, up: number): v
 }
 /** a stone, as far out as it is; the hole it came from; before it comes, only the line of it in the wall */
 export function drawStone(g: G, x0: number, x1: number, y: number, from: 'left' | 'right', out: number, shake: number): void {
+  if (stoneOut(g, x0, x1, y, WAYS.thick, from, out, shake)) return;
   const w = x1 - x0, wall = from === 'left' ? x0 : x1, dir = from === 'left' ? 1 : -1;
   g.fillStyle = out > 0 ? HOLE : EDGE; g.fillRect(wall - (dir > 0 ? 9 : 0), y, 9, WAYS.thick);
   if (out <= 0) { g.fillStyle = DEEP; g.fillRect(wall - (dir > 0 ? 7 : 0), y + 2, 7, WAYS.thick - 4); return; }
@@ -107,18 +111,23 @@ export function drawSlot(g: G, x0: number, x1: number, y: number, from: 'left' |
 /** the worn spot on the wall at his paw; `rings`: 0..1 since his knock, NaN none; `near`: he stands at it */
 export function drawSpot(g: G, x: number, y: number, looks: 1 | -1, rings: number, near: boolean): void {
   // (a pale round stone let into the wall, a dark hollow worn in its middle: seen on the warm side and in the dark)
-  g.fillStyle = INK; g.beginPath(); g.ellipse(x, y, 16, 25, 0, 0, 7); g.fill();
-  g.fillStyle = near ? LIGHT : '#d3d0cc'; g.beginPath(); g.ellipse(x, y, 13.5, 22.5, 0, 0, 7); g.fill();
-  g.strokeStyle = '#8f8b88'; g.lineWidth = 2; g.beginPath(); g.ellipse(x, y, 9.5, 16.5, 0, 0, 7); g.stroke();
-  g.fillStyle = HOLE; g.beginPath(); g.ellipse(x, y, 5.5, 10.5, 0, 0, 7); g.fill();
+  if (!stoneSpot(g, x + looks * 11, y, near)) {
+    g.fillStyle = INK; g.beginPath(); g.ellipse(x, y, 16, 25, 0, 0, 7); g.fill();
+    g.fillStyle = near ? LIGHT : '#d3d0cc'; g.beginPath(); g.ellipse(x, y, 13.5, 22.5, 0, 0, 7); g.fill();
+    g.strokeStyle = '#8f8b88'; g.lineWidth = 2; g.beginPath(); g.ellipse(x, y, 9.5, 16.5, 0, 0, 7); g.stroke();
+    g.fillStyle = HOLE; g.beginPath(); g.ellipse(x, y, 5.5, 10.5, 0, 0, 7); g.fill();
+  }
   if (!Number.isNaN(rings) && rings < 1) for (let k = 0; k < 3; k++) { const u = rings * 1.5 - k * 0.22; if (u <= 0 || u >= 1) continue; g.globalAlpha = 1 - u; g.strokeStyle = LIGHT; g.lineWidth = 3.5; g.beginPath(); g.arc(x, y, 16 + 46 * u, looks > 0 ? 2.2 : -0.95, looks > 0 ? 4.1 : 0.95); g.stroke(); g.globalAlpha = 1; }
 }
 /**
  * a face in a floor, as big as he is wide: brow, two eyes, a mouth. Its brow is what he treads on. Shut; `near`: he is on its floor, and one eye looks; trodden on, both open with
  * the breath, 0..1, and its mouth with them. `wind`: the way the wind comes from on its floor: it looks into it with both eyes, never at him
  */
-export function drawFloorFace(g: G, x0: number, x1: number, y: number, eyes: number, on: boolean, near: boolean, him: number, wind: 0 | 1 | -1 = 0): void {
+export function drawFloorFace(g: G, x0: number, x1: number, y: number, eyes: number, on: boolean, near: boolean, him: number, wind: 0 | 1 | -1 = 0, t = 0): void {
   const m = (x0 + x1) / 2, w = x1 - x0, d = on ? 3 : 0, h = 46;
+  // (the eye on his side looks; in the wind both do, half shut, into it)
+  const o = (k: number) => Math.max(eyes, near && (wind || (k === 1) === him > m) ? (wind ? 0.55 : 0.45) : 0), lx = wind ? wind * 4.4 : Math.max(-3.5, Math.min(3.5, (him - m) / 14));
+  if (stoneFace(g, x0, x1, y, [o(0), o(1)], [lx, wind ? -0.5 : -1.5], eyes, on, wind, t)) return;
   g.save(); g.translate(0, d);
   g.fillStyle = INK; g.beginPath(); g.moveTo(x0 - 2, y - 5); g.lineTo(x1 + 2, y - 5); g.lineTo(x1 + 2, y + 24); g.quadraticCurveTo(x1 - 4, y + h, m, y + h); g.quadraticCurveTo(x0 + 4, y + h, x0 - 2, y + 24); g.closePath(); g.fill();
   g.fillStyle = eyes > 0.02 ? LIGHT : '#d3d0cc'; g.beginPath(); g.moveTo(x0, y - 3); g.lineTo(x1, y - 3); g.lineTo(x1, y + 23); g.quadraticCurveTo(x1 - 6, y + h - 2, m, y + h - 2); g.quadraticCurveTo(x0 + 6, y + h - 2, x0, y + 23); g.closePath(); g.fill();
@@ -146,6 +155,7 @@ export function drawCrack(g: G, x0: number, x1: number, y: number, t: number, go
   if (gone > 0.5) return;
   const fall = gone ? 900 * gone * gone : 0, shiver = !gone && !Number.isNaN(t) ? Math.sin(t * 70) * (0.8 + 1.6 * (t / WAYS.crack)) : 0, m = (x0 + x1) / 2;
   g.save(); g.translate(shiver, fall); if (gone) g.globalAlpha = Math.max(0, 1 - gone * 2);
+  if (stoneTile(g, x0, x1, y)) { g.restore(); return; }
   g.fillStyle = EDGE; g.fillRect(x0, y, x1 - x0, 24); g.fillStyle = STONE; g.fillRect(x0 + 2, y + 2, x1 - x0 - 4, 9); g.fillStyle = SIDE; g.fillRect(x0 + 2, y + 11, x1 - x0 - 4, 11);
   g.strokeStyle = INK; g.lineWidth = 2.5; g.beginPath(); g.moveTo(m - 24, y + 1); g.lineTo(m - 14, y + 11); g.lineTo(m - 19, y + 23); g.moveTo(m + 8, y + 1); g.lineTo(m + 2, y + 9); g.lineTo(m + 13, y + 15); g.lineTo(m + 9, y + 23); g.moveTo(m + 2, y + 9); g.lineTo(m - 14, y + 11); g.stroke();
   g.restore();

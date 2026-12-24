@@ -14,6 +14,7 @@ import { drawSentryMan, warmSentries } from '../sentryArt.ts';
 import { atTop, crackHolds, harks, newWays, restWays, shutHolds, inWind, showNow, slotLit, spotNear, stepWays, stoneHolds, windOf, windOn, type Him, type WaysEvent, type WaysLaid, type WaysRun } from '../twoWays.ts';
 import { drawHeroSloth } from '../vectorArt.ts';
 import { drawCrack, drawDark, drawEndDoor, drawFloorFace, drawHalo, drawPetal, drawShutter, drawSlot, drawLift, drawSpot, drawStone, drawTower, drawSpray, drawWave, drawWind, pushing } from '../waysArt.ts';
+import { loadTower } from '../towerStone.ts';
 
 /** the picture opens this wide for the tower, times the usual upright one */
 const WIDE = 1.7;
@@ -43,8 +44,8 @@ export class WaysPiece implements StagePiece {
   /** how far each of them leans to look: down 1, up -1 */
   private readonly leans: number[] = [];
   readonly rows: readonly WaysLaid[];
-  constructor(laid: readonly WaysLaid[], private readonly out: { x: number; y: number }, private readonly petals: ReadonlyArray<{ type: string; x: number; y: number; collected: boolean }> = []) { const rows = laid.map((r) => (r.asleep === 'unthanked' ? { ...r, asleep: wasThanked() ? undefined : (true as const) } : r)); this.rows = rows; this.runs = rows.map(newWays); this.men = rows.map((r, i) => this.man(r, i)); this.rung = rows.map((r) => r.stones.map(() => NaN)); warmSentries(); }
-  settle() { warmSentries(); }
+  constructor(laid: readonly WaysLaid[], private readonly out: { x: number; y: number }, private readonly petals: ReadonlyArray<{ type: string; x: number; y: number; collected: boolean }> = []) { const rows = laid.map((r) => (r.asleep === 'unthanked' ? { ...r, asleep: wasThanked() ? undefined : (true as const) } : r)); this.rows = rows; this.runs = rows.map(newWays); this.men = rows.map((r, i) => this.man(r, i)); this.rung = rows.map((r) => r.stones.map(() => NaN)); warmSentries(); loadTower(); }
+  settle() { warmSentries(); loadTower(); }
   private man(_r: WaysLaid, i: number): Man { const s = this.runs[i]; return { row: { x: s.x, floor: s.y, flower: true }, x: s.x, y: s.y, face: s.face, phase: 'awake', t: 0, eyes: 1, moss: 0, down: 0, looksDown: false, goes: false, gone: 0, dust: 0, gift: null, given: false, ...REST }; }
   /** the thick wall, from its outer face to its inner one: what they push at from each side */
   private wall(r: WaysLaid): readonly [number, number] { const w = r.stands.map((q) => q.wall); return [Math.min(...w), Math.max(...w)]; }
@@ -148,9 +149,9 @@ export class WaysPiece implements StagePiece {
       drawTower(ctx, r, this.wall(r), host.platforms, r.ends.door ? null : this.out, { x0: v.x - 60, y0, x1: v.x + v.w + 60, y1 });
       if (r.ends.door) drawEndDoor(ctx, r.ends.door.x, r.stands.find((q) => q.id === r.ends.stand)!.floor, s.inward);
       r.changes.forEach((c, k) => { if (c.shut && s.shut[k] > 0) drawShutter(ctx, c.shut, c.floor, s.shut[k]); });
-      r.lifts.forEach((l, k) => drawLift(ctx, l.x0, l.x1, s.liftY[k], l === inner ? r.stands.find((q) => q.id === l.through.at(-1))!.floor - 150 : s.liftY[k]));
+      r.lifts.forEach((l, k) => drawLift(ctx, l.x0, l.x1, s.liftY[k], l === inner ? Math.max(y0, r.stands.find((q) => q.id === l.through.at(-1))!.floor - 150) : s.liftY[k]));
       r.cracks.forEach((c, k) => drawCrack(ctx, c.x0, c.x1, c.y, s.cracks[k].t, s.cracks[k].gone));
-      r.treads.forEach((q, k) => drawFloorFace(ctx, q.x0 + stirs(s, k), q.x1 + stirs(s, k), q.floor, s.first === k ? 0.42 + 0.22 * Math.sin(s.t * 5) : s.treads[k].eyes, s.treads[k].on, !s.treads[k].done && p.grounded && Math.abs(p.y - q.floor) < 12 && Math.abs(p.x - (q.x0 + q.x1) / 2) < 260, p.x, q.hold ? windOf(r, q) : 0));
+      r.treads.forEach((q, k) => drawFloorFace(ctx, q.x0 + stirs(s, k), q.x1 + stirs(s, k), q.floor, s.first === k ? 0.42 + 0.22 * Math.sin(s.t * 5) : s.treads[k].eyes, s.treads[k].on, !s.treads[k].done && p.grounded && Math.abs(p.y - q.floor) < 12 && Math.abs(p.x - (q.x0 + q.x1) / 2) < 260, p.x, q.hold ? windOf(r, q) : 0, s.t));
       r.stones.forEach((q, k) => {
         // (nothing hangs in an open window)
         if (r.changes.some((c, j) => c.shut && s.shut[j] < 1 && q.y > c.shut.y && q.y < c.floor)) return;
