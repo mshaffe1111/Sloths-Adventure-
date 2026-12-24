@@ -244,24 +244,24 @@ export class HeadPiece implements StagePiece {
   }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     loadTwoHeads(); loadHeadRound();
-    const b = this.ball, v = host.view, y0 = v.y - 200, y1 = v.y + v.h / v.zoom + 300, P = this.pair, sees = (y: number) => y >= y0 && y <= y1;
+    const b = this.ball, v = host.view, y0 = v.y - 200, y1 = v.y + v.h / v.zoom + 300, P = this.pair, sees = (y: number, x?: number) => y >= y0 && y <= y1 && (x === undefined || (x > v.x - 760 && x < v.x + v.w / v.zoom + 760)); // (nor what is far to a side: the whole house was drawn from the hall)
     if (layer === 'screen') { for (const q of this.behind(v)) { const o = P.balls[q.n], w = this.looks[q.n]; drawHeadWindow(ctx, q.side < 0 ? 40 / v.zoom : v.w - 40 / v.zoom, q.y, 1 / v.zoom, q.side, () => this.one(ctx, q.n, 0, 0, o.turn, w, true), o.asleep, this.t + q.n); } return; }
     if (layer === 'world') {
       const far = v.zoom < 0.4; // (the last look over the whole house: twoBodiesPiece.ts)
       this.row.path.forEach((f, k) => {
-        if (!sees(f.y)) return; const up = (k ? f.y - this.row.path[k - 1].y : 300) - HEAD.slab;
+        if (!sees(f.y, f.x)) return; const up = (k ? f.y - this.row.path[k - 1].y : 300) - HEAD.slab;
         if (!f.land) { drawPost(ctx, f.x - f.way * (shutOf(f) + HEAD.r + 15), f.y, up, far); drawLamps(ctx, f.x, f.y, f.way, k - b.k, this.t, far); return; }
         const i = P.landings.findIndex((l) => l.k === k), l = P.landings[i], mid = (f.land.beds[0] + f.land.beds[1]) / 2, half = Math.abs(f.land.beds[0] - f.land.beds[1]) / 2 + HEAD.r + 38; for (const s of [-1, 1]) drawPost(ctx, mid + s * half, f.y, up, far);
         const turned = f.land.beds[0] > f.land.beds[1]; if (f.land.eyes) drawWallFace(ctx, f.land.rest, f.y, l.eyes, turned, l.yawn, this.gone[i], Math.max(-1, Math.min(1, (host.player.x - f.land.rest) / 200)), this.t);
         drawTrap(ctx, f.land.rest, f.y, turned, TWO.hole, HEAD.slab, this.gone[i]); f.land.beds.forEach((x, n) => { const q = P.balls[n]; drawBed(ctx, x, f.y, n as 0 | 1, !l.open && !q.bed && q.k === k ? 0.6 + 0.4 * Math.sin(this.t * 4) : 0, q.bed && q.k === k && !this.taken[n] ? 'back' : 'whole'); });
       });
-      if (this.row.hollow !== undefined && sees(this.row.path[0].y)) { drawBed(ctx, this.row.path[0].x, this.row.path[0].y, 0, 0, !P.balls[0].k && P.balls[0].asleep ? 'back' : 'whole'); drawBed(ctx, this.row.hollow, this.row.path[0].y, 1, 0); }
+      if (this.row.hollow !== undefined && sees(this.row.path[0].y, this.row.path[0].x)) { drawBed(ctx, this.row.path[0].x, this.row.path[0].y, 0, 0, !P.balls[0].k && P.balls[0].asleep ? 'back' : 'whole'); drawBed(ctx, this.row.hollow, this.row.path[0].y, 1, 0); }
       if (this.plug && !this.plug.broken) drawPlug(ctx, this.plug.x, this.plug.y, HEAD.plug.wide, HEAD.plug.high);
       // (the one he is on last: it goes in front as they roll round each other)
-      for (const q of [...P.balls].sort((c, d) => Number(c.n === this.who) - Number(d.n === this.who))) if (!this.taken[q.n] && sees(q.y)) { const w = this.looks[q.n]; this.one(ctx, q.n, q.x, q.y, q.turn, w); if (q.out >= 0 && !q.ended) drawBreath(ctx, q.x, q.y, q.out, q.look || 1); if (q.bed || (this.row.hollow !== undefined && !q.n && !q.k && q.asleep)) drawBed(ctx, q.x, q.floor().y, q.n, 0, 'front'); }
+      for (const q of [...P.balls].sort((c, d) => Number(c.n === this.who) - Number(d.n === this.who))) if (!this.taken[q.n] && sees(q.y, q.x)) { const w = this.looks[q.n]; this.one(ctx, q.n, q.x, q.y, q.turn, w); if (q.out >= 0 && !q.ended) drawBreath(ctx, q.x, q.y, q.out, q.look || 1); if (q.bed || (this.row.hollow !== undefined && !q.n && !q.k && q.asleep)) drawBed(ctx, q.x, q.floor().y, q.n, 0, 'front'); }
       return;
     }
-    this.row.path.forEach((f, k) => { if (f.bar && sees(f.y)) { const x = f.x + f.way * f.bar, from = k ? this.row.path[k - 1].y + HEAD.slab : f.y - 300; ctx.save(); ctx.translate(x, from); ctx.rotate(-(this.swing.get(k)?.a ?? 0)); drawBar(ctx, 0, f.y - 2 * HEAD.r - HEAD.bar.gap - 19 - from, 0); ctx.restore(); } });
+    this.row.path.forEach((f, k) => { if (f.bar && sees(f.y, f.x)) { const x = f.x + f.way * f.bar, from = k ? this.row.path[k - 1].y + HEAD.slab : f.y - 300; ctx.save(); ctx.translate(x, from); ctx.rotate(-(this.swing.get(k)?.a ?? 0)); drawBar(ctx, 0, f.y - 2 * HEAD.r - HEAD.bar.gap - 19 - from, 0); ctx.restore(); } });
     ctx.fillStyle = '#b9b9c1'; for (const q of this.bits) { ctx.globalAlpha = Math.max(0, 1 - q.t / 0.8); ctx.fillRect(q.x - q.s / 2, q.y - q.s / 2, q.s, q.s); } ctx.globalAlpha = 1;
   }
 }

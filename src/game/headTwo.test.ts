@@ -185,3 +185,13 @@ test('two laid wrong throw, in words', () => {
   bad('ride', (L) => { const y = h(L).path[4].y; L.beats[0].floors = floors(L).filter((f) => !((f.thin ?? 0) > 200 && f.y + f.thin! === y + HEAD.slab)); }, /floor 5: no wall at its closed end/); bad('ride', (L) => { h(L).path[4].roll = 250; }, /it rolls 250 px\/s/); bad('ride', (L) => { h(L).path[4].shut = 60; }, /floor 5 at x \d+: its closed end 60 px from the landing: 90 to 180/); assert.doesNotThrow(() => layDirect(threadFixtureLevel(HEADS_TOY), headsHouseLayout('normal', 100), 'normal'));
   const line = (on: string) => (L: DirectLayout) => { L.beats[0].says = [{ x: 1800, text: 'Hm.', on }]; }; bad('hard', line('heads:open:2'), /no moment/); for (const on of ['heads:heard', 'heads:wrong', 'heads:met', 'heads:one', 'heads:missed', 'heads:open:1']) { const L = headsHardLayout('normal'); line(on)(L); assert.doesNotThrow(() => layDirect(threadFixtureLevel(HEADS_HARD), L, 'normal'), on); }
 });
+
+test('ONE THAT ASKS, AND HE LEAVES IT for the other on its floor: it shuts its eyes, and comes after him as he goes down, one floor behind; the lean he hopped over with was no word to it', () => {
+  for (const s of BOTH) onHeads('ride', s, () => {
+    const q = laid('ride', [2, 280], [3, 160], { two: true }), f = q.k.row.path[3]; assert.ok(q.wait(() => q.a.asks, 9), `${s}: it asks`);
+    // (over to the other with a lean and a hop, and on with that one, floor by floor, at a word each time)
+    const to = q.b.x > q.a.x ? { right: true } : { left: true }; for (let i = 0; i < 60 && q.k.who === 0; i++) q.frame({ ...to, jump: true, press: i === 1 }); assert.equal(q.k.who, 1, `${s}: over`); q.frame(); assert.ok(!q.a.asks && q.a.asleep, `${s}: it shuts its eyes`); void f;
+    let n = 0; while (q.b.k < 6 && n++ < 60 * 30) { const g = q.k.row.path[q.b.k]; q.frame(n % 40 < 30 ? (g.way > 0 ? { right: true } : { left: true }) : {}); }
+    assert.ok(q.b.k >= 6, `${s}: he is on floor ${q.b.k + 1}`); q.go(6); assert.ok(!q.a.asks && (q.a.after || q.a.k >= q.b.k - 1), `${s}: it comes after him: floor ${q.a.k + 1}, he on ${q.b.k + 1}`);
+  });
+});

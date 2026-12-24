@@ -112,9 +112,9 @@ export class Ball {
     if (lean && !this.bed && !this.glide) {
       const was = { t: this.t, kept: this.kept, look: this.look, asleep: this.asleep, dir: this.dir, stun: this.stun, said: this.said, asks: this.asks }; if (!this.asleep) { this.said = this.k; if (lean !== this.leant) this.word = this.k; }
       // (it has stopped beside its friend: a lean now is for this floor. Toward him: it goes soon, or, once they know each other, calls, and he wakes. Away from him: it looks its whole breath)
-      if (this.friend !== null && lean !== this.leant) { const to = (this.friend - this.x) * lean > 0; this.dir = this.look = lean > 0 ? 1 : -1; this.friend = null; if (this.asks) { this.asks = false; this.stun = this.breath; } out.push('lean'); if (to) { this.stun = Math.min(this.stun, TWO.nod); out.push('calls'); } this.leant = lean; }
+      if (this.friend !== null && lean !== this.leant) { const to = (this.friend - this.x) * lean > 0; this.dir = this.look = lean > 0 ? 1 : -1; this.friend = null; if (this.asks) { this.before = was; this.asks = false; this.stun = this.breath; } out.push('lean'); if (to) { this.stun = Math.min(this.stun, TWO.nod); out.push('calls'); } this.leant = lean; }
       // (it has waited for his word: a thumb held on is one)
-      if (this.asks) { this.asks = false; this.dir = this.look = lean > 0 ? 1 : -1; this.stun = TWO.heeds; this.leant = lean; out.push('lean'); }
+      if (this.asks) { this.before = was; this.asks = false; this.dir = this.look = lean > 0 ? 1 : -1; this.stun = TWO.heeds; this.leant = lean; out.push('lean'); }
       // (rolling to the hole it looks that way only because the hole is there: a lean the same way is a word)
       if (lean !== this.leant && (lean !== this.look || this.hole !== null)) {
         this.before = was; this.look = lean > 0 ? 1 : -1; out.push('lean');
