@@ -37,16 +37,16 @@ export function playHeavy(setting: 'normal' | 'easy', who: Who, seed: number, be
     for (let k = 0; k < 10; k++) sim.frame({});
     if (isRest(room)) {
       if (bear) {
-        // (over the stone, round to its far side; he leans it to the shelf, gets up on its back, and jumps twice)
+        // (he leans it on before him, to the shelf, gets up on its back, and jumps twice)
         const X = piece.rows[i].edges!.bounds[0], s = piece.stones.find((z) => z.row === i)!, mid = () => s.r.x + s.s.size / 2 - X;
-        walk(X + mid() + 74); until(() => (Math.abs(p.vx) > 30 ? {} : { left: true }), () => mid() < 124, 16); until(() => ({}), () => s.r.phase === 'sleep', 3);
+        until(() => ({ right: true }), () => mid() > 516, 20); until(() => ({}), () => s.r.phase === 'sleep', 3);
         const to = (x: number) => (p.x > X + x + 9 ? { left: true } : p.x < X + x - 9 ? { right: true } : {});
         for (let n = 0; n < 5 && !got(); n++) {
-          until(() => to(196), () => Math.abs(p.x - X - 196) < 10 && p.grounded && Math.abs(p.vx) < 30, 4);
-          let k = 0; until(() => ({ jump: k < 14, press: k++ === 0, ...to(124) }), () => k > 6 && p.grounded, 2);
+          until(() => to(444), () => Math.abs(p.x - X - 444) < 10 && p.grounded && Math.abs(p.vx) < 30, 4);
+          let k = 0; until(() => ({ jump: k < 14, press: k++ === 0, ...to(516) }), () => k > 6 && p.grounded, 2);
           if (p.y > 1000 - 70) continue;
           until(() => ({}), () => Math.abs(p.vx) < 5, 1); k = 0;
-          until(() => ({ jump: k < 30 && k !== 10, press: k === 0 || k === 11, ...(k++ > 9 ? to(40) : {}) }), () => k > 20 && p.grounded, 3);
+          until(() => ({ jump: k < 30 && k !== 10, press: k === 0 || k === 11, ...(k++ > 9 ? to(600) : {}) }), () => k > 20 && p.grounded, 3);
           if (p.y < 1000 - 220) until(() => ({ down: true }), got, 2.5);
         }
       }

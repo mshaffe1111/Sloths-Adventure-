@@ -243,6 +243,9 @@ export class RollerPiece implements StagePiece {
     // (down there: the hands, the bowed head over them, and him; it does not follow him about in it)
     const at = this.rows.findIndex((l, i) => { const a = l.edges?.arms; return a && p.x > a.x - (this.home(i) ? ARMS.near + 10 : 330) && p.x < a.gate.x + 60; });
     if (at >= 0) { const r = this.stones.find((q) => q.row === at && q.s.little)!.r; host.frame(armsView(this.rows[at].edges!.arms!, this.arms[at]!, p.x, r.gone && r.phase === 'in', host.view.w > host.view.h)); return; }
+    // (on the walk to a room that asks for it: as high a picture as the room's, him in it and what lies ahead)
+    const way = this.rows.find((l) => l.edges?.walk && p.x > l.edges.walk.from && p.x <= l.edges.bounds[0] - 90)?.edges;
+    if (way) { host.frame({ x0: p.x - 190, x1: p.x + 330, y0: Math.min(p.y - 96, way.view[0] - way.walk!.over), y1: Math.max(p.y, way.view[1]) + 50 }); return; }
     // (the whole room in the picture, or as much of a long one as goes in, ahead of him)
     const row = this.rows.find((l) => { const b = (l.catch ?? l.edges)?.bounds; return b && p.x > b[0] - (l.edges ? 90 : 30) && p.x < b[1] + 10; }), room = row && (row.catch ?? row.edges);
     if (row && room) {

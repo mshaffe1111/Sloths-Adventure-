@@ -11,7 +11,6 @@
  *   the long breath because it breathes out too. Tree trunks stand behind and beside, never as the wall (SCOUT-W7)
  *   Not here yet: the hand as a hand (ENG-W7DIG's palm, painted), the tree with the face
  */
-import { BIG_ROOM } from './brinkHarness.ts';
 import { layRoom, type BigRoom, type BrinkRoom } from './brinkLay.ts';
 import { DOT_LINES } from '../dotLinesData.ts';
 import { STONE_MOMENTS } from '../roller.ts';
@@ -29,7 +28,10 @@ export const HAND_77: HeavyRoom = {
 };
 /** DIRECT-54's rooms that are in the level, before the rest and after it, by their names: one that goes is taken out here and nowhere else */
 const BEFORE = ['1', '2', '3', '4'], AFTER = ['6'], named = (ns: string[]) => ROOMS_77.filter((r) => ns.includes(r.n));
-export const HEAVY_ROOMS: readonly HeavyRoom[] = [HAND_77, ...named(BEFORE), BIG_ROOM, ...named(AFTER), ARMS_77];
+/** THE REST: one big one, no little one, and the bear's shelf at the FAR end, a leap over 900 px from room 4's top ledge. At the near end (brinkHarness.ts BIG_ROOM) a double jump from up there, a glide
+ *  after it, had the bear with no stone moved: 810 px at the most (ENG-W6HERD's find, 12-24). He sees it ahead of him, and leans the big one the way he is walking */
+export const REST_77: HeavyRoom = { n: 'rest', w: 640, floors: [[0, 640, 0], [560, 640, 230, 40]], stones: [{ id: 'big1', mid: 280, up: 0, size: 80 }], enter: 0, out: 0 };
+export const HEAVY_ROOMS: readonly HeavyRoom[] = [HAND_77, ...named(BEFORE), REST_77, ...named(AFTER), ARMS_77];
 /** the ground before a room, from the wall behind him (px): 100 px back out of a room it begins again, so there is more than that */
 const WAY = 220;
 /** after the rest, before room 6: its ground this long, the flag this far in */
@@ -42,7 +44,7 @@ const GATE = { before: '2', wide: 380, ledge: [90, 300], up: 250, vine: 324, han
 const line = (id: string): string => { const r = DOT_LINES.find((q) => q[0] === id); if (!r?.[4]) throw new Error(`7-7: no line '${id}' in dotLinesData.ts`); return r[4]; };
 export const LINES_77 = { pull: line('say.7-7.pull'), funny: line('say.7-7.funny'), ledge: line('say.7-7.ledge') } as const;
 /** the bear, in the middle of its shelf, in plain sight (its picture: plainFindArt.ts, ART-W6) */
-const BEAR = { x: 40, up: 230 } as const;
+const BEAR = { x: 600, up: 230 } as const;
 const F = 1000, STEP = 80;
 
 /** `from`: the room he starts before (its place in HEAVY_ROOMS) */
@@ -55,7 +57,7 @@ export function heavyLayout(_s: Setting, from = 0): DirectLayout {
     // (at the top of the slope a flag, and ONE LOOK DOWN IT to the hollow he has to run to: upright he can't see it from there. Once, any press ends it, never after a put-back: the lead, 12-23)
     const top = r.slope ? { x: X - 60, floor: F - r.enter } : null;
     if (i === from) spawn = { x: X - 60, floor: F - r.enter };
-    beats.push({ name: `room ${r.n}`, x0: x, x1: laid.x1, floors: [...ground, ...laid.floors, ...(gate ? [{ x0: x + GATE.ledge[0], x1: x + GATE.ledge[1], y: F - up - GATE.up, thin: 40, style: 'moss_stone' as const }] : [])], climbs: [...laid.climbs, ...(gate ? [{ x: x + GATE.vine, top: F - up - GATE.up, bottom: F - up - GATE.hangs }] : [])], rollers: laid.rollers, ...(rest ? { flags: [{ x: x + REST.flag, floor: F - up }] } : {}),
+    beats.push({ name: `room ${r.n}`, x0: x, x1: laid.x1, floors: [...ground, ...laid.floors, ...(gate ? [{ x0: x + GATE.ledge[0], x1: x + GATE.ledge[1], y: F - up - GATE.up, thin: 40, style: 'moss_stone' as const }] : [])], climbs: [...laid.climbs, ...(gate ? [{ x: x + GATE.vine, top: F - up - GATE.up, bottom: F - up - GATE.hangs }] : [])], rollers: gate ? laid.rollers.map((q) => ({ ...q, edges: { ...q.edges!, walk: { from: x - 40, over: 40 } } })) : laid.rollers, ...(rest ? { flags: [{ x: x + REST.flag, floor: F - up }] } : {}),
       ...(top ? { flags: [top], lookAlong: [{ at: top.x, floor: top.floor, path: [[X + ARMS_77.hollow[0], F - ARMS_77.hollow[1] - 100]], sideways: true as const }] } : {}),
       // (as he comes to the shelf with the bear; 7.5 s to read: whoever runs by has the end of it on his first steps in room 6)
       ...(isRest(r) ? { says: [{ x: X - 150, text: LINES_77.ledge, story: 'Pokey' as const, passX: laid.x1 + REST.w + 620 }] } : {}),
