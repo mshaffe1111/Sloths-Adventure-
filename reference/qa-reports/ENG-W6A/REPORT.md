@@ -4,13 +4,24 @@ Branch `t-eng-w6a`. The water itself (the swim, gray, rings, light on gray): `RE
 All of it below is CHECKED by me unless it says REPORTED (a lane's own word).
 
 ## Worst first
-- **Frame time against 4-3, the line is 1.2.** 6-4 with its sea in: 1.11 upright, 1.08 sideways (it was 1.43 and 1.35; CHECKED on 112f92b07's join, `logs/push6-frames-6-4-wet.txt`). 6-1: 0.98 upright (ENG-LIGHT,
-  REPORTED). 6-2: 0.96 and 0.99 (DIRECT-62, REPORTED). **6-9 was still 1.35 upright** before three more savings; the other levels are being measured.
+- **GitHub's run on the first join (51466663910, 1625f809a) was stopped by the lead at 7:08 PM**, for release B's sake: its test jobs have no result and count as nothing. The reds it did show, and where they stand:
+  - paintcheck: walls thinner than Pokey (44 px), painted as plain earth with no edge. 6-4's one is cured (71562d20b); **6-7 has five, its builder has the places**. World 5's 173 old lines and 6-6's one are
+    gone from the known list: it is empty (6c28c31b8).
+  - coveragecheck: ten World 5 beats still named, whose rolled levels are gone. The list is the code's own again, as on release B.
+  - the time check: one report's hour later than its commit (ENG-W6HERD's). Out.
+- **Flags too far apart in 6-7** (`levels.test.ts`: under 2300 px between two, under 2000 from the last to the exit): three stretches of 2,370 to 2,700; its builder is on it. 6-1's (5,600 px over its first pool) and
+  6-2's are cured, on rests that were there (1fd89b6dc, a842ae054). My own list of tests did not hold this file; DIRECT-63 found it.
+- **The coming gray lay over the earth of every hill in 6-4's sea**, a flat pane with ruled sides (READ-1 saw it at the door). Cured: it lies in the open water alone, over each floor's sand, thins out there, and
+  goes behind the banks. `stills/coming-gray-6-4-door-before-after.webp`. Looked at: the door, the keel, the stern, the root wall, 6-1's last pool. Not looked at: Easy, sideways.
+- **Frame time against 4-3, the line is 1.2; 6-9 and 6-8 are over it upright.** 6-9: 1.28 upright (ENG-LIGHT, REPORTED; I read 1.40 upright and 1.15 sideways before their last saving), a cheaper veil is being made.
+  Upright / sideways, CHECKED unless marked: 6-1 1.04 / 1.11 (DIRECT-61, REPORTED), 6-2 0.71 to 0.96 / 0.93 to 0.99, 6-3 1.05 / 1.02, 6-4 with its sea in 1.11 / 1.08, 6-5 1.10 / 0.93, 6-6 1.00 / 1.00.
+  **6-8 reads 1.47 / 1.08** (the middle; its slow frames 1.17 / 0.99): over the line upright, being read again. 6-7 is not measured. And the walk that reads them puts Pokey back when the gray takes a heart, so a part of its frames is the last flag's picture (ENG-W6MUD, on 6-6): the levels with
+  gray on their floor are to be read again on a bot's own road.
+- **6-7's two flat-cut trunks under the cellar's bank** are gone with its third cut (REPORTED, DIRECT-56). 6-9's pale squares on Easy are cured (606340e2a).
+- **6-9's goal card has a long title**: sideways, the "Normal" chip goes to a second line.
 - **Worlds 1 to 5 lay some pictures across a view up to twice too wide** (`host.view.w` is in the world's px already, about 20 pieces divide it by the zoom again). Cured for World 6 alone; no live level may
   change now. Worth a job after release B: the same picture for less.
 - **KNOWN: `artUse.test.ts` is red on every World 6 branch.** Eight World 5 pictures nothing draws any more, from ENG-W5JOIN's a99f7d30b in the base under us. It waits for Matt's word; not mine to touch.
-- **The whole of GitHub's list ran on the fourth push** (run 51416894678): six jobs red, none by World 6's play. Paintcheck in three parts and coveragecheck are World 5's old lists, green on release B's head
-  d9f4d8650; artUse as above; the test link's room, cured since (406 files of 480). The levels themselves are not in this base, so their own reds show on their own branches.
 - **Frame time was read on a machine with no graphics chip.** It can say "no dearer than before", not how a phone feels.
 - **In a level's own ground squares, two or three are still painted in play** (REL-51 has that for all worlds, after release B). The water itself now paints none.
 
@@ -24,6 +35,7 @@ All of it below is CHECKED by me unless it says REPORTED (a lane's own word).
 | on top of it | 816ba906a | 3264 of 3264, 102 of 102 | 414 of 414 on every toy (run on 339733796) | PASS, 36 of 36: 6-1, 6-5, 6-9 and fifteen toys, both shapes |
 | for DIRECT-64, 5:00 PM | 718442c62 | 3264 of 3264, 102 of 102 | ENG-BOTS2 on f2adf497c with the levels in: 144 of 144 home on eight levels (REPORTED) | PASS, 32 of 32: 6-1, 6-5 and fourteen toys, both shapes |
 | **the one hash, 5:27 PM** | **112f92b07** | 3264 of 3264, 102 of 102 (run on 7b5a65a2e; only drawing and tests since) | 450 of 450 on every toy | PASS, 38 of 38, two seas played wet (7b5a65a2e; the trunks' new look: ENG-STEPFOOT, 12 of 12) |
+| **all nine levels, 6:45 PM** | this commit | **2960 of 3264, 92 of 102: only 6-1 to 6-9 and 5-8 differ** (run on aaf1553f7) | see "The join of all nine" | PASS, 22 of 22: all nine, both seas in, both shapes (e66184f62) |
 
 Tests on it: 128 files of 128. Logs: `logs/push6-*`. **After it, for the join of all nine**: the gray waits for Pokey's first step after a put-back; the sea that carries Pokey (DIRECT-64's patch); no dark box under a bank's lip.
 
@@ -34,6 +46,16 @@ alone on 816ba906a: 349 ms, limit 500. Eight of the nine levels merged on it lay
 The bots and the draw check did not run again on them.
 Fourth push's tests: 39 files of 39 green on 2f1d328cc; on 5b19a9b7d 50 files (49 green; stageQuality red once on a busy machine, its speed line, green alone), and the whole list on GitHub: run 51416894678, no red of World 6. Logs: `logs/push4-*`.
 Third push's tests: 29 files of 29 green on 9c329d67d. Logs: `logs/push3-*`.
+
+## The join of all nine (6:45 PM)
+One merge commit a level, each by its hash: 6-1 104a32206 and its lines 29a32c2b2, 6-2 cf2c8004c, 6-3 532f87f31 and its lines b9025cfc4, 6-4 16f63f163, 6-5 d9b8401f9, 6-6 c9b0d002c, 6-7 e80f4039a, 6-8 432b0960e then 530f62f4a,
+6-9 e620cdc2d then 2a5829d9f. World 7's toys are not in it. **No line of any level was lost in a merge** (each level's own file compared with its builder's).
+- **5-8 comes with it, and it is release B's own 5-8, not a newer one.** Laid on d9f4d8650 and here: the same floors to the px, 396 rows, Normal and Easy. The two commits (084647761, 0ae26b9c6) are in release B's history.
+- **Tests:** 156 files of 157 run on aaf1553f7; stageQuality is GitHub's to run. Red there: helpVoice and wayside (both cured, green on 45f09b55f), handMadePace (below), artUse (World 5's eight pictures, above).
+- **The bots' knot between 6-7 and 6-8 is out.** One helper file for the bots (`tideSkill.ts`), two builders' rules: 6-7 needed them, 6-8's quick player was stranded by one. ENG-BOTS2 mended three lines.
+  CHECKED here: handMadePace on 6-7 and 6-8, both settings. REPORTED (ENG-BOTS2, twelve seeds, every bot, on 718559c09 and 1625f809a): **all nine levels, 972 of 972 home**; 13 plays were helped on the way (6-8 twelve, 6-9 Easy one).
+- **6-7's own test had never run on GitHub**: it lay in `src/game/direct/`, where no workflow looks (REL-52 saw it). It is `src/game/directLevel67.test.ts` now, green, and ciTests with it.
+- **Not run again after aaf1553f7:** the lock. Since then only drawing, words, tests, bots' tools and one number of 6-9's manatee changed.
 
 ## What I built since the V
 | What | Where | Looked at |

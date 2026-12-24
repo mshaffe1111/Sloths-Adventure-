@@ -39,7 +39,8 @@ function swimPad(b: Bot): Pad | null {
   const P = b.prog.pts;
   // (DIRECT-56: he fell in, off a way that goes on high over him: his place is where that way comes by next, near him. Left up there, he floated under it for good)
   const lost = P[b.prog.cur], g = b.prog as unknown as { ahead(k: number): boolean };
-  if (lost && Math.hypot(lost.x - p.x, lost.y - p.y) > 420) {
+  // (not in a gray tide's water: there his next rest lies over him, and the jump on took him past it. 6-8, 9 of 96 never came home by it. ENG-BOTS2)
+  if (lost && !st.tides!.some((t) => t.gray && p.x >= t.x0 && p.x < t.x1) && Math.hypot(lost.x - p.x, lost.y - p.y) > 420) {
     let near = -1, far = 1000;
     for (let i = b.prog.cur + 1; i < Math.min(P.length, b.prog.cur + 120); i++) { const d = Math.hypot(P[i].x - p.x, P[i].y - p.y); if (d < far) { far = d; near = i; } }
     if (near > 0) g.ahead(near);
@@ -56,7 +57,7 @@ function swimPad(b: Bot): Pad | null {
     let out = c; while (out > 0 && !P[out].swim && c - out < 40) out--;
     // (by the place he climbs out at, he is on his way: the thumb below knows it. This is for one who is well past it, or under wood that has gone under altogether)
     if (!P[out].swim || Math.abs(P[out].x - p.x) > 125 || lid.y > p.swim.surfaceY + 60) {
-      const by = P[out].swim && lid.width > 260 ? P[out].x : p.x, r = st.tides!.find((t) => p.x >= t.x0 && p.x < t.x1)!;
+      const by = P[out].swim && lid.width > 260 ? P[out].x : p.x, r = st.tides!.find((t) => p.x >= t.x0 && p.x < t.x1) ?? { x0: -Infinity, x1: Infinity };
       const end = [lid.x - SWIM.half - 8, lid.x + lid.width + SWIM.half + 8].filter((x) => x > r.x0 + 4 && x < r.x1 - 4 && !b.sim.platforms.some((q) => q !== lid && q.type === 'solid' && !q.bed && q.x < x && q.x + q.width > x && q.y < p.y && q.y + q.height > p.y - 60)).sort((q, w) => Math.abs(q - by) - Math.abs(w - by))[0];
       if (end !== undefined) return on(end - p.x);
     }
@@ -185,7 +186,9 @@ export function tideBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
   if (swim) return { pad: swim };
   const lift = p.swim ? null : tankPad(b, b.e.pieces.find((q) => q.kind === 'tank') as unknown as TankPiece | undefined);
   if (p.grounded && lift) return { pad: lift, wait: Object.keys(lift).length ? undefined : true };
-  if (!p.grounded) { const air = p.swim ? null : hopPad(b) ?? /* (DIRECT-56: stepped off a raft's end to get in, he lets himself fall; without it the bots' own jump took him back up on it, for good) */ wadePad(b, tide); return air ? { pad: air } : null; }
+  // (DIRECT-56: stepped off a raft's end to get in, he lets himself fall; without it the bots' own jump took him back up on it, for good.
+  //  Only with the water at his feet: 6-8's gray lay 700 under him, just begun to rise, and the rule took him off his ledge down into it. ENG-BOTS2)
+  if (!p.grounded) { const air = p.swim ? null : hopPad(b) ?? (tide?.tides.some((t) => p.x >= t.row.x0 - 140 && p.x <= t.row.x1 + 140 && t.y > p.y - 60 && t.y < p.y + 140) ? wadePad(b, tide) : null); return air ? { pad: air } : null; }
   // (out of the water, on what he climbed onto: the swim is behind him, and his way goes on from here)
   // (or he came out onto its floor further along than his way does: on that floor, all of the swim before it is done)
   const c = b.prog.cur, P = b.prog.pts, here = b.sim.platforms.find((q) => q.id === b.e.standingOnId), last = b.prog.pins[g.pin] ?? P.length;

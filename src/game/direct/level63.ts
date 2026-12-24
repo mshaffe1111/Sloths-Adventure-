@@ -19,7 +19,7 @@
  */
 import type { Beat, DirectLayout, DirectLevel, Floor, Say, Setting } from './lay.ts';
 import type { OpenWaterRow } from '../openWater.ts';
-import { BREATHES, HERD_YAWNED, herdPlan, LIFTED, WHO, YAWNED, type HerdPlan, type HerdRow, type NeighbourRow } from '../neighbours.ts';
+import { BREATHES, HERD_YAWNED, herdPlan, WHO, YAWNED, type HerdPlan, type HerdRow, type NeighbourRow } from '../neighbours.ts';
 import { DOT_LINES } from '../dotLinesData.ts';
 
 /** the level's lines by their dotLinesData id (the lead's words, 12-23: a change is a text edit in that one row) */
@@ -166,7 +166,7 @@ function lay63(s: Setting): { layout: DirectLayout; marks: Marks63 } {
   x += E(76); shore();
   say(first.x, LINES_63.rock, { story: 'Pokey', on: YAWNED });
   // (a must: a story line waits 8 s after the last one, and his was just said: linesSaid.ts, 12-23)
-  say(x + 290, LINES_63.yawn, { on: YAWNED, story: undefined, warn: true, passX: x + 1360 });
+  say(x + 420, LINES_63.yawn, { on: YAWNED, story: undefined, warn: true, passX: x + 2400 });
   bank(270, 64, { p: [60, 150] }); bank(210, 112, { p: [100] });
 
   // 2 TURTLES, wet: each holds him a little less, each hop is a little wider
@@ -175,8 +175,8 @@ function lay63(s: Setting): { layout: DirectLayout; marks: Marks63 } {
   water('clear');
   backs({ who: 'turtle', g: 70, hold: 3.4 }, { who: 'turtle', g: 88, hold: 2.9 }, { who: 'turtle', g: 108, hold: 2.5 });
   root(92, 150, 70);
-  // (on the dry root, half way: at the first turtle Dot's yawn is still up, and it stays its whole reading time)
-  say(x - 140, LINES_63.turtle, { story: undefined, warn: true });
+  // (before the last one, who holds shortest: any sooner it takes Dot's yawn down before it is read; the lead, 12-23: every line up its whole reading time, linesSaid.ts)
+  say(x + 300, LINES_63.turtle, { story: undefined, warn: true });
   { const o = bough(x + 70, x + 390, 160); for (const k of easy ? [0.5] : [0.2, 0.8]) b.petals.push(petal(o.x0 + (o.x1 - o.x0) * k, 160)); }
   top = 56; // (under the bough: low enough for a hop to reach, flowerReach.test.ts)
   backs({ who: 'turtle', g: 84, hold: 2.5 }, { who: 'calf', g: 78, by: 80 }, { who: 'turtle', g: 96, hold: 2.3 });
@@ -186,11 +186,12 @@ function lay63(s: Setting): { layout: DirectLayout; marks: Marks63 } {
 
   // 3 THE HERON. On low, off high; then the leaf, from the ledge down over clear water; and a second one, under the broken high road
   beat('3 the heron');
-  say(x + 20, LINES_63.heron, { unless: 'on:heron', passX: x + 1100 });
   bank(170, 104, { flag: 90 }); bank(130, 64);
   water('clear');
   backs({ who: 'calf', g: 74, by: 80 });
   heron(80, HIGH.heron, 280, HIGH.ledge, { p: [70, 200] });
+  // (as she has just lifted him, and the second one is still to come: before her the turtle's line is up)
+  { const L = herons[herons.length - 1].ledge; say(L.x0 + 10, LINES_63.heron, { story: undefined, warn: true, passX: L.x0 + 1300 }); }
   bank(200, 176, { flag: 70 });
   water('clear');
   for (const k of [0.2, 0.45, 0.7]) b.petals.push(petal(x + 330 * k, 0, 266 - 130 * k * k));
@@ -209,7 +210,7 @@ function lay63(s: Setting): { layout: DirectLayout; marks: Marks63 } {
 
   // 4 FOUR ASLEEP: one never stirs, one yawns toward him, one yawns once he is on it, one at its far end as he comes
   beat('4 four asleep');
-  say(x + 20, LINES_63.caiman, { unless: 'on:caiman', passX: x + 900 });
+  say(x + 20, LINES_63.caiman, { passX: x + 2000 });
   bank(180, 130); bank(200, 64);
   water('clear');
   backs({ who: 'caiman', g: 72, face: 'left' }, { who: 'caiman', g: 64, face: 'left', yawns: 'near' }, { who: 'caiman', g: 92, yawns: 'on' }, { who: 'caiman', g: 70, yawns: 'near' });
@@ -257,8 +258,8 @@ function lay63(s: Setting): { layout: DirectLayout; marks: Marks63 } {
   // 8 THE STAMPEDE. It sets off when he steps on the first of them
   beat('8 the stampede');
   const lip = x;
-  // (it goes as his feet touch the first of them: nothing to read while he hops)
-  beats[6].says!.push({ x: runAt, text: LINES_63.run, story: 'Dot', on: 'herd:near', passX: lip + 20 });
+  // (six words, up their whole reading time, the first of the herd under him: linesSaid.ts; the lead, 12-23)
+  beats[6].says!.push({ x: runAt, text: LINES_63.run, story: 'Dot', on: 'herd:near', passX: lip + 2000 });
   water('gray');
   const crux = herd(CRUX[s]);
   shore();
@@ -276,7 +277,7 @@ function lay63(s: Setting): { layout: DirectLayout; marks: Marks63 } {
   // (one petal, at its far end: a row under it drew him down off the root into the foam; the lead, 12-23)
   for (const c of crux.plan.arches) b.petals.push(petal(c.x1 - 24, 0, 96));
   for (const [d, u] of [[70, 240], [30, 270], [-10, 300]]) b.petals.push(petal(x - third.plan.gap - d, 0, u));
-  say(mud.x1, LINES_63.breath, { story: undefined, warn: true, on: BREATHES, unless: LIFTED });
+  say(mud.x1, LINES_63.breath, { story: undefined, warn: true, on: BREATHES, passX: x + 420 });
 
   // 9 FIVE YAWNS, and the calf, late
   beat('9 five yawns');
@@ -286,7 +287,7 @@ function lay63(s: Setting): { layout: DirectLayout; marks: Marks63 } {
   //  it turning round and was carried on, one run in 360. The board at 474: at 482 a child on Easy no longer gets up onto it. Measured over 420 runs from the last flag, 12-23)
   const over = bank(330, HIGH.bank, { flag: 40 }), step = bank(160, 330), back = bough(over.x0 + 60, over.x0 + 360, 474);
   b.petals.push(petal(back.x1 + 35, back.up, 60), petal((back.x1 + step.x1) / 2 + 20, HIGH.ridge, 50));
-  say(over.x0, LINES_63.calf, { on: HERD_YAWNED, passX: step.x1 + 120 }); // (gone by the ridge: never over the door)
+  say(over.x0, LINES_63.calf, { on: HERD_YAWNED });
   // (a ridge, down behind it, and the door on the last root of all, over clear water: never on a wall of earth; the lead, 12-23)
   bank(400, HIGH.ridge, { p: [300] }); b.petals.push(petal(x + 40, 400)); bank(220, 66);
   water('clear'); root(70, 340, HIGH.door);

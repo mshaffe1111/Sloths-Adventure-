@@ -128,6 +128,18 @@ test('played: how late a thumb may set out at the two long runs on Normal: 0.4 s
     assert.equal(res, home ? 'home' : 'caught', `${which ? 'the lid' : 'one breath'}, ${late} s late`);
   }
 }));
+// (READ-1, 12-23: eight hearts in one play at this one hop. A flick is always a whole hop, but on the Jump button a light tap from a stand came down 10 px short, every time)
+test('played: out of the basket over the first gap of beat 4 with the lightest tap from a stand, both settings', () => {
+  for (const s of SETTINGS) played(s, () => {
+    const sim = new RealPlay('6-5', 1), p = sim.p, b4 = L(s).beats.find((b) => b.name === '4 out and over')!, gap = b4.water![0];
+    sim.safe = false;
+    p.x = gap.x0 - 24; p.y = SEA - 90; p.vx = p.vy = 0; p.grounded = true;
+    for (let k = 0; k < 6; k++) sim.frame({});
+    let low = p.y;
+    for (let k = 0; k < 30; k++) { sim.frame(k === 0 ? { right: true, jump: true, press: true } : { right: true }); low = Math.max(low, p.y); if (k > 3 && p.grounded) break; }
+    assert.ok(p.grounded && p.x > gap.x1 - 12 && low <= SEA - 50 + 1, `${s}: he came down at x ${Math.round(p.x)}, the far bank begins at ${gap.x1}`);
+  });
+});
 // (12-23: a put-back started their clock afresh, 0.8 s short of what a look leaves: everybody was caught again, each time, a hair from the end)
 test('played: set back at a long run, once or twice, he runs again at once and gets there, both settings', () => {
   for (const set of SETTINGS) played(set, () => {

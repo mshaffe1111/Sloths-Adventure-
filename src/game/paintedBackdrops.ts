@@ -64,7 +64,12 @@ const PARTS: Part[] = ['far', 'mid', 'near', 'sky', 'midup'];
 /** (ENG-LIGHT) sets with a far country and a sky of their own, and the trees and near strip of these: a climb's (w5LightRow.ts RISE), and 5-6's tea hour */
 export const TREES_OF: Partial<Record<string, string>> = { w5high1: 'w5twi1', w5high2: 'w5night', w5tea: 'w5dusk2' };
 
+/** one place, later (hourRow.ts): the trees and near bank of `trees`, under the far strip and sky of `sky` */
+export const lateStem = (trees: string, sky: string): string => `${trees}>${sky}`;
+
 function urlFor(stem: string, part: Part): string | null {
+  const late = stem.indexOf('>');
+  if (late > 0) return part === 'midup' ? null : urlFor(part === 'far' || part === 'sky' ? stem.slice(late + 1) : stem.slice(0, late), part);
   const own = FILES[`../assets/backdrops/${stem}-${part}.webp`];
   if (!own && part !== 'far' && part !== 'sky' && TREES_OF[stem]) return FILES[`../assets/backdrops/${TREES_OF[stem]}-${part}.webp`] ?? null;
   if (own || part === 'sky' || part === 'midup') return own ?? null; // (the sky goes with its own far strip, the trunks' tops with their middle one: never borrowed)

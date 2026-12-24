@@ -11,7 +11,7 @@
  * platform look leaves it alone). Nothing is drawn until its sheet has loaded.
  */
 import { filterFor } from './plainDraw.ts';
-import { layHour, skyHour, skyHourKey } from './skyHours.ts'; // (ENG-W6A)
+import { hourId, hourNear, layHour, skyHourKey } from './skyHours.ts'; // (ENG-W6A)
 import { trackAtlas } from './atlasLoader.ts';
 import { cachedBake } from './columnDress.ts';
 import { drawOldRope, drawOldRopeAlong, drawStilt, type Stilt, type StiltWater } from './w6Stilt.ts';
@@ -197,11 +197,11 @@ type View = { x0: number; x1: number; y0: number; y1: number };
 /** each piece in the stage's hour (skyHours.ts), its wood gone the hour's way: cut from its sheet once a stage, at its own size. Null: as painted */
 const hours = new Map<string, HTMLCanvasElement>();
 let madeIn = '';
-function inHour(s: Sheet, img: HTMLImageElement, f: Frame): HTMLCanvasElement | null {
+function inHour(s: Sheet, img: HTMLImageElement, f: Frame, x: number): HTMLCanvasElement | null {
   if (madeIn !== skyHourKey()) { madeIn = skyHourKey(); hours.clear(); faded.clear(); }
-  const hour = skyHour();
+  const hour = hourNear(x);
   if (!hour || typeof document === 'undefined') return null;
-  const key = `${s}:${f.x}:${f.y}:${f.w}:${f.h}`, had = hours.get(key);
+  const key = `${s}:${f.x}:${f.y}:${f.w}:${f.h}:${hourId(hour)}`, had = hours.get(key);
   if (had) return had;
   const c = document.createElement('canvas');
   c.width = Math.ceil(f.w); c.height = Math.ceil(f.h);
@@ -216,7 +216,7 @@ function blit(ctx: CanvasRenderingContext2D, s: Sheet, f: Frame, x: number, y: n
   const img = imgs.get(s);
   if (!img || !ready.has(s)) return;
   // (`of`: the whole piece this is a part of, so a shaft cut to a new length is no new picture)
-  const own = inHour(s, img, of), ox = own ? of.x : 0, oy = own ? of.y : 0;
+  const own = inHour(s, img, of, x + w / 2), ox = own ? of.x : 0, oy = own ? of.y : 0;
   ctx.save();
   ctx.imageSmoothingQuality = filterFor(f.w * cut, w);
   ctx.translate(x + w / 2, y);
@@ -229,14 +229,14 @@ const faded = new Map<string, HTMLCanvasElement>();
 function drawFaded(ctx: CanvasRenderingContext2D, s: Sheet, f: Frame, x: number, y: number, w: number, h: number, fade: number) {
   const img = imgs.get(s);
   if (!img || !ready.has(s) || typeof document === 'undefined') return;
-  const key = `${s}:${f.x}:${f.y}:${Math.round(w)}:${Math.round(h)}:${fade}`;
+  const key = `${s}:${f.x}:${f.y}:${Math.round(w)}:${Math.round(h)}:${fade}:${hourId(hourNear(x + w / 2))}`;
   let c = faded.get(key);
   if (!c) {
     c = document.createElement('canvas');
     c.width = Math.ceil(w);
     c.height = Math.ceil(h);
     const g = c.getContext('2d')!;
-    const own = inHour(s, img, f);
+    const own = inHour(s, img, f, x + w / 2);
     if (own) g.drawImage(own, 0, 0, w, h);
     else g.drawImage(img, f.x, f.y, f.w, f.h, 0, 0, w, h);
     g.globalCompositeOperation = 'destination-out';

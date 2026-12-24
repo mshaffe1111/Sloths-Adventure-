@@ -181,6 +181,8 @@ export interface GeneratedStage {
   dug?: import('./dugHall.ts').DugHall;
   /** Dot is away for the whole level (direct/lay.ts DirectLayout.dotAway; ENG-W6LIGHTS): the engine says none of its own lines */
   dotAway?: true;
+  /** the hour turns as he goes (hourRow.ts, ENG-LIGHT) */
+  hours?: readonly import('./hourRow.ts').HourStop[];
   /** the shrine says nothing as he steps in (lay.ts) */
   shrineQuiet?: true;
   /** or far off from here to here (dotAway.ts) */
