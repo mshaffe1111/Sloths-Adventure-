@@ -10,7 +10,7 @@
  *   6 A DOOR FOR ONE       two tiles; a face with one eye
  *   7 A DOOR FOR TWO       three stand there; he needs one of them. A dark hole: he leaps, they have their own small doorway through the wall
  *   8 FIVE STAND THERE     one of them walks at night. Three leaps up, and nobody to wait for them but he
- *   9 ALL THREE            the long hole, five leaps up; one tile; the door for three
+ *   9 ALL THREE            the long hole, seven leaps up, and a fall is back at its flag; one tile; the door for three
  *  10 THE SILL             they go no further. The steps turn back over them, and three mosses go up
  */
 import type { Beat, DirectLayout, Floor, Say, Setting } from './lay.ts';
@@ -25,7 +25,7 @@ export const LINES_75 = {
 /** (what the hall can do: more doors than one, and the friends' own ways round, come from ENG-W6BASKET, 12-23, 7:40 PM. Until then every door stands open) */
 export const HALL = { doors: false };
 const F = 1000, SAND = 90, style = 'moss_stone' as const;
-/** THE LEAP: it looks like one jump and is two (the shared hand, 200 crossings, 12-23: an ordinary hand misses 19 in 100, a child 31; wider ones are easier, for nobody tries them with one) */
+/** THE LEAP: it looks like one jump and is two (the shared hand, 200 crossings, 12-23: an ordinary hand misses about one in ten, a child one in six; no other shape tried costs the ordinary one more) */
 export const LEAP75 = { across: 140, up: 84, ledge: 90 } as const;
 const BLOCK = { w: 70, up: 46 } as const;
 /** a sentry's own way through the wall, past a dark hole; a plate and its face */
@@ -57,10 +57,11 @@ function lay75(s: Setting) {
   const door = (wants: 1 | 2 | 3) => { const w = 12 + 46 * wants; doors.push({ plate: { x0: x, x1: x + w, floor: F }, door: x + w + 15, wants }); x += w + 55; };
 
   beat('1 the loudest thing');
-  for (const [i, l] of ['F', 'L', 'O', 'O', 'R'].entries()) b.slabs!.push({ x: 215 + 430 * i, floor: F, letter: l });
-  say(160, LINES_75.loud); go(850); block(); go(870); block(); go(430);
-  beat('2 the first sleeper'); go(30); flag(); go(220); man(3); go(100);
-  beat('3 the first cracks'); go(200); tile(); go(60); block(); x += 60; tile(); go(120); tile(); go(130); flag(); go(100);
+  // (his line first, over the empty hall; then the letters: held sideways the card lies on the floor, right where he spells. Between two stones, where there is room, a fallen block)
+  say(160, LINES_75.loud); go(700); block(); go(560); block(); go(240);
+  for (const [l, on] of [['F', 300], ['L', 215], ['O', 300], ['O', 215], ['R', 150]] as const) { b.slabs!.push({ x, floor: F, letter: l }); go(on); if (on === 215) { block(); go(215); } }
+  beat('2 the first sleeper'); go(30); flag(); go(200); man(3); go(100);
+  beat('3 the first cracks'); go(160); tile(); go(60); block(); x += 60; tile(); go(120); tile(); go(130); flag(); go(100);
   beat('4 they all look there'); say(x - 70, LINES_75.temple, { story: 'Petal' as Say['story'] /* (the narrator, as in wayside.ts; speaker.ts SayWho does not know it yet) */ });
   go(200); man(3); go(350); block(); go(400); man(2); go(400); block(); go(400); man(3); go(150);
   beat('5 who is awake'); go(20); flag(); go(180); man(2); go(175); man(0, { flower: true, id: 'first' }); say(x + 4, LINES_75.moss); go(110);
@@ -73,7 +74,7 @@ function lay75(s: Setting) {
   beat('8 five stand there'); go(160); man(1); go(160); man(2); go(160); man(1); go(160); man(0, { id: 'third' }); go(160); man(1); go(230); tile(90); go(220); flag(); go(110);
   hole([1, 1, 0, 1, 0]); go(130); flag(); go(120);
 
-  beat('9 all three'); go(260); hole([1, 1, 0, 1, 1, 1, 0]); go(60); flag(); go(170); tile(90); petal(x + 60, 60); petal(x + 110, 60); go(170); door(3); go(420);
+  beat('9 all three'); go(260); b.fall = 'rest'; hole([1, 1, 0, 1, 1, 1, 0, 1, 1, 0]); go(60); flag(); go(170); tile(90); petal(x + 60, 60); petal(x + 110, 60); go(170); door(3); go(420);
   // they stop at the sill, a step they do not climb; the steps turn back over the hall, and he comes up over their heads, facing them; then right, to the door (nobody goes past the shrine's x: it stands last)
   beat('10 the sill');
   const sill = x, S = (a: number, z: number, up: number, thin?: number): Floor => ({ x0: sill + a, x1: sill + z, y: F - up, style, ...(thin ? { thin } : {}) });
