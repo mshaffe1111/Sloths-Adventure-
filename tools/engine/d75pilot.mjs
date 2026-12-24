@@ -36,22 +36,31 @@ if (x > Z - 60 || (y < F - 170 && x > Z - 400 && x < Z + 600)) {
     if (k >= 0) { if (men[k].phase !== 'asleep') { done.add(k); S.on = k; } else if (S.at !== k + 1) { S.at = k + 1; pad.right = true; } else { S.at = 0; pad.punch = true; done.add(k); S.on = k; } return pad; }
     if (S.on !== undefined) { const m = men[S.on]; if (m.dust ? m.given : m.moss > 0.95 || m.phase === 'awake') S.on = undefined; else { S.waits = 'a knock'; return pad; } }
     const friends = men.filter((m) => m.comes && m.phase !== 'asleep');
-    // out of a tile's sand
-    if (y > F + 20) { pad.right = true; if (S.sand === undefined) S.sand = 0; if (S.sand++ % 14 === 0) { pad.press = true; S.j = 12; } return pad; }
-    S.sand = undefined;
     // the holes: on the ground before one, or on one of its ledges
     for (const [x0, x1, spots] of [...marks.leaps.map((q, h) => [...marks.holes[h], q]), ...(marks.pits ?? []).map((q) => [q.x0, q.x1, q.spots])]) {
       if (x < x0 - 40 || x > x1 - 10) continue;
       let i = 0; spots.forEach((q, n) => { if (near(y, q.y, 6) && near(x, q.x, 60)) i = n; });
-      const lip = i === 0 ? x0 : spots[i].x + 45, to = spots[i + 1]; if (!to) break;
-      if (x > lip - 22) jump(to); else pad.right = true;
+      const to = spots[i + 1]; if (!to) break; const d = to.x > spots[i].x ? 1 : -1, lip = i === 0 ? x0 : spots[i].x + 45 * d;
+      if ((x - lip) * d > -22) jump(to); else pad[d > 0 ? 'right' : 'left'] = true;
+      return pad;
+    }
+    // out of a tile's sand
+    if (y > F + 20) { pad.right = true; if (S.sand === undefined) S.sand = 0; if (S.sand++ % 14 === 0) { pad.press = true; S.j = 12; } return pad; }
+    S.sand = undefined;
+    // the fallen wall: slab to slab, turning back, and over
+    for (const q of marks.walls ?? []) {
+      if (x < q.x - 420 || x > q.x + 60) continue;
+      let i = 0; q.spots.forEach((z, n) => { if (n && near(y, z.y, 6)) i = n; });
+      if (i === q.spots.length - 1) { pad.right = true; return pad; }
+      const from = q.spots[i], to = q.spots[i + 1], d = to.x > from.x ? 1 : -1, edge = i ? from.x + 38 * d : from.x;
+      if (near(x, edge, 14)) jump(to); else pad[edge > x ? 'right' : 'left'] = true;
       return pad;
     }
     // a tile: alone he runs over it; with friends he hops it, and stands beyond till they are over
     const own = !w.heavy || !friends.length;
     for (const [a, b] of marks.tiles) {
       if (!own && x > a - 30 && x < a - 2) { jump({ x: b + 34, y: F }); return pad; }
-      if (!own && x >= b && x < b + 110 && friends.some((m) => m.x < b + 6 && m.x > b - 700)) { S.waits = 'friends at a tile'; if (x < b + 70) pad.right = true; return pad; }
+      if (!own && x >= b && x < b + 110 && friends.some((m) => m.x < b + 6 && m.x > b - 1200)) { S.waits = 'friends at a tile'; if (x < b + 70) pad.right = true; return pad; }
     }
     const door = w.heavy && marks.doors.find((d, i) => !w.doors[i]?.open && x > d.plate.x0 - 40 && x < d.door + 20);
     if (door) { S.waits = 'the door'; if (x < door.door - 36) pad.right = true; return pad; }
