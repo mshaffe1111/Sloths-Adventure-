@@ -11,6 +11,7 @@
  * of the stage's shipped rolls, `seeds[variant % n]`: a retry keeps the roll, a fresh entry changes it, and every roll that can be
  * played was checked by the curation tool (tools/gen2/curate.ts) and is guarded by seeds.test.ts / game.test.ts.
  */
+import { DIRECT_LEVELS } from '../direct/registry.ts';
 import type { Difficulty } from '../difficulty.ts';
 import type { LevelConfig } from '../types.ts';
 import { provenGen2Stage } from './pipeline.ts';
@@ -73,11 +74,12 @@ const w8Entry = (stage: number, o: Partial<Gen2Entry> = {}): Gen2Entry => ({
  * generator's until its own build lands; 6-8 Stilt Climb is hand-built later.
  */
 
-export const GEN2_STAGES: Readonly<Record<string, Gen2Entry>> = {
-  ...Object.fromEntries(W6_GAME_STAGES.map((id) => [id, w6Entry(Number(id.split('-')[1]))])),
-  ...Object.fromEntries(W7_GAME_STAGES.map((id) => [id, w7Entry(Number(id.split('-')[1]))])),
-  ...Object.fromEntries(W8_GAME_STAGES.map((id) => [id, w8Entry(Number(id.split('-')[1]))])),
-};
+export const GEN2_STAGES: Readonly<Record<string, Gen2Entry>> = Object.fromEntries([
+  ...W6_GAME_STAGES.map((id) => [id, w6Entry(Number(id.split('-')[1]))] as const),
+  ...W7_GAME_STAGES.map((id) => [id, w7Entry(Number(id.split('-')[1]))] as const),
+  ...W8_GAME_STAGES.map((id) => [id, w8Entry(Number(id.split('-')[1]))] as const),
+  // (a stage laid by hand is rolled no more: it leaves this list, and every list read from it, the moment its level is in direct/registry.ts; the lead, 12-23)
+].filter(([id]) => !DIRECT_LEVELS[id]));
 
 /** is this stage built by gen2 (a secret stage of the same number never is) */
 export const isGen2Stage = (cfg: Pick<LevelConfig, 'id' | 'secret'>): boolean => !cfg.secret && !!GEN2_STAGES[cfg.id];
