@@ -3,6 +3,7 @@
  * them itself: up the vines, off the ledges, under them, over the stones and out of the holes, late and slipping as the shared hand's three do. So a room is FAIR, and every
  * side he must push from can be reached. Whether anybody finds the way is for a person to say.
  * `wrong`: that many pushes at random instead, any stone, any way he can get at it: after each the stones must lie where the rules say (brinkMap.ts pushed), or be back.
+ * `on`: in a run of rooms already on (DIRECT-62, heavyHand.ts: the whole of 7-7), its row of the stones' piece, and he before its door.
  *   npx tsx tools/difficulty/brinkHand.ts [--n 10] [--say]
  */
 import '../../src/game/headlessDom.ts';
@@ -20,8 +21,9 @@ import { HANDS, HABITS, type Who } from './hand.ts';
 type Setting = 'normal' | 'easy';
 const F = 1000;
 export interface BrinkPlay { done: boolean; seconds: number; laughs: number; rows: number; /** frames he was inside a stone */ inStone: number; /** how often he landed in a hole */ holes: number; /** what he did, and where it stopped */ log: string[] }
-export function playBrink(room: BrinkRoom & { way?: readonly Way77[] }, setting: Setting, who: Who, seed: number, wrong = 0, eye?: (sim: RealPlay, w: RollerPiece) => void, held = false): BrinkPlay {
-  const sim = chairToy(BRINK_TOY, () => brinkRooms([room]), setting), piece = (sim.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'roller') as unknown as RollerPiece;
+export function playBrink(room: BrinkRoom & { way?: readonly Way77[] }, setting: Setting, who: Who, seed: number, wrong = 0, eye?: (sim: RealPlay, w: RollerPiece) => void, held = false, on?: { sim: RealPlay; row: number }): BrinkPlay {
+  const sim = on?.sim ?? chairToy(BRINK_TOY, () => brinkRooms([room]), setting), all = (sim.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'roller') as unknown as RollerPiece;
+  const piece = on ? ({ rows: [all.rows[on.row]], ways: [all.ways[on.row]], stones: all.stones.filter((q) => q.row === on.row), log: all.log } as unknown as RollerPiece) : all;
   const E = piece.rows[0].edges!, X = E.bounds[0], H = HANDS[who], t0 = sim.t, log: string[] = [], p = sim.p;
   let holes = 0, inHole = false;
   let r = seed * 7919 + 13, slip = 0, inStone = 0;
