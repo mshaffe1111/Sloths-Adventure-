@@ -24,19 +24,19 @@ function plain(g: G, r: TwoBodiesLaid, p: Pair) {
   g.strokeStyle = '#4d7a34'; g.lineWidth = 12; g.beginPath(); g.moveTo(r.x + TWO.vine + r.lip * 58, r.sky - 2); g.lineTo(r.x + TWO.vine, r.sky + 24); g.lineTo(r.x + TWO.vine, r.floor - vineEnd(p)); g.stroke();
   g.restore();
 }
-/** the vine: over the edge's lip, down to its end; what is not drawn down yet is curled up there, and a small curl stays, so that its end is seen before their arms; it hangs a little loose till they have it. World 7's own painted liana, green (vine.py), laid along its way */
-function vine(g: G, r: TwoBodiesLaid, p: Pair, t: number) {
+/** the vine: over the edge's lip, down to its end; what is not drawn down yet is curled up there, and a small curl stays, so that its end is seen before their arms; it hangs a little loose till they have it. World 7's own painted liana, green (vine.py), laid along its way. `far`: seen from far back it is laid in longer pieces */
+function vine(g: G, r: TwoBodiesLaid, p: Pair, t: number, far: boolean) {
   const x = r.x + TWO.vine, y0 = r.sky, end = r.floor - vineEnd(p), taut = ease(p.vine), curl = 34 - 21 * taut, foot = end + 8 * taut, loose = (1 - taut) * 5;
   const at = (y: number): number => x + Math.sin(t * 1.1 + (y - y0) / 120) * loose * Math.max(0, Math.min(1, (y - y0) / 160)), way: Array<readonly [number, number, number?]> = [];
   // (from its end up, so that its leaves keep their place on it as it comes down)
-  for (let a = 9.4; a > 0; a -= 0.22) { const q = curl * (1 - a / 11); way.push([at(foot - curl) - r.lip * (curl - Math.cos(a) * q), foot - curl + Math.sin(a) * q, Math.min(1, 0.4 + (9.4 - a) * 0.16)]); }
-  for (let y = foot - curl; y > y0 + 34; y -= loose > 0.1 ? 26 : 70) way.push([at(y), y]);
+  for (let a = 9.4; a > 0; a -= far ? 0.7 : 0.22) { const q = curl * (1 - a / 11); way.push([at(foot - curl) - r.lip * (curl - Math.cos(a) * q), foot - curl + Math.sin(a) * q, Math.min(1, 0.4 + (9.4 - a) * 0.16)]); }
+  for (let y = foot - curl; y > y0 + 34; y -= loose > 0.1 && !far ? 26 : 70) way.push([at(y), y]);
   for (let u = 0; u <= 1; u += 0.14) { const v = 1 - u; way.push([v * v * x + 2 * u * v * (x + r.lip * 4) + u * u * (x + r.lip * 58), v * v * (y0 + 30) + 2 * u * v * (y0 - 14) + u * u * (y0 - 2), u < 0.5 ? 1 : 1.55 - u * 1.1]); }
   drawVineRun(g, way);
 }
 
 /** the two of them, whole or not, sitting, standing, holding out their palms, holding the vine, asleep; `came`: how each head lay in its hand; `eyes`: where each looks */
-export function drawTwo(g: G, r: TwoBodiesLaid, p: Pair, came: ReadonlyArray<{ turn: number; off: number }>, eyes: ReadonlyArray<{ x: number; y: number }>, t: number) {
+export function drawTwo(g: G, r: TwoBodiesLaid, p: Pair, came: ReadonlyArray<{ turn: number; off: number }>, eyes: ReadonlyArray<{ x: number; y: number }>, t: number, far = false) {
   if (!twoHeadsReady()) { plain(g, r, p); return; }
   const G0 = r.floor, near = ease(p.close), looks = [headLook(p, 0), headLook(p, 1)] as const, over: Array<() => void> = [], fists: Array<() => void> = [];
   g.save(); g.lineCap = 'round';
@@ -80,7 +80,7 @@ export function drawTwo(g: G, r: TwoBodiesLaid, p: Pair, came: ReadonlyArray<{ t
   };
   body(0); body(1);
   for (const f of over) f();
-  vine(g, r, p, t);
+  vine(g, r, p, t, far);
   for (const f of fists) f();
   g.restore();
 }

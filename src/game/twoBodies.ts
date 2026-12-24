@@ -41,9 +41,9 @@ export const TWO = {
   /** a head rolls up the arm; settles; the three-cornered one sits crooked for so long, and turns; an eye opens; a look at each other; one stands up, or sits down; a palm is held out; the round one's
    *  hand goes to the vine, and the other's; so long after he is on it; the vine comes down, or goes up (s) */
   rolls: 0.9, settle: 0.45, crooked: 0.55, turns: 0.8, opens: 0.35, looks: 1.1, stand: 1.0, moves: 0.5, grips: [0.9, 0.45], takes: 0.6, draws: 0.8,
-  /** he stands on the edge so long, and they sit down (s). The last look down at them, from his first step up there: at most so long (s), while he is no further from the vine than this
-   *  (px: upright, sideways), the view at most so many times as wide as it is */
-  leaves: 0.3, last: 6.5, far: [300, 500], wideLast: 3.2,
+  /** he stands on the edge so long, and they sit down (s). The last look down at them, from so far under the edge on (px) till he is so near the door (px), or, with no door on their edge, so far from them;
+   *  the view at most so many times as wide as it is, and asked for with as much more room as he runs in so long (s); so much of it on either side of him (px) */
+  leaves: 0.3, nears: 150, byDoor: 90, far: 500, wideLast: 4, lead: 0.4, ahead: 120,
   /** asleep they snore, the low one and then the high one: the first so long after they sleep, so long between one's two, the other so long after it (s); heard this far (px) */
   snores: [0.5, 3.4, 1.6], heard: 2200,
   /** alone: so often it pats the empty shoulders (twice), and looks round at him for so long (s) */

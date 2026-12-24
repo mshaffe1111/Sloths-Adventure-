@@ -247,10 +247,11 @@ export class HeadPiece implements StagePiece {
     const b = this.ball, v = host.view, y0 = v.y - 200, y1 = v.y + v.h / v.zoom + 300, P = this.pair, sees = (y: number) => y >= y0 && y <= y1;
     if (layer === 'screen') { for (const q of this.behind(v)) { const o = P.balls[q.n], w = this.looks[q.n]; drawHeadWindow(ctx, q.side < 0 ? 40 / v.zoom : v.w - 40 / v.zoom, q.y, 1 / v.zoom, q.side, () => this.one(ctx, q.n, 0, 0, o.turn, w, true), o.asleep, this.t + q.n); } return; }
     if (layer === 'world') {
+      const far = v.zoom < 0.4; // (the last look over the whole house: twoBodiesPiece.ts)
       this.row.path.forEach((f, k) => {
         if (!sees(f.y)) return; const up = (k ? f.y - this.row.path[k - 1].y : 300) - HEAD.slab;
-        if (!f.land) { drawPost(ctx, f.x - f.way * (shutOf(f) + HEAD.r + 15), f.y, up); drawLamps(ctx, f.x, f.y, f.way, k - b.k, this.t); return; }
-        const i = P.landings.findIndex((l) => l.k === k), l = P.landings[i], mid = (f.land.beds[0] + f.land.beds[1]) / 2, half = Math.abs(f.land.beds[0] - f.land.beds[1]) / 2 + HEAD.r + 38; for (const s of [-1, 1]) drawPost(ctx, mid + s * half, f.y, up);
+        if (!f.land) { drawPost(ctx, f.x - f.way * (shutOf(f) + HEAD.r + 15), f.y, up, far); drawLamps(ctx, f.x, f.y, f.way, k - b.k, this.t, far); return; }
+        const i = P.landings.findIndex((l) => l.k === k), l = P.landings[i], mid = (f.land.beds[0] + f.land.beds[1]) / 2, half = Math.abs(f.land.beds[0] - f.land.beds[1]) / 2 + HEAD.r + 38; for (const s of [-1, 1]) drawPost(ctx, mid + s * half, f.y, up, far);
         const turned = f.land.beds[0] > f.land.beds[1]; if (f.land.eyes) drawWallFace(ctx, f.land.rest, f.y, l.eyes, turned, l.yawn, this.gone[i], Math.max(-1, Math.min(1, (host.player.x - f.land.rest) / 200)), this.t);
         drawTrap(ctx, f.land.rest, f.y, turned, TWO.hole, HEAD.slab, this.gone[i]); f.land.beds.forEach((x, n) => { const q = P.balls[n]; drawBed(ctx, x, f.y, n as 0 | 1, !l.open && !q.bed && q.k === k ? 0.6 + 0.4 * Math.sin(this.t * 4) : 0, q.bed && q.k === k && !this.taken[n] ? 'back' : 'whole'); });
       });

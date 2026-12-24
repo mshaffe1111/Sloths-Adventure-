@@ -49,17 +49,18 @@ export function drawBed(g: G, x: number, y: number, n: 0 | 1, glow: number, part
   if (part !== 'back') put(g, `bedFront${n}`, x, y);
 }
 /** lamps along a floor's open way, each a little brighter than the last: `off` floors from here (the one under him and the next burn bright) */
-export function drawLamps(g: G, x: number, y: number, way: 1 | -1, off: number, t: number): void {
+/** `far`: the view stands so far back that a lamp is a few px high (the last look over the whole house): without the halo round it, and without its glimmer on a floor long behind him */
+export function drawLamps(g: G, x: number, y: number, way: 1 | -1, off: number, t: number, far = false): void {
   if (!ready) { gray.drawLamps(g, x, y, way, off, t); return; }
   for (let i = 0; i < 4; i++) {
     const lx = x + way * (30 + i * 76), ly = y - 2 * HEAD.r - 66, a = Math.min(1, (off < 0 ? 0.2 : off < 2 ? 0.55 + 0.15 * i : 0.35 + 0.1 * i) * (1 + 0.05 * Math.sin(t * 5 + i)));
-    at(g, 'lampGlow', lx, ly, 0.75 + 0.1 * i, 0.75 + 0.1 * i, a * 0.75); put(g, 'lampDark', lx, ly); g.globalAlpha = a; put(g, 'lampLit', lx, ly); g.globalAlpha = 1;
+    if (!far) at(g, 'lampGlow', lx, ly, 0.75 + 0.1 * i, 0.75 + 0.1 * i, a * 0.75); put(g, 'lampDark', lx, ly); if (far && off < 0) continue; g.globalAlpha = a; put(g, 'lampLit', lx, ly); g.globalAlpha = 1;
   }
 }
 /** a run of one part downward from `top`, `up` px long, each `step` long, the last one cut */
 function run(g: G, name: string, x: number, top: number, up: number, step: number) { for (let d = 0; d < up - 0.5; d += step) put(g, name, x, top + d, 0, Math.min(1, (up - d) / step)); }
-/** the closed end: a post from floor to floor */
-export function drawPost(g: G, x: number, y: number, up: number): void { if (ready) run(g, 'post', x, y - up, up, 120); else gray.drawPost(g, x, y, up); }
+/** the closed end: a post from floor to floor (`far`, a few px high: one piece drawn long) */
+export function drawPost(g: G, x: number, y: number, up: number, far = false): void { if (ready && far) at(g, 'post', x, y - up, 1, up / 120); else if (ready) run(g, 'post', x, y - up, up, 120); else gray.drawPost(g, x, y, up); }
 /** the stopper in the first floor's open end: loose stones, one on another */
 export function drawPlug(g: G, x: number, y: number, w: number, h: number): void { if (!ready) { gray.drawPlug(g, x, y, w, h); return; } for (let k = 0; k * 60 < h; k++) put(g, `plug${k % 4}`, x + (k % 2 ? 2 : -2), y + k * 60); }
 /** a bar: it hangs from the floor over it, just higher than the head goes */
