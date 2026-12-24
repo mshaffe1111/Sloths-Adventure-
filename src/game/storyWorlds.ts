@@ -287,10 +287,12 @@ const W7 = chapter({ name: C7, w: 7, m: 'dusk', cue: 'reveal', i: 0.3, base: { p
   N('From the shadows, something very large began to speak. It took four minutes to say good morning.', 'P:idle@.3 B7~@.8*1.25< FL@.385^.44*.8>', { cue: 'comedy', i: 0.4, sting: 'laugh' }),
 ]);
 
+const STONE = 'ST@.64', UP = { 1: { seq: [{ at: 0, frame: 'look_up' }] } };
 const W7_MID = chapter({ name: MID[7], w: 7, m: 'dusk', cue: 'sorrow', i: 0.3, base: { particles: 'sparkles' } }, [
-  P('Excuse me. Do you know the way up?', 'P:talk@.3 FL@.385^.44*.8>', { cue: 'comedy', i: 0.3 }),
-  N('The statue said nothing.', 'P:idle@.3 FL@.385^.44*.8>'),
-  P('Thanks for not interrupting.', 'P:happy@.3 FL@.385^.44*.8>', { sting: 'laugh' }),
+  // (he looks up at it, and it is the same stone in the same place till he goes on)
+  P('Excuse me. Do you know the way up?', `${STONE} P@.26 FL@.4^.44*.8>`, { cue: 'comedy', i: 0.3, x: UP }),
+  N('The statue said nothing.', `${STONE} P@.26 FL@.4^.44*.8>`, { x: UP }),
+  P('Thanks for not interrupting.', `${STONE} P:happy@.26 FL@.4^.44*.8>`, { sting: 'laugh' }),
   N('Further in, he stopped to listen to the quiet.', 'P:tired@.3 FL@.385^.44*.8>', { cue: 'sorrow', i: 0.3 }),
   P('Dot would say this place is older than the river, and she\'d have a number. She\'d have it written down.', 'P:talk@.3 FL@.385^.44*.8>', { cue: 'tender', i: 0.3 }),
   N('He left a gap after it, for the answer. Flicker didn\'t fill it.', 'P:tired@.3 FL@.385^.44*.8>'),
