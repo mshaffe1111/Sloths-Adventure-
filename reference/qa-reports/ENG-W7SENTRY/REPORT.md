@@ -126,3 +126,20 @@ Before, with the drawing alone: 0 % at several. By DIRECT-63's scripted player, 
 **The goodbye:** 80 px apart, the one with the flower nearest. **DIRECT-63's dead end** (put back on a post under the floor, his friends set down beside him): cured, 48 of 48 of their runs come out, 24 on each setting (counted just before the last small rule, the last bit of wall; the 8 plays after it come out too).
 
 CHECKED: 37 tests; 16 of 17 planted faults red, the one green is no fault (a second guard for the same thing). Lock 3264 of 3264 and draw check PASS (7-75, 7-95, 7-42) on e2b0aeb13; 5a4e6ea24 differs from it in two tests only. The prints and the clean feet are ENG-W6LEAF's now and are not in this hash.
+
+# 7-5, the night of 12-23: nobody is held at a door (READ-1's finds, DIRECT-63's asks)
+
+Newest: 4fd2135bb9234d248841d3b8f6b9f3c51792d605 (branch local-w7late, `../ENG-W78/w75late.bundle`, on DIRECT-63's d67b8be9c). Pictures in `../ENG-W78/`: `late-upright.webp`, `late-sideways.webp`, `help-sideways.webp`.
+
+| what was wrong | now |
+|---|---|
+| Stopped on the left part of a plate, his friends halted short of it and the door stayed shut for good (17 of 19 places at the door for one) | they come on to the plate wherever he stops; open in 2.8 to 3.6 s. Left: 6 places of 162, 62 to 70 px short of the plate |
+| Whoever forgot a friend was locked in for good, 14 of 14 | six seconds at the door in all, and the forgotten one wakes by himself, hurries in, yawns; no thanks, no moss, no petal. 14 of 14 out |
+| 4 of 7 knocks went to the friend behind him | a knock is for the nearest who sleeps |
+| Round windows showed sleepers past the shut door, and lay under KICK | none for them; upright one over the other, sideways on the right above the buttons |
+| He leapt through an open door, was put back past it before he landed, and it was shut behind him for good | an open door behind him stays open |
+| The last hole: a child fell in it again and again | `helps` (helpSlab.ts): after the second fall a long low slab slides out from the near lip as he comes back to it, and stays till the level begins anew. His friends never set foot on it |
+
+CHECKED: 109 tests; planted faults red but two that change nothing one can see; lock 3264 of 3264 against DIRECT-63's 039000232; draw check PASS (7-55, 7-95), both on 1f9241040, two joins before the newest.
+NOT CHECKED: a person's thumb; a phone; how many hearts the slab saves (DIRECT-63 counts).
+Why it was not seen before: my pilots always stopped in the same few good places and always woke everybody. DIRECT-63's d75doors and d75missed now stop everywhere and forget everybody, and my own tests do too.
