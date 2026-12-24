@@ -1,0 +1,14 @@
+import '../src/game/headlessDom.ts';
+import { RealPlay } from '../src/game/realPlay.ts';
+import { cross } from './difficulty/hand.ts';
+const [from, dir] = [process.argv[2], Number(process.argv[3] ?? 1)]; const sim = new RealPlay('6-4', 1), P = sim.platforms as any[];
+const near = P.find((p) => p.x === 6700 - 165 && p.y < 1500) ?? P.find((p) => p.x + p.width === 6700), a = P.find((p) => p.x === 6862), b = P.find((p) => p.x === 7077); const keep = { nx: near.x, nw: near.width };
+const out: string[] = [];
+for (const gap of [142, 150]) for (const rise of [58, 64, 70, 76, 82]) {
+  // from the bank ('bank') or from a narrow root ('root') onto a root 92 wide
+  let res; if (from === 'bank') { a.x = 6700 + gap; a.width = 92; a.y = near.y - rise; res = [{ x: 6680, y: near.y }, { x: a.x + 46, y: a.y }]; b.x = 7600; }
+  else { a.x = 6790; a.width = 92; a.y = 1346; b.x = 6882 + gap; b.width = 92; b.y = 1346 - rise; res = [{ x: 6836, y: 1346 }, { x: b.x + 46, y: b.y }]; }
+  const c = cross(sim, res, 'child', 'normal', 120, 5), o = cross(sim, res, 'ordinary', 'normal', 120, 5); const m = (q: any) => Math.round((100 * (q.fell + q.low + q.lost)) / q.n);
+  out.push(`gap ${gap} up ${rise}: child ${m(c)}, ordinary ${m(o)}`);
+}
+console.log(from, '|', out.join(' | '));

@@ -21,7 +21,8 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 delete DIRECT_LEVELS['3-2'];
 
 // (2-9's court gate went with its hand build, BUILD-29 11-26: the kit stage's own gated room stands in for it)
-for (const id of ['7-3', '3-2', 'kit', '6-7']) {
+// (of the rolled ones, those still rolled: a level laid by hand has the rooms its own rows lay)
+for (const id of ['3-2', 'kit', ...['7-3', '6-7'].filter((q) => !DIRECT_LEVELS[q])]) {
   test(`P-03: ${id}: jumping at the room's shut gate never brings the "jump twice" line`, () => {
     const sim = new RealPlay(id, 1);
     // (RealPlay switches the stuck watch off as cosmetic: the engine's own is put back)

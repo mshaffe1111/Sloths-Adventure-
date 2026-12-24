@@ -21,11 +21,35 @@
  *   - each line shows once ever (per stage), so a replay is quiet
  */
 
-import { findForStage } from './finds.ts';
 import { ctestEnabled } from './playRecorder.ts';
 
 /** where a stage's line is due: at the start, halfway, near the exit, or `on` a moment of play its data names (StageWay.on) */
 export type WayAt = 'start' | 'half' | 'near' | 'on';
+/**
+ * A PLACE of the level a line belongs to (world px; `y0` to `y1` the floors he stands on there), instead of a share of the road: said once he stands in it, and gone,
+ * up or waiting, when his feet have been out of its height PLACE.leftMs (WayPlace). Not read whole by then, it is said again if he comes back. On a road that
+ * climbs a share is no place: 6-8's last aside came on the climb to its shelf and stood on into the hardest part (DIRECT-68). The fern's hint of such a stage
+ * is said there too, after the stage's own line, never at the start
+ */
+export interface WayBox { x0: number; x1: number; y0: number; y1: number }
+export const PLACE = { leftMs: 1000, slack: 12 } as const;
+const highIn = (b: WayBox, py: number): boolean => py >= b.y0 - PLACE.slack && py <= b.y1 + PLACE.slack;
+/** he stands in it */
+export const standsIn = (b: WayBox, px: number, py: number, onFeet: boolean): boolean => onFeet && px >= b.x0 && px <= b.x1 && highIn(b, py);
+/** the clock of one place: step() is true the once he has been out of its height PLACE.leftMs, after he has been in it */
+export class WayPlace {
+  private was = false;
+  private out = 0;
+  constructor(readonly box: WayBox) {}
+  step(py: number, dtMs: number): boolean {
+    if (highIn(this.box, py)) { this.was = true; this.out = 0; return false; }
+    if (!this.was) return false;
+    this.out += dtMs;
+    if (this.out < PLACE.leftMs) return false;
+    this.was = false;
+    return true;
+  }
+}
 /** which line of a stage: L its scripted line, H the aside after a fall (the letters after it the next ones, where a world has them: WorldWay.each), F the
  *  hint that a Hush Fern is hiding something here */
 export type WayFlag = 'L' | 'H' | 'I' | 'J' | 'K' | 'M' | 'N' | 'P' | 'F';
@@ -48,7 +72,7 @@ export interface WayLine {
   text: string;
 }
 interface StageWay extends WayLine {
-  at: WayAt;
+  at: WayAt | WayBox;
   /** an exchange: said after this line, one bubble each, in turn */
   more?: WayLine[];
   /** `at: 'on'`: the moment of play the line waits for, as the engine names it (GuideView.moments, e.g. 'cast:punch': the first animal
@@ -75,8 +99,10 @@ interface WorldWay {
 
 const dot = (at: WayAt, text: string): StageWay => ({ at, who: 'Dot', text });
 const pokey = (at: WayAt, text: string): StageWay => ({ at, who: 'Pokey', text });
-const petal = (at: WayAt, text: string): StageWay => ({ at, who: 'Petal', text });
+const petal = (at: WayAt | WayBox, text: string): StageWay => ({ at, who: 'Petal', text });
 const flicker = (at: WayAt, text: string): StageWay => ({ at, who: 'Flicker', text });
+/** Flicker's line on a moment of play (StageWay.on) */
+const flickerOn = (on: string, text: string): StageWay => ({ at: 'on', on, who: 'Flicker', text });
 /** Dot's line on a moment of play (StageWay.on) */
 const dotOn = (on: string, text: string): StageWay => ({ at: 'on', on, who: 'Dot', text });
 /** Pokey's line on a moment of play (StageWay.on) */
@@ -210,22 +236,24 @@ export const WAYSIDE: Record<number, WorldWay> = {
     each: true,
   },
   // the mangrove: noon, black water that looks back, and Dot gone after the Last Note (stage 5)
-  // 1 The Root Maze · 2 Flat Water · 3 Root to Root · 4 Low Tide · 5 The Spear · 6 Before Noon · 7 Through the Roots · 8 Stilt Climb · 9 Blackwater
+  // 1 The Root Maze · 2 Flat Water · 3 Root to Root · 4 Low Tide · 5 The Spear · 6 Lights in the Roots · 7 The Old Mill · 8 Stilt Climb · 9 Blackwater
   6: {
     stages: {
-      2: dot('start', 'I\'m not afraid of black water. I\'m afraid of what lives in it and has opinions.'),
-      3: dot('half', 'From up here the water looks like a mirror. It looks back, mostly.'),
-      5: dot('start', 'I\'m saving a joke for the halfway. A real one. Don\'t let me forget it.'),
       // (Flicker lights the roots from here on: STORY-REVIEW-2026-10-27.md item 6, word for word)
-      6: flicker('start', 'Don\'t look at me. Look where I\'m lighting.'),
-      7: petal('half', 'The sealed note sits in the satchel. He doesn\'t touch it. He knows exactly where it is.'),
-      8: petal('near', 'He saves Dot\'s spot. Flicker takes it. Roomy, for a firefly.'),
-      9: pokey('start', 'Blackwater. Dot would have a name for it. Something rude. I\'m trying to think of one for her.'),
+      // (6-6 is hand-made, direct/level66.ts: he says it as he sits down in the first pod he is called to; the lead, 12-23)
+      6: flickerOn('fireflies:called', 'Don\'t look at me. Look where I\'m lighting.'),
+      // (from the bank by the first raft on, up the shaft and along the channel: no lesson comes there. Half way he was in the swings, and theirs took it down in 4 plays of 8;
+      //  directLevel67.test.ts holds the bank there)
+      7: petal({ x0: 5124, x1: 7220, y0: 1230, y1: 1430 }, 'The sealed note sits in the satchel. He doesn\'t touch it. He knows exactly where it is.'),
+      // (on the shelf of beat 8, both settings: DIRECT-68's test holds the shelf there)
+      8: petal({ x0: 1815, x1: 2136, y0: 1170, y1: 1170 }, 'He saves Dot\'s spot. Flicker takes it. Roomy, for a firefly.'),
+      // (9: none. 6-9 is hand-made, direct/level69.ts, and says it itself as he comes under the dark lid; the lead, 12-23)
     },
     hurt: [
-      hDot('The water\'s watching. Don\'t give it anything to talk about.', 1, 5),
-      hDot('Up, up, before the mangrove gets ideas.', 1, 5),
+      hDot('The water\'s watching. Don\'t give it anything to talk about.', 1, 4),
+      hDot('Up, up, before the mangrove gets ideas.', 1, 4), // (neither of the two in 6-5: one was a third time in one world, READ-1 and the lead)
       hPetal('The petal warms against his wrist until he is on his feet again.', 6, 9),
+      hPokey('Something smells like lunch. I hope it isn\'t me.', 5, 5), // (6-5: the lead's words, 12-23)
     ],
   },
   // alone among the statues: the quiet has a shape
@@ -332,8 +360,14 @@ export function waysideApplies(level: { worldIndex: number; miniIndex: number; s
   return !!WAYSIDE[level.worldIndex];
 }
 
-export function stageLine(world: number, mini: number): (WayLine & { at: WayAt; more?: WayLine[]; on?: string }) | undefined {
+export function stageLine(world: number, mini: number): (WayLine & { at: WayAt | WayBox; more?: WayLine[]; on?: string }) | undefined {
   return WAYSIDE[world]?.stages[mini];
+}
+
+/** the place its line belongs to, if it has one */
+export function wayBox(world: number, mini: number): WayBox | undefined {
+  const at = stageLine(world, mini)?.at;
+  return typeof at === 'object' ? at : undefined;
 }
 
 /** the aside after the first fall in a stage: a stable pick from this world's pool, so the same stage always says the same thing */
@@ -361,20 +395,19 @@ export function dotPresent(world: number, mini: number): boolean {
 }
 
 /**
- * does this stage hide a find in a Hush Fern (a keepsake in stage 5 (3 in World 4), a book in stage 8, Dot's lost pocket in stage 6 of
- * Worlds 4-9, the Notch in 1-4)? A note hangs in Meeca's bell and the snail is out in the open: neither is in a fern.
+ * the find this stage hides in a Hush Fern, by its id; undefined: it hides none. Read off what the level LAYS (a find laid `hidden` is one he
+ * crouches for beside a fern, types.ts), never off a list of stages: so nobody can say a plant is odd where no fern stands (the lead, 12-23: 6-6's
+ * feather lies in plain sight, and Pokey sent the player to look for a plant that was not there)
  */
-export function hidesFern(world: number, mini: number): boolean {
-  const f = findForStage(world, mini);
-  return !!f && f.kind !== 'note' && f.kind !== 'snail';
+export function fernFind(laid: ReadonlyArray<{ type: string; findId?: string; hidden?: boolean }>): string | undefined {
+  return laid.find((c) => c.type === 'find' && c.hidden)?.findId;
 }
 
 /**
- * The hint at the very start of a stage that hides a fern: it does not say where, or what to do, only that one plant is not like the
- * others. Whoever is with Pokey says it (Dot, or Pokey's own thought when Dot is away).
+ * The hint at the very start of a stage that hides a fern (WayProbe.fernOpen, off fernFind): it does not say where, or what to do, only that one
+ * plant is not like the others. Whoever is with Pokey says it (Dot, or Pokey's own thought when Dot is away).
  */
-export function fernLine(world: number, mini: number): WayLine | undefined {
-  if (!hidesFern(world, mini)) return undefined;
+export function fernLine(world: number, mini: number): WayLine {
   return dotPresent(world, mini)
     ? { who: 'Dot', text: 'One of these plants looks different from the rest. I wonder what it means.' }
     : { who: 'Pokey', text: 'One of the plants here looks different from the rest. I wonder what it means.' };
@@ -404,9 +437,11 @@ export const HURT_WINDOW_MS = 9000;
 export const HURT_APART_MS = 60000;
 export const HURT_SHOW_MS = 3700;
 /** how long a story card may wait its turn, and stand (Dot's guide: GuideLine.waitMs, capMs, brief) */
-export const wayCard = (f: WayFlag): { waitMs: number; capMs?: number; brief?: true } => (isHurtFlag(f) ? { waitMs: 9000, capMs: HURT_SHOW_MS, brief: true } : { waitMs: 60000 });
+export const wayCard = (f: WayFlag): { waitMs: number; capMs?: number; brief?: true; stands?: true } => (isHurtFlag(f) ? { waitMs: 9000, capMs: HURT_SHOW_MS, brief: true, stands: true } : { waitMs: 60000 });
 
 export interface WayProbe {
+  /** Dot is away here by the level's own word (dotAway.ts): a line of hers waits, it is not said */
+  dotAway?: boolean;
   world: number;
   mini: number;
   /** how far along the stage (0-1) */
@@ -415,6 +450,13 @@ export interface WayProbe {
   playedMs: number;
   /** a fall happened this many ms ago (undefined = none waiting) */
   hurtAgoMs?: number;
+  /** he is not on his feet: the line about it waits till he stands, as long as it is still news (HURT_WINDOW_MS) (ENG-W6LEAF) */
+  offFeet?: boolean;
+  /** where he is (px his middle, py his feet), for a line that belongs to a place (WayBox) */
+  px?: number;
+  py?: number;
+  /** the stage's own line waits, or is up and not read yet: the fern's hint, said at the same place, comes after it */
+  lineUnread?: boolean;
   /** the hearts it took (unset: not told, one) */
   lost?: number;
   /** what took them, where a line names it */
@@ -439,21 +481,24 @@ export interface WayProbe {
 }
 
 /** which line (if any) is due right now. A fall is answered first; the scripted line waits its turn. */
+/** a line Dot says, or answers in, where she is away */
+const hers = (p: WayProbe, l: WayLine & { more?: readonly WayLine[] }): boolean => !!p.dotAway && (l.who === 'Dot' || !!l.more?.some((m) => m.who === 'Dot'));
 export function dueLine(p: WayProbe): { flag: WayFlag; line: WayLine & { more?: WayLine[] } } | null {
   // the fern's hint comes first, at the very start, and only while the fern is still waiting to be found
-  if (p.fernOpen && !p.shownF && p.playedMs >= START_AFTER_MS) {
+  const box = wayBox(p.world, p.mini), here = !!box && standsIn(box, p.px ?? NaN, p.py ?? NaN, !p.offFeet);
+  if (p.fernOpen && !p.shownF && (box ? here && p.shownL && !p.lineUnread : p.playedMs >= START_AFTER_MS)) {
     const line = fernLine(p.world, p.mini);
-    if (line) return { flag: 'F', line };
+    if (!hers(p, line)) return { flag: 'F', line };
   }
-  if (p.hurtAgoMs !== undefined && p.hurtAgoMs >= HURT_DELAY_MS && p.hurtAgoMs <= HURT_WINDOW_MS && (p.lastHurtMs ?? Infinity) >= HURT_APART_MS) {
+  if (!p.offFeet && p.hurtAgoMs !== undefined && p.hurtAgoMs >= HURT_DELAY_MS && p.hurtAgoMs <= HURT_WINDOW_MS && (p.lastHurtMs ?? Infinity) >= HURT_APART_MS) {
     const said: Partial<Record<WayFlag, boolean>> = { H: p.shownH, I: p.shownI, J: p.shownJ, K: p.shownK, M: p.shownM, N: p.shownN, P: p.shownP };
-    const may = hurtLines(p.world, p.mini, p.things).filter((h) => !said[h.flag] && (!h.oneHeart || (p.lost ?? 1) === 1) && (!h.by || h.by === p.by));
+    const may = hurtLines(p.world, p.mini, p.things).filter((h) => !hers(p, h) && !said[h.flag] && (!h.oneHeart || (p.lost ?? 1) === 1) && (!h.by || h.by === p.by));
     const h = may.find((q) => q.by) ?? may[0];
     if (h) return { flag: h.flag, line: { who: h.who, text: h.text } };
   }
   const s = stageLine(p.world, p.mini);
-  if (s && !p.shownL) {
-    const ready = s.at === 'on' ? !!s.on && !!p.moments?.includes(s.on)
+  if (s && !p.shownL && !hers(p, s)) {
+    const ready = typeof s.at === 'object' ? here : s.at === 'on' ? !!s.on && !!p.moments?.includes(s.on)
       : s.at === 'start' ? p.playedMs >= START_AFTER_MS : s.at === 'half' ? p.ratio >= HALF_AT : p.ratio >= NEAR_AT;
     if (ready) return { flag: 'L', line: { who: s.who, text: s.text, ...(s.more ? { more: s.more } : {}) } };
   }
