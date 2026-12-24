@@ -24,6 +24,7 @@ export const WHATS_NEW: Release[] = [
     date: '2026-12-24',
     title: 'A few bumps, smoothed out',
     items: [
+      'My jump sounds like a jump again. Everything has its own sound!',
       'My thumb can rest on a card of words now. I just keep walking.',
       'Walls are walls again. A short jump or a bat can\'t pop me inside one.',
       'In a boss fight, the floor stays up above the buttons. I can see my feet!',
