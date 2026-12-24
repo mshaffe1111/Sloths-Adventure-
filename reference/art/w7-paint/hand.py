@@ -21,8 +21,8 @@ def bone(p, q, w0, w1, r0=.3, r1=.3, waist=.07, off=0.):
     return 'M' + ' L'.join(f'{a:.2f} {b:.2f}' for a, b in up + dn[::-1]) + ' Z'
 def gap(o, d): paint(o, o.mask(d, .2), (22, 23, 28))
 def ring(o, x, y, r, w=2., deep=3.2):
-    """his sign: two rings, each open to the right"""
-    f = lambda q: 'M' + ' L'.join(f'{x + math.cos(a) * q:.2f} {y + math.sin(a) * q:.2f}' for a in np.linspace(.6, TAU - .6, 30)); return [(f(r), w, .08, deep), (f(r * .5), w, .06, deep)]
+    """his sign: a spiral, wound out from its middle (it was two open rings, and they read as a letter in a ring: the lead, 12-24)"""
+    n = 1.75 if r < 9 else 2.35; return [('M' + ' L'.join(f'{x + math.cos(a) * r * (.1 + .9 * u):.2f} {y + math.sin(a) * r * (.1 + .9 * u):.2f}' for u, a in ((u, .9 - TAU * n * u) for u in np.linspace(0, 1, 60))), w, .04, deep)]
 def lit(o, g):
     """a cut line that glows"""
     paint(o, np.clip(cv2.GaussianBlur(g, (0, 0), 2.6 * S) * 2.4, 0, 1), LIGHT, .5); paint(o, cv2.GaussianBlur(g, (0, 0), .5 * S), LIGHT, 1.); paint(o, cv2.GaussianBlur(nd.binary_erosion(g > .6, iterations=S // 3).astype(np.float32), (0, 0), .4 * S), (255, 246, 214), .9)

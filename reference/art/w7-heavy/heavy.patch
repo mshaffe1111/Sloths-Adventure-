@@ -30,11 +30,11 @@
   * one thing moves: the open hand, which turns up at the wrist and folds over the little stone, evenly. (And if he comes with nobody: it points back up the way, and there are eyes in that shadow.) Flat fills, nothing made a frame. Its paint comes later: the body, the
   * right hand, the left one open, half way, closed.
   */
-+import { stoneArm, stoneCreeper, stoneFist, stoneGiant, stoneHollow, stonePalm, stonePoints } from './heavyStone.ts';
++import { stoneArm, stoneCreeper, stoneFist, stoneGiant, stoneHollow, stoneLies, stonePalm, stonePoints } from './heavyStone.ts';
  import { ARMS, type ArmsRow, type ArmsRun } from './stoneArms.ts';
  
  const INK = '#55555d', STONE = '#8f8f97', DEEP = '#7b7b84', SHADE = '#5f5f68', HAND = '#a3a3ab';
-@@ -13,31 +14,36 @@
+@@ -13,31 +14,37 @@
  export function drawArmsBody(ctx: CanvasRenderingContext2D, a: ArmsRow, t: number, o: ArmsRun, him: { x: number; y: number }) {
    const x = a.x, f = a.floor, all = ctx.globalAlpha;
    // the hollow, worn smooth
@@ -46,7 +46,8 @@
 +  // (where its eyes are: up the way he came down, or at him)
 +  const g = gaze(o), up = -g > 0 ? -g : 0, d = Math.max(-1, Math.min(1, (him.x - x) / 120)), dx = g < 0 ? g * 6 : d * 6 * g, dy = g < 0 ? -2 * up : 4 * g, hand = pointing(o).wrist;
 +  const arm = [[x - 30, f - 232], [x - 66 - 10 * o.point, f - 96 - 34 * o.point], [x + (o.point ? hand[0] + 6 : -52), f + (o.point ? hand[1] : -30)]] as const;
-+  if (stoneGiant(ctx, x, f, o.point, [dx, dy])) stoneArm(ctx, ...arm);
++  // (carved, his wrist comes down on to the hand that lies there)
++  if (stoneGiant(ctx, x, f, o.point, [dx, dy])) stoneArm(ctx, arm[0], arm[1], o.point ? arm[2] : [x - 47, f - 13]);
 +  else {
 +  ctx.lineWidth = 3; ctx.strokeStyle = INK;
    ctx.fillStyle = DEEP; round(ctx, x - 60, f - 300, 270, 302, 64); ctx.fill(); ctx.stroke();
@@ -77,7 +78,7 @@
      for (let i = 0; i < 7; i++) { const u = (t * 0.55 + i * 0.37) % 1; ctx.globalAlpha = was * 0.7 * (1 - u); ctx.fillRect(x - 44 + ((i * 53) % 190), f - 270 + ((i * 29) % 60) + 150 * u * u, 3, 3); }
      ctx.globalAlpha = was;
    }
-@@ -46,6 +52,7 @@
+@@ -46,6 +53,7 @@
  /** the hand it stops against, beside the stone */
  export function drawRightHand(ctx: CanvasRenderingContext2D, a: ArmsRow) {
    const { x0, x1, h } = ARMS.right, x = a.x + x0, y = a.floor - h;
@@ -85,7 +86,7 @@
    ctx.fillStyle = HAND; ctx.strokeStyle = INK; ctx.lineWidth = 3; round(ctx, x + 1.5, y + 1.5, x1 - x0 - 3, h - 2, 12); ctx.fill(); ctx.stroke();
    ctx.lineWidth = 2.5; ctx.lineCap = 'round'; ctx.beginPath(); for (const d of [18, 34, 50]) { ctx.moveTo(x + 3, y + d); ctx.lineTo(x + 15, y + d); } ctx.stroke();
  }
-@@ -70,6 +77,7 @@
+@@ -70,6 +78,7 @@
  /** it points: behind him, one finger out, the others folded under */
  export function drawPointing(ctx: CanvasRenderingContext2D, a: ArmsRow, o: ArmsRun) {
    const { wrist, knuckle, tip } = pointing(o), x = a.x, f = a.floor, thick = 14 + 14 * o.point;
@@ -93,15 +94,17 @@
    ctx.lineCap = ctx.lineJoin = 'round';
    for (const [grow, c] of [[5, INK], [0, HAND]] as const) {
      ctx.strokeStyle = c;
-@@ -82,6 +90,7 @@
+@@ -82,6 +91,9 @@
  export function drawLeftHand(ctx: CanvasRenderingContext2D, a: ArmsRow, u: number) {
    // (flat on the floor it is seen from its edge; it turns its broad side as it comes up)
    const { wrist, knuckle, tip } = leftHand(u), x = a.x, f = a.floor, thick = 14 + 13 * Math.min(1, u * 2.5);
++  // (open on the floor it is a hand lying there; as it begins to turn, its broad side)
++  if (u < 0.05 && stoneLies(ctx, x, f)) return;
 +  if (stonePalm(ctx, [x + wrist[0], f + wrist[1]], [x + knuckle[0], f + knuckle[1]], [x + tip[0], f + tip[1]], thick)) return;
    ctx.lineCap = ctx.lineJoin = 'round';
    for (const [w, c] of [[thick, INK], [thick - 5, HAND]] as const) { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x + wrist[0], f + wrist[1]); ctx.lineTo(x + knuckle[0], f + knuckle[1]); ctx.lineTo(x + tip[0], f + tip[1]); ctx.stroke(); }
    // (three lines between its fingers, as on the other one)
-@@ -92,9 +101,12 @@
+@@ -92,9 +104,12 @@
  const LEAF = '#4b564e', PALE = '#59655b', TALL = 1300;
  /** the curtain of creeper: one flat dark leaf shape, its foot a fringe of hanging ends, none lower than ARMS.veil.up; at either end it thins out to single strands, shorter and longer.
   *  Behind him, before the body. Made once and kept */
@@ -225,15 +228,7 @@
  }
 --- a/src/game/protoArt.ts
 +++ b/src/game/protoArt.ts
-@@ -5,6 +5,7 @@
-  * The log, the rock, the golden seed, the leaf curtain, the branches (whole, creaking, snapped), the perch, the earth banks, the moss
-  * floor and the root wall. Every draw returns false until the atlas has loaded, and the caller then draws the old shapes.
-  */
-+import { stoneColumn } from './climbStone.ts';
- import { w6Deck } from './w6Deck.ts';
- import { drawW6Trunk, warmW6Trunk } from './w6TrunkArt.ts'; // (ENG-W6HERD)
- import { drawLeafPiece } from './leafSprites.ts';
-@@ -107,6 +108,32 @@
+@@ -108,6 +108,32 @@
    stackRivers = stackZones.length ? rivers ?? [] : [];
    stackWaters = stackRivers.map((r) => ({ x0: r.x0, x1: r.x1, top: r.surfaceY, foot: riverPaintFoot(r.surfaceY, !!(r as { safe?: unknown }).safe) }));
  }
@@ -266,7 +261,7 @@
  /**
   * The ceilings over a river of an upper leg (its surface above the line all along x0..x1), or null: engine.ts drawRivers ends the river's
   * water, bed and soil there (clipAboveLines) and draws the underside on its soil (riverUnderside), as each bank's earth ends (drawGround).
-@@ -2332,8 +2359,11 @@
+@@ -2333,8 +2359,11 @@
      shadeUpTo(p.y);
      // (none of its paint in this square: paintTile's own reach, 300 past its ends and 140 over its top, and on down out of sight)
      if (offSquare(p.x - 300, p.y - 140, p.x + p.width + 300, Infinity)) continue;
@@ -280,7 +275,7 @@
      // (a bank a stacked leg runs under: all its paint is clipped clear of the air under the ceiling, its underside drawn on its soil)
      const over = cs.length ? ceilingsOver(p, cs) : [];
      if (over.length) {
-@@ -2369,6 +2399,7 @@
+@@ -2370,6 +2399,7 @@
        drawUnderside(ctx, kitWorld, p, over, view, { l: open('l'), r: open('r') });
      }
    }
@@ -288,15 +283,6 @@
    // (gen2 World 1's dip pockets, over the banks: painted soil edge to edge under their lip, so a pocket reads as a soil hollow, not a
    // grey window; isPocket needs ownLook, which only gen2 World 1 sets, so every other stage draws as before)
    // (painted here, into the ground's squares, its darkening laid from the ground line as its banks' is: drawn live over the squares,
-@@ -3180,6 +3211,8 @@
-     const foot = climbFeet.find((f) => Math.abs(f.x - v.x) < 1 && Math.abs(f.floor - bottom) < 1);
-     const cut = foot ? footCut(foot) : null;
-     const end = cut ? cut.solid : bottom + 14;
-+    // (World 7's own: an old column with two roots wound round it, climbStone.ts; the kit's pillar was cut flat at both ends)
-+    if (kitWorld === 7 && !cut && !st.pillars && stoneColumn(ctx, v.x, top, bottom, vy0, vy1, under !== undefined)) continue;
-     ctx.save();
-     ctx.beginPath();
-     ctx.rect(v.x - tw, top, tw * 2, end - top);
 --- a/src/game/engine.ts
 +++ b/src/game/engine.ts
 @@ -155,6 +155,7 @@
@@ -334,57 +320,13 @@
      setGroundStacks(stackZonesOf((this.currentStage as { gen2?: { tower?: { legs?: Array<{ travel: string; x0: number; x1: number; y0: number; y1: number }> } } }).gen2?.tower?.legs), this.currentStage.rivers);
      // (a climb standing in a column dress goes down behind its foam: columnDress.ts dressFeet, protoArt.ts; none on any other stage)
      setClimbFeet(dressFeet(this.currentStage.columnDress ?? [], this.currentStage.vines ?? []));
---- a/src/game/litWordArt.ts
-+++ b/src/game/litWordArt.ts
-@@ -4,9 +4,10 @@
-  */
- import { FONT_UI } from './fonts.ts';
- import { LIT } from './litWord.ts';
-+import { loadClimb, stoneTablet } from './climbStone.ts';
- 
- const FACE = `800 ${LIT.size}px ${FONT_UI}`, GAP = 3, GLOW = 26, SCALE = 3;
--interface Made { dark: HTMLCanvasElement; lit: HTMLCanvasElement; w: number; h: number }
-+interface Made { /** cut in the carved slab */ stone: boolean; dark: HTMLCanvasElement; lit: HTMLCanvasElement; w: number; h: number }
- const made = new Map<string, Made>();
- /** each letter's own place, a little air between them: cut letters stand apart */
- function letters(ctx: CanvasRenderingContext2D, word: string): { at: Array<[string, number]>; w: number } {
-@@ -24,14 +25,17 @@
-   if (!probe) return null;
-   probe.font = FACE;
-   const { at, w: tw } = letters(probe, word), w = Math.ceil(tw) + 2 * LIT.padX, h = LIT.size + 2 * LIT.padY;
-+  const stone = loadClimb();
-   const one = (lit: boolean): HTMLCanvasElement => {
-     const c = document.createElement('canvas'); c.width = (w + 2 * GLOW) * SCALE; c.height = (h + 2 * GLOW) * SCALE;
-     const g = c.getContext('2d')!; g.scale(SCALE, SCALE); g.translate(GLOW, GLOW); g.lineJoin = 'round';
-+    if (!stone || !stoneTablet(g, w, h)) {
-     slab(g, w, h); g.fillStyle = '#7f7a74'; g.fill(); g.save(); g.clip();
-     g.fillStyle = 'rgba(255,255,255,0.13)'; g.fillRect(0, 0, w, 5); g.fillStyle = 'rgba(0,0,0,0.18)'; g.fillRect(0, h - 6, w, 6);
-     // (a few old scratches, the same on every one)
-     g.strokeStyle = 'rgba(30,28,26,0.16)'; g.lineWidth = 1.6; g.beginPath(); for (const [a, b, d, e] of [[0.06, 0.2, 0.15, 0.32], [0.86, 0.7, 0.95, 0.86], [0.4, 0.93, 0.52, 0.88], [0.7, 0.07, 0.78, 0.13]]) { g.moveTo(a * w, b * h); g.lineTo(d * w, e * h); } g.stroke();
-     g.restore(); slab(g, w, h); g.strokeStyle = '#4c4843'; g.lineWidth = 3; g.stroke();
-+    }
-     g.font = FACE; g.textBaseline = 'middle'; g.textAlign = 'left';
-     const each = (fn: (c: string, x: number, y: number) => void) => { for (const [ch, x] of at) fn(ch, LIT.padX + x, h / 2 + LIT.size * 0.045); };
-     if (!lit) {
-@@ -43,13 +47,13 @@
-     g.strokeStyle = '#5a4424'; g.lineWidth = 4.5; each((ch, x, y) => g.strokeText(ch, x, y)); g.fillStyle = '#fff1b8'; each((ch, x, y) => g.fillText(ch, x, y));
-     return c;
-   };
--  return { dark: one(false), lit: one(true), w, h };
-+  return { stone, dark: one(false), lit: one(true), w, h };
+--- a/src/game/sleeperStone.ts
++++ b/src/game/sleeperStone.ts
+@@ -64,6 +64,6 @@
+ export function stoneStander(g: G, x: number, y: number, foot: number): boolean {
+   if (!loadSleepers()) return false;
+   g.save(); g.beginPath(); g.rect(x - 44, y - 12, 88, foot - y + 12); g.clip();
+-  for (let q = y + 128; q < foot; q += 120) put(g, 'standerBody', x, q);
++  for (let q = y + 128; q < foot; q += 240) put(g, 'standerBody', x, q);
+   put(g, 'stander', x, y); g.restore(); return true;
  }
- /** is the face it is cut in here yet: made before that it would keep the wrong letters */
- const faceHere = (): boolean => typeof document !== 'undefined' && (!document.fonts || document.fonts.check(FACE));
- /** `word` with the middle of its slab at x, y; `u` how lit (0..1) */
- export function drawLitWord(ctx: CanvasRenderingContext2D, word: string, x: number, y: number, u: number): void {
--  let m = made.get(word);
-+  let m = made.get(word); if (m && !m.stone && loadClimb()) m = undefined; // (the slab's picture has come: cut once more, in stone)
-   if (!m) { if (!faceHere()) { void document.fonts?.load(FACE); return; } const q = make(word); if (!q) return; made.set(word, (m = q)); }
-   const w = m.w + 2 * GLOW, h = m.h + 2 * GLOW, k = u * u * (3 - 2 * u), was = ctx.globalAlpha;
-   if (k < 1) ctx.drawImage(m.dark, x - w / 2, y - h / 2, w, h);
-@@ -58,4 +62,4 @@
- /** as wide as its slab is (px), once it is made */
- export const slabOf = (word: string): { w: number; h: number } | undefined => made.get(word);
- /** ask for the face as a stage starts, never in play */
--export function warmLitWords(): void { if (typeof document !== 'undefined') void document.fonts?.load(FACE); }
-+export function warmLitWords(): void { if (typeof document !== 'undefined') { void document.fonts?.load(FACE); loadClimb(); } }

@@ -86,7 +86,7 @@ def _(o):
     paint(o, smooth(1.03, .99, e), (20, 20, 25)); c = lerp(np.array((64, 60, 58.)), np.array((24, 23, 28.)), smooth(.9, -.4, (o.gy / (35 * K14)))[..., None]); o.over(c * (.7 + .3 * skin(o, 3405)), smooth(.98, .7, e) * .9)
 @part('rune', -38, -38, 76, 76)
 def _(o):
-    e = np.hypot(o.gx, o.gy) / (34 * K14) + o.noise(9, 3411) * .014; m = smooth(1.02, .99, e); carve(o, m, dome(o, m, 9, 16, 1.), tuple(c * 1.08 for c in H.GRAY), 3413, cuts=[(smooth(1.7, .9, np.abs(np.hypot(o.gx, o.gy) - r * K14)) * smooth(.36, .5, np.abs(np.arctan2(o.gy, o.gx))), 4.4) for r in (28, 18, 7.4)], planes=.5, line=1.4, grain=1.1, edge=3.4, soft=.9, **H.K)
+    e = np.hypot(o.gx, o.gy) / (34 * K14) + o.noise(9, 3411) * .014; m = smooth(1.02, .99, e); carve(o, m, dome(o, m, 9, 16, 1.), tuple(c * 1.08 for c in H.GRAY), 3413, cuts=[(o.groove(p, w * 1.5, j, False), 4.6) for p, w, j, z in ring(o, 0, 0, 27 * K14, 2.4, 4.6)], planes=.5, line=1.4, grain=1.1, edge=3.4, soft=.9, **H.K)
 @part('packet', -26, -20, 52, 48)
 def _(o):
     CL = dict(dark=(92, 70, 48), lit=(1.16, 1.14, 1.08), light=(-.42, -.8, .5)); c = (214, 196, 154)

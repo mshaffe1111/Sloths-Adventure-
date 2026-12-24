@@ -230,28 +230,21 @@ part('bigSmile', -13, -5, 26, 14)(lambda o: paint(o, o.groove('M-9 -1 Q0 6.6 9 -
 part('bigYawn', -13, -12, 26, 26)(lambda o: (paint(o, o.mask(ov(0, 1, 8.4, 9.6)), LINE), paint(o, o.mask(ov(0, 5.6, 5.4, 4)), (170, 90, 78), .95), paint(o, o.mask('M-3.4 -8 L1.6 -8.4 L1.2 -4.8 L-2.8 -4.8 Z'), (236, 224, 196))))
 # ================ THE STANDING STONES of 7-7: the sleepers' tall kin, one at each room's end; it sinks into the ground on a long breath out. (0, 0) the middle of its top. `stander` 58 wide, its first 132 px; `standerBody` 120 of it, over and over from 128 down
 TALL = (112, 107, 95)
-def long(o, y0, seed, m, cuts, moss=()):
-    """its body on the sheet, plain and quiet: what is carved, and the moss, comes with it"""
-    carve(o, m, dome(o, m, 14, 20, 1.6), TALL, seed, planes=.35, line=1.35, grain=1.3, edge=3., soft=1.4, cuts=cuts, **WARM)
-    if moss: hang(o, moss, seed + 2, .6, 1., 1.)
-def join(o, y, h=22):
-    """its last `h` px before y run over into what lies over the top of the body: one goes on into the other without a seam"""
-    q = Sheet(-36, -h, 72, h + 40); m = q.mask('M-28.6 -60 L28.6 -60 L28.6 90 L-28.6 90 Z'); long(q, 0, 811, m, [(q.groove(TOPCUT, 1.6, .6), 3.2)]); i = int((y - o.y) * S); n = h * S; t = smooth(0, 1, np.linspace(0, 1, n))[:, None]
-    A = o.a[i - n:i]; B = q.a[:n]; P = o.rgb[i - n:i] * A[..., None] * (1 - t[..., None]) + q.rgb[:n] * B[..., None] * t[..., None]; k = A * (1 - t) + B * t; o.rgb[i - n:i] = P / np.maximum(k, 1e-4)[..., None]; o.a[i - n:i] = k; o.a[i:] = 0
-    return q
-TOPCUT = 'M-18 26 L-12 31 L-14 37'
+def tall(o, d, seed, t=1., cuts=(), chips=()):
+    """one stone of the pillar: fitted, worn, a joint all round it"""
+    m = o.mask(d, .5, chips); carve(o, m, dome(o, m, 11, 15, 1.3), tuple(c * t for c in TALL), seed, planes=.7, line=1.3, grain=1.3, edge=3.6, soft=1., cuts=[(o.groove(p, w, j), z) for p, w, j, z in cuts], **WARM)
+def box(x0, y0, x1, y1, c=5.): return f'M{x0 + c} {y0} C{x0 + (x1 - x0) * .3} {y0 - .9} {x0 + (x1 - x0) * .7} {y0 + .9} {x1 - c} {y0} C{x1} {y0} {x1} {y0 + 1} {x1} {y0 + c} L{x1 - .6} {(y0 + y1) / 2} L{x1} {y1 - c} C{x1} {y1} {x1 - 1} {y1} {x1 - c} {y1} L{x0 + c} {y1} C{x0} {y1} {x0} {y1 - 1} {x0} {y1 - c} L{x0 + .6} {(y0 + y1) / 2} L{x0} {y0 + c} C{x0} {y0} {x0 + 1} {y0} {x0 + c} {y0} Z'
 @part('stander', -36, -6, 72, 134)
 def _(o):
-    m = o.mask('M-19 6 C-13 -1 6 -3 15 2 C22 6 25 18 26 34 C28 62 28.6 90 28.6 150 L-28.6 150 C-28.6 100 -28 64 -26 36 C-25 22 -24 12 -19 6 Z', .5, [(27, 58, 3)]); long(o, 0, 791, m, [(o.groove('M-23 76 Q0 80 23 76', 1.7, .2), 2.4), (o.groove('M-23 83 Q0 87 23 83', 1.4, .2), 2.)])
+    m = o.mask('M-19 6 C-13 -1 6 -3 15 2 C22 6 25 18 26 34 C27.4 62 28 80 28.6 88 L28 92 L-28 92 L-28.6 88 C-28 72 -27.4 56 -26 36 C-25 22 -24 12 -19 6 Z', .5, [(27, 58, 3)]); carve(o, m, dome(o, m, 14, 20, 1.6), TALL, 791, planes=.5, line=1.35, grain=1.3, edge=3., soft=1.2, cuts=[(o.groove('M-23 73 Q0 77 23 73', 1.7, .2), 2.4), (o.groove('M-23 80 Q0 84 23 80', 1.4, .2), 2.)], **WARM); tall(o, box(-28.4, 93, 6, 127.4), 793, .94, [('M-14 93 L-18 104 L-12 113', 1.5, .6, 3.4)]); tall(o, box(7, 93, 28.6, 127.4), 795, 1.02); hang(o, [(10, 92), (19, 93), (28, 92)], 797, .5, .9, 1.)
     e = 9 + 2.4 * np.abs(np.sin(o.gx * .42 + 1.)) + o.noise(4, 783) * 1. + .012 * o.gx ** 2; q = smooth(e + .5, e - .5, o.gy) * m; edge = smooth(e + 1.9, e + .9, o.gy) * m; shadow(o, q, 0, 2, 1.6, .5); paint(o, np.clip(edge - q, 0, 1), (34, 40, 20), .9); t = .94 + .1 * np.clip(o.noise(1.9, 767), -1, 1) + .1 * np.clip(o.noise(5, 768), -1, 1) - .34 * smooth(e - 5, e, o.gy); o.over(np.array((116, 132, 56.)) * t[..., None], q)
     c = (142, 136, 121)
     for d in (-1, 1):
         x = 11 * d; bit(o, f'M{x - 8} 34 C{x - 7} 26 {x + 7} 26 {x + 8} 34 C{x + 5.4} 39.6 {x - 5.4} 39.6 {x - 8} 34 Z', c, 4, 5, t=1.04); paint(o, o.groove(f'M{x - 8} 34.4 Q{x} 41 {x + 8} 34.4', 2., .05), LINE); bit(o, f'M{x - 7.6 * d} 24.4 C{x - 4 * d} 20 {x + 4 * d} 20 {x + 8 * d} 24.6 C{x + 4 * d} 24.6 {x - 3 * d} 24.6 {x - 7.6 * d} 24.4 Z', c, 3, 3, t=1.1); bit(o, ov(17 * d, 47, 5, 3.8), (168, 134, 112), 3, 4)
     bit(o, 'M-2.4 38 C-1 37 1 37 2.4 38 C3.4 42 7.4 44 7.4 48 C6 51.4 -6 51.4 -7.4 48 C-7.4 44 -3.4 42 -2.4 38 Z', c, 5, 5, t=1.05); paint(o, o.mask(ov(0, 59, 4.6, 2.6)), LINE)
-    join(o, 128)
 @part('standerBody', -36, 0, 72, 240)
-def _(o):
-    m = o.mask('M-28.6 -60 L28.6 -60 L28.6 300 L-28.6 300 Z')
-    long(o, 0, 811, m, [(o.groove('M26 92 L18 97 L20 106 L15 111', 1.6, .6), 3.2), (o.groove('M-23 158 Q0 162 23 158', 1.6, .2), 2.2)], [(-28, 176), (-21, 178), (-13, 179)])
-    q = join(o, 240); n = 40 * S; h = 22 * S; t = smooth(0, 1, np.linspace(1, 0, n))[:, None, None]; o.rgb[:n] = o.rgb[:n] * (1 - t) + q.rgb[h:h + n] * t
+def _(o):  # (its stones, course on course; every 240 the same again, and a joint lies where one ends and the next begins)
+    paint(o, o.mask('M-27 0 L27 0 L27 240 L-27 240 Z'), (27, 24, 23))
+    for i, (x0, y0, x1, y1, t, cuts) in enumerate(((-28.6, .8, 28.4, 57, .98, [('M26 18 L17 25 L20 36 L13 42', 1.6, .6, 3.6)]), (-28.2, 58, -2, 118, .9, []), (-1, 58, 28.6, 118, 1.02, [('M14 58 L9 70 L15 80', 1.5, .6, 3.4)]), (-28.6, 119, 28.2, 181, .94, [('M-24 150 Q0 154 24 150', 1.6, .2, 2.4), ('M-24 157 Q0 161 24 157', 1.4, .2, 2.)]), (-28.4, 182, 8, 239.2, 1.04, [('M-28 212 L-18 208 L-10 214', 1.5, .6, 3.4)]), (9, 182, 28.6, 239.2, .86, []))): tall(o, box(x0, y0, x1, y1), 811 + i, t, cuts, [(28.6, 30, 3)] if i == 0 else [(-28.6, 226, 3.4)] if i == 4 else ())
+    hang(o, [(-28, 57), (-19, 58), (-10, 58)], 821, .55, 1.1, 1.); hang(o, [(8, 118), (18, 119), (28, 118)], 823, .55, 1., 1.); hang(o, [(-28, 181), (-16, 182), (-4, 182)], 825, .5, .8, 1.)
 if __name__ == '__main__': F.run()
