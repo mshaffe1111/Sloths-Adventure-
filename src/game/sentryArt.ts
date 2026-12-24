@@ -65,17 +65,19 @@ function dust(g: G, deep: number) {
 /** him: his feet at (m.x, m.y); `t` the game's time */
 export function drawSentryMan(g: G, m: Man, t: number): void {
   const pic = make(); if (!pic) { g.fillStyle = '#6f706a'; g.fillRect(m.x - 17, m.y - 74, 34, 74); return; }
-  const shiver = m.phase === 'shivers' ? Math.sin(m.t * 70) * 1.5 * (1 - m.t / 0.7) : m.phase === 'hears' && m.t < 0.18 ? Math.sin(m.t * 60) * 0.8 : m.ears > 0 ? Math.sin(m.ears * 45) * 2.4 : 0, ah = m.sneeze > 0 ? 1 - m.sneeze / 0.8 : 0, stir = m.stir > 0 ? Math.sin((1 - m.stir / 0.7) * Math.PI) : 0;
+  const shiver = m.phase === 'shivers' ? Math.sin(m.t * 70) * 1.5 * (1 - m.t / 0.7) : m.phase === 'hears' && m.t < 0.18 ? Math.sin(m.t * 60) * 0.8 : m.ears > 0 ? Math.sin(m.ears * 45) * 2.4 : 0, ah = m.sneeze > 0 ? 1 - m.sneeze / 0.8 : 0, stir = m.stir > 0 ? Math.sin((1 - m.stir / 0.7) * Math.PI) : 0, yawn = m.yawn ? Math.sin((1 - m.yawn / 1.3) * Math.PI) ** 0.7 : 0;
   g.save(); g.translate(m.x + shiver, m.y);
   // (his shadow stays on the floor when he hops)
   const up = m.up ?? 0; g.fillStyle = 'rgba(0, 0, 0, 0.22)'; g.beginPath(); g.ellipse(0, 1 + up, 26 - up * 0.2, 4.5, 0, 0, 7); g.fill();
   g.scale(m.face, 1);
-  const awake = m.eyes > 0.5 && !(ah > 0.2 && ah < 0.7), name = !awake ? ASLEEP : m.goes ? SENTRY_SEQ.walk[Math.floor((((m.gone / CYCLE) % 1) + 1) % 1 * SENTRY_SEQ.walk.length)] : t % 3.4 < 0.13 ? 'idle_05' : AWAKE, f = F[name];
-  if (!awake) g.rotate(0.035 + 0.008 * Math.sin(t * 1.5) + 0.075 * stir); else if (ah > 0) g.rotate(ah < 0.45 ? -0.16 * (ah / 0.45) : 0.24 * (1 - (ah - 0.45) / 0.55)); else if (m.down > 0.02) g.rotate(0.07 * m.down);
+  const awake = m.eyes > 0.5 && !(ah > 0.2 && ah < 0.7), name = !awake ? ASLEEP : m.goes ? SENTRY_SEQ.walk[Math.floor((((m.gone / CYCLE) % 1) + 1) % 1 * SENTRY_SEQ.walk.length)] : t % 3.4 < 0.13 || yawn > 0.25 ? 'idle_05' : AWAKE, f = F[name];
+  if (!awake) g.rotate(0.035 + 0.008 * Math.sin(t * 1.5) + 0.075 * stir); else if (ah > 0) g.rotate(ah < 0.45 ? -0.16 * (ah / 0.45) : 0.24 * (1 - (ah - 0.45) / 0.55)); else if (yawn > 0) g.rotate(-0.11 * yawn); else if (m.down > 0.02) g.rotate(0.07 * m.down);
   const lifted = m.moss > 0.02 && awake, x0 = -f.ax * K, y0 = -f.ay * K, src = !awake ? pic.asleep : lifted ? pic.bald : pose(name);
   if (src) g.drawImage(src, x0, y0, f.w * K, f.h * K);
   // (one eye half open: he has heard something)
   if (m.peeks > 0.05) { const ex = x0 + EYE1.x * K, ey = y0 + EYE1.y * K, k = m.peeks; g.fillStyle = 'rgba(120, 240, 255, 0.16)'; for (const r of [12, 9]) { g.beginPath(); g.arc(ex, ey, r * k, 0, 7); g.fill(); } g.fillStyle = '#14120f'; g.beginPath(); g.ellipse(ex, ey, 6.6, 1.5 + 4 * k, 0, 0, 7); g.fill(); g.fillStyle = '#7cecff'; g.beginPath(); g.ellipse(ex, ey + 0.4, 5, 0.5 + 3 * k, 0, 0, 7); g.fill(); }
+  // (he yawns: his mouth comes open, wide)
+  if (yawn > 0.05 && awake) { const ex = x0 + (EYE1.x + 4) * K, ey = y0 + (EYE1.y + 38) * K; g.fillStyle = '#14120f'; g.beginPath(); g.ellipse(ex, ey, 6.5, 1 + 6.5 * yawn, 0, 0, 7); g.fill(); g.fillStyle = '#5a3a35'; g.beginPath(); g.ellipse(ex, ey + 2.4 * yawn, 4.2, 0.4 + 3.4 * yawn, 0, 0, 7); g.fill(); }
   let my = 0;
   if (lifted) {
     // his free arm, up with the moss
