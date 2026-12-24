@@ -1,5 +1,17 @@
 # DIRECT-62: 6-2 "Flat Water", the report
 
+**State (4:30 PM ET, Thu 12-24): three story pictures of World 7.** The statue (cc862293f) is accepted and with ENG-W6A. The other two wait for the lead's eye, not joined.
+
+| What | Now |
+|---|---|
+| Pokey asks a statue the way, and none was there | 7-7's standing stone (storyStatue.ts), in the three pictures he speaks to it (7-7/the-statue-said-nothing.jpg) |
+| The ending: "all ten chairs were full" over empty ruins | the Golem, his eyes on them, and 7-3's ten friends on their chairs, all looking up at him (storyTen.ts; 7-7/ten-chairs-full.jpg) |
+| Upright, every World 7 story picture stood before a flat brown wall | the same painting, cut wrongly: it was fitted to the tall screen, 1,558 high. Now it ends its trees at the top of the screen (storyTall.ts); all 30 before and after: 7-7/upright-before-and-after.jpg |
+| OPEN, not mine, live in the game: other worlds' story pictures (7-7/other-worlds-upright.jpg) | flat code-drawn pieces of the same family as World 7's gray gate: World 4's white block for a waterfall, World 3's triangles, World 8's moon before the leaves |
+| For after World 7 (ART-W6) | the ending cards' straight cut edges: fade some 60 px, the mask made once (storyArt.ts drawEndCard) |
+
+The state before it:
+
 **State (3:59 PM ET, Thu 12-24): SCOUT-W6's sweep for what hangs in the air is answered on f555e80fb** (base t-eng-w6a cce42c3c7).
 
 | What | Now |

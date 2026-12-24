@@ -9,9 +9,11 @@ import { loadFriends } from './friendStone.ts';
 const BACK = [2, 6, 3, 8, 7], FRONT = [0, 1, 5, 4, 9];
 /** upright (scenes under 800 wide) and sideways: a row's size; how far back it stands; its seat over its own floor (its own px); its outer seats this far in (share of the width) */
 const ROWS = {
-  upright: [{ who: BACK, k: 1.12, up: 62, seat: 128, in: 0.13 }, { who: FRONT, k: 1.36, up: 0, seat: 40, in: 0.105 }],
-  sideways: [{ who: BACK, k: 0.9, up: 34, seat: 104, in: 0.15 }, { who: FRONT, k: 1.04, up: 0, seat: 34, in: 0.1 }],
+  upright: [{ who: BACK, k: 1.1, up: 58, seat: 98, in: 0.13 }, { who: FRONT, k: 1.36, up: 0, seat: 40, in: 0.105 }],
+  sideways: [{ who: BACK, k: 0.88, up: 34, seat: 84, in: 0.15 }, { who: FRONT, k: 1.04, up: 0, seat: 34, in: 0.1 }],
 } as const;
+/** all of them */
+export const TEN: readonly number[] = [...BACK, ...FRONT];
 export const warmTen = (): void => { loadFriends(); };
 const rowsOf = (w: number) => (w < 800 ? ROWS.upright : ROWS.sideways);
 /** the box all their heads are in, from the middle of the floor (storyFaces.ts keeps them whole) */

@@ -14,6 +14,7 @@ import type { StoryScene, SceneActor, ScenePhoto, BloomStage } from './story.ts'
 import { drawGiant, giantK } from './storyGiant.ts';
 import { drawStatue, statueK } from './storyStatue.ts';
 import { drawTen } from './storyTen.ts';
+import { tallStrips } from './storyTall.ts';
 import { drawCastleBackdrop, FORTRESS_CASTLE } from './castleSprites.ts';
 import { drawDotStoryFrame, poseFrame, warmStoryDot } from './dotSprite.ts';
 import { leaveStoryGuardians, warmStoryGuardians } from './storyGuard.ts';
@@ -1585,7 +1586,10 @@ function drawPlanned(ctx: CanvasRenderingContext2D, scene: StoryScene, t: number
   } else {
     ctx.save();
     ctx.translate(0, -top);
-    withBakeScale(STORY_BAKE, () => renderScenery(ctx, scene.world, camX, 0, w, vh * (1 + lift) + 4, t, true));
+    // (upright, World 7: the painting is not blown up to the tall screen, where only a few leaves of it were left, but as near as in the levels, its land behind the ground he stands on and its sky over it)
+    //  (its nearest trees end just at the top of the screen, however tall that is: past their end the painting is only stripes)
+    const tall = scene.world === 7 && vh > w * 1.3 ? tallStrips(top + h * ground) : null, view = tall?.view ?? vh * (1 + lift) + 4;
+    withBakeScale(STORY_BAKE, () => renderScenery(ctx, scene.world, camX, 0, w, view, t, true, tall?.strips ?? view));
     ctx.restore();
     drawSetPieceScrolled(ctx, scene.world, scene.mood, w, h, t, scene.castle, scroll, top);
   }

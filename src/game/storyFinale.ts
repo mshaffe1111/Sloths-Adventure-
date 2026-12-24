@@ -263,7 +263,7 @@ export function finalePanels(found: string[] = []): StoryPanel[] {
   // (the 2026-10-29 running order: the warning, the Golem, Pell's shop and Flicker; tea at four; three keepsakes, ending on the bell; Pell)
   const morning = chapter({ name: 'THE WEEKS AFTER', w: 2, m: 'day', cue: 'comedy', i: 0.5, base: { particles: 'sparkles' } }, [
     N('Down at the Sunlit Riverbank, Gruntlewick the crier reached the end of his flood warning. He\'d started it on a Tuesday, five months before. At the top of the bank, the slow mailman finally delivered his one package, which was the flood warning, addressed to Gruntlewick. Gruntlewick signed for it.', 'PO:offer_parcel@.36*.95 TC:scroll@.62*.95', { sting: 'laugh', p: { zoom: 1.1 } }),
-    N('In the ruins, the Stone Idol Golem finally finished his sentence. "...company." That afternoon, all ten chairs were full.', 'GI:shows@.5 TN', { w: 7, m: 'dusk', cue: 'tender', i: 0.4, p: { zoom: 1.1 } }),
+    N('In the ruins, the Stone Idol Golem finally finished his sentence. "...company." That afternoon, all ten chairs were full.', 'GI:shows@.5*.86 TN', { w: 7, m: 'dusk', cue: 'tender', i: 0.4, p: { zoom: 1 } }),
     N('Lieutenant Pell left the army that week and opened a tailor\'s shop at the foot of the mountain. He hung the sign himself. It hangs a little crooked, and he apologizes to it every morning.',
       'LP:sew_table@.5*.8', { w: 1, m: 'day', cue: 'comedy', i: 0.5, p: VIL }),
     // Flicker stays, and Dot hands him over for good (STORY-REVIEW-2026-10-27.md item 9): his light holds steady now
