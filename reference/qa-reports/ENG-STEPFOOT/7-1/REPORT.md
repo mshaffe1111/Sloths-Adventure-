@@ -105,3 +105,5 @@ His foot on the first sets it off after the usual 1.1 s; each next one goes in i
 **The sound** follows how far off the tile is: 14 dB softer from 260 px on, full from 80, and from the side it is on. On a straight run each is louder than the one before (Normal at 320 px/s, Easy at 300).
 **How hard it is:** at 320 px/s a hand may let go of the glass once for 0.23 s on the whole road (Easy, 300 px/s: 0.43 s), wherever it does. The lay refuses a wave that leaves a straight run less than 0.2 s.
 **Checked:** 4 new tests, 8 planted faults red. With the wave put into 7-1's own ten tiles (not committed): its level tests and the tiles', 30 green. On b1decaf7a, the same change on my own base: 286 tests green, lock moved 0, draw limits 4 of 4. **Not checked:** heard by nobody, on no phone; no person has played it.
+
+**Upright (8a3109e90e453a3757f0bc7ff591cc102264bf82, on t-direct-64's 46e7b9f43; 7:52 PM):** the falling tiles were off the left edge. While the wave runs and he is on its road the view now keeps 230 px behind him and 150 before him. Picture: `loose-road-upright.jpg`. 33 tests green, DIRECT-64's level with it; draw check not run on it.
