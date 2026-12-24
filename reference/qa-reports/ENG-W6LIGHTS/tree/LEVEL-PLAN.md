@@ -37,3 +37,12 @@ Yes, with one care: **all beds with room breathe, not the best one.** Which end 
 - Who are the three in the crown? The card says a harpy. I would have her last, and the cradle her weakness.
 - SCOUT-W7's words fit as they stand ("Put the night hunters to bed. Woke one. Put him to bed again. There was one bed left, so I tried it."). The hidden fern under the tree needs a place at the foot.
 - The draw cost with the snores is not measured.
+
+## 12-24, 5:20 PM: the three screens stand in gray (e801bd099)
+
+The toy's first choice, "The whole tree": the foot, the light sleepers, the crown; up through the last hollow of each, asleep only at the very end. 24 fresh starts each, the longest of all: a good hand 110 s, thumbs 0.2 s late 180, 0.3 s late 266; every one ends. Middle 86 / 75 s (Normal / Easy) for the good hand: **under Matt's two minutes**, a person is slower than my hands, but it is close.
+
+**The crown** (crown.png): two storeys, a tayra, an ocelot, a harpy, the nest in the upper gap. First count: 72 over, 72 in bed, nobody lulled: bumping did it all and the cradle was only pretty. So **the harpy has wings**: a bump sends her up and down again, and the nest stirs: look, there. Rocked, she sleeps. Who never thinks of it catches her when she sits down tired (12 s on her feet): 28 to 57 s for the crown, against 22 to 40.
+**Found unasked:** the nest stirs by itself when he comes near, till he has shoved it once, and her eyes go with it. He shoves it by passing through the gap, so nobody can miss doing it once. Whether a child sees what it does to her, only a child can say.
+**Also in, by the lead:** the snore hangs under the bough (under.png). The last one out, among light sleepers, is curious: he stands under her bough where nobody snores and she comes over him. The longest wait for the last one 47 s before, 23 now.
+**Not yet:** the crown by real touches; all beds with room breathing beside one who lies; Dot on the rim; the fern at the foot; the draw cost.
