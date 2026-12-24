@@ -7,7 +7,7 @@
  *                       from its run's top, so a run is one wall; it ends a little under the floor beside it, fading into the soil.
  *   vine-anchors.webp   four stone lintels each with a knotted liana (300 x 220: ax, ay where the liana leaves the frame), each with its
  *                       own liana as a repeating run (liana-a1..a4), and six spare brown runs (liana-1..6). A swinging liana hangs from a
- *                       lintel on its own run, in place of the leafy clump; the brown vines down the old walls are the spare runs.
+ *                       lintel on its own run, in place of the leafy clump; the spare runs are not drawn (brown vines beside a way up read as ways up too: the lead, 12-24).
  * Pictures only: nothing here is solid. Every draw returns false (or does nothing) until both sheets have loaded.
  */
 import { trackAtlas } from './atlasLoader.ts';
@@ -31,24 +31,12 @@ const ANCHORS: ReadonlyArray<{ a: F; run: F }> = [
   { a: { x: 755, y: 0, w: 300, h: 220, ax: 256.5, ay: 220 }, run: { x: 1059, y: 0, w: 71, h: 50, ax: 35.3 } },
   { a: { x: 1134, y: 0, w: 300, h: 220, ax: 90.8, ay: 220 }, run: { x: 1438, y: 0, w: 64, h: 43, ax: 32.2 } },
 ];
-/** the spare brown runs (liana-1..6), 527 tall, each repeating; stem: the vine's width in the frame */
-const RUNS: ReadonlyArray<F & { stem: number }> = [
-  { x: 1506, y: 0, w: 64, h: 527, ax: 28.5, stem: 31 },
-  { x: 1574, y: 0, w: 86, h: 527, ax: 45, stem: 44 },
-  { x: 1664, y: 0, w: 71, h: 527, ax: 29, stem: 50 },
-  { x: 1739, y: 0, w: 80, h: 527, ax: 45.5, stem: 67 },
-  { x: 1823, y: 0, w: 50, h: 527, ax: 27, stem: 28 },
-  { x: 1877, y: 0, w: 76, h: 527, ax: 43, stem: 38 },
-];
 /** a bank this much over the floor beside it is a high ledge, faced with temple wall */
 export const HIGH_LEDGE = 90;
 /** how far under a bank's top its wall starts (under the painted top band) */
 const WALL_TOP = 30;
 /** a swinging liana's lintel and run drawn at this scale (its rope about 17 px across, near the kit's 15) */
 const ANCHOR_K = 0.72;
-/** a wall vine's stem across (px), and how far its foot thins away */
-const VINE_STEM = 14;
-const FADE = 36;
 
 const imgs: Array<HTMLImageElement | null> = [null, null];
 const ready = [false, false];
@@ -259,41 +247,3 @@ export function drawW7SwingLiana(ctx: CanvasRenderingContext2D, v: { x: number; 
   return true;
 }
 
-/** how far down from the lip the vine he holds is still swinging out to where it hangs (px) */
-const SWING = 72;
-/** three of the spare brown runs hanging from a wall's lip down its face to the floor, each its own run; `out`: the first of them, the one he climbs, hangs this far out in front (px) */
-export function drawW7WallVines(ctx: CanvasRenderingContext2D, x: number, top: number, bottom: number, out = 0): boolean {
-  if (!w7TempleReady()) return false;
-  const img = imgs[1]!;
-  // (each a vine's stem VINE_STEM px across, spread over the wall's edge; each down to its foot, where it thins away over its last
-  // FADE px rather than stopping in a cut)
-  for (const [i, dx, len] of [[0, 12, 1], [1, 40, 0.9], [2, 66, 0.8]] as const) {
-    const f = RUNS[(Math.abs(Math.round(x)) + i * 2) % RUNS.length];
-    const k = VINE_STEM / f.stem!;
-    const w = f.w * k, fh = f.h * k;
-    const y0 = top - 8;
-    const end = y0 + (bottom - y0) * len;
-    // (a climb out in front of the wall, vineTop.ts CLIMB_CLEAR: the first, the one he holds, comes over the lip and swings out to it; straight down there its top stood sawn off in the air)
-    const swing = i === 0 ? out : 0, at = (y: number) => { const u = Math.min(1, Math.max(0, (y - y0) / SWING)); return -swing * u * u * (3 - 2 * u); };
-    const run = (from: number, to: number) => {
-      const lean = (at(to) - at(from)) / (to - from);
-      ctx.save();
-      if (swing) ctx.transform(1, 0, lean, 1, at(from) - lean * from, 0);
-      ctx.beginPath();
-      ctx.rect(x + dx - w, from, w * 2, to - from);
-      ctx.clip();
-      for (let y = y0; y < to; y += fh - 1) if (y + fh > from) ctx.drawImage(img, f.x, f.y, f.w, f.h, x + dx - f.ax! * k, y, w, fh);
-      ctx.restore();
-    };
-    const hangs = swing ? y0 + SWING : y0;
-    for (let j = 0; hangs > y0 && j < 6; j++) run(y0 + (j * SWING) / 6, y0 + ((j + 1) * SWING) / 6);
-    run(hangs, end - FADE);
-    for (let j = 0; j < 4; j++) {
-      ctx.save();
-      ctx.globalAlpha = 0.8 - j * 0.2;
-      run(end - FADE + (j * FADE) / 4, end - FADE + ((j + 1) * FADE) / 4);
-      ctx.restore();
-    }
-  }
-  return true;
-}

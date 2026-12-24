@@ -5,6 +5,7 @@
  * The log, the rock, the golden seed, the leaf curtain, the branches (whole, creaking, snapped), the perch, the earth banks, the moss
  * floor and the root wall. Every draw returns false until the atlas has loaded, and the caller then draws the old shapes.
  */
+import { stoneColumn } from './climbStone.ts';
 import { w6Deck } from './w6Deck.ts';
 import { drawW6Trunk, warmW6Trunk } from './w6TrunkArt.ts'; // (ENG-W6HERD)
 import { drawLeafPiece } from './leafSprites.ts';
@@ -22,7 +23,7 @@ import { drawCutArt } from './w1CutArt.ts';
 import { drawCrumbleTile } from './crumbleArt.ts';
 import { SHOWS_BREAK, breaks, drawCrumbs, dryBough } from './dryBough.ts';
 import { shakeOffset as breakShake } from './spanArt.ts';
-import { drawW7SwingLiana, drawW7TempleWall, drawW7WallVines, HIGH_LEDGE, highLedge } from './w7TempleArt.ts';
+import { drawW7SwingLiana, drawW7TempleWall, HIGH_LEDGE, highLedge } from './w7TempleArt.ts';
 import { drawW7Face } from './w7FaceArt.ts';
 import { drawW810Face } from './w810FaceArt.ts';
 import { shakeOffset } from './spanArt.ts';
@@ -79,7 +80,6 @@ import { devicePx, frameCopy } from './frameCopy.ts';
 import { DRESS_FOOT, cachedBake, footCut, type DressFoot } from './columnDress.ts';
 import { inkContext, type InkBox } from './inkBox.ts';
 import { inkParts, stampParts, type InkPart } from './inkCells.ts';
-import { CLIMB_CLEAR } from './vineTop.ts';
 export { fitTrunks };
 type DecoLeaves = { x: number; y: number; w: number; flip?: boolean; kind?: 'bushWide' | 'fernClump' | 'bushTall' };
 let decoTrunks: ReadonlyArray<DecoTrunk> = [];
@@ -2183,21 +2183,6 @@ export interface ProtoSceneState {
   faces?: ReadonlyArray<{ x0: number; x1: number; top: number; bottom: number }>;
 }
 
-/** three painted brown vines hanging from a wall's lip down its face to the floor, each its own length and side */
-function drawWallVines(ctx: CanvasRenderingContext2D, x: number, top: number, bottom: number, out = 0) {
-  // (the Hugging Face set's brown runs, w7TempleArt.ts; the kit's liana until they load)
-  if (drawW7WallVines(ctx, x, top, bottom, out)) return;
-  const { img, f } = frameOf('liana');
-  const h = bottom - top + 18;
-  for (const [dx, w, k, flip] of [[8, 44, 1, false], [30, 38, 0.86, true], [52, 34, 0.7, false]] as const) {
-    ctx.save();
-    ctx.translate(x + dx, top - 8);
-    if (flip) ctx.scale(-1, 1);
-    ctx.drawImage(img, f.x, f.y, f.w, f.h, -w / 2, 0, w, h * k);
-    ctx.restore();
-  }
-}
-
 /** the view height the soil's darkening is laid out for (world units; the engine sets it from the view: setDepthView) */
 let depthView = 900;
 /** where the view's middle and bottom fall above and below the walking line he stands on (cameraFollow.ts FRAME.feetAt 0.55) */
@@ -3167,15 +3152,6 @@ export function drawProtoScene(
       drawFieldVine(ctx, v.x, v.topY, bottom);
       continue;
     }
-    // (World 7's brown vines up the old walls: the story's "the vines on the old walls hung brown". A climb whose top meets a wall's
-    // top-left corner is drawn as three of the kit's painted brown vines hanging down the wall's face, not the pale climbing pillar,
-    // which stood half over the air like a pasted pane, QA 2026-10-29)
-    // (and one that stands clear in front of that corner, CLIMB_CLEAR, as every climb must: handMade.test.ts)
-    const lip = kitWorld === 7 && banks.find((q) => (Math.abs(q.x - v.x) < 4 || Math.abs(q.x - CLIMB_CLEAR - v.x) < 4) && Math.abs(q.y - v.topY) < 4);
-    if (lip) {
-      drawWallVines(ctx, lip.x, v.topY, bottom, lip.x - v.x > 4 ? lip.x - v.x : 0);
-      continue;
-    }
     const tw = 84;
     const th = (tw * tf.h) / tf.w;
     // (a climb standing in a column dress goes down behind the falls' white water: drawn solid to its cut, then fading out, nothing
@@ -3183,6 +3159,8 @@ export function drawProtoScene(
     const foot = climbFeet.find((f) => Math.abs(f.x - v.x) < 1 && Math.abs(f.floor - bottom) < 1);
     const cut = foot ? footCut(foot) : null;
     const end = cut ? cut.solid : bottom + 14;
+    // (World 7's own: an old column with two roots wound round it, climbStone.ts; the kit's pillar was cut flat at both ends)
+    if (kitWorld === 7 && !cut && !st.pillars && stoneColumn(ctx, v.x, top, bottom, vy0, vy1, under !== undefined)) continue;
     ctx.save();
     ctx.beginPath();
     ctx.rect(v.x - tw, top, tw * 2, end - top);

@@ -209,7 +209,7 @@ export function layout72(s: Setting, from: Start72 = 'foot'): DirectLayout {
         name: 'outside', x0: P.out, x1: P.inB,
         // (the garden's ground runs 40 in under the landing: end to end with it a pale line stood down the join)
         floors: [slab(P.out - 40, P.inB, yA + G.garden), slab(P.inB - 300, lipB, yA - G.row, 20), ...P.sills.map((q) => slab(q.x0, q.x1, q.y, 26))],
-        // (clear in front of the wall's own corner, as every climb: handMade.test.ts. World 7 draws it as brown vines over the old wall's lip, protoArt.ts, and no pale pillar behind them)
+        // (clear in front of the wall's own corner, as every climb: handMade.test.ts. In green leaf, climbStone.ts, and nothing brown hangs beside it: what is green and leafy is the way up, the lead, 12-24)
         climbs: [{ x: P.inB - CLIMB_CLEAR, top: yA, bottom: yA + G.garden - 4 }],
         // (the garden's own way: two asleep in the grass, who fly on ahead of him and wait at the top of the vine)
         // one asleep on each sill; afterwards they sit in a row over the second wall's door and look down at him
