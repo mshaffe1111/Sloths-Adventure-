@@ -996,7 +996,6 @@ export class GameEngine {
     inp.update(dt);
     run.step(dt, inp.pictureWay(thumb), inp.pictureTap(thumb));
     this.markPicture(run.phase !== 'out' && run.phase !== 'over');
-    this.markPicture(run.phase !== 'out' && run.phase !== 'over');
     if (run.phase !== 'over') return;
     this.closePicture();
     inp.onVine = inp.onNet = false;
