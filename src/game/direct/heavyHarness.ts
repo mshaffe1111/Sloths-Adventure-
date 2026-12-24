@@ -11,8 +11,9 @@
  *   the long breath because it breathes out too. Tree trunks stand behind and beside, never as the wall (SCOUT-W7)
  *   Not here yet: the hand as a hand (ENG-W7DIG's palm, painted), the tree with the face
  */
-import { BIG_ROOM } from './brinkHarness.ts';
 import { layRoom, type BigRoom, type BrinkRoom } from './brinkLay.ts';
+import { DOT_LINES } from '../dotLinesData.ts';
+import { STONE_MOMENTS } from '../roller.ts';
 import { ARMS_77, ROOMS_77, type Way77 } from './rooms77.ts';
 import type { DirectLayout, Setting } from './lay.ts';
 
@@ -27,30 +28,50 @@ export const HAND_77: HeavyRoom = {
 };
 /** DIRECT-54's rooms that are in the level, before the rest and after it, by their names: one that goes is taken out here and nowhere else */
 const BEFORE = ['1', '2', '3', '4'], AFTER = ['6'], named = (ns: string[]) => ROOMS_77.filter((r) => ns.includes(r.n));
-export const HEAVY_ROOMS: readonly HeavyRoom[] = [HAND_77, ...named(BEFORE), BIG_ROOM, ...named(AFTER), ARMS_77];
+/** THE REST: one big one, no little one, and the bear's shelf at the FAR end, a leap over 900 px from room 4's top ledge. At the near end (brinkHarness.ts BIG_ROOM) a double jump from up there, a glide
+ *  after it, had the bear with no stone moved: 810 px at the most (ENG-W6HERD's find, 12-24). He sees it ahead of him, and leans the big one the way he is walking */
+export const REST_77: HeavyRoom = { n: 'rest', w: 640, floors: [[0, 640, 0], [560, 640, 230, 40]], stones: [{ id: 'big1', mid: 280, up: 0, size: 80 }], enter: 0, out: 0 };
+export const HEAVY_ROOMS: readonly HeavyRoom[] = [HAND_77, ...named(BEFORE), REST_77, ...named(AFTER), ARMS_77];
 /** the ground before a room, from the wall behind him (px): 100 px back out of a room it begins again, so there is more than that */
 const WAY = 220;
 /** after the rest, before room 6: its ground this long, the flag this far in */
 const REST = { w: 480, flag: 170 } as const;
+/** THE THORN GATE'S LEDGE (the only door to Thornbark's Hollow; the lead, 12-24): off the way, on the walk to room 2, never in a room, seen as he goes by under it, up a climb of its own that begins over his head.
+ *  It stands early because whoever steps into it leaves the level at once: forty seconds are lost here, three minutes before the slope. `wide`: the walk is this much longer for it; the rest from the
+ *  walk's start. The gate itself is the row `thornGate` (ENG-W6A), at thornGateSpot() */
+const GATE = { before: '2', wide: 380, ledge: [90, 300], up: 250, vine: 324, hangs: 70 } as const;
+/** POKEY'S THREE LINES (SCOUT-W7's w7-words.md, accepted by the lead 12-23; the words are dotLinesData.ts's). After the arms not a word */
+const line = (id: string): string => { const r = DOT_LINES.find((q) => q[0] === id); if (!r?.[4]) throw new Error(`7-7: no line '${id}' in dotLinesData.ts`); return r[4]; };
+export const LINES_77 = { pull: line('say.7-7.pull'), funny: line('say.7-7.funny'), ledge: line('say.7-7.ledge') } as const;
 /** the bear, in the middle of its shelf, in plain sight (its picture: plainFindArt.ts, ART-W6) */
-const BEAR = { x: 40, up: 230 } as const;
+const BEAR = { x: 600, up: 230 } as const;
 const F = 1000, STEP = 80;
 
 /** `from`: the room he starts before (its place in HEAVY_ROOMS) */
 export function heavyLayout(_s: Setting, from = 0): DirectLayout {
   const beats: DirectLayout['beats'] = []; let x = 0, up = HEAVY_ROOMS[0].enter, spawn = { x: 0, floor: F };
   HEAVY_ROOMS.forEach((r, i) => {
-    const rest = i > 0 && isRest(HEAVY_ROOMS[i - 1]), w = rest ? REST.w : WAY + (r.enter > up ? WAY : 0), X = x + w, laid = layRoom(r, X, F);
+    const rest = i > 0 && isRest(HEAVY_ROOMS[i - 1]), gate = r.n === GATE.before, w = rest ? REST.w : WAY + (r.enter > up ? WAY : 0) + (gate ? GATE.wide : 0), X = x + w, laid = layRoom(r, X, F);
     // (up to a door that lies higher: steps no higher than one hop, the last of them the door's own ground)
     const rise = r.enter - up, n = Math.ceil(rise / STEP), ground = Array.from({ length: n + 1 }, (_, k) => ({ x0: k ? X - WAY + ((k - 1) * 100) / n : x, x1: k < n ? X - WAY + (k * 100) / n : X, y: F - up - (n && (rise * k) / n), style: 'moss_stone' as const }));
     // (at the top of the slope a flag, and ONE LOOK DOWN IT to the hollow he has to run to: upright he can't see it from there. Once, any press ends it, never after a put-back: the lead, 12-23)
     const top = r.slope ? { x: X - 60, floor: F - r.enter } : null;
     if (i === from) spawn = { x: X - 60, floor: F - r.enter };
-    beats.push({ name: `room ${r.n}`, x0: x, x1: laid.x1, floors: [...ground, ...laid.floors], climbs: laid.climbs, rollers: laid.rollers, ...(rest ? { flags: [{ x: x + REST.flag, floor: F - up }] } : {}),
+    beats.push({ name: `room ${r.n}`, x0: x, x1: laid.x1, floors: [...ground, ...laid.floors, ...(gate ? [{ x0: x + GATE.ledge[0], x1: x + GATE.ledge[1], y: F - up - GATE.up, thin: 40, style: 'moss_stone' as const }] : [])], climbs: [...laid.climbs, ...(gate ? [{ x: x + GATE.vine, top: F - up - GATE.up, bottom: F - up - GATE.hangs }] : [])], rollers: gate ? laid.rollers.map((q) => ({ ...q, edges: { ...q.edges!, walk: { from: x - 40, over: 40 } } })) : laid.rollers, ...(rest ? { flags: [{ x: x + REST.flag, floor: F - up }] } : {}),
       ...(top ? { flags: [top], lookAlong: [{ at: top.x, floor: top.floor, path: [[X + ARMS_77.hollow[0], F - ARMS_77.hollow[1] - 100]], sideways: true as const }] } : {}),
+      // (as he comes to the shelf with the bear; 7.5 s to read: whoever runs by has the end of it on his first steps in room 6)
+      ...(gate ? { thornGate: { x: x + GATE.ledge[1] - 85, floor: F - up - GATE.up } } : {}),
+      ...(isRest(r) ? { says: [{ x: X - 150, text: LINES_77.ledge, story: 'Pokey' as const, passX: laid.x1 + REST.w + 620 }] } : {}),
       ...(isRest(r) ? { finds: [{ id: 'w7_keepsake', x: X + BEAR.x, floor: F - BEAR.up, plain: true as const }] } : {}) });
     x = laid.x1; up = r.out - (r.arms?.down ?? 0);
   });
+  // (said once each, in whichever room it happens first; down on the slope he has other things to do)
+  const first = beats.find((b) => b.name === 'room 1')!, slope = beats.find((b) => b.name === 'room arms')!.x0;
+  first.says = [{ x: first.x0, text: LINES_77.funny, story: 'Pokey', on: STONE_MOMENTS.laughed, passX: slope }, { x: first.x0, text: LINES_77.pull, story: 'Pokey', on: STONE_MOMENTS.round, passX: slope }];
   beats.push({ name: 'the way out', x0: x, x1: x + 460, floors: [{ x0: x, x1: x + 460, y: F - up, style: 'moss_stone' }] });
-  return { width: x + 460, height: 1400, spawn, exit: { x: x + 260, floor: F - up }, gray: true, beats };
+  return { width: x + 460, height: 1800, spawn, exit: { x: x + 260, floor: F - up }, gray: true, beats };
+}
+/** where the Thorn Gate stands: its middle, and the floor under it: 85 px in from the end he comes on to it by */
+export function thornGateSpot(): { x: number; floor: number } {
+  const b = heavyLayout('normal').beats.find((q) => q.name === `room ${GATE.before}`)!; return { x: b.x0 + GATE.ledge[1] - 85, floor: F - GATE.up };
 }

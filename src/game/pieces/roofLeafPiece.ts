@@ -126,7 +126,7 @@ export class RoofLeafPiece implements StagePiece {
       if (v.roof?.tugs) { v.roof.tugs = 0; if (held) { tug(s); sound.playVineGrab(); host.shake(0.06); } else if (hung && r.kind !== 'stuck' && s.k >= ROOF.keeps) this.kept = i; }
       // (the roof is open: every leaf in it goes with the last one, and stays; ALL BUT ONE, which shakes when he is there to see it, and holds)
       if (r.kind === 'shut') {
-        if (near && ((noonIs && this.shook > STAYS.again) || (hung && this.hung !== i))) { this.shook = 0; sound.playRock(); host.shake(0.08); if (noonIs) this.moment(ROOF_MOMENTS.stays, host, r.id); }
+        if (near && ((noonIs && this.shook > STAYS.again) || (hung && this.hung !== i))) { this.shook = 0; sound.playKnock(); host.shake(0.08); if (noonIs) this.moment(ROOF_MOMENTS.stays, host, r.id); }
         // (the first time, it is brought into the picture, either way he holds the phone)
         if (noonIs && near && !hung && this.said.has(ROOF_MOMENTS.stays) && !this.shown) { host.frame({ x0: Math.min(p.x - 60, r.vine.x - 90), x1: Math.max(p.x + 60, r.light.x + 90), y0: r.vine.top - 110, y1: p.y + 50 }); if (this.shook > STAYS.shakes + 0.8) this.shown = true; }
       } else if (noonIs) s.done = true;
@@ -147,7 +147,7 @@ export class RoofLeafPiece implements StagePiece {
         if (was < 1 && s.k >= 1) this.moment(s.done ? ROOF_MOMENTS.noon : ROOF_MOMENTS.open, host, r.id);
         if (was > 0 && s.k <= 0) this.moment(ROOF_MOMENTS.shut, host, r.id);
       }
-      if (!held && holds(s)) { this.moment(ROOF_MOMENTS.stuck, host, r.id); host.shake(0.14); sound.playRock(); }
+      if (!held && holds(s)) { this.moment(ROOF_MOMENTS.stuck, host, r.id); host.shake(0.14); sound.playKnock(); }
       if (held) {
         // (each one who comes is heard)
         pullers.forEach((who, n) => { if (t0 < pullAt(n) && s.pullT >= pullAt(n)) { if (who === 'firefly') sound.playVineGrab(); else sound.playSplash(who === 'manatee' ? 0 : 2); } });

@@ -8,6 +8,25 @@ A page that opens on the crossing, for Matt: `--toy dig --first cross`, in `dist
 the water. Matt's is built at 7062a1498.
 Walk to the big carving, stand still, and he is in. Thumb anywhere. The "•••" chip holds the pictures, stone or fireflies, sound, and the plays written down.
 
+## 7-6 after ENG-W6MUD's two reads (12-23, 9:45 to 10:00 PM), worst first
+1. **The friend's hole and the honest fingers have been read by nobody cold.** Both come from ENG-W6MUD's reads; they know the level now.
+2. **Left as it was:** the brown crust does not break from below (6 s of trying); the low step in a tunnel says nothing; in the slab room the way back up on the right of a fallen slab took 5 tries.
+3. **The great hand over the drop is easier than it was meant to be:** an ordinary hand that spends its tiles is caught 38 times in 40 on Normal (it was about half). Running straight over never works, standing still only on Easy.
+4. The draw check does not count the hall falling, nor the hand coming up.
+
+| ENG-W6MUD's find | now |
+|---|---|
+| The hand: 7 of 14 losses, "nothing says it is a friend" | **Beat 7, new:** a hole in the road as wide as the hand, too deep to jump out of; the hand lies open in it under a petal, glows, and lifts him out. Nothing to lose. `open-hand-upright.jpg`, `open-hand-sideways.jpg` |
+| He fell through fingers he saw | They wait pale at the bottom; once they climb, the hand comes for whoever falls (`HURRY`). After two misses on Normal it is there as its breath is out: a child, twelve plays each way, never more than two hearts. |
+| "Held right he stops at the lip" | After 0.9 s it takes him over. |
+| Under a pocket's roof "up" did nothing, 12 s | Up takes him to the end of the roof that leads up, and round it. |
+| Tiles and fingers behind PUNCH and KICK | ENG-STEPFOOT's `host.clear()` in the dug halls and on the last floor. `last-floor-buttons-sideways.jpg` |
+| A strip of sky under the ground | Gone. |
+
+**The great hand is carved stone now** (ART-W6): finger, fingertips, palm, and the fingers fold down flat before his feet are there (`hand-folds-for-him.jpg`).
+**The draw check opens every carved picture of a level by itself** and plays in it (`tools/perf/run.mjs`); one that does not open is an error, tried with a planted one.
+**The dead thumb** (a thumb that came down on a line's card was dead for as long as it was held; found here in the real app): ENG-W6MUD's cure is in, mine is out.
+
 ## 7-6 after READ-2's cold read (12-23, 8:30 to 9:10 PM), worst first
 1. **A child's finger still loses hearts on the last floor:** 4 sideways, 0 upright in the last run (2 and 3 in earlier ones). Three of the four: he waits on the first tile a moment too long and goes down with it.
    After his third miss the palm comes sooner, and he gets through. That is the floor's own rule, untouched. Nowhere else did he lose one.
@@ -259,3 +278,46 @@ Pictures: `first-stone-upright.jpg`, `first-fireflies-upright.jpg`, `first-stone
 - The hand as it was (to the chair's column along the bank, then up) finishes 0 of 360 with the landing: the rows have to be read now.
 - The edge: thick, unseamed, the bank's own colour, a dark line both sides of it and still water after; the slabs above have seams and a dark front. It reads as ground that ends.
 - CHECKED: pictureCross 18 of 18, with the water beside the landing taken out of the rule one test falls; types, generality.
+
+## Dot's ribbon, buried in 7-6's second dig (the lead, 12-24; played by finger 12:36 PM ET)
+
+He sees a strip of ribbon carved in the picture, bottom left, under the cat that sleeps alone. Digs he to it, it opens out of the earth, and in the hall that fell it lies where it lay, blue; a touch, and its card opens. Left there it is nowhere in the hall. What a level writes: `falls.prize: 'w7_pocket'` (dugHall.ts), and an `r` in the carving's rows (dig.ts).
+
+- **Not known:** no cold reader has seen it, so I cannot say how many players go for it. It can be missed: then only another play of the level brings it back.
+- By finger, real app, both ways up: child Normal seed 2 and ordinary Easy seed 1 dig it up, fetch it, shut its card, are at the door; no heart lost, no page error. (The child's run was before the carved ribbon was redrawn and before the petal moved off its spot; the other after both.)
+- Practice hands, the whole level: 18 plays that go for it have it and are out, 18 that do not leave it in the rock and are out; no heart in any. It costs 6 to 27 s.
+- A new small rule, by the lead's word: a find that is `plain` and `hidden` is buried: not drawn, not taken, no plant hint, nothing behind him. finds.test.ts, wayside.test.ts and dotBehind.ts know it.
+- ENG-W6A's three: whoever did not dig to it finds it on the next play (the hall stands whole again each time); put back at the flag it lies where it lay, still his to take (tested); once he has it, a second play lays it again, as every find in the game is laid again.
+- Found while looking: a petal lay on the ribbon's own square. Mended, with a test.
+- The blue picture is the game's own pink ribbon (pickups/ribbon.webp) with its colour turned: `pickups/ribbon-blue.webp`, no cost.
+- Red on the base before me, not mine: 7-8 has no find laid (finds, findsPlaced and wayside tests name it).
+
+## The level check knows that he digs (the lead, 12-24; 12:55 PM ET)
+
+`dugView.ts` and `faceView.ts`, two views in levelCheck.ts `validateStage`. 7-6 in its real place: 15 errors before, none now, both settings.
+
+- **Found by its planted faults: the friend's hand (beat 7) can be skipped.** A double jump at a run clears its hole, 84 times of 84 on each setting. Whoever does it meets the great hand for the first time on the last floor. Nothing is lost by it and nobody is stuck; the lead's to say if it stays.
+- What the dig view says: he digs square by square from the claw marks, never through hard rock, the short way to the door and to each thing in the rock; the hall falls by its own rule; the shafts are climbs, because he holds his own walls. A door he cannot dig to leaves the hall whole and its two walls standing.
+- What the face view says: a stone that answers (and the great hand) is a lift. It does NOT look whether he can get to a finger that asks for another stone, nor how long the answer takes: the level's own test plays that.
+- Planted red: hard rock across each of the three halls (exit out of reach); a petal and the ribbon in hard rock (inside a platform); the palm taken away. Soft again at the claw marks: green.
+- The two flowers "inside a floor" (x 1,480 and 1,800, y 1,630) are petals waiting in the first hall's rock: not drawn, not to be taken till it has fallen, and then they lie where he dug (dugFinds.test.ts). Nothing to mend on the page.
+- 74 other checks (every hand-laid level in the registry and 7-4, both settings) say the same, word for word, with the views and without.
+- Left red, not mine: 7-8 lays no find; 7-4 has seven walk-under slots in this check.
+- CHECKED: types, generality, dugView 4 of 4, finds.test and findsPlaced.test with 7-6 in its place (only 7-8 red), the shipping build and chunkcheck.
+
+## The friend's hole has a roof, and the carved ribbon is blue (the lead's yes and READ-1's look, 12-24)
+
+- **READ-1, cold, on one still:** the carved ribbon was the LAST thing they saw, yellow, "a ribbon, a banana skin or a little pair of trousers", and the blue one in the hall was "another one". Now it is carved in the same blue, with a faint light that comes and goes, and dug up it goes up over his head for 1.6 s. **Nobody cold has seen the new one yet.** READ-1 would not go for it on a first play: it lies away from the goal, and that is meant.
+- **Beat 7:** a low roof (115 over the road) and a wider hole (433; before, 248): a `step` of floor, then the hand. The roof alone was not enough: under the lowest one a well-timed double jump still got over. Now 0 of 2,475 timings on each setting, by the phone's own touch; a smaller set of them is in directLevel76.test.ts.
+- Whoever goes back over the edge while the hand is up does not get under it, and loses nothing as it comes down (tested).
+- The level check reads no low roof, so it does not know that the friend must be met; the level's own test does.
+- By finger, real app, both ways up: child Normal seed 2 (216 / 197 s, slow machine) and ordinary Easy seed 1 (147 / 154 s): ribbon fetched, through the hand, at the door, no heart lost, no page error.
+- Pictures: `second-dig.jpg`, `ribbon-and-roof.jpg` (they replace ribbon-in-the-rock.jpg).
+
+## Flags in 7-6 (ENG-W6A in the lead's name, 12-24)
+
+- **For the lead to say yes to: the flag test counts a hall he digs differently now.** A hall is 2,880 px wide and stands whole till he has dug it, so no flag can stand in it, and the rule is under 2,300 px along x. In levels.test.ts `flagGaps` leaves out the hall's own width, of one hall between two flags and no more; two halls in one gap, or too much road beside one, stay red (planted). The reason it may: nothing in a hall costs him anything. Proof in directLevel76.test.ts: a minute of wild thumbs in each of the three halls, dug by three hands, both settings, 18 halls: no heart, no fall out of it.
+- New flags: where the second hall ends, where the third ends, and before beat 5 (its drop is the first that costs). Where the first hall ends the second's own flag stands, 210 px on. Seven in all.
+- Put back past the halls they are as he dug them; only a crust that went under him is whole again (tested: a life lost in beat 5).
+- With 7-6 in its real place the flag test is green. levels.test.ts is red for 7-8 (its exit, on this older base) and for a missing seed row for 7-6, which ENG-W6A's registration brings or not.
+- By finger, real app, both ways up: ordinary Normal seed 2 142 / 140 s, child Easy seed 3 164 / 256 s; no heart lost, no page error.

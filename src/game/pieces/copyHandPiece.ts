@@ -55,6 +55,7 @@ export class CopyHandPiece implements StagePiece {
 
   constructor(private readonly row: CopyRow, easy: boolean, host: PieceHost) {
     loadGolemHand('awake');
+    sound.warmVoices(['Stone Idol Golem']); // (he says 'mm' as he wakes, and laughs)
     this.low = host.platforms.filter((q) => q.type === 'solid' && q.y > row.floor - 60 && q.y < row.floor && q.x + q.width > row.x0 && q.x < row.x1);
     this.it = new CopyHand(row, breathNow(easy), (x) => this.ground(x), CopyHandPiece.off);
   }
@@ -97,7 +98,7 @@ export class CopyHandPiece implements StagePiece {
     // (a hop shakes all of the hall, and it comes down out of the roof: more than anything he can do)
     host.shake(hop ? 0.75 : 0.3);
     this.jolt = hop ? 13 : 5;
-    sound.playRock();
+    sound.playKnock();
     if (hop) { sound.playLand(1); sound.playCrumble(); } else sound.playHitImpact(true);
     const puff = (n: number, make: (k: number) => Dust) => { for (let k = 0; k < n; k++) this.dust.push(make(k)); };
     if (hop) {

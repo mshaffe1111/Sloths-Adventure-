@@ -1,7 +1,7 @@
 /**
  * 7-3 PLAYED ON THE BUILT PAGE, by touch, from the bird to the door (DIRECT-61; the page's clock held as in DIRECT-52's climbplay.mjs, the finger in the carvings from DIRECT-54's road73.mjs):
  * build it first (`python3 tools/testlink/build.py --toy crowns`), then
- *   node tools/testlink/crownsplay.mjs <out dir> [--wide] [--easy] [--react 300] [--order 42608] [--wrong 3] [--corner]
+ *   node tools/testlink/crownsplay.mjs <out dir> [--wide] [--easy] [--react 300] [--order 42608] [--wrong 3] [--corner] [--snail]
  * `--url http://...`: a dev server instead of the built page (`TOY=crowns npx vite -c tools/testlink/vite.testlink.config.ts`), while no page can be built.
  * `--react`: how long the thumb looks before each move (ms; 300 an ordinary one, 100 in a hurry, 700 a slow child's); `--order`: which chair he fills first, second ... in both carvings, by its square
  * (0 2 4 6 8); `--wrong 3`: every third "who sat down next" answered wrong on purpose.
@@ -43,7 +43,7 @@ if ((await page.evaluate(() => window.__toy.engine().easy)) !== has('easy')) thr
 const see = () => page.evaluate(() => {
   const e = window.__toy.engine(), p = e.player, pic = e.pieces.find((q) => q.kind === 'picture'), cw = e.pieces.find((q) => q.kind === 'chairWall'), g = pic.run?.game.game, plat = (id) => { const q = e.platforms.find((z) => z.id === id); return q && { x: q.x + q.width / 2, y: q.y, out: !q.broken }; };
   return {
-    x: p.x, y: p.y, g: !!p.grounded, vx: p.vx, hp: p.hp, lives: e.lives, on: e.standingOnId ?? -1, door: !!document.querySelector('.ft-again'), t: e.gameTime, phase: pic.run?.phase ?? null, look: !!e.travelLook,
+    x: p.x, y: p.y, g: !!p.grounded, vx: p.vx, hp: p.hp, lives: e.lives, on: e.standingOnId ?? -1, door: !!document.querySelector('.ft-again'), snail: (() => { const c = e.currentStage.collectibles.find((q) => q.type === 'find'); return c && { x: c.x, got: !!c.collected }; })(), t: e.gameTime, phase: pic.run?.phase ?? null, look: !!e.travelLook,
     pics: pic.walls.map((w) => ({ x: w.row.x, floor: w.row.floor, done: w.done })),
     walls: cw.walls.map((w) => ({ x: w.laid.row.x, floor: w.laid.row.floor, down: w.laid.row.way === 'down', phase: w.run.phase, ask: w.run.ask ? { at: w.run.ask.at, other: w.run.ask.other } : null, seats: w.seats.map((q) => ({ x: q.x + q.width / 2, y: q.y, out: !q.broken })), guest: w.guest && !w.guest.broken ? { x: w.guest.x + w.guest.width / 2, y: w.guest.y } : null })),
     flags: e.currentStage.checkpoints.map((c) => ({ x: c.x, y: c.y })), lone: e.currentStage.loneChairs.map((l) => ({ animal: l.animal, ...plat(l.seat) })),
@@ -190,6 +190,8 @@ say(`on the bank, after ${tries + 1} ${tries ? 'tries' : 'try'}  (${s.hp} hearts
 if (ok) {
   await carving(1, 'the second carving');
   const w = () => was.walls[2], sill = () => w().floor - 480, eleventh = was.lone.find((q) => q.animal === null); let asked = 0, wrongs = 0; const seen = new Set();
+  // (--snail: the curious one, who goes and looks who sits there at the foot of the wall)
+  const snail = async () => { if (!has('snail')) return; await stands(); await picture('the snail'); s = await walk(was.snail.x - 12, 12, (q) => q.snail.got); await wait(300); say(was.snail.got ? 'the snail' : `NOT THE SNAIL: at ${Math.round(was.x)}, ${Math.round(was.y)}`); if (!was.snail.got) ok = false; };
   for (let i = 0; i < 200 && !w().seats[0].out; i++) await wait(50); await picture('the ten');
   for (let i = 0; i < 10 && going();) {
     for (let t = 0; t < 200 && !w().seats[i].out; t++) await wait(34);
@@ -197,8 +199,8 @@ if (ok) {
     const q = w().seats[i]; s = was; if (i % 5 === 0) await walk(q.x + (q.x > w().x + 125 ? -70 : 70), 10); await wait(react);
     const a = w().ask, other = a && a.at === i && w().guest;
     if (other && !seen.has(i)) { seen.add(i); asked++; if (asked === 1) await picture('who sat down next'); if (wrongN && asked % wrongN === 0) { wrongs++; await hop(other.x, other.y); say(`wrong on purpose at ${i + 1}`); await wait(1500); s = await stands(); } else s = await hop(q.x, q.y); } else s = await hop(q.x, q.y);
-    if (at(s, q)) { if (++i === 5) { await wait(react); s = await hop(w().x + 125, sill()); } continue; }
-    if (i === 4 && Math.abs(s.y - sill()) < 5) { i = 5; continue; }
+    if (at(s, q)) { if (++i === 5) { await wait(react); s = await hop(w().x + 125, sill()); await snail(); } continue; }
+    if (i === 4 && Math.abs(s.y - sill()) < 5) { i = 5; await snail(); continue; }
     misses++; s = await stands(); const on = w().seats.findIndex((z) => at(s, z)); if (!wrongs) say(`missed chair ${i + 1}: at ${Math.round(s.x)}, ${Math.round(s.y)}`);
     i = on >= 0 ? on + 1 : Math.abs(s.y - sill()) < 5 ? 5 : s.y > w().floor - 5 ? 0 : i;
   }
