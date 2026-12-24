@@ -1,0 +1,59 @@
+THE GOLEM: OLD WORDS, NEW WORDS
+(text for Matt's page; the picture of the Golem whole comes from ART-W6)
+
+Nobody beats the Golem any more. You find out what he wants: he has had an itch for a thousand years, and he scratches it.
+So the words after the fight have to change. Nothing changes in the game until you say yes.
+
+1. THE TALK AFTER THE FIGHT
+
+NOW
+  Golem   In... under... an hour. You are... so... fast.
+  Pokey   Say that again. Slower. I want to enjoy it.
+  Golem   The rune... is broken. The way up... is open. Behind... the rune...
+  Pokey   Take your time.
+  Golem   I... always... do.
+  Golem   There is... a photograph. The General asked me... to keep it... from you. I am... sorry. I do not... think... I should.
+
+NEW
+  Golem   In... under... an hour. You are... so... fast.
+  Pokey   Say that again. Slower. I want to enjoy it.
+  Golem   It... is gone. The way up... is open. None... may... pass... quickly.
+  Pokey   Finally. Somebody I can keep up with.
+  Golem   I... have... waited... a thousand... years. For...
+  Pokey   Take your time.
+  Golem   I... always... do.
+  Golem   Behind... the itch... there is... a photograph. The General asked me... to keep it... from you. I am... sorry. I do not... think... I should.
+
+The talk BEFORE the fight goes away, so that the itch is the first thing he says. Its best lines are saved in the new talk.
+What goes with it: "You... are... early." and Pokey's "First time for everything."
+
+2. THE CARD AFTER THE FIGHT
+  now   VICTORY · STONE IDOL GOLEM
+  new   MUCH BETTER · STONE IDOL GOLEM
+
+3. WHERE THE PHOTOGRAPH IS FOUND
+  now   Behind the broken rune there was a hollow in the stone. Inside it, wrapped in cloth, lay a single photograph.
+  new   Where it had itched, a hollow. Inside, wrapped in cloth, a photograph.
+
+4. THE NAME OF THE SCENE
+  now   Stone Idol Golem Falls
+  new   The Thousand-Year Itch
+
+5. ITS HINT
+  now   Beat the guardian of World 7.
+  new   Meet the guardian of World 7.
+
+6. THE NEXT BOSS, WORLD 8
+  now   They say you have beaten seven of us.
+  new   They say you have met seven of us.
+
+7. POKEY'S JOURNAL, 7-9
+  now   Fought through the Golem's hall. Everything I've met since home was in there, and they'd all heard of me.
+  new   I walked up and down on him all evening. He says it helped.
+
+8. POKEY'S JOURNAL, 7-8
+  now   Climbed to the top of the temple. Turned to tell Dot the view was good. Told the view instead.
+  new   Climbed to the top of the temple. Turned to tell Dot the view was good. A stone listened. Politely.
+
+THE QUESTION (one)
+  Use the new words?   A. Yes, all of them   B. Yes, but keep the old talk before the fight   C. Let me change some
