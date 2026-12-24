@@ -8,7 +8,10 @@
  * and the quota items are all reachable.
  */
 import { mudDug } from './softMud.ts'; // (ENG-W6MUD)
-import { tideCheck } from './tideCheck.ts'; // (ENG-W6MUD)
+import { dugView, dugWalls } from './dugView.ts';
+import { faceView } from './faceView.ts';
+import { tideCheck } from './tideCheck.ts';
+import { waysCheck } from './waysCheck.ts'; // (ENG-W6MUD)
 import { asLaid, isDeck, swimView } from './openWater.ts'; // (ENG-SWIM)
 import { clawLinks, lianaRoots } from './clawReach.ts'; // (ENG-W6CLAW)
 import { neighbourView } from './neighbours.ts'; // (ENG-W6HERD)
@@ -85,7 +88,9 @@ import {
 import SLOT_KNOWN_JSON from './walkUnderSlot.known.json' with { type: 'json' };
 import { SLOT, STEP_WALK, THIN_STEP, walkUnder } from './walkBand.ts';
 import { asIfThere } from './comesAndGoes.ts'; // (ENG-W5H)
+import { hallView } from './hallView.ts';
 import { climbView, throwReach } from './climbView.ts'; // (ENG-W6LEAF)
+import { sleeperView, sleeperWalls } from './sleeperView.ts'; // (ENG-W6HERD)
 
 type BeadRoomLight = NonNullable<ReturnType<typeof beadLight>>;
 /** a stage's bead rooms, each with where its bead can light (none: no kit, or no bead in any room) */
@@ -803,12 +808,19 @@ export function validateAsJudged(stage: GeneratedStage, opts: CheckOptions = {})
 export function validateStage(stage: GeneratedStage, opts: CheckOptions = {}): CheckResult {
   // (a level with a tide is walked as the water lies, and again after each thing that moves it: ENG-W6MUD, tideCheck.ts)
   if (stage.tides?.length || stage.tanks?.length || (stage.buckets?.length && !opts.from /* (one of its own walks: it keeps its buckets, for the shelves he walks in under) */)) return tideCheck(stage, opts, validateStage);
+  // (a tower where his friend goes the other way: each stone only while it is there, waysCheck.ts, ENG-BOTS2)
+  if (stage.ways?.length) return waysCheck(stage, opts, validateStage, (st) => walkUnderSlotsAll(st).filter((q) => !SLOT_KNOWN.has(q.id)));
   // (steps and pads that come and go are a way on, and only those: comesAndGoes.ts, ENG-W5H)
   stage = asIfThere(stage);
   stage = climbView(stage); // (ENG-W6LEAF: the stones that climb with him, and the noses that sneeze: climbView.ts)
+  stage = sleeperView(stage); // (ENG-W6HERD: the rooms of the stones that sleep, played through as they are laid: sleeperView.ts)
+  if (stage.rollers?.length) { const whole = sleeperWalls(stage); if (whole.length) opts = { ...opts, whole: [...(opts.whole ?? []), ...whole] }; }
   stage = swimView(neighbourView(driftView(stage))); // (ENG-SWIM: clear water is a floor to him, openWater.ts; ENG-W6HERD: and the backs that carry him, neighbours.ts; ENG-W6BASKET: and the raft that drifts)
   stage = chairView(stage as never) as never; // (ENG-W6LIGHTS: the chairs of a wall, out, chairWall.ts)
   stage = mudDug(stage); // (ENG-W6MUD: soft mud is a way through, softMud.ts)
+  stage = hallView(stage); // (the golem's halls: his hands wherever they can lie, and the doors that open only to all four, hallView.ts)
+  stage = faceView(dugView(stage)); // (ENG-W7DIG: a hall that falls where he dug, dug as he can: dugView.ts; and the stones and the hand that answer a face, each a lift: faceView.ts)
+  { const own = dugWalls(stage); if (own.length) opts = { ...opts, whole: [...(opts.whole ?? []), ...own] }; }
   // (a friends' chimney is walked with every friend come: its steps whole, its roots hung; friends.ts friendsFaults makes that so first)
   stage = friendsSolved(stage);
   // (World 4's patience spots: walked with every bud able to lift, its pad a lift; and, once, on the top call, no order of growing them
@@ -859,7 +871,7 @@ export { SLOT, STEP_WALK, walkUnder } from './walkBand.ts';
 /** the live slots found the day the rule landed (ENG-SLOT, the lead 12-11: World 4's, real in RealPlay; on the next list to fix) */
 export const SLOT_KNOWN: ReadonlySet<string> = new Set((SLOT_KNOWN_JSON as { known: Array<{ id: string }> }).known.map((k) => k.id));
 /** a walk-under slot: its id (stage, joint, the way he walks, the shelf) and what the check says */
-export interface WalkUnderSlot { id: string; text: string }
+export interface WalkUnderSlot { id: string; text: string; /** the floor he walks off (its platform id) */ floor: number }
 /** every walk-under slot on a stage, known ones included (walkUnderSlot.known.json lists the live ones found the day the rule landed) */
 export function walkUnderSlotsAll(stage: GeneratedStage): WalkUnderSlot[] {
   // (a hand-made level: every step up onto a thin floor he cannot walk, this rule's among them; THIN_STEP.fromWorld: its scope)
@@ -887,6 +899,7 @@ export function walkUnderSlotsAll(stage: GeneratedStage): WalkUnderSlot[] {
           && (dir > 0 ? q.x <= joint + SLOT.joint && q.x + q.width > joint : q.x + q.width >= joint - SLOT.joint && q.x < joint))) continue;
         const way = dir > 0 ? 'right' : 'left';
         out.push({
+          floor: b.id,
           id: `${stage.config.id}|x${r(joint)}|${way}|shelf ${r(a.x)}-${r(a.x + a.width)} y${r(a.y)}`,
           text: `${stage.config.id}: walk-under slot at x=${r(joint)}: walking ${way} on the floor x${r(b.x)}-${r(b.x + b.width)} y${r(b.y)}, he passes under the shelf x${r(a.x)}-${r(a.x + a.width)} y${r(a.y)} (${r(a.height)} deep, no wall under ${WALL_H}) and falls`,
         });
@@ -902,6 +915,23 @@ export function walkUnderSlotsAll(stage: GeneratedStage): WalkUnderSlot[] {
  * under it wherever he comes down, near enough to hop back from (a stair of boughs: 5-7's, 85 px apart, drops him one bough); or, in a
  * one-screen room (5-9), a fall that only puts him back at its door.
  */
+/**
+ * Beside `joint` he falls off `b`, one of the two a stone that leaves by itself: is there a hold within a hop (THIN_STEP.near: a flick's) over everything he may come down on? Down there a climbing
+ * stone waits at the lowest of its places over his feet (climbStones.ts `own`), so in the check's view, where all its places stand, the nearest place over him IS where it waits. A place he falls
+ * past or onto may be there or not: he is asked on it and under it, down to the first floor that stays (a stone that stays home drops him on by itself). No floor that stays: no.
+ */
+function holdComes(P: readonly Platform[], b: Platform, joint: number, dir: 1 | -1): boolean {
+  const foot = THIN_STEP.foot, wall = (q: Platform) => q.type === 'solid' && q.height >= WALL_H && !q.leaves;
+  const over = (l: Platform) => P.some((h) => { const up = l.y - h.y; return h !== l && h.leaves !== 'home' && up > STEP_WALK && up <= THIN_STEP.near && Math.max(h.x - l.x - l.width, l.x - h.x - h.width) <= reachJump(up, false) && !P.some((w) => wall(w) && w.y < h.y && w.y + w.height > l.y - BODY_H && w.x >= Math.min(l.x + l.width, h.x + h.width) - 1 && w.x + w.width <= Math.max(l.x, h.x) + 1); });
+  for (let u: number = THIN_STEP.under[0]; u <= THIN_STEP.under[1]; u += 6) {
+    const x = joint + dir * u;
+    // (a wall stands there: he goes down before it)
+    if (P.some((w) => wall(w) && blockBeside(b.y + BODY_H, BODY_H, w) && x + BODY_HALF > w.x && x - BODY_HALF < w.x + w.width)) return u > THIN_STEP.under[0];
+    const under = P.filter((q) => q !== b && q.y > b.y && x > q.x - foot && x < q.x + q.width + foot).sort((p, q) => p.y - q.y), stays = under.findIndex((q) => !q.leaves);
+    if (stays < 0 || !under.slice(0, stays + 1).every((l) => l.leaves === 'home' || over(l))) return false;
+  }
+  return true;
+}
 function thinSteps(stage: GeneratedStage): WalkUnderSlot[] {
   const out: WalkUnderSlot[] = [];
   const P = stage.platforms.filter((p) => !p.broken && (p.type === 'solid' || p.type === 'fragile'));
@@ -931,8 +961,12 @@ function thinSteps(stage: GeneratedStage): WalkUnderSlot[] {
         let hopsBack = true;
         for (let u = THIN_STEP.under[0]; u <= THIN_STEP.under[1] && hopsBack; u += 6) hopsBack = caught(joint + dir * u);
         if (hopsBack) continue;
+        // (a stone that leaves by itself, 7-2 and 7-8: it is no ledge to walk on from for good, and he falls off it sooner or later whatever he does. So it asks another thing: wherever he comes
+        //  down, a hold is within a hop over him. ENG-BOTS2, the lead 12-24)
+        if ((a.leaves || b.leaves) && holdComes(P, b, joint, dir)) continue;
         const way = dir > 0 ? 'right' : 'left', span = (q: Platform) => `x${r(q.x)}-${r(q.x + q.width)} y${r(q.y)}`;
         out.push({
+          floor: b.id,
           id: `${stage.config.id}|x${r(joint)}|${way}|shelf ${span(a)}`,
           text: `${stage.config.id}: walk-under slot at x=${r(joint)}: walking ${way} on the floor ${span(b)}, the next floor ${span(a)} is ${r(step)} px higher (he walks up ${STEP_WALK} at most) and ${a.type === 'fragile' ? 'crumbling (never a wall)' : `only ${r(a.height)} deep (no wall under ${WALL_H})`}: he walks in under it and falls further than he can hop back`,
         });
@@ -984,7 +1018,7 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
   const keys = new WeakMap<Platform, string>();
   const layout = () => {
     pouring = falls.filter((w) => fallPours(w, (id) => (byId.has(id) ? boulderX(id) : undefined)));
-    for (const w of [...(opts.walls ?? []), ...(opts.whole ?? [])]) pouring.push({ id: -1, x: w.x, width: w.width, top: w.top, bottom: w.bottom });
+    for (const w of [...(opts.walls ?? []), ...(opts.whole ?? []), ...(stage.hallDoors ?? [])]) pouring.push({ id: -1, x: w.x, width: w.width, top: w.top, bottom: w.bottom });
     plats = [];
     for (const p0 of stage.platforms) {
       // (a hollow's hurt floor, gen2 WorldManifest.hurtFloor, is never stood on: he is set back the moment he touches it)

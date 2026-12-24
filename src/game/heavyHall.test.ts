@@ -66,20 +66,6 @@ test('WHEREVER HE STOPS AT A DOOR, IT OPENS: on every spot of the plate, short o
   }
 });
 
-test('WHEREVER HE STOPS AT A DOOR, IT OPENS: on every spot of the plate, short of it and right before the face; doors for one, two and three; he stands, and does nothing else (DIRECT-63, 12-23)', () => {
-  for (const s of BOTH) for (const n of [0, 1, 2]) {
-    const slow: string[] = [];
-    for (let off = -56; ; off += 4) {
-      const last = onAlong(s, () => {
-        const q = goer(undefined, []), p = q.r.p, M = q.k.men, h = q.k.halls[n], P = h.row.plate, x = P.x0 + off; q.wait(() => p.grounded, 1); for (let i = 0; i < n; i++) q.k.halls[i].staysOpen();
-        const put = (at: number) => Object.assign(p, { x: at, y: P.floor, vx: 0, vy: 0, grounded: true }); put(P.x0 - 140); M.men.forEach((m, i) => { m.row = { ...m.row, dust: undefined }; if (i <= n) Object.assign(m, { phase: 'awake', eyes: 1, dust: 0, x: P.x0 - 172 - 32 * i, y: P.floor }); }); q.wait(() => false, 1); assert.equal(q.k.hall, h);
-        q.to(x - 8, undefined, 4); put(x); let t = 0; while (!h.open && t < 12) { q.frame(); t += 1 / 30; } if (!(t < (s === 'easy' ? 4.6 : 4.35)) || Math.abs(p.x - x) > 2) slow.push(`${off}: ${t.toFixed(1)} s, he is at ${(p.x - P.x0).toFixed(0)}, they at ${M.men.slice(0, n + 1).map((m) => (m.x - P.x0).toFixed(0))}`); return x + 4 > h.row.door - 22;
-      }, true); if (last) break;
-    }
-    assert.deepEqual(slow, [], `${s}, the door for ${n + 1}`);
-  }
-});
-
 test('THE FORGOTTEN FRIEND: with too few at the door for six seconds the nearest who sleeps on this side of it wakes by himself and comes, yawning; no thanks, no moss, no petal; one after the other, as many as are missing; the first of them too, and after a put-back (READ-1, the lead 12-23)', () => {
   for (const s of BOTH) for (const n of [0, 1, 2]) for (let mask = 1; mask < 1 << (n + 1); mask++) onAlong(s, () => {
     const q = goer(undefined, []), p = q.r.p, M = q.k.men, h = q.k.halls[n], P = h.row.plate, slept = [0, 1, 2].filter((i) => i <= n && mask & (1 << i)), had = (m: string) => (q.r.e as unknown as { moments: string[] }).moments.includes(m); q.wait(() => p.grounded, 1); for (let i = 0; i < n; i++) q.k.halls[i].staysOpen();

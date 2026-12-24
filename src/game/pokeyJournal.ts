@@ -15,6 +15,7 @@
 import type { FirstClear, PlayRecord } from './playRecords.ts';
 import { isPetalStage } from './stagePlan.ts';
 import { dotPresent } from './wayside.ts';
+import { word710 } from './words710.ts';
 
 export const POKEY_JOURNAL: Record<number, string> = {
   1: "Left home. Dot says I forgot something. I didn't. I checked.",
@@ -116,14 +117,14 @@ export const STAGE_LINES: Record<string, string> = {
   '6-10': "Met the Reaver at noon, which the note said not to do. He thought I'd be taller. I get that a lot.",
   // World 7 · Ancient Ruins
   '7-1': 'The temple door was standing open, so I went in. I knocked anyway. Habit.',
-  '7-2': "The vines on these walls have gone brown and stiff. I climbed them gently. They've had a long century.",
-  '7-3': "Searched the courtyard for relics. Didn't sit in a single chair. The orchids broke me of sitting.",
+  '7-2': 'Climbed a wall with three stones. They kept coming back for me.',
+  '7-3': "Put ten chairs back in order. Didn't sit in a single one.",
   '7-4': "The floor gave way and I slid down a stone chute, dodging statues. Fastest I've ever gone. I didn't care for it.",
-  '7-5': "The stone sentries don't talk either. I'm starting to miss being interrupted.",
-  '7-6': "The old floors fell in a step behind me. I've never been a step ahead of anything before.",
-  '7-7': "Old things in the ruins, wrapped with care for somebody's family. Big hands did the wrapping. I didn't ask whose.",
-  '7-8': 'Climbed to the top of the temple. Turned to tell Dot the view was good. Told the view instead.',
-  '7-9': "Fought through the Golem's hall. Everything I've met since home was in there, and they'd all heard of me.",
+  '7-5': 'Knocked on a lot of sentries. Three got up and came along. Nobody said a word.',
+  '7-6': "Dug a hole upstairs. It fell out downstairs. I've started knocking first.",
+  '7-7': 'Pushed a stone home. It laughed at me the whole way.',
+  '7-8': word710('journal78'),
+  '7-9': word710('journal79'),
   '7-10': 'The Golem called me fast. It took him a while to say it. I made him say it twice.',
   'S-1': "Thornbark fought exactly like me, only meaner. I'd always wondered what I look like angry. Not great.",
   // World 8 · Twilight Treetops

@@ -1,12 +1,13 @@
 /**
  * pieces/wallWaterPiece — GREEN WATER IN THE OLD WALL on the piece hook (ENG-W6LEAF; wallWater.ts has the row, wallWaterArt.ts the look; direct/lay.ts
- * Beat.wallWater lays it). Look only: it steps nothing, touches nobody and names no stage. Under every platform the stone, the channel and the water;
+ * Beat.wallWater lays it). It touches nobody and names no stage; its steps only say how it sounds: the wider beside him, the louder (audio/waterRun.ts; ENG-W5T). Under every platform the stone, the channel and the water;
  * over them, behind him, the splash where a ledge breaks it.
  */
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { Platform } from '../types.ts';
+import { sound } from '../audio.ts';
 import { drawW7Thing } from '../w7FaceArt.ts';
-import { across, type WallWaterRow } from '../wallWater.ts';
+import { across, loudest, type WallWaterRow } from '../wallWater.ts';
 import { drawOldWall, drawWallSplash, drawWallWater, tendWallWater, wallWaterBaked, wallWaterLoad, warmWallWater } from '../wallWaterArt.ts';
 
 class WallWaterPiece implements StagePiece {
@@ -22,7 +23,14 @@ class WallWaterPiece implements StagePiece {
     void wallWaterLoad().then(() => warmWallWater(rows, this.ledges));
   }
   settle() { warmWallWater(this.rows, this.ledges); }
-  step() {}
+  /** what is heard of it is said this often (s): several times before the sound would let go by itself */
+  private hush = 0;
+  step(dt: number, host: PieceHost) {
+    if ((this.hush -= dt) > 0) return;
+    this.hush = 0.15;
+    const q = loudest(this.rows, host.player.x, host.player.y);
+    if (q) sound.waterRuns(q.wide, q.near, q.side);
+  }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const h = host.view, v = this.seen;
     if (layer === 'under') tendWallWater(this.rows, this.ledges);

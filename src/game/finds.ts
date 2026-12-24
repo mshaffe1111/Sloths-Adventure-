@@ -11,6 +11,7 @@
  *  - THE NOTCH, the growth-notch twig from the old nest, in 1-4 (not 1-1: a fern there would teach the crouch before 1-5 does),
  *  - THE SNAIL, once in every world, in the 3rd stage (4-9 and 5-9 in Worlds 4 and 5, whose 3rd stages hold their own things).
  */
+import { W7_NAMES } from './w7Names.ts';
 
 export type FindKind = 'note' | 'book' | 'keepsake' | 'pocket' | 'notch' | 'snail';
 export type PaperKind = 'leaf' | 'journal' | 'letter';
@@ -41,12 +42,12 @@ export interface FindDef {
   said?: { who: string; text: string };
 }
 
-/** the stage of each world (1..9) that hides each kind of find; stage 7 hides the Thorn Gate in World 7 and stage 10 is the boss */
+/** the stage of each world (1..9) that hides each kind of find; stage 10 is the boss */
 export const FIND_STAGE: Record<FindKind, number> = { note: 2, keepsake: 5, book: 8, pocket: 6, notch: 4, snail: 3 };
 /** a world whose stages hide a find somewhere else, by design (World 4: the ribbon on the highest ledge of 4-2, The Falls, up the spray:
  *  direct/level42.ts; Grandma's note on 4-3, Not in a Hurry, where its story belongs: the lead's ruling 12-14; on Meeca's leaf,
  *  direct/level43.ts) */
-export const FIND_STAGE_IN: Record<number, Partial<Record<FindKind, number>>> = { 4: { keepsake: 2, note: 3, snail: 9 }, 5: { note: 7 }, 6: { note: 7 } };
+export const FIND_STAGE_IN: Record<number, Partial<Record<FindKind, number>>> = { 4: { keepsake: 2, note: 3, snail: 9 }, 5: { note: 7 }, 6: { note: 7 }, 7: { keepsake: 7 } };
 /** the stage of world `world` that hides each kind of find */
 export const findStage = (world: number, kind: FindKind): number => FIND_STAGE_IN[world]?.[kind] ?? FIND_STAGE[kind];
 
@@ -205,13 +206,13 @@ export const FINDS: FindDef[] = [
   {
     id: 'w7_keepsake', world: 7, kind: 'keepsake', icon: 'teddy',
     title: 'A mended bear',
-    hint: 'World 7, hidden. Crouch beside a fern.',
+    hint: 'World 7, in plain sight. Up on a shelf.',
     pages: [{ text: 'A small stuffed bear with one eye sewn back on. The stitches are tiny and careful, as if the one who made them practiced first, with very large hands.' }],
   },
   {
     id: 'w7_book', world: 7, kind: 'book',
     title: 'Our Girl',
-    hint: 'World 7, hidden. A photo album in a fern.',
+    hint: 'World 7, hidden. Among ten friends.',
     pages: [
       { photo: 's3_09', caption: 'A picnic, with a new arrival', text: 'A basket, a blanket, and one very small passenger. On the back: "Our girl."' },
       { photo: 's4_02', caption: 'Bedtime', text: 'He read to her every night, long before she could follow a word. The books were all about generals who retire.' },
@@ -453,11 +454,11 @@ export const DOT_HINTS: Record<string, string> = {
   w6_book: 'Stilt Climb: out over open air, past the rest shelf.',
   w6_pocket: "Lights in the Roots. There's a feather down there. Don't ask.",
   w6_snail: "Root to Root, he's taking his time. Check the start too.",
-  w7_note: 'Brown Vines: look along the bottom before you start climbing.',
-  w7_keepsake: 'Past the Stone Sentries, a fern is keeping a secret.',
-  w7_book: 'The Upper Temple. Climb high, an album likes a view.',
+  w7_note: `${W7_NAMES.two}. At the very foot, before you climb.`,
+  w7_keepsake: `${W7_NAMES.seven}, up on a shelf. Stand on the big one.`,
+  w7_book: `${W7_NAMES.eight}. Rest with the ten friends. Look there.`,
   w7_pocket: 'Falling Floors. My ribbon fell too. Find it for me?',
-  w7_snail: 'Ten Chairs, and not one of them is for him.',
+  w7_snail: 'The Hollow Crowns. Ten chairs, and not one is for him.',
   w8_note: 'Among the Night Blooms, one flower is a pink bell.',
   w8_keepsake: 'Next Branch. Crouch by the ferns. Then the next one.',
   w8_book: 'Night Hunters. Not near the start, so keep going.',

@@ -11,7 +11,7 @@ import { setDifficulty } from './difficulty.ts';
 import { padClear } from './padControl.ts';
 
 const DICE = { seed: 7 };
-const BOSSES = Array.from({ length: 10 }, (_, k) => `${k + 1}-10`), SIZES = [[320, 568], [360, 640], [375, 667], [390, 844], [412, 915]] as const, STEP = 20; // (the last, px a frame: engine.ts CAM_RISE_STEP is 11, the view's own ease goes on from there; with no buttons drawn it steps up to 55 as he leaves 4-10)
+const /** (the arenas; 7-10 is a room of its own and clears the buttons by its own sums: golemFight.test.ts) */ BOSSES = Array.from({ length: 10 }, (_, k) => `${k + 1}-10`).filter((id) => id !== '7-10'), SIZES = [[320, 568], [360, 640], [375, 667], [390, 844], [412, 915]] as const, STEP = 20; // (the last, px a frame: engine.ts CAM_RISE_STEP is 11, the view's own ease goes on from there; with no buttons drawn it steps up to 55 as he leaves 4-10)
 interface Cam { camera: { x: number; y: number; viewportHeight: number }; zoom: number; viewCssW: number; viewCssH: number; applyZoom(): void; updateCamera(dt: number): void; bossFrame(dt: number): void; introT: number; currentStage: { arena?: { left: number; right: number; floor: number }; config: { levelHeight: number } } }
 /** the fight's view after `s` seconds, he at `at` of the way across: the floor's height on the screen (css px), and every step of it */
 function view(id: string, w: number, h: number, pad: boolean, at = 0.3, s = 6) {

@@ -8,7 +8,8 @@
  */
 import { INTRO_PANELS } from './storyIntro.ts';
 import { WORLD_GATE, WORLD_MID, WORLD_STORIES } from './storyWorlds.ts';
-import { bossPanels, thornbarkPanels } from './storyBosses.ts';
+import { bossPanels, bossSpeaksFirst, thornbarkPanels } from './storyBosses.ts';
+import { word710 } from './words710.ts';
 import { victoryPanels } from './victoryScenes.ts';
 import { AFTER_BOSS, MEMORIES, type MemoryId } from './storyChapters.ts';
 import { endTagPanels, finalePanels } from './storyFinale.ts';
@@ -56,8 +57,8 @@ export function sceneList(): SceneEntry[] {
     if (WORLD_STORIES[w]) out.push({ id: `open${w}`, world: w, kind: 'opener', title: w === 1 ? 'The First Note' : `Arriving: ${name.replace(/ Fortress$/, '')}`, hint: w === 1 ? 'Clear the first stage.' : `Reach World ${w}.` });
     if (WORLD_MID[w]) out.push({ id: `mid${w}`, world: w, kind: 'mid', title: `Halfway through ${name.replace(/ Fortress$/, '')}`, hint: `Clear stage ${w}-5.` });
     if (WORLD_GATE[w]) out.push({ id: `gate${w}`, world: w, kind: 'gate', title: 'The Fortress Gate', hint: `Clear stage ${w}-9.` });
-    out.push({ id: `boss${w}`, world: w, kind: 'boss', title: GUARDIANS[w - 1], hint: `Reach the guardian of World ${w}.` });
-    out.push({ id: `beaten${w}`, world: w, kind: 'beaten', title: `${GUARDIANS[w - 1]} Falls`, hint: `Beat the guardian of World ${w}.` });
+    if (bossSpeaksFirst({ worldIndex: w })) out.push({ id: `boss${w}`, world: w, kind: 'boss', title: GUARDIANS[w - 1], hint: `Reach the guardian of World ${w}.` });
+    out.push({ id: `beaten${w}`, world: w, kind: 'beaten', title: w === 7 ? word710('scene') : `${GUARDIANS[w - 1]} Falls`, hint: w === 7 ? word710('hint') : `Beat the guardian of World ${w}.` });
     for (const m of AFTER_BOSS[w] ?? []) {
       const def = MEMORIES[m];
       out.push({ id: `mem_${m}`, world: w, kind: def.kind === 'memory' ? 'memory' : TOWER.has(m) ? 'tower' : 'turn', title: def.title, hint: def.hint, memory: m });
