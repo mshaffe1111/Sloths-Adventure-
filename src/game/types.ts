@@ -348,6 +348,8 @@ export interface BossEntity extends Enemy {
 }
 
 export interface Platform {
+  /** a gate that lies shut under the stone over it (faceStone.ts, greatDoor.ts): a jump that falls a little short of its top is not nudged on to it, or he stood in that stone */
+  shuts?: true;
   /** the laid section's uid and the piece's key it came from (`s4:gate`; gen2 pipeline): what a stage's own finish finds it by */
   tag?: string;
   id: number;
