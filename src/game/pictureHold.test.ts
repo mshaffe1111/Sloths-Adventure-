@@ -63,4 +63,6 @@ test('it is wired: the stage waits under its card, and the card\'s own limit wai
   assert.match(read('../App.tsx'), /const unwatch = watchPictures\(\);/);
   // (the leaf on the card moves as long as the card is up, with less motion asked for too: up to half a minute, and never looking frozen)
   const css = read('../index.css'); assert.match(css, /\.sv-leaf \.ic \{ animation: sv-leaf [^;]*infinite; \}/); assert.match(css, /\.sv-leaf \.ic \{ animation: sv-breathe [^;]*infinite; \}/); assert.ok(!/\.sv-leaf \.ic[^{]*\{ animation: none/.test(css));
+  // (and it is in the page itself, never a picture that may come late)
+  assert.match(read('../components/ScreenVeil.tsx'), /<img className="ic" src=\{VEIL_LEAF\}/); assert.match(read('../components/veilLeaf.ts'), /'data:image\/webp;base64,[A-Za-z0-9+/=]{400,}'/);
 });
