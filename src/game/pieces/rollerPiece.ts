@@ -63,6 +63,7 @@ export class RollerPiece implements StagePiece {
   private readonly his = { x: 0, y: 0 };
   private readonly at = { x: 0, y: 0 };
   constructor(readonly rows: readonly RollerLaid[], vines: readonly Vine[] = []) {
+    sound.warmVoices(['Stone Idol Golem']); // (they grumble and are glad in his voice, higher)
     this.hung = rows.flatMap((l, row) => (l.edges?.vines ?? []).flatMap((v) => { const vine = vines.find((q) => q.vineType === 'tree_climb' && Math.abs(q.x - v.x) < 1 && Math.abs(q.topY - v.top) < 1); if (vine) vine.step = true; return vine ? [{ row, vine, top: v.top, bottom: v.bottom }] : []; }));
     this.stones = rows.flatMap((l, row) => l.stones.map((s) => ({ s, r: newRollerRun(s), face: 0, was: 0, quarter: 0, row, gives: 0, wait: 0, off: Infinity })));
     this.ways = rows.map(() => ({ t: 0, k: 0 }));
@@ -187,6 +188,8 @@ export class RollerPiece implements StagePiece {
       else if (ev === 'go' || ev === 'in' || ev === 'over') sound.playKnock();
       else if (ev === 'land') sound.playLand(0.5);
       else if (ev === 'caught' || ev === 'turn') sound.playLand(0.2);
+      // (it will not go: a tiny grumble; it wakes, and goes home, glad of it)
+      else if (ev === 'no') sound.stoneSays('no'); else if (ev === 'wake') sound.stoneSays('stirs'); else if (ev === 'home') sound.stoneSays('home');
     }
     // (the two come one after the other in the first room: the second in its turn, or nobody saw it)
     if (host.t >= (this.told.round ?? Infinity)) { this.told.round = Infinity; host.moment?.(STONE_MOMENTS.round); }
@@ -212,7 +215,7 @@ export class RollerPiece implements StagePiece {
       // (it is done: whatever else lies wherever it lies)
       if (there && l.edges) for (const q of this.stones) if (q.row === i) q.r.lost = NaN;
       if (!w || !gate || o.k >= 1 || !(o.k || (naps ? there && this.nap(home) >= NAP.turn + NAP.in : o.t >= (l.catch ? breathNow(host.easy) : LEAN.opens)))) return;
-      if (!o.k) { sound.playPuzzle('lift'); if (naps) sound.playStoneSighs(NAP.out); }
+      if (!o.k) { sound.playStoneMoves(0.7); if (naps) sound.playStoneSighs(NAP.out); }
       // (on its breath out, no sooner and no later)
       o.k = naps ? (this.nap(home) >= NAP.turn + NAP.in + NAP.out ? 1 : Math.max(0.001, napNow(this.nap(home)).gone)) : Math.min(1, o.k + dt / CATCH.opens);
       gate.y = w.floor - w.h * (1 - o.k); gate.height = Math.max(1, w.floor - gate.y); gate.broken = o.k >= 1;
@@ -320,7 +323,7 @@ export class RollerPiece implements StagePiece {
     if (fist) fist.broken = !(o.lift > 0 && (clear || !fist.broken));
     if (o.lift > 0 && q.plat) q.plat.broken = true;
     if (gate) { gate.y = a.gate.floor - a.gate.h * (1 - o.k); gate.height = Math.max(1, a.gate.floor - gate.y); gate.broken = o.k >= 1; }
-    if (ev === 'word') { sound.playStoneWord(); host.moment?.(wordLit(a.word)); } else if (ev === 'wall') sound.playPuzzle('lift');
+    if (ev === 'word') { sound.playStoneWord(); host.moment?.(wordLit(a.word)); } else if (ev === 'wall') sound.playStoneMoves(1);
   }
   /** THE RIGHT ONE STIRS (roller.ts STIR): all lie still, and he has been wrong from here before. A push on anybody shuts the eye; a new arrangement starts the count again */
   private stirs(dt: number, host: PieceHost) {

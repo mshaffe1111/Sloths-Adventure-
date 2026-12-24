@@ -14,6 +14,34 @@
 | `tools/perf/golemdraw.mjs` | the draw check, moment by moment, on the gate's limits |
 | `src/game/golemFight.test.ts` | 33 tests |
 
+## IN ITS PLACE: 7-10 is World 7's guardian (12-24; in-its-place.jpg)
+On World 7's base 2e6e220a3aa61412b413476bb32745178f0f9be3. The level is `src/game/direct/level710.ts`; toy 7-76 is the same room and says the talk that waits for Matt.
+
+**Before it:** no scene and no card (the lead, 12-24). A guardian whose `intro` is empty is met in his level (`bossSpeaksFirst`); every other one speaks as he did.
+**The opening:** he is ASLEEP: eyes shut, his head and mouth go with his breath, and his hand goes up to the itch in his sleep, strains, and falls back. The first thing Pokey does wakes him. Nobody begins: after 9 s he wakes and taps the floor (it was 4; the start card lies over his face for the first 4.5).
+**Pokey says two things** (SCOUT-W7's words, the lead's yes): "He does what I did. Only later." as round one begins; "He wants to finish. I'll stand still." in round three, only for whoever does not find it (hit twice, or 12 s without one sentence said to its end), once.
+**After it:** his talk, the photograph, the card with three stars and 20,000 points, 2,000 more for each heart (it said SCORE 0), World 8.
+**Matt's words** stand once, now beside new, in `src/game/words710.ts`; his yes is `MATT_SAID_YES`, one line. The story's tests are green both ways. Until then the live talk still says "The rune... is broken" and VICTORY: World 7 does not ship before it.
+**Out:** the old fight (his row in bossDefs.ts, lairGolem.ts, lairGolemObjects.ts, the crystal look, his lines on cards, his tests). **Kept:** giantArt.ts (3-3's walk) and golemSprite.ts (his picture on the map and in scenes, until ART-W6's face).
+
+### Played whole in the real app, from map to map, no page error
+| Play | What came of it |
+|---|---|
+| Upright, Normal, touch (98407cbd8 but for Pokey's lines and the points) | 1:41, three stars, World 8 open |
+| Sideways, Easy, drawn buttons, an old save that had beaten him (98407cbd8) | his time 1:01 kept, stars 2 to 3, 30,000 |
+| Upright, 320 x 568, Normal, touch, dying in round one (98407cbd8) | back to round one, 2:05 |
+| Sideways, Normal, touch, dying in round three (98407cbd8) | back to round three, 2:10 |
+| Game over: Start over; Continue | asleep again; round three with all hearts |
+
+### What only the real app showed
+- He was not asleep, though I had said so: his eyes were open. Cured.
+- The start card hid "7-10" under a twig and showed crossed clubs. Cured (a guardian's card has no clubs).
+- **Every level: Continue after the last life left its title over the screen for 21 s while the stage ran under it.** Cured in a commit of its own, 2425fede9351e6347adf29ef789ea9050ab5bad0 (2.2 s now). In main e5ffee51b by reading; not measured there.
+- The yes to the new talk was not one line: a story test allowed seven lines after a fight, and the new talk has eight. It is now.
+
+### Red, and not this level's (the same on the untouched base)
+`levels.test.ts` twice (7-8: "exit platform 89 is not reachable") and `wayside.test.ts` once (the fern hint).
+
 ## READ-1's four finds (f440ad823), cured
 | Find | Now |
 |---|---|
@@ -104,10 +132,8 @@ ART-W6's (t-art-w6 2851fba42, `reference/art/w7-hall`): what a sideways screen s
 - A light tap (47 px) does not climb a stair (86): he has to hold it. It costs nothing but the try.
 - Dying was tried by finger in rounds 1 and 3 (both come back to the same round), not in round 2.
 - **The talk after it** in the gray level is SCOUT-W7's proposal (t-w7-scout, `reference/design/v2/w7-10-lines.md`, part 1), eight lines, as the lead asked; only toy 7-76 says it (`LevelConfig.newTalk`, `storyBosses.ts` PROPOSED). The live words, the card's VICTORY, the narrator and the hints wait for Matt; none is changed.
-- The tip before the fight, the advice in `bossDefs.ts` and the level's description still speak of the old fight, which is the live 7-10 until this one has its place: they change in that same commit.
 - The scenes' picture of him is code-drawn gray, a stand-in: ART-W6 has no Golem's face in the new look yet (eyes open, shut and a smile are on their list; 7-4's great face is not his).
 - Sideways the words box stands over most of the hollow in his chest; upright all of it shows.
-- **In the real app** (looked at from the start, upright and sideways): the card at the start says "7-76, The Open Door, reach the shrine", and the bar at the top never moves and hides the top of his face. Both belong to the level's place in the list, which it does not have yet.
 - No real phone has measured the frame time.
 - **The whole suite has NOT finished on the counted hash, 25b0d5ae8eeb860304581d6c61dd51fbb2c94793.** 632 of its 1,221 files are through and 589 have not run (stopped 1:49 AM ET, 12-24, on the lead's word).
   - Through: every file of the seven folders in plain ASCII order (`LC_ALL=C sort`) up to and with `src/game/groundInk.test.ts`. The first run was cut off by its own 7,000 s limit after 592 files; the group of 40 after it ran to its end, 273 of 273.

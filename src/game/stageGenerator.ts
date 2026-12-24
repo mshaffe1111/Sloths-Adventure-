@@ -21,7 +21,7 @@ import { builtOnArcs, linkArcs } from './gen2/reach.ts';
 import { buildPlayStage, playSeedFor } from './gen2/seedList.ts';
 import { listedStage, playFinish, type ListedStage } from './gen2/listed.ts';
 import { w1Finish, w1World } from './gen2/worlds/w1.ts';
-import { capFlagSpans, heartBy } from './easyMode.ts';
+import { capFlagSpans, handFlagHearts, heartBy } from './easyMode.ts';
 import { dipWayOut } from './dipWayOut.ts';
 import type { Difficulty } from './difficulty.ts';
 import { buildW2Stage, W2_STAGES, dryBanks, W2_FLAG_SPAN, W2_LAST_SPAN } from './w2Stages.ts';
@@ -184,10 +184,14 @@ export interface GeneratedStage {
   room?: { x0: number; x1: number };
   /** THE HALLS HE DUG (dugHall.ts; pieces/dugHallPiece.ts; direct/lay.ts Beat.dug; ENG-W6LIGHTS): he holds any side of any square of it */
   dug?: import('./dugHall.ts').DugHall[];
+  /** drawn lean (direct/lay.ts DirectLayout.lean, lean.ts; ENG-LIGHT) */
+  lean?: true;
   /** Dot is away for the whole level (direct/lay.ts DirectLayout.dotAway; ENG-W6LIGHTS): the engine says none of its own lines */
   dotAway?: true;
   /** the hour turns as he goes (hourRow.ts, ENG-LIGHT) */
   hours?: readonly import('./hourRow.ts').HourStop[];
+  /** ... or at a moment, once: as he comes out (hourRow.ts HourOut, SCOUT-W6) */
+  hourOut?: import('./hourRow.ts').HourOut;
   /** the shrine says nothing as he steps in (lay.ts) */
   shrineQuiet?: true;
   /** or far off from here to here (dotAway.ts) */
@@ -3152,7 +3156,7 @@ function generateStageOn(config: LevelConfig, difficulty: Difficulty): Generated
   // a DIRECT level (direct/registry.ts): one hand-made file is the whole stage, asked first. Nothing below touches it: no roll, no
   // finishing pass moves what its file placed. An id that is not listed there falls through to exactly what it got before
   const direct = directStage(config, difficulty);
-  if (direct) return direct;
+  if (direct) return difficulty === 'easy' ? handFlagHearts(direct) : direct;
   if (config.id === '1-1' && !config.secret && pick11() === 'play' && ahead.size) {
     const k = aheadKey('1-1', play11Seed(layoutVariant ?? 1), difficulty);
     const got = ahead.get(k);

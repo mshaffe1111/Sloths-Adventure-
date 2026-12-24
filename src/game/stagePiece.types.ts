@@ -17,6 +17,8 @@ import type { Platform, PlayerState, Rope } from './types.ts';
  * Where in the frame a piece draws (engine.ts render, in this order):
  *   'far'    in view px, behind EVERYTHING in the world: after the painted scenery strips, before the deep-fall mist and the world
  *            transform; a piece of far scenery with its own parallax (pieces/viewPiece.ts: 4-8's view of her spire)
+ *   'wall'   in the world, before the water, the flags and all else in it: a building that is the whole view, its floors its own (StagePiece.covers `floors`; 7-8's
+ *            tower): flags, finds, hearts and he stand in front of it (ENG-W6LEAF)
  *   'under'  in the world, over the river's body, BEHIND the ground's earth and every platform: a piece that passes behind the banks
  *            (2-7's mail boat, on the water of each river and out of sight behind the bank's face between them; ENG-27d, the lead's
  *            ruling 11-21). Painted ground: protoArt.ts drawProtoScene draws it just before its ground; drawn ground: before the platforms
@@ -29,8 +31,8 @@ import type { Platform, PlayerState, Rope } from './types.ts';
  *   'glow'   after the DARK veil (zoneArt.ts drawDarkness), in view px (world px less the view's left and top): what glows in the dark
  *            and lights nothing (an eye pair far back, eyes.ts). Everything drawn before it is under the dark; this is over it
  */
-export type PieceLayer = 'far' | 'under' | 'back' | 'world' | 'front' | 'screen' | 'glow';
-export const PIECE_LAYERS: readonly PieceLayer[] = ['far', 'under', 'back', 'world', 'front', 'screen', 'glow'];
+export type PieceLayer = 'far' | 'wall' | 'under' | 'back' | 'world' | 'front' | 'screen' | 'glow';
+export const PIECE_LAYERS: readonly PieceLayer[] = ['far', 'wall', 'under', 'back', 'world', 'front', 'screen', 'glow'];
 
 /** what a piece may read of the engine: live, each read the engine's own value now */
 export interface PieceHost {
@@ -270,6 +272,8 @@ export interface StagePiece {
   respawn?(host: PieceHost): void;
   /** what he did in a carved picture, the squares in his order, once, as it is done (PieceHost.handOut): the hall that falls where he dug (dugHallPiece.ts) */
   takeSquares?(squares: ReadonlyArray<{ x: number; y: number }>, look: import('./pictures/picture.ts').PictureLook, which: number): void;
+  /** it never takes a heart on Easy (easyMode.ts handTakesHearts) */
+  readonly neverOnEasy?: true;
   /** does it hurt him now; null when not. Asked once a step, after every piece has stepped */
   hurts?(host: PieceHost): PieceHurt | null;
   /** is (x, y) in rising air this piece blows now (4-6's wake, pieces/divePiece.ts): an open leaf there is lifted (engine.ts glideLift) */

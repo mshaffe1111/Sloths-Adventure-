@@ -7,6 +7,7 @@ import type { Platform } from '../types.ts';
 import { sound } from '../audio.ts';
 import { FACE } from '../faceStone.ts';
 import { CRACK, nearness, newCrackRun, stepCrack, type CrackEvent, type CrackLaid, type CrackRun } from '../crackTile.ts';
+import { loadAsks } from '../askStone.ts';
 import { drawCrack, drawCrackDust } from '../crackArt.ts';
 
 const HALF = 19;
@@ -25,6 +26,7 @@ export class CrackPiece implements StagePiece {
   private readonly waves: boolean[];
 
   constructor(readonly rows: readonly CrackLaid[], easy = false) {
+    loadAsks();
     this.since = rows.map(() => NaN);
     this.due = rows.map((l) => (l.wave ? l.wave.after[easy ? 'easy' : 'normal'] : NaN));
     this.waves = rows.map((l, i) => !!l.wave || rows.some((q) => q.wave?.of === i));
@@ -62,7 +64,7 @@ export class CrackPiece implements StagePiece {
       if (!ev) return;
       this.log.push({ t: host.t, row: i, what: ev });
       if (ev === 'falls') this.since[i] = 0;
-      if (ev === 'home') { this.since[i] = NaN; tile.broken = false; tile.fragileTimer = undefined; slab.broken = true; }
+      if (ev === 'home') { this.since[i] = NaN; tile.broken = false; tile.fragileTimer = undefined; slab.broken = true; sound.playStoneClick(); }
       else if (ev === 'lands') {
         slab.broken = false;
         // (under it, he comes up on to it: it is no higher than a step)

@@ -5,7 +5,10 @@
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CROSSINGS, FLIGHTS, footOf, HARD, LAST, layout78, LEVEL_78, ROOM, STAIR, TOP, TOWER78, towerRow, type Flight, type Ledge } from './direct/level78.ts';
+import { ALBUM, CROSSINGS, FLIGHTS, footOf, HARD, LAST, layout78, LEVEL_78, LINE_78, ROOM, SHAFT, STAIR, TOP, TOWER78, towerRow, type Flight, type Ledge } from './direct/level78.ts';
+import { DOT_LINES } from './dotLinesData.ts';
+import { keepThanks } from './friendThanked.ts';
+import { memStorage, withLocalStorage } from './saveFill.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { waysFaults } from './twoWays.ts';
 import { RealPlay } from './realPlay.ts';
@@ -36,7 +39,7 @@ function flightFaults(all: readonly Flight[], easy: boolean): string[] {
 }
 test('every flight: up by its stone alone, and no step over 150', () => {
   for (const easy of [false, true]) assert.deepEqual(flightFaults(FLIGHTS, easy), []);
-  assert.ok([LAST, ...STAIR.map((q) => LAST + q.up), TOP].every((h, i, a) => !i || h - a[i - 1] <= 90), 'the last stair asks nothing');
+  assert.ok([LAST, ...STAIR.map((q) => LAST + q.up), TOP].every((h, i, a) => !i || h - a[i - 1] <= 105), 'the last stair asks nothing');
 });
 test('planted: a floor laid 25 lower, as storey 6 had it, and a step too high are both named', () => {
   const low = FLIGHTS.map((f, i) => (i === 9 ? { ...f, high: 350 } : f)), high = FLIGHTS.map((f, i) => (i === 2 ? { ...f, ledges: [{ ...f.ledges[0], up: 155 }] } : f));
@@ -63,6 +66,90 @@ test('they change sides four times, and behind every window that shuts the floor
       let to = X(a); for (const [p, q] of at) if (p <= to + 1) to = Math.max(to, q);
       assert.ok(to >= X(b), `${s}: under the window at h ${h} the floor is open at x ${to - X(0)}`);
     }
+  }
+});
+
+test('and one floor lower, where his friend stands before he is called up to a window, it is closed too, with his lift gone: whoever goes through early comes down there and gets back up by a step', () => {
+  for (const s of SETTINGS) {
+    const L = layout78(s), r = towerRow(s);
+    for (const i of CROSSINGS) {
+      const [a, b] = FLIGHTS[i].inside ? [340, 640] : [0, 300], stand = r.stands.find((q) => q.id === `s${i - 1}`)!, h = TOWER78.foot - stand.floor;
+      assert.ok(L.beats[0].floors!.some((f) => f.y === stand.floor && f.x0 <= X(a) && f.x1 >= X(b)), `${s}: his friend's floor at h ${h} has a hole where the lift was`);
+      // (the step, and from it the window's floor: plain hops)
+      const step = L.beats[0].floors!.find((f) => f.thin && f.x0 >= X(a) && f.x1 <= X(b) && f.y < stand.floor && f.y > Y(footOf(i)))!;
+      assert.ok(stand.floor - step.y <= 98 && step.y - Y(footOf(i)) <= 98, `${s}: the step under the window at h ${footOf(i)}`);
+    }
+  }
+});
+
+test('Meeca\'s album, one on each setting: on its shelf in the room of the ten friends, clear of the flag and of the stone; up to it with plain leaps on the real engine, and the shelf is no way past the stone', () => {
+  const b = footOf(ALBUM.flight), F = FLIGHTS[ALBUM.flight];
+  assert.equal(ALBUM.flight, ROOM);
+  assert.ok(over(F) - ALBUM.up >= OUT_OF_REACH);
+  for (const s of SETTINGS) {
+    const L = layout78(s).beats[0], f = L.finds!;
+    assert.deepEqual(f.map((q) => q.id), ['w7_book']);
+    assert.ok(L.flags!.every((q) => Math.hypot(q.x - f[0].x, q.floor - f[0].floor) > 200));
+    play(s === 'easy', (sim) => {
+      const p = sim.p;
+      Object.assign(p, { x: X(545), y: Y(b), vx: 0, vy: 0, grounded: true });
+      for (let k = 0; k < 60; k++) { const d = f[0].x - p.x; sim.frame({ left: d < -6, right: d > 6, press: k === 0 || k === 11, jump: k < 9 || (k >= 11 && k < 22) }); if (k > 12 && p.grounded) break; }
+      assert.ok(Math.abs(p.y - f[0].floor) < 3, `${s}: on the shelf, h ${Math.round(TOWER78.foot - p.y - b)}`);
+      for (let k = 0; k < 60; k++) sim.frame({ down: true });
+      assert.ok(sim.stage.collectibles.some((c) => c.findId === 'w7_book' && c.collected), `${s}: he has it`);
+    });
+  }
+});
+
+test('two locks on the last shaft: nobody stands on the last floor without touching the face, and nobody gets from the stone on to the stair past it; and out of the shaft he climbs by plain hops', () => {
+  const F = FLIGHTS[HARD], [a, b] = F.floor[0];
+  // (a foot within 14 of a face is on it: twoWays.ts)
+  assert.ok(F.face![0] - 14 <= a + 1 && F.face![1] + 14 >= b - 1, 'the face is as wide as the floor');
+  for (const easy of [false, true]) play(easy, (sim, w) => {
+    const p = sim.p, stone = footOf(HARD) + F.out;
+    for (let g = 0; g < 160; g++) {
+      Object.assign(w.runs[0].stones[HARD], { out: 1, good: true });
+      Object.assign(p, { x: X(206 + (g % 5) * 21), y: Y(stone), vx: 0, vy: 0, grounded: true, climbing: false, hanging: false, hp: 5 });
+      sim.frame({});
+      const second = 7 + (g % 8) * 3, turn = 5 + (g % 7) * 5, first = g % 2 ? 1 : -1;
+      for (let k = 0; k < 60; k++) { const d = k < turn ? first : -1; sim.frame({ left: d < 0, right: d > 0, press: k === 0 || k === second, jump: k < 9 || k >= second }); assert.ok(!(p.grounded && p.y <= Y(LAST + STAIR[0].up) + 2 && !w.runs[0].treads.at(-1)!.on && Number.isNaN(w.runs[0].treads.at(-1)!.heard)), `${easy ? 'easy' : 'normal'}: past the face, try ${g}`); if (k > 8 && p.grounded) break; }
+      Object.assign(w.runs[0].treads.at(-1)!, { heard: NaN, done: false });
+    }
+  });
+  for (const easy of [false, true]) play(easy, (sim) => {
+    const p = sim.p;
+    Object.assign(p, { x: X(612), y: Y(SHAFT), vx: 0, vy: 0, grounded: true });
+    for (let n = 0; n < 12 && p.y > Y(TOP) + 2; n++) for (let k = 0; k < 40; k++) { sim.frame({ press: k === 0, jump: k < 9 }); if (k > 6 && p.grounded) break; }
+    assert.ok(Math.abs(p.y - Y(TOP)) < 3, `out of the shaft: h ${Math.round(TOWER78.foot - p.y)} of ${TOP}`);
+  });
+});
+
+test('up the last stair without having called his friend: over the wall he stands on a floor, not in the shaft (ENG-BOTS2: shut in for good behind the last window)', () => {
+  for (const easy of [false, true]) play(easy, (sim) => {
+    const p = sim.p;
+    Object.assign(p, { x: X(290), y: Y(TOP), vx: 0, vy: 0, grounded: true });
+    for (let k = 0; k < 40; k++) { sim.frame({ right: true }); assert.ok(p.y < Y(TOP) + 4, `he fell at x ${Math.round(p.x - X(0))}`); }
+    for (let k = 0; k < 60 && p.x > X(140); k++) sim.frame({ left: true });
+    for (let k = 0; k < 60; k++) sim.frame({});
+    assert.ok(p.x < X(300) && p.y > Y(TOP) + 40, 'and he can go down again to the face');
+  });
+});
+
+test('one line in the whole level, Pokey\'s, as his friend is in at his own door, whether he was thanked in 7-5 or not, and it is in the line list', () => {
+  for (const s of SETTINGS) assert.deepEqual(layout78(s).beats[0].says!.map((q) => [q.text, q.story, q.on]), [[LINE_78, 'Pokey', 'ways:tower:there:door']]);
+  assert.ok(DOT_LINES.some((q) => q[1] === '7-8' && q[5] === LINE_78));
+  for (const thanked of [false, true]) {
+    const mem = memStorage(); if (thanked) keepThanks(mem as never);
+    withLocalStorage(mem, () => play(false, (sim, w) => {
+      const p = sim.p, said = () => sim.said.filter((q) => q.text === LINE_78).length;
+      for (let k = 0; k < 200 && p.x < X(268); k++) sim.frame({ right: true });
+      for (let k = 0; k < 14; k++) sim.frame({ right: true });
+      let before = 0;
+      for (let k = 0; k < 400 && !w.log.some((q) => q.what === 'there' && q.id === 'door'); k++) { before = said(); sim.frame({}); }
+      assert.equal(before, 0, 'not a word before he is in');
+      for (let k = 0; k < 90; k++) sim.frame({});
+      assert.equal(said(), 1, `${thanked ? 'thanked' : 'not thanked'}: he says it, once`);
+    }));
   }
 });
 

@@ -157,6 +157,8 @@ export const WORDS = [['MIND', 'THE', 'STEP.', 'THE', 'FLOOR'], ['IS', 'NOT', 'V
 export const LEDGE = { deep: 34, all: 0.35, alone: 1.4 } as const;
 /** its place in a level: the middle of the face and its top as it lies at first */
 export interface BrowPlace { x: number; y: number }
+/** where he stands when he has come through the last door: on the ledge before it (px from its middle) */
+export const COMES_IN = -285;
 export interface BrowLaid extends BrowPlace { plat: number; ledge: number }
 export function layBrow(r: BrowPlace, add: (q: Omit<Platform, 'id'>) => Platform): BrowLaid {
   const H = FACE.hall / 2, solid = { type: 'solid', style: 'moss_stone', art: 'kit' } as const, block = (x0: number, x1: number, y0: number, y1: number) => add({ ...solid, x: r.x + x0, y: r.y + y0, width: x1 - x0, height: y1 - y0 } as Omit<Platform, 'id'>);

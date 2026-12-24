@@ -55,6 +55,7 @@ export class CopyHandPiece implements StagePiece {
 
   constructor(private readonly row: CopyRow, easy: boolean, host: PieceHost) {
     loadGolemHand('awake');
+    sound.warmVoices(['Stone Idol Golem']); // (he says 'mm' as he wakes, and laughs)
     this.low = host.platforms.filter((q) => q.type === 'solid' && q.y > row.floor - 60 && q.y < row.floor && q.x + q.width > row.x0 && q.x < row.x1);
     this.it = new CopyHand(row, breathNow(easy), (x) => this.ground(x), CopyHandPiece.off);
   }

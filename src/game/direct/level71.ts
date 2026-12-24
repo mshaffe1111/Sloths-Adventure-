@@ -31,7 +31,7 @@ export const WIDE_71 = { home: 60, thin: 130, tiles: [[130, 240, 0], [330, 440, 
 /** W: px from its start; the way up: right, left, left, right, right, and on to the wall. The third is plain */
 export const WALL_71 = { /** at its flag: nothing comes down there */ home: 60, step: 112, up: [[480, 600], [300, 420], [120, 240], [300, 420], [480, 600]], plain: 2, wall: [660, 860] } as const;
 /** J: px from its start */
-export const LONG_71 = { flag: 60, face: 260, hops: [660, 1240], tiles: [860, 980, 1100], step: 40, gate: 1540, tall: 200, /** (s) its gate stands open for less than the others */ rest: { normal: 1.5, easy: 3 } } as const;
+export const LONG_71 = { flag: 60, face: 260, hops: [660, 1240], tiles: [860, 980, 1100], step: 40, gate: 1540, tall: 200, /** (s) its gate stands open for less than the others. With 1.5 one frame decided it for a sure hand (ENG-BOTS2); with 2 nobody was ever late */ rest: { normal: 1.62, easy: 3 } } as const;
 /** R: px from its start; the tiles lie from `road` on, side by side; `ledge`: up out of the gully, under the road's own thin end */
 export const LOOSE_71 = { /** (2,280 before K's: no two flags 2,300 apart, levels.test.ts) */ flag: 80, road: 300, tile: 120, count: 10, on: 1500, ledge: 90, deep: 180, up: 85, /** px/s: they go behind him in a wave; he runs 285, with 1.1 s before the first lets go */ wave: { normal: 295, easy: 265 } } as const;
 /** Q: px from its face's middle. The step, the shelf and the loose tile on it, up from the road; the gate, up on the quiet end, and the cracked tile before it. From the shelf up
@@ -70,6 +70,9 @@ export const STARTS_71 = {
 } as const;
 export type Start71 = keyof typeof STARTS_71;
 
+/** a floor of old court wall: a post, a wall or a roof that is not the ground and no low stone to hop over */
+export const isCourt71 = (f: Floor): boolean => { const w = f.x1 - f.x0, h = f.thin ?? 0; return (h >= 90 && w <= 100) || (h === LOW_71 && w > 70) || (h >= 50 && h < 130 && w > 200 && f.y < TOP) || (h === LOW_71 && w === 36 && f.y < G - LOW_71); };
+
 export function build71(s: Setting, from: Start71 = 'foot'): DirectLayout {
   const dy = G - SEVEN.floor, seven = openDoorLayout(s).beats.map((b) => moved(b, b.x0 >= CUT ? IN : 0, dy)), [b8, b9] = crackToyLayout(s).beats;
   // (what stands on the ground is of a height the painter has, 1 to 50 or from 90 on: paintcheck. The hops 50, still a wall to him; the stone over beat 6's first gate 50 too: out over
@@ -96,9 +99,12 @@ export function build71(s: Setting, from: Start71 = 'foot'): DirectLayout {
   ], quiet: Floor[] = [
     stone(RX - 240, RX, TOP - NINE.high, roof - TOP + NINE.high), stone(RX - 340, RX - 240, TOP - NINE.high + 30, roof - TOP + NINE.high - 30),
   ];
+  // (what stands free or hangs over a gate is old court wall, to the pixel the same box: the stumps and great boulders of the ground's painter are not its look. The wall he climbs and the
+  //  ground keep the ground's own. SCOUT-W6)
+  const courts = (b: Beat): Beat => (b.floors ? { ...b, floors: b.floors.map((f) => (isCourt71(f) ? { ...f, stone: 'court' as const } : f)) } : b);
   return {
     width: Y71.width, height: Y71.height, spawn: { ...STARTS_71[from] }, exit: { x: Y71.door, floor: Y71.last }, gray: true, flagsMet: true,
-    beats: [
+    beats: ([
       ...seven.slice(0, 2),
       // (his own words, once, off the first tile and on plain stone again: SCOUT-W7's, ruled. On a brand-new save the lesson says it, and he does not: never both, the lead)
       { ...seven[2], says: [{ x: SEVEN.three.crack[1] + 16, text: LINE_71, story: 'Pokey', beforeX: SEVEN.four.home, unless: 'lesson:crumble' }] }, seven[3],
@@ -152,6 +158,6 @@ export function build71(s: Setting, from: Start71 = 'foot'): DirectLayout {
       },
       nine,
       { name: '10 the quiet end', x0: q0 - 50, x1: RX, floors: quiet, words: [{ word: 'MIND', x: Y71.door, y: Y71.last - 195, near: 170 }], farGray: [{ what: 'chairs', x: QX + 440, y: Y71.last - 40, par: 0, from: q0, to: RX, over: Y71.last }] },
-    ],
+    ] as Beat[]).map(courts),
   };
 }
