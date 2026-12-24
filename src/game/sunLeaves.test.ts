@@ -4,6 +4,8 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { FORKS, SUN_PAINT_TOY, SUN_TOY, sunPaintLayout, sunToyLayout } from './direct/sunHarness.ts';
 import { chairToy } from './direct/chairsToy.ts';
+import { GREAT_LEAF, leafCell } from './greatLeafArt.ts';
+import { stemsOf } from './pieces/sunPiece.ts';
 import { LastSun, Sun, SUN, sunFaults, type SunRow } from './sunLeaves.ts';
 import { sunAfterFall, sunHop, sunOldThumb, sunPlay, sunStand, sunVine } from '../../tools/inspect/sunGames.ts';
 
@@ -120,4 +122,9 @@ test('on the real pictures the level has a light and an air of its own; in gray 
   const at = (id: string, lay: typeof sunToyLayout) => { const r = chairToy(id, lay, 'normal'); return (r.e.pieces as Array<{ kind: string; ownAir?: boolean; sun?: Sun }>).find((q) => q.kind === 'sun')!; };
   const paint = at(SUN_PAINT_TOY, sunPaintLayout), gray = at(SUN_TOY, sunToyLayout);
   assert.equal(paint.ownAir, true); assert.equal(gray.ownAir, false); assert.deepEqual(paint.sun!.row, gray.sun!.row);
+});
+test('a leaf over another grows from it, so a stair of leaves is one plant; a leaf alone grows from out of sight; and open, folding and shut are three pictures', () => {
+  const [low, high, far] = stemsOf([{ x: 100, y: 600 }, { x: 130, y: 450 }, { x: 400, y: 450 }]);
+  assert.equal(low[0], Infinity); assert.equal(far[0], Infinity); assert.equal(high[0], 600); assert.ok(Math.abs(130 + high[1] * 150 - 100) < 0.01, 'it ends on the leaf under it');
+  assert.equal(leafCell(0, true), GREAT_LEAF.lit); assert.equal(leafCell(0, false), GREAT_LEAF.open); assert.equal(leafCell(1, false), GREAT_LEAF.shut); const half = leafCell(0.5, true); assert.ok(half > GREAT_LEAF.open && half < GREAT_LEAF.shut);
 });

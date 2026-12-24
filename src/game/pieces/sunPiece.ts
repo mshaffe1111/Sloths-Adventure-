@@ -5,10 +5,12 @@
 import { sound } from '../audio.ts';
 import { FreshThumb } from '../freshThumb.ts';
 import { vineTile } from '../castArt.ts';
+import { drawGreatLeaf, drawGreatStalk, greatLeafReady, leafCell } from '../greatLeafArt.ts';
 import { layRope } from '../ropeArt.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { Sun, SUN, type LastSun, type SunRow } from '../sunLeaves.ts';
-import type { Platform } from '../types.ts';
+import type { Collectible, Platform } from '../types.ts';
+import { drawCollectible } from '../vectorArt.ts';
 
 export interface SunLaid { row: SunRow; ids: number[] }
 type Put = (box: { x: number; y: number; width: number; height: number }) => number;
@@ -19,6 +21,10 @@ const SUN_WASH = {
   // (behind him the light goes INTO the picture: overlay takes the blue out of its browns and leaves its darks dark; over everything only the bright band, no wider than it can be seen)
   far: { op: 'overlay', gold: '255, 150, 24', band: 0.95, near: 0.8, far: 0.62 }, front: { op: 'lighter', gold: '255, 160, 50', band: 0.34, near: 0, far: 0 },
 } as const;
+export const stemsOf = (leaves: ReadonlyArray<{ x: number; y: number }>): Array<[number, number]> => leaves.map((l, i) => {
+  let under: { x: number; y: number } | null = null; for (const q of leaves) if (q.y > l.y + 40 && Math.abs(q.x - l.x) < 0.3 * (q.y - l.y) && (!under || q.y < under.y)) under = q;
+  return under ? [under.y, (under.x - l.x) / (under.y - l.y)] : [Infinity, ((i * 7) % 5 - 2) * 0.016];
+});
 export type SunWhat = 'petal' | 'tree' | 'leaps' | 'falls' | 'on' | 'up' | 'out' | 'star' | 'holds' | 'away';
 export class SunPiece implements StagePiece {
   readonly kind = 'sun';
@@ -35,10 +41,13 @@ export class SunPiece implements StagePiece {
   /** the height he last stood at */
   private floor = 0;
   private readonly fresh: FreshThumb;
+  private readonly shown = { type: 'flower', collected: false } as Collectible;
   /** the trunk's shadow of the tree before, fading (looks only) */
   private fades: { ahead: number; wide: number; t: number } | null = null;
   /** `paint`: on the real pictures, not in gray: the light side is lit (drawSun) */
-  constructor(private readonly laid: SunLaid, host: PieceHost, private readonly paint = false) { this.fresh = new FreshThumb(host); this.sun = new Sun(laid.row); this.floor = laid.row.trees[0].y; this.find(host); this.floors(); }
+  constructor(private readonly laid: SunLaid, host: PieceHost, private readonly paint: { worldIndex: number; miniIndex: number } | null = null) { this.fresh = new FreshThumb(host); this.sun = new Sun(laid.row); this.stems = stemsOf(laid.row.leaves); this.floor = laid.row.trees[0].y; this.find(host); this.floors(); }
+  /** where each leaf's stalk ends, and how it leans: on the leaf under it, so a stair of leaves is one plant; else out of sight below */
+  private readonly stems: ReadonlyArray<[number, number]>;
   private find(host: PieceHost): void { if (this.plats.length && host.platforms.includes(this.plats[0])) return; this.plats = this.laid.ids.map((id) => host.platforms.find((q) => q.id === id)!); }
   private floors(): void { this.plats.forEach((q, i) => { q.broken = !this.sun.holds(i); }); }
   private say(what: SunWhat, host: PieceHost, leaf?: number): void { this.log.push({ t: host.t, what, x: Math.round(host.player.x), ...(leaf !== undefined ? { leaf } : {}) }); }
@@ -92,6 +101,8 @@ export class SunPiece implements StagePiece {
     if (layer === 'far') { if (this.paint) { ctx.save(); ctx.translate(-v.x, -v.y); this.drawSun(ctx, v, SUN_WASH.far); ctx.restore(); } return; }
     if (layer === 'world') {
       if (this.paint) this.drawRims(ctx, host);
+      // (every stalk is behind every leaf)
+      if (this.paint && greatLeafReady()) S.leaves.forEach((l, i) => { const { x, y } = l.row, [end, lean] = this.stems[i], tall = Math.min(end, v.y + v.h + 10) - y; if (tall < 0 || end < v.y || x + 70 < v.x || x - 70 > v.x + v.w) return; ctx.save(); ctx.transform(1, 0, lean, 1, x, y); drawGreatStalk(ctx, tall, l.is === 'open' && !l.row.kept, v.y - y); ctx.restore(); });
       S.leaves.forEach((l, i) => {
         const { x, y } = l.row, w = l.row.w ?? SUN.wide;
         if (x + w < v.x || x - w > v.x + v.w) return;
@@ -99,18 +110,22 @@ export class SunPiece implements StagePiece {
         const k = l.is === 'shut' ? Math.max(0, 1 - l.t / 0.16) : 1, shake = l.is === 'folds' ? Math.sin(l.t * 60) * 3 : 0, dip = l.is === 'folds' ? 10 * (l.t / (SUN.droop + (l.row.holds ?? 0))) : 0;
         ctx.save();
         ctx.translate(x + shake, y);
-        ctx.strokeStyle = '#4a4a55'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(0, 6); ctx.quadraticCurveTo(-10, 40, 0, 74); ctx.stroke();
+        const art = this.paint && greatLeafReady();
+        if (!art) { ctx.strokeStyle = '#4a4a55'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(0, 6); ctx.quadraticCurveTo(-10, 40, 0, 74); ctx.stroke(); }
         const half = 12 + (w / 2 - 12) * k, sag = (1 - k) * 34 + dip;
-        const lit = this.paint && l.is === 'open' && !l.row.kept;
+        const lit = !!this.paint && l.is === 'open' && !l.row.kept;
         if (lit) { const g = ctx.createRadialGradient(0, 8, 4, 0, 8, half * 1.5); g.addColorStop(0, 'rgba(255, 214, 96, 0.55)'); g.addColorStop(1, 'rgba(255, 170, 40, 0)'); ctx.fillStyle = g; ctx.fillRect(-half * 1.5, 8 - half * 1.5, half * 3, half * 3); }
+        if (art) { ctx.save(); ctx.translate(0, l.is === 'folds' ? dip : 0); drawGreatLeaf(ctx, leafCell(l.is === 'shut' ? 1 - 0.45 * k : l.is === 'folds' ? 0.1 + dip * 0.045 : 0, lit), w); ctx.restore(); ctx.lineWidth = 2.5; ctx.strokeStyle = '#26262b'; } else {
         ctx.fillStyle = l.is === 'shut' ? '#5b5b69' : l.is === 'folds' ? '#b98a3e' : '#d9c46c';
         ctx.beginPath(); ctx.moveTo(-half, sag); ctx.quadraticCurveTo(0, -4 - (1 - k) * 6, half, sag); ctx.quadraticCurveTo(half * 0.6, sag + 20, 0, 22 + (1 - k) * 20); ctx.quadraticCurveTo(-half * 0.6, sag + 20, -half, sag); ctx.fill();
         if (lit) { const g = ctx.createLinearGradient(0, -6, 0, 24); g.addColorStop(0, '#fff6c2'); g.addColorStop(0.45, '#ffd75e'); g.addColorStop(1, '#e79a2c'); ctx.fillStyle = g; ctx.fill(); }
         ctx.lineWidth = 2.5; ctx.strokeStyle = '#26262b'; ctx.stroke();
-        if (l.row.petal && !this.has.has(i) && l.is !== 'shut') { ctx.fillStyle = '#e8568a'; ctx.beginPath(); ctx.ellipse(0, -46 + Math.sin(host.t * 3 + i) * 4, 13, 9, 0.5, 0, 7); ctx.fill(); ctx.stroke(); }
+        }
+        if (!this.paint && l.row.petal && !this.has.has(i) && l.is !== 'shut') { ctx.fillStyle = '#e8568a'; ctx.beginPath(); ctx.ellipse(0, -46 + Math.sin(host.t * 3 + i) * 4, 13, 9, 0.5, 0, 7); ctx.fill(); ctx.stroke(); }
         ctx.restore();
       });
-      S.row.air?.forEach((q, i) => { if (this.has.has(1000 + i)) return; const x = q.x + Math.sin(host.t * 1.6) * 5; ctx.save(); ctx.strokeStyle = '#4a4a55'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(q.x, q.y - 70); ctx.quadraticCurveTo(q.x, q.y - 30, x, q.y - 8); ctx.stroke(); ctx.fillStyle = '#e8568a'; ctx.strokeStyle = '#26262b'; ctx.beginPath(); ctx.ellipse(x, q.y, 13, 9, 0.5, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore(); });
+      if (this.paint) S.leaves.forEach((l, i) => { if (l.row.petal && !this.has.has(i) && l.is !== 'shut') this.drawPetal(ctx, host, i, l.row.x, l.row.y - 46); });
+      S.row.air?.forEach((q, i) => { if (this.has.has(1000 + i)) return; const x = q.x + Math.sin(host.t * 1.6) * 5; if (this.paint) { this.drawPetal(ctx, host, i, x, q.y); return; } ctx.save(); ctx.strokeStyle = '#4a4a55'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(q.x, q.y - 70); ctx.quadraticCurveTo(q.x, q.y - 30, x, q.y - 8); ctx.stroke(); ctx.fillStyle = '#e8568a'; ctx.strokeStyle = '#26262b'; ctx.beginPath(); ctx.ellipse(x, q.y, 13, 9, 0.5, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore(); });
       return;
     }
     const E = S.last, sun = S.row.last, dusk = E && sun && S.tree === S.row.trees.length - 1 ? Math.min(1, this.up_ / 0.7) : 0;
@@ -127,7 +142,9 @@ export class SunPiece implements StagePiece {
     ctx.restore();
     if (E && sun && dusk) this.drawEnd(ctx, v, E, sun.x, dusk);
   }
-  get ownAir(): boolean { return this.paint; }
+  get ownAir(): boolean { return !!this.paint; }
+  /** the petal every level has */
+  private drawPetal(ctx: CanvasRenderingContext2D, host: PieceHost, i: number, x: number, y: number): void { drawCollectible(ctx, Object.assign(this.shown, { x, y, bobPhase: i }), host.t, this.paint!.worldIndex, this.paint!.miniIndex); }
   /** THE SUN'S SIDE: light laid on, brightest in a band along the shadow's edge, and warm all the way beyond it */
   private drawSun(ctx: CanvasRenderingContext2D, v: PieceHost['view'], w: { op: GlobalCompositeOperation; gold: string; band: number; near: number; far: number }, a = 1): void {
     const S = this.sun, y0 = v.y - 20, y1 = v.y + v.h + 20, e0 = S.edge(y0), e1 = S.edge(y1), wide = 0.13 * 900, right = Math.max(e0, e1, v.x + v.w) + 20, r0 = w.near ? right : e0 + wide, r1 = w.near ? right : e1 + wide;
@@ -173,4 +190,4 @@ export class SunPiece implements StagePiece {
     ctx.restore();
   }
 }
-export const SUN_PIECE: PieceKind = { id: 'sun', start: (stage, host) => (stage.sun ? new SunPiece(stage.sun, host, !stage.gray) : null) };
+export const SUN_PIECE: PieceKind = { id: 'sun', start: (stage, host) => (stage.sun ? new SunPiece(stage.sun, host, stage.gray ? null : stage.config) : null) };
