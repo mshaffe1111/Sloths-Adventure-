@@ -67,3 +67,25 @@ DIRECT-63's plan, ruled by the lead: no dip. On World 7's one base (REL-52, vers
 | Every letter A to Z can be cut | CHECKED |
 
 **To lay one:** `slabs: [{ x, floor, letter }]` on a beat; `x` its middle. Under it one flat floor, 220 px wide and 130 deep; the next one 250 px on or more. Moments: `slab:1`, `slab:2` ... in the order he frees them, `slabs:all`.
+
+# SEVERAL DOORS IN ONE LEVEL, and the friends' own way round a hole (DIRECT-63's asks for 7-5)
+
+World 7's bundle `w7slab.bundle`, ref `local-w7head`, on version 2 of the one base. Picture: `three-rooms.webp` (the toy's gray).
+
+**Worst first**
+- **No page to play it.** The toy page is still the hall for two; the three rooms are a layout for the tests (`alongRoomsLayout`), and for these pictures the toy was laid with it by hand.
+- **From inside the wall he hears nothing** (the tock, "lovely, not needed"): not built.
+- **The third eye on the brow is small** and sideways it is close under the progress sign. A door further down the picture shows it better.
+- Two or three behind one another in the doorway overlap for a third of a second as they come out.
+
+| | |
+|---|---|
+| `heavy` once a beat; `wants: 1, 2, 3` (unset 2), as many eyes; `goOn: true`: he is through, a breath, and they leave the plate and come along; the door stays open. Unset: they stay, two or three mosses | CHECKED, both settings |
+| Plate: 58 px or more for one, 104 for two, 150 for three, right beside the door | CHECKED, a wrong one is said in words |
+| `ways: [{ x0, x1, floor }]` on a beat, 140 to 1000 px: in at x0, 190 px/s inside, out at x1 when he stands on a floor beyond x1 - 60; a pace apart; back out at x0 if he turns round. The floor between may be missing | CHECKED |
+| Who is waited for at the door with a hole behind him comes out of the far doorway, never over the hole | CHECKED (found by random thumbs, cured) |
+| A petal from each at every door; a sneeze if he was in the sand since the last | CHECKED |
+| A line may wait on `sentry:awake:<id>`, `sentry:thanked:<id>`, `sentry:gift:<id>`, `sentry:goodbye`, `heavy:open:<n>` (n: the doors in the order of the beats), `slab:<n>`, `slabs:all`; another name is said in words | CHECKED |
+| "z" over a head only for one who was really knocked on, shivered and sleeps on. A knock from 95 to 190 px: a clean one half opens an eye, a dusty one only stirs (READ-2) | CHECKED |
+| Twenty random thumbs for a minute each through all three rooms: nobody lost, nobody over the hole | CHECKED |
+| 11 planted faults, all red | CHECKED |
