@@ -187,7 +187,7 @@ export function build66(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
     rootFlag(a0 + 2 * W + 1.5 * R, WATER - ROOT, 40);
     b.theV = [{ x0: a0 + 20, x1: a0 + w - 20, reach: 40, mud: roots.map(([, at, rw]) => ({ x0: a0 + at + 20, x1: a0 + at + rw - 20 })) }];
     // (nothing to do for a long root's length: he looks to his shoulder. The ground itself is quiet)
-    petal(a0 + W + R / 2, 42);
+    petal(a0 + W + R / 2, 42); petal(a0 + roots[2][1] + roots[2][2] / 2, 8);
     bank(76, 54); const g = bank(230); flag(g[0] + 60); const k = bank(300, -50); for (const d of [80, 150, 220]) petal(k[0] + d, -50);
 
     // AND THEN HE GOES FIRST, root by root, as she did: he sits down on the next one and waits. What he has lit stays lit. The darkest water of the level
@@ -209,7 +209,9 @@ export function build66(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
     const f = bank(130); flag(f[0] + 20); const st = bank(110, 60); petal(st[0] + 55, 60); bank(150);
     const r = 190, w = 3640, mid = [1780, 1900] as const;
     const [a] = gray('wide', w, [['boat', 170, r]], [['half', mid[0], mid[1] - mid[0]]]);
-    const q = b.water!.at(-1)!; b.water![b.water!.length - 1] = { ...q, lights: [{ ...q.lights![0], to: a + w - 170, secs: (w - 340) / 98 }] };
+    const q = b.water!.at(-1)!; b.water![b.water!.length - 1] = { ...q, lights: [{ ...q.lights![0], to: a + w - 170, secs: (w - 340) / 98 }],
+      // (one petal in the water under each high bunch, on the way of whoever stays down)
+      petals: (easy ? [960, 2580] : [935, 2570]).map((at): [number, number] => [a + at, WATER + 64]) };
     pod(a + 170, 'boat', [a - 130, a + TOES], WATER - 66);
     rootFlag(a + 1840, WATER - ROOT, 40);
     for (const [at, y] of easy ? [[640, LOW], [960, HIGH], [1300, LOW], [2230, LOW], [2580, HIGH], [2920, LOW]] : [[480, LOW], [750, LOW], [935, HIGH], [1120, LOW], [1390, LOW], [2120, LOW], [2380, LOW], [2570, HIGH], [2760, LOW], [3020, LOW], [3280, LOW]]) (b.fireflies!.bunches as unknown[]).push({ x: a + at, y, dims: 'boat' }), marks.bunches.push(a + at);
