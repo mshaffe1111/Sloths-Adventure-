@@ -4,6 +4,7 @@
  */
 import { STONE, nextShown, wallBreath, outNow, stoneFace, type Stone, type StoneRun } from './climbStones.ts';
 import { at, bake } from './greatStoneBirdArt.ts';
+import { loadStonePaint } from './stonePaint.ts';
 import { drawClimbStone, drawStonePlace, warmStoneFaces } from './stoneFacesArt.ts';
 
 type G = CanvasRenderingContext2D;
@@ -11,6 +12,7 @@ type G = CanvasRenderingContext2D;
 export const markOf = (l: Pick<Stone, 'home'>, i: number): number => (l.home ? 3 : i % 3);
 /** a huff out of its cheek */
 const puff = () => bake('stoneHuff', -16, -12, 32, 24, (g) => { g.fillStyle = '#e4e6da'; g.strokeStyle = 'rgba(23, 25, 26, 0.7)'; g.lineWidth = 2; g.beginPath(); g.arc(-8, 2, 5, 0, 7); g.arc(0, -2, 7, 0, 7); g.arc(8, 2, 4.5, 0, 7); g.stroke(); g.fill(); });
+export const askStones = loadStonePaint;
 export function warmStones(): void { warmStoneFaces(); puff(); }
 
 /** a row's stone of another width: the drawing is 84 wide */
@@ -24,6 +26,7 @@ export function drawNextEyes(ctx: G, l: Stone, r: StoneRun, i: number, him: { x:
 }
 /** the ledge as it is now: out of the wall behind him it grows toward us, and back into it it shrinks */
 export function drawStone(ctx: G, l: Stone, r: StoneRun, i: number, him: { x: number; y: number }): void {
+  askStones();
   const k = outNow(r), p = l.places[r.at], look = stoneFace(l, r);
   if (k <= 0.02) return;
   wide(ctx, l, p.x, () => drawClimbStone(ctx, markOf(l, i), p.x, p.y, { out: k, open: look.open, shiver: look.shiver, yawn: look.yawn, t: r.t + r.stir }, him));

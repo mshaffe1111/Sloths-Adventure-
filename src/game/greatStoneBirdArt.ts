@@ -15,9 +15,17 @@ export const INK = '#17191a', BASE = '#969a92', DARK = '#5f6563', DEEP = '#444a4
 const Q = 2;
 export type Part = { c: HTMLCanvasElement; x: number; y: number; w: number; h: number };
 const parts = new Map<string, Part>();
+/** where a part lies in its picture (x, y, w, h), and its box in the game's px */
+export type PaintAt = Record<string, number[]>;
+let paint: { img: CanvasImageSource; at: PaintAt } | null = null, waits: PaintAt | null = null;
+/** these parts' picture is on its way (null: it did not come): till then they are not drawn at all, so nobody sees the flat ones first */
+export function awaitParts(at: PaintAt | null) { waits = at; }
+/** parts out of the wall's own stone (stonePaint.ts), in place of the flat ones drawn here; null: its world is left, and everything baked here is let go */
+export function paintParts(p: { img: CanvasImageSource; at: PaintAt } | null) { paint = p; if (p) { waits = null; for (const n of Object.keys(p.at)) parts.delete(n); } else parts.clear(); }
 export function bake(name: string, x: number, y: number, w: number, h: number, draw: (g: C) => void): Part | null {
   const had = parts.get(name);
   if (had && !canvasLost(had.c, `carved stone ${name}`)) return had;
+  if (waits?.[name]) return null;
   // (the tests' canvas knows no paths of its own)
   if (typeof document === 'undefined' || typeof Path2D === 'undefined') return null;
   const c = document.createElement('canvas');
@@ -25,7 +33,8 @@ export function bake(name: string, x: number, y: number, w: number, h: number, d
   const g = c.getContext('2d');
   if (!g) return null;
   g.scale(Q, Q); g.translate(-x, -y); g.lineJoin = g.lineCap = 'round';
-  draw(g);
+  const p0 = paint?.at[name];
+  if (paint && p0) { g.imageSmoothingQuality = 'high'; g.drawImage(paint.img, p0[0], p0[1], p0[2], p0[3], p0[4], p0[5], p0[6], p0[7]); } else draw(g);
   const p = { c, x, y, w, h };
   parts.set(name, p);
   return p;
