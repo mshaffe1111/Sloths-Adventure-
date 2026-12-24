@@ -3,13 +3,21 @@
 Branch `t-eng-w6a`. Every lane sends its hash here, this is the tree that ships. CHECKED means by me, on the hash named; REPORTED is a lane's own word. World 6: `REPORT.md`.
 
 ## Worst first
-- **NOT FROZEN.** Waited for: 7-6's last paint with 7-3's last cures (ENG-W6MUD), 7-1's gateway on top of it (DIRECT-64), 7-4's loose stones before the two friends (DIRECT-58), the two commits about the thumbs
-  (ENG-W6LIGHTS, after READ-1's go), 7-8's skies. 0.10.23 comes into this tree when it is merged.
-- **The whole suite has not run on this tree by me.** REL-52 runs it (1,257 files on db78a544e). My 41 key files on 52fb9dbef: 40 green; the one red was 7-3's pace, cured since.
-- **7-1 to 7-10 have not been held against the live game's speed as one**: ENG-LIGHT walks them.
-- **World 8's bots, tierBots and the seed lists have not run on this tree.**
-- **6-7's level check takes 45 s** (a loaded machine; the others under 2.5 s). It is no new thing: it did before the newest check, and it is the slowest part of levels.test.ts.
-- **buildcheck was red here, 417 ms of 150, and means nothing yet**: three other heavy jobs ran beside it. It has to run alone.
+- **The freeze's own checks are not in this file.** It stands in the frozen tree, and they run on that tree after it: the draw check, thingsee, the paint check, the lock, clip, keyboard, bots, seeds, build. Their results went to the lead by message, with the hash. What stands below ran before the freeze, each on the hash it names.
+- **roadmapcheck and timecheck cannot run in my container** (its copy of the repository is shallow). REL-52 ran timecheck on 0a94b7c9f: PASS. Of roadmapcheck's rows REPORTED none is World 7's; GitHub's run answers it.
+- **7-9 sideways is heavy as a hall turns**: REPORTED by ENG-LIGHT, 21 % of its frames over 50 ms against 6.7 % in 4-3. If this file says nothing more of it, its cure is not in this release.
+- **The hang tool does not judge three rooms** that a piece paints whole (7-4's house, 7-8's tower, 7-9's halls). They were looked at by eye.
+- **Four things in live 5-3, upright, are small or faint** (a flag at x 27,941, three petals): thingsee passes them, marked "to look at". Not new.
+- **Not in, by the lead's word:** the four lids in 4-9 (a shaft on Easy that nobody can leave, DIRECT-64), 607342368's push on trees (READ-1: no), DIRECT-63's 7-5 tools, the removal of World 6's and 7's old generator.
+
+## Checked before the freeze
+- Lock, 101601fe5 against the live 0.10.23 (main 1d238af0b): 2,944 of 2,944 builds outside World 7 the same.
+- thingsee, e2d9be0a8: PASS on all ten levels and 5-3, both settings, both ways up; 7-6 with the sure hand's play too.
+- Draw check: all ten PASS on 819c24c52; 7-4 and 7-10 on 101601fe5, 7-6 on 68fd29d0a, 7-1 on 99b8310cd.
+- levels.test.ts: 16 of 16 on 0a94b7c9f. The hang tool names nothing in all ten on 99b8310cd.
+- World 1's first twelve story pictures, both ways up: not a pixel changed by cf5421108.
+- REPORTED by REL-52: second read clean to 0a94b7c9f; 1,257 test files on db78a544e, red only what is cured since and two old known ones.
+- REPORTED by the lead: all ten levels played whole on this tree, by finger, both ways up.
 
 ## What went wrong, and what holds it now
 - **A holy figure stood in the paint of World 7** (a fallen Buddha's head in the near strip, and others). ART-W6 had covered them on 12-23, the strips were never copied into the game, and five new hours were made from the
@@ -24,6 +32,11 @@ Branch `t-eng-w6a`. Every lane sends its hash here, this is the tree that ships.
 - **The title card's leaf had never moved**, in any version: its animation asked for a class the icon did not have.
 - **The machine ran out of memory** because the queue of a stopped test run went on by itself. `stoprun.sh` stops the queue first.
 
+- **Taking the gray gate out of World 7's story pictures let World 1's sun bars in** (the drawing list's last case caught whoever had none). It is World 1's own case now (DIRECT-62).
+- **A join was pushed before its test had answered** (7-1's arcades: my own time limit cut the run off). It ran again at once, 24 of 24. A run that is cut off is no answer: long tests go in the background, and the push waits.
+- **My picture comparison said every World 1 story had changed**; it drew two worlds at once and their forests pushed each other out of memory. The control, the same tree twice, did not catch it; one picture at a time did.
+
 ## Gates taught, never loosened
 The paint check knows 7-8's tower and the old court stone as painters of their own; a planted wall nobody draws is red (`towerWallGate.test.ts`). The count of narrow landings leaves out 7-9's bare ledges, where he waits for a
 hand; the same ledges without the hall are counted (`stageQuality.test.ts`).
+`greenLeaf.test.ts` knows 7-7's hung creeper by its own green leaves; without them it is red.
