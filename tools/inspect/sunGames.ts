@@ -11,7 +11,7 @@ export function sunPlay(what: SunToy, react: number, style: Style, seed: number,
   return { t: t / 30, home: t < cap * 30, falls: n('falls'), leaps: n('leaps'), still: h.most / 30, petals: P.has.size, P, h };
 }
 if (process.argv[1]?.includes('sunGames')) {
-  const what = (process.argv[2] ?? 'first') as SunToy, plays = Number(process.argv[3] ?? 8), only = process.argv[4];
+  const what = (process.argv[2] ?? 'all') as SunToy, plays = Number(process.argv[3] ?? 8), only = process.argv[4];
   for (const react of [9, 15]) for (const style of (['new', 'on', 'up', 'read', 'stay'] as const).filter((q) => !only || q === only)) {
     const q = Array.from({ length: plays }, (_, i) => sunPlay(what, react, style, i + 1)), avg = (f: (z: (typeof q)[0]) => number) => (q.reduce((a, z) => a + f(z), 0) / q.length).toFixed(1);
     const at = new Map<number, number>(); for (const z of q) { let k = 0; for (const e of z.P.log) { if (e.what === 'tree') k = e.leaf!; if (e.what === 'falls') at.set(k, (at.get(k) ?? 0) + 1); } }

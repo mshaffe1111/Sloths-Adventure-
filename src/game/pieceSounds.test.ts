@@ -26,6 +26,7 @@ const SAYS: ReadonlyArray<readonly [piece: string, word: Word, n: number, why: s
   ['jackfruitPiece', 'Knock', 1, 'the fruit comes down, under the great thud of a landing (was stone on stone: it is a fruit)'],
   ['mudPiece', 'RelicFound', 1, 'what was in the mud is found'],
   ['sunPiece', 'Bounce', 1, 'a folding leaf flings him up as he leaps off it'],
+  ['sunPiece', 'LeafPickup', 1, 'one of the last leaves falls shut'],
   ['neighboursPiece', 'Bounce', 1, 'the mouth tosses him out: soft and fleshy, as the recording is'],
   ['neighboursPiece', 'Knock', 2, 'the herd far off, and as it sets off (was a rock that lands)'],
   ['openWaterPiece', 'Knock', 1, 'the gray mud sets off (was a rock that lands: it is mud)'],

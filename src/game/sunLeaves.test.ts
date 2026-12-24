@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import { Sun, SUN, sunFaults, type SunRow } from './sunLeaves.ts';
 import { sunPlay } from '../../tools/inspect/sunGames.ts';
 
-const row: SunRow = { floor: 1000, trees: [{ x: 100, y: 1000, foot: 200 }, { x: 900, y: 1000, foot: 690 }], leaves: [{ x: 300, y: 1000, way: 'on' }, { x: 300, y: 800, way: 'up' }, { x: 600, y: 1000, way: 'on' }] };
+const row: SunRow = { floor: 1000, trees: [{ x: 100, y: 1000, edge: 200 }, { x: 900, y: 1000, edge: 690 }], leaves: [{ x: 300, y: 1000, way: 'on' }, { x: 300, y: 800, way: 'up' }, { x: 600, y: 1000, way: 'on' }] };
 const run = (s: Sun, secs: number, thumb = true, over = -1) => { for (let i = 0; i < Math.round(secs * 30); i++) s.step(1 / 30, thumb, over); };
 
 test('it waits for his thumb, then the low leaf goes and the one over it stays', () => {
@@ -33,12 +33,24 @@ test('after a fall all is as it was when he came to his last tree', () => {
   const s = new Sun(row); run(s, 4); s.again();
   assert.equal(s.foot, 200); assert.ok(s.holds(0)); run(s, 2, false); assert.equal(s.foot, 200);
 });
+test('nobody is ever stuck: who stands at his tree till every way is shut sees the sun once more', () => {
+  const s = new Sun({ ...row, trees: [row.trees[0], { ...row.trees[1], edge: 1200 }], leaves: row.leaves.map((l) => ({ ...l, of: 0 })) });
+  let shut = false, open = false;
+  for (let i = 0; i < 40 * 30 && !open; i++) { s.step(1 / 30, i < 60, -1, true); if ([0, 1, 2].every((n) => !s.holds(n))) shut = true; open = shut && s.stands === Infinity; }
+  assert.ok(shut && open, 'and it waits for his thumb'); assert.ok([0, 1, 2].every((n) => s.leaves[n].is === 'open'));
+});
 test('a row that cannot be played is named', () => { assert.deepEqual(sunFaults(row), []); assert.equal(sunFaults({ ...row, trees: [row.trees[0]] }).length, 1); });
 test('the first fork twice: who looks loses nothing; who always goes low pays for it; who always goes up is safe, slower, and has no petals', () => {
   for (const react of [9, 15]) {
-    const read = sunPlay('first', react, 'read', 1), on = sunPlay('first', react, 'on', 1), up = sunPlay('first', react, 'up', 1);
-    assert.ok(read.home && on.home && up.home);
-    assert.deepEqual([read.falls, up.falls], [0, 0]); assert.ok(on.falls >= 1, `on lost ${on.falls}`);
+    const read = sunPlay('first', react, 'read', 1), up = sunPlay('first', react, 'up', 1), on = [1, 2, 3, 4].map((n) => sunPlay('first', react, 'on', n));
+    assert.ok(read.home && up.home && on.every((q) => q.home));
+    assert.deepEqual([read.falls, up.falls], [0, 0]); assert.ok(on.reduce((n, q) => n + q.falls, 0) >= 3, `on lost ${on.map((q) => q.falls)}`);
     assert.ok(read.petals > up.petals && read.t < up.t, `read ${read.t} s, up ${up.t} s`);
+  }
+});
+test('all of it: every hand gets to the treetop, a child among them, and nobody has nothing to do for 4 seconds', () => {
+  for (const react of [9, 15]) for (const style of ['read', 'on', 'up', 'new'] as const) for (const seed of [1, 2]) {
+    const q = sunPlay('all', react, style, seed);
+    assert.ok(q.home, `${style} ${react} ${seed} did not get there`); assert.ok(q.falls <= 9, `${style} ${react} ${seed} lost ${q.falls}`); assert.ok(q.still < 4, `${style} ${react} ${seed}: ${q.still} s`);
   }
 });
