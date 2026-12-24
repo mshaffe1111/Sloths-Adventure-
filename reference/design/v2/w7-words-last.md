@@ -42,7 +42,7 @@ If Matt keeps 7-7's old name, only the first two words change. The find's own li
 ## 5. Accepted, and not found in the levels (IN)
 | Level | Line | |
 |---|---|---|
-| **7-1** | **"It heard me. It's just slow. I like it here."** (after the first door) | **the law of the world; the one that must not be missing** |
+| **7-1** | **"It heard me. It's just slow."** As beat 7's gate begins to open, he still on the face. *(Measured by DIRECT-64, Thu 12:36 PM: 2 s after the first door, 2.6 s at the quiet end, about 4.6 s here; so without "I like it here." If the flight comes out short, it stays out.)* | **the law of the world; the one that must not be missing** |
 | 7-2 | "That's the one I just stood on." (first flag) | it says what Matt loved |
 | 7-7 | "I can push. I can't pull." · "What's so funny?" (after the first laugh, once) | |
 | 7-8 | "You take that side. I'll race you." | no race any more, neither gets up alone. **NEW:** "You take that side. I'll knock." (6): it teaches, too |
