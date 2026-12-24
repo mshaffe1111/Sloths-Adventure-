@@ -28,3 +28,12 @@ test("a tower's own painter draws its thin walls: 7-8 GREEN, every one of them R
   assert.equal(drawnIn(st.ways)(wall(r.x0 + 40, { art: 'kit' }), st.platforms), false, "a piece's own wall is not the tower's");
   assert.equal(drawnIn(st.ways)(wall(r.x0 + 40), st.platforms), true);
 });
+
+test("a wall of old court stone is its own piece's: 7-6's hanging wall GREEN, RED when it is plain", async () => {
+  const { generateAllLevels } = await import('./worldsData.ts'), { generateStage } = await import('./stageGenerator.ts'), { stagePaintInput } = await import('../../tools/engine/paintStage.ts'), { drawnIn, sideWalls } = await import('../../tools/engine/sideWall.ts');
+  const c = generateAllLevels().find((l) => l.id === '7-6')!, st = generateStage({ ...c, unlocked: true }, 'normal'), inp = stagePaintInput(st, c)!, thin = st.platforms.filter((p) => p.stone === 'court' && p.width < 44 && p.height >= 90);
+  assert.ok(thin.length > 0); assert.deepEqual(sideWalls(st.platforms, inp.f, drawnIn(st.ways)), []);
+  const plain = st.platforms.map((p) => (thin.includes(p) ? { ...p, stone: undefined } : p));
+  const red = new Set(sideWalls(plain, stagePaintInput({ ...st, platforms: plain }, c)!.f, drawnIn(st.ways)).map((w) => w.id));
+  assert.ok(red.size > 0 && [...red].every((id) => thin.some((p) => p.id === id)), [...red].join(' '));
+});

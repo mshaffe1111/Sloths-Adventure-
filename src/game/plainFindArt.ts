@@ -3,6 +3,7 @@
  * water nobody can crouch by a fern. One picture for each find that may lie so, baked once and stamped: the game's own painting of the thing where there is
  * one (pickupSprites.ts), else a NAMED STAND-IN; a find without one is a lay error. In the water it sways a little, on the ground it lies; and a soft light round it says it may be taken, in the dark too.
  */
+import { drawBow } from './bowArt.ts';
 import type { Collectible } from './types.ts';
 import { drawPickup, pickupReady } from './pickupSprites.ts';
 type G = CanvasRenderingContext2D;
@@ -14,8 +15,8 @@ export const PLAIN_FRAMES = {
   rattle: { w: 96, h: 96, what: 'an old wooden rattle on its side, a pale light round it', painted: { name: 'rattle', size: 58, lies: 0.62, down: 10 } },
   /** (painted: cut whole out of the picture on its own card, reference/art/w7-bear on t-art-w6. It sits, its feet on the floor) */
   bear: { w: 104, h: 104, what: 'a small worn toy bear, sitting, one eye sewn, a pale light round it', painted: { name: 'teddy', size: 60, lies: 0, down: 0, still: true } },
-  /** (painted: the game's own strip of ribbon, pickups/ribbon.webp, turned from pink to the blue its card tells of: ribbon-blue.webp. It hangs a hand over the floor, where a petal does) */
-  ribbon: { w: 96, h: 96, what: 'a strip of blue ribbon folded over, its ends torn, a pale light round it', painted: { name: 'ribbon-blue', size: 54, lies: 0.1, down: 0, still: true } },
+  /** (bowArt.ts: the same bow he saw in the carving. On the floor, so it does not sway) */
+  ribbon: { w: 96, h: 96, what: 'a blue ribbon tied in a bow, two loops, a knot and two short tails, a pale light round it', still: true },
 } as const;
 export type PlainFrame = keyof typeof PLAIN_FRAMES;
 const DENSITY = 2, INK = '#2a3134';
@@ -37,7 +38,7 @@ const PAINT: Record<PlainFrame, (g: G, w: number, h: number) => void> = {
     g.translate(w / 2, h / 2); drawPickup(g, q.name, q.size, q.lies);
   },
   bear(g, w, h) { light(g, w, h, 1.2); const q = PLAIN_FRAMES.bear.painted; g.translate(w / 2, h / 2); drawPickup(g, q.name, q.size, q.lies); },
-  ribbon(g, w, h) { light(g, w, h, 1.3); const q = PLAIN_FRAMES.ribbon.painted; g.translate(w / 2, h / 2); drawPickup(g, q.name, q.size, q.lies); },
+  ribbon(g, w, h) { light(g, w, h, 1.3); g.translate(w / 2, h / 2 - 2); drawBow(g, 27, INK); },
   feather(g, w, h) {
     const m = w / 2;
     light(g, w, h);
@@ -89,8 +90,7 @@ export function drawPlainFind(ctx: G, item: Collectible, time: number): void {
     return;
   }
   ctx.save();
-  ctx.translate(0, Math.sin(time * 1.4 + item.id) * 4);
-  ctx.rotate(Math.sin(time * 0.9 + item.id) * 0.14);
+  if (!('still' in f)) { ctx.translate(0, Math.sin(time * 1.4 + item.id) * 4); ctx.rotate(Math.sin(time * 0.9 + item.id) * 0.14); }
   ctx.drawImage(c, -f.w / 2, -f.h / 2, f.w, f.h);
   ctx.restore();
 }

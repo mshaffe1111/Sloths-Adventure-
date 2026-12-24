@@ -39,6 +39,8 @@ export const RULES: Readonly<Record<string, Partial<Rule>>> = {
   /** a stone that moves: never faster than twice a second (the lead, 12-24); one that clicks home */
   stoneMoves: { gap: 0.5, cap: 1, pitch: 0.04, gain: 1 },
   stoneClick: { gap: 0.25, cap: 1, pitch: 0.06, gain: 1.5 },
+  stoneDoor: { gap: 0.5, cap: 1, pitch: 0.03, gain: 0.5 },
+  giantFist: { gap: 0.1, cap: 1, pitch: 0.04, gain: 0.5 },
   rockFalls: { gap: 0.5, cap: 1, pitch: 0.05, gain: 1.5 },
   rockWarn: { gap: 0.8, cap: 1, pitch: 0.04 },
   flower: { gap: 0.09, cap: 3, pitch: 0.004, gain: 1.5 },
@@ -157,6 +159,12 @@ export function recFor(name: string, arg: number | undefined, surface: Surface =
     // (one great stone that comes down once, World 7: the falling rock's recording, 10 dB over World 4's many, which are kept soft; `arg`: so much more, dB, where the music is louder; ENG-W5T)
     case 'rockFalls':
       return { fx: 'rock', as: 'rockFalls', db: 10 + a };
+    // (a great stone door opens: the greatest of the stones that move, on its own, so that an eye that opened just before it never takes its place)
+    case 'stoneDoor':
+      return { fx: 'crumble', as: 'stoneDoor', speed: 0.65, db: 8 };
+    // (7-10: the heavy blow's recording alone stands up to 3 dB over his music's loudest, at every punch; so much down, with the star and the crumbs on the same frame, it stays under)
+    case 'giantFist':
+      return { fx: 'hit_generic', as: 'giantFist', takes: [3, 4, 5], db: -9 };
     case 'stoneClick':
       return { fx: 'pz_press', as: 'stoneClick', speed: 1.2, db: -2 };
     case 'punch':

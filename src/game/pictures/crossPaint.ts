@@ -6,6 +6,7 @@
 import { sheetEpoch, trackAtlas } from '../atlasLoader.ts';
 import { bakeStep } from '../artKit.ts';
 import AT from '../../assets/w7/cross.json' with { type: 'json' };
+import { DIG_SHEET, drawDigFrame } from './digPaint.ts';
 import type { CrossGame, LaneNow, Walker } from './cross.ts';
 
 export const CROSS_URL = new URL('../../assets/w7/cross.webp', import.meta.url).href;
@@ -75,11 +76,11 @@ export function drawStill(g: G, a: number, b: number, y: number, t: number) {
   for (let i = 0; i < Math.round((b - a) / 1.7); i++) { const u = (t * 0.28 + i * 0.41) % 1; put(g, 'ring', a + 0.8 + ((i * 1.62) % Math.max(0.1, b - a - 1.2)), y - 0.1 + (i % 2) * 0.22, false, 0.3 + 0.55 * u, 0.75 * Math.sin(Math.PI * u)); }
 }
 /** himself, his middle at x, y: `hop` on his way; `up` -1 to 1 leaning into the way he goes; `whole` how much of him there is, rubbed out from the top down and drawn again the same way */
-export function putHim(g: G, x: number, y: number, left: boolean, hop: boolean, up: number, whole: number) {
+export function putHim(g: G, x: number, y: number, left: boolean, hop: boolean, up: number, whole: number, size = 1) {
   g.save(); g.translate(x, y);
   if (whole < 1) { g.beginPath(); g.rect(-0.7, 0.55 - 1.25 * whole, 1.4, 1.25 * whole); g.clip(); }
   if (up) g.rotate(up * 0.16 * (left ? -1 : 1));
-  put(g, hop ? 'himHop' : 'him', 0, 0, left, hop ? 0.96 : 1); g.restore();
+  put(g, hop ? 'himHop' : 'him', 0, 0, left, (hop ? 0.96 : 1) * size); g.restore();
 }
 export const footOf = (who: Walker): CrossPart => `foot_${who}`;
 export const legOf = (who: Walker): CrossPart => `leg_${who}`;
@@ -94,9 +95,10 @@ export function drawRaft(g: G, q: CrossGame, l: LaneNow, off: number) {
     else { g.drawImage(c, 0, 0, one * (n - 0.5), c.height, X, y, n - 0.5, h); g.drawImage(c, one * 3.5, 0, one * 0.5, c.height, X + n - 0.5, y, 0.5, h); }
   }
 }
-/** ITS FRAME ON THE WALL, `r` the picture's place (px of the world), and the light in it, `lit` 0 to 1: it runs up while his paw is on it, and stays when all have their chairs. Of the crossings only, and square ones */
+/** ITS FRAME ON THE WALL, `r` the picture's place (px of the world), and the light in it, `lit` 0 to 1: it runs up while his paw is on it, and stays when all have their chairs. Of a crossing or a dig: the same frame, a square one or one of six rows (digPaint.ts) */
 export function drawCarvedFrame(g: G, kind: string, r: { x: number; y: number; w: number; h: number }, lit: number): boolean {
-  if (!kind.startsWith('cross') || !loadCross()) return false;
+  if (kind.startsWith('dig') && loadCross() && drawDigFrame(g, r, lit)) return true;
+  if (!/^(cross|dig)/.test(kind) || r.w !== r.h || !loadCross() || (kind.startsWith('dig') && !DIG_SHEET.load())) return false;
   const f = cuts.get('frame'), l = cuts.get('lit'), p = PARTS.frame, q = PARTS.lit, k = r.w / 216; if (!f || !l) return false;
   g.drawImage(f, r.x + p[4] * k, r.y + p[5] * k, p[6] * k, p[7] * k);
   if (lit > 0) { const u = Math.min(1, lit), h = l.height * u; g.drawImage(l, 0, l.height - h, l.width, h, r.x + q[4] * k, r.y + (q[5] + q[7] * (1 - u)) * k, q[6] * k, q[7] * u * k); }
