@@ -76,6 +76,8 @@ export const TIDE = {
   clearsFirst: 700,
   /** gray that follows him up: how fast at the most (px/s), and the least it stays under him (px; Easy this much more) */
   follow: 80, gap: 300, easyGap: 90,
+  /** he fell back or was put back, and it stands nearer under him than this part of its gap: it goes down with him to the whole gap, this fast (px/s) */
+  near: 0.5, sinks: 260,
   /** it never comes nearer to the flag he goes back to than this (px) */
   flag: 90,
 } as const;
