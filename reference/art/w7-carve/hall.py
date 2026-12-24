@@ -95,4 +95,28 @@ def _(o): w = lerp(7, 34, o.gy / 160); paint(o, smooth(w, w * .3, np.abs(o.gx)) 
 def _(o): m = o.mask('M-1 -6 L6 6 L4.6 14 L11 42 L-11 42 L-7 12 L-3 5 Z', .8); paint(o, np.clip(cv2.GaussianBlur(m, (0, 0), 2.2 * S) * 1.3, 0, 1), (255, 196, 96), .6); paint(o, m, (255, 240, 190))
 @part('broken', -4, -4, 328, 148)   # (a square that falls: its torn rim)
 def _(o): a = o.mask('M2 2 L318 2 L318 138 L2 138 Z', 1.6); b = nd.binary_erosion(a > .5, iterations=int(6 * S)); g = np.clip(a - cv2.GaussianBlur(b.astype(np.float32), (0, 0), 1.6 * S), 0, 1); paint(o, g, (24, 18, 15), .92)
+# ---- A ROOF THAT STOPS HIS HEAD (ceilingArt.ts; 140 wide, 30 thick, and 14 of its underside seen going back): great old stones, dark below
+def roof(o, seed, t, cuts=()):
+    paint(o, o.mask('M1 27 L139 27 L134 44 L6 44 Z', .4), (30, 27, 26)); u = o.mask('M2.5 28 L137.5 28 L132.5 42.6 L7.5 42.6 Z', .3); carve(o, u, dome(o, u, 3, 5, 1.), (74, 70, 64), seed + 5, planes=.5, line=1., grain=1., edge=1.6, soft=.8, **WARM)
+    block(o, 0, -.6, 140, 31, seed, t, False, 5.); m = o.a * (o.gy < 30)
+    for g, d in cuts: paint(o, np.clip(g, 0, 1), (22, 18, 17), .95)
+    o.over(np.zeros_like(o.rgb) + np.array((214, 204, 176)), m * smooth(5., 2.4, o.gy) * (o.gy > .4) * .6)
+for n, (t, moss) in enumerate(((1., (12, 40)), (.94, (84, 30)), (1.05, (50, 36)))):
+    @part(f'roof{n}', -4, -8, 148, 56)
+    def _(o, n=n, t=t, moss=moss): roof(o, 7801 + n * 11, t); hang(o, [(moss[0] + moss[1] * u, 1) for u in np.linspace(0, 1, 5)], 7831 + n, .45, .9, 3.); hang(o, [(100 - n * 34 + 24 * u, 29) for u in np.linspace(0, 1, 4)], 7841 + n, .4, 1.2, 1.)
+CRACK = ('M62 0 L75 13 L63 26 L73 43', 'M75 13 L97 7 L112 13', 'M63 26 L44 21 L28 29', 'M69 34 L88 38')
+@part('roofCrack', -4, -8, 148, 56)   # (one that will go: cracked right through, a little light in it already)
+def _(o):
+    roof(o, 7861, .97)
+    for d, w in zip(CRACK, (4.4, 3., 3., 2.4)): paint(o, np.clip(o.groove(d, w, .3, False), 0, 1), (18, 14, 14), .96)
+    for d, w in zip(CRACK[:3], (1.6, 1., 1.)): paint(o, np.clip(o.groove(d, w, .2), 0, 1), (255, 232, 170), .85)
+@part('roofGoes', -4, -8, 148, 56)   # (and as it goes: the light right through it, out to its corners)
+def _(o):
+    P = CRACK + ('M112 13 L128 4', 'M28 29 L12 22 L4 28', 'M97 7 L104 26 L122 34', 'M44 21 L36 6')
+    for d, w in zip(P, (6., 4.4, 4.4, 3.4, 3.4, 3.4, 3., 3.)): g = o.groove(d, w, .3, False); paint(o, np.clip(cv2.GaussianBlur(g, (0, 0), 2.4 * S) * 1.6, 0, 1), (255, 186, 84), .7); paint(o, np.clip(g, 0, 1), (255, 244, 206))
+@part('roofDown', -34, -6, 188, 44)   # (one that has come down: its corners gone, their bits about it. Its middle is 60; 120 wide)
+def _(o):
+    shadow(o, o.mask('M-20 24 L140 24 L146 31 L-26 31 Z'), 0, 1.5, 3., .5)
+    for k, (x, w, h) in enumerate(((-28, 17, 12), (-12, 15, 18), (120, 15, 17), (134, 16, 11))): cut(o, f'M{x} 30.5 L{x + 3} {30 - h} L{x + w} {34 - h} L{x + w + 2} 30.5 Z', (112, 106, 94), 7881 + k, 5, 6, line=1.4)
+    m = o.mask('M3 .6 L117 .6 L124 17 L117 30.5 L4 30.5 L-4 15 Z', .8); carve(o, m, dome(o, m, 9, 12, 1.), (122, 116, 103), 7891, planes=1., line=1.6, grain=1.2, edge=3., soft=.9, cuts=[(o.groove(d, w, .3), 3.) for d, w in (('M52 0 L64 11 L54 21 L62 31', 2.4), ('M64 11 L84 6 L96 12', 1.8), ('M54 21 L36 17 L22 24', 1.8))], **WARM); o.over(np.zeros_like(o.rgb) + np.array((214, 204, 176)), m * smooth(5., 2.4, o.gy) * .6)
 if __name__ == '__main__': F.run()

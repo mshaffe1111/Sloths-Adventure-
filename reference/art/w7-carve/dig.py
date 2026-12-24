@@ -13,11 +13,15 @@ EARTH = np.asarray(Image.open(ROOT + '/src/assets/ground/w7.webp').convert('RGB'
 def tile(o, q, k, x=0, y=0):
     """a picture that runs on into itself, `k` px of the game to one of its own"""
     h, w = q.shape[:2]; mx = np.mod((o.gx - o.x + x) / k, w).astype(np.float32); my = np.mod((o.gy - o.y + y) / k, h).astype(np.float32); return cv2.remap(q, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP)
-# (Dot's ribbon, as it is painted: src/assets/pickups/ribbon-blue.webp, a dark line round it)
-@part('ribbon', -23, -23, 46, 46)
+# (Dot's ribbon, tied in a bow: src/game/bowArt.ts, ENG-W7DIG's shape, its loops 20 from the knot. The one blue thing in the rock, and the same picture lies in the hall: cloth, so no grain, no moss, no gray)
+@part('bow', -25, -21, 50, 46)
 def _(o):
-    q = asset('pickups/ribbon-blue.webp'); ys, xs = np.where(q[..., 3] > 20); q = q[ys.min():ys.max() + 1, xs.min():xs.max() + 1]; h, w = q.shape[:2]; k = 37 / max(h, w); paint(o, np.clip(o.bump(0, 0, 22, 22) * 1.1, 0, 1), (255, 226, 150), .6); t = Sheet(o.x, o.y, o.w, o.h, 1); lay(t, q, -w * k / 2, -h * k / 2, w * k, h * k)
-    paint(o, np.clip(nd.gaussian_filter(nd.grey_dilation(t.a, size=(int(3 * S), int(3 * S))), .3 * S), 0, 1), (30, 24, 30), .95); o.over(np.clip(t.rgb * 1.05, 0, 255), t.a)
+    F_, B_, L_ = (108, 156, 240), (58, 98, 172), (158, 194, 255); K = dict(dark=(26, 48, 104), lit=(1.22, 1.2, 1.1), light=(-.42, -.76, .55)); R = 20
+    def cloth(d, c, s, tall, wide, cuts=(), line=1.5): m = o.mask(d if isinstance(d, str) else d, .1); carve(o, m, dome(o, m, tall, wide, .8), c, s, cuts=cuts, planes=0, line=line, grain=.12, edge=2., soft=.7, bands=.3, **K)
+    P = lambda v, s: ' '.join(f'{x * R * s:.2f} {y * R:.2f}' for x, y in v)
+    for s in (-1, 1): cloth(f'M{P([(-.04, 0)], s)} Q{P([(.2, .34), (.26, .96)], s)} L{P([(.46, .74)], s)} L{P([(.74, .86)], s)} Q{P([(.56, .3), (.2, -.02)], s)} Z', B_, 801 + s, 4, 5, [(o.groove(f'M{P([(.16, .12)], s)} Q{P([(.36, .4), (.46, .7)], s)}', 1.2, .1), 1.6)])
+    for s in (-1, 1): cloth(f'M{P([(0, -.12)], s)} C{P([(.3, -.62), (.92, -.9), (1, -.44)], s)} C{P([(1.06, .02), (.86, .38), (.6, .28)], s)} Q{P([(.26, .14), (0, .1)], s)} Z', F_, 804 + s, 7, 8, [(o.groove(f'M{P([(.2, -.1)], s)} Q{P([(.36, -.24), (.5, -.4)], s)}', 1.4, .1), 2.), (o.groove(f'M{P([(.2, .0)], s)} Q{P([(.36, .06), (.5, .14)], s)}', 1.2, .1), 1.6)]); m = o.mask([[(s * R * .70 + math.cos(t) * 2.7 * math.cos(.3 * s) - math.sin(t) * 5.6 * math.sin(.3 * s), -R * .19 + math.cos(t) * 2.7 * math.sin(.3 * s) + math.sin(t) * 5.6 * math.cos(.3 * s)) for t in np.linspace(0, TAU, 26, False)]]); paint(o, m, (34, 62, 128)); paint(o, np.clip(m - nd.shift(m, (1.6 * S, 1.2 * S), order=1), 0, 1), (18, 32, 78), .8)
+    cloth(ov(0, -.2, 5.8, 6.2), L_, 809, 6, 6, line=1.3)
 # ================ THE BOARD (squares of 50)
 @part('ground', 0, 0, 450, 450)
 def _(o):

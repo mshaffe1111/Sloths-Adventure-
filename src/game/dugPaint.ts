@@ -10,7 +10,7 @@ import type { LumpLook } from './dugLumps.ts';
 
 export const HALL_URL = new URL('../assets/w7/hall76.webp', import.meta.url).href;
 export type HallPart = keyof typeof AT;
-export const HALL = new CarvedSheet<HallPart>(HALL_URL, AT as unknown as Record<HallPart, readonly number[]>, 1);
+export const HALL = new CarvedSheet<HallPart>(HALL_URL, AT as unknown as Record<HallPart, readonly number[]>, 1, ['earth', 'lip', 'side', 'under', 'shut', 'lintel', 'heap0', 'heap1', 'roof0', 'roof1', 'roof2', 'roofCrack', 'roofDown', 'lump_tile', 'lump_hat', 'lump_root']);
 type G = CanvasRenderingContext2D;
 interface Box { x0: number; y0: number; x1: number; y1: number }
 /** how many px of the game one picture of it covers before it begins again */
