@@ -259,3 +259,20 @@ test('NOBODY GOES OUT PAST THE TWO FRIENDS (DIRECT-58, 12-24: holding right in t
     if (from === 0) { for (t = 0; t < 1800 && !e.exitOn; t++) r.frame(h.pad()); assert.ok(e.exitOn && stones.broken, `${who}: not out`); }
   }
 });
+
+test('BY THE LOOSE STONES NOBODY IS CAUGHT (the lead, 12-24): set down anywhere about them and over them he never hangs between them and the landing, and gets down; once fallen they stay fallen, through a lost life as well', () => {
+  for (const s of BOTH) {
+    const r = open74(s), k = headOf(r), h = hand74(r, s, 'sure', 1), e = r.e as unknown as { exitOn: boolean; lives: number; pieces: Array<{ kind: string }>; loseLife(why: string): void }, two = e.pieces.find((q) => q.kind === 'twoBodies') as unknown as { row: { stones: number }; pair: import('./twoBodies.ts').Pair };
+    let n = 0; while (n++ < 9000 && !k.pair.landings[1].open) r.frame(h.pad()); const L = MARKS_74[s].landings[1], B = MARKS_74[s].bottom, st = () => r.platforms.find((q) => q.id === two.row.stones)!;
+    assert.deepEqual([st().y, st().y + st().height], [L.y, B.edge], 'no room over them, none under');
+    // (the friends held still meanwhile, or they would stand up and the stones be gone; down there: on the floor, or on a head that lies on it)
+    const piece = two as unknown as { step?: unknown }, low = B.y - 134; piece.step = () => {};
+    for (let x = st().x - 60; x <= st().x + st().width + 60; x += 6) for (let y = L.y - 90; y < B.edge; y += 30) {
+      if (x > st().x - 22 && x < st().x + st().width + 22 && y > L.y) continue; if (x > st().x + 20 && y > L.y) continue; // (in the stones, or in the landing's own floor)
+      r.stand(x, y); for (let i = 0; i < 40; i++) r.frame({ right: true }); for (let i = 0; i < 120 && r.p.y < low; i++) r.frame({ left: r.p.x > L.rest + 6, right: r.p.x < L.rest - 6 }); assert.ok(r.p.y >= low && !st().broken, `${s}: set down at ${(x - L.rest).toFixed(0)}, ${y}, he is at ${(r.p.x - L.rest).toFixed(0)}, ${r.p.y.toFixed(0)}`);
+    }
+    delete piece.step; for (let i = 0; i < 3000 && !st().broken; i++) r.frame(h.pad()); assert.ok(st().broken && r.p.y > B.edge + 100, `${s}: they fell with him down there`);
+    const lives = e.lives; (Object.getPrototypeOf(r.e) as typeof e).loseLife.call(r.e, 'hurt'); for (let i = 0; i < 150; i++) r.frame({}); assert.ok(e.lives === lives - 1 && r.p.y < L.y && st().broken, `${s}: back at his flag, and they stand again`);
+    for (let i = 0; i < 4500 && !e.exitOn; i++) r.frame(h.pad()); assert.ok(e.exitOn && st().broken, s);
+  }
+});

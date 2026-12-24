@@ -94,10 +94,10 @@ export class TwoBodiesPiece implements StagePiece {
 
   /** the stones as they stand; giving way they go one after the other, the lowest first, tumble on to the edge and are dust */
   private drawStones(ctx: CanvasRenderingContext2D, host: PieceHost) {
-    const r = this.row, d = r.lip, n = Math.floor((r.sky - r.shut!) / TWO.stone), x = r.x + TWO.vine + d * (this.edge(host) + TWO.stones / 2);
-    if (Number.isNaN(this.fell)) { drawPlug(ctx, x - TWO.stones / 2, r.sky - n * TWO.stone, TWO.stones, n * TWO.stone); return; }
+    const r = this.row, d = r.lip, n = Math.round((r.sky - r.shut!) / TWO.stone), high = (r.sky - r.shut!) / n, x = r.x + TWO.vine + d * (this.edge(host) + TWO.stones / 2);
+    if (Number.isNaN(this.fell)) { ctx.save(); ctx.translate(x - TWO.stones / 2, r.shut!); ctx.scale(1, high / TWO.stone); drawPlug(ctx, 0, 0, TWO.stones, n * TWO.stone); ctx.restore(); return; }
     for (let k = 0; k < n; k++) {
-      const t = this.fell - k * TWO.next, y0 = r.sky - (k + 0.5) * TWO.stone, u = Math.max(0, t), y = Math.min(r.sky - 22, y0 + 900 * u * u), lands = Math.sqrt((r.sky - 22 - y0) / 900), after = u - lands, gone = Math.max(0, after / TWO.dust);
+      const t = this.fell - k * TWO.next, y0 = r.sky - (k + 0.5) * high, u = Math.max(0, t), y = Math.min(r.sky - 22, y0 + 900 * u * u), lands = Math.sqrt((r.sky - 22 - y0) / 900), after = u - lands, gone = Math.max(0, after / TWO.dust);
       if (gone >= 1) continue;
       ctx.save(); ctx.globalAlpha *= 1 - gone; ctx.translate(x + d * (16 + 23 * (k % 3)) * Math.min(1, u * 2.2), y); ctx.rotate(d * (0.5 + 0.35 * (k % 3)) * Math.min(1, u * 2)); ctx.scale(1 - 0.5 * gone, 1 - 0.5 * gone); drawPlugStone(ctx, k); ctx.restore();
     }
