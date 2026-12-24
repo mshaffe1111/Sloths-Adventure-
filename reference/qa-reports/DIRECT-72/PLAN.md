@@ -18,6 +18,7 @@ The level is `src/game/direct/level72.ts`, its tests `src/game/directLevel72.tes
 ### What the look taught
 - A bank open on both sides must be about 200 px wide or more: narrower, its two broken edges cross and nothing is painted, though he still bumps into it.
 - A bank right under another's corner gets no painted edge; let it stand out a hand (16 px).
+- EASY WAITS FOR HIM (the lead, 12-24; ENG-BOTS2 measured that over 2.4 s of thinking nobody got up): a stone stays 7 s under his feet on Easy (climbStones.ts STONE.stayEasy); hopped off, it goes on as quick as ever. Counted with `climb72.ts --easy --think 3.5`: up every time, no heart. Normal goes by the breath, to the frame.
 - A way up stands clear in front of the wall's corner (vineTop.ts CLIMB_CLEAR, 26 px; handMade.test.ts asks it) and is drawn in green leaf (climbStone.ts, ART-W6). Nothing brown hangs beside it: what is green and leafy is the way up, nothing else looks like one (the lead, 12-24; look/garden-vine.jpg).
 - Where the first stone of a storey stands, a wall must be beside it.
 

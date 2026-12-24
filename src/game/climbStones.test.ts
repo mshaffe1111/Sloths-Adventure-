@@ -13,7 +13,7 @@ import { validateStage } from './levelCheck.ts';
 import type { Setting } from './direct/lay.ts';
 import type { ClimbStonesPiece } from './pieces/climbStonesPiece.ts';
 
-const S = ['normal', 'easy'] as const, HOLD = { normal: 2, easy: 2.5 } as const;
+const S = ['normal', 'easy'] as const, HOLD = { normal: 2, easy: 2.5 } as const, STAY = { normal: HOLD.normal, easy: STONE.stayEasy } as const;
 const toy = (s: Setting, what: ClimbToy = 'one') => { setBreath(null); const q = climbSim(s, what), P = climbPlaces(what); return { ...q, P, base: P.floors[0], run: (i: number) => q.piece.runs[0][i], stone: (i: number) => q.piece.rows[0].stones[i], plat: (i: number) => q.sim.platforms.find((p) => p.id === q.piece.rows[0].ids[i])! }; };
 type Toy = ReturnType<typeof toy>;
 const until = (sim: RealPlay, pad: Pad, ok: () => boolean, cap = 12) => { const t0 = sim.t; while (!ok() && sim.t - t0 < cap) sim.frame(pad); assert.ok(ok(), `not within ${cap} s (x ${Math.round(sim.p.x)}, y ${Math.round(sim.p.y)})`); return sim.t - t0; };
@@ -22,7 +22,7 @@ const at = (q: Toy, x: number, y: number) => { q.sim.stand(x, y); q.sim.frame({}
 const on = (q: Toy, i: number) => { const p = q.plat(i); at(q, p.x + p.width / 2, p.y); };
 const plain = (q: Toy, up: number) => { const l = q.P.plain.filter((p) => q.base - p.y <= up).at(-1)!; at(q, l.x, l.y); return l; };
 
-for (const s of S) test(`${s}: he lands, its eyes and the eyes where it goes open; ${HOLD[s]} s later it has slid out from under him, and ${STONE.gone} s after that it comes out three places up`, () => {
+for (const s of S) test(`${s}: he lands, its eyes and the eyes where it goes open; ${STAY[s]} s later it has slid out from under him, and ${STONE.gone} s after that it comes out three places up`, () => {
   const q = toy(s), { sim } = q, r = () => q.run(0);
   sim.wait(1.5);
   assert.equal(nextShown(q.stone(0), r()), null, 'nothing is shown before he asks');
@@ -31,7 +31,7 @@ for (const s of S) test(`${s}: he lands, its eyes and the eyes where it goes ope
   assert.deepEqual(nextShown(q.stone(0), r()), q.P.places[3], 'and there it says where');
   const heard = sim.t, { x, y } = sim.p;
   until(sim, {}, () => r().phase === 'in');
-  assert.ok(Math.abs(sim.t - heard - HOLD[s]) < DT * 2.5, `it held ${(sim.t - heard).toFixed(2)} s`);
+  assert.ok(Math.abs(sim.t - heard - STAY[s]) < DT * 2.5, `it held ${(sim.t - heard).toFixed(2)} s`);
   assert.equal(sim.p.y, y, 'he stood still on it till then');
   until(sim, {}, () => !sim.p.grounded && sim.p.y > y + 4, 1);
   assert.equal(sim.p.x, x, 'it never pushed him');
@@ -181,6 +181,15 @@ test('hopped off, it goes at once and comes out late: when its breath is over, c
     assert.ok(was > 0.9 && high > 0.8 && low < 0.3, `${was} ${low} ${high}`);
     assert.ok(Math.abs(q.sim.t - t - HOLD[s] - STONE.gone) < 0.12, `${s}: out ${(q.sim.t - t).toFixed(2)} s after his tread`);
   }
+});
+
+test('easy: after a long think it is still under him, and hopped off then it waits no second breath: out again as soon as it has gone through the wall', () => {
+  const q = toy('easy'); on(q, 0);
+  const { x, y } = q.sim.p; q.sim.wait(4.5);
+  assert.deepEqual([q.run(0).phase, q.sim.p.x, q.sim.p.y], ['breath', x, y]);
+  q.sim.frame({ press: true, jump: true }); until(q.sim, {}, () => q.run(0).phase === 'in', 0.3);
+  on(q, 1); const t = q.sim.t; until(q.sim, {}, () => q.run(0).phase !== 'in', 1);
+  assert.ok(q.sim.t - t < STONE.gone + 0.1, `out ${(q.sim.t - t).toFixed(2)} s after he left it`);
 });
 
 test('what is wrong with a shaft is said in words, and the lay refuses it', () => {
