@@ -1,0 +1,42 @@
+upright CORNER 13368,3469 wall> []
+upright down | 13368,3504 wall> [down] > 13368,3520 floor [down]
+upright to the wall | 13375,3520 floor [right]
+upright from the floor, up held 7 s | 13368,3494 wall> [up,jumpHeld] > 13368,3466 wall> [up,jumpHeld]
+upright lifted | 13368,3466 wall> []
+upright: AT THE DOOR after 151 s real, 0 hearts lost (by beat {}); 453 touches; page errors 1: a touch: cdpSession.send: Protocol error (Input.dispatchTouchEvent): Must send a TouchStart first to start a new touch.
+      0 s  1 the empty hall
+      3 s  2 the first dig, hall 1, down
+     41 s  3 the second dig, hall 2, through
+     73 s  4 the first cracked floors, in the light
+     81 s  5 everything at once
+     92 s  6 the deep dig, hall 3, save, then up
+    135 s  7 the hand lies open
+    140 s  8 the last floor
+upright CORNER 13368,3469 wall> []
+upright down | 13368,3504 wall> [down] > 13368,3520 floor [down]
+upright to the wall | 13375,3520 floor [right]
+upright from the floor, up held 7 s | 13368,3494 wall> [up,jumpHeld] > 13364,3466 roof> [up,jumpHeld] > 13332,3466 roof> [up,jumpHeld] > 13300,3466 roof> [up,jumpHeld] > 13268,3466 roof> [up,jumpHeld] > 13240,3466 roof> [up,jumpHeld] > 13208,3466 roof> [up,jumpHeld] > 13176,3466 roof> [up,jumpHeld] > 13148,3466 roof> [up,jumpHeld] > 13116,3466 roof> [up,jumpHeld] > 13084,3466 roof> [up,jumpHeld] > 13063,3464 roof> [up,jumpHeld] > 13048,3447 wall> [up,jumpHeld] > 13048,3407 wall> [up,jumpHeld] > 13048,3372 wall> [up,jumpHeld] > 13048,3332 wall> [up,jumpHeld] > 13048,3292 wall> [up,jumpHeld] > 13048,3257 wall> [up,jumpHeld] > 13048,3217 wall> [up,jumpHeld] > 13068,3147 wall> [up,jumpHeld] > 13096,3100 floor [up,jumpHeld]
+upright lifted | 13096,3100 floor []
+upright: AT THE DOOR after 149 s real, 0 hearts lost (by beat {}); 465 touches; page errors 2: a touch: cdpSession.send: Protocol error (Input.dispatchTouchEvent): Must send a TouchStart first to start a new touch. | a touch: cdpSession.send: Protocol error (Input.dispatchTouchEvent): Must send a TouchStart first to start a new touch.
+      0 s  1 the empty hall
+      3 s  2 the first dig, hall 1, down
+     41 s  3 the second dig, hall 2, through
+     76 s  4 the first cracked floors, in the light
+     84 s  5 everything at once
+     95 s  6 the deep dig, hall 3, save, then up
+    133 s  7 the hand lies open
+    138 s  8 the last floor
+sideways CORNER 13368,3469 wall> []
+sideways down | 13368,3504 wall> [down] > 13368,3520 floor [down]
+sideways to the wall | 13375,3520 floor [right]
+sideways from the floor, up held 7 s | 13368,3494 wall> [up,jumpHeld] > 13364,3466 roof> [up,jumpHeld] > 13332,3466 roof> [up,jumpHeld] > 13300,3466 roof> [up,jumpHeld] > 13272,3466 roof> [up,jumpHeld] > 13240,3466 roof> [up,jumpHeld] > 13208,3466 roof> [up,jumpHeld] > 13180,3466 roof> [up,jumpHeld] > 13148,3466 roof> [up,jumpHeld] > 13116,3466 roof> [up,jumpHeld] > 13084,3466 roof> [up,jumpHeld] > 13063,3464 roof> [up,jumpHeld] > 13048,3447 wall> [up,jumpHeld] > 13048,3407 wall> [up,jumpHeld] > 13048,3372 wall> [up,jumpHeld] > 13048,3332 wall> [up,jumpHeld] > 13048,3292 wall> [up,jumpHeld] > 13048,3257 wall> [up,jumpHeld] > 13048,3217 wall> [up,jumpHeld] > 13068,3147 wall> [up,jumpHeld] > 13096,3100 floor [up,jumpHeld]
+sideways lifted | 13096,3100 floor []
+sideways: AT THE DOOR after 173 s real, 0 hearts lost (by beat {}); 566 touches; page errors 2: a touch: cdpSession.send: Protocol error (Input.dispatchTouchEvent): Must send a TouchStart first to start a new touch. | a touch: cdpSession.send: Protocol error (Input.dispatchTouchEvent): Must send a TouchStart first to start a new touch.
+      0 s  1 the empty hall
+      3 s  2 the first dig, hall 1, down
+     49 s  3 the second dig, hall 2, through
+     94 s  4 the first cracked floors, in the light
+    103 s  5 everything at once
+    113 s  6 the deep dig, hall 3, save, then up
+    158 s  7 the hand lies open
+    163 s  8 the last floor

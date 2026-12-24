@@ -1,0 +1,18 @@
+5453 moved sideways in the air, px. straight up only: +0
+5453 up in 100 ms, waits 0, leans 120 ms: 14px +0 20px +120 30px +139 45px +139 60px +139 | from the right half, 45 px: +170
+5453 up in 100 ms, waits 150, leans 120 ms: 14px +0 20px +75 30px +93 45px +112 60px +102 | from the right half, 45 px: +139
+5453 up in 100 ms, waits 300, leans 120 ms: 14px +0 20px +38 30px +56 45px +56 60px +56 | from the right half, 45 px: +112
+5453 up in 100 ms, waits 450, leans 120 ms: 14px +0 20px +6 30px +6 45px +11 60px +19 | from the right half, 45 px: +65
+5453 up in 250 ms, waits 0, leans 120 ms: 14px +0 20px +112 30px +120 45px +130 60px +120 | from the right half, 45 px: +139
+5453 up in 250 ms, waits 150, leans 120 ms: 14px +0 20px +65 30px +75 45px +84 60px +93 | from the right half, 45 px: +102
+5453 up in 250 ms, waits 300, leans 120 ms: 14px +0 20px +28 30px +38 45px +38 60px +38 | from the right half, 45 px: +56
+5453 up in 250 ms, waits 450, leans 120 ms: 14px +0 20px +2 30px +6 45px +6 60px +12 | from the right half, 45 px: +11
+5454 moved sideways in the air, px. straight up only: +0
+5454 up in 100 ms, waits 0, leans 120 ms: 14px +0 20px +120 30px +130 45px +148 60px +139 | from the right half, 45 px: +170
+5454 up in 100 ms, waits 150, leans 120 ms: 14px +0 20px +75 30px +93 45px +102 60px +93 | from the right half, 45 px: +139
+5454 up in 100 ms, waits 300, leans 120 ms: 14px +0 20px +38 30px +47 45px +56 60px +56 | from the right half, 45 px: +102
+5454 up in 100 ms, waits 450, leans 120 ms: 14px +0 20px +6 30px +11 45px +11 60px +19 | from the right half, 45 px: +65
+5454 up in 250 ms, waits 0, leans 120 ms: 14px +0 20px +112 30px +120 45px +130 60px +120 | from the right half, 45 px: +148
+5454 up in 250 ms, waits 150, leans 120 ms: 14px +0 20px +75 30px +75 45px +84 60px +93 | from the right half, 45 px: +93
+5454 up in 250 ms, waits 300, leans 120 ms: 14px +0 20px +28 30px +38 45px +47 60px +47 | from the right half, 45 px: +56
+5454 up in 250 ms, waits 450, leans 120 ms: 14px +0 20px +2 30px +7 45px +6 60px +7 | from the right half, 45 px: +19

@@ -1,0 +1,16 @@
+stays  aa0ab20bf | the left thumb: alone  | jump at ms: 60px/80ms 224  60px/120ms 224  60px/160ms 224  60px/200ms 224  60px/250ms 224  60px/320ms 240  80px/200ms 224  80px/300ms 224  45px/120ms 224  45px/200ms 224
+stays  aa0ab20bf | the left thumb: before | jump at ms: 60px/80ms 96  60px/120ms 112  60px/160ms -  60px/200ms -  60px/250ms -  60px/320ms -  80px/200ms 240  80px/300ms -  45px/120ms -  45px/200ms -
+stays  aa0ab20bf | the left thumb: middle | jump at ms: 60px/80ms 96  60px/120ms 112  60px/160ms -  60px/200ms -  60px/250ms -  60px/320ms -  80px/200ms 144  80px/300ms -  45px/120ms -  45px/200ms -
+stays  aa0ab20bf | the left thumb: after  | jump at ms: 60px/80ms 176  60px/120ms -  60px/160ms 224  60px/200ms 224  60px/250ms 224  60px/320ms 240  80px/200ms 224  80px/300ms 224  45px/120ms -  45px/200ms 224
+stays  e23be3af5 | the left thumb: alone  | jump at ms: 60px/80ms 224  60px/120ms 224  60px/160ms 224  60px/200ms 224  60px/250ms 224  60px/320ms 240  80px/200ms 224  80px/300ms 224  45px/120ms 224  45px/200ms 224
+stays  e23be3af5 | the left thumb: before | jump at ms: 60px/80ms 96  60px/120ms 112  60px/160ms -  60px/200ms -  60px/250ms -  60px/320ms -  80px/200ms 240  80px/300ms -  45px/120ms -  45px/200ms -
+stays  e23be3af5 | the left thumb: middle | jump at ms: 60px/80ms 96  60px/120ms 112  60px/160ms -  60px/200ms -  60px/250ms -  60px/320ms -  80px/200ms 144  80px/300ms -  45px/120ms -  45px/200ms -
+stays  e23be3af5 | the left thumb: after  | jump at ms: 60px/80ms 176  60px/120ms 224  60px/160ms 224  60px/200ms 224  60px/250ms 224  60px/320ms 240  80px/200ms 224  80px/300ms 224  45px/120ms -  45px/200ms 224
+lifts  aa0ab20bf | the left thumb: alone  | jump at ms: 60px/80ms 128  60px/120ms 176  60px/160ms 208  60px/200ms 224  60px/250ms 224  60px/320ms 240  80px/200ms 224  80px/300ms 224  45px/120ms 176  45px/200ms 224
+lifts  aa0ab20bf | the left thumb: before | jump at ms: 60px/80ms 96  60px/120ms 112  60px/160ms 208  60px/200ms -  60px/250ms -  60px/320ms -  80px/200ms 240  80px/300ms -  45px/120ms 176  45px/200ms -
+lifts  aa0ab20bf | the left thumb: middle | jump at ms: 60px/80ms 96  60px/120ms 112  60px/160ms 224  60px/200ms -  60px/250ms -  60px/320ms -  80px/200ms 144  80px/300ms -  45px/120ms 192  45px/200ms -
+lifts  aa0ab20bf | the left thumb: after  | jump at ms: 60px/80ms 128  60px/120ms 176  60px/160ms 208  60px/200ms 224  60px/250ms 224  60px/320ms 240  80px/200ms 224  80px/300ms 224  45px/120ms 176  45px/200ms 224
+lifts  e23be3af5 | the left thumb: alone  | jump at ms: 60px/80ms 128  60px/120ms 176  60px/160ms 208  60px/200ms 224  60px/250ms 224  60px/320ms 240  80px/200ms 224  80px/300ms 224  45px/120ms 176  45px/200ms 224
+lifts  e23be3af5 | the left thumb: before | jump at ms: 60px/80ms 96  60px/120ms 112  60px/160ms 208  60px/200ms -  60px/250ms -  60px/320ms -  80px/200ms 240  80px/300ms -  45px/120ms 176  45px/200ms -
+lifts  e23be3af5 | the left thumb: middle | jump at ms: 60px/80ms 96  60px/120ms 112  60px/160ms 224  60px/200ms -  60px/250ms -  60px/320ms -  80px/200ms 144  80px/300ms -  45px/120ms 192  45px/200ms -
+lifts  e23be3af5 | the left thumb: after  | jump at ms: 60px/80ms 128  60px/120ms 176  60px/160ms 208  60px/200ms 224  60px/250ms 224  60px/320ms 240  80px/200ms 224  80px/300ms 224  45px/120ms 176  45px/200ms 224
