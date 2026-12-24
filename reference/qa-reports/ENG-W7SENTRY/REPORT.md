@@ -102,3 +102,5 @@ Before: any put-back sent every sentry back to sleep at his first place and shut
 | Forty random hands put back up to eight times each, on ledges and flags; then a player gets out, every time | CHECKED |
 | 7 planted faults: 6 red, 1 changes nothing one can see (before a hole they would walk into the wall themselves) | CHECKED |
 | In 7-5 itself, by its own fall prices | NOT by me: DIRECT-63's bots |
+
+**Two more of DIRECT-63's, the same evening.** On a ledge 84 to 252 px over the hole he is put back with his friends inside their way too (up to 420 px over it), CHECKED at 84, 168 and 252. The last door may have a **`sill: x`** (with `goOn`): once he is through it they walk there by themselves at 300 px/s, stand side by side, the first 20 px before it, 32 px apart; when all of them stand there and he looks toward them for a breath, the mosses go up; after a fall again. CHECKED, both settings; 5 planted faults red.
