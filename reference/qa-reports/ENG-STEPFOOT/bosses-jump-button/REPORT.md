@@ -44,3 +44,19 @@ At 390 it is 44 px and not the 15 I had proposed: phones with a bar at the foot 
 
 **Know this:** as the view zooms in a fight, at 320 the floor may dip up to about 19 px into Kick for a moment. In a rough script that was 14 % of the time at the worst (6-10), 0 to 9 % on the others.
 **Not checked:** the Queen's tea and other set scenes with the buttons on, 5-M (Meeca), Thornbark; a real hand; a real phone.
+
+# The same for any room that asks: `host.clear()` (ce6d18abb5b606c1e406431ce77b8ba35aa0304e, straight on 3d66aa099e; 9:29 PM)
+For 7-6's dug halls and last floor (ENG-W7DIG); one cure for both, as the lead wants. Joined with t-eng-w7face's 0e3d3762ef, ready to take: **80fcd74ee31c8c74dd6efb75f606ac5185d965ce**. Picture: `seven-six.jpg` (upright: two before, two after; sideways: before over after).
+
+A piece says `host.clear()` each step it wants it, with or without a `frame` or a `focus`.
+- **Upright:** the floor he is on, and the foot of what is framed, stand clear over Kick.
+- **Sideways:** no height is lost. The view stands over to the buttons' side by half their strip, always the same, so it does not swing when he turns. He and a framed box are kept beside the buttons, whichever side the player has them on.
+- It comes and goes in 0.8 s. Without the buttons, or when no piece asks, the view is the same to the pixel.
+
+**Checked**
+- 4 new tests on three sizes each way, both sides; 8 faults planted, all caught.
+- 255 tests of cameras, bosses, the dug halls and 7-6 green on the joined tree.
+- Seen in the real 7-6: upright the petal at the foot of the shaft lay under Punch and Jump, now it is over them. Sideways on the last floor he stood behind Punch, now he stands free.
+
+**Know this:** sideways, a hall is wider than the screen, so its far end can still lie under the buttons until he goes there. Kept free is where HE is, and what is framed.
+**Not checked:** the draw check; the palm lifting him; a real phone.
