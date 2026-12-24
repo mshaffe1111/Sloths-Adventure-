@@ -1047,6 +1047,8 @@ export interface DirectLayout {
   storeys?: true;
   /** (ENG-LIGHT) DRAWN LEAN: the same picture for less work (lean.ts says what). For a level that is not live yet: a px here and there comes out a step or two different */
   lean?: true;
+  /** how much of the world the picture holds, sideways its height and upright its width (protoStage.ts ProtoExtras.view); unset: the usual (DIRECT-68) */
+  view?: { land: number; port: number };
   /** a GRAY TOY: drawn flat with none of the world's paint (pieces/grayPiece.ts). Never a level */
   gray?: true | 'night';
   /** A ROOM WITH ITS OWN LIGHT, its whole view painted by its piece: the world's sky is not drawn under it, and none of its haze, hanging leaves or edge shade is laid over it (7-10: upright they lay brown over the giant and over his one line; DIRECT-65) */
@@ -2466,7 +2468,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     ...(dare ? { dare, ...(dare.steams.length ? { updrafts: [...updrafts, ...dives.map(wakeDraft), ...dare.steams.map(steamDraft)] } : {}) } : {}), // [ENG-W5F]
     ...(fallPrice ? { fallPrice } : {}),
     ...(helpAt !== undefined ? { helpAt } : {}),
-    direct: true, ...(config.worldIndex === 5 ? { lessonsInTime: true } : {}), proto,
+    direct: true, ...(config.worldIndex === 5 ? { lessonsInTime: true } : {}), proto: L.view ? { ...proto, view: L.view } : proto,
   } as GeneratedStage;
   // (asked of the whole stage as laid: whatever any row put under the hall's floor)
   const hole = dugs.flatMap((q, k) => holeFaults(q, made, dugOwn[k]));

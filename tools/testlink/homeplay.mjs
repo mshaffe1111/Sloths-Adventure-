@@ -54,6 +54,7 @@ for (const [n, W, H] of [['upright', 390, 844], ['sideways', 844, 390]].filter((
       const fresh = q.log.slice(seen); seen = q.n;
       if (fresh.some((z) => /shut|fell|empty|bed/.test(z))) { if (fresh.some((z) => /shut|fell/.test(z))) will = {}; await off(); hold = Date.now() + lag; }
       if (fresh.some((z) => /wakes|last|bed|empty|lit|dark|heals|spark|home/.test(z)) ) { last = Date.now(); await shot(`${String(shots++).padStart(2, '0')}-${(fresh.at(-1) ?? q.phase).replace(/^\S+ /, '').replace(' ', '')}`); }
+      if (q.phase === 'done' && q.k) { await off(); for (let z = 0; z < 5; z++) { await page.waitForTimeout(420); await shot(`98-back-${z}`); } continue; }
       if (Date.now() < hold || q.phase === 'bed' || q.phase === 'done') continue;
       await push(q.d);
       if (!q.g) continue;
