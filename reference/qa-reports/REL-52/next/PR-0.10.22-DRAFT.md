@@ -1,6 +1,6 @@
 # Release 0.10.22: the water, and everybody in it (World 6, 6-1 to 6-9 made by hand)
 
-**Candidate:** `t-eng-w6a`, frozen at `ad9b386a5169a6bb69b342c62c424974ead841a3`. Its full candidate run: [CI: run number, jobs, tests]. Built on 0.10.21 (PR #98, main `e5ffee51bfb4151fccb9281b3a3a0d6dbf02b432`).
+**Candidate:** `t-eng-w6a`, frozen at `fa286f3ca76f8df9f06b490adce24b19d0d3108f`. Its full candidate run: 51512256159, [CI: jobs, tests]. (The checks below named `ad9b386a5` hold for it: only a report differs between the two, no file of the game, its tools or its packages. CHECKED) Built on 0.10.21 (PR #98, main `e5ffee51bfb4151fccb9281b3a3a0d6dbf02b432`).
 **Merging:** please use **"Create a merge commit"** (the other two buttons would stop the live site from publishing).
 
 ## What a player gets
@@ -47,8 +47,8 @@ Nine new hand-made stages in the great swamp. They take the place of the old 6-1
 ## The checks
 | Check | On | By | Result |
 |---|---|---|---|
-| the whole test suite and every gate, CI [CI: run number] | `ad9b386a5` | CI | [CI] |
-| the same before it, CI 51504999277 | `6a5229191` | CI | 29 of 31 jobs green, test part 6 still running at 11:43 PM on 12-23 [CI: its end]; one red, greencheck: 6-9's far forest had been painted over and its line still named the old count; looked at and named, green on `ad9b386a5` (CHECKED) |
+| the whole test suite and every gate, CI 51512256159 | `fa286f3ca` | CI | [CI] |
+| the same before it, CI 51504999277 | `6a5229191` | CI | 29 of 31 jobs green; test part 6 was cancelled when the last run started and says nothing; one red, greencheck: 6-9's far forest had been painted over and its line still named the old count; looked at and named, green on `ad9b386a5` (CHECKED) |
 | the same before it, CI 51483423177 | `228fb277e` | CI | 29 of 31 jobs green; the two reds were named beforehand: artUse (cured by 0.10.21 under it) and vineSelfSwing (the test learned which way a level goes, the lead's yes) (REPORTED, ENG-W6A) |
 | test players of every kind, both settings, all nine levels | `718559c09`, `1625f809a` | ENG-BOTS2 | 972 of 972 home; 13 plays were helped on the way, 6-8 twelve, 6-9 one (REPORTED) |
 | the same again after the last changes: all nine, then 6-2 and 6-8 | `77d851ac4`, `082041f6f` | ENG-W6A, ENG-BOTS2 | everybody home, 216 of 216 on the last; five plays of 6-8 were helped once (REPORTED) |
@@ -57,7 +57,7 @@ Nine new hand-made stages in the great swamp. They take the place of the old 6-1
 | draw check, all nine, both shapes, both seas | `1101ee5f4` | ENG-W6A | PASS, 22 of 22; then 6-1, 6-4 and 6-7 again on `d90dd59fb`, PASS (REPORTED); all of it once more in the CI run |
 | paint check, 6-1 to 6-9 | World 7's base over `c24db5753` | REL-52 | PASS, no known breach left |
 | the store build | `ad9b386a5` | REL-52 | "Store build check passed" (CHECKED) |
-| played start to door | `ad9b386a5` | the lead, Matt | [PLAYED: who, which levels, what they said] |
+| played start to door | `fa286f3ca` | the lead, Matt | [PLAYED: who, which levels, what they said] |
 
 ## Play Store §6
 | # | Item | Proof |

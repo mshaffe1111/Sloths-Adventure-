@@ -17,7 +17,7 @@ NOT RUN on it: the whole suite, GitHub's run, draw check, clipcheck, the bots ov
 | 7-5 | t-direct-63 a903189e17e822c8d9396a746078704de05e6888 | the lead's play (the lead, 11:45 PM: not played yet); it takes the base with the one command |
 | 7-7, once more | t-direct-62 acebf08714c106b0f48daa6decb2359369615349 | its one hash from DIRECT-62: 0b983764033997f83d827d4f7878151bf7d57143 and READ-1's four finds. NOT 25ef2cc4f. Until then the passed one stays in |
 | 7-8 | 3313041638bab8abcb0fe98ab878c1ca2e067203 in ENG-W6BASKET's bundle (t-eng-w6basket, reference/qa-reports/ENG-W78/w78.bundle, name local-w7ways): the join with the draw cure. NOT t-direct-56 | the lead's word; the tower's engine part up to afbc50295 is in the base already; keep the tower's toy at 7-48 |
-| World 6's proven head | ad9b386a5169a6bb69b342c62c424974ead841a3 or later | its GitHub run green, then it comes in |
+| World 6's proven head | fa286f3ca76f8df9f06b490adce24b19d0d3108f (t-eng-w6a) | its GitHub run 51512256159 green, then it comes in |
 | Matt's word | the carved statues, urns and monkey (bdbce3f850be022078ace34cf92c7455310246c9 and the manifest commit after it) | in NO release before he has answered; the names of 7-2, 7-7 and 7-8 |
 | the day the levels get their places | 7-9's walls 22 px wide between the halls (`paintcheck --fixture 7-59`); SCOUT-W7's level cards; ART-W6's catalog rows (t-art-w6 3d8b37d64, a row only with its picture) | World 7's release |
 
