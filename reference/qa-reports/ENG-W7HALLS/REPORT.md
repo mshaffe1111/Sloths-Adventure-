@@ -1,3 +1,10 @@
+# 1:25 PM, 12-24: for whoever measures his way in px
+
+**f11f348d5eda4b11e778d70bd85507ab4f21f271**, one commit on 62f16587d87d2c59d5e14cd86b53385dc6ad3ecf (`w7halls-4.bundle` holds all). `hallDoorsThrough(stage)` in `src/game/hallView.ts`: for each door, from where to where it carries him. The halls stand 2,400 px apart and what lies between is wall.
+Why: the petal rule ("at most two screens, 2,080 px, without one") counted 2,188 px between halls 3 and 4 (x 5,829 to 8,017). He walks 363 of them: 329 to the door, 34 after it. A petal in between would hang in the wall.
+
+---
+
 # 1:12 PM, 12-24: A LIFE LOST PUTS HIM BACK INTO THE SAME HALL (ENG-W6A, 1:03 PM, in the lead's name)
 
 **62f16587d87d2c59d5e14cd86b53385dc6ad3ecf**, one commit on fb9e809ecdb8eb04c153a5244ec4a8ac58d3c301; `w7halls-4.bundle` holds both (fetch as in the section below).
