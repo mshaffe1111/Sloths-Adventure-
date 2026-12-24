@@ -331,3 +331,14 @@ A hall's width is left out of a gap only when (a) nothing in it can cost him: `d
 ### The ribbon is a bow (the lead, 12-24)
 
 `src/game/bowArt.ts`, one drawing for both places, the carving and the hall: two loops, a knot, two short tails, the same blue. ribbon-blue.webp is gone. Drawn in code: ENG-W6MUD paints it with 7-6, and then theirs takes its place. By finger, real app, both ways up, child Normal seed 2: dug up, fetched, its card shut, at the door; no heart lost, no page error. **Nobody cold has seen the bow.** READ-2 on the strip before it: seen second of all, "a ribbon or a scarf", and they would go for it before the face. Pictures: `bow.jpg`, `second-dig.jpg`.
+
+## 7-6 in paint, and something for the thumb to do (12-24, 2:28 PM; on ENG-W6MUD's f9322b358)
+
+- **A dead thumb, found by ENG-W6MUD's film and mended:** in the corner of a wall and a roof, "left" with "up" still held did nothing at all, and "left" alone nothing from 7 px under the roof on. He hung there 20 s. Now the thumb away from the wall takes him along the roof, from up to 26 px under it, up held or not (dugHall.ts `DUG.corner`; dugHall.test.ts). It was there before the paint, in all three halls.
+- **ENG-BOTS2's pace test** (their 5-way-hands.patch on my tree): before, 5.9 s and 4.2 s with nothing to do and 26 in 100 of the level in such stretches on Normal; now whole on both settings: 3.9 s the longest, 18 in 100.
+- The cure: a fallen lintel of old court stone lies across the way, past each hall's way out, and one in the empty hall at the start. A plain hop. 54 high: under 50 the game lets him walk through a stone.
+- **What that changes, for the lead to know:** the empty hall is not quite empty any more, and whoever only holds right from the first step no longer comes to the first picture by itself: he stands at the lintel till he hops. Three tests held right there and hop once now (shutHall, w7Moments, directLevel76). The two runs on the list alone would have left 21 in 100, over the fifth.
+- Finger, real app, painted, both ways up: ordinary Normal seed 2 154 / 156 s with the ribbon, 0 hearts; child Easy seed 1 166 / 160 s, one miss on the last floor upright (Easy: put back, no heart); before the dead thumb's cure ordinary Normal seed 1 twice, 148 / 148 and 137 / 136 s. No page error.
+- Red in levels.test.ts and not 7-6's: 6-7 has a walk-under slot at x 5498 on this base.
+- NOT run on this hash: draw check, paintcheck, the bots.
+- Seen as its builder, on 193 stills of ordinary Normal seed 1 (150 / 152 s, 0 hearts), pictures `painted-upright.jpg`, `painted-sideways.jpg`, `painted-four-sideways.jpg`, `painted-three-upright.jpg`: the bow is the one blue thing in the rock; his floors, holds and ways out read at once. One small thing for the painter: the light line on a lintel's top sticks out past its two ends.

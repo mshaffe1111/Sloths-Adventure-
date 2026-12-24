@@ -340,3 +340,15 @@ test('letting go of a roof (READ-1 hung there for half a minute): any jump does 
   assert.equal(dugGrab(h, x, y, { x, y: y + 12 }, { x: 0, ...up })?.on, 'roof', 'straight up he takes it');
   for (const d of [-1, 1] as const) assert.equal(dugGrab(h, x, y, { x, y: y + 12 }, { x: d, ...up }), null);
 });
+
+test('in the corner of a wall and a roof the thumb away from the wall takes him along the roof: from a little under it as from the corner itself, with up held as well as without; from half a wall down it takes him nowhere', () => {
+  // (ENG-W6MUD's film of 7-6: "left" and up together, or "left" a few px too soon, and he hung there 20 s)
+  const rows = ['....', '#..#', '....', '####'], h = { x0: 0, y: 0, rows } as DugHall, X = leftOf(h, 3) + BAY.w;
+  assert.ok(rockAt(h, 3, 1) && !rockAt(h, 3, 2));
+  for (const y of [0, -1] as const) for (const below of [0, 3, 7, 14, DUG.corner, 60]) {
+    const s: DugHold = { on: 'wall', d: 1, hx: X, hy: topOf(h, 2) + below, fresh: true }; let off: string | null = null;
+    for (let f = 0; f < 45 && !off; f++) off = dugStep(h, s, { x: -1, y, jump: false, lean: 0 } as Parameters<typeof dugStep>[2], 1 / 30).off;
+    const takes = below <= DUG.corner || y < 0;
+    assert.deepEqual([s.on, off, takes ? s.hx < X - 60 : s.hx], takes ? ['roof', null, true] : ['wall', null, X], `${below} px under it, ${y ? 'up too' : 'the thumb away alone'}`);
+  }
+});
