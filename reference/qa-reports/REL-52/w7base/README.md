@@ -3,6 +3,27 @@
 Every builder of World 7 works on this. It is kept as a git bundle because this lane may push only to its own branch.
 A new version gets a new file here; the newest is at the top of the list.
 
+## WHERE IT STANDS at the stop (Matt: "Lets stop at 12"; written 11:40 PM ET, 12-23)
+
+**The base:** a287365aeecdbc81f6cc3c4b417e8be99c49bcd1, file w7base-3rc5.bundle, name w7base-3rc5. SEVEN of ten levels are in it as the lead played and passed them: 7-1, 7-2, 7-3, 7-6, 7-7, 7-9, 7-10. It holds main as Matt merged it (0.10.21) and World 6 as it stood at 9cbaa5b56. Version 0.10.22.
+CHECKED: types; 50 test files, 620 cases, green on 4598ce3532ca6dcbfce949f06be0a060c7212470, then 46 of 46 with 7-10's hall walls and 115 of 115 with 7-3's stone wall; quick gates; the shipped levels as below.
+NOT RUN on it: the whole suite, GitHub's run, draw check, clipcheck, the bots over the live levels with 7-7's landing help (11eb0efa3) and with the boss fights' view.
+
+**What waits, and for what**
+
+| Level | Where | Waits for |
+|---|---|---|
+| 7-4 | t-direct-58 42a3f83487d686bf59f10ed1132a3d2385c6ede2 (stands on the base: onbase-7-4) | back with DIRECT-58, then the lead's play. An older 7-4 in gray lies in the base, a toy only |
+| 7-5 | t-direct-63 a903189e17e822c8d9396a746078704de05e6888 | its one hash from DIRECT-63 (a missed friend locked him in), then the lead's play |
+| 7-7, once more | t-direct-62 acebf08714c106b0f48daa6decb2359369615349 | its one hash from DIRECT-62: 0b983764033997f83d827d4f7878151bf7d57143 and READ-1's four finds. NOT 25ef2cc4f. Until then the passed one stays in |
+| 7-8 | DIRECT-56, t-direct-56 (never merge that branch's head) | its one hash; the tower's engine part up to afbc50295 is in the base |
+| 7-9, 6 s of patience | 641b6f8bac4d31327a6d9d255134db236fbed4fd, joined and tested (56 of 56) as aa312836aafc53cd4733c60f7c041ff3d767e860, file ready-7-9.bundle, name ready-79 | the lead's play; then `git merge` of it is all |
+| World 6's proven head | ad9b386a5169a6bb69b342c62c424974ead841a3 or later | its GitHub run green, then it comes in |
+| Matt's word | the carved statues, urns and monkey (bdbce3f850be022078ace34cf92c7455310246c9 and the manifest commit after it) | in NO release before he has answered; the names of 7-2, 7-7 and 7-8 |
+| the day the levels get their places | 7-9's walls 22 px wide between the halls (`paintcheck --fixture 7-59`); SCOUT-W7's level cards; ART-W6's catalog rows (t-art-w6 3d8b37d64, a row only with its picture) | World 7's release |
+
+**How a level goes in:** `join.sh <hash>`, `lines.sh <base> <hash>` (nothing of either side may be missing), `jc.sh <hash> <who> <what>`, its tests and w5Joined.test.ts (two toys with one number). A lane that has met the base twice: `fside.sh` or `replay.sh`.
+
 ## How to get it: one command (since candidate 3)
 
 In your own checkout, on your own branch, everything committed; the word at the end is your level (7-1 to 7-10, or `base`):
@@ -13,15 +34,13 @@ It fetches what your checkout lacks (a shallow one too), merges, says what it di
 
 ## Versions
 
-### 3, CANDIDATE 4, THE NEWEST (written 11:20 PM ET, 12-23)
+### 3, CANDIDATE 5, THE NEWEST
 
-9cded6b270eb4017bec5569b3158c953f7b55156. File w7base-3rc4.bundle, name w7base-3rc4. The one command above brings it. CHECKED: 50 test files, 620 cases, green on 4598ce3532ca6dcbfce949f06be0a060c7212470, the state before 7-10's hall walls; 46 of 46 with them.
-Already merged with it, for the lanes themselves (the same command with your level at the end brings them; NOT in the base before the lead has passed them): 7-4 841de81be9e6844726d0c565ad14673a1e47dc98 (the lane's 36609a4601ef8926964be8fd226cda585fbae1a1, 72 tests), 7-5 a23b7d607d202feee2d8e19f4374ebadd0b6b399 (the lane's 5c0bf0b37f66066a9fc6a20a8c2e6f4924bd55f4).
-**Since candidate 4, kept safe in w7base-after-3rc4.bundle (name w7trial6):** a287365aeecdbc81f6cc3c4b417e8be99c49bcd1, 7-3 at 3d726d5a0cd3a02162397d9f53d2da6bc82dca61 (its court wall in stone).
+a287365aeecdbc81f6cc3c4b417e8be99c49bcd1. File w7base-3rc5.bundle, name w7base-3rc5: candidate 4 (9cded6b270eb4017bec5569b3158c953f7b55156) and 7-3's stone wall.
 SEVEN of ten levels, as the lead played and passed them:
 - 7-1 ff16a59c2a037fccb506145402208ebda856752c and its eight small stones 129ef76890da4c592669e4675c0105cf88288867
 - 7-2 39ced0e3cef9b77654a4a7aba51e83839f688ba8 (from candidate 3)
-- 7-3 085ac802600b9fdca5b85da0bab252019ddfeb3e
+- 7-3 3d726d5a0cd3a02162397d9f53d2da6bc82dca61
 - 7-6 13f43088912b68d64eba0875284a5eb9937ee012, with the boss fights' view over the drawn buttons (an older 7-4 in gray came along in it, not passed yet)
 - 7-7 ee205ef6d67c9b2ed033bb1734ee2b72ee565af7 and its papers 6293210f7f02d11382275fcc57ffc24c87c5f0a1 (room 4 comes once more)
 - 7-9 b20de1710683686cc78b850088361c1dfc3e06a7
