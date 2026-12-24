@@ -18,7 +18,7 @@ for (const [w, way] of ways.entries()) for (const react of arg('react', '15').sp
     const r = chairToy(NIGHT_TREE_TOY, () => nightTreeLayout(way), set), P = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'nightTree') as unknown as NightTreePiece, h = new TreeHand(P, react, false, (s + from) * 7 + 3, process.env.HAND !== 'plain'); h.thumb = Number(process.env.THUMB ?? 0); if (h.thumb) h.sloppy = { x: 25, vy: 180 };
     // (he starts each time from somewhere else, some steps in)
     for (let i = 0; i < s * 7; i++) r.frame(i < s * 3 ? (s % 2 ? { right: true } : { left: true }) : {});
-    let f = 0; for (; f < CAP * 30 && P.log.filter((e) => e.what === 'his').length < (way === 'first' || (way as string) === 'w88' ? 2 : 1); f++) r.frame(h.pad(r.p));
+    let f = 0; for (; f < CAP * 30 && P.log.filter((e) => e.what === 'his').length < ((way as string) === 'w88' ? 3 : way === 'first' ? 2 : 1); f++) r.frame(h.pad(r.p));
     out.push(f / 30);
   }
   out.sort((a, b) => a - b); const over = out.filter((t) => t > lim || t >= CAP).length; if (over) red++;

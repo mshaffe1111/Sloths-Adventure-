@@ -44,7 +44,7 @@ export const TREE = {
   /** he goes in at a hollow from this near its end, his thumb that way (px); in to out (s); they take longer; and their eyes are there so long before they come (s) */
   mouth: 24, through: 0.5, inside: 0.6, eyes: 0.9,
   /** everybody in bed, and he stands by the last hollow, no thumb down, so long (s): he is in it; so long the whole tree snores */
-  still: 0.6, his: 60, snore: 4.5,
+  still: 0.6, his: 60, snore: 4.5, up: 0.8,
   /** everybody in bed and no thumb down, so long (s): he goes home of himself, so fast along a bough and by the bark (px/s) */
   alone: 1.6, pads: 150, bark: 210,
   /** his paws have a bough's end from so far under it, and so far beside it (px): one hop up a storey, if his thumb goes its way (the lead: the thinking here is who and when, not the hop).
@@ -104,13 +104,13 @@ export interface NightTreeRow {
   boughs: ReadonlyArray<{ up: number; x0: number; x1: number }>;
   log?: { x: number; w: number; over: number; bumps: number };
   hollows: ReadonlyArray<{ end: -1 | 1; up: number }>;
-  beasts: ReadonlyArray<{ kind: BeastKind; hollow: number; quick?: number }>;
+  beasts: ReadonlyArray<{ kind: BeastKind; hollow: number; quick?: number; /** she has wings and knows it: a bump only sends her up, and down again, unless she has sat down tired. The nest gets her (cradle.ts) */ wings?: true }>;
   every?: number; about?: number;
   /** a bump wakes who sleeps near it */
   light?: true;
   /** the babies' nest, in the gap of a storey (cradle.ts) */
   nest?: NestRow;
-  /** when he has slept in this one he wakes at the foot of the next: a small tree before the great one */
+  /** everybody in bed here, he goes up through the last hollow into the next (he falls asleep in the last tree only) */
   next?: NightTreeRow;
 }
 export const boughY = (r: Pick<NightTreeRow, 'floor'>, up: number): number => r.floor - up * TREE.storey;
@@ -132,12 +132,12 @@ export interface Beast {
   hits: number; /** how often it has got up again */ times: number; quick: number; hollow: number;
   /** her hop: from where, how far, how long since (s), or -1: she is down; and how long she has been */ hop: number; from: number; far: number; sat: number;
   /** a start, a yawn, a shake as it gets up: since, or -1 (s) */ start: number; yawn: number; again: number;
-  /** out since (s); the storey she is running up to, or 0; how long she has strolled on this one (s) */ out: number; climb: number; here: number; /** rolling back past him yet; sitting yet, up the bark (s) */ by: number; sits: number; /** on its feet since it last got up or grew quieter (s) */ calm: number; /** since she last lay or sat (s) */ awake: number; /** looking down from an edge: how long yet (s); -1: she has, on this bough */ peek: number; /** how often she has been over or sat down tired this night */ late: number; /** woken by a bump: till it is in bed again */ drowsy: boolean; /** how often tonight */ woken: number; /** she has looked at the nest so long (s); and where it is for her now, -1 left to 1 right */ look: number; gaze: number; /** rocked asleep, she lies there */ dozes: boolean;
+  /** out since (s); the storey she is running up to, or 0; how long she has strolled on this one (s) */ out: number; climb: number; here: number; /** rolling back past him yet; sitting yet, up the bark (s) */ by: number; sits: number; /** on its feet since it last got up or grew quieter (s) */ calm: number; /** since she last lay or sat (s) */ awake: number; /** looking down from an edge: how long yet (s); -1: she has, on this bough */ peek: number; /** how often she has been over or sat down tired this night */ late: number; /** woken by a bump: till it is in bed again */ drowsy: boolean; /** how often tonight */ woken: number; /** she has looked at the nest so long (s); and where it is for her now, -1 left to 1 right */ look: number; gaze: number; /** rocked asleep, she lies there */ dozes: boolean; wings: boolean;
 }
 export interface Hollow { end: -1 | 1; x: number; y: number; up: number; /** who sleeps in it: a beast's number, HIS, or null */ full: number | null; /** since then; since somebody rolled at it full (s) */ t: number; knock: number; /** how long the one eye of who sleeps in it is open yet (s) */ eye: number }
 /** his own number, in a hollow */
 export const HIS = -1;
-export type TreeEvent = { what: 'bump' | 'over' | 'startled' | 'cross' | 'up' | 'tucked' | 'full' | 'yawn' | 'log' | 'split' | 'out' | 'through' | 'his' | 'night' | 'bounce' | 'climbs' | 'woken' | 'eye' | 'rock' | 'lulled'; who?: number; x?: number; y?: number };
+export type TreeEvent = { what: 'bump' | 'over' | 'startled' | 'cross' | 'up' | 'tucked' | 'full' | 'yawn' | 'log' | 'split' | 'out' | 'through' | 'his' | 'night' | 'bounce' | 'climbs' | 'woken' | 'eye' | 'rock' | 'lulled' | 'flutter'; who?: number; x?: number; y?: number };
 /** what the tree is told of him each step, and what it does to him */
 export interface TreeHim { x: number; y: number; vx: number; vy: number; grounded: boolean; steer: -1 | 0 | 1 }
 export interface TreeHold { /** he can do nothing: yawning, or in a hollow */ held: boolean; hidden: boolean; /** set down here now, facing so */ to: { x: number; y: number; d: -1 | 1 } | null; /** thrown up at this (px/s) */ toss: number; /** going home by himself: he is here now, looking so, on the bark or on a bough */ goes?: { x: number; y: number; d: -1 | 1; bark: boolean } }
@@ -167,7 +167,7 @@ export class NightTree {
   }
   private wake() {
     for (const h of this.hollows) { h.full = null; h.t = 0; h.knock = -1; h.eye = 0; }
-    this.beasts = this.r.beasts.map((b) => ({ kind: b.kind, mode: 'wait', x: 0, y: 0, vx: 0, vy: 0, d: 1, t: 0, up: -1, hits: 0, times: 0, quick: b.quick ?? 1, hollow: b.hollow, hop: -1, from: 0, far: 0, sat: 0, start: -1, yawn: -1, again: -1, out: 0, climb: 0, here: 0, by: 0, sits: 0, calm: 0, awake: 0, peek: 0, late: 0, drowsy: false, woken: 0, look: 0, gaze: 0, dozes: false }));
+    this.beasts = this.r.beasts.map((b) => ({ kind: b.kind, mode: 'wait', x: 0, y: 0, vx: 0, vy: 0, d: 1, t: 0, up: -1, hits: 0, times: 0, quick: b.quick ?? 1, hollow: b.hollow, hop: -1, from: 0, far: 0, sat: 0, start: -1, yawn: -1, again: -1, out: 0, climb: 0, here: 0, by: 0, sits: 0, calm: 0, awake: 0, peek: 0, late: 0, drowsy: false, woken: 0, look: 0, gaze: 0, dozes: false, wings: !!b.wings }));
     this.log = { left: this.r.log?.bumps ?? 0, t: -1 }; this.calm = -1; this.came = (this.r.every ?? 14) - FIRST;
   }
   hollowAt(up: number, end: -1 | 1): Hollow | undefined { return this.hollows.find((h) => h.up === up && h.end === end); }
@@ -212,6 +212,7 @@ export class NightTree {
       // (one on its back: it bounces where it lies. A slow hand bumps twice: thrown to the side by the second it was off the short bough, away from the hollow beside it)
       if (b.mode === 'stroll' && this.gives(b)) { if (Math.abs(d) <= TREE.on) { b.vy = -140; b.up = -1; b.start = 0; } return; }
       if (b.mode === 'over') { if (Math.abs(d) <= TREE.on) { b.vy = -190; b.up = -1; b.vx = 0; } return; }
+      if (b.mode === 'stroll' && b.wings && b.sits <= 0) { if (Math.abs(d) <= TREE.on) { Object.assign(b, { vy: -430, up: -1, start: 0, hop: -1, look: 0 }); out.push({ what: 'flutter', who: i, x: b.x, y: b.y }); this.nest?.stir(); } return; }
       if (Math.abs(d) > TREE.on) { b.vy = -140; b.up = -1; b.start = 0; b.d = side; out.push({ what: 'startled', who: i }); return; }
       if (++b.hits >= (b.drowsy ? 1 : BEASTS[b.kind].bumps)) this.tip(b, i, out); else { Object.assign(b, { vy: -190, up: -1, start: 0 }); out.push({ what: 'cross', who: i }); }
     });
@@ -246,17 +247,17 @@ export class NightTree {
     this.his(dt, him, out, hold);
     return { out, hold };
   }
-  /** SHE LOOKS AT THE NEST: on its storey, near enough, and not cross: she stands and looks, left, right; true while she does. Long enough, and over she goes by herself */
+  /** SHE LOOKS AT THE NEST: on its storey or up at it from the one below, near enough, and not cross: she stands and looks, left, right; true while she does. Long enough, and over she goes by herself */
   private lull(b: Beast, i: number, dt: number, out: TreeEvent[]): boolean {
     const n = this.nest, r = this.r;
     if (!n || !r.nest || b.mode !== 'stroll') { b.look = 0; return false; }
-    const at = n.at, sees = b.up === r.nest.up && b.hop < 0 && b.climb === 0 && (b.yawn < 0 || b.look > 0) && b.again < 0 && b.start < 0 && Math.abs(b.x - n.x) < NEST.sees;
+    const at = n.at, sees = b.up > 0 && b.up >= r.nest.up - 1 && b.hop < 0 && b.climb === 0 && (b.yawn < 0 || b.look > 0) && b.again < 0 && b.start < 0 && Math.abs(b.x - n.x) < NEST.sees;
     if (!sees || n.swing < NEST.rocks || (b.look <= 0 && this.beasts.some((q) => q !== b && q.look > 0))) { b.look = Math.max(0, b.look - dt / 2); return false; }
     if (b.look <= 0) b.d = n.x < b.x ? -1 : 1;
     b.look += dt; b.vx = 0;
     if (b.yawn >= 0) b.yawn += dt; else if (b.look > NEST.lulls[this.set] - NEST.yawns) b.yawn = 0;
     b.gaze += (Math.max(-1, Math.min(1, (at.x - n.x) / 90)) - b.gaze) * Math.min(1, dt * (9 - 5 * Math.min(1, b.look / NEST.lulls[this.set])));
-    if (b.look >= NEST.lulls[this.set]) { this.tip(b, i, out); b.t += NEST.longer; b.vy = 0; b.up = r.nest.up; b.look = 0; b.dozes = true; out.push({ what: 'lulled', who: i, x: b.x, y: b.y }); }
+    if (b.look >= NEST.lulls[this.set]) { const up = b.up; this.tip(b, i, out); b.t += NEST.longer; b.vy = 0; b.up = up; b.look = 0; b.dozes = true; out.push({ what: 'lulled', who: i, x: b.x, y: b.y }); }
     return true;
   }
   /** the next one: when the last is in bed, or after `every` s, and never more than `about` at once. Out of its own hollow, or the first that is open, from the top */
@@ -434,7 +435,7 @@ export class NightTree {
     }
     if (me.bed >= 0) {
       hold.held = hold.hidden = true;
-      if ((me.bed += dt) < TREE.snore) return;
+      if ((me.bed += dt) < (this.r.next ? TREE.up : TREE.snore)) return;
       const h = this.hollows[me.in];
       me.bed = me.in = -1; me.safe = 1.5; this.night++; this.wake(); hold.held = hold.hidden = false; hold.to = out1(h); out.push({ what: 'night' });
       return;

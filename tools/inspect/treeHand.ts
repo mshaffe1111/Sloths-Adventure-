@@ -94,6 +94,8 @@ export class TreeHand {
     const open = T.hollows.filter((h) => h.full === null);
     if (T.calm >= 0 && this.thumb) return {}; // (all in bed, nothing to do: he lets go)
     if (T.calm >= 0) { const h = open[0]; if (!h) return {}; if (h.up === me) return Math.abs(p.x - h.x) < TREE.his - 8 ? {} : this.to(p, h.x); return this.travel(p, me, h.up, h.x); }
+    const wild = T.nest && this.fled(T) ? T.beasts.find((b) => b.mode === 'stroll') : undefined;
+    if (wild && T.r.nest) return this.rock(p, me, T.r.nest.up);
     this.long++;
     const now = this.after >= 0 ? T.beasts[this.after] : undefined, lies = seen.some((b, i) => b.mode === 'over' && b.t > 2 && T.beasts[i].mode === 'over');
     if (lies || now?.mode === 'over') { if (now?.mode !== 'over') { this.after = this.pick(p, seen, me); this.long = 0; } }
@@ -122,6 +124,16 @@ export class TreeHand {
     return {};
   }
   private lean: Pad = {};
+  /** the last one has fluttered off so often that he looks for another way (GUESS: how often; 99: he never does, and waits till she is tired) */
+  private fled(T: NightTree): boolean { const n = Number((globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env?.GUESS ?? 3), left = T.beasts.filter((b) => b.mode !== 'bed'); return left.length === 1 && left[0].wings && left[0].mode === 'stroll' && this.P.log.filter((e) => e.what === 'flutter').length >= n; }
+  /** to and fro across the gap by the nest */
+  private rock(p: Me, me: number, up: number): Pad {
+    const g = this.gap(up); if (me !== up) return this.travel(p, me, up, g.x0 - 40);
+    const d = p.x < g.x ? 1 : -1, edge = d > 0 ? g.x0 : g.x1, far = (edge - p.x) * d, on: Pad = d > 0 ? { right: true } : { left: true };
+    if (far > 60 || Math.abs(p.vx) < 60) return far < 16 ? (d > 0 ? { left: true } : { right: true }) : on;
+    if (far < 34) { this.lean = on; return { press: true, jump: true, ...on }; }
+    return on;
+  }
   /** the next one to walk over a place it can be at in time: who, on which storey, where, in how long (s) */
   private meet: { i: number; up: number; x: number; t: number; loud?: boolean } | null = null;
   /** what he saw, gone on for so many steps by itself */

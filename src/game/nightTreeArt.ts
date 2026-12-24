@@ -115,7 +115,7 @@ function hollow(c: C, t: NightTree, h: Hollow, i: number, time: number, up = fal
   oval(c, m, h.y - 7, 23, 8, h.full === null ? '#5f6270' : G.blanket);
   const who = t.beasts.findIndex((b) => b.mode === 'home' && b.t < TREE.eyes && t.hollows[b.hollow] === h);
   if (who >= 0 && h.full === null) { const b = t.beasts[who], u = Math.min(1, (TREE.eyes - b.t) * 6), blink = b.t > 0.35 && b.t < 0.45 ? 0.1 : 1; if (u > 0.2) eyes(c, m, h.y - 40, 19, 7.5, u * blink, -h.end); }
-  if (h.full === null) return;
+  if (h.full === null || (h.full === HIS && t.r.next)) return;
   const br = Math.sin(time * 1.9 + i * 1.7), f = h.full === HIS ? { body: '#a08a72', pale: '#e8d9c0', dark: '#5c4b3a' } : FUR[t.beasts[h.full].kind], u = Math.min(1, h.t * 5);
   const deaf = t.deaf(h);
   c.save(); c.translate(m + shake, h.y); c.scale(1, 0.4 + 0.6 * u);
@@ -186,7 +186,7 @@ export function drawNightTree(c: C, t: NightTree, v: { x: number; y: number; w: 
   for (const b of t.beasts) if (b.mode === 'stroll' || b.mode === 'over') { const y = b.y; if (b.up > 0) b.y = y - boughLift(t, b.up, b.x); beast(c, b, time, t.set); b.y = y; }
   if (t.nest) cradle(c, t, time);
   // (snores)
-  for (const [i, h] of t.hollows.entries()) if (h.full !== null) for (const k of [0, 0.5]) zed(c, h.x + h.end * 20, h.y - 62, 6, (time * 0.36 + i * 0.37 + k) % 1);
+  for (const [i, h] of t.hollows.entries()) if (h.full !== null && !(h.full === HIS && r.next)) for (const k of [0, 0.5]) zed(c, h.x + h.end * 20, h.y - 62, 6, (time * 0.36 + i * 0.37 + k) % 1);
 }
 /** THE NEST on its liana, seven in it, asleep: their heads loll over the rim with it, left, right, each a breath after the one before */
 function cradle(c: C, t: NightTree, time: number) {

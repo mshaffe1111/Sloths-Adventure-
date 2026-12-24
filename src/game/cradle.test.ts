@@ -26,8 +26,8 @@ test('she stands and looks, her head goes with it, and she yawns and goes over b
     if (over) { assert.ok(yawned && b.mode === 'over' && b.dozes && b.t > t.beasts.length && b.up === 2); assert.ok(b.t > (easy ? 10 : 7) + 2); } if (shoves > 1) assert.ok(left < -0.3);
   }
 });
-test('from another storey she sees nothing of it; of two only one looks; and it wakes nobody who sleeps, however hard he rocks', () => {
-  const { t, b } = tree(); Object.assign(b, { up: 1, y: R.floor - TREE.storey }); t.step(DT, by(1)); run(t, 0.5); assert.equal(b.look, 0);
+test('from the bough below she looks up at it, from the foot she sees nothing of it; of two only one looks; and it wakes nobody who sleeps, however hard he rocks', () => {
+  const { t, b } = tree(); Object.assign(b, { up: 1, y: R.floor - TREE.storey }); t.step(DT, by(1)); run(t, 0.5); assert.ok(b.look > 0.3); const low = tree(); Object.assign(low.b, { up: 0, y: R.floor }); low.t.step(DT, by(1)); run(low.t, 0.5); assert.equal(low.b.look, 0);
   const two = new NightTree({ ...R, hollows: TREES.quiet.hollows.slice(0, 3).map((h, i) => ({ ...h, up: [2, 2, 0][i], end: ([1, -1, 1] as const)[i] })), beasts: [{ kind: 'ocelot', hollow: 0 }, { kind: 'tayra', hollow: 0 }] }, false);
   two.beasts.forEach((q, i) => Object.assign(q, { mode: 'stroll', up: 2, x: R.x + 340 + i * 90, y: Y, d: 1 })); two.step(DT, by(1)); run(two, 0.6); assert.equal(two.beasts.filter((q) => q.look > 0).length, 1);
   const q = new NightTree({ ...R, hollows: two.r.hollows, beasts: two.r.beasts }, false); Object.assign(q.beasts[0], { mode: 'bed', hollow: 0, x: q.hollows[0].x, y: q.hollows[0].y, up: -1 }); q.hollows[0].full = 0; const o: string[] = []; for (let k = 0; k < 40; k++) o.push(...run(q, 0.5, by(k % 2 ? 1 : -1))); assert.ok(o.includes('rock') && !o.includes('eye') && !o.includes('woken')); assert.equal(q.hollows[0].full, 0);
@@ -40,4 +40,12 @@ test('on the engine: he leaps across the gap by his ordinary run and hop, and ba
   const r = chairToy(NIGHT_TREE_TOY, () => nightTreeLayout('nest'), 'normal'), P = (r.e.pieces as unknown as NightTreePiece[]).find((q) => q.kind === 'nightTree')!, T = P.tree; for (let f = 0; f < 120; f++) r.frame({}); assert.equal(T.beasts[0].up, 2);
   r.stand(R.x + 90, Y); let s = 0; const go = (d: 1 | -1) => { for (let f = 0; f < 34; f++, s++) r.frame({ right: d > 0 && f < 20, left: d < 0 && f < 20, press: f === 4, jump: f >= 4 && f < 14 }); }; for (let k = 0; k < 6 && !P.log.some((e) => e.what === 'lulled'); k++) go(k % 2 ? -1 : 1);
   assert.ok(P.log.some((e) => e.what === 'lulled') && s < 10 * 30, `${T.nest!.shoves} shoves, ${(s / 30).toFixed(1)} s, look ${T.beasts[0].look}`);
+});
+
+test('THE CROWN: the harpy has wings: a bump sends her up, and down again, and the nest stirs; rocked, she sleeps; or he catches her when she has sat down tired; so she is had without the nest too', () => {
+  const t = new NightTree(TREES.crown, false), b = t.beasts[2], r = t.r, y = r.floor - TREE.storey, him: TreeHim = { x: -9999, y: 9999, vx: 0, vy: 0, grounded: false, steer: 0 }; assert.ok(b.wings && !t.beasts[0].wings);
+  t.beasts.slice(0, 2).forEach((q, i) => { const h = t.hollows[i]; Object.assign(q, { mode: 'bed', hollow: i, x: h.x, y: h.y, up: -1 }); h.full = i; }); Object.assign(b, { mode: 'stroll', up: 1, x: r.x + 220, y, d: 1 });
+  let out: TreeEvent[] = []; t.bump(1, b.x, out); assert.deepEqual(out.map((e) => e.what), ['bump', 'flutter']); assert.ok(t.nest!.om !== 0, 'look, there'); run(t, 1.2); assert.equal(b.mode, 'stroll');
+  Object.assign(b, { up: 1, y, vy: 0, hop: -1, sits: 2, start: -1 }); out = []; t.bump(1, b.x, out); assert.ok(out.some((e) => e.what === 'over')); void him;
+  Object.assign(b, { mode: 'stroll', t: 0, up: 1, y, vy: 0, hop: -1, sits: 0, start: -1, look: 0 }); const n = t.nest!, all: string[] = []; for (let k = 0; k < 5 && !all.includes('lulled'); k++) { const d = Math.sign(n.om) || 1; all.push(...t.step(DT, { x: n.at.x - d * 30, y: n.at.y + 60, vx: d * 285, vy: 0, grounded: false, steer: 0 }).out.map((e) => e.what), ...run(t, 1)); } assert.ok(all.includes('lulled'), all.join(' '));
 });

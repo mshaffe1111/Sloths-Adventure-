@@ -5,7 +5,7 @@ import { ToyPage, type Toy } from './ToyPage.tsx';
 
 const TOY: Toy = {
   id: NIGHT_TREE_TOY,
-  ways: [['w88', 'A small tree, then the light sleepers'], ['quiet', 'The light sleepers'], ['light7', 'All seven, light sleepers'], ['nest', 'The cradle, alone'], ['first', 'As it was: they sleep like stones']],
+  ways: [['w88', 'The whole tree'], ['quiet', 'The light sleepers'], ['crown', 'The crown: three, and the nest'], ['light7', 'All seven, light sleepers'], ['nest', 'The cradle, alone'], ['first', 'As it was: they sleep like stones']],
   lay: (way) => nightTreeLayout(way as TreeToy),
   // (it does not say how: does he bump before anybody has said so?)
   line: 'They should be in bed.',

@@ -15,13 +15,17 @@ export const NEST = {
   rocks: 0.075, sees: 235,
   /** she has looked so long (s): over she goes; what she has looked wears off at half that pace when it hangs still; lulled she lies so much longer (s) */
   lulls: { normal: 3.3, easy: 2.2 }, longer: 3, /** her yawn before it (s) */ yawns: 0.8,
+  /** till he has shoved it once: he comes so near (px), and it stirs a little by itself (rad/s), every so often (s): enough for her eyes to go with it, and for his */
+  near: 210, stirs: 0.42, each: 4,
   /** shoved so often in quick succession (one is forgotten after `cools` s): "Again!", so long to be read (s) */
   wild: 1.7, cools: 1.6, says: 1.3,
 } as const;
 export interface NestRow { /** its middle, and the storey it hangs at */ x: number; up: number }
 export class Cradle {
-  th = 0; om = 0; private rest = 0; private hot = 0; /** "Again!": left to be read (s) */ says = 0; /** who says it */ who = 3; /** shoves so far */ shoves = 0;
+  th = 0; om = 0; private rest = 0; private hot = 0; private quiet: number = NEST.each; /** "Again!": left to be read (s) */ says = 0; /** who says it */ who = 3; /** shoves so far */ shoves = 0;
   constructor(/** the liana's upper end */ readonly x: number, readonly y: number) {}
+  /** she has just laughed at a bump: it stirs, there, look (cradle.ts near) */
+  stir() { if (this.swing < NEST.rocks) { this.om = NEST.stirs; this.quiet = 0; } }
   get at(): { x: number; y: number } { return { x: this.x + Math.sin(this.th) * NEST.long, y: this.y + Math.cos(this.th) * NEST.long }; }
   /** how wide it swings now (rad): what it would reach from here */
   get swing(): number { return Math.hypot(this.th, this.om / (2 * Math.PI / NEST.beat)); }
@@ -32,6 +36,8 @@ export class Cradle {
     if (Math.abs(this.th) > NEST.most) { this.th = Math.sign(this.th) * NEST.most; this.om *= 0.4; }
     if (this.swing < 0.008) this.th = this.om = 0;
     this.rest = Math.max(0, this.rest - dt); this.says = Math.max(0, this.says - dt); this.hot = Math.max(0, this.hot - dt / NEST.cools);
+    this.quiet += dt;
+    if (him && !this.shoves && this.quiet > NEST.each && this.swing < NEST.rocks && Math.abs(him.x - this.x) < NEST.near && Math.abs(him.y - this.y - NEST.over) < 170) { this.om = NEST.stirs; this.quiet = 0; }
     if (!him || this.rest > 0 || Math.hypot(him.vx, him.vy) < 40) return false;
     const n = this.at;
     if (Math.abs(him.x - n.x) > NEST.wide + 24 || him.y - 89 > n.y + NEST.tall || him.y < n.y - NEST.tall) return false;
