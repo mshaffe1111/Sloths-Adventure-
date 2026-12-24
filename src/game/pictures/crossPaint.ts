@@ -3,7 +3,8 @@
  * middle of its square (a row's, from the row's left end). The floor under it all, which never changes while he plays, is laid together ONCE for each layout and stamped whole. False while the picture is not in:
  * then the flat gray look is drawn. It knows no rule: where a thing is, and whether it is there, stays crossArt.ts's.
  */
-import { trackAtlas } from '../atlasLoader.ts';
+import { sheetEpoch, trackAtlas } from '../atlasLoader.ts';
+import { bakeStep } from '../artKit.ts';
 import AT from '../../assets/w7/cross.json' with { type: 'json' };
 import type { CrossGame, LaneNow, Walker } from './cross.ts';
 
@@ -100,4 +101,18 @@ export function drawCarvedFrame(g: G, kind: string, r: { x: number; y: number; w
   g.drawImage(f, r.x + p[4] * k, r.y + p[5] * k, p[6] * k, p[7] * k);
   if (lit > 0) { const u = Math.min(1, lit), h = l.height * u; g.drawImage(l, 0, l.height - h, l.width, h, r.x + q[4] * k, r.y + (q[5] + q[7] * (1 - u)) * k, q[6] * k, q[7] * u * k); }
   return true;
+}
+/** the board as it hangs on its wall: nothing in it moves there, so it is laid together once, as big as it is seen, and stamped whole; again when he has played in it (`open`, till he is out), when a sheet
+ *  it is drawn from has come in, or it is seen bigger. (A hundred little pictures shrunk to a quarter each frame, before: the draw check, 12-24) */
+export interface OnWall { cv: HTMLCanvasElement; k: number; epoch: number; stale: boolean }
+export function drawOnWall(g: G, had: OnWall | undefined, r: { x: number; y: number; w: number; h: number }, open: boolean, draw: (g: G, wide: number) => void): OnWall | undefined {
+  const m = g.getTransform?.(), k = bakeStep(m ? Math.hypot(m.a, m.b) : 1);
+  let b = had;
+  if (b && open) b.stale = true;
+  if (!b || (!open && (b.stale || b.k !== k || b.epoch !== sheetEpoch.n))) {
+    const cv = b?.cv ?? document.createElement('canvas'), q = cv.getContext('2d'); if (!q) { g.save(); g.translate(r.x, r.y); draw(g, r.w); g.restore(); return had; }
+    cv.width = Math.ceil(r.w * k); cv.height = Math.ceil(r.h * k); draw(q, cv.width);
+    b = { cv, k, epoch: sheetEpoch.n, stale: open };
+  }
+  g.drawImage(b.cv, r.x, r.y, r.w, r.h); return b;
 }

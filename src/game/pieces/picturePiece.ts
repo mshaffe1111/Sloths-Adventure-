@@ -3,7 +3,7 @@
  * stage with its picture on it as he left it. He puts his paw on it (walks up and stands still a moment: no button) and is in it. When
  * the picture is done, the row's real stone does what his did: it wobbles for a breath, falls, and is a step from then on. It names no stage.
  */
-import { drawCarvedFrame } from '../pictures/crossPaint.ts'; // [ENG-W6MUD]
+import { drawCarvedFrame, drawOnWall, type OnWall } from '../pictures/crossPaint.ts'; // [ENG-W6MUD]
 import { breathNow } from '../faceStone.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { Platform } from '../types.ts';
@@ -31,7 +31,7 @@ export function layPicture(r: PictureRow, put: (p: { x: number; y: number; width
   return { ...r, plat: put({ x: r.stone.x - s / 2, y: r.stone.floor - r.stone.up - s, width: s, height: s, type: 'solid', art: 'kit' }).id };
 }
 
-interface Wall { row: PictureLaid; game: PictureGame; done: boolean; paw: number; /** where he stood as he went in, until he has moved from there */ stood: number | null; stone: 'up' | 'wobble' | 'fall' | 'down'; t: number; vy: number }
+interface Wall { row: PictureLaid; game: PictureGame; done: boolean; paw: number; /** where he stood as he went in, until he has moved from there */ stood: number | null; stone: 'up' | 'wobble' | 'fall' | 'down'; t: number; vy: number; /** [ENG-W6MUD] its picture as it hangs there */ hung?: OnWall }
 
 export class PicturePiece implements StagePiece {
   readonly kind = 'picture';
@@ -101,7 +101,7 @@ export class PicturePiece implements StagePiece {
     for (const w of this.walls) {
       const r = PicturePiece.rect(w), m = 14;
       if (drawCarvedFrame(ctx, w.row.kind, r, w.done ? 1 : w.paw / WALL.paw)) { // [ENG-W6MUD]
-        ctx.save(); ctx.translate(r.x, r.y); w.game.draw(ctx, r.w / w.game.cols, MATERIALS[w.row.material ?? 'stone']); ctx.restore();
+        w.hung = drawOnWall(ctx, w.hung, r, !!this.run && this.run.game === w.game, (g, wide) => w.game.draw(g, wide / w.game.cols, MATERIALS[w.row.material ?? 'stone']));
         if (!w.row.stone) continue;
       } else {
       ctx.fillStyle = '#4c4c54';

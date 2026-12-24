@@ -25,7 +25,7 @@ function pen(cv?: Cv) {
 }
 class Pic { onload: (() => void) | null = null; onerror: (() => void) | null = null; set src(_: string) { queueMicrotask(() => this.onload?.()); } }
 Object.assign(globalThis, { Image: Pic, document: { createElement: () => new Cv() } });
-const { drawCarvedFrame, loadCross } = await import('./pictures/crossPaint.ts');
+const { drawCarvedFrame, drawOnWall, loadCross } = await import('./pictures/crossPaint.ts');
 const { drawCross } = await import('./pictures/crossArt.ts');
 const shot = (q: CrossGame) => { const p = pen(); drawCross(p.g, q, 1, MATERIALS.stone); return p.out; };
 
@@ -69,4 +69,9 @@ test('its frame: round the picture, never over it; the light in it runs up from 
   const r = { x: 100, y: 50, w: 216, h: 216 }, lit = (u: number) => { const p = pen(); assert.ok(drawCarvedFrame(p.g, 'cross-water', r, u)); return p.out; };
   assert.equal(lit(0).length, 1); const half = lit(0.5)[1], all = lit(1)[1]; assert.ok(Math.abs(half.h * 2 - all.h) < 1 && Math.abs(half.y + half.h - all.y - all.h) < 0.01);
   assert.equal(drawCarvedFrame(pen().g, 'dig', r, 1), false);
+});
+test('on its wall it is laid together once and stamped: again when he has been in it, or a bigger one is wanted, and never while he is in it', () => {
+  const r = { x: 0, y: 0, w: 216, h: 216 }; let laid = 0, hung: ReturnType<typeof drawOnWall>; const see = (k: number, open: boolean) => { const p = pen(); (p.g as unknown as { getTransform: unknown }).getTransform = () => ({ a: k, b: 0 }); hung = drawOnWall(p.g, hung, r, open, () => { laid++; }); assert.equal(p.out.length, 1); return laid; };
+  assert.deepEqual([see(1, false), see(1, false), see(0.98, false), see(1.9, false), see(1.9, false)], [1, 1, 1, 2, 2]);
+  assert.deepEqual([see(1.9, true), see(3, true), see(1.9, false), see(1.9, false)], [2, 2, 3, 3]);
 });
