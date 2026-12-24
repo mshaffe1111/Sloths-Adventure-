@@ -8,7 +8,7 @@ import type { DirectLayout, Floor, Setting } from './lay.ts';
 
 export const GOLEM_RING_TOY = '7-76';
 const F = 1250;
-export const RING_ROW = { x0: 370, x1: 810, floor: F, width: 1180, height: 1580, spawn: 520, slab: { x: 640, w: 148, /** over the wave (22), and under a fall the hand takes for a hop (COPY.drop, 30): he may walk off it, and lose it under him, and has done nothing */ h: 28 }, vine: { x: 776, high: 200 }, lies: 446, rune: 62,
+export const RING_ROW = { x0: 370, x1: 810, floor: F, width: 1180, /** (deep under the lower floor: on the buttons the view stands that much higher) */ height: 2060, spawn: 520, slab: { x: 640, w: 148, /** over the wave (22), and under a fall the hand takes for a hop (COPY.drop, 30): he may walk off it, and lose it under him, and has done nothing */ h: 28 }, vine: { x: 776, high: 200 }, lies: 446, rune: 62,
   /** the second ring: five slabs, the lower floor so far down; the heap the big wave leaves, and room for him between it and the wall */
   under: { x: 376, w: 68, deep: 274, heap: { x0: 718, x1: 766, h: 40 } } } as const;
 export function golemRingLayout(_s: Setting): DirectLayout {

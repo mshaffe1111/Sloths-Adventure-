@@ -1,7 +1,7 @@
 /**
- * THE GOLEM'S FIGHT BY A FINGER (7-10; DIRECT-65): node tools/testlink/golemfightshoot.mjs <out dir> [up|side] [normal|easy] [dies]
+ * THE GOLEM'S FIGHT BY A FINGER (7-10; DIRECT-65): node tools/testlink/golemfightshoot.mjs <out dir> [up|side] [normal|easy] [dies|dies3] [pad] [small]
  * On the built page (build.py --toy golemfight), real touch events in real time: he plays, knocks, is gone, hops the wave; then makes his holes and knocks below; then lays his sentences, stands still and lets the giant finish. It looks where Pokey is and
- * steers as a hand does; what it does to the game goes through the glass. `dies`: he stands at the rune till his hearts are gone, twice over, and must come back to the same round; `dies3` the same in round three.
+ * steers as a hand does; what it does to the game goes through the glass. `dies`: he stands at the rune till his hearts are gone, twice over, and must come back to the same round; `dies3` the same in round three. `pad`: on the thumb pad and its buttons; `small`: on a 320 x 568 phone.
  */
 import fs from 'node:fs';
 import http from 'node:http';
@@ -9,23 +9,26 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 const { chromium } = createRequire(import.meta.url)('playwright');
-const [out, how = 'up', set = 'normal', dies] = process.argv.slice(2), dist = path.join(path.dirname(fileURLToPath(import.meta.url)), 'dist-toy-golemfight');
+const [out, how = 'up', set = 'normal', ...rest] = process.argv.slice(2), dies = rest.find((q) => q.startsWith('dies')), pad = rest.includes('pad'), small = rest.includes('small'), dist = path.join(path.dirname(fileURLToPath(import.meta.url)), 'dist-toy-golemfight');
 fs.mkdirSync(out, { recursive: true });
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg' };
 const srv = http.createServer((q, r) => { const f = path.join(dist, decodeURIComponent(q.url.split('?')[0]).replace(/^\/$/, '/index.html')); if (!f.startsWith(dist) || !fs.existsSync(f)) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'content-type': TYPES[path.extname(f)] ?? 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
 await new Promise((r) => srv.listen(0, '127.0.0.1', r));
-const [w, h] = how === 'up' ? [390, 844] : [844, 390], b = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] }), ctx = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, isMobile: true, hasTouch: true }), page = await ctx.newPage();
+const [w, h] = small ? (how === 'up' ? [320, 568] : [568, 320]) : how === 'up' ? [390, 844] : [844, 390], b = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] }), ctx = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, isMobile: true, hasTouch: true }), page = await ctx.newPage();
 let bad = 0, n = 0;
+if (pad) await page.addInitScript(() => localStorage.setItem('sloth_ctl_style', 'pad'));
 page.on('pageerror', (e) => { bad++; console.log('PAGE ERROR', e.message.slice(0, 200)); });
 await page.goto(`http://127.0.0.1:${srv.address().port}/`);
 const ready = () => page.waitForFunction(() => window.__toy?.engine?.()?.player?.grounded, null, { timeout: 60000 });
 await ready();
 if (set === 'easy') { await page.click('.gf-chip'); await page.click('text=Easy'); await page.waitForTimeout(400); await ready(); }
 const cdp = await ctx.newCDPSession(page), f = { x: 0, y: 0 }, wait = (ms) => page.waitForTimeout(ms), send = (type) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: f.x, y: f.y, id: 1 }] });
-const down = () => { f.x = w * 0.5; f.y = h * 0.72; return send('touchStart'); }, move = async (dx, dy, k = 4) => { for (let i = 0; i < k; i++) { f.x += dx / k; f.y += dy / k; await send('touchMove'); await wait(10); } }, up = () => send('touchEnd');
+const down = () => { f.x = w * (pad ? 0.25 : 0.5); f.y = h * 0.72; return send('touchStart'); }, move = async (dx, dy, k = 4) => { for (let i = 0; i < k; i++) { f.x += dx / k; f.y += dy / k; await send('touchMove'); await wait(10); } }, up = () => send('touchEnd');
 const st = () => page.evaluate(() => { const e = window.__toy.engine(), q = e.pieces.find((k) => k.fight), F = q.fight, H = q.holes; return { t: q.it.t, x: e.player.x, y: e.player.y, g: e.player.grounded, hp: e.player.hp, part: F.part, awake: F.awake, cracks: F.cracks, slab: F.slab, hearts: F.hearts, wave: F.waves[0] ? F.waves[0].x : null, wait: F.waves[0]?.wait ?? 0, limp: q.limp, due: q.it.todo.length, copied: q.it.count.copied, whole: [...H.whole], broken: [...H.broken], lying: [...H.lying], row: H.row, set: q.said.set, mode: q.said.mode, laid: q.said.knocks.map((k) => k.q), shown: Number(getComputedStyle(document.querySelector('.gf-hearts')).opacity), told: q.told.map((k) => `${k.t.toFixed(1)} ${k.what}`) }; });
-const shot = async (name) => page.screenshot({ path: path.join(out, `${how}-${String(n++).padStart(2, '0')}-${name}.jpg`), type: 'jpeg', quality: 85 });
-const tap = async () => { await down(); await wait(45); await up(); await wait(60); }, hop = async (dx = 0) => { await down(); await move(dx, -80); await wait(90); await up(); };
+const shot = async (name) => page.screenshot({ path: path.join(out, `${how}${pad ? '-pad' : ''}${small ? '-small' : ''}-${String(n++).padStart(2, '0')}-${name}.jpg`), type: 'jpeg', quality: 85 });
+// (a button of the pad: a finger on its middle, so long)
+const press = async (name, ms) => { const b = await page.evaluate((q) => { const e = [...document.querySelectorAll('div,span')].filter((k) => k.textContent.trim().toLowerCase() === q && k.getBoundingClientRect().width > 0).sort((a, z) => z.getBoundingClientRect().width - a.getBoundingClientRect().width)[0], r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }, name); f.x = b.x; f.y = b.y; await send('touchStart'); await wait(ms); await up(); };
+const tap = async () => { if (pad) { await press('punch', 60); await wait(60); return; } await down(); await wait(45); await up(); await wait(60); }, hop = async (hold = 90) => { if (pad) return press('jump', hold + 60); await down(); await move(0, -80); await wait(hold); await up(); };
 const till = async (ok, most = 6000) => { for (const t = Date.now(); Date.now() - t < most;) { const s = await st(); if (ok(s)) return s; await wait(25); } return st(); };
 /** walks to x: thumb over, eyes on him, off */
 const go = async (x, most = 4000) => { let s = await st(); if (Math.abs(s.x - x) < 12) return s; const d = Math.sign(x - s.x); await down(); await move(60 * d, 0); for (const t = Date.now(); Date.now() - t < most;) { s = await st(); if ((s.x - x) * d > -14) break; await wait(8); } await up(); await wait(90); return st(); };
@@ -48,7 +51,7 @@ if (set === 'normal') { await till((s) => s.slab === 'gone'); await wait(200); a
 await till((s) => s.wave === null); await knock(); await go(560); await till((s) => s.part !== 'one'); await wait(350); await shot('ring-falls');
 let s = await till((q) => q.part === 'two', 6000); await wait(500); await shot('round-two'); await say('round two');
 const mid = (i) => s.row.x + (i + 0.5) * s.row.w;
-await down(); await move(-60, 0); await move(0, -80); await wait(450); await up(); await till((q) => q.g); await wait(300); await shot('first-hop'); await till((q) => q.whole.includes(false)); await wait(250); await shot('rides-it-down'); await wait(2300); await shot('elbow'); s = await say('first hole');
+if (pad) await hop(200); else { await down(); await move(-60, 0); await move(0, -80); await wait(450); await up(); } await till((q) => q.g); await wait(300); await shot('first-hop'); await till((q) => q.whole.includes(false)); await wait(250); await shot('rides-it-down'); await wait(2300); await shot('elbow'); s = await say('first hole');
 for (let k = 0; k < 14; k++) {
   s = await st(); if (s.part === 'after') break;
   if (s.y < 1310) { await go(mid(s.whole.indexOf(false))); await till((q) => q.y > 1500, 1500); continue; }
@@ -58,7 +61,7 @@ for (let k = 0; k < 14; k++) {
 }
 await wait(350); await shot('he-laughs'); await say('all lit'); await wait(1900); await shot('lifts-him-out'); s = await till((q) => q.part === 'three', 8000); await wait(300); await shot('round-three'); await say('round three');
 // ROUND THREE: by the stairs on his side, straight up, from under the next one; the road over the top; still in the middle till it is said
-const X = (x) => 370 + x, high = async () => { let q = await st(); const side = q.x < 590 ? (v) => X(440 - v) : X; for (let k = 0; k < 14; k++) { q = await st(); const lift = 1250 - q.y; if (lift > 240) return true; if (!q.g) { await wait(40); continue; } await go(side(lift < 50 ? 354 : lift < 130 ? 337 : 298), 2500); await down(); await move(0, -80); await wait(260); await up(); await till((z) => z.g, 1500); } return false; };
+const X = (x) => 370 + x, high = async () => { let q = await st(); const side = q.x < 590 ? (v) => X(440 - v) : X; for (let k = 0; k < 14; k++) { q = await st(); const lift = 1250 - q.y; if (lift > 240) return true; if (!q.g) { await wait(40); continue; } await go(side(lift < 50 ? 354 : lift < 130 ? 337 : 298), 2500); await hop(260); await till((z) => z.g, 1500); } return false; };
 if (dies === 'dies3') { // (he knocks on the left one and stands there till his hearts are gone; every third hit costs nothing on the way)
   let low = 5; for (let k = 0; k < 14; k++) { await till((q) => q.g && !q.limp && q.mode === 'ear'); await go(400); await face(-1); await tap(); const q = await till((z) => z.hp < low || z.hp > low, 7000); if (q.hp > low) break; low = q.hp; }
   await wait(1800); await ready(); await shot('back-in-three'); const z = await say('back again');

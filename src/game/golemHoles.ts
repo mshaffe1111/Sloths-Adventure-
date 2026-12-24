@@ -2,7 +2,8 @@
  * golemHoles — HE CAN'T GET DOWN HERE, SO I HAVE TO MAKE HIM A HOLE (7-10, the Golem's second ring; the idea SCOUT-W7's, the rule and its numbers DIRECT-54's: qa-reports/DIRECT-710/round2;
  * laid for the engine by DIRECT-65). Five slabs are the floor. Where Pokey hops, the hand hops, and that slab goes: it falls straight down and lies there, low enough to walk over. Below are
  * three places to knock on (Easy two), under every other slab. THROUGH A HOLE HE REACHES THAT COLUMN AND ONE TO EACH SIDE, where the light falls; in the dark he only knocks on the slab from
- * above, politely. A slab that lies on a place covers it: one knock more. The first hole is free and cannot be missed. Pure of drawing and of the engine.
+ * above, politely. What falls on a place bursts and lies to its sides: a place is never covered, and one knock of the hand lights it (the lead, 12-23, after READ-1). A knock on a slab answers:
+ * it gives a little, dust and light fall through, and the giant's FOOT shows on it: heavier! The first hole is free and cannot be missed. Pure of drawing and of the engine.
  */
 import { RUNE } from './golemFight.ts';
 
@@ -15,7 +16,7 @@ export const HOLES = {
 } as const;
 export interface HolesRow { /** the first slab's left end, and how wide each is */ x: number; w: number }
 export interface HoleLanded { k: 'hop' | 'punch'; x: number; hit: boolean; /** he did it down there */ down: boolean; did: number; at: number }
-export type HoleEvent = { what: 'slab' | 'lies' | 'place' | 'bits'; i: number } | { what: 'tock' | 'done' } | { what: 'hurt'; x: number; free: boolean; by: 'hand' | 'slab' };
+export type HoleEvent = { what: 'slab' | 'lies' | 'bursts' | 'place' | 'bits' | 'gives'; i: number } | { what: 'tock' | 'done' } | { what: 'hurt'; x: number; free: boolean; by: 'hand' | 'slab' };
 
 export class GolemHoles {
   readonly whole: boolean[] = Array(HOLES.n).fill(true);
@@ -50,8 +51,9 @@ export class GolemHoles {
     for (const q of this.falling) {
       q.t -= dt;
       if (q.t > 0) continue;
-      this.lying[q.i] = true;
-      out.push({ what: 'lies', i: q.i });
+      const on = this.places.includes(q.i);
+      this.lying[q.i] = !on;
+      out.push({ what: on ? 'bursts' : 'lies', i: q.i });
       if (him.down && !him.safe && Math.abs(him.x - this.mid(q.i)) < this.row.w / 2 + 4) { this.hurts(this.mid(q.i), q.free || !this.met, 'slab', out); this.met = true; }
     }
     this.falling = this.falling.filter((q) => q.t > 0);
@@ -74,14 +76,13 @@ export class GolemHoles {
       out.push({ what: 'slab', i });
       return;
     }
-    if (!q.down) return;
-    if (!this.lit(i)) { this.count.tocks++; out.push({ what: 'tock' }); return; }
+    if (!q.down) { if (this.whole[i] && !q.hit) out.push({ what: 'gives', i }); return; }
+    if (!this.lit(i)) { this.count.tocks++; out.push({ what: 'tock' }, { what: 'gives', i }); return; }
     // (one knock at a time on each place, as at the first ring; and something soft in the way does not count)
     const p = this.placeAt(q.x), late = p >= 0 && q.did < this.fist[p];
     if (p >= 0) this.fist[p] = q.at;
     if (q.hit || late) return;
-    if (this.lying[i]) { this.lying[i] = false; out.push({ what: 'bits', i }); return; }
-    if (p < 0) return;
+    if (p < 0) { if (this.lying[i]) { this.lying[i] = false; out.push({ what: 'bits', i }); } return; }
     this.broken[p] = true;
     out.push({ what: 'place', i: p });
     if (this.places.every((k) => this.broken[k])) { this.done = true; out.push({ what: 'done' }); }

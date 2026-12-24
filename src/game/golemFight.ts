@@ -18,6 +18,8 @@ export const RUNE = {
   mercy: 2, same: 60,
   /** HE ASKS HIM TO BEGIN: nothing done yet and he stands so long, the giant taps the floor twice and waits; and again so long after (s) */
   asks: { after: 4, again: 6, tap: 0.42 },
+  /** HIS ITCH: so long after a copy he tries for it, for so long, and stops so far short of it; and at each crack a sigh, so long (s, px) */
+  itch: { after: 0.45, for: 1.5, short: 74, sighs: 1.5 },
   /** the ring falls so long (s) */
   falls: 1.1,
   /** THE BIG WAVE (SCOUT-W7): so long after the ring is down it comes out of the wall and takes him along to where the second round begins, and hurts nobody (s, px/s, px) */

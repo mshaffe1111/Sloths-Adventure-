@@ -7,6 +7,7 @@ import { GolemFight, RUNE, type FightEvent, type Landed } from './golemFight.ts'
 import { RING_ROW, GOLEM_RING_TOY, golemRingLayout } from './direct/golemRingHarness.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import type { GolemPiece } from './pieces/golemPiece.ts';
+import { padClear } from './padControl.ts';
 import { GolemHoles, HOLES, type HoleLanded } from './golemHoles.ts';
 import { GolemSentence, SAID, type SaidHim } from './golemSentence.ts';
 import { HANDS, HANDS2, HANDS3, holesPlay, ringPlay, saidPlay } from '../../tools/inspect/golemRing.ts';
@@ -104,14 +105,14 @@ const U = R.under, hole = (easy = false) => new GolemHoles(U, easy), AWAY = { x:
 const comes = (H: GolemHoles, q: Partial<HoleLanded> & { k: 'hop' | 'punch'; i: number }, him = AWAY, at = 10) => { const out = H.step(DT, [{ hit: false, down: true, did: at - 2, at, x: H.mid(q.i), ...q }], him); for (let t = 0; t < HOLES.fall + 0.1; t += DT) out.push(...H.step(DT, [], him)); return out.map((e) => e.what); };
 test('ring two: where he hopped the slab goes and lies below; through a hole he reaches that place and one to each side, else he only knocks from above', () => {
   const H = hole();
-  assert.deepEqual(comes(H, { k: 'punch', i: 2 }), ['tock']);
+  assert.deepEqual(comes(H, { k: 'punch', i: 2 }), ['tock', 'gives']);
+  assert.deepEqual(comes(H, { k: 'punch', i: 3, down: false }, AWAY, 12), ['gives'], 'from above too a knock is answered, and opens nothing');
   assert.deepEqual(comes(H, { k: 'hop', i: 3, down: false }), ['slab', 'lies']);
   assert.deepEqual([0, 1, 2, 3, 4].map((i) => H.lit(i)), [false, false, true, true, true]);
   assert.deepEqual(comes(H, { k: 'punch', i: 2 }, AWAY, 20), ['place']);
   assert.deepEqual(comes(H, { k: 'punch', i: 4 }, AWAY, 21), ['place']);
-  assert.deepEqual(comes(H, { k: 'hop', i: 0 }, AWAY, 22), ['slab', 'lies'], 'a hop below opens the slab over it');
-  assert.deepEqual(comes(H, { k: 'punch', i: 0 }, AWAY, 25), ['bits'], 'a slab over a place costs one knock');
-  assert.deepEqual(comes(H, { k: 'punch', i: 0 }, AWAY, 28), ['place', 'done']);
+  assert.deepEqual(comes(H, { k: 'hop', i: 0 }, AWAY, 22), ['slab', 'bursts'], 'a hop below opens the slab over it');
+  assert.deepEqual(comes(H, { k: 'punch', i: 0 }, AWAY, 25), ['place', 'done'], 'one knock lights it, whatever fell there (the lead, 12-23)');
 });
 test('ring two: nothing costs a heart the first time it comes: the first hole, the first slab on him; and the third hit running in one place', () => {
   const H = hole(), hurts = (q: Parameters<typeof comes>[1], him = AWAY, at = 10) => { const was = { ...H.count }; comes(H, q, him, at); return [H.count.hearts - was.hearts, H.count.free - was.free]; };
@@ -271,4 +272,21 @@ test('nobody begins: after four seconds the giant taps the floor twice and waits
   for (let i = 0; i < 30 * 12; i++) r.frame({});
   assert.equal(taps(), 2);
   assert.equal(g.it.hand.up, 0);
+});
+
+test('between copies he tries for his itch and stops short of it; a new deed is copied in its place, to the frame', () => {
+  const r = chairToy(GOLEM_RING_TOY, golemRingLayout, 'normal'), g = (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'copyHand') as GolemPiece;
+  const tries = () => g.told.filter((q) => q.what === 'he tries for his itch').length, hop = () => { for (let i = 0; i < 24; i++) r.frame({ right: i < 12, jump: i < 7, press: i === 0 }); };
+  hop();
+  for (let i = 0; i < 120 && !tries(); i++) r.frame({ right: i % 40 < 6, left: i % 40 > 20 && i % 40 < 27 });
+  assert.equal(tries(), 1);
+  for (let i = 0; i < 12; i++) r.frame({});
+  hop();
+  for (let i = 0; i < 40 && !g.it.todo.length; i++) r.frame({});
+  const q = g.it.todo[0], n = g.it.count.copied; assert.ok(q, 'it is remembered');
+  for (let i = 0; i < 90 && g.it.count.copied === n; i++) r.frame({});
+  assert.ok(Math.abs(g.it.t - q.at) < 2 * DT && Math.abs(g.it.hand.x - q.x) < 2, `at ${g.it.t.toFixed(2)} for ${q.at.toFixed(2)}, x ${g.it.hand.x.toFixed(0)} for ${q.x.toFixed(0)}`);
+});
+test('on the buttons the floor stands over the top of Kick, on every phone', () => {
+  for (const h of [568, 640, 720, 780, 844, 932]) { const b = Math.max(54, Math.min(80, 0.15 * h)), kick = h - 2.45 * b - (h > 700 ? 34 : 10); assert.ok(padClear(h) * h <= kick - 6 && padClear(h) > 0.55, `${h}: ${(padClear(h) * h).toFixed(0)} for ${kick.toFixed(0)}`); }
 });

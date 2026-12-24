@@ -25,6 +25,15 @@ export const PAD = {
 } as const;
 
 /**
+ * HOW FAR DOWN AN UPRIGHT SCREEN IS FREE OF THE BUTTONS (0..1), a screen `h` css px tall: the top of Kick, the highest of them (PadController.tsx: --b, 1.45 + 1 of it from the foot), a little air, and
+ * what a tall phone keeps free at its own foot. A room whose floor stands there has nothing under a thumb (READ-1 on 7-10, 12-23)
+ */
+export function padClear(h: number): number {
+  const b = Math.max(54, Math.min(80, 0.15 * h));
+  return 1 - (2.45 * b + (h > 700 ? 34 : 10) + 8) / h;
+}
+
+/**
  * on a trunk or a liana: a push this far up (upDy) that leans 45 degrees or more over (as far across as up) leaps off that way (-1, 1);
  * 0 for anything else
  */
