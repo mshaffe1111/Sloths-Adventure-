@@ -1,6 +1,6 @@
 /** twoBodiesArt — the two waiting friends and their heads out of carved stone (ART-W6: twoHeadsArt.ts has the parts, heads.webp their paint); the poses and all the timing are twoBodies.ts's
  *  (ENG-STEPFOOT), as in the gray stand-in this replaces. One is round all over, one three-cornered, down to the hollow its head belongs in. The vine alone is green: only a green vine is climbed. */
-import { ease, fistUp, headLook, palmUp, seated, shoulderAt, side, TWO, vineEnd, type Pair, type TwoBodiesLaid } from './twoBodies.ts';
+import { ease, headLook, seated, shoulderAt, side, TWO, vineEnd, type Pair, type TwoBodiesLaid } from './twoBodies.ts';
 import { drawArm, drawHand, drawRoller, drawTrunk, drawVineRun, KEEPER_DEEP, SEAT, twoHeadsReady, wristOf, type HandKind } from './twoHeadsArt.ts';
 type G = CanvasRenderingContext2D;
 type P = readonly [number, number];
@@ -19,17 +19,17 @@ function plain(g: G, r: TwoBodiesLaid, p: Pair) {
     const up = TWO.sits + (TWO.stands - TWO.sits) * ease(p.up[n]), x = r.x + (n ? 1 : -1) * (TWO.neck + (TWO.close - TWO.neck) * ease(p.close));
     g.fillStyle = n ? '#a85f45' : '#a08a45'; g.beginPath(); g.roundRect(x - 114, r.floor - up, 228, up, n ? 9 : 60); g.fill();
     if (p.home(n)) { g.beginPath(); g.arc(x, r.floor - up - R + TWO.sinks, R, 0, 7); g.fill(); }
-    if (p.phase === 'holds' && p.palms[n].phase !== 'away') { g.fillStyle = '#e4dcc8'; g.fillRect(r.x + side(n) * TWO.col - TWO.half, r.floor - palmUp(p, n), TWO.half * 2, 14); }
+    if (p.held(n)) { g.fillStyle = '#e4dcc8'; g.fillRect(r.x + side(n) * TWO.col - TWO.half, r.floor - TWO.held[n], TWO.half * 2, 14); }
   }
   g.strokeStyle = '#4d7a34'; g.lineWidth = 12; g.beginPath(); g.moveTo(r.x + TWO.vine + r.lip * 58, r.sky - 2); g.lineTo(r.x + TWO.vine, r.sky + 24); g.lineTo(r.x + TWO.vine, r.floor - vineEnd(p)); g.stroke();
   g.restore();
 }
-/** the vine: over the edge's lip, down to its end; what is not drawn down yet is curled up there; it hangs a little loose till they have it. World 7's own painted liana, green (vine.py), laid along its way */
+/** the vine: over the edge's lip, down to its end; what is not drawn down yet is curled up there, and a small curl stays, so that its end is seen before their arms; it hangs a little loose till they have it. World 7's own painted liana, green (vine.py), laid along its way */
 function vine(g: G, r: TwoBodiesLaid, p: Pair, t: number) {
-  const x = r.x + TWO.vine, y0 = r.sky, end = r.floor - vineEnd(p), taut = ease(p.vine), curl = 34 * (1 - taut), foot = end + 34 * taut, loose = (1 - taut) * 5;
+  const x = r.x + TWO.vine, y0 = r.sky, end = r.floor - vineEnd(p), taut = ease(p.vine), curl = 34 - 21 * taut, foot = end + 8 * taut, loose = (1 - taut) * 5;
   const at = (y: number): number => x + Math.sin(t * 1.1 + (y - y0) / 120) * loose * Math.max(0, Math.min(1, (y - y0) / 160)), way: Array<readonly [number, number, number?]> = [];
   // (from its end up, so that its leaves keep their place on it as it comes down)
-  if (curl > 2) for (let a = 9.4; a > 0; a -= 0.22) { const q = curl * (1 - a / 11); way.push([at(foot - curl) - r.lip * (curl - Math.cos(a) * q), foot - curl + Math.sin(a) * q, Math.min(1, 0.4 + (9.4 - a) * 0.16)]); }
+  for (let a = 9.4; a > 0; a -= 0.22) { const q = curl * (1 - a / 11); way.push([at(foot - curl) - r.lip * (curl - Math.cos(a) * q), foot - curl + Math.sin(a) * q, Math.min(1, 0.4 + (9.4 - a) * 0.16)]); }
   for (let y = foot - curl; y > y0 + 34; y -= loose > 0.1 ? 26 : 70) way.push([at(y), y]);
   for (let u = 0; u <= 1; u += 0.14) { const v = 1 - u; way.push([v * v * x + 2 * u * v * (x + r.lip * 4) + u * u * (x + r.lip * 58), v * v * (y0 + 30) + 2 * u * v * (y0 - 14) + u * u * (y0 - 2), u < 0.5 ? 1 : 1.55 - u * 1.1]); }
   drawVineRun(g, way);
@@ -38,7 +38,7 @@ function vine(g: G, r: TwoBodiesLaid, p: Pair, t: number) {
 /** the two of them, whole or not, sitting, standing, holding out their palms, holding the vine, asleep; `came`: how each head lay in its hand; `eyes`: where each looks */
 export function drawTwo(g: G, r: TwoBodiesLaid, p: Pair, came: ReadonlyArray<{ turn: number; off: number }>, eyes: ReadonlyArray<{ x: number; y: number }>, t: number) {
   if (!twoHeadsReady()) { plain(g, r, p); return; }
-  const G0 = r.floor, near = ease(p.close), offer = ease(p.out), looks = [headLook(p, 0), headLook(p, 1)] as const, over: Array<() => void> = [], fists: Array<() => void> = [];
+  const G0 = r.floor, near = ease(p.close), looks = [headLook(p, 0), headLook(p, 1)] as const, over: Array<() => void> = [], fists: Array<() => void> = [];
   g.save(); g.lineCap = 'round';
   const body = (n: 0 | 1) => {
     const d: -1 | 1 = n ? 1 : -1, x = r.x + d * (TWO.neck + (TWO.close - TWO.neck) * near), up = ease(p.up[n]), rise = (TWO.stands - TWO.sits) * up, breath = Math.sin(t * 1.3 + n * 1.9) * 1.6, q = looks[n], busy = p.home(n) ? 1 - q.climb : 1;
@@ -53,18 +53,17 @@ export function drawTwo(g: G, r: TwoBodiesLaid, p: Pair, came: ReadonlyArray<{ t
       if (!inner) go([r.x + d * TWO.home, G0 - 17], ease(busy * 1.5), 'lay', d);
       else {
         if (q.pat > 0) go([r.x - d * TWO.neck + d * 72, G0 - TWO.sits - 2 - 24 * (1 - q.pat)], Math.min(1, q.pat * 1.6), 'knee', sd);
-        const y = G0 - palmUp(p, n), px = r.x + side(n) * TWO.col, held: HandKind = n ? 'palm' : 'lay';
-        // (the round one's lies on the floor and goes up as it lies, its elbow at its waist; the other's is held up to us)
-        go([px, y], offer, held, sd, 30);
-        // (the round one's hand waits open where the vine will come; it shuts as it is there)
+        // (its palm, held out to us as a step)
+        go([r.x + side(n) * TWO.col, G0 - TWO.held[n]], ease(p.hand[n]), 'palm', sd, 30);
+        // (the round one's hand goes up close by its own head, not past his face; it waits open where the vine will come and shuts as it is there)
         const grip = ease(p.grip[n]), shut = n ? grip > 0.7 : grip > 0.6 && p.vine > 0.72;
-        go([r.x + TWO.vine - (shut ? 0 : 6), G0 - fistUp(p, n) - (shut ? 0 : 4)], grip, shut ? 'fist' : 'palm', sd, 34);
+        go([r.x + TWO.vine - (shut ? 0 : 6), G0 - TWO.fist[n] - (shut ? 0 : 4)], grip, shut ? 'fist' : 'palm', sd, n ? 34 : -48);
         // (asleep: the round one's arm lies behind its friend, round its shoulders)
         if (!n) go([r.x + TWO.close + TWO.shoulder + 2, G0 - TWO.sits - 2], near, 'knee', 1);
       }
       // (the wrist belongs to the hand as it is held now, wherever between two holds it is)
       if (free > 0.98) { const z = wristOf(kind, h[0], h[1], f); w = [z.x, z.y]; }
-      return { sh, h, w, kind, f, free, sd, tuck: inner && !n ? ease((offer - 0.3) / 0.6) * (1 - ease(p.grip[n] * 1.6)) : 0, under: inner ? Math.max(n ? offer : 0, ease(p.grip[n])) : 0, grip: inner ? p.grip[n] : 0, pat: q.pat };
+      return { sh, h, w, kind, f, free, sd, tuck: inner && !n ? ease((p.hand[n] - 0.3) / 0.6) * (1 - ease(p.grip[n] * 1.6)) : 0, under: inner ? Math.max(ease(p.hand[n]), ease(p.grip[n])) : 0, grip: inner ? p.grip[n] : 0, pat: q.pat };
     });
     const reach = (a: (typeof arms)[number]) => drawArm(g, n, a.sh[0], a.sh[1], a.w[0], a.w[1], a.sd, a.free, a.tuck, a.under), hand = (a: (typeof arms)[number]) => drawHand(g, n, a.kind, a.h[0], a.h[1], a.f), [inn, outer] = arms, home = p.home(n);
     const c = q.climb, head = () => {

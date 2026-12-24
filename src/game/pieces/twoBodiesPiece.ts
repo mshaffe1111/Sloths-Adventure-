@@ -4,7 +4,7 @@ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece
 import type { Platform, Vine } from '../types.ts';
 import { sound } from '../audio.ts';
 import { breathNow } from '../faceStone.ts';
-import { headLook, Pair, palmUp, TWO, vineEnd, type PairEvent, type TwoBodiesLaid } from '../twoBodies.ts';
+import { headLook, Pair, TWO, vineEnd, type PairEvent, type TwoBodiesLaid } from '../twoBodies.ts';
 import { drawTwo } from '../twoBodiesArt.ts';
 import { loadTwoHeads } from '../twoHeadsArt.ts';
 
@@ -40,21 +40,15 @@ export class TwoBodiesPiece implements StagePiece {
       else if (e.what === 'wakes') sound.playStoneHears();
       else if (e.what === 'stands' || e.what === 'again' || e.what === 'sits') { sound.playCrumble(); host.shake(0.15); }
       else if (e.what === 'trod') sound.playPuzzle('press');
-      else if (e.what === 'rises') sound.playStoneHears();
-      else if (e.what === 'up') sound.playLand(0.6);
+      else if (e.what === 'held') sound.playLand(0.5);
       else if (e.what === 'draws') sound.playWhoosh();
       else if (e.what === 'drawn') sound.playVineGrab();
     }
-    // (their knees while both sit there whole, never while a head may still roll past; a palm is a step while it is held out, and whoever stands on it goes with it; the vine's end where they have it)
+    // (their knees while both sit there whole, never while a head may still roll past; a palm is a step while it is held out; the vine's end where they have it)
     const sit = (pair.phase === 'waits' && pair.home(0) && pair.home(1)) || pair.phase === 'looks' || pair.phase === 'sleeps', neck = TWO.neck + (TWO.close - TWO.neck) * pair.close;
     r.laps.forEach((id, k) => { const q = this.at(host, id); if (q) { q.broken = !sit; q.x = r.x + (k ? 1 : -1) * neck - TWO.lapHalf; } });
     this.vine.bottomY = r.floor - vineEnd(pair);
-    r.palms.forEach((id, k) => {
-      const q = this.at(host, id); if (!q) return;
-      const y = r.floor - palmUp(pair, k), was = q.y;
-      q.broken = pair.phase !== 'holds' || pair.palms[k].phase === 'away'; q.y = y;
-      if (on === k && !q.broken) p.y += y - was;
-    });
+    r.palms.forEach((id, k) => { const q = this.at(host, id); if (q) q.broken = !pair.held(k as 0 | 1); });
     // (from the edge he hears them, two snores from below, and all the way to the door)
     if (pair.phase !== 'sleeps') this.snored = [0, 0];
     else for (const n of [0, 1] as const) { const [from, every, after] = TWO.snores; if (pair.t >= from + n * after + every * this.snored[n]) { this.snored[n]++; sound.playHeadSnore(n, Math.max(0, 1 - Math.hypot(p.x - r.x, p.y - r.floor) / TWO.heard)); } }
