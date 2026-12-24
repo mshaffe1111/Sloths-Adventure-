@@ -36,7 +36,7 @@ The numbers are in `headRoll.ts` (HEAD). A bad row throws in words (`headFaults`
 - **No person has played it yet.** Programs have, and a script with real touches on the built page (both ways up). How a real child takes to it is not known.
 - **I cannot hear.** The two snores (one low, one higher with a whistle) and the rumble in threes are written, not listened to.
 - *(Most hands lost the second one at the first wall in the first version, ef166d2f1. That is cured: see NOBODY IS LEFT FOR GOOD below.)*
-- **The painted heads (ART-W6) are not in yet;** these are my gray ones.
+- *(The painted heads are in since d77d36dc9: `painted-sideways.webp`, `painted-upright.webp`.)*
 - Both beds and the face are gray and code-drawn, and nobody has been asked to paint them.
 
 **The face, "both at the same time" (40 made-up hands each, Normal; how often it yawns before it opens; no heart lost by it)**
@@ -89,3 +89,18 @@ Asked for: ordinary 50 %, sure 90 %, child 33 %, fetching under 8 s. The longest
 CHECKED: 25 tests, 2,000 of 2,000 random hands, pictures both ways up. Lock 3264 of 3264 and draw check PASS on e1648f017. 11 planted faults for the new rules, all red.
 
 **Newest: 8025c2c77ceba5889d8705c179538e165b69dfb4.** No round window before he has come to the heads; sideways it keeps out of the corners where the buttons are; once both heads are taken the view is no longer this piece's. The face counted again with the new rules, Normal, 40 hands: sure 0, ordinary 0.8, child 2.5 yawns. By real touch on the built page (`tools/testlink/headsplay.mjs`), Normal, upright and sideways: both down in 55 s, CHECKED.
+
+## Painted, and the sounds by numbers (d77d36dc95dae66a018392e7dfd89df0c21f4654)
+
+Pictures: `painted-sideways.webp`, `painted-upright.webp`. ART-W6's heads, every part straight out of one picture (357 KB); my gray ones show only until it is in. Sorry after a bump, glad as it lies down in its bed. **Still gray and drawn by code: the beds, the face between them, the lamps, the bars, the stone that opens.** They need ART-W6 before Matt sees them.
+
+**THE SOUNDS. NOBODY HAS HEARD THEM.** Rendered by the game's own code (`tools/audio/headSounds.mjs`, which also writes .wav files to listen to). A plain effect of the game is about -18 dB over its loudest 0.4 s; a phone's speaker has next to nothing under 500 Hz.
+
+| | loudest 0.4 s, near / far | of it over 500 Hz |
+|---|---|---|
+| the round one's snore | -21.0 / -35.5 dB | 57 % (first version: 3 %, and as loud far as near) |
+| the three-cornered one's | -24.9 / -39.7 dB | 80 % |
+| the call from the edge | -17.9 (round), -17.7 / -27.5 dB | 42 %, 64 % |
+
+**By real touch on the built page:** Normal and Easy, the hard place upright, the ride sideways by a player who always leans AWAY from the sleeper: all down.
+**One thing that finding shows:** he who forgets his friend is QUICKER: 42 s against 55 for the ride. Each bump costs two breaths, fetching costs 5 s once. If that bothers: after the first meeting a bump could cost one second instead of two. Not done; the lead's to say.
