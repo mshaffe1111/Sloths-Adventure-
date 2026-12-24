@@ -179,6 +179,8 @@ export interface GeneratedStage {
   fireflies?: import('./fireflies.ts').FirefliesLaid[];
   /** THE HAND THAT DOES WHAT HE DID (copyHand.ts; pieces/copyHandPiece.ts; direct/lay.ts Beat.copies; ENG-W7DIG) */
   copies?: import('./copyHand.ts').CopyRow;
+  /** THE RUNE ONLY HE CAN BREAK (golemFight.ts; pieces/golemPiece.ts; direct/lay.ts Beat.fight; DIRECT-65), beside `copies` */
+  fight?: import('./golemFight.ts').FightRow;
   /** the stage is one room: the view never leaves it sideways (cameraFollow.ts roomXRange; direct/lay.ts DirectLayout.room) */
   room?: { x0: number; x1: number };
   /** THE HALLS HE DUG (dugHall.ts; pieces/dugHallPiece.ts; direct/lay.ts Beat.dug; ENG-W6LIGHTS): he holds any side of any square of it */

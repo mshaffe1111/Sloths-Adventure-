@@ -85,6 +85,7 @@ import { OPEN_DOOR_TOY, openDoorLayout } from './direct/openDoorHarness.ts';
 import { litWordToyLayout, WORDS_TOY } from './direct/litWordHarness.ts'; // ENG-W6HERD
 import { DIG_TOY, digToyLayout } from './direct/digHarness.ts'; // ENG-W7DIG
 import { GOLEM_TOY, golemToyLayout } from './direct/golemHarness.ts';
+import { GOLEM_RING_TOY, golemRingLayout } from './direct/golemRingHarness.ts'; // (DIRECT-65)
 import { SENTRY_TOY, sentryToyLayout } from './direct/sentryHarness.ts'; // ENG-W7SENTRY
 import { HEAD_TOY, HEADS_HARD, HEADS_TOY, headsHardLayout, headsToyLayout, headToyLayout } from './direct/headHarness.ts'; // ENG-W7HEAD
 import { SLAB_TOY, slabToyLayout } from './direct/slabHarness.ts'; // ENG-W7SENTRY
@@ -553,6 +554,8 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   fists: { id: FIST_TOY, layout: (s) => fistToyLayout(s), from: '7-1', cfg: { asides: false } }, // (ENG-W6LEAF)
   // (ENG-W7DIG: the giant whose hand does what he did)
   golem: { id: GOLEM_TOY, layout: golemToyLayout, from: '7-1', cfg: { asides: false } },
+  // (DIRECT-65: the Golem's whole fight, on the live 7-10's own row: his level, his scenes after it)
+  golemring: { id: GOLEM_RING_TOY, layout: golemRingLayout, from: '7-10', cfg: { asides: false, miniIndex: 10, goalWords: 'Find out what the big one wants' } },
   head: { id: HEAD_TOY, layout: headToyLayout, from: '7-1', cfg: { asides: false } },
   heads: { id: HEADS_TOY, layout: headsToyLayout, from: '7-1', cfg: { asides: false } },
   'heads-hard': { id: HEADS_HARD, layout: (s) => headsHardLayout(s), from: '7-1', cfg: { asides: false } },

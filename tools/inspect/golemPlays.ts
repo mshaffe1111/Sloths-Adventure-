@@ -11,13 +11,13 @@ import { COPY, type CopyEvent, type CopyHim } from '../../src/game/copyHand.ts';
 import type { Pad } from '../../src/game/realPlay.ts';
 
 const DT = 1 / 30;
-export interface GolemPlay { red: string[]; hops: number; punches: number; back: number; oofs: number; climbs: number; /** the longest it was over him with nothing to do there (s) */ brush: number; left: number }
+export interface GolemPlay { red: string[]; hops: number; punches: number; back: number; oofs: number; climbs: number; /** frames it scratched the giant's belly */ itch: number; /** the longest it was over him with nothing to do there (s) */ brush: number; left: number }
 const dice = (seed: number) => { let s = (seed * 2654435761) >>> 0; return () => { s = (s + 0x6d2b79f5) >>> 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
 
 /** one play of `secs`, then the walk to both walls. `loop`: the frames come from the page's own loop, slow and uneven, with a pause of some seconds in the middle */
 export function golemPlay(seed: number, setting: 'normal' | 'easy', secs = 24, loop = false): GolemPlay {
   const r = chairToy(GOLEM_TOY, golemToyLayout, setting), p = r.p, R = GOLEM_ROW, H = (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'copyHand') as CopyHandPiece, it = H.it, d = dice(seed), breath = setting === 'easy' ? 2.5 : 2;
-  const out: GolemPlay = { red: [], hops: 0, punches: 0, back: 0, oofs: 0, climbs: 0, brush: 0, left: 0 }, red = (s: string) => { if (out.red.length < 6) out.red.push(`${setting} ${seed} at ${(n * DT).toFixed(2)}: ${s}`); };
+  const out: GolemPlay = { red: [], hops: 0, punches: 0, back: 0, oofs: 0, climbs: 0, itch: 0, brush: 0, left: 0 }, red = (s: string) => { if (out.red.length < 6) out.red.push(`${setting} ${seed} at ${(n * DT).toFixed(2)}: ${s}`); };
   const book: Array<{ x: number; y: number; f: number }> = [], deeds: Array<{ k: string; n: number; x: number; y: number; f: number }> = [], came: Array<CopyEvent & { what: 'landed' }> = [];
   let n = 0, swings = 0, top: number | null = null, rose = false, mine = true, rolled = 0, brush = 0, was: CopyHim | null = null, reach = [9e9, -9e9];
   // (what the hand is told each step is seen here too, and what it says it did)
@@ -51,7 +51,9 @@ export function golemPlay(seed: number, setting: 'normal' | 'easy', secs = 24, l
     }
     // it never comes at him: but for a landing it keeps off him, or goes over his head
     const h = it.hand, q = it.todo[0], goes = q && q.at - it.t < COPY.goes, stays = it.t - it.landedAt < 0.34;
-    const over = it.awake > 0 && !goes && !stays && h.y - h.up > him.y - 80 && h.y - h.up < him.y + 60 && Math.abs(h.x - him.x) < 40;
+    if (h.act === 'scratch') { out.itch++; if (it.todo.length) red('it scratches while something is due'); }
+    // (scratching it lies on the giant's belly, behind him: he may walk past before it)
+    const over = it.awake > 0 && h.act !== 'scratch' && !goes && !stays && h.y - h.up > him.y - 80 && h.y - h.up < him.y + 60 && Math.abs(h.x - him.x) < 40;
     brush = over ? brush + dt : 0;
     out.brush = Math.max(out.brush, brush);
     return ev;
@@ -113,11 +115,11 @@ export function golemPlay(seed: number, setting: 'normal' | 'easy', secs = 24, l
 }
 
 if (process.argv[1]?.endsWith('golemPlays.ts')) {
-  const plays = Number(process.argv[2] ?? 100), from = Number(process.argv[3] ?? 1), sum = { plays: 0, hops: 0, punches: 0, back: 0, oofs: 0, climbs: 0, red: 0 };
+  const plays = Number(process.argv[2] ?? 100), from = Number(process.argv[3] ?? 1), sum = { plays: 0, hops: 0, punches: 0, back: 0, oofs: 0, climbs: 0, itch: 0, red: 0 };
   let brush = 0;
   for (const s of ['normal', 'easy'] as const) for (let k = 0; k < plays; k++) {
     const q = golemPlay(from + k, s, 24, k % 2 === 1);
-    sum.plays++; sum.hops += q.hops; sum.punches += q.punches; sum.back += q.back; sum.oofs += q.oofs; sum.climbs += q.climbs > 0 ? 1 : 0; sum.red += q.red.length ? 1 : 0; brush = Math.max(brush, q.brush);
+    sum.plays++; sum.hops += q.hops; sum.punches += q.punches; sum.back += q.back; sum.oofs += q.oofs; sum.climbs += q.climbs > 0 ? 1 : 0; sum.itch += q.itch > 0 ? 1 : 0; sum.red += q.red.length ? 1 : 0; brush = Math.max(brush, q.brush);
     if (q.red.length && sum.red < 8) console.log(q.red.join('\n'));
   }
   console.log(JSON.stringify({ ...sum, brush: Number(brush.toFixed(2)) }));

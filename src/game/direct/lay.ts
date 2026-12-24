@@ -539,6 +539,8 @@ export interface Beat extends Omit<FeastBeat, 'cloths'>, Omit<RudeBeat, 'cloths'
   theV?: VRow[];
   /** THE HAND THAT DOES WHAT HE DID (World 7's boss, copyHand.ts, ENG-W7DIG): its room, its floor, where it lies at first, the vine. One on a level. Checked */
   copies?: CopyRow;
+  /** THE RUNE ONLY HE CAN BREAK (7-10, golemFight.ts, DIRECT-65): in the same beat as `copies`. The wall it is in, how high, and the slab that saves him once. Checked */
+  fight?: import('../golemFight.ts').FightRow;
   /** THE HALL HE DUG (World 7, dugHall.ts, ENG-W6LIGHTS): a picture dug square by square, out in the hall at its true size, a square 320 by 140. `y` is the hall's
    *  floor (the top of row 1); its solid blocks are laid here, a bank at each side of it is the level's own. One on a level. Checked (dugFaults) */
   dug?: DugHall;
@@ -1265,6 +1267,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const fireflies: FirefliesLaid[] = []; // (ENG-W6LIGHTS)
   const lunch: LunchRow[] = [], sitters: SitRow[] = [], naps: NapRow[] = []; // (ENG-W6BASKET)
   const theV: VRow[] = []; // (ENG-W6A)
+  let fight: Beat['fight']; // (7-10)
   let nightTree: NightTreeLaid | undefined; // (ENG-W6LIGHTS)
   const beams: BeamLaid[] = []; // (ENG-W6LIGHTS)
   let copies: CopyRow | undefined; // (ENG-W7DIG)
@@ -1759,6 +1762,13 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
       if (copies) throw new Error(`direct level ${config.id}: two hands that do what he did: one on a level`);
       if (!(q.x1 - q.x0 >= 300 && q.lies > q.x0 && q.lies < q.x1 && (!q.vine || (q.vine.x > q.x0 && q.vine.x < q.x1)))) throw new Error(`direct level ${config.id}: the hand that does what he did: a room 300 wide at least, and it and the vine inside`);
       copies = q;
+    }
+    if (b.fight) {
+      const q = b.fight, S = q.slab;
+      if (!b.copies) throw new Error(`direct level ${config.id}: the rune only he can break: in the beat of the hand that does what he did`);
+      if (!(S.x1 - S.x0 >= 100 && S.x0 > b.copies.x0 && S.x1 < b.copies.x1 && Math.min(Math.abs(S.x0 - (q.side < 0 ? b.copies.x0 : b.copies.x1)), Math.abs(S.x1 - (q.side < 0 ? b.copies.x0 : b.copies.x1))) >= 160)) throw new Error(`direct level ${config.id}: the rune only he can break: its slab, x ${S.x0}-${S.x1}, 100 wide at least and 160 px off the rune's wall`);
+      if (b.copies.vine && Math.abs(b.copies.vine.x - (q.side < 0 ? b.copies.x0 : b.copies.x1)) < 120) throw new Error(`direct level ${config.id}: the rune only he can break: a vine hangs before it`);
+      fight = q;
     }
     // [ENG-W6LIGHTS]
     if (b.dug) {
@@ -2328,7 +2338,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     ...(rings.length ? { ringsUp: rings } : {}), // (ENG-W6A)
     ...(fireflies.length ? { fireflies } : {}), // (ENG-W6LIGHTS)
     ...(dugs.length ? { dug: dugs } : {}), // (ENG-W6LIGHTS)
-    ...(copies ? { copies } : {}), ...(L.room ? { room: L.room } : {}), // (ENG-W7DIG)
+    ...(copies ? { copies } : {}), ...(fight ? { fight } : {}), ...(L.room ? { room: L.room } : {}), // (ENG-W7DIG)
     ...(L.hours ? { hours: L.hours } : {}), // (ENG-LIGHT)
     ...(L.dotAway ? { dotAway: true as const } : {}), // (ENG-W6LIGHTS)
     ...(L.shrineQuiet ? { shrineQuiet: true as const } : {}), // (ENG-W6A)
