@@ -30,7 +30,7 @@ The numbers are in `headRoll.ts` (HEAD). A bad row throws in words (`headFaults`
 
 # TWO HEADS, ONE SLOTH (Matt's pick for 7-4; toys 7-41 the ride with both, 7-42 the hard place alone)
 
-`git fetch reference/qa-reports/ENG-W7HEAD/w7heads2.bundle local-w7head` (49907b3ca, on version 2 of World 7's one base; it holds the sentries' last commit too). Pictures: `two-heads-sideways.webp`, `two-heads-upright.webp`, gray.
+`git fetch reference/qa-reports/ENG-W7HEAD/w7heads2.bundle local-w7head` (ef166d2f149801808815345a57474488bda295b2, on version 2 of World 7's one base; it holds the sentries' last commit too). Pictures: `two-heads-sideways.webp`, `two-heads-upright.webp`, gray.
 
 **Worst first**
 - **Nobody has played it by finger yet,** and there is no toy page for it yet. The hands below are programs I made up; how a real child takes to it is not known.
@@ -62,7 +62,7 @@ So near-and-far STAYS: it is the easier one, not the harder, because whoever sen
 | Never one on or in the other, never out of its floor; it waits at the edge till there is room | CHECKED, every frame of 2,000 random hands |
 | Never lost: a vine under every opening, a wall at every closed end, checked as the level is laid | CHECKED |
 | Easy: the empty one waits at the edge of each floor till he is on that floor or below | CHECKED |
-| Out of the picture: a round window at that edge and height, its eyes open or shut | CHECKED |
+| Out of the picture: a round window at that edge and height, its eyes open or shut. (It was drawn too small and in the wrong place whenever the view had zoomed out; found in my own pictures, cured, and the same in 7-5 window for the friends) | CHECKED |
 | A fall between two that roll: a heart on Normal, none on Easy, and he stands on the floor | CHECKED |
 | Put back at a flag: both sleep on his floor; a shut landing is whole again | CHECKED |
 | **2,000 random hands,** 20 s each, put back now and then: both heads can always still be brought down | CHECKED, 2,000 of 2,000 (`npx tsx tools/inspect/headsPlay.ts --hands 1-2000`) |
