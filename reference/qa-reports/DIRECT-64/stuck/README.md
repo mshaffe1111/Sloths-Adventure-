@@ -44,3 +44,22 @@ In 50 of 2,052 hops on the engine, none on Normal; eight tries on the page did n
 
 `tools/stuckplay.ts` (the level's own hand plays it whole, another thumb takes the pad every few seconds) and `tools/stuckbot.ts` (the same with the first-time player, for 7-8 and 7-3): for places
 stuckcheck cannot come to. They need tools/inspect/wayHands.ts, which is in t-eng-w6a and not on this branch: copy them into tools/engine there. Results for World 7 follow.
+
+## World 7 again, where the finder could not go (12-24, on t-eng-w6a at ca0a30f00f4d3f1a95e5b0e86e9258440adf37f5; `w7-play-ca0a30f00/`)
+
+Nobody is put anywhere: the level's own hand (or its bot) plays from the first step, and another thumb takes the pad every few seconds for 3 to 9 s: runs one way with double jumps, stands, goes down, does anything.
+**No place found that he cannot leave.**
+
+| Level | Runs, both settings | Thumb taken | Came to the door |
+|---|---|---|---|
+| 7-9, all halls and the brow | 150 | 2,261 | 150 |
+| 7-6, all its digs | 144 | 2,525 | 144. In 11 dug halls or so its hand hung on a root and did nothing; any thumb got him out every time, in 2 to 8 minutes |
+| 7-8, the room at y 1,530 to 2,240 with the rest | 54 (the first-time player, grown and child) | 995 | 54, never helped on |
+| 7-4 | 48 | 691 | 48 |
+| 7-5 | 72 (Normal 48, Easy 24) | 1,228 | 72 |
+| 7-3 | 24 (its bot) | 779 | all, but 14 only after the bot had helped itself on: it dithers at the foot of the last ladder and falls back at the ten. From there any thumb alone, 12 times of 12, was up on the last road in 15 to 168 s |
+
+7-3's shaft (x 3,794 to 3,964, y 1,220): looked at on eight real runs (`tools/drop73.ts`): his own chair waits at y 689 and goes down with him to y 1,000, level with the road, never lower. Its foot at y 1,220
+is not to be reached in play.
+NOTHING LEARNED this way of 7-1, 7-2 and 7-7: their hands stop when they are thrown off their way. Those three were searched whole by the finder (above). 7-10's fight: DIRECT-65's.
+A first count of 7-5 Normal (16 of 24 not home) was the tool's: RealPlay has no way back from a life lost, he fell on for ever. Hearts are filled up now.

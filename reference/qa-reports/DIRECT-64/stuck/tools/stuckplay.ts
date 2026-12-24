@@ -1,7 +1,7 @@
 /**
  * IS THERE A PLACE HE CANNOT GET OUT OF, WHERE THE WAY ON IS A RIDE OR A ROOM TO BE SOLVED? (DIRECT-64, the lead 12-24: "start the finder from places a real run has stood in, never put him there".)
  * stuckcheck.ts puts pieces back before each move and solves nothing, so it never gets past the first ride of 7-9 or the first dig of 7-6. Here the level's own hand plays it from the first step
- * (tools/inspect/wayHands.ts), and every few seconds somebody takes the thumb from it for 3 to 9 s: runs one way with double jumps, stands, goes down, or does anything. Nothing is put back. Then the
+ * (tools/inspect/wayHands.ts), and every few seconds somebody takes the thumb from it for 3 to 9 s: runs one way with double jumps, stands, goes down, or does anything. Nothing is put back, and his hearts are filled up (RealPlay has no way back from a life lost). Then the
  * hand goes on from where he is. The hand may not know a place it never makes itself: where it does nothing for a minute any thumb tries for ten, till he stands farther along (to the right: for levels
  * that go right) than ever before. Where that fails too, and where the run does not come to the door, it is a SUSPICION, to be stood in.
  *   npx tsx tools/engine/stuckplay.ts 7-9 [normal|easy] [--runs 12] [--every 12] [--part 1/3] [--seed 40 (that one run, told in full)]
@@ -17,7 +17,7 @@ for (const seed of only ? [+only] : Array.from({ length: runs }, (_, k) => k + 1
   const where = (r: RealPlay) => `${Math.round(r.p.x)},${Math.round(r.p.y)}`;
   const q = handRun(id, set as never, 'quick', 1 + (seed % 5), (r) => {
     t += 1 / 30; const w = where(r); if (w === last) still += 1 / 30; else { still = 0; last = w; }
-    if (busy) return;
+    r.p.hp = r.p.maxHp; if (busy) return;
     if (r.p.grounded) far = Math.max(far, r.p.x);
     // (the hand does nothing for a whole minute: any thumb, till he stands farther along the level than ever before, for ten minutes at the most; then the hand again)
     if (still > 60) {
