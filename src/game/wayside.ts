@@ -21,7 +21,6 @@
  *   - each line shows once ever (per stage), so a replay is quiet
  */
 
-import { findForStage } from './finds.ts';
 import { ctestEnabled } from './playRecorder.ts';
 
 /** where a stage's line is due: at the start, halfway, near the exit, or `on` a moment of play its data names (StageWay.on) */
@@ -102,6 +101,8 @@ const dot = (at: WayAt, text: string): StageWay => ({ at, who: 'Dot', text });
 const pokey = (at: WayAt, text: string): StageWay => ({ at, who: 'Pokey', text });
 const petal = (at: WayAt | WayBox, text: string): StageWay => ({ at, who: 'Petal', text });
 const flicker = (at: WayAt, text: string): StageWay => ({ at, who: 'Flicker', text });
+/** Flicker's line on a moment of play (StageWay.on) */
+const flickerOn = (on: string, text: string): StageWay => ({ at: 'on', on, who: 'Flicker', text });
 /** Dot's line on a moment of play (StageWay.on) */
 const dotOn = (on: string, text: string): StageWay => ({ at: 'on', on, who: 'Dot', text });
 /** Pokey's line on a moment of play (StageWay.on) */
@@ -235,18 +236,18 @@ export const WAYSIDE: Record<number, WorldWay> = {
     each: true,
   },
   // the mangrove: noon, black water that looks back, and Dot gone after the Last Note (stage 5)
-  // 1 The Root Maze · 2 Flat Water · 3 Root to Root · 4 Low Tide · 5 The Spear · 6 Before Noon · 7 Through the Roots · 8 Stilt Climb · 9 Blackwater
+  // 1 The Root Maze · 2 Flat Water · 3 Root to Root · 4 Low Tide · 5 The Spear · 6 Lights in the Roots · 7 The Old Mill · 8 Stilt Climb · 9 Blackwater
   6: {
     stages: {
-      2: dot('start', 'The gray doesn\'t scare me. What lives in it has opinions.'),
-      3: dot('half', 'From up here the water looks like a mirror. It looks back, mostly.'),
-      5: dot('start', 'I\'m saving a joke for the halfway. A real one. Don\'t let me forget it.'),
       // (Flicker lights the roots from here on: STORY-REVIEW-2026-10-27.md item 6, word for word)
-      6: flicker('start', 'Don\'t look at me. Look where I\'m lighting.'),
-      7: petal('half', 'The sealed note sits in the satchel. He doesn\'t touch it. He knows exactly where it is.'),
+      // (6-6 is hand-made, direct/level66.ts: he says it as he sits down in the first pod he is called to; the lead, 12-23)
+      6: flickerOn('fireflies:called', 'Don\'t look at me. Look where I\'m lighting.'),
+      // (from the bank by the first raft on, up the shaft and along the channel: no lesson comes there. Half way he was in the swings, and theirs took it down in 4 plays of 8;
+      //  directLevel67.test.ts holds the bank there)
+      7: petal({ x0: 5124, x1: 7220, y0: 1230, y1: 1430 }, 'The sealed note sits in the satchel. He doesn\'t touch it. He knows exactly where it is.'),
       // (on the shelf of beat 8, both settings: DIRECT-68's test holds the shelf there)
       8: petal({ x0: 1815, x1: 2136, y0: 1170, y1: 1170 }, 'He saves Dot\'s spot. Flicker takes it. Roomy, for a firefly.'),
-      9: pokey('start', 'Blackwater. Dot would have a name for it. Something rude. I\'m trying to think of one for her.'),
+      // (9: none. 6-9 is hand-made, direct/level69.ts, and says it itself as he comes under the dark lid; the lead, 12-23)
     },
     hurt: [
       hDot('The water\'s watching. Don\'t give it anything to talk about.', 1, 5),
@@ -393,20 +394,19 @@ export function dotPresent(world: number, mini: number): boolean {
 }
 
 /**
- * does this stage hide a find in a Hush Fern (a keepsake in stage 5 (3 in World 4), a book in stage 8, Dot's lost pocket in stage 6 of
- * Worlds 4-9, the Notch in 1-4)? A note hangs in Meeca's bell and the snail is out in the open: neither is in a fern.
+ * the find this stage hides in a Hush Fern, by its id; undefined: it hides none. Read off what the level LAYS (a find laid `hidden` is one he
+ * crouches for beside a fern, types.ts), never off a list of stages: so nobody can say a plant is odd where no fern stands (the lead, 12-23: 6-6's
+ * feather lies in plain sight, and Pokey sent the player to look for a plant that was not there)
  */
-export function hidesFern(world: number, mini: number): boolean {
-  const f = findForStage(world, mini);
-  return !!f && f.kind !== 'note' && f.kind !== 'snail';
+export function fernFind(laid: ReadonlyArray<{ type: string; findId?: string; hidden?: boolean }>): string | undefined {
+  return laid.find((c) => c.type === 'find' && c.hidden)?.findId;
 }
 
 /**
- * The hint at the very start of a stage that hides a fern: it does not say where, or what to do, only that one plant is not like the
- * others. Whoever is with Pokey says it (Dot, or Pokey's own thought when Dot is away).
+ * The hint at the very start of a stage that hides a fern (WayProbe.fernOpen, off fernFind): it does not say where, or what to do, only that one
+ * plant is not like the others. Whoever is with Pokey says it (Dot, or Pokey's own thought when Dot is away).
  */
-export function fernLine(world: number, mini: number): WayLine | undefined {
-  if (!hidesFern(world, mini)) return undefined;
+export function fernLine(world: number, mini: number): WayLine {
   return dotPresent(world, mini)
     ? { who: 'Dot', text: 'One of these plants looks different from the rest. I wonder what it means.' }
     : { who: 'Pokey', text: 'One of the plants here looks different from the rest. I wonder what it means.' };
@@ -487,7 +487,7 @@ export function dueLine(p: WayProbe): { flag: WayFlag; line: WayLine & { more?: 
   const box = wayBox(p.world, p.mini), here = !!box && standsIn(box, p.px ?? NaN, p.py ?? NaN, !p.offFeet);
   if (p.fernOpen && !p.shownF && (box ? here && p.shownL && !p.lineUnread : p.playedMs >= START_AFTER_MS)) {
     const line = fernLine(p.world, p.mini);
-    if (line && !hers(p, line)) return { flag: 'F', line };
+    if (!hers(p, line)) return { flag: 'F', line };
   }
   if (!p.offFeet && p.hurtAgoMs !== undefined && p.hurtAgoMs >= HURT_DELAY_MS && p.hurtAgoMs <= HURT_WINDOW_MS && (p.lastHurtMs ?? Infinity) >= HURT_APART_MS) {
     const said: Partial<Record<WayFlag, boolean>> = { H: p.shownH, I: p.shownI, J: p.shownJ, K: p.shownK, M: p.shownM, N: p.shownN, P: p.shownP };

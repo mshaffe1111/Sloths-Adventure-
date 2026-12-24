@@ -78,6 +78,7 @@ MEMORY: paper 1.2 MB, ink and paint of the roots 8.5, his line 21 KB (an hour of
 | Own tests, and the look back paused, gone on from, ended by a tap (`strokeBack.test.ts`, the real engine) | the commit of this line | 19 of 19, 2 of 2 |
 | Bots, kid, grown-up and child, seeds 1 to 12, both settings, after the birds' rule was widened | 3af81b0fd | 72 of 72 |
 | Lock against 769a23259 | 9291ce52d | 102 of 102 stages unchanged (`logs/lock-9291ce52d.txt`) |
+| Draw check 6-83, both shapes, bare and coloured | 9291ce52d | PASS, PASS |
 | The wider test list | 8816cd6b7 (209), 9291ce52d (51) | 260 files, 260 green |
 | World 5's share: 5-8, seeds 1 to 12, both settings, for ENG-W5JOIN | 852382d71 | 108 of 108 |
 

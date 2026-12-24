@@ -137,6 +137,8 @@ const SEE = 560;
 const said = (key: string) => `tip:${key}`;
 /** what a cake or the tray did to him stays up this long (s): the engine's 0.8 s pop-up was gone before it was read */
 export const W5_POP_LIFE = 1.6;
+/** THE STARE's view: how far ahead of him the steps are that it must keep (px), and how tall its box is at most then (px: as looking up alone, so the view opens no wider) */
+const NEXT_STEPS = 440, STARE_ROOM = 322;
 type W5Box = { x0: number; y0: number; x1: number; y1: number };
 /** a table's card is held out to him on its floor, and up to this far over it (px: a jump beside it keeps it up); never while he is under it */
 const CARD_LEVEL = 240;
@@ -398,7 +400,9 @@ export class W5Play {
     // (THE STARE: the view opens a little about him, eased with it; a room holds its own view)
     if (moon.stare > 0 && !(rooms && (rooms.at >= 0 || rooms.playing))) {
       const k = moon.stare * moon.stare * (3 - 2 * moon.stare);
-      h.frame?.({ x0: p.x - 30 - 194 * k, x1: p.x + 30 + 194 * k, y0: p.y - 95 - 215 * k, y1: p.y + 12 });
+      // (the steps he waits for stay in it: looking up alone it slid the next ones, lower than his bank, off the bottom of a sideways view, 5-8 x 6,750; READ-1)
+      const low = moon.stepsBelow(p, NEXT_STEPS), y1 = low === null ? p.y + 12 : low + 30;
+      h.frame?.({ x0: p.x - 30 - 194 * k, x1: p.x + 30 + 194 * k, y0: Math.min(p.y - 95, Math.max(p.y - 95 - 215 * k, y1 - STARE_ROOM)), y1 });
     }
   }
 
@@ -577,7 +581,9 @@ export class W5Play {
 
     // SOFT GROUND (the world's rule, w5Kit.ts SOFT): soft droops his eyes; stopped on it, he sits, held in silk until he wiggles free
     if (h.steer !== 0 || !p.grounded) this.moved = true;
-    const spans: SoftSpan[] = [...this.softPlats.filter((q) => !q.broken).map((q) => ({ x0: q.x, x1: q.x + q.width, y: q.y }))];
+    // (but for a moonflower's petal that came up under him where he stood on its bark: w5Moon.ts carrying)
+    const firm = this.moon?.carrying;
+    const spans: SoftSpan[] = [...this.softPlats.filter((q) => !q.broken && q !== firm).map((q) => ({ x0: q.x, x1: q.x + q.width, y: q.y }))];
     // (on soft at all, for the stumps and the bots; a seat only takes him once he has moved since the start or a respawn)
     const under = !p.climbing && !p.hanging ? spans.find((sp) => onSoftSpan(sp, heroMid(p), heroFeet(p), p.grounded)) : undefined;
     this.onSoftNow = !!under;

@@ -247,6 +247,8 @@ export interface StagePiece {
   lifts?(x: number, y: number): boolean;
   /** (ENG-LIGHT) what of the view this piece paints over whole and solid, behind the ground (world px, pushed onto `out`): nothing of the backdrop is drawn under it */
   covers?(host: PieceHost, out: import('./protoArt.ts').WaterCover[]): void;
+  /** (ENG-LIGHT) ... and how far down from the view's top it hangs solid before the backdrop, side to side (world y), or nothing */
+  coversTo?(host: PieceHost): number | undefined;
   /** the lights this piece cuts in the dark veil this frame (world px, pushed onto `out`): Dot's lamp (pieces/lampPiece.ts). Returns the
    *  veil's strongest strength it allows while it lights (the grotto's faint glow: 1 - LAMP.ambient), or nothing */
   veil?(host: PieceHost, out: import('./lightField.ts').VeilLight[]): number | void;

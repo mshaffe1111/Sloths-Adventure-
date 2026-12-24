@@ -40,7 +40,7 @@ export function clawBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
   const p = b.sim.p, m = MIND.get(b) ?? { since: b.t };
   MIND.set(b, m);
   // (hanging, he goes on the way he was going: a next step that lies on top of the very root he hangs from is no reason to turn round)
-  const to = b.prog.target(p, 200), hung = p.clawStill !== undefined && m.dir !== undefined;
+  const to = b.prog.target(p, 200), hung = (p.clawStill !== undefined || p.clawTurn !== undefined) && m.dir !== undefined;
   const dir: -1 | 1 = m.leap ? m.leap.dir : hung ? m.dir! : to && Math.abs(to.x - p.x) > 16 ? (to.x > p.x ? 1 : -1) : b.way < 0 ? -1 : 1;
   m.dir = dir;
   const on = (d: number): Pad => (d > 0 ? { right: true } : { left: true });
