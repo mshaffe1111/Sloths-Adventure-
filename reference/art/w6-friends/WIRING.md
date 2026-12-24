@@ -18,3 +18,13 @@ If somebody runs `standins.mjs` again, it writes the flat ones over this sheet: 
 
 **Not checked:** frame time (40 slices for each heron on the screen), drawcheck, no tests; HERON_TOP (heronTop.ts) is measured off the sheet: his head is the same picture, but the sheet's fingerprint in it is
 new, so `headTop.py` has to run again. The inventory's rows. I judged stills, not play.
+
+## Second batch (12-23, 8:30 PM): the shallows, the fish, the jackfruit, the arch
+Look: `in-6-2-shallows.jpg` (top: now; bottom left: the drawn ring and barnacles as they were), `in-6-3-arch.jpg`, `in-the-rings-toy.jpg`. $0. Made by `shallows.py` (water, barnacles) and `roots.py` (arch, fish, jackfruit, its springy root, bones, bubbles).
+**On DIRECT-62's own version (`t-direct-62` 5a0d80ebe; his `friendsPaint.ts` with `wearFriends` stays):**
+1. `friends69.webp` + `friends69.json` anew (290 KB, was 166; everything that was in it still is, by the same names).
+2. `git apply reference/art/w6-friends/shallows.patch`: `ringsArt.ts` (the rings, the hump, the splash, the drops, the fish ask for the paint too: on every stage with rings), `theVArt.ts`
+   (barnacles, fruit, stalk, wake, nose, bubble, bones, burp), `pieces/jackfruitPiece.ts` (the whole fruit and the springy root). Names and sizes are the stand-ins' own.
+3. `neighbours.webp` anew (402 KB): the arch in it is one root now. `neighboursArt.patch`: every other arch is mirrored, so two side by side are no twins.
+**The warning is as easy to see as before:** its bright line is as thick as the drawn one's or thicker (3.7 to 6.2 px, was 3.4 to 5), with one whole dark line under it all round.
+**Checked:** the real 6-2, 6-3 and the rings toy, upright and sideways, 0 page errors; `ringsUp.test.ts` and `theV.test.ts` 38 of 38. **Not checked:** frame time, drawcheck, the inventory's rows.

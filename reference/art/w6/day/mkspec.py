@@ -145,13 +145,17 @@ I = [
  G(8, 'firebed', '512x40, repeats', '8-1', 'yes: he walks on it', 'a long level bed of very many fireflies sitting close together side by side like a soft glowing plank, running the whole width of the picture, tiny round golden bodies with little folded wings, their warm lights melting into one thick even band with a clear flat top edge', 1536, 512, 3, NIGHT, 'flying far apart, gaps, stars, city lights, string of bulbs, water, leaves, faces', W8),
 ]
 assert len({i['name'] for i in I}) == len(I)
+# (struck, 12-23 8 PM, the lead: sculpted in $0 and in the levels, reference/art/w7-heads, w6-friends)
+STRUCK = {'doorhead', 'doorbody', 'headside', 'headback', 'headeye', 'headeyeside', 'doorstand', 'fish', 'fishlook', 'jackfruit', 'rootsprung', 'spear', 'arch'}
+if os.environ.get('ALSO'): STRUCK |= set(os.environ['ALSO'].split(','))
+assert STRUCK <= {i['name'] for i in I}; I = [i for i in I if i['name'] not in STRUCK]
 GATE = {1: ('manatee', ['calf']), 2: ('', []), 3: ('', []), 8: ('sleepkey', [])}  # (the first picture, Matt's to like; what else waits for his yes, beside the edits made from it)
 for r in (1, 2, 3, 8): json.dump({'gate': GATE[r][0], 'wait': GATE[r][1], 'items': [{k: v for k, v in i.items() if k not in ('run', 'game', 'level', 'on')} for i in I if i['run'] == r]}, open(f'{H}/spec-{r}.json', 'w'), indent=1)
 B8 = ('bloom', 'bloomhalf', 'bloomshut', 'firebed')  # (run 8 in two halves: Pokey first, so Matt sees him first; then the flower and the bed of lights)
 x = json.load(open(H + '/spec-8.json')); [json.dump({**x, 'items': [i for i in x['items'] if (i['name'] in B8) == b]}, open(f'{H}/spec-8{k}.json', 'w'), indent=1) for k, b in (('a', False), ('b', True))]
 # (run 1 in four: the manatee and what others are made from, so his answer to her is obeyed at once; then the edit painter: the Golem's face, the second picture Matt sees, and every edit
 # of a picture we own, those made from a take of the same part last, so there is time to pick; then the other new pictures; then the other edits)
-x = json.load(open(H + '/spec-1.json')); N = {i['name']: i for i in x['items']}; EARLY = ['manatee', 'doorhead', 'doorbody', 'heron', 'mudwall', 'noseface']
+x = json.load(open(H + '/spec-1.json')); N = {i['name']: i for i in x['items']}; EARLY = [n for n in ('manatee', 'heron', 'mudwall', 'noseface') if n in N]
 own = [n for n, i in N.items() if i.get('src', '').startswith('file:refs/')]; own = ['golemface'] + [n for n in own if n != 'golemface']; own += [n for n, i in N.items() if i.get('src', '')[14:-4] in own]
 part = {'a': EARLY, 'b': own, 'c': [n for n, i in N.items() if 'src' not in i and n not in EARLY], 'd': [n for n, i in N.items() if 'src' in i and n not in own]}
 assert sorted(sum(part.values(), [])) == sorted(N)

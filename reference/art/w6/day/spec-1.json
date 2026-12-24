@@ -18,32 +18,6 @@
    ]
   },
   {
-   "name": "doorhead",
-   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, old temple colours, weathered stone with moss and hairline cracks, one great round stone head like a big smooth ball, a cheerful old doorkeeper carved very simply: two large heavy closed eyelids, a wide quiet smile, a small round nose, no neck, no ears, no hair, the outline almost a perfect circle, warm honey-coloured sandstone, a flat cap of green moss on top, a few cracks, seen exactly from the FRONT, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
-   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, human, man, woman, real religious figure, buddha, topknot, hair curls, long earlobes, crown, halo, moai, easter island, totem, neck, body, ears, teeth, angry, gray stone, two heads",
-   "w": 1024,
-   "h": 1024,
-   "seeds": [
-    11,
-    23,
-    37,
-    51
-   ]
-  },
-  {
-   "name": "doorbody",
-   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, old temple colours, weathered stone with moss and hairline cracks, one great old stone doorkeeper sitting on the ground, with NO head: broad round shoulders, and between them on top one smooth shallow round empty hollow where a ball would sit, short thick legs stretched out in front, both heavy hands resting on its knees with the palms up, warm honey-coloured sandstone, moss in the folds, a few cracks, friendly and patient, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
-   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, human, man, woman, real religious figure, buddha, topknot, hair curls, long earlobes, crown, halo, moai, easter island, totem, head, face, neck, helmet, armour, weapon, blood, scary, broken neck, gray stone, chair",
-   "w": 1152,
-   "h": 1024,
-   "seeds": [
-    11,
-    23,
-    37,
-    51
-   ]
-  },
-  {
    "name": "heron",
    "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, muted mossy mangrove swamp colours, one tall grey-blue heron standing in exact side profile, facing LEFT, a long straight dagger bill, a flat black-capped crown, a long thin S-shaped neck held clear of the body, shaggy breast feathers, two very long thin straight yellow-brown legs side by side, dignified and a little insulted, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
    "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, water, reeds, rock, post, flying, spread wings, one leg",
@@ -435,30 +409,6 @@
    ]
   },
   {
-   "name": "spear",
-   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, muted mossy mangrove swamp colours, one long straight upright fishing spear standing vertically, a dark knotted wooden shaft, a pale leaf-shaped chipped stone point at the very top lashed on with cord, two small blue-grey feathers under the point, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
-   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, hand, two spears, arrow, bow, metal, sword, trident, diagonal",
-   "w": 512,
-   "h": 1216,
-   "seeds": [
-    11,
-    23,
-    37
-   ]
-  },
-  {
-   "name": "fish",
-   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, muted mossy mangrove swamp colours, one big silly round cross-eyed swamp fish leaping straight up out of nothing, body upright, nose to the sky, huge bulging crossed yellow eyes, thick lips, small fins spread, olive and rust brown, comical and harmless, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
-   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, water, splash, sharp teeth, scary, shark, two fish, hook",
-   "w": 896,
-   "h": 960,
-   "seeds": [
-    11,
-    23,
-    37
-   ]
-  },
-  {
    "name": "table",
    "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, muted mossy mangrove swamp colours, one long old wooden dining table standing askew on its four legs, a faded lace cloth, plates and cups set for many, one spoon missing from a row of spoons, and exactly ONE wooden chair, pushed in at the right end, everything a little muddy, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
    "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, people, food feast, many chairs, two chairs, three chairs, candles lit, room, wall, water",
@@ -502,28 +452,6 @@
     11,
     23,
     37
-   ]
-  },
-  {
-   "name": "rootsprung",
-   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, muted mossy mangrove swamp colours, one short springy green-brown root bent over low like a bow, thick at the left where it curls into nothing, thin and curled up like a spoon at its free right tip, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
-   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, leaves, snake, water, ground",
-   "w": 1152,
-   "h": 512,
-   "seeds": [
-    11,
-    23
-   ]
-  },
-  {
-   "name": "jackfruit",
-   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, muted mossy mangrove swamp colours, one big heavy ripe jackfruit, an oval lumpy yellow-green fruit covered in small blunt bumps, a short thick stalk on top, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
-   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, cut open, pieces, leaves, tree, pineapple, face, spikes",
-   "w": 768,
-   "h": 960,
-   "seeds": [
-    11,
-    23
    ]
   },
   {
@@ -767,24 +695,6 @@
    ]
   },
   {
-   "name": "fishlook",
-   "src": "file:out/pick-fish.png",
-   "prompt": "The same fish as in the picture, exactly: the same colours, outline and size, on the same flat plain background. Change only this: at the top of his leap: his body a little curved, both big crossed eyes turned toward the right, his mouth a small surprised round O",
-   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, water, splash",
-   "w": 896,
-   "h": 960,
-   "margin": 0,
-   "pad": [
-    200,
-    200,
-    200
-   ],
-   "seeds": [
-    11,
-    23
-   ]
-  },
-  {
    "name": "calfhaul",
    "src": "file:out/pick-calf.png",
    "prompt": "The same animal as in the picture, exactly: the same body, size, place, colours, outline and moss, on the same flat plain background. Change only this: it pulls with all its might: it holds the end of one thin pale vine tight in its closed mouth, the vine running up and to the right out of the picture, its eye squeezed tight shut, its little body leaning back",
@@ -809,96 +719,6 @@
    "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, flying, water, open bill",
    "w": 1152,
    "h": 832,
-   "margin": 0,
-   "pad": [
-    200,
-    200,
-    200
-   ],
-   "seeds": [
-    11,
-    23
-   ]
-  },
-  {
-   "name": "headside",
-   "src": "file:out/pick-doorhead.png",
-   "prompt": "The same round stone head as in the picture, exactly: the same stone, colours, moss, outline, size and round shape, on the same flat plain background. Change only this: it has been turned to the side: now we see it in exact side profile facing RIGHT: one closed eyelid, the small nose and half the smile at the right edge, plain round stone at the left, the same moss cap",
-   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, front view, two eyes, neck, ears",
-   "w": 1024,
-   "h": 1024,
-   "margin": 0,
-   "pad": [
-    200,
-    200,
-    200
-   ],
-   "seeds": [
-    11,
-    23
-   ]
-  },
-  {
-   "name": "headback",
-   "src": "file:out/pick-doorhead.png",
-   "prompt": "The same round stone head as in the picture, exactly: the same stone, colours, moss, outline, size and round shape, on the same flat plain background. Change only this: it has been turned right round: now we see it from BEHIND, a plain round ball of the same stone with a few cracks and the moss hanging down, no face at all",
-   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, face, eyes, nose, mouth, neck",
-   "w": 1024,
-   "h": 1024,
-   "margin": 0,
-   "pad": [
-    200,
-    200,
-    200
-   ],
-   "seeds": [
-    11,
-    23
-   ]
-  },
-  {
-   "name": "headeye",
-   "src": "file:out/pick-doorhead.png",
-   "prompt": "The same round stone head as in the picture, exactly: the same stone, colours, moss, outline, size and round shape, on the same flat plain background. Change only this: ONE eye is open now, the one at the right: big, round and warm amber with a dark middle, awake and curious; the other eye stays shut; everything else stays",
-   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, both eyes open, angry, glowing blue, neck",
-   "w": 1024,
-   "h": 1024,
-   "margin": 0,
-   "pad": [
-    200,
-    200,
-    200
-   ],
-   "seeds": [
-    11,
-    23
-   ]
-  },
-  {
-   "name": "headeyeside",
-   "src": "file:out/pick-headside.png",
-   "prompt": "The same round stone head as in the picture, exactly: the same stone, colours, moss, outline, size and round shape, on the same flat plain background. Change only this: its one eye is open now: round and warm amber with a dark middle, awake and curious; everything else stays",
-   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, front view, two eyes, angry, glowing blue",
-   "w": 1024,
-   "h": 1024,
-   "margin": 0,
-   "pad": [
-    200,
-    200,
-    200
-   ],
-   "seeds": [
-    11,
-    23
-   ]
-  },
-  {
-   "name": "doorstand",
-   "src": "file:out/pick-doorbody.png",
-   "prompt": "The same stone doorkeeper as in the picture, exactly: the same stone, colours, moss and outline, on the same flat plain background. Change only this: it is STANDING up now at its full height on its short thick legs, both long heavy arms lifted straight up above its shoulders, the two open palms side by side like a little platform; still NO head, the round empty hollow between the shoulders",
-   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, head, face, sitting, weapon",
-   "w": 1024,
-   "h": 1536,
    "margin": 0,
    "pad": [
     200,

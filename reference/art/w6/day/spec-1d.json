@@ -185,24 +185,6 @@
    ]
   },
   {
-   "name": "fishlook",
-   "src": "file:out/pick-fish.png",
-   "prompt": "The same fish as in the picture, exactly: the same colours, outline and size, on the same flat plain background. Change only this: at the top of his leap: his body a little curved, both big crossed eyes turned toward the right, his mouth a small surprised round O",
-   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, water, splash",
-   "w": 896,
-   "h": 960,
-   "margin": 0,
-   "pad": [
-    200,
-    200,
-    200
-   ],
-   "seeds": [
-    11,
-    23
-   ]
-  },
-  {
    "name": "calfhaul",
    "src": "file:out/pick-calf.png",
    "prompt": "The same animal as in the picture, exactly: the same body, size, place, colours, outline and moss, on the same flat plain background. Change only this: it pulls with all its might: it holds the end of one thin pale vine tight in its closed mouth, the vine running up and to the right out of the picture, its eye squeezed tight shut, its little body leaning back",
@@ -227,96 +209,6 @@
    "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, flying, water, open bill",
    "w": 1152,
    "h": 832,
-   "margin": 0,
-   "pad": [
-    200,
-    200,
-    200
-   ],
-   "seeds": [
-    11,
-    23
-   ]
-  },
-  {
-   "name": "headside",
-   "src": "file:out/pick-doorhead.png",
-   "prompt": "The same round stone head as in the picture, exactly: the same stone, colours, moss, outline, size and round shape, on the same flat plain background. Change only this: it has been turned to the side: now we see it in exact side profile facing RIGHT: one closed eyelid, the small nose and half the smile at the right edge, plain round stone at the left, the same moss cap",
-   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, front view, two eyes, neck, ears",
-   "w": 1024,
-   "h": 1024,
-   "margin": 0,
-   "pad": [
-    200,
-    200,
-    200
-   ],
-   "seeds": [
-    11,
-    23
-   ]
-  },
-  {
-   "name": "headback",
-   "src": "file:out/pick-doorhead.png",
-   "prompt": "The same round stone head as in the picture, exactly: the same stone, colours, moss, outline, size and round shape, on the same flat plain background. Change only this: it has been turned right round: now we see it from BEHIND, a plain round ball of the same stone with a few cracks and the moss hanging down, no face at all",
-   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, face, eyes, nose, mouth, neck",
-   "w": 1024,
-   "h": 1024,
-   "margin": 0,
-   "pad": [
-    200,
-    200,
-    200
-   ],
-   "seeds": [
-    11,
-    23
-   ]
-  },
-  {
-   "name": "headeye",
-   "src": "file:out/pick-doorhead.png",
-   "prompt": "The same round stone head as in the picture, exactly: the same stone, colours, moss, outline, size and round shape, on the same flat plain background. Change only this: ONE eye is open now, the one at the right: big, round and warm amber with a dark middle, awake and curious; the other eye stays shut; everything else stays",
-   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, both eyes open, angry, glowing blue, neck",
-   "w": 1024,
-   "h": 1024,
-   "margin": 0,
-   "pad": [
-    200,
-    200,
-    200
-   ],
-   "seeds": [
-    11,
-    23
-   ]
-  },
-  {
-   "name": "headeyeside",
-   "src": "file:out/pick-headside.png",
-   "prompt": "The same round stone head as in the picture, exactly: the same stone, colours, moss, outline, size and round shape, on the same flat plain background. Change only this: its one eye is open now: round and warm amber with a dark middle, awake and curious; everything else stays",
-   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, front view, two eyes, angry, glowing blue",
-   "w": 1024,
-   "h": 1024,
-   "margin": 0,
-   "pad": [
-    200,
-    200,
-    200
-   ],
-   "seeds": [
-    11,
-    23
-   ]
-  },
-  {
-   "name": "doorstand",
-   "src": "file:out/pick-doorbody.png",
-   "prompt": "The same stone doorkeeper as in the picture, exactly: the same stone, colours, moss and outline, on the same flat plain background. Change only this: it is STANDING up now at its full height on its short thick legs, both long heavy arms lifted straight up above its shoulders, the two open palms side by side like a little platform; still NO head, the round empty hollow between the shoulders",
-   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, head, face, sitting, weapon",
-   "w": 1024,
-   "h": 1536,
    "margin": 0,
    "pad": [
     200,

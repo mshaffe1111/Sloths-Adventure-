@@ -5,7 +5,7 @@ Matt can say yes to one without the other. **Nothing is spent. Every run is Matt
 
 | | Buys | Price | On the machine |
 |---|---|---|---|
-| **Run 1: Worlds 6 and 7** | 65 pictures. All the animals and mud of World 6; for World 7 the Golem's sleeping face, the head he rides and its body, the sentries (dust, moss in hand, bald), the three ledges, the great nose, the great hand | **$5.17 to $6.88** | 113 to 150 min |
+| **Run 1: Worlds 6 and 7** | 53 pictures (twelve struck at 8 PM: sculpted for $0, in the levels). All the animals and mud of World 6; for World 7 the Golem's sleeping face, the sentries (dust, moss in hand, bald), the three ledges, the great nose, the great hand | **$4.32 to $5.96** | 113 to 150 min |
 | **Run 3: the ten friends, and repairs** | 8 pictures: the ten stone heads, awake and asleep; and whatever of run 1 must be painted again | **$0.84 to $2.06** | 18 to 30 min, the rest is for repairs |
 | **Run 8: World 8** | 8 pictures and his walk: Pokey walking asleep, letting go of the flower, the flower, the bed of fireflies | **$1.58 to $2.75** | 35 to 57 min |
 | Run 2: World 6 nicer | 33 pictures nobody waits for: in-between faces, the mill, the river bed, the giant under 6-9, the ship's parts in paint | $2.46 to $3.67 | 54 to 74 min |
@@ -49,7 +49,7 @@ clearness at each level's own places. I shot one place, on a toy level.
 Sizes come from the engine lanes' own stand-ins (herd, basket, leaf, lights, mud, tide, stroke, claw), read from their branches this morning. A painted piece drops in by its name.
 Edits start from a picture picked in the same run, or from one we own, so an animal stays the same animal.
 
-### Run 1: everything Worlds 6 and 7 need: 65 pictures, 158 tries
+### Run 1: everything Worlds 6 and 7 need: 53 pictures, 128 tries
 | Picture | Kind | Size in the game, px | First level | Does he stand on it? | Tries |
 |---|---|---|---|---|---|
 | manatee | new | 336x176 | 6-3 | yes: 156 px of flat back, 26 over the water | 4 |
@@ -67,14 +67,10 @@ Edits start from a picture picked in the same run, or from one we own, so an ani
 | raft | new | 140x40, seven in a row | 6-5 | yes | 2 |
 | cheeks | edit | her head 60x50, its foot at the rim | 6-5 | no | 2 |
 | cheekshalf | edit | her head 60x50, its foot at the rim | 6-5 | no | 2 |
-| spear | new | 30x165 | 6-2 | no: it hurts | 3 |
-| fish | new | 104x112 | 6-1 | no: he comes up through rings | 3 |
 | table | new | 180x90 | 6-4 | no: behind him | 3 |
 | pipe | new | 400x90, repeats | 6-7 | no: he runs along beside it | 2 |
 | pod | new | 72x92 | 6-6 | no | 2 |
 | rootbars | new | 32x270 | 6-6 | no: a firefly fits through, he does not | 3 |
-| rootsprung | new | 132x40 | 6-2 | yes: it throws the fruit | 2 |
-| jackfruit | new | 60x78 | 6-2 | no | 2 |
 | lunch | new | lunch 52x46, spoon 22x64 | 6-1, 6-4 | no | 3 |
 | farstilts | new | 264x400, far away | 6-1 | no: a far view | 2 |
 | manateewide | edit | 336x176 | 6-3 | yes | 2 |
@@ -88,29 +84,21 @@ Edits start from a picture picked in the same run, or from one we own, so an ani
 | calfwide | edit | 221x113 | 6-3 | yes | 2 |
 | calfblink | edit | 221x113 | 6-3 | yes | 2 |
 | caimanwide | edit | 262x96 | 6-3 | yes: not on the open jaw | 2 |
-| fishlook | edit | 104x112 | 6-1 | no | 2 |
 | calfhaul | edit | 136x104 | 6-9 | no | 2 |
 | heronhaul | edit | 150x104 | 6-9 | no | 2 |
 | turtlesit | edit | 96x60 | 6-9 | no | 2 |
 | turtlesitshut | edit | 96x60 | 6-9 | no | 2 |
 | turtlehaul | edit | 104x66 | 6-9 | no | 2 |
-| doorhead | new | 267 across | 7-4 | yes: he trots on it as it rolls | 4 |
-| doorbody | new | 300x270, seated | 7-4 | yes: up its arms and shoulders | 4 |
-| headside | edit | 267 across | 7-4 | yes | 2 |
-| headback | edit | 267 across | 7-4 | yes | 2 |
-| headeye | edit | 267 across | 7-4 | yes | 2 |
-| headeyeside | edit | 267 across | 7-4 | yes | 2 |
-| doorstand | edit | 260x440 to its hands | 7-4 | yes: he climbs its arms | 2 |
 | sentrysleep | edit | 96 tall with the spear | 7-5 | no | 2 |
 | dustheavy | edit | 96 tall | 7-5 | no | 2 |
 | dustlight | edit | 96 tall | 7-5 | no | 2 |
 | ledges | new | three, each 84x34 | 7-2 | yes | 4 |
 | noseface | new | 370x270 and 265 wide; its nose 140 wide, 70 up | 7-2 | yes: on the upper side of the tip of its nose, nostrils under his feet | 4 |
-| ledgesawake | edit | three, each 84x34 | 7-2 | yes | 2 |
+| ledgesawake | edit | three, 84 wide | 7-2 | yes | 2 |
 | noseopen | edit | 370x270 | 7-2 | yes | 2 |
 | nosebreath | edit | 370x270 | 7-2 | yes | 2 |
 | nosesneeze | edit | 370x270 | 7-2 | no: he is in the air by then | 2 |
-| mossoff (his brow up) | edit | 96 tall with the spear, 75 to his head | 7-5, 7-8, 7-9 | no | 2 |
+| mossoff | edit | 96 tall with the spear | 7-5, 7-9 | no | 2 |
 | bald | edit | 96 tall with the spear | 7-5, 7-9 | no | 2 |
 | golemface | edit | 340x640 far off; 505 wide near | 7-1, 7-3, 7-7 | no | 3 |
 | greathand | new | 300x110 | 7-6 | yes: in its palm | 3 |
@@ -130,7 +118,7 @@ Edits start from a picture picked in the same run, or from one we own, so an ani
 | friends3shut | edit | each 58 | 7-3, 7-8 | no | 2 |
 | friends4shut | edit | each 58 | 7-3, 7-8 | no | 2 |
 
-### Run 2: World 6 nicer: 33 pictures, 75 tries
+### Run 2: World 6 nicer: 32 pictures, 72 tries
 | Picture | Kind | Size in the game, px | First level | Does he stand on it? | Tries |
 |---|---|---|---|---|---|
 | ribs | new | 512x300, repeats | 6-4 | no: behind him | 2 |
@@ -145,7 +133,6 @@ Edits start from a picture picked in the same run, or from one we own, so an ani
 | dotthree | edit | 46 tall | 6-4 | no | 3 |
 | dotasleep | edit | 46 tall | 6-4 | no | 3 |
 | mill | new | 640x420, behind | 6-7 | no: behind him | 3 |
-| arch | new | 380x190 | 6-3 | no: he hangs from it | 3 |
 | rootclimb | new | 44x255 | 6-8 | he climbs it | 3 |
 | inkarch | new | 330x220 | 6-8 | yes: a flat top | 3 |
 | weed | new | 46x84 each | 6-1 | no | 2 |
@@ -222,9 +209,9 @@ about 33 s; edits 62 s on 12-21, about 70 s on 11-14; Wan 79 to 98 s for 33 fram
 
 | Run | Pictures | Tries: new, edits | Minutes | Limit | Price |
 |---|---|---|---|---|---|
-| 1 | 65 | 84, 74 | 113 to 150 | 150 | $5.17 to $6.88 |
+| 1 | 53 | 66, 62 | 94 to 126 | 130 | $4.32 to $5.96 |
 | 3 | 8, and repairs | 12, 8 | 18 to 30 | 45 | $0.84 to $2.06 |
-| 2 | 33 | 43, 32 | 54 to 74 | 80 | $2.46 to $3.67 |
+| 2 | 32 | 40, 32 | 53 to 72 | 80 | $2.41 to $3.67 |
 | 8 | 8 and 4 walks | 6, 16 | 35 to 57 | 60 | $1.58 to $2.75 |
 
 **Left at Hugging Face:** the log stands at about $52.66 on 12-19. World 5's two runs of 12-21 are not in it (about $4.35 by their reports), so about $48. That is worked out, not

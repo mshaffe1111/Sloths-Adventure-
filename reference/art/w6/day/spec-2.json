@@ -208,18 +208,6 @@
    ]
   },
   {
-   "name": "arch",
-   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, muted mossy mangrove swamp colours, one long low arching mangrove root like a bridge, very pale cream wood, smooth and claw-worn along its under side, both feet curling and tapering off to thin tips, nothing cut, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
-   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, green, moss, leaves, water, trunk, cut wood, rings",
-   "w": 1344,
-   "h": 704,
-   "seeds": [
-    11,
-    23,
-    37
-   ]
-  },
-  {
    "name": "rootclimb",
    "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, muted mossy mangrove swamp colours, one upright climbing root, slender, pale brown bark with little knobs to hold, clear dark outline, light top edges, a curled tip at the top and a curling tapering foot at the bottom, nothing cut, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
    "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, leaves, tree, crown, cut wood, rings, ground",

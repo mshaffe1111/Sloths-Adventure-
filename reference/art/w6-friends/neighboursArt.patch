@@ -1,5 +1,14 @@
 --- a/src/game/neighboursArt.ts
 +++ b/src/game/neighboursArt.ts
+@@ -81,7 +81,7 @@
+ }
+ 
+ /** the arch he hangs from: a heavy pale root lying between two stilts, its underside worn by claws. `y`: where his hands go, `water`: the water's top */
+-export function drawArch(ctx: CanvasRenderingContext2D, x: number, y: number, water: number): void { put(ctx, 'arch', x, y, 1, water + 2); }
++export function drawArch(ctx: CanvasRenderingContext2D, x: number, y: number, water: number): void { put(ctx, 'arch', x, y, Math.floor(x / 472) & 1 ? 1 : -1, water + 2); }
+ /** her breath: going in, dashes run down to her nose; going out, they stream up all the way it lifts him, thinning at the top */
+ export function drawBreath(ctx: CanvasRenderingContext2D, b: Back, high: number, air: BreathPhase, u: number, t: number): void {
+   if (air === 'still') return;
 @@ -178,7 +178,8 @@
    ctx.globalAlpha = g;
  }
