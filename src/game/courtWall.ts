@@ -72,8 +72,8 @@ function mossOn(g: CanvasRenderingContext2D, q: CourtWall) {
   for (let j = 0, n = 0; j < rows; j += 1 + Math.floor(rnd() * 3), n++) { const m = HALL.part(n % 2 ? 'moss1' : 'moss0'), s = 0.55 + rnd() * 0.4; if (m) { const x = -INTO * 0.5 + rnd() * (q.p.width + INTO - m.w * s); g.drawImage(m.c, x, j * high + m.y * s, m.w * s, m.h * s); } }
 }
 export function drawCourtWall(g: CanvasRenderingContext2D, q: CourtWall): boolean {
-  // [ENG-W6MUD] (one carved stone, hall.py `fallen`, 104 by 54, over whatever box it was given)
-  if (q.p.stone === 'fallen') { const p = HALL.load() ? HALL.part('fallen') : null; if (p) { const kx = q.p.width / 104, ky = q.p.height / 54; g.drawImage(p.c, q.p.x + p.x * kx, q.p.y + p.y * ky, p.w * kx, p.h * ky); return true; } }
+  // [ENG-W6MUD] (one carved stone, hall.py `fallen`, 104 by 54, or `post`, 60 by 135, over whatever box it was given)
+  if (q.p.stone === 'fallen' || q.p.stone === 'post') { const post = q.p.stone === 'post', p = HALL.load() ? HALL.part(post ? 'post' : 'fallen') : null; if (p) { const kx = q.p.width / (post ? 60 : 104), ky = q.p.height / (post ? 135 : 54); g.drawImage(p.c, q.p.x + p.x * kx, q.p.y + p.y * ky, p.w * kx, p.h * ky); return true; } }
   if (!loadAsks()) return false;
   const rooted = !!q.bank?.length, M = rooted ? INTO + WALL_OUT : WALL_OUT; if (rooted && !HALL.load()) return false;
   const was = q.c; if (q.hour !== undefined && q.hour !== skyHourKey()) q.c = undefined;

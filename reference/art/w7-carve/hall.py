@@ -140,6 +140,16 @@ def _(o):
     o.over(np.zeros_like(o.rgb) + np.array((240, 231, 204)), m * smooth(8., 4., o.gy) * .95)
     for k, (x, w, h) in enumerate(((95, 13, 10), (108, 10, 7), (-13, 12, 8))): cut(o, f'M{x} 53.6 L{x + 2} {54 - h} L{x + w - 1} {56 - h} L{x + w} 53.6 Z', (116, 110, 98), 7911 + k, 4, 5, line=1.4)
     hang(o, [(16 + 26 * u, 1) for u in np.linspace(0, 1, 5)], 7921, .5, .9, 3.); hang(o, [(74 + 14 * u, 1) for u in np.linspace(0, 1, 4)], 7922, .4, .7, 2.)
+# ---- THE POST THAT STOPS HIM (level76.ts beat 4, 60 x 135, from floor to roof): a wall's end, dark at its near edges, a head and a foot, one deep band of the court's fret; and its shadow on both sides
+@part('post', -26, -4, 112, 146)
+def _(o):
+    shadow(o, o.mask('M-8 124 L68 124 L74 131 L-14 131 Z'), 0, 1., 4., .75); shadow(o, o.mask('M-3 4 L63 4 L63 134 L-3 134 Z'), 0, 0, 5., .55)
+    for k, (y, h, w, t) in enumerate(((25, 41, 50, .98), (65, 45, 50, .9))): block(o, 30 - w / 2, y, w, h, 7961 + k, t, False, 5.)
+    block(o, 1, 109, 58, 26, 7965, 1.02, False, 4.); block(o, -1.5, -.4, 63, 27, 7966, 1.12, False, 4.)
+    for d, w in (('M12 40 L12 58 L48 58 L48 34 L22 34 L22 48 L38 48', 2.2), ('M12 98 L12 78 L48 78 L48 102 L22 102 L22 88 L38 88', 2.2)): g = np.clip(o.groove(d, w, .3), 0, 1); paint(o, g, (30, 26, 24), .95)
+    # (near edges dark: he sees it stands in his way, not behind)
+    e = nd.distance_transform_edt(o.a > .9) / S; paint(o, (o.a > .5) * smooth(3.4, 1.8, np.abs(np.minimum(o.gx + .8, 60.8 - o.gx))) * (o.gy > 1) * (o.gy < 134), (20, 17, 16), .9)
+    o.over(np.zeros_like(o.rgb) + np.array((240, 231, 204)), (o.a > .9) * smooth(6.5, 3., o.gy) * (o.gy > 0) * .8); hang(o, [(4 + 24 * u, 1) for u in np.linspace(0, 1, 5)], 7967, .5, 1., 3.); hang(o, [(36 + 20 * u, 27) for u in np.linspace(0, 1, 4)], 7968, .4, .8, 1.)
 # ---- moss alone, to be hung over a joint of a wall (courtWall.ts)
 for n in (0, 1):
     @part(f'moss{n}', 0, -6, 112, 46)

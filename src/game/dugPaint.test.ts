@@ -98,6 +98,6 @@ test('7-6: whatever hangs over his road stands on something: a leg under it on g
     const under = (x0: number, x1: number, y: number) => legs.some((q) => q.x > x0 - 8 && q.x < x1 + 8 && Math.abs(q.top - y) < 60);
     for (const b of beams) if (thickOf(b) > 60) assert.ok(under(b.x0, b.x1, b.y + thickOf(b)), `${set}: the wall at ${b.x0} hangs`);
     for (const f of floors) if (f.thin && f.x1 - f.x0 < 60) assert.ok(under(f.x0, f.x1, f.y + f.thin), `${set}: the wall at ${f.x0} hangs`);
-    for (const h of houses) assert.ok(h.legs.length && h.foot > h.y1);
+    for (const h of houses) assert.ok(h.legs.length ? h.foot > h.y1 : floors.some((f) => Math.abs(f.y - h.y1) < 1 && f.x0 <= h.x0 && f.x1 >= h.x1), `${set}: the building at ${h.x0}`);
   }
 });
