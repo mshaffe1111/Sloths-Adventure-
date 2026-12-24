@@ -51,8 +51,6 @@ export interface BuiltStage extends StageDraws {
   config: { worldIndex: number; id: string; secret?: string };
   platforms: ReadonlyArray<{ type?: string; crumbleAfter?: number; drift?: { look?: string } }>;
   boss?: unknown;
-  /** a room its piece paints whole: no sky, no strips and no kit of the world's is seen in it */
-  ownLight?: true;
   proto?: (NonNullable<StageDraws['proto']> & { reveal?: { strips: RevealStrips }; w4?: { patience?: ReadonlyArray<{ kind: string }>; monkeys?: ReadonlyArray<{ collar?: true }> } }) | null;
   /** 4-8's winch-gates (pieces/gatePiece.ts) */
   winchGates?: readonly unknown[];
@@ -110,8 +108,7 @@ export function builtStageKeys(st: BuiltStage): string[] {
   }
   // (World 7's crumbling tiles, bank faces, temple walls and puzzle pieces: every stage but the guardian's lair, 7-4's slide too, whose
   // hall's temple walls came in 6 s into it)
-  // (nor a room its piece paints whole, 7-10: none of them shows there)
-  if (!st.boss && w === 7 && !st.config.secret && !st.ownLight) out.add('crumble');
+  if (!st.boss && w === 7 && !st.config.secret) out.add('crumble');
   // (World 4's watcher over a watched stretch is the Sky Sovereign herself, in her painted boss frames: engine.ts, 4-5 at 6 s)
   if (w === 4 && st.proto?.watch?.length) out.add('boss:4');
   if (st.daisyX !== undefined) out.add('meeca-standard');

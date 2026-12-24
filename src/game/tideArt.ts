@@ -9,7 +9,7 @@ import { DRY, FLOATS, MAST, mastTurn } from './tide.ts';
 import { TANK, type TankRow } from './tank.ts';
 import type { OpenWaterRow } from './openWater.ts';
 import { skyHour, skyHourKey, thin } from './skyHours.ts';
-import { bodyPast, clearFoot, drawBankToes, drawClearBody, drawClearFront, drawSand, grayFoot, WATER_FRAMES, type Bed, type WaterView, underBank, UNDER_BED } from './openWaterArt.ts';
+import { clearFoot, drawBankToes, drawClearBody, drawClearFront, drawSand, grayFoot, WATER_FRAMES, type Bed, type WaterView, underBank, UNDER_BED } from './openWaterArt.ts';
 
 /** the floats' pictures: where on the sheet, how far down the picture its deck lies (a share of its height), how much wider than its floor it is drawn */
 export const FLOAT_URL = new URL('../assets/w6/tide-floats.webp', import.meta.url).href;
@@ -38,7 +38,6 @@ export const TIDE_FRAMES = {
   rope: { w: 34, h: 110, what: 'a rope cut through, hanging from the mast\'s head, its end frayed' },
   puddle: { w: 170, h: 16, what: 'a puddle left on the wet sand' },
   gush: { w: 150, h: 140, what: 'water bursting from a hole in a wall, to the right, falling as it goes (mirrored for the left)' },
-  cap: { w: 40, h: 13, what: 'a board over a post\'s sawn end, a little wider than the post, its corners worn' },
   foam: { w: 150, h: 44, what: 'the foam where it comes down' },
 } as const;
 export type TideFrame = keyof typeof TIDE_FRAMES;
@@ -129,14 +128,6 @@ const PAINT: Record<TideFrame, (g: G, w: number, h: number) => void> = {
     g.strokeStyle = 'rgba(255, 255, 250, 0.92)'; g.lineWidth = 3; g.lineCap = 'round';
     for (const [t, e] of [[8, 10], [22, 34], [36, 62], [46, 84]] as const) { g.beginPath(); g.moveTo(0, t); g.quadraticCurveTo(w * (0.62 - t / 170), t, w - e, h); g.stroke(); }
   },
-  cap(g, w, h) {
-    g.beginPath(); g.moveTo(4, 2); g.lineTo(w - 6, 1.6); g.quadraticCurveTo(w - 1.6, 2, w - 1.8, h * 0.5); g.lineTo(w - 3.5, h - 2); g.lineTo(w * 0.4, h - 1.8); g.lineTo(3, h - 2.4); g.quadraticCurveTo(1.4, h * 0.5, 4, 2); g.closePath();
-    g.fillStyle = '#7d5c40'; g.fill();
-    g.fillStyle = 'rgba(232, 200, 158, 0.32)'; g.fillRect(5, 3, w - 12, 2.4);
-    g.strokeStyle = 'rgba(29, 21, 16, 0.5)'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(9, h * 0.62); g.lineTo(w * 0.6, h * 0.58); g.stroke();
-    g.strokeStyle = '#1d1510'; g.lineWidth = 2.4; g.lineJoin = 'round';
-    g.beginPath(); g.moveTo(4, 2); g.lineTo(w - 6, 1.6); g.quadraticCurveTo(w - 1.6, 2, w - 1.8, h * 0.5); g.lineTo(w - 3.5, h - 2); g.lineTo(w * 0.4, h - 1.8); g.lineTo(3, h - 2.4); g.quadraticCurveTo(1.4, h * 0.5, 4, 2); g.closePath(); g.stroke();
-  },
   foam(g, w, h) {
     g.fillStyle = 'rgba(244, 255, 250, 0.94)';
     for (let k = 0; k < 11; k++) { const x = 12 + k * ((w - 24) / 10), r = 7 + ((k * 5) % 7) * 1.5; g.beginPath(); g.arc(x, h - r - 2 - ((k * 3) % 4) * 3, r, 0, 7); g.fill(); }
@@ -169,7 +160,7 @@ export function warmTide(floats: readonly string[]): void {
 export function drawDeepWater(ctx: G, r: OpenWaterRow, bed: number, v: WaterView): void {
   const foot = r.y + WATER_FRAMES.clearBody.h - 1;
   if (r.kind !== 'clear' || r.y >= DRY || foot >= bed + UNDER_BED) return;
-  const x0 = Math.max(v.x0, r.x0 - Math.min(70, bodyPast(r, 'l'))), x1 = Math.min(v.x1, r.x1 + Math.min(70, bodyPast(r, 'r'))), y0 = Math.max(v.y0, foot), y1 = Math.min(v.y1, bed + UNDER_BED);
+  const x0 = Math.max(v.x0, r.x0 - 70), x1 = Math.min(v.x1, r.x1 + 70), y0 = Math.max(v.y0, foot), y1 = Math.min(v.y1, bed + UNDER_BED);
   if (x1 <= x0) return;
   const c = pic('deepFade'), f = TIDE_FRAMES.deepFade;
   if (c && foot > v.y0 && foot - f.h < v.y1) ctx.drawImage(c, 0, 0, c.width, c.height, x0, foot - f.h + 1, x1 - x0, f.h);
@@ -181,7 +172,7 @@ export function drawDeepWater(ctx: G, r: OpenWaterRow, bed: number, v: WaterView
 export function drawUnderBanks(ctx: G, r: OpenWaterRow, time: number, v: WaterView): void {
   for (const [a, b] of [[r.x0 - underBank(), r.x0], [r.x1, r.x1 + underBank()]] as const) if (b > v.x0 && a < v.x1) {
     const strip = { ...r, x0: a, x1: b };
-    drawClearFront(ctx, strip, [{ x0: a, x1: b, w0: a, w1: b, y: Math.min(r.bed, ((b === r.x0 ? r.past?.l : r.past?.r) ?? Infinity) - 8) }], time, v);
+    drawClearFront(ctx, strip, [{ x0: a, x1: b, w0: a, w1: b, y: r.bed }], time, v);
   }
 }
 /** the water is out: its sand lies there wet, a puddle here and there (the same sand as under water, so nothing changes under his feet as it comes) */
@@ -275,51 +266,18 @@ export function drawMast(ctx: G, m: MastRow, up: number, time: number, v: WaterV
   if (nest) ctx.drawImage(nest, -N.w / 2 * s, -112 * s, N.w * s, N.h * s);
   ctx.restore();
 }
-/** a tank's back: upright boards, dark and whole, each sawn at its own height, two rails across them. Baked once a size as the stage starts (warmTank) */
-const BOARDS = { over: 14, wide: 38 } as const;
-const backs = new Map<string, HTMLCanvasElement>();
-function boards(t: Pick<TankRow, 'x0' | 'x1' | 'low' | 'high'>): HTMLCanvasElement | null {
-  const w = t.x1 - t.x0 + 8, h = t.low + TANK.pit - t.high + BOARDS.over, key = `${w}|${h}`, had = backs.get(key);
-  if (had) return had;
-  if (typeof document === 'undefined') return null;
-  const c = document.createElement('canvas');
-  c.width = w * DENSITY; c.height = h * DENSITY;
-  const g = c.getContext('2d');
-  if (!g) return null;
-  g.scale(DENSITY, DENSITY);
-  g.lineJoin = g.lineCap = 'round';
-  const n = Math.max(3, Math.round(w / BOARDS.wide)), step = w / n, tops = [5, 1, 9, 3, 12, 6], woods = ['#4a3d35', '#43372f', '#4f4138', '#463a32'];
-  for (let k = 0; k < n; k++) {
-    const x = k * step, a = tops[k % tops.length], b = a + (k % 2 ? 4 : -2);
-    g.beginPath(); g.moveTo(x, h + 4); g.lineTo(x, a + 3); g.lineTo(x + step * 0.3, a); g.lineTo(x + step * 0.62, (a + b) / 2 + 3); g.lineTo(x + step, b + 2); g.lineTo(x + step, h + 4); g.closePath();
-    g.fillStyle = woods[k % woods.length]; g.fill();
-    g.save(); g.clip();
-    g.fillStyle = 'rgba(214, 186, 150, 0.1)'; g.fillRect(x, 0, 6, h);
-    g.fillStyle = 'rgba(16, 10, 8, 0.22)'; g.fillRect(x + step - 8, 0, 8, h);
-    g.strokeStyle = 'rgba(22, 15, 11, 0.38)'; g.lineWidth = 1.4;
-    for (const [u, y0, l] of [[0.3, 0.1, 0.34], [0.55, 0.3, 0.42], [0.42, 0.66, 0.28], [0.72, 0.05, 0.2]] as const) { const y = h * (y0 + ((k * 7) % 5) * 0.03); g.beginPath(); g.moveTo(x + step * u, y); g.quadraticCurveTo(x + step * (u + 0.07), y + (h * l) / 2, x + step * u, y + h * l); g.stroke(); }
-    g.restore();
-    g.strokeStyle = '#1d1510'; g.lineWidth = 2.4; g.stroke();
-  }
-  // (the rails that hold them, a nail in each board)
-  for (const y of [34, h * 0.56]) {
-    g.fillStyle = '#54453a'; g.fillRect(-4, y, w + 8, 13); g.fillStyle = 'rgba(214, 186, 150, 0.16)'; g.fillRect(-4, y + 1, w + 8, 3);
-    g.strokeStyle = '#1d1510'; g.lineWidth = 2.2; g.strokeRect(-4, y, w + 8, 13);
-    g.fillStyle = '#1d1510'; for (let k = 0; k < n; k++) { g.beginPath(); g.arc((k + 0.5) * step, y + 7, 1.8, 0, 7); g.fill(); }
-  }
-  backs.set(key, c);
-  return c;
-}
-export function warmTank(rows: readonly TankRow[]): void { backs.clear(); for (const t of rows) boards(t); }
-
 /** THE TANK (tank.ts): behind him its water and its far boards, then its raft, then its walls and gate and the water's shine. Its wood is the mast's for now */
 export function drawTank(ctx: G, t: TankRow, y: number, shut: number, speed: number, layer: 'back' | 'world' | 'front', time: number, v: WaterView): void {
   const W = TANK.wall, foot = t.low + TANK.pit;
   if (t.x1 + W < v.x0 || t.x0 - W > v.x1 || foot + TANK.floor < v.y0 || t.high - 60 > v.y1 || !floatsReady()) return;
   const top = y + FLOATS.raft.free, water = { kind: 'clear' as const, x0: t.x0, x1: t.x1, y: top, bed: foot };
   if (layer === 'back') {
-    const c = boards(t);
-    if (c) ctx.drawImage(c, t.x0 - 4, t.high - BOARDS.over, t.x1 - t.x0 + 8, foot - t.high + BOARDS.over);
+    ctx.fillStyle = 'rgba(38, 30, 24, 0.55)';
+    ctx.fillRect(t.x0, t.high, t.x1 - t.x0, foot - t.high);
+    ctx.strokeStyle = 'rgba(24, 18, 14, 0.5)'; ctx.lineWidth = 2;
+    ctx.beginPath();
+    for (let k = 1; k < 4; k++) { const x = t.x0 + ((t.x1 - t.x0) * k) / 4; ctx.moveTo(x, t.high + 6); ctx.lineTo(x, foot); }
+    ctx.stroke();
     // (its body runs 70 px on under a bank by itself: here it ends at the walls)
     drawClearBody(ctx, { ...water, x0: t.x0 + 70, x1: t.x1 - 70 }, v);
     return;
@@ -342,7 +300,4 @@ export function drawTank(ctx: G, t: TankRow, y: number, shut: number, speed: num
   wood(o, t.high, foot + TANK.floor - t.high);
   // (the gate comes up out of the wall's foot)
   if (shut > 0.02) wood(d, t.low - gate * shut, gate * shut);
-  // (every sawn end wears a board: they were cut flat)
-  const cap = pic('cap'), C = TIDE_FRAMES.cap;
-  if (cap) for (const [x, at] of [[d, t.high], [o, t.high], [d, t.low - gate - C.h + 2], [d, t.low - gate * (shut > 0.02 ? shut : 0)]] as const) ctx.drawImage(cap, x + W / 2 - C.w / 2, at - 2, C.w, C.h);
 }

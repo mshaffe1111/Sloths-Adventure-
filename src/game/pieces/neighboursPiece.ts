@@ -178,7 +178,7 @@ export class HerdRun {
       host.moment?.(onto(on.who));
       const i = l.b.indexOf(on);
       if (i >= 0) { if (this.passing) this.takeOver(on, plan); else if (i !== this.cur) { this.cur = i; this.curT = 0; this.tire(); } }
-      if (!this.started) { this.started = true; if (!this.h.row.calm) { host.moment?.(HERD_RUNS); host.shake(0.18); sound.playKnock(); } }
+      if (!this.started) { this.started = true; if (!this.h.row.calm) { host.moment?.(HERD_RUNS); host.shake(0.18); sound.playRock(); } }
     }
     this.curT += dt;
     // hanging from the arch at the end of his line: the next line comes by under him
@@ -220,7 +220,7 @@ export class HerdRun {
       this.coming = 0;
       if (Number.isNaN(this.birds)) this.birds = 0;
       host.moment?.(HERD_NEAR);
-      sound.playKnock();
+      sound.playRock();
     } else if (p.x < x0 - COMING.gone) { this.coming = NaN; return; }
     const n = Math.floor(this.coming / COMING.beat);
     this.coming += dt;

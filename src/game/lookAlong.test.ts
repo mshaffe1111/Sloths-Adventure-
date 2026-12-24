@@ -3,7 +3,6 @@
  *   it goes and comes back   as he stands at its flag: along its points, home to the very picture it left
  *   all is held              not a pixel of him, not a tick of the stage's time, nothing that runs
  *   a press ends it          a tap or a step, at once; a thumb held since before is none; what ended it is spent, a thumb still held walks him on
- *   his jump is kept         pressed after the press that ended it, on the picture's way home: he stands till it is home, then takes off (6-2 upright, 12-23: it was thrown away, and he walked off the lip)
  *   once                     never twice, never on a put-back
  *   who needs it             upright; sideways only where the row says so; nobody for whom it fits in the picture already
  *   the rows                 alongFaults throws on each bad one, in words
@@ -16,7 +15,7 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 import { layDirect, type DirectLayout } from './direct/lay.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { MARKS, MARKS_TOY, marksToyLayout } from './direct/tideHarness.ts';
-import { sayLook, ALONG, alongRow, startTravel, stepTravel, TRAVEL, travelEye, travelTime, type LookAlongRow, type Travel } from './lookAlong.ts';
+import { ALONG, alongRow, startTravel, stepTravel, TRAVEL, travelEye, travelTime, type LookAlongRow, type Travel } from './lookAlong.ts';
 import { LookAlongPiece } from './pieces/lookAlongPiece.ts';
 import { setDifficulty } from './difficulty.ts';
 import type { PieceHost } from './stagePiece.types.ts';
@@ -85,35 +84,6 @@ test('a tap or a step ends it at once; a thumb held since before does not; the p
   }, both);
 });
 
-test('a step ends it and a jump comes on its way home: he stands till the picture is home, then jumps; and a jump that ended it, alone, is still spent', () => {
-  onToy(() => {
-    for (const late of [1, 3, 6, 8]) {
-      const r = at(FLAG - 20), e = E(r);
-      assert.ok(until(r));
-      run(r, 12, {});
-      const x = r.p.x, y = r.p.y;
-      run(r, late, { right: true });
-      assert.ok(e.travelLook, `${late} frames after the step the picture is still on its way`);
-      r.frame({ right: true, press: true, jump: true });
-      for (let n = 0; e.travelLook && n < 30; n++) { r.frame({ right: true, jump: true }); if (e.travelLook) assert.ok(r.p.x === x && r.p.y === y, 'he stands while it comes home'); }
-      let up = 0, went = 0;
-      run(r, 8, { right: true, jump: true }, () => { up = Math.max(up, y - r.p.y); if (!went && up > 0) went = r.p.x - x; });
-      assert.ok(up > 60, `a jump ${late} frames after the step: he rises ${Math.round(up)} px`);
-      assert.ok(went < 40, `off the ground where he stood, not after a walk: ${Math.round(went)} px on`);
-    }
-    // (a flick that ended it, its thumb still down as the picture comes home)
-    const r = at(FLAG - 20), e = E(r);
-    assert.ok(until(r));
-    run(r, 12, {});
-    const y = r.p.y;
-    let up = 0;
-    r.frame({ press: true, jump: true });
-    while (e.travelLook) r.frame({ jump: true });
-    run(r, 6, { jump: true }, () => { up = Math.max(up, y - r.p.y); });
-    assert.equal(up, 0, 'the look\'s press, not his');
-  }, both);
-});
-
 test('once for each flag: never twice, and never as he is put back at it', () => {
   onToy(() => {
     const r = at(FLAG - 20), e = E(r);
@@ -175,11 +145,4 @@ test('the rows: each bad one throws as the level is laid, in words', () => {
   assert.throws(lay({ speed: 1900 }), /1900 px\/s/);
   assert.throws(lay({ speed: 100 }), /100 px\/s/);
   assert.throws(lay({ path: [[4000, 600]] }), /over 2\.6/);
-});
-
-test('a line that looks at what it speaks of: over to it with him still in the picture, his card up all the while; nothing moves if it is there to see already (ENG-W7DIG)', () => {
-  const up = { x: 7719, y: 2016, w: 440, h: 952 }, him = { x: 7851, y: 2540 }, at = [7660, 2405] as const, l = sayLook(at, up, him)!;
-  assert.ok(l.said); const [x, y] = l.path[0], v = { x: x - up.w / 2, y: y - up.h / 2 };
-  assert.ok(him.x < v.x + up.w - 80 && him.y < v.y + up.h - 80, 'he is in it'); assert.ok(at[0] > v.x + 100 && at[1] > v.y + 100, 'and it is');
-  assert.equal(sayLook(at, { x: 7415, y: 2242, w: 1168, h: 540 }, him), null);
 });

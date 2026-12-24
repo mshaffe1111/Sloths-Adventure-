@@ -1543,6 +1543,187 @@ const REAVER: BossDef = {
   },
 };
 
+// ───────────────────────────── 7. Stone Idol Golem ─────────────────────────────
+
+/**
+ * The painted golem drawn 1.8 times his old size is 2.07 world units to a painted pixel, so he stands about 215 tall with his hammer.
+ * Weak spots are measured off the frame he holds in each opening: dx is forward of the body's middle (negative is behind him) and dy
+ * the height above his feet at the middle of the spot.
+ */
+const GOLEM: BossDef = {
+  world: 7,
+  name: 'Stone Idol Golem',
+  // a giant of the ruins: a slow mountain of carved stone that hits very hard and very rarely
+  scale: 1.8,
+  w: 180,
+  h: 215,
+  artDy: 0,
+  speed: [40, 52, 72],
+  prefer: 320,
+  gap: [1.5, 1.1, 0.85],
+  chain: 0.25,
+  color: '#a8a29e',
+  color2: '#44403c',
+  // twenty-two hits, two hit points a hit
+  hp: 44,
+  hits: 22,
+  // His rune core shows in a different place after each move, and the glow shows where: the chest after the rockfall roar, the head after
+  // the eye beam, the back-rune after the quake, the belt-rune after the hammer smash, the belly after the spin and the shoulder after
+  // the crystal rift. While he is stuck (the fist slam) the head hangs low. The ember while he is closed up sits on the chest
+  weak: { dx: 20, dy: 120, w: 130, h: 120 },
+  weakByMove: {
+    rockfall: { dx: 23, dy: 116, w: 130, h: 120 },
+    eyeBeam: { dx: -18, dy: 140, w: 120, h: 110 },
+    quake: { dx: -31, dy: 110, w: 130, h: 110 },
+    hammerSmash: { dx: -62, dy: 72, w: 130, h: 100 },
+    hammerSpin: { dx: 0, dy: 90, w: 140, h: 110 },
+    crystalRift: { dx: -30, dy: 122, w: 120, h: 110 },
+  },
+  weakStun: { dx: 30, dy: 130, w: 130, h: 110 },
+  aimText: 'TOO TOUGH! HIT THE GLOW',
+  arenaW: 1700,
+  lair: 'golem',
+  entrance: { eye: [96, 200, 255], dark: [2, 6, 10] },
+  // the Idol Sanctum: a broken block at each end, a rune slab that drifts across the middle and a liana on the right
+  perches: [
+    { dx: 190, up: 105, w: 250 },
+    { dx: 640, up: 195, w: 230, moving: { range: 100, speed: 0.75 } },
+    { dx: 1200, up: 105, w: 250 },
+  ],
+  vines: [{ dx: 930, top: 360, bottom: 110 }],
+  // at 35% the idol on the far wall wakes and the ceiling begins to give: a spread of marked rocks, one for each stretch of the hall
+  onPhase: (phase, _b, c) => {
+    if (phase !== 3) return;
+    const span = c.arena.right - c.arena.left - 400;
+    for (let i = 0; i < 5; i++) {
+      const x = c.arena.left + 200 + (span * i) / 4;
+      dropAt(c, x, 1.4 + i * 0.1, 44, '#a8a29e', '#57534e').look = 'rock';
+    }
+    c.text('THE CEILING CRACKS!', c.arena.left + 330, c.arena.floor - 330, '#93c5fd');
+    c.shake(0.6);
+  },
+  moves: {
+    // both fists come down. They stick in the floor: free hits while it pulls them out
+    fistSlam: {
+      tell: 1.0,
+      act: 0.3,
+      rec: 0.3,
+      min: 0,
+      max: 360,
+      pose: 'slam',
+      crashText: 'FISTS STUCK!',
+      stunAfter: () => 2.4,
+      interruptible: false,
+      onAct: (b, c) => {
+        impact(b, c, 0.8, '#a8a29e');
+        const x = b.x + b.facing * (b.width / 2 + 50);
+        const h = column(c, x, 0.0001, 140, '#a8a29e', '#44403c', 0.3);
+        h.look = 'rock';
+        for (const d of [-1, 1] as const) floorWave(c, x, d, 250, '#a8a29e', '#44403c').look = 'rock';
+        b.ai!.d.crashed = 1;
+      },
+    },
+    // rocks drop from the ceiling onto marked spots
+    rockfall: {
+      tell: 0.7,
+      act: 0.25,
+      rec: 1.0,
+      pose: 'roar',
+      onAct: (b, c) => {
+        const xs = [c.px, c.px - 170, c.px + 170, c.px + (c.rnd() - 0.5) * 520];
+        for (const x of xs) {
+          const cx = Math.max(c.arena.left + 30, Math.min(c.arena.right - 30, x));
+          dropAt(c, cx, 0.9, 42, '#a8a29e', '#57534e').look = 'rock';
+        }
+      },
+    },
+    // eyes glow, then a beam along the floor: jump it
+    eyeBeam: {
+      tell: 1.0,
+      act: 1.1,
+      rec: 1.2,
+      phase: 2,
+      pose: 'fly',
+      onAct: (b, c) => {
+        // low and short: a jump (or a well-timed double jump) clears it
+        beam(c, b, 720, 16, 32, 0, 0.55, '#fde047', '#b45309').look = 'laser';
+      },
+    },
+    // stomps so hard the whole arena ripples and rocks fall
+    quake: {
+      tell: 0.8,
+      act: 0.12,
+      rec: 1.0,
+      phase: 3,
+      pose: 'slam',
+      onAct: (b, c) => {
+        impact(b, c, 0.9, '#a8a29e');
+        for (const d of [-1, 1] as const) floorWave(c, b.x + d * (b.width / 2), d, 360, '#a8a29e', '#44403c', true).look = 'rock';
+        for (const off of [-120, 140]) dropAt(c, Math.max(c.arena.left + 30, Math.min(c.arena.right - 30, c.px + off)), 0.9, 36, '#a8a29e', '#57534e').look = 'rock';
+      },
+    },
+    // the hammer comes down on the marked spot in front of him and a cluster of crystals bursts up; a wave of shards runs on along the floor
+    hammerSmash: {
+      tell: 0.95,
+      act: 0.4,
+      rec: 1.5,
+      max: 430,
+      pose: 'slam',
+      onTell: (b, c) => {
+        const x = Math.max(c.arena.left + 60, Math.min(c.arena.right - 60, b.x + b.facing * Math.min(380, Math.max(160, Math.abs(c.px - b.x)))));
+        const h = makeHazard({ kind: 'mark', x, y: c.arena.floor - 3, floorY: c.arena.floor, w: 150, h: 6, warn: 0.95, warnMax: 0.95, life: 1.0, maxLife: 1.0, color: '#ef4444', color2: '#7f1d1d' });
+        c.hazards.push(h);
+        addMark(c, b, h, 0);
+      },
+      tellTick: (b, c, dt) => trackMark(b, c, b.ai!.d.h0, dt, 0.5, 280),
+      onAct: (b, c) => {
+        const h = c.hazards.find((x) => x.id === b.ai!.d.h0);
+        const x = h ? h.x : b.x + b.facing * 260;
+        impact(b, c, 0.7, '#60a5fa');
+        const col = column(c, x, 0.0001, 170, '#60a5fa', '#1e3a8a', 0.45);
+        col.look = 'crystal';
+        col.w = 70;
+        floorWave(c, x + b.facing * 40, b.facing, 300, '#93c5fd', '#1e3a8a').look = 'rock';
+      },
+    },
+    // a spin with the hammer held out low, going after you as it turns. The hammer is knee high: jump it
+    hammerSpin: {
+      tell: 0.8,
+      act: 1.3,
+      rec: 1.3,
+      phase: 2,
+      max: 420,
+      pose: 'slam',
+      tick: (b, c, dt) => {
+        const br = b.ai!;
+        const dx = c.px - b.x;
+        b.facing = dx >= 0 ? 1 : -1;
+        const half = b.width / 2;
+        b.x = Math.max(c.arena.left + half, Math.min(c.arena.right - half, b.x + Math.max(-150 * dt, Math.min(150 * dt, dx))));
+        br.hurt = [bodyBox(b), ...bothSides(b, c, 190, 72, 0)];
+      },
+    },
+    // crystals burst up one after another along the floor in front of him, each marked first. They stand knee high: a ledge or a double jump
+    crystalRift: {
+      tell: 0.9,
+      act: 0.9,
+      rec: 1.4,
+      phase: 3,
+      pose: 'slam',
+      onAct: (b, c) => {
+        impact(b, c, 0.5, '#60a5fa');
+        for (let i = 0; i < 6; i++) {
+          const x = b.x + b.facing * (b.width / 2 + 70 + i * 150);
+          if (x < c.arena.left + 40 || x > c.arena.right - 40) break;
+          const h = column(c, x, 0.5 + i * 0.13, 90, '#60a5fa', '#1e3a8a', 0.7);
+          h.look = 'crystal';
+          h.w = 60;
+        }
+      },
+    },
+  },
+};
+
 // ───────────────────────────── 8. Night-Wing Monarch ─────────────────────────────
 
 /**
@@ -2250,7 +2431,7 @@ export const BOSS_DEFS: Record<number, BossDef> = {
   4: SOVEREIGN,
   5: QUEEN,
   6: REAVER,
-  // (none for 7: nobody strikes the Golem, his level is direct/level710.ts; DIRECT-65)
+  7: GOLEM,
   8: MONARCH,
   9: DRAKE,
   10: GENERAL,
@@ -2266,7 +2447,7 @@ export const BOSS_TIPS: Record<number, string> = {
   4: 'The Sky Sovereign is a giant of the air. Stand by a rock pillar, step off the red mark, and her dive slams into the rock. Then hit her head, or float down onto her back. Get behind a rock when she screeches.',
   5: 'The Tarantula Queen is a giant of the hollow. Jump her venom jet and step out of the web and cocoon marks. Then hit whatever glows: abdomen, fangs, eyes, or chest.',
   6: 'The Marsh Reaver is a giant of the blackwater. Jump his low spear sweep and the mud waves, duck the high swipe, then hit whatever glows: back, neck, head, or flank.',
-  7: 'He does what you did, only later. Do it, and be gone.',
+  7: 'The Stone Idol Golem is a giant of the ruins. Jump his spinning hammer, slip the crystal rift, then hit whatever glows: chest, head, back, or belly.',
   8: 'The Night-Wing Monarch is a giant bat. Jump her low rings and stay down for the high ones, then hit whatever glows: mouth, wing joint, talons, chest, head, or back.',
   9: 'The Magma Drake breathes fire at chest height, so duck or jump it. Keep off the lava geysers.',
   10: 'General Iron-Claw is the last giant. Jump his shocks and clubs, dodge the lightning columns, let him crash into a wall, then hit whatever glows: head, pauldron, mouth, foot, knuckles, cape, or belly.',

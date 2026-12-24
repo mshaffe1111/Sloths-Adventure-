@@ -17,12 +17,11 @@ import { w1World } from './worlds/w1.ts';
 import { validateStage } from '../levelCheck.ts';
 import { RealPlay } from '../realPlay.ts';
 import { setDifficulty } from '../difficulty.ts';
-import { rolledSample } from '../rolledSample.ts';
 import type { Gen2Stage, WorldKit } from './types.ts';
 import type { Drop } from './verdicts.types.ts';
 
-// (any rolled stage with soft pits will do)
-const STAGE = rolledSample('8-9', '8-5', '8-1');
+// (5-7, 5-9, then a toy of World 5's old kit, until that kit went, 12-23: any rolled stage with soft pits will do)
+const STAGE = '7-9';
 const ROW = { lesson: 'spikes', art: 'stub-spike', depth: [120, 130] as [number, number], clearStart: 900 };
 const cfg = generateAllLevels().find((c) => c.id === STAGE)!;
 /** the stage's own kit, as the game builds it */

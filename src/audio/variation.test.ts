@@ -61,7 +61,7 @@ test('hits know what they landed on', () => {
   assert.equal(materialFor('caiman'), 'scale');
   assert.equal(materialFor('spider'), 'chitin');
   assert.equal(bossMaterial(7), 'armor');
-  assert.equal(bossMaterial(2), 'guardian');
+  assert.equal(bossMaterial(2), 'generic');
   assert.deepEqual(unpackHit(0), { heavy: false, material: 'generic' });
   assert.equal(unpackHit(999).material, 'armor');
 });

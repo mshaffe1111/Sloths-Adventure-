@@ -109,9 +109,6 @@ for (const orient of ['port', 'land']) {
         lines.push(`  ✗ advanced blend ${modes.join(', ')} at ${s.site} (${s.fn}) ${s.siteText ? '| ' + s.siteText.slice(0, 90) : ''}`);
       }
     }
-    // (a stage with carved pictures: each was counted open too, or it is an error above: run.mjs)
-    const open = r.spots.filter((q) => q.picture !== undefined).length;
-    if (open) lines.push(`  ${open} carved picture${open > 1 ? 's' : ''} counted open`);
     if (r.errors?.length) lines.push(`  note: page errors: ${r.errors.slice(0, 2).join(' / ')}`);
     report.push(`${lines.some((x) => x.includes('✗')) ? '✗' : '✓'} ${name}`, ...lines);
   }
