@@ -13,7 +13,9 @@ NOT done as asked: the palm stays where it is, in the middle left; it does not c
 
 Bottom floor by touch in the real game, touches late by up to 0, 0.15 and 0.3 s: out, both ways up. Up to 0.5 s late: upright out in 78 s, sideways not out in 80 s (the script's jumps miss at that lag). One run (0.3 s, seed 5) died here for lack of memory and was not repeated.
 
-**Not run on this version:** the whole level by touch, the draw check, the whole suite, clip and paint checks.
+**The whole level by touch on this version (1108e965c, the lead's seed 5, late, flick, Normal):** out both ways up, 224 s upright, 232 s sideways, 0 hearts, 0 page errors. Draw check: pass. **Not run on it:** the whole suite, clip and paint checks.
+
+**Next, not taken yet:** ENG-LIGHT's ca020147f (`lean: true`): his slide 32 -> 25 ms a frame upright, 40 -> 28 sideways; the whole level still 1.33 over the 1.2 bar upright.
 
 ## Slow players on floor 18 (ENG-BOTS2's find, 12-23)
 
