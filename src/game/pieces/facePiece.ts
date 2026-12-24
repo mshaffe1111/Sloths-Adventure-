@@ -6,6 +6,7 @@
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { Platform } from '../types.ts';
 import { sound } from '../audio.ts';
+import { loadGolemHand } from '../golemHandArt.ts';
 import { drawGreatFinger, drawGreatPalm, drawGreatTips } from './greatHandArt.ts';
 import { FACE, GATE, breathNow, faceLook, stoneLook, shineHead, shineWalls, handTips, TIPS, SHINE, newFaceRun, stepFace, drowse, faceTop, type FaceEvent, type FaceLaid, type FaceRun } from '../faceStone.ts';
 import { drawDust, drawFaceStone, drawGate, drawGroove, drawOwnGroove, drawShine, drawWallShine } from '../faceArt.ts';
@@ -37,6 +38,7 @@ export class FacePiece implements StagePiece {
 
   constructor(readonly rows: readonly FaceLaid[]) {
     this.runs = rows.map(newFaceRun);
+    if (rows.some((l) => l.hand)) loadGolemHand('buried');
   }
 
   private find(host: PieceHost) {
