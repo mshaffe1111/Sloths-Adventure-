@@ -1,3 +1,32 @@
+# 9:40 PM: THE LAST HASH, after the lead's words of 8:59 and 9:12 PM
+
+**bd5740c972f8fdbf193c5d42927011b6f68d8fde**, three commits after 1814d2432f9948fb4e3fc0d3b9bc4a269be3ed63, on REL-52's candidate base 8c634cfbe7d47f5c5f5e93ae0014fbe10115b3f0. It builds from pushed branches alone:
+
+    git fetch origin t-eng-stepfoot t-eng-w6leaf t-eng-w6lights t-eng-w6a t-direct-59
+    git show origin/t-direct-59:reference/qa-reports/ENG-W7HALLS/w7halls-3.bundle > /tmp/w7halls-3.bundle
+    git fetch /tmp/w7halls-3.bundle w7halls-3 && git checkout FETCH_HEAD
+
+Stills, all from this hash: `app-upright.jpg`, `app-sideways.jpg` (the whole level in the real app), `feet-in-the-picture.jpg` (844 by 390, and the last two 667 by 375).
+
+1. **The bound for the sure hand is 1.3 again.** The "level gets wider" kindness is out: it made it worse.
+   **I changed the hand that measures, too:** while he is shown a part, it now walks to where level is, instead of standing idle. 500 plays: too far 1.06 (sure), 1.68 (ordinary), 5.24 (child). The hand that idles there: 1.28, 2.41 (the child not measured again). Before there was any showing: 1.23, 2.07, 5.4. So an ordinary hand that uses the pause does better than before, one that idles through it does worse.
+2. **Shown 2.8 s for the feet, 1.4 s from the second part on.** The feet stand in the picture a full second (the test holds it).
+3. **Hall 1: the three were there first,** on the piece, three fingers up and one that waits for him. Hall 2 is the foot. **Every door counts with 7-5's face, four eyes** (SCOUT-W7's ruling).
+4. **Nobody waits for ever on the great face:** about 8 s off level with no try of his, and the three walk across by themselves, once a piece.
+5. **The goal card's words** are `goalWords`, DIRECT-65's name.
+6. **Found on my own stills at 5440247cbad66a7eb0d5e29d420784212071f00c, and cured:** sideways, in the very second he is shown the feet, his head was under the board with the way. The view stopped opening at 2.5; it goes to 2.9 now, he is about a seventh smaller for that second. The test measures his head against the board on three phone sizes; it is red at 2.5 and at 2.7.
+
+**Time, whole level in the real app, arrow keys, no hop on the spot, all petals: 2:05 upright, 2:12 sideways,** no heart lost, no page error. The quickest is above 2:00, by 5 s.
+
+**CHECKED on this hash:** both plays above; 127 tests (halls, brow, sentry, HUD, held thumb), types, generality.
+**CHECKED on 5440247cbad66a7eb0d5e29d420784212071f00c** (after it only that one number and its test): lock against the base, 816 of 816 builds the same; by touch, sideways: whole, out after 150 s, thumb off 67.9 s, 3.8 s at the longest. (By touch upright it came through too, but the machine was loaded and its times say nothing.)
+**The gates:** clipcheck PASS and paintcheck part 2/3 PASS at f63ed9d3ec7e77f95a579963332b9bb5b7ec501e. Draw check there: every scenario it played passed, 1-8 sideways was not played (my disk was full). Draw check of 7-9 itself was at 832beaaab7e74bf26b8b21f536b4fa40096640ab. RUNNING on this hash: paintcheck part 0/3, draw check 1-8.
+**paintcheck part 1/3: FAIL, 352 new lines, every one of them 6-7** (side-on 'log' walls painted as bank soil). The bare base 8c634cfbe7 shows the same for 6-7 (two layouts compared, 44 lines, the same 44). It is the base's fault, not 7-9's, but it stands in REL-52's way.
+**NOT RUN:** the whole test set. No person's thumb, no real phone.
+**STILL ROUGH, for you to see:** sideways the goal card covers the three for the first seconds of hall 1, just where "they were there first" is told. On a fresh save Pokey's own lesson "Flick up to hop up or over." stands over halls 1 to 3. Marks on the hands stay till they are painted.
+
+---
+
 # 8:58 PM: after READ-2's cold read ("lovely"; the lead, 8:47 PM: passed in gray, with its eight finds as the list)
 
 **1814d2432f9948fb4e3fc0d3b9bc4a269be3ed63**, on REL-52's candidate base. It builds from pushed branches alone:
