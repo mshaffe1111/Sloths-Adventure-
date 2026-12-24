@@ -109,6 +109,8 @@ and the tenth's chair is always the far right corner. Before, he walked along th
 - **7-3 COUNTS in gray (the lead, 12-23, 11 PM), on 085ac802600b9fdca5b85da0bab252019ddfeb3e.** What is still gray, with sizes: PAINT.md.
 - **ART-W6's old court wall is in** (28901081b; the lead's yes, 11:12 PM): the gate on its arch, the shaft's wall, the mass over the last room. Looks only, no box moved. The bank's flag stands in the arch, pole and cloth whole between its piers.
   Played by touch to the door: upright 2:15, sideways 2:28 with two wrong on purpose, Easy with a slow thumb 2:35, no hearts lost. Draw check plain and with the carvings open, both ways up. Child 12 of 12, kid 14 of 14, times as before.
+- **THE SNAIL is in** (the lead, 12-24): w7_snail at x 3,746, floor 1,220 on Normal (3,621 on Easy), on the sill between the two fives, at the foot of the shaft's wall. Off the way up, under nothing that moves, a touch takes it. Dot's hint is the lead's: "The Hollow Crowns. Ten chairs, and not one is for him."
+  By touch (`crownsplay.mjs --snail`): fetched, and on to the door, upright, sideways and on Easy, no hearts lost. In gray it is a dark flower; stills/snail-* are with the gray switched off.
 - **NEXT, speed** (ENG-LIGHT, 12-23): pick their one commit ca020147f07882c331d85db9f588a3a46bc323f2 and put `lean: true` beside `gray: true` in level73.ts's layout. REPORTED by them on 1e2b0369f with the ten friends in: upright 1.25 falls to 0.58 of 4-3
   (bar 1.2); the dimmed hall behind an open carving 22 to 6.3 ms a frame. Not in yet, and not measured on the newest version. After it: the draw check with the carvings open, and a look at an open carving both ways up.
 - The giants' shins are not built.
