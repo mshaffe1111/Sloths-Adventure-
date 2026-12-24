@@ -6,7 +6,7 @@ import { ToyPage, type Toy } from './ToyPage.tsx';
 
 const TOY: Toy = {
   id: CHAIR_WALL_TOY,
-  ways: [['road', 'The whole road'], ['climb', 'The first climb'], ['down', 'And down again'], ['last', 'The last climb: ten']],
+  ways: [['road', 'The whole road'], ['climb', 'The first climb'], ['down', 'And down again'], ['channel', 'Down over the water'], ['last', 'The last climb: ten']],
   lay: (way, setting, seed) => chairWallLayout(setting, way as ChairToy, undefined, seed),
   line: 'Stand still at the carving.',
   // (on the road only at the first one: DIRECT-54)

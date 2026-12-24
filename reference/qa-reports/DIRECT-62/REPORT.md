@@ -1,7 +1,9 @@
 # DIRECT-62: 6-2 "Flat Water", the report
 
-**State (9:34 PM ET, Wed 12-23): 6-2 ACCEPTED whole by the lead on 882f5717a3b0f21b0e80707795f612c2ddf48ee1** (World 6 only, on ENG-W6A's a605098607). 7-7's own paper is `reference/design/v2/w7-7-beats.md`, its pictures and times are in `7-7/`.
-**Exact next step on 6-2:** the lock on that commit. Then nothing, unless ENG-W6A finds something.
+**State (10:56 PM ET, Wed 12-23): BOTH LEVELS DONE.** 6-2 accepted whole by the lead on 882f5717a3b0f21b0e80707795f612c2ddf48ee1 (World 6 only). **7-7 COUNTS (gray, with the painted sleepers): the lead played it whole by thumb in the real game on
+ee205ef6d67c9b2ed033bb1734ee2b72ee565af7.** Since then joined with main's release by REL-52's dedb59b60, and every check run again on the join: tests, draw check, lock, hands, thumb both ways up on both settings (`7-7/`).
+**Exact next step:** none, unless ENG-BOTS2 (wrong pushes a room) or READ-1 (a cold reading after 7-5) finds something. Then paint: ground, vines, hollows, the great hand, the arms, petals, the tree with the face, the Thorn Gate, Dot's ledge;
+and two lines in finds.ts that still put the bear behind a fern. NOT RUN: the full suite on t-direct-62, clipcheck, a real phone; bots over the live levels with the new landing help (engine.ts, ENG-LANDWALL).
 
 ## The last round: its lines, and the shallows in paint (882f5717a)
 | What | Result |

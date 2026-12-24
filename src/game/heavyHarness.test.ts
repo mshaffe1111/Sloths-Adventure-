@@ -3,7 +3,7 @@ import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { layRoom, type BrinkRoom } from './direct/brinkLay.ts';
-import { HEAVY_ROOMS, HEAVY_TOY, heavyLayout, isRest, WALLS_77 } from './direct/heavyHarness.ts';
+import { HEAVY_ROOMS, HEAVY_TOY, heavyLayout, isRest } from './direct/heavyHarness.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import type { RollerPiece } from './pieces/rollerPiece.ts';
 import { pushed, type Lain } from '../../tools/difficulty/brinkMap.ts';
@@ -16,7 +16,6 @@ const own = (r: (typeof rows)[number]) => { const x = r.edges!.bounds[0], v = (r
 test('the great hand and its rooms in the ruled order, each the proved one, moved along and nothing else; the rest and its flag before the judged one', () => {
   assert.deepEqual(HEAVY_ROOMS.map((q) => q.n), ['hand', '1', '2', '3', '4', 'rest', '6', 'arms']);
   HEAVY_ROOMS.forEach((q, i) => assert.equal(own(rows[i]), own(layRoom(q, 500, 1000).rollers[0]), `room ${q.n}`));
-  assert.deepEqual(HEAVY_ROOMS.filter((q) => !isRest(q)).map((q) => q.n).sort(), Object.keys(WALLS_77).sort(), 'each wall is a trunk or a stone');
   const rest = HEAVY_ROOMS.findIndex(isRest), flags = heavyLayout('normal').beats.flatMap((b) => b.flags ?? []);
   assert.ok(flags.length === 2 && flags[0].x > rows[rest].edges!.bounds[1] + 60 && flags[0].x < rows[rest + 1].edges!.bounds[0] - 60);
 });
@@ -27,9 +26,9 @@ test('room 1: he comes up behind the little one the way he walks, so the push th
   assert.ok(!q.keeps!.includes('L600,0'), 'off the right edge it can never be done any more: it laughs');
 });
 
-test('room 4, the little one runs: over either edge of either ledge he is on his way home, on Normal and on Easy, one lean a floor; nothing up there is wrong', () => {
+test('room 4, the little one runs: over either edge of either ledge he is on his way home, on Normal and on Easy, one lean a floor; and leaned the wrong way on the ground the wall turns him round: nothing in the room can be wrong', () => {
   const q = HEAVY_ROOMS.find((r) => r.n === '4')!; assert.ok(q.runs);
-  const go = (at: Lain[], n: number): void => { if (n > 4) assert.fail('no way home'); for (const d of at[0].up > 0 ? [-1, 1] as const : [-1] as const) { const k = pushed(q as BrinkRoom, at, 0, d)!; assert.ok(k && !k.undone, `from ${at[0].mid},${at[0].up} to the ${d < 0 ? 'left' : 'right'}: it laughs`); if (!k.won) go(k.stones, n + 1); } };
+  const go = (at: Lain[], n: number): void => { if (n > 4) assert.fail('no way home'); for (const d of [-1, 1] as const) { const k = pushed(q as BrinkRoom, at, 0, d)!; assert.ok(k && !k.undone, `from ${at[0].mid},${at[0].up} to the ${d < 0 ? 'left' : 'right'}: it laughs`); if (!k.won) go(k.stones, n + 1); } };
   go(q.stones.map((s) => ({ mid: s.mid, up: s.up, size: s.size })), 0);
 });
 

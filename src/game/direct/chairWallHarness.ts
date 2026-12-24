@@ -4,13 +4,15 @@
  * chairs, five animals, his order; they wake one by one, a petal shakes loose under each, and he climbs them to the terrace, 480 up. Then one chair alone over a gap, and the way out.
  *   'climb'  that                'down'  the same five down again after the gap, last one in, first one down; each goes a breath after he treads
  *   'last'   both carvings, then ten chairs up two flights, a sill right across between them, asking each time who sat down next; and from the tenth on to the eleventh, that nobody sits on
+ *   'channel' the first climb, and then the way down over water (DIRECT-61, reference/qa-reports/DIRECT-61/7-3/PAGE.md: every x and y is from there): from the terrace over two chairs alone straight on
+ *           to the top one of the wall, down it, to the bank; a miss is a heart, and he is back at the flag on the terrace
  *   'road'   7-3 as one road, all of it (DIRECT-54, reference/qa-reports/DIRECT-73/ONE-ROAD.md: every x and y is from there)
  */
 import type { DirectLayout, Floor, Setting } from './lay.ts';
 import { CHAIR, ledgeUp, type ChairMode, type ChairWallRow } from '../chairWall.ts';
 
 export const CHAIR_WALL_TOY = '7-85';
-export type ChairToy = 'climb' | 'down' | 'last' | 'road';
+export type ChairToy = 'climb' | 'down' | 'last' | 'road' | 'channel';
 export const CHAIR_WALL_WORDS = { name: 'Whose Chairs These Are', description: 'He sat them down. Now he climbs them.' } as const;
 const F = 1400, W = CHAIR.cols * CHAIR.col;
 export const COURT = { floor: F, spawn: 200, carving: 560, second: 260, wall: 720, terrace: F - ledgeUp(1), gap: 200 } as const;
@@ -51,6 +53,20 @@ export function chairWallLayout(s: Setting, what: ChairToy = 'climb', mode?: Cha
           { x, floor: F, from: ['first', 'second'], mode: mode ?? 'asks', shows: true, beyond: x9(x).eleventh },
         ],
         loneChairs: [{ x: 1700, y: T0, animal: 5 }, { ...x9(x).eleventh, animal: null }],
+      }],
+    };
+  }
+  if (what === 'channel') {
+    const T0 = T.terrace, bank = 2352, to = 1600;
+    return {
+      width: 3000, height: 1800, spawn: { x: T.spawn, floor: F }, exit: { x: 2800, floor: F }, gray: true,
+      beats: [{
+        name: 'the channel', x0: 0, x1: 3000, flags: [{ x: 740, floor: F }, { x: 1470, floor: T0 }],
+        floors: [slab(0, to, F), slab(1244, to, T0, 40), slab(bank, 3000, F)],
+        water: [{ kind: 'gray', x0: to, x1: bank, y: F + 40, bed: 1700 }],
+        pictures: [{ ...one, x: 900 }],
+        chairWalls: [{ x: 1060, floor: F, from: ['first'], mode: 'stays', shows: true }, { x: 2085, floor: F, from: ['first'], mode: mode ?? 'goes', way: 'down', petals: true }],
+        loneChairs: [{ x: 1780, y: T0, animal: 5 }, { x: 2010, y: T0 + 20, animal: 6 }],
       }],
     };
   }

@@ -7,6 +7,8 @@
  *   1 two edges, 2 a floor, 3 on his back, 4 he goes alone, THE REST, 6 the other way (the judged place), the slope, and behind it the arms. DIRECT-54's room 5, the whole road,
  *   is out of the level (the lead, 12-23: room 2 at the end of room 4, and nothing after it needs it); its numbers stay in rooms77.ts
  *   THE REST: Meeca's mended bear on a shelf 230 up. From the ground his best jump ends at 180 (Easy 200); from the back of the one big stone there he has it. Or he walks by
+ *   FOR THE PAINTER: outside, no masonry, sky on both sides (the lead, 12-23). What goes down at each room's end is always a STANDING STONE of the sleepers' family, eyes shut: it sinks on
+ *   the long breath because it breathes out too. Tree trunks stand behind and beside, never as the wall (SCOUT-W7)
  *   Not here yet: the hand as a hand (ENG-W7DIG's palm, painted), the tree with the face
  */
 import { BIG_ROOM } from './brinkHarness.ts';
@@ -26,9 +28,6 @@ export const HAND_77: HeavyRoom = {
 /** DIRECT-54's rooms that are in the level, before the rest and after it, by their names: one that goes is taken out here and nowhere else */
 const BEFORE = ['1', '2', '3', '4'], AFTER = ['6'], named = (ns: string[]) => ROOMS_77.filter((r) => ns.includes(r.n));
 export const HEAVY_ROOMS: readonly HeavyRoom[] = [HAND_77, ...named(BEFORE), BIG_ROOM, ...named(AFTER), ARMS_77];
-/** for the painter: 7-7 is OUTSIDE, no masonry (the lead, 12-23). What stands at each room's far end, with sky on both sides of it, and goes down on the long breath out: a tree's trunk or a
- *  standing stone. In gray both are the same block */
-export const WALLS_77: Readonly<Record<string, 'trunk' | 'stone'>> = { hand: 'stone', 1: 'trunk', 2: 'stone', 3: 'trunk', 4: 'trunk', 6: 'stone', arms: 'stone' };
 /** the ground before a room, from the wall behind him (px): 100 px back out of a room it begins again, so there is more than that */
 const WAY = 220;
 /** after the rest, before room 6: its ground this long, the flag this far in */

@@ -1,0 +1,11 @@
+A HUMAN HAND ON 5-5, normal: 300 crossings a hand (version 1.1, 2026-12-23). Rough: the habits are guesses (HANDS, HABITS in tools/difficulty/hand.ts)
+
+x 20693 to 21789, y 914 to 798, 5 leaps
+  sure     about  2 in 100 miss (7 of 300: 7 fall); where: leap 1 7; 9.0 s each
+  ordinary about 15 in 100 miss (44 of 300: 44 fall); where: leap 5 34, leap 1 10; 9.4 s each
+  child    about 55 in 100 miss (166 of 300: 166 fall); where: leap 5 128, leap 1 33, leap 4 5; 9.5 s each
+
+x 22039 to 22849, y 798 to 1088, 1 leap
+  sure     about 39 in 100 miss (118 of 300: 118 come down on a floor under it); where: leap 1 118; 4.6 s each
+  ordinary about 36 in 100 miss (108 of 300: 108 come down on a floor under it); where: leap 1 108; 4.8 s each
+  child    about 21 in 100 miss (63 of 300: 63 come down on a floor under it); where: leap 1 63; 5.1 s each
