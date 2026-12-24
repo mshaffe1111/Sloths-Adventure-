@@ -1,6 +1,6 @@
 # 7-8's tower: what its level needs (ENG-W78, on ENG-W6MUD's tower), Wed 12-23
 
-Newest: 865f94e94b34b65278a435f4f3512b313a8b73c7, `w78.bundle` (branch local-w7ways, on World 7's base 8c634cfbe). Toys 7-43 (`?fixture=foot`) and 7-44 (`?fixture=stair`). Pictures: `foot-*.webp`, `stair-*.webp`, `painted-*.webp`.
+Newest: 3313041638bab8abcb0fe98ab878c1ca2e067203, `w78.bundle` (branch local-w7ways, on World 7's base 8c634cfbe; DIRECT-56's whole 7-8 and ENG-W6LEAF's c293910d2 are in it). Toys 7-43 (`?fixture=foot`) and 7-44 (`?fixture=stair`). Pictures: `foot-*.webp`, `stair-*.webp`, `painted-*.webp`, `whole-tower-*.webp`.
 
 **Worst first.** No person has played it. Of the paint nobody has seen a phone's own screen, only this container's browser. Who stands at the foot and watches instead of climbing has a still thumb for up to 6.0 s sideways on Easy; who climbs, 4.3 s at most (a child on Easy, waiting for his friend to wake). The rows of 7-5 and 7-8 must each say one word for the thanks to count (below).
 
@@ -44,3 +44,5 @@ The tower broke the draw check: nine gradients a frame, two allowed. Its glows a
 CHECKED: 32 tests of the tower and the foot; planted faults red but two (one changes nothing to be seen, one is only a number moved); lock 3264 of 3264 against World 7's newest base, draw check PASS (7-96, 7-43, 7-158, 7-95), the first on every hash, last on 5e27c8f21 with 7-43, 7-96 and 7-158, the newest. The base's own ten changed stages (5-8, 6-1 to 6-9) build the same with the join as without.
 
 CHECKED on 865f94e94: 43 tests of the tower green; 14 of 14 planted faults for section 8 red; lock 3264 of 3264; draw check PASS (7-43, 7-44, 7-96, 7-158, 7-95, both ways of holding it).
+CHECKED on 331304163, the WHOLE tower: 75 tests green; lock 3232 of 3264, 7-8 the one stage changed (it is laid by hand now); draw check PASS, 7-8 with 260 pictures a frame upright and 156 sideways (limit 400; it had been 502 with the paint), and the toys; stills at eight heights, both ways up. The test for the tallest real level is ENG-W6LEAF's (waysSky.test.ts, on 7-8's own rows).
+NOT CHECKED: a person's thumb, a phone, the join with World 7's newest base (REL-52).
