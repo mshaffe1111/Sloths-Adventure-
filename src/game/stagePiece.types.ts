@@ -324,6 +324,8 @@ export interface StagePiece {
 export interface PieceKind {
   readonly id: string;
   start(stage: GeneratedStage, host: PieceHost): StagePiece | null;
+  /** after the first, one more for each further thing of its kind that lives by itself (ENG-W7DIG: 7-6's three halls) */
+  more?(stage: GeneratedStage, host: PieceHost): readonly StagePiece[];
   /** the stage's platforms whose rock under them this kind paints itself, its own floor (the rest nook under its roof): each is marked
    *  `lipOnly` as the pieces start, so a shelf painter draws only its lip over the piece's painting, never a slab pasted on it */
   paintsUnder?(stage: GeneratedStage): readonly Platform[];

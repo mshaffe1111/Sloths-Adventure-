@@ -41,7 +41,7 @@ import { railEnds, railFaults, railY } from '../predators/rail.ts';
 import { HUSH, hushFaults, lanternPost, type Border, type Lantern, type LeafStrip } from '../hush.ts';
 import { FIND_BY_ID } from '../finds.ts';
 import type { CopyRow } from '../copyHand.ts'; // (ENG-W7DIG)
-import { dugBlocks, dugCols, dugFaults, holeFaults, BAY as DUG_BAY, topOf as dugTop, type DugHall } from '../dugHall.ts'; // (ENG-W6LIGHTS)
+import { dugBlocks, dugCols, dugOver, dugFaults, holeFaults, BAY as DUG_BAY, topOf as dugTop, type DugHall } from '../dugHall.ts'; // (ENG-W6LIGHTS)
 import { PLAIN_FINDS } from '../plainFindArt.ts'; // (ENG-W6LIGHTS)
 import { lampFaults } from '../lampCheck.ts';
 import { panelFaults, type PanelSpot } from '../stagePanel.ts';
@@ -1240,10 +1240,10 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const fireflies: FirefliesLaid[] = []; // (ENG-W6LIGHTS)
   const lunch: LunchRow[] = [], sitters: SitRow[] = [], naps: NapRow[] = []; // (ENG-W6BASKET)
   const theV: VRow[] = []; // (ENG-W6A)
-  let copies: CopyRow | undefined; // (ENG-W7DIG)
-  let dug: DugHall | undefined, dugOwn: number[] = []; // (ENG-W6LIGHTS)
   let nightTree: NightTreeLaid | undefined; // (ENG-W6LIGHTS)
   const beams: BeamLaid[] = []; // (ENG-W6LIGHTS)
+  let copies: CopyRow | undefined; // (ENG-W7DIG)
+  const dugs: DugHall[] = [], dugOwn: number[][] = []; // (ENG-W6LIGHTS)
   const digs: Dig[] = [], dotRows: DotRow[] = [], jacks: JackRow[] = [], bells: BellRow[] = [], prints: PrintRow[] = []; // (ENG-W6MUD)
   const troughs: TroughRow[] = L.beats.flatMap((b) => b.troughs ?? []); // (ENG-W6A)
   const boardOwn: Platform[] = [], hullOwn: Platform[] = []; // [ENG-W6TIDE]
@@ -1443,11 +1443,11 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     }
     // [ENG-W6LIGHTS] walls of chairs, and chairs alone
     if (b.chairWalls || b.loneChairs || b.fallenChairs) {
-      const all = L.beats.flatMap((q) => q.floors ?? []), put = (p: Pick<Platform, 'x' | 'y' | 'width' | 'height'>) => { platforms.push({ id: pid++, type: 'solid', art: 'kit', broken: true, ...p } as Platform); return pid - 1; };
-      const bad = [...(b.chairWalls ?? []).flatMap((r) => chairWallFaults(r, all, new Set(pictures.flatMap((q) => (q.id ? [q.id] : []))), L.beats.flatMap((q) => q.loneChairs ?? []))), ...(b.loneChairs ?? []).flatMap((r) => loneChairFaults(r, all))];
+      const all = L.beats.flatMap((q) => q.floors ?? []), wet = L.beats.flatMap((q) => q.water ?? []), put = (p: Pick<Platform, 'x' | 'y' | 'width' | 'height'>) => { platforms.push({ id: pid++, type: 'solid', art: 'kit', broken: true, ...p } as Platform); return pid - 1; };
+      const bad = [...(b.chairWalls ?? []).flatMap((r) => chairWallFaults(r, all, new Set(pictures.flatMap((q) => (q.id ? [q.id] : []))), L.beats.flatMap((q) => q.loneChairs ?? []), wet)), ...(b.loneChairs ?? []).flatMap((r) => loneChairFaults(r, all, wet))];
       if (bad.length) throw new Error(`direct level ${config.id}: beat '${b.name}': ${bad.join('; ')}`);
-      for (const r of b.chairWalls ?? []) chairWalls.push(layChairWall(r, pictures, put, (x, y) => { pick({ type: 'flower', botanicalVariant: 'orchid', x, y, arc: true }); const q = collectibles[collectibles.length - 1]; q.collected = true; return q.id; }));
-      for (const r of b.loneChairs ?? []) loneChairs.push(layChair(r, all, put));
+      for (const r of b.chairWalls ?? []) chairWalls.push(layChairWall(r, pictures, put, (x, y) => { pick({ type: 'flower', botanicalVariant: 'orchid', x, y, arc: true }); const q = collectibles[collectibles.length - 1]; q.collected = true; return q.id; }, all, L.beats.flatMap((q) => q.loneChairs ?? []), wet));
+      for (const r of b.loneChairs ?? []) loneChairs.push(layChair(r, [...all, ...wet.map((q) => ({ ...q, y: q.bed }))], put));
       for (const r of b.fallenChairs ?? []) { if (!all.some((q) => q.y === r.floor && r.x - 120 > q.x0 && r.x + 120 < q.x1)) throw new Error(`direct level ${config.id}: beat '${b.name}': the chair on its back at x ${r.x}: no floor for 120 px to both sides of it, to push it from and to stand on`); fallenChairs.push(layFallenChair(r, put)); }
     }
     if (b.friends) {
@@ -1733,7 +1733,9 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     // [ENG-W6LIGHTS]
     if (b.dug) {
       const h = b.dug, bad = dugFaults(h);
-      if (dug) bad.push('two dug halls: one on a level');
+      // (more than one on a level: ENG-W7DIG. He is in one of them at a time, so no two may share a place)
+      const box = (q: DugHall) => [q.x0 - DUG_BAY.w, q.x0 + (dugCols(q) + 1) * DUG_BAY.w, q.y - 2 * DUG_BAY.h, dugTop(q, q.rows.length) + 400], B = box(h);
+      if (dugs.some((q) => { const A = box(q); return A[0] < B[1] - 2 * DUG_BAY.w && A[1] - 2 * DUG_BAY.w > B[0] && A[2] < B[3] && A[3] > B[2]; })) bad.push('two dug halls in one place');
       // (a bank at its left; at its right one too, or, of one that falls, a floor where its way out comes through)
       const bank = (x: number, y: number) => platforms.some((p) => p.type === 'solid' && x > p.x && x < p.x + p.width && Math.abs(p.y - y) < 1 && p.y + p.height >= dugTop(h, h.rows.length)), right = h.x0 + dugCols(h) * DUG_BAY.w + 1, foot = h.falls ? dugTop(h, h.falls.door.r + 1) : h.y;
       if (!bank(h.x0 - 1, h.y)) bad.push(`the dug hall: no bank at its left, level with its floor (${h.y}) and as deep as the picture`);
@@ -1748,8 +1750,10 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
         for (let k = ids.length; k < Math.ceil(dugCols(h) / 2) * (h.rows.length - 1); k++) ids.push(lays({ x: h.x0, y: dugTop(h, h.rows.length) + 40, w: 10, h: 10 }, true));
         h.falls.stands?.forEach((what, c) => { if (what) pick(what === 'heart' ? { type: 'heart', x: h.x0 + (c + 0.5) * DUG_BAY.w, y: h.y - 34 } : { type: 'flower', botanicalVariant: 'orchid', x: h.x0 + (c + 0.5) * DUG_BAY.w, y: h.y - 34 }); });
       }
-      dug = { ...h, ...(h.falls ? { blocks: ids } : {}) };
-      dugOwn = ids;
+      // (petals in its rock: where they come to lie is known when it has fallen, dugFinds.ts)
+      const finds = Array.from({ length: h.falls?.finds ?? 0 }, (_, k) => { pick({ type: 'flower', botanicalVariant: 'orchid', x: h.x0 + (k + 1.5) * DUG_BAY.w, y: dugTop(h, h.rows.length) - DUG_BAY.h / 2, hidden: true }); return cid - 1; });
+      dugs.push({ ...h, ...(h.falls ? { blocks: ids } : {}), ...(finds.length ? { finds } : {}) });
+      dugOwn.push(ids);
     }
     if ((b.nights?.length ?? 0) > 1) throw new Error(`direct level ${config.id}: beat '${b.name}' has ${b.nights!.length} nights: one`);
     if (b.fireflies || b.nights?.length) fireflies.push({ ...b.fireflies, ...b.nights?.[0], x0: b.x0, x1: b.x1 });
@@ -2286,7 +2290,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     ...(water.length ? { openWater: water } : {}), // (ENG-SWIM)
     ...(rings.length ? { ringsUp: rings } : {}), // (ENG-W6A)
     ...(fireflies.length ? { fireflies } : {}), // (ENG-W6LIGHTS)
-    ...(dug ? { dug } : {}), // (ENG-W6LIGHTS)
+    ...(dugs.length ? { dug: dugs } : {}), // (ENG-W6LIGHTS)
     ...(copies ? { copies } : {}), ...(L.room ? { room: L.room } : {}), // (ENG-W7DIG)
     ...(L.dotAway ? { dotAway: true as const } : {}), // (ENG-W6LIGHTS)
     ...(L.shrineQuiet ? { shrineQuiet: true as const } : {}), // (ENG-W6A)
@@ -2307,7 +2311,9 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     direct: true, ...(config.worldIndex === 5 ? { lessonsInTime: true } : {}), proto,
   } as GeneratedStage;
   // (asked of the whole stage as laid: whatever any row put under the hall's floor)
-  const hole = dug ? holeFaults(dug, made, dugOwn) : [];
+  const hole = dugs.flatMap((q, k) => holeFaults(q, made, dugOwn[k]));
+  // (a hall that waits for a picture to say where it falls: the one that hangs over its floor, and one alone)
+  if (made.pictures?.length || dugs.length > 1) for (const q of dugs) if (q.falls && !q.falls.squares) { const n = (made.pictures ?? []).filter((w) => dugOver(q, w)).length; if (n !== 1) hole.push(`the dug hall at ${q.x0}: ${n} pictures hang over its floor, and it falls by one`); }
   if (hole.length) throw new Error(`direct level ${config.id}: ${hole.join('; ')}`);
   return made;
 }

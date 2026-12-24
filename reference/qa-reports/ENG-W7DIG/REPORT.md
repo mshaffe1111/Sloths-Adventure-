@@ -43,6 +43,16 @@ CHECKED on the engine (`src/game/digFalls.test.ts`), all three digs played by a 
 without a step from him; a road out of every dig tried; out by thumb at all three doors; not one frame without his picture; left unfinished, the hall stands. ENG-W6LIGHTS's walker (`tools/inspect/dugCarved.ts`) does each hall by the phone's own touch, there and back and out
 with every cracked floor gone.
 
+## 7-6 as a level: what its layer (DIRECT-58) has from me, 12-23 evening
+- **Three halls on one level.** Each falls by the picture that hangs over its floor. `threeDigsLayout` (digHarness.ts) lays all three on one road; the page: "All three digs, one road". `digThree.test.ts`.
+- **The hand for the test bots:** `tools/difficulty/pictureHand.ts`. A bot that only runs right gets from the first step through three digs and three halls to the door: 48 of 48 runs, no heart lost.
+- **Hall 2's petals** lie in the rock till it falls; then one lies on each of three crusts he left, 99 of 108 beside the short way out. Left on a crust that goes, a petal goes down with it. From the sill
+  a hand gets any one of them by phone touch (54 of 54). All three in one go in most digs, not all: a crust that has gone may have been the way to the next. `dugFinds.test.ts`.
+- **The first dig four rows deep** (`dig-short`). A child's hand is put out 0.9 times, an ordinary one 0.2 (the six-row dig: 0.8 and 0.1). Its board is 9 by 9 as ruled, with three rows of hard rock at
+  the foot. A board of 9 by 6 looks better: `four-rows-A-or-B.jpg`; that is the lead's to say.
+- **Out of the hall under its roof he lets go where the hall ends** (DIRECT-58's find: he hung on along thin air).
+- Not yet: a finger on the three-dig page, the great hand (waits for DIRECT-58's numbers), a tap that calls a sleeper.
+
 ## What DIRECT-52 met by touch, and what was done
 | Met | Now |
 |---|---|
@@ -147,8 +157,8 @@ One switch by which a mode owns both thumbs: `InputEngine.takeThumbs(reader)` (s
   and seen red; two change nothing anybody could see.
 - **The lock: 100 of 100 stages unchanged, and the game build and its size check pass**, on 56f3b3ed1 and again on dc0aad0c9, World 6's base in it. tsc and generalitycheck clean. `dugCarved.ts` and
   `dugRight.ts`: 0 red.
-- The drawing check has NOT been run since the merge.
-- The wide tests (1,186 files) on 564b2982f, still running at 5:42 PM ET: one quarter at its end (2,056 passed, 0 failed), the other three on slow files, 1 failed.
+- The drawing check: PASS on 1b9e187db (58 of 58). No live level has a carving, so it does not measure one.
+- The wide tests (1,186 files) on 564b2982f were stopped at their time limit, a few slow files short: 8,162 passed, 1 failed. The lead, 6:01 PM: not again before World 7's base stands.
   The one, artUse (World 5 pictures nobody draws), is red on World 6's own base too, and waits for Matt.
 Before the merge:
 - The lock: 100 of 100 stages unchanged (on 8a95b4269; since then only the pictures' own files, their wall piece, src/game/thumbs.ts, the toy and tests changed).

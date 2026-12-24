@@ -639,6 +639,7 @@ export class GameEngine {
   /** THE HALL HE DUG (dugHall.ts, ENG-W6LIGHTS): it, how he holds it now, the thumb's time down on a floor of it, where he was, and what he let go of */
   private dug: DugHall | null = null;
   private dugP: DugHallPiece | null = null;
+  private dugAll: DugHallPiece[] = [];
   private dugHold: DugHold | null = null;
   /** where he last stood by his own digging, and the wall he will catch, having walked off there */
   private dugEdge: { x: number; y: number } | null = null;
@@ -2903,6 +2904,7 @@ export class GameEngine {
     }
     // (ENG-SWIM: wading knee deep he is slow, as a sloth is on his feet; then the bed drops away and he is quick)
     if (this.openW?.wading(p)) this.dragSpeed *= WADE;
+    if (this.dugAll.length > 1) this.dugHere(p);
     if (this.dugP?.holds) this.dragSpeed *= this.dugP.still(this.input.state, p); // (ENG-W6LIGHTS: the hall is falling: he stands and looks)
     // [ENG-W6BASKET] (in a basket he shuffles, and a flick is him getting out of it)
     if (this.basket) this.dragSpeed *= this.basket.steer(this.input.state, this.pieceHost);
@@ -4384,6 +4386,7 @@ export class GameEngine {
       if (c.held) continue;
       // (a petal riding a log under a bank is hidden with it: never picked up through the bank)
       if (c.rides && this.riderHidden(c)) continue;
+      if (c.hidden && c.type === 'flower') continue; // (still in the rock of a hall that stands: dugFinds.ts)
 
       if (c.type === 'cage') {
         // Cage is freed when punched (handled in executePunchHitbox)
@@ -5887,7 +5890,8 @@ export class GameEngine {
     this.openW = (this.pieces.find((q) => q.kind === 'openWater') as OpenWaterPiece | undefined) ?? null; // (ENG-SWIM)
     for (const q of this.pieces) if (q.placed) { q.placed(this.pieceHost); this.openW?.respawn(); } // (ENG-W6LIGHTS: a stage's first picture has its lights as they are)
     this.basket = (this.pieces.find((q) => q.kind === 'basket') as BasketPiece | undefined) ?? null; // (ENG-W6BASKET)
-    this.dugP = (this.pieces.find((q) => q.kind === 'dugHall') as DugHallPiece | undefined) ?? null; // (ENG-W6LIGHTS: its hall as it is now)
+    this.dugAll = this.pieces.filter((q) => q.kind === 'dugHall') as DugHallPiece[];
+    this.dugP = this.dugAll[0] ?? null; // (ENG-W6LIGHTS: its hall as it is now)
     this.dug = this.dugP?.hall ?? null;
     this.dugHold = this.dugFrom = this.dugEdge = this.dugSlip = null;
     this.dugLeap = 0;
@@ -7031,6 +7035,17 @@ export class GameEngine {
    * THE HAND HOLDS WHAT HE DUG (dugHall.ts, ENG-W6LIGHTS): true while he holds a side of the hall he dug (and this has done all his moving for the frame).
    * Under a roof he is `hanging`, as on a rope; on a wall he is `climbing`, as on a trunk: so the thumb, the view and every "holding" check read him so.
    */
+  private dugHere(p: PlayerState) {
+    // (the one he is in, or nearest to: a wall he holds keeps him in its own)
+    if (this.dugHold) return;
+    let best = Infinity, on: DugHallPiece | null = null;
+    for (const q of this.dugAll) { const far = q.away(p.x, p.y); if (far < best) { best = far; on = q; } }
+    if (on === this.dugP) return;
+    this.dugP = on;
+    this.dug = on?.hall ?? null;
+    this.dugFrom = this.dugEdge = this.dugSlip = null;
+    this.dugLeap = this.dugDown = 0;
+  }
   private dugMove(dt: number, up: boolean): boolean {
     const p = this.player, inp = this.input.state, h = this.dug!, from = this.dugFrom ?? { x: p.x, y: p.y };
     this.dugFrom = { x: p.x, y: p.y };
@@ -11123,6 +11138,8 @@ export class GameEngine {
       // (a thing in a search fern: the fern draws it, fernArt.ts)
       if (item.searchFern) return;
       if (item.own) return; // (ENG-W6LEAF: its piece draws it)
+      // (a petal still in the rock of a hall that has not fallen: dugFinds.ts, ENG-W7DIG)
+      if (item.hidden && item.type === 'flower') return;
       // (a petal riding a log under a bank is hidden with it, never drawn over the bank's art)
       if (item.rides && this.riderHidden(item)) return;
       if (this.w5?.shut(item)) return;

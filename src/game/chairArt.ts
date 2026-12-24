@@ -10,8 +10,13 @@ const AWAKE: AnimalInk = { fur: '#4a4a52', pale: '#e9e8e0', light: '#fffbe8', in
 /** asleep in the stone: cut in it, no more than a shade of it */
 const ASLEEP: AnimalInk = { fur: '#83838c', pale: '#b4b4bc', light: '#b4b4bc', ink: '#5f5f68' };
 
-export function drawWall(ctx: CanvasRenderingContext2D, r: ChairWallRow) {
+/** `bed`: it stands in open water, on this */
+export function drawWall(ctx: CanvasRenderingContext2D, r: ChairWallRow, bed?: number) {
   const w = CHAIR.cols * CHAIR.col, flights = r.from.length;
+  if (bed !== undefined) {
+    ctx.fillStyle = G.joint; ctx.fillRect(r.x - 6, r.floor - 2, w + 12, bed - r.floor + 2);
+    for (let y = r.floor, k = 0; y < bed; y += CHAIR.row, k++) for (let c = 0; c < CHAIR.cols; c++) { ctx.fillStyle = (c + k) % 2 ? G.stone2 : G.stone; ctx.fillRect(r.x + c * CHAIR.col + 1, y + 1, CHAIR.col - 2, Math.min(CHAIR.row, bed - y) - 2); }
+  }
   for (let f = 0; f < flights; f++) {
     const top = r.floor - rowsUp(f * CHAIR.cols + CHAIR.cols - 1) * CHAIR.row - CHAIR.row, foot = r.floor - (f ? ledgeUp(f) : 0), h = foot - top;
     // (its broken edge: a stone out here, one gone there, creeper over the top; never cut off square)

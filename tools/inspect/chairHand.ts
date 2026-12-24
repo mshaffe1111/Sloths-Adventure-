@@ -3,6 +3,7 @@
  * by what it sees: the next chair, a leaning flick from the one it stands on. One step at a time, the pad it wants, so it plays the headless engine and the page alike. No list of times.
  */
 import type { CrossGame } from '../../src/game/pictures/cross.ts';
+import { PHYS } from '../../src/game/physics.ts';
 import type { Way } from '../../src/game/pictures/picture.ts';
 
 /** the way he wants now in the first crossing, `order` the chairs' columns on the board (0 2 4 6 8); null: wait */
@@ -22,18 +23,29 @@ export function crossWay(g: CrossGame, order: readonly number[]): Way | null {
 export interface HopPad { left?: boolean; right?: boolean; press?: boolean; jump?: boolean }
 /** his hop to a seat: `t` steps since he set out. Up: he jumps at once, steering over; over his double jump's reach or far across, a second flick at the top. Down or level: he walks off and steers */
 export class Hop {
-  t = -1; private second = false; private wide: boolean | undefined;
+  t = -1; private second = false; private wide: boolean | undefined; private side: 1 | -1 | undefined; private down = false; /** he set out for a lower one (not: he came down past a higher one) */ private lower: boolean | undefined;
   constructor(readonly to: { x: number; y: number }, private readonly react = 0, private readonly off: 1 | -1 = 1, /** he does not look: one hop, and a second only where it is far, whatever is or is not there */ private readonly blind = false) {}
   pad(p: { x: number; y: number; vx: number; vy: number; grounded: boolean }): HopPad {
     this.t++;
+    this.lower ??= this.to.y > p.y + 10;
     const dx = this.to.x - p.x, near = Math.abs(dx) < 12 + Math.abs(p.vx) * 0.06, go: HopPad = near ? {} : dx > 0 ? { right: true } : { left: true };
     if (this.t < this.react) return {};
     const u = this.t - this.react, up = p.y - this.to.y;
     if (p.grounded && u > 0 && Math.abs(p.y - this.to.y) < 6) return near ? {} : go;
-    // (far across: a hop, even going down)
-    if (this.to.y > p.y + 10 && p.grounded && Math.abs(dx) > 125) return { ...go, press: u % 20 === 0, jump: true };
-    // (right over it on a ledge's end: off the end, and back to it as he falls)
-    if (this.to.y > p.y + 10 && p.grounded) return near ? (this.off > 0 ? { right: true } : { left: true }) : go;
+    // (in the air on his way to a lower one: as fast as brings him over it by the time he is down there, no faster)
+    if ((this.side !== undefined || this.down) && !p.grounded) {
+      let T = 0, y = p.y, v = p.vy;
+      while ((v < 0 || y < this.to.y) && T < 90) { v = Math.min(PHYS.maxFall, v + (v < 0 ? PHYS.gravUp : PHYS.gravDown) / 30); y += v / 30; T++; }
+      const want = (dx / Math.max(1, T)) * 30;
+      // (too far for this hop: his second, at its top)
+      if (this.down && !this.second && p.vy > -40 && Math.abs(want) > 290) { this.second = true; return { ...go, press: true, jump: true }; }
+      return { ...(p.vx < want - 40 ? { right: true } : p.vx > want + 40 ? { left: true } : {}), jump: this.down && p.vy < 0 };
+    }
+    // (further across than he falls while he runs off: one hop, even going down)
+    if (this.to.y > p.y + 10 && p.grounded && this.side === undefined && Math.abs(dx) > 105) { this.down = true; return { ...go, press: u % 20 === 0, jump: true }; }
+    // (off the end on its side, and back to it as he falls; right over it, off either end: never to and fro over it)
+    if (this.to.y > p.y + 10 && p.grounded && !this.lower) return near ? (this.off > 0 ? { right: true } : { left: true }) : go;
+    if (this.to.y > p.y + 10 && p.grounded) { this.side ??= near ? this.off : dx > 0 ? 1 : -1; return this.side > 0 ? { right: true } : { left: true }; }
     if (u === 0) return { ...go, press: true, jump: true };
     if (this.blind) { this.wide ??= Math.abs(dx) > 150; if (!p.grounded && !this.second && this.wide && p.vy > -40) { this.second = true; return { ...go, press: true, jump: true }; } return { ...go, jump: p.vy < 0 }; }
     if (!p.grounded && !this.second && p.vy > -40 && (up > 4 || Math.abs(dx) > (up < -10 ? 150 : 70))) { this.second = true; return { ...go, press: true, jump: true }; }
@@ -63,7 +75,7 @@ export class AskHand {
     if (wrong && this.take === 'right' && this.hop) return this.hop.pad(p);
     if (wrong && this.goal !== 'wrong') { this.wrong++; if (this.learns) this.known.add(this.at); this.goal = 'wrong'; this.asked = ''; this.hop = null; }
     if (wrong) return {};
-    const place = i >= 0 ? `${i}` : p.y > r.floor - 4 ? 'ground' : Math.abs(p.y - sillY) < 4 ? 'sill' : Math.abs(p.y - b.y) < 4 ? 'eleventh' : 'top';
+    const place = i >= 0 ? `${i}` : p.y > r.floor - 60 ? 'ground' : Math.abs(p.y - sillY) < 4 ? 'sill' : Math.abs(p.y - b.y) < 4 ? 'eleventh' : 'top';
     if (i >= 0 && i === this.at - 1 && this.fell >= 0) { this.back = Math.max(this.back, this.t - this.fell); this.fell = -1; }
     if ((place === 'ground' || place === 'sill') && this.at > 0 && this.fell < 0 && this.goal === 'wrong') this.fell = this.t;
     let to: { x: number; y: number } | null = null; const mid = (q: { x: number; y: number; width: number }) => ({ x: q.x + q.width / 2, y: q.y });
