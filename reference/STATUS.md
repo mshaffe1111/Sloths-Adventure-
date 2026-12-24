@@ -1,8 +1,8 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Thu 12-24, 5:14 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Thu 12-24, 5:36 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it; REPORTED = a helper said so. Every time comes from `date`.
 The lead's branch: `claude/practical-hopper-ddpvwh` (the only one this session may push). Helpers read RULES.md, cards and methods from `ccr-30301e37-pzupmq`.
-Everything before, with every hash and ruling: `reference/archive/status/2026-12-24-0440pm.md` and `2026-12-24-noon-to-0404pm.md` (and the ones it names).
+Everything before, with every hash and ruling: `reference/archive/status/2026-12-24-0514pm.md`, `2026-12-24-0440pm.md` and `2026-12-24-noon-to-0404pm.md` (and the ones it names).
 
 ## MATT'S WORDS THAT STEER TODAY
 - 12-23, 9:53 PM: "Let's push everything we can to GitHub." Finished work goes out as release PRs; he merges each ("Create a merge commit").
@@ -11,33 +11,35 @@ Everything before, with every hash and ruling: `reference/archive/status/2026-12
 - His bar: 4-9 "dont ever half ass a level like this again"; 7-2's flat faces "Never allow this quality ever". No level goes out before the lead has played it whole at phone size, both shapes, and Matt has seen pictures.
 
 ## WAITING FOR MATT
-Nothing blocks. His words on 8-8 (on his phone since 4:38 PM) and on the parachute of 8-6 (picture sent 4:53 PM) are welcome.
+Nothing blocks. Welcome: his words on 8-8 (on his phone since 4:38 PM), on 8-3 (since 5:24 PM, asked "does the throwing and catching feel good in your hands?") and on the parachute of 8-6 (picture sent 4:53 PM).
 0.10.23 LIVE since 5:08 PM (gh-pages 2abb8a8e6, deployment 8831092880, CHECKED; Matt told). APK sent.
 
-## WORLD 7: ENG-W6A's t-eng-w6a 99b8310cd65be8bc60715303e819a267beacebd0 (0.10.24; names and What's New approved, the names are the lead's by his word of 1:26 PM)
-ALL TEN PLAYED WHOLE BY THE LEAD, both shapes, and COUNT (7-2 once more on 0a94b7c9f: 126 s with five hearts, 137 s with four). Nothing hangs in the air (hang tool, REPORTED; stills looked at).
-To join, lead's yes given: ENG-W7DIG d8424dcd891d21fde08bdb467fc5d5e5037dd70e (7-6, one engine line, lock done); DIRECT-63 b285c59c589fc110c33d98007c22b09e28fef3e8 (7-5: one jump, a child missed 61 of 200, now 2).
-Only if proven by the freeze: ENG-LIGHT's cure of 7-9 sideways (1.26x); DIRECT-64's lids over the five door shafts of live 4-9 (Easy trap).
-FREEZE 5:25 to 5:35. Then: thingsee on all ten (ENG-W6LEAF), draw check, paint check, lock, clip, whole suite (DIRECT-65), READ-1 as one journey, REL-52's three checks and second read, the push into the release branch, full GitHub run (~65 min, GitHub is free), the pull request on the lead's word, Matt merges. Ten openings side by side to Matt.
+## WORLD 7 IS FROZEN: bcaac33254617c57b006deb49c87bbf669c2af02 on t-eng-w6a (0.10.24). Nothing goes in without the lead's word.
+ALL TEN PLAYED WHOLE BY THE LEAD, both shapes, and count (7-6 once more on the frozen tree: 157 s and 155 s, no heart lost). 7-9 sideways 1.41 to 1.15 of 4-3 (REPORTED). Ten openings from the frozen tree sent to Matt 5:29 PM.
+Final checks, each on that one hash, a red comes at once: ENG-W6A lock, draw check, paint check, slotcheck, hang tool, build, buildcheck; ENG-W6LEAF thingsee on all ten and 5-3, `--played 1` on 7-6, 7-9, 7-10, then clip; DIRECT-65 bots and seeds, both settings; READ-1 the ten as one journey (6:30); REL-52 changed tests, whole list, two history checks, then (word given 5:26 PM) the merge into the release branch and the push for GitHub's run (~65 min). NO pull request before the lead's word. Then Matt merges.
+1-1's build time: 0.10.23 itself breaks the 150 ms limit 3 times in 6 on DIRECT-65's machine; if red on GitHub, run once more before hunting. Cure it after the release, never the number.
 
 ## WORLD 8: the plan is `reference/design/v2/w8-picks.md` (rulings at the bottom win)
+General rule of today: from every place he can stand or hang, awake or asleep, there is a way on or a way back.
 | Level | Old game he picked | Builder | Where it is |
 |---|---|---|---|
-| 8-1 | Super Mario Bros. 3 | ENG-W5T | ea06a2d06 played twice; owed: second tree teaches, one tight leg, the vine cannot be skipped, last sun |
-| 8-2 | A Link to the Past | DIRECT-59 | cb99ead35 HELD: a stump he cannot leave; next hash, W8-PITCH-2 plays it whole, then his phone (page 86c4f584-227f-4857-bec2-f6ca03f3a333 made, NOT sent) |
-| 8-3 | Donkey Kong Country | ENG-W5E | 9b5a21b73 played: "best ending"; owed: the one who holds him teaches the lean; he stops for the light |
-| 8-4 | Adventure Island | DIRECT-68 | rulings given; whole toy ~6:30 |
+| 8-1 | Super Mario Bros. 3 | ENG-W5T | 59c0bb105 YES for the phone (W8-PITCH-1); owed by 6:00: the two ladders told apart, the slanted leap shown. The wide leaf at x 7,365 stays |
+| 8-2 | A Link to the Past | DIRECT-59 | 9f8e54820979d0e1f0c376fc97ffe1b72ed3c8ac, stump and an Easy pit cured, lead's two runs clean; W8-PITCH-2 plays it whole, then page 86c4f584-227f-4857-bec2-f6ca03f3a333 (NOT sent; holds the faulty build) is updated and goes to Matt |
+| 8-3 | Donkey Kong Country | ENG-W5E | f40b70a9f ON HIS PHONE (page 6dea1718-f37a-4295-ae6a-162bcf6160a9); next: the growing chain (a flick grabs on), two side doors shut |
+| 8-4 | Adventure Island | DIRECT-68 | 0ec1d6525 whole, looked at; next hash 6:20: the flowers he left throw him on in one rhythm |
 | 8-5 | Klonoa | ENG-W5F | plays to the moon; five rulings going in; 6:30 |
-| 8-6 | Super Mario World | ENG-SWIM | f53ca81e7, parachute (his 4:30 PM order, 8-6 only); whole toy 6:30 |
-| 8-7 | Lemmings | ENG-W6HERD | 228e3d50c LOOKED: the wall is needed now; one 6 s hole to close, then W8-PITCH-1 |
-| 8-8 | Mario Bros. 7800 | ENG-W6LIGHTS | bc483af22 next for his page once he has played; the cradle STAYS, clip sent 5:08 PM; the snore moves under the bough |
-| 8-9 | Abe's Oddysee | ENG-W6BASKET | W8-PITCH-2's favourite; whole toy next |
+| 8-6 | Super Mario World | ENG-SWIM | parachute (his 4:30 PM order, 8-6 only); whole toy 6:30 |
+| 8-7 | Lemmings | ENG-W6HERD | YES for the phone (W8-PITCH-1); base 6053681b5; owed by 6:00: the pile-up's laugh, one standstill, the hidden flick and pull |
+| 8-8 | Mario Bros. 7800 | ENG-W6LIGHTS | first page ON HIS PHONE (b1e0f31e-fa57-49fb-829c-d196d6f64542), not to be changed until he has played; e801bd099 whole tree, middle tree growing |
+| 8-9 | Abe's Oddysee | ENG-W6BASKET | c02462c99 whole, looked at; next: four rulings, then the sleeper on her pillow (~40 s); W8-PITCH-2 plays it after 8-2 and 8-4 |
 
 ## THE RELEASE AFTER WORLD 7
 - CONTROLS, LIVE FAULT (READ-1, W8-PITCH-1): a quick flick up from the middle or right half leaves that thumb deaf to a push sideways; ENG-STEPFOOT, ~8:30 PM. Rule: a push he means steers, a flick's own curl does not, no jump lost, kicks kick. With e23be3af57c0023477aea60d5df35b9282cf3e4b (lazy flick, READ-1's GO).
 - Story pictures without stand-ins: DIRECT-62 c76e5b613a230608589607f020b4c77eae9d9582 (Worlds 3, 4, 8 yes; World 9's drawn volcano out, yes; then World 7's dark nights, World 2's river).
 - Cut-off plants in every world: ENG-W6MUD, tips carved inside his own paint (three seen at 4x, yes); whole sheet next.
 - 7-6: a fresh push up under his own roof (ENG-W7DIG). Trap finder on Worlds 4 to 1 (DIRECT-64).
+- 4-9: door walls 70 px taller over the five shafts (DIRECT-64; before and after to the lead first).
+- The next level's pictures fetched on the map or the cleared card (DIRECT-63). Player tools: thumbs live inside the page (`--inpage`); touches sent from outside a slowed page arrive 0.17 to 1.2 s late.
 - Older list: in the archived pages.
 
 ## KEEP
