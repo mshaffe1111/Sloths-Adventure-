@@ -16,4 +16,4 @@ On the lower lianas he turns back to the right. Five times because he leapt the 
 The whole low part (y 2,400 to 3,000) cost 12 hearts before and 9 now, so this is not new. The ninth is another fall: seed 6, default, 149 s, leaping on from the third small plank past the heron.
 A child would think: I missed a log, why am I in the water over here? A longer floor at x 1,856 to 2,000 looks like the cheapest cure to me; whether it is, DIRECT-68 knows better.
 
-Seen in passing: the heron at about x 1,790, y 2,540 is still black lines on nothing (sideways, 98 s).
+Seen in passing: the heron at x 1,765 to 1,885, y 2,538. I first wrote that it was unpainted. That was wrong: it is a folded paper bird, white on purpose (`strokeArt.ts`: "never in colour"). In the white part of the picture it fits. Once the picture behind it is painted it is the only thing left as thin lines, and there I took it for something not finished. Still 2.
