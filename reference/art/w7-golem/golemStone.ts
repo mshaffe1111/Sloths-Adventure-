@@ -97,6 +97,10 @@ export function golemPlace(g: G, x: number, y: number, lit: number, kx = 1, ky =
   if (lit > 0) { const was = g.globalAlpha; g.globalAlpha = was * lit; room(g, 'placeLit', x, y, kx, ky); g.globalAlpha = was; }
   return true;
 }
+/** what goes along his floor, toward `d`, its crest over (x, y): the wave that hurts, `up` of its height (0..1); the big one that carries him along and hurts nobody */
+export function golemWave(g: G, n: 'wave' | 'sweep', x: number, y: number, d: 1 | -1, up = 1): boolean { if (!loadGolem('room')) return false; g.save(); g.translate(x, y); g.scale(d, up); room(g, n, 0, 0); g.restore(); return true; }
+/** the light through a hole of his floor: its middle x, the hole `w` wide, from y down `deep` */
+export function golemBeam(g: G, x: number, y: number, w: number, deep: number): boolean { if (!loadGolem('room')) return false; room(g, 'beam', x - (w * 1.5), y, w / 68, deep / 274); return true; }
 /** the way up on his wall: leafy and green, from `top` down to the floor */
 export function golemVine(g: G, x: number, top: number, foot: number): boolean {
   if (!loadGolem('room')) return false;

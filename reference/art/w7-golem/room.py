@@ -1,7 +1,7 @@
 """THE GOLEM's ROOM (ART-W6, 12-24): 7-10's hall between its two great walls, by the measures of copyHandPiece.ts and golemPiece.ts. PARTS=<dir> python3 room.py [name ...] && python3 ../w7-paint/atlas.py <dir> golem-room
 In the room's own px, not scaled with him. `back` the wall behind him, 220 x 300, runs on into itself on every side; `floor` 220 x 118 of the floor he stands on, runs on to both sides and goes out into the dark below; `tier` 124 x 10 one of the
 low steps of the stone that saves him; `stone` 130 x 25 the plain stone; `step` 100 x 21 a stair of the third round; `slab` 68 x 34 one stone of the floor that can go, `slabCracked`; `heap` 48 x 40; `vine` 100 of the way up, leafy, `vineEnd`;
-`place` where he knocks, a spiral in a round stone, 46 wide, `placeLit` the same with old gold light in the cut; `packet`, `hollow` and `rune` are with his face (golem.py)."""
+`place` where he knocks, a spiral in a round stone, 46 wide, `placeLit` the same with old gold light in the cut; `wave` the one that hurts and `sweep` the one that carries him, both to the right, (0, 0) under the crest; `beam` 204 x 274 the light through a hole; `packet`, `hollow` and `rune` are with his face (golem.py)."""
 import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../w7-heavy'))
 import heavy as HV
@@ -70,4 +70,24 @@ for n in ('place', 'placeLit'):
     def _(o, n=n):
         e = np.hypot(o.gx, o.gy) / 23 + o.noise(8, 5161) * .016; m = smooth(1.02, .98, e); shadow(o, m, .8, 2, 2, .5); g = o.groove(ring(o, 0, 0, 15.5)[0][0], 2.3, .04, False); carve(o, m, dome(o, m, 6, 9, 1.), tuple(c * (1.1 if n == 'place' else 1.16) for c in H.GRAY), 5163, cuts=[(g, 4.4)], planes=.4, line=1.4, grain=1.1, edge=3., soft=.8, **WARMK)
         if n == 'placeLit': lit(o, g)
+def dust(o, spots, seed):
+    """what flies up where stone breaks: warm gray puffs, soft below, a lit upper edge"""
+    r = np.random.default_rng(seed)
+    for x, y, q in spots:
+        e = np.hypot(o.gx - x, (o.gy - y) * 1.15) / q + o.noise(max(2.4, q * .26), int(seed + x * 3 + 900)) * .055; a = smooth(1.06, .7, e); up = np.clip(.5 - (o.gy - y) / q * .45 - (o.gx - x) / q * .2, 0, 1); paint(o, smooth(1.16, 1., e) * (1 - a) * smooth(.3, 1.4, 2 - e), (52, 46, 42), .45); o.over(lerp(np.array((120, 111, 98.)), np.array((214, 204, 182.)), smooth(.1, .95, up)[..., None]), a * .9)
+@part('wave', -52, -44, 92, 52)
+def _(o):  # (THE WAVE THAT HURTS, running to the right, (0, 0) under its crest: the floor's own stones broken up and pushed ahead of it, their edges sharp and bright)
+    dust(o, [(-38, -5, 7), (-28, -8, 9), (-46, -3, 5)], 5201)
+    for d, t, sd in (('M-34 2 L-38 -9 L-22 -17 L-14 -4 L-16 3 Z', .7, 0), ('M-22 2 L-25 -16 L-8 -27 L0 -10 L-2 3 Z', .84, 1), ('M-8 3 L-9 -20 L8 -36 L20 -18 L16 3 Z', 1.02, 2), ('M8 3 L10 -14 L24 -22 L30 -8 L26 3 Z', .92, 3), ('M20 3 L24 -7 L34 -9 L36 2 Z', .8, 4)): st(o, d, 5203 + sd, t, 6, 7, fall=.6, line=1.5, **WARMK)
+    for d in ('M-24 -16 L-9 -26', 'M-8 -20 L8 -35 L19 -19', 'M11 -14 L24 -21', 'M-37 -9 L-23 -16'): paint(o, o.groove(d, 2.4, .1), (255, 240, 200), .92)
+    dust(o, [(-12, 1, 6), (4, 2, 5), (30, 1, 5), (18, 2, 4)], 5211)
+@part('sweep', -84, -104, 160, 112)
+def _(o):  # (the big one that takes him along and hurts nobody: round, all dust and tumbling stones)
+    dust(o, [(-60, -12, 18), (-38, -26, 24), (-66, -2, 12)], 5221)
+    for d, t, sd in (('M-46 2 L-50 -22 L-30 -34 L-14 -20 L-16 3 Z', .74, 0), ('M-24 3 L-26 -46 L2 -70 L24 -42 L20 3 Z', .9, 1), ('M8 3 L10 -38 L34 -58 L52 -30 L46 3 Z', .82, 2), ('M34 3 L38 -18 L56 -24 L62 2 Z', .74, 3)): st(o, d, 5223 + sd, t, 11, 14, fall=.6, line=1.3, **WARMK)
+    dust(o, [(-6, -78, 18), (18, -66, 16), (-28, -56, 17), (42, -44, 13), (54, -10, 13), (-30, -6, 14), (6, -4, 13), (32, -3, 12), (60, 0, 8)], 5231)
+@part('beam', 0, 0, 204, 274)
+def _(o):  # (light that falls through a hole 68 wide, 274 down, wider as it falls)
+    x, y = o.gx - 102, o.gy / 274; w = 34 + 68 * y; a = smooth(1.02, .62, np.abs(x) / w) * lerp(.55, .2, y) * smooth(0, .02, y) * (1 + .12 * np.sin(x / w * 9 + 1.3)); motes = np.random.default_rng(5241); paint(o, a, (255, 226, 158))
+    for _ in range(26): v = motes.uniform(.05, .95); u = motes.uniform(-.7, .7) * (34 + 68 * v) + 102; paint(o, smooth(1.3, .3, np.hypot(o.gx - u, o.gy - v * 274) / motes.uniform(.8, 1.7)), (255, 244, 206), .75)
 if __name__ == '__main__': F.run()
