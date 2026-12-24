@@ -75,9 +75,11 @@ function workOut(row: SwoopRow, from: number): WayPoint[] | null {
   };
   return on(from, newFlight(c[from].x - 20, c[from].y), 0);
 }
+/** over the last bed it is a beat further ahead (s): "just past the crest" is wrong there, so the picture says "wait", then "now", sooner */
+export const BEAT = 0.2;
 /** where the shadow is while he is at x: his place on the way, AHEAD s on */
-export function shadowAt(way: readonly WayPoint[], x: number): WayPoint {
+export function shadowAt(way: readonly WayPoint[], x: number, /** how far ahead (s) */ ahead = AHEAD): WayPoint {
   let lo = 0, hi = way.length - 1;
   while (lo < hi) { const m = (lo + hi) >> 1; if (way[m].x < x) lo = m + 1; else hi = m; }
-  return way[Math.min(way.length - 1, lo + Math.round(AHEAD / DT))];
+  return way[Math.min(way.length - 1, lo + Math.round(ahead / DT))];
 }

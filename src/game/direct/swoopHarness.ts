@@ -7,9 +7,9 @@
 import type { DirectLayout, Setting } from './lay.ts';
 import { crestsOf, type SwoopRow, type Wave } from '../swoop.ts';
 
-export const SWOOP_TOY = '8-60', SWOOP_ON_TOY = '8-61', SWOOP_SIX_TOY = '8-62', SWOOP_LAND_TOY = '8-63';
+export const SWOOP_TOY = '8-60', SWOOP_ON_TOY = '8-61', SWOOP_SIX_TOY = '8-62', SWOOP_LAND_TOY = '8-63', SWOOP_PAINT_TOY = '8-64';
 export const SWOOP_WORDS = { name: 'Glide by Moonlight', description: 'Let go to fall. Hold to fly.' } as const;
-export type SwoopWay = 'whole' | 'six' | 'on' | 'land';
+export type SwoopWay = 'whole' | 'six' | 'on' | 'land' | 'painted';
 /** (he starts so far along that the painted moon, which drifts slowly back past him, stands behind him upright for most of the flight) */
 const Y = 900, X = 3000;
 /** THE FLYING ALONE, six waves: middling, shallow, wide and deep, two narrow shallow ones in a row, wide and deep again. Their sizes were searched for: of 289 steady beats 44 get over them (reference/qa-reports/ENG-SWIM/8-6/hands.txt) */
@@ -32,13 +32,15 @@ const WHOLE: readonly Wave[] = [
   // the longest fall, one low bough, nine asleep, room for one
   { air: 145, deep: 30, up: -600, crown: { flat: [150, 436], land: true, sleepers: [-124, -76, 128, 174, 220, 266, 312, 358, 404] } },
 ];
-const ROWS: Readonly<Record<SwoopWay, readonly Wave[]>> = { whole: WHOLE, six: SIX, on: [SIX, SIX, SIX, SIX].flat(), land: [FAMILY, HIGH, { ...FAMILY, air: 520, deep: 520, up: -40 }] };
-export const swoopRow = (what: SwoopWay = 'six'): SwoopRow => ({ x: X, y: Y, waves: ROWS[what], ...(what === 'whole' ? { shadow: 9, hill: 60 } : {}) });
+const ROWS: Readonly<Record<SwoopWay, readonly Wave[]>> = { whole: WHOLE, painted: WHOLE, six: SIX, on: [SIX, SIX, SIX, SIX].flat(), land: [FAMILY, HIGH, { ...FAMILY, air: 520, deep: 520, up: -40 }] };
+export const swoopRow = (what: SwoopWay = 'six'): SwoopRow => ({ x: X, y: Y, waves: ROWS[what], ...(what === 'whole' || what === 'painted' ? { shadow: 9, hill: 60 } : {}) });
 export function swoopToyLayout(_s: Setting, what: SwoopWay = 'whole'): DirectLayout {
   const row = swoopRow(what), c = crestsOf(row), end = c[c.length - 1], low = Math.max(...c.map((q) => q.y)), width = end.x + end.flat[1] + 1100;
   return {
     width, height: low + 1500, spawn: { x: X - 30, floor: Y }, exit: { x: end.x + end.flat[1] + 320, floor: end.y },
     ...(row.hill ? { endsSelf: true as const } : {}),
+    // (A PLAIN GRAY SKETCH: nothing goes to Matt with a stand-in on a painted ground; 'painted' is the workshop's)
+    ...(what === 'painted' ? {} : { gray: 'night' as const }),
     beats: [{ name: 'over the treetops', x0: 0, x1: width, floors: [{ x0: 0, x1: X + 20, y: Y, style: 'moss_stone' }, { x0: end.x - end.flat[0] + 8, x1: width, y: end.y, style: 'moss_stone' }], swoop: row }],
   };
 }

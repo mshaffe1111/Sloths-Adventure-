@@ -56,6 +56,19 @@ export function drawTreetops(ctx: CanvasRenderingContext2D, r: SwoopRow, v: { x:
 }
 
 type View = { x: number; y: number; w: number; h: number };
+/** THE PLAIN GRAY SKETCH (the stage laid `gray`, pieces/grayPiece.ts; the lead, 12-24: nothing goes to Matt with a stand-in on a painted ground): flat tones on its flat night, no paint */
+const SKETCH = { hill: '#5c5c66', rim: '#8e8e9a', trunk: '#73737f', far: '#2a2a31', moon: '#a4a4ae' } as const;
+/** the moon a plain disc, drifting slowly back past him; `along` 0 at the start, 1 at the end */
+export function sketchMoon(ctx: CanvasRenderingContext2D, v: View, along: number): void {
+  const up = v.h > v.w, r = up ? v.w * 0.24 : v.h * 0.24;
+  ctx.fillStyle = SKETCH.moon; ctx.beginPath(); ctx.arc(v.x + v.w * (up ? 0.62 - 0.56 * along : 0.34 - 0.3 * along), v.y + v.h * (up ? 0.33 : 0.3), r, 0, 7); ctx.fill();
+}
+/** the treetops as plain hills, the same outline */
+export function sketchHills(ctx: CanvasRenderingContext2D, T: Treetops, v: View): void {
+  const x0 = Math.floor((v.x - 20) / 10) * 10, x1 = v.x + v.w + 20, low = v.y + v.h + 20;
+  ctx.beginPath(); ctx.moveTo(x0, low); for (let x = x0; x <= x1; x += 10) ctx.lineTo(x, Math.min(low, T.at(x))); ctx.lineTo(x1, low); ctx.closePath(); ctx.fillStyle = SKETCH.hill; ctx.fill();
+  ctx.beginPath(); for (let x = x0; x <= x1; x += 10) { const y = T.at(x) + 3; if (x === x0) ctx.moveTo(x, y); else ctx.lineTo(x, y); } ctx.strokeStyle = SKETCH.rim; ctx.lineWidth = 6; ctx.lineJoin = 'round'; ctx.stroke();
+}
 /** somebody asleep, his feet at (x, y): a ball that breathes. `woke` under 0: asleep; else so long awake (s), eyes on `at`. `shove` over 0: that long since they shoved */
 export function drawSleeper(ctx: CanvasRenderingContext2D, x: number, y: number, t: number, woke: number, shove: number, at: number, /** one eye open */ peeks = false, /** him on his belly, 1 now to 0 gone */ sat = 0): void {
   const awake = woke >= 0, br = awake ? 0 : Math.sin(t * 1.7 + x * 0.05), up = awake ? Math.min(1, woke / 0.12) : 0, push = shove > 0 && shove < 0.3 ? Math.sin((shove / 0.3) * Math.PI) : 0, d = Math.sign(at - x) || 1;
@@ -117,27 +130,41 @@ export function drawBigShadow(ctx: CanvasRenderingContext2D, T: Treetops, x: num
   ctx.save();
   // (in on the leaves, not out over the air beside them)
   ctx.translate(x - Math.sin(tilt) * 50, Math.min(on, foot));
-  ctx.rotate(tilt + down * shut * (Math.PI / 2)); ctx.scale(k * 0.95, k * (0.86 + 0.45 * shut)); ctx.lineJoin = 'round';
+  ctx.rotate(tilt + down * shut * (Math.PI / 2)); ctx.scale(k * (0.95 + 0.2 * shut), k * (0.9 + 0.3 * shut)); ctx.lineJoin = 'round';
   wings(ctx, o);
   const g = ctx.globalAlpha;
   ctx.globalAlpha = g * 0.22; ctx.strokeStyle = '#a9c4de'; ctx.lineWidth = 16; ctx.stroke();
   ctx.globalAlpha = g * 0.84; ctx.fillStyle = '#020407'; ctx.fill(); ctx.globalAlpha = g * 0.95;
   ctx.strokeStyle = '#9db6cf'; ctx.lineWidth = 4; ctx.stroke();
-  // (its body, and the line where the wings meet it)
-  ctx.beginPath(); ctx.ellipse(0, 2, 9, 48, 0, 0, 7); ctx.fillStyle = '#0d141d'; ctx.fill();
   ctx.restore();
 }
-/** the outline of the big one's wings, its head up the page; folding, the hind ones slip in behind the others */
+/** THE BIG ONE IS A BAT (the lead, 12-24; in 8-10 she says so): one half of its outline from between the ears to the tail, spread and folded, x out from its middle, its head up the page */
+const BAT = {
+  ear: [[2, -58], [7, -80], [14, -62]], cheek: [16, -48], neck: [9, -38],
+  /** the wing's wrist, its pointed tip, the fingers' ends along the lower edge, the tail */
+  spread: { wrist: [64, -70], tip: [152, -8], fingers: [[106, 24], [66, 32], [30, 38]], tail: [0, 58] },
+  folded: { wrist: [27, -26], tip: [15, 82], fingers: [[11, 62], [8, 57], [4, 52]], tail: [0, 48] },
+} as const;
+/** the outline of the bat: `open` 1 its wings spread, 0.2 and less folded along it */
 function wings(ctx: CanvasRenderingContext2D, open: number): void {
-  const w = 150 * open, h = Math.max(0, (open - 0.36) / 0.64);
-  ctx.beginPath(); ctx.moveTo(0, -44);
-  for (const s of [1, -1]) { if (s < 0) ctx.moveTo(0, -44); ctx.bezierCurveTo(s * w * 0.4, -92, s * w * 1.05, -88, s * w, -30); ctx.bezierCurveTo(s * w * 0.9, 6, s * w * 0.55, 8, s * w * 0.42, 14); ctx.bezierCurveTo(s * w * (0.3 + 0.45 * h), 30 + 6 * h, s * w * (0.12 + 0.33 * h), 46 + 38 * h, s * (2 + 4 * h + w * 0.12 * h), 52); ctx.lineTo(0, 52 - 18 * h); }
+  const k = Math.max(0, Math.min(1, (open - 0.2) / 0.8)), at = (a: readonly number[], b: readonly number[]): [number, number] => [b[0] + (a[0] - b[0]) * k, b[1] + (a[1] - b[1]) * k], S = BAT.spread, F = BAT.folded;
+  const wrist = at(S.wrist, F.wrist), tip = at(S.tip, F.tip), ends = [...S.fingers.map((q, i) => at(q, F.fingers[i])), at(S.tail, F.tail)];
+  ctx.beginPath();
+  for (const s of [1, -1]) {
+    const to = (x: number, y: number) => ctx.lineTo(s * x, y), bow = (cx: number, cy: number, x: number, y: number) => ctx.quadraticCurveTo(s * cx, cy, s * x, y);
+    ctx.moveTo(0, -57); to(BAT.ear[0][0], BAT.ear[0][1]); to(BAT.ear[1][0], BAT.ear[1][1]); to(BAT.ear[2][0], BAT.ear[2][1]);
+    bow(BAT.cheek[0] + 3, BAT.cheek[1] - 4, BAT.cheek[0], BAT.cheek[1]); bow(BAT.neck[0] + 4, BAT.neck[1] - 2, BAT.neck[0], BAT.neck[1]);
+    bow((BAT.neck[0] + wrist[0]) / 2, (BAT.neck[1] + wrist[1]) / 2 + 9 * k, wrist[0], wrist[1]);
+    bow(wrist[0] + (tip[0] - wrist[0]) * 0.55, wrist[1] + (tip[1] - wrist[1]) * (0.12 + 0.3 * (1 - k)), tip[0], tip[1]);
+    // (the skin hung between the fingers: scallops)
+    let from = tip; for (const e of ends) { const mx = (from[0] + e[0]) / 2, my = (from[1] + e[1]) / 2; bow(mx + (wrist[0] - mx) * 0.2 * k, my + (wrist[1] - my) * 0.26 * k, e[0], e[1]); from = e; }
+  }
 }
 /** a great trunk behind the last bed, the moon full on it: both their shadows fall there */
-export function drawMoonStone(ctx: CanvasRenderingContext2D, x: number, y: number, v: View): void {
+export function drawMoonStone(ctx: CanvasRenderingContext2D, x: number, y: number, v: View, flat = false): void {
   if (x + 260 < v.x || x - 260 > v.x + v.w || y + 60 < v.y) return;
   const top = Math.min(y - 900, v.y - 40);
-  for (const [col, a, b, c] of [['#3a4a5a', 232, 168, 196], ['#5a6e82', 176, 120, 142], ['#74899d', 130, 82, 100]] as const) { ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(x - a, y + 60); ctx.quadraticCurveTo(x - b, y - 120, x - c, y - 420); ctx.lineTo(x - c, top); ctx.lineTo(x + c, top); ctx.lineTo(x + c, y - 420); ctx.quadraticCurveTo(x + b, y - 120, x + a, y + 60); ctx.fill(); }
+  for (const [col, a, b, c] of flat ? [[SKETCH.trunk, 200, 140, 166]] as const : [['#3a4a5a', 232, 168, 196], ['#5a6e82', 176, 120, 142], ['#74899d', 130, 82, 100]] as const) { ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(x - a, y + 60); ctx.quadraticCurveTo(x - b, y - 120, x - c, y - 420); ctx.lineTo(x - c, top); ctx.lineTo(x + c, top); ctx.lineTo(x + c, y - 420); ctx.quadraticCurveTo(x + b, y - 120, x + a, y + 60); ctx.fill(); }
 }
 /** the end, on the trunk: his own small shadow, and `since` s after he came down the other hangs itself up beside it, upside down. Hardly there: ONLY ITS EDGE CATCHES THE MOON, ONCE, running
  *  down it from foot to head, and then it is gone (the lead, 12-24: a black shape read as a moth cut out) */
@@ -146,8 +173,8 @@ export function drawHanging(ctx: CanvasRenderingContext2D, x: number, y: number,
   ctx.save(); ctx.fillStyle = 'rgba(12, 18, 26, 0.55)';
   ctx.beginPath(); ctx.ellipse(x - 34, y - 62, 24, 36, 0, 0, 7); ctx.fill(); ctx.beginPath(); ctx.arc(x - 30, y - 106, 21, 0, 7); ctx.fill();
   if (there > 0) {
-    ctx.translate(x + 66, y - 230 - 90 * (1 - folds) * (1 - folds)); ctx.rotate(Math.PI); ctx.scale(0.95, 1.15);
-    wings(ctx, 0.36 + 0.64 * (1 - folds)); ctx.globalAlpha *= there; ctx.fillStyle = 'rgba(20, 30, 44, 0.2)'; ctx.fill();
+    ctx.translate(x + 66, y - 230 - 90 * (1 - folds) * (1 - folds)); ctx.rotate(Math.PI); ctx.scale(1.15, 1.1);
+    wings(ctx, 0.2 + 0.8 * (1 - folds)); ctx.globalAlpha *= there; ctx.fillStyle = 'rgba(20, 30, 44, 0.2)'; ctx.fill();
     // (the light on its edge: a short bright stretch of it, going down)
     const at = 110 - 230 * Math.max(0, Math.min(1, (since - H.glint) / H.runs)), g = ctx.createLinearGradient(0, at + 46, 0, at - 46);
     g.addColorStop(0, 'rgba(226, 240, 255, 0)'); g.addColorStop(0.5, 'rgba(236, 246, 255, 1)'); g.addColorStop(1, 'rgba(226, 240, 255, 0)');
@@ -158,12 +185,12 @@ export function drawHanging(ctx: CanvasRenderingContext2D, x: number, y: number,
 export const HANG = { from: 0.9, up: 0.7, glint: 1.5, runs: 1.6, till: 3.4, gone: 0.5, ends: 5 } as const;
 /** A LIT WINDOW in a tree behind the highest crown, somebody walking up and down in it: eleven steps, a turn, eleven back. Seen from the wave before, and only from high up: `on` px along
  *  from that wave's crown he is `high` px over it. It is what a high swoop is for */
-export function drawWindow(ctx: CanvasRenderingContext2D, c: Crest, on: number, high: number, t: number): void {
+export function drawWindow(ctx: CanvasRenderingContext2D, c: Crest, on: number, high: number, t: number, flat = false): void {
   const k = Math.max(0, Math.min(1, (high - 40) / 80)) * Math.max(0, Math.min(1, (on + 160) / 120)) * Math.max(0, Math.min(1, (760 - on) / 160));
   const step = 11 * 0.5, u = (t % (2 * step)) / step, walk = u < 1 ? u : 2 - u, g = ctx.globalAlpha;
   ctx.save(); ctx.translate(c.x - 330, c.y - 130);
   // (the far tree it is in, always there)
-  ctx.fillStyle = '#141d2b'; ctx.beginPath(); ctx.moveTo(-62, 900); ctx.quadraticCurveTo(-48, 60, -78, -70); ctx.quadraticCurveTo(0, -150, 78, -70); ctx.quadraticCurveTo(48, 60, 66, 900); ctx.fill();
+  ctx.fillStyle = flat ? SKETCH.far : '#141d2b'; ctx.beginPath(); ctx.moveTo(-62, 900); ctx.quadraticCurveTo(-48, 60, -78, -70); ctx.quadraticCurveTo(0, -150, 78, -70); ctx.quadraticCurveTo(48, 60, 66, 900); ctx.fill();
   if (k <= 0) { ctx.restore(); return; }
   ctx.globalAlpha = g * k;
   ctx.fillStyle = 'rgba(255, 205, 110, 0.16)'; ctx.beginPath(); ctx.arc(0, 0, 70, 0, 7); ctx.fill(); ctx.beginPath(); ctx.arc(0, 0, 48, 0, 7); ctx.fill();
