@@ -15,8 +15,10 @@ import { SENTRY, Sentries, type Man, type SentryWay, type SentryEvent, type Sent
 
 /** at the door he stands no longer than this till it opens (s) */
 const DOOR = 3.95;
-/** and with too few of them awake he has stood there so long, in all: then whoever was forgotten wakes by himself, and comes (s). Nobody is held at a door for good: there is no way back over the holes */
+/** and with too few of them awake he has been about it so long, in all: then whoever was forgotten wakes by himself, and comes (s). Nobody is held at a door for good: there is no way back over the holes */
 const FORGOTTEN = 6;
+/** ABOUT A DOOR is so near its plate (px, half a screen), whatever he does there: a child who waits hops, punches and wanders (READ-1, 12-24). Further off the time stands still */
+const ABOUT = 300;
 export class SentryPiece implements StagePiece {
   readonly kind = 'sentry';
   readonly layers: readonly PieceLayer[] = ['world', 'front', 'screen'];
@@ -25,14 +27,11 @@ export class SentryPiece implements StagePiece {
   private hit = false; private looks = 0; private bye = false; private tock = 0;
   /** the piece he stands still on (its two ends), if the last sentry should be shoved up on to it: 7-9 says so */
   piece?: readonly [number, number];
-  /** what the guide may point at (stagePiece.types.ts): the face of the late one, on his way and in the picture; nobody else's */
-  readonly guideThings: Array<{ kind: 'sentry'; x: number; y: number }> = [];
-  private readonly face = { kind: 'sentry' as const, x: 0, y: 0 };
   /** the halls they come along in, by x: tiles, a plate, a door each; and which he is in now, or comes to next. What is said now, and until when */
   halls: HeavyHall[] = []; private at = 0;
   get hall(): HeavyHall | undefined { return this.halls[this.at]; }
   line: { text: string; until: number } | null = null;
-  private readonly told = new Set<string>(); /** he has stood at the door this long (s) */ private doorT = 0; /** and in all, at this door, however often he has turned round (s) */ private stood = 0; private bits: Array<{ x: number; y: number; vx: number; vy: number; t: number; sand?: true }> = [];
+  private readonly told = new Set<string>(); /** he has stood at the door this long (s) */ private doorT = 0; /** and been about it in all, whatever he did there (s) */ private stood = 0; private bits: Array<{ x: number; y: number; vx: number; vy: number; t: number; sand?: true }> = [];
   /** what the clean ones shake out of their moss for him: it floats down to him; how many he has */
   petals: Array<{ x: number; y: number; vy: number; t: number; got: boolean }> = [];
   constructor(readonly rows: readonly SentryRow[], private readonly easy: boolean, private readonly laid: readonly HeavyLaid[] = [], private readonly floors: readonly Platform[] = [], readonly ways: readonly SentryWay[] = []) { this.arches = ways.map((w) => archesOf(w, floors)); this.men = new Sentries(rows, easy); this.enter(); warmSentries(); }
@@ -75,8 +74,6 @@ export class SentryPiece implements StagePiece {
       if (this.hall!.through && this.hall!.row.goOn) { this.men.release(); if (this.at < this.halls.length - 1) { this.at++; this.comesTo(); } else { this.men.plate = undefined; this.men.sill = this.hall!.row.sill; } }
     }
     this.shaken(dt, host);
-    const late = this.men.men.find((m) => m.late && m.phase === 'awake'), v = host.view; this.guideThings.length = 0;
-    if (late && late.x > v.x && late.x < v.x + v.w) { this.face.x = late.x; this.face.y = late.y - 48; this.guideThings.push(this.face); }
     this.men.men.forEach((m, i) => { if (m.gift?.got && !had[i]) { say('got', i); sound.playFlowerPickup(1); if (m.row.id) host.moment?.(`sentry:gift:${m.row.id}`); } });
     // (the foot of a spear on the floor as they walk, one for all of them)
     if (this.men.men.some((m) => m.goes || m.phase === 'inside')) { this.tock -= dt; if (this.tock <= 0) { this.tock = 0.42; sound.playLand(this.men.men.some((m) => m.goes) ? 0.1 : 0.05); } } else this.tock = 0.1;
@@ -111,16 +108,17 @@ export class SentryPiece implements StagePiece {
     const p = host.player;
     this.tilesOf(h, dt, host, true);
     const w = h.row.words, q = h.row.plate, at = p.grounded && p.x > q.x0 - 60 && !h.open && Math.abs(p.vx) < 20;
-    this.doorT = at ? this.doorT + dt : p.x < q.x0 - 60 || h.open ? 0 : this.doorT;
+    const about = !h.open && p.x > q.x0 - ABOUT && p.x < h.row.door; if (about) this.stood += dt;
+    // (from then on his time at the door runs on, however he hops and wanders: they are not held up by it either)
+    const some = about && this.stood > FORGOTTEN; this.doorT = at || some ? this.doorT + dt : p.x < q.x0 - 60 || h.open ? 0 : this.doorT;
     const come = this.men.men.filter((m) => m.row.comes && m.phase !== 'asleep').length;
     // (THE FORGOTTEN FRIEND: he has done nothing wrong, and cannot get back to him. The nearest who sleeps on this side of the door wakes by himself, as many as are missing)
-    if (at && p.x < h.row.door) this.stood += dt;
-    if (this.stood > FORGOTTEN && at && p.x < h.row.door && come < h.wants) { const left = this.men.men.filter((m) => m.row.comes && m.phase === 'asleep' && m.x < h.row.door).sort((m, o) => Math.abs(m.x - p.x) - Math.abs(o.x - p.x))[0]; if (left) this.men.rouse(this.men.men.indexOf(left)); }
+    if (some && come < h.wants) { const left = this.men.men.filter((m) => m.row.comes && m.phase === 'asleep' && m.x < h.row.door).sort((m, o) => Math.abs(m.x - p.x) - Math.abs(o.x - p.x))[0]; if (left) this.men.rouse(this.men.men.indexOf(left)); }
     if (w && this.doorT > 3 && h.count < h.wants && come < h.wants) this.says(w.two, host);
     // (nobody stands with a still thumb: who is waited for at the door hurries; and whoever is still out of the picture as it gets late has come nearer meanwhile, whatever he was
     //  doing: the first in time for the face to take its breath, the last at four seconds. The lead, 12-23)
     this.men.haste = this.doorT > 0.3;
-    if (at) { const edge = this.leftOf(host) - 30, from = Math.min(edge, q.x0 - 100), need = (q.x0 + dentsOf(h.wants)[h.wants - 1] - from) / SENTRY.hurry; this.men.men.forEach((m, i) => {
+    if (at || some) { const edge = this.leftOf(host) - 30, from = Math.min(edge, q.x0 - 100), need = (q.x0 + dentsOf(h.wants)[h.wants - 1] - from) / SENTRY.hurry; this.men.men.forEach((m, i) => {
       if (!m.row.comes || m.stands || m.phase === 'asleep' || (m.late && (m.phase === 'hears' || m.phase === 'opens')) || m.x > from - 20) return; const by = m.phase === 'awake' || m.phase === 'inside' || m.pit ? DOOR - this.men.breath : DOOR; if (this.doorT <= by - need) return;
       this.men.bring(i, from - (this.men.men.some((o) => o !== m && Math.abs(o.x - from) < SENTRY.gap) ? SENTRY.gap : 0));
     }); }
@@ -134,9 +132,9 @@ export class SentryPiece implements StagePiece {
     const p = host?.player; if (!p || p.x < Math.min(...this.rows.map((q) => q.x))) { this.anew(); return; }
     // (put back somewhere on the way: the doors he is through stay open, and whoever stays at one; every tile is whole; and those who come along are with him)
     // (an open door before the place he is put back at is behind him, whether he has set foot past it or only flown through: else it would be shut on him for good)
-    const been = this.halls.map((h) => h.through || (h.open && p.x > h.row.door)), at = this.at, bye = this.bye; if (this.halls.length) { this.enter(); been.forEach((b, i) => { if (b) this.halls[i].staysOpen(); }); this.at = at; if (been[at] && this.halls[at].row.goOn) this.men.plate = undefined; else this.comesTo(); }
+    const been = this.halls.map((h) => h.through || (h.open && p.x > h.row.door)), at = this.at, bye = this.bye, so = this.stood; if (this.halls.length) { this.enter(); been.forEach((b, i) => { if (b) this.halls[i].staysOpen(); }); this.at = at; if (been[at] && this.halls[at].row.goOn) this.men.plate = undefined; else { this.comesTo(); this.stood = so; /* (who wanders into the hole before the door has waited all the same) */ } }
     const done = this.halls.find((h, i) => been[i] && !h.row.goOn); this.men.putBack(p.x, p.y, this.floors.length ? this.floors : host.platforms, this.halls.flatMap((h) => h.tiles), (m) => !!done && m.stands && Math.abs(m.x - done.row.door) < 260);
-    this.bye = !!done && bye; this.looks = 0; this.doorT = 0; this.stood = 0; this.hit = false; for (const f of this.petals) if (!f.got) Object.assign(f, { x: p.x, y: p.y - 90, vy: 0 });
+    this.bye = !!done && bye; this.looks = 0; this.doorT = 0; this.hit = false; for (const f of this.petals) if (!f.got) Object.assign(f, { x: p.x, y: p.y - 90, vy: 0 });
   }
   /** all as it was at first */
   private anew() { const was = this.men; this.men = new Sentries(this.rows, this.easy); this.petals = []; this.enter(); was.men.forEach((m, i) => { if (m.gift?.got) { const n = this.men.men[i]; n.given = true; } }); this.looks = 0; }
