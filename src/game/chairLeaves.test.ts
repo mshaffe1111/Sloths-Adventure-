@@ -68,3 +68,22 @@ test('each of the seven has a way of its own, the other three hop off; each is o
 test('only a way down that goes: every other wall keeps its animals', () => {
   assert.deepEqual([leavesUp({ way: 'down', mode: 'goes' }), leavesUp({ way: 'up', mode: 'goes' }), leavesUp({ mode: 'stays' }), leavesUp({ mode: 'asks' })], [true, false, false, false]);
 });
+test('the next but one puts its head over the edge of its seat and looks, from the terrace on and from every chair; as he sets out for the next it goes back, and is asleep when he lands; no seat moves for it', () => {
+  const { r, C, w } = given(), P = (C as unknown as { peeks: Map<number, { k: number; side: number }> }).peeks, ids = [...C.lone.map((l) => l.laid.seat), ...[4, 3, 2, 1, 0].map((i) => w.laid.seats[i])], at = (id: number) => r.platforms.find((q) => q.id === id)!;
+  r.stand(1560, 920); wait(r, 60);
+  assert.deepEqual([...P.keys()], [ids[1]], 'from the terrace: the second');
+  assert.deepEqual(P.get(ids[1]), { k: 1, side: -1 });
+  for (let j = 0; j < ids.length; j++) {
+    const q = at(ids[j]), was = ids.slice(j).map((id) => [at(id).x, at(id).y]);
+    r.stand(q.x + CHAIR.w / 2, q.y); wait(r, 1);
+    if (j) assert.ok(!P.has(ids[j]) || P.get(ids[j])!.k < 1);
+    wait(r, 24);
+    assert.deepEqual([...P.keys()], ids[j + 2] === undefined ? [] : [ids[j + 2]], `on chair ${j + 1}`);
+    assert.deepEqual(ids.slice(j).map((id) => [at(id).x, at(id).y]), was);
+  }
+  // (in the air he is seen by nobody: from a hop's length on it is down)
+  const { r: r2, C: C2 } = given(), P2 = (C2 as unknown as { peeks: Map<number, unknown> }).peeks;
+  r2.stand(1560, 920); wait(r2, 60); assert.equal(P2.size, 1);
+  for (let f = 0; f < 11; f++) r2.frame({ press: f === 0, jump: true });
+  assert.equal(P2.size, 0);
+});

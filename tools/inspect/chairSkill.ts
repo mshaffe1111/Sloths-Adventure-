@@ -68,7 +68,7 @@ class Climber {
   }
   private up(k: number): Pad | null {
     const p = this.r.p, w = this.C.walls[k], r = w.laid.row, on = w.laid.seats.indexOf(this.r.standingOn), top = r.floor - ledgeUp(r.from.length);
-    if (this.wall !== k) { this.wall = k; this.ask = r.mode === 'asks' ? new AskHand(w as never, this.react, this.knows, true, this.seed * 17 + 5) : null; this.goal = ''; this.hop = null; }
+    if (this.wall !== k) { this.wall = k; this.ask = r.mode === 'asks' ? new AskHand(w as never, this.react, this.knows, true, this.seed * 17 + 5, this.hisOf(r)) : null; this.goal = ''; this.hop = null; }
     if (w.run.phase !== 'open') return this.walk(r.x - 60);
     if (this.ask) {
       if (this.ask.done(p)) { this.done.add(k); this.play.climbs++; this.play.wrong += this.ask.wrong; this.wall = -1; this.hop = null; return null; }
@@ -84,6 +84,13 @@ class Climber {
     const m = this.mid(seat);
     if (on < 0 && Math.abs(m.x - p.x) > 75) { const pad = this.walk(m.x, 70); this.goal = 'foot'; return pad; }
     return this.to(`${k}:${n}`, m);
+  }
+  /** the eleventh, where it is his own and goes down */
+  private hisOf(r: { beyond?: { x: number; y: number } }) {
+    const l = this.C.lone.find((q) => q.his && q.laid.x === r.beyond?.x && q.laid.y === r.beyond.y);
+    if (!l) return undefined;
+    const end = l.laid.y + l.laid.down!, to = this.r.platforms.filter((q) => Math.abs(q.y - end) < 12 && q.x > l.laid.x).sort((a, b) => a.x - b.x)[0];
+    return to && { id: l.laid.seat, seat: l.seat, end, to: { x: to.x + 40, y: to.y } };
   }
   private down(k: number): Pad | null {
     const p = this.r.p, w = this.C.walls[k], r = w.laid.row, on = w.laid.seats.indexOf(this.r.standingOn), i = on < 0 ? w.seats.length - 1 : on - 1;
@@ -128,7 +135,7 @@ export function chairBotStep(bot: unknown): { pad: Pad; wait: true } | null {
     minds.set(b, m); last = m?.play ?? { climbs: 0, falls: 0, wrong: 0, fell: [] };
   }
   const pad = minds.get(b)?.step();
-  if (process.env.CHAIR_TRACE) { const q = b.sim.p, n = (seen.get(b) ?? 0) + 1; seen.set(b, n); if (n % Number(process.env.CHAIR_TRACE) === 0) console.log((n / 30).toFixed(1), Math.round(q.x), Math.round(q.y), q.grounded ? `on ${b.sim.standingOn}` : 'air', pad ? JSON.stringify(pad) : 'own', minds.get(b)?.says() ?? ''); }
+  if (typeof process !== 'undefined' && process.env.CHAIR_TRACE) { const q = b.sim.p, n = (seen.get(b) ?? 0) + 1; seen.set(b, n); if (n % Number(process.env.CHAIR_TRACE) === 0) console.log((n / 30).toFixed(1), Math.round(q.x), Math.round(q.y), q.grounded ? `on ${b.sim.standingOn}` : 'air', pad ? JSON.stringify(pad) : 'own', minds.get(b)?.says() ?? ''); }
   // (the thumb is the run's again: he is where he is, not where his way last knew him)
   if (!pad && had.has(b) && b.sim.p.grounded) { had.delete(b); b.prog.relocate(b.sim.p, true); }
   if (pad) had.add(b);

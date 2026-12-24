@@ -6,7 +6,6 @@
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { drawLoosePetal } from '../chairArt.ts'; // (ENG-W6LIGHTS)
 import { drawPlainFind, PLAIN_FINDS } from '../plainFindArt.ts';
-import { drawVine } from '../rollerArt.ts';
 import { drawThornGateArt } from '../stageArt.ts';
 import type { Collectible } from '../types.ts'; // (ENG-W6LIGHTS)
 
@@ -21,7 +20,7 @@ export const grayLook = (c: Collectible): 'plain' | 'gate' | 'leaves' => (c.type
 class GrayPiece implements StagePiece {
   readonly kind = 'gray';
   readonly layers: readonly PieceLayer[] = ['world'];
-  constructor(private readonly out: { x: number; y: number } | null, private readonly look: typeof DAY, private readonly flags: ReadonlyArray<{ x: number; y: number; reached?: boolean }>, private readonly petals: readonly Collectible[], private readonly finds: readonly Collectible[], private readonly vines: ReadonlyArray<{ x: number; topY: number; bottomY: number }> = []) {}
+  constructor(private readonly out: { x: number; y: number } | null, private readonly look: typeof DAY, private readonly flags: ReadonlyArray<{ x: number; y: number; reached?: boolean }>, private readonly petals: readonly Collectible[], private readonly finds: readonly Collectible[], /** what he climbs: a green line with leaves (DIRECT-58: a way up nobody saw) */ private readonly vines: ReadonlyArray<{ x: number; topY: number; bottomY: number; rope?: boolean }> = [], private readonly waters: ReadonlyArray<{ kind: 'clear' | 'gray'; x0: number; x1: number; y: number; bed: number }> = []) {}
   step() {}
   draw(ctx: CanvasRenderingContext2D, _layer: PieceLayer, host: PieceHost) {
     const GRAY = this.look, v = host.view, w = v.w / v.zoom + 80, h = v.h / v.zoom + 80, x0 = v.x - 40, y0 = v.y - 40;
@@ -29,6 +28,8 @@ class GrayPiece implements StagePiece {
     ctx.fillRect(x0, y0, w, h);
     ctx.fillStyle = GRAY.upright;
     for (let x = Math.floor(x0 / EVERY) * EVERY; x < x0 + w; x += EVERY) ctx.fillRect(x, y0, 60, h);
+    // (ENG-W6LIGHTS: open water, a flat darker band to its bed, a pale line where its top is: painted water lies under this flat ground, and nobody saw it)
+    for (const q of this.waters) if (q.x0 < x0 + w && q.x1 > x0 && q.y < y0 + h) { ctx.fillStyle = q.kind === 'clear' ? '#a9c3cc' : '#7f929b'; ctx.fillRect(q.x0, q.y, q.x1 - q.x0, q.bed - q.y); ctx.fillStyle = '#e4edf0'; ctx.fillRect(q.x0, q.y, q.x1 - q.x0, 4); }
     for (const q of host.platforms) {
       if (q.broken || q.art === 'kit' || q.x > x0 + w || q.x + q.width < x0 || q.y > y0 + h) continue;
       ctx.fillStyle = GRAY.stone;
@@ -38,8 +39,12 @@ class GrayPiece implements StagePiece {
       ctx.fillStyle = GRAY.edge;
       ctx.fillRect(q.x, q.y + 8, q.width, 3);
     }
-    // (a climb no piece of the stage draws itself)
-    for (const q of this.vines) if (q.x > x0 && q.x < x0 + w) drawVine(ctx, q.x, q.topY, q.bottomY);
+    for (const q of this.vines) {
+      if (q.rope || q.x > x0 + w || q.x < x0 || q.topY > y0 + h || q.bottomY < y0) continue;
+      ctx.fillStyle = '#4f8a45';
+      ctx.fillRect(q.x - 4, q.topY, 8, q.bottomY - q.topY);
+      for (let y = q.topY + 14, d = 1; y < q.bottomY - 6; y += 34, d = -d) { ctx.beginPath(); ctx.ellipse(q.x + d * 12, y, 11, 5, d * -0.4, 0, 7); ctx.fill(); }
+    }
     // a flag: a pole and a pennant, whole once he has it
     for (const f of this.flags) {
       if (f.x > x0 + w || f.x < x0) continue;
@@ -83,6 +88,6 @@ class GrayPiece implements StagePiece {
 export const GRAY_PIECE: PieceKind = {
   id: 'gray',
   start(stage) {
-    return stage.gray ? new GrayPiece(stage.endsSelf || stage.golemHalls ? null : { x: stage.exitTotemX, y: stage.exitTotemY }, stage.gray === 'night' ? NIGHT : DAY, stage.checkpoints ?? [], stage.collectibles.filter((q) => q.type === 'flower' && !q.arc), stage.collectibles.filter((q) => q.type !== 'flower' && q.type !== 'exit_totem' && !q.arc && !q.own), (stage.vines ?? []).filter((v) => v.vineType === 'tree_climb' && !(stage.rollers ?? []).some((r) => r.edges?.vines?.some((q) => Math.abs(q.x - v.x) < 1)))) : null;
+    return stage.gray ? new GrayPiece(stage.endsSelf || stage.golemHalls ? null : { x: stage.exitTotemX, y: stage.exitTotemY }, stage.gray === 'night' ? NIGHT : DAY, stage.checkpoints ?? [], stage.collectibles.filter((q) => q.type === 'flower' && !q.arc), stage.collectibles.filter((q) => q.type !== 'flower' && q.type !== 'exit_totem' && !q.arc && !q.own), (stage.vines ?? []).filter((v) => !(stage.rollers ?? []).some((r) => r.edges?.vines?.some((q) => Math.abs(q.x - v.x) < 1))), stage.openWater ?? []) : null;
   },
 };

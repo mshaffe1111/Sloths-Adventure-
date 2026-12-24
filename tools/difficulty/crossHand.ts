@@ -21,7 +21,7 @@ export function crossHand(g: CrossGame, who: Who, seed: number, order: readonly 
   // (does it look good to be there: what is there now, and what a shadow or a ripple says is coming)
   const dark = (x: number, y: number) => {
     const l = g.lane(y);
-    if (!l) return false;
+    if (!l) return g.pool(x, y);
     if (!l.water) return g.foot(l, x) || g.shadow(l, x);
     return !g.holds(l, x) || (l.t >= g.beat(l) - spec.shadow && !g.foot(l, x, 1));
   };
@@ -51,6 +51,17 @@ export function crossHand(g: CrossGame, who: Who, seed: number, order: readonly 
         if (over) { if (Math.abs(chair - h.x) > 1) want.unshift(to(toward)); }
         else if (side) { if (h.y === 2) want.splice(0, 9, side); else if (bank && r() < 0.6 && !spec.banks) want.unshift(side); else want.push(side); }
         if (!bank && dark(h.x, h.y)) want.push(to('down'));
+      }
+      // (a landing in place of the last bank: he must read which way the rows carry him. DIRECT-61's hand for 7-3's second carving: row 3 carries left, row 2 right)
+      const q = spec.landing, land = q ? Array.from({ length: q.x1 - q.x0 + 1 }, (_, k) => q.x0 + k).filter((x) => x !== spec.eleventh?.x) : null;
+      if (land && !g.still) {
+        want.length = 0;
+        const side: Way = chair > h.x ? 'right' : 'left', aim = Math.max(land[0], Math.min(land.at(-1)!, chair)), say2 = (...w: Way[]) => want.push(...w.map(to));
+        if (h.y === 1) { if (h.x === chair) say2('up'); else { say2(side); if (g.stood > 0.9 || h.x < 1) say2('down'); } }
+        else if (h.y === 2) { if (h.x >= chair) say2('up', 'left'); else { say2('right'); if (h.x >= 7) say2('up', 'left', 'down'); } }
+        else if (h.y === 3) { say2(h.x > chair + 1 ? 'left' : 'up'); if (h.x <= 1) say2('up', 'right', 'down'); }
+        else if (h.y === 4) { say2('up'); if (h.x !== chair) say2(side); }
+        else { if (h.y === 6 && !land.includes(h.x)) say2(aim > h.x ? 'right' : 'left'); else say2('up'); if (h.x !== aim) say2(aim > h.x ? 'right' : 'left'); if (l && dark(h.x, h.y)) say2('down'); }
       }
       const go = want.find(([, x, y]) => (y === 0 || (x >= 0 && x <= 8)) && g.free(x, y) && !(spec.eleventh?.x === x && spec.eleventh.y === y) && (blind || !dark(x, y)));
       if (go) { say = go[0]; blind = r() < H.sloppy; ready = t + 0.15 + H.react * (0.6 + r() * 0.8); }
