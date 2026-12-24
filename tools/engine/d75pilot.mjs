@@ -1,9 +1,9 @@
 /**
  * WHO WALKS 7-5's GRAY HALL (DIRECT-63, toy 7-55): one plain player, used on the bare engine (d75play.ts) and in the page by touch (d75shoot.mjs). He reads feet: he knocks on the first
  * sleeper, and on every one without dust. With friends behind him he hops a cracked tile and stands beyond it till they are over; he leaps the holes; he waits at a door until it opens.
- * `marks`: MARKS_75 of the setting. `sloppy` (0..1): a thumb that comes so much late (s) at each leap, and drawn anew by `rnd`.
+ * `marks`: MARKS_75 of the setting. `sloppy` (0..1): a thumb that comes so much late (s) at each leap, and drawn anew by `rnd`. `miss` (0..1): so many of his leaps have no second jump, and fall short
  */
-export function pilot(marks, { sloppy = 0, rnd = Math.random, knocks } = {}) {
+export function pilot(marks, { miss = 0, sloppy = 0, rnd = Math.random, knocks } = {}) {
   const F = 1000, done = new Set(), S = { j: 0, air: 0, two: false, leap: null, late: 0, waits: '', at: 0, stage: 0 };
 const Z = marks.sill, steps = [[Z + 70, F - 60, Z - 26], [Z + 240, F - 130, Z + 120], [Z + 20, F - 205, Z + 170], [Z - 190, F - 265, Z - 50], [Z + 120, F - 345, Z - 104]];
   /** one step: `w` = { x, y, vy, g(rounded), men, doors: [{ open }] }; returns the pad */
@@ -21,7 +21,7 @@ const Z = marks.sill, steps = [[Z + 70, F - 60, Z - 26], [Z + 240, F - 130, Z + 
       return pad;
     }
     S.air = 0; S.two = false; S.leap = null; S.dir = 1;
-    const jump = (to, off = 0) => { if (S.late === 0) S.late = 1 + Math.round(sloppy * rnd() * 30); if (--S.late > 0) return false; S.leap = to; S.j = 12 + off; pad.press = pad.jump = true; const d = to.x - x; pad[d > 0 ? 'right' : 'left'] = true; S.dir = d > 0 ? 1 : -1; return true; };
+    const jump = (to, off = 0) => { if (S.late === 0) S.late = 1 + Math.round(sloppy * rnd() * 30); if (--S.late > 0) return false; S.leap = to; S.two = miss > 0 && rnd() < miss; S.j = 12 + off; pad.press = pad.jump = true; const d = to.x - x; pad[d > 0 ? 'right' : 'left'] = true; S.dir = d > 0 ? 1 : -1; return true; };
     // the steps that turn back
 if (x > Z - 60 || (y < F - 180 && x > Z - 400)) {
       const i = steps.findIndex(([, sy]) => near(y, sy, 6)), k = i + 1;
