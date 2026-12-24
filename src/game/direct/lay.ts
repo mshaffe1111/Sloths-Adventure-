@@ -41,6 +41,7 @@ import { railEnds, railFaults, railY } from '../predators/rail.ts';
 import { HUSH, hushFaults, lanternPost, type Border, type Lantern, type LeafStrip } from '../hush.ts';
 import { FIND_BY_ID } from '../finds.ts';
 import type { CopyRow } from '../copyHand.ts'; // (ENG-W7DIG)
+import { slideFaults, slideOf, slideSlabs, type SlideRow, type SlideStage } from '../w7Slide.ts'; // (ENG-W5D)
 import { dugBlocks, dugCols, dugFaults, holeFaults, BAY as DUG_BAY, topOf as dugTop, type DugHall } from '../dugHall.ts'; // (ENG-W6LIGHTS)
 import { PLAIN_FINDS } from '../plainFindArt.ts'; // (ENG-W6LIGHTS)
 import { lampFaults } from '../lampCheck.ts';
@@ -521,6 +522,9 @@ export interface Beat extends Omit<FeastBeat, 'cloths'>, Omit<RudeBeat, 'cloths'
   theV?: VRow[];
   /** THE HAND THAT DOES WHAT HE DID (World 7's boss, copyHand.ts, ENG-W7DIG): its room, its floor, where it lies at first, the vine. One on a level. Checked */
   copies?: CopyRow;
+  /** MATT'S SLIDE (7-4, w7Slide.ts; ENG-W5D): where the hall's floor breaks under him, where he comes out of the chute, and the flag that is his from there. The piece of floor
+   *  that breaks is this row's own; the slide between is not the level's. In the hall's beat; one on a level. Checked (slideFaults) */
+  slide?: SlideRow;
   /** THE HALL HE DUG (World 7, dugHall.ts, ENG-W6LIGHTS): a picture dug square by square, out in the hall at its true size, a square 320 by 140. `y` is the hall's
    *  floor (the top of row 1); its solid blocks are laid here, a bank at each side of it is the level's own. One on a level. Checked (dugFaults) */
   dug?: DugHall;
@@ -1222,6 +1226,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const lunch: LunchRow[] = [], sitters: SitRow[] = [], naps: NapRow[] = []; // (ENG-W6BASKET)
   const theV: VRow[] = []; // (ENG-W6A)
   let copies: CopyRow | undefined; // (ENG-W7DIG)
+  let slide: SlideRow | undefined; // (ENG-W5D)
   let dug: DugHall | undefined, dugOwn: number[] = []; // (ENG-W6LIGHTS)
   let nightTree: NightTreeLaid | undefined; // (ENG-W6LIGHTS)
   const beams: BeamLaid[] = []; // (ENG-W6LIGHTS)
@@ -1706,6 +1711,11 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
       if (copies) throw new Error(`direct level ${config.id}: two hands that do what he did: one on a level`);
       if (!(q.x1 - q.x0 >= 300 && q.lies > q.x0 && q.lies < q.x1 && (!q.vine || (q.vine.x > q.x0 && q.vine.x < q.x1)))) throw new Error(`direct level ${config.id}: the hand that does what he did: a room 300 wide at least, and it and the vine inside`);
       copies = q;
+    }
+    if (b.slide) {
+      if (slide) throw new Error(`direct level ${config.id}: two slides: one on a level`);
+      slide = b.slide;
+      checkpoints.push({ x: slide.flag.x, y: slide.flag.floor, reached: false, ...met() }); flagBeat.push({ x: slide.flag.x, y: slide.flag.floor, bi });
     }
     // [ENG-W6LIGHTS]
     if (b.dug) {
@@ -2199,7 +2209,17 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     const bad = speakerFault(h, butlerFaces(w5Rows as Parameters<typeof butlerFaces>[0]), { flicker: fireflies.length > 0, otter: rings.some((r) => r.up === 'otter') || L.beats.some((b) => !!b.lunch?.length || !!b.sits?.length) });
     if (bad) throw new Error(`direct level ${config.id}: line '${h.text}': ${bad}`);
   }
+  // (ENG-W5D: Matt's slide, asked of the whole level as laid; the check cannot see it, so its break leads on to its flag's floor)
+  let slid: SlideStage | undefined, slideLinks: Array<{ from: number; to: number }> = [];
+  if (slide) {
+    const q = slide, bad = slideFaults(q, platforms, L);
+    if (bad.length) throw new Error(`direct level ${config.id}: the slide: ${bad.join('; ')}`);
+    const own = slideSlabs(q, platforms), ids = own.goes.map((s) => { platforms.push({ id: pid++, ...s }); return pid - 1; }), to = platforms.find((p) => p.type === 'solid' && Math.abs(p.y - q.flag.floor) < 1 && q.flag.x >= p.x && q.flag.x <= p.x + p.width)!;
+    platforms.push({ id: pid++, ...own.under });
+    slid = slideOf(q, ids); slideLinks = ids.map((from) => ({ from, to: to.id }));
+  }
   const proto = {
+    ...(slid ? { slide: slid } : {}),
     ...(Object.keys(w5Rows).length || L.known?.length ? { w5: L.known?.length ? { ...w5Rows, known: [...L.known] } : w5Rows } : {}), // (`known`: no piece, so not among the rows, ENG-W5D)
     ...(leads.length ? { leads: leads.map(({ beat: _b, ...r }) => r) } : {}),
     hints: hints.sort((a, b) => a.x - b.x), covers: [], beats: L.beats.map((b) => [b.x0, b.x1, b.name] as [number, number, string]),
@@ -2249,6 +2269,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     ...(rings.length ? { ringsUp: rings } : {}), // (ENG-W6A)
     ...(fireflies.length ? { fireflies } : {}), // (ENG-W6LIGHTS)
     ...(dug ? { dug } : {}), // (ENG-W6LIGHTS)
+    ...(slideLinks.length ? { links: slideLinks } : {}), // (ENG-W5D)
     ...(copies ? { copies } : {}), ...(L.room ? { room: L.room } : {}), // (ENG-W7DIG)
     ...(L.dotAway ? { dotAway: true as const } : {}), // (ENG-W6LIGHTS)
     ...(L.shrineQuiet ? { shrineQuiet: true as const } : {}), // (ENG-W6A)

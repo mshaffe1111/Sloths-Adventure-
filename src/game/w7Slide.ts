@@ -13,7 +13,8 @@
  *
  * Here: the slide's numbers, its course (built from a seed for each difficulty, in seconds, so Easy is slower with fewer obstacles but
  * the same shape), `checkSlide` (every row has a clear lane he can reach in time, every obstacle is in view long enough), the run
- * itself (`SlideSim`, pure: the tests drive it) and the side-on stretches as an ordinary hand-built stage (`buildSlideStage`).
+ * itself (`SlideSim`, pure: the tests drive it), the slide as ONE ROW of a level laid by hand (`SlideRow`, direct/lay.ts Beat.slide; ENG-W5D, 12-23), and the side-on
+ * stretches as an ordinary hand-built stage (`buildSlideStage`), which is that same row in its first hall.
  * Drawing: w7SlideArt.ts. The engine's hand-over: w7SlideRun.ts.
  */
 import type { GeneratedStage } from './stageGenerator.ts';
@@ -165,7 +166,7 @@ function rng(seed: number) {
  *   20-34   rubble walls across the chute (taught), between statues          flag
  *   36-50   gaps across the chute (taught), a statue before some             flag
  *   52-66   low doorways across the chute (taught), statues, rubble walls    flag
- *   68-80   fallen columns over two lanes (taught: jump or go round), all of it
+ *   68-80   fallen columns over two lanes (taught: jump or go round), all of it                 flag, 1.2 s before the climax
  *   82-104  the climax: everything, in steer-then-jump and steer-then-duck pairs
  *   104-110 the light at the end: petals, then out
  */
@@ -297,6 +298,9 @@ export function buildCourse(seed: number, easy: boolean): SlideCourse {
   // 7. the climax: pairs and everything
   sec(82, 104, 'climax');
   t = Math.max(next(1.5, 2.2), 82);
+  // (the lead, 12-23: who lost his life at the end slid 38 to 44 s again. The climax's first thing stands at 82 itself, so the flag is as far before it as the other three
+  //  flags are at the least before theirs. No roll of the dice is spent on it: the course is the one it was)
+  flags.push(Z(t - 1.2));
   while (t < 102) {
     const r = R();
     if (r < 0.45) pair(t, pick(['rubble', 'gap', 'beam'] as const));
@@ -591,9 +595,51 @@ export const CHAMBER_EXIT = 7700;
 export const SLIDE_LEVEL_W = 8200;
 export const SLIDE_LEVEL_H = 1100;
 
+/**
+ * THE SLIDE IN A LEVEL LAID BY HAND (direct/lay.ts Beat.slide; one on a level). The level lays the hall's floor up to `breaks.x0` and on again from `breaks.x1`; the piece
+ * between is this row's own. He comes near it, it cracks, it goes, he slides (his own course, w7Slide.ts, nothing of it is the level's), and he comes out side-on at `out`,
+ * in the air, 420 px/s to the right and 120 up; from then on `flag` is his. The hall's light and his "No Dot" stand where they stood before the break in the first hall.
+ */
+export interface SlideRow {
+  breaks: { x0: number; x1: number; y: number };
+  out: { x: number; y: number };
+  flag: { x: number; floor: number };
+  /** the course's roll (1: today's) */
+  seed?: number;
+}
+/** a break is this wide (px); the hall runs on past it at least so far, or he would see its end; the hidden floor so far under it, and how thick */
+const BREAK = { least: 300, most: 600, past: 360, under: 380, thick: 60 } as const;
+type Slab = Pick<Platform, 'x' | 'y' | 'width' | 'height' | 'type' | 'style' | 'art'>;
+const topAt = (platforms: readonly Platform[], x: number, y: number) => platforms.find((p) => p.type === 'solid' && p.art !== 'hidden' && Math.abs(p.y - y) < 1 && x >= p.x && x <= p.x + p.width);
+/** the row's own floors: the two pieces that go, just like the floor he comes from, and one never drawn, far under them (the slide has begun before he is down there: it is there so that
+ *  nothing can strand him) */
+export function slideSlabs(r: SlideRow, platforms: readonly Platform[]): { goes: Slab[]; under: Slab } {
+  const { x0, x1, y } = r.breaks, from = topAt(platforms, x0 - 2, y), mid = (x0 + x1) / 2, like = { y, height: from?.height ?? 90, type: 'solid' as const, style: from?.style ?? ('ruin' as const) };
+  return { goes: [{ x: x0, width: mid - x0, ...like }, { x: mid, width: x1 - mid, ...like }], under: { x: x0 - 100, y: y + BREAK.under, width: x1 - x0 + 200, height: BREAK.thick, type: 'solid', style: 'ruin', art: 'hidden' } };
+}
+/** what can't be right about where it stands, in words */
+export function slideFaults(r: SlideRow, platforms: readonly Platform[], world: { width: number; height: number }): string[] {
+  const { x0, x1, y } = r.breaks, bad: string[] = [], runs = (x: number, to: number) => { for (let p = topAt(platforms, x, y); p; p = topAt(platforms, x, y)) { x = p.x + p.width + 1; if (x >= to) return true; } return false; };
+  if (x1 - x0 < BREAK.least || x1 - x0 > BREAK.most) bad.push(`the floor breaks over ${x1 - x0} px: ${BREAK.least} to ${BREAK.most}`);
+  if (!topAt(platforms, x0 - 2, y)) bad.push(`no floor at y ${y} up to x ${x0}, where it breaks`);
+  if (!runs(x1 + 2, x1 + BREAK.past)) bad.push(`the hall's floor does not run on at y ${y} for ${BREAK.past} px past x ${x1}: he would see where the hall ends`);
+  if (platforms.some((p) => p.type === 'solid' && p.x < x1 - 2 && p.x + p.width > x0 + 2 && p.y < y + BREAK.under && p.y + p.height > y - 200)) bad.push(`something solid stands in the break, x ${x0} to ${x1}: that piece of floor is the slide's own, and he falls through there`);
+  if (!topAt(platforms, r.flag.x, r.flag.floor)) bad.push(`no floor under its flag (x ${r.flag.x}, y ${r.flag.floor})`);
+  if (r.out.x < 0 || r.out.x > world.width || r.out.y < 0 || r.out.y > world.height) bad.push(`he comes out at (${r.out.x}, ${r.out.y}), outside the world`);
+  if (platforms.some((p) => p.type === 'solid' && r.out.x > p.x && r.out.x < p.x + p.width && r.out.y > p.y && r.out.y - 84 < p.y + p.height)) bad.push(`he comes out inside something solid (x ${r.out.x}, y ${r.out.y})`);
+  return bad;
+}
+/** the row as the engine runs it: `ids`, its two pieces that go */
+export function slideOf(r: SlideRow, ids: number[]): SlideStage {
+  const seed = r.seed ?? 1;
+  return { seed, breaks: { ...r.breaks }, crumbleIds: ids, crumbleX: r.breaks.x0 + 40, outAt: { ...r.out }, chamberFlag: { x: r.flag.x, y: r.flag.floor }, normal: buildCourse(seed, false), easy: buildCourse(seed, true) };
+}
+
 /** what the engine needs about the slide that is not a platform: the crumble, the chute's two courses, the chamber */
 export interface SlideStage {
   seed: number;
+  /** where the floor breaks */
+  breaks: { x0: number; x1: number; y: number };
   /** the platforms that drop at the crumble (ids) */
   crumbleIds: number[];
   crumbleX: number;
@@ -638,12 +684,10 @@ export function buildSlideStage(config: LevelConfig, seed = 1): GeneratedStage &
   for (const x of [990, 1895, 2680]) for (let i = -1; i <= 1; i++) flower(x + i * 50, G - 170 - (i === 0 ? 30 : 0));
   for (let x = 400; x < 800; x += 80) flower(x, G - 40);
   // the floor that crumbles (two pieces), the hall's floor running on past it (he never gets there: the floor goes under him first)
-  const c1 = plat(CRUMBLE_X0, CRUMBLE_X0 + 200, G);
-  const c2 = plat(CRUMBLE_X0 + 200, CRUMBLE_X1, G);
+  const row: SlideRow = { breaks: { x0: CRUMBLE_X0, x1: CRUMBLE_X1, y: G }, out: { x: CHAMBER_X0 + 30, y: G - 300 }, flag: { x: CHAMBER_X0 + 260, floor: G }, seed };
+  const own = slideSlabs(row, P), [c1, c2] = own.goes.map((q) => { const p: Platform = { id: pid++, ...q }; P.push(p); return p; });
   plat(CRUMBLE_X1, CRUMBLE_X1 + 900, G);
-  // a catch floor far below the crumble, never drawn (the slide starts before he reaches it; it is only there so nothing can strand him)
-  const catchFloor = plat(CRUMBLE_X0 - 100, CRUMBLE_X1 + 100, G + 380, 60);
-  catchFloor.art = 'hidden';
+  P.push({ id: pid++, ...own.under });
   // the chamber at the bottom: the chute's mouth high in its left wall, a walk with two steps, the shrine
   plat(CHAMBER_X0 - 160, CHAMBER_X0, G - 520, 610); // its left wall (the chute's mouth is in it)
   const floor = plat(CHAMBER_X0, 6200, G);
@@ -654,15 +698,7 @@ export function buildSlideStage(config: LevelConfig, seed = 1): GeneratedStage &
   for (let x = 5500; x < 6100; x += 90) flower(x, G - 40);
   C.push({ id: cid++, type: 'exit_totem', x: CHAMBER_EXIT, y: G - 30, collected: false, bobPhase: 0 });
   const cfg: LevelConfig = { ...config, objectiveType: 'sprint', levelWidth: SLIDE_LEVEL_W, levelHeight: SLIDE_LEVEL_H };
-  const slide: SlideStage = {
-    seed,
-    crumbleIds: [c1.id, c2.id],
-    crumbleX: CRUMBLE_X0 + 40,
-    outAt: { x: CHAMBER_X0 + 30, y: G - 300 },
-    chamberFlag: { x: CHAMBER_X0 + 260, y: G },
-    normal: buildCourse(seed, false),
-    easy: buildCourse(seed, true),
-  };
+  const slide = slideOf(row, [c1.id, c2.id]);
   return {
     config: cfg,
     trees: [],
