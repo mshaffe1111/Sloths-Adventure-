@@ -10,6 +10,7 @@ import type { GolemPiece } from './pieces/golemPiece.ts';
 import { padClear } from './padControl.ts';
 import { GolemHoles, HOLES, type HoleLanded } from './golemHoles.ts';
 import { freeStands, GolemSentence, SAID, STANDS, type SaidHim } from './golemSentence.ts';
+import { waves } from '../../tools/inspect/golemWave.ts';
 import { HANDS, HANDS2, HANDS3, holesPlay, ringPlay, saidPlay } from '../../tools/inspect/golemRing.ts';
 
 const R = RING_ROW, ROW = { side: -1 as const, high: 62, slab: { x0: 566, x1: 714 } }, AT = R.x0 + 34, DT = 1 / 30;
@@ -329,8 +330,9 @@ test('on the buttons the floor stands over the top of Kick, on every phone', () 
 });
 
 test('after it: the rune comes off, he says it, his open hand takes Pokey to what was behind it, and the level is won; the sentries lift their mosses a breath after a ring, and turn round at the end', () => {
-  const r = chairToy(GOLEM_RING_TOY, golemRingLayout, 'normal'), e = r.e as unknown as { pieces: Array<{ kind: string }>; fightWon: boolean; boss: unknown; currentStage: { collectibles: Array<{ type: string }>; config: { goalWords?: string } } }, g = e.pieces.find((q) => q.kind === 'copyHand') as GolemPiece, men = (g as unknown as { men: Array<{ moss: number; turned?: boolean }> }).men;
+  const r = chairToy(GOLEM_RING_TOY, golemRingLayout, 'normal'), e = r.e as unknown as { pieces: Array<{ kind: string }>; fightWon: boolean; boss: unknown; currentStage: { collectibles: Array<{ type: string }>; config: { goal?: string } } }, g = e.pieces.find((q) => q.kind === 'copyHand') as GolemPiece, men = (g as unknown as { men: Array<{ moss: number; turned?: boolean }> }).men;
   assert.equal(e.boss, null, 'nobody to strike');
+  assert.equal(e.currentStage.config.goal, 'Find out what the big one wants');
   assert.ok(!e.currentStage.collectibles.some((c) => c.type === 'exit_totem'), 'no door, so no word about one');
   g.fight.awake = true; g.fight.part = 'three'; g.said!.set = 2; g.said!.tries[2] = 0;
   const S = g.said!;
@@ -344,4 +346,9 @@ test('after it: the rune comes off, he says it, his open hand takes Pokey to wha
   assert.ok(Math.abs(hats - ended - SAID.breath) < 0.2, `mosses ${(hats - ended).toFixed(2)} s after the ring`);
   assert.ok(men.every((m) => m.turned), 'they look away');
   assert.ok(R.floor - r.p.y > 40, `he is up there: ${(R.floor - r.p.y).toFixed(0)}`);
+});
+
+test('the wave that has to be hopped is fair: the shared hand, 100 waves a time. An ordinary thumb that hops as it looks near loses few, on the glass and on the button (the lead: no more than 25)', () => {
+  assert.ok(waves('ordinary', 'touch', 85, 100) <= 10, 'a flick'); assert.ok(waves('ordinary', 'touch', 100, 100) <= 10, 'a flick, earlier');
+  assert.ok(waves('ordinary', 'pad', 85, 100) <= 25, 'the Jump button'); assert.ok(waves('sure', 'pad', 70, 100) <= 25, 'a sure thumb, late');
 });

@@ -1,4 +1,4 @@
-# 7-10, the Golem, on the engine (DIRECT-65), 12-23, 9:12 PM ET
+# 7-10, the Golem, on the engine (DIRECT-65), 12-23, 9:24 PM ET
 
 **State:** the whole fight plays in the real engine, gray, as toy 7-76: the minute that hurts nobody, three rounds, his itch, his line, and what he kept behind the rune; then the level is won and the built scenes follow. On t-direct-65, on World 7's second base fa69c7ebd. The plan and the rulings: `reference/design/v2/w7-10-minutes.md`.
 **Next step:** the lead plays it from the first step to the end; then READ-1.
@@ -12,7 +12,7 @@
 | `tools/inspect/golemRing.ts` | scripted hands: none (round 1), `--two`, `--three` |
 | `tools/testlink/golemfightshoot.mjs` | one finger through the glass, the whole fight; `pad` on the buttons, `small` at 320 x 568 |
 | `tools/perf/golemdraw.mjs` | the draw check, moment by moment, on the gate's limits |
-| `src/game/golemFight.test.ts` | 32 tests |
+| `src/game/golemFight.test.ts` | 33 tests |
 
 ## READ-1's four finds (f440ad823), cured
 | Find | Now |
@@ -46,7 +46,21 @@
 The rune comes off his chest under his nails: a hollow, and something in it wrapped in cloth. He says his line. His open hand lies down by Pokey, takes him and lifts him to it; the three sentries turn round, one after the other. The level is won, and the live 7-10's own scenes play, word for word: "In... under... an hour", then the photograph, then the card. No new text. The toy stands on the live 7-10's row now, so the bar at the top, the shrine's card and "Reach the shrine" are gone, and the card says "Find out what the big one wants".
 - **The sentries stand on his shoulder, not along the wall:** on the floor they would stand on the slabs that fall in round 2 and in the signs of round 3. They lift their mosses a breath after each ring.
 - From the first crack on Dot's lessons keep quiet: "A flag! Fall, and you start again here" lay over his one line.
-- In the engine: `PieceHost.wins()`, a boss's level with no boss to strike is won by its piece; `LevelConfig.goalWords`, the card's words.
+- In the engine: `PieceHost.wins()`, a boss's level with no boss to strike is won by its piece; `LevelConfig.goal`, the card's words (DIRECT-59's field, on a boss's level too).
+
+## The third wave of round 1: a fault, counted and cured
+The shared hand (version 1.2), 100 waves each, `tools/inspect/golemWave.ts`. "Best": hopping at the distance that suits it best; "looks near": 70 to 100 px off.
+
+| Hearts lost in 100 | Before (22 high, 36 wide, 230 px/s) | Now (12, 12, 170) |
+|---|---|---|
+| ordinary, flick | best 17, looks near 45 to 75 | best 3, looks near 3 to 28 |
+| ordinary, Jump button | best 56 | best 21, looks near 21 to 43 |
+| child, flick | best 59 | best 36 |
+| child, Jump button | best 76 | best 57 |
+
+- **Which fault:** it could be seen coming, but it left too little time: a hop has about 0.4 s over it on the glass, less on the button, and the wave took 0.2 of that. Slower alone made it worse, for it is under him longer.
+- It is drawn 28 high and what hurts is only its crest. The bots' bare press, lower than any thumb's hop, still loses 61.
+- **A child on Normal still loses one in two or three.** Easy has no such wave: the slab stands to the end.
 
 ## CHECKED
 - A finger on the built page, real touch: upright Normal, upright Easy, sideways Normal, all to the end, no page error. 83 to 93 s for one who knows it. Dying in round 1 brings him back to round 1.
@@ -62,7 +76,7 @@ The rune comes off his chest under his nails: a hollow, and something in it wrap
 - Who never stands still or never knocks in round 3 loses nothing and gets nowhere. On Easy round 3 costs no heart at all.
 - On the thumb pad and its buttons: upright, sideways and at 320 x 568, all to the end with five hearts, 88 to 90 s.
 - The draw check: every moment inside the gate's limits, both ways up. Frame time beside 7-3 on this machine, processor slowed 4 times: upright 31 to 35 ms against 33, sideways 61 to 71 against 67 to 75. The sentries had made it 85 to 95: they were drawn straight off their great sheet; now each is made once, small.
-- 267 near tests, types, generality. The lock against 6-5's own line (4f422daa2): 102 of 102 the same.
+- 268 near tests, types, generality. The lock against 6-5's own line (4f422daa2): 102 of 102 the same.
 - By finger to the end on the last code: buttons upright 320 x 568, touch upright Easy, touch sideways Normal with a wrong stand on purpose (one stumble, then said from the light). The scenes after it looked at in the real app, upright and sideways.
 
 ## Found by the finger, not by the bots
@@ -72,8 +86,7 @@ The rune comes off his chest under his nails: a hollow, and something in it wrap
 - **Length:** READ-1 needed 3:02 and 3:42 with time to think left out. The lead: the length is right, add nothing.
 - A light tap (47 px) does not climb a stair (86): he has to hold it. It costs nothing but the try.
 - Dying was tried by finger in rounds 1 and 3 (both come back to the same round), not in round 2.
-- In the built scenes after it the Golem is not in the picture, only his name and words, as in the live game today.
-- The third wave of round 1 takes a heart from READ-1 in every play. Nobody has ruled on it.
+- In the built scenes after it he lies there as the old fight's heap of rubble, the hammer sticking out, while he speaks. It no longer fits: nobody broke him.
 - **In the real app** (looked at from the start, upright and sideways): the card at the start says "7-76, The Open Door, reach the shrine", and the bar at the top never moves and hides the top of his face. Both belong to the level's place in the list, which it does not have yet.
 - No real phone has measured the frame time.
 - The whole suite: begun on an older hash and stopped by me at 3,933 passed; six failed, the same six as on World 7's base without any of this (`artUse`, and five with no `takeThumbs`, which REL-52's version 3 is said to cure). It has not run on this hash.

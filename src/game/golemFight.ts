@@ -13,7 +13,9 @@ export const RUNE = {
   /** he knocks on it from no farther than this off its wall, facing it (px) */
   reach: 74,
   /** the wave: how high, how wide to each side, how fast (px, px/s) */
-  wave: { h: 22, half: 18, /** as it is drawn: over his knee */ tall: 36, /** the floor trembles from the fist outward so long, so far, before it goes: nothing hurts that has not been shown (READ-1; s, px) */ swells: 0.6, trembles: 190, v: { normal: 230, easy: 190 } },
+  wave: { /** what hurts is its crest, lower and narrower than it is drawn. It was 22 high and 36 wide at 230 px/s: a hop has 0.4 s over that and the wave took 0.2 of it, so the shared hand's ordinary thumb lost 45 to 89 of
+   *  100 when it hopped at a wave that looked near, and READ-1 a heart in every play (tools/inspect/golemWave.ts, 12-23). Slower alone is worse: it is under him for longer */
+    h: 12, half: 6, /** as it is drawn: to his knee, so wide to each side */ tall: 28, wide: 14, /** the floor trembles from the fist outward so long, so far, before it goes: nothing hurts that has not been shown (READ-1; s, px) */ swells: 0.6, trembles: 190, v: { normal: 170, easy: 150 } },
   /** hit twice running in one place, the third time he stops short for nothing */
   mercy: 2, same: 60,
   /** HE ASKS HIM TO BEGIN: nothing done yet and he stands so long, the giant taps the floor twice and waits; and again so long after (s) */

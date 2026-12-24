@@ -616,7 +616,7 @@ export class GolemPiece extends CopyHandPiece {
     ctx.restore();
   }
   private drawWaves(ctx: CanvasRenderingContext2D, host: PieceHost) {
-    const F = this.room.floor, { half, tall, trembles } = RUNE.wave;
+    const F = this.room.floor, { wide: half, tall, trembles } = RUNE.wave;
     ctx.save();
     ctx.fillStyle = C.wave;
     for (const w of this.fight.waves) {
