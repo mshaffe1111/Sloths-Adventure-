@@ -86,5 +86,4 @@ back he gets there. When 7-7 joins World 7's list, two lines in finds.ts still s
 **By touch:** the first wrong push in a room takes 8 to 8.5 s from the lean till it lies where it lay before. The whole road by thumb (ENG-W6HERD's `tools/testlink/leanplay.mjs --road`, one wrong push in rooms 1 and 3), no fault, both ways up: **275 s upright, 303 s sideways** (`by-thumb.txt`; 324 and 392 with room 5). Pictures, from the real app on ee205ef6d:
 `the-road-upright.jpg`, `the-road-sideways.jpg`.
 **In paint:** the bear, the sleepers and the standing stones (ART-W6 baf13c840; the wall is 56 wide, so he stands against a stone and never in it). Everything else is gray.
-**Rough:** no petals laid. No old tree with a face, no Thorn Gate, no Dot's ledge, no painted hand. Sideways a standing stone's face is over the top of the picture until it sinks. The thumb's run is from bfeeae49a, before the paint and the wider wall:
-main took a release at 9:55 PM and build.py builds no page from a branch without it.
+**Rough:** no petals laid. No old tree with a face, no Thorn Gate, no Dot's ledge, no painted hand. Sideways a standing stone's face is over the top of the picture until it sinks. By thumb in the real game on ee205ef6d: Normal 296 s upright and 322 sideways, Easy 300 and 337 (`leanplay.mjs --road app=<port>`).

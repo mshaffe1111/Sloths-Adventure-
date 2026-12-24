@@ -1,8 +1,9 @@
 # DIRECT-62: 6-2 "Flat Water", the report
 
-**State (10:19 PM ET, Wed 12-23): 6-2 ACCEPTED whole by the lead on 882f5717a3b0f21b0e80707795f612c2ddf48ee1** (World 6 only); lock clean, only 6-2 changed of 100 stages. **7-7 stands from first room to door on ee205ef6d67c9b2ed033bb1734ee2b72ee565af7; the lead plays it.**
-Its paper is `reference/design/v2/w7-7-beats.md`, its pictures and times are in `7-7/`.
-**Exact next step:** what the lead finds in 7-7. Then join the World 7 base REL-52 gives (main's e5ffee51b in it), build the toy page and run `leanplay.mjs --road` on it. The full suite has not been run on t-direct-62.
+**State (10:56 PM ET, Wed 12-23): BOTH LEVELS DONE.** 6-2 accepted whole by the lead on 882f5717a3b0f21b0e80707795f612c2ddf48ee1 (World 6 only). **7-7 COUNTS (gray, with the painted sleepers): the lead played it whole by thumb in the real game on
+ee205ef6d67c9b2ed033bb1734ee2b72ee565af7.** Since then joined with main's release by REL-52's dedb59b60, and every check run again on the join: tests, draw check, lock, hands, thumb both ways up on both settings (`7-7/`).
+**Exact next step:** none, unless ENG-BOTS2 (wrong pushes a room) or READ-1 (a cold reading after 7-5) finds something. Then paint: ground, vines, hollows, the great hand, the arms, petals, the tree with the face, the Thorn Gate, Dot's ledge;
+and two lines in finds.ts that still put the bear behind a fern. NOT RUN: the full suite on t-direct-62, clipcheck, a real phone; bots over the live levels with the new landing help (engine.ts, ENG-LANDWALL).
 
 ## The last round: its lines, and the shallows in paint (882f5717a)
 | What | Result |
