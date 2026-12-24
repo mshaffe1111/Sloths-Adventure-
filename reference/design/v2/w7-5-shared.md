@@ -56,3 +56,9 @@ Never by chance: the same ones wake every time, on every try. Never by color alo
 **Pieces he needs in any case:** the sentry asleep, awake and with his moss up (ENG-W6BASKET); dust in three depths, and prints; the hall with stripes; a test player who reads feet, and one who knocks on everybody.
 
 **To rule:** his size, 75 px as painted or bigger; the flower for the chip; the spear, always up; whoever only knocks on everybody stops at the second third.
+
+## 7-5 STANDS IN GRAY (DIRECT-63, 76f6ccc44), films looked at 12-23, 8:35 PM (SCOUT-W7; not played)
+The pick is "whoever wakes comes along", and from about 1:32 to 2:03 nobody is in the picture with him, over six holes of one shape. Sent to DIRECT-63 and the lead; DIRECT-63 agrees, the lead rules:
+1. **The gallery:** behind the holes open arches low in the back wall; his friends trot through it, late as always, from one small doorway to the next. A drawing only. This first.
+2. **Beat 8 with two holes, unlike each other, and before them the second reading, about 17 s (SUM):** a window, wind, all feet blown clean. Prints of stone feet stand under the window and go off: "He went to look out and walked back." They pass clean sleepers, go round a block by a small doorway, vanish on a bare stretch of 250 px, and lead round behind the first of two to the second one. A guess costs 2 s, no heart. Prints: oval pair, 34 px long, one every 60 px; Pokey leaves none.
+3. **On the sill the three stand 80 px apart,** so that it is three, and the white flower is seen.
