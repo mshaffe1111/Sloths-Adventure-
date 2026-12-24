@@ -66,7 +66,7 @@ test('held against the engine, depth by depth, both settings: where he gets out 
     const r = new RealPlay('5-2', 1), dice = (n: number) => () => { n = (n * 1103515245 + 12345) & 0x7fffffff; return n / 0x7fffffff; };
     for (let deep = 60; deep <= 320; deep += 20) {
       const st = pit(deep); r.bare([...st.platforms]); let out = false;
-      for (let seed = 1; seed <= 14 && !out; seed++) { const d = dice(seed * 77); r.stand(820 + d() * 120, F + deep); for (let k = 0, dir = d() < 0.5 ? -1 : 1; k < 300 && !out; dir = -dir) { const second = 5 + Math.floor(d() * 14), long = 20 + Math.floor(d() * 25); for (let i = 0; i < long && !out; i++, k++) { r.frame({ ...(dir > 0 ? { right: true } : { left: true }), jump: true, press: i === 0 || i === second }); out = r.p.grounded && r.p.y < F + deep - 40; } } }
+      for (let seed = 1; seed <= 14 && !out; seed++) { const d = dice(seed * 77); r.put(820 + d() * 120, F + deep); for (let k = 0, dir = d() < 0.5 ? -1 : 1; k < 300 && !out; dir = -dir) { const second = 5 + Math.floor(d() * 14), long = 20 + Math.floor(d() * 25); for (let i = 0; i < long && !out; i++, k++) { r.frame({ ...(dir > 0 ? { right: true } : { left: true }), jump: true, press: i === 0 || i === second }); out = r.p.grounded && r.p.y < F + deep - 40; } } }
       const held = said(st).length > 0; assert.ok(!(out && held), `${s}, ${deep} px: he is out, and the check says he is held`); if (deep >= 250) assert.ok(held, `${s}, ${deep} px`);
     }
   }
@@ -80,10 +80,18 @@ test("5-9 has a pit under its rock that nobody can get into, and the check says 
     const g = graph({ ...st, proto: { ...st.proto, w5: { ...st.proto.w5, rooms: { ...st.proto.w5.rooms, rooms: [] } } } } as never); assert.ok(g.noWayBack(door(st, g)).some((h) => h.p.x === 3890 && h.p.width === 230), s);
     // (the engine: he walks to the rock beside the floor before it, and no two jumps carry him on. PUT 8 px into the rock he went right through it, and I took the pit for a trap)
     setDifficulty(s); const r = new RealPlay('5-9', 1), from = st.platforms.find((p) => p.x + p.width === 3130 && p.height === 40)!, ends = new Set<number>(); r.safe = false;
-    for (let second = 6; second <= 30; second += 3) { r.stand(2990, from.y); for (let k = 0; k < 60; k++) r.frame({ right: true }); assert.ok(r.p.x < 3130 - 16); for (let k = 0; k < 90; k++) r.frame({ right: true, press: k === 0 || k === second, jump: k < 8 || k >= second }); ends.add(r.standingOn); }
+    for (let second = 6; second <= 30; second += 3) { r.put(3060, from.y); for (let k = 0; k < 60; k++) r.frame({ right: true }); assert.ok(r.p.x < 3130 - 16); for (let k = 0; k < 90; k++) r.frame({ right: true, press: k === 0 || k === second, jump: k < 8 || k >= second }); ends.add(r.standingOn); }
     assert.deepEqual([...ends], [from.id]);
   }
   setDifficulty('normal');
+});
+
+test('who proves something puts him where he can be: inside a rock is refused, loudly, for there he walks right through it; 19 px before a face he is clear, and on its top', () => {
+  setDifficulty('normal'); const r = new RealPlay('5-2', 1); r.bare([box(1, 0, 1000, 0, 300), box(2, 500, 1000, -400, 400), box(3, 200, 300, -30, 30)]);
+  for (const x of [500, 490, 484, 700, 1000]) assert.throws(() => r.put(x, F), /inside a rock \(platform 2, x 500-1000/, `${x}`);
+  for (const [x, y] of [[481, F], [100, F], [250, F - 30], [600, F - 400], [250, F]]) { r.put(x, y); assert.deepEqual([Math.round(r.p.x), Math.round(r.p.y)], [x, y]); }
+  // (why: from in there nothing stops him; from outside it does)
+  r.stand(492, F); for (let k = 0; k < 40; k++) r.frame({ right: true }); assert.ok(r.p.x > 560, `${r.p.x}`); r.put(440, F); for (let k = 0; k < 40; k++) r.frame({ right: true }); assert.ok(r.p.x <= 482, `${r.p.x}`);
 });
 
 test("6-7's pocket as it was live (a level of many walks, tideCheck.ts asks it of each): the plank that mends it taken out, the check names that place, once, and nothing else", () => {

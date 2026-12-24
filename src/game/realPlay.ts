@@ -21,7 +21,7 @@ import { EXTRA_STAGES } from './extraStages.ts';
 import { KIT_STAGE_ID, kitStageConfig } from './kitStage.ts';
 import { FEEL_PAIR_ID, feelPairConfig } from './feelPairStage.ts';
 import { setLayoutVariant } from './stageGenerator.ts';
-import { newAirDrive, swingClockAt, swingSetup, vineAmp, vineAngle, vineOmega } from './physics.ts';
+import { blockBeside, newAirDrive, swingClockAt, swingSetup, vineAmp, vineAngle, vineOmega, WALL_H } from './physics.ts';
 import { newGlide } from './glide.ts';
 import type { GeneratedStage } from './stageGenerator.ts';
 import type { Collectible, InputState, LevelConfig, Platform, PlayerState, Rope, Vine } from './types.ts';
@@ -298,6 +298,21 @@ export class RealPlay {
   stand(x: number, y: number) {
     this.settle();
     Object.assign(this.p, { x, y, grounded: true });
+  }
+
+  /** the rock his body would be in, put there (engine.ts's own measure of a wall, 19 px to each side of him); null: he is clear (ENG-W6HERD) */
+  inRock(x: number, y: number): Platform | null {
+    return this.platforms.find((q) => q.type === 'solid' && !q.broken && q.height >= WALL_H && x + 19 > q.x + 2 && x - 19 < q.x + q.width - 2 && blockBeside(y, this.p.height, q)) ?? null;
+  }
+
+  /**
+   * `stand` FOR WHOEVER WANTS TO PROVE SOMETHING (a trap, a way through): it refuses, loudly, a place inside a rock. The engine stops him at a face he comes to from outside; from inside it lets him walk
+   * on through the earth. 12-24: put 8 px into one he "fell" into a pit nobody can reach, on the page too, and I told the lead it was a trap. What it starts is still only a guess till he has WALKED there
+   */
+  put(x: number, y: number) {
+    const q = this.inRock(x, y);
+    if (q) throw new Error(`put at ${Math.round(x)}, ${Math.round(y)} he would be inside a rock (platform ${q.id}, x ${Math.round(q.x)}-${Math.round(q.x + q.width)}, y ${Math.round(q.y)}-${Math.round(q.y + q.height)}): from in there he walks through it, and nothing he then does is true. He stops 19 px before a face`);
+    this.stand(x, y);
   }
 
   /** put him in the air at (x, y), moving (vx, vy) */

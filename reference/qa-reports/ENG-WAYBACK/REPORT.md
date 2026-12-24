@@ -6,14 +6,15 @@
 There is none. I had PUT him at x 3,122, 8 px inside a rock that begins at 3,130, and from inside a rock the engine lets him through: he went through the earth into a pit nobody can get into. The page test put him on the same spot and so proved nothing.
 - Walked there, he stops at x 3,111; 1,488 two-jump tries a setting from there and up to 80 px back: always on that same floor. From the road under the cliff, 648 a setting: never up it. Over the hole above the pit, five places a setting: a floor beside it, or put back at the room's door.
 - The clue was in my numbers: it worked from one x only, 0 of 345 from further back.
-- What changed: the check counted a World 5 room's foot only for what lies right under it; its foot and sides stop every fall now, and 5-9 is green. The test walks him to that rock. **The lesson: a place he is put on must be clear of a wall by half his body, and a find counts when he has walked there.**
+- What changed: the check counted a World 5 room's foot only for what lies right under it; its foot and sides stop every fall now, and 5-9 is green. The test walks him to that rock. **The lesson, now in the tool: `RealPlay.put(x, y)` refuses a place inside a rock, loudly** (it caught me again within the minute: my own test had him inside a step on Easy). And a find counts only when he has WALKED or fallen there.
+- Plain `stand` does not refuse yet: in the files I ran it is used with him in a rock by directLevel33 (3-3), 52 (5-2, two places), 54, 55 and 56, and by DIRECT-64's road71Stuck (7-1). Whether what they prove still holds has to be looked at one by one; I have touched none.
 
 ## What it says of the levels
 | | |
 |---|---|
 | 6-7 as on main 406ed7d66 | **red, both settings, one place: x 5,416 to 5,568, y 1,500**, DIRECT-64's, which they walked into on the page |
 | 6-7 with DIRECT-64's plank, and with ENG-W6A's longer one | green, both settings |
-| Worlds 1 to 6, 8 to 10, layout 1, both settings | nothing named (the run on the last code is going) |
+| Worlds 1 to 6, 8 to 10, layout 1, both settings | nothing named: 204 judged. NOT really asked: 1-1 (it needs its own arcs, without them its door is not reached) and any level whose door the plain check does not reach |
 | World 7 on ENG-W6A's 7d6dd187e, all ten, both settings | green |
 | the old 7-1 (toy 7-51, before DIRECT-64 shut R's gully) | red, their pocket |
 
@@ -29,6 +30,6 @@ Named at first and no trap, each looked at: 5-9 (above); 7-1, 7-2 (no fall leads
 | the page | is it real? Only if he walked there | the rest of the level |
 
 ## Checked
-- `wayBack.test.ts`, 8 tests; thirteen planted faults, each red. One holds it against the engine, a pit from 60 to 320 px deep, both settings: where he gets out in play it never says he is held; from 260 px down it always does.
+- `wayBack.test.ts`, 9 tests; sixteen planted faults, each red. One holds it against the engine, a pit from 60 to 320 px deep, both settings: where he gets out in play it never says he is held; from 260 px down it always does.
 - The wide runs on this last code are going; what they say comes with the next commit.
 - This branch moves one live level, 6-7: it carries ENG-W6A's plank (their two files as in 7b221fdea).
