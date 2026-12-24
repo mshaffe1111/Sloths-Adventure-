@@ -35,9 +35,10 @@ The engine drew the flags before the pieces' layers 'under', 'back' and 'world';
 Whole frames compared, the old order against the new, upright, over each level's length: 0 px changed away from the flags in 3-4, 3-7, 3-8, 4-4 and 5-6; 543 px in two of 115 places of 5-7, which came from tiles still baking
 (looked at one of them again by itself: no difference).
 
-## Since then (w53flags.bundle, on bdf58f083)
+## Since then (seen76.bundle, on bdf58f083)
 
 - 5-3 LIVE: the feast's far table lay over all its flags (two were hidden, more were pale). Same rule, World 5's own painter says it too: 25 of 25 seen, both settings, both ways up; 0 px changed away from the flags.
 - `--played 1`: the sure hand's run is played again on the page and each thing is looked at while it is there. 7-9: 92 of 92 petals its halls make (nine lie flat and small: "to look at"); 7-10: its flag in round two; 7-6: every petal
   he digs free. Both settings, both ways up. With a planted wall, 93 of 93 red.
 - Not judged: Meeca's ribbon in 7-6 (w7_pocket) is buried on purpose and the sure hand does not dig there.
+- 7-6 as painted (joined in bdf58f083): sideways, three of its seven flags were behind the dug hall's lit way out. Same rule, one word: 7 of 7, both settings, both ways up.
