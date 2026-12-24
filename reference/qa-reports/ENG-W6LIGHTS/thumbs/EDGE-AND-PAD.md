@@ -4,7 +4,7 @@
 
 **A correction.** The replays reported at 12:55 and 1:41 PM were made with jump help ON; the game has had it OFF since 10-31 (`jumpHelp.ts`). `tools/qa/touchReplay.ts` now follows the game's default (`HELP=on` for the old numbers). Made again with it off, both cures change the same: the noon one 1 gesture (78606, 78613), the gripping hand 131 touches.
 
-**The lost flick** (ENG-W5JOIN's, seen under load; READ-1's "corner 1"): beside a thumb that runs him, a flick up slower than 0.6 px/ms that STAYED on the glass did nothing with jump help off. It jumps now as the steering thumb's does (26 px up at 0.35 px/ms). Under load 5 of 90 lost before, 0 of 120 since. In the recordings, clear flicks from the ground that did not jump: 16 of 8,365 before, 6 now.
+**The lost flick** (ENG-W5JOIN's, seen under load; READ-1's "corner 1"): beside a thumb that runs him, a flick up slower than 0.6 px/ms that STAYED on the glass did nothing with jump help off. It jumps now as the steering thumb's does (26 px up at 0.35 px/ms). Under load 5 of 90 lost before, 0 of 160 since. In the recordings, clear flicks from the ground that did not jump: 16 of 8,365 before, 6 now.
 
 **READ-1's random orders** (`two-thumbs.ts`, 40,000 games, seeds 7 and 99): left thumb dead 0 of 23,532, right thumb 0 of 8,086 (12 on 0.10.23), nothing left held. A flick that stays and does not jump: 1,255 of 11,681 (4,814 on 0.10.23); what is left is a thumb that jumped, stays high and flicks higher without coming down first: as before.
 
