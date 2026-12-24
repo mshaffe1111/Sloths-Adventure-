@@ -57,7 +57,7 @@ for (const style of arg('style', 'screen,pad,default').split(',')) for (const [n
     const was = e.update.bind(e);
     e.update = (dt) => {
       const j0 = p.vy, m0 = k.log.length; was(dt); if (F.done) return; F.t += dt; F.src = e.input.source; while (F.at.length < M.beats.length && p.x >= M.beats[F.at.length].x0) F.at.push(+F.t.toFixed(1)); const say = (what) => logs && F.log.push(`${F.t.toFixed(2)} ${what} x${Math.round(p.x)} up${Math.round(1000 - p.y)} vx${Math.round(p.vx)}`);
-      if (p.vy < j0 - 150) say('  HE JUMPS'); for (const q of k.log.slice(m0)) say(`  ${q.what}#${q.who}`);
+      if (p.vy < j0 - 150) say('  HE JUMPS'); { /* (--hops: every flight from the sill on, by the step he leaves, where on it, and the step he comes down on) */ const Z = M.sill, on = p.grounded ? Math.round(1000 - p.y) : null; F.hops ??= []; if (on === null && F.on !== null && F.on !== undefined && p.x > Z - 420) F.off = { from: F.on, x: Math.round(p.x - Z), t: +F.t.toFixed(2) }; if (on !== null && F.off) { F.hops.push({ ...F.off, to: on, at: Math.round(p.x - Z) }); F.off = null; } F.on = on; } for (const q of k.log.slice(m0)) say(`  ${q.what}#${q.who}`);
       const w = { x: p.x + p.vx * lead, y: p.y, vy: p.grounded ? (F.wait > 0 ? -900 : p.vy) /* (his flick is on its way: he is not at the top of it yet) */ : p.vy + 1400 * lead, g: p.grounded && !(F.wait > 0), heavy: !!k.halls?.length || !!k.hall, doors: k.halls ?? (k.hall ? [k.hall] : []), men: k.men.men.map((m) => ({ x: m.x, id: m.row.id, dust: m.row.dust, comes: !!m.row.comes, phase: m.phase, moss: m.moss, given: m.given })) };
       // (a flick takes about a tenth of a second to reach him: he aims so far ahead, and does not flick twice for one jump)
       F.wait = p.grounded ? (F.wait ?? 0) - 1 : 0; const pad = go(w), d = pad.right ? 1 : pad.left ? -1 : 0;
@@ -78,6 +78,7 @@ for (const style of arg('style', 'screen,pad,default').split(',')) for (const [n
   if (!q.out || !q.bye) bad++;
   if (!q.out && q.men) console.log('   ', q.men.join(' | '), '\n   ', q.doors.join(' | '), JSON.stringify(q.plate));
   console.log(`${style} (${pads ? 'Jump button on the glass' : 'no buttons, flicks'}, engine reads "${q.src}") ${name} ${set}: ${q.out ? 'OUT' : 'NOT OUT at x ' + q.x + ' up ' + q.up} ${q.t.toFixed(1)} s of play in ${real.toFixed(1)} s, hearts ${q.hp}, falls ${q.falls.length} ${q.falls.join(', ')}, jumps ${q.jumps}, goodbye ${q.bye ? 'yes' : 'NO'}, ${(q.phases ?? []).filter((z) => z === 'awake').length} awake, beats begin ${(q.at ?? []).join(' ')}`);
+  if (process.argv.includes('--hops')) console.log('HOPS ' + JSON.stringify(await page.evaluate(() => window.__f.hops)));
   if (process.argv.includes('--log')) console.log((await page.evaluate(() => window.__f.log)).join('\n'));
   if (q.nothing?.length) console.log(`   PUSHED FOR NOTHING ${q.nothing.length} times, both thumbs lifted each time: ${q.nothing.slice(0, 12).join(' | ')}`);
   await line; await ctx.close();
