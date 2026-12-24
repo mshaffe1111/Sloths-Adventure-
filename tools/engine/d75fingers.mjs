@@ -58,7 +58,7 @@ for (const style of arg('style', 'screen,pad,default').split(',')) for (const [n
       const w = { x: p.x + p.vx * lead, y: p.y, vy: p.grounded ? (F.wait > 0 ? -900 : p.vy) /* (his flick is on its way: he is not at the top of it yet) */ : p.vy + 1400 * lead, g: p.grounded && !(F.wait > 0), heavy: !!k.halls?.length || !!k.hall, doors: k.halls ?? (k.hall ? [k.hall] : []), men: k.men.men.map((m) => ({ x: m.x, id: m.row.id, dust: m.row.dust, comes: !!m.row.comes, phase: m.phase, moss: m.moss, given: m.given })) };
       // (a flick takes about a tenth of a second to reach him: he aims so far ahead, and does not flick twice for one jump)
       F.wait = p.grounded ? (F.wait ?? 0) - 1 : 0; const pad = go(w), d = pad.right ? 1 : pad.left ? -1 : 0;
-      if (d !== F.d) { F.d = d; say(`lean ${d}`); void window.__thumb('lean', d); }
+      if (d !== F.d) { if (!F.held && !pad.press) void window.__thumb('lift'); /* (a right thumb left lying on the glass is taken for the steering one, touchGestures.ts, and the left does nothing: a person lifts it) */ F.d = d; say(`lean ${d}`); void window.__thumb('lean', d); }
       if (pad.press) { if (p.grounded) F.wait = 5; F.held = true; F.jumps++; say('flick'); void window.__thumb('jump'); } else if (F.held && !pad.jump) { F.held = false; void window.__thumb('lift'); }
       if (pad.punch) { say('knock'); void window.__thumb('knock'); }
       const out = p.x > M.exit.x - 60 && p.y < M.exit.floor + 30, lost = p.hp <= 0 || e.stageDone === 'lost';
