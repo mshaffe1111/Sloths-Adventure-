@@ -187,6 +187,8 @@ export class DugHallPiece implements StagePiece {
     this.rides(host);
     this.scrapes(dt, host);
     this.fresh = Math.max(0, this.fresh - dt);
+    // (the buttons he presses never lie over the floors of his own digging: ENG-STEPFOOT's, READ-2's find 7)
+    if (p.x > h.x0 - 40 && this.away(p.x, p.y) < 40) host.clear();
     if (!f) return;
     this.falling(host.t);
     if (this.mode === 'whole') {

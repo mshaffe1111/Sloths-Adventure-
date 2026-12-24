@@ -58,3 +58,14 @@ test('the finger never lights: from his first touch it gives, a little deeper un
     assert.ok(!ask.broken && ask.y === y0, `${set}: whole again, where it was (${ask.y - y0})`);
   }
 });
+
+test('the palm\'s fingers lie flat whenever he stands on it, however few frames were drawn on the way (seen on a slow page: he stood among them)', () => {
+  for (const every of [1, 3, 7, 11]) {
+    const r = chairToy(PALM_TOY, palmToyLayout, 'normal'), face = (r.e.pieces as unknown as FacePiece[]).find((q) => q.kind === 'face')!, l = face.rows[0], flat = () => (face as unknown as { flat: boolean[] }).flat[0], end = palmToyLayout('normal').beats[0].cracks!.at(-1)!.x1;
+    const { ctx } = book(), draw = () => face.draw!(ctx, 'world', { view: { x: 0, y: 0, w: 4000, h: 4000, zoom: 1 }, player: r.p, t: r.t, standingOnId: r.e.standingOnId, platforms: r.platforms } as never);
+    face.missed[0] = 2; // (the palm is there as its breath is out)
+    let on = 0;
+    for (let f = 0; f < 420 && on < 20; f++) { r.frame({ right: r.p.x < end - 24 }); if (r.e.standingOnId === l.stone) { on++; draw(); assert.equal(flat(), true, `drawn every ${every}, ${on} frames on it`); } else if (f % every === 0) draw(); }
+    assert.ok(on >= 20, 'it caught him');
+  }
+});

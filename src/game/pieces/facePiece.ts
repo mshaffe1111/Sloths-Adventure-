@@ -57,6 +57,8 @@ export class FacePiece implements StagePiece {
     this.rows.forEach((l, i) => {
       const r = this.runs[i], s = this.stone[i];
       if (!s) return;
+      // (and at the great hand: from his sill till he is up and out of it)
+      if (l.hand && this.ask[i] && p.x > this.ask[i]!.x - 220 && p.x < s.x + s.width + 260 && p.y < l.baseY && p.y > l.baseY - l.rise - 160) host.clear();
       if (l.hand || l.bends !== undefined) this.reaches(l, r, i, dt, host);
       this.sunk[i] = this.ask[i]?.broken ? (this.sunk[i] ?? 0) + dt : 0;
       if (l.after !== undefined) drowse(r, this.runs[l.after]);
@@ -184,7 +186,8 @@ export class FacePiece implements StagePiece {
     const p = host.player, falls = !p.grounded && p.vy > 0 && p.y < s.y + 4 && p.x > s.x - HALF && p.x < s.x + s.width + HALF;
     let high = top === null ? 0 : s.y - top;
     if (falls) high = Math.min(high, Math.max(0, (s.y - p.y - FOLD.clear) * FOLD.down));
-    if (this.runs[i].phase === 'shut') this.flat[i] = false; else if (high < FOLD.lies && this.runs[i].phase === 'move' && (falls || host.standingOnId === l.stone || top === null)) this.flat[i] = true;
+    // (he stands on it: flat, whichever frames were drawn on the way)
+    if (this.runs[i].phase === 'shut') this.flat[i] = false; else if (host.standingOnId === l.stone || (high < FOLD.lies && this.runs[i].phase === 'move' && (falls || top === null))) this.flat[i] = true;
     if (this.flat[i]) high = 0;
     // (while they stand they are drawn over the hand half folded, whose own are behind them: its flat ones as well made eight)
     const fold = high < FOLD.lies ? undefined : high >= FOLD.half ? 0 : 1;
