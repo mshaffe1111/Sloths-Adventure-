@@ -9,3 +9,6 @@
 - `in-7-1.jpg`: 7-1 with the gray switched off, both ways up.
 - Nothing gray is left in 7-1 (`far.py`: the face asleep in its tree and the window over the chairs, cut from paint we own; `src/game/pieces/afarPiece.ts`). The great voice's word plate is ART-W6's (climbStone.ts stoneTablet).
 - `hall.py` is 7-5's hall (`src/game/hallStone.ts`, `src/assets/w7/hall75.webp`); `rows.py` writes the catalog rows.
+
+## 7-5 swept for flat shapes (12-24)
+`hall.py` also carves the dust and its prints, the light under the window and what is seen through it, the round window, his arm, crumbs and sand; the falling petal is the game's own. `in-7-5-swept.jpg`, `in-7-5-flags.jpg`: the wall, its arches and the faces lie on the layer `wall`, behind every flag, find and heart.
