@@ -2,7 +2,7 @@
  * THE LOST FLICK (ENG-W5JOIN, 12-24): one thumb runs him, the other flicks up beside it, 14 times each way; a flick that does not jump prints the touches the page really got.
  *   copy it to tools/qa/lostFlick.mjs, then: npx vite --port 5391 --host 127.0.0.1 --strictPort   and   node tools/qa/lostFlick.mjs 5391 1-1
  * On an overloaded machine (load 10 on 4 cores, a 75 ms flick took 180 to 290 ms): e689f7012 (before the thumb cure) lost 4 of 56, with the cure 0 of 56; but twoThumbs.mjs lost 3 of 128 with it.
- * The gesture code alone, fed the same flick in 23,328 timings, old and new, always jumps: so the loss is between the page and TouchGestures, or after the press.
+ * CORRECTED: the loss was in TouchGestures (Jump Help off, a slow flick whose thumb stays on the glass). Cured in ENG-W6LIGHTS' f9b0b61c4, where this probe lives on, mended, as tools/qa/lostFlick.mjs.
  */
 import fs from 'node:fs';
 import { createRequire } from 'node:module';

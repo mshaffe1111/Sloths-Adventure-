@@ -1,6 +1,6 @@
 # ENG-W5JOIN: one base for every World 5 level
 
-**STATE (12-24, 2:40 PM ET): 0.10.21 (#98) and 0.10.22 (#99) are live. 0.10.23 stands on them, all in: its game is `dec7e1748ffbed84557a5cdd97123515daed6b4f`, this report lies on top and GitHub runs the whole set on that commit. "0.10.23, the head that ships" below.**
+**STATE (12-24, 4:08 PM ET): 0.10.23 is in main as #100, `1d238af0b5f45d2620a97f084ad1aaf0f6ebb359`; GitHub's whole run on its head 27f737339 was 31 of 31, first attempt (51654729509). This lane is done and rests; nothing runs. What World 7's tree meets in it: "For World 7's join" below.**
 
 Before that: **STATE (12-23, 1:30 AM ET, STOPPED for the night): J7.1 IS OUT: `1e98c9f6942d09bb6448e080625ad0e476ec8283`** (code; later commits on the branch are reports). Release 0.10.20 with 5-5 to 5-9 looked at again. NOT a
 release, nothing goes to main. What is proven, red and not in it: "J7.1" below. NEXT WORK DAY, when Matt says so (the lead's order): 1. release 0.10.20's candidate into this tip
@@ -391,13 +391,18 @@ Found on the way and cured: pieceSounds.test.ts stood in src/game/pieces, where 
 | build, chunk, art, known, green, generality, coverage | d4fc64c1b | PASS |
 | slot check, 3,264 builds | dec7e1748 | 0 slots |
 | the map on the page | d4fc64c1b | mapnames, six sizes: 0 of 112 names cut; mapside at 568, 667, 844: clean. With 48 px off both sides 568 x 320 alone is not (ten small finds; the lead: ships) |
-| two thumbs on the page | 2b926e525, 1-1 and 6-3 | he steers right every time; a flick was lost in 3 of 128 checks, and without the cure in 4 of 56: older, w0.10.23/lost-flick.mjs.txt, to ENG-W6LIGHTS |
+| two thumbs on the page | 2b926e525, 1-1 and 6-3 | he steers right every time; a flick was lost in 3 of 128 checks, and without the cure in 4 of 56: older. CORRECTED 12-24: it IS the gesture code (ENG-W6LIGHTS f9b0b61c4, World 7): with Jump Help off a slow flick whose thumb stays on the glass did nothing; my timing test counted a jump that came only at the lift. And the row "the other lifts" lifted no finger on the page; restingThumb.test.ts holds it |
 | a thumb on every card | c4c19a319 | screen, both ways up: 109 of 109 each; pad: 100 of 100 each |
 | Continue on the page | 2b926e525 | 1-3 and in 1-10's fight: open at 1.1 s, gone at 2.0 |
 | NOT run here | | paintcheck, roadmapcheck, timecheck, the seed lists, the rolled units, the level bots: GitHub runs all but the last |
 
 **What slipped:** 389eae43c went up for GitHub's run (51649258357, cancelled) with the short plank, on which levels.test.ts 1 and 12 are red. I had put the 94 every-level files last and started the run before they had spoken; touched.ts names only
-direct imports; the slot check was from before the plank. FROM NOW ON, whenever a level's file changes, before any push for a run: levels.test.ts whole, slotcheck, the level's own tests, the lock, its draw check. After this release touched.ts names levels.test.ts for every src/game/direct/level*.ts.
+direct imports; the slot check was from before the plank. FROM NOW ON, whenever a level's file changes, before any push for a run: levels.test.ts whole, slotcheck, the level's own tests, the lock, its draw check. touched.ts now names levels.test.ts and finds.test.ts for every src/game/direct/level*.ts and lay.ts.
+
+### For World 7's join (tried 12-24 on t-eng-w6a f81d17fbb, not kept; 14 files clash)
+World 7's side whole: PadController.tsx, padControl.ts, audio.ts, sfxRec.ts and its test, bossOverPad, lookPanel (one of the two same tests), pieceSounds, w7SlideEnd, and engine.ts but for one name.
+By hand: engine.ts's import from physics.ts wants `inWall` too (3-9's bat); worldsData.ts keeps `world.lair?.description ??` with main's shorter words, "Wait for the warning, then hit back."; clipknown.json is main's (its list is the
+shorter, and World 7 only took one off); cardThumb.mjs is main's CARDS. So settled: types, generality, knowncheck and 28 test files green.
 
 For after: the strike under the title after Continue in 1-10; the boss's name over the lives upright; the right thumb's rest (READ-1: 12 of 8,086 orders); the map on 568 px with a wide notch and on 320 px upright.
 
