@@ -1,7 +1,8 @@
 /**
  * 7-2's TWO WALLS CLIMBED BY THEIR STONES, MISSES COUNTED STOREY BY STOREY (DIRECT-52; the lead, 12-23: "the ordinary hand's misses per storey over 20 runs, first wall against second"), on the
  * real engine with its real camera, by the shared hands (hand.ts HANDS: how late, how often without looking).
- *   npx tsx tools/difficulty/climb72.ts [--n 20] [--easy] [--who ordinary] [--wide]
+ *   npx tsx tools/difficulty/climb72.ts [--n 20] [--easy] [--who ordinary] [--wide] [--think 3.5|2-5] [--cap 400]
+ * `--think`: so many seconds more before EVERY hop, or anything between two, counted from when the next stone is there to hop to (ENG-BOTS2's slow one, 12-24).
  * What makes it miss is what makes a thumb miss: it looks and is late; it slides, and the flick comes a little after; it lets go when it thinks he will come down right, a little late too, and then
  * he glides on. It never steers back in the air. IT KNOWS WHICH STONE IS NEXT: it says nothing about looking for it, so of a storey that is hard by looking it sees only the hops.
  * AT A FORK it does not know: with `--wrong 0.5` it takes the cross stone that often (`--sly 1`: a sly one so often), until the right one has stirred for it (STONE.tries), and then climbs on from wherever that left it.
@@ -17,7 +18,7 @@ import { HABITS, HANDS, type Who } from './hand.ts';
 type Setting = 'normal' | 'easy';
 export interface Climb { done: boolean; seconds: number; /** by storey: hops tried, hops missed, stones that went from under him, hearts it cost (counted at the piece that takes them: on this stand nobody is hurt) */ hops: number[]; missed: number[]; dropped: number[]; hearts: number[]; /** the wrong stone taken */ lured: number[]; where: string[] }
 /** one wall, from its floor to its top */
-export function climb(setting: Setting, who: Who, seed: number, row: 0 | 1, wide = false, cap = 400, wrong = 0): Climb {
+export function climb(setting: Setting, who: Who, seed: number, row: 0 | 1, wide = false, cap = 400, wrong = 0, think: number | readonly [number, number] = 0): Climb {
   const sim = chairToy(WALL_TOY_72, (s) => layout72(s), setting), e = sim.e as unknown as Record<string, unknown> & { pieces: Array<{ kind: string }> };
   delete e.updateCamera; e.viewCssW = wide ? 844 : 390; e.viewCssH = wide ? 390 : 844;
   const piece = e.pieces.find((q) => q.kind === 'climbStones') as unknown as ClimbStonesPiece, P = places72(setting), W: WallAt = row ? P.B : P.A, S: readonly Storey[] = row ? SECOND_WALL : FIRST_WALL, H = HANDS[who], p = sim.p, price = e.pieces.find((q) => q.kind === 'missFall') as unknown as { log: unknown[] };
@@ -53,7 +54,7 @@ export function climb(setting: Setting, who: Who, seed: number, row: 0 | 1, wide
     if (floor && y !== over) { const sides = [x - 105, x + 105].filter((q) => q > W.x0 + 30 && q < W.x1 - 30).sort((a, b) => Math.abs(a - p.x) - Math.abs(b - p.x)), at = (sides[0] ?? x) + (rnd() - 0.5) * 40; for (let q = 0; q < 90 && Math.abs(p.x - at) > 9; q++) frame(p.x < at ? { right: true } : { left: true }); for (let q = 0; q < 6; q++) frame({}); }
     const blind = rnd() * H.early < 1, ready = () => { if (!stone) return true; const run = piece.runs[row][stone.i]; return run.phase === 'rest' && run.at === stone.at; };
     if (!blind) while (p.grounded && !ready() && !out()) frame({});
-    wait((blind ? HABITS.stood : HABITS.see) + rnd() * H.late);
+    wait((blind ? HABITS.stood : HABITS.see) + rnd() * H.late + (typeof think === 'number' ? think : think[0] + rnd() * (think[1] - think[0])));
     if (!p.grounded) { land(); o.dropped[k]++; o.where.push(`${k + 1}:dropped`); if (price.log.length > paid) o.hearts[k]++; continue; }
     // the slide, the flick a little after it, held till he thinks he will come down on it, and a little longer
     const d = Math.abs(x - p.x) > 14 ? Math.sign(x - p.x) : 0, side: Pad = d > 0 ? { right: true } : d < 0 ? { left: true } : {}, slide = d ? 0.03 + rnd() * HABITS.flick * H.late * 0.4 : 0, slow = rnd() * H.late * 0.3;
@@ -70,11 +71,12 @@ export function climb(setting: Setting, who: Who, seed: number, row: 0 | 1, wide
   return o;
 }
 
+const thinks = (q: string): number | [number, number] => { const [a, b] = q.split('-').map(Number); return b === undefined ? a : [a, b]; };
 const argv = process.argv.slice(2), arg = (k: string, d: string) => (argv.includes(`--${k}`) ? argv[argv.indexOf(`--${k}`) + 1] : d);
 if (process.argv[1]?.endsWith('climb72.ts')) {
   const n = Number(arg('n', '20')), set: Setting = argv.includes('--easy') ? 'easy' : 'normal', whos = (argv.includes('--who') ? [arg('who', 'ordinary')] : ['sure', 'ordinary', 'child']) as Who[];
   for (const who of whos) for (const row of [0, 1] as const) {
-    const all = Array.from({ length: n }, (_, i) => climb(set, who, i + 1, row, argv.includes('--wide'), 400, Number(arg('wrong', '0')))), S = row ? SECOND_WALL : FIRST_WALL, mean = (f: (c: Climb) => number) => (all.reduce((a, c) => a + f(c), 0) / n), sum = (l: number[]) => l.reduce((a, b) => a + b, 0), each = (f: (c: Climb) => number[]) => S.map((_, k) => mean((c) => f(c)[k]).toFixed(1).padStart(4)).join(' ');
+    const all = Array.from({ length: n }, (_, i) => climb(set, who, i + 1, row, argv.includes('--wide'), Number(arg('cap', '400')), Number(arg('wrong', '0')), thinks(arg('think', '0')))), S = row ? SECOND_WALL : FIRST_WALL, mean = (f: (c: Climb) => number) => (all.reduce((a, c) => a + f(c), 0) / n), sum = (l: number[]) => l.reduce((a, b) => a + b, 0), each = (f: (c: Climb) => number[]) => S.map((_, k) => mean((c) => f(c)[k]).toFixed(1).padStart(4)).join(' ');
     console.log(`${who}, ${set}, ${row ? 'SECOND' : 'FIRST'} wall: up ${all.filter((c) => c.done).length}/${n}, ${mean((c) => c.seconds).toFixed(0)} s, missed ${mean((c) => sum(c.missed)).toFixed(1)}, dropped ${mean((c) => sum(c.dropped)).toFixed(1)}, hearts ${mean((c) => sum(c.hearts)).toFixed(1)}; of 100 hops ${(100 * mean((c) => sum(c.missed)) / mean((c) => sum(c.hops))).toFixed(1)} missed`);
     console.log(`   storey   ${S.map((_, k) => String(k + 1 + (row ? FIRST_WALL.length : 0)).padStart(4)).join(' ')}\n   missed   ${each((c) => c.missed)}\n   dropped  ${each((c) => c.dropped)}\n   hearts   ${each((c) => c.hearts)}\n   lured    ${each((c) => c.lured)}`);
     const w: Record<string, number> = {}; for (const c of all) for (const q of c.where) w[q] = (w[q] ?? 0) + 1;
