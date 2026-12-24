@@ -88,6 +88,9 @@ export function groundFlora(world: number, kind: 'plant' | 'flower'): number[] {
   return kind === 'plant' ? sceneryPlants(world) : sceneryFlowers(world);
 }
 
+/** where a painted plant `size` wide may stand on its ground: all of it over it. One 9 px from the end stood half out in the air, its foot cut straight, the other half under the ground's own end; and by at least 30, clear of the high tip that a painted end has (7-6, ENG-W6MUD, 12-24) */
+export const onGround = (x: number, size: number, p: { x: number; width: number }): number => { const half = Math.min(p.width / 2, Math.max(30, size * 0.5 + 6)); return Math.max(p.x + half, Math.min(p.x + p.width - half, x)); };
+
 /** draw a painted flower or plant standing on (x, y), `size` units tall-ish; false when the art is not loaded (draw something else) */
 export function drawGroundFlora(ctx: CanvasRenderingContext2D, kind: 'plant' | 'flower', num: number, x: number, y: number, size: number, flip = false): boolean {
   const spr = groundSprite(kind, num);
