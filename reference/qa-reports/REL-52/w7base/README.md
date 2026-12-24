@@ -13,6 +13,53 @@ In a shallow checkout the bundle asks for commits you do not have. Fetch those f
 
 ## Versions
 
+### 3, CANDIDATE (written 8:04 PM ET, 12-23): whoever is at a quiet moment may lay on it; nobody has to stop for it
+
+8c634cfbe7d47f5c5f5e93ae0014fbe10115b3f0. File w7base-3rc.bundle, name w7base-3rc. It holds version 2 whole. The final version 3 will hold this one, so nothing is done twice.
+What is missing to the final: World 6's join a51eb74e1 inside it is not proven yet (ENG-W6A), and World 5 in it is older than release B. Nothing of version 2 changed place, except the names under "What you may have to change".
+
+**What you may have to change in your own files**
+- `stage.dug` and `stage.heavy` are lists now (a level may have several dug halls, plates and doors). In `direct/lay.ts` you still write them beat by beat.
+- plankPiece's private `ends()` is `brokenEnds()`: `ends()` is a general hook now.
+- Nobody has to do anything else. A level already laid on version 2 stays as it is.
+
+**New, and for everyone**
+- `endsSelf` in a layout, with `StagePiece.ends()`: a level that ends by itself, with no door (7-9's brow uses it).
+- `StagePiece.holdsHim()`: his thumbs do nothing while it is true. Versions 1 and 2 had it in 7-9's halls, but the engine never asked.
+- `StagePiece.more()`: one piece for each further thing of its kind (three dug halls). `StagePiece.layView()`: a played ending lays its own picture.
+- THE LIT WORD: one row, `words` on a beat, for every level of 7-1 to 7-9 (toy 7-45). How: reference/qa-reports/ENG-W7LEAN/LIT-WORD.md on t-eng-w6herd.
+- The landing help no longer nudges him on to a top another block stands on.
+- Nothing hangs from the top of the screen in World 7: there only a vine he can climb is green.
+
+**By level**
+
+| Level | What is in |
+| --- | --- |
+| 7-1 | the first door and beats 1 to 7 (7-79), a gate's own time open (`answer.rest`) |
+| 7-2 | a miss by height, the small bird (7-97), the great bird at the end (7-98), a fork's stone that stays home (7-99); ART-W6's painted stones, noses and great bird in place of every stand-in |
+| 7-3 | a wall of chairs over water, the way down from a chair alone; bots that play a carving inside a run |
+| 7-4 | two rolling heads (7-41 the ride with both, 7-42 the hard place alone); `StagePiece.carries()`: riding, he takes no vine he passes |
+| 7-5 | the stone with a letter (7-77), several plates and doors, the friends' way round a hole; after a fall who was awake stays awake |
+| 7-6 | three dug halls on one road, petals in the rock, the cracked roof as in version 2 |
+| 7-7 | two faults cured (a stone at rest at the wall, one over its hollow), a leap off a vine on to the ledge beside him, the door, the arms (a row needs `word: 'NOT'`) and their curtain, `brinkLay.ts` |
+| 7-6 whole, 7-4 begun | NOT in: the lead has 7-6 out for a cold reading |
+| 7-9 | all halls (7-60 to 7-68) and the brow (7-69) |
+
+**The nine older tests that were red in versions 1 and 2** (continueDoubleCountSaved 1, flagResumeRun 2, frameErrors 2, leftRunFiled 4): one line in engine.ts, `stop()`. It gave his
+thumbs back on every level, `this.input.takeThumbs(null)`; those tests drive the engine with a plain stand-in for the input that has no such call. ENG-W6LEAF's cure (1c1456aebb6db2c84c1801d75285dbe853fd237d):
+`if (this.input.thumbs) this.input.takeThumbs(null)`, so it runs only where somebody owns them. The tests themselves were not touched.
+
+**Checked** (on 2a2a384afa951597e712f0c76d6b40ec52f0b6b4, two small joins before it): types; the lock against 112f92b07, 92 of 102 stages the same, the ten others are 6-1 to 6-9 (laid by hand now) and 5-8 (as in
+release B; version 2 had an older one); all 82 test files the base adds or changes, 975 tests, green. On the candidate itself: types, generality, known lists, time check, the tests of the last joins.
+**The wide run**, 1,113 of 1,201 files on aa331912a: every red it found is cured in this candidate, but World 6's own (flags in 6-7, a petal in 6-4: ENG-W6A has them) and one of old World 5 (w5ReachPieces 6: comes
+right with release B). The 88 longest files are running.
+
+**Play your level once in the REAL app** (`?fixture=...`), not only on its toy page (the lead, 12-23, over DIRECT-59). The toy page cannot show:
+- the goal line ("Reach the shrine to finish the stage.") lying over a face or a picture;
+- the goal sign covering a lit word, sideways;
+- the bar at the top that never moves, on a level where he does not simply go right or up;
+- petals that a piece hangs itself and that count for nothing.
+
 **For 7-7 on version 2: merge ENG-W6HERD's ea1fa741b16218d5a6ac8a993767d834fa28013e on top** (two faults of 794061cda cured). Version 3 has it.
 
 **Known in versions 1 and 2, cured in 3:** in 7-9's halls his thumb is not held while a door opens (the engine never asked for `holdsHim`); nine older tests are red in the whole suite (`takeThumbs`: continueDoubleCountSaved, flagResumeRun, frameErrors, leftRunFiled).
@@ -58,9 +105,9 @@ NOT RUN: the whole suite, paintcheck, drawcheck, clipcheck.
 **A whole level that is not in the registry yet is 7-5N, N being the level** (7-2 is 7-52, 7-6 is 7-56; 7-10 is 7-50).
 
 7-61 to 7-69 the halls (3, 6, 7, 8 are in as 7-63, 7-66, 7-67, 7-68). 7-70 the lean, 7-71 shove and catch, 7-72 the lean with edges.
-7-73 fist vine, 7-74 green water, 7-75 the stone sentries, 7-76 the Golem's first ring, 7-77 the stone with a letter. 7-80 faces, 7-81 the dig, 7-82 to 7-84 the hall he dug, 7-85 wall of chairs,
+7-45 the lit words, 7-73 fist vine, 7-74 green water, 7-75 the stone sentries, 7-76 the Golem's first ring, 7-77 the stone with a letter. 7-80 faces, 7-81 the dig, 7-82 to 7-84 the hall he dug, 7-85 wall of chairs,
 7-86 cracked tile, 7-87 the minute before the Golem, 7-88, 7-89 and 7-91 climbing stones, 7-90 noses, 7-92 the third, 7-93 ceiling,
-7-94 the head, 7-95 whoever wakes comes along, 7-96 two ways, 7-97 the small stone bird, 7-98 the great bird, 7-99 a fork's stone that stays home, 7-79 7-1's first door. 7-40 to 7-49 is a new empty block: 7-41 and 7-42 the two heads of 7-4 (7-43, 7-44 kept for them). A new toy: ask REL-52 for a number first.
+7-94 the head, 7-95 whoever wakes comes along, 7-96 the great hand's palm (7-6), 7-97 the small stone bird, 7-98 the great bird, 7-99 a fork's stone that stays home, 7-79 7-1's first door. 7-40 to 7-49 is a new empty block: 7-41 and 7-42 the two heads of 7-4 (7-43, 7-44 kept for them). A new toy: ask REL-52 for a number first.
 
 ## Never
 
