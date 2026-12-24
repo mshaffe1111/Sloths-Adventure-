@@ -1,0 +1,11 @@
+320x568 Normal knows: THROUGH 79.8 s | minute + round 1 24.4, round 2 12.0, round 3 37.7, end 5.6 | hearts 0+0+0 | thumb off 54 s, longest p1 4.1, p2 3.3, p3 15.0, p4 5.6 | errors 0
+320x568 Normal knows: STUCK in part 3 108.5 s | minute + round 1 23.4, round 2 11.8, round 3 73.3 | hearts 0+0+0 | thumb off 57 s, longest p1 4.1, p2 3.3, p3 23.7 | errors 0
+320x568 Normal taught: THROUGH 123.4 s | minute + round 1 25.1, round 2 26.9, round 3 65.8, end 5.6 | hearts 2+1+0 | thumb off 84 s, longest p1 4.1, p2 3.8, p3 15.0, p4 5.6 | errors 0
+390x844 Normal knows: THROUGH 81.4 s | minute + round 1 24.7, round 2 11.5, round 3 39.6, end 5.6 | hearts 0+0+0 | thumb off 54 s, longest p1 4.1, p2 3.3, p3 15.0, p4 5.6 | errors 0
+390x844 Easy taught: THROUGH 123.3 s | minute + round 1 24.1, round 2 27.0, round 3 66.6, end 5.6 | hearts 1+1+0 | thumb off 84 s, longest p1 4.6, p2 4.3, p3 15.0, p4 5.6 | errors 0
+390x844 Normal taught: THROUGH 125.8 s | minute + round 1 26.0, round 2 26.9, round 3 67.3, end 5.6 | hearts 2+1+0 | thumb off 84 s, longest p1 4.1, p2 3.8, p3 15.0, p4 5.6 | errors 0
+390x844 Easy wrong: THROUGH 148.6 s | minute + round 1 21.3, round 2 12.3, round 3 109.4, end 5.6 | hearts 0+0+0 | thumb off 91 s, longest p1 4.6, p2 3.4, p3 15.0, p4 5.6 | errors 0
+390x844 Normal wrong: THROUGH 136.7 s | minute + round 1 22.0, round 2 11.4, round 3 97.6, end 5.6 | hearts 1+0+1 | thumb off 86 s, longest p1 2.5, p2 3.4, p3 15.0, p4 5.6 | errors 0
+844x390 Normal knows: THROUGH 77.2 s | minute + round 1 23.9, round 2 11.5, round 3 36.2, end 5.6 | hearts 0+0+0 | thumb off 53 s, longest p1 4.0, p2 3.3, p3 15.0, p4 5.6 | errors 0
+844x390 Normal taught: THROUGH 126.6 s | minute + round 1 25.3, round 2 28.0, round 3 67.7, end 5.6 | hearts 2+1+0 | thumb off 84 s, longest p1 4.0, p2 3.8, p3 15.0, p4 5.6 | errors 0
+844x390 Normal wrong: THROUGH 152.9 s | minute + round 1 23.0, round 2 11.5, round 3 112.9, end 5.6 | hearts 1+0+1 | thumb off 88 s, longest p1 2.4, p2 3.3, p3 15.0, p4 5.6 | errors 0

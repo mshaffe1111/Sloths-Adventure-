@@ -1,0 +1,4 @@
+320x568 Easy wrong: THROUGH 133.8 s | minute + round 1 20.4, round 2 11.8, round 3 96.0, end 5.6 | hearts 0+0+0 | thumb off 88 s, longest p1 4.6, p2 3.4, p3 15.0, p4 5.6 | errors 0
+390x844 Normal knows: THROUGH 77.9 s | minute + round 1 24.4, round 2 11.4, round 3 36.4, end 5.6 | hearts 0+0+0 | thumb off 52 s, longest p1 4.1, p2 3.4, p3 15.0, p4 5.6 | errors 0
+390x844 Normal wrong: THROUGH 135.5 s | minute + round 1 22.5, round 2 11.5, round 3 95.9, end 5.6 | hearts 1+0+1 | thumb off 85 s, longest p1 2.5, p2 3.4, p3 14.9, p4 5.6 | errors 0
+844x390 Normal taught: THROUGH 116.7 s | minute + round 1 25.2, round 2 26.9, round 3 59.0, end 5.6 | hearts 2+1+0 | thumb off 81 s, longest p1 4.0, p2 3.9, p3 15.0, p4 5.6 | errors 0
