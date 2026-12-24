@@ -284,7 +284,7 @@ const W7 = chapter({ name: C7, w: 7, m: 'dusk', cue: 'reveal', i: 0.3, base: { p
   N('An eleventh chair stood a little apart from the ring, plain, with no carving at all. Dry leaves lay on the seat. In the middle was a deep dent, worn by someone who\'d sat there often, and then stopped.',
     '=', { cue: 'dread', i: 0.35 }),
   P('Ten, and him.', 'P:talk@.3 FL@.385^.44*.8>', { cue: 'sorrow', i: 0.3 }),
-  N('From the shadows, something very large began to speak. It took four minutes to say good morning.', 'P:idle@.3 B7~@.8*1.25< FL@.385^.44*.8>', { cue: 'comedy', i: 0.4, sting: 'laugh' }),
+  N('From the shadows, something very large said, "Goo..." and stopped to rest.', 'P:idle@.3 B7~@.8*1.25< FL@.385^.44*.8>', { cue: 'comedy', i: 0.4, sting: 'laugh' }),
 ]);
 
 const STONE = 'ST@.64', UP = { 1: { seq: [{ at: 0, frame: 'look_up' }] } };

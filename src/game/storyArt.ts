@@ -684,7 +684,7 @@ function shortPlate(key: string): boolean {
   return !!im && im.naturalHeight <= im.naturalWidth * PLATE_BASE + 1;
 }
 
-function drawPlate(ctx: CanvasRenderingContext2D, key: string, w: number, h: number, lift: number, t = 0, top = 0) {
+function drawPlate(ctx: CanvasRenderingContext2D, key: string, w: number, h: number, lift: number, t = 0, top = 0, at = 0.5) {
   const im = plateImage(key);
   const hh = h * (1 + lift) + 4;
   if (!im) {
@@ -695,7 +695,7 @@ function drawPlate(ctx: CanvasRenderingContext2D, key: string, w: number, h: num
   const bh = im.naturalWidth * PLATE_BASE;
   const ext = im.naturalHeight - bh;
   const iw = plateSpan(w, h, lift, ext <= 0, top), s = iw / im.naturalWidth;
-  const ox = (w - iw) / 2;
+  const ox = (w - iw) * at;
   const oy = -ext * s;
   plateMap = { ox, iw, bh: bh * s };
   ctx.drawImage(im, ox, oy, iw, im.naturalHeight * s);
@@ -1397,7 +1397,7 @@ function drawPlanned(ctx: CanvasRenderingContext2D, scene: StoryScene, t: number
   const plated = !!scene.plate;
   plateMap = null;
   if (plated) {
-    drawPlate(ctx, scene.plate as string, w, h, lift, t, top);
+    drawPlate(ctx, scene.plate as string, w, h, lift, t, top, scene.plateX);
   } else {
     ctx.save();
     ctx.translate(0, -top);
