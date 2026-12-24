@@ -16,7 +16,7 @@
 >
 > **Three of the four are in the last half, and the fourth is built already. World 9 has none of them.** Second choices for 10-6 and 10-8 are in `w10-two.md`, a turning tower among them.
 
-**Against the lead's picks** (`w8-picks.md`, 07b434416, with the changes of 4:10 PM). Those win over everything here. **Read, not played: nothing below has been in a hand.** The first telling, for Matt's old cards, is this file at c04671688; what was ruled there and still holds is said again here. Lines marked *(draft)* are for the lead. The words in the code that no longer fit: `w8-words.md`.
+**Against the lead's picks** (`w8-picks.md`, 07b434416, with the changes of 4:10 PM). Those win over everything here. **Read, not played: nothing below has been in a hand.** The first telling, for Matt's old cards, is this file at c04671688; what was ruled there and still holds is said again here. **RULED by the lead, 12-24, about 4:01 PM:** round 2 of 8-10 is 8-2 again; the light is lent, and the seventh stays; all nine pages; holes 1 and 5 to 10 as written; 11 and 12 yes, and the first to be cut. **Still open:** the feather on page one, and "Good night." (hole 4). Lines marked *(draft)* are for the lead. The words in the code that no longer fit: `w8-words.md`.
 
 **THE LAW OF WORLD 8 (ruled 12-23): never frightening while he sleeps. Asleep is the safe place.**
 **The line, never said aloud:** all night somebody stays awake for him. Then he is the one.
@@ -49,7 +49,7 @@ She wasn't resting. **She was waiting until he was up.** S, one drawing, and it 
 - **Six go up to bed. The seventh is asleep at the bottom,** and a light that sleeps doesn't shine: that is 8-4's own rule. He thinks the jar is empty. So does the child.
 - **In 8-9 she takes it, and peeps in.** It yawns, and lights up.
 
-**3. 8-10's second round stands on something that is gone.** It is a sleepwalk over the drop, where a thumb only hops him (`w8-boss.md`). No level teaches that any more, and the ruling for 8-10 is that a thumb opens his eyes. **I'd make it 8-2 again:** a bloom on this side, a bloom on hers. Hang, let go, cross on the dream's branches, wake up beside her. As long as he dreams his eyes are shut, so she hangs still and reads. Known to every child, and one piece less to build. In rounds 1 and 3, without a bloom, shutting his eyes only shuts them. *Needs your yes.*
+**3. 8-10's second round stands on something that is gone.** It is a sleepwalk over the drop, where a thumb only hops him (`w8-boss.md`). No level teaches that any more, and the ruling for 8-10 is that a thumb opens his eyes. **I'd make it 8-2 again:** a bloom on this side, a bloom on hers. Hang, let go, cross on the dream's branches, wake up beside her. As long as he dreams his eyes are shut, so she hangs still and reads. Known to every child, and one piece less to build. In rounds 1 and 3, without a bloom, shutting his eyes only shuts them. **RULED: yes.**
 
 **4. In 8-9 a bubble is a thing in the world. So nobody else may have one.** The law is: whoever speaks, everybody comes. Today Dot tips, Flicker chats, and Dot speaks up when he is hurt. One such bubble that calls no moth, and the law is a lie.
 - **All of it off in 8-9.** Only his call, and what she says asleep.
@@ -102,6 +102,22 @@ They fall three by three on her rounds: somebody carries him (1 to 3), he learns
 Never: hole 1's five seconds; Dot's silence in 8-1, and the feather; the light that is lent and comes home; the eighth in 8-7; the empty hollow. First to go: 11, then 12, then the yawn.
 
 ## What I am least sure of
-- **The seventh light.** If the child sees it lying there in 8-4 and shouts "there's one left!", is that a spoiled surprise or a better one? I think better: then he knows something Pokey doesn't, for five levels.
+- **The seventh light.** If the child sees it lying there in 8-4 and shouts "there's one left!", he has won something: he knows a thing Pokey doesn't, for five levels. *(The lead agrees.)* I am less sure he remembers it by 8-9.
 - **8-1 without a word from Dot.** The first level after a whole world without her, and she is silent, and now nobody even drops in at the end. It is right for the secret. It may feel cold. The gray one will say.
 - **"Good night."** If the bubble has flown to moths for three minutes, the child will expect a moth, and get her. If it isn't understood, nothing is lost: she lands all the same.
+
+## What the night needs
+*For each builder, when the gray toy of the level has passed. One line a level; the reasons are in the holes above. OPEN = not ruled yet.*
+
+| | This level has to carry |
+|---|---|
+| **8-1** | Dot flies off in the first second and says nothing more, not even when he is hurt. What she holds is the roof; her shadow is small, at the edge of the patch, with a tail. End: light out, leaves shut, shadow gone, one feather. Nobody says who |
+| **8-2** | Dot sits by the first flower, a feather short, wings folded, and stays so whenever he sleeps. He yawns, she catches it. Two flowers are doors: 8-10 uses exactly this again. End: his own eyelid opens |
+| **8-3** | It begins with two orange eyes. Once, a wide shadow crosses the moon: all eyes shut for a breath (1.5 s at most), and shut eyes don't catch. End: the smallest LENDS her light: she points at the jar, lays her cheek on her hands, points to where it will get light |
+| **8-4** | Seven lights in the jar; one that sleeps is dark. The gate first, then the side branch to their tree. Six go up to bed, the seventh lies dark at the bottom, and nobody says so. Flicker waits on the gate. He takes the jar along |
+| **8-5** | No moon to be seen until the last picture, and then a small one, far off. At the last gap Dot sits on his head, as a picture only, no rule. Then the halfway scene |
+| **8-6** | Dot on his head, both wings over her beak, so that the second shadow can't be hers. From the top of a swoop: a lit window, somebody going up and down. *(First to be cut: twelve pairs of orange eyes, going his way.)* |
+| **8-7** | Dot gets off his head and counts aloud, slower and slower, and after five not at all; nobody mentions it. All seven are in bed at the end, however many he brought. The eighth is Dot. Smoke in the north |
+| **8-8** | The same tree. The nest with the seven hangs from a liana: it sways, never shakes, never wakes. End: his hollow, both thumbs off, Dot on the rim, awake |
+| **8-9** | **It begins where 8-8 stopped, no card between:** she is still on the rim, sees him wake, climbs on to his head and is asleep. No bubble but his call and her sleep-talk. The smallest peeps into the jar, and the seventh lights up. End: something enormous lands. OPEN: he whispers "Good night.", and she comes. *(Second to be cut: the moth from 8-5's moon carries the babies back.)* |
+| **8-10** | Nine pages, in order. Round 2 with two flowers. Dot on his head hears page seven, and all her feathers go up. She yawns at the end. OPEN: the feather is stuck to page one |

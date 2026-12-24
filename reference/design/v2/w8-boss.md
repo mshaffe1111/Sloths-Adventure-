@@ -50,23 +50,23 @@ On Easy the second feather is enough (97 or more). **Nobody who lets go at a fea
 8-9 taught him that tonight he must not, because Dot is asleep on his head. Then something enormous lands above them, without a sound.
 1. The built opening, with the lead's one changed line: "You took the long way, through the dreams. I hoped you would."
 2. **The landing has woken Dot.** She has slept, for the first time in three days. She looks up, and for once in her life she whispers (RULED): **"I'm up. I'm up. Shut your eyes. I've got this one."**
-3. Every bloom in the wood opens at once. From here to the end he can shut his eyes anywhere.
+3. **From here to the end he can shut his eyes anywhere: her whisper is the leave to do it.** (On 12-23 every bloom in the wood opened here. Out since 12-24: a flower is a door into a dream now, so there may be none but the two of round 2, and those open when it begins.)
 
 **That is the answer to the world's question.** Who stays awake? All night it was somebody for him, then he for them. Now they take turns.
 
 ## She was there the whole time
-She has her notes with her: nine pages, one for each level, in order. **Each time he hangs up beside her, she reads him one,** in her own voice, not looking at him. Then she lets the page go, it floats down, and she is off to another bough. **The bar on the screen is the nine pages.** (RULED, all nine, as they stood on 12-23.) **After Matt's picks of 12-24 the nine are new: the list in `w8-journey.md` wins over the one below, as soon as the lead has said yes. Round 2 below is open too: hole 3 there.**
+She has her notes with her: nine pages, one for each level, in order. **Each time he hangs up beside her, she reads him one,** in her own voice, not looking at him. Then she lets the page go, it floats down, and she is off to another bough. **The bar on the screen is the nine pages.** (RULED, all nine, as they stood on 12-23.) **New for Matt's picks and RULED 12-24:** the list below.
 | | |
 |---|---|
-| 8-1 | "First light gone. He walked off the end of a branch. Asleep." |
-| 8-2 | "He is picking up lights. He says thank you to each one." |
-| 8-3 | "Two of them were counting. He listened to neither." |
-| 8-4 | "He put the jar down. The lights went out to supper." |
-| 8-5 | "He sat on a moth. He apologised." |
+| 8-1 | "She held the light for him. He thought it was the sun." |
+| 8-2 | "He asked a tapir to move over. In its own dream." |
+| 8-3 | "They threw him. He said thank you each time." |
+| 8-4 | "He let the lights go up to bed. He did not see that one stayed." |
+| 8-5 | "He jumped on the moon. It was a moth. He apologised." |
 | 8-6 | "He landed. I did not hear it. **I am a bat.**" |
-| 8-7 | "He moved a mushroom for her. He was not even awake." |
+| 8-7 | "Seven walked over him, and then the bird. She will say she was counting." *(Dot is on his head and hears it: all three feathers go up)* |
 | 8-8 | "He tucked them all in. One of them twice." |
-| 8-9 | "Tonight he did not sleep. I had nothing to write." |
+| 8-9 | "This morning the bird slept, and he did not. I had nothing to write. I watched." |
 
 The page is his rest: about 3 s, nothing can happen in it. No petal is ever mentioned: that one she asks about afterward, in the built words.
 
@@ -83,11 +83,13 @@ The page is his rest: about 3 s, nothing can happen in it. No petal is ever ment
 - **Tries lost:** child 2, grown-up 0.7.
 
 ### Round 2: the way over is only there for a sleeper (pages 4 to 6)
-- She hangs up on the far side of a drop, 900 px. Awake there is nothing in it: the fireflies part round him. **Shut your eyes for the whole two seconds and they settle into a bough** (8-1's piece, unchanged). And then he walks, asleep, the way he was facing, and a thumb can only hop him over the holes: three of them.
-- She is reading to herself. **She reads for 16 s,** and then she turns the page and moves on (ruled 4:52 PM, 12-23). The way over takes him about 13: 5 from letting go to his first step, 8 on the lights (flown in 8-1's toy; I had written 6).
-- **The choice:** which way he faces and from where, before he lets go. Asleep he can't turn round.
-- **What loses:** a hole. He wakes in the air, the leaf opens, he sinks to the bough below, **and his eyes are open,** so she is coming. He isn't hurt by the fall. He may be by what he does next.
-- **Tries lost:** child 3, grown-up 1.
+**RULED 12-24: this is 8-2 again.** The sleepwalk that stood here is out: no level teaches it any more.
+- She hangs up on the far side of a drop. Awake there is nothing in it. **There is a flower on this side, and one on hers.** He hangs on, lets go, crosses on the dream's branches, playing as always, hangs on the second flower, lets go, and wakes up beside her.
+- As long as he dreams his eyes are shut, so she hangs quite still and reads to herself: **16 s,** and then she turns the page and moves on. *How long the way over takes has to be measured anew: the 13 s were the sleepwalk's.* Two doors cost about 1.2 s each.
+- Only a flower makes a dream. Everywhere else in this fight shutting his eyes only shuts them, and a thumb opens them.
+- **The choice:** which of two flowers, and which way across, before she turns the page.
+- **What loses:** a miss in the dream. He sinks on his leaf to the bough below and is awake, so she is coming. The fall doesn't hurt him.
+- **Tries lost:** child 3, grown-up 1. An aim, and older than this round.
 
 ### Round 3: be there first (pages 7 to 9)
 - The dark is getting thin. She is tired, and doesn't stop for him any more: she flies her round, from perch to perch, always the same one, five of them. **Eyes shut, he sees the round and where she is on it.** Awake he hears her pass.
@@ -115,14 +117,14 @@ The next scene begins "The Monarch was gone, and the fireflies came back one at 
 
 ## On the phone
 - **Asleep the view opens, awake it closes.** Upright 440 px across is right for awake. Asleep it has to show about 1,400: small points of light, no figures but the two. **That change happens with his eyelids, never as a camera move.** Whether the engine can do it without a stutter, twenty times in a fight, is the first thing to try.
-- **Letting go:** the sleep toy's piece, with two things more: a bloom is always near enough in this wood, and he may be hanging, not only standing. A thumb laid down opens his eyes at once. The setting "Rest a thumb to sleep" must work here too: a thumb that lies still for 0.6 s stops her.
+- **Letting go:** the sleep toy's piece, with two things more: it needs no flower here, and he may be hanging, not only standing. A thumb laid down opens his eyes at once. The setting "Rest a thumb to sleep" must work here too: a thumb that lies still for 0.6 s stops her.
 - **A phone call or the app going away is a pause,** never a letting go.
 - **Loud and quiet:** wingbeats get softer as she gets nearer, not louder. Everything has its picture too: feathers, fireflies going out, a leaf that turns over.
 
 ## The pieces
 | | Have or new | Size |
 |---|---|---|
-| Falling asleep, the fireflies that settle, the sleepwalk | World 8's own (its gray toy comes first) | |
+| Falling asleep; the two flowers and the dream's branches | 8-2's, unchanged (its gray toy comes first) | |
 | **She comes, hangs up, lets go again, flies a round** | **NEW** | M |
 | **Hanging up beside her:** a sloth on the underside of a bough | HAVE (World 6's marked roots, `clawRoot.ts`) | S to place |
 | The two views, awake and asleep | **NEW** | S-M, and a risk |
@@ -148,4 +150,4 @@ One that lets go at the third feather, one at the first, one that never lets go;
 - **Is she frightening?** Something you can't see, coming up behind you, for a child of seven. The first time must be funny. If the toy frightens, let her hum.
 - **Lifting both thumbs under pressure, again and again,** may simply be tiring. Nine times is about the most I'd ask, and nine looks are eighteen seconds of black. If hands say so, six pages.
 - **Round 3 is the hardest to understand.** If the round can't be read in one look, she flies three perches and not five.
-- **The nine pages only work if the nine levels do.** They are written for SCOUT-W6's plans as they stand. If Matt changes a level, a page changes with it.
+- **The nine pages only work if the nine levels do.** They are written for the picks of 12-24. If a level changes in gray, its page changes with it.
