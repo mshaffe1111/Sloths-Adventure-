@@ -267,6 +267,7 @@ test('a sly one sleeps like any other; he comes near under it and it opens one e
   assert.deepEqual(look(p.x + STONE.near - 1, floor), ['polite', 0.5]);
   assert.deepEqual(look(p.x + STONE.near + 10, floor), ['polite', 0.5], 'a toe back is no step back');
   assert.deepEqual(look(p.x + STONE.away + 1, floor), ['cross', 0]); assert.deepEqual(look(700, floor), ['cross', 0], 'it goes on frowning');
+  assert.deepEqual(look(p.x, floor), ['cross', 0], 'and does not fool him a second time as he comes back');
   assert.deepEqual(look(p.x, floor + 400), ['cross', 0], 'a storey further down he is not near');
   const on = newStoneRun(); on.phase = 'breath'; on.on = true; slyStone(on, p, p.x, p.y); assert.equal(on.mood, 'cross');
   const L = forkLayout('normal'), c = L.beats[0].climbStones![0];

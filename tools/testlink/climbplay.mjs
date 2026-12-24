@@ -1,8 +1,9 @@
 /**
  * 7-2 CLIMBED ON THE BUILT PAGE, by touch, from the path to the door (DIRECT-52): build it first (`python3 tools/testlink/build.py --toy climb`), then
- *   node tools/testlink/climbplay.mjs <out dir> [--wide] [--easy] [--react 300] [--from foot|nose|garden|second|crux|last] [--stair] [--ride]
+ *   node tools/testlink/climbplay.mjs <out dir> [--wide] [--easy] [--react 300] [--from foot|nose|garden|second|crux|last] [--stair] [--ride] [--wrong]
  * `--react`: how long the thumb looks before each move (ms; 300 an ordinary one, 100 in a hurry, 700 a slow child's); `--stair`: up behind the walls instead of by the stones.
  * `--ride`: and then away with the great bird, a picture every half second, and of her turns every other frame.
+ * `--wrong`: at a fork whose cross stone hides what it is he takes that one, till the right one stirs: what he sees, and how long until he is right again.
  * A thumb, not a bot: it drags, flicks and lifts, sees only what stands where, misses, falls and goes on. The page's clock is held and run step by step, so a slow machine plays the same.
  * It prints when he is where, every miss and the hearts, and leaves pictures in <out dir>. Exit 1: he did not get to the top, or the page threw.
  */
@@ -46,6 +47,7 @@ const M = await page.evaluate(() => {
       row, x0: c.x0, x1: c.x1, floors: [...new Set(still.filter((q) => q.x0 < c.x0 + 40 && q.x1 >= c.x1 - 1 && q.h !== 26).map((q) => q.y))].sort((a, b) => b - a),
       places: c.stones.flatMap((s, stone) => (s.home ? [] : s.places).map((q, at) => ({ x: q.x, y: q.y, stone, at }))).sort((a, b) => b.y - a.y),
       noses: st.noses.filter((n) => n.x > c.x0 && n.x < c.x1).map((n) => ({ x: n.x, y: n.y })),
+      cross: c.stones.map((s, stone) => ({ ...s, stone })).filter((s) => s.home && s.sly).map((s) => ({ x: s.places[0].x, y: s.places[0].y, stone: s.stone, right: s.rival })),
       steps: still.filter((q) => q.x1 <= c.x0 - 25 && q.x0 >= c.x0 - 26 - 700 && q.h <= 30),
     })),
     sills: still.filter((q) => q.h === 26 && q.x1 - q.x0 < 140).sort((a, b) => a.x0 - b.x0), easy: window.__toy.engine().easy,
@@ -92,6 +94,30 @@ async function walk(x, near = 16) {
 }
 const LIMIT = 8 * 60_000;
 
+/** the cross stone's mood and whether the right one stirs, as the page has them */
+const minds = (row, cross, right) => page.evaluate(([row, cross, right]) => { const q = window.__toy.engine().pieces.find((r) => r.kind === 'climbStones'), a = q.runs[row][cross], b = q.runs[row][right], u = b.stir - 0.35; return { mood: a.mood ?? 'asleep', phase: a.phase, stirs: u > 0 && u < 0.9 }; }, [row, cross, right]);
+async function fooled(w, lie, stone, at) {
+  const t0 = played, since = () => ((played - t0) / 1000).toFixed(1), tries = has('easy') ? 1 : 2, side = lie.x > (w.x0 + w.x1) / 2 ? -90 : 90, floor = (await see()).y, hp = (await see()).hp;
+  let s, m, lows = 0;
+  say(`${at}: two stones, one to each side of him. The cross one: ${(await minds(w.row, lie.stone, lie.right.stone)).mood}`);
+  for (let n = 1; n <= tries; n++) {
+    s = await walk(lie.x + side); await wait(react); m = await minds(w.row, lie.stone, lie.right.stone);
+    say(`  +${since()} s  he stands by the wrong one, try ${n}: it is ${m.mood}`); await picture(`${at} try ${n} near`);
+    for (let k = 0; k < 6; k++) { s = await hop(lie.x); if (Math.abs(s.y - lie.y) <= 5) break; }
+    if (Math.abs(s.y - lie.y) > 5) { say('  he does not get up on it'); return s; }
+    await wait(250); m = await minds(w.row, lie.stone, lie.right.stone); say(`  +${since()} s  he is on it: ${m.mood}, ${m.phase}`); await picture(`${at} try ${n} on it`);
+    // (he looks for the next one, sees there is none, and gets down again; or it goes from under him)
+    await wait(700); s = await see(); if (Math.abs(s.y - lie.y) <= 5) await hop(lie.x + side * 1.6);
+    s = await lands(); lows = Math.max(lows, s.y - lie.y); say(`  +${since()} s  down again, ${s.y - lie.y} px, ${s.hp} hearts`); await wait(350); await picture(`${at} try ${n} down`);
+  }
+  for (let i = 0; i < 100 && !(m = await minds(w.row, lie.stone, lie.right.stone)).stirs; i++) await wait(50);
+  await wait(250); say(`  +${since()} s  the right one ${m.stirs ? 'stirs' : 'DOES NOT STIR within 5 s'}`); await picture(`${at} the right one stirs`);
+  await wait(react);
+  for (let k = 0; k < 8; k++) { s = await walk(stone.x + (stone.x > (w.x0 + w.x1) / 2 ? -90 : 90)); await wait(react / 2); s = await hop(stone.x); if (Math.abs(s.y - stone.y) <= 5) break; }
+  say(`  +${since()} s  RIGHT AGAIN: on the right stone, ${hp - s.hp} hearts lost, never further down than ${lows} px${s.y > floor + 5 ? ', and a storey lower' : ''}`); await picture(`${at} right again`);
+  return s;
+}
+
 /** up one wall by its stones; where the next is out of a hop's reach, by the nose */
 async function stones(w, name) {
   let s = await see(), storey = -1;
@@ -115,6 +141,9 @@ async function stones(w, name) {
     const up = w.places.filter((q) => q.y < s.y - 8 && q.y > over)[0], stone = up && s.y - up.y <= 95 ? up : null;
     let to = stone ? { x: stone.x, y: stone.y } : s.y - over <= 95 ? { x: Math.min(Math.max(s.x, w.x0 + 45), w.x1 - 45), y: over } : nose;
     if (!to) { say(`nothing over him at ${s.x}, ${s.y}`); return false; }
+    // (`--wrong`: he is fooled at a stone that hides what it is, as often as it takes for the right one to stir; and only then goes the right way)
+    const lie = has('wrong') && foot && stone && (w.cross ?? []).find((q) => q.right.stone === stone.stone && q.right.place === stone.at && !q.done);
+    if (lie) { lie.done = true; s = await fooled(w, lie, stone, `storey ${k + 1 + (w.row ? 6 : 0)}`); continue; }
     if (foot && to.y !== over) { const side = [to.x - 90, to.x + 90].filter((x) => x > w.x0 + 34 && x < w.x1 - 34).sort((a, b) => Math.abs(a - s.x) - Math.abs(b - s.x)); if (side.length) s = await walk(side[0]); }
     if (stone) for (let i = 0; i < 90 && s.g; i++) { const [phase, at] = s.runs[w.row][stone.stone]; if (phase === 'rest' && at === stone.at) break; s = await wait(50); }
     if (!s.g) { s = await lands(); misses++; say(`it went from under him: down at ${s.x}, ${s.y}`); continue; }
