@@ -1138,6 +1138,38 @@ export function drawUnderDeep(ctx: CanvasRenderingContext2D, r: OpenWaterRow, v:
   ctx.fillStyle = `rgb(${grayFoot().join(', ')})`;
   ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
 }
+/** how much of the murk over the bed is left at x, 0..1: none in the middle of a light, all of it past its sides (the `gap`'s own fall-off, at the bed) */
+export function murkLeft(lamps: readonly LampOn[], x: number): number {
+  let left = 1;
+  for (const l of lamps) if (l.r > 0) left = Math.min(left, ease((Math.abs(x - l.x) / l.r - CONE.foot * 0.5) / (CONE.foot * 0.5)));
+  return left;
+}
+/** the murk under a bank a light reaches, in so many columns: 6 px each, a step no eye finds */
+const END_COLUMNS = 14;
+/** behind the ground: the lit water's bright top on in under a bank its light reaches, to where the light ends (`dir`: 1 a bank at the right). Over him it stops at the water's own
+ *  end, and a bank's face leans back from there: the scallops stopped dead in the air, and a flat line went on to the rock (the lead, 6-9) */
+export function drawPatchEnds(ctx: CanvasRenderingContext2D, r: OpenWaterRow, lamps: readonly LampOn[], x: number, dir: 1 | -1, soft: number, time: number, v: WaterView) {
+  let far = 0;
+  for (const l of lamps) if (Math.abs(l.x - x) < l.r) far = Math.max(far, dir * (l.x - x) + l.r);
+  const past = Math.min(far, underBank());
+  if (past < 2) return;
+  const w = far > underBank() + soft ? 0 : Math.min(soft, past);
+  if (dir > 0) drawPatchTop(ctx, r, x, x + past - w, false, w > 0, w, time, v);
+  else drawPatchTop(ctx, r, x - past + w, x, w > 0, false, w, time, v);
+}
+/** behind the ground, over the gray there and under the light's water (drawCones): the clear water over the bed on in under a bank, as much of it as the murk is parted there. The
+ *  light's own thins out over the bed, and the plain gray stood under it as a dark wedge */
+export function drawBedEnds(ctx: CanvasRenderingContext2D, r: OpenWaterRow, lamps: readonly LampOn[], x: number, dir: 1 | -1, v: WaterView) {
+  if (!lamps.some((l) => Math.abs(l.x - x) < l.r)) return;
+  const depth = r.bed - r.y, one = DEEP_W.end / END_COLUMNS, g = ctx.globalAlpha;
+  for (let k = 0; k < END_COLUMNS; k++) {
+    const a = dir > 0 ? x + k * one : x - (k + 1) * one, u = 1 - murkLeft(lamps, a + one / 2);
+    if (u <= 0.004) continue;
+    ctx.globalAlpha = g * u;
+    tile(ctx, 'clearBody', snap(Math.max(v.x0, a)), snap(Math.min(v.x1, a + one)), r.y, depth, 0, depth - MURK.up);
+  }
+  ctx.globalAlpha = g;
+}
 /** under and round the lights (`soil`: which ends lie at a bank; at the others clear water meets it and the gray comes in softly): the bed's own water, weed and sand lying still, the murk over them parted under each light, the gray over all of it */
 export function drawDeep(ctx: CanvasRenderingContext2D, r: OpenWaterRow, beds: readonly Bed[], lamps: readonly LampOn[], time: number, v: WaterView, soil: { l: boolean; r: boolean }, faces: MurkFaces = {}) {
   const depth = r.bed - r.y, x0 = snap(Math.max(v.x0, r.x0)), x1 = snap(Math.min(v.x1, r.x1)), top = r.bed - MURK.up, high = MURK.up + MURK.down;
@@ -1165,8 +1197,21 @@ export function drawDeep(ctx: CanvasRenderingContext2D, r: OpenWaterRow, beds: r
   // (in under a bank that leans back over it, thinning out as the sand does)
   if (end) for (const [on, x, dir, face] of [[soil.l, r.x0, 1, faces.l], [soil.r, r.x1, -1, faces.r]] as const) {
     if (!on || x < v.x0 - DEEP_W.end || x > v.x1 + DEEP_W.end) continue;
-    const own = face && murkEnd(depth, dir === 1 ? -1 : 1, face);
-    if (own) { ctx.drawImage(own, dir === 1 ? snap(x) - DEEP_W.end : snap(x), top, DEEP_W.end, high); continue; }
+    const own = face && murkEnd(depth, dir === 1 ? -1 : 1, face), W = DEEP_W.end;
+    // (a light that reaches in under the bank parts it there too, column by column, as the gap does over the water: it stood by the lit sand as a dark box with a ruled side; the lead)
+    if (lamps.some((l) => dir === 1 ? l.x - l.r < x : l.x + l.r > x)) {
+      const g = ctx.globalAlpha, pic = own ?? end, one = W / END_COLUMNS;
+      for (let k = 0; k < END_COLUMNS; k++) {
+        const a = dir === 1 ? x - (k + 1) * one : x + k * one, p = snap(a), q = snap(a + one), u = murkLeft(lamps, a + one / 2), from = dir === 1 ? W - (k + 1) * one : own ? k * one : W - (k + 1) * one;
+        if (u <= 0.004 || q <= p) continue;
+        ctx.globalAlpha = g * u;
+        if (own || dir === 1) { ctx.drawImage(pic, from * DENSITY, 0, one * DENSITY, pic.height, p, top, q - p, high); continue; }
+        ctx.save(); ctx.translate(q, top); ctx.scale(-1, 1); ctx.drawImage(pic, from * DENSITY, 0, one * DENSITY, pic.height, 0, 0, q - p, high); ctx.restore();
+      }
+      ctx.globalAlpha = g;
+      continue;
+    }
+    if (own) { ctx.drawImage(own, dir === 1 ? snap(x) - W : snap(x), top, W, high); continue; }
     ctx.save();
     ctx.translate(snap(x), top);
     ctx.scale(dir, 1);
