@@ -82,3 +82,11 @@ test('the old building behind a roof: its windows stand whole inside it, and non
   const { HOUSE, windowsOf } = await import('./oldHouse.ts'), W = HOUSE.window;
   for (const w of [164, 318, 512, 868]) for (const h of [619, 645]) { const at = windowsOf({ x0: 0, x1: w, y0: 0, y1: h }); assert.equal(at.length > 0, w >= W.w + 2 * HOUSE.side, `${w}`); for (const q of at) assert.ok(q.x >= HOUSE.side - 1 && q.x + W.w <= w - HOUSE.side + 1 && q.y > 60 && q.y + W.h < h - 60, `${w} x ${h}: ${q.x}, ${q.y}`); }
 });
+test('no stone of the old building stands in the air: each broken one lies on, or hangs from, stones that are left', async () => {
+  const { standing } = await import('./oldHouse.ts'), { wallStones } = await import('./courtWall.ts');
+  for (const [w, h, seed] of [[318, 619, 8536], [512, 645, 4354], [868, 576, 8880]] as const) for (const worn of [true, false]) {
+    let k = seed; const all = wallStones(w, h, seed), left = standing(all, worn, () => (k = (k * 9301 + 49297) % 233280) / 233280), ys = [...new Set(all.map((s) => s.y))].sort((a, b) => a - b);
+    assert.ok(left.length < all.length); if (!worn) assert.equal(left.filter((s) => s.y === ys.at(-1)).length, all.filter((s) => s.y === ys.at(-1)).length);
+    for (const s of left) { const j = ys.indexOf(s.y), on = j < 2 ? j + 1 : j > ys.length - 3 ? j - 1 : -1; if (on < 0) continue; for (const q of all) if (q.y === ys[on] && q.x < s.x + s.w - 2 && q.x + q.w > s.x + 2) assert.ok(left.includes(q), `${w} x ${h}: ${s.x}, ${s.y}`); }
+  }
+});

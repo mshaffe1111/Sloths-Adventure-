@@ -5,7 +5,7 @@
  */
 import { ASK_PARTS, askPart, loadAsks } from './askStone.ts';
 import { canvasLost } from './canvasLost.ts';
-import { wallStones } from './courtWall.ts';
+import { wallStones, type WallStone } from './courtWall.ts';
 import { layHour, skyHour, skyHourKey } from './skyHours.ts';
 
 export interface HouseRow { x0: number; x1: number; y0: number; y1: number; /** no roof under it: its foot is worn away */ worn?: true }
@@ -19,12 +19,20 @@ export function windowsOf(r: HouseRow): Array<{ x: number; y: number }> {
   for (let y = h - H.sill - H.window.h; n > 0 && y > 70; y -= H.storey) for (let i = 0; i < n; i++) out.push({ x: w / 2 + (i - (n - 1) / 2) * H.every - H.window.w / 2, y });
   return out;
 }
+/** which of its stones are left: its top course and, `worn`, its foot are broken; one stays there only if all it lies on (at the foot: hangs from) is left too, or it stood in the air */
+export function standing(stones: readonly WallStone[], worn: boolean, rnd: () => number): WallStone[] {
+  const tops = [...new Set(stones.map((s) => s.y))].sort((a, b) => a - b), last = tops.length - 1, row = (j: number) => stones.filter((s) => s.y === tops[j]);
+  const left = new Set(stones), holds = (s: WallStone, j: number) => row(j).filter((q) => q.x < s.x + s.w - 2 && q.x + q.w > s.x + 2).every((q) => left.has(q));
+  const wear = (j: number, on: number, gone: number) => { for (const s of row(j)) if (rnd() < gone || !holds(s, on)) left.delete(s); };
+  if (last < 5) return [...stones];
+  wear(1, 2, 0.2); wear(0, 1, 0.5); if (worn) { wear(last - 1, last - 2, 0.15); wear(last, last - 1, 0.4); }
+  return stones.filter((s) => left.has(s));
+}
 function lay(r: House): HTMLCanvasElement {
   const w = r.x1 - r.x0, h = r.y1 - r.y0, c = document.createElement('canvas'), g = c.getContext('2d'); c.width = Math.ceil(w); c.height = Math.ceil(h); if (!g) return c;
   const seed = Math.round(r.x0) % 9973; let k = (seed * 7919 + 71) % 233280; const rnd = () => (k = (k * 9301 + 49297) % 233280) / 233280;
-  const stones = wallStones(w, h, seed), tops = [...new Set(stones.map((s) => s.y))].sort((a, b) => a - b), last = tops.length - 1;
-  for (const s of stones) {
-    const j = tops.indexOf(s.y), up = last - j, gone = j === 0 ? 0.6 : j === 1 ? 0.25 : r.worn ? (up === 0 ? 0.55 : up === 1 ? 0.2 : 0) : 0; if (rnd() < gone) continue;
+  const stones = wallStones(w, h, seed);
+  for (const s of standing(stones, !!r.worn, rnd)) {
     const p = ASK_PARTS[s.n], b = askPart(s.n), kx = s.w / (p[6] - 6), ky = s.h / 46; if (!b) continue;
     g.fillStyle = '#211d1b'; g.fillRect(s.x + 1, s.y + 1, s.w - 2, s.h - 2); g.drawImage(b, s.x + p[4] * kx, s.y + p[5] * ky, p[6] * kx, p[7] * ky);
   }
