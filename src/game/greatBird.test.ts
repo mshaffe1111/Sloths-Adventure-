@@ -9,6 +9,7 @@ import { GREAT_BIRD_TOY, GREAT_ROW as T, greatBirdLayout } from './direct/stoneB
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { setBreath } from './faceStone.ts';
 import { HANG_DROP } from './rope.ts';
+import { letBackdropDown, stripTop } from './scenery.ts';
 import { GREAT, barY, birdUpAt, birdUpTime, birdWay, onWay, turnAt, type GreatBirdRow } from './greatBird.ts';
 import type { GreatBirdPiece } from './pieces/greatBirdPiece.ts';
 
@@ -51,7 +52,7 @@ for (const wide of [false, true]) test(`${wide ? 'sideways' : 'upright'}: the wh
     const n = bird.now, x = n.x - cam.x, y = n.y - cam.y;
     assert.ok(y - GREAT.tall > 0 && n.hy - cam.y < cam.viewportHeight, `at ${Math.round(n.x)}, ${Math.round(n.y)}: head at ${Math.round(y - GREAT.tall)}, feet at ${Math.round(n.hy - cam.y)} of ${Math.round(cam.viewportHeight)}`);
     assert.ok(x > 60 && x < cam.viewportWidth - 60);
-    if (sim.t - t0 > 0.8) assert.ok(x - GREAT.span > -4 && x + GREAT.span < cam.viewportWidth + 4, `her wings and her beak: ${Math.round(x - GREAT.span)} to ${Math.round(x + GREAT.span)} of ${Math.round(cam.viewportWidth)}`);
+    if (sim.t - t0 > 0.8) { const f = n.dir * Math.max(0, n.side * 2 - 1), ahead = f > 0 ? cam.viewportWidth - x : x, behind = cam.viewportWidth - ahead; assert.ok(ahead > GREAT.span + 28 * Math.abs(f) && behind > 236, `${Math.round(ahead)} px for her beak, ${Math.round(behind)} px for her tail`); }
     if (!Number.isNaN(dx)) assert.ok(Math.abs(x - dx) < 40 && Math.abs(y - dy) < 40, `it moved ${Math.round(x - dx)}, ${Math.round(y - dy)} px in the picture in one frame`);
     dx = x; dy = y;
   }
@@ -68,6 +69,24 @@ test('the goal not met it sleeps on, and he is told why down here', () => {
   c.objectiveType = 'harvest'; c.targetCount = 5;
   sim.stand(T.gate - 160, T.top); for (let i = 0; i < 90; i++) sim.frame({ right: true });
   assert.equal(bird.now.phase, 'asleep'); assert.ok(sim.p.x < T.gate && sim.p.y === T.top, 'he stands before it');
+});
+
+for (const [name, vw, vh] of [['upright', 390, 844], ['sideways', 844, 390]] as const) test(`${name}: over open air the painted backdrop comes down to the bottom of the view, all the way as she flies; before he leaps it lies as ever`, () => {
+  const q = toy('normal', name === 'sideways'), host = { t: 0 } as never;
+  assert.equal(q.bird.backdropLow(host), 0);
+  reach(q); until(q.sim, {}, () => q.bird.now.phase === 'fly', 5);
+  assert.equal(q.bird.backdropLow(q.sim.e.pieceHost as never), 1); let most = 0;
+  for (const z of [0.44, 0.73, 1]) for (const camY of [-400, 0, 3000]) {
+    const h = vh / z, side = Math.min(h, (vw / z) * 0.46), foot = (part: 'far' | 'near') => { const { top, dh } = stripTop(part, h, side / 900); return top + dh; }, was = [foot('far'), foot('near')], low = letBackdropDown(1, 7, camY, h, side);
+    most = Math.max(most, low); assert.ok(Math.abs(foot('near') - was[1] - low) < 1e-6 && foot('far') >= was[0] && foot('far') - was[0] <= low + 1e-6);
+    assert.ok(Math.abs(letBackdropDown(0.5, 7, camY, h, side) - low / 2) < 1e-6, 'half way, half of it'); letBackdropDown(0); assert.deepEqual([foot('far'), foot('near')], was);
+  }
+  if (name === 'upright') assert.ok(most > 60, `upright there is a band to close (${Math.round(most)} px)`);
+});
+
+test('she turns inside one great beat, her wings thrown open, however steep she dives', () => {
+  const w = birdWay(ROW), at = (t: number) => birdUpAt(ROW, w, 0, 0, GREAT.leap + 2 + t, 2);
+  for (const t of w.turns) { const n = at(t.t + GREAT.turn / 2); assert.ok(n.wings > 0.98 && n.beat > 0.98, `wings ${n.wings.toFixed(2)}, beat ${n.beat.toFixed(2)}`); }
 });
 
 test('its way: through every point at its time, at rest at both ends, no jerk where two stretches meet', () => {
@@ -103,4 +122,16 @@ test('she turns to her side as she sets off and looks where she flies; round in 
   let dive = 0, climb = 0;
   for (let u = 0; u < w.secs; u += 1 / 30) { const q = at(u), v = onWay(w, u); if (v.vy > 1500 && q.side > 0.99) dive = Math.max(dive, q.lean * q.dir); if (v.vy < -600 && Math.abs(v.vx) < 100) climb = Math.min(climb, q.lean * q.dir); }
   assert.ok(dive > 0.35 && dive <= 0.45, `nose down ${dive.toFixed(2)}`); assert.ok(climb < -0.05 && climb > -0.2, `nose up ${climb.toFixed(2)}`);
+});
+
+test('its door says nothing: she opens her eyes (quietDoor; the lead, 12-23); on any other stage the door says its line as before', () => {
+  const said = (quiet: boolean) => {
+    const q = toy('normal'), e = q.sim.e as unknown as { addFloatingText: (...a: unknown[]) => void; currentStage: { quietDoor?: true } }, heard: string[] = [], was = e.addFloatingText.bind(e);
+    e.addFloatingText = (...a) => { heard.push(String(a[0])); was(...a); };
+    assert.equal(e.currentStage.quietDoor, true, 'laid with the bird');
+    if (!quiet) delete e.currentStage.quietDoor;
+    reach(q); q.sim.wait(1);
+    return heard.filter((t) => /pass|Onward|through|on\.$/.test(t));
+  };
+  assert.deepEqual(said(true), []); assert.equal(said(false).length, 1);
 });

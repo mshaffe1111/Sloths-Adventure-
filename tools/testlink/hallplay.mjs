@@ -11,7 +11,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 const { chromium } = createRequire(import.meta.url)('playwright');
-const dist = path.join(path.dirname(fileURLToPath(import.meta.url)), 'dist-toy-hall3'), out = process.argv[2], arg = (k) => process.argv.indexOf(k), again = arg('--again') > 0, six = arg('--hall') > 0 ? process.argv[arg('--hall') + 1] : '', wild = arg('--wild') > 0 ? Number(process.argv[arg('--wild') + 1]) : 0;
+const dist = path.join(path.dirname(fileURLToPath(import.meta.url)), 'dist-toy-hall3'), out = process.argv[2], arg = (k) => process.argv.indexOf(k), again = arg('--again') > 0, idle = arg('--still') > 0, calm = arg('--nohop') > 0, six = arg('--hall') > 0 ? process.argv[arg('--hall') + 1] : '', wild = arg('--wild') > 0 ? Number(process.argv[arg('--wild') + 1]) : 0;
 fs.mkdirSync(out, { recursive: true });
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.webm': 'audio/webm' };
 const srv = http.createServer((q, r) => {
@@ -54,10 +54,25 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([n,
     if (six) {
       const next = () => page.evaluate(() => window.__toy.next());
       let k = 0;
+      // (it goes for the petals on the piece, as a child does: runs to one that lies there, hops for one overhead. `--still`: never; `--nohop`: it never jumps on the spot)
+      let dir = 0;
+      const chase = async (while_, s) => {
+        for (const end = Date.now() + s * 1000; Date.now() < end; await page.waitForTimeout(25)) {
+          const q = await st(); if (!while_(q)) break;
+          const p = idle || q.brow ? null : (await next()).petals?.filter((z) => Math.abs(z.dx) < 150 && (z.run || (z.up > -10 && z.up < 200 && !(calm && z.up > 95)))).sort((z, y) => (z.run && y.run ? Math.abs(z.up - 42) - Math.abs(y.up - 42) : Math.abs(z.dx) - Math.abs(y.dx)))[0];
+          const d = !p || Math.abs(p.dx) < 14 ? 0 : Math.sign(p.dx);
+          if (d !== dir) { if (d) await push(d); else await off(); dir = d; }
+          if (p && !p.run && !q.air && p.up > 95 && Math.abs(p.dx) < 34 && q.ride) await hop();
+        }
+        if (dir) { await off(); dir = 0; }
+      };
       const ride = async (hops) => {
-        const n1 = (await st()).rides.length;
+        const n1 = (await st()).rides.length, over = (q) => q.rides.length > n1;
         if (hops) { await until((q) => q.three.every((z) => Math.abs(z - q.x) < 110), 8, 'they are with him'); await page.waitForTimeout(450); if (!k) await shot('1-the-first-petal'); await hop(); }
-        await until((q) => q.ride || q.rides.length > n1, 9, `ride ${k + 1}`); await page.waitForTimeout(950); await shot(`2-ride-${k + 1}`); await until((q) => !q.ride && q.rides.length > n1, 9, `ride ${k + 1} ends`); await page.waitForTimeout(250); await shot(`3-after-${k + 1}`); k++;
+        await chase((q) => !q.ride && !over(q), 9); await until((q) => q.ride || over(q), 1, `ride ${k + 1}`);
+        const t1 = Date.now(); let shotIt = false;
+        await chase((q) => { if (!shotIt && Date.now() - t1 > 800) { shotIt = true; void shot(`2-ride-${k + 1}`); } return !over(q); }, 9);
+        await until((q) => !q.ride && over(q), 2, `ride ${k + 1} ends`); await page.waitForTimeout(250); await shot(`3-after-${k + 1}`); k++;
       };
       const at = [];
       for (let w = arg('--wrong') > 0 ? 4 : 0, go = Date.now(); Date.now() - go < 260000 && !(await st()).over; ) {
@@ -79,15 +94,18 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([n,
         if (m.c === null || m.stair) {
           // out by the door (into the next hall, where there is one), or up the stair
           await push(m.stair || m.out); await page.waitForTimeout(300);
-          if ((await st()).met >= 0) { await until((q) => q.x > 200, 9, 'to the guards'); await page.waitForTimeout(150); await shot('1-guards'); await until((q) => q.met > 0.6, 9, 'their moss'); await shot('1-moss'); await until((q) => q.x > 780, 9, 'the door'); await shot('1-the-door'); await page.waitForTimeout(700); await shot('1-they-come'); } await shot(`5-h${m.hall}-${m.stair ? 'stair' : 'out'}`);
+await shot(`5-h${m.hall}-${m.stair ? 'stair' : 'out'}`);
           await until((q) => q.over || q.hall !== m.hall || q.brow || (m.stair && q.g === 0), 16, m.stair ? 'up the stair' : 'out'); await off();
           const q = await st(); if (q.hall !== m.hall || q.brow) { if (q.blinks) throw new Error(`he blinks as he comes into hall ${q.hall + 1}`); at.push(q.t.toFixed(0)); await page.waitForTimeout(520); await shot(q.brow ? '0-brow-in' : `0-h${q.hall}-in`); } else if (m.stair) { await page.waitForTimeout(300); await shot(`5-h${m.hall}-up`); }
           continue;
         }
         // (to its far half, seen from the three; there he stands, and hops if it lies still)
         const q = await st(), to = m.mid + (q.three[0] < m.mid ? 14 : -14);
+        // (hall 1: they are there first)
+        if (q.met >= 0 && q.x < 0) await shot('1-they-are-there');
         if (!m.on || Math.abs(q.x - to) > 22) { const d = q.x < to ? 1 : -1; await push(d); await until((z) => d * (z.x - to) > -14, 14, `to ${to}`); await off(); }
-        await page.waitForTimeout(200); await ride((await next()).hop);
+        if (q.met >= 0) { await shot('1-the-late-one'); await until((z) => z.met > 0.6 || z.met === null, 9, 'their moss'); await shot('1-moss'); }
+        await page.waitForTimeout(200); await ride(!calm && (await next()).hop);
         // (`--wrong`: straight back up and down again with the first one, twice)
         while (k && w) { await page.waitForTimeout(600); await ride(true); w--; }
         if (k === 5 && arg('--wrong') > 0) { await until((z) => z.stir > 0.95, 9, 'it stirs'); await shot('4-stirs'); }

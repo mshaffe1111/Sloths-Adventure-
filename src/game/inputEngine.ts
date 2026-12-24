@@ -73,10 +73,20 @@ export class InputEngine {
     this.clearAll();
     reader?.reset();
     this.thumbs = reader;
+    this.onThumbs?.(reader);
   }
+  /** the drawn pad registers here: somebody owns the thumbs from now on, or (null) nobody does (PadController.tsx) */
+  public onThumbs: ((reader: ThumbReader | null) => void) | null = null;
   /** a carved picture's way now (pictures/pictureRun.ts): its thumb's (FourWay), else the keys' or the pad's, the newest one held */
   private keyWay: FourWayDir | null = null;
   private keyWas = 0;
+  /** a tap in a carved picture, or a punch on the keys or a pad, used up by the asking */
+  public pictureTap(thumb: FourWay): boolean {
+    const q = thumb.readTap() || this.state.punchPressed;
+    this.state.punchPressed = false;
+    this.punchBufferTimer = 0;
+    return q;
+  }
   public pictureWay(thumb: FourWay): FourWayDir | null {
     const s = this.state, on = { left: s.left, right: s.right, up: s.up, down: s.down };
     let mask = 0;

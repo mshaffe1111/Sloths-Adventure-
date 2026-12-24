@@ -119,8 +119,12 @@ export function drawLight(ctx: G, from: 'leaf' | 'firefly' | 'roof' | 'none', x:
   const g = ctx.globalAlpha, top = y - up;
   const s = pic(from === 'firefly' ? 'flyShaft' : 'shaft');
   if (s && half > 4) {
+    // (one soft light, enlarged: plain, plainDraw.ts)
+    const fine = ctx.imageSmoothingQuality;
+    ctx.imageSmoothingQuality = 'low';
     ctx.globalAlpha = g * (0.35 + 0.5 * k) * (from === 'firefly' ? 0.75 : 1);
     drawBands(ctx, s, x, half * 1.12, top, up + 4, shaftAt);
+    ctx.imageSmoothingQuality = fine;
     ctx.globalAlpha = g;
   }
   if (from === 'roof') return;

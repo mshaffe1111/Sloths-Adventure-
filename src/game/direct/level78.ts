@@ -9,7 +9,7 @@
  *   the foot   his friend sleeps standing at his own low door. The first knock wakes him; whoever thanked him in 7-5 finds him awake, and he goes in by himself
  *   storey 1   both sentences, plain
  *   storey 2   the same, turned round; the face and the next knock on one floor
- *   storey 3   HOLD ON FOR HIM. Wind on the face: along the ledge first, then over its edge
+ *   storey 3   HOLD ON FOR HIM. Wind on the face: along the ledge first, then over its edge (on Easy along it both times)
  *   storey 4   ASK AND BE GONE. The knocking place is on a cracked sill; then the first ledge of the climb is cracked too, and the stone is short. A window: they change sides
  *   storey 5   HE LIGHTS MY WAY. Inside, in the dark: the ledges after the stone are to be found in the light it lets in; the second time there are two, and one is the wrong one
  *   storey 6   ASK WHILE HE IS STILL COMING. From the face onto a cracked sill; then the next knock is on the very stone he has just pushed, twice running. THE ROOM of the ten friends
@@ -32,13 +32,13 @@ const LIFTS = { near: { x0: 390, x1: 490, at: 440 }, inside: { x0: 460, x1: 560,
 /** from the outer edge (0) to the thick wall (300), on either side of it: inside it is the mirror picture */
 export type Span = readonly [number, number];
 export interface Ledge { at: Span; up: number; /** cracked: on Normal, or on both */ crack?: 'normal' | 'both'; /** laid on Easy alone */ easy?: true; /** the wind on it, Normal alone */ wind?: 1 | -1; /** not the way on */ wrong?: true }
-interface Wind { dir: 1 | -1; normal: number; easy: number }
+interface Wind { dir: 1 | -1; /** on Easy it blows along the ledge, never over its edge: whoever stands and thinks for 3 s was carried off it every time */ easyDir?: 1 | -1; normal: number; easy: number }
 /** one flight. Heights are over its foot. `spot`: how high the knocking place is, and the sill it is on (none: the floor he comes from, or the last stone, has it) */
 export interface Flight {
   storey: number; inside?: true; high: number; spot?: number; sill?: Span; crack?: true;
   /** a face at its foot that brings his friend up to where he pushes from; `up`: on a ledge of its own */ first?: { at: Span; up?: number; on?: Span; /** to be held against this wind */ wind?: Wind };
   /** how high he pushes from (240) */ his?: number; /** plain ledges up to the knocking place */ way?: readonly Ledge[];
-  ledges: readonly Ledge[]; stone: Span; out: number; /** the stone keeps its 4 seconds */ clock?: true;
+  ledges: readonly Ledge[]; stone: Span; out: number; /** the stone keeps its 4 seconds on Normal; on Easy it waits here too while he is on the climb (the lead, 12-23) */ clock?: true;
   /** from the stone on */ then?: readonly Ledge[];
   floor: readonly Span[]; face?: Span; /** the face is to be held against this wind */ wind?: Wind;
 }
@@ -46,7 +46,7 @@ export const FLIGHTS: readonly Flight[] = [
   { storey: 1, high: 400, ledges: [{ at: [0, 100], up: 80 }, { at: [110, 205], up: 150 }], stone: [200, 300], out: 275, floor: [[0, 150]], face: [15, 75] },
   { storey: 2, high: 400, sill: [212, 300], ledges: [{ at: [118, 200], up: 105 }, { at: [0, 98], up: 175 }], stone: [200, 300], out: 275, floor: [[90, 300]], face: [110, 170] },
   { storey: 3, high: 400, ledges: [{ at: [0, 95], up: 130 }], stone: [190, 300], out: 275, floor: [[0, 150]], face: [50, 110], wind: { dir: -1, normal: 60, easy: 45 } },
-  { storey: 3, high: 400, sill: [212, 300], ledges: [{ at: [110, 190], up: 105 }, { at: [0, 90], up: 175, wind: 1 }], stone: [165, 300], out: 275, floor: [[0, 150]], face: [80, 140], wind: { dir: 1, normal: 60, easy: 45 } },
+  { storey: 3, high: 400, sill: [212, 300], ledges: [{ at: [110, 190], up: 105 }, { at: [0, 90], up: 175, wind: 1 }], stone: [165, 300], out: 275, floor: [[0, 150]], face: [80, 140], wind: { dir: 1, easyDir: -1, normal: 60, easy: 45 } },
   { storey: 4, high: 400, sill: [212, 300], crack: true, ledges: [{ at: [60, 160], up: 90 }, { at: [120, 200], up: 160 }], stone: [205, 300], out: 275, floor: [[0, 150]], face: [15, 75] },
   { storey: 4, high: 400, sill: [212, 300], crack: true, ledges: [{ at: [105, 185], up: 105, crack: 'normal' }, { at: [0, 85], up: 175 }], stone: [225, 300], out: 275, floor: [[130, 225]], face: [145, 205] },
   // inside
@@ -90,7 +90,7 @@ export function towerRow(s: Setting): WaysRow {
     // (the wind reaches over the ledge's own end: a strip without it there was a place to stand off the face for ever, ENG-W6MUD)
     const over = (a: Span, h: number, dir: 1 | -1, speed: number): WindRow => ({ x0: x(a[0] - (dir < 0 ? 0 : 20)), x1: x(a[1] + (dir < 0 ? 35 : 50)), floor: y(h), high: 120, dir, speed });
     const w = f.first?.wind;
-    return [...(w ? [over(FLIGHTS[i - 1].floor[0], footOf(i), w.dir, n ? w.normal : w.easy)] : []), ...(f.wind ? [over(f.floor[0], footOf(i + 1), f.wind.dir, n ? f.wind.normal : f.wind.easy)] : []), ...(n ? f.ledges.filter((q) => q.wind).map((q) => over(q.at, footOf(i) + q.up, q.wind!, 60)) : [])];
+    return [...(w ? [over(FLIGHTS[i - 1].floor[0], footOf(i), w.dir, n ? w.normal : w.easy)] : []), ...(f.wind ? [over(f.floor[0], footOf(i + 1), n ? f.wind.dir : (f.wind.easyDir ?? f.wind.dir), n ? f.wind.normal : f.wind.easy)] : []), ...(n ? f.ledges.filter((q) => q.wind).map((q) => over(q.at, footOf(i) + q.up, q.wind!, 60)) : [])];
   });
   const tread = (id: string, i: number, a: Span, h: number, by: string, hold?: boolean): TreadRow => { const [p, q] = sided(FLIGHTS[i].inside, a); return { id, x0: x(p), x1: x(q), floor: y(h), by, ...(hold ? { hold: true } : {}) }; };
   const cracks: CrackRow[] = FLIGHTS.flatMap((f, i) => [...(f.crack && n ? [{ at: f.sill!, up: f.spot ?? 0 }] : []), ...[...f.ledges, ...(f.then ?? [])].filter((q) => q.crack === 'both' || (q.crack && n))].map((q) => { const [a, b] = sided(f.inside, q.at); return { x0: x(a), x1: x(b), y: y(footOf(i) + q.up) }; }));
@@ -98,7 +98,7 @@ export function towerRow(s: Setting): WaysRow {
   return {
     id: 'tower', x0: x(0), x1: x(640), foot: y(0), top: y(TOP), stands: all.map(({ id, x, floor, wall }) => ({ id, x, floor, wall })), starts: 'out', asleep: 'unthanked', ends: { stand: 'top', near: 90, abreast: true, door: { x: x(588), edge: -1 } },
     lifts: Array.from({ length: CROSSINGS.length + 1 }, (_, k) => { const on = all.filter((q) => q.lift === k), l = LIFTS[on[0].kind]; return { id: `lift ${k}`, x0: x(l.x0), x1: x(l.x1), through: on.map((q) => q.id) }; }),
-    stones: FLIGHTS.map((f, i): StoneRow => { const [a, b] = sided(f.inside, f.stone); return { id: `S${i}`, x0: x(a), x1: x(b), y: y(footOf(i) + f.out), from: f.inside ? 'left' : 'right', spot: { x: x(f.inside ? 640 - TOWER78.spot : TOWER78.spot), floor: y(footOf(i) + (f.spot ?? 0)), looks: f.inside ? -1 : 1 }, by: `s${i}`, ...(f.clock ? { ahead: true } : { climb: true }) }; }),
+    stones: FLIGHTS.map((f, i): StoneRow => { const [a, b] = sided(f.inside, f.stone); return { id: `S${i}`, x0: x(a), x1: x(b), y: y(footOf(i) + f.out), from: f.inside ? 'left' : 'right', spot: { x: x(f.inside ? 640 - TOWER78.spot : TOWER78.spot), floor: y(footOf(i) + (f.spot ?? 0)), looks: f.inside ? -1 : 1 }, by: `s${i}`, ...(f.clock && n ? { ahead: true } : { climb: true }) }; }),
     treads: FLIGHTS.flatMap((f, i) => {
       const before = CROSSINGS.includes(i) ? `through ${i}` : `s${i - 1}`;
       return [...(f.first ? [tread(`F${i}`, i, f.first.at, footOf(i) + (f.first.up ?? 0), before, !!f.first.wind)] : []), ...(f.face ? [tread(`T${i}`, i, f.face, footOf(i + 1), `s${i}`, !!f.wind)] : [])];

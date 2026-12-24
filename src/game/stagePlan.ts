@@ -38,7 +38,7 @@ export interface StageSpec {
    *  petals"): 'petals' counts Meeca's petals as a harvest does (goals.ts goalCountsPetals: the share, the sealed exit, the counter).
    *  Unset, the mission's own goal. Data: no engine line names a stage */
   gathers?: 'petals';
-  /** what he is here to do where nothing is counted, for the goal card ("This stage: wake the old mill"). Unset, the words of its kind (goalInfo.ts DIST) */
+  /** what he is here to do where nothing is counted, for the goal card ("This stage: find what Dot left you"). Unset, the words of its kind (goalInfo.ts DIST) */
   end?: string;
 }
 
@@ -166,7 +166,7 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
     // (6-5 is a direct level (direct/level65.ts): two in one basket; the shrine alone opens its exit)
     S('sprint', 'The Spear', 'Keep up with Dot.'),
     S('sprint', 'Lights in the Roots', 'The roots go dark. Flicker doesn\'t.'),
-    { ...S('vine_runner', 'The Old Mill', 'Three wheels. Find what Dot left you.'), end: 'wake the old mill' },
+    { ...S('vine_runner', 'The Old Mill', 'Three wheels. Find what Dot left you.'), end: 'find what Dot left you' },
     S('ascent', 'Stilt Climb', 'Climb the stilt roots up out of the swamp.'),
     // (6-9 is a direct level (direct/level69.ts): the shrine alone opens its exit)
     S('sprint', 'Everybody Was There', 'Hang on. Let the light in.'),

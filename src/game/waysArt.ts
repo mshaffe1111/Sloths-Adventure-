@@ -99,8 +99,8 @@ export function drawShutter(g: G, q: { x0: number; x1: number; y: number }, floo
   for (let y = q.y + h - 26; y > q.y; y -= 26) { g.beginPath(); g.moveTo(q.x0 + 3, y); g.lineTo(q.x1 - 3, y); g.stroke(); }
 }
 /** one of his floors: a slab, two chains going up from it into the dark */
-export function drawLift(g: G, x0: number, x1: number, y: number, up: number): void {
-  if (stoneLift(g, x0, x1, y, up)) return;
+export function drawLift(g: G, x0: number, x1: number, y: number, up: number, low = Infinity): void {
+  if (stoneLift(g, x0, x1, y, up, low)) return;
   g.strokeStyle = DEEP; g.lineWidth = 3; g.setLineDash([7, 5]);
   for (const x of [x0 + 7, x1 - 7]) { g.beginPath(); g.moveTo(x, y); g.lineTo(x, up); g.stroke(); }
   g.setLineDash([]);

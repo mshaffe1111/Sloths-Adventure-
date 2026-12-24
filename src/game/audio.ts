@@ -330,6 +330,8 @@ class SoundEngine {
   playGate() { this.c.fx('gate'); }
   /** a crumbling ledge giving way (it used to be a heavy hit) */
   playCrumble() { this.c.fx('crumble'); }
+  /** a recorded effect some way off: so much softer (dB, 0 or under), and to one side (-1 left .. 1 right): a wave of cracked tiles going behind him (pieces/crackPiece.ts) */
+  playFar(fx: 'crumble' | 'rock', db: number, pan: number) { this.c.far(fx, db, pan); }
   /** a guardian's tell, the wind-up before its attack (SN-4): its own sound, `world` 1..10, 11 Thornbark */
   playBossTell(world: number) { this.c.fx('bossTell', world); }
   /** the boss card's name landing (SN-10) */

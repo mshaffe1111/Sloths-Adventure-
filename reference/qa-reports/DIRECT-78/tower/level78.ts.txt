@@ -1,0 +1,75 @@
+/**
+ * 7-8 "THE UPPER TEMPLE", YOU GO ONE WAY, HE GOES THE OTHER (DIRECT-68; Matt picked it 12-23, 6:43 PM; plan: reference/qa-reports/DIRECT-78/PLAN.md). IN GRAY. A tower cut open, a thick
+ * wall down it: Pokey on one side, the stone sentry on the other. KNOCK, and a breath later he pushes a stone through: your step up. TREAD ON A FACE, and a breath later his floor goes up: his.
+ * The rule and its piece are ENG-W6MUD's (twoWays.ts). x from the tower's outer edge: outside 0 to 300, the wall 300 to 340, inside 340 to 640; heights (h, px) up from the foot, 240 a storey.
+ *
+ *   1, 2    outside, still air: both sentences, twice
+ *   3, 4    outside in the wind: the knock from a cracked tile; hold on to the face for him. The first window: they change sides
+ *   5, 6    inside, the dark. THE ROOM at the top of it (the ten friends, the gap in the bench, the album), and a window out
+ *   7, 8    out, and in again, and out: he follows what he has seen
+ *   9       A BREATH AHEAD (nineHarness.ts flew it alone): two cracked tiles, a stone called from the first. Then a ledge where nothing is asked
+ *   10-12   inside, he outside: no waiting for who knocks early. The top: over to him
+ */
+import type { DirectLayout, Floor, Setting } from './lay.ts';
+import type { StandRow, WaysRow } from '../twoWays.ts';
+
+const X0 = 440, G = 3260, x = (n: number) => X0 + n, y = (h: number) => G - h;
+export const TOWER78 = { x0: X0, foot: G, x, y, width: 1520, height: 3560, top: 2880 } as const;
+/** the two tiles of storey 9, its middle step on Easy, its stone, and the floor under it */
+export const NINE78 = { base: 1920, tiles: [[212, 300, 2030], [160, 250, 2160]], step: [65, 150, 2100], stone: 2285, pays: 120 } as const;
+const IN = 510, OUT = 258, WALL = { in: 340, out: 300 } as const;
+const s_ = (id: string, side: 'in' | 'out', h: number): StandRow => ({ id, x: x(side === 'in' ? IN : OUT), floor: y(h), wall: x(WALL[side]) });
+/** a stone he pushes OUT to Pokey, or IN to him, its top 125 over the floor it is called from */
+const out = (id: string, by: string, h: number) => ({ id, x0: x(200), x1: x(300), y: y(h + 125), from: 'right' as const, spot: { x: x(272), floor: y(h), looks: 1 as const }, by });
+const into = (id: string, by: string, h: number) => ({ id, x0: x(340), x1: x(440), y: y(h + 125), from: 'left' as const, spot: { x: x(368), floor: y(h), looks: -1 as const }, by });
+const face = (id: string, by: string, h: number, a: number, hold?: true) => ({ id, x0: x(a), x1: x(a + 60), floor: y(h), by, ...(hold ? { hold } : {}) });
+const window_ = (from: string, to: string, h: number, side: 1 | -1) => ({ from, to, past: x(side > 0 ? 352 : 288), side, floor: y(h), shut: { x0: x(300), x1: x(340), y: y(h + 130) } });
+
+export const row78 = (s: Setting): WaysRow => ({
+  id: 'tower', x0: x(0), x1: x(640), foot: G, top: y(TOWER78.top),
+  stands: [
+    s_('a0', 'in', 0), s_('a1', 'in', 240), s_('a2', 'in', 480), s_('a3', 'in', 720), s_('a4', 'in', 960), s_('b4', 'out', 960), s_('b5', 'out', 1200), s_('b6', 'out', 1440), s_('c6', 'in', 1440), s_('c7', 'in', 1680),
+    s_('d7', 'out', 1680), s_('d8', 'out', 1920), s_('e8', 'in', 1920), s_('e9', 'in', 2160), s_('e10', 'in', 2400), s_('f10', 'out', 2400), s_('f11', 'out', 2640), { ...s_('f12', 'out', 2880), x: x(246) },
+  ],
+  lifts: [
+    ...([['a', 'in', ['a0', 'a1', 'a2', 'a3', 'a4']], ['b', 'out', ['b4', 'b5', 'b6']], ['c', 'in', ['c6', 'c7']], ['d', 'out', ['d7', 'd8']], ['e', 'in', ['e8', 'e9', 'e10']], ['f', 'out', ['f10', 'f11', 'f12']]] as const)
+      .map(([id, side, through]) => ({ id, x0: x(side === 'in' ? 460 : 225), x1: x(side === 'in' ? 560 : 300), through: [...through] })),
+  ],
+  stones: [
+    out('A', 'a0', 0), out('B', 'a1', 240), out('C', 'a2', 480), out('D', 'a3', 720), into('E', 'b4', 960), into('F', 'b5', 1200), out('G', 'c6', 1440), into('H', 'd7', 1680),
+    { ...out('S', 'e9', 0), y: y(NINE78.stone), spot: { x: x(272), floor: y(NINE78.tiles[0][2]), looks: 1 }, ahead: true }, into('J', 'f10', 2400), into('K', 'f11', 2640),
+  ],
+  treads: [
+    face('1', 'a0', 240, 15), face('2', 'a1', 480, 15), face('3', 'a2', 720, 60, true), face('4', 'a3', 960, 60, true), face('5', 'b4', 1200, 565), face('6', 'b5', 1440, 570), face('7', 'c6', 1680, 15), face('8', 'd7', 1920, 570),
+    face('9', 'e8', 1920, 30), face('10', 'e9', 2400, 30), face('11', 'f10', 2640, 565), face('12', 'f11', 2880, 565),
+  ],
+  changes: [window_('a4', 'b4', 960, 1), window_('b6', 'c6', 1440, -1), window_('c7', 'd7', 1680, 1), window_('d8', 'e8', 1920, -1), window_('e10', 'f10', 2400, 1)],
+  cracks: ([...(s === 'normal' ? [[212, 300, 480], [212, 300, 720], NINE78.tiles[0]] : []), NINE78.tiles[1]] as ReadonlyArray<readonly [number, number, number]>).map(([a, b, h]) => ({ x0: x(a), x1: x(b), y: y(h) })),
+  starts: 'a0', ends: { stand: 'f12', near: 90 },
+  winds: [720, 960].map((h) => ({ x0: x(0), x1: x(185), floor: y(h), high: 120, dir: -1 as const, speed: s === 'easy' ? 45 : 60 })),
+  rests: [{ floor: y(0), at: 'a0' }, { floor: y(1440), at: 'b6' }, { floor: y(1920), at: 'e8' }, { floor: y(2400), at: 'e10' }],
+  dark: { x0: x(340), x1: x(640), y0: y(TOWER78.top + 340), y1: y(960) },
+});
+
+export function build78(s: Setting): DirectLayout {
+  const style = 'moss_stone' as const, box = (a: number, b: number, top: number, thin?: number): Floor => ({ x0: x(a), x1: x(b), y: top, style, ...(thin ? { thin } : {}) });
+  const ledge = (a: number, b: number, h: number) => box(a, b, y(h), 24), wall = (a: number, b: number, h0: number, h1: number) => box(a, b, y(h1), h1 - h0);
+  const windows = [960, 1440, 1680, 1920, 2400], walls = [0, ...windows.map((h) => h + 130)].map((h, i) => wall(300, 340, h, windows[i] ?? TOWER78.top));
+  return {
+    width: TOWER78.width, height: TOWER78.height, spawn: { x: x(50), floor: G }, exit: { x: x(172), floor: y(TOWER78.top) }, gray: true,
+    beats: [{
+      name: 'you go one way, he goes the other', x0: 0, x1: TOWER78.width,
+      floors: [
+        box(-X0, TOWER78.width - X0, G), ...walls, wall(640, 664, 0, TOWER78.top + 340), wall(-14, 0, 216, 2640), wall(86, 100, TOWER78.top - 24, TOWER78.top + 240),
+        // outside: a ledge a storey, and the sill under the next worn spot (cracked on Normal in the wind)
+        ...[240, 480, 720, 960, 1440, 1680, 2400].map((h) => ledge(0, 150, h)), ledge(212, 300, 240), ...(s === 'easy' ? [ledge(212, 300, 480), ledge(212, 300, 720)] : []), ledge(0, 225, 1920), ledge(100, 225, TOWER78.top),
+        ...(s === 'easy' ? [ledge(...NINE78.tiles[0]), ledge(...NINE78.step)] : []),
+        // inside, round his lift where he has one; the landings where he has none
+        ...[240, 480, 720, 960, 1440, 1680, 1920, 2160, 2400].flatMap((h) => [ledge(340, 460, h), ledge(560, 640, h)]), ...[1200, 2640].flatMap((h) => [ledge(500, 640, h), ledge(340, 390, h)]), ledge(480, 640, TOWER78.top),
+      ],
+      flags: [{ x: x(110), floor: G }, { x: x(610), floor: y(1440) }, { x: x(120), floor: y(1920) }, { x: x(120), floor: y(2400) }],
+      missFloors: [{ x0: x(0), x1: x(300), y: y(NINE78.base), from: NINE78.pays }],
+      twoWays: [row78(s)],
+    }],
+  };
+}

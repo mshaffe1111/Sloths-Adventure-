@@ -13,7 +13,7 @@ import { GRAY_ANKLE, GRAY_HOLD, GRAY_UNDER, graySwum, MUD, mudStart, mudStep, OP
 import { MOVED } from '../ringsUp.ts';
 import { drawFx } from '../bossFx.ts';
 import { skyHour } from '../skyHours.ts';
-import { dropTails, murkTop, MURK_ROWS, warmMurkEnds, type Face, type MurkFaces, FACE_ROWS, FACE_STEP, SAND_UP, bodyPast, bodyUnder, drawBankToes, drawClearBed, drawClearBody, drawClearEnds, drawSand, sandPast, drawClearFront, drawClearBehind, drawGray, drawCones, drawDeep, drawGrayBody, drawMud, drawMudBehind, drawMudLaps, warmMudLap, drawPatchTop, snapWater, letMirrorGo, warmRow, warmTails, stamp, warmOpenWater, WATER_FRAMES, type Bed, type LampOn, type Stand, UNDER_BED, drawUnderDeep, drawClearSteps } from '../openWaterArt.ts';
+import { dropTails, murkTop, MURK_ROWS, warmMurkEnds, type Face, type MurkFaces, FACE_ROWS, FACE_STEP, SAND_UP, bodyPast, bodyUnder, drawBankToes, drawClearBed, drawClearBody, drawClearEnds, drawSand, sandPast, drawClearFront, drawClearBehind, drawGray, drawCones, drawDeep, drawGrayBody, drawMud, drawMudBehind, drawMudLaps, warmMudLap, drawPatchTop, snapWater, letMirrorGo, warmRow, warmTails, stamp, warmOpenWater, WATER_FRAMES, type Bed, type LampOn, type Stand, UNDER_BED, drawUnderDeep, drawClearSteps, drawBedEnds, drawPatchEnds, underBank } from '../openWaterArt.ts';
 import type { WaterCover } from '../protoArt.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import { bankOpen, bankSoil, groundBanks, groundCeilings, protoArtReady } from '../protoArt.ts';
@@ -588,7 +588,7 @@ export class OpenWaterPiece implements StagePiece {
     this.drawRows(ctx, layer, host);
     // THE ORDER: the pictures a water is dressed in, then the posts, and only then the floors (every one is drawn after this layer), and him. No floor is ever behind a picture
     // (each picture by its own place: it may stand past its water's ends, on the land beside it)
-    if (layer === 'back') for (const d of this.dress) if (d?.length) drawStiltDecor(ctx, d, this.v);
+    if (layer === 'back') for (let i = 0; i < this.dress.length; i++) { const d = this.dress[i], r = this.rows[i]; if (d?.length) drawStiltDecor(ctx, d, this.v, r.kind === 'gray' ? r.y : undefined); }
     if (this.stilts.length && (layer === 'under' || layer === 'back')) this.drawStilts(ctx, layer, this.v);
   }
   private drawRows(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
@@ -611,8 +611,8 @@ export class OpenWaterPiece implements StagePiece {
             const on = this.lamps(i, v);
             // (and behind the ground's first blades, down to where its soil is whole: nothing of the backdrop is under this water either, covers)
             drawUnderDeep(ctx, r, v, r.x0 - (this.joins(r, r.x0) ? 0 : bodyPast(r)), r.x1 + (this.joins(r, r.x1) ? 0 : bodyPast(r)));
-            if (!this.joins(r, r.x0)) { drawGrayBody(ctx, r, v, r.x0, r.x0 + 1); drawCones(ctx, r, on, v, r.x0 - 70, r.x0); }
-            if (!this.joins(r, r.x1)) { drawGrayBody(ctx, r, v, r.x1 - 1, r.x1); drawCones(ctx, r, on, v, r.x1, r.x1 + 70); }
+            if (!this.joins(r, r.x0)) { drawGrayBody(ctx, r, v, r.x0, r.x0 + 1); drawBedEnds(ctx, r, on, r.x0, -1, v); drawCones(ctx, r, on, v, r.x0 - underBank(), r.x0); drawPatchEnds(ctx, r, on, r.x0, -1, LIGHT.soft, t, v); }
+            if (!this.joins(r, r.x1)) { drawGrayBody(ctx, r, v, r.x1 - 1, r.x1); drawBedEnds(ctx, r, on, r.x1, 1, v); drawCones(ctx, r, on, v, r.x1, r.x1 + underBank()); drawPatchEnds(ctx, r, on, r.x1, 1, LIGHT.soft, t, v); }
           }
         }
       } else if (layer === 'back') {

@@ -62,6 +62,8 @@ test('the coming gray lies over each floor down to its sand, never on a hill\'s 
   assert.equal(inn(seen, 1600, 900), 0, 'on the hill');
   assert.ok(inn(seen, 650, 950) && inn(seen, 1000, 1500) && inn(seen, 2400, 1300), 'in the open water');
   assert.ok(inn(behind, 590, 1000) && inn(behind, 2610, 1000), 'in under both banks');
+  // (and where a low floor runs on in under a higher one's face, it thins out there: at the shelf by the door, at the hill's two feet; never at a deck)
+  assert.deepEqual(mudBoxes(row, beds, [lip]).nooks.map((q) => [q.x, q.dir]), [[860, -1], [1500, 1], [1700, -1]]);
   // (a tide's floors are one list all along, and it changes as the sea comes: never the old boxes)
   beds.push(bed(2600, 2700, 1200)); row.x1 = 2700;
   assert.equal(mudBoxes(row, beds, [lip]).seen.some((q) => q.b === 2700), true);

@@ -91,7 +91,9 @@ export interface GeneratedStage {
   /** the great tree's limbs (limbLine.ts; pieces/backdropPiece.ts draws them) */
   limbs?: import('./limbLine.ts').Limb[];
   /** (ENG-W5C) up in the crown: where the forest floor behind fades to the view from the trees (direct/lay.ts DirectLayout.crown) */
-  crown?: { from: number; over: number };
+  crown?: { from: number; over: number; trees?: boolean };
+  /** (ENG-LIGHT) the mist in its drops lies as high as the boughs over them (direct/lay.ts, w5GapMist.ts BOUGHS) */
+  boughMist?: boolean;
   /** a direct level's HUM COMPASS point (humPoint.ts; pieces/humPiece.ts): a low hum there, louder as he nears it. Read by nothing else */
   humPoint?: { x: number; y: number; reach?: number };
   /** a direct level's PLACES in the order he meets them, with its words for each (lostWatch.ts; pieces/lostPiece.ts): Dot names the next
@@ -177,6 +179,8 @@ export interface GeneratedStage {
   fireflies?: import('./fireflies.ts').FirefliesLaid[];
   /** THE HAND THAT DOES WHAT HE DID (copyHand.ts; pieces/copyHandPiece.ts; direct/lay.ts Beat.copies; ENG-W7DIG) */
   copies?: import('./copyHand.ts').CopyRow;
+  /** THE RUNE ONLY HE CAN BREAK (golemFight.ts; pieces/golemPiece.ts; direct/lay.ts Beat.fight; DIRECT-65), beside `copies` */
+  fight?: import('./golemFight.ts').FightRow;
   /** the stage is one room: the view never leaves it sideways (cameraFollow.ts roomXRange; direct/lay.ts DirectLayout.room) */
   room?: { x0: number; x1: number };
   /** THE HALLS HE DUG (dugHall.ts; pieces/dugHallPiece.ts; direct/lay.ts Beat.dug; ENG-W6LIGHTS): he holds any side of any square of it */
@@ -236,6 +240,8 @@ export interface GeneratedStage {
   birds?: import('./stoneBird.ts').BirdLaid[];
   /** the great stone bird at the stage's end, whose gate is the door (greatBird.ts, ENG-W6LEAF; pieces/greatBirdPiece.ts) */
   greatBird?: import('./greatBird.ts').GreatBirdRow;
+  /** its door says nothing as he goes in (engine.ts SHRINE_LINE): where the door is somebody who opens her eyes (the great bird; the lead, 12-23) */
+  quietDoor?: true;
   inDark?: import('./roofLeaf.ts').InDark[];
   /** HIS CLIMB PAINTS THE PICTURE (stroke.ts; pieces/strokePiece.ts runs and draws it; direct/lay.ts DirectLayout.stroke, ENG-W6STROKE) */
   stroke?: import('./stroke.ts').StrokeRow;
@@ -298,8 +304,13 @@ export interface GeneratedStage {
   cracks?: import('./crackTile.ts').CrackLaid[];
   /** the laid great doors (greatDoor.ts; direct/lay.ts Beat.greatDoor, run by pieces/greatDoorPiece.ts) */
   greatDoors?: import('./greatDoor.ts').GreatDoorLaid[];
+  /** two bodies waiting for their heads (twoBodies.ts; direct/lay.ts Beat.twoBodies, run by pieces/twoBodiesPiece.ts), and a toy's stand-in heads */
+  twoBodies?: import('./twoBodies.ts').TwoBodiesLaid;
+  standInHeads?: import('./pieces/standInHeadsPiece.ts').StandInHead[];
   /** rooms seen whole while he is in them (direct/lay.ts Beat.whole, run by pieces/wholePiece.ts) */
   wholes?: import('./pieces/wholePiece.ts').WholeRoom[];
+  /** what stands far off in a gray toy (direct/lay.ts Beat.farGray; pieces/farGrayPiece.ts) */
+  farGray?: import('./pieces/farGrayPiece.ts').FarGray[];
   /** the walls of chairs, and chairs alone (chairWall.ts; direct/lay.ts Beat.chairWalls, Beat.loneChairs; pieces/chairWallPiece.ts) (ENG-W6LIGHTS) */
   chairWalls?: import('./pieces/chairWallPiece.ts').ChairWallLaid[];
   /** the ceilings that stop his head (ceilingStone.ts; direct/lay.ts Beat.ceilings; pieces/ceilingPiece.ts) (ENG-W6LIGHTS) */

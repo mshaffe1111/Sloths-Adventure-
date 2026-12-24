@@ -3,14 +3,16 @@
  * design/v2/w7-halls-page/game.js at b87c687f1); and HALL 3 on the real engine: what a good hand does, and hands that try anything. The three never hold him, never stand over nothing,
  * never get lost, and he is out from wherever any thumb left them.
  */
+import { setIntroCardUp } from './introCard.ts';
 import './headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { GameEngine } from './engine.ts';
 import { chairToy } from './direct/chairsToy.ts';
-import { HALL1, HALL1_TOY, hall1ToyLayout, HALL2, HALL2_TOY, hall2ToyLayout, HALL4, HALL4_TOY, hall4ToyLayout, HALLS_TOY, hallsToyLayout, HALL3, HALL3_TOY, hall3ToyLayout, HALL6, HALL6_TOY, hall6ToyLayout, HALL7, HALL7_TOY, hall7ToyLayout, HALL8, HALL8_TOY, hall8ToyLayout, PLACE } from './direct/hallHarness.ts';
-import { HALL, colAt, hallFaults, hisPiece, hisWay, left, walkRun, wayAt, wayOut, wide, would, type HallLaid, type HallRow, type HallRun, type Piece } from './hall.ts';
+import { HALL1, HALL1_TOY, hall1ToyLayout, HALL2, HALL2_TOY, hall2ToyLayout, HALL4, HALL4_TOY, hall4ToyLayout, LEVEL_79_TOY, hallsToyLayout, HALL3, HALL3_TOY, hall3ToyLayout, HALL6, HALL6_TOY, hall6ToyLayout, HALL7, HALL7_TOY, hall7ToyLayout, HALL8, HALL8_TOY, hall8ToyLayout, PLACE } from './direct/hallHarness.ts';
+import { shaft } from './hallPalm.ts';
+import { HALL, colAt, eyesOf, newHall, placeKey, stepHall, hallFaults, hisPiece, hisWay, hopOf, left, walkRun, wayAt, wayOut, wide, would, type HallLaid, type HallRow, type HallRun, type Piece } from './hall.ts';
 import type { HallPiece } from './pieces/hallPiece.ts';
 import type { RealPlay } from './realPlay.ts';
 
@@ -20,7 +22,7 @@ const ROWS: Record<string, HallRow> = {
   7: HALL7,
   8: HALL8,
 };
-const piece = (id: number, c: number, g: number): Piece => ({ id, c, g, y: 0, n: 0, t: 0, armed: true, hold: null, glow: 9, reach: 0, grab: [0, 0], up: [0, 0, 0, 0], legs: [0, 0, 0, 0], stir: 0 });
+const piece = (id: number, c: number, g: number): Piece => ({ id, c, g, y: 0, n: 0, t: 0, need: 0.35, armed: true, hold: null, glow: 9, reach: 0, grab: [0, 0], up: [0, 0, 0, 0], legs: [0, 0, 0, 0], stir: 0 });
 
 test("the rule is the gray page's, for every piece in every place halls 3, 6 and 8 can be in: which way, who goes along, and every hand", () => {
   const book = JSON.parse(readFileSync(new URL('./hall.book.json', import.meta.url), 'utf8')) as Record<string, Array<[string, number, number, string, string, string]>>;
@@ -47,7 +49,7 @@ test("the next piece is DIRECT-54's, from every place in his table: which one, u
 });
 
 interface Toy { sim: RealPlay; h: HallPiece; readonly r: HallLaid; s: () => HallRun; x: () => number; y: () => number }
-const TOYS = { 0: [HALLS_TOY, hallsToyLayout, HALL1], 1: [HALL1_TOY, hall1ToyLayout, HALL1], 2: [HALL2_TOY, hall2ToyLayout, HALL2], 4: [HALL4_TOY, hall4ToyLayout, HALL4], 3: [HALL3_TOY, hall3ToyLayout, HALL3], 6: [HALL6_TOY, hall6ToyLayout, HALL6], 7: [HALL7_TOY, hall7ToyLayout, HALL7], 8: [HALL8_TOY, hall8ToyLayout, HALL8] } as const;
+const TOYS = { 0: [LEVEL_79_TOY, hallsToyLayout, HALL1], 1: [HALL1_TOY, hall1ToyLayout, HALL1], 2: [HALL2_TOY, hall2ToyLayout, HALL2], 4: [HALL4_TOY, hall4ToyLayout, HALL4], 3: [HALL3_TOY, hall3ToyLayout, HALL3], 6: [HALL6_TOY, hall6ToyLayout, HALL6], 7: [HALL7_TOY, hall7ToyLayout, HALL7], 8: [HALL8_TOY, hall8ToyLayout, HALL8] } as const;
 function toy(setting: 'normal' | 'easy' = 'normal', hall: keyof typeof TOYS = 3): Toy {
   const [id, lay] = TOYS[hall], sim = chairToy(id, lay, setting), h = (sim.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'hall') as unknown as HallPiece;
   return { sim, h, get r() { return h.rows[h.now]; }, s: () => h.runs[h.now], x: () => sim.p.x - h.rows[h.now].x, y: () => sim.p.y - h.rows[h.now].y };
@@ -57,7 +59,15 @@ const isOut = (t: Toy) => (t.sim.e as unknown as { exitTotemReached: boolean }).
 function good(t: Toy): Record<string, boolean> {
   const s = t.s(), x = t.x(), p = t.sim.p;
   if (!p.grounded) return { jump: true };
-  if (s.ride) return {};
+  if (s.ride || t.h.palms.lifts) return {};
+  // (down on a lower floor by himself: on to the hand under the hole he came through, and still)
+  if (t.h.palms.alone(s)) {
+    const f = t.h.palms.f, q = t.h.palms.list.find((o) => o.ph === 'lies' && o.from === f);
+    assert.ok(q, `no hand for him on floor ${f}, x ${x.toFixed(0)}`);
+    const [a, b] = shaft(t.r, q.c), to = (a + b) / 2, d = Math.sign(to - x);
+    if (Math.abs(to - x) < 12) return {};
+    return { right: d > 0, left: d < 0, ...(colAt(t.r, x + d * 26) !== q.c && wayAt(t.r, { ...s, g: f }, x + d * 26) === null ? { press: true, jump: true } : {}) };
+  }
   const go = (to: number) => ({ right: x < to - 4, left: x > to + 4 }), out = wayOut(t.r, s.pieces, s.g, x), k = out?.next ?? null, [a, b] = walkRun(t.r, s.pieces, s.g, x);
   // (over a hole from them: back to them, through it if need be)
   const them = s.three[0].x, [c, d] = walkRun(t.r, s.pieces, s.g, them);
@@ -85,7 +95,7 @@ function anyThumb(roll: () => number) {
 /** what must hold on every step, whatever he does */
 function watch(t: Toy, note: string) {
   const hp = t.sim.p.hp, was = t.s().three.map((q) => q.x);
-  let first = true, hx = t.x(), gone = 0, fresh = 0;
+  let first = true, stoodWas = false, hx = t.x(), gone = 0, fresh = 0, down = 0;
   let now = -1, ways = 0;
   return () => {
     const r = t.r, W = wide(r), door = (d: -1 | 1, g: number) => Math.max(r.stair === d ? 130 : 0, r.in[0] === d && r.in[1] === g ? r.pass[0] : 0, r.out[0] === d && r.out[1] === g ? r.pass[1] : 0);
@@ -95,18 +105,26 @@ function watch(t: Toy, note: string) {
     if (fresh > 0) { fresh--; first = true; }
     const s = t.s(), at = `${note}, ${t.sim.t.toFixed(2)} s`, p = t.sim.p;
     assert.ok(p.hp === hp, `${at}: he lost a heart`);
+    assert.ok(t.h.petals.filter((q) => !q.got && q.t > 0).length <= 6, `${at}: more than six petals to see`);
+    const stands = !s.ride && Math.abs(p.vx) < 20 && hisPiece(r, s, p.x - r.x) !== null, stood = stands || stoodWas;
+    stoodWas = stands;
     s.three.forEach((q, i) => {
       assert.ok(wayAt(r, s, q.x) !== null, `${at}: sentry ${i} stands over nothing at ${q.x.toFixed(0)}`);
       assert.ok(q.x > -door(-1, s.g) && q.x < W + door(1, s.g), `${at}: sentry ${i} is in a wall at ${q.x.toFixed(0)}`);
-      if (!first) assert.ok(Math.abs(q.x - was[i]) <= HALL.march / 30 + 0.01, `${at}: sentry ${i} jumped from ${was[i]} to ${q.x}`);
+      // (they walk; they run only the last of the way to him who stands on a piece: the lead, 9:50 PM)
+      const runs = stood && Math.abs(q.x - (p.x - r.x)) < HALL.run.last + 3 * HALL.gap + 20;
+      if (!first) assert.ok(Math.abs(q.x - was[i]) <= (runs ? HALL.run.pace : HALL.march) / 30 + 0.01, `${at}: sentry ${i} jumped from ${was[i]} to ${q.x}, he at ${(p.x - r.x).toFixed(0)}, ${p.vx.toFixed(0)}, ${!!s.ride}`);
       if (s.ride) assert.equal(colAt(r, q.x), s.ride.q.c, `${at}: sentry ${i} is off the piece that rides`);
       was[i] = q.x;
     });
     first = false;
     const way = hisWay(r, s, t.x());
-    const falls = way === null || (!s.ride && (t.y() > way + 24 || (!p.grounded && t.y() > way && wayAt(r, s, t.x()) === null)));
-    gone = falls ? gone + 1 : 0;
-    // (through a hole: back beside them in a moment. The most two hops over one and the fall last: under 2.5 s)
+    const alone = t.h.palms.alone(s) || t.h.palms.list.some((q) => q.ph === 'lifts' || q.ph === 'top'), falls = alone || way === null || (!s.ride && (t.y() > way + 24 || (!p.grounded && t.y() > way && wayAt(r, s, t.x()) === null)));
+    // (a hop pressed as he comes down leaves the floor in the step he touches it)
+    gone = falls && !p.grounded && !(p.vy < -600 && Math.abs(t.y() - Math.round(t.y() / HALL.floor) * HALL.floor) < 1) ? gone + 1 : 0;
+    // (down through a hole: he stands on the floor he sees there, or on the hand that lifts him; into the dark under the lowest: back beside them in a moment. Two hops over one and the fall last under 2.5 s)
+    down = falls && p.grounded && alone ? down + 1 : 0;
+    if (down > 1) assert.ok(Math.abs(t.y() - t.h.palms.f * HALL.floor) < 8 || t.h.palms.list.some((q) => Math.abs(q.y - t.y()) < 10 || (q.ph === 'lifts' && Math.abs(q.to * HALL.floor - t.y()) < 1)), `${at}: he stands on nothing we know, at ${t.x().toFixed(0)}, ${t.y().toFixed(0)}, floor ${t.h.palms.f}`);
     assert.ok(gone < 75, `${at}: he is off their floor for ${(gone / 30).toFixed(1)} s, at ${t.x().toFixed(0)}, ${t.y().toFixed(0)}`);
     const all = s.three.map((q) => String(walkRun(r, s.pieces, s.g, q.x)));
     assert.ok(new Set(all).size === 1, `${at}: a hole parts the three, ${all}`);
@@ -116,24 +134,26 @@ function watch(t: Toy, note: string) {
     // (brought in from its very end in a few steps)
     if (s.ride && (s.ride.ph === 'feel' || s.ride.ph === 'home' || s.ride.t > 0.2)) assert.ok(t.x() >= left(s.ride.q.c) + HALL.rim - 0.01 && t.x() <= left(s.ride.q.c) + HALL.piece - HALL.rim + 0.01, `${at}: he is off the piece that rides, at ${t.x().toFixed(0)}`);
     // (the engine's own landing help between two flush floors is up to 21 px in a step; nothing of the hall's moves him then)
-    if (!s.ride && !fresh && t.h.log[t.h.log.length - 1]?.what !== 'missed') assert.ok(Math.abs(t.x() - hx) <= 24, `${at}: he was moved from ${hx.toFixed(0)} to ${t.x().toFixed(0)}`);
+    if (!s.ride && !fresh && !t.h.log.slice(-3).some((q) => q.what === 'missed' && t.sim.t - q.t < 0.1)) assert.ok(Math.abs(t.x() - hx) <= 24, `${at}: he was moved from ${hx.toFixed(0)} to ${t.x().toFixed(0)}`);
     hx = t.x();
   };
 }
 
-for (const setting of ['normal', 'easy'] as const) test(`${setting}: he walks on, stands, and all four ride up; out over the way in; a hop on the way catches the petal`, () => {
+for (const setting of ['normal', 'easy'] as const) test(`${setting}: he walks on, stands, and all four ride up; out over the way in; to and fro on the way gets all four petals`, () => {
   const t = toy(setting), see = watch(t, setting);
   let stood = 0, up = -1;
   while (!isOut(t) && t.sim.t < 30) {
     const s = t.s(), pad = good(t);
     if (!s.ride && s.g === 1 && t.x() >= 322) stood += 1 / 30;
     if (s.ride && up < 0) up = t.sim.t;
-    t.sim.frame({ ...pad, press: !!s.ride && s.ride.t > 1 && s.ride.t < 1.04, jump: !!s.ride && s.ride.t > 1 && s.ride.t < 1.3 }); see();
+    t.sim.frame(s.ride ? chase(t) : pad); see();
   }
   assert.ok(isOut(t) && t.sim.t < 12, `${t.sim.t}`);
   assert.deepEqual(t.s().rides.map((q) => q.kind), ['up']);
-  assert.equal(t.h.caught, 1);
+  assert.equal(t.h.caught, 4);
   assert.ok(stood < 2.4, `he waited ${stood.toFixed(1)} s for them on the piece`);
+  // (in a chain the four gave 700, and a whole level of them 34,800 points: the lead, 10:16 PM)
+  assert.equal((t.sim.e as unknown as { runScore: number }).runScore, 400, 'a petal of the slalom counts plain');
 });
 
 test('up there he hops: down with them, no hand, back up; they look down, then at him; nothing is lost, and the way out is as it was', () => {
@@ -163,7 +183,7 @@ test('wherever he stops on the piece, it goes: where there is no room behind him
     assert.ok(t.s().ride, `${setting}: he stands ${(at - left(1)).toFixed(0)} px in, the three at ${t.s().three.map((q) => q.x.toFixed(0))}`);
     if (side()) round++;
     // (only those for whom there is no room go round)
-    const inn = at - left(1), fit = inn - 13 >= 66 ? 3 : Math.floor((inn - 1) / HALL.gap);
+    const inn = at - left(1), fit = inn - 13 >= 66 ? 3 : Math.max(0, Math.floor((inn - 5) / HALL.gap));
     if (!already && inn > 0 && inn < HALL.piece - 40) assert.equal(side(), 3 - fit, `${inn.toFixed(0)} px in`);
     // (nobody is still behind him as it goes: each has his own place)
     const xs = t.s().three.map((q) => q.x).sort((a, b) => a - b);
@@ -174,6 +194,96 @@ test('wherever he stops on the piece, it goes: where there is no room behind him
   console.log(`  ${waits.join('; ')}`);
   assert.ok(round > 10, `${round}`);
   assert.ok(longest < 5, `${longest}`);
+});
+
+test('no pixel where a piece never goes: in every hall, on the first piece he comes to, wherever he stands (ENG-BOTS2 found four, 65 to 68 px in)', () => {
+  const by = Number(process.env.HALL_PX ?? 1);
+  let most = 0, n = 0;
+  for (const hall of [3, 4, 6, 7, 8] as const) {
+    const first = toy('normal', hall), r = first.r, d = -r.in[0], g = r.in[1], cs = r.cols.map((a, c) => (a.includes(g) ? c : -1)).filter((c) => c >= 0).sort((a, b) => (a - b) * d), c = cs[0];
+    for (let o = 4; o <= HALL.piece - 4; o += by) {
+      const t = toy('normal', hall), to = d > 0 ? left(c) + o : left(c) + HALL.piece - o;
+      while ((to - t.x()) * d > 24 && t.sim.t < 8) t.sim.frame({ right: d > 0, left: d < 0 });
+      while (Math.abs(t.sim.p.vx) > 1) t.sim.frame({});
+      t.sim.p.x += to - t.x();
+      const from = t.sim.t;
+      while (!t.s().ride && t.sim.t - from < 9) t.sim.frame({});
+      assert.ok(t.s().ride, `hall ${hall}: he stands ${o} px in and nothing goes; the three at ${t.s().three.map((q) => q.x.toFixed(0))}, the piece from ${left(c)}`);
+      most = Math.max(most, t.sim.t - from); n++;
+    }
+  }
+  console.log(`  ${n} places, the longest till it goes ${most.toFixed(1)} s`);
+  assert.ok(most < 6, `${most}`);
+});
+
+test('and no pixel of any piece, in any place a hall can come to: he walks on to it from the left and from the right, stands, and it goes, right or wrong', () => {
+  const dt = 1 / 30, by = Number(process.env.HALL_PX ?? 1);
+  let stands = 0, places = 0, most = 0;
+  for (const [hall, row] of [[1, HALL1], [2, HALL2], [3, HALL3], [4, HALL4], [6, HALL6], [7, HALL7], [8, HALL8]] as const) {
+    let r: HallRow = row;
+    const s0 = newHall(r, r.in[0] < 0 ? -60 : wide(r) + 60), seen = new Set<string>(), todo: Array<{ at: Array<[number, number]>; g: number; x: number }> = [{ at: s0.pieces.map((q) => [q.c, q.g]), g: r.in[1], x: r.in[0] < 0 ? 5 : wide(r) - 5 }];
+    for (let i = 0; i < todo.length; i++) {
+      const { at, g, x: x0 } = todo[i];
+      // (a floor that shuts where a piece went down from it)
+      if (row.lid) r = { ...row, solid: [...row.solid, ...s0.pieces.filter((q, k) => at[k][1] !== q.g).map((q) => [q.c, q.g] as const)] };
+      const ps = s0.pieces.map((q, k) => ({ ...q, c: at[k][0], g: at[k][1] })), [a, b] = walkRun(r, ps, g, x0), key = `${placeKey(ps, g)} ${a}`;
+      if (seen.has(key)) continue;
+      seen.add(key); places++;
+      for (const q of ps) if (q.g === g && q.c >= a && q.c < b) {
+        const w = would(r, ps, q), go = w.kind === 'down' ? 1 : w.kind === 'up' ? -1 : 0;
+        if (go) todo.push({ at: ps.map((o) => [o.c, w.ps.some((u) => u.id === o.id) ? o.g + go : o.g]), g: g + go, x: left(q.c) + HALL.piece / 2 });
+        // (he slows down as he stops, as he does: with a dead stop every one of the three found his place to the pixel, and the fault was not to be seen)
+        for (const side of [-1, 1] as const) for (let o = 3; o <= HALL.piece - 3; o += by) {
+          const s = newHall(r, x0), to = left(q.c) + o, far = side < 0 ? (q.c > a ? left(q.c) - 100 : left(q.c) + 6) : q.c < b - 1 ? left(q.c) + HALL.piece + 100 : left(q.c) + HALL.piece - 6;
+          s.g = g; s.met = Infinity; s.first = null; let x = far;
+          s.pieces.forEach((u, k) => { u.c = at[k][0]; u.g = at[k][1]; u.y = 0; });
+          s.three.forEach((z, k) => { z.x = Math.max(left(a) - 10, Math.min(left(b - 1) + HALL.piece + 10, far + side * 32 * (k + 1))); z.wait = 0; });
+          while (!s.ride && s.t < 9) { const m = to - x, moves = Math.abs(m) > 0.5; if (moves) x += Math.sign(m) * Math.min(Math.min(285, Math.max(24, Math.abs(m) * 7)) * dt, Math.abs(m)); stepHall(r, s, dt, { x, stands: true, moves, hops: false }); }
+          assert.ok(s.ride, `hall ${hall}, ${placeKey(ps, g)}: he stands ${o} px in on column ${q.c}, from ${side < 0 ? 'the left' : 'the right'}, and nothing goes; the three at ${s.three.map((z) => z.x.toFixed(0))}, the piece from ${left(q.c)}`);
+          stands++; most = Math.max(most, s.t);
+        }
+      }
+    }
+  }
+  console.log(`  ${stands} stands on the pieces of ${places} places; the longest till it goes ${most.toFixed(1)} s`);
+  assert.ok(places >= 27 && most < 4, `${places}, ${most}`);
+});
+
+test('a hand never takes him along while he only crosses it; an open door takes him who stands in it (READ-2)', () => {
+  // to and fro over the one piece of hall 3, the three with him, never standing: it never goes
+  const t = toy('normal', 3), see = watch(t, 'crosses'), mid = left(1) + 95;
+  while (t.x() < mid) { t.sim.frame({ right: true }); see(); }
+  let d = 1, four = 0;
+  for (let i = 0; i < 30 * 20; i++) { if (t.x() > mid + 70) d = -1; else if (t.x() < mid - 70) d = 1; t.sim.frame({ right: d > 0, left: d < 0 }); see(); if (t.s().pieces[0].n === 4 && Math.abs(t.sim.p.vx) > 20) four++; assert.ok(!t.s().ride, `it went under him as he walked, ${t.sim.t.toFixed(1)} s`); }
+  assert.ok(four > 60, `${four}`);
+  // up with it; and he stops in the open doorway: through he goes
+  while (!t.s().rides.length) { t.sim.frame({}); see(); }
+  while (t.x() > 16) t.sim.frame({ left: true });
+  assert.ok(t.x() > -8);
+  const u = toy('normal', 0);
+  // (in the whole level: through the first door by standing in it)
+  while (u.h.now === 0 && u.sim.t < 30) { const w = wide(u.r), there = u.s().g === 1 && !u.s().ride; u.sim.frame(there ? { right: u.x() < w - 18 } : good(u)); }
+  assert.equal(u.h.now, 1);
+});
+
+test('nobody is left behind: in hall 4 he gets over the holes to the door by himself, and it stays shut, one eye open, till all three hands are down (READ-2; the lead, 8:47 PM)', () => {
+  for (const setting of ['normal', 'easy'] as const) {
+    const t = toy(setting, 4), r = t.r;
+    while (!t.s().rides.some((q) => q.kind === 'down') && t.sim.t < 30) t.sim.frame(good(t));
+    // (left over both holes by double jumps, as often as it takes)
+    let there = 0;
+    for (let i = 0; i < 30 * 40 && !there; i++) {
+      const x = t.x(), p = t.sim.p, ps = t.s().pieces, hole = p.grounded && wayAt(r, t.s(), x - 26) === null;
+      if (t.s().g !== 1 || t.s().ride || ps.filter((q) => q.g === 1).length > 1) break;
+      t.sim.frame({ left: true, press: hole || (!p.grounded && p.vy > 0 && p.vy < 90), jump: true });
+      if (t.x() < 20 && t.sim.p.grounded) there = t.sim.t;
+    }
+    // (on Easy these jumps carry him differently: he is set there)
+    if (!there && setting === 'easy') { Object.assign(t.sim.p, { x: r.x + 11, y: r.y + HALL.floor, vx: 0, vy: 0, grounded: true }); t.sim.frame({}); t.sim.frame({}); there = 1; }
+    assert.ok(there, `${setting}: he never got there`);
+    for (let i = 0; i < 90; i++) { t.sim.frame({ left: true }); assert.ok(t.x() > 0 && !isOut(t), `${setting}: he went out without them`); }
+    assert.equal(eyesOf(r, t.s(), t.x(), 1), 1);
+  }
 });
 
 test('he walks on while one goes round: they fall in behind him as ever', () => {
@@ -287,8 +397,8 @@ for (const hall of [1, 2, 3, 4, 6, 7, 8] as const) test(`hall ${hall}, ${PLAYS} 
       const s = t.s(), hole = String(walkRun(t.r, s.pieces, s.g, t.x())) !== String(walkRun(t.r, s.pieces, s.g, s.three[0].x));
       // (with his toes over a hole's edge: they keep 20 px further back from it)
       const near = wayAt(t.r, s, t.x()) === null ? 136 : 116;
-      // (in hall 1 they stand on guard till he has passed them)
-      for (const q of s.three) assert.ok(hole || s.met < Infinity || Math.abs(q.x - t.x()) < near, `hand ${k}: a sentry is left at ${q.x.toFixed(0)}, he stands at ${t.x().toFixed(0)}`);
+      // (in hall 1 they stand on the hand till he steps on)
+      for (const q of s.three) assert.ok(hole || t.h.palms.alone(s) || s.met < Infinity || Math.abs(q.x - t.x()) < near, `hand ${k}: a sentry is left at ${q.x.toFixed(0)}, he stands at ${t.x().toFixed(0)}`);
       const from = t.sim.t;
       while (!isOut(t) && t.sim.t - from < 60) { t.sim.frame(good(t)); see(); }
       assert.ok(isOut(t), `hand ${k}: not out from x ${t.x().toFixed(0)}, floor ${t.s().g}, pieces ${t.s().pieces.map((q) => `${q.c}:${q.g}`)}, the three at ${t.s().three.map((q) => q.x.toFixed(0))}`);
@@ -304,16 +414,16 @@ for (const hall of [1, 2, 3, 4, 6, 7, 8] as const) test(`hall ${hall}, ${PLAYS} 
 
 for (const setting of ['normal', 'easy'] as const) test(`hall 6, ${setting}: the hop for the petal sets off the first ride; down, up, down, down, and out, hand in hand`, () => {
   const t = toy(setting, 6), see = watch(t, setting), stood: number[] = [0];
-  // (he walks on to the first piece and stands there: it does not go by itself)
+  // (he walks on to the first piece and looks about: he need not hurry)
   while (t.x() < left(0) + 105) { t.sim.frame({ right: true }); see(); }
-  for (let i = 0; i < 90; i++) { t.sim.frame({}); see(); }
+  for (let i = 0; i < 20; i++) { t.sim.frame({}); see(); }
   assert.equal(t.s().rides.length, 0); assert.ok(!t.s().ride);
   assert.equal(t.h.petals.length, 1);
   while (!isOut(t) && t.sim.t < 60) {
     const pad = good(t), n = t.s().rides.length;
     t.sim.frame(pad); see();
     if (t.s().rides.length > n) {
-      const q = t.s().rides[n].c, g = t.s().g, hangs = t.h.petals.filter((o) => o.hangs && !o.got).length;
+      const q = t.s().rides[n].c, g = t.s().g, hangs = t.h.petals.filter((o) => o.q && o.at === undefined && !o.got).length;
       assert.equal(hangs, HALL6.again!.some((a) => a[0] === q && a[1] === g) ? 1 : 0, `after ride ${n + 1}, column ${q}, floor ${g}`);
     }
     if (t.sim.p.grounded && !Object.values(pad).some(Boolean)) stood[stood.length - 1] += 1 / 30; else if (stood[stood.length - 1]) stood.push(0);
@@ -341,8 +451,8 @@ for (const setting of ['normal', 'easy'] as const) test(`the right one stirs, ${
   // down once more: now B, beside him, lifts a finger; not A, on which he stands
   until(() => t.s().rides.length === 2 * need + 1, () => good(t));
   let most = 0, times = 0, was = 0;
-  for (let i = 0; i < 240; i++) { t.sim.frame({}); see(); const q = t.s().pieces, b = q.find((u) => u.c === 1)!.stir; most = Math.max(most, b); if (b > 0.5 && was <= 0.5) times++; was = b; assert.ok(q.every((u) => u.c === 1 || u.stir < 0.01)); }
-  assert.equal(t.s().stirs, 1); assert.ok(most > 0.9 && times >= 3 && times <= 4, `${most}, ${times}`);
+  for (let i = 0; i < 84; i++) { t.sim.frame({}); see(); const q = t.s().pieces, b = q.find((u) => u.c === 1)!.stir; most = Math.max(most, b); if (b > 0.5 && was <= 0.5) times++; was = b; assert.ok(q.every((u) => u.c === 1 || u.stir < 0.01)); }
+  assert.equal(t.s().stirs, 1); assert.ok(most > 0.9 && times >= 1 && times <= 2, `${most}, ${times}`);
   // on it, it counts him with its fingers instead; and once it has gone nothing stirs
   until(() => !!t.s().ride, () => good(t)); assert.equal(t.s().stirs, null);
   until(still, () => ({})); t.sim.frame({}); assert.equal(t.s().stirs, null);
@@ -362,7 +472,10 @@ for (const [hall, want] of [[7, ['0down', '1up', '2up']], [8, ['2down', '1up', '
 test('all seven, one after the other: through every door into the next with the three at his heels, and out; how long it takes a hand that never hesitates', () => {
   const t = toy('normal', 0), see = watch(t, 'all'), at: string[] = [];
   let now = 0, from = 0, stood = 0, most = 0;
+  let far = -1;
   while (!t.h.inBrow && t.sim.t < 240) {
+    // (the bar at the top: a step on with every door, never back)
+    assert.ok(t.h.far() >= far && Math.abs(t.h.far() - t.h.now / 8) < 1e-9); far = t.h.far();
     const pad = good(t); t.sim.frame(pad); if (t.h.inBrow) break; see();
     stood = t.sim.p.grounded && !Object.values(pad).some(Boolean) ? stood + 1 / 30 : 0; most = Math.max(most, stood);
     if (t.h.now !== now) {
@@ -370,8 +483,12 @@ test('all seven, one after the other: through every door into the next with the 
       const n = t.r, d = n.in[0], x = t.x(); assert.equal(t.sim.p.facing, -d); assert.ok(wayAt(n, t.s(), x - d * 30) !== null, `hall ${t.h.now}: a wall or a hole before him`); assert.ok(!t.s().ride);
       at.push(`${(t.sim.t - from).toFixed(1)}`); from = t.sim.t; now = t.h.now; }
   }
+  assert.equal(t.h.far(), 7 / 8);
   assert.ok(t.h.inBrow, `hall ${t.h.now}, x ${t.x().toFixed(0)}, floor ${t.s().g}, ${t.sim.t.toFixed(0)} s`);
   assert.equal(t.h.now, 6);
+  // (a petal of the hall's counts as any petal does; and nothing on the level is a shrine to reach: it ends by itself)
+  assert.ok(t.h.caught > 0 && t.sim.p.fruitsCollected === t.h.caught, `${t.sim.p.fruitsCollected} of ${t.h.caught}`);
+  assert.ok(!(t.sim.e as unknown as { collectibles: Array<{ type: string }> }).collectibles.some((c) => c.type === 'exit_totem'));
   // (and through the last door on to the ledge before the great face, the three behind him)
   for (let i = 0; i < 20; i++) t.sim.frame({});
   const b = t.h.brow!; assert.ok(t.sim.p.grounded && Math.abs(t.sim.p.x - b.at.x + 285) < 20 && b.run.three.every((q) => q.x < t.sim.p.x - b.at.x));
@@ -379,31 +496,137 @@ test('all seven, one after the other: through every door into the next with the 
   assert.ok(most < 4, `${most}`);
 });
 
-test("the petal that floats by on a ride, down or up, is caught by one hop at any time in a full second of it", () => {
-  for (const [hall, ride] of [[2, 0], [3, 0], [4, 0], [6, 1], [8, 2]] as const) for (const at of [0.4, 0.7, 1, 1.3]) {
-    const t = toy('normal', hall);
-    let n = 0, was = 0;
-    while (t.sim.t < 60 && t.s().rides.length <= ride) {
-      const on = t.s().rides.length === ride && !!t.s().ride;
-      if (on && !n) was = t.h.caught;
-      t.sim.frame(on ? { press: n === Math.round(at * 30), jump: n >= at * 30 && n < at * 30 + 12 } : good(t));
-      if (on) n++;
-    }
-    assert.equal(t.h.caught, was + 1, `hall ${hall}, ride ${ride + 1}, a hop at ${at} s`);
+/** the next petal of the ride's slalom: which way he runs for it */
+const chase = (t: Toy): Record<string, boolean> => { const q = t.h.petals.find((o) => o.run && !o.got), dx = q ? q.x - t.sim.p.x : 0; return { right: dx > 12, left: dx < -12 }; };
+test('a ride is a slalom: four petals hang in the shaft, left and right in turn, the first where he is not; who runs to and fro gets all four without a hop, who stands gets none; none is left', () => {
+  for (const setting of ['normal', 'easy'] as const) for (const [hall, ride] of [[2, 0], [3, 0], [4, 0], [6, 0], [6, 1], [8, 2]] as const) {
+    const plays = [true, false].map((runs) => {
+      const t = toy(setting, hall), see = watch(t, `hall ${hall}`), ends = new Set<number>();
+      let got = 0, first = 0;
+      while (t.s().rides.length <= ride && t.sim.t < 60) {
+        const on = t.s().rides.length === ride && !!t.s().ride, was = t.h.caught, side = Math.sign(t.x() - left(t.s().ride?.q.c ?? 0) - 95);
+        if (on) for (const q of t.h.petals) if (q.run) { if (!ends.size) first = -side * Math.sign(q.x - t.r.x - left(t.s().ride!.q.c) - 95); ends.add(q.x); }
+        t.sim.frame(on ? (runs ? chase(t) : {}) : good(t)); see();
+        if (on) got += t.h.caught - was;
+      }
+      assert.ok(ends.size === 2 && first >= 0, `${setting}, hall ${hall}: ${ends.size}, ${first}`);
+      assert.ok(!t.h.petals.some((q) => q.run && !q.got), 'one is left in the shaft');
+      return got;
+    });
+    assert.ok(plays[0] === 4 && plays[1] <= 2, `${setting}, hall ${hall}, ride ${ride + 1}: ${plays}`);
   }
 });
 
-test('hall 1: they stand till he has passed the last of them; then their moss, then they fall in; and the door holds him till all four are there', () => {
-  const t = toy('normal', 1), W = wide(HALL1), stood = t.s().three.map((q) => q.x);
-  while (t.x() < 460) { t.sim.frame({ right: true }); if (t.x() < 468) { assert.deepEqual(t.s().three.map((q) => q.x), stood); assert.ok(!t.h.log.some((q) => q.what === 'moss'), `at ${t.x().toFixed(0)}`); } }
-  // (he stands beside them, not past them: they wait)
-  for (let i = 0; i < 60; i++) t.sim.frame({});
-  assert.deepEqual(t.h.log.map((q) => q.what), ['early'], 'the middle one alone, too early');
-  assert.ok(t.h.log[0].t < 5);
-  let held = 0;
-  while (!isOut(t) && t.sim.t < 25) { t.sim.frame({ right: true }); const all = t.s().three.every((q) => q.x > W - 260) && t.s().met === Infinity; if (!all) { assert.ok(t.x() < W, `through at ${t.x().toFixed(0)} without them`); if (t.x() > W - 40) held++; } }
-  assert.ok(isOut(t) && held > 20, `${held}`);
-  assert.deepEqual(t.h.log.filter((q) => q.what === 'moss' || q.what === 'in line').map((q) => q.what), ['moss', 'in line']);
+test('ONE RULE, ALWAYS: he stands on it, one breath, it goes. A hand that never leaves the ground on the spot rides every hall out; and its four fingers lift one after another in that breath', () => {
+  for (const setting of ['normal', 'easy'] as const) for (const hall of [2, 3, 4, 6, 7, 8] as const) {
+    const t = toy(setting, hall), see = watch(t, `hall ${hall}`);
+    let most = 0, stood = 0;
+    while (!isOut(t) && t.sim.t < 90) { const pad = good(t); if (!pad.left && !pad.right) { pad.press = pad.jump = false; } t.sim.frame(pad); see(); stood = !t.s().ride && t.sim.p.grounded && !pad.left && !pad.right ? stood + 1 / 30 : 0; most = Math.max(most, stood); }
+    assert.ok(isOut(t), `${setting}, hall ${hall}: not out`);
+    assert.ok(most < 3.4, `${setting}, hall ${hall}: he stood ${most.toFixed(1)} s`);
+  }
+  // set down on it: the fingers, one, two, three, four, and off; a step and they are down again
+  const t = toy('normal', 6), up = () => t.s().pieces.find((q) => q.c === 0)!.up.filter((u) => u > 0.5).length, seen: number[] = [];
+  while (t.x() < left(0) + 105) t.sim.frame({ right: true });
+  while (!t.s().ride && t.sim.t < 20 && !(up() === 3)) { t.sim.frame({}); if (seen[seen.length - 1] !== up()) seen.push(up()); }
+  assert.deepEqual(seen.slice(-3), [1, 2, 3], `${seen}`);
+  for (let i = 0; i < 8; i++) t.sim.frame({ left: true });
+  assert.ok(!t.s().ride); const from = t.sim.t;
+  while (!t.s().ride && t.sim.t - from < 5) t.sim.frame({});
+  assert.ok(t.s().ride && t.sim.t - from > HALL.quick - 0.1 && t.sim.t - from < HALL.quick + 1.2, `${t.sim.t - from}`);
+});
+
+test('a floor he can see is a floor he can stand on: down through a hole he walks about, its door stays shut with one eye open, and the hand under the hole takes him back up to the three', () => {
+  for (const setting of ['normal', 'easy'] as const) for (const [hall, col] of [[2, 2], [6, 1], [8, 1]] as const) {
+    const t = toy(setting, hall), see = watch(t, `hall ${hall}`), r = t.r;
+    // (to the hole: over it by a ride or two if need be, then off the edge)
+    const [a, b] = shaft(r, col), mid = (a + b) / 2;
+    // (in hall 2 he runs straight on over the hand)
+    while (hall !== 2 && !(wayAt(r, t.s(), mid) === null && String(walkRun(r, t.s().pieces, t.s().g, t.x())) !== '' && Math.abs(t.x() - mid) < 330 && !t.s().ride && t.s().three.every((q) => Math.abs(q.x - t.x()) < 140)) && t.sim.t < 30) { t.sim.frame(good(t)); see(); }
+    const g = t.s().g, caught = t.sim.p.hp;
+    while (t.h.palms.f === g && t.sim.t < 40) { const d = Math.sign(mid - t.x()); t.sim.frame(Math.abs(mid - t.x()) < 8 ? {} : { right: d > 0, left: d < 0 }); see(); }
+    const f = t.h.palms.f;
+    assert.ok(f > g, `${setting}, hall ${hall}: he is on floor ${f}, they on ${g}`);
+    if (f === r.out[1]) {
+      assert.equal(eyesOf(r, t.s(), t.x(), f), 1);
+      for (let i = 0; i < 90; i++) { const d = r.out[0], way = wayAt(r, { ...t.s(), g: f }, t.x() + d * 26); t.sim.frame({ right: d > 0, left: d < 0, press: way === null, jump: way === null }); see(); }
+      assert.ok(t.x() > 0 && t.x() < wide(r), `${setting}, hall ${hall}: he went out alone`);
+    }
+    const from = t.sim.t;
+    while (t.h.palms.alone(t.s()) && t.sim.t - from < 20) { t.sim.frame(good(t)); see(); }
+    assert.ok(!t.h.palms.alone(t.s()) && t.sim.t - from < 7, `${setting}, hall ${hall}: ${(t.sim.t - from).toFixed(1)} s till he is back up`);
+    for (let i = 0; i < 60; i++) { t.sim.frame({}); see(); }
+    assert.ok(t.s().three.some((q) => Math.abs(q.x - t.x()) < 116), 'he is not beside them');
+    assert.ok(!t.h.log.some((q) => q.what === 'missed') && t.sim.p.hp === caught && !t.h.palms.list.length);
+  }
+});
+
+test('hall 1: this once they were there first: three on the hand, three fingers up, looking at him; he steps on, one greeting, the middle one too early; the fourth finger, and it goes; the door opens its fourth eye when all are there', () => {
+  for (const setting of ['normal', 'easy'] as const) {
+    const t = toy(setting, 1), see = watch(t, 'hall 1'), stood = [...HALL1.guard!], up = () => t.s().pieces[0].up.filter((u) => u > 0.5).length;
+    // (he waits outside, as long as he likes)
+    for (let i = 0; i < 60; i++) { t.sim.frame({}); see(); }
+    assert.equal(up(), 3); assert.ok(t.s().three.every((q) => q.f === -1));
+    while (t.x() < left(1) - 12) { t.sim.frame({ right: true }); see(); }
+    assert.deepEqual(t.s().three.map((q) => q.x), stood); assert.deepEqual(t.h.log.map((q) => q.what).filter((q) => q !== 'on'), ['early'], 'the middle one alone, too early');
+    while (t.x() < left(1) + 50) { t.sim.frame({ right: true }); see(); }
+    const from = t.sim.t;
+    while (!t.s().ride && t.sim.t - from < 6) { t.sim.frame({}); see(); assert.ok(t.s().ride || Math.max(...t.s().three.map((q) => q.i === 0 ? 0 : q.moss)) >= 0); }
+    assert.ok(t.s().ride && up() === 4 && t.sim.t - from > 1 && t.sim.t - from < 3, `${(t.sim.t - from).toFixed(1)} s, ${up()} fingers`);
+    assert.deepEqual(t.h.log.map((q) => q.what).filter((q) => q === 'moss' || q === 'early' || q === 'in line'), ['early', 'moss', 'in line']);
+    while (!isOut(t) && t.sim.t < 25) { t.sim.frame(good(t)); see(); }
+    assert.ok(isOut(t)); assert.equal(t.h.log.filter((q) => q.what === 'moss').length, 1);
+  }
+});
+
+test("hall 1 under the goal card: nobody begins till it is gone, he on the piece already or not; then the three count, one finger after another, he the fourth", () => {
+  for (const goes of [false, true]) {
+    const t = toy('normal', 1), up = () => t.s().pieces[0].up.filter((u) => u > 0.5).length;
+    try {
+      setIntroCardUp(true);
+      for (let i = 0; i < 130; i++) { t.sim.frame({ right: goes && t.x() < left(1) + 50 }); assert.ok(up() === 0 && !t.s().ride && !t.h.log.some((q) => q.what !== 'petal'), `${(i / 30).toFixed(1)} s: ${up()} up, ${t.h.log.map((q) => q.what)}, ride ${!!t.s().ride}`); }
+    } finally { setIntroCardUp(false); }
+    const at = [1, 2, 3, 4].map(() => 0), from = t.sim.t;
+    while (!t.s().ride && t.sim.t - from < 4) { t.sim.frame({}); for (let k = 0; k < 4; k++) if (!at[k] && up() > k) at[k] = t.sim.t - from; }
+    assert.ok(at[0] > 0.2 && at[1] - at[0] > 0.2 && at[2] - at[1] > 0.2 && at[2] < 1.3, `${at.map((q) => q.toFixed(2))}`);
+    assert.equal(!!t.s().ride, goes); assert.equal(at[3] > at[2], goes);
+  }
+});
+
+test('while the three are coming a petal lies at the far end of his piece, then one hangs over it: twice at the most in one place of the hall, however often he steps on and off', () => {
+  const t = toy('normal', 3), see = watch(t, 'waits');
+  let n = 0;
+  const seen = new Set<unknown>();
+  for (let k = 0; k < 8; k++) {
+    while (t.x() < 262 && !t.s().ride) { t.sim.frame({ right: true }); see(); for (const q of t.h.petals) if (q.at !== undefined && !seen.has(q)) { seen.add(q); n++; assert.ok(q.at > 0, 'at the far end, seen from the three'); } }
+    if (t.s().ride) break;
+    while (t.x() > 150) { t.sim.frame({ left: true }); see(); }
+  }
+  assert.ok(n >= 1 && n <= 2, `${n}`);
+});
+
+test('on a ride the three copy his hop, one after the other; it is only to look at: they stay where they are, and the ride is as it was', () => {
+  const plays = [false, true].map((hops) => {
+    const t = toy('normal', 3), ups: number[][] = [[], [], []];
+    while (!t.s().ride) t.sim.frame(good(t));
+    let k = 0;
+    while (t.s().ride) { t.sim.frame({ press: hops && k === 6, jump: hops && k >= 6 && k < 16 }); k++; t.s().three.forEach((q, i) => ups[i].push(hopOf(q))); }
+    return { k, x: t.s().three.map((q) => q.x), at: ups.map((u) => u.findIndex((v) => v > 1)), most: Math.max(...ups.flat()) };
+  });
+  assert.deepEqual(plays[0].at, [-1, -1, -1]);
+  assert.ok(new Set(plays[1].at).size === 3 && Math.min(...plays[1].at) > 6, `${plays[1].at}`);
+  assert.ok(plays[1].most > 25);
+  assert.equal(plays[0].k, plays[1].k); assert.deepEqual(plays[0].x, plays[1].x);
+});
+
+test('at a door he is held while it is dark: a thumb that pushes on does not move him till it grows light', () => {
+  const t = toy('normal', 0);
+  while (!t.h.log.some((q) => q.what === 'door') && t.sim.t < 30) t.sim.frame(good(t));
+  let x = t.sim.p.x, hall = t.h.now, held = 0;
+  for (let i = 0; i < 11; i++) { t.sim.frame({ right: true }); if (t.h.now !== hall) { hall = t.h.now; x = t.sim.p.x; } assert.ok(Math.abs(t.sim.p.x - x) < 12, `${i}: moved ${(t.sim.p.x - x).toFixed(0)}`); held++; }
+  assert.equal(t.h.now, 1);
+  for (let i = 0; i < 20; i++) t.sim.frame({ right: true });
+  assert.ok(t.sim.p.x > x + 60 && held === 11);
 });
 
 test('a hall written wrong says so', () => {

@@ -170,7 +170,7 @@ export function drawDeepWater(ctx: G, r: OpenWaterRow, bed: number, v: WaterView
 }
 /** behind the ground: its top and its veil run on in under a bank's face that leans back, as its body does (a tall one's shows that strip as the water rises) */
 export function drawUnderBanks(ctx: G, r: OpenWaterRow, time: number, v: WaterView): void {
-  for (const [a, b] of [[r.x0 - 70, r.x0], [r.x1, r.x1 + 70]] as const) if (b > v.x0 && a < v.x1) {
+  for (const [a, b] of [[r.x0 - underBank(), r.x0], [r.x1, r.x1 + underBank()]] as const) if (b > v.x0 && a < v.x1) {
     const strip = { ...r, x0: a, x1: b };
     drawClearFront(ctx, strip, [{ x0: a, x1: b, w0: a, w1: b, y: r.bed }], time, v);
   }

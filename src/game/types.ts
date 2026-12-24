@@ -90,6 +90,10 @@ export interface LevelConfig {
   countSet?: true;
   name: string;
   objectiveType: ObjectiveType;
+  /** what its card asks for in the level's own words, after "This stage:", where it is not the shrine ("wake him up") */
+  goalWords?: string;
+  /** its scene after the fight says the words proposed for it and not the live ones (storyBosses.ts PROPOSED): only a gray toy, till Matt has said yes to them */
+  newTalk?: true;
   targetCount: number;
   timeLimit: number;  // seconds (0 = no limit)
   levelWidth: number;
@@ -348,6 +352,8 @@ export interface BossEntity extends Enemy {
 }
 
 export interface Platform {
+  /** a gate that lies shut under the stone over it (faceStone.ts, greatDoor.ts): a jump that falls a little short of its top is not nudged on to it, or he stood in that stone */
+  shuts?: true;
   /** the laid section's uid and the piece's key it came from (`s4:gate`; gen2 pipeline): what a stage's own finish finds it by */
   tag?: string;
   id: number;
@@ -448,6 +454,8 @@ export interface Platform {
   rises?: true;
   /** (ENG-W7HEAD) its piece moves him with it itself, his speed too: a jump off it is given none of its move again */
   moves?: true;
+  /** (ENG-W7DIG) a block of a dug hall (dugHallPiece.ts): laid anew somewhere else as the hall changes, it was never a floor on the move, and a jump off it that very step keeps nothing of it */
+  relaid?: true;
   /** drawn by a painted piece instead of the platform look: the lift's basket, a step of the carved steps, a porch deck (riverArt.ts), World 4's fern bridge, a bud's pad (patience.ts), a pushed boulder and a pool's floating log (w4Play.ts), and World 4's little mossy rocks to hop (`rock`, protoArt drawRockArt), the mailbox post at a porch's dead end in 2-6 (`post`, a knot: `lip`), and 6-8's ledges in World 6's pieces (`stilt`, w6StiltArt.ts), and a direct level's lip rock under a laid lip's picture (`lipRock`, direct/lay.ts lipRocks) */
   art?: 'lift' | 'steps' | 'porch' | 'frond' | 'boulder' | 'poolLog' | 'orchid' | 'kit' | 'rock' | 'post' | 'stilt' | 'hidden' | 'crownLily' | 'snapStone' | 'lipRock' | 'bud' | 'deck' | 'stumps' | 'limb' | 'claw';
   /** a piece's own block that IS the level's ground (the feast's tablecloth and cake, w5Feast.ts): a fall may set him back on it (fallPrice.ts), though a
@@ -602,6 +610,9 @@ export interface Vine {
    * `x` is between them): one grab takes both strands, from beside either (vinePair.ts climbReach). Unset: a single climb
    */
   pair?: number;
+  /** a climb held out to him (twoBodies.ts: two friends hold it over the palm he stands on): it is taken from this much further beside it (px), so that straight up takes it from anywhere on
+   *  what he stands on. Unset: a climb's own reach */
+  wide?: number;
   /** how fast a climb is climbed, up or down (px/s; vinePair.ts climbSpeedOf). Unset: CLIMB_SPEED, 220, every single climb */
   climbSpeed?: number;
   /**

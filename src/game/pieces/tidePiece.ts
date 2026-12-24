@@ -138,7 +138,21 @@ export class TidePiece implements StagePiece {
     if (!(p.grounded || p.climbing || p.hanging || p.isVineSwinging)) return;
     q.row.moves.forEach((m, k) => { if ('above' in m.when && p.y <= m.when.above + 1 && p.x >= m.when.x0 && p.x <= m.when.x1) host.moment?.(climbedName(q.row.id, k)); });
     if (q.row.follows && p.x > q.row.x0 - 60 && p.x < q.row.x1 + 60) q.best = Math.min(q.best, p.y);
+    this.goesDown(q, p);
   }
+  /**
+   * He has fallen back, or was put back, and stands or holds lower than he was: the gray goes down with him, to its whole gap under him (READ-1, 12-23: he
+   * fell onto a ledge, the gray stood 10 px under it, and the way on hung 34 under the gray: four hearts and a life). Only when it stands too near for the way
+   * on (TIDE.near of its gap), so no hop down a step moves it
+   */
+  private goesDown(q: TideNow, p: { x: number; y: number }) {
+    const f = q.row.follows;
+    if (!f || !q.gray || q.move || p.x <= q.row.x0 - 60 || p.x >= q.row.x1 + 60) return;
+    const gap = f.gap + (this.easy ? TIDE.easyGap : 0);
+    if (q.y - p.y < gap * TIDE.near) q.best = p.y;
+  }
+  /** never lower than where it stood as the level began */
+  private under(q: TideNow, y: number): number { return typeof q.row.from === 'number' ? Math.min(q.row.from, y) : y; }
   /** the pour has him: from where, to where, how long (s) */
   private swept: { t: number; from: number; to: number } | null = null;
   /** (his height is the ground's or the water's; only his way along is the pour's, whatever his thumb does. A second, and it lets go) */
@@ -203,8 +217,10 @@ export class TidePiece implements StagePiece {
     } else if (q.row.follows && q.gray) {
       // (gray: only when he has climbed, never near the flag he goes back to, and never fast)
       const f = q.row.follows, gap = f.gap + (this.easy ? TIDE.easyGap : 0), flag = host.flag?.(), low = flag && flag.x > q.row.x0 && flag.x < q.row.x1 ? flag.y + TIDE.flag : -Infinity;
-      const to = Math.max(f.top, low, q.best + gap);
+      const to = this.under(q, Math.max(f.top, low, q.best + gap));
       if (to < q.y) q.y = Math.max(to, q.y - TIDE.follow * Math.min(1, (q.y - to) / 60 + 0.12) * dt);
+      // (down with him, and quick: where he stands now the way on may hang lower than his feet)
+      else if (to > q.y) q.y = Math.min(to, q.y + TIDE.sinks * dt);
     }
     if (q.clear < q.clearTo) q.clear = Math.min(q.clearTo, q.clear + (q.clear < q.y + TIDE.swims ? TIDE.clearsFirst : q.clears) * dt);
     if (busy && !q.move && q.clear >= q.clearTo) this.rests(q, host);
@@ -292,6 +308,9 @@ export class TidePiece implements StagePiece {
     if (!this.started) this.begin(host);
     for (const q of this.tides) {
       const s: TideMark = markAfter(q.row, q.done), was = q.move?.k ?? (q.clear < q.clearTo ? q.done - 1 : -1);
+      // (the gray is down with him before he can take a step)
+      this.goesDown(q, host.player);
+      if (q.row.follows && q.gray && !q.move && q.best < Infinity) q.y = Math.max(q.y, this.under(q, q.best + q.row.follows.gap + (this.easy ? TIDE.easyGap : 0)));
       if (q.move) q.y = s.y;
       q.move = null;
       q.clear = q.clearTo;
