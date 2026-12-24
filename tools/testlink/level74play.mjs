@@ -1,6 +1,6 @@
 /**
  * THE WHOLE OF 7-4 BY A FINGER, from the hall down (DIRECT-58, after ENG-W7DIG's level76play.mjs; direct/level74.ts):
- *   node tools/testlink/level74play.mjs <out dir> [normal|easy] [sure|late|child|forgets|never] [seed] [flick|button] [ride] [painted] [film] [why]
+ *   node tools/testlink/level74play.mjs <out dir> [normal|easy] [sure|late|child|forgets|never] [seed] [flick|button] [ride] [painted] [app=<port>] [film] [why]
  * On the built page (build.py --toy way), both ways up. The practice hand (tools/difficulty/level74Hand.ts) looks at the running game after each of its steps and says what the thumb wants; real
  * touch events do it. `flick`: one finger, anywhere (the game's own gestures); `button`: the drawn pad under the left thumb, the Jump button under the right. `ride`: from the first head, without
  * the slide. `late` is the ordinary one. It sets nothing in the game. A still at each floor and every few seconds, how long it took, any page error. Ends 1 if he does not get as far as the level goes.
@@ -13,7 +13,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 const need = createRequire(import.meta.url), { chromium } = need('playwright'), esbuild = need('esbuild');
 const here = path.dirname(fileURLToPath(import.meta.url)), dist = path.join(here, 'dist-toy-way'), out = process.argv[2], easy = process.argv[3] === 'easy', who = process.argv[4] ?? 'late', seed = Number(process.argv[5] ?? 1), film = process.argv.includes('film');
-const button = process.argv.includes('button'), ride = process.argv.includes('ride');
+const app = process.argv.find((q) => q.startsWith('app='))?.slice(4), button = process.argv.includes('button'), ride = process.argv.includes('ride');
 fs.mkdirSync(out, { recursive: true });
 /** the hand, for the page. What it takes of the game's own files is only their numbers and rules: the game it looks at is the page's */
 const hand = (await esbuild.build({
@@ -119,11 +119,13 @@ const shoot = async ([name, width, height]) => {
   if (!process.argv.includes('painted')) await page.route(/\/assets\/(chamber|chute-|flume-|crumble-)[^/]*\.webp/, (r) => r.fulfill({ contentType: 'image/png', body: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGBgAAAABQABpfZFQAAAAABJRU5ErkJggg==', 'base64') }));
   // (a picture some file of the hand's asks for in passing: it draws nothing)
   await page.route('http://hand.invalid/**', (r) => r.fulfill({ status: 204 }));
-  await page.goto(`http://127.0.0.1:${srv.address().port}/`);
-  const up = () => page.waitForFunction(() => window.__toy?.engine?.()?.player?.grounded, null, { timeout: 60000 });
+  // (`app=5211`: in the real game, with its HUD, its goal line and Dot, on a dev server on that port: npx vite --port 5211)
+  if (app) { await ctx.route(/script\.google\.com/, (r) => r.abort()); await page.addInitScript((set) => { window.__toy = { engine: () => (typeof window.__engine === 'function' ? window.__engine() : null) }; if (set) localStorage.setItem('sloth_difficulty', set); }, easy ? 'easy' : ''); }
+  await page.goto(app ? `http://127.0.0.1:${app}/?fixture=level74` : `http://127.0.0.1:${srv.address().port}/`, { timeout: 180000 });
+  const up = () => page.waitForFunction(() => window.__toy?.engine?.()?.player?.grounded, null, { timeout: 120000 });
   await up();
-  await page.tap('.ft-chip');
-  await page.locator('.ft-row').nth(ride ? 0 : 1).locator('button').nth(easy ? 1 : 0).tap();
+  if (!app) { await page.tap('.ft-chip'); await page.locator('.ft-row').nth(ride ? 0 : 1).locator('button').nth(easy ? 1 : 0).tap(); }
+  else if (ride) await page.evaluate(() => { const p = window.__toy.engine().player; Object.assign(p, { x: 5280, y: 510, vx: 0, vy: 0 }); });
   await page.waitForTimeout(300); await up(); await page.waitForTimeout(500);
   await page.addScriptTag({ content: hand, type: 'module' });
   await page.waitForFunction(() => window.__hand, null, { timeout: 20000 }).catch(() => { throw new Error(`no hand in the page: ${errors.join(' | ')}`); });
