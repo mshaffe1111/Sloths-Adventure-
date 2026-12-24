@@ -1,5 +1,7 @@
 # World 7's holy figures: what was found, what is covered (ART-W6)
 
+**12-24, 2:46 PM: the covers were still waiting; they lie on the game's strips of today now** (`lay.py`: only the covered places change), and SCOUT-W6's five hours, which are made from these strips, were made again from the covered ones (`tools/art/w7/hours.py`), and the ink table with them. They wait as a commit on t-eng-w6a's 98bc05d94 for ENG-W6A.
+
 Seven new strips in `strips/`, same names as `src/assets/backdrops/`: copy them over. Made by `cover.py` (what is covered: `strips.py`) from the game's own World 7 paint, $0. Same size, first and last 8 columns untouched (both asserted), the largest 226 KB. After the copy: `node tools/perf/stripink.mjs` must be run again (the ink table is made from the strips). NOT run by me: drawcheck, stripink, the tests.
 
 Sheets: `before-after-upright.jpg`, `before-after-sideways.jpg` (real stages in the game, phone size), `before-after-paint.jpg` (the paint, enlarged).
