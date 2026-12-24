@@ -171,7 +171,10 @@ export const WorldMap: React.FC<WorldMapProps> = ({
   // the stages are drawn bigger when there is room between them (a portrait phone has two rows of five)
   const gap = nodes.pts.length > 1 ? Math.min(...nodes.pts.slice(1).map((p, i) => Math.hypot(p.x - nodes.pts[i].x, p.y - nodes.pts[i].y))) : 80;
   const nodeSize = nodes.wide ? Math.max(34, Math.min(46, box.w / 17)) : Math.max(36, Math.min(46, gap * 0.56));
-  const bossSize = Math.round(nodeSize * 1.5);
+  // (upright on a small phone the rows stand close: the boss's crest, its picked ring too, stays clear of the stage above and its stars)
+  const lairAt = nodes.pts[nodes.pts.length - 1];
+  const lairRoom = nodes.wide || !lairAt ? Infinity : Math.min(...nodes.pts.slice(0, -2).map((p) => Math.hypot(p.x - lairAt.x, p.y - lairAt.y)));
+  const bossSize = Math.round(Math.max(nodeSize * 1.1, Math.min(nodeSize * 1.5, 2 * (lairRoom - nodeSize / 2 - 18))));
   // (each piece a little longer than the gap between them, so a rope or a chain reads as one line and stones as a row of steps)
   const trailPieces = TRAILS[activeWorldId] ?? TRAILS[1];
   const pieceLen = nodeSize * 1.15;
