@@ -18,6 +18,8 @@ export const SAID = {
   hit: [60, 70], walk: [46, 70],
   /** he is back where he was: as near as that, after a way of at least so far (px) */
   slip: { near: 12, far: 30 },
+  /** so many hits running by one place, and the next is free */
+  mercy: 2,
 } as const;
 export interface SaidHim { x: number; up: number; f: 1 | -1; /** he stands, and his thumb is off */ calm: boolean; /** he has moved of himself, hopped or swung this step */ moved: boolean; swung: boolean; /** he is on his back */ rolled: boolean }
 export type SaidEvent = { what: 'knock' | 'knocks'; q: number } | { what: 'dark' | 'speaks' | 'moved' | 'walked' | 'sentence' | 'and' | 'scratches' | 'done' } | { what: 'hit'; x: number; free: boolean };
@@ -41,6 +43,8 @@ export class GolemSentence {
   /** the giant scratches, for so long yet (s) */
   itch = 0;
   private back = 0;
+  /** which place has hit him, how many times running */
+  private same = { q: -1, n: 0 };
   readonly count = { hearts: 0, free: 0, said: 0, moved: 0, walked: 0 };
   readonly tries = [0, 0, 0];
   constructor(readonly easy: boolean) {}
@@ -125,12 +129,23 @@ export class GolemSentence {
       r.done++;
       this.lit[n.k.q] = true;
       out.push({ what: 'knocks', q: n.k.q });
-      if (Math.abs(n.k.x - him.x) < SAID.hit[0] && Math.abs(n.k.up - him.up) < SAID.hit[1]) { if (this.easy) this.count.free++; else this.count.hearts++; this.bad = { x: him.x, up: him.up }; out.push({ what: 'hit', x: n.k.x, free: this.easy }); this.stops(null, out); return; }
+      if (Math.abs(n.k.x - him.x) < SAID.hit[0] && Math.abs(n.k.up - him.up) < SAID.hit[1]) {
+        // (hit twice running by one place, the third time costs nothing, as at the first ring)
+        this.same = this.same.q === n.k.q ? { q: n.k.q, n: this.same.n + 1 } : { q: n.k.q, n: 1 };
+        const spare = this.same.n > SAID.mercy, free = this.easy || spare;
+        if (spare) this.same = { q: -1, n: 0 };
+        if (free) this.count.free++; else this.count.hearts++;
+        this.bad = { x: him.x, up: him.up };
+        out.push({ what: 'hit', x: n.k.x, free });
+        this.stops(null, out);
+        return;
+      }
     }
     if (!e && r.t > 0.3 && Math.abs(H.x - him.x) < SAID.walk[0] && Math.abs(up - him.up) < SAID.walk[1]) { this.bad = { x: him.x, up: him.up }; this.stops('walked', out); return; }
     // (over with its last knock: he may move as soon as that has fallen)
     if (r.done < r.ev.length || r.t < r.ev[r.ev.length - 1].at + SAID.last) return;
     this.count.said++;
+    this.same = { q: -1, n: 0 };
     const whole = this.asks.every((q) => this.lit[q]);
     this.stops(null, out);
     if (whole) { this.knocks = []; this.road = []; this.set++; out.push({ what: 'sentence' }); if (this.done) { out.push({ what: 'done' }); return; } } else out.push({ what: 'and' });

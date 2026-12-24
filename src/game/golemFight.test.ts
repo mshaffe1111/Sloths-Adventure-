@@ -211,6 +211,10 @@ test('a stumble is no part of the road: one slip off the stairs, and the giant s
   for (const [x, up] of [[130, 258], [40, 0], [130, 0], [220, 0]]) goes(S, x, up);
   assert.ok(waits(S, 220, 5).includes('sentence'));
 });
+test('hit twice running by one place, the third time is for nothing, as in the first two rounds', () => {
+  const S = new GolemSentence(false);
+  for (const [hearts, free] of [[1, 0], [2, 0], [2, 1], [3, 1]]) { knocks(S, 30); waits(S, 30, 3.2); assert.deepEqual([S.count.hearts, S.count.free], [hearts, free]); }
+});
 test('a finger that taps twice taps once: the second loses nothing of what was laid; and any new order is laid by simply knocking it', () => {
   const S = new GolemSentence(false); S.set = 2;
   const at: ReadonlyArray<readonly [number, number]> = [[30, 0], [220, 258], [410, 0]], lay = (o: number[]) => { for (const q of o) for (let k = 0; k < 2; k++) knocks(S, ...at[q]); return S.knocks.map((k) => k.q); }, all = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];

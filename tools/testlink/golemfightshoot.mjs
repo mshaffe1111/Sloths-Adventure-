@@ -1,7 +1,7 @@
 /**
  * THE GOLEM'S FIGHT BY A FINGER (7-10; DIRECT-65): node tools/testlink/golemfightshoot.mjs <out dir> [up|side] [normal|easy] [dies]
  * On the built page (build.py --toy golemfight), real touch events in real time: he plays, knocks, is gone, hops the wave; then makes his holes and knocks below; then lays his sentences, stands still and lets the giant finish. It looks where Pokey is and
- * steers as a hand does; what it does to the game goes through the glass. `dies`: he stands at the rune till his hearts are gone, twice over, and must come back to the same round.
+ * steers as a hand does; what it does to the game goes through the glass. `dies`: he stands at the rune till his hearts are gone, twice over, and must come back to the same round; `dies3` the same in round three.
  */
 import fs from 'node:fs';
 import http from 'node:http';
@@ -35,7 +35,7 @@ const say = async (what) => { const s = await st(); console.log(what.padEnd(20),
 await wait(600); await shot('start'); await say('start');
 await hop(); await wait(500); await shot('print'); await go(620); await till((s) => s.copied >= 1); await shot('it-hops'); await tap(); await go(700); await till((s) => s.awake); await wait(150); await shot('rune-wakes'); await say('the rune wakes');
 await knock(); await shot('knock'); await go(560); await till((s) => s.part === 'one'); await wait(700); await shot('first-wave'); await till((s) => s.wave === null && s.hearts); await wait(900); await shot('hearts-come'); await say('hearts');
-if (dies) {
+if (dies === 'dies') {
   for (let k = 0; k < 14; k++) { const s = await st(); if (s.hp <= 1 && !s.limp) break; await knock(); await till((q) => !q.due && !q.limp, 4000); }
   await say('one heart left');
   // (every third hit running costs nothing: on, till the last heart goes)
@@ -59,6 +59,11 @@ for (let k = 0; k < 14; k++) {
 await wait(350); await shot('he-laughs'); await say('all lit'); await wait(1900); await shot('lifts-him-out'); s = await till((q) => q.part === 'three', 8000); await wait(300); await shot('round-three'); await say('round three');
 // ROUND THREE: by the stairs on his side, straight up, from under the next one; the road over the top; still in the middle till it is said
 const X = (x) => 370 + x, high = async () => { let q = await st(); const side = q.x < 590 ? (v) => X(440 - v) : X; for (let k = 0; k < 14; k++) { q = await st(); const lift = 1250 - q.y; if (lift > 240) return true; if (!q.g) { await wait(40); continue; } await go(side(lift < 50 ? 354 : lift < 130 ? 337 : 298), 2500); await down(); await move(0, -80); await wait(260); await up(); await till((z) => z.g, 1500); } return false; };
+if (dies === 'dies3') { // (he knocks on the left one and stands there till his hearts are gone; every third hit costs nothing on the way)
+  let low = 5; for (let k = 0; k < 14; k++) { await till((q) => q.g && !q.limp && q.mode === 'ear'); await go(400); await face(-1); await tap(); const q = await till((z) => z.hp < low || z.hp > low, 7000); if (q.hp > low) break; low = q.hp; }
+  await wait(1800); await ready(); await shot('back-in-three'); const z = await say('back again');
+  console.log(z.hp === 5 && z.part === 'three' ? 'COMES BACK TO ROUND THREE: yes' : 'COMES BACK TO ROUND THREE: NO');
+}
 const lay = async (q) => { if (q === 1) { if (!(await high())) console.log('NOT UP'); await go(590); await tap(); } else { const z = await st(); if (1250 - z.y > 60) { await go(q ? 800 : 380, 3000); await till((k) => k.g && 1250 - k.y < 40, 2000); } await go(q ? 780 : 400); await face(q ? 1 : -1); await tap(); } };
 for (let k = 0; k < 9; k++) {
   s = await st(); if (s.part === 'end') break;

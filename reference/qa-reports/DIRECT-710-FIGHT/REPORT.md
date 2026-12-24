@@ -11,7 +11,7 @@
 | `src/game/direct/golemRingHarness.ts` | the room |
 | `tools/inspect/golemRing.ts` | scripted hands: none (round 1), `--two`, `--three` |
 | `tools/testlink/golemfightshoot.mjs` | one finger through the glass, the whole fight |
-| `src/game/golemFight.test.ts` | 25 tests |
+| `src/game/golemFight.test.ts` | 26 tests |
 
 ## READ-1's four finds (f440ad823), cured
 | Find | Now |
@@ -31,6 +31,7 @@
 | ordinary | 29 s, 0 | 14 s, 0 | 28 s, 0.5 |
 | child | 32 s, 0 (one that watches: 41 s, 0.9) | 18 s, 0 | 30 s, 0.5, the slowest 49 s |
 
+- Hit twice running by one place, the third time is free, in round 3 as in the first two.
 - Who never stands still or never knocks in round 3 loses nothing and gets nowhere. On Easy round 3 costs no heart at all.
 - 115 near tests, types, generality. The lock: only 6-5 moved.
 
@@ -41,6 +42,6 @@
 - **No person has played round 3.** The scripted hands know the rules after one or two lost sentences.
 - **Length.** The lead wants about 3:00 the first time. The scripted child needs about 1:35 with the wave and the lift; DIRECT-54's slowest hands on the gray page 2:15 to 2:35. A real first time is not known.
 - A light tap (47 px) does not climb a stair (86): he has to hold it. It costs nothing but the try.
-- Dying in round 3 is tested in the engine only (he comes back to round 3 and what was said stays said), not with a finger on the page.
+- Dying was tried by finger in rounds 1 and 3 (both come back to the same round), not in round 2.
 - Sideways the laugh shows only its mouth; the gold storey carries it.
 - The arm's upper end floats: it needs a shoulder when he is painted. Draw check, frame time and the whole suite have not been run on the fight.
