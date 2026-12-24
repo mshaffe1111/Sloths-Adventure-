@@ -2,7 +2,7 @@
 import sys, json, os
 from PIL import Image
 D, O = sys.argv[1:3]; K = 1.5
-BOX = {'gfaceW': (-72, -12), 'gfaceC': (-72, -12), 'holeWr': (-2, -5), 'holeCr': (-2, -5), 'holeWl': (-12, -5), 'holeCl': (-12, -5), 'sill': (-9, -6), 'lintel': (-9, -6), 'cap': (-9, -6), 'lamp': (-20, -8), 'flame': (-10, -24), 'arch': (-62, -166), 'leaf': (-42, -136), 'crown': (0, -70), 'nest': (-50, -86), 'crack': (-46, -66), 'marks': (-14, -176), 'flag': (-4, -6), 'leaf1': (-13, -10), 'leaf2': (-13, -10), 'leaf3': (-13, -10), 'gust': (-4, -8)}
+BOX = {'gfaceW': (-72, -12), 'gfaceC': (-72, -12), 'holeWr': (-2, -5), 'holeCr': (-2, -5), 'holeWl': (-12, -5), 'holeCl': (-12, -5), 'sill': (-9, -6), 'lintel': (-9, -6), 'cap': (-9, -6), 'lamp': (-20, -8), 'flame': (-10, -24), 'arch': (-62, -166), 'leaf': (-42, -136), 'crown': (0, -70), 'nest': (-50, -86), 'crack': (-76, -52), 'marks': (-14, -176), 'flag': (-4, -6), 'leaf1': (-13, -10), 'leaf2': (-13, -10), 'leaf3': (-13, -10), 'gust': (-4, -8)}
 import tower as T
 I = []
 for n in [q for q in T.FN if q not in ('ground', 'leaves', 'hole', 'greatface')] + ['gfaceW', 'gfaceC', 'holeWr', 'holeWl', 'holeCr', 'holeCl', 'leaf1', 'leaf2', 'leaf3', 'groundW', 'groundC', 'groundJ', 'groundK', 'postFar']:

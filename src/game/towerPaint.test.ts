@@ -13,7 +13,7 @@ import { WAYS_PIECE } from './pieces/waysPiece.ts';
 
 const SETTINGS = ['normal', 'easy'] as const;
 /** how far each thing to see reaches from its place: left, up, right, down (px; measured in its picture) */
-const REACH = { flag: (dir: number) => (dir < 0 ? [86, 2, 3, 47] : [3, 2, 86, 47]), nest: () => [45, 83, 46, 3], crack: () => [23, 54, 26, 53], marks: () => [3, 157, 205, 1] } as const;
+const REACH = { flag: (dir: number) => (dir < 0 ? [86, 2, 3, 47] : [3, 2, 86, 47]), nest: () => [45, 83, 46, 3], crack: () => [36, 51, 9, 55], marks: () => [3, 157, 205, 1] } as const;
 
 test('EVERY FLOOR IS CARVED AT ITS OWN LENGTH: no floor of 7-8, on either setting, is a stone drawn out or cut off', () => {
   for (const s of SETTINGS) {

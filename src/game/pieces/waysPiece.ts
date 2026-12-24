@@ -17,7 +17,7 @@ import { atTop, WAYS, crackHolds, harks, newWays, restWays, shutHolds, inWind, s
 import { drawHeroSloth } from '../vectorArt.ts';
 import { drawCrack, drawDark, drawEndDoor, drawFloorFace, drawHalo, drawPetal, drawShutter, drawSlot, drawLift, drawSpot, drawStone, drawTower, drawSpray, drawWave, drawWind, painted, pushing } from '../waysArt.ts';
 import { loadTower } from '../towerStone.ts';
-import { loadWalls } from '../towerWalls.ts';
+import { loadWalls, towerSight } from '../towerWalls.ts';
 
 /** the picture opens this wide for the tower, times the usual upright one */
 const WIDE = 1.7;
@@ -153,6 +153,8 @@ export class WaysPiece implements StagePiece {
         for (const c of this.petals) if (!c.collected && c.x > r.x0 && c.x < r.x1 && seen(c.y - 32, c.y + 32)) drawPetal(ctx, c.x, c.y, s.t);
         // (a flag that stands in the dark, over it too: under it, it was all but gone. Near him it is in his own light, and he stands before it)
         const d = r.dark; if (d) for (const q of this.flags) if (q.x > d.x0 && q.x < d.x1 && q.y > d.y0 && q.y <= d.y1 && seen(q.y - 130, q.y + 10) && Math.hypot(q.x - p.x, q.y - p.y) > 78) drawCheckpointArt(ctx, q.x, q.y, !!q.reached, host.t);
+        // (and the gap the evening comes in by: daylight is not dimmed by the dark)
+        if (d) for (const q of r.sights ?? []) if (q.what === 'crack' && q.y > d.y0 && q.y < d.y1 && Math.hypot(q.x - p.x, q.y - p.y + 34) > 90) towerSight(ctx, q, host.t, { x0: v.x, y0: v.y, x1: v.x + v.w, y1: v.y + v.h });
         // (over the dark: what he is to find. A spot on a window's shutter is there with the shutter)
         const near = p.grounded ? spotNear(r, p) : -1;
         r.stones.forEach((q, k) => { if (seen(q.spot.floor - PAW - 64, q.spot.floor - PAW + 64) && !s.stones[k].good && !r.changes.some((c, j) => c.shut && s.shut[j] < 1 && q.spot.floor === c.floor)) drawSpot(ctx, q.spot.looks > 0 ? q.x1 : q.x0, q.spot.floor - PAW, q.spot.looks, this.rung[i][k] / breath, near === k); });

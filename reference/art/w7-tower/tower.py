@@ -87,7 +87,7 @@ def back(name, seed, lamp):
         d = np.hypot(gx - lamp[0], (gy - lamp[1]) * .92); q = np.exp(-(d / 70) ** 1.45); C = lerp(C, warm * .9 + np.array((26, 12, 2.), np.float32), (q * .74)[..., None])
     save(name, C)
 part(lambda: None); FN.pop('<lambda>'); FN['backA'] = lambda: back('backA', 83, (214, 236)); FN['backB'] = lambda: back('backB', 89, None)
-def ledge(name, W, seed, warm):
+def ledge(name, W, seed, warm, old=False):
     """a floor of flags, W long and 24 thick: its top flat, worn and lit from end to end, its front in the shade; every length a stone of its own"""
     H = 24; r = np.random.default_rng(seed); o = Sheet(-6, -6, W + 12, 48, seed); chips = [(r.uniform(12, W - 12), H, r.uniform(2.6, 4.4)) for _ in range(1 + W // 120)] + [(-.6 if r.random() < .5 else W + .6, r.uniform(15, 21), 3)]
     m = o.mask(f'M1.4 0 L{W - 1.4} 0 C{W + .6} 1 {W + .4} {H - 2} {W - 1.6} {H - .4} L1.6 {H - .4} C-.4 {H - 2} -.6 1 1.4 0 Z', .3, chips); cuts = []; n = max(1, round(W / 78)); xs = [W * (k + r.uniform(-.14, .14)) / n for k in range(1, n)]
@@ -101,12 +101,15 @@ def ledge(name, W, seed, warm):
         a = r.uniform(3, max(4, W - 34)); w = min(W - 3 - a, r.uniform(18, 40)); hang(o, [(a, 21.8), (a + w * .5, 22.6), (a + w, 22)], seed + 20 + k, r.uniform(.38, .54), r.uniform(.55, .95), 1.)
     if warm and r.random() < .75: a = r.uniform(3, max(4, W - 30)); hang(o, [(a, 1.8), (a + 9, 1.3), (a + min(W - 3 - a, 20), 1.8)], seed + 40, .3, .45, 1.4)
     C, a = down(o.rgb, o.a); C = grade(C / np.maximum(a, .004)[..., None], 1. if warm else 0., 1.18 if warm else 1.)
-    if not warm: gx, gy = grid(C); C = lerp(C, hexes('#e4e2f0')[0] * (.86 + .14 * np.clip(C.mean(-1, keepdims=True) / 190, 0, 1.1)), (smooth(4.5, 3.4, gy - 6) * .92)[..., None])  # (cool white-gray along its top: away from his own light it was lost in the wall, ART-W6)
+    if old: gx, gy = grid(C); C = C * (.74 - .1 * smooth(4, 20, gy - 6))[..., None]  # (steps nobody needs: as dark as the wall behind, no light edge that calls him)
+    elif not warm: gx, gy = grid(C); C = lerp(C, hexes('#e4e2f0')[0] * (.86 + .14 * np.clip(C.mean(-1, keepdims=True) / 190, 0, 1.1)), (smooth(4.5, 3.4, gy - 6) * .92)[..., None])  # (cool white-gray along its top: away from his own light it was lost in the wall, ART-W6)
     save(name, C, a)
 LONG_W = (60, 70, 80, 82, 85, 88, 90, 95, 98, 100, 115, 150, 210, 225); LONG_C = (50, 55, 60, 65, 70, 75, 80, 85, 88, 90, 120, 135, 150, 165, 300); TWICE = {70, 80, 150, 225, 120}
 for side_, L_ in (('W', LONG_W), ('C', LONG_C)):
     for w_ in L_:
         for v_ in range(2 if w_ in TWICE else 1): FN[f'{side_}{w_}{"ab"[v_]}'] = lambda n=f'{side_}{w_}{"ab"[v_]}', w=w_, q=1000 * (side_ == 'C') + w_ * 2 + v_, s=side_: ledge(n, w, q, s == 'W')
+LONG_O = (50, 60, 70)
+for w_ in LONG_O: FN[f'O{w_}a'] = lambda n=f'O{w_}a', w=w_: ledge(n, w, 3000 + w * 2, False, True)
 def one(n): FN[n]()
 def flat(name, W, H, seed, mix, top=4.6, hangs=0):
     """a broad stone: where the thick wall stops (its sill, its lintel)"""
@@ -192,11 +195,20 @@ def nest():
     sh = o.mask('M-33 0 L-33 -38 C-33 -58 -18 -70 0 -70 C18 -70 33 -58 33 -38 L33 0 Z', .5); o.a = np.maximum(o.a * np.maximum(sh, 0), a0); paint(o, smooth(-34, -72, o.gy) * hole, (22, 14, 32), .5); C, a = down(o.rgb, o.a); save('nest', C / np.maximum(a, .004)[..., None], a)
 FN['nest'] = nest
 def crack():
-    """STOREY 5: a crack in the inside's wall, the evening behind it; no light on any floor: (0, 0) its middle, 96 high"""
-    o = Sheet(-46, -66, 92, 132, 311); d = 'M6 -50 L1 -41 L3 -33 L-3 -27 L5 -22 L1 -15 L-2 -8 L4 -3 L7 6 L1 12 L3 19 L-3 26 L4 33 L1 41 L2 50'; g = o.groove(d, 3.9, .5); side = np.maximum(o.groove('M5 -22 L13 -28 L16 -38 L22 -43', 1.5, .5), o.groove('M7 6 L15 10 L17 19 L24 25', 1.4, .5)); side = np.maximum(side, o.groove('M-2 -8 L-11 -5 L-14 3 L-20 8', 1.3, .5)); m = np.maximum(g, side)
-    b = lambda q: cv2.GaussianBlur(m, (0, 0), q * S); paint(o, np.clip(b(9) * 3.4, 0, 1), (206, 84, 56), .42); paint(o, np.clip(b(3.) * 2.2, 0, 1), (236, 118, 66), .5); paint(o, np.clip(b(1.5) * 1.8, 0, 1) * (1 - m), (40, 20, 34), .55); paint(o, m, (246, 150, 82)); paint(o, np.clip(cv2.GaussianBlur(np.clip(g - .2, 0, 1), (0, 0), .7 * S) * 1.1, 0, 1) * m, (255, 222, 150), .9)
-    r = np.random.default_rng(313)
-    for _ in range(16): x, y, q = r.uniform(-22, 24), r.uniform(-46, 48), r.uniform(.5, 1.1); paint(o, np.clip(1.5 - np.hypot(o.gx - x, o.gy - y) / q, 0, 1), (255, 214, 150), r.uniform(.3, .75))
+    """STOREY 5: a gap broken through the inside's wall, a finger wide, the evening seen through it, and one soft ray that falls from it on to the wall: (0, 0) its middle, 74 high (thin and branching, it read as lightning; ART-W6)"""
+    o = Sheet(-76, -52, 104, 150, 311); r = np.random.default_rng(317)
+    ys = np.array((-37, -30, -24, -17, -9, -2, 6, 13, 21, 29, 36.)); mid = np.array((3.6, 3., 1.2, 1.8, -.2, .6, -.8, -.2, -2., -1.6, -3.)); half = np.array((.5, 2.6, 3.1, 4.8, 5.2, 6., 5.3, 5.6, 3.7, 2.6, .5))
+    L = [(m - h + r.uniform(-.7, .7), y + r.uniform(-1.6, 1.6)) for m, h, y in zip(mid, half, ys)]; R = [(m + h + r.uniform(-.7, .7), y + r.uniform(-1.6, 1.6)) for m, h, y in zip(mid, half, ys)]
+    path = lambda q: 'M' + ' L'.join(f'{x:.1f} {y:.1f}' for x, y in q) + ' Z'; gap = o.mask(path(L + R[::-1]), .25); inner = o.mask(path([(x + 2.6 + .8 * (k % 2), y + .8) for k, (x, y) in enumerate(L)] + R[::-1]), .25) * gap
+    # (the ray: down to the left, wider and fainter as it goes)
+    u = (o.gy + 8) / 92; c = -2 - 52 * u; w = 7 + 11 * np.clip(u, 0, 1.2); ray = np.clip(1.25 - np.abs(o.gx - c) / w, 0, 1) * smooth(0, .12, u) * smooth(1., .3, u); ray = cv2.GaussianBlur(ray.astype(np.float32), (0, 0), 1.6 * S); paint(o, ray, (246, 160, 92), .3)
+    # (round it the stone is broken: dark, with a warm rim where the light comes past)
+    wide = np.clip(cv2.GaussianBlur(gap, (0, 0), 1.5 * S) * 2.6, 0, 1); paint(o, np.clip(cv2.GaussianBlur(gap, (0, 0), 6 * S) * 1.6, 0, 1), (190, 92, 66), .3); paint(o, wide, (20, 11, 28), .96)
+    for d, q in (('M3.6 -37 L6 -44 L5 -49', 1.7), ('M-3 36 L-6 42 L-4 47', 1.7)): paint(o, o.groove(d, q, .5), (20, 11, 28), .9)  # (cracks that go on in the stone, dark: no light in them)
+    paint(o, gap, (124, 58, 60)); paint(o, gap * smooth(-34, 30, o.gy), (92, 40, 54), .5)  # (the thickness of the wall, on the left, in the light)
+    sky = np.array((255, 196, 118.), np.float32) * (1 - smooth(-30, 34, o.gy))[..., None] + np.array((240, 128, 74.), np.float32) * smooth(-30, 34, o.gy)[..., None]; o.over(sky, inner)
+    paint(o, o.mask('M-4 -6 C0 -9 5 -10 12 -8 L12 -4 C6 -6 1 -4 -4 -2 Z', .4) * inner, (255, 224, 158), .8); paint(o, np.clip(cv2.GaussianBlur(inner, (0, 0), .5 * S) * 1.3, 0, 1) * (1 - inner) * gap, (246, 170, 104), .6)
+    for _ in range(9): v = r.uniform(.1, .7); x, y, q = -2 - 52 * v + r.uniform(-6, 6), 92 * v - 8, r.uniform(.45, .85); paint(o, np.clip(1.5 - np.hypot(o.gx - x, o.gy - y) / q, 0, 1), (255, 220, 160), r.uniform(.25, .55))
     C, a = down(o.rgb, o.a); save('crack', C / np.maximum(a, .004)[..., None], a)
 FN['crack'] = crack
 def marks():
@@ -261,6 +273,6 @@ def greatface():
     for n, w in (('W', 1.), ('C', 0.)): save('gface' + n, grade(C, w, 1.24), a)
 FN['greatface'] = greatface
 if __name__ == '__main__':
-    os.makedirs(OUT, exist_ok=True); todo = sys.argv[2:] or list(FN); L = [n for n in todo if (n[0] in 'WC' and n[1].isdigit()) or n in ('sill', 'cap', 'lintel', 'lamp', 'flame', 'arch', 'leaf', 'crown')]; [FN[n]() for n in todo if n not in L]
+    os.makedirs(OUT, exist_ok=True); todo = sys.argv[2:] or list(FN); L = [n for n in todo if (n[0] in 'WCO' and n[1].isdigit()) or n in ('sill', 'cap', 'lintel', 'lamp', 'flame', 'arch', 'leaf', 'crown')]; [FN[n]() for n in todo if n not in L]
     if L:
         with Pool(4) as p: p.map(one, L)
