@@ -4,8 +4,9 @@
  * way over the room's map (tools/difficulty/brinkMap.ts), so a slip costs it a look, not the play. It knows the answers: it proves that a thumb can do it, not that a child will.
  *   python3 tools/testlink/build.py --toy lean && npx tsx tools/testlink/leanplay.mjs [out dir for pictures] [easy] [--rooms 3,6,arms] [--upright | --sideways] [--say]
  * --road: THE WHOLE LEVEL on one thumb instead (DIRECT-62's 7-57, build.py --toy heavy): from its first door on foot through every room, the rest, the slope and the arms, to the
- * way out, never put anywhere; with one wrong push in rooms 1, 3 and 5. --wrong 1,2 names other rooms; --from 3 begins at that room's door.
+ * way out (app=<port>: in the REAL GAME on a dev server there, `npx vite --port <port>`, with its HUD and its lines, and no toy page needed), never put anywhere; with one wrong push in rooms 1, 3 and 5. --wrong 1,2 names other rooms; --from 3 begins at that room's door.
  */
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import http from 'node:http';
 import os from 'node:os';
@@ -18,10 +19,12 @@ import { LEAN, NAP } from '../../src/game/roller.ts';
 import { lain, pushed, roomMap, route } from '../difficulty/brinkMap.ts';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
-const here = path.dirname(fileURLToPath(import.meta.url)), argv = process.argv.slice(2), road = argv.includes('--road'), toy = road ? 'heavy' : 'lean', dist = path.join(here, `dist-toy-${toy}`), ALL = road ? HEAVY_ROOMS : TOY_ROOMS, ROOMS = ALL.filter((r) => r.hollow), say = argv.includes('--say'), easy = argv.includes('easy');
-const list = (k) => (argv.includes(k) ? argv[argv.indexOf(k) + 1].split(',') : null), only = list('--rooms'), from = Math.max(0, ROOMS.findIndex((r) => r.n === list('--from')?.[0])), wrong = list('--wrong') ?? (road ? ['1', '3', '5'] : ['2']), out = argv[0] && !argv[0].startsWith('--') && argv[0] !== 'easy' ? argv[0] : path.join(os.tmpdir(), 'leanplay');
-if (!fs.existsSync(path.join(dist, 'index.html'))) { console.log('no page: python3 tools/testlink/build.py --toy ' + toy); process.exit(1); }
+const here = path.dirname(fileURLToPath(import.meta.url)), argv = process.argv.slice(2), road = argv.includes('--road'), toy = road ? 'heavy' : 'lean', dist = path.join(here, `dist-toy-${toy}`), ALL = road ? HEAVY_ROOMS : TOY_ROOMS, ROOMS = ALL.filter((r) => r.hollow), say = argv.includes('--say'), easy = argv.includes('easy'), app = argv.find((q) => q.startsWith('app='))?.slice(4);
+const list = (k) => (argv.includes(k) ? argv[argv.indexOf(k) + 1].split(',') : null), only = list('--rooms'), from = Math.max(0, ROOMS.findIndex((r) => r.n === list('--from')?.[0])), wrong = list('--wrong') ?? (road ? ['1', '3', '5'] : ['2']), out = argv[0] && !argv[0].startsWith('--') && argv[0] !== 'easy' && !argv[0].startsWith('app=') ? argv[0] : path.join(os.tmpdir(), 'leanplay');
+if (app && (!road || from)) { console.log('app=<port> plays the whole road from its first door: --road, and no --from'); process.exit(1); }
+if (!app && !fs.existsSync(path.join(dist, 'index.html'))) { console.log('no page: python3 tools/testlink/build.py --toy ' + toy); process.exit(1); }
 fs.mkdirSync(out, { recursive: true });
+const lessons = app ? execFileSync('npx', ['tsx', '-e', "import './src/game/headlessDom.ts'; import('./src/game/lessons.ts').then((l) => console.log(JSON.stringify(Object.keys(l.LESSONS))))"], { cwd: path.join(here, '../..') }).toString().trim() : '';
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2' };
 const srv = http.createServer((q, r) => {
   const f = path.join(dist, decodeURIComponent(q.url.split('?')[0]).replace(/^\/$/, '/index.html'));
@@ -35,13 +38,15 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
   const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1, isMobile: true, hasTouch: true }), page = await ctx.newPage(), errs = [];
   await ctx.route(/script\.google\.com/, (r) => r.abort());
   page.on('pageerror', (e) => errs.push(e.message));
+  // (whoever comes to World 7 has had the first-time lessons. As ENG-W7DIG's level76play.mjs)
+  if (app) await page.addInitScript(([set, had]) => { window.__toy = { engine: () => (typeof window.__engine === 'function' ? window.__engine() : null) }; localStorage.setItem('sloth_difficulty', set); localStorage.setItem('sloth_lessons', had); }, [easy ? 'easy' : 'normal', lessons]);
   let row = 0;
   /** he and the stones of this room, px from its left end and over its floor */
   const S = () => page.evaluate((row) => {
     const e = window.__toy.engine(), p = e.player, f = e.pieces.find((q) => q.kind === 'roller'), n = row; row = f.rows.findIndex((q, i) => q.hollow && f.rows.slice(0, i).filter((z) => z.hollow).length === n); // (a room of big ones only is none to be done)
     const l = f.rows[row], X = l.edges.bounds[0], F = l.edges.base, a = l.edges.arms, o = f.arms[row];
     const st = f.stones.filter((q) => q.row === row).map((q) => ({ id: q.s.id, k: q.r.phase, loose: q.r.loose, gone: q.r.gone, lost: q.r.lost >= 0, mid: q.r.x + q.s.size / 2 - X, up: F - q.r.y - q.s.size, size: q.s.size }));
-    return { gt: e.gameTime, x: p.x - X, up: F - p.y, g: p.grounded, c: !!p.climbing, v: p.vx, st, L: st.find((q) => q.id === 'little'), open: f.ways[row].k >= 1, laughs: f.log.filter((q) => q.what === 'laugh').length, arms: a && { x: a.x - X, up: F - a.floor, lift: o.lift, shut: o.shut, k: o.k }, done: !!document.querySelector('.ft-again') };
+    return { gt: e.gameTime, x: p.x - X, up: F - p.y, g: p.grounded, c: !!p.climbing, v: p.vx, st, L: st.find((q) => q.id === 'little'), open: f.ways[row].k >= 1, laughs: f.log.filter((q) => q.what === 'laugh').length, arms: a && { x: a.x - X, up: F - a.floor, lift: o.lift, shut: o.shut, k: o.k }, done: !!document.querySelector('.ft-again') || !!e.exitOn, hp: e.player.hp, set: e.easy };
   }, row);
   const until = async (fn, s, what) => { let q; for (const end = Date.now() + s * 1000; Date.now() < end; await page.waitForTimeout(12)) { q = await S(); if (fn(q)) return q; } if (what) throw new Error(`${what}: ${JSON.stringify(q).slice(0, 420)}`); return q; };
   // ── one thumb
@@ -128,8 +133,8 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
   for (const [i, room] of ROOMS.entries()) {
     if (only && !only.includes(room.n) || road && i < from) continue;
     try {
-      if (!road || i === from) { await page.goto(`http://127.0.0.1:${srv.address().port}/`); await page.waitForFunction(() => window.__toy?.engine?.()?.player?.grounded, null, { timeout: 60000 }); }
-      if (!road) await pick(i); else { if (i === from && easy) await setEasy(); if (i === from && from) { await page.tap('.ft-chip'); await page.waitForTimeout(150); await page.locator('.ft-pick > button').nth(ALL.indexOf(ROOMS[from])).tap(); await page.waitForTimeout(500); } row = i; await toDoor(); await page.screenshot({ path: `${out}/door-${room.n}-${name}.png` }); }
+      if (!road || i === from) { await page.goto(app ? `http://127.0.0.1:${app}/?fixture=heavy` : `http://127.0.0.1:${srv.address().port}/`, { timeout: 180000 }); await page.waitForFunction(() => window.__toy?.engine?.()?.player?.grounded, null, { timeout: 120000 }); if (app) await page.waitForTimeout(1500); }
+      if (!road) await pick(i); else { if (i === from && easy && !app) await setEasy(); if (i === from && from) { await page.tap('.ft-chip'); await page.waitForTimeout(150); await page.locator('.ft-pick > button').nth(ALL.indexOf(ROOMS[from])).tap(); await page.waitForTimeout(500); } row = i; await toDoor(); await page.screenshot({ path: `${out}/door-${room.n}-${name}.png` }); }
       const q0 = await S(), laughed = q0.laughs, t = Date.now(), sec = () => `${((Date.now() - t) / 1000).toFixed(0)} s`; let pushes = 0;
       if (!room.arms) {
         if (wrong.includes(room.n)) {
@@ -158,7 +163,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
         console.log(`${name.padEnd(8)} the slope in ${slope}; the arms: he was ${before.L.k === 'roll' ? 'there before it' : 'late'}, the word ${word.toFixed(1)} s after the bump; out in ${sec()}; by the game's own clock ${((await S()).gt - q0.gt).toFixed(0)} s`);
       }
     } catch (e) { bad++; console.log(`${name.padEnd(8)} room ${room.n} FAILED: ${e.message.slice(0, 600)}`); await page.screenshot({ path: `${out}/failed-${room.n}-${name}.png` }).catch(() => {}); await lift().catch(() => {}); if (road) break; }
-    if (road && i === ROOMS.length - 1) console.log(`${name.padEnd(8)} THE WHOLE ROAD, first door to the way out: ${((Date.now() - began) / 1000).toFixed(0)} s`);
+    if (road && i === ROOMS.length - 1) { const z = await S(); console.log(`${name.padEnd(8)} THE WHOLE ROAD, first door to the way out: ${((Date.now() - began) / 1000).toFixed(0)} s, ${z.set ? 'Easy' : 'Normal'}${app ? ', in the real game' : ''}, ${z.hp} hearts at the end`); }
   }
   if (errs.length) { bad++; console.log(name, 'page errors:', errs.join(' | ').slice(0, 400)); }
   await ctx.close();
