@@ -3,6 +3,21 @@
 Design: SCOUT-W7's (`t-w7-scout`, w7-4-two-heads). Data: `src/game/direct/level74.ts`. Page: `python3 tools/testlink/build.py --toy way`; in the real game: `?fixture=level74`.
 Pictures: `real-game-upright.jpg`, `real-game-sideways.jpg` (the real game, a late hand by touch, from the first head to the door).
 
+## Slow players on floor 18 (ENG-BOTS2's find, 12-23)
+
+ENG-BOTS2 found that whoever thinks two seconds before every lean never leaves floor 18 on Normal. **That was my scripted hand, not the floor.** To hop over to the other head it leaned and jumped, but the lean woke the head it stood on, it thought afresh at that and let go after one step (1/30 s), so it never got across, and with slow answers it did so for ever. The hand now holds the hop for up to 0.4 s, as a thumb does. Nothing in the game was changed.
+
+New hand `slow`: two to four seconds before every word, one in five on a landing the wrong way; it is in the level's test (3 rides a setting).
+
+| first head to the door, 40 rides each, all 40 out | time | on floor 18 | he takes them back there |
+|---|---|---|---|
+| Normal: sure / ordinary / child | 121 / 132 / 167 s | 8 / 12 / 22 s | 0 / 0.6 / 1.1 |
+| Easy: ordinary / child | 140 / 163 s | 12 / 16 s | 0.2 / 0.5 |
+| **Normal, slow** | 292 s | **139 s** | **7.3** |
+| Easy, slow | 211 s | 57 s | 2.4 |
+
+**What is left:** seven yawns are too many for a slow child on Normal. The eye stays open 0.5 s longer after each miss. TRIED in a copy only, not in the game: the first miss adds 0.5 s as now, the second 1.5, the third 2.5 and so on. Slow on Normal: 292 -> 222 s, 7.3 -> 3.4 yawns; slow on Easy 211 -> 203 s, 2.4 -> 2.0; ordinary (0.55) and child (1.1) as they were; 40 of 40 out each. It is ENG-W6BASKET's rule and the lead's call.
+
 ## After READ-1's cold play: the lead's six (1ac4612d5)
 
 | | What stands now | Proof |
@@ -24,7 +39,7 @@ Also: a waiting head that he leaves shuts its eyes and comes after him (ENG-W6BA
 
 Wrong ends, ordinary: 1.95 a ride, 35 of 40 at least one (the lead's aim 1.5 to 2). Whole level by touch, flick, late hand on the floors: 224 s upright, 215 sideways, 0 hearts, 0 page errors. Draw check: 7-4 and 7-6 pass.
 
-**Left out or not known:** nobody has played this version; floors, long walls and the house's vines are gray; a punch does nothing to a club; the speed ENG-LIGHT measured (the slide and the tower are over the bar upright) is not touched; the whole suite is not run on this hash; clip and paint checks neither.
+**Left out or not known:** nobody has played this version; floors, long walls and the house's vines are gray; a punch does nothing to a club; the speed ENG-LIGHT measured (the slide and the tower are over the bar upright) is not touched; the whole suite is running on this hash; clip and paint checks neither.
 
 ---
 # Before READ-1 (kept as it was written)

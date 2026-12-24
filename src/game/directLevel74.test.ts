@@ -67,6 +67,10 @@ test("A WALL WHERE ANYBODY COULD LEAP OUT (ENG-W6BASKET's rule): at the closed e
   }
 });
 
+test('WHO THINKS TWO TO FOUR SECONDS BEFORE EVERY WORD, and says one in five on a landing wrong, still comes out: no floor goes round for ever (ENG-BOTS2)', () => {
+  for (const s of BOTH) for (const seed of [1, 2, 3]) { const q = ride74(s, 'slow', false, seed, 600); assert.ok(q.out, `${s}, ${seed}: ${q.at}`); }
+});
+
 test('THE BOTTOM: both bodies whole, any hand goes up by their palms and their vine to the broken edge and out along it (stand-in heads)', () => {
   for (const s of BOTH) for (const who of ['sure', 'late'] as const) { const t = out74(s, who); assert.ok(t < 40, `${s}, ${who}: ${t}`); }
 });
