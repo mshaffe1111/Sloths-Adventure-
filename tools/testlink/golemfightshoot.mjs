@@ -1,7 +1,7 @@
 /**
- * THE GOLEM'S FIGHT BY A FINGER (7-10; DIRECT-65): node tools/testlink/golemfightshoot.mjs <out dir> [up|side] [normal|easy] [dies|dies3] [pad] [small] [lost]
+ * THE GOLEM'S FIGHT BY A FINGER (7-10; DIRECT-65): node tools/testlink/golemfightshoot.mjs <out dir> [up|side] [normal|easy] [dies|dies3] [pad] [small] [lost] [wall]
  * On the built page (build.py --toy golemfight), real touch events in real time: he plays, knocks, is gone, hops the wave; then makes his holes and knocks below; then lays his sentences, stands still and lets the giant finish. It looks where Pokey is and
- * steers as a hand does; what it does to the game goes through the glass. `dies`: he stands at the rune till his hearts are gone, twice over, and must come back to the same round; `dies3` the same in round three. `pad`: on the thumb pad and its buttons; `small`: on a 320 x 568 phone; `lost`: in the third sentence he lays his line along the floor, stands in it, and then goes where the light is.
+ * steers as a hand does; what it does to the game goes through the glass. `dies`: he stands at the rune till his hearts are gone, twice over, and must come back to the same round; `dies3` the same in round three. `pad`: on the thumb pad and its buttons; `small`: on a 320 x 568 phone; `lost`: in the third sentence he lays his line along the floor, stands in it, and then goes where the light is. `wall`: below, till the left place is lit, he only ever knocks from the left wall, his face to it.
  */
 import fs from 'node:fs';
 import http from 'node:http';
@@ -9,7 +9,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 const { chromium } = createRequire(import.meta.url)('playwright');
-const [out, how = 'up', set = 'normal', ...rest] = process.argv.slice(2), dies = rest.find((q) => q.startsWith('dies')), pad = rest.includes('pad'), small = rest.includes('small'), lost = rest.includes('lost'), dist = path.join(path.dirname(fileURLToPath(import.meta.url)), 'dist-toy-golemfight');
+const [out, how = 'up', set = 'normal', ...rest] = process.argv.slice(2), dies = rest.find((q) => q.startsWith('dies')), pad = rest.includes('pad'), small = rest.includes('small'), lost = rest.includes('lost'), wall = rest.includes('wall'), dist = path.join(path.dirname(fileURLToPath(import.meta.url)), 'dist-toy-golemfight');
 fs.mkdirSync(out, { recursive: true });
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg' };
 const srv = http.createServer((q, r) => { const f = path.join(dist, decodeURIComponent(q.url.split('?')[0]).replace(/^\/$/, '/index.html')); if (!f.startsWith(dist) || !fs.existsSync(f)) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'content-type': TYPES[path.extname(f)] ?? 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
@@ -56,7 +56,8 @@ for (let k = 0; k < 14; k++) {
   s = await st(); if (s.part === 'after') break;
   if (s.y < 1310) { await go(mid(s.whole.indexOf(false))); await till((q) => q.y > 1500, 1500); continue; }
   const want = (set === 'easy' ? [0, 4] : [0, 2, 4]).filter((i) => !s.broken[i]), lit = (i) => [i - 1, i, i + 1].some((q) => s.whole[q] === false), to = want.filter(lit).sort((a, z) => Math.abs(mid(a) - s.x) - Math.abs(mid(z) - s.x))[0];
-  if (to !== undefined) { await go(mid(to)); await tap(); await go(mid(to === 4 ? 3 : to + 1) + (to === 4 ? -20 : 24)); await wait(400); if (k < 2) await shot('knock-below'); await till((q) => !q.due); if (k < 2) await shot('it-reaches-in'); }
+  if (wall && !s.broken[0]) { await go(380, 1500); await face(-1); await tap(); await go(mid(2)); await wait(400); await shot(`from-the-wall-${k}`); await till((q) => !q.due); await shot(`it-came-${k}`); }
+  else if (to !== undefined) { await go(mid(to)); await tap(); await go(mid(to === 4 ? 3 : to + 1) + (to === 4 ? -20 : 24)); await wait(400); if (k < 2) await shot('knock-below'); await till((q) => !q.due); if (k < 2) await shot('it-reaches-in'); }
   else { const i = want[0] ? want[0] - 1 : 1; await go(mid(i)); await hop(); await wait(450); await go(mid(i + 1) + 30); await till((q) => !q.whole[i]); await wait(700); await shot('second-hole'); }
 }
 await wait(350); await shot('he-laughs'); await say('all lit'); await wait(1900); await shot('lifts-him-out'); s = await till((q) => q.part === 'three', 8000); await wait(300); await shot('round-three'); await say('round three');

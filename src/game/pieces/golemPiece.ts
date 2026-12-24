@@ -121,6 +121,8 @@ export class GolemPiece extends CopyHandPiece {
     this.wasDown = below;
     if (two && H) for (const q of due) if (below.has(q) && q.at - it.t < COPY.goes + dt) q.y = H.fromAbove(q.k, q.k === 'punch' ? q.x + q.f * COPY.fist : q.x) ? F0 : F0 + this.fight.row.under!.deep;
     super.step(dt, host);
+    // (he has come down for nothing too often: this time his fist goes to the place itself, and the ring on the floor with it, from the start)
+    if (two && H?.helps) for (const q of it.todo) if (q.k === 'punch' && !due.includes(q) && q.y > F0 + 60) { const x = it.comesAt(q), to = H.aim(x); if (to !== x) { q.x += to - x; this.told.push({ t: it.t, what: 'he is helped' }); } }
     // (what has left the list has landed, in its order; he can be hit by one of them at the most)
     const landed: Landed[] = due.filter((q) => !it.todo.includes(q)).map((q) => ({ k: q.k, x: q.x, f: q.f, hit: false, did: q.t, at: it.t }));
     if (landed.length && it.count.oofs > oofs) (landed.find((q) => Math.abs(it.comesAt(q) - p.x) < COPY.hits + 8) ?? landed[0]).hit = true;

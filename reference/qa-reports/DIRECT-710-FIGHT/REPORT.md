@@ -175,3 +175,13 @@ Picture: `after-the-lead-played.jpg`: a cold start on a slow net, before and aft
 - Played by finger in the real app after this: sideways Normal and upright Easy, whole, no page error.
 
 - **The number coins** (SCOUT-W6's sweep; written 3:06 PM ET): round gold stones now, the number cut in, in the game's own font (`gold-stones.jpg`). His other two points, the dark panels over the side walls upright and the straight cuts, are in the walls' paint: ART-W6.
+
+## Round two could be stuck for good (the lead's play, Easy sideways by flick, 3:44 PM ET 12-24; written 3:35 PM ET)
+
+Picture: `from-the-wall.jpg` (he only ever knocks from the left wall: nothing lights, the slab over it gives way, the next blow lights the place).
+
+- **Why.** The fist comes down 28 px ahead of where Pokey stood. At the left wall he stands at x 392, facing it: the fist lands at 364, the place is at 410, 46 px off, and only LESS than 46 counted, on Easy as on Normal. The fist's picture lay over the place's edge. (I could not repeat the lead's run itself: the same script went through twice for me, on both trees. I found it from the numbers.)
+- **And worse:** a child who only ever knocks, from anywhere, never got through at all, on either setting: after 150 s and 46 to 69 knocks still there. The second hole needs a hop, and nothing brought him to it.
+- **(a), (b)** A blow whose picture touches the place lights it: 72 px, on both settings (the fist reaches 42 to each side, the place 30). From the wall too, whichever way he faces.
+- **(c)** Nothing helped before. Now the giant helps after 2 blows running for nothing on Easy, 4 on Normal (two quick knocks are one). In the light his fist goes to the nearest place he can reach, and its ring on the floor with it from the start. In the dark the slab he knocks on gives way. Where no place is in reach at all, the nearest slab that opens the way to one does. A slab that falls so costs no heart.
+- **Now:** who only ever knocks, from either wall, the middle or anywhere: Easy 21 to 40 s, Normal 31 to 56 s, no heart lost (30 plays each; in the tests). By finger on the built page, Easy sideways by flick, only from the left wall: through, 99 s in all, five hearts (`golemfightshoot.mjs <out> side easy wall`).
