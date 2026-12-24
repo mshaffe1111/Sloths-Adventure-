@@ -2,14 +2,14 @@
 
 STATE, 6:05 PM: on World 6's last base 112f92b07. The road is done and the lead has played it whole, both ways up, and accepted it as a road and as a picture (4:29 PM ET, 12-23). Level: `src/game/direct/level68.ts`; its test: `src/game/directLevel68.test.ts` (12).
 
-## After READ-1's finds, 9:50 PM ET, 12-23 (newest; it wins over what stands below)
+## After READ-1's finds, 9:47 PM ET, 12-23 (newest; it wins over what stands below)
 On ENG-W6A's b0ad9adb0. Hearts: 72 plays (child and kid by default, pad and touch, seeds 1 to 12, Normal), all home, 25 hearts in all.
 
 | Find | Was | Is |
 |---|---|---|
 | The gray over the way on | he fell from the crux onto a ledge 10 px over the gray; the way on hung 34 px under it: four hearts and a life | the gray goes down with him (`tidePiece.ts` `goesDown`): when he stands or hangs lower and it is nearer than half its gap, it sinks to its whole gap under him, 260 px/s; at once when he is put back. A fall into it costs what it did |
 | The cracked log, x 745, up 2366 | gone half a minute when he came round again | sound, and 50 px longer: with both jumps he flew over it. No floor under it: from that floor he lost more hearts than by the hops |
-| The leap to the crux's liana | 17 hearts in 36 plays; 117 of 320 leaps at any moment caught it | two lianas hold each other still: 311 of 320, 2 hearts in 36 plays |
+| The leap to the crux's liana | 17 hearts in 36 plays; 117 of 320 leaps at any moment caught it | two lianas hold each other still: 311 of 320, and no heart lost at that leap in 72 plays (3 were lost beside it, by who leapt from the top of the broken tree) |
 | The same leap at beat 6's second hold (nobody had asked) | 155 of 240 | two lianas: 227 of 240 |
 
 - The other three cracked branches: with all of them gone he gets onto the pale root over them, and from it past the bird, by buttons, both settings. A test asks that every cracked branch has such a root over it.
