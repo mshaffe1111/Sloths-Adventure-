@@ -9,7 +9,8 @@ const b = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
 await Promise.all([['up', 390, 844], ['side', 844, 390]].filter((q) => !process.argv[2] || process.argv[2] === 'both' || q[0] === process.argv[2]).map(async ([n, W, H]) => {
   const ctx = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }), page = await ctx.newPage(); page.on('crash', () => console.log(n, 'CRASH')); page.on('close', () => console.log(n, 'closed')); page.on('pageerror', (e) => console.log(n, 'PAGEERROR', e.message.slice(0, 300)));
   await page.addInitScript(() => { window.ENG = () => (typeof window.__engine === 'function' ? window.__engine() : window.__engine); });
-  await page.goto(URL79 + '?fixture=golem-hall');
+  await page.goto(URL79 + '?fixture=golem-hall', { timeout: 120000 });
+  if (process.env.REAL) { await page.waitForFunction(() => window.__play, null, { timeout: 90000 }); await page.waitForTimeout(2500); console.log(n, 'real 7-9', process.env.REAL, await page.evaluate(async (set) => { const D = await import('/src/game/difficulty.ts'); D.setDifficulty(set); window.__play('7-9'); await new Promise((r) => setTimeout(r, 4000)); return 'set'; }, process.env.REAL)); }
   await page.waitForFunction(() => window.ENG?.()?.pieces?.some((q) => q.kind === 'hall') && window.ENG().player.grounded, null, { timeout: 60000 });
   await page.evaluate(async (PET) => {
     const M = await import('/src/game/hall.ts'), B = await import('/src/game/brow.ts');
@@ -46,9 +47,9 @@ await Promise.all([['up', 390, 844], ['side', 844, 390]].filter((q) => !process.
     await page.waitForTimeout(12);
   } })().catch((e) => console.log(n, 'HAND', e.message.slice(0, 200)));
   const t0 = Date.now(); let k = 0, last = -1, end = 0;
-  while (Date.now() - t0 < 200000) {
+  while (Date.now() - t0 < 420000) {
     const q = await page.evaluate(() => { const e = window.ENG(), h = e.pieces.find((q) => q.kind === 'hall'); return { t: e.gameTime, now: h?.inBrow ? 9 : h?.now, over: e.isGameOver || e.isVictory || e.over, done: h?.brow?.run.done ?? 0, text: [...document.querySelectorAll('#root *')].filter((q) => q.children.length === 0 && q.textContent.trim()).map((q) => q.textContent.trim()).join(' | ').slice(0, 160) }; });
-    if (q.now !== last) { console.log(n, q.t.toFixed(1), 'hall', q.now, q.text); last = q.now; }
+    if (q.now !== last) { console.log(n, q.t.toFixed(1), 'hall', q.now, q.text, await page.evaluate(() => window.ENG().currentStage.config.id + ' easy ' + window.ENG().pieceHost.easy)); last = q.now; }
     if (S && k % 3 === 0) await page.screenshot({ path: `${S}${n}-${String(k / 3).padStart(2, '0')}.jpg`, type: 'jpeg', quality: 80 }); k++;
     if (q.done && !end) { end = Date.now(); console.log(n, 'whole at', q.t); console.log(TAG, PET ? 'petals' : 'calm', n, await page.evaluate(() => { const h = window.ENG().pieces.find((q) => q.kind === 'hall'), t = window.ENG().gameTime; return `at ${t.toFixed(1)} s: thumb off ${window.__off.toFixed(1)} s = ${(100 * window.__off / t).toFixed(0)} in 100 so far, longest ${window.__long.toFixed(1)}, petals ${h.caught}, slides ${h.brow.run.lost}; ` + Object.entries(window.__why).sort((a, b) => b[1] - a[1]).map(([k, v]) => k + ' ' + v.toFixed(1)).join('; '); })); }
     if (end && Date.now() - end > 22000) { console.log(TAG, PET ? 'petals' : 'calm', n, 'after the end:', q.text); over = true; await hand; break; }

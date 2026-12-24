@@ -1,3 +1,45 @@
+# 3:20 PM, 12-24: 7-9 IN STONE, LOOKED AT AND CURED BY ITS BUILDER
+
+**c20c190c10b3f6f8dee13de1c1f9307ed3f9010a**, one commit on t-eng-w6a 22391befcfd31e16ea59644569a7a4383a05a7ea; it merges without a conflict into 05dd587e75. To fetch it:
+
+    git fetch origin t-direct-59 t-eng-w6a && git show origin/t-direct-59:reference/qa-reports/ENG-W7HALLS/w7hold-2.bundle > /tmp/w7hold-2.bundle && git fetch /tmp/w7hold-2.bundle w7hold-2
+
+**What a player saw that was wrong, now cured** (drawing only, but for the last):
+1. The long fingers at the ends of a ride vanished as the floor landed and grew again. They hold through the landing and fold away once.
+2. A ride's petals changed their kind as they swayed, and were small. One pink blossom, bigger on a ride.
+3. A hard black box stood at the stair of hall 4. The whole picture goes dark, as at the doors.
+4. Lying down, sky showed past the end of the wall: right of hall 8, and left of the great face each time it is shown whole. Measured (the halls at 667, 844 and 932 px wide, the face at 844 and 932): the house now goes on past every edge.
+5. The house drew a third more than is seen (ART-W6's find). Out.
+6. "Try over here." came up in hall 8 on Easy and pointed at the way in. A piece may now say it `helps` him itself, and then the guide's stuck watch is quiet (one line in engine.ts).
+
+**Trap finder** (DIRECT-64's stricter one, 35354f2a57; Normal and Easy; `trapfinder.txt`): the level whole and each hall and the face alone. The whole level says "nothing", but it only ever gets round hall 1 (32 places): a finder that solves no room does not pass a door that wants all four. So each hall alone is what counts. All clean but one line:
+> hall 8, floor three, 12 places: 0 plain moves out, 0 of 24 wild runs out
+
+**It is not a trap in the game.** The finder sets him on that floor from nowhere, with every piece back at its start. In the game he gets there alone only by a fall through a hole, and the fall lays the open hand that lifts him back. Tried (`wild79.test.ts.txt`, the real engine): any thumb for 4 to 44 s in halls 6, 7 and 8, broken off anywhere, then a hand that wants out. 598 runs, 598 out by the door, the longest 31 s; 68 of them began alone on that very floor. By the rule itself, each hall in every way it can come to lie: locked in, 0.
+
+**Flags, hearts and finds: 7-9 has none**, on either setting, by plan (each door is the place a lost life brings him back to). What hangs in it is petals, and they are drawn after the house, the hands and the sentries.
+
+**Played on the registered 7-9 with real touches, petals on.** No heart lost and no page error in any of the four:
+
+| | on the card | thumb off | longest | petals |
+|---|---|---|---|---|
+| Normal, upright | 2:08 | 42.7 s | 2.2 s | 59 |
+| Normal, sideways (before the last cures) | 2:29 | 50.7 s | 2.5 s | 58 |
+| Easy, upright (before the last cures) | 2:20 | 41.2 s | 1.9 s | 52 |
+| Easy, sideways | 2:21 | 55.1 s | 2.8 s | 62 |
+
+The two later plays were on this hash but for how far the wall beside the face goes (cure 4), which they showed me.
+
+**CHECKED on c20c190c1:** types; 27 tests (face, view, stone, backdrops); draw check PASS of 7-59 (the level whole) and the face alone, both ways up; clip check PASS (82 known, 0 new; 16 minutes, alone on the machine; a first run was cut off by my own time limit and counts for nothing).
+**CHECKED just before the wall beside the face was lengthened** (nothing else differs): 162 tests of the halls, the face, the guide and the stuck watch. Before that, on ef3eeca1d: paint check of 7-9 PASS.
+**The whole test set, NOT finished:** it ran on fb9e809ec, an older tree, and my two-hour limit stopped it after 3,099 tests: 3,093 green, 6 red. None names 7-9. Two were red on the bare base too (7-8's random layouts; the old climbs). The other four name 7-8: no heart at its flag, no find, flowers out of reach. I did not run those four on the base, nor anything of this on the tree of now.
+
+**Polish check** (stills looked at, `final-upright.jpg`, `final-sideways.jpg`): a hand that can go has the gold rim, a sign and long fingers, a plain floor is a slab: told apart at a glance, both ways up. Every face stands clear, but in halls 6 and 8 the fingers of the hand over it touch its forehead till that hand has gone down. The dark shafts are black and never look like a floor.
+**Rough, left:** the lesson "Flick up to hop up or over." stands over the first two halls on a first save. On the longest phones, lying down, the face is a little right of the middle while it is shown whole (the level ends there; about 6 in 100 of the width at 932 px).
+**Learned:** look at the widest view of a room at its both ends, on the longest phone: a drawn house has an end. And a finder that puts pieces back and sets him down can name a place no play makes: play it from the door before believing it, or before waving it off.
+
+---
+
 # 1:25 PM, 12-24: for whoever measures his way in px
 
 **f11f348d5eda4b11e778d70bd85507ab4f21f271**, one commit on 62f16587d87d2c59d5e14cd86b53385dc6ad3ecf (`w7halls-4.bundle` holds all). `hallDoorsThrough(stage)` in `src/game/hallView.ts`: for each door, from where to where it carries him. The halls stand 2,400 px apart and what lies between is wall.
