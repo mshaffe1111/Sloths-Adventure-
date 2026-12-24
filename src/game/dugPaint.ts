@@ -28,21 +28,21 @@ export function runOn(g: G, n: 'earth' | 'back', x: number, y: number, w: number
 }
 /** the ground beside the hall ends in a ragged edge, as at a cliff: the hall's earth goes on over it and fades into it, so wide (px) */
 export const JOIN = { wide: 96, whole: 0.42, under: 14 } as const;
-const strips: Record<'l' | 'r', { c: HTMLCanvasElement; at: string } | null> = { l: null, r: null };
-/** ... from x (the hall's own edge) outward, y to y + h; laid once for each side, and anew with the earth */
-export function joinOn(g: G, side: 'l' | 'r', x: number, y: number, h: number, ox: number, oy: number, v: Box) {
-  const p = HALL.part('earth'); if (!p || typeof document === 'undefined') return;
-  const [W, row] = RUNS.earth, H = 2 * row, kx = p.c.width / W, ky = p.c.height / row, w = JOIN.wide, left = side === 'r' ? x : x - w; if (left > v.x1 || left + w < v.x0) return;
-  const at = `${HALL.epoch} ${HALL.dyed}`; let q = strips[side];
+const strips = new Map<string, { c: HTMLCanvasElement; at: string }>();
+/** ... from x (the hall's own edge) outward, y to y + h; laid once for each side, and anew with the earth. `of` 'back': the old wall behind him, which ends in the open air so */
+export function joinOn(g: G, side: 'l' | 'r', x: number, y: number, h: number, ox: number, oy: number, v: Box, of: 'earth' | 'back' = 'earth') {
+  const p = HALL.part(of); if (!p || typeof document === 'undefined') return;
+  const [W, row] = RUNS[of], H = 2 * row, kx = p.c.width / W, ky = p.c.height / row, w = JOIN.wide, left = side === 'r' ? x : x - w; if (left > v.x1 || left + w < v.x0) return;
+  const at = `${HALL.epoch} ${HALL.dyed} ${(((left - ox) % W) + W) % W}`; let q = strips.get(of + side);
   if (!q || q.at !== at) {
     const c = q?.c ?? document.createElement('canvas'), s = c.getContext('2d'); if (!s) return; c.width = Math.round(w * kx); c.height = 2 * p.c.height;
     for (const k of [0, 1]) {
-      const h = p.c.height, from = ((((left - ox - (k * W) / 2) % W) + W) % W) * kx, first = Math.min(c.width, p.c.width - from);
+      const h = p.c.height, from = ((((left - ox - (of === 'earth' ? (k * W) / 2 : 0)) % W) + W) % W) * kx, first = Math.min(c.width, p.c.width - from);
       s.drawImage(p.c, from, 0, first, h, 0, k * h, first, h); if (first < c.width) s.drawImage(p.c, 0, 0, c.width - first, h, first, k * h, c.width - first, h);
     }
-    const f = s.createLinearGradient(side === 'r' ? 0 : c.width, 0, side === 'r' ? c.width : 0, 0); f.addColorStop(0, '#000'); f.addColorStop(JOIN.whole, '#000'); f.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    const f = s.createLinearGradient(side === 'r' ? 0 : c.width, 0, side === 'r' ? c.width : 0, 0); f.addColorStop(0, '#000'); f.addColorStop(of === 'earth' ? JOIN.whole : 0, '#000'); f.addColorStop(1, 'rgba(0, 0, 0, 0)');
     s.globalCompositeOperation = 'destination-in'; s.fillStyle = f; s.fillRect(0, 0, c.width, c.height); s.globalCompositeOperation = 'source-over';
-    strips[side] = q = { c, at };
+    strips.set(of + side, (q = { c, at }));
   }
   const y0 = Math.max(y, v.y0), y1 = Math.min(y + h, v.y1);
   for (let Y = oy + Math.floor((y0 - oy) / H) * H; Y < y1; Y += H) { const a = Math.max(y0, Y), b = Math.min(y1, Y + H); if (b > a) g.drawImage(q.c, 0, (a - Y) * ky, q.c.width, (b - a) * ky, left, a, w, b - a); }
@@ -59,6 +59,11 @@ export const crown = (g: G, X: number, y: number) => HALL.put(g, 'crown', X, y);
 export function dawn(g: G, x: number, y: number, w: number, h: number) {
   const p = HALL.part('dawn'), q = HALL.part('spill'), k = h / 70; if (!p || !q || w <= 0) return;
   g.drawImage(p.c, x, y, w, h); g.drawImage(q.c, x + w, y + q.y * k, q.w * k, q.h * k);
+}
+/** stones and roots from a rock's underside over x, w wide */
+export function underside(g: G, x: number, y: number, w: number) {
+  const p = HALL.part('under'); if (!p) return;
+  for (let a = 0; a < w; a += p.w) { const b = Math.min(p.w, w - a), k = p.c.width / p.w; g.drawImage(p.c, 0, 0, b * k, p.c.height, x + a + p.x, y + p.y, b, p.h); }
 }
 /** the sides of one open square: `floor` under it, `roof` over it, a wall at its `left` and `right`. A roof first, then the walls, then the floor he stands on, over both */
 export function sides(g: G, X: number, Y: number, open: { floor: boolean; roof: boolean; left: boolean; right: boolean }) {

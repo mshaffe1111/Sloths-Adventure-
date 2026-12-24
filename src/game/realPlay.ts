@@ -213,6 +213,14 @@ export class RealPlay {
     if (e.cast) this.castAtStart = (e.enemies as Array<Record<string, unknown>>).map((en) => [en, Object.fromEntries(Object.entries(en).filter(([k, v]) => k !== 'kit' && (v === null || typeof v !== 'object')))] as const);
   }
 
+  /** THE FIRST-TIME LESSONS, as a brand-new save gets them: they are stubbed out here as cosmetic, so no test of a level could see one land. From here on they are asked as in the game, and each is
+   *  noted as it comes, with where he was. (DIRECT-61: "Reach the shrine" came over the ten chairs of 7-3, and nothing saw it) */
+  teaches(): Array<{ id: string; x: number; y: number; t: number }> {
+    const e = this.e, got: Array<{ id: string; x: number; y: number; t: number }> = [];
+    delete e.lessonTick; e.lessonSeen = new Set(); e.callbacks.onLesson = (id: string) => got.push({ id, x: e.player.x, y: e.player.y, t: e.gameTime });
+    return got;
+  }
+
   private castAtStart: ReadonlyArray<readonly [Record<string, unknown>, Record<string, unknown>]> = [];
 
   /**

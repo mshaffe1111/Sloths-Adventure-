@@ -351,6 +351,12 @@ export class DugHallPiece implements StagePiece {
       for (let r = 1; r < h.rows.length; r++) for (let c = 0; c < n; c++) if (!rockAt(h, c, r)) { const X = leftOf(h, c), y = topOf(h, r); if (X < R && X + BAY.w > L && y < y1 && y + BAY.h > y0) { const t = r === 1 ? P.CROWN : 0; if (t) P.crown(ctx, X, y); P.runOn(ctx, 'back', X, y + t, BAY.w, BAY.h + 1 - t, h.x0, h.y, box); ctx.fillStyle = `rgba(6, 7, 9, ${Math.min(0.3, 0.035 * (r - 1))})`; ctx.fillRect(X, y, BAY.w, BAY.h + 1); } }
       const lit = (c: number) => c >= 0 && c < n && !rockAt(h, c, 1) && !this.drops.some((d) => d.c === c && d.at > this.now);
       for (let c = 0; c < n; c++) { if (leftOf(h, c) > x1 || leftOf(h, c + 1) < x0 || !lit(c)) continue; let k = 1; while (!rockAt(h, c, k + 1)) k++; P.over(ctx, 'sun', leftOf(h, c), h.y, BAY.w, topOf(h, k + 1) - h.y); P.over(ctx, 'pool', leftOf(h, c) + 10, topOf(h, k + 1) - 13, BAY.w - 20, 20); }
+      const w = this.hollow();
+      if (w) {
+        // (his way out runs on under the rock over it: the old wall stands behind him there too, stones over his head, and before the hall has fallen its earth beside him, broken, not cut)
+        P.runOn(ctx, 'back', right, w.y, w.w, BAY.h, h.x0, h.y, box); P.joinOn(ctx, 'r', right + w.w, w.y, BAY.h, h.x0, h.y, box, 'back'); P.underside(ctx, right, w.y, w.w);
+        if (rockAt(h, n - 1, w.r)) P.dawn(ctx, right, w.y, w.w, BAY.h);
+      }
       this.drawDoor(ctx);
       return;
     }
@@ -376,6 +382,8 @@ export class DugHallPiece implements StagePiece {
     // (deeper than any screen shows under his feet: upright a strip of sky lay under the ground)
     if (paint) P.runOn(ctx, 'earth', h.x0, foot, right - h.x0, 1200, h.x0, h.y, box); // [ENG-W6MUD]
     else { ctx.fillStyle = GRAY.deep; ctx.fillRect(h.x0, foot, right - h.x0, 1200); }
+    // [ENG-W6MUD] (before it has fallen: its earth ends broken beside his way out)
+    const way = paint ? this.hollow() : null; if (way && rockAt(h, n - 1, way.r)) P.sides(ctx, right, way.y, { floor: false, roof: false, left: true, right: false });
     // the edge, side by side, and the marks of his claws on it
     ctx.lineCap = 'round';
     // (a column that has still to fall looks whole)
@@ -415,6 +423,15 @@ export class DugHallPiece implements StagePiece {
     if (this.stage.gray) for (const { it } of this.things) if (!it.collected) drawStand(ctx, it.type === 'heart' ? 'heart' : 'petal', it.x, it.y, 24, MATERIALS.stone);
     this.drawDrops(ctx, x0, y0, x1, y1);
     if (this.grit.length) { const was = ctx.globalAlpha; ctx.fillStyle = MATERIALS.stone.open; for (const g of this.grit) { ctx.globalAlpha = was * Math.min(1, g.t / 0.3) * 0.8; ctx.beginPath(); ctx.arc(g.x, g.y, g.r, 0, Math.PI * 2); ctx.fill(); } ctx.globalAlpha = was; }
+  }
+  /** [ENG-W6MUD] the rest of his way out, past the hall's side, under the rock that goes on over it: how high it begins, how far that rock reaches (px), its row */
+  private under: { y: number; w: number; r: number } | null | undefined;
+  private hollow() {
+    if (this.under === undefined) {
+      const h = this.hall, d = h.falls?.door, right = leftOf(h, dugCols(h)), y = d ? topOf(h, d.r) : 0, q = d && this.stage.platforms.find((p) => p.type === 'solid' && Math.abs(p.x - right) < 3 && Math.abs(p.y + p.height - y) < 3);
+      this.under = q ? { y, w: q.width, r: d!.r } : null;
+    }
+    return this.under;
   }
   /** [ENG-W6MUD] where the ground stands against the hall's two sides */
   private joins: Array<{ side: 'l' | 'r'; y: number; h: number }> | null = null;
@@ -558,7 +575,7 @@ export class DugHallPiece implements StagePiece {
     const h = this.hall, d = h.falls?.door;
     if (!d || h.out === undefined || this.drops.some((q) => q.c >= d.c && q.at > this.now)) return;
     const x = leftOf(h, d.c + 1), y = topOf(h, d.r), n = leftOf(h, dugCols(h));
-    if (P.HALL.load()) { P.dawn(ctx, x, y, n - x, BAY.h); P.HALL.put(ctx, 'lintel', x, y - 2); return; } // [ENG-W6MUD]
+    if (P.HALL.load()) { P.dawn(ctx, x, y, n + (this.hollow()?.w ?? 0) - x, BAY.h); P.HALL.put(ctx, 'lintel', x, y - 2); return; } // [ENG-W6MUD]
     if (n > x) { ctx.fillStyle = GRAY.door; ctx.fillRect(x, y, n - x, BAY.h); }
     ctx.fillStyle = GRAY.line; ctx.fillRect(x - 30, y, 60, 18); ctx.fillRect(x - 20, y + 18, 40, 8); // (its lintel alone: a post stood in it like a gate that is shut)
   }

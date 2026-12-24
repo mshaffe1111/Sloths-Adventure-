@@ -671,6 +671,8 @@ export function endPieceIn(w: number, x: number): number {
 
 /** how far the wobble's centre keeps out from the bank's other side (its swing is at most 19), and the depth it eases out over */
 export const FACE_CLEAR = 28, FACE_EASE = 120;
+/** the worlds whose bank ends go on down from the painted rock's foot without a jump (the worlds built before keep their proven picture till they are looked at) */
+const FACE_JOINS: ReadonlySet<number> = new Set([7]);
 /** how far under its walking line a held pillar begins to lean: its painted rock is gone by there (protoArt.ts, 246) */
 const SWAY_FROM = 236;
 
@@ -716,7 +718,9 @@ export function endFace(w: number, x: number, y: number, bottom: number, right: 
     const wob = 10 * Math.sin(t / 41 + lookHash(seed, 3) * 6) + 6 * Math.sin(t / 17 + lookHash(seed, 5) * 6) + (lookHash(seed + yy, 9) - 0.5) * 6;
     const u = Math.min(1, t / FACE_EASE), at = lx + (base - lx) * u * u * (3 - 2 * u);
     // (held: the edge keeps where the held face ends, its wobble smaller)
-    pts.push([hold === undefined ? at + dir * wob : lx + dir * wob * rough + sway(yy), yy]);
+    // (FACE_JOINS: the wobble grows out of where the painted rock ends. All of it at once stood up to 25 back from that rock's foot, which hung there as a square block over a square bite: 7-5, DIRECT-63)
+    const grown = FACE_JOINS.has(w) && hold === undefined ? Math.min(1, t / FACE_EASE) ** 1.5 : 1;
+    pts.push([hold === undefined ? at + dir * wob * grown : lx + dir * wob * rough + sway(yy), yy]);
   }
   return pts;
 }

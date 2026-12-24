@@ -97,7 +97,7 @@ import type { NeighboursPiece } from './pieces/neighboursPiece.ts'; // (ENG-W6HE
 import { setHangLift } from './life.ts'; // (ENG-LIGHT)
 import { hourOf, hourOver, newHour, newOut, outAt, outShown, stepHour, stepOut, type HourState, type OutState } from './hourRow.ts';
 import { mixHours, setHourByPlace, setHourShown, setSkyHour, skyHour } from './skyHours.ts'; // (ENG-W6A)
-import type { WaterCover } from './protoArt.ts';
+import type { GroundSeen, WaterCover } from './protoArt.ts';
 import { drawDarkTops } from './darkTops.ts'; // (ENG-LIGHT)
 import { lightBackdrop, MOOD_LOOK } from './w5LightLook.ts'; // (ENG-LIGHT)
 import { lightByOf, lightStem } from './w5LightRow.ts';
@@ -298,7 +298,7 @@ import { releaseDecorPics } from './envKit.ts';
 import { trunkHides } from './greatTreeArt.ts'; // ENG-W5G
 import { setBackdropHidden, type Hidden } from './backdropOpen.ts';
 import { backdropBox } from './backdrop.ts';
-import { bushHeight, drawBranchArt, drawBushArt, drawEarthWall, earthWallCovers, setLianaTops, drawCurtainArt, drawHollowArt, drawProtoScene, hidesFloors, drawSeedArt, groundCoverTop, hasKit, releaseGroundChunks, paintedKitEnabled, setDecoTrunks, setDepthView, setGroundPaint, setGroundSlopes, setKitWorld, setOpenWaterBanks, setRockLooks, setGroundLook, setBoughJoins, paintedPlatforms, protoArtReady, type ProtoSceneState , setGroundStacks, riverLid, riverUnderside, drawKitColumn, setClimbFeet, stackViewFloor } from './protoArt.ts';
+import { bushHeight, drawBranchArt, drawBushArt, drawEarthWall, earthWallCovers, setGroundSeen, setLianaTops, drawCurtainArt, drawHollowArt, drawProtoScene, hidesFloors, drawSeedArt, groundCoverTop, hasKit, releaseGroundChunks, paintedKitEnabled, setDecoTrunks, setDepthView, setGroundPaint, setGroundSlopes, setKitWorld, setOpenWaterBanks, setRockLooks, setGroundLook, setBoughJoins, paintedPlatforms, protoArtReady, type ProtoSceneState , setGroundStacks, riverLid, riverUnderside, drawKitColumn, setClimbFeet, stackViewFloor } from './protoArt.ts';
 import { dressFeet } from './columnDress.ts';
 import { drawPorchPosts, porchPosts, type PorchPost } from './porchPosts.ts';
 import { drawFx, fxFrame, PARTICLE_TINTS } from './bossFx.ts';
@@ -1850,7 +1850,7 @@ export class GameEngine {
     setGroundPaint(this.paintKit);
     if (this.paintKit) {
       const painted = paintedPlatforms(this.platforms);
-      this.paintedPlats = this.platforms.filter((pl) => !painted.has(pl.id) && !pl.chase && !pl.crown && !pl.art && !isCourt(pl) /* (ENG-W6MUD) */);
+      this.paintedPlats = this.platforms.filter((pl) => !painted.has(pl.id) && !pl.chase && !pl.crown && !pl.art && !isCourt(pl) /* (its own piece lays it, courtWallPiece.ts: a plain pillar was drawn under 7-6's low ones) */);
       this.swingVines = this.vines.filter((v) => v.vineType !== 'tree_climb' && !isFalseLiana(v) && !v.line && !v.roof && !this.ownLiana(v));
       this.protoScene = { brokeAt: new Map(), movedAt: new Map(), pillars: !!this.proto?.w4?.pillarTrunks, ...(this.currentStage.gorge?.faces.length ? { faces: this.currentStage.gorge.faces } : {}) };
       protoArtReady(); // start loading the props
@@ -7485,25 +7485,38 @@ export class GameEngine {
   private drawIris(ctx: CanvasRenderingContext2D) {
     const vw = this.camera.viewportWidth;
     const vh = this.camera.viewportHeight;
-    let k = 0;
-    if (this.down) k = Math.min(1, Math.max(0, (this.down.t - DOWN_SECS * 0.3) / (DOWN_SECS * 0.7)));
-    else if (this.tangle) k = Math.min(1, Math.max(0, (this.tangle.t - HUSH.tangle.curl) / DOWN_SECS));
-    else if (this.irisOpen > 0) k = this.irisOpen / IRIS_OPEN_SECS;
-    if (k <= 0) return;
-    const e = k * k * (3 - 2 * k);
-    const p = this.player;
-    const cx = Math.max(40, Math.min(vw - 40, p.x - this.camera.x));
-    const cy = Math.max(40, Math.min(vh - 40, p.y - 40 - this.camera.y));
-    const full = Math.hypot(Math.max(cx, vw - cx), Math.max(cy, vh - cy)) + 20;
-    const r = Math.max(0, full * (1 - e));
+    const at = this.irisAt();
+    if (!at) return;
     ctx.save();
     // (a tangle's fade is warm: the lantern's dark amber, not the lost life's green-black)
     ctx.fillStyle = this.tangle || this.tangleWarm > 0 ? 'rgba(46, 26, 10, 0.97)' : 'rgba(5, 12, 9, 0.97)';
     ctx.beginPath();
     ctx.rect(0, 0, vw, vh);
-    ctx.arc(cx, cy, r, 0, Math.PI * 2, true);
+    ctx.arc(at.cx, at.cy, at.r, 0, Math.PI * 2, true);
     ctx.fill('evenodd');
     ctx.restore();
+  }
+  /** its middle and how wide it is open (view px); null: there is none */
+  private irisAt(): { cx: number; cy: number; r: number } | null {
+    const vw = this.camera.viewportWidth;
+    const vh = this.camera.viewportHeight;
+    let k = 0;
+    if (this.down) k = Math.min(1, Math.max(0, (this.down.t - DOWN_SECS * 0.3) / (DOWN_SECS * 0.7)));
+    else if (this.tangle) k = Math.min(1, Math.max(0, (this.tangle.t - HUSH.tangle.curl) / DOWN_SECS));
+    else if (this.irisOpen > 0) k = this.irisOpen / IRIS_OPEN_SECS;
+    if (k <= 0) return null;
+    const e = k * k * (3 - 2 * k);
+    const p = this.player;
+    const cx = Math.max(40, Math.min(vw - 40, p.x - this.camera.x));
+    const cy = Math.max(40, Math.min(vh - 40, p.y - 40 - this.camera.y));
+    const full = Math.hypot(Math.max(cx, vw - cx), Math.max(cy, vh - cy)) + 20;
+    return { cx, cy, r: Math.max(0, full * (1 - e)) };
+  }
+  /** what is seen of the ground this frame, for its painter (protoArt.ts GroundSeen): in the opening iris, a little more than its circle; nothing where a piece has it all dark */
+  private groundInSight(): GroundSeen | null {
+    for (const q of this.pieces) if (q.allDark?.()) return { x: 0, y: 0, r: 0 };
+    const at = this.irisOpen > 0 ? this.irisAt() : null;
+    return at && { x: this.camera.x + at.cx, y: this.camera.y + at.cy, r: at.r + 24 };
   }
 
   /**
@@ -8193,9 +8206,14 @@ export class GameEngine {
    */
   /** the stage's porch posts (porchPosts.ts), found once a stage from its plank spans and rivers */
   private porchPostsFor: { stage: GeneratedStage; posts: PorchPost[] } | null = null;
+  /** or the solid walls of a piece's own house (StagePiece.hides): the first piece that says so */
+  private pieceHides(v: { x0: number; x1: number; y0: number; y1: number }): { x0: number; x1: number; y0: number; y1: number } | null {
+    for (const q of this.pieces) { const h = q.hides?.(v); if (h) return h; }
+    return null;
+  }
   /** (ENG-W5G) the box of the view a great tree's solid trunk hides, on whole device pixels; null: none is in view */
   private behindTrunk(v: { x0: number; x1: number; y0: number; y1: number }, k: number): Hidden | null {
-    const b = this.currentStage.backdrops?.find((q) => q.kind === 'greatTree'), h = this.stroke?.hides(v) ?? (b && trunkHides(backdropBox(b), v)); // (or solid paper, ENG-W6STROKE)
+    const b = this.currentStage.backdrops?.find((q) => q.kind === 'greatTree'), h = this.stroke?.hides(v) ?? (b ? trunkHides(backdropBox(b), v) : this.pieceHides(v)); // (or solid paper, ENG-W6STROKE)
     if (!h) return null;
     // (the world is drawn snapped to the device pixel: a pixel of slack every way it does not run out of the view)
     const near = (at: number, edge: number) => (at <= edge ? 0 : Math.ceil((at - edge) * k + 1) / k), far = (at: number, edge: number, all: number) => (at >= edge + all ? all : Math.floor((at - edge) * k - 1) / k);
@@ -9003,7 +9021,9 @@ export class GameEngine {
     if (this.skyLookPull > 0 && this.skyLookAt) this.camera.targetY = skyLook(this.camera.targetY, this.skyLookAt, p.y, vh, this.skyLookPull);
 
     // Smooth damp camera
-    const smoothFactor = Math.min(1, dt * RUN.follow);
+    // (a room with its own light opens on what its piece shows, there from its first frame: 7-10 began on a dark floor and the giant's chin and glid up for a second, DIRECT-65)
+    const opens = !!this.currentStage.ownLight && !!fb && this.gameTime < 0.3;
+    const smoothFactor = opens ? 1 : Math.min(1, dt * RUN.follow);
     const y0 = this.camera.y, x0c = this.camera.x;
     this.camera.x += (this.camera.targetX - this.camera.x) * smoothFactor;
     this.camera.y += (this.camera.targetY - this.camera.y) * smoothFactor;
@@ -9047,7 +9067,7 @@ export class GameEngine {
     // never at his cost: all of him stays in the clear view, so a let-go's fall is followed at once)
     if (fb) this.camFocused = true;
     if (this.camFocused) {
-      const held = Math.max(y0 - CAM_RISE_STEP, Math.min(y0 + CAM_RISE_STEP, this.camera.y));
+      const held = opens ? this.camera.y : Math.max(y0 - CAM_RISE_STEP, Math.min(y0 + CAM_RISE_STEP, this.camera.y));
       const me = focusHero(p.x, p.y);
       // (a view that stands still by its own box, sideways too: he has only to be whole in it)
       this.camera.y = Math.max(me.y1 - vh * AHEAD.heroPad.b, Math.min(me.y0 - (this.camFrame?.still === 'both' ? 0 : band), held));
@@ -9076,7 +9096,7 @@ export class GameEngine {
     // (over the drawn buttons a fight's view may hang past the level's foot: the ground runs on under it. There and back never a snap)
     const hangs = clear > -Infinity;
     if (hangs) this.camUnderFoot = true;
-    const foot = this.camUnderFoot ? Math.max(maxY, Math.min(clear, Math.max(maxY, y0) + CAM_RISE_STEP), y0 - CAM_RISE_STEP) : maxY;
+    const foot = this.camUnderFoot ? Math.max(maxY, Math.min(clear, opens ? Infinity : Math.max(maxY, y0) + CAM_RISE_STEP), y0 - CAM_RISE_STEP) : maxY;
     if (!hangs && foot === maxY) this.camUnderFoot = false;
     this.camera.y = Math.max(least, Math.min(foot, this.camera.y), ...(!hangs && this.camUnderFoot ? [y0 - CAM_RISE_STEP] : []));
     markCam(this.camRepick, this.camera.x, this.camera.y);
@@ -9384,6 +9404,8 @@ export class GameEngine {
     // (nor while something carries him, 7-4's rolling heads: that ride is taught by his own lines, and a first-time lesson about a vine or an edge he rolls past put them 18 s back on a
     //  brand-new save; the lead, 12-23. It comes at the next one he meets on his own feet)
     if (this.pieces.some((q) => q.carries?.())) { this.lessonWaiting = null; return; }
+    // (nor where the level asks for a quiet moment, lay.ts Beat.lessonsWait: what is not said there comes at the next one he meets, or never)
+    if (this.currentStage.lessonsWait?.some((q) => this.player.x >= q.x0 && this.player.x < q.x1)) { this.lessonWaiting = null; return; }
     // (the breather after a lesson: the swing's lesson cuts it short, see below)
     const quiet = this.gameTime < this.lessonQuietUntil;
     if (quiet && this.gameTime - this.lessonAt < 1) return;
@@ -9412,6 +9434,7 @@ export class GameEngine {
     const cam = this.camera;
     const picked = pickLesson(
       {
+        ...(st.endsSelf || st.shrineQuiet ? { noGoal: true as const } : {}), // (no shrine to walk into, or one that has nothing to say)
         px: p.x,
         py: p.y,
         view: { x0: cam.x, x1: cam.x + cam.viewportWidth, y0: cam.y, y1: cam.y + cam.viewportHeight },
@@ -10511,7 +10534,8 @@ export class GameEngine {
     const walled = !!this.proto?.bankWall && earthWallCovers(this.proto.bankWall, wallView, Math.max(Math.abs(shakeX), Math.abs(shakeY)) + 1);
     // (a stage with its own sky, 4-4's storm (pieces/linePiece.ts, lineArt.ts drawStorm: it covers the whole view), draws none of the
     //  world's strips under it: drawn and then covered, they cost about 3 screens of image a frame, drawcheck 4-71/4-73/4-74 land, ENG-44A)
-    const ownSky = !!this.currentStage.sky;
+    // (nor a room with its own light, whose piece paints the whole view: 7-10; the sky and its hills under it were 110 of 150 ms a frame on a slowed machine, DIRECT-65)
+    const ownSky = !!this.currentStage.sky || !!this.currentStage.ownLight;
     if (!ownScene && !walled && !ownSky) {
       // (the backdrop stops where the painted ground's opaque soil spans the whole view: under it nothing of the backdrop can show, about
       //  0.7 of a screen of its feet and mist drawn and covered at 4-42's fall and 4-5's fall foot, ENG-47DRAW. In the view's units, the
@@ -10685,6 +10709,7 @@ export class GameEngine {
     if (w8set) drawW8Decor(ctx, w8set, this.platforms, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth });
     setDepthView(this.camera.viewportHeight);
     if (this.w5) this.protoScene.barkAt = (x) => this.w5?.barkAt(x) ?? null; // (ENG-W5E: its climbs' trunks in the evening's light)
+    setGroundSeen(this.groundInSight());
     if (!(paintedGround && drawProtoScene(ctx, ownFloors ? [] : this.platforms, this.currentStage.trees, this.proto?.ladders ? this.swingVines : this.plainVines, this.gameTime, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth, y0: this.camera.y, y1: this.camera.y + this.camera.viewportHeight + 60 }, this.protoScene, drawBack)))
       for (const lg of this.pushLogs) if (this.onScreen(lg.x + lg.width / 2, lg.y, 200)) drawPushLog(ctx, lg, this.gameTime);
     this.feel?.drawWorld(ctx, this.gameTime, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth });
@@ -11137,7 +11162,7 @@ export class GameEngine {
       if (this.openW) setWeatherFloor(this.openAirTop); // (ENG-SWIM: no firefly under the ground or the water)
       // (a gray toy has none of the world's hanging vines, leaves or shade in front of it either: pieces/grayPiece.ts)
       if (this.openW && skyHour()) setHangLift(this.openHang);
-      if (!this.currentStage.gray && !ownFloors && !this.stroke?.bareAir) renderOverlay(ctx, world.id, this.camera.x, this.camera.viewportWidth, this.camera.viewportHeight, this.gameTime, this.quality > 0, ownScene, false);
+      if (!this.currentStage.gray && !ownFloors && !this.currentStage.ownLight && !this.stroke?.bareAir) renderOverlay(ctx, world.id, this.camera.x, this.camera.viewportWidth, this.camera.viewportHeight, this.gameTime, this.quality > 0, ownScene, false);
       if (this.openW) setWeatherFloor(null);
       setHangLift(null);
     }

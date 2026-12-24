@@ -82,7 +82,7 @@ function lay73(s: Setting, seed = 1) {
         pictures: [{ id: 'second', x: second, floor: F, kind: easy ? 'cross-water-easy' : 'cross-water', seed, keeps: true }],
       },
       {
-        name: '8 the ten', x0: ten, x1: end,
+        name: '8 the ten', x0: ten, x1: end, lessonsWait: true, /* (ten friends look at him, and then his own chair: nobody says "Reach the shrine" over that; the lead's play, 12-24) */
         // (solid under the sill past the ten: walking right under them led to an empty end)
         floors: [
           slab(ten, ten + W + 20, T0, 24), slab(ten + W + 20, ten + SHAFT.mass, T0), { ...slab(ten + SHAFT.rim, ten + SHAFT.at - CHAIR.w / 2, eleventh.y, SHAFT.seat - ledgeUp(1)), stone: 'shaft' },
@@ -94,6 +94,8 @@ function lay73(s: Setting, seed = 1) {
         finds: [{ x: ten + W + 14, floor: T0, id: 'w7_snail' }],
         // (the great voice's third word, as he steps off his own chair)
         words: [{ word: 'STEP.', x: ten + 584, y: room - 160, near: 150 }],
+        // (and its slab stands on two columns: nothing of stone hangs in the air; ENG-W6MUD, oldHouse.ts)
+        houses: [{ x0: ten + 534, x1: ten + 634, y0: room - 118, y1: room - 118, legs: [ten + 534, ten + 634], foot: room }],
         // (only for one who can't find it: three wrong ones)
         says: [{ x: ten - 40, text: WORDS_73.next, story: 'Pokey', on: CHAIR_MOMENTS.wrong3 }],
       },

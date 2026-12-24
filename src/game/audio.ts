@@ -269,6 +269,7 @@ class SoundEngine {
     if (isBackButton(btn)) this.playUiBack();
     else this.playUiTap();
   }
+  /** a star's own warm note, rising: 0 the first, 1 the second, 2 the third. (The end card asked for 1, 2, 3 till 12-24: the first star's note was never heard there, and the third's came twice) */
   playStar(i: number) { this.c.fx('star', i); }
   playPause(on: boolean) { this.c.fx(on ? 'pauseIn' : 'pauseOut'); }
 
@@ -303,6 +304,12 @@ class SoundEngine {
   playKnock() { this.c.fx('knock', 0); }
   /** a stone moves, stone on stone: `size` 0 (a tile, high and soft) to 1 (a great wall, low and full). Never faster than twice a second, however many move (sfxRec.ts) [ENG-W5T] */
   playStoneMoves(size: number) { this.c.fx('stoneMoves', size); }
+  /** one great stone comes down, once (World 4's rocks, many and soft, are playRock); `more`: so many dB louder, in a hall with loud music (7-10) [ENG-W5T] */
+  playRockFalls(more = 0) { this.c.fx('rockFalls', more); }
+  /** a great stone door opens (7-5) [ENG-W5T] */
+  playStoneDoor() { this.c.fx('stoneDoor'); }
+  /** the giant's fist comes down (7-10): the heavy blow, under his hall's music [ENG-W5T] */
+  playGiantFist() { this.c.fx('giantFist'); }
   /** a small stone clicks back into its place [ENG-W5T] */
   playStoneClick() { this.c.fx('stoneClick'); }
   /** what a stone that is somebody says without a word: the giant's laugh (beat by beat), his waking, a small one's grumble, its waking, its going home (audio/stoneVoice.ts) [ENG-W5T] */

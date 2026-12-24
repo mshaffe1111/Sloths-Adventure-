@@ -64,3 +64,8 @@ test('drawn lean (lean.ts, ENG-LIGHT) the slide takes far fewer stamps, and a le
     assert.ok(lean < plain * 0.8, `${lean} stamps for ${plain}`);
   } finally { setLean(false); }
 });
+
+test('the build takes along only the sheets the slide draws: each is asked for by its whole name (by a pattern the whole folder went out in the app, two sheets with holy figures among them; the lead, 12-24)', async () => {
+  const { readFileSync } = await import('node:fs'), src = readFileSync(new URL('./w7SlideArt.ts', import.meta.url), 'utf8');
+  assert.ok(!/w7slide\/\$\{/.test(src)); assert.deepEqual([...src.matchAll(/w7slide\/([\w-]+)\.webp'/g)].map((m) => m[1]).sort(), ['chute-ceiling', 'chute-end-light', 'chute-wall-roots', 'flume-cave', 'flume-pokey', 'flume-props']);
+});

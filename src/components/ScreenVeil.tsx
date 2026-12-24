@@ -1,6 +1,7 @@
 import React from 'react';
 import type { GameScreen } from '../game/types.ts';
 import { setVeilShut } from '../game/introCard.ts';
+import { waitsForPictures } from '../game/pictureHold.ts';
 import { PaintedIcon } from './icons/PaintedIcon.tsx';
 
 /** App.tsx sends this once a stage's first frames are drawing (the iris opens on it) */
@@ -42,9 +43,11 @@ export const ScreenVeil: React.FC<{ screen: GameScreen; stage: { kicker: string;
       let done = false;
       const t0 = performance.now();
       const reduced = !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-      let hold = 0;
+      let hold = 0, again = 0;
       const open = () => {
         if (done || seq.current !== n) return;
+        // (its limit came while the stage is only waiting for pictures still on their way: pictureHold.ts, which has a limit of its own)
+        if (waitsForPictures()) { again = window.setTimeout(open, 250); return; }
         done = true;
         // the stage's title stays up long enough to be read (about a second), and the iris waits two frames more, so the first
         // picture of the stage is on the screen before it starts to open
@@ -61,6 +64,7 @@ export const ScreenVeil: React.FC<{ screen: GameScreen; stage: { kicker: string;
         window.removeEventListener(STAGE_LIVE_EVENT, open);
         window.clearTimeout(limit);
         window.clearTimeout(hold);
+        window.clearTimeout(again);
       };
     }
     if (screen === 'world_map' || screen === 'satchel') {

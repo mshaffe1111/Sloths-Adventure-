@@ -49,7 +49,7 @@ The bar holds for this level only: a puzzle is judged by thinking. And: 3:46 is 
 ## Dull, and what I would do
 - Leaning is about a fifth of the level (DIRECT-54's sum); you ruled that a held thumb is not nothing. If it still drags, beat 5 goes, never 4.
 - The hollow must be the better joke of the two, or the wrong edge is the prize.
-- Petals (90 to 130): on the vines and on the ground between rooms. **Never on an edge:** a petal there tells him the answer or lies to him.
+- Petals: ten (12-24). Over a leap, at the top of a climb, down the slope, two to jump for on the long way down; none in the judged room, by the Thorn Gate, at the bear's shelf or by the giant. **This paper first said never on an edge; in rooms 1, 3 and 4 one does hang at the ledge's far end.** Going straight for it is the wrong push, so the stone still laughs first; after that it draws him round to the side he has to lean from. A quiet help, not an answer. If it proves too much of one, those three go (PETALS_77 in level77.ts).
 
 ## Missing before I can lay it whole
 | Piece | For beat | Who, as far as I know |
@@ -86,4 +86,4 @@ back he gets there. When 7-7 joins World 7's list, two lines in finds.ts still s
 **By touch:** the first wrong push in a room takes 8 to 8.5 s from the lean till it lies where it lay before. The whole road by thumb (ENG-W6HERD's `tools/testlink/leanplay.mjs --road`, one wrong push in rooms 1 and 3), no fault, both ways up: **275 s upright, 303 s sideways** (`by-thumb.txt`; 324 and 392 with room 5). Pictures, from the real app on ee205ef6d:
 `the-road-upright.jpg`, `the-road-sideways.jpg`.
 **In paint:** the bear, the sleepers and the standing stones (ART-W6 baf13c840; the wall is 56 wide, so he stands against a stone and never in it). Everything else is gray.
-**Rough:** no petals laid. No old tree with a face, no Thorn Gate, no Dot's ledge, no painted hand. Sideways a standing stone's face is over the top of the picture until it sinks. By thumb in the real game on ee205ef6d: Normal 296 s upright and 322 sideways, Easy 300 and 337 (`leanplay.mjs --road app=<port>`).
+**Rough (as it stood in gray, 12-23; petals, Thorn Gate and paint are in since 12-24):** no old tree with a face, no Dot's ledge. Sideways a standing stone's face is over the top of the picture until it sinks. By thumb in the real game on ee205ef6d: Normal 296 s upright and 322 sideways, Easy 300 and 337 (`leanplay.mjs --road app=<port>`).

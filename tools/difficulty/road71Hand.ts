@@ -107,6 +107,7 @@ export function playRoad(setting: Setting, who: Who, seed: number, eye?: (s: See
   // 8, by the tile (the first try, too late, is played as it is meant)
   const E = EIGHT, X8 = Y71.eight, up = (k: number) => G - E.step * k, row = [floorAt(sim, X8 + 20, G), ...E.ledges.slice(0, 6).map((x, k) => floorAt(sim, X8 + x + 10, up(k + 1))), floorAt(sim, X8 + E.way.x0 + 10, up(7))];
   const r8 = s.face.runs[FACES.eight];
+  h.run(X8 + 60); // (over the low stone after J's gate)
   if (!knows) {
   h.walk(X8 + E.face, 40, 20);
   for (let k = 0; k < 40 && r8.phase === 'shut'; k++) h.frame({});
@@ -125,6 +126,7 @@ export function playRoad(setting: Setting, who: Who, seed: number, eye?: (s: See
   beat('8');
   // R: he runs, and jumps where the road ends; no rest; who falls goes back by the gully
   const Z = LOOSE_71, F = Y71.loose, Q = KEEP_71, QX = Y71.keep, start = floorAt(sim, F + 100, TOP);
+  h.run(F - 60); // (over the low stone after 8's gate)
   const flow = (to: number): boolean => {
     let slow = -1;
     for (const until = sim.t + 10; sim.t < until && sim.p.y < TOP + 40; ) {

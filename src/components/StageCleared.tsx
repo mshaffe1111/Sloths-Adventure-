@@ -129,7 +129,7 @@ function useCardClock(stars: number, hasMedals: boolean, score: number): { ms: n
         cancelRaf: (id) => cancelAnimationFrame(id),
         setMs,
       },
-      sounds: { tick: () => sound.playUiTap(), counted: () => sound.playUiConfirm(), star: (n) => sound.playStar(n), medals: () => sound.playShrineUnlocked() },
+      sounds: { tick: () => sound.playUiTap(), counted: () => sound.playUiConfirm(), star: (n) => sound.playStar(n - 1), medals: () => sound.playShrineUnlocked() },
     });
     clock.current = c;
     return c.dispose;
