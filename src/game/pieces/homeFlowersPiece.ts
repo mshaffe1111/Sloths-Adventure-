@@ -46,6 +46,7 @@ export class HomeFlowersPiece implements StagePiece {
     });
     // (the light runs with him up there)
     if (p.grounded && Math.abs(p.vx) > 120 && onHigh(r, s, p)) p.x += Math.sign(p.vx) * HOME.quick * dt;
+    else if (p.grounded && Math.abs(p.vx) > 120 && s.phase === 'home' && !s.inLight && s.awake <= 0) p.x -= Math.sign(p.vx) * HOME.feels * dt;
     // (he ran into somebody: held where he is, a hand's breadth back)
     if (s.held > 0) { p.vx = 0; if (s.over >= 0) { const q = r.asleep![s.over], side = Math.sign(p.x - q.x) || 1; p.x = q.x + side * (HOME.back_.w / 2 + 17); } if (s.held <= dt) s.held = 0; }
     if (s.phase === 'done') {
@@ -106,12 +107,13 @@ export class HomeFlowersPiece implements StagePiece {
     ctx.restore();
   }
   private tree(ctx: G, r: HomeRow, s: HomeRun, t: number) {
-    const { x, floor } = r.bed;
-    ctx.fillStyle = '#4d4d57'; ctx.fillRect(x + 60, floor - 330, 40, 330);
-    ctx.beginPath(); ctx.arc(x + 80, floor - 350, 120, 0, TAU); ctx.fill();
+    // (its trunk is the end of the road: he cannot run past it)
+    const { x, floor } = r.bed, cx = x + dirOf(r) * 80;
+    ctx.fillStyle = '#4d4d57';
+    ctx.beginPath(); ctx.arc(cx, floor - 350, 120, 0, TAU); ctx.fill();
     const up = s.phase === 'home' || s.phase === 'done' ? 1 : s.phase === 'bed' ? s.bedT / HOME.bed : 0;
     if (up > 0) for (let k = 0; k < HOME.lights - s.healed.length; k++) {
-      const u = Math.max(0, Math.min(1, up * 1.7 - k * 0.1)), e = u * u * (3 - 2 * u), a = (k / HOME.lights) * TAU, tx = x + 80 + Math.cos(a) * 66, ty = floor - 350 + Math.sin(a) * 60;
+      const u = Math.max(0, Math.min(1, up * 1.7 - k * 0.1)), e = u * u * (3 - 2 * u), a = (k / HOME.lights) * TAU, tx = cx + Math.cos(a) * 66, ty = floor - 350 + Math.sin(a) * 60;
       this.dot(ctx, x + (tx - x) * e + Math.sin(u * 9 + k) * 18 * (1 - e), floor - 50 + (ty - floor + 50) * e, 5 + Math.sin(t * 2 + k), 1);
     }
   }
@@ -150,7 +152,7 @@ export class HomeFlowersPiece implements StagePiece {
       row.flowers.forEach((f, i) => { if (!q.taken[i]) { hole(f.x, f.floor - (f.kind === 'old' ? 130 : 60), (f.kind === 'old' ? HOME.oldPool : HOME.pool) + 40, 0.92); if (f.kind === 'high') hole(f.x, headOf(f).floor, 90, 0.9); } });
       hole(row.door.x, row.door.floor - 60, HOME.pool + 40, 0.95);
       if (row.turns) return;
-      if (q.phase === 'home' || q.phase === 'bed' || q.phase === 'done') hole(row.bed.x + 40, row.bed.floor - 160, 330, 0.95); else hole(row.bed.x + 80, row.bed.floor - 340, 150, 0.45);
+      if (q.phase === 'home' || q.phase === 'bed' || q.phase === 'done') hole(row.bed.x + dirOf(row) * 30, row.bed.floor - 160, 330, 0.95); else hole(row.bed.x + dirOf(row) * 80, row.bed.floor - 340, 150, 0.45);
     });
     ctx.drawImage(c, x0, y0);
     // EVERY LANDING KEEPS A RIM OF LIGHT: the top edge of the ground, and its ends brighter, whatever the dark does
@@ -160,7 +162,11 @@ export class HomeFlowersPiece implements StagePiece {
       const mid = Math.max(q.x, Math.min(q.x + q.width, p.x)), lit = s.phase !== 'home' || r.flowers.some((f, i) => !s.taken[i] && f.x > q.x - 260 && f.x < q.x + q.width + 260);
       ctx.globalAlpha = lit ? 1 : 0.32 + 0.68 * Math.max(0, 1 - Math.abs(mid - p.x) / 260);
       ctx.fillStyle = 'rgba(150, 165, 220, 0.30)'; ctx.fillRect(q.x, q.y, q.width, 3);
-      ctx.fillStyle = 'rgba(190, 205, 255, 0.75)'; ctx.fillRect(q.x, q.y, 26, 4); ctx.fillRect(q.x + q.width - 26, q.y, 26, 4);
+      ctx.fillStyle = 'rgba(190, 205, 255, 0.75)'; 
+      // (where the next piece of ground goes on level, there is no edge and no bright end)
+      const on = (x: number) => host.platforms.some((w) => w !== q && w.type === 'solid' && Math.abs(w.y - q.y) < 2 && w.x <= x + 2 && w.x + w.width >= x - 2);
+      if (!on(q.x)) ctx.fillRect(q.x, q.y, 26, 4);
+      if (!on(q.x + q.width)) ctx.fillRect(q.x + q.width - 26, q.y, 26, 4);
     }
     ctx.globalAlpha = 1;
     // the jar on his arm, its lights counted: awake they float, asleep they lie on its floor

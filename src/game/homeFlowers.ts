@@ -21,13 +21,15 @@ export const HOME = {
   /** the light a flower throws on the ground, to each side, the one nobody can reach, and the tree's (px): in it he breathes */
   pool: 160, oldPool: 240, bedPool: 220,
   /** how long he can go in the dark (s; Easy), and how fast it comes back in the light (shares a second) */
-  breath: 5.2, breathEasy: 6.2, back: 4,
+  breath: 6, breathEasy: 7, back: 4,
   /** out, with every light asleep, so long before the dark shuts (s) */
   out: 1.8,
   /** the lift: he is this near its foot (px), and it takes so long (s) */
   near: 30, lift: 0.6,
   /** and on the high road the light runs with him: so much faster than he runs (px/s) */
-  quick: 250,
+  quick: 290,
+  /** and in the black, with nothing but his breath to see by, he feels his way: so much slower (px/s) */
+  feels: 70,
   /** the lights going up to bed (s); the dark shutting over him (s); how fast he runs (px/s) */
   bed: 2.2, shuts: 0.45, run: 270,
   /** the most lights that come down again out of their beds */
@@ -159,9 +161,9 @@ export function stepHome(r: HomeRow, s: HomeRun, dt: number, h: Hero, easy: bool
 export function homeFaults(r: HomeRow): string[] {
   const dir = dirOf(r), xs = [r.door.x, ...r.flowers.map((p) => p.x), r.bed.x], out: string[] = [];
   if (xs.some((x, i) => i > 0 && (x - xs[i - 1]) * dir < 100)) out.push(`the road '${r.id}': its flowers stand in a row from the door to the bed, 100 px apart at the least`);
-  // (nobody goes home in the black: from one light nobody can take to the next is one breath, with a quarter over)
+  // (nobody goes home in the black: from one light nobody can take to the next is one breath, feeling his way on the ground and flying as ever, with a tenth over)
   const sure: Array<[number, number]> = [[r.door.x, HOME.pool], ...r.flowers.filter((p) => p.kind === 'old').map((p): [number, number] => [p.x, HOME.oldPool]), ...(r.turns ? [] : [[r.bed.x, HOME.bedPool] as [number, number]])];
-  for (let i = 1; i < sure.length; i++) { const d = Math.abs(sure[i][0] - sure[i - 1][0]) - sure[i][1] - sure[i - 1][1]; if (d > HOME.breath * HOME.run * 0.9) out.push(`the road '${r.id}': ${Math.round(d)} px of dark between two lights nobody can take`); }
+  for (let i = 1; i < sure.length; i++) { const d = Math.abs(sure[i][0] - sure[i - 1][0]) - sure[i][1] - sure[i - 1][1]; if (d > HOME.breath * (HOME.run - HOME.feels / 3) * 0.9) out.push(`the road '${r.id}': ${Math.round(d)} px of dark between two lights nobody can take`); }
   for (const p of r.flowers) {
     if (p.lift && (p.kind !== 'low' || p.floor - p.lift.floor < 240 || (p.lift.x - p.x) * dir > -40)) out.push(`the road '${r.id}': the flower at x ${p.x} lifts him from low, over any jump, and on towards home`);
     if (p.kind !== 'old' && (r.asleep ?? []).some((q) => Math.abs(q.x - p.x) < 100 && Math.abs(q.floor - p.floor) < 60)) out.push(`the road '${r.id}': somebody sleeps under the flower at x ${p.x}: one hop would be two answers`);
