@@ -300,6 +300,21 @@ class SoundEngine {
   playLogKnock(easy: boolean) { this.c.fx('knock', easy ? 1 : 0); }
   /** a teapot's lid tapping and its whistle rising before it pours (`step` 0..7: pieces/darePiece.ts) [ENG-W5F] */
   playPot(step: number) { this.c.fx('kettle', step); }
+  /** a stone with a face hears him: one low stone note, and a short stone clunk on it: a small phone plays next to nothing of the note (pieces/facePiece.ts; SCOUT-W7) */
+  playStoneHears() { this.c.fx('stoneHears'); this.c.puzzleFx('press'); }
+  /** a very old stone sighs: it is not him it was waiting for (pieces/chairWallPiece.ts) [ENG-W6LIGHTS] */
+  playStoneSigh() { this.c.fx('stoneSigh'); }
+  /** a small stone in its hollow: a breath out this long (s) (pieces/rollerPiece.ts) [ENG-W6HERD] */
+  playStoneSighs(secs: number) { this.c.fx('stoneSighs', Math.round(secs * 10)); }
+  /** a jackfruit whistling: 0, up and away; else coming down for this many seconds, louder till it lands (pieces/jackfruitPiece.ts) [ENG-W6MUD] */
+  playFruitWhistle(secs: number) { this.c.fx('fruitWhistle', Math.round(secs * 10)); }
+  /** the lunch bell, far off, once, and the birds go quiet with it; and both cut now (pieces/bellPiece.ts) [ENG-W6MUD] */
+  playFarBell(side: -1 | 0 | 1, birds: boolean) { this.c.farBell(side, birds); }
+  cutFarBell() { this.c.cutFarBell(); }
+  /** the breath of a stone with a face: in, asked every step with how far through it is and how long is left; out, once, as it moves; all of them cut (pieces/facePiece.ts) [ENG-W6MUD] */
+  breathIn(key: string, u: number, left: number, side = 0) { this.c.breathIn(key, u, left, side); }
+  breathOut(key: string, side = 0) { this.c.breathOut(key, side); }
+  cutBreath() { this.c.cutBreath(); }
   /** a war horn far above (World 4: the General's, no words; pieces/hornPiece.ts) */
   playHorn() { this.c.fx('horn'); }
   /** World 3's thorn vines lashing (they used to whoosh) */

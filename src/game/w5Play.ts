@@ -42,7 +42,7 @@ import { ChairsPlay } from './w5ChairsPlay.ts'; // ENG-W5C
 import { drawLapThreads, SEAT_SINK } from './w5ChairsLook.ts'; // ENG-W5C
 import { warmW5Spider } from './w5Creatures.ts';
 import { W5_FRAMES } from './w5PropsData.ts';
-import { drawAura, drawSoftAura } from './readable.ts';
+import { drawAura } from './readable.ts';
 import type { Collectible, Enemy, Platform, PlayerState as Player, Vine } from './types.ts';
 // (ENG-W5E: the musical web)
 import { PADS, W5Pads, type PadsHost } from './w5Pads.ts';
@@ -267,14 +267,15 @@ export class W5Play {
     if (w5.followers?.length || w5.dining?.length || w5.cushions?.length) { this.chairs = new ChairsPlay(w5, platforms); w5bArtReady(); } // ENG-W5C
     this.shySt = (w5.shy ?? []).map(() => ({ open: 1, shut: false }));
     this.trolleyPl = (w5.trolleys ?? []).map((tr) => ({ body: platforms.find((q) => q.id === tr.body), seat: platforms.find((q) => q.id === tr.seatId) }));
+    (w5.trolleys ?? []).forEach((tr, i) => { const q = this.trolleyPl[i].body; if (q && tr.rail) q.over = true; });
     this.placeTrolleys();
     for (const tr of w5.trolleys ?? []) { const q = tr.rail && platforms.find((f) => f.id === tr.rail!.plank); if (q) q.broken = true; } // ENG-W5G: the level check's plank
     if (w5.rude) this.rude = new RudePlay(w5.rude, platforms); // ENG-W5G
     // ── ENG-W5H ──
     this.moon = w5.moons?.length ? new W5Moon(w5.moons, platforms) : null;
     this.rooms = w5.rooms ? new W5Rooms(w5.rooms, platforms) : null;
-    const hold = this.rooms ? platforms.filter((q) => q.type === 'solid' && !q.broken && !q.soft && !q.pad && q.width > 60).map((q) => ({ x0: q.x, x1: q.x + q.width, under: q.y + q.height - 6 })) : [];
-    setSilkCeiling(this.rooms ? (x, y) => { let top = -Infinity; for (const q of hold) if (x > q.x0 && x < q.x1 && q.under < y - 46 && q.under > top) top = q.under; return top; } : null);
+    const over = !!this.rooms || !!w5.storeys, hold = over ? platforms.filter((q) => q.type === 'solid' && !q.broken && !q.soft && !q.pad && q.width > 60).map((q) => ({ x0: q.x, x1: q.x + q.width, under: q.y + q.height - 6 })) : [];
+    setSilkCeiling(over ? (x, y) => { let top = -Infinity; for (const q of hold) if (x > q.x0 && x < q.x1 && q.under < y - 46 && q.under > top) top = q.under; return top; } : null);
     if (this.moon) {
       this.moon.stacked = !!this.rooms;
       this.roomPieces.push(this.moon);
@@ -818,7 +819,8 @@ export class W5Play {
     if (p) {
       for (const tb of [...(w5.tables ?? []), ...(this.chairs?.cards(p) ?? [])]) { // (ENG-W5C: and a card a chair holds out)
         // (only on its own floor: 5-9's last table held its card out over the room two floors under it, and hid that room's way out)
-        if (p.y + p.height > tb.y + 40 || p.y + p.height < tb.y - CARD_LEVEL) continue;
+        // (p.y IS his feet: read from a body's height under them, every card went out as he stood at its table, 5-1 to 5-3, 12-23)
+        if (p.y > tb.y + 40 || p.y < tb.y - CARD_LEVEL) continue;
         const d = Math.abs(p.x - tb.x);
         // (as large on the screen as upright at 320 x 782 shows it, where it reads: sideways and short the view is zoomed out, and at
         // 782 x 288 its words were too small to read; QA 5-1, 2026-10-26)
@@ -923,8 +925,8 @@ export class W5Play {
     if (!w5ArtReady()) return false;
     if (!cp.reached) {
       ctx.save();
-      ctx.translate(cp.x + 14, cp.y - 58);
-      drawSoftAura(ctx, 66, 84, t, cp.x * 0.01); // (one soft light round the whole of it: neither the dark pool nor a hollow ring, readable.ts)
+      ctx.translate(cp.x + 20, cp.y - 52);
+      drawAura(ctx, 'take', world, 30, 40, t, cp.x * 0.01, 1, false); // (the gold rim alone, as every world's flag: the dark pool read as a hole in it)
       ctx.restore();
     }
     return drawPennant(ctx, cp.x, cp.y, cp.reached, t);
@@ -955,13 +957,14 @@ export class W5Play {
    * one that comes under a card moves it (dotGuidePerch.ts cardOnWant). keepOuts are marks on the page a card is only placed by: a butler who walked in
    * under a card already up was hidden as he poured (DIRECT-56, 12-22). World 5's pieces, gone through once:
    *   in:  the pouring butlers and their tea, a cup held out (w5RudePlay.ts), the chairs that hop (w5ChairsPlay.ts), a trolley rolling or with its seat
-   *        out
+   *        out; a moonflower's head and its steps, near him: they cost him nothing, but its opening is what he goes by (w5Moon.ts guideLive)
    *   not: the animals (v.enemies); cards and carvings (they stand still: keepOuts); a trolley on a rail (his own
-   *        ride); the soft beds and seats that never move; the feast, the web, the moonflowers, the posts and the steam that lifts (they cost him nothing)
+   *        ride); the soft beds and seats that never move; the feast, the web, the posts and the steam that lifts (they cost him nothing)
    */
-  guideDangers(out: DangerBox[]): void {
+  guideDangers(out: DangerBox[], him: { x: number; y: number }): void {
     this.rude?.dangers(out);
     this.chairs?.dangers(out);
+    this.moon?.guideLive(him, out);
     (this.w5.trolleys ?? []).forEach((tr, i) => {
       const s = this.trolleySt[i];
       if (tr.rail || s.phase === 'home') return;

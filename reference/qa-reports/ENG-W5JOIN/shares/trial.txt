@@ -1,0 +1,5 @@
+src/game/w5Kit.test.ts
+src/game/clock.test.ts
+src/game/figures.test.ts
+src/game/art/inventory.test.ts
+src/game/artUse.test.ts
