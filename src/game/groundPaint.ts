@@ -710,7 +710,8 @@ export function endFace(w: number, x: number, y: number, bottom: number, right: 
   // that side, the soil's outline crossed itself, and past the floor's end nothing was painted from about 240 under the wall's foot down:
   // the lead's corner still, ENG-GROUND-e. Its centre keeps FACE_CLEAR out from that side, eased in over FACE_EASE, the wobble kept)
   const base = inner === undefined ? lx : right ? Math.max(lx, inner + FACE_CLEAR) : Math.min(lx, inner - FACE_CLEAR);
-  for (let yy = ly + 24; yy < bottom + 24; yy += 24) {
+  const down = (hold === undefined ? undefined : HELD_DOWN[w]) ?? 24;
+  for (let yy = ly + down; yy < bottom + 24; yy += down) {
     const t = yy - ly;
     const wob = 10 * Math.sin(t / 41 + lookHash(seed, 3) * 6) + 6 * Math.sin(t / 17 + lookHash(seed, 5) * 6) + (lookHash(seed + yy, 9) - 0.5) * 6;
     const u = Math.min(1, t / FACE_EASE), at = lx + (base - lx) * u * u * (3 - 2 * u);
@@ -734,7 +735,12 @@ export function heldBack(back: number, hold: number): number {
 const HELD_TOP = 46.35, HELD_STEP = 6.25;
 const HELD_EDGE: Readonly<Record<number, readonly number[]>> = {
   5: [3.1, 8.9, 14.1, 18.8, 20.8, 20.8, 24, 27.6, 28.7, 28.7, 27.1, 25, 25, 23.4, 21.9, 21.9, 24.5, 28.7, 30.7, 37, 38, 39.1, 41.7, 42.2, 40.6, 38, 36.5, 37.5, 40.1, 38.5, 38.5, 39.9],
+  // (measured as World 5's was: each row's last pixel of its body, the median of 25 rows; it gives World 5's own row back within 0.5 on average)
+  6: [5.2, 11.5, 15.1, 16.2, 25.0, 25.0, 24.0, 24.5, 28.7, 33.4, 33.4, 31.3, 30.2, 29.7, 27.1, 27.6, 28.7, 29.7, 35.4, 40.6, 40.6, 40.6, 42.2, 45.3, 46.9, 45.9, 42.7, 42.2, 44.8, 45.3, 44.8, 42.2],
 };
+/** how far apart the points of a held face's edge stand under its rock (world units; 24 where none is named): World 6's hang in clear and gray water to the screen's
+ *  end, and at 24 their corners read as cut paper */
+const HELD_DOWN: Readonly<Record<number, number>> = { 6: 6 };
 /** how far back from its end the painted face of piece `e` stands, `d` under the walking line */
 function paintedBack(w: number, e: GroundSheet['end'], d: number): number {
   const fine = HELD_EDGE[w], line = (t: readonly number[], f: number) => { const i = Math.max(0, Math.min(t.length - 1, Math.floor(f))), n = Math.min(t.length - 1, i + 1); return t[i] + (t[n] - t[i]) * Math.max(0, Math.min(1, f - i)); };
