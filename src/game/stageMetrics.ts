@@ -6,6 +6,7 @@
  */
 import type { GeneratedStage } from './stageGenerator.ts';
 import { isTop } from './clawRoot.ts';
+import { clawRoom } from './clawReach.ts';
 import type { Enemy, Platform } from './types.ts';
 
 /** distance from an enemy's origin to its feet (predatorAI.FEET; a frog and an eagle are added) */
@@ -50,7 +51,10 @@ export function jumpEdges(src: GeneratedStage | Platform[]): JumpEdge[] {
   // (a hurt floor, gen2's thorn bed, is never stood on: touching it is a set-back to the ledge he left, so it is neither a landing nor the
   // ground running on under a gap; a leap over a thorn pit is a real leap. The lead's ruling 11-12: a set-back floor, not footing)
   const plats = all.filter((p) => !p.broken && p.type !== 'drift' && p.type !== 'moving' && p.type !== 'bouncy' && p.pit !== 'hurt');
-  const sorted = [...plats].sort((a, b) => a.x - b.x);
+  // (nor is a slit of a marked root's top between the tree and the stump on it, where his body has no room anywhere: he only ever hangs under it. 6-2's three, 30 px each, read as narrow
+  //  landings; the game's own test of room, clawReach.ts, says so, never a width of this file's. 12-23)
+  const slit = (p: Platform) => { const r = Array.isArray(src) ? undefined : src.clawRoots?.find((q) => isTop(q, p.id)); if (!r) return false; for (let x = p.x; x <= p.x + p.width; x += 2) if (clawRoom(r, x, all)) return false; return true; };
+  const sorted = plats.filter((p) => !slit(p)).sort((a, b) => a.x - b.x);
   // (the floors of one marked root, laid either side of the tree or stump on it, are no two banks of a gap: he goes round under it, clawRoot.ts.
   //  Nor are the tops of the stumps and trees that stand on it: nobody gets up there)
   const roots = Array.isArray(src) ? [] : src.clawRoots ?? [];
