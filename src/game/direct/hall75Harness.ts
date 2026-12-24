@@ -68,7 +68,7 @@ function lay75(s: Setting) {
   const wall = () => {
     const at = (a: number, z: number, u: number) => { slabs.push([x + a, x + z, u]); return { x: x + (a + z) / 2, y: F - u }; };
     const A = at(-300, -210, 66), B = at(-130, -40, 142), C = at(-340, -250, 218); slabs.push([x - 105, x, 290]); walls.push({ x, up: 290, spots: [{ x: x - 370, y: F }, A, B, C, { x: x + 10, y: F - 290 }] });
-    petal(x - 85, 202); petal(x - 295, 278); ways.push({ x0: x - 505, x1: x + 110, floor: F }); x += 70;
+    petal(x - 85, 186); /* (46 px of air under the top slab: closer it looks stuck to its belly, flowerReach.test.ts) */ petal(x - 295, 278); ways.push({ x0: x - 505, x1: x + 110, floor: F }); x += 70;
   };
   /** an island of sound floor between two holes: they come out of one doorway, and into the next (a way through the wall is 1,000 px at the most) */
   const island = (crack = false) => { if (!crack) { go(240); return; } go(100); tile(70); petal(x + 40, 60); go(130); };
