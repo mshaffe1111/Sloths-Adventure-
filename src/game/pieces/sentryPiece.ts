@@ -137,7 +137,7 @@ export class SentryPiece implements StagePiece {
   private drawLeft(ctx: CanvasRenderingContext2D, host: PieceHost) {
     const v = host.view, seen = { [-1]: 0, [1]: 0 };
     for (const { m, side } of this.behind(v)) {
-      const k = 1 / v.zoom, y = Math.max(150 * k, Math.min(v.h - 120 * k, this.hall!.row.plate.floor - v.y - 74 * k)), n = (40 + 72 * seen[side]++) * k /* (a window is 54 across, and its point 10 more) */, x = side < 0 ? n : v.w - n; drawWindow(ctx, m, x, y, side, host.t, k);
+      const k = 1 / v.zoom, at = seen[side]++, up = v.h > v.w ? 1 : 0, y = Math.max(150 * k, Math.min(v.h - 120 * k, this.hall!.row.plate.floor - v.y - 74 * k)) - up * at * 66 * k, n = (40 + (up ? 0 : 72 * at)) * k /* (a window is 54 across, and its point 10 more. Upright one over the other at the edge: beside it the second one lay on his face, DIRECT-63) */, x = side < 0 ? n : v.w - n; drawWindow(ctx, m, x, y, side, host.t, k);
     }
   }
   /** (as he opens his eyes and lifts his moss he is drawn over Pokey: that is the second to see him in) */

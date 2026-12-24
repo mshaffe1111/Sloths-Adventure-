@@ -3,14 +3,27 @@
  * knocks. A face lies in the floor, its eyes open as the breath runs. A stone comes out of the wall with a paw's hollow on its end. Told apart by shape as well as by shade.
  */
 import { WAYS, type WaysLaid, type WaysRun } from './twoWays.ts';
+import { canvasLost } from './canvasLost.ts';
 import type { Platform } from './types.ts';
 
 type G = CanvasRenderingContext2D;
 const INK = '#26262b', EDGE = '#5b5b63', STONE = '#dcdce1', SIDE = '#a9a9b1', DEEP = '#8a8a93', LIGHT = '#fffbe8', HOLE = '#4c4c54';
 
+/** A GLOW IS PAINTED ONCE, and laid down from then on (the draw check allows two gradients a frame; ENG-W78): `w` by `h` px, twice as fine, its left upper corner at (x, y) */
+const glows = new Map<string, HTMLCanvasElement>();
+function glow(g: G, name: string, x: number, y: number, w: number, h: number, paint: (g: G) => void): void {
+  let c = glows.get(name);
+  if (!c || canvasLost(c, 'ways')) {
+    if (typeof document === 'undefined') return; c = document.createElement('canvas'); c.width = w * 2; c.height = h * 2; const q = c.getContext('2d'); if (!q) return;
+    q.scale(2, 2); paint(q); glows.set(name, c);
+  }
+  g.drawImage(c, x, y, w, h);
+}
+const round = (g: G, r0: number, r1: number, stops: ReadonlyArray<readonly [number, string]>) => { const l = g.createRadialGradient(r1, r1, r0, r1, r1, r1); for (const [at, c] of stops) l.addColorStop(at, c); g.fillStyle = l; g.beginPath(); g.arc(r1, r1, r1, 0, 7); g.fill(); };
+
 /** THE TWO WAYS LOOK DIFFERENT BEFORE HE HAS MOVED: outside it is evening, warm, open; inside it is cold and dark, bricks. `wall`: from the wall's own middle on it is inside */
 const OUT = { sky: ['#7b3f55', '#c46a5c', '#f0a070'], stone: '#8d5a55', top: '#e2a888', edge: '#54303a' } as const, IN = { back: '#232833', brick: '#2f3644', stone: '#525b6d', top: '#8b96ab', edge: '#171a22' } as const;
-export function drawTower(g: G, r: WaysLaid, wall: readonly [number, number], floors: readonly Platform[], out: { x: number; y: number }, v: { x0: number; y0: number; x1: number; y1: number }): void {
+export function drawTower(g: G, r: WaysLaid, wall: readonly [number, number], floors: readonly Platform[], out: { x: number; y: number } | null, v: { x0: number; y0: number; x1: number; y1: number }): void {
   const m = (wall[0] + wall[1]) / 2, top = r.top - 340, sky = g.createLinearGradient(0, top, 0, r.foot);
   OUT.sky.forEach((c, k) => sky.addColorStop(k / 2, c));
   g.fillStyle = sky; g.fillRect(v.x0, v.y0, v.x1 - v.x0, v.y1 - v.y0);
@@ -26,26 +39,36 @@ export function drawTower(g: G, r: WaysLaid, wall: readonly [number, number], fl
     slab(p, p.x, Math.min(p.x + p.width, m), OUT); slab(p, Math.max(p.x, m), Math.min(p.x + p.width, r.x1 + 24), IN); slab(p, Math.max(p.x, r.x1 + 24), p.x + p.width, OUT);
   }
   // the way out: an arch with the last light in it
-  g.fillStyle = OUT.edge; g.fillRect(out.x - 46, out.y - 130, 92, 130); g.fillStyle = '#fff0c8'; g.fillRect(out.x - 32, out.y - 114, 64, 114);
+  if (out) { g.fillStyle = OUT.edge; g.fillRect(out.x - 46, out.y - 130, 92, 130); g.fillStyle = '#fff0c8'; g.fillRect(out.x - 32, out.y - 114, 64, 114); }
 }
 /** a light round him, so that a dark man is seen before a dark wall and before the evening */
 export function drawHalo(g: G, x: number, y: number, inside: boolean): void {
-  const l = g.createRadialGradient(x, y - 42, 8, x, y - 42, 66); l.addColorStop(0, inside ? 'rgba(120, 214, 226, 0.55)' : 'rgba(255, 240, 205, 0.75)'); l.addColorStop(1, 'rgba(120, 214, 226, 0)');
-  g.fillStyle = l; g.fillRect(x - 70, y - 112, 140, 140);
+  glow(g, inside ? 'halo in' : 'halo out', x - 66, y - 108, 132, 132, (q) => round(q, 8, 66, [[0, inside ? 'rgba(120, 214, 226, 0.55)' : 'rgba(255, 240, 205, 0.75)'], [1, 'rgba(120, 214, 226, 0)']]));
 }
 /** the dark he goes up in: a veil, and a bar of light through every hole a stone came out of, from below his feet to where it leads */
 export function drawDark(g: G, r: WaysLaid, d: { x0: number; x1: number; y0: number; y1: number }, s: WaysRun, him: { x: number; y: number }): void {
   // (it is thin round Pokey: he is the one the thumb looks for)
-  const dark = 'rgba(14, 15, 26, 0.42)', cx = him.x, cy = him.y - 44, R = 92, l = g.createRadialGradient(cx, cy, 34, cx, cy, R); l.addColorStop(0, 'rgba(14, 15, 26, 0)'); l.addColorStop(1, dark);
+  const dark = 'rgba(14, 15, 26, 0.42)', cx = him.x, cy = him.y - 44, R = 92;
   g.save(); g.beginPath(); g.rect(d.x0, d.y0, d.x1 - d.x0, d.y1 - d.y0); g.clip();
   g.fillStyle = dark; g.beginPath(); g.rect(d.x0, d.y0, d.x1 - d.x0, d.y1 - d.y0); g.arc(cx, cy, R, 0, Math.PI * 2, true); g.fill();
-  g.fillStyle = l; g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.fill();
+  glow(g, 'thin dark', cx - R, cy - R, 2 * R, 2 * R, (q) => round(q, 34, R, [[0, 'rgba(14, 15, 26, 0)'], [1, dark]]));
   g.restore();
   r.stones.forEach((q, i) => {
     const o = s.stones[i].out; if (q.from !== 'left' || q.x0 !== d.x0 || o <= 0) return;
-    const l = g.createLinearGradient(d.x0, 0, d.x1, 0); l.addColorStop(0, `rgba(255, 214, 150, ${0.5 * o})`); l.addColorStop(1, 'rgba(255, 214, 150, 0)');
-    g.fillStyle = l; g.beginPath(); g.moveTo(d.x0, q.y - 14); g.lineTo(d.x0, q.y + 4); g.lineTo(d.x1, q.y - 70); g.lineTo(d.x1, q.y - 170); g.closePath(); g.fill();
+    const w = d.x1 - d.x0; g.globalAlpha = o;
+    glow(g, `bar ${w}`, d.x0, q.y - 170, w, 174, (c) => { const l = c.createLinearGradient(0, 0, w, 0); l.addColorStop(0, 'rgba(255, 214, 150, 0.5)'); l.addColorStop(1, 'rgba(255, 214, 150, 0)'); c.fillStyle = l; c.beginPath(); c.moveTo(0, 156); c.lineTo(0, 174); c.lineTo(w, 100); c.lineTo(w, 0); c.closePath(); c.fill(); });
+    g.globalAlpha = 1;
   });
+}
+/** the last door: a stone slab in a deep arch. It goes IN: smaller and darker, into the hall behind it, and to one side; `k` 0..1 */
+export function drawEndDoor(g: G, x: number, y: number, k: number): void {
+  const arch = (w: number, h: number) => { g.beginPath(); g.moveTo(x - w, y); g.lineTo(x - w, y - h + w); g.quadraticCurveTo(x - w, y - h, x, y - h); g.quadraticCurveTo(x + w, y - h, x + w, y - h + w); g.lineTo(x + w, y); g.closePath(); };
+  g.fillStyle = INK; arch(50, 146); g.fill(); g.fillStyle = SIDE; arch(47, 143); g.fill(); g.fillStyle = INK; arch(38, 130); g.fill(); g.fillStyle = '#15161f'; arch(35, 127); g.fill();
+  if (k >= 1) return;
+  // (first straight back, then aside)
+  const back = Math.min(1, k / 0.55), aside = Math.max(0, (k - 0.55) / 0.45), q = 1 - 0.2 * back; g.save(); arch(35, 127); g.clip(); g.translate(x + 74 * aside, y - 4 * back); g.scale(q, q);
+  g.fillStyle = INK; g.fillRect(-36, -128, 72, 128); g.fillStyle = STONE; g.fillRect(-34, -126, 68, 126); g.strokeStyle = DEEP; g.lineWidth = 3; g.strokeRect(-24, -112, 48, 98); g.beginPath(); g.arc(0, -66, 13, 0, 7); g.stroke();
+  g.fillStyle = `rgba(16, 17, 26, ${0.62 * back})`; g.fillRect(-36, -128, 72, 128); g.restore();
 }
 /** the window's shutter, down as far as it is */
 export function drawShutter(g: G, q: { x0: number; x1: number; y: number }, floor: number, down: number): void {
@@ -75,9 +98,10 @@ export function drawStone(g: G, x0: number, x1: number, y: number, from: 'left' 
 /** the slot a called stone will come out of: light behind the wall, round its four sides and out of it on the side it comes to; `k` 0..1 */
 export function drawSlot(g: G, x0: number, x1: number, y: number, from: 'left' | 'right', k: number, t: number): void {
   if (k <= 0) return;
-  const wall = from === 'left' ? x0 : x1, dir = from === 'left' ? 1 : -1, h = WAYS.thick, a = k * (0.88 + 0.12 * Math.sin(t * 9)), l = g.createLinearGradient(wall, 0, wall + dir * 74, 0);
-  l.addColorStop(0, `rgba(255, 226, 150, ${0.75 * a})`); l.addColorStop(1, 'rgba(255, 226, 150, 0)');
-  g.fillStyle = l; g.beginPath(); g.moveTo(wall, y); g.lineTo(wall + dir * 74, y - 20); g.lineTo(wall + dir * 74, y + h + 20); g.lineTo(wall, y + h); g.closePath(); g.fill();
+  const wall = from === 'left' ? x0 : x1, dir = from === 'left' ? 1 : -1, h = WAYS.thick, a = k * (0.88 + 0.12 * Math.sin(t * 9));
+  g.globalAlpha = Math.min(1, a);
+  glow(g, `slot ${dir}`, dir > 0 ? wall : wall - 74, y - 20, 74, h + 40, (c) => { const at = dir > 0 ? 0 : 74, to = 74 - at, l = c.createLinearGradient(at, 0, to, 0); l.addColorStop(0, 'rgba(255, 226, 150, 0.75)'); l.addColorStop(1, 'rgba(255, 226, 150, 0)'); c.fillStyle = l; c.beginPath(); c.moveTo(at, 20); c.lineTo(to, 0); c.lineTo(to, h + 40); c.lineTo(at, h + 20); c.closePath(); c.fill(); });
+  g.globalAlpha = 1;
   g.fillStyle = INK; g.fillRect(wall - (dir > 0 ? 11 : 1), y - 3, 12, h + 6); g.globalAlpha = 0.35 + 0.65 * a; g.fillStyle = LIGHT; g.fillRect(wall - (dir > 0 ? 9 : 0), y, 9, h); g.fillStyle = '#ffd873'; g.fillRect(wall - (dir > 0 ? 9 : 0), y + 4, 6, h - 8); g.globalAlpha = 1;
 }
 /** the worn spot on the wall at his paw; `rings`: 0..1 since his knock, NaN none; `near`: he stands at it */
@@ -149,8 +173,8 @@ export function drawSpray(g: G, w: { x0: number; x1: number; floor: number; high
 }
 /** a petal in its glow (a plain toy's backdrop lies over the game's own ones) */
 export function drawPetal(g: G, x: number, y: number, t: number): void {
-  const b = y + Math.sin(t * 2.2 + x) * 3, l = g.createRadialGradient(x, b, 4, x, b, 27); l.addColorStop(0, 'rgba(255, 236, 160, 0.95)'); l.addColorStop(0.6, 'rgba(255, 226, 140, 0.45)'); l.addColorStop(1, 'rgba(255, 226, 140, 0)');
-  g.fillStyle = l; g.fillRect(x - 28, b - 28, 56, 56);
+  const b = y + Math.sin(t * 2.2 + x) * 3;
+  glow(g, 'petal', x - 27, b - 27, 54, 54, (q) => round(q, 4, 27, [[0, 'rgba(255, 236, 160, 0.95)'], [0.6, 'rgba(255, 226, 140, 0.45)'], [1, 'rgba(255, 226, 140, 0)']]));
   g.save(); g.translate(x, b); g.rotate(0.35 + 0.12 * Math.sin(t * 1.7 + x)); g.fillStyle = '#7d2348'; g.beginPath(); g.moveTo(0, 14); g.bezierCurveTo(-17, 5, -14, -15, 0, -11); g.bezierCurveTo(14, -15, 17, 5, 0, 14); g.fill();
   g.fillStyle = '#ef6f9f'; g.beginPath(); g.moveTo(0, 11.5); g.bezierCurveTo(-14, 4, -11.5, -12.5, 0, -8.5); g.bezierCurveTo(11.5, -12.5, 14, 4, 0, 11.5); g.fill(); g.strokeStyle = '#ffd0df'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(0, 8); g.lineTo(0, -5); g.stroke(); g.restore();
 }
