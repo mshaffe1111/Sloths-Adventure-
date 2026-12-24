@@ -1,0 +1,92 @@
+# 8-5 Next Branch: from the toy to a level (ENG-W5F, Thu 12-24, for the lead)
+**One sentence a child says:** "She carries me and I keep pushing her off. Sorry! ...SORRY!" Toy: `12ebeef02` on `t-eng-w5f`. **Nothing here is built before Matt has played it.** All "new" below is paper, not in a hand.
+**Law:** "Now she grabs him"; the third grab in the last gap, where she turns her back; "I'm sorry." on the ground; the moon that opens its eyes.
+
+## The clock: 1:56 on paper, for the hand that knows it
+The toy takes my quick hand 0:36, start to end, of which 0:06 are the moon. **So more than half of a two-minute level is not there yet,** and more of the same gap is not the way: the stairs have just shown that. I add 1:20: two new ideas (0:38), one rest (0:14), the two ends (0:28).
+
+| | What | Time | |
+|---|---|---|---|
+| **1. The way in** | Out of the wood and up on to the roof of it: for the first time tonight nothing over him but stars. A bough, two hops, a moth on a bud, minding her own business. Over solid ground his hands close by themselves, she lifts him a foot, looks down at him, sets him down again. "Sorry!" So he knows what she is before anything is under him but a floor | 0:16 | new |
+| **2. The first gap** | Grab, push, the bud, there she is again | 0:05 | as it is |
+| **3. Bring her along** | **New idea 1,** below | 0:22 | new |
+| **4. Now she grabs him** | The bud that shuts, the ride up the cliff; she looks away | 0:10 | as it is |
+| **5. The quiet place** | The cliff's top, ferns, the whole sky. She sits at the edge with her back to him. **If he stands still, thumb off, she looks round at him. Away again. Then she moves a little nearer.** He may walk straight on; then she sighs and flies after him | 0:14 | new |
+| **6. Where he puts her** | **New idea 2,** below | 0:16 | new |
+| **7. The last gap** | The look at all of it; four pushes; from the third grab she has had enough | 0:11 | as it is |
+| **8. "I'm sorry."** | She lands beside him, looks at him, he says it once, she goes | 0:04 | as it is |
+| **9. The moon** | Eyes, wings, up | 0:06 | as it is |
+| **10. The way out** | The great moth sets him down on the last bough and flies off, and there is the real moon, small and far. Dot comes down on to his head. The gate; then the halfway scene | 0:12 | new |
+
+**Parts 2, 4, 7, 8, 9 are measured with my quick hand, the rest are guesses.** An ordinary hand lost up to 0:20 in the toy, so about 2:15; the find adds some 0:10. If parts 3 and 6 turn out no fun, this is an honest level of 1:20, and I would rather say so than fill it.
+
+## One moth, not three
+The toy has a moth of its own at every gap. **In the level it is always the same one** (the journal says so already: "The same one."). She flies ahead to be rid of him, and at the next gap there he is again. It costs nothing, and without it neither the quiet place nor "I'm sorry." is about anybody. Her face goes on from where it was: patient, sour, eyes shut.
+
+## New idea 1: bring her along ("use her or save her")
+**Rule:** when his feet touch ground he does not let go any more. He walks, she flaps above him, very cross. **A flick still pushes her off, and it is the only flick he has:** with her in his hands he cannot hop without spending her.
+- **Taught:** a gap a little too wide to hop. He just walks on over the edge, and she carries him across, sinking. The picture of the level: a sloth who walks on air and does not notice.
+- **Deeper:** a low log, where every thumb wants to hop. Who does has pushed her off; she sits on the last bank and he goes back for her, three steps. Who walks up to it is lifted over.
+- **Last:** a gap with no moth and no bud. Only who has brought her gets over: a walk out over the edge, and the push at the very end.
+
+**Why this one first:** it is what made Klonoa more than a double jump, it asks his head and not his thumb, and nothing in Worlds 1 to 8 has it. **Not fun if** walking with her feels slow, or if the lost flick feels like a broken button. **What it touches:** today the toy lets go when his feet come down. That changes at the end of every gap, so all of it has to be played again.
+
+## New idea 2: where he puts her ("she is heavy")
+**Rule:** a great bough hangs across the way like a see-saw, his end down, the far end up, too steep to climb. **Pushed down on to the far end she sits there, arms folded, and while she sulks it is level.** Three seconds; then she has had enough and gets up.
+- **Taught:** one bough, and she can only fall on the right end.
+- **Deeper:** two boughs, one over the other. On the far end she makes a bridge; on the near end she makes a step up. He has to look which.
+
+So the push, which has been a jump until now, becomes a throw that is aimed. **Not fun if** it is waiting for her to fall. **What worries me:** 8-8 also starts a clock with a knock, three levels on. If they feel alike, 8-8 keeps it.
+
+**If only one can be made: idea 1.** Then the level is about 1:40.
+
+## What I thought of and leave out
+More buds, and swaying stems: the same gap again. Two moths at once: then "sorry" is to nobody. The wind of her wings: 8-6 is the level of the air. Moths who look away, and can only be taken from behind: eyes are 8-3's rule.
+
+## The find: the one time she offers
+**In the quiet place.** Who stands still sees her come nearer: that is everybody's present. **Who goes on standing still, some four seconds more, sees her hover over him and let her feet down by herself.** He takes them, and she carries him up over the cliff to a hollow no jump reaches. In the bark there: three small scratches, a bird's foot, as in 8-1. Then she sets him down where he was and looks away as if nothing had happened.
+So the find is for the child who, for once, wants nothing from her. **To prove in gray first:** that a child has a reason to wait those four seconds (each time she looks round, a little sooner), and that nobody who only puts the phone down is carried off by surprise.
+
+## Flags, hearts, Dot, words
+- **Five flags:** the first bank, the end of idea 1, the cliff's top, the last gap's near bank, its far bank.
+- **A fall:** nothing in the first gap, a heart from then on, as built. Set back, he stands until a fresh thumb.
+- **Never a gap without its moth:** built, and it stays true with one moth: she comes to whichever gap he stands before.
+- **Dot** flies ahead and is no help. **At the last gap she sits on his head, as a picture only** (her clue "It is sitting." needs it). No tips, no hurt line there.
+- **Words:** goal and start "Next branch, then the one after." (stays); one tip, "Grab on, push off!", at the first gap; journal, from SCOUT-W7's `w8-words.md`: "Borrowed a moth. Several times. The same one. I've said sorry, and it's thinking about it." The ferns of the keepsake stand in the quiet place.
+
+## The sky: starlight, made from our own paint (stills made, the lead to choose)
+Stills: `reference/qa-reports/ENG-W5F/w85/sky/sky-upright.jpg`, `sky-sideways.jpg`. Real stills of the toy; only its gray night is replaced, outside the game. **Not in the engine yet.**
+- **Why none of ours as it is:** 8-3 has `w8`, 8-4 `w6night`, 8-6 `w8night`. And this level may show **no moon until its last picture**: all our night woods have one painted in. I laid out 24 of our sets; the one blue night without a moon is World 7's temple.
+- **What it is:** 8-1's rocks and treetops (`w8sunset`, far and middle), turned to night, the sun taken out, and World 10's Milky Way over them without its crescent. He ran over these hills at sunset; now he is above them. Script: `starsky.py` beside the stills. Nothing bought.
+- **No flower on it.** `w8sunset`'s near strip has pale blossoms, so it is left out: the only pale things in the picture are her and the buds.
+- **It makes the moon a surprise:** a sky full of stars and no moon in it is not noticed. Then there is one, much too near.
+- **For a painter's eye before it ships:** some of the big stars are broken in the source and look like small birds; the seam where the strip repeats; the treetops upright are very dark. World 10 will have the same Milky Way: say if that is one time too many.
+- **World 8's own dressing off,** as in 8-4: glowing mushrooms, lit flowers, green strands and lights.
+
+## Paint: what we have (I opened the pictures)
+| For | Ours |
+|---|---|
+| Boughs, trunks, the cliff, the see-saw | `w8.webp` kit, violet and blue: bough, broken bough, trunk, earth |
+| The hollow of the find | `w8c` tree-hollow |
+| The gate | `gates/w8` |
+| The bud | `w5moon/moonflower` in bud, seen from the side: right shape. **But 8-4 uses the same flower for his lights,** one level before. Ours must look like another plant, or a child will sit down in it |
+| Pokey hanging | in the game |
+| **The moth** | **nothing.** 8-4's old moths are small and drawn by code |
+
+## New pictures, in the order I would buy them
+1. **The moth, in parts:** body with an empty face, two pairs of wings, feet; and her from behind. **The face is drawn by code on top** (eyes, brows, mouth), because it is the whole level, and it changes with every push and looks where he is.
+2. **The bud:** a little open, wide open, spent, and shut over her with a bulge. Broad enough to stand on.
+3. **The great moth:** as the moon with its eyes shut it must pass for a moon; the wings apart. One painting for two levels: in 8-9 she carries the baby back (SCOUT-W7's hole 12).
+4. **Moth sitting, arms folded,** for the see-saw and the quiet place.
+5. **The see-saw bough,** if the kit's bough looks wrong hanging.
+
+**Drawn by code, and it should stay so:** the faces, the scribbles out of the bud, the beam over the first two buds.
+
+## Work, and what I am not sure of
+- **New engine pieces:** one moth who goes from gap to gap (small); holding on over ground (middle: it changes the end of every gap); the see-saw (middle; I have not looked whether a tipping floor exists already); the quiet place (small).
+- **Three levels in the air** (8-3, 8-5, 8-6): with ideas 1 and 2 a third of this one is played on foot. I think that helps all three.
+- **The quiet place comes right after the ride:** two rests in a row, about 0:17 with little for the thumb. If it drags, she looks round while he walks.
+- **Easy:** in the toy she bends to him from the first try in every gap; nothing else is different.
+- **Speed: not measured.** One moth, a few buds and a sky; the great moth's halo is the only large soft thing.
+
+**Order:** Matt plays the toy → you choose the sky → idea 1 in gray, alone, one gap and one log → idea 2 in gray → the quiet place and the find → then the pictures.
