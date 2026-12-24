@@ -8,6 +8,7 @@
  *
  * Heights are the y of a floor's TOP (y grows downward). A level's file gives two layouts, one a setting (Normal, Easy).
  */
+import { isCarved } from '../carvedStone.ts'; // [ENG-W6MUD]
 import { CRUMBLE_HOLD } from '../regrow.ts';
 import { knotMomentNames, withNets } from './netLay.ts';
 import { ROOT_SPEED } from '../rope.ts';
@@ -219,7 +220,7 @@ export type Animal = keyof typeof BODY;
 
 export interface Floor { x0: number; x1: number; y: number; /** a ROOF (roofHold.ts): its underside stops his drawn head, as no other block's does */ roof?: true; style?: 'log' | 'moss_stone' | 'branch' | 'fungus_shelf'; /** a thin shelf this deep (px), not a block down to the bed */ thin?: number; /** (World 5) it hangs by silk from over the screen (Platform.hung): drawn only; 'board' (World 6): old boards on two lianas (plankWalk.ts) */ hung?: true | 'board'; /** [ENG-W6TIDE] (World 6) old boards on a thin floor, held up: by the wall beside it, or on posts down to the ground (boards.ts) */ boards?: true; /** [ENG-W6TIDE] (World 6) a wreck's wood, `thin` 90 or more: drawn as a ship's side, one with the hull it touches (hull.ts) */ hull?: true; /** a wall or the floor of a trough: laid by `troughs`, never by hand (trough.ts, ENG-W6A) */ trough?: true; /** (World 5) drawn as two old mossy stumps standing on the bough under it (Platform.art 'stumps') */ stumps?: true; /** (World 5's great tree) a limb is drawn along it (Beat.limbs, limbLine.ts): no look of its own */ limb?: true; /** (World 5) low between two banks, and plainly a floor: no pit's shade on it (Platform.lit) */ lit?: true; /** a CRUMBLING shelf (the engine's 'fragile': it breaks under him and grows back) */ crumble?: true; /** a crumbling one that is OLD PLANKS ON TWO ROPES (plankWalk.ts): looks and sound only, the hold and the rule are the same */ planks?: true; /** `planks` and a hung board: on old brown rope, never on leafy lianas (Platform.ropes). A number: tied there (y), to a wall or a wreck he can see */ ropes?: true | number; /** a crumbling shelf holds this long once he lands on it (seconds; absent: the engine's 1.1). Laid as Platform.hold (the hold only: never Platform.crumbleAfter, World 7's ruin tile). Checked: only on a crumbling shelf, more than 0, and on Easy never under 1.1 (Easy never harder) */ crumbleAfter?: number; /** a DARK LEDGE's faint glints along its lip (glint.ts, ENG-37A; 3-7): seen from afar in the dark, gone in a light */ glints?: true;
   /** SOFT ground (World 5's rule, w5Kit.ts SOFT: a cushion, a moss bed): his eyes droop on it; stopped on it, he sits until he wiggles free */ soft?: true;
-  /** (World 7) one of the old court wall's carved stones lies on it (courtStone.ts, drawn by pieces/chairWallPiece.ts): looks only, the box is this floor's own */ stone?: 'gate' | 'shaft' | 'mass' }
+  /** (World 7) one of the old court wall's carved stones lies on it (courtStone.ts, drawn by pieces/chairWallPiece.ts): looks only, the box is this floor's own */ stone?: 'gate' | 'shaft' | 'mass' | 'terrace' /* (ENG-W6MUD: carvedStone.ts) */ }
 /** a root under the roof: its two ends, the floor it hangs over and how far over it (the rope he hangs and creeps under) */
 /** (each end is set under a giant glow-cap, CAP, unless `bare`) */
 export interface Root { x0: number; x1: number; floor: number; up: number; bare?: true; /** the only way on (a root over water) */ required?: boolean; /** petals along it, this many, evenly */ petals?: number }
@@ -1020,6 +1021,8 @@ export interface DirectLayout {
   /** STOREYS stand over one another (World 5): a thread of silk stops at the first floor over it, never drawn on through the storeys above (hungSilk.ts). A level
    *  of rooms (`rooms`) has it without asking. Unset: a thread runs on up out of the picture */
   storeys?: true;
+  /** (ENG-LIGHT) DRAWN LEAN: the same picture for less work (lean.ts says what). For a level that is not live yet: a px here and there comes out a step or two different */
+  lean?: true;
   /** a GRAY TOY: drawn flat with none of the world's paint (pieces/grayPiece.ts). Never a level */
   gray?: true | 'night';
   /** it ends by itself, with no door (GeneratedStage.endsSelf): its own piece says when (StagePiece.ends; 7-9's brow, 7-8's last door) */
@@ -1359,7 +1362,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
       }
       if (f.boards || f.hull) { const no = f.hull ? hullFault(f) : boardsFault(f); if (no) throw new Error(`direct level ${config.id}: floor at x ${f.x0}..${f.x1} (y ${f.y}) in beat '${b.name}': ${no}`); } // [ENG-W6TIDE]
       if (f.planks || f.hung === 'board' || f.ropes !== undefined) { const no = plankFault(f); if (no) throw new Error(`direct level ${config.id}: floor at x ${f.x0}..${f.x1} (y ${f.y}) in beat '${b.name}': ${no}`); } // (the plank walk)
-      platforms.push({ id: pid++, x: f.x0, y: f.y, width: f.x1 - f.x0, height: f.thin ?? Math.max(L.height - f.y, GROUND_MIN), type: f.crumble ? 'fragile' : 'solid', style: f.style ?? 'log', ...(f.planks ? { planks: true, ownCrumbs: true } : {}), ...(f.ropes !== undefined ? { ropes: f.ropes } : {}), ...(f.hung ? { hung: f.hung } : {}), ...(f.stumps ? { art: 'stumps' } : f.limb ? { art: 'limb' } : f.boards || f.hull || f.trough ? { art: 'stilt', ...(f.hull || f.trough ? { hull: true } : {}) } : {}), ...(f.lit ? { lit: true } : {}), ...(f.crumble && f.crumbleAfter !== undefined ? { hold: f.crumbleAfter } : {}), ...(f.soft ? { soft: true } : {}), ...(f.roof ? { roof: true } : {}), ...(f.stone ? { stone: f.stone } : {}) } as Platform);
+      platforms.push({ id: pid++, x: f.x0, y: f.y, width: f.x1 - f.x0, height: f.thin ?? Math.max(L.height - f.y, GROUND_MIN), type: f.crumble ? 'fragile' : 'solid', style: f.style ?? 'log', ...(f.planks ? { planks: true, ownCrumbs: true } : {}), ...(f.ropes !== undefined ? { ropes: f.ropes } : {}), ...(f.hung ? { hung: f.hung } : {}), ...(f.stumps ? { art: 'stumps' } : f.limb ? { art: 'limb' } : f.boards || f.hull || f.trough ? { art: 'stilt', ...(f.hull || f.trough ? { hull: true } : {}) } : {}), ...(f.lit ? { lit: true } : {}), ...(f.crumble && f.crumbleAfter !== undefined ? { hold: f.crumbleAfter } : {}), ...(f.soft ? { soft: true } : {}), ...(f.roof ? { roof: true } : {}), ...(f.stone ? { stone: f.stone, ...(isCarved(f.stone) ? { art: 'kit' as const } : {}) /* [ENG-W6MUD] the stone is all of it: no painted ground under it, sticking out at its sides */ } : {}) } as Platform);
       floorPlats.push(platforms[platforms.length - 1]);
       if (f.boards || f.hull) (f.hull ? hullOwn : boardOwn).push(platforms[platforms.length - 1]); // [ENG-W6TIDE]
       if (f.glints) glints.ledges.push({ x0: f.x0, x1: f.x1, y: f.y });
@@ -2398,6 +2401,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     ...(copies ? { copies } : {}), ...(fight ? { fight } : {}), ...(L.room ? { room: L.room } : {}), // (ENG-W7DIG)
     ...(L.hours ? { hours: L.hours } : {}), // (ENG-LIGHT)
     ...(L.dotAway ? { dotAway: true as const } : {}), // (ENG-W6LIGHTS)
+    ...(L.lean ? { lean: true as const } : {}), // (ENG-LIGHT)
     ...(L.shrineQuiet ? { shrineQuiet: true as const } : {}), // (ENG-W6A)
     ...(L.dotFar?.length ? { dotFar: L.dotFar } : {}),
     ...(lunch.length ? { lunch } : {}), ...(sitters.length ? { sitters } : {}), ...(naps.length ? { naps } : {}), // (ENG-W6BASKET)

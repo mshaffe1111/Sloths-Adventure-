@@ -3,6 +3,7 @@
  * his order from the moment a carving is done, for as long as the stage lasts: a flag, a lost life and a pause leave it as it is. A wall whose carving he walked past stays shut, and near it
  * the carving glows. Drawn by chairArt.ts. It never hurts him, and names no stage.
  */
+import { drawCarvedStone, isCarved, loadCarve } from '../carvedStone.ts'; // [ENG-W6MUD]
 import { sound } from '../audio.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
@@ -67,6 +68,7 @@ export class ChairWallPiece implements StagePiece {
   constructor(private readonly stage: GeneratedStage, easy: boolean) {
     this.court = stage.platforms.filter((q) => q.stone);
     if (this.court.length) loadCourt();
+    if (this.court.some((q) => isCarved(q.stone))) loadCarve(); // [ENG-W6MUD]
     const by = (id: number) => stage.platforms.find((q) => q.id === id) as Platform;
     this.walls = (stage.chairWalls ?? []).map((laid) => ({ laid, run: new ChairWall(laid.row, easy), seats: laid.seats.map(by), guest: laid.guest < 0 ? undefined : by(laid.guest), petals: laid.petals.map((id) => stage.collectibles.find((q) => q.id === id)), falls: [], near: false, went: [], seen: [], turn: 0, hung: false }));
     this.lone = (stage.loneChairs ?? []).map((laid) => ({ laid, run: newLone(), seat: by(laid.seat), on: 1 as const, ...(laid.animal === null && laid.down !== undefined ? { his: newHis() } : {}) }));
@@ -264,7 +266,7 @@ export class ChairWallPiece implements StagePiece {
     const v = host.view, x0 = v.x - 140, x1 = v.x + v.w / v.zoom + 140, p = host.player, breath = breathNow(host.easy);
     // (the wall stands behind the ledges he walks on; a gray toy's flat ground is drawn over all that is behind, so there the wall comes after it, and its ledges once more)
     if (layer === 'back') { if (!this.stage.gray) for (const w of this.walls) if (w.laid.row.x < x1 && w.laid.row.x + CHAIR.cols * CHAIR.col > x0) drawWall(ctx, w.laid.row, w.laid.bed); return; }
-    for (const q of this.court) if (q.x < x1 && q.x + q.width > x0) drawCourtStone(ctx, q.stone!, q.x, q.y, q.width, q.height);
+    for (const q of this.court) if (q.x < x1 && q.x + q.width > x0) { if (isCarved(q.stone)) drawCarvedStone(ctx, q.stone, q.x, q.y, v.y, v.y + v.h / v.zoom); /* [ENG-W6MUD] */ else drawCourtStone(ctx, q.stone!, q.x, q.y, q.width, q.height); }
     for (const w of this.walls) {
       const r = w.laid.row, wide = CHAIR.cols * CHAIR.col;
       if (w.near) for (const c of w.laid.carvings) drawCarvingGlow(ctx, c.x, c.floor, host.t);
