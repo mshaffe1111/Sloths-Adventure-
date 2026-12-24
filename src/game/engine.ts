@@ -1120,6 +1120,7 @@ export class GameEngine {
     flag: () => e.checkpoint ?? { x: e.currentStage.spawnX, y: e.currentStage.spawnY },
     flagAt: (x, y) => { e.checkpoint = { x, y }; },
     forgetGround: () => e.ledges?.forget(),
+    glass: () => { const i = e.input, s = i.state; return { on: i.touchesDown > 0 || s.left || s.right || s.up || s.down || s.jumpHeld || s.punchPressed || s.kickPressed }; },
     get steer(): -1 | 0 | 1 { return e.inputGrace > 0 ? 0 : e.input.state.left ? -1 : e.input.state.right ? 1 : 0; },
     travel: (row) => e.startTravel(row),
     // [/ENG-W6TIDE]
