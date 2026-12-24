@@ -1,0 +1,20 @@
+import json,glob,collections,re,sys
+R=[json.loads(l) for f in glob.glob(f'/tmp/claude-0/s/827842345022/scratchpad/{sys.argv[1]}/*.jsonl') for l in open(f) if l.strip().endswith('}')]
+SF=[1,2,3,3,4,4,5,5,6,6,6,7,7,7,8,9]; print(len(R),'climbs')
+for runs in(False,True):
+  for s in('normal','easy'):
+    for w in('sure','ordinary','child'):
+      P=[p for p in R if (p['set'],p['who'],p['runs'])==(s,w,runs)]; n=len(P)
+      if not n: continue
+      by=collections.Counter(int(re.match(r'F(\d+)',q)[1]) for p in P for q in p['fell']); st=collections.Counter()
+      for k,v in by.items(): st[SF[k-1]]+=v
+      T=sorted(p['t'] for p in P if p['done']); F=sorted(len(p['fell']) for p in P); L=sorted((p['stills'][0] if p['stills'] else [0,'']) for p in P)
+      print(('RUNS ' if runs else '')+f"{s} {w} home {sum(p['done'] for p in P)}/{n} falls {sum(F)/n:.2f} by storey {[round(st[k]/n,2) for k in range(1,9)]} stair {st[9]/n:.2f} | by flight {[round(by[k]/n,2) for k in range(1,16)]} | none in {F.count(0)}, most {F[-1]} | hearts {sum(p['hearts'] for p in P)/n:.2f} | knocks {[round(sum(p['knocks'][i] for p in P)/n,1) for i in range(15)]} blown {sum(p['blown'] for p in P)/n:.2f} | time {T[len(T)//2] if T else None} (quickest {T[0] if T else None}, slowest {T[-1] if T else None}) | longest still middle {L[n//2]} p95 {L[int(.95*n)]} worst {L[-1]}")
+  for w in('sure','ordinary','child'):
+    c=collections.defaultdict(lambda:[0,0])
+    for p in R:
+      if p['set']=='normal' and p['who']==w and p['runs']==runs:
+        for k,(a,b) in p['tried'].items(): c[k][0]+=a; c[k][1]+=b
+    print('  Normal',w,'worst leaps',[(k,f'{b}/{a}={100*b/a:.0f}') for k,(a,b) in sorted(c.items(),key=lambda t:-t[1][1]/max(1,t[1][0]))[:9] if b])
+    print('  other falls',collections.Counter(re.sub(r' \d+>\d+','',q) for p in R if p['set']=='normal' and p['who']==w and p['runs']==runs for q in p['fell']).most_common(8))
+print([(p['set'],p['who'],p['runs'],p['seed'],p['end']) for p in R if not p['done']][:8])

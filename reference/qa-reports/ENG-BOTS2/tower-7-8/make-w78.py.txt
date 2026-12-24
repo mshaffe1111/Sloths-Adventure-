@@ -1,0 +1,49 @@
+import subprocess,sys
+S='/tmp/claude-0/s/827842345022/scratchpad/'
+src=sys.argv[1] if len(sys.argv)>1 else 'origin/t-direct-56:reference/qa-reports/DIRECT-56/w78/tower78.mts'
+s=subprocess.check_output(['git','show',src],text=True)
+def rep(a,b,n=1):
+    global s
+    assert s.count(a)==n,(s.count(a),a[:90]); s=s.replace(a,b)
+s="// ENG-BOTS2 12-23: DIRECT-56's tower78.mts with the shared hand 1.2 on it (hand.ts HANDS, HABITS), by the game's own touch. _w78.ts <normal|easy> <hand> <from seed> <plays>\n"+s
+rep("const R = new URL('../../../../', import.meta.url).href;","const R = new URL('../../', import.meta.url).href;")
+rep("const ID = '7-96', runs = Number(process.argv[2] ?? 20), ONE = process.argv[3], N = FLIGHTS.length;","const ID = '7-96', N = FLIGHTS.length; const { HANDS: SH, HABITS: B } = await import(R + 'tools/difficulty/hand.ts'); const ramp = (v: number, [a, b]: readonly [number, number]) => Math.max(0, Math.min(1, (v - a) / (b - a)));")
+rep("sim.safe = false; delete sim.e.updateCamera;","sim.safe = false; delete sim.e.updateCamera; sim.useRealInput();")
+rep("let inside = false, done = 0;","const L = SH[hand], tried: Record<string, [number, number]> = {}, stills: Array<[number, string]> = []; let done = 0, leapName = '', idleAt = '', lean = NaN, back = 0;\n    const flightAt = (z: number) => { let i = 0; while (i < N && footOf(i + 1) <= z + 5) i++; return i; };\n    const think = () => (r() < 1 / L.early ? pause(B.stood) : pause(B.see + r() * L.late));")
+rep("still = Object.keys(pad).length ? 0 : still + DT;","if (Object.keys(pad).length || !p.grounded) { if (still > 1.5) stills.push([+still.toFixed(1), idleAt]); still = 0; } else { still += DT; if (still <= 1) idleAt = `flight ${flightAt(h()) + 1}, ${act}`; }")
+rep("if (act === 'over the tiles') { knewTile = true; }","if (leapName) tried[leapName][1]++; if (act === 'over the tiles') { knewTile = true; }")
+rep("u += off(H.x * 0.5); for (let k = 0; k < 150","for (let k = 0; k < 150")
+i=s.index("    const hop = (u: number, rise: number) =>"); j=s.index("\n",i)
+s=s[:i]+"""    /** hand.ts cross(), one leap in the mirror picture: to the floor that lies there, or to that place */
+    const hop = (to: number, rise: number) => {
+      const y0 = h(), flip = isIn(), V = () => (flip ? 640 - X() : X()), mv = (d: number) => ((flip ? -d : d) > 0 ? { right: true } : { left: true }), u0 = V();
+      const on = nodes.filter((q) => q.in === flip && Math.abs(q.h - y0) < 14 && u0 > q.a[0] - 20 && u0 < q.a[1] + 20).sort((a, b) => (a.a[1] - a.a[0]) - (b.a[1] - b.a[0]))[0], tg = nodes.filter((q) => q.in === flip && q !== on && Math.abs(q.h - y0 - rise) < 40 && to > q.a[0] - 12 && to < q.a[1] + 12).sort((a, b) => Math.abs(a.h - y0 - rise) - Math.abs(b.h - y0 - rise) || (a.a[1] - a.a[0]) - (b.a[1] - b.a[0]))[0];
+      const now = on ? on.a : ([u0 - 20, u0 + 20] as const), T9 = tg ? tg.a : ([to - 30, to + 30] as const), hT = tg ? tg.h : y0 + rise, d = mid(T9) >= mid(now) ? 1 : -1, edge = d > 0 ? now[1] : now[0], gap = d > 0 ? T9[0] - edge : edge - T9[1], aim = T9[1] - T9[0] > 110 ? (d > 0 ? T9[0] + 38 : T9[1] - 38) : mid(T9), up9 = hT - y0;
+      const high2 = r() < ramp(up9, B.high), wide = r() < ramp(gap, B.wide), beat = B.beat + (r() - 0.5) * L.late, flick = r() * L.late * B.flick; let off9 = 0, hold = 0, press = 0, air = 0;
+      leapName = `F${flightAt(y0) + 1} ${act}`; (tried[leapName] ??= [0, 0])[0]++;
+      for (let k = 0; k < 200 && !over(); k++) {
+        const pad: any = {}, x = V(), left = (aim - x) * d; if (left > 8) Object.assign(pad, mv(d)); else if (left < -14 && !p.grounded) Object.assign(pad, mv(-d));
+        press += DT; const atEdge = (x - edge) * d >= -B.edge + flick * 2 * B.off, moving = Math.abs(p.vx) > 20, reach = (d > 0 ? T9[0] - x : x - T9[1]) <= B.reach || atEdge;
+        if (off9 === 0 && (!p.grounded || (gap > B.hop ? atEdge : press > flick && reach && (moving || press > 1.2 || left <= 8)))) { pad.press = true; off9 = 1; hold = 0; }
+        if (off9 >= 1 && off9 !== 2) { hold += DT; if (hold < B.hold) pad.jump = true; } if (off9 === 1 && !p.grounded) air += DT;
+        const near = (d > 0 ? T9[0] - x : x - T9[1]) - 6, more = hT - h(), v = p.vy * DT, isShort = more > 0 || (near > 0 && near > Math.max(0, (flip ? -p.vx : p.vx) * d * DT) * ((-v + Math.sqrt(v * v + 4.8 * -more)) / 2.4));
+        if (off9 === 1 && high2 && !p.grounded && air >= beat) { pad.press = true; off9 = 3; }
+        else if (off9 === 1 && !high2 && !p.grounded && p.vy > 0 && (wide || isShort)) { off9 = 2; hold = -((wide ? B.top : B.again) + r() * L.late * 0.5); }
+        else if (off9 === 2) { hold += DT; if (hold >= 0) { pad.press = true; off9 = 3; } } else if (off9 === 3) pad.jump = true;
+        f(pad); if (off9 >= 1 && p.grounded && (air > 0.1 || hold > 0.5)) break;
+      }
+      leapName = '';
+    };"""+s[j:]
+rep("const push = () => { for (let k = 0; k < 14 &&","const push = () => { const n9 = (0.25 + B.see + r() * L.late * 0.5) / DT; for (let k = 0; k < n9 &&")
+a="const slack = hand === 'sure' ? 14 : hand === 'ordinary' ? 26 + off(12) : 34 + off(16); return ['against the wind', () => { if ((U() - up) * d > slack) go(up, 5); else f({}); }]; }"
+rep(a,"return ['against the wind', () => { const o = (U() - up) * d; if (back > 0) { back -= DT; f(side(-d)); return; } if (o > 14) { if (Number.isNaN(lean)) lean = r() * L.late; lean -= DT; if (lean <= 0) { lean = NaN; back = Math.max(0.067, o / 285 + 0.05 + (r() - 0.5) * L.late * 0.5); f(side(-d)); return; } } f({}); }]; }")
+rep("const [name, how] = next(); act = name;","const [name, how] = next(); if (name !== 'against the wind') { back = 0; lean = NaN; } act = name;")
+a="pause(Math.max(0.03, H.wait * (0.6 + 0.8 * r()) * (cracked(here) ? 0.5 : 1)));"; rep(a,"think();")
+rep("waits, at, hearts, end:","waits, at, hearts, tried, stills: stills.sort((a, b) => b[0] - a[0]).slice(0, 4), knocks: FLIGHTS.map((_: any, i: number) => w.log.filter((q: any) => q.what === 'knock' && q.id === `S${i}`).length), blown: w.log.filter((q: any) => q.what === 'left it').length, end:")
+# (the hard place: fallen off, he goes up to the knocking place again at once and knocks; DIRECT-56's script stood at the foot till the stone was in again, and unlearnt his beat meanwhile)
+rep("        const l = ledges(i)[0];\n        if (G.clock) return","        const l = ledges(i)[0];\n        if (G.clock && here?.k !== 'spot') return ['to the sill', () => { go(170); hop(258, sp - y); push(); }];\n        if (G.clock) return")
+rep("const till = t + Math.max(0.05, dwell + off(H.off));","const till = t + (s().stones[i].out >= 1 && s().stones[i].stay < 3 ? 0.05 : Math.max(0.05, dwell + off(H.off)));")
+k=s.index("const med = ")
+s=s[:k]+"""const [SET, HAND, FROM, PLAYS] = process.argv.slice(2); if (process.env.TR) { const q = climb(HAND, +FROM, SET === 'easy'); console.log(JSON.stringify(q.fell)); } else for (let k = +FROM; k < +FROM + +PLAYS; k++) { const q = climb(HAND, k, SET === 'easy', 900); console.log(JSON.stringify({ set: SET, who: HAND, runs: !!process.env.RUNS, seed: k, done: q.done, t: +q.t.toFixed(1), fell: q.fell, hearts: q.hearts, knocks: q.knocks, blown: q.blown, stills: q.stills, tried: q.tried, end: q.done ? '' : q.end })); }
+"""
+open('tools/difficulty/_w78.ts','w').write(s)
