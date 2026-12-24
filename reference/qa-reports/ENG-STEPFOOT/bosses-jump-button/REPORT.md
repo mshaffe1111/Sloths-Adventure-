@@ -40,10 +40,21 @@ At 390 it is 44 px and not the 15 I had proposed: phones with a bar at the foot 
 - New test, 4 parts: ten bosses, five phone sizes, both settings; sideways the view is the same to the pixel; no snap as he comes, leaves, or puts the buttons away. Eight different dice, green.
 - 535 tests of bosses, cameras, World 5 and menus green.
 - Draw check on 1-10 and 4-10: 12 breaches, **the same 12 on main without the change.** They are old, and mine adds none.
-- The complete test run: RUNNING as I write; result below.
+- The complete test run: still RUNNING at 9:56 PM; so far one red, `audioFocus`, and that was my checkout without the android folder. With it: green.
 
 **Know this:** as the view zooms in a fight, at 320 the floor may dip up to about 19 px into Kick for a moment. In a rough script that was 14 % of the time at the worst (6-10), 0 to 9 % on the others.
 **Not checked:** the Queen's tea and other set scenes with the buttons on, 5-M (Meeca), Thornbark; a real hand; a real phone.
+
+## The set scenes, 5-M and Thornbark (asked by the lead; 9:56 PM)
+Picture: `set-scenes.jpg` (before over after: the Queen's tea and Thornbark at 390 x 844, eight more bosses at 320 x 568). Entrance, change of mood, end and victory of all ten bosses and Thornbark, before and after, looked at at 390 x 844 and 320 x 568.
+
+- **Nothing is cut or lost.** The Queen's tea is the same scene, the floor a little higher; table, cups and name card are whole. On the small phone the fights are far clearer: his feet and half the boss used to stand behind the buttons.
+- **Sideways nothing changed:** all eleven fights, 900 frames each from the entrance (and the tea) to the end, at 844 x 390 and 568 x 320: the view is the same to the last digit.
+- **5-M: untouched.** No arena, so the cure does not act. 60 s of it upright and sideways, frame by frame the same. The script only gets to x 1,751 of it.
+- **Still true:** as the view zooms right after an entrance the floor dips for a moment. At 390 only in 4-10: 10 of 362 frames, up to 19 px into Kick. At 320: 3 to 22 frames of about 320, up to 45 px. That is more than the 19 px I wrote above, which was measured inside the fight only.
+- Thornbark's wall is drawn with different stones from one loading to the next. That is old, not this change.
+
+**Not looked at:** a real phone, a real hand.
 
 # The same for any room that asks: `host.clear()` (ce6d18abb5b606c1e406431ce77b8ba35aa0304e, straight on 3d66aa099e; 9:29 PM)
 For 7-6's dug halls and last floor (ENG-W7DIG); one cure for both, as the lead wants. Joined with t-eng-w7face's 0e3d3762ef, ready to take: **80fcd74ee31c8c74dd6efb75f606ac5185d965ce**. Picture: `seven-six.jpg` (upright: two before, two after; sideways: before over after).
