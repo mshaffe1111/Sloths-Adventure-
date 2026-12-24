@@ -155,7 +155,7 @@ export const STORM = chapter({ name: 'MEMORY · THE SINGING STORM', w: 1, m: 'st
 // ═════════════════════════════════ World 7 · who the General is ═════════════════════════════════
 
 export const PHOTOGRAPH = chapter({ name: 'THE REVEAL · THE PHOTOGRAPH', w: 7, m: 'dusk', cue: 'reveal', i: 0.3, base: { plate: 'ruins', particles: 'sparkles' } }, [
-  N('Behind the broken rune there was a hollow in the stone. Inside it, wrapped in cloth, lay a single photograph.', 'P:idle@.3 FL@.385^.44*.8>', { p: { zoom: 1.4, focusX: 0.55, fx: [{ at: 0.6, kind: 'glints', x: 0.62, y: 0.7 }] } }),
+  N('Where it had itched, a hollow. Inside, wrapped in cloth, a photograph.', 'P:idle@.3 FL@.385^.44*.8>', { p: { zoom: 1.4, focusX: 0.55, fx: [{ at: 0.6, kind: 'glints', x: 0.62, y: 0.7 }] } }),
   P('A baby. And whoever\'s holding her. I know him. I stood at his door once.', 'P:surprised@.2 FL@.285^.44*.8>', { ph: ['s4_01', 'Meeca, three weeks old', 0.5, 0] }),
   N('He turned it over. There was pencil on the back, in a hand he\'d seen on Meeca\'s birthday cards.', 'P:surprised@.2 FL@.285^.44*.8>', { ph: ['s4_04', 'Grandpa has not put her down since', 0.5, 0.02] }),
   P('Grandpa.', 'PF:surprised+worried@.4', { cue: 'sorrow', i: 0.4, sting: 'reveal' }),

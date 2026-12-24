@@ -2,8 +2,8 @@
 import './headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { hourFaults, hourOf, hourOver, hourPlace, HOURS, newHour, stepHour, type HourStop } from './hourRow.ts';
-import { hourAtPlace, hourShown, setHourByPlace, setHourShown, setSkyHour, SKY_HOURS, skyHour } from './skyHours.ts';
+import { hourFaults, hourOf, hourOver, hourPlace, HOURS, newHour, stepHour, type HourStop, HOUR_OUT_DEEP, newOut, outAt, outFaults, outShown, stepOut, type HourOut } from './hourRow.ts';
+import { mixHours, hourAtPlace, hourShown, setHourByPlace, setHourShown, setSkyHour, SKY_HOURS, skyHour } from './skyHours.ts';
 
 const row: HourStop[] = [{ set: 'w6white', x: 0 }, { set: 'w6honey', x: 15900, over: 2880 }];
 
@@ -57,4 +57,37 @@ test('a stage with one hour asks for that and nothing else, and a new stage forg
 test('what is stamped at many places takes one of a few hours, never one of its own a px', () => {
   const seen = new Set(Array.from({ length: 300 }, (_, i) => hourOver(row, 12900 + i * 11, true)));
   assert.ok(seen.size >= 5 && seen.size <= 7, `${seen.size}`);
+});
+
+// ── at a moment, once and for good (HourOut; the lead for 7-4: "rain to noon at the moment he comes out, not at a place; it must hold after a put-back and never flash") ──
+const out: HourOut = { set: 'w7noon', over: 7000, from: 6600, to: 6900 };
+const run = (feet: number[], st = newOut()) => feet.map((y) => (st = stepOut(out, st, y, 1 / 30)));
+test('the hour turns only for one who has been below and climbs out: his way down past the same line leaves it as it is', () => {
+  const down = run(Array.from({ length: 300 }, (_, i) => 6000 + i * 5));
+  assert.ok(down.every((q) => q.k === 0)); assert.ok(down.at(-1)!.been);
+  // (a hop over the line on the way down, and he has not been below)
+  assert.ok(run([6990, 7010, 6990, 7000 + HOUR_OUT_DEEP, 6990]).every((q) => q.k === 0));
+});
+test('it passes over in one smooth run, by his clock and not his place, and holds through a put-back, a fall and a walk back down', () => {
+  let st = run([7000 + HOUR_OUT_DEEP + 1]).at(-1)!, was = 0, most = 0, frames = 0;
+  // (put back to the last flag, high over the line, in the middle of it; then down again and up again)
+  for (const y of [...Array(20).fill(6995), ...Array(30).fill(5200), ...Array(30).fill(7600), ...Array(60).fill(6900)]) {
+    st = stepOut(out, st, y, 1 / 30); const k = outShown(st.k);
+    assert.ok(k >= was, 'never back'); most = Math.max(most, k - was); was = k; if (k < 1) frames++;
+  }
+  assert.equal(was, 1); assert.ok(most < 0.03, `a step of ${most}`); assert.ok(frames >= 60 && frames <= 90, `${frames} frames`);
+  assert.equal(newOut().k, 0, 'and a level begun anew begins in its first hour');
+});
+test('what is baked: the halls above in the first hour, the way out in the new one, smooth between them', () => {
+  assert.equal(outAt('w7rain', out, undefined), SKY_HOURS.w7rain); assert.equal(outAt('w7rain', out, 6600), SKY_HOURS.w7rain); assert.equal(outAt('w7rain', out, 6900), SKY_HOURS.w7noon);
+  for (let y = 6600; y < 6900; y += 20) { const a = outAt('w7rain', out, y), b = outAt('w7rain', out, y + 20); for (let i = 0; i < 3; i++) assert.ok(Math.abs(a.earth[i] - b.earth[i]) < 14); }
+});
+test('the rain thins out as the noon comes, and noon has none', () => {
+  const drops = Array.from({ length: 49 }, (_, i) => mixHours('w7rain', 'w7noon', i / 48).rain ?? 0);
+  assert.ok(drops[0] >= 40); assert.equal(drops.at(-1), 0); for (let i = 1; i < drops.length; i++) assert.ok(drops[i] <= drops[i - 1] && drops[i - 1] - drops[i] <= 3);
+});
+test('a turn that cannot be is told by name', () => {
+  assert.deepEqual(outFaults(out, 'w7rain', 9000), []);
+  assert.match(outFaults(out, 'w7noon', 9000).join(), /begins in/); assert.match(outFaults(out, null, 9000).join(), /no hour of its own/);
+  assert.match(outFaults({ ...out, over: 8900 }, 'w7rain', 9000).join(), /under it/); assert.match(outFaults({ ...out, to: 6000 }, 'w7rain', 9000).join(), /passes over/); assert.match(outFaults({ ...out, s: 0.5 }, 'w7rain', 9000).join(), /a switch/);
 });

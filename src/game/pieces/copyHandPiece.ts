@@ -5,13 +5,14 @@
  */
 import { sound } from '../audio.ts';
 import { drawHallSides } from '../hallSides.ts';
+import { golemBack, golemBody, golemFloor, golemHead, golemThing, golemVine, loadGolem, type GolemLook } from '../golemStone.ts';
 import { breathNow } from '../faceStone.ts';
 import { askIdle } from '../heroClips.ts';
 import { COPY, CopyHand, type CopyRow } from '../copyHand.ts';
 import { loadGolemHand, paintedArm, paintedHand } from '../golemHandArt.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 
-const C = { hall: '#2b2f38', post: '#323742', far: '#525966', body: '#5d6470', brow: '#6d7582', ink: '#3a3f49', dark: '#23262d', eye: '#ffd98a', glint: '#fff6dc', floor: '#777f8c', edge: '#9aa2ae', slab: '#a0a8b4', hand: '#8b93a0', arm: '#737c89', arm2: '#5c6470', moss: '#6f8069', dust: '#c3c9d2', vine: '#7f9468', leaf: '#94ab78' } as const;
+const C = { hall: '#2b2f38', post: '#323742', far: '#525966', body: '#5d6470', brow: '#6d7582', ink: '#3a3f49', dark: '#23262d', eye: '#ffd98a', glint: '#fff6dc', floor: '#777f8c', edge: '#9aa2ae', slab: '#a0a8b4', hand: '#8b93a0', arm: '#737c89', arm2: '#5c6470', moss: '#6f8069', dust: '#b9b09a', vine: '#7f9468', leaf: '#94ab78' } as const;
 /** one voice, whatever he does in it */
 const VOICE = 'golem';
 interface Dust { x: number; y: number; vx: number; vy: number; t: number; r: number }
@@ -55,6 +56,7 @@ export class CopyHandPiece implements StagePiece {
 
   constructor(private readonly row: CopyRow, easy: boolean, host: PieceHost) {
     loadGolemHand('awake');
+    sound.warmVoices(['Stone Idol Golem']); // (he says 'mm' as he wakes, and laughs)
     this.low = host.platforms.filter((q) => q.type === 'solid' && q.y > row.floor - 60 && q.y < row.floor && q.x + q.width > row.x0 && q.x < row.x1);
     this.it = new CopyHand(row, breathNow(easy), (x) => this.ground(x), CopyHandPiece.off);
   }
@@ -97,7 +99,7 @@ export class CopyHandPiece implements StagePiece {
     // (a hop shakes all of the hall, and it comes down out of the roof: more than anything he can do)
     host.shake(hop ? 0.75 : 0.3);
     this.jolt = hop ? 13 : 5;
-    sound.playRock();
+    sound.playKnock();
     if (hop) { sound.playLand(1); sound.playCrumble(); } else sound.playHitImpact(true);
     const puff = (n: number, make: (k: number) => Dust) => { for (let k = 0; k < n; k++) this.dust.push(make(k)); };
     if (hop) {
@@ -136,15 +138,23 @@ export class CopyHandPiece implements StagePiece {
   }
   /** what a piece laid over this one draws behind the arm and before the hall (DIRECT-65: the room under the floor he reaches down into) */
   protected drawUnder(_ctx: CanvasRenderingContext2D, _host: PieceHost) {}
+  /** what his face does (golemStone.ts), and how far his head is off its place (px, down): a piece laid over this one has looks of its own */
+  protected look(): GolemLook & { dy?: number } {
+    const it = this.it, idle = it.awake <= 0 && !it.todo.length, mid = (this.row.x0 + this.row.x1) / 2;
+    return { eyes: 'open', x: Math.max(-1, Math.min(1, (it.hand.x - mid) / 170)), wide: idle ? 0 : Math.max(this.wide, 0.3), mouth: 'smile', smile: Math.min(1, 0.15 + it.count.copied * 0.09) };
+  }
   private drawHall(ctx: CanvasRenderingContext2D, host: PieceHost) {
     const R = this.row, F = R.floor, v = host.view, x0 = v.x - 60, w = v.w / Math.min(1, v.zoom) + 160, y0 = v.y - 60, h = v.h / Math.min(1, v.zoom) + 160, mid = (R.x0 + R.x1) / 2, it = this.it, t = it.t;
-    ctx.fillStyle = C.hall; ctx.fillRect(x0, y0, w, h);
-    ctx.fillStyle = C.post; for (let k = -6; k < 12; k++) ctx.fillRect(R.x0 + k * 110 - 30, y0, 34, F - y0);
+    const stone = loadGolem('face') && loadGolem('room');
+    ctx.fillStyle = stone ? '#0f0f12' : C.hall; ctx.fillRect(x0, y0, w, h);
+    if (stone) golemBack(ctx, R.x0, R.x1, y0, F); else ctx.fillStyle = C.post; if (!stone) for (let k = -6; k < 12; k++) ctx.fillRect(R.x0 + k * 110 - 30, y0, 34, F - y0);
     // the giant, all of him that there is room for: shaken with the hall
     ctx.save();
     ctx.translate(mid + Math.sin(t * 90) * this.jolt * 0.5, F + Math.cos(t * 70) * this.jolt * 0.4);
     // (as big as the view has room for: upright he goes up and up)
     const { k: big, lift } = this.sized(host), aside = this.aside(host);
+    if (stone) { const L = this.look(); golemBody(ctx, 0, 0, big, lift); golemHead(ctx, -aside, -lift + (L.dy ?? 0) * big, big, L); }
+    else {
     const round = (x: number, y: number, ww: number, hh: number, r: number, f: string, o?: string) => { ctx.fillStyle = f; ctx.beginPath(); ctx.roundRect(x, y, ww, hh, r); ctx.fill(); if (o) { ctx.strokeStyle = o; ctx.lineWidth = 2; ctx.stroke(); } };
     round(-200 * big, -180 * big - lift, 400 * big, 180 * big + lift, 50, C.far, C.ink);
     ctx.translate(-aside, -lift); ctx.scale(big, big);
@@ -162,13 +172,13 @@ export class CopyHandPiece implements StagePiece {
     const m = Math.min(1, 0.15 + it.count.copied * 0.09);
     ctx.strokeStyle = C.dark; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(-52 - m * 22, -222 - m * 12); ctx.quadraticCurveTo(0, -214 + m * 26, 52 + m * 22, -222 - m * 12); ctx.stroke();
     ctx.fillStyle = C.moss; ctx.beginPath(); ctx.ellipse(-90, -414, 40, 8, 0, 0, 7); ctx.ellipse(70, -476, 60, 9, 0, 0, 7); ctx.fill();
+    }
     ctx.restore();
     // the room: its floor, what lies on it, the vine on its wall
-    ctx.fillStyle = C.floor; ctx.fillRect(x0, F, w, h);
-    ctx.fillStyle = C.edge; ctx.fillRect(x0, F, w, 5);
-    for (const q of host.platforms) if (q.type === 'solid' && !q.broken && q.y < F && q.x < R.x1 && q.x + q.width > R.x0) { ctx.fillStyle = C.slab; ctx.beginPath(); ctx.moveTo(q.x - 10, q.y + q.height); ctx.lineTo(q.x + 3, q.y); ctx.lineTo(q.x + q.width - 3, q.y); ctx.lineTo(q.x + q.width + 10, q.y + q.height); ctx.fill(); }
+    if (!stone || !golemFloor(ctx, R.x0, R.x1, F, y0 + h)) { ctx.fillStyle = C.floor; ctx.fillRect(x0, F, w, h); ctx.fillStyle = C.edge; ctx.fillRect(x0, F, w, 5); }
+    for (const q of host.platforms) if (q.type === 'solid' && !q.broken && q.y < F && q.x < R.x1 && q.x + q.width > R.x0) { if (stone && golemThing(ctx, q.height < 12 ? 'tier' : q.height > 30 ? 'heap' : 'step', q.x - (q.height < 12 ? 5 : 0), q.y, q.width + (q.height < 12 ? 10 : 0), q.height + 1)) continue; ctx.fillStyle = C.slab; ctx.beginPath(); ctx.moveTo(q.x - 10, q.y + q.height); ctx.lineTo(q.x + 3, q.y); ctx.lineTo(q.x + q.width - 3, q.y); ctx.lineTo(q.x + q.width + 10, q.y + q.height); ctx.fill(); }
     if (!drawHallSides(ctx, R.x0, R.x1, F, x0, x0 + w, y0, y0 + h)) { ctx.fillStyle = C.post; ctx.fillRect(x0, y0, R.x0 - x0, F - y0 + 5); ctx.fillRect(R.x1, y0, x0 + w - R.x1, F - y0 + 5); }
-    ctx.fillStyle = C.ink; ctx.fillRect(R.x0 - 6, y0, 6, F - y0); ctx.fillRect(R.x1, y0, 6, F - y0);
+    if (!stone) { ctx.fillStyle = C.ink; ctx.fillRect(R.x0 - 6, y0, 6, F - y0); ctx.fillRect(R.x1, y0, 6, F - y0); }
     if (!this.vineOver) this.drawVine(ctx);
     // HIS PRINTS: each burns down for exactly one breath, and when it is out the hand is there
     for (const q of it.prints) {
@@ -183,6 +193,7 @@ export class CopyHandPiece implements StagePiece {
     const R = this.row, F = R.floor;
     if (R.vine) {
       const { x, high } = R.vine;
+      if (golemVine(ctx, x, F - high, F)) return;
       ctx.strokeStyle = C.vine; ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(x, F); for (let y = 0; y <= high; y += 20) ctx.lineTo(x + Math.sin(y * 0.06) * 4, F - y); ctx.stroke();
       ctx.fillStyle = C.leaf; for (let y = 18; y < high; y += 30) for (const s of [-1, 1]) { ctx.beginPath(); ctx.ellipse(x + s * 12, F - y - (s > 0 ? 12 : 0), 10, 5, s * 0.5, 0, 7); ctx.fill(); }
     }

@@ -3,6 +3,8 @@
  * design/v2/w7-halls-page/game.js at b87c687f1); and HALL 3 on the real engine: what a good hand does, and hands that try anything. The three never hold him, never stand over nothing,
  * never get lost, and he is out from wherever any thumb left them.
  */
+import { hallRests } from './hallView.ts';
+import { BROW, breathOf, gripAt, levelAt, PARTS } from './brow.ts';
 import { setIntroCardUp } from './introCard.ts';
 import './headlessDom.ts';
 import { test } from 'node:test';
@@ -494,6 +496,69 @@ test('all seven, one after the other: through every door into the next with the 
   const b = t.h.brow!; assert.ok(t.sim.p.grounded && Math.abs(t.sim.p.x - b.at.x + 285) < 20 && b.run.three.every((q) => q.x < t.sim.p.x - b.at.x));
   console.log(`  all seven: ${at.join(', ')}, ${(t.sim.t - from).toFixed(1)}; in all ${t.sim.t.toFixed(0)} s, longest standing ${most.toFixed(1)} s, petals ${t.h.caught}`);
   assert.ok(most < 4, `${most}`);
+});
+
+test('a life lost in any hall, or on the great face, brings him back to that hall and no earlier one, the hall as it was when he came in; so does Continue after the last life; and from there he gets on', () => {
+  type Any = any; // eslint-disable-line @typescript-eslint/no-explicit-any
+  for (const setting of ['normal', 'easy'] as const) {
+    const t = toy(setting, 0), e = t.sim.e as Any, rests = hallRests(e.currentStage)!;
+    // (lives that are really lost: the harness holds them otherwise)
+    delete e.loseLife; e.isRunning = true; (t.sim as Any).safe = false;
+    assert.equal(rests.length, 8);
+    const down = () => { for (let i = 0; i < 200 && (e.down || e.irisOpen > 0); i++) t.sim.frame({}); };
+    /** all that a hall is: its floors, where the hands lie, who stands where, what hangs in it */
+    const hall = () => ({
+      now: t.h.now, faces: t.sim.p.facing, x: Math.round(t.sim.p.x), y: Math.round(t.sim.p.y), hp: t.sim.p.hp,
+      places: placeKey(t.s().pieces, t.s().g), off: t.s().pieces.map((q) => Math.round(q.y)), rides: t.s().rides.length, met: t.s().met === Infinity, first: t.s().first, f: t.h.palms.f, palms: t.h.palms.list.length,
+      three: t.s().three.map((q) => wayAt(t.r, t.s(), q.x) !== null && (t.h.now === 0 || Math.abs(q.x - t.x()) < 170)), petals: t.h.petals.filter((q) => !q.got).length,
+      floors: e.platforms.filter((q: Any) => q.x > t.r.x - 700 && q.x < t.r.x + 1500).map((q: Any) => [q.id, Math.round(q.y), !!q.broken].join()),
+    });
+    const loseAll = () => { for (let i = 0; i < 20 && !e.outOfLives; i++) { e.loseLife('hurt'); down(); } assert.ok(e.outOfLives && e.isGameOver); };
+    for (let k = 0; k < 7; k++) {
+      while (t.h.now < k) { t.sim.frame(good(t)); assert.ok(t.sim.t < 900, `${setting}: never got to hall ${k + 1}`); }
+      while ((t.h as Any).way) t.sim.frame({});
+      const was = hall(), at = `${setting}, hall ${k + 1}`;
+      assert.ok(Math.hypot(was.x - rests[k].x, was.y - rests[k].y) < 4, `${at}: he came in at ${was.x}, ${was.y}`);
+      // (once after the first ride has ended, once in the middle of the next or on his way out, once with his last life)
+      for (const [n, how] of (['after a ride', 'on a ride', 'the last life'] as const).entries()) {
+        const from = t.sim.t;
+        while (t.sim.t - from < 40 && t.h.now === k && !(how === 'on a ride' ? t.s().ride && t.s().ride!.t > 0.3 : t.s().rides.length > 0)) t.sim.frame(good(t));
+        assert.equal(t.h.now, k); assert.notDeepEqual(hall().places + hall().off, was.places + was.off, `${at}, ${how}: nothing had moved`);
+        const lives = e.lives;
+        if (n < 2) { e.loseLife('hurt'); assert.equal(e.lives, lives - 1); down(); } else { loseAll(); assert.equal(e.continueFromCheckpoint(), true); assert.ok(e.lives > 0); down(); }
+        assert.deepEqual(hall(), was, `${at}, ${how}`);
+        // (and nothing takes him anywhere before he has seen where he is)
+        for (let i = 0; i < 20; i++) { t.sim.frame({}); assert.ok(!t.s().ride, `${at}, ${how}: carried off ${(i / 30).toFixed(1)} s after the picture is open again`); }
+      }
+    }
+    // the great face: from its beginning, on the ledge
+    while (!t.h.inBrow) t.sim.frame(good(t));
+    const b = t.h.brow!, far = () => { const from = t.sim.t; while (b.run.n < 1 && t.sim.t - from < 60) { const s = b.run, x = t.sim.p.x - b.at.x, side = s.three.reduce((q, z) => q + Math.sign(z.x - x), 0) > 0 ? 1 : -1, to = !s.part || s.part.t < breathOf(s) - 0.7 ? 0 : s.y > s.n * BROW.notch + 6 ? levelAt(s.n, side, gripAt(s)) : levelAt(s.n, -PARTS[s.n][1]); t.sim.frame({ right: to - x > 10, left: to - x < -10 }); } assert.equal(b.run.n, 1, `${setting}: the feet never came`); };
+    for (const last of [false, true]) {
+      far();
+      if (last) { loseAll(); assert.equal(e.continueFromCheckpoint(), true); } else e.loseLife('hurt');
+      down();
+      assert.ok(t.h.inBrow && b.run.n === 0 && b.run.y === 0 && !b.run.part && t.sim.p.grounded && Math.hypot(t.sim.p.x - rests[7].x, t.sim.p.y - rests[7].y) < 4, `${setting}, the great face${last ? ', the last life' : ''}: x ${t.sim.p.x - b.at.x}, y ${t.sim.p.y - b.at.y}, stands ${t.sim.p.grounded}, part ${b.run.n}, sunk ${b.run.y}, ${JSON.stringify(b.run.part)}, in it ${t.h.inBrow}`);
+    }
+    far();
+  }
+});
+
+test('every fall ends: dropped into each dark shaft under each hall, he is back on his feet beside the three within three seconds, no heart and no life gone (there is no water under this level)', () => {
+  let shafts = 0;
+  for (const setting of ['normal', 'easy'] as const) for (const [hall, row] of [[1, HALL1], [2, HALL2], [3, HALL3], [4, HALL4], [6, HALL6], [7, HALL7], [8, HALL8]] as const) {
+    const low = row.floors - 1;
+    for (let c = 0; c < row.cols.length; c++) {
+      if (row.solid.some((q) => q[0] === c && q[1] === low) || row.cols[c].includes(low)) continue;
+      const t = toy(setting, hall), hp = t.sim.p.hp, lives = (t.sim.e as unknown as { lives: number }).lives, hole = row.part?.find((q) => q[0] === c && q[1] === low);
+      for (let i = 0; i < 10; i++) t.sim.frame({});
+      Object.assign(t.sim.p, { x: t.r.x + left(c) + (hole ? hole[2] / 2 : 95), y: t.r.y + low * HALL.floor + 60, vx: 0, vy: 200, grounded: false });
+      const from = t.sim.t; shafts++;
+      while (t.sim.t - from < 3 && !(t.sim.p.grounded && t.sim.p.y <= t.r.y + low * HALL.floor + 2)) t.sim.frame({});
+      assert.ok(t.sim.p.grounded && Math.min(...t.s().three.map((q) => Math.abs(q.x - t.x()))) < 80 && t.sim.p.hp === hp && (t.sim.e as unknown as { lives: number }).lives === lives, `${setting}, hall ${hall}, shaft ${c}: after ${(t.sim.t - from).toFixed(1)} s at ${t.x().toFixed(0)}, ${t.y().toFixed(0)}`);
+    }
+  }
+  assert.ok(shafts >= 16, `${shafts}`);
 });
 
 /** the next petal of the ride's slalom: which way he runs for it */

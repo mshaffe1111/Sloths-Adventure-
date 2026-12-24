@@ -7,20 +7,20 @@ import { DIG_TOY, digHallLayout } from './direct/digHarness.ts';
 import type { DugHallPiece } from './pieces/dugHallPiece.ts';
 import type { Collectible } from './types.ts';
 import { BAY, leftOf, rockAt, thinAt, topOf } from './dugHall.ts';
-import { dugFinds, FIND_UP, shortWay } from './dugFinds.ts';
+import { dugFinds, FIND_UP, shortWay, wayTo } from './dugFinds.ts';
 import { hallHand, pictureHand } from '../../tools/difficulty/pictureHand.ts';
 import type { Kind } from '../../tools/difficulty/digHand.ts';
 import type { Who } from '../../tools/difficulty/hand.ts';
 
-function dug(kind: string, who: Who, seed: number, way: Kind = 'short') {
-  const r = chairToy(DIG_TOY, (s) => digHallLayout(s, kind, seed), 'normal'), H = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'dugHall') as unknown as DugHallPiece, hand = pictureHand(r, who, seed, { dig: way });
-  const petals = () => (H.hall.finds ?? []).map((id) => r.e.collectibles.find((q: Collectible) => q.id === id)!) as Collectible[];
-  return { r, H, hand, petals, fall: () => { for (let f = 0; f < 240 * 30 && H.mode !== 'open'; f++) r.frame(hand.pad() ?? { right: true }); assert.equal(H.mode, 'open'); } };
+function dug(kind: string, who: Who, seed: number, way: Kind = 'short', set: 'normal' | 'easy' = 'normal') {
+  const r = chairToy(DIG_TOY, (s) => digHallLayout(s, kind, seed), set), H = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'dugHall') as unknown as DugHallPiece, hand = pictureHand(r, who, seed, { dig: way });
+  const lain = () => (H.hall.finds ?? []).map((id) => r.e.collectibles.find((q: Collectible) => q.id === id)!) as Collectible[], petals = () => lain().filter((q) => q.type === 'flower'), prize = () => lain().find((q) => q.type === 'find');
+  return { r, H, hand, petals, prize, fall: () => { for (let f = 0; f < 240 * 30 && H.mode !== 'open'; f++) r.frame(hand.pad() ?? { right: true }); assert.equal(H.mode, 'open'); } };
 }
 const cell = (H: DugHallPiece, q: Collectible) => ({ c: Math.round((q.x - leftOf(H.hall, 0)) / BAY.w - 0.5), r: Math.round((q.y + FIND_UP - H.hall.y) / BAY.h) });
 
 test('in the rock till it falls: not drawn, not picked, not counted; then each lies on a floor of his own digging he can get to, no two together', () => {
-  let crusts = 0, beside = 0, all = 0;
+  let crusts = 0, beside = 0, all = 0, none = 0;
   { const { r, petals } = dug('dig-second', 'sure', 1), q = petals()[0]; Object.assign(r.p, { x: q.x, y: q.y + 20, vx: 0, vy: 0 }); r.frame({}); assert.ok(!q.collected, 'the rock keeps it, were he in the rock himself'); }
   for (const who of ['sure', 'ordinary', 'child'] as Who[]) for (const way of ['short', 'neat', 'greedy'] as Kind[]) for (const seed of [1, 2, 3, 4]) {
     const { H, petals, fall } = dug('dig-second', who, seed, way), name = `${who} ${way} ${seed}`;
@@ -32,11 +32,13 @@ test('in the rock till it falls: not drawn, not picked, not counted; then each l
     for (const q of at) {
       assert.ok(!rockAt(h, q.c, q.r) && rockAt(h, q.c, q.r + 1), `${name}: ${q.c},${q.r}`);
       all++;
-      if ([...H.thin.keys()].some((k) => { const t = thinAt(h, k); return t.c === q.c && t.r === q.r + 1; })) crusts++;
+      const crust = (k: Parameters<typeof thinAt>[1], o: { c: number; r: number }) => { const t = thinAt(h, k); return t.c === o.c && t.r === o.r + 1; }, on = [...H.thin.keys()];
+      // (dug so far and wide that he cannot get to a crust from the sill, or there is none left: it lies on a floor of his)
+      if (on.some((k) => crust(k, q))) crusts++; else if (on.every((k) => { const t = thinAt(h, k); return t.r === 1 || at.some((o) => crust(k, o)) || !wayTo(h, { c: 0, r: 0, s: 'F' }, (o) => o.s === 'F' && o.c === t.c && o.r === t.r - 1); })) none++;
       if (!short.has(`${q.c},${q.r}`)) beside++;
     }
   }
-  assert.equal(crusts, all, 'on his crusts, all of them'); assert.ok(beside / all > 0.6, `most of them beside the short way (${beside} of ${all})`);
+  assert.equal(crusts + none, all, 'on his crusts, while there is one left that he can get to'); assert.ok(beside / all > 0.6, `most of them beside the short way (${beside} of ${all})`);
 });
 
 test('from the sill, by the phone\'s own touch, a hand gets to any one of them, whatever crusts go under it on the way, and out by the door after', () => {
@@ -113,4 +115,35 @@ test('the third: every seed he dug up in the picture is a petal in the hall, und
     some += up.length; left += seeds.length - up.length;
   }
   assert.ok(some > 5 && left > 2, `${some} dug up, ${left} left`);
+});
+
+test('what Dot lost in the second: nobody who only digs to the face comes on it; whoever digs to it has it in the hall where it lay, as itself, gets to it by his own touch and out by the door after, on both settings; left in the rock it is nowhere', () => {
+  let left = 0;
+  for (const who of ['sure', 'ordinary', 'child'] as Who[]) for (const way of ['short', 'greedy'] as Kind[]) for (const seed of [1, 2, 3, 4, 5, 6]) for (const set of ['normal', 'easy'] as const) {
+    const { r, H, petals, prize, fall } = dug('dig-second', who, seed, way, set), q = prize()!, name = `${who} ${way} ${seed} ${set}`;
+    assert.deepEqual([q.findId, q.plain, q.hidden, petals().length], ['w7_pocket', true, true, 3]);
+    // (in the rock: were he on the very spot, it is not his)
+    if (seed === 1) { const was = { ...r.p }; Object.assign(r.p, { x: q.x, y: q.y + 20 }); r.frame({}); assert.ok(!q.collected, name); Object.assign(r.p, { x: was.x, y: was.y, vx: 0, vy: 0 }); }
+    fall();
+    const got = q.hidden === false;
+    if (way === 'greedy') assert.ok(got, `${name}: he dug it up`); else if (!got) left++;
+    if (!got) { assert.ok(!q.collected && q.hidden); continue; }
+    const at = cell(H, q); assert.deepEqual([at.c, rockAt(H.hall, at.c, at.r), rockAt(H.hall, at.c, at.r + 1)], [0, false, true], `${name}: ${at.c},${at.r}\n${H.hall.rows.join('\n')}`);
+    // (put back at the flag, the hall as it fell: it lies where it lay)
+    { const was = [q.x, q.y]; H.respawn(); assert.deepEqual([q.hidden, q.collected, q.x, q.y], [false, false, ...was], name); }
+    assert.ok(petals().every((o) => o.hidden || cell(H, o).c !== at.c || cell(H, o).r !== at.r), `${name}: no petal on the same spot`);
+    r.useRealInput(); r.safe = true;
+    const hp = r.p.hp;
+    for (let go = 0; go < 4 && !q.collected; go++) { const walk = hallHand(r, H, (k) => { const b = cell(H, q); return k.c === b.c && k.r === b.r && k.s === 'F'; }); for (let f = 0; f < 60 * 30 && !q.collected; f++) { const pad = walk(); if (!pad) { for (let k = 0; k < 60 && !q.collected; k++) r.frame(r.p.x < q.x - 6 ? { right: true } : r.p.x > q.x + 6 ? { left: true } : {}); break; } r.frame(pad); } }
+    assert.ok(q.collected, `${name}: he has it\n${H.hall.rows.join('\n')}`);
+    const out = hallHand(r, H); let f = 0; for (; f < 90 * 30; f++) { const pad = out(); if (!pad) break; r.frame(pad); }
+    assert.ok(f < 90 * 30 && r.p.hp === hp, `${name}: and out, nothing lost`);
+  }
+  assert.ok(left > 30, `left by those who only dig to the face: ${left} of 36`);
+});
+
+test('a stage with a buried find: one for the counts, and no plant is odd there, nor anything behind him', async () => {
+  const { stageFinds } = await import('./finds.ts'), { fernFind } = await import('./wayside.ts'), { hiddenFindX } = await import('./dotBehind.ts'), laid = dug('dig-second', 'sure', 1).r.e.collectibles as Collectible[];
+  assert.deepEqual(stageFinds({ collectibles: laid }).map((q) => q.findId), ['w7_pocket']);
+  assert.equal(fernFind(laid), undefined); assert.equal(hiddenFindX(laid), undefined);
 });

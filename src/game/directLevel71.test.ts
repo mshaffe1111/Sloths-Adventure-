@@ -6,10 +6,13 @@ import assert from 'node:assert/strict';
 import { BACK_71, build71, LOW_71, KEEP_71, LINE_71, LONG_71, LOOSE_71, STARTS_71, WALL_71, WIDE_71, Y71 } from './direct/level71.ts';
 import { SEVEN } from './direct/openDoorHarness.ts';
 import { NINE } from './direct/crackHarness.ts';
-import { playRoad, road71, FACES } from '../../tools/difficulty/road71Hand.ts';
+import { longRun, playRoad, road71, FACES } from '../../tools/difficulty/road71Hand.ts';
 import { floorAt, Hand } from '../../tools/difficulty/crackHand.ts';
 import { overUnasked, Runner } from '../../tools/difficulty/openDoorHand.ts';
 import { WALL_H } from './physics.ts';
+import { stuck71 } from '../../tools/difficulty/road71Stuck.ts';
+import { walkUnderSlotsAll } from './levelCheck.ts';
+import type { GeneratedStage } from './stageGenerator.ts';
 import { LESSON_DOT, lessonDotLine } from './lessons.ts';
 import type { Setting } from './direct/lay.ts';
 
@@ -79,13 +82,18 @@ test('who runs past Q finds its gate shut at the end, and the last tile under hi
   for (const s of BOTH) assert.ok(playRoad(s, 'ordinary', 4, undefined, true, true).done, s);
 });
 
-test('J: an ordinary hand is late about once in two on Normal, and never late nine times; on Easy never; a hand that is late sees the gate shut before it, it does not fall', () => {
-  const lost = (s: Setting) => Array.from({ length: 24 }, (_, k) => playRoad(s, 'ordinary', k + 1, undefined, true).lost);
-  const n = lost('normal'), first = n.filter((q) => q > 0).length / n.length;
-  assert.ok(first > 0.25 && first < 0.75, `late the first time in ${(first * 100).toFixed(0)} of 100`);
-  assert.ok(Math.max(...n) <= 3, `${Math.max(...n)} times late`);
-  assert.equal(Math.max(...lost('easy')), 0);
+test('J: no one frame decides it for a sure hand (0.15 s more on the face is still in time); it stays a place to judge: an ordinary hand is late now and then, a child about once in two; on Easy never', () => {
+  const late = (s: Setting, who: 'sure' | 'ordinary' | 'child', n: number, more = 0) => Array.from({ length: n }, (_, k) => longRun(s, who, k + 1, more)).filter((q) => !q).length;
+  for (const more of [0, 1 / 30, 0.1, 0.15]) assert.ok(late('normal', 'sure', 40, more) <= 1, `a sure hand, ${more.toFixed(2)} s more: ${late('normal', 'sure', 40, more)} of 40 late`);
+  const o = late('normal', 'ordinary', 100), c = late('normal', 'child', 60) / 60;
+  assert.ok(o >= 1 && o <= 20, `an ordinary hand: ${o} of 100 late`);
+  assert.ok(c > 0.25 && c < 0.65, `a child: ${(c * 100).toFixed(0)} of 100 late`);
+  for (const who of ['ordinary', 'child'] as const) assert.equal(late('easy', who, 24), 0, who);
   assert.ok(LONG_71.rest.easy > LONG_71.rest.normal);
+});
+
+test('J: who is late sees the gate shut before him, goes back and asks again; never late nine times', () => {
+  for (const who of ['ordinary', 'child'] as const) { const n = Array.from({ length: 12 }, (_, k) => playRoad('normal', who, k + 1, undefined, true).lost); assert.ok(Math.max(...n) <= 3, `${who}: ${Math.max(...n)} times late`); }
 });
 
 test('K: who waits on the tile goes down with it, holds the face down, and comes up again to where the tile is whole: never stuck', () => {
@@ -123,6 +131,19 @@ test('from every fall he gets back: he stands still on each tile of 4b, of the w
     assert.ok(h.wait(3, () => v.crack.runs.every((q) => q.phase !== 'down' && q.phase !== 'fall')), `${at}: a tile is not whole again`);
     assert.equal(sim.p.hp, 5);
   }
+});
+
+test('there is no place he cannot get out of: every place he can stand on, tried with every plain move, leads back to the road (road71Stuck.ts; two pockets were found so)', () => {
+  for (const s of BOTH) {
+    const r = stuck71(s);
+    assert.deepEqual(r.traps, [], s);
+    assert.ok(r.places > 500, `${s}: only ${r.places} places tried`);
+  }
+});
+
+test('the level check has nothing to say of a floor he walks in under, and no two flags are 2,300 px apart as he meets them', () => {
+  for (const s of BOTH) assert.deepEqual(walkUnderSlotsAll((road71(s).sim.e as unknown as { currentStage: GeneratedStage }).currentStage).map((q) => q.text), [], s);
+  assert.ok(Y71.k + BACK_71.home - (Y71.loose + LOOSE_71.flag) < 2300);
 });
 
 test('Q: who rides the tile down stands on the face, and its gate is open for good; so is it for who waits on the last tile', () => {

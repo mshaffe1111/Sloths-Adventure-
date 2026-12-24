@@ -2,8 +2,9 @@
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { sound } from './audio.ts';
 import { COPY, CopyHand } from './copyHand.ts';
-import { GolemFight, RUNE, type FightEvent, type Landed } from './golemFight.ts';
+import { GolemFight, POKEY_SAYS, RUNE, type FightEvent, type Landed } from './golemFight.ts';
 import { RING_ROW, GOLEM_RING_TOY, golemRingLayout } from './direct/golemRingHarness.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import type { GolemPiece } from './pieces/golemPiece.ts';
@@ -13,7 +14,6 @@ import { freeStands, GolemSentence, SAID, shortWay, sidesOf, STANDS, type SaidHi
 import { waves } from '../../tools/inspect/golemWave.ts';
 import { HANDS, HANDS2, HANDS3, holesPlay, ringPlay, saidPlay } from '../../tools/inspect/golemRing.ts';
 import { bossPanels } from './storyBosses.ts';
-import { generateAllLevels } from './worldsData.ts';
 
 const R = RING_ROW, ROW = { side: -1 as const, high: 62, slab: { x0: 566, x1: 714 } }, AT = R.x0 + 34, DT = 1 / 30;
 const punch = (at: number, o: Partial<Landed> = {}): Landed => ({ k: 'punch', x: AT, f: -1, hit: false, did: at - 2, at, ...o });
@@ -188,7 +188,7 @@ test('a sentence is over with its last knock: he may move a moment after, and ha
 test('on his road he is walked over, and before that the eyes have told him so; beside it they run on', () => {
   const S = new GolemSentence(false);
   S.set = 2;
-  knocks(S, 30); for (let x = 30; x < 410; x += 8) goes(S, x); knocks(S, 410); for (let x = 410; x > 220; x -= 8) goes(S, x);
+  knocks(S, 220, 258); knocks(S, 30); for (let x = 30; x < 410; x += 8) goes(S, x); knocks(S, 410); for (let x = 410; x > 220; x -= 8) goes(S, x);
   waits(S, 220, SAID.eyes.from + SAID.eyes.takes);
   assert.equal(S.eyes({ x: 220, up: 0 })?.on, true, 'he stands on it');
   assert.ok(waits(S, 220, 3).includes('walked'));
@@ -288,6 +288,16 @@ test('he stood wrong: from then a place is lit where nothing comes; there it is 
 test('ring two: it counts where his fist is seen to land, not where Pokey stood', () => {
   for (const [off, ok] of [[40, true], [-40, true], [52, false]] as const) { const H = hole(); H.whole[3] = false; H.open = true; const e = H.step(DT, [{ k: 'punch', x: H.mid(4) + off - 28, at2: H.mid(4) + off, hit: false, down: true, did: 8, at: 10 }], AWAY).map((q) => q.what); assert.equal(e.includes('place'), ok, `fist ${off} off: ${e}`); }
 });
+test('he waits till all of it is laid: whoever thinks between two knocks, however long, loses nothing; he looks over to the place that is missing, and speaks a breath after the last', () => {
+  for (const easy of [false, true]) {
+    const S = new GolemSentence(easy); S.set = 1;
+    knocks(S, 410); assert.equal(S.laid, false);
+    assert.deepEqual(waits(S, 300, 30), [], 'half a minute, and not a word');
+    assert.deepEqual(S.eyes({ x: 300, up: 0 }), { x: 220, on: false });
+    knocks(S, 220, 258); assert.equal(S.laid, true);
+    assert.ok(waits(S, 130, SAID.breath + 0.1).includes('speaks'));
+  }
+});
 test('ring three, played: every hand that stands still gets there; who never does, or never knocks, loses nothing and stays', () => {
   for (const s of ['normal', 'easy'] as const) for (const name of Object.keys(HANDS3)) for (const seed of name === 'child' ? [1, 2, 12] : [1]) {
     const never = HANDS3[name].never, q = saidPlay(name, s, seed, never ? 20 : 150), at = `${s}, ${name}, ${seed}: ${q.told}`;
@@ -308,10 +318,16 @@ test('in the engine: the third place lit, and within a breath the giant laughs a
   for (let i = 0; i < 5; i++) r.frame({});
   g.it.awake = 1;
   g.it.todo.push({ k: 'punch', x: H.mid(4), y: R.floor + U.deep, f: 1, t: g.it.t - 2, at: g.it.t + DT });
+  const ha: Array<[number, number]> = [], was = sound.stoneSays; sound.stoneSays = (say, beat = 0) => { if (say === 'ha') ha.push([beat, g.it.t]); };
+  let sighed = 0; const sigh = sound.playStoneSigh; sound.playStoneSigh = () => { sighed++; };
   let done = -1, held = -1;
   for (let i = 0; i < 300 && g.fight.part !== 'three'; i++) { r.frame({}); if (done < 0 && g.fight.part === 'after') done = g.it.t; if (held < 0 && g.stops()) held = g.it.t; }
   assert.ok(done > 0 && held - done < SAID.breath, `lit at ${done}, by the hand at ${held}`);
   assert.ok(g.told.some((q) => q.what === 'he laughs'));
+  sound.stoneSays = was; sound.playStoneSigh = sigh;
+  assert.equal(sighed, 0, 'he does not sigh and laugh at once (heard on the page, 12-24)');
+  assert.deepEqual(ha.map(([n]) => n), [0, 1, 2, 3, 4, 5], 'and he is heard laughing, every beat once');
+  for (let i = 1; i < ha.length; i++) assert.ok(Math.abs(ha[i][1] - ha[i - 1][1] - (2 * Math.PI) / 15) < DT + 1e-6, 'on every second bob of his face');
   assert.deepEqual([g.fight.part, H.whole.every(Boolean)], ['three', true]);
   assert.ok(Math.abs(r.p.x - (R.x0 + 220)) < 4 && R.floor - r.p.y >= SAID.stone.h - 9, `at x ${r.p.x}, up ${R.floor - r.p.y}`);
 });
@@ -329,16 +345,33 @@ test('in the engine: straight up from each stair he is on the next, both sides; 
   g.respawn();
   assert.deepEqual([g.fight.part, g.said!.set, g.said!.knocks.length], ['three', 1, 0]);
 });
-test('nobody begins: after four seconds the giant taps the floor twice and waits; whoever has done something is not asked', () => {
-  const r = chairToy(GOLEM_RING_TOY, golemRingLayout, 'normal'), g = (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'copyHand') as GolemPiece, taps = () => g.told.filter((q) => q.what === 'taps').length;
-  for (let i = 0; i < 30 * 4 - 6; i++) r.frame({});
-  assert.equal(taps(), 0);
+test('the level opens on him asleep: his hand goes up to the itch in his sleep and falls back, twice; then, if nobody begins, he wakes, taps the floor twice and waits; whoever has done something is not asked', () => {
+  const r = chairToy(GOLEM_RING_TOY, golemRingLayout, 'normal'), g = (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'copyHand') as GolemPiece, said = (w: string) => g.told.filter((q) => q.what === w).length, taps = () => said('taps');
+  const S = g as unknown as { dozes: boolean; reach: number }, at = { x: g.it.hand.x, y: g.it.hand.y }; let most = 0;
+  for (let i = 0; i < 30 * RUNE.asks.after - 6; i++) { r.frame({}); assert.ok(S.dozes); most = Math.max(most, S.reach); assert.deepEqual([g.it.hand.x, g.it.hand.y, g.it.awake], [at.x, at.y, 0], 'what the hand knows of itself is that it lies'); }
+  assert.equal(taps(), 0); assert.equal(most, 1); assert.equal(said('gives his itch up in his sleep'), 2);
+  // (seen once through after the start card is gone, 4.5 s)
+  assert.ok(RUNE.dozes.first + RUNE.dozes.every > 4.5 && RUNE.dozes.first + RUNE.dozes.every + RUNE.dozes.goes + RUNE.dozes.strains + RUNE.dozes.falls <= RUNE.asks.after);
   for (let i = 0; i < 45; i++) r.frame({});
-  assert.equal(taps(), 2);
+  assert.equal(taps(), 2); assert.equal(S.dozes, false); assert.equal(S.reach, 0);
   for (let i = 0; i < 20; i++) r.frame({ jump: i < 8, press: i === 0 });
-  for (let i = 0; i < 30 * 12; i++) r.frame({});
+  for (let i = 0; i < 30 * 16; i++) r.frame({});
   assert.equal(taps(), 2);
   assert.equal(g.it.hand.up, 0);
+});
+test('the first thing Pokey does wakes him, at once, wherever his hand is; it is back on the floor before it copies him', () => {
+  for (const after of [20, 40, 70, 95]) {
+    const r = chairToy(GOLEM_RING_TOY, golemRingLayout, 'normal'), g = (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'copyHand') as GolemPiece, S = g as unknown as { dozes: boolean; reach: number };
+    for (let i = 0; i < after; i++) r.frame({});
+    const heard: string[] = [], says = sound.stoneSays; sound.stoneSays = (say) => { heard.push(say); };
+    for (let i = 0; i < 45 && S.dozes; i++) r.frame({ jump: i < 10, press: i === 0 });
+    sound.stoneSays = says;
+    assert.equal(S.dozes, false, `after ${after} frames`);
+    assert.equal(g.told.filter((q) => q.what === 'his eyes open').length, 1);
+    assert.deepEqual(heard, ['wakes'], 'one long breath as his eyes open');
+    let n = 0; while (g.it.awake <= 0 && n++ < 90) r.frame({});
+    assert.ok(g.it.awake > 0); assert.equal(S.reach, 0, `after ${after} frames: his hand is down again before it wakes`);
+  }
 });
 
 test('between copies he tries for his itch and stops short of it; a new deed is copied in its place, to the frame', () => {
@@ -383,11 +416,9 @@ test('the wave that has to be hopped is fair: the shared hand, 100 waves a time.
 });
 
 test('in the scenes after it he is no heap of stones: he sits there whole and big, behind Pokey, and does what the line asks', () => {
-  const cards = bossPanels(7, 'defeat', 'Stone Idol Golem').filter((c) => c.speaker), next = bossPanels(7, 'defeat', 'Stone Idol Golem', false, true).filter((c) => c.speaker);
-  // (the words proposed for it are the gray toy's alone: the live ones wait for Matt)
-  assert.ok(cards.some((c) => /rune\.\.\. is broken/.test(c.text ?? '')) && !next.some((c) => /broken/.test(c.text ?? '')) && next.length > cards.length);
-  assert.ok(generateAllLevels().every((l) => !l.newTalk));
-  for (const c of [...cards, ...next]) {
+  const cards = bossPanels(7, 'defeat', 'Stone Idol Golem').filter((c) => c.speaker);
+  assert.ok(cards.length === 8 && !cards.some((c) => /broken|beaten/.test(c.text ?? '')));
+  for (const c of cards) {
     const who = c.scene.actors, him = who.findIndex((a) => a.kind === 'giant'), pokey = who.findIndex((a) => a.kind === 'milo');
     assert.ok(him === 0 && pokey > him, `${c.text}: he is drawn first, Pokey before him`);
     assert.ok(!who.some((a) => a.kind === 'boss'), `${c.text}: nobody has beaten him`);
@@ -397,4 +428,23 @@ test('in the scenes after it he is no heap of stones: he sits there whole and bi
   // (before a fight, and in every other world, the guardians stand as they stood)
   assert.ok(bossPanels(7, 'intro', 'Stone Idol Golem').every((c) => !c.scene.actors.some((a) => a.kind === 'giant')));
   assert.ok(bossPanels(6, 'defeat', 'Marsh Reaver').some((c) => c.scene.actors.some((a) => a.kind === 'boss' && a.beaten)));
+});
+// ── Pokey's two lines (golemFight.ts POKEY_SAYS)
+const lines = (g: GolemPiece) => g.told.filter((q) => q.what.startsWith('Pokey: ')).map((q) => q.what.slice(7));
+test('as round one begins Pokey says the one rule of it all, once; nothing before it, not in the harmless minute', () => {
+  const r = chairToy(GOLEM_RING_TOY, golemRingLayout, 'normal'), g = (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'copyHand') as GolemPiece;
+  for (let i = 0; i < 90; i++) r.frame({});
+  assert.deepEqual(lines(g), []);
+  g.fight.awake = true; g.fight.part = 'one';
+  for (let i = 0; i < 30; i++) r.frame({});
+  assert.deepEqual(lines(g), [], 'not while nothing can be lost yet');
+  g.fight.hearts = true;
+  for (let i = 0; i < 300; i++) r.frame({});
+  assert.deepEqual(lines(g), [POKEY_SAYS.rule]);
+});
+test("round three: whoever finds it is told nothing; whoever says no sentence to its end for 12 s, or is hit twice, hears 'I'll stand still', once", () => {
+  const to = () => { const q = third(); q.g.holes!.done = true; q.g.fight.part = 'after'; for (let i = 0; i < 300 && q.g.fight.part !== ('three' as string); i++) q.r.frame({}); assert.equal(q.g.fight.part, 'three'); return q; };
+  { const { r, g } = to(); g.said!.count.said = 1; for (let i = 0; i < 30 * 30; i++) r.frame({}); assert.deepEqual(lines(g), []); }
+  { const { r, g } = to(); for (let i = 0; i < 30 * (POKEY_SAYS.after - 1); i++) r.frame({}); assert.deepEqual(lines(g), []); for (let i = 0; i < 90; i++) r.frame({}); assert.deepEqual(lines(g), [POKEY_SAYS.still]); for (let i = 0; i < 900; i++) r.frame({}); assert.equal(lines(g).length, 1); }
+  { const { r, g } = to(); g.said!.count.said = 1; g.said!.count.hearts = 1; for (let i = 0; i < 9; i++) r.frame({}); assert.deepEqual(lines(g), []); g.said!.count.free = 1; for (let i = 0; i < 9; i++) r.frame({}); assert.deepEqual(lines(g), [POKEY_SAYS.still]); }
 });

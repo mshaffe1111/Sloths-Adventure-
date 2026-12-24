@@ -1,7 +1,7 @@
 # 7-10, the Golem, on the engine (DIRECT-65), 12-23, 9:24 PM ET
 
-**State:** the whole fight plays in the real engine, gray, as toy 7-76: the minute that hurts nobody, three rounds, his itch, his line, and what he kept behind the rune; then the level is won and the built scenes follow. On t-direct-65, on World 7's second base fa69c7ebd. The plan and the rulings: `reference/design/v2/w7-10-minutes.md`.
-**Next step:** the lead plays it from the first step to the end; then READ-1.
+**State:** it stands in its place, in paint and in Matt's words: the next section. What is below that is the way there (gray, 12-23).
+**Next step:** the lead plays 15a04362282fe0ad9c4b748940bc458d6898e8fa; then READ-1.
 **See it:** `python3 tools/testlink/build.py --toy golemfight`, or `window.__play('7-76')` on a dev server. Pictures: `round-three-and-after.jpg` (newest), `on-the-buttons.jpg`, `whole-upright.jpg`, `whole-sideways.jpg` (before the last cures).
 
 | File | What |
@@ -13,6 +13,43 @@
 | `tools/testlink/golemfightshoot.mjs` | one finger through the glass, the whole fight; `pad` on the buttons, `small` at 320 x 568 |
 | `tools/perf/golemdraw.mjs` | the draw check, moment by moment, on the gate's limits |
 | `src/game/golemFight.test.ts` | 33 tests |
+
+## IN ITS PLACE, IN PAINT, IN MATT'S WORDS: 7-10 is World 7's guardian (12-24; in-its-place.jpg)
+**The hash:** 15a04362282fe0ad9c4b748940bc458d6898e8fa, on the one World 7 tree (t-eng-w6a de6e920ca2f7b5e7e36d5ff768d879606b53e7d5: all ten in their places, ENG-W5T's sounds). The level is `src/game/direct/level710.ts`; toy 7-76 is the same room under a toy's number, for the fight's tests, bots and draw check.
+
+**Before it:** no scene and no card. A guardian whose `intro` is empty is met in his level (`bossSpeaksFirst`); every other one speaks as he did.
+**The opening:** he is ASLEEP: eyes shut, his head and mouth go with his breath, his hand goes up to the itch in his sleep, strains, and falls back. The first thing Pokey does wakes him. Nobody begins: after 9 s he wakes and taps the floor (it was 4; the start card lies over his face for the first 4.5). The view stands on him from the first frame.
+**Pokey says two things** (SCOUT-W7's words, the lead's yes): "He does what I did. Only later." as round one begins; "He wants to finish. I'll stand still." in round three, only for whoever does not find it (hit twice, or 12 s without one sentence said to its end), once.
+**Round three waits** till every lit place has been knocked on (the lead, after ENG-BOTS2): a hand that thinks 5 s between two knocks gets home 12 of 12 on both settings, where 2.5 s was 0 of 12; no other hand's numbers are worse. While one is missing he looks over to it.
+**After it:** the talk, the photograph, the card with three stars and 20,000 points, 2,000 more a heart (it said SCORE 0), World 8.
+**The words** are Matt's yes to all eight points (REPORTED by the lead, 1:25 PM ET, 12-24): in their own places, no switch, the old ones gone.
+**The paint** is ART-W6's (t-art-w6 1401235ac and 52c777af7), merged by three-way against 9bc10f538. His face stands on the map, on his cards and beside his name too (`golem-crest.webp`, laid together from the same carving).
+**Out:** the old fight (his row in bossDefs.ts, lairGolem.ts, lairGolemObjects.ts, the crystal look, his lines on cards, his tests). **Kept:** giantArt.ts (3-3's walk) and golemSprite.ts (he stands small and blue in two old scenes, see below). The gray drawings stay as what is shown if a picture does not load.
+
+### Played whole in the real app by a finger, from map to map, no page error
+| Play | On | What came of it |
+|---|---|---|
+| Upright, Normal, touch | 15a043622 | 1:42, three stars, World 8 open |
+| Sideways, Easy, touch | 15a043622 | 1:37, three stars |
+| Upright, Easy, drawn buttons | the state before round three's new wait and the ember rim | 1:31 |
+| Sideways, Normal, touch: dies in round three, then stands wrong once | the same | back to round three; the light shows him where; 2:16 |
+| Upright, 320 x 568, Normal: dies in round one | 98407cbd8, gray | back to round one; 2:05 |
+| Sideways, Easy, drawn buttons, an old save that had beaten him | paint, before the haze was off | his time 1:01 kept, stars 2 to 3, 30,000 |
+| Game over: Start over; Continue | 98407cbd8, gray | asleep again; round three with all hearts |
+
+### What only the real app showed
+- He was not asleep, though I had said so: his eyes were open. Cured.
+- The start card hid "7-10" under a twig and showed crossed clubs. Cured (a guardian's card has no clubs).
+- **Every level: Continue after the last life left its title over the screen for 21 s while the stage ran under it.** Cured in a commit of its own, 2425fede9351e6347adf29ef789ea9050ab5bad0 (2.2 s now).
+- **The room was slow and no gate saw it.** On a machine slowed four times: the walls' pictures were unpacked in every frame (85 ms); then, in paint, the world's sky, hills and ground were drawn whole under the room (150 ms). Now 4 ms, beside 7-3's 35; 240 pictures a frame are 77. The counts had passed all along, so `golemdraw.mjs` now fails when one moment takes 1.7 times as long as another.
+- Upright, World 7's haze lay brown over the giant and over his one line. The room brings its own light (`ownLight`): none is laid on it.
+
+### Checks on it
+On 15a043622: types; 821 tests of 76 files near it, three red, none of them 7-10's (`levels.test.ts`: 7-4's walk-under slots twice, 7-5's flags 2,419 px apart; the tree's); generality, art and known lists PASS; the fight's own draw check, every moment, 3 to 5 ms upright. The screen check's known list is one shorter (82): his line fits its card on the map.
+
+### Not done, not known
+- **The whole suite has not run on this hash.** No real phone. READ-1 has not played it.
+- He still stands small, blue and with a hammer in two scenes: World 7's arrival ("something very large began to speak", a shadow) and the ten guardians on the wall before World 10; and on his page in the satchel (`journalCardsData.ts` guardian_7). That is ART-W6's paint, not mine to invent.
 
 ## READ-1's four finds (f440ad823), cured
 | Find | Now |
@@ -99,14 +136,17 @@ REL-52's b5df56410 joined (the card's words are `goalWords` now), and ENG-W6LEAF
 ART-W6's (t-art-w6 2851fba42, `reference/art/w7-hall`): what a sideways screen shows beside the room is old stone now and not plain gray. Looked at in all six moments, both ways up; nothing in them looks like a step, a sign or a door. Draw check passes: two pictures more a frame. Played to the end by buttons sideways. This came after the lead's play of 25b0d5ae8.
 
 ## Not done, not known
-- The two walls have no rows in the art catalog yet. When the three sentries turn round at the end, sideways, their spears stand a little over the right wall.
+- When the three sentries turn round at the end, sideways, their spears stand a little over the right wall.
 - **Length:** READ-1 needed 3:02 and 3:42 with time to think left out. The lead: the length is right, add nothing.
 - A light tap (47 px) does not climb a stair (86): he has to hold it. It costs nothing but the try.
 - Dying was tried by finger in rounds 1 and 3 (both come back to the same round), not in round 2.
 - **The talk after it** in the gray level is SCOUT-W7's proposal (t-w7-scout, `reference/design/v2/w7-10-lines.md`, part 1), eight lines, as the lead asked; only toy 7-76 says it (`LevelConfig.newTalk`, `storyBosses.ts` PROPOSED). The live words, the card's VICTORY, the narrator and the hints wait for Matt; none is changed.
-- The tip before the fight, the advice in `bossDefs.ts` and the level's description still speak of the old fight, which is the live 7-10 until this one has its place: they change in that same commit.
 - The scenes' picture of him is code-drawn gray, a stand-in: ART-W6 has no Golem's face in the new look yet (eyes open, shut and a smile are on their list; 7-4's great face is not his).
 - Sideways the words box stands over most of the hollow in his chest; upright all of it shows.
-- **In the real app** (looked at from the start, upright and sideways): the card at the start says "7-76, The Open Door, reach the shrine", and the bar at the top never moves and hides the top of his face. Both belong to the level's place in the list, which it does not have yet.
 - No real phone has measured the frame time.
-- The whole suite: begun on an older hash and stopped by me at 3,933 passed; six failed, the same six as on World 7's base without any of this (`artUse`, and five with no `takeThumbs`, which REL-52's version 3 is said to cure). It has not run on this hash.
+- **The whole suite has NOT finished on the counted hash, 25b0d5ae8eeb860304581d6c61dd51fbb2c94793.** 632 of its 1,221 files are through and 589 have not run (stopped 1:49 AM ET, 12-24, on the lead's word).
+  - Through: every file of the seven folders in plain ASCII order (`LC_ALL=C sort`) up to and with `src/game/groundInk.test.ts`. The first run was cut off by its own 7,000 s limit after 592 files; the group of 40 after it ran to its end, 273 of 273.
+  - One red: `artCutin.test.ts:134`. `src/assets/w6to10/props-made/w7c.webp` is 134,412 bytes and `manifest.json` says 101,120. It is World 7's base's (already so in b5df56410); REL-52 and the lead have it. (`R-165.312` in the log is a marked TODO, not a new red.)
+  - **Not run in it: `src/game/groundSeams.test.ts` to `src/game/zones.test.ts`**, all straight in `src/game/`. golemFight, giantBoss, stageBackdrops, storyDirect and victoryScenes are among them; the near tests (390 of 390 on this hash) are not a stand-in for the rest.
+  - The lead: the rest runs when Matt starts us again, best on World 7's joined base. In groups with a total each: the whole list in one command outlasts a two-hour limit, and a cut-off run looks like a green one unless its closing totals are looked for.
+  - Neither fb23261912fd8d47ea934fa755e9c29d09d942cf (the hall's walls) nor 32c5c236e213cc293708efc258a5660458e1cb4f (two catalog rows) has had the whole suite.

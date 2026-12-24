@@ -20,7 +20,6 @@
 import type { GeneratedStage } from './stageGenerator.ts';
 import type { Collectible, InputState, LevelConfig, Platform } from './types.ts';
 
-export const SLIDE_STAGE_ID = '7-4';
 
 // ───────────────────────── the slide's numbers ─────────────────────────
 
@@ -679,66 +678,4 @@ export function slideSeconds(c: SlideCourse): number {
   const crumble = 3;
   const chamber = (CHAMBER_EXIT - CHAMBER_X0) / 285 + 3;
   return Math.round(hall + crumble + c.length / c.speed + SLIDE.outro + chamber);
-}
-
-/**
- * 7-4 as a hand-built stage: the side-on hall (a few blocks to hop), the floor that crumbles, a catch floor deep under it (he never
- * falls out of the stage, whatever happens), and the chamber at the bottom. The slide itself is `slide` (the engine hands over to it).
- */
-export function buildSlideStage(config: LevelConfig, seed = 1): GeneratedStage & { proto: import('./protoStage.ts').ProtoExtras } {
-  const P: Platform[] = [];
-  const C: Collectible[] = [];
-  let pid = 1, cid = 1;
-  const G = HALL_G;
-  const plat = (x0: number, x1: number, y: number, h = 90, style: Platform['style'] = 'ruin') => {
-    const p: Platform = { id: pid++, x: x0, y, width: x1 - x0, height: h, type: 'solid', style };
-    P.push(p);
-    return p;
-  };
-  const flower = (x: number, y: number) => C.push({ id: cid++, type: 'flower', botanicalVariant: 'orchid', x, y, collected: false, bobPhase: (x * 0.031) % 6.28 });
-  // the hall: the floor, broken around three blocks to hop (they stand down into the floor), petals over each
-  plat(-200, 900, G);
-  plat(900, 1080, G - 70, 160); // a fallen block
-  plat(1080, 1800, G);
-  plat(1800, 1990, G - 90, 180);
-  plat(1990, 2600, G);
-  plat(2600, 2760, G - 70, 160);
-  plat(2760, CRUMBLE_X0, G);
-  for (const x of [990, 1895, 2680]) for (let i = -1; i <= 1; i++) flower(x + i * 50, G - 170 - (i === 0 ? 30 : 0));
-  for (let x = 400; x < 800; x += 80) flower(x, G - 40);
-  // the floor that crumbles (two pieces), the hall's floor running on past it (he never gets there: the floor goes under him first)
-  const row: SlideRow = { breaks: { x0: CRUMBLE_X0, x1: CRUMBLE_X1, y: G }, out: { x: CHAMBER_X0 + 30, y: G - 300 }, flag: { x: CHAMBER_X0 + 260, floor: G }, seed };
-  const own = slideSlabs(row, P), [c1, c2] = own.goes.map((q) => { const p: Platform = { id: pid++, ...q }; P.push(p); return p; });
-  plat(CRUMBLE_X1, CRUMBLE_X1 + 900, G);
-  P.push({ id: pid++, ...own.under });
-  // the chamber at the bottom: the chute's mouth high in its left wall, a walk with two steps, the shrine
-  plat(CHAMBER_X0 - 160, CHAMBER_X0, G - 520, 610); // its left wall (the chute's mouth is in it)
-  const floor = plat(CHAMBER_X0, 6200, G);
-  plat(6200, 6380, G - 80, 170);
-  plat(6380, 7000, G);
-  plat(7000, 7160, G - 80, 170);
-  plat(7160, SLIDE_LEVEL_W, G);
-  for (let x = 5500; x < 6100; x += 90) flower(x, G - 40);
-  C.push({ id: cid++, type: 'exit_totem', x: CHAMBER_EXIT, y: G - 30, collected: false, bobPhase: 0 });
-  const cfg: LevelConfig = { ...config, objectiveType: 'sprint', levelWidth: SLIDE_LEVEL_W, levelHeight: SLIDE_LEVEL_H };
-  const slide = slideOf(row, [c1.id, c2.id]);
-  return {
-    config: cfg,
-    trees: [],
-    platforms: P,
-    vines: [],
-    ropes: [],
-    enemies: [],
-    boss: null,
-    collectibles: C,
-    spawnX: 220,
-    spawnY: G,
-    exitTotemX: CHAMBER_EXIT,
-    exitTotemY: G,
-    checkpoints: [{ x: slide.chamberFlag.x, y: G, reached: false }],
-    // (the level check can't see the slide: the crumble leads on to the chamber's floor)
-    links: [c1, c2].map((c) => ({ from: c.id, to: floor.id })),
-    meta: { attempt: seed, chunks: [], width: SLIDE_LEVEL_W, timing: { layoutSeconds: slideSeconds(slide.normal), decorSeconds: 0, route: SLIDE_LEVEL_W } },
-    proto: { hints: [], covers: [], beats: [[0, CRUMBLE_X0, 'hall'], [CRUMBLE_X0, CRUMBLE_X1, 'crumble'], [CHAMBER_X0, SLIDE_LEVEL_W, 'chamber']], slide },
-  };
 }

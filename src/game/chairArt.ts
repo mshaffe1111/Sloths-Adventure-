@@ -3,6 +3,7 @@
  * animal's own stone among them with its face asleep on it; out, the chair stands from the wall: its back with the face, and a pale seat under it, which is what he stands on.
  */
 import { CHAIR, ledgeUp, rowsUp, type ChairWallRow, type FallenChair, type FallenChairRow, type Seat } from './chairWall.ts';
+import { drawChairStones } from './carvedStone.ts'; // [ENG-W6MUD]
 import { drawAnimal, FROM_THE_SIDE, type AnimalInk } from './animalArt.ts';
 import { furOf, loadFriends, stoneBack, stoneBehind, stoneBlock, stoneBust, stoneColumn, stoneHead, stoneLeg, stoneNiche, stonePaw, stonePaws, stoneSeat } from './friendStone.ts';
 import type { Mood } from './chairLeaves.ts';
@@ -15,6 +16,7 @@ const ASLEEP: AnimalInk = { how: 'wall', fur: '#83838c', pale: '#b4b4bc', light:
 /** `bed`: it stands in open water, on this */
 export function drawWall(ctx: CanvasRenderingContext2D, r: ChairWallRow, bed?: number) {
   const w = CHAIR.cols * CHAIR.col, flights = r.from.length;
+  if (drawChairStones(ctx, r.x, r.floor, r.floor - rowsUp(flights * CHAIR.cols - 1) * CHAIR.row - CHAIR.row, bed ?? r.floor, true)) return; // [ENG-W6MUD]
   if (loadFriends()) {
     if (bed !== undefined) stoneBlock(ctx, r.x, r.floor, CHAIR.cols, bed - r.floor);
     for (let f = 0; f < flights; f++) {

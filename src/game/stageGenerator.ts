@@ -21,7 +21,7 @@ import { builtOnArcs, linkArcs } from './gen2/reach.ts';
 import { buildPlayStage, playSeedFor } from './gen2/seedList.ts';
 import { listedStage, playFinish, type ListedStage } from './gen2/listed.ts';
 import { w1Finish, w1World } from './gen2/worlds/w1.ts';
-import { capFlagSpans, heartBy } from './easyMode.ts';
+import { capFlagSpans, handFlagHearts, heartBy } from './easyMode.ts';
 import { dipWayOut } from './dipWayOut.ts';
 import type { Difficulty } from './difficulty.ts';
 import { buildW2Stage, W2_STAGES, dryBanks, W2_FLAG_SPAN, W2_LAST_SPAN } from './w2Stages.ts';
@@ -52,7 +52,6 @@ import { LEVEL_ATTEMPTS } from './levelSeeds.ts';
 import { bossMaxHp, newBrain } from './bossAI.ts';
 import { bossDefForLevel } from './bossDefs.ts';
 import { PILLAR } from './sovereignFight.ts';
-import { SECRET_GATE_LEVEL } from './secret.ts';
 import { addJumpTrails } from './jumpTrails.ts';
 import { fixPickups } from './flowerReach.ts';
 import { findForStage, stageFinds } from './finds.ts';
@@ -191,6 +190,10 @@ export interface GeneratedStage {
   dotAway?: true;
   /** the hour turns as he goes (hourRow.ts, ENG-LIGHT) */
   hours?: readonly import('./hourRow.ts').HourStop[];
+  /** ... or at a moment, once: as he comes out (hourRow.ts HourOut, SCOUT-W6) */
+  hourOut?: import('./hourRow.ts').HourOut;
+  /** where a first-time lesson waits (lay.ts Beat.lessonsWait) */
+  lessonsWait?: ReadonlyArray<{ x0: number; x1: number }>;
   /** the shrine says nothing as he steps in (lay.ts) */
   shrineQuiet?: true;
   /** or far off from here to here (dotAway.ts) */
@@ -302,6 +305,8 @@ export interface GeneratedStage {
   faces?: import('./faceStone.ts').FaceLaid[];
   /** the laid halls of the golem (hall.ts; direct/lay.ts Beat.golemHalls, run by pieces/hallPiece.ts) */
   golemHalls?: import('./hall.ts').HallLaid[];
+  /** the level check's alone (hallView.ts): the shut doors of those halls */
+  hallDoors?: import('./puzzleCheck.ts').KitWall[];
   /** the laid cracked tiles (crackTile.ts; direct/lay.ts Beat.cracks, run by pieces/crackPiece.ts) */
   cracks?: import('./crackTile.ts').CrackLaid[];
   /** the laid great doors (greatDoor.ts; direct/lay.ts Beat.greatDoor, run by pieces/greatDoorPiece.ts) */
@@ -311,8 +316,8 @@ export interface GeneratedStage {
   standInHeads?: import('./pieces/standInHeadsPiece.ts').StandInHead[];
   /** rooms seen whole while he is in them (direct/lay.ts Beat.whole, run by pieces/wholePiece.ts) */
   wholes?: import('./pieces/wholePiece.ts').WholeRoom[];
-  /** what stands far off in a gray toy (direct/lay.ts Beat.farGray; pieces/farGrayPiece.ts) */
-  farGray?: import('./pieces/farGrayPiece.ts').FarGray[];
+  /** what stands far off (direct/lay.ts Beat.afar; pieces/afarPiece.ts) */
+  afar?: import('./pieces/afarPiece.ts').Afar[];
   /** the walls of chairs, and chairs alone (chairWall.ts; direct/lay.ts Beat.chairWalls, Beat.loneChairs; pieces/chairWallPiece.ts) (ENG-W6LIGHTS) */
   chairWalls?: import('./pieces/chairWallPiece.ts').ChairWallLaid[];
   /** the ceilings that stop his head (ceilingStone.ts; direct/lay.ts Beat.ceilings; pieces/ceilingPiece.ts) (ENG-W6LIGHTS) */
@@ -331,8 +336,12 @@ export interface GeneratedStage {
   sentryWays?: import('./sentryMan.ts').SentryWay[];
   /** you go one way, he goes the other (twoWays.ts; direct/lay.ts Beat.twoWays; pieces/waysPiece.ts; ENG-W6MUD) */
   ways?: import('./twoWays.ts').WaysLaid[];
+  /** prints of stone feet in the dust, a row a trail (stonePrints.ts; direct/lay.ts Beat.stonePrints, run by pieces/stonePrintsPiece.ts; ENG-W6LEAF) */
+  stonePrints?: import('./stonePrints.ts').StonePrints[];
   /** stones in the floor with a letter in them (slabRow.ts; direct/lay.ts Beat.slabs, run by pieces/slabPiece.ts) */
   slabs?: import('./slabRow.ts').SlabRow[];
+  /** a slab that comes out of the wall over a hole he keeps falling into (helpSlab.ts; direct/lay.ts Beat.helps, run by pieces/helpSlabPiece.ts) */
+  helps?: import('./helpSlab.ts').HelpLaid[];
   /** the rolling head he rides (headRoll.ts; direct/lay.ts Beat.heads, run by pieces/headPiece.ts; ENG-W7HEAD) */
   heads?: import('./headRoll.ts').HeadLaid[];
   /** the laid rooms of stones that sleep and roll (roller.ts; direct/lay.ts Beat.rollers, run by pieces/rollerPiece.ts; ENG-W6HERD) */
@@ -345,6 +354,8 @@ export interface GeneratedStage {
   golemBrow?: import('./brow.ts').BrowLaid;
   /** a gray toy: drawn flat, with no paint (pieces/grayPiece.ts) */
   gray?: true | 'night';
+  /** A ROOM WITH ITS OWN LIGHT, its whole view painted by its piece: the world's sky is not drawn under it, and none of its haze, hanging leaves or edge shade is laid over it (7-10: upright they lay brown over the giant and over his one line; DIRECT-65) */
+  ownLight?: true;
   /** it has no door: a piece of it says when it is over (StagePiece.ends); its exit is only the place the way leads to */
   endsSelf?: true;
   /** the laid amber eye pairs (eyes.ts; scenery far back, run by pieces/eyesPiece.ts) */
@@ -3149,7 +3160,7 @@ function generateStageOn(config: LevelConfig, difficulty: Difficulty): Generated
   // a DIRECT level (direct/registry.ts): one hand-made file is the whole stage, asked first. Nothing below touches it: no roll, no
   // finishing pass moves what its file placed. An id that is not listed there falls through to exactly what it got before
   const direct = directStage(config, difficulty);
-  if (direct) return direct;
+  if (direct) return difficulty === 'easy' ? handFlagHearts(direct) : direct;
   if (config.id === '1-1' && !config.secret && pick11() === 'play' && ahead.size) {
     const k = aheadKey('1-1', play11Seed(layoutVariant ?? 1), difficulty);
     const got = ahead.get(k);
@@ -3240,7 +3251,7 @@ function generateStageOn(config: LevelConfig, difficulty: Difficulty): Generated
     if (attempt < 0) attempt = 0;
     known.set(kk, attempt);
   }
-  if (layoutVariant !== null && config.objectiveType !== 'boss_lair' && !config.secret && config.id !== SECRET_GATE_LEVEL) {
+  if (layoutVariant !== null && config.objectiveType !== 'boss_lair' && !config.secret) {
     const a = variantAttemptFor(config, layoutVariant);
     if (a >= 0) attempt = a; // if no fresh layout passes (never seen in testing), fall back to the designed one
   }
@@ -3260,8 +3271,7 @@ function generateStageOn(config: LevelConfig, difficulty: Difficulty): Generated
   }
   // (5-8's floor under its first stairs gets a short climb out wherever no way back up is near: dipWayOut.ts, LV-11)
   if (config.id === '5-8' && !config.secret) dipWayOut(stage);
-  // (the secret gate's stage gets two more platforms from addSecrets, which the stored answer does not know about: it is checked afresh)
-  const acceptedIds = lastAccepted && lastAccepted.key === `${config.id}@${attempt}` && config.id !== SECRET_GATE_LEVEL ? lastAccepted.ids : undefined;
+  const acceptedIds = lastAccepted && lastAccepted.key === `${config.id}@${attempt}` ? lastAccepted.ids : undefined;
   lastAccepted = null;
   const done = finishStage(stage, acceptedIds ?? validateStage(stage, { rooms: false }).reachableIds);
   // (Worlds 8-10's dressing sets, Matt's props-made pieces: artDress.ts dressSets)
@@ -3278,7 +3288,6 @@ export function finishReach(stage: GeneratedStage, difficulty: Difficulty): numb
 
 function finishStage<T extends GeneratedStage>(stage: T, reachableIds: number[]): T {
   const config = stage.config;
-  addSecrets(stage);
   // flower arcs over the gaps the route crosses that have none, then the finds: a fern is never put beside a trail (and no trail leads to one)
   const beforeTrails = stage.collectibles.length;
   addJumpTrails(stage, reachableIds);
@@ -3319,23 +3328,6 @@ function capHarvest(stage: GeneratedStage, keep: Set<number>) {
   const out = new Set<number>();
   for (let i = 0; i < drop; i++) out.add(spare[Math.min(spare.length - 1, Math.floor(i * step + step / 2))].id);
   stage.collectibles = stage.collectibles.filter((c) => !out.has(c.id));
-}
-
-/**
- * Hidden things that are placed after the layout has been checked (they never sit on the main route):
- * stage 7-7 hides the Thorn Gate on a ledge above the start, reached by a mushroom tucked behind the hero.
- */
-function addSecrets(stage: GeneratedStage) {
-  if (stage.config.id !== SECRET_GATE_LEVEL || stage.config.secret) return;
-  const floor = stage.spawnY;
-  const mx = Math.max(20, stage.spawnX - 100);
-  const ids = stage.platforms.map((p) => p.id);
-  let pid = (ids.length ? Math.max(...ids) : 0) + 1;
-  const shroom: Platform = { id: pid++, x: mx, y: floor - 30, width: 70, height: 30, type: 'bouncy' } as Platform;
-  const ledge: Platform = { id: pid++, x: mx + 60, y: floor - 172, width: 190, height: 26, type: 'solid', style: 'branch' } as Platform;
-  stage.platforms.push(shroom, ledge);
-  const cids = stage.collectibles.map((c) => c.id);
-  stage.collectibles.push({ id: (cids.length ? Math.max(...cids) : 0) + 1, type: 'thorn_gate', x: ledge.x + ledge.width / 2, y: ledge.y - 40, collected: false, bobPhase: 0 });
 }
 
 function hash32(s: string): number {

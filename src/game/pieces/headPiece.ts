@@ -12,6 +12,7 @@ import { PHYS } from '../physics.ts';
 import { drawBreath, drawHead, drawHeadWindow } from '../headArt.ts';
 import { drawBar, drawBed, drawLamps, drawPlug, drawPost, drawTrap, drawWallFace, loadHeadRound } from '../headRoundArt.ts';
 import { drawRoller, loadTwoHeads, SEAT, twoHeadsReady } from '../twoHeadsArt.ts';
+import { drawHouse, drawHousePlain, houseOf, loadHouse, type House } from '../houseStone.ts';
 import { HEAD_MOMENTS, headOpens } from '../headMoments.ts';
 import { HEAD, Pair, shutOf, TWO, type Ball, type HeadEvent, type HeadLaid } from '../headRoll.ts';
 
@@ -25,13 +26,15 @@ interface Look { open: [number, number]; look: number; press: number; oh: number
 const plain = (): Look => ({ open: [0, 0], look: 0, press: 0, oh: 0, rumble: 0, snore: 0, sorry: 0, glad: 0 });
 
 export class HeadPiece implements StagePiece {
-  readonly kind = 'head';
+  readonly kind = 'head'; readonly neverOnEasy = true;
   readonly layers: readonly PieceLayer[];
   pair: Pair;
   /** the one he rides, or rode last */
   who: 0 | 1 = 0;
   on: HeadOn = 'waits';
   readonly log: HeadLog[] = [];
+  /** the house round it all */
+  private readonly house?: House; private readonly its: readonly Platform[] = [];
   private readonly tops: Platform[];
   private readonly roofs: Platform[];
   private readonly plug?: Platform;
@@ -45,7 +48,7 @@ export class HeadPiece implements StagePiece {
   private readonly swing = new Map<number, { a: number; v: number }>();
 
   constructor(readonly row: HeadLaid, platforms: readonly Platform[], private readonly easy: boolean) {
-    loadTwoHeads(); loadHeadRound(); this.pair = new Pair(row, easy); this.layers = row.second ? ['world', 'front', 'screen'] : ['world', 'front'];
+    loadTwoHeads(); loadHeadRound(); this.pair = new Pair(row, easy); this.layers = [...(row.house ? ['back' as const] : []), 'world', 'front', ...(row.second ? ['screen' as const] : [])]; if (row.house) { loadHouse(); this.house = houseOf(row.house, row.path, row.end, platforms); this.its = platforms; }
     const at = (id?: number) => platforms.filter((p) => p.id === id);
     this.tops = [...at(row.id), ...at(row.id2)]; this.plug = at(row.plug)[0]; this.traps = (row.traps ?? []).flatMap(at); this.gone = this.traps.map(() => 0);
     this.roofs = platforms.filter((p) => !this.tops.includes(p) && p.id !== row.plug && p.type === 'solid' && !p.broken);
@@ -111,7 +114,7 @@ export class HeadPiece implements StagePiece {
     } else if (this.on === 'off') {
       this.offT += dt;
       if (p.grounded) { p.vx = 0; p.x = this.sits = Number.isNaN(this.sits) ? p.x : this.sits; }
-      if (this.offT > HEAD.sits) { this.on = 'up'; this.offT = 0; this.from = { x: p.x, y: p.y }; sound.playBounce(); }
+      if (this.offT > HEAD.sits) { this.on = 'up'; this.offT = 0; this.from = { x: p.x, y: p.y }; sound.playKnock(); }
     } else if (this.on === 'up') {
       this.offT += dt; const u = Math.min(1, this.offT / HEAD.up);
       p.x = this.from.x + (b.x - this.from.x) * u; p.y = this.from.y + (b.top - this.from.y) * u - 54 * Math.sin(u * Math.PI); p.vx = p.vy = 0; p.grounded = false;
@@ -136,14 +139,14 @@ export class HeadPiece implements StagePiece {
   private happens(n: 0 | 1, e: HeadEvent, host: PieceHost) {
     const b = this.pair.balls[n], w = this.looks[n], mine = n === this.who && this.on !== 'waits', loud = mine ? 1 : this.near(b, host) * 0.8; this.say(e, host, n);
     if (e === 'lean') sound.playStoneHears();
-    else if (e === 'land') { w.press = 1; w.oh = 0.8; if (mine) { this.over = false; host.shake(0.2); if (b.stun <= 0) host.moment?.(HEAD_MOMENTS.heard); } if (loud > 0.3) sound.playRock(); this.dust(b.x, b.y + HEAD.r, 8); }
+    else if (e === 'land') { w.press = 1; w.oh = 0.8; if (mine) { this.over = false; host.shake(0.2); if (b.stun <= 0) host.moment?.(HEAD_MOMENTS.heard); } if (loud > 0.3) sound.playKnock(); this.dust(b.x, b.y + HEAD.r, 8); }
     else if (e === 'bump') { w.press = 0.6; w.oh = 1; w.sorry = 1; if (mine) { host.shake(0.16); host.moment?.(HEAD_MOMENTS.wrong); } sound.playLand(loud); this.dust(b.x + b.dir * HEAD.r, b.y + 10, 5); }
     else if (e === 'meet') { for (const q of this.looks) { q.press = 0.6; q.oh = 1; } if (loud > 0.3) host.shake(0.2); sound.playLand(loud); this.dust((this.pair.balls[0].x + this.pair.balls[1].x) / 2, b.y + 10, 6); host.moment?.(HEAD_MOMENTS.met); }
-    else if (e === 'goes' || e === 'turns') { if (loud > 0.4) sound.playPuzzle('lift'); }
+    else if (e === 'goes' || e === 'turns') { if (loud > 0.4) sound.playStoneMoves(0.5 + 0.4 * loud); }
     else if (e === 'bed') { w.press = 0.8; w.glad = 1; host.shake(0.12); sound.playStoneHears(); this.dust(b.x, b.y + HEAD.r, 4); }
     else if (e === 'asks') sound.playHeadCall(n, loud * 0.5);
     else if (e === 'after') { w.oh = 1; if (loud > 0.15) sound.playHeadCall(n, loud); }
-    else if (e === 'eye') sound.playPuzzle('lift');
+    else if (e === 'eye') sound.playStoneMoves(0.35);
     else if (e === 'yawn') { sound.playStoneSigh(); host.shake(0.2); if ((this.pair.landings.find((l) => l.k === b.k)?.misses ?? 0) >= 2) host.moment?.(HEAD_MOMENTS.missed); }
     else if (e === 'opens') { const i = this.pair.landings.findIndex((l) => l.k === b.k), f = this.row.path[b.k]; if (this.traps[i]) this.traps[i].broken = true; host.shake(0.35); sound.playCrumble(); this.dust(f.land!.rest, f.y + 20, 9); host.moment?.(headOpens(i)); }
   }
@@ -202,7 +205,7 @@ export class HeadPiece implements StagePiece {
       const under = this.on === 'on' && (p.ducking || this.ducksNow);
       if (under || b.top - p.y >= HEAD.bar.feet) { if (!this.over) push(under ? 1.6 : 4); this.over = true; return; }
       if (this.over) return;
-      push(9); this.met = b.k; this.on = 'off'; this.offT = 0; this.sits = NaN; this.looks[this.who].oh = 1; p.vx = -way * HEAD.off.x; p.vy = -HEAD.off.y; p.x -= way * 16; p.grounded = false; host.shake(0.2); sound.playBounce(); this.say('bar', host);
+      push(9); this.met = b.k; this.on = 'off'; this.offT = 0; this.sits = NaN; this.looks[this.who].oh = 1; p.vx = -way * HEAD.off.x; p.vy = -HEAD.off.y; p.x -= way * 16; p.grounded = false; host.shake(0.2); sound.playKnock(); this.say('bar', host);
     } else if (this.over) { this.over = false; this.shown = true; this.met = b.k; this.say('over', host); }
   }
   private ducksNow = false;
@@ -244,6 +247,7 @@ export class HeadPiece implements StagePiece {
     drawRoller(ctx, n, x, y, turn, { open: w.open, look: w.look, press: plain ? 0 : w.press, oh: w.oh > 0.6 ? w.oh : 0, sorry: w.oh > 0.6 ? 0 : Math.min(1, w.sorry * 2), glad: w.glad });
   }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
+    if (layer === 'back') { const v = host.view; if (this.house && !drawHouse(ctx, this.house, [v.x - 4, v.x + v.w + 4, v.y - 4, v.y + v.h + 4])) drawHousePlain(ctx, this.its); return; }
     loadTwoHeads(); loadHeadRound();
     const b = this.ball, v = host.view, y0 = v.y - 200, y1 = v.y + v.h / v.zoom + 300, P = this.pair, sees = (y: number, x?: number) => y >= y0 && y <= y1 && (x === undefined || (x > v.x - 760 && x < v.x + v.w / v.zoom + 760)); // (nor what is far to a side: the whole house was drawn from the hall)
     if (layer === 'screen') { for (const q of this.behind(v)) { const o = P.balls[q.n], w = this.looks[q.n]; drawHeadWindow(ctx, q.side < 0 ? 40 / v.zoom : v.w - 40 / v.zoom, q.y, 1 / v.zoom, q.side, () => this.one(ctx, q.n, 0, 0, o.turn, w, true), o.asleep, this.t + q.n); } return; }

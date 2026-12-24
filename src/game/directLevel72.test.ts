@@ -1,8 +1,16 @@
 /** 7-2 "Brown Vines" (DIRECT-52; direct/level72.ts): it lays on both settings; both ways up every storey; each hop is one he can do; the crux cannot be skipped; and Easy asks no more than Normal */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { FIRST_SET_72, FIRST_WALL, flight72, GROUND_72, layout72, places72, SECOND_SET_72, SECOND_WALL, SILLS_72, STARTS_72, WALL_72, WALL_TOY_72, type Storey, type WallAt } from './direct/level72.ts';
+import './headlessDom.ts';
+import { chairToy } from './direct/chairsToy.ts';
+import { off72, stonePlaces } from '../../tools/difficulty/off72.ts';
+import type { ClimbStonesPiece } from './pieces/climbStonesPiece.ts';
+import { FIRST_SET_72, FIRST_WALL, FLAG_72, flight72, GROUND_72, layout72, places72, SECOND_SET_72, SECOND_WALL, SILLS_72, STARTS_72, WALL_72, WALL_TOY_72, WORDS_72, type Storey, type WallAt } from './direct/level72.ts';
 import { STONE } from './climbStones.ts';
+import { CLIMB_CLEAR } from './vineTop.ts';
+import { climbLook } from './climbStone.ts';
+import { wallRoots } from './w7FaceArt.ts';
+import { climb } from '../../tools/difficulty/climb72.ts';
 import { NOSE } from './sneeze.ts';
 import { endFace } from './groundPaint.ts';
 import { layDirect } from './direct/lay.ts';
@@ -75,7 +83,7 @@ test('outside: six sills; Easy has them wider and nearer; under them the garden,
     const P = places72(s), L = layout72(s), out = L.beats.find((b) => b.name === 'outside')!;
     assert.equal(P.sills.length, 6);
     assert.ok(out.floors!.some((f) => f.x0 === P.out - 40 && f.x1 === P.inB && f.y === P.yA + GROUND_72.garden && f.thin === undefined), 'the garden lies under all of it');
-    assert.ok(out.climbs!.some((c) => c.x === P.inB && c.top === P.yA && c.bottom >= P.yA + GROUND_72.garden - 60), 'a vine up to the second wall, at the very corner of it: elsewhere it is drawn with a pale flat pillar behind it');
+    assert.ok(out.climbs!.some((c) => c.x === P.inB - CLIMB_CLEAR && c.top === P.yA && c.bottom >= P.yA + GROUND_72.garden - 60), 'a vine up to the second wall, clear in front of its very corner: on the face he climbs inside the wood');
   }
 });
 
@@ -137,4 +145,56 @@ test('the forks (the lead, 12-23): as high as the right stone, across the water 
   }
   // (and each rival is the very place it names: counted on what is laid)
   for (const s of ['normal', 'easy'] as const) for (const r of layout72(s).beats.flatMap((b) => b.climbStones ?? [])) for (const q of r.stones) if (q.rival) assert.equal(r.stones[q.rival.stone].places[q.rival.place].y, q.places[0].y);
+});
+
+test("at the wall's first flag he says whose stone that is: as the very one he came up from comes out again over his head, while he only stands there; once, on both settings, and nowhere else", () => {
+  for (const s of ['normal', 'easy'] as const) {
+    const sim = chairToy(WALL_TOY_72, (q) => layout72(q), s), P = places72(s), W = P.A, k = FLAG_72, e = sim.e as unknown as { sayLaid: (text: string, ...a: unknown[]) => void; pieces: Array<{ kind: string }> };
+    const said: string[] = [], was = e.sayLaid.bind(e); e.sayLaid = (text, ...a) => { said.push(text); was(text, ...a); };
+    const piece = e.pieces.find((q) => q.kind === 'climbStones') as unknown as ClimbStonesPiece, run = piece.runs[0], places = piece.rows[0].stones.flatMap((q, i) => q.places.map((p, at) => ({ ...p, i, at }))).filter((p) => p.y < W.ys[k - 1] && p.y > W.ys[k]).sort((a, b) => b.y - a.y);
+    const wait = (secs: number, ok: () => boolean) => { for (let t = 0; t < secs && !ok(); t += 1 / 30) sim.frame({}); assert.ok(ok(), `${s}: not within ${secs} s`); };
+    sim.stand(W.x0 + 120, W.ys[k - 1]); sim.wait(4);
+    // (up the storey under the flag, stone by stone)
+    for (const p of places) { wait(6, () => run[p.i].at === p.at && run[p.i].phase === 'rest'); sim.fly(p.x, p.y - 24); wait(1, () => run[p.i].trod); }
+    const last = places[places.length - 1];
+    assert.deepEqual(said, [], 'nothing on the way');
+    sim.stand(last.x, W.ys[k]);
+    wait(5, () => said.length > 0);
+    assert.deepEqual(said, [WORDS_72.again]); assert.ok(sim.p.grounded && Math.abs(sim.p.y - W.ys[k]) < 1, 'he has not stirred');
+    assert.ok(run[last.i].at === last.at + 1 && piece.rows[0].stones[last.i].places[last.at + 1].y < W.ys[k], 'the very same stone, over him');
+    sim.wait(6); assert.equal(said.length, 1, 'once');
+  }
+  assert.throws(() => { const L = layout72('normal'); L.beats[1].says![0].on = 'stones:again:1'; layDirect(threadFixtureLevel(WALL_TOY_72), L, 'normal'); }, /no moment this level/);
+});
+
+test('off a stone where the next lies close beside it (the level check took six such places for traps, 12-24): he falls, and a hold is out within one hop over him again; on Easy it costs nothing', () => {
+  let pairs = 0;
+  for (const s of ['normal', 'easy'] as const) {
+    const all = stonePlaces(s, 1);
+    for (const q of all) for (const d of [-1, 1] as const) {
+      if (!all.some((o) => o !== q && q.y - o.y > 14 && q.y - o.y <= 117 && Math.abs((d > 0 ? o.x - q.x : q.x - o.x) - STONE.w) <= 6)) continue;
+      pairs++;
+      const o = off72(s, 1, q, d);
+      assert.ok(!o.held && o.hold <= 6, `${s}: off ${q.x}, ${q.y}: ${o.down} px down, a hold after ${o.hold} s`); if (s === 'easy') assert.equal(o.hearts, 0);
+    }
+  }
+  assert.ok(pairs >= 12, `${pairs} such places`);
+});
+
+test('EASY WAITS FOR HIM: who thinks 3.5 s before every single hop is at the top of both walls, and loses no heart (the lead, 12-24)', () => {
+  for (const row of [0, 1] as const) for (const seed of [1, 2]) {
+    const c = climb('easy', 'ordinary', seed, row, seed === 2, 600, 0, 3.5);
+    assert.ok(c.done && c.hearts.every((h) => h === 0), `wall ${row + 1}, climb ${seed}: ${c.done ? 'up' : 'not up'} after ${c.seconds.toFixed(0)} s, ${c.where.join(' ')}`);
+  }
+});
+
+test('what he can climb is green and leafy, and no brown root hangs within 200 px of it', () => {
+  for (const s of BOTH) {
+    const st = buildThreadFixtureStage(threadFixtureLevel(WALL_TOY_72), s), roots = wallRoots(st.wallWater ?? []);
+    assert.equal(st.vines.length, 1); assert.ok(roots.length >= 4, 'the old walls have their roots');
+    for (const v of st.vines) {
+      assert.equal(climbLook(v, 7), 'column');
+      for (const r of roots) assert.ok(r.x0 - v.x > 200 || v.x - r.x1 > 200 || r.top - v.bottomY > 200 || v.topY - r.bottom > 200, `the roots at ${r.x0}, ${r.top} hang beside the way up at ${v.x}`);
+    }
+  }
 });

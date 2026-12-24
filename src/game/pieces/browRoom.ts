@@ -34,6 +34,14 @@ export class BrowRoom {
     this.run.three.forEach((q, i) => { q.x = Math.min(x, -BROW.half) - 34 * (i + 1); });
     this.coming = { all: 0, alone: 0 }; this.ledge = 0;
   }
+  /** a life lost here: from the beginning, on the ledge. It is out again, at once, or he would come back over the dark; and the face lies as it lay */
+  again(host: PieceHost) {
+    const l = host.platforms.find((q) => q.id === this.at.ledge), f = host.platforms.find((q) => q.id === this.at.plat);
+    if (l) l.broken = false;
+    if (f) f.y = this.at.y;
+    host.player.facing = 1;
+    this.enter(host.easy, host.player.x - this.at.x);
+  }
   private begins(dt: number, host: PieceHost, x: number, on: boolean): boolean {
     const w = this.coming, s = this.run, l = host.platforms.find((q) => q.id === this.at.ledge);
     if (w) {
@@ -92,11 +100,14 @@ export class BrowRoom {
   private heard(what: BrowEvent, host: PieceHost) {
     this.log.push({ t: host.t, what });
     if (what === 'tips') sound.playStoneHears();
-    else if (what === 'shoves') sound.playPuzzle('lift');
+    else if (what === 'shoves') sound.playStoneMoves(0.5);
     // (each a note lower)
-    else if (what === 'place') { if (host.view.w > host.view.h && !this.run.done) this.run.rest = this.run.n === 1 ? SHOWN.first : SHOWN.long; this.look.fell[this.run.n - 1] = this.run.t; sound.playRock(); sound.playRoadStep(-2 * this.run.n); }
+    else if (what === 'place') { if (host.view.w > host.view.h && !this.run.done) this.run.rest = this.run.n === 1 ? SHOWN.first : SHOWN.long; this.look.fell[this.run.n - 1] = this.run.t; sound.playKnock(); sound.playRoadStep(-2 * this.run.n); }
+    // (the one that slid off is back up under his hands; and the face is whole: what it was all for)
+    else if (what === 'again') sound.playStoneMoves(0.4);
+    else if (what === 'whole') sound.playRelicFound();
     else if (what === 'step') sound.playStep();
-    else if (what === 'slides') { this.look.wrong = 0; sound.playRockWarn(); }
+    else if (what === 'slides') { this.look.wrong = 0; sound.playKnock(); }
   }
   /** it hangs over the right spot: at the first part, on Easy at every one; and from the first moment, while he stands on the ledge and does not know yet that he may walk on to the face */
   private shown(): boolean {
@@ -121,12 +132,12 @@ export class BrowRoom {
   }
 
   draw(c: CanvasRenderingContext2D, host: PieceHost) {
-    const s = this.run, his = host.player.x - this.at.x;
+    const s = this.run, his = host.player.x - this.at.x, v = host.view, see = [v.x - this.at.x - 4, v.x + v.w - this.at.x + 4, v.y - this.at.y - 4, v.y + v.h - this.at.y + 4];
     c.save();
     c.translate(this.at.x, this.at.y);
-    drawBrow(c, s, this.look, his);
+    drawBrow(c, s, this.look, his, see);
     drawLedge(c, this.ledge);
-    drawBrowWalls(c);
+    drawBrowWalls(c, see);
     s.three.forEach((q, i) => drawSentry(c, {
       i, x: q.x, f: s.done || !this.coming ? (his < q.x ? -1 : 1) : 1, wait: 0, goes: q.goes, look: s.back > 0.5 ? 1 : s.back > 0 || waits(s) ? 2 : 0, lookT: 0, round: 0, hop: 9,
       // (the moss goes up a second time, and stays up)

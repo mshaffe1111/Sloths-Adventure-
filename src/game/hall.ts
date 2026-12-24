@@ -397,18 +397,25 @@ function ride(r: HallRow, s: HallRun, dt: number, out: HallEvent[]) {
 // ───────────────────────────── its place in a level ─────────────────────────────
 /** a hall in a level (direct/lay.ts Beat.golemHalls): its left wall's x and its top floor's y, and how long the passages outside its two doors are */
 export interface HallPlace extends HallRow { x: number; y: number; pass: readonly [number, number] }
-export interface HallLaid extends HallPlace { /** each piece's platform (id), in newHall's order */ plats: number[]; /** its floors that shut: column, floor, platform */ lids: Array<{ c: number; g: number; id: number }>; /** its walls and the ground under it, drawn by the hall: left, top, right, bottom */ walls: Array<[number, number, number, number]>; /** a hand that may lift him back up, by column (platforms; hallPalm.ts) */ palms: number[] }
+export interface HallLaid extends HallPlace { /** each piece's platform (id), in newHall's order */ plats: number[]; /** its floors that shut: column, floor, platform */ lids: Array<{ c: number; g: number; id: number }>; /** its walls and the ground under it, drawn by the hall: left, top, right, bottom */ walls: Array<[number, number, number, number]>; /** the narrow posts between two shafts (left, right, top): narrower than he is, so no painter lays them, the hall draws them itself, top and all */ posts: Array<[number, number, number]>; /** a hand that may lift him back up, by column (platforms; hallPalm.ts) */ palms: number[] }
+/** how long the passage outside a floor's side is (px); 0: a wall */
+export const passOf = (r: HallPlace, d: -1 | 1, f: number): number => Math.max(r.stair === d && (f === 0 || f === r.floors - 1) ? STAIR : 0, ...[r.in, r.out].map((q, i) => (q[0] === d && q[1] === f ? r.pass[i] : 0)));
+/** a floor's ledges, plain floor and passages, in as few pieces as they make, left to right (as it is now: one that has shut is in it) */
+export function floorRuns(r: HallPlace, f: number): Array<[number, number]> {
+  const W = wide(r), runs: Array<[number, number]> = [], span = (a: number, b: number) => { const l = runs[runs.length - 1]; if (l && l[1] >= a) l[1] = b; else runs.push([a, b]); };
+  if (passOf(r, -1, f)) span(-passOf(r, -1, f), 0);
+  for (let k = 0; k <= r.cols.length; k++) { span(k * (PW + LW), k * (PW + LW) + LW); if (k < r.cols.length && isSolid(r, k, f)) span(left(k), left(k) + PW); for (const q of r.part ?? []) if (q[0] === k && q[1] === f) span(left(k) + q[2], left(k) + q[3]); }
+  if (passOf(r, 1, f)) span(W, W + passOf(r, 1, f));
+  return runs;
+}
 export function layHall(r: HallPlace, add: (q: Omit<Platform, 'id'>) => Platform): HallLaid {
-  const W = wide(r), T = HALL.thick, walls: Array<[number, number, number, number]> = [], block = (x0: number, x1: number, y0: number, y1: number, wall = true) => { if (wall) walls.push([x0, y0, x1, y1]); return add({ x: r.x + x0, y: r.y + y0, width: x1 - x0, height: y1 - y0, type: 'solid', style: 'moss_stone', ...(wall ? { art: 'kit' } : {}) } as Omit<Platform, 'id'>); };
-  const pass = (d: -1 | 1, f: number) => Math.max(r.stair === d && (f === 0 || f === r.floors - 1) ? STAIR : 0, ...[r.in, r.out].map((q, i) => (q[0] === d && q[1] === f ? r.pass[i] : 0)));
+  const W = wide(r), T = HALL.thick, walls: Array<[number, number, number, number]> = [], posts: Array<[number, number, number]> = [], block = (x0: number, x1: number, y0: number, y1: number, wall = true, own = wall) => { if (wall) walls.push([x0, y0, x1, y1]); return add({ x: r.x + x0, y: r.y + y0, width: x1 - x0, height: y1 - y0, type: 'solid', style: 'moss_stone', ...(own ? { art: 'kit' } : {}) } as Omit<Platform, 'id'>); };
+  const pass = (d: -1 | 1, f: number) => passOf(r, d, f);
   for (let f = 0; f < r.floors; f++) {
     // (a floor's ledges, plain floor and passages, in as few pieces as they make)
-    const runs: Array<[number, number]> = [], span = (a: number, b: number) => { const l = runs[runs.length - 1]; if (l && l[1] >= a) l[1] = b; else runs.push([a, b]); };
-    if (pass(-1, f)) span(-pass(-1, f), 0);
-    for (let k = 0; k <= r.cols.length; k++) { span(k * (PW + LW), k * (PW + LW) + LW); if (k < r.cols.length && isSolid(r, k, f)) span(left(k), left(k) + PW); for (const q of r.part ?? []) if (q[0] === k && q[1] === f) span(left(k) + q[2], left(k) + q[3]); }
-    if (pass(1, f)) span(W, W + pass(1, f));
+    const runs = floorRuns(r, f);
     // (the lowest goes down as far as anybody sees, in one piece: a lip under it caught his foot on the way into the dark)
-    for (const [a, b] of runs) { const low = f === r.floors - 1; block(a, b, f * FH, f * FH + (low ? T + 900 : HALL.deep), false); if (low) walls.push([a, f * FH + T, b, f * FH + T + 900]); }
+    for (const [a, b] of runs) { const low = f === r.floors - 1, post = low && b - a < POST; if (post) posts.push([a, b, f * FH]); block(a, b, f * FH, f * FH + (low ? T + 900 : HALL.deep), false, true); if (low) walls.push([a, f * FH + T, b, f * FH + T + 900]); }
   }
   // the walls: shut on every floor without a door, and at the far end of each passage; and the ground under it all
   const stair = (d: number) => (r.stair === d ? STAIR : 0), far = [Math.max(WALL, stair(-1), r.in[0] < 0 ? r.pass[0] : 0, r.out[0] < 0 ? r.pass[1] : 0), Math.max(WALL, stair(1), r.in[0] > 0 ? r.pass[0] : 0, r.out[0] > 0 ? r.pass[1] : 0)];
@@ -423,13 +430,15 @@ export function layHall(r: HallPlace, add: (q: Omit<Platform, 'id'>) => Platform
   block(-far[0] - WALL, 0, low * FH + T, low * FH + T + 900);
   block(W, W + far[1] + WALL, low * FH + T, low * FH + T + 900);
   // (the floors that shut: laid now, there once a piece has gone down from them)
-  const lids = r.lid ? r.cols.flatMap((a, c) => a.map((g) => ({ c, g, id: add({ x: r.x + left(c), y: r.y + g * FH, width: PW, height: HALL.deep, type: 'solid', style: 'moss_stone', broken: true } as Omit<Platform, 'id'>).id }))) : [];
+  const lids = r.lid ? r.cols.flatMap((a, c) => a.map((g) => ({ c, g, id: add({ x: r.x + left(c), y: r.y + g * FH, width: PW, height: HALL.deep, type: 'solid', style: 'moss_stone', art: 'kit', broken: true } as Omit<Platform, 'id'>).id }))) : [];
   const palms = r.cols.map((_, c) => { let a = 0, b = PW as number; for (const q of r.part ?? []) if (q[0] === c) { if (q[2] > PW - q[3]) b = Math.min(b, q[2]); else a = Math.max(a, q[3]); } return add({ x: r.x + left(c) + a, y: r.y, width: b - a, height: HALL.deep, type: 'solid', style: 'moss_stone', art: 'kit', broken: true } as Omit<Platform, 'id'>).id; });
-  return { ...r, walls, lids, palms, plats: r.cols.flatMap((a, c) => a.map((g) => add({ x: r.x + left(c), y: r.y + g * FH, width: PW, height: HALL.deep, type: 'solid', style: 'moss_stone', art: 'kit' } as Omit<Platform, 'id'>).id)) };
+  return { ...r, walls, posts, lids, palms, plats: r.cols.flatMap((a, c) => a.map((g) => add({ x: r.x + left(c), y: r.y + g * FH, width: PW, height: HALL.deep, type: 'solid', style: 'moss_stone', art: 'kit' } as Omit<Platform, 'id'>).id)) };
 }
-const WALL = 60, SKY = 420;
+const WALL = 60, SKY = 420, POST = 44;
 /** the passage behind the wall a stair goes up in (px) */
 export const STAIR = 130;
+/** where he stands when he has come through the door into it (px from its left wall) */
+export const comesInAt = (n: HallRow): number => { const d = n.in[0]; return (d < 0 ? 0 : wide(n)) - d * (n.big ? 56 : HALL.ledge + HALL.piece / 2 + 34); };
 
 /** what is wrong with a hall as it is written */
 export function hallFaults(r: HallRow, name: string): string[] {

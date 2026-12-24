@@ -1,12 +1,12 @@
 /**
- * 7-7 WHOLE, PLAYED ON FOOT FROM THE FIRST DOOR TO THE LAST (DIRECT-62; direct/heavyHarness.ts, toy 7-57) by ENG-W6HERD's hand (brinkHand.ts), which knows the right rows. So it says
+ * 7-7 WHOLE, PLAYED ON FOOT FROM THE FIRST DOOR TO THE LAST (DIRECT-62; direct/level77.ts, toy 7-57) by ENG-W6HERD's hand (brinkHand.ts), which knows the right rows. So it says
  * that the whole can be walked in one go, and how long that takes; whether anybody finds the way is for a person to say.
  *   npx tsx tools/difficulty/heavyHand.ts [--n 4]
  */
 import '../../src/game/headlessDom.ts';
 import { pathToFileURL } from 'node:url';
 import { chairToy } from '../../src/game/direct/chairsToy.ts';
-import { HEAVY_ROOMS, HEAVY_TOY, heavyLayout, isRest } from '../../src/game/direct/heavyHarness.ts';
+import { HEAVY_ROOMS, HEAVY_TOY, heavyLayout, isRest } from '../../src/game/direct/level77.ts';
 import type { BrinkRoom } from '../../src/game/direct/brinkLay.ts';
 import type { RollerPiece } from '../../src/game/pieces/rollerPiece.ts';
 import { playBrink } from './brinkHand.ts';
@@ -15,10 +15,11 @@ import type { Who } from './hand.ts';
 /** where he stands to wait for the arms (px past them) */
 export const STANDS = { at: 120 };
 export interface HeavyPlay { done: boolean; seconds: number; laughs: number; /** when each room's door is behind him (s) */ at: number[]; hp: number; /** he has the bear */ bear: boolean; log: string[] }
-/** `bear`: he fetches it, or walks by */
-export function playHeavy(setting: 'normal' | 'easy', who: Who, seed: number, bear = false): HeavyPlay {
+/** `bear`: he fetches it, or walks by; `watch`: asked after every step */
+export function playHeavy(setting: 'normal' | 'easy', who: Who, seed: number, bear = false, watch?: (p: { x: number; y: number }) => void): HeavyPlay {
   const sim = chairToy(HEAVY_TOY, (s) => heavyLayout(s), setting), piece = (sim.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'roller') as unknown as RollerPiece;
   const at: number[] = [], log: string[] = [], p = sim.p;
+  if (watch) { const step = sim.frame.bind(sim); sim.frame = (pad) => { step(pad); watch(p); }; }
   // (to the right; a step in his way, he hops up)
   const walk = (x: number) => { for (let end = sim.t + 14, was = p.x, k = 1, hop = 0; sim.t < end && p.x < x; k++) { if (k % 8 === 0) { if (p.x - was < 4 && p.grounded) hop = 10; was = p.x; } sim.frame({ right: true, ...(hop ? { jump: true, press: hop === 10 } : {}) }); hop = Math.max(0, hop - 1); } return p.x >= x; };
   /** behind the slope: back over it to its other side, his last lean, after it down the long way, over the hands, and wait for them */
@@ -36,16 +37,16 @@ export function playHeavy(setting: 'normal' | 'easy', who: Who, seed: number, be
     for (let k = 0; k < 10; k++) sim.frame({});
     if (isRest(room)) {
       if (bear) {
-        // (over the stone, round to its far side; he leans it to the shelf, gets up on its back, and jumps twice)
+        // (he leans it on before him, to the shelf, gets up on its back, and jumps twice)
         const X = piece.rows[i].edges!.bounds[0], s = piece.stones.find((z) => z.row === i)!, mid = () => s.r.x + s.s.size / 2 - X;
-        walk(X + mid() + 74); until(() => (Math.abs(p.vx) > 30 ? {} : { left: true }), () => mid() < 124, 16); until(() => ({}), () => s.r.phase === 'sleep', 3);
+        until(() => ({ right: true }), () => mid() > 516, 20); until(() => ({}), () => s.r.phase === 'sleep', 3);
         const to = (x: number) => (p.x > X + x + 9 ? { left: true } : p.x < X + x - 9 ? { right: true } : {});
         for (let n = 0; n < 5 && !got(); n++) {
-          until(() => to(196), () => Math.abs(p.x - X - 196) < 10 && p.grounded && Math.abs(p.vx) < 30, 4);
-          let k = 0; until(() => ({ jump: k < 14, press: k++ === 0, ...to(124) }), () => k > 6 && p.grounded, 2);
+          until(() => to(444), () => Math.abs(p.x - X - 444) < 10 && p.grounded && Math.abs(p.vx) < 30, 4);
+          let k = 0; until(() => ({ jump: k < 14, press: k++ === 0, ...to(516) }), () => k > 6 && p.grounded, 2);
           if (p.y > 1000 - 70) continue;
           until(() => ({}), () => Math.abs(p.vx) < 5, 1); k = 0;
-          until(() => ({ jump: k < 30 && k !== 10, press: k === 0 || k === 11, ...(k++ > 9 ? to(40) : {}) }), () => k > 20 && p.grounded, 3);
+          until(() => ({ jump: k < 30 && k !== 10, press: k === 0 || k === 11, ...(k++ > 9 ? to(600) : {}) }), () => k > 20 && p.grounded, 3);
           if (p.y < 1000 - 220) until(() => ({ down: true }), got, 2.5);
         }
       }

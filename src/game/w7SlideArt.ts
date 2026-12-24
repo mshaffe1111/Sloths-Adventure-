@@ -184,7 +184,6 @@ function toHalf(pic: HTMLCanvasElement, w: number, h: number): HTMLCanvasElement
   g.drawImage(pic, 0, 0, w, h);
   return halfMap;
 }
-let edge: { key: string; c: HTMLCanvasElement } | null = null;
 /** the dark round the edges, for a screen W x H */
 function edgeShade(g: CanvasRenderingContext2D, W: number, H: number, cx: number, hy: number) {
   const vg = g.createRadialGradient(cx, hy + H * 0.12, Math.min(W, H) * 0.3, cx, hy + H * 0.12, Math.max(W, H) * 0.8);
@@ -193,18 +192,8 @@ function edgeShade(g: CanvasRenderingContext2D, W: number, H: number, cx: number
   g.fillStyle = vg;
   g.fillRect(0, 0, W, H);
 }
-/** (lean) the same, made once at half the screen's px */
-function edgePic(W: number, H: number, w: number, h: number, cx: number, hy: number): HTMLCanvasElement | null {
-  const key = `${W}x${H}:${w}x${h}`;
-  if (edge?.key === key) return edge.c;
-  const c = canvas(w, h);
-  if (!c) return null;
-  const g = c.getContext('2d')!;
-  g.scale(w / W, h / H);
-  edgeShade(g, W, H, cx, hy);
-  edge = { key, c };
-  return c;
-}
+/** (lean; DIRECT-58) how much of it lies at x, y (0 to 0.45): it is laid into the light map, one layer over the screen less, and what is drawn after the light is made as much darker */
+const shadeAt = (v: View, x: number, y: number) => { const a = Math.min(v.W, v.H) * 0.3, b = Math.max(v.W, v.H) * 0.8; return 0.45 * Math.max(0, Math.min(1, (Math.hypot(x - v.cx, y - v.hy - v.H * 0.12) - a) / (b - a))); };
 
 export function warmSlide() {
   for (const k of Object.keys(URLS) as Key[]) img(k);
@@ -613,6 +602,7 @@ export function drawSlide(ctx: CanvasRenderingContext2D, sim: SlideSim, W: numbe
       g.drawImage(spr, p[0] / LS - r, p[1] / LS - r, r * 2, r * 2);
     }
     g.globalAlpha = 1;
+    if (lean) { g.save(); g.globalCompositeOperation = 'source-over'; g.scale(1 / LS, 1 / LS); edgeShade(g, W, H, v.cx, v.hy); g.restore(); }
     ctx.globalCompositeOperation = 'multiply';
     const half = lean ? toHalf(lmap, Math.ceil((W * dpr) / 2), Math.ceil((H * dpr) / 2)) : null;
     if (half) {
@@ -628,6 +618,7 @@ export function drawSlide(ctx: CanvasRenderingContext2D, sim: SlideSim, W: numbe
     if (p.z < z0 || p.z > farZ) continue;
     if (GLOWS.has(p.kind)) {
       ctx.globalAlpha = fadeIn(p.z - v.camZ) * nearFade(p.z - v.camZ) * ex * (0.82 + 0.08 * Math.sin(sim.clock * 6.3 + p.z * 1.7));
+      if (lean) { const q = P(v, p.x, p.y + p.h / 2, p.z); if (q) ctx.globalAlpha *= 1 - shadeAt(v, q[0], q[1]); }
       stand(ctx, v, p.kind, p.x, p.y, p.z, p.h, p.flip);
     } else if (p.kind.startsWith('eyes')) drawEyes(ctx, v, p, sim.clock, ex);
   }
@@ -653,12 +644,7 @@ export function drawSlide(ctx: CanvasRenderingContext2D, sim: SlideSim, W: numbe
   drawDust(ctx, v, sim);
   drawPokey(ctx, v, sim, sc, ex);
 
-  const w2 = Math.ceil((W * dpr) / 2), h2 = Math.ceil((H * dpr) / 2), shade = lean ? edgePic(W, H, w2, h2, v.cx, v.hy) : null;
-  if (shade) {
-    ctx.imageSmoothingEnabled = false;
-    ctx.drawImage(shade, 0, 0, (w2 * 2) / dpr, (h2 * 2) / dpr);
-    ctx.imageSmoothingEnabled = true;
-  } else edgeShade(ctx, W, H, v.cx, v.hy);
+  if (!lean) edgeShade(ctx, W, H, v.cx, v.hy);
   // his line, in a bubble on the flume just in front of the camera, below him: over his head it would cover the flume ahead, where the
   // next obstacle comes up out of the dark (polish bar: words never cover the hazard); its tail points up at him
   if (say && say.t > 0) {
@@ -928,7 +914,8 @@ function drawPokey(ctx: CanvasRenderingContext2D, v: View, sim: SlideSim, sc: Sc
   g.clearRect(0, 0, pk.width, pk.height);
   g.globalCompositeOperation = 'source-over';
   g.drawImage(im, fx, fy, fw, fh, 0, 0, dw, dh);
-  const [r, gg, b] = pokeyLight(sc, drawX(sim), 0.6 + sim.y, sim.z).map((c) => Math.round(Math.min(1, c * (0.5 + 0.5 * ex)) * 255));
+  const dim = isLean() ? shadeAt(v, body[0], body[1] - dh / 2) : 0;
+  const [r, gg, b] = pokeyLight(sc, drawX(sim), 0.6 + sim.y, sim.z).map((c) => Math.round(Math.min(1, c * (0.5 + 0.5 * ex)) * (1 - dim) * 255));
   g.globalCompositeOperation = 'multiply';
   g.fillStyle = `rgb(${r}, ${gg}, ${b})`;
   g.fillRect(0, 0, dw, dh);
@@ -1131,6 +1118,20 @@ function snapFloor(ctx: CanvasRenderingContext2D, x0: number, top: number, w: nu
   }
 }
 
+let puff1: HTMLCanvasElement | null = null;
+/** (lean) one puff of the crumbling floor's dust, made once: it was a gradient a puff, up to 22 a frame */
+function puffPic(): HTMLCanvasElement | null {
+  if (puff1) return puff1;
+  const c = canvas(128, 128), g = c?.getContext('2d');
+  if (!c || !g) return null;
+  const q = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  q.addColorStop(0, 'rgba(196, 184, 160, 1)');
+  q.addColorStop(1, 'rgba(196, 184, 160, 0)');
+  g.fillStyle = q;
+  g.fillRect(0, 0, 128, 128);
+  puff1 = c;
+  return c;
+}
 /**
  * The crumbling floor (world px, the engine's own transform). While he stands on it, the floor is the engine's own and cracks run
  * across it along the seams it will break on, faster as it shakes. When it goes, its top face breaks along them into five chunks (the
@@ -1201,8 +1202,14 @@ export function drawCrumble(ctx: CanvasRenderingContext2D, at: { x0: number; x1:
     const px = x0 + w * hash(i * 3.7) + (hash(i * 6.1) - 0.5) * 140 * life;
     const py = at.top - 6 - life * (40 + hash(i * 8.3) * 90);
     const r = 10 + life * (26 + hash(i * 2.9) * 30);
-    const g = ctx.createRadialGradient(px, py, 0, px, py, r);
     const a = (phase === 'crack' ? 0.18 : 0.32) * (1 - life);
+    const soft = isLean() ? puffPic() : null;
+    if (soft) {
+      ctx.globalAlpha = a;
+      ctx.drawImage(soft, px - r, py - r, r * 2, r * 2);
+      continue;
+    }
+    const g = ctx.createRadialGradient(px, py, 0, px, py, r);
     g.addColorStop(0, `rgba(196, 184, 160, ${a})`);
     g.addColorStop(1, 'rgba(196, 184, 160, 0)');
     ctx.globalAlpha = 1;

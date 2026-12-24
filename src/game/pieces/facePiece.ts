@@ -6,6 +6,7 @@
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { Platform } from '../types.ts';
 import { sound } from '../audio.ts';
+import { loadAsks } from '../askStone.ts';
 import { loadGolemHand } from '../golemHandArt.ts';
 import { drawGreatFinger, drawGreatPalm, drawGreatTips } from './greatHandArt.ts';
 import { FACE, GATE, breathNow, faceLook, stoneLook, shineHead, shineWalls, handTips, OPEN_HAND, TIPS, HURRY, SHINE, newFaceRun, stepFace, drowse, faceTop, type FaceEvent, type FaceLaid, type FaceRun } from '../faceStone.ts';
@@ -40,6 +41,7 @@ export class FacePiece implements StagePiece {
 
   constructor(readonly rows: readonly FaceLaid[]) {
     this.runs = rows.map(newFaceRun);
+    loadAsks();
     if (rows.some((l) => l.hand)) loadGolemHand('buried');
   }
 
@@ -83,7 +85,7 @@ export class FacePiece implements StagePiece {
         if (ev === 'top') host.moment?.(faceTop(i));
         if (ev === 'heard' || ev === 'peek') sound.playStoneHears();
         else if (ev === 'move' || ev === 'back') sound.playCrumble(); // (stone on stone: 'lift' is a rope and leaves; SCOUT-W7, the lead)
-        else if (ev === 'top' || ev === 'shut') sound.playRock();
+        else if (ev === 'top' || ev === 'shut') sound.playKnock();
       }
     });
   }

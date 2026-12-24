@@ -20,9 +20,11 @@ import { TIDE_TOYS } from './direct/tideHarness.ts';
 import { PACE, paceFaults, paceOf, quietOf, Watch, watched, type Pace } from '../../tools/inspect/wayPace.ts';
 
 const ALL = generateAllLevels().filter((l) => !l.secret), MINE = ALL.filter((l) => l.worldIndex >= 6 && DIRECT_LEVELS[l.id]), SETTINGS = ['normal', 'easy'] as const;
+/** (a guardian's fight was never held to two minutes, in no world: nobody is made to fight on for the clock's sake) */
+const guardian = (l: { objectiveType: string }): boolean => l.objectiveType === 'boss_lair';
 
-for (const l of MINE) for (const s of SETTINGS) test(`${l.id} ${s}: two minutes or more for the quick player, and never over 4 s with nothing to do`, () => {
-  assert.deepEqual(paceFaults(paceOf(l.id, s), s), []);
+for (const l of MINE) for (const s of SETTINGS) test(`${l.id} ${s}: ${guardian(l) ? 'a guardian, as long as it is' : 'two minutes or more for the quick player'}, and never over 4 s with nothing to do`, () => {
+  assert.deepEqual(paceFaults(paceOf(l.id, s), s, guardian(l)), []);
 });
 
 /** the animals of a level nobody has met: each must have its line, on the way to the first of its kind */
@@ -42,6 +44,11 @@ test('a first meeting: an animal no earlier level has shown has its line before 
     for (const e of st.enemies) known.add(e.type);
   }
   assert.deepEqual(bad, []);
+});
+
+test('planted: a guardian of 68 s is no fault, and any other level of 68 s is; 5 s with nothing to do are one for both', () => {
+  const q: Pace = { bot: 'expert', end: 'shrine', rescues: 0, time: 68, quiet: [] }, idle: Pace = { ...q, quiet: [{ x0: 0, x1: 9, y: 0, t0: 3, s: 5 }] };
+  assert.deepEqual([paceFaults(q, 'normal', true), paceFaults(q, 'normal').length, paceFaults(idle, 'normal', true).length], [[], 1, 1]);
 });
 
 test('planted: a new animal with no line, and one whose line comes late', () => {

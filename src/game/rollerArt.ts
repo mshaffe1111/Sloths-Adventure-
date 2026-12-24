@@ -5,6 +5,7 @@
  */
 import { HEAD, type NapLook, type RollerLook } from './roller.ts';
 import { stoneSleeper, stoneStander } from './sleeperStone.ts';
+import { stoneHollow } from './heavyStone.ts';
 
 const INK = '#26262b', EDGE = '#5b5b63', BODY = '#a6a6ae', TOP = '#c9c9cf', RAISED = '#bcbcc4', LIGHT = '#fffbe8';
 
@@ -103,6 +104,7 @@ export function drawSigh(ctx: CanvasRenderingContext2D, x: number, y: number, d:
 }
 /** the near rim of its hollow, in front of it: it lies IN the floor */
 export function drawRim(ctx: CanvasRenderingContext2D, x: number, floor: number, half: number) {
+  if (stoneHollow(ctx, x, floor, half, true)) return;
   ctx.fillStyle = EDGE; ctx.beginPath(); ctx.moveTo(x - half - 26, floor + 7); ctx.lineTo(x - half - 3, floor + 7); ctx.quadraticCurveTo(x, floor + 25, x + half + 3, floor + 7); ctx.lineTo(x + half + 26, floor + 7); ctx.lineTo(x + half + 26, floor + 40); ctx.lineTo(x - half - 26, floor + 40); ctx.closePath(); ctx.fill();
 }
 
@@ -119,6 +121,7 @@ export function drawSlip(ctx: CanvasRenderingContext2D, x: number, floor: number
 
 /** the little one's hollow: a dish carved round, worn smooth; and the wall that goes down */
 export function drawHollow(ctx: CanvasRenderingContext2D, x: number, floor: number, half: number) {
+  if (stoneHollow(ctx, x, floor, half)) return;
   ctx.fillStyle = EDGE; ctx.fillRect(x - half - 26, floor, 2 * half + 52, 40);
   ctx.fillStyle = TOP; ctx.fillRect(x - half - 26, floor, 26, 7); ctx.fillRect(x + half, floor, 26, 7);
   ctx.fillStyle = '#d9d9de'; ctx.beginPath(); ctx.arc(x, floor + 12 - half, half + 3, 0.05, Math.PI - 0.05); ctx.closePath(); ctx.save(); ctx.clip(); ctx.fillRect(x - half - 4, floor - 1, 2 * half + 8, 16); ctx.restore();
@@ -130,7 +133,7 @@ export function drawWorn(ctx: CanvasRenderingContext2D, x: number, floor: number
 }
 /** a slope over the fine stair he walks on, and the earth under the thin end of the floor it goes down from (roller.ts HEAD) */
 export function drawSlope(ctx: CanvasRenderingContext2D, q: { x0: number; x1: number; y0: number; y1: number }) {
-  const foot = Math.max(q.y0, q.y1) + 420, down = q.y1 > q.y0;
+  const foot = Math.max(q.y0, q.y1) + 900, down = q.y1 > q.y0;
   ctx.fillStyle = '#74747c'; ctx.beginPath(); ctx.moveTo(q.x0, q.y0); ctx.lineTo(q.x1, q.y1); ctx.lineTo(q.x1, foot); ctx.lineTo(q.x0, foot); ctx.closePath(); ctx.fill();
   ctx.fillRect(down ? q.x0 - HEAD - 1 : q.x1 - 1, Math.min(q.y0, q.y1) + 9, HEAD + 2, foot - Math.min(q.y0, q.y1) - 9);
   ctx.strokeStyle = '#8e8e97'; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(q.x0, q.y0 + 4); ctx.lineTo(q.x1, q.y1 + 4); ctx.stroke();
