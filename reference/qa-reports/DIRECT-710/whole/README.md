@@ -1,5 +1,5 @@
 # 7-10 from start to end: where does somebody stop who knows nothing? (DIRECT-54, 12-23; SCOUT-W7's one page, t-w7-scout 14da418ee)
-Real touch events, one finger, 390 x 844, 844 x 390 and 320 x 568. **By scripts; what a person thinks there is my reading of the pictures, and marked MY EYE.** Ten runs, all through to the end, no page error.
+Real touch events, one finger, 390 x 844, 844 x 390 and 320 x 568. **By scripts; what a person thinks there is my reading of the pictures, and marked MY EYE.** Ten runs, all through to the end, no page error. (An eleventh in the file, STUCK at 320 px, was my own finger, which could not walk in small enough steps; mended, it is the first line.)
 
 | hand | whole fight | minute + round 1 | round 2 | round 3 | hearts |
 |---|---|---|---|---|---|
