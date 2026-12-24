@@ -58,21 +58,13 @@ export function stonePoints(g: G, wrist: P, knuckle: P, tip: P, u: number): bool
 }
 /** the hand a stone stops against: its upper left */
 export function stoneFist(g: G, x: number, y: number): boolean { if (!loadHeavy()) return false; put(g, 'fist', x, y); return true; }
-/** the creeper from x0 to x1, its longest ends at `foot`, up as far as `top`; at either side `side` px of single strands, none as long as the next. Only what the picture shows is stamped */
+/** the creeper from x0 to x1, its longest ends at `foot`, up as far as `top`, and `side` px more at either end, where only single strands hang: one picture of the whole of it, a stretch that runs on
+ *  into itself, and its foot, the same strands on to their ends. Only what the picture shows is stamped */
 export function stoneCreeper(g: G, x0: number, x1: number, foot: number, side: number, top: number, view?: { x0: number; x1: number; y1: number }): boolean {
   if (!loadHeavy()) return false;
-  const W = PARTS.ivy[6], H = PARTS.ivy[7], E = PARTS.ends[7], y0 = foot - E, on = (a: number, b: number) => !view || (b > view.x0 && a < view.x1), n = Math.max(1, Math.round((x1 - x0) / W)), w = (x1 - x0) / n;
   const ivy = cuts.get('ivy'), ends = cuts.get('ends'); if (!ivy || !ends) return false;
-  // (the strands first: the curtain lies over the nearest of them)
-  for (const d of [-1, 1]) for (const [at, short] of [[4, 22], [side * 0.46, 118], [side * 0.93, 44]] as const) {
-    const x = (d < 0 ? x0 : x1) + d * at; if (!on(x - 22, x + 22)) continue;
-    const e = foot - short - PARTS.tip[7]; put(g, 'tip', x, e);
-    for (let y = e - H; y > top - H; y -= H) if (!view || y < view.y1) put(g, 'strand', x, y);
-  }
-  for (let i = 0; i < n; i++) {
-    const x = x0 + i * w; if (!on(x, x + w)) continue;
-    g.drawImage(ends, x, y0, w + 0.5, E);
-    for (let y = y0 - H; y > top - H; y -= H) if (!view || y < view.y1) g.drawImage(ivy, x, y, w + 0.5, H + 0.5);
-  }
+  const x = x0 - side, w = x1 - x0 + side * 2, H = PARTS.ivy[7], E = PARTS.ends[7]; if (view && (x > view.x1 || x + w < view.x0)) return true;
+  if (!view || foot - E < view.y1) g.drawImage(ends, x, foot - E, w, E);
+  for (let y = foot - E - H; y > top - H; y -= H) if (!view || y < view.y1) g.drawImage(ivy, x, y, w, H + 0.5);
   return true;
 }

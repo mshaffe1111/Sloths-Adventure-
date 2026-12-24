@@ -12,7 +12,7 @@ import { padClear } from './padControl.ts';
 import { GolemHoles, HOLES, type HoleLanded } from './golemHoles.ts';
 import { freeStands, GolemSentence, SAID, shortWay, sidesOf, STANDS, type SaidHim } from './golemSentence.ts';
 import { waves } from '../../tools/inspect/golemWave.ts';
-import { HANDS, HANDS2, HANDS3, holesPlay, ringPlay, saidPlay } from '../../tools/inspect/golemRing.ts';
+import { HANDS, HANDS2, HANDS3, holesPlay, ringPlay, saidPlay, stubbornPlay } from '../../tools/inspect/golemRing.ts';
 import { bossPanels } from './storyBosses.ts';
 
 const R = RING_ROW, ROW = { side: -1 as const, high: 62, slab: { x0: 566, x1: 714 } }, AT = R.x0 + 34, DT = 1 / 30;
@@ -287,7 +287,7 @@ test('he stood wrong: from then a place is lit where nothing comes; there it is 
   assert.ok(waits(S, x, 6, up).includes('done')); assert.equal(S.stand, null);
 });
 test('ring two: it counts where his fist is seen to land, not where Pokey stood', () => {
-  for (const [off, ok] of [[40, true], [-40, true], [52, false]] as const) { const H = hole(); H.whole[3] = false; H.open = true; const e = H.step(DT, [{ k: 'punch', x: H.mid(4) + off - 28, at2: H.mid(4) + off, hit: false, down: true, did: 8, at: 10 }], AWAY).map((q) => q.what); assert.equal(e.includes('place'), ok, `fist ${off} off: ${e}`); }
+  for (const [off, ok] of [[40, true], [-40, true], [71, true], [-71, true], [73, false]] as const) { const H = hole(true); H.whole[3] = false; H.open = true; const e = H.step(DT, [{ k: 'punch', x: H.mid(4) + off - 28, at2: H.mid(4) + off, hit: false, down: true, did: 8, at: 10 }], AWAY).map((q) => q.what); assert.equal(e.includes('place'), ok, `fist ${off} off: ${e}`); }
 });
 test('he waits till all of it is laid: whoever thinks between two knocks, however long, loses nothing; he looks over to the place that is missing, and speaks a breath after the last', () => {
   for (const easy of [false, true]) {
@@ -453,4 +453,35 @@ test("round three: whoever finds it is told nothing; whoever says no sentence to
 test('the third ring where he sits low: his head stands higher, so that his whole smile is over the top ledge and his eyes are over the high place (golemStone.ts: mouth 226 up, 42 down from there; eyes 331 up, 30 round)', () => {
   const top = Math.max(...SAID.steps.map((s) => s[2])), place = Math.max(...SAID.places.map((q) => q[1]));
   assert.ok(226 + SAID.high - 42 >= top && 331 + SAID.high - 30 > place + 20, `${226 + SAID.high - 42} over ${top}; ${331 + SAID.high - 30} over ${place + 20}`);
+});
+
+test('ring two: A BLOW WHOSE PICTURE TOUCHES THE PLACE LIGHTS IT: from the wall too, facing it, where it came down 46 px off and for nothing, 90 s long (the lead, 12-24)', () => {
+  for (const easy of [true, false]) for (const [fell, i, x, f] of [[[1, 2], 0, R.x0 + 22, -1], [[1, 2], 0, R.x0 + 22, 1], [[3], 4, U.heap.x0 - 26, 1]] as const) {
+    const H = hole(easy); for (const k of fell) H.whole[k] = false; H.open = true;
+    const e = H.step(DT, [{ k: 'punch', x, at2: x + f * COPY.fist, hit: false, down: true, did: 8, at: 10 }], AWAY);
+    assert.deepEqual(e.filter((q) => q.what === 'place').map((q) => (q as { i: number }).i), [i], `${easy ? 'Easy' : 'Normal'}, x ${x}, facing ${f}`);
+  }
+});
+test('ring two: who comes down for nothing twice running on Easy, four times on Normal, is helped the next time: his fist goes to a place he gets in to, or the slab he knocks on gives way, for nothing', () => {
+  for (const easy of [true, false]) {
+    const n = HOLES.help[easy ? 'easy' : 'normal'], knock = (H: GolemHoles, at2: number, at: number, hit = false) => H.step(DT, [{ k: 'punch', x: at2, at2: H.aim(at2), hit, down: true, did: at - 2, at }], AWAY);
+    // (in the light, always beside it: as far from every place as he can be)
+    const H = hole(easy); H.whole[easy ? 2 : 4] = false; H.open = true;
+    const beside = easy ? H.mid(2) : R.x1 - 30; let k = 0; for (; k < 9 && !knock(H, beside, 10 + 5 * k).some((q) => q.what === 'place' || q.what === 'slab'); k++);
+    assert.equal(k, n, 'the next one after so many');
+    // (in the dark: the slab over it)
+    const D = hole(easy); D.whole[4] = false; D.open = true;
+    let m = 0, last: ReturnType<typeof knock> = []; for (; m < 9; m++) { last = knock(D, D.mid(0) + 10, 10 + 5 * m); if (last.some((q) => q.what === 'slab')) break; }
+    assert.equal(m, n); assert.equal(D.whole[0], false); assert.ok(D.falling[0].free, 'and costs nobody a heart');
+    // (two quick knocks are one)
+    const Q = hole(easy); Q.whole[4] = false; Q.open = true; Q.step(DT, [{ k: 'punch', x: Q.mid(0), hit: false, down: true, did: 8, at: 10 }], AWAY); Q.step(DT, [{ k: 'punch', x: Q.mid(0), hit: false, down: true, did: 8.2, at: 10.2 }], AWAY); Q.step(DT, [{ k: 'punch', x: Q.mid(0), hit: false, down: true, did: 8.4, at: 10.4 }], AWAY);
+    assert.equal(Q.helps, false);
+  }
+});
+
+test('ring two, played: WHO ONLY EVER KNOCKS GETS THROUGH, wherever he does it from: Easy in 45 s, Normal in 65, no heart lost (before, 150 s and 50 knocks and still there; the lead, 12-24)', () => {
+  const spots: Array<[string, (d: () => number) => [number, 1 | -1]]> = [['the left wall, facing it', () => [394, -1]], ['the left wall, his back to it', () => [394, 1]], ['the middle', () => [546, 1]], ['the right wall, facing it', () => [784, 1]], ['anywhere', (d) => [394 + d() * 390, d() < 0.5 ? 1 : -1]]];
+  for (const s of ['easy', 'normal'] as const) for (const [name, spot] of spots) for (const [seed, hop] of [[1, 610], [2, 546], [3, 478]] as const) {
+    const q = stubbornPlay(s, spot, seed, hop); assert.ok(q.t < (s === 'easy' ? 45 : 65) && q.hearts === 0, `${s}, ${name}, ${seed}: ${q.t.toFixed(0)} s, ${q.knocks} knocks, ${q.hearts} hearts`);
+  }
 });
