@@ -1,0 +1,361 @@
+## normal child 1
+     0 s  (0 real)  1 the empty hall
+     3 s  (3 real)  2 the first dig, hall 1, down
+    22 s  (40 real)  3 the second dig, hall 2, through
+    41 s  (84 real)  4 the first cracked floors, in the light
+    49 s  (92 real)  5 everything at once
+    60 s  (103 real)  6 the deep dig, hall 3, save, then up
+    79 s  (132 real)  7 the hand lies open
+    84 s  (137 real)  8 the last floor
+normal child 1: out at 15495, 2430 after 95 s, 148 s real; hearts lost 0, petals 12
+## normal child 2
+     0 s  (0 real)  1 the empty hall
+     3 s  (3 real)  2 the first dig, hall 1, down
+    25 s  (39 real)  3 the second dig, hall 2, through
+    42 s  (76 real)  4 the first cracked floors, in the light
+    50 s  (84 real)  5 everything at once
+    61 s  (95 real)  6 the deep dig, hall 3, save, then up
+    81 s  (124 real)  7 the hand lies open
+    87 s  (130 real)  8 the last floor
+normal child 2: out at 15495, 2430 after 97 s, 140 s real; hearts lost 0, petals 12
+## normal child 3
+     0 s  (0 real)  1 the empty hall
+     3 s  (3 real)  2 the first dig, hall 1, down
+    21 s  (72 real)  3 the second dig, hall 2, through
+    39 s  (108 real)  4 the first cracked floors, in the light
+    47 s  (116 real)  5 everything at once
+    58 s  (126 real)  6 the deep dig, hall 3, save, then up
+    78 s  (156 real)  7 the hand lies open
+    84 s  (161 real)  8 the last floor
+normal child 3: out at 15495, 2430 after 94 s, 172 s real; hearts lost 0, petals 14
+## normal child 4
+     0 s  (0 real)  1 the empty hall
+     3 s  (3 real)  2 the first dig, hall 1, down
+    21 s  (40 real)  3 the second dig, hall 2, through
+    41 s  (77 real)  4 the first cracked floors, in the light
+    50 s  (85 real)  5 everything at once
+    60 s  (95 real)  6 the deep dig, hall 3, save, then up
+    85 s  (132 real)  7 the hand lies open
+    90 s  (137 real)  8 the last floor
+normal child 4: out at 15495, 2430 after 101 s, 148 s real; hearts lost 0, petals 12
+## normal child 5
+     0 s  (0 real)  1 the empty hall
+     3 s  (3 real)  2 the first dig, hall 1, down
+    23 s  (34 real)  3 the second dig, hall 2, through
+    42 s  (76 real)  4 the first cracked floors, in the light
+    50 s  (85 real)  5 everything at once
+    61 s  (96 real)  6 the deep dig, hall 3, save, then up
+    92 s  (144 real)  7 the hand lies open
+    97 s  (149 real)  8 the last floor
+normal child 5: out at 15495, 2430 after 107 s, 159 s real; hearts lost 0, petals 15
+## normal child 6
+     0 s  (0 real)  1 the empty hall
+     3 s  (3 real)  2 the first dig, hall 1, down
+    22 s  (41 real)  3 the second dig, hall 2, through
+    43 s  (79 real)  4 the first cracked floors, in the light
+    51 s  (87 real)  5 everything at once
+    62 s  (98 real)  6 the deep dig, hall 3, save, then up
+    82 s  (128 real)  7 the hand lies open
+    88 s  (133 real)  8 the last floor
+normal child 6: out at 15495, 2430 after 99 s, 145 s real; hearts lost 0, petals 14
+## normal ordinary 1
+     0 s  (0 real)  1 the empty hall
+     3 s  (3 real)  2 the first dig, hall 1, down
+    23 s  (38 real)  3 the second dig, hall 2, through
+    39 s  (66 real)  4 the first cracked floors, in the light
+    47 s  (74 real)  5 everything at once
+    58 s  (85 real)  6 the deep dig, hall 3, save, then up
+    77 s  (113 real)  7 the hand lies open
+    82 s  (118 real)  8 the last floor
+normal ordinary 1: out at 15495, 2430 after 94 s, 130 s real; hearts lost 0, petals 12
+## normal ordinary 2
+     0 s  (0 real)  1 the empty hall
+     3 s  (3 real)  2 the first dig, hall 1, down
+    21 s  (38 real)  3 the second dig, hall 2, through
+    38 s  (67 real)  4 the first cracked floors, in the light
+    46 s  (75 real)  5 everything at once
+    57 s  (86 real)  6 the deep dig, hall 3, save, then up
+    81 s  (120 real)  7 the hand lies open
+    86 s  (125 real)  8 the last floor
+normal ordinary 2: out at 15495, 2430 after 97 s, 136 s real; hearts lost 0, petals 14
+## normal ordinary 3
+     0 s  (0 real)  1 the empty hall
+     3 s  (3 real)  2 the first dig, hall 1, down
+    20 s  (33 real)  3 the second dig, hall 2, through
+    42 s  (68 real)  4 the first cracked floors, in the light
+    50 s  (76 real)  5 everything at once
+    60 s  (87 real)  6 the deep dig, hall 3, save, then up
+    85 s  (120 real)  7 the hand lies open
+    90 s  (125 real)  8 the last floor
+normal ordinary 3: out at 15495, 2430 after 101 s, 136 s real; hearts lost 0, petals 16
+## normal ordinary 4
+     0 s  (0 real)  1 the empty hall
+     3 s  (3 real)  2 the first dig, hall 1, down
+    21 s  (37 real)  3 the second dig, hall 2, through
+    40 s  (71 real)  4 the first cracked floors, in the light
+    49 s  (79 real)  5 everything at once
+    59 s  (89 real)  6 the deep dig, hall 3, save, then up
+    82 s  (122 real)  7 the hand lies open
+    87 s  (127 real)  8 the last floor
+normal ordinary 4: out at 15495, 2430 after 98 s, 138 s real; hearts lost 0, petals 12
+## normal ordinary 5
+     0 s  (0 real)  1 the empty hall
+     3 s  (3 real)  2 the first dig, hall 1, down
+    21 s  (37 real)  3 the second dig, hall 2, through
+    40 s  (69 real)  4 the first cracked floors, in the light
+    48 s  (78 real)  5 everything at once
+    58 s  (88 real)  6 the deep dig, hall 3, save, then up
+    83 s  (122 real)  7 the hand lies open
+    88 s  (127 real)  8 the last floor
+normal ordinary 5: out at 15495, 2430 after 98 s, 137 s real; hearts lost 0, petals 12
+## normal ordinary 6
+     0 s  (0 real)  1 the empty hall
+     3 s  (3 real)  2 the first dig, hall 1, down
+    21 s  (38 real)  3 the second dig, hall 2, through
+    38 s  (67 real)  4 the first cracked floors, in the light
+    46 s  (76 real)  5 everything at once
+    57 s  (86 real)  6 the deep dig, hall 3, save, then up
+    81 s  (120 real)  7 the hand lies open
+    87 s  (126 real)  8 the last floor
+normal ordinary 6: out at 15495, 2430 after 98 s, 137 s real; hearts lost 0, petals 14
+## normal sure 1
+     0 s  (0 real)  1 the empty hall
+     3 s  (3 real)  2 the first dig, hall 1, down
+    20 s  (34 real)  3 the second dig, hall 2, through
+    39 s  (67 real)  4 the first cracked floors, in the light
+    47 s  (75 real)  5 everything at once
+    58 s  (85 real)  6 the deep dig, hall 3, save, then up
+    81 s  (117 real)  7 the hand lies open
+    87 s  (122 real)  8 the last floor
+normal sure 1: out at 15495, 2430 after 98 s, 134 s real; hearts lost 0, petals 14
+## normal sure 2
+     0 s  (0 real)  1 the empty hall
+     3 s  (3 real)  2 the first dig, hall 1, down
+    20 s  (34 real)  3 the second dig, hall 2, through
+    39 s  (67 real)  4 the first cracked floors, in the light
+    47 s  (75 real)  5 everything at once
+    58 s  (85 real)  6 the deep dig, hall 3, save, then up
+    81 s  (117 real)  7 the hand lies open
+    87 s  (122 real)  8 the last floor
+normal sure 2: out at 15495, 2430 after 98 s, 134 s real; hearts lost 0, petals 14
+## normal sure 3
+     0 s  (0 real)  1 the empty hall
+     3 s  (3 real)  2 the first dig, hall 1, down
+    20 s  (34 real)  3 the second dig, hall 2, through
+    39 s  (67 real)  4 the first cracked floors, in the light
+    47 s  (75 real)  5 everything at once
+    58 s  (85 real)  6 the deep dig, hall 3, save, then up
+    81 s  (117 real)  7 the hand lies open
+    87 s  (123 real)  8 the last floor
+normal sure 3: out at 15495, 2430 after 98 s, 134 s real; hearts lost 0, petals 14
+## normal sure 4
+     0 s  (0 real)  1 the empty hall
+     3 s  (3 real)  2 the first dig, hall 1, down
+    20 s  (34 real)  3 the second dig, hall 2, through
+    39 s  (67 real)  4 the first cracked floors, in the light
+    47 s  (75 real)  5 everything at once
+    58 s  (85 real)  6 the deep dig, hall 3, save, then up
+    81 s  (117 real)  7 the hand lies open
+    87 s  (122 real)  8 the last floor
+normal sure 4: out at 15495, 2430 after 98 s, 134 s real; hearts lost 0, petals 14
+## normal sure 5
+     0 s  (0 real)  1 the empty hall
+     3 s  (3 real)  2 the first dig, hall 1, down
+    20 s  (34 real)  3 the second dig, hall 2, through
+    39 s  (67 real)  4 the first cracked floors, in the light
+    47 s  (75 real)  5 everything at once
+    58 s  (85 real)  6 the deep dig, hall 3, save, then up
+    81 s  (117 real)  7 the hand lies open
+    87 s  (122 real)  8 the last floor
+normal sure 5: out at 15495, 2430 after 98 s, 134 s real; hearts lost 0, petals 14
+## normal sure 6
+     0 s  (0 real)  1 the empty hall
+     3 s  (3 real)  2 the first dig, hall 1, down
+    20 s  (34 real)  3 the second dig, hall 2, through
+    39 s  (67 real)  4 the first cracked floors, in the light
+    47 s  (75 real)  5 everything at once
+    58 s  (85 real)  6 the deep dig, hall 3, save, then up
+    81 s  (117 real)  7 the hand lies open
+    87 s  (122 real)  8 the last floor
+normal sure 6: out at 15495, 2430 after 98 s, 134 s real; hearts lost 0, petals 14
+## easy child 1
+     0 s  (0 real)  1 the empty hall
+     3 s  (3 real)  2 the first dig, hall 1, down
+    24 s  (42 real)  3 the second dig, hall 2, through
+    44 s  (87 real)  4 the first cracked floors, in the light
+    52 s  (95 real)  5 everything at once
+    62 s  (106 real)  6 the deep dig, hall 3, save, then up
+    83 s  (136 real)  7 the hand lies open
+    88 s  (141 real)  8 the last floor
+easy child 1: out at 15495, 2430 after 98 s, 151 s real; hearts lost 0, petals 12
+## easy child 2
+     0 s  (0 real)  1 the empty hall
+     3 s  (3 real)  2 the first dig, hall 1, down
+    27 s  (41 real)  3 the second dig, hall 2, through
+    46 s  (79 real)  4 the first cracked floors, in the light
+    54 s  (88 real)  5 everything at once
+    64 s  (98 real)  6 the deep dig, hall 3, save, then up
+    86 s  (129 real)  7 the hand lies open
+    91 s  (135 real)  8 the last floor
+easy child 2: out at 15495, 2430 after 102 s, 145 s real; hearts lost 0, petals 12
+## easy child 3
+     0 s  (0 real)  1 the empty hall
+     3 s  (3 real)  2 the first dig, hall 1, down
+    23 s  (73 real)  3 the second dig, hall 2, through
+    42 s  (110 real)  4 the first cracked floors, in the light
+    50 s  (119 real)  5 everything at once
+    61 s  (129 real)  6 the deep dig, hall 3, save, then up
+    82 s  (160 real)  7 the hand lies open
+    88 s  (166 real)  8 the last floor
+easy child 3: out at 15495, 2430 after 98 s, 176 s real; hearts lost 0, petals 14
+## easy child 4
+     0 s  (0 real)  1 the empty hall
+     3 s  (3 real)  2 the first dig, hall 1, down
+    23 s  (42 real)  3 the second dig, hall 2, through
+    45 s  (80 real)  4 the first cracked floors, in the light
+    53 s  (88 real)  5 everything at once
+    64 s  (99 real)  6 the deep dig, hall 3, save, then up
+    89 s  (136 real)  7 the hand lies open
+    95 s  (142 real)  8 the last floor
+easy child 4: out at 15495, 2430 after 105 s, 152 s real; hearts lost 0, petals 12
+## easy child 5
+     0 s  (0 real)  1 the empty hall
+     3 s  (3 real)  2 the first dig, hall 1, down
+    24 s  (36 real)  3 the second dig, hall 2, through
+    44 s  (78 real)  4 the first cracked floors, in the light
+    52 s  (86 real)  5 everything at once
+    63 s  (97 real)  6 the deep dig, hall 3, save, then up
+    94 s  (147 real)  7 the hand lies open
+   100 s  (152 real)  8 the last floor
+easy child 5: out at 15495, 2430 after 110 s, 162 s real; hearts lost 0, petals 15
+## easy child 6
+     0 s  (0 real)  1 the empty hall
+     3 s  (3 real)  2 the first dig, hall 1, down
+    23 s  (43 real)  3 the second dig, hall 2, through
+    45 s  (81 real)  4 the first cracked floors, in the light
+    53 s  (89 real)  5 everything at once
+    64 s  (100 real)  6 the deep dig, hall 3, save, then up
+    86 s  (132 real)  7 the hand lies open
+    92 s  (137 real)  8 the last floor
+easy child 6: out at 15495, 2430 after 102 s, 148 s real; hearts lost 0, petals 14
+## easy ordinary 1
+     0 s  (0 real)  1 the empty hall
+     3 s  (3 real)  2 the first dig, hall 1, down
+    24 s  (39 real)  3 the second dig, hall 2, through
+    42 s  (69 real)  4 the first cracked floors, in the light
+    50 s  (77 real)  5 everything at once
+    60 s  (87 real)  6 the deep dig, hall 3, save, then up
+    80 s  (117 real)  7 the hand lies open
+    86 s  (122 real)  8 the last floor
+easy ordinary 1: out at 15495, 2430 after 97 s, 133 s real; hearts lost 0, petals 12
+## easy ordinary 2
+     0 s  (0 real)  1 the empty hall
+     3 s  (3 real)  2 the first dig, hall 1, down
+    23 s  (40 real)  3 the second dig, hall 2, through
+    41 s  (70 real)  4 the first cracked floors, in the light
+    49 s  (78 real)  5 everything at once
+    59 s  (88 real)  6 the deep dig, hall 3, save, then up
+    85 s  (123 real)  7 the hand lies open
+    90 s  (129 real)  8 the last floor
+easy ordinary 2: out at 15495, 2430 after 101 s, 139 s real; hearts lost 0, petals 14
+## easy ordinary 3
+     0 s  (0 real)  1 the empty hall
+     3 s  (3 real)  2 the first dig, hall 1, down
+    22 s  (35 real)  3 the second dig, hall 2, through
+    45 s  (71 real)  4 the first cracked floors, in the light
+    53 s  (79 real)  5 everything at once
+    63 s  (90 real)  6 the deep dig, hall 3, save, then up
+    89 s  (124 real)  7 the hand lies open
+    95 s  (130 real)  8 the last floor
+easy ordinary 3: out at 15495, 2430 after 105 s, 140 s real; hearts lost 0, petals 15
+## easy ordinary 4
+     0 s  (0 real)  1 the empty hall
+     3 s  (3 real)  2 the first dig, hall 1, down
+    23 s  (39 real)  3 the second dig, hall 2, through
+    43 s  (74 real)  4 the first cracked floors, in the light
+    51 s  (82 real)  5 everything at once
+    61 s  (92 real)  6 the deep dig, hall 3, save, then up
+    86 s  (125 real)  7 the hand lies open
+    91 s  (131 real)  8 the last floor
+easy ordinary 4: out at 15495, 2430 after 102 s, 142 s real; hearts lost 0, petals 12
+## easy ordinary 5
+     0 s  (0 real)  1 the empty hall
+     3 s  (3 real)  2 the first dig, hall 1, down
+    23 s  (39 real)  3 the second dig, hall 2, through
+    42 s  (72 real)  4 the first cracked floors, in the light
+    50 s  (80 real)  5 everything at once
+    61 s  (91 real)  6 the deep dig, hall 3, save, then up
+    86 s  (125 real)  7 the hand lies open
+    92 s  (131 real)  8 the last floor
+easy ordinary 5: out at 15495, 2430 after 102 s, 141 s real; hearts lost 0, petals 12
+## easy ordinary 6
+     0 s  (0 real)  1 the empty hall
+     3 s  (3 real)  2 the first dig, hall 1, down
+    23 s  (39 real)  3 the second dig, hall 2, through
+    40 s  (70 real)  4 the first cracked floors, in the light
+    49 s  (78 real)  5 everything at once
+    59 s  (89 real)  6 the deep dig, hall 3, save, then up
+    85 s  (124 real)  7 the hand lies open
+    90 s  (129 real)  8 the last floor
+easy ordinary 6: out at 15495, 2430 after 101 s, 140 s real; hearts lost 0, petals 14
+## easy sure 1
+     0 s  (0 real)  1 the empty hall
+     3 s  (3 real)  2 the first dig, hall 1, down
+    22 s  (36 real)  3 the second dig, hall 2, through
+    42 s  (69 real)  4 the first cracked floors, in the light
+    50 s  (78 real)  5 everything at once
+    60 s  (88 real)  6 the deep dig, hall 3, save, then up
+    85 s  (121 real)  7 the hand lies open
+    91 s  (127 real)  8 the last floor
+easy sure 1: out at 15495, 2430 after 101 s, 137 s real; hearts lost 0, petals 14
+## easy sure 2
+     0 s  (0 real)  1 the empty hall
+     3 s  (3 real)  2 the first dig, hall 1, down
+    22 s  (36 real)  3 the second dig, hall 2, through
+    42 s  (70 real)  4 the first cracked floors, in the light
+    50 s  (78 real)  5 everything at once
+    60 s  (88 real)  6 the deep dig, hall 3, save, then up
+    85 s  (121 real)  7 the hand lies open
+    91 s  (127 real)  8 the last floor
+easy sure 2: out at 15495, 2430 after 101 s, 137 s real; hearts lost 0, petals 14
+## easy sure 3
+     0 s  (0 real)  1 the empty hall
+     3 s  (3 real)  2 the first dig, hall 1, down
+    22 s  (36 real)  3 the second dig, hall 2, through
+    42 s  (70 real)  4 the first cracked floors, in the light
+    50 s  (78 real)  5 everything at once
+    60 s  (88 real)  6 the deep dig, hall 3, save, then up
+    85 s  (121 real)  7 the hand lies open
+    91 s  (127 real)  8 the last floor
+easy sure 3: out at 15495, 2430 after 101 s, 137 s real; hearts lost 0, petals 14
+## easy sure 4
+     0 s  (0 real)  1 the empty hall
+     3 s  (3 real)  2 the first dig, hall 1, down
+    22 s  (36 real)  3 the second dig, hall 2, through
+    42 s  (69 real)  4 the first cracked floors, in the light
+    50 s  (78 real)  5 everything at once
+    60 s  (88 real)  6 the deep dig, hall 3, save, then up
+    85 s  (121 real)  7 the hand lies open
+    91 s  (127 real)  8 the last floor
+easy sure 4: out at 15495, 2430 after 101 s, 137 s real; hearts lost 0, petals 14
+## easy sure 5
+     0 s  (0 real)  1 the empty hall
+     3 s  (3 real)  2 the first dig, hall 1, down
+    22 s  (36 real)  3 the second dig, hall 2, through
+    42 s  (69 real)  4 the first cracked floors, in the light
+    50 s  (78 real)  5 everything at once
+    60 s  (88 real)  6 the deep dig, hall 3, save, then up
+    85 s  (121 real)  7 the hand lies open
+    91 s  (127 real)  8 the last floor
+easy sure 5: out at 15495, 2430 after 101 s, 137 s real; hearts lost 0, petals 14
+## easy sure 6
+     0 s  (0 real)  1 the empty hall
+     3 s  (3 real)  2 the first dig, hall 1, down
+    22 s  (36 real)  3 the second dig, hall 2, through
+    42 s  (70 real)  4 the first cracked floors, in the light
+    50 s  (78 real)  5 everything at once
+    60 s  (88 real)  6 the deep dig, hall 3, save, then up
+    85 s  (121 real)  7 the hand lies open
+    91 s  (127 real)  8 the last floor
+easy sure 6: out at 15495, 2430 after 101 s, 137 s real; hearts lost 0, petals 14
+ALLDONE

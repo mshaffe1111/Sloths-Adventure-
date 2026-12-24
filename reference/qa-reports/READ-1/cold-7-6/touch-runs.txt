@@ -1,0 +1,31 @@
+## c2
+upright: AT THE DOOR after 151 s real, 0 hearts lost (by beat {}); 475 touches; page errors 0
+sideways: AT THE DOOR after 165 s real, 0 hearts lost (by beat {}); 504 touches; page errors 0
+## e1
+upright: AT THE DOOR after 140 s real, 0 hearts lost (by beat {}); 446 touches; page errors 0
+sideways: NOT AT THE DOOR: {"x":13368,"y":3466,"hp":5,"lost":0,"tries":{"5":5},"beat":6,"phase":"","out":false,"over":false,"slide":false,"lump":-1}; 579 touches; page errors 0
+## rb
+upright: the card of what he found, 77 s
+upright: AT THE DOOR after 187 s real, 1 hearts lost (by beat {"5":1}); 640 touches; page errors 0
+sideways: the card of what he found, 74 s
+sideways: NOT AT THE DOOR: {"x":12780,"y":2766,"hp":5,"lost":0,"tries":{},"beat":6,"phase":"","out":false,"over":false,"slide":false,"lump":-1}; 642 touches; page errors 0
+## st
+sideways: the card of what he found, 179 s
+upright: the card of what he found, 183 s
+upright: AT THE DOOR after 303 s real, 0 hearts lost (by beat {}); 824 touches; page errors 0
+sideways: AT THE DOOR after 304 s real, 1 hearts lost (by beat {"5":1}); 1091 touches; page errors 0
+## p-easy-ordinary-1
+sideways: AT THE DOOR after 152 s real, 0 hearts lost (by beat {}); 551 touches; page errors 0
+## p-normal-ordinary-1
+sideways: AT THE DOOR after 149 s real, 0 hearts lost (by beat {}); 535 touches; page errors 0
+## p-easy-child-3
+sideways: AT THE DOOR after 202 s real, 0 hearts lost (by beat {}); 619 touches; page errors 0
+## q-easy-ordinary-1
+sideways STUCK x13368 y3466 gfalse in: thumbs:false hold:{"on":"wall","d":1,"hx":13394,"hy":3380,"fresh":true,"up":0,"press":0,"look":0}
+sideways: NOT AT THE DOOR: {"x":12645,"y":3520,"hp":5,"lost":0,"tries":{"6":1},"beat":6,"phase":"","out":false,"over":false,"slide":false,"lump":1}; 597 touches; page errors 2: a touch: cdpSession.send: Protocol error (Input.dispa
+## q-easy-ordinary-2
+sideways: AT THE DOOR after 159 s real, 0 hearts lost (by beat {}); 530 touches; page errors 0
+## q-normal-child-4
+sideways STUCK x13368 y3466 gfalse in: thumbs:false hold:{"on":"wall","d":1,"hx":13394,"hy":3380,"fresh":true,"up":0,"press":0,"look":0}
+## q-easy-sure-1
+sideways: AT THE DOOR after 160 s real, 0 hearts lost (by beat {}); 581 touches; page errors 0

@@ -1,0 +1,61 @@
+sideways STUCK x13368 y3474 gfalse in:up,jumpHeld thumbs:false hold:{"on":"wall","d":1,"hx":13394,"hy":3388,"fresh":true,"up":0.26666666666666666,"press":0,"look":0}
+sideways let go x13368 y3466 gfalse in: thumbs:false hold:{"on":"wall","d":1,"hx":13394,"hy":3380,"fresh":true,"up":0,"press":0,"look":0}
+sideways my thumb left 60 x13368 y3466 gfalse in: thumbs:false hold:{"on":"wall","d":1,"hx":13394,"hy":3380,"fresh":true,"up":0,"press":0,"look":0}
+sideways my thumb left 110 x13136 y3466 gfalse in:left thumbs:false hold:{"on":"roof","d":1,"hx":13136,"hy":3380,"fresh":true,"up":0,"press":0,"look":0}
+sideways my thumb left 25 x13048 y3462 gfalse in:left thumbs:false hold:{"on":"wall","d":1,"hx":13074,"hy":3376,"fresh":true,"up":0,"press":0,"look":0}
+sideways my thumb up then left, one touch x13096 y3100 gtrue in:up thumbs:false hold:null
+sideways my thumb down a little x13048 y3214 gfalse in:down thumbs:false hold:{"on":"wall","d":1,"hx":13074,"hy":3128,"fresh":false,"up":0,"down":0.06666666666666667,"look":0,"press":0}
+sideways then x13048 y3224 gfalse in: thumbs:false hold:{"on":"wall","d":1,"hx":13074,"hy":3138,"fresh":true,"up":0,"look":0,"press":0}
+sideways my thumb right to the wall x13048 y3224 gfalse in: thumbs:false hold:{"on":"wall","d":1,"hx":13074,"hy":3138,"fresh":true,"up":0,"look":0,"press":0}
+sideways my thumb up 60 x13096 y3100 gtrue in:up thumbs:false hold:null
+sideways my thumb up, then left, one touch x12780 y3051 gfalse in:left,up,jumpHeld thumbs:false hold:{"on":"wall","d":-1,"hx":12754,"hy":2965,"fresh":true,"up":0.8999999999999999,"press":0,"look":0}
+sideways my thumb left 60 x12780 y3046 gfalse in: thumbs:false hold:{"on":"wall","d":-1,"hx":12754,"hy":2960,"fresh":true,"up":0,"press":0,"look":0}
+sideways: AT THE DOOR after 168 s real, 0 hearts lost (by beat {"6":1}); 472 touches; page errors 1: a touch: cdpSession.send: Protocol error (Input.dispatchTouchEvent): Must send a TouchStart first to start a new touch.
+      0 s  1 the empty hall
+      3 s  2 the first dig, hall 1, down
+     43 s  3 the second dig, hall 2, through
+     74 s  4 the first cracked floors, in the light
+     83 s  5 everything at once
+     94 s  6 the deep dig, hall 3, save, then up
+    152 s  7 the hand lies open
+    157 s  8 the last floor
+upright STUCK x13368 y3466 gfalse in:up,jumpHeld thumbs:false hold:{"on":"wall","d":1,"hx":13394,"hy":3380,"fresh":true,"up":0.3333333333333333,"press":0,"look":0}
+upright let go x13368 y3466 gfalse in: thumbs:false hold:{"on":"wall","d":1,"hx":13394,"hy":3380,"fresh":true,"up":0,"press":0,"look":0}
+upright my thumb left 60 x13368 y3466 gfalse in: thumbs:false hold:{"on":"wall","d":1,"hx":13394,"hy":3380,"fresh":true,"up":0,"press":0,"look":0}
+upright my thumb left 110 x13140 y3466 gfalse in:left thumbs:false hold:{"on":"roof","d":1,"hx":13140,"hy":3380,"fresh":true,"up":0,"press":0,"look":0}
+upright my thumb left 25 x13048 y3462 gfalse in:left thumbs:false hold:{"on":"wall","d":1,"hx":13074,"hy":3376,"fresh":true,"up":0,"press":0,"look":0}
+upright my thumb up then left, one touch x13096 y3100 gtrue in:up thumbs:false hold:null
+upright my thumb down a little x13048 y3214 gfalse in:down thumbs:false hold:{"on":"wall","d":1,"hx":13074,"hy":3128,"fresh":false,"up":0,"down":0.06666666666666667,"look":0,"press":0}
+upright then x13048 y3219 gfalse in: thumbs:false hold:{"on":"wall","d":1,"hx":13074,"hy":3133,"fresh":true,"up":0,"look":0,"press":0}
+upright my thumb right to the wall x13048 y3219 gfalse in: thumbs:false hold:{"on":"wall","d":1,"hx":13074,"hy":3133,"fresh":true,"up":0,"look":0,"press":0}
+upright my thumb up 60 x13096 y3100 gtrue in:up thumbs:false hold:null
+upright my thumb up, then left, one touch x12780 y3051 gfalse in:left,up,jumpHeld thumbs:false hold:{"on":"wall","d":-1,"hx":12754,"hy":2965,"fresh":true,"up":0.8999999999999999,"press":0,"look":0}
+upright my thumb left 60 x12780 y3046 gfalse in: thumbs:false hold:{"on":"wall","d":-1,"hx":12754,"hy":2960,"fresh":true,"up":0,"press":0,"look":0}
+upright: AT THE DOOR after 168 s real, 0 hearts lost (by beat {"6":1}); 467 touches; page errors 2: a touch: cdpSession.send: Protocol error (Input.dispatchTouchEvent): Must send a TouchStart first to start a new touch. | a touch: cdpSession.send: Protocol error (Input.dispatchTouchEvent): Must send a TouchStart first to start a new touch.
+      0 s  1 the empty hall
+      3 s  2 the first dig, hall 1, down
+     43 s  3 the second dig, hall 2, through
+     75 s  4 the first cracked floors, in the light
+     83 s  5 everything at once
+     94 s  6 the deep dig, hall 3, save, then up
+    152 s  7 the hand lies open
+    158 s  8 the last floor
+sideways STUCK x13368 y3466 gfalse in: thumbs:false hold:{"on":"wall","d":1,"hx":13394,"hy":3380,"fresh":true,"up":0,"press":0,"look":0}
+sideways let go x13368 y3466 gfalse in: thumbs:false hold:{"on":"wall","d":1,"hx":13394,"hy":3380,"fresh":true,"up":0,"press":0,"look":0}
+sideways my thumb left x13368 y3466 gfalse in: thumbs:false hold:{"on":"wall","d":1,"hx":13394,"hy":3380,"fresh":true,"up":0,"press":0,"look":0}
+sideways my thumb left again x13368 y3466 gfalse in: thumbs:false hold:{"on":"wall","d":1,"hx":13394,"hy":3380,"fresh":true,"up":0,"press":0,"look":0}
+sideways my thumb up-left x13368 y3466 gfalse in:up thumbs:false hold:{"on":"wall","d":1,"hx":13394,"hy":3380,"fresh":true,"up":1.7333333333333354,"press":0,"look":0}
+sideways my thumb down x13368 y3520 gtrue in:down thumbs:false hold:null
+sideways my thumb left x12899 y3520 gtrue in:left thumbs:false hold:null
+sideways my thumb up x12884 y3520 gtrue in:up,jumpHeld thumbs:false hold:null
+sideways my thumb left x12645 y3520 gtrue in:left thumbs:false hold:null
+sideways: NOT AT THE DOOR: {"x":12645,"y":3520,"hp":5,"lost":0,"tries":{"6":1},"beat":6,"phase":"","out":false,"over":false,"slide":false,"lump":1}; 597 touches; page errors 2: a touch: cdpSession.send: Protocol error (Input.dispatchTouchEvent): Must send a TouchStart first to start a new touch. | a touch: cdpSession.send: Protocol error (Input.dispatchTouchEvent): Must send a TouchStart first to start a new touch.
+sideways STUCK x13368 y3466 gfalse in: thumbs:false hold:{"on":"wall","d":1,"hx":13394,"hy":3380,"fresh":true,"up":0,"press":0,"look":0}
+sideways let go x13368 y3466 gfalse in: thumbs:false hold:{"on":"wall","d":1,"hx":13394,"hy":3380,"fresh":true,"up":0,"press":0,"look":0}
+sideways my thumb left x13368 y3466 gfalse in: thumbs:false hold:{"on":"wall","d":1,"hx":13394,"hy":3380,"fresh":true,"up":0,"press":0,"look":0}
+sideways my thumb left again x13368 y3466 gfalse in: thumbs:false hold:{"on":"wall","d":1,"hx":13394,"hy":3380,"fresh":true,"up":0,"press":0,"look":0}
+sideways my thumb up-left x13368 y3466 gfalse in:up thumbs:false hold:{"on":"wall","d":1,"hx":13394,"hy":3380,"fresh":true,"up":1.7666666666666688,"press":0,"look":0}
+sideways my thumb down x13368 y3520 gtrue in:down thumbs:false hold:null
+sideways my thumb left x12899 y3660 gtrue in:left thumbs:false hold:null
+sideways my thumb up x12884 y3660 gtrue in:up,jumpHeld thumbs:false hold:null
+sideways my thumb left x12415 y3660 gtrue in:left thumbs:false hold:null
