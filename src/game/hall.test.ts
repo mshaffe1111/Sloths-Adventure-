@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { GameEngine } from './engine.ts';
 import { chairToy } from './direct/chairsToy.ts';
-import { HALL1, HALL1_TOY, hall1ToyLayout, HALL2, HALL2_TOY, hall2ToyLayout, HALL4, HALL4_TOY, hall4ToyLayout, HALLS_TOY, hallsToyLayout, HALL3, HALL3_TOY, hall3ToyLayout, HALL6, HALL6_TOY, hall6ToyLayout, HALL7, HALL7_TOY, hall7ToyLayout, HALL8, HALL8_TOY, hall8ToyLayout, PLACE } from './direct/hallHarness.ts';
+import { HALL1, HALL1_TOY, hall1ToyLayout, HALL2, HALL2_TOY, hall2ToyLayout, HALL4, HALL4_TOY, hall4ToyLayout, LEVEL_79_TOY, hallsToyLayout, HALL3, HALL3_TOY, hall3ToyLayout, HALL6, HALL6_TOY, hall6ToyLayout, HALL7, HALL7_TOY, hall7ToyLayout, HALL8, HALL8_TOY, hall8ToyLayout, PLACE } from './direct/hallHarness.ts';
 import { HALL, colAt, hallFaults, hisPiece, hisWay, hopOf, left, walkRun, wayAt, wayOut, wide, would, type HallLaid, type HallRow, type HallRun, type Piece } from './hall.ts';
 import type { HallPiece } from './pieces/hallPiece.ts';
 import type { RealPlay } from './realPlay.ts';
@@ -47,7 +47,7 @@ test("the next piece is DIRECT-54's, from every place in his table: which one, u
 });
 
 interface Toy { sim: RealPlay; h: HallPiece; readonly r: HallLaid; s: () => HallRun; x: () => number; y: () => number }
-const TOYS = { 0: [HALLS_TOY, hallsToyLayout, HALL1], 1: [HALL1_TOY, hall1ToyLayout, HALL1], 2: [HALL2_TOY, hall2ToyLayout, HALL2], 4: [HALL4_TOY, hall4ToyLayout, HALL4], 3: [HALL3_TOY, hall3ToyLayout, HALL3], 6: [HALL6_TOY, hall6ToyLayout, HALL6], 7: [HALL7_TOY, hall7ToyLayout, HALL7], 8: [HALL8_TOY, hall8ToyLayout, HALL8] } as const;
+const TOYS = { 0: [LEVEL_79_TOY, hallsToyLayout, HALL1], 1: [HALL1_TOY, hall1ToyLayout, HALL1], 2: [HALL2_TOY, hall2ToyLayout, HALL2], 4: [HALL4_TOY, hall4ToyLayout, HALL4], 3: [HALL3_TOY, hall3ToyLayout, HALL3], 6: [HALL6_TOY, hall6ToyLayout, HALL6], 7: [HALL7_TOY, hall7ToyLayout, HALL7], 8: [HALL8_TOY, hall8ToyLayout, HALL8] } as const;
 function toy(setting: 'normal' | 'easy' = 'normal', hall: keyof typeof TOYS = 3): Toy {
   const [id, lay] = TOYS[hall], sim = chairToy(id, lay, setting), h = (sim.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'hall') as unknown as HallPiece;
   return { sim, h, get r() { return h.rows[h.now]; }, s: () => h.runs[h.now], x: () => sim.p.x - h.rows[h.now].x, y: () => sim.p.y - h.rows[h.now].y };
