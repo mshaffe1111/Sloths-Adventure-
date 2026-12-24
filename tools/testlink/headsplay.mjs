@@ -24,7 +24,7 @@ for (const [name, width, height] of [['upright', 390, 844], ['sideways', 844, 39
     const q = { on: k.on, k: b.k, both: k.pair.balls.every((z) => z.ended), n: k.log.length, last: k.log.at(-1)?.what, done: !!document.querySelector('.ft-again'), lean: 0, hop: false, up: false, foot: 0, who: k.who, px: p.x, py: p.y };
     if (q.on === 'waits' || q.on === 'done') {
       // (on foot: down to it, along to it, or up the vine)
-      const his = k.floorOf(p.y), free = k.pair.balls.filter((z) => !z.bed && !z.ended).sort((c, d) => Math.abs(c.k - his) - Math.abs(d.k - his) || Math.abs(c.x - p.x) - Math.abs(d.x - p.x)), t = free[0]; q.foot = 1; if (!t || q.both) return q;
+      const his = k.floorOf(p.y), free = k.pair.balls.filter((z) => !z.bed && !z.ended).sort((c, d) => Math.abs(c.k - his) - Math.abs(d.k - his) || Math.abs(c.x - p.x) - Math.abs(d.x - p.x)), t = free[0]; q.foot = 1; if (q.both) { q.lean = 1; return q; } if (!t) return q;
       if (p.climbing) { const g = P[t.k]; q.up = p.y > g.y + 2; if (!q.up) { q.lean = -g.way; q.hop = true; } return q; }
       if (t.k < his) { const g = P[his - 1], d = g.x + g.way * (OPEN + 16) - p.x; q.lean = Math.abs(d) > 9 ? s(d) : 0; q.up = Math.abs(d) <= 9; return q; }
       if (t.k > his) { const g = P[his], x = g.land ? g.land.rest : g.x + g.way * 350; q.lean = s(x - p.x); return q; }

@@ -16,7 +16,7 @@ import { HEAD, Pair, shutOf, TWO, type Ball, type HeadEvent, type HeadLaid } fro
 /** (`done`: it has come to its end, and he is his own again: it is a stone to stand on; `over`: he is in a hop from one to the other) */
 export type HeadOn = 'waits' | 'on' | 'hop' | 'over' | 'off' | 'up' | 'done';
 export interface HeadLog { t: number; what: HeadEvent | 'on' | 'over' | 'bar' | 'home' | 'plug' | 'changes' | 'missed' | 'leaves'; k: number; /** which of the two (unset: the first) */ n?: 1 }
-const WIDE = 84, TALL = 89, SNORE = 3.4;
+const NEAR = 700, WIDE = 84, TALL = 89, SNORE = 3.4;
 interface Bit { x: number; y: number; vx: number; vy: number; s: number; t: number }
 /** what is drawn of one, and heard */
 interface Look { open: [number, number]; look: number; press: number; oh: number; rumble: number; snore: number }
@@ -66,6 +66,8 @@ export class HeadPiece implements StagePiece {
   step(dt: number, host: PieceHost) {
     const p = host.player, P = this.pair, lean = host.steer ?? 0, L = P.balls;
     this.t += dt; this.cost = false;
+    // (no window gives them away before he has come to them)
+    const f0 = this.row.path[0]; this.begun ||= this.on !== 'waits' || (Math.abs(p.x - f0.x) < NEAR && Math.abs(p.y - f0.y) < NEAR);
     for (const q of this.bits) { q.t += dt; q.vy += 900 * dt; q.x += q.vx * dt; q.y += q.vy * dt; }
     while (this.bits.length && this.bits[0].t > 0.8) this.bits.shift();
     for (const q of this.looks) { q.press = Math.max(0, q.press - dt * 4.5); q.oh = Math.max(0, q.oh - dt * 1.6); }
@@ -120,9 +122,10 @@ export class HeadPiece implements StagePiece {
     });
     if (P.two) this.alone(dt, host);
     if (!P.two) { if (Math.abs(p.y - b.y) < 900) this.view(host, b.k + (b.air ? 1 : 0), b.x, b.top, b.ended); }
-    else { const k = this.floorOf(p.y), up = this.riding || this.on === 'off' || this.on === 'up'; this.view(host, up && b.air ? k + 1 : k, p.x, up ? b.top : p.y - 40, k >= this.row.path.length); }
+    // (both are taken: the view is no longer this piece's; ENG-STEPFOOT)
+    else if (!(this.taken[0] && this.taken[1])) { const k = this.floorOf(p.y), up = this.riding || this.on === 'off' || this.on === 'up'; this.view(host, up && b.air ? k + 1 : k, p.x, up ? b.top : p.y - 40, k >= this.row.path.length); }
   }
-  private beat = 0;
+  private beat = 0; private begun = false;
   /** what one of them has just done: heard, felt, and written down */
   private happens(n: 0 | 1, e: HeadEvent, host: PieceHost) {
     const b = this.pair.balls[n], w = this.looks[n], mine = n === this.who && this.on !== 'waits', loud = mine ? 1 : this.near(b, host) * 0.8; this.say(e, host, n);
@@ -211,8 +214,8 @@ export class HeadPiece implements StagePiece {
 
   /** the one he is not on, while it is out of the picture: at which edge of it, and how high (world px from the view's top: the 'screen' layer is drawn in those, zoom and all) */
   behind(v: PieceHost['view']): Array<{ n: 0 | 1; side: -1 | 1; y: number }> {
-    if (!this.pair.two) return []; const a = v.x, b = v.x + v.w, c = v.y, d = v.y + v.h, low = v.h > v.w ? 150 : 116; // (under the signs at the top)
-    return this.pair.balls.filter((q) => (q.n !== this.who || !this.riding) && !q.bed && !q.ended && (q.x < a - 20 || q.x > b + 20 || q.y < c - 20 || q.y > d + 20)).map((q) => ({ n: q.n, side: q.x < (a + b) / 2 ? -1 : 1, y: Math.max(low / v.zoom, Math.min(v.h - (v.h > v.w ? 120 : 60) / v.zoom, q.y - v.y)) }));
+    if (!this.pair.two || !this.begun) return []; const a = v.x, b = v.x + v.w, c = v.y, d = v.y + v.h, low = v.h > v.w ? 150 : 116; // (under the signs at the top; and sideways clear of the thumbs' corners, where the drawn buttons are)
+    return this.pair.balls.filter((q) => (q.n !== this.who || !this.riding) && !q.bed && !q.ended && (q.x < a - 20 || q.x > b + 20 || q.y < c - 20 || q.y > d + 20)).map((q) => ({ n: q.n, side: q.x < (a + b) / 2 ? -1 : 1, y: Math.max(low / v.zoom, Math.min(v.h > v.w ? v.h - 120 / v.zoom : v.h * 0.5, q.y - v.y)) }));
   }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const b = this.ball, v = host.view, y0 = v.y - 200, y1 = v.y + v.h / v.zoom + 300, P = this.pair, sees = (y: number) => y >= y0 && y <= y1;
