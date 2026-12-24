@@ -72,7 +72,7 @@ function lay73(s: Setting, seed = 1) {
         // (the bed is the one floor under it all: chairs and wall stand in the water, ENG-W6LIGHTS' chairWall.ts. Whoever misses is back at the flag, a heart poorer)
         floors: [slab(edge, bank, BED)], water: [{ kind: 'gray', x0: edge, x1: bank, y: F + 40, bed: BED, look: 'channel', drains: [(edge + frog.x) / 2, (elephant.x + monkey.x) / 2] /* (ENG-W6MUD: in its far wall, between the chairs) */ }],
         loneChairs: [frog, elephant, monkey],
-        chairWalls: [{ x: down, floor: F, from: ['first'], mode: 'goes', way: 'down', petals: true }],
+        chairWalls: [{ x: down, floor: F, from: ['first'], mode: 'goes', way: 'down', petals: true, shakes: 3 /* (over the first, the middle and the last: with the ten's three never more than six on a screen, petals.ts PER_SCREEN) */ }],
       },
       {
         name: '6 the bank', x0: bank, x1: ten,

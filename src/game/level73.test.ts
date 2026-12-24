@@ -6,6 +6,7 @@ import { layout73, MARKS_73, WORDS_73 } from './direct/level73.ts';
 import { CROWNS_TOY } from './direct/level73.ts';
 import { CHAIR } from './chairWall.ts';
 import { DOT_HINTS } from './finds.ts';
+import { busiestScreen, PER_SCREEN } from './petals.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import type { RealPlay } from './realPlay.ts';
 import type { DirectLayout, Setting } from './direct/lay.ts';
@@ -84,6 +85,18 @@ test('a miss in the channel costs the way back to the terrace\'s end and no furt
     for (const x of [M.dip[0] - 100, M.edge - 60]) { r.stand(x, M.terrace); for (let i = 0; i < 12; i++) r.frame({}); }
     r.stand(M.frog.x, M.frog.y); let low = 0; for (let i = 0; i < 260 && !(low > M.court && r.p.grounded); i++) { r.frame({}); low = Math.max(low, r.p.y); }
     assert.ok(low > M.court, 'he has been in the water'); assert.ok(r.p.x > M.dip[1] && r.p.y === M.terrace, `${s}: back at ${r.p.x}, ${r.p.y}`);
+  }
+});
+
+// (the ones he left hanging on the way down can be in one picture with those that lie under the ten; both as they really hang and lie, not where the lay parks them)
+test('never more than six petals in one picture', () => {
+  for (const s of SETTINGS) for (const o of FIVE) {
+    const r = sim(s, o), M = MARKS_73[s], w = (r.e.pieces as unknown as Array<{ kind: string }>).find((q) => q.kind === 'chairWall') as unknown as ChairWallPiece; r.safe = false;
+    r.stand(M.ten - 60, M.court); for (let i = 0; i < 60; i++) r.frame({});
+    // (his order is given here, so the ten's do not fall: they lie evenly along the wall's foot, chairWallPiece.ts loose())
+    const hang = w.walls[1].petals.flatMap((q) => (q && !q.collected ? [{ x: q.x, y: q.y }] : [])), n = all(s, 'chairWalls').find((q) => q.x === M.ten)!.shakes!; assert.deepEqual([hang.length, n], [3, 3]);
+    const P = [...hang, ...Array.from({ length: n }, (_, k) => ({ x: M.ten + ((k + 0.5) * CHAIR.cols * CHAIR.col) / n, y: M.court - 30 })), ...all(s, 'petals').map((q) => ({ x: q.x, y: q.floor - 34 }))];
+    const b = busiestScreen(P); assert.ok(b.n <= PER_SCREEN, `${s} ${o}: ${b.n} at ${b.x}, ${b.y}`);
   }
 });
 
