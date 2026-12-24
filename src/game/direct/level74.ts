@@ -32,7 +32,10 @@ const stone = (x0: number, x1: number, y: number, thin: number): Floor => ({ x0:
 export interface Marks74 { path: HeadFloor[]; end: { x: number; y: number }; vines: Climb[] }
 export const MARKS_74 = {} as Record<Setting, Marks74>;
 
-export function level74Layout(s: Setting): DirectLayout {
+/** where the hall's beat ends and the ride's begins (px) */
+const START_74 = 4300;
+/** `ride0`: he starts on the ledge over the first head, without the slide (for the tests and the page's switch) */
+export function level74Layout(s: Setting, ride0 = false): DirectLayout {
   const H = HOUSE_74, path: HeadFloor[] = [], floors: Floor[] = [], climbs: Climb[] = [], slab = HEAD.slab, room = FLOORS - slab;
   let x: number = H.x;
   FLOORS_74.forEach(([way, bar], k) => {
@@ -45,15 +48,20 @@ export function level74Layout(s: Setting): DirectLayout {
     climbs.push({ x: x + way * H.vine, top: y - H.over, bottom: y + FLOORS - 8 });
     x += way * STEP;
   });
-  // the landing: both ends shut
-  const end = { x, y: H.y + FLOORS_74.length * FLOORS }, last = path.at(-1)!, side = last.way, L = H.closed + 60, far = last.x + side * H.outer;
-  floors.push(stone(end.x - side * L, end.x + side * L, end.y, 300));
-  for (const d of [side, -side]) floors.push(stone(end.x + d * L, end.x + d * (L + H.wall), end.y - room, room + slab));
-  void far;
+  // (for now: the first landing, open to the right, and the door right of all the ride: the engine ends the run for whoever passes it, at any height)
+  const end = { x, y: H.y + FLOORS_74.length * FLOORS }, right = Math.max(...floors.map((f) => f.x1)) + 200;
+  floors.push(stone(end.x - H.closed - 200, right + 400, end.y, 300), stone(end.x - H.closed - 200, end.x - H.closed - 230, end.y - room, room));
   // (the ledge under the chute's mouth: his flag after the slide; one step on and he is over the head)
   floors.push(stone(H.x - H.closed, H.x - 62, H.y - H.ledge, 26));
-  const xs = floors.flatMap((f) => [f.x0, f.x1]), width = Math.max(...xs) + 500, height = end.y + 300;
-  const ride: Omit<Beat, 'name' | 'x0' | 'x1'> = { floors, climbs, heads: [{ shut: true, path, end, roll: HEAD.roll }], flags: [{ x: end.x - side * 200, floor: end.y }] };
+  const width = right + 400, height = end.y + 300;
+  const ride: Omit<Beat, 'name' | 'x0' | 'x1'> = { floors, climbs, heads: [{ shut: true, path, end, roll: HEAD.roll }], flags: [{ x: end.x + 200, floor: end.y }] };
   MARKS_74[s] = { path, end, vines: climbs };
-  return { width, height, spawn: { x: H.x - 230, floor: H.y - H.ledge }, exit: { x: end.x + side * 240, floor: end.y }, gray: true, beats: [{ name: 'the ride, floors 1 to 12', x0: 0, x1: width, ...ride }] };
+  // HIS SLIDE, whole: the hall at the very places of the old 7-4's (w7Slide.ts buildSlideStage), so its light and its falling picture need no new numbers; the piece that breaks is the row's own
+  const G = 580, S = { x0: 3300, x1: 3700, y: G }, block = (x0: number, x1: number, up: number) => stone(x0, x1, G - up, 90 + up), hop = [990, 1895, 2680];
+  const hall: Omit<Beat, 'name' | 'x0' | 'x1'> = {
+    floors: [block(0, 900, 0), block(900, 1080, 70), block(1080, 1800, 0), block(1800, 1990, 90), block(1990, 2600, 0), block(2600, 2760, 70), block(2760, S.x0, 0), block(S.x1, S.x1 + 400, 0)],
+    petals: [...[400, 480, 560, 640, 720].map((px) => ({ x: px, floor: G, n: 1 })), ...hop.map((px) => ({ x: px, floor: G - 130, n: 1 }))],
+    slide: { breaks: S, out: { x: H.x - H.closed, y: H.y - 400 }, flag: { x: H.x - H.closed + 42, floor: H.y - H.ledge } },
+  };
+  return { width, height, spawn: ride0 ? { x: H.x - 230, floor: H.y - H.ledge } : { x: 220, floor: G }, exit: { x: right, floor: end.y }, gray: true, beats: [{ name: 'the hall and his slide', x0: 0, x1: START_74, ...hall }, { name: 'the ride, floors 1 to 12', x0: START_74, x1: width, ...ride }] };
 }
