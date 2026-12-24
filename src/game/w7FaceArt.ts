@@ -128,6 +128,8 @@ const THINGS: ReadonlyArray<Record<WallThing, F>> = [
 ];
 /** how much of the wall's own dark lies on them */
 const THING_DARK = 0.46;
+/** what a root in the wall is coloured with: the wall's own gray brown */
+const ROOT_STONE = 'rgba(112, 105, 92, 0.85)';
 const things = new Map<string, HTMLCanvasElement>();
 /** its box in the world: its foot (roots, a column: its middle) at y, its middle at x, w wide */
 export function thingBox(n: WallThing, look: 0 | 1, x: number, y: number, w: number): { x0: number; x1: number; top: number; bottom: number } {
@@ -148,6 +150,8 @@ export function drawW7Thing(ctx: CanvasRenderingContext2D, n: WallThing, look: 0
     const g = c.getContext('2d');
     if (!g) return;
     g.drawImage(imgs[look]!, f.x, f.y, f.w, f.h, 0, 0, c.width, c.height);
+    // (roots lose their orange: bright and hanging they looked like a way up, and in World 7 only green leaf is one. The lead, 12-24)
+    if (n === 'roots') { g.globalCompositeOperation = 'color'; g.fillStyle = ROOT_STONE; g.fillRect(0, 0, c.width, c.height); g.globalCompositeOperation = 'destination-in'; g.drawImage(imgs[look]!, f.x, f.y, f.w, f.h, 0, 0, c.width, c.height); }
     g.globalCompositeOperation = 'source-atop'; g.fillStyle = `rgba(16, 24, 22, ${THING_DARK})`; g.fillRect(0, 0, c.width, c.height);
     things.set(key, c);
   }
