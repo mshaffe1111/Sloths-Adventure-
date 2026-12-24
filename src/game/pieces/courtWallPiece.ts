@@ -1,7 +1,8 @@
 /** pieces/courtWallPiece — draws a level's walls of old court stone (Platform.stone 'court', courtWall.ts), behind him and behind all that moves in them */
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { loadAsks } from '../askStone.ts';
-import { isCourt, drawCourtWall, drawLineBack, lineBacks, type CourtWall, type LineBack } from '../courtWall.ts';
+import { isCourt } from '../courtKind.ts'; // (ENG-W6MUD)
+import { drawCourtWall, drawLineBack, lineBacks, type CourtWall, type LineBack } from '../courtWall.ts';
 import { drawHouse, type House, type HouseRow } from '../oldHouse.ts'; // (ENG-W6MUD)
 import type { Platform } from '../types.ts';
 

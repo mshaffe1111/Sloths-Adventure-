@@ -12,7 +12,6 @@
 // Planted: tools/engine/sideWall.test.ts (a 2-6 face added to main's 2-6 is RED; the stage as built and a body-wide block are GREEN).
 import { footingOf, type FootingInput } from '../../src/game/terrain.ts';
 import type { Platform } from '../../src/game/types.ts';
-import { unwalled } from '../../src/game/courtWall.ts'; // [ENG-W6MUD]
 import { narrowLook } from '../../src/game/narrowBank.ts';
 
 /** his body's collider (physics.ts / tower.ts BODY_H and engine.ts's 44 px width) */
@@ -31,8 +30,7 @@ function longestOpen(y0: number, y1: number, spans: Array<readonly [number, numb
 export function sideWalls(platforms: readonly Platform[], f: FootingInput, drawnBy: (p: Platform, all: readonly Platform[]) => unknown = narrowLook): SideWall[] {
   const solid = platforms.filter((p) => p.type !== 'bouncy' && !p.broken);
   const out: SideWall[] = [];
-  // [ENG-W6MUD] (a wall of old court stone is no bank: the painted ground leaves it alone, by this same function, protoArt.ts drawProtoScene; pieces/courtWallPiece.ts lays it stone by stone)
-  for (const p of unwalled(solid)) {
+  for (const p of solid) {
     if (p.height < BODY_H) continue;
     if (footingOf(p, f).drawn !== 'painted-bank') continue;
     if (p.width >= BODY_W) continue;

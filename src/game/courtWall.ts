@@ -5,6 +5,7 @@
  */
 import { ASK_PARTS, askPart, loadAsks } from './askStone.ts';
 import { canvasLost } from './canvasLost.ts';
+import { isCourt } from './courtKind.ts'; // [ENG-W6MUD]
 import { HALL } from './dugPaint.ts'; // [ENG-W6MUD]
 import { layHour, skyHour, skyHourKey } from './skyHours.ts'; // [ENG-W6MUD]
 import type { Platform } from './types.ts';
@@ -90,8 +91,6 @@ export function drawLineBack(g: CanvasRenderingContext2D, q: LineBack): boolean 
   }
   g.drawImage(q.c, q.x, q.y); return true;
 }
-/** what this file draws in place of the ground's painter: a wall laid of old stones, or a fallen lintel */
-export const isCourt = (p: Pick<Platform, 'stone'>): boolean => p.stone === 'court' || p.stone === 'fallen';
 const clear = new WeakMap<readonly Platform[], { n: number; list: Platform[] }>();
 /** a stage's floors without its walls of this kind, for the painter of ground and boulders: the same array every frame, and the very one it was given where there is none */
 export function unwalled(platforms: Platform[]): Platform[] {
