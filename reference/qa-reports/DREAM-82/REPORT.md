@@ -1,3 +1,15 @@
+# 5:08 PM, 12-24: THE ONE CURE BEFORE MATT, and two small ones
+
+**38e92ef10e5dba963551ecc98f02ab5f3a2c5d57**
+- **The flower that took his hop off the tapir** (W8-PITCH-2, five tries lost): the flower he has just come from leaves him alone till he has stood on something other than the tapir. From where he really wakes, both settings: two flicks, the second 0.17 to 0.67 s after the first, held short or long, begun at once or up to half a second later: on to the ledge every time. What still misses: a second flick as late as 0.8 s and only tapped (he is down again by then).
+- **The same at the gap** was worse than anybody had said: 35 of 120 on Normal. The far side is 125 px nearer now: 110 of 120, on Easy 115. What misses: two bare taps within 0.17 s of each other, and the late tap above.
+- **The first choice hopped with the leaf open:** the stump is out of its reach now (at its height the leaf carries him 845 px on Normal, 863 on Easy; the gap to it is 905). Two more dream boughs lead to it. 12 places, 160 leaps each, half of them with the leaf held open, both settings: none gets past.
+- **The fruit awake:** faint orange, and its leaf.
+Played on the built page: upright, 0.3 s hand, 58 s, one fall; sideways, 0.5 s hand, 61 s, none. Its 7 tests pass.
+Where he falls beside the tapir, against the wall: a blind thumb was up on the ledge in 38 of 40 tries within 30 s, in the middle 10 s.
+
+---
+
 # 4:57 PM, 12-24: the three that were "not tried", tried
 
 **c725b4cd03a8e765ea7c4bc205c7631eb10b4fa1**, two small commits on 764c62c734.
