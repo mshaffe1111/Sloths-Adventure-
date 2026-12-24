@@ -16,6 +16,9 @@ The heads, their beds, the great face, the bars, the lamps and the two bodies we
 ## What the patch changes besides looks
 No floor, wall or time moves. The ride's floors and walls are marked `kit` (a piece draws them), so no ground, plants or trunks are painted there any more. That also takes away what ENG-W6BASKET's db47da092 mends in this level; that fix is still right for others.
 
+## The lamps (the lead, 2:27 PM)
+Each acorn lamp hangs from a nail of its own in the wall. It is painted into the lamp itself (`../w7-heads/lampnail.py` makes `headround.webp` and `.json`: take both to `src/assets/w7/`), so it costs no stamp. The windows moved aside: none lies behind a lamp or the way up, and the test holds them to it.
+
 ## Checked
 - 63 of 63 of the level's own tests (played whole by hand model on both settings, the heads, the two bodies, the house's own new test); type check clean; the shipping build and its size check pass.
 - Draw check 7-54, gray off: PASS. 348 stamps upright and 333 sideways (limit 400), 5.1 and 5.5 screens (limit 7.5). The rain behind the house is 64 of the stamps: SCOUT-W6 could draw fewer drops while he is inside.
