@@ -20,6 +20,18 @@ export interface Release {
 
 export const WHATS_NEW: Release[] = [
   {
+    version: '0.10.23',
+    date: '2026-12-24',
+    title: 'A few bumps, smoothed out',
+    items: [
+      'My thumb can rest on a card of words now. I just keep walking.',
+      'Walls are walls again. A short jump or a bat can\'t pop me inside one.',
+      'In a boss fight, the floor stays up above the buttons. I can see my feet!',
+      'On her round tower, the words over my head show up at last. CHECKPOINT!',
+      'The big slide comes out into the sunshine, not into the dark.',
+    ],
+  },
+  {
     version: '0.10.22',
     date: '2026-12-23',
     title: 'The water, and everybody in it',
