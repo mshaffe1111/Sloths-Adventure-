@@ -60,7 +60,7 @@ Nine new hand-made stages in the great swamp. They take the place of the old 6-1
 | 5 | Sound stops in the background | [TURN] |
 | 6 | Leaving, coming back and rotating keep the place | [TURN: 6-1 to 6-9 at a flag, turned, sent away, brought back] |
 | 7 | No dead ends | the test players above; [PLAYED] |
-| 8 | Saves survive | [SAVE: a finished 0.10.21 save opened on the store build] |
+| 8 | Saves survive | a finished 0.10.21 save (100 stages, 47 finds, 100 trophies) opened on the built page of `082041f6f`: World 6 reads 10 of 10 cleared, every find and medal is there, no key lost, no page error (`play-store/oldsave22.txt`) [SAVE: once more on the frozen head] |
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
