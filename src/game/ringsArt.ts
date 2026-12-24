@@ -54,11 +54,11 @@ function pic(name: RingsFrame, i = 0): HTMLCanvasElement | null {
   return c;
 }
 /** bake what a stage's rows need as it starts, never in play */
-/** the Marsh Reaver's spear in paint (ART-W6), once */
+/** the spear, the warning, the splash and the fish in paint (ART-W6), once */
 let painted = false;
 export function warmRings(ups: Iterable<Riser>): void {
   for (const n of ['warnRing', 'hump', 'crown', 'hop'] as const) for (let i = 0; i < RINGS_FRAMES[n].n; i++) pic(n, i);
-  if (!painted && [...ups].includes('spear')) wearFriends(() => { if (!painted) { painted = true; baked.delete('spear0'); pic('spear'); } });
+  if (!painted) wearFriends(() => { if (!painted) { painted = true; const had = [...baked.keys()]; baked.clear(); for (const k of had) pic(k.slice(0, -1) as RingsFrame, +k.slice(-1)); } });
   for (const u of new Set(ups)) { sheetOf(u); for (let i = 0; i < RINGS_FRAMES[u].n; i++) pic(u, i); }
 }
 export function paintRings(name: RingsFrame, i: number, g: CanvasRenderingContext2D): void {

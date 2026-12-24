@@ -13,7 +13,7 @@ import { GRAY_ANKLE, GRAY_HOLD, GRAY_UNDER, graySwum, MUD, mudStart, mudStep, OP
 import { MOVED } from '../ringsUp.ts';
 import { drawFx } from '../bossFx.ts';
 import { skyHour } from '../skyHours.ts';
-import { dropTails, murkTop, MURK_ROWS, warmMurkEnds, type Face, type MurkFaces, FACE_ROWS, FACE_STEP, SAND_UP, bodyPast, bodyUnder, drawBankToes, drawClearBed, drawClearBody, drawClearEnds, drawSand, sandPast, drawClearFront, drawClearBehind, drawGray, drawCones, drawDeep, drawGrayBody, drawMud, drawMudBehind, drawMudLaps, warmMudLap, drawPatchTop, snapWater, letMirrorGo, warmRow, warmTails, stamp, warmOpenWater, WATER_FRAMES, type Bed, type LampOn, type Stand, UNDER_BED, drawUnderDeep, drawClearSteps, drawBedEnds, drawPatchEnds, underBank } from '../openWaterArt.ts';
+import { dropTails, openUnder, murkTop, MURK_ROWS, warmMurkEnds, type Face, type MurkFaces, FACE_ROWS, FACE_STEP, SAND_UP, bodyPast, bodyUnder, drawBankToes, drawClearBed, drawClearBody, drawClearEnds, drawSand, sandPast, drawClearFront, drawClearBehind, drawGray, drawCones, drawDeep, drawGrayBody, drawMud, drawMudBehind, drawMudLaps, warmMudLap, drawPatchTop, snapWater, letMirrorGo, warmRow, warmTails, stamp, warmOpenWater, WATER_FRAMES, type Bed, type LampOn, type Stand, UNDER_BED, drawUnderDeep, drawClearSteps, drawBedEnds, drawPatchEnds, underBank } from '../openWaterArt.ts';
 import type { WaterCover } from '../protoArt.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import { bankOpen, bankSoil, groundBanks, groundCeilings, protoArtReady } from '../protoArt.ts';
@@ -106,6 +106,8 @@ export class OpenWaterPiece implements StagePiece {
     dropTails();
     this.rows = stage.openWater!;
     this.swims = this.rows.map((r) => swimsGray(r, this.rows));
+    // (from the highest its tide ever brings it)
+    this.rows.forEach((r, i) => { r.past = r.trough ? undefined : openUnder(r, Math.min(r.y, ...(stage.tides ?? []).filter((t) => t.water === i).flatMap((t) => t.moves.map((m) => (typeof m.to === 'number' ? m.to : Infinity)))), stage.platforms); });
     this.lit = this.rows.map((r) => (r.lights ?? []).map((l) => lightNow(l, 0, this.easy)));
     if (this.swims.some(Boolean)) warmRings([]);
     this.pools = this.rows.map((r, i) => (r.kind === 'clear' || this.swims[i] ? poolOf(r) : null));
@@ -581,14 +583,14 @@ export class OpenWaterPiece implements StagePiece {
       if (r.x1 < v.x0 || r.x0 > v.x1 || r.y > v.y1 || r.bed + 60 < v.y0) return; // (one whose bed is over the view is not drawn: drawRows)
       // (a gray that lights open is solid too, gray, lit water and murk together, from end to end of it; in under its banks the plain gray goes on, but never where clear water meets it)
       if (this.swims[i]) out.push({ x0: r.x0 - (this.joins(r, r.x0) ? 0 : bodyPast(r)), x1: r.x1 + (this.joins(r, r.x1) ? 0 : bodyPast(r)), top: r.y + 2, foot: r.bed + UNDER_BED });
-      else out.push({ x0: r.x0 - bodyPast(r), x1: r.x1 + bodyPast(r), top: r.y + 2, foot: r.kind === 'gray' ? Infinity : r.y + Math.min(r.bed + bodyUnder(r) - r.y, WATER_FRAMES.clearBody.h) });
+      else out.push({ x0: r.x0 - bodyPast(r, 'l'), x1: r.x1 + bodyPast(r, 'r'), top: r.y + 2, foot: r.kind === 'gray' ? Infinity : r.y + Math.min(r.bed + bodyUnder(r) - r.y, WATER_FRAMES.clearBody.h) });
     });
   }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     this.drawRows(ctx, layer, host);
     // THE ORDER: the pictures a water is dressed in, then the posts, and only then the floors (every one is drawn after this layer), and him. No floor is ever behind a picture
     // (each picture by its own place: it may stand past its water's ends, on the land beside it)
-    if (layer === 'back') for (const d of this.dress) if (d?.length) drawStiltDecor(ctx, d, this.v);
+    if (layer === 'back') for (let i = 0; i < this.dress.length; i++) { const d = this.dress[i], r = this.rows[i]; if (d?.length) drawStiltDecor(ctx, d, this.v, r.kind === 'gray' ? r.y : undefined); }
     if (this.stilts.length && (layer === 'under' || layer === 'back')) this.drawStilts(ctx, layer, this.v);
   }
   private drawRows(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
