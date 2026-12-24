@@ -3,6 +3,7 @@
  * design/v2/w7-halls-page/game.js at b87c687f1); and HALL 3 on the real engine: what a good hand does, and hands that try anything. The three never hold him, never stand over nothing,
  * never get lost, and he is out from wherever any thumb left them.
  */
+import { setIntroCardUp } from './introCard.ts';
 import './headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -94,7 +95,7 @@ function anyThumb(roll: () => number) {
 /** what must hold on every step, whatever he does */
 function watch(t: Toy, note: string) {
   const hp = t.sim.p.hp, was = t.s().three.map((q) => q.x);
-  let first = true, hx = t.x(), gone = 0, fresh = 0, down = 0;
+  let first = true, stoodWas = false, hx = t.x(), gone = 0, fresh = 0, down = 0;
   let now = -1, ways = 0;
   return () => {
     const r = t.r, W = wide(r), door = (d: -1 | 1, g: number) => Math.max(r.stair === d ? 130 : 0, r.in[0] === d && r.in[1] === g ? r.pass[0] : 0, r.out[0] === d && r.out[1] === g ? r.pass[1] : 0);
@@ -105,10 +106,14 @@ function watch(t: Toy, note: string) {
     const s = t.s(), at = `${note}, ${t.sim.t.toFixed(2)} s`, p = t.sim.p;
     assert.ok(p.hp === hp, `${at}: he lost a heart`);
     assert.ok(t.h.petals.filter((q) => !q.got && q.t > 0).length <= 6, `${at}: more than six petals to see`);
+    const stands = !s.ride && Math.abs(p.vx) < 20 && hisPiece(r, s, p.x - r.x) !== null, stood = stands || stoodWas;
+    stoodWas = stands;
     s.three.forEach((q, i) => {
       assert.ok(wayAt(r, s, q.x) !== null, `${at}: sentry ${i} stands over nothing at ${q.x.toFixed(0)}`);
       assert.ok(q.x > -door(-1, s.g) && q.x < W + door(1, s.g), `${at}: sentry ${i} is in a wall at ${q.x.toFixed(0)}`);
-      if (!first) assert.ok(Math.abs(q.x - was[i]) <= HALL.march / 30 + 0.01, `${at}: sentry ${i} jumped from ${was[i]} to ${q.x}`);
+      // (they walk; they run only the last of the way to him who stands on a piece: the lead, 9:50 PM)
+      const runs = stood && Math.abs(q.x - (p.x - r.x)) < HALL.run.last + 3 * HALL.gap + 20;
+      if (!first) assert.ok(Math.abs(q.x - was[i]) <= (runs ? HALL.run.pace : HALL.march) / 30 + 0.01, `${at}: sentry ${i} jumped from ${was[i]} to ${q.x}, he at ${(p.x - r.x).toFixed(0)}, ${p.vx.toFixed(0)}, ${!!s.ride}`);
       if (s.ride) assert.equal(colAt(r, q.x), s.ride.q.c, `${at}: sentry ${i} is off the piece that rides`);
       was[i] = q.x;
     });
@@ -134,7 +139,7 @@ function watch(t: Toy, note: string) {
   };
 }
 
-for (const setting of ['normal', 'easy'] as const) test(`${setting}: he walks on, stands, and all four ride up; out over the way in; to and fro on the way gets both petals`, () => {
+for (const setting of ['normal', 'easy'] as const) test(`${setting}: he walks on, stands, and all four ride up; out over the way in; to and fro on the way gets all four petals`, () => {
   const t = toy(setting), see = watch(t, setting);
   let stood = 0, up = -1;
   while (!isOut(t) && t.sim.t < 30) {
@@ -145,7 +150,7 @@ for (const setting of ['normal', 'easy'] as const) test(`${setting}: he walks on
   }
   assert.ok(isOut(t) && t.sim.t < 12, `${t.sim.t}`);
   assert.deepEqual(t.s().rides.map((q) => q.kind), ['up']);
-  assert.equal(t.h.caught, 2);
+  assert.equal(t.h.caught, 4);
   assert.ok(stood < 2.4, `he waited ${stood.toFixed(1)} s for them on the piece`);
 });
 
@@ -491,7 +496,7 @@ test('all seven, one after the other: through every door into the next with the 
 
 /** the next petal of the ride's slalom: which way he runs for it */
 const chase = (t: Toy): Record<string, boolean> => { const q = t.h.petals.find((o) => o.run && !o.got), dx = q ? q.x - t.sim.p.x : 0; return { right: dx > 12, left: dx < -12 }; };
-test('a ride is a slalom: two petals hang in the shaft, one at each side, the first where he is not; who runs to and fro gets both without a hop, who stands gets none; none is left', () => {
+test('a ride is a slalom: four petals hang in the shaft, left and right in turn, the first where he is not; who runs to and fro gets all four without a hop, who stands gets none; none is left', () => {
   for (const setting of ['normal', 'easy'] as const) for (const [hall, ride] of [[2, 0], [3, 0], [4, 0], [6, 0], [6, 1], [8, 2]] as const) {
     const plays = [true, false].map((runs) => {
       const t = toy(setting, hall), see = watch(t, `hall ${hall}`), ends = new Set<number>();
@@ -506,7 +511,7 @@ test('a ride is a slalom: two petals hang in the shaft, one at each side, the fi
       assert.ok(!t.h.petals.some((q) => q.run && !q.got), 'one is left in the shaft');
       return got;
     });
-    assert.ok(plays[0] === 2 && plays[1] <= 1, `${setting}, hall ${hall}, ride ${ride + 1}: ${plays}`);
+    assert.ok(plays[0] === 4 && plays[1] <= 2, `${setting}, hall ${hall}, ride ${ride + 1}: ${plays}`);
   }
 });
 
@@ -526,7 +531,7 @@ test('ONE RULE, ALWAYS: he stands on it, one breath, it goes. A hand that never 
   for (let i = 0; i < 8; i++) t.sim.frame({ left: true });
   assert.ok(!t.s().ride); const from = t.sim.t;
   while (!t.s().ride && t.sim.t - from < 5) t.sim.frame({});
-  assert.ok(t.s().ride && t.sim.t - from > HALL.breath - 0.4 && t.sim.t - from < HALL.breath + 1.2, `${t.sim.t - from}`);
+  assert.ok(t.s().ride && t.sim.t - from > HALL.quick - 0.1 && t.sim.t - from < HALL.quick + 1.2, `${t.sim.t - from}`);
 });
 
 test('a floor he can see is a floor he can stand on: down through a hole he walks about, its door stays shut with one eye open, and the hand under the hole takes him back up to the three', () => {
@@ -569,6 +574,20 @@ test('hall 1: this once they were there first: three on the hand, three fingers 
     assert.deepEqual(t.h.log.map((q) => q.what).filter((q) => q === 'moss' || q === 'early' || q === 'in line'), ['early', 'moss', 'in line']);
     while (!isOut(t) && t.sim.t < 25) { t.sim.frame(good(t)); see(); }
     assert.ok(isOut(t)); assert.equal(t.h.log.filter((q) => q.what === 'moss').length, 1);
+  }
+});
+
+test("hall 1 under the goal card: nobody begins till it is gone, he on the piece already or not; then the three count, one finger after another, he the fourth", () => {
+  for (const goes of [false, true]) {
+    const t = toy('normal', 1), up = () => t.s().pieces[0].up.filter((u) => u > 0.5).length;
+    try {
+      setIntroCardUp(true);
+      for (let i = 0; i < 130; i++) { t.sim.frame({ right: goes && t.x() < left(1) + 50 }); assert.ok(up() === 0 && !t.s().ride && !t.h.log.some((q) => q.what !== 'petal'), `${(i / 30).toFixed(1)} s: ${up()} up, ${t.h.log.map((q) => q.what)}, ride ${!!t.s().ride}`); }
+    } finally { setIntroCardUp(false); }
+    const at = [1, 2, 3, 4].map(() => 0), from = t.sim.t;
+    while (!t.s().ride && t.sim.t - from < 4) { t.sim.frame({}); for (let k = 0; k < 4; k++) if (!at[k] && up() > k) at[k] = t.sim.t - from; }
+    assert.ok(at[0] > 0.2 && at[1] - at[0] > 0.2 && at[2] - at[1] > 0.2 && at[2] < 1.3, `${at.map((q) => q.toFixed(2))}`);
+    assert.equal(!!t.s().ride, goes); assert.equal(at[3] > at[2], goes);
   }
 });
 

@@ -9,6 +9,7 @@ import { PARTS } from '../brow.ts';
 import { BrowRoom } from './browRoom.ts';
 import { HUD_BAND } from '../cameraFollow.ts';
 import { sound } from '../audio.ts';
+import { introCardUp } from '../introCard.ts';
 import { eyesOf, HALL, headroom, hisPiece, hisWay, hopOf, left, placeKey, newHall, rideEnds, stepHall, wayAt, wide, type HallEvent, type HallLaid, type HallRun, type Piece } from '../hall.ts';
 import { drawHall, drawPalm, drawPetal, drawSentry, type Petal } from '../hallArt.ts';
 import { Palms } from '../hallPalm.ts';
@@ -18,9 +19,9 @@ const fresh = (r: HallLaid): HallLaid => ({ ...r, solid: [...r.solid] });
 const DOOR = { dark: 0.28, still: 0.12, light: 0.35 }, UP = { dark: 0.35, still: 0.1, light: 0.35 };
 /** a petal over a piece: this high (a hop); caught this near his middle (px) */
 export const HALL_PETAL = { up: 134, near: [27, 50], his: 42 } as const;
-/** THUMBS HAVE SOMETHING TO DO (the lead, 6:39 PM: he watched for six seconds in ten). A RIDE IS A SLALOM (DIRECT-54's): two petals hang in the shaft, side by side, the first where he is
- *  not, each at his middle as the floor goes by; there only while it moves. So far along it, so far to each side (px) */
-export const SLALOM = { down: [70, 165], up: [45, 140], side: 50 } as const;
+/** THUMBS HAVE SOMETHING TO DO (the lead, 6:39 PM: he watched for six seconds in ten). A RIDE IS A SLALOM (DIRECT-54's): four petals hang in the shaft, left and right in turn (two till
+ *  the lead's 9:50 PM: his thumb was off for half the level), the first where he is not, the last where the floor feels for its hand, each at his middle as the floor goes by; there only while it moves. So far along it, so far to each side (px) */
+export const SLALOM = { down: [55, 105, 155, 205], up: [20, 75, 130, 185], side: 58 } as const;
 /** and while the three are still coming one lies at the far end of the piece he has stepped on (it draws him in, and there is room for them), then one hangs over it, a hop high. So far from
  *  the piece's middle, so high over it (px) */
 export const TRAIL = { up: 13, far: 62, over: 40 } as const;
@@ -91,7 +92,7 @@ export class HallPiece implements StagePiece {
     const way = hisWay(r, s, x), stands = p.grounded && way !== null && Math.abs(p.y - r.y - way) < 8, hops = this.stood && !p.grounded && p.vy < -100;
     this.stood = stands;
     const on = s.ride?.q ?? null, was = on ? on.g * HALL.floor + on.y : 0, rode = !!s.ride;
-    for (const what of stepHall(r, s, dt, { x, stands, moves: Math.abs(p.vx) > 20, hops, easy: host.easy, alone: this.palms.alone(s) })) this.heard(what, k, host);
+    for (const what of stepHall(r, s, dt, { x, stands, moves: Math.abs(p.vx) > 20, hops, easy: host.easy, alone: this.palms.alone(s), card: introCardUp() })) this.heard(what, k, host);
     // (down on a lower floor by himself: he goes where he likes; a hand lifts him back up)
     const up = this.palms.lifts;
     p.y += this.palms.step(r, s, dt, { x, y: p.y - r.y, stands: p.grounded, moves: Math.abs(p.vx) > 20, vy: p.vy });
