@@ -191,7 +191,7 @@ export class RealPlay {
     //  none of it is, gait.ts KEEP_IN)
     // (nor on one with a speaker of a piece's, Flicker: he speaks only on the screen; ENG-W6LIGHTS)
     const voice = (e as unknown as { pieces?: ReadonlyArray<{ guideThings?: unknown }> }).pieces?.some((q) => q.guideThings);
-    for (const m of COSMETIC) if (!(m === 'updateCamera' && (voice || e.w5 || e.mc || !!e.currentStage?.gaits?.length))) e[m] = noop;
+    for (const m of COSMETIC) if (!(m === 'updateCamera' && (voice || e.w5 || e.mc || !!e.currentStage?.gaits?.length || !!e.currentStage?.climbStones?.length /* (its stones wait till he sees where they go: ENG-W6LIGHTS) */))) e[m] = noop;
     const guide = e.guide.bind(e);
     e.guide = (text: string, seconds: number, o?: GuideOpts) => {
       this.said.push({ text, x: e.player.x, y: e.player.y, t: e.gameTime, s: seconds, ...(o ? { o } : {}) });

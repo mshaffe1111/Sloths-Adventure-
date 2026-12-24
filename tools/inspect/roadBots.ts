@@ -18,6 +18,7 @@ import { DIG_TOY, digHallLayout, isDig } from '../../src/game/direct/digHarness.
 import { layout72, WALL_TOY_72 } from '../../src/game/direct/level72.ts';
 import { LEVEL_76, level76Layout } from '../../src/game/direct/level76.ts';
 import { picturesOf } from './pictureSkill.ts';
+import { climbsOf } from './climbSkill.ts';
 import { chairsOf } from './chairSkill.ts';
 
 /** whole levels in gray, by their number */
@@ -33,10 +34,10 @@ for (const bot of bots) for (const setting of ['normal', 'easy'] as const) {
   for (const seed of seeds) {
     // (each seed its own giants: the carvings' seed is the run's)
     DIRECT_LEVELS[id] = { id, layouts: [{ normal: lay('normal', seed), easy: lay('easy', seed) }] };
-    const r = withFixtureConfig(threadFixtureLevel(id), () => castRun(bot, setting, id, seed, input)), P = picturesOf(), C = chairsOf();
+    const r = withFixtureConfig(threadFixtureLevel(id), () => castRun(bot, setting, id, seed, input)), P = picturesOf(), C = chairsOf(), K = climbsOf();
     const inside = P.reduce((t, q) => t + q.seconds, 0), whole = r.time + inside;
     runs++; if (r.pass) { passes++; times.push(Math.round(whole)); outs.push(P.filter((q) => !q.done).length); wrongs.push(C.wrong); fell.push(...C.fell); }
-    const line = `${bot} ${setting} ${seed}: ${r.pass ? 'PASS' : `FAIL ${r.end}`} ${whole.toFixed(0)} s, ${r.time.toFixed(0)} of them outside; carvings ${P.map((q) => `${q.seconds.toFixed(0)}${q.done ? '' : '-'}`).join(' ') || 'none'}; climbs ${C.climbs}, falls ${C.falls}${C.falls ? ` (${C.fell.join('; ')})` : ''}, wrong ones ${C.wrong}; rescues ${r.rescues}, put back ${r.putBacks?.length ?? 0}, hits ${r.hits}, lives ${r.lives}`;
+    const line = `${bot} ${setting} ${seed}: ${r.pass ? 'PASS' : `FAIL ${r.end}`} ${whole.toFixed(0)} s, ${r.time.toFixed(0)} of them outside; carvings ${P.map((q) => `${q.seconds.toFixed(0)}${q.done ? '' : '-'}`).join(' ') || 'none'}; climbs ${C.climbs}, falls ${C.falls}${C.falls ? ` (${C.fell.join('; ')})` : ''}, wrong ones ${C.wrong}${K.hops ? `; stones: hops ${K.hops}, missed ${K.missed}, the wrong one ${K.lured}` : ''}; rescues ${r.rescues}, put back ${r.putBacks?.length ?? 0}, hits ${r.hits}, lives ${r.lives}`;
     if (!r.pass) bad.push(`${line}${r.rescueWhat?.length ? ` | ${r.rescueWhat.map((w, i) => `x ${r.rescueXs?.[i]} ${w}`).join(' ; ').slice(0, 300)}` : ''}`);
     if (json) console.log(line);
   }

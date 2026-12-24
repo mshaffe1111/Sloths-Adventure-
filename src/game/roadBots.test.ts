@@ -11,6 +11,8 @@ import { DIG_TOY, digHallLayout } from './direct/digHarness.ts';
 import { LEVEL_76, level76Layout, MARKS_76 } from './direct/level76.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { findRoute } from '../../tools/inspect/route.ts';
+import { layout72, WALL_TOY_72 } from './direct/level72.ts';
+import { climbsOf, CLIMB_SKILL } from '../../tools/inspect/climbSkill.ts';
 import { KNOCK_SKILL } from '../../tools/inspect/knockSkill.ts';
 import { handOf, orderFor, PICTURE_SKILL, picturesOf } from '../../tools/inspect/pictureSkill.ts';
 import { CHAIR_SKILL, chairsOf } from '../../tools/inspect/chairSkill.ts';
@@ -77,4 +79,13 @@ test("the bots' route through 7-6 is his: down into each hall, never over the wa
     assert.ok(at(M.once.k1 + 100).every((y) => y < y4 - 100), `through the rock: ${at(M.once.k1 + 100)}`);
     assert.ok(R.segs.some((q) => q.x1 > M.palm.b && q.y1 < M.palm.F - 500));
   }
+});
+for (const [bot, setting, seed] of [['middle', 'normal', 1], ['child', 'easy', 1]] as const) test(`7-2 whole, ${bot}, ${setting}: up both walls by the stones that climb with him, the garden between, the great bird`, () => {
+  const { r } = road(bot, setting, seed, WALL_TOY_72, layout72), K = climbsOf();
+  assert.ok(r.pass && r.rescues === 0, `${r.end}, rescued at ${r.rescueXs}: ${r.rescueWhat}`);
+  assert.ok(K.hops > 70 && K.missed < 10, JSON.stringify(K));
+});
+test('7-2 without the skill for the stones: nobody comes up by himself', () => {
+  CLIMB_SKILL.on = false;
+  try { assert.ok(!road('middle', 'normal', 1, WALL_TOY_72, layout72).r.pass); } finally { CLIMB_SKILL.on = true; }
 });

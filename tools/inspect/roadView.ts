@@ -1,6 +1,7 @@
 /**
  * THE ROAD AS HE WILL HAVE MADE IT (ENG-W6LIGHTS), for the bots' route alone (route.ts): some of World 7's ways are not there till he has opened them, and some of what stands there is no road.
  *   a wall over a doorway (beam.ts)   its top is no road: it stops his head, and what lies over it is the back of another room
+ *   the stair behind a shaft of stones (climbStones.ts): beams from side to side, up round their ends; the bots take the stones in front (climbSkill.ts)
  *   a beam from wall to wall          the low roof of such a doorway: nobody gets up on it
  *   the rock beside a cracked ceiling the floor under it ends at that rock: the way on is up through the stones he knocks down (knockSkill.ts)
  *   a hall he digs (dugHall.ts)       fallen: from its sill down to its way out. How he comes through it is the hand's that dug it (pictureSkill.ts)
@@ -17,10 +18,10 @@ import type { FaceLaid } from '../../src/game/faceStone.ts';
 
 /** a beam this deep is a wall (px) */
 const WALL = 100;
-export interface RoadStage { platforms: Platform[]; beams?: BeamLaid[]; dug?: DugHall[]; faces?: FaceLaid[]; ceilings?: CeilingLaid[] }
+export interface RoadStage { platforms: Platform[]; beams?: BeamLaid[]; dug?: DugHall[]; faces?: FaceLaid[]; ceilings?: CeilingLaid[]; climbStones?: ReadonlyArray<object> }
 export function roadView<S extends RoadStage>(stage: S): S {
   const deep = (stage.beams ?? []).filter((q) => thickOf(q.row) >= WALL), meets = (x: number) => deep.some((q) => Math.abs(q.row.x0 - x) < 3 || Math.abs(q.row.x1 - x) < 3);
-  const walls = (stage.beams ?? []).filter((q) => deep.includes(q) || (meets(q.row.x0) && meets(q.row.x1))).map((q) => q.id), halls = (stage.dug ?? []).filter((h) => h.falls), palms = (stage.faces ?? []).filter((f) => f.hand);
+  const walls = (stage.beams ?? []).filter((q) => deep.includes(q) || (meets(q.row.x0) && meets(q.row.x1)) || stage.climbStones?.length).map((q) => q.id), halls = (stage.dug ?? []).filter((h) => h.falls), palms = (stage.faces ?? []).filter((f) => f.hand);
   const cracked = (stage.ceilings ?? []).map((q) => q.row).filter((r) => r.stones.includes('c'));
   if (!walls.length && !halls.length && !palms.length && !cracked.length) return stage;
   const gone = new Set([...walls, ...halls.flatMap((h) => h.blocks ?? [])]);
