@@ -791,6 +791,12 @@ function getLeafSprites(look: Look, world: number): HTMLCanvasElement[] {
   return s;
 }
 
+/** how far what hangs at a view x (reaching `half` to its sides) is drawn up out of the picture, 0..1 (the open water's rule: nothing hangs over deep open water); null: as it always hung */
+let hangLift: ((x: number, half: number) => number) | null = null;
+export function setHangLift(fn: ((x: number, half: number) => number) | null) {
+  hangLift = fn;
+}
+
 function renderSwayLeaves(ctx: CanvasRenderingContext2D, look: Look, world: number, camX: number, vw: number, vh: number, time: number) {
   const sprites = getLeafSprites(look, world);
   const s = vh / 720;
@@ -801,8 +807,10 @@ function renderSwayLeaves(ctx: CanvasRenderingContext2D, look: Look, world: numb
     if (px > vw + 200 * s) continue;
     const sway = Math.sin(time * (0.7 + (i % 3) * 0.17) + i * 1.9) * 0.1 + Math.sin(time * 2.1 + i) * 0.02;
     const k = (0.5 + (i % 3) * 0.08) * s * 0.95;
+    const up = hangLift ? hangLift(px, 180 * k) : 0;
+    if (up >= 1) continue;
     ctx.save();
-    ctx.translate(px, -6 * s);
+    ctx.translate(px, -6 * s - up * 360 * k);
     ctx.rotate(sway);
     ctx.globalAlpha = 0.93;
     ctx.drawImage(sprite, -180 * k, 0, 360 * k, 360 * k);

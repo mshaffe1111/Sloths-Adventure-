@@ -16,6 +16,9 @@
  *  A HOLD IS NO END (a marked root he takes hold of on his way down): he lets go of it, and comes down where he should. One he cannot leave is red.
  *  AND OUT AGAIN: a floor that alone keeps a hole shut has a way on from it (the level check's own walk, levelCheck.ts CheckGraph, to the door or to what brings the tide, a bell, a mark or a wheel; or warm air that lifts him off it, flown): a dry bed with no
  *    way out is no end of a fall, he sits there for good.
+ *  UNDER A ROOM (5-9: w5Rooms.ts, its sides are walls to him and a miss puts him back at its door): a floor that lies wholly under one room's foot is no end of a fall, nobody
+ *    ever stands on it. Not taken from the layout: let go in that room over every place of it, he is back in the room and was never on it; and at both its ends stands a wall he
+ *    cannot jump, or one as high as the room. Else it needs its way on like any other.
  *  A NARROW GAP (under 120 px): he is let go over it and within 10 s stands somewhere.
  *  A LEVEL WITH NO HOLE TO SHUT (5-7: boughs all over one ground): off both ends of every floor that has a floor under its edge, he comes down on
  *    the first lasting floor under it.
@@ -30,11 +33,14 @@ import { setDifficulty } from './difficulty.ts';
 import { RealPlay } from './realPlay.ts';
 import type { Platform } from './types.ts';
 import { validateStage, type CheckGraph } from './levelCheck.ts';
+import { ROOM, type RoomRow } from './w5Rooms.ts';
 import { stageAt, TIDE, type TideRow } from './tide.ts';
 import type { TideNow } from './pieces/tidePiece.ts';
 
 const PRICED = generateAllLevels().filter((l) => { const s = generateStage(l); return !!s.fallPrice && s.waterY === undefined; }).map((l) => l.id);
 const HOLE = 120;
+/** a wall he cannot jump (px: 5-9's own, its lowest) */
+const WALL = 220;
 /** the levels where he took hold of something on his way down */
 const HELD = new Set<string>();
 
@@ -45,10 +51,12 @@ function gapsOf(floors: readonly Platform[]): Array<[number, number]> {
   for (const p of by) { if (p.x > end) out.push([end, p.x]); end = Math.max(end, p.x + p.width); }
   return out;
 }
-type Planted = 'no put-back' | 'a floor taken out' | 'a dry bed with no way out' | 'the gray keeps him' | 'a hold he cannot leave';
+type Planted = 'no put-back' | 'a floor taken out' | 'a dry bed with no way out' | 'the gray keeps him' | 'a hold he cannot leave' | 'no room puts him back';
 /** water that lies there from the start: gray, with light on it or none (waterLight.ts), and clear water he swims in, the kind a gray front comes into later too. A tide's own water
  *  too where it lies there gray as he goes out, whatever clears it later (6-7's pool, three wheels; DIRECT-56); not one that is still to come, nor one that follows him up (asked below) */
 const waterOf = (st: GeneratedStage) => (st.openWater ?? []).filter((w, i) => { const t = st.tides?.find((q) => q.water === i); return !t || (!!t.gray && t.from !== 'dry' && !t.follows); });
+/** its one-screen rooms (5-9) */
+const roomsOf = (st: GeneratedStage): readonly RoomRow[] => (st as { proto?: { w5?: { rooms?: { rooms: readonly RoomRow[] } } } }).proto?.w5?.rooms?.rooms ?? [];
 const grayOf = (st: GeneratedStage) => waterOf(st).filter((w) => w.kind === 'gray');
 /** what is left of a floor's top once the gray over it is taken out: only what he can stand on */
 function dryOf(p: Platform, gray: ReturnType<typeof grayOf>): Platform[] {
@@ -67,6 +75,7 @@ function fallFaults(id: string, planted?: Planted): string[] {
       const set = () => {
         sim.safe = false;
         if (planted === 'no put-back') (sim.e as unknown as { pricedFall: () => boolean }).pricedFall = () => true;
+        if (planted === 'no room puts him back') (sim.e as unknown as { w5: { rooms: unknown } }).w5.rooms = null;
         if (planted === 'the gray keeps him') { const w = (sim.e as unknown as { openW: { costs(): undefined } | null }).openW; if (w) w.costs = () => undefined;
           // (and the net under it: plain gray has no bed, and what falls through it is put back as out of any pit)
           (sim.e as unknown as { pricedFall: () => boolean }).pricedFall = () => true; }
@@ -136,6 +145,32 @@ function fallFaults(id: string, planted?: Planted): string[] {
         }
         return !ok ? `he is at ${Math.round(sim.p.x)},${Math.round(sim.p.y)}` : sim.e.lives !== lives ? 'it cost a life' : null;
       };
+      /** this floor lies under a room, and nobody ever stands on it */
+      const underRoom = (p: Platform): boolean => {
+        const r = roomsOf(st).find((q) => p.x >= q.x0 - 1 && p.x + p.width <= q.x1 + 1 && p.y > q.bottom + ROOM.under);
+        if (!r) return false;
+        const lasting = sim.platforms.filter((q) => !q.broken && q.type === 'solid');
+        // (at each end something stands right against it, as high as the room, or past a jump over it and over every floor on its own far side)
+        const wall = (end: number, dir: 1 | -1) => lasting.some((w) => {
+          if (dir > 0 ? !(w.x <= end + 1 && w.x + w.width > end + 1) : !(w.x < end - 1 && w.x + w.width >= end - 1)) return false;
+          if (w.y + (w.height ?? 0) < p.y) return false;
+          if (w.y <= r.bottom) return true;
+          const far = dir > 0 ? w.x + w.width : w.x, beyond = lasting.filter((f) => f !== w && f.y > r.bottom && (dir > 0 ? f.x <= far + 1 && f.x + f.width > far + 1 : f.x < far - 1 && f.x + f.width >= far - 1));
+          return p.y - w.y >= WALL && beyond.length > 0 && beyond.every((f) => f.y - w.y >= WALL);
+        });
+        if (!wall(p.x, -1) || !wall(p.x + p.width, 1)) return false;
+        let asked = 0;
+        for (let x = Math.max(p.x + 12, r.x0 + ROOM.side + 2); x < Math.min(p.x + p.width, r.x1 - ROOM.side - 2); x += 24) {
+          // (from the lowest place in the room with nothing between him and its foot)
+          const over = sim.platforms.filter((q) => !q.broken && q.x < x + 24 && q.x + q.width > x - 24 && q.y > r.top && q.y <= r.bottom + ROOM.under), y = Math.max(r.top + 60, ...over.map((q) => q.y + (q.height ?? 24) + 70));
+          if (y > r.bottom + 10) continue; // (a floor of the room's own has him here)
+          sim.stand(r.door.x, r.door.floor);
+          for (let k = 0; k < 20; k++) sim.frame({});
+          asked++;
+          if (letGo(x, y, () => sim.p.y < r.bottom + ROOM.under) || deep > r.bottom + ROOM.under + 60) return false;
+        }
+        return asked > 0;
+      };
       for (const [a, b] of holes) {
         const rest = rests.filter((r) => r.x < a).sort((p, q) => q.x - p.x)[0], x = (a + b) / 2;
         sim.stand(rest.x, rest.y);
@@ -157,7 +192,9 @@ function fallFaults(id: string, planted?: Planted): string[] {
           on = lid;
         }
         const what = `the floor at x ${p.x}..${p.x + p.width} y ${p.y}`;
-        if (!getsOut(p)) out.push(`${setting}: ${what}: no way out of there, he sits in it for good`);
+        const stays = !getsOut(p);
+        if (stays && underRoom(p)) continue; // (nobody ever stands on it: he is back in his room, proved there)
+        if (stays) out.push(`${setting}: ${what}: no way out of there, he sits in it for good`);
         if (Number.isNaN(x)) { out.push(`${setting}: ${what}: no place to let him go over it, nor over what covers it`); continue; }
         if (planted === 'a floor taken out') { if (on !== p) continue; sim.e.platforms = sim.e.platforms.filter((q: Platform) => q.id !== p.id); }
         const y = on.y;
@@ -301,4 +338,9 @@ test('planted: the gray never puts him back: caught at the first stretch, on eve
 
 test('planted: what he took hold of never lets him go: caught on every level where he does', () => {
   for (const id of HELD) assert.ok(fallFaults(id, 'a hold he cannot leave').length > 0, id);
+});
+
+test('planted: rooms that no longer put him back: a floor under one, with no way on from it, is caught', () => {
+  const red = PRICED.filter((id) => roomsOf(generateStage(generateAllLevels().find((l) => l.id === id)!)).length && fallFaults(id, 'no room puts him back').some((f) => /no way out of there/.test(f)));
+  assert.ok(red.length > 0, 'no level went red');
 });

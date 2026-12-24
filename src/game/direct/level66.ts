@@ -20,8 +20,8 @@ import type { Beat, DirectLayout, DirectLevel, Setting } from './lay.ts';
 import { FIREFLIES_MOMENTS } from '../fireflies.ts';
 import { DOT_LINES } from '../dotLinesData.ts';
 
-/** the level's own line by its dotLinesData id (the lead's words, 12-23: a change is a text edit in that one row). Flicker's other one is the stage's own, wayside.ts 6-6 */
-export const LINE_IDS_66 = { slow: 'say.6-6.slow' } as const;
+/** the level's own lines by their dotLinesData id (the lead's words, 12-23: a change is a text edit in that one row). Flicker's other one is the stage's own, wayside.ts 6-6 */
+export const LINE_IDS_66 = { dot: 'say.6-6.dot', slow: 'say.6-6.slow' } as const;
 export const LINES_66 = Object.fromEntries(Object.entries(LINE_IDS_66).map(([k, id]) => { const r = DOT_LINES.find((q) => q[0] === id); if (!r?.[5]) throw new Error(`6-6: no line '${id}' in dotLinesData.ts`); return [k, r[5]]; })) as Record<keyof typeof LINE_IDS_66, string>;
 
 /** the ground, the water a hand under it, its bed, the world's height */
@@ -117,6 +117,9 @@ export function build66(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
     // ONE POOL IN TWO HALVES: at its lip he stops himself, and the first half clears. On the root between he stops himself again: Flicker comes, the second
     // half clears, and the water he just swam goes gray behind him. There is only one of him
     const [e] = gray('halves', 1460, [['h1', 315, easy ? 300 : 340], ['h2', 1145, easy ? 300 : 340]], [['between', 660, 150, 56]]);
+    // (who he is and where she went, for whoever skipped the scene, as he sets off from the second lip: any sooner and it pushed out Flicker's own first words,
+    //  wayside.ts 6-6; the lead, 12-23)
+    b.says = [{ x: e + 30, text: LINES_66.dot, story: 'Pokey', on: FIREFLIES_MOMENTS.called, passX: e + 2630 }];
     // (and in the second half one hangs low: down under it. His light goes all the way to the bank there: whoever comes up late comes up in it)
     bunch(e + 1150, LOW);
     pod(e + 32, 'h1', [e - 340, e + TOES], WATER - 110); pod(e + 760, 'h2', [e + 664, e + 806], WATER - 170);

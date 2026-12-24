@@ -1,0 +1,13 @@
+up 8/8  read whole 8/8  (7 to 7 s)  x 8540 on fireflies:called | Dot's looking for a way in. Flicker's just passing. He says.
+up 0/4  read whole 0/4  (0 to 0 s)  x 28678 on fireflies:gap | You're slow. I like it.
+      adult normal sideways played: the engine never said it
+      kid normal upright played: the engine never said it
+      kid normal sideways new: the engine never said it
+      adult normal upright new: the engine never said it
+up 8/8  read whole 8/8  (5.5 to 5.5 s)  aside L | Don't look at me. Look where I'm lighting.
+up 0/4  read whole 0/4  (0 to 0 s)  x 28618 on fireflies:gap | You're slow. I like it.
+      kid easy upright new: the engine never said it
+      adult easy sideways new: the engine never said it
+      kid easy sideways played: the engine never said it
+      adult easy upright played: the engine never said it
+EXIT 0

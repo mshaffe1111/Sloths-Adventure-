@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { BONUS_FIND, FINDS, FIND_BY_ID, FIND_STAGE, FIND_STAGE_IN, allFound, findForStage, findStage, parseFinds, stageFinds, withFind, type FindKind } from './finds.ts';
 import type { PatienceSpot } from './patience.ts';
+import { PLAIN_FINDS } from './plainFindArt.ts';
 import { generateAllLevels } from './worldsData.ts';
 import { generateStage, setLayoutVariant } from './stageGenerator.ts';
 import { validateStage } from './levelCheck.ts';
@@ -67,7 +68,12 @@ test('each find sits in its own stage, on ground the player can reach, clear of 
       continue;
     }
     const c = f.c!;
-    if ((c as { plain?: true }).plain) {
+    // (or it lies in plain sight as itself, with a picture of its own: plainFindArt.ts, the lead, 12-23)
+    const plain = (c as { plain?: boolean }).plain === true;
+    if (plain) assert.ok(PLAIN_FINDS[expected.id], `${l.id}: in plain sight, so it needs a picture of its own`);
+    const inWater = !!stage.openWater?.some((w) => c.x > w.x0 && c.x < w.x1 && c.y > w.y && c.y < w.bed);
+    // (on dry ground, the lead's second ruling of 12-23, 6-5's rattle: every rule below but the fern's)
+    if (plain && inWater) {
       // (A RULE ADDED FOR ONE FIND, the lead's design ruling, 12-23: 6-6's feather lies in plain sight, for there the danger hides it and not a fern. It proves more
       //  than a ferned one, on both settings: plainFindRule.ts. That it is fetched from the flag and brought to the light is played in directLevel66.test.ts)
       for (const s of ['normal', 'easy'] as const) {
@@ -77,10 +83,10 @@ test('each find sits in its own stage, on ground the player can reach, clear of 
       }
       continue;
     }
-    assert.equal(c.hidden, expected.kind !== 'note' && expected.kind !== 'snail', `${l.id}: a fern hides it, unless it is a note or the snail`);
+    assert.equal(c.hidden, !plain && expected.kind !== 'note' && expected.kind !== 'snail', `${l.id}: a fern hides it, unless it is a note, the snail or in plain sight`);
     const plat = stage.platforms.find((p) => p.type === 'solid' && c.x >= p.x && c.x <= p.x + p.width && Math.abs(p.y - (c.y + 26)) < 1);
     assert.ok(plat, `${l.id}: the find stands on a solid platform`);
-    // (or he swims to it, once all that opens its water is done: 6-7's letter lies at the bottom of the mill's pool, and direct/level67.test.ts has him fetch it. The check's floors are
+    // (or he swims to it, once all that opens its water is done: 6-7's letter lies at the bottom of the mill's pool, and directLevel67.test.ts has him fetch it. The check's floors are
     //  those he stands on, never a bed)
     const swum = plat!.bed && swimsTo(stageAt(mudDug(stage), () => true))(c.x, c.y);
     assert.ok(res.reachableIds.includes(plat!.id) || swum, `${l.id}: the platform is reachable`);
@@ -134,10 +140,10 @@ test('the bonus token opens only when all 30 are found, and is never stored or h
   for (let w = 1; w <= 10; w++) for (let m = 1; m <= 10; m++) assert.notEqual(findForStage(w, m)?.id, BONUS_FIND.id);
 });
 
-test('exactly one find in the whole game lies in plain sight by the mark: 6-6\'s feather. The next one needs a ruling of its own', () => {
+test('exactly two finds in the whole game lie in plain sight by the mark, each by a ruling of the lead\'s: 6-5\'s rattle and 6-6\'s feather. The next one needs a ruling of its own', () => {
   for (const s of ['normal', 'easy'] as const) {
     const marked = levels.flatMap((l) => stageFinds(generateStage(l, s)).filter((f) => (f.c as { plain?: true } | undefined)?.plain).map((f) => `${l.id} ${f.findId}`));
-    assert.deepEqual(marked, ['6-6 w6_pocket'], s);
+    assert.deepEqual(marked, ['6-5 w6_keepsake', '6-6 w6_pocket'], s);
   }
 });
 

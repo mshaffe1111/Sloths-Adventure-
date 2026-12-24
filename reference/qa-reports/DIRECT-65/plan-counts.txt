@@ -1,0 +1,48 @@
+19 runs of the sketch, touch input, 12-23 (tools: castBots castRun; put-backs at x)
+{"bot":"adult","set":"normal","seed":1,"pass":true,"end":"shrine","time":168,"resc":0,"hits":0,"lives":0,"putBacks":2,"putX":[1327,7901],"catches":[],"looks":23,"wait":"2.6@8372","waits":[],"stuck":[]}
+{"bot":"adult","set":"normal","seed":2,"pass":true,"end":"shrine","time":170,"resc":0,"hits":0,"lives":0,"putBacks":1,"putX":[5101],"catches":[],"looks":23,"wait":"2.6@2494","waits":[],"stuck":[]}
+{"bot":"adult","set":"normal","seed":3,"pass":true,"end":"shrine","time":167,"resc":0,"hits":0,"lives":0,"putBacks":1,"putX":[1813],"catches":[],"looks":23,"wait":"2.6@2494","waits":[],"stuck":[]}
+{"bot":"kid","set":"normal","seed":1,"pass":true,"end":"shrine","time":172,"resc":0,"hits":0,"lives":0,"putBacks":2,"putX":[1805,16071],"catches":[],"looks":24,"wait":"2.7@2492","waits":[],"stuck":[]}
+{"bot":"kid","set":"normal","seed":2,"pass":true,"end":"shrine","time":174,"resc":0,"hits":0,"lives":0,"putBacks":2,"putX":[14401,14887],"catches":[],"looks":25,"wait":"2.7@6072","waits":[],"stuck":[]}
+{"bot":"kid","set":"normal","seed":3,"pass":true,"end":"shrine","time":180,"resc":0,"hits":0,"lives":1,"putBacks":5,"putX":[1813,5101,7901,9601,9847],"catches":[],"looks":24,"wait":"2.7@8372","waits":[],"stuck":[]}
+{"bot":"child","set":"normal","seed":1,"pass":true,"end":"shrine","time":214,"resc":0,"hits":0,"lives":0,"putBacks":4,"putX":[3612,5101,5581,14901],"catches":[],"looks":28,"wait":"2.7@6074","waits":[],"stuck":[]}
+{"bot":"child","set":"normal","seed":2,"pass":true,"end":"shrine","time":256,"resc":0,"hits":0,"lives":1,"putBacks":5,"putX":[1309,1321,1813,3621,14644],"catches":[],"looks":34,"wait":"2.7@4154","waits":[],"stuck":[]}
+{"bot":"child","set":"normal","seed":3,"pass":true,"end":"shrine","time":220,"resc":0,"hits":0,"lives":1,"putBacks":6,"putX":[3337,3325,5082,7901,14901,15866],"catches":[],"looks":27,"wait":"2.7@6072","waits":[],"stuck":[]}
+{"bot":"middle","set":"normal","seed":1,"pass":true,"end":"shrine","time":200,"resc":0,"hits":0,"lives":1,"putBacks":5,"putX":[1310,5101,7901,11429,14337],"catches":[],"looks":26,"wait":"2.6@4153","waits":[],"stuck":[]}
+{"bot":"middle","set":"normal","seed":2,"pass":true,"end":"shrine","time":180,"resc":0,"hits":0,"lives":0,"putBacks":3,"putX":[3621,3606,14401],"catches":[],"looks":24,"wait":"2.5@2494","waits":[],"stuck":[]}
+{"bot":"middle","set":"normal","seed":3,"pass":true,"end":"shrine","time":199,"resc":0,"hits":0,"lives":1,"putBacks":6,"putX":[1547,1564,7901,11437,14401,15451],"catches":[],"looks":26,"wait":"2.6@4152","waits":[],"stuck":[]}
+{"bot":"expert","set":"normal","seed":1,"pass":true,"end":"shrine","time":192,"resc":0,"hits":0,"lives":1,"putBacks":6,"putX":[3621,5101,11681,14401,14901,15451],"catches":[],"looks":26,"wait":"2.6@4154","waits":[],"stuck":[]}
+{"bot":"expert","set":"normal","seed":2,"pass":true,"end":"shrine","time":180,"resc":0,"hits":0,"lives":1,"putBacks":5,"putX":[3131,3332,5096,14646,14390],"catches":[],"looks":23,"wait":"2.6@4154","waits":[],"stuck":[]}
+{"bot":"kid","set":"easy","seed":1,"pass":true,"end":"shrine","time":164,"resc":0,"hits":0,"lives":0,"putBacks":0,"catches":[],"looks":20,"wait":"3.5@13482","waits":[[3.3,7019],[3.5,13485]],"stuck":[]}
+{"bot":"adult","set":"easy","seed":1,"pass":true,"end":"shrine","time":160,"resc":0,"hits":0,"lives":0,"putBacks":0,"catches":[],"looks":19,"wait":"3.8@13485","waits":[[3.3,7015],[3.8,13488]],"stuck":[]}
+{"bot":"child","set":"easy","seed":1,"pass":true,"end":"shrine","time":207,"resc":0,"hits":0,"lives":0,"putBacks":3,"putX":[9839,11425,14119],"catches":[],"looks":23,"wait":"3.7@8671","waits":[[3.3,7019],[3.7,8668],[3.5,13488]],"stuck":[]}
+{"bot":"middle","set":"easy","seed":1,"pass":true,"end":"shrine","time":178,"resc":0,"hits":0,"lives":0,"putBacks":2,"putX":[14119,14889],"catches":[],"looks":20,"wait":"3.8@13485","waits":[[3.3,7019],[3.8,13488]],"stuck":[]}
+{"bot":"middle","set":"easy","seed":2,"pass":true,"end":"shrine","time":178,"resc":0,"hits":0,"lives":0,"putBacks":3,"putX":[1801,1801,14389],"catches":[],"looks":20,"wait":"3.8@13486","waits":[[3.3,7020],[3.8,13489]],"stuck":[]}
+
+no basket used (basket skill off), started before each stretch
+beat4 {"bot":"expert","set":"normal","seed":1,"halt":"STUCK at x 4052 up 120, furthest 4297, t 29","catches":[4297,4175,4240,4231,4166,4195,4183,4256],"waits":[],"cross":["1 follow dot@0","3 be still@0","3b over@0","4 by turns@0"]}
+beat5 {"bot":"expert","set":"normal","seed":1,"halt":"STUCK at x 6350 up 105, furthest 6988, t 43","catches":[6083,6189,6764,6990,6546,6480,6415,6535,6546,6546],"waits":[],"cross":["1 follow dot@0","3 be still@0","3b over@0","4 by turns
+beat6 {"bot":"expert","set":"normal","seed":1,"halt":"REACHED 9440 t 65.5","catches":[8517,8381,8681,8681,8681,8806,8986,8963,9011,8962,9064,8951,8978,9072,9064,8966,8953],"waits":[],"cross":["1 follow dot@0","3 be still@0","3b over@0",
+crux {"bot":"expert","set":"normal","seed":1,"halt":"STUCK at x 12306 up 28, furthest 12441, t 29","catches":[12445,12295,12267,12301,12368,12338,12339,12371],"waits":[],"cross":["1 follow dot@0","3 be still@0","3b over@0","4 by turns@
+dock {"bot":"expert","set":"normal","seed":1,"halt":"REACHED 3030 t 10.5","catches":[],"waits":[],"cross":["1 follow dot@0","3 be still@0"]}
+queue1 {"bot":"expert","set":"normal","seed":1,"halt":"STUCK at x 10386 up 28, furthest 10500, t 29","catches":[10504,10375,10439,10353,10427,10468,10414,10464],"waits":[],"cross":["1 follow dot@0","3 be still@0","3b over@0","4 by turns@
+
+shared hand 1.1 on the plain leaps, 100 crossings each, put-backs counted from outside it
+1 follow Dot | ordinary | put back 0.00 a crossing (hand's own count 0) by x {}
+1 follow Dot | child | put back 0.00 a crossing (hand's own count 0) by x {}
+CONTROL a root left out | ordinary | put back 0.00 a crossing (hand's own count 0) by x {}
+CONTROL a root left out | child | put back 0.00 a crossing (hand's own count 0) by x {}
+4b up | ordinary | put back 0.00 a crossing (hand's own count 0) by x {}
+4b up | child | put back 0.00 a crossing (hand's own count 0) by x {}
+5-6 hop | ordinary | put back 0.00 a crossing (hand's own count 0) by x {}
+5-6 hop | child | put back 0.00 a crossing (hand's own count 0) by x {}
+6b down | ordinary | put back 0.00 a crossing (hand's own count 0) by x {}
+6b down | child | put back 0.00 a crossing (hand's own count 0) by x {}
+7-8 hop | ordinary | put back 0.00 a crossing (hand's own count 0) by x {}
+7-8 hop | child | put back 0.00 a crossing (hand's own count 0) by x {}
+9 she stays | ordinary | put back 0.00 a crossing (hand's own count 0) by x {}
+9 she stays | child | put back 0.00 a crossing (hand's own count 0) by x {}
+3b hop (spear) | ordinary | put back 0.00 a crossing (hand's own count 0) by x {}
+3b hop (spear) | child | put back 0.00 a crossing (hand's own count 0) by x {}
+8 up the roots (spear) | ordinary | put back 0.00 a crossing (hand's own count 0) by x {}
+8 up the roots (spear) | child | put back 0.00 a crossing (hand's own count 0) by x {}

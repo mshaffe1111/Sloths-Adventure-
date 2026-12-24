@@ -1,0 +1,13 @@
+import '../../src/game/headlessDom.ts';
+import { cross, type Who } from '../difficulty/hand.ts';
+import { RealPlay } from '../../src/game/realPlay.ts';
+import { LEVEL_65 } from '../../src/game/direct/level65.ts';
+const N = 60, L = LEVEL_65.layouts[0].normal, V: Record<string, [string, Array<[number, number]>, Record<string, Array<[number, number, number]>>]> = {
+  '3b': ['3b', [[3000, 50], [3210, 40], [3460, 64], [3700, 120]], { now: [[3080, 3180, 152], [3330, 3430, 218]], none: [] }],
+  '4b': ['4b', [[4940, 30], [5185, 80], [5425, 160], [5660, 110]], { now: [[5005, 5085, 132], [5205, 5290, 226]], none: [], first: [[5005, 5085, 132]] }],
+  '6b': ['6b', [[9440, 200], [9680, 180], [9930, 60]], { now: [[9565, 9660, 304], [9800, 9890, 262]], none: [], late: [[9650, 9730, 290]] }],
+  '7b': ['7b', [[11300, 28], [11523, 96], [11760, 90]], { now: [[11300, 11385, 128], [11500, 11590, 226], [11705, 11790, 216]], none: [], two: [[11300, 11385, 128], [11500, 11590, 226]] }] };
+for (const k of process.argv[2].split(',')) { const [b, pts, vs] = V[k], beat = L.beats.find((q) => q.name.startsWith(b))!, base = beat.floors!.filter((f) => !f.thin);
+  for (const [name, bs] of Object.entries(vs)) { beat.floors = [...base, ...bs.map(([x0, x1, u]) => ({ x0, x1, y: 1600 - u, thin: 24, style: 'moss_stone' as const }))]; const o: string[] = [];
+    for (const who of ['ordinary', 'child'] as Who[]) { const s = new RealPlay('6-5', 1); let hit = 0; const fr = s.frame.bind(s); s.frame = (pad?: never) => { s.safe = false; if (s.p.invincibleTimer > 100) s.p.invincibleTimer = 0; s.p.hp = 5; (s.e as unknown as { lives: number }).lives = 9; fr(pad); if (s.p.hp < 5) { hit++; s.died = true; } }; const r = cross(s, pts.map(([x, u]) => ({ x, y: 1600 - u })), who, 'normal', N); o.push(`${who} hit ${(hit / N).toFixed(2)} lost ${r.lost} low ${r.low}`); }
+    console.log(k, name, o.join(' | ')); } }
