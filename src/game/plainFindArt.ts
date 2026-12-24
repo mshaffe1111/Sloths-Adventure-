@@ -13,7 +13,7 @@ export const PLAIN_FRAMES = {
   /** (painted: the cut-out of the picture on its own card. It lies on the ground, `down` px under where it is touched, and now and then it gives a small rattle by itself) */
   rattle: { w: 96, h: 96, what: 'an old wooden rattle on its side, a pale light round it', painted: { name: 'rattle', size: 58, lies: 0.62, down: 10 } },
   /** (painted: cut whole out of the picture on its own card, reference/art/w7-bear on t-art-w6. It sits, its feet on the floor) */
-  bear: { w: 104, h: 104, what: 'a small worn toy bear, sitting, one eye sewn, a pale light round it', painted: { name: 'teddy', size: 60, lies: 0, down: 0, still: true } },
+  bear: { w: 104, h: 104, what: 'a small worn toy bear, sitting, one eye sewn, a pale light round it', painted: { name: 'teddy-whole', size: 60, lies: 0, down: 0, still: true } },
 } as const;
 export type PlainFrame = keyof typeof PLAIN_FRAMES;
 const DENSITY = 2, INK = '#2a3134';
