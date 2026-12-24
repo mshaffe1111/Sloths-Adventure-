@@ -21,6 +21,9 @@ export function dropHeld(): void { letGo(held?.shown ?? null); letGo(held?.next 
 const same = (a: number, b: number) => Math.abs(a - b) <= 1e-7 * a;
 const range = (a: number, b: number, k: number): [number, number] => [Math.floor((a * k) / HELD.side), Math.floor((b * k) / HELD.side)];
 
+/** a part is always painted a little past its edges and cut off there by the px: ended just on them, a rounding let the sky through in a line one px high (the turned phone, 12-24) */
+const past = (b: See): See => ({ x0: b.x0 - 6, x1: b.x1 + 6, y0: b.y0 - 6, y1: b.y1 + 6 });
+
 /** `of`: what it is a picture of; `see`: what of the world is in view; `paint` draws the part of it in a box of the world, false while its sheet is on its way (then nothing is kept). Its answer is this one's */
 export function drawHeld(ctx: G, of: object, see: See, paint: (g: G, see: See) => boolean): boolean {
   const m = isLean() && typeof document !== 'undefined' && typeof ctx.getTransform === 'function' ? ctx.getTransform() : null;
@@ -43,7 +46,7 @@ export function drawHeld(ctx: G, of: object, see: See, paint: (g: G, see: See) =
     if (!g) { ok = false; return null; }
     g.setTransform(q.k, 0, 0, q.k, -i * side, -j * side);
     g.imageSmoothingQuality = fine;
-    ok = paint(g, { x0: (i * side) / q.k, x1: ((i + 1) * side) / q.k, y0: (j * side) / q.k, y1: ((j + 1) * side) / q.k });
+    ok = paint(g, past({ x0: (i * side) / q.k, x1: ((i + 1) * side) / q.k, y0: (j * side) / q.k, y1: ((j + 1) * side) / q.k }));
     if (!ok) return null;
     q.at.set(key, c);
     left--;
@@ -63,12 +66,14 @@ export function drawHeld(ctx: G, of: object, see: See, paint: (g: G, see: See) =
   }
   ctx.restore();
   for (const [i, j] of bare) {
-    const box = { x0: (X(i) - m.e) / k, x1: (X(i1 + 1) - m.e) / k, y0: (Y(j) - m.f) / k, y1: (Y(j + 1) - m.f) / k };
+    const [x, y, w, z] = [X(i), Y(j), X(i1 + 1) - X(i), Y(j + 1) - Y(j)];
     ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.beginPath();
-    ctx.rect(box.x0, box.y0, box.x1 - box.x0, box.y1 - box.y0);
+    ctx.rect(x, y, w, z);
     ctx.clip();
-    ok = paint(ctx, { x0: box.x0, x1: Math.min(box.x1, see.x1), y0: Math.max(box.y0, see.y0), y1: Math.min(box.y1, see.y1) }) && ok;
+    ctx.setTransform(m.a, 0, 0, m.d, m.e, m.f);
+    ok = paint(ctx, past({ x0: (x - m.e) / k, x1: (x + w - m.e) / k, y0: (y - m.f) / k, y1: (y + z - m.f) / k })) && ok;
     ctx.restore();
   }
   if (!ok) { dropHeld(); return paint(ctx, see); }

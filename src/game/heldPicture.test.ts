@@ -15,7 +15,8 @@ function screen() {
   const g = {
     imageSmoothingQuality: 'low', getTransform: () => m, setTransform: (a: number, b: number, c: number, d: number, e: number, f: number) => { m = { a, b, c, d, e, f }; }, save: () => { kept.push([m, clip]); }, restore: () => { [m, clip] = kept.pop()!; },
     beginPath() {}, rect: (x: number, y: number, w: number, h: number) => { path = [x * m.a + m.e, y * m.d + m.f, (x + w) * m.a + m.e, (y + h) * m.d + m.f]; }, clip: () => { const q = path.map(Math.round); clip = [Math.max(0, q[0]), Math.max(0, q[1]), Math.min(W, q[2]), Math.min(H, q[3])]; },
-    drawImage: (c: Cv, x: number, y: number, w = c.width, h = c.height) => lay(x * m.a + m.e, y * m.d + m.f, (x + w) * m.a + m.e, (y + h) * m.d + m.f), whole: () => lay(...clip),
+    drawImage: (c: Cv, x: number, y: number, w = c.width, h = c.height) => lay(x * m.a + m.e, y * m.d + m.f, (x + w) * m.a + m.e, (y + h) * m.d + m.f), /** the painter's part of it: it must reach past the cut on every side that is not the view's own, or a rounding shows what is behind */
+    whole: (p: See, v: See) => { if (p !== v) assert.ok(p.x0 * m.a + m.e < clip[0] - 1 && p.x1 * m.a + m.e > clip[2] + 1 && p.y0 * m.d + m.f < clip[1] - 1 && p.y1 * m.d + m.f > clip[3] + 1, 'painted past its cut'); lay(...clip); },
   };
   return { g, px };
 }
@@ -28,7 +29,7 @@ test('at rest it is laid from its squares alone; till they are there, and while 
     const of = {}, frame = (k: number, x: number, y: number) => {
       const { g, px } = screen(), see: See = { x0: x, x1: x + W / k, y0: y, y1: y + H / k }, before = made; let painted = 0;
       g.setTransform(k, 0, 0, k, -Math.round(x * k), -Math.round(y * k));
-      assert.ok(drawHeld(g as unknown as CanvasRenderingContext2D, of, see, (to) => { if (to === (g as unknown)) { painted++; g.whole(); } return true; }));
+      assert.ok(drawHeld(g as unknown as CanvasRenderingContext2D, of, see, (to, part) => { if (to === (g as unknown)) { painted++; g.whole(part, see); } return true; }));
       assert.ok(px.every((n) => n === 1), `every px once at size ${k}: ${px.filter((n) => n !== 1).length} are not`);
       assert.ok(made - before <= HELD.aFrame, `${made - before} squares in one frame`);
       return painted;
