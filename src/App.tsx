@@ -68,6 +68,7 @@ import { midSceneAfter } from './game/midScene.ts';
 import { preloadStage, readyToStart } from './game/stagePreload.ts';
 import { READY_MS, readyBuiltStage } from './game/stageReady.ts';
 import { watchPictures } from './game/pictureHold.ts';
+import { warmLateClips } from './game/heroClips.ts';
 import { keepAwake, releasesStage, resumeAction, startLoaded, storyBefore, straightOnTo } from './components/screenFlow.ts';
 import { bootDone } from './game/boot.ts';
 import { keepScreenOn, nativeApp } from './game/appShell.ts';
@@ -1044,6 +1045,7 @@ export default function App() {
           const now = performance.now(), ms = (a: number, b: number) => Math.round(b - a);
           recorder.event('launch', `${lvl.id} sheets ${ms(launchAt, at.ready)} timer ${ms(at.ready, at.timer)} build ${ms(at.timer, at.built)} ready ${ms(at.built, now)} total ${ms(launchAt, now)}`);
           startLoaded(engine, pausedRef.current);
+          warmLateClips();
           // (the screen's iris opens once the stage is drawing: ScreenVeil.tsx)
           window.dispatchEvent(new Event(STAGE_LIVE_EVENT));
         };
