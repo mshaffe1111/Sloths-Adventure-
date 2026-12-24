@@ -11,13 +11,15 @@
 import type { Platform } from '../../src/game/types.ts';
 import { thickOf } from '../../src/game/beam.ts';
 import type { BeamLaid } from '../../src/game/pieces/beamPiece.ts';
-import { CEIL } from '../../src/game/ceilingStone.ts';
+import { CEIL, type CeilingRow } from '../../src/game/ceilingStone.ts';
 import type { CeilingLaid } from '../../src/game/pieces/ceilingPiece.ts';
 import { dugCols, leftOf, topOf, type DugHall } from '../../src/game/dugHall.ts';
 import type { FaceLaid } from '../../src/game/faceStone.ts';
 
 /** a beam this deep is a wall (px) */
 const WALL = 100;
+/** the rock beside a ceiling's end that shuts the way under it: from the ceiling down, as wide as a wall. Where there is none he goes on under it, and has no business up there */
+export const rockBeside = <P extends Pick<Platform, 'x' | 'y' | 'height' | 'type'>>(platforms: readonly P[], r: CeilingRow): P | undefined => platforms.find((q) => q.type === 'solid' && q.height >= WALL && Math.abs(r.x + r.stones.length * CEIL.w - q.x) < 3 && q.y <= r.y + 1);
 export interface RoadStage { platforms: Platform[]; beams?: BeamLaid[]; dug?: DugHall[]; faces?: FaceLaid[]; ceilings?: CeilingLaid[]; climbStones?: ReadonlyArray<object> }
 export function roadView<S extends RoadStage>(stage: S): S {
   const deep = (stage.beams ?? []).filter((q) => thickOf(q.row) >= WALL), meets = (x: number) => deep.some((q) => Math.abs(q.row.x0 - x) < 3 || Math.abs(q.row.x1 - x) < 3);
@@ -33,7 +35,7 @@ export function roadView<S extends RoadStage>(stage: S): S {
     ...palms.flatMap((f) => { const q = stage.platforms.find((p) => p.id === f.stone)!, foot = stage.platforms.find((p) => p.id === f.ask)!.y, top = f.baseY - f.rise, n = Math.max(1, Math.ceil((foot - top) / 100)); return Array.from({ length: n + 1 }, (_, i) => floor(q.x, foot - ((foot - top) * i) / n, q.width)); }),
   ];
   // (rock from the ceiling's end down to the floor, as wide as it is: that floor in two)
-  const rocks = stage.platforms.filter((q) => !gone.has(q.id) && q.type === 'solid' && q.height >= WALL && cracked.some((r) => Math.abs(r.x + r.stones.length * CEIL.w - q.x) < 3 && q.y <= r.y + 1));
+  const solid = stage.platforms.filter((q) => !gone.has(q.id)), rocks = cracked.flatMap((r) => rockBeside(solid, r) ?? []);
   const cut = stage.platforms.filter((q) => !gone.has(q.id)).flatMap((q) => {
     const k = rocks.find((r) => r !== q && r.x > q.x + 20 && r.x + r.width < q.x + q.width - 20 && q.y > r.y && Math.abs(r.y + r.height - q.y) < 4);
     return k ? [{ ...q, width: k.x - q.x }, floor(k.x + k.width, q.y, q.x + q.width - k.x - k.width, q.height)] : [q];

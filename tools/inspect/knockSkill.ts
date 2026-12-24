@@ -1,6 +1,7 @@
 /**
  * THE BOTS AND WHAT GIVES WAY IN WORLD 7 (ENG-W6LIGHTS): two places no route can walk, by what the stage holds, with the thumb alone, as late as each bot's own is (chairSkill.ts Thumbs).
- *   a cracked stone in a ceiling (ceilingStone.ts 'c')   he stands under it, knocks with his head, goes aside while it comes down, gets up on it and through the hole; and the next storey the same
+ *   a cracked stone in a ceiling (ceilingStone.ts 'c')   he stands under it, knocks with his head, goes aside while it comes down, gets up on it and through the hole; and the next storey the same.
+ *                                                        One he comes to from above he stands on, and rides it down
  *   the last floor (faceStone.ts `hand`)                 the finger bends away under him; he leaves each tile as late as he dares, and the palm has him (after DIRECT-58's own hand, level76Hand.ts). He
  *                                                        KNOWS what to do: what a child does who runs straight on the first time is not counted here
  *   gaps under a low roof (beam.ts)                       the first time he hops as the bot does under an open sky, and bumps his head. Once he has fallen there he hops from the edge, and again as he
@@ -16,6 +17,7 @@ import type { BeamLaid } from '../../src/game/pieces/beamPiece.ts';
 import type { CeilingPiece } from '../../src/game/pieces/ceilingPiece.ts';
 import type { CrackPiece } from '../../src/game/pieces/crackPiece.ts';
 import type { FacePiece } from '../../src/game/pieces/facePiece.ts';
+import { rockBeside } from './roadView.ts';
 import { Thumbs } from './chairSkill.ts';
 import type { FirstTimer } from './firsttimer.ts';
 
@@ -26,14 +28,30 @@ const STUCK = 20;
 const to = (d: number, near: number): Pad => (Math.abs(d) < near ? {} : d > 0 ? { right: true } : { left: true });
 
 class Knocker {
+  private readonly rode = new Set<number>(); private readonly was: Array<string | undefined> = []; private over = 0;
   private jump = -1; private looked = 0; private key = '';
-  constructor(private readonly r: RealPlay, private readonly C: CeilingPiece, private readonly look: number) {}
+  constructor(private readonly r: RealPlay, private readonly C: CeilingPiece, private readonly look: number, beams: ReadonlySet<number>) { const solid = r.platforms.filter((q) => !beams.has(q.id)); this.shut = C.rows.map((q) => !!rockBeside(solid, q.laid.row)); }
+  /** whether the way under each is shut, so that he has to go up */
+  private readonly shut: boolean[];
   pad(): Pad | null {
     const p = this.r.p, rows = this.C.rows;
+    // (one he trod on from above is a way down: he rides it, and has no business up there any more)
+    rows.forEach((q, i) => { const st = q.stones[q.laid.row.stones.indexOf('c')]; if (st?.phase === 'breath' && this.was[i] !== 'breath' && p.y <= q.laid.row.y + 3) this.rode.add(i); this.was[i] = st?.phase; });
     // (the lowest storey over his head that has a cracked stone in it; in its hole he is already on his way up)
-    const k = rows.map((q, i) => i).filter((i) => { const q = rows[i].laid.row, over = p.y - q.y; return q.stones.includes('c') && over > 2 && over <= CEIL.reach + 6 && p.x > q.x - 10 && p.x < q.x + q.stones.length * CEIL.w + 10; }).sort((a, b) => rows[b].laid.row.y - rows[a].laid.row.y)[0];
-    if (k === undefined) { this.jump = -1; return null; }
-    const row = rows[k].laid.row, i = row.stones.indexOf('c'), st = rows[k].stones[i], c = stoneLeft(row, i) + CEIL.w / 2, d = c - p.x, away = i < (row.stones.length - 1) / 2 ? 1 : -1, key = `${k} ${st.phase}`;
+    const k = rows.map((q, i) => i).filter((i) => { const q = rows[i].laid.row, over = p.y - q.y; return !this.rode.has(i) && this.shut[i] && q.stones.includes('c') && over > 2 && over <= CEIL.reach + 6 && p.x > q.x - 10 && p.x < q.x + q.stones.length * CEIL.w + 10; }).sort((a, b) => rows[b].laid.row.y - rows[a].laid.row.y)[0];
+    if (k === undefined) {
+      this.jump = -1;
+      // (up there, and the hole he made lies between him and the way on: over it)
+      const w = rows.findIndex((q, i) => { const r = q.laid.row, c = r.stones.indexOf('c'); return this.shut[i] && c >= 0 && q.stones[c].phase === 'open' && Math.abs(p.y - r.y) < (this.over ? 200 : 3) && p.x > r.x - 20 && p.x < stoneLeft(r, c) + CEIL.w; });
+      if (w < 0 || (this.over && p.grounded && this.over > 4)) { this.over = 0; if (w < 0) return null; }
+      if (this.over) { this.over++; return { right: true, jump: true }; }
+      if (!p.grounded) return null;
+      const r = rows[w].laid.row, lip = stoneLeft(r, r.stones.indexOf('c')) - p.x;
+      if (lip > 24) return { right: true };
+      this.over = 1; return { right: true, press: true, jump: true };
+    }
+    this.over = 0;
+    const row = rows[k].laid.row, i = row.stones.indexOf('c'), st = rows[k].stones[i], c = stoneLeft(row, i) + CEIL.w / 2, d = c - p.x, away = i < row.stones.length - 1 ? 1 : -1 /* (toward the way on, where there is stone to stand on) */, key = `${k} ${st.phase}`;
     if (key !== this.key) { this.key = key; this.looked = 0; this.jump = -1; }
     this.looked++;
     if (this.jump >= 0) this.jump++;
@@ -124,7 +142,7 @@ export function knockBotStep(bot: unknown): { pad: Pad; wait: true } | null {
     // (the tiles beside a finger: at its own height, one after another)
     const beside = (ask: number): Platform[] => { const out: Platform[] = [], q = plat(ask); let x = q.x + q.width; for (const t of (K?.rows ?? []).map((c) => plat(c.tile)).filter((c) => Math.abs(c.y - q.y) < 2).sort((u, v) => u.x - v.x)) if (Math.abs(t.x - x) < 30) { out.push(t); x = t.x + t.width; } return out; };
     const beams = (b.sim.e as unknown as { currentStage: { beams?: BeamLaid[] } }).currentStage.beams;
-    m = { ducks: beams?.length ? new Ducker(b.sim, beams, b.seed) : null, knocks: C?.rows.some((q) => q.laid.row.stones.includes('c')) ? new Knocker(b.sim, C, Math.round(b.who.stopReact * 30)) : null, palms: (F?.rows ?? []).flatMap((q, k) => { const t = q.hand ? beside(q.ask) : []; return t.length ? [new Palmer(b.sim, F!, k, t, b.who.stopReact, b.seed)] : []; }), thumbs: new Thumbs(b.who, b.seed + 77), had: false, at: { x: 0, y: 0, n: 0 } };
+    m = { ducks: beams?.length ? new Ducker(b.sim, beams, b.seed) : null, knocks: C?.rows.some((q) => q.laid.row.stones.includes('c')) ? new Knocker(b.sim, C, Math.round(b.who.stopReact * 30), new Set((beams ?? []).map((q) => q.id))) : null, palms: (F?.rows ?? []).flatMap((q, k) => { const t = q.hand ? beside(q.ask) : []; return t.length ? [new Palmer(b.sim, F!, k, t, b.who.stopReact, b.seed)] : []; }), thumbs: new Thumbs(b.who, b.seed + 77), had: false, at: { x: 0, y: 0, n: 0 } };
     minds.set(b, m);
   }
   let pad: Pad | null = m.knocks?.pad() ?? null;
