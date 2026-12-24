@@ -26,11 +26,14 @@ export const HAND_77: HeavyRoom = {
 /** DIRECT-54's rooms that are in the level, before the rest and after it, by their names: one that goes is taken out here and nowhere else */
 const BEFORE = ['1', '2', '3', '4'], AFTER = ['6'], named = (ns: string[]) => ROOMS_77.filter((r) => ns.includes(r.n));
 export const HEAVY_ROOMS: readonly HeavyRoom[] = [HAND_77, ...named(BEFORE), BIG_ROOM, ...named(AFTER), ARMS_77];
+/** for the painter: 7-7 is OUTSIDE, no masonry (the lead, 12-23). What stands at each room's far end, with sky on both sides of it, and goes down on the long breath out: a tree's trunk or a
+ *  standing stone. In gray both are the same block */
+export const WALLS_77: Readonly<Record<string, 'trunk' | 'stone'>> = { hand: 'stone', 1: 'trunk', 2: 'stone', 3: 'trunk', 4: 'trunk', 6: 'stone', arms: 'stone' };
 /** the ground before a room, from the wall behind him (px): 100 px back out of a room it begins again, so there is more than that */
 const WAY = 220;
 /** after the rest, before room 6: its ground this long, the flag this far in */
 const REST = { w: 480, flag: 170 } as const;
-/** the bear, in the middle of its shelf, behind a fern (crouch: finds.ts's own hint). To lie there in plain sight it needs a picture of its own (plainFindArt.ts PLAIN_FINDS) */
+/** the bear, in the middle of its shelf, in plain sight (its picture: plainFindArt.ts, ART-W6) */
 const BEAR = { x: 40, up: 230 } as const;
 const F = 1000, STEP = 80;
 
@@ -46,7 +49,7 @@ export function heavyLayout(_s: Setting, from = 0): DirectLayout {
     if (i === from) spawn = { x: X - 60, floor: F - r.enter };
     beats.push({ name: `room ${r.n}`, x0: x, x1: laid.x1, floors: [...ground, ...laid.floors], climbs: laid.climbs, rollers: laid.rollers, ...(rest ? { flags: [{ x: x + REST.flag, floor: F - up }] } : {}),
       ...(top ? { flags: [top], lookAlong: [{ at: top.x, floor: top.floor, path: [[X + ARMS_77.hollow[0], F - ARMS_77.hollow[1] - 100]], sideways: true as const }] } : {}),
-      ...(isRest(r) ? { finds: [{ id: 'w7_keepsake', x: X + BEAR.x, floor: F - BEAR.up }] } : {}) });
+      ...(isRest(r) ? { finds: [{ id: 'w7_keepsake', x: X + BEAR.x, floor: F - BEAR.up, plain: true as const }] } : {}) });
     x = laid.x1; up = r.out - (r.arms?.down ?? 0);
   });
   beats.push({ name: 'the way out', x0: x, x1: x + 460, floors: [{ x0: x, x1: x + 460, y: F - up, style: 'moss_stone' }] });

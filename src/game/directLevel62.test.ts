@@ -182,3 +182,12 @@ test("the lead's law: had by the spear, or fallen in, and then nobody touches th
     assert.ok(had >= 6, `${s}: the spear had him on ${had} roots: the test proves nothing with fewer`);
   });
 });
+
+test("a save that has never had the hop's lesson has it on the bank before the jackfruit, not over its line; and that line comes only if the fruit flew", () => {
+  for (const s of ['normal', 'easy'] as const) {
+    const { layout } = build62(s), fruit = layout.beats.flatMap((b) => b.jackfruit ?? [])[0], says = layout.beats.flatMap((b) => b.says ?? []), jack = says.find((q) => q.text === LINES_62.jack)!;
+    const ground = layout.beats.flatMap((b) => b.floors ?? []).filter((f) => !f.thin && f.x1 > fruit.x - 420 && f.x0 < fruit.x && f.y < WATER).sort((a, b) => a.x0 - b.x0);
+    assert.ok(ground.some((f, i) => i > 0 && ground[i - 1].x1 === f.x0 && ground[i - 1].y - f.y >= 50), `${s}: a hop up within 420 px before it`);
+    assert.ok(jack.on === 'jackfruit:up' && jack.x > fruit.x + 150, `${s}: some steps on, or its moment is over with the lesson still up`);
+  }
+});

@@ -5,6 +5,7 @@
  */
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { drawLoosePetal } from '../chairArt.ts'; // (ENG-W6LIGHTS)
+import { drawPlainFind } from '../plainFindArt.ts';
 import type { Collectible } from '../types.ts'; // (ENG-W6LIGHTS)
 
 const DAY = { back: '#d9d9de', upright: '#cdcdd3', stone: '#74747c', edge: '#55555c', top: '#8e8e97' };
@@ -15,7 +16,7 @@ const EVERY = 240;
 class GrayPiece implements StagePiece {
   readonly kind = 'gray';
   readonly layers: readonly PieceLayer[] = ['world'];
-  constructor(private readonly out: { x: number; y: number } | null, private readonly look: typeof DAY, private readonly flags: ReadonlyArray<{ x: number; y: number; reached?: boolean }>, private readonly petals: readonly Collectible[] = []) {}
+  constructor(private readonly out: { x: number; y: number } | null, private readonly look: typeof DAY, private readonly flags: ReadonlyArray<{ x: number; y: number; reached?: boolean }>, private readonly petals: readonly Collectible[] = [], private readonly finds: readonly Collectible[] = []) {}
   step() {}
   draw(ctx: CanvasRenderingContext2D, _layer: PieceLayer, host: PieceHost) {
     const GRAY = this.look, v = host.view, w = v.w / v.zoom + 80, h = v.h / v.zoom + 80, x0 = v.x - 40, y0 = v.y - 40;
@@ -48,6 +49,8 @@ class GrayPiece implements StagePiece {
       ctx.stroke();
     }
     // (ENG-W6LIGHTS: the petals, over this flat ground: painted under it nobody ever saw them. Those a piece hangs and drops itself (`arc`) it draws itself)
+    // (a find in plain sight, as itself: this backdrop is painted over the engine's own)
+    for (const f of this.finds) if (!f.collected) { ctx.save(); ctx.translate(f.x, f.y); drawPlainFind(ctx, f, host.t); ctx.restore(); }
     for (const q of this.petals) if (!q.collected && q.x > x0 && q.x < x0 + w && q.y > y0 && q.y < y0 + h) drawLoosePetal(ctx, q.x, q.y, host.t * 0.6 + q.id);
     // the way out: a plain arch (a hall lights its own, hallArt.ts)
     const e = this.out;
@@ -62,6 +65,6 @@ class GrayPiece implements StagePiece {
 export const GRAY_PIECE: PieceKind = {
   id: 'gray',
   start(stage) {
-    return stage.gray ? new GrayPiece(stage.golemHalls ? null : { x: stage.exitTotemX, y: stage.exitTotemY }, stage.gray === 'night' ? NIGHT : DAY, stage.checkpoints ?? [], stage.collectibles.filter((q) => q.type === 'flower' && !q.arc)) : null;
+    return stage.gray ? new GrayPiece(stage.golemHalls ? null : { x: stage.exitTotemX, y: stage.exitTotemY }, stage.gray === 'night' ? NIGHT : DAY, stage.checkpoints ?? [], stage.collectibles.filter((q) => q.type === 'flower' && !q.arc), stage.collectibles.filter((q) => q.type === 'find' && q.plain)) : null;
   },
 };

@@ -264,11 +264,11 @@ function lay63(s: Setting): { layout: DirectLayout; marks: Marks63 } {
   const crux = herd(CRUX[s]);
   shore();
   // (a breath to take, a flag, and here come the rest of them)
-  const mud1 = bank(150, 66, { flag: 75 });
+  const mud1 = bank(150, 66, { flag: 75, p: [115] }); // (a petal on each mud bank, where he may breathe, and none over the herd: at most two screens without one, petals.test.ts)
   water('gray');
   const second = herd(SECOND[s]);
   shore();
-  const mud = bank(150, 66, { flag: 125 });
+  const mud = bank(150, 66, { flag: 125, p: [55] });
   water('gray');
   const third = herd({ ...THIRD[s], breath: HIGH.breath, goodbye: ['manatee', 'turtle', 'manatee', 'turtle', 'manatee', 'calf'] });
   shore();

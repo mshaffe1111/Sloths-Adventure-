@@ -374,7 +374,7 @@ test('on foot, up its vines, by three hands: every room to its open wall; and tw
 });
 
 test('in no arrangement of any room, wherever he stands in it, is he stuck: it can still be done from there', () => {
-  for (const room of ROOMS_77) { const q = stuckIn(room); assert.ok(q.seen > 80, `room ${room.n}: ${q.seen}`); assert.deepEqual(q.stuck, []); }
+  for (const room of ROOMS_77) { const q = stuckIn(room); assert.ok(q.seen > (room.runs ? 50 : 80), `room ${room.n}: ${q.seen}`) /* (one that runs by itself comes to lie in five places, not in eleven) */; assert.deepEqual(q.stuck, []); }
   // (planted: its vine gone, room 6 can't be done; the check sees it)
   assert.ok(stuckIn({ ...ROOMS_77[5], vines: [] }).stuck.length > 0);
 });
@@ -565,9 +565,11 @@ test('nobody jumps over a wall that stands: a restless one who jumps twice, and 
 });
 
 test('one hop short over a hole: the wall at its far edge, or the stone that lies there, is still a wall; and up through a thin ledge from below, the stone on it stops him (he walked on through all three)', () => {
-  const at = (n: number, s: 'normal' | 'easy') => { const sim = chairToy(BRINK_TOY, () => brinkRooms([BRINK_ROOMS[n]]), s), piece = (sim.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'roller') as unknown as RollerPiece, [X, end] = piece.rows[0].edges!.bounds; return { sim, piece, X, end, F: piece.rows[0].edges!.base }; };
+  // (DIRECT-54's own room 4, before it was the little one's run: the one with a hole at the wall's foot)
+  const HOLE: (typeof BRINK_ROOMS)[number] = { n: 'hole', w: 640, floors: [[560, 640, -80], [0, 560, 0], [80, 320, 240, 40], [320, 560, 480, 40]], stones: [{ id: 'little', mid: 440, up: 480, size: 52, little: true }], hollow: [200, 0], vines: [[56, 240, 0], [296, 480, 240]], enter: 0, out: 0 };
+  const at = (n: number, s: 'normal' | 'easy') => { const sim = chairToy(BRINK_TOY, () => brinkRooms([n === 3 ? HOLE : BRINK_ROOMS[n]]), s), piece = (sim.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'roller') as unknown as RollerPiece, [X, end] = piece.rows[0].edges!.bounds; return { sim, piece, X, end, F: piece.rows[0].edges!.base }; };
   for (const s of ['normal', 'easy'] as const) {
-    // (room 4: the hole ends at the wall's foot; room 2: at the big one)
+    // (HOLE: it ends at the wall's foot; room 2: at the big one)
     // (he comes down short of the edge, from a ledge or a vine: the landing help draws him in over it, 4 px too far, for one frame)
     for (const [n, edge] of [[3, 640], [1, 400]]) for (let x = 24; x < 62; x += 3) for (let up = 12; up < 60; up += 6) for (const vy of [250, 600, 950]) {
       const { sim, X, F } = at(n, s); sim.frame({}); put(sim, X + edge - x, F - up); Object.assign(sim.p, { grounded: false, vx: 285, vy });

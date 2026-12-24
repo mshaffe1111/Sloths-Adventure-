@@ -18,7 +18,7 @@ import { LEAN, NAP } from '../../src/game/roller.ts';
 import { lain, pushed, roomMap, route } from '../difficulty/brinkMap.ts';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
-const here = path.dirname(fileURLToPath(import.meta.url)), argv = process.argv.slice(2), road = argv.includes('--road'), toy = road ? 'heavy' : 'lean', dist = path.join(here, `dist-toy-${toy}`), ROOMS = road ? HEAVY_ROOMS : TOY_ROOMS, say = argv.includes('--say'), easy = argv.includes('easy');
+const here = path.dirname(fileURLToPath(import.meta.url)), argv = process.argv.slice(2), road = argv.includes('--road'), toy = road ? 'heavy' : 'lean', dist = path.join(here, `dist-toy-${toy}`), ALL = road ? HEAVY_ROOMS : TOY_ROOMS, ROOMS = ALL.filter((r) => r.hollow), say = argv.includes('--say'), easy = argv.includes('easy');
 const list = (k) => (argv.includes(k) ? argv[argv.indexOf(k) + 1].split(',') : null), only = list('--rooms'), from = Math.max(0, ROOMS.findIndex((r) => r.n === list('--from')?.[0])), wrong = list('--wrong') ?? (road ? ['1', '3', '5'] : ['2']), out = argv[0] && !argv[0].startsWith('--') && argv[0] !== 'easy' ? argv[0] : path.join(os.tmpdir(), 'leanplay');
 if (!fs.existsSync(path.join(dist, 'index.html'))) { console.log('no page: python3 tools/testlink/build.py --toy ' + toy); process.exit(1); }
 fs.mkdirSync(out, { recursive: true });
@@ -129,7 +129,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
     if (only && !only.includes(room.n) || road && i < from) continue;
     try {
       if (!road || i === from) { await page.goto(`http://127.0.0.1:${srv.address().port}/`); await page.waitForFunction(() => window.__toy?.engine?.()?.player?.grounded, null, { timeout: 60000 }); }
-      if (!road) await pick(i); else { if (i === from && easy) await setEasy(); if (i === from && from) { await page.tap('.ft-chip'); await page.waitForTimeout(150); await page.locator('.ft-pick > button').nth(from).tap(); await page.waitForTimeout(500); } row = i; await toDoor(); await page.screenshot({ path: `${out}/door-${room.n}-${name}.png` }); }
+      if (!road) await pick(i); else { if (i === from && easy) await setEasy(); if (i === from && from) { await page.tap('.ft-chip'); await page.waitForTimeout(150); await page.locator('.ft-pick > button').nth(ALL.indexOf(ROOMS[from])).tap(); await page.waitForTimeout(500); } row = i; await toDoor(); await page.screenshot({ path: `${out}/door-${room.n}-${name}.png` }); }
       const q0 = await S(), laughed = q0.laughs, t = Date.now(), sec = () => `${((Date.now() - t) / 1000).toFixed(0)} s`; let pushes = 0;
       if (!room.arms) {
         if (wrong.includes(room.n)) {

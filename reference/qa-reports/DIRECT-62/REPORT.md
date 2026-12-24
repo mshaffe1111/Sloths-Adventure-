@@ -1,8 +1,16 @@
 # DIRECT-62: 6-2 "Flat Water", the report
 
-**State (8:38 PM ET, Wed 12-23): joined; the otter accepted.** Last hash on World 6's line **419b82468d111dcb0ddf1eb837652bb31fd86692**. 7-7's own paper is `reference/design/v2/w7-7-beats.md`, its pictures and times are in `7-7/`.
-**Exact next step on 6-2:** one commit to ENG-W6A with (a) "He's just walking" waiting until the jackfruit line is gone and "The gray doesn't scare me." read whole in 7 of 8 on Normal too (the lead, by SCOUT-W6's count with a phone's press), (b) ART-W6's
-sculpted shallows, t-art-w6 a1caac9fa.
+**State (9:34 PM ET, Wed 12-23): 6-2 ACCEPTED whole by the lead on 882f5717a3b0f21b0e80707795f612c2ddf48ee1** (World 6 only, on ENG-W6A's a605098607). 7-7's own paper is `reference/design/v2/w7-7-beats.md`, its pictures and times are in `7-7/`.
+**Exact next step on 6-2:** the lock on that commit. Then nothing, unless ENG-W6A finds something.
+
+## The last round: its lines, and the shallows in paint (882f5717a)
+| What | Result |
+|---|---|
+| Story lines read whole, a phone's press (logs/lines-882f5717a.txt) | all of them 8 of 8, no word cut. Three more seeds: "just walking" 21 of 24, its three misses 4.8, 5.8 and 5.9 of 6 s |
+| Why two were not | on a fresh save "Flick up to hop up or over" cut into the jackfruit's line, and that one stood where "just walking" belongs. The hop is one bank sooner now (a step on the bank after the claws) and the jackfruit's line some steps later, only if the fruit flew |
+| Tried and thrown out | "just walking" after the fruit: whole in 8 of 8, and untrue: he sits 600 px or more behind, eating |
+| The shallows, the rings, the splash, the jackfruit and its root (ART-W6 a1caac9fa) | in, looked at both ways up (stills/the-shallows-upright.jpg, -sideways.jpg); frame time unchanged (11.3 / 11.2 ms, 18.1 / 18.2) |
+| Checks | types; 423 tests around it; 108 of 108 bots, nobody rescued; draw check 6-2, 6-6, 6-9; art check; generality. NOT RUN by me: the full suite |
 
 ## The evening round, after READ-1 and SCOUT-W6
 | What | Result |
@@ -177,6 +185,9 @@ Open: the mud's shape. artUse is red on eight World 5 pictures (the lead: not th
 - Play the whole level through the lines tool the hour it is laid: it found the ending nobody ever heard.
 - What a bot loses here is time under a hungry spear, not the number of trees: measure by beat before moving anything.
 - A stills tool that jumps him about shows cards where no player sees them. Check by walking there.
+
+- A line that reads whole in the wrong place is still wrong: look at what stands on the screen while it is up before counting it.
+- A bot that knows the way never tries the wall. Let one loose that only wants OUT.
 
 ## Hours and cost
 From 10:26 AM; laid whole and played end to end by 10:54 AM; the head to play at 12:18 PM. About $25.60 so far (get_session, 12:22 PM).
