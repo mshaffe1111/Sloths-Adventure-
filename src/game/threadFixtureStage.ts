@@ -88,8 +88,14 @@ import { litWordToyLayout, WORDS_TOY } from './direct/litWordHarness.ts'; // ENG
 import { LEVEL_76, WORDS_76, level76Layout } from './direct/level76.ts'; // (DIRECT-58)
 import { PALM_TOY, palmToyLayout } from './direct/palmHarness.ts'; // (DIRECT-58)
 import { TWO_BODIES_TOY, twoBodiesLayout } from './direct/twoBodiesHarness.ts';
+import { HEAVY_TOY, heavyLayout } from './direct/heavyHarness.ts'; // DIRECT-62
 import { DIG_TOY, digToyLayout } from './direct/digHarness.ts'; // ENG-W7DIG
 import { GOLEM_TOY, golemToyLayout } from './direct/golemHarness.ts';
+import { WAYS_TOY, waysToyLayout } from './direct/waysHarness.ts'; // ENG-W6MUD
+import { NINE_TOY, nineLayout } from './direct/nineHarness.ts'; // DIRECT-68
+import { FOOT_TOY, footLayout } from './direct/footHarness.ts'; // ENG-W78
+import { STAIR_TOY, stairLayout } from './direct/stairHarness.ts'; // ENG-W78
+import { GOLEM_RING_TOY, golemRingLayout } from './direct/golemRingHarness.ts'; // (DIRECT-65)
 import { SENTRY_TOY, sentryToyLayout } from './direct/sentryHarness.ts'; // ENG-W7SENTRY
 import { HEAD_TOY, HEADS_HARD, HEADS_TOY, headsHardLayout, headsToyLayout, headToyLayout } from './direct/headHarness.ts'; // ENG-W7HEAD
 import { SLAB_TOY, slabToyLayout } from './direct/slabHarness.ts'; // ENG-W7SENTRY
@@ -139,6 +145,7 @@ import { DOT_PLACE_TOY, dotPlaceToyLayout, DOT_PLACE_WORDS } from './direct/dotP
 import { LEAF_WORDS, PULL_TOY, pullToyLayout, ROOF_TOY, roofToyLayout } from './direct/roofLeafHarness.ts'; // (ENG-W6LEAF)
 import { CEILING_TOY, CEILING_WORDS, ceilingToyLayout } from './direct/ceilingHarness.ts'; // (ENG-W6LIGHTS)
 import { NIGHT_TREE_TOY, NIGHT_TREE_WORDS, nightTreeToyLayout } from './direct/nightTreeHarness.ts'; // (ENG-W6LIGHTS)
+import { CROWNS_TOY, layout73, WORDS_73 } from './direct/level73.ts'; // (DIRECT-61)
 import { CHAIR_WALL_TOY, CHAIR_WALL_WORDS, chairWallToyLayout } from './direct/chairWallHarness.ts'; // (ENG-W6LIGHTS)
 import { DEEP_TOY, DEEP_WORDS, deepToyLayout, DUG_TOY, DUG_WORDS, dugToyLayout, FALLEN_TOY, FALLEN_WORDS, fallenToyLayout } from './direct/dugHarness.ts'; // (ENG-W6LIGHTS)
 import { GLOW_TOY, GLOW_WORDS, glowToyLayout, REST_TOY, restToyLayout } from './direct/firefliesHarness.ts'; // (ENG-W6LIGHTS)
@@ -473,6 +480,8 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   pulltogether: { id: PULL_TOY, layout: pullToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...LEAF_WORDS.pull }, qa: true }, // (ENG-W6LEAF)
   ceiling: { id: CEILING_TOY, layout: ceilingToyLayout, from: '7-2', cfg: { asides: false, miniIndex: 2, objectiveType: 'sprint', ...CEILING_WORDS }, qa: true }, // (ENG-W6LIGHTS)
   'night-tree': { id: NIGHT_TREE_TOY, layout: nightTreeToyLayout, from: '8-8', cfg: { asides: false, miniIndex: 8, objectiveType: 'sprint', ...NIGHT_TREE_WORDS }, qa: true }, // (ENG-W6LIGHTS)
+  // (the whole of 7-3, till it takes its own number in the registry; DIRECT-61)
+  crowns: { id: CROWNS_TOY, layout: (s) => layout73(s), from: '7-3', cfg: { asides: false, miniIndex: 3, objectiveType: 'sprint', name: WORDS_73.name, description: WORDS_73.goal }, qa: true },
   'chair-wall': { id: CHAIR_WALL_TOY, layout: chairWallToyLayout, from: '7-3', cfg: { asides: false, miniIndex: 3, objectiveType: 'sprint', ...CHAIR_WALL_WORDS }, qa: true }, // (ENG-W6LIGHTS)
   'dug-falls': { id: FALLEN_TOY, layout: fallenToyLayout, from: '7-6', cfg: { asides: false, miniIndex: 6, objectiveType: 'sprint', ...FALLEN_WORDS }, qa: true }, // (ENG-W6LIGHTS)
   'dug-deep': { id: DEEP_TOY, layout: deepToyLayout, from: '7-6', cfg: { asides: false, miniIndex: 6, objectiveType: 'sprint', ...DEEP_WORDS }, qa: true }, // (ENG-W6LIGHTS)
@@ -559,9 +568,15 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   fists: { id: FIST_TOY, layout: (s) => fistToyLayout(s), from: '7-1', cfg: { asides: false } }, // (ENG-W6LEAF)
   // (ENG-W7DIG: the giant whose hand does what he did)
   golem: { id: GOLEM_TOY, layout: golemToyLayout, from: '7-1', cfg: { asides: false } },
+  // (DIRECT-65: the Golem's whole fight, on the live 7-10's own row: his level, his scenes after it)
+  golemring: { id: GOLEM_RING_TOY, layout: golemRingLayout, from: '7-10', cfg: { asides: false, miniIndex: 10, goalWords: 'Find out what the big one wants', newTalk: true } },
   head: { id: HEAD_TOY, layout: headToyLayout, from: '7-1', cfg: { asides: false } },
   heads: { id: HEADS_TOY, layout: headsToyLayout, from: '7-1', cfg: { asides: false } },
   'heads-hard': { id: HEADS_HARD, layout: (s) => headsHardLayout(s), from: '7-1', cfg: { asides: false } },
+  nine: { id: NINE_TOY, layout: nineLayout, from: '7-1', cfg: { asides: false, travel: 'up' } }, // (DIRECT-68: 7-8's storey 9 alone)
+  foot: { id: FOOT_TOY, layout: footLayout, from: '7-1', cfg: { asides: false, travel: 'up' } }, // (ENG-W78: the tower's storey 400 high)
+  stair: { id: STAIR_TOY, layout: stairLayout, from: '7-1', cfg: { asides: false, travel: 'up' } }, // (ENG-W78: a window he is taken up behind, and the last stair side by side)
+  ways: { id: WAYS_TOY, layout: waysToyLayout, from: '7-1', cfg: { asides: false, travel: 'up' } }, // (ENG-W6MUD: you go one way, he goes the other)
   sentry: { id: SENTRY_TOY, layout: sentryToyLayout, from: '7-1', cfg: { asides: false } },
   slab: { id: SLAB_TOY, layout: slabToyLayout, from: '7-1', cfg: { asides: false } },
   along: { id: ALONG_TOY, layout: alongToyLayout, from: '7-1', cfg: { asides: false } },
@@ -592,6 +607,8 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   brink: { id: BRINK_TOY, layout: brinkToyLayout, from: '7-1', cfg: { asides: false } },
   // (DIRECT-64: 7-1 whole, one road in gray; its door is back over the climb, so it travels up, as 6-4)
   road71: { id: LEVEL71_TOY, layout: (s) => build71(s), from: '7-1', cfg: { asides: false, travel: 'up' }, qa: true },
+  // (DIRECT-62: 7-7 whole, in gray)
+  heavy: { id: HEAVY_TOY, layout: (s) => heavyLayout(s), from: '7-1', cfg: { asides: false } },
 };
 /** may this build open this toy: every one in a DEV build, a `qa` one in the test link's build too; none in the shipped game */
 const opens = (t: { qa?: true } | undefined): boolean => !!t && (devBuild() || (!!t.qa && qaBuild()));

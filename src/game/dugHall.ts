@@ -80,6 +80,8 @@ export const FALLS = {
   beside: 100,
   /** a thumb that came down while it fell stops him this far short of that edge (px) */
   brink: 16,
+  /** and so long (s): a thumb held on takes him over then */
+  lip: 0.9,
   /** this near an edge he dug, facing it, the view sinks to show where he would land (px) */
   near: 230,
 } as const;
@@ -329,6 +331,12 @@ function slides(h: DugHall, s: DugHold, c: number, r: number, dt: number): numbe
   s.slide = Math.max(DUG.climb, Math.min(S.v, (s.slide ?? DUG.climb) + S.gain * dt, DUG.climb + S.ease * left));
   return s.slide;
 }
+/** hanging at x under the roof of row r in column c: the way to its nearest end with open shaft over it (up round the corner), 0: neither end has one */
+function upFrom(h: DugHall, c: number, r: number, x: number): -1 | 0 | 1 {
+  let best: -1 | 0 | 1 = 0, far = Infinity;
+  for (const d of [-1, 1] as const) for (let k = c; k >= 0 && k < dugCols(h) && !rockAt(h, k, r); k += d) if (!rockAt(h, k, r - 1)) { const at = Math.abs((d < 0 ? leftOf(h, k + 1) : leftOf(h, k)) - x); if (at < far) { far = at; best = d; } break; }
+  return best;
+}
 /** one frame of holding on: changes `s`, says where his feet are and whether he left it */
 export function dugStep(h: DugHall, s: DugHold, pad: DugPad, dt: number): DugPlace {
   if (pad.y !== 1) s.fresh = true;
@@ -354,6 +362,8 @@ export function dugStep(h: DugHall, s: DugHold, pad: DugPad, dt: number): DugPla
     if (s.under !== undefined && (s.fresh || s.under >= DUG.down)) return at('drop');
     // (a jump off a roof is only letting go of it: up there is nothing to leap to, and READ-1 pressed it and nothing came)
     if (pad.jump) return at('drop');
+    // (up held: to the nearest end of this roof that leads up, and round it. ENG-W6MUD climbed past a pocket of his own, took its roof, and "up" did nothing for 12 s)
+    if (pad.y < 0 && !pad.x) { const d = upFrom(h, colAt(h, s.hx), r, s.hx); if (d) pad = { ...pad, x: d, y: 0 }; }
     if (!pad.x) return at();
     const c = colAt(h, s.hx - pad.x * 0.01), X = face(h, c, pad.x), nx = s.hx + pad.x * CLAW.speed * dt;
     // (out by the way out: the roof over that is the level's own, how long nobody here knows. The hall's ends with the hall, and there he lets go: DIRECT-58, ENG-W7DIG)

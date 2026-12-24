@@ -8,9 +8,10 @@ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { Collectible, Platform } from '../types.ts';
 import { breathNow } from '../faceStone.ts';
-import { CHAIR, ChairWall, leavesUp, ledgeUp, newFallen, newLone, OTHER, peepSeat, orderOf, seatAt, seatEyes, startOf, stepFallen, stepLone, type ChairRow, type ChairWallRow, type FallenChair, type FallenChairRow, type LoneChair } from '../chairWall.ts';
+import { CHAIR, CHAIR_MOMENTS, ChairWall, HIS, leavesUp, ledgeUp, newFallen, newHis, newLone, OTHER, peepSeat, orderOf, PEEK, seatAt, seatEyes, startOf, stepFallen, stepHis, stepLone, type ChairRow, type ChairWallRow, type FallenChair, type FallenChairRow, type HisChair, type LoneChair } from '../chairWall.ts';
 import { drawChair, drawCarvingGlow, drawColumn, drawFallenChair, drawHollow, drawLedge, drawLoosePetal, drawSigh, drawWall, drawWave } from '../chairArt.ts';
 
+import { CEIL } from '../ceilingStone.ts';
 import { drawLeaving, isGone, KNOCKS, leaves, moodOf, stepLeaving, type Leaving } from '../chairLeaves.ts';
 
 /** a wall as the stage holds it: which picture fills each flight (-1: its order is in the row), its seats' platforms, and its petals */
@@ -39,15 +40,17 @@ export const layChair = (r: ChairRow, floors: ReadonlyArray<{ x0: number; x1: nu
 export const layFallenChair = (r: FallenChairRow, put: Put): FallenChairLaid => ({ ...r, seat: put({ x: r.x - CHAIR.w / 2, y: r.floor - CHAIR.fallen.h, width: CHAIR.w, height: CHAIR.lip }) });
 
 interface Fall { it: Collectible; x: number; at: number; lies: number }
-interface WallNow { laid: ChairWallLaid; run: ChairWall; seats: Platform[]; guest: Platform | undefined; petals: Array<Collectible | undefined>; falls: Fall[]; near: boolean; /** a way down: which have got up and gone */ went: boolean[]; /** how long he has been shown each flight whole (s) */ seen: number[]; /** the petals over the chairs hang */ hung: boolean }
+interface WallNow { laid: ChairWallLaid; run: ChairWall; seats: Platform[]; guest: Platform | undefined; petals: Array<Collectible | undefined>; falls: Fall[]; near: boolean; /** a way down: which have got up and gone */ went: boolean[]; /** how long he has been shown each flight whole (s) */ seen: number[]; /** the petals over the chairs hang */ turn: number; hung: boolean }
 
 export class ChairWallPiece implements StagePiece {
   readonly kind = 'chairWall';
   readonly layers: readonly PieceLayer[] = ['back', 'world'];
   readonly walls: WallNow[];
-  readonly lone: Array<{ laid: ChairLaid; run: LoneChair; seat: Platform; /** the way he went as he trod on it */ on: 1 | -1 }>;
+  readonly lone: Array<{ laid: ChairLaid; run: LoneChair; seat: Platform; /** the way he went as he trod on it */ on: 1 | -1; /** his own (chairWall.ts stepHis), and the wall whose animals look at him there */ his?: HisChair }>;
   readonly fallen: Array<{ laid: FallenChairLaid; run: FallenChair; seat: Platform; /** which side of it he pushes from this step */ side: -1 | 0 | 1 }>;
   /** the ones on their way: `of` whose seat it was */
+  /** who peeks, and how far: by the seat's platform */
+  private readonly peeks = new Map<number, { k: number; side: 1 | -1 }>();
   private readonly leaving: Array<Leaving & { of: object }> = [];
   private was: { x: number; y: number } | null = null;
   private dt = 1 / 30;
@@ -56,8 +59,8 @@ export class ChairWallPiece implements StagePiece {
 
   constructor(private readonly stage: GeneratedStage, easy: boolean) {
     const by = (id: number) => stage.platforms.find((q) => q.id === id) as Platform;
-    this.walls = (stage.chairWalls ?? []).map((laid) => ({ laid, run: new ChairWall(laid.row, easy), seats: laid.seats.map(by), guest: laid.guest < 0 ? undefined : by(laid.guest), petals: laid.petals.map((id) => stage.collectibles.find((q) => q.id === id)), falls: [], near: false, went: [], seen: [], hung: false }));
-    this.lone = (stage.loneChairs ?? []).map((laid) => ({ laid, run: newLone(), seat: by(laid.seat), on: 1 as const }));
+    this.walls = (stage.chairWalls ?? []).map((laid) => ({ laid, run: new ChairWall(laid.row, easy), seats: laid.seats.map(by), guest: laid.guest < 0 ? undefined : by(laid.guest), petals: laid.petals.map((id) => stage.collectibles.find((q) => q.id === id)), falls: [], near: false, went: [], seen: [], turn: 0, hung: false }));
+    this.lone = (stage.loneChairs ?? []).map((laid) => ({ laid, run: newLone(), seat: by(laid.seat), on: 1 as const, ...(laid.animal === null && laid.down !== undefined ? { his: newHis() } : {}) }));
     this.fallen = (stage.fallenChairs ?? []).map((laid) => ({ laid, run: newFallen(laid), seat: by(laid.seat), side: 0 }));
     for (const w of this.walls) this.place(w);
     for (const l of this.lone) l.seat.broken = false;
@@ -72,12 +75,12 @@ export class ChairWallPiece implements StagePiece {
       const c = w.run.order[i];
       if (c === null) { q.broken = true; return; }
       q.x = seatAt(w.laid.row, i, c).x - CHAIR.w / 2;
-      q.broken = w.run.seats[i].k < CHAIR.solid;
+      q.broken = !w.run.carries(i);
     });
     // (the other one's: its own column, in the row of the question)
     const g = w.run.guestAt, c = g ? w.run.order[g.other] : null;
     if (!w.guest) return;
-    w.guest.broken = !g || c === null || w.run.guest.k < CHAIR.solid;
+    w.guest.broken = !g || c === null || !w.run.carries(OTHER);
     if (g && c !== null) { const q = seatAt(w.laid.row, g.at, c); w.guest.x = q.x - CHAIR.w / 2; w.guest.y = q.y; }
   }
 
@@ -93,7 +96,7 @@ export class ChairWallPiece implements StagePiece {
         if (e.what === 'eyes') { sound.playStoneHears(); this.loose(w, e.seat, host.t); }
         else if (e.what === 'trod') { if (r.mode === 'goes') sound.playStoneHears(); }
         else if (e.what === 'asks') sound.playStoneHears();
-        else if (e.what === 'notme') sound.playStoneSigh();
+        else if (e.what === 'notme') { sound.playStoneSigh(); if (w.run.wrong.reduce((a, b) => a + b, 0) === 3) host.moment?.(CHAIR_MOMENTS.wrong3); }
         else if (e.what === 'right') { if (r.mode === 'asks' && e.seat % CHAIR.cols) sound.playFlowerPickup(e.seat % CHAIR.cols); }
         // (the wrong one goes in with its sigh and no thud over it)
         else if (e.what === 'out' || (e.what === 'in' && !leavesUp(r) && !ev.some((q) => q.what === 'notme'))) sound.playRock();
@@ -120,6 +123,7 @@ export class ChairWallPiece implements StagePiece {
       if (r.petals && !w.hung && w.run.phase === 'open') { w.hung = true; w.petals.forEach((it, i) => { if (it) { const q = seatAt(r, i, w.run.order[i]!); it.x = q.x; it.y = q.y - PETAL.over; it.collected = false; } }); }
     });
     for (const l of this.lone) {
+      if (l.his) { this.his(l, l.his, dt, host, on === l.laid.seat, breath); continue; }
       const rides = on === l.laid.seat, low = l.run.low, e = stepLone(l.run, l.laid, dt, rides, breath, l.laid.animal === null, p.grounded && !this.lone.some((q) => q.laid.seat === on) && !this.walls.some((w) => w.laid.seats.includes(on)) && Math.abs(p.y - l.laid.y) < 200);
       if (e) { this.log.push({ t: host.t, wall: -1, what: e, seat: this.lone.indexOf(l) }); if (e === 'trod') { sound.playStoneHears(); l.on = p.vx < 0 ? -1 : 1; } else if (e === 'in' && l.laid.down === undefined && l.laid.animal !== null) this.goes(l, animalOf(l.laid.animal), l.laid.x, l.laid.y, l.on > 0 ? -1 : 1, l.laid.water, l.laid.foot); else { sound.playRock(); this.stays(l); } }
       if (l.laid.animal !== null && l.laid.down === undefined) this.knock(animalOf(l.laid.animal), l.run.seat.trod, dt, breath);
@@ -136,9 +140,48 @@ export class ChairWallPiece implements StagePiece {
       if (s.mode === 'up') { f.seat.x = s.x - CHAIR.w / 2; f.seat.y = f.laid.floor - CHAIR.fallen.seat; }
       f.seat.broken = s.mode === 'gets';
     }
+    this.peek(dt, host, on);
     for (const l of [...this.leaving]) { if (stepLeaving(l, dt)) { if (l.wet) sound.playSplash(1); else sound.playLand(0.3); } if (isGone(l)) this.leaving.splice(this.leaving.indexOf(l), 1); }
     this.dt = dt;
     this.was = { x: p.x, y: p.y };
+  }
+  /** HE SITS: all of the wall he came up by open their eyes and turn to him in one step; a breath, and down it goes with him */
+  private his(l: { laid: ChairLaid; seat: Platform }, h: HisChair, dt: number, host: PieceHost, rides: boolean, breath: number) {
+    const p = host.player, low = h.low, x = l.laid.x;
+    rides ||= !h.there && p.grounded && Math.abs(p.y - l.seat.y) < 1.5 && Math.abs(p.x - x) <= HIS.beside;
+    const e = stepHis(h, l.laid.down!, dt, rides, p.vx, breath, p.x - x), w = this.walls.find((q) => q.laid.row.beyond?.x === l.laid.x && q.laid.row.beyond.y === l.laid.y);
+    if (e) { this.log.push({ t: host.t, wall: -1, what: e, seat: this.lone.findIndex((q) => q.laid === l.laid) }); if (e === 'sits') sound.playStoneHears(); else if (e === 'sinks') sound.playPuzzle('lift'); else { sound.playLand(0.5); host.shake(0.08); } }
+    if (w && e === 'sits') w.run.sit(true); else if (w?.run.looks && !rides) w.run.sit(false);
+    if (w) w.turn = Math.max(0, Math.min(1, w.turn + (w.run.looks ? dt / 0.22 : -dt / 0.3)));
+    l.seat.y = l.laid.y + h.low;
+    if (rides) p.y += h.low - low;
+    // (he sits: to its middle, and stays there while it goes)
+    if (rides && h.sat > 0 && !h.there) {
+      const d = x - p.x, to = Math.sign(d) * Math.min(Math.abs(d), HIS.settle * dt);
+      if (h.went > 0) { p.vx = 0; if (Math.abs(d) > HIS.mid) p.x += to; } else if (!host.steer) p.x += to;
+    }
+    l.seat.broken = false;
+    // (all ten and he, for as long as the breath is)
+    if (w && w.run.looks && h.went === 0) { const r = w.laid.row, box = { x0: r.x - 24, x1: l.laid.x + CHAIR.w, y0: l.laid.y - 104, y1: r.floor - CHAIR.row + CHAIR.lip }; host.frame(box); host.focus(box); }
+  }
+  /** the chairs on his way over and down, in the order he comes to them: the ones alone before a wall down, then its own from the last he sat down; and who peeks now */
+  private peek(dt: number, host: PieceHost, on: number) {
+    const p = host.player, way: Array<{ id: number; x: number; y: number; out: boolean }> = [], alone = this.lone.filter((l) => l.laid.animal !== null && l.laid.down === undefined);
+    let who: (typeof way)[number] | undefined;
+    const put = (l: (typeof alone)[number]) => way.push({ id: l.laid.seat, x: l.laid.x, y: l.laid.y, out: l.run.seat.k === 1 && l.run.seat.trod < 0 });
+    for (const w of this.walls) {
+      if (!leavesUp(w.laid.row) || w.run.phase !== 'open') continue;
+      const d = w.laid.on ?? 1, r = w.laid.row;
+      for (const l of alone.filter((q) => (r.x - q.laid.x) * d > 0 && !way.some((o) => o.id === q.laid.seat)).sort((a, b) => (a.laid.x - b.laid.x) * d)) put(l);
+      for (let i = w.run.n - 1; i >= 0; i--) { const q = seatAt(r, i, w.run.order[i]!), s = w.run.seats[i]; way.push({ id: w.laid.seats[i], ...q, out: s.k === 1 && s.trod < 0 && !s.gone }); }
+      // (which one he is on; on plain ground, the one before the first that is still ahead of him)
+      let at = way.findIndex((q) => q.id === on);
+      if (at < 0 && p.grounded) { const next = way.findIndex((q) => (q.x - p.x) * d > 0 && Math.abs(q.y - p.y) < 130); at = next < 0 ? -9 : next - 1; } else if (at < 0) at = -9;
+      const two = way[at + 2];
+      if (two && two.out && Math.hypot(two.x - p.x, two.y - p.y) < PEEK.far) who = two;
+    }
+    if (who && !this.peeks.has(who.id)) this.peeks.set(who.id, { k: 0, side: p.x < who.x ? -1 : 1 });
+    for (const [id, q] of this.peeks) { q.k = id === who?.id ? Math.min(1, q.k + dt / PEEK.up) : q.k - dt / PEEK.down; if (q.k <= 0) this.peeks.delete(id); }
   }
   private goes(of: object, animal: number, x: number, y: number, side: 1 | -1, water: number | undefined, floor: number) { this.stays(of); this.leaving.push({ ...leaves(animal, x, y, side, water ?? floor, water !== undefined), of }); sound.playWhoosh(); }
   /** its chair is whole again: nobody is on his way from it any more */
@@ -199,11 +242,11 @@ export class ChairWallPiece implements StagePiece {
   /** put back at a flag: his order stays; every chair is whole; what has fallen lies there */
   respawn() {
     for (const w of this.walls) { w.run.respawn(); this.place(w); }
-    for (const l of this.lone) { l.run = newLone(); l.seat.y = l.laid.y; l.seat.broken = false; }
+    for (const l of this.lone) { if (l.his) l.his = newHis(); l.run = newLone(); l.seat.y = l.laid.y; l.seat.broken = false; }
     // (one on its back that is up stays up)
     for (const f of this.fallen) if (f.run.mode === 'waits') f.run = newFallen(f.laid);
     for (const w of this.walls) w.went = [];
-    this.leaving.length = 0;
+    this.leaving.length = 0; this.peeks.clear();
     this.was = null;
   }
 
@@ -223,8 +266,8 @@ export class ChairWallPiece implements StagePiece {
         // (an animal is only ever in one place: the other one of a question has left its stone empty)
         if (w.run.guestAt?.other === i && s.k <= 0) return;
         const q = seatAt(r, i, c);
-        if (leavesUp(r)) { if (s.gone) drawHollow(ctx, q.x, q.y); else drawChair(ctx, q.x, q.y, animalOf(i), s.k, s.blink > 0 ? 0 : s.eyes, p, s, 0, undefined, { one: true, ...moodOf(animalOf(i), (s.trod - breath) / CHAIR.droop + 1, s.side) }); return; }
-        drawChair(ctx, q.x, q.y, animalOf(i), s.k, seatEyes(s, breath), p, s, s.trod >= breath - CHAIR.droop ? Math.sin(s.trod * 60) : 0);
+        if (leavesUp(r)) { if (s.gone) drawHollow(ctx, q.x, q.y); else drawChair(ctx, q.x, q.y, animalOf(i), s.k, s.blink > 0 ? 0 : s.eyes, p, s, 0, undefined, { one: true, ...moodOf(animalOf(i), (s.trod - breath) / CHAIR.droop + 1, s.side), peek: this.peeks.get(w.laid.seats[i]) }); return; }
+        drawChair(ctx, q.x, q.y, animalOf(i), s.k, seatEyes(s, breath), p, s, s.trod >= breath - CHAIR.droop ? Math.sin(s.trod * 60) : 0, undefined, w.turn > 0 ? { peek: { k: w.turn, side: p.x < q.x ? -1 : 1 } } : undefined);
         if (w.run.waves(i) && s.eyes > 0.5) drawWave(ctx, q.x, q.y, s.k, host.t);
       });
       const g = w.run.guestAt, gc = g ? w.run.order[g.other] : null;
@@ -234,8 +277,8 @@ export class ChairWallPiece implements StagePiece {
     }
     for (const l of this.lone) if (l.laid.x > x0 && l.laid.x < x1) {
       const s = l.run.seat;
-      if (l.laid.animal !== null && l.laid.down === undefined) { const a = animalOf(l.laid.animal); if (s.gone) drawColumn(ctx, l.laid.x, l.laid.y, l.laid.foot); else drawChair(ctx, l.laid.x, l.laid.y, a, s.k, s.eyes, p, s, 0, l.laid.foot, { one: true, ...moodOf(a, (s.trod - breath) / CHAIR.droop + 1, s.side) }); continue; }
-      drawChair(ctx, l.laid.x, l.laid.y + l.run.low, l.laid.animal === null ? null : animalOf(l.laid.animal), s.k, seatEyes(s, breath), p, s, l.laid.down === undefined && s.trod >= breath - CHAIR.droop ? Math.sin(s.trod * 60) : 0, l.laid.foot);
+      if (l.laid.animal !== null && l.laid.down === undefined) { const a = animalOf(l.laid.animal); if (s.gone) drawColumn(ctx, l.laid.x, l.laid.y, l.laid.foot); else drawChair(ctx, l.laid.x, l.laid.y, a, s.k, s.eyes, p, s, 0, l.laid.foot, { one: true, ...moodOf(a, (s.trod - breath) / CHAIR.droop + 1, s.side), peek: this.peeks.get(l.laid.seat) }); continue; }
+      drawChair(ctx, l.laid.x, l.laid.y + (l.his?.low ?? l.run.low), l.laid.animal === null ? null : animalOf(l.laid.animal), s.k, seatEyes(s, breath), p, s, l.laid.down === undefined && s.trod >= breath - CHAIR.droop ? Math.sin(s.trod * 60) : 0, l.laid.foot);
     }
     for (const f of this.fallen) if (f.laid.x > x0 && f.laid.x < x1) drawFallenChair(ctx, f.laid, f.run, p);
     for (const l of this.leaving) if (l.x > x0 - 200 && l.x < x1 + 200) drawLeaving(ctx, l, p);

@@ -32,7 +32,7 @@ export function hand76(r: Seen76, set: Setting, who: Who, seed: number, { leaf =
   const over76 = (x: number) => solid.some((q) => !q.broken && x > q.x - 34 && x < q.x + q.width + 12);
   // (a foot still on it, his middle already past its end: he is at the very edge, not on ground without one)
   const edge = (x: number) => { const on = solid.find((q) => !q.broken && x >= q.x && x <= q.x + q.width) ?? solid.find((q) => !q.broken && r.p.grounded && x > q.x && x <= q.x + q.width + 19); return on ? Math.max(0, on.x + on.width - x) : 999; };
-  const late = HANDS[who].late, face = e.pieces.find((q) => q.kind === 'face') as unknown as FacePiece, palm = r.platforms.find((q) => q.id === face.rows[0].stone)!, tries: Record<number, number> = {};
+  const late = HANDS[who].late, face = e.pieces.find((q) => q.kind === 'face') as unknown as FacePiece, palm = r.platforms.find((q) => q.id === face.rows.at(-1)!.stone)!, tries: Record<number, number> = {};
   let rs = seed * 7919 + 13; const rnd = () => (rs = (Math.imul(rs, 1664525) + 1013904223) >>> 0) / 4294967296;
   let misses = 0, on76 = -1, go = 0, over = 0, jumps = 0, flick = 0, dare = 0, trod = NaN, lag = 0, wait = -1, second = true;
   let storey = 0, up = -99, hold = 0, since = 0, tile = -1, stuck = 0, lx = 0, f = -1, hp = NaN, x0 = 0;
@@ -52,7 +52,7 @@ export function hand76(r: Seen76, set: Setting, who: Who, seed: number, { leaf =
         const last = n === d.tiles - 1, runs = first === 'runs' && misses === 0;
         if (n >= 0 && n !== on76) { on76 = n; go = CRACK.hold * 0.62 + rnd() * late; over = rnd() * late * 0.5 * 285; jumps = 0; flick = 0; dare = CRACK.hold - 0.3 + rnd() * late; }
         if (e.standingOnId === palm.id || p.x > P.end || p.y < P.F - 400) pad = { right: true };
-        else if (p.x < P.a + 60 && n < 0) { pad = { right: p.x < P.a + 41 || (e.standingOnId === face.rows[0].ask && r.t - trod > 0.1 + lag) }; if (e.standingOnId === face.rows[0].ask) { if (Number.isNaN(trod)) { trod = r.t; lag = rnd() * late * 0.5; } } else { trod = NaN; on76 = -1; } }
+        else if (p.x < P.a + 60 && n < 0) { pad = { right: p.x < P.a + 41 || (e.standingOnId === face.rows.at(-1)!.ask && r.t - trod > 0.1 + lag) }; if (e.standingOnId === face.rows.at(-1)!.ask) { if (Number.isNaN(trod)) { trod = r.t; lag = rnd() * late * 0.5; } } else { trod = NaN; on76 = -1; } }
         else if (n >= 0 || p.y < P.F + 200) pad = { right: runs ? p.x < P.end - 24 : (n >= 0 && r.t - since > go && !last) || p.x < Math.min(P.end - 24, P.b + (Math.max(0, on76) + 0.5) * d.tile + over - 14) };
         if (leaf && !runs && on76 === d.tiles - 1 && p.y > P.F - 230 && palm.y > P.F - 40) {
           flick += 1 / 30;
@@ -85,16 +85,19 @@ export function hand76(r: Seen76, set: Setting, who: Who, seed: number, { leaf =
     return pad;
   } };
 }
-export function play76(set: Setting, who: Who, seed: number, cap = 400, /** how he plays the last floor: his leaf at the end or not, and whether he runs straight on the first time, not knowing */ { leaf = true, first = 'knows' }: { leaf?: boolean; first?: 'knows' | 'runs' } = {}, /** begin at this beat (from 0) instead of the start */ from?: number): Whole76 {
+export function play76(set: Setting, who: Who, seed: number, cap = 400, /** how he plays the last floor: his leaf at the end or not, and whether he runs straight on the first time, not knowing */ { leaf = true, first = 'knows' }: { leaf?: boolean; first?: 'knows' | 'runs' } = {}, /** begin at this beat (from 0) instead of the start */ from?: number, /** what he does comes this many frames late, as by a finger on the page (2 to 4 there: level76play.mjs `why`) */ late = 0): Whole76 {
   const r = chairToy(LEVEL_76, level76Layout, set), hand = hand76(r, set, who, seed, { leaf, first }), e = r.e as unknown as { pieces: Array<{ kind: string }>; exitOn: boolean; isGameOver: boolean; standingOnId: number; statHeartsLost: number }, M = MARKS_76[set], pics = e.pieces.find((q) => q.kind === 'picture') as unknown as PicturePiece;
   // (the engine's own losing of a life, which the headless play stands in for: without it his last heart falls on for ever)
   delete (r.e as unknown as { loseLife?: unknown }).loseLife;
   const beats: Whole76['beats'] = [], trace: string[] = [];
   if (from !== undefined) r.stand(M.beats[from].x0 + 60, M.beats[from].y);
+  const queue: Pad[] = [];
   let f = 0;
   for (; f < cap * 30 && !e.exitOn && !e.isGameOver; f++) {
     const p = r.p;
-    const pad = hand.pad();
+    queue.push(hand.pad());
+    // (his pictures he plays without it: there the way held is all that counts)
+    const pad = pics.run ? queue.splice(0).at(-1)! : queue.length > late ? queue.shift()! : {};
     r.frame(pad);
     if (from !== undefined && f % 6 === 0) trace.push(`${(f / 30).toFixed(1)} x ${(p.x - M.beats[from].x0).toFixed(0)} up ${(M.beats[from].y - p.y).toFixed(0)} hp ${p.hp} on ${e.standingOnId} ${JSON.stringify(pad)}`);
     const at = M.beats.findLastIndex((q) => r.p.x >= q.x0 - 95);

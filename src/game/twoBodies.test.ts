@@ -140,7 +140,7 @@ test('what a level may not lay, in words', () => {
   assert.match(bad({}, [...floors, { x0: 900, x1: 1100, y: 680 }]), /lies over their vine/);
   assert.match(bad({}, [...floors, { x0: 1500, x1: 1700, y: 1300 }]), /a step past them/);
   // (and the lay asks it)
-  assert.throws(() => chairToy('7-97', (s) => { const l = twoBodiesLayout(s); return { ...l, beats: l.beats.map((b) => ({ ...b, twoBodies: { ...b.twoBodies!, sky: B.sky + 60 } })) } as DirectLayout; }, 'normal'), /px over their floor: 1010/);
+  assert.throws(() => chairToy('7-47', (s) => { const l = twoBodiesLayout(s); return { ...l, beats: l.beats.map((b) => ({ ...b, twoBodies: { ...b.twoBodies!, sky: B.sky + 60 } })) } as DirectLayout; }, 'normal'), /px over their floor: 1010/);
 });
 
 test('in the engine: any hand brings both home, whichever first, and climbs out, on both settings; one that dawdles 6 s on both palms and at the foot of the vine too, for they are taken from nobody; nobody is hurt', () => {

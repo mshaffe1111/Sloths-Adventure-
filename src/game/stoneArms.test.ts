@@ -10,7 +10,7 @@ import { chairToy } from './direct/chairsToy.ts';
 import { BRINK_TOY, brinkRooms } from './direct/brinkHarness.ts';
 import { ARMS_77 } from './direct/rooms77.ts';
 import { rollerFaults } from './roller.ts';
-import { ARMS, clearOf, newArmsRun, palmAt, stepArms } from './stoneArms.ts';
+import { ARMS, armsView, clearOf, newArmsRun, palmAt, stepArms } from './stoneArms.ts';
 import { leftHand } from './stoneArmsArt.ts';
 import type { RollerPiece } from './pieces/rollerPiece.ts';
 
@@ -27,7 +27,7 @@ function away(s: 'normal' | 'easy') {
   const trail: string[] = [];
   for (let k = 0; k < 4; k++) sim.frame({});
   p.x = X + 73; run(R, () => r.loose); sim.frame({ right: true, press: true, jump: true }); run({ right: true, jump: true }, () => p.grounded, 2); run(R, () => p.x > X + 806); run({}, () => r.phase === 'in'); run({}, () => piece.ways[0].k >= 1);
-  assert.equal(r.gone, false); Object.assign(p, { x: r.x - 21, vx: 0 }); run(R, () => r.loose, 9); run({}, () => Math.abs(p.vx) < 1);
+  assert.equal(r.gone, false); assert.ok(!(piece.nose.t >= 0)); Object.assign(p, { x: r.x - 21, vx: 0 }); run(R, () => r.loose, 9); assert.ok(!(piece.nose.t >= 0), 'here he lets it go, he does not fall'); run({}, () => Math.abs(p.vx) < 1);
   return { sim, p, piece, q, r, a, o, l, put, run, t0: sim.t };
 }
 
@@ -101,4 +101,16 @@ for (const s of BOTH) test(`${s}: the curtain: whole till he has come past it, t
 test('a hand laid wrong is refused', () => {
   const b = brinkRooms([ARMS_77]).beats[0], row = b.rollers![0]; assert.deepEqual(rollerFaults(row, b.floors!), []);
   assert.match(rollerFaults({ ...row, edges: { ...row.edges!, arms: { ...row.edges!.arms!, way: { ...row.edges!.arms!.way, y1: row.edges!.arms!.way.y0 } } } }, b.floors!).join(' '), /it goes down/);
+});
+
+test('held sideways, the picture comes in on the hands from the bump till one has closed, then goes back in time for the word; he walks off, and it goes back at once; upright it never moves', () => {
+  const { a, o, l } = away('normal'), up = (q: { y0: number }) => a.floor - q.y0, him = a.x + 100; assert.ok(l); Object.assign(o, newArmsRun());
+  const see = (home = true, wide = true, x = him) => armsView(a, o, x, home, wide);
+  assert.equal(up(see(false)), ARMS.view.up, 'before the bump'); assert.equal(see(false).rate, undefined);
+  assert.equal(up(see()), ARMS.close.up); Object.assign(o, { still: 2, lift: 0.5 }); assert.equal(up(see()), ARMS.close.up, 'while the hand comes over'); assert.equal((see().x0 + see().x1) / 2, a.x, 'the hollow in the middle');
+  assert.equal(up(see(true, true, a.x - 260)), ARMS.view.up, 'he walked off'); assert.equal(see(true, true, a.x - 260).rate, ARMS.close.out);
+  for (const lift of [0, 0.5, 1]) { o.lift = lift; assert.deepEqual(see(true, false), see(false, false), 'upright'); }
+  Object.assign(o, { lift: 1, shut: 0.03 }); assert.equal(up(see()), ARMS.view.up); assert.equal(see().rate, ARMS.close.out);
+  // (as the word lights the slab is as good as whole in the picture: what is left of the way after ARMS.word s at that speed)
+  assert.ok(Math.exp(-ARMS.close.out * ARMS.word) < 0.08); assert.ok(1 - Math.exp(-ARMS.close.in * 1) > 0.94, 'in, within a second');
 });

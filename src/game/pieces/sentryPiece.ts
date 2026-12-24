@@ -5,6 +5,7 @@
  */
 import { dentsOf, HEAVY, HeavyHall, type HeavyLaid, type HeavyWhat } from '../heavyHall.ts';
 import { drawDoorway, drawHallDoor, drawHallPetal, drawPlate, drawTile } from '../heavyHallArt.ts';
+import { keepThanks } from '../friendThanked.ts';
 import type { Platform } from '../types.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { sound } from '../audio.ts';
@@ -52,7 +53,7 @@ export class SentryPiece implements StagePiece {
       const m = this.men.men[e.who], id = m.row.id; say(e.what, e.who);
       if (e.what === 'heard') sound.playStoneHears();
       else if (e.what === 'opens') { sound.playPuzzle('lift'); if (id) host.moment?.(`sentry:awake:${id}`); }
-      else if (e.what === 'thanked') { if (id) host.moment?.(`sentry:thanked:${id}`); }
+      else if (e.what === 'thanked') { if (m.row.keeps) keepThanks(); if (id) host.moment?.(`sentry:thanked:${id}`); }
       else if (e.what === 'shivers') sound.playCrumble();
       else if (e.what === 'taps') sound.playStoneHears();
       else if (e.what === 'petal') { this.petals.push({ x: m.x, y: m.y - 80, vy: -150, t: 0, got: false }); sound.playPuzzle('lift'); }
@@ -137,7 +138,7 @@ export class SentryPiece implements StagePiece {
   private drawLeft(ctx: CanvasRenderingContext2D, host: PieceHost) {
     const v = host.view, seen = { [-1]: 0, [1]: 0 };
     for (const { m, side } of this.behind(v)) {
-      const k = 1 / v.zoom, y = Math.max(150 * k, Math.min(v.h - 120 * k, this.hall!.row.plate.floor - v.y - 74 * k)), n = (40 + 60 * seen[side]++) * k, x = side < 0 ? n : v.w - n; drawWindow(ctx, m, x, y, side, host.t, k);
+      const k = 1 / v.zoom, at = seen[side]++, up = v.h > v.w ? 1 : 0, y = Math.max(150 * k, Math.min(v.h - 120 * k, this.hall!.row.plate.floor - v.y - 74 * k)) - up * at * 66 * k, n = (40 + (up ? 0 : 72 * at)) * k /* (a window is 54 across, and its point 10 more. Upright one over the other at the edge: beside it the second one lay on his face, DIRECT-63) */, x = side < 0 ? n : v.w - n; drawWindow(ctx, m, x, y, side, host.t, k);
     }
   }
   /** (as he opens his eyes and lifts his moss he is drawn over Pokey: that is the second to see him in) */

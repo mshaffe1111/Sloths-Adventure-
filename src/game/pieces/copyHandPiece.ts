@@ -4,9 +4,11 @@
  * is heard (audio/stoneBreath.ts, ENG-W6MUD's): one breath in, however many things he does in it, out as the last of them lands. NAMED STAND-INS, code-drawn, for a gray toy.
  */
 import { sound } from '../audio.ts';
+import { drawHallSides } from '../hallSides.ts';
 import { breathNow } from '../faceStone.ts';
 import { askIdle } from '../heroClips.ts';
 import { COPY, CopyHand, type CopyRow } from '../copyHand.ts';
+import { loadGolemHand, paintedArm, paintedHand } from '../golemHandArt.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 
 const C = { hall: '#2b2f38', post: '#323742', far: '#525966', body: '#5d6470', brow: '#6d7582', ink: '#3a3f49', dark: '#23262d', eye: '#ffd98a', glint: '#fff6dc', floor: '#777f8c', edge: '#9aa2ae', slab: '#a0a8b4', hand: '#8b93a0', arm: '#737c89', arm2: '#5c6470', moss: '#6f8069', dust: '#c3c9d2', vine: '#7f9468', leaf: '#94ab78' } as const;
@@ -52,6 +54,7 @@ export class CopyHandPiece implements StagePiece {
   private ground(x: number) { return this.low.reduce((a, q) => (!q.broken && x >= q.x && x <= q.x + q.width ? Math.min(a, q.y) : a), this.row.floor); }
 
   constructor(private readonly row: CopyRow, easy: boolean, host: PieceHost) {
+    loadGolemHand('awake');
     this.low = host.platforms.filter((q) => q.type === 'solid' && q.y > row.floor - 60 && q.y < row.floor && q.x + q.width > row.x0 && q.x < row.x1);
     this.it = new CopyHand(row, breathNow(easy), (x) => this.ground(x), CopyHandPiece.off);
   }
@@ -164,18 +167,24 @@ export class CopyHandPiece implements StagePiece {
     ctx.fillStyle = C.floor; ctx.fillRect(x0, F, w, h);
     ctx.fillStyle = C.edge; ctx.fillRect(x0, F, w, 5);
     for (const q of host.platforms) if (q.type === 'solid' && !q.broken && q.y < F && q.x < R.x1 && q.x + q.width > R.x0) { ctx.fillStyle = C.slab; ctx.beginPath(); ctx.moveTo(q.x - 10, q.y + q.height); ctx.lineTo(q.x + 3, q.y); ctx.lineTo(q.x + q.width - 3, q.y); ctx.lineTo(q.x + q.width + 10, q.y + q.height); ctx.fill(); }
-    ctx.fillStyle = C.post; ctx.fillRect(x0, y0, R.x0 - x0, F - y0 + 5); ctx.fillRect(R.x1, y0, x0 + w - R.x1, F - y0 + 5);
+    if (!drawHallSides(ctx, R.x0, R.x1, F, x0, x0 + w, y0, y0 + h)) { ctx.fillStyle = C.post; ctx.fillRect(x0, y0, R.x0 - x0, F - y0 + 5); ctx.fillRect(R.x1, y0, x0 + w - R.x1, F - y0 + 5); }
     ctx.fillStyle = C.ink; ctx.fillRect(R.x0 - 6, y0, 6, F - y0); ctx.fillRect(R.x1, y0, 6, F - y0);
-    if (R.vine) {
-      const { x, high } = R.vine;
-      ctx.strokeStyle = C.vine; ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(x, F); for (let y = 0; y <= high; y += 20) ctx.lineTo(x + Math.sin(y * 0.06) * 4, F - y); ctx.stroke();
-      ctx.fillStyle = C.leaf; for (let y = 18; y < high; y += 30) for (const s of [-1, 1]) { ctx.beginPath(); ctx.ellipse(x + s * 12, F - y - (s > 0 ? 12 : 0), 10, 5, s * 0.5, 0, 7); ctx.fill(); }
-    }
+    if (!this.vineOver) this.drawVine(ctx);
     // HIS PRINTS: each burns down for exactly one breath, and when it is out the hand is there
     for (const q of it.prints) {
       const k = Math.max(0, (q.at - it.t) / it.breath), px = q.k === 'punch' ? q.x + q.f * COPY.fist : q.x;
       ctx.strokeStyle = C.eye; ctx.lineWidth = 5; ctx.globalAlpha = 0.95; ctx.beginPath(); ctx.ellipse(px, q.y + 8, 9 + 36 * k, 3 + 8 * k, 0, 0, 7); ctx.stroke();
       ctx.globalAlpha = 0.35; ctx.fillStyle = C.eye; ctx.beginPath(); ctx.ellipse(px, q.y + 8, 9 + 36 * k, 3 + 8 * k, 0, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
+    }
+  }
+  /** a piece laid over this one draws the vine itself, over what it adds (DIRECT-65: his shoulder hid it) */
+  protected readonly vineOver: boolean = false;
+  protected drawVine(ctx: CanvasRenderingContext2D) {
+    const R = this.row, F = R.floor;
+    if (R.vine) {
+      const { x, high } = R.vine;
+      ctx.strokeStyle = C.vine; ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(x, F); for (let y = 0; y <= high; y += 20) ctx.lineTo(x + Math.sin(y * 0.06) * 4, F - y); ctx.stroke();
+      ctx.fillStyle = C.leaf; for (let y = 18; y < high; y += 30) for (const s of [-1, 1]) { ctx.beginPath(); ctx.ellipse(x + s * 12, F - y - (s > 0 ? 12 : 0), 10, 5, s * 0.5, 0, 7); ctx.fill(); }
     }
   }
   /** how much bigger than in a sideways view he is, how much higher his head, and how far it is to the left (px): the hand going up the vine has the wall behind it, not his face (the lead, 12-23) */
@@ -188,13 +197,17 @@ export class CopyHandPiece implements StagePiece {
   private drawArm(ctx: CanvasRenderingContext2D, host: PieceHost) {
     const it = this.it, H = it.hand, R = this.row, F = R.floor, mid = (R.x0 + R.x1) / 2, a = H.x, b = H.y - H.up, l = a < mid ? -1 : 1, { k, lift } = this.sized(host), sh = [mid + l * 190, F - 158 * k - lift * 0.6 + (b - F) * 0.2] as const;
     const { line, both } = pens(ctx);
-    if (it.awake <= 0) { both([[a + 34, b - 16], [a + 104, b - 40], sh], 34, C.arm); return; }
+    if (it.awake <= 0) { if (paintedArm(ctx, [a + 34, b - 16], [a + 104, b - 40], sh)) return; both([[a + 34, b - 16], [a + 104, b - 40], sh], 34, C.arm); return; }
     // (turning over and up: it comes up out of that)
     const rise = it.awake * it.awake * (3 - 2 * it.awake), up = 92 * rise + 16 * (1 - rise), elbow = [a + l * 34, (b + F) / 2 - 146 + (F - b) * 0.1 - lift * 0.3] as const, w = H.act === 'climb' ? 70 : H.act === 'scratch' ? 22 : up;
+    // (the carved arm ends at his fist, which is thrown out before him)
+    const back = 1 - H.k, end: readonly [number, number] = H.act === 'punch' && H.k > 0 ? [a - H.f * (back * 62 + 10), b - 68 - back * 34] : [a, b - w];
+    if (paintedArm(ctx, end, elbow, sh)) return;
     both([[a, b - w], elbow, sh], 38, C.arm); line([elbow, sh], 34, C.arm2); line([[a, b - w], elbow], 34, C.arm);
   }
   private drawHand(ctx: CanvasRenderingContext2D) {
     const it = this.it, H = it.hand, a = H.x, b = H.y - H.up, f = H.f, R = this.row, { line, both } = pens(ctx);
+    if (this.carved(ctx)) return;
     const round = (x: number, y: number, w: number, h: number, r: number) => { ctx.fillStyle = C.hand; ctx.strokeStyle = C.ink; ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.fill(); ctx.stroke(); };
     if (it.awake <= 0) {
       // palm up on the floor, as it lay in 7-6: four fingers loosely open
@@ -232,6 +245,16 @@ export class CopyHandPiece implements StagePiece {
     }
     // ONE FINGER UP: it will remember that
     if (it.finger < 0.7) both([[a + f * 26, b - 84], [a + f * 33, b - 134]], 14, '#b3bac5'); else both([[a + f * 24, b - 72], [a + f * 42, b - 62]], 13, C.hand);
+  }
+  /** the same out of carved stone (golemHandArt.ts, ART-W6): false while its picture is not in */
+  private carved(ctx: CanvasRenderingContext2D): boolean {
+    const it = this.it, H = it.hand, a = H.x, b = H.y - H.up, lies = it.awake <= 0, rise = it.awake * it.awake * (3 - 2 * it.awake);
+    const act = lies ? 'lies' as const : H.act === 'punch' && H.k > 0 ? 'punch' as const : H.act === 'scratch' ? 'scratch' as const : H.act === 'climb' ? 'climb' as const : 'stands' as const;
+    ctx.save();
+    if (act === 'stands' && this.turning > 0) { ctx.translate(a, 0); ctx.scale(Math.max(0.3, Math.abs(Math.cos((this.turning / 0.2) * Math.PI))), 1); ctx.translate(-a, 0); }
+    const drew = paintedHand(ctx, { a, b, f: H.f, act, rise, k: H.k, walk: H.walk, work: act === 'scratch' ? Math.sin(it.t * COPY.strokes * Math.PI * 4) * 3 : 0, says: it.finger < 0.7, to: this.row.vine ? this.row.vine.x - a - 12 : 60 });
+    ctx.restore();
+    return drew;
   }
   private drawFront(ctx: CanvasRenderingContext2D, host: PieceHost) {
     ctx.fillStyle = C.dust;
