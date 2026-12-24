@@ -27,10 +27,10 @@ export const PLACE = { half: 62, before: -150, beyond: 165, down: 305 } as const
 const before = (m: number): Floor => thin(m + PLACE.before - 42, m + PLACE.before + 42, STEP), roof = (m: number): Floor => ({ x0: m - PLACE.half, x1: m + PLACE.half, y: F - UP, style, thin: 52 });
 const beyond = (m: number): Floor[] => [thin(m + PLACE.half, m + PLACE.beyond + 50, UP), thin(m + PLACE.down - 42, m + PLACE.down + 42, STEP)];
 /** A to C */
-export const WOOD_ONE = { floor: F, up: F - UP, step: F - STEP, logs: [1420, 2170], leaves: [460, 900, 1800], far: [2472, 2610], door: 2880 } as const;
+export const WOOD_ONE = { floor: F, up: F - UP, step: F - STEP, logs: [1420, 2170], leaves: [460, 900, 1800], /** 190 from the roof: two flicks carry 190 to 260, quick or late (240 was too far: he fell short, landed loudly on the ground, and two were taken). One quiet hop can make it from the very edge, on Easy from a little before; so she says it in her sleep the first time he stands there */ far: [2422, 2610], door: 2880 } as const;
 const first = (): Floor[] => { const [a, b] = WOOD_ONE.logs, [l, r] = WOOD_ONE.far; return [before(a), roof(a), ...beyond(a), before(b), roof(b), thin(l, r, UP), thin(r + 55, r + 140, STEP)]; };
 const at = (x: number) => ({ x, floor: F });
-export const WOOD_ONE_ROW: WoodRow = { kids: [at(460)], leaves: WOOD_ONE.leaves.map(at), moths: WOOD_ONE.logs.map(at), door: at(WOOD_ONE.door), dreams: { x0: 1228, x1: 1312 }, hollows: [1270, 1585, 2020, 2540] };
+export const WOOD_ONE_ROW: WoodRow = { kids: [at(460)], leaves: WOOD_ONE.leaves.map(at), moths: WOOD_ONE.logs.map(at), door: at(WOOD_ONE.door), dreams: [{ x0: 1228, x1: 1312 }, { x0: WOOD_ONE.far[0], x1: WOOD_ONE.far[1], loud: true }], hollows: [1270, 1585, 2020, 2540] };
 export function woodToyLayout(_s: Setting): DirectLayout {
   return {
     width: 3420, height: 1400, spawn: at(160), exit: at(3030), gray: true, dotAway: true,

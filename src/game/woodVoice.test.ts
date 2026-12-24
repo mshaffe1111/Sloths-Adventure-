@@ -36,6 +36,8 @@ for (const s of ['normal', 'easy'] as const) {
     q.to(640); let most = 0, warned = 0; const f0 = () => { most = Math.max(most, q.W.stirs); if (q.W.warns(q.r.p)) warned++; }; q.hop(1, f0); assert.equal(warned, 0, 'a quiet hop warns of nothing'); assert.ok(most > 0.6 && most < 1, `on the first hop she only stirs: ${most.toFixed(2)}`); assert.equal(q.did('word'), 0); most = 0; q.hop(2, f0); assert.ok(most === 1 && q.did('word') === 1); assert.ok(warned >= 9, `her feather is up well before he comes down: ${warned}`);
     q.r.stand(W1.far[0] + 20, W1.up); warned = 0; q.until(() => { f0(); return q.r.p.grounded && q.r.p.y === F; }, { left: true }); q.f(); assert.equal(q.did('word'), 2); assert.ok(warned > 6, `off the branch too: ${warned}`);
     q.r.stand(W1.far[1] - 20, W1.up); q.until(() => q.r.p.y > W1.up && q.r.p.grounded, { right: true }); assert.ok(q.r.p.y === STEP, `the step takes him: ${q.r.p.y}`); q.wait(0.2); q.until(() => q.r.p.y === F, { right: true }); q.f(); assert.equal(q.did('word'), 2, 'down by the step it is quiet');
+    // (a late second flick brings him down softly, and wakes her all the same: over the gap that is what brings them)
+    q.to(W1.far[1] + 200); q.wait(0.5); q.f({ jump: true, press: true }); for (let i = 0; i < 8; i++) q.f({ jump: true }); q.until(() => q.r.p.vy > 250); q.f({ jump: true, press: true }); let v = 0; q.until(() => { v = Math.max(v, q.r.p.vy); return q.r.p.grounded; }); q.f(); assert.ok(v < 690, `soft: ${v}, ${q.did("word")}`); assert.equal(q.did('word'), 3);
   }));
   test(`${s}: the place decides: called on the ground it is taken and set down on its last leaf; under the step, and through the empty log, it is not; right over the moth's own bed it is, as the moth comes home`, () => onWood(s, WOOD_TOY, (q) => {
     q.W.speak(-9000, 0, true); const rest = () => q.until(() => q.W.moths[0].at === 'home'), low = call(q, M - 480, M - 300, F); assert.equal(low.caught, 1); assert.equal(low.x, WOOD_ONE_ROW.leaves[1].x); rest();
@@ -44,6 +46,18 @@ for (const s of ['normal', 'easy'] as const) {
   }));
   test(`${s}: the first time he sits up on something she says it in her sleep, by herself, once: the moth comes up to him and shoves him off, the little one below is left alone, and nothing is lost`, () => onWood(s, WOOD_TOY, (q) => {
     Object.assign(q.W.kids[0], { x: M - 520, leaf: 1 }); q.r.stand(M - 150, STEP); q.wait(4); assert.equal(q.did('word'), 1); assert.ok(q.did('shoved') > 0 && q.r.p.hp > 0); assert.equal(q.W.caught, 0); assert.ok(Math.abs(q.W.kids[0].x - M + 150) < 40); q.until(() => q.W.moths[0].at === 'home'); q.r.stand(M - 150, STEP); q.wait(3); assert.equal(q.did('word'), 1);
+  }));
+  test(`${s}: over the gap to the far branch: two flicks reach it, quick or late, from near the edge or a step before it, and each time she says her word up there; and who comes over by one quiet hop hears it the first time all the same`, () => onWood(s, WOOD_TOY, (q) => {
+    q.W.moths.forEach((m) => { m.row = { ...m.row, x: -4000 }; m.x = -4000; }); const edge = W1.logs[1] + PLACE.half;
+    q.r.stand(W1.far[0] + 40, W1.up); q.wait(0.8); assert.equal(q.did('word'), 1, 'in her sleep'); q.wait(2); q.r.stand(edge - 60, W1.up); q.wait(0.3); q.r.stand(W1.far[0] + 40, W1.up); q.wait(1); assert.equal(q.did('word'), 1, 'once');
+    for (const short of [8, 18, 30]) for (const second of [4, 7, 10, 14, 18]) {
+      const n = q.did('word'); q.r.stand(edge - 110, W1.up); q.until(() => q.r.p.x > edge - short, { right: true }); q.f({ right: true, jump: true, press: true }); for (let i = 1; i < 40 && (i < 3 || !q.r.p.grounded); i++) q.f({ right: true, jump: i < Math.min(8, second - 1) || (i >= second && i < second + 8), press: i === second }); q.f();
+      assert.equal(q.r.p.y, W1.up, `second flick ${second} frames on, from ${short} px before the edge: ${q.r.p.x}`); assert.equal(q.did('word'), n + 1);
+    }
+  }));
+  test(`${s}: he stands too long where she has spoken and a moth pushes him off the high branch: she sleeps through that fall, and nobody is taken for it; the next loud one counts again`, () => onWood(s, WOOD_TOY, (q) => {
+    q.W.speak(-9000, 0, true); q.wait(0.5); Object.assign(q.W.kids[0], { x: 2020, to: 2020, leaf: 2 }); q.r.stand(W1.far[1] - 40, W1.up); q.wait(0.3); const n = q.did('word'); q.hop(2); assert.equal(q.did('word'), n + 1); assert.ok(q.until(() => q.did('shoved') > 0, {}, 3)); q.until(() => q.r.p.grounded && q.r.p.y > W1.up); q.wait(3); assert.equal(q.did('word'), n + 1, 'she slept through it'); assert.equal(q.W.caught, 0);
+    q.until(() => q.W.moths.every((m) => m.at === 'home')); q.hop(2); assert.equal(q.did('word'), n + 2);
   }));
   test(`${s}: a moth on their road sleeps there for good, and he does not get by it on the ground`, () => onWood(s, WOOD_TOY, (q) => { q.r.stand(M - 420, F); q.wait(20); assert.equal(q.W.moths[0].at, 'home'); q.until(() => false, { right: true }, 3); assert.ok(q.r.p.x < M && q.did('shoved') > 0); }));
   test(`${s}: the night bloom: with a thumb on it he hangs, and they go over him, all three, the slow one too, the moth over his head; let go too soon, and who is on him is back on his leaf; and it holds nobody up without him`, () => onWood(s, WOOD_ALL_TOY, (q) => {
