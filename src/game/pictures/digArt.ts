@@ -257,14 +257,16 @@ function scratches(ctx: CanvasRenderingContext2D, g: DigGame, C: Material, wide:
   });
 }
 
-/** the strip of ribbon somebody lost, `r` from its middle to its ends: folded once over a finger as its painting is (pickups/ribbon-blue.webp), the end behind darker, both ends cut in a notch. As light as a seed, so that it says "dig here" */
+/** the strip of ribbon somebody lost, `r` from its middle to its ends: folded once over a finger as its painting is (pickups/ribbon-blue.webp), the end behind darker, both ends cut in a notch. The one thing here in its own colour, the blue it has in the hall, a light round it
+ *  that comes and goes: carved in the seeds' yellow READ-1 saw it last of all, and took the blue one for another (12-24) */
+const RIBBON = { front: '#6f9be6', back: '#43649f', /** dug up it goes up over his head, and stays there so long (s) */ opens: 1.6 } as const;
 function drawRibbon(ctx: CanvasRenderingContext2D, r: number, C: Material) {
   const back = () => { ctx.beginPath(); ctx.moveTo(0.1, -0.95); ctx.bezierCurveTo(0.62, -1.02, 0.86, -0.72, 0.82, -0.3); ctx.quadraticCurveTo(0.78, 0.1, 0.92, 0.9); ctx.lineTo(0.62, 0.62); ctx.lineTo(0.3, 0.98); ctx.quadraticCurveTo(0.2, 0.2, 0.34, -0.3); ctx.closePath(); };
   const front = () => { ctx.beginPath(); ctx.moveTo(-0.08, -0.93); ctx.quadraticCurveTo(0.3, -1.06, 0.52, -0.86); ctx.quadraticCurveTo(0.5, -0.3, 0.02, 0.18); ctx.quadraticCurveTo(-0.24, 0.46, -0.34, 0.86); ctx.lineTo(-0.6, 0.5); ctx.lineTo(-1.02, 0.56); ctx.quadraticCurveTo(-0.86, 0.12, -0.52, -0.22); ctx.quadraticCurveTo(-0.2, -0.54, -0.08, -0.93); ctx.closePath(); };
   if (stone) { put(ctx, 'ribbon', 0, 0, false, r / 0.38); return; }
   ctx.save(); ctx.scale(r, r); ctx.lineJoin = 'round'; ctx.strokeStyle = C.ink; ctx.lineWidth = 0.3;
-  back(); ctx.stroke(); ctx.fillStyle = C.pick; ctx.fill(); { const was = ctx.globalAlpha; ctx.globalAlpha = was * 0.28; ctx.fillStyle = C.ink; ctx.fill(); ctx.globalAlpha = was; }
-  front(); ctx.stroke(); ctx.fillStyle = C.pick; ctx.fill();
+  back(); ctx.stroke(); ctx.fillStyle = RIBBON.back; ctx.fill();
+  front(); ctx.stroke(); ctx.fillStyle = RIBBON.front; ctx.fill();
   ctx.restore();
 }
 /** the flat gray board, until its paint is in: the earth, the hard rock, his tunnels, the edge he came in at */
@@ -303,16 +305,16 @@ export function drawDig(ctx: CanvasRenderingContext2D, g: DigGame, cell: number,
     ctx.globalAlpha = was * (1 - t / STAND_FALL); drawCarved(ctx, s.what, 0, 0, 0.2, C); ctx.restore();
   }
   // (dug up: a carved flower opens out of it. It lies in colour out in the hall, where it lay here)
-  for (const s of g.seeds) if (s.got && s.at !== undefined && g.t - s.at < SEED_OPENS) {
-    const u = (g.t - s.at) / SEED_OPENS, was = ctx.globalAlpha;
-    ctx.save(); ctx.translate(s.x, s.y - 0.75 * Math.sqrt(u)); ctx.scale(1 / wide, 1); ctx.globalAlpha = was * Math.min(1, 3 * (1 - u)); if (s.prize) drawRibbon(ctx, 0.36 + 0.12 * Math.min(1, u * 4), C); else if (stone) put(ctx, 'opens', 0, 0, false, 0.4 + 0.65 * Math.min(1, u * 4)); else drawStand(ctx, 'petal', 0, 0, 0.12 + 0.2 * Math.min(1, u * 4), { ...C, petal: C.loose, pick: C.pick }); ctx.restore(); ctx.globalAlpha = was;
+  for (const s of g.seeds) if (s.got && s.at !== undefined && g.t - s.at < (s.prize ? RIBBON.opens : SEED_OPENS)) {
+    const u = (g.t - s.at) / (s.prize ? RIBBON.opens : SEED_OPENS), was = ctx.globalAlpha;
+    ctx.save(); ctx.translate(s.x, s.y - (s.prize ? 1.2 : 0.75) * Math.sqrt(u)); ctx.scale(1 / wide, 1); ctx.globalAlpha = was * Math.min(1, 3 * (1 - u)); if (s.prize) drawRibbon(ctx, 0.36 + 0.12 * Math.min(1, u * 4), C); else if (stone) put(ctx, 'opens', 0, 0, false, 0.4 + 0.65 * Math.min(1, u * 4)); else drawStand(ctx, 'petal', 0, 0, 0.12 + 0.2 * Math.min(1, u * 4), { ...C, petal: C.loose, pick: C.pick }); ctx.restore(); ctx.globalAlpha = was;
   }
   scratches(ctx, g, C, wide);
   // (over the marks: one lay unseen under the first of them)
   for (const s of g.seeds) if (!s.got) {
     ctx.save(); ctx.translate(s.x, s.y); ctx.scale(1 / wide, 1);
     const b = Math.sin(g.t * 3 + s.x) * 0.03;
-    if (s.prize) { drawRibbon(ctx, 0.38 + b * 0.6, C); ctx.restore(); continue; }
+    if (s.prize) { const was = ctx.globalAlpha; for (const [r, q] of [[0.5, 0.16], [0.4, 0.2]]) { ctx.globalAlpha = was * q * (0.7 + 0.3 * Math.sin(g.t * 2.2)); dot(ctx, 0, 0, r + b, C.light); } ctx.globalAlpha = was; drawRibbon(ctx, 0.35 + b * 0.4, C); ctx.restore(); continue; }
     if (stone) { put(ctx, 'seed', 0, 0.03, false, 1 + b * 2); ctx.restore(); continue; }
     ctx.fillStyle = C.ink; ctx.beginPath(); ctx.ellipse(0, 0.03, 0.2, 0.27, 0.5, 0, TAU); ctx.fill();
     ctx.fillStyle = C.pick; ctx.beginPath(); ctx.ellipse(0, 0.03, 0.14 + b, 0.21 + b, 0.5, 0, TAU); ctx.fill();

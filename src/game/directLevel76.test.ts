@@ -4,9 +4,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { chairToy } from './direct/chairsToy.ts';
 import { LEVEL_76, level76Layout, MARKS_76, SAYS_76 } from './direct/level76.ts';
-import { BAY, DUG_MOMENTS, FALLS } from './dugHall.ts';
+import { BAY, DUG_MOMENTS, FALLS, leftOf, topOf, type DugHall } from './dugHall.ts';
+import { hallCosts } from './direct/hallCosts.ts';
 import { pictureHand } from '../../tools/difficulty/pictureHand.ts';
-import { play76 } from '../../tools/difficulty/level76Hand.ts';
+import type { RealPlay } from './realPlay.ts';
+import { hand76, play76 } from '../../tools/difficulty/level76Hand.ts';
 import type { DugHallPiece } from './pieces/dugHallPiece.ts';
 import type { FacePiece } from './pieces/facePiece.ts';
 
@@ -152,9 +154,60 @@ test('7: the hand is a friend first: he drops into its hole, jumps for all he is
     let t = 0; for (; t < 200 && r.p.x < G.b + 40; t++) r.frame({ right: true });
     assert.ok(r.p.x >= G.b + 40 && Math.abs(r.p.y - y) < 2 && r.p.hp === hp, `${s}: out in ${(t / 30).toFixed(1)} s`);
     // (and whoever stands and stares goes up, and down with it, and up again)
-    const q = chairToy(LEVEL_76, level76Layout, s), f = (q.e.pieces as Array<{ kind: string }>).find((k) => k.kind === 'face') as unknown as FacePiece; q.stand((G.a + G.b) / 2, G.F - 4); let tops = 0, was = '';
+    const q = chairToy(LEVEL_76, level76Layout, s), f = (q.e.pieces as Array<{ kind: string }>).find((k) => k.kind === 'face') as unknown as FacePiece; q.stand((G.h + G.b) / 2, G.F - 4); let tops = 0, was = '';
     for (let k = 0; k < 30 * 22; k++) { q.frame({}); const p = f.runs[0].phase; if (p === 'rest' && was !== 'rest') { tops++; assert.ok(Math.abs(q.p.y - y) < 3); } was = p; }
     assert.ok(tops >= 2, `${s}: ${tops} times up`);
     const petals = (q.e as unknown as { currentStage: { collectibles: Array<{ type: string; x: number; y: number; collected: boolean }> } }).currentStage.collectibles.filter((k) => k.x > G.a && k.x < G.b && k.type === 'flower'); assert.ok(petals.length === 1 && petals[0].collected);
   }
+});
+
+test('7: nobody goes over the friend\'s hole: no leap under its low roof, one jump or two, whenever, held short or long, on both settings; and once it is up, whoever jumps back in is not under it as it comes down', () => {
+  for (const s of BOTH) {
+    let over = 0, n = 0;
+    for (let back = 2; back < 60; back += 3) for (const w of [3, 7, 8, 9, 10, 11, 12, 13, 14, 15, 21]) for (const hold of [6, 30]) {
+      const r = chairToy(LEVEL_76, level76Layout, s), M = MARKS_76[s], y = M.beats[6].y, { a, b } = M.friend; r.useRealInput();
+      r.stand(M.beats[6].x0 + 10, y);
+      let j = -1; for (let f = 0; f < 130 && r.p.y < y + 60; f++) { const go = j < 0 && r.p.x > a - back; if (go) j = f; const k = j < 0 ? 99 : f - j; r.frame({ right: true, press: go || k === w, jump: k < Math.min(w - 1, hold) || (k >= w && k < w + hold) }); if (r.p.x > b + 5 && r.p.grounded && r.p.y <= y + 1) { over++; break; } }
+      n++;
+    }
+    assert.equal(over, 0, `${s}: over it ${over} times of ${n}`);
+    // (it has him up; he goes back over the edge while it stands there, and stays in the hole)
+    for (const wait of [0, 30, 60]) {
+      const r = chairToy(LEVEL_76, level76Layout, s), { a, b, F } = MARKS_76[s].friend, y = MARKS_76[s].beats[6].y, face = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'face') as unknown as FacePiece, hp = r.p.hp; r.safe = false;
+      r.stand(b - 100, F - 4); for (let f = 0; f < 300 && face.runs[0].phase !== 'rest'; f++) r.frame({}); for (let f = 0; f < wait; f++) r.frame({});
+      for (let f = 0; f < 400; f++) { const deep = r.p.y > y + 40; r.frame(deep ? { right: r.p.x < b - 120 } : { left: true }); assert.ok(r.p.y <= F + 2, `${s}: under the hand's own floor`); }
+      assert.equal(r.p.hp, hp, `${s}, after ${wait}`); assert.ok(r.p.x > a - 200);
+    }
+  }
+});
+
+test('flags: one before each hall and one where it ends; outside the halls never 2,300 px without one; a life lost past a hall costs him nothing he dug', () => {
+  for (const s of BOTH) {
+    const r = chairToy(LEVEL_76, level76Layout, s), M = MARKS_76[s], e = r.e as unknown as { currentStage: { checkpoints: Array<{ x: number; y: number }>; dug: DugHall[] }; respawnAtCheckpoint(why: string, life?: boolean): void }, xs = [M.beats[0].x0, ...e.currentStage.checkpoints.map((q) => q.x), M.width];
+    for (const h of M.halls) assert.ok(xs.some((x) => x > h.x0 + 9 * BAY.w && x < h.x0 + 9 * BAY.w + 220), `${s}: one where the hall at ${h.x0} ends`);
+    xs.slice(1).forEach((x, i) => { const own = M.halls.filter((h) => h.x0 >= xs[i] && h.x0 + 9 * BAY.w <= x).length; assert.ok(own < 2 && x - xs[i] - own * 9 * BAY.w < 2300, `${s}: ${xs[i]} to ${x}`); });
+    // (the whole level by the hand to the drop of beat 5; there he falls for good, and is back on its flag, both halls as he dug them)
+    const hand = hand76(r, s, 'ordinary', 1), falls = (r.e.pieces as Array<{ kind: string }>).filter((q) => q.kind === 'dugHall') as unknown as DugHallPiece[];
+    for (let f = 0; f < 200 * 30 && r.p.x < M.once.a - 100; f++) r.frame(hand.pad());
+    // (as he dug them: a crust that went under him on his way is whole again)
+    const was = falls.map((q) => (q as unknown as { his?: { rows: readonly string[] } }).his?.rows.join('/') ?? q.hall.rows.join('/')); assert.ok(was[0].includes('#.') && was[1].includes('#.'));
+    e.respawnAtCheckpoint('hurt', true); r.frame({});
+    assert.ok(Math.abs(r.p.x - (M.beats[4].x0 + 60)) < 40 && Math.abs(r.p.y - M.beats[4].y) < 4, `${s}: back at ${r.p.x}, ${r.p.y}`);
+    assert.deepEqual(falls.map((q) => q.hall.rows.join('/')), was);
+  }
+});
+
+test('nothing in a dug hall costs anything, whatever the thumb does: ten seconds of wild thumbs from every floor in each of the three of 7-6, dug by three hands, both settings (direct/hallCosts.ts). So a hall may lie between two flags (levels.test.ts)', () => {
+  for (const s of BOTH) for (const k of [0, 1, 2]) for (const q of [{ who: 'sure', way: 'short', seed: 1 }, { who: 'ordinary', way: 'greedy', seed: 2 }, { who: 'child', way: 'greedy', seed: 3 }] as const)
+    assert.deepEqual(hallCosts(chairToy(LEVEL_76, level76Layout, s), k, { ...q, wild: 10 }), [], s);
+});
+
+test('planted: something in the hall that hurts, its foot gone, or something that puts him back, each is RED in its own words', () => {
+  const play = { who: 'ordinary', way: 'short', seed: 1, wild: 3 } as const, hurt = (r: RealPlay) => (r.e as unknown as { damagePlayer(n: number): void }).damagePlayer(1);
+  const red = (spoil: Parameters<typeof hallCosts>[3]) => hallCosts(chairToy(LEVEL_76, level76Layout, 'normal'), 1, play, spoil).join('; ');
+  // (from the second row down it hurts; and one single square of its lowest row)
+  assert.match(red((r, H) => { if (H.mode === 'open' && r.p.y > topOf(H.hall, 2)) hurt(r); }), /hall 2, dug by ordinary \(short\): he lost a heart at/);
+  assert.match(red((r, H) => { const foot = topOf(H.hall, H.hall.rows.length); if (H.mode === 'open') for (const p of r.platforms) if (Math.abs(p.y - foot) < 1 && p.x < H.hall.x0 + 100 && p.x + p.width > H.hall.x0 + 100) p.y += 4000; if (H.mode === 'open' && r.p.y > topOf(H.hall, 2)) r.p.y = Math.max(r.p.y, foot + 6); }), /fell under its foot/);
+  assert.match(red((r, H) => { const rows = H.hall.rows, y = rows.length - 1 - [...rows].reverse().findIndex((q) => q.includes('.')), x = rows[y].indexOf('.'); if (H.mode === 'open' && Math.abs(r.p.x - leftOf(H.hall, x) - BAY.w / 2) < 60 && Math.abs(r.p.y - topOf(H.hall, y + 1)) < 40) hurt(r); }), /he lost a heart at/);
+  let done = false; assert.match(red((r, H) => { if (!done && H.mode === 'open' && r.p.y > topOf(H.hall, 2)) { done = true; r.stand(H.hall.x0 + 100, H.hall.y); } }), /put back \d+ px/);
 });
