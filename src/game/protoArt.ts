@@ -40,6 +40,7 @@ import { DEPTH_DARK, DEPTH_STRIP, END_TURF, lipShadeRows, endPieceIn, drawEnd, d
 import { drawLipShelf } from './lipShelf.ts';
 import { GROUND_FRAMES } from './groundAtlasData.ts';
 import { canvasLost } from './canvasLost.ts';
+import { standOff } from './restView.ts'; // (ENG-LIGHT)
 import { css, hourAtPlace, hourId, hourNear, layHour, skyHour, skyHourKey, type SkyHour } from './skyHours.ts'; // (ENG-W6A)
 import { drawW8Fungus } from './w8FungusArt.ts';
 import { drawRoostBough } from './batArt.ts';
@@ -2804,15 +2805,22 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
   // Nor are the scale and the view height (R-165.650): an eased zoom changed both every frame, every square was thrown away and the whole
   // ground drawn live, 3-1's sky pull at 23.8 gradients a frame; each square keeps what it was painted at and is drawn scaled until the
   // zoom holds, then painted again within the budget)
-  const dvNow = Math.round(depthView);
+  // (in an hour of its own every square is painted for the view AT REST, and drawn smaller while the view stands off: 6-9 stands off at each leaf he hangs on, and every square on
+  //  the screen was painted anew each time it held, three a frame. restView.ts)
+  const off = skyHour() ? standOff() : 1, was = chunks?.last ?? 0, atDepth = depthView / off;
+  // (the very number they were painted at, or the last place of it paints them all again)
+  const paintAt = off !== 1 && Math.abs(scale * off - was) <= 1e-6 * was ? was : scale * off;
+  const dvNow = Math.round(atDepth);
   const key = `${kitWorld}|${groundLook ?? ''}|${bankSig(banks)}|${skyHourKey()}`;
+  // (the soil's darkening goes by the view's height: a square for the view at rest is darkened for that one)
+  const square = (cx: number, cy: number) => { const now = depthView; depthView = atDepth; const cv = paintTile(platforms, banks, cx, cy, paintAt); depthView = now; return cv; };
   if (!chunks || chunks.key !== key || chunks.plats !== platforms) {
     releaseGroundChunks();
-    chunks = { key, plats: platforms, tiles: new Map(), order: [], epoch: new Map(), at: new Map(), dv: new Map(), last: scale, lastDv: dvNow, ring: { cx0: NaN, cx1: NaN, cy0: NaN, cy1: NaN, epoch: -1, scale: 0, dv: NaN, whole: false, pace: { x0: view.x0, y0: view.y0, x1: view.x1, y1: view.y1, fast: 0, settled: false } } };
+    chunks = { key, plats: platforms, tiles: new Map(), order: [], epoch: new Map(), at: new Map(), dv: new Map(), last: paintAt, lastDv: dvNow, ring: { cx0: NaN, cx1: NaN, cy0: NaN, cy1: NaN, epoch: -1, scale: 0, dv: NaN, whole: false, pace: { x0: view.x0, y0: view.y0, x1: view.x1, y1: view.y1, fast: 0, settled: false } } };
   }
   const c = chunks;
-  const held = Math.abs(scale - c.last) <= 1e-4 * scale && dvNow === c.lastDv;
-  c.last = scale;
+  const held = Math.abs(paintAt - c.last) <= 1e-4 * paintAt && dvNow === c.lastDv;
+  c.last = paintAt;
   c.lastDv = dvNow;
   const cx0 = Math.floor(view.x0 / CHUNK), cx1 = Math.floor(view.x1 / CHUNK);
   const cy0 = Math.floor(view.y0 / CHUNK), cy1 = Math.floor(view.y1 / CHUNK);
@@ -2826,7 +2834,7 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
       // (a square the phone took back is painted again)
       if (c.tiles.has(k) && !canvasLost(c.tiles.get(k), 'ground square')) {
         // (an empty square, where no ground reaches, takes no sheet and has no scale)
-        if (c.tiles.get(k) && (c.epoch.get(k) !== sheetEpoch.n || (held && (c.at.get(k) !== scale || c.dv.get(k) !== dvNow)))) stale.push(k);
+        if (c.tiles.get(k) && (c.epoch.get(k) !== sheetEpoch.n || (held && (c.at.get(k) !== paintAt || c.dv.get(k) !== dvNow)))) stale.push(k);
         continue;
       }
       if (budget-- <= 0) {
@@ -2834,14 +2842,14 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
         continue;
       }
       if (!c.tiles.has(k)) c.order.push(k);
-      c.tiles.set(k, paintTile(platforms, banks, cx, cy, scale));
+      c.tiles.set(k, square(cx, cy));
       c.epoch.set(k, sheetEpoch.n);
-      c.at.set(k, scale);
+      c.at.set(k, paintAt);
       c.dv.set(k, dvNow);
     }
-  let left = sheetsSince(c, stale, Math.max(0, Math.min(CHUNK_BUDGET, budget)), (cx, cy) => (c.dv.set(cx + ',' + cy, dvNow), paintTile(platforms, banks, cx, cy, scale)), scale);
+  let left = sheetsSince(c, stale, Math.max(0, Math.min(CHUNK_BUDGET, budget)), (cx, cy) => (c.dv.set(cx + ',' + cy, dvNow), square(cx, cy)), paintAt);
   // (the oldest squares out of view go once too many are kept)
-  const side = Math.ceil((CHUNK + 2 * CHUNK_PAD) * scale);
+  const side = Math.ceil((CHUNK + 2 * CHUNK_PAD) * paintAt);
   const keep = Math.max(8, Math.floor(CHUNK_BYTES / (side * side * 4)));
   // (an empty square, where no ground reaches, costs nothing, so only painted ones count; the empty ones are capped at 400 entries)
   let painted = 0;
@@ -2862,9 +2870,9 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
   pace.x1 = view.x1;
   pace.y0 = view.y0;
   pace.y1 = view.y1;
-  if (missing > 0 || R.epoch !== sheetEpoch.n || R.scale !== scale || R.dv !== dvNow) pace.settled = false;
-  if (R.cx0 !== cx0 || R.cx1 !== cx1 || R.cy0 !== cy0 || R.cy1 !== cy1 || R.epoch !== sheetEpoch.n || R.scale !== scale || R.dv !== dvNow) {
-    R.cx0 = cx0; R.cx1 = cx1; R.cy0 = cy0; R.cy1 = cy1; R.epoch = sheetEpoch.n; R.scale = scale; R.dv = dvNow;
+  if (missing > 0 || R.epoch !== sheetEpoch.n || R.scale !== paintAt || R.dv !== dvNow) pace.settled = false;
+  if (R.cx0 !== cx0 || R.cx1 !== cx1 || R.cy0 !== cy0 || R.cy1 !== cy1 || R.epoch !== sheetEpoch.n || R.scale !== paintAt || R.dv !== dvNow) {
+    R.cx0 = cx0; R.cx1 = cx1; R.cy0 = cy0; R.cy1 = cy1; R.epoch = sheetEpoch.n; R.scale = paintAt; R.dv = dvNow;
     R.whole = false;
   }
   // (while the zoom eases, a square never painted is painted all the same, at the scale of the moment: left out, as it was, every column a
@@ -2877,7 +2885,7 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
       for (let cx = cx0 - CHUNK_RING; cx <= cx1 + CHUNK_RING; cx++) {
         if (cy >= cy0 && cy <= cy1 && cx >= cx0 && cx <= cx1) continue;
         const k = cx + ',' + cy;
-        if (c.tiles.has(k) && (!held || !c.tiles.get(k) || (c.epoch.get(k) === sheetEpoch.n && c.at.get(k) === scale && c.dv.get(k) === dvNow))) continue;
+        if (c.tiles.has(k) && (!held || !c.tiles.get(k) || (c.epoch.get(k) === sheetEpoch.n && c.at.get(k) === paintAt && c.dv.get(k) === dvNow))) continue;
         // (a side the view is not moving toward is far off: its squares wait for those he is coming to, whatever the distance)
         const side = (out: boolean, gap: number, d: number) => (!out ? 0 : d > 0 ? gap : gap + 2 * CHUNK);
         todo.push({ cx, cy, gap: Math.max(side(cx > cx1, cx * CHUNK - view.x1, dr), side(cx < cx0, view.x0 - (cx + 1) * CHUNK, dl), side(cy > cy1, cy * CHUNK - view.y1, dd), side(cy < cy0, view.y0 - (cy + 1) * CHUNK, du)) });
@@ -2895,10 +2903,10 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
         painted--;
       }
       if (!c.tiles.has(k)) c.order.push(k);
-      const cv = paintTile(platforms, banks, cx, cy, scale);
+      const cv = square(cx, cy);
       c.tiles.set(k, cv);
       c.epoch.set(k, sheetEpoch.n);
-      c.at.set(k, scale);
+      c.at.set(k, paintAt);
       c.dv.set(k, dvNow);
       if (old) freeTile(old);
       else if (cv) painted++;
@@ -2942,7 +2950,7 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
       const k = cx + ',' + cy;
       const cv = c.tiles.get(k);
       if (!cv) continue;
-      const s = c.at.get(k) ?? scale;
+      const s = c.at.get(k) ?? paintAt;
       // (a square its paint never reached is not drawn: it holds no pixel (inkContext's box, null). Where a bank's end or top crosses
       //  the view, the squares over the open air beside it are painted and were stamped whole every frame: 4-42's basin, 6 of its 15
       //  squares, half a screen a frame for nothing (drawcheck's drawImageScreens, ENG-PERF47). A square with paint is stamped whole as

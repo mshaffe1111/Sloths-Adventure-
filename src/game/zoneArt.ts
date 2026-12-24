@@ -5,6 +5,7 @@
  *   warn   - the mushrooms swell and glow / leaves start to stream and chevrons pulse: "it is about to start"
  *   active - the cloud fills the box / the gust streams hard
  */
+import { standOff } from './restView.ts'; // (ENG-LIGHT)
 import { EVEN, evenRuns, type Oval } from './veilEven.ts'; // (ENG-LIGHT)
 import { zoneState, idleTime, type Zone, type ZoneState } from './zones.ts';
 import { FLOOR_FALL, heroLight, HOLE_STOPS, placeHole, type HoleEdge, type VeilLight } from './lightField.ts';
@@ -801,13 +802,16 @@ export function drawDarkness(
   if (!darkCanvas) darkCanvas = document.createElement('canvas');
   // the veil is all soft edges, so it is painted at half the CSS resolution and stretched over the screen: a phone used to fill, cut and
   // blend a canvas the size of the whole screen every frame (PF-1)
-  const dpr = Math.min(DARK_RES, (ctx.getTransform?.().a ?? 1) || 1);
+  // (6-9's view stands off as he hangs, a step more each frame: the canvas was made anew at every step, and bigger, for the same px of the screen. It is made for the view at rest,
+  //  restView.ts; and it covers the screen to its last px: rounded to the view's own px, it left a bright line down the right side)
+  const off = opts.even ? standOff() : 1;
+  const dpr = Math.min(DARK_RES, (ctx.getTransform?.().a ?? 1) || 1) / off;
   const cw = Math.max(1, Math.round(vw * dpr));
   const ch = Math.max(1, Math.round(vh * dpr));
   if (darkCanvas.width !== cw || darkCanvas.height !== ch) { darkCanvas.width = cw; darkCanvas.height = ch; }
   const d = darkCanvas.getContext('2d');
   if (!d) return;
-  d.setTransform(dpr, 0, 0, dpr, 0, 0);
+  d.setTransform(opts.even ? cw / vw : dpr, 0, 0, opts.even ? ch / vh : dpr, 0, 0);
   d.globalCompositeOperation = 'source-over';
   d.clearRect(0, 0, vw, vh);
   const sh = opts.shade, strength = (opts.depth ?? 0.9) * level;
@@ -884,9 +888,12 @@ export function drawDarkness(
   const fly = glowPic('#fde047', 'fly');
   ctx.save();
   ctx.globalAlpha = level;
+  if (opts.even) ctx.imageSmoothingQuality = 'low';
   for (let i = 0; i < lights.length; i++) {
     const l = lights[i];
     if (l.r < 150) continue;
+    // (a light whose fireflies are all out of the picture: none of them is drawn)
+    if (l.x + l.r * 0.42 < -9 || l.x - l.r * 0.42 > vw + 9 || l.y < -43 || l.y > vh + 43) continue;
     for (let k = 0; k < 6; k++) {
       const a = t * (0.6 + k * 0.13) + i * 3 + k * 1.7;
       const fx = l.x + Math.cos(a) * (l.r * 0.42) * (0.5 + 0.5 * Math.sin(a * 0.7 + k));
