@@ -12,8 +12,9 @@
 import type { Beat, DirectLayout, Floor, Setting } from './lay.ts';
 import { digHallLayout } from './digHarness.ts';
 import { PALM, PALM_ROW, palmRoom, palmSoon } from './palmHarness.ts';
+import { DIG_HELD } from '../pictures/dig.ts';
 import { CEIL } from '../ceilingStone.ts';
-import { BAY, topOf, type DugHall } from '../dugHall.ts';
+import { BAY, DUG_MOMENTS, topOf, type DugHall } from '../dugHall.ts';
 
 export const LEVEL_76 = '7-56';
 export const WORDS_76 = { name: 'Falling Floors', description: 'Dig your way down. The floors are old.' } as const;
@@ -31,6 +32,8 @@ export const S76 = {
   /** 5: the shaft of light: three tiles a row over the floor, and the step up to them */
   rest: { a: 260, step: 90, tile: 100, n: 3, up: 140, b: 340 },
 } as const;
+/** the lead's lines (w7-words.md, ruled 12-23: never inside a picture): the first as he steps out of a dig in which he held a stone up, the second once the first hall has fallen */
+export const SAYS_76 = [[DIG_HELD, 'I hold it up. Then I go.'], [DUG_MOMENTS.fell, 'What I dig in there falls out here.']] as const;
 const HALL_WIDE = 9 * BAY.w;
 
 /** where things stand, for the tests, the stills and the practice hands */
@@ -54,6 +57,7 @@ export function level76Layout(s: Setting): DirectLayout {
     beat(name, next, {
       floors: [rock(x1, x1 + T.over, y0, topOf(h, r) - y0), rock(x1, next, out)],
       flags: [{ x: x0 - 90, floor: y0 }], dug: h, pictures: b.pictures!.map((q) => ({ ...q, x: x0 + BAY.w / 2, floor: y0 })),
+      ...(k === 0 ? { says: SAYS_76.map(([on, text]) => ({ x: x0, text, on, story: 'Pokey' as const, ...(on === DUG_MOMENTS.fell ? { after: 2 } : {}) })) } : {}),
     } as Omit<Beat, 'name' | 'x0' | 'x1'>);
     y = out;
   };
