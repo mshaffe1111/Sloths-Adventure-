@@ -62,10 +62,10 @@ Nine new hand-made stages in the great swamp. They take the place of the old 6-1
 |---|---|---|
 | 1, 2 | Insets; Back on a new screen | [CI: clipcheck]; no new screen |
 | 3, 4 | Nothing sent, nothing loaded from the web | the store build's check, above |
-| 5 | Sound stops in the background | [TURN] |
-| 6 | Leaving, coming back and rotating keep the place | [TURN: 6-1 to 6-9 at a flag, turned, sent away, brought back] |
+| 5 | Sound stops in the background | 6-1 to 6-9 on the page of `6a5229191`: on while he plays, stopped while the app is away, on again after Resume (`play-store/sound22.txt`) (CHECKED) |
+| 6 | Leaving, coming back and rotating keep the place | 6-1 to 6-9 at a flag, turned sideways and back, sent away, brought back: place, flag, lives, hearts, score and petals stay in all nine, no page error (`play-store/turned22.txt`) (CHECKED) |
 | 7 | No dead ends | the test players above; [PLAYED] |
-| 8 | Saves survive | a finished 0.10.21 save (100 stages, 47 finds, 100 trophies) opened on the store build of `6a5229191`: World 6 reads 10 of 10 cleared, every find and medal is there, no key lost, no page error (`play-store/oldsave22.txt`) [SAVE: once more on the frozen head] |
+| 8 | Saves survive | a finished 0.10.21 save (100 stages, 47 finds, 100 trophies) opened on the store build of `6a5229191`: World 6 reads 10 of 10 cleared, every find and medal is there, no key lost, no page error (`play-store/oldsave22.txt`) (CHECKED) |
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 

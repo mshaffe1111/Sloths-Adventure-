@@ -13,7 +13,25 @@ It fetches what your checkout lacks (a shallow one too), merges, says what it di
 
 ## Versions
 
-### 3, CANDIDATE 3 (written 10:19 PM ET, 12-23): main's last release is in it, so the test-link builder takes your branch again
+### 3, CANDIDATE 4, THE NEWEST (written 11:20 PM ET, 12-23)
+
+9cded6b270eb4017bec5569b3158c953f7b55156. File w7base-3rc4.bundle, name w7base-3rc4. The one command above brings it. CHECKED: 50 test files, 620 cases, green on 4598ce3532ca6dcbfce949f06be0a060c7212470, the state before 7-10's hall walls; 46 of 46 with them.
+SEVEN of ten levels, as the lead played and passed them:
+- 7-1 ff16a59c2a037fccb506145402208ebda856752c and its eight small stones 129ef76890da4c592669e4675c0105cf88288867
+- 7-2 39ced0e3cef9b77654a4a7aba51e83839f688ba8 (from candidate 3)
+- 7-3 085ac802600b9fdca5b85da0bab252019ddfeb3e
+- 7-6 13f43088912b68d64eba0875284a5eb9937ee012, with the boss fights' view over the drawn buttons (an older 7-4 in gray came along in it, not passed yet)
+- 7-7 ee205ef6d67c9b2ed033bb1734ee2b72ee565af7 and its papers 6293210f7f02d11382275fcc57ffc24c87c5f0a1 (room 4 comes once more)
+- 7-9 b20de1710683686cc78b850088361c1dfc3e06a7
+- 7-10 fb23261912fd8d47ea934fa755e9c29d09d942cf
+
+And the engine part of 7-8's tower with 7-5's door cure, afbc50295a42218eb0725353b05685a050a11c03 (ENG-W6BASKET).
+**Toy numbers changed here because two had the same:** Matt's slide is 7-92 (was 7-57), 7-4's two friends 7-47 (was 7-97), 7-8's tower 7-48 (was 7-96). Free now: 7-40, 7-49, 7-65, 7-78.
+**Only with the carved statues, out together with them:** the commit after bdbce3f85 that names the new sizes of w7c.webp and w7c-b.webp in src/assets/w6to10/manifest.json.
+
+Lock with 7-6 in (before 7-1's stones, 7-9's last two and 7-7), against World 6's head 9cbaa5b5629ba8d99c28d226fb8a5e69678c6d6a, four layouts, both settings: 101 of the 102 shipped levels are the same. The one that is not: today's 7-4 has a fourth flag in Matt's slide, 1.2 s before the climax (ed5e7d5b7, the lead's order of 12-23); length, obstacles and petals are as they were.
+
+### 3, CANDIDATE 3, older (written 10:19 PM ET, 12-23): main's last release is in it, so the test-link builder takes your branch again
 
 14454885b6a2be518db06c0149f287bb662bed07. File w7base-3rc3.bundle, name w7base-3rc3.
 It holds candidate 2 whole, **main e5ffee51bfb4151fccb9281b3a3a0d6dbf02b432** (0.10.21 as Matt merged it), 7-1 ff16a59c2a037fccb506145402208ebda856752c, 7-9 bd5740c972f8fdbf193c5d42927011b6f68d8fde, and World 6 as release 0.10.22 stood at 9cbaa5b5629ba8d99c28d226fb8a5e69678c6d6a (6-8's paper birds come later).
@@ -30,21 +48,6 @@ It holds candidate 2 whole, **main e5ffee51bfb4151fccb9281b3a3a0d6dbf02b432** (0
 | 7-8 | the four commits a7263e918, 0dd8fde62, a2c70e642, 6db478f92 of t-direct-56, never its head | 424a5b932c51d8ccaee117f3b69a477a436f4867 |
 | 7-9 | on bd5740c97 or later: the base merges without a clash | the base itself |
 | 7-10 | t-direct-65 cc05ecd95298f72424ee67fcf301e10707eb7a77 | b5df5641086fa3b689430cf19ee5bfcb46b586a9 |
-
-**Since then, kept safe in w7base-after-3rc3.bundle (name w7trial6; needs candidate 3 and the branches t-eng-w7face, t-direct-61, t-direct-62, t-direct-64, t-direct-65), for the next candidate:** 4598ce3532ca6dcbfce949f06be0a060c7212470. SEVEN of ten levels, as the lead played and passed them:
-- 7-1 ff16a59c2a037fccb506145402208ebda856752c and its eight small stones 129ef76890da4c592669e4675c0105cf88288867
-- 7-2 39ced0e3cef9b77654a4a7aba51e83839f688ba8 (from candidate 3)
-- 7-3 085ac802600b9fdca5b85da0bab252019ddfeb3e
-- 7-6 13f43088912b68d64eba0875284a5eb9937ee012, with the boss fights' view over the drawn buttons (an older 7-4 in gray came along in it, not passed yet)
-- 7-7 ee205ef6d67c9b2ed033bb1734ee2b72ee565af7 and its papers 6293210f7f02d11382275fcc57ffc24c87c5f0a1 (room 4 comes once more)
-- 7-9 b20de1710683686cc78b850088361c1dfc3e06a7
-- 7-10 25b0d5ae8eeb860304581d6c61dd51fbb2c94793
-
-And the engine part of 7-8's tower with 7-5's door cure, afbc50295a42218eb0725353b05685a050a11c03 (ENG-W6BASKET).
-**Toy numbers changed here because two had the same:** Matt's slide is 7-92 (was 7-57), 7-4's two friends 7-47 (was 7-97), 7-8's tower 7-48 (was 7-96). Free now: 7-40, 7-49, 7-65, 7-78.
-**Only with the carved statues, out together with them:** the commit after bdbce3f85 that names the new sizes of w7c.webp and w7c-b.webp in src/assets/w6to10/manifest.json.
-
-Lock with 7-6 in (before 7-1's stones, 7-9's last two and 7-7), against World 6's head 9cbaa5b5629ba8d99c28d226fb8a5e69678c6d6a, four layouts, both settings: 101 of the 102 shipped levels are the same. The one that is not: today's 7-4 has a fourth flag in Matt's slide, 1.2 s before the climax (ed5e7d5b7, the lead's order of 12-23); length, obstacles and petals are as they were.
 
 **What was settled on the way, please look at your own line**
 - 7-10: the card's words are `goalWords` (7-9 had brought the same field under that name; your `goal` is gone from types.ts and goalInfo.ts, and the boss card reads `goalWords`). Your three sentries on the shoulder got the fields the newer `Man` asks for.
