@@ -5,10 +5,14 @@ import { generateAllLevels } from './worldsData.ts';
 import { buildStage, generateStage } from './stageGenerator.ts';
 import { validateStage } from './levelCheck.ts';
 import { addJumpTrails, routeGaps } from './jumpTrails.ts';
+import { DIRECT_LEVELS } from './direct/registry.ts';
 
 const levels = generateAllLevels().filter((l) => l.objectiveType !== 'boss_lair' && !l.secret && l.objectiveType !== 'ascent');
 // (5-6 where 5-4 was, 12-22: 5-4 is a hand-made level now, direct/level54.ts, its petals laid by its file; no trail pass runs on it)
-const sample = ['1-2', '2-3', '3-6', '4-4', '5-6', '6-2', '7-5', '8-5', '9-7', '10-3'].map((id) => levels.find((l) => l.id === id)).filter((l) => !!l);
+// (and none that is laid by hand by now: 6-2 gives its place to the next of World 6 still built by a generator; when a world has none left it is out of this file, which is about
+//  the generators' own pass)
+const built = (...ids: string[]) => ids.find((id) => !DIRECT_LEVELS[id]);
+const sample = ['1-2', '2-3', '3-6', '4-4', '5-6', built('6-2', '6-1', '6-3', '6-5', '6-6', '6-7'), built('7-5', '7-1', '7-3', '7-6', '7-7'), '8-5', '9-7', '10-3'].map((id) => levels.find((l) => l.id === id)).filter((l) => !!l);
 
 test('a trail pass adds arcs only over gaps the route crosses, never inside a platform, and never twice', () => {
   for (const l of sample) {

@@ -2,7 +2,7 @@
  * THE LIVE LEVELS' LOOK, 1 of 2 (DIRECT-58; the lead, 2026-12-23: "nothing we had would have caught a live level changing its looks"). Draws one build's live
  * levels at rest beside every flag and over every drop, three moments each, straight off the game's own canvas:
  *   node liveshoot.mjs <root of a built checkout> <out dir> <port> <stage,stage,...> [up|side]      then livecmp.py <live out> <new out>
- * The clock is stopped and the engine stepped by hand, chance is seeded at every stop, so two runs of one build give one picture. ONLY=<stop name part> for a few.
+ * The clock is stopped and the engine stepped by hand, chance is seeded at every stop, so two runs of one build give one picture. ONLY=<stop name part> for a few. SETTING=easy for Easy.
  */
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -42,6 +42,7 @@ try {
       const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
       await ctx.route(/script\.google\.com/, (r) => r.abort());
       await ctx.addInitScript(seed);
+      if (process.env.SETTING === 'easy') await ctx.addInitScript(() => { try { localStorage.setItem('sloth_difficulty', 'easy'); } catch { /* */ } });
       const page = await ctx.newPage();
       page.on('pageerror', (e) => errors.push(`${o} ${st}: ${e.message.slice(0, 200)}`));
       const T0 = Date.UTC(2026, 11, 21, 22);
@@ -49,6 +50,7 @@ try {
       await page.goto(url, { timeout: 180000 });
       for (let t = 0; t < 300; t++) { await page.clock.runFor(100); if (await page.evaluate(() => typeof window.__play === 'function')) break; await sleep(300); }
       for (let i = 0; i < 10; i++) { await page.clock.runFor(200); await sleep(100); }
+      if (process.env.SETTING === 'easy') await page.evaluate(async () => (await import('/src/game/difficulty.ts')).setDifficulty('easy'));
       await page.evaluate((id) => window.__play(id), st);
       for (let t = 0; t < 600; t++) { if (await page.evaluate(() => !!window.__E?.())) break; await page.clock.runFor(34); await sleep(60); }
       await sleep(4000);

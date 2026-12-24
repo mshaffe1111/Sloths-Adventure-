@@ -16,7 +16,7 @@ function pickupFaults(s: GeneratedStage) {
   const live = s.collectibles.filter((c) => c.type !== 'exit_totem');
   for (const c of live) {
     for (const p of s.platforms) {
-      if (p.broken || p.type === 'drift' || p.type === 'moving') continue;
+      if (p.broken || p.mud || p.type === 'drift' || p.type === 'moving') continue; // (soft mud HOLDS its petal: it is his once he has dug through, softMud.ts)
       if (c.x >= p.x && c.x <= p.x + p.width && c.y > p.y + 2 && c.y < p.y + p.height - 2) { inSolid.push(`${c.type} #${c.id} in platform ${p.id}`); break; }
     }
   }
