@@ -14,7 +14,7 @@ export const BACK: Readonly<Record<Way, Way>> = { left: 'right', right: 'left', 
 /** a square of a picture's grid */
 export interface Square { x: number; y: number }
 
-/** every picture is one square board, the same however the phone is held: turned, only its frame moves */
+/** every picture is one board, the same however the phone is held: turned, only its frame moves. It is this many squares wide, and as many high; one alone is lower (dig.ts DIG_SHORT, the lead, 12-23) */
 export const BOARD = 9;
 
 /** a picture that falls in on the stage (pieces/dugHallPiece.ts): he is not in it, `since`: how long a column has been gone (s), under 0 while it stands */
@@ -26,13 +26,21 @@ export interface PictureGame<E extends string = string> {
   readonly done: boolean;
   /** what it hands to the stage outside, the same for every rule: the squares, in order (a dig: each one he dug) */
   readonly squares: readonly Square[];
+  /** what he has dug up in it so far, by square (PictureLook.found) */
+  readonly found?: readonly Square[];
   /** one fixed step: `way` is where the thumb says to go now (null: nowhere). What happened, for the sounds and the log; 'leave' is his
    *  asking to go out by the edge he came in at. Gone back into, it goes on from where he left it */
   step(dt: number, way: Way | null): readonly E[];
+  /** moments that have come in it: a line of the stage's may wait on them, and goes once he is out (pieces/picturePiece.ts) */
+  readonly moments?: readonly string[];
+  /** he tapped, just before this step; a rule that has nothing for it leaves it out */
+  tap?(): void;
   /** draw it whole, a cell `cell` px a side, its top left at 0, 0, in its material. */
   draw(ctx: CanvasRenderingContext2D, cell: number, m: Material, show?: PictureShow): void;
   /** the ground of one square with its piece of the carving on it, the square one px (what breaks off carries it) */
   drawPiece?(ctx: CanvasRenderingContext2D, q: Square, m: Material): void;
+  /** the middle of him in it, in cells: where he leaps to as it opens (pictureRun.ts) */
+  place?(): { x: number; y: number };
   /** him alone, a cell one px: where he is, or `at` (his middle); `whole` and `rubbing` as he is rubbed out and drawn again */
   drawHim?(ctx: CanvasRenderingContext2D, m: Material, at: { x: number; y: number } | null, whole: number, rubbing: boolean): void;
 }
@@ -46,6 +54,8 @@ export interface PictureLook {
   /** him alone (PictureGame.drawHim), whoever asks sets the place and the size */
   him?(ctx: CanvasRenderingContext2D, at: { x: number; y: number } | null, whole: number, rubbing: boolean): void;
   round: string;
+  /** what he dug up in it, by square: out in the hall each lies where it lay (dugHallPiece.ts) */
+  found?: readonly Square[];
 }
 /** a thing that stands on the picture's top line, or nothing */
 export type Stand = 'petal' | 'heart' | null;

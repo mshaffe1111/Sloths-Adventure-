@@ -332,7 +332,7 @@ test('dig under a petal, lose the petal: what stands on the third hall is on the
     const { sim, H, g, until } = dug('dig-deep', who, seed, 'normal', way), fell = g.stands.filter((s) => s.fell >= 0).map((s) => s.x), under = g.squares.filter((q) => q.y === 1).map((q) => q.x);
     assert.deepEqual(g.stands.map((s) => `${s.x} ${s.what}`), ['1 petal', '2 petal', '3 petal', '4 petal', '5 heart', '6 petal']);
     assert.deepEqual(fell, g.stands.map((s) => s.x).filter((x) => under.includes(x)));
-    const things = () => sim.e.collectibles.filter((q: Collectible) => !q.collected && (q.type === 'flower' || q.type === 'heart')).map((q: Collectible) => Math.round((q.x - DUG_ROW.x0) / BAY.w - 0.5)).sort();
+    const things = () => sim.e.collectibles.filter((q: Collectible) => !q.collected && !(H.hall.finds ?? []).includes(q.id) /* (the seeds he dug up: dugFinds.test.ts) */ && (q.type === 'flower' || q.type === 'heart')).map((q: Collectible) => Math.round((q.x - DUG_ROW.x0) / BAY.w - 0.5)).sort();
     assert.deepEqual(things(), [1, 2, 3, 4, 5, 6], 'all of it stands till the hall falls');
     until(() => H.mode === 'open', () => ({}), 12, 'it falls');
     // (at once: it went down in the picture, and goes once)

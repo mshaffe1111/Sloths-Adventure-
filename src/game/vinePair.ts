@@ -23,8 +23,8 @@ export function climbSpeedOf(v: Pick<Vine, 'climbSpeed'>): number {
 }
 
 /** how far from `v.x` he can be and take hold (or keep hold): a pair reaches from beside either strand, so its half-gap is added */
-export function climbReach(v: Pick<Vine, 'pair'>, climbing: boolean): number {
-  return (climbing ? HOLD_REACH : GRAB_REACH) + (v.pair ? v.pair / 2 : 0);
+export function climbReach(v: Pick<Vine, 'pair' | 'wide'>, climbing: boolean): number {
+  return (climbing ? HOLD_REACH : GRAB_REACH) + (v.pair ? v.pair / 2 : 0) + (v.wide ?? 0);
 }
 
 /**

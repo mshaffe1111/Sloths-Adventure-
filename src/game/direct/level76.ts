@@ -1,0 +1,118 @@
+/**
+ * 7-6 "FALLING FLOORS" IN GRAY (DIRECT-58; Matt's pick: Dig Dug). He digs in a carving, steps out, and the hall falls where he dug. The plan: DIRECT-52's
+ * (reference/qa-reports/DIRECT-76/PLAN.md on t-direct-52), as the lead ruled it on 12-23. Not in World 7's list yet: `window.__play('7-56')` or `?fixture=level76`, DEV only.
+ *
+ *   1 an empty hall: nothing gives, nothing answers, nobody     2 FLAG, the first dig, HALL 1: down, by hand
+ *   3 the second dig, HALL 2: through his own floors            4 one cracked roof, knocked open, up into the light; three tiles across it, a floor right under them: no cost; down on a stone
+ *   5 everything at once: a quiet step, tiles over a real drop under a low roof, then the roof he knocks on, twice. FLAG      6 the deep dig, HALL 3: save, then up
+ * (4 before 5 since READ-2 lost four hearts in a row in 5: the first cracked tiles of the level were the ones that cost; the lead, 12-23)
+ *   7 THE LAST FLOOR: the finger, four tiles, the flat palm (tuned alone in palmHarness.ts)
+ *
+ * It only goes down: each hall's floor is where the last one's way out comes through. All px; heights are the engine's (down is more).
+ */
+import type { Beat, DirectLayout, Floor, Setting } from './lay.ts';
+import { digHallLayout } from './digHarness.ts';
+import { PALM, PALM_ROW, palmRoom, palmSoon } from './palmHarness.ts';
+import { faceTop } from '../faceStone.ts';
+import { DIG_HELD } from '../pictures/dig.ts';
+import { CEIL } from '../ceilingStone.ts';
+import { BAY, DUG_MOMENTS, topOf, type DugHall } from '../dugHall.ts';
+
+export const LEVEL_76 = '7-56';
+export const WORDS_76 = { name: 'Falling Floors', description: 'Dig your way down. The floors are old.' } as const;
+export const S76 = {
+  top: 1000, spawn: 160,
+  /** the empty hall: 3 s of nothing (285 px/s), then the first carving's sill */
+  hall: 1000,
+  /** the rock over each way out, and the road from there to the next hall's sill */
+  over: 200, road: [300, 220, 220],
+  /**
+   * 5: ground `a`; a wall over a doorway, so nobody goes over the top; behind it a `quiet` step of floor; a real drop under a low roof (`room` px): three tiles with gaps one plain hop wide, little room for a high one. At 141 a press 30 to 50 px early landed 2 times in 3 (READ-2 lost four hearts in a row here); now 95 in 100, on Easy all. Then ground and THE ROOF HE KNOCKS ON,
+   * two storeys of it (`up` each): in the first the near stone is cracked, in the second the far one, a petal on each; he goes up through what he brought down, twice, then `b` along and down again
+   */
+  once: { a: 150, quiet: 190, gap: 80, tile: 88, n: 3, room: { normal: 160, easy: 170 } as Record<Setting, number>, land: 120, stones: ['cpp', 'ppc'], up: 135, b: 200, after: 120 },
+  /**
+   * 4: UP INTO THE LIGHT (the lead, 12-23; ENG-W7DIG): a doorway, one low roof of three stones with its middle one cracked: his own head brings it down, and he goes up through it. Up there the
+   * three tiles with a petal each, a floor right under them; then a wall, and before it (`down`) a cracked stone again: this one he stands on, and rides it down to the way on, under the wall
+   */
+  rest: { a: 170, room: 141, stones: 'pcp', up: 135, sill: 60, tile: 100, n: 3, down: 'pc', b: 220 },
+} as const;
+/** the lead's lines (w7-words.md, ruled 12-23: never inside a picture): the first as he steps out of a dig in which he held a stone up, the second once the first hall has fallen */
+export const SAYS_76 = [[DIG_HELD, 'I hold it up. Then I go.'], [DUG_MOMENTS.fell, 'What I dig in there falls out here.']] as const;
+const HALL_WIDE = 9 * BAY.w;
+
+/** where things stand, for the tests, the stills and the practice hands */
+export interface Marks76 { beats: Array<{ name: string; x0: number; y: number }>; halls: Array<{ x0: number; y: number; out: number }>; once: { door: number; a: number; c: number; k0: number; k1: number }; rest: { k0: number; k1: number; e: number }; palm: { a: number; b: number; end: number; F: number }; width: number }
+export const MARKS_76 = {} as Record<Setting, Marks76>;
+
+const rock = (x0: number, x1: number, y: number, thin?: number): Floor => ({ x0, x1, y, style: 'moss_stone', ...(thin === undefined ? {} : { thin }) });
+
+export function level76Layout(s: Setting): DirectLayout {
+  const T = S76, beats: Beat[] = [], marks: Marks76 = { beats: [], halls: [], once: { door: 0, a: 0, c: 0, k0: 0, k1: 0 }, rest: { k0: 0, k1: 0, e: 0 }, palm: { a: 0, b: 0, end: 0, F: 0 }, width: 0 };
+  /** the drops off the world's foot, by their two sides: what falls there lies where nobody comes */
+  const drops: Array<[number, number]> = [];
+  let x = 0, y: number = T.top, foot = 0;
+  const beat = (name: string, x1: number, b: Omit<Beat, 'name' | 'x0' | 'x1'>) => { marks.beats.push({ name, x0: x, y }); beats.push({ name, x0: x, x1, ...b } as Beat); x = x1; };
+  /** a dig and the hall it breaks: its flag on the sill, the hall, the rock over its way out and the road on */
+  const dig = (name: string, kind: string, k: number) => {
+    // (petals in the rock of the first hall too: what he digs pays from the first time on)
+    const b = digHallLayout(s, kind, 1).beats[0], h: DugHall = { ...b.dug!, x0: x, y, falls: { ...b.dug!.falls!, ...(k === 0 ? { finds: 3 } : {}) } }, x0 = x, y0 = y, x1 = x0 + HALL_WIDE, r = h.falls!.door.r, out = topOf(h, r + 1), next = x1 + T.road[k];
+    foot = Math.max(foot, topOf(h, h.rows.length));
+    marks.halls.push({ x0, y: y0, out });
+    beat(name, next, {
+      floors: [rock(x1, x1 + T.over, y0, topOf(h, r) - y0), rock(x1, next, out)],
+      flags: [{ x: x0 - 90, floor: y0 }], dug: h, pictures: b.pictures!.map((q) => ({ ...q, x: x0 + BAY.w / 2, floor: y0 })),
+      ...(k === 0 ? { says: SAYS_76.map(([on, text]) => ({ x: x0, text, on, story: 'Pokey' as const, ...(on === DUG_MOMENTS.fell ? { after: 3, beforeX: x1 } : {}) })) } : {}),
+    } as Omit<Beat, 'name' | 'x0' | 'x1'>);
+    y = out;
+  };
+
+  beat('1 the empty hall', T.hall, { floors: [rock(0, T.hall, y)] });
+  dig('2 the first dig, hall 1, down', 'dig-short', 0);
+  dig('3 the second dig, hall 2, through', 'dig-second', 1);
+
+  { const R = T.rest, k0 = x + R.a, k1 = k0 + R.stones.length * CEIL.w, t = k1 + R.sill, b = t + R.n * R.tile, e = b + R.down.length * CEIL.w, end = e + R.b, up = y - R.up;
+    beat('4 the first cracked floors, in the light', end, {
+      floors: [rock(x, end, y), rock(k1, t, up, R.up)],
+      beams: [{ x0: k0 - 26, x1: k0, y: y - 760, thick: 760 - R.room }, { x0: e, x1: e + 26, y: y - 760, thick: 760 - R.room }],
+      ceilings: [{ x: k0, y: up, stones: R.stones }, { x: b, y: up, stones: R.down }],
+      cracks: Array.from({ length: R.n }, (_, k) => ({ x0: t + k * R.tile + 2, x1: t + (k + 1) * R.tile - 2, y: up, lands: y })),
+      petals: Array.from({ length: R.n }, (_, k) => ({ x: t + (k + 0.5) * R.tile, floor: up, n: 1 })),
+    });
+    marks.rest = { k0, k1, e }; }
+
+  { const O = T.once, door = x + O.a, a = door + O.quiet, room = O.room[s], c = a + O.gap + O.n * (O.tile + O.gap), k0 = c + O.land, k1 = k0 + O.stones[0].length * CEIL.w, end = k1 + O.b + O.after; drops.push([a, c]);
+    beat('5 everything at once', end, {
+      // (seen whole over the drop: upright he fell out of a picture that showed neither the next tile nor the far bank; the lead, 12-23)
+      whole: { x0: a - 24, x1: c + 20, y0: y - room, y1: y + 150 },
+      floors: [rock(x, a, y), rock(c, end, y), rock(k1, k1 + O.b, y - 2 * O.up, 2 * O.up)],
+      beams: [{ x0: door - 26, x1: door, y: y - 760, thick: 760 - room }, { x0: door, x1: k0 - 26, y: y - room - 24, thick: 24 }, { x0: k0 - 26, x1: k0, y: y - 760, thick: 760 - room }],
+      cracks: Array.from({ length: O.n }, (_, k) => ({ x0: a + O.gap + k * (O.tile + O.gap), x1: a + (k + 1) * (O.gap + O.tile), y, lands: NaN })),
+      petals: Array.from({ length: O.n }, (_, k) => ({ x: a + O.gap + k * (O.tile + O.gap) + O.tile / 2, floor: y, n: 1 })),
+      ceilings: O.stones.map((stones, k) => ({ x: k0, y: y - (k + 1) * O.up, stones, petals: [stones.indexOf('c')] })),
+    });
+    marks.once = { door, a, c, k0, k1 }; }
+
+  dig('6 the deep dig, hall 3, save, then up', 'dig-deep', 2);
+
+  // THE LAST FLOOR. The world's foot is hall 3's, so its hole is deeper than the toy's: the palm starts that much sooner under it and is there at the same moment
+  const P = PALM_ROW, d = PALM[s], F = y + P.sill, height = foot + 40, a = x + P.bank - 200, b = a + d.finger, w = d.tiles * d.tile, end = b + w, base = height + d.deep, up = F - P.up;
+  marks.palm = { a, b, end, F };
+  beat('7 the last floor', end + P.out + P.beyond, {
+    floors: [rock(x, a, y), rock(b - P.wall, b, up - 260, P.up + 260 - P.head), rock(end, end + P.out + P.beyond, up), rock(a, end, base, 100)],
+    flags: [{ x: a - 200, floor: y }], whole: palmRoom(a, end, F),
+    petals: [1, 2, 3].map((k) => ({ x: (b + end) / 2, floor: F - 130 - 130 * k, n: 1 })),
+    faces: [{ x: a + d.finger / 2, floor: F, w: d.finger, bends: d.bends, hand: true, rise: base - F + P.up, speed: d.speed, ...palmSoon(s), shines: { from: height, to: F, out: height + 120 }, answer: { x: b + w / 2, floor: base, w: w - 4 }, groove: [{ x: a + d.finger / 2, y: F + 20 }, { x: a + d.finger / 2, y: base }] }],
+    cracks: Array.from({ length: d.tiles }, (_, k) => ({ x0: b + k * d.tile + 1, x1: b + (k + 1) * d.tile - 1, y: F, lands: base })),
+    // (the great voice's word for this level: it lights as the palm has him up in the light; ENG-W6HERD's, litWord.ts. So low, or the bar at the top lies over it, sideways)
+    words: [{ word: 'IS', x: end + P.out / 2, y: up - 150, on: faceTop(0) }],
+  });
+  for (const [x0, x1] of drops) {
+    const q = beats.find((e) => x0 >= e.x0 && x1 <= e.x1)!;
+    q.floors!.push(rock(x0, x1, base, 100));
+    for (const c of q.cracks!) if (Number.isNaN(c.lands)) c.lands = base;
+  }
+  marks.width = x;
+  MARKS_76[s] = marks;
+  return { width: x, height, spawn: { x: T.spawn, floor: T.top }, exit: { x: x - P.beyond, floor: up }, gray: true, fall: 'heart', beats };
+}
