@@ -5,7 +5,7 @@ Matt can say yes to one without the other. **Nothing is spent. Every run is Matt
 
 | | Buys | Price | On the machine |
 |---|---|---|---|
-| **Run 1: Worlds 6 and 7** | 32 pictures; first the Golem's sleeping face. World 6's mud, basket, roof leaves, root bars; for World 7 the sentries (dust, moss in hand, bald) and the great hand. (33 were struck on 12-23: sculpted for $0 and in the levels) | **$2.50 to $3.90** | 55 to 77 min |
+| **Run 1: Worlds 6 and 7** | 31 pictures; first the Golem's sleeping face. World 6's mud, basket, roof leaves, root bars; for World 7 the sentries (dust, moss in hand, bald). (34 were struck on 12-23: sculpted for $0 and in the levels) | **$2.45 to $3.90** | 54 to 76 min |
 | **Run 3: the ten friends, and repairs** | 8 pictures: the ten stone heads, awake and asleep; and whatever of run 1 must be painted again | **$0.84 to $2.06** | 18 to 30 min, the rest is for repairs |
 | **Run 8: World 8** | 8 pictures and his walk: Pokey walking asleep, letting go of the flower, the flower, the bed of fireflies | **$1.58 to $2.75** | 35 to 57 min |
 | Run 2: World 6 nicer | 27 pictures nobody waits for: in-between faces, the mill, the river bed, the giant under 6-9, the ship's parts in paint | $1.96 to $2.98 | 43 to 60 min |
@@ -49,7 +49,7 @@ clearness at each level's own places. I shot one place, on a toy level.
 Sizes come from the engine lanes' own stand-ins (herd, basket, leaf, lights, mud, tide, stroke, claw), read from their branches this morning. A painted piece drops in by its name.
 Edits start from a picture picked in the same run, or from one we own, so an animal stays the same animal.
 
-### Run 1: everything Worlds 6 and 7 need: 32 pictures, 78 tries
+### Run 1: everything Worlds 6 and 7 need: 31 pictures, 75 tries
 | Picture | Kind | Size in the game, px | First level | Does he stand on it? | Tries |
 |---|---|---|---|---|---|
 | mudwall | new | 170x185 round a 100x150 box | 6-1, 6-4 | he digs through it | 3 |
@@ -81,7 +81,6 @@ Edits start from a picture picked in the same run, or from one we own, so an ani
 | mossoff | edit | 96 tall with the spear | 7-5, 7-9 | no | 2 |
 | bald | edit | 96 tall with the spear | 7-5, 7-9 | no | 2 |
 | golemface | edit | 340x640 far off; 505 wide near | 7-1, 7-3, 7-7 | no | 3 |
-| greathand | new | 300x110 | 7-6 | yes: in its palm | 3 |
 | brokenends | new | 60x300, two of them | 7-3, 7-6 | no | 3 |
 | pokeylookup | edit | his own size, 89 standing | 7-6 | he himself | 3 |
 
@@ -182,7 +181,7 @@ about 33 s; edits 62 s on 12-21, about 70 s on 11-14; Wan 79 to 98 s for 33 fram
 
 | Run | Pictures | Tries: new, edits | Minutes | Limit | Price |
 |---|---|---|---|---|---|
-| 1 | 32 | 48, 30 | 55 to 77 | 85 | $2.50 to $3.90 |
+| 1 | 31 | 45, 30 | 54 to 76 | 85 | $2.45 to $3.90 |
 | 3 | 8, and repairs | 12, 8 | 18 to 30 | 45 | $0.84 to $2.06 |
 | 2 | 27 | 40, 22 | 43 to 60 | 65 | $1.96 to $2.98 |
 | 8 | 8 and 4 walks | 6, 16 | 35 to 57 | 60 | $1.58 to $2.75 |

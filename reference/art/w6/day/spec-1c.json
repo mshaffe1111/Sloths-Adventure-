@@ -189,18 +189,6 @@
    ]
   },
   {
-   "name": "greathand",
-   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, old temple colours, weathered stone with moss and hairline cracks, one enormous old stone hand lying half buried in rubble with its palm UP, thick blunt fingers a little curled like the rim of a boat, the palm flat and wide enough to sit in, gray stone blocks with moss and cracks, seen exactly from the side at the height of the palm, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
-   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, human, man, woman, real religious figure, buddha, topknot, hair curls, long earlobes, crown, halo, moai, easter island, totem, arm, body, face, fingernails, skin, two hands, pointing, scary",
-   "w": 1536,
-   "h": 704,
-   "seeds": [
-    11,
-    23,
-    37
-   ]
-  },
-  {
    "name": "brokenends",
    "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, old temple colours, weathered stone with moss and hairline cracks, two separate tall ragged ends of a broken old wall standing upright far apart from one another: the left one is a left end and the right one is a right end, torn stone blocks sticking out unevenly like missing teeth, creeper and small ferns hanging in the gaps, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
    "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, whole wall, arch, door, window, face, statue, straight edge",

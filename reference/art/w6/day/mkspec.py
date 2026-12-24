@@ -149,7 +149,9 @@ assert len({i['name'] for i in I}) == len(I)
 STRUCK = {'doorhead', 'doorbody', 'headside', 'headback', 'headeye', 'headeyeside', 'doorstand', 'fish', 'fishlook', 'jackfruit', 'rootsprung', 'spear', 'arch',
           # (the lead, 8:26 PM: and what the accepted sculpted ones have taken the place of; from run 2 what would have been made from them)
           'noseface', 'noseopen', 'nosebreath', 'nosesneeze', 'ledges', 'ledgesawake', 'manatee', 'manateewide', 'manateeblink', 'manateevine', 'manateechew', 'calf', 'calfwide', 'calfblink', 'calfhaul', 'calfup',
-          'heron', 'heronhaul', 'turtlesit', 'turtlesitshut', 'turtlehaul', 'manateehalf', 'manateein', 'manateeout', 'calfhalf', 'heronwide'}
+          'heron', 'heronhaul', 'turtlesit', 'turtlesitshut', 'turtlehaul', 'manateehalf', 'manateein', 'manateeout', 'calfhalf', 'heronwide',
+          # (the lead, 9:06 PM: the Golem's hand is sculpted, reference/art/w7-hand)
+          'greathand'}
 if os.environ.get('ALSO'): STRUCK |= set(os.environ['ALSO'].split(','))
 assert STRUCK <= {i['name'] for i in I}; I = [i for i in I if i['name'] not in STRUCK]
 GATE = {1: ('golemface', []), 2: ('', []), 3: ('', []), 8: ('sleepkey', [])}  # (the first picture, Matt's to like; what else waits for his yes, beside the edits made from it)
