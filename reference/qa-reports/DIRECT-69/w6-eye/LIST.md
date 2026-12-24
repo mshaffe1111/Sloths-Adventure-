@@ -26,3 +26,5 @@ A list, not a cure. Not looked at: Easy, what moves between two stills, places o
 | 19 | 6-7 | 4,485, 1,640; also 2,088, 11,021; 6-9 17,053 | Narrow pillars of earth: one half mirrored on the other, a pattern down the middle | 19-6-7-mirrored-pillar.jpg |
 
 Seen, not counted: the gray water's top is one ruled white line in every level (a choice of the look, not a slip); 6-4's far canoe stands three to five times in one picture; 6-9's straight cut in the roof is cured in 2047560dc.
+
+**Number 3 is cured: 1b4c1f8b196bfe5d2d0cb190912874dbc21cb859.** It was one drawing, envPlants.ts `bogmoss`, hung in front of the camera by life.ts. That layer slides past quicker than the ground, so it can hang from nothing he sees: it went. Before and after, the four levels: `cure-03-before-after-upright.jpg` (above, below), `cure-03-before-after-sideways.jpg` (left, right).
