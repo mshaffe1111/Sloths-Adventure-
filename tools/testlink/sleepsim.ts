@@ -8,7 +8,7 @@ const dice = (n: number) => () => { n = (n * 1103515245 + 12345) & 0x7fffffff; r
 for (const [set, late, far] of [['normal', 0.2, 4], ['normal', 0.3, 4], ['normal', 0.5, 4], ['easy', 0.5, 4]] as const) {
   const all: Array<{ t: number; fell: number; idle: number; at: number; bed: number; hung: number; hungMax: number; done: boolean; log: string; end: string }> = [];
   for (let seed = 1; seed <= opt('n', 10); seed++) {
-    const r = chairToy(SLEEP_TOY, (s) => sleepLayout(way as never, s), set), run = () => (r.e as unknown as { pieces: Array<{ kind: string; run: Run }> }).pieces.find((q) => q.kind === 'sleepwalk')!.run, d = dice(seed * 91), hand = newHand(far);
+    const r = chairToy(SLEEP_TOY, (s) => sleepLayout(way as never, s), set), run = () => (r.e as unknown as { pieces: Array<{ kind: string; run: Run }> }).pieces.find((q) => q.kind === 'sleepwalk')!.run, d = dice(seed * 91), hand = newHand(far, argv.includes('--never') ? false : argv.includes('--never-up') ? 'ground' : true);
     let want0: unknown; const seen: Walk[][] = []; type A = { do: string; dir?: number; stop?: number }; let idleAt = 0, hung = false, was = '', last = 0, idle = 0, wait = 0, act: A = { do: 'stand' }, next = act, two = 0;
     for (let k = 0; k < 30 * opt('secs', 150) && !run().done; k++) {
       const q = run(), p = r.p; seen.push(q.walkers.map((w) => ({ ...w }))); const old = seen[Math.max(0, seen.length - 1 - Math.round(late * 30))];

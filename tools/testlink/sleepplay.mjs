@@ -29,7 +29,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
   const run = async (d) => { if (on === d) return; await lift(); await page.waitForTimeout(30); await touch('touchStart'); for (const k of [14, 34, 58, 72]) await touch('touchMove', tx + d * k); on = d; };
   const flick = async (d) => { await lift(); await page.waitForTimeout(30); await touch('touchStart'); for (const k of [1, 2, 3, 4, 5]) await touch('touchMove', tx + d * k * 13, ty - k * 15); on = d || 9; };
   const pull = async () => { if (on === 7) return; await lift(); await page.waitForTimeout(30); await touch('touchStart'); for (const k of [14, 34, 58, 72]) await touch('touchMove', tx, ty + k); on = 7; };
-  const hand = newHand(4), seen = []; let shot = 0, longest = 0, last = 0, act = { do: 'stand' }, next = act, due = 0, hung = false;
+  const hand = newHand(4, argv.includes('--never') ? false : argv.includes('--never-up') ? 'ground' : true), seen = []; let shot = 0, longest = 0, last = 0, act = { do: 'stand' }, next = act, due = 0, hung = false;
   for (const end = Date.now() + 200000; Date.now() < end; await page.waitForTimeout(16)) {
     const s = await S(), now = Date.now(); seen.push([now, s]); if (s.done) break;
     if (s.hangs !== null && !hung && act.do === 'run') { await lift(); act = next = { do: 'stand' }; } hung = s.hangs !== null;

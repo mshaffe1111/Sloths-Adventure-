@@ -12,7 +12,7 @@ const dot = (c: G, x: number, y: number, r: number, f: string, ry = r) => { c.fi
 
 export class SleepwalkPiece implements StagePiece {
   readonly kind = 'sleepwalk'; readonly layers: readonly PieceLayer[] = ['world', 'front'];
-  run: Sleepwalk; /** the way his thumb already pushed when he came into the gap (0: let go since); how fast he flies to the gap he is off to (px/s) */ private came = 0; private fly = 0; /** s into the lullaby, from when the last of them is in bed (-1: not yet) */ private sung = -1;
+  run: Sleepwalk; /** the way his thumb already pushed when he came into the gap (0: let go since); how fast he flies to the gap he is off to (px/s) */ private came = 0; private fly = 0; /** s into the lullaby, from when the last of them is in bed (-1: not yet) */ private sung = -1; /** how many stand against him, one behind the other */ private bumps = 0;
   constructor(readonly row: Sleepwalk['row'], easy: boolean) { this.run = new Sleepwalk(row, easy); }
   /** he hangs across: no thumb but a flick moves him */
   places(host: PieceHost): boolean {
@@ -27,6 +27,8 @@ export class SleepwalkPiece implements StagePiece {
       if (p.ducking && r.hangs.t > 0.12 && under()) { r.drop(); sound.playRoadStep(3); p.vy = 120; p.grounded = false; return false; }
     }
     if (this.fly) { if (p.grounded || host.steer === -Math.sign(this.fly)) this.fly = 0; else p.vx = this.fly; }
+    // (his claws hold at a bough's end: he does not run off it. A leap takes him over)
+    if (!r.hangs && p.grounded) for (const e of this.row.ends ?? []) if (Math.abs(p.y - e.y) < 8 && (p.x - e.x) * e.dir > -16 && (p.x - e.x) * e.dir < 12) { p.x = e.x - 16 * e.dir; if (p.vx * e.dir > 0) p.vx = 0; }
     if (!r.hangs) { const k = r.into(p); if (k < 0) return false; r.take(k, p); this.fly = 0; this.came = host.steer ?? 0; sound.playRoadStep(-5); }
     const h = r.hangs!, g = r.row.gaps[h.gap], u = Math.min(1, h.t / BRIDGE.take), mid = (g.x0 + g.x1) / 2;
     p.x = h.from.x + (mid - h.from.x) * u; p.y = h.from.y + (g.y + 6 - h.from.y) * u; p.vx = 0; p.vy = 0; p.grounded = true;
@@ -41,12 +43,12 @@ export class SleepwalkPiece implements StagePiece {
     const p = host.player;
     // (while they cross him he already sees where they go next)
     // (the whole width of the tree, and what is over him: that is where they go next)
-    const t = this.row.tree; if (t) host.frame({ x0: Math.min(t.x0, p.x - 40), x1: Math.max(t.x1, p.x + 40), y0: p.y - 330, y1: p.y + 100 });
+    const t = this.row.tree, near = (this.row.ends ?? []).filter((e) => p.y - e.y < 190 && e.y - p.y < 60 && Math.abs(e.x - (t ? (t.x0 + t.x1) / 2 : 0)) < 420).map((e) => e.x + e.dir * 14); if (t) host.frame({ x0: Math.min(t.x0, p.x - 40, ...near), x1: Math.max(t.x1, p.x + 40, ...near), y0: p.y - 330, y1: p.y + 100 });
     const h = this.run.hangs; if (h && !t) { const g = this.row.gaps[h.gap], on = this.row.gaps.filter((q) => q !== g && Math.abs(q.y - g.y) < 20 && q.x0 > g.x0).sort((a, b) => a.x0 - b.x0)[0]; if (on) host.frame({ x0: g.x0 - 70, x1: on.x1 + 30, y0: g.y - 220, y1: g.y + 90 }); }
     if (this.sung >= 0) { const was = this.sung; this.sung += dt; BEAT.forEach((b, i) => { if (b >= was && b < this.sung) sound.playRoadStep(END[i]); }); }
     for (const e of this.run.step(dt, p)) {
       if (e.what === 'on') sound.playRoadStep(this.run.walkers[e.who!].den < 0 ? 0 : SONG[e.who! % SONG.length]);
-      else if (e.what === 'bump') sound.playRoadStep(-7);
+      else if (e.what === 'bump') { this.bumps = e.n ? this.bumps + 1 : 0; sound.playRoadStep(-7 + 3 * this.bumps); }
       else if (e.what === 'home') { if (this.run.walkers[e.who!].den >= 0) sound.playRoadStep(SONG[e.who! % SONG.length]); }
       else if (e.what === 'eighth') this.sung = 0;
       else if (e.what === 'falls') sound.playRoadStep(-12);
@@ -102,11 +104,12 @@ export class SleepwalkPiece implements StagePiece {
   }
   private little(c: G, w: Walker, i: number, t: number) {
     const s = w.teeters ? 1 : Math.sin(w.way / 5.5 + i), up = Math.abs(s) * 2.5, x = w.x, y = w.y - up;
-    c.save(); if (w.teeters) { c.translate(x, w.y); c.rotate(Math.sin(t * 15) * 0.14 + w.dir * 0.12); c.translate(-x, -w.y); } c.lineCap = 'round';
+    c.save(); if (w.turn > 0) { const u = w.turn / WALK.turn, q = 1 - 0.42 * Math.sin(Math.PI * u); c.translate(x + w.dir * 8, w.y); c.scale(q, 2 - q > 1.25 ? 1.25 : 2 - q); c.translate(-x - w.dir * 8, -w.y); } if (w.teeters) { c.translate(x, w.y); c.rotate(Math.sin(t * 15) * 0.14 + w.dir * 0.12); c.translate(-x, -w.y); } c.lineCap = 'round';
     c.strokeStyle = '#5c5c66'; c.lineWidth = 4; for (const k of [1, -1]) { c.beginPath(); c.moveTo(x + k * 4, y - 8); c.lineTo(x + k * 4 + s * k * 5, w.y - (s * k > 0 ? 3 : 0)); c.stroke(); }
     dot(c, x, y - 12, 9.5, TINT[i % TINT.length], 9); c.strokeStyle = TINT[i % TINT.length]; c.lineWidth = 5; c.beginPath(); c.moveTo(x + w.dir * 4, y - 15); c.lineTo(x + w.dir * 16, y - 16 + s); c.stroke();
     this.head(c, x + w.dir * 2, y - 25, i, w.dir);
-    if (w.how === 'floats') for (let k = 0; k < 6; k++) { const a = t * 3 + k * 1.05; dot(c, x + Math.cos(a) * 21, y - 16 + Math.sin(a * 1.3) * 18, 2.6, '#f6d860'); }
+    if (w.how === 'floats' || w.how === 'joins') { c.fillStyle = '#6fae54'; c.beginPath(); c.ellipse(x, w.y + 3, 24, 7, 0, 0, 7); c.fill(); c.strokeStyle = '#4c8239'; c.lineWidth = 2; c.beginPath(); c.moveTo(x - 21, w.y + 3); c.lineTo(x + 24, w.y + 2); c.stroke(); }
+    if (w.how === 'floats' || w.how === 'joins') for (let k = 0; k < 6; k++) { const a = t * 3 + k * 1.05; dot(c, x + Math.cos(a) * 21, y - 16 + Math.sin(a * 1.3) * 18, 2.6, '#f6d860'); }
     c.restore();
   }
 }

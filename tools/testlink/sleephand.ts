@@ -9,8 +9,8 @@ export interface Look { t: number; x: number; y: number; vx: number; g: boolean;
 interface Job { gap?: number; x: number; y: number }
 const RUN = 285, UP = 0.95, DOWN = 0.5;
 
-export function hand(far = 5) {
-  let job: Job | null = null, next = 0;
+export function hand(far = 5, /** false: it never stands in anybody's way; 'ground': only there */ may: boolean | 'ground' = true) {
+  let job: Job | null = null, next = 0; const fine = (q: Job, row: SleepRow): boolean => q.gap !== undefined || may === true || (may === 'ground' && Math.abs(q.y - row.gaps[0].y) < 20);
   /** how long from where he is to that job (s): a hop or a run on the same floor; to another, up or down the column of gaps he hangs in */
   const way = (s: Look, to: Job): number => {
     const floors = Math.round((s.y - to.y) / 150), side = Math.abs(s.x - to.x), hangs = s.hangs !== null; if (!floors) return side < 8 ? 0 : side / RUN + 0.15;
@@ -19,20 +19,20 @@ export function hand(far = 5) {
   /** where he has to be so that one who walks from x at that height to `dir` does not fall */
   const place = (row: SleepRow, x: number, y: number, dir: number): Job => {
     const at = row.gaps.map((g, i) => ({ gap: i, x: (g.x0 + g.x1) / 2, y: g.y })).filter((g) => Math.abs(g.y - y) < 20 && (g.x - x) * dir > -70).sort((a, b) => Math.abs(a.x - x) - Math.abs(b.x - x))[0];
-    if (at) return at; const f = row.boxes.filter((b) => Math.abs(b.y - y) < 20), end = dir > 0 ? Math.max(...f.map((b) => b.x1)) : Math.min(...f.map((b) => b.x0)); return { x: end - dir * 60, y };
+    if (at) return at; const f = row.boxes.filter((b) => Math.abs(b.y - y) < 20), end = dir > 0 ? Math.max(...f.map((b) => b.x1)) : Math.min(...f.map((b) => b.x0)); return { x: end - dir * 34, y };
   };
   const think = (s: Look): Job => {
     const r = new Sleepwalk(s.row, s.easy); r.t = s.t; r.walkers = s.walkers.map((w) => ({ ...w })); r.eighth = r.walkers.find((w) => w.den < 0) ?? null; s.crossed.forEach((n, i) => { r.crossed[i] = n; });
     const needs: Array<{ t: number; job: Job }> = [], nobody = { x: -9999, y: -9999, vx: 0, vy: 0, grounded: false };
-    for (let t = 0; t < far; t += 1 / 15) for (const e of r.step(1 / 15, nobody)) if (e.what === 'falls') { const w = r.walkers[e.who!]; needs.push({ t, job: place(s.row, w.from.x, w.from.y, w.dir) }); }
+    for (let t = 0; t < far; t += 1 / 15) for (const e of r.step(1 / 15, nobody)) if (e.what === 'falls') { const w = r.walkers[e.who!]; const job = place(s.row, w.from.x, w.from.y, w.dir); if (fine(job, s.row)) needs.push({ t, job }); }
     const same = (a: Job, b: Job | null) => !!b && a.y === b.y && Math.abs(a.x - b.x) < 8, here: Job | null = s.hangs !== null ? { gap: s.hangs, x: (s.row.gaps[s.hangs].x0 + s.row.gaps[s.hangs].x1) / 2, y: s.row.gaps[s.hangs].y } : job && s.g && Math.abs(job.x - s.x) < 60 && Math.abs(job.y - s.y) < 20 ? job : null;
     const mine = needs.find((n) => same(n.job, here)), live = needs.filter((n) => !same(n.job, here)), reach = live.find((n) => n.t > way(s, n.job) - 0.25);
     // (somebody needs him where he is, and sooner than he would have to go)
     if (mine && (mine.t < 0.5 || !reach || mine.t < reach.t)) return here!;
     if (reach) return reach.job;
     // (nobody about to fall: a bunch on its pegs, or in its door: he is there before it: the one lowest down, and of two on one floor the nearer)
-    const naps = s.walkers.filter((w) => (w.how === 'climbs' && !s.walkers.some((m) => m.den === w.den && m.how !== 'home' && m.rung <= w.rung && m.how !== 'climbs')) || (w.how === 'in' && w.clear > 0)).map((w) => { const l = w.ladder >= 0 && w.how === 'climbs' ? s.row.ladders![w.ladder] : null; return l ? place(s.row, l.x, l.y1, l.dir || -w.side) : place(s.row, w.x, w.y, w.dir); }).sort((p, q) => q.y - p.y || Math.abs(p.x - s.x) - Math.abs(q.x - s.x)); if (naps[0]) return naps[0];
-    const held = s.walkers.filter((w) => w.how === 'floats' || w.how === 'falls').sort((p, q) => q.back.y - p.back.y)[0]; if (held) return place(s.row, held.back.x, held.back.y, held.back.dir);
+    const naps = s.walkers.filter((w) => (w.how === 'climbs' && !s.walkers.some((m) => m.den === w.den && m.how !== 'home' && m.rung <= w.rung && m.how !== 'climbs')) || (w.how === 'in' && w.clear > 0)).map((w) => { const l = w.ladder >= 0 && w.how === 'climbs' ? s.row.ladders![w.ladder] : null; return l ? place(s.row, l.x, l.y1, l.dir || -w.side) : place(s.row, w.x, w.y, w.dir); }).sort((p, q) => q.y - p.y || Math.abs(p.x - s.x) - Math.abs(q.x - s.x)); const nap = naps.find((q) => fine(q, s.row)); if (nap) return nap;
+    const held = s.walkers.filter((w) => w.how === 'floats' || w.how === 'falls').sort((p, q) => q.back.y - p.back.y)[0]; if (held) { const q = place(s.row, held.back.x, held.back.y, held.back.dir); if (fine(q, s.row)) return q; }
     const L = s.row.last; if (L && s.walkers.every((w) => w.how === 'home')) return place(s.row, L.x, L.y, L.dir);
     // (nothing yet: where the lowest of them goes next, over him)
     return live[0]?.job ?? here ?? job ?? place(s.row, s.walkers[0].x, s.walkers[0].y, s.walkers[0].dir);

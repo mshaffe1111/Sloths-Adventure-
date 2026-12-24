@@ -2,7 +2,7 @@
  * SLEEPWALKERS, a gray toy (8-7 "Lemmings"; ENG-W6HERD; sleepwalk.ts, pieces/sleepwalkPiece.ts, direct/lay.ts DirectLayout.sleepwalk): `?fixture=sleepwalk`, or its own page,
  * python3 tools/testlink/build.py --toy w87. DEV only; in no world's list. A toy HARNESS (generalitycheck.ts exempts *Harness.ts): it names its id.
  *   tree     the toy: seven floors, one screen wide. The ground: a gap, and an open end where only a wall helps. Then on every floor a gap on either side, and two bunches, three and four: out to the
- *            sides, up, in to the middle, up. A push takes him from one bridge to the other, a flick to one a floor up. A bed at the top, and one more who comes by herself
+ *            sides, up, in to the middle, up. On two floors one bunch has a bough's end in place of its gap: he is its wall, and runs the whole floor to be the other's bridge. A push takes him from one bridge to the other, a flick to one a floor up. A bed at the top, and one more who comes by herself
  *   bridge   the bridge alone: four little ones, two gaps, a bed. He hangs in the first till they are over, and runs ahead of them to the second
  */
 import type { DirectLayout, Floor, Setting } from './lay.ts';
@@ -11,7 +11,7 @@ import type { Box, SleepRow } from '../sleepwalk.ts';
 export const SLEEP_TOY = '8-70';
 export type SleepWay = 'tree' | 'bridge';
 /** the tree: its left side; how wide its two ledges, its two gaps and the middle are; floor to floor; the ground; how many floors. From the middle of one gap to the middle of the other is one hop of his */
-export const TREE = { x: 400, ledge: 84, gap: 116, mid: 130, storey: 150, foot: 1500, floors: 7 } as const;
+export const TREE = { x: 400, ledge: 84, gap: 116, mid: 130, storey: 150, foot: 1500, floors: 7, /** the floor with the bough on the left, and on the right */ walls: [3, 5] } as const;
 const stone = (x0: number, x1: number, y: number, thin?: number): Floor => ({ x0, x1, y, style: 'moss_stone', ...(thin ? { thin } : {}) });
 const F = 1000, GAP = 116;
 const boxes = (floors: readonly Floor[], height: number): Box[] => floors.map((f) => ({ x0: f.x0, x1: f.x1, y: f.y, bottom: f.y + (f.thin ?? height - f.y) }));
@@ -27,19 +27,24 @@ function treeLayout(): DirectLayout {
   const l0 = X + E, l1 = l0 + G, r0 = l1 + M, r1 = r0 + G, left = X + 30, right = X + W - 30, mid = (l1 + r0) / 2;
   // the ground: one gap, on the left, and it ends in the open on the right: there only a wall helps. Every other floor: a gap on either side of the middle
   const end = X + W + 80, floors: Floor[] = [stone(0, l0, y(0)), stone(l1, end, y(0)), /* (he may run over the end himself: a bank below, one leap down) */ stone(end, width, y(0) + 150)];
-  for (let k = 1; k < N; k++) floors.push(stone(X, l0, y(k), 24), stone(l1, r0, y(k), 24), stone(r1, X + W, y(k), 24));
-  floors.push(stone(X - WALL, X, top - 260, y(1) + 24 - top + 260), stone(X + W, X + W + WALL, top - 260, y(1) + 24 - top + 260));
+  // (two floors ask for the wall: one on the left, one on the right. No gap on that side, but a bough out through the trunk that ends in the air; its pegs are found only on the way back)
+  const BOUGH = 96, out = (k: number, side: number) => TREE.walls[side < 0 ? 0 : 1] === k;
+  for (let k = 1; k < N; k++) {
+    if (out(k, -1)) floors.push(stone(X - BOUGH, r0, y(k), 24)); else floors.push(stone(X, l0, y(k), 24), stone(l1, out(k, 1) ? X + W + BOUGH : r0, y(k), 24));
+    if (!out(k, 1)) floors.push(stone(r1, X + W, y(k), 24));
+  }
+  for (const side of [0, 1]) { const at = side ? X + W : X - WALL, k = TREE.walls[side], t = y(k) - 112; floors.push(stone(at, at + WALL, top - 260, t - top + 260), stone(at, at + WALL, y(k) + 24, y(1) - y(k))); }
   // (the first pegs are on the far side of the trunk: they find them only when he has turned them)
   const ladders: Array<NonNullable<SleepRow['ladders']>[number]> = [{ x: mid, y0: y(0), y1: y(1), dir: -1, from: -1 }];
   // out to the sides, up, in to the middle, up, out again; two bunches, one on either side
-  for (let k = 1; k < N - 1; k++) if (k % 2) ladders.push({ x: left, y0: y(k), y1: y(k + 1), dir: 1 }, { x: right, y0: y(k), y1: y(k + 1), dir: -1 }); else ladders.push({ x: mid, y0: y(k), y1: y(k + 1), dir: 0 });
-  const gaps = [{ x0: l0, x1: l1, y: y(0) }, ...Array.from({ length: N - 1 }, (_, i) => [{ x0: l0, x1: l1, y: y(i + 1) }, { x0: r0, x1: r1, y: y(i + 1) }]).flat()];
+  for (let k = 1; k < N - 1; k++) if (k % 2) ladders.push({ x: left, y0: y(k), y1: y(k + 1), dir: 1, ...(out(k, -1) ? { from: 1 as const } : {}) }, { x: right, y0: y(k), y1: y(k + 1), dir: -1, ...(out(k, 1) ? { from: -1 as const } : {}) }); else ladders.push({ x: mid, y0: y(k), y1: y(k + 1), dir: 0 });
+  const gaps = [{ x0: l0, x1: l1, y: y(0) }, ...Array.from({ length: N - 1 }, (_, i) => [...(out(i + 1, -1) ? [] : [{ x0: l0, x1: l1, y: y(i + 1) }]), ...(out(i + 1, 1) ? [] : [{ x0: r0, x1: r1, y: y(i + 1) }])]).flat()];
   const sleepwalk: SleepRow = {
-    boxes: boxes(floors, height), gaps, ladders, tree: { x0: X - WALL, x1: X + W + WALL },
+    boxes: boxes(floors, height), gaps, ladders, tree: { x0: X - WALL, x1: X + W + WALL }, ends: [{ x: end, y: y(0), dir: 1 }, { x: X - BOUGH, y: y(TREE.walls[0]), dir: -1 }, { x: X + W + BOUGH, y: y(TREE.walls[1]), dir: 1 }],
     // (the second bunch looks out of its door till he comes up)
-    dens: [{ x: X - 60, y: y(0), dir: 1, n: 3, wait: 1.2 }, { x: mid + 10, y: y(1), dir: 1, n: 4, waits: true, up: 0 }],
+    dens: [/* (one is ahead of the others, and of him: that is the first fall, and it does no harm) */ { x: X - 20, y: y(0), dir: 1, n: 3, wait: 0.2, first: 1.2 }, { x: mid + 10, y: y(1), dir: 1, n: 4, waits: true, up: 0 }],
     nest: { x: mid, y: top }, enough: 5, last: { x: left, y: top, dir: 1, n: 1 },
   };
-  return { width, height, spawn: { x: X - 150, floor: foot }, exit: { x: X + W - 60, floor: top }, gray: true, endsSelf: true, sleepwalk,
+  return { width, height, spawn: { x: X - 340, floor: foot }, exit: { x: X + W - 60, floor: top }, gray: true, endsSelf: true, sleepwalk,
     beats: [{ name: 'the tallest tree', x0: 0, x1: width, floors }] };
 }

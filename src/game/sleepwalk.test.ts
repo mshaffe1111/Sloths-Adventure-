@@ -41,3 +41,18 @@ test('all in bed: one more comes, by herself, and it is over when she is in bed 
   const r = new Sleepwalk(row({ last: { x: 100, y: 0, dir: 1, n: 1 } })); r.take(0, hang); run(r, 7, away);
   assert.equal(r.home, 3); assert.ok(r.eighth); assert.ok(!r.done); run(r, 5, away); assert.ok(r.done);
 });
+test('they walk into him and into one another: the whole line turns about, though he is gone after the first', () => {
+  const r = new Sleepwalk(row({ gaps: [], boxes: [box(0, 600)] })), at: Him = { x: 250, y: 0, vx: 0, vy: 0, grounded: true };
+  while (!count(r, 'bump')) r.step(DT, at); run(r, 0.7, away);
+  assert.equal(count(r, 'bump'), 3); assert.deepEqual(r.walkers.map((w) => w.dir), [-1, -1, -1]);
+});
+test('a bough that ends in the air: turned past the pegs they find them on the way back; nobody there, and they fall', () => {
+  const bough = row({ gaps: [], boxes: [box(0, 400), { x0: 0, x1: 600, y: -150, bottom: -130 }], ladders: [{ x: 280, y0: 0, y1: -150, dir: 1, from: -1 }], nest: { x: 560, y: -150 } });
+  const kept = new Sleepwalk(bough); run(kept, 12, { x: 370, y: 0, vx: 0, vy: 0, grounded: true }); assert.equal(count(kept, 'falls'), 0); assert.ok(kept.walkers.every((w) => w.rung === 1 || w.how === 'home' || w.how === 'climbs'));
+  const alone = new Sleepwalk(bough); run(alone, 30, away); assert.equal(count(alone, 'falls'), 3); assert.equal(alone.home, 0);
+});
+test('one of three falls while the others are over: it is taken up to them, and never comes alone', () => {
+  const r = new Sleepwalk(row({ boxes: [box(0, 200), box(300, 600), { x0: 300, x1: 600, y: -150, bottom: -130 }], ladders: [{ x: 400, y0: 0, y1: -150, dir: 1 }], nest: { x: 560, y: -150 } }));
+  r.take(0, hang); while (r.walkers[1].x < 200 + 100 * (BRIDGE.safe + 0.02)) r.step(DT, away); r.leave(); run(r, 25, away);
+  assert.equal(count(r, 'falls'), 1); assert.equal(count(r, 'back'), 0); assert.equal(r.home, 3);
+});
