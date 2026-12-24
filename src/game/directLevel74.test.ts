@@ -13,9 +13,9 @@ import { CLIMB_CLEAR } from './vineTop.ts';
 import { flagFurther } from './gen2/tower.ts';
 import { rowExtras } from './petals.ts';
 import { leanFilter } from './lean.ts';
-import { buildCourse, checkSlide, cutCourse, cutFaults, KINDS } from './w7Slide.ts';
+import { buildCourse, checkSlide, cutCourse, cutFaults, KINDS, ownPetalFaults, SLIDE, SlideSim } from './w7Slide.ts';
 import { HOUR_OUT_DEEP } from './hourRow.ts';
-import { CUTS_74, LEVEL_74, MARKS_74, SAYS_74, SECOND_74, STOREYS_74, level74Layout } from './direct/level74.ts';
+import { CUTS_74, HOUSE_74, LEVEL_74, MARKS_74, SAYS_74, SECOND_74, STOREYS_74, level74Layout } from './direct/level74.ts';
 import { climb74, hand74, headOf, open74, out74, ride74 } from '../../tools/difficulty/level74Hand.ts';
 
 const BOTH = ['normal', 'easy'] as const;
@@ -65,7 +65,7 @@ test('nobody falls out of the house: off any floor, any way, as far as he can go
 
 test("A WALL WHERE ANYBODY COULD LEAP OUT (ENG-W6BASKET's rule): at the closed end of every floor from the second on and both sides of a landing, up to the floor over it; 220 px higher where that floor opens", () => {
   for (const s of BOTH) {
-    const L = level74Layout(s), M = MARKS_74[s], stones = L.beats[1].floors!.filter((f) => f.x1 - f.x0 <= 30);
+    const L = level74Layout(s), M = MARKS_74[s], stones = L.beats[1].floors!.filter((f) => f.x1 - f.x0 === HOUSE_74.wall);
     M.all.forEach((f, k) => {
       if (!k) return;
       const over = M.all[k - 1], land = M.landings.find((q) => q.y === f.y);
@@ -230,4 +230,14 @@ test('EVERY FLAG COUNTS, in the order he meets them, whatever kind of level it i
       assert.equal(rowExtras(st.collectibles.filter((c) => c.type === 'flower')).size, 0, `${s}: petals in a solid row`);
     }
   } finally { if (had) DIRECT_LEVELS['7-4'] = had; else delete DIRECT_LEVELS['7-4']; }
+});
+
+test("ONE LAST PETAL ON HIS SLIDE to lean over to (ENG-BOTS2's empty 4.6 s; the lead, 12-24): two seconds before the light, to the side, there to be had, on both settings; wrong ones are named", () => {
+  for (const s of BOTH) {
+    const st = open74(s, true).e as unknown as { slideRun: { st: Record<'normal' | 'easy', ReturnType<typeof buildCourse>> } }, c = st.slideRun.st[s], old = cutCourse(buildCourse(1, s === 'easy'), CUTS_74[s]), last = c.petals.at(-1)!, left = s === 'normal';
+    assert.equal(c.petals.length, old.petals.length + 1); assert.deepEqual([last.x, +((c.length - last.z) / c.speed).toFixed(1)], [left ? -SLIDE.lane : SLIDE.lane, 2]);
+    // (a thumb that leans over once the middle row is behind him has it before the picture goes white)
+    const sim = new SlideSim(c), row = c.petals.at(-2)!; while (sim.z < last.z + 1 && sim.outT < 0) sim.step(1 / 30, { [left ? 'left' : 'right']: sim.z > row.z + 1 } as never); assert.ok(sim.petalsGot.has(c.petals.length - 1), s);
+    assert.deepEqual(ownPetalFaults(old, [{ before: 2, lane: 0 }]), []); assert.match(ownPetalFaults(old, [{ before: 0.5, lane: 1 }]).join(), /1\.5 s or more/); const o = old.obstacles.at(-1)!; assert.match(ownPetalFaults(old, [{ before: (old.length - o.z) / old.speed, lane: o.lanes[0] as 0 }]).join(), /within half a second/);
+  }
 });

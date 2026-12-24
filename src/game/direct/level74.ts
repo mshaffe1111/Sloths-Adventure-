@@ -17,7 +17,7 @@ const FLOORS = 345, STEP = HEAD.open + HEAD.past;
 export const HOUSE_74 = {
   x: 5510, y: 700, ledge: 190,
   /** a floor's two ends, its closed wall's far side, where its vine hangs, its storey's outer wall */
-  closed: HEAD.shut + HEAD.r + 30, open: HEAD.open - 6, wall: 30, vine: HEAD.open + 16, outer: STEP + HEAD.shut + HEAD.r + 30,
+  closed: HEAD.shut + HEAD.r + 30, open: HEAD.open - 6, /* (as wide as he is, 44, or more: a thinner one is painted as earth behind him, and he bumps into it; paintcheck.ts) */ wall: 48, vine: HEAD.open + 16, outer: STEP + HEAD.shut + HEAD.r + 30,
   /** the vine reaches so far over the floor he climbs back to */
   over: 78,
   /** a landing: its walls so far past its beds, the hole in its floor, half as wide */
@@ -93,10 +93,10 @@ export function level74Layout(s: Setting, ride0 = false): DirectLayout {
   // THE BOTTOM: under the last landing's hole, high and empty for the two bodies; the broken edge over it runs right to the door, right of all the ride (the engine ends the run for whoever
   // passes the door's x, at any height)
   const last = landings.at(-1)!, M = last.rest, foot = last.y + H.deep, lip = foot - H.edge, right = Math.max(...floors.map((f) => f.x1)) + 200;
-  floors.push(stone(M - H.side, M + H.side, foot, 300), stone(M - H.side, M - H.side - H.wall, last.y + slab, foot - last.y - slab), stone(M + H.gap, right + 500, lip, 60), stone(M + H.side, M + H.side + H.wall, lip + 60, foot - lip - 60));
+  floors.push(stone(M - H.side, M + H.side, foot, 300), stone(M - H.side, M - H.side - H.wall, last.y + slab, foot - last.y - slab), /* (50 thick: moss_stone has no painted piece at 60; ENG-LIGHT) */ stone(M + H.gap, right + 500, lip, 50), stone(M + H.side, M + H.side + H.wall, lip + 50, foot - lip - 50));
   // (the ledge under the chute's mouth: his flag after the slide; one step on and he is over the head)
   floors.push(stone(H.x - H.closed, H.x - 62, H.y - H.ledge, 26));
-  // (EVERY WALL ONE PIECE: a storey's wall stood on the next one's, and the seam between them read as a ledge 30 px wide in the middle of the stone: the level check named seven, ENG-W6A)
+  // (EVERY WALL ONE PIECE: a storey's wall stood on the next one's, and the seam between them read as a ledge as wide as the wall in the middle of the stone: the level check named seven, ENG-W6A)
   for (let i = 0; i < floors.length; i++) for (let j = floors.length - 1; j > i; j--) {
     const a = floors[i], b = floors[j], end = (q: Floor) => q.y + q.thin!; if (a.x0 !== b.x0 || a.x1 !== b.x1 || a.x1 - a.x0 !== H.wall || Math.max(a.y, b.y) > Math.min(end(a), end(b))) continue;
     floors[i] = stone(a.x0, a.x1, Math.min(a.y, b.y), Math.max(end(a), end(b)) - Math.min(a.y, b.y)); floors.splice(j, 1); j = floors.length;
@@ -121,7 +121,7 @@ export function level74Layout(s: Setting, ride0 = false): DirectLayout {
     // (one at the hall's end, before the floor that breaks: from the start to the slide's first flag were 32 s, and 30 are the most a lost life may cost: the lead, 12-24)
     // (820 px before the floor that breaks: no two flags, nor the start and the first, stand 2,300 apart, and 24 s from here to the slide's own first one)
     flags: [{ x: S.x0 - 820, floor: G }],
-    slide: { cuts: CUTS_74, breaks: S, out: { x: H.x - H.closed, y: H.y - 400 }, flag: { x: H.x - H.closed + 42, floor: H.y - H.ledge } },
+    slide: { cuts: CUTS_74, /* (one last petal to lean over to, two seconds before the light, on the side he does not come from: from the row in the middle to the ledge he had 4.6 s with nothing to do; ENG-BOTS2, the lead 12-24) */ petals: { normal: [{ before: 2, lane: 0 }], easy: [{ before: 2, lane: 2 }] }, breaks: S, out: { x: H.x - H.closed, y: H.y - 400 }, flag: { x: H.x - H.closed + 42, floor: H.y - H.ledge } },
   };
   return { width, height, spawn: ride0 ? { x: H.x - 230, floor: H.y - H.ledge } : { x: 220, floor: G }, exit: { x: right, floor: lip },
     // (it rains over the court while he is in the halls; as his head comes over the broken edge the rain stops and it is noon, for good: the lead, 12-24)
