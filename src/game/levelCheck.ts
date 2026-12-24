@@ -85,6 +85,7 @@ import {
 import SLOT_KNOWN_JSON from './walkUnderSlot.known.json' with { type: 'json' };
 import { SLOT, STEP_WALK, THIN_STEP, walkUnder } from './walkBand.ts';
 import { asIfThere } from './comesAndGoes.ts'; // (ENG-W5H)
+import { hallView } from './hallView.ts';
 import { climbView, throwReach } from './climbView.ts'; // (ENG-W6LEAF)
 
 type BeadRoomLight = NonNullable<ReturnType<typeof beadLight>>;
@@ -809,6 +810,7 @@ export function validateStage(stage: GeneratedStage, opts: CheckOptions = {}): C
   stage = swimView(neighbourView(driftView(stage))); // (ENG-SWIM: clear water is a floor to him, openWater.ts; ENG-W6HERD: and the backs that carry him, neighbours.ts; ENG-W6BASKET: and the raft that drifts)
   stage = chairView(stage as never) as never; // (ENG-W6LIGHTS: the chairs of a wall, out, chairWall.ts)
   stage = mudDug(stage); // (ENG-W6MUD: soft mud is a way through, softMud.ts)
+  stage = hallView(stage); // (the golem's halls: his hands wherever they can lie, and the doors that open only to all four, hallView.ts)
   // (a friends' chimney is walked with every friend come: its steps whole, its roots hung; friends.ts friendsFaults makes that so first)
   stage = friendsSolved(stage);
   // (World 4's patience spots: walked with every bud able to lift, its pad a lift; and, once, on the top call, no order of growing them
@@ -984,7 +986,7 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
   const keys = new WeakMap<Platform, string>();
   const layout = () => {
     pouring = falls.filter((w) => fallPours(w, (id) => (byId.has(id) ? boulderX(id) : undefined)));
-    for (const w of [...(opts.walls ?? []), ...(opts.whole ?? [])]) pouring.push({ id: -1, x: w.x, width: w.width, top: w.top, bottom: w.bottom });
+    for (const w of [...(opts.walls ?? []), ...(opts.whole ?? []), ...(stage.hallDoors ?? [])]) pouring.push({ id: -1, x: w.x, width: w.width, top: w.top, bottom: w.bottom });
     plats = [];
     for (const p0 of stage.platforms) {
       // (a hollow's hurt floor, gen2 WorldManifest.hurtFloor, is never stood on: he is set back the moment he touches it)

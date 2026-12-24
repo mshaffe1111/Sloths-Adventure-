@@ -89,6 +89,8 @@ function lay73(s: Setting, seed = 1) {
         ],
         chairWalls: [{ x: ten, floor: F, from: ['first', 'second'], mode: 'asks', shows: true, beyond: eleventh }], loneChairs: [{ ...eleventh, animal: null, down: SHAFT.seat - SHAFT.floor }],
         petals: petals([ten + 500, room], [ten + 560, room]),
+        // (THE SNAIL: "Ten chairs, and not one is for him." On the sill between the two fives, at the foot of the shaft's wall: the way on goes straight up past him, nothing moves over him, and a fall ends there unhurt)
+        finds: [{ x: ten + W + 14, floor: T0, id: 'w7_snail' }],
         // (the great voice's third word, as he steps off his own chair)
         words: [{ word: 'STEP.', x: ten + 640, y: room - 200, near: 150 }],
         // (only for one who can't find it: three wrong ones)

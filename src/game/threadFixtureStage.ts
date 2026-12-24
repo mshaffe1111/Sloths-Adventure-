@@ -100,6 +100,7 @@ import { SENTRY_TOY, sentryToyLayout } from './direct/sentryHarness.ts'; // ENG-
 import { HEAD_TOY, HEADS_HARD, HEADS_TOY, headsHardLayout, headsToyLayout, headToyLayout } from './direct/headHarness.ts'; // ENG-W7HEAD
 import { SLAB_TOY, slabToyLayout } from './direct/slabHarness.ts'; // ENG-W7SENTRY
 import { ALONG_TOY, alongToyLayout } from './direct/alongHarness.ts'; // ENG-W7SENTRY
+import { HALL75_TOY, hall75Layout } from './direct/hall75Harness.ts'; // DIRECT-63
 import { VOICE_TOY, voiceToyLayout } from './direct/voiceHarness.ts'; // ENG-W5T
 import * as CH from './direct/chairsHarness.ts'; // ENG-W5C
 import { RUDE_TOYS } from './direct/rudeHarness.ts'; // ENG-W5G
@@ -578,6 +579,7 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   stair: { id: STAIR_TOY, layout: stairLayout, from: '7-1', cfg: { asides: false, travel: 'up' } }, // (ENG-W78: a window he is taken up behind, and the last stair side by side)
   ways: { id: WAYS_TOY, layout: waysToyLayout, from: '7-1', cfg: { asides: false, travel: 'up' } }, // (ENG-W6MUD: you go one way, he goes the other)
   sentry: { id: SENTRY_TOY, layout: sentryToyLayout, from: '7-1', cfg: { asides: false } },
+  whoawake: { id: HALL75_TOY, layout: hall75Layout, from: '7-1', cfg: { asides: false } }, // (DIRECT-63: 7-5 in gray, without its heart)
   slab: { id: SLAB_TOY, layout: slabToyLayout, from: '7-1', cfg: { asides: false } },
   along: { id: ALONG_TOY, layout: alongToyLayout, from: '7-1', cfg: { asides: false } },
   faces: { id: FACE_TOY, layout: faceToyLayout, from: '7-1', cfg: { asides: false } },
@@ -587,7 +589,7 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   hall1: { id: HALL1_TOY, layout: hall1ToyLayout, from: '7-1', cfg: { objectiveType: 'sprint', targetCount: 0, travel: 'stay', asides: false } },
   hall2: { id: HALL2_TOY, layout: hall2ToyLayout, from: '7-1', cfg: { objectiveType: 'sprint', targetCount: 0, travel: 'stay', asides: false } },
   hall4: { id: HALL4_TOY, layout: hall4ToyLayout, from: '7-1', cfg: { objectiveType: 'sprint', targetCount: 0, travel: 'stay', asides: false } },
-  'golem-hall': { id: LEVEL_79_TOY, layout: hallsToyLayout, from: '7-9', cfg: { objectiveType: 'sprint', goalWords: 'wake him up', targetCount: 0, travel: 'stay', asides: false } }, // (7-9 whole)
+  'golem-hall': { id: LEVEL_79_TOY, layout: hallsToyLayout, from: '7-9', cfg: { objectiveType: 'sprint', goalWords: 'all four through the\u00a0hall', targetCount: 0, travel: 'stay', asides: false } }, // (7-9 whole)
   halls: { id: HALLS_TOY, layout: hallsToyLayout, from: '7-1', cfg: { objectiveType: 'sprint', targetCount: 0, travel: 'stay', asides: false } },
   hall7: { id: HALL7_TOY, layout: hall7ToyLayout, from: '7-1', cfg: { objectiveType: 'sprint', targetCount: 0, travel: 'stay', asides: false } },
   hall8: { id: HALL8_TOY, layout: hall8ToyLayout, from: '7-1', cfg: { objectiveType: 'sprint', targetCount: 0, travel: 'stay', asides: false } },
