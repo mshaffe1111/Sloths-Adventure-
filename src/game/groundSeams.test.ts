@@ -775,6 +775,8 @@ test('UNDER THE BLACK a jump of the view is painted a few squares a frame, the n
     // (the iris opens round him: in each frame every square it touches is there, whatever the count; all of them once it is gone)
     const far = (k: string, x: number, y: number) => { const [cx, cy] = k.split(',').map((q) => Number(q) * 256); return Math.hypot(Math.max(cx - x, 0, x - cx - 256), Math.max(cy - y, 0, y - cy - 256)); };
     let was = 0; for (const r of [30, 60, 120, 700]) { const at = { x: 25600 + 500, y: 2048 + 600, r }, have = frame(25600, at); for (let cy = 8; cy < 12; cy++) for (let cx = 100; cx < 105; cx++) if (far(`${cx},${cy}`, at.x, at.y) <= r) assert.ok(have.includes(`${cx},${cy}`), `iris ${r}: ${cx},${cy} is seen and not there`); if (r < 200) assert.ok(have.length - was <= 5 && have.length > was, `iris ${r}: ${have.length} after ${was}`); was = have.length; }
+    // (it is wide open in the very frame of a jump: far more than five, and all of them there)
+    const wide = { x: 51200 + 500, y: 2048 + 600, r: 450 }, have = frame(51200, wide); let seen = 0; for (let cy = 8; cy < 12; cy++) for (let cx = 200; cx < 205; cx++) if (far(`${cx},${cy}`, wide.x, wide.y) <= wide.r) { seen++; assert.ok(have.includes(`${cx},${cy}`), `wide open: ${cx},${cy} is seen and not there`); } assert.ok(seen > 8 && seen < 20, `${seen}`);
     assert.equal(frame(25600, null).length, 20); assert.equal(frame(38400, { x: 0, y: 0, r: 0 }).length, 5); assert.equal(frame(38400, null).length, 20, 'the light comes sooner: all of them are there');
   } finally { (await import('./protoArt.ts')).setGroundSeen(null); restore(); }
 });
