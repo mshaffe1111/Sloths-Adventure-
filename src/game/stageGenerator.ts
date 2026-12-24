@@ -184,6 +184,8 @@ export interface GeneratedStage {
   room?: { x0: number; x1: number };
   /** THE HALLS HE DUG (dugHall.ts; pieces/dugHallPiece.ts; direct/lay.ts Beat.dug; ENG-W6LIGHTS): he holds any side of any square of it */
   dug?: import('./dugHall.ts').DugHall[];
+  /** drawn lean (direct/lay.ts DirectLayout.lean, lean.ts; ENG-LIGHT) */
+  lean?: true;
   /** Dot is away for the whole level (direct/lay.ts DirectLayout.dotAway; ENG-W6LIGHTS): the engine says none of its own lines */
   dotAway?: true;
   /** the hour turns as he goes (hourRow.ts, ENG-LIGHT) */
