@@ -15,7 +15,7 @@ export const LEVEL_74 = '7-54';
 export const WORDS_74 = { name: 'The Way Up', description: 'It says THE WAY UP. It goes down.' } as const;
 const FLOORS = 345, STEP = HEAD.open + HEAD.past;
 export const HOUSE_74 = {
-  x: 1200, y: 700, ledge: 190,
+  x: 5510, y: 700, ledge: 190,
   /** a floor's two ends, its closed wall's far side, where its vine hangs, its storey's outer wall */
   closed: HEAD.shut + HEAD.r + 30, open: HEAD.open - 6, wall: 30, vine: STEP + 90, outer: STEP + HEAD.shut + HEAD.r + 30,
   /** the vine reaches so far over the floor he climbs back to */
@@ -24,7 +24,7 @@ export const HOUSE_74 = {
 /** each floor: its open side, and a bar over the way there (px along it). The rule (DIRECT-52): no floor without a question: a bar on it, or the next one goes the other way. No bar before the fourth */
 export const FLOORS_74: ReadonlyArray<readonly [way: 1 | -1, bar?: number]> = [
   [1], [-1], [1], [-1, 170], [-1], [1, 160],
-  [1], [-1], [-1, 180], [1], [-1], [1, 150],
+  [1], [1, 170], [1], [-1], [1], [-1, 150],
 ];
 
 const stone = (x0: number, x1: number, y: number, thin: number): Floor => ({ x0: Math.min(x0, x1), x1: Math.max(x0, x1), y, thin, style: 'moss_stone' });
@@ -50,9 +50,10 @@ export function level74Layout(s: Setting): DirectLayout {
   floors.push(stone(end.x - side * L, end.x + side * L, end.y, 300));
   for (const d of [side, -side]) floors.push(stone(end.x + d * L, end.x + d * (L + H.wall), end.y - room, room + slab));
   void far;
-  floors.push(stone(H.x - 150, H.x - 62, H.y - H.ledge, 26));
+  // (the ledge under the chute's mouth: his flag after the slide; one step on and he is over the head)
+  floors.push(stone(H.x - H.closed, H.x - 62, H.y - H.ledge, 26));
   const xs = floors.flatMap((f) => [f.x0, f.x1]), width = Math.max(...xs) + 500, height = end.y + 300;
   const ride: Omit<Beat, 'name' | 'x0' | 'x1'> = { floors, climbs, heads: [{ shut: true, path, end, roll: HEAD.roll }], flags: [{ x: end.x - side * 200, floor: end.y }] };
   MARKS_74[s] = { path, end, vines: climbs };
-  return { width, height, spawn: { x: H.x - 100, floor: H.y - H.ledge }, exit: { x: end.x + side * 240, floor: end.y }, gray: true, beats: [{ name: 'the ride, floors 1 to 12', x0: 0, x1: width, ...ride }] };
+  return { width, height, spawn: { x: H.x - 230, floor: H.y - H.ledge }, exit: { x: end.x + side * 240, floor: end.y }, gray: true, beats: [{ name: 'the ride, floors 1 to 12', x0: 0, x1: width, ...ride }] };
 }
