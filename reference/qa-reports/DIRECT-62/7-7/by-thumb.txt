@@ -1,3 +1,42 @@
+THE ONE HASH, 338fa0240, the built toy page: NORMAL
+upright  room hand: out in 10 s, 1 pushes, 0 laughed at; by the game's own clock 10 s
+sideways room hand: out in 12 s, 1 pushes, 0 laughed at; by the game's own clock 12 s
+sideways room 1: out in 44 s, 7 pushes, 1 laughed at; by the game's own clock 44 s
+upright  room 1: out in 47 s, 7 pushes, 1 laughed at; by the game's own clock 47 s
+upright  room 2: out in 45 s, 7 pushes, 0 laughed at; by the game's own clock 45 s
+sideways room 2: out in 47 s, 7 pushes, 0 laughed at; by the game's own clock 47 s
+upright  room 3: out in 60 s, 11 pushes, 1 laughed at; by the game's own clock 60 s
+sideways room 3: out in 77 s, 11 pushes, 1 laughed at; by the game's own clock 77 s
+upright  room 4: out in 26 s, 3 pushes, 0 laughed at; by the game's own clock 26 s
+sideways room 4: out in 27 s, 3 pushes, 0 laughed at; by the game's own clock 27 s
+upright  room 6: out in 57 s, 9 pushes, 0 laughed at; by the game's own clock 57 s
+sideways room 6: out in 65 s, 9 pushes, 0 laughed at; by the game's own clock 65 s
+upright  the slope in 8 s; the arms: he was there before it, the word 3.6 s after the bump; out in 27 s; by the game's own clock 27 s
+upright  THE WHOLE ROAD, first door to the way out: 288 s, Normal, 5 hearts at the end
+sideways the slope in 8 s; the arms: he was there before it, the word 3.7 s after the bump; out in 27 s; by the game's own clock 27 s
+sideways THE WHOLE ROAD, first door to the way out: 316 s, Normal, 5 hearts at the end
+leanplay: all done, no page errors
+
+EASY
+upright  room hand: out in 11 s, 1 pushes, 0 laughed at; by the game's own clock 11 s
+sideways room hand: out in 11 s, 1 pushes, 0 laughed at; by the game's own clock 11 s
+upright  room 1: out in 42 s, 7 pushes, 1 laughed at; by the game's own clock 42 s
+sideways room 1: out in 46 s, 7 pushes, 1 laughed at; by the game's own clock 46 s
+upright  room 2: out in 39 s, 7 pushes, 0 laughed at; by the game's own clock 39 s
+sideways room 2: out in 50 s, 7 pushes, 0 laughed at; by the game's own clock 50 s
+upright  room 3: out in 74 s, 11 pushes, 1 laughed at; by the game's own clock 74 s
+sideways room 3: out in 80 s, 11 pushes, 1 laughed at; by the game's own clock 80 s
+upright  room 4: out in 27 s, 3 pushes, 0 laughed at; by the game's own clock 27 s
+sideways room 4: out in 28 s, 3 pushes, 0 laughed at; by the game's own clock 28 s
+upright  room 6: out in 63 s, 9 pushes, 0 laughed at; by the game's own clock 63 s
+sideways room 6: out in 66 s, 9 pushes, 0 laughed at; by the game's own clock 66 s
+upright  the slope in 9 s; the arms: he was there before it, the word 3.6 s after the bump; out in 30 s; by the game's own clock 30 s
+upright  THE WHOLE ROAD, first door to the way out: 302 s, Easy, 5 hearts at the end
+sideways the slope in 9 s; the arms: he was there before it, the word 3.6 s after the bump; out in 30 s; by the game's own clock 30 s
+sideways THE WHOLE ROAD, first door to the way out: 326 s, Easy, 5 hearts at the end
+leanplay: all done, no page errors
+
+---- before it
 ee205ef6d, IN THE REAL GAME (dev server, ?fixture=heavy): npx tsx tools/testlink/leanplay.mjs <out> --road app=5199
 NORMAL
 upright  room hand: out in 10 s, 1 pushes, 0 laughed at; by the game's own clock 10 s
@@ -72,4 +111,13 @@ upright  THE WHOLE ROAD, first door to the way out: 287 s, Easy, 5 hearts at the
 sideways room 6: out in 68 s, 9 pushes, 0 laughed at; by the game's own clock 68 s
 sideways the slope in 9 s; the arms: he was there before it, the word 3.6 s after the bump; out in 30 s; by the game's own clock 30 s
 sideways THE WHOLE ROAD, first door to the way out: 323 s, Easy, 5 hearts at the end
+leanplay: all done, no page errors
+
+78bb95a47 (room 4: he hops over Pokey), the built toy page: NORMAL
+upright  THE WHOLE ROAD, first door to the way out: 272 s, Normal, 5 hearts at the end
+sideways THE WHOLE ROAD, first door to the way out: 302 s, Normal, 5 hearts at the end
+leanplay: all done, no page errors
+EASY
+upright  THE WHOLE ROAD, first door to the way out: 292 s, Easy, 5 hearts at the end
+sideways THE WHOLE ROAD, first door to the way out: 317 s, Easy, 5 hearts at the end
 leanplay: all done, no page errors
