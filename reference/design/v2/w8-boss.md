@@ -58,7 +58,7 @@ On Easy the second feather is enough (97 or more). **Nobody who lets go at a fea
 She has her notes with her: nine pages, one for each level, in order. **Each time he hangs up beside her, she reads him one,** in her own voice, not looking at him. Then she lets the page go, it floats down, and she is off to another bough. **The bar on the screen is the nine pages.** (RULED, all nine, as they stood on 12-23.) **New for Matt's picks and RULED 12-24:** the list below.
 | | |
 |---|---|
-| 8-1 | "She held the light for him. He thought it was the sun." |
+| 8-1 | "She held the light for him. He thought it was the sun." *(8-1's feather is stuck to this page, and Dot looks the other way)* |
 | 8-2 | "He asked a tapir to move over. In its own dream." |
 | 8-3 | "They threw him. He said thank you each time." |
 | 8-4 | "He let the lights go up to bed. He did not see that one stayed." |
