@@ -283,18 +283,24 @@ type LaidRow = { type: string; findId?: string; hidden?: boolean; plain?: true }
 const hintOf = (world: number, mini: number, fern: string | undefined) => { const at = wayBox(world, mini), d = dueLine({ world, mini, ...(at ? { px: (at.x0 + at.x1) / 2, py: at.y1 } : {}), ratio: 0, playedMs: START_AFTER_MS, shownL: true, shownH: false, shownF: false, fernOpen: !!fern }); return d?.flag === 'F' ? d.line : undefined; };
 /** a hint and no fern, or a fern and no hint: what is wrong, in words */
 const hintFaults = (id: string, laid: readonly LaidRow[], line: { text: string } | undefined): string[] => {
-  const fern = laid.some((c) => c.type === 'find' && c.hidden);
+  const fern = laid.some((c) => c.type === 'find' && c.hidden && !c.plain); // (hidden and plain: buried in the rock of a hall he digs, no plant there; types.ts Collectible.plain)
   return line && !fern ? [`${id}: the hint is said and no fern is laid`] : fern && !line ? [`${id}: a fern is laid and nobody hints at it`] : [];
 };
 
+test('in World 7 only 7-2 and 7-6 have a line on the way: the others are silent on purpose, or say their own', () => {
+  // (the lines hang on the level's NUMBER, so an old level's line would be said in the new one that stands in its place: SCOUT-W7, 12-24)
+  assert.deepEqual([1, 2, 3, 4, 5, 6, 7, 8, 9].filter((m) => stageLine(7, m)), [2, 6]);
+});
+
 test('the fern hint is said where the level lays a fern, and nowhere else: every level, both settings, as the engine tells the guide', () => {
-  const bad: string[] = [], ferned: string[] = [];
+  const bad: string[] = [], ferned: string[] = [], buried = new Set<string>();
   try {
     for (const setting of ['normal', 'easy'] as const) for (const l of generateAllLevels().filter((q) => !q.secret && q.objectiveType !== 'boss_lair' && q.miniIndex <= 9)) {
       setDifficulty(setting);
       const e = new RealPlay(l.id, 1).e as unknown as { currentStage: { collectibles: LaidRow[] }; guideView(v: object): { fern?: string } };
       const laid = e.currentStage.collectibles, line = hintOf(l.worldIndex, l.miniIndex, e.guideView(emptyGuideView()).fern), id = `${l.id} ${setting}`;
       bad.push(...hintFaults(id, laid, line));
+      if (laid.some((c) => c.type === 'find' && c.hidden && c.plain)) buried.add(l.id);
       if (!line) continue;
       if (setting === 'normal') ferned.push(l.id);
       assert.ok(!/crouch|duck|hold|down|where|under|behind|left|right/i.test(line.text), `${id}: gives nothing away: ${line.text}`);
@@ -304,12 +310,13 @@ test('the fern hint is said where the level lays a fern, and nowhere else: every
   assert.deepEqual(bad, []);
   // (the ones that lay one: a keepsake in 5, in World 4 on 4-2, up the spray (DIRECT-42, the lead's ruling 12-14); a book in 8; Dot's pocket in 6 of Worlds 4-9; the Notch in 1-4.
   //  Not 6-6: her feather lies in plain sight there, and its hint sent him to look for a plant that is not there; the lead, 12-23. Nor 6-5: her rattle does too)
-  const want = generateAllLevels().filter((q) => !q.secret && q.objectiveType !== 'boss_lair' && q.miniIndex <= 9).filter((q) => { const w = q.worldIndex, m = q.miniIndex, k = findForStage(w, m)?.kind; return q.id !== '6-6' && q.id !== '6-5' && !!k && k !== 'note' && k !== 'snail' && (m === (w === 4 ? 2 : 5) || m === 8 || (m === 6 && w >= 4 && w <= 9) || (w === 1 && m === 4)); }).map((q) => q.id);
+  const want = generateAllLevels().filter((q) => !q.secret && q.objectiveType !== 'boss_lair' && q.miniIndex <= 9).filter((q) => { const w = q.worldIndex, m = q.miniIndex, k = findForStage(w, m)?.kind; return q.id !== '6-6' && q.id !== '6-5' && !buried.has(q.id) /* (7-6's ribbon, in the rock: the lead, 12-24) */ && !!k && k !== 'note' && k !== 'snail' && (m === (w === 4 ? 2 : 5) || m === 8 || (m === 6 && w >= 4 && w <= 9) || (w === 1 && m === 4)); }).map((q) => q.id);
   assert.deepEqual(ferned, want);
 });
 
 test('planted: a hint with no fern, and a fern with no hint; and the find is read off the row, not off the level\'s number', () => {
-  const fern: LaidRow[] = [{ type: 'heart' }, { type: 'find', findId: 'w5_keepsake', hidden: true }], plain: LaidRow[] = [{ type: 'find', findId: 'w6_pocket', hidden: false, plain: true }], idol: LaidRow[] = [{ type: 'relic', hidden: true }];
+  const fern: LaidRow[] = [{ type: 'heart' }, { type: 'find', findId: 'w5_keepsake', hidden: true }], plain: LaidRow[] = [{ type: 'find', findId: 'w6_pocket', hidden: false, plain: true }], idol: LaidRow[] = [{ type: 'relic', hidden: true }], rock: LaidRow[] = [{ type: 'find', findId: 'w7_pocket', hidden: true, plain: true }];
+  assert.deepEqual([fernFind(rock), hintFaults('7-6', rock, hintOf(7, 6, fernFind(rock))), hintFaults('7-6', rock, hintOf(7, 6, 'w7_pocket'))], [undefined, [], ['7-6: the hint is said and no fern is laid']]);
   assert.deepEqual([fernFind(fern), fernFind(plain), fernFind(idol), fernFind([])], ['w5_keepsake', undefined, undefined, undefined]);
   // (6-6 as it was: its number was on the list, and its feather lies open)
   assert.deepEqual(hintFaults('6-6', plain, hintOf(6, 6, 'w6_pocket')), ['6-6: the hint is said and no fern is laid']);

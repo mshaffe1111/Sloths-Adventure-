@@ -34,10 +34,11 @@ import { RealPlay } from './realPlay.ts';
 import type { Platform } from './types.ts';
 import { validateStage, type CheckGraph } from './levelCheck.ts';
 import { ROOM, type RoomRow } from './w5Rooms.ts';
+import { hallRests } from './hallView.ts';
 import { stageAt, TIDE, type TideRow } from './tide.ts';
 import type { TideNow } from './pieces/tidePiece.ts';
 
-const PRICED = generateAllLevels().filter((l) => { const s = generateStage(l); return !!s.fallPrice && s.waterY === undefined; }).map((l) => l.id);
+const PRICED = generateAllLevels().filter((l) => { const s = generateStage(l); return !!s.fallPrice && s.waterY === undefined && !hallRests(s) /* (the Golem's halls put him back by themselves, each to its own start: hall.test.ts "every fall ends") */; }).map((l) => l.id);
 const HOLE = 120;
 /** a wall he cannot jump (px: 5-9's own, its lowest) */
 const WALL = 220;
@@ -323,7 +324,7 @@ test('planted: the put-back taken out of the engine: a hole he never comes back 
 });
 
 test('planted: one of the floors that keep a hole shut taken out: he comes down somewhere else and it is caught, on every level and both settings', () => {
-  for (const id of PRICED) for (const s of ['normal', 'easy']) assert.ok(fallFaults(id, 'a floor taken out').some((f) => f.startsWith(`${s}: the floor at`) || f.startsWith(`${s}: the edge at`)), `${id} ${s}`);
+  for (const id of PRICED) for (const s of ['normal', 'easy']) assert.ok(fallFaults(id, 'a floor taken out').some((f) => f.startsWith(`${s}: the floor at`) || f.startsWith(`${s}: the edge at`) || f.startsWith(`${s}: nothing to let him go over`) /* (7-10's one room: with its ground gone no edge has a floor under it, and the test says it proves nothing) */), `${id} ${s}`);
 });
 
 test('planted: a dry bed laid in a hole, far under both lips, no way out: he lands on it and it is caught, never called an end', () => {

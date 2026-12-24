@@ -1,9 +1,11 @@
 /**
- * The ten guardians and the secret one: what they say before the fight (every attempt, so it stays short) and after it.
+ * The ten guardians and the secret one: what they say before the fight (every attempt, so it stays short) and after it. One with an empty
+ * `intro` says nothing: his level opens on him (bossSpeaksFirst).
  * Each guardian wears an iron collar with thorns on the inside, the Iron Pact, and each one is a prisoner of a promise that was made in grief.
  * They are fought hard and forgiven: the more of them Pokey beats, the more he learns about who put the collars on and why.
  */
 import { chapter, type Beat } from './storyDsl.ts';
+import { golemTalk, word710 } from './words710.ts';
 import type { SceneMood, StoryCue, StoryPanel, StorySting } from './story.ts';
 
 export interface BossLine {
@@ -127,27 +129,11 @@ export const BOSS_STORIES: Record<number, BossStory> = {
     ],
     tip: 'The Reaver smashes the ground to send out mud waves. Jump on the beat, duck the spear thrust, then punch him while he recovers.',
   },
-  7: {
-    intro: [
-      { speaker: 'Stone Idol Golem', text: 'I... heard... you were... coming. Three... weeks... ago. You... are... early.', boss: 'calm' },
-      { speaker: 'Pokey', text: 'First time for everything.', sting: 'laugh' },
-      { speaker: 'Stone Idol Golem', text: 'I... am... the guardian... of this... temple. None... may... pass.' },
-      { speaker: 'Pokey', text: 'Finally. Somebody I can keep up with.' },
-      { speaker: 'Stone Idol Golem', text: 'I... have... waited... a thousand... years. For...', boss: 'calm' },
-    ],
-    defeat: [
-      { speaker: 'Stone Idol Golem', text: 'In... under... an hour. You are... so... fast.' },
-      { speaker: 'Pokey', text: 'Say that again. Slower. I want to enjoy it.', sting: 'laugh' },
-      { speaker: 'Stone Idol Golem', text: 'The rune... is broken. The way up... is open. Behind... the rune...' },
-      { speaker: 'Pokey', text: 'Take your time.' },
-      { speaker: 'Stone Idol Golem', text: 'I... always... do.', boss: 'calm' },
-      { speaker: 'Stone Idol Golem', text: 'There is... a photograph. The General asked me... to keep it... from you. I am... sorry. I do not... think... I should.', boss: 'calm', cue: 'reveal', intensity: 0.35 },
-    ],
-    tip: 'The Golem\'s rune glows before a smash. Dodge it, then punch the glowing rune on his chest.',
-  },
+  // (7-10: he says nothing before the fight: the level opens on him, asleep. What he says after it waits for Matt: words710.ts; DIRECT-65)
+  7: { intro: [], defeat: golemTalk(), tip: 'He does what you did, only later. Do it, and be gone.' },
   8: {
     intro: [
-      { speaker: 'Night-Wing Monarch', text: 'Good evening, little climber. They say you have beaten seven of us. I hoped you would take the long way, through the dreams.', boss: 'calm' },
+      { speaker: 'Night-Wing Monarch', text: `Good evening, little climber. ${word710('eighth')} I hoped you would take the long way, through the dreams.`, boss: 'calm' },
       { speaker: 'Pokey', text: 'I\'m going to get Meeca back.', pokey: 'determined' },
       { speaker: 'Night-Wing Monarch', text: 'I am told to stop you. I will try to do it softly. You talk in your sleep, you know. I was on the branch above you, writing it down. Then the bird woke you in the middle, and I have been wondering since where the petal was going.', boss: 'calm' },
       { speaker: 'Pokey', text: 'I hope I said something nice.', sting: 'laugh' },
@@ -215,15 +201,19 @@ const FLICKER_WITH = new Set([6, 7, 8, 9, 10]);
  */
 export const RETRY_INTRO_LINES: Partial<Record<number, number>> = { 10: 2 };
 
+/** whether a guardian's level has a scene before it, and the card after that: one who says nothing is met in the level itself */
+export const bossSpeaksFirst = (lvl: { worldIndex?: number; secret?: unknown }): boolean => !!lvl.secret || (BOSS_STORIES[lvl.worldIndex ?? 1]?.intro.length ?? 1) > 0;
+
 /**
  * The cutscene panels for a boss encounter (before the fight) or its defeat (after).
  * The boss stands on the right, angry while it talks before a fight and dizzy after; Pokey on the left, calm until he speaks.
  * `retry`: the player has seen this intro before (RETRY_INTRO_LINES).
  */
-export function bossPanels(world: number, kind: 'intro' | 'defeat', bossName: string, retry = false): StoryPanel[] {
+export function bossPanels(world: number, kind: 'intro' | 'defeat', bossName: string, retry = false, newTalk = false): StoryPanel[] {
   const story = BOSS_STORIES[world] ?? BOSS_STORIES[1];
+  const won = world === 7 ? word710('card', newTalk || undefined) : 'VICTORY';
   const short = kind === 'intro' && retry ? RETRY_INTRO_LINES[world] : undefined;
-  const lines = kind === 'intro' ? (short ? story.intro.slice(0, short) : story.intro) : story.defeat;
+  const lines = kind === 'intro' ? (short ? story.intro.slice(0, short) : story.intro) : newTalk && world === 7 ? golemTalk(true) : story.defeat;
   const bossSpeaker = lines.find((l) => l.speaker !== 'Pokey' && l.speaker !== 'Dot')?.speaker ?? bossName;
   const beats: Beat[] = lines.map((line, i) => {
     const bossTalks = line.speaker === bossSpeaker;
@@ -231,7 +221,9 @@ export function bossPanels(world: number, kind: 'intro' | 'defeat', bossName: st
     const pokey = line.pokey ?? (line.speaker === 'Pokey' ? (kind === 'defeat' ? 'happy' : 'talk') : 'idle');
     const dot = (DOT_WITH.has(world) ? ' D@.44^.38*.85' : '') + (FLICKER_WITH.has(world) ? ' FL@.325^.44*.8>' : '');
     const boss = `B${world}${angry ? '!' : ''}${kind === 'defeat' ? '#' : ''}@.72<`;
-    const b: Beat = { s: line.speaker, t: line.text, c: `P:${pokey}@.24${dot} ${boss}` };
+    // (nobody has broken the Golem: after his fight he sits there, big and whole, behind Pokey, and looks at who speaks; 7-10, DIRECT-65)
+    const giant = world === 7 && kind === 'defeat' ? `GI:${!bossTalks ? 'listens' : line.cue === 'reveal' ? 'shows' : line.boss === 'calm' ? 'happy' : 'talks'}@.54 ` : '';
+    const b: Beat = { s: line.speaker, t: line.text, c: giant ? `${giant}P:${pokey}@.23 FL@.4^.5*.8>` : `P:${pokey}@.24${dot} ${boss}` };
     if (line.cue) b.cue = line.cue;
     if (line.intensity !== undefined) b.i = line.intensity;
     if (line.sting) b.sting = line.sting;
@@ -241,7 +233,7 @@ export function bossPanels(world: number, kind: 'intro' | 'defeat', bossName: st
   });
   return chapter(
     {
-      name: `${kind === 'intro' ? 'BOSS' : 'VICTORY'} · ${bossName.toUpperCase()}`,
+      name: `${kind === 'intro' ? 'BOSS' : won} · ${bossName.toUpperCase()}`,
       w: world,
       m: BOSS_MOODS[world] ?? 'day',
       base: { particles: world === 9 ? 'embers' : world === 10 ? 'rain' : 'sparkles' },

@@ -529,7 +529,7 @@ function drawMarker(ctx: CanvasRenderingContext2D, h: BossHazard, time: number, 
 }
 
 /** which painted column each look erupts as (bossAtk.ts); the lightning is the painted bolt, drawn in its own case */
-const COL_PIECE: Partial<Record<string, string>> = { lava: 'colLava', thorn: 'colThorn', rock: 'colRock', crystal: 'colCrystal', web: 'colWeb', tail: 'colTail' };
+const COL_PIECE: Partial<Record<string, string>> = { lava: 'colLava', thorn: 'colThorn', rock: 'colRock', web: 'colWeb', tail: 'colTail' };
 
 function drawColumn(ctx: CanvasRenderingContext2D, h: BossHazard, time: number) {
   const age = h.maxLife - h.life;
@@ -561,7 +561,7 @@ function drawColumn(ctx: CanvasRenderingContext2D, h: BossHazard, time: number) 
     const sway = h.look === 'thorn' || h.look === 'web' ? Math.sin(time * 3 + h.seed) * 0.03 : 0;
     if (h.look === 'web') drawFx(ctx, 'webSplat', x, fl + 1, 76, { ay: 0.75, alpha: fade });
     if (drawAtk(ctx, col, x, fl + 6, w, { h: H + 6, ay: 1, rot: sway, flipX: (Math.round(h.seed) % 2) === 1, alpha: fade })) {
-      if (h.look === 'lava' || h.look === 'crystal') drawRiseGlow(ctx, x, fl, w * 1.2, H * 0.9, 0.35 * fade, h.look === 'lava' ? '255,150,40' : '150,220,255');
+      if (h.look === 'lava') drawRiseGlow(ctx, x, fl, w * 1.2, H * 0.9, 0.35 * fade, '255,150,40');
       return;
     }
   }
@@ -693,34 +693,6 @@ function drawColumn(ctx: CanvasRenderingContext2D, h: BossHazard, time: number) 
       ctx.globalAlpha = fade * 0.7;
       ctx.drawImage(glowPic('#e9d5ff'), x - 70 * rise, fl - 26, 140 * rise, 40);
       ctx.restore();
-      break;
-    }
-    case 'crystal': {
-      // a cluster of glowing blue crystals thrusting out of the floor: a tall middle spire and shorter ones to each side
-      const spire = (cx: number, hh: number, half: number, lean: number) => {
-        const g = cachedLinearGradient(ctx, 0, 0, 0, 1, [[0, h.color2], [0.55, h.color], [1, '#e0f7ff']]);
-        ctx.beginPath();
-        ctx.moveTo(cx - half, fl);
-        ctx.lineTo(cx - half * 0.7 + lean, fl - hh * 0.78);
-        ctx.lineTo(cx + lean, fl - hh);
-        ctx.lineTo(cx + half * 0.72 + lean, fl - hh * 0.74);
-        ctx.lineTo(cx + half, fl);
-        ctx.closePath();
-        fillAlong(ctx, g, cx - half, 0, cx + half, 0);
-        ctx.strokeStyle = 'rgba(224, 247, 255, 0.85)';
-        ctx.lineWidth = 1.6;
-        ctx.beginPath();
-        ctx.moveTo(cx - half * 0.2, fl);
-        ctx.lineTo(cx + lean * 0.8, fl - hh * 0.92);
-        ctx.stroke();
-      };
-      spire(x - 20, H * 0.62, 13, -6);
-      spire(x + 21, H * 0.7, 13, 7);
-      spire(x, H, 17, 2);
-      ctx.fillStyle = 'rgba(147, 220, 255, 0.35)';
-      ctx.beginPath();
-      ctx.ellipse(x, fl - 4, 40, 8, 0, 0, Math.PI * 2);
-      ctx.fill();
       break;
     }
     default: {

@@ -20,7 +20,7 @@ Built on ENG-W6A's base, one commit a look. Stills: `pics-w6/`. World 5's part i
 | 6-2 gets late | one cream picture for 105 s | from beat 8 the day turns to honey as he goes: the same trees, honey's sky, each trunk and bank in the light of its own place | `hourRow.ts`, `hours` in lay.ts | 47f5f5fdc | accepted |
 | the light's haze in 6-9 | ended in a ruled line across the bank | melts away at its foot | `waterLightArt.ts` footAt | 47f5f5fdc | accepted |
 | water at the rock | its white top stopped in the air, a dark box over the sand | both go on to the rock as far as the light | `openWaterArt.ts` drawPatchEnds, drawBedEnds | 248cc6bbf | sent 7:37 PM |
-| 6-9's forest at noon, upright | with the roof lifted the far trunks met themselves in a diamond: the sky was the painting turned over | the forest closes in crowns over the trunks, cut from 6-9's and 6-2's own paintings; the bright opening kept. Only this picture has the fold: the other ten World 6 skies were looked at | `w6roof-far.webp`, `w6roof-sky.webp`; `tools/art/w6/rooftop.py` | 7deeef66f | accepted |
+| 6-9's forest at noon, upright | with the roof lifted the far trunks met themselves in a diamond: the sky was the painting turned over | the forest closes in crowns over the trunks, cut from 6-9's and 6-2's own paintings; the bright opening kept. Only this picture has the fold: the other ten World 6 skies were looked at | `w6roof-far.webp`, `w6roof-sky.webp`; `tools/art/w6/rooftop.py` | this commit | to be judged |
 
 ## Speed (upright pays most; each cut shows the same picture, or a step of one here and there)
 | cut | how | code | commit |
@@ -31,19 +31,6 @@ Built on ENG-W6A's base, one commit a look. Stills: `pics-w6/`. World 5's part i
 | no edge shade in its clear middle, no backdrop behind a shut roof | only what shows is stamped | `scenery.ts` vignetteClear, `roofLeafPiece.ts` coversTo | 830aa6a63 |
 | the even dark laid plain | between the lights it is one colour: rectangles, not a stretch | `veilEven.ts` | d66a50349 |
 | no slit at a water's end | 4 to 12 open px kept the whole backdrop drawn at 5 of 24 places | `openWaterArt.ts` underBank | d66a50349 |
-| the ground painted once for a view that stands off | every square on the screen was painted anew each time the view held, 6-9 at every leaf; and all of them at the end of the opening dolly, frames of 60 to 118 ms, now 17 | `restView.ts`, `protoArt.ts` | 6fe3b32d1, a3383d02a |
-| the veil's canvas keeps one size | it was made anew, and bigger, at each step of a zoom; and it left a bright line 3 px wide down the right side | `zoneArt.ts` | 6fe3b32d1 |
-| soft light through the plain filter | the shaft, noon's earth and deep water, Flicker's halo; the water of a view that stands off | `waterLightArt.ts`, `roofLeafArt.ts`, `firefliesArt.ts`, `plainDraw.ts` WATER_PLAIN | 6fe3b32d1 |
-| noon's beams only where they are | a third of each picture is empty: three slices | `roofLeafArt.ts` drawNoon | 6fe3b32d1 |
-| the veil's dark laid at its strength at once | one full pass less | `zoneArt.ts` once | a3383d02a |
-
-6-9 AS IT IS PLAYED, beside 4-3 on the same machine, 12-23 (roadwalk.mjs, 5,724 frames a side, no picture jump in 6-9, no heart lost, 18 of 18 set off). 4-3 is walked along the floor, not played.
-| | before (ENG-W6MUD) | now | middle, 6-9 and 4-3 | frames over 50 ms | on |
-|---|---|---|---|---|---|
-| upright | 1.30 | 1.150 | 20.7 and 18.0 ms | 10, none over 85 | a3383d02a, `69-walk-upright.txt` |
-| sideways | 1.16 | 0.981 | 25.7 and 26.2 ms | 57, none over 85 (4-3: 63, worst 93) | 977312cb0, with SCOUT-W6's half-size dark, `69-walk-sideways.txt`; 1.047 on 6fe3b32d1 without it |
-
-The picture: old beside new at 11 steps upright and 6 sideways, `pics-w6/69-speed-old-new-*.jpg`. More than 8 of 255 apart: at most 0.32% of the px upright, over half of those the bright line that is gone; 0.02% sideways. Live levels at 4 places each (1-1, 2-6, 3-3, 4-3, 5-2, 8-1; upright only): 2-6, 3-3, 4-3 and 5-2 the same to the px. 1-1 and 8-1 differ in some runs, and by the same px when old is set beside old.
 
 THE EARLY WALKS OF 6-9 DO NOT COUNT (1.35, 1.28, 1.11 upright; 1.20 sideways): along the floor he fell into the gray, and the picture jumped to a flag 132 times. 6-1's 0.98 and 1.01 were walked the same way and are not checked. With roadwalk.mjs, no hearts lost, but nothing pressed, so the roof shut: 6-9 upright 1.17, sideways 1.13 of 4-3. The pressed walk is ENG-W6MUD's.
 6-2's passage (DIRECT-62, beside 4-3): 0.73 upright, 1.01 sideways.
@@ -55,7 +42,7 @@ THE EARLY WALKS OF 6-9 DO NOT COUNT (1.35, 1.28, 1.11 upright; 1.20 sideways): a
 - The dim lights under the backdrop anywhere but 6-1.
 
 ## Not run
-The lock, seeds and drawcheck: refused in this session on 12-22; only Matt can allow them there.
+The lock, seeds, drawcheck, the full test list. The first three were refused in this session on 12-22; only Matt can allow them there.
 
 ## Learned
 - A picture laid over another to give it shape gives it its colour too. Daylight's trees made the night's gray brown: lend light and shade only.
@@ -66,5 +53,3 @@ The lock, seeds and drawcheck: refused in this session on 12-22; only Matt can a
 - A saving that asks "is ALL of the width covered?" is lost to one open column. Ask it column by column and look at what the narrow ones are.
 - A speed walk must show the level. Count how often its picture jumps, and look at stills of it, before its number is told.
 - A cure is looked at in the state that showed the fault. My first cure for the haze passed its tests and drew worse corners than the line.
-- What is painted ahead for a scale must ask whether the scale is only passing. And a scale is never compared with `===`: the page reads it back in single precision, a ten-millionth off.
-- Code is not touched while a walk runs on it: the page reloads. The walk gets a copy of its own.
