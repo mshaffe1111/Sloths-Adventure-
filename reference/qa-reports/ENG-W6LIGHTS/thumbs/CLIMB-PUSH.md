@@ -24,4 +24,6 @@ Slides of 60 ms to 1 s, held. Not read: 18 to 22 px crept over a whole second by
 
 **ENG-W7DIG's cure of the same fault** (engine.ts, input.onNet also on a dug wall; 2a3978a00, in d327cf06b) must come out: their two tests pass with this one alone; with both, a climb 20 degrees over under a roof slides him off along the roof (touch and Pad, all three ways), and the Pad's leap off the wall is gone.
 
+The pages on this commit: two thumbs 56 of 56, Pad fingers 68 of 68.
+
 Red without this and not from it: climbTop.test.ts, "a climb whose top carries a perch", on faa72c29f as well.
