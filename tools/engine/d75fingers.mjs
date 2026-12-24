@@ -1,6 +1,6 @@
 /**
  * 7-5's gray hall PLAYED BY TWO REAL FINGERS on the page, in real time (DIRECT-63, toy 7-55): the left thumb leans, the right one flicks up to jump and taps to knock (touch), or presses the Jump and Punch buttons (pad). Every touch goes through the phone's own touch events.
- *   node tools/engine/d75fingers.mjs <out dir> [--style screen,pad,default] [--only upright|sideways] [--setting normal|easy] [--slow 4] [--from x] [--runs] (he waits for nobody at a tile) [--looks 4] (seconds he looks at his friends at the end; 0: he runs on) [--late 0] (seconds a thumb may come late at a leap) [--lead 0.08]
+ *   node tools/engine/d75fingers.mjs <out dir> [--style screen,pad,default] [--only upright|sideways] [--setting normal|easy] [--slow 4] [--from x] [--forget first+second+third] [--runs] (he waits for nobody at a tile) [--looks 4] (seconds he looks at his friends at the end; 0: he runs on) [--late 0] (seconds a thumb may come late at a leap) [--lead 0.08]
  * --toy: the same on the toy's own page, built by `python3 tools/testlink/build.py --toy whoawake` (no menu, Normal).
  * `default`: nothing chosen in the menu, as on a phone that is new. Exit 1 if a play does not get out. Prints the time, his falls, the friends at the end, and how fast the page ran beside the clock.
  */
@@ -47,9 +47,9 @@ for (const style of arg('style', 'screen,pad,default').split(',')) for (const [n
   const said = []; let end = null; const over = new Promise((r) => { end = r; });
   await page.exposeFunction('__thumb', (what, d) => { if (what === 'end') end(d); else if (what === 'say') said.push(d); else void thumbs[what]?.(d); });
   const t0 = Date.now();
-  await page.evaluate(async ([s, slow, lead, until, logs, given, looks, runs]) => {
+  await page.evaluate(async ([s, slow, lead, until, logs, given, looks, runs, forget]) => {
     const { pilot } = given ? { pilot: new Function(given.pilot)() } : await import('/tools/engine/d75pilot.mjs'), { MARKS_75 } = given ? { MARKS_75: { [s]: given.marks } } : await import('/src/game/direct/hall75Harness.ts');
-    const e = given ? window.__toy.engine() : window.__engine(), p = e.player, k = e.pieces.find((q) => q.kind === 'sentry'), M = MARKS_75[s], go = pilot(M, { looks, runs, sloppy: slow / 1000 }), F = { d: 0, held: false, t: 0, falls: [], jumps: 0, hp: p.hp, done: false, log: [], at: [] }; window.__f = F; window.__marks = M;
+    const e = given ? window.__toy.engine() : window.__engine(), p = e.player, k = e.pieces.find((q) => q.kind === 'sentry'), M = MARKS_75[s], go = pilot(M, { looks, runs, ...(forget ? { knocks: ['first', 'second', 'third'].filter((q) => !forget.split('+').includes(q)) } : {}), sloppy: slow / 1000 }), F = { d: 0, held: false, t: 0, falls: [], jumps: 0, hp: p.hp, done: false, log: [], at: [] }; window.__f = F; window.__marks = M;
     const priced = e.pricedFall?.bind(e); if (priced) e.pricedFall = (...a) => { F.log.push('  FALLS'); F.falls.push(`${F.t.toFixed(0)}s x${Math.round(p.x)}`); return priced(...a); };
     const was = e.update.bind(e);
     e.update = (dt) => {
@@ -64,7 +64,7 @@ for (const style of arg('style', 'screen,pad,default').split(',')) for (const [n
       const out = p.x > M.exit.x - 60 && p.y < M.exit.floor + 30, lost = p.hp <= 0 || e.stageDone === 'lost';
       if (out || lost || F.t > until) { F.done = true; void window.__thumb('lean', 0); void window.__thumb('lift'); void window.__thumb('end', { out, t: F.t, x: Math.round(p.x), up: Math.round(1000 - p.y), hp: p.hp, falls: F.falls, jumps: F.jumps, at: F.at, src: F.src, bye: k.log.some((q) => q.what === 'goodbye'), thanked: k.log.filter((q) => q.what === 'thanked').length, phases: k.men.men.map((m) => m.phase), men: k.men.men.filter((m) => m.row.comes).map((m) => `${m.row.id} x${Math.round(m.x)} up${Math.round(1000 - m.y)} ${m.phase} post ${m.post ?? '-'} holds ${m.holds ?? '-'} way ${m.way ? m.way.i : '-'} blocked ${!!m.blocked} goes ${!!m.goes}`), doors: (k.halls ?? []).map((h) => `${h.row.door}:${h.open ? 'open' : 'shut'} count ${h.count} through ${h.through}`), plate: k.men.plate ?? null }); }
     };
-  }, [set, late, Number(arg('lead', '0.08')), Number(arg('until', '300')), process.argv.includes('--log'), given, Number(arg('looks', '4')), process.argv.includes('--runs')]);
+  }, [set, late, Number(arg('lead', '0.08')), Number(arg('until', '300')), process.argv.includes('--log'), given, Number(arg('looks', '4')), process.argv.includes('--runs'), arg('forget', '')]);
   // stills by the clock, every 6 s
   let n = 0; const eye = setInterval(() => { void page.screenshot({ path: path.join(out, `${style}-${name}-${String(n++).padStart(2, '0')}.jpg`), type: 'jpeg', quality: 80 }).catch(() => {}); }, 6000);
   const r = await Promise.race([over, sleep(420000).then(() => null)]); clearInterval(eye); const real = (Date.now() - t0) / 1000;
