@@ -37,8 +37,8 @@ Every place found was tried in 39 of the 40 levels. **ONE REAL: 4-9 on Easy, fou
 |---|---|---|
 | 4-9 | x 13,083, 19,115, 25,146, 31,178 (Easy) | REAL: the shaft between a door's two walls |
 | 3-8 | x 11,554 to 12,030, y 2,290 | no: nobody comes there but through its gate, and that stays open behind him (two real runs: Left held, he walks out) |
-| 4-5 | x 9,820 to 10,920, y 3,100 | the road itself: the pit with the net, the knot and the second net. The bot passes it every run; from the right he falls in at its net again. Its other three (y 4,200): out to a flag in 4 to 27 s |
-| 4-8 | x 13,470 to 14,480, y 1,160 | the road itself: the guard, the lookout and the vine behind him (x 14,450). The bot passes it every run |
+| 4-5 | x 9,820 to 10,920, y 3,100 | the road itself: the pit with the net, the knot and the second net. The first-time player got through the whole level without any help in 4 of 16 runs with the thumb taken from it, so through here too; from the right he falls in at its net again. Its other three (y 4,200): out to a flag in 4 to 27 s |
+| 4-8 | x 13,470 to 14,480, y 1,160 | the road itself: the guard, the lookout and the vine behind him (x 14,450). The first-time player got through the whole level without any help in 6 of 16 such runs |
 | 4-10 | NOT SEARCHED | the fight ended by itself during the search |
 
 NOT ASKED FURTHER: 4-5 and 4-8 with every order of nets, fruit and monkeys. The fights in 1-10, 2-10, 3-10: 31 to 54 places round them only. Each generated level was read in ONE layout, the first.
