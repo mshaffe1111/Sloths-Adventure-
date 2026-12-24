@@ -16,7 +16,7 @@ import type { DigGame } from '../../src/game/pictures/dig.ts';
 import type { CrossGame } from '../../src/game/pictures/cross.ts';
 import { DUG, dugCols, dugOver, leftOf, nodeKey, topOf, type DugNode } from '../../src/game/dugHall.ts';
 import type { Way } from '../../src/game/pictures/picture.ts';
-import { thumbFor, whereNow } from '../inspect/dugPlay.ts';
+import { lumpHop, thumbFor, whereNow } from '../inspect/dugPlay.ts';
 import { wayTo, type Step } from '../../src/game/dugFinds.ts';
 import { digHand, type Kind } from './digHand.ts';
 import { crossHand, NEAREST } from './crossHand.ts';
@@ -77,13 +77,13 @@ export function pictureHand(r: RealPlay, who: Who, seed: number, ways: HandWays 
 /** the hall that fell, walked from wherever he is in it to its way out, or to `goal` (then he leaps from wall to wall as well): a pad a frame, null when he stands there. Lost (he fell, a crust went under him), he looks where he is and goes on from there */
 export function hallHand(r: RealPlay, H: DugHallPiece, goal?: (q: DugNode) => boolean): () => Pad | null {
   const h = H.hall;
-  let road: Step[] | null = null, first = '', i = 0, t = 0, still = 0, flies: Pad | null = null;
+  let road: Step[] | null = null, first = '', i = 0, t = 0, still = 0, side = 0, flies: Pad | null = null;
   return () => {
     const row = h.falls!.door.r, at = whereNow(h, r);
     if (goal && at && goal(at)) return null;
     if (!goal && r.p.x > leftOf(h, dugCols(h)) - 10 && Math.abs(r.p.y - topOf(h, row + 1)) < 6 && r.p.grounded) return null;
     // (in a leap his thumb stays up and over till he has the wall across)
-    if (!at) { t++; return flies && !r.p.grounded ? flies : {}; }
+    if (!at) { t++; return (flies && !r.p.grounded ? flies : null) ?? lumpHop(h, r, side) ?? {}; }
     if (t > 3) flies = null;
     while (road && i < road.length && nodeKey(road[i].to) === nodeKey(at)) { i++; t = 0; }
     if (!road || i >= road.length || t > 240 || (t > 20 && nodeKey(at) !== (i ? nodeKey(road[i - 1].to) : first))) {
@@ -98,7 +98,7 @@ export function hallHand(r: RealPlay, H: DugHallPiece, goal?: (q: DugNode) => bo
       const hold = (r.e as unknown as { dugHold: { hy: number } | null }).dugHold;
       if (hold && topOf(h, at.r + 1) - hold.hy < DUG.foot - 6) return at.s === 'R' ? { right: true } : { left: true };
     }
-    if (s.how === 'along') return thumbFor(h, r, at, s.to, t);
+    if (s.how === 'along') { const q = thumbFor(h, r, at, s.to, t); side = q.right ? 1 : q.left ? -1 : 0; return q; }
     // (letting go: of a roof by a fresh thumb down; of a wall by climbing down it to its foot and past that)
     if (s.how === 'drop') return at.s === 'C' ? { down: t % 6 < 3 } : at.s === 'F' ? {} : { down: true };
     // (a leap: a press; held while he is on the wall still, it would be up it)
