@@ -4,6 +4,9 @@
  * never get lost, and he is out from wherever any thumb left them.
  */
 import { hallRests } from './hallView.ts';
+import { holdsThem } from './hallArt.ts';
+import { StruggleWatch } from './dotGuideWatch.ts';
+import { emptyGuideView } from './dotGuideView.ts';
 import { BROW, breathOf, gripAt, levelAt, PARTS } from './brow.ts';
 import { setIntroCardUp } from './introCard.ts';
 import './headlessDom.ts';
@@ -541,6 +544,29 @@ test('a life lost in any hall, or on the great face, brings him back to that hal
       assert.ok(t.h.inBrow && b.run.n === 0 && b.run.y === 0 && !b.run.part && t.sim.p.grounded && Math.hypot(t.sim.p.x - rests[7].x, t.sim.p.y - rests[7].y) < 4, `${setting}, the great face${last ? ', the last life' : ''}: x ${t.sim.p.x - b.at.x}, y ${t.sim.p.y - b.at.y}, stands ${t.sim.p.grounded}, part ${b.run.n}, sunk ${b.run.y}, ${JSON.stringify(b.run.part)}, in it ${t.h.inBrow}`);
     }
     far();
+  }
+});
+
+test('nobody tells him he is lost while he runs a slalom to and fro: a hand that plays it right would be called stuck, and the guide keeps quiet here', () => {
+  const t = toy('normal', 0), watchHim = new StruggleWatch(), view = (t.sim.e as unknown as { guideView(o: unknown): { lostWatch?: boolean } }).guideView(emptyGuideView());
+  let said = 0;
+  while (!t.h.inBrow && t.sim.t < 240) { t.sim.frame(t.s()?.ride ? chase(t) : good(t)); if (watchHim.step(1000 / 30, t.sim.p.x, t.sim.p.y)) said++; }
+  assert.ok(said > 0, 'the watch by itself would never have spoken: this test proves nothing');
+  assert.equal(view.lostWatch, true);
+});
+
+test('the long fingers at the ends of a ride come up once and fold away once: never down and up again as the floor lands, never gone from one picture to the next', () => {
+  for (const hall of [1, 3, 4, 6, 7, 8] as const) {
+    const t = toy('normal', hall); let was = 0, ups = 0, rising = false, most = 0, seen = 0;
+    while (!isOut(t) && t.sim.t < 60) {
+      t.sim.frame(good(t));
+      const s = t.s(), c = s.ride?.q ?? s.pieces.find((q) => holdsThem(s, q) > 0), v = c ? holdsThem(s, c) : 0;
+      most = Math.max(most, Math.abs(v - was)); seen = Math.max(seen, v);
+      if (v > was + 1e-6 && !rising) { ups++; rising = true; } else if (v < was - 1e-6) rising = false;
+      was = v;
+    }
+    assert.ok(seen > 0.99 && most < 0.3, `hall ${hall}: ${most.toFixed(2)} in one picture`);
+    assert.ok(ups <= t.s().rides.length + 1, `hall ${hall}: up ${ups} times on ${t.s().rides.length} rides`);
   }
 });
 

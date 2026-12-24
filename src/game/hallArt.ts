@@ -44,6 +44,14 @@ function legs(c: Ctx, r: HallLaid, s: HallRun, q: Piece) {
 /** a hand it holds stays shut until that piece, or what it holds on to, goes again */
 const holds = (r: HallLaid, s: HallRun, q: Piece, d: -1 | 1): boolean => { const k = q.c + d; if (!q.hold?.[d < 0 ? 0 : 1]) return false; if (k < 0 || k >= r.cols.length || r.inner?.some((h) => h[0] === q.c && h[1] === d && h[2] === q.g)) return true; const u = s.pieces.find((o) => o.c === k && o.g === q.g); return !!u && !s.ride?.ps.includes(u); };
 
+/** THE LONG FINGERS AT ITS ENDS, how far they are up (0..1): up as it sets off; up till it lies again, through the feeling for a hand (its clock starts anew there: they fell and rose again); and folded away
+ *  as it has landed, not gone at once */
+export function holdsThem(s: HallRun, q: Piece): number {
+  const R = s.ride, ease = (e: number) => { const u = Math.max(0, Math.min(1, e)); return u * u * (3 - 2 * u); };
+  if (R) return R.q !== q ? 0 : R.ph === 'home' ? ease(q.y / 40) : R.ph === 'stuck' ? ease(Math.min(R.t, HALL.stuck - R.t) * 4) : R.ph === 'feel' ? 1 : ease(R.t * 4);
+  const last = s.rides[s.rides.length - 1];
+  return last && last.c === q.c && q.g === s.g && last.kind !== 'back' && last.kind !== 'stuck' ? ease(1 - q.glow * 4) : 0;
+}
 function piece(c: Ctx, r: HallLaid, s: HallRun, q: Piece) {
   const rides = !!s.ride?.ps.includes(q), kind = rides ? s.ride!.kind : would(r, s.pieces, q).kind, stands = kind === 'up' || kind === 'stuck', x = left(q.c), y = q.g * FH + q.y;
   const shake = s.ride?.q === q && s.ride.ph === 'up' && s.ride.t < HALL.up.shove ? Math.sin(s.t * 80) * 1.3 : q.t > 0.05 && q.need - q.t < 0.35 ? Math.sin(s.t * 70) * 1.6 : 0;
@@ -57,7 +65,7 @@ function piece(c: Ctx, r: HallLaid, s: HallRun, q: Piece) {
   const up = q.up.map((u, k) => Math.max(stands ? 0 : u, k === 1 ? q.stir : 0));
   if (stone) {
     for (let k = 0; k < 4; k++) if (up[k] > (stands ? 0.02 : 0.5)) holdBone(c, 'finger', 48, [fx + k * 19 + 8, 16], [fx + k * 19 + 8, 4 - 30 * up[k]]);
-    if (s.ride?.q === q) { const e = Math.min(1, s.ride.t * 4), v = e * e * (3 - 2 * e); for (const d of [-1, 1]) for (const k of [0, 1]) { const x0 = d < 0 ? 15 + k * 9 : PW - 15 - k * 9, p = [[x0, 10], [x0 + d * (7 - k * 2) * v, -52 * v], [x0 - d * (3 + k * 5) * v, -(104 - k * 14) * v], [x0 - d * (17 + k * 4) * v, -(126 - k * 14) * v]] as const; if (v > 0.05) { holdBone(c, 'leg', 66, p[0], p[1], 0.9); holdBone(c, 'leg', 66, p[1], p[2], 0.82); holdBone(c, 'finger', 48, p[2], p[3], 0.74); } } }
+    { const v = holdsThem(s, q); if (v > 0) for (const d of [-1, 1]) for (const k of [0, 1]) { const x0 = d < 0 ? 15 + k * 9 : PW - 15 - k * 9, p = [[x0, 10], [x0 + d * (7 - k * 2) * v, -52 * v], [x0 - d * (3 + k * 5) * v, -(104 - k * 14) * v], [x0 - d * (17 + k * 4) * v, -(126 - k * 14) * v]] as const; if (v > 0.05) { holdBone(c, 'leg', 66, p[0], p[1], 0.9); holdBone(c, 'leg', 66, p[1], p[2], 0.82); holdBone(c, 'finger', 48, p[2], p[3], 0.74); } } }
     holdPut(c, `piece${(q.id % 3) as 0 | 1 | 2}`, 0, 0);
     if (kind !== 'stuck') holdFade(c, 'rim', q.n ? 1 : 0.62 + 0.12 * Math.sin(s.t * 2.2 + q.id), 0, 0);
     if (!stands) for (let k = 0; k < 4; k++) if (up[k] <= 0.5) holdPut(c, 'finger', fx + k * 19 + 8, 12 - up[k] * 8, 1, (34 * (1 - up[k]) + 16) / 48);
@@ -67,7 +75,7 @@ function piece(c: Ctx, r: HallLaid, s: HallRun, q: Piece) {
   }
   for (let k = 0; k < 4; k++) if (up[k] > (stands ? 0.02 : 0.5)) box(c, fx + k * 19, -30 * up[k] + 4, 16, 34 * up[k] + 12, 8, LIGHT, INK);
   // (while it goes two long fingers stand up at each of its ends and bend in over them: it holds them, nobody falls off, and he sees what stops him, on foot and in a hop: "a wall of glass", READ-2)
-  if (s.ride?.q === q && !stone) { const e = Math.min(1, s.ride.t * 4), v = e * e * (3 - 2 * e); for (const d of [-1, 1]) for (const k of [0, 1]) { const x0 = d < 0 ? 15 + k * 9 : PW - 15 - k * 9, p = [[x0, 10], [x0 + d * (7 - k * 2) * v, -52 * v], [x0 - d * (3 + k * 5) * v, -(104 - k * 14) * v], [x0 - d * (17 + k * 4) * v, -(122 - k * 14) * v]] as const; line(c, p, 14, INK); line(c, p, 10, k ? LIGHT : '#7f8999'); } }
+  { const v = holdsThem(s, q); if (v > 0) for (const d of [-1, 1]) for (const k of [0, 1]) { const x0 = d < 0 ? 15 + k * 9 : PW - 15 - k * 9, p = [[x0, 10], [x0 + d * (7 - k * 2) * v, -52 * v], [x0 - d * (3 + k * 5) * v, -(104 - k * 14) * v], [x0 - d * (17 + k * 4) * v, -(122 - k * 14) * v]] as const; line(c, p, 14, INK); line(c, p, 10, k ? LIGHT : '#7f8999'); } }
   box(c, 1, 0, PW - 2, TH, 15, STONE[q.c % 3], INK);
   if (q.id % 3 === 0) for (let k = 0; k < 3; k++) line(c, [[18 + k * 15, 14], [18 + k * 15, 37]], 3, INK);
   else if (q.id % 3 === 1) { dot(c, PW / 2 - 20, 23, 15, 12, 'rgba(28,32,40,.28)'); line(c, [[PW / 2 - 34, 23], [PW / 2 - 6, 23]], 3, INK); }
@@ -108,7 +116,7 @@ function doorFace(c: Ctx, x: number, d: number, y: number, eyes: readonly number
 /** THE HOUSE IN STONE: its great stones all round, the wall behind each storey, darker the deeper it lies, windows with the evening in them in the top one, its floors, its broken roof under the open sky.
  *  `see`: what of it is in the picture (left, right, top, foot), in its own px */
 function house(c: Ctx, r: HallLaid, [a0, b0, u0, v0]: readonly number[]) {
-  const W = wide(r), low = r.floors - 1, y1 = low * FH + TH, A = Math.max(a0, -APART), B = Math.min(b0, W + APART), foot = Math.min(v0, y1 + 900);
+  const W = wide(r), low = r.floors - 1, y1 = low * FH + TH, A = Math.max(a0, -APART), B = Math.min(b0, W + BEYOND), foot = Math.min(v0, y1 + 900);
   const mass = (x0: number, x1: number, y: number, z: number) => holdLay(c, 'mass', Math.max(A, x0), Math.min(B, x1), Math.max(u0, y), Math.min(foot, z));
   for (let f = 0; f <= low; f++) {
     const top = f ? (f - 1) * FH + TH : -OVER, y = f * FH, l = -passOf(r, -1, f), e = W + passOf(r, 1, f);
@@ -138,6 +146,8 @@ function house(c: Ctx, r: HallLaid, [a0, b0, u0, v0]: readonly number[]) {
 }
 /** so far to each side the house goes on: past half way to the next one */
 const APART = 960;
+/** and to the right right up to the next: after the last hall no other house takes over, and lying down, on a long phone, he saw the sky behind the end of the wall */
+const BEYOND = 1700;
 /** the dark inside, its hands in the walls, and the pieces */
 export function drawHall(c: Ctx, r: HallLaid, s: HallRun, eyes: readonly number[], his: number, see: readonly number[] = [-APART, APART * 2, -900, 1800]) {
   const W = wide(r), y1 = (r.floors - 1) * FH + TH, stone = loadHold();
@@ -244,6 +254,8 @@ export function drawSentry(c: Ctx, q: Sentry, y: number, t: number) {
 /** a petal of the hall's own: on the piece it floats over (null: free in the hall), at x, y in the world; got: since it was caught (s) */
 export interface Petal { q: Piece | null; /** it lies on the piece, so far from its middle, so high (px); unset: it hangs at a hop's height */ at?: number; up?: number; /** one of a ride's slalom: in the shaft, there only while the piece moves */ run?: true; /** which of its row (1, 2, 3 …) */ row?: number; t: number; x: number; y: number; got: number }
 /** Two looks, so a thumb knows which it is: one that LIES on the floor is small and flat with its shadow under it (run over it), and one of a ride's slalom small too (be there); the one that HANGS a hop high is a whole flower, bigger, turning, in a light of its own */
+/** which of World 7's flowers a petal of the halls is: the pink one, the clearest on dark stone, and always the same (it was picked by where it hung, and changed as it swayed) */
+const PETAL = 3;
 export function drawPetal(c: Ctx, q: Petal) {
   const lies = !!q.run || (q.at !== undefined && (q.up ?? 0) < 60), pop = q.at === undefined ? 1 : Math.min(1, q.t * 6), k = (lies ? 0.8 : 1.3) * pop, floor = lies && !q.run, flat = floor ? 0.5 : 1;
   const y = q.got ? q.y - q.got * 60 : q.y, a = q.got ? Math.max(0, 1 - q.got * 2) : 1;
@@ -252,7 +264,7 @@ export function drawPetal(c: Ctx, q: Petal) {
   c.globalAlpha = a;
   const turn = lies ? 0.4 : q.t;
   // (the game's own flower, as every petal he picks: seven's)
-  c.save(); c.translate(q.x, y); c.scale(k * 1.2, k * 1.2 * flat); const drew = drawFlowerSprite(c, 7, 9, Math.round(q.x / 40) + (q.row ?? 0), lies ? 0.2 : 0.14 * Math.sin(q.t * 2)); c.restore();
+  c.save(); c.translate(q.x, y); c.scale(k * (q.run ? 1.7 : 1.25), k * (q.run ? 1.7 : 1.25) * flat); const drew = drawFlowerSprite(c, 7, 9, PETAL, lies ? 0.2 : 0.14 * Math.sin(q.t * 2)); c.restore();
   if (drew) { c.globalAlpha = 1; return; }
   for (let i = 0; i < 5; i++) dot(c, q.x + Math.cos(i * 1.257 + turn) * 7.5 * k, y + Math.sin(i * 1.257 + turn) * 7.5 * k * flat, 5.6 * k, 5.6 * k * (floor ? 0.7 : 1), '#ff9ec4');
   dot(c, q.x, y, 4 * k, 4 * k * (floor ? 0.7 : 1), '#ffe9a0');
