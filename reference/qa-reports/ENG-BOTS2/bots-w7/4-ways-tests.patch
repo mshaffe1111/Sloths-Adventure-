@@ -1,0 +1,51 @@
+diff --git a/src/game/waysCheck.test.ts b/src/game/waysCheck.test.ts
+index c719defd1f..e86fded8bb 100644
+--- a/src/game/waysCheck.test.ts
++++ b/src/game/waysCheck.test.ts
+@@ -2,10 +2,10 @@
+ import test from 'node:test';
+ import assert from 'node:assert/strict';
+ import './headlessDom.ts';
+-import { FOOT_TOY, footLayout } from './direct/footHarness.ts';
++import { FOOT, FOOT_TOY, footLayout } from './direct/footHarness.ts';
+ import { layDirect } from './direct/lay.ts';
+ import { CROSSINGS } from './direct/level78.ts';
+-import { validateStage, type CheckGraph } from './levelCheck.ts';
++import { validateStage, walkUnderSlots, type CheckGraph } from './levelCheck.ts';
+ import { generateStage, type GeneratedStage } from './stageGenerator.ts';
+ import { generateAllLevels } from './worldsData.ts';
+ import { threadFixtureLevel } from './threadFixtureStage.ts';
+@@ -63,16 +63,23 @@ test('planted: a window that is rock from the start makes the door unreachable,
+   }
+ });
+ 
+-test('planted: whoever can come by the last face untrodden and over the top is shut in with his friend, and it is named; a face he cannot come by is none', () => {
+-  const at = (x0: number, x1: number) => errors(planted(TOWER.normal, (r) => { r.treads = r.treads.map((q) => (q.id === 'T14' ? { ...q, x0, x1 } : q)); })).filter((e) => /no way on/.test(e));
+-  // (flown, 12-24: from the last stone to the floor's right end, up the stair and over the wall: his friend's floor lies far down, the window under it is shut)
+-  assert.ok(at(470, 530).some((e) => /his friend at 's14'.*y 1040/.test(e)), at(470, 530).join('\n'));
++/** the foot's toy (7-43), one storey; `f`: its platforms and its row changed */
++const foot = (f: Parameters<typeof planted>[1] = () => {}) => planted(layDirect(threadFixtureLevel(FOOT_TOY), footLayout('normal'), 'normal'), f);
++const P = (id: number, x0: number, x1: number, up: number) => ({ id, x: x0, y: FOOT.foot - up, width: x1 - x0, height: 24, type: 'solid' }) as GeneratedStage['platforms'][number];
++test('planted: whoever comes by the last face untrodden and over the wall is shut in with his friend, if that lies too deep to hop out of; and it is named', () => {
++  // (flown on 7-8, 12-24: up the last stair, over the wall, and down to his friend's floor. Its cure is the level's; here the toy, whose shaft is 160 deep, and planted 300)
++  assert.deepEqual(errors(foot()), []);
++  const e = errors(foot((r, st) => { const y = FOOT.y(FOOT.his), low = FOOT.y(100); r.stands = r.stands.map((q) => (q.id === 'in1' ? { ...q, floor: low } : q)); for (const p of st.platforms) if (p.y === y && p.x >= FOOT.x(340)) p.y = low; }));
++  assert.ok(e.length > 0 && e.every((q) => /^with his friend at 'in1'.* there is no way on from floor/.test(q)), e.join('\n'));
+ });
+ 
+-test('a walk-under slot counts on a floor he comes to while it stands so, and a stage without a tower is not its business', () => {
+-  const all = validateStage(TOWER.normal).errors.filter((e) => /walk-under slot/.test(e)), bare = validateStage({ ...TOWER.normal, ways: undefined }).errors.filter((e) => /walk-under slot/.test(e));
+-  assert.equal(new Set(all).size, all.length);
+-  // (bare, his friend's floors lie at the foot for good and no stone is out: a slot under a stone it cannot see)
+-  assert.ok(!all.some((e) => / y4775,| y2090,| y1130,/.test(e)), 'the top of a shut window is under rock: no floor');
+-  assert.ok(bare.length > 0 && validateStage({ ...TOWER.normal, ways: [] }, { slots: false }).errors.some((e) => /is not reachable/.test(e)), 'and without its rows the tower cannot be climbed');
++test('a walk-under slot counts on a floor he comes to, and only there; the top of a shut window is no floor', () => {
++  const slots = (st: GeneratedStage) => validateStage(st).errors.filter((e) => /walk-under slot/.test(e)).length;
++  // (a step up, a ledge, and the next 60 over it with 180 px of air beside: walked in under. The same pair 100 higher, no step to it: nobody comes there)
++  const pair = (up: number) => [P(9001, 110, 190, up), P(9002, 195, 275, up + 60)], near = foot((_, st) => { st.platforms.push(P(9000, 20, 100, 90), ...pair(180)); }), far = foot((_, st) => { st.platforms.push(...pair(280)); });
++  assert.deepEqual([slots(foot()), slots(near), slots(far)], [0, 1, 0]);
++  assert.equal(walkUnderSlots(far).length, 1, 'the rule itself sees that one too: it is only that he never stands there');
++  for (const s of ['normal', 'easy'] as const) assert.ok(!validateStage(TOWER[s]).errors.some((e) => / y4775,| y2090,| y1130,/.test(e)));
++  // (and without its rows the tower cannot be climbed)
++  assert.ok(errors({ ...TOWER.normal, ways: [] }).some((e) => /is not reachable/.test(e)));
+ });
