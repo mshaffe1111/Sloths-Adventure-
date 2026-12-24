@@ -60,20 +60,20 @@ The bar holds for this level only: a puzzle is judged by thinking. And: 3:46 is 
 | falls on his nose | 9 | ENG-W6HERD's list |
 | sideways the progress board covers the top of the upper big stone in one hard room | 6 or 8 | REPORTED by ENG-W6HERD, before the two rooms changed places |
 
-## LAID IN GRAY: toy 7-57, `src/game/direct/heavyHarness.ts` (in no world's list)
-THE GREAT HAND, rooms 1 to 5, the rest (bare ground and its flag), room 6, the slope with one look down it, the arms with their curtain and the lit word; on ENG-W6HERD's b2be83838. In a DEV build: `?fixture=heavy`;
+## LAID IN GRAY, first room to door: toy 7-57, `src/game/direct/heavyHarness.ts` (in no world's list)
+THE GREAT HAND, rooms 1 to 5, the rest with its flag and the BEAR, room 6, the slope with one look down it, the arms with their curtain and the lit word; on ENG-W6HERD's 1297e7627. In a DEV build: `?fixture=heavy`;
 as a page: `python3 tools/testlink/build.py --toy heavy` (a shallow checkout first needs `git fetch --deepen=400 origin main t-direct-62`).
 | PLAYED by their hand, which knows the way, first door to last (`qa-reports/DIRECT-62/7-7/whole-road.txt`) | sure | ordinary | child |
 |---|---|---|---|
-| Normal | 219 s | 223 s | 229 s |
-| Easy | 230 s | 235 s | 244 s |
+| Normal | 227 s | 235 s | 237 s |
+| Easy | 239 s | 244 s | 251 s |
 
-24 of 24 through. Without the bear. Room 6 begins at about 70 in 100 of a child's way.
+24 of 24 through, half of them by way of the bear. Room 6 begins at about 70 in 100 of a child's way. Pictures from the real app: `the-road-upright.jpg`, `the-road-sideways.jpg`.
 **The great hand:** he stands on its wrist behind the little one and leans ONCE: off the fingers, straight into the hollow under them. It can still be done from wherever it lies there, so it never laughs. In gray it is a block 160 high; the look
 is ENG-W7DIG's palm, painted.
+**The walls are 360 over the highest ledge of their room.** At 290 a double jump off the ledge took him over every one of them, with no stone moved: six rooms could be skipped. The scripted hands only hop, so none of them ever found it. A test now
+leaps at every wall, on both settings (red at 290). In paint they are tree trunks, which also hide the next room sideways.
+**The bear** sits on a shelf 230 up in the rest; one big stone, no little one, no hollow, no way to lose it. From the ground the best jump falls short; from the big one's back he gets there. At 160 to 170, as first drawn, a double jump had it.
 **By touch:** a wrong push takes 8 to 8.5 s from the lean till it lies where it lay before (rooms 1, 3 and 5, upright; the lean 1.3 to 2.3, one breath of nothing 2.5, the laugh and the way home about 2). The whole road by thumb is ENG-W6HERD's
-`tools/testlink/leanplay.mjs`. **One step into each room the whole of it is in view,** both ways up (`one-step-in.jpg`).
-**The bear waits for a room with one big stone and no little one** (ENG-W6HERD, promised). 640 wide, flat; a shelf [0, 80, 240, 40] with the bear on it, a big one at 360: he leans it to 120, stands on it, and a double jump of 160 gets him up. From the
-ground it is 240 and he gets up 194 at the most. In DIRECT-54's drawing the shelf was as high as the ledge the stone falls from: he could have jumped across.
-**Cured since:** the pale stripe under the slope; whoever ran past the arms and waited by the wall waited for ever (my find, ENG-W6HERD's cure).
-**Rough:** sideways the next room's stones already stand in the picture (a tree trunk between the rooms, in paint).
+`tools/testlink/leanplay.mjs`. **One step into each room the whole of it is in view,** both ways up (`one-step-in.jpg`, before the tall walls).
+**Rough:** the bear has no picture yet: it lies behind a fern and he crouches for it. No petals laid. No old tree with a face, no Thorn Gate, no Dot's ledge, no painted hand. The goal wall and door are gray blocks.

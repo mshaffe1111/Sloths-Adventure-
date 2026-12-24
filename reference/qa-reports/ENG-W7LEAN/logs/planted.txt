@@ -80,3 +80,13 @@ RED   it says it every frame | 1
 RED   it does not wait | 3
 RED   no moment comes with it | 2
 RED   a moment nobody knows is let by | 1
+-- near on its own floor (7:35 PM ET)
+RED  near looks at x only -> litWord.test 4
+RED  a hop is only 40 px -> litWord.test 4
+RED  the floor under the slab is another one -> litWord.test 1, 2, 4
+-- on his nose, and big ones only (8:22 PM ET)
+RED  he falls at the arms too -> stoneArms.test
+RED  he never lies still -> roller.test, on his nose
+RED  a hop does not get him up -> roller.test, on foot; on a slope; on his nose
+RED  set down elsewhere, he is pulled back -> roller.test, caught half way down
+RED  a room of big ones may have a wall -> roller.test, laid wrong

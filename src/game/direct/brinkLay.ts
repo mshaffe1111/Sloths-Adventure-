@@ -8,34 +8,37 @@ import { ARMS } from '../stoneArms.ts';
 import { HEAD, type NextTable, type RollerRow } from '../roller.ts';
 import type { Climb, Floor } from './lay.ts';
 
-export interface BrinkRoom {
+/** BIG ONES ONLY, for him to stand on (7-7's rest: DIRECT-62): no little one, no hollow, no wall; nobody laughs at him, wherever they lie. He has it as it was by leaving it on the left for a breath (then they laugh, as everywhere) */
+export interface BigRoom {
   n: string;
   w: number;
   /** x0, x1, up, and how thick (a ledge; unset: earth) */
   floors: ReadonlyArray<readonly [number, number, number] | readonly [number, number, number, number]>;
   /** the middle of its cell, and the height it lies on */
   stones: ReadonlyArray<{ id: string; mid: number; up: number; size: number; little?: true }>;
+  /** the ways up: x, the ledge it goes to, bottom */
+  vines?: ReadonlyArray<readonly [number, number, number]>;
+  /** how high the floor lies at the way in, and at the way out */
+  enter: number;
+  out: number;
+}
+export interface BrinkRoom extends BigRoom {
   /** the hollow's middle, up */
   hollow: readonly [number, number];
   /** every arrangement it can still be done from (roller.ts lies) */
   keeps?: readonly string[];
   /** from each of them, the stone that is next and which way (roller.ts NextTable) */
   next?: NextTable;
-  /** the ways up: x, the ledge it goes to, bottom */
-  vines?: ReadonlyArray<readonly [number, number, number]>;
   /** x0, x1, up at x0, up at x1: walked on, and the little one gets away on it */
   slope?: readonly [number, number, number, number];
   /** after its wall: a long way down, `long` px, `down` px, then `flat` px to the arms (stoneArms.ts). Its way out is then the wall beside them, at `down` under this floor */
   arms?: { long: number; down: number; flat: number; word: string };
-  /** how high the floor lies at the way in, and at the way out */
-  enter: number;
-  out: number;
 }
 /** a slope is a fine stair of thin floors under his feet (px a step): a thick one has sides, he stuck on them going up */
 const STEP = 8;
 /** the wall at its far end: how wide, how high */
 export const WALL = { w: 26, h: 290 } as const;
-export function layRoom(r: BrinkRoom, X: number, F: number, style: Floor['style'] = 'moss_stone'): { floors: Floor[]; climbs: Climb[]; rollers: RollerRow[]; x1: number } {
+export function layRoom(r: BigRoom & Partial<BrinkRoom>, X: number, F: number, style: Floor['style'] = 'moss_stone'): { floors: Floor[]; climbs: Climb[]; rollers: RollerRow[]; x1: number } {
   const floors: Floor[] = [], lay = (x0: number, x1: number, up: number, thin?: number) => floors.push({ x0, x1, y: F - up, style, ...(thin ? { thin } : {}) });
   for (const [a, b, up, thick] of r.floors) {
     // (the end of the floor a slope goes down from is thin: roller.ts HEAD)
@@ -48,7 +51,7 @@ export function layRoom(r: BrinkRoom, X: number, F: number, style: Floor['style'
   const climbs = (r.vines ?? []).map(([x, top, bottom]) => ({ x: X + x, top: F - top, bottom: F - bottom }));
   const row: RollerRow = {
     way: 1, holes: [], stones: r.stones.map((s) => ({ id: s.id, x: X + s.mid - s.size / 2, floor: F - s.up, size: s.size, ...(s.little ? { little: true as const } : {}) })),
-    hollow: { x: X + r.hollow[0], floor: F - r.hollow[1], of: r.stones.find((s) => s.little)!.id }, gate: { x: X + r.w, ...WALL, floor: F - r.out },
+    ...(r.hollow ? { hollow: { x: X + r.hollow[0], floor: F - r.hollow[1], of: r.stones.find((s) => s.little)?.id ?? '' }, gate: { x: X + r.w, ...WALL, floor: F - r.out } } : {}),
     edges: {
       bounds: [X, X + r.w], cell: 80, base: F, view: [F - Math.max(...r.floors.map((f) => f[2])) - 90, F], ...(climbs.length ? { vines: climbs } : {}), ...(r.keeps ? { keeps: r.keeps } : {}), ...(r.next ? { next: r.next } : {}),
       ...(r.slope ? { slope: { x0: X + r.slope[0], x1: X + r.slope[1], y0: F - r.slope[2], y1: F - r.slope[3] } } : {}),

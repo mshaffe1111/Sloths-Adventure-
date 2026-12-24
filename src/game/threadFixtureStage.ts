@@ -79,8 +79,8 @@ import { FIST_TOY, fistToyLayout } from './direct/fistHarness.ts'; // (ENG-W6LEA
 import { CRACK_TOY, crackToyLayout } from './direct/crackHarness.ts';
 import { CATCH_TOY, catchToyLayout, LEAN_TOY, leanToyLayout } from './direct/leanHarness.ts'; // ENG-W6HERD
 import { BRINK_TOY, brinkToyLayout } from './direct/brinkHarness.ts'; // ENG-W6HERD
-import { HEAVY_TOY, heavyLayout } from './direct/heavyHarness.ts'; // DIRECT-62
 import { litWordToyLayout, WORDS_TOY } from './direct/litWordHarness.ts'; // ENG-W6HERD
+import { HEAVY_TOY, heavyLayout } from './direct/heavyHarness.ts'; // DIRECT-62
 import { DIG_TOY, digToyLayout } from './direct/digHarness.ts'; // ENG-W7DIG
 import { GOLEM_TOY, golemToyLayout } from './direct/golemHarness.ts';
 import { SENTRY_TOY, sentryToyLayout } from './direct/sentryHarness.ts'; // ENG-W7SENTRY

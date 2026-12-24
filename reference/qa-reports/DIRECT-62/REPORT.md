@@ -1,7 +1,8 @@
 # DIRECT-62: 6-2 "Flat Water", the report
 
-**State (7:34 PM ET, Wed 12-23): with ENG-W6A for World 6's join.** Last hash **ed2c74760b7c5c992d9f7691b80c7f1d521d06af**: three commits of mine on ENG-LIGHT's 47f5f5fdc (World 6 only, no World 7 in it).
-**Exact next step:** none on 6-2, unless ENG-W6A finds something at the join. finds.test.ts needs 6-7 in with it. The full suite is ENG-W6A's.
+**State (8:38 PM ET, Wed 12-23): joined; the otter accepted.** Last hash on World 6's line **419b82468d111dcb0ddf1eb837652bb31fd86692**. 7-7's own paper is `reference/design/v2/w7-7-beats.md`, its pictures and times are in `7-7/`.
+**Exact next step on 6-2:** one commit to ENG-W6A with (a) "He's just walking" waiting until the jackfruit line is gone and "The gray doesn't scare me." read whole in 7 of 8 on Normal too (the lead, by SCOUT-W6's count with a phone's press), (b) ART-W6's
+sculpted shallows, t-art-w6 a1caac9fa.
 
 ## The evening round, after READ-1 and SCOUT-W6
 | What | Result |

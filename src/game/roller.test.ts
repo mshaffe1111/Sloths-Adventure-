@@ -4,10 +4,10 @@ import assert from 'node:assert/strict';
 import './headlessDom.ts';
 import { DT, type Pad, type RealPlay } from './realPlay.ts';
 import { CATCH_ROOMS, catchToyLayout, LEAN_ROW as T, leanToyLayout, roomX } from './direct/leanHarness.ts';
-import { CATCH, EDGE, LEAN, lies, NAP, napNow, STIR, slopeAt, givesNow, leanBreath, leanFace, newRollerRun, rollerFaults, rollerLook, type RollerRow } from './roller.ts';
+import { CATCH, EDGE, LEAN, lies, NAP, napNow, NOSE, noseNow, STIR, slopeAt, givesNow, leanBreath, leanFace, newRollerRun, rollerFaults, rollerLook, type RollerRow } from './roller.ts';
 import { breathNow } from './faceStone.ts';
 import { chairToy } from './direct/chairsToy.ts';
-import { BRINK_ROOMS, BRINK_TOY, brinkRooms, SLOPE_ROOM as SLOPE, STACK_ROOM as STACK } from './direct/brinkHarness.ts';
+import { BIG_ROOM, BRINK_ROOMS, BRINK_TOY, brinkRooms, SLOPE_ROOM as SLOPE, STACK_ROOM as STACK } from './direct/brinkHarness.ts';
 import type { BrinkRoom } from './direct/brinkLay.ts';
 import { ROOMS_77 } from './direct/rooms77.ts';
 import { playBrink } from '../../tools/difficulty/brinkHand.ts';
@@ -506,6 +506,18 @@ test('on a slope it gets away from his hands: he runs down past it and stands be
   }
 });
 
+for (const s of ['normal', 'easy'] as const) test(`${s}: it gets away from his hands, and he is flat on his nose, half a second, and on his feet again; a hop, and he is up at once; at the arms, never`, () => {
+  assert.deepEqual([noseNow(-1), noseNow(0), noseNow(0.3), noseNow(NOSE.up)], [0, 0, 1, 0]);
+  const play = (hop: boolean) => {
+    const sim = chairToy(BRINK_TOY, () => brinkRooms([SLOPE]), s), piece = (sim.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'roller') as unknown as RollerPiece, X = piece.rows[0].edges!.bounds[0], r = piece.stones[0].r;
+    put(sim, X + 60, piece.rows[0].edges!.base - 160); run(sim, R, () => r.phase === 'roll', 4); assert.ok(!(piece.nose.t >= 0)); run(sim, R, () => r.loose, 4); assert.equal(piece.nose.t, 0);
+    const t0 = sim.t, x0 = sim.p.x; let low = 0; while (piece.nose.t >= 0 && sim.t - t0 < 2) { sim.frame(hop && sim.t - t0 > 0.25 ? { right: true, jump: true, press: sim.t - t0 < 0.3 } : R); low = Math.max(low, noseNow(piece.nose.t)); }
+    return { took: sim.t - t0, far: sim.p.x - x0, low };
+  };
+  const lies = play(false), hops = play(true);
+  assert.equal(lies.low, 1); assert.ok(Math.abs(lies.took - NOSE.up) < 0.06, `${lies.took}`); assert.ok(lies.far > 0 && lies.far < 60, `he slides: ${lies.far} px`); assert.ok(hops.took < 0.4, `${hops.took}`);
+});
+
 test('running down a slope, creeping or running up it, his feet never leave it; a jump off it is a jump', () => {
   for (const [from, pad] of [[200, R], [735, { left: true }]] as const) {
     const { sim, X, of } = brink(SLOPE); of('little').r.x = X + 2000; put(sim, X + from, F - (from < 300 ? 160 : 0)); let on = 0;
@@ -529,6 +541,19 @@ test('caught half way down it sleeps against his feet, and is off again when he 
   put(sim, X + 100, F - 160); run(sim, {}, () => r.x > x + 60, 3);
 });
 
+for (const s of ['normal', 'easy'] as const) test(`${s}: big ones only (7-7's rest): he leans it to the shelf and gets up by its back; nobody laughs at him wherever it lies; no wall, no hollow; out on the left for a breath, it lies as it did; without it he can't get up`, () => {
+  const sim = chairToy(BRINK_TOY, () => brinkRooms([BIG_ROOM]), s), piece = (sim.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'roller') as unknown as RollerPiece, X = piece.rows[0].edges!.bounds[0], F = piece.rows[0].edges!.base, big = piece.stones[0], mid = () => Math.round(big.r.x + 40 - X), up = () => Math.round(F - sim.p.y);
+  const rest = (n = 60) => { for (let k = 0; k < n; k++) sim.frame({}); }, leap = (again: number) => { for (let k = 0; k < 70; k++) sim.frame({ jump: k < again + 14 && k !== again - 1, press: k === 0 || k === again, left: k > 12 && sim.p.x > X + 40 }); };
+  assert.equal(piece.rows[0].hollow, undefined); assert.equal(piece.rows[0].gateId, undefined);
+  for (const again of [8, 10, 12, 14, 16, 18]) { put(sim, X + 120, F); leap(again); assert.equal(up(), 0, `from the floor he does not get up there, jumping twice (${again})`); }
+  // (the whole width of the room, both ways: to its right end, and back to the shelf)
+  put(sim, X + 290, F); run(sim, R, () => mid() > 590, 14); rest(); assert.equal(mid(), 600);
+  put(sim, X + 290, F); rest(5); assert.ok(piece.log.every((q) => q.what !== 'laugh'));
+  put(sim, X - 160, F); run(sim, {}, () => mid() === 360 && big.r.phase === 'sleep', 8); // (he left, and it lies as it did)
+  put(sim, X + 430, F); run(sim, { left: true }, () => mid() < 124, 14); rest(90); assert.equal(mid(), 120); assert.equal(big.r.phase, 'sleep'); rest(120); assert.equal(piece.log.filter((q) => q.what === 'laugh').length, 1, 'only as it went back, when he had left');
+  put(sim, X + 130, F - 80); rest(6); leap(11); assert.equal(up(), 230, 'by its back');
+});
+
 test('a room with edges laid wrong is refused, in words', () => {
   const bad = (r: BrinkRoom, want: RegExp) => { const b = brinkRooms([r]).beats[0]; assert.match(rollerFaults(b.rollers![0], b.floors!).join('; '), want); };
   for (const r of [STACK, ...BRINK_ROOMS]) { const b = brinkRooms([r]).beats[0]; assert.deepEqual(rollerFaults(b.rollers![0], b.floors!), []); }
@@ -537,4 +562,7 @@ test('a room with edges laid wrong is refused, in words', () => {
   const low = ROOMS_77[5]; bad({ ...low, floors: low.floors.map((f) => (f[3] ? [f[0], f[1], 130, 40] as const : f)), stones: low.stones.map((q) => (q.up === 240 ? { ...q, up: 130 } : q)), keeps: undefined }, /no room for him behind it/);
   bad({ ...SLOPE, slope: [200, 720, 200, 0] }, /no floor at its top/);
   { const b = brinkRooms([SLOPE]).beats[0]; assert.match(rollerFaults(b.rollers![0], b.floors!.map((f) => ({ ...f, thin: undefined }))).join('; '), /must be thin/); }
+  // (big ones only: nothing that belongs to a little one)
+  const only = (more: object) => ({ ...BIG_ROOM, ...more }) as BrinkRoom, faults = (r: BrinkRoom, more: Partial<RollerRow> = {}) => { const b = brinkRooms([r]).beats[0]; return rollerFaults({ ...b.rollers![0], ...more }, b.floors!).join('; '); };
+  assert.equal(faults(only({})), ''); assert.match(faults(only({ stones: [tiny(360, 0)] })), /a little one: it has a hollow/); assert.match(faults(only({ keeps: ['S360,0'] })), /big ones only/); assert.match(faults(only({}), { gate: { x: 900, w: 26, floor: 1000, h: 290 } }), /big ones only/);
 });

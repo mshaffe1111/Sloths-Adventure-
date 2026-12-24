@@ -365,6 +365,11 @@ export function rollerLook(r: RollerRun): RollerLook {
  * HOME, the better joke of the two (DIRECT-54, 12-23): it rolls into its hollow, turns over once as in a bed (`turn` s), breathes in (`in`), and sinks `sinks` px on one long
  * breath out (`out`); the wall goes down on that same breath. Then it sleeps: a bubble at its nose, in and out (`snore` s)
  */
+/** ON HIS NOSE (7-7's slope): it gets away from his hands, and there is nothing left to lean on. Down in `down` s, there till `lies`, on
+ *  his feet again by `up` (s). Down there he doesn't run; a hop, and he is up at once: over it is where he has to go anyway */
+export const NOSE = { down: 0.2, lies: 0.5, up: 0.68, tilt: 1.5, belly: 17, back: 30 } as const;
+/** how far down he is, `t` s after it went (0 up .. 1 flat) */
+export const noseNow = (t: number): number => (!(t >= 0) || t >= NOSE.up ? 0 : t < NOSE.down ? (t / NOSE.down) ** 2 : t < NOSE.lies ? 1 : 1 - ease((t - NOSE.lies) / (NOSE.up - NOSE.lies)));
 export const NAP = { turn: 0.8, in: 0.4, out: 1.9, sinks: 14, snore: 3.4 } as const;
 export interface NapLook { /** how far it has turned over (radians) */ turn: number; /** under the floor (px) */ sunk: number; /** the breath in it: 0 .. 1 in, and out again */ air: number; /** blowing (0..1) */ blow: number; /** the breath out, 0..1: the wall */ gone: number; /** its bubble (0..1) */ bubble: number }
 /** `t` s after it rolled in */
@@ -385,7 +390,12 @@ export const HEAD = 48;
 function edgeFaults(row: RollerRow, on: (x0: number, x1: number, y: number, thin?: boolean) => boolean): string[] {
   const E = row.edges, out: string[] = [];
   if (!E) return out;
-  if (!row.hollow) out.push('a room with edges is leaned: it has a hollow, and no catch');
+  // (no hollow: BIG ONES ONLY, for him to stand on. Nothing is brought home, so nothing is wrong and nobody laughs, and no wall waits)
+  if (!row.hollow) {
+    if (row.catch) out.push('a room with edges is leaned: no catch');
+    if (row.stones.some((s) => s.little)) out.push('a room with edges and a little one: it has a hollow');
+    if (row.gate || E.keeps || E.next || E.slope || E.arms) out.push('a room of big ones only: no hollow, so no wall, no keeps, no next, no slope and no arms');
+  }
   for (const s of row.stones) {
     if (s.x < E.bounds[0] || s.x + s.size > E.bounds[1]) out.push(`the roller '${s.id}' at x ${s.x} lies out of its room`);
     if (Math.abs(cellAt(E, s.x + s.size / 2) - s.x - s.size / 2) > 0.5) out.push(`the roller '${s.id}' does not lie in the middle of a cell`);
@@ -426,7 +436,7 @@ export function rollerFaults(row: RollerRow, floors: ReadonlyArray<{ x0: number;
     if (Math.abs(h.foot - h.top - s.size) > 1) out.push(`the hole at x ${h.x0}: ${h.foot - h.top} px deep, '${s.id}' in it would not lie level (${s.size})`);
   }
   out.push(...edgeFaults(row, on));
-  if (!row.hollow && !row.catch) out.push('a room of rollers with no hollow for the little one');
+  if (!row.hollow && !row.catch && !row.edges) out.push('a room of rollers with no hollow for the little one');
   if (row.hollow && row.catch) out.push('a room of rollers is leaned or caught, not both');
   const wants = row.catch ? { x: row.catch.hollow.x, of: row.catch.of } : row.hollow;
   if (wants && !row.stones.some((s) => s.id === wants.of && s.little)) out.push(`the hollow at x ${wants.x}: '${wants.of}' is not a little one of this room`);
