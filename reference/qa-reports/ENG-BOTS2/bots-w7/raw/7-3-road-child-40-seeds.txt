@@ -1,0 +1,80 @@
+j72 1 shrine pass true rescues 0 100s 0OUT 0OUT 0done 1done
+j72 2 shrine pass true rescues 0 71s 0done 1done
+j72 3 shrine pass true rescues 0 77s 0done 1done
+j72 4 shrine pass true rescues 0 75s 0OUT 0done 1done
+j72 5 shrine pass true rescues 0 61s 0done 1done
+j72 6 shrine pass true rescues 0 65s 0done 1done
+j72 7 shrine pass true rescues 0 95s 0OUT 0done 1done
+j72 8 shrine pass true rescues 0 54s 0done 1OUT 1done
+j72 9 shrine pass true rescues 0 59s 0done 1done
+j72 10 shrine pass true rescues 0 97s 0OUT 0done 1done
+j72 11 shrine pass true rescues 0 52s 0done 1done
+j72 12 shrine pass true rescues 0 87s 0done 1done
+j72 13 shrine pass true rescues 0 70s 0OUT 0OUT 0done 1done
+j72 14 shrine pass true rescues 0 54s 0done 1done
+j72 15 shrine pass true rescues 0 64s 0OUT 0done 1done
+j72 16 shrine pass true rescues 0 75s 0done 1done
+j72 17 shrine pass true rescues 0 140s 0done 1done
+j72 18 shrine pass true rescues 0 119s 0done 1done
+j72 19 shrine pass true rescues 0 107s 0done 1done
+j72 20 shrine pass true rescues 0 86s 0done 1done
+j72 21 shrine pass true rescues 0 81s 0OUT 0done 1done
+j72 22 shrine pass true rescues 0 110s 0done 1done
+j72 23 shrine pass true rescues 0 72s 0OUT 0done 1done
+j72 24 shrine pass true rescues 0 73s 0done 1done
+j72 25 shrine pass true rescues 0 76s 0done 1done
+j72 26 shrine pass true rescues 0 85s 0done 1done
+j72 27 shrine pass true rescues 0 80s 0done 1done
+j72 28 shrine pass true rescues 0 105s 0done 1done
+j72 29 shrine pass true rescues 0 65s 0done 1done
+j72 30 shrine pass true rescues 0 87s 0done 1done
+j72 31 shrine pass true rescues 0 85s 0done 1done
+j72 32 shrine pass true rescues 0 55s 0done 1done
+j72 33 shrine pass true rescues 0 90s 0done 1done
+j72 34 shrine pass true rescues 0 111s 0OUT 0done 1done
+j72 35 shrine pass true rescues 0 120s 0OUT 0done 1done
+j72 36 shrine pass true rescues 0 118s 0done 1done
+j72 37 shrine pass true rescues 0 77s 0done 1done
+j72 38 shrine pass true rescues 0 51s 0done 1done
+j72 39 shrine pass true rescues 0 86s 0done 1done
+j72 40 shrine pass true rescues 0 91s 0done 1done
+v73 1 shrine pass true rescues 0 100s 0OUT 0OUT 0done 1done
+v73 2 shrine pass true rescues 0 71s 0done 1done
+v73 3 shrine pass true rescues 0 77s 0done 1done
+v73 4 shrine pass true rescues 0 75s 0OUT 0done 1done
+v73 5 shrine pass true rescues 0 61s 0done 1done
+v73 6 shrine pass true rescues 0 65s 0done 1done
+v73 7 shrine pass true rescues 0 95s 0OUT 0done 1done
+v73 8 shrine pass true rescues 0 52s 0done 1done
+v73 9 shrine pass true rescues 0 59s 0done 1done
+v73 10 shrine pass true rescues 0 97s 0OUT 0done 1done
+v73 11 shrine pass true rescues 0 52s 0done 1done
+v73 12 shrine pass true rescues 0 87s 0done 1done
+v73 13 shrine pass true rescues 0 70s 0OUT 0OUT 0done 1done
+v73 14 shrine pass true rescues 0 54s 0done 1done
+v73 15 shrine pass true rescues 0 64s 0OUT 0done 1done
+v73 16 shrine pass true rescues 0 75s 0done 1done
+v73 17 shrine pass true rescues 0 142s 0done 1OUT 1done
+v73 18 shrine pass true rescues 0 119s 0done 1done
+v73 19 shrine pass true rescues 0 107s 0done 1done
+v73 20 shrine pass true rescues 0 86s 0done 1done
+v73 21 shrine pass true rescues 0 81s 0OUT 0done 1done
+v73 22 shrine pass true rescues 0 110s 0done 1done
+v73 23 shrine pass true rescues 0 74s 0OUT 0done 1OUT 1done
+v73 24 shrine pass true rescues 0 73s 0done 1done
+v73 25 shrine pass true rescues 0 76s 0done 1done
+v73 26 shrine pass true rescues 0 85s 0done 1done
+v73 27 shrine pass true rescues 0 80s 0done 1done
+v73 28 shrine pass true rescues 0 107s 0done 1OUT 1done
+v73 29 shrine pass true rescues 0 67s 0done 1OUT 1done
+v73 30 shrine pass true rescues 0 87s 0done 1done
+v73 31 shrine pass true rescues 0 85s 0done 1done
+v73 32 shrine pass true rescues 0 55s 0done 1done
+v73 33 shrine pass true rescues 0 90s 0done 1done
+v73 34 shrine pass true rescues 0 111s 0OUT 0done 1done
+v73 35 shrine pass true rescues 0 122s 0OUT 0done 1OUT 1done
+v73 36 shrine pass true rescues 0 118s 0done 1done
+v73 37 shrine pass true rescues 0 77s 0done 1done
+v73 38 shrine pass true rescues 0 51s 0done 1done
+v73 39 shrine pass true rescues 0 86s 0done 1done
+v73 40 shrine pass true rescues 0 91s 0done 1done

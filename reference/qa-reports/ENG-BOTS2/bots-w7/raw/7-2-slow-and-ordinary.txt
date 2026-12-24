@@ -1,0 +1,35 @@
+## normal think 0
+sure, normal, FIRST wall: up 6/6, 34 s, missed 0.2, dropped 0.3, hearts 0.0; of 100 hops 0.6 missed
+sure, normal, SECOND wall: up 6/6, 73 s, missed 0.2, dropped 0.7, hearts 0.0; of 100 hops 0.3 missed
+## normal think 2-5
+sure, normal, FIRST wall: up 0/6, 202 s, missed 0.5, dropped 27.5, hearts 0.0; of 100 hops 1.8 missed
+sure, normal, SECOND wall: up 0/6, 202 s, missed 1.0, dropped 27.3, hearts 0.0; of 100 hops 3.5 missed
+## normal think 3.5
+sure, normal, FIRST wall: up 0/6, 202 s, missed 0.7, dropped 27.3, hearts 0.0; of 100 hops 2.4 missed
+sure, normal, SECOND wall: up 0/6, 202 s, missed 0.7, dropped 27.3, hearts 0.0; of 100 hops 2.4 missed
+## --easy think 0
+sure, easy, FIRST wall: up 6/6, 36 s, missed 0.2, dropped 0.2, hearts 0.0; of 100 hops 0.6 missed
+sure, easy, SECOND wall: up 6/6, 81 s, missed 0.7, dropped 0.0, hearts 0.0; of 100 hops 1.1 missed
+## --easy think 2-5
+sure, easy, FIRST wall: up 6/6, 122 s, missed 0.0, dropped 0.0, hearts 0.0; of 100 hops 0.0 missed
+sure, easy, SECOND wall: up 0/6, 202 s, missed 1.0, dropped 0.0, hearts 0.0; of 100 hops 2.2 missed
+## --easy think 3.5
+sure, easy, FIRST wall: up 6/6, 124 s, missed 0.0, dropped 0.2, hearts 0.0; of 100 hops 0.0 missed
+sure, easy, SECOND wall: up 0/6, 203 s, missed 1.0, dropped 0.2, hearts 0.0; of 100 hops 2.2 missed
+## easy think 3.5
+sure, easy, FIRST wall: up 6/6, 124 s, missed 0.0, dropped 0.2, hearts 0.0; of 100 hops 0.0 missed
+sure, easy, SECOND wall: up 6/6, 268 s, missed 0.0, dropped 0.2, hearts 0.0; of 100 hops 0.0 missed
+## easy think 2-5
+sure, easy, FIRST wall: up 6/6, 122 s, missed 0.0, dropped 0.0, hearts 0.0; of 100 hops 0.0 missed
+sure, easy, SECOND wall: up 6/6, 269 s, missed 0.2, dropped 0.0, hearts 0.0; of 100 hops 0.3 missed
+## easy think 5
+sure, easy, FIRST wall: up 6/6, 165 s, missed 0.0, dropped 0.2, hearts 0.0; of 100 hops 0.0 missed
+sure, easy, SECOND wall: up 6/6, 357 s, missed 0.0, dropped 0.2, hearts 0.0; of 100 hops 0.0 missed
+ordinary, normal, FIRST wall: up 20/20, 36 s, missed 0.3, dropped 0.5, hearts 0.0; of 100 hops 1.2 missed
+ordinary, normal, SECOND wall: up 20/20, 79 s, missed 0.7, dropped 0.5, hearts 0.2; of 100 hops 1.0 missed
+ordinary, easy, FIRST wall: up 20/20, 38 s, missed 0.2, dropped 0.3, hearts 0.0; of 100 hops 0.7 missed
+ordinary, easy, SECOND wall: up 20/20, 84 s, missed 0.5, dropped 0.3, hearts 0.0; of 100 hops 0.7 missed
+child, normal, FIRST wall: up 20/20, 53 s, missed 2.3, dropped 2.8, hearts 0.0; of 100 hops 6.1 missed
+child, normal, SECOND wall: up 20/20, 121 s, missed 3.5, dropped 5.0, hearts 2.6; of 100 hops 4.0 missed
+child, easy, FIRST wall: up 20/20, 49 s, missed 0.9, dropped 1.5, hearts 0.0; of 100 hops 2.6 missed
+child, easy, SECOND wall: up 20/20, 108 s, missed 2.8, dropped 1.6, hearts 0.0; of 100 hops 3.8 missed

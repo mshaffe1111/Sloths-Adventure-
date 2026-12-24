@@ -1,0 +1,18 @@
+diff --git a/src/game/roadBots.test.ts b/src/game/roadBots.test.ts
+index e5b3933f91..d9e4ae0997 100644
+--- a/src/game/roadBots.test.ts
++++ b/src/game/roadBots.test.ts
+@@ -24,9 +24,10 @@ for (const [bot, setting, seed] of [['child', 'easy', 2], ['middle', 'normal', 2
+   assert.deepEqual(pics.filter((q) => q.done).map((q) => q.wall), [0, 1]);
+   assert.equal(chairs.climbs, 2);
+ });
+-test('a child who is put out of a carving goes in again, and comes to the door', () => {
+-  const { r, pics } = road('child', 'normal', 30);
+-  assert.ok(pics.some((q) => !q.done), 'he was put out of none: take another seed');
++// (seed 30 was put out of the second carving while its last bank was whole; with a landing there (12424952b6) he comes through it. Seed 1 is put out of the first, twice, seed 8 of the second)
++for (const [seed, wall] of [[1, 0], [8, 1]] as const) test(`a child who is put out of the ${wall ? 'second' : 'first'} carving goes in again, and comes to the door`, () => {
++  const { r, pics } = road('child', 'normal', seed);
++  assert.ok(pics.some((q) => !q.done && q.wall === wall), 'he was not put out of it: take another seed');
+   assert.ok(r.pass && r.rescues === 0, `${r.end}, ${r.rescues} rescues`);
+   assert.deepEqual(pics.filter((q) => q.done).map((q) => q.wall), [0, 1]);
+ });
