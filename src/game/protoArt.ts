@@ -2749,6 +2749,15 @@ const CHUNK_PAD = 2;
 const CHUNK_BYTES = 40 * 1024 * 1024;
 /** squares painted per frame at most of those that can wait: the ring's, and those painted again */
 const CHUNK_BUDGET = 3;
+/**
+ * WHAT CAN BE SEEN of the picture (world px): a circle, the black iris round it, or nothing at all (r 0) where a piece has all of it dark; null: everything (engine.ts, setGroundSeen).
+ * After a jump of the view the squares under the black are painted UNSEEN a frame, the nearest to the circle first, and not all in one frame: 7-9 at every hall 46 to 72 ms in one
+ * (ENG-W6BASKET, the lead, 12-24). What the circle touches is there at once, as ever
+ */
+export interface GroundSeen { x: number; y: number; r: number }
+let groundSeen: GroundSeen | null = null;
+export function setGroundSeen(seen: GroundSeen | null): void { groundSeen = seen; }
+const UNSEEN = 5;
 /** how many squares past each edge of the view are painted ahead of it with the budget left over (drawGroundChunks: the ring) */
 const CHUNK_RING = 1;
 /** a view is held once it has stood quite still for this many frames (a level drawn lean) */
@@ -2924,9 +2933,19 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
   c.lastDv = dvNow;
   const cx0 = Math.floor(view.x0 / CHUNK), cx1 = Math.floor(view.x1 / CHUNK);
   const cy0 = Math.floor(view.y0 / CHUNK), cy1 = Math.floor(view.y1 / CHUNK);
-  // (after a jump of the view all it needs are painted at once)
+  // (after a jump of the view all it needs are painted at once; what is under the black in its turn)
   let made = 0;
-  const stale: string[] = [];
+  const stale: string[] = [], hidden: Array<{ cx: number; cy: number; far: number }> = [];
+  const make = (cx: number, cy: number) => {
+    const k = cx + ',' + cy;
+    if (!c.tiles.has(k)) c.order.push(k);
+    const cv = square(cx, cy);
+    if (cv) made++;
+    c.tiles.set(k, cv);
+    c.epoch.set(k, sheetEpoch.n);
+    c.at.set(k, paintAt);
+    c.dv.set(k, dvNow);
+  };
   for (let cy = cy0; cy <= cy1; cy++)
     for (let cx = cx0; cx <= cx1; cx++) {
       const k = cx + ',' + cy;
@@ -2936,15 +2955,16 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
         if (c.tiles.get(k) && (c.epoch.get(k) !== sheetEpoch.n || (held && (c.at.get(k) !== paintAt || c.dv.get(k) !== dvNow)))) stale.push(k);
         continue;
       }
-      if (!c.tiles.has(k)) c.order.push(k);
-      const cv = square(cx, cy);
-      if (cv) made++;
-      c.tiles.set(k, cv);
-      c.epoch.set(k, sheetEpoch.n);
-      c.at.set(k, paintAt);
-      c.dv.set(k, dvNow);
+      if (groundSeen) {
+        const [x, y] = [cx * CHUNK, cy * CHUNK], far = Math.hypot(Math.max(x - groundSeen.x, 0, groundSeen.x - x - CHUNK), Math.max(y - groundSeen.y, 0, groundSeen.y - y - CHUNK));
+        if (groundSeen.r <= 0 || far > groundSeen.r) { hidden.push({ cx, cy, far }); continue; }
+      }
+      make(cx, cy);
     }
-  let left = sheetsSince(c, stale, Math.max(0, (lean ? 1 : CHUNK_BUDGET) - made), (cx, cy) => (c.dv.set(cx + ',' + cy, dvNow), square(cx, cy)), paintAt);
+  hidden.sort((a, b) => a.far - b.far);
+  let waits = 0;
+  for (const { cx, cy } of hidden) if (made < UNSEEN) make(cx, cy); else waits++;
+  let left = waits ? 0 : sheetsSince(c, stale, Math.max(0, (lean ? 1 : CHUNK_BUDGET) - made), (cx, cy) => (c.dv.set(cx + ',' + cy, dvNow), square(cx, cy)), paintAt);
   // (the oldest squares out of view go once too many are kept)
   const side = Math.ceil((CHUNK + 2 * CHUNK_PAD) * paintAt);
   const keep = Math.max(8, Math.floor(CHUNK_BYTES / (side * side * 4)));

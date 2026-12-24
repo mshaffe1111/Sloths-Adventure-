@@ -341,6 +341,8 @@ export interface StagePiece {
   drawHero?(ctx: CanvasRenderingContext2D, host: PieceHost): boolean;
   /** he is held where he is this step: no thumb of his moves him (the engine takes what is held for the frame, and gives it back) */
   holdsHim?(): boolean;
+  /** it has the whole picture dark this frame (a way through a door): nothing under it is seen, and the ground of the place he comes to is painted a few squares a frame */
+  allDark?(): boolean;
   /** what this piece adds to the stage's report as it ends (badges.ts StageStats), or nothing */
   stats?(): Partial<StageStats> | undefined;
 }

@@ -640,6 +640,14 @@ test('at a door he is held while it is dark: a thumb that pushes on does not mov
   assert.ok(t.sim.p.x > x + 60 && held === 11);
 });
 
+test('through a door the picture is all dark for four frames from the one the view jumps in, and he is held for them all: the ground of the next hall is painted behind it (protoArt.ts GroundSeen, the lead, 12-24)', () => {
+  const t = toy('normal', 0);
+  while (!t.h.log.some((q) => q.what === 'door') && t.sim.t < 30) t.sim.frame(good(t));
+  const dark: string[] = [];
+  for (let i = 0; i < 20; i++) { t.sim.frame({ right: true }); if (t.h.allDark()) dark.push(`${t.h.now}${t.h.holdsHim() ? '' : ' free'}`); else assert.ok(t.h.now === 0 || dark.length > 0, 'he is through before it is dark'); }
+  assert.deepEqual(dark, ['1', '1', '1', '1']);
+});
+
 test('a hall written wrong says so', () => {
   assert.deepEqual(hallFaults(HALL3, 'h'), []);
   assert.match(hallFaults({ ...HALL3, cols: [[], [2]] }, 'h').join(), /plain floor/);

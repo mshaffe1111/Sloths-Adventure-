@@ -755,3 +755,23 @@ test('A FLOOR COMES, GOES OR MOVES: the squares it stands in are painted at once
     assert.deepEqual(groundTouched([R(0, 100), R(2000, 100), R(4000, 100)], [R(0, 100), R(2000, 100, 40), R(4000, 100)])!.near, [[-200, 4300], [-200, 4300]]);
   } finally { restore(); }
 });
+
+test('UNDER THE BLACK a jump of the view is painted a few squares a frame, the nearest to the opening iris first: what the circle touches is there at once, the rest before four frames are over, the same squares as ever, and nothing live (ENG-W6BASKET, the lead, 12-24)', async () => {
+  const { recs, sheets, ctx2d, restore } = stubArt();
+  try {
+    const { drawProtoScene, groundSquaresInk, protoArtReady, releaseGroundChunks, setGroundSeen, setKitWorld } = await import('./protoArt.ts'), { warmGround } = await import('./groundPaint.ts');
+    setKitWorld(1); for (let i = 0; i < 20 && !(protoArtReady() && warmGround(1)); i++) await new Promise((r) => setTimeout(r, 5));
+    // (5 x 4 squares, all of them ground)
+    const plats = [P(0, 90000, 1000, { height: 9000 })], main = ctx2d('main', { width: 1300, height: 1100 }) as unknown as CanvasRenderingContext2D, st = { brokeAt: new Map(), movedAt: new Map() }, fill = GROUND_FRAMES[1].fills;
+    const live = () => recs.filter((r) => r.into === 'main' && r.a.length === 8 && (sheets.includes(r.src as object) || isCleanCopy(r.src)) && fill.some((f) => r.a[0] >= f.x && r.a[0] < f.x + f.w && r.a[1] >= f.y && r.a[1] < f.y + f.h)).length;
+    const inView = (x0: number) => { const have = new Set(groundSquaresInk().map((q) => q.k)), out: string[] = []; for (let cy = 8; cy < 12; cy++) for (let cx = x0 / 256; cx < x0 / 256 + 5; cx++) if (have.has(`${cx},${cy}`)) out.push(`${cx},${cy}`); return out; };
+    const frame = (x0: number, seen: { x: number; y: number; r: number } | null) => { main.setTransform(1, 0, 0, 1, -x0, -2048); recs.length = 0; setGroundSeen(seen); drawProtoScene(main, plats, [], [], 0, { x0, x1: x0 + 1279, y0: 2048, y1: 3071 }, st); assert.equal(live(), 0, 'nothing live'); return inView(x0); };
+    releaseGroundChunks(); assert.equal(frame(2560, null).length, 20, 'all is seen: all at once');
+    // (a piece has it all dark: five a frame, and it is whole on the fourth)
+    const dark = [0, 1, 2, 3].map(() => frame(12800, { x: 0, y: 0, r: 0 }).length); assert.deepEqual(dark, [5, 10, 15, 20]);
+    // (the iris opens round him: in each frame every square it touches is there, whatever the count; all of them once it is gone)
+    const far = (k: string, x: number, y: number) => { const [cx, cy] = k.split(',').map((q) => Number(q) * 256); return Math.hypot(Math.max(cx - x, 0, x - cx - 256), Math.max(cy - y, 0, y - cy - 256)); };
+    let was = 0; for (const r of [30, 60, 120, 700]) { const at = { x: 25600 + 500, y: 2048 + 600, r }, have = frame(25600, at); for (let cy = 8; cy < 12; cy++) for (let cx = 100; cx < 105; cx++) if (far(`${cx},${cy}`, at.x, at.y) <= r) assert.ok(have.includes(`${cx},${cy}`), `iris ${r}: ${cx},${cy} is seen and not there`); if (r < 200) assert.ok(have.length - was <= 5 && have.length > was, `iris ${r}: ${have.length} after ${was}`); was = have.length; }
+    assert.equal(frame(25600, null).length, 20); assert.equal(frame(38400, { x: 0, y: 0, r: 0 }).length, 5); assert.equal(frame(38400, null).length, 20, 'the light comes sooner: all of them are there');
+  } finally { (await import('./protoArt.ts')).setGroundSeen(null); restore(); }
+});

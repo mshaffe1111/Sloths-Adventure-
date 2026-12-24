@@ -323,6 +323,7 @@ export class HallPiece implements StagePiece {
     this.runs[k].pieces.forEach((q, i) => { this.plats[k][i].y = r.y + q.g * HALL.floor; });
   }
 
+  allDark() { return this.way?.kind === 'door' && this.dark() >= 1; }
   /** how dark it is on the way through (0..1) */
   private dark(): number {
     const w = this.way, T = w?.kind === 'door' ? DOOR : UP;
