@@ -4,6 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { layRoom, type BrinkRoom } from './direct/brinkLay.ts';
 import { HEAVY_ROOMS, HEAVY_TOY, heavyLayout, isRest } from './direct/heavyHarness.ts';
+import { GameEngine } from './engine.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import type { RollerPiece } from './pieces/rollerPiece.ts';
 import { pushed, type Lain } from '../../tools/difficulty/brinkMap.ts';
@@ -114,4 +115,26 @@ test('the ground runs on from door to door: no step in it higher than one hop', 
 test('a hand that knows the way walks the whole of it, from any room too, and nothing hurts him', () => {
   for (const s of ['normal', 'easy'] as const) { const q = playHeavy(s, 'child', 1); assert.ok(q.done, `${s}: ${q.log.join(' | ')}`); assert.equal(q.laughs, 0); assert.ok(q.seconds > 120, `${q.seconds} s`); }
   HEAVY_ROOMS.forEach((_, i) => { const L = heavyLayout('normal', i); assert.ok(L.spawn.x < rows[i].edges!.bounds[0] && L.spawn.x > (rows[i - 1]?.edges!.bounds[1] ?? 0), `from room ${i}`); });
+});
+
+test('the slope: the place he has to stand, and the hollow before it, are in the clear part of the screen from the push till it lies still, wherever he is: not under the buttons, not at the edge; and so is the little one as he misses it (READ-1, 12-23)', () => {
+  const i = HEAVY_ROOMS.findIndex((r) => r.n === 'arms'), bad = new Set<string>();
+  for (const [w, h] of [[390, 844], [360, 640], [844, 390], [740, 360], [667, 375]]) for (const s of ['normal', 'easy'] as const) for (const what of ['stays', 'runs down', 'stops half way'] as const) {
+    const sim = chairToy(HEAVY_TOY, (z) => heavyLayout(z), s), p = sim.p, W = (sim.e.pieces as Array<{ kind: string }>).find((k) => k.kind === 'roller') as unknown as RollerPiece, E = W.rows[i].edges!, X = E.bounds[0], r = W.stones.find((q) => q.row === i)!.r, hx = W.rows[i].hollow!.x;
+    const e = sim.e as unknown as { updateCamera(): void; viewCssW: number; viewCssH: number; introT: number; zoom: number; applyZoom(): void; camera: { x: number; y: number; viewportWidth: number; viewportHeight: number } }, c = e.camera;
+    e.updateCamera = (GameEngine.prototype as unknown as { updateCamera(): void }).updateCamera.bind(e); e.viewCssW = w; e.viewCssH = h; e.introT = 99; e.applyZoom();
+    Object.assign(p, { x: X + 60, y: E.base - 160, vx: 0, vy: 0, grounded: true }); for (let k = 0; k < 60; k++) sim.frame({});
+    let k = 0; for (; k < 200 && !r.loose; k++) sim.frame({ right: true }); assert.ok(r.loose);
+    // (the buttons, PadController.tsx: three in the corner, this far from the edges)
+    const b = Math.max(54, Math.min(80, h * 0.15)), clear = (x0: number, x1: number, up: number) => { const l = (x0 - c.x) * e.zoom, q = (x1 - c.x) * e.zoom, foot = (E.base - up - c.y) * e.zoom; return l > 8 && q < w - 8 && foot < h - 8 && !(q > w - 12 - b * 2.55 && foot > h - 12 - b * 2.45); };
+    for (k = 0; k < 30 * 6 && r.phase !== 'laugh' && r.phase !== 'in'; k++) {
+      const x = p.x - X, go = what === 'runs down' ? x < 830 : what === 'stops half way' ? x < 480 : false;
+      sim.frame(go ? { right: true, ...(k > 8 && k < 24 ? { jump: true, press: k === 9 } : {}) } : {});
+      if (k < 20) continue; // (it opens out)
+      if (!clear(hx - 26, hx + 72, 0)) bad.add(`${w} by ${h}, ${s}, he ${what}: the place to stand is out of it`);
+      if (r.x > hx && !clear(r.x, r.x + 52, 0)) bad.add(`${w} by ${h}, ${s}, he ${what}: it rolls by out of sight`);
+      const px = (p.x - c.x) * e.zoom; if (px < 8 || px > w - 8) bad.add(`${w} by ${h}, ${s}, he ${what}: Pokey is out of it`);
+    }
+  }
+  assert.deepEqual([...bad], []);
 });

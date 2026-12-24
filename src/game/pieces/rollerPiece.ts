@@ -12,7 +12,7 @@ import { drawHeroSloth } from '../vectorArt.ts';
 import { drawLitWord, warmLitWords } from '../litWordArt.ts';
 import { LIT, wordLit } from '../litWord.ts';
 import { breathNow } from '../faceStone.ts';
-import { CATCH, lookNow, NAP, napNow, napTime, NOSE, noseNow, STIR, givesNow, LEAN, leanBreath, leanFace, newRollerRun, rollerLook, solidNow, stepRoller, inHollow, lies, onMoss, runView, SHORT, sitHop, SITS, slopeAt, type Around, type RollerEvent, type RollerLaid, type RollerLook, type RollerRun, type RollerStone } from '../roller.ts';
+import { CATCH, lookNow, NAP, napNow, napTime, NOSE, noseNow, STIR, givesNow, LEAN, leanBreath, leanFace, newRollerRun, rollerLook, solidNow, stepRoller, inHollow, lies, onMoss, runView, SHORT, sitHop, SITS, slopeAt, type Around, type RollerEvent, type RollerLaid, type RollerLook, type RollerRun, type RollerStone, slideView, SLIDE_VIEW } from '../roller.ts';
 import { drawGate, drawHollow, drawRim, drawSigh, drawMoss, drawRoller, drawSlip, drawSlope, drawVine, drawWorn } from '../rollerArt.ts';
 
 /** half his body, as the walls hold him (engine.ts) */
@@ -239,6 +239,9 @@ export class RollerPiece implements StagePiece {
     if (row && room) {
       const [a, z] = room.bounds, [top, foot] = row.edges?.view ?? [row.catch!.hollow.floor - 150, row.catch!.hollow.floor], x0 = z - a <= VIEW ? a : Math.max(a, Math.min(z - VIEW, p.x - 150)), run = row.edges?.runs && this.stones.find((q) => q.s.little && q.row === this.rows.indexOf(row));
       if (run) { host.frame(runView(run.r, run.s, p, x0, VIEW, [top, foot])); return; }
+      // (down a slope, from the lean till it lies still again: the place he has to stand in is in the clear part of the screen, and so is the stone as it rolls by him)
+      const slid = row.edges?.slope && !!row.hollow && this.stones.find((q) => q.s.little && q.row === this.rows.indexOf(row));
+      if (slid && !slid.r.gone && slid.r.phase !== 'in' && (slid.r.phase !== 'sleep' || slid.r.lost >= 0)) { const wide = host.view.w > host.view.h, v = slideView(p.x, slid.r.x + slid.s.size, row.hollow!.x, wide ? host.view.w : 0); host.frame({ ...v, y0: Math.min(p.y - 96, top), y1: Math.max(p.y, foot) + 50, rate: 5, wide: SLIDE_VIEW.opens, ...(wide ? {} : { foot: SLIDE_VIEW.foot, still: true as const }) }); return; }
       host.frame({ x0: Math.min(x0, p.x - 24), x1: Math.max(Math.min(z, x0 + VIEW), p.x + 24), y0: Math.min(p.y - 96, top), y1: Math.max(p.y, foot) + 50 });
     }
   }

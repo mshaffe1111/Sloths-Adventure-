@@ -1,9 +1,11 @@
 # 7-7, THE LEAN WITH EDGES: DIRECT-54's six rooms and the slope, on the gray toy (7-72; it was 7-87)
 
-**STATE, 8:54 PM ET, 12-23.** DIRECT-62's whole road (toy 7-57, their 52993c205) is played by one thumb on the built page from the great hand to the word NOT, never put anywhere, a wrong push in rooms 1, 3 and 5: upright 337 s, sideways 389 s, no fault (`logs/road-7-57.txt`); Easy too, on the code before the walls. The thumb knows the answers: it proves that it can be done, not that a child will.
+**STOPPED for the night, 11:56 PM ET, 12-23, on Matt's word. Everything is pushed; nothing is half done.** READ-1's finds 1 to 3 are in and joined with DIRECT-62's acebf0871 (find 4): 154 tests around it green, tsc, generality. One thumb played the whole road in the real game on e82605757, one step before this join: no fault, 5 hearts at the end.
+**EXACT NEXT STEP (DIRECT-62's round on this hash):** draw check on 7-57; the lock; the road by thumb both ways up, Normal and Easy; look at the end with nobody brought along, and that the view does not open wide again as Pokey leaves the slope (he sits up in phase `in`, so their frame should end; not looked at on the join); then the one hash, and READ-1 reads the end again. **Places:** the hand and the pointing `stoneArms.ts` stepArms, stepPoint, nearOf, armsView, drawn in `stoneArmsArt.ts` drawPointing, gaze; sitting up `rollerPiece.ts` sits, lookOf, `roller.ts` SITS; the room going home `rollerPiece.ts` `outside`. Sounds not heard by anyone. The second wall cure: `../ENG-LANDWALL/REPORT.md`, after the pause.
+
+**EARLIER, 8:54 PM ET, 12-23.** DIRECT-62's whole road (toy 7-57, their 52993c205) is played by one thumb on the built page from the great hand to the word NOT, never put anywhere, a wrong push in rooms 1, 3 and 5: upright 337 s, sideways 389 s, no fault (`logs/road-7-57.txt`); Easy too, on the code before the walls. The thumb knows the answers: it proves that it can be done, not that a child will.
 **THE WALLS HOLD NOW.** With a double jump he could skip every room but the last (DIRECT-62's find; my hands only hop once). A restless double-jumper (40 players, two minutes in each room, both settings) found two more ways through a wall and one through a stone. All mended (`rollerPiece.ts`, `brinkLay.ts` wallH). No room gets shorter by jumping: the fewest pushes are the same wherever he can stand.
 **OPEN, NOT MINE:** the engine's landing help (`engine.ts` `p.x += missL + 1`) draws him in over an edge without asking whether a wall stands there; I guard my own piece only.
-**EXACT NEXT STEP:** the lead plays the road; room 5 goes from it, room 4 is being weighed.
 
 ## Worst first
 1. Room 3's hole catches a thumb held off the ledge's end. It stays: DIRECT-54 and the lead want it there.

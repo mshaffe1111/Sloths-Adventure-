@@ -349,6 +349,14 @@ export function stepRoller(row: RollerRow, s: RollerStone, r: RollerRun, dt: num
   return ev;
 }
 
+/** THE CATCH IN SIGHT (READ-1, 12-23: sideways the hollow lay under PUNCH and JUMP, upright at the edge, and whoever missed never saw why): from him to the place behind the hollow, or to the
+ *  stone once it has rolled by, the phone held sideways, all of it left of the buttons
+ *  in the corner, which cover the last `buttons` of the width. The view may open this wide for it (bossCamera.ts GIANT_FRAME.max is 1.65: too narrow upright for a slope 480 px long) */
+export const SLIDE_VIEW = { stand: 84, buttons: 0.23, opens: 2.3, foot: 0.66 } as const;
+/** `view`: how much of the world is across the screen now (px), the phone held sideways; 0 upright, where the frame's `foot` lifts the floor over the buttons */
+export function slideView(his: number, front: number, hollow: number, view: number): { x0: number; x1: number } {
+  return { x0: Math.min(his - 19, hollow - 200), x1: Math.max(hollow + SLIDE_VIEW.stand, front, his + 19) + SLIDE_VIEW.buttons * view };
+}
 /** the picture of a room where he runs by himself: him and Pokey, and it comes down with the two of them; `wide` px of the floor, from `x0` if he is in that. As it begins, the whole
  *  room. (Upright, a room wider than the picture cut him off at the one moment he looks up) */
 export function runView(r: RollerRun, s: RollerStone, him: { x: number; y: number }, x0: number, wide: number, [top, foot]: readonly [number, number]): { x0: number; x1: number; y0: number; y1: number } {
