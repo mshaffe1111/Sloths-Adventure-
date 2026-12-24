@@ -31,7 +31,7 @@ And the engine part of 7-8's tower with 7-5's door cure, afbc50295a42218eb072535
 **Toy numbers changed here because two had the same:** Matt's slide is 7-92 (was 7-57), 7-4's two friends 7-47 (was 7-97), 7-8's tower 7-48 (was 7-96). Free now: 7-40, 7-49, 7-65, 7-78.
 **Only with the carved statues, out together with them:** the commit after bdbce3f85 that names the new sizes of w7c.webp and w7c-b.webp in src/assets/w6to10/manifest.json.
 
-Lock with 7-6 in (before 7-1's stones, 7-9's last two and 7-7), against World 6's head 9cbaa5b5629ba8d99c28d226fb8a5e69678c6d6a, four layouts, both settings: 101 of the 102 shipped levels are the same. The one that is not: today's 7-4 has a fourth flag in Matt's slide, 1.2 s before the climax (ed5e7d5b7, the lead's order of 12-23); length, obstacles and petals are as they were.
+Lock of a287365aeecdbc81f6cc3c4b417e8be99c49bcd1 (seven levels in) against World 6's head 6a522919172e312d994ffb815602969c296c9859, eight layouts, both settings: 100 of the 102 shipped levels are the same, and both others are known. 6-8: that head has one ledge more and a longer last branch than the World 6 inside this base (cured when World 6's proven head comes in). Today's 7-4: a fourth flag in Matt's slide, 1.2 s before the climax (ed5e7d5b7, the lead's order of 12-23); length, obstacles and petals are as they were.
 
 ### 3, CANDIDATE 3, older (written 10:19 PM ET, 12-23): main's last release is in it, so the test-link builder takes your branch again
 
