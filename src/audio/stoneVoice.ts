@@ -11,7 +11,8 @@ export type StoneSay = 'ha' | 'wakes' | 'no' | 'stirs' | 'home';
 
 /** HE LAUGHS: one "huh" a beat, this far apart (s): slow, he is a mountain, and on every second bob of his face (golemPiece.ts drawLaugh: up at 0.10 and every 0.21 after); the first four while the hall shakes, the last two to himself as he bends down. The piece calls each on the game's own clock */
 export const LAUGH = { every: (2 * Math.PI) / 15, from: 0.06, beats: 6 } as const;
-const HA: readonly Said[] = [[0.5, 8], [0, 8], [-0.8, 8], [-1.6, 6], [-2.4, 1], [-3.4, -3]].map(([semis, db]) => ({ at: 0, take: HUH, semis, db }));
+// (the first falls under the blow that lit the last place: softer, so that all of it together stays under his hall's music)
+const HA: readonly Said[] = [[0.5, 3], [0, 8], [-0.8, 8], [-1.6, 6], [-2.4, 1], [-3.4, -3]].map(([semis, db]) => ({ at: 0, take: HUH, semis, db }));
 /** which beat of his laugh falls in this step, or -1 */
 export function laughBeat(since: number, dt: number): number {
   const n = Math.floor((since + dt - LAUGH.from) / LAUGH.every);

@@ -17,7 +17,7 @@ test('every sound asks for a take he has; he is low, the small ones high and sof
   const all = Object.values(STONE_SAYS).flat().concat([0, 1, 2, 3, 4, 5].flatMap((n) => stoneSaid('ha', n)));
   for (const q of all) assert.ok(q.take < VOICES.golem.takes && q.at < 0.6);
   assert.ok(STONE_SAYS.wakes.every((q) => q.semis < 0));
-  for (const k of ['no', 'stirs', 'home'] as const) assert.ok(STONE_SAYS[k].every((q) => q.semis > 5 && q.db <= stoneSaid('ha', 0)[0].db - 6), k);
+  for (const k of ['no', 'stirs', 'home'] as const) assert.ok(STONE_SAYS[k].every((q) => q.semis > 5 && q.db <= stoneSaid('ha', 1)[0].db - 6), k);
 });
 test('nobody speaks into another\'s word: a grumble, and the waking right on it is not said; the going home after it is; the giant is never cut', () => {
   const at = new Map([['no', 10]] as const);

@@ -80,12 +80,13 @@ export class SentryPiece implements StagePiece {
   private says(text: string, host: PieceHost) { if (this.told.has(text)) return; this.told.add(text); this.line = { text, until: host.t + 4 }; }
   private tilesOf(h: HeavyHall, dt: number, host: PieceHost, now: boolean) {
     const p = host.player;
-    for (const e of h.step(dt, { x: p.x, y: p.y, down: p.grounded }, this.men, now)) {
+    const ev = h.step(dt, { x: p.x, y: p.y, down: p.grounded }, this.men, now), door = ev.some((e) => e.what === 'opens');
+    for (const e of ev) {
       this.log.push({ t: host.t, what: e.what, who: e.at });
       if (e.what === 'cracks') sound.playCrumble();
       else if (e.what === 'breaks') { const c = h.tiles[e.at]; sound.playKnock(); host.shake(0.12); for (let i = 0; i < 10; i++) this.bits.push({ x: c.x0 + 8 + ((i * 41) % (c.x1 - c.x0 - 16)), y: c.floor + 6, vx: (i % 5 - 2) * 30, vy: -60 - (i % 3) * 40, t: 0 }); }
-      else if (e.what === 'one eye' || e.what === 'both') sound.playStoneMoves(0.4);
-      else if (e.what === 'opens') { sound.playKnock(); host.shake(0.2); host.moment?.(`heavy:open:${this.halls.indexOf(h) + 1}`); }
+      else if (e.what === 'one eye' || e.what === 'both') { if (!door) sound.playStoneMoves(0.4); }
+      else if (e.what === 'opens') { sound.playStoneDoor(); host.shake(0.2); host.moment?.(`heavy:open:${this.halls.indexOf(h) + 1}`); }
     }
   }
   /** the petals they shake out for him, and what flies about */
