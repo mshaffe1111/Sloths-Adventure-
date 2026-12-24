@@ -1,4 +1,4 @@
-# 8-7 The Tallest Tree: from the toy to a level (ENG-W6HERD, Thu 12-24, 6:30 PM, for the lead)
+# 8-7 The Tallest Tree: from the toy to a level (ENG-W6HERD, Thu 12-24, 6:15 PM, for the lead)
 **One sentence a child says:** "They walk in their sleep: stand and they turn, hang and they cross." Toy: `39e58c07f` (the tree). **Nothing on this page is built.** Times marked "as it is" are measured with my quick hand; all others are guesses until they are in a hand.
 **Law:** the bridge, the pile-up, all seven on his tummy, him in their bed, the end. W8-PITCH-1: "don't touch it".
 
