@@ -116,10 +116,10 @@ export const STAGE_LINES: Record<string, string> = {
   '6-10': "Met the Reaver at noon, which the note said not to do. He thought I'd be taller. I get that a lot.",
   // World 7 · Ancient Ruins
   '7-1': 'The temple door was standing open, so I went in. I knocked anyway. Habit.',
-  '7-2': "Three stones climbed the wall with me. I kept up. I'd like that written down.",
+  '7-2': 'Climbed a wall with three stones. They kept coming back for me.',
   '7-3': "Put ten chairs back in order. Didn't sit in a single one.",
   '7-4': "The floor gave way and I slid down a stone chute, dodging statues. Fastest I've ever gone. I didn't care for it.",
-  '7-5': "The stone sentries don't talk either. I'm starting to miss being interrupted.",
+  '7-5': 'Knocked on a lot of sentries. Three got up and came along. Nobody said a word.',
   '7-6': "Dug a hole upstairs. It fell out downstairs. I've started knocking first.",
   '7-7': 'Pushed a stone home. It laughed at me the whole way.',
   '7-8': 'Climbed to the top of the temple. Turned to tell Dot the view was good. Told the view instead.',

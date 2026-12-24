@@ -85,13 +85,13 @@ export const STAGE_CLUES: Record<string, StageClue> = {
   // ── World 7 · Ancient Ruins (Dot is gone; Flicker is the light)
   '7-1': C('Heavy Footprints', 'The temple floor is scuffed by something heavy that walks very slowly.'),
   '7-2': C('Three Stones', 'They are back in the wall. One of them is looking after you.'),
-  '7-3': C('The Eleventh Chair', 'A plain chair stands apart from the ring, with a dent worn in the seat.'),
+  '7-3': C('In Your Order', 'Ten stone friends, in the order you chose. The crocodile looks pleased.'),
   '7-4': C('Old Words', 'Words cut into an old stone by the path: SLOW IS NOT STOPPED.'),
   '7-5': C('Quiet Halls', 'The halls are quiet now. The quiet is louder without Dot.'),
   '7-6': C('Falling Dust', 'Dust is still falling from the ceiling. The hole up there has your shape.'),
   '7-7': C('Asleep', 'It is quiet behind you. Somebody small is asleep, and somebody big has him.'),
-  '7-8': C('Ten Friends', 'Flicker lights a carving of ten friends around one table, arguing.'),
-  '7-9': C('A Long Good Morning', 'Somewhere ahead, a very large voice has started saying good morning.'),
+  '7-8': C('A Way In', 'The door at the very top of the temple leads down.'),
+  '7-9': C('A Long Good Morning', 'He has said GOOD. The MORNING may take a little longer.'),
   '7-10': C('An Unfinished Sentence', 'The Golem is still working on his sentence. He waves you on, slowly.'),
   // ── World 8 · Twilight Treetops (Dot is back)
   '8-1': C('Fireflies', 'The fireflies come out one by one. Flicker nods to each of them.'),

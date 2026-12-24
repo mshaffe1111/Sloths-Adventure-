@@ -184,7 +184,7 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
     S('sprint', 'Falling Floors', 'Dig your way down. The floors are old.'),
     // (the Thorn Gate stands in it: secret.ts, Beat.thornGate)
     S('sprint', W7_NAMES.seven, 'Somebody small is a long way from home.'),
-    S('ascent', W7_NAMES.eight, 'Climb to the top of the temple.'),
+    S('ascent', W7_NAMES.eight, 'Climb the tower. He takes the other side.'),
     { ...S('sprint', "The Golem's Hall", 'Get all four of you through the hall.'), travel: 'stay', end: 'wake him up' },
   ],
   // ACT III · THE IRON ROAD
