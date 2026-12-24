@@ -120,7 +120,7 @@ function layWall(storeys: readonly Storey[], W: WallAt, turn: number): Laid {
 }
 
 /** the foot and the garden (px). `path`: how far he walks before the wall; `under`: how far the path lies under the first wall's own floor; `landing`: the plain stone before and after the sills (before them so broad that from inside the first shaft no garden soil shows beside it) */
-export const GROUND_72 = { path: 1500, note: 520, bird: 960, under: 150, step: 75, landing: [430, 230], garden: 285, sills: [-16, 8, -20, 12, -14, 6], over: 1160, below: 240, gate: 330, pillar: 120, brow: 900, perch: 236, row: 300 } as const;
+export const GROUND_72 = { path: 1500, note: 520, bird: 960, under: 150, step: 75, landing: [430, 230], garden: 285, sills: [-16, 8, -20, 12, -14, 6], over: 1160, below: 240, gate: 330, pillar: 120, brow: 900, /** how much further out than its face each wall's rock stands: a bank with both sides open and only 140 wide is drawn with its two broken edges crossed, and then not at all (measured, 12-24: -11 px left between them; now 74 and 39) */ stout: [90, 60], perch: 236, row: 300 } as const;
 /** the sills: how wide, and the air between two (px). 228 is a line: at 222 with sills of 74 a child lost two hearts here (counted, 12-23) */
 export const SILLS_72 = { normal: { w: 80, gap: 229 }, easy: { w: 115, gap: 185 } } as const;
 
@@ -147,9 +147,9 @@ export function flight72(P: ReturnType<typeof places72>): Array<{ x: number; y: 
 export const STARTS_72 = ['foot', 'nose', 'garden', 'second', 'crux', 'last'] as const;
 export type Start72 = (typeof STARTS_72)[number];
 export function layout72(s: Setting, from: Start72 = 'foot'): DirectLayout {
-  const G = GROUND_72, T = WALL_72, P = places72(s), { A, B, yA, base, path, top } = P, first = layWall(FIRST_WALL, A, 0), last = layWall(SECOND_WALL, B, A.places.length % 3), mouth = A.far - T.face;
+  const G = GROUND_72, T = WALL_72, P = places72(s), { A, B, yA, base, path, top } = P, first = layWall(FIRST_WALL, A, 0), last = layWall(SECOND_WALL, B, A.places.length % 3), mouth = A.far - T.face, lipA = mouth - G.stout[0], lipB = B.far - T.face - G.stout[1];
   // (the old wall behind it all ends behind the rock of the outer face, whose own broken edge is the outline)
-  const behind = (l: readonly Storey[]) => T.wall + widest(l) + T.face - 70;
+  const behind = (l: readonly Storey[], out: number) => T.wall + widest(l) + out;
   const waters = (bands: readonly Band[], W: WallAt, back: number) => bands.map((b, i) => {
     const x0 = W.x0 + 210 - b.water / 2, x1 = x0 + b.water;
     return { x0, x1, top: W.ys[b.to] + (b.to === W.ys.length - 2 ? 2 : 0), bottom: W.ys[i ? bands[i - 1].to : 0], foot: 'pool' as const, stone: [x0 - W.x0 + back, W.x1 - x1 + b.right] as [number, number] };
@@ -162,27 +162,28 @@ export function layout72(s: Setting, from: Start72 = 'foot'): DirectLayout {
     beats: [
       {
         name: 'the foot', x0: 0, x1: mouth,
-        floors: [slab(0, A.x0 + 150, path), slab(mouth - 52, mouth, path - G.perch, 14)], finds: [{ x: G.note, floor: path, id: 'w7_note' }], // the first bird, on the ground, where nothing can happen to him; it sits down over the way in and looks at him
-        birds: [{ x: G.bird, y: path, on: { x0: G.bird - 330, x1: G.bird + 90, y: path }, sits: { x: mouth - 26, y: path - G.perch } }],
+        floors: [slab(0, A.x0 + 150, path), slab(lipA - 68, lipA - 16, path - G.perch, 14)], finds: [{ x: G.note, floor: path, id: 'w7_note' }], // the first bird, on the ground, where nothing can happen to him; it sits down over the way in and looks at him
+        birds: [{ x: G.bird, y: path, on: { x0: G.bird - 330, x1: G.bird + 90, y: path }, sits: { x: lipA - 42, y: path - G.perch } }],
       },
       {
         name: 'the first wall', x0: mouth, x1: P.out, ...first,
         floors: [
           ...first.floors,
-          // its face, from the top down to the mouth he goes in by; under the stair he walks in, and comes up into the shaft from below, by one step and a plank
-          slab(mouth, A.far, yA - 260, base - yA + 260 - G.brow), slab(mouth, A.far, base - G.brow, G.brow), slab(A.x0 + 95, A.x0 + 150, path - G.step), slab(A.x0, A.x0 + 150, base, T.floor), slab(A.x0 + 150, A.x1, base),
+          // its face, from the top down to the mouth he goes in by; under the stair he walks in, and comes up into the shaft from below, by one step and a plank.
+          // (in two pieces, or it is bare bright wall sideways; the lower stands out a hand as a shoulder: straight under the upper one's corner a bank gets no painted edge, protoArt.ts bankOpen `touches`)
+          slab(lipA, A.far, yA - 260, base - yA + 300 - G.brow), slab(lipA - 16, A.far, base - G.brow, G.brow + 26), slab(A.x0 + 95, A.x0 + 150, path - G.step), slab(A.x0, A.x0 + 150, base, T.floor), slab(A.x0 + 150, A.x1, base),
           slab(A.x1, P.out, yA),
         ],
-        beams: [...first.beams, { x0: mouth, x1: A.x0, y: base, thick: 30 }],
+        beams: [...first.beams, { x0: lipA - 16, x1: A.x0, y: base, thick: 30 }],
         flags: [{ x: A.x0 + 330, floor: base }, ...first.flags, { x: A.x1 + 110, floor: yA }],
         // (the old wall ends at the sixth floor's own line, under the open sky: a hand higher it read as one more floor. ENG-W5D, 12-23)
         // (a thread of it at the foot, out of the nose; and wider with every few storeys, all the way up both walls)
-        wallWater: waters(FIRST_BANDS_72, A, behind(FIRST_WALL)),
+        wallWater: waters(FIRST_BANDS_72, A, behind(FIRST_WALL, 130)),
         says: [{ x: A.x0 + 60, text: WORDS_72.bless, story: 'Pokey', band: [yA - 260, yA + 30] }],
       },
       {
         name: 'outside', x0: P.out, x1: P.inB,
-        floors: [slab(P.out, P.inB, yA + G.garden), slab(P.inB - 300, P.inB + G.landing[1] - T.face, yA - G.row, 20), ...P.sills.map((q) => slab(q.x0, q.x1, q.y, 26))],
+        floors: [slab(P.out, P.inB, yA + G.garden), slab(P.inB - 300, lipB, yA - G.row, 20), ...P.sills.map((q) => slab(q.x0, q.x1, q.y, 26))],
         // (at the wall's own corner: World 7 draws it as brown vines hanging down the old wall's face, protoArt.ts, and no pale pillar behind them)
         climbs: [{ x: P.inB, top: yA, bottom: yA + G.garden - 4 }],
         // (the garden's own way: two asleep in the grass, who fly on ahead of him and wait at the top of the vine)
@@ -196,15 +197,15 @@ export function layout72(s: Setting, from: Start72 = 'foot'): DirectLayout {
         name: 'the second wall', x0: P.inB, x1: P.width, ...last,
         // (from here on a miss costs a heart: down on a storey's floor from over 200 px. Never on Easy, never out of a sneeze: the lead, 12-23)
         missFloors: B.ys.slice(0, -1).map((y) => ({ x0: B.x0, x1: B.x1, y })),
-        floors: [...last.floors, slab(P.inB, B.x1, yA), slab(B.far - T.face, B.far, top - 260, yA - T.door - 24 - top + 260), // (to its right a pillar of rock; past that what stands behind: old wall, or the open garden)
+        floors: [...last.floors, slab(P.inB, B.x1, yA), slab(lipB, B.far, top - 260, yA - T.door - 24 - top + 260 + 22), // (to its right a pillar of rock; past that what stands behind: old wall, or the open garden)
           slab(B.x1, B.x1 + G.pillar, top + 44, yA - top - 44), slab(B.x1, P.width, top, 44),
           // (where the old wall stops or begins over there it stands on a ledge, or its straight edge would hang in the air)
           ...BANDS_72.slice(0, -1).map((b) => slab(B.x1 + G.pillar, P.width, B.ys[b.to], 24))],
-        beams: [...last.beams, { x0: B.far - T.face, x1: B.far, y: yA - T.door - 24, thick: 24 }],
+        beams: [...last.beams, { x0: lipB, x1: B.far, y: yA - T.door - 24, thick: 24 }],
         greatBird: { x: B.x1 + G.gate, floor: top, way: flight72(P) },
         flags: [{ x: P.inB + 60, floor: yA }, ...last.flags],
         // (it comes from the great water of the last storey, and is narrower the further down: BANDS_72)
-        wallWater: waters(BANDS_72, B, behind(SECOND_WALL)),
+        wallWater: waters(BANDS_72, B, behind(SECOND_WALL, 110)),
       },
     ],
   };
